@@ -183,9 +183,34 @@ def _parse_day(s: str | None):
         return None
 
 
+_OUTLET_SUFFIX = re.compile(r"\s+[-|–]\s+[^-|–]{2,60}$")
+_PROPER = re.compile(r"\b([A-Z][a-zA-Z'’\.]+(?:\s+(?:de|van|der|da|di|le)?\s*[A-Z][a-zA-Z'’\-]+){1,2})\b")
+_NOT_NAMES = {"Round", "Highlights", "Game", "Live", "Breaking", "Sources", "Report", "Watch", "Big", "News", "Five", "Time"}
+
+
+def strip_outlet(headline: str) -> str:
+    """Aggregator feeds append ' - Outlet'; keep the story text only."""
+    return _OUTLET_SUFFIX.sub("", headline or "").strip()
+
+
+def proper_names(text: str) -> set[str]:
+    """Fallback entity extraction for names missing from the alias table (e.g. 'A'ja Wilson', 'Bam Adebayo')."""
+    out = set()
+    for m in _PROPER.finditer(text or ""):
+        words = [re.sub(r"['’]s$", "", w) for w in m.group(1).split()]
+        words = [w for w in words if w not in _NOT_NAMES and not (len(w) > 1 and w.isupper())]
+        if len(words) >= 2:
+            name = " ".join(words[-2:])
+            if not taxonomy.canonical_entity(name):
+                out.add(name.lower().replace("’", "'"))
+    return out
+
+
 def item_entities(item: dict) -> set[str]:
-    text = " ".join([item.get("headline", ""), item.get("summary", "")])
+    text = " ".join([strip_outlet(item.get("headline", "")), item.get("summary", "")])
     ents = set(taxonomy.find_entities(text))
+    known = {e.lower() for e in ents}
+    ents |= {n for n in proper_names(strip_outlet(item.get("headline", ""))) if not any(n in k or k in n for k in known)}
     for name in (item.get("teams") or []) + (item.get("players") or []):
         ents.add(taxonomy.canonical_entity(name) or name)
     return ents
@@ -209,8 +234,8 @@ class Similarity:
 
 
 def _features(item: dict) -> dict:
-    h = normalise_headline(item.get("headline", ""))
-    return {"tokens": set(h.split()), "tri": _trigrams(h), "ents": item_entities(item), "nums": item_numbers(item),
+    h = normalise_headline(strip_outlet(item.get("headline", "")))
+    return {"tokens": set(h.split()), "tri": _trigrams(h), "ents": {e.lower().replace("’", "'") for e in item_entities(item)}, "nums": item_numbers(item),
             "scores": scores_in(" ".join([item.get("headline", ""), item.get("summary", "")])),
             "event": _parse_day(item.get("event_date")),
             "day": _parse_day(item.get("event_date")) or _parse_day(item.get("publication_date"))}

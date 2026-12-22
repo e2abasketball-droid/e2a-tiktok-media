@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E2A Weekly Control Center</title>
+<meta name="claude:search" content="Private operations center for a weekly basketball news video series. Tabs for news radar, editorial board, script studio, hooks, research, presenter lab, visual library, quality control, costs, experiments and learning. Navy and gold sports-broadcast look with tables, score bars and a cost calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#060e20);--card:light-dark(#fff,#0d1a36);--ink:light-dark(#0b1c3d,#eef1f7);--mut:light-dark(#5a6680,#9aa6c0);--line:light-dark(#dde2ec,#1d2c4f);--navy:#0B1C3D;--gold:#C9A24D;--dgold:light-dark(#A9842F,#C9A24D);--ok:#1e9e4a;--warn:#c98a1d;--bad:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:18px 20px 0}
+header h1{font:400 clamp(30px,5vw,46px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.5px}
+header h1 b{color:var(--gold);font-weight:400}
+header p{margin:6px 0 12px;color:#c7d0e3;max-width:900px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;color:#c7d0e3;text-decoration:none;padding:10px 12px;border-bottom:3px solid transparent;font-weight:600;font-size:14px}
+nav a.on{color:#fff;border-color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 60px}
+section{display:none}section.on{display:block}
+h2{font:400 30px/1.1 Anton,Impact,sans-serif;margin:8px 0 6px}
+h3{margin:22px 0 8px;font-size:17px}
+.lead{color:var(--mut);max-width:880px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi b{display:block;font:400 34px/1 Anton,Impact,sans-serif;color:var(--dgold)}
+.kpi span{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--line);margin:1px 2px 1px 0}
+.CONFIRMED,.PASS,.FUNCIONAL{background:#d8f3e0;color:#0d5d29}.PENDING,.WARN,.PROTOTIPO{background:#fbecc9;color:#6b4a07}
+.DISPUTED,.FAIL,.BLOQUEADO,.RUMOR{background:#f7d4d0;color:#7a1d12}.NOT_RUN,.DEMO{background:#e3e7ef;color:#38425a}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--card);font-size:12px;color:var(--mut)}
+.scroll{overflow-x:auto;max-height:620px;border:1px solid var(--line);border-radius:10px}
+input[type=search],input[type=number],select{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seg{padding:8px 10px;border-left:4px solid var(--gold);background:var(--card);margin:6px 0;border-radius:0 8px 8px 0}
+.seg small{color:var(--mut);display:block;font-size:12px}
+.story{display:grid;grid-template-columns:34px minmax(0,1fr) 120px;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+.story .n{font:400 26px Anton,Impact,sans-serif;color:var(--dgold)}
+img{max-width:100%;height:auto;border-radius:8px;display:block}
+.covers{display:flex;gap:10px;flex-wrap:wrap}.covers img{width:150px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:8px;font-size:13px;max-height:520px;overflow:auto}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+.note{font-size:13px;color:var(--mut)}
+button{font:600 15px Inter,sans-serif;padding:9px 14px;border-radius:8px;border:0;background:var(--gold);color:#0B1C3D;cursor:pointer;min-height:40px}
+@media(max-width:600px){.story{grid-template-columns:28px minmax(0,1fr)}.story .sc{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>E2A <b>WEEKLY</b> · CONTROL CENTER</h1>
+<p>Private operations center for the weekly basketball news series. Every number below comes from a versioned file in the repository; fixture runs are marked DEMO and editorial weights and hook scores are hypotheses until real results arrive.</p>
+<nav id="nav"></nav>
+</header>
+<main id="main">
+<section id="overview"></section><section id="radar"></section><section id="board"></section><section id="script"></section>
+<section id="hooks"></section><section id="research"></section><section id="audience"></section><section id="presenter"></section>
+<section id="visual"></section><section id="production"></section><section id="qc"></section><section id="costs"></section>
+<section id="archive"></section><section id="learning"></section><section id="gallery"></section>
+</main>
+<script>
+{
+const D=/*__DATA__*/null;
+const T=[["overview","Overview"],["radar","News radar"],["board","Editorial board"],["script","Script studio"],["hooks","Hooks & humour"],["research","Research library"],["audience","Audience analytics"],["presenter","Presenter lab"],["visual","Visual library"],["production","Production"],["qc","Quality control"],["costs","Cost control"],["archive","Episode archive"],["learning","Continuous learning"],["gallery","Gallery"]];
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tag=(s,c)=>`<span class="tag ${e(c??s)}">${e(s)}</span>`;
+const str=v=>v==null?"":typeof v=="object"?(Array.isArray(v)?v.map(x=>typeof x=="object"?JSON.stringify(x):x).join(" · "):JSON.stringify(v)):v;
+const $=id=>document.getElementById(id);
+function table(id,rows,cols,{search=true,max=1000}={}){
+  const head=cols.map(c=>`<th>${e(c[1])}</th>`).join("");
+  const body=r=>`<tr>${cols.map(c=>`<td>${c[2]?c[2](r):e(str(r[c[0]]))}</td>`).join("")}</tr>`;
+  const h=`${search?`<div class="tools"><input type="search" id="q_${id}" placeholder="Filter ${rows.length} rows" aria-label="Filter"><span class="note" id="n_${id}"></span></div>`:""}<div class="scroll"><table class="stack"><thead><tr>${head}</tr></thead><tbody id="t_${id}">${rows.slice(0,max).map(body).join("")}</tbody></table></div>`;
+  setTimeout(()=>{const q=$("q_"+id);if(!q)return;q.addEventListener("input",()=>{const v=q.value.toLowerCase();const f=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(v));$("t_"+id).innerHTML=f.map(body).join("");$("n_"+id).textContent=f.length+" shown"})});
+  return h;
+}
+const kpi=(v,l)=>`<div class="card kpi"><b>${e(v)}</b><span>${e(l)}</span></div>`;
+const cnt=(a,k)=>a.reduce((m,x)=>(m[x[k]]=(m[x[k]]||0)+1,m),{});
+
+// OVERVIEW
+const sc=D.script, qa=D.qa||{};
+$("overview").innerHTML=`<h2>Where E2A Weekly stands</h2>
+<p class="lead">EP001 V001 (14–20 Dec 2026) is a finished candidate, not published. A V002 redesign (no numbered stories, new hook, livelier narration) is in production in its own thread. This system now covers the chain from sources to QA; voice, music and publishing stay behind owner approval.</p>
+<div class="grid">${kpi(D.sources.length,"sources classified A–F")}${kpi(D.studies.length,"studies and reports reviewed")}${kpi(D.formats.length,"competitor formats analysed")}${kpi(D.hooks.length,"hook structures")}${kpi(D.humour.length,"humour devices")}${kpi(D.components.length,"motion components")}${kpi(D.rules.length,"production rules")}${kpi(D.experiments.length,"experiments planned")}</div>
+<h3>Pipeline status</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Stage</th><th>State</th><th>Evidence</th></tr></thead><tbody>
+${[["Collect news (RSS/Atom/JSON, manual intake)","FUNCIONAL","parser + fixtures tested; live feeds blocked from the cloud container"],["Deduplicate","FUNCIONAL","30 realistic headlines → 14 groups, near-misses kept apart"],["Classify (26 categories)","FUNCIONAL","keyword rules; multi-label"],["Fact-check claims","FUNCIONAL","EP001: 31 CONFIRMED, 1 PENDING, 1 DISPUTED"],["Editorial ranking + order","FUNCIONAL","weights are hypotheses"],["Hooks + script (connected stories)","FUNCIONAL","traceability check on every number"],["Voice generation","PENDIENTE DE AUTORIZACIÓN","payload built, never sent without approval"],["Episode file for Remotion","FUNCIONAL","anchors verified against EP001 words"],["Render","FUNCIONAL","existing E2AWeekly template (EP001)"],["Automated QA","FUNCIONAL","EP001 master: "+(qa.overall_auto||"?")+" with 0 FAIL"],["Orchestrator","PROTOTIPO","states + approvals + idempotency; no scheduler enabled"],["Analytics","PROTOTIPO","importer + normalised metrics; no real data loaded yet"]].map(r=>`<tr><td>${e(r[0])}</td><td>${tag(r[1],r[1].startsWith("FUNC")?"FUNCIONAL":r[1].startsWith("PEND")?"PENDING":"PROTOTIPO")}</td><td>${e(r[2])}</td></tr>`).join("")}
+</tbody></table></div>
+<h3>Weekly calendar (prepared, not enabled)</h3><pre>${e(JSON.stringify(D.schedule,null,1))}</pre>`;
+
+// RADAR
+$("radar").innerHTML=`<h2>News radar</h2><p class="lead">${tag("DEMO")} The radar shows the 8 EP001 stories as fixtures, with real evidence URLs. In weekly use it fills from collected feeds and manual intake. Score 0–100 only counts when the verification gate passes.</p>`+
+table("radar",D.radar,[["score","Score",r=>`<b>${e(r.score)}</b><div class="bar"><i style="width:${+r.score||0}%"></i></div>`],["headline","Story"],["competition","Competition",r=>e(r.competition)+"<br>"+tag(r.bucket||"")],["event_date","Event date"],["gate","Gate",r=>tag(r.gate?"PASS":"FAIL")+e((r.gate_reasons||[]).join("; "))],["claims","Claims",r=>r.claims.map(c=>tag(c.s)).join("")],["source","Primary source",r=>`<a href="${e(r.source)}" target="_blank" rel="noopener">source</a>`]])+
+`<h3>Sources (${D.sources.length})</h3><div class="grid">${Object.entries(cnt(D.sources,"category")).sort().map(([k,v])=>kpi(v,"category "+k)).join("")}</div>`+
+table("src",D.sources,[["category","Cat"],["name","Source",r=>`<a href="${e(r.url)}" target="_blank" rel="noopener">${e(r.name)}</a>`],["country","Country"],["competitions","Competitions"],["reliability","Rel."],["rss_status","RSS"],["automation_allowed","Automation"],["paywall","Paywall"]]);
+
+// BOARD
+const R={};D.radar.forEach(r=>R[r.id]=r);
+$("board").innerHTML=`<h2>Editorial board</h2><p class="lead">${tag("DEMO")} Proposed order for the episode, optimised as a whole (strong opener, best closer last, linked stories together, no same-league run unless linked), not sorted by score.</p>
+<div class="card">${D.order.map((id,i)=>{const r=R[id]||{};return `<div class="story"><span class="n">${i+1}</span><div><b>${e(r.headline)}</b><br><span class="note">${e(r.competition)} · ${e((r.emotions||[]).join(", "))}</span></div><div class="sc">${e(r.score)}<div class="bar"><i style="width:${+r.score||0}%"></i></div></div></div>`}).join("")}</div>
+<h3>Score breakdown</h3>`+table("contrib",D.radar,[["headline","Story"],...Object.keys(D.radar[0]?.contrib||{}).map(k=>[k,k.replace(/_/g," "),r=>e(r.contrib[k])])],{search:false})+
+`<h3>Diversity mix</h3><pre>${e(JSON.stringify(D.selection,null,1))}</pre><h3>Weights (hypotheses)</h3><pre>${e(JSON.stringify(D.weights,null,1))}</pre>`;
+
+// SCRIPT
+const segs=s=>s.segments.map(x=>`<div class="seg"><small>${e(x.intent)}${x.formula?" · formula "+e(x.formula):""} · ${e(x.est_sec)} s · claims ${e((x.claim_ids||[]).length)}</small>${e(x.text)}</div>`).join("");
+$("script").innerHTML=`<h2>Script studio</h2><p class="lead">${tag("DEMO")} Generated from CONFIRMED claims only. Stories are connected like a conversation (owner direction for V002), never numbered. Every number in the text is checked against the claims (traceability: ${sc.traceability.ok?"OK":"FAIL"}).</p>
+<div class="grid">${kpi(sc.est_duration_sec+" s","STANDARD estimate")}${kpi(sc.word_count,"words")}${kpi(D.script_fast.est_duration_sec+" s","FAST version")}${kpi(sc.speaking_rate_wps,"words/s measured on EP001")}</div>
+<h3>STANDARD, connected</h3>${segs(sc)}
+<h3>Narration paragraph sent to ElevenLabs (one continuous take)</h3><pre>${e(sc.narration.paragraph)}</pre>
+<details><summary>FAST version (${e(D.script_fast.est_duration_sec)} s)</summary>${segs(D.script_fast)}</details>
+<details><summary>Legacy numbered version (EP001 style, kept for comparison)</summary>${segs(D.script_legacy)}</details>
+<h3>Story connectives</h3>`+table("cn",D.connectives,[["id","Id"],["text","Line"],["when","Used when"]],{search:false})+
+`<h3>Voice styles</h3><pre>${e(JSON.stringify(D.voice_styles,null,1)).slice(0,6000)}</pre>`;
+
+// HOOKS
+$("hooks").innerHTML=`<h2>Hooks & humour</h2><p class="lead">Hook scores are hypotheses (unmeasured). The promise check blocks any hook the episode cannot deliver.</p><h3>Best candidates for the DEMO episode</h3>`+
+table("hc",D.hook_candidates,[["text","Hook"],["hook_id","Id"],["category","Cat"],["score","Score",r=>e(typeof r.score=="object"?JSON.stringify(r.score):r.score)],["promise_ok","Promise",r=>tag(r.promise_ok===false?"FAIL":"PASS")]],{search:false})+
+`<h3>Hook bank (${D.hooks.length})</h3>`+table("hk",D.hooks,[["hook_id","Id"],["category_name","Category"],["template","Template"],["example","Example (placeholder)"],["voice_direction","Tag"],["clickbait_risk","Clickbait risk"]])+
+`<h3>Humour devices (${D.humour.length})</h3>`+table("hu",D.humour,[["id","Id"],["device","Device"],["template","Template"],["when_to_use","When"],["when_not","Never"],["max_per_episode","Max"]])+
+`<h3>Story formulas</h3>`+table("fx",D.formulas,[["id","Id"],["name","Name"],["template","Template"],["word_range","Words"]],{search:false});
+
+// RESEARCH
+$("research").innerHTML=`<h2>Research library</h2><p class="lead">Evidence is separated from hypotheses and opinion. Web pages could only be read through search snippets from the cloud container, so entries are marked "not live-verified" where that applies.</p><h3>Studies and reports (${D.studies.length})</h3>`+
+table("st",D.studies,[["id","Id"],["title","Title",r=>r.url_or_doi?`<a href="${e(String(r.url_or_doi).startsWith("http")?r.url_or_doi:"https://doi.org/"+r.url_or_doi)}" target="_blank" rel="noopener">${e(r.title)}</a>`:e(r.title)],["year","Year"],["study_type","Type"],["evidence_class","Class"],["confidence","Conf."],["key_results","Key results"]])+
+`<h3>Production rules (${D.rules.length})</h3>`+table("pr",D.rules,[["rule_id","Id"],["area","Area"],["rule","Rule"],["evidence_class","Class"],["confidence","Conf."],["experiment_id","Experiment"]])+
+`<h3>Competitor formats (${D.formats.length})</h3>`+table("cf",D.formats,[["id","Id"],["name","Name",r=>r.url?`<a href="${e(r.url)}" target="_blank" rel="noopener">${e(r.name)}</a>`:e(r.name)],["group","Group"],["hook_style","Hook"],["typical_duration","Duration"],["presenter","Presenter"],["differentiation","Differentiation"],["observation_basis","Basis"]])+
+`<details><summary>Findings (full text)</summary><pre>${e(D.findings_md)}</pre></details><details><summary>Benchmark and decisions</summary><pre>${e(D.benchmark_md)}</pre></details>
+<h3>Tools catalogue (${D.tools.length})</h3>`+table("tl",D.tools,[["name","Tool",r=>`<a href="${e(r.official_url)}" target="_blank" rel="noopener">${e(r.name)}</a>`],["category","Category"],["problem_solved","Solves"],["cost","Cost"],["licence","Licence"],["recommendation","Recommendation"]])+
+`<details><summary>Monetisation analysis</summary><pre>${e(D.monet_md)}</pre></details>`;
+
+// AUDIENCE
+$("audience").innerHTML=`<h2>Audience analytics</h2><p class="lead">${tag("NOT_RUN","NOT_RUN")} No real E2A Weekly metrics yet: EP001 is unpublished. The importer accepts Metricool exports (JSON/CSV) and computes shares, saves, follows and comments per 1,000 views, profile-visit to follow conversion and the ratio to the account median. DEMO rows are always excluded from conclusions.</p>
+<div class="grid">${["shares / 1k views","saves / 1k views","follows / 1k views","comments / 1k views","profile visits / 1k","avg % watched","visit → follow","vs account median"].map(x=>kpi("—",x)).join("")}</div>
+<p class="note">Measurement moments: 1 h, 6 h, 24 h, 72 h, 7 d, 30 d. Instagram's API does not give follows or profile visits per Reel; those are logged by hand from in-app insights.</p>
+<h3>Planned experiments</h3>`+table("ex",D.experiments,[["experiment_id","Id"],["title","Test"],["hypothesis","Hypothesis"],["variable","Variable"],["primary_metric","Primary metric"],["min_sample","Min sample"],["status","Status"]],{search:false});
+
+// PRESENTER
+const C=D.concepts.concepts||[];
+$("presenter").innerHTML=`<h2>Presenter lab</h2><p class="lead">Five fictional concepts, nothing rendered (prompts only, labelled). Recommendation: hybrid format with a presenter for 15–25 s per episode, test PULSE (built in Remotion, $0) first. Any paid test needs owner approval.</p>
+<div class="grid">${C.map(c=>`<div class="card"><b>${e(c.id)} · ${e(c.name)}</b><p class="note">${e(c.type)}</p><p>${e(str(c.personality))}</p><p class="note"><b>Pros:</b> ${e(str(c.pros))}<br><b>Cons:</b> ${e(str(c.cons))}<br><b>Cost:</b> ${e(c.cost_class)}</p><details><summary>Prompts (not rendered)</summary><pre>${e(str(c.prompts))}</pre></details></div>`).join("")}</div>
+<h3>Avatar and lip-sync tools (${D.presenter_tools.length})</h3>`+table("pt",D.presenter_tools,[["tool","Tool"],["price","Price"],["cost_per_minute_estimate","Cost / min (estimate)"],["own_elevenlabs_voice","Our voice"],["api","API"],["commercial_rights","Rights"],["verdict","Verdict"],["checked_date","Checked"]])+
+`<details><summary>Presenter guidelines</summary><pre>${e(D.presenter_md)}</pre></details>`;
+
+// VISUAL
+$("visual").innerHTML=`<h2>Visual library</h2><p class="lead">${D.components.length} reusable Remotion components (stats, results, players, geography, news, editing, competition themes), each reading one of three looks: PREMIUM, FASTBREAK, GLOBAL.</p>
+${D.img.looks?`<div class="grid"><div><h3>Same story card in the three looks</h3><img src="${D.img.looks}" alt="Three art directions compared"></div><div><h3>Library contact sheet</h3><img src="${D.img.lib}" alt="Component gallery contact sheet"></div></div>`:""}`+
+table("cmp",D.components,[["name","Component"],["category","Category"],["description","What it does"],["example","Example",r=>`<code>${e(r.example)}</code>`],["status","Status"]]);
+
+// PRODUCTION
+$("production").innerHTML=`<h2>Production</h2><p class="lead">How a week runs (see AUTOMATION_RUNBOOK). Human gates in gold.</p>
+<div class="card">${["IDLE","COLLECTING","DEDUPLICATING","VERIFYING","READY_FOR_EDITORIAL","EDITORIAL_APPROVED ★","SCRIPTING","SCRIPT_READY","(voice approval ★)","ASSET_PREPARATION","READY_FOR_RENDER","RENDERING","QA","AWAITING_APPROVAL","APPROVED ★","ARCHIVED"].map(s=>tag(s,s.includes("★")?"PENDING":"")).join(" → ")}</div>
+<h3>Commands</h3><pre>cd weekly
+python3 -m e2aweekly demo-e2e                      # full chain on fixtures (DEMO)
+python3 -m e2aweekly ingest --manual intake.csv     # add news found during the week
+python3 -m e2aweekly rank / script / build-src      # editorial → script → episode.src.json
+python3 ../tools/weekly/build_episode.py episode.src.json --words words.json --out props.json
+python3 -m e2aweekly qa --master master.mp4 --props props.json --plan plan.json --licenses LICENSES.md
+python3 -m e2aweekly costs --duration 75 --episodes 4</pre>`;
+
+// QC
+$("qc").innerHTML=`<h2>Quality control · EP001 V001 master</h2><p class="lead">Automatic result: ${tag(qa.overall_auto||"NOT_RUN")} · human items pending: ${e((qa.human_pending||[]).join(", "))}. Automatic checks never replace journalistic review, human audiovisual review or the owner's publish order.</p>`+
+table("qa",qa.checks||[],[["id","Id"],["area","Area"],["level","Level"],["status","Status",r=>tag(r.status)],["evidence","Evidence"]]);
+
+// COSTS
+const est=D.costs||{};
+$("costs").innerHTML=`<h2>Cost control</h2><p class="lead">Measured on EP001: voice 606 + music 615 + speech-to-text 55 ElevenLabs credits, 0 €. Claude usage is not visible from here and is not estimated.</p>
+<div class="card"><div class="tools"><label>Episodes per month <input type="number" id="c_ep" value="4" min="1" max="30"></label><label>Avatar seconds per episode <input type="number" id="c_av" value="0" min="0" max="180"></label><label>Avatar credits per second <input type="number" id="c_avr" value="0" min="0" step="1"></label><label>Monthly credit budget <input type="number" id="c_bud" value="0" min="0" step="1000"></label><label><input type="checkbox" id="c_mus"> Reuse music bed</label></div>
+<div class="grid" id="c_out"></div><p class="note">Avatar credit rate is not public: enter it after an estimate_only quote. Budget 0 = unknown.</p></div>
+<h3>Estimator output (STANDARD DEMO script)</h3><pre>${e(JSON.stringify(est,null,1)).slice(0,5000)}</pre>`;
+const calc=()=>{const ep=+$("c_ep").value||0,av=+$("c_av").value||0,avr=+$("c_avr").value||0,b=+$("c_bud").value||0,m=$("c_mus").checked;
+ const per=606+(m?0:615)+55+av*avr, mo=per*ep;
+ $("c_out").innerHTML=kpi(per.toLocaleString(),"credits per episode")+kpi(mo.toLocaleString(),"credits per month")+kpi((mo*12).toLocaleString(),"credits per year")+kpi(b?(b-mo).toLocaleString():"—","credits left for other E2A work");};
+["c_ep","c_av","c_avr","c_bud","c_mus"].forEach(i=>$(i).addEventListener("input",calc));calc();
+
+// ARCHIVE
+$("archive").innerHTML=`<h2>Episode archive</h2>
+<div class="card"><b>EP001 · 14–20 Dec 2026 · V001</b> ${tag("PENDING")} candidate, not published · 77.5 s · 8 stories, 37 shots · 1,276 credits<br><span class="note">Files: /mnt/project-files/E2A_WEEKLY/EP001/V001/ · template branch claude/project-thread-bhpp47 · V002 redesign in progress (other thread)</span>
+${D.img.cov_a?`<div class="covers" style="margin-top:10px"><img src="${D.img.cov_a}" alt="Cover A"><img src="${D.img.cov_b}" alt="Cover B"><img src="${D.img.cov_c}" alt="Cover C"></div>`:""}
+${D.img.ep001_contact?`<h3>EP001 contact sheet</h3><img src="${D.img.ep001_contact}" alt="EP001 contact sheet">`:""}</div>`;
+
+// LEARNING
+$("learning").innerHTML=`<h2>Continuous learning</h2><p class="lead">Each lesson carries its class, so a hypothesis never turns into a rule by accident.</p><div class="grid">${Object.entries(cnt(D.learning,"classification")).map(([k,v])=>kpi(v,k)).join("")}</div>`+
+table("ln",D.learning,[["entry_id","Id"],["classification","Class"],["statement","Lesson"],["action","Action / prevention"],["status","Status"]]);
+
+// GALLERY
+const G=[["Three art directions","Same story card in PREMIUM, FASTBREAK and GLOBAL looks","Rendered 22 Dec, 0 credits","Pick one look as default (recommendation: PREMIUM base with FASTBREAK transitions)",D.img.looks],["Motion library","46 components, 2.5 s each, 160 s gallery video","Rendered at half scale, 0 credits","Wire the strongest into the V002 shots",D.img.lib],["EP001 V001","Full episode contact sheet","1,276 ElevenLabs credits (voice, music, STT)","V002 removes numbering and index cards",D.img.ep001_contact]];
+$("gallery").innerHTML=`<h2>Gallery</h2><p class="lead">What was tried, why, what it cost and what is recommended.</p><div class="grid">${G.map(g=>`<div class="card">${g[4]?`<img src="${g[4]}" alt="${e(g[0])}">`:""}<h3>${e(g[0])}</h3><p>${e(g[1])}</p><p class="note"><b>Cost:</b> ${e(g[2])}<br><b>Next:</b> ${e(g[3])}</p></div>`).join("")}</div>`;
+
+// NAV
+$("nav").innerHTML=T.map(([id,l])=>`<a href="#${id}" data-id="${id}">${l}</a>`).join("");
+const show=()=>{const h=(location.hash||"#overview").slice(1);const id=T.some(t=>t[0]==h)?h:"overview";document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.id==id));};
+addEventListener("hashchange",show);show();
+}
+</script>
+</body>
+</html>

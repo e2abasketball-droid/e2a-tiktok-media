@@ -125,3 +125,15 @@ def test_same_url_always_grouped():
     a = {"news_id": "nw_1", "headline": "Totally different words", "primary_source": "https://x.test/a?utm_source=rss"}
     b = {"news_id": "nw_2", "headline": "Nothing in common", "primary_source": "https://www.x.test/a/"}
     assert len(dedup.group([a, b])) == 1
+
+
+def test_real_radar_names_outside_alias_table_group():
+    """22 Dec 2026 live radar: three outlets, one story, names not in the alias table."""
+    from e2aweekly import dedup
+    mk = lambda i, h: {"news_id": f"nw_r{i}", "headline": h, "publication_date": "2026-12-19", "primary_source": f"https://x{i}.example/a"}
+    items = [mk(1, "Five-time WNBA MVP A'ja Wilson announces pregnancy, engagement to Miami Heat star Bam Adebayo - CBS Sports"),
+             mk(2, "WNBA star A’ja Wilson and NBA’s Bam Adebayo announce they are expecting first child - The Guardian"),
+             mk(3, "Bucks fined $15m for Trent Jr salary cap breach")]
+    groups = dedup.group(items)
+    sizes = sorted(len(g["members"]) if "members" in g else len(g.get("news_ids", [])) for g in groups)
+    assert sizes == [1, 2], groups
