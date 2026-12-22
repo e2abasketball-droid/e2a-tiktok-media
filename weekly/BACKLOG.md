@@ -10,3 +10,6 @@
 9. **Orchestrator → scheduled task** prepared (Mon–Sat radar, Sun selection) — enable only with owner order. [0 €; low]
 10. **Paid presenter test** (OmniHuman/Aurora/HeyGen via ElevenLabs, 15 s each, estimate_only first). [credits; owner approval]
 Decided not to do: Postgres/Neon (no need yet), scraping NBA stats, RSSHub, NewsAPI paid plan, photoreal avatar as default.
+
+## Añadido 22 dic 19:13 UTC
+- **Emisor `episode_v3`**: el hilo V003 creó la composición `E2AWeeklyV3` (rama bhpp47, commit 355b03b0; `template/src/weekly/v3`, `tools/weekly/build_v3.py`). Props: `scenes[]` con `type`, `variant`, `start`, `end`, `cues`, `tin`, `light/accent`, más `captions` y `assets`. El auto-montaje nuevo debe apuntar a V3 (tabla de layout por tipo de noticia en `E2A_WEEKLY/EP001/V003/docs/05_COMPONENTES_REUTILIZABLES.md`). `episode_v2.py` queda como referencia.
