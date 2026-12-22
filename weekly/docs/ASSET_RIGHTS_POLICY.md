@@ -43,3 +43,8 @@ licence. Caption: list all attributions + licence links (CC BY-SA requirement).
 ## 6. Human decisions (never automated, QA R5 = PENDING)
 Personality rights / editorial use of athletes' images, ElevenLabs music licence tier for social media (EP001 [ASSUME]),
 any LICENSED asset, any doubtful case. Unauthorised material anywhere → episode stays INTERNAL PROTOTYPE.
+
+## Owner rule, 22 Dec 2026 (supersedes the Commons search workflow above)
+Never search for or download photos from the internet for E2A Weekly. Only material supplied or approved by the owner,
+with its status in the episode manifest (`assets.photos[ID].status`). Missing photo → labelled PLACEHOLDER (V2 composition
+draws it), never a random or AI image. `assets.requirements()` search terms are now a PHOTO REQUEST list for the owner.
