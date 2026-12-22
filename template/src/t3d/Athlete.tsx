@@ -66,7 +66,11 @@ const kitBase = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (
 /** 2026-12-18 (Master Your Position EP01 Point Guard, opt-in play.kitSet = '<set>Swap', e.g. 'iqfullSwap'): the same kits with
  *  the teams swapped, for DEFENSIVE scenes where our team defends: the defenders (X ids) wear the attack kit of <set>, so the
  *  protagonist keeps his jersey from the offensive scenes. Without the suffix nothing changes. */
-export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => {
+/** 2026-12-21 (Coaching Lab 001, opt-in per player p.kitTeam = 'C'): neutral coach / feeder outfit (graphite training top,
+ *  black shorts, number in the jersey colour = no visible number). Never a team colour, so it never reads as a 3rd team. */
+export const KIT_COACH: Kit & {full?: string} = {jersey: '#3B4049', trim: '#3B4049', number: '#3B4049', shorts: '#16181C', shoe: '#16181C', sole: '#E8E8E8', sock: '#16181C', full: '1'};
+export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X' | 'C'): Kit => {
+  if (team === 'C') return KIT_COACH;
   const ks = play?.kitSet;
   if (ks && ks.endsWith('Swap')) return kitBase({kitSet: ks.slice(0, -4)}, team === 'O' ? 'X' : 'O');
   return kitBase(play, team);

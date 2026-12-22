@@ -1,0 +1,65 @@
+{
+ "id": "",
+ "series": "E2A Coaching Lab",
+ "episode": 0,
+ "version": "",
+ "title": "",
+ "working_title": "",
+ "category": [],
+ "audience": "basketball coaches",
+ "language": "en",
+ "objectives": [],
+ "ages": "",
+ "level": "",
+ "players": {
+  "minimum": 0,
+  "ideal": ""
+ },
+ "equipment": [],
+ "court": "",
+ "setup": {
+  "end_A": "",
+  "end_B": ""
+ },
+ "rules": [],
+ "rotation": {
+  "#1": "",
+  "#2/#3": "",
+  "#4": "",
+  "#5": "",
+  "5-player version": ""
+ },
+ "coaching_points": [],
+ "common_mistakes": [],
+ "regressions": [],
+ "progressions": [],
+ "duration_minutes": "",
+ "video": {
+  "master": "",
+  "format": "",
+  "duration_s": 0,
+  "repo_path": "",
+  "project_files": "",
+  "published": false
+ },
+ "script": "",
+ "voice": {
+  "narrator": "",
+  "flow": "",
+  "generation": "",
+  "credits": 0,
+  "stt_generation": "",
+  "stt_credits": 0,
+  "regenerate": false
+ },
+ "music": "",
+ "subtitles": "",
+ "animation_assets": {
+  "plays": [],
+  "generators": "",
+  "validator": "",
+  "engine_opt_ins": ""
+ },
+ "evaluation_questions": [],
+ "status": ""
+}
