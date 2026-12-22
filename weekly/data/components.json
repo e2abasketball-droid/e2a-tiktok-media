@@ -1,0 +1,1174 @@
+[
+ {
+  "name": "CountUp",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "value",
+   "from?",
+   "decimals?",
+   "prefix?",
+   "suffix?",
+   "dur?",
+   "size?",
+   "color?",
+   "label?"
+  ],
+  "example": "<CountUp value={15} prefix=\"$\" suffix=\"M\" y={700}/>",
+  "description": "a number that counts from `from` to `value` (clamped, never overshoots).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "GiantNumber",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "value",
+   "unit?",
+   "caption?",
+   "highlight?",
+   "size?"
+  ],
+  "example": "<GiantNumber value=\"61\" unit=\"PTS\" caption=\"Career high\"/>",
+  "description": "full-width hero figure with mask reveal, unit and caption.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "NumberCompare",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "a",
+   "b",
+   "suffix?",
+   "decimals?",
+   "title?"
+  ],
+  "example": "<NumberCompare a={{label:'2024', value:38}} b={{label:'2026', value:61}}/>",
+  "description": "two values side by side with a VS split; the larger gets the accent.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "RecordBar",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "value",
+   "record",
+   "max?",
+   "label?",
+   "recordLabel?",
+   "unit?",
+   "width?"
+  ],
+  "example": "<RecordBar label=\"3PM in a game\" value={14} record={14}/>",
+  "description": "current value bar racing a record marker.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "RankingTable",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "rows",
+   "highlight?",
+   "title?",
+   "width?"
+  ],
+  "example": "<RankingTable title=\"MVP LADDER\" rows={[{name:'Player A', value:'31.2'}, …]} highlight={2}/>",
+  "description": "up to 8 rows that slide in; one row can be highlighted (and climbs from `fromRank`).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "TimelineEvolution",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "points",
+   "labels?",
+   "title?",
+   "unit?",
+   "width?",
+   "height?",
+   "min?",
+   "max?"
+  ],
+  "example": "<TimelineEvolution title=\"PPG BY SEASON\" points={[12.1, 18.4, 24.9, 31.2]} labels={['22','23','24','25']}/>",
+  "description": "line chart / sparkline that draws left→right with point labels; last point emphasised.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "PercentRing",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "value",
+   "label?",
+   "size?",
+   "decimals?"
+  ],
+  "example": "<PercentRing value={47.6} label=\"3PT %\"/>",
+  "description": "ring that fills to a percentage with the number in the centre.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "StreakLights",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "total",
+   "lit?",
+   "label?",
+   "perLight?",
+   "big?"
+  ],
+  "example": "<StreakLights total={10} lit={10} label=\"STRAIGHT WINS\"/>",
+  "description": "N lights turning on one by one (win streak, made shots…); `lit` of `total`.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "TriStat",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "stats",
+   "width?"
+  ],
+  "example": "<TriStat stats={[{value:34,label:'PTS'},{value:12,label:'REB'},{value:9,label:'AST'}]}/>",
+  "description": "three stats in a row (e.g. PTS / REB / AST) with staggered count-up.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "PlayerStatLine",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "name",
+   "team?",
+   "stats",
+   "width?"
+  ],
+  "example": "<PlayerStatLine name=\"PLAYER NAME\" team=\"TEAM\" stats={[{k:'PTS',v:34},{k:'REB',v:12}]}/>",
+  "description": "box-score line for one player: name strip + 4–6 stat cells.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "TeamStatCompare",
+  "category": "Stats",
+  "file": "template/src/weekly/lib/stats.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "a",
+   "b",
+   "rows",
+   "width?"
+  ],
+  "example": "<TeamStatCompare a=\"HOME\" b=\"AWAY\" rows={[{label:'REB', a:52, b:38}]}/>",
+  "description": "mirrored bars for two teams over several categories (the leader per row gets the accent).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "Scoreboard",
+  "category": "Results",
+  "file": "template/src/weekly/lib/results.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "home",
+   "away",
+   "status?",
+   "competition?",
+   "width?"
+  ],
+  "example": "<Scoreboard home={{name:'HOME', score:112}} away={{name:'AWAY', score:108}} status=\"FINAL · OT\" competition=\"EUROLEAGUE\"/>",
+  "description": "animated final score: team names, rolling scores, status line (FINAL / FINAL · OT), winner in accent.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "WinLossBadge",
+  "category": "Results",
+  "file": "template/src/weekly/lib/results.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "result",
+   "record?",
+   "size?"
+  ],
+  "example": "<WinLossBadge result=\"W\" record=\"12-3\"/>",
+  "description": "W / L stamp with optional record text (\"W · 12-3\"). Loss uses white/grey (not red: red = defence errors only).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "OvertimeTag",
+  "category": "Results",
+  "file": "template/src/weekly/lib/results.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "periods?",
+   "label?"
+  ],
+  "example": "<OvertimeTag periods={2}/>",
+  "description": "small pulsing tag: OT, 2OT, 3OT… (attach next to a score).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "HistoricResult",
+  "category": "Results",
+  "file": "template/src/weekly/lib/results.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "kicker?",
+   "big",
+   "text?"
+  ],
+  "example": "<HistoricResult kicker=\"FIRST TIME SINCE\" big=\"1998\" text=\"Club reaches the final\"/>",
+  "description": "\"first time since 1998\"-style card: big year/number, kicker, statement.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "ResultsCompare",
+  "category": "Results",
+  "file": "template/src/weekly/lib/results.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "games",
+   "title?",
+   "width?"
+  ],
+  "example": "<ResultsCompare title=\"TONIGHT\" games={[{a:'AAA', as:101, b:'BBB', bs:99}]}/>",
+  "description": "list of several results (e.g. a night of games), each row a mini scoreboard.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "BracketProgress",
+  "category": "Results",
+  "file": "template/src/weekly/lib/results.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "rounds",
+   "reached",
+   "team?",
+   "width?"
+  ],
+  "example": "<BracketProgress team=\"CLUB\" rounds={['R16','QF','SF','FINAL']} reached={3}/>",
+  "description": "playoff path: rounds as columns, the featured team's path lights up round by round.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "CutoutPortrait",
+  "category": "Players",
+  "file": "template/src/weekly/lib/players.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "src?",
+   "frame?",
+   "fade?",
+   "w?",
+   "h?",
+   "focusY?"
+  ],
+  "example": "<CutoutPortrait src=\"weekly/ep002/cut/player.png\" frame=\"arch\"/>",
+  "description": "frame for a PNG cut-out with bottom fade mask (hides old-club jerseys) and optional accent arch/circle/rect.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "NameTag",
+  "category": "Players",
+  "file": "template/src/weekly/lib/players.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "first?",
+   "last",
+   "meta?",
+   "number?",
+   "accent?"
+  ],
+  "example": "<NameTag first=\"FIRST\" last=\"LASTNAME\" meta=\"CLUB · GUARD\" number={7}/>",
+  "description": "dynamic lower-third: first name small, LAST NAME big, meta line (team · position · number). Width adapts to the name.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "TeamTag",
+  "category": "Players",
+  "file": "template/src/weekly/lib/players.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "name",
+   "color?",
+   "record?"
+  ],
+  "example": "<TeamTag name=\"CLUB NAME\" color=\"#4A7BE0\" record=\"12-3\"/>",
+  "description": "compact team chip: colour swatch (team colour as a plain square, NO logo) + name + record.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "TransferArrow",
+  "category": "Players",
+  "file": "template/src/weekly/lib/players.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "from",
+   "to",
+   "status?",
+   "player?"
+  ],
+  "example": "<TransferArrow from=\"CLUB A\" to=\"CLUB B\" status=\"OFFICIAL\"/>",
+  "description": "FROM team → TO team with a travelling arrow (signings, trades). Status word under it.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "PlayerVsPlayer",
+  "category": "Players",
+  "file": "template/src/weekly/lib/players.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "a",
+   "b",
+   "statLabel?"
+  ],
+  "example": "<PlayerVsPlayer a={{name:'PLAYER A', stat:'31'}} b={{name:'PLAYER B', stat:'28'}} statLabel=\"PPG\"/>",
+  "description": "duel card: two cut-outs (or silhouettes) facing, names + one stat each, VS slam in the middle.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "NationalityFlag",
+  "category": "Players",
+  "file": "template/src/weekly/lib/players.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "code",
+   "label?",
+   "width?",
+   "showName?"
+  ],
+  "example": "<NationalityFlag code=\"ESP\"/>",
+  "description": "simplified SVG flag (22 nations, see flags.tsx FLAG_CODES) + country name; flag waves in with a skew.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "PositionTag",
+  "category": "Players",
+  "file": "template/src/weekly/lib/players.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "pos",
+   "height?"
+  ],
+  "example": "<PositionTag pos=\"PG\" height=\"1.91 m\"/>",
+  "description": "position chip: PG / SG / SF / PF / C with the full word, optional height.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "PlayerReveal",
+  "category": "Players",
+  "file": "template/src/weekly/lib/players.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "first?",
+   "last",
+   "meta?",
+   "number?",
+   "src?",
+   "frame?"
+  ],
+  "example": "<PlayerReveal src=\"weekly/ep002/cut/p.png\" first=\"FIRST\" last=\"LASTNAME\" meta=\"CLUB · GUARD\" number={7}/>",
+  "description": "hero player intro: accent slab wipes in, cut-out rises (bottom-faded), name tag slams IN FRONT.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "WorldMapPing",
+  "category": "Geography",
+  "file": "template/src/weekly/lib/geo.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "pings",
+   "view?",
+   "title?",
+   "width?"
+  ],
+  "example": "<WorldMapPing view=\"EUROPE\" pings={[{at:'MADRID'},{at:'BELGRADE'},{at:'ATHENS'}]} title=\"EUROLEAGUE NIGHT\"/>",
+  "description": "dotted map with staggered location pings (ripple + label).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "CountryHop",
+  "category": "Geography",
+  "file": "template/src/weekly/lib/geo.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "from",
+   "to",
+   "fromLabel?",
+   "toLabel?",
+   "view?",
+   "showKm?",
+   "width?"
+  ],
+  "example": "<CountryHop from=\"MELBOURNE\" to=\"MADRID\" fromLabel=\"NBL\" toLabel=\"ACB\"/>",
+  "description": "arc between two places with a travelling dot, end labels and the great-circle distance.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "CompetitionLocator",
+  "category": "Geography",
+  "file": "template/src/weekly/lib/geo.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "competition",
+   "view?",
+   "venues?",
+   "width?"
+  ],
+  "example": "<CompetitionLocator competition=\"NBL\" venues={['MELBOURNE','SYDNEY','PERTH']}/>",
+  "description": "competition chip + region map with its region highlighted in the competition accent and venue pings.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "Headline",
+  "category": "News",
+  "file": "template/src/weekly/lib/news.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "lines",
+   "kicker?",
+   "hl?",
+   "size?",
+   "align?",
+   "kickerColor?"
+  ],
+  "example": "<Headline kicker=\"NBA\" lines={['$15M FINE','FOR TANKING']} hl={['$15M']}/>",
+  "description": "big multi-line headline with per-line mask reveal; optional kicker and gold-highlighted word(s).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "BreakingBanner",
+  "category": "News",
+  "file": "template/src/weekly/lib/news.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "label?",
+   "text"
+  ],
+  "example": "<BreakingBanner label=\"OFFICIAL\" text=\"Club signs guard until 2028\"/>",
+  "description": "slab banner with label + scrolling-free headline (static text for legibility), slides in from left.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "NewsCounter",
+  "category": "News",
+  "file": "template/src/weekly/lib/news.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "n",
+   "total?",
+   "big?",
+   "label?"
+  ],
+  "example": "<NewsCounter n={3} total={8} big/>",
+  "description": "\"01/08\" story counter + pips (the Weekly chrome, standalone and themed).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "ProgressBar",
+  "category": "News",
+  "file": "template/src/weekly/lib/news.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "value?",
+   "dur?",
+   "ticks?",
+   "thick?",
+   "label?"
+  ],
+  "example": "<ProgressBar ticks={8} dur={2.4}/>",
+  "description": "episode/segment progress: thin line with optional chapter ticks; value 0..1 or driven by frame over `dur`.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "StoryTransition",
+  "category": "News",
+  "file": "template/src/weekly/lib/news.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "mode?",
+   "n?",
+   "competition?",
+   "dur?"
+  ],
+  "example": "<StoryTransition mode=\"slam\" n={4} competition=\"FIBA\"/>",
+  "description": "full-frame transition between stories: 'wipe' (diagonal accent slab), 'slam' (number slam + flash), 'bars' (venetian bars). Cover lasts ~0.7 s: place it centred on the cut.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "CategoryChip",
+  "category": "News",
+  "file": "template/src/weekly/lib/news.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "text?",
+   "competition?",
+   "color?",
+   "size?"
+  ],
+  "example": "<CategoryChip competition=\"EUROLEAGUE\"/>  <CategoryChip text=\"RECORD\"/>",
+  "description": "small rounded/slanted chip with competition accent or custom text (e.g. TRADE, INJURY UPDATE, RECORD).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "DateStamp",
+  "category": "News",
+  "file": "template/src/weekly/lib/news.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "main",
+   "sub?"
+  ],
+  "example": "<DateStamp main=\"DEC 14–20\" sub=\"2026\"/>",
+  "description": "week/date stamp: big day range + month/year, typewriter-free reveal. Pass already-formatted strings (no Date()).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "SourceLine",
+  "category": "News",
+  "file": "template/src/weekly/lib/news.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "text"
+  ],
+  "example": "<SourceLine text=\"Source: official box score\"/>",
+  "description": "discreet source / licence credit (honest attribution: \"Source: league release · Photo: Author, CC BY 4.0\"). Default position = Weekly credit slot (y 1318, inside the safe zone, above captions).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "FreezeFrame",
+  "category": "Editing",
+  "file": "template/src/weekly/lib/editing.tsx",
+  "props": [
+   "children",
+   "freezeAt?",
+   "label?",
+   "push?",
+   "at?"
+  ],
+  "example": "<FreezeFrame freezeAt={0.9} label=\"WATCH THE HELP\"><MyClip/></FreezeFrame>",
+  "description": "plays children, then at `freezeAt` s freezes them with a white flash, desaturation, corner brackets and a label.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "full-frame layer (AbsoluteFill); wraps/uses children or a plate",
+  "deterministic": true
+ },
+ {
+  "name": "Photo25D",
+  "category": "Editing",
+  "file": "template/src/weekly/lib/editing.tsx",
+  "props": [
+   "plate?",
+   "cut?",
+   "drift?",
+   "dur?",
+   "at?",
+   "title?",
+   "textBehind?",
+   "focus?"
+  ],
+  "example": "<Photo25D plate=\"weekly/ep2/img/a.jpg\" cut=\"weekly/ep2/cut/a.png\" drift={[-60,0]}/>",
+  "description": "2.5D layered parallax from a plate + a cut-out (same canvas): plate drifts slowly, cut-out faster, optional text layer in between. Lateral motion only (≤ 80 px), NO zoom.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "full-frame layer (AbsoluteFill); wraps/uses children or a plate",
+  "deterministic": true
+ },
+ {
+  "name": "MaskReveal",
+  "category": "Editing",
+  "file": "template/src/weekly/lib/editing.tsx",
+  "props": [
+   "children",
+   "shape?",
+   "origin?",
+   "dur?",
+   "at?",
+   "edge?"
+  ],
+  "example": "<MaskReveal shape=\"circle\" origin={[540,800]}><Plate/></MaskReveal>",
+  "description": "reveals children through an animated mask: 'circle' (iris from a point), 'diagonal', 'bars', 'up'.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "full-frame layer (AbsoluteFill); wraps/uses children or a plate",
+  "deterministic": true
+ },
+ {
+  "name": "TextBehindSubject",
+  "category": "Editing",
+  "file": "template/src/weekly/lib/editing.tsx",
+  "props": [
+   "text",
+   "plate?",
+   "cut?",
+   "at?",
+   "top?",
+   "size?"
+  ],
+  "example": "<TextBehindSubject text=\"MVP\" plate=\"…jpg\" cut=\"…png\"/>",
+  "description": "big word between the plate and the subject cut-out (magazine look). Use only when the word stays readable (the subject should cover ≤ 25 % of it; EP001 lesson: headlines that matter go IN FRONT).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "full-frame layer (AbsoluteFill); wraps/uses children or a plate",
+  "deterministic": true
+ },
+ {
+  "name": "SportsWipe",
+  "category": "Editing",
+  "file": "template/src/weekly/lib/editing.tsx",
+  "props": [
+   "a",
+   "b",
+   "cut?",
+   "dur?",
+   "at?"
+  ],
+  "example": "<SportsWipe a={<ShotA/>} b={<ShotB/>} cut={1.2}/>",
+  "description": "transition A → B with 3 slanted bands (accent, deep gold, navy) crossing the frame at `cut` s.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "full-frame layer (AbsoluteFill); wraps/uses children or a plate",
+  "deterministic": true
+ },
+ {
+  "name": "ControlledZoom",
+  "category": "Editing",
+  "file": "template/src/weekly/lib/editing.tsx",
+  "props": [
+   "children",
+   "from?",
+   "to?",
+   "focus?",
+   "start?",
+   "end?",
+   "at?",
+   "reticle?"
+  ],
+  "example": "<ControlledZoom from={1} to={1.25} focus={[0.5,0.35]} start={0.3} end={2}><Plate/></ControlledZoom>",
+  "description": "EXPLICIT zoom only (owner rule: no auto photo zoom). Scales children from `from` to `to` around `focus` between start and end s. Capped to 1.6; defaults from = to = 1 (no zoom) so nothing moves unless asked.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "full-frame layer (AbsoluteFill); wraps/uses children or a plate",
+  "deterministic": true
+ },
+ {
+  "name": "SelectiveFocus",
+  "category": "Editing",
+  "file": "template/src/weekly/lib/editing.tsx",
+  "props": [
+   "children",
+   "focus?",
+   "radius?",
+   "blur?",
+   "at?",
+   "label?"
+  ],
+  "example": "<SelectiveFocus focus={[540,900]} radius={280}><Plate/></SelectiveFocus>",
+  "description": "keeps a circle around `focus` sharp and blurs + darkens the rest (rack-focus in over 0.5 s).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "full-frame layer (AbsoluteFill); wraps/uses children or a plate",
+  "deterministic": true
+ },
+ {
+  "name": "LightSweep",
+  "category": "Editing",
+  "file": "template/src/weekly/lib/editing.tsx",
+  "props": [
+   "children",
+   "delay?",
+   "dur?",
+   "width?",
+   "at?",
+   "style?"
+  ],
+  "example": "<LightSweep><Display size={200}>MVP</Display></LightSweep>",
+  "description": "diagonal light band crossing children once (logo/title polish).",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "CompetitionBadge",
+  "category": "Competition themes",
+  "file": "template/src/weekly/lib/competition.tsx",
+  "props": [
+   "at?",
+   "x?",
+   "y?",
+   "scale?",
+   "style?",
+   "competition",
+   "sub?",
+   "width?"
+  ],
+  "example": "<CompetitionBadge competition=\"EUROLEAGUE\" sub=\"ROUND 16\"/>",
+  "description": "competition card: accent block with pattern, label (text only, no logo) and region line.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ },
+ {
+  "name": "CompetitionThemeBoard",
+  "category": "Competition themes",
+  "file": "template/src/weekly/lib/competition.tsx",
+  "props": [],
+  "example": "<CompetitionThemeBoard/>",
+  "description": "overview of all competition themes (accent, pattern, label) for reference / QA.",
+  "looks": [
+   "premium",
+   "fastbreak",
+   "global"
+  ],
+  "status": "v1 · gallery-verified (stills + MP4)",
+  "compatibility": "positioned overlay 1080×1920; safe zone 200–1560 px",
+  "deterministic": true
+ }
+]

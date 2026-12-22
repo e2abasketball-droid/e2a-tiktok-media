@@ -1,0 +1,345 @@
+[
+ {
+  "rule_id": "PR-001",
+  "rule": "State the episode's value in the first 3 s: one concrete, specific headline (name + number/result), no logo-only or 'welcome to' opener.",
+  "area": "hook",
+  "evidence_class": "hypothesis",
+  "sources": [
+   "AUD-P04",
+   "AUD-P03",
+   "AUD-S07",
+   "AUD-S32"
+  ],
+  "confidence": "medium",
+  "experiment_id": "EXP-001",
+  "measurable_metric": "reels_skip_rate (3 s); avg % watched"
+ },
+ {
+  "rule_id": "PR-002",
+  "rule": "Test opening with the single most spectacular story vs a 3-headline tease; keep the winner as format default only after >=4 episodes per arm.",
+  "area": "hook",
+  "evidence_class": "hypothesis",
+  "sources": [
+   "AUD-S07",
+   "AUD-S08",
+   "AUD-S10"
+  ],
+  "confidence": "low",
+  "experiment_id": "EXP-001",
+  "measurable_metric": "reels_skip_rate; avg % watched; sends per 1k views"
+ },
+ {
+  "rule_id": "PR-003",
+  "rule": "Teasers must name a specific, answerable gap ('who dropped 41 in Madrid?') and pay it off in the same video; no forward-referencing clickbait without payoff.",
+  "area": "hook",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S07",
+   "AUD-S08",
+   "AUD-S09"
+  ],
+  "confidence": "medium",
+  "experiment_id": "EXP-001",
+  "measurable_metric": "comments mentioning 'clickbait'; avg % watched; follows per 1k"
+ },
+ {
+  "rule_id": "PR-004",
+  "rule": "Default length 45-60 s with 5 stories; 77 s / 8 stories is a test arm, not the default, until retention data says otherwise.",
+  "area": "density",
+  "evidence_class": "hypothesis",
+  "sources": [
+   "AUD-S01",
+   "AUD-S06",
+   "AUD-S12",
+   "AUD-S32"
+  ],
+  "confidence": "low",
+  "experiment_id": "EXP-002",
+  "measurable_metric": "avg % watched; completion; sends+saves per 1k"
+ },
+ {
+  "rule_id": "PR-005",
+  "rule": "Mark each story boundary with a consistent segment marker (number card or sting <=0.5 s) so the system-paced video is chunked.",
+  "area": "structure",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S03",
+   "AUD-S01"
+  ],
+  "confidence": "medium",
+  "experiment_id": "EXP-003",
+  "measurable_metric": "retention curve drops at boundaries; avg % watched"
+ },
+ {
+  "rule_id": "PR-006",
+  "rule": "Story counter ('3/5') ON by default; A/B against no counter because it can also invite early exit.",
+  "area": "structure",
+  "evidence_class": "hypothesis",
+  "sources": [
+   "AUD-S03",
+   "AUD-S07"
+  ],
+  "confidence": "low",
+  "experiment_id": "EXP-003",
+  "measurable_metric": "retention at story 2->3 transition; avg % watched"
+ },
+ {
+  "rule_id": "PR-007",
+  "rule": "Put the strongest-visual or most shareable story first or last; never bury the best story in the middle (serial-position effects).",
+  "area": "structure",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S12"
+  ],
+  "confidence": "low",
+  "experiment_id": "EXP-002",
+  "measurable_metric": "per-story retention; comments per story"
+ },
+ {
+  "rule_id": "PR-008",
+  "rule": "Every on-screen stat appears exactly when the narrator says it, beside the related photo (temporal + spatial contiguity).",
+  "area": "visual",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S05",
+   "AUD-S01"
+  ],
+  "confidence": "high",
+  "experiment_id": null,
+  "measurable_metric": "QC check: offset narration-word vs graphic-in <= 0.25 s"
+ },
+ {
+  "rule_id": "PR-009",
+  "rule": "Highlight only ONE key element per story (gold for the key number/name); everything else neutral (signalling, coherence).",
+  "area": "visual",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S02",
+   "AUD-S01"
+  ],
+  "confidence": "high",
+  "experiment_id": "EXP-005",
+  "measurable_metric": "saves per 1k; comprehension quiz in comments/poll"
+ },
+ {
+  "rule_id": "PR-010",
+  "rule": "Images must literally show what is being said (the player/team named), not generic basketball B-roll.",
+  "area": "visual",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S11"
+  ],
+  "confidence": "medium",
+  "experiment_id": null,
+  "measurable_metric": "QC check: % of shots matching narrated entity"
+ },
+ {
+  "rule_id": "PR-011",
+  "rule": "On-screen text = short keywords/stat labels + minimal white subtitles (owner standard); never paragraphs of verbatim text over images.",
+  "area": "density",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S04",
+   "AUD-P04"
+  ],
+  "confidence": "medium",
+  "experiment_id": null,
+  "measurable_metric": "words on screen per second <= TikTok guide 5-10 wps"
+ },
+ {
+  "rule_id": "PR-012",
+  "rule": "Change the visual every ~2-4 s within a story but keep one visual idea at a time; no cuts that hide the stat before it can be read.",
+  "area": "pacing",
+  "evidence_class": "hypothesis",
+  "sources": [
+   "AUD-P04",
+   "AUD-S01"
+  ],
+  "confidence": "low",
+  "experiment_id": "EXP-005",
+  "measurable_metric": "retention curve smoothness; reels_skip_rate"
+ },
+ {
+  "rule_id": "PR-013",
+  "rule": "Narration baseline 160-180 wpm; test ~190-200 wpm only as an arm. No silence > ~2.9 s (owner rule).",
+  "area": "voice",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S13"
+  ],
+  "confidence": "medium",
+  "experiment_id": "EXP-004",
+  "measurable_metric": "avg % watched; comments asking 'what did he say'; STT wpm"
+ },
+ {
+  "rule_id": "PR-014",
+  "rule": "One continuous Nathaniel take per episode; recurring voice is the series' identity anchor before any visual presenter exists.",
+  "area": "voice",
+  "evidence_class": "brand_preference",
+  "sources": [
+   "AUD-S16",
+   "AUD-S30"
+  ],
+  "confidence": "medium",
+  "experiment_id": "EXP-009",
+  "measurable_metric": "follows per 1k across episodes"
+ },
+ {
+  "rule_id": "PR-015",
+  "rule": "Humour: at most one light, self-aware line per episode, never on facts, injuries, or player mockery; no satire of named people.",
+  "area": "humour",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S14",
+   "AUD-S15"
+  ],
+  "confidence": "medium",
+  "experiment_id": "EXP-006",
+  "measurable_metric": "sends per 1k; negative comment share"
+ },
+ {
+  "rule_id": "PR-016",
+  "rule": "No photoreal AI human presenter in the news segment. If a presenter is tested, use a clearly stylised E2A character for open/close only (<= 3 s each) and keep it off-screen during stats.",
+  "area": "presenter",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S18",
+   "AUD-S19",
+   "AUD-S20",
+   "AUD-S28",
+   "AUD-S29"
+  ],
+  "confidence": "medium",
+  "experiment_id": "EXP-007",
+  "measurable_metric": "avg % watched; follows per 1k; negative comments re 'AI'"
+ },
+ {
+  "rule_id": "PR-017",
+  "rule": "Frame production as human-edited with AI tools; follow platform-required AI labelling (owner rule 9 'unless required'); never claim AI-free if not true.",
+  "area": "presenter",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S21",
+   "AUD-S23",
+   "AUD-S25",
+   "AUD-P07"
+  ],
+  "confidence": "medium",
+  "experiment_id": null,
+  "measurable_metric": "compliance check; trust-related comments"
+ },
+ {
+  "rule_id": "PR-018",
+  "rule": "Each story gets a 1-line 'why it matters for you' (European tactic, rule, IQ takeaway) tying news to E2A's education identity.",
+  "area": "structure",
+  "evidence_class": "hypothesis",
+  "sources": [
+   "AUD-S10",
+   "AUD-S31"
+  ],
+  "confidence": "low",
+  "experiment_id": "EXP-010",
+  "measurable_metric": "saves per 1k; follows per 1k"
+ },
+ {
+  "rule_id": "PR-019",
+  "rule": "Prefer high-arousal positive stories (records, upsets, buzzer-beaters) and practically useful ones; low-arousal sad stories only when newsworthy.",
+  "area": "structure",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S10"
+  ],
+  "confidence": "high",
+  "experiment_id": null,
+  "measurable_metric": "sends per 1k by story type (tag stories)"
+ },
+ {
+  "rule_id": "PR-020",
+  "rule": "Tell at least one story as micro-narrative (character, obstacle, outcome) instead of a stat list.",
+  "area": "structure",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S31",
+   "AUD-S16"
+  ],
+  "confidence": "medium",
+  "experiment_id": "EXP-010",
+  "measurable_metric": "per-story retention"
+ },
+ {
+  "rule_id": "PR-021",
+  "rule": "CTA = specific send prompt naming a recipient ('send this to the teammate who...') in the last 3 s, alternating with a follow-for-next-week CTA; never both.",
+  "area": "cta",
+  "evidence_class": "hypothesis",
+  "sources": [
+   "AUD-P01",
+   "AUD-S10"
+  ],
+  "confidence": "low",
+  "experiment_id": "EXP-008",
+  "measurable_metric": "sends per 1k; follows per 1k"
+ },
+ {
+  "rule_id": "PR-022",
+  "rule": "Keep a fixed recurring skeleton (same open sting, numbering, day of week, title card 'E2A WEEKLY #NNN'); vary content, not format.",
+  "area": "structure",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S30",
+   "AUD-S16"
+  ],
+  "confidence": "medium",
+  "experiment_id": "EXP-009",
+  "measurable_metric": "follows per 1k trend; returning-viewer share if available"
+ },
+ {
+  "rule_id": "PR-023",
+  "rule": "Original synthesis only: own graphics, narration and analysis; no reposted clips/photos with only captions added.",
+  "area": "visual",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-P02"
+  ],
+  "confidence": "medium",
+  "experiment_id": null,
+  "measurable_metric": "originality checklist pass; non-follower reach share"
+ },
+ {
+  "rule_id": "PR-024",
+  "rule": "Prioritise European/Spanish basketball angle in story selection (brand bridge AUS<->Europe); NBA only with a Europe link.",
+  "area": "structure",
+  "evidence_class": "brand_preference",
+  "sources": [
+   "AUD-S16"
+  ],
+  "confidence": "low",
+  "experiment_id": "EXP-010",
+  "measurable_metric": "follows per 1k by story mix"
+ },
+ {
+  "rule_id": "PR-025",
+  "rule": "Judge every episode on per-1k-view sends, saves, follows and avg % watched vs the account's trailing median, never on likes or raw views.",
+  "area": "cta",
+  "evidence_class": "brand_preference",
+  "sources": [
+   "AUD-P01",
+   "AUD-P03"
+  ],
+  "confidence": "high",
+  "experiment_id": null,
+  "measurable_metric": "see METRICS_SPEC.md"
+ },
+ {
+  "rule_id": "PR-026",
+  "rule": "Accuracy first: every number sourced and dated in the episode sheet; influencers are seen as a misinformation risk, accuracy is a differentiator.",
+  "area": "structure",
+  "evidence_class": "evidence",
+  "sources": [
+   "AUD-S24",
+   "AUD-S26"
+  ],
+  "confidence": "medium",
+  "experiment_id": null,
+  "measurable_metric": "factual-correction comments per episode = 0"
+ }
+]

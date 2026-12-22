@@ -1,0 +1,202 @@
+[
+ {
+  "id": "SF-A",
+  "formula": "Context + surprise + consequence",
+  "template": "{context}. Then {surprise}. Now {consequence}.",
+  "word_range": {
+   "min": 18,
+   "max": 32
+  },
+  "best_categories": [
+   "results",
+   "upsets",
+   "standings",
+   "transfers"
+  ],
+  "example": "The league leaders had won eleven straight. Then a team from the bottom three beat them by twenty. Now the top spot is open again.",
+  "example_is_placeholder": true,
+  "rules": "Lead stories with standings impact.",
+  "duration_hint_s": {
+   "min": 6.9,
+   "max": 12.3
+  },
+  "duration_note": "Estimated at ~2.6 words/s narration; verify against the real take."
+ },
+ {
+  "id": "SF-B",
+  "formula": "Known name + unexpected fact",
+  "template": "{known_name} {verb} {unexpected_fact}.",
+  "word_range": {
+   "min": 10,
+   "max": 22
+  },
+  "best_categories": [
+   "star players",
+   "famous clubs",
+   "coaches"
+  ],
+  "example": "A former NBA All-Star just signed in a league most fans have never watched: Lithuania's second division.",
+  "example_is_placeholder": true,
+  "rules": "Recognisable subject; the fact must be verified and genuinely unexpected.",
+  "duration_hint_s": {
+   "min": 3.8,
+   "max": 8.5
+  },
+  "duration_note": "Estimated at ~2.6 words/s narration; verify against the real take."
+ },
+ {
+  "id": "SF-C",
+  "formula": "Result + short explanation",
+  "template": "{result}. The reason: {short_explanation}.",
+  "word_range": {
+   "min": 12,
+   "max": 24
+  },
+  "best_categories": [
+   "game results",
+   "playoff/series",
+   "cup finals"
+  ],
+  "example": "The champions lost at home. The reason: they made four of twenty-nine threes.",
+  "example_is_placeholder": true,
+  "rules": "Fast-format stories; explanation must be one verifiable factor.",
+  "duration_hint_s": {
+   "min": 4.6,
+   "max": 9.2
+  },
+  "duration_note": "Estimated at ~2.6 words/s narration; verify against the real take."
+ },
+ {
+  "id": "SF-D",
+  "formula": "Surprising claim + evidence",
+  "template": "{claim}. {evidence_1}. {evidence_2}.",
+  "word_range": {
+   "min": 16,
+   "max": 30
+  },
+  "best_categories": [
+   "records",
+   "stats",
+   "trends"
+  ],
+  "example": "This might be Europe's best defence in a decade. Eighty-one points allowed per 100 possessions. Nobody has gone lower since 2014.",
+  "example_is_placeholder": true,
+  "rules": "Claim must be hedged ('might be') unless the evidence proves it outright; show the source.",
+  "duration_hint_s": {
+   "min": 6.2,
+   "max": 11.5
+  },
+  "duration_note": "Estimated at ~2.6 words/s narration; verify against the real take."
+ },
+ {
+  "id": "SF-E",
+  "formula": "Question + answer",
+  "template": "{question}? {answer}.",
+  "word_range": {
+   "min": 10,
+   "max": 22
+  },
+  "best_categories": [
+   "tactics",
+   "rules",
+   "why-stories"
+  ],
+  "example": "Why did the referee wipe out that basket? A new rule: offensive goaltending can now be reviewed in the last two minutes.",
+  "example_is_placeholder": true,
+  "rules": "Rule changes and 'why' items; answer within 4 seconds of the question.",
+  "duration_hint_s": {
+   "min": 3.8,
+   "max": 8.5
+  },
+  "duration_note": "Estimated at ~2.6 words/s narration; verify against the real take."
+ },
+ {
+  "id": "SF-F",
+  "formula": "Comparison + meaning",
+  "template": "{subject} {comparison}. That means {meaning}.",
+  "word_range": {
+   "min": 16,
+   "max": 30
+  },
+  "best_categories": [
+   "performances",
+   "contracts",
+   "attendance"
+  ],
+  "example": "His three-point percentage is higher than last season's league leader. That means defences can no longer go under screens.",
+  "example_is_placeholder": true,
+  "rules": "Comparison must use the same metric and timeframe.",
+  "duration_hint_s": {
+   "min": 6.2,
+   "max": 11.5
+  },
+  "duration_note": "Estimated at ~2.6 words/s narration; verify against the real take."
+ },
+ {
+  "id": "SF-G",
+  "formula": "Light irony + fact",
+  "template": "{ironic_setup}. {fact}.",
+  "word_range": {
+   "min": 12,
+   "max": 26
+  },
+  "best_categories": [
+   "odd results",
+   "quirky records",
+   "culture"
+  ],
+  "example": "Defence wins championships, they say. Final score: 131 to 129, after two overtimes.",
+  "example_is_placeholder": true,
+  "rules": "Max 2 per episode; never on sensitive topics (see humour.json when_not).",
+  "duration_hint_s": {
+   "min": 4.6,
+   "max": 10.0
+  },
+  "duration_note": "Estimated at ~2.6 words/s narration; verify against the real take."
+ },
+ {
+  "id": "SF-H",
+  "formula": "Stat + historical context",
+  "template": "{stat}. {historical_context}.",
+  "word_range": {
+   "min": 14,
+   "max": 28
+  },
+  "best_categories": [
+   "milestones",
+   "records",
+   "rookies",
+   "veterans"
+  ],
+  "example": "Twenty assists in one game. The last player to do that in this competition did it in 2003.",
+  "example_is_placeholder": true,
+  "rules": "Historical context must be from an official stats source.",
+  "duration_hint_s": {
+   "min": 5.4,
+   "max": 10.8
+  },
+  "duration_note": "Estimated at ~2.6 words/s narration; verify against the real take."
+ },
+ {
+  "id": "SF-I",
+  "formula": "Story + tactical micro-lens (E2A extension)",
+  "template": "{result_sentence}. Watch {action}: {one_line_tactical_point}.",
+  "word_range": {
+   "min": 18,
+   "max": 34
+  },
+  "best_categories": [
+   "tactical moments",
+   "game-winners",
+   "coaching adjustments"
+  ],
+  "example": "The game-winner came from a corner three. Watch the screen before it: the defender had to choose, and chose wrong.",
+  "example_is_placeholder": true,
+  "rules": "E2A differentiation: one per episode, paired with a 3D illustration labelled as illustration; justified because no benchmarked recap account combines news with a drawn play.",
+  "duration_hint_s": {
+   "min": 6.9,
+   "max": 13.1
+  },
+  "duration_note": "Estimated at ~2.6 words/s narration; verify against the real take."
+ }
+]

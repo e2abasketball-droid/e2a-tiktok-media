@@ -1,0 +1,753 @@
+{
+ "checked_date": "2026-12-21",
+ "usage": "Respellings are suggestions for TTS input only (or as ElevenLabs pronunciation-dictionary alias rules). Subtitles and script-integrity references always keep the canonical spelling. Native pronunciations vs common English broadcast forms: owner decides per entry. Roster/team affiliations intentionally omitted (change often).",
+ "entries": [
+  {
+   "term": "Giannis Antetokounmpo",
+   "category": "player",
+   "tts_respelling": "YAH-nis an-teh-toh-KOON-boh",
+   "ipa": null,
+   "note": "Greek; 'kounmpo' = 'KOON-boh'",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Thanasis Antetokounmpo",
+   "category": "player",
+   "tts_respelling": "thah-NAH-sis an-teh-toh-KOON-boh",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Luka Dončić",
+   "category": "player",
+   "tts_respelling": "LOO-kah DON-chich",
+   "ipa": null,
+   "note": "č = ch",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Nikola Jokić",
+   "category": "player",
+   "tts_respelling": "NEE-koh-lah YOH-kich",
+   "ipa": null,
+   "note": "J = Y",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Victor Wembanyama",
+   "category": "player",
+   "tts_respelling": "veek-TOR wem-bahn-YAH-mah",
+   "ipa": null,
+   "note": "French first name",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Alperen Şengün",
+   "category": "player",
+   "tts_respelling": "ahl-peh-REN shen-GOON",
+   "ipa": null,
+   "note": "Ş = sh",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Domantas Sabonis",
+   "category": "player",
+   "tts_respelling": "doh-MAHN-tahs sah-BOH-nis",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Jonas Valančiūnas",
+   "category": "player",
+   "tts_respelling": "YOH-nahs vah-lahn-CHOO-nahs",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Bogdan Bogdanović",
+   "category": "player",
+   "tts_respelling": "BOG-dahn bog-DAH-noh-vich",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Nikola Vučević",
+   "category": "player",
+   "tts_respelling": "NEE-koh-lah VOO-cheh-vich",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Kristaps Porziņģis",
+   "category": "player",
+   "tts_respelling": "KRIS-tahps por-ZING-gis",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Dennis Schröder",
+   "category": "player",
+   "tts_respelling": "DEN-is SHRUH-der",
+   "ipa": null,
+   "note": "ö",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Franz Wagner",
+   "category": "player",
+   "tts_respelling": "FRAHNTS VAHG-ner",
+   "ipa": null,
+   "note": "German W = V",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Moritz Wagner",
+   "category": "player",
+   "tts_respelling": "MOH-rits VAHG-ner",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Rudy Gobert",
+   "category": "player",
+   "tts_respelling": "roo-DEE goh-BAIR",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Evan Fournier",
+   "category": "player",
+   "tts_respelling": "EH-vahn foor-NYAY",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Lauri Markkanen",
+   "category": "player",
+   "tts_respelling": "LOW-ree MARK-kah-nen",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Jusuf Nurkić",
+   "category": "player",
+   "tts_respelling": "YOO-soof NOOR-kich",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Shai Gilgeous-Alexander",
+   "category": "player",
+   "tts_respelling": "SHAY GIL-jus al-ig-ZAN-der",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Santi Aldama",
+   "category": "player",
+   "tts_respelling": "SAHN-tee ahl-DAH-mah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Usman Garuba",
+   "category": "player",
+   "tts_respelling": "OOS-mahn gah-ROO-bah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Hugo González",
+   "category": "player",
+   "tts_respelling": "OO-goh gon-THAH-leth",
+   "ipa": null,
+   "note": "Castilian; 'gon-SAH-les' in US broadcasts — owner to choose",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Josh Giddey",
+   "category": "player",
+   "tts_respelling": "JOSH GID-ee",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Dyson Daniels",
+   "category": "player",
+   "tts_respelling": "DY-sun DAN-yels",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Facundo Campazzo",
+   "category": "player",
+   "tts_respelling": "fah-KOON-doh kahm-PAH-soh",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Sergio Llull",
+   "category": "player",
+   "tts_respelling": "SEHR-hyoh YOOL",
+   "ipa": null,
+   "note": "Ll = Y (Catalan/Spanish)",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Walter Tavares",
+   "category": "player",
+   "tts_respelling": "WAHL-ter tah-VAH-res",
+   "ipa": null,
+   "note": "Cape Verdean",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Vasilije Micić",
+   "category": "player",
+   "tts_respelling": "vah-SEE-lee-yeh MEE-chich",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Kostas Sloukas",
+   "category": "player",
+   "tts_respelling": "KOS-tahs SLOO-kahs",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Mathias Lessort",
+   "category": "player",
+   "tts_respelling": "mah-TEE-ahs leh-SOR",
+   "ipa": null,
+   "note": "silent t",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Nikola Mirotić",
+   "category": "player",
+   "tts_respelling": "NEE-koh-lah MEE-roh-tich",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Willy Hernangómez",
+   "category": "player",
+   "tts_respelling": "WIL-ee air-nahn-GOH-meth",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Juancho Hernangómez",
+   "category": "player",
+   "tts_respelling": "HWAHN-choh air-nahn-GOH-meth",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Dario Šarić",
+   "category": "player",
+   "tts_respelling": "DAH-ree-oh SHAH-rich",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Nikola Milutinov",
+   "category": "player",
+   "tts_respelling": "NEE-koh-lah mee-LOO-tee-nov",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Tadas Sedekerskis",
+   "category": "player",
+   "tts_respelling": "TAH-dahs seh-deh-KER-skis",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Matthew Dellavedova",
+   "category": "player",
+   "tts_respelling": "MATH-yoo del-ah-veh-DOH-vah",
+   "ipa": null,
+   "note": "Australian",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "A'ja Wilson",
+   "category": "player",
+   "tts_respelling": "AH-zhah WIL-sun",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Satou Sabally",
+   "category": "player",
+   "tts_respelling": "sah-TOO sah-BAH-lee",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Nneka Ogwumike",
+   "category": "player",
+   "tts_respelling": "NEH-kah oh-GWOO-mih-kay",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Ezi Magbegor",
+   "category": "player",
+   "tts_respelling": "EH-zee mag-BEG-or",
+   "ipa": null,
+   "note": "Australian",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Marine Johannès",
+   "category": "player",
+   "tts_respelling": "mah-REEN zhoh-AH-ness",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Kamilla Cardoso",
+   "category": "player",
+   "tts_respelling": "kah-MEE-lah kar-DOH-soh",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Šarūnas Jasikevičius",
+   "category": "coach",
+   "tts_respelling": "shah-ROO-nahs yah-sih-KEH-vih-chus",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Željko Obradović",
+   "category": "coach",
+   "tts_respelling": "ZHEL-koh oh-BRAH-doh-vich",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Ergin Ataman",
+   "category": "coach",
+   "tts_respelling": "er-GEEN ah-tah-MAHN",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Georgios Bartzokas",
+   "category": "coach",
+   "tts_respelling": "YOR-gos bart-ZOH-kahs",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Dimitris Itoudis",
+   "category": "coach",
+   "tts_respelling": "dee-MEE-tris ee-TOO-dis",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Joan Peñarroya",
+   "category": "coach",
+   "tts_respelling": "zhoo-AHN peh-nyah-ROY-ah",
+   "ipa": null,
+   "note": "Catalan Joan",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Chus Mateo",
+   "category": "coach",
+   "tts_respelling": "CHOOS mah-TEH-oh",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Pablo Laso",
+   "category": "coach",
+   "tts_respelling": "PAH-bloh LAH-soh",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Vassilis Spanoulis",
+   "category": "coach",
+   "tts_respelling": "vah-SEE-lis spah-NOO-lis",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Crvena Zvezda",
+   "category": "team",
+   "tts_respelling": "TSER-veh-nah ZVEZ-dah",
+   "ipa": null,
+   "note": "Red Star Belgrade",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Partizan",
+   "category": "team",
+   "tts_respelling": "PAR-tee-zahn",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Žalgiris Kaunas",
+   "category": "team",
+   "tts_respelling": "ZHAHL-gih-ris KOW-nahs",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Fenerbahçe",
+   "category": "team",
+   "tts_respelling": "feh-NEHR-bah-cheh",
+   "ipa": null,
+   "note": "ç = ch",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Anadolu Efes",
+   "category": "team",
+   "tts_respelling": "ah-nah-DOH-loo EH-fes",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Panathinaikos",
+   "category": "team",
+   "tts_respelling": "pah-nah-thee-nah-ee-KOS",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Olympiacos",
+   "category": "team",
+   "tts_respelling": "oh-lim-bee-ah-KOS",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Baskonia",
+   "category": "team",
+   "tts_respelling": "bahs-KOH-nyah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Vitoria-Gasteiz",
+   "category": "city",
+   "tts_respelling": "vee-TOR-yah gahs-TAYTH",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Unicaja Málaga",
+   "category": "team",
+   "tts_respelling": "oo-nee-KAH-hah MAH-lah-gah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Olimpia Milano",
+   "category": "team",
+   "tts_respelling": "oh-LEEM-pyah mee-LAH-noh",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Virtus Bologna",
+   "category": "team",
+   "tts_respelling": "VEER-toos boh-LOH-nyah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Bayern München",
+   "category": "team",
+   "tts_respelling": "BY-ern MUN-shen",
+   "ipa": null,
+   "note": "English 'Munich' also fine",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Maccabi Tel Aviv",
+   "category": "team",
+   "tts_respelling": "mah-KAH-bee tel ah-VEEV",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Hapoel Tel Aviv",
+   "category": "team",
+   "tts_respelling": "hah-poh-EL tel ah-VEEV",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "LDLC ASVEL Villeurbanne",
+   "category": "team",
+   "tts_respelling": "AHZ-vel vee-ler-BAHN",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Budućnost",
+   "category": "team",
+   "tts_respelling": "BOO-dooch-nost",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Cedevita Olimpija Ljubljana",
+   "category": "team",
+   "tts_respelling": "tseh-deh-VEE-tah oh-LEEM-pee-yah lyoo-BLYAH-nah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Joventut Badalona",
+   "category": "team",
+   "tts_respelling": "zhoo-ven-TOOT bah-dah-LOH-nah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Lenovo Tenerife",
+   "category": "team",
+   "tts_respelling": "teh-neh-REE-feh",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Gran Canaria",
+   "category": "team",
+   "tts_respelling": "GRAHN kah-NAH-ree-ah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Zaragoza",
+   "category": "city",
+   "tts_respelling": "thah-rah-GOH-thah",
+   "ipa": null,
+   "note": "English 'zah-rah-GOH-zah' acceptable — owner to choose",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Kaunas",
+   "category": "city",
+   "tts_respelling": "KOW-nahs",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Piraeus",
+   "category": "city",
+   "tts_respelling": "pie-REE-us",
+   "ipa": null,
+   "note": "English form",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Istanbul",
+   "category": "city",
+   "tts_respelling": "IS-tan-bool",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Liga Endesa",
+   "category": "competition",
+   "tts_respelling": "LEE-gah en-DEH-sah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "ACB",
+   "category": "competition",
+   "tts_respelling": "ah-theh-BEH",
+   "ipa": null,
+   "note": "Spanish letters; English 'A-C-B' acceptable",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "FIBA",
+   "category": "competition",
+   "tts_respelling": "FEE-bah",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "EuroLeague",
+   "category": "competition",
+   "tts_respelling": "YOO-roh-leeg",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "EuroCup",
+   "category": "competition",
+   "tts_respelling": "YOO-roh-kup",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  },
+  {
+   "term": "Lega Basket Serie A",
+   "category": "competition",
+   "tts_respelling": "LEH-gah BAS-ket SEH-ree-eh AH",
+   "ipa": null,
+   "note": "",
+   "status": "to verify by ear",
+   "alias_rule_candidate": true
+  }
+ ]
+}

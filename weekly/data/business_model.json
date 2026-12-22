@@ -1,0 +1,419 @@
+{
+ "version": 1,
+ "generated": "2026-12-21",
+ "currency_note": "Vendor prices in USD as listed; E2A revenue fields in AUD; no FX conversion applied.",
+ "labels": {
+  "hypothesis": "assumption to test; replace with measured data",
+  "third_party_estimate": "price/figure published by a vendor or third party, read on the date shown",
+  "measured": "observed in E2A's own production/analytics"
+ },
+ "privacy": "Public repo: owner prices, margins, plan amounts and revenue actuals must be stored privately (e.g. /mnt/project-files), not here.",
+ "production_costs": [
+  {
+   "id": "C01",
+   "variable": "claude_plan_monthly",
+   "value": null,
+   "unit": "USD/month",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Fixed cost, already paid for E2A's wider work; marginal cost per episode ≈ 0. Amount is owner data, not stored in the public repo."
+  },
+  {
+   "id": "C02",
+   "variable": "elevenlabs_voice_credits_per_episode",
+   "value": 600,
+   "unit": "credits/episode",
+   "range_low": 450,
+   "range_high": 900,
+   "source": "EP001 actual (owner/coordinator report)",
+   "label": "measured",
+   "note": "One continuous Nathaniel take (rule 8). Range covers FAST↔EXTENDED formats (hypothesis)."
+  },
+  {
+   "id": "C03",
+   "variable": "elevenlabs_music_credits_per_episode",
+   "value": 600,
+   "unit": "credits/episode",
+   "range_low": 0,
+   "range_high": 900,
+   "source": "EP001 actual (owner/coordinator report)",
+   "label": "measured",
+   "note": "Low end 0 = reuse an approved bed from a previous episode."
+  },
+  {
+   "id": "C04",
+   "variable": "elevenlabs_scribe_credits_per_episode",
+   "value": null,
+   "unit": "credits/episode",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Small; when connected from the TTS node in the same flow it was 0 cr (CLAUDE.md pipeline note). The master's last-10 s STT costs a few credits. Measure on EP002."
+  },
+  {
+   "id": "C05",
+   "variable": "elevenlabs_image_or_avatar_credits_per_episode",
+   "value": 0,
+   "unit": "credits/episode",
+   "range_low": 0,
+   "range_high": 5000,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Optional; 0 in the base plan. Upper bound is a placeholder until a quote is made with estimate_only=true (paid generation needs owner approval)."
+  },
+  {
+   "id": "C06",
+   "variable": "elevenlabs_usd_per_credit_creator",
+   "value": 0.0001818,
+   "unit": "USD/credit",
+   "range_low": null,
+   "range_high": null,
+   "source": "elevenlabs.io/pricing (vendor list price read via web-search snippet 2026-12-21; re-check)",
+   "label": "third_party_estimate",
+   "note": "Creator $22/mo for 121k credits; marginal value only if the plan has spare credits."
+  },
+  {
+   "id": "C07",
+   "variable": "elevenlabs_usd_per_credit_pro",
+   "value": 0.000165,
+   "unit": "USD/credit",
+   "range_low": null,
+   "range_high": null,
+   "source": "elevenlabs.io/pricing (vendor list price read via web-search snippet 2026-12-21; re-check)",
+   "label": "third_party_estimate",
+   "note": "Pro $99/mo for 600k credits."
+  },
+  {
+   "id": "C08",
+   "variable": "elevenlabs_plan_monthly",
+   "value": null,
+   "unit": "USD/month",
+   "range_low": 6,
+   "range_high": 99,
+   "source": "elevenlabs.io/pricing (vendor list price read via web-search snippet 2026-12-21; re-check)",
+   "label": "third_party_estimate",
+   "note": "E2A's actual plan not stated here (owner data). Range = Starter $6 to Pro $99 list prices."
+  },
+  {
+   "id": "C09",
+   "variable": "human_review_hours_per_episode",
+   "value": 3,
+   "unit": "hours/episode",
+   "range_low": 2,
+   "range_high": 6,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Fact-check gate + approval + publish checks. Measure from EP002 onward with the job log."
+  },
+  {
+   "id": "C10",
+   "variable": "human_hourly_cost",
+   "value": null,
+   "unit": "USD/hour",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Owner data; not stored in public repo."
+  },
+  {
+   "id": "C11",
+   "variable": "remotion_licence_monthly",
+   "value": 0,
+   "unit": "USD/month",
+   "range_low": 0,
+   "range_high": 100,
+   "source": "remotion.dev/docs/license (snippet 2026-12-21)",
+   "label": "third_party_estimate",
+   "note": "0 if E2A has ≤3 people (free licence); else Company Licence min $100/mo or $25/creator seat. Owner must confirm."
+  },
+  {
+   "id": "C12",
+   "variable": "data_api_monthly",
+   "value": 0,
+   "unit": "USD/month",
+   "range_low": 0,
+   "range_high": 25,
+   "source": "balldontlie.io / api-sports.io (snippets 2026-12-21)",
+   "label": "third_party_estimate",
+   "note": "Base = free tiers. High = e.g. one BALLDONTLIE league ALL-STAR ($9.99) + API-Basketball Pro (~$10–15). Only after owner approval."
+  },
+  {
+   "id": "C13",
+   "variable": "render_compute_cost_per_episode",
+   "value": 0,
+   "unit": "USD/episode",
+   "range_low": 0,
+   "range_high": 0,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Rendered in the existing Claude Code cloud container; no separate compute bill assumed."
+  },
+  {
+   "id": "C14",
+   "variable": "episodes_per_month",
+   "value": 4.33,
+   "unit": "episodes/month",
+   "range_low": 4,
+   "range_high": 4.33,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Weekly cadence."
+  }
+ ],
+ "derived_costs": {
+  "elevenlabs_credits_per_episode_base": {
+   "value": 1200,
+   "formula": "C02+C03+C05",
+   "label": "measured",
+   "note": "voice+music measured on EP001; optional image/avatar=0"
+  },
+  "elevenlabs_credits_per_month_base": {
+   "value": 5196,
+   "formula": "(C02+C03+C05)*C14",
+   "label": "hypothesis"
+  },
+  "elevenlabs_usd_per_episode_marginal_creator": {
+   "value": 0.218,
+   "formula": "(C02+C03)*C06",
+   "label": "third_party_estimate",
+   "note": "≈0.22 USD; only matters if the plan runs out of credits"
+  },
+  "elevenlabs_usd_per_episode_marginal_pro": {
+   "value": 0.198,
+   "formula": "(C02+C03)*C07",
+   "label": "third_party_estimate"
+  },
+  "share_of_creator_plan_credits_per_month": {
+   "value": 0.043,
+   "formula": "(C02+C03)*C14/121000",
+   "label": "hypothesis",
+   "note": "≈4 % of a Creator plan's monthly credits"
+  },
+  "dominant_cost": "human review time (C09×C10), not credits"
+ },
+ "revenue_variables": [
+  {
+   "id": "R01",
+   "variable": "views_per_episode",
+   "value": null,
+   "unit": "views/episode",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "UNKNOWN until EP001–EP004 are measured via Metricool. Scenario values below are placeholders, not forecasts."
+  },
+  {
+   "id": "R02",
+   "variable": "views_per_episode_conservative",
+   "value": 5000,
+   "unit": "views/episode",
+   "range_low": 2000,
+   "range_high": 8000,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Placeholder (~7 % of 72k IG followers)."
+  },
+  {
+   "id": "R03",
+   "variable": "views_per_episode_base",
+   "value": 15000,
+   "unit": "views/episode",
+   "range_low": 8000,
+   "range_high": 25000,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Placeholder."
+  },
+  {
+   "id": "R04",
+   "variable": "views_per_episode_upside",
+   "value": 50000,
+   "unit": "views/episode",
+   "range_low": 25000,
+   "range_high": 150000,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Placeholder (non-follower reach via Reels/TikTok/Shorts distribution)."
+  },
+  {
+   "id": "R05",
+   "variable": "link_ctr_learn",
+   "value": 0.003,
+   "unit": "clicks/view",
+   "range_low": 0.001,
+   "range_high": 0.008,
+   "source": null,
+   "label": "hypothesis",
+   "note": "E2A Learn end card + link-in-bio. No benchmark used; measure with UTM."
+  },
+  {
+   "id": "R06",
+   "variable": "learn_conversion_rate",
+   "value": 0.02,
+   "unit": "purchases/click",
+   "range_low": 0.005,
+   "range_high": 0.05,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Placeholder; replace with E2A Learn's own funnel data (owner)."
+  },
+  {
+   "id": "R07",
+   "variable": "learn_avg_order_value",
+   "value": null,
+   "unit": "AUD/purchase",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Owner data; keep out of public repo (store privately)."
+  },
+  {
+   "id": "R08",
+   "variable": "studio_enquiries_per_quarter",
+   "value": 1,
+   "unit": "enquiries/quarter",
+   "range_low": 0,
+   "range_high": 3,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Attributable B2B enquiries (option D)."
+  },
+  {
+   "id": "R09",
+   "variable": "studio_close_rate",
+   "value": null,
+   "unit": "ratio",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Owner data."
+  },
+  {
+   "id": "R10",
+   "variable": "studio_project_value",
+   "value": null,
+   "unit": "AUD/project",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Owner data; never in public repo."
+  },
+  {
+   "id": "R11",
+   "variable": "tour_enquiries_per_quarter",
+   "value": null,
+   "unit": "enquiries/quarter",
+   "range_low": 0,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Option E; only when a tour runs and consent is approved."
+  },
+  {
+   "id": "R12",
+   "variable": "series_sponsor_fee",
+   "value": null,
+   "unit": "AUD/episode",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "NOT ESTIMATED: no public rate used and nobody contacted. Price discovery by owner after 12 measured episodes."
+  },
+  {
+   "id": "R13",
+   "variable": "segment_sponsor_fee",
+   "value": null,
+   "unit": "AUD/episode",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "NOT ESTIMATED (as R12)."
+  },
+  {
+   "id": "R14",
+   "variable": "licensing_fee_per_institution",
+   "value": null,
+   "unit": "AUD/year",
+   "range_low": null,
+   "range_high": null,
+   "source": null,
+   "label": "hypothesis",
+   "note": "NOT ESTIMATED; set after pilots (option F)."
+  },
+  {
+   "id": "R15",
+   "variable": "sponsor_card_retention_drop",
+   "value": null,
+   "unit": "percentage points",
+   "range_low": 0,
+   "range_high": 10,
+   "source": null,
+   "label": "hypothesis",
+   "note": "Go/no-go metric for A/B: ≤5 pts acceptable, >10 pts = no-go."
+  }
+ ],
+ "revenue_scenarios": [
+  {
+   "name": "conservative",
+   "inputs": {
+    "views_per_episode": 5000,
+    "link_ctr_learn": "R05",
+    "learn_conversion_rate": "R06",
+    "episodes_per_month": "C14"
+   },
+   "outputs": {
+    "learn_clicks_per_month": 65,
+    "learn_purchases_per_month": 1.3,
+    "learn_revenue_per_month": "= purchases × R07 (owner value required)",
+    "studio_revenue_per_quarter": "= R08 × R09 × R10 (owner values required)",
+    "sponsor_revenue": "0 during episodes 1–12 by design; then R12/R13 (not estimated)"
+   },
+   "label": "hypothesis"
+  },
+  {
+   "name": "base",
+   "inputs": {
+    "views_per_episode": 15000,
+    "link_ctr_learn": "R05",
+    "learn_conversion_rate": "R06",
+    "episodes_per_month": "C14"
+   },
+   "outputs": {
+    "learn_clicks_per_month": 195,
+    "learn_purchases_per_month": 3.9,
+    "learn_revenue_per_month": "= purchases × R07 (owner value required)",
+    "studio_revenue_per_quarter": "= R08 × R09 × R10 (owner values required)",
+    "sponsor_revenue": "0 during episodes 1–12 by design; then R12/R13 (not estimated)"
+   },
+   "label": "hypothesis"
+  },
+  {
+   "name": "upside",
+   "inputs": {
+    "views_per_episode": 50000,
+    "link_ctr_learn": "R05",
+    "learn_conversion_rate": "R06",
+    "episodes_per_month": "C14"
+   },
+   "outputs": {
+    "learn_clicks_per_month": 650,
+    "learn_purchases_per_month": 13.0,
+    "learn_revenue_per_month": "= purchases × R07 (owner value required)",
+    "studio_revenue_per_quarter": "= R08 × R09 × R10 (owner values required)",
+    "sponsor_revenue": "0 during episodes 1–12 by design; then R12/R13 (not estimated)"
+   },
+   "label": "hypothesis"
+  }
+ ],
+ "update_rule": "After each episode, add measured views/CTR from Metricool (label=measured) and recompute; after EP004 replace R02–R04 placeholders with measured median ± IQR."
+}

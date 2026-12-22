@@ -1,0 +1,80 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/cost_record/v1",
+ "title": "cost_record",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "record_id",
+  "episode_id",
+  "item",
+  "unit",
+  "quantity",
+  "basis"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "record_id": {
+   "type": "string"
+  },
+  "episode_id": {
+   "type": "string"
+  },
+  "step": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "item": {
+   "enum": [
+    "voice",
+    "music",
+    "stt",
+    "avatar",
+    "images",
+    "render",
+    "other"
+   ]
+  },
+  "provider": {
+   "type": "string"
+  },
+  "unit": {
+   "enum": [
+    "credits",
+    "eur",
+    "usd",
+    "seconds",
+    "images"
+   ]
+  },
+  "quantity": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "basis": {
+   "enum": [
+    "measured",
+    "estimate",
+    "unknown"
+   ]
+  },
+  "approval_ref": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "timestamp": {
+   "type": "string"
+  },
+  "note": {
+   "type": "string"
+  }
+ }
+}

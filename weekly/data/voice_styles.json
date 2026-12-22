@@ -1,0 +1,173 @@
+{
+ "house_rules": {
+  "voice_id": "9rR45HW0vcBmpCbkc4m9",
+  "voice_name": "Nathaniel",
+  "model_id": "eleven_v4",
+  "generations_count": 1,
+  "voice_settings": "NONE — never pass stability/similarity/style (owner rule)",
+  "guards_from_tools_narrator_py": {
+   "max_tags_per_take": 2,
+   "max_words_per_tag": 12,
+   "forbidden": [
+    "[pause]",
+    "[long pause]",
+    "...",
+    "line breaks",
+    "SSML <break>"
+   ],
+   "format": "one continuous paragraph"
+  },
+  "real_controls": [
+   "inline audio tags in [brackets] (eleven_v3/v4; free-form natural language, a tag holds until the next tag)",
+   "punctuation (full stop = short reset, comma = flow, question mark = rising, exclamation = energy)",
+   "sentence length and word order (short = fast/punchy, long = flowing)",
+   "CAPS on at most one word per sentence for stress",
+   "pronunciation dictionaries (alias + phoneme rules; eleven_v4 per docs) or respelling"
+  ],
+  "official_tag_examples": {
+   "emotion": [
+    "[excited]",
+    "[playful]",
+    "[curious]",
+    "[peaceful]",
+    "[tired]",
+    "[anxious]",
+    "[mad]"
+   ],
+   "reactions": [
+    "[laughs]",
+    "[laughs harder]",
+    "[starts laughing]",
+    "[sighs]",
+    "[gasps]",
+    "[clears throat]",
+    "[exhales]"
+   ],
+   "custom": "plain-language combos e.g. [tense, cautious]",
+   "delivery_used_in_E2A": [
+    "[urgent]",
+    "[intriguing, confident]",
+    "[fast]",
+    "[building suspense]",
+    "[measured, confident]",
+    "[excited]",
+    "[calm, authoritative]",
+    "[punchy]"
+   ]
+  },
+  "sources": [
+   "https://elevenlabs.io/blog/elevenlabs-audio-tags-list",
+   "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+   "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4"
+  ],
+  "checked_date": "2026-12-21"
+ },
+ "styles": [
+  {
+   "id": "S1_high_energy_news",
+   "name": "High-energy sports news",
+   "opening_tag": "[excited, fast-paced sports news]",
+   "optional_second_tag": "[calm, authoritative] (final line only)",
+   "text_rules": [
+    "sentences 5–10 words",
+    "verbs first",
+    "numbers as words for TTS ('thirty-one points') unless STT check prefers digits",
+    "exclamation max 2 per script"
+   ],
+   "sample": "[excited, fast-paced sports news] Week twelve, and Europe went wild. Real Madrid lost at home. Žalgiris won in Istanbul. And one rookie scored THIRTY. Here is everything that mattered.",
+   "sample_note": "Illustrative text only — not real results; never publish sample facts."
+  },
+  {
+   "id": "S2_funny_analyst",
+   "name": "Funny basketball analyst",
+   "opening_tag": "[playful, dry humour]",
+   "optional_second_tag": "[laughs] once, at the joke punchline",
+   "text_rules": [
+    "setup sentence + short punchline",
+    "self-deprecating, never mocking a player",
+    "rhetorical questions"
+   ],
+   "sample": "[playful, dry humour] Jokić passed the ball behind his back, without looking, to a teammate who also was not looking. Somehow it worked. [laughs] Basketball is a science, apparently.",
+   "sample_note": "Illustrative text only — not real results; never publish sample facts."
+  },
+  {
+   "id": "S3_young_journalist",
+   "name": "Professional young journalist",
+   "opening_tag": "[confident, clear news delivery]",
+   "optional_second_tag": null,
+   "text_rules": [
+    "subject–verb–object",
+    "attribution words ('according to the club')",
+    "neutral adjectives",
+    "no exclamations"
+   ],
+   "sample": "[confident, clear news delivery] Panathinaikos confirmed on Tuesday that their starting centre will miss four weeks. The club expects him back before the Final Four race tightens.",
+   "sample_note": "Illustrative text only — not real results; never publish sample facts."
+  },
+  {
+   "id": "S4_curious_storyteller",
+   "name": "Curious storyteller",
+   "opening_tag": "[curious, intriguing]",
+   "optional_second_tag": "[warm] for the conclusion",
+   "text_rules": [
+    "open with a question",
+    "longer flowing sentences with commas",
+    "reveal at sentence end"
+   ],
+   "sample": "[curious, intriguing] What happens when a twenty-year-old from Kaunas takes the last shot in a sold-out arena, down one, with the whole country watching? This week, we found out.",
+   "sample_note": "Illustrative text only — not real results; never publish sample facts."
+  },
+  {
+   "id": "S5_fast_international_recap",
+   "name": "Fast international recap",
+   "opening_tag": "[fast, punchy]",
+   "optional_second_tag": null,
+   "text_rules": [
+    "one fact per sentence, 4–8 words",
+    "place names lead ('In Belgrade,')",
+    "rhythm of three"
+   ],
+   "sample": "[fast, punchy] In Belgrade, Zvezda held on. In Málaga, Unicaja stunned Barça. In Sydney, the Kings kept rolling. Three cities, one wild week.",
+   "sample_note": "Illustrative text only — not real results; never publish sample facts."
+  }
+ ],
+ "intent_map": {
+  "HOOK": {
+   "tag": "opening tag of the take (style-specific)",
+   "text": "short, surprising fact first; one CAPS word max"
+  },
+  "RECORD": {
+   "tag": "none (inherit) — or the one optional second tag if it is the climax",
+   "text": "build with two short sentences, number last: 'Nobody had done it. Until now. Forty-one points.'"
+  },
+  "STATISTIC": {
+   "tag": "none",
+   "text": "number spelled as spoken, unit right after, then context in a short sentence"
+  },
+  "TRANSITION": {
+   "tag": "none",
+   "text": "place/time lead-in ('Meanwhile in Athens,'); full stop resets without silence"
+  },
+  "HUMOR": {
+   "tag": "[laughs] only if still within 2-tag budget; else wording only",
+   "text": "setup + 3–5 word punchline"
+  },
+  "IMPORTANT_NEWS": {
+   "tag": "none or [serious] as the second tag for injury/sensitive news",
+   "text": "plain verbs, attribution, no exclamation"
+  },
+  "CONCLUSION": {
+   "tag": "optional second tag e.g. [calm, authoritative] / [warm]",
+   "text": "one-line takeaway + CTA; falling intonation (full stop)"
+  }
+ },
+ "continuity_rules": [
+  "One voice (Nathaniel) per episode; never mix voices or models inside an episode.",
+  "One take, one continuous paragraph; re-edits and trial versions reuse the same take.",
+  "Never insert silence or [pause] to reach a length; edit pacing via script words.",
+  "Max 2 tags, ≤12 words each (longer tags get read aloud).",
+  "Pronunciation: prefer pronunciation dictionary alias rules if the generation path supports a dictionary locator (VERIFY the claude.ai connector exposes it); otherwise respell in the TTS text only and keep canonical spelling in subtitles and the script-integrity reference.",
+  "Validate: tools/e2a_narration_validator.py then tools/e2a_script_integrity.py with real Scribe STT; respelled names must be mapped back via glossary before comparing."
+ ],
+ "status": "experimental — none generated"
+}

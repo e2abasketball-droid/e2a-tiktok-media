@@ -1,0 +1,898 @@
+{
+ "version": 1,
+ "generated": "2026-12-21",
+ "scope": "E2A WEEKLY tools & data research (Team J/H)",
+ "verification_note": "WebFetch to vendor sites was blocked by the session network allowlist on 2026-12-21; costs were read from official pages through web-search result snippets and are marked as such. Licences marked 'not re-fetched' come from known upstream repos and must be confirmed before install. No signups, no API keys, no contact made.",
+ "status_legend": {
+  "existing": "already in E2A stack",
+  "install_now": "free, CPU, reviewed — OK to pip install in a venv",
+  "use": "use now, no install",
+  "use_manually": "human/browser step",
+  "evaluate": "trial after owner OK",
+  "later": "phase 2",
+  "reference_only": "read by human as evidence",
+  "use_with_caution": "discovery only",
+  "low_priority": "optional",
+  "blocked_pending_permission": "needs written permission",
+  "avoid_automation": "do not automate",
+  "avoid_for_now": "not for v1",
+  "avoid": "do not use",
+  "build": "build in-house"
+ },
+ "entries": [
+  {
+   "id": "nba-stats-unofficial",
+   "name": "stats.nba.com JSON endpoints (via nba_api)",
+   "category": "sports_data",
+   "problem_solved": "Official NBA box scores, play-by-play, player tracking",
+   "official_url": "https://www.nba.com/stats",
+   "licence": "Undocumented endpoints; NBA.com Terms of Use apply (terms text not retrieved this session). nba_api client: MIT (known licence of upstream repo; not re-fetched this session — confirm LICENSE file before install)",
+   "cost": "free (no plan)",
+   "cost_source": "no pricing exists",
+   "requirements": "Python; browser-like headers; works from residential IP",
+   "integration_path": "Manual fact-check lookup only (human opens nba.com/stats); do not automate from cloud",
+   "pros": [
+    "most authoritative NBA numbers",
+    "rich detail"
+   ],
+   "cons": [
+    "undocumented, no SLA",
+    "community reports: cloud/datacenter IPs blocked, Akamai bot protection",
+    "terms for automated/commercial reuse unclear"
+   ],
+   "status": "avoid_automation",
+   "recommendation": "Use as a human-read verification source only; never scrape from Claude cloud sessions",
+   "existing_e2a_alternative": "WebSearch notes + manual intake (collect.py)",
+   "notes": "Cloud blocking is community-reported (GitHub READMEs, HN), not an NBA statement."
+  },
+  {
+   "id": "balldontlie",
+   "name": "BALLDONTLIE API",
+   "category": "sports_data",
+   "problem_solved": "Structured NBA (and other leagues) games, stats, standings via simple REST",
+   "official_url": "https://www.balldontlie.io",
+   "licence": "Proprietary API ToS (not retrieved)",
+   "cost": "Free 5 req/min; ALL-STAR $9.99/mo per league (60 req/min); GOAT $39.99/mo per league (600 req/min); All-Access $299.99/mo; annual ≈20% off",
+   "cost_source": "official page, read via web-search snippet on 2026-12-21 (direct fetch blocked by session allowlist) — re-check before paying",
+   "requirements": "API key (signup — not done); host balldontlie.io not in session allowlist",
+   "integration_path": "collect.py JSON adapter → NewsItem 'result' facts; cache in SQLite; weekly batch only (free tier is enough for ~1 call/game)",
+   "pros": [
+    "cheap, clean JSON",
+    "free tier fits weekly batch"
+   ],
+   "cons": [
+    "NBA-centric; EuroLeague/ACB coverage not confirmed",
+    "box-score endpoints GOAT-only",
+    "needs network allowlist change"
+   ],
+   "status": "evaluate",
+   "recommendation": "Best low-cost structured NBA source if E2A wants automated scores; start on free tier after owner approves signup",
+   "existing_e2a_alternative": "manual results from official league sites",
+   "notes": ""
+  },
+  {
+   "id": "api-basketball",
+   "name": "API-Basketball (API-SPORTS)",
+   "category": "sports_data",
+   "problem_solved": "Scores/standings/stats across many international leagues (EuroLeague, ACB, NBL listed by reviewers)",
+   "official_url": "https://api-sports.io",
+   "licence": "Proprietary ToS (not retrieved)",
+   "cost": "Free 100 req/day; Pro 7,500 req/day ≈ $15/mo on api-sports.io vs $10/mo on RapidAPI listing (conflict — verify)",
+   "cost_source": "official page, read via web-search snippet on 2026-12-21 (direct fetch blocked by session allowlist) — re-check before paying",
+   "requirements": "API key (signup — not done); host not in allowlist",
+   "integration_path": "Weekly batch: fixtures+results for EuroLeague/EuroCup/ACB/NBL → structured facts for fact-check evidence (class B)",
+   "pros": [
+    "broad international coverage matches E2A angle",
+    "free tier = 100 calls/day, enough for weekly recap"
+   ],
+   "cons": [
+    "third-party aggregator: data accuracy must still be checked against league site",
+    "price inconsistency between listings"
+   ],
+   "status": "evaluate",
+   "recommendation": "Top candidate for international results automation; trial free tier only after owner OK",
+   "existing_e2a_alternative": "manual league-site checks",
+   "notes": ""
+  },
+  {
+   "id": "sportradar",
+   "name": "Sportradar Basketball APIs",
+   "category": "sports_data",
+   "problem_solved": "Official-grade NBA/international feeds incl. images (separate licences)",
+   "official_url": "https://developer.sportradar.com",
+   "licence": "not public (quote on request) — commercial contract",
+   "cost": "not public; trial keys exist per their developer portal (not verified this session)",
+   "cost_source": "vendor site, not fetched",
+   "requirements": "Commercial contract",
+   "integration_path": "Not for E2A WEEKLY v1",
+   "pros": [
+    "official partnerships, high accuracy"
+   ],
+   "cons": [
+    "enterprise cost",
+    "contract terms restrict display/redistribution"
+   ],
+   "status": "avoid_for_now",
+   "recommendation": "Overkill for a weekly recap; revisit only with a sponsor-funded budget",
+   "existing_e2a_alternative": "API-Basketball / manual",
+   "notes": ""
+  },
+  {
+   "id": "sportsdataio",
+   "name": "SportsDataIO (NBA)",
+   "category": "sports_data",
+   "problem_solved": "US-league data feeds + news/injury feeds",
+   "official_url": "https://sportsdata.io/developers",
+   "licence": "not public (quote on request)",
+   "cost": "not public (free trial/discovery tier mentioned on site; not verified)",
+   "cost_source": "vendor site, not fetched",
+   "requirements": "Signup + contract",
+   "integration_path": "Not for v1",
+   "pros": [
+    "good US coverage"
+   ],
+   "cons": [
+    "US-focused; little European club coverage",
+    "commercial terms"
+   ],
+   "status": "avoid_for_now",
+   "recommendation": "Not aligned with Australia↔Europe angle",
+   "existing_e2a_alternative": "manual",
+   "notes": ""
+  },
+  {
+   "id": "genius-fiba-livestats",
+   "name": "Genius Sports / FIBA LiveStats",
+   "category": "sports_data",
+   "problem_solved": "Official live stats used by FIBA and many national leagues",
+   "official_url": "https://www.geniussports.com",
+   "licence": "not public (quote on request) — B2B for leagues/federations",
+   "cost": "not public",
+   "cost_source": "vendor site, not fetched",
+   "requirements": "Partnership with league/federation",
+   "integration_path": "Human reads public FIBA LiveStats game pages for verification only",
+   "pros": [
+    "source of truth for FIBA/NBL/European domestic stats"
+   ],
+   "cons": [
+    "no self-serve developer access for media creators",
+    "scraping public widgets not permitted without licence (assume)"
+   ],
+   "status": "reference_only",
+   "recommendation": "Use public game pages as evidence (class A) read by a human; no automation",
+   "existing_e2a_alternative": "manual",
+   "notes": ""
+  },
+  {
+   "id": "euroleague-live-api",
+   "name": "EuroLeague live API (api-live.euroleague.net / Swagger)",
+   "category": "sports_data",
+   "problem_solved": "EuroLeague/EuroCup results, box scores, play-by-play",
+   "official_url": "https://www.euroleaguebasketball.net",
+   "licence": "No public licence found; community wrappers (euroleague-api PyPI, euroleaguer CRAN) state 'not affiliated'. EuroLeague TV T&C prohibit automated access to that service (applicability to API unclear)",
+   "cost": "free (no plan)",
+   "cost_source": "no pricing exists",
+   "requirements": "None technically; legal clarity missing",
+   "integration_path": "Human verification only until EuroLeague grants written permission; ask via E2A's Spanish network (owner)",
+   "pros": [
+    "the primary source for EuroLeague facts"
+   ],
+   "cons": [
+    "no published terms = no licence",
+    "endpoints may change without notice"
+   ],
+   "status": "blocked_pending_permission",
+   "recommendation": "Do not automate; treat euroleaguebasketball.net pages as class-A evidence read manually",
+   "existing_e2a_alternative": "manual",
+   "notes": ""
+  },
+  {
+   "id": "thesportsdb",
+   "name": "TheSportsDB",
+   "category": "sports_data",
+   "problem_solved": "Crowd-sourced team/league metadata, badges, schedules",
+   "official_url": "https://www.thesportsdb.com",
+   "licence": "Site terms (not retrieved); artwork is crowd-uploaded — rights unclear",
+   "cost": "not verified this session (host blocked; search did not return pricing)",
+   "cost_source": "not verified",
+   "requirements": "API key; host not in allowlist",
+   "integration_path": "Metadata lookups (team ids, venues) only — never use its logos/images in videos",
+   "pros": [
+    "free test key historically available"
+   ],
+   "cons": [
+    "crowd-sourced accuracy",
+    "logo/image rights not cleared for commercial video"
+   ],
+   "status": "low_priority",
+   "recommendation": "Optional metadata helper; never an image source",
+   "existing_e2a_alternative": "data/glossary JSON maintained by E2A",
+   "notes": ""
+  },
+  {
+   "id": "feedparser",
+   "name": "feedparser (Python)",
+   "category": "rss",
+   "problem_solved": "Robust RSS/Atom parsing incl. malformed feeds",
+   "official_url": "https://github.com/kurtmckee/feedparser",
+   "licence": "BSD-2-Clause (known licence of upstream repo; not re-fetched this session — confirm LICENSE file before install)",
+   "cost": "free",
+   "cost_source": "n/a — open source",
+   "requirements": "pip install feedparser; pure Python, CPU",
+   "integration_path": "Optional backend for collect.parse_feed (stdlib parser stays default)",
+   "pros": [
+    "battle-tested, handles broken feeds",
+    "pure Python"
+   ],
+   "cons": [
+    "adds a dependency to stdlib-only package"
+   ],
+   "status": "install_now",
+   "recommendation": "Install in a venv; wrap behind collect.parse_feed so tests can run without it",
+   "existing_e2a_alternative": "collect.py stdlib parser",
+   "notes": ""
+  },
+  {
+   "id": "rsshub",
+   "name": "RSSHub",
+   "category": "rss",
+   "problem_solved": "Generates RSS for sites without feeds (social accounts, league pages)",
+   "official_url": "https://github.com/DIYgod/RSSHub",
+   "licence": "AGPL-3.0 (README/Docker Hub; MIT claims come from forks)",
+   "cost": "free self-host; public instance is shared",
+   "cost_source": "n/a",
+   "requirements": "Node/Docker self-host",
+   "integration_path": "Not recommended",
+   "pros": [
+    "huge route catalogue"
+   ],
+   "cons": [
+    "many routes scrape sites against their ToS (X/Instagram/TikTok)",
+    "AGPL obligations if modified and offered as a network service",
+    "public instances rate-limited/unreliable"
+   ],
+   "status": "avoid",
+   "recommendation": "Avoid: ToS risk of scraped routes; prefer official feeds and manual intake",
+   "existing_e2a_alternative": "official RSS from leagues/outlets + manual intake",
+   "notes": ""
+  },
+  {
+   "id": "google-news-rss",
+   "name": "Google News RSS search feeds",
+   "category": "news",
+   "problem_solved": "Keyword news discovery (e.g. 'EuroLeague')",
+   "official_url": "https://news.google.com",
+   "licence": "Google Terms of Service; no documented public API/licence for the RSS search feed (not verified this session)",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "HTTP GET",
+   "integration_path": "Discovery only: titles/links feed candidates; facts must be verified at the original publisher",
+   "pros": [
+    "zero cost, broad coverage"
+   ],
+   "cons": [
+    "undocumented, can change or be throttled",
+    "redirect links; no reuse rights for headlines/snippets beyond linking"
+   ],
+   "status": "use_with_caution",
+   "recommendation": "OK for low-volume discovery, never as evidence; store link + own summary only",
+   "existing_e2a_alternative": "WebSearch notes",
+   "notes": ""
+  },
+  {
+   "id": "newsapi",
+   "name": "NewsAPI.org",
+   "category": "news",
+   "problem_solved": "Headline search across outlets",
+   "official_url": "https://newsapi.org/pricing",
+   "licence": "Proprietary ToS",
+   "cost": "Developer free: 100 req/day, 24 h article delay, development environment only (no staging/production); Business $449/mo (250k req/mo, real-time); Advanced $1,749/mo",
+   "cost_source": "official page, read via web-search snippet on 2026-12-21 (direct fetch blocked by session allowlist) — re-check before paying",
+   "requirements": "API key; host not in allowlist",
+   "integration_path": "Not usable in production on free tier",
+   "pros": [
+    "simple API"
+   ],
+   "cons": [
+    "free tier forbidden in production",
+    "Business tier far above E2A budget"
+   ],
+   "status": "avoid",
+   "recommendation": "Avoid: free plan's production ban makes it unusable; Google News RSS + official feeds cover the need",
+   "existing_e2a_alternative": "official feeds",
+   "notes": ""
+  },
+  {
+   "id": "gdelt-doc",
+   "name": "GDELT DOC 2.0 API",
+   "category": "news",
+   "problem_solved": "Global news article search, rolling ~3-month window, 65 languages, no key",
+   "official_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+   "licence": "Open data; GDELT terms/citation requirements not retrieved this session — check site",
+   "cost": "free",
+   "cost_source": "GDELT blog (launch post)",
+   "requirements": "HTTP GET; host allowlist check needed",
+   "integration_path": "Weekly query (e.g. 'EuroLeague OR ACB OR NBL') → candidate links for coverage-gap check (are we missing a big story?)",
+   "pros": [
+    "free, no auth, multilingual (Spanish sources)"
+   ],
+   "cons": [
+    "noisy, sports coverage uneven",
+    "terms to confirm"
+   ],
+   "status": "evaluate",
+   "recommendation": "Good free 'did we miss anything?' cross-check; low priority",
+   "existing_e2a_alternative": "WebSearch",
+   "notes": ""
+  },
+  {
+   "id": "google-factcheck",
+   "name": "Google Fact Check Tools API (claims:search)",
+   "category": "verification",
+   "problem_solved": "Find existing published fact-checks (ClaimReview) for a claim",
+   "official_url": "https://developers.google.com/fact-check/tools/api",
+   "licence": "Google API Terms of Service (terms page updated 2025-07-26)",
+   "cost": "quota/pricing not confirmed this session",
+   "cost_source": "docs snippet",
+   "requirements": "Google Cloud project + API key (owner-held, never in repo)",
+   "integration_path": "factcheck.py optional lookup for viral/rumour claims → Evidence(type=fact_check)",
+   "pros": [
+    "free-to-try official API",
+    "useful for viral rumours/fake quotes"
+   ],
+   "cons": [
+    "sports coverage by fact-checkers is sparse",
+    "v1alpha1"
+   ],
+   "status": "evaluate",
+   "recommendation": "Low-cost add-on for rumour stories; manual use first",
+   "existing_e2a_alternative": "factcheck.py rules + human",
+   "notes": ""
+  },
+  {
+   "id": "invid-weverify",
+   "name": "InVID-WeVerify verification plugin",
+   "category": "verification",
+   "problem_solved": "Video keyframes, metadata, reverse search launchers for viral clips",
+   "official_url": "https://www.invid-project.eu/tools-and-services/invid-verification-plugin/",
+   "licence": "Free browser extension (licence not verified this session)",
+   "cost": "free",
+   "cost_source": "not verified",
+   "requirements": "Chrome/Firefox on a human desktop",
+   "integration_path": "Human step in fact-check checklist for viral footage claims",
+   "pros": [
+    "journalist-standard toolkit"
+   ],
+   "cons": [
+    "manual/desktop only; not automatable in cloud"
+   ],
+   "status": "use_manually",
+   "recommendation": "Add to human verification checklist; no install in container",
+   "existing_e2a_alternative": "ffmpeg keyframe extraction (qa.py)",
+   "notes": ""
+  },
+  {
+   "id": "reverse-image",
+   "name": "Reverse image search (Google Lens, TinEye, Bing Visual Search)",
+   "category": "verification",
+   "problem_solved": "Find origin/date of a photo before using it as evidence or asset",
+   "official_url": "https://tineye.com",
+   "licence": "Each service's ToS; TinEye API commercial (price not verified)",
+   "cost": "manual use free; APIs not verified",
+   "cost_source": "not verified",
+   "requirements": "Browser",
+   "integration_path": "Manual checklist step for any photo/screenshot claim",
+   "pros": [
+    "catches recycled/old images"
+   ],
+   "cons": [
+    "manual; APIs paid/limited"
+   ],
+   "status": "use_manually",
+   "recommendation": "Manual only",
+   "existing_e2a_alternative": "none",
+   "notes": ""
+  },
+  {
+   "id": "google-trends",
+   "name": "Google Trends (site) + Trends API (alpha)",
+   "category": "trends",
+   "problem_solved": "Search-interest comparison for topics/players by region (AU vs ES)",
+   "official_url": "https://developers.google.com/search/blog/2025/07/trends-api",
+   "licence": "Google ToS; API alpha by application (launched 2025-07-24, limited approvals)",
+   "cost": "free (site); API access by approval",
+   "cost_source": "Google Search Central blog",
+   "requirements": "Site: browser. API: application + approval",
+   "integration_path": "Manual weekly check of 3–5 candidate topics; record in research notes (measured=false)",
+   "pros": [
+    "official, regional (AU/ES)"
+   ],
+   "cons": [
+    "API access not guaranteed",
+    "unofficial pytrends scraping is fragile and ToS-risky"
+   ],
+   "status": "use_manually",
+   "recommendation": "Manual use now; apply to API only if owner wants",
+   "existing_e2a_alternative": "Metricool analytics of own posts",
+   "notes": ""
+  },
+  {
+   "id": "tiktok-creative-center",
+   "name": "TikTok Creative Center (trends)",
+   "category": "trends",
+   "problem_solved": "Trending hashtags/sounds/creators by country",
+   "official_url": "https://ads.tiktok.com/business/creativecenter",
+   "licence": "TikTok ToS; no public API",
+   "cost": "free (web)",
+   "cost_source": "not verified",
+   "requirements": "Browser",
+   "integration_path": "Manual weekly glance for AU/ES hashtag trends",
+   "pros": [
+    "platform-native signals"
+   ],
+   "cons": [
+    "no API; scraping prohibited; music licensing for business accounts is restricted"
+   ],
+   "status": "use_manually",
+   "recommendation": "Manual only; never reuse trending sounds without Commercial Music Library clearance",
+   "existing_e2a_alternative": "ElevenLabs music",
+   "notes": ""
+  },
+  {
+   "id": "exploding-topics",
+   "name": "Exploding Topics",
+   "category": "trends",
+   "problem_solved": "Long-horizon rising topics",
+   "official_url": "https://explodingtopics.com",
+   "licence": "Proprietary SaaS",
+   "cost": "$39 / $99 / $249 per month (billed annually; secondary sources, official page not retrieved)",
+   "cost_source": "third-party estimate",
+   "requirements": "Paid account",
+   "integration_path": "Not needed",
+   "pros": [
+    "nice for products/startups"
+   ],
+   "cons": [
+    "weak for weekly sports news cadence",
+    "cost"
+   ],
+   "status": "avoid",
+   "recommendation": "Avoid: wrong cadence for weekly sports news",
+   "existing_e2a_alternative": "Google Trends manual",
+   "notes": ""
+  },
+  {
+   "id": "rapidfuzz",
+   "name": "RapidFuzz",
+   "category": "nlp",
+   "problem_solved": "Fast fuzzy string matching for headline/player-name dedup",
+   "official_url": "https://github.com/rapidfuzz/RapidFuzz",
+   "licence": "MIT (known licence of upstream repo; not re-fetched this session — confirm LICENSE file before install)",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "pip wheel, CPU",
+   "integration_path": "dedup.py optional similarity backend (token_set_ratio) behind a stdlib fallback",
+   "pros": [
+    "very fast C++ core",
+    "tiny"
+   ],
+   "cons": [
+    "extra dependency"
+   ],
+   "status": "install_now",
+   "recommendation": "Install now; biggest quality gain per MB for dedup",
+   "existing_e2a_alternative": "dedup.py token similarity",
+   "notes": ""
+  },
+  {
+   "id": "spacy-small",
+   "name": "spaCy + en_core_web_sm",
+   "category": "nlp",
+   "problem_solved": "NER (players, teams, places) for claim splitting and entity keys",
+   "official_url": "https://spacy.io",
+   "licence": "spaCy MIT; en_core_web_sm model licence per model card (known licence of upstream repo; not re-fetched this session — confirm LICENSE file before install)",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "pip; ~tens of MB model; CPU",
+   "integration_path": "taxonomy/factcheck entity extraction; fall back to glossary rules if absent",
+   "pros": [
+    "good NER on CPU"
+   ],
+   "cons": [
+    "European player names often mis-tagged",
+    "model download needs allowlisted host"
+   ],
+   "status": "evaluate",
+   "recommendation": "Evaluate after glossary rules; only if NER errors are a real bottleneck",
+   "existing_e2a_alternative": "data/glossary rules",
+   "notes": ""
+  },
+  {
+   "id": "sentence-transformers",
+   "name": "sentence-transformers + all-MiniLM-L6-v2",
+   "category": "nlp",
+   "problem_solved": "Semantic similarity for cross-language/ paraphrase duplicate detection",
+   "official_url": "https://www.sbert.net",
+   "licence": "Apache-2.0 library; model card Apache-2.0 (known licence of upstream repo; not re-fetched this session — confirm LICENSE file before install)",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "pip + PyTorch CPU (hundreds of MB)",
+   "integration_path": "Optional dedup stage 2 for near-duplicates RapidFuzz misses",
+   "pros": [
+    "catches paraphrases"
+   ],
+   "cons": [
+    "heavy torch install for a weekly batch",
+    "HF download needs allowlist"
+   ],
+   "status": "later",
+   "recommendation": "Later, only if dedup misses are measured",
+   "existing_e2a_alternative": "rapidfuzz",
+   "notes": ""
+  },
+  {
+   "id": "elevenlabs-scribe",
+   "name": "ElevenLabs Scribe (STT)",
+   "category": "transcription",
+   "problem_solved": "Word timestamps + script-integrity STT of the voice master",
+   "official_url": "https://elevenlabs.io/pricing/api",
+   "licence": "ElevenLabs ToS",
+   "cost": "API listing: Scribe v2/v3 $0.20/hour (realtime $0.22/h); in-connector use consumes plan credits",
+   "cost_source": "official page, read via web-search snippet on 2026-12-21 (direct fetch blocked by session allowlist) — re-check before paying",
+   "requirements": "claude.ai ElevenLabs connector (already used)",
+   "integration_path": "Existing pipeline: TTS→Scribe in same flow; master last-10 s STT (rule 8)",
+   "pros": [
+    "already integrated; owner-standard",
+    "accurate word timing"
+   ],
+   "cons": [
+    "costs credits (small)"
+   ],
+   "status": "existing",
+   "recommendation": "Keep as the standard (owner rule 8)",
+   "existing_e2a_alternative": "—",
+   "notes": ""
+  },
+  {
+   "id": "faster-whisper",
+   "name": "faster-whisper (CTranslate2)",
+   "category": "transcription",
+   "problem_solved": "Offline CPU transcription for reference clips / backup QA",
+   "official_url": "https://github.com/SYSTRAN/faster-whisper",
+   "licence": "MIT (known licence of upstream repo; not re-fetched this session — confirm LICENSE file before install); Whisper weights MIT",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "pip; model download (tiny/base int8 for CPU) from allowlisted host",
+   "integration_path": "Fallback STT when connector unavailable; never replaces Scribe for delivery QA",
+   "pros": [
+    "free, decent accuracy on CPU with small models"
+   ],
+   "cons": [
+    "slow on CPU for larger models",
+    "download host may be blocked"
+   ],
+   "status": "later",
+   "recommendation": "Optional fallback; not needed while Scribe works",
+   "existing_e2a_alternative": "Scribe",
+   "notes": ""
+  },
+  {
+   "id": "whisper-cpp",
+   "name": "whisper.cpp",
+   "category": "transcription",
+   "problem_solved": "Dependency-light C/C++ Whisper inference",
+   "official_url": "https://github.com/ggml-org/whisper.cpp",
+   "licence": "MIT (known licence of upstream repo; not re-fetched this session — confirm LICENSE file before install)",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "build with make; ggml models",
+   "integration_path": "Alternative to faster-whisper",
+   "pros": [
+    "no Python/torch"
+   ],
+   "cons": [
+    "compile step; same model download issue"
+   ],
+   "status": "later",
+   "recommendation": "Pick one offline STT only (faster-whisper simpler in Python stack)",
+   "existing_e2a_alternative": "Scribe",
+   "notes": ""
+  },
+  {
+   "id": "remotion-captions",
+   "name": "@remotion/captions (+ Remotion licence)",
+   "category": "subtitles",
+   "problem_solved": "Caption data structures, page-grouping, rendering in Remotion",
+   "official_url": "https://www.remotion.dev/docs/captions",
+   "licence": "Remotion licence: free for orgs ≤3 people; else Company Licence required",
+   "cost": "Company Licence: $25/mo per creator seat or $0.01/render (min $100/mo); Enterprise from $500/mo",
+   "cost_source": "official page, read via web-search snippet on 2026-12-21 (direct fetch blocked by session allowlist) — re-check before paying",
+   "requirements": "Remotion 4 (already in repo)",
+   "integration_path": "Feed Scribe words → createTikTokStyleCaptions-like grouping → E2A Minimal White Subtitles (rule 13)",
+   "pros": [
+    "already in stack",
+    "sync to real voice words"
+   ],
+   "cons": [
+    "confirm E2A headcount vs licence tier"
+   ],
+   "status": "existing",
+   "recommendation": "Keep; owner should confirm Remotion licence tier matches E2A headcount",
+   "existing_e2a_alternative": "template subtitle components",
+   "notes": ""
+  },
+  {
+   "id": "rembg",
+   "name": "rembg",
+   "category": "image",
+   "problem_solved": "Background removal for cut-outs of owned/licensed photos",
+   "official_url": "https://github.com/danielgatis/rembg",
+   "licence": "Code MIT; U²-Net weights Apache-2.0; other models (e.g. BRIA RMBG) have their own, sometimes non-commercial, licences (known licence of upstream repo; not re-fetched this session — confirm LICENSE file before install)",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "pip + onnxruntime CPU; model download",
+   "integration_path": "Only on images E2A owns or has licensed; record model used in rights register",
+   "pros": [
+    "CPU-friendly with u2net"
+   ],
+   "cons": [
+    "model licences vary — use u2net/isnet only after checking",
+    "does not change image rights"
+   ],
+   "status": "evaluate",
+   "recommendation": "Install only with u2net and a rights check; removing a background never clears copyright",
+   "existing_e2a_alternative": "Canva remove-background (connector)",
+   "notes": ""
+  },
+  {
+   "id": "commons-api",
+   "name": "Wikimedia Commons API (MediaWiki API)",
+   "category": "image",
+   "problem_solved": "Find freely licensed photos (players, arenas) with licence metadata",
+   "official_url": "https://commons.wikimedia.org/w/api.php",
+   "licence": "Per-file licence (CC BY/BY-SA/PD); API itself free; follow Wikimedia User-Agent policy",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "HTTP; host allowlist check",
+   "integration_path": "assets.py search → store file page URL, licence, author, attribution text in AssetLicense; human confirms",
+   "pros": [
+    "licence metadata per file",
+    "many player photos"
+   ],
+   "cons": [
+    "CC BY-SA share-alike implications for composites",
+    "personality/trademark rights still apply"
+   ],
+   "status": "use",
+   "recommendation": "Primary free photo source; always store attribution",
+   "existing_e2a_alternative": "owned E2A photos",
+   "notes": ""
+  },
+  {
+   "id": "openverse",
+   "name": "Openverse API",
+   "category": "image",
+   "problem_solved": "Search CC/PD images across Commons, Flickr etc.",
+   "official_url": "https://api.openverse.org/v1/",
+   "licence": "API free; anonymous limited (pagination/page size), OAuth registration for higher limits; no scraping",
+   "cost": "free",
+   "cost_source": "Openverse docs (via search)",
+   "requirements": "HTTP; optional OAuth registration (not done)",
+   "integration_path": "Secondary search after Commons; verify licence on source page",
+   "pros": [
+    "aggregates many CC sources with licence field"
+   ],
+   "cons": [
+    "licence data can be stale — verify at source"
+   ],
+   "status": "use",
+   "recommendation": "Use anonymously at low volume; verify at source",
+   "existing_e2a_alternative": "Commons",
+   "notes": ""
+  },
+  {
+   "id": "pyscenedetect",
+   "name": "PySceneDetect",
+   "category": "video_analysis",
+   "problem_solved": "Shot boundary detection for reference analysis & QA",
+   "official_url": "https://www.scenedetect.com",
+   "licence": "BSD-3-Clause (known licence of upstream repo; not re-fetched this session — confirm LICENSE file before install)",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "pip scenedetect[opencv-headless]; CPU",
+   "integration_path": "Reference-analysis skill and QA cut-rate checks",
+   "pros": [
+    "simple CLI/API"
+   ],
+   "cons": [
+    "opencv dependency size"
+   ],
+   "status": "install_now",
+   "recommendation": "Install in a venv when reference analysis is needed; ffmpeg scene filter is the zero-install fallback",
+   "existing_e2a_alternative": "ffmpeg select='gt(scene,x)'",
+   "notes": ""
+  },
+  {
+   "id": "ffmpeg",
+   "name": "ffmpeg / ffprobe",
+   "category": "video_analysis",
+   "problem_solved": "Loudness, silence, black frames, probing, encoding",
+   "official_url": "https://ffmpeg.org",
+   "licence": "LGPL/GPL depending on build",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "already installed (/usr/bin/ffmpeg)",
+   "integration_path": "qa.py (ebur128, silencedetect, blackdetect)",
+   "pros": [
+    "already present, proven"
+   ],
+   "cons": [
+    "—"
+   ],
+   "status": "existing",
+   "recommendation": "Keep as QA backbone",
+   "existing_e2a_alternative": "—",
+   "notes": ""
+  },
+  {
+   "id": "rights-register",
+   "name": "AssetLicense register (in-repo JSON schema + SQLite)",
+   "category": "licence_management",
+   "problem_solved": "Track source, licence, attribution, expiry, usage per asset",
+   "official_url": "(internal) weekly/schemas",
+   "licence": "internal",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "jsonschema (installed)",
+   "integration_path": "assets.rights_gate blocks render if any asset lacks cleared licence",
+   "pros": [
+    "no vendor",
+    "auditable in git"
+   ],
+   "cons": [
+    "manual data entry"
+   ],
+   "status": "build",
+   "recommendation": "Build in-house; no SaaS needed at this scale",
+   "existing_e2a_alternative": "—",
+   "notes": ""
+  },
+  {
+   "id": "cc-licence-chooser",
+   "name": "Creative Commons licence reference / attribution guide",
+   "category": "licence_management",
+   "problem_solved": "Correct attribution strings (TASL: title, author, source, licence)",
+   "official_url": "https://creativecommons.org/licenses/",
+   "licence": "CC BY 4.0 (site content)",
+   "cost": "free",
+   "cost_source": "n/a",
+   "requirements": "none",
+   "integration_path": "Template for attribution text in AssetLicense",
+   "pros": [
+    "authoritative"
+   ],
+   "cons": [
+    "—"
+   ],
+   "status": "use",
+   "recommendation": "Use TASL format in register",
+   "existing_e2a_alternative": "—",
+   "notes": ""
+  },
+  {
+   "id": "metricool",
+   "name": "Metricool (connector + API)",
+   "category": "social_analytics",
+   "problem_solved": "Cross-platform post analytics, best times, scheduling",
+   "official_url": "https://help.metricool.com/plans-add-ons-and-api-access-explained-xux1u",
+   "licence": "Proprietary SaaS",
+   "cost": "API only on Advanced/Custom plans; Advanced price not confirmed on official page (third-party: from €43/mo)",
+   "cost_source": "help-centre via search; price third-party",
+   "requirements": "claude.ai Metricool connector (already used, brand 7681319)",
+   "integration_path": "analytics.py snapshots via connector getAnalyticsDataByMetrics (read-only); no API token needed",
+   "pros": [
+    "already integrated",
+    "one source for IG/TikTok/YT"
+   ],
+   "cons": [
+    "metric definitions differ by platform",
+    "connector writes are gated by owner rules"
+   ],
+   "status": "existing",
+   "recommendation": "Primary analytics source via connector (read-only)",
+   "existing_e2a_alternative": "—",
+   "notes": ""
+  },
+  {
+   "id": "ig-graph-insights",
+   "name": "Instagram Graph API — Media Insights",
+   "category": "social_analytics",
+   "problem_solved": "Per-Reel views, reach, saves, shares, interactions",
+   "official_url": "https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights/",
+   "licence": "Meta Platform Terms",
+   "cost": "free",
+   "cost_source": "Meta docs",
+   "requirements": "Business/Creator account + Meta app review + tokens (owner-held)",
+   "integration_path": "Only if Metricool lacks a needed field",
+   "pros": [
+    "first-party"
+   ],
+   "cons": [
+    "'plays'/'impressions' deprecated from 2025-04-21 → use 'views'",
+    "app review overhead"
+   ],
+   "status": "later",
+   "recommendation": "Use via Metricool; direct API only for a specific missing metric",
+   "existing_e2a_alternative": "Metricool",
+   "notes": ""
+  },
+  {
+   "id": "tiktok-display-api",
+   "name": "TikTok Display API / Research API",
+   "category": "social_analytics",
+   "problem_solved": "Own video stats (Display) / public-data research (Research)",
+   "official_url": "https://developers.tiktok.com/products/research-api",
+   "licence": "TikTok developer terms",
+   "cost": "free",
+   "cost_source": "TikTok docs",
+   "requirements": "Display: app approval + user OAuth. Research: academic/non-profit only — creators/commercial users NOT eligible",
+   "integration_path": "Display API only if Metricool gaps appear; Research API not available to E2A",
+   "pros": [
+    "first-party own-video stats"
+   ],
+   "cons": [
+    "app review",
+    "Research API ineligible for commercial users"
+   ],
+   "status": "later",
+   "recommendation": "Use Metricool; do not apply for Research API",
+   "existing_e2a_alternative": "Metricool",
+   "notes": ""
+  },
+  {
+   "id": "youtube-analytics",
+   "name": "YouTube Analytics & Reporting APIs (+ Data API)",
+   "category": "social_analytics",
+   "problem_solved": "Shorts views, retention, subscribers gained",
+   "official_url": "https://developers.google.com/youtube/analytics",
+   "licence": "YouTube API Services ToS",
+   "cost": "free; Data API default 10,000 units/day",
+   "cost_source": "Google docs (Data API quota page)",
+   "requirements": "Google Cloud project + OAuth (owner-held)",
+   "integration_path": "Retention curves for Shorts if Metricool lacks them",
+   "pros": [
+    "retention data (audienceWatchRatio) useful for hook tests"
+   ],
+   "cons": [
+    "OAuth setup",
+    "compliance audit for quota increase"
+   ],
+   "status": "later",
+   "recommendation": "Phase 2 for retention analysis",
+   "existing_e2a_alternative": "Metricool",
+   "notes": ""
+  },
+  {
+   "id": "elevenlabs-tts-music",
+   "name": "ElevenLabs TTS (Nathaniel) + Music",
+   "category": "production",
+   "problem_solved": "Narration and music beds",
+   "official_url": "https://elevenlabs.io/pricing",
+   "licence": "ElevenLabs ToS (commercial licence on paid plans)",
+   "cost": "Starter $6/mo 30k cr; Creator $22/mo 121k cr; Pro $99/mo 600k cr",
+   "cost_source": "official page, read via web-search snippet on 2026-12-21 (direct fetch blocked by session allowlist) — re-check before paying",
+   "requirements": "claude.ai connector",
+   "integration_path": "Existing; ~600 cr voice + ~600 cr music per EP001 actual",
+   "pros": [
+    "owner-standard voice"
+   ],
+   "cons": [
+    "credit price per plan; overage"
+   ],
+   "status": "existing",
+   "recommendation": "Keep; quote with estimate_only first (rule 8)",
+   "existing_e2a_alternative": "—",
+   "notes": ""
+  }
+ ]
+}

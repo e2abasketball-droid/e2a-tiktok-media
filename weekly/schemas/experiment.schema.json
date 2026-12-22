@@ -1,0 +1,90 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/experiment/v1",
+ "title": "experiment",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "experiment_id",
+  "title",
+  "hypothesis",
+  "variable",
+  "control",
+  "variant",
+  "primary_metric",
+  "min_sample",
+  "status"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "experiment_id": {
+   "type": "string",
+   "pattern": "^EXP-[0-9]{3}$"
+  },
+  "title": {
+   "type": "string"
+  },
+  "hypothesis": {
+   "type": "string"
+  },
+  "variable": {
+   "type": "string"
+  },
+  "control": {
+   "type": "string"
+  },
+  "variant": {
+   "type": "string"
+  },
+  "primary_metric": {
+   "type": "string"
+  },
+  "secondary_metrics": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "min_sample": {
+   "type": "object",
+   "required": [
+    "episodes_per_arm"
+   ],
+   "properties": {
+    "episodes_per_arm": {
+     "type": "integer",
+     "minimum": 4
+    },
+    "rule": {
+     "type": "string"
+    }
+   }
+  },
+  "status": {
+   "enum": [
+    "planned",
+    "running",
+    "paused",
+    "concluded",
+    "abandoned"
+   ]
+  },
+  "arms": {
+   "type": "object"
+  },
+  "result": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "first_3s_only": {
+   "type": "boolean"
+  },
+  "notes": {
+   "type": "string"
+  }
+ }
+}

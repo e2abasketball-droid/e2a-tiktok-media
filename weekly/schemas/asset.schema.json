@@ -1,0 +1,149 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/asset/v1",
+ "title": "asset",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "asset_id",
+  "kind",
+  "source",
+  "licence",
+  "review_state"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "asset_id": {
+   "type": "string"
+  },
+  "story_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "kind": {
+   "enum": [
+    "photo",
+    "cutout",
+    "video",
+    "illustration",
+    "map",
+    "music",
+    "voice",
+    "sfx",
+    "logo",
+    "other"
+   ]
+  },
+  "file": {
+   "type": "string"
+  },
+  "source": {
+   "type": "string"
+  },
+  "source_url": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "author": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "date": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "event_date": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "licence": {
+   "type": "string",
+   "description": "CC0, PD, CC BY x.y, CC BY-SA x.y, OWNED, LICENSED, UNKNOWN, ..."
+  },
+  "conditions": {
+   "type": "string"
+  },
+  "authorisation": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "proof reference for LICENSED/OWNED"
+  },
+  "attribution_needed": {
+   "type": "boolean"
+  },
+  "attribution": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "restrictions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "pictured_team": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "current_team": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "width": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "height": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "watermark": {
+   "enum": [
+    "none",
+    "present",
+    "unknown"
+   ]
+  },
+  "review_state": {
+   "enum": [
+    "PENDING",
+    "APPROVED",
+    "REJECTED",
+    "NEEDS_INFO"
+   ]
+  },
+  "flags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "note": {
+   "type": "string"
+  }
+ }
+}

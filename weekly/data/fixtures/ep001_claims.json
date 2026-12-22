@@ -1,0 +1,872 @@
+[
+ {
+  "schema_version": 1,
+  "claim_id": "cl_b548d08837",
+  "news_id": "nw_d34e454154",
+  "text": "The NBA fined the Milwaukee Bucks $15M for violating the CBA salary cap circumvention rules",
+  "kind": "legal",
+  "value": null,
+  "primary_source": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": true,
+  "on_screen": true,
+  "sensitive_reasons": [
+   "legal",
+   "contract"
+  ],
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_ac13d66aa6",
+  "news_id": "nw_d34e454154",
+  "text": "The Bucks forfeit two first-round picks (2031 and 2032)",
+  "kind": "legal",
+  "value": null,
+  "primary_source": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": true,
+  "on_screen": true,
+  "sensitive_reasons": [
+   "legal"
+  ],
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_d20aebb4e0",
+  "news_id": "nw_d34e454154",
+  "text": "The case concerns Gary Trent Jr.'s contract, an arrangement made by the Bucks, Trent and his representatives",
+  "kind": "transaction",
+  "value": null,
+  "primary_source": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": true,
+  "on_screen": true,
+  "sensitive_reasons": [
+   "contract"
+  ],
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_30016cd785",
+  "news_id": "nw_d34e454154",
+  "text": "GM Jon Horst is suspended through Aug 31, 2027",
+  "kind": "legal",
+  "value": null,
+  "primary_source": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": true,
+  "on_screen": true,
+  "sensitive_reasons": [
+   "legal"
+  ],
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_e702d1ac30",
+  "news_id": "nw_d34e454154",
+  "text": "The Bucks accepted full responsibility",
+  "kind": "identity",
+  "value": null,
+  "primary_source": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_87b523ef0a",
+  "news_id": "nw_283c2aecc7",
+  "text": "Stephen Curry moved to 15th on the NBA all-time scoring list",
+  "kind": "record",
+  "value": null,
+  "primary_source": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+    "source_category": "B",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.9,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category B evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_a26dfb6f67",
+  "news_id": "nw_283c2aecc7",
+  "text": "Curry reached 15th on Dec 18 in a 115-112 loss at Toronto",
+  "kind": "score",
+  "value": null,
+  "primary_source": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+    "source_category": "B",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.9,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category B evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_89809cdcf6",
+  "news_id": "nw_283c2aecc7",
+  "text": "Curry scored 31 points with six 3-pointers in 30 minutes",
+  "kind": "stat",
+  "value": null,
+  "primary_source": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+    "source_category": "B",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.9,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category B evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_46e248f437",
+  "news_id": "nw_283c2aecc7",
+  "text": "Golden State won 116-101 at Milwaukee on Dec 20",
+  "kind": "score",
+  "value": null,
+  "primary_source": "https://www.nba.com/games?date=2026-12-20",
+  "supporting_sources": [
+   "https://www.nba.com/warriors/news/gameday-preview-20261220"
+  ],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/games?date=2026-12-20",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   },
+   {
+    "url": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+    "source_category": "B",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_a25206715e",
+  "news_id": "nw_c992daaf9a",
+  "text": "Boston beat Detroit 118-115 at TD Garden on Dec 20",
+  "kind": "score",
+  "value": null,
+  "primary_source": "https://www.nba.com/game/det-vs-bos-0022600407",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/game/det-vs-bos-0022600407",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_79683d4c5c",
+  "news_id": "nw_c992daaf9a",
+  "text": "It was Boston's 9th straight win",
+  "kind": "stat",
+  "value": null,
+  "primary_source": "https://www.nba.com/game/det-vs-bos-0022600407",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/game/det-vs-bos-0022600407",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_17560e77f5",
+  "news_id": "nw_c992daaf9a",
+  "text": "Jayson Tatum scored 35 points",
+  "kind": "stat",
+  "value": null,
+  "primary_source": "https://www.nba.com/game/det-vs-bos-0022600407",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/game/det-vs-bos-0022600407",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_34a8f3de59",
+  "news_id": "nw_c992daaf9a",
+  "text": "Boston has won nine straight regular-season games",
+  "kind": "stat",
+  "value": null,
+  "primary_source": null,
+  "supporting_sources": [],
+  "evidence": [],
+  "status": "PENDING",
+  "confidence": 0.3,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": false,
+  "context": "Owner draft wording. NBA.com says '9th straight W' without the qualifier; Reuters link returned HTTP 401 (not readable). Voice says 'nine straight'.",
+  "status_reasons": [
+   "no evidence linked"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_d891334972",
+  "news_id": "nw_fa23866901",
+  "text": "Miami beat Sacramento 119-107 on Dec 20",
+  "kind": "score",
+  "value": null,
+  "primary_source": "https://www.nba.com/game/sac-vs-mia-0022600404/box-score",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/game/sac-vs-mia-0022600404/box-score",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_fa4eb49a6f",
+  "news_id": "nw_fa23866901",
+  "text": "Giannis Antetokounmpo had 33 points, 10 rebounds and 6 blocks",
+  "kind": "stat",
+  "value": null,
+  "primary_source": "https://www.nba.com/game/sac-vs-mia-0022600404/box-score",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/game/sac-vs-mia-0022600404/box-score",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_b6676fcd7d",
+  "news_id": "nw_fa23866901",
+  "text": "Giannis Antetokounmpo added 6 assists and 3 steals",
+  "kind": "stat",
+  "value": null,
+  "primary_source": "https://www.nba.com/game/sac-vs-mia-0022600404/box-score",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.nba.com/game/sac-vs-mia-0022600404/box-score",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_ba94529ff1",
+  "news_id": "nw_db72c581f7",
+  "text": "Crvena Zvezda beat Besiktas 113-73 in Belgrade in EuroLeague Round 18 on Dec 18",
+  "kind": "score",
+  "value": null,
+  "primary_source": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_56b5077ee2",
+  "news_id": "nw_db72c581f7",
+  "text": "The 40-point margin is the biggest winning margin in Crvena Zvezda club history",
+  "kind": "record",
+  "value": null,
+  "primary_source": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "context": "CLUB record, not a EuroLeague record: wording must keep 'in club history'.",
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_500ced80d7",
+  "news_id": "nw_db72c581f7",
+  "text": "Crvena Zvezda had 37 assists, one shy of the EuroLeague all-time record",
+  "kind": "record",
+  "value": null,
+  "primary_source": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_2b701782bd",
+  "news_id": "nw_db72c581f7",
+  "text": "Chris Jones had 19 points and a career-high 12 assists",
+  "kind": "record",
+  "value": null,
+  "primary_source": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_3697f658df",
+  "news_id": "nw_db72c581f7",
+  "text": "The 40-point margin is the biggest margin in EuroLeague history",
+  "kind": "record",
+  "value": null,
+  "primary_source": null,
+  "supporting_sources": [],
+  "evidence": [],
+  "status": "DISPUTED",
+  "confidence": 0.2,
+  "contradictions": [
+   "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade describes it as the biggest winning margin in club history only"
+  ],
+  "sensitive": false,
+  "on_screen": false,
+  "status_reasons": [
+   "contradictions recorded: https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade describes it as the biggest winning margin in club history only"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_0c301293ea",
+  "news_id": "nw_c5983e484d",
+  "text": "Olimpia Milano won 77-72 at Anadolu Efes in Istanbul on Dec 18",
+  "kind": "score",
+  "value": null,
+  "primary_source": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_e141c3dd14",
+  "news_id": "nw_c5983e484d",
+  "text": "Milan have won 7 straight EuroLeague games",
+  "kind": "stat",
+  "value": null,
+  "primary_source": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_3c44d6a503",
+  "news_id": "nw_c5983e484d",
+  "text": "Milan are now 8-10 in the EuroLeague",
+  "kind": "competition",
+  "value": null,
+  "primary_source": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_199d941a60",
+  "news_id": "nw_c5983e484d",
+  "text": "The turnaround came under coach Luca Banchi",
+  "kind": "identity",
+  "value": null,
+  "primary_source": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_aca4f0fa49",
+  "news_id": "nw_69b9b5757f",
+  "text": "The WNBA released its 2027 schedule on Dec 14",
+  "kind": "schedule",
+  "value": null,
+  "primary_source": "https://www.wnba.com/news/2027-schedule-release",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.wnba.com/news/2027-schedule-release",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_69a6f37212",
+  "news_id": "nw_69b9b5757f",
+  "text": "The 2027 WNBA season has 15 teams, including the returning Houston Comets, an original franchise",
+  "kind": "competition",
+  "value": null,
+  "primary_source": "https://www.wnba.com/news/2027-schedule-release",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.wnba.com/news/2027-schedule-release",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "context": "The Comets' return was announced earlier; this week's news is the schedule release.",
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_feaa4485db",
+  "news_id": "nw_69b9b5757f",
+  "text": "Each team plays a record 50 games",
+  "kind": "record",
+  "value": null,
+  "primary_source": "https://www.wnba.com/news/2027-schedule-release",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.wnba.com/news/2027-schedule-release",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_c98f1b7d5d",
+  "news_id": "nw_69b9b5757f",
+  "text": "The season tips off on Fri May 7 with the Houston Comets hosting the New York Liberty",
+  "kind": "schedule",
+  "value": null,
+  "primary_source": "https://www.wnba.com/news/2027-schedule-release",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.wnba.com/news/2027-schedule-release",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_2d98845099",
+  "news_id": "nw_69b9b5757f",
+  "text": "2027 is the WNBA's 31st season",
+  "kind": "competition",
+  "value": null,
+  "primary_source": "https://www.wnba.com/news/2027-schedule-release",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.wnba.com/news/2027-schedule-release",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_c08f9c5fac",
+  "news_id": "nw_2f1cbfa723",
+  "text": "Al Ahly won back-to-back FIBA Women's Basketball League Africa titles",
+  "kind": "record",
+  "value": null,
+  "primary_source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/news/al-ahly-are-back-to-back-wbla-champions",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/news/al-ahly-are-back-to-back-wbla-champions",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_b8ec11b90f",
+  "news_id": "nw_2f1cbfa723",
+  "text": "Al Ahly beat Ferroviario de Maputo 111-82 in the final in Cairo on Dec 20",
+  "kind": "score",
+  "value": null,
+  "primary_source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/news/al-ahly-are-back-to-back-wbla-champions",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/news/al-ahly-are-back-to-back-wbla-champions",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "claim_id": "cl_aa66dcd674",
+  "news_id": "nw_2f1cbfa723",
+  "text": "111 points is the highest score in the competition this season",
+  "kind": "record",
+  "value": null,
+  "primary_source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/news/al-ahly-are-back-to-back-wbla-champions",
+  "supporting_sources": [],
+  "evidence": [
+   {
+    "url": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/news/al-ahly-are-back-to-back-wbla-champions",
+    "source_category": "A",
+    "checked_at": "2026-12-21T23:00:00+00:00",
+    "checked_by": "editor (browser, read in full)"
+   }
+  ],
+  "status": "CONFIRMED",
+  "confidence": 0.95,
+  "contradictions": [],
+  "sensitive": false,
+  "on_screen": true,
+  "status_reasons": [
+   "category A evidence"
+  ]
+ }
+]

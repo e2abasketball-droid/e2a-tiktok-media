@@ -1,0 +1,1678 @@
+{
+ "schema_version": 1,
+ "generated": "2026-12-21",
+ "method": "Public web search only (no video downloads, no logged-in scraping). Pacing not measured. No watch-time or follower-growth inference. 'observation_basis': public_source_cited = at least one public article/tracker consulted this session; prior_knowledge_not_live_verified = format notes from general familiarity, needs a manual check before relying on it.",
+ "count": 42,
+ "formats": [
+  {
+   "id": "CF-001",
+   "name": "House of Highlights",
+   "group": "basketball_news",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube",
+    "X"
+   ],
+   "url": "https://www.tiktok.com/@houseofhighlights",
+   "url_verified": false,
+   "format": "Single-clip highlight with top caption headline; occasional recap/meme edits",
+   "hook_style": "Caption headline over the most striking moment in frame 1",
+   "typical_duration": "7-30 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Mostly none (original game audio + caption); some voiced explainers",
+   "presenter": "No (clip-led); occasional creator collabs",
+   "composition": "Full-bleed clip, white caption bar/text on top",
+   "photo_video_use": "Licensed/partner game footage, fan clips, memes",
+   "typography": "Bold sans caption, meme-style",
+   "transitions": "Hard cuts, replays, slow-mo",
+   "humour": "High: meme captions, reaction framing",
+   "music": "Trending audio on some posts",
+   "cta": "Comments-bait questions; follow implied",
+   "identity": "Gen-Z sports culture brand (Bleacher Report/WBD)",
+   "posting_frequency": "Many posts per day (inferred)",
+   "repetition_degree": "High (repeatable caption template)",
+   "differentiation": "Speed + volume + culture voice",
+   "public_metrics": [
+    {
+     "metric": "TikTok followers",
+     "value": "~32M",
+     "as_of": "2026-06",
+     "source": "https://socialblade.com/tiktok/user/houseofhighlights",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "TikTok follower snapshot via Social Blade (June 2026)"
+    ],
+    "inferred": [
+     "Format/frequency from general platform familiarity"
+    ]
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-002",
+   "name": "Bleacher Report",
+   "group": "basketball_news",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube",
+    "X"
+   ],
+   "url": "https://www.tiktok.com/@bleacherreport",
+   "url_verified": false,
+   "format": "News graphic + clip; 'breaking' cards; short packaged stories",
+   "hook_style": "'BREAKING' or bold statement card",
+   "typical_duration": "10-45 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Mixed: text-led, some VO",
+   "presenter": "Occasional hosts on shows; most shorts no",
+   "composition": "Clip + branded lower/upper text block",
+   "photo_video_use": "Licensed footage, photos, player social posts",
+   "typography": "Heavy condensed sans, brand colours",
+   "transitions": "Cuts, punch-in zooms",
+   "humour": "Medium (memes on sister account HoH)",
+   "music": "Trending/stock music",
+   "cta": "Follow / comment prompts",
+   "identity": "Mainstream US sports news",
+   "posting_frequency": "Very high (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Breadth + brand trust",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-003",
+   "name": "NBA on ESPN / SportsCenter (shorts)",
+   "group": "basketball_news",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube"
+   ],
+   "url": "https://www.tiktok.com/@sportscenter",
+   "url_verified": false,
+   "format": "Highlight + talking-head clip from TV shows; stat cards",
+   "hook_style": "Most dramatic clip first or loud hot-take soundbite",
+   "typical_duration": "10-60 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "TV commentary / analyst soundbite",
+   "presenter": "Yes (TV talent excerpts)",
+   "composition": "Repurposed horizontal TV in vertical frame with title bars, plus native vertical",
+   "photo_video_use": "Rights-holder broadcast footage",
+   "typography": "Brand bold sans titles",
+   "transitions": "TV cuts",
+   "humour": "Medium (debate personalities)",
+   "music": "Broadcast audio",
+   "cta": "Watch full show / follow",
+   "identity": "Broadcaster authority",
+   "posting_frequency": "Many per day (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Exclusive footage + star analysts",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-004",
+   "name": "EuroLeague (official)",
+   "group": "basketball_news",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube"
+   ],
+   "url": "https://www.tiktok.com/@euroleague",
+   "url_verified": false,
+   "format": "Official highlights, top-plays countdowns, player trends/challenges",
+   "hook_style": "Best play first; player face/personality",
+   "typical_duration": "10-60 s",
+   "stories_per_video": "1-10 (top plays)",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Mostly none; occasional commentator audio",
+   "presenter": "Players as on-camera talent in trend content",
+   "composition": "Native vertical crops of game footage, branded end card",
+   "photo_video_use": "Owned game footage, behind-the-scenes",
+   "typography": "League brand fonts",
+   "transitions": "Hard cuts, speed ramps",
+   "humour": "Medium (trends, mascots per agency case study)",
+   "music": "Trending audio",
+   "cta": "Follow / watch games",
+   "identity": "Official European club competition",
+   "posting_frequency": "Daily (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Owns the rights; Euro star access",
+   "public_metrics": [
+    {
+     "metric": "Instagram followers",
+     "value": "1.34M (+22% in a regular season)",
+     "as_of": "2025 (article date not confirmed)",
+     "source": "https://www.eurohoops.net/en/euroleague/1818101/turkish-airlines-euroleague-regular-season-shatters-digital-and-social-media-records",
+     "note": "public third-party/press figure; snapshot, not audited"
+    },
+    {
+     "metric": "TikTok views in regular season",
+     "value": "149.5M (+126%)",
+     "as_of": "2024-25",
+     "source": "https://www.eurohoops.net/en/euroleague/1818101/turkish-airlines-euroleague-regular-season-shatters-digital-and-social-media-records",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "League-published social record figures",
+     "Agency case study claims trend-based TikTok approach (self-reported)"
+    ],
+    "inferred": [
+     "Composition/pacing from platform familiarity"
+    ]
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-005",
+   "name": "EuroLeague Women (official)",
+   "group": "basketball_news",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "Facebook"
+   ],
+   "url": "https://www.tiktok.com/@euroleaguewomen",
+   "url_verified": false,
+   "format": "Highlights, player features, milestone posts",
+   "hook_style": "Highlight first",
+   "typical_duration": "10-45 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Minimal",
+   "presenter": "Players",
+   "composition": "Vertical game crops",
+   "photo_video_use": "Owned footage",
+   "typography": "FIBA brand fonts",
+   "transitions": "Cuts",
+   "humour": "Low-medium",
+   "music": "Trending/stock",
+   "cta": "Follow",
+   "identity": "Women's European elite basketball",
+   "posting_frequency": "Several per week (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Under-served women's Euro coverage",
+   "public_metrics": [
+    {
+     "metric": "TikTok followers",
+     "value": "178,606",
+     "as_of": "2025-26 season",
+     "source": "https://www.fiba.basketball/en/news/euroleague-women-surpasses-1-million-followers-on-social-media",
+     "note": "public third-party/press figure; snapshot, not audited"
+    },
+    {
+     "metric": "Combined followers all channels",
+     "value": "1M+",
+     "as_of": "2025-26 season",
+     "source": "https://www.fiba.basketball/en/news/euroleague-women-surpasses-1-million-followers-on-social-media",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "FIBA press release figures"
+    ],
+    "inferred": []
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-006",
+   "name": "HoopsHype",
+   "group": "basketball_news",
+   "platforms": [
+    "Instagram",
+    "X",
+    "TikTok"
+   ],
+   "url": "https://www.instagram.com/hoopshype",
+   "url_verified": false,
+   "format": "Stat/salary/rumour graphics, carousels and short videos",
+   "hook_style": "Number-first headline (contract, rank, record)",
+   "typical_duration": "static or 10-30 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Mostly text",
+   "presenter": "No",
+   "composition": "Player cutout + big stat typography",
+   "photo_video_use": "Photos, licensed images",
+   "typography": "Big numerals + condensed sans",
+   "transitions": "Minimal",
+   "humour": "Low",
+   "music": "Light",
+   "cta": "Comment / discuss",
+   "identity": "Data & salary-cap angle (USA TODAY network)",
+   "posting_frequency": "Daily (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Numbers & cap data",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-007",
+   "name": "Basketball Forever",
+   "group": "basketball_news",
+   "platforms": [
+    "Instagram",
+    "Facebook",
+    "TikTok",
+    "YouTube"
+   ],
+   "url": "https://www.instagram.com/basketballforever",
+   "url_verified": false,
+   "format": "Memes, highlights, news cards, podcasts clips; Australian-founded global hoops brand",
+   "hook_style": "Meme caption or bold opinion",
+   "typical_duration": "7-60 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Mixed; podcast hosts",
+   "presenter": "Sometimes (podcast)",
+   "composition": "Clip + caption, meme templates",
+   "photo_video_use": "Footage, photos, memes",
+   "typography": "Meme sans",
+   "transitions": "Cuts",
+   "humour": "High",
+   "music": "Trending",
+   "cta": "Tag a friend / comment",
+   "identity": "Australian-born global fan culture",
+   "posting_frequency": "Multiple per day (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Fan-culture voice from Australia",
+   "public_metrics": [
+    {
+     "metric": "Instagram followers",
+     "value": "~1.2M",
+     "as_of": "date not stated (SmartCompany article)",
+     "source": "https://www.smartcompany.com.au/startupsmart/6-million-raise-forever-network-raise-sports-media-betting-igaming/",
+     "note": "public third-party/press figure; snapshot, not audited"
+    },
+    {
+     "metric": "Audience FB+X+IG",
+     "value": "3M (ranked #1 AU social property 2018)",
+     "as_of": "2018",
+     "source": "https://www.shareablee.com/blog/2019/02/28/how-two-sydney-men-built-australias-biggest-social-first-media-brand",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "Press coverage; parent company ties to betting/iGaming reported by SmartCompany"
+    ],
+    "inferred": [
+     "Format from familiarity"
+    ]
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-008",
+   "name": "Dunkest",
+   "group": "basketball_news",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ],
+   "url": "https://www.instagram.com/dunkest",
+   "url_verified": false,
+   "format": "Fantasy-basketball oriented stats, EuroLeague/NBA ranking graphics, short highlight edits",
+   "hook_style": "Stat leaderboard / 'top 5' framing",
+   "typical_duration": "static or 10-40 s",
+   "stories_per_video": "1-5",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Mostly text",
+   "presenter": "No",
+   "composition": "Leaderboard graphics with player photos",
+   "photo_video_use": "Photos, clips",
+   "typography": "Clean sans, league colours",
+   "transitions": "Slides",
+   "humour": "Low-medium",
+   "music": "Light",
+   "cta": "Play fantasy / follow",
+   "identity": "Fantasy game publisher (Euro + NBA)",
+   "posting_frequency": "Daily (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Fantasy + Euro stats",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-009",
+   "name": "BasketNews",
+   "group": "basketball_news",
+   "platforms": [
+    "YouTube",
+    "Instagram",
+    "TikTok",
+    "X"
+   ],
+   "url": "https://www.youtube.com/@BasketNews",
+   "url_verified": false,
+   "format": "European basketball news, interviews, podcasts, short clips; LT/EN/SRB site",
+   "hook_style": "Quote or interview soundbite; transfer headline",
+   "typical_duration": "15-60 s shorts; long podcasts",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Journalists/hosts",
+   "presenter": "Yes (podcasts/interviews)",
+   "composition": "Talking head + captions; news cards",
+   "photo_video_use": "Own interviews, photos, licensed clips (reported copyright friction)",
+   "typography": "Bold captions",
+   "transitions": "Cuts",
+   "humour": "Low-medium",
+   "music": "Light",
+   "cta": "Subscribe / read",
+   "identity": "Lithuanian-born pan-European outlet",
+   "posting_frequency": "Daily (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Access to Euro players/coaches",
+   "public_metrics": [
+    {
+     "metric": "Video views claim (Lithuania)",
+     "value": "13.9M, ranked 1st in Lithuania (self-reported, Repsense study)",
+     "as_of": "date not stated",
+     "source": "https://en.wikipedia.org/wiki/BasketNews",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "Self-reported LinkedIn claim; outlet reported a YouTube copyright strike"
+    ],
+    "inferred": []
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-010",
+   "name": "Eurohoops",
+   "group": "basketball_news",
+   "platforms": [
+    "Instagram",
+    "X",
+    "Facebook",
+    "YouTube"
+   ],
+   "url": "https://www.instagram.com/eurohoopsnet",
+   "url_verified": false,
+   "format": "Breaking news cards (transfers, results), quote cards",
+   "hook_style": "Headline card 'OFFICIAL:'/'REPORT:'",
+   "typical_duration": "static or 10-30 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Text",
+   "presenter": "No",
+   "composition": "Photo + headline overlay",
+   "photo_video_use": "Agency photos",
+   "typography": "Bold sans",
+   "transitions": "Minimal",
+   "humour": "Low",
+   "music": "None",
+   "cta": "Read on site",
+   "identity": "European basketball wire-style news",
+   "posting_frequency": "Many per day (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Speed on Euro transfer news",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-011",
+   "name": "BBall Breakdown",
+   "group": "basketball_tactics",
+   "platforms": [
+    "YouTube",
+    "TikTok",
+    "Instagram"
+   ],
+   "url": "https://www.youtube.com/@BBallBreakdown",
+   "url_verified": false,
+   "format": "Film-room breakdown with telestration over game footage",
+   "hook_style": "Question about a player/team or 'why X works'",
+   "typical_duration": "short 30-60 s; long 8-20 min",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Host VO, conversational",
+   "presenter": "Voice; sometimes face",
+   "composition": "Freeze frames, circles, arrows on footage",
+   "photo_video_use": "Game footage (fair-use style analysis)",
+   "typography": "Simple",
+   "transitions": "Freeze + draw",
+   "humour": "Low-medium",
+   "music": "Minimal",
+   "cta": "Subscribe / Patreon",
+   "identity": "Coach-minded NBA film study",
+   "posting_frequency": "Weekly-ish (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Telestration explainer pioneer",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-012",
+   "name": "Thinking Basketball",
+   "group": "basketball_tactics",
+   "platforms": [
+    "YouTube"
+   ],
+   "url": "https://www.youtube.com/@ThinkingBasketball",
+   "url_verified": false,
+   "format": "Film study + stats essays, player peak series; shorts excerpts",
+   "hook_style": "Provocative question / thesis",
+   "typical_duration": "shorts ~60 s; long 10-30 min",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Host VO (Ben Taylor), calm analytical",
+   "presenter": "Voice only",
+   "composition": "Footage + stat charts + annotations",
+   "photo_video_use": "Game footage under NBA partnership",
+   "typography": "Clean data graphics",
+   "transitions": "Smooth cuts",
+   "humour": "Low (dry wit)",
+   "music": "Subtle bed",
+   "cta": "Subscribe / podcast",
+   "identity": "Analytical credibility",
+   "posting_frequency": "Irregular / few per month (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Evidence-based IQ",
+   "public_metrics": [
+    {
+     "metric": "YouTube subscribers",
+     "value": "~679K",
+     "as_of": "2026-08",
+     "source": "https://www.speakrj.com/audit/report/UC3HPbvB6f58X_7SMIp6OPYw/youtube",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "Wikipedia/third-party trackers; NBA partnership per Wikipedia"
+    ],
+    "inferred": []
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-013",
+   "name": "Jxmy-type NBA commentary channels",
+   "group": "basketball_commentary",
+   "platforms": [
+    "YouTube",
+    "TikTok"
+   ],
+   "url": "https://www.youtube.com/@JxmyHighroller",
+   "url_verified": false,
+   "format": "Opinionated storytelling/commentary over footage and memes",
+   "hook_style": "Bold take or 'nobody is talking about X'",
+   "typical_duration": "shorts 30-60 s; long 10-25 min",
+   "stories_per_video": "1-3",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Host VO, energetic, personal",
+   "presenter": "Voice/face",
+   "composition": "Footage + meme inserts + zooms",
+   "photo_video_use": "Footage, memes, tweets",
+   "typography": "Meme captions",
+   "transitions": "Fast cuts, zooms, SFX",
+   "humour": "High",
+   "music": "Trending/lo-fi",
+   "cta": "Subscribe / comment",
+   "identity": "Personality-first",
+   "posting_frequency": "Several per week (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Personality + narrative",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-014",
+   "name": "NBA (official) TikTok",
+   "group": "basketball_news",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube"
+   ],
+   "url": "https://www.tiktok.com/@nba",
+   "url_verified": false,
+   "format": "Highlights, mic'd-up, trends, behind-the-scenes",
+   "hook_style": "Best moment first, sound-on reaction",
+   "typical_duration": "7-45 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Game/mic audio",
+   "presenter": "Players",
+   "composition": "Native vertical game crops",
+   "photo_video_use": "Owned footage",
+   "typography": "League fonts",
+   "transitions": "Cuts",
+   "humour": "Medium",
+   "music": "Trending",
+   "cta": "Follow / watch",
+   "identity": "League owner",
+   "posting_frequency": "Many per day (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Rights + stars",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-015",
+   "name": "FIBA (official)",
+   "group": "basketball_news",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube"
+   ],
+   "url": "https://www.tiktok.com/@fiba",
+   "url_verified": false,
+   "format": "National-team highlights, tournament recaps, nostalgia",
+   "hook_style": "Iconic moment first",
+   "typical_duration": "10-60 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Commentary audio",
+   "presenter": "Players",
+   "composition": "Vertical crops",
+   "photo_video_use": "Owned footage",
+   "typography": "FIBA fonts",
+   "transitions": "Cuts",
+   "humour": "Low-medium",
+   "music": "Trending",
+   "cta": "Follow",
+   "identity": "Global national-team basketball",
+   "posting_frequency": "Daily in tournaments (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "International / national-team angle",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [
+     "FIBA reported EuroBasket 2025 digital records (figures not extracted here)"
+    ],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-016",
+   "name": "Overtime",
+   "group": "sports_short",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube"
+   ],
+   "url": "https://www.tiktok.com/@overtime",
+   "url_verified": false,
+   "format": "TikTok-native series (e.g. whiteboard news series 'Fast Class' per Shorty entry), trends, sketches, high-school/young-athlete highlights",
+   "hook_style": "Athlete-first moment; friend-voice caption",
+   "typical_duration": "10-60 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Friend-like VO in series; captions",
+   "presenter": "Yes in series",
+   "composition": "Native vertical, creator-style",
+   "photo_video_use": "Owned/shot footage",
+   "typography": "Casual captions",
+   "transitions": "Cuts",
+   "humour": "High",
+   "music": "Trending audio",
+   "cta": "Follow / comment",
+   "identity": "Gen-Z next-generation sports",
+   "posting_frequency": "Many per day (inferred)",
+   "repetition_degree": "High (series)",
+   "differentiation": "Platform-native + spin-off niche accounts",
+   "public_metrics": [
+    {
+     "metric": "TikTok followers",
+     "value": "26.5M (Wharton interview; date ~2022-23)",
+     "as_of": "~2022-23",
+     "source": "https://globalyouth.wharton.upenn.edu/articles/sports-and-media/inside-sports-media-with-overtimes-zack-weiner/",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "Shorty Awards entry describes series/trend mix and platform-first approach; Digiday: 'voice of a friend'"
+    ],
+    "inferred": []
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-017",
+   "name": "The Athletic (video)",
+   "group": "sports_short",
+   "platforms": [
+    "YouTube",
+    "TikTok",
+    "Instagram"
+   ],
+   "url": "https://www.youtube.com/@TheAthletic",
+   "url_verified": false,
+   "format": "Journalist-led explainers and analysis clips",
+   "hook_style": "Insight claim from a named writer",
+   "typical_duration": "30-90 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Journalist on camera / VO",
+   "presenter": "Yes",
+   "composition": "Talking head + footage/graphics",
+   "photo_video_use": "Licensed clips, graphics",
+   "typography": "Editorial serif/sans",
+   "transitions": "Clean cuts",
+   "humour": "Low",
+   "music": "Subtle",
+   "cta": "Subscribe / read",
+   "identity": "Premium journalism (NYT)",
+   "posting_frequency": "Several per week (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Reporter authority + verification",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-018",
+   "name": "OneFootball",
+   "group": "football_short",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube"
+   ],
+   "url": "https://www.tiktok.com/@onefootball",
+   "url_verified": false,
+   "format": "Highlights, memes, stat graphics, quizzes",
+   "hook_style": "Meme or stat caption",
+   "typical_duration": "7-45 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Mostly text",
+   "presenter": "Occasional creators",
+   "composition": "Vertical clip + caption",
+   "photo_video_use": "Licensed highlights, memes",
+   "typography": "Brand sans",
+   "transitions": "Cuts",
+   "humour": "High",
+   "music": "Trending",
+   "cta": "Comment",
+   "identity": "Global football app brand",
+   "posting_frequency": "Many per day (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Global multi-league breadth",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-019",
+   "name": "GOAL",
+   "group": "football_short",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube"
+   ],
+   "url": "https://www.tiktok.com/@goal",
+   "url_verified": false,
+   "format": "News cards, 'did you know' stats, rankings, highlights",
+   "hook_style": "Bold stat/claim",
+   "typical_duration": "static or 10-45 s",
+   "stories_per_video": "1-5",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Text / some VO",
+   "presenter": "Occasional",
+   "composition": "Card + photo cutout",
+   "photo_video_use": "Photos, clips",
+   "typography": "Heavy sans",
+   "transitions": "Slides/cuts",
+   "humour": "Medium",
+   "music": "Trending",
+   "cta": "Comment / follow",
+   "identity": "Global football news",
+   "posting_frequency": "Many per day (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Scale, rankings",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-020",
+   "name": "433",
+   "group": "football_short",
+   "platforms": [
+    "Instagram",
+    "TikTok",
+    "YouTube"
+   ],
+   "url": "https://www.instagram.com/433",
+   "url_verified": false,
+   "format": "Snackable clips, skills, memes, player collabs",
+   "hook_style": "Spectacular moment + tongue-in-cheek caption",
+   "typical_duration": "5-30 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "None (captions)",
+   "presenter": "Player collabs",
+   "composition": "Full-bleed clip, minimal overlay",
+   "photo_video_use": "Clips (UGC/licensed), photos",
+   "typography": "Small caption",
+   "transitions": "Cuts",
+   "humour": "High (tongue-in-cheek)",
+   "music": "Trending",
+   "cta": "Tag / comment",
+   "identity": "Football culture",
+   "posting_frequency": "Many per day (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Curation taste + scale",
+   "public_metrics": [
+    {
+     "metric": "Instagram followers",
+     "value": "~79M",
+     "as_of": "2025-26 (third-party trackers)",
+     "source": "https://hypeauditor.com/instagram/433/",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "2017 interview: 'snackable', tongue-in-cheek, second account for lower-tier content (NewsWhip)"
+    ],
+    "inferred": []
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-021",
+   "name": "ESPN SportsCenter TikTok",
+   "group": "sports_short",
+   "platforms": [
+    "TikTok"
+   ],
+   "url": "https://www.tiktok.com/@sportscenter",
+   "url_verified": false,
+   "format": "Multi-sport highlight + moment reactions",
+   "hook_style": "Most dramatic second first",
+   "typical_duration": "7-40 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Commentary/game audio",
+   "presenter": "Sometimes anchors",
+   "composition": "Vertical crop + title",
+   "photo_video_use": "Rights footage",
+   "typography": "Brand fonts",
+   "transitions": "Cuts",
+   "humour": "Medium",
+   "music": "Broadcast/trending",
+   "cta": "Follow",
+   "identity": "Broadcaster",
+   "posting_frequency": "Many per day (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Multi-sport rights",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-022",
+   "name": "Footballco (Goal/Mundial etc.) explainers",
+   "group": "football_short",
+   "platforms": [
+    "YouTube",
+    "TikTok"
+   ],
+   "url": "https://www.youtube.com/@goal",
+   "url_verified": false,
+   "format": "Packaged explainers/rankings with VO",
+   "hook_style": "Question or ranking promise",
+   "typical_duration": "45-90 s",
+   "stories_per_video": "1-10",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Professional VO",
+   "presenter": "Sometimes",
+   "composition": "Graphics + clips",
+   "photo_video_use": "Licensed clips",
+   "typography": "Brand",
+   "transitions": "Motion graphics",
+   "humour": "Medium",
+   "music": "Beds",
+   "cta": "Subscribe",
+   "identity": "Publisher network",
+   "posting_frequency": "Weekly series (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Production polish",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-023",
+   "name": "NowThis",
+   "group": "general_news",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "YouTube",
+    "Facebook"
+   ],
+   "url": "https://www.tiktok.com/@nowthis",
+   "url_verified": false,
+   "format": "Caption-led vertical news, readable with sound off",
+   "hook_style": "Strong image + caption in first second",
+   "typical_duration": "30-90 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Text-led; some VO/host",
+   "presenter": "Sometimes",
+   "composition": "Full-bleed footage + large captions",
+   "photo_video_use": "Footage, archive, interviews",
+   "typography": "Bold sans captions",
+   "transitions": "Cuts",
+   "humour": "Low",
+   "music": "Bed",
+   "cta": "Follow / share",
+   "identity": "Progressive news brand",
+   "posting_frequency": "Many per day (60+ stories/day per 2020 listing)",
+   "repetition_degree": "High",
+   "differentiation": "Sound-off design pioneer",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [
+     "Digiday/NewsWhip: sound-off design, compelling first second, 30-45 s on Facebook"
+    ],
+    "inferred": [
+     "Current practices may differ (sources 2015-2020)"
+    ]
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-024",
+   "name": "Axios (video / Smart Brevity)",
+   "group": "general_news",
+   "platforms": [
+    "Instagram",
+    "TikTok",
+    "YouTube"
+   ],
+   "url": "https://www.instagram.com/axios",
+   "url_verified": false,
+   "format": "'Why it matters' structured micro-explainers and charts",
+   "hook_style": "One-line headline then 'Why it matters'",
+   "typical_duration": "static or 30-60 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Text / reporter VO",
+   "presenter": "Sometimes reporter",
+   "composition": "Chart-first",
+   "photo_video_use": "Charts, photos",
+   "typography": "Bold sans with section labels",
+   "transitions": "Slides",
+   "humour": "Low",
+   "music": "Minimal",
+   "cta": "Newsletter",
+   "identity": "Brevity brand",
+   "posting_frequency": "Daily (inferred)",
+   "repetition_degree": "High (fixed structure)",
+   "differentiation": "Rigid structure = fast comprehension",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-025",
+   "name": "The Daily Show (shorts)",
+   "group": "general_news",
+   "platforms": [
+    "TikTok",
+    "YouTube",
+    "Instagram"
+   ],
+   "url": "https://www.tiktok.com/@thedailyshow",
+   "url_verified": false,
+   "format": "Satirical news segments clipped from TV",
+   "hook_style": "Setup line + punchline in first 5 s",
+   "typical_duration": "30-90 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Host monologue",
+   "presenter": "Yes",
+   "composition": "Horizontal TV clip in vertical frame with captions",
+   "photo_video_use": "Archive news clips",
+   "typography": "Captions",
+   "transitions": "TV cuts",
+   "humour": "Very high (satire)",
+   "music": "Show music",
+   "cta": "Watch full episode",
+   "identity": "Satire brand",
+   "posting_frequency": "Daily (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Comedy voice",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-026",
+   "name": "Morning Brew (short video)",
+   "group": "general_news",
+   "platforms": [
+    "TikTok",
+    "YouTube",
+    "Instagram"
+   ],
+   "url": "https://www.tiktok.com/@morningbrew",
+   "url_verified": false,
+   "format": "Daily business news parodied as original sketches + explainers",
+   "hook_style": "Sketch premise tied to today's headline",
+   "typical_duration": "30-90 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Creator-actors",
+   "presenter": "Yes (sketch talent)",
+   "composition": "Phone-shot sketches",
+   "photo_video_use": "Original",
+   "typography": "Captions",
+   "transitions": "Jump cuts",
+   "humour": "Very high",
+   "music": "Minimal",
+   "cta": "Follow / newsletter",
+   "identity": "Witty business brand",
+   "posting_frequency": "Daily (sketch series)",
+   "repetition_degree": "Medium",
+   "differentiation": "Humour-as-explainer; avoids trend-chasing",
+   "public_metrics": [
+    {
+     "metric": "TikTok followers",
+     "value": "~1.1M",
+     "as_of": "2026-08 (third-party)",
+     "source": "https://creatordb.app/creatorstats/morningbrew/",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "Adweek: acquisition of Our Future; Morning Brew: original daily sketches, avoids trend-chasing (BusinessOfContent podcast)"
+    ],
+    "inferred": []
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-027",
+   "name": "TLDR News",
+   "group": "general_news",
+   "platforms": [
+    "YouTube",
+    "TikTok"
+   ],
+   "url": "https://www.youtube.com/@TLDRnews",
+   "url_verified": false,
+   "format": "Explainers with flat animated graphics and maps",
+   "hook_style": "Plain question: 'What is happening with X?'",
+   "typical_duration": "shorts 45-60 s; long 8-15 min",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Calm presenter VO",
+   "presenter": "Voice (+face on some)",
+   "composition": "Flat 2D maps/icons",
+   "photo_video_use": "Graphics, few photos",
+   "typography": "Clean sans",
+   "transitions": "Slides/wipes",
+   "humour": "Low",
+   "music": "Subtle bed",
+   "cta": "Subscribe",
+   "identity": "Neutral explainer (UK/EU)",
+   "posting_frequency": "Daily (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Neutral tone + maps",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-028",
+   "name": "Cleo Abram (Huge If True)",
+   "group": "explainer",
+   "platforms": [
+    "YouTube",
+    "TikTok",
+    "Instagram"
+   ],
+   "url": "https://www.youtube.com/@CleoAbram",
+   "url_verified": false,
+   "format": "Optimistic tech explainers; shorts excerpt or test long-form ideas",
+   "hook_style": "Wonder question / surprising visual",
+   "typical_duration": "shorts ~60 s; long 15-30 min",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Host on camera + VO, enthusiastic",
+   "presenter": "Yes",
+   "composition": "Host + custom animation",
+   "photo_video_use": "Original shoots + animations",
+   "typography": "Clean",
+   "transitions": "Match cuts",
+   "humour": "Light",
+   "music": "Score",
+   "cta": "Subscribe",
+   "identity": "Optimism, curiosity",
+   "posting_frequency": "Weekly-ish (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Curiosity + custom visuals; 3-column script (audio/visual/sources)",
+   "public_metrics": [
+    {
+     "metric": "YouTube subscribers",
+     "value": "~8.4M-9.1M (sources differ)",
+     "as_of": "2026",
+     "source": "https://en.wikipedia.org/wiki/Cleo_Abram",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "Shorts used to test ideas and excerpt long-form; small team; 3-column script (summary sources)"
+    ],
+    "inferred": []
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-029",
+   "name": "Johnny Harris",
+   "group": "explainer",
+   "platforms": [
+    "YouTube",
+    "Instagram"
+   ],
+   "url": "https://www.youtube.com/@johnnyharris",
+   "url_verified": false,
+   "format": "Map-heavy investigative explainers, personal narration",
+   "hook_style": "'I went to find out why...' personal mystery",
+   "typical_duration": "shorts ~60 s; long 15-40 min",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Host VO, intimate",
+   "presenter": "Yes",
+   "composition": "Maps, paper textures, host on location",
+   "photo_video_use": "Archive, maps, original",
+   "typography": "Textured serif/sans",
+   "transitions": "Map zooms",
+   "humour": "Light",
+   "music": "Cinematic score",
+   "cta": "Subscribe",
+   "identity": "Auteur explainer",
+   "posting_frequency": "Few per month (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Signature map look",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-030",
+   "name": "Vox",
+   "group": "explainer",
+   "platforms": [
+    "YouTube",
+    "TikTok",
+    "Instagram"
+   ],
+   "url": "https://www.youtube.com/@Vox",
+   "url_verified": false,
+   "format": "Visual explainers with charts and archive",
+   "hook_style": "Puzzle/question",
+   "typical_duration": "shorts 45-60 s; long 8-20 min",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Journalist VO",
+   "presenter": "Sometimes",
+   "composition": "Chart animation, archival",
+   "photo_video_use": "Archive, charts",
+   "typography": "House style sans",
+   "transitions": "Animated graphics",
+   "humour": "Low",
+   "music": "Score",
+   "cta": "Subscribe",
+   "identity": "Explanatory journalism",
+   "posting_frequency": "Weekly (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Data visual language",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-031",
+   "name": "Humphrey Yang (HumphreyTalks)",
+   "group": "explainer",
+   "platforms": [
+    "TikTok",
+    "YouTube",
+    "Instagram"
+   ],
+   "url": "https://www.tiktok.com/@humphreytalks",
+   "url_verified": false,
+   "format": "Plain-language finance explainers with physical props (e.g. rice grains for scale)",
+   "hook_style": "Relatable surprising number question",
+   "typical_duration": "30-60 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Host on camera, friendly, no condescension",
+   "presenter": "Yes",
+   "composition": "Talking head + props/whiteboard",
+   "photo_video_use": "Own footage",
+   "typography": "Captions",
+   "transitions": "Jump cuts",
+   "humour": "Light",
+   "music": "None/light",
+   "cta": "Follow",
+   "identity": "Approachable expert",
+   "posting_frequency": "Daily streak period (260 days, per Benzinga)",
+   "repetition_degree": "High",
+   "differentiation": "Physical analogies for big numbers",
+   "public_metrics": [
+    {
+     "metric": "TikTok followers",
+     "value": "3.3M+",
+     "as_of": "2023-05",
+     "source": "https://sfstandard.com/2023/05/26/san-francisco-tiktok-financial-literacy-education",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "Press: rice video, daily posting streak, 'don't waste viewer's time'"
+    ],
+    "inferred": []
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-032",
+   "name": "Kurzgesagt (shorts)",
+   "group": "explainer",
+   "platforms": [
+    "YouTube",
+    "TikTok",
+    "Instagram"
+   ],
+   "url": "https://www.youtube.com/@kurzgesagt",
+   "url_verified": false,
+   "format": "Flat animated science shorts",
+   "hook_style": "Mind-bending premise in one sentence",
+   "typical_duration": "45-60 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Calm professional VO",
+   "presenter": "No (characters)",
+   "composition": "Full animation, bird mascot",
+   "photo_video_use": "100% original animation",
+   "typography": "Rounded sans",
+   "transitions": "Animated morphs",
+   "humour": "Light, wholesome",
+   "music": "Signature score",
+   "cta": "Subscribe",
+   "identity": "Iconic visual identity",
+   "posting_frequency": "Weekly-ish (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Owned style everyone recognises",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-033",
+   "name": "Veritasium (shorts)",
+   "group": "explainer",
+   "platforms": [
+    "YouTube",
+    "TikTok"
+   ],
+   "url": "https://www.youtube.com/@veritasium",
+   "url_verified": false,
+   "format": "Experiment/demo shorts with a counter-intuitive question",
+   "hook_style": "'Most people get this wrong' question",
+   "typical_duration": "45-60 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Host on camera",
+   "presenter": "Yes",
+   "composition": "Demo footage + host",
+   "photo_video_use": "Original",
+   "typography": "Minimal",
+   "transitions": "Cuts",
+   "humour": "Light",
+   "music": "Light",
+   "cta": "Subscribe",
+   "identity": "Curiosity science",
+   "posting_frequency": "Irregular (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Counter-intuitive question first",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-034",
+   "name": "Zack D. Films-type 3D explainer shorts",
+   "group": "explainer",
+   "platforms": [
+    "TikTok",
+    "YouTube",
+    "Instagram"
+   ],
+   "url": "https://www.tiktok.com/@zackdfilms",
+   "url_verified": false,
+   "format": "3D-rendered 'what happens if' visual explainers",
+   "hook_style": "Shocking visual premise",
+   "typical_duration": "20-45 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Neutral VO",
+   "presenter": "No",
+   "composition": "Full 3D render",
+   "photo_video_use": "100% CG",
+   "typography": "Captions",
+   "transitions": "Continuous CG camera",
+   "humour": "Low",
+   "music": "Ambient",
+   "cta": "Follow",
+   "identity": "3D visual hook",
+   "posting_frequency": "Daily (inferred)",
+   "repetition_degree": "Very high",
+   "differentiation": "Proves 3D visual explainers scale on shorts (relevant to E2A 3D engine)",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-035",
+   "name": "Lil Miquela",
+   "group": "virtual_presenter",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ],
+   "url": "https://www.instagram.com/lilmiquela",
+   "url_verified": false,
+   "format": "CG virtual influencer lifestyle/music posts with narrative persona",
+   "hook_style": "Persona moment",
+   "typical_duration": "static or 10-30 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Persona voice",
+   "presenter": "Yes (virtual)",
+   "composition": "CG character composited into real scenes",
+   "photo_video_use": "Composite",
+   "typography": "Influencer style",
+   "transitions": "Cuts",
+   "humour": "Medium",
+   "music": "Music",
+   "cta": "Follow",
+   "identity": "Fictional persona (Brud, acquired by Dapper Labs 2021)",
+   "posting_frequency": "Several per week (inferred)",
+   "repetition_degree": "Medium",
+   "differentiation": "Narrative virtual personality",
+   "public_metrics": [
+    {
+     "metric": "Instagram followers",
+     "value": "~2.4M",
+     "as_of": "2025-09",
+     "source": "https://www.thestar.com.my/tech/tech-news/2025/09/04/theyre-famous-theyre-everywhere-and-theyre-fake",
+     "note": "public third-party/press figure; snapshot, not audited"
+    },
+    {
+     "metric": "Instagram followers",
+     "value": "3M+",
+     "as_of": "2021-10",
+     "source": "https://dot.la/lil-miquela-2655444769.html",
+     "note": "public third-party/press figure; snapshot, not audited"
+    }
+   ],
+   "evidence": {
+    "observed": [
+     "Follower count fell between 2021 and 2025 snapshots"
+    ],
+    "inferred": [
+     "Interpretation: novelty of virtual persona alone does not sustain growth"
+    ]
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-036",
+   "name": "Channel 1 (AI news anchors)",
+   "group": "virtual_presenter",
+   "platforms": [
+    "Web/FAST (planned)",
+    "YouTube demo"
+   ],
+   "url": "https://www.channel1.ai",
+   "url_verified": false,
+   "format": "AI-generated anchors reading curated third-party reporting; personalised feeds (planned)",
+   "hook_style": "Anchor intro",
+   "typical_duration": "demo ~20 min; segments 1-3 min",
+   "stories_per_video": "many",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "AI voice",
+   "presenter": "Yes (AI avatars)",
+   "composition": "News-desk set, lower thirds",
+   "photo_video_use": "Third-party footage + generated",
+   "typography": "TV news style",
+   "transitions": "TV",
+   "humour": "None",
+   "music": "News bed",
+   "cta": "n/a",
+   "identity": "AI-native newsroom (announced Dec 2023)",
+   "posting_frequency": "Unknown",
+   "repetition_degree": "High",
+   "differentiation": "Personalisation + avatar anchors",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [
+     "Press (Dec 2023): planned Feb 2024 launch, human editors check accuracy; status after launch not verified"
+    ],
+    "inferred": [
+     "Audience reception unknown"
+    ]
+   },
+   "observation_basis": "public_source_cited"
+  },
+  {
+   "id": "CF-037",
+   "name": "Hour One / Synthesia-style avatar news demos",
+   "group": "virtual_presenter",
+   "platforms": [
+    "Web demos",
+    "LinkedIn",
+    "YouTube"
+   ],
+   "url": "https://hourone.ai",
+   "url_verified": false,
+   "format": "Photoreal avatar presenter reading a script, template backgrounds",
+   "hook_style": "Presenter greeting",
+   "typical_duration": "30-120 s",
+   "stories_per_video": "1-5",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "TTS",
+   "presenter": "Yes (avatar)",
+   "composition": "Centered avatar + side graphics",
+   "photo_video_use": "Stock + templates",
+   "typography": "Corporate sans",
+   "transitions": "Template wipes",
+   "humour": "None",
+   "music": "Corporate bed",
+   "cta": "n/a",
+   "identity": "B2B tool demos",
+   "posting_frequency": "n/a",
+   "repetition_degree": "Very high",
+   "differentiation": "Cheap scalable presenter; uncanny-valley and trust risk",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-038",
+   "name": "AI-avatar sports news accounts (generic pattern)",
+   "group": "virtual_presenter",
+   "platforms": [
+    "TikTok",
+    "Instagram"
+   ],
+   "url": "https://www.tiktok.com/tag/ainews",
+   "url_verified": false,
+   "format": "Avatar or faceless TTS reading headlines over stock/scraped clips",
+   "hook_style": "'Breaking' headline",
+   "typical_duration": "20-60 s",
+   "stories_per_video": "1-5",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "TTS",
+   "presenter": "Avatar or faceless",
+   "composition": "Avatar box + clip",
+   "photo_video_use": "Often unlicensed clips (risk)",
+   "typography": "Captions",
+   "transitions": "Cuts",
+   "humour": "Low",
+   "music": "Trending",
+   "cta": "Follow",
+   "identity": "Low-trust generic",
+   "posting_frequency": "High volume",
+   "repetition_degree": "Very high",
+   "differentiation": "Cautionary example: interchangeable, rights and accuracy risk",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-039",
+   "name": "SportsCenter-style 'Top 10' / weekly recap shows",
+   "group": "sports_short",
+   "platforms": [
+    "YouTube",
+    "TV"
+   ],
+   "url": "https://www.youtube.com/@espn",
+   "url_verified": false,
+   "format": "Numbered countdown recap with anchor VO",
+   "hook_style": "'Here are the top N plays of the week'",
+   "typical_duration": "60-180 s",
+   "stories_per_video": "5-10",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Anchor VO",
+   "presenter": "Yes",
+   "composition": "Numbered bumpers",
+   "photo_video_use": "Rights footage",
+   "typography": "Big numerals",
+   "transitions": "Branded wipes",
+   "humour": "Medium",
+   "music": "Score",
+   "cta": "Subscribe",
+   "identity": "Legacy TV format",
+   "posting_frequency": "Weekly",
+   "repetition_degree": "Very high",
+   "differentiation": "Familiar numbered structure (validates EP001 01/08 approach)",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-040",
+   "name": "Hoops-news 'weekly recap' creators on TikTok (generic pattern)",
+   "group": "basketball_news",
+   "platforms": [
+    "TikTok",
+    "YouTube Shorts"
+   ],
+   "url": "https://www.tiktok.com/tag/nbanews",
+   "url_verified": false,
+   "format": "Face-cam/green-screen creator reading several headlines over screenshots",
+   "hook_style": "'Here's what you missed in the NBA'",
+   "typical_duration": "45-90 s",
+   "stories_per_video": "3-8",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Creator VO, fast",
+   "presenter": "Yes (green screen)",
+   "composition": "Green-screen over article screenshots/photos",
+   "photo_video_use": "Screenshots, tweets",
+   "typography": "Native TikTok captions",
+   "transitions": "Jump cuts",
+   "humour": "Medium",
+   "music": "Trending",
+   "cta": "Follow for part 2",
+   "identity": "Personality-led, mostly NBA-only",
+   "posting_frequency": "2-7 per week",
+   "repetition_degree": "High",
+   "differentiation": "Direct competitor pattern: NBA-centric, rarely European, rarely tactical",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-041",
+   "name": "Euroleague-focused fan/analyst creators (generic pattern)",
+   "group": "basketball_tactics",
+   "platforms": [
+    "YouTube",
+    "TikTok",
+    "X"
+   ],
+   "url": "https://www.youtube.com/results?search_query=euroleague+breakdown",
+   "url_verified": false,
+   "format": "Euro tactics/film breakdowns, often in local languages",
+   "hook_style": "'How X destroyed Y'",
+   "typical_duration": "shorts 30-60 s; long 10+ min",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Host VO",
+   "presenter": "Voice",
+   "composition": "Footage + telestration",
+   "photo_video_use": "Footage (rights risk)",
+   "typography": "Varies",
+   "transitions": "Freeze/draw",
+   "humour": "Low",
+   "music": "Minimal",
+   "cta": "Subscribe",
+   "identity": "Niche coach-minded",
+   "posting_frequency": "Irregular",
+   "repetition_degree": "Medium",
+   "differentiation": "Shows demand for Euro tactics in English is under-served (inferred)",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  },
+  {
+   "id": "CF-042",
+   "name": "Daily Dose-style sports newsletters video (e.g. Front Office Sports shorts)",
+   "group": "sports_short",
+   "platforms": [
+    "Instagram",
+    "TikTok",
+    "LinkedIn"
+   ],
+   "url": "https://www.instagram.com/frontofficesports",
+   "url_verified": false,
+   "format": "Business-of-sports stat cards and short VO explainers",
+   "hook_style": "Money/number headline",
+   "typical_duration": "static or 20-60 s",
+   "stories_per_video": "1",
+   "pacing_cuts_per_s": "not measured",
+   "narration": "Text / VO",
+   "presenter": "Sometimes",
+   "composition": "Stat card + photo",
+   "photo_video_use": "Photos, charts",
+   "typography": "Bold sans",
+   "transitions": "Slides",
+   "humour": "Low",
+   "music": "Light",
+   "cta": "Newsletter",
+   "identity": "Sports business",
+   "posting_frequency": "Daily (inferred)",
+   "repetition_degree": "High",
+   "differentiation": "Business-of-sports numbers angle",
+   "public_metrics": [],
+   "evidence": {
+    "observed": [],
+    "inferred": []
+   },
+   "observation_basis": "prior_knowledge_not_live_verified"
+  }
+ ]
+}

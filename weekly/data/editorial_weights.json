@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "updated": "2026-12-22",
+ "label": "HYPOTHESES — initial editorial weights chosen by judgement for EP001-EP004. Not validated by analytics yet. Change only via a learning_entry with evidence (see docs/EDITORIAL_POLICY.md).",
+ "factors": {
+  "audience_relevance":    {"weight": 0.12, "status": "hypothesis", "description": "Fit with E2A audience (AU/EU basketball fans, players, coaches)"},
+  "notoriety":             {"weight": 0.10, "status": "hypothesis", "description": "Star players / famous clubs involved"},
+  "surprise":              {"weight": 0.09, "status": "hypothesis", "description": "Unexpected result, record, oddity"},
+  "originality":           {"weight": 0.05, "status": "hypothesis", "description": "Under-covered by big English-language outlets (Europe, women, international)"},
+  "recency":               {"weight": 0.07, "status": "hypothesis", "description": "Days between event and end of the editorial window"},
+  "visual_potential":      {"weight": 0.07, "status": "hypothesis", "description": "Numbers/graphics/authorised photos that make a strong 9:16 shot"},
+  "educational_interest":  {"weight": 0.06, "status": "hypothesis", "description": "Teaches rules, tactics, how the game/league works"},
+  "conversation_potential":{"weight": 0.10, "status": "hypothesis", "description": "Likely to trigger comments (controversy, rivalry, debate)"},
+  "share_potential":       {"weight": 0.06, "status": "hypothesis", "description": "Likely to be sent to a friend (records, wild stats, human stories)"},
+  "sporting_importance":   {"weight": 0.08, "status": "hypothesis", "description": "Titles, finals, records, league-level decisions"},
+  "europe_link":           {"weight": 0.07, "status": "hypothesis", "description": "European club/player involved (brand bridge AU-Europe)"},
+  "source_quality":        {"weight": 0.06, "status": "hypothesis", "description": "Best evidence category (A=1.0 … F=0.1)"},
+  "asset_availability":    {"weight": 0.03, "status": "hypothesis", "description": "Authorised visual assets available (rights status)"},
+  "fit":                   {"weight": 0.04, "status": "hypothesis", "description": "Fit with the other stories of the episode (computed during selection)"}
+ },
+ "target_mix": {
+  "status": "hypothesis",
+  "note": "Soft targets. Exceptional weeks override (a story scoring >= exceptional_score ignores the mix).",
+  "shares": {"NBA": 0.35, "EUROPE": 0.30, "INTERNATIONAL_WOMEN": 0.20, "CURIOSITIES_TACTICAL": 0.15}
+ },
+ "selection": {
+  "diversity_strength": 18.0,
+  "emotion_strength": 3.0,
+  "exceptional_score": 85.0,
+  "max_per_duplicate_group": 1,
+  "max_same_team": 2
+ },
+ "order": {
+  "status": "hypothesis",
+  "weights": {
+   "opener": 3.0,
+   "closer": 2.0,
+   "density": 1.5,
+   "same_competition_adjacent": -1.2,
+   "linked_adjacent": 0.8,
+   "same_emotion_adjacent": -0.5,
+   "same_bucket_adjacent": -0.4
+  },
+  "closer_emotions": ["pride", "human", "admiration", "surprise"],
+  "opener_emotions": ["surprise", "curiosity", "competitive"],
+  "exact_search_max_n": 8,
+  "beam_width": 64
+ }
+}

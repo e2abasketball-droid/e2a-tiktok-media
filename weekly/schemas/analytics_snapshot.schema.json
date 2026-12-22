@@ -1,0 +1,130 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/analytics_snapshot/v1",
+ "title": "analytics_snapshot",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "platform",
+  "post_id",
+  "captured_at",
+  "hours_since_publish",
+  "views",
+  "source"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "platform": {
+   "enum": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook",
+    "other"
+   ]
+  },
+  "post_id": {
+   "type": "string"
+  },
+  "episode_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "captured_at": {
+   "type": "string"
+  },
+  "hours_since_publish": {
+   "enum": [
+    1,
+    6,
+    24,
+    72,
+    168,
+    720
+   ]
+  },
+  "views": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "reach": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "avg_watch_sec": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "completion": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "likes": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "comments": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "shares": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "saves": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "profile_visits": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "follows": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "followers_at_publish": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "source": {
+   "enum": [
+    "metricool",
+    "manual",
+    "DEMO"
+   ]
+  },
+  "variant": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ }
+}

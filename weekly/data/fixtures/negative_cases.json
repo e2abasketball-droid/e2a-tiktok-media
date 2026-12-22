@@ -1,0 +1,187 @@
+{
+ "items": [
+  {
+   "schema_version": 1,
+   "collection_date": "2026-12-21",
+   "country": "ES",
+   "supporting_sources": [],
+   "verification_status": "UNVERIFIED",
+   "content_rights_status": "unknown",
+   "available_visual_assets": [],
+   "duplicate_group": null,
+   "status": "NEW",
+   "category": [],
+   "emotion": [],
+   "sensitive_flags": [],
+   "statistics": [],
+   "notes": "negative fixture: rumour from category F",
+   "headline": "Report: Real Madrid eyeing NBA star in blockbuster move",
+   "summary": "Trending accounts claim Real Madrid could sign an NBA All-Star next summer.",
+   "publication_date": "2026-12-20",
+   "event_date": null,
+   "competition": "Liga ACB",
+   "region": "EUROPE",
+   "teams": [
+    "Real Madrid"
+   ],
+   "key_facts": [
+    "Real Madrid could sign an NBA All-Star next summer"
+   ],
+   "primary_source": "https://x.com/trend_account/status/1",
+   "source_id": "src_trend_x",
+   "source_category": "F",
+   "source_reliability": 1,
+   "news_id": "nw_89246da766",
+   "fixture_key": "neg_rumour"
+  },
+  {
+   "schema_version": 1,
+   "collection_date": "2026-12-21",
+   "country": "US",
+   "supporting_sources": [],
+   "verification_status": "UNVERIFIED",
+   "content_rights_status": "unknown",
+   "available_visual_assets": [],
+   "duplicate_group": null,
+   "status": "NEW",
+   "category": [],
+   "emotion": [],
+   "sensitive_flags": [],
+   "statistics": [],
+   "notes": "negative fixture: injury reported only by a creator",
+   "headline": "Creator says star guard tore his ACL",
+   "summary": "A YouTube creator claims the guard suffered a torn ACL in practice.",
+   "publication_date": "2026-12-20",
+   "event_date": null,
+   "competition": "NBA",
+   "region": "NBA",
+   "key_facts": [
+    "The star guard suffered a torn ACL in practice and will miss the season"
+   ],
+   "primary_source": "https://www.youtube.com/watch?v=creator123",
+   "source_id": "src_creator_yt",
+   "source_category": "E",
+   "source_reliability": 2,
+   "news_id": "nw_9990621843",
+   "fixture_key": "neg_injury"
+  },
+  {
+   "schema_version": 1,
+   "collection_date": "2026-12-21",
+   "country": null,
+   "supporting_sources": [],
+   "verification_status": "UNVERIFIED",
+   "content_rights_status": "unknown",
+   "available_visual_assets": [],
+   "duplicate_group": null,
+   "status": "NEW",
+   "category": [],
+   "emotion": [],
+   "sensitive_flags": [],
+   "statistics": [],
+   "notes": "negative fixture: quote without primary source",
+   "headline": "Coach slams referees after loss",
+   "summary": "A coach was quoted criticising officials; no transcript or video found.",
+   "publication_date": "2026-12-20",
+   "event_date": null,
+   "competition": "EuroLeague",
+   "region": "EUROPE",
+   "key_facts": [
+    "The coach said \"this was the worst officiating I have ever seen\""
+   ],
+   "primary_source": "https://example-blog.test/coach-slams-refs",
+   "source_id": null,
+   "source_category": "E",
+   "source_reliability": null,
+   "news_id": "nw_61d73d98b9",
+   "fixture_key": "neg_quote"
+  }
+ ],
+ "claims": [
+  {
+   "schema_version": 1,
+   "claim_id": "cl_cef7f84b60",
+   "news_id": "nw_89246da766",
+   "text": "Real Madrid could sign an NBA All-Star next summer",
+   "kind": "transaction",
+   "value": null,
+   "primary_source": "https://x.com/trend_account/status/1",
+   "supporting_sources": [],
+   "evidence": [
+    {
+     "url": "https://x.com/trend_account/status/1",
+     "source_category": "F",
+     "checked_at": "2026-12-21T23:00:00+00:00",
+     "checked_by": "editor"
+    }
+   ],
+   "status": "RUMOR",
+   "confidence": 0.2,
+   "contradictions": [],
+   "sensitive": false,
+   "on_screen": true,
+   "status_reasons": [
+    "transaction needs category A/B evidence"
+   ]
+  },
+  {
+   "schema_version": 1,
+   "claim_id": "cl_0fff8bd4a0",
+   "news_id": "nw_9990621843",
+   "text": "The star guard suffered a torn ACL in practice and will miss the season",
+   "kind": "injury",
+   "value": null,
+   "primary_source": "https://www.youtube.com/watch?v=creator123",
+   "supporting_sources": [],
+   "evidence": [
+    {
+     "url": "https://www.youtube.com/watch?v=creator123",
+     "source_category": "E",
+     "checked_at": "2026-12-21T23:00:00+00:00",
+     "checked_by": "editor"
+    }
+   ],
+   "status": "RUMOR",
+   "confidence": 0.2,
+   "contradictions": [],
+   "sensitive": true,
+   "on_screen": true,
+   "sensitive_reasons": [
+    "injury"
+   ],
+   "status_reasons": [
+    "injury (sensitive: injury) needs category A/B evidence"
+   ]
+  },
+  {
+   "schema_version": 1,
+   "claim_id": "cl_46b0b83913",
+   "news_id": "nw_61d73d98b9",
+   "text": "The coach said \"this was the worst officiating I have ever seen\"",
+   "kind": "quote",
+   "value": null,
+   "primary_source": "https://www.espn.com/basketball/story/_/id/0000",
+   "supporting_sources": [],
+   "evidence": [
+    {
+     "url": "https://www.espn.com/basketball/story/_/id/0000",
+     "source_category": "C",
+     "checked_at": "2026-12-21T23:00:00+00:00",
+     "checked_by": "editor",
+     "quote": "the coach criticised the officiating"
+    }
+   ],
+   "status": "PENDING",
+   "confidence": 0.2,
+   "contradictions": [],
+   "sensitive": true,
+   "on_screen": true,
+   "sensitive_reasons": [
+    "quote"
+   ],
+   "status_reasons": [
+    "quote without A/B (primary) source"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "schema_version": 1,
+ "note": "Editorial connections between stories (V002 direction, owner 22 Dec 2026: never enumerate stories). Each used at most once per episode; about 1 in 3 stories starts directly with the name or the fact (no connective).",
+ "rules": {
+  "direct_start_every": 3,
+  "never_first_story": true
+ },
+ "connectives": [
+  {
+   "id": "CN-01",
+   "text": "Meanwhile, in Europe,",
+   "when": "region_change_to:EUROPE",
+   "lowercase_next": true
+  },
+  {
+   "id": "CN-02",
+   "text": "Over in women's basketball,",
+   "when": "region_change_to:WOMEN",
+   "lowercase_next": true
+  },
+  {
+   "id": "CN-03",
+   "text": "And finally, something you might have missed.",
+   "when": "last_story",
+   "lowercase_next": false
+  },
+  {
+   "id": "CN-04",
+   "text": "But that wasn't the only big number this week.",
+   "when": "prev_and_this_have:stat",
+   "lowercase_next": false
+  },
+  {
+   "id": "CN-05",
+   "text": "Things got even crazier in the EuroLeague.",
+   "when": "category:surprising",
+   "lowercase_next": false
+  },
+  {
+   "id": "CN-06",
+   "text": "And there's another team nobody can stop right now.",
+   "when": "category:streak",
+   "lowercase_next": false
+  },
+  {
+   "id": "CN-07",
+   "text": "Speaking of history,",
+   "when": "prev_and_this_have:record",
+   "lowercase_next": true
+  },
+  {
+   "id": "CN-08",
+   "text": "As if that wasn't enough,",
+   "when": "same_region",
+   "lowercase_next": true
+  },
+  {
+   "id": "CN-09",
+   "text": "Back in the NBA,",
+   "when": "region_change_to:NBA",
+   "lowercase_next": false
+  },
+  {
+   "id": "CN-10",
+   "text": "Further south,",
+   "when": "region_change_to:INTERNATIONAL",
+   "lowercase_next": true
+  },
+  {
+   "id": "CN-11",
+   "text": "Now, this one's a little different.",
+   "when": "category:institutional",
+   "lowercase_next": false
+  },
+  {
+   "id": "CN-12",
+   "text": "Same night, different story.",
+   "when": "same_event_date",
+   "lowercase_next": false
+  }
+ ]
+}

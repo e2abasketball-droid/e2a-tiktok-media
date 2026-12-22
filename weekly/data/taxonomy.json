@@ -1,0 +1,1908 @@
+{
+ "version": 1,
+ "updated": "2026-12-22",
+ "note": "Keyword/regex rules are folded (lowercase, accents stripped) before matching. Edit by PR; tests in tests/test_taxonomy.py.",
+ "categories": [
+  {
+   "id": "records",
+   "name": "Records",
+   "description": "Records broken, milestones, all-time lists",
+   "keywords": [
+    "record",
+    "all-time",
+    "all time",
+    "history",
+    "historic",
+    "franchise record",
+    "club history",
+    "league record",
+    "first ever",
+    "first time",
+    "most ever",
+    "milestone",
+    "scoring list",
+    "passes",
+    "surpasses",
+    "career high",
+    "career-high",
+    "back-to-back",
+    "fewest",
+    "highest score"
+   ],
+   "patterns": [
+    "\\b(?:\\d+(?:st|nd|rd|th)|fifteenth|tenth|twentieth) (?:on|in) (?:the )?(?:\\w+ )?all time",
+    "\\bone (?:shy|short) of\\b",
+    "\\bbiggest (?:win|margin|comeback)"
+   ],
+   "emotions": [
+    "admiration",
+    "surprise"
+   ]
+  },
+  {
+   "id": "individual_performances",
+   "name": "Individual performances",
+   "description": "Standout player box-score games",
+   "keywords": [
+    "points",
+    "rebounds",
+    "assists",
+    "blocks",
+    "steals",
+    "triple double",
+    "triple-double",
+    "double double",
+    "scored",
+    "dropped",
+    "career high",
+    "pts",
+    "reb",
+    "ast",
+    "blk",
+    "masterclass",
+    "dominates",
+    "dominant"
+   ],
+   "patterns": [
+    "\\b\\d{2} (?:points|pts)\\b"
+   ],
+   "emotions": [
+    "admiration"
+   ]
+  },
+  {
+   "id": "big_games",
+   "name": "Big games",
+   "description": "Marquee games, streaks, high-stakes results",
+   "keywords": [
+    "final",
+    "finals",
+    "clash",
+    "showdown",
+    "thriller",
+    "overtime",
+    "game 7",
+    "buzzer",
+    "winning streak",
+    "straight wins",
+    "straight win",
+    "in a row",
+    "streak",
+    "top of the table",
+    "top seed",
+    "derby"
+   ],
+   "patterns": [
+    "\\b\\d+(?:st|nd|rd|th)? straight\\b"
+   ],
+   "emotions": [
+    "competitive"
+   ]
+  },
+  {
+   "id": "rivalries",
+   "name": "Rivalries",
+   "description": "Historic or heated rivalries",
+   "keywords": [
+    "rivalry",
+    "rival",
+    "rivals",
+    "derby",
+    "grudge",
+    "eternal derby",
+    "el clasico",
+    "clasico",
+    "feud"
+   ],
+   "patterns": [],
+   "emotions": [
+    "competitive"
+   ]
+  },
+  {
+   "id": "surprising_results",
+   "name": "Surprising results",
+   "description": "Upsets and lopsided results",
+   "keywords": [
+    "upset",
+    "stun",
+    "stuns",
+    "stunned",
+    "shock",
+    "shocks",
+    "shocking",
+    "underdog",
+    "unexpected",
+    "destroyed",
+    "demolished",
+    "blowout",
+    "rout",
+    "routed",
+    "crushed"
+   ],
+   "patterns": [
+    "\\bby (?:40|forty|50|fifty|3\\d|thirty)"
+   ],
+   "emotions": [
+    "surprise"
+   ]
+  },
+  {
+   "id": "trades",
+   "name": "Trades",
+   "description": "Completed trades",
+   "keywords": [
+    "trade",
+    "traded",
+    "deal sends",
+    "acquire",
+    "acquired",
+    "swap",
+    "trade deadline",
+    "dealt"
+   ],
+   "patterns": [],
+   "emotions": [
+    "curiosity",
+    "competitive"
+   ]
+  },
+  {
+   "id": "signings",
+   "name": "Signings",
+   "description": "Contracts, extensions, free agency",
+   "keywords": [
+    "signs",
+    "signed",
+    "signing",
+    "agrees to",
+    "contract",
+    "extension",
+    "free agent",
+    "free agency",
+    "re-signs",
+    "joins",
+    "two-way",
+    "waived",
+    "released by"
+   ],
+   "patterns": [],
+   "emotions": [
+    "curiosity"
+   ]
+  },
+  {
+   "id": "rumours",
+   "name": "Important rumours",
+   "description": "Credible rumours (must be labelled RUMOR)",
+   "keywords": [
+    "reportedly",
+    "rumor",
+    "rumour",
+    "rumors",
+    "rumours",
+    "sources say",
+    "according to sources",
+    "linked",
+    "interest in",
+    "could join",
+    "eyeing",
+    "targeting",
+    "in talks",
+    "expected to",
+    "league sources"
+   ],
+   "patterns": [],
+   "emotions": [
+    "curiosity"
+   ]
+  },
+  {
+   "id": "injuries",
+   "name": "Relevant injuries",
+   "description": "Injuries of relevant players (official sources only)",
+   "keywords": [
+    "injury",
+    "injured",
+    "out for",
+    "sidelined",
+    "surgery",
+    "torn",
+    "sprain",
+    "fracture",
+    "acl",
+    "achilles",
+    "hamstring",
+    "concussion",
+    "day-to-day",
+    "ruled out",
+    "injury report"
+   ],
+   "patterns": [],
+   "emotions": [
+    "human"
+   ]
+  },
+  {
+   "id": "comebacks",
+   "name": "Comebacks / returns",
+   "description": "Returns from injury, team turnarounds, comebacks",
+   "keywords": [
+    "comeback",
+    "return",
+    "returns",
+    "returned",
+    "back from",
+    "turnaround",
+    "bounce back",
+    "revival",
+    "resurgence",
+    "rebound from",
+    "is back",
+    "are back",
+    "winning streak"
+   ],
+   "patterns": [],
+   "emotions": [
+    "pride",
+    "human"
+   ]
+  },
+  {
+   "id": "prospects",
+   "name": "Young prospects",
+   "description": "Draft prospects, rookies, teenagers",
+   "keywords": [
+    "prospect",
+    "rookie",
+    "draft",
+    "teenager",
+    "teen",
+    "18-year-old",
+    "19-year-old",
+    "17-year-old",
+    "wunderkind",
+    "next gen",
+    "next generation",
+    "young",
+    "youngest"
+   ],
+   "patterns": [
+    "\\b1[5-9]-year-old\\b"
+   ],
+   "emotions": [
+    "curiosity",
+    "admiration"
+   ]
+  },
+  {
+   "id": "human_stories",
+   "name": "Human stories",
+   "description": "Personal stories beyond the box score",
+   "keywords": [
+    "family",
+    "charity",
+    "tribute",
+    "emotional",
+    "mental health",
+    "foundation",
+    "community",
+    "honors",
+    "honours",
+    "memorial",
+    "dedicates",
+    "father",
+    "mother",
+    "son",
+    "daughter",
+    "cancer",
+    "overcame"
+   ],
+   "patterns": [],
+   "emotions": [
+    "human"
+   ]
+  },
+  {
+   "id": "european_basketball",
+   "name": "European basketball",
+   "description": "Club basketball in Europe",
+   "keywords": [
+    "euroleague",
+    "eurocup",
+    "acb",
+    "liga endesa",
+    "lba",
+    "bsl",
+    "aba league",
+    "basketball champions league",
+    "bcl",
+    "fiba europe cup",
+    "greek basket league",
+    "vtb",
+    "lkl",
+    "betclic elite",
+    "bbl"
+   ],
+   "patterns": [],
+   "emotions": [
+    "pride"
+   ]
+  },
+  {
+   "id": "incredible_stats",
+   "name": "Incredible stats",
+   "description": "Numbers that stop the scroll",
+   "keywords": [
+    "assists",
+    "blocks",
+    "percent",
+    "shooting",
+    "efficiency",
+    "plus-minus",
+    "stat",
+    "stats",
+    "statistic",
+    "per game",
+    "ppg",
+    "rpg",
+    "apg",
+    "3-pointers",
+    "threes",
+    "perfect"
+   ],
+   "patterns": [
+    "\\b(?:3\\d|4\\d|5\\d|6\\d) (?:points|pts|assists|ast)\\b",
+    "\\b(?:[5-9]|1\\d) (?:blocks|blk|steals|stl)\\b",
+    "\\b1\\d\\d (?:points|pts)\\b"
+   ],
+   "emotions": [
+    "surprise",
+    "admiration"
+   ]
+  },
+  {
+   "id": "rule_changes",
+   "name": "Rule changes",
+   "description": "Changes to playing rules",
+   "keywords": [
+    "rule change",
+    "rule changes",
+    "new rule",
+    "rulebook",
+    "coach's challenge",
+    "shot clock",
+    "officiating",
+    "instant replay",
+    "goaltending",
+    "points of emphasis",
+    "fiba rules"
+   ],
+   "patterns": [],
+   "emotions": [
+    "learning"
+   ]
+  },
+  {
+   "id": "institutional_decisions",
+   "name": "Institutional decisions",
+   "description": "League/federation decisions, penalties, schedules, expansion",
+   "keywords": [
+    "league announces",
+    "announced",
+    "commissioner",
+    "board of governors",
+    "cba",
+    "salary cap",
+    "expansion",
+    "schedule",
+    "penalty",
+    "penalties",
+    "fine",
+    "fined",
+    "suspended",
+    "suspension",
+    "sanction",
+    "policy",
+    "format",
+    "calendar",
+    "franchise",
+    "approved",
+    "released its"
+   ],
+   "patterns": [],
+   "emotions": [
+    "learning"
+   ]
+  },
+  {
+   "id": "controversies",
+   "name": "Verified controversies",
+   "description": "Controversies with official confirmation only",
+   "keywords": [
+    "controversy",
+    "controversial",
+    "violation",
+    "violated",
+    "circumvention",
+    "investigation",
+    "banned",
+    "scandal",
+    "dispute",
+    "protest",
+    "ejected",
+    "fine",
+    "fined",
+    "forfeit",
+    "punished"
+   ],
+   "patterns": [],
+   "emotions": [
+    "surprise",
+    "curiosity"
+   ]
+  },
+  {
+   "id": "curiosities",
+   "name": "Curiosities",
+   "description": "Odd facts and light stories",
+   "keywords": [
+    "bizarre",
+    "weird",
+    "strange",
+    "oddity",
+    "quirky",
+    "funny",
+    "mascot",
+    "unusual",
+    "fun fact",
+    "believe it or not",
+    "viral"
+   ],
+   "patterns": [],
+   "emotions": [
+    "curiosity",
+    "humour"
+   ]
+  },
+  {
+   "id": "surprising_plays",
+   "name": "Surprising plays",
+   "description": "Highlight plays (need authorised footage or diagrams)",
+   "keywords": [
+    "buzzer-beater",
+    "buzzer beater",
+    "half-court",
+    "halfcourt",
+    "alley-oop",
+    "poster",
+    "dunk",
+    "circus shot",
+    "no-look",
+    "behind-the-back",
+    "game-winner",
+    "game winner",
+    "block of the year"
+   ],
+   "patterns": [],
+   "emotions": [
+    "surprise",
+    "admiration"
+   ]
+  },
+  {
+   "id": "innovation",
+   "name": "Sport innovation",
+   "description": "Technology, formats, analytics",
+   "keywords": [
+    "technology",
+    "tracking",
+    "analytics",
+    "ai",
+    "data",
+    "innovation",
+    "app",
+    "broadcast",
+    "camera",
+    "wearable",
+    "in-season tournament",
+    "new format"
+   ],
+   "patterns": [],
+   "emotions": [
+    "learning",
+    "curiosity"
+   ]
+  },
+  {
+   "id": "grassroots",
+   "name": "Grassroots / youth",
+   "description": "Youth, academies, grassroots (minors: extra care)",
+   "keywords": [
+    "grassroots",
+    "youth",
+    "academy",
+    "junior",
+    "u16",
+    "u18",
+    "u17",
+    "u19",
+    "u20",
+    "school",
+    "high school",
+    "clinic",
+    "camp",
+    "development program",
+    "pathway"
+   ],
+   "patterns": [],
+   "emotions": [
+    "human",
+    "pride"
+   ]
+  },
+  {
+   "id": "womens_basketball",
+   "name": "Women's basketball",
+   "description": "Women's basketball worldwide",
+   "keywords": [
+    "wnba",
+    "women's",
+    "womens",
+    "women",
+    "euroleague women",
+    "wnbl",
+    "unrivaled",
+    "liga femenina",
+    "wbla",
+    "lady",
+    "female"
+   ],
+   "patterns": [],
+   "emotions": [
+    "pride"
+   ]
+  },
+  {
+   "id": "great_coaches",
+   "name": "Great coaches",
+   "description": "Coaches and their impact",
+   "keywords": [
+    "coach",
+    "head coach",
+    "coaching",
+    "under coach",
+    "bench boss",
+    "tactician",
+    "play-calling",
+    "timeout"
+   ],
+   "patterns": [],
+   "emotions": [
+    "admiration",
+    "learning"
+   ]
+  },
+  {
+   "id": "international",
+   "name": "International stories",
+   "description": "Basketball outside the NBA and Europe, national teams",
+   "keywords": [
+    "fiba",
+    "world cup",
+    "olympics",
+    "olympic",
+    "national team",
+    "eurobasket",
+    "americup",
+    "afrobasket",
+    "asia cup",
+    "bal",
+    "basketball africa league",
+    "africa",
+    "african",
+    "nbl",
+    "b.league",
+    "cba china",
+    "intercontinental"
+   ],
+   "patterns": [],
+   "emotions": [
+    "pride",
+    "curiosity"
+   ]
+  },
+  {
+   "id": "tactical",
+   "name": "Tactical details",
+   "description": "Tactical angles that teach the game",
+   "keywords": [
+    "pick and roll",
+    "pick-and-roll",
+    "zone",
+    "defence",
+    "defense",
+    "scheme",
+    "set play",
+    "horns",
+    "spain pick and roll",
+    "drop coverage",
+    "switch",
+    "transition",
+    "spacing",
+    "ball movement",
+    "rim protection",
+    "tactic",
+    "tactical"
+   ],
+   "patterns": [],
+   "emotions": [
+    "learning"
+   ]
+  },
+  {
+   "id": "history",
+   "name": "History linked to current events",
+   "description": "Historical context for this week's news",
+   "keywords": [
+    "history",
+    "historic",
+    "original franchise",
+    "since 19",
+    "since 20",
+    "first time since",
+    "decades",
+    "legend",
+    "legacy",
+    "anniversary",
+    "heritage",
+    "returning",
+    "return of",
+    "revived"
+   ],
+   "patterns": [
+    "\\b(?:19\\d\\d)\\b",
+    "\\b\\d+(?:st|nd|rd|th) season\\b"
+   ],
+   "emotions": [
+    "curiosity",
+    "pride"
+   ]
+  }
+ ],
+ "competitions": {
+  "NBA": {
+   "region": "NBA",
+   "aliases": [
+    "nba",
+    "national basketball association",
+    "nba cup",
+    "emirates nba cup"
+   ]
+  },
+  "NBA G League": {
+   "region": "NBA",
+   "aliases": [
+    "g league",
+    "nba g league",
+    "g-league"
+   ]
+  },
+  "NBA Summer League": {
+   "region": "NBA",
+   "aliases": [
+    "summer league"
+   ]
+  },
+  "NCAA Men": {
+   "region": "NCAA",
+   "aliases": [
+    "ncaa",
+    "ncaa men",
+    "march madness",
+    "college basketball",
+    "final four"
+   ]
+  },
+  "NCAA Women": {
+   "region": "WOMEN",
+   "aliases": [
+    "ncaa women",
+    "women's final four",
+    "ncaaw"
+   ]
+  },
+  "WNBA": {
+   "region": "WOMEN",
+   "aliases": [
+    "wnba"
+   ]
+  },
+  "Unrivaled": {
+   "region": "WOMEN",
+   "aliases": [
+    "unrivaled"
+   ]
+  },
+  "EuroLeague Women": {
+   "region": "WOMEN",
+   "aliases": [
+    "euroleague women"
+   ]
+  },
+  "EuroCup Women": {
+   "region": "WOMEN",
+   "aliases": [
+    "eurocup women"
+   ]
+  },
+  "FIBA Women's Basketball World Cup": {
+   "region": "WOMEN",
+   "aliases": [
+    "women's world cup",
+    "fiba women's world cup"
+   ]
+  },
+  "WNBL": {
+   "region": "WOMEN",
+   "aliases": [
+    "wnbl"
+   ]
+  },
+  "Liga Femenina": {
+   "region": "WOMEN",
+   "aliases": [
+    "liga femenina",
+    "lf endesa"
+   ]
+  },
+  "LFB": {
+   "region": "WOMEN",
+   "aliases": [
+    "lfb",
+    "la boulangere wonderligue"
+   ]
+  },
+  "FIBA Women's Basketball League Africa": {
+   "region": "WOMEN",
+   "aliases": [
+    "fiba wbla",
+    "wbla",
+    "women's basketball league africa",
+    "fiba women's basketball league africa"
+   ]
+  },
+  "EuroLeague": {
+   "region": "EUROPE",
+   "aliases": [
+    "euroleague",
+    "turkish airlines euroleague"
+   ]
+  },
+  "EuroCup": {
+   "region": "EUROPE",
+   "aliases": [
+    "eurocup",
+    "7days eurocup",
+    "bkt eurocup"
+   ]
+  },
+  "Basketball Champions League": {
+   "region": "EUROPE",
+   "aliases": [
+    "basketball champions league",
+    "bcl",
+    "fiba bcl"
+   ]
+  },
+  "FIBA Europe Cup": {
+   "region": "EUROPE",
+   "aliases": [
+    "fiba europe cup"
+   ]
+  },
+  "ENBL": {
+   "region": "EUROPE",
+   "aliases": [
+    "enbl",
+    "european north basketball league"
+   ]
+  },
+  "Liga ACB": {
+   "region": "EUROPE",
+   "aliases": [
+    "acb",
+    "liga acb",
+    "liga endesa",
+    "copa del rey"
+   ]
+  },
+  "LBA": {
+   "region": "EUROPE",
+   "aliases": [
+    "lba",
+    "lega basket",
+    "serie a basket"
+   ]
+  },
+  "BSL": {
+   "region": "EUROPE",
+   "aliases": [
+    "bsl",
+    "turkish super league",
+    "basketbol super ligi"
+   ]
+  },
+  "Greek Basket League": {
+   "region": "EUROPE",
+   "aliases": [
+    "greek basket league",
+    "gbl",
+    "stoiximan gbl"
+   ]
+  },
+  "ABA League": {
+   "region": "EUROPE",
+   "aliases": [
+    "aba league",
+    "adriatic league",
+    "aba liga"
+   ]
+  },
+  "Betclic Elite": {
+   "region": "EUROPE",
+   "aliases": [
+    "betclic elite",
+    "lnb pro a",
+    "lnb"
+   ]
+  },
+  "BBL": {
+   "region": "EUROPE",
+   "aliases": [
+    "bbl",
+    "easycredit bbl",
+    "basketball bundesliga"
+   ]
+  },
+  "LKL": {
+   "region": "EUROPE",
+   "aliases": [
+    "lkl",
+    "lithuanian league"
+   ]
+  },
+  "VTB United League": {
+   "region": "EUROPE",
+   "aliases": [
+    "vtb",
+    "vtb united league"
+   ]
+  },
+  "Israeli Premier League": {
+   "region": "EUROPE",
+   "aliases": [
+    "israeli premier league",
+    "winner league"
+   ]
+  },
+  "Super League Basketball": {
+   "region": "EUROPE",
+   "aliases": [
+    "super league basketball",
+    "slb"
+   ]
+  },
+  "Energa Basket Liga": {
+   "region": "EUROPE",
+   "aliases": [
+    "energa basket liga",
+    "plk"
+   ]
+  },
+  "FIBA Basketball World Cup": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "fiba world cup",
+    "basketball world cup",
+    "world cup qualifiers",
+    "fiba"
+   ]
+  },
+  "Olympics": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "olympics",
+    "olympic games",
+    "olympic"
+   ]
+  },
+  "EuroBasket": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "eurobasket"
+   ]
+  },
+  "AmeriCup": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "americup",
+    "fiba americup"
+   ]
+  },
+  "AfroBasket": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "afrobasket"
+   ]
+  },
+  "FIBA Asia Cup": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "asia cup",
+    "fiba asia cup"
+   ]
+  },
+  "FIBA Intercontinental Cup": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "intercontinental cup"
+   ]
+  },
+  "FIBA 3x3": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "3x3",
+    "fiba 3x3",
+    "3x3 world tour"
+   ]
+  },
+  "BAL": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "bal",
+    "basketball africa league"
+   ]
+  },
+  "BCL Americas": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "bcl americas",
+    "basketball champions league americas"
+   ]
+  },
+  "NBL": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "nbl",
+    "australian nbl",
+    "national basketball league"
+   ]
+  },
+  "NBL1": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "nbl1"
+   ]
+  },
+  "NZNBL": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "nznbl",
+    "sal's nbl"
+   ]
+  },
+  "CBA": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "cba china",
+    "chinese basketball association"
+   ]
+  },
+  "B.League": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "b.league",
+    "b league",
+    "bleague"
+   ]
+  },
+  "KBL": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "kbl",
+    "korean basketball league"
+   ]
+  },
+  "PBA": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "pba",
+    "philippine basketball association"
+   ]
+  },
+  "EASL": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "easl",
+    "east asia super league"
+   ]
+  },
+  "Liga Nacional (ARG)": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "liga nacional",
+    "lnb argentina"
+   ]
+  },
+  "NBB": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "nbb",
+    "novo basquete brasil"
+   ]
+  },
+  "LNBP": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "lnbp"
+   ]
+  },
+  "CEBL": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "cebl",
+    "canadian elite basketball league"
+   ]
+  },
+  "BSN": {
+   "region": "INTERNATIONAL",
+   "aliases": [
+    "bsn",
+    "baloncesto superior nacional"
+   ]
+  }
+ },
+ "region_labels": {
+  "NBA": "NBA",
+  "EUROPE": "Europe",
+  "INTERNATIONAL": "International",
+  "WOMEN": "Women",
+  "NCAA": "NCAA",
+  "OTHER": "Other"
+ },
+ "entities": {
+  "teams": {
+   "Atlanta Hawks": {
+    "competition": "NBA",
+    "aliases": [
+     "hawks"
+    ],
+    "country": "US"
+   },
+   "Boston Celtics": {
+    "competition": "NBA",
+    "aliases": [
+     "celtics",
+     "boston",
+     "bos"
+    ],
+    "country": "US"
+   },
+   "Brooklyn Nets": {
+    "competition": "NBA",
+    "aliases": [
+     "nets",
+     "brooklyn",
+     "bkn"
+    ],
+    "country": "US"
+   },
+   "Charlotte Hornets": {
+    "competition": "NBA",
+    "aliases": [
+     "hornets",
+     "charlotte"
+    ],
+    "country": "US"
+   },
+   "Chicago Bulls": {
+    "competition": "NBA",
+    "aliases": [
+     "bulls"
+    ],
+    "country": "US"
+   },
+   "Cleveland Cavaliers": {
+    "competition": "NBA",
+    "aliases": [
+     "cavaliers",
+     "cavs",
+     "cleveland"
+    ],
+    "country": "US"
+   },
+   "Dallas Mavericks": {
+    "competition": "NBA",
+    "aliases": [
+     "mavericks",
+     "mavs"
+    ],
+    "country": "US"
+   },
+   "Denver Nuggets": {
+    "competition": "NBA",
+    "aliases": [
+     "nuggets",
+     "denver"
+    ],
+    "country": "US"
+   },
+   "Detroit Pistons": {
+    "competition": "NBA",
+    "aliases": [
+     "pistons",
+     "detroit",
+     "det"
+    ],
+    "country": "US"
+   },
+   "Golden State Warriors": {
+    "competition": "NBA",
+    "aliases": [
+     "warriors",
+     "gsw",
+     "dubs"
+    ],
+    "country": "US"
+   },
+   "Houston Rockets": {
+    "competition": "NBA",
+    "aliases": [
+     "rockets"
+    ],
+    "country": "US"
+   },
+   "Indiana Pacers": {
+    "competition": "NBA",
+    "aliases": [
+     "pacers"
+    ],
+    "country": "US"
+   },
+   "LA Clippers": {
+    "competition": "NBA",
+    "aliases": [
+     "clippers",
+     "los angeles clippers",
+     "lac"
+    ],
+    "country": "US"
+   },
+   "Los Angeles Lakers": {
+    "competition": "NBA",
+    "aliases": [
+     "lakers",
+     "lal",
+     "la lakers"
+    ],
+    "country": "US"
+   },
+   "Memphis Grizzlies": {
+    "competition": "NBA",
+    "aliases": [
+     "grizzlies",
+     "grizz",
+     "memphis"
+    ],
+    "country": "US"
+   },
+   "Miami Heat": {
+    "competition": "NBA",
+    "aliases": [
+     "miami",
+     "mia"
+    ],
+    "country": "US"
+   },
+   "Milwaukee Bucks": {
+    "competition": "NBA",
+    "aliases": [
+     "bucks",
+     "milwaukee",
+     "mil"
+    ],
+    "country": "US"
+   },
+   "Minnesota Timberwolves": {
+    "competition": "NBA",
+    "aliases": [
+     "timberwolves",
+     "wolves"
+    ],
+    "country": "US"
+   },
+   "New Orleans Pelicans": {
+    "competition": "NBA",
+    "aliases": [
+     "pelicans",
+     "new orleans",
+     "nop"
+    ],
+    "country": "US"
+   },
+   "New York Knicks": {
+    "competition": "NBA",
+    "aliases": [
+     "knicks",
+     "nyk"
+    ],
+    "country": "US"
+   },
+   "Oklahoma City Thunder": {
+    "competition": "NBA",
+    "aliases": [
+     "oklahoma city",
+     "okc"
+    ],
+    "country": "US"
+   },
+   "Orlando Magic": {
+    "competition": "NBA",
+    "aliases": [
+     "orlando"
+    ],
+    "country": "US"
+   },
+   "Philadelphia 76ers": {
+    "competition": "NBA",
+    "aliases": [
+     "76ers",
+     "sixers",
+     "philadelphia"
+    ],
+    "country": "US"
+   },
+   "Phoenix Suns": {
+    "competition": "NBA",
+    "aliases": [
+     "phx"
+    ],
+    "country": "US"
+   },
+   "Portland Trail Blazers": {
+    "competition": "NBA",
+    "aliases": [
+     "trail blazers",
+     "blazers"
+    ],
+    "country": "US"
+   },
+   "Sacramento Kings": {
+    "competition": "NBA",
+    "aliases": [
+     "sacramento",
+     "sac"
+    ],
+    "country": "US"
+   },
+   "San Antonio Spurs": {
+    "competition": "NBA",
+    "aliases": [
+     "spurs",
+     "san antonio"
+    ],
+    "country": "US"
+   },
+   "Toronto Raptors": {
+    "competition": "NBA",
+    "aliases": [
+     "raptors",
+     "toronto"
+    ],
+    "country": "CA"
+   },
+   "Utah Jazz": {
+    "competition": "NBA",
+    "aliases": [
+     "utah"
+    ],
+    "country": "US"
+   },
+   "Washington Wizards": {
+    "competition": "NBA",
+    "aliases": [
+     "wizards"
+    ],
+    "country": "US"
+   },
+   "Crvena Zvezda": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "red star",
+     "red star belgrade",
+     "crvena zvezda meridianbet",
+     "kk crvena zvezda",
+     "zvezda",
+     "czv"
+    ],
+    "country": "RS"
+   },
+   "Partizan": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "partizan belgrade",
+     "partizan mozzart bet",
+     "kk partizan"
+    ],
+    "country": "RS"
+   },
+   "Real Madrid": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "madrid",
+     "real madrid baloncesto"
+    ],
+    "country": "ES"
+   },
+   "FC Barcelona": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "barcelona",
+     "barca",
+     "barça",
+     "fc barcelona basquet"
+    ],
+    "country": "ES"
+   },
+   "Olimpia Milano": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "milan",
+     "olimpia milan",
+     "ea7 emporio armani milan",
+     "armani milan",
+     "ax armani exchange milan",
+     "emporio armani milan"
+    ],
+    "country": "IT"
+   },
+   "Anadolu Efes": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "efes",
+     "anadolu efes istanbul"
+    ],
+    "country": "TR"
+   },
+   "Fenerbahce": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "fenerbahçe",
+     "fenerbahce beko",
+     "fener"
+    ],
+    "country": "TR"
+   },
+   "Besiktas": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "beşiktaş",
+     "besiktas fibabanka",
+     "bjk"
+    ],
+    "country": "TR"
+   },
+   "Panathinaikos": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "panathinaikos aktor",
+     "pao"
+    ],
+    "country": "GR"
+   },
+   "Olympiacos": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "olympiacos piraeus",
+     "olympiakos"
+    ],
+    "country": "GR"
+   },
+   "Maccabi Tel Aviv": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "maccabi",
+     "maccabi playtika"
+    ],
+    "country": "IL"
+   },
+   "Hapoel Tel Aviv": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "hapoel"
+    ],
+    "country": "IL"
+   },
+   "AS Monaco": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "monaco"
+    ],
+    "country": "MC"
+   },
+   "Paris Basketball": {
+    "competition": "EuroLeague",
+    "aliases": [],
+    "country": "FR"
+   },
+   "LDLC ASVEL": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "asvel",
+     "villeurbanne"
+    ],
+    "country": "FR"
+   },
+   "Baskonia": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "saski baskonia",
+     "kosner baskonia"
+    ],
+    "country": "ES"
+   },
+   "Valencia Basket": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "valencia"
+    ],
+    "country": "ES"
+   },
+   "Unicaja": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "unicaja malaga"
+    ],
+    "country": "ES"
+   },
+   "FC Bayern Munich": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "bayern",
+     "bayern munich"
+    ],
+    "country": "DE"
+   },
+   "ALBA Berlin": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "alba"
+    ],
+    "country": "DE"
+   },
+   "Virtus Bologna": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "virtus",
+     "virtus segafredo bologna"
+    ],
+    "country": "IT"
+   },
+   "Zalgiris Kaunas": {
+    "competition": "EuroLeague",
+    "aliases": [
+     "zalgiris",
+     "žalgiris"
+    ],
+    "country": "LT"
+   },
+   "Dubai Basketball": {
+    "competition": "EuroLeague",
+    "aliases": [],
+    "country": "AE"
+   },
+   "Al Ahly": {
+    "competition": "FIBA Women's Basketball League Africa",
+    "aliases": [
+     "al ahly sc",
+     "ahly"
+    ],
+    "country": "EG"
+   },
+   "Ferroviario de Maputo": {
+    "competition": "FIBA Women's Basketball League Africa",
+    "aliases": [
+     "ferroviário de maputo",
+     "ferroviario",
+     "ferroviário"
+    ],
+    "country": "MZ"
+   },
+   "Houston Comets": {
+    "competition": "WNBA",
+    "aliases": [
+     "comets"
+    ],
+    "country": "US"
+   },
+   "New York Liberty": {
+    "competition": "WNBA",
+    "aliases": [
+     "ny liberty",
+     "liberty"
+    ],
+    "country": "US"
+   },
+   "Las Vegas Aces": {
+    "competition": "WNBA",
+    "aliases": [
+     "aces",
+     "las vegas"
+    ],
+    "country": "US"
+   },
+   "Indiana Fever": {
+    "competition": "WNBA",
+    "aliases": [
+     "fever"
+    ],
+    "country": "US"
+   },
+   "Golden State Valkyries": {
+    "competition": "WNBA",
+    "aliases": [
+     "valkyries"
+    ],
+    "country": "US"
+   },
+   "Minnesota Lynx": {
+    "competition": "WNBA",
+    "aliases": [
+     "lynx"
+    ],
+    "country": "US"
+   },
+   "Seattle Storm": {
+    "competition": "WNBA",
+    "aliases": [],
+    "country": "US"
+   },
+   "Phoenix Mercury": {
+    "competition": "WNBA",
+    "aliases": [
+     "mercury"
+    ],
+    "country": "US"
+   },
+   "Chicago Sky": {
+    "competition": "WNBA",
+    "aliases": [],
+    "country": "US"
+   },
+   "Connecticut Sun": {
+    "competition": "WNBA",
+    "aliases": [],
+    "country": "US"
+   },
+   "Dallas Wings": {
+    "competition": "WNBA",
+    "aliases": [],
+    "country": "US"
+   },
+   "Atlanta Dream": {
+    "competition": "WNBA",
+    "aliases": [],
+    "country": "US"
+   },
+   "Washington Mystics": {
+    "competition": "WNBA",
+    "aliases": [
+     "mystics"
+    ],
+    "country": "US"
+   },
+   "Los Angeles Sparks": {
+    "competition": "WNBA",
+    "aliases": [
+     "sparks"
+    ],
+    "country": "US"
+   },
+   "Toronto Tempo": {
+    "competition": "WNBA",
+    "aliases": [
+     "tempo"
+    ],
+    "country": "US"
+   },
+   "Portland Fire": {
+    "competition": "WNBA",
+    "aliases": [],
+    "country": "US"
+   }
+  },
+  "players": {
+   "Giannis Antetokounmpo": {
+    "aliases": [
+     "giannis",
+     "antetokounmpo",
+     "greek freak"
+    ],
+    "star": true,
+    "european": true
+   },
+   "Stephen Curry": {
+    "aliases": [
+     "steph curry",
+     "steph",
+     "curry"
+    ],
+    "star": true,
+    "european": false
+   },
+   "Jayson Tatum": {
+    "aliases": [
+     "tatum"
+    ],
+    "star": true,
+    "european": false
+   },
+   "LeBron James": {
+    "aliases": [
+     "lebron"
+    ],
+    "star": true,
+    "european": false
+   },
+   "Luka Doncic": {
+    "aliases": [
+     "luka",
+     "doncic",
+     "dončić"
+    ],
+    "star": true,
+    "european": true
+   },
+   "Nikola Jokic": {
+    "aliases": [
+     "jokic",
+     "jokić"
+    ],
+    "star": true,
+    "european": true
+   },
+   "Victor Wembanyama": {
+    "aliases": [
+     "wemby",
+     "wembanyama"
+    ],
+    "star": true,
+    "european": true
+   },
+   "Shai Gilgeous-Alexander": {
+    "aliases": [
+     "sga",
+     "gilgeous-alexander"
+    ],
+    "star": true,
+    "european": false
+   },
+   "Kevin Durant": {
+    "aliases": [
+     "durant"
+    ],
+    "star": true,
+    "european": false
+   },
+   "Anthony Edwards": {
+    "aliases": [
+     "ant edwards"
+    ],
+    "star": true,
+    "european": false
+   },
+   "Caitlin Clark": {
+    "aliases": [
+     "clark"
+    ],
+    "star": true,
+    "european": false
+   },
+   "A'ja Wilson": {
+    "aliases": [
+     "aja wilson"
+    ],
+    "star": true,
+    "european": false
+   },
+   "Russell Westbrook": {
+    "aliases": [
+     "westbrook"
+    ],
+    "star": true,
+    "european": false
+   },
+   "Gary Trent Jr.": {
+    "aliases": [
+     "gary trent",
+     "trent jr",
+     "trent"
+    ],
+    "star": false,
+    "european": false
+   },
+   "Jon Horst": {
+    "aliases": [
+     "horst"
+    ],
+    "star": false,
+    "european": false
+   },
+   "Chris Jones": {
+    "aliases": [],
+    "star": false,
+    "european": false
+   },
+   "Luca Banchi": {
+    "aliases": [
+     "banchi"
+    ],
+    "star": false,
+    "european": false
+   },
+   "Facundo Campazzo": {
+    "aliases": [
+     "campazzo"
+    ],
+    "star": false,
+    "european": true
+   },
+   "Sasha Vezenkov": {
+    "aliases": [
+     "vezenkov"
+    ],
+    "star": false,
+    "european": true
+   },
+   "Mike James": {
+    "aliases": [],
+    "star": false,
+    "european": false
+   },
+   "Vasilije Micic": {
+    "aliases": [
+     "micic"
+    ],
+    "star": false,
+    "european": true
+   },
+   "Nikola Mirotic": {
+    "aliases": [
+     "mirotic"
+    ],
+    "star": false,
+    "european": true
+   }
+  }
+ },
+ "emotion_rules": {
+  "surprise": [
+   "stun",
+   "shock",
+   "upset",
+   "surprising",
+   "unexpected",
+   "destroy",
+   "destroyed",
+   "demolished",
+   "rout",
+   "blowout",
+   "by forty",
+   "by 40",
+   "nobody expected",
+   "record"
+  ],
+  "admiration": [
+   "dominates",
+   "dominant",
+   "career high",
+   "career-high",
+   "triple-double",
+   "masterclass",
+   "all-time",
+   "historic",
+   "climbing",
+   "legend",
+   "blocks"
+  ],
+  "curiosity": [
+   "first ever",
+   "never",
+   "odd",
+   "strange",
+   "why",
+   "how",
+   "secret",
+   "surprise move",
+   "original franchise",
+   "return of"
+  ],
+  "humour": [
+   "funny",
+   "hilarious",
+   "bizarre",
+   "mascot",
+   "prank",
+   "viral",
+   "laugh"
+  ],
+  "learning": [
+   "rule",
+   "rules",
+   "explained",
+   "tactic",
+   "schedule",
+   "cba",
+   "salary cap",
+   "format",
+   "how it works",
+   "circumvention"
+  ],
+  "competitive": [
+   "streak",
+   "straight",
+   "rivalry",
+   "beat",
+   "win",
+   "wins",
+   "playoff",
+   "standings",
+   "edge",
+   "in a row"
+  ],
+  "pride": [
+   "champions",
+   "champion",
+   "title",
+   "back-to-back",
+   "homecoming",
+   "are back",
+   "is back",
+   "original franchise",
+   "club history",
+   "national team"
+  ],
+  "human": [
+   "family",
+   "charity",
+   "tribute",
+   "emotional",
+   "mental health",
+   "overcame",
+   "injury",
+   "foundation",
+   "memorial"
+  ]
+ }
+}

@@ -19,6 +19,7 @@ import type {WeeklyProps} from './weekly/Weekly';
 import {WeeklyCover} from './weekly/Cover';
 import type {CoverProps} from './weekly/Cover';
 import weeklyEp001 from '../weekly/episodes/ep001/props.json';
+import {WeeklyLibGallery, WeeklyLooksCompare, galleryFrames} from './weekly/lib/Gallery';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
 import {Tactical, tacticalDuration} from './tactical/Tactical';
 import type {TacticalEpisode} from './tactical/edit';
@@ -53,6 +54,9 @@ export const Root: React.FC = () => (
     />
     <Composition id="E2AWeeklyCover" component={WeeklyCover} durationInFrames={1} fps={30} width={1080} height={1920}
       defaultProps={{base: 'weekly/ep001/', img: 'img/mil_fiserv1.jpg', big: '$15M', big2: 'FINE', kicker: 'THIS WEEK IN BASKETBALL', accent: '#C9A24D', ep: '001', period: 'DEC 14–20, 2026'} as CoverProps} />
+    {/* E2A Weekly Motion Graphics Library v1 (src/weekly/lib, CATALOG.md): showcase + 3-look comparison still */}
+    <Composition id="WeeklyLibGallery" component={WeeklyLibGallery} durationInFrames={galleryFrames} fps={30} width={1080} height={1920} />
+    <Composition id="WeeklyLooksCompare" component={WeeklyLooksCompare} durationInFrames={90} fps={30} width={1080} height={1920} />
     {/* E2A Premium Sports Motion Graphics Library v1 (2026-12-13, Elevator V2): render with --props=<cinematic>.json */}
     <Composition
       id="E2ACinematic"

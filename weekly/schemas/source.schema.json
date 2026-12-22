@@ -1,0 +1,129 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/source/v1",
+ "title": "Source",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "source_id",
+  "name",
+  "url",
+  "category",
+  "country",
+  "language",
+  "competitions",
+  "last_checked"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "source_id": {
+   "type": "string",
+   "pattern": "^src_[a-z0-9_]+$"
+  },
+  "name": {
+   "type": "string"
+  },
+  "url": {
+   "type": "string"
+  },
+  "country": {
+   "type": "string"
+  },
+  "language": {
+   "type": "string"
+  },
+  "competitions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "specialty": {
+   "type": "string"
+  },
+  "source_type": {
+   "enum": [
+    "league",
+    "federation",
+    "club",
+    "stats",
+    "news_org",
+    "journalist",
+    "creator",
+    "aggregator",
+    "trend"
+   ]
+  },
+  "category": {
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "description": "A official comps/orgs, B official teams, C reliable news orgs, D identifiable specialist journalists, E creators/secondary, F trends/rumours"
+  },
+  "update_frequency": {
+   "type": "string"
+  },
+  "reliability": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 5
+  },
+  "rss": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "rss_status": {
+   "enum": [
+    "verified",
+    "listed_not_verified",
+    "none",
+    "unknown"
+   ]
+  },
+  "api": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "api_terms": {
+   "type": "string"
+  },
+  "automation_allowed": {
+   "enum": [
+    "yes",
+    "rss_only",
+    "manual_only",
+    "no",
+    "unknown"
+   ]
+  },
+  "restrictions": {
+   "type": "string"
+  },
+  "paywall": {
+   "enum": [
+    "none",
+    "metered",
+    "hard",
+    "unknown"
+   ]
+  },
+  "last_checked": {
+   "type": "string",
+   "format": "date"
+  },
+  "notes": {
+   "type": "string"
+  }
+ }
+}

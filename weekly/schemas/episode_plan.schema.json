@@ -1,0 +1,157 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/episode_plan/v1",
+ "title": "episode_plan",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "episode_id",
+  "number",
+  "period",
+  "format",
+  "stories"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "episode_id": {
+   "type": "string",
+   "pattern": "^ep[0-9]{3}$"
+  },
+  "number": {
+   "type": "string"
+  },
+  "period": {
+   "type": "object",
+   "required": [
+    "start",
+    "end"
+   ],
+   "properties": {
+    "start": {
+     "type": "string"
+    },
+    "end": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    }
+   }
+  },
+  "format": {
+   "enum": [
+    "FAST",
+    "STANDARD",
+    "EXTENDED",
+    "DEEP"
+   ]
+  },
+  "hook": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "stories": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "story_id",
+     "headline",
+     "claims"
+    ],
+    "properties": {
+     "story_id": {
+      "type": "string"
+     },
+     "headline": {
+      "type": "string"
+     },
+     "competition": {
+      "type": "string"
+     },
+     "region": {
+      "type": "string"
+     },
+     "league": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "teams": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "players": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "category": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "event_date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "claims": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "claim_id",
+        "text",
+        "status"
+       ]
+      }
+     },
+     "stats": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "sensitive_flags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "rumor_label": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "assets": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "experiments": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "string"
+  }
+ }
+}

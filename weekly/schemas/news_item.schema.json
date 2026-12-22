@@ -1,0 +1,208 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/news_item/v1",
+ "title": "NewsItem",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "news_id",
+  "headline",
+  "publication_date",
+  "collection_date",
+  "competition",
+  "primary_source",
+  "status"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "news_id": {
+   "type": "string",
+   "pattern": "^nw_[a-z0-9]+$"
+  },
+  "headline": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "publication_date": {
+   "type": "string"
+  },
+  "event_date": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "collection_date": {
+   "type": "string"
+  },
+  "country": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "competition": {
+   "type": "string"
+  },
+  "region": {
+   "enum": [
+    "NBA",
+    "EUROPE",
+    "INTERNATIONAL",
+    "WOMEN",
+    "NCAA",
+    "OTHER"
+   ]
+  },
+  "teams": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "players": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "category": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "key_facts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "statistics": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "primary_source": {
+   "type": "string"
+  },
+  "supporting_sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "source_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "source_reliability": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "verification_status": {
+   "enum": [
+    "UNVERIFIED",
+    "PARTIAL",
+    "VERIFIED",
+    "FAILED"
+   ]
+  },
+  "content_rights_status": {
+   "enum": [
+    "unknown",
+    "free_assets_found",
+    "owned_assets",
+    "licensed",
+    "no_assets"
+   ]
+  },
+  "available_visual_assets": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "audience_relevance": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "novelty_score": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "editorial_priority": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "expiry_date": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "duplicate_group": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "status": {
+   "enum": [
+    "NEW",
+    "GROUPED",
+    "VERIFYING",
+    "READY",
+    "SELECTED",
+    "REJECTED",
+    "PUBLISHED",
+    "EXPIRED"
+   ]
+  },
+  "emotion": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "surprise",
+     "admiration",
+     "curiosity",
+     "humour",
+     "learning",
+     "competitive",
+     "pride",
+     "human"
+    ]
+   }
+  },
+  "tactical_detail": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "sensitive_flags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "string"
+  }
+ }
+}

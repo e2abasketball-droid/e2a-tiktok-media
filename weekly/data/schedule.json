@@ -1,0 +1,70 @@
+{
+ "schema_version": 1,
+ "enabled": false,
+ "status": "PREPARED ONLY — no scheduler/cron/task is created or enabled by code (CLAUDE.md §4)",
+ "timezones": {
+  "primary": "Australia/Sydney",
+  "secondary": "Europe/Madrid"
+ },
+ "week": [
+  {
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+   ],
+   "step": "collect",
+   "state": "COLLECTING→VERIFYING",
+   "sydney": "21:00",
+   "madrid": "11:00",
+   "human": false
+  },
+  {
+   "days": [
+    "Sun"
+   ],
+   "step": "select+script",
+   "state": "READY_FOR_EDITORIAL→(EDITORIAL_APPROVED by owner)→SCRIPT_READY",
+   "sydney": "18:00",
+   "madrid": "08:00",
+   "human": true,
+   "gate": "EDITORIAL_APPROVED"
+  },
+  {
+   "days": [
+    "Sun"
+   ],
+   "step": "voice (credits)",
+   "state": "SCRIPT_READY→ASSET_PREPARATION",
+   "sydney": "20:00",
+   "madrid": "10:00",
+   "human": true,
+   "gate": "VOICE_GENERATION"
+  },
+  {
+   "days": [
+    "Mon"
+   ],
+   "step": "build+render+QA",
+   "state": "ASSET_PREPARATION→QA→AWAITING_APPROVAL",
+   "sydney": "07:00",
+   "madrid": "21:00 (Sun)",
+   "human": false
+  },
+  {
+   "days": [
+    "Mon"
+   ],
+   "step": "owner approval",
+   "state": "AWAITING_APPROVAL→APPROVED",
+   "sydney": "by 12:00",
+   "madrid": "by 02:00",
+   "human": true,
+   "gate": "APPROVED"
+  }
+ ],
+ "notes": "Madrid times shown for CET (UTC+1) vs AEDT (UTC+11) in Dec; recompute at DST changes. Publishing needs an explicit owner order in the thread."
+}

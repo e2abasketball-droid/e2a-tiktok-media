@@ -1,0 +1,124 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/claim/v1",
+ "title": "Claim",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "claim_id",
+  "news_id",
+  "text",
+  "kind",
+  "status",
+  "confidence"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "claim_id": {
+   "type": "string"
+  },
+  "news_id": {
+   "type": "string"
+  },
+  "text": {
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "identity",
+    "date",
+    "opponent",
+    "score",
+    "stat",
+    "record",
+    "competition",
+    "transaction",
+    "injury",
+    "legal",
+    "quote",
+    "schedule",
+    "other"
+   ]
+  },
+  "value": {},
+  "primary_source": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supporting_sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "url",
+     "source_category",
+     "checked_at"
+    ],
+    "properties": {
+     "url": {
+      "type": "string"
+     },
+     "source_category": {
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ]
+     },
+     "quote": {
+      "type": "string"
+     },
+     "checked_at": {
+      "type": "string"
+     },
+     "checked_by": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "context": {
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "CONFIRMED",
+    "PENDING",
+    "DISPUTED",
+    "RUMOR",
+    "RETRACTED",
+    "OUTDATED"
+   ]
+  },
+  "confidence": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1
+  },
+  "contradictions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "sensitive": {
+   "type": "boolean"
+  },
+  "on_screen": {
+   "type": "boolean"
+  }
+ }
+}

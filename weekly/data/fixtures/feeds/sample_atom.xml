@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+ <title>Women's hoops wire (fixture)</title>
+ <id>urn:test:atom</id>
+ <updated>2026-12-20T12:00:00Z</updated>
+ <entry>
+  <title>Al Ahly are back-to-back FIBA WBLA champions after 111-82 final</title>
+  <link rel="alternate" href="https://wire-c1.test/al-ahly-wbla"/>
+  <link rel="enclosure" href="https://wire-c1.test/img.jpg"/>
+  <id>urn:test:ahly</id>
+  <published>2026-12-20T21:15:00+02:00</published>
+  <summary type="html">&lt;p&gt;Al Ahly beat Ferroviário de Maputo in Cairo.&lt;/p&gt;</summary>
+ </entry>
+ <entry>
+  <title>WNBA releases 2027 schedule</title>
+  <id>https://wire-c1.test/wnba-2027</id>
+  <updated>2026-12-14T15:00:00Z</updated>
+  <content type="text">Fifteen teams, a record 50 games per team.</content>
+ </entry>
+</feed>

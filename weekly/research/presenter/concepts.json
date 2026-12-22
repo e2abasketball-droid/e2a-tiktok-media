@@ -1,0 +1,260 @@
+{
+ "checked_date": "2026-12-21",
+ "status": "design only — nothing rendered",
+ "concepts": [
+  {
+   "id": "A",
+   "name": "Mara Quinlan",
+   "type": "photoreal human (news anchor)",
+   "face": "Woman, early 30s, mixed Irish-Filipino heritage, oval face, warm light-brown skin, dark-brown shoulder-length hair tucked behind left ear, hazel eyes, faint freckles over nose, small beauty mark under right eye, natural brows, no tattoos, no glasses.",
+   "wardrobe": "Tailored navy blazer #0B1C3D, white crew top, thin gold lapel pin (abstract basketball seam line, no text).",
+   "identity": "Former university point guard turned broadcast host; calm authority, international outlook (Sydney ↔ Madrid). Virtual presenter, disclosed.",
+   "set": "Minimal news desk, dark navy LED wall with soft gold court-line graphic, shallow depth of field.",
+   "lighting": "Key 45° left soft box, gold rim from back right, 5600K, low contrast.",
+   "personality": "Composed, precise, dry wit.",
+   "body_language": "Seated or standing at desk, small open-hand gestures, steady head.",
+   "expressions": "Subtle; raised brow for surprise, half-smile for humour.",
+   "animation_options": [
+    "HeyGen Avatar IV photo avatar",
+    "OmniHuman 1.5 via ElevenLabs",
+    "Creatify Aurora v2"
+   ],
+   "pros": [
+    "Highest credibility for news",
+    "Best lip-sync quality available"
+   ],
+   "cons": [
+    "Uncanny-valley risk",
+    "Mandatory AI disclosure on TikTok/Meta (photoreal)",
+    "Generic anchor look, less brand personality"
+   ],
+   "cost_class": "medium",
+   "consistency_strategy": "One master portrait + 3/4 views reference sheet; save as reusable avatar identity; fixed set plate and lighting prompt block; never regenerate the face, only animate the saved image.",
+   "prompts": [
+    "PROMPT — NOT RENDERED: Photorealistic vertical 9:16 medium shot of a fictional woman in her early 30s, oval face, warm light-brown skin, dark-brown shoulder-length hair tucked behind left ear, hazel eyes, faint freckles, small beauty mark under right eye, tailored navy blazer over white crew top, thin gold abstract pin, standing behind a minimal glossy navy news desk, dark navy LED wall with soft gold court lines, key light 45 degrees left, gold rim light, shallow depth of field, neutral expression, mouth closed, looking into camera, broadcast quality, no text, no logos.",
+    "PROMPT — NOT RENDERED: Character reference sheet of the same fictional woman (oval face, light-brown skin, dark-brown shoulder-length hair behind left ear, hazel eyes, freckles, beauty mark under right eye), navy blazer, white top: front view, three-quarter left, three-quarter right, profile, plus 6 expression tiles (neutral, smile, surprise, focus, disbelief, laugh), plain light-grey background, even studio lighting, photoreal, consistent identity, no text."
+   ],
+   "fictional_rule": "Fictional person; must not resemble any real creator, player, coach or journalist. Reject any generation that looks like a known face.",
+   "brand_rule": "Brand: navy #0B1C3D, gold #C9A24D, white; no real logos other than the 2026 E2A Sports Academy logo added in post (never generated).",
+   "disclosure": "On-screen 'Virtual presenter' tag first appearance + platform AI label when photoreal (TikTok AIGC toggle / Meta AI info)."
+  },
+  {
+   "id": "B",
+   "name": "Theo Navarro-Reid",
+   "type": "young sports analyst in E2A apparel (photoreal-leaning)",
+   "face": "Man, mid 20s, Spanish-Australian look, light olive skin, short dark curly hair faded at sides, brown eyes, thick straight brows, clean-shaven with light stubble shadow, small scar through left eyebrow, slightly crooked friendly smile.",
+   "wardrobe": "Navy E2A-style hoodie #0B1C3D with gold drawstrings and gold piping (logo composited in post, not generated), white tee underneath, optional gold-rim headset mic.",
+   "identity": "Video-room analyst who grew up between Valencia and Melbourne; loves EuroLeague tactics and NBA stats; the 'mate who explains the week'. Virtual presenter, disclosed.",
+   "set": "Film-room corner: navy wall, out-of-focus tactics board with gold magnets, a ball on a shelf, warm practical lamp.",
+   "lighting": "Soft key front-left, warm practical behind, gold-tinted kicker, 4800K.",
+   "personality": "Energetic, curious, quick humour, never mocking players.",
+   "body_language": "Leans in on key stat, counts on fingers, points to graphic side of frame.",
+   "expressions": "Wide-eyed disbelief, grin, focused squint.",
+   "animation_options": [
+    "Creatify Aurora v2 (energy)",
+    "OmniHuman 1.5 (gestures)",
+    "HeyGen Avatar IV with motion prompt"
+   ],
+   "pros": [
+    "Matches E2A tone and audience",
+    "Brand apparel builds recognition",
+    "Bridges Spain–Australia story"
+   ],
+   "cons": [
+    "Photoreal disclosure required",
+    "Hoodie logo must be added in post each time"
+   ],
+   "cost_class": "medium",
+   "consistency_strategy": "Reference sheet + saved avatar image; logo overlay template in Remotion; same framing (chest-up, right third) every episode.",
+   "prompts": [
+    "PROMPT — NOT RENDERED: Photorealistic vertical 9:16 chest-up shot of a fictional man in his mid 20s, light olive skin, short dark curly hair faded at the sides, brown eyes, thick straight brows, light stubble, small scar through left eyebrow, friendly slightly crooked smile, plain navy hoodie with gold drawstrings and gold piping, white tee, in a basketball film room with a navy wall and blurred tactics board with gold magnets, warm practical lamp, soft front-left key light, positioned in right third of frame, mouth closed, looking into camera, no text, no logos.",
+    "PROMPT — NOT RENDERED: Character turnaround and expression sheet of the same fictional young man (light olive skin, dark curly faded hair, scar through left eyebrow, stubble), navy hoodie with gold drawstrings: front, three-quarter, profile; expressions: neutral, grin, wide-eyed disbelief, focused squint, laughing, pointing gesture; plain light-grey background, even lighting, photoreal, identical identity across tiles, no text."
+   ],
+   "fictional_rule": "Fictional person; must not resemble any real creator, player, coach or journalist. Reject any generation that looks like a known face.",
+   "brand_rule": "Brand: navy #0B1C3D, gold #C9A24D, white; no real logos other than the 2026 E2A Sports Academy logo added in post (never generated).",
+   "disclosure": "On-screen 'Virtual presenter' tag first appearance + platform AI label when photoreal (TikTok AIGC toggle / Meta AI info)."
+  },
+  {
+   "id": "C",
+   "name": "Kai 'K2' Okafor-Lind",
+   "type": "semi-realistic 3D character",
+   "face": "Androgynous-leaning young man, stylised-realistic proportions (slightly larger eyes), deep brown skin with subtle subsurface, close-cropped black hair with a single gold-dyed line shaved on the right side, amber eyes, rounded jaw, small gold stud left ear.",
+   "wardrobe": "Navy technical warm-up jacket, white collar, gold zip; sleeves pushed up.",
+   "identity": "Built as the E2A WEEKLY 'courtside analyst' character; openly virtual.",
+   "set": "Stylised 3D arena concourse at night, navy and gold light strips, court visible behind glass, volumetric haze.",
+   "lighting": "Cinematic three-point, gold rim, cool navy fill, consistent HDRI.",
+   "personality": "Confident, warm, a bit cheeky.",
+   "body_language": "Standing, hands animate, step toward camera on big news.",
+   "expressions": "Driven by ARKit-52 blendshapes; exaggerated but readable.",
+   "animation_options": [
+    "Audio2Face-3D → ARKit blendshapes in @remotion/three",
+    "MetaHuman (premium)",
+    "Hedra Character-3 from a rendered still (quick test)"
+   ],
+   "pros": [
+    "Clearly virtual (lower deception risk)",
+    "Perfect consistency once modelled",
+    "Can live inside our three.js engine with alpha"
+   ],
+   "cons": [
+    "Upfront modelling/rigging work",
+    "Uncanny if realism level is wrong",
+    "GPU needed for Audio2Face"
+   ],
+   "cost_class": "low marginal / high setup",
+   "consistency_strategy": "Single rigged 3D asset (GLB with ARKit shape keys); camera presets; lighting rig saved in code.",
+   "prompts": [
+    "PROMPT — NOT RENDERED: Semi-realistic 3D character render, vertical 9:16, fictional young man with deep brown skin, close-cropped black hair with one gold shaved line on the right side, amber eyes, slightly stylised large eyes, small gold ear stud, navy technical warm-up jacket with white collar and gold zip, standing in a stylised night arena concourse with navy and gold light strips and a court behind glass, volumetric haze, cinematic gold rim light, Pixar-meets-realism quality, neutral expression, no text.",
+    "PROMPT — NOT RENDERED: 3D character model sheet of the same fictional semi-realistic young man (deep brown skin, black cropped hair with gold shaved line, amber eyes, navy warm-up jacket with gold zip): T-pose front, side, back, plus face close-ups showing 8 blendshape expressions (neutral, smile, surprise, focus, disbelief, laugh, emphasis, reflection), neutral grey background, flat lighting, no text."
+   ],
+   "fictional_rule": "Fictional person; must not resemble any real creator, player, coach or journalist. Reject any generation that looks like a known face.",
+   "brand_rule": "Brand: navy #0B1C3D, gold #C9A24D, white; no real logos other than the 2026 E2A Sports Academy logo added in post (never generated).",
+   "disclosure": "On-screen 'Virtual presenter' tag first appearance + platform AI label when photoreal (TikTok AIGC toggle / Meta AI info)."
+  },
+  {
+   "id": "D",
+   "name": "Rookie Vega",
+   "type": "stylised cinematic character (animated-film style)",
+   "face": "Teen-to-young-adult woman, stylised animated-film proportions, golden-tan skin, big expressive dark eyes, high navy-dyed ponytail with a gold hair tie, gap-tooth smile, freckles across cheeks.",
+   "wardrobe": "Oversized white E2A-style warm-up shirt with navy sleeves and gold number '00' (no real team marks), gold wristband.",
+   "identity": "Animated 'super-fan scout' who travels the basketball world each week; overtly a cartoon character.",
+   "set": "Stylised graphic world: navy backdrop, floating gold court lines, comic-style speed lines for big moments.",
+   "lighting": "Stylised key + gold rim, cel-ish shading.",
+   "personality": "Playful, high energy, funny but respectful.",
+   "body_language": "Big poses, jumps on celebrations, holds stat cards.",
+   "expressions": "Squash-and-stretch exaggeration.",
+   "animation_options": [
+    "Hedra Character-3 (stylised strength)",
+    "Runway Act-Two with an owner performance",
+    "Rhubarb visemes on a 2D rig in Remotion"
+   ],
+   "pros": [
+    "Memorable brand mascot",
+    "No photoreal disclosure trap (still disclose as virtual)",
+    "Great for humour"
+   ],
+   "cons": [
+    "May undercut news credibility",
+    "Drift between generations if done with gen-AI"
+   ],
+   "cost_class": "low",
+   "consistency_strategy": "Model sheet + LoRA or saved reference image; or a 2D vector rig (fully consistent).",
+   "prompts": [
+    "PROMPT — NOT RENDERED: Stylised animated-film character, vertical 9:16, fictional young woman with golden-tan skin, big expressive dark eyes, high navy-dyed ponytail with gold hair tie, gap-tooth smile, freckles, oversized white warm-up shirt with navy sleeves and gold number 00, gold wristband, holding a blank stat card, navy backdrop with floating gold court lines, stylised key light and gold rim, cinematic animated movie quality, no text on card, no logos.",
+    "PROMPT — NOT RENDERED: Character model sheet for the same fictional stylised young woman (navy ponytail with gold tie, gap-tooth smile, freckles, white shirt with navy sleeves and gold 00): front, three-quarter, side, back; 12 expression heads (neutral, smile, surprise, enthusiasm, disbelief, focus, celebration, humour, emphasis, reflection, explanation, stat reaction); white background, flat colours, no text labels."
+   ],
+   "fictional_rule": "Fictional person; must not resemble any real creator, player, coach or journalist. Reject any generation that looks like a known face.",
+   "brand_rule": "Brand: navy #0B1C3D, gold #C9A24D, white; no real logos other than the 2026 E2A Sports Academy logo added in post (never generated).",
+   "disclosure": "On-screen 'Virtual presenter' tag first appearance + platform AI label when photoreal (TikTok AIGC toggle / Meta AI info)."
+  },
+  {
+   "id": "E",
+   "name": "PULSE",
+   "type": "minimalist tech virtual presenter",
+   "face": "Abstract head: rounded navy glass shape, two gold light-bar eyes, audio-reactive gold waveform mouth; no human features, no gender.",
+   "wardrobe": "n/a — thin gold collar ring floating below the head.",
+   "identity": "The E2A WEEKLY 'data host' — an on-brand graphic system, obviously virtual.",
+   "set": "Remotion/three.js stage, navy gradient, subtle court grid, stats appear around PULSE.",
+   "lighting": "Emissive gold + soft navy environment light.",
+   "personality": "Fast, clever, concise.",
+   "body_language": "Tilts, bounces on beats, eyes narrow on focus.",
+   "expressions": "Eye-bar shapes + colour pulses (12-state library).",
+   "animation_options": [
+    "Rhubarb mouth cues + Scribe word timings → procedural animation in Remotion (in-container, $0)",
+    "Audio2Face blendshapes mapped to eyes/mouth"
+   ],
+   "pros": [
+    "$0 marginal cost",
+    "Perfect consistency, alpha output",
+    "Zero likeness/consent risk",
+    "Fully automatable in existing pipeline"
+   ],
+   "cons": [
+    "Less human warmth",
+    "Needs design work to feel premium"
+   ],
+   "cost_class": "free",
+   "consistency_strategy": "Code-defined component with versioned props; expressions as named presets.",
+   "prompts": [
+    "PROMPT — NOT RENDERED: Minimalist tech mascot design, vertical 9:16, rounded navy (#0B1C3D) glass head with two horizontal gold (#C9A24D) light-bar eyes and a glowing gold waveform as a mouth, thin floating gold ring as collar, navy gradient background with faint basketball court grid, clean premium motion-graphics style, no text.",
+    "PROMPT — NOT RENDERED: Expression sheet for the same minimalist navy glass head with gold light-bar eyes and waveform mouth: 12 states (neutral, smile, surprise, enthusiasm, disbelief, focus, celebration, humour, emphasis, reflection, explanation, stat reaction) shown only by eye-bar shape, tilt and gold glow intensity, flat navy background, vector clean, no text."
+   ],
+   "fictional_rule": "Fictional person; must not resemble any real creator, player, coach or journalist. Reject any generation that looks like a known face.",
+   "brand_rule": "Brand: navy #0B1C3D, gold #C9A24D, white; no real logos other than the 2026 E2A Sports Academy logo added in post (never generated).",
+   "disclosure": "On-screen 'Virtual presenter' tag first appearance + platform AI label when photoreal (TikTok AIGC toggle / Meta AI info)."
+  }
+ ],
+ "expression_library": {
+  "states": [
+   {
+    "id": "neutral",
+    "use": "default listening/reading",
+    "cue": "relaxed face, soft eyes"
+   },
+   {
+    "id": "smile",
+    "use": "welcome, light story",
+    "cue": "closed-mouth smile"
+   },
+   {
+    "id": "surprise",
+    "use": "unexpected result",
+    "cue": "brows up, eyes wide, short"
+   },
+   {
+    "id": "enthusiasm",
+    "use": "HOOK, big win",
+    "cue": "open smile, lean in"
+   },
+   {
+    "id": "disbelief",
+    "use": "record/upset",
+    "cue": "head tilt back, half-laugh, slow blink"
+   },
+   {
+    "id": "focus",
+    "use": "tactical point",
+    "cue": "slight squint, still head"
+   },
+   {
+    "id": "celebration",
+    "use": "title/clinch",
+    "cue": "fist pump / big grin (body optional)"
+   },
+   {
+    "id": "humour",
+    "use": "light joke",
+    "cue": "smirk, raised single brow"
+   },
+   {
+    "id": "emphasis",
+    "use": "IMPORTANT_NEWS key word",
+    "cue": "head nod on stressed word, open palm"
+   },
+   {
+    "id": "reflection",
+    "use": "CONCLUSION, injury/sensitive news",
+    "cue": "lower eyes, soft mouth, slower motion"
+   },
+   {
+    "id": "explanation",
+    "use": "how/why segment",
+    "cue": "hand gesture toward graphic side"
+   },
+   {
+    "id": "stat_reaction",
+    "use": "STATISTIC",
+    "cue": "eyes to stat graphic then back to camera, small nod"
+   }
+  ],
+  "consistency_methods": [
+   "Generate ONE master portrait and a reference sheet (views + 12 expressions); store under /mnt/project-files (not the public repo).",
+   "Never re-generate the face: animate the saved master image (audio-driven models) so identity cannot drift.",
+   "Fix seed + identical prompt identity block when a new still is unavoidable; reject images failing a face-similarity check against the master.",
+   "Use the platform's saved avatar/identity (HeyGen Photo Avatar, ElevenLabs Avatar) or train a LoRA on the reference sheet for stylised D.",
+   "Fixed set plate, framing (chest-up, right third), lens and lighting prompt block; colour grade LUT in Remotion.",
+   "Expressions driven by script intent (motion prompt per clip) rather than new images.",
+   "For C/E: expressions are named presets in code (blendshape/eye-bar values) — 100% repeatable."
+  ]
+ }
+}

@@ -1,0 +1,490 @@
+{
+ "schema_version": 1,
+ "episode_id": "ep001",
+ "number": "001",
+ "period": {
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "label": "DEC 14–20, 2026"
+ },
+ "format": "STANDARD",
+ "stories": [
+  {
+   "story_id": "nw_ep001s1",
+   "key": "mil",
+   "headline": "$15M FINE",
+   "competition": "NBA",
+   "region": "NBA",
+   "league": "NBA",
+   "teams": [
+    "Milwaukee Bucks"
+   ],
+   "players": [
+    "Gary Trent Jr.",
+    "Jon Horst"
+   ],
+   "category": [
+    "discipline",
+    "transaction"
+   ],
+   "event_date": "2026-12-19",
+   "accent": "#2E8B3E",
+   "claims": [
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_1a",
+     "news_id": "nw_ep001s1",
+     "text": "Milwaukee Bucks fined $15M by the NBA for salary cap circumvention",
+     "kind": "transaction",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+     "evidence": [
+      {
+       "url": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "Milwaukee just lost $15 million, and 2 first-round picks, after breaking the NBA's salary cap rules",
+     "value": {
+      "fine_usd": 15000000,
+      "picks": [
+       2031,
+       2032
+      ],
+      "n_picks": 2
+     }
+    }
+   ],
+   "sensitive_flags": []
+  },
+  {
+   "story_id": "nw_ep001s2",
+   "key": "curry",
+   "headline": "CURRY KEEPS CLIMBING",
+   "competition": "NBA",
+   "region": "NBA",
+   "league": "NBA",
+   "teams": [
+    "Golden State Warriors"
+   ],
+   "players": [
+    "Steph Curry"
+   ],
+   "category": [
+    "milestone",
+    "record"
+   ],
+   "event_date": "2026-12-20",
+   "accent": "#FFC72C",
+   "claims": [
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_2a",
+     "news_id": "nw_ep001s2",
+     "text": "Steph Curry moved to 15th on the NBA all-time scoring list",
+     "kind": "record",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+     "evidence": [
+      {
+       "url": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "Steph Curry is now 15th on the NBA's all-time scoring list",
+     "value": {
+      "rank": 15,
+      "from": 19
+     }
+    },
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_2b",
+     "news_id": "nw_ep001s2",
+     "text": "Curry scored 31 points in GSW 116-101 win at Milwaukee",
+     "kind": "stat",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+     "evidence": [
+      {
+       "url": "https://www.nba.com/warriors/news/gameday-preview-20261220",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "And he followed it up with 31, against Milwaukee",
+     "value": {
+      "pts": 31
+     }
+    }
+   ],
+   "sensitive_flags": []
+  },
+  {
+   "story_id": "nw_ep001s3",
+   "key": "bos",
+   "headline": "9 STRAIGHT WINS",
+   "competition": "NBA",
+   "region": "NBA",
+   "league": "NBA",
+   "teams": [
+    "Boston Celtics"
+   ],
+   "players": [
+    "Jayson Tatum"
+   ],
+   "category": [
+    "streak"
+   ],
+   "event_date": "2026-12-20",
+   "accent": "#1E9E4A",
+   "claims": [
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_3a",
+     "news_id": "nw_ep001s3",
+     "text": "Boston won 9 straight; Tatum 35 points vs Detroit, 118-115",
+     "kind": "stat",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.nba.com/game/det-vs-bos-0022600407",
+     "evidence": [
+      {
+       "url": "https://www.nba.com/game/det-vs-bos-0022600407",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "Boston has won 9 straight, with Jayson Tatum dropping 35 against Detroit",
+     "value": {
+      "streak": 9,
+      "pts": 35
+     }
+    }
+   ],
+   "sensitive_flags": []
+  },
+  {
+   "story_id": "nw_ep001s4",
+   "key": "giannis",
+   "headline": "GIANNIS DOMINATES",
+   "competition": "NBA",
+   "region": "NBA",
+   "league": "NBA",
+   "teams": [
+    "Miami Heat"
+   ],
+   "players": [
+    "Giannis Antetokounmpo"
+   ],
+   "category": [
+    "performance",
+    "defence"
+   ],
+   "event_date": "2026-12-20",
+   "accent": "#D6213E",
+   "claims": [
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_4a",
+     "news_id": "nw_ep001s4",
+     "text": "Giannis 33 points, 10 rebounds, 6 blocks for Miami vs Sacramento",
+     "kind": "stat",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.nba.com/game/sac-vs-mia-0022600404/box-score",
+     "evidence": [
+      {
+       "url": "https://www.nba.com/game/sac-vs-mia-0022600404/box-score",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "Giannis put up 33 points, 10 rebounds and 6 blocks for Miami",
+     "value": {
+      "pts": 33,
+      "reb": 10,
+      "blk": 6
+     }
+    }
+   ],
+   "sensitive_flags": []
+  },
+  {
+   "story_id": "nw_ep001s5",
+   "key": "czv",
+   "headline": "37 ASSISTS",
+   "competition": "EuroLeague",
+   "region": "EUROPE",
+   "league": "EUROLEAGUE",
+   "teams": [
+    "Crvena Zvezda",
+    "Red Star",
+    "Besiktas"
+   ],
+   "players": [
+    "Chris Jones"
+   ],
+   "category": [
+    "blowout",
+    "record"
+   ],
+   "event_date": "2026-12-18",
+   "accent": "#E4002B",
+   "claims": [
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_5a",
+     "news_id": "nw_ep001s5",
+     "text": "Red Star beat Besiktas by 40, the biggest win in club history",
+     "kind": "record",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+     "evidence": [
+      {
+       "url": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "Red Star destroyed Besiktas by 40, the biggest win in club history",
+     "value": {
+      "as": 113,
+      "bs": 73,
+      "margin": 40
+     }
+    },
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_5b",
+     "news_id": "nw_ep001s5",
+     "text": "Red Star had 37 assists, one short of the EuroLeague record of 38",
+     "kind": "record",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+     "evidence": [
+      {
+       "url": "https://www.euroleaguebasketball.com/en/news/round-18-mvp-chris-jones-crvena-zvezda-meridianbet-belgrade",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "With 37 assists. Just one short of the EuroLeague record",
+     "value": {
+      "value": 37,
+      "record": 38
+     }
+    }
+   ],
+   "sensitive_flags": []
+  },
+  {
+   "story_id": "nw_ep001s6",
+   "key": "milan",
+   "headline": "MILAN IS BACK",
+   "competition": "EuroLeague",
+   "region": "EUROPE",
+   "league": "EUROLEAGUE",
+   "teams": [
+    "Olimpia Milano",
+    "Milan"
+   ],
+   "players": [
+    "Luca Banchi"
+   ],
+   "category": [
+    "streak",
+    "turnaround"
+   ],
+   "event_date": "2026-12-18",
+   "accent": "#E31B23",
+   "claims": [
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_6a",
+     "news_id": "nw_ep001s6",
+     "text": "Milan's turnaround continues under coach Luca Banchi",
+     "kind": "competition",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+     "evidence": [
+      {
+       "url": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "Milan's turnaround continues under Luca Banchi"
+    },
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_6b",
+     "news_id": "nw_ep001s6",
+     "text": "Olimpia Milano have won 7 straight EuroLeague games",
+     "kind": "stat",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+     "evidence": [
+      {
+       "url": "https://www.euroleaguebasketball.com/en/news/game-center-round-18-el2627",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "Seven straight EuroLeague wins",
+     "value": {
+      "streak": 7
+     }
+    }
+   ],
+   "sensitive_flags": []
+  },
+  {
+   "story_id": "nw_ep001s7",
+   "key": "wnba",
+   "headline": "WNBA MAKES HISTORY",
+   "competition": "WNBA",
+   "region": "WOMEN",
+   "league": "WNBA",
+   "teams": [
+    "Houston Comets"
+   ],
+   "players": [],
+   "category": [
+    "schedule",
+    "record"
+   ],
+   "event_date": "2026-12-14",
+   "accent": "#FF6A13",
+   "claims": [
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_7a",
+     "news_id": "nw_ep001s7",
+     "text": "The WNBA released its 2027 schedule",
+     "kind": "schedule",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.wnba.com/news/2027-schedule-release",
+     "evidence": [
+      {
+       "url": "https://www.wnba.com/news/2027-schedule-release",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "The WNBA dropped its 2027 schedule"
+    },
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_7b",
+     "news_id": "nw_ep001s7",
+     "text": "15 teams in 2027 including the returning Houston Comets; record 50 games per team",
+     "kind": "record",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.wnba.com/news/2027-schedule-release",
+     "evidence": [
+      {
+       "url": "https://www.wnba.com/news/2027-schedule-release",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "15 teams, the Houston Comets are back, and a record 50 games per team",
+     "value": {
+      "teams": 15,
+      "games": 50
+     }
+    }
+   ],
+   "sensitive_flags": []
+  },
+  {
+   "story_id": "nw_ep001s8",
+   "key": "ahly",
+   "headline": "BACK-TO-BACK",
+   "competition": "FIBA Women's Basketball League Africa",
+   "region": "INTERNATIONAL",
+   "league": "FIBA WBLA",
+   "teams": [
+    "Al Ahly",
+    "Ferroviário de Maputo"
+   ],
+   "players": [],
+   "category": [
+    "title",
+    "champion"
+   ],
+   "event_date": "2026-12-20",
+   "accent": "#D4AF37",
+   "claims": [
+    {
+     "schema_version": 1,
+     "claim_id": "cl_ep001_8a",
+     "news_id": "nw_ep001s8",
+     "text": "Al Ahly are back-to-back FIBA WBLA champions after a 111-82 final win",
+     "kind": "score",
+     "status": "CONFIRMED",
+     "confidence": 0.95,
+     "primary_source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/news/al-ahly-are-back-to-back-wbla-champions",
+     "evidence": [
+      {
+       "url": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/news/al-ahly-are-back-to-back-wbla-champions",
+       "source_category": "A",
+       "checked_at": "2026-12-21T23:00:00Z",
+       "checked_by": "E2A editor"
+      }
+     ],
+     "on_screen": true,
+     "spoken": "Al Ahly are African champions again, after scoring 111 points in the final",
+     "value": {
+      "a": "AL AHLY",
+      "as": 111,
+      "b": "FERROVIÁRIO",
+      "bs": 82
+     }
+    }
+   ],
+   "sensitive_flags": [],
+   "map": {
+    "from": "MOZ",
+    "to": "EGY",
+    "fromCity": "Maputo",
+    "toCity": "Cairo"
+   }
+  }
+ ],
+ "notes": "EP001-like fixture rebuilt from template/weekly/episodes/ep001/SOURCES.md (test/demo only)"
+}

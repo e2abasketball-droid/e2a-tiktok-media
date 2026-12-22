@@ -1,0 +1,261 @@
+{
+ "schema_version": 1,
+ "updated": "2026-12-22",
+ "experiments": [
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-001",
+   "title": "Single-story hook vs multi-story montage hook",
+   "hypothesis": "A single strong story in the first 3 s retains more viewers than a montage of 3 teasers",
+   "variable": "hook structure (first 3 s only)",
+   "control": "multi-story montage hook (EP001 style)",
+   "variant": "single-story hook (biggest story only)",
+   "primary_metric": "follows_per_1k",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "completion",
+    "shares_per_1k",
+    "saves_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": true,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  },
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-002",
+   "title": "Virtual presenter vs no presenter",
+   "hypothesis": "An on-camera presenter (owner's own recording, never an AI avatar) increases follows by adding a recognisable face",
+   "variable": "presenter layer",
+   "control": "no presenter (graphics + voice)",
+   "variant": "owner recording in PIP for hook and close",
+   "primary_metric": "follows_per_1k",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "completion",
+    "shares_per_1k",
+    "saves_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": false,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  },
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-003",
+   "title": "60 s vs 90 s",
+   "hypothesis": "A 60 s FAST episode gets higher completion without losing shares vs a 90 s EXTENDED one",
+   "variable": "episode length / format",
+   "control": "STANDARD ~75 s (control length)",
+   "variant": "FAST ~60 s vs EXTENDED ~90 s",
+   "primary_metric": "shares_per_1k",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "completion",
+    "saves_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": false,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  },
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-004",
+   "title": "6 vs 10 stories",
+   "hypothesis": "Fewer stories (6) with more detail each beat 10 quick stories on shares",
+   "variable": "stories per episode",
+   "control": "8 stories",
+   "variant": "6 stories (arm B) / 10 stories (arm C)",
+   "primary_metric": "shares_per_1k",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "completion",
+    "saves_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": false,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  },
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-005",
+   "title": "Neutral vs humorous narration",
+   "hypothesis": "One light humour device per episode raises comments/shares without hurting credibility",
+   "variable": "narration tone",
+   "control": "neutral, energetic (no humour line)",
+   "variant": "1 fact-free humour line (never on injury/legal)",
+   "primary_metric": "shares_per_1k",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "completion",
+    "saves_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": false,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  },
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-006",
+   "title": "Huge headlines vs minimal graphics",
+   "hypothesis": "Huge headline text on photos increases retention at 3 s vs minimal graphics",
+   "variable": "graphic density",
+   "control": "huge headlines (EP001 style)",
+   "variant": "minimal: number + caption only",
+   "primary_metric": "follows_per_1k",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "completion",
+    "shares_per_1k",
+    "saves_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": false,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  },
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-007",
+   "title": "NBA-first vs strongest-story-first",
+   "hypothesis": "Opening with the strongest story regardless of league beats always opening with the NBA",
+   "variable": "story order",
+   "control": "NBA story first",
+   "variant": "highest editorial score first",
+   "primary_metric": "follows_per_1k",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "completion",
+    "shares_per_1k",
+    "saves_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": false,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  },
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-008",
+   "title": "Verbal vs visual CTA",
+   "hypothesis": "A spoken CTA ('Follow E2A…') converts profile visits to follows better than an on-screen-only CTA",
+   "variable": "CTA type",
+   "control": "spoken + end card",
+   "variant": "end card only (no spoken CTA)",
+   "primary_metric": "follows_per_1k",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "completion",
+    "shares_per_1k",
+    "saves_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": false,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  },
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-009",
+   "title": "Story counter vs none",
+   "hypothesis": "The 01/08 counter + pips increases completion (viewers know how much is left)",
+   "variable": "story counter chrome",
+   "control": "counter + pips on",
+   "variant": "counter off",
+   "primary_metric": "completion",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "shares_per_1k",
+    "saves_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": false,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  },
+  {
+   "schema_version": 1,
+   "experiment_id": "EXP-010",
+   "title": "Tactical detail vs info-only",
+   "hypothesis": "One E2A tactical detail per episode (why it happened) increases saves and follows vs pure news",
+   "variable": "tactical insert",
+   "control": "info-only news",
+   "variant": "one 4–6 s tactical explanation in one story",
+   "primary_metric": "saves_per_1k",
+   "secondary_metrics": [
+    "views",
+    "avg_watch_sec",
+    "completion",
+    "shares_per_1k",
+    "profile_visit_to_follow"
+   ],
+   "min_sample": {
+    "episodes_per_arm": 4,
+    "rule": "≥4 real episodes per arm (alternating weeks), no conclusion from a single week; DEMO data excluded; one variable at a time"
+   },
+   "status": "planned",
+   "first_3s_only": false,
+   "result": null,
+   "notes": "HYPOTHESIS until ≥4 episodes per arm; metric source Metricool snapshots at 24h/72h/168h"
+  }
+ ]
+}

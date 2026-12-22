@@ -1,0 +1,162 @@
+{
+ "schema_version": 1,
+ "updated": "2026-12-22",
+ "entries": [
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-001",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Doubled player when a photo and an offset cut-out of the same image are shown together; use a plate + cut-out only",
+   "classification": "TECHNICAL_ERROR",
+   "evidence": "EP001 contact sheet review (template/weekly/README.md 'Errors found in EP001')",
+   "action": "shots: never combine photo + offset cut-out of the same image",
+   "area": "visual",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-002",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Headline text placed behind a cut-out becomes illegible; text goes in front",
+   "classification": "TECHNICAL_ERROR",
+   "evidence": "EP001 review, fixed before delivery (README)",
+   "action": "headline/text layer above cut-out",
+   "area": "visual",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-003",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Old-club jerseys stay visible after background removal; use head crop + bottom fade mask and label 'other club'",
+   "classification": "PRODUCTION_RULE",
+   "evidence": "EP001 Giannis/Jones fixes (README, LICENSES.md)",
+   "action": "assets.rights_gate flags other_club_jersey_risk",
+   "area": "rights",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-004",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Short anchors collide ('Two.' also matches 'two first-round'); anchors must be unique multi-word phrases",
+   "classification": "TECHNICAL_ERROR",
+   "evidence": "EP001 build (README 'Anchors')",
+   "action": "episode.py verifies uniqueness, adds #n only as last resort",
+   "area": "automation",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-005",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Wikimedia Commons API/upload returns 429 from the container; query via browser and retry with sleeps",
+   "classification": "TECHNICAL_ERROR",
+   "evidence": "EP001 asset search (README)",
+   "action": "asset search: rate-limit + manual browser fallback",
+   "area": "automation",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-006",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "SFX bus too hot in the first mix; −5 dB on all events (gains −13…−16 dB)",
+   "classification": "TECHNICAL_ERROR",
+   "evidence": "EP001 mix (README), final −14.0 LUFS / TP −1.3",
+   "action": "episode.py default SFX gains −11…−16 dB",
+   "area": "audio",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-007",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Speaking rate of Nathaniel (eleven_v4, energetic tag) ≈ 2.4 words/s (182 words in 75.7 s)",
+   "classification": "CONFIRMED_BY_EVIDENCE",
+   "evidence": "EP001 words.json (Scribe alignment)",
+   "action": "script.py word budgets use the measured rate",
+   "area": "script",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-008",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Voice cost ≈ 0.5 credits/char (606 cr for ~1,214 chars incl. tag); music ≈ 8 cr/s",
+   "classification": "CONFIRMED_BY_EVIDENCE",
+   "evidence": "EP001 LICENSES.md credits + script.json length",
+   "action": "costs.py calibration",
+   "area": "costs",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-009",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Static holds > 1.5 s happened on a stat card where only captions move (29.8–31.9 s); add internal animation or a cut",
+   "classification": "OBSERVATION",
+   "evidence": "EP001 QC_REPORT.md + freezedetect",
+   "action": "QA V2 warns; editor decides",
+   "area": "visual",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-010",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Multi-story montage hook (biggest number → 2 teasers → title) is the series default",
+   "classification": "BRAND_PREFERENCE",
+   "evidence": "produccion/E2A_WEEKLY_STANDARD.md",
+   "action": "EXP-001 will test it",
+   "area": "editorial",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-011",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "A single-story cold open (Giannis 'Good luck getting to the rim') may retain better than the montage hook",
+   "classification": "HYPOTHESIS",
+   "evidence": "EP001 trial version uses it; no analytics yet",
+   "action": "EXP-001",
+   "area": "editorial",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-012",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Wording changed instead of adding unverifiable qualifiers ('nine straight' not 'nine regular-season wins')",
+   "classification": "PRODUCTION_RULE",
+   "evidence": "EP001 SOURCES.md changes list",
+   "action": "script.py lines only from CONFIRMED claims + traceability check",
+   "area": "journalism",
+   "status": "active"
+  },
+  {
+   "schema_version": 1,
+   "entry_id": "LRN-013",
+   "date": "2026-12-21",
+   "episode_id": "ep001",
+   "statement": "Gold-highlighted numbers in captions are a WEEKLY exception to Minimal White subtitles",
+   "classification": "BRAND_PREFERENCE",
+   "evidence": "template/weekly/README.md 'Chrome'",
+   "action": "keep captions.highlight = number words",
+   "area": "brand",
+   "status": "active"
+  }
+ ]
+}

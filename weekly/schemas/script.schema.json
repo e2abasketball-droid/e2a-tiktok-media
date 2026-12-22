@@ -1,0 +1,139 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/script/v1",
+ "title": "script",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "episode_id",
+  "format",
+  "segments",
+  "narration",
+  "word_count",
+  "est_duration_sec"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "episode_id": {
+   "type": "string"
+  },
+  "format": {
+   "enum": [
+    "FAST",
+    "STANDARD",
+    "EXTENDED",
+    "DEEP"
+   ]
+  },
+  "speaking_rate_wps": {
+   "type": "number"
+  },
+  "rate_source": {
+   "type": "string"
+  },
+  "segments": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "segment_id",
+     "story_id",
+     "intent",
+     "text",
+     "claim_ids",
+     "est_sec"
+    ],
+    "properties": {
+     "segment_id": {
+      "type": "string"
+     },
+     "story_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "intent": {
+      "enum": [
+       "HOOK",
+       "INDEX",
+       "STORY",
+       "RECORD",
+       "STATISTIC",
+       "TRANSITION",
+       "HUMOR",
+       "IMPORTANT_NEWS",
+       "CONCLUSION",
+       "CTA"
+      ]
+     },
+     "text": {
+      "type": "string"
+     },
+     "claim_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "est_sec": {
+      "type": "number"
+     },
+     "tag": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "formula": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "narration": {
+   "type": "object",
+   "required": [
+    "paragraph",
+    "tag"
+   ],
+   "properties": {
+    "paragraph": {
+     "type": "string"
+    },
+    "tag": {
+     "type": "string"
+    }
+   }
+  },
+  "word_count": {
+   "type": "integer"
+  },
+  "est_duration_sec": {
+   "type": "number"
+  },
+  "budget": {
+   "type": "object"
+  },
+  "traceability": {
+   "type": "object"
+  },
+  "humour_used": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "warnings": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a-weekly/learning_entry/v1",
+ "title": "learning_entry",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "entry_id",
+  "date",
+  "statement",
+  "classification",
+  "evidence"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "entry_id": {
+   "type": "string",
+   "pattern": "^LRN-[0-9]{3}$"
+  },
+  "date": {
+   "type": "string"
+  },
+  "episode_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "statement": {
+   "type": "string"
+  },
+  "classification": {
+   "enum": [
+    "CONFIRMED_BY_EVIDENCE",
+    "OBSERVATION",
+    "HYPOTHESIS",
+    "BRAND_PREFERENCE",
+    "PRODUCTION_RULE",
+    "TECHNICAL_ERROR"
+   ]
+  },
+  "evidence": {
+   "type": "string"
+  },
+  "action": {
+   "type": "string"
+  },
+  "area": {
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "active",
+    "superseded",
+    "retired"
+   ]
+  }
+ }
+}

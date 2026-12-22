@@ -1,0 +1,17 @@
+{"sources": [
+ {"schema_version": 1, "source_id": "src_test_league", "name": "Test League (fixture)", "url": "https://league-a.test/news", "country": "EU", "language": "en",
+  "competitions": ["EuroLeague"], "source_type": "league", "category": "A", "reliability": 5, "rss": "https://league-a.test/rss.xml", "rss_status": "verified",
+  "automation_allowed": "rss_only", "last_checked": "2026-12-21"},
+ {"schema_version": 1, "source_id": "src_test_wire", "name": "Test Wire C (fixture)", "url": "https://wire-c1.test/", "country": "INT", "language": "en",
+  "competitions": ["WNBA", "FIBA Women's Basketball League Africa"], "source_type": "news_org", "category": "C", "reliability": 4, "rss": "https://wire-c1.test/atom.xml", "rss_status": "verified",
+  "automation_allowed": "yes", "last_checked": "2026-12-21"},
+ {"schema_version": 1, "source_id": "src_test_stats", "name": "Stats blog D (fixture)", "url": "https://stats-d.test/", "country": "US", "language": "en",
+  "competitions": ["NBA"], "source_type": "journalist", "category": "D", "reliability": 3, "rss": "https://stats-d.test/feed.json", "rss_status": "verified",
+  "automation_allowed": "yes", "last_checked": "2026-12-21"},
+ {"schema_version": 1, "source_id": "src_test_manual", "name": "Manual-only site (fixture)", "url": "https://manual.test/", "country": "US", "language": "en",
+  "competitions": ["NBA"], "source_type": "news_org", "category": "C", "reliability": 4, "rss": "https://manual.test/rss", "rss_status": "listed_not_verified",
+  "automation_allowed": "manual_only", "last_checked": "2026-12-21"},
+ {"schema_version": 1, "source_id": "src_nba_com", "name": "NBA.com (fixture copy)", "url": "https://www.nba.com/news", "country": "US", "language": "en",
+  "competitions": ["NBA"], "source_type": "league", "category": "A", "reliability": 5, "rss": null, "rss_status": "unknown",
+  "automation_allowed": "unknown", "last_checked": "2026-12-21"}
+]}

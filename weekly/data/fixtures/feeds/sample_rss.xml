@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <channel>
+  <title>Test League News (fixture)</title>
+  <link>https://league-a.test/news</link>
+  <item>
+   <title>Crvena Zvezda destroy Besiktas 113-73 for biggest win in club history</title>
+   <link>https://league-a.test/news/round-18-zvezda-besiktas?utm_source=rss&amp;utm_medium=feed</link>
+   <description>&lt;p&gt;Red Star won by 40 on &lt;b&gt;Dec 18, 2026&lt;/b&gt; in Belgrade.&lt;/p&gt;&lt;script&gt;track()&lt;/script&gt;</description>
+   <pubDate>Fri, 19 Dec 2026 09:30:00 GMT</pubDate>
+   <guid isPermaLink="false">zvezda-113-73</guid>
+  </item>
+  <item>
+   <title>Olimpia Milano win at Efes for seventh straight EuroLeague win</title>
+   <link>https://league-a.test/news/efes-milan</link>
+   <content:encoded><![CDATA[<div>Milan won 77-72 in Istanbul &amp; are now 8-10.</div>]]></content:encoded>
+   <dc:date>2026-12-19T08:00:00+01:00</dc:date>
+  </item>
+  <item>
+   <title>Throwback: the 2019 Final Four in Vitoria</title>
+   <link>https://league-a.test/news/throwback-2019</link>
+   <description>Looking back at May 19, 2019.</description>
+   <pubDate>Sat, 20 Dec 2026 10:00:00 GMT</pubDate>
+  </item>
+  <item>
+   <title></title>
+   <link>https://league-a.test/news/empty</link>
+  </item>
+ </channel>
+</rss>
