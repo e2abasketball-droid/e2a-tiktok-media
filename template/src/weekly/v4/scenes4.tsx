@@ -142,7 +142,7 @@ const FWords: React.FC<FrameP & {lines: string[]}> = ({t, a, lines}) => (
     <Bg c1={PAL.e2a.bg} c2={PAL.e2a.deep} />
     <div style={abs({left: 64, top: 520})}>
       {lines.map((l, i) => (
-        <Reveal key={i} p={p01(t, a + i * 0.12, a + i * 0.12 + 0.25)}><Disp size={190} color={i === lines.length - 1 ? PAL.e2a.acc : '#fff'}>{l}</Disp></Reveal>
+        <Reveal key={i} p={i === 0 ? 1 : p01(t, a + (i - 1) * 0.12, a + (i - 1) * 0.12 + 0.25)}><Disp size={190} color={i === lines.length - 1 ? PAL.e2a.acc : '#fff'}>{l}</Disp></Reveal>
       ))}
     </div>
   </AbsoluteFill>

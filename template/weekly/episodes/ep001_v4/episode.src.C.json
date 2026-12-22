@@ -84,6 +84,10 @@
     "as": 82,
     "final": "VS FERROVIÁRIO DE MAPUTO · CAIRO"
    }
+  },
+  "edit": {
+   "camera": "punch",
+   "captions": "caps"
   }
  },
  "fps": 30,
@@ -146,7 +150,7 @@
    "at": "Start with the money",
    "accent": "#C9A24D",
    "tin": {
-    "type": "panelUp",
+    "type": "split",
     "dur": 0.3,
     "color": "#00471B"
    },
@@ -169,7 +173,7 @@
    "at": "Now Curry",
    "accent": "#FFC72C",
    "tin": {
-    "type": "diagonal",
+    "type": "push",
     "dur": 0.32,
     "color": "#FFC72C"
    },
@@ -187,7 +191,7 @@
    "light": true,
    "accent": "#1D428A",
    "tin": {
-    "type": "bloom",
+    "type": "iris",
     "dur": 0.26,
     "x": 50,
     "y": 30
@@ -209,7 +213,7 @@
    "at": "Two days later",
    "accent": "#FFC72C",
    "tin": {
-    "type": "slide",
+    "type": "diagonal",
     "dur": 0.26
    },
    "cues": {
@@ -223,7 +227,7 @@
    "at": "Boston has won",
    "accent": "#FFFFFF",
    "tin": {
-    "type": "panel",
+    "type": "bloom",
     "dur": 0.3,
     "color": "#007A33"
    },
@@ -240,7 +244,7 @@
    "at": "Giannis in a Miami",
    "accent": "#F9A01B",
    "tin": {
-    "type": "diagonal",
+    "type": "panelUp",
     "dur": 0.34,
     "color": "#C8102E"
    },
@@ -257,7 +261,7 @@
    "at": "Things got even",
    "accent": "#FFFFFF",
    "tin": {
-    "type": "push",
+    "type": "slide",
     "dur": 0.3
    },
    "cues": {
@@ -273,7 +277,7 @@
    "at": "with 37 assists-0.1",
    "accent": "#FFFFFF",
    "tin": {
-    "type": "split",
+    "type": "panel",
     "dur": 0.26
    },
    "cues": {
@@ -286,7 +290,7 @@
    "at": "And Milan",
    "accent": "#D7141A",
    "tin": {
-    "type": "panel",
+    "type": "diagonal",
     "dur": 0.3,
     "color": "#D7141A"
    },
@@ -319,7 +323,7 @@
    "at": "Houston Comets-0.12",
    "accent": "#FA4616",
    "tin": {
-    "type": "bloom",
+    "type": "push",
     "dur": 0.26,
     "x": 50,
     "y": 40
@@ -335,7 +339,7 @@
    "at": "And finally Al",
    "accent": "#D9B45A",
    "tin": {
-    "type": "panelUp",
+    "type": "split",
     "dur": 0.3,
     "color": "#7A0E14"
    },
@@ -351,7 +355,7 @@
    "at": "One minute",
    "accent": "#C9A24D",
    "tin": {
-    "type": "iris",
+    "type": "bloom",
     "dur": 0.3,
     "x": 50,
     "y": 45

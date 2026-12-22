@@ -49,12 +49,22 @@ BODY = [
 HL = ["Curry", "Olajuwon", "Hakeem", "15", "$15", "fifteen-million-dollar", "15th", "two", "31", "nine", "Tatum", "35", "Giannis", "33", "10",
       "six", "40", "37", "record", "seven", "2027", "50", "111", "back-to-back", "Milwaukee", "Boston", "Milan", "DeRozan", "Comets", "Ahly",
       "wildest", "E2A"]
+# Trial edits: each hook version gets its own transitions, camera and subtitle look (owner: trials MUCH different).
+EDIT = {"A": {}, "B": {"camera": "push", "captions": "plate"}, "C": {"camera": "punch", "captions": "caps"}}
+TIN = {"B": ["iris", "slide", "panel", "bloom", "panelUp", "push", "diagonal", "split", "iris", "panel", "slide", "push", "bloom"],
+       "C": ["split", "push", "iris", "diagonal", "bloom", "panelUp", "slide", "panel", "diagonal", "iris", "push", "split", "bloom"]}
+import copy
 for k, cues in HOOK.items():
     src = {"episode": {"series": "E2A WEEKLY", "number": "001", "version": "V004", "hook": k, "period": "DEC 14–20, 2026", "data": DATA},
            "fps": 30, "tail": 1.0, "min_duration": 0,
            "captions": {"max_words": 4, "max_chars": 24, "highlight": HL},
            "scenes": [{"id": "hook", "type": "hook", "variant": k, "at": 0, "accent": "#C9A24D", "cues": cues,
                        "quiet": [["start0", "hist"]] if k == "A" else []}] + BODY}
+    src["episode"]["edit"] = EDIT[k]
+    if k in TIN:
+        src["scenes"] = [src["scenes"][0]] + copy.deepcopy(BODY)
+        for sc, ty in zip(src["scenes"][1:], TIN[k]):
+            sc["tin"] = {**sc.get("tin", {}), "type": ty}
     if k == "A":
         src["scenes"][0]["cues"]["start0"] = "A fifteen-million-dollar"
     json.dump(src, open(f"episode.src.{k}.json", "w"), indent=1, ensure_ascii=False)

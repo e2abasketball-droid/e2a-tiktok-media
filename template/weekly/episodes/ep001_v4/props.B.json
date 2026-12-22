@@ -84,6 +84,10 @@
     "as": 82,
     "final": "VS FERROVIÁRIO DE MAPUTO · CAIRO"
    }
+  },
+  "edit": {
+   "camera": "push",
+   "captions": "plate"
   }
  },
  "fps": 30,
@@ -109,7 +113,7 @@
    "type": "bucks",
    "accent": "#C9A24D",
    "tin": {
-    "type": "panelUp",
+    "type": "iris",
     "dur": 0.3,
     "color": "#00471B"
    },
@@ -133,7 +137,7 @@
    "type": "curryRank",
    "accent": "#FFC72C",
    "tin": {
-    "type": "diagonal",
+    "type": "slide",
     "dur": 0.32,
     "color": "#FFC72C"
    },
@@ -152,7 +156,7 @@
    "light": true,
    "accent": "#1D428A",
    "tin": {
-    "type": "bloom",
+    "type": "panel",
     "dur": 0.26,
     "x": 50,
     "y": 30
@@ -175,7 +179,7 @@
    "type": "curryMil",
    "accent": "#FFC72C",
    "tin": {
-    "type": "slide",
+    "type": "bloom",
     "dur": 0.26
    },
    "cues": {
@@ -190,7 +194,7 @@
    "type": "boston",
    "accent": "#FFFFFF",
    "tin": {
-    "type": "panel",
+    "type": "panelUp",
     "dur": 0.3,
     "color": "#007A33"
    },
@@ -208,7 +212,7 @@
    "type": "giannis",
    "accent": "#F9A01B",
    "tin": {
-    "type": "diagonal",
+    "type": "push",
     "dur": 0.34,
     "color": "#C8102E"
    },
@@ -226,7 +230,7 @@
    "type": "zvezdaScore",
    "accent": "#FFFFFF",
    "tin": {
-    "type": "push",
+    "type": "diagonal",
     "dur": 0.3
    },
    "cues": {
@@ -257,7 +261,7 @@
    "type": "milano",
    "accent": "#D7141A",
    "tin": {
-    "type": "panel",
+    "type": "iris",
     "dur": 0.3,
     "color": "#D7141A"
    },
@@ -273,7 +277,7 @@
    "type": "wnba",
    "accent": "#FA4616",
    "tin": {
-    "type": "iris",
+    "type": "panel",
     "dur": 0.3,
     "x": 50,
     "y": 40
@@ -292,7 +296,7 @@
    "type": "comets",
    "accent": "#FA4616",
    "tin": {
-    "type": "bloom",
+    "type": "slide",
     "dur": 0.26,
     "x": 50,
     "y": 40
@@ -309,7 +313,7 @@
    "type": "ahly",
    "accent": "#D9B45A",
    "tin": {
-    "type": "panelUp",
+    "type": "push",
     "dur": 0.3,
     "color": "#7A0E14"
    },
@@ -326,7 +330,7 @@
    "type": "close",
    "accent": "#C9A24D",
    "tin": {
-    "type": "iris",
+    "type": "bloom",
     "dur": 0.3,
     "x": 50,
     "y": 45

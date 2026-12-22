@@ -64,6 +64,22 @@ const Entry: React.FC<{tin?: SceneSpec['tin']; p: number; children: React.ReactN
 };
 
 // ------------------------------------------------------------------ captions: max 2 lines, white (navy on light scenes), accent on names/numbers
+// Trial edits (episode.edit): different subtitle look and camera language from the same voice take and plates.
+const capStyle = (k: string | undefined, light: boolean): React.CSSProperties => {
+  if (k === 'plate') return {fontFamily: BODY, fontWeight: 800, fontSize: 46, lineHeight: 1.2, textAlign: 'center', maxWidth: 880, color: '#fff',
+    background: 'rgba(11,28,61,0.88)', padding: '10px 22px 12px', borderRadius: 10};
+  if (k === 'caps') return {fontFamily: 'Anton, Impact, sans-serif', fontSize: 66, lineHeight: 1.05, letterSpacing: 1, textTransform: 'uppercase', textAlign: 'center',
+    maxWidth: 900, color: '#fff', textShadow: '0 3px 0 rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.5)'};
+  return {fontFamily: BODY, fontWeight: 800, fontSize: 52, lineHeight: 1.18, textAlign: 'center', maxWidth: 880,
+    color: light ? '#0E1E3F' : '#fff', textShadow: light ? 'none' : '0 2px 14px rgba(0,0,0,0.55)'};
+};
+const camera = (k: string | undefined, lt: number, len: number, i: number): React.CSSProperties => {
+  if (k === 'push') { const q = Math.min(1, Math.max(0, lt / Math.max(1, len))); return {transform: `scale(${lerp(1.0, 1.045, q)})`, transformOrigin: i % 2 ? '35% 45%' : '65% 45%'}; }
+  if (k === 'punch') { const q = easeInOut(Math.min(1, Math.max(0, lt / 0.7))); const d = Math.min(1, Math.max(0, lt / Math.max(1, len)));
+    return {transform: `scale(${lerp(1.06, 1.0, q)}) translateX(${(i % 2 ? -1 : 1) * 14 * d}px)`, transformOrigin: '50% 40%'}; }
+  return {};
+};
+
 const Captions: React.FC<{p: WeeklyV4Props; t: number}> = ({p, t}) => {
   const cap = p.captions.find((x) => t >= x.start && t < x.end);
   if (!cap) return null;
@@ -76,8 +92,7 @@ const Captions: React.FC<{p: WeeklyV4Props; t: number}> = ({p, t}) => {
   return (
     <div style={{position: 'absolute', left: 80, right: 80, top: 1372, display: 'flex', justifyContent: 'center', opacity: a,
       transform: `translateY(${(1 - a) * 10}px)`}}>
-      <div style={{fontFamily: BODY, fontWeight: 800, fontSize: 52, lineHeight: 1.18, textAlign: 'center', maxWidth: 880,
-        color: light ? '#0E1E3F' : '#fff', textShadow: light ? 'none' : '0 2px 14px rgba(0,0,0,0.55)'}}>
+      <div style={capStyle(p.episode?.edit?.captions, light)}>
         {cap.words.map((w: any, i: number) => (
           <span key={i} style={{color: w.hl ? acc : undefined}}>{w.t}{i < cap.words.length - 1 ? ' ' : ''}</span>
         ))}
@@ -105,7 +120,9 @@ export const WeeklyV4: React.FC<WeeklyV4Props> = (p) => {
         return (
           <Sequence key={s.id} from={from} durationInFrames={to - from} layout="none">
             <Entry tin={s.tin} p={pIn}>
+              <AbsoluteFill style={camera(p.episode?.edit?.camera, lt, s.end - s.start, p.scenes.indexOf(s))}>
               <C t={lt} c={cues} A={p.assets} v={s.variant ?? ''} d={{...(p.episode?.data ?? {}), ...(s.data ?? {}), period: p.episode?.period}} len={s.end - s.start} />
+              </AbsoluteFill>
             </Entry>
           </Sequence>
         );
