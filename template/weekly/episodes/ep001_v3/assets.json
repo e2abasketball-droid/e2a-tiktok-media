@@ -1,0 +1,104 @@
+{
+ "curry_dribble": {
+  "src": "weekly/ep001_v3/curry_dribble.png",
+  "w": 698,
+  "h": 924,
+  "kind": "cutout"
+ },
+ "curry_celebrate": {
+  "src": "weekly/ep001_v3/curry_celebrate.png",
+  "w": 668,
+  "h": 966,
+  "kind": "cutout"
+ },
+ "tatum": {
+  "src": "weekly/ep001_v3/tatum.png",
+  "w": 490,
+  "h": 1224,
+  "kind": "cutout"
+ },
+ "giannis": {
+  "src": "weekly/ep001_v3/giannis.png",
+  "w": 1961,
+  "h": 1667,
+  "kind": "cutout"
+ },
+ "zvezda_player": {
+  "src": "weekly/ep001_v3/zvezda_player.png",
+  "w": 1922,
+  "h": 1374,
+  "kind": "cutout"
+ },
+ "ahly_cut": {
+  "src": "weekly/ep001_v3/ahly_cut.png",
+  "w": 958,
+  "h": 1112,
+  "kind": "cutout"
+ },
+ "bucks": {
+  "src": "weekly/ep001_v3/bucks.jpg",
+  "w": 1356,
+  "h": 904,
+  "kind": "photo"
+ },
+ "zvezda_team": {
+  "src": "weekly/ep001_v3/zvezda_team.jpg",
+  "w": 1350,
+  "h": 900,
+  "kind": "photo"
+ },
+ "zvezda_player_photo": {
+  "src": "weekly/ep001_v3/zvezda_player_photo.jpg",
+  "w": 1080,
+  "h": 730,
+  "kind": "photo"
+ },
+ "milano": {
+  "src": "weekly/ep001_v3/milano.jpg",
+  "w": 2457,
+  "h": 1382,
+  "kind": "photo"
+ },
+ "comets": {
+  "src": "weekly/ep001_v3/comets.jpg",
+  "w": 798,
+  "h": 1002,
+  "kind": "photo"
+ },
+ "wnba": {
+  "src": "weekly/ep001_v3/wnba.jpg",
+  "w": 1600,
+  "h": 900,
+  "kind": "photo"
+ },
+ "ahly": {
+  "src": "weekly/ep001_v3/ahly.jpg",
+  "w": 990,
+  "h": 1238,
+  "kind": "photo"
+ },
+ "giannis_photo": {
+  "src": "weekly/ep001_v3/giannis_photo.jpg",
+  "w": 2560,
+  "h": 1707,
+  "kind": "photo"
+ },
+ "curry_celebrate_photo": {
+  "src": "weekly/ep001_v3/curry_celebrate_photo.jpg",
+  "w": 798,
+  "h": 1002,
+  "kind": "photo"
+ },
+ "tatum_photo": {
+  "src": "weekly/ep001_v3/tatum_photo.jpg",
+  "w": 666,
+  "h": 1246,
+  "kind": "photo"
+ },
+ "curry_dribble_photo": {
+  "src": "weekly/ep001_v3/curry_dribble_photo.jpg",
+  "w": 798,
+  "h": 1002,
+  "kind": "photo"
+ }
+}

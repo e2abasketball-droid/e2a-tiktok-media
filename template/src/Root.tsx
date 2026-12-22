@@ -20,6 +20,9 @@ import {WeeklyCover} from './weekly/Cover';
 import {WeeklyV2} from './weekly/v2/WeeklyV2';
 import type {WeeklyV2Props} from './weekly/v2/WeeklyV2';
 import weeklyEp001V2 from '../weekly/episodes/ep001_v2/props.json';
+import {WeeklyV3} from './weekly/v3/WeeklyV3';
+import type {WeeklyV3Props} from './weekly/v3/WeeklyV3';
+import weeklyEp001V3 from '../weekly/episodes/ep001_v3/props.json';
 import type {CoverProps} from './weekly/Cover';
 import weeklyEp001 from '../weekly/episodes/ep001/props.json';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
@@ -63,6 +66,17 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={weeklyEp001V2 as unknown as WeeklyV2Props}
+      calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: Math.round(props.durationSec * (props.fps ?? 30))})}
+    />
+    {/* E2A Weekly V3 (EP001 V003 premium editorial redesign, 22 Dec 2026): scenes + variants; --props=weekly/episodes/<ep>_v3/props.json */}
+    <Composition
+      id="E2AWeeklyV3"
+      component={WeeklyV3}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={weeklyEp001V3 as unknown as WeeklyV3Props}
       calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: Math.round(props.durationSec * (props.fps ?? 30))})}
     />
     <Composition id="E2AWeeklyCover" component={WeeklyCover} durationInFrames={1} fps={30} width={1080} height={1920}

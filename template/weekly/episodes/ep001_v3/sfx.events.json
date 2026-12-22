@@ -1,0 +1,21 @@
+{
+ "version": "E2A-WEEKLY-EP001-V003",
+ "note": "V003: 10 purposeful events placed on V3 visual points (transitions / data reveals). E2A Sound Design Library only; no bounce, no crowd. Voice never moved.",
+ "fps": 30,
+ "voice": "/tmp/v2/voice/vo_main.wav",
+ "words": "../ep001_v2/words.json",
+ "library": "../../../public/sfx/e2a/library.json",
+ "duration": 70.48,
+ "events": [
+  {"id": "open", "type": "HOOK_IMPACT", "sound": "impact_hook_sub_a", "t": 0.0, "priority": 1, "rel_db": -9, "visual": "frame 0: Curry + CURRY type"},
+  {"id": "panel_mil", "type": "GRAPHIC_MOVE", "sound": "whoosh_quick_a", "t": 2.45, "anchor": "peak", "priority": 2, "rel_db": -15, "visual": "green panel into MILWAUKEE"},
+  {"id": "montage", "type": "DECISION_FREEZE", "sound": "shutter_soft_b", "t": 5.46, "priority": 3, "rel_db": -14, "visual": "week montage Giannis/Zvezda/Ahly"},
+  {"id": "ident", "type": "SPACE_REVEAL", "sound": "reveal_bloom", "t": 6.30, "priority": 2, "rel_db": -15, "visual": "E2A WEEKLY lock-up"},
+  {"id": "bloom_light", "type": "SPACE_REVEAL", "sound": "reveal_air", "t": 16.94, "priority": 2, "rel_db": -15, "visual": "dark to light bloom into the ranking"},
+  {"id": "rank", "type": "PLAYER_HIGHLIGHT", "sound": "click_precise_a", "t": 18.9, "priority": 3, "rel_db": -15, "visual": "Curry row reaches 15"},
+  {"id": "streak", "type": "THREAT_TAG", "sound": "click_tag_on", "t": 28.32, "priority": 3, "rel_db": -16, "visual": "giant 9 + streak squares"},
+  {"id": "euro", "type": "TACTICAL_TRANSITION", "sound": "whoosh_deep_a", "t": 38.05, "anchor": "peak", "priority": 2, "rel_db": -15, "visual": "red panel into EuroLeague"},
+  {"id": "milan", "type": "SPACE_REVEAL", "sound": "transition_air_pass", "t": 47.5, "anchor": "peak", "priority": 3, "rel_db": -16, "visual": "red panel into Milano"},
+  {"id": "cta", "type": "MUSICAL_RESOLUTION", "sound": "resolve_sting_final", "t": 66.8, "priority": 1, "rel_db": -13, "visual": "collage collapses into E2A WEEKLY"}
+ ]
+}

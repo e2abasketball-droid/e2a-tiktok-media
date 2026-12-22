@@ -1,0 +1,105 @@
+// E2A Weekly V3 (EP001 V003 premium editorial redesign, 22 Dec 2026).
+// Props from tools/weekly/build_v3.py: scenes[] {type, variant, start, end, cues (absolute s), tin {type, dur, color, x, y}},
+// captions[] (real STT words), assets (photo / cut-out table). Scenes overlap only during their entry transition.
+import React from 'react';
+import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
+import {W, H, BODY, PAL, p01, lerp, easeInOut, Asset} from './kit3';
+import {SCENES} from './scenes3';
+
+export type SceneSpec = {id: string; type: string; variant?: string; start: number; end: number; light?: boolean; accent?: string;
+  cues: Record<string, number>; tin?: {type: string; dur: number; color?: string; x?: number; y?: number}; data?: any};
+export type WeeklyV3Props = {episode: any; fps: number; durationSec: number; scenes: SceneSpec[]; captions: any[];
+  assets: Record<string, Asset>; showCaptions?: boolean};
+
+// ------------------------------------------------------------------ entry transitions (never black, never repeated back-to-back)
+const Entry: React.FC<{tin?: SceneSpec['tin']; p: number; children: React.ReactNode}> = ({tin, p, children}) => {
+  if (!tin || tin.type === 'cut' || p >= 1) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const e = easeInOut(p);
+  switch (tin.type) {
+    case 'panel': {   // colour panel sweeps across and leaves the new scene behind it
+      const pw = 300, x0 = lerp(-pw, W, e);
+      return (
+        <AbsoluteFill>
+          <AbsoluteFill style={{clipPath: `polygon(0 0, ${x0}px 0, ${x0}px 100%, 0 100%)`}}>{children}</AbsoluteFill>
+          <div style={{position: 'absolute', left: x0, top: 0, width: pw, height: H, background: tin.color ?? '#fff'}} />
+        </AbsoluteFill>
+      );
+    }
+    case 'panelUp': {
+      const ph = 420, y0 = lerp(H, -ph, e);
+      return (
+        <AbsoluteFill>
+          <AbsoluteFill style={{clipPath: `polygon(0 ${y0 + ph}px, 100% ${y0 + ph}px, 100% 100%, 0 100%)`}}>{children}</AbsoluteFill>
+          <div style={{position: 'absolute', left: 0, top: y0, width: W, height: ph, background: tin.color ?? '#fff'}} />
+        </AbsoluteFill>
+      );
+    }
+    case 'iris':
+      return <AbsoluteFill style={{clipPath: `circle(${e * 125}% at ${tin.x ?? 50}% ${tin.y ?? 45}%)`}}>{children}</AbsoluteFill>;
+    case 'bloom':   // light burst from the subject: dark → light surprise
+      return (
+        <AbsoluteFill>
+          <AbsoluteFill style={{clipPath: `circle(${e * 130}% at ${tin.x ?? 50}% ${tin.y ?? 40}%)`}}>{children}</AbsoluteFill>
+          <AbsoluteFill style={{background: `radial-gradient(circle at ${tin.x ?? 50}% ${tin.y ?? 40}%, rgba(255,255,255,${0.9 * (1 - p)}) 0%, rgba(255,255,255,0) ${20 + e * 90}%)`}} />
+        </AbsoluteFill>
+      );
+    case 'push':
+      return <AbsoluteFill style={{transform: `translateY(${(1 - e) * H}px)`}}>{children}</AbsoluteFill>;
+    case 'slide':
+      return <AbsoluteFill style={{transform: `translateX(${(1 - e) * W}px)`, filter: `blur(${Math.sin(Math.PI * p) * 8}px)`}}>{children}</AbsoluteFill>;
+    case 'split':   // two halves close in from top and bottom
+      return <AbsoluteFill style={{clipPath: `inset(${(1 - e) * 50}% 0 ${(1 - e) * 50}% 0)`}}>{children}</AbsoluteFill>;
+    default:
+      return <AbsoluteFill>{children}</AbsoluteFill>;
+  }
+};
+
+// ------------------------------------------------------------------ captions: max 2 lines, white (navy on light scenes), accent on names/numbers
+const Captions: React.FC<{p: WeeklyV3Props; t: number}> = ({p, t}) => {
+  const cap = p.captions.find((x) => t >= x.start && t < x.end);
+  if (!cap) return null;
+  const sc = [...p.scenes].reverse().find((s) => t >= s.start - (s.tin?.dur ?? 0) * 0.5) ?? p.scenes[0];
+  const light = !!sc.light;
+  const acc = sc.accent ?? PAL.e2a.acc;
+  const a = p01(t, cap.start, cap.start + 0.12);
+  return (
+    <div style={{position: 'absolute', left: 80, right: 80, top: 1372, display: 'flex', justifyContent: 'center', opacity: a,
+      transform: `translateY(${(1 - a) * 10}px)`}}>
+      <div style={{fontFamily: BODY, fontWeight: 800, fontSize: 52, lineHeight: 1.18, textAlign: 'center', maxWidth: 880,
+        color: light ? '#0E1E3F' : '#fff', textShadow: light ? 'none' : '0 2px 14px rgba(0,0,0,0.55)'}}>
+        {cap.words.map((w: any, i: number) => (
+          <span key={i} style={{color: w.hl ? acc : undefined}}>{w.t}{i < cap.words.length - 1 ? ' ' : ''}</span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export const WeeklyV3: React.FC<WeeklyV3Props> = (p) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = f / fps;
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      {p.scenes.map((s) => {
+        const td = s.tin?.dur ?? 0;
+        const from = Math.max(0, Math.round((s.start - td) * fps));
+        const to = Math.round(s.end * fps);
+        if (to <= from) return null;
+        const C = SCENES[s.type];
+        const lt = t - s.start;
+        const cues: Record<string, number> = {};
+        for (const [k, v] of Object.entries(s.cues ?? {})) cues[k] = v - s.start;
+        const pIn = td > 0 ? p01(t, s.start - td, s.start, (x) => x) : 1;
+        return (
+          <Sequence key={s.id} from={from} durationInFrames={to - from} layout="none">
+            <Entry tin={s.tin} p={pIn}>
+              <C t={lt} c={cues} A={p.assets} v={s.variant ?? ''} d={{...(s.data ?? {}), period: p.episode?.period}} len={s.end - s.start} />
+            </Entry>
+          </Sequence>
+        );
+      })}
+      {p.showCaptions !== false && <Captions p={p} t={t} />}
+    </AbsoluteFill>
+  );
+};

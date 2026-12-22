@@ -64,3 +64,13 @@ from the container → query via browser, retry with sleeps. SFX bus too hot →
 - Photos: `assets.photos[ID] = {label, status, src?, credit?, focus?}`. No `src` → PLACEHOLDER (never a random image). Files go in `public/weekly/<ep>/photos/` (gitignored). **Owner rule 22 Dec: never search for or download photos from the internet for the Weekly; only owner-provided or approved material.**
 - Audio: `tools/weekly/mix_v2.py` (voice-first: −18 dB under speech, −9 in gaps, EQ pocket, de-esser, report of voice dominance / mono / small speaker). SFX: `ep001_v2/sfx.events.json` → `tools/audio/e2a_sound_events.py render`.
 - Words: always real STT (Scribe on the uploaded take), not the TTS alignment (≈0.25 s late at the end of long takes).
+
+## V3 — premium editorial system (EP001 V003, 22 Dec 2026)
+- Composition `E2AWeeklyV3` (`template/src/weekly/v3/`): `kit3.tsx` (team palettes, Anton + Inter, Cut/Pic/FileTag/Reveal/Swap…),
+  `scenes3.tsx` (12 scene types with variants: hook A/B/C, bucks, curryDark, curryRank L/R, boston, giannis, zvezdaScore, zvezdaAssists,
+  milano, wnba, ahly, close A/B), `WeeklyV3.tsx` (entry transitions + adaptive captions).
+- Build: `python3 tools/weekly/build_v3.py template/weekly/episodes/ep001_v3/episode.src.json --words <words.json> --out <props.json> [--variant type=X]`.
+- Test stills (one browser): `cd template && node scripts/weekly-v3-stills.mjs <props> <outdir> 0.4 <frames…>`.
+- Photos and cut-outs live in `template/public/weekly/<ep>_v3/` (gitignored; owner-provided, rights pending). Cut-outs made locally with rembg
+  `birefnet-general`, one image per process. Never send third-party photos to external services; never remove watermarks.
+- Layout by news type and photo-adaptation rules: `/mnt/project-files/E2A_WEEKLY/EP001/V003/docs/05_COMPONENTES_REUTILIZABLES.md`.
