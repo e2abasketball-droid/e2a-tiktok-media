@@ -1,0 +1,1146 @@
+{
+"source": "assemble_voice.py",
+"duration": 73.31,
+"words": [
+{
+"text": "A",
+"start": 0.0,
+"end": 0.16,
+"seg": "hookA"
+},
+{
+"text": "fifteen-million-dollar",
+"start": 0.24,
+"end": 1.68,
+"seg": "hookA"
+},
+{
+"text": "fine.",
+"start": 1.84,
+"end": 2.4,
+"seg": "hookA"
+},
+{
+"text": "A",
+"start": 2.56,
+"end": 2.6,
+"seg": "hookA"
+},
+{
+"text": "historic",
+"start": 2.64,
+"end": 3.28,
+"seg": "hookA"
+},
+{
+"text": "night",
+"start": 3.36,
+"end": 3.6,
+"seg": "hookA"
+},
+{
+"text": "for",
+"start": 3.68,
+"end": 3.76,
+"seg": "hookA"
+},
+{
+"text": "Steph",
+"start": 3.84,
+"end": 4.08,
+"seg": "hookA"
+},
+{
+"text": "Curry.",
+"start": 4.16,
+"end": 4.64,
+"seg": "hookA"
+},
+{
+"text": "And",
+"start": 4.8,
+"end": 4.96,
+"seg": "hookA"
+},
+{
+"text": "nine",
+"start": 5.04,
+"end": 5.28,
+"seg": "hookA"
+},
+{
+"text": "straight",
+"start": 5.36,
+"end": 5.6,
+"seg": "hookA"
+},
+{
+"text": "wins",
+"start": 5.68,
+"end": 6.0,
+"seg": "hookA"
+},
+{
+"text": "for",
+"start": 6.08,
+"end": 6.16,
+"seg": "hookA"
+},
+{
+"text": "Boston.",
+"start": 6.24,
+"end": 6.88,
+"seg": "hookA"
+},
+{
+"text": "Here's",
+"start": 7.13,
+"end": 7.33,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "your",
+"start": 7.37,
+"end": 7.47,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "week",
+"start": 7.51,
+"end": 7.67,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "in",
+"start": 7.71,
+"end": 7.81,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "basketball.",
+"start": 7.87,
+"end": 8.43,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "Start",
+"start": 8.89,
+"end": 9.07,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "with",
+"start": 9.11,
+"end": 9.19,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "the",
+"start": 9.23,
+"end": 9.29,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "money.",
+"start": 9.35,
+"end": 9.59,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "The",
+"start": 9.91,
+"end": 9.99,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "NBA",
+"start": 10.07,
+"end": 10.41,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "fined",
+"start": 10.57,
+"end": 10.79,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "the",
+"start": 10.83,
+"end": 10.89,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "Bucks",
+"start": 10.95,
+"end": 11.19,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "$15",
+"start": 11.29,
+"end": 11.85,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "million",
+"start": 11.97,
+"end": 12.73,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "and",
+"start": 12.87,
+"end": 13.03,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "took",
+"start": 13.13,
+"end": 13.31,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "two",
+"start": 13.39,
+"end": 13.55,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "first-round",
+"start": 13.65,
+"end": 14.09,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "picks",
+"start": 14.19,
+"end": 14.47,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "for",
+"start": 14.51,
+"end": 14.59,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "breaking",
+"start": 14.65,
+"end": 14.95,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "salary",
+"start": 15.07,
+"end": 15.37,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "cap",
+"start": 15.47,
+"end": 15.63,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "rules.",
+"start": 15.69,
+"end": 15.97,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "Now,",
+"start": 16.39,
+"end": 16.59,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "Curry.",
+"start": 16.87,
+"end": 17.19,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "In",
+"start": 17.49,
+"end": 17.63,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "one",
+"start": 17.729,
+"end": 17.87,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "night",
+"start": 17.93,
+"end": 18.07,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "in",
+"start": 18.11,
+"end": 18.19,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "Toronto,",
+"start": 18.23,
+"end": 18.65,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "he",
+"start": 18.75,
+"end": 18.85,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "passed",
+"start": 18.91,
+"end": 19.13,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "Olajuwon,",
+"start": 19.17,
+"end": 19.77,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "then",
+"start": 19.99,
+"end": 20.19,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "DeMar",
+"start": 20.27,
+"end": 20.51,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "DeRozan,",
+"start": 20.57,
+"end": 21.03,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "15th",
+"start": 21.35,
+"end": 21.91,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "on",
+"start": 21.95,
+"end": 22.01,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "the",
+"start": 22.05,
+"end": 22.11,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "all-time",
+"start": 22.15,
+"end": 22.47,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "scoring",
+"start": 22.55,
+"end": 22.87,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "list.",
+"start": 22.91,
+"end": 23.17,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "Two",
+"start": 23.51,
+"end": 23.61,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "days",
+"start": 23.65,
+"end": 23.81,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "later?",
+"start": 23.87,
+"end": 24.15,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "31",
+"start": 24.51,
+"end": 25.01,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "points",
+"start": 25.09,
+"end": 25.41,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "in",
+"start": 25.57,
+"end": 25.67,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "Milwaukee.",
+"start": 25.71,
+"end": 26.27,
+"seg": "brand_bucks_curry"
+},
+{
+"text": "Boston",
+"start": 26.57,
+"end": 26.93,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "has",
+"start": 26.99,
+"end": 27.11,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "won",
+"start": 27.17,
+"end": 27.31,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "nine",
+"start": 27.47,
+"end": 27.71,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "straight,",
+"start": 27.87,
+"end": 28.13,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "with",
+"start": 28.21,
+"end": 28.33,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Jayson",
+"start": 28.37,
+"end": 28.67,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Tatum",
+"start": 28.75,
+"end": 29.05,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "dropping",
+"start": 29.13,
+"end": 29.43,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "35",
+"start": 29.57,
+"end": 30.41,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "on",
+"start": 30.45,
+"end": 30.53,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Detroit.",
+"start": 30.59,
+"end": 31.07,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Giannis",
+"start": 31.37,
+"end": 31.79,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "in",
+"start": 31.89,
+"end": 31.95,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "a",
+"start": 31.99,
+"end": 32.03,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Miami",
+"start": 32.07,
+"end": 32.39,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "jersey,",
+"start": 32.45,
+"end": 32.79,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "33",
+"start": 33.05,
+"end": 33.51,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "points,",
+"start": 33.61,
+"end": 33.91,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "10",
+"start": 34.07,
+"end": 34.27,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "rebounds,",
+"start": 34.35,
+"end": 34.79,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "six",
+"start": 34.97,
+"end": 35.17,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "blocks.",
+"start": 35.27,
+"end": 35.59,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Good",
+"start": 35.87,
+"end": 36.01,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "luck",
+"start": 36.05,
+"end": 36.17,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "getting",
+"start": 36.21,
+"end": 36.39,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "to",
+"start": 36.43,
+"end": 36.49,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "the",
+"start": 36.55,
+"end": 36.61,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "rim.",
+"start": 36.69,
+"end": 36.93,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Things",
+"start": 37.35,
+"end": 37.57,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "got",
+"start": 37.61,
+"end": 37.71,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "even",
+"start": 37.75,
+"end": 37.99,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "crazier",
+"start": 38.07,
+"end": 38.59,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "in",
+"start": 38.63,
+"end": 38.69,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "the",
+"start": 38.73,
+"end": 38.79,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "EuroLeague.",
+"start": 38.87,
+"end": 39.41,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Red",
+"start": 39.71,
+"end": 39.85,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Star",
+"start": 39.95,
+"end": 40.15,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "beat",
+"start": 40.21,
+"end": 40.33,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "Besiktas",
+"start": 40.39,
+"end": 40.95,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "by",
+"start": 41.03,
+"end": 41.19,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "40,",
+"start": 41.37,
+"end": 41.81,
+"seg": "boston_giannis_zvezda1"
+},
+{
+"text": "The",
+"start": 42.26,
+"end": 42.27,
+"seg": "zvezda_new"
+},
+{
+"text": "biggest",
+"start": 42.35,
+"end": 42.67,
+"seg": "zvezda_new"
+},
+{
+"text": "EuroLeague",
+"start": 42.75,
+"end": 43.23,
+"seg": "zvezda_new"
+},
+{
+"text": "win",
+"start": 43.31,
+"end": 43.47,
+"seg": "zvezda_new"
+},
+{
+"text": "in",
+"start": 43.59,
+"end": 43.71,
+"seg": "zvezda_new"
+},
+{
+"text": "club",
+"start": 43.87,
+"end": 44.03,
+"seg": "zvezda_new"
+},
+{
+"text": "history,",
+"start": 44.11,
+"end": 44.83,
+"seg": "zvezda_new"
+},
+{
+"text": "with",
+"start": 45.01,
+"end": 45.17,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "37",
+"start": 45.27,
+"end": 45.87,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "assists,",
+"start": 45.91,
+"end": 46.27,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "one",
+"start": 46.53,
+"end": 46.69,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "short",
+"start": 46.79,
+"end": 47.03,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "of",
+"start": 47.09,
+"end": 47.13,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "the",
+"start": 47.17,
+"end": 47.23,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "league",
+"start": 47.27,
+"end": 47.43,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "record.",
+"start": 47.49,
+"end": 47.87,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "And",
+"start": 48.15,
+"end": 48.21,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "Milan,",
+"start": 48.25,
+"end": 48.59,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "one",
+"start": 48.93,
+"end": 49.03,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "and",
+"start": 49.07,
+"end": 49.17,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "ten",
+"start": 49.23,
+"end": 49.39,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "in",
+"start": 49.43,
+"end": 49.51,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "November,",
+"start": 49.55,
+"end": 50.03,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "seven",
+"start": 50.37,
+"end": 50.63,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "straight",
+"start": 50.79,
+"end": 51.03,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "wins",
+"start": 51.11,
+"end": 51.35,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "since.",
+"start": 51.43,
+"end": 51.77,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "Over",
+"start": 52.19,
+"end": 52.33,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "in",
+"start": 52.37,
+"end": 52.43,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "the",
+"start": 52.47,
+"end": 52.53,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "WNBA,",
+"start": 52.81,
+"end": 53.33,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "the",
+"start": 53.45,
+"end": 53.55,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "2027",
+"start": 53.73,
+"end": 54.51,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "schedule",
+"start": 54.61,
+"end": 54.91,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "is",
+"start": 54.95,
+"end": 55.05,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "out.",
+"start": 55.11,
+"end": 55.29,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "15",
+"start": 55.59,
+"end": 55.99,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "teams,",
+"start": 56.07,
+"end": 56.41,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "the",
+"start": 56.55,
+"end": 56.61,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "Houston",
+"start": 56.65,
+"end": 56.93,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "Comets",
+"start": 57.05,
+"end": 57.35,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "are",
+"start": 57.37,
+"end": 57.45,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "back,",
+"start": 57.49,
+"end": 57.71,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "and",
+"start": 57.87,
+"end": 57.95,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "a",
+"start": 57.99,
+"end": 58.05,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "record",
+"start": 58.13,
+"end": 58.45,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "50",
+"start": 58.63,
+"end": 58.95,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "games",
+"start": 59.05,
+"end": 59.35,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "each.",
+"start": 59.49,
+"end": 59.75,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "And",
+"start": 60.09,
+"end": 60.17,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "finally,",
+"start": 60.29,
+"end": 60.67,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "Al",
+"start": 60.91,
+"end": 61.07,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "Ahly",
+"start": 61.15,
+"end": 61.47,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "are",
+"start": 61.55,
+"end": 61.69,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "African",
+"start": 61.77,
+"end": 62.13,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "champions",
+"start": 62.23,
+"end": 62.67,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "again,",
+"start": 62.75,
+"end": 63.07,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "back-to-back",
+"start": 63.33,
+"end": 63.95,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "with",
+"start": 63.99,
+"end": 64.09,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "111",
+"start": 64.27,
+"end": 64.99,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "points",
+"start": 65.09,
+"end": 65.35,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "in",
+"start": 65.389,
+"end": 65.449,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "the",
+"start": 65.49,
+"end": 65.57,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "final.",
+"start": 65.63,
+"end": 65.949,
+"seg": "zvezda2_milano_wnba_ahly"
+},
+{
+"text": "One",
+"start": 66.37,
+"end": 66.45,
+"seg": "close_new"
+},
+{
+"text": "minute.",
+"start": 66.53,
+"end": 67.143,
+"seg": "close_new"
+},
+{
+"text": "The",
+"start": 67.197,
+"end": 67.25,
+"seg": "close_new"
+},
+{
+"text": "world",
+"start": 67.37,
+"end": 67.49,
+"seg": "close_new"
+},
+{
+"text": "of",
+"start": 67.57,
+"end": 67.65,
+"seg": "close_new"
+},
+{
+"text": "basketball.",
+"start": 67.85,
+"end": 68.57,
+"seg": "close_new"
+},
+{
+"text": "Every",
+"start": 68.61,
+"end": 68.85,
+"seg": "close_new"
+},
+{
+"text": "week.",
+"start": 68.93,
+"end": 69.45,
+"seg": "close_new"
+},
+{
+"text": "Follow",
+"start": 69.49,
+"end": 69.73,
+"seg": "close_new"
+},
+{
+"text": "E2A,",
+"start": 69.89,
+"end": 70.41,
+"seg": "close_new"
+},
+{
+"text": "so",
+"start": 70.45,
+"end": 70.61,
+"seg": "close_new"
+},
+{
+"text": "you",
+"start": 70.73,
+"end": 70.85,
+"seg": "close_new"
+},
+{
+"text": "never",
+"start": 70.93,
+"end": 71.17,
+"seg": "close_new"
+},
+{
+"text": "miss",
+"start": 71.29,
+"end": 71.41,
+"seg": "close_new"
+},
+{
+"text": "what",
+"start": 71.49,
+"end": 71.57,
+"seg": "close_new"
+},
+{
+"text": "happens",
+"start": 71.65,
+"end": 71.97,
+"seg": "close_new"
+},
+{
+"text": "next.",
+"start": 72.05,
+"end": 72.61,
+"seg": "close_new"
+}
+]
+}

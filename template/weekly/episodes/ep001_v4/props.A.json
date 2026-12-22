@@ -1,0 +1,1588 @@
+{
+ "episode": {
+  "series": "E2A WEEKLY",
+  "number": "001",
+  "version": "V004",
+  "hook": "A",
+  "period": "DEC 14–20, 2026",
+  "data": {
+   "bucks": {
+    "fine": 15000000,
+    "picks": [
+     "2031",
+     "2032"
+    ],
+    "suspension": "GM JON HORST · THROUGH AUG 31, 2027"
+   },
+   "curry": {
+    "firstRank": 15,
+    "derPts": "26,952",
+    "olajPts": "26,946",
+    "curryPts": "26,959",
+    "next": "WESTBROOK 27,176"
+   },
+   "curryMil": {
+    "pts": 31,
+    "threes": 6,
+    "result": "W 116–101"
+   },
+   "boston": {
+    "streak": 9,
+    "tatumPts": 35,
+    "result": "W 118–115 VS DETROIT"
+   },
+   "giannis": {
+    "pts": 33,
+    "reb": 10,
+    "blk": 6,
+    "result": "W 119–107 VS SACRAMENTO"
+   },
+   "zvezda": {
+    "round": 18,
+    "home": "CRVENA ZVEZDA",
+    "away": "BEŞIKTAŞ",
+    "hs": 113,
+    "as": 73,
+    "ast": 37,
+    "astRecord": 38,
+    "jones": "CHRIS JONES: 19 PTS · 12 AST · ROUND 18 MVP"
+   },
+   "milano": {
+    "startW": 1,
+    "losses": 10,
+    "wins": [
+     "RED",
+     "ULK",
+     "ASV",
+     "HTA",
+     "MUN",
+     "BES",
+     "IST"
+    ]
+   },
+   "wnba": {
+    "year": "2027",
+    "months": [
+     "MAY 7",
+     "JUN 3",
+     "JUN 29"
+    ],
+    "monthSubs": [
+     "COMETS OPEN VS LIBERTY",
+     "COMMISSIONER'S CUP STARTS",
+     "CUP FINAL"
+    ],
+    "teams": 15,
+    "games": 50
+   },
+   "ahly": {
+    "years": [
+     "2025",
+     "2026"
+    ],
+    "hs": 111,
+    "as": 82,
+    "final": "VS FERROVIÁRIO DE MAPUTO · CAIRO"
+   }
+  }
+ },
+ "fps": 30,
+ "durationSec": 73.61,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "variant": "A",
+   "accent": "#C9A24D",
+   "cues": {
+    "hist": 2.64,
+    "steph": 3.84,
+    "and9": 4.8,
+    "nine": 5.04,
+    "here": 7.13,
+    "start0": 0.0
+   },
+   "quiet": [
+    [
+     "start0",
+     "hist"
+    ]
+   ],
+   "start": 0.0,
+   "end": 8.89
+  },
+  {
+   "id": "bucks",
+   "type": "bucks",
+   "accent": "#C9A24D",
+   "tin": {
+    "type": "panelUp",
+    "dur": 0.3,
+    "color": "#00471B"
+   },
+   "cues": {
+    "m15": 11.29,
+    "two": 13.39,
+    "picks": 13.65,
+    "cap": 15.07
+   },
+   "quiet": [
+    [
+     "m15",
+     "two"
+    ]
+   ],
+   "start": 8.89,
+   "end": 16.39
+  },
+  {
+   "id": "curryRank",
+   "type": "curryRank",
+   "accent": "#FFC72C",
+   "tin": {
+    "type": "diagonal",
+    "dur": 0.32,
+    "color": "#FFC72C"
+   },
+   "cues": {
+    "night": 17.729,
+    "toronto": 18.23,
+    "olaj": 19.17,
+    "der": 20.57
+   },
+   "start": 16.39,
+   "end": 21.35
+  },
+  {
+   "id": "curry15",
+   "type": "curry15",
+   "light": true,
+   "accent": "#1D428A",
+   "tin": {
+    "type": "bloom",
+    "dur": 0.26,
+    "x": 50,
+    "y": 30
+   },
+   "cues": {
+    "q0": 21.35,
+    "q1": 23.17
+   },
+   "quiet": [
+    [
+     "q0",
+     "q1"
+    ]
+   ],
+   "start": 21.35,
+   "end": 23.51
+  },
+  {
+   "id": "curryMil",
+   "type": "curryMil",
+   "accent": "#FFC72C",
+   "tin": {
+    "type": "slide",
+    "dur": 0.26
+   },
+   "cues": {
+    "mil": 25.57,
+    "p31": 24.51
+   },
+   "start": 23.51,
+   "end": 26.57
+  },
+  {
+   "id": "boston",
+   "type": "boston",
+   "accent": "#FFFFFF",
+   "tin": {
+    "type": "panel",
+    "dur": 0.3,
+    "color": "#007A33"
+   },
+   "cues": {
+    "won": 26.99,
+    "tatum": 28.37,
+    "p35": 29.57,
+    "det": 30.59
+   },
+   "start": 26.57,
+   "end": 31.37
+  },
+  {
+   "id": "giannis",
+   "type": "giannis",
+   "accent": "#F9A01B",
+   "tin": {
+    "type": "diagonal",
+    "dur": 0.34,
+    "color": "#C8102E"
+   },
+   "cues": {
+    "p33": 33.05,
+    "reb": 34.07,
+    "blk": 34.97,
+    "rim": 36.55
+   },
+   "start": 31.37,
+   "end": 37.35
+  },
+  {
+   "id": "zvezdaScore",
+   "type": "zvezdaScore",
+   "accent": "#FFFFFF",
+   "tin": {
+    "type": "push",
+    "dur": 0.3
+   },
+   "cues": {
+    "red": 39.71,
+    "beat": 40.21,
+    "by40": 41.03,
+    "biggest": 42.26
+   },
+   "start": 37.35,
+   "end": 44.91
+  },
+  {
+   "id": "zvezdaAssists",
+   "type": "zvezdaAssists",
+   "accent": "#FFFFFF",
+   "tin": {
+    "type": "split",
+    "dur": 0.26
+   },
+   "cues": {
+    "short": 46.53
+   },
+   "start": 44.91,
+   "end": 48.15
+  },
+  {
+   "id": "milano",
+   "type": "milano",
+   "accent": "#D7141A",
+   "tin": {
+    "type": "panel",
+    "dur": 0.3,
+    "color": "#D7141A"
+   },
+   "cues": {
+    "seven": 50.37,
+    "since": 51.43
+   },
+   "start": 48.15,
+   "end": 52.19
+  },
+  {
+   "id": "wnba",
+   "type": "wnba",
+   "accent": "#FA4616",
+   "tin": {
+    "type": "iris",
+    "dur": 0.3,
+    "x": 50,
+    "y": 40
+   },
+   "cues": {
+    "year": 53.45,
+    "sched": 54.61,
+    "out": 54.95,
+    "teams": 55.59
+   },
+   "start": 52.19,
+   "end": 56.53
+  },
+  {
+   "id": "comets",
+   "type": "comets",
+   "accent": "#FA4616",
+   "tin": {
+    "type": "bloom",
+    "dur": 0.26,
+    "x": 50,
+    "y": 40
+   },
+   "cues": {
+    "back": 57.37,
+    "games": 58.63
+   },
+   "start": 56.53,
+   "end": 60.09
+  },
+  {
+   "id": "ahly",
+   "type": "ahly",
+   "accent": "#D9B45A",
+   "tin": {
+    "type": "panelUp",
+    "dur": 0.3,
+    "color": "#7A0E14"
+   },
+   "cues": {
+    "champs": 61.77,
+    "b2b": 63.33,
+    "score": 64.27
+   },
+   "start": 60.09,
+   "end": 66.37
+  },
+  {
+   "id": "close",
+   "type": "close",
+   "accent": "#C9A24D",
+   "tin": {
+    "type": "iris",
+    "dur": 0.3,
+    "x": 50,
+    "y": 45
+   },
+   "cues": {
+    "world": 67.197,
+    "every": 68.61,
+    "follow": 69.49
+   },
+   "start": 66.37,
+   "end": 73.61
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 2.56,
+   "words": [
+    {
+     "t": "A",
+     "hl": false
+    },
+    {
+     "t": "fifteen-million-dollar",
+     "hl": true
+    },
+    {
+     "t": "fine.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 2.56,
+   "end": 3.84,
+   "words": [
+    {
+     "t": "A",
+     "hl": false
+    },
+    {
+     "t": "historic",
+     "hl": false
+    },
+    {
+     "t": "night",
+     "hl": false
+    },
+    {
+     "t": "for",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 3.84,
+   "end": 4.8,
+   "words": [
+    {
+     "t": "Steph",
+     "hl": false
+    },
+    {
+     "t": "Curry.",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 4.8,
+   "end": 6.08,
+   "words": [
+    {
+     "t": "And",
+     "hl": false
+    },
+    {
+     "t": "nine",
+     "hl": true
+    },
+    {
+     "t": "straight",
+     "hl": false
+    },
+    {
+     "t": "wins",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 6.08,
+   "end": 7.13,
+   "words": [
+    {
+     "t": "for",
+     "hl": false
+    },
+    {
+     "t": "Boston.",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 7.13,
+   "end": 8.89,
+   "words": [
+    {
+     "t": "Here's",
+     "hl": false
+    },
+    {
+     "t": "your",
+     "hl": false
+    },
+    {
+     "t": "week",
+     "hl": false
+    },
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "basketball.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 8.89,
+   "end": 9.91,
+   "words": [
+    {
+     "t": "Start",
+     "hl": false
+    },
+    {
+     "t": "with",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "money.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 9.91,
+   "end": 10.95,
+   "words": [
+    {
+     "t": "The",
+     "hl": false
+    },
+    {
+     "t": "NBA",
+     "hl": false
+    },
+    {
+     "t": "fined",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 10.95,
+   "end": 13.13,
+   "words": [
+    {
+     "t": "Bucks",
+     "hl": false
+    },
+    {
+     "t": "$15",
+     "hl": true
+    },
+    {
+     "t": "million",
+     "hl": false
+    },
+    {
+     "t": "and",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 13.13,
+   "end": 14.51,
+   "words": [
+    {
+     "t": "took",
+     "hl": false
+    },
+    {
+     "t": "two",
+     "hl": true
+    },
+    {
+     "t": "first-round",
+     "hl": false
+    },
+    {
+     "t": "picks",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 14.51,
+   "end": 16.39,
+   "words": [
+    {
+     "t": "for",
+     "hl": false
+    },
+    {
+     "t": "breaking",
+     "hl": false
+    },
+    {
+     "t": "salary",
+     "hl": false
+    },
+    {
+     "t": "cap",
+     "hl": false
+    },
+    {
+     "t": "rules.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 16.39,
+   "end": 17.49,
+   "words": [
+    {
+     "t": "Now,",
+     "hl": false
+    },
+    {
+     "t": "Curry.",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 17.49,
+   "end": 18.75,
+   "words": [
+    {
+     "t": "In",
+     "hl": false
+    },
+    {
+     "t": "one",
+     "hl": false
+    },
+    {
+     "t": "night",
+     "hl": false
+    },
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "Toronto,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 18.75,
+   "end": 19.99,
+   "words": [
+    {
+     "t": "he",
+     "hl": false
+    },
+    {
+     "t": "passed",
+     "hl": false
+    },
+    {
+     "t": "Olajuwon,",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 19.99,
+   "end": 21.35,
+   "words": [
+    {
+     "t": "then",
+     "hl": false
+    },
+    {
+     "t": "DeMar",
+     "hl": false
+    },
+    {
+     "t": "DeRozan,",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 21.35,
+   "end": 22.55,
+   "words": [
+    {
+     "t": "15th",
+     "hl": true
+    },
+    {
+     "t": "on",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "all-time",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 22.55,
+   "end": 23.51,
+   "words": [
+    {
+     "t": "scoring",
+     "hl": false
+    },
+    {
+     "t": "list.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 23.51,
+   "end": 24.51,
+   "words": [
+    {
+     "t": "Two",
+     "hl": true
+    },
+    {
+     "t": "days",
+     "hl": false
+    },
+    {
+     "t": "later?",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 24.51,
+   "end": 26.57,
+   "words": [
+    {
+     "t": "31",
+     "hl": true
+    },
+    {
+     "t": "points",
+     "hl": false
+    },
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "Milwaukee.",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 26.57,
+   "end": 28.21,
+   "words": [
+    {
+     "t": "Boston",
+     "hl": true
+    },
+    {
+     "t": "has",
+     "hl": false
+    },
+    {
+     "t": "won",
+     "hl": false
+    },
+    {
+     "t": "nine",
+     "hl": true
+    },
+    {
+     "t": "straight,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 28.21,
+   "end": 29.57,
+   "words": [
+    {
+     "t": "with",
+     "hl": false
+    },
+    {
+     "t": "Jayson",
+     "hl": false
+    },
+    {
+     "t": "Tatum",
+     "hl": true
+    },
+    {
+     "t": "dropping",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 29.57,
+   "end": 31.37,
+   "words": [
+    {
+     "t": "35",
+     "hl": true
+    },
+    {
+     "t": "on",
+     "hl": false
+    },
+    {
+     "t": "Detroit.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 31.37,
+   "end": 33.05,
+   "words": [
+    {
+     "t": "Giannis",
+     "hl": true
+    },
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "a",
+     "hl": false
+    },
+    {
+     "t": "Miami",
+     "hl": false
+    },
+    {
+     "t": "jersey,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 33.05,
+   "end": 34.07,
+   "words": [
+    {
+     "t": "33",
+     "hl": true
+    },
+    {
+     "t": "points,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 34.07,
+   "end": 34.97,
+   "words": [
+    {
+     "t": "10",
+     "hl": true
+    },
+    {
+     "t": "rebounds,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 34.97,
+   "end": 35.87,
+   "words": [
+    {
+     "t": "six",
+     "hl": true
+    },
+    {
+     "t": "blocks.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 35.87,
+   "end": 36.55,
+   "words": [
+    {
+     "t": "Good",
+     "hl": false
+    },
+    {
+     "t": "luck",
+     "hl": false
+    },
+    {
+     "t": "getting",
+     "hl": false
+    },
+    {
+     "t": "to",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 36.55,
+   "end": 37.35,
+   "words": [
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "rim.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 37.35,
+   "end": 38.63,
+   "words": [
+    {
+     "t": "Things",
+     "hl": false
+    },
+    {
+     "t": "got",
+     "hl": false
+    },
+    {
+     "t": "even",
+     "hl": false
+    },
+    {
+     "t": "crazier",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 38.63,
+   "end": 39.71,
+   "words": [
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "EuroLeague.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 39.71,
+   "end": 41.03,
+   "words": [
+    {
+     "t": "Red",
+     "hl": false
+    },
+    {
+     "t": "Star",
+     "hl": false
+    },
+    {
+     "t": "beat",
+     "hl": false
+    },
+    {
+     "t": "Besiktas",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 41.03,
+   "end": 42.26,
+   "words": [
+    {
+     "t": "by",
+     "hl": false
+    },
+    {
+     "t": "40,",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 42.26,
+   "end": 43.59,
+   "words": [
+    {
+     "t": "The",
+     "hl": false
+    },
+    {
+     "t": "biggest",
+     "hl": false
+    },
+    {
+     "t": "EuroLeague",
+     "hl": false
+    },
+    {
+     "t": "win",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 43.59,
+   "end": 45.01,
+   "words": [
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "club",
+     "hl": false
+    },
+    {
+     "t": "history,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 45.01,
+   "end": 46.53,
+   "words": [
+    {
+     "t": "with",
+     "hl": false
+    },
+    {
+     "t": "37",
+     "hl": true
+    },
+    {
+     "t": "assists,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 46.53,
+   "end": 47.27,
+   "words": [
+    {
+     "t": "one",
+     "hl": false
+    },
+    {
+     "t": "short",
+     "hl": false
+    },
+    {
+     "t": "of",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 47.27,
+   "end": 48.15,
+   "words": [
+    {
+     "t": "league",
+     "hl": false
+    },
+    {
+     "t": "record.",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 48.15,
+   "end": 48.93,
+   "words": [
+    {
+     "t": "And",
+     "hl": false
+    },
+    {
+     "t": "Milan,",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 48.93,
+   "end": 50.37,
+   "words": [
+    {
+     "t": "one",
+     "hl": false
+    },
+    {
+     "t": "and",
+     "hl": false
+    },
+    {
+     "t": "ten",
+     "hl": false
+    },
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "November,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 50.37,
+   "end": 52.19,
+   "words": [
+    {
+     "t": "seven",
+     "hl": true
+    },
+    {
+     "t": "straight",
+     "hl": false
+    },
+    {
+     "t": "wins",
+     "hl": false
+    },
+    {
+     "t": "since.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 52.19,
+   "end": 53.45,
+   "words": [
+    {
+     "t": "Over",
+     "hl": false
+    },
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "WNBA,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 53.45,
+   "end": 55.59,
+   "words": [
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "2027",
+     "hl": true
+    },
+    {
+     "t": "schedule",
+     "hl": false
+    },
+    {
+     "t": "is",
+     "hl": false
+    },
+    {
+     "t": "out.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 55.59,
+   "end": 56.55,
+   "words": [
+    {
+     "t": "15",
+     "hl": true
+    },
+    {
+     "t": "teams,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 56.55,
+   "end": 57.87,
+   "words": [
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "Houston",
+     "hl": false
+    },
+    {
+     "t": "Comets",
+     "hl": true
+    },
+    {
+     "t": "are",
+     "hl": false
+    },
+    {
+     "t": "back,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 57.87,
+   "end": 59.05,
+   "words": [
+    {
+     "t": "and",
+     "hl": false
+    },
+    {
+     "t": "a",
+     "hl": false
+    },
+    {
+     "t": "record",
+     "hl": true
+    },
+    {
+     "t": "50",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 59.05,
+   "end": 60.09,
+   "words": [
+    {
+     "t": "games",
+     "hl": false
+    },
+    {
+     "t": "each.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 60.09,
+   "end": 60.91,
+   "words": [
+    {
+     "t": "And",
+     "hl": false
+    },
+    {
+     "t": "finally,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 60.91,
+   "end": 62.23,
+   "words": [
+    {
+     "t": "Al",
+     "hl": false
+    },
+    {
+     "t": "Ahly",
+     "hl": true
+    },
+    {
+     "t": "are",
+     "hl": false
+    },
+    {
+     "t": "African",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 62.23,
+   "end": 63.33,
+   "words": [
+    {
+     "t": "champions",
+     "hl": false
+    },
+    {
+     "t": "again,",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 63.33,
+   "end": 65.389,
+   "words": [
+    {
+     "t": "back-to-back",
+     "hl": true
+    },
+    {
+     "t": "with",
+     "hl": false
+    },
+    {
+     "t": "111",
+     "hl": true
+    },
+    {
+     "t": "points",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 65.389,
+   "end": 66.37,
+   "words": [
+    {
+     "t": "in",
+     "hl": false
+    },
+    {
+     "t": "the",
+     "hl": false
+    },
+    {
+     "t": "final.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 66.37,
+   "end": 67.197,
+   "words": [
+    {
+     "t": "One",
+     "hl": false
+    },
+    {
+     "t": "minute.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 67.197,
+   "end": 68.61,
+   "words": [
+    {
+     "t": "The",
+     "hl": false
+    },
+    {
+     "t": "world",
+     "hl": false
+    },
+    {
+     "t": "of",
+     "hl": false
+    },
+    {
+     "t": "basketball.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 68.61,
+   "end": 69.49,
+   "words": [
+    {
+     "t": "Every",
+     "hl": false
+    },
+    {
+     "t": "week.",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 69.49,
+   "end": 70.45,
+   "words": [
+    {
+     "t": "Follow",
+     "hl": false
+    },
+    {
+     "t": "E2A,",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "start": 70.45,
+   "end": 71.49,
+   "words": [
+    {
+     "t": "so",
+     "hl": false
+    },
+    {
+     "t": "you",
+     "hl": false
+    },
+    {
+     "t": "never",
+     "hl": false
+    },
+    {
+     "t": "miss",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 71.49,
+   "end": 73.11,
+   "words": [
+    {
+     "t": "what",
+     "hl": false
+    },
+    {
+     "t": "happens",
+     "hl": false
+    },
+    {
+     "t": "next.",
+     "hl": false
+    }
+   ]
+  }
+ ],
+ "assets": {
+  "curry_dribble": {
+   "src": "weekly/ep001_v4/curry_dribble.png",
+   "w": 698,
+   "h": 924,
+   "kind": "cutout"
+  },
+  "curry_celebrate": {
+   "src": "weekly/ep001_v4/curry_celebrate.png",
+   "w": 668,
+   "h": 966,
+   "kind": "cutout"
+  },
+  "tatum": {
+   "src": "weekly/ep001_v4/tatum.png",
+   "w": 490,
+   "h": 1224,
+   "kind": "cutout"
+  },
+  "giannis": {
+   "src": "weekly/ep001_v4/giannis.png",
+   "w": 1961,
+   "h": 1667,
+   "kind": "cutout"
+  },
+  "zvezda_player": {
+   "src": "weekly/ep001_v4/zvezda_player.png",
+   "w": 1922,
+   "h": 1374,
+   "kind": "cutout"
+  },
+  "ahly_cut": {
+   "src": "weekly/ep001_v4/ahly_cut.png",
+   "w": 958,
+   "h": 1112,
+   "kind": "cutout"
+  },
+  "bucks": {
+   "src": "weekly/ep001_v4/bucks.jpg",
+   "w": 1356,
+   "h": 904,
+   "kind": "photo"
+  },
+  "zvezda_team": {
+   "src": "weekly/ep001_v4/zvezda_team.jpg",
+   "w": 1350,
+   "h": 900,
+   "kind": "photo"
+  },
+  "zvezda_player_photo": {
+   "src": "weekly/ep001_v4/zvezda_player_photo.jpg",
+   "w": 1080,
+   "h": 730,
+   "kind": "photo"
+  },
+  "milano": {
+   "src": "weekly/ep001_v4/milano.jpg",
+   "w": 2457,
+   "h": 1382,
+   "kind": "photo"
+  },
+  "comets": {
+   "src": "weekly/ep001_v4/comets.jpg",
+   "w": 798,
+   "h": 1002,
+   "kind": "photo"
+  },
+  "wnba": {
+   "src": "weekly/ep001_v4/wnba.jpg",
+   "w": 1600,
+   "h": 900,
+   "kind": "photo"
+  },
+  "ahly": {
+   "src": "weekly/ep001_v4/ahly.jpg",
+   "w": 990,
+   "h": 1238,
+   "kind": "photo"
+  },
+  "giannis_photo": {
+   "src": "weekly/ep001_v4/giannis_photo.jpg",
+   "w": 2560,
+   "h": 1707,
+   "kind": "photo"
+  },
+  "curry_celebrate_photo": {
+   "src": "weekly/ep001_v4/curry_celebrate_photo.jpg",
+   "w": 798,
+   "h": 1002,
+   "kind": "photo"
+  },
+  "tatum_photo": {
+   "src": "weekly/ep001_v4/tatum_photo.jpg",
+   "w": 666,
+   "h": 1246,
+   "kind": "photo"
+  },
+  "curry_dribble_photo": {
+   "src": "weekly/ep001_v4/curry_dribble_photo.jpg",
+   "w": 798,
+   "h": 1002,
+   "kind": "photo"
+  },
+  "logo_bucks": {
+   "src": "weekly/ep001_v4/logo_bucks.png",
+   "w": 754,
+   "h": 1000,
+   "kind": "logo"
+  },
+  "logo_heat": {
+   "src": "weekly/ep001_v4/logo_heat.png",
+   "w": 447,
+   "h": 447,
+   "kind": "logo"
+  },
+  "logo_celtics": {
+   "src": "weekly/ep001_v4/logo_celtics.png",
+   "w": 447,
+   "h": 447,
+   "kind": "logo"
+  },
+  "olajuwon": {
+   "src": "weekly/ep001_v4/olajuwon.png",
+   "w": 480,
+   "h": 1912,
+   "kind": "cutout"
+  },
+  "olajuwon_photo": {
+   "src": "weekly/ep001_v4/olajuwon_photo.jpg",
+   "w": 668,
+   "h": 1000,
+   "kind": "photo"
+  }
+ }
+}

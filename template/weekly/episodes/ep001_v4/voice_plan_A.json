@@ -1,0 +1,54 @@
+{
+ "sr": 48000,
+ "takes": {
+  "t1": {
+   "wav": "/tmp/v2/voice/vo_main.wav",
+   "words": "../ep001_v2/words.json"
+  },
+  "t2": {
+   "wav": "/tmp/v4/voice/take.wav",
+   "words": "words_take2.json"
+  }
+ },
+ "segments": [
+  {
+   "take": "t2",
+   "a": 0.0,
+   "b": 6.95,
+   "label": "hookA"
+  },
+  {
+   "take": "t1",
+   "a": 5.28,
+   "b": 24.75,
+   "label": "brand_bucks_curry"
+  },
+  {
+   "take": "t1",
+   "a": 27.27,
+   "b": 42.78,
+   "label": "boston_giannis_zvezda1"
+  },
+  {
+   "take": "t2",
+   "a": 14.7,
+   "b": 17.7,
+   "label": "zvezda_new"
+  },
+  {
+   "take": "t1",
+   "a": 44.5,
+   "b": 65.68,
+   "label": "zvezda2_milano_wnba_ahly",
+   "fade": 0.02
+  },
+  {
+   "take": "t2",
+   "a": 17.7,
+   "b": 24.11,
+   "label": "close_new",
+   "gap": 0.12
+  }
+ ],
+ "tail": 0.7
+}

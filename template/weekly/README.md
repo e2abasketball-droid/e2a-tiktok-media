@@ -74,3 +74,11 @@ from the container → query via browser, retry with sleeps. SFX bus too hot →
 - Photos and cut-outs live in `template/public/weekly/<ep>_v3/` (gitignored; owner-provided, rights pending). Cut-outs made locally with rembg
   `birefnet-general`, one image per process. Never send third-party photos to external services; never remove watermarks.
 - Layout by news type and photo-adaptation rules: `/mnt/project-files/E2A_WEEKLY/EP001/V003/docs/05_COMPONENTES_REUTILIZABLES.md`.
+
+## V4 — E2AWeeklyV4 (EP001 V004, 22 Dec 2026)
+- Comp `E2AWeeklyV4` (`template/src/weekly/v4/`): same props format as V3 (`tools/weekly/build_v3.py`), new scenes (`scenes4.tsx`) and reusable data-driven components (`components4.tsx`: TeamLogoReveal, MoneyCounter, MoneyField, FineAnnouncement, DraftPickRemoval, HistoricScoringRank, StatCounter, WinStreakTracker, SportsScoreboard, RecordProgressBar, ScheduleReveal, ChampionshipReveal/Trophy).
+- New in the composition: `diagonal` transition (full-screen team-colour mask) and per-scene `quiet` caption windows.
+- Figures live in `episode.data` (see `episodes/ep001_v4/_gen_src.py`); hooks A/B/C are lists of beats in `Hook`.
+- Voice re-edits without regeneration: `tools/weekly/assemble_voice.py voice_plan_X.json` (cuts at measured silences, remaps words).
+- SFX: `episodes/ep001_v4/_gen_sfx.py X` → `tools/audio/e2a_sound_events.py render`. Mix: `tools/weekly/mix_v2.py --under-db 18 --gap-db 9`.
+- Stills: `node scripts/weekly-v4-stills.mjs <props> <outdir> <scale> <frames…>` (bundle at /tmp/w/bundle4).

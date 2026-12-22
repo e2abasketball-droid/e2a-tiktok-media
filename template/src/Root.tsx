@@ -23,6 +23,9 @@ import weeklyEp001V2 from '../weekly/episodes/ep001_v2/props.json';
 import {WeeklyV3} from './weekly/v3/WeeklyV3';
 import type {WeeklyV3Props} from './weekly/v3/WeeklyV3';
 import weeklyEp001V3 from '../weekly/episodes/ep001_v3/props.json';
+import {WeeklyV4} from './weekly/v4/WeeklyV4';
+import type {WeeklyV4Props} from './weekly/v4/WeeklyV4';
+import weeklyEp001V4 from '../weekly/episodes/ep001_v4/props.json';
 import type {CoverProps} from './weekly/Cover';
 import weeklyEp001 from '../weekly/episodes/ep001/props.json';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
@@ -77,6 +80,16 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={weeklyEp001V3 as unknown as WeeklyV3Props}
+      calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: Math.round(props.durationSec * (props.fps ?? 30))})}
+    />
+    <Composition
+      id="E2AWeeklyV4"
+      component={WeeklyV4}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={weeklyEp001V4 as unknown as WeeklyV4Props}
       calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: Math.round(props.durationSec * (props.fps ?? 30))})}
     />
     <Composition id="E2AWeeklyCover" component={WeeklyCover} durationInFrames={1} fps={30} width={1080} height={1920}
