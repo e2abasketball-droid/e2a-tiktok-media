@@ -7,3 +7,10 @@ Verification: primary sources only, register in SOURCES.md, change wording rathe
 Rights: free-licence photos with burned-in credit + caption attribution; LICENSES.md; file photos labelled; no logos; no AI fakes.
 Audio: one voice take, one music bed ducked under voice, library SFX on story changes/numbers/humour, −14 LUFS ±1, TP ≤ −1, no bounce.
 Template + how-to: template/weekly/README.md. Tools: tools/weekly/build_episode.py, tools/weekly/mix_episode.py.
+
+## V2 rules (owner brief 22 Dec 2026)
+- **Photos:** never search for or download new photos from the internet for the video. Only owner-provided photos, authorised past material, approved logos, and original E2A graphics. A photo from the owner is not automatically cleared for commercial use: track it in the asset manifest (APPROVED / REUSABLE / USER_PROVIDED_PENDING_RIGHTS / UNKNOWN / REJECTED / PLACEHOLDER). PREVIEW may have placeholders; CANDIDATE only cleared or flagged-pending assets; MASTER only after owner approval.
+- **No enumeration** (no 01/08, no "number one"); stories are linked by editorial transitions; at most a discreet progress line.
+- **Hook:** two concrete facts with names in the first 3 s; no fade from black.
+- **Stats appear on the spoken word;** never text over faces; 3 type levels; red only for defence errors.
+- **Mix:** voice ≥ 15 dB over the music in speech (mix_v2.py report), −14 LUFS ±1, TP ≤ −1 dBTP; 5–8 SFX from the E2A library.

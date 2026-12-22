@@ -1,0 +1,565 @@
+{
+ "episode": "EP001_V002",
+ "policy": "Owner 22 Dec 2026: no new internet photos; only owner-provided, approved reusable, or original E2A graphics. Render guard: CANDIDATE/MASTER only if every used asset is APPROVED or REUSABLE (USER_PROVIDED_PENDING_RIGHTS allowed for CANDIDATE, flagged).",
+ "statuses": [
+  "APPROVED",
+  "REUSABLE",
+  "USER_PROVIDED_PENDING_RIGHTS",
+  "UNKNOWN",
+  "REJECTED",
+  "PLACEHOLDER"
+ ],
+ "assets": [
+  {
+   "id": "P01",
+   "file": null,
+   "slot": "photos/P01.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Milwaukee Bucks (equipo)",
+   "context_required": "Temporada 2026-27 (oct–dic 2026)",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Jugadores de los Bucks con la camiseta 2026-27 en pista (Fiserv Forum), grupo o acción; que se lea MILWAUKEE/BUCKS en la camiseta"
+  },
+  {
+   "id": "P02",
+   "file": null,
+   "slot": "photos/P02.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "OPCIONAL",
+   "depicts": "Jon Horst (GM, suspendido)",
+   "context_required": "Cualquier año reciente (2023–2026)",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Retrato de Jon Horst en rueda de prensa o evento oficial de los Bucks"
+  },
+  {
+   "id": "P03",
+   "file": null,
+   "slot": "photos/P03.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Stephen Curry (Warriors)",
+   "context_required": "Temporada 2026-27; si no, 2025-26",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Curry con la camiseta de los Warriors, lanzando un triple o celebrándolo; idealmente del 18 dic en Toronto o del 20 dic en Milwaukee"
+  },
+  {
+   "id": "P04",
+   "file": null,
+   "slot": "photos/P04.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "OPCIONAL",
+   "depicts": "Stephen Curry (Warriors)",
+   "context_required": "2026-27",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Celebración o gesto (puño, grito, 'night night') con los Warriors"
+  },
+  {
+   "id": "P05",
+   "file": null,
+   "slot": "photos/P05.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Jayson Tatum (Celtics)",
+   "context_required": "2026-27",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Tatum en acción con los Celtics, temporada 2026-27, idealmente contra Detroit el 20 dic"
+  },
+  {
+   "id": "P06",
+   "file": null,
+   "slot": "photos/P06.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "OPCIONAL",
+   "depicts": "Boston Celtics (equipo)",
+   "context_required": "2026-27",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Celebración de grupo de los Celtics (abrazo, banquillo de pie) 2026-27"
+  },
+  {
+   "id": "P07",
+   "file": null,
+   "slot": "photos/P07.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Giannis Antetokounmpo (Miami Heat)",
+   "context_required": "Temporada 2026-27 (ya en Miami)",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Giannis con la camiseta del MIAMI HEAT, en acción (mate, tapón o defensa), idealmente contra Sacramento el 20 dic"
+  },
+  {
+   "id": "P08",
+   "file": null,
+   "slot": "photos/P08.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "OPCIONAL",
+   "depicts": "Giannis Antetokounmpo (Miami Heat)",
+   "context_required": "2026-27",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Tapón o defensa en el aro con el Heat (para 'Good luck getting to the rim')"
+  },
+  {
+   "id": "P09",
+   "file": null,
+   "slot": "photos/P09.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Crvena Zvezda (equipo)",
+   "context_required": "18 dic 2026 (ideal) / 2026-27",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Jugadores de Zvezda celebrando en Belgrado, del partido contra Beşiktaş del 18 dic o de otro de 2026-27"
+  },
+  {
+   "id": "P10",
+   "file": null,
+   "slot": "photos/P10.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Chris Jones (Crvena Zvezda)",
+   "context_required": "2026-27",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Chris Jones con la camiseta de Zvezda (blanca/roja), pasando o celebrando"
+  },
+  {
+   "id": "P11",
+   "file": null,
+   "slot": "photos/P11.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Olimpia Milano (equipo)",
+   "context_required": "2026-27",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Celebración de Milán en la temporada 2026-27, idealmente en Estambul (Efes) o Beşiktaş esta semana"
+  },
+  {
+   "id": "P12",
+   "file": null,
+   "slot": "photos/P12.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "OPCIONAL",
+   "depicts": "Luca Banchi (entrenador)",
+   "context_required": "2026-27",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Retrato de Luca Banchi en el banquillo de Milán"
+  },
+  {
+   "id": "P13",
+   "file": null,
+   "slot": "photos/P13.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Houston Comets (marca 2027)",
+   "context_required": "Anuncio oficial (2025–2026)",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Imagen oficial del regreso de los Comets: logo 2027 o pieza oficial del anuncio"
+  },
+  {
+   "id": "P14",
+   "file": null,
+   "slot": "photos/P14.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Jugadora representativa de la WNBA",
+   "context_required": "Temporada 2026",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Una o dos jugadoras en acción en la temporada 2026 (sin presentarla como 2027)"
+  },
+  {
+   "id": "P15",
+   "file": null,
+   "slot": "photos/P15.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "IMPRESCINDIBLE",
+   "depicts": "Al Ahly (equipo femenino)",
+   "context_required": "20 dic 2026",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Las jugadoras de Al Ahly levantando el trofeo de la FIBA WBLA el 20 dic en El Cairo"
+  },
+  {
+   "id": "P16",
+   "file": null,
+   "slot": "photos/P16.jpg",
+   "status": "PLACEHOLDER",
+   "priority": "OPCIONAL",
+   "depicts": "Al Ahly (acción de la final)",
+   "context_required": "20 dic 2026",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Acción del partido Al Ahly – Ferroviário de Maputo (final)"
+  },
+  {
+   "id": "L01",
+   "file": null,
+   "slot": "logos/",
+   "status": "PLACEHOLDER",
+   "priority": "OPCIONAL (sin logos se usan siglas)",
+   "depicts": "Pack de logos",
+   "context_required": "Vigentes",
+   "added": null,
+   "source_project": null,
+   "provided_by": null,
+   "license": null,
+   "attribution": null,
+   "used_in": [
+    "EP001_V002"
+   ],
+   "request": "Logos oficiales en PNG con transparencia: MIL, BOS, DET, WAS, UTA, MIA, SAC, Crvena Zvezda, Beşiktaş, Olimpia Milano, Anadolu Efes, WNBA, FIBA WBLA, Al Ahly, Ferroviário de Maputo"
+  },
+  {
+   "id": "UPL-69c24937",
+   "file": "/mnt/project-files/uploads/hearth/69c24937-61e0-4a30-b39e-296fd1e6e392",
+   "status": "USER_PROVIDED_PENDING_RIGHTS",
+   "depicts": "Stephen Curry, Warriors home? jersey #30, full body",
+   "context": "date unknown",
+   "added": "2026-12-13",
+   "source_project": "E2A Originals EP01 Elevator (thread 13 Dec)",
+   "provided_by": "owner",
+   "license": "unknown (owner to confirm)",
+   "attribution": "unknown",
+   "used_in": [],
+   "note": "candidate for P03 if owner confirms"
+  },
+  {
+   "id": "UPL-0f42f439",
+   "file": "/mnt/project-files/uploads/hearth/0f42f439-afa8-45e8-92db-d0dbb2fa486a",
+   "status": "REUSABLE",
+   "depicts": "Golden State Warriors logo",
+   "added": "2026-12-13",
+   "provided_by": "owner",
+   "license": "trademark, editorial use",
+   "attribution": "none",
+   "used_in": [
+    "EP001_V002"
+   ]
+  },
+  {
+   "id": "UPL-10642545",
+   "file": "/mnt/project-files/uploads/hearth/10642545-b779-4763-b404-5ab77fa9a264",
+   "status": "REUSABLE",
+   "depicts": "NBA logo",
+   "added": "2026-11-24",
+   "provided_by": "owner",
+   "license": "trademark, editorial use",
+   "attribution": "none",
+   "used_in": [
+    "EP001_V002"
+   ]
+  },
+  {
+   "id": "UPL-d2445b5e",
+   "file": "/mnt/project-files/uploads/hearth/d2445b5e-3943-4a68-8fe6-3b081234178c",
+   "status": "REUSABLE",
+   "depicts": "EuroLeague logo",
+   "added": "2026-11-24",
+   "provided_by": "owner",
+   "license": "trademark, editorial use",
+   "attribution": "none",
+   "used_in": [
+    "EP001_V002"
+   ]
+  },
+  {
+   "id": "E2A-LOGO-2026",
+   "file": "template/public/brand/e2a-logo-2026.png",
+   "status": "APPROVED",
+   "depicts": "E2A Sports Academy logo",
+   "provided_by": "owner",
+   "license": "own",
+   "used_in": [
+    "EP001_V001",
+    "EP001_V002"
+   ]
+  },
+  {
+   "id": "V001-mil_fiserv1",
+   "file": "template/public/weekly/ep001/img/mil_fiserv1.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-mil_fiserv2",
+   "file": "template/public/weekly/ep001/img/mil_fiserv2.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-curry_oly",
+   "file": "template/public/weekly/ep001/img/curry_oly.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-tatum_crop",
+   "file": "template/public/weekly/ep001/img/tatum_crop.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-giannis_crop",
+   "file": "template/public/weekly/ep001/img/giannis_crop.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-mia_kaseya",
+   "file": "template/public/weekly/ep001/img/mia_kaseya.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-czv_fen3",
+   "file": "template/public/weekly/ep001/img/czv_fen3.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-czv_fen19",
+   "file": "template/public/weekly/ep001/img/czv_fen19.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-czv_stark",
+   "file": "template/public/weekly/ep001/img/czv_stark.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-czv_jones",
+   "file": "template/public/weekly/ep001/img/czv_jones.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-mil_olimpia27",
+   "file": "template/public/weekly/ep001/img/mil_olimpia27.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-wnba_42",
+   "file": "template/public/weekly/ep001/img/wnba_42.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-wnba_38",
+   "file": "template/public/weekly/ep001/img/wnba_38.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-hou_toyota",
+   "file": "template/public/weekly/ep001/img/hou_toyota.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  },
+  {
+   "id": "V001-mpm_maputo",
+   "file": "template/public/weekly/ep001/img/mpm_maputo.jpg",
+   "status": "REJECTED",
+   "depicts": "see V001 LICENSES.md",
+   "provided_by": "Claude (Wikimedia Commons)",
+   "license": "CC (see V001 LICENSES.md)",
+   "used_in": [
+    "EP001_V001"
+   ],
+   "note": "V002 photo policy (owner 22 Dec): no photos sourced by Claude"
+  }
+ ]
+}
