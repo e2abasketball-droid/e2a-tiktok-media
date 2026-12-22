@@ -1,0 +1,950 @@
+{
+"source": "ElevenLabs Scribe v1 real STT of take T6wmeBD2z2yAmXtXcuV5",
+"words": [
+{
+"text": "Steph",
+"start": 0.1,
+"end": 0.32
+},
+{
+"text": "Curry",
+"start": 0.42,
+"end": 0.66
+},
+{
+"text": "just",
+"start": 0.74,
+"end": 0.88
+},
+{
+"text": "passed",
+"start": 0.94,
+"end": 1.18
+},
+{
+"text": "Hakeem",
+"start": 1.18,
+"end": 1.46
+},
+{
+"text": "Olajuwon.",
+"start": 1.5,
+"end": 2.16
+},
+{
+"text": "Milwaukee",
+"start": 2.48,
+"end": 2.96
+},
+{
+"text": "just",
+"start": 3.02,
+"end": 3.16
+},
+{
+"text": "lost",
+"start": 3.2,
+"end": 3.38
+},
+{
+"text": "$15",
+"start": 3.48,
+"end": 4.059
+},
+{
+"text": "million.",
+"start": 4.18,
+"end": 4.56
+},
+{
+"text": "Here's",
+"start": 5.46,
+"end": 5.66
+},
+{
+"text": "your",
+"start": 5.7,
+"end": 5.8
+},
+{
+"text": "week",
+"start": 5.84,
+"end": 6.0
+},
+{
+"text": "in",
+"start": 6.04,
+"end": 6.14
+},
+{
+"text": "basketball.",
+"start": 6.2,
+"end": 6.76
+},
+{
+"text": "Start",
+"start": 7.22,
+"end": 7.4
+},
+{
+"text": "with",
+"start": 7.44,
+"end": 7.52
+},
+{
+"text": "the",
+"start": 7.56,
+"end": 7.62
+},
+{
+"text": "money.",
+"start": 7.68,
+"end": 7.92
+},
+{
+"text": "The",
+"start": 8.24,
+"end": 8.32
+},
+{
+"text": "NBA",
+"start": 8.4,
+"end": 8.74
+},
+{
+"text": "fined",
+"start": 8.9,
+"end": 9.12
+},
+{
+"text": "the",
+"start": 9.16,
+"end": 9.22
+},
+{
+"text": "Bucks",
+"start": 9.28,
+"end": 9.52
+},
+{
+"text": "$15",
+"start": 9.62,
+"end": 10.18
+},
+{
+"text": "million",
+"start": 10.3,
+"end": 11.06
+},
+{
+"text": "and",
+"start": 11.2,
+"end": 11.36
+},
+{
+"text": "took",
+"start": 11.46,
+"end": 11.64
+},
+{
+"text": "two",
+"start": 11.72,
+"end": 11.88
+},
+{
+"text": "first-round",
+"start": 11.98,
+"end": 12.42
+},
+{
+"text": "picks",
+"start": 12.52,
+"end": 12.8
+},
+{
+"text": "for",
+"start": 12.84,
+"end": 12.92
+},
+{
+"text": "breaking",
+"start": 12.98,
+"end": 13.28
+},
+{
+"text": "salary",
+"start": 13.4,
+"end": 13.7
+},
+{
+"text": "cap",
+"start": 13.8,
+"end": 13.96
+},
+{
+"text": "rules.",
+"start": 14.02,
+"end": 14.3
+},
+{
+"text": "Now,",
+"start": 14.72,
+"end": 14.92
+},
+{
+"text": "Curry.",
+"start": 15.2,
+"end": 15.52
+},
+{
+"text": "In",
+"start": 15.82,
+"end": 15.96
+},
+{
+"text": "one",
+"start": 16.059,
+"end": 16.2
+},
+{
+"text": "night",
+"start": 16.26,
+"end": 16.4
+},
+{
+"text": "in",
+"start": 16.44,
+"end": 16.52
+},
+{
+"text": "Toronto,",
+"start": 16.56,
+"end": 16.98
+},
+{
+"text": "he",
+"start": 17.08,
+"end": 17.18
+},
+{
+"text": "passed",
+"start": 17.24,
+"end": 17.46
+},
+{
+"text": "Olajuwon,",
+"start": 17.5,
+"end": 18.1
+},
+{
+"text": "then",
+"start": 18.32,
+"end": 18.52
+},
+{
+"text": "DeMar",
+"start": 18.6,
+"end": 18.84
+},
+{
+"text": "DeRozan,",
+"start": 18.9,
+"end": 19.36
+},
+{
+"text": "15th",
+"start": 19.68,
+"end": 20.24
+},
+{
+"text": "on",
+"start": 20.28,
+"end": 20.34
+},
+{
+"text": "the",
+"start": 20.38,
+"end": 20.44
+},
+{
+"text": "all-time",
+"start": 20.48,
+"end": 20.8
+},
+{
+"text": "scoring",
+"start": 20.88,
+"end": 21.2
+},
+{
+"text": "list.",
+"start": 21.24,
+"end": 21.5
+},
+{
+"text": "Two",
+"start": 21.84,
+"end": 21.94
+},
+{
+"text": "days",
+"start": 21.98,
+"end": 22.14
+},
+{
+"text": "later?",
+"start": 22.2,
+"end": 22.48
+},
+{
+"text": "31",
+"start": 22.84,
+"end": 23.34
+},
+{
+"text": "points",
+"start": 23.42,
+"end": 23.74
+},
+{
+"text": "in",
+"start": 23.9,
+"end": 24.0
+},
+{
+"text": "Milwaukee.",
+"start": 24.04,
+"end": 24.6
+},
+{
+"text": "And",
+"start": 24.92,
+"end": 25.0
+},
+{
+"text": "there's",
+"start": 25.04,
+"end": 25.22
+},
+{
+"text": "a",
+"start": 25.26,
+"end": 25.32
+},
+{
+"text": "team",
+"start": 25.38,
+"end": 25.62
+},
+{
+"text": "nobody",
+"start": 25.88,
+"end": 26.22
+},
+{
+"text": "can",
+"start": 26.28,
+"end": 26.38
+},
+{
+"text": "stop",
+"start": 26.48,
+"end": 26.68
+},
+{
+"text": "right",
+"start": 26.72,
+"end": 26.88
+},
+{
+"text": "now.",
+"start": 26.92,
+"end": 27.1
+},
+{
+"text": "Boston",
+"start": 27.42,
+"end": 27.78
+},
+{
+"text": "has",
+"start": 27.84,
+"end": 27.96
+},
+{
+"text": "won",
+"start": 28.02,
+"end": 28.16
+},
+{
+"text": "nine",
+"start": 28.32,
+"end": 28.56
+},
+{
+"text": "straight,",
+"start": 28.72,
+"end": 28.98
+},
+{
+"text": "with",
+"start": 29.06,
+"end": 29.18
+},
+{
+"text": "Jayson",
+"start": 29.22,
+"end": 29.52
+},
+{
+"text": "Tatum",
+"start": 29.6,
+"end": 29.9
+},
+{
+"text": "dropping",
+"start": 29.98,
+"end": 30.28
+},
+{
+"text": "35",
+"start": 30.42,
+"end": 31.26
+},
+{
+"text": "on",
+"start": 31.3,
+"end": 31.38
+},
+{
+"text": "Detroit.",
+"start": 31.44,
+"end": 31.92
+},
+{
+"text": "Giannis",
+"start": 32.22,
+"end": 32.64
+},
+{
+"text": "in",
+"start": 32.74,
+"end": 32.8
+},
+{
+"text": "a",
+"start": 32.84,
+"end": 32.88
+},
+{
+"text": "Miami",
+"start": 32.92,
+"end": 33.24
+},
+{
+"text": "jersey,",
+"start": 33.3,
+"end": 33.64
+},
+{
+"text": "33",
+"start": 33.9,
+"end": 34.36
+},
+{
+"text": "points,",
+"start": 34.46,
+"end": 34.76
+},
+{
+"text": "10",
+"start": 34.92,
+"end": 35.12
+},
+{
+"text": "rebounds,",
+"start": 35.2,
+"end": 35.64
+},
+{
+"text": "six",
+"start": 35.82,
+"end": 36.02
+},
+{
+"text": "blocks.",
+"start": 36.12,
+"end": 36.44
+},
+{
+"text": "Good",
+"start": 36.72,
+"end": 36.86
+},
+{
+"text": "luck",
+"start": 36.9,
+"end": 37.02
+},
+{
+"text": "getting",
+"start": 37.06,
+"end": 37.24
+},
+{
+"text": "to",
+"start": 37.28,
+"end": 37.34
+},
+{
+"text": "the",
+"start": 37.4,
+"end": 37.46
+},
+{
+"text": "rim.",
+"start": 37.54,
+"end": 37.78
+},
+{
+"text": "Things",
+"start": 38.2,
+"end": 38.42
+},
+{
+"text": "got",
+"start": 38.46,
+"end": 38.56
+},
+{
+"text": "even",
+"start": 38.6,
+"end": 38.84
+},
+{
+"text": "crazier",
+"start": 38.92,
+"end": 39.44
+},
+{
+"text": "in",
+"start": 39.48,
+"end": 39.54
+},
+{
+"text": "the",
+"start": 39.58,
+"end": 39.64
+},
+{
+"text": "EuroLeague.",
+"start": 39.72,
+"end": 40.26
+},
+{
+"text": "Red",
+"start": 40.56,
+"end": 40.7
+},
+{
+"text": "Star",
+"start": 40.8,
+"end": 41.0
+},
+{
+"text": "beat",
+"start": 41.06,
+"end": 41.18
+},
+{
+"text": "Besiktas",
+"start": 41.24,
+"end": 41.8
+},
+{
+"text": "by",
+"start": 41.88,
+"end": 42.04
+},
+{
+"text": "40,",
+"start": 42.22,
+"end": 42.66
+},
+{
+"text": "the",
+"start": 42.88,
+"end": 42.96
+},
+{
+"text": "biggest",
+"start": 43.08,
+"end": 43.38
+},
+{
+"text": "win",
+"start": 43.44,
+"end": 43.62
+},
+{
+"text": "in",
+"start": 43.68,
+"end": 43.8
+},
+{
+"text": "club",
+"start": 43.86,
+"end": 44.08
+},
+{
+"text": "history,",
+"start": 44.14,
+"end": 44.5
+},
+{
+"text": "with",
+"start": 44.58,
+"end": 44.74
+},
+{
+"text": "37",
+"start": 44.84,
+"end": 45.44
+},
+{
+"text": "assists,",
+"start": 45.48,
+"end": 45.84
+},
+{
+"text": "one",
+"start": 46.1,
+"end": 46.26
+},
+{
+"text": "short",
+"start": 46.36,
+"end": 46.6
+},
+{
+"text": "of",
+"start": 46.66,
+"end": 46.7
+},
+{
+"text": "the",
+"start": 46.74,
+"end": 46.8
+},
+{
+"text": "league",
+"start": 46.84,
+"end": 47.0
+},
+{
+"text": "record.",
+"start": 47.06,
+"end": 47.44
+},
+{
+"text": "And",
+"start": 47.72,
+"end": 47.78
+},
+{
+"text": "Milan,",
+"start": 47.82,
+"end": 48.16
+},
+{
+"text": "one",
+"start": 48.5,
+"end": 48.6
+},
+{
+"text": "and",
+"start": 48.64,
+"end": 48.74
+},
+{
+"text": "ten",
+"start": 48.8,
+"end": 48.96
+},
+{
+"text": "in",
+"start": 49.0,
+"end": 49.08
+},
+{
+"text": "November,",
+"start": 49.12,
+"end": 49.6
+},
+{
+"text": "seven",
+"start": 49.94,
+"end": 50.2
+},
+{
+"text": "straight",
+"start": 50.36,
+"end": 50.6
+},
+{
+"text": "wins",
+"start": 50.68,
+"end": 50.92
+},
+{
+"text": "since.",
+"start": 51.0,
+"end": 51.34
+},
+{
+"text": "Over",
+"start": 51.76,
+"end": 51.9
+},
+{
+"text": "in",
+"start": 51.94,
+"end": 52.0
+},
+{
+"text": "the",
+"start": 52.04,
+"end": 52.1
+},
+{
+"text": "WNBA,",
+"start": 52.38,
+"end": 52.9
+},
+{
+"text": "the",
+"start": 53.02,
+"end": 53.12
+},
+{
+"text": "2027",
+"start": 53.3,
+"end": 54.08
+},
+{
+"text": "schedule",
+"start": 54.18,
+"end": 54.48
+},
+{
+"text": "is",
+"start": 54.52,
+"end": 54.62
+},
+{
+"text": "out.",
+"start": 54.68,
+"end": 54.86
+},
+{
+"text": "15",
+"start": 55.16,
+"end": 55.56
+},
+{
+"text": "teams,",
+"start": 55.64,
+"end": 55.98
+},
+{
+"text": "the",
+"start": 56.12,
+"end": 56.18
+},
+{
+"text": "Houston",
+"start": 56.22,
+"end": 56.5
+},
+{
+"text": "Comets",
+"start": 56.62,
+"end": 56.92
+},
+{
+"text": "are",
+"start": 56.94,
+"end": 57.02
+},
+{
+"text": "back,",
+"start": 57.06,
+"end": 57.28
+},
+{
+"text": "and",
+"start": 57.44,
+"end": 57.52
+},
+{
+"text": "a",
+"start": 57.56,
+"end": 57.62
+},
+{
+"text": "record",
+"start": 57.7,
+"end": 58.02
+},
+{
+"text": "50",
+"start": 58.2,
+"end": 58.52
+},
+{
+"text": "games",
+"start": 58.62,
+"end": 58.92
+},
+{
+"text": "each.",
+"start": 59.06,
+"end": 59.32
+},
+{
+"text": "And",
+"start": 59.66,
+"end": 59.74
+},
+{
+"text": "finally,",
+"start": 59.86,
+"end": 60.24
+},
+{
+"text": "Al",
+"start": 60.48,
+"end": 60.64
+},
+{
+"text": "Ahly",
+"start": 60.72,
+"end": 61.04
+},
+{
+"text": "are",
+"start": 61.12,
+"end": 61.26
+},
+{
+"text": "African",
+"start": 61.34,
+"end": 61.7
+},
+{
+"text": "champions",
+"start": 61.8,
+"end": 62.24
+},
+{
+"text": "again,",
+"start": 62.32,
+"end": 62.64
+},
+{
+"text": "back-to-back",
+"start": 62.9,
+"end": 63.52
+},
+{
+"text": "with",
+"start": 63.56,
+"end": 63.66
+},
+{
+"text": "111",
+"start": 63.84,
+"end": 64.56
+},
+{
+"text": "points",
+"start": 64.66,
+"end": 64.92
+},
+{
+"text": "in",
+"start": 64.959,
+"end": 65.019
+},
+{
+"text": "the",
+"start": 65.06,
+"end": 65.14
+},
+{
+"text": "final.",
+"start": 65.2,
+"end": 65.519
+},
+{
+"text": "Now",
+"start": 65.9,
+"end": 66.02
+},
+{
+"text": "you're",
+"start": 66.06,
+"end": 66.14
+},
+{
+"text": "caught",
+"start": 66.18,
+"end": 66.38
+},
+{
+"text": "up.",
+"start": 66.46,
+"end": 66.6
+},
+{
+"text": "Follow",
+"start": 66.9,
+"end": 67.1
+},
+{
+"text": "E2A",
+"start": 67.18,
+"end": 67.64
+},
+{
+"text": "and",
+"start": 67.72,
+"end": 67.82
+},
+{
+"text": "you",
+"start": 67.86,
+"end": 67.96
+},
+{
+"text": "won't",
+"start": 68.02,
+"end": 68.18
+},
+{
+"text": "miss",
+"start": 68.22,
+"end": 68.38
+},
+{
+"text": "next",
+"start": 68.44,
+"end": 68.62
+},
+{
+"text": "week.",
+"start": 68.68,
+"end": 68.88
+}
+]
+}

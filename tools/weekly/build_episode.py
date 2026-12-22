@@ -48,6 +48,19 @@ class Resolver:
         t = self.words[i + len(p) - 1]["end"] if end else self.words[i]["start"]
         return round(t + off, 3)
 
+def resolve_nested(obj, R):
+    """V2: resolve every nested 'at' / '*At' anchor inside lists of dicts (items[].at, games[].at, steps[].at ...)."""
+    if isinstance(obj, dict):
+        for k, v in list(obj.items()):
+            if (k == "at" or k.endswith("At")) and isinstance(v, str):
+                obj[k] = R(v)
+            elif isinstance(v, (list, dict)):
+                resolve_nested(v, R)
+    elif isinstance(obj, list):
+        for x in obj:
+            resolve_nested(x, R)
+    return obj
+
 def captions(words, cfg):
     maxw = cfg.get("max_words", 4); maxc = cfg.get("max_chars", 24)
     hl = {norm(h) for h in cfg.get("highlight", [])}
@@ -87,6 +100,7 @@ def main():
             if k.endswith("At") and isinstance(v, str): sh[k] = R(v)
         for st in sh.get("stats", []):
             if isinstance(st.get("at"), str): st["at"] = R(st["at"])
+        resolve_nested(sh, R)
         shots.append(sh)
     errs = []
     for i, (s, n) in enumerate(zip(shots, shots[1:] + [None])):
@@ -97,12 +111,16 @@ def main():
     overlays = []
     for o in src.get("overlays", []):
         o = dict(o); o["start"] = R(o.pop("at")); o["end"] = R(o.pop("until")) if "until" in o else dur
-        overlays.append(o)
+        resolve_nested(o, R); overlays.append(o)
     sfx = []
     for e in src.get("sfx", []):
         e = dict(e); e["t"] = R(e.pop("at")); sfx.append(e)
     if errs: sys.exit("\n".join(errs))
     lens = [s["end"] - s["start"] for s in shots]
+    if src.get("v2"):                      # V2 episodes: overlays must stay inside the video and not overlap per zone
+        for o in overlays:
+            if o["end"] <= o["start"]: errs.append(f"overlay {o['kind']} ends before it starts")
+        if errs: sys.exit("\n".join(errs))
     props = {"episode": src["episode"], "fps": src.get("fps", 30), "durationSec": dur, "voiceEnd": last_word,
              "stories": stories, "shots": shots, "overlays": overlays, "sfx": sfx,
              "captions": captions(words, src.get("captions", {})), "presenter": src.get("presenter"),

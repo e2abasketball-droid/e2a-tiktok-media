@@ -57,3 +57,10 @@ null = no presenter. Never an AI avatar.
 Doubled player (photo + offset cut-out of the same image) → use a plate + cut-out only. Headline behind cut-out → text in front.
 Old-club jerseys visible after cut-out → head crop + bottom fade mask. Anchor collisions ("Two."/"two"). Commons API/upload 429
 from the container → query via browser, retry with sleeps. SFX bus too hot → −5 dB on all events.
+
+## V2 (EP001 V002, 22 Dec 2026): photo-first, no numbering
+- Composition **E2AWeeklyV2** (`template/src/weekly/v2/`): `photo.tsx` (PhotoLayer, labelled Placeholder, PhotoTag, Mosaic), `fx.tsx` (headline, count, chips, ladder, results, tristat, score, recordbar, turnaround, facts, label, source), `WeeklyV2.tsx` (8 transitions, bug, discreet progress line, white subtitles with gold names/numbers).
+- Episode source: `weekly/episodes/ep001_v2/episode.src.json` (`"v2": true`). Shots `photo|ident|close` with `tr`/`td`; graphics are `overlays` with `kind`. Nested anchors (`items[].at`, `games[].at`, `stats[].at`, `steps[].at`, any `*At`) are resolved by `build_episode.py`.
+- Photos: `assets.photos[ID] = {label, status, src?, credit?, focus?}`. No `src` → PLACEHOLDER (never a random image). Files go in `public/weekly/<ep>/photos/` (gitignored). **Owner rule 22 Dec: never search for or download photos from the internet for the Weekly; only owner-provided or approved material.**
+- Audio: `tools/weekly/mix_v2.py` (voice-first: −18 dB under speech, −9 in gaps, EQ pocket, de-esser, report of voice dominance / mono / small speaker). SFX: `ep001_v2/sfx.events.json` → `tools/audio/e2a_sound_events.py render`.
+- Words: always real STT (Scribe on the uploaded take), not the TTS alignment (≈0.25 s late at the end of long takes).

@@ -1,0 +1,19 @@
+{
+ "version": "E2A-WEEKLY-EP001-V002",
+ "note": "E2A Weekly SFX kit v1: 8 precise events from the E2A Sound Design Library (no bounce, no crowd, no cartoon). Times = cut/graphic points of props.json.",
+ "fps": 30,
+ "voice": "/tmp/v2/voice/vo_main.wav",
+ "words": "words.json",
+ "library": "../../../public/sfx/e2a/library.json",
+ "duration": 70.28,
+ "events": [
+  {"id": "open", "type": "HOOK_IMPACT", "sound": "impact_hook_sub_a", "t": 0.0, "priority": 1, "rel_db": -8, "visual": "first frame: Curry photo + headline mask"},
+  {"id": "whip_bucks", "type": "GRAPHIC_MOVE", "sound": "whoosh_quick_a", "t": 2.48, "anchor": "peak", "priority": 2, "rel_db": -14, "visual": "whip to Bucks + $15M"},
+  {"id": "ident", "type": "DECISION_FREEZE", "sound": "shutter_soft_b", "t": 5.46, "priority": 2, "rel_db": -12, "visual": "E2A WEEKLY identity mosaic"},
+  {"id": "ladder", "type": "PLAYER_HIGHLIGHT", "sound": "click_precise_a", "t": 17.72, "priority": 3, "rel_db": -14, "visual": "Curry row climbs past Olajuwon"},
+  {"id": "streak", "type": "THREAT_TAG", "sound": "click_tag_on", "t": 28.32, "priority": 3, "rel_db": -15, "visual": "9 streak lights turn on"},
+  {"id": "euro", "type": "TACTICAL_TRANSITION", "sound": "whoosh_deep_a", "t": 38.2, "anchor": "peak", "priority": 2, "rel_db": -14, "visual": "slice transition into the EuroLeague block"},
+  {"id": "milan", "type": "SPACE_REVEAL", "sound": "reveal_air", "t": 50.68, "priority": 3, "rel_db": -15, "visual": "8-10 reveal"},
+  {"id": "cta", "type": "MUSICAL_RESOLUTION", "sound": "resolve_sting_final", "t": 66.9, "priority": 1, "rel_db": -12, "visual": "E2A logo + FOLLOW E2A"}
+ ]
+}

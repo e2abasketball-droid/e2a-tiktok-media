@@ -17,6 +17,9 @@ import {E2ALearn} from './learn/E2ALearn';
 import {Weekly} from './weekly/Weekly';
 import type {WeeklyProps} from './weekly/Weekly';
 import {WeeklyCover} from './weekly/Cover';
+import {WeeklyV2} from './weekly/v2/WeeklyV2';
+import type {WeeklyV2Props} from './weekly/v2/WeeklyV2';
+import weeklyEp001V2 from '../weekly/episodes/ep001_v2/props.json';
 import type {CoverProps} from './weekly/Cover';
 import weeklyEp001 from '../weekly/episodes/ep001/props.json';
 import {staggerEpisode, staggerEpisodeV2} from './t3d/episode';
@@ -49,6 +52,17 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={weeklyEp001 as unknown as WeeklyProps}
+      calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: Math.round(props.durationSec * (props.fps ?? 30))})}
+    />
+    {/* E2A Weekly V2 (EP001 V002 redesign, 22 Dec 2026): photo-first, no numbering; --props=weekly/episodes/<ep>_v2/props.json */}
+    <Composition
+      id="E2AWeeklyV2"
+      component={WeeklyV2}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={weeklyEp001V2 as unknown as WeeklyV2Props}
       calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: Math.round(props.durationSec * (props.fps ?? 30))})}
     />
     <Composition id="E2AWeeklyCover" component={WeeklyCover} durationInFrames={1} fps={30} width={1080} height={1920}
