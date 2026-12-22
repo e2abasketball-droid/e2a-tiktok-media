@@ -56,10 +56,12 @@ export const Cut: React.FC<{a: Asset; h?: number; w?: number; cx: number; bottom
     const ww = w ?? (h! * a.w) / a.h;
     const mask = fade ? `linear-gradient(to top, transparent 0px, black ${fade}px)` : undefined;
     return (
-      <Img src={staticFile(a.src)} style={{position: 'absolute', left: cx - ww / 2 + dx, top: bottom - hh + dy, width: ww, height: hh,
+      // filter on a wrapper, mask on the image: filter + mask on one element made swangle paint a box of backdrop over the text behind
+      <div style={{position: 'absolute', left: cx - ww / 2 + dx, top: bottom - hh + dy, width: ww, height: hh,
         transform: `scale(${scale})${flip ? ' scaleX(-1)' : ''}`, transformOrigin: origin,
-        filter: shadow ? 'drop-shadow(0 26px 36px rgba(0,0,0,0.38))' : undefined,
-        WebkitMaskImage: mask, maskImage: mask, ...style}} />
+        filter: shadow ? 'drop-shadow(0 26px 36px rgba(0,0,0,0.38))' : undefined, ...style}}>
+        <Img src={staticFile(a.src)} style={{width: '100%', height: '100%', display: 'block', WebkitMaskImage: mask, maskImage: mask}} />
+      </div>
     );
   };
 
