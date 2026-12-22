@@ -14,11 +14,13 @@
 #   bash tactical/episodes/coachinglab/cl001/final-cl001.sh
 set -euo pipefail
 H=$(cd "$(dirname "$0")" && pwd); W=/tmp/cl; O=${OUT:-/tmp/cl/v1}; B=${BUNDLE:-/tmp/cl/bundle}; mkdir -p $O
-[[ -s $W/plates.mp4 ]] || ffmpeg -v error -y -f concat -safe 0 -i $W/pl/list.txt -c copy $W/plates.mp4
-mkdir -p $B/public/cl && cp $W/plates.mp4 $B/public/cl/plates.mp4
+# V002/MASTER: PLATES=/tmp/cl/plates2.mp4 META=/tmp/cl/plates2-meta.json (V001 plates with the fixed shots re-rendered, see QC.md)
+PL=${PLATES:-$W/plates.mp4}; MT=${META:-$W/plates-meta.json}
+[[ -s $PL ]] || ffmpeg -v error -y -f concat -safe 0 -i $W/pl/list.txt -c copy $PL
+mkdir -p $B/public/cl && cp $PL $B/public/cl/plates.mp4
 python3 $H/cl_edit.py >/dev/null
-python3 $H/_gen-cl-cinematic.py --meta $W/plates-meta.json --plates cl/plates.mp4 --out $O/props-master.json >/dev/null
-python3 $H/_gen-cl-cinematic.py --meta $W/plates-meta.json --plates cl/plates.mp4 --out $O/props-clean.json --nosubs >/dev/null
+python3 $H/_gen-cl-cinematic.py --meta $MT --plates cl/plates.mp4 --out $O/props-master.json >/dev/null
+python3 $H/_gen-cl-cinematic.py --meta $MT --plates cl/plates.mp4 --out $O/props-clean.json --nosubs >/dev/null
 for v in ${VARIANTS:-master clean}; do
   if [[ ! -s $O/cine-$v.mp4 ]]; then
     n=$(python3 -c "import json;print(round(json.load(open('$O/props-$v.json'))['duration']*30)-1)")
