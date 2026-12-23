@@ -235,6 +235,8 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
     if (o.leg) f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  #ifdef USE_SHEEN\n    if (!gl_FrontFacing) material.sheenColor *= 0.15;\n  #endif');
     f = rep(f, '#include <opaque_fragment>', RIM);
     sh.fragmentShader = f;
+    // a sleeve or a band lies over the skin in every pose: its points move 12 mm along the ray towards the eye, so the picture stays the same and the skin of a bent elbow no longer comes through
+    if (o.piece === 'sleeve') sh.vertexShader = rep(sh.vertexShader, '#include <project_vertex>', '#include <project_vertex>\n  gl_Position = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 0.012 / max(length(mvPosition.xyz), 0.2)), 1.0);');
   });
 };
 const simple = (key: string, p: THREE.MeshPhysicalMaterialParameters, o: VertOpts & {src?: THREE.MeshPhysicalMaterial; /** own uniforms and their declarations */ uni?: Record<string, {value: unknown}>; decl?: string} = {}, frag?: string) => patch((() => { const m = new THREE.MeshPhysicalMaterial(p); if (o.src) own(m, o.src); return m; })(), `${key}|${o.bias ?? 0}|${o.strap ?? 0}|${o.cloth ? 1 : 0}|${o.panel ?? 0}|${o.tube ? (o.trunk ? 2 : 1) : 0}`, (sh) => {
