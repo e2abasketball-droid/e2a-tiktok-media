@@ -118,7 +118,7 @@ class Play:
             return 'CORNER'
         return 'WING' if abs(x) > 3.2 else 'TOP' if y > 7 else 'INSIDE'
 
-    def options(self, d, most=3, real=0.25, reach=9.0):
+    def options(self, d, most=3, real=0.25, reach=9.3):
         """the options of a decision worth a name on the floor: the one he takes, and the strongest others with a real chance. A receiver farther than `reach` metres from the
         rest of the picture would make everybody small, so he is left out. Returns (options for the effect, receivers in the picture)"""
         raw = sorted(d['geometry']['options'], key=lambda o: (o['option'] != d['geometry']['taken'], -o['value']))
@@ -126,7 +126,7 @@ class Play:
         for o in raw:
             r = o['option'][5:] if o['option'].startswith('pass ') else None
             far = r and any(math.dist(self.at(r, t), self.at(w, t)) > reach for w in who)
-            if out and (len(out) == most or o['value'] < real or far):
+            if out and (len(out) == most or (o['value'] < real and len(out) > 1) or far):      # a choice needs two: the best of the others stays, even a weak one
                 continue
             out.append(o)
             who += [r] if r else []
