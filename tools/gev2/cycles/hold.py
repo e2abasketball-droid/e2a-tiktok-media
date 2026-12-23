@@ -23,6 +23,8 @@ from cspace import camera_matrix  # noqa: E402
 from grading import CRISP, _blur, _down, _up, finish  # noqa: E402
 
 F = np.float32
+BOARD = np.array([[x, 1.2, z] for x in (-1, 1) for z in (2.8, 4.05)])                       # glass, frame and pads, play metres
+HOOP = np.array([[x, y, z] for x in (-0.26, 0.26) for y in (1.3, 1.85) for z in (2.6, 3.1)])
 
 
 def box(a, r, how):
@@ -46,13 +48,32 @@ def fill(C, m, levels=7):
 
 
 def relief(Z, m, levels=5):
-    """depth of one body without its fine steps (an arm in front of the chest): the body turns as one soft relief and nothing tears"""
+    """depth without its fine steps (an arm in front of the chest, the net in front of the crowd): one soft surface, nothing tears"""
     base = float(np.median(Z[m > 0]))
     P = np.stack([(Z - base) * m, m], -1).astype(F)
     while levels and min(P.shape[:2]) > 4:
         P, levels = _down(_blur(P)), levels - 1
     P = _blur(P)
     return base + _up(P[..., :1] / np.maximum(P[..., 1:], 0.05), Z.shape)[..., 0]
+
+
+def basket(cam, w, h):
+    """(mask, 1 / depth) of the basket as one rigid plane, so its straight lines stay straight; None when it is not in the picture"""
+    from PIL import Image, ImageDraw
+    M, f = camera_matrix(cam), h / 2 / math.tan(math.radians(cam['fov']) / 2)
+    im = Image.new('L', (w, h))
+    for P in (BOARD, HOOP):
+        q = (P - M[:3, 3]) @ M[:3, :3]
+        if q[:, 2].max() > -0.5:
+            return None
+        p = np.stack([w / 2 - f * q[:, 0] / q[:, 2], h / 2 + f * q[:, 1] / q[:, 2]], 1)
+        o = p - p.mean(0)
+        ImageDraw.Draw(im).polygon([tuple(e) for e in p[np.argsort(np.arctan2(o[:, 1], o[:, 0]))]], fill=1)
+    m = np.asarray(im, F)
+    if not m.any():
+        return None
+    y, x = np.mgrid[0:h, 0:w].astype(F)
+    return m, (M[1, 0] * (x - (w - 1) / 2) - M[1, 1] * (y - (h - 1) / 2) - M[1, 2] * f) / f / (BOARD[0, 1] - M[1, 3])
 
 
 def warp(Z, u, v, f, d, s, c, rounds=4):
@@ -72,8 +93,8 @@ def sample(C, x, y):
 
 
 class Plate:
-    def __init__(self, C, Z, K, fov):
-        """C (h, w, 3) linear, Z (h, w) depth in metres, K index of the body at the same size or larger"""
+    def __init__(self, C, Z, K, fov, rigid=None):
+        """C (h, w, 3) linear, Z (h, w) depth in metres, K index of the body at the same size or larger, rigid = basket()"""
         from PIL import Image
         h, w = self.shape = Z.shape
         self.still = C, Z
@@ -82,7 +103,14 @@ class Plate:
         A = {k: fit(K == k) for k in np.unique(K) if k}
         A = {k: a for k, a in A.items() if (a > 0.5).sum() > 40}
         far = (box(sum(A.values(), np.zeros((h, w), F)), 4, np.maximum) < 0.01).astype(F)
-        self.back, self.zb = fill(C, far), fill(Z[..., None], far)[..., 0]
+        near = relief(fill(1 / Z[..., None], far)[..., 0], np.ones((h, w), F))                # 1 / depth is linear on every plane: floor and walls stay straight
+        if rigid:
+            m = box(rigid[0], h // 48, np.maximum)
+            for _ in range(5):
+                m = _up(_blur(_down(_blur(m[..., None]))), m.shape)[..., 0]
+            m = np.clip(m * 1.1, 0, 1)
+            near = near * (1 - m) + rigid[1] * m
+        self.back, self.zb = fill(C, far), 1 / near
         self.layers = []
         for k, a in A.items():
             y, x = np.nonzero(a > 0.02)
@@ -141,7 +169,7 @@ if __name__ == '__main__':
     S = json.load(open(os.path.join(a.folder, 'scene.json')))
     cam = S['frames'][int(a.frame)]['cam']
     with np.load(a.plate) as z:
-        P = Plate(z['c'].astype(F), np.clip(z['z'].astype(F), 0.5, 60), z['k'], cam['fov'])
+        P = Plate(z['c'].astype(F), np.clip(z['z'].astype(F), 0.5, 60), z['k'], cam['fov'], basket(cam, z['k'].shape[1], z['k'].shape[0]))
     (h, w), n, m, first = P.shape, round(a.seconds * a.fps), 0, None
     if a.start:
         from PIL import Image

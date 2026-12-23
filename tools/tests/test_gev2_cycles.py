@@ -182,3 +182,24 @@ def test_hold_camera_keys_are_the_same_move():
     z = a[:, 2]
     want = np.stack([W / 2 + ((a[:, 0] - W / 2) * z - f * s) / (z - d), H / 2 + (a[:, 1] - H / 2) * z / (z - d)], 1)   # inverse of hold.warp
     assert np.abs(C.project(to_cam(k[1]['rig']), X, W, H)[:, :2] - want).max() < 1e-6
+
+
+def test_hold_keeps_the_board_straight():
+    """depth seen through the glass is noise (board or crowd): with basket() the whole board moves as one plane, exact shift f s / z"""
+    from hold import Plate, basket
+    w, h = 270, 480
+    cam = {'pos': [1.0, 7.5, 2.4], 'target': [0.0, 1.2, 3.2], 'up': [0, 0, 1], 'fov': 40, 'roll': 0}
+    m, inv = basket(cam, w, h)
+    p = C.project(cam, [[-0.9, 1.2, 3.9], [0.9, 1.2, 3.0]], w, h)
+    for x, y, z in p:
+        i, j = int(x), int(y)
+        assert m[j, i] == 1 and abs(1 / inv[j, i] - z) < 0.02
+    x = np.mgrid[0:h, 0:w][1].astype('f4')
+    pic = np.stack([x] * 3, -1)
+    Z = np.where((m > 0) & (rng.rand(h, w) < 0.5), 1 / inv, 16).astype('f4')
+    I, _ = Plate(pic, Z, np.zeros((h, w), 'u1'), 40, (m, inv))(0.0, 0.05)
+    f = h / 2 / np.tan(np.radians(20))
+    q = np.argwhere(m > 0)[::97]
+    q = q[(q[:, 1] > 8) & (q[:, 1] < w - 8)]
+    assert max(abs(I[j, i, 0] - i - f * 0.05 * inv[j, i]) for j, i in q) < 0.15
+    assert basket({**cam, 'target': [1.0, 14.0, 2.4]}, w, h) is None                     # basket behind the camera

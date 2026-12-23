@@ -13,6 +13,7 @@ node tools/gev2/cycles/export.mjs tools/gev2/cycles/shots/iso.json /tmp/x --fram
 /opt/venv-bpy/bin/python tools/gev2/cycles/render.py /tmp/x still.jpg --samples 16 --time log.json
 /opt/venv-bpy/bin/python tools/gev2/cycles/render.py /tmp/x frames/ --scale 0.6667                           # 0000.jpg, 0001.jpg ...
 #    --crop x0,y0,x1,y1  --samples 8,16,32  --set key_radius=1.5 (bscene.LOOK)  --no-lens  --no-blur  --exr (linear picture + depth)
+/opt/venv-bpy/bin/python tools/gev2/cycles/check.py /tmp/x                           # two meshes in one plane would be painted black; no render, no lock
 # 3. the same frame in three.js, and the comparison
 SERVE=<bundle folder> python3 tools/gev2/cycles/gl.py tools/gev2/cycles/shots/iso.json gl.jpg PRODUCTION 5
 python3 tools/gev2/cycles/compare.py match /tmp/x gl.jpg still.jpg overlay.jpg       # shift in pixels at feet, ring, ball, court corners
@@ -108,12 +109,12 @@ Not better, or worse:
 | Everything that teaches while it moves: tactical view, overhead, POV, floor graphics | `PRODUCTION` | 1-2.4 s per frame; clarity comes from the camera and the graphics, not from the light |
 | Slow-motion close shot, up to about 3 s | `CINEMATIC_GL` | 7-8 s per frame, real shutter |
 | **Cover, thumbnail, carousel picture** | **Cycles still**, 1080x1920, 12-16 samples, `--no-blur` | about two minutes for the picture everybody sees first |
-| **Freeze of 1-3 s** ("stop: look at his hip") | **One Cycles picture + `hold.py`** | see below; two minutes of lock plus 1.7 s per frame without the lock |
+| **Freeze of 1-3 s** ("stop: look at his hip") | **One Cycles picture + `hold.py`** | see below; two minutes of lock, then about 2 s per frame without the lock |
 | Hero second with real movement | Cycles at 720x1280, up to 24 frames | 24 x 44 s = 18 minutes; only when the machine is free and the edit is approved |
 | Never | - | wide tactical views, animated floor graphics, long clips, anything that is still being edited |
 
 **The freeze** is where path tracing pays in a teaching reel, because the play stands still anyway. `render.py --plate` keeps the linear picture, the depth and the player index;
-`hold.py` moves a camera through it (0.28 m forward by default), each body with its own parallax. It starts as the engine frame and dissolves into the
+`hold.py` moves a camera through it (0.28 m forward by default), each body with its own parallax, the basket as one rigid plane. It starts as the engine frame and dissolves into the
 path-traced one while the camera is at rest: the frames match to a pixel, so only the light changes.
 `hold.camera.json` contains the move as two camera keys of a `Gev2Spec`; the engine's own camera code gives the same positions (difference 2e-15 m), so overlays placed with
 `projector()` stick to the players. Commands: section 1, number 4.
@@ -138,9 +139,11 @@ The owner's PC is not connected, so nothing here was tried in Unreal. What is kn
 
 ## 7. Limits
 - Two frames were rendered at full size (iso, spain); the third planned still (hammer) was dropped to stay near the agreed render time. 15.4 minutes of lock were used, 14 were planned.
-- The still of the spain frame shows black patches at corners of the board (faces in the same plane). Corrected in `bscene.py`, but not rendered again.
+- The still of the spain frame shows black patches at the corners of the board (bars in the same plane). Corrected in `bscene.py`: `check.py` finds 55 such rays of 57,600 without the
+  correction and 0 with it. The picture was not rendered again.
 - The roof lamps of the engine (part of its sky shader) are missing in the reflections of Cycles; the glass of the board is clearer than in the engine.
-- `hold.py`: behind a body there is nothing to show, the fill is a soft smear (seen beside the heads at the end of the move). Keep `--dolly` under 0.3 m at 5 m distance.
+- `hold.py`: behind a body there is nothing to show, the fill is a soft smear (seen beside the heads at the end of the move). What is seen through the glass of the board moves with
+  the board, and the crowd beside it is stretched a little. Keep `--dolly` under 0.3 m at 5 m distance.
 - Cloth moves as in the engine (hem motion), it is not simulated. Hair is the mesh of the athlete.
 - `cost.py`: light sampling, bounces and the denoiser were not measured (the first version of the script did not apply those settings; corrected, not run again).
 - Graphics cards, AMD/NVIDIA drivers and Unreal were not tested.
