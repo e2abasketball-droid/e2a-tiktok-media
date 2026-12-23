@@ -121,7 +121,7 @@ export const TRANSITIONS: Record<string, Transition> = {
       c = mix(c, goldL, smoothstep(0.35, 0.65, m.g) * rise);
       return mix(c, b((u - 0.5) * (1.0 + 0.10 * (1.0 - eo(p))) + 0.5), smoothstep(0.4, 0.6, m.r) * rise);
     }`},
-  typeWipe: {frames: 14, shutter: 10, why: 'a headline turns the page (args.text, one or two words)', set: (c, a) => { const t = c.text(String(a.text ?? 'READ')); return {T: t.tex, u0: [t.asp, a.width ?? 0.84, 0, 0]}; }, glsl: /* glsl */ `
+  typeWipe: {frames: 14, shutter: 10, why: 'a headline turns the page (args.text, one or two words)', set: (c, a) => { const t = c.text(String(a.text ?? 'READ').toUpperCase()); return {T: t.tex, u0: [t.asp, a.width ?? 0.84, 0, 0]}; }, glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
       float w = u0.y, h = w * asp / u0.x; if (h > 0.24) { w *= 0.24 / h; h = 0.24; }
       float e = mix(-h - 0.03, 1.02, p + 0.105 * sin(2.0 * PI * p)), d = u.y - e;       // slow in the middle, where it is read

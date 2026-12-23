@@ -58,6 +58,7 @@ class Audio(unittest.TestCase):
             self.assertGreater(np.abs(pcm[60000:96000]).max(), 0.05)
 
 
+@unittest.skipUnless((Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')) / 'gev2-spain.anim.json').exists() and (R / 'template/node_modules').exists(), 'needs the baked plays and node_modules')
 class Sheets(unittest.TestCase):
     def test_demo_edit_follows_the_rules(self):
         """the demo is made of real plays and passes the lint of the exporter"""
@@ -67,6 +68,21 @@ class Sheets(unittest.TestCase):
             r = subprocess.run(['node', 'scripts/gev2-export.mjs', f'{d}/demo.json', f'{d}/x.mp4', '--lint'], cwd=R / 'template', capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr[-800:])
             self.assertIn(' 0 findings', r.stdout)
+
+    def test_blocking_finds_names_that_do_not_exist(self):
+        """blocking sheet: the demo has no problem; an unknown event and an unknown layer are reported with their frame"""
+        with tempfile.TemporaryDirectory() as d:
+            e = json.loads(subprocess.run([sys.executable, str(R / 'tools/gev2/edit_sheets.py'), 'spec', 'demo'], capture_output=True, text=True, check=True).stdout)
+            run = lambda x: (Path(f'{d}/e.json').write_text(json.dumps(x)), json.loads(subprocess.run(['node', 'scripts/gev2-block.mjs', f'{d}/e.json', '45'], cwd=R / 'template', capture_output=True, text=True, check=True).stdout))[1]
+            good = run(e)
+            self.assertEqual(good['problems'], [])
+            word = good['frames'][0]['words'][0]['q']                    # World Type solved through the camera: inside the safe area, centred
+            left, right = min(p[0] for p in word[:2]), max(p[0] for p in word[:2])
+            self.assertGreaterEqual(left, good['safe']['x0'])
+            self.assertLessEqual(right, good['safe']['x1'])
+            self.assertAlmostEqual((left + right) / 2, 270, delta=4)
+            bad = run({**e, 'layers': [{'type': 'options', 't0': 3, 't1': 4, 'args': {'event': 'no-such-event'}}, {'type': 'tittle', 't0': 0, 't1': 1}]})
+            self.assertEqual({p['layer'] for p in bad['problems']}, {'options', 'tittle'})
 
     def test_segments_cover_the_piece_once(self):
         """the exporter splits a piece without a gap or an overlap and goes on where it stopped"""

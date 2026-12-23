@@ -137,10 +137,14 @@ Each one is a small GLSL function over the two pictures in linear light, evaluat
 ```bash
 cd template
 scripts/gev2-bundle.sh /tmp/gev2/bundle/mine
+python3 ../tools/gev2/edit_block.py edit.json block.png --every 24                      # blocking sheet: 2 s, no render, no lock
 node scripts/gev2-export.mjs edit.json out.mp4 --lint                                   # rules only
-node scripts/gev2-export.mjs edit.json out.mp4 --preset reel --serve /tmp/gev2/bundle/mine [--segment 45] [--ask 2]
+node scripts/gev2-export.mjs edit.json out.mp4 --preset reel --serve /tmp/gev2/bundle/mine [--segment 45] [--budget 85] [--ask 2]
 python3 ../tools/gev2/flash.py out.mp4                                                  # brightness changes, PASS / FAIL
 ```
+**Block first.** `edit_block.py` draws cameras, bodies, ball, World Type and safe area of any frame as boxes, with the same modules as the finished piece, and builds every layer
+in every frame: a wrong name or a missing event is found before the machine renders for minutes.
+
 | preset | format | video | audio |
 |---|---|---|---|
 | `reel` / `tiktok` / `shorts` | 1080 x 1920 | H.264 crf 17 / 18 / 16, at most 16 / 12 / 20 Mbit/s | AAC 192 / 192 / 256 kbit/s |
@@ -149,7 +153,7 @@ python3 ../tools/gev2/flash.py out.mp4                                          
 | `master` | format of the piece | ProRes 422 HQ from PNG frames (.mov) | PCM 24 bit |
 | `draft` | format of the piece, half size | tier DEVELOPMENT, crf 21 | AAC 160 |
 
-The exporter renders frames in segments, each under its own short hold of the render lock, and encodes once at the end: there is no join in the stream. The first frame of
+The exporter renders frames in segments, each under its own short hold of the render lock (`--budget` seconds at most, the rest queues again), and encodes once at the end: there is no join in the stream. The first frame of
 a segment repeats the last one of the segment before; both are compared and the PSNR is written to `out.mp4.report.json` with frames, size, bit rate and loudness.
 It can be started again after a stop (frames that exist are kept: delete `out.mp4.frames` after a change of the edit). Sound: stems placed and faded, one fixed gain to -14 LUFS, true-peak limiter at -1 dBTP
 (`tools/gev2/audio_finish.py`, meter of `tools/audio/e2a_sound_events.py`).
@@ -163,7 +167,9 @@ It can be started again after a stop (frames that exist are kept: delete `out.mp
 | `worldType.ts`, `fit.ts`, `anton-outlines.json` | World Type (outlines made by `tools/gev2/type_outlines.mjs`) |
 | `titles.tsx`, `graphics.tsx`, `identity.tsx`, `layers.tsx` | layers. New layer = a component `({a, c})` and `registerLayer(name, component)`; `c.shot.px()` projects metres through the camera of the shot |
 | `metrics.ts` | speed, distance, spells of the ball (pure) |
-| `lint.ts`, `edit.test.mts` | rules and tests: `node --experimental-strip-types --test src/gev2/edit/edit.test.mts` |
+| `lint.ts`, `edit.test.mts` | rules and tests: `node --experimental-strip-types --test src/gev2/edit/edit.test.mts`, `python3 tools/tests/test_gev2_edit.py` |
+| `template/scripts/gev2-block.mjs`, `tools/gev2/edit_block.py` | blocking sheet |
 | `Gev2Scene` `onFrame` | the one hook in the render core: hands the finished canvas to the compositor in the same moment it is drawn |
 
-Proof sheets: `python3 tools/gev2/edit_sheets.py layers | transitions | world` (renders through the lock), `spec demo` prints the demo edit.
+Proof sheets: `python3 tools/gev2/edit_sheets.py layers | transitions | world | formats` (renders through the lock); `spec demo` and `spec cuts` print the demo edit and the reel
+of all transitions.
