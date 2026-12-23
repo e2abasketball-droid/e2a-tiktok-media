@@ -65,7 +65,7 @@ def opening():
            judge=note('action', 'the ball handler in the dark, then with him to the screen', 'O1', 'contact', 'flight'))
     F.shot('lob', 11, 16, play=spain, cut='whip',
            time=[(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.14'), (14, 'finish.make'), (14.8, 'finish.make+0.10'), (16, 'finish.letgo+0.02')] if dunk else [(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.04'), (16, 'finish.make+0.14')],
-           cam=blend(Look(['O5', 'ball'], yaw=(136, 150), pitch=92, fov=46, tall=0.60, wide=0.72, at=(0.5, 0.56), calm=0.5), Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(136, 150), pitch=93, fov=46, tall=0.80, wide=0.76, at=(0.5, 0.51), calm=0.5), 11.4, 13.6),      # large at the catch, then up with him
+           cam=blend(Look(['O5', 'ball'], yaw=(136, 150), pitch=92, fov=46, tall=0.60, wide=0.72, at=(0.5, 0.56), calm=0.5), Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(136, 150), pitch=93, fov=46, tall=0.80, wide=0.76, at=(0.5, 0.51), calm=0.5), 12.1, 14.0),      # large at the catch, then up with him
            style='signatureV2',
            judge=note('action', 'the whip goes with the lob to the rim', 'O5', 'contact', 'flight', 'line'))
 
