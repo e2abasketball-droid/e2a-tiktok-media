@@ -1,5 +1,5 @@
 // E2A Graphics Engine V2, tactical effects: THE DIRECTOR. Reads the measured events of a play and decides what is explained, in which order, when,
-// and for how long. Rules (tested in director.test.ts):
+// and for how long. Rules (tested in vfx.test.ts):
 //   one idea at a time; never more than `max` overlays (ideas + the ring of the man with the ball); a word can be read for at least 0.9 s;
 //   a graphic never starts before what it says is true and does not outlive it; when the play is faster than the eye, time slows down or stands
 //   still; a decision always stands still. Nothing is invented: every beat carries the id of its event.
@@ -14,7 +14,8 @@ import {clipAt, round, Timeline} from './time.ts';
 export type Beat = {id: string; /** clip seconds */ clip: [number, number]; /** play seconds */ t: [number, number]; kind: 'setup' | 'payoff' | IntelType; players: string[]; /** short word for a title */ text: string;
   /** full measured sentence, for the script */ detail: string; frozen: boolean; effect?: string; event?: string};
 export type DirectOpt = {
-  /** what is taught: free text ("spain", "low man", "closeout" ...) or a key of LESSONS; default: read from the play */ lesson?: string;
+  /** what is taught: free text ("spain", "low man", "closeout" ...), a key of LESSONS, or "auto" (read from the play). Without a lesson the director tells the
+   *  general chain: what set him free -> the first advantage -> the decision -> the finish */ lesson?: string;
   /** overlays at the same time */ max?: number;
   /** the story by hand: event ids ("decision-10") or types, in play order */ beats?: string[];
   /** ideas chosen by the director */ ideas?: number; from?: number; to?: number; freeze?: boolean; words?: boolean};
@@ -50,7 +51,9 @@ const SLOW = 0.4;
 /** the events that tell the story, in play order */
 export const choose = (intel: Intel, o: {lesson: string | null; ideas: number; from: number; to: number; beats?: string[]; key?: Record<string, number>}): IntelEvent[] => {
   if (o.beats) return o.beats.map((b) => { const e = intel.events.find((q) => q.id === b) ?? intel.events.find((q) => q.type === b && q.t0 >= o.from); if (!e) throw new Error(`gev2 director: no event "${b}" in ${intel.play}`); return e; }).sort((a, b) => a.t0 - b.t0);
-  const C = intel.events.filter((e) => e.t0 >= o.from && e.t0 <= o.to && effectFor(e)).map((e) => ({e, w: weightOf(e, o.lesson, o.key)})).filter((q) => q.w > 0.3).sort((a, b) => b.w - a.w || a.e.t0 - b.e.t0);
+  // everything after the first beaten defender follows from him
+  const first = intel.events.find((e) => e.type === 'advantage' && e.t0 >= o.from);
+  const C = intel.events.filter((e) => e.t0 >= o.from && e.t0 <= o.to && effectFor(e)).map((e) => ({e, w: weightOf(e, o.lesson, o.key) * (!o.lesson && e === first ? 1.1 : 1)})).filter((q) => q.w > 0.3).sort((a, b) => b.w - a.w || a.e.t0 - b.e.t0);
   const S: IntelEvent[] = [];
   for (const {e} of C) {
     if (S.length >= o.ideas) break;
@@ -63,7 +66,7 @@ export const choose = (intel: Intel, o: {lesson: string | null; ideas: number; f
 };
 
 export const direct = (play: Play, intel: Intel, o: DirectOpt = {}): Directed => {
-  const lesson = lessonOf(o.lesson ?? `${(play as any).concept ?? ''} ${gev2(play).target ?? ''}`), max = o.max ?? 2, words = o.words !== false, shot = shotOf(play), end = Math.min(play.duration, o.to ?? (shot ? shot.t1 + 0.3 : play.duration));
+  const lesson = o.lesson === 'auto' ? lessonOf(`${(play as any).concept ?? ''} ${gev2(play).target ?? ''}`) : o.lesson ? lessonOf(o.lesson) : null, max = o.max ?? 2, words = o.words !== false, shot = shotOf(play), end = Math.min(play.duration, o.to ?? (shot ? shot.t1 + 0.3 : play.duration));
   const story = choose(intel, {lesson, ideas: o.ideas ?? 3, from: o.from ?? 0, to: Math.min(end, shot?.t0 ?? end), beats: o.beats, key: keysOf(play)});
   const from = o.from ?? Math.max(0, (story[0]?.t0 ?? 1) - 0.7), T = new Timeline(from), beats: Beat[] = [];
   let items: Items = join();

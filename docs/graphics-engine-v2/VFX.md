@@ -90,7 +90,8 @@ place is free the browser prints `gev2 label "X": n overlaps ...` (look for it i
 3. A graphic never starts before what it says is true. If the play is faster than the eye, time slows down (not under 0.4x) or stands still.
 4. The same kind of idea twice is a repetition, except two screens.
 5. Setup and payoff have no words: the ball writes its way, the man who gets it writes his.
-6. The lesson moves the weights (`LESSONS`: spain, screen, help, rotation, zone, iso, spacing); without one it is read from the play (`concept`, `gev2.target`).
+6. Without a lesson it tells the general chain: what set him free, the first advantage, the decision, the finish (gev2-spain: SCREEN, BEATEN, the lob among three options).
+   A lesson moves the weights (`LESSONS`: spain, screen, help, rotation, zone, iso, spacing; `auto` reads it from the play): with `spain` the second idea is BACK SCREEN.
    `beats: ['screen_impact-5', 'decision-10']` tells the story by hand.
 
 ## 7. Adding an effect

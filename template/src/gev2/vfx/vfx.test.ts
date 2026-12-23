@@ -88,10 +88,13 @@ test('director: rules hold on five plays and every lesson', () => {
 
 test('director: chooses the story of the play, and takes one by hand', () => {
   const kinds = (id: string, o = {}) => { const {play, intel} = load(id); return direct(play, intel, o).beats.filter((b) => b.event).map((b) => b.kind); };
-  assert.deepEqual(kinds('gev2-spain'), ['screen_impact', 'screen_impact', 'decision']);
+  // no lesson: what set him free, the first advantage, the decision; lesson: what it teaches
+  assert.deepEqual(kinds('gev2-spain'), ['screen_impact', 'advantage', 'decision']);
+  assert.deepEqual(kinds('gev2-spain', {lesson: 'spain'}), ['screen_impact', 'screen_impact', 'decision']);
+  assert.deepEqual(kinds('gev2-spain', {lesson: 'auto'}), kinds('gev2-spain', {lesson: 'spain'}));
   assert.ok(kinds('gev2-iso').includes('advantage'));
   assert.ok(kinds('gev2-zone23').includes('superiority'));
-  assert.deepEqual(kinds('gev2-spain', {beats: ['screen_impact-1', 'advantage', 'decision']}), ['screen_impact', 'advantage', 'decision']);
+  assert.deepEqual(kinds('gev2-spain', {beats: ['help_commit', 'screen_impact-1']}), ['screen_impact', 'help_commit']);
   const {play, intel} = load('gev2-spain');
   assert.throws(() => direct(play, intel, {beats: ['nothing']}), /no event/);
   assert.equal(lessonOf('Overload the 2-3 zone'), 'zone');
