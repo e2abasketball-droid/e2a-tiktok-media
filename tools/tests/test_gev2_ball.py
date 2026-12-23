@@ -485,3 +485,11 @@ def test_refit_of_the_bakes(pid):
     A = Refit(Anim.load(src), play).run()
     after = V.validate(A, play)
     assert before['errors'] > 0 and after['errors'] == 0, after['findings']
+    raw = Anim.load(src)
+    for k in {o for _, o in A.ball.holder_rle if o}:            # the correction does not push a hand into the player's own face
+        for s in 'LR':
+            def depth(a):
+                c = {q[0]: q for q in capsules(a, k)}
+                h, d = c['hand' + s], c['head']
+                return min(float((seg_dist(h[1] + (h[2] - h[1]) * u, d[1], d[2])[0] - h[3] - d[3]).min()) for u in np.linspace(0, 1, 6))
+            assert depth(A) > min(depth(raw), 0.0) - 0.01, (k, s)

@@ -23,7 +23,7 @@ import dribble as D  # noqa: E402
 import passes as PS  # noqa: E402
 import shot as S  # noqa: E402
 import states as ST  # noqa: E402
-from common import (HOLD, R, RIM, RING_IN, UP, Anim, arm_ik, capsules, chest_frame, curl_fingers, depop, dot, fill, from_rotvec, hands, hermite,  # noqa: E402
+from common import (HOLD, R, RIM, RING_IN, UP, Anim, qrot, roll_hand, arm_ik, capsules, chest_frame, curl_fingers, depop, dot, fill, from_rotvec, hands, hermite,  # noqa: E402
                     lerp_at, norm, qmul, qnorm, refresh_arm_morphs, rle, seg_dist, smooth, smooth_run)
 
 ALPHA = 0.09       # share of V*T by which release / catch points move along the ball's way (balances the wind-up)
@@ -605,6 +605,37 @@ class Refit:
             amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.5)[:, 0], need) * ~held
             arm_ik(A, pid, s, h.palm + gsm(way, 1.5) * amp[:, None], h.n, (amp > 1e-4).astype(float), cw=np.zeros(n))
 
+    def clear_fingers(self, pid, s, held):
+        """fingers of a hand on the ball that would go through the own face or chest turn about the palm normal (palm and ball do not
+        move): smallest turn that clears them, one direction per spell, smooth in time"""
+        A, n = self.A, self.n
+        h = hands(A, pid)[s]
+        caps = [c for c in self.caps(pid) if c[0] in ('trunk', 'head')]
+        rad = next(c[3] for c in self.caps(pid) if c[0] == 'hand' + s)
+        ang = np.radians(np.arange(-70, 71, 10))
+        gap, bend = np.full((n, len(ang)), 9.0), np.zeros((n, len(ang)))
+        for j, a in enumerate(ang):
+            t = from_rotvec(h.n * a)
+            w, f = h.palm + qrot(t, h.wr - h.palm), h.palm + qrot(t, h.tip - h.palm)
+            bend[:, j] = np.arccos(np.clip(dot(norm(f - w), norm(w - h.el)), -1, 1))
+            for u in np.linspace(0, 1, 6):
+                for _, c0, c1, r in caps:
+                    gap[:, j] = np.minimum(gap[:, j], seg_dist(w + (f - w) * u, c0, c1)[0] - r - rad)
+        mid = len(ang) // 2
+        need = held & (gap[:, mid] < 0.0)
+        if not need.any():
+            return 0.0
+        cost = 100 * np.maximum(0, 0.012 - gap) + 0.5 * ang**2 + 3 * np.maximum(0, bend - np.maximum(1.0, bend[:, mid:mid + 1]))**2
+        turn = np.zeros(n)
+        for a, z in spells(dilate(need, 5)):
+            best = min(((cost[a:z][:, m].min(1).sum(), ang[m][cost[a:z][:, m].argmin(1)]) for m in (ang >= 0, ang <= 0)), key=lambda q: q[0])
+            turn[a:z] = best[1]
+        up, dn = (gsm(dilate(np.maximum(0, x), 6)[:, None], 2.5)[:, 0] for x in (turn, -turn))      # full turn while it is needed
+        turn = up - dn
+        turn[np.abs(turn) < np.radians(0.5)] = 0
+        roll_hand(A, pid, s, turn)
+        return float(np.degrees(np.abs(turn).max()))
+
     def fit_arms(self):
         n, X = self.n, self.X
         A = self.A
@@ -698,7 +729,10 @@ class Refit:
                 h0 = hands(A, pid)[s]
                 if depop(A, pid, s, ~held, lim=7.0):         # whatever jump is left: spread, palm back on the ball
                     arm_ik(A, pid, s, h0.palm, h0.n, held.astype(float), cw=np.zeros(n))
-                self.keep_out(pid, s, self.hand(pid)[s], contact_all[s] & (self.owner == pid))
+                self.keep_out(pid, s, self.hand(pid)[s], held)
+                a = max(self.clear_fingers(pid, s, held), self.clear_fingers(pid, s, held))
+                if a:
+                    self.rep.setdefault('fingers_turned_deg', {})[f'{pid}.{s}'] = round(a, 1)
             refresh_arm_morphs(A, pid)
         stat['palm_opened_max'] = opened
         self.H.clear(); self.C.clear()

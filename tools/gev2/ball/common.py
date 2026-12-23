@@ -350,6 +350,19 @@ def arm_ik(A, pid, side, palm_to, n_to, w=None, limit=None, twist_share=0.65, be
     return res
 
 
+def roll_hand(A, pid, side, ang):
+    """turns a hand about its palm normal by ang (n,) radians: palm point and normal stay, fingers and wrist go round them, the arm follows"""
+    p = A.players[pid]
+    I = Rig.get(p.rig).index
+    h = hands(A, pid)[side]
+    k = np.abs(ang) > 1e-4
+    t = from_rotvec(h.n * np.asarray(ang)[:, None])
+    for nm in ('hand', 'fingers1', 'fingers2', 'thumb'):
+        j = I[f'{nm}.{side}']
+        p.q[k, j] = qnorm(qmul(t[k], p.q[k, j]))
+    return arm_ik(A, pid, side, h.palm, h.n, k.astype(float), cw=np.zeros(len(p.q)))
+
+
 def depop(A, pid, side, free=None, lim=5.0):
     """one-frame jumps of an arm in the baked motion (elbow, wrist or finger tip changing speed by more than lim m/s in a frame,
     seen from the chest, or the hand turning more than 25 degrees) are spread: on `free` frames (no ball in this hand) over about 10 frames by the shortest turn between the pose before and
