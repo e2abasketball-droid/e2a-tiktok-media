@@ -44,8 +44,10 @@ const each = (o: THREE.Object3D, f: (m: THREE.Material) => void) => o.traverse((
 export class Calm {
   private own: Record<string, {value: number}> = {};
   /** call before the first frame: the uniform of a material is bound when its shader is compiled */
-  constructor(private items: CalmItem[], private anim: Anim, o: {arena: THREE.Object3D; ball: THREE.Object3D; athletes: Record<string, {obj: THREE.Object3D}>}) {
+  constructor(private items: CalmItem[], private anim: Anim, o: {arena: THREE.Object3D; ball: THREE.Object3D; athletes: Record<string, {obj: THREE.Object3D}>}, ink = 0) {
     CALM.world.value = 0;
+    // a white floor turns grey and tired long before a wooden one: take less light, more colour
+    CALM.look.value.set(ink > 0.5 ? 0.34 : 0.6, ink > 0.5 ? 0.7 : 0.55);
     if (!items.length) return;
     each(o.ball, (m) => { m.userData.calm = {value: 0}; });
     for (const [id, a] of Object.entries(o.athletes)) { const u = (this.own[id] = {value: 0}); each(a.obj, (m) => { m.userData.calm = u; }); }

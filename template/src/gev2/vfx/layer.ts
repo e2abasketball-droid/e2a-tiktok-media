@@ -17,7 +17,7 @@ export class VfxLayer {
   calm: Calm;
   labels: Labels;
   constructor(e: VfxEnv) {
-    this.calm = new Calm(e.spec.calm ?? [], e.anim, e);
+    this.calm = new Calm(e.spec.calm ?? [], e.anim, e, e.ink);
     this.labels = new Labels((e.spec.labels ?? []).map((l) => ({...l})), {...e, rigs: Object.fromEntries(Object.entries(e.models).map(([k, m]) => [k, m.rig]))});
     this.group.add(this.labels.group);
   }

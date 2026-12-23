@@ -77,7 +77,7 @@ else if (cmd === 'atlas') {
   const d = direct(play, intel, {lesson: opt('lesson'), from: num('from'), to: num('to'), ideas: num('ideas'), beats: opt('beats')?.split(','), words: opt('words') !== '0', freeze: !argv.includes('--no-freeze'), max: 2}), cam: any[] = [];
   // simple camera for proofs: still while an idea is shown, moves between them (the real one comes from cam/)
   d.beats.forEach((b, i) => {
-    const e = b.event && intel.events.find((q: any) => q.id === b.event), ids = b.kind === 'setup' ? ['O1', d.beats[1]?.players[0] ?? 'O1'] : b.kind === 'payoff' ? [...b.players, 'rim'] : e ? effectFor(e)!.cast(e).filter(Boolean).slice(0, 3) : b.players;
+    const e = b.event && intel.events.find((q: any) => q.id === b.event), ids = b.kind === 'setup' ? ['O1', d.beats[1]?.players[0] ?? 'O1'] : b.kind === 'payoff' ? [...b.players, 'rim'] : e ? [...effectFor(e)!.cast(e).filter(Boolean), ...(b.kind === 'decision' ? ['rim'] : [])] : b.players;
     const P = ids.map((p) => (p === 'rim' ? [0, 1.9] : pos(p, b.t[0] + (b.kind === 'payoff' ? 0.5 : 0.15)))), lo = [0, 1].map((k) => Math.min(...P.map((q) => q[k]))), hi = [0, 1].map((k) => Math.max(...P.map((q) => q[k])));
     const dist = Math.max(10.5, Math.min(16.5, 6.5 + (hi[0] - lo[0]) * 1.9 + (hi[1] - lo[1]) * 0.35)), target = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2 - 0.3, 1.0], yaw = 10 + i * 4;
     cam.push({at: b.clip[0] + (i ? 0.3 : 0), ease: 'inOut', rig: {type: 'orbit', target, dist, pitch: 57, yaw, fov: 42}}, {at: b.clip[1] - 0.25, ease: 'linear', rig: {type: 'orbit', target, dist: dist * 0.95, pitch: 57.5, yaw: yaw + 1.5, fov: 42}});
