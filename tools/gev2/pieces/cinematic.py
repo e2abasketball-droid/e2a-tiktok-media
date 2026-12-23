@@ -399,14 +399,15 @@ def net(S, me, make, rel, beats, **k):
                 'the answer', [], role='detail', allow=['angle', 'line', 'flight'], **k)
 
 
-def picture(S, me, rel, beats, off=34, D=4.9, look=0.32, boards=0.0, **k):
-    """the highest point of the jump, seen from the rim side, nearly standing still while the camera breathes in"""
+def picture(S, me, rel, beats, off=32.5, D=4.9, look=0.20, boards=0.0, **k):
+    """the highest point of the jump, seen from the rim side, nearly standing still while the camera breathes in and the hands close on him.
+    off = degrees beside the line to the rim: 32.5 keeps the scoreboard cube out of the corner of the picture"""
     o = S.at(me, 'pelvis', rel)
     w0 = math.degrees(math.atan2(*(RIM[:2] - o[:2]))) + off
     r = np.array([-math.cos(math.radians(w0)), math.sin(math.radians(w0))])         # to the right in the picture
 
     def cam(p, t):
-        w, d = math.radians(w0 + 2.0 * ease(p / 1.2)), D - 0.18 * p
+        w, d = math.radians(w0 - 2.0 * ease(p / 1.2)), D - 0.18 * p
         return np.array([*(o[:2] + np.array([math.sin(w), math.cos(w)]) * d + r * look), 0.30]) + hand(p, 0.3, 8), np.array([*(o[:2] + r * look), 1.68]), 35
     c = cam(0.5, rel)
     F = lambda **q: film(c, gold=-1, az=80, el=34, rim=[1.8, 1.8], hall=0.5, **q)   # noqa: E731   (one soft flash with the shutter)
@@ -431,7 +432,7 @@ def story_duel(S, r):
         help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.20), (28, r['help'] + 0.61)], dr.stand, text=[(25.75, 28.15, 'Now the help comes.')]),
         jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, D=(4.75, 4.5), tilt=0.45, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
-        picture(S, me, rel, (33.5, 35.7), boards=5.7, sound=[('shutter_a', 33.5, -12)]),                                                 # a photograph is taken; MORE THAN A GAME stands behind him
+        picture(S, me, rel, (33.5, 35.7), boards=6.2, sound=[('shutter_a', 33.5, -12)]),                                                 # a photograph is taken; MORE THAN A GAME stands behind him
     ]
 
 
@@ -473,7 +474,7 @@ def story_pass(S, r):
     out += [
         jumper(S, sh, rel, (28, 32), [(28, ps['t1'] + 0.02), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 3.7), fov=44, aim=0.35 * k, tilt=0.36, text=[(28.8, 31.6, 'The corner is open.')]),
         net(S, sh, r['make'], rel, (32, 33.5)),
-        picture(S, sh, rel, (33.5, 35.7), off=48 * k, look=0.2, sound=[('shutter_a', 33.5, -12)]),
+        picture(S, sh, rel, (33.5, 35.7), off=48 * k, sound=[('shutter_a', 33.5, -12)]),
     ]
     return out
 
