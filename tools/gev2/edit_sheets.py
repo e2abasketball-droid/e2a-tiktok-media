@@ -4,9 +4,11 @@
   python3 tools/gev2/edit_sheets.py plates                  four finished frames of the engine (PRODUCTION): grounds for the sheets
   python3 tools/gev2/edit_sheets.py layers [name ...]       every title / graphic / identity element at phone size (360 px wide)
   python3 tools/gev2/edit_sheets.py transitions [name ...]  three frames of every transition
-  python3 tools/gev2/edit_sheets.py world                   World Type in the scene (real 3D renders)
+  python3 tools/gev2/edit_sheets.py formats                 the text layouts in 16:9 and 4:5, with the safe area drawn
+  python3 tools/gev2/edit_sheets.py world [name ...]        World Type in the scene (real 3D renders; TIER, PX)
   python3 tools/gev2/edit_sheets.py spec demo > demo.json   the demo edit as JSON (render it with template/scripts/gev2-export.mjs)
 Environment: SERVE (bundle, default /tmp/gev2/bundle/edit), OUT (default /tmp/gev2/out/edit), SCALE. Renders go through tools/gev2/lock.sh.
+The grounds are A4 athletes on the baked plays gev2-spain and gev2-hammer ($GEV2_ANIM when the bundle is made).
 """
 import json, os, shutil, subprocess, sys
 from pathlib import Path
@@ -140,15 +142,30 @@ def transitions(only=()):
     sheet(ok, names, 6 if len(ok) > 6 else max(3, len(ok)), (330, 587), OUT / ('sheet_transitions.jpg' if not only else 'sheet_transitions_part.jpg'))
 
 
+def formats():
+    """text layouts on the ground of the brand: the plates are 9:16 pictures, so nothing here is tied to a player"""
+    pick = {'hook', 'chapter', 'number', 'subtitles', 'score', 'advantage', 'options', 'stats', 'replay', 'lower', 'player', 'closing'}
+    jobs = []
+    for fmt in ('learn', 'square'):
+        for n, pl, ls, at in LAYERS:
+            if n in pick:
+                jobs.append({'props': {'format': fmt, 'guides': n != 'closing', 'shots': [{**plate(pl), 'still': 'navy'}], 'layers': [{'type': t, 't0': 0, 't1': 5, 'args': a} for t, a in ls]}, 'frame': round(at * 30), 'out': str(OUT / f'formats/{fmt}_{n}.jpg')})
+    ok = run(jobs, 0.3, 'formats')
+    for fmt, cell in (('learn', (480, 270)), ('square', (270, 338))):
+        f = [x for x in ok if f'/{fmt}_' in x]
+        if f:
+            sheet(f, [Path(x).stem.split('_')[1] for x in f], 4 if fmt == 'learn' else 6, cell, OUT / f'sheet_{fmt}.jpg')
+
+
 # World Type: name, second of the shot shown, shot
 def worlds():
     std = lambda lines, **k: [{'fx': 'worldType', 'args': {'lines': lines, 'from': 0, 'fit': 0.94, 'fitAt': 1.0, **k}}]
     flo = lambda text, **k: [{'painter': 'worldTypeFloor', 'args': {'text': text, 'from': 0, 'fit': 0.96, 'fitAt': 1.0, **k}}]
     return {
         'signature': (1.0, shot('gev2-spain', 1.45, 3.45, dict(target=[-0.3, 5.2, 1.45], dist=9.2, pitch=81, yaw=10, fov=42), fx=std(['Spain']))),
-        'light': (1.0, shot('gev2-hammer', 3.6, 5.6, dict(target=[2.0, 3.6, 1.6], dist=8.6, pitch=80, yaw=-20, fov=42), style='cinematic', fx=std(['Hammer'], look='light', at=[1.2, -1.0], yaw=-20))),
-        'navy': (1.0, shot('gev2-iso', 1.6, 3.6, dict(target=[0.0, 4.4, 1.5], dist=9.4, pitch=80, yaw=-8, fov=42), style='whiteLab', fx=std(['One on', 'one'], look='navy', at=[0, -1.4], yaw=-8, fit=0.8))),
-        'gold': (1.0, shot('gev2-rotation', 2.0, 4.0, dict(target=[0.0, 4.6, 1.4], dist=9.4, pitch=80, yaw=24, fov=42), style='goldenHour', fx=std(['Rotate'], look='gold', at=[0, -1.2], yaw=24))),
+        'light': (1.0, shot('gev2-hammer', 3.6, 5.6, dict(target=[2.0, 3.6, 1.6], dist=8.6, pitch=80, yaw=-20, fov=42), style='cinematic', fx=std(['Help'], look='light', at=[1.2, -1.0]))),
+        'navy': (1.0, shot('gev2-iso', 1.6, 3.6, dict(target=[0.0, 4.4, 1.5], dist=9.4, pitch=80, yaw=-8, fov=42), style='whiteLab', fx=std(['One on', 'one'], look='navy', at=[0, -1.4], fit=0.8))),
+        'gold': (1.0, shot('gev2-rotation', 2.0, 4.0, dict(target=[0.0, 4.6, 1.4], dist=9.4, pitch=80, yaw=24, fov=42), style='goldenHour', fx=std(['Rotate'], look='gold', at=[0, -1.9]))),
         'floor': (1.0, shot('gev2-spain', 2.4, 4.4, dict(target=[-0.2, 6.0, 0.8], dist=13.4, pitch=57, yaw=10, fov=42), floor=flo('The read', at=[0, 10.6]))),
         'rising': (0.42, shot('gev2-spain', 1.45, 3.45, dict(target=[-0.3, 5.2, 1.45], dist=9.2, pitch=81, yaw=10, fov=42), fx=std(['Spain']))),
     }
@@ -188,4 +205,4 @@ def demo():
 
 if __name__ == '__main__':
     cmd, rest = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
-    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest), 'world': lambda: world(rest), 'spec': lambda: print(json.dumps(demo()))}.get(cmd, lambda: sys.exit(__doc__))()
+    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest), 'formats': formats, 'world': lambda: world(rest), 'spec': lambda: print(json.dumps(demo()))}.get(cmd, lambda: sys.exit(__doc__))()

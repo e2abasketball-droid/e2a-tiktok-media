@@ -98,3 +98,7 @@ test('lint: finds three graphics, two titles in one place, short reading time, l
   assert.ok(rules([{type: 'player', args: {id: 'O1'}}, {type: 'subtitles', args: {cues: [{t0: 0, t1: 2, text: 'x'}]}}]).includes('zone'));
   assert.ok(rules([{type: 'word', t0: 9, t1: 12, args: {text: 'x'}}]).includes('time'));
 });
+test('lint: three transitions in ten seconds are too many, two are fine', () => {
+  const n = (k: number) => lintEdit({shots: S(3, 3, 3, 3), cuts: Array.from({length: k}, (_, i) => ({after: i, type: 'whip', frames: 10})), layers: []}).filter((f) => f.rule === 'cut').length;
+  assert.equal(n(3), 1); assert.equal(n(2), 0);
+});

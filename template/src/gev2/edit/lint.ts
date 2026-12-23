@@ -35,6 +35,7 @@ export const lintEdit = (e: E, defaults: Record<string, number> = {}): Finding[]
     if (on.some((l) => l.type === 'subtitles' && (l.args?.cues ?? []).some((q: any) => t >= q.t0 && t < q.t1)) && g.some((l) => ZONE[l.type] === 'bottom')) add('FAIL', t, 'zone', `subtitle under ${g.find((l) => ZONE[l.type] === 'bottom')!.type}`);
     last = g.length > 2 ? key : `z${key}`;
   }
+  tl.trans.forEach((t, i) => { const c = tl.trans[i + 2]; if (c && (c.from - t.from) / fps < 10) add('WARN', t.from / fps, 'cut', `three transitions within ten seconds (${t.type}, ${tl.trans[i + 1].type}, ${c.type}): use hard cuts between them`); });
   const fl = tl.trans.filter((t) => t.type === 'freezeFlash');
   fl.forEach((t, i) => { if (i && (t.from - fl[i - 1].from) / fps < 3) add('WARN', t.from / fps, 'flash', 'two flashes within three seconds'); });
   return out;
