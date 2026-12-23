@@ -18,6 +18,7 @@ import behave as BH  # noqa: E402
 import ground as GR  # noqa: E402
 import guard as GD  # noqa: E402
 import plant as PL  # noqa: E402
+import swingfold as SW  # noqa: E402
 import screening as SC  # noqa: E402
 from dunk import T as DUNK  # noqa: E402
 from impact import plant_hit  # noqa: E402
@@ -32,6 +33,7 @@ from track import load_play  # noqa: E402
 FPS = 60
 CHASE = os.environ.get('GEV2_CHASE', '0') == '1'      # V3 option, off by default (not shown to be better): a beaten defender loads and leans into his sprint (guard.chase_start)
 PLANT = os.environ.get('GEV2_PLANT', '1') != '0'      # V3 default; GEV2_PLANT=0 = the legs of V2.1
+SWING = os.environ.get('GEV2_SWING', '1') != '0'      # V3 round 2 default; GEV2_SWING=0 = no swing-leg fold (motion/swingfold.py)
 
 
 def ramp(n, a, b, w=12):
@@ -422,6 +424,13 @@ def compile_play(play, base, lib, only=None, verbose=True):
             for a, b in [tuple(r['window']) for r in q.react if r.get('window')]:          # a jump to contest; shots and layups are kept: a real jump is higher than a hop
                 skip[max(0, a - 6):b + 6] = True
             qc, m['plant'] = PL.run(rig, qc, hips, q.sc, skip=skip, feet=m['feet'])
+            if SWING:                               # V3 round 2: after toe-off the knee folds and the thigh comes through (feet in the air only; motion/swingfold.py)
+                sk = skip.copy()
+                for a, b, _ in m['W']:              # shots, layups, dunks keep their planned legs
+                    sk[max(0, a - 6):b + 6] = True
+                qc, sw = SW.run(rig, qc, hips, q.sc, skip=sk)
+                if sw:
+                    m['plant'] = {**(m['plant'] or {}), 'swing': [[x[0], float(x[1]), float(x[2]), float(x[3]), float(x[4])] for x in sw]}
         m['qc'] = qc
         names = base.players[pid].morph_names
         yaw = yaw_of(qc[:, 0])
