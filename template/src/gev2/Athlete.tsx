@@ -143,7 +143,7 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
     if (uvOn && o.relief) {
       f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       vec4 e2aR = texture2D(uRelief, vMapUv);
-      diffuseColor.rgb *= mix(1.0, e2aR.b, 0.55 * uFolds);
+      diffuseColor.rgb *= mix(1.0, e2aR.b, min(0.4, 0.24 * uFolds));
       ${o.mesh ? `{ vec2 q = vMapUv * vec2(${(o.mesh * 1.7).toFixed(1)}, ${o.mesh.toFixed(1)}); float fw = max(fwidth(q.x), fwidth(q.y)); float k = 1.0 - smoothstep(0.18, 0.55, fw);
         if (k > 0.0) diffuseColor.rgb *= 1.0 - 0.34 * k * (1.0 - smoothstep(0.0, 0.34, e2aHex(q))); }` : ''}`);
       f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>

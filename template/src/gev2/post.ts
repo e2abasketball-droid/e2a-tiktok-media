@@ -56,7 +56,7 @@ export class Pipeline {
   private up: THREE.WebGLRenderTarget[] = [];
   private ao: any;
   private mirror = new THREE.PerspectiveCamera();
-  private mBlur; private mDown; private mUp; private mDof; private mOut; private mAcc;
+  private mBlur; private mDown; private mUp; private mDof; private mFill; private mOut; private mAcc;
   constructor(private gl: THREE.WebGLRenderer, private w: number, private h: number, readonly tier: Tier) {
     const W = Math.round(w * tier.ss), H = Math.round(h * tier.ss);
     this.beauty = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: tier.msaa, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter});
@@ -112,6 +112,13 @@ export class Pipeline {
           float z = lin(texture2D(d, u).x); float cz = abs(coc(z)); if (z > z0) cz = min(cz, r0 * 2.0); float k = smoothstep(f * R - 0.0012, f * R + 0.0012, cz);
           vec3 s = texture2D(t, u).rgb; k *= 1.0 + 0.35 * min(4.0, max(0.0, max(s.r, max(s.g, s.b)) - 1.0)); c += s * k; w += k; }
         gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, focus: {value: 10}, ap: {value: 0}, aspect: {value: w / h}, maxR: {value: 0.011}, range: {value: 0}, res: {value: new THREE.Vector2(W, H)}});
+    // second DOF pass: a small blur scaled by the local circle of confusion closes the gaps between the samples of the first one
+    this.mFill = mat(`uniform sampler2D t, d; uniform float near, far, focus, ap, aspect, maxR, range, k;
+      float lin(float z){ float n = z * 2.0 - 1.0; return 2.0 * near * far / (far + near - n * (far - near)); }
+      float coc(vec2 u){ float z = lin(texture2D(d, u).x); float q = z - focus; q = max(0.0, abs(q) - range); return min(ap * q / z, maxR); }
+      void main(){ float c0 = coc(vUv); vec3 c = texture2D(t, vUv).rgb; float w = 1.0; float R = c0 * k;
+        if (R > 0.0004) for (int i = 0; i < 12; i++) { float f = sqrt((float(i) + 0.5) / 12.0); float th = float(i) * 2.39996323; vec2 u = vUv + vec2(cos(th), sin(th) * aspect) * f * R; float g = smoothstep(0.2, 0.7, coc(u) / c0); c += texture2D(t, u).rgb * g; w += g; }
+        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, focus: {value: 10}, ap: {value: 0}, aspect: {value: w / h}, maxR: {value: 0.011}, range: {value: 0}, k: {value: 0.42}});
     this.mAcc = mat('uniform sampler2D t; uniform float k; void main(){ gl_FragColor = vec4(min(texture2D(t, vUv).rgb, vec3(30.0)) * k, 1.0); }', {t: {value: null}, k: {value: 1}}, {blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true});
     this.mOut = mat(`uniform sampler2D t, bl, d; uniform vec2 px; uniform float ex, contrast, sat, split, vig, grain, bk, seed, aspect, near, far, sharp, hazeK; uniform vec3 lift, gam, gain, sT, hT, hazeC; uniform int tone;
       float h1(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -254,17 +261,20 @@ export class Pipeline {
       cam.clearViewOffset();
       src = this.acc;
     } else this.view(o, this.a);
-    if (tier.dof === 'gather' && o.focus && o.focus.aperture > 0) {
-      const d = this.mDof.uniforms as any;
-      d.t.value = src.texture;
-      d.near.value = o.camera.near;
-      d.far.value = o.camera.far;
-      d.focus.value = o.focus.dist;
-      d.range.value = o.focus.range ?? 0;
+    if ((tier.dof === 'gather' || tier.sub > 1) && o.focus && o.focus.aperture > 0) {
       // circle of confusion in screen widths: A * f' / z * |z - zf| / z, f' = 1 / (2 tan(hfov / 2))
-      d.ap.value = (2 * o.focus.aperture) / (o.focus.dist * 2 * Math.tan((o.camera.fov * Math.PI) / 360) * o.camera.aspect) / 2;
-      this.pass(this.mDof, this.b);
-      src = this.b;
+      const ap = (2 * o.focus.aperture) / (o.focus.dist * 2 * Math.tan((o.camera.fov * Math.PI) / 360) * o.camera.aspect) / 2;
+      const set = (m: THREE.ShaderMaterial, t: THREE.WebGLRenderTarget) => { const d = m.uniforms as any; d.t.value = t.texture; d.near.value = o.camera.near; d.far.value = o.camera.far; d.focus.value = o.focus!.dist; d.range.value = tier.sub > 1 ? 0 : o.focus!.range ?? 0; d.ap.value = ap; };
+      if (tier.dof === 'gather') {
+        set(this.mDof, src);
+        this.pass(this.mDof, this.b);
+        src = this.b;
+      }
+      const to = src === this.a ? this.b : this.a;
+      set(this.mFill, src);
+      (this.mFill.uniforms as any).k.value = tier.sub > 1 ? 0.62 : 0.42;
+      this.pass(this.mFill, to);
+      src = to;
     }
     // bloom
     const g = o.grade, dn = this.mDown.uniforms as any, up = this.mUp.uniforms as any;

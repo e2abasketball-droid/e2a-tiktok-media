@@ -483,7 +483,7 @@ export class Arena {
   private beams(k: number, hex: string, focus: [number, number]) {
     const H = 11, g = new THREE.CylinderGeometry(0.16, 1.75, H, 28, 1, true);
     g.translate(0, -H / 2, 0);
-    const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: {c: {value: new THREE.Color(hex)}, k: {value: 0.05 * k}},
+    const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: {c: {value: new THREE.Color(hex)}, k: {value: 0.16 * k}},
       vertexShader: 'varying vec3 n; varying vec3 v; varying float h; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); h = -position.y / 11.0; gl_Position = projectionMatrix * mv; }',
       fragmentShader: 'varying vec3 n; varying vec3 v; varying float h; uniform vec3 c; uniform float k; void main(){ float e = pow(clamp(abs(dot(normalize(n), normalize(v))), 0.0, 1.0), 2.2); float a = e * k * pow(clamp(1.0 - h, 0.0, 1.0), 1.3) * smoothstep(0.0, 0.04, h); gl_FragColor = vec4(c * a, 1.0); }'});
     const F = W(focus[0], focus[1], 0);

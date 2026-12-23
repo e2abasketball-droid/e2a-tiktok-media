@@ -89,7 +89,7 @@ export const buildLights = (p: LightPreset, focus: [number, number], o: {map: nu
       c.near = 8;
       c.far = 42;
       d.shadow.bias = -0.0006;
-      d.shadow.normalBias = 0.018;
+      d.shadow.normalBias = 0.03;
       d.shadow.radius = (l.shadow * (c.far - c.near)) / (2 * o.half);
     }
   }
