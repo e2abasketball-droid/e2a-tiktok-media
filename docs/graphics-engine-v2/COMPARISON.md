@@ -141,7 +141,7 @@ python3 tools/gev2/compare_final.py all --serve /tmp/gev2/bundle/final          
 | `05_movimiento` | eight poses in a row of a crossover drive (iso, O2, every 0.16 s) and of a defensive slide (zone, X4, every 0.12 s) |
 | `06_camara` | four moments with the automatic framing of each engine; the only sheet with two cameras |
 | `07_efectos` | ball in the air, screen contact, free player, attention |
-| `08_representacion_tactica` | who has the ball, roll, help, the read: the same idea drawn by both |
+| `08_representacion_tactica` | who has the ball and the roll (Spain), the help and the read (Hammer): the same idea drawn by both |
 | `09_estilos` | the eleven styles, same frame, what each is for |
 | `10_luces` | the fourteen light set-ups on one scene with their contrast figures (`legibility.py lights`) |
 | `11_movil` | the tactical picture at 360 px, at 40 % brightness and in grey, old engine and the three final looks, with the figures of the same measure |
@@ -160,8 +160,10 @@ What did not work, so that nobody tries it again:
 
 - a camera with typed coordinates for the film: it cut the ball handler; the solved camera (`gev2-cam.mts preset ... elevated` with a fixed direction) keeps everybody inside. Without a fixed
   direction the solver swings at 4 m/s;
-- player tags as words over the heads (they fall on the letters of the boards) or at the feet (too dim on the wood): a `callout` with a line reads, one player after the other;
-- a score bug over the backboard: the camera of the film leaves the basket below it (safe top 0.24);
+- player tags right over the heads (they fall on the letters of the boards), at the feet (too dim on the wood) or as a `callout` (a third graphic next to the score bug and the name of the look:
+  the lint refuses it). What reads: a label of the scene with a stem, beside the player on the dark stands, one player after the other;
+- a camera from the middle of the court for the film: the score bug lies on the backboard and the emblem on the floor is cut by the lower edge. From 30° at the side, with 30 % of the height
+  free above the basket, both are solved, and the clock of the hall and the clock of the bug show the same second;
 - the defensive slide of the iso (the attacker stands in front): the wing of the zone has nobody before him;
 - all poses of a move in one picture: eight tiles with a camera that goes along can be compared, a pile of bodies cannot.
 

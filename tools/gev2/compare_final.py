@@ -226,7 +226,7 @@ def s01(P):
 def s02(P):
     P.get(['wide', 'floor', 'basket', 'hall'], ['wide', 'floor', 'basket', 'hall', 'wide@cinematic3d', 'wide@tacticalPro'])
     p = Page('02', 'Pistas', 'Pista, canasta y pabellón. La misma cámara en los dos motores.')
-    p.row([('Media pista', P.pair('wide', (0, 0.02, 1, 0.92))), ('Canasta', P.pair('basket', (0, 0.1, 1, 1)))])
+    p.row([('Media pista', P.pair('wide', (0, 0.02, 1, 0.86))), ('Canasta', P.pair('basket', (0, 0.02, 1, 0.86)))])
     p.row([('El suelo de cerca', P.pair('floor', (0, 0.06, 1, 0.8))), ('El pabellón', P.pair('hall', (0, 0.26, 1, 1)))])
     low = (0, 0.12, 1, 0.74)
     p.row([('', [('AHORA · Signature', P('new', 'wide', low)), ('AHORA · Cinematic', P('new', 'wide@cinematic3d', low)), ('AHORA · Tactical Pro', P('new', 'wide@tacticalPro', low))])])
