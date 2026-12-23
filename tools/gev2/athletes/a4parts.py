@@ -100,6 +100,51 @@ def interior_dir(loop, T, V):
     return D / np.maximum(np.linalg.norm(D, axis=1, keepdims=True), 1e-9)
 
 
+def hem_band(lp, V, T, N, inn, s, wd, lod):
+    """hem trim cut out of the cloth's own triangles between the edge lp (s = 0) and the line s = wd (s = metres from the edge, per vertex), lifted
+    2 mm: a fold of the cloth can never come through it. Rolls round the edge and closes inside. Returns Q, T, UV, src like ribbon()"""
+    side = np.sign(V[lp][:, 0].mean()); F = T[(s[T].min(1) < wd) & (np.sign(V[T][:, :, 0].mean(1)) == side)]
+    ids, rows, tri, cut = {}, [], [], []
+
+    def vert(key, row):
+        if key not in ids:
+            ids[key] = len(rows); rows.append(row)
+        return ids[key]
+    for t in F:
+        poly, on = [], []
+        for a, b in zip(t, np.roll(t, -1)):
+            if s[a] <= wd:
+                poly.append(vert((a, a), ((a, 1.0),)))
+            if (s[a] - wd) * (s[b] - wd) < 0:
+                i, j = min(a, b), max(a, b); u = (wd - s[i]) / (s[j] - s[i]); k = vert((i, j), ((i, 1 - u), (j, u))); poly.append(k); on.append(k)
+        tri += [(poly[0], poly[i], poly[i + 1]) for i in range(1, len(poly) - 1)]
+        if len(on) == 2:                                      # the cut runs from the point where the outline leaves the band to where it comes back
+            cut.append(tuple(on) if poly[(poly.index(on[0]) + 1) % len(poly)] == on[1] else tuple(on[::-1]))
+    n = len(rows); S = sp.csr_matrix(([w for r in rows for _, w in r], ([i for i, r in enumerate(rows) for _ in r], [v for r in rows for v, _ in r])), shape=(n, len(V)))
+    q, nn, d = S @ V, S @ N, S @ s; nn /= np.linalg.norm(nn, axis=1, keepdims=True); tri = np.array(tri); m = len(lp); h = np.array([ids[(v, v)] for v in lp])
+    I = inn.copy()
+    for _ in range(3):
+        I = I + 0.5 * (np.roll(I, 1, 0) + np.roll(I, -1, 0)); I /= np.linalg.norm(I, axis=1, keepdims=True)
+    up = 0.0021 if lod == '0' else 0.0022 - 0.0010 * np.clip(d / wd, 0, 1)
+    Q, SS, TT = [q + nn * (np.ones(n) * up)[:, None]], [S], [tri]
+    fw = np.array([(i, j) for i, j in zip(h, np.roll(h, -1))]); e = set(map(tuple, np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]).tolist()))
+    if tuple(fw[0]) not in e:                                 # along the edge in the sense of the triangles
+        fw = fw[:, ::-1]
+    pos = {k: i for i, k in enumerate(h)}
+    strip = lambda e_, a, b: [x for i, j in e_ for x in ((b[i], b[j], a[j]), (b[i], a[j], a[i]))]
+    ring = [{k: k for k in h}]; o = n
+    for along, off in ((-0.0010, 0.0002), (0.0005, -0.0018)) if lod == '0' else ((0.0008, -0.0020),):
+        Q.append(q[h] + I * along + nn[h] * off); SS.append(S[h]); ring.append({k: o + i for i, k in enumerate(h)}); TT.append(np.array(strip(fw, ring[-2], ring[-1]))); o += m
+    if lod == '0':
+        c = sorted({i for x in cut for i in x}); low = {k: o + i for i, k in enumerate(c)}; Q.append(q[c] - nn[c] * 0.0004); SS.append(S[c]); o += len(c)      # the step down to the cloth
+        TT.append(np.array(strip(cut, {k: k for k in c}, low)))
+        inside = np.setdiff1d(np.arange(n), h); at = {**{k: o + i for i, k in enumerate(inside)}, **ring[-1]}; Q.append(q[inside] - nn[inside] * 0.0026); SS.append(S[inside])
+        TT.append(np.array([[at[a], at[c_], at[b]] for a, b, c_ in tri]))
+    Q, SS = np.concatenate(Q), sp.vstack(SS).tocsr(); l = np.r_[0, np.cumsum(np.linalg.norm(np.roll(V[lp], -1, 0) - V[lp], axis=1))][:-1]
+    near = cKDTree(V[lp]).query(Q)[1]
+    return Q, np.concatenate(TT), np.stack([l[near], SS @ s], 1) / 0.05, SS
+
+
 def every(loop, k):
     return loop if k <= 1 else loop[::k]
 
@@ -170,11 +215,9 @@ def shorts_trims(p, H, b, lod):
             x.morph = {k: v * 0 for k, v in x.morph.items()}
             band.append(x)
         else:
-            wd = 0.020
-            pr = [(wd, 0.0006), (wd - 0.0012, 0.0020), (0.0016, 0.0024), (0.0002, 0.0018), (-0.0010, 0.0002), (0.0005, -0.0018), (wd, -0.0026)]
-            if lod == '1':
-                pr = [(wd, 0.0008), (0.0, 0.0022), (0.001, -0.002)]
-            Q, Tq, UV, src = ribbon(lp, V, N, I, pr, F=T)
+            v = p.UV[rep][:, 1]; e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); hem = np.abs(v - 1) < 1e-5; e = e[hem[e[:, 0]] != hem[e[:, 1]]]      # v of the pattern = 1 at the hem
+            k = np.percentile(np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1) / np.abs(v[e[:, 0]] - v[e[:, 1]]), 10)                                               # metres per v: the edges that run straight up
+            Q, Tq, UV, src = hem_band(lp, V, T, N, I, (1 - v) * k, 0.018, lod)
             out.append(follow('x', 'E2A_trim', p, rep, Q, Tq, UV, src))
     r = []
     if out:
