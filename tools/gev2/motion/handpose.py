@@ -3,7 +3,8 @@
 
     python3 tools/gev2/motion/handpose.py --play P.json --anim x.anim.json [--out y.anim.json]      (default: writes into the same file)
 
-grip   fingers round the ball: hold, gather and catch 1.0; dribbling hand 0.75 on the ball, 0.5 while it waits for it
+grip   fingers round the ball: hold, gather and catch 1.0; dribbling hand 0.75 on the ball. Between two touches it lives: flick 0.6 behind the push, loose (grip 0.2),
+       open 0.4 to meet the ball, closing on it
 open   flat hand: contest 1, defence 0.8, hands ready for a pass, guard arm and guide hand 0.6, both hands after a pass
 flick  shooting hand after the release, half a second
 fist   screener 0.8, sprint up to 0.7, hands on the ring after a two-hand dunk 0.75
@@ -17,7 +18,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..'))]
+sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', '..'))]
 from anim import Anim  # noqa: E402
 from life import drift  # noqa: E402
 from mx import gauss, smooth01  # noqa: E402
@@ -89,6 +90,12 @@ def hand_weights(A, play):
             put(s, np.clip(w, 0, 1), grip=0.5, open=0.25)
             put(s, np.clip(gauss((drib & ~(hand > 0)).astype(float)[:, None], 3)[:, 0], 0, 1), open=0.6)
             put(s, (on & drib).astype(float), grip=0.75, open=0.1)
+            k = np.where(on & drib)[0]
+            for a, b in zip(k[:-1], k[1:]):                         # one push and the next touch of the same hand: it goes after the ball, hangs loose, opens for it, closes on it
+                if 6 < b - a <= 45:
+                    put(s, bump(n, a + 1, a + 5, 2, 5), flick=0.62, grip=0.08)
+                    put(s, bump(n, a + 11, b - 8, 5, 4), grip=0.20, open=0.04)
+                    put(s, bump(n, b - 6, b + 1, 4, 5), grip=0.30, open=0.42)
             put(s, (on & ~drib).astype(float), grip=1.0)
         # ---- after the ball has gone, and against a shot
         for e in play['ball']:
@@ -132,6 +139,82 @@ def hand_weights(A, play):
     return out
 
 
+CHIN_UP = 0.13          # m: centre of the ball over the base of the skull = the ball at the forehead, elbows out
+
+
+def keep_high(A, play):
+    """a big man who catches high near the ring does not bring the ball down between the defenders: from the catch of a lob to his finish the ball stays at the height of his
+    forehead, in front of it; both hands go with it. Returns {player: [lowest ball over the base of the skull before, after]} in metres"""
+    from gev2.ball.common import arm_ik, chest_frame, hands, refresh_arm_morphs
+    n, X, out = A.n, A.ball.pos, {}
+    owner = expand(A.ball.holder_rle, n)
+    ev = play['ball']
+    for i, e in enumerate(ev):
+        fin = next((q for q in ev[i + 1:] if q['type'] != 'hold'), None)
+        if e['type'] != 'pass' or not e.get('lob') or not fin or fin['type'] not in ('layup', 'shot') or fin['player'] != e['to'] or fin['t0'] - e['t1'] > 1.5:
+            continue
+        pid, k = e['to'], np.arange(n)
+        m = (owner == pid) & (k >= e['t1'] * FPS - 1) & (k <= fin['t0'] * FPS + 1)
+        if not m.any():
+            continue
+        J = A.joints(pid)
+        head, fw = gauss(J['head'], 2), chest_frame(A, pid)[0]
+        need = np.where(m, np.maximum(0, head[:, 2] + CHIN_UP - X[:, 2]), 0.0)
+        if need.max() < 0.02:
+            continue
+        lift = need
+        for _ in range(4):                                      # smooth in time and never less than what is needed
+            lift = np.maximum(gauss(lift[:, None], 3.0)[:, 0], need)
+        lift = gauss(lift[:, None], 1.5)[:, 0] * smooth01((k - e['t1'] * FPS) / 5) * smooth01((fin['t0'] * FPS - k) / 6)
+        room = np.maximum(0, 0.32 - ((X - head) * fw).sum(1)) * smooth01(lift / 0.08)        # not in his face
+        move = lift[:, None] * np.array([0, 0, 1.0]) + room[:, None] * fw
+        on = np.abs(move).max(1) > 1e-4
+        for s in 'LR':
+            h = hands(A, pid)[s]
+            arm_ik(A, pid, s, h.palm + move, h.n, on.astype(float), cw=np.zeros(n))
+        low = float((X[:, 2] - head[:, 2])[m].min())
+        A.ball.pos = X = X + move
+        refresh_arm_morphs(A, pid)
+        out[pid] = [round(low, 2), round(float((X[:, 2] - head[:, 2])[m].min()), 2)]
+    return out
+
+
+def palms_back(A):
+    """the stages between the ball and this one (life in the trunk, bodies that make room) move an arm a few centimetres: palms that hold or touch the ball go back onto
+    its surface. The hand keeps its angle, the correction fades out while the ball is away. Returns the largest move in metres"""
+    from gev2.ball.common import HOLD, arm_ik, fill, hands, norm, refresh_arm_morphs, smooth_run
+    n, X, worst = A.n, A.ball.pos, 0.0
+    owner = expand(A.ball.holder_rle, n)
+    touch = expand(((A.extra or {}).get('ball') or {}).get('touch') or [[0, '']], n)
+    for pid in A.players:
+        mine, moved = owner == pid, False
+        if not mine.any():
+            continue
+        for s in 'LR':
+            h = hands(A, pid)[s]
+            v = h.palm - X
+            L = np.linalg.norm(v, axis=1)
+            on = mine & np.array([s in (t or '') for t in touch]) & (L < HOLD + 0.09)
+            if not on.any():
+                continue
+            d = np.where(on[:, None], v / np.maximum(L, 1e-9)[:, None] * (HOLD - L)[:, None], 0.0)
+            if np.abs(d).max() < 0.002:
+                continue
+            i = np.where(on)[0]
+            for q in np.split(i, np.where(np.diff(i) > 1)[0] + 1):              # the way back is as smooth as the ball: no step inside a touch
+                if len(q) > 6:
+                    k = smooth_run(d[q], 1.5)
+                    u = norm(h.palm[q] + k - X[q])
+                    d[q] = X[q] + u * HOLD - h.palm[q]
+            worst = max(worst, float(np.linalg.norm(d, axis=1).max()))
+            d = fill(d, on, A.fps)
+            arm_ik(A, pid, s, h.palm + d, h.n, (np.linalg.norm(d, axis=1) > 1e-5).astype(float), cw=np.zeros(n))
+            moved = True
+        if moved:
+            refresh_arm_morphs(A, pid)
+    return worst
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--play', required=True)
@@ -141,10 +224,12 @@ def main():
     A = Anim.load(a.anim)
     with open(a.play) as f:
         play = json.load(f)
+    high = keep_high(A, play)
+    back = palms_back(A)
     for pid, w in hand_weights(A, play).items():
         A.players[pid].hands = w
     A.save(a.out or a.anim)
-    print('hands', A.play, '%d players' % len(A.players), '->', a.out or a.anim)
+    print('hands', A.play, '%d players' % len(A.players), 'palms back on the ball %.1f cm' % (100 * back), *(['ball kept high', high] if high else []), '->', a.out or a.anim)
 
 
 if __name__ == '__main__':

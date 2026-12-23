@@ -112,7 +112,43 @@ export const poseOf = (a: Anim, id: string, t: number): Pose2 => {
   return {quats, hips: lerp3(p.hips, i, u), morph, cloth, feet};
 };
 export const hipsAt = (a: Anim, id: string, t: number): V3 => { const {i, u} = clampFrame(a, t); return lerp3(a.players[id].hips, i, u); };
-export const ballAt = (a: Anim, t: number): V3 => { const {i, u} = clampFrame(a, t); return lerp3(a.ball.pos, i, u); };
+/** ball radius and gravity of the baked flights (tools/gev2/ball/common.py) */
+const BALL_R = 0.121, G = 9.81;
+type Hit = {t: number; p: V3; /** speed at the floor, m/s */ v: number};
+const hitCache = new WeakMap<Anim, Map<number, Hit>>();
+/** floor contacts by the sample they follow. The file has 60 samples a second and a bounce falls between two of them: without its exact second (events
+    `bounce` and `floor` of extra.ball) the ball would turn round in the air, up to 5 cm over the boards */
+const hitsOf = (a: Anim) => {
+  let m = hitCache.get(a);
+  if (m) return m;
+  hitCache.set(a, (m = new Map()));
+  const P = a.ball.pos, ev = ((a.extra as {ball?: {events?: {k: string; t: number; p?: number[]}[]}} | undefined)?.ball?.events ?? []);
+  for (const e of ev) {
+    if (e.k !== 'bounce' && e.k !== 'floor') continue;
+    const x = e.t * a.fps, i = Math.floor(x), u = x - i;
+    if (i < 0 || i > a.n - 2 || u < 1e-3 || u > 1 - 1e-3) continue;                       // on a sample: the file already has it
+    const z0 = P[i * 3 + 2], z1 = P[i * 3 + 5], q = lerp3(P, i, u);
+    if (Math.min(z0, z1) > BALL_R + 0.16) continue;                                      // an event that is not at the floor: leave the file alone
+    m.set(i, {t: e.t, p: [e.p?.[0] ?? q[0], e.p?.[1] ?? q[1], BALL_R], v: Math.max(0, z0 - BALL_R) / Math.max(1e-3, u / a.fps)});
+  }
+  return m;
+};
+export const ballAt = (a: Anim, t: number): V3 => {
+  const {i, u} = clampFrame(a, t), h = hitsOf(a).get(i);
+  if (!h) return lerp3(a.ball.pos, i, u);
+  const s = Math.max(0, Math.min(a.duration, t)), before = s < h.t, t0 = before ? i / a.fps : h.t, t1 = before ? h.t : (i + 1) / a.fps, o = (before ? i : i + 1) * 3;
+  const S: V3 = [a.ball.pos[o], a.ball.pos[o + 1], a.ball.pos[o + 2]], A = before ? S : h.p, B = before ? h.p : S, k = Math.max(0, Math.min(1, (s - t0) / (t1 - t0)));
+  return [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, A[2] + (B[2] - A[2]) * k + 0.5 * G * (t1 - t0) ** 2 * k * (1 - k)];      // two pieces of free fall that meet on the floor
+};
+/** how flat the ball is at a play second (0 = round, 0.03 = 3 % lower): only while it is on the floor, about 10 ms to each side */
+export const squashAt = (a: Anim, t: number): number => {
+  const m = hitsOf(a), f = Math.floor(t * a.fps);
+  for (let i = f - 1; i <= f + 1; i++) {
+    const h = m.get(i);
+    if (h) { const d = Math.abs(t - h.t) / 0.011; if (d < 1) return Math.min(0.045, 0.0065 * h.v) * (1 - d * d); }
+  }
+  return 0;
+};
 export const holderAt = (a: Anim, t: number) => rleAt(a.ball.holder, Math.round(t * a.fps));
 export const flightAt = (a: Anim, t: number) => rleAt(a.ball.flight, Math.round(t * a.fps));
 

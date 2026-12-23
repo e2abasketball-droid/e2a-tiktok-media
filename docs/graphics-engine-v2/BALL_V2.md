@@ -9,13 +9,17 @@ order; a time only changes when physics makes it impossible, and then it is writ
 ```
 # refit of one baked clip (0.5 to 0.8 s measured): ball path, state, holder, spin, small arm correction, report
 python3 tools/gev2/ball/refit.py --play template/tactical/plays/<id>.json --anim <id>.v33.anim.json --out <id>.v33b.anim.json --report r.json
-        [--wrist 0.08] [--dribble-wrist 0.14] [--rhythm authored|file] [--keep-arms]
+        [--wrist 0.08] [--dribble-wrist 0.14] [--rhythm natural|authored|file] [--keep-arms] [--hold-elbow 0..1]
 # judge, any engine; exit code 1 when there is an ERROR
 python3 tools/gev2/ball/validate.py <id>.anim.json --play <play>.json [--json out.json] [--quiet]
 # look at it: 2D strips (2 s), one row per file; --hands = close-up of the hands on the ball
 python3 tools/gev2/ball/strip.py before.anim.json after.anim.json --out s.png [--t0 --t1 --cells --who O1] [--hands]
 # synthetic clips (stick bodies, exact physics) used by the tests
 python3 tools/gev2/ball/puppet.py --out DIR [--strip] [--only crossover,pivot]
+# laboratory of hands and ball (V2.1): scenario -> play with eight tests, figures per ball state, real light mesh with a camera that follows him
+python3 tools/gev2/ball/lab.py play
+python3 tools/gev2/ball/lab.py table a.anim.json [b.anim.json ...]
+python3 tools/gev2/ball/lab.py strip a.anim.json b.anim.json --who O1 --times 1.4,1.5,1.7 --views 0,90 --labels V2,V2.1 --out s.jpg
 # net and ring parameters per frame, for Blender
 python3 tools/gev2/ball/net.py <id>.v33b.anim.json --out net.json
 python3 -m pytest -q tools/tests/test_gev2_ball.py          # 77 tests, about 7 s
@@ -172,6 +176,40 @@ Position, spin and net are read per frame, in any order:
 `const ev = anim.extra.ball.events; const r = netResponse(t, ballPosAt(t), ev); const p = netPoint(row, strand, t, r);` (play space, metres;
 three.js = x, z, -y). `r.rim` moves the ring. `ball.spin` is a world quaternion per frame. A clip that was retimed must keep running after
 the authored `t1`: use `extra.ball.retimed` for cuts that wait for the ball to go in.
+
+## 9b. V2.1: the dribble of a person
+Default since V2.1 (`--rhythm natural`); `--rhythm authored` gives the ball and the arms of V2. All of it is seeded by the play: same input, same file.
+| what | how | where |
+|---|---|---|
+| rhythm | control 0.56 s, change of hands 0.36 s, long 0.60 s on a drive, each +-7 % (seeded). As many bounces as fit best between the first and the last touch of the play, never less than 0.335 s | `dribble.py: tempo, plan_natural` |
+| place and height | in front of the shoulder and 0.20 m to the side of it, waist high; ahead of him when he runs; a change of hands 20 % lower; never farther than 90 % of the arm | `refit.py: natural` |
+| arm | the whole arm is led from touch to touch: palm over the ball, elbow back and down, the hand turned about its own palm until the fingers lie along the forearm. The baked arm comes back before the last catch | `refit.py: lead`, `common.py: arm_ik(pole_to, ease)` |
+| wrist | bends 28 deg after the push, opens 9 deg while it waits | `refit.py: wrists` |
+| spin | set by the hand: 0.55 to 1.05 turns a second of backspin; the floor adds what its friction gives (1.5 dv / R); in the hand the ball turns with the hand | `refit.py` |
+| floor | the engine draws two pieces of free fall that meet at the exact time of the contact (`extra.ball.events`), and flattens the ball 0.65 % per m/s, 4.5 % at most, for 11 ms before and after, with the ball on the floor | `anim.ts: ballAt, squashAt`, `World.ts` |
+| after a lob | the ball stays at least 13 cm over the base of the skull until the finish, elbows out | `handpose.py: keep_high` |
+| last word | life and contacts may move an arm after the refit: the palms are put back on the ball | `handpose.py: palms_back` |
+
+Laboratory play `gev2-lab-ball` (15.6 s, one handler, one defender; `play.gev2.tests` has the times): STATIC 0.00, WALK 2.50, RUN 4.80, SHIELD 7.25,
+CROSSOVER 9.80 (three changes of hands), DRIVE 11.30, GATHER 13.18, SHOT 13.56. Build: `ball/lab.py play` (never `scenario.py` alone: hand, changes and shield are in the
+`lab` block of the scenario). Measured with `ball/lab.py table` on the final file, V2 -> V2.1:
+| | gev2-lab-ball | gev2-iso | gev2-rotation | gev2-spain |
+|---|---|---|---|---|
+| judge, errors / warnings | 0/1 -> 0/0 | 0/0 -> 0/0 | 0/1 -> 0/1 | 0/3 -> 0/1 |
+| dribble, wrist angle, median / 95 % (deg) | 65/71 -> 17/42 | 67/71 -> 17/44 | 61/70 -> 22/41 | 66/70 -> 17/37 |
+| dribble, palm to surface, 95 % / max (cm) | 1.2/2.7 -> 1.2/4.6 | 3.1/3.3 -> 1.2/1.2 | 1.7/1.9 -> 1.2/1.2 | 1.2/1.3 -> 1.2/1.2 |
+| spin between push and touch, median / 95 % (deg/s) | 440/1844 -> 252/384 | 510/1615 -> 184/343 | 757/1734 -> 216/263 | 111/1810 -> 297/376 |
+| two-hand hold, wrist angle, median / 95 % (deg) | 66/72 -> 59/70 | 65/70 -> 55/69 | 67/71 -> 67/71 | 68/75 -> 61/72 |
+
+Experimental, off (`refit.py --hold-elbow 1`): the elbows of a held ball swing to where the wrist bends least. After the refit the wrists of the hold go
+from 67 to 41 deg (gev2-rotation) and the player holds the ball at his chest like a person, but `motion/clearance.py` then pushes the tucked arms off the
+trunk and the palms off the ball (up to 8 cm, one ERROR). It needs the clearance stage to keep the palms, or `palms_back` after it.
+
+The ball touches the floor in the file and in the picture (measured in a still: 190 px high, 200 px wide, lowest row on the boards), but the shadow map leaves a lit
+crescent under it, so it can still look as if it floated. `Court.tsx` darkens the floor under the shoes and the bodies, not under the ball: that term is missing.
+
+Not solved: the wrists of the two-hand hold and of the catch (last line); the hand of a crossover is up to 4.6 cm short of the ball for some frames because the trunk
+stays upright; the second hand arrives at the gather in one frame too fast (about 7 m/s). Tests: `tools/tests/test_gev2_hands.py`.
 
 ## 10. Known defects
 - The lob leaves the hands of O1 with 8 cm between palm and ball (WARN). X5 has his hand all the way up 0.1 s after the ball has passed.

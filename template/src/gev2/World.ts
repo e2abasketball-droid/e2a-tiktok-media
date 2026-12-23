@@ -5,7 +5,7 @@ import type {Play} from '../tactical/play.ts';
 import {camera3At} from '../t3d/camera3d.ts';
 import type {Cam3, CamKey3} from '../t3d/camera3d.ts';
 import type {Anim, RigDesc} from './anim';
-import {ballAt, flightAt, hipsAt, P3, poseOf, RIGS} from './anim';
+import {ballAt, flightAt, hipsAt, P3, poseOf, RIGS, squashAt} from './anim';
 import {Athlete, BODY} from './Athlete';
 import type {AthleteLook, AthleteModel} from './Athlete';
 import {Arena, ARENAS} from './Arena';
@@ -181,6 +181,7 @@ const ballMesh = () => {
   return b;
 };
 
+const FLAT = new THREE.Matrix4();
 export class World {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera();
@@ -280,6 +281,13 @@ export class World {
     const b = ballAt(this.anim, t);
     this.ball.position.set(...P3(b));
     this.spin(t, b);
+    const flat = squashAt(this.anim, t);
+    this.ball.matrixAutoUpdate = flat <= 0;
+    if (flat > 0) {                                      // on the floor: lower and wider in the WORLD axes, whatever way the ball has turned; it keeps touching the boards
+      this.ball.position.y -= 0.121 * flat;
+      this.ball.matrix.makeRotationFromQuaternion(this.ball.quaternion).premultiply(FLAT.makeScale(1 + flat / 2, 1 - flat, 1 + flat / 2)).setPosition(this.ball.position);
+      this.ball.matrixWorldNeedsUpdate = true;
+    }
     this.arena.setNet(t, b, this.events);
     const k = camAt(this.spec, this.play, clip);
     applyCam(this.camera, k, this.W / this.H);
