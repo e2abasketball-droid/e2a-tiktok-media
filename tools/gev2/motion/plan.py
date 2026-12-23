@@ -7,6 +7,8 @@ from mx import gauss, smooth01, unit
 FPS = 60
 RIM = np.array([0.0, 1.575])
 TO, LA = -8, 20              # take-off and landing of a contest jump, frames from the release: 0.47 s in the air, 27 cm, highest 0.10 s after the release
+IN, HOLD, OUT = 28, 22, 30   # frames: a screened defender closes the last gap, stays on the screener, comes free
+TOUCH = 0.47                 # m, pelvis to pelvis at the contact with a screener: first guess, behave.meet() corrects it with the real skins
 RUNNING = 1.9                # m/s: a faster defender does not jump, he arrives with a high hand (a flying defender lands on the shooter)
 
 
@@ -147,10 +149,16 @@ def plan_paths(play, tr, n):
             for b in ids[i + 1:]:
                 push(a, b, np.full(n, play.get('room', 0.66)), 0.5)
     apart()
-    # ---- the screened defender is held up for a moment and goes round the screener, not through him
+    # ---- the screened defender runs INTO the screener: from 0.45 s before the contact he closes the gap that the scenario engine leaves (its bodies are circles of
+    # 0.64 m), stays on him for HOLD, then goes round him. The last centimetres come from the skins (behave.meet)
     for s, k, f0, f1, c in hits:
         out[k] = gauss(warp(out[k], -5.5 * bump(n, c + 6, c + 12, 14, 34)), 2)
-        push(k, s, (0.80 + 0.21 * (1 - smooth01((f - c + 32) / 24))) * bump(n, min(f0, c - 10), f1, 24, 24))        # both stand wide: no thigh touches before the contact
+        push(k, s, 0.80 * bump(n, min(f0, c - 26), c - 20, 24, 16) + 0.60 * bump(n, c + HOLD + 12, f1, 20, 24))    # no thigh touches before and after it
+        v = out[s] - out[k]
+        L = np.linalg.norm(v, axis=1)
+        w = bump(n, c + 1, c + HOLD, IN, OUT)
+        u = unit(gauss(unit(v), 5))
+        out[k] = out[k] + u * gauss((np.clip(L - TOUCH, -0.10, 0.45) * w)[:, None], 2.5)
     for e in play['ball']:
         if e['type'] not in ('shot', 'layup'):
             continue

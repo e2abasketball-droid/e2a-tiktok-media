@@ -15,6 +15,7 @@ import numpy as np
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
 import behave as BH  # noqa: E402
+import screening as SC  # noqa: E402
 from engine import IX, alive, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
 from layers import arm_ik, arms_screen, calm_elbows, cloth, copy_arm, despike, fold, look_at, morphs, palm, smooth_arms, soften_arms, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
@@ -113,8 +114,10 @@ def compile_play(play, base, lib, only=None, verbose=True):
             continue
         qc, hips, con, dbg = synth(lib, q, S, path, jumps, n)
         tags = [tagname(lib, int(round(x)), q, f) for f, x in enumerate(dbg['idx'])]
+        struck = [(k, c) for k in Q for s, c in Q[k].hits if s == pid]                     # defenders who run into this man, and when
         for a, b in q.sets:
-            qc, hips, con = BH.hold_screen(rig, q.sc, qc, hips, con, q.root, a, b, q.touched)
+            aim = next((float(np.arctan2(*(Q[k].root[max(0, c - 8)] - q.root[c])[::-1])) for k, c in struck if a - 20 <= c <= b + 30), None)
+            qc, hips, con = BH.hold_screen(rig, q.sc, qc, hips, con, q.root, a, b, q.touched, aim=aim, base=None if aim is None else lambda q_, h_: SC.wide_base(rig, q_, h_, q.sc))
         if q.sets:
             hips = BH.soft_stop(hips)
         # ---- athletic posture: handlers low, screeners wide and low, shot-ready spacers slightly bent
@@ -131,6 +134,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
         if scr0.max() > 0:                          # a set screener sits: knees bent, ready for the hit
             ws = sm(scr0)
             qc, hips = athletic(rig, qc, hips, 1.0, np.maximum(0, hips[:, 2] - 0.872 * rig.head[0][2] * q.sc) * ws, np.radians(5) * ws)
+            if struck:                              # chest over the knees: the chest takes the hit, not the knees
+                qc = SC.chest_over_knees(rig, qc, hips, q.sc, ws)
         qc = straighten(qc, np.radians(27) + np.radians(14) * smooth01((q.speed - 1.0) / 2.5) + np.radians(6) * q.dribble)
         gate = np.ones(n)
         for kind, t0, _, _ in q.events:
@@ -167,6 +172,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 w = BH.bump(n, r['f0'] - 8, r['f0'] + 20, 22, 30)
                 qc = straighten(qc, np.radians(80) - np.radians(74) * w, 0.9)
                 hips[:, 2] += w * 0.8 * np.maximum(0, 1.10 * q.sc - hips[:, 2])
+        for k, c in struck:                         # the screener takes the hit
+            qc, hips = SC.take_hit(qc, hips, q.sc, q.root[c] - Q[k].root[c], c)
         for scr, c in q.hits:
             qc, hips = BH.screen_trunk(qc, hips, q.sc, q.root, Q[scr].root, c)
         # ---- the pelvis is exactly where the authored event needs it at every pass and catch
@@ -182,7 +189,16 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 to = Q[q.passes[round(t0, 3)]]
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
-        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(np.maximum(sm(scr0), probe), wide), held=held, return_dbg=True)
+        lock = lambda x, y: footlock(rig, x, y, con, q.sc, widen=np.maximum(np.maximum(sm(scr0), probe), wide), held=held, return_dbg=True)      # noqa: E731
+        meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet
+        for m in meets:
+            for _ in range(4):
+                m.solve(*m.apply(qc, hips))
+            for k in range(3):                      # the feet are planned again on the new way, that moves the legs: look again
+                m.solve(*lock(*m.apply(qc, hips))[:2], gain=0.8)
+            qc, hips = m.apply(qc, hips)
+        qc, hips, feet, over = lock(qc, hips)
+        q.met = [m.report(qc, hips) for m in meets]
         qc = BH.clear_legs(rig, qc, hips, q.sc, feet)
         # ---- arms
         full = np.zeros(n)
@@ -212,9 +228,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
                         qc = BH.ready_hands(rig, qc, hips, q.sc, int(round(t0 * FPS)), np.concatenate([Q[frm].root, np.full((n, 1), 1.4)], 1),
                                             2 if int(round(t0 * FPS)) in sunk[pid] else -14)
         scr = gauss((q.screen & (q.speed < 1.2) & ~q.has_ball).astype(float)[:, None], 7)[:, 0] * (1 - wa.max(1))
-        qc = arms_screen(rig, qc, hips, q.sc, scr)
+        qc = arms_screen(rig, qc, hips, q.sc, scr, tight=bool(struck))
         for scr, c in q.hits:
-            qc = BH.screen_arms(rig, qc, hips, q.sc, q.root, c)
+            qc = SC.bar_arm(rig, qc, hips, q.sc, q.root, M2[scr], c) if scr in M2 else BH.screen_arms(rig, qc, hips, q.sc, q.root, c)
         for r in q.react:
             qc = BH.contest_arms(rig, qc, hips, q.sc, r, base.ball.pos, Q[r['shooter']].root)
         if q.dribble.any():
@@ -342,7 +358,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         out_players[pid] = PlayerAnim(q.team, base.players[pid].rig, q.sc, qw, hips, m['feet'], cloth(hips, yaw, ph), morphs(rig, qc, names), names, 'm2-mocap', rle(m['tags']))
         err = np.linalg.norm(gauss(hips[:, :2], 10) - gauss(q.root, 10), axis=1)
         moved = np.linalg.norm(q.root - q.root0, axis=1)
-        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
+        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'met': getattr(q, 'met', []), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
                                'leg_over_max': round(float(m['over'].max()), 3), 'arm_over_max': round(float(getattr(q, 'arm_over', np.zeros(1)).max()), 3),
                                'v33_windows': [[round(a / FPS, 2), round(b / FPS, 2), k] for a, b, k in m['W']], 'cost': round(m['cost'], 1), 'segments': segments(lib, m), 'tags': m['tags'] and rle(m['tags'])}
     order = [p for p in base.players if p in out_players]

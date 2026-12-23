@@ -462,10 +462,11 @@ def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
 
 # ------------------------------------------------------------------------------------------------ screens
 
-def hold_screen(rig, sc, q, h, con, root, a, b, touched=(), width=0.56):
+def hold_screen(rig, sc, q, h, con, root, a, b, touched=(), width=0.56, aim=None, base=None):
     """the screener from frame a (his track stands) to b: one captured moment with both feet down is held, so nobody steps while the screen is set.
     He turns into it during his last steps and leaves it when the captured man turns away (never before the contact), so the pelvis does not snap.
-    The last step lands within 0.15 s; breathing and weight shift come from alive()"""
+    The last step lands within 0.15 s; breathing and weight shift come from alive(). aim = yaw of his chest (the way the screened man comes from),
+    base = function that puts the held moment on a wide, level base (screening.wide_base)"""
     n = len(q)
     P = fk(rig, q, h, sc)
     lo, hi = min(a + 6, n - 1), max(a + 7, min(b - 4, n - 1))
@@ -476,36 +477,40 @@ def hold_screen(rig, sc, q, h, con, root, a, b, touched=(), width=0.56):
     r = lo + int(np.argmin(score))
     dev = np.unwrap(yaw_of(q[:, 0]))
     dev = dev - dev[r]                                # how far the captured man has turned against the held moment
+    turn = 0.0 if aim is None else float(np.clip(wrap(aim - yaw_of(q[r:r + 1, 0])[0]), -np.radians(60), np.radians(60)))
     f = np.arange(n)
     if b <= n - 25:
         c = max([r + 6] + [t + 10 for t in touched if a <= t <= b])
         off = np.where(np.abs(dev[c:b]) > np.radians(20))[0]
         if len(off) and c + off[0] - a > 24:
             b = c + int(off[0])
-        N = max(14, int(abs(wrap(dev[min(b, n - 1)])) / np.radians(200) * FPS))
+        N = max(14, int(abs(wrap(dev[min(b, n - 1)] - turn)) / np.radians(200) * FPS))
         w = np.where(f >= b, 1 - smooth01((f - b) / N), 0.0)
     else:
         w = np.zeros(n)
-    N = int(np.clip(abs(wrap(dev[a])) / np.radians(200) * FPS, 14, 34))
+    N = int(np.clip(abs(wrap(dev[a] - turn)) / np.radians(200) * FPS, 14, 34))
     w = np.where(f < a, smooth01((f - a + N) / N), w)
-    q = qmul(qz(-dev * w)[:, None], q)
+    w = np.where((f >= a) & (f < b), 1.0, w) if aim is not None else w
+    q = qmul(qz((turn - dev) * w)[:, None], q)
     P = fk(rig, q, h, sc)
+    qr, hr = (q[r], h[r]) if base is None else base(q[r], h[r])
+    Pr = fk(rig, qr[None], hr[None], sc)[0]
     foot = [P[:, IX[f'foot.{s}'], :2] for s in 'LR']
     qb, hb, cb = q.copy(), h.copy(), con.copy()
     m = np.arange(a, b)
     low = [i for i, x in enumerate(BONES) if x.split('.')[0] in ('hips', 'thigh', 'shin', 'foot', 'toe')]
     up = [i for i in range(len(BONES)) if i not in low]
-    qb[a:b][:, low] = q[r, low]
-    d = qmul(q[r, 0], _inv(q[m, 0]))
+    qb[a:b][:, low] = qr[low]
+    d = qmul(qr[0], _inv(q[m, 0]))
     qb[np.ix_(m, up)] = qmul(d[:, None], q[np.ix_(m, up)])
-    hb[a:b] = h[r] + np.concatenate([root[m] - root[r], np.zeros((b - a, 1))], 1)
+    hb[a:b] = hr + np.concatenate([root[m] - root[r], np.zeros((b - a, 1))], 1)
     cb[a:b] = True
     if b > n - 25:
         b = n                                     # he still stands when the clip ends
         k = np.arange(a, b)
         qb[k], cb[k] = np.concatenate([qb[m], np.repeat(qb[m[-1]:m[-1] + 1], b - a - len(m), 0)]), True
         hb[k] = np.concatenate([hb[m], np.repeat(hb[m[-1]:m[-1] + 1], b - a - len(m), 0)])
-    far = [float(np.linalg.norm(foot[i][max(0, a - 1)] - (foot[i][r] + root[a] - root[r]))) for i in range(2)]
+    far = [float(np.linalg.norm(foot[i][max(0, a - 1)] - (Pr[IX[f'foot.{"LR"[i]}'], :2] + root[a] - root[r]))) for i in range(2)]
     down = con[max(0, a - 1)].any(1)
     last = int(np.argmax([far[i] + (0 if down[i] else 1) for i in range(2)]))
     if far[last] > 0.06 or not down[last]:
