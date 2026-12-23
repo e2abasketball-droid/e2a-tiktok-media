@@ -31,7 +31,7 @@ const load = async (s: Gev2Spec): Promise<Loaded> => {
   return {anim, play, models};
 };
 
-const Stage: React.FC<{spec: Gev2Spec; data: Loaded; W: number; H: number; onWorld?: (w: World) => void}> = ({spec, data, W, H}) => {
+const Stage: React.FC<{spec: Gev2Spec; data: Loaded; W: number; H: number; onWorld?: (w: World) => void; onFrame?: OnFrame}> = ({spec, data, W, H, onFrame}) => {
   const gl = useThree((s) => s.gl);
   const frame = useCurrentFrame(), {fps} = useVideoConfig();
   const world = React.useMemo(() => new World(gl, {...spec, fps}, data, W, H), [gl, spec, data, W, H, fps]);
@@ -41,12 +41,15 @@ const Stage: React.FC<{spec: Gev2Spec; data: Loaded; W: number; H: number; onWor
   useFrame(() => {
     const t0 = performance.now();
     world.render(now.current.frame / now.current.fps, now.current.frame);
+    onFrame?.(gl.domElement, now.current.frame);
     if ((globalThis as any).__gev2log) console.log(`gev2 frame ${now.current.frame} cpu ${(performance.now() - t0).toFixed(0)} ms calls ${gl.info.render.calls} tris ${gl.info.render.triangles}`);
   }, 1);
   return null;
 };
 
-export const Gev2Scene: React.FC<{spec: Gev2Spec; children?: React.ReactNode}> = ({spec, children}) => {
+/** onFrame: the finished picture of a frame, valid only inside the call (the editing layer mixes two scenes in a transition) */
+export type OnFrame = (canvas: HTMLCanvasElement, frame: number) => void;
+export const Gev2Scene: React.FC<{spec: Gev2Spec; children?: React.ReactNode; onFrame?: OnFrame}> = ({spec, children, onFrame}) => {
   const {width: W, height: H} = useVideoConfig();
   const [data, setData] = React.useState<Loaded | null>(null);
   const [h] = React.useState(() => delayRender('gev2 assets', {timeoutInMilliseconds: 180000}));
@@ -61,7 +64,7 @@ export const Gev2Scene: React.FC<{spec: Gev2Spec; children?: React.ReactNode}> =
     <AbsoluteFill style={{backgroundColor: '#04070F'}}>
       {data ? (
         <ThreeCanvas width={W} height={H} dpr={1} flat linear gl={{antialias: false, alpha: false, stencil: false, depth: false, powerPreference: 'high-performance'}}>
-          <Stage spec={spec} data={data} W={W} H={H} />
+          <Stage spec={spec} data={data} W={W} H={H} onFrame={onFrame} />
         </ThreeCanvas>
       ) : null}
       {children}
