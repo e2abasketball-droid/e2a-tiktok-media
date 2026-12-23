@@ -269,8 +269,8 @@ class Piece:
         # chosen by the size of the players that matter (search over yaw, pitch, lens): a long lens from far away keeps the far group large as well
         # the answer is in the picture, far away; the beaten man stands beside the ball, not before it; the camera is on its way round already while the question is asked
         q0, q = (fit(run([s.handler, s.helper, s.open_man, s.shooter, mark[0]], tf), k * y, 72, 38, (0.09, 0.025, 0.38, 0.14), rest=0.4) for y in (73, 67))      # no half board at the edge
-        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * 36, 70, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)
-        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 27, 71, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him, a step to the side: from straight behind his back hides the ball
+        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * 36, 76, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)
+        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 27, 77, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him, a step to the side: from straight behind his back hides the ball; so low that the arc does not run through the subtitle
         m = [fit(run([s.handler, s.near_ball, s.helper, mark[0]], tf) + RIM, k * y, 61, 40, (0.07, 0.07, 0.10, 0.24)) for y in (-12, -48)]      # on the way round ball, help and the next defender stay in the picture
         ring = lambda i, t, r=0.85: [[*(s.at(i, t) + (x, y)), 0] for x in (-r, r) for y in (-r, r)]                          # nothing on the floor is cut by the edge
         c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + ring(s.open_man, tf) + R, k * -84, 62, 36, (0.05, 0.05, 0.08, 0.27))
