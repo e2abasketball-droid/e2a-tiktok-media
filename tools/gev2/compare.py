@@ -268,7 +268,7 @@ def cells():
     d = round(math.dist(joint(K, 4.3, 'O4', 'pelvis')[:2], joint(K, 4.3, 'X3', 'pelvis')[:2]), 1)
     D['type-label'] = C(K, 4.3, D['free']['cam'], old=[pulse('O4')], old_screen=[pin('O4', 'FREE')], layer={'type': 'callout', 'args': {'on': 'O4', 'text': 'Free', 'sub': f'{d} m from his defender'}})
     assert free['t0'] <= 4.3 <= free['t1']
-    D['type-floor'] = C(S, 3.9, orbit([-0.6, 7.6, 0.4], 12.0, 54, 0, 40), old=[O('floorText', text='THE READ', at=[0, 10.6], yaw=0, size=1.25)], floor=[F('worldTypeFloor', text='The read', at=[0, 10.6], fit=0.96)])
+    D['type-floor'] = C(S, 3.9, orbit([-0.6, 7.6, 0.4], 12.0, 54, 0, 40), old=[O('floorText', text='THE READ', at=[-0.6, 10.6], yaw=0, size=1.25)], floor=[F('worldTypeFloor', text='The read', at=[-0.6, 10.6], fit=0.96)])
     return D
 
 
