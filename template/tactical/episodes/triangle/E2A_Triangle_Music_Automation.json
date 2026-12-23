@@ -1,0 +1,335 @@
+{
+ "note": "E2A Triangle Music Automation (owner format). timestamp = edit seconds; source_timestamp = owner WAV seconds; gain_dB relative to the reference music level (0 dB ~ narration loudness); interpolation cosine between points; soft voice ducking (2 dB, 90/700 ms) where voice priority is high/medium; mixes A/B/C add an overall offset (A -2.5, B 0, C +1 / +1 in voice-free gaps).",
+ "points": [
+  {
+   "timestamp": 0.0,
+   "source_timestamp": 2.75,
+   "gain_dB": -10.0,
+   "interpolation": "cosine",
+   "narrative_event": "HOOK: \"One of the deadliest offensive systems in basketball history?\"",
+   "musical_event": "music onset src 2.81 (edit 0.06), quiet intro",
+   "voice_priority": "high",
+   "reason": "hook under the question"
+  },
+  {
+   "timestamp": 3.7,
+   "source_timestamp": 6.45,
+   "gain_dB": -10.0,
+   "interpolation": "cosine",
+   "narrative_event": "end of the question",
+   "musical_event": "energy rises src 4.5-6 (edit 1.75-3.25)",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 4.05,
+   "source_timestamp": 6.8,
+   "gain_dB": -7.0,
+   "interpolation": "cosine",
+   "narrative_event": "JORDAN REVEAL: title + \"...helped Michael Jordan win six championships\"",
+   "musical_event": "accents edit 4.41 / 5.24 / 5.67",
+   "voice_priority": "medium",
+   "reason": "SWELL 1 (owner: Jordan reveal), voice still clear"
+  },
+  {
+   "timestamp": 8.2,
+   "source_timestamp": 10.95,
+   "gain_dB": -7.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"six championships\"",
+   "musical_event": "",
+   "voice_priority": "medium",
+   "reason": "hold to the last word"
+  },
+  {
+   "timestamp": 8.65,
+   "source_timestamp": 11.4,
+   "gain_dB": -12.0,
+   "interpolation": "cosine",
+   "narrative_event": "ARCHITECTS: \"Phil Jackson and Tex Winter understood...\"",
+   "musical_event": "section edit 7.86 (novelty 0.12)",
+   "voice_priority": "high",
+   "reason": "back under the explanation (-12)"
+  },
+  {
+   "timestamp": 13.2,
+   "source_timestamp": 15.95,
+   "gain_dB": -12.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"Even the greatest player... the entire team is a threat\"",
+   "musical_event": "section edit 10.36 / 15.11",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 18.7,
+   "source_timestamp": 21.45,
+   "gain_dB": -12.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"threat\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 19.0,
+   "source_timestamp": 21.75,
+   "gain_dB": -10.5,
+   "interpolation": "cosine",
+   "narrative_event": "breath before \"Watch closely\"",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "small breath"
+  },
+  {
+   "timestamp": 19.15,
+   "source_timestamp": 21.9,
+   "gain_dB": -14.0,
+   "interpolation": "cosine",
+   "narrative_event": "TACTICAL 3D: \"Watch closely. Three players form a triangle...\"",
+   "musical_event": "section edit 21.61 (novelty 0.31)",
+   "voice_priority": "high",
+   "reason": "owner 12-18 dB under the voice: -14"
+  },
+  {
+   "timestamp": 28.8,
+   "source_timestamp": 31.55,
+   "gain_dB": -14.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"opposite side\"",
+   "musical_event": "big section edit 28.36 (novelty 0.67) lands under speech: no swell",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 28.88,
+   "source_timestamp": 31.63,
+   "gain_dB": -14.0,
+   "interpolation": "cosine",
+   "narrative_event": "POST ENTRY: \"Once the ball enters the post, the movement begins.\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 31.9,
+   "source_timestamp": 34.65,
+   "gain_dB": -13.0,
+   "interpolation": "cosine",
+   "narrative_event": "DECISION POINT: \"But here's what made it so difficult to defend.\"",
+   "musical_event": "accent edit 30.64",
+   "voice_priority": "high",
+   "reason": "+1 dB tension under the freeze"
+  },
+  {
+   "timestamp": 34.7,
+   "source_timestamp": 37.45,
+   "gain_dB": -14.0,
+   "interpolation": "cosine",
+   "narrative_event": "01 STAY HOME",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "scenario explanation"
+  },
+  {
+   "timestamp": 37.75,
+   "source_timestamp": 40.5,
+   "gain_dB": -14.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"one-on-one\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 38.15,
+   "source_timestamp": 40.9,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "the pull-up, music-only breath",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "breath (0.9 s gap)"
+  },
+  {
+   "timestamp": 38.45,
+   "source_timestamp": 41.2,
+   "gain_dB": -14.0,
+   "interpolation": "cosine",
+   "narrative_event": "02 SEND HELP",
+   "musical_event": "section edit 38.11 (novelty 0.64) sits in the breath",
+   "voice_priority": "high",
+   "reason": "scenario explanation"
+  },
+  {
+   "timestamp": 41.1,
+   "source_timestamp": 43.85,
+   "gain_dB": -14.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"open man\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 41.35,
+   "source_timestamp": 44.1,
+   "gain_dB": -12.0,
+   "interpolation": "cosine",
+   "narrative_event": "the three, music-only breath",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "short breath (0.6 s gap)"
+  },
+  {
+   "timestamp": 41.55,
+   "source_timestamp": 44.3,
+   "gain_dB": -14.0,
+   "interpolation": "cosine",
+   "narrative_event": "03 OVERPLAY THE CUTTER",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "scenario explanation"
+  },
+  {
+   "timestamp": 45.3,
+   "source_timestamp": 48.05,
+   "gain_dB": -14.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"open up the lane\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 45.7,
+   "source_timestamp": 48.45,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "the layup, music-only",
+   "musical_event": "accents edit 45.25 / 45.69",
+   "voice_priority": "none",
+   "reason": "breath into the reveal"
+  },
+  {
+   "timestamp": 45.95,
+   "source_timestamp": 48.7,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"Same formation. Different answers.\" (triptych)",
+   "musical_event": "section edit 46.86",
+   "voice_priority": "medium",
+   "reason": "SWELL 2 (owner: the different answers reveal), voice stays ahead"
+  },
+  {
+   "timestamp": 48.35,
+   "source_timestamp": 51.1,
+   "gain_dB": -9.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"different answers\"",
+   "musical_event": "",
+   "voice_priority": "medium",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 48.75,
+   "source_timestamp": 51.5,
+   "gain_dB": -13.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"It wasn't about memorizing a play. It was about reading the game.\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "reflective, back under"
+  },
+  {
+   "timestamp": 54.75,
+   "source_timestamp": 57.5,
+   "gain_dB": -13.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"Now watch the Bulls bring it to life.\" ends",
+   "musical_event": "accents edit 49.41 / 51.30 / 52.73",
+   "voice_priority": "high",
+   "reason": "hold until \"life\""
+  },
+  {
+   "timestamp": 55.25,
+   "source_timestamp": 58.0,
+   "gain_dB": -5.0,
+   "interpolation": "cosine",
+   "narrative_event": "THEORY -> REALITY: the real Bulls possession, music only",
+   "musical_event": "accent edit 53.19 tail, sustained energy",
+   "voice_priority": "none",
+   "reason": "SWELL 3 (owner: transition to the real game), 0.5 s ramp in the 1.1 s gap"
+  },
+  {
+   "timestamp": 55.7,
+   "source_timestamp": 58.45,
+   "gain_dB": -5.0,
+   "interpolation": "cosine",
+   "narrative_event": "freeze + observed triangle on the real footage",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 56.0,
+   "source_timestamp": 58.75,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "\"Jordan brought the greatness. The triangle brought it all together.\"",
+   "musical_event": "section edit 55.11",
+   "voice_priority": "high",
+   "reason": "voice first over the real game"
+  },
+  {
+   "timestamp": 59.8,
+   "source_timestamp": 62.55,
+   "gain_dB": -11.0,
+   "interpolation": "cosine",
+   "narrative_event": "end \"together\"",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold"
+  },
+  {
+   "timestamp": 60.0,
+   "source_timestamp": 62.75,
+   "gain_dB": -9.5,
+   "interpolation": "cosine",
+   "narrative_event": "\"Six championships. One legendary offense.\"",
+   "musical_event": "quiet ending src 62-66.3 (edit 59.25-63.55)",
+   "voice_priority": "high",
+   "reason": "the track itself gets quieter: lift so the close keeps its weight"
+  },
+  {
+   "timestamp": 62.95,
+   "source_timestamp": 65.7,
+   "gain_dB": -9.5,
+   "interpolation": "cosine",
+   "narrative_event": "end of the narration",
+   "musical_event": "",
+   "voice_priority": "high",
+   "reason": "hold to the last syllable"
+  },
+  {
+   "timestamp": 63.25,
+   "source_timestamp": 66.0,
+   "gain_dB": -4.0,
+   "interpolation": "cosine",
+   "narrative_event": "FINAL RESOLUTION: logo + CTA",
+   "musical_event": "short recovery src ~63.5-66 then fade",
+   "voice_priority": "none",
+   "reason": "SWELL 4 (owner: final resolution) into the natural fade"
+  },
+  {
+   "timestamp": 64.0,
+   "source_timestamp": 66.75,
+   "gain_dB": -4.0,
+   "interpolation": "cosine",
+   "narrative_event": "end (music fade 0.9 s; source out 66.75 < transient 67.06)",
+   "musical_event": "",
+   "voice_priority": "none",
+   "reason": "natural end, transient excluded"
+  }
+ ]
+}

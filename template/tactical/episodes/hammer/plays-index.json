@@ -1,0 +1,31 @@
+{
+ "hammer-hero": {
+  "title": "E2A Originals EP03: the Spurs Hammer (2014 WCF G2), Ginobili baseline, Duncan screens Durant, Green corner three",
+  "duration": 6.846,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.45,
+   "trap": 1.2,
+   "shift": 1.2,
+   "hscreen": 2.368,
+   "hscreen_hit": 2.988,
+   "fade": 2.218,
+   "fade_end": 3.756,
+   "pick": 2.65,
+   "hammer": 3.156,
+   "hammer_c": 4.056,
+   "shot": 4.476,
+   "shot_in": 5.546,
+   "screen_set": 2.368,
+   "screen_hit": 2.988,
+   "end": 6.846
+  },
+  "calls": [
+   {
+    "t": 1.25,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ }
+}

@@ -1,0 +1,445 @@
+{
+ "veer2-switch": {
+  "title": "E2A The Veer Action V2 | SWITCH",
+  "duration": 8.769,
+  "marks": {
+   "start": 0.0,
+   "ball_screen_approach": 0.05,
+   "ball_screen_feet_planted": 0.79,
+   "ball_screen_used": 0.86,
+   "ball_screen_contact": 1.3,
+   "ball_screen_exit_frame": 1.66,
+   "decision": 1.66,
+   "defensive_decision": 1.66,
+   "x5_switch_commit": 1.66,
+   "o1_reads_switch": 1.81,
+   "x1_assignment_change": 1.66,
+   "ballscreen": 0.79,
+   "ballscreen_hit": 1.3,
+   "first_screen_release": 1.98,
+   "veer_direction_change": 2.1,
+   "second_screen_feet_planted": 3.761,
+   "pindown": 3.761,
+   "shooter_cut": 3.811,
+   "pin_down_contact": 4.915,
+   "pass": 5.169,
+   "pass_c": 6.049,
+   "pass_release": 5.169,
+   "pass_catch": 6.049,
+   "shot": 6.499,
+   "shot_in": 7.569,
+   "shot_release": 6.499,
+   "shot_finish": 7.569,
+   "end": 8.769
+  },
+  "decision": {
+   "engine": "E2A Basketball Decision Engine v1 + Defensive Assignment Controller (defassign.py)",
+   "group": "veer2",
+   "fork": 1.66,
+   "stem": "O5 ball screen for O1; X1 bumped over the top; X5 up at the level of the screen -> FORK at the screen exit: X5 switches onto the ball or stays with the screener",
+   "events": {
+    "defence_t": 1.66,
+    "reaction_t": 1.81,
+    "advantage_t": 4.915,
+    "opportunity_t": 5.169
+   },
+   "lanes": [
+    {
+     "src": "O1",
+     "dst": "O2",
+     "t": 5.169,
+     "clear": 0.9
+    }
+   ],
+   "corridors": [],
+   "frozenOk": [],
+   "advantage": "switch reorganisation time: X1 a step late on O5, X2 runs into the pin-down",
+   "opportunity": "open three on the left wing",
+   "branches": [
+    "switch",
+    "stay"
+   ],
+   "decisionMaker": "X5"
+  },
+  "branch": {
+   "group": "veer2",
+   "read": "switch",
+   "index": 0,
+   "label": "SWITCH",
+   "result": "three_point_shot",
+   "fork": 1.66,
+   "offenceSharedUntil": 1.743,
+   "defence": "X5 switches onto O1, X1 takes O5",
+   "answer": "O5 veers to the pin-down, O2 comes off it for a catch-and-shoot three"
+  },
+  "events": [
+   {
+    "type": "BALL_SCREEN_APPROACH",
+    "t": 0.05,
+    "player": "O5"
+   },
+   {
+    "type": "BALL_SCREEN_FEET_PLANTED",
+    "t": 0.79,
+    "player": "O5",
+    "pos": [
+     -0.95,
+     7.85
+    ]
+   },
+   {
+    "type": "BALL_SCREEN_USED",
+    "t": 0.86,
+    "player": "O1"
+   },
+   {
+    "type": "BALL_SCREEN_CONTACT",
+    "t": 1.3,
+    "player": "X1",
+    "screener": "O5"
+   },
+   {
+    "type": "BALL_SCREEN_EXIT_FRAME",
+    "t": 1.66,
+    "player": "O1",
+    "handler": [
+     -0.276,
+     8.725
+    ],
+    "screener": [
+     -0.95,
+     7.85
+    ],
+    "defender": [
+     -1.697,
+     8.088
+    ],
+    "speed": 4.145,
+    "ahead_m": 0.372,
+    "defender_behind_m": 0.784,
+    "sep_handler_defender_m": 1.557
+   },
+   {
+    "type": "DEFENSIVE_DECISION",
+    "t": 1.66,
+    "player": "X5",
+    "question": "switch onto the ball or stay with the screener"
+   },
+   {
+    "type": "X5_SWITCH_COMMIT",
+    "t": 1.66,
+    "player": "X5"
+   },
+   {
+    "type": "O1_READS_SWITCH",
+    "t": 1.81,
+    "player": "O1"
+   },
+   {
+    "type": "X1_ASSIGNMENT_CHANGE",
+    "t": 1.66,
+    "player": "X1",
+    "new": "O5"
+   },
+   {
+    "type": "FIRST_SCREEN_RELEASE",
+    "t": 1.98,
+    "player": "O5"
+   },
+   {
+    "type": "VEER_DIRECTION_CHANGE",
+    "t": 2.1,
+    "player": "O5",
+    "expected_roll": [
+     [
+      -0.95,
+      7.85
+     ],
+     [
+      -0.6,
+      5.2
+     ],
+     [
+      -0.35,
+      2.6
+     ]
+    ]
+   },
+   {
+    "type": "SECOND_SCREEN_FEET_PLANTED",
+    "t": 3.761,
+    "player": "O5",
+    "pos": [
+     -4.85,
+     4.45
+    ]
+   },
+   {
+    "type": "SHOOTER_CUT",
+    "t": 3.811,
+    "player": "O2"
+   },
+   {
+    "type": "PIN_DOWN_CONTACT",
+    "t": 4.915,
+    "player": "X2",
+    "screener": "O5"
+   },
+   {
+    "type": "PASS_RELEASE",
+    "t": 5.169,
+    "player": "O1",
+    "to": "O2"
+   },
+   {
+    "type": "PASS_CATCH",
+    "t": 6.049,
+    "player": "O2"
+   },
+   {
+    "type": "SHOT_RELEASE",
+    "t": 6.499,
+    "player": "O2"
+   },
+   {
+    "type": "SHOT_FINISH",
+    "t": 7.569,
+    "player": "O2"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 0.79,
+    "t_off": 1.98,
+    "contact": 1.3,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   },
+   {
+    "screener": "O5",
+    "target": "X2",
+    "t_set": 3.761,
+    "t_off": 5.311,
+    "contact": 4.915,
+    "kind": "pin",
+    "legal": true,
+    "hit": true
+   }
+  ]
+ },
+ "veer2-stay": {
+  "title": "E2A The Veer Action V2 | STAY",
+  "duration": 6.169,
+  "marks": {
+   "start": 0.0,
+   "ball_screen_approach": 0.05,
+   "ball_screen_feet_planted": 0.79,
+   "ball_screen_used": 0.86,
+   "ball_screen_contact": 1.3,
+   "ball_screen_exit_frame": 1.66,
+   "decision": 1.66,
+   "defensive_decision": 1.66,
+   "x5_stay_commit": 1.66,
+   "ballscreen": 0.79,
+   "ballscreen_hit": 1.3,
+   "first_screen_release": 1.98,
+   "veer_direction_change": 2.1,
+   "second_screen_feet_planted": 3.761,
+   "drive_acceleration": 1.76,
+   "pindown": 3.761,
+   "shooter_cut": 3.811,
+   "drive_gather": 2.796,
+   "layup": 3.762,
+   "layup_in": 4.162,
+   "gather": 3.164,
+   "layup_release": 3.762,
+   "shot_finish": 4.162,
+   "end": 6.169
+  },
+  "decision": {
+   "engine": "E2A Basketball Decision Engine v1 + Defensive Assignment Controller (defassign.py)",
+   "group": "veer2",
+   "fork": 1.66,
+   "stem": "O5 ball screen for O1; X1 bumped over the top; X5 up at the level of the screen -> FORK at the screen exit: X5 switches onto the ball or stays with the screener",
+   "events": {
+    "defence_t": 1.66,
+    "reaction_t": 1.76,
+    "advantage_t": 2.06,
+    "opportunity_t": 2.796
+   },
+   "lanes": [],
+   "corridors": [
+    {
+     "player": "O1",
+     "t0": 1.96,
+     "t1": 2.646,
+     "clear": 0.9,
+     "ignore": [
+      "X1"
+     ]
+    }
+   ],
+   "frozenOk": [],
+   "advantage": "nobody in front of the ball: X1 still behind the screen",
+   "opportunity": "layup, contested late by X5",
+   "branches": [
+    "switch",
+    "stay"
+   ],
+   "decisionMaker": "X5"
+  },
+  "branch": {
+   "group": "veer2",
+   "read": "stay",
+   "index": 1,
+   "label": "STAY",
+   "result": "drive_finish",
+   "fork": 1.66,
+   "offenceSharedUntil": 1.743,
+   "defence": "X5 stays with O5 through the veer",
+   "answer": "O1 turns the corner before X1 recovers"
+  },
+  "events": [
+   {
+    "type": "BALL_SCREEN_APPROACH",
+    "t": 0.05,
+    "player": "O5"
+   },
+   {
+    "type": "BALL_SCREEN_FEET_PLANTED",
+    "t": 0.79,
+    "player": "O5",
+    "pos": [
+     -0.95,
+     7.85
+    ]
+   },
+   {
+    "type": "BALL_SCREEN_USED",
+    "t": 0.86,
+    "player": "O1"
+   },
+   {
+    "type": "BALL_SCREEN_CONTACT",
+    "t": 1.3,
+    "player": "X1",
+    "screener": "O5"
+   },
+   {
+    "type": "BALL_SCREEN_EXIT_FRAME",
+    "t": 1.66,
+    "player": "O1",
+    "handler": [
+     -0.276,
+     8.725
+    ],
+    "screener": [
+     -0.95,
+     7.85
+    ],
+    "defender": [
+     -1.697,
+     8.088
+    ],
+    "speed": 4.145,
+    "ahead_m": 0.372,
+    "defender_behind_m": 0.784,
+    "sep_handler_defender_m": 1.557
+   },
+   {
+    "type": "DEFENSIVE_DECISION",
+    "t": 1.66,
+    "player": "X5",
+    "question": "switch onto the ball or stay with the screener"
+   },
+   {
+    "type": "X5_STAY_COMMIT",
+    "t": 1.66,
+    "player": "X5"
+   },
+   {
+    "type": "FIRST_SCREEN_RELEASE",
+    "t": 1.98,
+    "player": "O5"
+   },
+   {
+    "type": "VEER_DIRECTION_CHANGE",
+    "t": 2.1,
+    "player": "O5",
+    "expected_roll": [
+     [
+      -0.95,
+      7.85
+     ],
+     [
+      -0.6,
+      5.2
+     ],
+     [
+      -0.35,
+      2.6
+     ]
+    ]
+   },
+   {
+    "type": "SECOND_SCREEN_FEET_PLANTED",
+    "t": 3.761,
+    "player": "O5",
+    "pos": [
+     -4.85,
+     4.45
+    ]
+   },
+   {
+    "type": "DRIVE_ACCELERATION",
+    "t": 1.76,
+    "player": "O1"
+   },
+   {
+    "type": "SHOOTER_CUT",
+    "t": 3.811,
+    "player": "O2"
+   },
+   {
+    "type": "DRIVE_GATHER",
+    "t": 2.796,
+    "player": "O1"
+   },
+   {
+    "type": "LAYUP_RELEASE",
+    "t": 3.762,
+    "player": "O1"
+   },
+   {
+    "type": "SHOT_FINISH",
+    "t": 4.162,
+    "player": "O1"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 0.79,
+    "t_off": 1.98,
+    "contact": 1.3,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   },
+   {
+    "screener": "O5",
+    "target": "X2",
+    "t_set": 3.761,
+    "t_off": 3.762,
+    "contact": null,
+    "kind": "pin",
+    "legal": true,
+    "hit": true
+   }
+  ]
+ }
+}

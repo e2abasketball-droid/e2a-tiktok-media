@@ -1,0 +1,7 @@
+{
+ "signatureV2": {"para": "El reel de cada día. Sala llena, madera clara cálida, luz dorada.", "shot": {"style": "signatureV2"}},
+ "cinematic3d": {"para": "Ganchos, portadas y finales de jugada. Sala oscura, una luz fuerte de lado. No para explicar.", "shot": {"style": "cinematic3d"}},
+ "tacticalPro": {"para": "Explicaciones con gráficos. Sala tranquila, luz pareja, nada compite con las líneas.", "shot": {"style": "tacticalPro"}},
+ "socialV21": {"para": "V2.1. El reel de cada día con las caras y las camisetas legibles, brillo del suelo contenido y público que reacciona a la canasta.", "shot": {"style": "socialV21"}},
+ "tacticalV21": {"para": "V2.1. Explicaciones: sala tenue pero visible, jugadores claros, suelo mate y balón fácil de seguir.", "shot": {"style": "tacticalV21"}}
+}

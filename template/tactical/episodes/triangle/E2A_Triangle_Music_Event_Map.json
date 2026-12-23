@@ -1,0 +1,721 @@
+{
+ "note": "E2A Triangle Music Event Map v2 = owner map (signal analysis, provisional) + E2A Music Event Mapper (tools/cinematic/music_event_mapper.py). EDIT = SOURCE - 2.75 (owner source in). Candidates only: no listening review, beat grid low confidence.",
+ "owner_map": {
+  "source_file": "WhatsApp Video 2026-12-14 at 22.04.18.mp4",
+  "audio_file": "E2A_Triangle_Offense_Music.wav",
+  "decoded_wav_duration_s": 67.17387755102041,
+  "source_audio_codec": "AAC LC (approx 62 kbps)",
+  "wav_sample_rate_hz": 44100,
+  "channels": 2,
+  "wav_pcm_bits": 16,
+  "integrated_lufs": -14.2,
+  "loudness_range_lu": 4.0,
+  "true_peak_dbtp": -2.1,
+  "analysis_method": "FFmpeg EBU R128 and silencedetect; stereo RMS over 2-second windows; positive spectral flux from mono STFT 2048 samples, hop 512. No perceptual listening, no confirmed BPM, beat grid, song identification or source separation. Spectral changes may be vocals, instruments or incidental audio.",
+  "provisional_edit": {
+   "source_in_s": 2.75,
+   "source_out_s": 66.3,
+   "duration_s": 63.55,
+   "mapping": "edit_time = source_time - 2.75 if used without further cuts; do not assume unchanged mapping after retiming",
+   "note": "Non-destructive trim candidate; verify onset and ending by listening. No requirement to use all music."
+  },
+  "sections": [
+   {
+    "source_start_s": 0,
+    "source_end_s": 2.8077,
+    "observation": "initial near-silence below -45 dBFS"
+   },
+   {
+    "source_start_s": 2.8077,
+    "source_end_s": 4.5,
+    "observation": "onset and quieter introduction"
+   },
+   {
+    "source_start_s": 4.5,
+    "source_end_s": 6,
+    "observation": "energy increases"
+   },
+   {
+    "source_start_s": 6,
+    "source_end_s": 28,
+    "observation": "mostly sustained energy"
+   },
+   {
+    "source_start_s": 28,
+    "source_end_s": 32,
+    "observation": "relative energy dip"
+   },
+   {
+    "source_start_s": 32,
+    "source_end_s": 38,
+    "observation": "energy returns"
+   },
+   {
+    "source_start_s": 38,
+    "source_end_s": 48,
+    "observation": "more energetic with several strong spectral changes"
+   },
+   {
+    "source_start_s": 48,
+    "source_end_s": 62,
+    "observation": "sustained energy and clustered spectral changes"
+   },
+   {
+    "source_start_s": 62,
+    "source_end_s": 66.3,
+    "observation": "quieter ending with a short recovery around 63.5s, then fade"
+   },
+   {
+    "source_start_s": 66.3676,
+    "source_end_s": 67.0511,
+    "observation": "near-silence; late transient at 67.06s should be excluded from provisional edit"
+   }
+  ],
+  "candidate_events": [
+   {
+    "source_time_s": 4.68,
+    "edit_time_s": 1.93,
+    "suggestion": "opening accent candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 7.17,
+    "edit_time_s": 4.42,
+    "suggestion": "historical title candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 8.44,
+    "edit_time_s": 5.69,
+    "suggestion": "editorial cut candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 10.86,
+    "edit_time_s": 8.11,
+    "suggestion": "coach reveal candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 12.97,
+    "edit_time_s": 10.22,
+    "suggestion": "team-to-tactics candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 15.95,
+    "edit_time_s": 13.2,
+    "suggestion": "tactical transition candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 20.5,
+    "edit_time_s": 17.75,
+    "suggestion": "formation graphic candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 23.01,
+    "edit_time_s": 20.26,
+    "suggestion": "post entry candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 27.64,
+    "edit_time_s": 24.89,
+    "suggestion": "second hook preparation candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 32.15,
+    "edit_time_s": 29.4,
+    "suggestion": "first/second read transition candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 35.61,
+    "edit_time_s": 32.86,
+    "suggestion": "read change candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 39.04,
+    "edit_time_s": 36.29,
+    "suggestion": "prominent read reveal candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 43.25,
+    "edit_time_s": 40.5,
+    "suggestion": "read or comparison candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 45.51,
+    "edit_time_s": 42.76,
+    "suggestion": "strong comparison candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 45.98,
+    "edit_time_s": 43.23,
+    "suggestion": "accent candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 50.32,
+    "edit_time_s": 47.57,
+    "suggestion": "real footage or comparison candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 51.13,
+    "edit_time_s": 48.38,
+    "suggestion": "strong accent candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 52.19,
+    "edit_time_s": 49.44,
+    "suggestion": "strong accent candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 55.5,
+    "edit_time_s": 52.75,
+    "suggestion": "strong historical payoff candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 56.13,
+    "edit_time_s": 53.38,
+    "suggestion": "closing transition candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 60.34,
+    "edit_time_s": 57.59,
+    "suggestion": "closing accent candidate",
+    "confirmed_beat": false
+   },
+   {
+    "source_time_s": 67.06,
+    "edit_time_s": null,
+    "suggestion": "late transient: possible recording artifact, exclude pending verification",
+    "confirmed_beat": false
+   }
+  ],
+  "rms_2s_dbfs": [
+   {
+    "source_start_s": 0,
+    "source_end_s": 2,
+    "rms_dbfs": -120.0
+   },
+   {
+    "source_start_s": 2,
+    "source_end_s": 4,
+    "rms_dbfs": -24.9
+   },
+   {
+    "source_start_s": 4,
+    "source_end_s": 6,
+    "rms_dbfs": -17.9
+   },
+   {
+    "source_start_s": 6,
+    "source_end_s": 8,
+    "rms_dbfs": -15.9
+   },
+   {
+    "source_start_s": 8,
+    "source_end_s": 10,
+    "rms_dbfs": -16.3
+   },
+   {
+    "source_start_s": 10,
+    "source_end_s": 12,
+    "rms_dbfs": -16.7
+   },
+   {
+    "source_start_s": 12,
+    "source_end_s": 14,
+    "rms_dbfs": -17.4
+   },
+   {
+    "source_start_s": 14,
+    "source_end_s": 16,
+    "rms_dbfs": -16.8
+   },
+   {
+    "source_start_s": 16,
+    "source_end_s": 18,
+    "rms_dbfs": -16.3
+   },
+   {
+    "source_start_s": 18,
+    "source_end_s": 20,
+    "rms_dbfs": -16.6
+   },
+   {
+    "source_start_s": 20,
+    "source_end_s": 22,
+    "rms_dbfs": -15.8
+   },
+   {
+    "source_start_s": 22,
+    "source_end_s": 24,
+    "rms_dbfs": -17.5
+   },
+   {
+    "source_start_s": 24,
+    "source_end_s": 26,
+    "rms_dbfs": -15.0
+   },
+   {
+    "source_start_s": 26,
+    "source_end_s": 28,
+    "rms_dbfs": -16.8
+   },
+   {
+    "source_start_s": 28,
+    "source_end_s": 30,
+    "rms_dbfs": -18.6
+   },
+   {
+    "source_start_s": 30,
+    "source_end_s": 32,
+    "rms_dbfs": -19.4
+   },
+   {
+    "source_start_s": 32,
+    "source_end_s": 34,
+    "rms_dbfs": -17.0
+   },
+   {
+    "source_start_s": 34,
+    "source_end_s": 36,
+    "rms_dbfs": -17.8
+   },
+   {
+    "source_start_s": 36,
+    "source_end_s": 38,
+    "rms_dbfs": -17.4
+   },
+   {
+    "source_start_s": 38,
+    "source_end_s": 40,
+    "rms_dbfs": -16.1
+   },
+   {
+    "source_start_s": 40,
+    "source_end_s": 42,
+    "rms_dbfs": -15.8
+   },
+   {
+    "source_start_s": 42,
+    "source_end_s": 44,
+    "rms_dbfs": -15.2
+   },
+   {
+    "source_start_s": 44,
+    "source_end_s": 46,
+    "rms_dbfs": -15.9
+   },
+   {
+    "source_start_s": 46,
+    "source_end_s": 48,
+    "rms_dbfs": -15.5
+   },
+   {
+    "source_start_s": 48,
+    "source_end_s": 50,
+    "rms_dbfs": -16.8
+   },
+   {
+    "source_start_s": 50,
+    "source_end_s": 52,
+    "rms_dbfs": -16.8
+   },
+   {
+    "source_start_s": 52,
+    "source_end_s": 54,
+    "rms_dbfs": -15.9
+   },
+   {
+    "source_start_s": 54,
+    "source_end_s": 56,
+    "rms_dbfs": -17.1
+   },
+   {
+    "source_start_s": 56,
+    "source_end_s": 58,
+    "rms_dbfs": -16.3
+   },
+   {
+    "source_start_s": 58,
+    "source_end_s": 60,
+    "rms_dbfs": -17.5
+   },
+   {
+    "source_start_s": 60,
+    "source_end_s": 62,
+    "rms_dbfs": -16.5
+   },
+   {
+    "source_start_s": 62,
+    "source_end_s": 64,
+    "rms_dbfs": -19.1
+   },
+   {
+    "source_start_s": 64,
+    "source_end_s": 66,
+    "rms_dbfs": -23.3
+   },
+   {
+    "source_start_s": 66,
+    "source_end_s": 67.17387755102041,
+    "rms_dbfs": -25.4
+   }
+  ]
+ },
+ "e2a_mapper": {
+  "start_src": 2.807,
+  "end_src": 67.174,
+  "tempo_candidate_bpm": 135.0,
+  "tempo_note": "flux autocorrelation; ibi spread high (std 0.076 s): no reliable grid",
+  "bar_phase_confidence": 0.094,
+  "sections": [
+   {
+    "src": 4.88,
+    "edit": 2.13,
+    "novelty": 1.0
+   },
+   {
+    "src": 10.62,
+    "edit": 7.87,
+    "novelty": 0.122
+   },
+   {
+    "src": 13.12,
+    "edit": 10.37,
+    "novelty": 0.151
+   },
+   {
+    "src": 17.88,
+    "edit": 15.13,
+    "novelty": 0.147
+   },
+   {
+    "src": 24.38,
+    "edit": 21.63,
+    "novelty": 0.313
+   },
+   {
+    "src": 31.12,
+    "edit": 28.37,
+    "novelty": 0.673
+   },
+   {
+    "src": 40.88,
+    "edit": 38.13,
+    "novelty": 0.64
+   },
+   {
+    "src": 49.62,
+    "edit": 46.87,
+    "novelty": 0.191
+   },
+   {
+    "src": 57.88,
+    "edit": 55.13,
+    "novelty": 0.18
+   },
+   {
+    "src": 64.38,
+    "edit": 61.63,
+    "novelty": 0.449
+   }
+  ],
+  "accents": [
+   {
+    "src": 4.667,
+    "edit": 1.917,
+    "strength": 1.82
+   },
+   {
+    "src": 7.175,
+    "edit": 4.425,
+    "strength": 2.32
+   },
+   {
+    "src": 8.011,
+    "edit": 5.261,
+    "strength": 2.3
+   },
+   {
+    "src": 8.44,
+    "edit": 5.69,
+    "strength": 1.88
+   },
+   {
+    "src": 10.484,
+    "edit": 7.734,
+    "strength": 2.09
+   },
+   {
+    "src": 13.386,
+    "edit": 10.636,
+    "strength": 1.91
+   },
+   {
+    "src": 15.94,
+    "edit": 13.19,
+    "strength": 1.81
+   },
+   {
+    "src": 22.999,
+    "edit": 20.249,
+    "strength": 2.3
+   },
+   {
+    "src": 27.643,
+    "edit": 24.893,
+    "strength": 2.59
+   },
+   {
+    "src": 32.961,
+    "edit": 30.211,
+    "strength": 2.35
+   },
+   {
+    "src": 33.402,
+    "edit": 30.652,
+    "strength": 3.26
+   },
+   {
+    "src": 35.596,
+    "edit": 32.846,
+    "strength": 2.36
+   },
+   {
+    "src": 37.79,
+    "edit": 35.04,
+    "strength": 2.62
+   },
+   {
+    "src": 38.243,
+    "edit": 35.493,
+    "strength": 2.59
+   },
+   {
+    "src": 39.044,
+    "edit": 36.294,
+    "strength": 2.21
+   },
+   {
+    "src": 40.89,
+    "edit": 38.14,
+    "strength": 2.07
+   },
+   {
+    "src": 43.758,
+    "edit": 41.008,
+    "strength": 2.5
+   },
+   {
+    "src": 44.339,
+    "edit": 41.589,
+    "strength": 1.87
+   },
+   {
+    "src": 45.012,
+    "edit": 42.262,
+    "strength": 1.66
+   },
+   {
+    "src": 45.511,
+    "edit": 42.761,
+    "strength": 2.09
+   },
+   {
+    "src": 45.976,
+    "edit": 43.226,
+    "strength": 1.72
+   },
+   {
+    "src": 46.463,
+    "edit": 43.713,
+    "strength": 2.96
+   },
+   {
+    "src": 48.019,
+    "edit": 45.269,
+    "strength": 2.71
+   },
+   {
+    "src": 48.46,
+    "edit": 45.71,
+    "strength": 3.25
+   },
+   {
+    "src": 49.54,
+    "edit": 46.79,
+    "strength": 2.37
+   },
+   {
+    "src": 51.119,
+    "edit": 48.369,
+    "strength": 2.87
+   },
+   {
+    "src": 51.548,
+    "edit": 48.798,
+    "strength": 2.15
+   },
+   {
+    "src": 52.175,
+    "edit": 49.425,
+    "strength": 3.32
+   },
+   {
+    "src": 52.965,
+    "edit": 50.215,
+    "strength": 1.8
+   },
+   {
+    "src": 53.406,
+    "edit": 50.656,
+    "strength": 2.1
+   },
+   {
+    "src": 54.068,
+    "edit": 51.318,
+    "strength": 3.11
+   },
+   {
+    "src": 55.496,
+    "edit": 52.746,
+    "strength": 4.33
+   },
+   {
+    "src": 55.96,
+    "edit": 53.21,
+    "strength": 2.97
+   },
+   {
+    "src": 57.922,
+    "edit": 55.172,
+    "strength": 2.31
+   },
+   {
+    "src": 60.337,
+    "edit": 57.587,
+    "strength": 2.09
+   },
+   {
+    "src": 60.941,
+    "edit": 58.191,
+    "strength": 1.89
+   },
+   {
+    "src": 62.183,
+    "edit": 59.433,
+    "strength": 1.78
+   },
+   {
+    "src": 63.019,
+    "edit": 60.269,
+    "strength": 2.48
+   },
+   {
+    "src": 63.449,
+    "edit": 60.699,
+    "strength": 2.65
+   },
+   {
+    "src": 67.048,
+    "edit": 64.298,
+    "strength": 8.84
+   }
+  ]
+ },
+ "edit_use": [
+  {
+   "edit": [
+    0.0,
+    3.95
+   ],
+   "src": [
+    2.75,
+    6.7
+   ],
+   "use": "hook: onset + quiet intro, energy rises under the question"
+  },
+  {
+   "edit": [
+    4.05,
+    8.2
+   ],
+   "src": [
+    6.8,
+    10.95
+   ],
+   "use": "SWELL 1 Jordan reveal (accents edit 4.41/5.24/5.67)"
+  },
+  {
+   "edit": [
+    28.36,
+    28.36
+   ],
+   "src": [
+    31.11,
+    31.11
+   ],
+   "use": "strongest section change after the hook (novelty 0.67) falls at the post entry phrase: kept under the voice, no swell"
+  },
+  {
+   "edit": [
+    38.11,
+    38.11
+   ],
+   "src": [
+    40.86,
+    40.86
+   ],
+   "use": "section change (0.64) inside the breath between 01 and 02"
+  },
+  {
+   "edit": [
+    45.7,
+    48.35
+   ],
+   "src": [
+    48.45,
+    51.1
+   ],
+   "use": "SWELL 2 same formation / different answers (section 46.86)"
+  },
+  {
+   "edit": [
+    55.25,
+    55.7
+   ],
+   "src": [
+    58.0,
+    58.45
+   ],
+   "use": "SWELL 3 theory -> real game (voice-free 1.1 s)"
+  },
+  {
+   "edit": [
+    63.25,
+    64.0
+   ],
+   "src": [
+    66.0,
+    66.75
+   ],
+   "use": "SWELL 4 resolution into the natural fade; owner transient 67.06 never reached"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "client_id": "DEMO_P10_B_ACADEMY_V2",
+ "is_demo": true,
+ "name": "Talvero Rise Academy",
+ "short": "TR",
+ "primary": "#FFF6EA",
+ "secondary": "#B86E00",
+ "ink": "#1E1E24",
+ "defence": "#7C7B7D",
+ "error": "#C2412D",
+ "display": "\"Barlow Condensed\", Impact, sans-serif",
+ "body": "\"Barlow Semi Condensed\", Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true,
+ "supersedes": "DEMO_P10_B_ACADEMY",
+ "v2": {
+  "kind": "academy",
+  "display_font": "Barlow Condensed",
+  "body_font": "Barlow Semi Condensed",
+  "eyebrow": "Player development",
+  "tagline": "Every rep has a reason.",
+  "scoreboard": "pill",
+  "intro": "grid",
+  "outro": "grid",
+  "floor": "ash",
+  "accent_weight": "regular",
+  "crest_shape": "roundsquare",
+  "rival": "DEV",
+  "cta": "Train this read this week"
+ }
+}

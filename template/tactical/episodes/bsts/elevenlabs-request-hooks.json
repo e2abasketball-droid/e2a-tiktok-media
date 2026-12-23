@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[urgent, shouting coach] The most dangerous player is the one setting the screen! Everyone watches the ball. Nobody expects this cut! Want an easy basket? Screen the screener!",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

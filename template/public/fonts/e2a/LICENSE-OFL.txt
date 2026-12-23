@@ -1,0 +1,3 @@
+Fonts in this folder are from Google Fonts and licensed under the SIL Open Font License 1.1 (https://openfontlicense.org):
+Barlow Condensed / Barlow Semi Condensed (Jeremy Tribby), Inter Tight (Rasmus Andersson), Archivo / Archivo Black (Omnibus-Type).
+Redistribution with software is permitted under the OFL. Downloaded 2026-12-14 (latin subset).

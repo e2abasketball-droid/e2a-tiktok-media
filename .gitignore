@@ -14,6 +14,12 @@ template/public/box-elevator-v3/*.wav
 template/public/z23/*.wav
 template/public/z23v2/*.wav
 template/public/z23v2/trial/*.wav
+template/public/tsz/*.wav
+template/public/tsz2/*.wav
+
+# Triple Impact rendered audio (regenerate with ti/_voice-ti.py + _audio-ti.sh)
+template/public/ti/*.wav
+template/public/ti/*/*.wav
 template/public/e2al001/*.wav
 template/public/e2al004/*.wav
 template/public/e2al002/*.wav
@@ -23,44 +29,11 @@ template/public/e2al006/*.wav
 template/public/e2al005/*.wav
 template/public/e2al011/*.wav
 template/public/e2al020/*.wav
-template/public/tsz/*.wav
-template/public/tsz2/*.wav
 
-# Triple Impact rendered audio (regenerate with ti/_voice-ti.py + _audio-ti.sh)
-template/public/ti/*.wav
-template/public/ti/*/*.wav
-template/comedy/*/dialogue.wav
-template/public/tactical/blindpigref/*.wav
-# THE EUROPEAN WAY documentary: rendered audio + 3D insert (regenerate with documentary/european-way/_audio-ew.sh and the ew3d render)
-template/public/european-way/*.wav
-template/public/european-way/ew3d.mp4
-# THE EUROPEAN WAY V02: third-party photos (Commons CC BY / CC BY-SA), their cut-outs and the owner-supplied NBA mark stay
-# out of this public repo (kept in the private project folder); provenance is committed. Rendered audio + 3D insert too.
-template/public/european-way-v2/photos/*.jpg
-template/public/european-way-v2/cut/
-template/public/european-way-v2/logos/
-template/public/european-way-v2/*.wav
-template/public/european-way-v2/ew3d-v02.mp4
-# THE EUROPEAN WAY EP02 (Luka): third-party photos/cut-outs, NBA mark, rendered audio stay out of the public repo (provenance committed)
-template/public/european-way-ep02/photos/*.jpg
-template/public/european-way-ep02/cut/
-template/public/european-way-ep02/logos/
-template/public/european-way-ep02/*.wav
-template/public/european-way-ep02/*.mp3
-template/public/e2al017/*.wav
-template/public/e2al014/*.wav
-template/public/e2al016/*.wav
-template/public/e2al018/*.wav
-template/public/e2al016/*.wav
-template/public/e2al015/*.wav
-template/public/e2al022/*.wav
-template/public/e2al027/*.wav
-template/public/e2al024/*.wav
-template/public/e2al036/*.wav
-template/public/e2al048/*.wav
-template/public/e2al047/mix*.wav
-template/public/e2al047/voice.mix.wav
-template/public/e2al049/*.wav
-template/public/e2al058/*.wav
-template/public/e2al054/*.wav
-template/public/e2al055/*.wav
+# E2A Originals EP02 Iverson Cut: owner music, voice take, third-party photos/cutouts and renders never in the public repo
+template/public/ivcut/
+template/public/hammer/
+template/public/triangle/
+template/public/veer/
+template/public/twirl/
+template/public/xout/

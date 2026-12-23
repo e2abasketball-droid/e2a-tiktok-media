@@ -1,0 +1,28 @@
+{
+ "id": "gev2-hammer", "title": "Hammer: baseline drive, weak-side screen, corner three", "concept": "hammer",
+ "teaches": "The baseline drive pulls the low man to the ball. He is the screener's defender, so nobody can switch: the hammer screen frees the shooter in the corner.",
+ "target": "Drive one side, screen the other", "duration": 7.4, "ball": "O1", "live": true,
+ "offence": {
+  "O1": {"at": [-5.2, 6.7], "role": "Driver"}, "O2": {"at": [5.3, 6.6], "role": "Shooter: drifts to the corner"},
+  "O3": {"at": [-6.85, 1.3], "role": "Strong corner: stays"}, "O4": {"at": [2.9, 4.6], "role": "Hammer screener"}, "O5": {"at": [0.4, 8.9], "role": "Top, safety"}},
+ "defence": {
+  "X1": {"guards": "O1", "role": "On the ball"}, "X2": {"guards": "O2", "role": "Shooter's defender, help side"},
+  "X3": {"guards": "O3", "role": "Stays with the strong corner"}, "X4": {"guards": "O4", "role": "Low man"}, "X5": {"guards": "O5", "role": "One pass away"}},
+ "coverage": {"scheme": "man", "help": "X4", "hug": {"X3": 0.85}},
+ "actions": [
+  {"id": "jab", "who": "O1", "do": "dribble", "path": [[-4.75, 6.95]], "start": 0.5, "pace": 2.4},
+  {"id": "drive", "who": "O1", "do": "drive", "start": "jab.end+0.06", "path": [[-5.6, 5.3], [-5.05, 2.9], [-3.95, 0.95], [-2.8, 0.48]]},
+  {"id": "ham", "who": "O4", "do": "screen", "kind": "hammer", "on": "X2", "for": "O2", "near": [3.5, 3.0], "start": "drive.start+0.95", "ref": "skip.release",
+   "want": [5.9, 1.0], "use": "drift.start", "leave": "shot.release", "guess": 2.0},
+  {"id": "drift", "who": "O2", "do": "drift", "start": "drive.start+1.1", "path": [[6.6, 4.0], [6.95, 1.55]], "pace": 3.8},
+  {"id": "skip", "do": "pass", "from": "O1", "to": "O2", "style": "chest", "speed": 12.2, "start": "max(help+0.55, drive.end+0.02)", "guess": 3.2},
+  {"id": "shot", "who": "O2", "do": "shoot", "start": "skip.catch+0.62"}],
+ "expect": [
+  {"order": ["beat", "help", "ham.set", "skip.release", "skip.catch", "shot.release"], "says": "beaten, help, screen set, skip, catch, shot"},
+  {"who": "X4", "does": "helps", "says": "the screener's man is the helper: nobody can switch"},
+  {"screen": "O4", "says": "the hammer screen is legal and it hits"},
+  {"open": "O2", "at": "shot.release", "min": 1.8, "says": "open corner three"}],
+ "key_moments": {"DRIVE": "drive.start", "ADVANTAGE": "beat", "HELP": "help", "HAMMER": "ham.set", "SKIP": "skip.release", "CATCH": "skip.catch", "SHOT": "shot.release"},
+ "camera": {"shot": "from the weak-side corner looking across the lane, both the drive and the screen in frame", "focus": "O2"},
+ "mistakes": ["Screen set before the help leaves", "Shooter arrives early and stands"]
+}

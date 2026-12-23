@@ -2410,9 +2410,8 @@
   "cornerCatch": true,
   "endsInBackcourt": true,
   "notes": [
-   "keep_safety: X5 kept 1.0 m deeper than the deepest attacker until 4.80 s"
+   "keep_safety: D5 kept 1.0 m deeper than the deepest attacker until 4.80 s"
   ]
  },
- "dribbleGuard": true,
- "v33legs": true
+ "dribbleGuard": true
 }

@@ -1,0 +1,30 @@
+{
+ "client_id": "DEMO_S5_VELMORA",
+ "is_demo": true,
+ "name": "Velmora Basketball Club",
+ "short": "VBC",
+ "primary": "#2A1454",
+ "secondary": "#3FE0C5",
+ "ink": "#FFFFFF",
+ "defence": "#A19EB1",
+ "error": "#E04A3F",
+ "display": "\"Archivo Black\", Impact, sans-serif",
+ "body": "\"Inter Tight\", Arial, sans-serif",
+ "language": "en",
+ "producer_credit": true,
+ "v2": {
+  "kind": "club",
+  "display_font": "Archivo Black",
+  "body_font": "Inter Tight",
+  "eyebrow": "Matchday tactics",
+  "tagline": "Read it first",
+  "scoreboard": "slash",
+  "intro": "arena",
+  "outro": "campaign",
+  "floor": "ebony",
+  "accent_weight": "bold",
+  "crest_shape": "hexagon",
+  "rival": "NRT",
+  "cta": "Train the read"
+ }
+}

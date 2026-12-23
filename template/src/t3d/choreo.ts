@@ -33,21 +33,11 @@ export type Choreo = {
   /** attacker: [t, fwd, side(+ = player's right), zRel(pelvis)] ball in the body frame from the gather to the release */
   ballKeys?: [number, number, number, number][];
   /** attacker: n bounces from `from`, back in the hand at ev.gather */
-  dribble?: {from: number; n: number; floor?: number[]; side?: [number, number][]};
-  /* opt-in (2026-12-01, Defensive Masterclass): dribble.floor = explicit floor-contact times (hesitations, speed changes);
-   * dribble.side = [t, side] keys (+ = the player's right): the ball crosses over and the dribbling hand follows the side
-   * of the ball (right hand when side > 0, left when side < 0). Plays without them keep the even n-bounce dribble. */
-  /** attacker: the finish off the glass. Opt-in (2026-12-01): no `glass` = one arc straight to the rim (floater);
-   *  `miss` = the ball comes off the rim to `out` at `tOut` and then bounces on the floor (no swish, no net) */
-  flight?: {glass?: V3; tGlass?: number; rim: V3; tRim: number; miss?: {out: V3; tOut: number}};
+  dribble?: {from: number; n: number};
+  /** attacker: the finish off the glass */
+  flight?: {glass: V3; tGlass: number; rim: V3; tRim: number};
   /** defender: contest with hand 0 (left) or 1 (right) */
   contest?: {from: number; peak: number; to: number; hand: 0 | 1};
-  /** opt-in (2026-12-01, Cylinder Principle rules episode): AUTHORED hand targets layered over the arm logic above.
-   *  hands[i] = [t, out, fwd, up, w] keys (cubic Hermite): the hand of arm i (0 left, 1 right) goes to the point `out` m
-   *  to the outside, `fwd` m in front of and `up` m above that shoulder (chest frame, world up), blended with weight w.
-   *  Used for: both arms straight up (verticality), a reach down onto the shooter's arm, the referee's foul signal,
-   *  hands breaking a fall. Plays without the key are unchanged. */
-  hands?: Partial<Record<'0' | '1', [number, number, number, number, number][]>>;
 };
 export type ChoreoPlay = {id: string; duration: number; choreo?: Record<string, Choreo>; ballHolder?: string};
 
@@ -224,19 +214,6 @@ const para = (p0: V3, p1: V3, T: number, tau: number): V3 => {
 };
 const paraVel = (p0: V3, p1: V3, T: number, tau: number): V3 => [(p1[0] - p0[0]) / T, (p1[1] - p0[1]) / T, (p1[2] - p0[2] + 0.5 * G * T * T) / T - G * tau];
 
-/** dribble with explicit floor contacts: 1 in the hand (midway between contacts, at `from` and at the gather), 0 on the floor */
-export const dribbleDown = (floor: number[], from: number, tg: number, t: number): number => {
-  const H = [from, ...floor.slice(0, -1).map((f, i) => (f + floor[i + 1]) / 2), tg];
-  for (let k = 0; k < floor.length; k++) {
-    const a = H[k], f = floor[k], b = H[k + 1];
-    if (t <= f) return t <= a ? 1 : Math.cos((Math.PI / 2) * clamp((t - a) / (f - a)));
-    if (t <= b) return Math.sin((Math.PI / 2) * clamp((t - f) / (b - f)));
-  }
-  return 1;
-};
-/** lateral side of the dribbled ball in the body frame (+ = the player's right) */
-export const dribbleSide = (c: Choreo, t: number, dflt: number): number => (c.dribble?.side?.length ? hermite(c.dribble.side, t)[0] : dflt);
-
 const STAND_FRAC = 0.955;
 /** the ball in the holder's body frame (fwd, side, zRel) -> world */
 const bodyBall = (c: Choreo, t: number, dm: D, f: number, s: number, zr: number): V3 => {
@@ -247,7 +224,7 @@ const bodyBall = (c: Choreo, t: number, dm: D, f: number, s: number, zr: number)
 };
 
 export type ChoreoBall = {pos: V3; holder?: string; phase: 'dribble' | 'held' | 'flight' | 'net' | 'floor'};
-export const choreoBall = (play: ChoreoPlay, t: number, dimsOf: (id: string) => D, ik?: IK): ChoreoBall | undefined => {
+export const choreoBall = (play: ChoreoPlay, t: number, dimsOf: (id: string) => D): ChoreoBall | undefined => {
   const id = play.ballHolder;
   if (!id || !play.choreo?.[id]) return undefined;
   const c = play.choreo[id];
@@ -257,39 +234,12 @@ export const choreoBall = (play: ChoreoPlay, t: number, dimsOf: (id: string) => 
   const k0 = keys[0];
   if (c.dribble && t < tg) {
     const from = c.dribble.from;
-    let down: number;
-    if (c.dribble.floor && c.dribble.floor.length) down = dribbleDown(c.dribble.floor, from, tg, t);
-    else {
-      const u = clamp((t - from) / (tg - from));
-      const cyc = u * c.dribble.n;
-      down = Math.abs(Math.cos(Math.PI * cyc)); // 1 in the hand, 0 on the floor
-    }
+    const u = clamp((t - from) / (tg - from));
+    const cyc = u * c.dribble.n;
+    const down = Math.abs(Math.cos(Math.PI * cyc)); // 1 in the hand, 0 on the floor
     const handZ = pelvisAt(c, t, dm)[2] + k0[3];
-    const sd = dribbleSide(c, t, k0[2]);
-    const pos = bodyBall(c, t, dm, k0[1] + 0.16 * (1 - down), sd + 0.03 * Math.sign(sd || 1) * (1 - down), 0);
+    const pos = bodyBall(c, t, dm, k0[1] + 0.16 * (1 - down), k0[2] + 0.03 * (1 - down), 0);
     pos[2] = 0.121 + (handZ - 0.121) * Math.pow(down, 0.8);
-    // V2 (2026-12-02, opt-in play.ballAvoid): the dribble never passes through the dribbler's own legs. The legs of the
-    // raw pose (they do not depend on the ball) give thigh / shin capsules; the ball is moved out sideways (to the side
-    // it is on) by exactly its overlap, so the path stays continuous and the dribbling hand follows it.
-    if ((play as {ballAvoid?: boolean}).ballAvoid && ik) {
-      const P = choreoPose({...play, armAvoid: false} as ChoreoPlay, id, t, pos, RIM, dm as ChoreoDims, ik);
-      const b = bodyAt(c, t);
-      const out = mul(right(b.heading + b.chestOff * 0.6), Math.sign(sd || 1));
-      const segs: [V3, V3, number][] = [];
-      for (const i of [0, 1] as const) segs.push([P.hip[i], P.knee[i], 0.09], [P.knee[i], P.ankle[i], 0.065]);
-      const segPt = (p: V3, a: V3, q: V3) => {
-        const ab = sub(q, a);
-        const u = clamp(((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1] + (p[2] - a[2]) * ab[2]) / Math.max(1e-9, ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2]));
-        return len(sub(p, add(a, mul(ab, u))));
-      };
-      for (let it = 0; it < 8; it++) {
-        let pen = 0;
-        for (const [a, q, r] of segs) pen = Math.max(pen, 0.121 + r + 0.01 - segPt(pos, a, q));
-        if (pen <= 1e-4) break;
-        pos[0] += out[0] * pen;
-        pos[1] += out[1] * pen;
-      }
-    }
     return {pos, holder: id, phase: 'dribble'};
   }
   const tr = c.ev.release ?? Infinity;
@@ -300,38 +250,10 @@ export const choreoBall = (play: ChoreoPlay, t: number, dimsOf: (id: string) => 
   const fl = c.flight;
   const kr = hermite(keys, tr);
   const P0 = bodyBall(c, tr, dm, kr[0], kr[1], kr[2]);
-  const g0: V3 = fl.glass ?? P0;
-  const tg0 = fl.glass ? fl.tGlass! : tr;
-  if (fl.glass && t < tg0) return {pos: para(P0, g0, tg0 - tr, t - tr), phase: 'flight'};
-  if (t < fl.tRim) return {pos: para(g0, fl.rim, fl.tRim - tg0, t - tg0), phase: 'flight'};
-  if (fl.miss) {
-    // off the front of the rim: one arc out to `out`, then decaying bounces along the same horizontal line
-    const m = fl.miss;
-    if (t < m.tOut) return {pos: para(fl.rim, m.out, m.tOut - fl.tRim, t - fl.tRim), phase: 'flight'};
-    const vo = paraVel(fl.rim, m.out, m.tOut - fl.tRim, m.tOut - fl.tRim);
-    let after = t - m.tOut;
-    let vz = 0.62 * Math.abs(vo[2]);
-    let x = m.out[0];
-    let y = m.out[1];
-    const hx = vo[0] * 0.7;
-    const hy = vo[1] * 0.7;
-    const z0 = m.out[2];
-    // first rise from the floor point (out[2] is expected to be the floor-contact height 0.121)
-    for (let i = 0; i < 10; i++) {
-      const tf = (2 * vz) / G;
-      if (after <= tf || vz < 0.25) {
-        const tt = Math.min(after, tf);
-        return {pos: [x + hx * tt, y + hy * tt, z0 + Math.max(0, vz * tt - 0.5 * G * tt * tt)], phase: 'floor'};
-      }
-      after -= tf;
-      x += hx * tf;
-      y += hy * tf;
-      vz *= 0.6;
-    }
-    return {pos: [x, y, z0], phase: 'floor'};
-  }
+  if (t < fl.tGlass) return {pos: para(P0, fl.glass, fl.tGlass - tr, t - tr), phase: 'flight'};
+  if (t < fl.tRim) return {pos: para(fl.glass, fl.rim, fl.tRim - fl.tGlass, t - fl.tGlass), phase: 'flight'};
   // through the net: the arc's downward speed braked by the net, centred under the ring, then the floor
-  const vIn = paraVel(g0, fl.rim, fl.tRim - tg0, fl.tRim - tg0);
+  const vIn = paraVel(fl.glass, fl.rim, fl.tRim - fl.tGlass, fl.tRim - fl.tGlass);
   const dt = t - fl.tRim;
   const v0 = 0.45 * Math.min(0, vIn[2]);
   const z0 = fl.rim[2];
@@ -364,9 +286,7 @@ export const choreoBall = (play: ChoreoPlay, t: number, dimsOf: (id: string) => 
 export type ChoreoDims = D & {H: number; upper: number; fore: number; hand: number; shW: number; trunk: number; neck: number; headR: number};
 type IK = (root: V3, target: V3, a: number, b: number, pole: V3) => {mid: V3; end: V3};
 
-type PoseLite = {pelvis: V3; chest: V3; head: V3; shoulder: V3[]; elbow: V3[]; wrist: V3[]; hand: V3[]};
-let rawPose: (play: ChoreoPlay, id: string, t: number, ballPos: V3, rim: V3, dm: ChoreoDims, ik2: IK) => PoseLite;
-export const choreoPose = (play: ChoreoPlay, id: string, t: number, ballPos: V3, rim: V3, dm: ChoreoDims, ik2: IK, dimsFor?: (id: string) => ChoreoDims) => {
+export const choreoPose = (play: ChoreoPlay, id: string, t: number, ballPos: V3, rim: V3, dm: ChoreoDims, ik2: IK) => {
   const c = play.choreo![id];
   const pelvis = pelvisAt(c, t, dm);
   const b = bodyAt(c, t);
@@ -436,13 +356,10 @@ export const choreoPose = (play: ChoreoPlay, id: string, t: number, ballPos: V3,
       const tl = ev.land ?? Infinity;
       // run swing before the gather (left arm), dribble hand on the ball (right)
       if (t < tg) {
-        // dribbling hand: the right one unless dribble.side moves the ball to the left (crossover, opt-in)
-        const sd = c.dribble?.side?.length ? dribbleSide(c, t, 0.15) : 0.15;
-        const wR = smooth((sd + 0.07) / 0.14);
-        const wOn = i === 1 ? wR : 1 - wR;
-        const handOn: V3 = [ballPos[0], ballPos[1], Math.max(ballPos[2] + 0.1, pelvis[2] - 0.05)];
-        blend(1, L(0.26, 0.3, -0.32), norm(add(mul(chestR, side), [0, 0, -0.5])));
-        blend(wOn, handOn, norm(add(mul(chestR, side * 0.6), [0, 0, -0.6])));
+        if (i === 1) {
+          const handOn: V3 = [ballPos[0], ballPos[1], Math.max(ballPos[2] + 0.1, pelvis[2] - 0.05)];
+          blend(1, handOn, norm(add(mul(chestR, 0.6), [0, 0, -0.6])));
+        } else blend(1, L(0.26, 0.3, -0.32), norm(add(mul(chestR, side), [0, 0, -0.5])));
       }
       // gather: the left hand comes over the ball in the last 0.12 s, both hands secure it at tg
       const both = smooth((t - (tg - 0.12)) / 0.12) * (1 - smooth((t - tr) / 0.06));
@@ -474,82 +391,17 @@ export const choreoPose = (play: ChoreoPlay, id: string, t: number, ballPos: V3,
         blend(w, add(sh, mul(norm(add(norm(d), [0, 0, 0.35])), reach)), norm(add(mul(chestF, -0.3), [0, 0, -1])));
       }
     }
-    // opt-in authored hand targets (Cylinder Principle): layered last, so they win where their weight is 1
-    const hk = c.hands?.[String(i) as '0' | '1'];
-    if (hk && hk.length) {
-      const k = hermite(hk, t);
-      const w = clamp(k[3]);
-      if (w > 0) {
-        const p = L(k[0], k[1], k[2]);
-        // elbow bends outward and down for a reach / a fall; outward and back for an arm overhead
-        const pp = k[2] > 0.25 ? norm(add(add(mul(chestR, side * 0.8), mul(chestF, -0.35)), [0, 0, -0.2])) : norm(add(add(mul(chestR, side * 0.7), mul(chestF, -0.2)), [0, 0, -0.7]));
-        blend(w, p, pp);
-      }
-    }
     hand.push(tgt);
     poles.push(pole);
   }
   const elbow: V3[] = [];
   const wrist: V3[] = [];
   const tips: V3[] = [];
-  // V2 (2026-12-02, opt-in per play: play.armAvoid, needs dimsFor): a free arm (not the ball holder's) never goes
-  // through another player. The other players' raw poses (no avoidance, so no recursion) give capsules (torso, head,
-  // arms); the hand target is pulled back toward the shoulder (and slightly up) by the smallest amount that clears
-  // them (bisection, deterministic, continuous in t).
-  const avoid = (play as {armAvoid?: boolean}).armAvoid && dimsFor && play.ballHolder !== id;
-  const caps: {a: V3; b: V3; r: number}[] = [];
-  if (avoid) {
-    const raw = {...play, armAvoid: false} as ChoreoPlay;
-    for (const oid of Object.keys(play.choreo!)) {
-      if (oid === id) continue;
-      const op = play.choreo![oid].pelvis;
-      const q = hermite(op, t);
-      if (Math.hypot(q[0] - pelvis[0], q[1] - pelvis[1]) > 2.6) continue;
-      const o = rawPose(raw, oid, t, ballPos, rim, dimsFor!(oid), ik2);
-      caps.push({a: o.pelvis, b: o.chest, r: 0.16}, {a: o.chest, b: o.head, r: 0.13});
-      for (const k of [0, 1] as const) caps.push({a: o.shoulder[k], b: o.elbow[k], r: 0.06}, {a: o.elbow[k], b: o.wrist[k], r: 0.05}, {a: o.wrist[k], b: o.hand[k], r: 0.05});
-    }
-  }
-  const segD = (p1: V3, q1: V3, p2: V3, q2: V3) => {
-    const d1 = sub(q1, p1), d2 = sub(q2, p2), r = sub(p1, p2);
-    const a = d1[0] * d1[0] + d1[1] * d1[1] + d1[2] * d1[2], e = d2[0] * d2[0] + d2[1] * d2[1] + d2[2] * d2[2];
-    const f = d2[0] * r[0] + d2[1] * r[1] + d2[2] * r[2], cc = d1[0] * r[0] + d1[1] * r[1] + d1[2] * r[2];
-    const bb = d1[0] * d2[0] + d1[1] * d2[1] + d1[2] * d2[2];
-    const den = a * e - bb * bb;
-    let sv = den > 1e-12 ? clamp((bb * f - cc * e) / den) : 0;
-    let tv = e > 1e-12 ? (bb * sv + f) / e : 0;
-    if (tv < 0) { tv = 0; sv = a > 1e-12 ? clamp(-cc / a) : 0; } else if (tv > 1) { tv = 1; sv = a > 1e-12 ? clamp((bb - cc) / a) : 0; }
-    return len(sub(add(p1, mul(d1, sv)), add(p2, mul(d2, tv))));
-  };
-  const armAt = (i: 0 | 1, tg: V3) => {
-    const s = ik2(shoulder[i], tg, dm.upper, dm.fore, poles[i]);
-    return {mid: s.mid, end: s.end, tip: add(s.end, mul(norm(sub(s.end, s.mid)), dm.hand))};
-  };
-  const pen = (q: {mid: V3; end: V3; tip: V3}, i: 0 | 1) => {
-    let worst = -1;
-    const segs: [V3, V3, number][] = [[q.mid, q.end, 0.05], [q.end, q.tip, 0.05]];
-    for (const [p1, q1, r1] of segs) for (const cp of caps) worst = Math.max(worst, r1 + cp.r + 0.01 - segD(p1, q1, cp.a, cp.b));
-    void i;
-    return worst;
-  };
   for (const i of [0, 1] as const) {
-    let s = armAt(i, hand[i]);
-    if (avoid && caps.length && pen(s, i) > 0) {
-      const sh = shoulder[i];
-      const safe = add(lerp3(sh, hand[i], 0.45), [0, 0, 0.05]);
-      let lo = 0, hi = 1; // u = 0 original target .. 1 fully retracted
-      if (pen(armAt(i, safe), i) <= 0) {
-        for (let it = 0; it < 14; it++) {
-          const m = (lo + hi) / 2;
-          if (pen(armAt(i, lerp3(hand[i], safe, m)), i) > 0) lo = m;
-          else hi = m;
-        }
-        s = armAt(i, lerp3(hand[i], safe, hi));
-      } else s = armAt(i, safe);
-    }
+    const s = ik2(shoulder[i], hand[i], dm.upper, dm.fore, poles[i]);
     elbow.push(s.mid);
     wrist.push(s.end);
-    tips.push(s.tip);
+    tips.push(add(s.end, mul(norm(sub(s.end, s.mid)), dm.hand)));
   }
   // head: eyes on the look target (or the ball), the neck turns within its range
   const lk = c.look ? hermite(c.look, t) : ballPos;
@@ -577,4 +429,3 @@ export const choreoPose = (play: ChoreoPlay, id: string, t: number, ballPos: V3,
     headPitch,
   };
 };
-rawPose = (play, id, t, ballPos, rim, dm, ik2) => choreoPose(play, id, t, ballPos, rim, dm, ik2);

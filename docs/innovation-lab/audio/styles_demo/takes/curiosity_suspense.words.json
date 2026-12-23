@@ -1,0 +1,128 @@
+{
+ "align_source": "energy_dp_estimate",
+ "note": "Known-script energy alignment (script_align.py). NOT TTS alignment, NOT STT: it does not prove what was spoken.",
+ "speech_threshold_db": -41.6,
+ "cost": 7.54,
+ "words": [
+  {
+   "text": "The",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "text": "defense",
+   "type": "word",
+   "start": 0.28,
+   "end": 0.62
+  },
+  {
+   "text": "traps",
+   "type": "word",
+   "start": 0.62,
+   "end": 0.89
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 0.89,
+   "end": 1.17
+  },
+  {
+   "text": "ball.",
+   "type": "word",
+   "start": 1.17,
+   "end": 1.44
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 1.65,
+   "end": 1.9
+  },
+  {
+   "text": "big",
+   "type": "word",
+   "start": 1.9,
+   "end": 2.1
+  },
+  {
+   "text": "rolls",
+   "type": "word",
+   "start": 2.1,
+   "end": 2.5
+  },
+  {
+   "text": "free.",
+   "type": "word",
+   "start": 2.5,
+   "end": 2.77
+  },
+  {
+   "text": "Most",
+   "type": "word",
+   "start": 3.05,
+   "end": 3.29
+  },
+  {
+   "text": "players",
+   "type": "word",
+   "start": 3.36,
+   "end": 3.61
+  },
+  {
+   "text": "miss",
+   "type": "word",
+   "start": 3.61,
+   "end": 3.82
+  },
+  {
+   "text": "it.",
+   "type": "word",
+   "start": 3.82,
+   "end": 4.01
+  },
+  {
+   "text": "Watch",
+   "type": "word",
+   "start": 4.35,
+   "end": 4.73
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 4.73,
+   "end": 4.99
+  },
+  {
+   "text": "LOW",
+   "type": "word",
+   "start": 4.99,
+   "end": 5.24
+  },
+  {
+   "text": "man.",
+   "type": "word",
+   "start": 5.24,
+   "end": 5.59
+  },
+  {
+   "text": "He",
+   "type": "word",
+   "start": 5.79,
+   "end": 5.94
+  },
+  {
+   "text": "decides",
+   "type": "word",
+   "start": 5.94,
+   "end": 6.55
+  },
+  {
+   "text": "everything.",
+   "type": "word",
+   "start": 6.67,
+   "end": 7.26
+  }
+ ]
+}

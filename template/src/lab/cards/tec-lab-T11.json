@@ -1,0 +1,32 @@
+{
+ "schema": "e2a.technique/1",
+ "version": 1,
+ "origen": "E2A Innovation Lab B01 (19 Dec 2026), geometría original E2A",
+ "estado": "propuesta",
+ "requiere_codigo": true,
+ "creada": "2026-12-19",
+ "actualizada": "2026-12-19",
+ "componente": "template/src/lab/LabTechniques.tsx (comp LabTechnique, prop technique)",
+ "licencia_recursos": "Solo geometría y tipografías propias/agrupadas (Anton, Inter); jugada propia horns-rp-a-help",
+ "formatos_probados": [
+  "1080x1920"
+ ],
+ "uso_anterior": [],
+ "id": "tec-lab-T11",
+ "nombre": "Contador de dato medido",
+ "categoria": "animacion",
+ "descripcion": "La cifra se MIDE en la jugada (espacio = distancia al defensor más cercano en el freeze) y sube de 0 al valor exacto en 0.5 s, se mantiene hasta el final del freeze; nunca una cifra inventada.",
+ "parametros": {
+  "medida": "spaceOf(play, id, t)",
+  "decimales": 1
+ },
+ "restricciones": [
+  "solo cifras medidas o con fuente"
+ ],
+ "fallo": [
+  "cifra que no coincide con la medida",
+  "sale antes de poder leerse"
+ ],
+ "preview": "B_CREATIVE/previews/T11.mp4",
+ "duracion_s": 4.8
+}

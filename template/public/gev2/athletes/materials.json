@@ -1,0 +1,1001 @@
+{
+ "schema": "e2a.gev2.athletes/1",
+ "recommendedFinish": "semi",
+ "licence": "CC0-1.0 parts from MakeHuman (base mesh, skins, eyebrows, eyes) + E2A own work, see docs/graphics-engine-v2/LICENSES.md",
+ "conventions": {
+  "colorTextures": "sRGB",
+  "dataTextures": "linear (normal, orm)",
+  "flipY": false,
+  "normalMap": "tangent space, green = up in the image (glTF). GLTFLoader sets normalScale (s, s) or (s, -s) itself; for hand-made materials without tangents use (s, -s)",
+  "orm": "R = ambient occlusion, G = roughness",
+  "vertexColors": "COLOR_0 = baked ambient occlusion of the assembled athlete (grey), multiply"
+ },
+ "profiles": {
+  "base": {
+   "glb": "a4_base.glb",
+   "lod1": "a4_base_lod1.glb",
+   "extras": "a4_base_extras.glb",
+   "rig": "a4-base.rig.json",
+   "defaultCharacter": "c1"
+  },
+  "escolta": {
+   "glb": "a4_escolta.glb",
+   "lod1": "a4_escolta_lod1.glb",
+   "extras": "a4_escolta_extras.glb",
+   "rig": "a4-escolta.rig.json",
+   "defaultCharacter": "c2"
+  },
+  "alero": {
+   "glb": "a4_alero.glb",
+   "lod1": "a4_alero_lod1.glb",
+   "extras": "a4_alero_extras.glb",
+   "rig": "a4-alero.rig.json",
+   "defaultCharacter": "c3"
+  },
+  "ala-pivot": {
+   "glb": "a4_ala-pivot.glb",
+   "lod1": "a4_ala-pivot_lod1.glb",
+   "extras": "a4_ala-pivot_extras.glb",
+   "rig": "a4-ala-pivot.rig.json",
+   "defaultCharacter": "c4"
+  },
+  "pivot": {
+   "glb": "a4_pivot.glb",
+   "lod1": "a4_pivot_lod1.glb",
+   "extras": "a4_pivot_extras.glb",
+   "rig": "a4-pivot.rig.json",
+   "defaultCharacter": "c5"
+  }
+ },
+ "characters": {
+  "c1": {
+   "face": "f1",
+   "tone": 5,
+   "hair": "twists",
+   "beard": "goatee"
+  },
+  "c2": {
+   "face": "f4",
+   "tone": 1,
+   "hair": "curls",
+   "beard": "stubble"
+  },
+  "c3": {
+   "face": "f3",
+   "tone": 3,
+   "hair": "buzz",
+   "beard": "none"
+  },
+  "c4": {
+   "face": "f2",
+   "tone": 6,
+   "hair": "fade",
+   "beard": "short"
+  },
+  "c5": {
+   "face": "f2",
+   "tone": 4,
+   "hair": "afro",
+   "beard": "goatee"
+  },
+  "c6": {
+   "face": "f5",
+   "tone": 2,
+   "hair": "curls",
+   "beard": "none"
+  },
+  "c7": {
+   "face": "f4",
+   "tone": 2,
+   "hair": "crop",
+   "beard": "full",
+   "ink": "#3A281B",
+   "brow": "eyebrow001"
+  },
+  "c8": {
+   "face": "f1",
+   "tone": 6,
+   "hair": "shaved",
+   "beard": "full",
+   "brow": "eyebrow010"
+  },
+  "c9": {
+   "face": "f3",
+   "tone": 4,
+   "hair": "cornrows",
+   "beard": "chinstrap",
+   "brow": "eyebrow006"
+  },
+  "c10": {
+   "face": "f5",
+   "tone": 1,
+   "hair": "crop",
+   "beard": "none",
+   "ink": "#8A6238",
+   "brow": "eyebrow002",
+   "freckles": 0.8
+  },
+  "c11": {
+   "face": "f5",
+   "tone": 3,
+   "hair": "bun",
+   "beard": "moustache",
+   "ink": "#17100C",
+   "brow": "eyebrow009"
+  },
+  "c12": {
+   "face": "f2",
+   "tone": 5,
+   "hair": "hightop",
+   "beard": "stubble",
+   "brow": "eyebrow004"
+  }
+ },
+ "skinTones": {
+  "1": "#D8A58F",
+  "2": "#CB977E",
+  "3": "#A8765F",
+  "4": "#805C4B",
+  "5": "#6A4D3F",
+  "6": "#584136"
+ },
+ "hairColour": {
+  "1": "#2A1C13",
+  "2": "#15100D",
+  "3": "#120D0B",
+  "4": "#0F0B09",
+  "5": "#0D0A09",
+  "6": "#0B0908"
+ },
+ "kits": {
+  "white": {
+   "jersey": "#F3F2EE",
+   "shorts": "#F3F2EE",
+   "trim": "#C9A24D",
+   "number": "#C9A24D",
+   "outline": "#0B1C3D",
+   "panel": "#C9A24D",
+   "panel2": "#0B1C3D",
+   "sock": "#F4F4F2",
+   "shoe": "#F2F2EF",
+   "overlay": "#E6E6E2",
+   "ink": "#0B1C3D",
+   "accent": "#C9A24D",
+   "mid": "#FAFAF8",
+   "sole": "#C9A24D",
+   "lace": "#F7F7F5",
+   "lining": "#1B1D22"
+  },
+  "navy": {
+   "jersey": "#0B1C3D",
+   "shorts": "#0B1C3D",
+   "trim": "#FFFFFF",
+   "number": "#FFFFFF",
+   "outline": "#C9A24D",
+   "panel": "#FFFFFF",
+   "panel2": "#C9A24D",
+   "sock": "#0B1C3D",
+   "shoe": "#101B33",
+   "overlay": "#172543",
+   "ink": "#0B1C3D",
+   "accent": "#C9A24D",
+   "mid": "#F4F4F2",
+   "sole": "#12161F",
+   "lace": "#F4F4F2",
+   "lining": "#0A0F1C"
+  },
+  "black": {
+   "jersey": "#17181B",
+   "shorts": "#17181B",
+   "trim": "#C9A24D",
+   "number": "#C9A24D",
+   "outline": "#FFFFFF",
+   "panel": "#C9A24D",
+   "panel2": "#A9842F",
+   "sock": "#17181B",
+   "shoe": "#1B1C20",
+   "overlay": "#26272C",
+   "ink": "#17181B",
+   "accent": "#C9A24D",
+   "mid": "#1F2024",
+   "sole": "#C9A24D",
+   "lace": "#17181B",
+   "lining": "#C9A24D"
+  },
+  "lab": {
+   "jersey": "#F0F0EE",
+   "shorts": "#F0F0EE",
+   "trim": "#D5D7DA",
+   "number": "#7E8690",
+   "outline": "#F0F0EE",
+   "panel": "#DDDFE2",
+   "panel2": "#C9CDD2",
+   "sock": "#EFEFED",
+   "shoe": "#EDEDEB",
+   "overlay": "#E2E3E3",
+   "ink": "#8A929C",
+   "accent": "#D2D5D9",
+   "mid": "#F4F4F2",
+   "sole": "#DADCDF",
+   "lace": "#F2F2F0",
+   "lining": "#B9BEC5"
+  }
+ },
+ "morphs": {
+  "hands (E2A_Body, .L and .R)": [
+   "grip",
+   "open",
+   "flick",
+   "fist"
+  ],
+  "correctives": [
+   "knee",
+   "elbow",
+   "hip",
+   "shoulder",
+   "trunk"
+  ],
+  "faces (body, eyes, hair)": [
+   "face.f1",
+   "face.f2",
+   "face.f3",
+   "face.f4",
+   "face.f5"
+  ],
+  "hair": [
+   "band"
+  ]
+ },
+ "meshes": {
+  "E2A_Body": {
+   "material": "E2A_skin",
+   "note": "skin that is visible outside the kit"
+  },
+  "E2A_Eyes": {
+   "material": "E2A_eye"
+  },
+  "E2A_Hair": {
+   "material": "E2A_hair",
+   "note": "only on characters with hair volume (twists, curls, afro); buzz and fade are painted on the skin"
+  },
+  "E2A_Jersey": {
+   "material": "E2A_jersey",
+   "note": "numbers and colours: jersey canvas"
+  },
+  "E2A_JerseyTrim": {
+   "material": "E2A_trim",
+   "note": "neck and arm-hole piping"
+  },
+  "E2A_Shorts": {
+   "material": "E2A_shorts"
+  },
+  "E2A_ShortsTrim": {
+   "material": "E2A_trim",
+   "note": "hem piping"
+  },
+  "E2A_Waistband": {
+   "material": "E2A_trim_waist",
+   "note": "elastic waistband"
+  },
+  "E2A_Socks": {
+   "material": "E2A_sock",
+   "note": "ribbed crew socks"
+  },
+  "E2A_Shoes": {
+   "material": "E2A_shoe",
+   "note": "upper"
+  },
+  "E2A_ShoeLining": {
+   "material": "E2A_shoe_lining"
+  },
+  "E2A_ShoeTongue": {
+   "material": "E2A_shoe",
+   "note": "tongue with label, padded collar, pull tab"
+  },
+  "E2A_ShoeLaces": {
+   "material": "E2A_shoe_lace"
+  },
+  "E2A_Midsole": {
+   "material": "E2A_sole_mid"
+  },
+  "E2A_Outsole": {
+   "material": "E2A_sole"
+  },
+  "E2A_Headband": {
+   "material": "E2A_accessory",
+   "note": "optional; set the morph `band` of the hair to 1"
+  },
+  "E2A_Wristband_L": {
+   "material": "E2A_accessory",
+   "note": "optional"
+  },
+  "E2A_Wristband_R": {
+   "material": "E2A_accessory",
+   "note": "optional"
+  },
+  "E2A_ArmSleeve_L": {
+   "material": "E2A_accessory",
+   "note": "optional"
+  },
+  "E2A_ArmSleeve_R": {
+   "material": "E2A_accessory",
+   "note": "optional"
+  },
+  "E2A_KneeSleeve_L": {
+   "material": "E2A_accessory",
+   "note": "optional"
+  },
+  "E2A_KneeSleeve_R": {
+   "material": "E2A_accessory",
+   "note": "optional"
+  },
+  "E2A_KneePad_L": {
+   "material": "E2A_accessory",
+   "note": "optional"
+  },
+  "E2A_KneePad_R": {
+   "material": "E2A_accessory",
+   "note": "optional"
+  },
+  "E2A_Glasses": {
+   "material": "E2A_frame",
+   "note": "optional, with E2A_GlassesLens"
+  },
+  "E2A_GlassesLens": {
+   "material": "E2A_lens",
+   "note": "transparent, casts no shadow"
+  },
+  "E2A_HairAlt_twists": {
+   "material": "E2A_hair",
+   "note": "optional, instead of E2A_Hair"
+  },
+  "E2A_HairAlt_curls": {
+   "material": "E2A_hair",
+   "note": "optional, instead of E2A_Hair"
+  },
+  "E2A_HairAlt_afro": {
+   "material": "E2A_hair",
+   "note": "optional, instead of E2A_Hair"
+  },
+  "E2A_HairAlt_crop": {
+   "material": "E2A_hair",
+   "note": "optional, instead of E2A_Hair"
+  },
+  "E2A_HairAlt_hightop": {
+   "material": "E2A_hair",
+   "note": "optional, instead of E2A_Hair"
+  },
+  "E2A_HairAlt_bun": {
+   "material": "E2A_hair",
+   "note": "optional, instead of E2A_Hair"
+  }
+ },
+ "materials": {
+  "E2A_skin": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "FrontSide",
+   "maps": {
+    "map": "tex/skin_<character>.jpg",
+    "normalMap": "tex/skin_normal.jpg",
+    "roughnessMap": "tex/skin_orm.jpg"
+   },
+   "color": "#ffffff",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.62,
+     "normalScale": [
+      0.35,
+      0.35
+     ],
+     "sheen": 0.25,
+     "sheenRoughness": 0.5,
+     "sheenColor": "#7a4a34",
+     "specularIntensity": 0.35,
+     "useRoughnessMap": false,
+     "albedoDetail": 0.45
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 1.0,
+     "normalScale": [
+      0.8,
+      0.8
+     ],
+     "sheen": 0.18,
+     "sheenRoughness": 0.45,
+     "sheenColor": "#8a5238",
+     "specularIntensity": 0.5,
+     "albedoDetail": 0.85
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.86,
+     "normalScale": [
+      1.15,
+      1.15
+     ],
+     "sheen": 0.12,
+     "sheenRoughness": 0.4,
+     "sheenColor": "#9a5a3c",
+     "specularIntensity": 0.65,
+     "clearcoat": 0.08,
+     "clearcoatRoughness": 0.45,
+     "albedoDetail": 1.0,
+     "subsurfaceHint": 0.12
+    }
+   }
+  },
+  "E2A_eye": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "FrontSide",
+   "maps": {
+    "map": "tex/eye.jpg"
+   },
+   "color": "#ffffff",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.45,
+     "clearcoat": 0.12,
+     "clearcoatRoughness": 0.08,
+     "specularIntensity": 0.25
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.38,
+     "clearcoat": 0.25,
+     "clearcoatRoughness": 0.06,
+     "specularIntensity": 0.3
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.3,
+     "clearcoat": 0.45,
+     "clearcoatRoughness": 0.03,
+     "specularIntensity": 0.35
+    }
+   }
+  },
+  "E2A_hair": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "DoubleSide",
+   "maps": {
+    "normalMap": "tex/curl_normal.jpg"
+   },
+   "color": "hair.<tone>",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.9,
+     "normalScale": [
+      0.6,
+      0.6
+     ]
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.82,
+     "normalScale": [
+      1.0,
+      1.0
+     ]
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.74,
+     "normalScale": [
+      1.3,
+      1.3
+     ]
+    }
+   }
+  },
+  "E2A_jersey": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "DoubleSide",
+   "maps": {
+    "map": "tex/jersey_<kit>.jpg or a canvas",
+    "normalMap": "tex/jersey_normal.jpg",
+    "aoMap": "tex/jersey_orm.jpg",
+    "roughnessMap": "tex/jersey_orm.jpg"
+   },
+   "color": "#ffffff",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.92,
+     "normalScale": [
+      1.013,
+      1.013
+     ],
+     "sheen": 0.35,
+     "sheenRoughness": 0.8,
+     "specularIntensity": 0.25,
+     "aoMapIntensity": 0.8
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.86,
+     "normalScale": [
+      1.35,
+      1.35
+     ],
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22,
+     "aoMapIntensity": 1.0
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.78,
+     "normalScale": [
+      1.688,
+      1.688
+     ],
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35,
+     "aoMapIntensity": 1.0
+    }
+   }
+  },
+  "E2A_shorts": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "DoubleSide",
+   "maps": {
+    "map": "tex/shorts_<kit>.jpg or a canvas",
+    "normalMap": "tex/shorts_normal.jpg",
+    "aoMap": "tex/shorts_orm.jpg",
+    "roughnessMap": "tex/shorts_orm.jpg"
+   },
+   "color": "#ffffff",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.92,
+     "normalScale": [
+      1.013,
+      1.013
+     ],
+     "sheen": 0.35,
+     "sheenRoughness": 0.8,
+     "specularIntensity": 0.25,
+     "aoMapIntensity": 0.8
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.86,
+     "normalScale": [
+      1.35,
+      1.35
+     ],
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22,
+     "aoMapIntensity": 1.0
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.78,
+     "normalScale": [
+      1.688,
+      1.688
+     ],
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35,
+     "aoMapIntensity": 1.0
+    }
+   }
+  },
+  "E2A_trim": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "FrontSide",
+   "maps": {
+    "normalMap": "tex/rib_normal.jpg"
+   },
+   "color": "kit.trim",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.92,
+     "normalScale": [
+      0.375,
+      0.375
+     ],
+     "sheen": 0.35,
+     "sheenRoughness": 0.8,
+     "specularIntensity": 0.25
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.86,
+     "normalScale": [
+      0.5,
+      0.5
+     ],
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.78,
+     "normalScale": [
+      0.625,
+      0.625
+     ],
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
+    }
+   }
+  },
+  "E2A_trim_waist": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "FrontSide",
+   "maps": {
+    "normalMap": "tex/rib_normal.jpg"
+   },
+   "color": "kit.shorts",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.92,
+     "normalScale": [
+      0.375,
+      0.375
+     ],
+     "sheen": 0.35,
+     "sheenRoughness": 0.8,
+     "specularIntensity": 0.25
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.86,
+     "normalScale": [
+      0.5,
+      0.5
+     ],
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.78,
+     "normalScale": [
+      0.625,
+      0.625
+     ],
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
+    }
+   }
+  },
+  "E2A_sock": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "FrontSide",
+   "maps": {
+    "normalMap": "tex/rib_normal.jpg"
+   },
+   "color": "kit.sock",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.92,
+     "normalScale": [
+      0.375,
+      0.375
+     ],
+     "sheen": 0.35,
+     "sheenRoughness": 0.8,
+     "specularIntensity": 0.25
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.86,
+     "normalScale": [
+      0.5,
+      0.5
+     ],
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.78,
+     "normalScale": [
+      0.625,
+      0.625
+     ],
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
+    }
+   }
+  },
+  "E2A_accessory": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "FrontSide",
+   "maps": {
+    "normalMap": "tex/rib_normal.jpg"
+   },
+   "color": "kit.trim",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.92,
+     "normalScale": [
+      0.375,
+      0.375
+     ],
+     "sheen": 0.35,
+     "sheenRoughness": 0.8,
+     "specularIntensity": 0.25
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.86,
+     "normalScale": [
+      0.5,
+      0.5
+     ],
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.78,
+     "normalScale": [
+      0.625,
+      0.625
+     ],
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
+    }
+   }
+  },
+  "E2A_shoe": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "FrontSide",
+   "maps": {
+    "map": "tex/shoe_<kit>.jpg",
+    "normalMap": "tex/shoe_normal.jpg"
+   },
+   "color": "#ffffff",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.55,
+     "normalScale": [
+      0.6,
+      0.6
+     ],
+     "clearcoat": 0.0,
+     "specularIntensity": 0.5
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.46,
+     "normalScale": [
+      1.0,
+      1.0
+     ],
+     "clearcoat": 0.15,
+     "clearcoatRoughness": 0.35,
+     "specularIntensity": 0.6
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.38,
+     "normalScale": [
+      1.2,
+      1.2
+     ],
+     "clearcoat": 0.35,
+     "clearcoatRoughness": 0.25,
+     "specularIntensity": 0.7
+    }
+   }
+  },
+  "E2A_shoe_lace": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "DoubleSide",
+   "maps": {},
+   "color": "kit.lace",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.92,
+     "sheen": 0.35,
+     "sheenRoughness": 0.8,
+     "specularIntensity": 0.25
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.86,
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.78,
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
+    }
+   }
+  },
+  "E2A_shoe_lining": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "DoubleSide",
+   "maps": {},
+   "color": "kit.lining",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.92,
+     "sheen": 0.35,
+     "sheenRoughness": 0.8,
+     "specularIntensity": 0.25
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.86,
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.78,
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
+    }
+   }
+  },
+  "E2A_sole_mid": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "FrontSide",
+   "maps": {},
+   "color": "kit.mid",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.55,
+     "clearcoat": 0.0,
+     "specularIntensity": 0.5
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.46,
+     "clearcoat": 0.15,
+     "clearcoatRoughness": 0.35,
+     "specularIntensity": 0.6
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.38,
+     "clearcoat": 0.35,
+     "clearcoatRoughness": 0.25,
+     "specularIntensity": 0.7
+    }
+   }
+  },
+  "E2A_sole": {
+   "three": "MeshPhysicalMaterial",
+   "vertexColors": true,
+   "side": "FrontSide",
+   "maps": {},
+   "color": "kit.sole",
+   "finish": {
+    "stylised": {
+     "metalness": 0.0,
+     "roughness": 0.75,
+     "clearcoat": 0,
+     "specularIntensity": 0.5
+    },
+    "semi": {
+     "metalness": 0.0,
+     "roughness": 0.66,
+     "clearcoat": 0,
+     "clearcoatRoughness": 0.35,
+     "specularIntensity": 0.6
+    },
+    "realistic": {
+     "metalness": 0.0,
+     "roughness": 0.5800000000000001,
+     "clearcoat": 0,
+     "clearcoatRoughness": 0.25,
+     "specularIntensity": 0.7
+    }
+   }
+  },
+  "E2A_frame": {
+   "three": "MeshPhysicalMaterial",
+   "color": "#15171C",
+   "roughness": 0.42,
+   "clearcoat": 0.3
+  },
+  "E2A_lens": {
+   "three": "MeshPhysicalMaterial",
+   "color": "#E8EEF6",
+   "roughness": 0.08,
+   "transparent": true,
+   "opacity": 0.14,
+   "depthWrite": false,
+   "side": "DoubleSide"
+  }
+ },
+ "jerseyUV": {
+  "circumference_m": 1.1581,
+  "height_m": 0.7661,
+  "front_centre_u": 0.25,
+  "back_centre_u": 0.75,
+  "v": "0 = top of the strap, 1 = hem edge (inside the shorts)",
+  "canvas_px": [
+   2048,
+   1024
+  ],
+  "px_per_m": [
+   1768.5,
+   1336.7
+  ],
+  "drape_x": 0.885,
+  "text_y_scale": 0.669,
+  "note": "on a 2:1 canvas draw text with ctx.scale(1, 0.669): 0.756 for the pixel aspect x 0.885 because the draped cloth is 11.5 % narrower than the pattern; font size in px = height_m * 1336.7 / 0.669 / cap height ratio (Anton 0.73)",
+  "front_neckline_bottom_v": 0.371,
+  "back_neckline_bottom_v": 0.121,
+  "waistband_v": 0.74,
+  "wordmark": {
+   "u": 0.25,
+   "centre_v": 0.42,
+   "height_m": 0.04
+  },
+  "front_number": {
+   "u": 0.25,
+   "centre_v": 0.572,
+   "height_m": 0.16
+  },
+  "back_number": {
+   "u": 0.75,
+   "centre_v": 0.437,
+   "height_m": 0.265
+  }
+ },
+ "shortsUV": {
+  "front_centre_u": 0.25,
+  "back_centre_u": 0.75,
+  "his_left_side_u": 0.5,
+  "his_right_side_u": [
+   0.0,
+   1.0
+  ],
+  "v": "0 = waist, 1 = hem",
+  "canvas_px": [
+   1024,
+   512
+  ]
+ }
+}

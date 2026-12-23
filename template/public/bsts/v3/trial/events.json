@@ -1,0 +1,71 @@
+{
+ "version": "BSTS-V3-TRIAL",
+ "fps": 30,
+ "density": {
+  "max_events": 10,
+  "max_impacts": 2
+ },
+ "design": "Quiz palette: sub impact on the question, tag clicks on ? / NOT HIM, rewind whoosh on Watch, subtle riser into the reveal, final sting on the make. No bounces, no squeaks.",
+ "voice": "/home/user/e2a-tiktok-media/template/public/bsts/v3/trial/voice.proc.wav",
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/bsts/v3/trial/bsts-v3-trial.words.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "duration": 29.78,
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_b",
+   "t": 0.14,
+   "voice_mode": "feature",
+   "priority": 1,
+   "gain_db": -4,
+   "visual": "GUESS WHO SCORES? title"
+  },
+  {
+   "id": "qmarks",
+   "type": "PLAYER_HIGHLIGHT",
+   "sound": "click_tag_on",
+   "t": 0.3,
+   "priority": 4,
+   "gain_db": -8,
+   "visual": "? pins pop on the five attackers"
+  },
+  {
+   "id": "nothim",
+   "type": "THREAT_TAG",
+   "sound": "click_double_select",
+   "t": 4.0,
+   "priority": 4,
+   "gain_db": -8,
+   "visual": "NOT HIM on the point guard"
+  },
+  {
+   "id": "watch",
+   "type": "TACTICAL_TRANSITION",
+   "sound": "whoosh_deep_rewind",
+   "t": 7.04,
+   "anchor": "peak",
+   "priority": 3,
+   "gain_db": -7,
+   "visual": "back to the start, other sideline"
+  },
+  {
+   "id": "riser",
+   "type": "PASS_REVEAL",
+   "sound": "riser_3s_subtle",
+   "t": 23.8,
+   "anchor": "end",
+   "priority": 2,
+   "gain_db": -7,
+   "visual": "build from the back screen to the reveal"
+  },
+  {
+   "id": "reveal",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_sting_final",
+   "t": 25.163,
+   "priority": 1,
+   "visual": "the make: THE SCREENER!"
+  }
+ ]
+}

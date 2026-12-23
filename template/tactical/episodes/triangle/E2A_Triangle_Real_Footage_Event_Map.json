@@ -1,0 +1,18 @@
+{
+ "file": "Grabación de pantalla 2026-12-14 220919.mp4 (owner screen recording, 1568x950, 30 fps, 17.97 s). NOT in the repo.",
+ "rights": "Broadcast NBA footage captured from a YouTube page: UNLICENSED. Internal preview only. Nothing removed (no watermark / scorebug / player UI removal).",
+ "method": "Frame-by-frame stills (ffmpeg, 0.1-0.5 s steps, 100 px grid) viewed by Claude; low resolution (SD broadcast upscaled). Positions are approximate source pixels. No tracking software; no identification by face.",
+ "classification": {"0.00-0.80": "HISTORICAL GAME FOOTAGE (used: opening A)", "7.60-13.70": "HISTORICAL GAME FOOTAGE used as REAL TRIANGLE OFFENSE APPLICATION only where a shape is observable (freeze 11.40)", "3D sections": "DIDACTIC RECONSTRUCTION (E2A), not this possession"},
+ "events": [
+  {"src": [0.0, 0.85], "what": "Baseline camera, Bulls in white near the basket, jersey #91 legible (Bulls). Crowd, BULLS lettering on the baseline.", "use": "opening A, 0.6x, edit 0.00-1.30", "confidence": "high (visual)"},
+  {"src": [0.9, 1.5], "what": "A video-player PLAY icon is burned into the recording (~768,516 px).", "use": "EXCLUDED", "confidence": "high"},
+  {"src": [2.0, 4.4], "what": "Close-up of a Utah player (purple). Not identified.", "use": "EXCLUDED", "confidence": "high"},
+  {"src": [4.5, 7.5], "what": "Wide sideline broadcast angle, United Center (CHICAGO lettering on the baseline, Bulls logo at centre of the key side). Bulls in white vs Jazz in purple; ball brought up and organised.", "use": "not used (time)", "confidence": "high"},
+  {"src": [7.6, 9.5], "what": "Distribution: a Bulls #33 on the near-side perimeter (top / wing area) pointing; a Bulls player in the paint; players spread.", "use": "edit 52.60-54.50", "confidence": "medium (numbers small)"},
+  {"src": [9.5, 11.4], "what": "Circulation: at 10.8-11.4 three Bulls form a visible NEAR-SIDE shape: #33 at the near wing / top (~480,815 feet), a player in the paint near the block (~940,670), a player in the near corner by the baseline (~1410,780). A fourth Bulls player near the far elbow (~790,400).", "use": "edit 54.50-56.40 + FREEZE at 11.40 (edit 56.40-57.50) with the observed triangle (labelled OBSERVED SHAPE · NOT A PLAY DIAGRAM)", "confidence": "medium: the wing-post-corner shape is visible; that it is a called triangle-offense set is an interpretation, not verified"},
+  {"src": [11.4, 13.7], "what": "Action: the ball moves to the top / elbow area, then a drive / attack into the crowded paint; bodies converge at the rim.", "use": "edit 57.50-59.90 at 0.95x", "confidence": "medium"},
+  {"src": [13.6, 15.8], "what": "Shot attempt near the rim; the RESULT IS NOT VERIFIABLE (fast pan, blur, low resolution).", "use": "cut before the result (13.7); no made shot claimed", "confidence": "-"},
+  {"src": [16.0, 17.97], "what": "YouTube end screen / player UI.", "use": "EXCLUDED", "confidence": "high"}
+ ],
+ "not_claimed": ["Jordan (#23) is not legible in the used frames: he is not named or ringed on the real footage", "no game date / series claimed (only Bulls vs Jazz at the United Center, visible)", "no made basket claimed", "no claim that this exact possession is the didactic 3D play"]
+}

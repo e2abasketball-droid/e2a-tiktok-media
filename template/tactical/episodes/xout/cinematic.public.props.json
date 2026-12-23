@@ -1,0 +1,575 @@
+{
+ "fps": 30,
+ "duration": 59.0,
+ "segs": [
+  {
+   "type": "plate",
+   "from": 0.0,
+   "to": 6.85,
+   "src": "xout/plates.mp4",
+   "srcFrom": 0.0,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 6.85,
+   "to": 7.123,
+   "src": "xout/plates.mp4",
+   "srcFrom": 6.817,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02,
+   "freeze": true
+  },
+  {
+   "type": "plate",
+   "from": 6.85,
+   "to": 10.35,
+   "src": "xout/plates.mp4",
+   "srcFrom": 6.85,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02,
+   "enter": {
+    "mode": "left",
+    "dur": 0.24,
+    "line": "#C9A24D"
+   }
+  },
+  {
+   "type": "plate",
+   "from": 10.35,
+   "to": 12.95,
+   "src": "xout/plates.mp4",
+   "srcFrom": 10.35,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 12.95,
+   "to": 16.2,
+   "src": "xout/plates.mp4",
+   "srcFrom": 12.95,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 16.2,
+   "to": 16.473,
+   "src": "xout/plates.mp4",
+   "srcFrom": 16.167,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02,
+   "freeze": true
+  },
+  {
+   "type": "plate",
+   "from": 16.2,
+   "to": 18.75,
+   "src": "xout/plates.mp4",
+   "srcFrom": 16.2,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02,
+   "enter": {
+    "mode": "left",
+    "dur": 0.24,
+    "line": "#C9A24D"
+   }
+  },
+  {
+   "type": "plate",
+   "from": 18.75,
+   "to": 23.15,
+   "src": "xout/plates.mp4",
+   "srcFrom": 18.75,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 23.15,
+   "to": 27.55,
+   "src": "xout/plates.mp4",
+   "srcFrom": 23.15,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 27.55,
+   "to": 29.25,
+   "src": "xout/plates.mp4",
+   "srcFrom": 27.55,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 29.25,
+   "to": 32.55,
+   "src": "xout/plates.mp4",
+   "srcFrom": 29.25,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 32.55,
+   "to": 35.7,
+   "src": "xout/plates.mp4",
+   "srcFrom": 32.55,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 35.7,
+   "to": 39.65,
+   "src": "xout/plates.mp4",
+   "srcFrom": 35.7,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 39.65,
+   "to": 44.15,
+   "src": "xout/plates.mp4",
+   "srcFrom": 39.65,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02
+  },
+  {
+   "type": "plate",
+   "from": 44.15,
+   "to": 44.423,
+   "src": "xout/plates.mp4",
+   "srcFrom": 44.117,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02,
+   "freeze": true
+  },
+  {
+   "type": "plate",
+   "from": 44.15,
+   "to": 50.6,
+   "src": "xout/plates.mp4",
+   "srcFrom": 44.15,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02,
+   "enter": {
+    "mode": "right",
+    "dur": 0.24,
+    "line": "#C9A24D"
+   }
+  },
+  {
+   "type": "plate",
+   "from": 50.6,
+   "to": 50.873,
+   "src": "xout/plates.mp4",
+   "srcFrom": 50.567,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02,
+   "freeze": true
+  },
+  {
+   "type": "plate",
+   "from": 50.6,
+   "to": 59.0,
+   "src": "xout/plates.mp4",
+   "srcFrom": 50.6,
+   "tone": {
+    "b": 1.0,
+    "s": 1.0
+   },
+   "grade": 0.02,
+   "enter": {
+    "mode": "left",
+    "dur": 0.24,
+    "line": "#C9A24D"
+   }
+  }
+ ],
+ "subsV4": [
+  {
+   "from": 0.632,
+   "to": 2.192,
+   "text": "I stopped the layup!"
+  },
+  {
+   "from": 4.392,
+   "to": 6.655,
+   "text": "So how is that corner three on me?"
+  },
+  {
+   "from": 6.852,
+   "to": 8.532,
+   "text": "Nobody's blaming you."
+  },
+  {
+   "from": 8.532,
+   "to": 10.355,
+   "text": "Look at your teammate on the wing."
+  },
+  {
+   "from": 10.362,
+   "to": 12.985,
+   "text": "Hold on, he's supposed to leave his man?"
+  },
+  {
+   "from": 12.992,
+   "to": 13.552,
+   "text": "Yep."
+  },
+  {
+   "from": 13.552,
+   "to": 14.9,
+   "text": "That's the X-out."
+  },
+  {
+   "from": 16.295,
+   "to": 16.935,
+   "text": "Rewind."
+  },
+  {
+   "from": 16.935,
+   "to": 18.775,
+   "text": "You start on the corner shooter."
+  },
+  {
+   "from": 18.775,
+   "to": 20.855,
+   "text": "The drive gets past us on the baseline,"
+  },
+  {
+   "from": 20.855,
+   "to": 23.175,
+   "text": "so you slide over and stop the ball."
+  },
+  {
+   "from": 23.175,
+   "to": 24.295,
+   "text": "Now your wing defender"
+  },
+  {
+   "from": 24.295,
+   "to": 25.975,
+   "text": "is guarding two shooters."
+  },
+  {
+   "from": 25.975,
+   "to": 27.375,
+   "text": "So where does he stand?"
+  },
+  {
+   "from": 27.605,
+   "to": 28.995,
+   "text": "Right in the middle of them?"
+  },
+  {
+   "from": 29.175,
+   "to": 29.935,
+   "text": "Exactly."
+  },
+  {
+   "from": 29.935,
+   "to": 32.535,
+   "text": "He sinks while the driver still has the ball."
+  },
+  {
+   "from": 32.535,
+   "to": 34.255,
+   "text": "The second that pass is thrown,"
+  },
+  {
+   "from": 34.255,
+   "to": 35.695,
+   "text": "he flies to the corner."
+  },
+  {
+   "from": 35.695,
+   "to": 37.015,
+   "text": "And I pick up his man?"
+  },
+  {
+   "from": 37.015,
+   "to": 37.815,
+   "text": "You got it."
+  },
+  {
+   "from": 37.815,
+   "to": 39.695,
+   "text": "Call it out and sprint to the wing."
+  },
+  {
+   "from": 39.695,
+   "to": 41.015,
+   "text": "Don't wait for the catch."
+  },
+  {
+   "from": 41.015,
+   "to": 42.855,
+   "text": "Move while the ball is in the air."
+  },
+  {
+   "from": 44.265,
+   "to": 45.81,
+   "text": "Now at game speed."
+  },
+  {
+   "from": 47.485,
+   "to": 48.17,
+   "text": "Corner."
+  },
+  {
+   "from": 48.255,
+   "to": 49.005,
+   "text": "Wing."
+  },
+  {
+   "from": 49.275,
+   "to": 50.24,
+   "text": "Already there."
+  },
+  {
+   "from": 50.365,
+   "to": 51.205,
+   "text": "Now flip it."
+  },
+  {
+   "from": 51.205,
+   "to": 51.965,
+   "text": "You're the driver,"
+  },
+  {
+   "from": 51.965,
+   "to": 53.565,
+   "text": "and the low man steps up."
+  },
+  {
+   "from": 53.565,
+   "to": 54.63,
+   "text": "What's your read?"
+  }
+ ],
+ "titles": [
+  {
+   "from": 4.352,
+   "to": 6.85,
+   "lines": [
+    "WHOSE FAULT?"
+   ],
+   "accent": [
+    0
+   ],
+   "y": 170,
+   "size": 112
+  },
+  {
+   "from": 14.022,
+   "to": 16.2,
+   "kicker": "E2A BASKETBALL \u00b7 DEFENSE",
+   "lines": [
+    "THE",
+    "X-OUT"
+   ],
+   "accent": [
+    1
+   ],
+   "y": 170,
+   "size": 124
+  },
+  {
+   "from": 24.895,
+   "to": 27.55,
+   "lines": [
+    "TWO SHOOTERS."
+   ],
+   "accent": [
+    0
+   ],
+   "y": 170,
+   "size": 104
+  },
+  {
+   "from": 30.095,
+   "to": 32.55,
+   "lines": [
+    "SINK EARLY."
+   ],
+   "accent": [
+    0
+   ],
+   "y": 170,
+   "size": 104
+  },
+  {
+   "from": 40.975,
+   "to": 42.865,
+   "lines": [
+    "BALL IN THE AIR."
+   ],
+   "accent": [
+    0
+   ],
+   "y": 170,
+   "size": 100
+  },
+  {
+   "from": 42.865,
+   "to": 44.15,
+   "lines": [
+    "SEE THE X?"
+   ],
+   "accent": [
+    0
+   ],
+   "y": 170,
+   "size": 124
+  },
+  {
+   "from": 44.2,
+   "to": 47.445,
+   "lines": [
+    "GAME SPEED."
+   ],
+   "accent": [
+    0
+   ],
+   "y": 170,
+   "size": 104
+  },
+  {
+   "from": 53.745,
+   "to": 54.915,
+   "kicker": "NOW FLIP IT",
+   "lines": [
+    "WHAT'S YOUR",
+    "READ?"
+   ],
+   "accent": [
+    1
+   ],
+   "y": 170,
+   "size": 104
+  },
+  {
+   "from": 54.915,
+   "to": 59.0,
+   "kicker": "E2A BASKETBALL",
+   "lines": [
+    "COMMENT",
+    "A, B OR C"
+   ],
+   "accent": [
+    1
+   ],
+   "y": 170,
+   "size": 110
+  }
+ ],
+ "trails": [],
+ "marks": [],
+ "chips": [
+  {
+   "from": 53.545,
+   "to": 59.0,
+   "index": "A",
+   "text": "FINISH AT THE RIM",
+   "y": 1120,
+   "size": 34
+  },
+  {
+   "from": 53.895,
+   "to": 59.0,
+   "index": "B",
+   "text": "SKIP TO THE CORNER",
+   "y": 1198,
+   "size": 34
+  },
+  {
+   "from": 54.245,
+   "to": 59.0,
+   "index": "C",
+   "text": "HIT THE WING",
+   "y": 1276,
+   "size": 34
+  }
+ ],
+ "bars": [],
+ "stamps": [
+  {
+   "from": 55.165,
+   "to": 59.0,
+   "src": "brand/e2a-logo-2026.png",
+   "x": 440,
+   "y": 1420,
+   "w": 200
+  }
+ ],
+ "theme": {
+  "accent": "#C9A24D",
+  "bg0": "#12264D",
+  "bg1": "#0B1C3D",
+  "bg2": "#060E20",
+  "stroke": "201,162,77",
+  "rule": "#C9A24D"
+ },
+ "previewTag": null,
+ "previewAll": true,
+ "subY": 1480,
+ "typo": "B"
+}

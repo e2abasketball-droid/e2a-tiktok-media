@@ -1,0 +1,1497 @@
+{
+ "schema": "e2a-narration-direction-templates/1",
+ "status": "LAB prototype (2026-12-20). Direction only: produces prompts for tools/narrator.py; never calls ElevenLabs.",
+ "narrator": {
+  "voice_name": "Nathaniel - Live Football Commentator",
+  "voice_id": "9rR45HW0vcBmpCbkc4m9",
+  "model_id": "eleven_v4",
+  "generations_count": 1,
+  "voice_settings": "NOT SET (owner rule; connector defaults)",
+  "source": "config/e2a-narrator-default.json + CLAUDE.md rules 1 and 8"
+ },
+ "eleven_v4_constraints": {
+  "flow": "continuous: ONE paragraph, sentences joined by one space (Audio System V2, owner 2026-12-10)",
+  "max_tags": 2,
+  "max_tag_words": 12,
+  "forbidden": [
+   "[pause",
+   "...",
+   "line breaks",
+   "SSML <break>"
+  ],
+  "caps_per_sentence": 1,
+  "how_direction_is_carried": "1 opening tag sets the whole delivery; at most 1 forced turn tag ('tag!' in narrator.py) at the single biggest emotional turn. Everything else is written into the TEXT: sentence length = pace, full stop = natural pause (<= 0.75 s), comma = short beat (<= 0.35 s), question mark = lift, ONE capitalised word = stress. Never insert silence afterwards.",
+  "pause_targets_s": {
+   "comma": [
+    0.15,
+    0.35
+   ],
+   "full_stop": [
+    0.35,
+    0.75
+   ],
+   "question": [
+    0.4,
+    0.75
+   ]
+  },
+  "validator_limits": "tools/e2a_narration_validator.py: NATURAL <= 0.75 s after . ? ! and <= 0.35 s after , ; : ; INTERRUPT > 0.18 s inside a phrase",
+  "rate_limits_wps": [
+   2.2,
+   3.4
+  ],
+  "rate_source": "tools/e2a_script_integrity.py check 5 (Nathaniel ~2.8 w/s measured)"
+ },
+ "intensity_scale": "1 calm .. 5 peak (never shouting; the reveal is energetic, not loud)",
+ "templates": {
+  "coaching": {
+   "label": "Coaching (direct instruction, player-facing)",
+   "use_for": "drills, footwork, how-to-guard, technique cues",
+   "hook": {
+    "power": 4,
+    "max_words": 10,
+    "devices": [
+     "direct challenge to the player",
+     "a mistake the viewer makes",
+     "imperative verb first"
+    ],
+    "example": "Stop reaching. Your feet win this, not your hands."
+   },
+   "pace": {
+    "wpm": [
+     150,
+     180
+    ],
+    "note": "steady; cues short and repeatable"
+   },
+   "pauses": [
+    {
+     "where": "after each coaching cue",
+     "how": "full stop",
+     "s": [
+      0.4,
+      0.7
+     ]
+    },
+    {
+     "where": "inside a cue",
+     "how": "none (no comma inside a 3-6 word cue)",
+     "s": [
+      0,
+      0
+     ]
+    }
+   ],
+   "emphasis": {
+    "max_caps_per_script": 3,
+    "stress": [
+     "the action verb of the cue",
+     "body part / footwork word"
+    ],
+    "avoid": [
+     "stressing articles or the player's name"
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     4
+    ],
+    [
+     0.2,
+     3
+    ],
+    [
+     0.6,
+     3
+    ],
+    [
+     0.85,
+     4
+    ],
+    [
+     1.0,
+     3
+    ]
+   ],
+   "phase_plan": [
+    [
+     "hook",
+     0.12
+    ],
+    [
+     "setup",
+     0.18
+    ],
+    [
+     "explanation",
+     0.4
+    ],
+    [
+     "lesson",
+     0.2
+    ],
+    [
+     "close",
+     0.1
+    ]
+   ],
+   "emotional_turns": [
+    {
+     "at": "lesson",
+     "from": "instructive",
+     "to": "encouraging",
+     "cue_words": [
+      "now",
+      "next time",
+      "every time"
+     ]
+    }
+   ],
+   "transitions": [
+    "Next.",
+    "Now watch the feet.",
+    "Here's the cue."
+   ],
+   "close": {
+    "type": "repeatable cue + call to practise",
+    "example": "Feet first. Every rep."
+   },
+   "eleven_v4": {
+    "open_tag": "confident coach, clear and direct",
+    "turn_tag": "encouraging, warm",
+    "turn_phase": "lesson"
+   }
+  },
+  "tactical_breakdown": {
+   "label": "Tactical breakdown (Chicago format, play explained step by step)",
+   "use_for": "set plays, rotations, reads, coverage breakdowns (default for E2A tactical reels)",
+   "hook": {
+    "power": 5,
+    "max_words": 12,
+    "devices": [
+     "name the problem the play solves",
+     "one defender / two threats dilemma",
+     "question the viewer must answer"
+    ],
+    "example": "One defender. Two shooters. What's your move?"
+   },
+   "pace": {
+    "wpm": [
+     160,
+     190
+    ],
+    "note": "fast setup, slower on the key read, fast payoff"
+   },
+   "pauses": [
+    {
+     "where": "before the key read",
+     "how": "full stop, then a short sentence",
+     "s": [
+      0.45,
+      0.75
+     ]
+    },
+    {
+     "where": "between action steps",
+     "how": "comma",
+     "s": [
+      0.15,
+      0.3
+     ]
+    }
+   ],
+   "emphasis": {
+    "max_caps_per_script": 2,
+    "stress": [
+     "the read / the decision word",
+     "the player role (low man, tagger)"
+    ],
+    "avoid": [
+     "stressing every action",
+     "numbers in CAPS"
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     5
+    ],
+    [
+     0.15,
+     3
+    ],
+    [
+     0.5,
+     3
+    ],
+    [
+     0.65,
+     4
+    ],
+    [
+     0.75,
+     5
+    ],
+    [
+     0.9,
+     3
+    ],
+    [
+     1.0,
+     4
+    ]
+   ],
+   "phase_plan": [
+    [
+     "hook",
+     0.12
+    ],
+    [
+     "setup",
+     0.18
+    ],
+    [
+     "explanation",
+     0.28
+    ],
+    [
+     "pre-reveal",
+     0.1
+    ],
+    [
+     "reveal",
+     0.12
+    ],
+    [
+     "lesson",
+     0.12
+    ],
+    [
+     "close",
+     0.08
+    ]
+   ],
+   "emotional_turns": [
+    {
+     "at": "reveal",
+     "from": "measured analysis",
+     "to": "energetic reveal",
+     "cue_words": [
+      "watch",
+      "now",
+      "that's",
+      "boom",
+      "open"
+     ]
+    }
+   ],
+   "transitions": [
+    "Watch the low man.",
+    "Here's the read.",
+    "Same situation."
+   ],
+   "close": {
+    "type": "principle in one line, optionally a rewatch prompt",
+    "example": "That's how five defenders move as one."
+   },
+   "eleven_v4": {
+    "open_tag": "intriguing, confident, quick",
+    "turn_tag": "energetic reveal",
+    "turn_phase": "reveal"
+   }
+  },
+  "sports_documentary": {
+   "label": "Sports documentary (cinematic narrator, observational)",
+   "use_for": "player/club portraits, season stories, long-form intros",
+   "hook": {
+    "power": 3,
+    "max_words": 14,
+    "devices": [
+     "a concrete image or moment",
+     "understatement",
+     "a time and a place"
+    ],
+    "example": "Madrid, two in the morning. The gym lights are still on."
+   },
+   "pace": {
+    "wpm": [
+     130,
+     155
+    ],
+    "note": "unhurried; longer sentences allowed (<= 18 words)"
+   },
+   "pauses": [
+    {
+     "where": "after scene-setting sentences",
+     "how": "full stop",
+     "s": [
+      0.5,
+      0.75
+     ]
+    },
+    {
+     "where": "lists of images",
+     "how": "commas",
+     "s": [
+      0.2,
+      0.35
+     ]
+    }
+   ],
+   "emphasis": {
+    "max_caps_per_script": 1,
+    "stress": [
+     "the one word that carries the theme"
+    ],
+    "avoid": [
+     "hype words",
+     "exclamation marks"
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     3
+    ],
+    [
+     0.3,
+     2
+    ],
+    [
+     0.6,
+     3
+    ],
+    [
+     0.8,
+     4
+    ],
+    [
+     1.0,
+     2
+    ]
+   ],
+   "phase_plan": [
+    [
+     "hook",
+     0.14
+    ],
+    [
+     "setup",
+     0.26
+    ],
+    [
+     "suspense",
+     0.2
+    ],
+    [
+     "reveal",
+     0.15
+    ],
+    [
+     "lesson",
+     0.15
+    ],
+    [
+     "close",
+     0.1
+    ]
+   ],
+   "emotional_turns": [
+    {
+     "at": "reveal",
+     "from": "observational",
+     "to": "quietly moved",
+     "cue_words": [
+      "until",
+      "then",
+      "that night"
+     ]
+    }
+   ],
+   "transitions": [
+    "Years later.",
+    "That was the start.",
+    "But the story changes."
+   ],
+   "close": {
+    "type": "quiet resolution, no call to action",
+    "example": "Some lessons only the game can teach."
+   },
+   "eleven_v4": {
+    "open_tag": "cinematic documentary narrator, calm, warm",
+    "turn_tag": "quietly intense",
+    "turn_phase": "reveal"
+   }
+  },
+  "basketball_iq": {
+   "label": "Basketball IQ (quiz / read-the-play, viewer decides)",
+   "use_for": "IQ tests, decision reels, 'what's the right read' (approved reference: Basketball IQ 01 V3)",
+   "hook": {
+    "power": 5,
+    "max_words": 10,
+    "devices": [
+     "direct question",
+     "'most players miss this'",
+     "time pressure"
+    ],
+    "example": "Ninety percent of players miss this pass. Do you?"
+   },
+   "pace": {
+    "wpm": [
+     165,
+     200
+    ],
+    "note": "fast question, a beat to think (question mark), fast answer"
+   },
+   "pauses": [
+    {
+     "where": "after the quiz question",
+     "how": "question mark (the decision window is visual, not a silence inserted in the take)",
+     "s": [
+      0.45,
+      0.75
+     ]
+    },
+    {
+     "where": "before the answer",
+     "how": "full stop",
+     "s": [
+      0.35,
+      0.6
+     ]
+    }
+   ],
+   "emphasis": {
+    "max_caps_per_script": 2,
+    "stress": [
+     "the correct option",
+     "the cue the viewer should have seen"
+    ],
+    "avoid": [
+     "CAPS on the wrong option"
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     5
+    ],
+    [
+     0.2,
+     3
+    ],
+    [
+     0.45,
+     4
+    ],
+    [
+     0.6,
+     5
+    ],
+    [
+     0.8,
+     3
+    ],
+    [
+     1.0,
+     4
+    ]
+   ],
+   "phase_plan": [
+    [
+     "hook",
+     0.14
+    ],
+    [
+     "setup",
+     0.16
+    ],
+    [
+     "suspense",
+     0.14
+    ],
+    [
+     "reveal",
+     0.16
+    ],
+    [
+     "explanation",
+     0.2
+    ],
+    [
+     "lesson",
+     0.12
+    ],
+    [
+     "close",
+     0.08
+    ]
+   ],
+   "emotional_turns": [
+    {
+     "at": "reveal",
+     "from": "teasing question",
+     "to": "excited answer",
+     "cue_words": [
+      "answer",
+      "watch",
+      "the pass",
+      "right"
+     ]
+    }
+   ],
+   "transitions": [
+    "Pause it. What do you see?",
+    "Here's the answer.",
+    "Now rewind."
+   ],
+   "close": {
+    "type": "score yourself / rewatch prompt",
+    "example": "Got it right? Then you read the game."
+   },
+   "eleven_v4": {
+    "open_tag": "urgent, intriguing, confident",
+    "turn_tag": "excited, energetic reveal",
+    "turn_phase": "reveal"
+   }
+  },
+  "storytelling": {
+   "label": "Storytelling (anecdote with a point)",
+   "use_for": "coach stories, Spain/Australia bridge anecdotes, 'the day I learned...'",
+   "hook": {
+    "power": 4,
+    "max_words": 12,
+    "devices": [
+     "in medias res",
+     "a line of dialogue",
+     "a surprising result first"
+    ],
+    "example": "My first coach in Spain never let me shoot. For a month."
+   },
+   "pace": {
+    "wpm": [
+     145,
+     175
+    ],
+    "note": "conversational; speed up in the action, slow down in the meaning"
+   },
+   "pauses": [
+    {
+     "where": "before the twist",
+     "how": "short sentence after a full stop",
+     "s": [
+      0.5,
+      0.75
+     ]
+    },
+    {
+     "where": "dialogue",
+     "how": "comma before the quote",
+     "s": [
+      0.15,
+      0.3
+     ]
+    }
+   ],
+   "emphasis": {
+    "max_caps_per_script": 2,
+    "stress": [
+     "the twist word",
+     "the time word (never, always, once)"
+    ],
+    "avoid": [
+     "stressing names"
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     4
+    ],
+    [
+     0.25,
+     3
+    ],
+    [
+     0.55,
+     4
+    ],
+    [
+     0.7,
+     5
+    ],
+    [
+     0.85,
+     3
+    ],
+    [
+     1.0,
+     3
+    ]
+   ],
+   "phase_plan": [
+    [
+     "hook",
+     0.12
+    ],
+    [
+     "setup",
+     0.24
+    ],
+    [
+     "suspense",
+     0.18
+    ],
+    [
+     "reveal",
+     0.14
+    ],
+    [
+     "lesson",
+     0.22
+    ],
+    [
+     "close",
+     0.1
+    ]
+   ],
+   "emotional_turns": [
+    {
+     "at": "reveal",
+     "from": "telling",
+     "to": "surprised realisation",
+     "cue_words": [
+      "then",
+      "until",
+      "that's when"
+     ]
+    }
+   ],
+   "transitions": [
+    "Then it clicked.",
+    "Here's why.",
+    "Years later I got it."
+   ],
+   "close": {
+    "type": "the lesson as a takeaway line",
+    "example": "He wasn't stopping my shot. He was building my game."
+   },
+   "eleven_v4": {
+    "open_tag": "warm storyteller, conversational",
+    "turn_tag": "realisation, building intensity",
+    "turn_phase": "reveal"
+   }
+  },
+  "motivational": {
+   "label": "Motivational (energy, mindset)",
+   "use_for": "mindset reels, pre-season, training culture (MORE THAN A GAME)",
+   "hook": {
+    "power": 5,
+    "max_words": 9,
+    "devices": [
+     "second-person truth",
+     "contrast (talent vs work)",
+     "short punch"
+    ],
+    "example": "Nobody sees the reps. Everybody sees the result."
+   },
+   "pace": {
+    "wpm": [
+     150,
+     185
+    ],
+    "note": "build: short lines get shorter towards the peak"
+   },
+   "pauses": [
+    {
+     "where": "between punch lines",
+     "how": "full stop",
+     "s": [
+      0.35,
+      0.65
+     ]
+    },
+    {
+     "where": "before the final line",
+     "how": "full stop",
+     "s": [
+      0.5,
+      0.75
+     ]
+    }
+   ],
+   "emphasis": {
+    "max_caps_per_script": 3,
+    "stress": [
+     "the value word (work, every, nobody)"
+    ],
+    "avoid": [
+     "shouting every line",
+     "clichés stacked"
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     4
+    ],
+    [
+     0.2,
+     3
+    ],
+    [
+     0.5,
+     4
+    ],
+    [
+     0.8,
+     5
+    ],
+    [
+     1.0,
+     4
+    ]
+   ],
+   "phase_plan": [
+    [
+     "hook",
+     0.12
+    ],
+    [
+     "setup",
+     0.2
+    ],
+    [
+     "pre-reveal",
+     0.28
+    ],
+    [
+     "reveal",
+     0.2
+    ],
+    [
+     "close",
+     0.2
+    ]
+   ],
+   "emotional_turns": [
+    {
+     "at": "pre-reveal",
+     "from": "grounded",
+     "to": "rising conviction",
+     "cue_words": [
+      "so",
+      "that's why",
+      "every"
+     ]
+    }
+   ],
+   "transitions": [
+    "So here's the truth.",
+    "Every day.",
+    "That's the difference."
+   ],
+   "close": {
+    "type": "mantra line",
+    "example": "More than a game."
+   },
+   "eleven_v4": {
+    "open_tag": "grounded, intense, confident",
+    "turn_tag": "rising intensity, powerful",
+    "turn_phase": "pre-reveal"
+   }
+  },
+  "historical": {
+   "label": "Historical (how the game evolved)",
+   "use_for": "origins of a tactic, European vs NBA history, rule changes",
+   "hook": {
+    "power": 3,
+    "max_words": 14,
+    "devices": [
+     "a date and a consequence",
+     "'before X, nobody did Y'"
+    ],
+    "example": "In 1992, one zone defence changed European basketball."
+   },
+   "pace": {
+    "wpm": [
+     140,
+     165
+    ],
+    "note": "clear and measured; dates and names spoken slowly"
+   },
+   "pauses": [
+    {
+     "where": "after a date or name",
+     "how": "comma",
+     "s": [
+      0.2,
+      0.35
+     ]
+    },
+    {
+     "where": "between eras",
+     "how": "full stop",
+     "s": [
+      0.5,
+      0.75
+     ]
+    }
+   ],
+   "emphasis": {
+    "max_caps_per_script": 1,
+    "stress": [
+     "the innovation word"
+    ],
+    "avoid": [
+     "CAPS on dates",
+     "unverified claims (mark sources)"
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     3
+    ],
+    [
+     0.3,
+     3
+    ],
+    [
+     0.6,
+     4
+    ],
+    [
+     0.8,
+     3
+    ],
+    [
+     1.0,
+     3
+    ]
+   ],
+   "phase_plan": [
+    [
+     "hook",
+     0.14
+    ],
+    [
+     "setup",
+     0.26
+    ],
+    [
+     "explanation",
+     0.3
+    ],
+    [
+     "reveal",
+     0.12
+    ],
+    [
+     "lesson",
+     0.1
+    ],
+    [
+     "close",
+     0.08
+    ]
+   ],
+   "emotional_turns": [
+    {
+     "at": "reveal",
+     "from": "chronicle",
+     "to": "impact",
+     "cue_words": [
+      "today",
+      "still",
+      "changed"
+     ]
+    }
+   ],
+   "transitions": [
+    "A decade later.",
+    "Then came the change.",
+    "Today, everyone runs it."
+   ],
+   "close": {
+    "type": "link past to the viewer's game today",
+    "example": "You still run it. Now you know why."
+   },
+   "eleven_v4": {
+    "open_tag": "authoritative historian, measured, engaging",
+    "turn_tag": "impactful, confident",
+    "turn_phase": "reveal"
+   }
+  },
+  "educational_lesson": {
+   "label": "Educational lesson (E2A Learn 16:9, rules and concepts)",
+   "use_for": "rules, Basketball IQ fundamentals, course modules",
+   "hook": {
+    "power": 3,
+    "max_words": 14,
+    "devices": [
+     "the learning goal as a promise",
+     "a common misconception"
+    ],
+    "example": "By the end of this lesson, you'll never confuse help and recover again."
+   },
+   "pace": {
+    "wpm": [
+     135,
+     160
+    ],
+    "note": "slowest template; one idea per sentence"
+   },
+   "pauses": [
+    {
+     "where": "after each definition",
+     "how": "full stop",
+     "s": [
+      0.5,
+      0.75
+     ]
+    },
+    {
+     "where": "between list items",
+     "how": "comma",
+     "s": [
+      0.2,
+      0.35
+     ]
+    }
+   ],
+   "emphasis": {
+    "max_caps_per_script": 2,
+    "stress": [
+     "the term being defined"
+    ],
+    "avoid": [
+     "more than one new term per sentence"
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     3
+    ],
+    [
+     0.2,
+     2
+    ],
+    [
+     0.7,
+     3
+    ],
+    [
+     0.9,
+     3
+    ],
+    [
+     1.0,
+     3
+    ]
+   ],
+   "phase_plan": [
+    [
+     "hook",
+     0.12
+    ],
+    [
+     "setup",
+     0.15
+    ],
+    [
+     "explanation",
+     0.45
+    ],
+    [
+     "lesson",
+     0.18
+    ],
+    [
+     "close",
+     0.1
+    ]
+   ],
+   "emotional_turns": [
+    {
+     "at": "lesson",
+     "from": "explaining",
+     "to": "confident summary",
+     "cue_words": [
+      "so",
+      "remember",
+      "in short"
+     ]
+    }
+   ],
+   "transitions": [
+    "Step one.",
+    "Now the second part.",
+    "Let's recap."
+   ],
+   "close": {
+    "type": "recap + next lesson",
+    "example": "Help, read, recover. Next lesson, we add the closeout."
+   },
+   "eleven_v4": {
+    "open_tag": "clear teacher, friendly, measured",
+    "turn_tag": "slower, confident teaching",
+    "turn_phase": "lesson"
+   }
+  }
+ },
+ "status_styles": "Owner's 5 narration styles (Lab session 2, 2026-12-21): 'styles' below. Targets derived from 12 measured Nathaniel takes (tools/lab/audio/take_metrics.py over take_corpus.json; table docs/innovation-lab/audio/NARRATION_STYLES_DATA.md). Each style builds on one base template and overrides pace/pauses/emphasis/arc. Max 2 inline tags per take (narrator.py MAX_TAGS_CONTINUOUS): per-phrase direction is carried by punctuation, sentence length and CAPS, and documented per phrase in the sheet.",
+ "styles": {
+  "tactical_authority": {
+   "label": "Tactical authority (coach on the whiteboard: certain, precise, never hyped)",
+   "base_template": "tactical_breakdown",
+   "data_basis": {
+    "takes": [
+     "z23v2",
+     "hidden_layup_v4",
+     "tsz2",
+     "bhbs",
+     "shuffle_v2",
+     "lastman_v2"
+    ],
+    "measured": "WPM 162-178 (median 168); artic. 176-216; full-stop gap median 0.33 s; F0 median 144-199 Hz (median 162); F0 std 4.2-4.5 st; 4.8-8.6 words/sentence"
+   },
+   "controls": {
+    "intensity": 3,
+    "pace": "steady, slightly faster in the setup, slower on the key read",
+    "emphasis": "the read / the role word, max 2 CAPS per script",
+    "pauses": "full stop between actions (0.3-0.45 s), comma inside a two-step action",
+    "tension": 2,
+    "surprise": 1,
+    "mystery": 1,
+    "energy": 3,
+    "emotional_shifts": "one: measured -> confident payoff at the reveal",
+    "sentence_endings": "statements end with a full stop (falling, certain); at most one question (the dilemma)"
+   },
+   "wpm": [
+    160,
+    180
+   ],
+   "max_words_per_sentence": 12,
+   "exclaim": "none",
+   "max_questions": 1,
+   "max_caps": 2,
+   "pause_targets_s": {
+    "comma": [
+     0.15,
+     0.3
+    ],
+    "full_stop": [
+     0.3,
+     0.45
+    ],
+    "question": [
+     0.4,
+     0.55
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     4
+    ],
+    [
+     0.15,
+     3
+    ],
+    [
+     0.6,
+     3
+    ],
+    [
+     0.75,
+     4
+    ],
+    [
+     1.0,
+     3
+    ]
+   ],
+   "tags": {
+    "open": "confident coach, clear and precise",
+    "turn": "firm, decisive",
+    "turn_phase": "reveal",
+    "phrase_delivery": {
+     "hook": "firm statement",
+     "setup": "quick, matter-of-fact",
+     "explanation": "measured, precise",
+     "pre-reveal": "controlled build",
+     "reveal": "decisive",
+     "lesson": "calm authority",
+     "close": "certain, falling"
+    }
+   },
+   "comma_splice": "split",
+   "turn_cues": [
+    "watch",
+    "here's",
+    "that's",
+    "now",
+    "read"
+   ]
+  },
+  "curiosity_suspense": {
+   "label": "Curiosity and suspense (the viewer must answer before the reveal)",
+   "base_template": "basketball_iq",
+   "data_basis": {
+    "takes": [
+     "iq01v3 (APPROVED REFERENCE)",
+     "iq02",
+     "lastman_v2 (OWNER-CHOSEN)"
+    ],
+    "measured": "WPM 163-204 (median 177); artic. 206-252 (fastest articulation: short phrases, real gaps); full-stop gap 0.29-0.44 s, question gap 0.32-0.52 s; 4.5-7.2 words/sentence; pause share 0.19-0.24"
+   },
+   "controls": {
+    "intensity": 4,
+    "pace": "fast short phrases, a held beat after the question, fast answer",
+    "emphasis": "the cue the viewer should have seen, max 2 CAPS",
+    "pauses": "question mark before the answer (0.35-0.55 s); full stops 0.3-0.45 s",
+    "tension": 4,
+    "surprise": 4,
+    "mystery": 4,
+    "energy": 4,
+    "emotional_shifts": "teasing question -> excited reveal",
+    "sentence_endings": "the hook or setup ends on a question (rising); the reveal ends with a full stop"
+   },
+   "wpm": [
+    165,
+    205
+   ],
+   "max_words_per_sentence": 9,
+   "exclaim": "reveal_only",
+   "max_questions": 3,
+   "max_caps": 2,
+   "pause_targets_s": {
+    "comma": [
+     0.15,
+     0.3
+    ],
+    "full_stop": [
+     0.3,
+     0.45
+    ],
+    "question": [
+     0.35,
+     0.55
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     5
+    ],
+    [
+     0.2,
+     3
+    ],
+    [
+     0.45,
+     4
+    ],
+    [
+     0.6,
+     5
+    ],
+    [
+     0.8,
+     3
+    ],
+    [
+     1.0,
+     4
+    ]
+   ],
+   "tags": {
+    "open": "intriguing, confident, quick",
+    "turn": "excited, energetic reveal",
+    "turn_phase": "reveal",
+    "phrase_delivery": {
+     "hook": "teasing, intriguing",
+     "setup": "quick, direct",
+     "suspense": "building suspense",
+     "reveal": "excited reveal",
+     "explanation": "confident",
+     "lesson": "calm, authoritative",
+     "close": "punchy"
+    }
+   },
+   "comma_splice": "split",
+   "turn_cues": [
+    "watch",
+    "answer",
+    "that's",
+    "now",
+    "here's"
+   ]
+  },
+  "documentary_storytelling": {
+   "label": "Documentary storytelling (observational narrator, images before claims)",
+   "base_template": "sports_documentary",
+   "data_basis": {
+    "takes": [
+     "pointguard_v2",
+     "bhbs",
+     "e2al012"
+    ],
+    "measured": "WPM 124-176 (median 153; Point Guard 124 = slowest take); word level contrast up to 18 dB (Point Guard); no true documentary take exists yet: targets partly EXTRAPOLATED (slower than tactical by ~15 %)"
+   },
+   "controls": {
+    "intensity": 2,
+    "pace": "unhurried, longer sentences allowed",
+    "emphasis": "one theme word for the whole script",
+    "pauses": "full stop after each image (0.45-0.75 s), commas in lists of images",
+    "tension": 2,
+    "surprise": 2,
+    "mystery": 3,
+    "energy": 2,
+    "emotional_shifts": "observational -> quietly moved at the reveal",
+    "sentence_endings": "full stops only, no exclamation; questions only rhetorical (max 1)"
+   },
+   "wpm": [
+    125,
+    155
+   ],
+   "max_words_per_sentence": 16,
+   "exclaim": "none",
+   "max_questions": 1,
+   "max_caps": 1,
+   "pause_targets_s": {
+    "comma": [
+     0.2,
+     0.35
+    ],
+    "full_stop": [
+     0.45,
+     0.75
+    ],
+    "question": [
+     0.45,
+     0.75
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     3
+    ],
+    [
+     0.3,
+     2
+    ],
+    [
+     0.6,
+     3
+    ],
+    [
+     0.8,
+     4
+    ],
+    [
+     1.0,
+     2
+    ]
+   ],
+   "tags": {
+    "open": "cinematic documentary narrator, calm, warm",
+    "turn": "quietly intense",
+    "turn_phase": "reveal",
+    "phrase_delivery": {
+     "hook": "observational image",
+     "setup": "calm, warm",
+     "suspense": "low, patient",
+     "reveal": "quietly intense",
+     "lesson": "reflective",
+     "close": "quiet resolution"
+    }
+   },
+   "comma_splice": "keep",
+   "turn_cues": [
+    "until",
+    "then",
+    "that night",
+    "that's when"
+   ]
+  },
+  "high_energy_social": {
+   "label": "High-energy social reel (first second wins: punchy, fast, credible enthusiasm)",
+   "base_template": "motivational",
+   "data_basis": {
+    "takes": [
+     "shuffle_v2",
+     "iq02",
+     "iq01v3 (APPROVED REFERENCE)"
+    ],
+    "measured": "WPM 177-204; highest F0 median (167-199 Hz) and F0 range (11.4-12.1 st p10-p90); full-stop gap 0.2-0.32 s; 4.5-5.7 words/sentence; shuffle_v2 hook is the only take with '!' in two lines"
+   },
+   "controls": {
+    "intensity": 5,
+    "pace": "fast, phrases of 2-6 words, accelerate into the payoff",
+    "emphasis": "the payoff word, max 3 CAPS (1 per sentence)",
+    "pauses": "short full stops (0.2-0.35 s); no long beats",
+    "tension": 3,
+    "surprise": 5,
+    "mystery": 2,
+    "energy": 5,
+    "emotional_shifts": "hype hook -> quick explanation -> energetic payoff",
+    "sentence_endings": "hook and payoff may end with '!' (max 2 per script); fragments allowed"
+   },
+   "wpm": [
+    175,
+    205
+   ],
+   "max_words_per_sentence": 8,
+   "exclaim": "hook_and_reveal",
+   "max_questions": 2,
+   "max_caps": 3,
+   "pause_targets_s": {
+    "comma": [
+     0.1,
+     0.25
+    ],
+    "full_stop": [
+     0.2,
+     0.35
+    ],
+    "question": [
+     0.3,
+     0.45
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     5
+    ],
+    [
+     0.2,
+     4
+    ],
+    [
+     0.5,
+     4
+    ],
+    [
+     0.8,
+     5
+    ],
+    [
+     1.0,
+     5
+    ]
+   ],
+   "tags": {
+    "open": "urgent, explosive, confident",
+    "turn": "rising intensity, energetic payoff",
+    "turn_phase": "reveal",
+    "phrase_delivery": {
+     "hook": "explosive",
+     "setup": "fast",
+     "pre-reveal": "rising intensity",
+     "reveal": "energetic payoff",
+     "close": "punchy"
+    }
+   },
+   "comma_splice": "split",
+   "turn_cues": [
+    "watch",
+    "boom",
+    "that's",
+    "now"
+   ]
+  },
+  "educational_clarity": {
+   "label": "Educational clarity (one idea per sentence, every term defined)",
+   "base_template": "educational_lesson",
+   "data_basis": {
+    "takes": [
+     "e2al002",
+     "e2al008",
+     "e2al012"
+    ],
+    "measured": "WPM 153-169 (median 158); articulation ~= WPM (very few long gaps: pause share 0.03); lowest F0 (133-142 Hz) and lowest F0 std (4.1 st); 6-9 words/sentence. Scribe word ends absorb gaps, so pause medians (0.05-0.12 s) under-read"
+   },
+   "controls": {
+    "intensity": 2,
+    "pace": "even, slowest of the reel styles",
+    "emphasis": "the term being defined, max 2 CAPS",
+    "pauses": "full stop after each definition (0.35-0.6 s), commas between list items",
+    "tension": 1,
+    "surprise": 1,
+    "mystery": 1,
+    "energy": 2,
+    "emotional_shifts": "explaining -> confident summary at the lesson line",
+    "sentence_endings": "full stops, falling; questions only as a check for understanding (max 1)"
+   },
+   "wpm": [
+    140,
+    165
+   ],
+   "max_words_per_sentence": 14,
+   "exclaim": "none",
+   "max_questions": 1,
+   "max_caps": 2,
+   "pause_targets_s": {
+    "comma": [
+     0.15,
+     0.3
+    ],
+    "full_stop": [
+     0.35,
+     0.6
+    ],
+    "question": [
+     0.4,
+     0.6
+    ]
+   },
+   "intensity_curve": [
+    [
+     0.0,
+     3
+    ],
+    [
+     0.2,
+     2
+    ],
+    [
+     0.7,
+     3
+    ],
+    [
+     0.9,
+     3
+    ],
+    [
+     1.0,
+     3
+    ]
+   ],
+   "tags": {
+    "open": "clear teacher, friendly, measured",
+    "turn": "slower, confident teaching",
+    "turn_phase": "lesson",
+    "phrase_delivery": {
+     "hook": "clear promise",
+     "setup": "friendly, measured",
+     "explanation": "step by step",
+     "lesson": "confident summary",
+     "close": "recap"
+    }
+   },
+   "comma_splice": "split",
+   "turn_cues": [
+    "so",
+    "remember",
+    "in short",
+    "watch"
+   ]
+  }
+ }
+}

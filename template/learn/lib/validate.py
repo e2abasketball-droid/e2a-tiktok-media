@@ -9,7 +9,7 @@ Checks (sampled at 50 Hz):
   ball chain    holds / passes / shots are contiguous in time, a pass leaves the player who holds the ball and is caught
                 by its receiver, nobody passes or shoots without the ball, nothing after a shot
   pass geometry a pass starts within 1.2 m of the passer and ends within 1.3 m of the receiver (catch point = body)
-  zone shape    (zone plays; 3-2 and 1-3-1 variants below) X5 stays in the interior (|x| <= 3.1, y <= 4.6) except when it steps up to the high post
+  zone shape    (zone plays) X5 stays in the interior (|x| <= 3.1, y <= 4.6) except when it steps up to the high post
   claims        'open' claims: nearest defender >= min metres at the mark
   python3 learn/lib/validate.py tactical/plays/e2al-*.json [--json report.json]
 """
@@ -116,10 +116,6 @@ def check_play(pl):
     # (E2AL-002) zone checks stop at the ring contact of a missed shot that is rebounded (box-outs, outlet, transition)
     rebs = [e for e in ev if e['type'] == 'reb']
     zone_end = rebs[0]['t0'] if rebs else 1e9
-    # (E2AL-013, additive) an interception ends the zone possession too
-    steals = [e for e in ev if e['type'] == 'pass' and e.get('intercept')]
-    if steals:
-        zone_end = min(zone_end, steals[0]['t0'])
     bad = []
     for e in ev:
         if e['type'] == 'pass':
@@ -133,12 +129,8 @@ def check_play(pl):
     ck('passes: realistic ball speed 3-16 m/s, from passer to receiver', not bad, str(bad))
     if pl.get('zone') and pl['zone'].get('type', '2-3') == '2-3':
         x5 = [p for i, p in enumerate(P['X5'])]
-        # (E2AL-029, additive, opt-in) play['x5RotateAt'] = time from which the middle defender is allowed to leave the
-        # interior because a SCREEN took the low defender out of the play (he has to cover the corner / wing): the
-        # rotation the screen forces. Before that time the normal rule applies.
-        x5_end = min(zone_end, pl.get('x5RotateAt', 1e9))
-        bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < x5_end and (abs(p[0]) > 3.1 or p[1] > 4.7)]
-        ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)' + (' until the forced rotation' if 'x5RotateAt' in pl else ''), not bad, str(bad[:3]))
+        bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < zone_end and (abs(p[0]) > 3.1 or p[1] > 4.7)]
+        ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)', not bad, str(bad[:3]))
         top = [i for i in range(len(ts)) if ts[i] < zone_end and min(P['X1'][i][1], P['X2'][i][1]) < max(P['X3'][i][1], P['X4'][i][1]) - 0.3]
         ck('zone: top line never behind the low line', not top, str([round(ts[i], 2) for i in top[:3]]))
     if pl.get('zone') and pl['zone'].get('type') == '3-2':
@@ -149,48 +141,6 @@ def check_play(pl):
         rim = (0.0, 1.575)
         bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.6]
         ck('3-2 zone: a defender always near the rim (<= 2.6 m)', not bad, str(bad[:3]))
-    if pl.get('zone') and pl['zone'].get('type') == '1-3-1':
-        # (E2AL-013, additive) 1-3-1 zone: the baseline defender stays low (y <= 3.4 m: both corners, the block, the
-        # rim) and somebody protects the rim (<= 2.6 m) while the ball is outside; the middle stays between the elbows'
-        # band (|x| <= 3.7 m, 1.8 <= y <= 6.8 m: high post, ball-side post, never on the perimeter)
-        # opt-in variation (play['x5StepUp'], Play131.x5_stepup = True): the baseline defender steps up to the high post (<= 4.4 m)
-        lim5 = 4.4 if pl.get('x5StepUp') else 3.4
-        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and P['X5'][i][1] > lim5]
-        ck(f'1-3-1 zone: the baseline defender stays low (y <= {lim5} m)', not bad, str(bad[:3]))
-        rim = (0.0, 1.575)
-        # the 1-3-1 accepts a short gap while the baseline defender and the weak wing swap the job (ball reversal, skip):
-        # no stretch longer than 0.8 s without a defender within 3.0 m of the rim
-        run, worst = 0.0, (0.0, None)
-        for i in range(len(ts)):
-            if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 3.0:
-                run += 0.02
-                if run > worst[0]:
-                    worst = (run, round(ts[i], 2))
-            else:
-                run = 0.0
-        ck('1-3-1 zone: the rim is never empty for more than 0.8 s (defender <= 3.0 m)', worst[0] <= 0.8, f'longest gap {worst[0]:.2f} s ending {worst[1]}')
-        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and (abs(P['X3'][i][0]) > 3.7 or not 1.8 <= P['X3'][i][1] <= 6.8)]
-        ck('1-3-1 zone: the middle defender stays in the middle band', not bad, str(bad[:3]))
-    if pl.get('zone') and pl['zone'].get('type') == '2-1-2':
-        # (E2AL-057, additive) 2-1-2 zone: the two lows stay low (y <= 3.6 m: blocks, corners, rim), the central defender
-        # stays in the middle band (|x| <= 3.2 m, 1.2 <= y <= 5.7 m: high post, mid-post, ball-side block, never on the
-        # perimeter) and the rim is never empty for more than 0.8 s (a defender within 2.8 m) while the ball is outside
-        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and max(P['X3'][i][1], P['X4'][i][1]) > 3.6
-               and not pl.get('lowStepUp')]
-        ck('2-1-2 zone: both low defenders stay low (y <= 3.6 m)', not bad, str(bad[:3]))
-        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and (abs(P['X5'][i][0]) > 3.2 or not 1.2 <= P['X5'][i][1] <= 5.7)]
-        ck('2-1-2 zone: the central defender stays in the middle band', not bad, str(bad[:3]))
-        rim = (0.0, 1.575)
-        run, worst = 0.0, (0.0, None)
-        for i in range(len(ts)):
-            if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.8:
-                run += 0.02
-                if run > worst[0]:
-                    worst = (run, round(ts[i], 2))
-            else:
-                run = 0.0
-        ck('2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)', worst[0] <= 0.8 or pl.get('rimOpenTaught'),
-           f'longest gap {worst[0]:.2f} s ending {worst[1]}')
     for c in pl.get('claims', []):
         if c.get('type') == 'open':
             t = pl['marks'][c['at']]

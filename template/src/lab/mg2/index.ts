@@ -1,0 +1,10 @@
+// E2A Motion Graphics Library 2: public surface. import {PlayerHighlight, PassLine, ...} from '../lab/mg2';
+// 3D binding (pulls the tactical sampler): import {playerTrack3D, ballArcScreen} from '../lab/mg2/anchors3d';
+export * from './core2';
+export * from './focus';
+export * from './court';
+export * from './compare';
+export * from './time';
+export * from './transitions2';
+export * from './broadcast';
+export * from './specs';

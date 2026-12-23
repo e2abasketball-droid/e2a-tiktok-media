@@ -1,0 +1,178 @@
+{
+ "props": "bench_props.json",
+ "comp": "VILab3D",
+ "frames": 45,
+ "cpu": 4,
+ "runs": [
+  {
+   "config": "c1 swangle jpeg",
+   "gl": "swangle",
+   "flags": [
+    "--concurrency=1"
+   ],
+   "frames": 45,
+   "ok": true,
+   "wall_s": 43.07,
+   "wall_s_per_frame": 0.957,
+   "lock_wait_s": 7.2,
+   "load1_start_end": [
+    1.29,
+    1.83
+   ],
+   "mp4_bytes": 2191523,
+   "ssim_vs_c2_swangle_png": 0.984221,
+   "marginal_s_per_frame": 0.798
+  },
+  {
+   "config": "c2 swangle jpeg",
+   "gl": "swangle",
+   "flags": [
+    "--concurrency=2"
+   ],
+   "frames": 45,
+   "ok": true,
+   "wall_s": 45.98,
+   "wall_s_per_frame": 1.022,
+   "lock_wait_s": 0.0,
+   "load1_start_end": [
+    1.83,
+    2.14
+   ],
+   "mp4_bytes": 2196373,
+   "ssim_vs_c2_swangle_png": 0.984212,
+   "marginal_s_per_frame": 0.865
+  },
+  {
+   "config": "c3 swangle jpeg",
+   "gl": "swangle",
+   "flags": [
+    "--concurrency=3"
+   ],
+   "frames": 45,
+   "ok": true,
+   "wall_s": 45.17,
+   "wall_s_per_frame": 1.004,
+   "lock_wait_s": 0.0,
+   "load1_start_end": [
+    2.14,
+    1.72
+   ],
+   "mp4_bytes": 2194852,
+   "ssim_vs_c2_swangle_png": 0.984213,
+   "marginal_s_per_frame": 0.846
+  },
+  {
+   "config": "c2 angle jpeg",
+   "gl": "angle",
+   "flags": [
+    "--concurrency=2"
+   ],
+   "frames": 45,
+   "ok": true,
+   "wall_s": 41.02,
+   "wall_s_per_frame": 0.912,
+   "lock_wait_s": 0.0,
+   "load1_start_end": [
+    1.72,
+    1.88
+   ],
+   "mp4_bytes": 2196373,
+   "ssim_vs_c2_swangle_png": 0.984212,
+   "marginal_s_per_frame": 0.722
+  },
+  {
+   "config": "c2 swangle png",
+   "gl": "swangle",
+   "flags": [
+    "--concurrency=2",
+    "--image-format=png"
+   ],
+   "frames": 45,
+   "ok": true,
+   "wall_s": 41.71,
+   "wall_s_per_frame": 0.927,
+   "lock_wait_s": 0.0,
+   "load1_start_end": [
+    1.88,
+    1.74
+   ],
+   "mp4_bytes": 1160293,
+   "marginal_s_per_frame": 0.768
+  },
+  {
+   "config": "c2 swangle jpeg q60",
+   "gl": "swangle",
+   "flags": [
+    "--concurrency=2",
+    "--jpeg-quality=60"
+   ],
+   "frames": 45,
+   "ok": true,
+   "wall_s": 41.44,
+   "wall_s_per_frame": 0.921,
+   "lock_wait_s": 0.0,
+   "load1_start_end": [
+    1.74,
+    1.53
+   ],
+   "mp4_bytes": 2598435,
+   "ssim_vs_c2_swangle_png": 0.977591,
+   "marginal_s_per_frame": 0.761
+  },
+  {
+   "config": "c2 swangle scale 0.5",
+   "gl": "swangle",
+   "flags": [
+    "--concurrency=2",
+    "--scale=0.5"
+   ],
+   "frames": 45,
+   "ok": true,
+   "wall_s": 39.42,
+   "wall_s_per_frame": 0.876,
+   "lock_wait_s": 0.0,
+   "load1_start_end": [
+    1.53,
+    1.38
+   ],
+   "mp4_bytes": 719738,
+   "ssim_vs_c2_swangle_png": 0.95695,
+   "marginal_s_per_frame": 0.715
+  },
+  {
+   "config": "1-frame swangle",
+   "gl": "swangle",
+   "flags": [
+    "--concurrency=1"
+   ],
+   "frames": 1,
+   "ok": true,
+   "wall_s": 7.94,
+   "wall_s_per_frame": 7.94,
+   "lock_wait_s": 0.0,
+   "load1_start_end": [
+    1.38,
+    1.48
+   ],
+   "mp4_bytes": 120476
+  },
+  {
+   "config": "1-frame angle",
+   "gl": "angle",
+   "flags": [
+    "--concurrency=1"
+   ],
+   "frames": 1,
+   "ok": true,
+   "wall_s": 9.26,
+   "wall_s_per_frame": 9.26,
+   "lock_wait_s": 0.0,
+   "load1_start_end": [
+    1.48,
+    1.48
+   ],
+   "mp4_bytes": 120476
+  }
+ ],
+ "bundle_s": 14.7
+}

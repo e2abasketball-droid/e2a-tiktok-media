@@ -144,6 +144,9 @@ const ctxOf = (play: Play, id: string): Ctx => {
   return {play, id, dur: play.duration, root, vel, speed: (t) => Math.hypot(...vel(t))};
 };
 
+const dribblerAt = (c: Ctx, t: number): boolean =>
+  (c.play.ball as {type: string; player?: string; from?: number; to?: number; dribble?: boolean}[]).some((e) => e.type === 'hold' && !!e.dribble && e.player === c.id && t >= (e.from ?? 0) - 1e-6 && t < (e.to ?? 0));
+
 const faceAngle = (c: Ctx, f: Face | undefined, t: number, fallback: number): number => {
   if (f === undefined || f === 'path') return fallback;
   if (typeof f === 'number') return f;
@@ -153,7 +156,10 @@ const faceAngle = (c: Ctx, f: Face | undefined, t: number, fallback: number): nu
   else if (f === 'ball') {
     const b = sample(c.play, clamp(t, 0, c.dur)).ball.pos;
     p = [b[0], b[1]];
-    if (Math.hypot(p[0] - r[0], p[1] - r[1]) < 0.4) return fallback; // the holder does not "face" the ball in his hands
+    // 2026-12-15 (E2AL-004 V5 0ce72935, opt-in play.v33faceUp): a live DRIBBLER > 4.5 m from the rim whose facing target
+    // is 'ball' faces the rim (before: fell back to heading 0 then turned toward his own bounce = back to the basket)
+    if ((c.play as Play & {v33faceUp?: unknown}).v33faceUp && dribblerAt(c, t) && Math.hypot(RIM[0] - r[0], RIM[1] - r[1]) > 4.5) p = RIM;
+    else if (Math.hypot(p[0] - r[0], p[1] - r[1]) < 0.4) return fallback; // the holder does not "face" the ball in his hands
   } else {
     const q = posAt(c.play.tracks[f], clamp(t, 0, c.dur));
     p = [q[0], q[1]];
@@ -222,7 +228,13 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     // V4 (2026-12-07, 2-3 Zone V2, opt-in play.turnStepsAccel = m/s): the same capped turn rate also while the player is
     // still slower than this (first steps of a move): the hips no longer whip round over the planted feet at a start
     const ACC = (play as Play & {turnStepsAccel?: number}).turnStepsAccel ?? 0;
-    const Wk = hs.map((k) => (TURN && (standAt(k[0]) || (ACC > 0 && c.speed(k[0]) < ACC)) ? 3.2 : 6) * 0.05);
+    // opt-in (2026-12-15, EP04 Triangle V3): play.v33pivotRate -> inside an explicit 'pivot' primitive the turn rate is
+    // the pivot's own (|dyaw| / duration, x1.4 headroom) instead of the 3.2 rad/s standing cap (a post turnaround is
+    // ~200 deg in 0.8 s on the ball of the pivot foot; the cap stretched it past the release)
+    const PR = !!(play as Play & {v33pivotRate?: boolean}).v33pivotRate;
+    const pvs = of('pivot');
+    const pvRate = (t: number) => { if (!PR) return 0; const q = pvs.find((x) => t >= x.t0 - 0.05 && t <= x.t1 + 0.05); return q ? Math.abs(q.dyaw) / Math.max(0.2, q.t1 - q.t0) * 1.4 : 0; };
+    const Wk = hs.map((k) => Math.max(pvRate(k[0]), (TURN && (standAt(k[0]) || (ACC > 0 && c.speed(k[0]) < ACC)) ? 3.2 : 6)) * 0.05);
     const fw = hs.map((k) => k[1]), bw = hs.map((k) => k[1]);
     for (let i = 1; i < fw.length; i++) fw[i] = fw[i - 1] + clamp(fw[i] - fw[i - 1], -Wk[i], Wk[i]);
     for (let i = bw.length - 2; i >= 0; i--) bw[i] = bw[i + 1] + clamp(bw[i] - bw[i + 1], -Wk[i], Wk[i]);
@@ -252,18 +264,6 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   // a planted foot leaves before the pelvis outruns it: the leg reaches ~0.5 m behind the hips at toe-off (QC: a
   // 0.69 m trailing foot at 2.75 s dragged the pelvis 19 cm down, then released it in 3 frames)
   const BEHIND = 0.5;
-  // E2A Leg Fix (2026-12-16, E2AL-006 V4, opt-in play.v33legs): while a player BRAKES the step rate follows the
-  // fastest speed of the last 0.5 s (peak hold), not the instantaneous speed. A runner who stops from 5.7 m/s keeps his
-  // cadence and shortens his steps (stutter steps); before, the cadence fell with the speed, the last planted foot was
-  // left ~1 m behind the hips and the leg-reach cap pulled the pelvis to the floor (owner review 006 3:10: defenders
-  // "trip and fall" at the end of every sprint back). Accelerations and steady runs are unchanged.
-  const STRIDE = !!(play as Play & {v33legs?: boolean}).v33legs;
-  const cadSp = (t: number) => {
-    if (!STRIDE) return c.speed(t);
-    let m = c.speed(t);
-    for (let u = 0.05; u <= 0.5 + 1e-9; u += 0.05) m = Math.max(m, c.speed(t - u) * (1 - 0.6 * (u / 0.5) ** 2));
-    return m;
-  };
   const reachLift = (s: 0 | 1, prev: number, lift: number) => {
     const sp = lastSpot[s];
     if (prev < 0 || !sp) return lift;
@@ -285,7 +285,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     for (const mk of marks) {
       // integrate the cadence over [ta, mk.t]
       let ph = 0;
-      for (let t = ta; t < mk.t; t += 0.01) ph += gait(cadSp(t)).cad * K.cad * 0.01;
+      for (let t = ta; t < mk.t; t += 0.01) ph += gait(c.speed(t)).cad * K.cad * 0.01;
       let n = Math.max(1, Math.round(ph));
       // side parity: the forced foot lands last
       const firstSide = (1 - lastSide) as 0 | 1;
@@ -299,7 +299,7 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
       const landAt: number[] = [];
       let acc = 0, k = 1;
       for (let t = ta; t < mk.t && k <= nAuto; t += 0.005) {
-        acc += gait(cadSp(t)).cad * K.cad * 0.005 * (n / Math.max(1e-6, ph));
+        acc += gait(c.speed(t)).cad * K.cad * 0.005 * (n / Math.max(1e-6, ph));
         if (acc >= k) {
           landAt.push(t);
           k++;
@@ -310,12 +310,11 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
         const s = (1 - lastSide) as 0 | 1;
         const v = c.speed(tl);
         const g = gait(v);
-        const gT = STRIDE ? gait(cadSp(tl)) : g; // timing (swing / duty) from the held cadence, geometry from the real speed
-        const T = 2 / (gT.cad * K.cad);
+        const T = 2 / (g.cad * K.cad);
         const prev = lastLand[s];
-        let lift = prev < 0 ? Math.max(ta, tl - 0.3) : Math.max(prev + gT.duty * T, tl - (1 - gT.duty) * T);
+        let lift = prev < 0 ? Math.max(ta, tl - 0.3) : Math.max(prev + g.duty * T, tl - (1 - g.duty) * T);
         lift = Math.min(lift, tl - 0.12);
-        lift = Math.max(tl - Math.max(0.38, (1 - gT.duty) * T + 0.04), reachLift(s, prev, lift)); // never a floating swing
+        lift = Math.max(tl - Math.max(0.38, (1 - g.duty) * T + 0.04), reachLift(s, prev, lift)); // never a floating swing
         if (prev >= 0) lift = Math.max(lift, prev + 0.08);
         const sg = s === 0 ? -1 : 1;
         const first = steps.length === 0 || tl - mv.t0 < 0.35;
@@ -440,76 +439,6 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   for (const s of [0, 1] as const) {
     const fs = steps.filter((x) => x.s === s);
     for (let i = 1; i < fs.length; i++) if (fs[i].lift < fs[i - 1].land + 0.06) fs[i].lift = Math.min(fs[i].land - 0.1, fs[i - 1].land + 0.06);
-  }
-  // E2A Leg Fix (opt-in play.v33legs): REACH GUARANTEE. A planted foot is picked up before the hips travel more than
-  // REACH from it (the leg-reach cap in motion33 otherwise drops the pelvis toward the floor to keep the foot: the
-  // "trip and fall" of the owner review). The lift moves earlier (the swing gets longer); a swing that would then last
-  // more than 0.5 s gets an extra catch-up step of the OTHER foot in the middle, so the body never floats.
-  if (STRIDE) {
-    const REACH = 0.6;
-    const spotOf = (st: Step): [number, number] => {
-      const r = c.root(st.land), hd = st.dir ?? hAt(st.land);
-      return [r[0] + Math.cos(hd) * st.f + Math.sin(hd) * st.l, r[1] + Math.sin(hd) * st.f - Math.cos(hd) * st.l]; // right(h) = (sin h, -cos h)
-    };
-    const inJump = (t: number) => !!shot && t > shot.t0 - 0.35 && t < shot.t1 + 0.1;
-    for (let pass = 0; pass < 3; pass++) {
-      let changed = false;
-      for (const s of [0, 1] as const) {
-        // the foot planted from the start (clip.init, anchored at t = 0) is the first "previous step" of each side
-        const init: Step = {s, lift: -1, land: 0, f: s === 0 ? 0.04 : -0.08, l: s === 0 ? -0.17 - 0.5 * K.width : 0.19 + 0.5 * K.width};
-        const fs = [init, ...steps.filter((x) => x.s === s).sort((a, b) => a.land - b.land)];
-        for (let i = 0; i + 1 < fs.length; i++) {
-          const a = fs[i], b = fs[i + 1];
-          if (a.air || b.air || inJump(b.lift)) continue;
-          const sp = spotOf(a);
-          let tR = -1;
-          for (let t = a.land + 0.06; t < b.lift; t += 0.01) {
-            const r = c.root(t);
-            if (Math.hypot(r[0] - sp[0], r[1] - sp[1]) > REACH) { tR = t; break; }
-          }
-          if (tR < 0) continue;
-          let nl = Math.max(a.land + 0.08, tR - 0.04);
-          // below running speed the other foot must be down when this one lifts (no hop): wait for its landing
-          // (when waiting would leave the foot too far, the other foot lands sooner instead: shorter swing >= 0.2 s)
-          if (c.speed(nl) < 2.5) for (const o2 of steps) if (o2.s !== s && o2.lift < nl && o2.land > nl - 0.03) {
-            if (o2.land + 0.03 <= tR + 0.04) nl = Math.max(nl, o2.land + 0.03);
-            else if (!o2.air) {
-              o2.land = r3x(Math.max(o2.lift + 0.2, nl - 0.03));
-              nl = Math.max(nl, o2.land + 0.03);
-            }
-          }
-          if (nl >= b.lift - 0.005) continue;
-          b.lift = r3x(nl);
-          // the swing that starts earlier also lands earlier (a normal 0.26-0.34 s swing), never before the other
-          // foot's landing that precedes it (the feet keep alternating): no floating foot, no double flight at low speed
-          const other = steps.filter((x) => x.s !== s && x.land < b.land - 1e-6).sort((p2, q2) => q2.land - p2.land)[0];
-          const sw = clamp(0.26 + 0.04 * (1 - c.speed(nl) / 5), 0.26, 0.34);
-          const nland = Math.max(nl + sw, other ? other.land + 0.06 : -1);
-          if (nland < b.land - 0.02) b.land = r3x(nland);
-          changed = true;
-        }
-        // the LAST planted foot of this side (no later step): a closing step when the hips leave it (a run / backpedal
-        // that ends in a stand left the trailing foot 0.8 m away for the rest of the play: a frozen lunge, pelvis -0.3 m)
-        const last = fs[fs.length - 1];
-        if (!last.air && !inJump(last.land + 0.1)) {
-          const sp = spotOf(last);
-          for (let t = last.land + 0.06; t < c.dur - 0.3; t += 0.01) {
-            const r = c.root(t);
-            if (Math.hypot(r[0] - sp[0], r[1] - sp[1]) <= REACH) continue;
-            if (inJump(t) || inJump(t + 0.3)) break;
-            const sg = s === 0 ? -1 : 1;
-            let tl = t - 0.04;
-            for (const o2 of steps) if (o2.s !== s && o2.lift < tl + 0.02 && o2.land > tl - 0.03) tl = Math.max(tl, o2.land + 0.03);
-            t = tl + 0.04;
-            steps.push({s, lift: r3x(tl), land: r3x(t + 0.26), f: 0.02, l: sg * (0.15 + K.width), h: 0.06, heel: 0, toeOff: 0.3});
-            steps.sort((a, b) => a.land - b.land || a.s - b.s);
-            changed = true;
-            break;
-          }
-        }
-      }
-      if (!changed) break;
-    }
   }
   // ---------------------------------------------------------------- stance width (wider in defense / triple threat)
   const stanceOf = (x: number): Stance | undefined => {
@@ -706,35 +635,10 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
     releaseT: shot?.release ?? ps?.t,
     dribble: dr ? {push: dr.push, floor: dr.floor, catch: dr.catch} : undefined,
   };
-  // E2A Leg Fix (opt-in play.v33legs): PIVOT GUARANTEE. A foot that stays planted while the body turns pivots on its
-  // ball (0.2 s) as soon as the hips have turned more than 60 deg away from it, back to within 20 deg: before, a
-  // planted foot could end up pointing backward (178 deg from the pelvis, a twisted knee) while a ball handler or a
-  // defender turned slowly on the spot between two steps.
-  const autoPivots: {s: 0 | 1; t0: number; t1: number; dyaw: number}[] = [];
-  if (STRIDE) {
-    const inJ = (t: number) => !!shot && t > shot.t0 - 0.35 && t < shot.t1 + 0.1;
-    for (const s of [0, 1] as const) {
-      const fs = steps.filter((x) => x.s === s).sort((a, b) => a.land - b.land);
-      const ivs: [number, number, number][] = [[0, fs.length ? fs[0].lift : c.dur, hAt(0)]];
-      fs.forEach((x, i) => ivs.push([x.land, i + 1 < fs.length ? fs[i + 1].lift : c.dur, hAt(x.land) + (x.yaw ?? 0)]));
-      for (const [a, b, y0] of ivs) {
-        let y = y0;
-        for (let t = a + 0.1; t < b - 0.22; t += 0.05) {
-          if (inJ(t)) continue;
-          const d = wrap(hAt(t + 0.1) - y);
-          if (Math.abs(d) <= 1.05) continue;
-          const dy = d - Math.sign(d) * 0.35;
-          autoPivots.push({s, t0: r3x(t), t1: r3x(t + 0.2), dyaw: r3x(dy)});
-          y += dy;
-          t += 0.2;
-        }
-      }
-    }
-  }
   return {
-    label, heading, chest, lean, roll, pelvisRoll, drop, ...(STRIDE ? {legs: true} : {}),
+    label, heading, chest, lean, roll, pelvisRoll, drop,
     init: [{f: 0.04, l: -0.17 - 0.5 * K.width}, {f: -0.08, l: 0.19 + 0.5 * K.width}],
-    steps, pivots: STRIDE ? [...of('pivot').map((p) => ({s: p.side, t0: p.t0, t1: p.t1, dyaw: p.dyaw})), ...autoPivots].sort((a, b) => a.t0 - b.t0) : of('pivot').map((p) => ({s: p.side, t0: p.t0, t1: p.t1, dyaw: p.dyaw})),
+    steps, pivots: of('pivot').map((p) => ({s: p.side, t0: p.t0, t1: p.t1, dyaw: p.dyaw})),
     jump: shot ? {t0: shot.t0, t1: shot.t1, H: shot.H} : undefined,
     look, arms, ball, shot, pass: ps ? {t: ps.t, to: ps.to} : undefined,
     stanceW, vary: {...V, profile: PF, k: K}, script, facing: heading,

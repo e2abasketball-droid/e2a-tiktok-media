@@ -1,0 +1,294 @@
+{
+ "id": "e2a-xout",
+ "note": "Voice first. Audio is MEASURED (loudness, true peak, voice/music separation); a human listening pass is still required.",
+ "duration": 59.0,
+ "music": {
+  "src": "template/public/xout/music-xout.mp3",
+  "edit_offset": 0.0,
+  "refGainDb": 0.0,
+  "fadeOut": 0.8,
+  "licence": "ElevenLabs Music (paid plan, commercial use), generated 16 Dec 2026 for this video, flow Qw5ELbx2H7HrK9KwIBdX gen v1zXtnO1Mvyzsuj6OD8p"
+ },
+ "voice": {
+  "raw": "template/public/xout/nathaniel-xout-raw.mp3",
+  "take": "ElevenLabs flow Qw5ELbx2H7HrK9KwIBdX, TTS node 8PdV8NOqRzxfJY3gXulG, generation f83FY2h5EyAEHq5bdaoH (48.1 s, 452.5 cr). NEVER regenerate.",
+  "words": "Scribe on the TTS node (0 cr): script exact",
+  "chunks": [
+   [
+    0.0,
+    1.295,
+    0.6
+   ],
+   [
+    1.295,
+    3.355,
+    3.0
+   ],
+   [
+    3.355,
+    6.755,
+    3.3
+   ],
+   [
+    6.755,
+    9.235,
+    3.45
+   ],
+   [
+    9.235,
+    11.0,
+    3.6
+   ],
+   [
+    11.0,
+    13.745,
+    4.9
+   ],
+   [
+    13.745,
+    18.115,
+    4.9
+   ],
+   [
+    18.115,
+    22.175,
+    4.9
+   ],
+   [
+    22.175,
+    23.445,
+    5.25
+   ],
+   [
+    23.445,
+    27.14,
+    5.3
+   ],
+   [
+    27.14,
+    30.275,
+    5.3
+   ],
+   [
+    30.275,
+    31.565,
+    5.3
+   ],
+   [
+    31.565,
+    34.285,
+    5.3
+   ],
+   [
+    34.285,
+    38.335,
+    5.3
+   ],
+   [
+    38.335,
+    39.76,
+    5.75
+   ],
+   [
+    39.76,
+    40.42,
+    7.45
+   ],
+   [
+    40.42,
+    41.005,
+    7.7
+   ],
+   [
+    41.005,
+    41.94,
+    8.0
+   ],
+   [
+    41.94,
+    46.08,
+    8.25
+   ],
+   [
+    46.08,
+    48.2,
+    8.55
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "gainDb": -8.0,
+   "interp": "cosine",
+   "event": "HOOK: \"I stopped the layup!\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 0.0
+  },
+  {
+   "t": 2.0,
+   "gainDb": -6.5,
+   "interp": "cosine",
+   "event": "THE SKIP + CORNER THREE (music only)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "",
+   "source_t": 2.0
+  },
+  {
+   "t": 4.3,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "\"So how is that corner three on me?\" WHOSE FAULT?",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 4.3
+  },
+  {
+   "t": 6.85,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "DIALOGUE: look at the wing defender / leave his man?",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 6.85
+  },
+  {
+   "t": 12.95,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "TITLE: THE X-OUT",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 12.95
+  },
+  {
+   "t": 15.0,
+   "gainDb": -7.5,
+   "interp": "cosine",
+   "event": "title beat (music only, 1.2 s)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "",
+   "source_t": 15.0
+  },
+  {
+   "t": 16.2,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "REWIND: teaching",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 16.2
+  },
+  {
+   "t": 27.2,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "decision beat \"Right in the middle of them?\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 27.2
+  },
+  {
+   "t": 29.2,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "sink / pass / corner / wing",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 29.2
+  },
+  {
+   "t": 42.8,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "SEE THE X?",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 42.8
+  },
+  {
+   "t": 43.8,
+   "gainDb": -7.0,
+   "interp": "cosine",
+   "event": "GAME SPEED (lift)",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 43.8
+  },
+  {
+   "t": 50.2,
+   "gainDb": -11.5,
+   "interp": "cosine",
+   "event": "QUIZ: \"Now flip it...\"",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "",
+   "source_t": 50.2
+  },
+  {
+   "t": 56.4,
+   "gainDb": -7.5,
+   "interp": "cosine",
+   "event": "COMMENT A, B OR C + logo (music only)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "",
+   "source_t": 56.4
+  },
+  {
+   "t": 59.0,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "end (fade 0.8 s)",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "natural end",
+   "source_t": 59.0
+  }
+ ],
+ "duck": {
+  "depthDb": 2.0,
+  "attackMs": 90,
+  "releaseMs": 700,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 24
+ },
+ "eq": {
+  "midHz": 2600,
+  "midQ": 1.0,
+  "midCutDb": -4.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -1.5
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -1.6
+ },
+ "mixes": {
+  "A": {
+   "label": "VOICE PRIORITY",
+   "musicOffsetDb": -2.5,
+   "duckDepthDb": 2.5,
+   "gapLiftDb": 0.0
+  },
+  "B": {
+   "label": "PREMIUM",
+   "musicOffsetDb": 0.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 0.0
+  }
+ }
+}

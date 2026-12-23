@@ -1,0 +1,48 @@
+{
+ "script": "template/tactical/episodes/bsts/script-hooks.json",
+ "audio": "template/public/bsts/nathaniel-bsts-hooks-raw.mp3",
+ "prompt": {
+  "sent_to_elevenlabs": "[urgent, shouting coach] The most dangerous player is the one setting the screen! Everyone watches the ball. Nobody expects this cut! Want an easy basket? Screen the screener!",
+  "spoken_text": "The most dangerous player is the one setting the screen! Everyone watches the ball. Nobody expects this cut! Want an easy basket? Screen the screener!",
+  "forbidden_hits": [],
+  "verdict": "PASS"
+ },
+ "selfsim": {
+  "max": 0.45,
+  "at": [
+   0.5,
+   2.5
+  ],
+  "verdict": "PASS"
+ },
+ "words": {
+  "expected_n": 25,
+  "heard_n": 25,
+  "diffs": [],
+  "heard_text": "The most dangerous player is the one setting the screen. Everyone watches the ball. Nobody expects this cut. Want an easy basket? Screen the screener",
+  "verdict": "PASS"
+ },
+ "repeats": {
+  "extra_repeated_4grams": [],
+  "verdict": "PASS"
+ },
+ "ending": {
+  "expected_last": "screen the screener",
+  "heard_last": "screen the screener",
+  "last_word_end_s": 8.84,
+  "audio_end_s": 8.96,
+  "verdict": "PASS"
+ },
+ "rate": {
+  "words_per_s": 2.86,
+  "verdict": "PASS"
+ },
+ "manifest": {
+  "audio_sha256": "001afea30662b29f37a2b5cf976f4aefadbaf17d931938429793d6a5110cd3cd",
+  "prompt_sha256": "876b1de67656a641286a3db5eb4c9657426c30912573e3b1f816ada5c075502e",
+  "script_title": "E2A Box Screen the Screener, hook previews B/C/D (one separate take, preview only)",
+  "duration_s": 8.96
+ },
+ "perceptual_listening": "PENDING (human)",
+ "verdict": "PASS"
+}

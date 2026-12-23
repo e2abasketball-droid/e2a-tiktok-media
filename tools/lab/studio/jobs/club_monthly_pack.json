@@ -1,0 +1,4 @@
+{"name": "Club monthly pack (fictional example)", "customisation": "identity_plus_plays", "revisions": 2, "versions": 2, "narration": true,
+ "deliverables": [{"type": "tactical_reel", "duration_s": 35, "count": 4},
+                  {"type": "tactical_animation", "duration_s": 12, "count": 2},
+                  {"type": "motion_graphics", "duration_s": 3, "count": 6}]}

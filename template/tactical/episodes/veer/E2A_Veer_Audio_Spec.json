@@ -1,0 +1,326 @@
+{
+ "id": "e2a-veer-action-fable-v1",
+ "note": "Voice first. Gains relative to the reference level (0 dB ~ narration loudness: music -18.9 LUFS, raw voice -23.9 LUFS, refGainDb 0.0 after the first measured mix: voice 19 dB over music in the phone band was too dry). Audio is MEASURED (loudness, true peak, voice/music separation), not listened by a human.",
+ "duration": 33.6,
+ "music": {
+  "src": "template/public/veer/music-b.mp3",
+  "edit_offset": 0.0,
+  "refGainDb": 0.0,
+  "fadeOut": 0.8,
+  "licence": "ElevenLabs Music (paid plan, commercial use), generated 15 Dec 2026 for this video, flow aLoLCjoxktvmT83Dr2ar gen I1klprde3QXqJjITKind"
+ },
+ "voice": {
+  "raw": "template/public/veer/nathaniel-veer-raw.mp3",
+  "take": "ElevenLabs flow aLoLCjoxktvmT83Dr2ar, TTS node z2lBAV4MtNfbO1uOoi8r, generation rEzQZDyCqXW1zSJYYAzJ (28.03 s, 305 cr, sha256 f903916a...). NEVER regenerate.",
+  "words": "REAL Scribe STT of the take uploaded as an asset (154 cr): 87 words = script; \"Veer\" transcribed as veer",
+  "chunks_note": "[take_start, take_end, offset]: edges at RMS minima (<= -90 dBFS) in the take's pauses; each chunk moved whole",
+  "chunks": [
+   [
+    0.0,
+    3.905,
+    0.3
+   ],
+   [
+    3.905,
+    14.595,
+    0.7
+   ],
+   [
+    14.595,
+    18.58,
+    1.0
+   ],
+   [
+    18.58,
+    21.985,
+    2.4
+   ],
+   [
+    21.985,
+    28.03,
+    3.3
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "source_t": 0.0,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "HOOK: \"One of the deadliest actions in basketball?\" over the close 3D action",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "quiet intro of the track: voice on top, music present",
+   "scene": "HOOK"
+  },
+  {
+   "t": 2.55,
+   "source_t": 2.55,
+   "gainDb": -6.0,
+   "interp": "cosine",
+   "event": "end of the question",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "HOOK"
+  },
+  {
+   "t": 2.85,
+   "source_t": 2.85,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "TITLE: \"The Veer Action.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "title under the voice",
+   "scene": "TITLE"
+  },
+  {
+   "t": 4.45,
+   "source_t": 4.45,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "BALL SCREEN: \"It starts like a pick and roll...\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "explanation: music 12-13 dB under the voice",
+   "scene": "TITLE"
+  },
+  {
+   "t": 9.9,
+   "source_t": 9.9,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "before \"he changes direction\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "THE VEER"
+  },
+  {
+   "t": 10.2,
+   "source_t": 10.2,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "VEER REVEAL: the expected roll is erased, the real path draws",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "small lift (+2 dB) on the reveal",
+   "scene": "THE VEER"
+  },
+  {
+   "t": 11.4,
+   "source_t": 11.4,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "\"and sets another screen for the shooter\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under",
+   "scene": "THE VEER"
+  },
+  {
+   "t": 13.55,
+   "source_t": 13.55,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "DECISION POINT: \"Now the defense has a problem.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "+1.5 dB tension on the held frame (music accent ~14 s)",
+   "scene": "DECISION POINT"
+  },
+  {
+   "t": 15.7,
+   "source_t": 15.7,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "01 HELP: \"Help on the drive...\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "scenario explanation",
+   "scene": "01 HELP"
+  },
+  {
+   "t": 19.3,
+   "source_t": 19.3,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "end \"open three\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold to the last syllable",
+   "scene": "01 HELP"
+  },
+  {
+   "t": 19.6,
+   "source_t": 19.6,
+   "gainDb": -7.5,
+   "interp": "cosine",
+   "event": "FINISH 1: the three goes in (music only)",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "breath swell in the 1.8 s gap (accent ~19 s)",
+   "scene": "01 HELP"
+  },
+  {
+   "t": 20.85,
+   "source_t": 20.85,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "02 STAY HOME (match cut): \"Stay with the shooter...\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under before the phrase",
+   "scene": "01 HELP"
+  },
+  {
+   "t": 24.1,
+   "source_t": 24.1,
+   "gainDb": -12.5,
+   "interp": "cosine",
+   "event": "end \"attack the basket\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "02 STAY HOME"
+  },
+  {
+   "t": 24.35,
+   "source_t": 24.35,
+   "gainDb": -8.0,
+   "interp": "cosine",
+   "event": "FINISH 2: the layup (music only)",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "breath swell in the 1.2 s gap (accent ~24 s)",
+   "scene": "02 STAY HOME"
+  },
+  {
+   "t": 25.25,
+   "source_t": 25.25,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "RECAP: \"Two screens. Two threats. One intelligent action.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "payoff, slightly fuller than the explanation",
+   "scene": "02 STAY HOME"
+  },
+  {
+   "t": 28.7,
+   "source_t": 28.7,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "end \"intelligent action\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "RECAP"
+  },
+  {
+   "t": 28.85,
+   "source_t": 28.85,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "CLOSE: \"That's the beauty of European basketball.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "voice first on the closing line",
+   "scene": "RECAP"
+  },
+  {
+   "t": 31.15,
+   "source_t": 31.15,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "end of the narration",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold to the last syllable",
+   "scene": "CLOSE"
+  },
+  {
+   "t": 31.45,
+   "source_t": 31.45,
+   "gainDb": -5.0,
+   "interp": "cosine",
+   "event": "END CARD: type + visual CTA (not spoken)",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "final resolution swell into the track's own ring-out",
+   "scene": "END CARD"
+  },
+  {
+   "t": 33.6,
+   "source_t": 33.6,
+   "gainDb": -5.0,
+   "interp": "cosine",
+   "event": "end (fade 0.8 s)",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "natural end",
+   "scene": "END CARD"
+  }
+ ],
+ "duck": {
+  "depthDb": 2.0,
+  "attackMs": 90,
+  "releaseMs": 700,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 24
+ },
+ "eq": {
+  "midHz": 2600,
+  "midQ": 1.0,
+  "midCutDb": -4.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -1.5
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -1.6
+ },
+ "mixes": {
+  "A": {
+   "label": "VOICE PRIORITY",
+   "musicOffsetDb": -2.5,
+   "duckDepthDb": 2.5,
+   "gapLiftDb": 0.0
+  },
+  "B": {
+   "label": "PREMIUM",
+   "musicOffsetDb": 0.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 0.0
+  },
+  "C": {
+   "label": "CONTROLLED CINEMATIC",
+   "musicOffsetDb": 1.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 1.0
+  }
+ }
+}

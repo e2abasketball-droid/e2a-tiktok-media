@@ -1,0 +1,24 @@
+{
+ "id": "gev2-iso", "title": "Iso: beat the first defender, read the second", "concept": "iso",
+ "teaches": "Attack his top foot, crossover, one hard dribble past his hip. The first defender is beaten; the low man decides the finish: he steps up, so stop short and shoot, or kick to the corner he left.",
+ "target": "Beat one, read two", "duration": 7.0, "ball": "O2", "live": true,
+ "offence": {
+  "O2": {"at": [-3.5, 9.0], "role": "Ball handler"}, "O1": {"at": [3.4, 8.7], "role": "Weak-side slot"},
+  "O3": {"at": [6.75, 4.9], "role": "Weak-side wing"}, "O4": {"at": [6.85, 1.3], "role": "Weak-side corner"},
+  "O5": {"at": [-6.85, 1.3], "role": "Strong corner"}},
+ "defence": {
+  "X2": {"guards": "O2", "role": "On the ball"}, "X1": {"guards": "O1", "role": "One pass away (gap)"},
+  "X3": {"guards": "O3", "role": "Help side"}, "X4": {"guards": "O4", "role": "Low man"}, "X5": {"guards": "O5", "role": "Stays with the strong corner"}},
+ "coverage": {"scheme": "man", "one_pass": "gap", "help": "auto"},
+ "actions": [
+  {"id": "probe", "who": "O2", "do": "dribble", "path": [[-3.35, 8.35]], "start": 0.4, "pace": 1.5},
+  {"id": "drive", "who": "O2", "do": "drive", "start": "probe.end+0.35", "path": [[-1.95, 7.75, null, "cross"], [-3.05, 6.55], [-2.85, 4.9], [-2.5, 3.75]]},
+  {"id": "shot", "who": "O2", "do": "pullup", "start": "drive.end+0.3", "contested": true}],
+ "expect": [
+  {"order": ["drive.cross", "beat", "help", "shot.release"], "says": "crossover beats the first defender, then the low man comes, then the shot"},
+  {"who": "X4", "does": "helps", "says": "the low man helps, not the strong corner"}],
+ "options": [{"if": "low man comes early", "then": "kick to the weak-side corner"}, {"if": "low man is late", "then": "pull-up"}, {"if": "nobody comes", "then": "layup"}],
+ "key_moments": {"CROSSOVER": "drive.cross", "ADVANTAGE": "beat", "HELP": "help", "DECISION": "help+0.2", "SHOT": "shot.release"},
+ "camera": {"shot": "3/4 behind the ball, low, basket up", "focus": "O2"},
+ "mistakes": ["Crossover too far from the defender", "Driving into the low man"]
+}

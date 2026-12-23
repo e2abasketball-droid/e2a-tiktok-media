@@ -244,6 +244,8 @@ const simulate = (play: PlayWithActions, id: string, dims: Dims): Sim => {
   let prevVel: V2 = [0, 0];
   let prevHeading = heading;
   const rv2Sim = realismV2(play as unknown as Play);
+  const MV5 = !!(play as {motionV5?: {yaw?: boolean}}).motionV5 && (play as {motionV5?: {yaw?: boolean}}).motionV5!.yaw !== false;
+  const MV5_YAW = (play as {motionV5?: {limits?: {YAW_CAP?: number}}}).motionV5?.limits?.YAW_CAP ?? 10;
   // ----- stance width / stagger at any play time. The screen base is 1.2 x the shoulder width with a small
   // stagger (observed 5449/5450/5451/5452: lateral foot spacing 1.15–1.25 x deltoid width, base escalonada).
   const shoulderW = 2 * (dims.shW + 0.06 * (dims.H / 2));
@@ -303,12 +305,20 @@ const simulate = (play: PlayWithActions, id: string, dims: Dims): Sim => {
     let want = rollWant ?? look ?? base;
     // when sprinting, the body points where it runs unless an action forces a facing
     if (rollWant === undefined && look === undefined && speed > 2.2) want = Math.atan2(vel[1], vel[0]);
+    // Lab Motion Constraints V5 (2026-12-20, opt-in play.motionV5, src/lab/motion/motionV5.ts): the hips lead a cut —
+    // a running body aims at where the path goes 0.1 s ahead (anticipation), and the turn rate is capped below.
+    if (MV5 && rollWant === undefined && look === undefined && speed > 2.2) {
+      const fa = posAt(wp, Math.min(play.duration, tc + 0.1 - DT)), fb = posAt(wp, Math.min(play.duration, tc + 0.1 + DT));
+      if (Math.hypot(fb[0] - fa[0], fb[1] - fa[1]) / (2 * DT) > 1.0) want = Math.atan2(fb[1] - fa[1], fb[0] - fa[0]);
+    }
     const k = 26; // stiffness
     const err = wrap(want - heading);
     headingVel += (k * k * err - 2 * k * headingVel) * DT;
     // Realism V2: a body never spins faster than ~690°/s (12 rad/s; a fast pivot / spin move), however far the
     // facing target jumps (a 'ball' target switching player used to give 900+°/s; qc-realism root_foot)
     if (rv2Sim) headingVel = clamp(headingVel, -12, 12);
+    // motionV5: outside a roll (its own open-step turn) the body turns at most MV5_YAW rad/s
+    if (MV5) headingVel = clamp(headingVel, -(roll ? 12 : MV5_YAW), roll ? 12 : MV5_YAW);
     heading = wrap(heading + headingVel * DT);
     const turn = wrap(heading - prevHeading) / DT;
     prevHeading = heading;
@@ -460,15 +470,20 @@ const avg = (sim: Sim, t: number, pick: (r: SimRow) => number, w = 0.12) => {
 
 export const PLAYER_HEIGHTS: Record<string, number> = {O1: 1.88, O2: 1.98, O3: 2.0, O4: 2.06, O5: 2.11, X1: 1.91, X2: 1.99, X3: 2.01, X4: 2.05, X5: 2.09,
   // Rebound IQ (2026-12-04): a 6'7" rebounder (2.01 m) and a 7'0" centre (2.13 m), ids used only by those plays
-  X7: 2.01, O9: 2.13,
-  // EuroLeague vs NBA rim rule (2026-12-04): the 7'0" defender who plays the ball above the ring (id used only there)
-  X9: 2.24};
+  X7: 2.01, O9: 2.13};
 /** silhouettes (2026-11-13): the point guard lighter and compact, the bigs stronger — readable in close shots */
-export const PLAYER_BUILD: Record<string, number> = {O1: 0.92, O2: 0.97, O3: 1.0, O4: 1.07, O5: 1.14, X1: 0.95, X2: 0.98, X3: 1.0, X4: 1.06, X5: 1.12, X7: 1.06, O9: 1.12, X9: 1.1};
-const dimsOf = (id: string) => dimsFor(PLAYER_HEIGHTS[id] ?? 2.0, PLAYER_BUILD[id] ?? 1);
+export const PLAYER_BUILD: Record<string, number> = {O1: 0.92, O2: 0.97, O3: 1.0, O4: 1.07, O5: 1.14, X1: 0.95, X2: 0.98, X3: 1.0, X4: 1.06, X5: 1.12, X7: 1.06, O9: 1.12};
+/** opt-in per play (2026-12-15, EP04 Triangle V2 "Jordan, Pippen, Rodman must not look like the same character"):
+ *  `play.bodies = {O5: [1.98, 1.02], ...}` = [height m, build] per player id. Scene3D sets it before posing a frame
+ *  (setBodies); without it the tables above apply unchanged. */
+let BODY_OVR: Record<string, [number, number]> = {};
+export const setBodies = (b?: Record<string, [number, number]>) => { BODY_OVR = b ?? {}; };
+export const heightOf = (id: string) => BODY_OVR[id]?.[0] ?? PLAYER_HEIGHTS[id] ?? 2.0;
+export const buildOf = (id: string) => BODY_OVR[id]?.[1] ?? PLAYER_BUILD[id] ?? 1;
+const dimsOf = (id: string) => dimsFor(heightOf(id), buildOf(id));
 // authored footwork (choreo.ts): the ball of a choreo play comes from the holder's authored path
 setBallHook((play, t) => {
-  const b = choreoBall(play as unknown as ChoreoPlay, t, dimsOf, ik2);
+  const b = choreoBall(play as unknown as ChoreoPlay, t, dimsOf);
   return b ? {pos: b.pos, holder: b.holder, inFlight: b.phase === 'flight' ? 'layup' : undefined} : undefined;
 });
 
@@ -562,7 +577,7 @@ export type BallHint = {holder?: string; pos: V3; lag?: V3; look?: V3; down?: nu
 export const poseAt = (play: PlayWithActions, id: string, t: number, ball: BallHint, rim: V3): Pose => {
   const D = dimsOf(id);
   const cp = play as unknown as ChoreoPlay;
-  if (cp.choreo?.[id]) return {...choreoPose(cp, id, t, ball.pos, rim, D, ik2, dimsOf), dims: D};
+  if (cp.choreo?.[id]) return {...choreoPose(cp, id, t, ball.pos, rim, D, ik2), dims: D};
   const sim = simulate(play, id, D);
   const r = rowAt(sim, t);
   const acts = actionsOf(play, id);

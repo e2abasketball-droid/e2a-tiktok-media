@@ -1,19 +1,5 @@
 import React from 'react';
 import {Composition} from 'remotion';
-import {Tactical3DRR, tactical3dDuration as rrDuration} from './t3d/rimrule/Tactical3DRR';
-import type {Episode3 as RREpisode} from './t3d/rimrule/Tactical3DRR';
-import {Tactical3DNF, tactical3dDuration as nfDuration} from './t3d/newfouls/Tactical3DNF';
-import type {Episode3 as NFEpisode} from './t3d/newfouls/Tactical3DNF';
-import {ComedyLab} from './comedy/Lab';
-import {ComedyShort, comedyDuration} from './comedy/ComedyShort';
-import {ComedyEP002, ep002Duration} from './comedy/ComedyEP002';
-import {EuropeanWay, ewDuration} from './documentary/EuropeanWay';
-import {EuropeanWayV02, ewV02Duration} from './documentary/EuropeanWayV02';
-import {EuropeanWayEP02, ewEP02Duration} from './documentary/EuropeanWayEP02';
-import ep02Words from '../documentary/european-way/ep02/words.json';
-import ewWords from '../documentary/european-way/ew.words.json';
-import {ContentServicesCTAOverlay} from './cta/E2A_ContentServicesCTA';
-import type {ContentServicesCTAProps} from './cta/E2A_ContentServicesCTA';
 import {Shell, Word} from './Daily';
 import {Main} from './Main';
 import {PLANS, DUR} from './plans';
@@ -21,6 +7,8 @@ import {Pro, proDuration} from './pro/Pro';
 import type {Episode} from './pro/types';
 import pilot from '../episodes/pilot.json';
 import {Probe} from './t3d/Probe';
+import {E2ACinematic, cinematicDuration} from './cinematic/E2ACinematic';
+import type {Cinematic} from './cinematic/E2ACinematic';
 import {AnimLab, animLabFrames} from './t3d/AnimLab';
 import {ChoreoLab} from './t3d/ChoreoLab';
 import euroA from '../tactical/plays/euro-a.json';
@@ -33,9 +21,10 @@ import elevatorEdit from '../tactical/episodes/elevator-screen.json';
 import elevatorWords from '../tactical/episodes/elevator-screen.words.json';
 import playA from '../tactical/plays/elevator-a-chase.json';
 import playB from '../tactical/plays/elevator-b-switch.json';
-// E2A Defensive Masterclass Part 1: one master composition (scenes Hook, Tip01-05, Closing; tactical/episodes/_gen-dm1.py)
-import dm1Props from '../tactical/episodes/dm1/props.json';
-import dm1V2Props from '../tactical/episodes/dm1/props-v2.json';
+import {LabTechnique, labTechniqueFrames, TacticalExplainerDemo, TACTICAL_DEMO_FRAMES} from './lab/LabTechniques';
+import {LabBrand3D} from './lab/whitelabel3d';
+import type {LabBrand3DProps} from './lab/whitelabel3d';
+import labBrandDefault from './lab/brands/DEMO_CLUB_01.json';
 
 const elevator = {...elevatorEdit, words: elevatorWords, plays: {A: playA, B: playB}} as unknown as TacticalEpisode;
 
@@ -50,6 +39,17 @@ const Daily: React.FC<DailyProps> = ({n, words}) => {
 
 export const Root: React.FC = () => (
   <>
+    {/* E2A Premium Sports Motion Graphics Library v1 (2026-12-13, Elevator V2): render with --props=<cinematic>.json */}
+    <Composition
+      id="E2ACinematic"
+      component={E2ACinematic}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{fps: 30, duration: 10, segs: []} as Cinematic}
+      calculateMetadata={({props}) => ({fps: props.fps ?? 30, durationInFrames: cinematicDuration(props)})}
+    />
     {/* legacy v1 template (40-58 s videos): kept so older instructions still render */}
     <Composition id="Main" component={Main} durationInFrames={1660} fps={FPS} width={1080} height={1920} />
     <Composition
@@ -117,34 +117,6 @@ export const Root: React.FC = () => (
         return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
       }}
     />
-    {/* 2026-12-04 (EuroLeague vs NBA rim rule): LOCAL copy of Tactical3D with the basket effects (opt-in composition) */}
-    <Composition
-      id="Tactical3DRimRule"
-      component={Tactical3DRR}
-      durationInFrames={30 * 34}
-      fps={30}
-      width={1080}
-      height={1920}
-      defaultProps={{episode: staggerEpisodeV2 as unknown as RREpisode}}
-      calculateMetadata={({props}) => {
-        const fps = props.episode.fps ?? 30;
-        return {fps, durationInFrames: Math.ceil(rrDuration(props.episode) * fps)};
-      }}
-    />
-    {/* 2026-12-05 (EuroLeague new fouls): LOCAL copy with the foul-analysis effects (opt-in composition) */}
-    <Composition
-      id="Tactical3DNewFouls"
-      component={Tactical3DNF}
-      durationInFrames={30 * 38}
-      fps={30}
-      width={1080}
-      height={1920}
-      defaultProps={{episode: staggerEpisodeV2 as unknown as NFEpisode}}
-      calculateMetadata={({props}) => {
-        const fps = props.episode.fps ?? 30;
-        return {fps, durationInFrames: Math.ceil(nfDuration(props.episode) * fps)};
-      }}
-    />
     {/* 2026-12-03 (FBCV pilot): the same engine in 16:9 for long-form educational videos (opt-in composition) */}
     <Composition
       id="Tactical3DLandscape"
@@ -175,33 +147,6 @@ export const Root: React.FC = () => (
       }}
     />
     <Composition
-      id="DefensiveMasterclassPart1"
-      component={Tactical3D}
-      durationInFrames={2364}
-      fps={30}
-      width={1080}
-      height={1920}
-      defaultProps={dm1Props as never}
-      calculateMetadata={({props}) => {
-        const fps = props.episode.fps ?? 30;
-        return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
-      }}
-    />
-    {/* V2 (2026-12-02): realism pass (episode.athleteFix opt-ins, V2 plays) + new score; V1 above stays untouched */}
-    <Composition
-      id="DefensiveMasterclassPart1V2"
-      component={Tactical3D}
-      durationInFrames={2364}
-      fps={30}
-      width={1080}
-      height={1920}
-      defaultProps={dm1V2Props as never}
-      calculateMetadata={({props}) => {
-        const fps = props.episode.fps ?? 30;
-        return {fps, durationInFrames: Math.ceil(tactical3dDuration(props.episode) * fps)};
-      }}
-    />
-    <Composition
       id="ChoreoLab"
       component={ChoreoLab}
       durationInFrames={300}
@@ -217,54 +162,18 @@ export const Root: React.FC = () => (
     <Composition id="AnimLabSq" component={AnimLab} durationInFrames={30} fps={30} width={1080} height={1080} defaultProps={{play: euroA as never, t0: 0, t1: 1, rate: 1, cams: []}}
       calculateMetadata={({props}) => ({durationInFrames: animLabFrames(props)})} />
     <Composition id="Probe3D" component={Probe} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{cam: 'broadcast'}} />
-    {/* E2A YouTube Comedy (separate series): character lab + episodes */}
-    <Composition id="ComedyEP001" component={ComedyShort} durationInFrames={comedyDuration()} fps={30} width={1080} height={1920} defaultProps={{}} />
-    <Composition id="ComedyEP002" component={ComedyEP002} durationInFrames={ep002Duration()} fps={30} width={1080} height={1920} defaultProps={{hook: 'A' as const, clean: false}} />
-    <Composition id="ComedyLab" component={ComedyLab} durationInFrames={32} fps={30} width={1080} height={1920} defaultProps={{mode: 'turn' as const, who: 'AND1' as 'AND1' | 'ACE' | 'BUCKETS' | 'DEF1' | 'DEF2'}} />
-    {/* Reusable B2B CTA as a transparent overlay (config/content-services-cta.json, tools/apply_content_cta.py) */}
-    <Composition
-      id="ContentServicesCTAOverlay"
-      component={ContentServicesCTAOverlay as unknown as React.FC<Record<string, unknown>>}
-      durationInFrames={90}
-      fps={FPS}
-      width={1080}
-      height={1920}
-      defaultProps={{from: 0, duration: 3} as ContentServicesCTAProps as Record<string, unknown>}
+    {/* E2A Innovation Lab (2026-12-19): opt-in compositions only, nothing else changes */}
+    <Composition id="LabTechnique" component={LabTechnique} durationInFrames={120} fps={30} width={1080} height={1920}
+      defaultProps={{technique: 'T04' as const, brandId: 'E2A'}} calculateMetadata={({props}) => ({durationInFrames: labTechniqueFrames(props.technique)})} />
+    <Composition id="LabTacticalDemo" component={TacticalExplainerDemo} durationInFrames={TACTICAL_DEMO_FRAMES} fps={30} width={1080} height={1920}
+      defaultProps={{brandId: 'DEMO_CLUB_01'}} />
+    {/* 2026-12-19 Innovation Lab D02 (opt-in): white-label 3D from ONE brand config; props = tools/lab/gen_brand3d_props.py */}
+    <Composition id="LabBrand3D" component={LabBrand3D as unknown as React.FC<Record<string, unknown>>} durationInFrames={30 * 9} fps={30} width={1080} height={1920}
+      defaultProps={{episode: {id: 'empty', title: '', fps: 30, voice: 'bhbs/silence.wav', tail: 0, words: [{text: '', start: 0, end: 1}], shots: [], plays: {}}, brand: labBrandDefault, crest: 'lab/brands/DEMO_CLUB_01_crest.png', title: '', kicker: ''} as unknown as Record<string, unknown>}
       calculateMetadata={({props}) => {
-        const p = props as ContentServicesCTAProps & {totalSeconds?: number};
-        return {durationInFrames: Math.max(1, Math.round((p.totalSeconds ?? (p.from ?? 0) + (p.duration ?? 3)) * FPS))};
+        const ep = (props as unknown as LabBrand3DProps).episode;
+        return {durationInFrames: Math.ceil((ep.words[ep.words.length - 1].end + (ep.tail ?? 0)) * 30)};
       }}
-    />
-    {/* 2026-12-07: E2A THE EUROPEAN WAY documentary format (typography + map + original 3D), opt-in composition */}
-    <Composition
-      id="EuropeanWay"
-      component={EuropeanWay}
-      durationInFrames={30 * 58}
-      fps={30}
-      width={1080}
-      height={1920}
-      defaultProps={{words: ewWords, audio: 'european-way/nathaniel-ew-take-raw.mp3', clip3d: 'european-way/ew3d.mp4', clip3dAt: 37.6, tail: 0.5}}
-      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(ewDuration(props) * 30)})}
-    />
-    <Composition
-      id="EuropeanWayV02"
-      component={EuropeanWayV02}
-      durationInFrames={30 * 58}
-      fps={30}
-      width={1080}
-      height={1920}
-      defaultProps={{words: ewWords, audio: 'european-way/nathaniel-ew-take-raw.mp3', clip3d: 'european-way-v2/ew3d-v02.mp4', clip3dAt: 37.6, tail: 0.5, hook: 'B' as const}}
-      calculateMetadata={({props}) => ({durationInFrames: Math.ceil((props.previewHookOnly ? 3.2 : ewV02Duration(props)) * 30)})}
-    />
-    <Composition
-      id="EuropeanWayEP02"
-      component={EuropeanWayEP02}
-      durationInFrames={30 * 50}
-      fps={30}
-      width={1080}
-      height={1920}
-      defaultProps={{words: ep02Words, tail: 0.9, hook: 'A' as const}}
-      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(ewEP02Duration(props) * 30)})}
     />
   </>
 );

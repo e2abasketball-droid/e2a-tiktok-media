@@ -78,8 +78,68 @@ def at_s(path, S, s):
     return (a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w)
 
 
+# ------------------------------------------------------------------ opt-in: go_feasible (Innovation Lab, Wave E, PROPOSAL)
+# E2A_GO_FEASIBLE=1 (or --gf): every move is planned with tools/lab/motion/feasible.py (go_feasible for rest-to-rest moves,
+# plan_move with the entry/exit speed for the runs that cross the fork) and the plays are written as NEW ids '<id>-gf'.
+# Default OFF: the Hermite sampler below runs unchanged and the output is byte-identical.
+GF = os.environ.get("E2A_GO_FEASIBLE") == "1"
+GF_LOG = []
+_F = None
+
+
+def _feasible():
+    global _F
+    if _F is None:
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(T), "tools", "lab", "motion"))
+        import feasible
+        _F = feasible
+    return _F
+
+
+def _move_gf(mv, t0, t1, pts, v0, v1):
+    """same path and times as the authored move; design LIMITS, else QC_SAFE, else an earlier start that eats standing time
+    (never before the decision for a reaction), else (reactions after the decision) a later arrival, else the authored
+    Hermite move is kept and the report logged.
+    Runs that cross the fork at speed (v0/v1 > 0) stay authored: feasible.py plans rest-to-rest runs, and a planned half
+    joined to an authored half at a different speed spikes (tested: 34 m/s^2 at the fork). -> arrival time, or None."""
+    F = _feasible()
+    pts = [tuple(p) for p in pts]
+    if v0 or v1:
+        GF_LOG.append({"who": mv.name, "t0": t0, "t1": t1, "how": "kept", "report": "fork-crossing run (v0/v1 > 0)"})
+        return None
+    tries = [(t0, F.LIMITS, "design"), (t0, F.QC_SAFE, "qc_safe")]
+    pl = F.plan_move(mv.pos, pts[-1], t1, via=pts[:-1], t_start=t0, L=F.QC_SAFE)
+    floor = max(mv.t, FORK + 0.05) if t0 >= FORK else mv.t     # a reaction never starts before the decision (R2)
+    if not pl.feasible and pl.latest_start >= floor - 1e-9:
+        tries.append((max(floor, pl.latest_start - 0.02), F.QC_SAFE, "earlier"))
+    elif not pl.feasible and t0 >= FORK:
+        # a reaction that cannot start earlier arrives later (R2: change the arrival, never squeeze the run); the next
+        # move of the same player still asserts that it starts after this arrival
+        tries.append((t0, F.QC_SAFE, "later", t0 + pl.t_min + 0.02))
+    for tr in tries:
+        ts, lim, name = tr[:3]
+        ta = tr[3] if len(tr) > 3 else t1
+        pl = F.plan_move(mv.pos, pts[-1], ta, via=pts[:-1], t_start=ts, L=lim, who=mv.name)
+        if not pl.feasible:
+            continue
+        if ts > mv.t + 1e-9:
+            mv.wp.append([R4(ts), R4(mv.pos[0]), R4(mv.pos[1])])
+            mv.t = ts
+        F.go_feasible(mv, ta, pts, t_start=ts, L=lim)
+        GF_LOG.append({"who": mv.name, "t0": t0, "t1": t1, "start": round(ts, 3), "arrive": round(ta, 3), "how": name,
+                       "peak": round(pl.stats["peak_acc"], 1)})
+        if name == "later":
+            print(f"go_feasible: {mv.name} arrives {ta - t1:.2f} s later ({t1:.2f} -> {ta:.2f} s)")
+        return ta
+    GF_LOG.append({"who": mv.name, "t0": t0, "t1": t1, "how": "kept", "report": pl.explain()})
+    print("go_feasible: kept the authored move:", pl.explain())
+    return None
+
+
 class Mover:
     """one player's sampled track: stand / move(t0, t1, pts, v0, v1)"""
+    name = "?"
 
     def __init__(self, start):
         self.wp = [[0.0, start[0], start[1]]]
@@ -90,6 +150,11 @@ class Mover:
     def move(self, t0, t1, pts, v0=0.0, v1=0.0):
         assert t0 >= self.t - 1e-9, (t0, self.t)
         assert abs(v0 - self.v) < 1e-6 or t0 > self.t + 1e-9 and v0 == 0, ('speed jump', v0, self.v)
+        if GF:
+            ta = _move_gf(self, t0, t1, pts, v0, v1)
+            if ta:
+                self.pos, self.t, self.v = tuple(pts[-1]), ta, v1
+                return self
         if t0 > self.t + 1e-9:
             assert self.v == 0, 'stopped mid-run'
             self.wp.append([R4(t0), R4(self.pos[0]), R4(self.pos[1])])
@@ -157,6 +222,8 @@ def shared():
 
 def branch(kind):
     m = shared()
+    for pid, mv in m.items():
+        mv.name = pid          # names for the go_feasible reports (not written to the play)
     if kind == "help":
         # X4 TAGS the roll: two hard steps into O5's lane, between him and the rim; O5 is slowed and stops
         m["O5"].move(FORK, 7.3, [(-0.78, 5.5), (-0.7, 4.78)], 4.4, 0.0).move(8.4, 8.9, [(-0.6, 4.35)])
@@ -290,6 +357,12 @@ if __name__ == "__main__":
         b = [w for w in B["tracks"][pid] if w[0] <= FORK + 1e-9]
         assert a == b, pid
     for p in (A, B):
+        if GF:   # opt-in go_feasible output: NEW ids only, never the approved files
+            p["id"] += "-gf"
+            p["notes"] = p["notes"] + ["go_feasible (Innovation Lab, PROPOSAL): moves planned with tools/lab/motion/feasible.py."]
         out = os.path.join(T, "tactical", "plays", p["id"] + ".json")
         json.dump(p, open(out, "w"), indent=1)
         print("built", p["id"], p["duration"], "s")
+    if GF:
+        from collections import Counter
+        print("go_feasible moves:", dict(Counter(g["how"] for g in GF_LOG)))

@@ -3,7 +3,6 @@
 // stanchion, glass board, rim, net) and a dark arena around it (apron, stands, light strips,
 // overhead rigs) so the court reads as a physical space instead of a floating rectangle.
 import React from 'react';
-import {AFIX} from './athleteFix.ts';
 import * as THREE from 'three';
 import {COURTS, FIBA, joinY} from '../tactical/geometry.ts';
 import type {CourtRules} from '../tactical/geometry.ts';
@@ -45,7 +44,7 @@ const rnd = (i: number) => {
   return x - Math.floor(x);
 };
 
-export type CourtLook = {paint?: string; word?: string; ink?: string; /** 2026-12-06 Box Elevator V3 (opt-in, cinema env): 0..1 softer parquet sheen (fewer hot reflections under arrows/markers) */ matte?: number; /** 2026-12-07 2-3 Zone reel (opt-in): rotate the centre logo 180 deg so it reads upright from basket-at-top cameras */ logoFlip?: boolean};
+export type CourtLook = {paint?: string; word?: string; ink?: string; /** 2026-12-06 Box Elevator V3 (opt-in, cinema env): 0..1 softer parquet sheen (fewer hot reflections under arrows/markers) */ matte?: number; /** 2026-12-07 2-3 Zone reel (opt-in): rotate the centre logo 180 deg so it reads upright from basket-at-top cameras */ logoFlip?: boolean; /** 2026-12-18 Studio V3 (opt-in): centre-logo position along the court (m from baseline) and width (m) */ logoY?: number; logoW?: number; /** 2026-12-18 Studio V4 (opt-in): parquet stain */ floor?: 'maple' | 'ebony' | 'ash'};
 export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRules = 'fiba', look?: CourtLook) => {
   const fk = (full ? 'full' : 'half') + (rules === 'fiba' ? '' : rules) + (look ? JSON.stringify(look) : '') + (T.name === 'e2a' ? '' : T.name);
   const paintCol = look?.paint ?? KEY_PAINT[rules](), apronWord = look?.word ?? APRON_WORD[rules], apronInk = look?.ink ?? APRON_INK[rules];
@@ -70,7 +69,8 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
     while (y < PY) {
       const L = m2px(1.2 + rnd(n++) * 2.2);
       const tone = rnd(n++);
-      const base = [168 + tone * 30, 112 + tone * 24, 64 + tone * 18];
+      // 2026-12-18 (Studio V4, opt-in courtLook.floor): 'ebony' = dark stained parquet (concept club arena); default maple
+      const base = look?.floor === 'ebony' ? [62 + tone * 18, 44 + tone * 12, 36 + tone * 10] : look?.floor === 'ash' ? [196 + tone * 22, 170 + tone * 20, 136 + tone * 18] : [168 + tone * 30, 112 + tone * 24, 64 + tone * 18];
       const grad = g.createLinearGradient(x, y, x + plankW, y + L);
       grad.addColorStop(0, `rgb(${base[0]},${base[1]},${base[2]})`);
       grad.addColorStop(1, `rgb(${base[0] - 10},${base[1] - 10},${base[2] - 8})`);
@@ -184,8 +184,8 @@ export const buildFloor = (logo?: HTMLImageElement, full = false, rules: CourtRu
     }
   }
   if (logo) {
-    const [cx, cy] = toPx(0, full ? FIBA.halfL : C.halfY - 0.9);
-    const w = m2px(1.6);
+    const [cx, cy] = toPx(0, look?.logoY ?? (full ? FIBA.halfL : C.halfY - 0.9));
+    const w = m2px(look?.logoW ?? 1.6);
     const h = (w * logo.height) / logo.width;
     g.globalAlpha = T.courtLogoAlpha;
     if (look?.logoFlip) {
@@ -340,10 +340,6 @@ export const Court3D: React.FC<{logo?: HTMLImageElement; swish?: number; env?: S
         {env === 'arena' ? (
           // V4 arena: satin maple, a soft broad sheen (no hot spot), contact shadows read on it
           <meshStandardMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.68} metalness={0.0} envMapIntensity={0.3} color="#F2ECE4" />
-        ) : env === 'cinema' && AFIX.floor ? (
-          // V2 cinema floor (2026-12-02, opt-in episode.athleteFix.floor): the wing / corner cameras look along the key
-          // light's reflection; a lower specular lobe and a rougher satin kill the glare band, the planks keep their grain
-          <meshPhysicalMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.93} metalness={0.0} specularIntensity={0.35} envMapIntensity={0.22} />
         ) : env === 'cinema' ? (
           <meshStandardMaterial map={tex.map} roughnessMap={tex.rough} roughness={0.8 + 0.15 * (look?.matte ?? 0)} metalness={0.0} envMapIntensity={0.36 * (1 - 0.6 * (look?.matte ?? 0))} />
         ) : env === 'academy' ? (
@@ -477,7 +473,7 @@ const Stand: React.FC<{origin: [number, number, number]; along: [number, number,
     <group>
       {steps.map((r) => (
         <mesh key={r} geometry={rowGeo} position={[origin[0] + out[0] * (r * 0.85 + 0.4), origin[1] + r * 0.42 + 0.2, origin[2] + out[2] * (r * 0.85 + 0.4)]} rotation={[0, rotY, 0]} scale={[0.85, 0.42 + r * 0.0 + 0.4, length]}>
-          <meshStandardMaterial color={warm ? (r % 2 ? '#6B4A2E' : '#7A5535') : r % 2 ? '#0B1424' : '#0D182B'} roughness={0.95} />
+          <meshStandardMaterial color={warm ? (r % 2 ? '#6B4A2E' : '#7A5535') : r % 2 ? (T.standA ?? '#0B1424') : (T.standB ?? '#0D182B')} roughness={0.95} />
         </mesh>
       ))}
       <primitive object={crowd} />
@@ -541,7 +537,12 @@ function ceilingNearFade(this: THREE.Object3D, _r: THREE.WebGLRenderer, _s: THRE
   this.getWorldPosition(_ceilP);
   cam.getWorldPosition(_camP);
   const d = _ceilP.distanceTo(_camP);
-  const o = Math.max(0, Math.min(1, (d - 3) / 3));
+  // 2026-12-13 (Elevator Curry V1 audit, white half-disc at the left edge 35-36.6 s): a crane that starts ABOVE the
+  // 17 m light plane (orbit dist 24, pitch 16 -> ~23 m) saw the discs from above, between the lens and the floor, far
+  // enough (> 6 m) to skip the near fade. A real ceiling light can never be seen from the roof side: fade to 0 as the
+  // camera rises from 2 m below the plane to 0.5 m below it. Cameras under ~15 m (every normal shot) are unchanged.
+  const above = Math.max(0, Math.min(1, (_ceilP.y - 0.5 - _camP.y) / 1.5));
+  const o = Math.max(0, Math.min(1, (d - 3) / 3)) * above;
   mat.opacity = o;
   mat.depthWrite = o >= 1;
 }

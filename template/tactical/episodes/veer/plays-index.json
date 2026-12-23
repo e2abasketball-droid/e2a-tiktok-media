@@ -1,0 +1,371 @@
+{
+ "veer-help": {
+  "title": "E2A The Veer Action | 01 HELP",
+  "duration": 8.334,
+  "marks": {
+   "start": 0.0,
+   "ball_screen_approach": 0.05,
+   "ball_screen_feet_planted": 0.79,
+   "ball_screen_used": 0.84,
+   "ballscreen": 0.79,
+   "ballscreen_hit": 1.22,
+   "ball_screen_release": 1.5,
+   "veer_direction_change": 1.56,
+   "pin_down_approach": 1.6,
+   "decision": 2.581,
+   "defensive_decision_point": 2.581,
+   "pin_down_feet_planted": 3.279,
+   "defensive_help_start": 2.621,
+   "pindown": 3.279,
+   "shooter_cut_start": 3.329,
+   "pin_down_used": 4.754,
+   "pass": 4.954,
+   "pass_c": 5.614,
+   "pass_release": 4.954,
+   "pass_catch": 5.614,
+   "shot": 6.064,
+   "shot_in": 7.134,
+   "shot_release": 6.064,
+   "shot_finish": 7.134,
+   "end": 8.334
+  },
+  "decision": {
+   "engine": "E2A Basketball Decision Engine v1 (learn/lib/decisionkit.py)",
+   "group": "veer",
+   "fork": 2.581,
+   "stem": "O5 ball screen for O1 (X1 hit, X5 drop) -> O5 veers (no roll) to the left pin-down spot, X5 recovers, O1 turns the corner with X1 trailing -> FORK: X2 helps on the drive or stays with the shooter",
+   "events": {
+    "defence_t": 2.621,
+    "reaction_t": 3.329,
+    "advantage_t": 4.754,
+    "opportunity_t": 4.954
+   },
+   "lanes": [
+    {
+     "src": "O1",
+     "dst": "O2",
+     "t": 4.954,
+     "clear": 0.9
+    }
+   ],
+   "corridors": [],
+   "frozenOk": [],
+   "advantage": "separation O2-X2: X2's recovery path runs into O5",
+   "opportunity": "catch-and-shoot three on the left wing",
+   "branches": [
+    "help",
+    "stay"
+   ]
+  },
+  "branch": {
+   "group": "veer",
+   "read": "help",
+   "index": 0,
+   "label": "01 HELP",
+   "result": "three_point_shot",
+   "fork": 2.581,
+   "offenceSharedUntil": 2.601,
+   "defence": "X2 leaves O2 to help on O1's drive",
+   "answer": "O5 pins X2, O2 comes off to the wing, open three"
+  },
+  "events": [
+   {
+    "type": "BALL_SCREEN_APPROACH",
+    "t": 0.05,
+    "player": "O5"
+   },
+   {
+    "type": "BALL_SCREEN_FEET_PLANTED",
+    "t": 0.79,
+    "player": "O5",
+    "pos": [
+     -0.95,
+     7.85
+    ]
+   },
+   {
+    "type": "BALL_SCREEN_USED",
+    "t": 0.84,
+    "player": "O1"
+   },
+   {
+    "type": "BALL_SCREEN_RELEASE",
+    "t": 1.5,
+    "player": "O5"
+   },
+   {
+    "type": "VEER_DIRECTION_CHANGE",
+    "t": 1.56,
+    "player": "O5",
+    "expected_roll": [
+     [
+      -0.95,
+      7.85
+     ],
+     [
+      -0.6,
+      5.2
+     ],
+     [
+      -0.35,
+      2.6
+     ]
+    ]
+   },
+   {
+    "type": "PIN_DOWN_APPROACH",
+    "t": 1.6,
+    "player": "O5"
+   },
+   {
+    "type": "DEFENSIVE_DECISION_POINT",
+    "t": 2.581,
+    "player": "X2"
+   },
+   {
+    "type": "PIN_DOWN_FEET_PLANTED",
+    "t": 3.279,
+    "player": "O5",
+    "pos": [
+     -4.85,
+     4.45
+    ]
+   },
+   {
+    "type": "DEFENSIVE_HELP_START",
+    "t": 2.621,
+    "player": "X2"
+   },
+   {
+    "type": "SHOOTER_CUT_START",
+    "t": 3.329,
+    "player": "O2"
+   },
+   {
+    "type": "PIN_DOWN_USED",
+    "t": 4.754,
+    "player": "O2",
+    "screener": "O5",
+    "defender": "X2"
+   },
+   {
+    "type": "PASS_RELEASE",
+    "t": 4.954,
+    "player": "O1",
+    "to": "O2"
+   },
+   {
+    "type": "PASS_CATCH",
+    "t": 5.614,
+    "player": "O2"
+   },
+   {
+    "type": "SHOT_RELEASE",
+    "t": 6.064,
+    "player": "O2"
+   },
+   {
+    "type": "SHOT_FINISH",
+    "t": 7.134,
+    "player": "O2"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 0.79,
+    "t_off": 1.5,
+    "contact": 1.22,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   },
+   {
+    "screener": "O5",
+    "target": "X2",
+    "t_set": 3.279,
+    "t_off": 4.35,
+    "contact": 4.754,
+    "kind": "pin",
+    "legal": true,
+    "hit": true
+   }
+  ]
+ },
+ "veer-stay": {
+  "title": "E2A The Veer Action | 02 STAY HOME",
+  "duration": 6.144,
+  "marks": {
+   "start": 0.0,
+   "ball_screen_approach": 0.05,
+   "ball_screen_feet_planted": 0.79,
+   "ball_screen_used": 0.84,
+   "ballscreen": 0.79,
+   "ballscreen_hit": 1.22,
+   "ball_screen_release": 1.5,
+   "veer_direction_change": 1.56,
+   "pin_down_approach": 1.6,
+   "decision": 2.581,
+   "defensive_decision_point": 2.581,
+   "pin_down_feet_planted": 3.279,
+   "pindown": 3.279,
+   "shooter_cut_start": 3.329,
+   "drive_start": 2.581,
+   "drive_gather": 3.341,
+   "layup": 4.401,
+   "layup_in": 4.801,
+   "gather": 3.803,
+   "layup_release": 4.401,
+   "end": 6.144
+  },
+  "decision": {
+   "engine": "E2A Basketball Decision Engine v1 (learn/lib/decisionkit.py)",
+   "group": "veer",
+   "fork": 2.581,
+   "stem": "O5 ball screen for O1 (X1 hit, X5 drop) -> O5 veers (no roll) to the left pin-down spot, X5 recovers, O1 turns the corner with X1 trailing -> FORK: X2 helps on the drive or stays with the shooter",
+   "events": {
+    "defence_t": 2.631,
+    "reaction_t": 2.681,
+    "advantage_t": 2.881,
+    "opportunity_t": 3.341
+   },
+   "lanes": [],
+   "corridors": [
+    {
+     "player": "O1",
+     "t0": 2.681,
+     "t1": 3.191,
+     "clear": 0.9,
+     "ignore": [
+      "X1"
+     ]
+    }
+   ],
+   "frozenOk": [],
+   "advantage": "no early help: driving lane down the right side (X5 is recovering from O5)",
+   "opportunity": "layup, contested late by X5",
+   "branches": [
+    "help",
+    "stay"
+   ]
+  },
+  "branch": {
+   "group": "veer",
+   "read": "stay",
+   "index": 1,
+   "label": "02 STAY HOME",
+   "result": "drive_finish",
+   "fork": 2.581,
+   "offenceSharedUntil": 2.601,
+   "defence": "X2 stays attached to O2 through the pin-down",
+   "answer": "O1 attacks the basket"
+  },
+  "events": [
+   {
+    "type": "BALL_SCREEN_APPROACH",
+    "t": 0.05,
+    "player": "O5"
+   },
+   {
+    "type": "BALL_SCREEN_FEET_PLANTED",
+    "t": 0.79,
+    "player": "O5",
+    "pos": [
+     -0.95,
+     7.85
+    ]
+   },
+   {
+    "type": "BALL_SCREEN_USED",
+    "t": 0.84,
+    "player": "O1"
+   },
+   {
+    "type": "BALL_SCREEN_RELEASE",
+    "t": 1.5,
+    "player": "O5"
+   },
+   {
+    "type": "VEER_DIRECTION_CHANGE",
+    "t": 1.56,
+    "player": "O5",
+    "expected_roll": [
+     [
+      -0.95,
+      7.85
+     ],
+     [
+      -0.6,
+      5.2
+     ],
+     [
+      -0.35,
+      2.6
+     ]
+    ]
+   },
+   {
+    "type": "PIN_DOWN_APPROACH",
+    "t": 1.6,
+    "player": "O5"
+   },
+   {
+    "type": "DEFENSIVE_DECISION_POINT",
+    "t": 2.581,
+    "player": "X2"
+   },
+   {
+    "type": "PIN_DOWN_FEET_PLANTED",
+    "t": 3.279,
+    "player": "O5",
+    "pos": [
+     -4.85,
+     4.45
+    ]
+   },
+   {
+    "type": "SHOOTER_CUT_START",
+    "t": 3.329,
+    "player": "O2"
+   },
+   {
+    "type": "DRIVE_START",
+    "t": 2.581,
+    "player": "O1"
+   },
+   {
+    "type": "DRIVE_GATHER",
+    "t": 3.341,
+    "player": "O1"
+   },
+   {
+    "type": "LAYUP_RELEASE",
+    "t": 4.401,
+    "player": "O1"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 0.79,
+    "t_off": 1.5,
+    "contact": 1.22,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   },
+   {
+    "screener": "O5",
+    "target": "X2",
+    "t_set": 3.279,
+    "t_off": 4.0,
+    "contact": null,
+    "kind": "pin",
+    "legal": true,
+    "hit": true
+   }
+  ]
+ }
+}

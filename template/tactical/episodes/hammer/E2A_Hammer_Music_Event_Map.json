@@ -1,0 +1,208 @@
+{
+ "title": "E2A Hammer Music Event Map (EP03), updated for the final edit",
+ "file": "owner WAV E2A_Hammer_Action_Music.wav, 70.889 s, 44.1 kHz stereo PCM16, sha256 9f509418acfaf554829b4c9447d29dd872584318dab38280f09f36eb90feea8b, -14.6 LUFS integrated",
+ "method": "tools/cinematic/music_event_mapper.py (numpy signal analysis). Candidates, NOT a listening review. Tempo is unreliable (98.75 bpm vs 143.6 from beat intervals, low confidence): no BPM is claimed.",
+ "edit_vs_source": "EDIT = SOURCE - 1.20 (leading digital silence 0-1.236 s removed)",
+ "patch": [
+  {
+   "gap_src": [
+    7.601,
+    7.705
+   ],
+   "edit": [
+    6.401,
+    6.505
+   ],
+   "fill": "correlation-matched copy 0.673 s earlier (corr 0.25), 12 ms crossfades"
+  },
+  {
+   "gap_src": [
+    20.575,
+    20.679
+   ],
+   "edit": [
+    19.375,
+    19.479
+   ],
+   "fill": "correlation-matched copy 1.536 s earlier (corr 0.23), 12 ms crossfades"
+  }
+ ],
+ "patch_note": "two 0.1 s digital dropouts (probably cuts in the source video). Owner should listen at edit ~6.4 and ~19.4 s.",
+ "voices_or_device_sounds": "spectrogram: tonal synth / brass stabs, no obvious speech formants; not verified by listening or STT (no upload path for local files in this session).",
+ "sections": [
+  {
+   "source": 4.62,
+   "edit": 3.42,
+   "novelty": 0.928
+  },
+  {
+   "source": 19.62,
+   "edit": 18.42,
+   "novelty": 0.216
+  },
+  {
+   "source": 22.38,
+   "edit": 21.18,
+   "novelty": 0.178
+  },
+  {
+   "source": 27.88,
+   "edit": 26.68,
+   "novelty": 0.238
+  },
+  {
+   "source": 31.88,
+   "edit": 30.68,
+   "novelty": 0.765
+  },
+  {
+   "source": 44.38,
+   "edit": 43.18,
+   "novelty": 0.245
+  },
+  {
+   "source": 49.12,
+   "edit": 47.92,
+   "novelty": 0.245
+  },
+  {
+   "source": 52.88,
+   "edit": 51.68,
+   "novelty": 0.179
+  },
+  {
+   "source": 62.38,
+   "edit": 61.18,
+   "novelty": 0.249
+  },
+  {
+   "source": 66.88,
+   "edit": 65.68,
+   "novelty": 1.0
+  }
+ ],
+ "top_accents": [
+  {
+   "source": 7.697,
+   "edit": 6.5,
+   "strength": 4.11
+  },
+  {
+   "source": 53.104,
+   "edit": 51.9,
+   "strength": 3.76
+  },
+  {
+   "source": 46.614,
+   "edit": 45.41,
+   "strength": 3.68
+  },
+  {
+   "source": 40.937,
+   "edit": 39.74,
+   "strength": 3.6
+  },
+  {
+   "source": 27.156,
+   "edit": 25.96,
+   "strength": 3.55
+  },
+  {
+   "source": 47.427,
+   "edit": 46.23,
+   "strength": 3.53
+  },
+  {
+   "source": 57.156,
+   "edit": 55.96,
+   "strength": 3.51
+  },
+  {
+   "source": 45.198,
+   "edit": 44.0,
+   "strength": 3.45
+  },
+  {
+   "source": 60.198,
+   "edit": 59.0,
+   "strength": 3.3
+  },
+  {
+   "source": 58.375,
+   "edit": 57.17,
+   "strength": 3.29
+  },
+  {
+   "source": 7.291,
+   "edit": 6.09,
+   "strength": 3.27
+  },
+  {
+   "source": 51.885,
+   "edit": 50.68,
+   "strength": 3.27
+  },
+  {
+   "source": 37.698,
+   "edit": 36.5,
+   "strength": 3.16
+  },
+  {
+   "source": 64.656,
+   "edit": 63.46,
+   "strength": 3.16
+  },
+  {
+   "source": 31.208,
+   "edit": 30.01,
+   "strength": 3.07
+  }
+ ],
+ "narrative_use": [
+  {
+   "edit": 3.45,
+   "music": "big section change (novelty 0.93)",
+   "edit_event": "SAN ANTONIO SPURS title + first swell (\"San Antonio\" spoken at 3.26)"
+  },
+  {
+   "edit": 6.5,
+   "music": "accents 6.1 / 6.5",
+   "edit_event": "teaser: Green reaches the corner"
+  },
+  {
+   "edit": 18.45,
+   "music": "section",
+   "edit_event": "formation, ID pins (music-only breath)"
+  },
+  {
+   "edit": 30.7,
+   "music": "big section change (novelty 0.77)",
+   "edit_event": "\"back screen\" (30.38-30.92): the screen lands on the section; held under the voice"
+  },
+  {
+   "edit": 37.4,
+   "music": "sparse texture (source ~31.5-44)",
+   "edit_event": "3D release -> real game: second swell"
+  },
+  {
+   "edit": 43.2,
+   "music": "section",
+   "edit_event": "made shot, music-only lift"
+  },
+  {
+   "edit": 47.95,
+   "music": "section",
+   "edit_event": "Duncan replay"
+  },
+  {
+   "edit": 61.2,
+   "music": "section",
+   "edit_event": "final resolution swell, CTA + logo"
+  },
+  {
+   "edit": 64.0,
+   "music": "track continues to 69.7 (edit)",
+   "edit_event": "1.8 s fade-out"
+  }
+ ]
+}

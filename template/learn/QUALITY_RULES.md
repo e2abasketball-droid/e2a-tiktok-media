@@ -82,14 +82,6 @@ se renderizan exactamente igual.
 - **Etiquetas de dos bloqueadores alineados:** la segunda bajo los pies (`'z': 0, 'dy': 78`), nunca dos encima.
 - Resultado E2AL-030: man 198/198, manejo 0, contacto 0, agarre 0, motor 237/238 (el fallo es el bloqueo en
   movimiento que enseña el error #3).
-19. **Bloqueos indirectos (E2AL-022): `learn/lib/screenkit.py`.** Defensores con cuerpo físico alrededor de un
-    bloqueo legal (`route`: repulsión blanda + suelo duro 0,69 m rival / 0,84 m compañero, zona lenta en el bloqueo,
-    frenada hacia su hombre); `set_screen` deja al bloqueador quieto y mide el contacto (`finish`). Los cortes del
-    tirador (`cut`) se re-temporizan por la curvatura del camino (v ≤ √(8·r), |dv/dt| ≤ 7, perfil suavizado): un curl
-    alrededor del bloqueo se corre más lento que una salida recta y el spline del render no se pasa (test-play antes
-    47–68 m/s², después ≤ 22). Primera ruta de cada defensor: empieza EN su objetivo (sin tirón al inicio del clip).
-20. **Pases limpios del defensor del balón:** el defensor del pasador se coloca a 1,2 m, sombreado hacia el lado
-    contrario al pase del clip (`x1_spot` en E2AL-022/plays.py); carril ≥ 0,6 m en test-play.
 
 ## Cómo comprobar una jugada nueva
 
@@ -105,11 +97,3 @@ npx tsx learn/tools/closeup.mts <props> <out> <shot> <player> vt0 vt1   # fotos 
 
 Resultado E2AL-003 V2: ball-handling 0/20, contacto 0 CONTACT/INTERCEPT, man 259/259, motor 283/285 (los dos
 fallos son los errores enseñados: bloqueo en movimiento y pase interceptado).
-
-### Integración de las reglas compartidas (2026-12-09, commit de 004-012 2ea2269)
-- E2AL-003 usa `ball_rules` (secure catch 0,3 s + bote mínimo 0,55 s + pull-up gather 0,5 s + crossovers en v33).
-- Con el bote mínimo de 0,55 s los botes cortos del short roll (hedge / g3) pasaban a balón retenido = TRAVEL:
-  el bote se alargó a 3,55 s y el tiro / pase se retrasó (hedge tiro 4,05; g3 pase T+3,75), con X5 y X4 retrasados para
-  que el tirador siga abierto (test-play ≥ 1,8 m).
-- `ballgrip_audit` marca SNAP 7,8 m/s (umbral 7) en el hedge a 3,59 s: es la recogida del bote (balón sube del suelo al
-  pecho), revisada en close-up fotograma a fotograma (closeup.mts 209,25–209,85 s): movimiento continuo, aceptado.

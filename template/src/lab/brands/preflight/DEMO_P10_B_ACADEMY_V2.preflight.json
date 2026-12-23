@@ -1,0 +1,107 @@
+{
+ "client_id": "DEMO_P10_B_ACADEMY_V2",
+ "status": "PASS",
+ "errors": 0,
+ "warnings": 0,
+ "fixed": 0,
+ "tone": "development",
+ "brand": {
+  "client_id": "DEMO_P10_B_ACADEMY_V2",
+  "is_demo": true,
+  "name": "Talvero Rise Academy",
+  "short": "TR",
+  "primary": "#FFF6EA",
+  "secondary": "#B86E00",
+  "ink": "#1E1E24",
+  "defence": "#7C7B7D",
+  "error": "#C2412D",
+  "display": "\"Barlow Condensed\", Impact, sans-serif",
+  "body": "\"Barlow Semi Condensed\", Arial, sans-serif",
+  "language": "en",
+  "producer_credit": true,
+  "supersedes": "DEMO_P10_B_ACADEMY",
+  "v2": {
+   "kind": "academy",
+   "display_font": "Barlow Condensed",
+   "body_font": "Barlow Semi Condensed",
+   "eyebrow": "Player development",
+   "tagline": "Every rep has a reason.",
+   "scoreboard": "pill",
+   "intro": "grid",
+   "outro": "grid",
+   "floor": "ash",
+   "accent_weight": "regular",
+   "crest_shape": "roundsquare",
+   "rival": "DEV",
+   "cta": "Train this read this week"
+  }
+ },
+ "qc": [
+  {
+   "check": "number_on_jersey",
+   "value": 4.51,
+   "min": 3,
+   "pass": true
+  },
+  {
+   "check": "home_vs_rival_jersey",
+   "value": 3.31,
+   "min": 3,
+   "pass": true
+  },
+  {
+   "check": "accent_on_theme_navy",
+   "value": 3.72,
+   "min": 2,
+   "pass": true
+  },
+  {
+   "check": "ink_on_primary",
+   "value": 15.49,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "check": "text_on_identity_tile",
+   "value": 4.51,
+   "min": 3,
+   "pass": true
+  },
+  {
+   "check": "accent_text_on_primary (large)",
+   "value": 3.72,
+   "min": 3,
+   "pass": true
+  }
+ ],
+ "findings": [
+  {
+   "severity": "INFO",
+   "code": "concept_label",
+   "message": "is_demo = true: every output carries \"Concept identity · not a real academy\""
+  },
+  {
+   "severity": "INFO",
+   "code": "crest",
+   "message": "generated crest template/public/lab/brands/DEMO_P10_B_ACADEMY_V2_crest.png"
+  },
+  {
+   "severity": "INFO",
+   "code": "ts_qc",
+   "message": "lab-brand-qc.mts PASS",
+   "output": [
+    "PASS DEMO_P10_B_ACADEMY_V2 (Talvero Rise Academy)",
+    "   ok  number_on_jersey                     4.51 (min 3)",
+    "   ok  home_vs_rival_jersey                 3.31 (min 3)",
+    "   ok  accent_on_theme_navy                 3.72 (min 2)",
+    "   ok  ink_on_primary                      15.49 (min 4.5)",
+    "   ok  text_on_identity_tile                4.51 (min 3)",
+    "   ok  accent_text_on_primary (large)       3.72 (min 3)",
+    "   ok  display_font_bundled (Barlow Condensed)      1 (min 1)",
+    "   ok  body_font_bundled (Barlow Semi Condensed)      1 (min 1)",
+    "QC PASS"
+   ]
+  }
+ ],
+ "brand_json": "/tmp/lab/polishmg/bv2/DEMO_P10_B_ACADEMY_V2.json"
+}

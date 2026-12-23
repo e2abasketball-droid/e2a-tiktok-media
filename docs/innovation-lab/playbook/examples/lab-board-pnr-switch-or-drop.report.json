@@ -1,0 +1,251 @@
+{
+ "playbook": "lab-board-pnr-switch-or-drop",
+ "schema_errors": [],
+ "branches": [
+  {
+   "branch": "A",
+   "id": "lab-board-pnr-switch-or-drop-a",
+   "path": "/tmp/lab/playbook/conv/lab-board-pnr-switch-or-drop-a.json",
+   "duration": 5.933,
+   "structure_errors": [],
+   "human_limits": {
+    "O1": {
+     "peak_speed": 2.79,
+     "t_speed": 2.4,
+     "peak_tang_acc": 5.35,
+     "t_tang": 1.4,
+     "peak_acc": 5.35,
+     "t_acc": 1.4,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "O2": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "O3": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "O4": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "O5": {
+     "peak_speed": 4.74,
+     "t_speed": 2.7167,
+     "peak_tang_acc": 11.77,
+     "t_tang": 2,
+     "peak_acc": 11.77,
+     "t_acc": 2,
+     "above_human_acc_ref": true,
+     "level": "OK"
+    },
+    "X1": {
+     "peak_speed": 1.75,
+     "t_speed": 2.1167,
+     "peak_tang_acc": 4.16,
+     "t_tang": 1.4,
+     "peak_acc": 4.16,
+     "t_acc": 1.4,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "X2": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "X3": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "X4": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "X5": {
+     "peak_speed": 2.21,
+     "t_speed": 0.6333,
+     "peak_tang_acc": 5.77,
+     "t_tang": 0,
+     "peak_acc": 5.77,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    }
+   },
+   "human_fail": [],
+   "human_warn": [],
+   "test_play": {
+    "rc": 0,
+    "fails": [],
+    "summary": "15/15 generic tactical checks passed"
+   },
+   "ball_suite": {
+    "rc": 0,
+    "row": "| lab-board-pnr-switch-or-drop-a | - | 15/15 |"
+   },
+   "ok": true,
+   "install": "REFUSED: template/tactical/plays/lab-board-pnr-switch-or-drop-a.json exists (never overwrite a play)"
+  },
+  {
+   "branch": "B",
+   "id": "lab-board-pnr-switch-or-drop-b",
+   "path": "/tmp/lab/playbook/conv/lab-board-pnr-switch-or-drop-b.json",
+   "duration": 5.373,
+   "structure_errors": [],
+   "human_limits": {
+    "O1": {
+     "peak_speed": 3.17,
+     "t_speed": 2.2833,
+     "peak_tang_acc": 6.8,
+     "t_tang": 1.4,
+     "peak_acc": 6.8,
+     "t_acc": 1.4,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "O2": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "O3": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "O4": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "O5": {
+     "peak_speed": 3.92,
+     "t_speed": 2.5667,
+     "peak_tang_acc": 11.37,
+     "t_tang": 2.9167,
+     "peak_acc": 11.37,
+     "t_acc": 2.9167,
+     "above_human_acc_ref": true,
+     "level": "OK"
+    },
+    "X1": {
+     "peak_speed": 1.17,
+     "t_speed": 2.2667,
+     "peak_tang_acc": 2.38,
+     "t_tang": 2.9167,
+     "peak_acc": 2.38,
+     "t_acc": 2.9167,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "X2": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "X3": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "X4": {
+     "peak_speed": 0.0,
+     "t_speed": 0,
+     "peak_tang_acc": 0.0,
+     "t_tang": 0,
+     "peak_acc": 0.0,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    },
+    "X5": {
+     "peak_speed": 2.26,
+     "t_speed": 0.6667,
+     "peak_tang_acc": 5.66,
+     "t_tang": 0,
+     "peak_acc": 5.66,
+     "t_acc": 0,
+     "above_human_acc_ref": false,
+     "level": "OK"
+    }
+   },
+   "human_fail": [],
+   "human_warn": [],
+   "test_play": {
+    "rc": 0,
+    "fails": [],
+    "summary": "11/11 generic tactical checks passed"
+   },
+   "ball_suite": {
+    "rc": 0,
+    "row": "| lab-board-pnr-switch-or-drop-b | - | 15/15 |"
+   },
+   "ok": true,
+   "install": "REFUSED: template/tactical/plays/lab-board-pnr-switch-or-drop-b.json exists (never overwrite a play)"
+  }
+ ],
+ "ok": true
+}

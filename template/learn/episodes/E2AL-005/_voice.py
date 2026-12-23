@@ -50,6 +50,18 @@ if _S3.get('v3_map'):
     PAUSES, MID, V3_DROPPED_MID = remap_pauses(PAUSES, globals().get('MID', {}), _S3)
     if V3_DROPPED_MID:
         print('V3: in-line pauses dropped (word reworded):', V3_DROPPED_MID)
+# ---- V5 (owner review 16 Dec): take rebuilt from its sources by _v5_take.py (measured-pause cuts, no remnants) + spoken
+# chapter intros: the chapter pause is split around the intro line (card in, "Chapter N. Title.", card out, content)
+if _S3.get('v5_src'):
+    RAW = os.path.join(T, 'public/e2al005/take-raw.v5.flac')
+    WORDS = 'e2al005.words.v5.json'
+    for _i, (_k, _j) in enumerate(_S3['v3_map']):
+        if _k == 'new':
+            PAUSES[_i - 1] = 0.8      # previous content -> chapter card + intro
+            PAUSES[_i] = 0.7          # intro -> chapter content
+        elif _k == 'add':
+            PAUSES[_i - 1] = 0.75     # V5 delayed trap: content -> option 2 (new picture), and between its two lines
+            PAUSES.setdefault(_i, 0.6)
 
 
 def load(p):
@@ -122,10 +134,26 @@ def main():
     def shift(t):
         return LEAD + t + sum(c['pause'] for c in cuts if c['cut'] <= t)
 
-    fit = []
+    # V5 ROOT FIX (owner Errors 07-09, chapter cards of 0.28 s): the TTS alignment runs ~0.3 s late, so the last word of a
+    # line often ENDED after the cut placed in the measured pause, and shift() then added the whole teaching pause to that
+    # word ('court.' lasted 1.97 s). Every chapter card is timed from that end, so 8 of 10 cards collapsed to a flash.
+    # A word can never straddle a cut (the cut is measured silence): clamp it to the side that holds most of it.
+    def clamp(s, e):
+        for c in cuts:
+            if s < c['cut'] < e:
+                if c['cut'] - s >= e - c['cut']:
+                    e = c['cut'] - 0.005
+                else:
+                    s = c['cut'] + 0.005
+        return s, e
+
+    fit, clamped = [], 0
     for k, seg in enumerate(L):
         for w in seg:
-            fit.append({'text': w['w'], 'start': round(shift(w['s']), 3), 'end': round(shift(w['e']), 3), 'line': k})
+            s0, e0 = clamp(w['s'], w['e'])
+            clamped += (s0, e0) != (w['s'], w['e'])
+            fit.append({'text': w['w'], 'start': round(shift(s0), 3), 'end': round(shift(e0), 3), 'line': k})
+    print('words clamped to a cut:', clamped)
     # checks: no word straddles a cut (alignment), each cut lies inside a measured silence, words in order
     def lvl(c, w=0.04):
         seg = x[max(0, int((c - w) * SR)):int((c + w) * SR)]

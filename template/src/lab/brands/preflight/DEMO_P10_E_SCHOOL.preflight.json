@@ -1,0 +1,118 @@
+{
+ "client_id": "DEMO_P10_E_SCHOOL",
+ "status": "PASS",
+ "errors": 0,
+ "warnings": 1,
+ "fixed": 1,
+ "tone": "community",
+ "brand": {
+  "client_id": "DEMO_P10_E_SCHOOL",
+  "is_demo": true,
+  "name": "Kestrel Bay College Basketball",
+  "short": "KB",
+  "primary": "#123F35",
+  "secondary": "#8FD3E8",
+  "ink": "#FFFFFF",
+  "defence": "#9CA8A9",
+  "error": "#E04A3F",
+  "display": "\"Inter Tight\", Impact, sans-serif",
+  "body": "Inter, Arial, sans-serif",
+  "language": "en",
+  "producer_credit": true,
+  "v2": {
+   "kind": "school",
+   "display_font": "Inter Tight",
+   "body_font": "Inter",
+   "eyebrow": "School basketball programme",
+   "tagline": "Learn it in class. Play it on court.",
+   "scoreboard": "block",
+   "intro": "institutional",
+   "outro": "institutional",
+   "floor": "maple",
+   "accent_weight": "regular",
+   "crest_shape": "shield",
+   "rival": "VIS",
+   "cta": "Run this read at Friday practice"
+  }
+ },
+ "qc": [
+  {
+   "check": "number_on_jersey",
+   "value": 11.74,
+   "min": 3,
+   "pass": true
+  },
+  {
+   "check": "home_vs_rival_jersey",
+   "value": 9.76,
+   "min": 3,
+   "pass": true
+  },
+  {
+   "check": "accent_on_theme_navy",
+   "value": 7.07,
+   "min": 2,
+   "pass": true
+  },
+  {
+   "check": "ink_on_primary",
+   "value": 11.74,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "check": "text_on_identity_tile",
+   "value": 11.74,
+   "min": 3,
+   "pass": true
+  },
+  {
+   "check": "accent_text_on_primary (large)",
+   "value": 7.07,
+   "min": 3,
+   "pass": true
+  }
+ ],
+ "findings": [
+  {
+   "severity": "INFO",
+   "code": "concept_label",
+   "message": "is_demo = true: every output carries \"Concept identity · not a real school\""
+  },
+  {
+   "severity": "FIXED",
+   "code": "wordmark_overflow",
+   "message": "name too wide for the grid intro in Inter Tight (1273 px > 900 px, each word, uppercase): intro switched to institutional",
+   "before": "grid",
+   "after": "institutional"
+  },
+  {
+   "severity": "WARN",
+   "code": "error_on_primary",
+   "message": "defensive-error red #E04A3F on primary #123F35 = 2.92 (< 3): error marks rely on the court, not the cards"
+  },
+  {
+   "severity": "INFO",
+   "code": "crest",
+   "message": "generated crest template/public/lab/brands/DEMO_P10_E_SCHOOL_crest.png"
+  },
+  {
+   "severity": "INFO",
+   "code": "ts_qc",
+   "message": "lab-brand-qc.mts PASS",
+   "output": [
+    "PASS DEMO_P10_E_SCHOOL (Kestrel Bay College Basketball)",
+    "   ok  number_on_jersey                    11.74 (min 3)",
+    "   ok  home_vs_rival_jersey                 9.76 (min 3)",
+    "   ok  accent_on_theme_navy                 7.07 (min 2)",
+    "   ok  ink_on_primary                      11.74 (min 4.5)",
+    "   ok  text_on_identity_tile               11.74 (min 3)",
+    "   ok  accent_text_on_primary (large)       7.07 (min 3)",
+    "   ok  display_font_bundled (Inter Tight)      1 (min 1)",
+    "   ok  body_font_bundled (Inter)               1 (min 1)",
+    "QC PASS"
+   ]
+  }
+ ],
+ "brand_json": "/tmp/lab/polishmg/brands/DEMO_P10_E_SCHOOL.json"
+}

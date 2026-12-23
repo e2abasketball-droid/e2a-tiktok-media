@@ -35,11 +35,11 @@ import type {CoverageFamilyOv} from './coverage3d';
 import {Coverage3D, CoverageFx3D} from './coverage3d';
 import type {RulesOv} from './rules3d';
 import {Rules3D} from './rules3d';
-import type {CylinderOv} from './cylinder3d';
-import {Cylinder3D} from './cylinder3d';
 import type {CueOv} from './cues3d';
 import {Cues3D} from './cues3d';
 import {T} from './brandTheme';
+import type {PassNetOv, TriGeomOv} from './triangle3d';
+import {PassNet3D, TriGeom3D} from './triangle3d';
 
 // 2026-12-03: live binding (brand theme); default unchanged
 export let GOLD3 = T.gold3;
@@ -125,6 +125,8 @@ const cut = (pts: V2[], u: number): V2[] => {
 };
 
 export type Ov3 =
+  | TriGeomOv
+  | PassNetOv
   | {type: 'ring'; player: string; color?: string; pulse?: boolean; size?: number;
      /** 2026-12-06 Box Elevator V3 (opt-in): thin, small, low-opacity ring (no fill), soft fade in */ lite?: boolean}
   /** 2026-11-23 E2A Basketball Visual Standard v1: player marker. Attack = solid gold ring + soft floor glow;
@@ -168,7 +170,6 @@ export type Ov3 =
   | RespOv
   /** 2026-12-10 (Triple Impact V2): Responsibility Map V2 + Coverage Merge + Dynamic Space Compression (zonev2.tsx) */
   | ZoneV2Ov
-  /** 2026-12-08 (The 1-3-1 Zone Explained; E2AL-013 opt-in): responsibility map, dynamic trap zone, lane denial (resp3d.tsx) */
   /** 2026-12-06 (Box Elevator): dynamic screening corridor between two screeners (elevator3d.tsx) */
   | ElevatorDoorsOv
   /** 2026-12-06 (Box Elevator V3): dynamic defensive separation, live metres (elevator3d.tsx) */
@@ -185,7 +186,6 @@ export type Ov3 =
   /** 2026-11-21 (2-3 Zone V2): E2A Dynamic Defensive Coverage + its effects (coverage3d.tsx) */
   | CoverageFamilyOv
   | RulesOv
-  | CylinderOv
   /** 2026-11-26 (Zero Cut TEST): body cues on the rendered V3.3 body (cues3d.tsx): legLoad, pivotArc */
   | CueOv;
 
@@ -938,14 +938,11 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           case 'arc3':
           case 'lane':
           case 'measure':
-          case 'floorLine':
-          case 'pressLine':
             return <Rules3D key={i} play={play} pt={pt} o={o} a={a} />;
-          case 'cylinder':
-          case 'contact':
-          case 'limbTrail':
-          case 'ghostBody':
-            return <Cylinder3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'triGeom':
+            return <TriGeom3D key={i} play={play} pt={pt} o={o} a={a} />;
+          case 'passNet':
+            return <PassNet3D key={i} play={play} pt={pt} o={o} a={a} />;
           case 'legLoad':
           case 'pivotArc':
             return <Cues3D key={i} play={play} pt={pt} o={o} a={a} />;

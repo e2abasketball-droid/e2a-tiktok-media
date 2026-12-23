@@ -1,0 +1,47 @@
+{
+ "id": "gev2-iso-b",
+ "title": "Iso: size him up, beat the first defender, read the second",
+ "concept": "iso",
+ "teaches": "Slow, slow, fast. A short step to his right makes the defender move, a pause lets him rise, then attack his top foot, cross over and go past his hip in one hard dribble. The low man decides the finish: he steps up, so stop short and shoot.",
+ "target": "Beat one, read two",
+ "duration": 7.0,
+ "ball": "O2",
+ "live": true,
+ "shotClock": 9,
+ "hands": {"O2": "R"},
+ "offence": {
+  "O2": {"at": [-3.5, 9.0], "role": "Ball handler"},
+  "O1": {"at": [3.4, 8.7], "role": "Weak-side slot"},
+  "O3": {"at": [6.35, 5.2], "role": "Weak-side wing"},
+  "O4": {"at": [7.1, 1.25], "role": "Weak-side corner"},
+  "O5": {"at": [-7.05, 1.25], "role": "Strong corner"}
+ },
+ "defence": {
+  "X2": {"guards": "O2", "role": "On the ball"},
+  "X1": {"guards": "O1", "role": "One pass away (gap)"},
+  "X3": {"guards": "O3", "role": "Help side"},
+  "X4": {"guards": "O4", "role": "Low man"},
+  "X5": {"guards": "O5", "role": "Stays with the strong corner"}
+ },
+ "coverage": {"scheme": "man", "one_pass": "gap", "help": "X4", "meet": 0.15, "braking": {"help": 5.6}, "hip": [1.05, 0.8]},
+ "actions": [
+  {"id": "size", "who": "O2", "do": "dribble", "path": [[-4.15, 8.6]], "start": 0.12, "pace": 3.0},
+  {"id": "settle", "who": "O2", "do": "dribble", "path": [[-3.45, 8.45]], "start": "size.end+0.03", "pace": 1.9, "cross": "size.end+0.12"},
+  {"id": "drive", "who": "O2", "do": "drive", "start": "settle.end+0.2", "path": [[-1.95, 7.75, null, "cross"], [-3.1, 6.6], [-3.25, 5.1], [-3.2, 4.1]], "cross": "drive.cross"},
+  {"id": "shot", "who": "O2", "do": "pullup", "start": "drive.end+0.28", "contested": true},
+  {"id": "lift", "who": "O3", "do": "lift", "start": "drive.cross+0.1", "path": [[5.6, 6.3]], "pace": 2.8},
+  {"id": "rise", "who": "O4", "do": "lift", "start": "help+0.2", "guess": 3.4, "path": [[7.06, 2.45]], "pace": 3.4},
+  {"id": "lift5", "who": "O5", "do": "lift", "start": "beat-0.1", "guess": 3.0, "path": [[-7.02, 2.55]], "pace": 2.6},
+  {"id": "fill", "who": "O1", "do": "fill", "start": "beat", "guess": 3.0, "path": [[1.3, 8.9]], "pace": 3.0}
+ ],
+ "expect": [
+  {"order": ["size.end", "drive.cross", "beat", "help", "shot.release"], "says": "size-up, crossover, first defender beaten, the low man comes, shot"},
+  {"moves": ["O2", "X2"], "from": 0.0, "to": "drive.start", "min": 0.4, "says": "the duel is alive before the drive and the defender answers"},
+  {"who": "X4", "does": "helps", "says": "the low man helps, not the strong corner"},
+  {"open": "O2", "at": "shot.release", "min": 1.0, "says": "he stops short of the help and shoots before anybody is on him"}
+ ],
+ "options": [{"if": "low man comes early", "then": "kick to the weak-side corner"}, {"if": "low man is late", "then": "pull-up"}, {"if": "nobody comes", "then": "layup"}],
+ "key_moments": {"SIZE_UP": "size.start", "CROSSOVER": "drive.cross", "ADVANTAGE": "beat", "HELP": "help", "DECISION": "help+0.2", "SHOT": "shot.release"},
+ "camera": {"shot": "3/4 behind the ball, low, basket up", "focus": "O2"},
+ "mistakes": ["One speed only", "Crossover too far from the defender", "Driving into the low man"]
+}

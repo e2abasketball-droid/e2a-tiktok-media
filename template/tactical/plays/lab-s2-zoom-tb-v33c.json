@@ -1,0 +1,708 @@
+{
+ "id": "lab-s2-zoom-tb-v33c",
+ "title": "zoom \u2014 from text",
+ "duration": 11.884,
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Screener"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On O1",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On O2",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "On O3",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On O4",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On O5",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0,
+    -2.7,
+    8.1
+   ],
+   [
+    11.884,
+    -2.7,
+    8.1
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    -6.6,
+    1.2
+   ],
+   [
+    0.764,
+    -6.6,
+    1.2
+   ],
+   [
+    2.32,
+    -4.367,
+    2.869
+   ],
+   [
+    4.192,
+    -5.4,
+    6.4
+   ],
+   [
+    4.79,
+    -5.4,
+    6.4
+   ],
+   [
+    5.99,
+    -3.45,
+    8.35
+   ],
+   [
+    6.94,
+    -3.45,
+    8.35
+   ],
+   [
+    8.231,
+    -3.343,
+    6.074
+   ],
+   [
+    10.234,
+    -0.834,
+    2.438
+   ],
+   [
+    11.884,
+    -0.834,
+    2.438
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    5.4,
+    6.4
+   ],
+   [
+    11.884,
+    5.4,
+    6.4
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -2.25,
+    2.4
+   ],
+   [
+    0.764,
+    -3.344,
+    2.633
+   ],
+   [
+    11.884,
+    -3.344,
+    2.633
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    6.6,
+    1.2
+   ],
+   [
+    11.884,
+    6.6,
+    1.2
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    -2.279,
+    7.084
+   ],
+   [
+    6.34,
+    -2.279,
+    7.084
+   ],
+   [
+    6.94,
+    -2.189,
+    6.867
+   ],
+   [
+    7.09,
+    -2.189,
+    6.867
+   ],
+   [
+    10.234,
+    -1.944,
+    6.273
+   ],
+   [
+    11.884,
+    -1.944,
+    6.273
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    -3.344,
+    1.783
+   ],
+   [
+    1.814,
+    -3.344,
+    1.783
+   ],
+   [
+    2.834,
+    -4.244,
+    2.633
+   ],
+   [
+    3.873,
+    -3.344,
+    3.533
+   ],
+   [
+    4.79,
+    -3.888,
+    5.049
+   ],
+   [
+    6.34,
+    -3.888,
+    5.049
+   ],
+   [
+    6.94,
+    -3.799,
+    5.266
+   ],
+   [
+    7.09,
+    -3.799,
+    5.266
+   ],
+   [
+    10.234,
+    -0.278,
+    1.863
+   ],
+   [
+    10.384,
+    -0.278,
+    1.863
+   ],
+   [
+    10.984,
+    0.104,
+    1.467
+   ],
+   [
+    11.884,
+    0.104,
+    1.467
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    2.147,
+    4.325
+   ],
+   [
+    7.09,
+    2.147,
+    4.325
+   ],
+   [
+    10.234,
+    2.371,
+    3.985
+   ],
+   [
+    11.884,
+    2.371,
+    3.985
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -1.311,
+    2.056
+   ],
+   [
+    0.15,
+    -1.311,
+    2.056
+   ],
+   [
+    0.764,
+    -2.011,
+    2.234
+   ],
+   [
+    0.914,
+    -2.011,
+    2.234
+   ],
+   [
+    4.192,
+    -2.391,
+    2.331
+   ],
+   [
+    11.884,
+    -2.391,
+    2.331
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    2.696,
+    1.783
+   ],
+   [
+    7.09,
+    2.696,
+    1.783
+   ],
+   [
+    10.234,
+    2.92,
+    1.443
+   ],
+   [
+    11.884,
+    2.92,
+    1.443
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0.0,
+   "to": 5.94
+  },
+  {
+   "type": "pass",
+   "from": "O1",
+   "to": "O2",
+   "t0": 5.94,
+   "t1": 6.19,
+   "style": "handoff"
+  },
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 6.19,
+   "to": 6.94
+  },
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 6.94,
+   "to": 10.234,
+   "dribble": true
+  },
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 10.234,
+   "to": 11.034
+  },
+  {
+   "type": "layup",
+   "player": "O2",
+   "t0": 11.034,
+   "t1": 11.534,
+   "make": true
+  }
+ ],
+ "actions": {
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 11.884,
+    "face": "O1"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 11.884,
+    "face": "O2"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 11.884,
+    "face": "O3"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 11.884,
+    "face": "O4"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 11.884,
+    "face": "O5"
+   }
+  ],
+  "O4": [
+   {
+    "type": "face",
+    "from": 1.2667,
+    "to": 1.2833,
+    "face": -1.5707,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.2833,
+    "to": 1.3,
+    "face": -1.5688,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3,
+    "to": 1.3166,
+    "face": -1.5617,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3166,
+    "to": 1.3333,
+    "face": -1.5469,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3333,
+    "to": 1.3499,
+    "face": -1.5223,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3499,
+    "to": 1.3665,
+    "face": -1.4862,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3665,
+    "to": 1.3832,
+    "face": -1.4376,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3832,
+    "to": 1.3998,
+    "face": -1.3757,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3998,
+    "to": 1.4164,
+    "face": -1.3005,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4164,
+    "to": 1.4331,
+    "face": -1.2119,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4331,
+    "to": 1.4497,
+    "face": -1.1105,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4497,
+    "to": 1.4664,
+    "face": -0.9971,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4664,
+    "to": 1.483,
+    "face": -0.8727,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.483,
+    "to": 1.4996,
+    "face": -0.7386,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4996,
+    "to": 1.5163,
+    "face": -0.5964,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.5163,
+    "to": 1.5329,
+    "face": -0.4476,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.5329,
+    "to": 1.5495,
+    "face": -0.2941,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.5495,
+    "to": 1.5662,
+    "face": -0.1376,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.5662,
+    "to": 1.5828,
+    "face": 0.0198,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.5828,
+    "to": 1.5995,
+    "face": 0.1762,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.5995,
+    "to": 1.6161,
+    "face": 0.3298,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.6161,
+    "to": 1.6327,
+    "face": 0.4786,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.6327,
+    "to": 1.6494,
+    "face": 0.6208,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.6494,
+    "to": 1.666,
+    "face": 0.7549,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.666,
+    "to": 1.6826,
+    "face": 0.8793,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.6826,
+    "to": 1.6993,
+    "face": 0.9927,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.6993,
+    "to": 1.7159,
+    "face": 1.094,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.7159,
+    "to": 1.7326,
+    "face": 1.1826,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.7326,
+    "to": 1.7492,
+    "face": 1.2579,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.7492,
+    "to": 1.7658,
+    "face": 1.3197,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.7658,
+    "to": 1.7825,
+    "face": 1.3684,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.7825,
+    "to": 1.7991,
+    "face": 1.4044,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.7991,
+    "to": 1.8157,
+    "face": 1.4291,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.8157,
+    "to": 1.8324,
+    "face": 1.4439,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.8324,
+    "to": 1.849,
+    "face": 1.4509,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.849,
+    "to": 1.8657,
+    "face": 1.4529,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "screen",
+    "from": 0.784,
+    "to": 1.364,
+    "face": "X2"
+   }
+  ]
+ },
+ "claims": [],
+ "marks": {
+  "screen": 0.764,
+  "decision": 0.764,
+  "release": 11.034,
+  "end": 11.884,
+  "start": 0
+ },
+ "screens": [],
+ "squareUp": true,
+ "shotReady": true,
+ "playbook": {
+  "schema": "e2a.playbook/v1",
+  "id": "lab-s2-zoom",
+  "branch": "A",
+  "status": "REVIEW_REQUIRED (coach)"
+ },
+ "mirrored_x": true,
+ "source": "E2A Innovation Lab Playbook Board export (interactive/playbook), converted by tools/lab/playbook/board_to_play.py",
+ "notes": [
+  "Board trajectories: v33 locomotion supplies the gait; REVIEW_REQUIRED (coach).",
+  "motionfix turn_budget-1: pivot ramps (face actions, peak <= 540 deg/s) for standing turns (from lab-s2-zoom)",
+  "v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-zoom-tb with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR."
+ ],
+ "v33": "compile"
+}

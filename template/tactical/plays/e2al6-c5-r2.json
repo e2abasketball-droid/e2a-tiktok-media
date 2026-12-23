@@ -4589,16 +4589,15 @@
    "from": "O4",
    "to": "O1",
    "t0": 1.928,
-   "t1": 2.958,
+   "t1": 3.221,
    "style": "overhead",
    "eyes": 0.35,
-   "arc": 3.0,
-   "apexCap": 3.0
+   "arc": 3.0
   },
   {
    "type": "hold",
    "player": "O1",
-   "from": 2.958,
+   "from": 3.221,
    "to": 4.221
   },
   {
@@ -4875,8 +4874,8 @@
  "marks": {
   "start": 0.0,
   "inbound": 1.928,
-  "inbound_c": 2.958,
-  "catch": 2.958,
+  "inbound_c": 3.221,
+  "catch": 3.221,
   "to_middle": 4.221,
   "to_middle_c": 4.816,
   "triangle1": 3.171,
@@ -5217,6 +5216,5 @@
   "inbound": true,
   "ballReady": 0.0
  },
- "dribbleGuard": true,
- "v33legs": true
+ "dribbleGuard": true
 }

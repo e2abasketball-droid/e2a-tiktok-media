@@ -1,0 +1,166 @@
+{
+ "note": "source px of the 1782x912 owner screen recording (Grabacion de pantalla 2026-12-15 151958.mp4), clip t = source - 16.9 s (fragment 16.9-22.8 s, Heat @ Cavaliers, FOX Sports, 1st Qtr 2:06-2:01). HAND-ANNOTATED keys read on 0.2 s contact sheets (body centre + 65 px = feet), linear between keys: approximate (+-30 px). C = Cavs cutter who curls inside round the first screen; S = Cavs first screener who comes off the second screen to the far wing, catches (~20.0 s), shot fake vs a flying closeout, jumper ~22.0-22.3 s (result NOT confirmed); SC = Cavs second screener; ball = only while visible in flight. Identities (names) not asserted.",
+ "source": {
+  "file": "owner screen recording 15 Dec 2026",
+  "t0": 16.9,
+  "t1": 22.8,
+  "w": 1782,
+  "h": 912,
+  "rights": "UNLICENSED broadcast footage (FOX Sports / NBA): internal preview only"
+ },
+ "tracks": {
+  "C": [
+   [
+    1.7,
+    1140,
+    375
+   ],
+   [
+    1.9,
+    1110,
+    365
+   ],
+   [
+    2.1,
+    1118,
+    385
+   ],
+   [
+    2.3,
+    1080,
+    405
+   ],
+   [
+    2.5,
+    1010,
+    405
+   ],
+   [
+    2.7,
+    948,
+    425
+   ],
+   [
+    2.9,
+    890,
+    425
+   ],
+   [
+    3.1,
+    828,
+    455
+   ],
+   [
+    3.3,
+    770,
+    485
+   ],
+   [
+    3.5,
+    718,
+    465
+   ]
+  ],
+  "S": [
+   [
+    1.7,
+    1248,
+    385
+   ],
+   [
+    2.1,
+    1260,
+    375
+   ],
+   [
+    2.5,
+    1300,
+    345
+   ],
+   [
+    2.7,
+    1348,
+    365
+   ],
+   [
+    2.9,
+    1440,
+    345
+   ],
+   [
+    3.1,
+    1498,
+    405
+   ],
+   [
+    3.3,
+    1540,
+    385
+   ],
+   [
+    3.5,
+    1548,
+    415
+   ],
+   [
+    4.3,
+    1498,
+    425
+   ],
+   [
+    4.9,
+    1470,
+    433
+   ],
+   [
+    5.4,
+    1490,
+    395
+   ]
+  ],
+  "SC": [
+   [
+    2.7,
+    1300,
+    395
+   ],
+   [
+    2.9,
+    1310,
+    395
+   ],
+   [
+    3.1,
+    1318,
+    435
+   ],
+   [
+    3.3,
+    1340,
+    465
+   ],
+   [
+    3.5,
+    1358,
+    465
+   ]
+  ]
+ },
+ "ball": [
+  [
+   2.7,
+   1610,
+   440
+  ],
+  [
+   2.9,
+   1560,
+   310
+  ],
+  [
+   3.1,
+   1500,
+   300
+  ]
+ ]
+}

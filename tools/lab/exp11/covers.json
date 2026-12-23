@@ -1,0 +1,8 @@
+[
+ {"name": "C1_blitz", "playId": "lab-s2-pnr-blitz", "t0": 1.35, "t1": 6.6, "players": ["O1", "X5", "X1", "O5"],
+  "cover": {"pitch": 48, "yaw": 0, "fov": 55}, "kicker": "E2A Basketball IQ", "title": "Beat the *blitz*"},
+ {"name": "C2_horns", "playId": "horns-rp-a-help-v3", "t0": 5.0, "t1": 8.65, "players": ["O1", "O5", "O4"],
+  "cover": {"pitch": 48, "yaw": -12, "fov": 55}, "kicker": "E2A Basketball IQ", "title": "Horns: roll *or* pop?"},
+ {"name": "C3_backdoor", "playId": "chicago-b-backdoor", "t0": 1.0, "t1": 3.84, "players": ["O2", "X2", "O1"],
+  "cover": {"pitch": 50, "yaw": 10, "fov": 55}, "kicker": "E2A Basketball IQ", "title": "The *backdoor* nobody saw"}
+]

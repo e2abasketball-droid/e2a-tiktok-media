@@ -142,36 +142,57 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     script.push({k: 'stand', t0: r3(t0), t1: r3(b), pose: cur.pose, face: cur.face});
   };
   // ---------------------------------------------------------------- moves (+ defender footwork + plants)
+  // opt-in (2026-12-15, EP04 Triangle V3, Movement Intelligence): play.v33offFace = true | [ids] -> an OFFENSIVE player
+  // whose move is covered by an explicit face action ({type:'face', face: playerId | 'ball' | 'rim'}) no longer always
+  // turns his body to the path: slow lateral travel = shuffle, slow travel away from the target = backpedal (a post
+  // player sealing, a wing sliding down while he watches the ball, a cutter's jab step). Direction of movement and body
+  // orientation are separate; without the flag every offensive move stays 'run' (face 'path') as before.
+  // Forms: true | [ids] (every face action of those players) or {id: [[from, to], ...]} (only inside those windows).
+  const offFaceOpt = (play as Play & {v33offFace?: boolean | string[] | Record<string, [number, number][]>}).v33offFace;
+  const offWin = offFaceOpt && typeof offFaceOpt === 'object' && !Array.isArray(offFaceOpt) ? offFaceOpt[id] ?? null : null;
+  const offFace = !def && (offFaceOpt === true || (Array.isArray(offFaceOpt) && offFaceOpt.includes(id)) || !!offWin?.length);
+  const explicitFace = (t: number) => (offWin ? offWin.some(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6) : true)
+    && acts.some((x) => x.face !== undefined && t >= x.from - 1e-6 && t <= x.to + 1e-6);
   // E2A Facing Fix (2026-12-15, E2AL-003 V4, opt-in play.v33faceUp): an attacker WITH THE BALL (hold or live dribble)
   // more than 4.5 m from the rim who moves slowly (< 2.0 m/s: a sell / jab / hesitation step) in a direction more than
   // 70 deg off the rim keeps his chest to the rim and moves with shuffle (side) or backpedal steps, instead of turning
   // his back to the basket to "run" the 0.3 m sell step (owner review 003 0:06 / 0:20: the ball handler starts with his
   // back to the basket). Fast moves, off-ball players and defenders are unchanged.
-  const FACEUP = !!(play as Play & {v33faceUp?: boolean}).v33faceUp;
-  const LEGS = !!(play as Play & {v33legs?: boolean}).v33legs;
-  const slowWins: [number, number][] = []; // v33legs: defender footwork windows (shuffle, no plants)
+  const FACEUP_RAW = (play as Play & {v33faceUp?: boolean | {maxSpeed?: number}}).v33faceUp;
+  const FACEUP = !!FACEUP_RAW;
+  // 2026-12-15 (E2AL-004 V5, 0ce72935): v33faceUp may be {maxSpeed} to also cover a fast RETREAT dribble; true = 2.0 m/s
+  const FACEUP_MAX = typeof FACEUP_RAW === 'object' && FACEUP_RAW ? FACEUP_RAW.maxSpeed ?? 2.0 : 2.0;
   const RIMXY = [0, 1.575] as const;
   const faceUpMode = (t: number): 'run' | 'shuffle' | 'backpedal' => {
     if (!(holding(t) || dribbling(t))) return 'run';
     const v = vel(t), sp = Math.hypot(v[0], v[1]);
     const r = pos(t);
-    if (sp >= 2.0 || sp < 1e-3 || Math.hypot(RIMXY[0] - r[0], RIMXY[1] - r[1]) < 4.5) return 'run';
+    if (sp >= FACEUP_MAX || sp < 1e-3 || Math.hypot(RIMXY[0] - r[0], RIMXY[1] - r[1]) < 4.5) return 'run';
     const a = Math.abs(wrap(Math.atan2(v[1], v[0]) - Math.atan2(RIMXY[1] - r[1], RIMXY[0] - r[0])));
     return a >= 2.18 ? 'backpedal' : a > 1.22 ? 'shuffle' : 'run';
   };
-  const tgtOf = (t: number): [number, number] | null => {
-    const f = faceAt(t);
-    if (typeof f === 'string' && play.tracks[f]) { const q = posAt(play.tracks[f], clamp(t, 0, dur)); return [q[0], q[1]]; }
-    if (f === 'ball') {
-      const h = ev.find((e): e is Extract<BallEvent, {type: 'hold'}> => e.type === 'hold' && t >= e.from && t < e.to);
-      if (h && play.tracks[h.player]) { const q = posAt(play.tracks[h.player], clamp(t, 0, dur)); return [q[0], q[1]]; }
-    }
-    return null;
-  };
   const modeAt = (t: number): 'run' | 'shuffle' | 'backpedal' => {
-    if (!def) return FACEUP ? faceUpMode(t) : 'run';
+    if (!def && FACEUP) { const fu = faceUpMode(t); if (fu !== 'run') return fu; }
+    if (!def && !(offFace && explicitFace(t))) return 'run';
     const v = vel(t);
     const sp = Math.hypot(v[0], v[1]);
+    if (!def) {
+      if (sp > 2.2 || sp < 0.02) return 'run';   // the slow start / end samples keep the piece's mode (no 0.1 s 'run' tail swallowing it)
+      const f = faceAt(t);
+      let tgt: [number, number] | null = null;
+      if (f === 'rim') tgt = [0, 1.575];
+      else if (typeof f === 'string' && play.tracks[f]) { const q = posAt(play.tracks[f], clamp(t, 0, dur)); tgt = [q[0], q[1]]; }
+      else if (f === 'ball') {
+        const h = ev.find((e): e is Extract<BallEvent, {type: 'hold'}> => e.type === 'hold' && t >= e.from && t < e.to);
+        if (h && h.player !== id && play.tracks[h.player]) { const q = posAt(play.tracks[h.player], clamp(t, 0, dur)); tgt = [q[0], q[1]]; }
+      }
+      if (!tgt) return 'run';
+      const r = pos(t);
+      const a = Math.abs(wrap(Math.atan2(v[1], v[0]) - Math.atan2(tgt[1] - r[1], tgt[0] - r[0])));
+      if (a > 0.96 && a < 2.18) return sp <= 1.8 ? 'shuffle' : 'run';
+      if (a >= 2.18) return sp <= 2.0 ? 'backpedal' : 'run';
+      return 'run';
+    }
     // a defender shuffles only at shuffle speeds (<= 1.8 m/s) and backpedals only up to 2.6 m/s; faster he turns and
     // runs (first 5v5 compile: X4 shuffled 7 m at 2.8 m/s, long flight phases, pelvis pops 150-350 m/s^2)
     if (sp > 2.6) return 'run';
@@ -245,60 +266,6 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
       for (let t = pc.a; t <= pc.b; t += 0.025) { const v = vel(t); vmax = Math.max(vmax, Math.hypot(v[0], v[1])); }
       if (vmax > 2.1) pc.m = 'run';
     }
-    // E2A Leg Fix (2026-12-16, E2AL-006 V4, opt-in play.v33legs): a DEFENDER piece that never goes faster than 2.1 m/s
-    // is footwork, not a run: he keeps facing his man / the ball and moves with shuffle steps. Before, the stance
-    // shuffles of the press kit (0.25 m toward / away from the ball every 0.26 s) were merged into one majority 'run'
-    // piece whose heading followed the path: the body turned 180 deg at every reversal and spun continuously
-    // (owner review 006 3:10 / 5:50: "se quedan dando vueltas sobre sí mismos").
-    // Inside a longer run piece (sprint back, then stance shuffles) every window of >= 0.8 s where the speed (max over
-    // +-0.15 s) stays <= 2.1 m/s is split out as a shuffle piece; no cutting 'plant' is placed inside it.
-    if (LEGS && def) {
-      const slowAt = (t: number) => Math.max(speed(t - 0.15), speed(t), speed(t + 0.15)) <= 2.1;
-      for (let i = 0; i < pieces.length; i++) {
-        const pc = pieces[i];
-        if (pc.m !== 'run') continue;
-        const wins: [number, number][] = [];
-        let w0 = -1;
-        for (let t = pc.a; t <= pc.b + 1e-9; t += 0.025) {
-          const sl = slowAt(t);
-          if (sl && w0 < 0) w0 = t;
-          if ((!sl || t + 0.025 > pc.b + 1e-9) && w0 >= 0) {
-            const w1 = sl ? pc.b : t;
-            if (w1 - w0 >= 0.8 || (w0 - pc.a < 1e-6 && w1 - w0 >= pc.b - pc.a - 1e-6)) wins.push([w0, w1]);
-            w0 = -1;
-          }
-        }
-        if (!wins.length) continue;
-        const parts: typeof pieces = [];
-        let cur = pc.a;
-        for (const [x0, x1] of wins) {
-          const a0 = x0 - cur < 0.3 ? cur : x0, b0 = pc.b - x1 < 0.3 ? pc.b : x1;
-          // a slow window that mostly WALKS TOWARD the man / ball stays a run (he faces where he goes anyway); only the
-          // back-and-forth or sideways footwork becomes shuffle steps
-          let cw = 0, ww = 0;
-          for (let t = a0; t <= b0; t += 0.05) {
-            const v = vel(t), sp = Math.hypot(v[0], v[1]);
-            const g = tgtOf(t);
-            if (!g || sp < 0.2) continue;
-            const r = pos(t);
-            cw += sp * Math.cos(Math.atan2(v[1], v[0]) - Math.atan2(g[1] - r[1], g[0] - r[0]));
-            ww += sp;
-          }
-          // ... unless it reverses (a back-and-forth: a 'run' there turns the body 180 deg at every reversal)
-          const dirs: number[] = [];
-          for (let t = a0; t <= b0; t += 0.05) { const v = vel(t); if (Math.hypot(v[0], v[1]) > 0.4) dirs.push(Math.atan2(v[1], v[0])); }
-          const reverses = dirs.some((x) => dirs.some((y) => Math.abs(wrap(x - y)) > 2.2));
-          if (ww > 0 && cw / ww > 0.6 && !reverses) continue;
-          if (a0 > cur + 1e-6) parts.push({a: cur, b: a0, m: 'run'});
-          parts.push({a: a0, b: b0, m: 'shuffle'});
-          slowWins.push([a0, b0]);
-          cur = b0;
-        }
-        if (cur < pc.b - 1e-6) parts.push({a: cur, b: pc.b, m: 'run'});
-        pieces.splice(i, 1, ...parts);
-        i += parts.length - 1;
-      }
-    }
     // V4: a shuffle / backpedal piece is split where a trap or help window starts or ends (the arms change, the feet
     // keep the same footwork), so the trap arms cover exactly the trap
     if (V4 && def) {
@@ -320,7 +287,6 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     let lastPlant = -9;
     for (let t = a + 0.35; t < b - 0.3; t += 0.02) {
       if (modeAt(t) !== 'run') continue;
-      if (slowWins.some(([x0, x1]) => t >= x0 - 0.1 && t <= x1 + 0.1)) continue; // v33legs: footwork window, no cut
       const v0 = vel(t - 0.16), v1 = vel(t + 0.16);
       const s0 = Math.hypot(...v0), s1 = Math.hypot(...v1);
       if (s0 < 1.3 || s1 < 1.3) continue;
@@ -394,7 +360,14 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     const t0 = h.from, t1 = h.to;
     const start = t0 < 0.05 ? 0.12 : t0 + 0.15;
     const endF = t1 - 0.22;
-    const rate = (t: number) => 1.75 + 0.6 * Math.min(1, speed(t) / 5);
+    // 2026-12-16 E2A NATURAL DRIBBLING V2 (Twirl V2, opt-in play.v33dribbleVar): a live dribble is not a metronome. The
+    // cadence breathes (+-12 % slow wave, +-5 % fast wave, phase seeded by the player id) so a waiting ball handler does not
+    // repeat identical bounces; bounce timing (and so the rebound height the motion layer derives from each interval)
+    // varies naturally. Off = the engine's unchanged cadence.
+    const DVAR = !!(play as Play & {v33dribbleVar?: boolean}).v33dribbleVar;
+    const seed = [...id].reduce((s0, ch) => s0 + ch.charCodeAt(0), 0) * 0.37;
+    const vary = (t: number) => DVAR ? 1 + 0.12 * Math.sin(2 * Math.PI * t / 1.9 + seed) + 0.05 * Math.sin(2 * Math.PI * t / 0.83 + 2.1 * seed) : 1;
+    const rate = (t: number) => (1.75 + 0.6 * Math.min(1, speed(t) / 5)) * vary(t);
     let ph = 0;
     for (let t = start; t < endF; t += 0.01) ph += rate(t) * 0.01;
     const n = Math.max(1, Math.round(ph));
@@ -460,6 +433,13 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     summary.push(`${extra.length} explicit primitives (v33extra)`);
   }
   script.sort((a, b) => tOf(a) - tOf(b));
+  // 2026-12-16 E2A BODY ORIENTATION CONTROLLER (Twirl V2): timed gaze actions {type:'look', at: player|'rim'|'ball', from, b}
+  // become 'look' segments of the clip (head and eyes lead, hips and feet keep the movement direction). Plays without
+  // look actions are unchanged.
+  for (const a of acts.filter((x) => x.type === 'look')) {
+    const la = a as Act & {at?: string; b?: number};
+    if (la.at) script.push({k: 'look', t: r3(a.from), at: la.at, b: la.b ?? 0.2});
+  }
   return {script, profile, role, unsupported, summary};
 };
 const tOf = (s: Seg) => (s.k === 'rebound' ? s.catch - 0.6 : 't0' in s ? s.t0 : 't' in s ? s.t : 'release' in s ? s.release : 'land' in s ? s.land : 'push' in s ? s.push : 0);

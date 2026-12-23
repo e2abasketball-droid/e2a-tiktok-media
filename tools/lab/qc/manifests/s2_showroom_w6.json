@@ -1,0 +1,1344 @@
+[
+ {
+  "name": "The Last Man V002",
+  "group": "reference",
+  "kind": "3d_reel_with_audio",
+  "mp4": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/E2A_The_Last_Man_Defensive_Rotations_V002_MASTER.mp4",
+  "clean": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/E2A_The_Last_Man_Defensive_Rotations_V002_CLEAN.mp4",
+  "srt": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/E2A_The_Last_Man_Defensive_Rotations_V002.srt",
+  "plays": {
+   "R": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/project/lm2-right.json",
+   "W": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/project/lm2-wrong.json"
+  },
+  "edit_map": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/project/plates-meta.json",
+  "words": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/project/words-stt-v2.json",
+  "voice": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/stems/01_VOICEOVER.wav",
+  "music": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/stems/02_MUSIC_minus6dB_vs_V001.wav",
+  "duration_range": [
+   46,
+   50
+  ],
+  "mix": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/stems/mix_master.wav"
+ },
+ {
+  "name": "The Last Man V003",
+  "group": "reference",
+  "kind": "3d_reel_with_audio",
+  "mp4": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V003/E2A_The_Last_Man_Defensive_Rotations_V003_MASTER.mp4",
+  "clean": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V003/E2A_The_Last_Man_Defensive_Rotations_V003_CLEAN.mp4",
+  "srt": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V003/E2A_The_Last_Man_Defensive_Rotations_V003.srt",
+  "plays": {
+   "R": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/project/lm2-right.json",
+   "W": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/project/lm2-wrong.json"
+  },
+  "edit_map": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/project/plates-meta.json",
+  "words": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/project/words-stt-v2.json",
+  "voice": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/stems/01_VOICEOVER.wav",
+  "music": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/stems/02_MUSIC_minus6dB_vs_V001.wav",
+  "duration_range": [
+   46,
+   50
+  ],
+  "note": "V003 = V002 re-render with the ring-flicker fix: plays, words, edit map and stems are the V002 project files [ASSUME same take, as in the qa3 run]"
+ },
+ {
+  "name": "Point Guard V003",
+  "group": "reference",
+  "kind": "3d_reel_with_audio",
+  "mp4": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V003/E2A_The_Art_Of_Playing_Point_Guard_V003_MASTER.mp4",
+  "clean": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V003/E2A_The_Art_Of_Playing_Point_Guard_V003_CLEAN.mp4",
+  "srt": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V003/E2A_The_Art_Of_Playing_Point_Guard_V003_MASTER.srt",
+  "plays": {
+   "K": "/tmp/lab/qaspan/plays/pg2-hook.json",
+   "B": "/tmp/lab/qaspan/plays/pg2-break.json",
+   "D": "/tmp/lab/qaspan/plays/pg2-drop.json",
+   "S": "/tmp/lab/qaspan/plays/pg2-show.json",
+   "H": "/tmp/lab/qaspan/plays/pg2-help.json",
+   "I": "/tmp/lab/qaspan/plays/pg2-iso.json",
+   "O": "/tmp/lab/qaspan/plays/pg2-onball.json",
+   "Y": "/tmp/lab/qaspan/plays/pg2-pay.json"
+  },
+  "plays_note": "pg2-*.json read from origin/claude/project-thread-b40wnr (not on this branch), same mapping as the qa3 run",
+  "edit_map": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V003/project/plates-meta.json",
+  "words": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V003/project/edit-words.json",
+  "voice": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V003/audio/stem_voice.wav",
+  "music": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V003/audio/stem_music_B.wav",
+  "sfx": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V003/audio/stem_sfx.wav",
+  "mix": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V003/audio/E2A_PG_V003_mix_master.wav"
+ },
+ {
+  "name": "A bbintel text2play PnR roll (candidate)",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/A_bbintel/text2play_pnr_roll_CANDIDATE.mp4",
+  "note": "text2play playbook schema is not an engine play file: tactical = HUMAN"
+ },
+ {
+  "name": "B2 mg2 MG2Gallery",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/B2_mg2/MG2Gallery.mp4",
+  "note": "mixed: 3D court in the first shot, then 2D boards with motion-graphics components; declared 2D (most of the runtime)",
+  "review": "agent eye check (wave 6): 64.1 s black = LetterboxSlit closing (declared designed); 59.3-60.3 s blink = ChevronWipe (declared designed); 81.2 s = ONE navy frame at the start of item 31 TwoReadsIntro (FreezeWrap -> TwoReadsIntro cut): NOT declared, looks like a real 1-frame hole between items, HUMAN confirm",
+  "spans": {
+   "source": "MG2_ITEMS timeline in template/src/lab/mg2/gallery2.tsx (item starts computed), designed effects by name",
+   "kind_spans": [
+    {
+     "t0": 0.0,
+     "t1": 83.8,
+     "kind": "silent_2d_prototype",
+     "label": "2D board gallery"
+    }
+   ],
+   "designed": [
+    {
+     "t0": 57.8,
+     "t1": 60.4,
+     "checks": [
+      "LOCAL_BLINK"
+     ],
+     "why": "ChevronWipe transition demo (item 22): the chevrons sweep the marker area by design"
+    },
+    {
+     "t0": 63.0,
+     "t1": 65.6,
+     "checks": [
+      "BLACK_FRAMES",
+      "RT_BLACK"
+     ],
+     "why": "LetterboxSlit transition demo (item 25): the slit closes to black by design"
+    }
+   ]
+  }
+ },
+ {
+  "name": "B vis3 CLIP1 space dots horns",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/B_vis3/CLIP1_space_dots_horns.mp4",
+  "plays": {
+   "H": "horns-rp-a-help"
+  },
+  "plays_note": "play from B_vis3/README.md"
+ },
+ {
+  "name": "B vis3 CLIP2 superiority horns",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/B_vis3/CLIP2_superiority_horns.mp4",
+  "plays": {
+   "H": "horns-rp-a-help"
+  },
+  "plays_note": "play from B_vis3/README.md"
+ },
+ {
+  "name": "B vis3int demo",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/B_vis3int/vis3int_demo.mp4",
+  "plays": {
+   "P": "lab-s2-pnr-hedge"
+  },
+  "plays_note": "play from B_vis3int/qc2_report.md"
+ },
+ {
+  "name": "B vis3polish demo",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/B_vis3polish/vis3polish_demo.mp4",
+  "plays": {
+   "P": "lab-s2-pnr-hedge"
+  },
+  "plays_note": "README: same play as vis3int demo"
+ },
+ {
+  "name": "C chrono33 decision tree fixed cam",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/I_chrono33/CLIP_E3_decision_tree_fixed_cam_6s.mp4",
+  "plays": {
+   "B": "lab-s2-pnr-blitz"
+  },
+  "plays_note": "[ASSUME] BLITZ branch as in the E3 fly clip README"
+ },
+ {
+  "name": "E pipeline P10 three v003",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/E_pipeline/01_PASS_drop_three_rendered/E2A_P10_three_v003.mp4",
+  "plays": {
+   "D": "lab-s2-pnr-drop",
+   "S": "lab-s2-pnr-switch",
+   "B": "lab-s2-pnr-blitz"
+  },
+  "plays_note": "PIPELINE_P10.md",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "D": [
+     {
+      "p0": 0,
+      "p1": 1.352,
+      "v0": 0,
+      "v1": 2.6
+     },
+     {
+      "p0": 1.352,
+      "p1": 7.197,
+      "v0": 3.4,
+      "v1": 7.9
+     },
+     {
+      "p0": 7.197,
+      "p1": 1.352,
+      "v0": 8.8,
+      "v1": 9.3
+     }
+    ],
+    "S": [
+     {
+      "p0": 1.352,
+      "p1": 8.281,
+      "v0": 9.3,
+      "v1": 13.8
+     },
+     {
+      "p0": 8.281,
+      "p1": 1.352,
+      "v0": 14.700000000000001,
+      "v1": 15.200000000000001
+     }
+    ],
+    "B": [
+     {
+      "p0": 1.352,
+      "p1": 8.982,
+      "v0": 15.200000000000001,
+      "v1": 19.700000000000003
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/pipeline10/three.json) [ASSUME pipeline10/three.json is the v003 edit: same 23.2 s FormatReel]"
+  }
+ },
+ {
+  "name": "F studio3 club identity Vantryx",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/F_studio3/club_identity/club_identity_vantryx.mp4",
+  "note": "white-label demo: E2A palette is NOT expected (brand score not meaningful for a client brand)",
+  "review": "agent eye check (wave 6): 1.15 s and 3.77-4.05 s are black frames with a lime slash = stinger wipes of the client identity (declared designed). The court part 1.3-3.6 s keeps the floor gate: dark client floor, HUMAN decides if that floor is too dark",
+  "spans": {
+   "source": "agent eye check of frames at 1.0-1.3 s and 3.6-4.2 s (wave 6)",
+   "kind_spans": [
+    {
+     "t0": 0.0,
+     "t1": 1.08,
+     "kind": "card",
+     "label": "VANTRYX brand card (dark)"
+    },
+    {
+     "t0": 3.7,
+     "t1": 99.0,
+     "kind": "card",
+     "label": "lime-slash stinger + MOVE FIRST end card (dark)"
+    }
+   ],
+   "designed": [
+    {
+     "t0": 1.05,
+     "t1": 1.25,
+     "checks": [
+      "BLACK_FRAMES",
+      "RT_BLACK",
+      "FLOOR_BAD_FRAMES"
+     ],
+     "why": "lime-slash stinger wipes in over black between the brand card and the court"
+    },
+    {
+     "t0": 3.7,
+     "t1": 4.2,
+     "checks": [
+      "BLACK_FRAMES",
+      "RT_BLACK",
+      "FLOOR_BAD_FRAMES"
+     ],
+     "why": "lime-slash stinger over black before the end card"
+    }
+   ]
+  }
+ },
+ {
+  "name": "I experimental E1 pressure terrain",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/I_experimental/CLIP_E1_pressure_terrain_5s.mp4"
+ },
+ {
+  "name": "I experimental E3 decision tree fly",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/I_experimental/CLIP_E3_decision_tree_fly_6s.mp4",
+  "plays": {
+   "B": "lab-s2-pnr-blitz"
+  },
+  "plays_note": "README: camera chases the BLITZ branch (play at 1.4x)"
+ },
+ {
+  "name": "I research R9 remotion pkgs test",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/I_research/S2_R9_remotion_pkgs_test.mp4",
+  "note": "package test clip, not a basketball lesson"
+ },
+ {
+  "name": "P5 formats IQ horns",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/A_iq_what_would_you_do_horns.mp4",
+  "plays": {
+   "H": "horns-rp-b-stay-v3"
+  },
+  "plays_note": "[ASSUME] builder docstring example",
+  "spans": {
+   "kind_spans": [
+    {
+     "t0": 3.8000000000000003,
+     "t1": 17.200000000000003,
+     "kind": "card",
+     "label": "card"
+    }
+   ],
+   "designed": [],
+   "play_windows": {
+    "H": [
+     {
+      "p0": 3.8,
+      "p1": 7.4,
+      "v0": 0,
+      "v1": 3.6
+     },
+     {
+      "p0": 7.4,
+      "p1": 9.7,
+      "v0": 14.900000000000002,
+      "v1": 17.200000000000003
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/formatsA/iq.json)"
+  }
+ },
+ {
+  "name": "P5 formats IQ horns v2",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/A_iq_what_would_you_do_horns_v2.mp4",
+  "plays": {
+   "H": "horns-rp-b-stay-v3"
+  },
+  "plays_note": "[ASSUME] builder docstring example",
+  "spans": {
+   "kind_spans": [
+    {
+     "t0": 3.8000000000000003,
+     "t1": 17.200000000000003,
+     "kind": "card",
+     "label": "card"
+    }
+   ],
+   "designed": [],
+   "play_windows": {
+    "H": [
+     {
+      "p0": 3.8,
+      "p1": 7.4,
+      "v0": 0,
+      "v1": 3.6
+     },
+     {
+      "p0": 7.4,
+      "p1": 9.7,
+      "v0": 14.900000000000002,
+      "v1": 17.200000000000003
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/formatsfix/ep/iq.json)"
+  }
+ },
+ {
+  "name": "P5 formats wrong vs right split two",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/B_wrong_vs_right_split_two.mp4",
+  "plays": {
+   "W": "lab-lm-wrong-v2",
+   "R": "lab-lm-right-v3"
+  },
+  "plays_note": "[ASSUME] builder docstring example",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "W": [
+     {
+      "p0": 0.0,
+      "p1": 2.567,
+      "v0": 0,
+      "v1": 3.2
+     },
+     {
+      "p0": 2.567,
+      "p1": 5.0,
+      "v0": 3.2,
+      "v1": 6.444
+     }
+    ],
+    "R": [
+     {
+      "p0": 2.567,
+      "p1": 5.8,
+      "v0": 7.794,
+      "v1": 12.105
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/formatsA/wr.json)"
+  }
+ },
+ {
+  "name": "P5 formats wrong vs right split two v2",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/B_wrong_vs_right_split_two_v2.mp4",
+  "plays": {
+   "W": "lab-lm-wrong-v2",
+   "R": "lab-lm-right-v3"
+  },
+  "plays_note": "[ASSUME] builder docstring example",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "W": [
+     {
+      "p0": 0.0,
+      "p1": 2.567,
+      "v0": 0,
+      "v1": 3.2
+     },
+     {
+      "p0": 2.567,
+      "p1": 5.0,
+      "v0": 3.2,
+      "v1": 6.444
+     }
+    ],
+    "R": [
+     {
+      "p0": 2.567,
+      "p1": 5.8,
+      "v0": 7.794,
+      "v1": 12.105
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/formatsfix/ep/wr.json)"
+  }
+ },
+ {
+  "name": "P5 formats DETAIL chicago-b-backdoor",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/E2A_LAB_FORMAT_DETAIL_chicago-b-backdoor.mp4",
+  "plays": {
+   "C": "chicago-b-backdoor"
+  },
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "agent eye check of 1 frame at 18.6 s: FLOOR_BAD_FRAMES 17.87-19.50 s is the dark E2A end card over a dimmed court, probable false positive",
+  "spans": {
+   "kind_spans": [
+    {
+     "t0": 0,
+     "t1": 2.4,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate dim 0.45"
+    },
+    {
+     "t0": 2.4,
+     "t1": 6.32,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 6.32,
+     "t1": 7.02,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 7.02,
+     "t1": 11.42,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 11.42,
+     "t1": 14.72,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 14.72,
+     "t1": 17.64,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 17.64,
+     "t1": 19.64,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 0.15,
+     "t1": 2.4,
+     "kind": "card",
+     "label": "cinematic card"
+    },
+    {
+     "t0": 17.64,
+     "t1": 19.64,
+     "kind": "card",
+     "label": "end card"
+    }
+   ],
+   "designed": [],
+   "play_windows": {
+    "C": [
+     {
+      "p0": 0.4,
+      "p1": 4.32,
+      "v0": 2.4,
+      "v1": 6.32
+     },
+     {
+      "p0": 4.32,
+      "p1": 1.4,
+      "v0": 6.32,
+      "v1": 7.02
+     },
+     {
+      "p0": 1.4,
+      "p1": 3.05,
+      "v0": 11.42,
+      "v1": 14.72
+     },
+     {
+      "p0": 1.4,
+      "p1": 4.32,
+      "v0": 14.72,
+      "v1": 17.64
+     }
+    ]
+   },
+   "source": "derived from Format2 props segs + cards (/tmp/lab/formatsB/detail/props_master.json)"
+  }
+ },
+ {
+  "name": "P5 formats DETAIL chicago-b-backdoor v2",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/E2A_LAB_FORMAT_DETAIL_chicago-b-backdoor_v2.mp4",
+  "plays": {
+   "C": "chicago-b-backdoor"
+  },
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "same end card as v1 (17.9-19.5 s): probable FLOOR_BAD_FRAMES false positive (not re-checked by eye)",
+  "spans": {
+   "kind_spans": [
+    {
+     "t0": 0,
+     "t1": 2.4,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate dim 0.45"
+    },
+    {
+     "t0": 2.4,
+     "t1": 6.32,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 6.32,
+     "t1": 7.02,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 7.02,
+     "t1": 11.42,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 11.42,
+     "t1": 14.72,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 14.72,
+     "t1": 17.64,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 17.64,
+     "t1": 19.64,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 0.15,
+     "t1": 2.4,
+     "kind": "card",
+     "label": "cinematic card"
+    },
+    {
+     "t0": 17.64,
+     "t1": 19.64,
+     "kind": "card",
+     "label": "end card"
+    }
+   ],
+   "designed": [],
+   "play_windows": {
+    "C": [
+     {
+      "p0": 0.4,
+      "p1": 4.32,
+      "v0": 2.4,
+      "v1": 6.32
+     },
+     {
+      "p0": 4.32,
+      "p1": 1.4,
+      "v0": 6.32,
+      "v1": 7.02
+     },
+     {
+      "p0": 1.4,
+      "p1": 3.05,
+      "v0": 11.42,
+      "v1": 14.72
+     },
+     {
+      "p0": 1.4,
+      "p1": 4.32,
+      "v0": 14.72,
+      "v1": 17.64
+     }
+    ]
+   },
+   "source": "derived from Format2 props segs + cards (/tmp/lab/formatsfix/detail/props_master.json)"
+  }
+ },
+ {
+  "name": "P5 formats EURO e2al15-drift",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/E2A_LAB_FORMAT_EURO_e2al15-drift.mp4",
+  "plays": {
+   "E": "e2al15-drift"
+  },
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "agent eye check of 1 frame at 7.0 s: FLOOR_BAD_FRAMES 6.40-8.03 s is the 2D board segment inside this 3D format (mixed video), probable false positive of the 3D floor gate",
+  "spans": {
+   "kind_spans": [
+    {
+     "t0": 0,
+     "t1": 3.0,
+     "kind": "silent_3d_prototype",
+     "label": "still plate dim 0.5"
+    },
+    {
+     "t0": 3.0,
+     "t1": 6.4,
+     "kind": "silent_3d_prototype",
+     "label": "still plate"
+    },
+    {
+     "t0": 6.4,
+     "t1": 14.317,
+     "kind": "silent_2d_prototype",
+     "label": "board plate"
+    },
+    {
+     "t0": 14.317,
+     "t1": 17.717,
+     "kind": "silent_3d_prototype",
+     "label": "still plate"
+    },
+    {
+     "t0": 17.717,
+     "t1": 19.917,
+     "kind": "silent_3d_prototype",
+     "label": "still plate"
+    },
+    {
+     "t0": 0.15,
+     "t1": 3.0,
+     "kind": "card",
+     "label": "cinematic card"
+    },
+    {
+     "t0": 17.717,
+     "t1": 19.917,
+     "kind": "card",
+     "label": "end card"
+    }
+   ],
+   "designed": [],
+   "play_windows": {
+    "E": [
+     {
+      "p0": 0.2,
+      "p1": 4.95,
+      "v0": 6.4,
+      "v1": 14.317
+     }
+    ]
+   },
+   "source": "derived from Format2 props segs + cards (/tmp/lab/formatsB/euro/props_master.json)"
+  }
+ },
+ {
+  "name": "P5 formats EURO e2al15-drift v2",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/E2A_LAB_FORMAT_EURO_e2al15-drift_v2.mp4",
+  "plays": {
+   "E": "e2al15-drift"
+  },
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "same 2D board segment at 6.4-8.0 s as v1: probable FLOOR_BAD_FRAMES false positive (not re-checked by eye)",
+  "spans": {
+   "kind_spans": [
+    {
+     "t0": 0,
+     "t1": 3.0,
+     "kind": "silent_3d_prototype",
+     "label": "still plate dim 0.5"
+    },
+    {
+     "t0": 3.0,
+     "t1": 6.4,
+     "kind": "silent_3d_prototype",
+     "label": "still plate"
+    },
+    {
+     "t0": 6.4,
+     "t1": 14.317,
+     "kind": "silent_2d_prototype",
+     "label": "board plate"
+    },
+    {
+     "t0": 14.317,
+     "t1": 17.717,
+     "kind": "silent_3d_prototype",
+     "label": "still plate"
+    },
+    {
+     "t0": 17.717,
+     "t1": 19.917,
+     "kind": "silent_3d_prototype",
+     "label": "still plate"
+    },
+    {
+     "t0": 0.15,
+     "t1": 3.0,
+     "kind": "card",
+     "label": "cinematic card"
+    },
+    {
+     "t0": 17.717,
+     "t1": 19.917,
+     "kind": "card",
+     "label": "end card"
+    }
+   ],
+   "designed": [],
+   "play_windows": {
+    "E": [
+     {
+      "p0": 0.2,
+      "p1": 4.95,
+      "v0": 6.4,
+      "v1": 14.317
+     }
+    ]
+   },
+   "source": "derived from Format2 props segs + cards (/tmp/lab/formatsfix/euro/props_master.json)"
+  }
+ },
+ {
+  "name": "P5 formats MIND horns-rp-a-help",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/E2A_LAB_FORMAT_MIND_horns-rp-a-help.mp4",
+  "plays": {
+   "H": "horns-rp-a-help"
+  },
+  "plays_note": "build_format2 DEFAULT_PLAY",
+  "review": "FLOOR_BAD_FRAMES 16.5-18.2 s falls on the end card like DETAIL (not checked by eye)",
+  "spans": {
+   "kind_spans": [
+    {
+     "t0": 0,
+     "t1": 2.6,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate dim 0.45"
+    },
+    {
+     "t0": 2.6,
+     "t1": 4.45,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 4.45,
+     "t1": 8.65,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 8.65,
+     "t1": 10.15,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 10.15,
+     "t1": 14.15,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 14.15,
+     "t1": 16.35,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 16.35,
+     "t1": 18.35,
+     "kind": "silent_3d_prototype",
+     "label": "seq plate"
+    },
+    {
+     "t0": 0.15,
+     "t1": 2.6,
+     "kind": "card",
+     "label": "cinematic card"
+    },
+    {
+     "t0": 16.35,
+     "t1": 18.35,
+     "kind": "card",
+     "label": "end card"
+    }
+   ],
+   "designed": [],
+   "play_windows": {
+    "H": [
+     {
+      "p0": 4.9,
+      "p1": 6.75,
+      "v0": 2.6,
+      "v1": 4.45
+     },
+     {
+      "p0": 6.75,
+      "p1": 7.5,
+      "v0": 8.65,
+      "v1": 10.15
+     },
+     {
+      "p0": 7.5,
+      "p1": 9.7,
+      "v0": 14.15,
+      "v1": 16.35
+     }
+    ]
+   },
+   "source": "derived from Format2 props segs + cards (/tmp/lab/formatsB/mind/props_master.json)"
+  }
+ },
+ {
+  "name": "P5 formats THREE outcomes PnR",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/E_one_play_three_outcomes_pnr.mp4",
+  "plays": {
+   "D": "lab-s2-pnr-drop",
+   "S": "lab-s2-pnr-switch",
+   "B": "lab-s2-pnr-blitz"
+  },
+  "plays_note": "build_format docstring",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "D": [
+     {
+      "p0": 0,
+      "p1": 1.352,
+      "v0": 0,
+      "v1": 2.6
+     },
+     {
+      "p0": 1.352,
+      "p1": 7.197,
+      "v0": 3.4,
+      "v1": 7.9
+     },
+     {
+      "p0": 7.197,
+      "p1": 1.352,
+      "v0": 8.8,
+      "v1": 9.3
+     }
+    ],
+    "S": [
+     {
+      "p0": 1.352,
+      "p1": 8.281,
+      "v0": 9.3,
+      "v1": 13.8
+     },
+     {
+      "p0": 8.281,
+      "p1": 1.352,
+      "v0": 14.700000000000001,
+      "v1": 15.200000000000001
+     }
+    ],
+    "B": [
+     {
+      "p0": 1.352,
+      "p1": 8.982,
+      "v0": 15.200000000000001,
+      "v1": 19.700000000000003
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/formatsA/three.json)"
+  }
+ },
+ {
+  "name": "P5 formats THREE outcomes PnR v2",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_formats/E_one_play_three_outcomes_pnr_v2.mp4",
+  "plays": {
+   "D": "lab-s2-pnr-drop",
+   "S": "lab-s2-pnr-switch",
+   "B": "lab-s2-pnr-blitz"
+  },
+  "plays_note": "build_format docstring",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "D": [
+     {
+      "p0": 0,
+      "p1": 1.352,
+      "v0": 0,
+      "v1": 2.6
+     },
+     {
+      "p0": 1.352,
+      "p1": 7.197,
+      "v0": 3.4,
+      "v1": 7.9
+     },
+     {
+      "p0": 7.197,
+      "p1": 1.352,
+      "v0": 8.8,
+      "v1": 9.3
+     }
+    ],
+    "S": [
+     {
+      "p0": 1.352,
+      "p1": 8.281,
+      "v0": 9.3,
+      "v1": 13.8
+     },
+     {
+      "p0": 8.281,
+      "p1": 1.352,
+      "v0": 14.700000000000001,
+      "v1": 15.200000000000001
+     }
+    ],
+    "B": [
+     {
+      "p0": 1.352,
+      "p1": 8.982,
+      "v0": 15.200000000000001,
+      "v1": 19.700000000000003
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/formatsfix/ep/three.json)"
+  }
+ },
+ {
+  "name": "P5 real3d transition synthetic plate",
+  "group": "session2",
+  "kind": "real_footage",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_real3d/PRIVATE_real3d_transition_synthetic_plate.mp4",
+  "note": "SYNTHETIC stand-in for a real plate (no real footage in the Lab): scored as real_footage to exercise the profile; the 3D reconstruction part is not judged for animation"
+ },
+ {
+  "name": "P5 real3d synthetic stand-in plate",
+  "group": "session2",
+  "kind": "real_footage",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/P5_real3d/PRIVATE_synthetic_stand_in_plate.mp4",
+  "note": "SYNTHETIC stand-in plate (engine render posing as camera footage)"
+ },
+ {
+  "name": "A ownerfix P10 three v001 (owner sentence)",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/A_ownerfix/01_owner_sentence_three_CANDIDATE/E2A_P10_three_v001.mp4",
+  "plays": {
+   "D": "/tmp/lab/qaspan/plays/lab-board-p10-the-player-3-has-the-ball-up-drop.json",
+   "S": "/tmp/lab/qaspan/plays/lab-board-p10-the-player-3-has-the-ball-up-switch.json",
+   "B": "/tmp/lab/qaspan/plays/lab-board-p10-the-player-3-has-the-ball-up-blitz.json"
+  },
+  "plays_note": "pipeline10 run /tmp/lab/ownerfix/pipe_owner/v001/02_play (copied to /tmp/lab/qaspan/plays)",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "D": [
+     {
+      "p0": 0,
+      "p1": 2.656,
+      "v0": 0,
+      "v1": 2.6
+     },
+     {
+      "p0": 2.656,
+      "p1": 9.078,
+      "v0": 3.4,
+      "v1": 7.9
+     },
+     {
+      "p0": 9.078,
+      "p1": 2.656,
+      "v0": 8.8,
+      "v1": 9.3
+     }
+    ],
+    "S": [
+     {
+      "p0": 2.656,
+      "p1": 12.081,
+      "v0": 9.3,
+      "v1": 13.8
+     },
+     {
+      "p0": 12.081,
+      "p1": 2.656,
+      "v0": 14.700000000000001,
+      "v1": 15.200000000000001
+     }
+    ],
+    "B": [
+     {
+      "p0": 2.656,
+      "p1": 10.658,
+      "v0": 15.200000000000001,
+      "v1": 19.700000000000003
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/ownerfix/pipe_owner/v001/05_edit/props.json)"
+  }
+ },
+ {
+  "name": "F lmpair wrong-right Last Man v4",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/F_lmpair/wr_lastman_v4.mp4",
+  "plays": {
+   "W": "lab-lm-wrong-v4",
+   "R": "lab-lm-right-v4"
+  },
+  "plays_note": "F_lmpair pair gates",
+  "note": "[ASSUME] spans from /tmp/lab/lmpair/wr/wr.json (same 14.7 s edit; that render wr_v4.mp4 has another sha than the showroom copy)",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "W": [
+     {
+      "p0": 0.0,
+      "p1": 2.6,
+      "v0": 0,
+      "v1": 3.2
+     },
+     {
+      "p0": 2.6,
+      "p1": 5.033,
+      "v0": 3.2,
+      "v1": 6.444
+     }
+    ],
+    "R": [
+     {
+      "p0": 2.6,
+      "p1": 5.833,
+      "v0": 7.794,
+      "v1": 12.105
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/lmpair/wr/wr.json)"
+  }
+ },
+ {
+  "name": "F lmpair pipeline wrongright v001",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/F_lmpair/pipeline_candidate/08_package/E2A_P10_wrongright_v001.mp4",
+  "plays": {
+   "W": "lab-lm-wrong-v4",
+   "R": "lab-lm-right-v4"
+  },
+  "plays_note": "pipeline_candidate/02_play/plays.json",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "W": [
+     {
+      "p0": 0.0,
+      "p1": 2.6,
+      "v0": 0,
+      "v1": 3.2
+     },
+     {
+      "p0": 2.6,
+      "p1": 5.033,
+      "v0": 3.2,
+      "v1": 6.444
+     }
+    ],
+    "R": [
+     {
+      "p0": 2.6,
+      "p1": 5.833,
+      "v0": 7.794,
+      "v1": 12.105
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/F_lmpair/pipeline_candidate/05_edit/props.json)"
+  }
+ },
+ {
+  "name": "F studio5 white-label kestrel",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/F_studio5/kestrel/p10_e_school_iq_whitelabel.mp4",
+  "plays": {
+   "H": "lab-s2-pnr-low-man-help-out"
+  },
+  "plays_note": "white-label props /tmp/lab/studio5/wl_DEMO_P10_E_SCHOOL.json",
+  "note": "white-label (fictitious client club): brand score measures the E2A palette, NOT meaningful here (HUMAN)",
+  "spans": {
+   "kind_spans": [
+    {
+     "t0": 3.8000000000000003,
+     "t1": 16.852000000000004,
+     "kind": "card",
+     "label": "card"
+    }
+   ],
+   "designed": [],
+   "play_windows": {
+    "H": [
+     {
+      "p0": 4.967,
+      "p1": 8.567,
+      "v0": 0,
+      "v1": 3.6
+     },
+     {
+      "p0": 8.567,
+      "p1": 10.519,
+      "v0": 14.900000000000002,
+      "v1": 16.852000000000004
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/studio5/wl_DEMO_P10_E_SCHOOL.json)"
+  }
+ },
+ {
+  "name": "F studio5 white-label talvero",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/F_studio5/talvero/p10_b_academy_v2_wrongright_whitelabel.mp4",
+  "plays": {
+   "W": "lab-lm-wrong-v4",
+   "R": "lab-lm-right-v4"
+  },
+  "plays_note": "white-label props /tmp/lab/studio5/wl_DEMO_P10_B_ACADEMY_V2.json",
+  "note": "white-label (fictitious client club): brand score measures the E2A palette, NOT meaningful here (HUMAN)",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "W": [
+     {
+      "p0": 0.0,
+      "p1": 2.6,
+      "v0": 0,
+      "v1": 3.2
+     },
+     {
+      "p0": 2.6,
+      "p1": 5.033,
+      "v0": 3.2,
+      "v1": 6.444
+     }
+    ],
+    "R": [
+     {
+      "p0": 2.6,
+      "p1": 5.833,
+      "v0": 7.794,
+      "v1": 12.105
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/studio5/wl_DEMO_P10_B_ACADEMY_V2.json)"
+  }
+ },
+ {
+  "name": "F studio5 white-label velmora",
+  "group": "session2",
+  "kind": "silent_2d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/F_studio5/velmora/s5_velmora_three_whitelabel.mp4",
+  "plays": {
+   "D": "lab-s2-pnr-drop",
+   "S": "lab-s2-pnr-switch",
+   "B": "lab-s2-pnr-blitz"
+  },
+  "plays_note": "white-label props /tmp/lab/studio5/wl_DEMO_S5_VELMORA.json",
+  "note": "white-label (fictitious client club): brand score measures the E2A palette, NOT meaningful here (HUMAN)",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "D": [
+     {
+      "p0": 0,
+      "p1": 1.352,
+      "v0": 0,
+      "v1": 2.6
+     },
+     {
+      "p0": 1.352,
+      "p1": 7.197,
+      "v0": 3.4,
+      "v1": 7.9
+     },
+     {
+      "p0": 7.197,
+      "p1": 1.352,
+      "v0": 8.8,
+      "v1": 9.3
+     }
+    ],
+    "S": [
+     {
+      "p0": 1.352,
+      "p1": 8.281,
+      "v0": 9.3,
+      "v1": 13.8
+     },
+     {
+      "p0": 8.281,
+      "p1": 1.352,
+      "v0": 14.700000000000001,
+      "v1": 15.200000000000001
+     }
+    ],
+    "B": [
+     {
+      "p0": 1.352,
+      "p1": 8.982,
+      "v0": 15.200000000000001,
+      "v1": 19.700000000000003
+     }
+    ]
+   },
+   "source": "derived from FormatReel props plates + cards (/tmp/lab/studio5/wl_DEMO_S5_VELMORA.json)"
+  }
+ },
+ {
+  "name": "B demo3d next-gen showcase v2",
+  "group": "session2",
+  "kind": "silent_3d_prototype",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/B_demo3d/E2A_LAB_S2_nextgen_showcase_v2.mp4",
+  "plays": {
+   "G": "lab-demo3d-lm-wrong-garc"
+  },
+  "plays_note": "B_demo3d/qc/showcase.meta.json",
+  "spans": {
+   "kind_spans": [],
+   "designed": [],
+   "play_windows": {
+    "G": [
+     {
+      "p0": 0.0,
+      "p1": 2.6891,
+      "v0": 0.0,
+      "v1": 4.0
+     },
+     {
+      "p0": 2.6891,
+      "p1": 4.0,
+      "v0": 4.0,
+      "v1": 5.95
+     },
+     {
+      "p0": 2.2,
+      "p1": 5.6,
+      "v0": 5.95,
+      "v1": 10.35
+     }
+    ]
+   },
+   "source": "derived from gen_showcase meta shot remaps"
+  }
+ },
+ {
+  "name": "D audio styles comparison (5 Nathaniel takes)",
+  "group": "session2",
+  "kind": "narrated_2d_with_audio",
+  "mp4": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/STYLES_COMPARISON.mp4",
+  "note": "text cards + 5 REAL voice takes back to back (no court, no play): new kind narrated_2d_with_audio (audio applies in full: measured -14.5 LUFS / TP -1.4 dBFS on the MP4); no play -> tactical / realism HUMAN-PENDING; listening HUMAN"
+ }
+]

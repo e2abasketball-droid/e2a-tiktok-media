@@ -1,5 +1,6 @@
 // E2A 3D engine — one 3D viewport of a play at a given play time: court, lights, ten animated
 // athletes, ball, world-space tactical graphics, and the camera.
+import {T} from './brandTheme';
 import React from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
@@ -11,8 +12,9 @@ import {clothAt} from './cloth2.ts';
 import {Athlete, SKINS, W3} from './Athlete';
 import type {FaceState} from './Athlete';
 import {ArenaLights, Court3D, type SceneEnv} from './Court3D';
+import {AOComposer, look2Of, SportLights2, toneOf} from './look2';
 import type {PlayWithActions} from './rig.ts';
-import {poseAt} from './rig.ts';
+import {poseAt, setBodies} from './rig.ts';
 import type {Cam3} from './camera3d.ts';
 import {CLIP_GLB} from './clips/index.ts';
 import './players/index.ts'; // side effect: registers the player rigs
@@ -21,7 +23,6 @@ import {bonesFromPose, getClip, meshScale, skelPoseAt} from './skelclip.ts';
 import {SkinnedAthlete, useGlbs} from './SkinnedAthlete';
 import {FaceDecal3D, useFaceTex, type FaceDecal} from './faceDecal3d';
 import {KITS, kitOf} from './Athlete';
-import type {Kit} from './Athlete';
 import {PLAYER3D, describePlan, planPlayers3d, playWithPlan} from './player3d.ts';
 import {PLAYER3D_V3, isV3, isV31, isV32, isV33} from './realism-v3/index.ts';
 import {PLAYER3D_V33, athleteV33, ballV33} from './realism-v3-3/index.ts';
@@ -227,14 +228,14 @@ const autoBlink = (i: number, t: number) => {
   return ph < 0.13 ? Math.sin((Math.PI * ph) / 0.13) : 0;
 };
 
-/** opt-in (2026-12-01, Cylinder Principle): play.kitById[id] overrides one player's kit (the referee: grey shirt, black
- *  shorts); every other player keeps the play's kit set */
-const kitFor = (play: unknown, id: string, team: 'O' | 'X') =>
-  ((play as {kitById?: Record<string, Kit>}).kitById ?? {})[id] ?? kitOf(play as {kitSet?: string}, team);
 export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], children, logo, env: envIn, faces, players3d, instNs, athleteRenderer, athleteMotion, athleteMesh, neutral, debug32}) => {
   // V4 'arena' look (2026-11-28): fixed overhead arena lighting; everything else as 'cinema'
   const arena = envIn === 'arena';
   const env = arena ? 'cinema' : envIn;
+  // E2A Graphics Engine 2.0 (opt-in per play: play.look2, look2.tsx); plays without it render exactly as before
+  const L2 = look2Of(play);
+  const lookA = L2?.athletes === 'premium' || env === 'academy' || env === 'cinema' ? 'academy' : undefined;
+  setBodies((play as {bodies?: Record<string, [number, number]>}).bodies);   // opt-in per-player height / build (rig.ts)
   const f = sample(play, pt);
   const ball = f.ball;
   // eyes first, head after (2026-11-17 V2): heads turn toward where the ball was 0.2 s ago, the eyes (faceOf) to where it is
@@ -313,18 +314,20 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
       width={W}
       height={H}
       shadows
-      gl={{antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05, outputColorSpace: THREE.SRGBColorSpace}}
+      gl={{antialias: true, toneMapping: toneOf(L2), toneMappingExposure: L2?.exposure ?? 1.05, outputColorSpace: THREE.SRGBColorSpace}}
+      dpr={L2?.ss ?? 1}
       onCreated={({gl}) => {
         gl.shadowMap.type = THREE.PCFSoftShadowMap;
       }}
       camera={{fov: cam.fov, near: 0.1, far: 120}}
     >
       <CameraSync cam={cam} />
-      <color attach="background" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15']} />
-      <fog attach="fog" args={[env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15', env === 'academy' ? 12 : env === 'cinema' ? 22 : 14, env === 'academy' ? 34 : env === 'cinema' ? 58 : 40]} />
-      <ArenaLights focus={arena ? W3([0, 5.5, 0]) : W3([cam.target[0] * 0.5, Math.max(2, cam.target[1] * 0.7 + 1.5), 0])} env={arena ? 'arena' : env} />
-      <Court3D logo={logo} swish={swish} env={arena ? 'arena' : env} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} farBasket={!!(play as {farBasket?: boolean}).farBasket /* 2026-12-08 E2AL-005 opt-in */} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}
-        rules={(play as {courtRules?: 'fiba' | 'nba'}).courtRules} look={(play as {courtLook?: {paint?: string; word?: string; ink?: string; matte?: number; logoFlip?: boolean}}).courtLook} />
+      <color attach="background" args={[T.bg ? T.bg : env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15']} />
+      <fog attach="fog" args={[T.bg ? T.bg : env === 'practice' ? '#1B140E' : env === 'academy' ? '#04070F' : env === 'cinema' ? '#071022' : '#050A15', env === 'academy' ? 12 : env === 'cinema' ? 22 : 14, env === 'academy' ? 34 : env === 'cinema' ? 58 : 40]} />
+      {L2?.lights === 'sport2' ? <SportLights2 focus={W3([cam.target[0] * 0.5, 5.5, 0])} /> : <ArenaLights focus={arena ? W3([0, 5.5, 0]) : W3([cam.target[0] * 0.5, Math.max(2, cam.target[1] * 0.7 + 1.5), 0])} env={arena ? 'arena' : env} />}
+      {L2?.ao ? <AOComposer cfg={L2.ao} /> : null}
+      <Court3D logo={logo} swish={swish} env={arena || L2?.floor === 'maple2' ? 'arena' : env} netSnap={realismV3(play)} full={(play as {court?: string}).court === 'full'} farBasket={!!(play as {farBasket?: boolean}).farBasket /* 2026-12-08 E2AL-005 opt-in */} noCeiling={!!(play as {noCeiling?: boolean}).noCeiling}
+        rules={(play as {courtRules?: 'fiba' | 'nba'}).courtRules} look={(play as {courtLook?: {paint?: string; word?: string; ink?: string; matte?: number; logoFlip?: boolean; logoY?: number; logoW?: number; floor?: 'maple' | 'ebony' | 'ash'}}).courtLook} />
       {play.players.map((p, i) => {
         if (hide.includes(p.id)) return null;
         const pp = plan[p.id];
@@ -337,7 +340,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
         const cloth = rv2 && !spec?.glb ? clothAt(play, p.id, pt) : undefined;
         const glb = glbs[glbSrc]?.scene ?? null;
         const skin = SKINS[i % SKINS.length];
-        const num = p.id.slice(1);
+        const num = (p as {num?: string}).num ?? p.id.slice(1);   // opt-in jersey number (elevcurry: Curry #30)
         if (spec && spec.look !== 'A') {
           const sp = skelPoseAt(playP, p.id, pt, {holder: ball.holder, pos: ball.pos, lag: ballLag}, RIM, spec.look === 'C');
           const clip = getClip(spec.clip);
@@ -345,7 +348,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
           return (
             <React.Fragment key={p.id}>
               {spec.look === 'C' && glb && clip && sp.bones && sp.hips ? (
-                <SkinnedAthlete scene={glb} clipBones={clip.bones} bones={sp.bones} hips={sp.hips} inst={`${instNs ?? ''}${p.id}`} skin={skin} num={num} kit={kitFor(play, p.id, p.team)} look={env === 'academy' || env === 'cinema' ? 'academy' : undefined} cloth={cloth} g3={rv3} />
+                <SkinnedAthlete scene={glb} clipBones={clip.bones} bones={sp.bones} hips={sp.hips} inst={`${instNs ?? ''}${p.id}`} skin={skin} num={num} kit={kitOf(play as {kitSet?: string}, p.team)} look={lookA} cloth={cloth} g3={rv3} />
               ) : (
                 <Athlete pose={sp.pose} team={p.team} num={num} skin={skin} />
               )}
@@ -360,8 +363,8 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
           if (debug32 && a.debug) dbg32.push(a);
           return (
             <React.Fragment key={p.id}>
-              <SkinnedAthlete scene={glb} clipBones={rig.bones} bones={a.fr.bones} hips={a.fr.hips} inst={`${instNs ?? ''}v33:${neutral ? 'n' : 'c'}:${p.id}`} scale={a.sc} skin={skin} num={num} kit={kitFor(play, p.id, p.team)}
-                look={env === 'academy' || env === 'cinema' ? 'academy' : undefined} cloth32={a.cloth} v3 morph={a.fr.morph} neutral={neutral} />
+              <SkinnedAthlete scene={glb} clipBones={rig.bones} bones={a.fr.bones} hips={a.fr.hips} inst={`${instNs ?? ''}v33:${neutral ? 'n' : 'c'}:${p.id}`} scale={a.sc} skin={skin} num={num} kit={kitOf(play as {kitSet?: string}, p.team)}
+                look={lookA} cloth32={a.cloth} v3 morph={a.fr.morph} neutral={neutral} />
               {(() => {
                 // opt-in (2026-12-04, Rebounding IQ V2): head-anchored face cutout on one player (faceDecal3d.tsx)
                 const fd = (play as {faceDecal?: FaceDecal}).faceDecal;
@@ -381,8 +384,8 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
           const meshV32 = athleteMesh !== 'v31';
           return (
             <React.Fragment key={p.id}>
-              <SkinnedAthlete scene={glb} clipBones={rig.bones} bones={a.fr.bones} hips={a.fr.hips} inst={`${instNs ?? ''}v32:${athleteMesh ?? 'v32'}:${mot32}:${neutral ? 'n' : 'c'}:${p.id}`} scale={a.sc} skin={skin} num={num} kit={kitFor(play, p.id, p.team)}
-                look={env === 'academy' || env === 'cinema' ? 'academy' : undefined} cloth={meshV32 ? undefined : a.cloth.jersey} cloth32={meshV32 ? a.cloth : undefined} v3 morph={a.fr.morph} neutral={neutral} />
+              <SkinnedAthlete scene={glb} clipBones={rig.bones} bones={a.fr.bones} hips={a.fr.hips} inst={`${instNs ?? ''}v32:${athleteMesh ?? 'v32'}:${mot32}:${neutral ? 'n' : 'c'}:${p.id}`} scale={a.sc} skin={skin} num={num} kit={kitOf(play as {kitSet?: string}, p.team)}
+                look={lookA} cloth={meshV32 ? undefined : a.cloth.jersey} cloth32={meshV32 ? a.cloth : undefined} v3 morph={a.fr.morph} neutral={neutral} />
               <ContactShadows pose={a.pose} />
             </React.Fragment>
           );
@@ -398,7 +401,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
           const cl = (m ? clothV31(play, p.id, pt, rig) : undefined) ?? clothAt(play, p.id, pt);
           return (
             <React.Fragment key={p.id}>
-              <SkinnedAthlete scene={glb} clipBones={rig.bones} bones={fr.bones} hips={fr.hips} inst={`${instNs ?? ''}v31:${p.id}`} scale={sc} skin={skin} num={num} kit={kitFor(play, p.id, p.team)} look={env === 'academy' || env === 'cinema' ? 'academy' : undefined} cloth={cl} v3 morph={fr.morph} />
+              <SkinnedAthlete scene={glb} clipBones={rig.bones} bones={fr.bones} hips={fr.hips} inst={`${instNs ?? ''}v31:${p.id}`} scale={sc} skin={skin} num={num} kit={kitOf(play as {kitSet?: string}, p.team)} look={lookA} cloth={cl} v3 morph={fr.morph} />
               <ContactShadows pose={pose} />
             </React.Fragment>
           );
@@ -411,7 +414,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
           const fr = bonesV3(rig3, pose, sc, {pos: ball.pos, held: ball.holder === p.id}, weightShift(play, p.id, pt));
           return (
             <React.Fragment key={p.id}>
-              <SkinnedAthlete scene={glb} clipBones={rig3.bones} bones={fr.bones} hips={fr.hips} inst={`${instNs ?? ''}v3:${p.id}`} scale={sc} skin={skin} num={num} kit={kitFor(play, p.id, p.team)} look={env === 'academy' || env === 'cinema' ? 'academy' : undefined} cloth={clothAt(play, p.id, pt)} v3 morph={fr.morph} />
+              <SkinnedAthlete scene={glb} clipBones={rig3.bones} bones={fr.bones} hips={fr.hips} inst={`${instNs ?? ''}v3:${p.id}`} scale={sc} skin={skin} num={num} kit={kitOf(play as {kitSet?: string}, p.team)} look={lookA} cloth={clothAt(play, p.id, pt)} v3 morph={fr.morph} />
               <ContactShadows pose={pose} />
             </React.Fragment>
           );
@@ -422,7 +425,7 @@ export const Scene3D: React.FC<SceneProps> = ({play, pt, cam, W, H, hide = [], c
           const r = bonesFromPose(pkg.rig, pose, sc);
           return (
             <React.Fragment key={p.id}>
-              <SkinnedAthlete scene={glb} clipBones={pkg.rig.bones} bones={r.bones} hips={r.hips} inst={`${instNs ?? ''}${p.id}`} scale={sc} skin={skin} num={num} kit={kitFor(play, p.id, p.team)} look={env === 'academy' || env === 'cinema' ? 'academy' : undefined} cloth={cloth} g3={rv3} />
+              <SkinnedAthlete scene={glb} clipBones={pkg.rig.bones} bones={r.bones} hips={r.hips} inst={`${instNs ?? ''}${p.id}`} scale={sc} skin={skin} num={num} kit={kitOf(play as {kitSet?: string}, p.team)} look={lookA} cloth={cloth} g3={rv3} />
               <ContactShadows pose={pose} />
             </React.Fragment>
           );

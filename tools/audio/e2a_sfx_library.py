@@ -361,12 +361,27 @@ def resolve_sting(dur=1.6, seed=131):
     return np.concatenate([sw, hit], axis=1)
 
 
+def net_swish(dur=0.42, seed=141, f_hi=6200.0, f_lo=2600.0, tau=0.062, snap=0.34):
+    """The ball through a nylon net: soft-edged noise that opens at once and falls in pitch while the cords run past the ball, then the net whips back once (`snap`). No ring, no low end, no
+    transient: it must never read as a bounce."""
+    def mask(t, f):
+        u = min(1.0, t / 0.2)
+        c = f_hi * (f_lo / f_hi) ** u
+        run = min(1.0, t / 0.022) * np.exp(-max(0.0, t - 0.03) / tau)
+        whip = snap * np.exp(-0.5 * ((t - 0.185) / 0.026) ** 2)
+        return band(f, 0.55 * c, 1.7 * c, 1.6) * (run + whip)
+    a, b = stft_paint(dur, mask, seed, 1024, 96), stft_paint(dur, mask, seed + 1, 1024, 96)
+    t = t_axis(dur)[:len(a)]
+    cords = 1 + 0.35 * np.sin(2 * np.pi * (74 - 60 * t) * t)                       # the cords pass one after the other, slower and slower
+    return to_stereo(soft_sat(a * cords, 1.2), b * cords, 0.45)
+
+
 # ----------------------------------------------------------------------------- catalogue
 
 CATS = {
     '01_impacts': 'IMPACTS', '02_clicks': 'CLICKS', '03_quick_whooshes': 'QUICK WHOOSHES', '04_deep_whooshes': 'DEEP WHOOSHES',
     '05_risers': 'RISERS', '06_shutters': 'CAMERA SHUTTERS', '07_reveals': 'REVEALS', '08_subtle_transitions': 'SUBTLE TRANSITIONS',
-    '09_decision_accents': 'TACTICAL DECISION ACCENTS', '10_musical_resolutions': 'MUSICAL RESOLUTIONS',
+    '09_decision_accents': 'TACTICAL DECISION ACCENTS', '10_musical_resolutions': 'MUSICAL RESOLUTIONS', '11_court': 'COURT',
 }
 
 # (id, category, builder, fade_out_s, peak_db, intensity 1-5, character, use, avoid, anchor, rel_db_vs_voice, voice_mode)
@@ -491,6 +506,14 @@ LIB = [
      'Swell into resolve hit (1.6 s).',
      'Last reveal or end card only.',
      'Mid-video.', 'onset', -7.0, 'under'),
+    ('net_swish_a', '11_court', lambda: net_swish(), 0.08, -1.0, 2,
+     'Ball through the net: soft noise falling from 6 to 2.6 kHz, one whip of the net after 0.18 s; 0.4 s.',
+     'The frame in which the drawn ball falls through the ring. Under the voice.',
+     'Baskets that are not on the screen; together with a resolve hit at full level.', 'onset', -17.0, 'under'),
+    ('net_swish_b', '11_court', lambda: net_swish(0.36, 151, 7200.0, 3100.0, 0.05, 0.22), 0.07, -1.0, 1,
+     'Shorter and lighter net (0.36 s).',
+     'Second and third basket of a montage.',
+     'Same as A.', 'onset', -19.0, 'under'),
 ]
 
 
@@ -507,8 +530,10 @@ def write_flac(st, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='template/public/sfx/e2a')
-    ap.add_argument('--only', default='')
+    ap.add_argument('--only', default='', help='ids with a comma between them; the other files stay as they are')
+    ap.add_argument('--merge', action='store_true', help='with --only: write these entries into the library.json that is there')
     a = ap.parse_args()
+    only = set(filter(None, a.only.split(',')))
     cat = {'library': 'E2A Sound Design Library', 'version': '1.0', 'date': '2026-12-10', 'sample_rate': SR,
            'builder': 'tools/audio/e2a_sfx_library.py', 'categories': CATS,
            'licence': 'Synthesised in this repository with numpy (no samples, no third-party audio, no AI service). '
@@ -516,7 +541,7 @@ def main():
            'banned': ['ball bounce / dribble', 'sneaker squeak', 'crowd', 'explosion', 'game / cartoon UI', 'glitch'],
            'sounds': []}
     for (sid, c, fn, fout, pk, inten, ch, use, avoid, anchor, rel, vmode) in LIB:
-        if a.only and sid != a.only:
+        if only and sid not in only:
             continue
         st = fn()
         st = trim_tail(st)
@@ -535,8 +560,16 @@ def main():
         })
         print(f"{sid:24s} {m['duration_s']:5.2f}s peak {m['peak_db']:6.1f} kload {m['k_loud_db']:6.1f} attack {m['attack_ms']:6.1f} ms "
               f"tail-40 {m['tail_to_m40_ms']:6.0f} ms  start0 {m['starts_at_zero']} end0 {m['ends_at_zero']}")
+    lib = os.path.join(a.out, 'library.json')
+    if a.only and a.merge:
+        with open(lib) as f:
+            old = json.load(f)
+        old['categories'] = CATS
+        old['sounds'] = [x for x in old['sounds'] if x['id'] not in only] + cat['sounds']
+        with open(lib, 'w') as f:
+            json.dump(old, f, indent=1)
     if not a.only:
-        with open(os.path.join(a.out, 'library.json'), 'w') as f:
+        with open(lib, 'w') as f:
             json.dump(cat, f, indent=1)
         write_md(cat, os.path.join(a.out, 'LIBRARY.md'))
 

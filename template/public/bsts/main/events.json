@@ -1,0 +1,87 @@
+{
+ "version": "BSTS-MAIN-HIDDEN-FINISHER",
+ "fps": 30,
+ "density": {
+  "max_events": 10,
+  "max_impacts": 2
+ },
+ "design": "Voice first. Sub impact on the hook, one deep whoosh on the flash-forward match cut, click on the screen reveal and on the second hook, soft impact on the back screen, short riser into the lob catch, resolution on +2, soft shutter on the takeaway.",
+ "voice": "/home/user/e2a-tiktok-media/template/public/bsts/main/voice.proc.wav",
+ "words": "/home/user/e2a-tiktok-media/template/tactical/episodes/bsts/bsts-main.words.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "duration": 32.36,
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "sound": "impact_hook_sub_a",
+   "t": 0.1,
+   "voice_mode": "feature",
+   "priority": 1,
+   "visual": "SCREEN THE SCREENER! title / first frame"
+  },
+  {
+   "id": "matchcut",
+   "type": "TACTICAL_TRANSITION",
+   "sound": "whoosh_deep_a",
+   "t": 2.88,
+   "anchor": "peak",
+   "priority": 2,
+   "gain_db": -3,
+   "visual": "flash-forward -> match cut to the box"
+  },
+  {
+   "id": "screens",
+   "type": "THREAT_TAG",
+   "sound": "click_tag_on",
+   "t": 5.08,
+   "priority": 4,
+   "gain_db": -3,
+   "visual": "sequential screen reveal 1 / 2"
+  },
+  {
+   "id": "screener",
+   "type": "PLAYER_HIGHLIGHT",
+   "sound": "click_precise_a",
+   "t": 16.009,
+   "priority": 3,
+   "gain_db": -3,
+   "visual": "second hook: the original screener (gold flash)"
+  },
+  {
+   "id": "backscreen",
+   "type": "SCREEN_IMPACT",
+   "sound": "impact_soft_screen",
+   "t": 20.81,
+   "priority": 2,
+   "visual": "O2 back screen meets X5"
+  },
+  {
+   "id": "lob",
+   "type": "PASS_REVEAL",
+   "sound": "riser_short_1s",
+   "t": 23.156,
+   "anchor": "end",
+   "priority": 2,
+   "gain_db": -2,
+   "visual": "lob flight resolves on the catch"
+  },
+  {
+   "id": "finish",
+   "type": "MUSICAL_RESOLUTION",
+   "sound": "resolve_hit_a",
+   "t": 26.35,
+   "priority": 1,
+   "visual": "+2 after the make"
+  },
+  {
+   "id": "takeaway",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_soft_b",
+   "t": 27.54,
+   "priority": 4,
+   "gain_db": -4,
+   "visual": "takeaway title THE SCREENER BECOMES THE SCORER"
+  }
+ ]
+}

@@ -10,7 +10,8 @@ import type {PlayWithActions} from './rig.ts';
 import {Scene3D} from './Scene';
 import {camera3At} from './camera3d.ts';
 import type {CamKey3} from './camera3d.ts';
-import {useAssets} from './Probe';
+// vis3polish (Lab, 2026-12-21): race-free asset hook (release after commit), pixels unchanged; see lab/stable/useAssetsCommitted.ts
+import {useAssetsCommitted as useAssets} from '../lab/stable/useAssetsCommitted';
 import {applyBrandTheme} from './brandTheme';
 import {setGold3} from './overlays3d';
 import {T as BT} from './brandTheme';

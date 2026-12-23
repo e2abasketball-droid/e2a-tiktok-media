@@ -1,0 +1,512 @@
+{
+ "id": "e2a-originals-ep04-triangle-offense",
+ "note": "Voice first. Music = owner WAV E2A_Triangle_Offense_Music.wav (audio of the owner's WhatsApp video, sha256 69b9ed6d...91ab21f, 67.174 s), edit 0 = source 2.75. Gains relative to the reference level (0 dB ~ narration loudness). Audio is MEASURED, not listened.",
+ "duration": 64.0,
+ "music": {
+  "src": "template/public/triangle/E2A_Triangle_Offense_Music.wav",
+  "edit_offset": 2.75,
+  "refGainDb": -10.6,
+  "fadeOut": 0.9,
+  "sha256_owner_wav": "69b9ed6de650023b1edae0f9914e9e3ee977ecfe4704a7c02627d4ebf91ab21f"
+ },
+ "voice": {
+  "raw": "template/public/triangle/nathaniel-triangle-raw.mp3",
+  "take": "ElevenLabs flow RlkmOEcTFoKsnqXEUODl, TTS node 2NdntiGFiCSootah9CUM, generation jGDOLuMSv3oQsOJiDCTl (58.4 s, 539.5 cr, sha256 6cb3cf73...b5c4). NEVER regenerate.",
+  "words": "Scribe node BgntJlyObRjfXG23k3U0 connected to the TTS node (0 cr): 162 words = script, tags not spoken (silencedetect)",
+  "chunks_note": "[take_start, take_end, offset]: edges in measured pauses; each chunk moved whole, nothing stretched or cut inside a phrase",
+  "chunks": [
+   [
+    0.0,
+    8.105,
+    0.25
+   ],
+   [
+    8.105,
+    18.53,
+    0.3
+   ],
+   [
+    18.53,
+    28.11,
+    0.55
+   ],
+   [
+    28.11,
+    33.865,
+    0.7
+   ],
+   [
+    33.865,
+    36.7,
+    0.85
+   ],
+   [
+    36.7,
+    39.23,
+    1.75
+   ],
+   [
+    39.23,
+    42.815,
+    2.35
+   ],
+   [
+    42.815,
+    45.15,
+    3.05
+   ],
+   [
+    45.15,
+    51.425,
+    3.25
+   ],
+   [
+    51.425,
+    55.23,
+    4.35
+   ],
+   [
+    55.23,
+    58.7,
+    4.45
+   ]
+  ]
+ },
+ "automation": [
+  {
+   "t": 0.0,
+   "source_t": 2.75,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "HOOK: \"One of the deadliest offensive systems in basketball history?\"",
+   "musical": "music onset src 2.81 (edit 0.06), quiet intro",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hook under the question",
+   "scene": "HOOK"
+  },
+  {
+   "t": 3.7,
+   "source_t": 6.45,
+   "gainDb": -10.0,
+   "interp": "cosine",
+   "event": "end of the question",
+   "musical": "energy rises src 4.5-6 (edit 1.75-3.25)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "HOOK"
+  },
+  {
+   "t": 4.05,
+   "source_t": 6.8,
+   "gainDb": -7.0,
+   "interp": "cosine",
+   "event": "JORDAN REVEAL: title + \"...helped Michael Jordan win six championships\"",
+   "musical": "accents edit 4.41 / 5.24 / 5.67",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "SWELL 1 (owner: Jordan reveal), voice still clear",
+   "scene": "JORDAN REVEAL"
+  },
+  {
+   "t": 8.2,
+   "source_t": 10.95,
+   "gainDb": -7.0,
+   "interp": "cosine",
+   "event": "end \"six championships\"",
+   "musical": "",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "hold to the last word",
+   "scene": "JORDAN REVEAL"
+  },
+  {
+   "t": 8.65,
+   "source_t": 11.4,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "ARCHITECTS: \"Phil Jackson and Tex Winter understood...\"",
+   "musical": "section edit 7.86 (novelty 0.12)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "back under the explanation (-12)",
+   "scene": "ARCHITECTS"
+  },
+  {
+   "t": 13.2,
+   "source_t": 15.95,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "\"Even the greatest player... the entire team is a threat\"",
+   "musical": "section edit 10.36 / 15.11",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "ARCHITECTS"
+  },
+  {
+   "t": 18.7,
+   "source_t": 21.45,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "end \"threat\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "THE TEAM"
+  },
+  {
+   "t": 19.0,
+   "source_t": 21.75,
+   "gainDb": -10.5,
+   "interp": "cosine",
+   "event": "breath before \"Watch closely\"",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "small breath",
+   "scene": "THE TEAM"
+  },
+  {
+   "t": 19.15,
+   "source_t": 21.9,
+   "gainDb": -14.0,
+   "interp": "cosine",
+   "event": "TACTICAL 3D: \"Watch closely. Three players form a triangle...\"",
+   "musical": "section edit 21.61 (novelty 0.31)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "owner 12-18 dB under the voice: -14",
+   "scene": "THE TEAM"
+  },
+  {
+   "t": 28.8,
+   "source_t": 31.55,
+   "gainDb": -14.0,
+   "interp": "cosine",
+   "event": "end \"opposite side\"",
+   "musical": "big section edit 28.36 (novelty 0.67) lands under speech: no swell",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "FORMATION 3D"
+  },
+  {
+   "t": 28.88,
+   "source_t": 31.63,
+   "gainDb": -14.0,
+   "interp": "cosine",
+   "event": "POST ENTRY: \"Once the ball enters the post, the movement begins.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "FORMATION 3D"
+  },
+  {
+   "t": 31.9,
+   "source_t": 34.65,
+   "gainDb": -13.0,
+   "interp": "cosine",
+   "event": "DECISION POINT: \"But here's what made it so difficult to defend.\"",
+   "musical": "accent edit 30.64",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "+1 dB tension under the freeze",
+   "scene": "DECISION POINT"
+  },
+  {
+   "t": 34.7,
+   "source_t": 37.45,
+   "gainDb": -14.0,
+   "interp": "cosine",
+   "event": "01 STAY HOME",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "scenario explanation",
+   "scene": "DECISION POINT"
+  },
+  {
+   "t": 37.75,
+   "source_t": 40.5,
+   "gainDb": -14.0,
+   "interp": "cosine",
+   "event": "end \"one-on-one\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "01 STAY HOME"
+  },
+  {
+   "t": 38.15,
+   "source_t": 40.9,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "the pull-up, music-only breath",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "breath (0.9 s gap)",
+   "scene": "01 STAY HOME"
+  },
+  {
+   "t": 38.45,
+   "source_t": 41.2,
+   "gainDb": -14.0,
+   "interp": "cosine",
+   "event": "02 SEND HELP",
+   "musical": "section edit 38.11 (novelty 0.64) sits in the breath",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "scenario explanation",
+   "scene": "01 STAY HOME"
+  },
+  {
+   "t": 41.1,
+   "source_t": 43.85,
+   "gainDb": -14.0,
+   "interp": "cosine",
+   "event": "end \"open man\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "02 SEND HELP"
+  },
+  {
+   "t": 41.35,
+   "source_t": 44.1,
+   "gainDb": -12.0,
+   "interp": "cosine",
+   "event": "the three, music-only breath",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "short breath (0.6 s gap)",
+   "scene": "02 SEND HELP"
+  },
+  {
+   "t": 41.55,
+   "source_t": 44.3,
+   "gainDb": -14.0,
+   "interp": "cosine",
+   "event": "03 OVERPLAY THE CUTTER",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "scenario explanation",
+   "scene": "02 SEND HELP"
+  },
+  {
+   "t": 45.3,
+   "source_t": 48.05,
+   "gainDb": -14.0,
+   "interp": "cosine",
+   "event": "end \"open up the lane\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "03 BACKDOOR"
+  },
+  {
+   "t": 45.7,
+   "source_t": 48.45,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "the layup, music-only",
+   "musical": "accents edit 45.25 / 45.69",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "breath into the reveal",
+   "scene": "03 BACKDOOR"
+  },
+  {
+   "t": 45.95,
+   "source_t": 48.7,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "\"Same formation. Different answers.\" (triptych)",
+   "musical": "section edit 46.86",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "SWELL 2 (owner: the different answers reveal), voice stays ahead",
+   "scene": "03 BACKDOOR"
+  },
+  {
+   "t": 48.35,
+   "source_t": 51.1,
+   "gainDb": -9.0,
+   "interp": "cosine",
+   "event": "end \"different answers\"",
+   "musical": "",
+   "voicePriority": "medium",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "SAME FORMATION / DIFFERENT ANSWERS"
+  },
+  {
+   "t": 48.75,
+   "source_t": 51.5,
+   "gainDb": -13.0,
+   "interp": "cosine",
+   "event": "\"It wasn't about memorizing a play. It was about reading the game.\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "reflective, back under",
+   "scene": "READING THE GAME"
+  },
+  {
+   "t": 54.75,
+   "source_t": 57.5,
+   "gainDb": -13.0,
+   "interp": "cosine",
+   "event": "\"Now watch the Bulls bring it to life.\" ends",
+   "musical": "accents edit 49.41 / 51.30 / 52.73",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold until \"life\"",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 55.25,
+   "source_t": 58.0,
+   "gainDb": -5.0,
+   "interp": "cosine",
+   "event": "THEORY -> REALITY: the real Bulls possession, music only",
+   "musical": "accent edit 53.19 tail, sustained energy",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "SWELL 3 (owner: transition to the real game), 0.5 s ramp in the 1.1 s gap",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 55.7,
+   "source_t": 58.45,
+   "gainDb": -5.0,
+   "interp": "cosine",
+   "event": "freeze + observed triangle on the real footage",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "hold",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 56.0,
+   "source_t": 58.75,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "\"Jordan brought the greatness. The triangle brought it all together.\"",
+   "musical": "section edit 55.11",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "voice first over the real game",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 59.8,
+   "source_t": 62.55,
+   "gainDb": -11.0,
+   "interp": "cosine",
+   "event": "end \"together\"",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold",
+   "scene": "REAL GAME"
+  },
+  {
+   "t": 60.0,
+   "source_t": 62.75,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "\"Six championships. One legendary offense.\"",
+   "musical": "quiet ending src 62-66.3 (edit 59.25-63.55)",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "the track itself gets quieter: lift so the close keeps its weight",
+   "scene": "LEGACY + CTA"
+  },
+  {
+   "t": 62.95,
+   "source_t": 65.7,
+   "gainDb": -9.5,
+   "interp": "cosine",
+   "event": "end of the narration",
+   "musical": "",
+   "voicePriority": "high",
+   "duckingEnabled": true,
+   "reason": "hold to the last syllable",
+   "scene": "LEGACY + CTA"
+  },
+  {
+   "t": 63.25,
+   "source_t": 66.0,
+   "gainDb": -4.0,
+   "interp": "cosine",
+   "event": "FINAL RESOLUTION: logo + CTA",
+   "musical": "short recovery src ~63.5-66 then fade",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "SWELL 4 (owner: final resolution) into the natural fade",
+   "scene": "LEGACY + CTA"
+  },
+  {
+   "t": 64.0,
+   "source_t": 66.75,
+   "gainDb": -4.0,
+   "interp": "cosine",
+   "event": "end (music fade 0.9 s; source out 66.75 < transient 67.06)",
+   "musical": "",
+   "voicePriority": "none",
+   "duckingEnabled": false,
+   "reason": "natural end, transient excluded",
+   "scene": "LEGACY + CTA"
+  }
+ ],
+ "duck": {
+  "depthDb": 2.0,
+  "attackMs": 90,
+  "releaseMs": 700,
+  "lookaheadMs": 150,
+  "thresholdDb": -42,
+  "maxTotalCutDb": 24
+ },
+ "eq": {
+  "midHz": 2600,
+  "midQ": 1.0,
+  "midCutDb": -4.0,
+  "lowMidHz": 900,
+  "lowMidCutDb": -1.5
+ },
+ "master": {
+  "lufs": -14.0,
+  "limiterDb": -1.6
+ },
+ "mixes": {
+  "A": {
+   "label": "VOICE PRIORITY",
+   "musicOffsetDb": -2.5,
+   "duckDepthDb": 2.5,
+   "gapLiftDb": 0.0
+  },
+  "B": {
+   "label": "PREMIUM DOCUMENTARY",
+   "musicOffsetDb": 0.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 0.0
+  },
+  "C": {
+   "label": "CONTROLLED CINEMATIC",
+   "musicOffsetDb": 1.0,
+   "duckDepthDb": 2.0,
+   "gapLiftDb": 1.0
+  }
+ }
+}

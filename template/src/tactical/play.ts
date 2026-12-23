@@ -25,11 +25,7 @@ export type BallEvent =
    *  setYawHook), not along the travel facing. present: a handoff offer (fake or real) — the ball travels `amt` m toward
    *  player `toward` (and `dz` m up/down) between `from` and `peak`, stays to `hold`, and comes back to the pocket by `to`. */
   | {type: 'hold'; player: string; from: number; to: number; dribble?: boolean; hand?: 1 | -1; cross?: number[]; pocket?: boolean;
-     present?: {toward: string; from: number; peak: number; hold?: number; to: number; amt: number; dz?: number};
-     /** (2026-11-30, 2-1-2 zone DEFENSE) opt-in defensive rebound: the hold starts on the LOOSE ball of the last missed
-      *  shot (missPos, where it is at `from`) and is secured into the rebounder's hands over `rebound` s (true = 0.3 s);
-      *  plays without the key are unchanged */
-     rebound?: number | boolean}
+     present?: {toward: string; from: number; peak: number; hold?: number; to: number; amt: number; dz?: number}}
   /** eyes (2026-11-19, Blind Pig): seconds before t0 the passer's eyes go to the receiver (default 0.6);
    *  lead: a lead pass caught in stride (test-play allows a faster receiver at the catch) */
   | {type: 'pass'; from: string; to: string; t0: number; t1: number; style?: 'chest' | 'bounce' | 'overhead' | 'handoff'; side?: number; eyes?: number; lead?: boolean; phased?: boolean; /** overhead only: peak height of the arc (m, default 2.4); 2026-11-23 1-3-1 skip over the zone */ arc?: number;
@@ -41,12 +37,26 @@ export type BallEvent =
      load?: number}
   /** hit (2026-12-04, Rebound IQ, opt-in): where a MISSED shot meets the ring, metres along the shot direction from the
    *  rim centre (default 0.2 = back of the ring; negative = front rim) */
-  | {type: 'shot'; player: string; t0: number; t1: number; make?: boolean; side?: 1 | -1; hit?: number; hitLat?: number}
+  | {type: 'shot'; player: string; t0: number; t1: number; make?: boolean; side?: 1 | -1; hit?: number; hitLat?: number;
+     /** (2026-12-21, Lab shotarc, opt-in) OFFLINE rebound bake of a MISSED shot: keyed ball centre positions
+      *  [dt, x, y, z] (dt = seconds after t1, first key dt 0 = the ring contact point), written by
+      *  tools/lab/shotarc/rebound_bake.py. Replaces the analytic `missPos` kick while dt is inside the keys (linear
+      *  between dense keys); after the last key the ball rests on the last key. Absent = unchanged engine. */
+     missPath?: [number, number, number, number][]}
   /** reb (2026-12-04, Rebound IQ, opt-in): the ball comes OFF the ring at t0 (the end of the missed shot just before it)
    *  and flies under gravity into `player`'s hands at t1 (V3.3 aims at the body-derived overhead catch point; the
    *  engine fallback aims at `to`). `reach` = false: nobody catches it here (loose ball to `to`). */
-  | {type: 'reb'; player: string; t0: number; t1: number; to?: [number, number, number]}
-  | {type: 'layup'; player: string; t0: number; t1: number; make?: boolean};
+  | {type: 'reb'; player: string; t0: number; t1: number; to?: [number, number, number];
+     /** (2026-12-21, Lab rebchain, opt-in) CHAINED rebound bake: keyed ball centre positions [dt, x, y, z] (dt = seconds
+      *  after t0, first key = the ring contact, last key = the catch point in the rebounder's hands at t1), written by
+      *  tools/lab/shotarc/rebound_chain.py. The flight follows the keys (linear between dense keys) instead of the
+      *  gravity lerp to `to`, and the following hold of the same player starts from the last key (REB_SECURE s blend
+      *  down to the hand spot, no jump at the catch). Absent = unchanged engine. */
+     path?: [number, number, number, number][]}
+  /** dunk (2026-12-12, opt-in, Box Handoff into Back Screen): the layup event's ball goes from the hand ABOVE the ring
+   *  (t0 = release at the top of the jump) straight DOWN through the ring by t1 (~0.14 s), no arc; the made ball leaves
+   *  the net with the push's downward speed. V3.3: motion33 releases from the body-derived dunk hand point. */
+  | {type: 'layup'; player: string; t0: number; t1: number; make?: boolean; dunk?: boolean};
 
 export type Screen = {
   /** the screeners that close the gap */
@@ -72,6 +82,23 @@ export type Play = {
   /** named moments in play-seconds, used by the edit ("doorsClosed", "catch", ...) */
   marks: Record<string, number>;
   notes?: string[];
+  /** (2026-12-21, Lab shotarc, opt-in) 'gravity': JUMP SHOTS (type 'shot') fly a true g = 9.81 m/s^2 parabola between the
+   *  SAME release point/time and the SAME rim aim/time (no retiming; apex = what gravity gives for that flight time)
+   *  instead of the fixed 4.75 m apex quadratic. Layups and dunks are unchanged. Absent = byte-identical engine. */
+  shotArc?: 'gravity';
+};
+
+/** (Lab shotarc) the opt-in gravity-true shot arc is on for this event */
+const gravityShot = (play: Play, e: {type: string}) => e.type === 'shot' && (play as {shotArc?: string}).shotArc === 'gravity';
+export const SHOT_G = 9.81;
+/** (Lab shotarc) keyed bake lookup: [dt, x, y, z] keys, linear between keys, clamped to the last key */
+export const bakedAt = (keys: [number, number, number, number][], dt: number): V3 => {
+  if (dt <= keys[0][0]) return [keys[0][1], keys[0][2], keys[0][3]];
+  let lo = 0, hi = keys.length - 1;
+  if (dt >= keys[hi][0]) return [keys[hi][1], keys[hi][2], keys[hi][3]];
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (keys[m][0] <= dt) lo = m; else hi = m; }
+  const a = keys[lo], b = keys[hi], w = (dt - a[0]) / Math.max(1e-9, b[0] - a[0]);
+  return [a[1] + (b[1] - a[1]) * w, a[2] + (b[2] - a[2]) * w, a[3] + (b[3] - a[3]) * w];
 };
 
 type Run = {t: number[]; x: number[][]; m: number[][]}; // knots, values per axis, second derivatives per axis
@@ -195,6 +222,14 @@ const hand = (p: PlayerState, side = 1): V3 => {
 const release = (p: PlayerState, type: 'shot' | 'layup'): V3 => [p.pos[0] + Math.cos(p.facing) * 0.2, p.pos[1] + Math.sin(p.facing) * 0.2, type === 'shot' ? 2.6 : 2.5];
 
 const RIM: V3 = [FIBA.basket[0], FIBA.basket[1], FIBA.rimZ];
+/** dunk (opt-in): the ball ends the push this far BELOW the ring plane (inside the net) */
+export const DUNK_DZ = 0.12;
+/** engine (legacy) dunk hand point: 0.14 m in front of the ring centre on the dunker's side, 0.2 m over the ring */
+const dunkR0 = (play: Play, id: string, t: number): V3 => {
+  const q = posAt(play.tracks[id], t);
+  const dx = q[0] - RIM[0], dy = q[1] - RIM[1], n = Math.max(1e-6, Math.hypot(dx, dy));
+  return [RIM[0] + (dx / n) * 0.14, RIM[1] + (dy / n) * 0.14, RIM[2] + 0.2];
+};
 
 /** missed shot (2026-11-17): the ball meets the back of the ring, not the centre, then kicks out to the side
  *  (`side` +1/-1, seen from the shooter) and bounces on the floor. Made shots keep the original path. */
@@ -428,6 +463,8 @@ export const catchSpot = (play: Play, id: string, t: number, passerAt: V2): V3 =
 };
 
 export const CATCH_HOLD_MIN = 0.12;
+/** (Lab rebchain) seconds for a chained rebound's ball to come down from the overhead catch point to the hand spot */
+export const REB_SECURE = 0.4;
 export const CATCH_CONTACT = 0.05;
 export type BallPhaseName = 'OWNED_BY_PASSER' | 'RELEASED' | 'IN_FLIGHT' | 'CONTACT' | 'SECURED' | 'GATHER' | 'HELD' | 'SHOT' | 'LOOSE';
 /** explicit ball phase machine (2026-11-19, catch fix), derived from the same events that drive ballAt, for QC and the
@@ -559,16 +596,6 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
       // the ball sits in the hand of a body that turns smoothly: average the facing over the last 0.15 s
       // (a raw facing that snaps from "rest" to "running" swung the ball sideways at 15+ m/s)
       let h = cur.pocket ? pocketSpot(play, cur, t) : isHanded(cur) ? handedSpot(play, cur, t) : smoothHand(play, cur.player, t);
-      if (cur.rebound) {
-        const RB = cur.rebound === true ? 0.3 : cur.rebound;
-        const ms = [...ev].reverse().find((e): e is Extract<BallEvent, {type: 'shot' | 'layup'}> => (e.type === 'shot' || e.type === 'layup') && e.make === false && e.t1 <= cur.from + 1e-6);
-        if (ms && t - cur.from < RB) {
-          const r0 = release(stateOf(play, ms.player, ms.t0), ms.type);
-          const lp = missPos(r0, ms.type === 'shot' ? ms.side ?? 1 : 1, cur.from - ms.t1);
-          const u = Math.max(0, (t - cur.from) / RB), w = u * u * (3 - 2 * u);
-          return {pos: [lp[0] + (h[0] - lp[0]) * w, lp[1] + (h[1] - lp[1]) * w, lp[2] + (h[2] - lp[2]) * w], holder: cur.player, event: cur};
-        }
-      }
       // pick-up after a handed dribble (2026-11-20, Double Drag): the ball comes from the dribbling hand to the
       // two-hand spot in front of the chest over the first 0.2 s of the hold (was a 0.3 m jump in one frame)
       if (!cur.dribble) {
@@ -582,6 +609,13 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
           const fa = stateOf(play, cur.player, t).facing, bow = 0.1 * Math.sin(Math.PI * u3);
           h = [s0[0] + (h[0] - s0[0]) * w + Math.cos(fa) * bow, s0[1] + (h[1] - s0[1]) * w + Math.sin(fa) * bow, s0[2] + (h[2] - s0[2]) * w];
         }
+      }
+      // (Lab rebchain, opt-in) after a CHAINED rebound (reb.path) the ball comes down from the catch point (the path's
+      // last key, overhead) to the hand spot over REB_SECURE s: no jump at the catch frame
+      const rbIn = !cur.dribble ? play.ball.find((e): e is Extract<BallEvent, {type: 'reb'}> => e.type === 'reb' && e.player === cur.player && !!e.path?.length && Math.abs(e.t1 - cur.from) < 1e-6) : undefined;
+      if (rbIn && t - cur.from < REB_SECURE) {
+        const k = rbIn.path![rbIn.path!.length - 1], u = (t - cur.from) / REB_SECURE, w = u * u * (3 - 2 * u);
+        h = [k[1] + (h[0] - k[1]) * w, k[2] + (h[1] - k[2]) * w, k[3] + (h[2] - k[3]) * w];
       }
       // catch (2026-11-17 V3): both hands give on contact, the ball comes back toward the chest and a little down
       const inPass = !cur.dribble ? (play.ball.find((e) => e.type === 'pass' && e.to === cur.player && Math.abs(e.t1 - cur.from) < 1e-6) as Extract<BallEvent, {type: 'pass'}> | undefined) : undefined;
@@ -608,7 +642,7 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
       if (next && t > cur.to - gw) {
         const g = Math.min(1, (t - (cur.to - gw)) / gw);
         const e = g * g * (3 - 2 * g);
-        const r = release(ps[cur.player], next.type);
+        const r = next.type === 'layup' && next.dunk ? dunkR0(play, cur.player, next.t0) : release(ps[cur.player], next.type);
         return {pos: [h[0] + (r[0] - h[0]) * e, h[1] + (r[1] - h[1]) * e, h[2] + (r[2] - h[2]) * e], holder: cur.player, event: cur};
       }
       // an overhead pass is loaded above the head during the last 0.35 s of the hold
@@ -635,23 +669,18 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
           const b = posAt(wp, x + 1 / 120);
           return Math.hypot(b[0] - a[0], b[1] - a[1]) * 60;
         };
-        // (2026-12-02, 2-3 dive V2) opt-in `clockFrom`: the dribble cadence/phase is integrated from this time instead of
-        // the hold's start, so a dribble that now starts later (after an added intro pass) bounces exactly like the
-        // original dribble that started at `clockFrom` (seamless splice with already-rendered footage). Plays without the
-        // key are unchanged.
-        const c0 = (cur as {clockFrom?: number}).clockFrom ?? cur.from;
-        const rate = (x: number) => 1.75 + 0.6 * Math.min(1, spd(x) / 5) + 0.1 * Math.sin(1.3 * (x - c0));
+        const rate = (x: number) => 1.75 + 0.6 * Math.min(1, spd(x) / 5) + 0.1 * Math.sin(1.3 * (x - cur.from));
         const step = 1 / 60;
         const integ = (x1: number) => {
           let c = 0;
-          for (let x = c0; x < x1 - 1e-9; x += step) c += rate(Math.min(x1, x + step / 2)) * Math.min(step, x1 - x);
+          for (let x = cur.from; x < x1 - 1e-9; x += step) c += rate(Math.min(x1, x + step / 2)) * Math.min(step, x1 - x);
           return c;
         };
         const total = integ(dTo);
         const n = Math.max(1, Math.round(total));
         const c = (integ(t) * n) / total;
         const sp = Math.min(1, spd(t) / 5);
-        let hz = 1.05 - 0.17 * sp + 0.04 * Math.sin(0.9 * (t - c0) + 1);
+        let hz = 1.05 - 0.17 * sp + 0.04 * Math.sin(0.9 * (t - cur.from) + 1);
         const endW = Math.max(0, Math.min(1, (t - (dTo - 0.2)) / 0.2));
         hz += (h[2] - hz) * endW;
         // ...and starts from the hand height of a held ball (catch -> first dribble without a jump)
@@ -729,6 +758,8 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
       return {pos: [x, y, z], inFlight: 'pass', event: cur, progress: u};
     }
     if (cur.type === 'reb') {
+      // (Lab rebchain, opt-in) chained bake: the simulated free ball, ending in the rebounder's hands at t1
+      if (cur.path?.length) return {pos: bakedAt(cur.path, t - cur.t0), inFlight: 'shot', event: cur, progress: Math.min(1, Math.max(0, (t - cur.t0) / Math.max(1e-3, cur.t1 - cur.t0)))};
       // (2026-12-04, Rebound IQ) off the ring under gravity into the rebounder's hands (engine fallback path)
       const sh = [...ev].reverse().find((e): e is Extract<BallEvent, {type: 'shot'}> => e.type === 'shot' && e.t1 <= cur.t0 + 1e-6);
       const P0: V3 = sh ? missHitOf(play, sh) : [RIM[0], RIM[1], RIM[2] + 0.13];
@@ -738,6 +769,12 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
       const w = tau / T;
       return {pos: [P0[0] + (P1[0] - P0[0]) * w, P0[1] + (P1[1] - P0[1]) * w, P0[2] + (P1[2] - P0[2]) * w + 0.5 * 9.81 * tau * (T - tau)], inFlight: 'shot', event: cur, progress: w};
     }
+    // (opt-in) dunk: from the hand over the ring straight down through it, no arc
+    if (cur.type === 'layup' && cur.dunk) {
+      const d0 = dunkR0(play, cur.player, cur.t0);
+      const h = 1 - (1 - u) ** 3, e = u * u;
+      return {pos: [d0[0] + (RIM[0] - d0[0]) * h, d0[1] + (RIM[1] - d0[1]) * h, d0[2] + (RIM[2] - DUNK_DZ - d0[2]) * e], inFlight: 'layup', event: cur, progress: u};
+    }
     // shot or layup: release above the head, parabola into the rim
     const r0 = release(stateOf(play, cur.player, cur.t0), cur.type);
     const apex = cur.type === 'shot' ? 4.75 : 3.45;
@@ -746,21 +783,43 @@ const ballAtRaw = (play: Play, t: number, ps: Record<string, PlayerState>): Ball
     const y = r0[1] + (aim[1] - r0[1]) * u;
     // quadratic through r0 (u=0), apex-ish (u~0.55), rim (u=1)
     const zLin = r0[2] + (aim[2] - r0[2]) * u;
+    // (Lab shotarc, opt-in play.shotArc 'gravity') true gravity parabola with the same end points and flight time
+    if (gravityShot(play, cur)) { const T = cur.t1 - cur.t0, tau = u * T; return {pos: [x, y, zLin + 0.5 * SHOT_G * tau * (T - tau)], inFlight: cur.type, event: cur, progress: u}; }
     const bump = (apex - (r0[2] + RIM[2]) / 2) * 4 * u * (1 - u);
     return {pos: [x, y, zLin + bump], inFlight: cur.type, event: cur, progress: u};
   }
   // between events: after a made basket the ball drops through the net and bounces under it
   const done = [...ev].reverse().find((e) => (e.type === 'hold' ? e.to : e.t1) <= t);
   if (done && (done.type === 'shot' || done.type === 'layup') && done.make === false) {
+    const mp = done.type === 'shot' ? done.missPath : undefined;
+    if (mp && mp.length) return {pos: bakedAt(mp, t - done.t1), event: done};
     const r0 = release(stateOf(play, done.player, done.t0), done.type);
     return {pos: missPos(r0, done.type === 'shot' ? done.side ?? 1 : 1, t - done.t1, (done as {hit?: number}).hit ?? 0.2), event: done};
+  }
+  if (done && done.type === 'layup' && done.dunk) {
+    // (opt-in) dunk: leaves the net with the push's downward speed (braked by the net), drops and bounces under the rim
+    // the push carries the ball AWAY from the dunker (his run direction): it drifts on under the board, never back
+    // into the landing dunker's legs
+    const dt = t - done.t1;
+    const q = posAt(play.tracks[done.player], done.t0);
+    const dx = RIM[0] - q[0], dy = RIM[1] - q[1], n = Math.max(1e-6, Math.hypot(dx, dy));
+    const ux = dx / n, uy = dy / n;
+    const z0 = RIM[2] - DUNK_DZ, v0 = -2.4, vh = 0.55;
+    const fall = z0 + v0 * dt - 0.5 * 9.8 * dt * dt;
+    const tb = (v0 + Math.sqrt(v0 * v0 + 2 * 9.8 * (z0 - 0.12))) / 9.8;
+    const h = Math.max(0, vh * 0.4 * Math.min(dt, tb) + vh * Math.max(0, dt - tb));
+    if (fall > 0.12) return {pos: [RIM[0] + ux * h, RIM[1] + uy * h, fall], event: done};
+    const after = dt - tb;
+    const bounce = 0.12 + Math.max(0, 1.9 * Math.abs(Math.sin(after * 3.0)) * Math.exp(-after * 2.0));
+    return {pos: [RIM[0] + ux * h, Math.max(0.35, RIM[1] + uy * h), bounce], event: done};
   }
   if (done && (done.type === 'shot' || done.type === 'layup')) {
     const dt = t - done.t1;
     // V2: the ball leaves the rim with the arc's own downward speed, braked by the net (no stop-and-drop jump)
     const r0 = release(stateOf(play, done.player, done.t0), done.type);
     const apex = done.type === 'shot' ? 4.75 : 3.45;
-    const vArc = (RIM[2] + 0.05 - r0[2] - 4 * (apex - (r0[2] + RIM[2]) / 2)) / (done.t1 - done.t0);
+    const vArc = gravityShot(play, done) ? (RIM[2] + 0.05 - r0[2]) / (done.t1 - done.t0) - 0.5 * SHOT_G * (done.t1 - done.t0)
+      : (RIM[2] + 0.05 - r0[2] - 4 * (apex - (r0[2] + RIM[2]) / 2)) / (done.t1 - done.t0);
     const v0 = 0.35 * Math.min(0, vArc);
     const z0 = RIM[2] + 0.05;
     const drift = RIM[1] + 0.05 * Math.min(1, dt / 0.15);

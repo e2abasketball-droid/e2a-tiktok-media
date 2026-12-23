@@ -1,0 +1,171 @@
+{
+ "title": "E2A Hammer Real Footage Event Map (EP03)",
+ "source_file": "owner upload 'Grabación de pantalla 2026-12-14 193131.mp4' (1636x896, 76.2 s, screen recording of a desktop browser, NOT a phone recording)",
+ "content": "2014 Western Conference Finals, Game 2, Oklahoma City Thunder @ San Antonio Spurs, 21 May 2014, TNT broadcast (TNT bug + scorebug visible), from an NBA highlights video",
+ "rights": "NOT LICENSED: internal preview only. Watermarks, TNT bug and scorebug left untouched; no crop that removes them (full picture shown).",
+ "timing_note": "All times are SOURCE seconds of the recording, read from extracted frames (about +-0.2 s). Scorebug clock lags the picture.",
+ "hero_possession": {
+  "main_angle": [
+   15.1,
+   21.63
+  ],
+  "game_clock": "2nd Q ~2:26 -> 2:20",
+  "score_on_bug": "OKC 42 SA 47",
+  "events": [
+   {
+    "t": 15.1,
+    "event": "main angle starts: Ginobili (#20) attacks the near-side left baseline"
+   },
+   {
+    "t": 15.6,
+    "event": "trap begins: Reggie Jackson (#15) and Perry Jones III (#3) close on Ginobili near the left corner"
+   },
+   {
+    "t": 16.2,
+    "event": "Duncan (#21) moves to Durant (#35), Green's defender, on the weak side",
+    "duncan_px": [
+     875,
+     340
+    ]
+   },
+   {
+    "t": 16.8,
+    "event": "Duncan's back screen on Durant (contact visible ~16.8-17.4); Green (#4) fades towards the far corner",
+    "duncan_px": [
+     990,
+     340
+    ],
+    "durant_px": [
+     1040,
+     320
+    ],
+    "green_px": [
+     860,
+     230
+    ]
+   },
+   {
+    "t": 17.0,
+    "event": "freeze frame used for the Spurs reveal and the second hook (before the pass)"
+   },
+   {
+    "t": 17.15,
+    "event": "left-handed baseline pass out of the trap (~17.0-17.3)"
+   },
+   {
+    "t": 17.4,
+    "event": "screen still on; Durant late",
+    "duncan_px": [
+     1060,
+     330
+    ],
+    "durant_px": [
+     1130,
+     300
+    ],
+    "green_px": [
+     740,
+     230
+    ]
+   },
+   {
+    "t": 17.6,
+    "event": "Green catches in the far (right) corner"
+   },
+   {
+    "t": 18.5,
+    "event": "release"
+   },
+   {
+    "t": 19.7,
+    "event": "ball through the net: MADE three"
+   },
+   {
+    "t": 21.63,
+    "event": "main angle ends (cut)"
+   }
+  ],
+  "baseline_replay": [
+   22.17,
+   27.57
+  ],
+  "replay_events": [
+   {
+    "t": 23.9,
+    "event": "Green catch (~23.9-24.3)"
+   },
+   {
+    "t": 24.8,
+    "event": "shot"
+   },
+   {
+    "t": 25.4,
+    "event": "net (~25.4-26.2)"
+   }
+  ],
+  "after": "27.57+ a different possession; end of the recording has YouTube end cards (not used)"
+ },
+ "pixel_note": "px = position in the full 1636x896 recording (feet / mid-body), used for the tracked spotlight",
+ "used_in_edit": [
+  {
+   "edit": [
+    0.0,
+    3.42
+   ],
+   "source": [
+    15.4,
+    17.11
+   ],
+   "rate": 0.5,
+   "use": "OPENING A hook: the trap, spotlight follows the ball"
+  },
+  {
+   "edit": [
+    3.42,
+    5.55
+   ],
+   "source": [
+    17.0,
+    17.0
+   ],
+   "use": "freeze: SAN ANTONIO SPURS reveal, ring on Green (the next three)"
+  },
+  {
+   "edit": [
+    38.0,
+    44.4
+   ],
+   "source": [
+    15.2,
+    21.6
+   ],
+   "rate": 1.0,
+   "use": "REAL GAME PROOF, whole picture, no graphics; catch E~40.4, release E~41.3, make E~42.5"
+  },
+  {
+   "edit": [
+    44.4,
+    46.6
+   ],
+   "source": [
+    17.0,
+    17.0
+   ],
+   "use": "second hook freeze (letterbox)"
+  },
+  {
+   "edit": [
+    46.6,
+    50.1
+   ],
+   "source": [
+    15.9,
+    17.65
+   ],
+   "rate": 0.5,
+   "use": "Duncan replay, tracked spotlight on #21"
+  }
+ ],
+ "web_confirmation": "WebSearch snippets (not live-verified, sites DNS-blocked): trap by two defenders named as Perry Jones III and Reggie Jackson, lefty baseline pass, Duncan screened Durant near the right elbow, Green corner three, part of a 22-8 run.",
+ "discarded": "'Grabación de pantalla 2026-12-14 192054.mp4' (646x392, 13.1 s) = Villanova vs North Carolina (Battle 4 Atlantis): unrelated to the Spurs, not used."
+}

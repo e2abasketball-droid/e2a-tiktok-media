@@ -11,10 +11,7 @@ Plays: learn/episodes/E2AL-002/plays.py -> tactical/plays/e2al2-*.json (+ 4 E2AL
 """
 import argparse, json, math, os, re, sys
 
-
 D = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
-import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'scripts'))
 from tactical_framing import fit_orbit  # noqa: E402
@@ -97,7 +94,6 @@ def pend(k):
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
-    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -451,9 +447,7 @@ def build(words, voice, music=None):
     add('05-list', t0, 'c5-good', RM(t0, t1, [(t0, mg['p_rev2_c'] + 0.9)]), [key(t0, CAM_PANEL), key(t1, CAM_PANEL)],
         markers(t0, t1) + [links(t0, t1, hull=True)])
     item('point', t0 + 0.1, t1 + 0.3, heading='Defensive discipline', items=[
-        {'text': 'See the ball and your area', 'at': r3(W(26, 'See') - 0.1)}, {'text': 'Close out under control', 'at': r3(W(26, 'Close') - 0.1)},
-        {'text': 'Shooter → tight, high hand', 'at': r3(W(26, 'tight') - 0.1), 'tone': 'white'}, {'text': 'Driver → a step back', 'at': r3(W(26, 'step') - 0.1), 'tone': 'white'},
-        {'text': 'Both → balanced', 'at': r3(W(26, 'balanced') - 0.1), 'tone': 'white'},
+        {'text': 'See the ball and your area', 'at': r3(W(26, 'See') - 0.1)}, {'text': 'Close out short', 'at': r3(W(26, 'Close') - 0.1)},
         {'text': 'Protect the gaps', 'at': r3(W(26, 'Protect') - 0.1)}, {'text': 'No collapse without a reason', 'at': r3(W(26, 'Never') - 0.1)},
         {'text': 'Recover fast', 'at': r3(W(26, 'Recover') - 0.1)}])
 
@@ -470,20 +464,20 @@ def build(words, voice, music=None):
     pts = [(t0, 0.0)] + play_at(gs - 0.5, mr['shot'] - 0.5, mr['shot'] + 0.05, 1.0)
     pts += play_at(pts[-1][0] + 0.001, mr['shot'] + 0.05, mr['rim'] + 0.15, 0.28)       # slow: find a body, box out
     gb = pts[-1][0]
-    pts += [(max(gb + 0.3, W(29, 'Read') - 0.2), mr['rim'] + 0.1501)]                  # freeze on the seal
+    pts += [(max(gb + 0.3, W(29, 'Most') - 0.2), mr['rim'] + 0.1501)]                  # freeze on the seal
     pts += play_at(pts[-1][0] + 0.001, mr['rim'] + 0.1502, mr['reb'] + 0.5, 0.4)         # the rebound, slow
     add('06-box', t0, 'reb', RM(t0, t1, pts), [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.95))],
-        markers(t0, t1) + [cov('X3', 'O3', W(28, 'find'), W(29, 'Read') - 0.2, GOLD), cov('X5', 'O4', W(28, 'find') + 0.15, W(29, 'Read') - 0.2, GOLD),
-                           cov('X4', 'O5', W(28, 'find') + 0.3, W(29, 'Read') - 0.2, GOLD),
-                           space(-1.6, 2.3, W(29, 'Read'), W(29, 'top') - 0.1, 1.3, 1.9, 0.3, WHITE), ftext('WEAK SIDE', -2.6, 3.9, W(29, 'Read') + 0.1, W(29, 'top') - 0.1, 0.45),
+        markers(t0, t1) + [cov('X3', 'O3', W(28, 'find'), W(29, 'Most') - 0.2, GOLD), cov('X5', 'O4', W(28, 'find') + 0.15, W(29, 'Most') - 0.2, GOLD),
+                           cov('X4', 'O5', W(28, 'find') + 0.3, W(29, 'Most') - 0.2, GOLD),
+                           space(-1.6, 2.3, W(29, 'Most'), W(29, 'top') - 0.1, 1.3, 1.9, 0.3, WHITE), ftext('WEAK SIDE', -2.6, 3.9, W(29, 'Most') + 0.1, W(29, 'top') - 0.1, 0.45),
                            ring('X1', W(29, 'top'), t1, WHITE, 0.95), ring('X2', W(29, 'top') + 0.1, t1, WHITE, 0.95), ring('X3', W(29, 'top') + 0.8, t1, GOLD, 1.0, True)],
         pins([('X3', 'FIND A BODY', W(28, 'find'), W(29, 'box') - 0.1, 'gold'), ('X3', 'BOX OUT', W(29, 'box') - 0.1, W(29, 'top') - 0.1, 'gold'),
               ('X5', 'BOX OUT', W(29, 'box'), W(29, 'top') - 0.1, 'gold'), ('X4', 'BOX OUT', W(29, 'box') + 0.15, W(29, 'top') - 0.1, 'gold'),
               ('X1', 'LONG REBOUND', W(29, 'top'), t1, 'gold')]))
     item('badge', gs, t1, text='SLOW MOTION')
     item('caption', S(28), W(28, 'So') - 0.1, text='NOBODY STARTS ON ONE PLAYER', tone='white')
-    item('caption', W(28, 'So'), W(29, 'Read') - 0.1, text='SHOT GOES UP → FIND A BODY → BOX OUT')
-    item('caption', W(29, 'Read'), W(29, 'top') - 0.1, text='READ THE SHOT', sub='a long miss from the side often comes off on the weak side')
+    item('caption', W(28, 'So'), W(29, 'Most') - 0.1, text='SHOT GOES UP → FIND A BODY → BOX OUT')
+    item('caption', W(29, 'Most'), W(29, 'top') - 0.1, text='MOST MISSES LAND ON THE WEAK SIDE')
     item('caption', W(29, 'top'), t1 + 0.1, text='TOP DEFENDERS: LONG REBOUNDS')
     t0 = cut['c6c']
     cut['ch7'] = r3(S(31) - 0.7)
@@ -505,16 +499,16 @@ def build(words, voice, music=None):
         (32, 'moves', 'm-static', 0.2, 'rot', m['p_wing'] - 0.5, CAM_MAIN, 'STANDING STILL', 'MOVE ON THE PASS',
          lambda a, b: [ring('X1', a + 0.6, b, RED, 0.9), ring('X4', a + 0.6, b, RED, 0.9)],
          lambda a, b: [prev(DEF, m['p_wing'] - 0.05, m['p_wing_c'] + 1.2, a + 1.6, b)]),
-        (33, 'accident', 'm-double', 0.3, 'rot', m['p_wing'] - 0.3, CAM_MAIN, 'TWO ON THE SAME PLAYER · BY ACCIDENT', 'NO TRAP CALLED → ONE BALL · ONE AREA',
+        (33, 'player', 'm-double', 0.3, 'rot', m['p_wing'] - 0.3, CAM_MAIN, 'TWO ON THE SAME PLAYER', 'ONE BALL · ONE AREA',
          lambda a, b: [ring('X2', a + 1.2, b, RED, 0.9), ring('X4', a + 1.2, b, RED, 0.9), space(6.85, 1.25, a + 1.4, b, 0.9, None, 0, RED)],
          lambda a, b: [ring('X2', a + 0.9, b, WHITE, 0.95), ring('X4', a + 0.9, b, WHITE, 0.95)]),
-        (34, 'post', 'c6-c-highpost', 0.3, 'm-hp-good', 0.3, CAM_MAIN, 'AN EMPTY HIGH POST', 'BALL ON THE WING: WEAK-SIDE TOP DROPS IN',
+        (34, 'post', 'c6-c-highpost', 0.3, 'm-hp-good', 0.3, CAM_MAIN, 'AN EMPTY HIGH POST', 'SOMEBODY IS THERE',
          lambda a, b: [space(0.3, 5.2, a + 0.4, b, 0.9, None, 0, RED)],
          lambda a, b: [ring('X1', a + 0.6, b, WHITE, 0.95)]),
         (35, 'cutter', 'c5-bad', M['c5-bad']['p_rev2_c'] - 0.4, 'c5-good', M['c5-good']['p_rev2'] - 0.6, CAM_MAIN, 'LOSING THE BASELINE CUTTER', 'CALL IT · BUMP IT',
          lambda a, b: [route('O5', M['c5-bad']['cut'], M['c5-bad']['p_cut_c'], a, b, RED)],
          lambda a, b: [ring('X5', a + 0.3, b, WHITE, 0.95)]),
-        (36, 'shooter', 'c6-b-drive', 0.2, 'c5-good', M['c5-good']['p_rev2'] - 0.2, CAM_MAIN, 'FLYING AT A SHOOTER', 'UNDER CONTROL · A HIGH HAND',
+        (36, 'shooter', 'c6-b-drive', 0.2, 'c5-good', M['c5-good']['p_rev2'] - 0.2, CAM_MAIN, 'FLYING AT A SHOOTER', 'CLOSE OUT SHORT · HIGH HANDS',
          lambda a, b: [ring('X2', a + 0.7, b, RED, 0.9)],
          lambda a, b: [ring('X1', a + 0.5, b, WHITE, 0.95)]),
         (37, 'side', 'c6-f-skip', 0.9, 'rot', m['p_skip'] - 0.4, CAM_MAIN, 'A SLOW WEAK SIDE', 'ROTATE WHILE THE BALL IS IN THE AIR',
@@ -532,8 +526,7 @@ def build(words, voice, music=None):
         rate_b = 0.85
         ptsb = [(a, sb)] + play_at(a + 0.15, sb, min(PL[pb]['duration'], sb + (split - a - 0.15) * rate_b), rate_b)
         add(f'07-m{i + 1}-bad', a, pb, RM(a, split, ptsb), [key(a, cm), key(split, cm)], markers(a, split) + passes(pb, 0, 99, a, split) + ovb(a, split))
-        rg = 0.82 if k == 38 else 0.9     # 9 Dec: the box-out clip ends on the secured rebound, before the outlet is in the air
-        ptsg = [(split, sg)] + play_at(split + 0.1, sg, min(PL[pg]['duration'], sg + (b - split - 0.1) * rg), rg)
+        ptsg = [(split, sg)] + play_at(split + 0.1, sg, min(PL[pg]['duration'], sg + (b - split - 0.1) * 0.9), 0.9)
         add(f'07-m{i + 1}-good', split, pg, RM(split, b, ptsg), [key(split, cm), key(b, cm)], markers(split, b) + passes(pg, sg - 0.05, 99, split, b) + ovg(split, b))
         # 9 Dec owner review: a 2-3 word verdict stamp opens every wrong and every right clip (reusable 'verdict' item);
         # the description caption (bottom) comes in as the stamp lands
@@ -547,7 +540,7 @@ def build(words, voice, music=None):
     mf = M['full']
     item('chapter', t0, Ee(39) + 0.6, n=8, total=8, title='A COMPLETE POSSESSION', sub='at game speed')
     cut['replay'] = r3(S(40) - 0.15)
-    g_go = Ee(39) - 2.35   # 9 Dec: the live possession now ends on the secured rebound
+    g_go = Ee(39) - 2.0
     p_go = max(0.0, mf['end'] - (cut['replay'] - g_go) - 0.6)
     p_go = 0.0
     add('08-live', t0, 'full', RM(t0, cut['replay'], [(t0, 0.0)] + play_at(g_go, 0.0, min(mf['end'], cut['replay'] - g_go), 1.0)),

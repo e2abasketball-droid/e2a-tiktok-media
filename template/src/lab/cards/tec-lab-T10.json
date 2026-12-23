@@ -1,0 +1,33 @@
+{
+ "schema": "e2a.technique/1",
+ "version": 1,
+ "origen": "E2A Innovation Lab B01 (19 Dec 2026), geometría original E2A",
+ "estado": "propuesta",
+ "requiere_codigo": true,
+ "creada": "2026-12-19",
+ "actualizada": "2026-12-19",
+ "componente": "template/src/lab/LabTechniques.tsx (comp LabTechnique, prop technique)",
+ "licencia_recursos": "Solo geometría y tipografías propias/agrupadas (Anton, Inter); jugada propia horns-rp-a-help",
+ "formatos_probados": [
+  "1080x1920"
+ ],
+ "uso_anterior": [],
+ "id": "tec-lab-T10",
+ "nombre": "Rally tipográfico por máscara",
+ "categoria": "texto",
+ "descripcion": "Título de 1-3 palabras: cada palabra sube a través de una máscara y se asienta sin rebote (spring damping 200), 3 fotogramas de desfase; la última palabra en el color de acento.",
+ "parametros": {
+  "text": "<= 3 palabras",
+  "size_px": 110
+ },
+ "restricciones": [
+  "nunca encima de la acción",
+  "una idea por plano"
+ ],
+ "fallo": [
+  "texto que tapa la lectura",
+  "más de 3 palabras"
+ ],
+ "preview": "B_CREATIVE/previews/T10.mp4",
+ "duracion_s": 2.4
+}

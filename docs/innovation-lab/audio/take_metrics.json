@@ -1,0 +1,1344 @@
+{
+ "corpus": "tools/lab/audio/take_corpus.json",
+ "takes": [
+  {
+   "id": "iq01v3",
+   "status": "APPROVED REFERENCE, published (Basketball IQ 01 V3)",
+   "styles": [
+    "curiosity_suspense",
+    "high_energy_social"
+   ],
+   "audio": "template/public/iq01v3/nathaniel-v3-take-raw.mp3",
+   "words": "template/tactical/episodes/iq01v3/iq01v3-voice.words-raw.json",
+   "metrics": {
+    "words": 108,
+    "span_s": 31.84,
+    "wpm": 203.5,
+    "artic_wpm": 251.7,
+    "words_per_sentence": 5.7,
+    "pauses": {
+     "none": {
+      "n": 83,
+      "median_s": 0.06,
+      "p90_s": 0.1
+     },
+     "full_stop": {
+      "n": 16,
+      "median_s": 0.29,
+      "p90_s": 0.37
+     },
+     "comma": {
+      "n": 6,
+      "median_s": 0.31,
+      "p90_s": 0.35
+     },
+     "question": {
+      "n": 2,
+      "median_s": 0.32,
+      "p90_s": 0.32
+     }
+    },
+    "interrupt_frac": 0.024,
+    "pause_share": 0.192,
+    "pitch": {
+     "median_hz": 179.6,
+     "std_st": 4.2,
+     "range_p10_p90_st": 11.41,
+     "voiced_frames": 1752
+    },
+    "endings": {
+     "n": 10,
+     "statement_median_st": -0.28,
+     "question_median_st": -1.7,
+     "exclaim_median_st": null,
+     "falling_frac": 0.5
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 9.13,
+     "std_db": 3.68
+    },
+    "questions": 3,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "iq02",
+   "status": "published (Basketball IQ 02 V2)",
+   "styles": [
+    "curiosity_suspense",
+    "high_energy_social"
+   ],
+   "audio": "template/public/iq02/nathaniel-iq02-take-raw.mp3",
+   "words": "template/tactical/episodes/iq02/iq02.words-raw.json",
+   "metrics": {
+    "words": 67,
+    "span_s": 22.7,
+    "wpm": 177.1,
+    "artic_wpm": 234.5,
+    "words_per_sentence": 4.5,
+    "pauses": {
+     "none": {
+      "n": 50,
+      "median_s": 0.06,
+      "p90_s": 0.102
+     },
+     "exclaim": {
+      "n": 2,
+      "median_s": 0.36,
+      "p90_s": 0.36
+     },
+     "full_stop": {
+      "n": 9,
+      "median_s": 0.32,
+      "p90_s": 0.408
+     },
+     "comma": {
+      "n": 2,
+      "median_s": 0.26,
+      "p90_s": 0.276
+     },
+     "question": {
+      "n": 3,
+      "median_s": 0.34,
+      "p90_s": 0.356
+     }
+    },
+    "interrupt_frac": 0.04,
+    "pause_share": 0.245,
+    "pitch": {
+     "median_hz": 166.9,
+     "std_st": 4.37,
+     "range_p10_p90_st": 12.05,
+     "voiced_frames": 1180
+    },
+    "endings": {
+     "n": 8,
+     "statement_median_st": 0.48,
+     "question_median_st": 2.87,
+     "exclaim_median_st": 0.97,
+     "falling_frac": 0.12
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 7.16,
+     "std_db": 3.0
+    },
+    "questions": 4,
+    "exclaims": 2
+   }
+  },
+  {
+   "id": "shuffle_v2",
+   "status": "published (Shuffle Cut V2)",
+   "styles": [
+    "high_energy_social",
+    "tactical_authority"
+   ],
+   "audio": "template/public/shuffle-v2/nathaniel-shuffle-v2-take-raw.mp3",
+   "words": "template/tactical/episodes/shuffle-v2/shuffle-v2.words-raw.json",
+   "metrics": {
+    "words": 77,
+    "span_s": 26.0,
+    "wpm": 177.7,
+    "artic_wpm": 192.7,
+    "words_per_sentence": 5.5,
+    "pauses": {
+     "none": {
+      "n": 60,
+      "median_s": 0.08,
+      "p90_s": 0.16
+     },
+     "full_stop": {
+      "n": 9,
+      "median_s": 0.2,
+      "p90_s": 0.252
+     },
+     "exclaim": {
+      "n": 4,
+      "median_s": 0.338,
+      "p90_s": 0.664
+     },
+     "comma": {
+      "n": 3,
+      "median_s": 0.08,
+      "p90_s": 0.112
+     }
+    },
+    "interrupt_frac": 0.05,
+    "pause_share": 0.078,
+    "pitch": {
+     "median_hz": 198.9,
+     "std_st": 4.27,
+     "range_p10_p90_st": 11.86,
+     "voiced_frames": 1397
+    },
+    "endings": {
+     "n": 4,
+     "statement_median_st": 0.0,
+     "question_median_st": null,
+     "exclaim_median_st": 4.81,
+     "falling_frac": 0.25
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 12.43,
+     "std_db": 5.62
+    },
+    "questions": 0,
+    "exclaims": 4
+   }
+  },
+  {
+   "id": "z23v2",
+   "status": "2-3 zone V2 take (zone line; publication of this exact take not verified)",
+   "styles": [
+    "tactical_authority"
+   ],
+   "audio": "template/public/z23v2/nathaniel-z23v2-take-raw.mp3",
+   "words": "template/tactical/episodes/z23/v2/z23v2.words-raw.json",
+   "metrics": {
+    "words": 86,
+    "span_s": 31.92,
+    "wpm": 161.7,
+    "artic_wpm": 186.3,
+    "words_per_sentence": 8.6,
+    "pauses": {
+     "none": {
+      "n": 69,
+      "median_s": 0.06,
+      "p90_s": 0.124
+     },
+     "comma": {
+      "n": 7,
+      "median_s": 0.24,
+      "p90_s": 0.272
+     },
+     "full_stop": {
+      "n": 9,
+      "median_s": 0.4,
+      "p90_s": 0.464
+     }
+    },
+    "interrupt_frac": 0.043,
+    "pause_share": 0.132,
+    "pitch": {
+     "median_hz": 149.8,
+     "std_st": 4.3,
+     "range_p10_p90_st": 11.41,
+     "voiced_frames": 1834
+    },
+    "endings": {
+     "n": 7,
+     "statement_median_st": -1.12,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.57
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 9.21,
+     "std_db": 3.96
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "hidden_layup_v4",
+   "status": "Hidden Layup V4 (engine reference lineage)",
+   "styles": [
+    "tactical_authority"
+   ],
+   "audio": "template/public/hidden-layup-v4/nathaniel-hidden-layup-v4-take-raw.mp3",
+   "words": "template/tactical/episodes/hidden-layup-v4/hidden-layup-v4.words-raw.json",
+   "metrics": {
+    "words": 58,
+    "span_s": 20.66,
+    "wpm": 168.4,
+    "artic_wpm": 175.7,
+    "words_per_sentence": 4.8,
+    "pauses": {
+     "none": {
+      "n": 45,
+      "median_s": 0.08,
+      "p90_s": 0.184
+     },
+     "full_stop": {
+      "n": 10,
+      "median_s": 0.237,
+      "p90_s": 0.283
+     },
+     "comma": {
+      "n": 1,
+      "median_s": 0.054,
+      "p90_s": 0.054
+     },
+     "exclaim": {
+      "n": 1,
+      "median_s": 0.28,
+      "p90_s": 0.28
+     }
+    },
+    "interrupt_frac": 0.111,
+    "pause_share": 0.042,
+    "pitch": {
+     "median_hz": 165.8,
+     "std_st": 4.41,
+     "range_p10_p90_st": 11.87,
+     "voiced_frames": 1033
+    },
+    "endings": {
+     "n": 3,
+     "statement_median_st": -5.37,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 1.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 12.02,
+     "std_db": 5.3
+    },
+    "questions": 0,
+    "exclaims": 1
+   }
+  },
+  {
+   "id": "tsz2",
+   "status": "Triple Screen Zone Overload V2",
+   "styles": [
+    "tactical_authority"
+   ],
+   "audio": "template/public/tsz2/nathaniel-tsz2-take-raw.mp3",
+   "words": "template/tactical/episodes/tsz/v2/tsz2.words-raw.json",
+   "metrics": {
+    "words": 107,
+    "span_s": 38.26,
+    "wpm": 167.8,
+    "artic_wpm": 202.3,
+    "words_per_sentence": 7.1,
+    "pauses": {
+     "none": {
+      "n": 86,
+      "median_s": 0.06,
+      "p90_s": 0.12
+     },
+     "question": {
+      "n": 2,
+      "median_s": 0.43,
+      "p90_s": 0.454
+     },
+     "full_stop": {
+      "n": 12,
+      "median_s": 0.34,
+      "p90_s": 0.468
+     },
+     "comma": {
+      "n": 6,
+      "median_s": 0.28,
+      "p90_s": 0.32
+     }
+    },
+    "interrupt_frac": 0.012,
+    "pause_share": 0.17,
+    "pitch": {
+     "median_hz": 163.1,
+     "std_st": 4.53,
+     "range_p10_p90_st": 12.12,
+     "voiced_frames": 2121
+    },
+    "endings": {
+     "n": 9,
+     "statement_median_st": 0.59,
+     "question_median_st": 0.95,
+     "exclaim_median_st": null,
+     "falling_frac": 0.22
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 8.34,
+     "std_db": 4.08
+    },
+    "questions": 2,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "bhbs",
+   "status": "Box Handoff into Back Screen (club example, story element)",
+   "styles": [
+    "tactical_authority",
+    "documentary_storytelling"
+   ],
+   "audio": "template/public/bhbs/nathaniel-bhbs-main-raw.mp3",
+   "words": "template/tactical/episodes/bhbs/voice/bhbs-main.scribe-words.json",
+   "metrics": {
+    "words": 97,
+    "span_s": 33.16,
+    "wpm": 175.5,
+    "artic_wpm": 216.0,
+    "words_per_sentence": 6.1,
+    "pauses": {
+     "none": {
+      "n": 77,
+      "median_s": 0.06,
+      "p90_s": 0.1
+     },
+     "full_stop": {
+      "n": 15,
+      "median_s": 0.32,
+      "p90_s": 0.54
+     },
+     "comma": {
+      "n": 4,
+      "median_s": 0.29,
+      "p90_s": 0.416
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.188,
+    "pitch": {
+     "median_hz": 159.5,
+     "std_st": 4.23,
+     "range_p10_p90_st": 11.21,
+     "voiced_frames": 1816
+    },
+    "endings": {
+     "n": 8,
+     "statement_median_st": 1.15,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.38
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 6.82,
+     "std_db": 2.72
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "lastman_v2",
+   "status": "OWNER-CHOSEN (The Last Man V002, delivered)",
+   "styles": [
+    "curiosity_suspense",
+    "tactical_authority"
+   ],
+   "audio": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/stems/E2A_LastMan_V002_VOICE_take_DRY.wav",
+   "words": "/mnt/project-files/tactical-studio/E2A_THE_LAST_MAN_DEFENSIVE_ROTATIONS/V002/project/words-stt-v2.json",
+   "metrics": {
+    "words": 94,
+    "span_s": 34.58,
+    "wpm": 163.1,
+    "artic_wpm": 206.4,
+    "words_per_sentence": 7.2,
+    "pauses": {
+     "none": {
+      "n": 76,
+      "median_s": 0.06,
+      "p90_s": 0.1
+     },
+     "full_stop": {
+      "n": 11,
+      "median_s": 0.44,
+      "p90_s": 0.521
+     },
+     "comma": {
+      "n": 5,
+      "median_s": 0.32,
+      "p90_s": 0.416
+     },
+     "question": {
+      "n": 1,
+      "median_s": 0.52,
+      "p90_s": 0.52
+     }
+    },
+    "interrupt_frac": 0.039,
+    "pause_share": 0.21,
+    "pitch": {
+     "median_hz": 144.3,
+     "std_st": 4.23,
+     "range_p10_p90_st": 11.39,
+     "voiced_frames": 1797
+    },
+    "endings": {
+     "n": 3,
+     "statement_median_st": 5.89,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 9.64,
+     "std_db": 3.71
+    },
+    "questions": 1,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "pointguard_v2",
+   "status": "The Art of Playing Point Guard V002 (aphoristic, reflective)",
+   "styles": [
+    "documentary_storytelling"
+   ],
+   "audio": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V002/audio/nathaniel_pg2_take_raw.mp3",
+   "words": "/mnt/project-files/tactical-studio/E2A_THE_ART_OF_PLAYING_POINT_GUARD/V002/project/edit-words.json",
+   "metrics": {
+    "words": 73,
+    "span_s": 35.44,
+    "wpm": 123.6,
+    "artic_wpm": 155.9,
+    "words_per_sentence": 3.6,
+    "pauses": {
+     "none": {
+      "n": 48,
+      "median_s": 0.08,
+      "p90_s": 0.16
+     },
+     "full_stop": {
+      "n": 14,
+      "median_s": 0.305,
+      "p90_s": 1.525
+     },
+     "comma": {
+      "n": 5,
+      "median_s": 0.04,
+      "p90_s": 0.176
+     },
+     "question": {
+      "n": 5,
+      "median_s": 0.12,
+      "p90_s": 0.168
+     }
+    },
+    "interrupt_frac": 0.083,
+    "pause_share": 0.207,
+    "pitch": {
+     "median_hz": 159.1,
+     "std_st": 4.59,
+     "range_p10_p90_st": 12.74,
+     "voiced_frames": 1414
+    },
+    "endings": {
+     "n": 10,
+     "statement_median_st": -1.3,
+     "question_median_st": 2.8,
+     "exclaim_median_st": null,
+     "falling_frac": 0.5
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 18.07,
+     "std_db": 15.07
+    },
+    "questions": 5,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "e2al002",
+   "status": "E2A Learn lesson 002 (16:9 course)",
+   "styles": [
+    "educational_clarity"
+   ],
+   "audio": "template/public/e2al002/take-raw.mp3",
+   "words": "template/learn/episodes/E2AL-002/scribe-words.json",
+   "metrics": {
+    "words": 780,
+    "span_s": 296.64,
+    "wpm": 157.8,
+    "artic_wpm": 164.0,
+    "words_per_sentence": 6.3,
+    "pauses": {
+     "none": {
+      "n": 614,
+      "median_s": 0.08,
+      "p90_s": 0.16
+     },
+     "full_stop": {
+      "n": 123,
+      "median_s": 0.08,
+      "p90_s": 0.2
+     },
+     "comma": {
+      "n": 42,
+      "median_s": 0.04,
+      "p90_s": 0.08
+     }
+    },
+    "interrupt_frac": 0.09,
+    "pause_share": 0.038,
+    "pitch": {
+     "median_hz": 140.2,
+     "std_st": 4.11,
+     "range_p10_p90_st": 11.04,
+     "voiced_frames": 15197
+    },
+    "endings": {
+     "n": 65,
+     "statement_median_st": -0.4,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.46
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 11.43,
+     "std_db": 4.87
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "e2al008",
+   "status": "E2A Learn lesson 008",
+   "styles": [
+    "educational_clarity"
+   ],
+   "audio": "template/public/e2al008/take-raw.mp3",
+   "words": "template/learn/episodes/E2AL-008/scribe-words.json",
+   "metrics": {
+    "words": 843,
+    "span_s": 299.12,
+    "wpm": 169.1,
+    "artic_wpm": 174.7,
+    "words_per_sentence": 9.3,
+    "pauses": {
+     "none": {
+      "n": 674,
+      "median_s": 0.08,
+      "p90_s": 0.16
+     },
+     "full_stop": {
+      "n": 90,
+      "median_s": 0.047,
+      "p90_s": 0.15
+     },
+     "comma": {
+      "n": 78,
+      "median_s": 0.054,
+      "p90_s": 0.08
+     }
+    },
+    "interrupt_frac": 0.088,
+    "pause_share": 0.032,
+    "pitch": {
+     "median_hz": 132.8,
+     "std_st": 4.08,
+     "range_p10_p90_st": 10.97,
+     "voiced_frames": 15781
+    },
+    "endings": {
+     "n": 60,
+     "statement_median_st": 0.42,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.32
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 12.16,
+     "std_db": 5.26
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "e2al012",
+   "status": "E2A Learn lesson 012",
+   "styles": [
+    "educational_clarity",
+    "documentary_storytelling"
+   ],
+   "audio": "template/public/e2al012/take-raw.mp3",
+   "words": "template/learn/episodes/E2AL-012/scribe-words.json",
+   "metrics": {
+    "words": 802,
+    "span_s": 314.08,
+    "wpm": 153.2,
+    "artic_wpm": 158.1,
+    "words_per_sentence": 6.0,
+    "pauses": {
+     "none": {
+      "n": 584,
+      "median_s": 0.08,
+      "p90_s": 0.16
+     },
+     "full_stop": {
+      "n": 129,
+      "median_s": 0.12,
+      "p90_s": 0.24
+     },
+     "comma": {
+      "n": 84,
+      "median_s": 0.08,
+      "p90_s": 0.12
+     },
+     "question": {
+      "n": 4,
+      "median_s": 0.1,
+      "p90_s": 0.188
+     }
+    },
+    "interrupt_frac": 0.065,
+    "pause_share": 0.031,
+    "pitch": {
+     "median_hz": 141.5,
+     "std_st": 4.1,
+     "range_p10_p90_st": 10.99,
+     "voiced_frames": 15923
+    },
+    "endings": {
+     "n": 72,
+     "statement_median_st": 0.88,
+     "question_median_st": -2.36,
+     "exclaim_median_st": null,
+     "falling_frac": 0.26
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 11.83,
+     "std_db": 5.45
+    },
+    "questions": 4,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "styles21_tactical_authority",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "tactical_authority"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "tactical_authority",
+   "generation": "0bS6FbWVQrUHCSIyjiQe",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/1_tactical_authority.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/tactical_authority.words.json",
+   "metrics": {
+    "words": 21,
+    "span_s": 7.66,
+    "wpm": 164.5,
+    "artic_wpm": 187.8,
+    "words_per_sentence": 5.2,
+    "pauses": {
+     "none": {
+      "n": 16,
+      "median_s": 0.0,
+      "p90_s": 0.08
+     },
+     "comma": {
+      "n": 1,
+      "median_s": 0.09,
+      "p90_s": 0.09
+     },
+     "full_stop": {
+      "n": 3,
+      "median_s": 0.27,
+      "p90_s": 0.39
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.124,
+    "pitch": {
+     "median_hz": 145.8,
+     "std_st": 3.81,
+     "range_p10_p90_st": 10.19,
+     "voiced_frames": 426
+    },
+    "endings": {
+     "n": 1,
+     "statement_median_st": 3.04,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 5.76,
+     "std_db": 2.74
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "styles21_curiosity_suspense",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "curiosity_suspense"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "curiosity_suspense",
+   "generation": "dg7KTTvCgNLcl7W8o7YV",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/2_curiosity_suspense.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/curiosity_suspense.words.json",
+   "metrics": {
+    "words": 20,
+    "span_s": 7.18,
+    "wpm": 167.1,
+    "artic_wpm": 182.9,
+    "words_per_sentence": 4.0,
+    "pauses": {
+     "none": {
+      "n": 15,
+      "median_s": 0.0,
+      "p90_s": 0.042
+     },
+     "full_stop": {
+      "n": 4,
+      "median_s": 0.245,
+      "p90_s": 0.322
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.086,
+    "pitch": {
+     "median_hz": 158.6,
+     "std_st": 4.56,
+     "range_p10_p90_st": 12.43,
+     "voiced_frames": 393
+    },
+    "endings": {
+     "n": 5,
+     "statement_median_st": 0.02,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 0.4
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 5.64,
+     "std_db": 2.35
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "styles21_documentary_storytelling",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "documentary_storytelling"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "documentary_storytelling",
+   "generation": "PEKaXjcGr70lgeI5I5dj",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/3_documentary_storytelling.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/documentary_storytelling.words.json",
+   "metrics": {
+    "words": 21,
+    "span_s": 7.77,
+    "wpm": 162.2,
+    "artic_wpm": 193.8,
+    "words_per_sentence": 7.0,
+    "pauses": {
+     "none": {
+      "n": 16,
+      "median_s": 0.0,
+      "p90_s": 0.07
+     },
+     "comma": {
+      "n": 2,
+      "median_s": 0.24,
+      "p90_s": 0.312
+     },
+     "full_stop": {
+      "n": 2,
+      "median_s": 0.47,
+      "p90_s": 0.486
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.163,
+    "pitch": {
+     "median_hz": 129.9,
+     "std_st": 4.16,
+     "range_p10_p90_st": 11.89,
+     "voiced_frames": 383
+    },
+    "endings": {
+     "n": 1,
+     "statement_median_st": -4.02,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 1.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 9.5,
+     "std_db": 3.89
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  },
+  {
+   "id": "styles21_high_energy_social",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "high_energy_social"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "high_energy_social",
+   "generation": "ITBqEIILHmTeIlFeCteA",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/4_high_energy_social.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/high_energy_social.words.json",
+   "metrics": {
+    "words": 20,
+    "span_s": 7.21,
+    "wpm": 166.4,
+    "artic_wpm": 172.4,
+    "words_per_sentence": 4.0,
+    "pauses": {
+     "none": {
+      "n": 15,
+      "median_s": 0.0,
+      "p90_s": 0.06
+     },
+     "exclaim": {
+      "n": 1,
+      "median_s": 0.11,
+      "p90_s": 0.11
+     },
+     "full_stop": {
+      "n": 3,
+      "median_s": 0.21,
+      "p90_s": 0.242
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.035,
+    "pitch": {
+     "median_hz": 196.4,
+     "std_st": 3.75,
+     "range_p10_p90_st": 10.08,
+     "voiced_frames": 461
+    },
+    "endings": {
+     "n": 4,
+     "statement_median_st": -1.83,
+     "question_median_st": null,
+     "exclaim_median_st": -0.47,
+     "falling_frac": 0.5
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 4.94,
+     "std_db": 2.45
+    },
+    "questions": 0,
+    "exclaims": 1
+   }
+  },
+  {
+   "id": "styles21_educational_clarity",
+   "status": "REAL Lab take (21 Dec 2026, styles demo; not published)",
+   "styles": [
+    "educational_clarity"
+   ],
+   "real": true,
+   "synthetic": false,
+   "directed_style": "educational_clarity",
+   "generation": "kVc8zB4XzFDP3KuA8TVa",
+   "align_source": "energy_dp_estimate",
+   "use_for_targets": false,
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/5_educational_clarity.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/educational_clarity.words.json",
+   "metrics": {
+    "words": 21,
+    "span_s": 8.58,
+    "wpm": 146.9,
+    "artic_wpm": 171.4,
+    "words_per_sentence": 5.2,
+    "pauses": {
+     "none": {
+      "n": 16,
+      "median_s": 0.0,
+      "p90_s": 0.1
+     },
+     "comma": {
+      "n": 1,
+      "median_s": 0.15,
+      "p90_s": 0.15
+     },
+     "full_stop": {
+      "n": 3,
+      "median_s": 0.39,
+      "p90_s": 0.446
+     }
+    },
+    "interrupt_frac": 0.0,
+    "pause_share": 0.143,
+    "pitch": {
+     "median_hz": 138.0,
+     "std_st": 3.9,
+     "range_p10_p90_st": 10.74,
+     "voiced_frames": 448
+    },
+    "endings": {
+     "n": 2,
+     "statement_median_st": -6.31,
+     "question_median_st": null,
+     "exclaim_median_st": null,
+     "falling_frac": 1.0
+    },
+    "word_level": {
+     "contrast_p90_p10_db": 7.4,
+     "std_db": 2.81
+    },
+    "questions": 0,
+    "exclaims": 0
+   }
+  }
+ ],
+ "styles": {
+  "curiosity_suspense": {
+   "n_takes": 3,
+   "takes": [
+    "iq01v3",
+    "iq02",
+    "lastman_v2"
+   ],
+   "wpm_min_med_max": [
+    163.1,
+    177.1,
+    203.5
+   ],
+   "artic_wpm_min_med_max": [
+    206.4,
+    234.5,
+    251.7
+   ],
+   "words_per_sentence": [
+    4.5,
+    5.7,
+    7.2
+   ],
+   "full_stop_pause_median_s": [
+    0.29,
+    0.32,
+    0.44
+   ],
+   "comma_pause_median_s": [
+    0.26,
+    0.31,
+    0.32
+   ],
+   "question_pause_median_s": [
+    0.32,
+    0.34,
+    0.52
+   ],
+   "pitch_std_st": [
+    4.2,
+    4.23,
+    4.37
+   ],
+   "pitch_range_st": [
+    11.39,
+    11.41,
+    12.05
+   ],
+   "statement_ending_st": [
+    -0.28,
+    0.48,
+    5.89
+   ],
+   "question_ending_st": [
+    -1.7,
+    0.59,
+    2.87
+   ],
+   "word_contrast_db": [
+    7.16,
+    9.13,
+    9.64
+   ],
+   "pause_share": [
+    0.19,
+    0.21,
+    0.24
+   ]
+  },
+  "high_energy_social": {
+   "n_takes": 3,
+   "takes": [
+    "iq01v3",
+    "iq02",
+    "shuffle_v2"
+   ],
+   "wpm_min_med_max": [
+    177.1,
+    177.7,
+    203.5
+   ],
+   "artic_wpm_min_med_max": [
+    192.7,
+    234.5,
+    251.7
+   ],
+   "words_per_sentence": [
+    4.5,
+    5.5,
+    5.7
+   ],
+   "full_stop_pause_median_s": [
+    0.2,
+    0.29,
+    0.32
+   ],
+   "comma_pause_median_s": [
+    0.08,
+    0.26,
+    0.31
+   ],
+   "question_pause_median_s": [
+    0.32,
+    0.33,
+    0.34
+   ],
+   "pitch_std_st": [
+    4.2,
+    4.27,
+    4.37
+   ],
+   "pitch_range_st": [
+    11.41,
+    11.86,
+    12.05
+   ],
+   "statement_ending_st": [
+    -0.28,
+    0.0,
+    0.48
+   ],
+   "question_ending_st": [
+    -1.7,
+    0.59,
+    2.87
+   ],
+   "word_contrast_db": [
+    7.16,
+    9.13,
+    12.43
+   ],
+   "pause_share": [
+    0.08,
+    0.19,
+    0.24
+   ]
+  },
+  "tactical_authority": {
+   "n_takes": 6,
+   "takes": [
+    "shuffle_v2",
+    "z23v2",
+    "hidden_layup_v4",
+    "tsz2",
+    "bhbs",
+    "lastman_v2"
+   ],
+   "wpm_min_med_max": [
+    161.7,
+    168.1,
+    177.7
+   ],
+   "artic_wpm_min_med_max": [
+    175.7,
+    197.5,
+    216.0
+   ],
+   "words_per_sentence": [
+    4.8,
+    6.6,
+    8.6
+   ],
+   "full_stop_pause_median_s": [
+    0.2,
+    0.33,
+    0.44
+   ],
+   "comma_pause_median_s": [
+    0.05,
+    0.26,
+    0.32
+   ],
+   "question_pause_median_s": [
+    0.43,
+    0.47,
+    0.52
+   ],
+   "pitch_std_st": [
+    4.23,
+    4.29,
+    4.53
+   ],
+   "pitch_range_st": [
+    11.21,
+    11.63,
+    12.12
+   ],
+   "statement_ending_st": [
+    -5.37,
+    0.29,
+    5.89
+   ],
+   "question_ending_st": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "word_contrast_db": [
+    6.82,
+    9.43,
+    12.43
+   ],
+   "pause_share": [
+    0.04,
+    0.15,
+    0.21
+   ]
+  },
+  "documentary_storytelling": {
+   "n_takes": 3,
+   "takes": [
+    "bhbs",
+    "pointguard_v2",
+    "e2al012"
+   ],
+   "wpm_min_med_max": [
+    123.6,
+    153.2,
+    175.5
+   ],
+   "artic_wpm_min_med_max": [
+    155.9,
+    158.1,
+    216.0
+   ],
+   "words_per_sentence": [
+    3.6,
+    6.0,
+    6.1
+   ],
+   "full_stop_pause_median_s": [
+    0.12,
+    0.3,
+    0.32
+   ],
+   "comma_pause_median_s": [
+    0.04,
+    0.08,
+    0.29
+   ],
+   "question_pause_median_s": [
+    0.1,
+    0.11,
+    0.12
+   ],
+   "pitch_std_st": [
+    4.1,
+    4.23,
+    4.59
+   ],
+   "pitch_range_st": [
+    10.99,
+    11.21,
+    12.74
+   ],
+   "statement_ending_st": [
+    -1.3,
+    0.88,
+    1.15
+   ],
+   "question_ending_st": [
+    -2.36,
+    0.22,
+    2.8
+   ],
+   "word_contrast_db": [
+    6.82,
+    11.83,
+    18.07
+   ],
+   "pause_share": [
+    0.03,
+    0.19,
+    0.21
+   ]
+  },
+  "educational_clarity": {
+   "n_takes": 3,
+   "takes": [
+    "e2al002",
+    "e2al008",
+    "e2al012"
+   ],
+   "wpm_min_med_max": [
+    153.2,
+    157.8,
+    169.1
+   ],
+   "artic_wpm_min_med_max": [
+    158.1,
+    164.0,
+    174.7
+   ],
+   "words_per_sentence": [
+    6.0,
+    6.3,
+    9.3
+   ],
+   "full_stop_pause_median_s": [
+    0.05,
+    0.08,
+    0.12
+   ],
+   "comma_pause_median_s": [
+    0.04,
+    0.05,
+    0.08
+   ],
+   "question_pause_median_s": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "pitch_std_st": [
+    4.08,
+    4.1,
+    4.11
+   ],
+   "pitch_range_st": [
+    10.97,
+    10.99,
+    11.04
+   ],
+   "statement_ending_st": [
+    -0.4,
+    0.42,
+    0.88
+   ],
+   "question_ending_st": [
+    -2.36,
+    -2.36,
+    -2.36
+   ],
+   "word_contrast_db": [
+    11.43,
+    11.83,
+    12.16
+   ],
+   "pause_share": [
+    0.03,
+    0.03,
+    0.04
+   ]
+  }
+ }
+}
