@@ -174,7 +174,8 @@ Un gesto claro, un balón visible, una frase de dos a cuatro palabras. El títul
 | Portadas con luz real, archivos para otros programas | `tools/gev2/cycles/` | `CYCLES.md` |
 | Control de calidad | `tools/gev2/qc/run.py` | `CAMERA.md` |
 | Comparar con el motor antiguo | `tools/gev2/compare.py` (imágenes), `tools/gev2/compare_numbers.py` (cifras) | `COMPARISON.md` |
-| Jurado a ciegas | `tools/gev2/jury.py`, instrucciones en `kit/jurado.md` | `BENCHMARK_RESULTS.md` §2b |
+| Jurado a ciegas y ficha con sus notas | `tools/gev2/jury.py`, `tools/gev2/matrix_sheet.py`, instrucciones en `kit/jurado.md` | `BENCHMARK_RESULTS.md` §2b |
+| Máscaras de equipos y de jugadores y profundidad, para otro editor | `tools/gev2/passes.py` | `EDIT.md` §6 |
 | Recetas con nombre | `docs/graphics-engine-v2/kit/`, `tools/gev2/kit.py` | esta |
 | Piezas de la noche | `tools/gev2/pieces/` | apartado 8 |
 | Licencias de lo que no es nuestro | - | `LICENSES.md` |
@@ -183,8 +184,8 @@ Un gesto claro, un balón visible, una frase de dos a cuatro palabras. El títul
 ```bash
 OMP_NUM_THREADS=1 python3 -m pytest tools/tests -q -k gev2                       # desde la raíz; 1,5 a 2 minutos. Por partes: -k "gev2 and (ball or look)"
 cd template && npx tsc --noEmit -p .                                             # 0 errores
-for f in scripts/test-gev2-cam.mts src/gev2/edit/edit.test.mts src/gev2/vfx/vfx.test.ts scripts/test-gev2-athletes.mjs; do
-  node --experimental-strip-types --no-warnings --import ../tools/lab/ball/json_hook.mjs --test $f | grep -E "^# (pass|fail)"; done      # 17, 15, 11 y 6; la de cámaras tarda más de un minuto
+for f in scripts/test-gev2-cam.mts src/gev2/edit/edit.test.mts src/gev2/vfx/vfx.test.ts scripts/test-gev2-athletes.mjs scripts/test-gev2-stands.mjs; do
+  node --experimental-strip-types --no-warnings --import ../tools/lab/ball/json_hook.mjs --test $f | grep -E "^# (pass|fail)"; done      # 25, 16, 12, 6 y 5; la de cámaras tarda más de un minuto
 ```
 
 ## 6. Qué NO hacer

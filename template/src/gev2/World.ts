@@ -23,7 +23,7 @@ import {kitOf} from './kits';
 import {buildEnv, buildLights, lightOf} from './lights';
 import type {LightPreset} from './lights';
 import {GRADES, Pipeline, TIERS} from './post';
-import type {Grade} from './post';
+import type {Grade, PassName} from './post';
 import {LATE, NOISE, patch, rep, SHADOW, smooth} from './shader';
 import type {Style, StyleName} from './styles';
 import {styleOf} from './styles';
@@ -67,8 +67,8 @@ export type Gev2Spec = VfxSpec & {
   boards?: number;
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
   profile?: boolean;
-  /** 'mask' = flat colours per team, ball and floor instead of the picture (tools/gev2/legibility.py) */
-  debug?: 'mask';
+  /** another picture of the same moment instead of the film: 'team', 'id', 'depth' for compositing (tools/gev2/passes.py), 'mask' for measuring (tools/gev2/legibility.py) */
+  debug?: PassName;
 };
 export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel; extras?: THREE.Group}>};
 
@@ -333,7 +333,7 @@ export class World {
     BODY.uFill.value = (this.light.body ?? 1) * this.bodyNow;
     BODY.uBounce.value.copy(this.bounce).multiplyScalar(this.keyNow);
     const {t, k} = this.pose(clip);
-    if (spec.debug === 'mask') return this.pipe.mask(this.scene, this.camera, Object.entries(this.athletes).map(([id, a]) => ({obj: a.obj, team: this.anim.players[id].team})), this.ball, this.court.mesh);
+    if (spec.debug) return this.pipe.mask(this.scene, this.camera, Object.entries(this.athletes).map(([id, a]) => ({id, obj: a.obj, team: this.anim.players[id].team})), this.ball, this.court.mesh, spec.debug);
     const tP = performance.now();
     // floor projection layer
     const yaw = (Math.atan2(k.target[0] - k.pos[0], k.pos[1] - k.target[1]) * 180) / Math.PI;

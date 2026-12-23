@@ -50,6 +50,11 @@ export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; co
   /** called for each sub-frame with the time offset in -0.5..0.5 of the shutter; CINEMATIC_GL only */
   sub?: (offset: number) => void};
 
+/** what a frame shows instead of the picture; 'mask' belongs to legibility.py, the others are for compositing (EDIT.md) */
+export type PassName = 'mask' | 'team' | 'id' | 'depth';
+export const DEPTH_REACH = 40;
+export const PLAYER_ID: Record<string, [number, number, number]> = {O1: [1, 0, 0], O2: [1, 0.5, 0], O3: [1, 1, 0], O4: [1, 0, 0.5], O5: [1, 0.5, 1], X1: [0, 0, 1], X2: [0, 0.5, 1], X3: [0, 1, 1], X4: [0, 1, 0], X5: [0.5, 0, 1]};
+
 export class Pipeline {
   private q = new FullScreenQuad();
   private beauty: THREE.WebGLRenderTarget;
@@ -63,6 +68,7 @@ export class Pipeline {
   private up: THREE.WebGLRenderTarget[] = [];
   private ao: any;
   private mirror = new THREE.PerspectiveCamera();
+  private mDepth?: THREE.ShaderMaterial;
   private mBlur; private mDown; private mUp; private mDof; private mFill; private mOut; private mAcc;
   constructor(private gl: THREE.WebGLRenderer, private w: number, private h: number, readonly tier: Tier) {
     const W = Math.round(w * tier.ss), H = Math.round(h * tier.ss);
@@ -235,17 +241,20 @@ export class Pipeline {
     this.mark('ao');
   }
 
-  /** measuring frame for tools/gev2/legibility.py: flat colours, no light. red = attack, green = defence (cloth 255, digits + blue 255, body
+  /** pictures for another program instead of the film, same camera and same second (tools/gev2/passes.py writes the edit):
+   *  'team' = red attack, green defence, blue ball; 'id' = one flat colour per player (PLAYER_ID), ball white; 'depth' = white at the lens, black at DEPTH_REACH metres.
+   *  'mask' = measuring frame for tools/gev2/legibility.py: flat colours, no light. red = attack, green = defence (cloth 255, digits + blue 255, body
    *  128), blue = ball, floor blue 64, rest black. Kits must be the two mask kits (kits.ts) so that the digits can be told apart */
-  mask(scene: THREE.Scene, camera: THREE.PerspectiveCamera, teams: {obj: THREE.Object3D; team: 'O' | 'X'}[], ball: THREE.Object3D, floor: THREE.Object3D) {
+  mask(scene: THREE.Scene, camera: THREE.PerspectiveCamera, teams: {id: string; obj: THREE.Object3D; team: 'O' | 'X'}[], ball: THREE.Object3D, floor: THREE.Object3D, kind: PassName = 'mask') {
     const {gl} = this, flat = (r: number, g: number, b: number, map?: THREE.Texture | null) => { const m = new THREE.MeshBasicMaterial({side: THREE.DoubleSide, map: map ?? null}); m.color.setRGB(r, g, b, THREE.LinearSRGBColorSpace); return m; };
     const black = flat(0, 0, 0), keep = new Map<THREE.Object3D, THREE.Mesh['material']>(), vis = new Map<THREE.Object3D, boolean>();
     const put = (o: THREE.Object3D, f: (m: THREE.Mesh) => THREE.Material) => o.traverse((x) => { const m = x as THREE.Mesh; if (!m.isMesh) return; if (!keep.has(m)) keep.set(m, m.material); m.material = f(m); });
     put(scene, () => black);
     scene.traverse((x) => { const m = keep.get(x) as THREE.Material | undefined; if (m && !Array.isArray(m) && (m.transparent || m.depthWrite === false)) { vis.set(x, x.visible); x.visible = false; } });
-    for (const t of teams) put(t.obj, (m) => { const old = keep.get(m) as THREE.MeshStandardMaterial; const cloth = /jersey|shorts/i.test(old.name); return cloth && old.map ? flat(1, 1, 1, old.map) : t.team === 'O' ? flat(0.5, 0, 0) : flat(0, 0.5, 0); });
-    put(ball, () => flat(0, 0, 1));
-    put(floor, () => flat(0, 0, 0.25));
+    const whole = (t: {id: string; team: 'O' | 'X'}) => kind === 'id' ? flat(...PLAYER_ID[t.id] ?? [1, 1, 1]) : t.team === 'O' ? flat(1, 0, 0) : flat(0, 1, 0);
+    for (const t of teams) if (kind !== 'mask') { const one = whole(t); put(t.obj, () => one); } else put(t.obj, (m) => { const old = keep.get(m) as THREE.MeshStandardMaterial; const cloth = /jersey|shorts/i.test(old.name); return cloth && old.map ? flat(1, 1, 1, old.map) : t.team === 'O' ? flat(0.5, 0, 0) : flat(0, 0.5, 0); });
+    put(ball, () => (kind === 'id' ? flat(1, 1, 1) : flat(0, 0, 1)));
+    if (kind === 'mask') put(floor, () => flat(0, 0, 0.25));
     gl.toneMapping = THREE.NoToneMapping;
     gl.outputColorSpace = THREE.LinearSRGBColorSpace;
     const env = scene.environment, sh = gl.shadowMap.enabled;
@@ -255,11 +264,19 @@ export class Pipeline {
     gl.setClearColor(0x000000, 1);
     gl.clear();
     gl.render(scene, camera);
-    this.mAcc.blending = THREE.NoBlending;
-    (this.mAcc.uniforms as any).t.value = this.beauty.texture;
-    (this.mAcc.uniforms as any).k.value = 1;
-    this.pass(this.mAcc, null);
-    this.mAcc.blending = THREE.CustomBlending;
+    if (kind === 'depth') {
+      const z = (this.mDepth ??= mat(`uniform sampler2D d; uniform float near, far, reach;
+        void main(){ float n = texture2D(d, vUv).r * 2.0 - 1.0, z = 2.0 * near * far / (far + near - n * (far - near)); gl_FragColor = vec4(vec3(clamp(1.0 - z / reach, 0.0, 1.0)), 1.0); }`,
+        {d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, reach: {value: DEPTH_REACH}}));
+      z.uniforms.near.value = camera.near; z.uniforms.far.value = camera.far;
+      this.pass(z, null);
+    } else {
+      this.mAcc.blending = THREE.NoBlending;
+      (this.mAcc.uniforms as any).t.value = this.beauty.texture;
+      (this.mAcc.uniforms as any).k.value = 1;
+      this.pass(this.mAcc, null);
+      this.mAcc.blending = THREE.CustomBlending;
+    }
     scene.environment = env;
     gl.shadowMap.enabled = sh;
     keep.forEach((m, o) => { (o as THREE.Mesh).material = m; });

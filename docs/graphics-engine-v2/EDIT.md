@@ -179,6 +179,15 @@ pictures and in full; every run uses the pictures of the one before. Sound: stem
 A long queue: put slots into it first and decide late. `tools/gev2/lock.sh node scripts/gev2-export.mjs --worker job.json` reads `job.json` when its turn comes; with `sets` = [[frames], [frames], ...] it renders the
 first list that has missing pictures (most important first), with `until` = milliseconds it leaves at once when it is too late. Start it detached (`setsid nohup ... &`): a slot that belongs to a job with a time limit is lost with it.
 
+**Passes for another editor.** `python3 tools/gev2/passes.py edit.json out_dir` writes the same edit three more times, with the same shots, cameras and seconds: `team` (attack in the red channel, defence in green, ball in blue),
+`id` (one flat colour per player, `PLAYER_ID` in `post.ts`, ball white) and `depth` (white at the lens, black at 40 m). Export them like a film; frame n of a pass is frame n of the film. The bundle must be newer than 23 Dec, 09:36 UTC.
+A pass costs less than the film: one drawing of the scene, no shadows, mirror, ambient occlusion or lens blur.
+Good for a word behind a player, another grade for one team or blur by distance in a program that cannot run this engine. What we decided not to separate, and why:
+- *Tactical graphics*: they are painted in the hall. The wood darkens under them, players cover them and the floor mirrors them; as a layer of their own they would lose all three.
+- *Shadows and light* (emission): the finished picture is not a sum of layers here (lens blur, bloom and tone curve come last), so adding a shadow layer back does not give the same image. To change the light, change `light` in the edit.
+- *Words*: they are a layer already (`"layers": []` exports the film without them), and after a change only the frames that show them are drawn again.
+For a still that goes to a compositor use Cycles: `render.py --plate` writes the linear picture (32 bit), the depth and the player index (`CYCLES.md`).
+
 **A film that is cut on music** is written in beats: `tools/gev2/pieces/beatfilm.py` (shots with beats and marks of the play, cameras that say WHAT must be in the picture, bars of the music in any order, one
 segment in several worlds, effects from events). Example: `tools/gev2/pieces/showcase.py`.
 

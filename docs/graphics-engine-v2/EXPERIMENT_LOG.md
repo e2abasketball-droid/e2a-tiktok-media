@@ -12,7 +12,7 @@
 - Un cambio de un número que nadie miró **no** es un experimento y no se cuenta.
 - *Ola 3*: las filas que nombran una rama `gev2/w3-...` salen de la guía de esa rama tal como estaba a las 05:46 UTC del 23 de diciembre, no de una prueba repetida aquí, salvo donde se dice.
 - *Ola 4* (06:26 a 07:40 UTC): filas de los informes finales de sus siete líneas; las imágenes están en `/tmp/gev2/out/w4<línea>/`. Las filas cuya prueba es "informe de la línea" son cosas que alguien probó, vio fallar y no guardó en imagen.
-- *Después del jurado* (09:07 a 09:22 UTC): MOV-48 a MOV-50, CAM-31, TRN-17, TRN-18, QC-16 y QC-17. Son las correcciones de las versiones V002.
+- *Después del jurado* (09:07 a 09:22 UTC): MOV-48 a MOV-50, CAM-31, TRN-17, TRN-18, QC-16 y QC-17. Son las correcciones de las versiones V002. QC-18 es de las 09:45.
 
 ## Cuántas pruebas hay, contadas sin adornos
 | Grupo | Objetivo del propietario | Filas aquí | Variantes distintas vistas en imagen | Aprobado para continuar | Prometedor | Necesita mejoras | Descartado | Bloqueado |
@@ -27,9 +27,9 @@
 | MOV · movimiento corporal | 15 | 50 | ver filas | 21 | 5 | 3 | 20 | 1 |
 | BAL · física del balón | 15 | 19 | ver filas | 14 | 0 | 1 | 3 | 1 |
 | TRN · transiciones | 12 | 18 | 14 transiciones | 8 | 8 | 1 | 1 | 0 |
-| QC · control y herramientas | - | 17 | ver filas | 17 | 0 | 0 | 0 | 0 |
+| QC · control y herramientas | - | 18 | ver filas | 17 | 1 | 0 | 0 | 0 |
 | CYC · Cycles y Unreal | - | 12 | ver filas | 4 | 3 | 1 | 2 | 2 |
-| **Total** | **124** | **292** | | **136** | **47** | **22** | **82** | **5** |
+| **Total** | **124** | **293** | | **136** | **48** | **22** | **82** | **5** |
 
 Los diez grupos del propietario tienen al menos tantas filas como pedía. Honestidad sobre lo que falta:
 - **Las 14 luces, los 11 estilos, las 10 maderas y los 10 tratamientos de color tienen números.** Luces y estilos se midieron dos veces: la segunda, con la ropa definitiva (`LOOK.md` §6 y §8). Las filas de abajo guardan los primeros números.
@@ -379,6 +379,7 @@ Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s 
 | QC-15 | avisar cuando una comparación usa imágenes viejas | `compare.py` compara la jugada guardada con la actual (`stale`) | - | detectó 110 imágenes del motor antiguo de la jugada anterior | - | Aprobado para continuar | `a3c3bbf` |
 | QC-16 | jurado a ciegas | `jury.py`: tres agentes de IA, cuatro vídeos sin nombre y 42 parejas de imágenes | encontró más de una docena de errores que ningún control automático ve (contradicciones entre texto e imagen, espejos, saltos repetidos); siete están corregidos en las V002 | notas 6,65 / 6,07 / 6,23 frente a 4,88; en las 42 parejas ganó lo nuevo | miran fotogramas, no movimiento; unos 794.000 tokens | Aprobado para continuar | `0971d51` |
 | QC-17 | saber qué fotogramas hay que repetir cuando se recalcula una jugada | `redraw.py` mira los dos cuerpos con la cámara de cada fotograma | - | 0,4 s por película; 258 de 510 en Cinematic y 257 de 540 en Signature | el exportador solo ve cambios en el montaje | Aprobado para continuar | `a341fda` |
+| QC-18 | pases de render para otro editor (equipos, un color por jugador, profundidad) | `passes.py` escribe el mismo montaje con otro dibujo: misma cámara, mismo segundo | siluetas limpias, también cuando un jugador tapa a otro | los tres pases coinciden con la película en el fotograma comprobado; una sola pasada de dibujo, sin sombras, espejo ni desenfoque | los gráficos tácticos, las sombras y la luz no se separan: viven dentro de la imagen (`EDIT.md` §6). Ninguna pieza de la noche los usa todavía | Prometedor | `pases_de_render.jpg` |
 
 ## CYC · Cycles (render de fotografía) y Unreal
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
