@@ -96,7 +96,7 @@ def stances(heel, ball, fps=FPS):
     return out
 
 
-def pin(rig, qc, hips, sc, lo=PIN_MIN, iters=3, ramp=6, keep=None):
+def pin(rig, qc, hips, sc, lo=PIN_MIN, iters=5, ramp=6, keep=None):
     """removes the drift of planted feet; keep (n,) bool: frames not to touch (planned whole-body windows). Returns qc and the list of fixes"""
     n = len(qc)
     fixed = []
