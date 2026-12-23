@@ -175,8 +175,8 @@ def duck(rig, qc, hips, sc, t0, away, near, deg=24.0, turn=32.0, sink=0.10, keep
     P0 = fk(rig, qc, hips, sc)
     y = yaw_of(qc[:, 0])
     left = np.stack([-np.sin(y), np.cos(y), np.zeros(n)], -1)
-    want = (np.arctan2(away[1], away[0]) - yaw_of(qc[:, IX['chest']]) + np.pi) % (2 * np.pi) - np.pi
-    a = twist_room(qc, np.clip(want, -np.radians(turn), np.radians(turn))) * w
+    want = float((np.arctan2(away[1], away[0]) - yaw_of(qc[t0:t0 + 1, IX['chest']])[0] + np.pi) % (2 * np.pi) - np.pi)      # one way for the whole move
+    a = twist_room(qc, np.full(n, np.clip(want, -np.radians(turn), np.radians(turn)))) * w
     qc = turn_trunk(qc, qmul(qz(gauss(a[:, None], 4)[:, 0]), axang(left, np.radians(deg) * w)))
     hips = hips.copy()
     hips[:, 2] -= sink * sc * w
