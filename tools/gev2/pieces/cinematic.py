@@ -621,7 +621,7 @@ def story_pass(S, r):
     k = 1 if S.at(sh, 'pelvis', rel)[0] > 0 else -1  # corner on the right or on the left
     b1, t1 = (28, ps['t1'] + 0.02) if scr else (26, ps['t1'] - 0.35)            # no screen in the play: the pass arrives in this shot
     out += [
-        jumper(S, sh, rel, (b1, 32), [(b1, t1), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 4.2), fov=46, z=0.66, aim=0.35 * k, tilt=0.36, text=[(28.8, 31.6, 'The corner is open.')]),
+        jumper(S, sh, rel, (b1, 32), [(b1, t1), (30.5, rel), (32, rel + 0.33)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 4.2), fov=46, z=0.66, aim=0.42 * k, tilt=0.42, text=[(28.8, 31.6, 'The corner is open.')]),
         net(S, sh, r['make'], rel, (32, 33.5)),
         picture(S, sh, rel, (33.5, 35.7), off=48 * k, sound=[('shutter_a', 33.5, -12)]),
     ]
@@ -639,7 +639,7 @@ def sounds(shots):
     return out
 
 
-# SHUTTER: which pictures gain from a true shutter (tier CINEMATIC_GL, 7-8 s per frame). Measured on the screen at 1080 px: the ball falls 98 px per frame through the net, hands and ball leave with 50 to 150 px after the
+# SHUTTER: which pictures gain from a true shutter (tier CINEMATIC_GL, 7-8 s per frame). Measured on the screen at 1080 px: the ball falls 98 px per frame through the net, hands and ball leave with 50 to 160 px after the
 # release, legs and ball of the drive move 26 to 85 px. Everything else is slow motion (2 to 13 px) or stands. gev2-iso: 25 + 19 + 20 = 64 pictures, about 8 minutes. (shot, beat from which it matters or None)
 SPEED = {'drive': None, 'jump shot': 30.5, 'net': None}
 
