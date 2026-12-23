@@ -239,12 +239,15 @@ def catch_give(A, frames=GIVE):
             if s not in (touch[c] or ''):
                 continue
             h = hands(A, pid)[s]
-            k0 = c - frames
-            q = np.arange(k0, c + 1)
-            v0, v1 = h.palm[k0] - h.palm[k0 - 1], (X[c] - X[c - 1]) * GO_WITH
-            path = hermite(h.palm[k0], v0, h.palm[c], v1, float(frames), (q - k0).astype(float))      # the palm arrives going with the ball
-            L = np.linalg.norm(path - X[q], axis=1)
-            if (L[:-1] < HOLD - 0.002).any():                         # the ball would reach this palm before the catch: that hand stays as it was (not solved yet)
+            for go, fr in ((GO_WITH, frames), (0.8, frames), (1.0, frames), (1.0, int(1.6 * frames))):     # a palm that faces the coming ball goes back with it faster and longer
+                k0 = c - fr
+                q = np.arange(k0, c + 1)
+                v0, v1 = h.palm[k0] - h.palm[k0 - 1], (X[c] - X[c - 1]) * go
+                path = hermite(h.palm[k0], v0, h.palm[c], v1, float(fr), (q - k0).astype(float))      # the palm arrives going with the ball
+                L = np.linalg.norm(path - X[q], axis=1)
+                if not (L[:-1] < HOLD - 0.002).any():
+                    break
+            else:                                                     # the ball would reach this palm before the catch whatever it does: the hand stays as it was
                 out[f'{pid}.{s}@{c}'] = 'kept'
                 continue
             d = path - X[q]
