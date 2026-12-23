@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""Hands and shoes stay outside of the other players: last look at all pairs of bodies, after the ball is fitted to the hands.
+
+    python3 tools/gev2/motion/contacts.py --anim x.anim.json [--out y.anim.json] [--report r.json]      (default: writes into the same file)
+
+Arms  a forearm or a hand that is inside another body moves out of it, the shortest way, over about a quarter of a second (elbow by two-bone
+      IK, the hand keeps its direction). What is left is a legal light contact: LIGHT metres. Hands on the ball never move.
+Feet  two shoes in the same place: the foot that swings passes beside the planted one; of two planted feet the one that arrives later stands
+      a little further out, for its whole stance, so nothing slides.
+Toes  that snap flat in one frame at a landing take 0.1 s.
+Pelvis, trunk, ball and every mark of the play stay where they are.
+"""
+import argparse
+import json
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', 'ball'))]
+from anim import Anim, Rig, qconj, qmul, qnorm, qrot  # noqa: E402
+from behave import arm_ik, leg_ik  # noqa: E402
+from common import capsules, refresh_arm_morphs  # noqa: E402
+from engine import IX, fk  # noqa: E402
+from layers import soften_arms  # noqa: E402
+from mx import gauss, rotvec, smooth01, unit, yaw_of  # noqa: E402
+
+FPS = 60
+LIGHT = {'trunk': 0.012, 'head': 0.0, 'thigh': 0.02, 'shin': 0.03, 'upperarm': 0.03, 'forearm': 0.03, 'hand': 0.03}   # m a hand may be inside
+WIDTH, SIGMA = 8, 4.0         # frames: a push is held this long to both sides, then smoothed
+ROUNDS = 8
+SHOE = 0.052                  # m: half the width of a shoe (the capsules of the judge are 0.045)
+MAXPUSH = 0.55               # m, and never past the place where the hand is at rest in front of the own ribs
+
+
+def kind(name):
+    return name.rstrip('LR') if name not in ('trunk', 'head') else name
+
+
+def seg(P, a, b):
+    d = b - a
+    u = np.clip(((P - a) * d).sum(-1) / np.maximum((d * d).sum(-1), 1e-12), 0, 1)
+    q = a + d * u[..., None]
+    v = P - q
+    return np.linalg.norm(v, axis=-1), v
+
+
+def envelope(lam):
+    """length of the push (n,): smooth in time and never shorter than what one frame needs"""
+    d = lam.copy()
+    for k in range(1, WIDTH + 1):
+        d[k:] = np.maximum(d[k:], lam[:-k])
+        d[:-k] = np.maximum(d[:-k], lam[k:])
+    return gauss(d[:, None], SIGMA)
+
+
+def arm_points(rig, qc, hips, sc, s):
+    P = fk(rig, qc, hips, sc)
+    fr = rig.fingers[s]
+    h = IX[f'hand.{s}']
+    at = lambda x: P[:, h] + qrot(qc[:, h], np.broadcast_to((np.asarray(x) - rig.head[h]) * sc, (len(qc), 3)))      # noqa: E731
+    e, w = P[:, IX[f'forearm.{s}']], P[:, h]
+    return np.stack([e, e + (w - e) / 3, e + (w - e) * 2 / 3, w, at(fr['palm']), at(fr['T'])], 1), np.array([0.045, 0.04, 0.038, 0.035, 0.03, 0.022]) * sc, P
+
+
+def on_ball(A, pid, n):
+    """(n, 2) weights 1 = this hand is on the ball (with some frames to both sides)"""
+    X = A.ball.pos
+    J = A.joints(pid)
+    out = np.zeros((n, 2))
+    for k, s in enumerate('LR'):
+        c = np.linalg.norm(J['palm' + s] - X, axis=1) < 0.19
+        e = c.astype(float)
+        for d in range(1, 10):
+            e[d:] = np.maximum(e[d:], c[:-d])
+            e[:-d] = np.maximum(e[:-d], c[d:])
+        out[:, k] = np.clip(gauss(e[:, None], 2.5)[:, 0], 0, 1)
+    return out
+
+
+def arms(A):
+    n = A.n
+    S = {}
+    for pid, p in A.players.items():
+        rig = Rig.get(p.rig)
+        S[pid] = dict(rig=rig, qc=qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape)), push=np.zeros((2, n, 3)), ball=on_ball(A, pid, n), hit=set())
+        y = gauss(np.unwrap(yaw_of(S[pid]['qc'][:, IX['chest']]))[:, None], 6)[:, 0]
+        S[pid]['fwd'], S[pid]['left'] = np.stack([np.cos(y), np.sin(y), 0 * y], 1), np.stack([-np.sin(y), np.cos(y), 0 * y], 1)
+    q0 = {k: v['qc'].copy() for k, v in S.items()}
+    ids = list(A.players)
+    near = {(i, j): np.linalg.norm(A.players[i].hips[:, :2] - A.players[j].hips[:, :2], axis=1) < 1.7 for i in ids for j in ids if i != j}
+    for it in range(ROUNDS):
+        C = {k: capsules(A, k) for k in ids}
+        moved = 0.0
+        for i in ids:
+            p, st = A.players[i], S[i]
+            foes = [j for j in ids if j != i and near[i, j].any()]
+            if not foes:
+                continue
+            for k, s in enumerate('LR'):
+                pts, rad, P = arm_points(st['rig'], st['qc'], p.hips, p.sc, s)
+                sh = P[:, IX[f'upperarm.{s}']]
+                cand, bm = [], np.zeros(n)
+                for j in foes:
+                    m = np.where(near[i, j] & (st['ball'][:, k] < 0.5))[0]
+                    if not len(m):
+                        continue
+                    for name, a, b, r in C[j]:
+                        kd = kind(name)
+                        if kd not in LIGHT:
+                            continue
+                        R = r + rad - LIGHT[kd]
+                        d, v = seg(pts[m], a[m][:, None], b[m][:, None])
+                        x = (R[None] - d).argmax(1)
+                        dm = R[x] - d[np.arange(len(m)), x]
+                        g = np.where(dm > 0)[0]
+                        if len(g):
+                            vv = v[g, x[g]]
+                            ax = unit(b[m[g]] - a[m[g]])
+                            cand.append((m[g], vv, ax, R[x[g]], dm[g]))
+                            bm[m[g]] = np.maximum(bm[m[g]], dm[g])
+                # the way out: back to the own body (hands in front of the ribs), a little along the surface normal of the other one
+                lam, nrm = np.zeros(n), np.zeros((n, 3))
+                for m, vv, ax, R, dm in cand:
+                    nrm[m] += unit(vv) * dm[:, None]
+                home = sh + (0.26 * st['fwd'] + 0.05 * (1 if s == 'L' else -1) * st['left']) * p.sc - [0, 0, 0.30 * p.sc] - pts[:, 3]
+                U = unit(gauss(unit(home) + 0.6 * unit(gauss(nrm, 5) + 1e-9), 3) + 1e-9)
+                if cand:
+                    for m, vv, ax, R, dm in cand:
+                        w = U[m] - ax * (U[m] * ax).sum(1, keepdims=True)          # what moves it away from the axis of the capsule
+                        c = np.maximum(np.linalg.norm(w, axis=1), 0.35)
+                        w = w / c[:, None]
+                        z = (vv * w).sum(1)
+                        lam[m] = np.maximum(lam[m], (-z + np.sqrt(np.maximum(z * z + R * R - (vv * vv).sum(1), 0))) / c)
+                if bm.max() < 0.003:
+                    continue
+                moved = max(moved, float(bm.max()))
+                st['push'][k] += U * envelope(np.minimum(lam, 0.15)) * (1 - st['ball'][:, k:k + 1])
+                L = np.linalg.norm(st['push'][k], axis=1, keepdims=True)
+                if it == 0:
+                    st['max'] = st.get('max', {})
+                    st['max'][k] = np.clip(gauss(np.linalg.norm(home, axis=1, keepdims=True), 4) + 0.06, 0.10, MAXPUSH)
+                st['push'][k] *= np.minimum(1, st['max'].get(k, 0.3) / np.maximum(L, 1e-6))
+                st['hit'].add(s)
+            if st['hit']:
+                qc = q0[i].copy()
+                for k, s in enumerate('LR'):
+                    if s not in st['hit']:
+                        continue
+                    pu = st['push'][k]
+                    w = smooth01(np.linalg.norm(pu, axis=1) / 0.01)
+                    pts, _, P = arm_points(st['rig'], q0[i], p.hips, p.sc, s)
+                    pole = unit(pts[:, 0] + 0.7 * pu - 0.5 * (P[:, IX[f'upperarm.{s}']] + pts[:, 3] + pu) + 1e-9)
+                    qc = arm_ik(st['rig'], qc, p.hips, p.sc, s, palm_at(st['rig'], q0[i], P, p.sc, s) + pu, q0[i][:, IX[f'hand.{s}']], w, None, pole, w)[0]
+                    for b in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):       # untouched frames stay bit for bit
+                        z = IX[f'{b}.{s}']
+                        qc[w <= 0, z] = q0[i][w <= 0, z]
+                st['qc'] = qc
+                p.q = qmul(qc, np.broadcast_to(st['rig'].R, qc.shape))
+        if moved < 0.004:
+            break
+    rep = []
+    for i in ids:
+        if S[i]['hit']:
+            p, st = A.players[i], S[i]
+            hit = np.max([np.linalg.norm(st['push'][k], axis=1) for k in (0, 1)], 0) > 0        # an arm that has to hurry takes its time
+            soft = soften_arms(st['qc'], np.maximum(st['ball'], 1.0 - gauss(hit.astype(float)[:, None], 6).clip(0, 1)))
+            ch = np.abs(soft - st['qc']).reshape(n, -1).max(1) > 1e-7
+            p.q[ch] = qmul(soft, np.broadcast_to(st['rig'].R, soft.shape))[ch]
+            refresh_arm_morphs(A, i)
+            for k, s in enumerate('LR'):
+                m = np.linalg.norm(S[i]['push'][k], axis=1)
+                f = 0
+                while f < n:
+                    if m[f] > 0.01:
+                        g = f
+                        while g < n and m[g] > 0.01:
+                            g += 1
+                        rep.append({'who': i, 'hand': s, 't': [round(f / FPS, 2), round(g / FPS, 2)], 'push': round(float(m[f:g].max()), 3)})
+                        f = g
+                    f += 1
+    return rep
+
+
+def palm_at(rig, qc, P, sc, s):
+    h = IX[f'hand.{s}']
+    return P[:, h] + qrot(qc[:, h], np.broadcast_to((np.asarray(rig.fingers[s]['palm']) - rig.head[h]) * sc, (len(qc), 3)))
+
+
+def soles(A, pid):
+    J = A.joints(pid)
+    r = {s: (J['heel' + s], J['toe' + s]) for s in 'LR'}
+    p = A.players[pid]
+    rig = Rig.get(p.rig)
+    H = rig.fk(p.q, p.hips, p.sc)
+    for s in 'LR':
+        r[s] = (rig.point(p.q, H, p.sc, f'foot.{s}', rig.restJoints[f'heel{s}'] + [0, -0.03, 0.04]), rig.point(p.q, H, p.sc, f'foot.{s}', rig.restJoints[f'toe{s}']))
+    return r
+
+
+def seg2(p1, q1, p2, q2):
+    """closest points of two segments, frame by frame (sampled: a shoe is short)"""
+    u = np.linspace(0, 1, 9)
+    a = p1[:, None] + (q1 - p1)[:, None] * u[None, :, None]
+    b = p2[:, None] + (q2 - p2)[:, None] * u[None, :, None]
+    d = np.linalg.norm(a[:, :, None] - b[:, None], axis=-1).reshape(len(p1), -1)
+    k = d.argmin(1)
+    i = np.arange(len(p1))
+    return d[i, k], a[i, k // 9] - b[i, k % 9]
+
+
+def stances(sup):
+    out, f, n = [], 0, len(sup)
+    while f < n:
+        if sup[f] > 0.5:
+            g = f
+            while g < n and sup[g] > 0.5:
+                g += 1
+            out.append((f, g))
+            f = g
+        f += 1
+    return out
+
+
+def carry(sup, m, f, g):
+    """weight (n,) of a small shift of one foot at frame m: a planted foot is moved for its whole stance and the swings before and after bring it
+    there; a swinging foot makes a small detour"""
+    n, w, S = len(sup), np.zeros(len(sup)), stances(sup)
+    k = next((z for z in S if z[0] <= m < z[1]), None)
+    if k:
+        f0, g0 = k
+        lo = max([z[1] for z in S if z[1] <= f0], default=0)
+        hi = min([z[0] for z in S if z[0] >= g0], default=n)
+        w[f0:g0] = 1
+        if f0 > lo:
+            w[lo:f0] = smooth01((np.arange(lo, f0) - lo) / (f0 - lo))
+        if hi > g0:
+            w[g0:hi] = 1 - smooth01((np.arange(g0, hi) - g0 + 1) / (hi - g0))
+        if (f0 == lo and f0 > 0) or (g0 == hi and hi < n):       # no swing to hide it in
+            return None
+        return w
+    lo = max([z[1] for z in S if z[1] <= m], default=0)
+    hi = min([z[0] for z in S if z[0] > m], default=n)
+    x = np.arange(lo, hi)
+    w[lo:hi] = smooth01((x - lo + 1) / max(4, min(10, f - lo + 1))) * smooth01((hi - x) / max(4, min(10, hi - g + 1)))
+    return w
+
+
+def feet(A, tries=24):
+    """shoes beside each other instead of inside each other: the deepest contact first; every way out is tried and only a real improvement is kept"""
+    n, rep, ids = A.n, [], list(A.players)
+    Z = {(i, k): soles(A, i)['LR'[k]] for i in ids for k in (0, 1)}
+    off = {k: np.zeros((n, 3)) for k in Z}
+    root = {i: gauss(A.players[i].hips[:, :2], 4) for i in ids}
+    sup = {(i, k): A.players[i].feet[:, k, 3] for i, k in Z}
+    near = {(i, j): np.linalg.norm(root[i] - root[j], axis=1) < 1.5 for i in ids for j in ids if i != j}
+
+    def gap(a, b, o=0.0, fr=slice(None)):
+        d, v = seg2(*[(x + off[a] + o)[fr] for x in Z[a]], *[(x + off[b])[fr] for x in Z[b]])
+        return SHOE * (A.players[a[0]].sc + A.players[b[0]].sc) - d, v
+
+    pairs = [((i, a), (j, b)) for x, i in enumerate(ids) for j in ids[x + 1:] if near[i, j].any() for a in (0, 1) for b in (0, 1)]
+    dead = np.zeros(n, bool)
+    dep = {k: gap(*k)[0] for k in pairs}
+    for _ in range(tries):
+        best = max(((float(np.where(dead, 0, dep[k]).max()), k) for k in pairs), default=(0, None), key=lambda x: x[0])
+        if best[0] < 0.008:
+            break
+        a, b = best[1]
+        D = np.where(dead, 0, dep[a, b])
+        m = int(D.argmax())
+        f, g = next(z for z in stances((dep[a, b] > 0.004).astype(float)) if z[0] <= m < z[1])
+        v = gap(a, b)[1][m] * [1, 1, 0]
+        opts = []
+        for who, oth, sg in ((a, b, 1), (b, a, -1)):
+            w = carry(sup[who], m, f, g)
+            if w is None:
+                continue
+            fr = np.where(w > 0)[0]
+            fr = fr[(fr > m - 90) & (fr < m + 90)]
+            others = [k for k in Z if k[0] != who[0] and near[who[0], k[0]][fr].any()]
+            was = max(float(gap(who, k, fr=fr)[0].max()) for k in others)
+            u0 = unit((v * sg)[None] + 1e-9)[0]
+            to = unit(np.append(root[who[0]][m] - root[oth[0]][m], 0)[None])[0]             # towards the own body
+            for u in (u0, to, unit((u0 + to)[None] + 1e-9)[0], np.array([-u0[1], u0[0], 0]), np.array([u0[1], -u0[0], 0])):
+                for amp in (best[0] + 0.004, best[0] * 1.6 + 0.004, 0.13):
+                    o = u * amp * w[:, None]
+                    now = max(float(gap(who, k, o, fr)[0].max()) for k in others)
+                    own = Z[who[0], 1 - who[1]]                                                       # not into the other shoe of the same player
+                    d, _ = seg2(*[(x + off[who] + o)[fr] for x in Z[who]], *[(x + off[who[0], 1 - who[1]])[fr] for x in own])
+                    opts.append((max(now, 0) + 0.15 * amp + 2 * max(0, 0.09 - float(d.min())) + (0.01 if sup[who][m] > 0.5 else 0), now, was, amp, who, oth, o))
+        opts.sort(key=lambda x: x[0])
+        if not opts or opts[0][1] > 0.6 * best[0]:
+            dead[max(0, f - 3):g + 3] = True
+            continue
+        _, now, was, amp, who, oth, o = opts[0]
+        off[who] += o
+        for k in pairs:
+            if who in k:
+                dep[k] = gap(*k)[0]
+        rep.append({'who': who[0], 'foot': 'LR'[who[1]], 't': round(m / FPS, 2), 'other': oth[0], 'depth': round(best[0], 3), 'after': round(max(now, 0), 3), 'moved': round(float(amp), 3)})
+    for i in ids:
+        if not any(np.abs(off[i, k]).max() > 0 for k in (0, 1)):
+            continue
+        p = A.players[i]
+        rig = Rig.get(p.rig)
+        qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
+        ft = p.feet.copy()
+        for k, s in enumerate('LR'):
+            o = off[i, k]
+            m = np.abs(o).max(1) > 1e-5
+            if not m.any():
+                continue
+            T, Sh, F = IX[f'thigh.{s}'], IX[f'shin.{s}'], IX[f'foot.{s}']
+            P = fk(rig, qc, p.hips, p.sc)
+            l1 = np.linalg.norm(rig.head[Sh] - rig.head[T]) * p.sc
+            l2 = np.linalg.norm(rig.head[F] - rig.head[Sh]) * p.sc
+            (a_, b_), _, _ = leg_ik(qc[:, T], qc[:, Sh], P[:, T], P[:, Sh], P[:, F], P[:, F] + o, l1, l2)
+            qc[m, T], qc[m, Sh] = a_[m], b_[m]
+            ft[:, k, :2] += o[:, :2]
+        q = p.q.copy()
+        ch = np.abs(off[i, 0]).max(1) + np.abs(off[i, 1]).max(1) > 1e-5
+        q[ch] = qmul(qc, np.broadcast_to(rig.R, qc.shape))[ch]
+        p.q, p.feet = q, ft
+    return rep
+
+
+def toes(A, lim=1300.0):
+    """toes that snap flat in one or two frames at a landing take about 0.1 s"""
+    c = 0
+    for i, p in A.players.items():
+        for s in 'LR':
+            f, t = IX[f'foot.{s}'], IX[f'toe.{s}']
+            w = np.degrees(np.linalg.norm(rotvec(qmul(p.q[1:, t], qconj(p.q[:-1, t]))), axis=-1)) * FPS
+            bad = np.zeros(A.n)
+            bad[1:] = w > lim
+            if not bad.any():
+                continue
+            c += int(bad.sum())
+            r = qmul(qconj(p.q[:, f]), p.q[:, t])
+            r = r * np.cumprod(np.concatenate([[1.0], np.where((r[1:] * r[:-1]).sum(-1) < 0, -1.0, 1.0)]))[:, None]
+            m = np.clip(1.5 * gauss(np.convolve(bad, np.ones(9), 'same').clip(0, 1)[:, None], 2), 0, 1)
+            q = p.q.copy()
+            q[:, t] = np.where(m > 1e-3, qmul(p.q[:, f], qnorm(r * (1 - m) + gauss(r, 2.5) * m)), p.q[:, t])
+            p.q = q
+    return c
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--anim', required=True)
+    ap.add_argument('--out')
+    ap.add_argument('--report')
+    a = ap.parse_args()
+    A = Anim.load(a.anim)
+    rep = {'play': A.play, 'feet': feet(A), 'arms': arms(A), 'toe_frames': toes(A)}
+    A.save(a.out or a.anim)
+    if a.report:
+        with open(a.report, 'w') as f:
+            json.dump(rep, f, indent=1)
+    print('contacts', A.play, f"{len(rep['arms'])} arm moves, {len(rep['feet'])} foot moves")
+    for k in ('feet', 'arms'):
+        for x in rep[k]:
+            print('  ', k, json.dumps(x))
+
+
+if __name__ == '__main__':
+    main()

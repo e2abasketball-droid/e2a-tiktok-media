@@ -1,7 +1,7 @@
 {
  "id": "gev2-zone23", "title": "2-3 zone: overload one side, two against the last man", "concept": "zone-overload",
  "teaches": "Three attackers on one side pull three zone defenders out: the wing, the corner, the gap. Now the middle is empty. Cut it, and the last man has to guard two.",
- "target": "Overload, cut the middle, two against one", "duration": 8.4, "ball": "O1", "live": true,
+ "target": "Overload, cut the middle, two against one", "duration": 8.4, "ball": "O1", "live": true, "flags": {"room": 0.78},
  "offence": {
   "O1": {"at": [0.3, 8.9], "role": "Point, cuts through the middle"}, "O2": {"at": [-5.1, 6.9], "role": "Wing (overload)"}, "O3": {"at": [-6.85, 1.35], "role": "Corner (overload)"},
   "O5": {"at": [-1.3, 5.2], "role": "High post, slides to the gap"}, "O4": {"at": [3.7, 1.7], "role": "Weak side low: holds the last defender"}},

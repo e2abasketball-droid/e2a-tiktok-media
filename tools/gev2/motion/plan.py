@@ -145,7 +145,7 @@ def plan_paths(play, tr, n):
         ids = [k for k in tr if team[k] == 'X']
         for i, a in enumerate(ids):
             for b in ids[i + 1:]:
-                push(a, b, np.full(n, 0.66), 0.5)
+                push(a, b, np.full(n, play.get('room', 0.66)), 0.5)
     apart()
     # ---- the screened defender is held up for a moment and goes round the screener, not through him
     for s, k, f0, f1, c in hits:

@@ -63,6 +63,9 @@ def full_windows(q, base):
             for k2, tc, _, _ in q.events:
                 if k2 == 'catch' and 0 <= t0 - tc < 1.0:
                     a = min(a, int(round((tc - 0.28) * FPS)))
+            if kind == 'layup':              # the V3.3 run-up can miss a step (the hips sink to the floor): those frames stay with the mocap run
+                low = np.where(p.hips[a:f0, 2] < 0.8 * np.median(p.hips[:, 2]))[0]
+                a += int(low[-1]) + 3 if len(low) else 0
             out.append([max(0, a), min(n, f + 14), kind])
     return out
 

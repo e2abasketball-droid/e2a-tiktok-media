@@ -23,6 +23,20 @@ for (let i = 0; i < argv.length; i++) {
   try { val = JSON.parse(v); } catch { /* plain string */ }
   (play as unknown as Record<string, unknown>)[k] = val;
 }
+// --outside-hand: a finish without an authored `hand` uses the hand away from the defence: the left one on the left side of the basket (x > 0
+// seen by the attack), the right one on the right side, in the middle the one far from the nearest defender
+if (argv.includes('--outside-hand')) {
+  for (const e of play.ball as {type: string; player?: string; t0: number; hand?: number; dunk?: boolean}[]) {
+    if (e.type !== 'layup' || e.hand !== undefined || e.dunk || !e.player) continue;
+    const P = sample(play, Math.max(0, e.t0 - 0.3)).players;
+    const at = (id: string) => P[id].pos;
+    const me = at(e.player);
+    const team = play.players.find((p) => p.id === e.player)!.team;
+    const foes = play.players.filter((p) => p.team !== team).map((p) => at(p.id)).sort((a, b) => Math.hypot(a[0] - me[0], a[1] - me[1]) - Math.hypot(b[0] - me[0], b[1] - me[1]));
+    e.hand = Math.abs(me[0]) > 0.6 ? (me[0] > 0 ? -1 : 1) : foes[0][0] > me[0] ? 1 : -1;
+    console.log(`finish of ${e.player}: ${e.hand > 0 ? 'right' : 'left'} hand (x ${me[0].toFixed(2)} m, nearest defender ${Math.abs(foes[0][0] - me[0]).toFixed(2)} m to his ${foes[0][0] > me[0] ? 'left' : 'right'})`);
+  }
+}
 const N = Math.round(play.duration * FPS) + 1;
 const b64 = (a: ArrayBufferView) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64');
 resetV33Caches();
