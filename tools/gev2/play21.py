@@ -203,6 +203,13 @@ def check(d):
             add(f'"look.{key}": no hay "{k[key]}" en {name}.json.{near(k[key], kit(name))} Hay: {", ".join(kit(name))}.')
     if k.get('court') and not isinstance(k['court'], dict):
         add('"look.court" son los colores de la pista, por ejemplo {"key": "#0F5245", "wood": "clearMaple"}.')
+    elif k.get('court'):
+        woods = sorted(set(re.findall(r"wood: '(\w+)'", (TPL / 'src/gev2/styles.ts').read_text())))
+        if k['court'].get('wood', woods[0]) not in woods:
+            add(f'"look.court.wood": no hay madera "{k["court"]["wood"]}".{near(k["court"]["wood"], woods)} Hay: {", ".join(woods)}.')
+        for q, v in k['court'].items():
+            if isinstance(v, str) and v.startswith('#') and not re.fullmatch(r'#[0-9A-Fa-f]{6}', v):
+                add(f'"look.court.{q}": el color "{v}" se escribe con seis cifras, por ejemplo "#0B1C3D".')
     c = d.get('camera') or {}
     if c.get('profile', 'social') not in PROFILE:
         add(f'La cámara es "social" o "tactical"; pone "{c.get("profile")}".')

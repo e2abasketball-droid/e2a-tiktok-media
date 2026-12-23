@@ -55,6 +55,8 @@ WRONG = [
     (lambda d: d['timing']['start'].update(use='shot.release'), 'más abajo en la lista'),
     (lambda d: d['defence'].update(ball_screen='dorp'), 'defence.ball_screen'),
     (lambda d: d['look'].update(kits='e2a-blanca'), '¿Querías decir "e2a-blanco"?'),
+    (lambda d: d['look']['court'].update(wood='clearmaple'), '¿Querías decir "clearMaple"?'),
+    (lambda d: d['look']['court'].update(key='#0F5'), 'seis cifras'),
     (lambda d: d['camera'].update(profile='instagram'), '"social" o "tactical"'),
     (lambda d: d['texts'].update(hook=['a', 'b', 'c']), 'dos líneas'),
 ]
