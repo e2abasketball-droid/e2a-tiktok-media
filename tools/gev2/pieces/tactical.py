@@ -37,8 +37,9 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'gev2'))
+sys.path[:0] = [os.path.join(ROOT, 'tools', 'gev2'), os.path.join(ROOT, 'tools')]
 from anim import Anim  # noqa: E402
+from gev2.pieces.common import clock_lift  # noqa: E402
 
 BEATS = {'question': 4, 'act': 6, 'freeze': 7, 'pass': 5, 'extra': 8, 'recap': 7, 'closing': 5}
 #: 125 bpm. The quiet part of the track (15.8-18.7) is the frozen picture, its climax (19.2) the first pass, the next phrase (23.04) the ball in the net,
@@ -537,6 +538,7 @@ def main():
     s = Story(a.play, a.anim, a.chain)
     p = (Chain if a.chain else Piece)(s, a.tier)
     e = p.edit()
+    p.log += clock_lift(e)
     out = a.out or f'/tmp/gev2/out/tac/{a.play}.json'
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(e, open(out, 'w'))

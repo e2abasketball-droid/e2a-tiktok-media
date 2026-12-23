@@ -269,3 +269,33 @@ def clock_whole(E, most=0.12):
                 r['fov'] = round(2 * math.degrees(math.atan(math.tan(math.radians(r['fov'] / 2)) * (1 - k))), 3)
         said.append(f'shot {i}: the edge cut the shot clock, ' + (f'lens {k:.0%} longer' if k else f'more than {most:.0%} would be needed, left alone'))
     return said
+
+
+def clock_lift(E, most=0.03, air=0.008, ease=0.5):
+    """the other case: for a while the edge takes a thin slice (up to `most` of the height) off a clock that is whole before and after. The camera looks up by what is missing, eased over `ease`
+    seconds, so nobody sees a correction. A clock that travels out of the picture is left alone. Says what it changed"""
+    said = []
+    for i, s in enumerate(E['shots']):
+        ks = [k for k in s.get('camera', []) if k['rig'].get('type') == 'orbit' and isinstance(k['rig']['target'], list)]
+        runs, need = [], [0.0] * len(ks)
+        for j, k in enumerate(ks):
+            c = [seen(k['rig'], q) for q in CLOCK]
+            if all(c) and min(y for _, y in c) < 0 < max(y for _, y in c) and max(x for x, _ in c) > 0 and min(x for x, _ in c) < 1:
+                edge = min(y for _, y in c), 0 <= min(x for x, _ in c) and max(x for x, _ in c) <= 1
+                runs[-1].append((j, *edge)) if runs and runs[-1][-1][0] == j - 1 else runs.append([(j, *edge)])
+        for run in runs:
+            if len(run) < len(ks) and all(y > -most and whole for _, y, whole in run):
+                for j, y, _ in run:
+                    r = ks[j]['rig']
+                    need[j] = (air - y) * 2 * r['dist'] * math.tan(math.radians(r['fov'] / 2)) / math.sin(math.radians(r['pitch']))
+        if not any(need) or s.get('still'):
+            continue
+        at = [k['at'] for k in ks]
+        wide = [max(n for n, u in zip(need, at) if abs(u - t) <= ease) for t in at]                                   # the largest one near by, then smoothed: never less than needed
+        for k, t in zip(ks, at):
+            w = [(0.5 + 0.5 * math.cos(math.pi * (u - t) / ease), n) for n, u in zip(wide, at) if abs(u - t) < ease]
+            z = sum(a * n for a, n in w) / sum(a for a, _ in w)
+            if z:
+                k['rig']['target'] = [*k['rig']['target'][:2], round(k['rig']['target'][2] + z, 4)]
+        said.append(f'shot {i}: the edge cut a slice of the shot clock, the camera looks up by {max(need):.2f} m')
+    return said
