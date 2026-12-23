@@ -141,6 +141,7 @@ What was repaired after five players were looked at in full-size close-ups of re
 | arm and knee sleeves without an end | stitched hem | `Athlete.tsx`: `fabricMaterial(piece: 'sleeve')` |
 | shoulder skin through the strap: a notch in the piping of almost every player | skin up to 4 cm outside the arm hole follows the cloth and gives way 4 mm | `build_a4.py` (`kj`, `t.shrink`) |
 | hem of the shorts broken into steps at every fold (the cloth came through its own trim) | trim cut out of the cloth's own triangles and lifted 2 mm: it follows every fold | `a4parts.py: hem_band()` |
+| shorts = painted tube, elastic = hose, hem = sausage (portraits at 2 m) | folds, seams, flat bands, a dark inside, shade on the thigh | see Shorts under Pipeline; `fabricMaterial(leg, piece: 'waist')`, `skinMaterial` |
 | light edge between light and shadow on skin too red (clay) | less saturated terminator | `Athlete.tsx`: `skinMaterial` |
 
 Cost: skin and jersey shader unchanged within the noise of the measurement (`glsl_cost.py 5c0d912`: skin 72 and 72 ns per pixel, cloth 72 and 72; from close 66 and 66).
@@ -181,7 +182,10 @@ Bundles take the athletes from `/tmp/gev2/athletes` when that folder exists; to 
   and one UV layout for all profiles, so every map is shared.
 - **Clothes** (`drape.py`): flat pattern pieces (front, back, shorts tubes with gusset) sewn and dropped on the body with Blender cloth, then
   re-meshed in pattern space. The fine simulation is baked to the normal map against the game mesh. UV = the pattern, in metres. The end of the
-  jersey is tucked 5 mm under the shorts, the elastic follows the shorts all round.
+  jersey lies behind the elastic (5 mm under its cloth, 8 mm above its lower edge) and moves with the hips, so a raised thigh cannot uncover it.
+- **Shorts** (`build_a4.py: shorts_folds()`, `a4parts.py: shorts_trims()`, `textures.py: sewing()`): five uneven soft folds round each leg, about 12 mm deep at the hem,
+  in the mesh itself (60 columns per leg; weights and correctives are those of every second column, so the skinning is the old one), a hem that hangs with the folds, a flat
+  elastic that spans the gathers; gathers, side panel, rise, inner seam and hem stitches in the normal map (`textures.py shorts`, 8 s); dark up the leg, shade on the thigh.
 - **Skinning** (`build_a4.py`): MakeHuman weights on 27 bones, spread round the joints; jersey hangs from chest and clavicles, shorts from
   hips and thighs. Correctives = delta mush in the key pose + push out of the posed body, carried back with a damped inverse. Skin under
   the kit takes the weights and correctives of the cloth above it. Skin that can never be seen is removed; 9.5 cm round neck and arm holes and
@@ -199,13 +203,13 @@ Skin that lies more than 2 mm outside the cloth (`qa_a4.py`, 120 frames of baked
 
 | Profile | median | 95th percentile | typical worst vertex |
 |---|---|---|---|
-| `base` | 0 % | 1.10 % | 0 mm |
-| `escolta` | 0 % | 1.41 % | 0 mm |
-| `alero` | 0 % | 1.58 % | 0 mm |
-| `ala-pivot` | 0 % | 1.90 % | 0 mm |
-| `pivot` | 0 % | 2.07 % | 0 mm |
+| `base` | 0 % | 1.57 % | 0 mm |
+| `escolta` | 0 % | 1.57 % | 0 mm |
+| `alero` | 0 % | 1.91 % | 0 mm |
+| `ala-pivot` | 0 % | 2.22 % | 0 mm |
+| `pivot` | 0 % | 2.23 % | 0 mm |
 
-(Before the skin at the strap followed the cloth: median 0.16 to 0.31 %, typical worst vertex 3.1 to 4.1 mm. What is left lies on the inside of
+(With the flat shorts the 95th percentile was 1.10 to 2.07 %. Before the skin at the strap followed the cloth: median 0.16 to 0.31 %, typical worst vertex 3.1 to 4.1 mm. What is left lies on the inside of
 crossed thighs in deep crouches; the worst frames were drawn from four sides in an earlier round, none of it could be seen.)
 
 **Shoulder and strap**, all players of three baked plays, 420 player frames (skin within 3 cm of the arm hole that stands more than 3 mm over the jersey): 59 % of the frames
@@ -217,7 +221,7 @@ Render cost against the first build (limit: +5 %):
 |---|---|---|
 | Skin, processor time per shaded pixel (`glsl_cost.py e3ebf24~1`) | 90 ns | 71 ns (-22 %, no second glossy coat) |
 | Jersey and shorts, per shaded pixel | 71 ns | 71 ns (+1 %; +1.3 and +2.6 % from close in two runs, with the knit) |
-| Triangles per player, LOD0 (all bodies) | 22.6 to 25.5 thousand | 25.4 to 28.2 thousand (+11 to 12 %; 1,344 of them are the new shoes, 120 the hem of the shorts) |
+| Triangles per player, LOD0 (all bodies) | 22.6 to 25.5 thousand | 29.0 to 31.8 thousand (1,344 of them are the new shoes, 3,600 the folds, hem and elastic of the shorts) |
 | Whole frame, ten players, 1080 x 1920, `PRODUCTION`, tactical view, `"profile": true`, best of 3 frames | 3.2 s | 2.0 and 2.1 s |
 
 The last line was taken with both bundles in turn (now, first, now) while seven jobs shared the machine: read it as "not slower", not as a gain.
@@ -248,11 +252,8 @@ shoe; `edit_sheets.py world` renders it again.)
 - `white` against `lab` and `navy` against `black` are not told apart (see Kits); the engine does not stop a spec from doing it.
 - White shorts keep a faint grey mottling when they fill the frame, and the side panel of the shorts has a few bright edge pixels. Not visible at 360 px.
 - Closest shots: calves and forearms are smooth (form, no veins or fine muscle lines), on light forearms faint facets show when an arm fills the frame, the
-  opening of the shorts has 30 corners per leg, the toe box of the shoe is a little flat and its pull tab shows a slit from the side.
+  toe box of the shoe is a little flat and its pull tab shows a slit from the side.
 - An arm stretched far back (O2 in `gev2-iso`, 2.4 s) still leaves a small dent in the strap.
-- The end of the jersey shows as a thin sliver under the elastic of the shorts in 27 of 300 waist views (9 %; five plays, five bodies, more than 25 mm2, worst
-  272 mm2: O2 in `gev2-iso`, 2.4 s). It has the colour of the jersey, so it reads as a small fold. Repair for the next build: lift the hem in `tuck_in`
-  (`build_a4.py`) to 8 mm above the lower edge of the elastic; today it ends 5 mm below it.
 - LOD1 looks like LOD0 up to about 350 px body height (compared as shaded drawings without textures). Tier `DEVELOPMENT`, so every `--preset draft`, uses it at
-  any size: a draft close-up shows a dark notch in the skin beside the collar, a grey patch under the waist (the elastic sinks into the shorts) and nicked
+  any size: a draft close-up shows a dark notch in the skin beside the collar and nicked
   strap edges. The full body at the same camera and moment (O2 in `gev2-iso`, 1.15 s) has no notch and a whole elastic. Judge close-ups in `PRODUCTION`.

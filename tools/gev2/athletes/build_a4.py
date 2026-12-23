@@ -292,7 +292,9 @@ def build_topology(ref):
     nr, nc = int(D['NROW']), int(D['NCOL'])
     n1 = (nr + 1) * (nc + 1)
     SP = D['S_pos'][D['S_weld']]
-    SP = smooth(adjacency(np.concatenate([D['S_weld'][D['S_quad']][:, [0, 1, 2]], D['S_weld'][D['S_quad']][:, [0, 2, 3]]]), len(SP)), SP, 2, 0.5)[D['S_weld']]
+    A_ = adjacency(np.concatenate([D['S_weld'][D['S_quad']][:, [0, 1, 2]], D['S_weld'][D['S_quad']][:, [0, 2, 3]]]), len(SP)); SP = smooth(A_, SP, 2, 0.5)
+    m_ = np.zeros(len(SP)); x_ = np.abs(D['S_pat'][:, 0] - 0.25) / 0.5; m_[D['S_weld']] = np.exp(-((D['S_pat'][:, 1] - 0.42) / 0.05) ** 2) * smo((x_ - 0.05) / 0.10) * smo((0.95 - x_) / 0.10)
+    SP = smooth(A_, SP, 14, 0.5, m_)[D['S_weld']]           # the row where the two legs begin left a line across the front
     SP = SP + shorts_folds(SP, D)
     t.shorts = {}
     kc = int(D['kc'])

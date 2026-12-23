@@ -22,7 +22,7 @@ from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', 'ball')), os.path.abspath(os.path.join(HERE, '..', '..'))]
-from anim import ROOT, Anim, Rig, qconj, qmul, qnorm, qrot  # noqa: E402
+from anim import ROOT, Anim, Rig, qconj, qmul, qrot  # noqa: E402
 from mx import between, expmap, gauss, rotvec, unit  # noqa: E402
 
 DIR = os.path.join(ROOT, 'template', 'public', 'gev2', 'athletes')
@@ -160,7 +160,7 @@ def reach(rig, src, q, hips, sc):
     return q
 
 
-def skin(p, rig, q, hips, sc, weights, normals=False, fr=None):
+def skin(p, rig, q, hips, sc, weights, normals=False):
     """linear blend skinning with morphs for all frames: (n, V, 3)"""
     P, D = rig.fk(q, hips, sc), qmul(q, np.broadcast_to(qconj(rig.R), q.shape))
     n, V = len(q), len(p['v'])

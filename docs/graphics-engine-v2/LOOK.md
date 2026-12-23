@@ -56,7 +56,8 @@ motion of all people is a pure function of the clip time (sway, nod, claps, wave
 follow a slow noise along the row (19 to 24 % of the seats stay empty), nine postures (hands in the lap, leaning, arms crossed, clapping, a fist, both arms up; standing with
 crossed arms, clapping, arms up), height 0.92 to 1.07, some children, bodies turned a little and heads more towards the play. About 4 % stand: single people from the second
 row on, groups from the third. Faces, beards and the hairline appear only when a head is bigger than about 8 pixels, so they cannot shimmer. Gold and white are dimmed: the
-kits stay the brightest cloth in the picture. Cost: 2.14 to 2.25 million triangles in a full house against 2.17 to 2.33 million before (`scripts/test-gev2-stands.mjs` watches it).
+kits stay the brightest cloth in the picture. The bench, the press and the first five rows have a head with jaw, ears and nose, hair that lies outside of it, flat hands and mostly
+long sleeves; the first three rows are 38 % darker, so they stay behind the players. A full house stays under 2.3 million triangles (`scripts/test-gev2-stands.mjs` watches it).
 Everything is E2A lettering or the logo: no sponsor, club or league marks.
 
 ## 5. Separation: players, ball, floor
@@ -244,7 +245,8 @@ Known weaknesses:
 - Shirt numbers do not identify players in the tactical camera on a phone: of five visible numbers two are taller than 9 px at 360 px width (at court
   level all five). Explanations need labels from the graphics layer.
 - The lettering in the paint and on the apron reads from behind half court; from behind the baseline it stands on its head, as on a real court.
-- People in the stands are simple bodies. They hold in the blur of the stands, at distance and at mid distance; within a few metres and in focus their round torsos show.
+- People in the stands are simple bodies. They hold in the blur of the stands, at distance and at mid distance; within a few metres and in focus they read as people, but as people from a
+  board game: no fingers, no folds, caps of hair without locks.
 - Seconds per frame come from a machine shared by seven workers: compare values of one run only.
 
 ## 11. Commands

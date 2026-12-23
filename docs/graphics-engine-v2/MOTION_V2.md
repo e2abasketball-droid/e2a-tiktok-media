@@ -274,6 +274,18 @@ Slides, pelvis pops, joint limits, arm in the own trunk, overlapping bodies: 0 b
 - 0.86 m of room between the zone defenders: 27 frames of overlap, 0.78 m has none.
 - Line-up: takes with a forward lean or steps, a bowling-pin triangle.
 
+## 6c. Hands outside of the clothes (wave 4: `clearance.py`)
+The arms are solved without the garments, so a relaxed hand or a forearm lay inside the shorts or the jersey of its own body in about a quarter of all player frames.
+`clearance.py in.anim.json out.anim.json [--report r.json]` is the last stage on a finished file; `apply(anim) -> anim` does the same in Python, `clearance.py --check x.anim.json ...`
+only measures. It poses the real garments of the A4 athletes (skinning, correctives and sway like the engine) and asks for 14 mm of air between them and 96 points of skin per arm. The whole
+arm turns about the shoulder, never the wrist alone, at most 24 degrees; the turn is spread over 9 frames on each side and smoothed, zero where nothing is wrong.
+Hands on the ball, the hands of the line-up that lie on the own body and any turn that would touch another player are left alone. Frames that are not touched stay the same bit for bit.
+
+@@TABLE@@
+
+Slides, foot drift, pelvis, joint limits, frozen frames, ball errors, contests and bodies through each other are the same before and after (`slide.py`, `validate.py`, `behaviour.py`).
+What is left: arms that hold the ball against the belly (O5 in `gev2-spain`, 6.10 s), left by rule. About 28 s per play.
+
 ## 7. Known defects of M2
 - One kind of dunk only: two hands, one-foot take-off, from in front of the ring. A `dunk` without `"hands": 2` is still solved as a layup. The finishing hand is the outside
   hand of the floor side, not the hand away from the defender.
