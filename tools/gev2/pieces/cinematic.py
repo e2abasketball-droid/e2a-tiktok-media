@@ -47,23 +47,38 @@ class Stage:
     def __init__(s, pid, anim_dir='/tmp/gev2/anim'):
         d = R / 'template/tactical/plays'
         s.id, s.play, s.intel = pid, json.load(open(d / f'{pid}.json')), json.load(open(d / f'{pid}.intel.json'))
-        s.A, s.J, s.marks = Anim.load(f'{anim_dir}/{pid}.anim.json'), {}, s.play['marks']
+        s.A, s.J, s.sums, s.marks = Anim.load(f'{anim_dir}/{pid}.anim.json'), {}, {}, s.play['marks']
         s.fps, s.n = s.A.fps, len(s.A.ball.pos)
         s.events = json.load(open(f'{anim_dir}/{pid}.anim.json'))['extra']['ball']['events']
 
-    def at(s, who, joint, t):
+    def points(s, who, joint):
         if who == 'ball':
-            P = s.A.ball.pos
-        else:
-            s.J.setdefault(who, s.A.joints(who))
-            P = (s.J[who]['anL'] + s.J[who]['anR']) / 2 if joint == 'feet' else s.J[who][joint]
+            return s.A.ball.pos
+        s.J.setdefault(who, s.A.joints(who))
+        return (s.J[who]['anL'] + s.J[who]['anR']) / 2 if joint == 'feet' else s.J[who][joint]
+
+    def at(s, who, joint, t):
+        P = s.points(who, joint)
         f = max(0, min(s.n - 1, t * s.fps))
         i = min(s.n - 2, int(f))
         return P[i] + (P[i + 1] - P[i]) * (f - i)
 
-    def avg(s, who, joint, t, w=0.5, k=11):
-        """mean over w seconds of the play: a camera with weight"""
-        return np.mean([s.at(who, joint, t - w / 2 + w * i / (k - 1)) for i in range(k)], 0)
+    def avg(s, who, joint, t, w=0.5):
+        """mean over w seconds of the play: a camera with weight. Integral of the path, so it is exact and fast"""
+        if (who, joint) not in s.sums:
+            P = np.asarray(s.points(who, joint), float)
+            s.sums[who, joint] = np.vstack([np.zeros(3), np.cumsum((P[1:] + P[:-1]) / 2, 0)]), P
+        C, P = s.sums[who, joint]
+
+        def integral(f):
+            if f <= 0:
+                return P[0] * f
+            if f >= s.n - 1:
+                return C[-1] + P[-1] * (f - s.n + 1)
+            i = int(f)
+            return C[i] + P[i] * (f - i) + (P[i + 1] - P[i]) * (f - i) ** 2 / 2
+        a, b = (t - w / 2) * s.fps, (t + w / 2) * s.fps
+        return (integral(b) - integral(a)) / (b - a)
 
     def event(s, kind, who=None):
         return next((e for e in s.intel['events'] if e['type'] == kind and (who is None or who in e['players'])), None)
@@ -116,10 +131,58 @@ def lamp(cam, az, el, r=12):
     return [round(float(x), 3) for x in (h[0] * math.cos(e) * r, h[1] * math.cos(e) * r, math.sin(e) * r)]
 
 
-def film(cam, gold=-1, key=100, kel=40, back=140, rel=24, **k):
+def film(cam, gold=-1, az=100, el=40, back=140, rel=24, **k):
     """light of a shot: key from the far side, two rims from behind. gold = screen side of the gold rim (the attacker's back), cold on the other side.
-    The key comes from the cold side unless key < 0"""
-    return {'key': 1, 'rim': [1.4, 1.4], 'hall': 0.55, 'keyFrom': lamp(cam, -key * gold, kel), 'rimFrom': [lamp(cam, back * gold, rel), lamp(cam, -back * gold, rel)], **k}
+    The key comes from the cold side unless az < 0. **k: any field of a `house` key (World.ts)"""
+    return {'key': 1, 'rim': [1.4, 1.4], 'hall': 0.55, 'keyFrom': lamp(cam, -az * gold, el), 'rimFrom': [lamp(cam, back * gold, rel), lamp(cam, -back * gold, rel)], **k}
+
+
+def fit(S, keys, ts, who, m=(0.07, 0.07, 0.10, 0.10), ball=True, calm=0.45, far=1.35, aspect=9 / 16):
+    """keep whole bodies in the picture: the camera trucks, rises and steps back just enough, never closer than planned. Margins = left, right, top, bottom as shares of the frame.
+    The step back is the largest one needed within `calm` seconds, then averaged, so the correction is as calm as the move itself"""
+    J = ('head', 'palmL', 'palmR', 'elL', 'elR', 'toeL', 'toeR', 'heelL', 'heelR', 'knL', 'knR')
+    N, out = len(keys), []
+    D = np.zeros((N, 3))    # truck, rise, factor of the distance
+    for i, (pos, look, fov, *_) in enumerate(keys):
+        P = [S.at(w, j, ts[i]) + ([0, 0, 0.24] if j == 'head' else 0) for w in who for j in J] + ([S.at('ball', '', ts[i])] if ball else [])
+        P = np.array(P)
+        pos, look = np.asarray(pos, float), np.asarray(look, float)
+        f = unit(look - pos)
+        r = unit(np.cross(f, [0, 0, 1]))
+        u = np.cross(r, f)
+        L, ty = np.linalg.norm(look - pos), math.tan(math.radians(fov) / 2)
+        tx, k, dx, dy = ty * aspect, 1.0, 0.0, 0.0
+        for _ in range(12):
+            q = P - (look - f * L * k + r * dx + u * dy)
+            z = q @ f
+            x, y = (q @ r) / z / tx, (q @ u) / z / ty
+            lo, hi, bo, to = x.min(), x.max(), y.min(), y.max()
+            L0, L1, B0, B1 = -1 + 2 * m[0], 1 - 2 * m[1], -1 + 2 * m[3], 1 - 2 * m[2]
+            need = max((hi - lo) / (L1 - L0), (to - bo) / (B1 - B0))
+            if need > 1.0:
+                k = min(far, k * (1 + 0.8 * (need - 1)))
+            shift = lambda a, b, A, B: (a + b) / 2 - (A + B) / 2 if b - a > B - A else min(0.0, a - A) + max(0.0, b - B)   # noqa: E731
+            Z = L * k
+            dx += 0.8 * shift(lo, hi, L0, L1) * tx * Z
+            dy += 0.8 * shift(bo, to, B0, B1) * ty * Z
+        D[i] = dx, dy, k
+    w = max(1, round(calm * FPS))
+    pad = lambda a: np.concatenate([np.repeat(a[:1], w, 0), a, np.repeat(a[-1:], w, 0)])   # noqa: E731
+    kk = pad(D[:, 2:3])
+    D[:, 2] = [kk[i:i + 2 * w + 1].max() for i in range(N)]
+    g = np.hanning(2 * w + 3)[1:-1, None]
+    E = pad(D)
+    D = np.array([(E[i:i + 2 * w + 1] * g).sum(0) / g.sum() for i in range(N)])
+    for (pos, look, fov, *rest), (dx, dy, k) in zip(keys, D):
+        pos, look = np.asarray(pos, float), np.asarray(look, float)
+        f = unit(look - pos)
+        r = unit(np.cross(f, [0, 0, 1]))
+        u = np.cross(r, f)
+        o = r * dx + u * dy
+        q = look - f * np.linalg.norm(look - pos) * k + o
+        low = max(0.0, 0.24 - q[2])
+        out.append((q + [0, 0, low], look + o + [0, 0, low * 0.5], fov, *rest))
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ one shot on the clock of the piece
@@ -127,8 +190,8 @@ class Shot:
     """times are BEATS of the piece. time: [(beat, play second)], cam(p, t) -> (position, look, fov[, roll]) with p = seconds since the cut and t = play second,
     focus(p, t) -> (point, aperture, range), house: [(beat, {...})]"""
 
-    def __init__(s, name, a, b, time, cam, focus, house, why, who, part=None, role='hero', allow=(), text=(), **spec):
-        s.name, s.a, s.b, s.time, s.cam, s.focus, s.house, s.why, s.who, s.part, s.role, s.allow, s.text, s.spec = name, a, b, time, cam, focus, house, why, who, part, role, list(allow), list(text), spec
+    def __init__(s, name, a, b, time, cam, focus, house, why, who, part=None, role='hero', allow=(), text=(), fit=None, **spec):
+        s.name, s.a, s.b, s.time, s.cam, s.focus, s.house, s.why, s.who, s.part, s.role, s.allow, s.text, s.fit, s.spec = name, a, b, time, cam, focus, house, why, who, part, role, list(allow), list(text), fit, spec
         s.pre = s.post = 0   # frames that a transition borrows before and after
 
     def build(s, S, style):
@@ -143,7 +206,10 @@ class Shot:
             v = (K[-1][1] - K[-2][1]) / (K[-1][0] - K[-2][0]); K.append([end, K[-1][1] + v * (end - K[-1][0])])   # noqa: E702
         s.K = [[round(max(0, c), 4), round(t, 4)] for c, t in K]
         head = s.pre / FPS
-        s.keys = [s.cam(i / FPS - head, time_at(s.K, i / FPS)) for i in range(s.n + 1)]
+        ts = [time_at(s.K, i / FPS) for i in range(s.n + 1)]
+        s.keys = [s.cam(i / FPS - head, t) for i, t in enumerate(ts)]
+        if s.fit:
+            s.keys = fit(S, s.keys, ts, **{'who': s.who, **s.fit})
         cam = [{'at': round(i / FPS, 4), 'ease': 'linear', 'rig': orbit(*k)} for i, k in enumerate(s.keys)]
         foc = []
         for i in range(0, s.n + 1, 2):
@@ -209,25 +275,25 @@ def story_duel(S, r):
     shots.append(Shot('dark hall', 0, 8, [(0, 0.03), (8, b0 - 0.03)], c1, lambda p, t: ((O(t) + [0, 0, 0.4]), 0.10, 0.7),
                       [(0, L(key=0, rim=[0.5, 0], hall=0.03)), (1.1, L(key=0, rim=[3.4, 0.0], hall=0.03)), (2.9, L(key=0, rim=[3.4, 0.2], hall=0.03)), (4.1, L(key=0, rim=[3.4, 3.2], hall=0.03)),
                        (5.92, L(key=0, rim=[3.4, 3.2], hall=0.04)), (6.08, L(key=1, rim=[1.8, 1.8], hall=0.5, ev=0.85)), (7.9, L(key=1, rim=[1.5, 1.5], hall=0.65, ev=0))],
-                      'two players, one ball: who against whom', [me, man], role='intro'))
+                      'two players, one ball: who against whom', [me, man], role='intro', fit={'m': (0.045, 0.045, 0.12, 0.16)}))
 
-    # 2 ball, then the feet of the defender
+    # 2 ball, then the feet of the defender: the camera pans with the focus
     def c2(p, t):
-        b, f = S.avg('ball', '', t, 0.5), S.avg(man, 'feet', t, 0.5)
+        b, f, u = S.avg('ball', '', t, 0.5), S.avg(man, 'feet', t, 0.5), ease((p - 0.62) / 0.6)
         v = unit((f - b)[:2])
         n = np.array([v[1], -v[0]])
         pos = np.array([*(b[:2] - v * (1.55 - 0.10 * ease(p / 1.7)) - n * 0.25), 0.50])
-        return pos + hand(p, 0.5, 1), np.array([*(b[:2] + v * 0.6 + n * 0.10), 0.44]), 31
+        return pos + hand(p, 0.5, 1), np.array([*(b[:2] + v * 0.6 + n * (0.06 + 0.17 * u)), 0.46 - 0.07 * u]), 31
     k2 = c2(0.8, b0 + 0.2)
 
     def f2(p, t):
         u = ease((p - 0.70) / 0.42)
         return mix(S.at('ball', '', t), S.at(man, 'feet', t), u), 0.13, 0.08 + 0.10 * u
-    shots.append(Shot('ball and feet', 8, 12, [(8, b0 - 0.02), (12, b0 + 0.40)], c2, f2, [(8, film(k2, gold=-1, key=105, hall=0.5, rim=[1.5, 1.6]))],
+    shots.append(Shot('ball and feet', 8, 12, [(8, b0 - 0.02), (12, b0 + 0.40)], c2, f2, [(8, film(k2, gold=-1, az=105, hall=0.5, rim=[1.5, 1.6]))],
                       'the answer is on the floor: his feet', [man], part='legs', role='detail', allow=['angle'], text=[(9.6, 12.0, 'Read his feet.')]))
 
     # 3, 4 two faces, over the shoulders
-    def face(of, over, back, off, fov, look_dx=0.08, z=1.5, drop=0.10, push=0.10):
+    def face(of, over, back, off, fov, look_dx=0.08, z=1.5, drop=0.24, push=0.10):
         def cam(p, t):
             h, d = S.avg(of, 'head', t, 0.4) + HEAD, S.avg(over, 'head', t, 0.4) + HEAD
             a = unit((d - h)[:2])
@@ -237,54 +303,55 @@ def story_duel(S, r):
             return pos, np.array([*(h[:2] + a * 0.1 + n * look_dx), h[2] - drop]), fov
         return cam
     eyes = lambda who: lambda p, t: (S.at(who, 'head', t) + HEAD, 0.13, 0.10)   # noqa: E731
-    c3, c4 = face(me, man, 0.95, 0.62, 30), face(man, me, 1.0, 0.52, 31)
-    shots.append(Shot('attacker', 12, 14, [(12, b0 + 0.24), (14, b0 + 0.47)], c3, eyes(me), [(12, film(c3(0.4, b0 + 0.4), gold=-1, key=95, kel=34, hall=0.5, body=0.9))], 'he has seen it', [me], part='upper', role='detail', allow=['angle', 'line']))
-    shots.append(Shot('defender', 14, 16, [(14, b0 + 0.48), (16, b0 + 0.72)], c4, eyes(man), [(14, film(c4(0.4, b0 + 0.6), gold=-1, key=80, kel=36, hall=0.5, body=1.25))], 'he watches the ball', [man], part='upper', role='detail', allow=['angle', 'line']))
+    c3, c4 = face(me, man, 0.95, 0.62, 30), face(man, me, 1.0, 0.54, 31, look_dx=0.03)
+    shots.append(Shot('attacker', 12, 14, [(12, b0 + 0.24), (14, b0 + 0.47)], c3, eyes(me), [(12, film(c3(0.4, b0 + 0.4), gold=-1, az=95, el=34, hall=0.5, body=0.9))], 'he has seen it', [me], part='upper', role='detail', allow=['angle', 'line']))
+    shots.append(Shot('defender', 14, 16, [(14, b0 + 0.48), (16, b0 + 0.72)], c4, eyes(man), [(14, film(c4(0.4, b0 + 0.6), gold=-1, az=80, el=36, hall=0.5, body=1.25))], 'he watches the ball', [man], part='upper', role='detail', allow=['angle', 'line']))
 
     # 5 the change of direction: beside the defender, then with the ball
     t5 = [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.36), (24, r['beat'] + 0.04)]
 
     def c5(p, t):
         q = ease((t - r['turn'] - 0.02) / 0.75)
-        m = mix(O(t, 0.7), X(t, 0.7), 0.52 - 0.04 * q)[:2]
-        w = math.radians(138 - 22 * q)
-        D = 4.55 + 0.75 * q
-        return np.array([m[0] - math.sin(w) * D, m[1] + math.cos(w) * D, 0.42]) + hand(p, 0.7, 3), np.array([*m, 0.98]), 37
+        m = mix(O(t, 0.7), X(t, 0.7), 0.5)[:2]
+        w, D = math.radians(136 - 24 * q), 4.3 + 0.5 * q
+        return np.array([m[0] - math.sin(w) * D, m[1] + math.cos(w) * D, 0.42]) + hand(p, 0.7, 3), np.array([*m, 0.90]), 36
     k5 = c5(1.7, r['turn'] + 0.25)
-    shots.append(Shot('change of direction', 16, 24, t5, c5, lambda p, t: (O(t) + [0, 0, 0.35], 0.11, 0.75), [(16, film(k5, gold=-1, key=100, kel=38, rim=[1.5, 1.7], body=1.15))],
-                      'he leans to the middle, the ball goes the other way', [me, man], role='action', allow=['line'], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]))
+    shots.append(Shot('change of direction', 16, 24, t5, c5, lambda p, t: (O(t) + [0, 0, 0.35], 0.11, 0.75), [(16, film(k5, gold=-1, az=100, el=38, rim=[1.5, 1.7], body=1.15))],
+                      'he leans to the middle, the ball goes the other way', [me, man], role='action', allow=['line'], fit={'m': (0.05, 0.05, 0.14, 0.16)}, text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]))
 
-    # 6 the drive: beside him at hip height
+    # 6 the drive: beside him at hip height, room in front of him
     def c6(p, t):
         o = O(t, 0.6)
-        return np.array([o[0] - 4.0 + 0.25 * p, o[1] + 0.95, 0.88]) + hand(p, 1.5, 4), np.array([o[0] + 0.7, o[1] - 0.42, 0.98]), 37
+        return np.array([o[0] - 4.15 + 0.3 * p, o[1] + 0.80, 0.86]) + hand(p, 1.5, 4), np.array([o[0] + 0.7, o[1] - 0.62, 0.92]), 37
     k6 = c6(0.4, r['help'])
-    shots.append(Shot('drive', 24, 26, [(24, r['beat'] + 0.0), (26, r['help'] + 0.32)], c6, lambda p, t: (O(t, 0.2) + [0, 0, 0.3], 0.11, 0.45), [(24, film(k6, gold=-1, key=100, rim=[1.6, 1.6]))],
-                      'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line']))
+    shots.append(Shot('drive', 24, 26, [(24, r['beat'] + 0.0), (26, r['help'] + 0.32)], c6, lambda p, t: (O(t, 0.2) + [0, 0, 0.3], 0.11, 0.45), [(24, film(k6, gold=-1, az=100, rim=[1.6, 1.6]))],
+                      'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.05, 0.12, 0.14, 0.14)}))
 
-    # 7 over the shoulder of the helper
+    # 7 behind the helper: he steps into the picture and closes the lane
     def c7(p, t):
-        x, o = H(t, 0.45), O(t, 0.45)
+        x, o = H(t, 1.1), O(t, 0.6)
         a = unit((x - o)[:2])
         n = np.array([a[1], -a[0]])
-        n = n * (1 if np.dot(n, ball_side[:2] - x[:2]) > 0 else -1)          # same side of the line as before
-        return np.array([*(x[:2] + a * 1.65 + n * 0.80), 1.30]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.76 + x[:2] * 0.24 + n * 0.22), 1.14]), 36
+        n = n * (1 if np.dot(n, np.asarray(k6[0][:2]) - o[:2]) > 0 else -1)          # same side of the line as the drive: attacker left, helper right
+        return np.array([*(x[:2] + a * 2.05 + n * 0.62), 1.32]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.70 + x[:2] * 0.30 + n * 0.02), 1.12]), 35
     k7 = c7(0.4, r['help'] + 0.4)
-    shots.append(Shot('help', 26, 28, [(26, r['help'] + 0.20), (28, r['help'] + 0.66)], c7, lambda p, t: (O(t, 0.2) + [0, 0, 0.35], 0.13, 0.35), [(26, film(k7, gold=-1, key=100, rim=[1.5, 1.7], hall=0.45))],
+    shots.append(Shot('help', 26, 28, [(26, r['help'] + 0.18), (28, r['help'] + 0.66)], c7, lambda p, t: (O(t, 0.2) + [0, 0, 0.35], 0.13, 0.35), [(26, film(k7, gold=-1, az=100, rim=[1.6, 2.0], hall=0.45, body=1.2))],
                       'the low man leaves his player: the second defender decides', [me], role='hero', allow=['angle', 'line'], text=[(25.4, 28.0, 'Now the help comes.')]))
 
     # 8 pull-up in the silence, released on the impact
     rel = r['release']
     o8 = S.at(me, 'pelvis', rel)
-    g = unit(RIM[:2] - o8[:2])
-    n8 = np.array([g[1], -g[0]])
+    g = math.atan2(*(RIM[:2] - o8[:2]))              # direction to the rim, clockwise from +y
 
     def c8(p, t):
         q, up = ease(p / 1.9), ease((t - rel + 0.40) / 0.42)
-        return np.array([*(o8[:2] - g * (4.55 - 0.45 * q) - n8 * (0.55 - 0.25 * q)), 0.32 + 0.12 * q]) + hand(p, 0.6, 6) + kick(p, 2.5 * BEAT, 0.6), np.array([*(o8[:2] + g * 0.55 + n8 * 0.02), 1.22 + 0.62 * up]), 38
+        w, D = g + math.radians(-14 + 5 * q), 4.75 - 0.45 * q
+        f, n = np.array([math.sin(w), math.cos(w)]), np.array([math.cos(w), -math.sin(w)])
+        return np.array([*(o8[:2] - f * D), 0.32 + 0.10 * q]) + hand(p, 0.6, 6) + kick(p, 2.5 * BEAT, 0.6), np.array([*(o8[:2] + f * 0.5 - n * 0.10), 1.20 + 0.62 * up]), 39
     k8 = c8(1.0, rel)
+    F8 = lambda **k: film(k8, gold=-1, az=105, el=36, **k)   # noqa: E731
     shots.append(Shot('pull-up', 28, 32, [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], c8, lambda p, t: (O(t, 0.2) + [0, 0, 0.4], 0.10, 0.8),
-                      [(28, film(k8, gold=-1, key=105, kel=36, rim=[1.5, 1.7], hall=0.42)), (30.4, film(k8, gold=-1, key=105, kel=36, rim=[1.6, 1.8], hall=0.42)), (30.6, film(k8, gold=-1, key=105, kel=36, rim=[2.2, 2.2], hall=0.6, ev=0.25)), (31.6, film(k8, gold=-1, key=105, kel=36, rim=[1.6, 1.8], hall=0.5))],
+                      [(28, F8(rim=[1.5, 1.7], hall=0.42)), (30.4, F8(rim=[1.6, 1.8], hall=0.42)), (30.6, F8(rim=[2.2, 2.2], hall=0.6, ev=0.25)), (31.6, F8(rim=[1.6, 1.8], hall=0.5))],
                       'up before the second hand is there', [me], role='hero', allow=['angle', 'line'], text=[(28.4, 31.4, 'Rise before he arrives.')]))
 
     # 9 the net
@@ -292,16 +359,16 @@ def story_duel(S, r):
         d = unit(o8[:2] - RIM[:2])
         return np.array([RIM[0] - 2.6 * d[1] * 0.9 + 0.2, RIM[1] + 3.1, 1.25]) + hand(p, 0.6, 7) + kick(p, 0.0, 0.5), np.array([0.0, 1.62, 2.93]), 20.5 - 0.8 * p
     k9 = c9(0.3, r['make'])
-    shots.append(Shot('net', 32, 33.5, [(32, r['make'] - 0.06), (33.5, r['make'] + 0.38)], c9, lambda p, t: (RIM - [0, 0, 0.2], 0.10, 0.3), [(32, film(k9, gold=1, key=100, rim=[1.6, 1.6]))],
+    shots.append(Shot('net', 32, 33.5, [(32, r['make'] - 0.07), (33.5, r['make'] + 0.26)], c9, lambda p, t: (RIM - [0, 0, 0.2], 0.10, 0.3), [(32, film(k9, gold=1, az=100, rim=[1.6, 1.6]))],
                       'the answer', [], role='detail', allow=['angle', 'line']))
 
     # 10 the picture that stays
     def c10(p, t):
-        w = math.radians(-112 + 3.0 * ease(p / 1.2))
+        w = math.radians(-148 + 3.0 * ease(p / 1.2))
         D = 5.0 - 0.18 * p
-        return np.array([o8[0] + 0.1 - math.sin(w) * D, o8[1] - 0.05 + math.cos(w) * D, 0.34]) + hand(p, 0.3, 8), np.array([o8[0] + 0.18, o8[1], 1.66]), 35
+        return np.array([o8[0] + 0.3 - math.sin(w) * D, o8[1] - 0.05 + math.cos(w) * D, 0.34]) + hand(p, 0.3, 8), np.array([o8[0] + 0.32, o8[1], 1.66]), 35
     k10 = c10(0.5, rel)
-    shots.append(Shot('the picture', 33.5, 36, [(33.5, rel - 0.055), (36, rel - 0.012)], c10, lambda p, t: (O(t, 0.1) + [0, 0, 0.5], 0.11, 0.45), [(33.5, film(k10, gold=1, key=70, kel=34, rim=[1.8, 1.8], hall=0.5))],
+    shots.append(Shot('the picture', 33.5, 36, [(33.5, rel - 0.055), (36, rel - 0.012)], c10, lambda p, t: (O(t, 0.1) + [0, 0, 0.5], 0.11, 0.45), [(33.5, film(k10, gold=1, az=70, el=34, rim=[1.8, 1.8], hall=0.5))],
                       'remember this picture', [me], role='hero', allow=['angle', 'line']))
     return shots
 
