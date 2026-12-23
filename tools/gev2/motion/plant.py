@@ -156,6 +156,14 @@ def _cross(rig, qc, hips, sc, lo, hi):
     return int((fd < 1.55 * 0.045 * sc).sum() + (sd < 0.075 * sc).sum())
 
 
+def _pops(qc, lo, hi, fps=FPS):
+    """frames in [lo, hi) with a bone that turns faster than slide.py's limit (1700 deg/s)"""
+    from mx import qconj, qmul, rotvec
+    q = qc[max(0, lo - 1):hi, :21]
+    w = np.linalg.norm(rotvec(qmul(q[1:], qconj(q[:-1]))), axis=-1) * fps
+    return int((np.degrees(w).max(1) > 1700).sum())
+
+
 def _tip(rig, s, sc):
     t = rig.index[f'toe.{s}']
     return (rig.restJoints[f'ball{s}'] + np.array([0, -0.09, 0.0]) - rig.head[t]) * sc
@@ -167,6 +175,22 @@ def _floor(rig, qc, hips, sc, D):
     z = np.minimum(H[..., 2], B[..., 2]) + D[..., 2]
     D[..., 2] += np.maximum(0, -z)
     return D
+
+
+def _touch(n, P_, tgt, low, s0, s1, r=6, hold=3, start=True, end=True):
+    """change (n, 3) of one ankle that puts the point P_ (n, 3) on the floor at tgt over [s0, s1): the height comes back over r frames, the
+    place stays `hold` frames longer, so the foot is up before it moves (no planted frame that still travels)"""
+    f = np.arange(n)
+    d = np.zeros((n, 3))
+    x0, x1 = max(0, s0 - hold) if start else s0, min(n, s1 + hold) if end else s1
+    d[x0:x1, :2] = tgt[:2] - P_[x0:x1, :2]
+    d[s0:s1, 2] = -low[s0:s1]
+    for k, (u0, u1) in ((slice(0, 2), (x0, x1)), (2, (s0, s1))):
+        if start and u0 > 0:
+            d[:u0, k] = d[u0, k] * (smooth01((f[:u0] - (u0 - r)) / r) if k == 2 else smooth01((f[:u0] - (u0 - r)) / r)[:, None])
+        if end and u1 < n:
+            d[u1:, k] = d[u1 - 1, k] * (smooth01(((u1 - 1 + r) - f[u1:]) / r) if k == 2 else smooth01(((u1 - 1 + r) - f[u1:]) / r)[:, None])
+    return d
 
 
 def _plans(n, a, b, H, B, low):
@@ -191,11 +215,7 @@ def _plans(n, a, b, H, B, low):
             s0 = max(0, a - 1)
             P_ = B[:, i] if B[b1, i, 2] <= H[b1, i, 2] else H[:, i]
             tgt = P_[b1]
-            d = np.zeros((n, 3))
-            d[s0:b1, :2] = tgt[:2] - P_[s0:b1, :2]
-            d[s0:b1, 2] = -low[s0:b1, i]
-            up = smooth01((f - (s0 - 6)) / 6)
-            d[:s0] = d[s0] * up[:s0, None]
+            d = _touch(n, P_, tgt, low[:, i], s0, b1, end=False)
             D = np.zeros((n, 2, 3)); D[:, i] = d
             out.append(('early', i, D))
         # the hanging foot comes down where it hangs: a real step
@@ -203,16 +223,84 @@ def _plans(n, a, b, H, B, low):
         P_ = H[:, i] if H[m, i, 2] < B[m, i, 2] else B[:, i]
         tgt = P_[m].copy()
         s0, s1 = max(0, a - 2), min(n, b + 2)
-        d = np.zeros((n, 3))
-        d[s0:s1, :2] = tgt[:2] - P_[s0:s1, :2]
-        d[s0:s1, 2] = -low[s0:s1, i]
-        up = smooth01((f - (s0 - 5)) / 5)
-        dn = smooth01(((s1 - 1 + 5) - f) / 5)
-        d[:s0] = d[s0] * up[:s0, None]
-        d[s1:] = d[s1 - 1] * dn[s1:, None]
+        d = _touch(n, P_, tgt, low[:, i], s0, s1)
         D = np.zeros((n, 2, 3)); D[:, i] = d
         out.append(('step', i, D))
     return out
+
+
+def flat_toes(qc, down, r=6):
+    """a toe that a fix put on the floor lies in line with its shoe, with r-frame ramps (no snap when a later pass straightens it)"""
+    from engine import nlerp
+    qc = qc.copy()
+    for i, s in enumerate('LR'):
+        if not down[:, i].any():
+            continue
+        w = gauss(down[:, i].astype(float)[:, None], r / 2.5)[:, 0]
+        w = np.clip(w / max(w.max(), 1e-6), 0, 1)[:, None]
+        f, t = IX[f'foot.{s}'], IX[f'toe.{s}']
+        qc[:, t] = nlerp(qc[:, t], qc[:, f], w)
+    return qc
+
+
+def float_runs(H, B, hips, fps=FPS, skip=None, high=0.15):
+    """behaviour.py's floats that are not jumps: both feet up, lower than `high`, longer than gravity allows for that height"""
+    lo = np.min(np.concatenate([H[:, :, 2], B[:, :, 2]], 1), 1)
+    lo = lo - np.percentile(lo, 8)
+    out = []
+    for a, b in _runs(lo > AIR):
+        h = float(lo[a:b].max())
+        if b - a < 3 or h >= high or (b - a) / fps <= 1.15 * 2 * np.sqrt(2 * h / 9.81) + 1 / fps:
+            continue
+        if skip is not None and skip[a:b].any():
+            continue
+        out.append((a, b))
+    return out
+
+
+def run_steps(rig, qc, hips, sc, skip=None, fps=FPS, every=9):
+    """a long skim with both feet off the floor (a computed close-out whose feet never land) becomes quick steps that land, one foot after the other"""
+    n = len(qc)
+    fixes = []
+    run_steps.down = np.zeros((n, 2), bool)
+    _, _, H, B = points(rig, qc, hips, sc)
+    for a, b in float_runs(H, B, hips, fps, skip):
+        low = np.minimum(H[..., 2], B[..., 2])
+        lo, hi = max(0, a - 20), min(n, b + 20)
+        c0, p0 = _cross(rig, qc, hips, sc, lo, hi), _pops(qc, lo, hi)
+        best = None
+        for first, every, r, hold in [(f, e, r, h) for r, h in ((6, 2), (8, 2), (6, 0), (8, 0)) for e in (9, 11, 13) for f in (0, 1)]:
+            D = np.zeros((n, 2, 3))
+            f = np.arange(n)
+            k = max(2, int(round((b - a) / every)))
+            edges = np.linspace(a, b, k + 1).round().astype(int)
+            for j in range(k):
+                i = (first + j) % 2
+                s0, s1 = max(0, edges[j] - 1), min(n, edges[j + 1] + 1)
+                m = (s0 + s1) // 2
+                P_ = H[:, i] if H[m, i, 2] < B[m, i, 2] else B[:, i]
+                d = _touch(n, P_, P_[m], low[:, i], s0, s1, r=r, hold=hold)
+                D[:, i] += d
+            D = _floor(rig, qc, hips, sc, D)
+            q2 = move_ankles(rig, qc, hips, sc, D)
+            _, _, H2, B2 = points(rig, q2, hips, sc)
+            left = sum(min(y, b) - max(x, a) for x, y in float_runs(H2, B2, hips, fps) + air_runs(H2, B2, hips, fps) if x < b and y > a)
+            cr = _cross(rig, q2, hips, sc, lo, hi) - c0 + 2 * max(0, _pops(q2, lo, hi) - p0)
+            cost = 10 * left + 5 * max(cr, 0)
+            if best is None or cost < best[0]:
+                best = (cost, first, q2, left, cr)
+            if cost == 0:
+                break
+        if best and best[3] == 0 and best[4] <= 0:
+            qc = best[2]
+            fixes.append(('steps', 'LR'[best[1]], round(a / fps, 2), round(b / fps, 2)))
+            _, _, H, B = points(rig, qc, hips, sc)
+            w = slice(max(0, a - 3), min(n, b + 3))
+            run_steps.down[w] |= np.minimum(H[w, :, 2], B[w, :, 2]) < 0.01
+            qc = flat_toes(qc, run_steps.down)
+        else:
+            fixes.append(('refused', round(a / fps, 2), round(b / fps, 2), best[3], best[4]))
+    return qc, fixes
 
 
 def hops(rig, qc, hips, sc, skip=None, fps=FPS):
@@ -229,18 +317,18 @@ def hops(rig, qc, hips, sc, skip=None, fps=FPS):
         low = np.minimum(H[..., 2], B[..., 2])
         for a, b in R:
             lo, hi = max(0, a - 20), min(n, b + 20)
-            c0 = _cross(rig, qc, hips, sc, lo, hi)
+            c0, p0 = _cross(rig, qc, hips, sc, lo, hi), _pops(qc, lo, hi)
             best = None
             for kind, i, D in _plans(n, a, b, H, B, low):
                 D = _floor(rig, qc, hips, sc, D)
                 q2 = move_ankles(rig, qc, hips, sc, D)
                 _, _, H2, B2 = points(rig, q2, hips, sc)
                 left = sum(min(y, b + 3) - max(x, a - 3) for x, y in air_runs(H2, B2, hips, fps) if x < b + 3 and y > a - 3)
-                cr = _cross(rig, q2, hips, sc, lo, hi) - c0
+                cr = _cross(rig, q2, hips, sc, lo, hi) - c0 + 2 * max(0, _pops(q2, lo, hi) - p0)
                 cost = 10 * left + 5 * max(cr, 0) + float(np.linalg.norm(D[..., :2], axis=-1).sum()) / max(1, b - a)
                 if best is None or cost < best[0]:
                     best = (cost, kind, i, q2, left, cr)
-            if best and best[4] == 0:
+            if best and best[4] == 0 and best[5] <= 0:
                 qc = best[3]
                 fixes.append((best[1], 'LR'[best[2]], round(a / fps, 2), round(b / fps, 2), best[5]))
                 _, A, H, B = points(rig, qc, hips, sc)
@@ -252,17 +340,24 @@ def hops(rig, qc, hips, sc, skip=None, fps=FPS):
     return qc, fixes
 
 
-def run(rig, qc, hips, sc, skip=None, do_pin=True, do_hops=True, feet=None):
+def run(rig, qc, hips, sc, skip=None, do_pin=True, do_hops=True, feet=None, do_floats=True):
     """both passes; feet (n, 2, 4) = the support track of the file (anchor, support 0..1): a foot that a fix put down is marked on it"""
     rep = {}
+    if do_floats:
+        qc, rep['floats'] = run_steps(rig, qc, hips, sc, skip)
     if do_hops:
         qc, rep['hops'] = hops(rig, qc, hips, sc, skip)
     if do_pin:
         qc, rep['pin'] = pin(rig, qc, hips, sc, keep=None)
-    if feet is not None and do_hops and hops.down.any():
+    down = np.zeros((len(qc), 2), bool)
+    if do_hops:
+        down |= hops.down
+    if do_floats:
+        down |= run_steps.down
+    if feet is not None and down.any():
         _, _, _, B = points(rig, qc, hips, sc)
         for i in range(2):
-            m = hops.down[:, i] & (feet[:, i, 3] < 0.5)
+            m = down[:, i] & (feet[:, i, 3] < 0.5)
             feet[m, i, :2] = B[m, i, :2]
             feet[m, i, 3] = 1.0
     return qc, rep
