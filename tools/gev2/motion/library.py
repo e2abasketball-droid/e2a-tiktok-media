@@ -32,7 +32,7 @@ CLIPS = {
     '102_33': [(0, 40, 'hold'), (40, None, 'ball')],
     '06_01': [(0, None, 'free')], '06_14': [(0, 75, 'ball'), (75, None, 'shoot')], '06_15': [(0, 90, 'ball'), (90, None, 'shoot')],
     '124_03': [(0, None, 'shoot')], '124_04': [(0, None, 'shoot')], '124_05': [(0, None, 'shoot')], '124_06': [(0, None, 'layup')],
-    '09_12': [(0, None, 'free')], '141_01': [(0, None, 'free')], '141_02': [(0, None, 'free')], '141_03': [(0, None, 'free')], '141_19': [(0, None, 'free')], '141_20': [(0, None, 'idle free')],
+    '09_12': [(0, None, 'free')], '141_01': [(0, None, 'free')], '141_02': [(0, None, 'free')], '141_03': [(0, None, 'free')], '141_19': [(0, None, 'free')], '141_20': [(0, 345, 'idle free')],
 }
 for i in range(2, 14):
     CLIPS.setdefault('06_%02d' % i, [(0, None, 'ball')])

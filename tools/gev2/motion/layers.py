@@ -58,6 +58,61 @@ def v33_contacts(rig, qc, hips, sc, feet):
     return out
 
 
+def mixc(q0, q1, w):
+    """blend of two rotation tracks without flips: the rotation vector between them stays continuous in time even near 180 degrees"""
+    r = rotvec(qmul(q1, qconj(q0)))
+    on = w > 1e-4
+    for a, b in _runs(on):
+        k = a + int(np.argmax(w[a:b]))
+        for rng, st in ((range(k + 1, b), -1), (range(k - 1, a - 1, -1), 1)):
+            for f in rng:
+                m = np.linalg.norm(r[f])
+                if m > 2.2:
+                    alt = r[f] * (1 - 2 * np.pi / m)
+                    if np.linalg.norm(alt - r[f + st]) < np.linalg.norm(r[f] - r[f + st]):
+                        r[f] = alt
+    return qmul(expmap(r * w[:, None]), q0)
+
+
+def smooth_arms(v33, sigma=1.5):
+    """the V3.3 arms have one-frame snaps: light smoothing in the frame of the chest"""
+    out = v33.copy()
+    c = qconj(v33[:, IX['chest']])
+    for s in 'LR':
+        for b in ARM:
+            k = IX[f'{b}.{s}']
+            r = qmul(c, v33[:, k])
+            sg = np.cumprod(np.concatenate([[1.0], np.where((r[1:] * r[:-1]).sum(-1) < 0, -1.0, 1.0)]))
+            out[:, k] = qmul(v33[:, IX['chest']], qnorm(gauss(r * sg[:, None], sigma)))
+    for b in ('neck', 'head'):
+        r = qmul(c, v33[:, IX[b]])
+        sg = np.cumprod(np.concatenate([[1.0], np.where((r[1:] * r[:-1]).sum(-1) < 0, -1.0, 1.0)]))
+        out[:, IX[b]] = qmul(v33[:, IX['chest']], qnorm(gauss(r * sg[:, None], 3.0)))
+    return out
+
+
+def despike(qc, thr=1500.0, fps=60, sigma=3.0):
+    """a hand that flips within a few frames (blend between far apart orientations) is smoothed there, in the frame of the forearm"""
+    qc = qc.copy()
+    for s in 'LR':
+        f, h = IX[f'forearm.{s}'], IX[f'hand.{s}']
+        for _ in range(2):
+            r = qmul(qconj(qc[:, f]), qc[:, h])
+            sg = np.cumprod(np.concatenate([[1.0], np.where((r[1:] * r[:-1]).sum(-1) < 0, -1.0, 1.0)]))
+            r = r * sg[:, None]
+            w = np.degrees(np.linalg.norm(rotvec(qmul(r[1:], qconj(r[:-1]))), axis=-1)) * fps
+            bad = np.zeros(len(r)); bad[1:] = w > thr
+            if not bad.any():
+                break
+            m = np.clip(gauss(np.convolve(bad, np.ones(7), 'same')[:, None].clip(0, 1), 2.0)[:, 0], 0, 1)
+            new = qmul(qc[:, f], _mix(qnorm(r), qnorm(gauss(r, sigma)), m))
+            d = qmul(new, qconj(qc[:, h]))
+            for b in ('hand', 'fingers1', 'fingers2', 'thumb'):
+                k = IX[f'{b}.{s}']
+                qc[:, k] = qmul(d, qc[:, k])
+    return qc
+
+
 def copy_arm(qc, v33, s, w):
     """V3.3 arm (relative to the chest) blended in with weight w (n,)"""
     if w.max() <= 0:
@@ -66,7 +121,7 @@ def copy_arm(qc, v33, s, w):
     d = qmul(qc[:, IX['chest']], qconj(v33[:, IX['chest']]))
     for b in ARM:
         k = IX[f'{b}.{s}']
-        qc[:, k] = _mix(qc[:, k], qmul(d, v33[:, k]), w)
+        qc[:, k] = mixc(qc[:, k], qmul(d, v33[:, k]), w)
     return qc
 
 
@@ -79,7 +134,7 @@ def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None, pole=None, wpole=N
     cl, ua, fo, ha = (IX[f'{b}.{s}'] for b in ('clavicle', 'upperarm', 'forearm', 'hand'))
     fr = rig.fingers[s]
     P = fk(rig, qc, hips, sc)
-    q_h = _mix(qc[:, ha], qhand, w)
+    q_h = mixc(qc[:, ha], qhand, w)
     cur = palm(rig, qc, P, sc, s)
     tgt = cur * (1 - w[:, None]) + target * w[:, None]
     wrist = tgt - qrot(q_h, np.broadcast_to((np.array(fr['palm']) - np.array(fr['W'])) * sc, (n, 3)))
@@ -109,7 +164,7 @@ def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None, pole=None, wpole=N
     tw = np.concatenate([fd * p, rel[:, 3:4]], -1)
     tw = np.where(tw[:, 3:4] < 0, -tw, tw)
     ang = 2 * np.arctan2(np.linalg.norm(tw[:, :3], axis=1), tw[:, 3]) * np.sign(p[:, 0])
-    ang = np.clip(ang, -np.radians(110), np.radians(110))
+    ang = gauss(np.clip(ang, -np.radians(110), np.radians(110))[:, None], 2.5)[:, 0]
     qc[:, fo] = qmul(axang(fd, 0.5 * ang * w), qc[:, fo])
     dh = qmul(q_h, qconj(qc[:, ha]))
     for b in ('hand', 'fingers1', 'fingers2', 'thumb'):
@@ -120,6 +175,11 @@ def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None, pole=None, wpole=N
             k = IX[f'{b}.{s}']
             qc[:, k] = _mix(qc[:, k], fing[b], w)
     return qc, over * w
+
+
+def _runs(c):
+    d = np.diff(np.concatenate([[0], np.asarray(c, int), [0]]))
+    return zip(np.where(d == 1)[0], np.where(d == -1)[0])
 
 
 def limb_ik(q1, q2, A, B, C, target, l1, l2, hinge_rest, reach, pole=None, wpole=None):
@@ -136,13 +196,19 @@ def limb_ik(q1, q2, A, B, C, target, l1, l2, hinge_rest, reach, pole=None, wpole
     d1 = target - A
     D = np.linalg.norm(d1, axis=1)
     over = np.maximum(0, D - (l1 + l2) * reach)
-    D = np.clip(D, abs(l1 - l2) + 0.03, (l1 + l2) * reach)
+    lo = np.sqrt(l1 * l1 + l2 * l2 - 2 * l1 * l2 * np.cos(np.radians(27)))      # an elbow folds up to about 153 degrees
+    D = np.clip(D, lo, (l1 + l2) * reach)
     d1 = unit(d1)
     e1 = qrot(between(d0, d1), e0)
     e1 = unit(e1 - (e1 * d1).sum(-1, keepdims=True) * d1)
     if pole is not None:      # swivel: the elbow is turned towards a wanted side (rotation about the shoulder-wrist line)
         p = unit(pole - (pole * d1).sum(-1, keepdims=True) * d1)
         ang = np.arctan2((np.cross(e1, p) * d1).sum(-1), (e1 * p).sum(-1))
+        # continuous angle (no flip at +-180 degrees), smoothed: the elbow glides to its side
+        for a0, a1 in _runs(wpole > 1e-3):
+            u = np.unwrap(ang[a0:a1])
+            c = u[np.argmax(wpole[a0:a1])]
+            ang[a0:a1] = gauss((u - 2 * np.pi * np.round(c / (2 * np.pi)))[:, None], 2.5)[:, 0]
         e1 = qrot(axang(d1, ang * wpole), e1)
     a = (l1 * l1 - l2 * l2 + D * D) / (2 * D)
     h = np.sqrt(np.maximum(l1 * l1 - a * a, 0))
