@@ -57,6 +57,7 @@ runs it first: a FAIL stops the export. A clean list is not an approval.
   `still` = a picture instead of the 3D render (design work, covers) or `"navy"` = the ground of the brand (under a closing card nothing 3D is rendered).
   A path with `####` is a moving picture made elsewhere (old engine, path-traced hold), one file per frame: `"still": "gev2/seq/old-spain/####.jpg", "stillFrom": 0, "stillStep": 1,
   "stillN": 120`. Put the files in `/tmp/gev2/seq/<name>/` (or `$GEV2_SEQ`) before the bundle is built. Transitions work with it like with any shot.
+  Old pictures belong to one version of a play: when its tracks, time or camera change, `showcase.py` and `before_after.py` say so and `compare.py plates <name>` draws them again.
 - `cuts`: `after` = index of the shot before the cut, `type` (§5), `frames` 8-14 (each type has its own default), `args`. The two shots overlap by these frames, so the
   piece gets shorter by them. No entry = hard cut.
 - `layers`: `t0`, `t1` in seconds of the piece; `args` as in §4. A layer speaks about the shot that is seen; `shot` (index) fixes another one.

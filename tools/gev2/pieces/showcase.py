@@ -195,8 +195,12 @@ def worlds():
 
 def before_now():
     """the old engine's pictures, a sweep of light, the new engine from the same place at the same second; the play runs on through the sweep"""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from compare import stale
     for k, (name, b) in enumerate([('spain-wide', 96), ('iso-close', 102)]):
         d = SEQ / f'old-{name}'
+        if stale(name):
+            print(f'showcase: old pictures of another version of the play: python3 tools/gev2/compare.py plates {name}')
         if not (d / 'README.json').exists():
             d = SEQ / 'old-spain-wide'
             print('showcase: no plates', name)
