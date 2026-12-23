@@ -89,11 +89,11 @@ export class Labels {
     }
     const place: Place = it.dx !== undefined || it.dy !== undefined || !S.length ? {dx: it.dx ?? 0, dy: it.dy ?? 0, at: it.at ?? 'head', cost: 0, hits: 0, out: 0} : placeLabel(S, T.tw * px + 10, px + 26, {...SAFE, y1: SAFE.y1 * (scale / (16 / 9)), y0: SAFE.y0 * (scale / (16 / 9))});
     if (place.hits || place.out > 4) console.log(`gev2 label "${it.text}": ${place.hits} overlaps with a face or the ball, ${place.out.toFixed(0)} px outside the safe area`);
-    const m = new THREE.MeshBasicMaterial({map: T.t, transparent: true, depthWrite: false, toneMapped: false, depthFunc: it.kind === 'floor' ? THREE.LessEqualDepth : THREE.AlwaysDepth});
+    const m = new THREE.MeshBasicMaterial({map: T.t, transparent: true, depthWrite: false, toneMapped: false, depthFunc: it.kind === 'floor' ? THREE.LessEqualDepth : THREE.AlwaysDepth, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8});
     m.color.setScalar(ink > 0.5 ? 1 : 1.7);
     const geo = new THREE.PlaneGeometry(T.w, T.h);
     geo.translate(0, (T.cy - 0.5) * T.h, 0);
-    const face = new THREE.Mesh(geo, m), mask = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: T.t, alphaTest: 0.82, colorWrite: false, depthFunc: m.depthFunc})), g = new THREE.Group();
+    const face = new THREE.Mesh(geo, m), mask = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: T.t, alphaTest: 0.82, colorWrite: false, depthFunc: m.depthFunc, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8})), g = new THREE.Group();
     face.renderOrder = 60;
     mask.renderOrder = 61;
     (mask.material as THREE.Material).transparent = true;

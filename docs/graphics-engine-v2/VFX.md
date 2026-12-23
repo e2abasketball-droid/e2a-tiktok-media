@@ -95,3 +95,19 @@ place is free the browser prints `gev2 label "X": n overlaps ...` (look for it i
    `beam`, areas with `wash`, pass `c.ink`. Something in the air: `registerFx` in `air.ts`.
 2. One entry in `EFFECTS` (`catalogue.ts`): purpose, moment, event types in `from`, `min`, `cast`, `build`.
 3. `$R atlas <play> x.json --names <effect>`, one frame, look at it at 360 px. The test checks that every entry builds something from real events.
+
+## 8. Measured
+| what | value | command (from `template/`) |
+|---|---|---|
+| ring anchor to the middle of the planted feet, five finished plays | median 3.9-5.5 cm, 95 % 19-26 cm | `$R check` |
+| acceleration of the ring against that of the hips (95 %) | 6.8-7.2 against 10.8-12.6 m/s2 | `$R check` |
+| free corridor drawn against the clearance measured by the intelligence | 31 windows, worst 0.007 m | `vfx.test.ts` |
+| seconds and metres written on the floor against the intelligence | 9 catches, worst 0.005 s, 0.006 m | `vfx.test.ts` |
+| rules of section 6 | 80 cases (5 plays x 8 lessons x max 1 or 2), 30 checks per second | `vfx.test.ts` |
+
+## 9. What the other parts need to know
+- `World.ts` creates `VfxLayer` (calm and words) and updates it after the camera; `shader.ts` has a list `LATE` of hooks that run after a material's own changes.
+- `calm.ts` replaces the text `outgoingLight += proj.rgb` in the court shader: calm goes in before it, and the light of the graphics is divided by alpha^0.8 (the canvas is
+  premultiplied sRGB: decoded, a soft edge gave only alpha^2.2 of the light and took 0.7 alpha of the wood away, so halos looked dirty). If that line of `Court.tsx`
+  changes, `rep()` stops with an error instead of losing the effect silently.
+- Several worlds can live at the same time (transitions): uniforms are written in `update`, right before the picture is drawn.
