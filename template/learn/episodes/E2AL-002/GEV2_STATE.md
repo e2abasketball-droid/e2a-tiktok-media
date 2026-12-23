@@ -17,3 +17,25 @@ Objetivo: misma lección, misma toma de voz (V6, 0 créditos), mismas jugadas/co
 - [ ] Render completo learn 1920x1080 (V3 del motor si está congelado y mejor)
 - [ ] QC: -14 LUFS ±1, TP <= -1, subtítulos blancos, sin bote, 1 pantalla
 - [ ] e2a-learn-masters: rama claude/project-thread-9muv3u, PR (no sustituir el máster actual)
+
+## Cuerpos gev2 (15b62b8c, 23 dic 23:55Z)
+Comando: cd template; OMP_NUM_THREADS=1 python3 ../tools/gev2/bodies.py <ids> --out /tmp/e2al2gev/anim --jobs 3 (pip install scipy antes).
+Solapes 0 salvo e2al2-m-double (5 fr). Errores de balón finales: 15 en 9 jugadas; 14 son TRAVEL de la etapa M2 (poseedor parado que replanta el pie de pivote 0,25-0,52 m), 1 PENETRATION tablero (c5-bad 5,57 s).
+```
+e2al2-rot final ball errors 2
+e2al2-sc final ball errors 1
+e2al2-overload final ball errors 3
+e2al2-c5-bad final ball errors 2
+e2al2-c5-good final ball errors 1
+e2al2-reb final ball errors 1
+e2al2-m-nobox final ball errors 0
+e2al2-m-static final ball errors 0
+e2al2-m-double final ball errors 0
+e2al2-m-hp-good final ball errors 0
+e2al2-full final ball errors 2
+e2al-c6-c-highpost final ball errors 0
+e2al-c6-b-drive final ball errors 1
+e2al-c6-f-skip final ball errors 0
+e2al2-hp final ball errors 2
+```
+Defecto conocido del motor (MOTION_V2.md §6). Preguntado al hilo 001 si se corrige en motor/puente (común a los 30 Learn).
