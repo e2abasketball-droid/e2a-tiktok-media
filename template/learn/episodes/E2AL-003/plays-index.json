@@ -1,7 +1,7 @@
 {
  "e2al3-r1": {
   "title": "E2AL-003 read 1: X2 stays home, nobody takes the roll -> pass to the roller",
-  "duration": 5.815,
+  "duration": 5.788,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -15,10 +15,10 @@
    "pop": 2.05,
    "p_roll": 2.55,
    "p_roll_c": 3.27,
-   "layup": 4.215,
-   "layup_in": 4.615,
-   "gather": 3.617,
-   "end": 5.815
+   "layup": 4.188,
+   "layup_in": 4.588,
+   "gather": 3.59,
+   "end": 5.788
   },
   "read": 1
  },
@@ -68,7 +68,7 @@
  },
  "e2al3-c2-bad": {
   "title": "E2AL-003 ch2: poor spacing (corners up, back screener too high, paint crowded)",
-  "duration": 5.8,
+  "duration": 5.1,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -77,7 +77,7 @@
    "attack": 1.02,
    "roll": 1.4,
    "dead": 2.7,
-   "end": 5.8
+   "end": 5.1
   }
  },
  "e2al3-c3-early": {
@@ -113,7 +113,7 @@
  },
  "e2al3-c5-drop": {
   "title": "E2AL-003 ch5: deep drop, the back screen traps X5 above it, lob behind the screener, roller finishes",
-  "duration": 5.848,
+  "duration": 5.528,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -126,15 +126,15 @@
    "open": 2.3,
    "p_roll": 2.55,
    "p_roll_c": 3.33,
-   "layup": 4.248,
-   "layup_in": 4.648,
-   "gather": 3.65,
-   "end": 5.848
+   "layup": 3.928,
+   "layup_in": 4.328,
+   "gather": 3.33,
+   "end": 5.528
   }
  },
  "e2al3-c5-switch": {
   "title": "E2AL-003 ch5: switch, then the back screen on the small defender, the roller seals and scores",
-  "duration": 6.898,
+  "duration": 6.28,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -144,11 +144,11 @@
    "switch": 1.25,
    "roll": 1.4,
    "p_in": 3.3,
-   "p_in_c": 4.25,
-   "layup": 5.298,
-   "layup_in": 5.698,
-   "gather": 4.7,
-   "end": 6.898
+   "p_in_c": 4.082,
+   "layup": 4.68,
+   "layup_in": 5.08,
+   "gather": 4.082,
+   "end": 6.28
   }
  },
  "e2al3-c5-slip": {
@@ -167,7 +167,7 @@
  },
  "e2al3-c5-hedge": {
   "title": "E2AL-003 ch5: hedge, pass behind it to the short roll, 4 v 3, the roller scores from the middle",
-  "duration": 5.77,
+  "duration": 6.17,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -178,14 +178,14 @@
    "shortroll": 1.6,
    "p_short": 2.05,
    "p_short_c": 2.67,
-   "shot": 3.65,
-   "shot_in": 4.57,
-   "end": 5.77
+   "shot": 4.05,
+   "shot_in": 4.97,
+   "end": 6.17
   }
  },
  "e2al3-c6-help": {
   "title": "E2AL-003 ch6: weak-side X4 helps on the roller, O4 lifts, kick-out, open three",
-  "duration": 6.961,
+  "duration": 6.867,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -200,10 +200,10 @@
    "help": 2.25,
    "lift": 2.2,
    "p_kick": 3.15,
-   "p_kick_c": 4.191,
-   "shot": 4.691,
-   "shot_in": 5.761,
-   "end": 6.961
+   "p_kick_c": 4.097,
+   "shot": 4.597,
+   "shot_in": 5.667,
+   "end": 6.867
   }
  },
  "e2al3-m-angle": {
@@ -218,7 +218,7 @@
  },
  "e2al3-m-norelocate": {
   "title": "E2AL-003 ch7 mistake: the back screener stays in the paint, X2 guards two players",
-  "duration": 5.4,
+  "duration": 5.0,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -230,7 +230,7 @@
    "contact2": 1.82,
    "roll": 1.4,
    "stuck": 2.9,
-   "end": 5.4
+   "end": 5.0
   }
  },
  "e2al3-m-rollstop": {
@@ -282,7 +282,7 @@
  },
  "e2al3-m-static": {
   "title": "E2AL-003 ch7 mistake: everybody else stands still, the help is free",
-  "duration": 5.2,
+  "duration": 5.0,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -291,7 +291,7 @@
    "attack": 1.02,
    "roll": 1.4,
    "free": 2.6,
-   "end": 5.2
+   "end": 5.0
   }
  },
  "e2al3-g1": {
@@ -320,7 +320,7 @@
  },
  "e2al3-g2": {
   "title": "E2AL-003 ch8 possession 2 (switch): back screen on the small defender, seal, finish",
-  "duration": 9.498,
+  "duration": 8.88,
   "marks": {
    "start": 0.0,
    "action": 2.6,
@@ -331,17 +331,17 @@
    "switch": 3.85,
    "roll": 4.0,
    "p_in": 5.9,
-   "p_in_c": 6.85,
-   "layup": 7.898,
-   "layup_in": 8.298,
-   "gather": 7.3,
-   "end": 9.498
+   "p_in_c": 6.682,
+   "layup": 7.28,
+   "layup_in": 7.68,
+   "gather": 6.682,
+   "end": 8.88
   },
   "game": 2
  },
  "e2al3-g3": {
   "title": "E2AL-003 ch8 possession 3 (hedge): short roll, the weak-side defender steps up, kick to the corner three",
-  "duration": 10.1,
+  "duration": 9.852,
   "marks": {
    "start": 0.0,
    "action": 2.6,
@@ -353,12 +353,12 @@
    "shortroll": 4.2,
    "p_short": 4.65,
    "p_short_c": 5.27,
-   "p_corner": 6.1,
-   "p_corner_c": 7.38,
-   "shot": 7.83,
-   "shot_in": 8.9,
+   "p_corner": 6.35,
+   "p_corner_c": 7.132,
+   "shot": 7.582,
+   "shot_in": 8.652,
    "stepup": 5.85,
-   "end": 10.1
+   "end": 9.852
   },
   "game": 3
  }

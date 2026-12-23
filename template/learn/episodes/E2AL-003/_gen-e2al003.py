@@ -84,6 +84,10 @@ glow = lambda p, fr, to, color=GOLD, r=1.1, strength=0.8: {'type': 'glow', 'play
 pin = lambda p, text, fr, to, tone='white', size=28: {'type': 'pin', 'player': p, 'text': text, 'tone': tone, 'size': size, 'from': fr, 'to': to}
 
 
+# V3 (audit C-003-4 LABEL-COVER): per-shot pin placement overrides (slot: 0 above head, 1/2 beside, 3 under the feet)
+PIN_OVR = {('07-m5', 'STOPS EARLY'): {'slot': 3}}
+
+
 def scr(k, screener, target, t_play, fr, to):
     """screen indicator (flat floor T) under a screener, facing the defender he screens at play time t_play"""
     a, b = pos(k, screener, t_play), pos(k, target, t_play)
@@ -169,6 +173,7 @@ def build(words, voice, music=None):
         scl = []
         for o in sc:
             o = dict(o)
+            o.update(PIN_OVR.get((sid, o.get('text')), {}))
             o['from'], o['to'] = loc(o['from']), loc(o['to'])
             scl.append(o)
         shots.append({'id': sid, 'name': sid, 'at': r3(at), 'play': PIDS[k], 'remap': rml,
@@ -260,9 +265,9 @@ def build(words, voice, music=None):
         markers(t0, t1) + [ring('O2', W(9, 'Two') - 0.1, t1, GOLD, 1.0, True), ftext('WEAK SIDE', -2.6, 1.0, W(9, 'weak'), t1, 0.5),
                            ring('O3', W(9, 'Three'), t1, GOLD, 1.0), ring('O4', W(9, 'four'), t1, GOLD, 1.0),
                            space(0, 3.4, W(9, 'paint'), t1, 1.25, 2.6, 1.5708), ftext('EMPTY FOR THE ROLL', 0, 4.3, W(9, 'paint') + 0.2, t1, 0.45)],
-        [pin('O2', 'LOW, WEAK SIDE', W(9, 'Two'), W(9, 'Three') - 0.1, 'gold'), pin('O3', 'CORNER', W(9, 'corners'), t1, 'gold'), pin('O4', 'CORNER', W(9, 'corners') + 0.1, t1, 'gold')])
+        [pin('O3', 'CORNER', W(9, 'corners'), t1, 'gold'), pin('O4', 'CORNER', W(9, 'corners') + 0.1, t1, 'gold')])
     item('badge', S(8), t1, text='CORRECT SPACING')
-    item('caption', S(9), W(9, 'Three') - 0.1, text='2 LOW ON THE WEAK SIDE', sub='behind the play')
+    item('caption', S(9), W(9, 'Three') - 0.1, text='2 LOW, WEAK SIDE', sub='behind the play')
     item('caption', W(9, 'Three'), t1 + 0.05, text='3 AND 4 IN THE CORNERS', sub='the paint stays empty for the roll')
     # poor spacing (lines 10-11)
     t0 = t1
@@ -311,7 +316,7 @@ def build(words, voice, music=None):
     add('03-pop', t0, 'r1', rm, still(push(CAM_CLOSE, 0.93), t0, S(17)),
         markers(t0, S(17)) + [route('O2', 2.0, 3.65, t0, S(17)), ring('O1', W(16, 'one'), S(17), GOLD, 1.0, True)],
         [pin('O2', 'RELOCATES', S(16) + 0.2, W(16, 'one'), 'gold'), pin('O1', 'READS', W(16, 'reads'), S(17), 'gold')])
-    item('caption', S(16), S(17) - 0.1, text='STEP 4 · RELOCATE AND READ')
+    item('caption', S(16), S(17) - 0.1, text='STEP 4 · TWO RELOCATES, ONE READS')  # V3 S-READ: the caption says what the voice says
     t0b = r3(S(17))
     rm = RM('r1', t0b, m['roll']).reach(W(17, 'hit') + 0.1, m['contact2'] - 0.2, 0.16).reach(W(17, 'moves') + 0.3, m['contact2'] + 0.05, 0.1).hold(t1)
     add('03-rule', t0b, 'r1', rm, still(push(CAM_CLOSE, 0.9), t0b, t1),
@@ -349,8 +354,8 @@ def build(words, voice, music=None):
     cut['r1'] = r3(S(21) - 0.15)
     t1 = cut['r1']
     add('04-start', t0, 'r1', RM('r1', t0, m['contact2']).hold(t1), drift(CAM_PANEL, t0, t1, 0.97), markers(t0, t1))
-    item('point', S(20) + 2.7, t1 + 0.2, heading='Three main reads', items=[
-        {'text': 'Nobody takes the roll', 'at': r3(S(20) + 2.8)}, {'text': 'Two\'s defender helps', 'at': r3(S(20) + 3.1)},
+    item('point', S(20) + 2.7, t1 + 0.2, heading='Three reads', items=[  # V3 S-READ: 13 -> 10 words in 3.3 s
+        {'text': 'Open roll', 'at': r3(S(20) + 2.8)}, {'text': 'Two\'s defender helps', 'at': r3(S(20) + 3.1)},
         {'text': 'Five\'s defender escapes', 'at': r3(S(20) + 3.4)}])
 
     def read(sid, k, kl, kt, rm, ov, sc, title, sub, t_end):
@@ -391,10 +396,10 @@ def build(words, voice, music=None):
     t1 = cut['ch5']
     add('04-recap', t0, 'r1', RM('r1', t0, m['contact2'] + 0.1).play(t1, 0.1), drift(CAM_PANEL, t0, t1, 0.96),
         markers(t0, t1) + [ring('O1', t0, t1, GOLD, 1.0, True), ring('O5', t0 + 0.3, t1, GOLD, 0.95), ring('O2', t0 + 0.6, t1, GOLD, 0.95)])
-    item('point', t0 + 0.1, t1 + 0.3, heading='Same action · three reactions', items=[
-        {'text': 'Nobody takes the roll → hit five', 'at': r3(t0 + 0.2)},
-        {'text': 'Two\'s defender leaves → two pops', 'at': r3(t0 + 0.6)},
-        {'text': 'Five\'s defender escapes → one attacks', 'at': r3(t0 + 1.0)},
+    item('point', t0 + 0.1, t1 + 0.3, heading='Three reactions', items=[  # V3 S-READ: 28 -> 15 words in 5.35 s
+        {'text': 'No help → hit five', 'at': r3(t0 + 0.2)},
+        {'text': 'Two\'s man leaves → pop', 'at': r3(t0 + 0.8)},
+        {'text': 'Five\'s man escapes → attack', 'at': r3(t0 + 1.4)},
         {'text': 'Read first, then decide', 'at': r3(W(27, 'reads') - 0.1), 'tone': 'white'}])
 
     # ============================================================================ CH5 COVERAGES
@@ -406,7 +411,9 @@ def build(words, voice, music=None):
     rm = RM('c5-drop', t0, 0.0).hold(W(29, 'sits') - 0.3).reach(W(29, 'hits') + 0.1, md['backscreen_hit'], 0.75).reach(W(29, 'catches') + 0.3, md['p_roll_c'], 0.8) \
         .reach(S(30) - 0.1, md['layup_in'] + 0.15, 0.85).hold(t1)  # V2: the finish is shown (lob -> catch -> two steps -> layup)
     add('05-drop', t0, 'c5-drop', rm, still(CAM_MAIN, t0, t1),
-        markers(t0, t1) + [ring('X5', W(29, 'sits') - 0.2, W(29, 'hits') + 0.6, WHITE, 0.95), space(-0.6, 2.9, W(29, 'sits'), W(29, 'hits'), 1.0, None, 0, WHITE),
+        markers(t0, t1) + [ring('X5', W(29, 'defender') - 0.1, W(29, 'hits') + 0.6, WHITE, 0.95),   # V4 (owner 2:50): the ONLY white circle of the
+                           # deep drop is X5's ring under his feet from 'Five's defender'; the white open-space disc at (-0.6, 2.9) (the lob
+                           # target) sat under X2 while he crossed the lane and read as 'his' circle: removed
                            scr('c5-drop', 'O2', 'X5', md['backscreen_hit'], W(29, 'back') - 0.2, S(30)), route('O5', 1.4, 3.3, W(29, 'hits'), S(30))]
         + passes('c5-drop', 0, 99, W(29, 'hits'), S(30))
         + [space(2.6, 6.7, W(30, 'pulls') - 0.2, t1, 0.9), ghost('O2', [(0.62, 4.3), (0.3, 5.8), (-0.9, 7.4), (-1.6, 8.3)], W(30, 'pops') - 0.2, t1, GOLD)],
@@ -432,7 +439,7 @@ def build(words, voice, music=None):
         [pin('X1', 'SMALL ON FIVE', W(31, 'small'), S(32) - 0.1, 'red'), pin('O2', 'BACK-SCREENS THE SMALL', S(32), W(32, 'seals') - 0.1, 'gold'),
          pin('O5', 'SEALS', W(32, 'seals') + 0.2, t1, 'gold')])
     item('badge', S(31), t1, text='VS SWITCH')
-    item('caption', S(31) + 0.1, S(32) - 0.1, text='THE DEFENDERS EXCHANGE', sub='a small defender now guards five')
+    item('caption', S(31) + 0.1, S(32) - 0.1, text='THE DEFENDERS EXCHANGE', sub='a small defender now guards five', pos='top')  # V3 C-003-4: 'SMALL ON FIVE' was under it
     item('caption', S(32), t1, text='SCREEN THE SMALL · SEAL · DELIVER INSIDE')
     # slip (33)
     t0 = t1
@@ -457,9 +464,9 @@ def build(words, voice, music=None):
                            ring('O5', W(35, 'four'), W(35, 'scores'), GOLD, 1.0), ring('O2', W(35, 'four'), W(35, 'hits'), GOLD, 0.9),
                            ring('O3', W(35, 'four'), W(35, 'hits'), GOLD, 0.9), ring('O4', W(35, 'four'), W(35, 'hits'), GOLD, 0.9),
                            space(0.8, 5.0, W(35, 'hits'), W(35, 'scores') + 0.6, 0.95)] + passes('c5-hedge', 0, 99, W(35, 'hits') - 0.4, t1),
-        [pin('X5', 'HEDGES HIGH', W(34, 'jumps'), S(35), 'red'), pin('O5', 'SHORT ROLL', W(35, 'hits'), W(35, 'scores') + 0.5, 'gold')])
+        [pin('X5', 'HEDGES HIGH', W(34, 'jumps'), S(35), 'red'), {**pin('O5', 'SHORT ROLL', W(35, 'hits'), W(35, 'scores') + 0.5, 'gold'), 'dy': -62}])
     item('badge', S(34), t1, text='VS HEDGE')
-    item('caption', S(34) + 0.1, S(35) - 0.1, text='FIVE\'S DEFENDER JUMPS OUT HIGH', sub='to stop one')
+    item('caption', S(34) + 0.1, S(35) - 0.1, text='FIVE\'S DEFENDER JUMPS OUT HIGH', sub='to stop one', pos='top')  # V3 C-003-2: O1 + ball are in the lower band
     item('caption', S(35), t1, text='BEHIND THE HEDGE: 4 v 3', sub='short roll, five scores from the middle')
 
     # ============================================================================ CH6 THE OTHER TWO
@@ -473,7 +480,7 @@ def build(words, voice, music=None):
                            cov('O3', 'X3', W(37, 'keep'), t1, WHITE), cov('O4', 'X4', W(37, 'keep'), t1, WHITE),
                            space(0, 3.4, W(37, 'keep') + 0.3, t1, 1.25, 2.6, 1.5708)],
         [pin('O3', 'WIDE', S(37) + 0.2, W(37, 'keep'), 'gold'), pin('O4', 'WIDE', S(37) + 0.3, W(37, 'keep'), 'gold')])
-    item('caption', S(37), t1, text='3 AND 4 STAY WIDE', sub='their defenders stay out of the paint · move when the ball moves')
+    item('caption', S(37), t1, text='3 AND 4 STAY WIDE', sub='defenders out of the paint · move with the ball')  # V3 S-READ
     t0 = t1
     cut['c6-five'] = r3(S(39) - 0.15)
     t1 = cut['c6-five']
@@ -621,7 +628,7 @@ def build(words, voice, music=None):
     item('progress', W(0, 'How'), cut['outro'], marks=[r3(c) for c in chs[1:8]], end=r3(cut['outro']))
 
     ep = {'id': 'e2al-003-spain-pick-and-roll', 'title': 'E2A LEARN 003 - The Spain Pick and Roll', 'fps': 30, 'voice': voice,
-          'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
+          'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'pinWide': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
           'shots': shots, 'plays': {k: PL[k] for k in sorted({s['play'].replace('e2al3-', '') for s in shots})}}
     ep['plays'] = {PIDS[k]: v for k, v in ep['plays'].items()}
@@ -636,7 +643,32 @@ def build(words, voice, music=None):
     for x, y in zip(sh, sh[1:]):
         xe = x['at'] + x['remap'][-1][0]
         assert abs(xe - y['at']) < 0.011, ('gap/overlap between shots', x['id'], r3(xe), y['id'], y['at'])
+    read_time(learn)
     return {'episode': ep, 'learn': learn}, meta
+
+
+def read_time(learn, wps=3.3, base=0.6):
+    """SYS-7 (owner 2026-12-13): every caption / point is on screen >= words / 3.3 + 0.6 s. A short one is extended
+    (its 'to' only, never its 'from' = voice anchor) up to the next item of the same type; what still does not fit is
+    reported for a text cut"""
+    nw = lambda t: len(str(t).replace('·', ' ').replace('→', ' ').split())
+    short = []
+    for typ in ('caption', 'point'):
+        its = sorted([x for x in learn if x['type'] == typ], key=lambda x: x['from'])
+        for k, x in enumerate(its):
+            lim = its[k + 1]['from'] - 0.05 if k + 1 < len(its) else x['to'] + 3.0
+            if typ == 'caption':
+                need = x['from'] + nw(x['text'] + ' ' + x.get('sub', '')) / wps + base
+            else:
+                at = lambda p: p['at'] if p['at'] >= x['from'] - 1e-6 else x['from'] + p['at']
+                need = max([x['from'] + nw(x['heading']) / wps + base] + [at(p) + nw(p['text']) / wps + base for p in x['items']])
+            if need > x['to'] + 1e-6:
+                x['to'] = r3(max(x['to'], min(need, lim)))
+                if need > x['to'] + 0.05:
+                    short.append((typ, x.get('text') or x.get('heading'), r3(need - x['to'])))
+    for typ, t, miss in short:
+        print(f'SYS-7 reading time: {typ} {t!r} still {miss} s short', file=sys.stderr)
+    return short
 
 
 if __name__ == '__main__':
@@ -648,6 +680,11 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # SYS-3 (owner 2026-12-13): no caption over the ball / the ball handler: moved to the top, else the build fails
+    sys.path.insert(0, os.path.join(D, '..', '..', 'tools'))
+    from caption_cover import check as caption_check
+    left = caption_check(props, fix=True)
+    assert not left, ('SYS-3: captions still cover the ball / the ball handler', left)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
