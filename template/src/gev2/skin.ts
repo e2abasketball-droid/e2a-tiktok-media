@@ -14,6 +14,8 @@ export type SkinLook = {
   /** colour of the paint that stays, 1 = all of it */ sat: number;
   /** density of the pigment of DEEP skin (tones 3 to 6): its paint to this power and with all its colour, so it stays brown and deep under the white fill light of V2.1
    *  (without it, 1, the darkest four of the ten came out pale and grey). Light skin keeps `sat` */ pigment: number;
+  /** V3: zones of the body. Shine only where a player really sweats (forehead, nose, tops of the shoulders), arms, legs and cheeks drier; a little blood in nose,
+   *  cheeks and ears (less on deep skin). 0 = V2.1 (one even sheen everywhere) */ zones: number;
   /** V3, LIGHT skin only (tones 1 and 2, table LIGHT): all of its paint colour and a little density, so it stays warm and does not go pale grey-pink (E10). 0 = V2.1 */ warm: number;
   /** how far light runs under the skin: the red part sees the form, the blue part sees every pore (0 = all see the same) */ bleed: number;
   /** light that shines through ears and fingers from behind */ through: number;
@@ -24,9 +26,9 @@ export type SkinLook = {
    *  (facets and black specks under a side light, seen on the close-up of a face) */ fold: number;
 };
 export const SKIN: Record<'stylised' | 'semi' | 'realistic', SkinLook> = {
-  stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, pigment: 1, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
-  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, warm: 1, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3, fold: 1},
-  realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, pigment: 1, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
+  stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, pigment: 1, zones: 0, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
+  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, zones: 1, warm: 1, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3, fold: 1},
+  realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, pigment: 1, zones: 0, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
 };
 /** the look of one player: the finish, changed by character.look of the spec (portraits, tests) */
 export const skinLook = (finish: keyof typeof SKIN, look?: Partial<SkinLook>): SkinLook => (look ? {...SKIN[finish], ...look} : SKIN[finish]);
@@ -44,6 +46,18 @@ export const SKIN_PAINT = (o: SkinLook) => {
   const sat = o.warm > 0 ? `mix(${n3(o.sat)}, 1.0, max(uDeep, ${n3(o.warm)} * uLight))` : `mix(${n3(o.sat)}, 1.0, uDeep)`, dens = o.warm > 0 ? ` + ${n3(WARM_DENSITY * o.warm)} * uLight` : '';
   return o.pigment === 1 ? `diffuseColor.rgb = ${less(n3(o.sat))};` : `diffuseColor.rgb = pow(max(${less(sat)}, vec3(0.0)), vec3(mix(1.0, ${n3(o.pigment)}, uDeep)${dens}));`;
 };
+/** V3 `zones`: e2aWet (1 = where sweat shines) and e2aBlood (1 = nose, cheeks, ears) from the bind-space position (metres, the same body for every profile) */
+export const SKIN_ZONES = (o: SkinLook) => (o.zones > 0 ? /* glsl */ `
+      float e2aWet, e2aBlood;
+      { vec3 b = vec3(abs(vBind.x), vBind.yz);
+        float nose = 1.0 - smoothstep(0.012, 0.030, distance(b, vec3(0.0, 1.925, 0.188))), brow = smoothstep(1.990, 2.010, b.y) * smoothstep(2.085, 2.060, b.y) * smoothstep(0.120, 0.140, b.z) * smoothstep(0.065, 0.045, b.x);
+        float cheek = 1.0 - smoothstep(0.012, 0.032, distance(b, vec3(0.048, 1.930, 0.148))), ear = smoothstep(0.072, 0.084, b.x) * step(1.89, b.y) * smoothstep(0.10, 0.06, b.z);
+        float top = 1.0 - smoothstep(0.04, 0.10, distance(b.xy, vec2(0.165, 1.725)));
+        e2aWet = ${n3(o.zones)} * max(max(nose, brow), 0.8 * top); e2aBlood = ${n3(o.zones)} * max(max(0.8 * nose, cheek), 0.9 * ear); }` : '');
+/** V3 `zones` in the paint (after SKIN_PAINT): redder blood, 6 % at most on light skin and a third of it on deep skin */
+export const SKIN_BLOOD = (o: SkinLook) => (o.zones > 0 ? 'diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.955, 0.94), e2aBlood * (1.0 - 0.65 * uDeep) * (1.0 - e2aHair));' : '');
+/** V3 `zones` in the gloss: drier off the wet zones (+0.09 roughness), the damp patches only inside them */
+export const SKIN_DRY = (o: SkinLook) => (o.zones > 0 ? `roughnessFactor = mix(min(1.0, roughnessFactor + ${n3(0.09 * o.zones)}), roughnessFactor, e2aWet);` : '');
 /** declarations: e2aForm = normal before the fine relief, e2aThin = 1 where the body is thin enough for light from behind */
 export const SKIN_PARS = /* glsl */ `
   vec3 e2aForm = vec3(0.0, 0.0, 1.0); float e2aThin = 0.0;

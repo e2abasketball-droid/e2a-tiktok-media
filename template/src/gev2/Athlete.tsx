@@ -18,7 +18,7 @@ import {NOISE, patch, rep} from './shader';
 import type {Shader} from './shader';
 import {GROIN, setTubes, TRUNK_DECL, TUBE_DECL, TUBE_VERT, tubeAttr, tubeDepth, tubeU} from './cloth';
 import type {TubeU} from './cloth';
-import {DEEP, LIGHT, NO_SPECKS, SKIN_FILL, SKIN_PAINT, SKIN_LIMIT, SKIN, SKIN_DIFFUSE, SKIN_PARS, SKIN_RELIEF, skinLook} from './skin';
+import {DEEP, LIGHT, NO_SPECKS, SKIN_BLOOD, SKIN_DRY, SKIN_FILL, SKIN_ZONES, SKIN_PAINT, SKIN_LIMIT, SKIN, SKIN_DIFFUSE, SKIN_PARS, SKIN_RELIEF, skinLook} from './skin';
 import type {SkinLook} from './skin';
 
 /** glb / rig: path under public/ or a URL; bias: view-space depth bias for meshes whose skin pokes through the cloth (v32) */
@@ -150,12 +150,14 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
         diffuseColor.rgb *= mix(1.0, 0.90 + 0.16 * n1 + 0.05 * n2, ${k.toFixed(2)});
         diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)});${src ? '\n        float n3 = (e2aN3(vBind * 140.0) - 0.5) * (1.0 - smoothstep(0.30, 0.62, length(fwidth(vBind)) * 140.0)); diffuseColor.rgb *= 1.0 + 0.13 * n3 * vec3(0.55, 1.0, 1.15);      // blood under the skin: 7 mm patches, a little redder or paler\n        diffuseColor.rgb *= 0.56 + 0.44 * smoothstep(0.286, 0.306, vBind.y);   // the sock lies on the calf\n        if (vBind.y < 1.1 && abs(vBind.x) < 0.32) diffuseColor.rgb *= 1.0 - 0.52 * smoothstep(0.655, 0.715, vBind.y);   // the thigh goes into the shade of the shorts\n     ' : ''} }
       ${src ? `float e2aL = dot(diffuseColor.rgb, vec3(0.30, 0.59, 0.11)); float e2aHair = 1.0 - smoothstep(0.006, 0.016, e2aL);   // painted hair is matte
-      ${SKIN_PAINT(F)}
+      ${SKIN_PAINT(F)}${SKIN_ZONES(F)}
+      ${SKIN_BLOOD(F)}
       ${F.detail < 0.8 ? `{ vec3 flat_ = textureLod(map, vMapUv, 6.0).rgb; diffuseColor.rgb = mix(mix(flat_, diffuseColor.rgb, ${f2(F.detail)}), diffuseColor.rgb, e2aHair); }` : ''}` : 'const float e2aHair = 0.0;'}`);
     f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  #ifdef USE_CLEARCOAT\n    material.clearcoat *= 1.0 - e2aHair;\n  #endif');
     f = rep(f, '#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
       ${src ? `{ float a_ = e2aN3(vBind * 13.0);                          // broken highlight: damp patches, never one even glossy film
-        roughnessFactor *= 0.94 + 0.12 * a_ - ${f2(F.sweat)} * smoothstep(0.58, 0.88, a_); }
+        roughnessFactor *= 0.94 + 0.12 * a_ - ${f2(F.sweat)} * smoothstep(0.58, 0.88, a_)${F.zones > 0 ? ' * (0.35 + 0.65 * e2aWet)' : ''}; }
+      ${SKIN_DRY(F)}
       roughnessFactor = clamp(roughnessFactor, 0.30, 1.0);` : 'roughnessFactor *= 0.86 + 0.28 * e2aN3(vBind * 26.0);'} roughnessFactor = mix(roughnessFactor, 0.95, e2aHair);`);
     f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>${SKIN_RELIEF(L)}`);
     f = rep(f, '#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', SKIN_DIFFUSE(L, !!src)));
