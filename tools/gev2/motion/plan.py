@@ -23,6 +23,29 @@ def bump(n, a, b, up, down):
     return smooth01((f - (a - up)) / max(up, 1)) * smooth01(((b + down) - f) / max(down, 1))
 
 
+DUNK_ROOM = 2.3              # m: a defender this close to a dunk either challenges it or is beaten
+LATE = 5                     # frames: the challenger of a dunk leaves the floor after the finisher
+CLEAR = 1.45                 # m: how far a beaten defender stays from the man who dunks
+
+
+def in_front(tr, s, k, f0):
+    """cosine of the angle between the way to the ring and the way to the defender k, seen from the finisher s"""
+    a, b = tr[k][f0] - tr[s][f0], RIM - tr[s][f0]
+    return float(unit(a) @ unit(b))
+
+
+def beaten(play, tr):
+    """[(finisher, defender, frame)]: men close to a dunk who do not challenge it"""
+    team = {p['id']: p['team'] for p in play['players']}
+    react = roles(play, tr, len(next(iter(tr.values()))))
+    out = []
+    for e in play['ball']:
+        if e.get('dunk'):
+            s, f0 = e['player'], int(round(e['t0'] * FPS))
+            out += [(s, k, f0) for k in tr if team[k] != team[s] and np.linalg.norm(tr[k][f0] - tr[s][f0]) < DUNK_ROOM and not any(r['f0'] == f0 and r['kind'] in ('jump', 'closeout') for r in react[k])]
+    return out
+
+
 def roles(play, tr, n):
     """{defender: [reaction]} for every shot, from distance and speed around the release"""
     team = {p['id']: p['team'] for p in play['players']}
@@ -38,13 +61,18 @@ def roles(play, tr, n):
         d = {k: float(np.linalg.norm(tr[k] - tr[s], axis=1)[w].min()) for k in foes}
         v = {k: float(np.linalg.norm(np.gradient(gauss(tr[k], 4), axis=0)[f0 - 8]) * FPS) for k in foes}
         near = 0
+        dunk = [k for k in sorted(foes, key=d.get) if e.get('dunk') and d[k] < DUNK_ROOM]
+        up = next((k for k in dunk if in_front(tr, s, k, f0) > -0.35), None)               # a dunk has one late challenger: the nearest man who is not behind the finisher
         for k in sorted(foes, key=d.get):
             r = dict(shot=e['type'], shooter=s, f0=f0, dist=d[k])
+            if k in dunk and k != up:                                                     # the others are beaten: they stay down and out of the way (plan_paths, dunk.py)
+                continue
             if d[k] < 2.3 and near < (3 if e['type'] == 'layup' else 2):
                 near += 1
                 rim = np.linalg.norm(tr[k][f0] - RIM)
                 r['kind'] = 'jump' if d[k] < 1.0 or v[k] < RUNNING and d[k] < 1.9 else 'closeout'
-                r['both'] = bool(e['type'] == 'layup' and near == 1 and rim < 2.6)       # rim protector: straight up, both arms
+                r['both'] = bool(e['type'] == 'layup' and near == 1 and rim < 2.6 and k != up)       # rim protector: straight up, both arms
+                r['late'] = k == up                                                         # a dunk is challenged late, with one hand, from the side
             elif d[k] < 4.8:
                 r['kind'], r['both'] = 'active', False
             else:
@@ -55,6 +83,9 @@ def roles(play, tr, n):
 
 def second_later(react, lag=8):
     """two men who jump at the same shot do not jump like one: the one who is farther away leaves the floor 0.13 s later"""
+    for r in (r for rs in react.values() for r in rs):
+        if r.pop('late', False):
+            r['f0'] += LATE
     for f0 in {r['f0'] for rs in react.values() for r in rs}:
         for r in sorted((r for rs in react.values() for r in rs if r['kind'] == 'jump' and r['f0'] == f0), key=lambda r: r['dist'])[1:]:
             r['f0'] += lag
@@ -195,5 +226,7 @@ def plan_paths(play, tr, n):
             jump = p[a] + v * (f - a)[:, None]
             w = smooth01((f - (a - 16)) / 16) * smooth01((b + 48 - f) / 48)
             out[k] = gauss(out[k] * (1 - w[:, None]) + np.where((f <= b)[:, None], jump, jump[b]) * w[:, None], 3)
+    for s, k, f0 in beaten(play, out):                                                      # a beaten man gives the dunk its room, also when the finisher comes down
+        push(k, s, CLEAR * bump(n, f0 - 20, f0 + 80, 34, 40))
     second_later(react)
     return out, react, hits, sets
