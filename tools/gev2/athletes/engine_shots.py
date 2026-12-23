@@ -343,9 +343,16 @@ def kit_numbers(names=('white', 'navy', 'black', 'gold', 'lab')):
     A = anim('gev2-spain'); P = []
     for k, pl in A.players.items():
         z = (A.heads(k)[int(2.95 * A.fps)][Rig.get(pl.rig).index['chest']] - C) @ -e; P.append((k, *(h * pl.sc * f / z * math.sin(p) for h in (L['back'][0], L['front'][0]))))
-    print('number height / stroke in px at 360 px width (tactical camera 14 m, 42 deg; stroke of Anton = 0.21 of the height)')
+    F = ImageFont.truetype(f'{ROOT}/template/public/anton.woff2', 1000); W, H = 2048, 1024
+
+    def widen(n, side):                                            # kits.ts digits(): horizontal scale of a number
+        h, i = L[side][0], ('front', 'back').index(side); px = h / L['m'] * H / L['sy'] / 0.86
+        return min(L['sx'], 2 * L['fit'][i] * W / (px * (F.getlength(n) / 1000 + L['gap'] * (len(n) - 1) + L['ring'][0])))
+    print('horizontal scale of the digits:', {f'{side} {n}': round(widen(n, side), 2) for side in ('front', 'back') for n in ('5', '11', '23')})
+    kf, kb = widen('23', 'front'), widen('23', 'back')
+    print('height / stroke of a two-digit number in px at 360 px width (tactical camera 14 m, 42 deg; stroke of Anton = 0.21 of the height)')
     for k, b, fr in P:
-        print(f'{k}  back {b:4.1f} / {b * 0.21:.1f}   front {fr:4.1f} / {fr * 0.21:.1f}')
+        print(f'{k}  back {b:4.1f} / {b * 0.21 * kb:.1f}   front {fr:4.1f} / {fr * 0.21 * kf:.1f}')
     return out
 
 

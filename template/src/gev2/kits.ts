@@ -32,10 +32,10 @@ const finish = (key: string, c: HTMLCanvasElement) => {
 };
 const W = 2048, H = 1024;
 /** where things go on the UV cylinder of a jersey: m = metres per v, sx / sy keep the shape of the digits, numbers and word: height (m) and centre v */
-export type JerseyLayout = {m: number; sx: number; sy: number; front: [number, number]; back: [number, number]; word: [number, number]; /** lines round the digits (trim, outline; part of the em) and extra space between two digits: thick lines close the gaps of an 8 at phone size */ ring?: [number, number]; gap?: number};
+export type JerseyLayout = {m: number; sx: number; sy: number; front: [number, number]; back: [number, number]; word: [number, number]; /** lines round the digits (trim, outline; part of the em) and extra space between two digits: thick lines close the gaps of an 8 at phone size */ ring?: [number, number]; gap?: number; /** widest number, outline included, as half widths in u (front, back): the back narrows between the arm holes */ fit?: [number, number]};
 export const LAYOUTS = {
   v32: {m: 0.734, sx: 1.04, sy: 0.86, front: [0.215, 0.555], back: [0.29, 0.5], word: [0.054, 0.325]},
-  a4: {m: 0.7661, sx: 1.16, sy: 0.756, front: [0.186, 0.598], back: [0.29, 0.462], word: [0.034, 0.424], ring: [0.11, 0.085], gap: 0.03},
+  a4: {m: 0.7661, sx: 1.16, sy: 0.756, front: [0.186, 0.598], back: [0.29, 0.462], word: [0.034, 0.424], ring: [0.11, 0.085], gap: 0.03, fit: [0.15, 0.158]},
 } satisfies Record<string, JerseyLayout>;
 /** jersey: UV cylinder, u around (frontU = centre of the chest), v down */
 export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: keyof typeof LAYOUTS = 'v32') => {
@@ -61,10 +61,9 @@ export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: key
     g.lineWidth = 8;
     g.stroke();
   }
-  const digits = (u: number, hM: number, cy: number) => {
+  const digits = (u: number, hM: number, cy: number, fit?: number) => {
     g.save();
     g.translate(u * W, cy * H);
-    g.scale(Y.sx, Y.sy);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.lineJoin = 'round';
@@ -72,6 +71,7 @@ export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: key
     g.font = `400 ${px}px Anton, Impact, sans-serif`;
     const x0 = (px * (Y.gap ?? 0)) / 2;
     if (Y.gap) g.letterSpacing = `${(px * Y.gap).toFixed(1)}px`;
+    g.scale(fit ? Math.min(Y.sx, (2 * fit * W) / (g.measureText(num).width - 2 * x0 + px * ringT)) : Y.sx, Y.sy);
     g.lineWidth = px * ringT;
     g.strokeStyle = kit.trim;
     g.strokeText(num, x0, px * 0.04);
@@ -83,8 +83,8 @@ export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: key
     g.restore();
   };
   const back = (frontU + 0.5) % 1;
-  digits(frontU, ...(Y.front as [number, number]));
-  digits(back, ...(Y.back as [number, number]));
+  digits(frontU, ...(Y.front as [number, number]), Y.fit?.[0]);
+  digits(back, ...(Y.back as [number, number]), Y.fit?.[1]);
   if (kit.word) {
     g.save();
     g.translate(frontU * W, Y.word[1] * H);
