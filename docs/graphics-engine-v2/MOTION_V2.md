@@ -39,6 +39,8 @@ GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 20 t
 GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_closeup.py  # 24 tests of section 6b
 python3 tools/gev2/motion/lineup.py --help                                # the line-up: row or wedge, seconds, who holds the ball
 ```
+A bundle holds a COPY of the animation files: run `scripts/gev2-bundle.sh` again after `bodies.py`, or the renders keep the old bodies
+(test: `cmp /tmp/gev2/anim/<id>.anim.json <bundle>/public/gev2/anim/<id>.anim.json`).
 Needs numpy and scipy. Same input, same bytes (tested). Compile time on the shared 4-core machine: 4 to 10 s (up to 33 s while other jobs ran) per play.
 
 ## 3. V3.3 against M2, same detector (each cell: V3.3 / M2)
