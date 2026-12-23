@@ -181,7 +181,8 @@ def step_round(rig, qc, hips, sc, feet, scr, c, gap=0.058):
             (qt, qs), _, _ = leg_ik(qc[:, T], qc[:, S], P[:, T], P[:, S], P[:, F], P[:, F] + away * (1.5 * w)[:, None], l1, l2)
             on = w > 1e-4
             qc[on, T], qc[on, S] = qt[on], qs[on]
-    return impact.plant_hit(rig, qc, hips, sc, feet, c, HOLD + 10)
+    qc = impact.plant_hit(rig, qc, hips, sc, feet, c, HOLD + 10)
+    return impact.knees_apart(rig, qc, hips, sc, scr, c, HOLD + 10)
 
 
 def bar_arm(rig, qc, hips, sc, root, scr, c):

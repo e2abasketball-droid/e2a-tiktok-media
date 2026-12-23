@@ -308,6 +308,15 @@ def carry(sup, m, f, g):
     return w
 
 
+def carries(sup, m, f, g, near=6):
+    """the ways to shift one foot at frame m: its own (`carry`), and for a foot in the air that is about to land or has just left also the shift of
+    that stance: a detour that has to be over when the shoe lands is no way out"""
+    out, S = [carry(sup, m, f, g)], stances(sup)
+    if sup[m] <= 0.5:
+        out += [carry(sup, z[0], f, g) for z in S if 0 < z[0] - m <= near] + [carry(sup, z[1] - 1, f, g) for z in S if 0 <= m - z[1] < near]
+    return [w for w in out if w is not None]
+
+
 def feet(A, tries=24):
     """shoes beside each other instead of inside each other: the deepest contact first; every way out is tried and only a real improvement is kept"""
     n, rep, ids = A.n, [], list(A.players)
@@ -315,6 +324,11 @@ def feet(A, tries=24):
     off = {k: np.zeros((n, 3)) for k in Z}
     root = {i: gauss(A.players[i].hips[:, :2], 4) for i in ids}
     sup = {(i, k): A.players[i].feet[:, k, 3] for i, k in Z}
+    legs, hold = {}, {i: on_ball(A, i, n, 30).max(1) for i in ids}                             # rather the man without the ball
+    for i in ids:
+        J = A.joints(i)
+        for k, s in enumerate('LR'):
+            legs[i, k] = (J['hip' + s], J['an' + s], 0.99 * float(np.linalg.norm(J['hip' + s][0] - J['kn' + s][0]) + np.linalg.norm(J['kn' + s][0] - J['an' + s][0])))
     near = {(i, j): np.linalg.norm(root[i] - root[j], axis=1) < 1.5 for i in ids for j in ids if i != j}
 
     def gap(a, b, o=0.0, fr=slice(None)):
@@ -334,23 +348,25 @@ def feet(A, tries=24):
         f, g = next(z for z in stances((dep[a, b] > 0.004).astype(float)) if z[0] <= m < z[1])
         v = gap(a, b)[1][m] * [1, 1, 0]
         opts = []
-        for who, oth, sg in ((a, b, 1), (b, a, -1)):
-            w = carry(sup[who], m, f, g)
-            if w is None:
-                continue
+        for who, oth, sg, w in [(a, b, 1, w) for w in carries(sup[a], m, f, g)] + [(b, a, -1, w) for w in carries(sup[b], m, f, g)]:
             fr = np.where(w > 0)[0]
             fr = fr[(fr > m - 90) & (fr < m + 90)]
             others = [k for k in Z if k[0] != who[0] and near[who[0], k[0]][fr].any()]
             was = max(float(gap(who, k, fr=fr)[0].max()) for k in others)
             u0 = unit((v * sg)[None] + 1e-9)[0]
             to = unit(np.append(root[who[0]][m] - root[oth[0]][m], 0)[None])[0]             # towards the own body
-            for u in (u0, to, unit((u0 + to)[None] + 1e-9)[0], np.array([-u0[1], u0[0], 0]), np.array([u0[1], -u0[0], 0])):
+            over = [np.array([0, 0, 1.0]), unit((u0 + [0, 0, 1.0])[None])[0], unit((to + [0, 0, 1.0])[None])[0]] if not w[sup[who] > 0.5].any() else []     # a foot in the air also steps over it
+            for u in [u0, -u0, to, unit((u0 + to)[None] + 1e-9)[0], np.array([-u0[1], u0[0], 0]), np.array([u0[1], -u0[0], 0])] + over:     # -u0: two shoes that cross
                 for amp in (best[0] + 0.004, best[0] * 1.6 + 0.004, 0.13):
                     o = u * amp * w[:, None]
                     now = max(float(gap(who, k, o, fr)[0].max()) for k in others)
                     own = Z[who[0], 1 - who[1]]                                                       # not into the other shoe of the same player
                     d, _ = seg2(*[(x + off[who] + o)[fr] for x in Z[who]], *[(x + off[who[0], 1 - who[1]])[fr] for x in own])
-                    opts.append((max(now, 0) + 0.15 * amp + 2 * max(0, 0.09 - float(d.min())) + (0.01 if sup[who][m] > 0.5 else 0), now, was, amp, who, oth, o))
+                    hip, ank, long = legs[who]
+                    far = float((np.linalg.norm((ank + off[who] + o - hip)[fr], axis=1) - np.maximum(long, np.linalg.norm((ank - hip)[fr], axis=1))).max())     # a leg has its length
+                    so = float(np.linalg.norm(off[who] + o, axis=1).max())                              # all it moved so far: two men share a long way
+                    opts.append((max(now, 0) + 0.15 * so + 2 * max(0, 0.09 - float(d.min())) + 2 * max(0, far) + (0.01 if sup[who][m] > 0.5 else 0) + 0.01 * hold[who[0]][m], now, was, amp,
+                                 who, oth, o))
         opts.sort(key=lambda x: x[0])
         if not opts or opts[0][1] > 0.6 * best[0]:
             dead[max(0, f - 3):g + 3] = True
