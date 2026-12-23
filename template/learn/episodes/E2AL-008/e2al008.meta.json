@@ -1,5 +1,5 @@
 {
- "duration": 372.281,
+ "duration": 469.707,
  "cuts": {
   "ch1": 11.844,
   "c1cmp": 27.551,
@@ -12,27 +12,40 @@
   "ch3": 91.001,
   "c3good": 100.841,
   "c3threats": 110.161,
-  "ch4": 117.848,
-  "c4r1": 122.391,
-  "c4r2": 134.351,
-  "c4r3": 144.071,
-  "c4move": 151.671,
-  "ch5": 159.861,
-  "c5cut": 165.541,
-  "c5seal": 174.061,
-  "c5time": 182.183,
-  "ch6": 190.501,
-  "c6a": 199.208,
-  "c6c": 206.648,
-  "ch7": 214.441,
-  "c7reads": 222.081,
-  "c7deny": 233.321,
-  "ch8": 240.981,
-  "c8late": 255.741,
-  "ch9": 263.454,
-  "ch10": 311.243,
-  "summary": 352.931,
-  "outro": 369.081
+  "ch4": 117.716,
+  "hp-drift": 123.786,
+  "hp-lanes": 130.676,
+  "hp-far": 135.796,
+  "hp-choose": 146.304,
+  "c4catch": 158.456,
+  "c4r1": 162.249,
+  "c4r2": 174.209,
+  "c4r3": 183.929,
+  "c4move": 191.529,
+  "ch5": 199.719,
+  "c5cut": 205.399,
+  "c5seal": 213.919,
+  "c5time": 222.041,
+  "ch6": 230.359,
+  "c6a": 239.066,
+  "c6c": 246.506,
+  "ch7": 254.299,
+  "c7reads": 261.939,
+  "c7deny": 273.179,
+  "ch8": 280.701,
+  "sc-screen": 287.754,
+  "sc-open": 293.301,
+  "sc-rot": 299.021,
+  "sc-choose": 308.761,
+  "sc-drop": 317.061,
+  "sc-stay": 322.701,
+  "sc-sum": 329.581,
+  "ch9": 336.421,
+  "c8late": 351.181,
+  "ch10": 358.894,
+  "ch11": 406.683,
+  "summary": 448.371,
+  "outro": 464.36
  },
  "chapters": [
   {
@@ -58,42 +71,47 @@
   {
    "n": 4,
    "title": "Attacking through the corners",
-   "start": 117.848
+   "start": 117.716
   },
   {
    "n": 5,
    "title": "Baseline and short-corner movement",
-   "start": 159.861
+   "start": 199.719
   },
   {
    "n": 6,
    "title": "Creating overloads",
-   "start": 190.501
+   "start": 230.359
   },
   {
    "n": 7,
    "title": "High-post occupation",
-   "start": 214.441
+   "start": 254.299
   },
   {
    "n": 8,
-   "title": "Ball reversal and skip passes",
-   "start": 240.981
+   "title": "Screening the low defender",
+   "start": 280.701
   },
   {
    "n": 9,
-   "title": "Common mistakes",
-   "start": 263.454
+   "title": "Ball reversal and skip passes",
+   "start": 336.421
   },
   {
    "n": 10,
-   "title": "Complete game situations",
-   "start": 311.243
+   "title": "Common mistakes",
+   "start": 358.894
   },
   {
    "n": 11,
+   "title": "Complete game situations",
+   "start": 406.683
+  },
+  {
+   "n": 12,
    "title": "Summary",
-   "start": 352.931
+   "start": 448.371
   }
  ],
  "speeds": {
@@ -143,6 +161,32 @@
   "03-threats": [
    0.0,
    0.85,
+   0.0
+  ],
+  "04-why": [
+   0.0,
+   0.4
+  ],
+  "04-hp-drift": [
+   0.79,
+   0.4,
+   0.55,
+   0.0
+  ],
+  "04-hp-lanes": [
+   0.0
+  ],
+  "04-hp-far": [
+   0.0
+  ],
+  "04-hp-out": [
+   0.0,
+   0.0,
+   0.9
+  ],
+  "04-hp-stay": [
+   0.0,
+   1.0,
    0.0
   ],
   "04-catch": [
@@ -240,14 +284,50 @@
    0.5,
    0.0
   ],
+  "08-setup": [
+   0.0
+  ],
+  "08-screen": [
+   1.05,
+   0.32,
+   0.0
+  ],
+  "08-open": [
+   0.0,
+   0.5,
+   0.0
+  ],
+  "08-rotate": [
+   0.4,
+   0.36,
+   0.03,
+   0.27,
+   0.0
+  ],
+  "08-choose": [
+   0.0
+  ],
+  "08-drop": [
+   0.0,
+   0.57,
+   0.0
+  ],
+  "08-stay": [
+   0.0,
+   0.5,
+   0.0
+  ],
+  "08-sum": [
+   0.0
+  ],
   "08-skip": [
    0.0,
-   0.76,
+   0.74,
    0.0
   ],
   "08-late": [
    0.0,
-   0.69,
+   0.66,
    0.0
   ],
   "09-m30": [
@@ -312,7 +392,8 @@
   ],
   "09-f36": [
    0.0,
-   1.05
+   0.96,
+   0.0
   ],
   "09-m37": [
    0.0,
@@ -329,7 +410,7 @@
   ],
   "10-g1-replay": [
    0.0,
-   0.88,
+   0.83,
    0.0
   ],
   "10-g2-live": [
@@ -411,10 +492,10 @@
    "type": "orbit",
    "target": [
     -0.95,
-    3.013,
+    4.987,
     0.6
    ],
-   "dist": 14.396,
+   "dist": 16.633,
    "pitch": 40,
    "yaw": 0,
    "fov": 38

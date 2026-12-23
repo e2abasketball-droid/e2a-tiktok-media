@@ -18,3 +18,4 @@ Nothing published. The current master (V5) is NOT replaced or deleted: the new m
 
 ## Log
 - 23 Dec 23:55Z: inputs located and verified; waiting for the bridge commit.
+- 24 Dec 00:05Z: V4/V5 episode folder (props, plays.py, words, meta) copied from kqhmp7 into this branch (the engine branch had the OLD V2 props of 008); E2ALearn.tsx SYS-4/SYS-5 caption/diagram fixes (13 Dec) brought over too.

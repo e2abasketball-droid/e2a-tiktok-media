@@ -510,7 +510,7 @@
    "play": "e2al8-c6-a-short",
    "check": "claim 'short corner open behind the closeout' (O4 open >= 1.5 m)",
    "pass": true,
-   "info": "1.95 m"
+   "info": "2.00 m"
   },
   {
    "play": "e2al8-c6-b-wing",
@@ -774,7 +774,7 @@
    "play": "e2al8-c7-r1",
    "check": "claim 'the baseline behind the step-up' (O3 open >= 1.1 m)",
    "pass": true,
-   "info": "3.04 m"
+   "info": "3.05 m"
   },
   {
    "play": "e2al8-c7-r2",
@@ -1032,13 +1032,13 @@
    "play": "e2al8-c8-skip",
    "check": "claim 'the skip makes the weak wing close out a long way' (O5 open >= 1.5 m)",
    "pass": true,
-   "info": "1.60 m"
+   "info": "3.26 m"
   },
   {
    "play": "e2al8-c8-skip",
    "check": "claim 'move it again: open shot' (O1 open >= 1.6 m)",
    "pass": true,
-   "info": "2.21 m"
+   "info": "1.76 m"
   },
   {
    "play": "e2al8-c9-congest",
@@ -1344,7 +1344,7 @@
    "play": "e2al8-g1",
    "check": "claim 'the post seals the late defender' (O5 open >= 0.65 m)",
    "pass": true,
-   "info": "0.85 m"
+   "info": "0.87 m"
   },
   {
    "play": "e2al8-g2",

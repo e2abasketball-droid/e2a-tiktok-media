@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E2AL-008 RULES check: the one 3-2 rotation system (learn/lib/zone32.py) and realistic defence on every play.
+"""E2AL-008 RULES check: the one 3-2 rotation system (learn/lib/zone32.py) and realistic defense on every play.
 
 Generic, on every "correct" play, 1.2 s after every offensive catch: a defender on the ball (<= 2.3 m: a
 closing-out defender after a reversal is allowed a step) and someone
@@ -123,7 +123,7 @@ if __name__ == '__main__':
                                               ('weak low X5 at the rim', at_rim('X5', 2.1))])
     who('e2al8-c1-shift', 'p_lcorner_c', 1.2, [('left low X4 closes out the corner', on_ball('X4')), ('right low X5 slides across', near('X5', (-2.35, 1.9), 0.9)),
                                                 ('weak wing X3 drops to the rim', at_rim('X3', 2.1))])
-    # chapter 4: same corner rule, then each read follows what the defence really did
+    # chapter 4: same corner rule, then each read follows what the defense really did
     who('e2al8-c4-r1', 'p_corner_c', 0.25, [('low defender closing out the corner', on_ball('X5', 2.6))])
     who('e2al8-c4-r3', 'shot', 0.0, [('nobody arrives: corner shooter has space', lambda P, b: (min(d(P[x], b) for x in X) > 1.6, f'{min(d(P[x], b) for x in X):.2f} m'))])
     # high post: step-up variation punished behind, deny variation leaves the perimeter

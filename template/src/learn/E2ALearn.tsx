@@ -155,12 +155,13 @@ const Caption: React.FC<{s: Extract<LearnItem, {type: 'caption'}>; age: number; 
   const o = fade(age, dur, 0.3, 0.3);
   const c = toneCol(s.tone);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 112, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - easeOut(age / 0.35)) * 16}px)`}}>{/* SYS-4 (13-12): 112, clear of the legend */}
       <div style={{display: 'flex', alignItems: 'stretch', boxShadow: '0 8px 30px rgba(0,0,0,0.35)'}}>
         <div style={{width: 8, background: c}} />
         <div style={{background: `rgba(${NAVY_RGB},0.9)`, padding: '16px 30px 14px'}}>
           <div style={{font: `400 46px/1 ${ANTON}`, color: WHITE, letterSpacing: 2}}>{s.text}</div>
-          {s.sub && <div style={{font: `600 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
+          {/* SYS-5 (owner 13-12): bold 22 px = WCAG large text (3:1), same colour */}
+          {s.sub && <div style={{font: `700 22px ${INTER}`, color: c, letterSpacing: 4, marginTop: 8, textTransform: 'uppercase'}}>{s.sub}</div>}
         </div>
       </div>
     </div>
@@ -455,13 +456,13 @@ const MiniCourt: React.FC<{pl: PlayLite; t: number; w: number; ring?: string[]; 
       })}
       {ids.map((k) => {
         const p = trackAt(pl.tracks[k], t);
-        const r = 0.36 * S;
+        const r = Math.max(0.36 * S, 15);   // (2026-12-13, audit S-READ) labels >= 18 px in 3-panel diagrams (were 15 px)
         const off = k[0] === 'O';
         return (
           <g key={k}>
             {ring.includes(k) && <circle cx={X(p[0])} cy={Y(p[1])} r={r + 8} fill="none" stroke={tone} strokeWidth={4} />}
             <circle cx={X(p[0])} cy={Y(p[1])} r={r} fill={off ? GOLD : NAVY} stroke={off ? GOLD : WHITE} strokeWidth={3} />
-            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.round(r * 1.15)}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
+            <text x={X(p[0])} y={Y(p[1]) + r * 0.42} textAnchor="middle" style={{font: `800 ${Math.max(18, Math.round(r * 1.15))}px ${INTER}`, fill: off ? NAVY : WHITE}}>{k[1]}</text>
           </g>
         );
       })}
@@ -499,7 +500,7 @@ const Diagram: React.FC<{s: Extract<LearnItem, {type: 'diagram'}>; age: number; 
               <div style={{border: `3px solid ${c}`}}>
                 <MiniCourt pl={pl} t={tt} w={w - 6} ring={p.ring} trail={p.trail ?? 1.6} tone={c} />
               </div>
-              {p.sub && <div style={{font: `600 ${n > 3 ? 20 : 24}px/1.3 ${INTER}`, color: c, letterSpacing: 2, marginTop: 12, textTransform: 'uppercase'}}>{p.sub}</div>}
+              {p.sub && <div style={{font: `700 ${n > 3 ? 20 : 24}px/1.3 ${INTER}`, color: c, letterSpacing: 2, marginTop: 12, textTransform: 'uppercase'}}>{p.sub}</div>}
             </div>
           );
         })}

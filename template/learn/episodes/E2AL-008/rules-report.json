@@ -160,37 +160,37 @@
   },
   {
    "play": "e2al8-c7-r1",
-   "check": "pressure on the ball at 4.7s (O3)",
+   "check": "pressure on the ball at 4.6s (O3)",
    "pass": true,
-   "info": "1.38 m"
+   "info": "1.39 m"
   },
   {
    "play": "e2al8-c7-r1",
-   "check": "someone at the rim at 4.7s",
+   "check": "someone at the rim at 4.6s",
    "pass": true,
    "info": "0.49 m"
   },
   {
    "play": "e2al8-c8-skip",
-   "check": "pressure on the ball at 7.5s (O5)",
+   "check": "pressure on the ball at 7.1s (O5)",
    "pass": true,
    "info": "1.67 m"
   },
   {
    "play": "e2al8-c8-skip",
-   "check": "someone at the rim at 7.5s",
+   "check": "someone at the rim at 7.1s",
    "pass": true,
    "info": "0.66 m"
   },
   {
    "play": "e2al8-g1",
-   "check": "pressure on the ball at 8.1s (O5)",
+   "check": "pressure on the ball at 7.8s (O5)",
    "pass": true,
    "info": "1.14 m"
   },
   {
    "play": "e2al8-g1",
-   "check": "someone at the rim at 8.1s",
+   "check": "someone at the rim at 7.8s",
    "pass": true,
    "info": "0.78 m"
   },
@@ -336,7 +336,7 @@
    "play": "e2al8-c7-r1",
    "check": "p_hp_c+0.3: right low X5 steps up to the high post",
    "pass": true,
-   "info": "X5 1.58 m"
+   "info": "X5 1.60 m"
   },
   {
    "play": "e2al8-c8-late",
