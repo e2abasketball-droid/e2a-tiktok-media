@@ -8,7 +8,8 @@ The surface is the real one: jersey, shorts and elastic of the A4 athletes (LOD0
 the hand (shape weights included) and of the forearm, posed as `Athlete.tsx` does it (`reach` included). Where the skin comes closer than AIR to the
 cloth, or is inside of it, the whole arm turns a few degrees about the shoulder: upper arm, elbow and hand move together, the wrist keeps its angle.
 The turn grows and fades over about a quarter of a second and is exactly zero where there is no conflict: those frames stay bit for bit.
-Untouched: a hand on the ball, a hand that is put on the own body on purpose (line-up: hands on the hips, arms folded, in front, behind), pelvis, trunk,
+A hand on the ball never moves: there the ELBOW swings about the line from the shoulder to the wrist until the forearm and the upper arm are out of the clothes; palm, fingers and ball stay.
+Untouched: a hand that is put on the own body on purpose (line-up: hands on the hips, arms folded, in front, behind), pelvis, trunk,
 legs, ball. An arm never goes out of the cloth into another player: what would touch him is taken back. The crossed arms of a screener stay crossed:
 both go together, 8 degrees at most, and the fists may press the cloth.
 """
@@ -32,11 +33,13 @@ AIR = 0.014                 # m between skin and cloth after the repair
 FLOOR = 0.004               # closer than this = conflict: a hand that lies beside the shorts with more air is left alone
 DEEP = 0.12                 # m: a point further than this from the cloth has nothing to do with it
 WIDTH, SIGMA = 9, 5.0       # frames: a turn is held this long to both sides, then smoothed
+HELDFLOOR, HELDAIR = -0.006, 0.0        # the arm that holds the ball may press the jersey, no more
 ROUNDS = 7
 MAXTURN = np.radians(24)
 FOLD = (0.10, 0.18)         # m between the wrists: closer = arms crossed in front of the body (a screener), further apart = two single hands
 FOLDTURN, FOLDAIR = np.radians(8), -0.012        # crossed arms stay crossed: a small turn only, the fists press the cloth
 HOLD = 0.133                # palm to ball centre (hands.ts)
+SWING = np.radians(np.arange(6, 43, 6))                # an arm that holds the ball: the elbow goes this far to one side or the other, never further
 ARMBONES = ('upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')
 CHAIN = ('hips', 'spine', 'chest', 'clavicle', 'upperarm', 'forearm', 'hand')
 TYPES = {5121: 'u1', 5123: '<u2', 5125: '<u4', 5126: '<f4'}
@@ -92,7 +95,7 @@ class Suit:
                 k = k[p['v'][k, 2] < 1.50]                                                   # above that the upper arm lies on the jersey, as it should
             self.cloth.append(cut(p, np.sort(k)))
         body = part(M['E2A_Body'])
-        self.arm, self.few = {}, {}
+        self.arm, self.few, self.low = {}, {}, {}
         for s in 'LR':
             h, f, u = (self.rig.index[f'{x}.{s}'] for x in ('hand', 'forearm', 'upperarm'))
             at = lambda k: (body['w'] * (body['j'] == k)).sum(1)                                # noqa: E731,B023
@@ -104,6 +107,10 @@ class Suit:
             self.arm[s] = cut(body, np.sort(k[x]))
             self.arm[s]['hand'] = hand[np.sort(k[x])]
             self.few[s] = cut(self.arm[s], spread(self.arm[s]['v'], 96))
+            up = (body['v'] - self.rig.head[u]) @ (e - self.rig.head[u]) / ((e - self.rig.head[u]) @ (e - self.rig.head[u]))
+            k = np.where((at(u) + at(f) > 0.75) & (at(h) < 0.25) & (up > 0.62))[0]
+            low = cut(body, k)
+            self.low[s] = cut(low, spread(low['v'], 80))
 
     @classmethod
     def of(cls, pid, folder=DIR):
@@ -257,11 +264,11 @@ class Clothes:
         return s, N, ok & (t < 0.022 + 0.25 * np.abs(s)) & (np.abs(s) < DEEP)                    # below the hem there is no cloth
 
 
-def arm_skin(A, pid, C, q, s, few=True, fr=slice(None)):
+def arm_skin(A, pid, C, q, s, few=True, fr=slice(None), low=False):
     p = A.players[pid]
     w = {k: v[fr] for k, v in moving({**{k: p.morph[i] for i, k in enumerate(p.morph_names)}, **(p.hands or {})}).items()}
     qq = reach(C.S.rig, C.src, q[fr], p.hips[fr], p.sc)
-    part = (C.S.few if few else C.S.arm)[s]
+    part = (C.S.low if low else C.S.few if few else C.S.arm)[s]
     return skin(part, C.S.rig, qq, p.hips[fr], p.sc, w), C.S.rig.fk(qq, p.hips[fr], p.sc)
 
 
@@ -279,8 +286,20 @@ def on_purpose(A, pid, s):
 
 
 def ball_weight(A, pid, n):
+    """(n, 2) 1 = this hand is on the ball. The file says which hands touch it (extra.ball.touch); the distance of the finger tips alone misses a hand that lies round the ball"""
     from contacts import on_ball
-    return on_ball(A, pid, n)
+    w, touch = on_ball(A, pid, n), ((A.extra or {}).get('ball') or {}).get('touch')
+    if touch and A.ball.holder_rle:
+        at = lambda r, f: next((v for i, v in reversed(r) if i <= f), None)                       # noqa: E731
+        edges = sorted({0, n} | {i for r in (touch, A.ball.holder_rle) for i, _ in r if i < n})
+        e = np.zeros((n, 2))
+        for a, b in zip(edges[:-1], edges[1:]):
+            if at(A.ball.holder_rle, a) == pid:
+                for k, s in enumerate('LR'):
+                    if s in (at(touch, a) or ''):
+                        e[max(0, a - 9):b + 9, k] = 1
+        w = np.maximum(w, np.clip(gauss(e, 2.5), 0, 1))
+    return w
 
 
 def envelope(x):
@@ -298,6 +317,53 @@ def turned(q, w, s, names):
         k = names.index(f'{b}.{s}')
         q[:, k] = qmul(r, q[:, k])
     return q
+
+
+def swung(q, a, s, names, S, W):
+    """the elbow of side s goes round the line shoulder S - wrist W by the angles a (n,): shoulder, wrist and hand stay where they are"""
+    r, q = expmap(unit(W - S) * a[:, None]), q.copy()
+    for b in ('upperarm', 'forearm'):
+        k = names.index(f'{b}.{s}')
+        q[:, k] = qmul(r, q[:, k])
+    return q
+
+
+def held_arm(A, pid, s, C, ball):
+    """angles (n,) for `swung`: the elbow of a hand that is on the ball out of the own clothes, smallest swing that does it, one direction per spell, smooth in time"""
+    p, names, n = A.players[pid], list(A.bones), A.n
+    P = C.src.fk(p.q, p.hips, p.sc)
+    S, W = P[:, C.src.index[f'upperarm.{s}']], P[:, C.src.index[f'hand.{s}']]
+
+    def gap(a, fr):
+        X, _ = arm_skin(A, pid, C, swung(p.q, np.full(n, a), s, names, S, W), s, True, fr, low=True)
+        out = np.empty(len(fr))
+        for i, (x, f) in enumerate(zip(X, fr)):
+            sd, _, ok = C.depth(f, x)
+            out[i] = np.where(ok, sd, 1.0).min()
+        return out
+    held = np.where(ball >= 0.5)[0]
+    if not len(held):
+        return np.zeros(n), S, W
+    g0 = gap(0.0, held)
+    fr, g0 = held[g0 < HELDFLOOR], g0[g0 < HELDFLOOR]
+    turn = np.zeros(n)
+    if not len(fr):
+        return turn, S, W
+    G = {d: np.stack([gap(d * a, fr) for a in SWING]) for d in (1, -1)}
+    for run in np.split(np.arange(len(fr)), np.where(np.diff(fr) > 12)[0] + 1):
+        best = None
+        for d, g in G.items():
+            x = g[:, run]
+            first = np.where((x > HELDAIR).any(0), (x > HELDAIR).argmax(0), (x - 0.0004 * np.arange(len(SWING))[:, None]).argmax(0))      # enough air, or the most there is
+            left = np.maximum(0, HELDFLOOR - x[first, np.arange(len(run))])
+            cost = float(left.sum() * 100 + 0.02 * SWING[first].sum())
+            if best is None or cost < best[0]:
+                best = (cost, d * SWING[first])
+        if best[0] < float((HELDFLOOR - g0[run]).sum() * 100):
+            turn[fr[run]] = best[1]
+    turn = np.clip(envelope(np.maximum(turn, 0)), 0, SWING[-1]) - np.clip(envelope(np.maximum(-turn, 0)), 0, SWING[-1])
+    turn[np.abs(turn) < 2e-3] = 0
+    return turn * ball, S, W
 
 
 def foes(A, pid):
@@ -332,15 +398,15 @@ def crossed(A, pid, C, ball):
     return np.clip(gauss((w * keep)[:, None], 3)[:, 0], 0, 1)
 
 
-def share(A, pid, s, C, W, caps):
-    """(n,) how much of the turn W is allowed: never out of the cloth into the next man"""
+def share(A, pid, s, C, W, caps, move=None):
+    """(n,) how much of the turn W is allowed: never out of the cloth into the next man. move(part) = the pose with that much of it, default: the arm turned about the shoulder"""
     if not caps or np.abs(W).max() <= 0:
         return np.ones(A.n)
     p, names, on, k = A.players[pid], list(A.bones), np.where(np.abs(W).max(1) > 0)[0], np.ones(A.n)
     near = [(name, a[on], b[on], r) for name, a, b, r in caps]
-    a, got = touch(near, arm_skin(A, pid, C, p.q, s, True, on)[0]), np.zeros(len(on))
+    a, got = touch(near, arm_skin(A, pid, C, p.q, s, True, on, low=move is not None)[0]), np.zeros(len(on))
     for part in (0.33, 0.66, 1.0):
-        b = touch(near, arm_skin(A, pid, C, turned(p.q, part * W, s, names), s, True, on)[0])
+        b = touch(near, arm_skin(A, pid, C, move(part) if move else turned(p.q, part * W, s, names), s, True, on, low=move is not None)[0])
         got = np.where((b <= np.maximum(a, 0.0) + 0.006) & (got >= part - 0.34), part, got)
     k[on] = got
     return 1 - np.clip(1.15 * envelope(1 - k), 0, 1) if (k < 1).any() else k
@@ -426,7 +492,7 @@ def apply(A, folder=DIR, report=None):
     """the arms of all players out of their clothes; returns the same animation with new arm rotations"""
     from gev2.ball.common import refresh_arm_morphs
     rep = report if report is not None else {}
-    names, moves, turn, speed = list(A.bones), [], 0.0, 0.0
+    names, moves, turn, speed, swings = list(A.bones), [], 0.0, 0.0, {}
     before, after, new = {}, {}, {}
     for pid, p in A.players.items():
         C = Clothes(A, pid, folder)
@@ -454,6 +520,16 @@ def apply(A, folder=DIR, report=None):
                     moves.append({'who': pid, 'hand': s, 't': [round(f / A.fps, 2), round(g / A.fps, 2)], 'turn_deg': round(float(a[f:g].max()), 1)})
                     f = g
                 f += 1
+        for s in hands:                                                                # an arm that holds the ball: only its elbow moves
+            k = 'LR'.index(s)
+            if ball[:, k].max() < 0.5:
+                continue
+            a, S, W = held_arm(A, pid, s, C, ball[:, k])
+            if np.abs(a).max() <= 0:
+                continue
+            a = a * share(A, pid, s, C, a[:, None], foes(A, pid), lambda part: swung(p.q, part * a, s, names, S, W))
+            q = swung(q, a, s, names, S, W)
+            swings[f'{pid}.{s}'] = round(float(np.degrees(np.abs(a)).max()), 1)
         new[pid] = q
         if q is not p.q:
             old, ch, m0 = p.q, np.abs(q - p.q).reshape(A.n, -1).max(1) > 0, p.morph.copy()
@@ -467,7 +543,7 @@ def apply(A, folder=DIR, report=None):
             after[pid] = before[pid]
     for pid, q in new.items():
         A.players[pid].q = q
-    rep.update({'play': A.play, 'before': figures(before), 'after': figures(after), 'largest_turn_deg': round(turn, 1), 'largest_added_speed_deg_s': round(speed, 1), 'moves': moves})
+    rep.update({'play': A.play, 'before': figures(before), 'after': figures(after), 'largest_turn_deg': round(turn, 1), 'largest_added_speed_deg_s': round(speed, 1), 'elbows_of_held_ball_deg': swings, 'moves': moves})
     return A
 
 

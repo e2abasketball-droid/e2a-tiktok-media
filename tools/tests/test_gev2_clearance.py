@@ -97,7 +97,12 @@ class Clearance(unittest.TestCase):
             C.apply(A)
         finally:
             C.ball_weight = keep
-        self.assertTrue(np.array_equal(A.players['O3'].q, self.q0))
+        p, I = A.players['O3'], [list(A.bones).index(b) for b in ('upperarm.L', 'forearm.L', 'upperarm.R', 'forearm.R')]
+        rest = np.setdiff1d(np.arange(p.q.shape[1]), I)
+        self.assertTrue(np.array_equal(p.q[:, rest], self.q0[:, rest]))                                      # palm, fingers and body: bit for bit
+        rig = C.Rig.get(p.rig)
+        a, b = (rig.fk(q, p.hips, p.sc)[:, [rig.index[f'hand.{s}'] for s in 'LR']] for q in (p.q, self.q0))
+        self.assertLess(np.abs(a - b).max(), 1e-6)                                                           # and the wrist does not move: only the elbow goes round
 
     def test_crossed_arms_stay_crossed(self):
         A, rep, k = screener(), {}, [self.names.index(f'hand.{s}') for s in 'LR']

@@ -9,7 +9,7 @@ order; a time only changes when physics makes it impossible, and then it is writ
 ```
 # refit of one baked clip (0.5 to 0.8 s measured): ball path, state, holder, spin, small arm correction, report
 python3 tools/gev2/ball/refit.py --play template/tactical/plays/<id>.json --anim <id>.v33.anim.json --out <id>.v33b.anim.json --report r.json
-        [--wrist 0.08] [--dribble-wrist 0.14] [--rhythm natural|authored|file] [--keep-arms] [--hold-elbow 0..1]
+        [--wrist 0.08] [--dribble-wrist 0.14] [--rhythm natural|authored|file] [--keep-arms] [--one-grip]
 # judge, any engine; exit code 1 when there is an ERROR
 python3 tools/gev2/ball/validate.py <id>.anim.json --play <play>.json [--json out.json] [--quiet]
 # look at it: 2D strips (2 s), one row per file; --hands = close-up of the hands on the ball
@@ -201,15 +201,31 @@ CROSSOVER 9.80 (three changes of hands), DRIVE 11.30, GATHER 13.18, SHOT 13.56. 
 | spin between push and touch, median / 95 % (deg/s) | 440/1844 -> 252/384 | 510/1615 -> 184/343 | 757/1734 -> 216/263 | 111/1810 -> 297/376 |
 | two-hand hold, wrist angle, median / 95 % (deg) | 66/72 -> 59/70 | 65/70 -> 55/69 | 67/71 -> 67/71 | 68/75 -> 61/72 |
 
-Experimental, off (`refit.py --hold-elbow 1`): the elbows of a held ball swing to where the wrist bends least. After the refit the wrists of the hold go
-from 67 to 41 deg (gev2-rotation) and the player holds the ball at his chest like a person, but `motion/clearance.py` then pushes the tucked arms off the
-trunk and the palms off the ball (up to 8 cm, one ERROR). It needs the clearance stage to keep the palms, or `palms_back` after it.
+The last line of that table is the first round of V2.1; the grip of section 9c replaced it.
 
 The ball touches the floor in the file and in the picture (measured in a still: 190 px high, 200 px wide, lowest row on the boards), but the shadow map leaves a lit
 crescent under it, so it can still look as if it floated. `Court.tsx` darkens the floor under the shoes and the bodies, not under the ball: that term is missing.
 
-Not solved: the wrists of the two-hand hold and of the catch (last line); the hand of a crossover is up to 4.6 cm short of the ball for some frames because the trunk
-stays upright; the second hand arrives at the gather in one frame too fast (about 7 m/s). Tests: `tools/tests/test_gev2_hands.py`.
+Tests: `tools/tests/test_gev2_hands.py`.
+
+## 9c. V2.1: the ball in both hands
+Default (`refit.py --one-grip` gives the clamp of V2). Everything is in `refit.py: two_hands`, one function for all holds of a player: which hands are on the ball, the grip, the
+elbows, and the ways of the hands before and after.
+| what | how | constant |
+|---|---|---|
+| grip | palms beside the ball, turned until the forearm runs along the hand (7 deg into the ball; the hand of the rig adds 14), never more than 7 deg in front of the exact side | `GRIP`, `LEAN`, `TOBALL` |
+| elbows | hang beside the ribs with the ball at hip, chest or chin; ahead and outside with the ball over the head | `HOLD_ELBOW` |
+| gather | the hand of the dribble turns from the top to the side in 0.20 s; the other one sets out 0.15 s before the last touch and arrives 0.08 to 0.25 s after it, when the ball no longer shoots up, at 4.2 m/s at most | `two_hands` |
+| lift | between a dribble and a shot the ball goes up later than in the bake, before an overhead pass earlier | `EARLY`, `LATE` |
+| catch | the ball is met further out (17 % of the closing speed times 0.26 s, at 90 % of the arm at most) and taken in; both hands wait there from 0.1 s before, open 4.5 cm wider, and already come back with the ball when it arrives | `CATCH`, `REACH` |
+| pass | in the last 0.17 s the palms come behind the ball; after it both hands go on as they went, the arms stretch out after the ball and stay 0.24 s, palms turned down and out (a hand never pulls back in the frame after the release) | `PUSH`, `FOLLOWS` |
+| short arm | the collarbone turns up to 18 deg towards a ball that the straight arm does not reach (changes of hands, passes) | `STRETCH` |
+| clothes | `motion/clearance.py` never moves a hand that is on the ball (the file says which: `extra.ball.touch`): the elbow swings about the line shoulder - wrist, 42 deg at most | `SWING` |
+
+A flat palm exactly beside the ball costs 35 deg of wrist with this rig (shoulders 0.40 m apart, ball 0.24 m, 14 deg of the hand itself). A palm that lies well behind the ball
+and a wrist under 35 deg exclude each other: the grip chooses the side of the ball, the push of a pass chooses the back of it.
+
+Not solved: the hold in the air before a two-hand dunk keeps the grip of `motion/dunk.py`; the trunk of a change of hands is still upright; the head does not follow the ball into the hands.
 
 ## 10. Known defects
 - The lob leaves the hands of O1 with 8 cm between palm and ball (WARN). X5 has his hand all the way up 0.1 s after the ball has passed.

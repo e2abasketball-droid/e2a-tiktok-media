@@ -308,7 +308,7 @@ The arms are solved without the garments, so a relaxed hand or a forearm lay ins
 `clearance.py in.anim.json out.anim.json [--report r.json]` is the last stage on a finished file; `apply(anim) -> anim` does the same in Python, `clearance.py --check x.anim.json ...`
 only measures. It poses the real garments of the A4 athletes (skinning, correctives and sway like the engine) and asks for 14 mm of air between them and 96 points of skin per arm. The whole
 arm turns about the shoulder, never the wrist alone, at most 24 degrees; the turn is spread over 9 frames on each side and smoothed, zero where nothing is wrong.
-Hands on the ball and the hands of the line-up that lie on the own body are left alone; a turn that would touch another player is shortened or dropped. The crossed arms of a screener
+Hands on the ball stay to the millimetre (V2.1: the file says which ones; only the elbow swings about the line shoulder - wrist, 42 degrees at most), the hands of the line-up that lie on the own body are left alone; a turn that would touch another player is shortened or dropped. The crossed arms of a screener
 (wrists less than 10 to 18 cm apart, without the ball) stay crossed: both go together, 8 degrees at most, and the fists may press the cloth by 12 mm. Without this rule one arm of
 the screener came out straight along the back of the defender, which reads as an illegal screen. Frames that are not touched stay the same bit for bit.
 It is the slowest stage of the chain: about half of the 39 s that a play of 7.4 s takes, because every hand is compared with the posed garments in every frame.

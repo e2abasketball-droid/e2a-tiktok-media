@@ -4,7 +4,7 @@ the hands on the ball with a small arm IK. Tactics do not change: same passer, r
 authored times make impossible is REPORTED (and, for shots only, retimed: the arrival at the ring has no tactical meaning).
 
   python3 tools/gev2/ball/refit.py --play P.json --anim in.anim.json --out out.anim.json [--report r.json] [--wrist 0.08]
-      [--dribble-wrist 0.14] [--rhythm natural|authored|file] [--keep-arms]
+      [--dribble-wrist 0.14] [--rhythm natural|authored|file] [--keep-arms] [--one-grip]
 
 How: possessions (hold / dribble events of one player, joined) are cut into CONTROL intervals (ball in the hands) and FREE
 flights (dribble bounces, passes, shots, loose ball). Free flights are solved exactly (gravity, restitution, friction). Control
@@ -33,6 +33,16 @@ EASE = 0.8                    # share of the avoidable bend of the wrist that is
 WRIST = (28.0, 9.0)           # degrees: bend after the push, opening before the next touch
 ELBOW = (0.80, 0.50, 0.28)    # the elbow of the dribbling arm points back, down and a little outside
 FOLLOW, MEET = 0.34, 0.55      # share of the ball's speed that the dribbling hand keeps after the push, and has when it meets the ball again
+CATCH = (0.26, 0.17)           # s, share: a ball that is caught is met that much further out and brought in within that time, never longer than half of the hold
+GRIP = (0.44, 0.10, 0.72, -0.12)      # two hands on the ball: palms beside it (1), this much behind it, this much under it; the side share never falls under the third number, the share behind never under the fourth
+LEAN = 7.0                    # degrees: the forearms point that much into the ball (the hand of the rig adds 14 to the bend of the wrist)
+HOLD_ELBOW = ((0.95, 0.09, -0.25), (0.35, 0.55, 0.75))         # where the elbows point with the ball at the chest and with the ball over the head: down, outside, ahead
+TOBALL = 0.25                  # the grip turns this much from the way the chest looks to the way the ball lies
+EARLY, LATE = 0.18, -0.20      # share of the hold by which the ball is ahead of the file in the middle of its way before an overhead pass, behind it between the dribble and a shot
+PUSH = 0.35                    # so much further behind the ball at the release of a pass
+FOLLOWS = (0.24, 0.92)         # s, share of the arm: both arms follow a pass that long and that far
+REACH = (1.02, 0.90)           # share of the arm of the further hand at the release of a pass (the shoulder gives the rest) and at the catch
+STRETCH = np.radians(18)       # largest turn of the collarbone towards a ball that the straight arm does not reach
 SOFT = 0.5         # share of the closing speed left in the frame after a catch: 0.62 kg of ball against the hands and part of the forearms
 
 
@@ -100,9 +110,9 @@ def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(
 
 
 class Refit:
-    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, arms=True, rhythm='natural', hold_elbow=0.0):
+    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, arms=True, rhythm='natural', two=True):
         self.rhythm_mode = rhythm
-        self.hold_elbow = float(hold_elbow)
+        self.two = two
         self.A, self.play, self.fps, self.n = A, play, A.fps, A.n
         self.wrist, self.dw, self.arms = wrist, dribble_wrist, arms
         self.wide = {}                            # player -> larger palm limit where a dribble had to move off the legs
@@ -114,6 +124,7 @@ class Refit:
         self.base_cache = {}
         self.runs = {}
         self.live = {}                            # player -> [Dribble] of the natural rhythm: the arm is led through the whole dribble
+        self.grips = []                           # (player, from, to, how it begins, how it ends, hand that has the ball first): the ball lies in his hands
 
     # ------------------------------------------------------------------ geometry of the file
     def hand(self, pid):
@@ -150,8 +161,15 @@ class Refit:
         """{'L': (shoulder track, length shoulder to palm), 'R': ...}"""
         return {s: (h.sh, float(np.median(np.linalg.norm(h.el - h.sh, axis=1) + np.linalg.norm(h.wr - h.el, axis=1) + np.linalg.norm(h.palm - h.wr, axis=1)))) for s, h in self.hand(pid).items()}
 
-    def reachable(self, pid, t, X):
-        """ball centre X at time t, pulled back to where the nearer arm, almost straight, still has its palm on the ball"""
+    def reachable(self, pid, t, X, both=0.0):
+        """ball centre X at time t, pulled back to where the nearer arm, almost straight, still has its palm on the ball (both: the further one, stretched to that share of its length)"""
+        if both:
+            S = [(lerp_at(S, t * self.fps), ln) for S, ln in self.arm(pid).values()]
+            mid = 0.5 * (S[0][0] + S[1][0])
+            for _ in range(3):
+                over = max(float(np.linalg.norm(X - c)) - both * ln for c, ln in S)
+                X = X - norm(X - mid) * max(0.0, over)
+            return X
         d, over = min(((X - lerp_at(S, t * self.fps), ln) for S, ln in self.arm(pid).values()), key=lambda q: np.linalg.norm(q[0]) - q[1])
         return X - norm(d) * max(0.0, float(np.linalg.norm(d)) - over - 0.7 * HOLD)
 
@@ -179,6 +197,21 @@ class Refit:
             if need.max() < 1e-3:
                 break
             b = b + gsm(norm(b - q), 1.0) * np.maximum(gsm(dilate(need, 3)[:, None], 1.5)[:, 0], need)[:, None]
+        if self.two:
+            H = [q for q in self.play['ball'] if q['type'] == 'hold' and q['player'] == pid]
+            for e in self.play['ball']:
+                shot = e['type'] == 'shot' and e['player'] == pid
+                if not shot and not (e['type'] == 'pass' and e['from'] == pid and e.get('style') == 'overhead'):
+                    continue
+                z = e['t0']
+                q = next((q for q in H if abs(q['to'] - z) < 0.02 and not q.get('dribble')), None)
+                if q is None or shot and not any(o.get('dribble') and abs(o['to'] - q['from']) < 0.02 for o in H):
+                    continue
+                a = max(z - 0.5, q['from'])
+                k = np.where((self.T > a) & (self.T < z))[0]
+                x = (self.T[k] - a) / (z - a)
+                b = b.copy()
+                b[k] = lerp_at(b, (a + (z - a) * (x + (LATE if shot else EARLY) * 16 * x**2 * (1 - x)**2)) * self.fps)
         self.base_cache[key] = b
         return b
 
@@ -421,6 +454,14 @@ class Refit:
         T = float(np.clip(0.080 / max(1e-6, 0.09 * V), 0.05, tmax))
         return T, dv * T * ALPHA * sign
 
+    def catch(self, pid, base, t, v, nxt):
+        """the ball is met further out and taken in: (time, shift of the catch point)"""
+        if not self.two:
+            return self.stroke(base, t, v, -1, 0.13)
+        L = (nxt['bounces'][0].tp if nxt.get('bounces') else nxt['t1']) - t if nxt is not None and nxt['kind'] == 'hold' else 1.0
+        T = float(np.clip(0.5 * L, 0.05, CATCH[0]))
+        return T, -(v - self.vel_at(base, t)) * T * CATCH[1]
+
     def soft(self, base, t, v):
         """speed of ball and hands together right after a catch of a ball that arrives with v"""
         w = self.vel_at(base, t)
@@ -442,8 +483,8 @@ class Refit:
         for _ in range(5):
             f = PS.solve(style, P0 + d0, P1 + d1, t0, t1)
             q['T0'], d0 = self.stroke(a, t0, f.vel(t0), 1, 0.15)
-            q['T1'], d1 = self.stroke(b, t1, self.soft(b, t1, f.vel(t1)), -1, 0.13)
-            d0, d1 = self.reachable(e['from'], t0, P0 + d0) - P0, self.reachable(e['to'], t1, P1 + d1) - P1
+            q['T1'], d1 = self.catch(e['to'], b, t1, self.soft(b, t1, f.vel(t1)), nxt)
+            d0, d1 = self.reachable(e['from'], t0, P0 + d0, REACH[0] * self.two) - P0, self.reachable(e['to'], t1, P1 + d1, REACH[1] * self.two) - P1
         q.update(flight=f, pos=f.pos, base0=a, base1=b, v1=self.soft(b, t1, f.vel(t1)))
         kind = style if style != 'overhead' or f.speed * (t1 - t0) < 6.5 else 'skip'
         msgs, prop = PS.check(f, kind)
@@ -582,6 +623,8 @@ class Refit:
                         X[m] = push_out(self.control(t[m], self.held(pid, side), a, z, k > 0 and b is not None, 0.0 if getattr(b, 'nat', False) else 0.6), self.caps(pid), margin=0.004, idx=np.where(m)[0], hand=0.03)
                         mark(m, 'controlled', pid)
                         touch[m] = side if (k and b is not None) else 'auto' + (side or '')
+                        if not (k and b is not None):
+                            self.grips.append((pid, lo, min(hi, t[-1] + 1 / self.fps), 'gather' if k else 'catch' if a is not None else 'start', 'dribble' if b is not None else nxt['kind'] if nxt is not None else 'end', side))
                     if b is not None:
                         f = (t >= b.tp - 1e-9) & (t < b.tc - 1e-9)
                         X[f] = b.pos(t[f])
@@ -628,6 +671,8 @@ class Refit:
                             w = np.maximum(w, smooth((t - (b.tp - 0.16)) / 0.12) * (t <= b.tp + 1e-9))
                         if b.s1 == s:
                             w = np.maximum(w, smooth(1 - (t - b.tc - 0.04) / 0.16) * (t >= b.tc - 1e-9))
+                    if bs and bs[0].s0 == s and self.two and prv is None and bs[0].tp - t0 <= 0.45:
+                        w[(t >= t0 - 1e-9) & (t <= bs[0].tp + 1e-9)] = 1
                     for b, c in zip(bs, bs[1:]):
                         if b.s1 == s and c.s0 == s and c.tp - b.tc < 0.36:
                             w[(t >= b.tc - 1e-9) & (t <= c.tp + 1e-9)] = 1
@@ -699,8 +744,11 @@ class Refit:
         out = {'w': np.zeros(n), 'pole': np.zeros(n), 'path': {s: np.zeros((n, 3)) for s in 'LR'}, 'fly': {s: np.zeros(n, bool) for s in 'LR'}}
         for d in self.live[pid]:
             a, z = d.bounces[0].tp, d.bounces[-1].tc
+            g = next((g for g in self.grips if self.two and g[0] == pid and g[3:5] == ('start', 'dribble') and abs(g[2] - a) < 0.02 and a - g[1] <= 0.45), None)
+            if g:                                        # he starts with the ball beside him: the hand lies on it from the first frame
+                a = g[1] - 1.0
             out['w'] = np.maximum(out['w'], smooth((t - a + 0.25) / 0.15) * smooth((z + 0.30 - t) / 0.20))
-            out['pole'] = np.maximum(out['pole'], smooth((t - a + 0.25) / 0.15) * smooth((z + 0.05 - t) / 0.20))      # the elbow is back where the gather of the file wants it when the ball comes up for the last time
+            out['pole'] = np.maximum(out['pole'], smooth((t - a + 0.25) / 0.15) * smooth((z + (0.25 if self.two else 0.05) - t) / 0.20))      # the elbow is back where the gather of the file wants it when the ball comes up for the last time
             for b in d.bounces:
                 if b.s0 != b.s1:
                     continue
@@ -743,34 +791,28 @@ class Refit:
             if need.max() < 0.004:
                 return
             amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.5)[:, 0], need) * ~held
+            if self.two and held.any():
+                amp = amp * smooth(distance(held) / 8)                      # no jump into the grip or out of it; what is left the elbow does (motion/clearance.py)
             arm_ik(A, pid, s, h.palm + gsm(way, 1.5) * amp[:, None], h.n, (amp > 1e-4).astype(float), cw=np.zeros(n))
 
-    def settle(self, pid, s, on, n_to):
-        """a ball that is held: the elbow swings about the line shoulder - wrist to where the forearm lies in the plane of the palm (least bend of the
-        wrist), outside of the own trunk and under the shoulder. Palm and ball do not move."""
-        if not on.any():
-            return
-        A, n = self.A, self.n
-        h, ang = hands(A, pid)[s], np.radians(np.arange(-70, 71, 10))
-        nt, line, caps = norm(n_to), norm(h.wr - h.sh), [c for c in self.caps(pid) if c[0] in ('trunk', 'head')]
-        out, up = self.frame(pid)[1] * (1 if s == 'R' else -1), self.X[:, 2] - h.sh[:, 2]
-        rad, cost, el = next(c[3] for c in self.caps(pid) if c[0] == 'forearm' + s), np.zeros((n, len(ang))), []
-        for j, a in enumerate(ang):
-            e = h.sh + qrot(from_rotvec(line * a), h.el - h.sh)
-            bend = np.degrees(np.arcsin(np.clip(dot(norm(h.wr - e), nt), -1, 1))) + 14.0        # the hand of the rig leans 14 deg away from its palm
-            cost[:, j] = (bend / 25.0)**2 + 0.25 * a * a + 30 * np.maximum(0, e[:, 2] - h.sh[:, 2] + 0.06)**2 + (np.maximum(0, -0.09 - dot(e - h.sh, out)) / 0.05)**2
-            for part, c0, c1, r in caps:
-                for u in ((0.0, 0.5) if part == 'trunk' else (0.0,)):
-                    cost[:, j] += (np.maximum(0, r + rad + 0.01 - seg_dist(e + (h.wr - e) * u, c0, c1)[0]) / 0.02)**2
-            el.append(e)
-        k = np.exp(-2.0 * (cost - cost.min(1, keepdims=True)))
-        turn = (k * ang).sum(1) / k.sum(1)
-        i, t = np.where(on)[0], np.arange(n)
-        j = np.clip(np.searchsorted(i, t), 0, len(i) - 1)
-        a = gsm(turn[np.where(np.abs(t - i[j]) <= np.abs(t - i[np.maximum(j - 1, 0)]), i[j], i[np.maximum(j - 1, 0)])][:, None], 5.0)[:, 0]
-        e = h.sh + qrot(from_rotvec(line * a[:, None]), h.el - h.sh)
-        way = smooth(1 - distance(on) / (0.30 * self.fps)) * gsm(1 - smooth((up - 0.25) / 0.20)[:, None], 3.0)[:, 0] * self.hold_elbow      # over the head a bent wrist is right
-        arm_ik(A, pid, s, h.palm, n_to, way, cw=way, pole_to=norm(e - h.sh), pole_w=way, ease=EASE)
+    def stretch(self, pid, s, gap, to):
+        """an arm that is straight and still short of the ball: the shoulder goes with it, up to STRETCH, in and out within a quarter of a second"""
+        p, I = self.A.players[pid], Rig.get(self.A.players[pid].rig).index
+        P = Rig.get(p.rig).fk(p.q, p.hips, p.sc)
+        c, u = P[:, I[f'clavicle.{s}']], P[:, I[f'upperarm.{s}']]
+        need = np.where(gap > 0.004, 1.5 * gap + 0.006, 0)
+        amp = np.maximum(gsm(dilate(need, 5)[:, None], 2.5)[:, 0], need)
+        b = u - c
+        way = norm(to - u)
+        way = norm(gsm(norm(way - norm(b) * dot(way, norm(b))[:, None]), 2))
+        turn = np.minimum(amp / np.maximum(np.linalg.norm(b, axis=1), 1e-6), STRETCH)
+        j = I[f'clavicle.{s}']
+        k = turn > 1e-4
+        if not k.any():
+            return False
+        p.q[k, j] = qnorm(qmul(from_rotvec(norm(np.cross(norm(b), way)) * turn[:, None])[k], p.q[k, j]))
+        self.rep.setdefault('shoulder_goes_with_it_deg', {})[f'{pid}.{s}'] = round(float(np.degrees(turn.max())), 1)
+        return True
 
     def clear_fingers(self, pid, s, held):
         """fingers of a hand on the ball that would go through the own face or chest turn about the palm normal (palm and ball do not
@@ -803,6 +845,119 @@ class Refit:
         roll_hand(A, pid, s, turn)
         return float(np.degrees(np.abs(turn).max()))
 
+    def two_hands(self, pid, h):
+        """the ball in both hands, for every hold of this player: which hands are on it, the grip (ball -> palm), where the elbows point, and the ways of the hands before and after.
+        The palms lie beside the ball and a little behind it, turned until the forearms run along the hands; the second hand of a gather has time to arrive; before a catch both hands
+        wait where the ball will come; after a pass both arms follow it. {'pole_w': (n,), 'w', 'on', 'off', 'path', 'go': per side, 'u', 'pole', 'n': (n, 3) per side}"""
+        n, t, X, f = self.n, self.T, self.X, self.fps
+        spells_ = [g for g in self.grips if g[0] == pid and g[2] - g[1] > (0.45 if g[3:5] == ('start', 'dribble') else 0.05)]
+        if not spells_:
+            return None
+        fwd, _ = self.frame(pid)
+        mid = 0.5 * (h['L'].sh + h['R'].sh)
+        b = norm(gsm(norm(fwd * (1 - TOBALL) + norm((X - mid) * [1, 1, 0]) * TOBALL), 4))                       # the way from the body to the ball
+        rt = np.stack([b[:, 1], -b[:, 0], np.zeros(n)], 1)
+        high = gsm(smooth((X[:, 2] - mid[:, 2] + 0.02) / 0.30)[:, None], 3)
+        o = {'pole_w': np.zeros(n), 'u': {}, 'pole': {}, 'n': {}, 'w': {s: np.zeros(n) for s in 'LR'}, **{k: {s: np.zeros(n, bool) for s in 'LR'} for k in ('on', 'off', 'go')}, 'path': {s: np.zeros((n, 3)) for s in 'LR'}}
+        size = {}
+        for s, sg in (('L', -1.0), ('R', 1.0)):
+            g, out = h[s], rt * sg
+            size[s] = [float(np.linalg.norm(x[0])) for x in (g.el - g.sh, g.wr - g.el)] + [float(dot(g.palm - g.wr, g.ax)[0])]
+            l1, l2, lp = size[s]
+            p0, p1 = (-UP * k[0] + out * k[1] + b * k[2] for k in HOLD_ELBOW)
+            o['pole'][s] = pole = norm(p0 * (1 - high) + p1 * high)
+            u = norm(out - b * GRIP[0] - UP * GRIP[1])
+            for _ in range(5):
+                ax = b
+                for _ in range(3):                                           # two bones to the wrist of this grip
+                    W = X + u * HOLD - ax * lp
+                    d = W - g.sh
+                    L = np.clip(np.linalg.norm(d, axis=1), abs(l1 - l2) + 0.02, (l1 + l2) * 0.995)
+                    e = norm(d)
+                    a = (l1**2 - l2**2 + L**2) / (2 * L)
+                    E = g.sh + e * a[:, None] + norm(pole - e * dot(pole, e)[:, None]) * np.sqrt(np.maximum(0, l1**2 - a**2))[:, None]
+                    fo = norm(W - E)
+                    ax = norm(fo - u * dot(fo, u)[:, None])
+                u = norm(u - fo * (dot(fo, u) + np.sin(np.radians(LEAN)))[:, None])
+                u = norm(u - b * np.maximum(0, dot(u, b) + GRIP[3])[:, None])               # never in front of the ball
+                c = np.maximum(dot(u, out), GRIP[2])
+                r = u - out * dot(u, out)[:, None]
+                u = out * c[:, None] + norm(r) * np.sqrt(np.maximum(0, 1 - c**2))[:, None]
+            u = norm(gsm(u, 5))
+            for g in spells_:                                                # for the push of a pass the palms come behind the ball
+                if g[4] == 'pass':
+                    u = norm(u - b * (PUSH * smooth((t - g[2] + 0.17) / 0.15) * (t < g[2] + 0.1))[:, None])
+            o['u'][s] = u
+            o['n'][s] = -o['u'][s]
+        for _, a, z, kin, kout, first in spells_:
+            i0, i1 = int(np.ceil(a * f - 1e-6)), min(n, int(np.ceil(z * f - 1e-6)))
+            if i1 - i0 < 4:
+                continue
+            k = np.arange(i0, i1)
+            w = np.ones(len(k))
+            if kout in ('shot', 'layup'):                                    # the shot has its own hands
+                w = smooth((z - t[k] - 0.10) / 0.30)
+            elif kout == 'dribble':
+                w = smooth((z - t[k] - 0.04) / 0.16)
+            rise = smooth((t[k] - a) / 0.20) if kin == 'gather' else 1.0      # the hand of the dribble turns from the top of the ball to its side, the other one takes it as it will hold it
+            for s in 'LR':
+                o['w'][s][k] = np.maximum(o['w'][s][k], w * (rise if s == first else 1.0))
+            w = w * rise
+            o['pole_w'] = np.maximum(o['pole_w'], np.where((t >= a) & (t < z), np.interp(t, t[k], w), 0))
+            for s in 'LR':
+                tgt = X + o['u'][s] * HOLD
+                start = i0
+                if kin == 'gather' and s != first:                           # the other hand sets out before the ball is up and arrives without a jerk
+                    lead = 9
+                    calm = np.linalg.norm(np.gradient(X - mid, axis=0), axis=1) * f          # it joins a ball that is not shooting up any more
+                    start = next((j for j in range(i0 + 5, i0 + 15) if calm[min(j, n - 1)] < 4.0 and 1.5 * f * np.linalg.norm(h[s].palm[max(0, i0 - lead)] - tgt[min(j, n - 1)]) / (j - i0 + lead) < 4.2), i0 + 15)
+                    start = min(start, i1 - 1)
+                    q0, q = max(0, i0 - lead), np.arange(max(0, i0 - lead), start)
+                    v0, v1 = h[s].palm[q0] - h[s].palm[max(0, q0 - 1)], tgt[min(start + 1, n - 1)] - tgt[start]
+                    x = ((q - q0) / max(1, start - q0))[:, None]
+                    o['path'][s][q] = hermite(h[s].palm[q0], v0, tgt[start], v1 * 0.8, start - q0, q - q0) + o['u'][s][start] * (0.05 * 16 * x**2 * (1 - x)**2)      # opens round the ball
+                    o['go'][s][q], o['off'][s][i0:start] = True, True
+                if kin == 'catch':                                           # both hands wait for it where it will come
+                    q = np.arange(max(0, i0 - int(0.36 * f)), i0)
+                    m = smooth(1 - ((i0 - q) / f - 0.09) / 0.26)
+                    x = np.clip((i0 - q) / 9.0, 0, 1)                         # they reach for it and already come back with it when it arrives
+                    give = 0.6 * np.linalg.norm(X[min(i0 + 1, n - 1)] - X[i0]) * 9.0 * x * (1 - x)**2
+                    way = norm(X[i0 - 1] - X[i0])
+                    hold = X[i0] + o['u'][s][i0] * HOLD + (h[s].sh[q] - h[s].sh[i0]) * [1, 1, 0]
+                    o['path'][s][q] = h[s].palm[q] * (1 - m)[:, None] + (hold + way * give[:, None] + rt[q] * ((0.045 * smooth((i0 - q) / 9.0)) * (1 if s == 'R' else -1))[:, None]) * m[:, None]
+                    o['go'][s][q] = True
+                    o['pole_w'][q] = np.maximum(o['pole_w'][q], m)
+                    for c in ('u', 'n', 'pole'):
+                        o[c][s][q] = o[c][s][i0]
+                if kout == 'dribble' and s != first:
+                    o['off'][s][max(i0, i1 - 6):i1] = True
+                else:
+                    o['on'][s][max(start, i0):i1] = w[max(start, i0) - i0:] > (0.02 if kout not in ('shot', 'layup') else 0.55)
+            if kout == 'pass' and i1 < n - 2:
+                v = (X[i1] - X[i1 - 1]) * f
+                way, q = norm(v), np.arange(i1, min(n, i1 + int(round(FOLLOWS[0] * f))))
+                for s, sg in (('L', -1.0), ('R', 1.0)):
+                    P0 = X[i1 - 1] + o['u'][s][i1 - 1] * HOLD
+                    aim = P0 + way * 0.6 + rt[i1] * sg * 0.03
+                    S = h[s].sh[q]
+                    F = S + norm(aim - h[s].sh[i1]) * (sum(size[s]) * FOLLOWS[1] + np.linalg.norm(h[s].palm[i1] - h[s].wr[i1]))       # the palm is a hand further than the wrist
+                    D, go_on = np.linalg.norm(F[0] - P0), P0 - (X[i1 - 2] + o['u'][s][i1 - 2] * HOLD)       # the hand goes on as it went, then to the end of the arm
+                    T = float(np.clip(3 * D / max(1.0, 0.8 * np.linalg.norm(v)), 0.10, 0.18))
+                    x = np.clip((q - i1 + 1) / f / T, 0, 1)[:, None]
+                    o['path'][s][q] = P0 + (F - P0) * (x * x * (3 - 2 * x)) + go_on * (f * T) * (x * (1 - x)**2)
+                    o['go'][s][q] = True
+                    e = smooth((q - i1 + 1) / 6.0)[:, None]
+                    o['n'][s][q] = norm(-o['u'][s][i1 - 1] * (1 - e) + norm(way * 0.45 - UP * 0.70 + rt[q] * sg * 0.45) * e)
+                    o['pole'][s][q] = norm(o['pole'][s][i1 - 1] * (1 - e) + norm(rt[q] * sg * 0.75 - UP * 0.65) * e)
+                o['pole_w'][q] = 1.0
+                j = np.arange(q[-1] + 1, min(n, q[-1] + 1 + 15))
+                o['pole_w'][j] = np.maximum(o['pole_w'][j], smooth(1 - (j - q[-1]) / 15.0))
+                for s in 'LR':
+                    o['pole'][s][j] = o['pole'][s][q[-1]]
+                    o['n'][s][j] = o['n'][s][q[-1]]
+        o['pole_w'] = gsm(o['pole_w'][:, None], 1.5)[:, 0]
+        return o
+
     def fit_arms(self):
         n, X = self.n, self.X
         A = self.A
@@ -816,12 +971,15 @@ class Refit:
             near = {s: np.linalg.norm(h[s].palm - X, axis=1) - R for s in 'LR'}
             best = np.where(near['L'] < near['R'], 'L', 'R')
             led = self.lead(pid, fwd) if self.live.get(pid) else None
+            two = self.two_hands(pid, h) if self.two and self.rhythm_mode != 'authored' else None
             for s in 'LR':
                 desig = np.array([(tc == s) or tc == 'auto' + s for tc in self.touch])
                 auto = np.array([tc.startswith('auto') for tc in self.touch])
                 on = ctl & (np.where(auto, near[s] < 0.085, False) | (desig & ~auto) | (auto & (best == s) & (near[s] < 0.30)) | (desig & auto & (near[s] < 0.16)))
                 # no contact flicker: close holes and drop blips shorter than 5 frames
                 on = _debounce(on, 5) & ctl
+                if two is not None:
+                    on = (on | two['on'][s]) & ~two['off'][s] & ctl
                 if not on.any():
                     continue
                 k = depop(A, pid, s, ~on)        # jumps of the baked arm while it does not hold the ball
@@ -831,6 +989,9 @@ class Refit:
                 w = self.dirw.get((pid, s), np.zeros(n))[:, None]
                 u0 = norm(h[s].palm - X)
                 u = norm(u0 * (1 - w) + self.grip(pid, s) * w)
+                if two is not None:
+                    g = two['w'][s][:, None]
+                    u = norm(u * (1 - g) + two['u'][s] * g)
                 u = self.off_body(pid, u, on)
                 for a, z in spells(on):          # the grip does not skid around the ball from frame to frame
                     if z - a > 4:
@@ -846,28 +1007,39 @@ class Refit:
                 lim = np.where(w[:, 0] > 0.3, np.maximum(self.dw, self.wide.get(pid, 0)), np.maximum(self.wrist, 0.0) * 1.25)
                 if led is not None:
                     lim = np.maximum(lim, 0.80 * led['w'])
+                if two is not None:
+                    lim = np.maximum(lim, np.where(two['w'][s] > 0, 0.60, 0))
                 over = on & (L > lim)
                 for i in np.where(over)[0]:
                     self.rep.setdefault('over', []).append([round(i / self.fps, 3), pid, s, self.state[i], round(float(L[i]), 3), round(float(w[i, 0]), 2)])
                 stat['over_limit_frames'] += int(over.sum())
                 d = d * np.minimum(1, lim / np.maximum(L, 1e-9))[:, None]
                 stat['palm_move_max'] = max(stat['palm_move_max'], float(np.linalg.norm(d, axis=1).max()))
-                d = fill(d, on, self.fps, give=0.7)
+                go = two['go'][s] & ~on if two is not None else np.zeros(n, bool)
+                if go.any():
+                    d[go] = two['path'][s][go] - h[s].palm[go]
+                d = fill(d, on | go, self.fps, give=0.7)
                 if led is not None:                             # between two touches the hand goes on: it follows the ball down, waits and comes up to meet it
-                    m = led['fly'][s]
+                    m = led['fly'][s] & ~go
                     d[m] = led['path'][s][m] - h[s].palm[m]
                 # the palm faces the ball: during the contact, in the short flights of a dribble and 0.2 s around both
-                near_on = closing(on, int(0.42 * self.fps))
+                near_on = closing(on | go, int(0.42 * self.fps))
                 far = distance(near_on)
                 cw = smooth(1 - far / (0.20 * self.fps))
                 n_to = np.where(on[:, None], -u, X - (h[s].palm + d))
                 po = {}
+                if two is not None:                             # the hands that wait for a pass or follow one face where they work, not a ball that is far away
+                    m = go | (~on & (two['pole_w'] > 0))
+                    n_to[m] = two['n'][s][m]
                 if led is not None:
                     rt, busy = self.frame(pid)[1], (on & (w[:, 0] > 0.3)) | led['fly'][s]
                     po = dict(pole_to=-fwd * ELBOW[0] - UP * ELBOW[1] + rt * (ELBOW[2] * (1 if s == 'R' else -1)), pole_w=smooth(1 - distance(busy) / (0.25 * self.fps)) * led['pole'] if busy.any() else np.zeros(n))
+                if two is not None:
+                    g = two['pole_w'][:, None]
+                    po = dict(pole_to=norm(po['pole_to']) * (1 - g) + two['pole'][s] * g if po else two['pole'][s], pole_w=np.maximum(po['pole_w'], g[:, 0]) if po else g[:, 0])
                 r = arm_ik(A, pid, s, h[s].palm + d, n_to, (np.abs(d).sum(1) > 1e-5).astype(float), cw=cw, ease=0.0 if self.rhythm_mode == 'authored' else EASE, **po)
-                if self.hold_elbow:
-                    self.settle(pid, s, on & (w[:, 0] < 0.3), n_to)
+                if self.two and (r['gap'][on] > 0.004).any() and self.stretch(pid, s, r['gap'] * on, h[s].palm + d):
+                    r = arm_ik(A, pid, s, h[s].palm + d, n_to, (np.abs(d).sum(1) > 1e-5).astype(float), cw=cw, ease=0.0 if self.rhythm_mode == 'authored' else EASE, **po)
                 stat['wrist_move_max'] = max(stat['wrist_move_max'], float(r['disp'].max()))
                 far = on & (r['gap'] > 0.02)                     # the arm is already straight: the body has to come down / closer
                 stat['out_of_reach_frames'] += int(far.sum())
@@ -893,12 +1065,13 @@ class Refit:
                 arm_ik(A, pid, s, h[s].palm + norm(v) * amp[:, None], h[s].n, (amp > 1e-4).astype(float), cw=np.zeros(n))
             for s in 'LR':                      # nor does the ball cross the forearm of a hand that is not holding it
                 free = ~(contact_all[s] & (self.owner == pid))
+                late = smooth((distance(~free) - 1) / 6) if self.two and (~free).any() else 1.0              # a hand that arrives or leaves is beside the ball by itself
                 for _ in range(2):
                     need, way = np.zeros(n), np.zeros((n, 3))
                     for name, a, b, rad in capsules(A, pid):
                         if name in ('forearm' + s, 'hand' + s):
                             g, q = seg_dist(X, a, b)
-                            x = np.maximum(0, rad + R + 0.005 - g) * free
+                            x = np.maximum(0, rad + R + 0.005 - g) * free * (late if name[0] == 'h' else 1.0)
                             m = x > need
                             need, way = np.where(m, x, need), np.where(m[:, None], norm(q - X), way)
                     if need.max() < 0.01:
@@ -947,7 +1120,9 @@ class Refit:
         A, X, moved = self.A, self.X, {}
         for pid in A.players:
             near = np.linalg.norm(A.players[pid].hips[:, :2] - X[:, :2], axis=1) < 1.25
-            free = near & (self.owner != pid)
+            mine = self.owner == pid
+            away = smooth((distance(mine) - 1) / 5) if mine.any() else np.ones(self.n)              # the hands that have just let it go or are about to catch it are where they belong
+            free = near & (away > 0.5)
             if not free.any():
                 continue
             for s in 'LR':
@@ -962,7 +1137,7 @@ class Refit:
                     if need.max() < 0.008:
                         break
                     moved[f'{pid}.{s}'] = max(moved.get(f'{pid}.{s}', 0.0), float(need.max()))
-                    amp = np.maximum(gsm(dilate(need, 5)[:, None], 2.5)[:, 0], need)
+                    amp = np.maximum(gsm(dilate(need, 5)[:, None], 2.5)[:, 0], need) * away
                     h = hands(A, pid)[s]
                     arm_ik(A, pid, s, h.palm + norm(gsm(way, 2.5)) * amp[:, None] * 1.5, h.n, smooth(amp / 0.01), cw=np.zeros(self.n))
             refresh_arm_morphs(A, pid)
@@ -1062,12 +1237,12 @@ def refit(anim, play, **kw):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--play', required=True); ap.add_argument('--anim', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--one-grip', action='store_true', help='the clamp of V2 for a ball in both hands instead of the grip of `two_hands`')
     ap.add_argument('--report'); ap.add_argument('--wrist', type=float, default=0.08); ap.add_argument('--dribble-wrist', type=float, default=0.14)
     ap.add_argument('--rhythm', choices=['file', 'authored', 'natural'], default='natural'); ap.add_argument('--keep-arms', action='store_true')
-    ap.add_argument('--hold-elbow', type=float, default=0.0, help='0..1, experimental: the elbows of a held ball swing to where the wrist bends least. Off: motion/clearance.py still pushes such arms off the trunk and the palms off the ball')
     a = ap.parse_args()
     play = json.load(open(a.play))
-    r = refit(a.anim, play, wrist=a.wrist, dribble_wrist=a.dribble_wrist, arms=not a.keep_arms, rhythm=a.rhythm, hold_elbow=a.hold_elbow)
+    r = refit(a.anim, play, wrist=a.wrist, dribble_wrist=a.dribble_wrist, arms=not a.keep_arms, rhythm=a.rhythm, two=not a.one_grip)
     A = r.A
     A.save(a.out)
     if a.report:
