@@ -333,7 +333,10 @@ def engine_actions(R, dur):
                 near = abs(P[k] - (ctx.P[df_owner(ctx, k)][k] if df_owner(ctx, k) else P[k]))
                 lab.append(('closeout', 'ball') if near < 2.4 and front(k) > 0.3 else ('face', 'ball'))
             elif sp[k] > 2.6:
-                lab.append(('face', 'ball'))
+                o = df_owner(ctx, k)
+                v = P[min(k + 1, len(P) - 1)] - P[max(0, k - 1)]
+                away = o and dot(unit(v), unit(ctx.P[o][min(k, ctx.n - 1)] - P[k])) < -0.35
+                lab.append(('free', '') if away and sp[k] > 3.0 else ('face', 'ball'))      # nobody backpedals at a sprint: he turns and runs
             elif m == 'help':
                 lab.append(('help', 'ball'))
             else:
@@ -364,7 +367,8 @@ def engine_actions(R, dur):
         out = []
         for i, (a, b, (ty, fa)) in enumerate(segs):
             t0, t1 = 0.0 if i == 0 else round(a * DT, 3), dur if i == len(segs) - 1 else round(segs[i + 1][0] * DT, 3)
-            out.append({'type': ty, 'face': fa, 'from': t0, 'to': t1})
+            if ty != 'free':
+                out.append({'type': ty, 'face': fa, 'from': t0, 'to': t1})
         for sid, t in df.contact.items():
             s = next(q for q in R['screens'] if q['id'] == sid)
             if s['on'] == x:
