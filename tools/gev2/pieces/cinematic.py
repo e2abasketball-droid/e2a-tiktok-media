@@ -13,10 +13,10 @@ Shots of gev2-iso. Beat = 0.4286 s; beat 0 = second 3.40 of the music: hits on b
                                                                                    with a focus pull to both feet: the front one drops
  3  12 - 14      face of the attacker             he has seen it                   over the defender's shoulder                       -
  4  14 - 16      face of the defender, eyes down  he watches the ball              over the attacker's arm                            -
- 5  16 - 24      change of direction, 0.39 x      the weight goes the wrong way    knee height beside the defender, goes with the     Show him the middle. / Go when he leans.
+ 5  16 - 24      change of direction, 0.34 x      the weight goes the wrong way    knee height beside the defender, goes with the     Show him the middle. / Go when he leans.
                                                                                    ball, whole bodies
- 6  24 - 26      the drive, 0.77 x                speed                            beside him at hip height, room in front of him      -
- 7  26 - 28      the helper steps in, 0.55 x      the second defender decides      over the helper's shoulder, he stays soft            Now the help comes.
+ 6  24 - 26      the drive, 0.86 x                speed                            beside him at hip height, room in front of him      -
+ 7  26 - 28      the helper steps in, 0.47 x      the second defender decides      over the helper's shoulder, he stays soft            Now the help comes.
  8  28 - 32      pull-up; silence until release   rise before he arrives           low behind the shooter, rim in the picture; the     Rise before he arrives.
                                                                                    focus leaves with the ball
  9  32 - 33.5    net, match cut on the ball       the answer                       under the board, 20 degrees                         -
@@ -616,7 +616,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('play'), p.add_argument('out'), p.add_argument('--style', default='cinematic3d'), p.add_argument('--px', type=float), p.add_argument('--tier')
     p.add_argument('--shutter', action='store_true', help='final render: true shutter blur (CINEMATIC_GL, 7-8 s per frame) for the shots with speed')
-    p.add_argument('--sheet'), p.add_argument('--serve', default='/tmp/gev2/bundle/cine'), p.add_argument('--per', type=int, default=4), p.add_argument('--cols', type=int, default=8), p.add_argument('--only')
+    p.add_argument('--sheet'), p.add_argument('--serve', default='/tmp/gev2/bundle/v2'), p.add_argument('--per', type=int, default=4), p.add_argument('--cols', type=int, default=8), p.add_argument('--only')
     p.add_argument('--at', help='seconds inside every shot'), p.add_argument('--width', type=int, default=2000), p.add_argument('--size', type=int, default=540, help='width of a frame in the sheet; 1080 = final size'), p.add_argument('--anim', default='/tmp/gev2/anim')
     a = p.parse_args()
     S = Stage(a.play, a.anim)
