@@ -107,7 +107,7 @@ const Subtitles: React.FC<LayerProps> = ({a, c}) => {
   if (!q) return null;
   const k = Math.min(1, (c.t - q.t0) / 0.1, (q.t1 - c.t) / 0.1), y = a.y !== undefined ? a.y * c.H : c.H > c.W ? c.safe.y1 - 120 * c.u : c.safe.y1 - 60 * c.u;
   return (
-    <div style={{position: 'absolute', left: c.safe.x0, width: c.safe.xLow - c.safe.x0, top: y, transform: 'translateY(-50%)', opacity: Math.max(0, k), textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: TYPE.sub * c.u, lineHeight: 1.24, color: INK.white, textShadow: '0 1px 3px rgba(3,8,20,.62), 0 3px 16px rgba(3,8,20,.48)', whiteSpace: 'pre-line', textWrap: 'balance'} as React.CSSProperties}>{q.text}</div>
+    <div style={{position: 'absolute', left: c.safe.x0, width: c.safe.xLow - c.safe.x0, top: y, transform: 'translateY(-50%)', opacity: Math.max(0, k), textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: TYPE.sub * c.u, lineHeight: 1.24, color: INK.white, textShadow: '0 0 4px rgba(3,8,20,.7), 0 2px 12px rgba(3,8,20,.7), 0 4px 28px rgba(3,8,20,.6)', whiteSpace: 'pre-line', textWrap: 'balance'} as React.CSSProperties}>{q.text}</div>
   );
 };
 
