@@ -99,7 +99,8 @@ else if (cmd === 'atlas') {
 } else if (cmd === 'direct') {
   const {play, intel} = load(id), pos = where(play), num = (n: string) => (opt(n) ? Number(opt(n)) : undefined);
   const d = direct(play, intel, {lesson: opt('lesson'), from: num('from'), to: num('to'), ideas: num('ideas'), beats: opt('beats')?.split(','), words: opt('words') !== '0', freeze: !argv.includes('--no-freeze'), max: 2}), cam: any[] = [];
-  // simple camera for proofs (the real one comes from cam/): still while an idea is shown, moves between them; the side is the one from which everybody
+  // camera: the framing solver of cam/ follows beats[].see (needs node --import ../tools/lab/ball/json_hook.mjs); without it a simple one for proofs:
+  // still while an idea is shown, moves between them; the side is the one from which everybody
   // of the idea fits with the shortest distance, basket up (yaw within 28 degrees), not far from the side before
   let yaw = 8;
   d.beats.forEach((b, i) => {
@@ -112,6 +113,9 @@ else if (cmd === 'atlas') {
     yaw = y;
     cam.push({at: b.clip[0] + (i ? 0.3 : 0), ease: 'inOut', rig: {type: 'orbit', target, dist, pitch: 57, yaw, fov: 42}}, {at: b.clip[1] - 0.25, ease: 'linear', rig: {type: 'orbit', target, dist: dist * (b.kind === 'decision' ? 0.98 : 0.95), pitch: 57.5, yaw: yaw + 1.5, fov: 42}});
   });
-  fs.writeFileSync(out, JSON.stringify({...base(id, play), ...(opt('cam') ? {} : {camera: cam}), fps: 30, ...d}));
+  const solver = '../src/gev2/cam/index.ts', see = (t: number) => (d.beats.find((b) => t + 0.1 < b.t[1]) ?? d.beats[d.beats.length - 1]).see;
+  const path = await import(solver).then((C) => C.frameFor(C.stageOf(play, C.parseLite(read(`${opt('anims', '/tmp/gev2/anim')}/${id}.anim.json`)), intel), {need: (t: number) => ({ids: see(t).players, rim: see(t).rim, ball: true}), time: d.time, seconds: d.duration,
+    yaw: [-44, 44], pitch: [54, 58], fov: 42, goal: 0.15, min: 0.09, roam: 8, calm: 1.1, safe: {l: 0.1, r: 0.1}}).keys).catch((e) => { console.error(`simple camera, cam/ not used: ${String(e.message).split('\n')[0].slice(0, 120)}`); return cam; });
+  fs.writeFileSync(out, JSON.stringify({...base(id, play), ...(opt('cam') ? {} : {camera: path}), fps: 30, ...d}));
   console.log(JSON.stringify({duration: d.duration, time: d.time, beats: d.beats}, null, 1));
 } else throw new Error('commands: list, direct, atlas, book, check');

@@ -13,7 +13,7 @@ import {clipAt, round, Timeline} from './time.ts';
 
 export type Beat = {id: string; /** clip seconds */ clip: [number, number]; /** play seconds */ t: [number, number]; kind: 'setup' | 'payoff' | IntelType; players: string[]; /** short word for a title */ text: string;
   /** full measured sentence, for the script */ detail: string; frozen: boolean; effect?: string; event?: string;
-  /** what has to be in the picture while it lasts: for the camera */ see: {players: string[]; rim: boolean}};
+  /** what has to be in the picture while it lasts, most important first: for the camera */ see: {players: string[]; rim: boolean}};
 export type DirectOpt = {
   /** what is taught: free text ("spain", "low man", "closeout" ...), a key of LESSONS, or "auto" (read from the play). Without a lesson the director tells the
    *  general chain: what set him free -> the first advantage -> the decision -> the finish */ lesson?: string;
@@ -120,9 +120,11 @@ export const direct = (play: Play, intel: Intel, o: DirectOpt = {}): Directed =>
     for (const q of beats) if (q.kind !== 'setup' && (q.players.includes(h.player) || q.kind === 'payoff' || countAt(items, (q.clip[0] + q.clip[1]) / 2) >= max)) free = free.flatMap(([x, y]) => [[x, Math.min(y, q.clip[0] + 0.1)], [Math.max(x, q.clip[1] - 0.05), y]] as [number, number][]).filter(([x, y]) => y - x > 0.5);
     for (const [x, y] of free) items = join(items, tag({floor: [{painter: 'playerRing', args: {id: h.player, state: 'handler'}, clip: [round(x), round(y)], in: 0.2, out: 0.25}]}, 'hero'));
   }
+  // for the camera, most important first (a narrow picture may leave out the last ones): the man with the ball, the one he chooses, the others of the idea
   const H = holders(play), see = (b: Omit<Beat, 'see'>, i: number): Beat['see'] => {
-    const e = intel.events.find((q) => q.id === b.event), ball = H.find((h) => h.from <= b.t[0] + 0.01 && h.to > b.t[0])?.player;
-    return {players: [...new Set([...(e ? effectFor(e)!.cast(e) : b.kind === 'setup' ? beats[i + 1]?.players ?? [] : b.players), ball].filter(Boolean) as string[])], rim: b.kind === 'decision' || b.kind === 'payoff'};
+    const e = intel.events.find((q) => q.id === b.event), ball = H.find((h) => h.from <= b.t[0] + 0.01 && h.to > b.t[0])?.player, taken = e?.type === 'decision' ? String((e.geometry as any).taken).split(' ').pop() : undefined;
+    const L = [b.kind === 'decision' ? ball : undefined, ...(e ? effectFor(e)!.cast(e) : b.kind === 'setup' ? beats[i + 1]?.players ?? [] : b.players), ball].filter(Boolean) as string[];
+    return {players: [...new Set(taken && L.includes(taken) ? [L[0], taken, ...L] : L)], rim: b.kind === 'decision' || b.kind === 'payoff'};
   };
   return {...items, time, duration: dur, beats: beats.map((b, i) => ({...b, see: see(b, i)}))};
 };
