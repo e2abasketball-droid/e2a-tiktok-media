@@ -8,7 +8,7 @@ follow-through shooting arm up, wrist down, for half a second after the release
 """
 import numpy as np
 
-from engine import IX, Foot, fk, foot_quat, leg_ik
+from engine import IX, Foot, athletic, fk, foot_quat, leg_ik
 from layers import arm_ik, splice
 from mx import align, axang, gauss, qmul, qrot, qz, smooth01, unit, wrap, yaw_of
 from plan import FPS, LA, TO, bump
@@ -172,9 +172,42 @@ def contest_arms(rig, qc, hips, sc, r, ball, shooter):
             d = unit((ball[f0] + 0.10 * zz) - P[:, IX[f'upperarm.{s}']])
             way = 0.80 * zz + 0.36 * d + 0.06 * fw                    # up first, then towards the ball: no swipe at the shooter
             qc = reach(rig, qc, hips, sc, s, way, 0.985, palm, w)
-        else:
-            way = 0.30 * zz + 0.36 * fw + 0.80 * sg * lf
-            qc = reach(rig, qc, hips, sc, s, way, 0.86, palm, 0.85 * w)
+        else:                                  # the other arm stays beside the own body, away from the shooter: balance, no foul
+            way = -0.72 * zz + 0.10 * fw + 0.55 * sg * lf
+            qc = reach(rig, qc, hips, sc, s, way, 0.80, 0.4 * fw - 0.7 * sg * lf - 0.3 * zz, 0.9 * w, fingers=-0.55 * zz + 0.55 * fw + 0.35 * sg * lf)
+    return qc
+
+
+# ------------------------------------------------------------------------------------------------ the handler
+
+def dribble_stance(rig, qc, hips, sc, w, ballz, hip=0.815, lean=np.radians(25)):
+    """a probing handler: hips low (share of standing), chest forward over them, a small bob in the rhythm of the ball. Before the foot lock"""
+    H = rig.head[IX['hips']][2] * sc
+    z = hips[:, 2]
+    slow = gauss(z[:, None], 12)[:, 0]
+    bob = gauss((0.017 * sc * np.clip((ballz - 0.55) / 0.35, -1, 1))[:, None], 3)[:, 0]
+    drop = np.maximum(0, z - (hip * H + 0.4 * (z - slow) + bob)) * w
+    P = fk(rig, qc, hips, sc)
+    y = yaw_of(qc[:, 0])
+    fw = np.stack([np.cos(y), np.sin(y)], -1)
+    up = P[:, IX['neck']] - P[:, 0]
+    now = np.arctan2((up[:, :2] * fw).sum(-1), up[:, 2])
+    add = gauss(np.clip(lean - now, 0, np.radians(17))[:, None], 6)[:, 0] * w
+    qc, hips = athletic(rig, qc, hips, 1.0, drop, add)
+    hips[:, :2] -= fw * (0.045 * sc * w)[:, None]             # the hips go back, the weight stays over the feet
+    return qc, hips
+
+
+def guard_arm(rig, qc, hips, sc, w):
+    """free arm of the handler between the ball and his defender: elbow bent, forearm in front of the ribs. w (n, 2) weight per side"""
+    n = len(qc)
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
+    fw = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
+    lf = np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1)
+    zz = np.array([0, 0, 1.0])
+    for k, (s, sg) in enumerate((('L', 1), ('R', -1))):
+        if w[:, k].max() > 0.01:
+            qc = reach(rig, qc, hips, sc, s, 0.80 * fw - 0.62 * zz + 0.30 * sg * lf, 0.70, 0.75 * fw - 0.55 * zz, w[:, k], curl=0.25, fingers=0.62 * fw - 0.42 * sg * lf + 0.28 * zz)
     return qc
 
 
@@ -194,3 +227,31 @@ def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
     snap = axang(turn, np.radians(40 if kind == 'layup' else 75) * smooth01((f - f0) / 7))
     fing, palm = qrot(snap, way), qrot(snap, d)
     return reach(rig, qc, hips, sc, side, way, 0.975, palm, np.where(f >= f0, w, 0), curl=0.22, fingers=fing)
+
+
+# ------------------------------------------------------------------------------------------------ eyes
+
+def eyes(q, Q, ball, n, seed=0):
+    """(points to look at (n, 3), weight (n,)). The handler looks at the rim and at his receiver, an attacker at the ball, a defender off the ball goes
+    back and forth between ball and man, everybody at a shot"""
+    f = np.arange(n)
+    tgt = ball.copy()
+    man = Q.get(getattr(q, 'guards', None))
+    if q.team == 'X' and man is not None:
+        m = np.concatenate([man.root, np.full((n, 1), 1.35)], 1)
+        s = 0.42 - 0.42 * np.sin(2 * np.pi * f / FPS / 2.7 + 1.9 * seed)              # share of the man, 0 .. 0.84, every defender in his own time
+        s = np.clip(s, 0, 0.8) * (1 - gauss(man.has_ball.astype(float)[:, None], 10)[:, 0])
+        for r in q.react:
+            s = s * (1 - bump(n, r['f0'] - 26, r['f0'] + 60, 14, 30))
+        tgt = tgt * (1 - s[:, None]) + m * s[:, None]
+    if q.has_ball.any():
+        rim = np.broadcast_to([0, 1.575, 2.5], (n, 3))
+        h = gauss(q.has_ball.astype(float)[:, None], 7)
+        tgt = tgt * (1 - h) + rim * h
+        for kind, t0, _, _ in q.events:
+            if kind == 'pass':
+                to = Q.get(q.passes.get(round(t0, 3)))
+                if to is not None:
+                    w = bump(n, t0 * FPS - 20, t0 * FPS + 4, 12, 16)[:, None]
+                    tgt = tgt * (1 - w) + np.concatenate([to.root, np.full((n, 1), 1.5)], 1) * w
+    return gauss(tgt, 4), np.ones(n)

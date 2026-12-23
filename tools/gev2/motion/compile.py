@@ -96,6 +96,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
         drop = sm(q.dribble * slow * 0.085 + q.holdb * slow * 0.04 + np.where(q.dribble | q.holdb, 0, np.maximum(scr0 * 0.075, free0 * slow * 0.03)))
         lean = sm(q.dribble * slow * 0.16 + q.holdb * slow * 0.06 + np.where(q.dribble | q.holdb, 0, np.maximum(scr0 * 0.05, free0 * slow * 0.05)))
         qc, hips = athletic(rig, qc, hips, q.sc, drop, lean)
+        probe = sm(q.dribble * (1 - smooth01((q.speed - 1.2) / 1.7)))            # the handler waits, probes or walks the ball
+        if probe.max() > 0.05:
+            qc, hips = BH.dribble_stance(rig, qc, hips, q.sc, probe, base.ball.pos[:, 2])
         qc = straighten(qc, np.radians(27) + np.radians(14) * smooth01((q.speed - 1.0) / 2.5) + np.radians(6) * q.dribble)
         gate = np.ones(n)
         for kind, t0, _, _ in q.events:
@@ -129,7 +132,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
             wk = wk / np.maximum(wk.sum(1, keepdims=True), 1)
             hips = hips.copy()
             hips[:, :2] += wk @ np.stack([p33.hips[f, :2] - hips[f, :2] for f in ev])
-        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=sm(scr0), return_dbg=True)
+        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(sm(scr0), probe), return_dbg=True)
         # ---- arms
         full = np.zeros(n)
         for a, b, _ in W:
@@ -153,6 +156,10 @@ def compile_play(play, base, lib, only=None, verbose=True):
         qc = arms_screen(rig, qc, hips, q.sc, scr)
         for r in q.react:
             qc = BH.contest_arms(rig, qc, hips, q.sc, r, base.ball.pos, Q[r['shooter']].root)
+        if q.dribble.any():
+            foe = np.min([np.linalg.norm(Q[k].root - q.root, axis=1) for k in Q if Q[k].team != q.team], axis=0)
+            g = (1 - smooth01((q.speed - 2.0) / 1.6)) * (1 - 0.6 * smooth01((foe - 2.0) / 1.8))
+            qc = BH.guard_arm(rig, qc, hips, q.sc, np.stack([gauss((q.dribble * (q.hand33 == sgn) * g)[:, None], 6)[:, 0] for sgn in (1, -1)], 1) * (1 - wa) * 0.9)
         # ---- ball moves with the body in the middle of a possession, exact at the events
         hold = q.has_ball
         if hold.any():
@@ -169,7 +176,13 @@ def compile_play(play, base, lib, only=None, verbose=True):
             dy = wrap(gauss(np.unwrap(yaw_of(qc[:, 2]))[:, None], 6)[:, 0] - gauss(q.v33chest[:, None], 6)[:, 0])
             th = dy * wb * np.where(q.dribble, 0.7, 1.0)
             rel = ball - r33
-            nb = np.concatenate([r33[:, :2] + wb[:, None] * (r2 - r33)[:, :2] + rot2(th, rel[:, :2]), ball[:, 2:3]], 1)
+            # a probing handler keeps the ball beside his hip (front pocket): the part in front of him shrinks, a change of hands stays in front
+            cyb = gauss(np.unwrap(yaw_of(qc[:, 0]))[:, None], 6)[:, 0]
+            loc = rot2(-cyb, rot2(th, rel[:, :2]))
+            near = probe * wb * smooth01((np.abs(loc[:, 1]) - 0.08) / 0.22)
+            loc = np.stack([loc[:, 0] - near * np.maximum(0, loc[:, 0] - 0.17 * q.sc), loc[:, 1] * (1 - near * np.clip(1 - 0.42 * q.sc / np.maximum(np.abs(loc[:, 1]), 1e-3), 0, 0.4))], 1)
+            pull = gauss(rot2(cyb, loc) - rot2(th, rel[:, :2]), 4)
+            nb = np.concatenate([r33[:, :2] + wb[:, None] * (r2 - r33)[:, :2] + rot2(th, rel[:, :2]) + pull, ball[:, 2:3]], 1)
             nb[:, 2] += gauss((wb * (~q.dribble) * (c2 - c33_)[:, 2])[:, None], 4)[:, 0]
             # a lower body dribbles lower (the floor contact stays): scale the height over the ball radius
             kz = np.clip(1 + 0.9 * (r2[:, 2] - r33[:, 2]) / np.maximum(r33[:, 2] - 0.1, 0.4), 0.62, 1.12)
@@ -244,18 +257,11 @@ def compile_play(play, base, lib, only=None, verbose=True):
     for pid, m in M2.items():
         q, rig, qc, hips = m['q'], m['rig'], m['qc'], m['hips']
         P = fk(rig, qc, hips, q.sc)
-        tgt = ball.copy()
-        w = np.where(q.has_ball, 0.0, 1.0)
-        if q.has_ball.any():
-            vis = q.root + np.stack([np.cos(q.look), np.sin(q.look)], -1) * 4
-            ahead = np.concatenate([vis, np.full((n, 1), 1.7)], 1)
-            w_ = gauss(q.has_ball.astype(float)[:, None], 8)
-            tgt = tgt * (1 - w_) + ahead * w_
-            w = np.where(q.has_ball, 0.35, 1.0)
+        tgt, w = BH.eyes(q, Q, ball, n, seed=list(M2).index(pid))
         fullw = np.zeros(n)
         for a, b, _ in m['W']:
             fullw = np.maximum(fullw, ramp(n, a, b, 10))
-        qc = look_at(qc, hips, P, tgt, w=0.75 * gauss((w * (1 - fullw))[:, None], 5)[:, 0])
+        qc = look_at(qc, hips, P, tgt, w=0.85 * gauss((w * (1 - 0.6 * fullw))[:, None], 5)[:, 0])
         m['qc'] = qc
         names = base.players[pid].morph_names
         yaw = yaw_of(qc[:, 0])
