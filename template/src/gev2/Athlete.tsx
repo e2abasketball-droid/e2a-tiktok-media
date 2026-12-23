@@ -140,7 +140,7 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
       ${src ? `float e2aL = dot(diffuseColor.rgb, vec3(0.30, 0.59, 0.11)); float e2aHair = 1.0 - smoothstep(0.006, 0.016, e2aL);   // painted hair is matte
       diffuseColor.rgb = mix(vec3(e2aL) * vec3(1.05, 1.0, 0.95), diffuseColor.rgb, 0.80);
       ${F.detail < 0.8 ? `{ vec3 flat_ = textureLod(map, vMapUv, 6.0).rgb; diffuseColor.rgb = mix(mix(flat_, diffuseColor.rgb, ${f2(F.detail)}), diffuseColor.rgb, e2aHair); }` : ''}` : 'const float e2aHair = 0.0;'}`);
-    f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.clearcoat *= 1.0 - e2aHair;');
+    f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  #ifdef USE_CLEARCOAT\n    material.clearcoat *= 1.0 - e2aHair;\n  #endif');
     f = rep(f, '#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
       ${src ? `{ float a_ = e2aN3(vBind * 13.0);                          // broken highlight: damp patches, never one even glossy film
         roughnessFactor *= 0.94 + 0.12 * a_ - ${f2(F.sweat)} * smoothstep(0.58, 0.88, a_); }
