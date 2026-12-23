@@ -136,6 +136,37 @@ class Pieces(unittest.TestCase):
                         hit += bool(np.any((np.abs(y - c.TEXT) < 0.016) & (x > 0.2) & (x < 0.74)))
                 self.assertLessEqual(hit, 6, (p, s.name))                                              # a step may touch the line for a fifth of a second
 
+    def test_words_of_the_ribbon_are_whole_when_it_matters(self):
+        """first frame, step past the hip, release: no word of the LED ribbon is cut by the edge, one phrase with the name is whole (Arena.tsx: path of the ribbon, 5 loops, 4 phrases, 0.022 per second)"""
+        d, pts = 13 * 0.84 + 0.15, []
+        hx, hy, r = 11.2 + d, 19.4 + d, 6 + d
+        for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+            pts += [(sx * (hx - r) + r * math.cos(math.radians(90 * i + 90 / 14 * j)), 14 + sy * (hy - r) + r * math.sin(math.radians(90 * i + 90 / 14 * j)), 0.55 + 13 * 0.42 + 1.22) for j in range(15)]
+        P = np.array(pts + pts[:1])
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        at = lambda q: np.array([np.interp(q, s, P[:, j]) for j in range(3)])   # noqa: E731
+        for p, (E, shots) in self.P.items():
+            for x, spec in zip(shots, E['shots']):
+                if not x.words:
+                    continue
+                pre, whole = x.pre / 30, 0
+                f = round((x.words[0] + pre) * 30)
+                for i, (phrase, m) in enumerate(c.LED):
+                    for k in range(-1, 7):
+                        mid = s[-1] / 5 * ((x.words[0] + pre + spec['boards']) * 0.022 - (i + 0.5) / 4 + k)
+                        if not m < mid < s[-1] - m:
+                            continue
+                        for w in phrase.split(' '):
+                            a = phrase.index(w) / len(phrase)
+                            u, v, z = screen(x.keys[f], [at(mid + m * (0.5 - a)), at(mid + m * (0.5 - a - len(w) / len(phrase)))])
+                            if z.min() < 1 or abs(u[1] - u[0]) > 1 or v.max() < 0 or v.min() > 1:
+                                continue
+                            inside = max(0.0, min(u.max(), 1) - max(u.min(), 0)) / (u.max() - u.min())
+                            self.assertFalse(0.15 < inside < 0.85, (p, x.name, w, u))
+                            whole += len(w) > 5 and inside > 0.99
+                if p == 'gev2-iso' and x.name in ('dark hall', 'drive', 'jump shot'):
+                    self.assertGreater(whole, 0, (p, x.name))
+
     def test_first_frame_is_a_picture(self):
         for p, (E, shots) in self.P.items():
             s, h = shots[0], c.house_at(E['shots'][0]['house'], 0)
