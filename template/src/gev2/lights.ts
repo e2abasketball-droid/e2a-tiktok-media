@@ -4,7 +4,13 @@ import * as THREE from 'three';
 
 export type LightDef = {color: string; k: number; from: [number, number, number]; shadow?: number};
 export type EnvRig = {top: string; horizon: string; floor: string; boxes: number; boxK: number; boxColor?: string; ribbon?: string; ribbonK?: number; front?: number; /** soft panel on the half-court side, at eye height: fill and eye light for players who look there (portraits) */ eye?: number; k: number};
-export type LightPreset = {env: EnvRig; hemi: [string, string, number]; lights: LightDef[]; pool: {r0: number; r1: number; min: number; c?: [number, number]}; crowd: number; /** light of the LED ribbon on hair and shoulders: keeps the people of a dark arena as silhouettes */ crowdRim?: [string, number]; /** ambient multiplier for the players only */ body?: number; /** share of the floor light that reaches the bodies from below (default 0.5) */ bounce?: number; haze?: {color: string; k: number}; beams?: number; beamColor?: string; /** sheen of the ball's leather 0..1: lifts the ball from a DARK floor; on light boards it costs contrast (LOOK.md) */ ball?: number};
+export type LightPreset = {env: EnvRig; hemi: [string, string, number]; lights: LightDef[]; pool: {r0: number; r1: number; min: number; c?: [number, number]}; crowd: number; /** light of the LED ribbon on hair and shoulders: keeps the people of a dark arena as silhouettes */ crowdRim?: [string, number]; /** ambient multiplier for the players only */ body?: number; /** share of the floor light that reaches the bodies from below (default 0.5) */ bounce?: number; haze?: {color: string; k: number}; beams?: number; beamColor?: string; /** sheen of the ball's leather 0..1: lifts the ball from a DARK floor; on light boards it costs contrast (LOOK.md) */ ball?: number;
+  /** soft light from beside the lens, on players only (V2.1): the side of a face or shirt that looks at the camera is never black, whatever the rims do.
+   *  Dark skin gets more of it, as a photographer would open for it. `front` of the house lights dims it; with the key off 70 % of it stays (World.ts FRONT_STAYS). Without a value: World.ts FRONT */
+  front?: number;
+  /** [skin, cloth] 0..1: share of the COLOUR of the light that is taken out again on the players (V2.1). A warm key stays warm on the boards and in the hall, but skin
+   *  does not turn orange and navy does not turn grey */
+  pure?: [number, number]};
 
 const GOLD = '#FFC766', COOL = '#A9C8FF', WARM = '#FFF1DC', NEUT = '#FFFFFF';
 export const LIGHTS = {
@@ -19,10 +25,10 @@ export const LIGHTS = {
   theatre: {body: 2.1, env: {top: '#04060C', horizon: '#0A1020', floor: '#2A1C10', boxes: 3, boxK: 7, ribbon: GOLD, ribbonK: 1.6, front: 0.7, k: 0.6}, hemi: ['#A6B8E0', '#4A2F18', 0.36],
     lights: [{color: '#FFF3E2', k: 3.7, from: [3, 5, 17], shadow: 0.05}, {color: GOLD, k: 2.4, from: [-9, -8, 5]}, {color: COOL, k: 2.6, from: [9, -9, 6]}],
     pool: {r0: 4.6, r1: 10.5, min: 0.05}, crowd: 0.2, crowdRim: ['#9DB4E6', 0.34], haze: {color: '#14203F', k: 0.014}, beams: 1, beamColor: '#CFDCFF'},
-  eliteCool: {body: 2.0, env: {top: '#050912', horizon: '#0C1833', floor: '#141C2E', boxes: 4, boxK: 8, boxColor: '#EEF3FF', ribbon: '#6FA5FF', ribbonK: 2.6, front: 0.9, k: 0.75}, hemi: ['#C4D3F2', '#1C2740', 0.5],
+  eliteCool: {body: 2.0, front: 0.26, env: {top: '#050912', horizon: '#0C1833', floor: '#141C2E', boxes: 4, boxK: 8, boxColor: '#EEF3FF', ribbon: '#6FA5FF', ribbonK: 2.6, front: 0.9, k: 0.75}, hemi: ['#C4D3F2', '#1C2740', 0.5],
     lights: [{color: '#FBFCFF', k: 4.1, from: [-4, 5, 16], shadow: 0.055}, {color: '#7FB0FF', k: 2.8, from: [10, -9, 5]}, {color: GOLD, k: 2.3, from: [-10, -8, 5]}],
     pool: {r0: 5.5, r1: 13, min: 0.1}, crowd: 0.2, crowdRim: ['#86ACFF', 0.42], haze: {color: '#10214A', k: 0.013}, beams: 0.8, beamColor: '#9DBEFF'},
-  goldenHour: {body: 1.35, env: {top: '#1C1626', horizon: '#5A3A20', floor: '#5B3A1C', boxes: 3, boxK: 6, boxColor: '#FFDFAE', ribbon: '#FFB65A', ribbonK: 5, front: 1.0, k: 1.1}, hemi: ['#E2D6D8', '#9A6A3C', 0.85],
+  goldenHour: {body: 1.35, front: 0.1, pure: [0.3, 0.75], env: {top: '#1C1626', horizon: '#5A3A20', floor: '#5B3A1C', boxes: 3, boxK: 6, boxColor: '#FFDFAE', ribbon: '#FFB65A', ribbonK: 5, front: 1.0, k: 1.1}, hemi: ['#E2D6D8', '#9A6A3C', 0.85],
     lights: [{color: '#FFD9A0', k: 3.2, from: [9, 5, 9], shadow: 0.06}, {color: '#FFB45E', k: 2.4, from: [-9, -9, 5]}, {color: '#9FB6F0', k: 1.4, from: [9, -9, 7]}],
     pool: {r0: 8, r1: 17, min: 0.28}, crowd: 0.4, haze: {color: '#4A3320', k: 0.012}, beams: 0.6, beamColor: '#FFD79A'},
   /** big softboxes: hardly any shadow, nothing hides, the background steps back */
@@ -32,7 +38,7 @@ export const LIGHTS = {
   whiteLab: {env: {top: '#C9D2DF', horizon: '#BBC5D3', floor: '#9AA2AE', boxes: 6, boxK: 2.6, front: 1.0, k: 0.62}, hemi: ['#FFFFFF', '#B9C0CB', 0.62],
     lights: [{color: '#FFFFFF', k: 1.95, from: [5, 6, 14], shadow: 0.07}, {color: '#F3F7FF', k: 0.6, from: [-8, 4, 12], shadow: 0.1}, {color: '#FFE9C6', k: 0.9, from: [-9, -9, 6]}, {color: '#D6E6FF', k: 0.9, from: [9, -9, 6]}],
     pool: {r0: 30, r1: 50, min: 1}, crowd: 1, haze: {color: '#E6ECF4', k: 0.006}},
-  noirRim: {body: 1.8, env: {top: '#020306', horizon: '#05070D', floor: '#120D08', boxes: 1, boxK: 5, front: 0.12, k: 0.35}, hemi: ['#5C6E9A', '#1E140B', 0.16],
+  noirRim: {body: 1.8, front: 0, env: {top: '#020306', horizon: '#05070D', floor: '#120D08', boxes: 1, boxK: 5, front: 0.12, k: 0.35}, hemi: ['#5C6E9A', '#1E140B', 0.16],
     lights: [{color: '#FFEBD0', k: 1.7, from: [-2, 1, 18], shadow: 0.05}, {color: GOLD, k: 4.6, from: [-9, -9, 4.5]}, {color: COOL, k: 4.4, from: [9, -9, 4.5]}],
     pool: {r0: 3.6, r1: 9, min: 0.04}, crowd: 0.06, crowdRim: ['#FFCF8A', 0.22], haze: {color: '#0C1428', k: 0.018}, beams: 1.2, beamColor: '#FFE0AE'},
   /** sun through high side windows: one long crisp shadow, blue sky fill */
@@ -61,9 +67,19 @@ export const LIGHTS = {
     pool: {r0: 11, r1: 21, min: 0.42}, crowd: 0.3, haze: {color: '#323C58', k: 0.004}},
   /** MEDIA DAY: portraits in a dark set, players look to half court (tools/gev2/motion/lineup.py). Warm key from the left of the picture at 45 degrees, gold rim behind it, cool rim behind the
    *  shadow side, a soft panel beside the camera for the eyes; the light on the floor is a small pool that dies into the dark */
-  mediaDay: {body: 1.9, bounce: 0.35, env: {top: '#050A16', horizon: '#0C1730', floor: '#0A1830', boxes: 2, boxK: 6, boxColor: '#FFEBD0', eye: 7, k: 0.62}, hemi: ['#9DB2E0', '#16223C', 0.3],
+  mediaDay: {body: 1.9, bounce: 0.35, front: 0.24, env: {top: '#050A16', horizon: '#0C1730', floor: '#0A1830', boxes: 2, boxK: 6, boxColor: '#FFEBD0', eye: 7, k: 0.62}, hemi: ['#9DB2E0', '#16223C', 0.3],
     lights: [{color: '#FFE4C0', k: 5.2, from: [7, 8, 7], shadow: 0.07}, {color: GOLD, k: 7.5, from: [9, -4.5, 5]}, {color: '#8FB6FF', k: 8.5, from: [-9, -4, 5]}],
     pool: {r0: 1.6, r1: 5.2, min: 0.03, c: [0, 6.6]}, crowd: 0, haze: {color: '#122650', k: 0.022}, beams: 2.4, beamColor: '#FFE3B8'},
+  /** V2.1 · Cinematic Social. Warm key from the side of the camera (about 4300 K) that models bodies and draws one soft shadow, cool second bank at a third of it, gold rim left, cool rim right, a
+   *  card beside the lens for faces and chests. The boards fall off to a third, not to black; the stands stay a place */
+  socialV21: {body: 1.85, bounce: 0.6, front: 0.24, pure: [0.42, 0.25], env: {top: '#0C1428', horizon: '#1C2B4C', floor: '#3E2C1A', boxes: 4, boxK: 7, ribbon: GOLD, ribbonK: 3, front: 0.9, k: 0.68}, hemi: ['#CBD7F2', '#6B4A2C', 0.46],
+    lights: [{color: '#FFEFD9', k: 3.4, from: [6.2, 5, 13], shadow: 0.06}, {color: '#EAF0FF', k: 1.15, from: [-8, 7, 12.5], shadow: 0.09}, {color: GOLD, k: 2.8, from: [-9, -9, 5.5]}, {color: COOL, k: 2.7, from: [10, -8, 6]}],
+    pool: {r0: 8, r1: 18, min: 0.34}, crowd: 0.72, crowdRim: ['#8FA8DC', 0.14], haze: {color: '#22366A', k: 0.010}, beams: 0.6, beamColor: '#E4E6FF'},
+  /** V2.1 · Tactical Professional. The same lamps as big soft banks (about 5000 K): one direction, so a body has a lit and a shaded side and its shadow says where the feet are, but no part of the half
+   *  court is darker than the rest; the boards beside the court and the hall keep two thirds of the light */
+  tacticalV21: {body: 1.5, bounce: 0.6, front: 0.28, pure: [0.35, 0.2], env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.95}, hemi: ['#EAF0FF', '#94785A', 0.64],
+    lights: [{color: '#FFF8EC', k: 2.8, from: [5, 6, 14], shadow: 0.08}, {color: '#EEF3FF', k: 0.95, from: [-8, 5, 12], shadow: 0.12}, {color: '#FFE2B0', k: 2.0, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 2.0, from: [9, -8, 6]}],
+    pool: {r0: 12, r1: 24, min: 0.66}, crowd: 0.62, crowdRim: ['#8FA8DC', 0.10], haze: {color: '#3A4970', k: 0.005}},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);

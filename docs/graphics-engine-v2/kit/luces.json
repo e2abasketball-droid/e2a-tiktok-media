@@ -12,5 +12,7 @@
  "noirRim":        {"para": "Solo siluetas: el primer segundo de un gancho, nunca una jugada.", "medida": "24 / 35 / 17", "shot": {"overrides": {"light": "noirRim"}}},
  "daylight":       {"para": "Sombras de ventanas en el suelo: compiten con las líneas y los gráficos.", "medida": "51 / 53 / 34", "shot": {"overrides": {"light": "daylight"}}},
  "fourPoint":      {"para": "Pabellón pequeño: varias sombras débiles que se cruzan.", "medida": "52 / 51 / 28", "shot": {"overrides": {"light": "fourPoint"}}},
- "corporate":      {"para": "Suave, tono azulado: presentaciones.", "medida": "54 / 52 / 29", "shot": {"overrides": {"light": "corporate"}}}
+ "corporate":      {"para": "Suave, tono azulado: presentaciones.", "medida": "54 / 52 / 29", "shot": {"overrides": {"light": "corporate"}}},
+ "socialV21":      {"para": "V2.1. La luz de la casa con las caras legibles: principal cálida de lado y una tarjeta blanca suave junto a la cámara. Para reels y planos cerca.", "medida": "33 / 18 / 47 (otra escena: plano cerca de gev2-spain-dunk, donde signatureV2 da 29 / 17 / 43)", "shot": {"overrides": {"light": "socialV21"}}},
+ "tacticalV21":    {"para": "V2.1. Para explicar: jugadores claros, sala tenue pero visible, suelo parejo. Mejor con el estilo tacticalV21 entero.", "medida": "36 / 22 / 29 (otra escena: vista táctica de gev2-rotation, donde tacticalPro da 37 / 19 / 25)", "shot": {"overrides": {"light": "tacticalV21"}}}
 }
