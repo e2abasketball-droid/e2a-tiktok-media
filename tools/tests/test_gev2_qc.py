@@ -193,7 +193,7 @@ ring = lambda ids, t0, t1, **k: {'painter': 'ring', 'args': {'ids': ids, **k}, '
 def test_clean_graphics_are_not_reported(tmp_path, spec):
     ev = next(e for e in load('gev2-spain.intel.json')['events'] if e['type'] == 'advantage')       # O1 has beaten X1
     X = next(p for p in ev['players'] if p[0] == 'X')
-    floor = [ring(['O1', 'O5'], 0.3, 2.4), {'painter': 'route', 'args': {'id': 'O5', 'from': 0.4, 'to': 1.8}, 't0': 0.4, 't1': 2.4}, label('ROLL', 'O5', 3.0, 4.2, dy=0.9),
+    floor = [ring(['O1', 'O5'], 0.3, 2.4), {'painter': 'route', 'args': {'id': 'O5', 'from': 0.4, 'to': 1.8}, 't0': 0.4, 't1': 2.4}, label('ROLL', 'O5', 3.0, 4.2, dy=0.3),
              ring([X], ev['t0'], ev['t0'] + 0.4, color='#FF3B3B')]
     F, info = GR.judge(piece(tmp_path, spec, floor=floor, fx=[{'fx': 'ballTrail'}]))
     assert not codes(F, ('FAIL',)), F
