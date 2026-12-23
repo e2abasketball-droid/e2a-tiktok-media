@@ -8,7 +8,7 @@ No voice, no arrows: one small label at the top left and, where it says somethin
 
 It prints the shot list with its numbers, the camera check, the continuity check and the lint of the edit. Everything comes out of the files again when the bodies are rebuilt: seconds from the marks
 of the play (or from the drawn ball), cameras from the presets of `gev2-cam.mts` (who has to be in the picture, never a coordinate), every number from the baked bodies (`Bodies` below), and every
-label leaves its corner before a face, the ball or the ring comes there (`quiet`). No number is typed by hand: when it gets worse, the film shows the worse number.
+label leaves its corner before a face, the ball or the basket comes there (`quiet`). No number is typed by hand: when it gets worse, the film shows the worse number.
 
 Music cine-10, 126 beats a minute, played from its first second: its hits fall on the beats 16, 32, 48 and 64. All cuts sit on beats; the ball falls through the net on 32, the dunk goes in on 64.
 
@@ -24,7 +24,7 @@ Music cine-10, 126 beats a minute, played from its first second: its hits fall o
 | 8  | 41-48   | rotation-b        | 1.0   | the helper steps in, the pass goes over him, catch, close-out | along the pass                     | helper to the ball at the pass                |
 | 9  | 48-54   | rotation-b        | 1.0   | extra pass, catch, shot, a late man, net                     | over the shoulder of the shooter    | nearest defender at the release               |
 | 10 | 54-58.5 | spain-dunk-b      | 1.0   | the big man runs, stops, stands; the defender hits him       | near, the two bodies                | seconds of contact                            |
-| 11 | 58.5-66 | spain-dunk-b      | 1.0   | roll, lob, catch, take-off, dunk, landing                    | low side view of the ring           | height of the jump                            |
+| 11 | 58.5-66 | spain-dunk-b      | 1.0   | roll, lob, catch, take-off, dunk, landing                    | low, beside him, the ring comes in  | height of the jump of the dunk                |
 | 12 | 66-71   | spain-dunk-b      | 0.3   | REPLAY: hands, ring, net, he lets go                         | from the floor beside the basket    | -                                             |
 | 13 | 71-74   | closing card      |       |                                                              |                                     |                                               |
 """
@@ -178,17 +178,17 @@ def plan(P):
 
     def shot(name, play, beats, t0, preset, params, label, figure='', speed=1.0, focus=None, why='', **more):
         S.append({'name': name, 'play': play, 'beats': beats, 't0': round(t0, 4), 'speed': speed, 'preset': preset, 'params': params, 'label': label, 'figure': figure, 'focus': focus, 'why': why, **more})
-    shot('standing', LAB, (0, 4), a1 - run(4), 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [118, 158], 'pitch': [84, 89]}, 'Dribble', f'bounce {lab.rhythm(0, a1 + 0.2):.2f} s', focus='O1', why='hand, ball, floor, eyes')
+    shot('standing', LAB, (0, 4), a1 - run(4), 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [118, 158], 'pitch': [84, 84.5]}, 'Dribble', f'bounce {lab.rhythm(0, a1 + 0.2):.2f} s', focus='O1', why='hand, ball, floor, eyes')
     shot('palm', LAB, (4, 8), a1, 'socialDribble', {'ids': ['O1']}, 'Hand on ball', f"wrist {lab.wrist('O1', a1, a2):.0f}°", speed=SLOW, focus='ball', why='the ball lands, the palm takes it')
     shot('run', LAB, (8, 16), a2, 'socialTrack', {'ids': ['O1'], 'yaw': [-102, -98]}, 'Walk, then run', f"top speed {lab.speed('O1', a2, a3):.1f} m/s", focus='O1', why='steps, trunk, ball in front of the hip')
-    shot('shield', LAB, (16, 22), a3, 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [4, 28], 'pitch': [83, 88]}, 'Protect the ball', f"never closer than {lab.hand_to_ball('X1', a3, a3 + run(6)):.1f} m", focus='O1', why='he brakes, his body stands between ball and man')
-    shot('hands', LAB, (22, 26), a5 - run(4), 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [-150, -120], 'pitch': [83, 88]}, 'Crossover', f'{len(cross)} in {cross[-1] - cross[0]:.1f} s' if len(cross) > 1 else '', focus='O1', why='low ball, weight from foot to foot')
-    shot('drive', LAB, (26, 33), a5, 'socialRim', {'ids': ['O1'], 'key': made, 'yaw': [-30, -14], 'goal': 0.42, 'drift': 0, 'safe': {'t': 0.08, 'b': 0.2, 'l': 0.06, 'r': 0.1}}, 'Drive, shot', f'jump {100 * jump:.0f} cm', focus='O1', why='first step, gather, jump, one hand, net')
-    shot('duel', ISO, (33, 41), I['size.start'], 'socialLow', {'ids': ['O2', 'X2'], 'yaw': [-60, -30], 'pitch': [84, 90]}, 'On-ball defence', f"{iso.gap('O2', 'X2', I['size.start'], I['CROSSOVER']):.1f} m from his man", focus='O2', why='stance, answer to the feint, slide', until=I['CROSSOVER'], after=False)
+    shot('shield', LAB, (16, 22), a3, 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [4, 28], 'pitch': [84, 85], 'goal': 0.36, 'max': 0.44}, 'Protect the ball', f"never closer than {lab.hand_to_ball('X1', a3, a3 + run(6)):.1f} m", focus='O1', why='he brakes, his body stands between ball and man')
+    shot('hands', LAB, (22, 26), a5 - run(4), 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [-150, -120], 'pitch': [92, 93]}, 'Crossover', f'{len(cross)} in {cross[-1] - cross[0]:.1f} s' if len(cross) > 1 else '', focus='O1', why='low ball, weight from foot to foot')
+    shot('drive', LAB, (26, 33), a5, 'socialRim', {'ids': ['O1'], 'key': made, 'yaw': [-30, -14], 'pitch': [91, 92], 'goal': 0.4, 'max': 0.5, 'drift': 0, 'safe': {'t': 0.08, 'b': 0.2, 'l': 0.06, 'r': 0.1}}, 'Drive, shot', f'jump {100 * jump:.0f} cm', focus='O1', why='first step, gather, jump, one hand, net')
+    shot('duel', ISO, (33, 41), I['size.start'], 'socialLow', {'ids': ['O2', 'X2'], 'yaw': [-60, -30], 'pitch': [83.5, 84]}, 'On-ball defence', f"{iso.gap('O2', 'X2', I['size.start'], I['CROSSOVER']):.1f} m from his man", focus='O2', why='stance, answer to the feint, slide', until=I['CROSSOVER'], after=False)
     shot('help', ROT, (41, 48), k4 - run(7), 'alongPass', {'key': r['KICK'], 'yaw': [60, 66], 'pitch': [75, 77], 'fov': [28], 'safe': {'t': 0.22, 'b': 0.13}}, 'Help, pass, catch', f"helper {rot.to_ball('X4', r['KICK']):.1f} m away", why='he steps in, the pass goes over him, the next one runs', after=False)
-    shot('open', ROT, (48, 54), k4, 'socialShoulder', {'ids': ['O3'], 'yaw': [-18, -6], 'goal': 0.34}, 'Late close-out', f'{w:.1f} m at the shot', focus='O3', why='extra pass, catch, shot, net')
+    shot('open', ROT, (48, 54), k4, 'socialShoulder', {'ids': ['O3'], 'yaw': [-18, -6], 'pitch': [78, 79], 'goal': 0.36}, 'Late close-out', f'{w:.1f} m of space', focus='O3', why='extra pass, catch, shot, net')
     shot('screen', DUNK, (54, 58.5), s0, 'screenDetail', {'ids': ['O5', 'X1', 'O1'], 'key': d['contact.pnr'], 'yaw': [84, 104]}, 'Screen', f"contact {dunk.contact('O5', 'X1', d['BALL_SCREEN'], d['BACK_SCREEN']):.1f} s", focus='O5', why='he runs, stops and stands; the defender hits him', after=False)
-    shot('dunk', DUNK, (58.5, 66), s0 + run(4.5), 'socialRim', {'ids': ['O5'], 'key': slam, 'yaw': [-68, -64]}, 'Roll, lob, dunk', f"jump {100 * dunk.jump('O5', d['finish.takeoff'], d['finish.hang']):.0f} cm", focus='O5', why='roll, catch in the air, take-off, dunk, landing')
+    shot('dunk', DUNK, (58.5, 66), s0 + run(4.5), 'socialRim', {'ids': ['O5'], 'key': slam, 'yaw': [-52, -48], 'drift': -6, 'pitch': [91, 92]}, 'Dunk', f"jump {100 * dunk.jump('O5', d['finish.takeoff'], d['finish.hang']):.0f} cm", focus='O5', why='roll, catch in the air, take-off, dunk, landing')
     shot('ring', DUNK, (66, 71), slam - 0.24, 'under', {'ids': ['O5'], 'key': slam, 'yaw': [104, 116], 'pitch': [92, 97], 'goal': 0.52}, '', speed=SLOW, focus='O5', why='hands, ring, net, he lets go', replay=True)
     return S
 
@@ -228,17 +228,17 @@ def box(layer):
 
 
 def touched(E, i, layer, body):
-    """frames of shot i (0, 1, 2 ..) and what lies under the box of its label then: a face, the ball, the ring with the net, a hand of the man with the ball"""
+    """frames of shot i (0, 1, 2 ..) and what lies under the box of its label then: a face, the ball, the basket, a hand of the man with the ball"""
     s, (x0, y0, x1, y1), out = E['shots'][i], box(layer), {}
-    ring = [(RING[0] + 0.225 * math.cos(q), RING[1] + 0.225 * math.sin(q), z) for q in np.linspace(0, 2 * math.pi, 9)[:-1] for z in (RING[2], RING[2] - 0.4)]
+    ring = [(x, 1.2, z) for x in (-0.9, 0.9) for z in (2.9, 3.95)] + [(RING[0] + 0.225 * math.cos(q), RING[1] + 0.225 * math.sin(q), z) for q in np.linspace(0, 2 * math.pi, 9)[:-1] for z in (RING[2], RING[2] - 0.4)]
     for k, key in enumerate(s['camera']):
         t = s['time'][0][1] + (s['time'][1][1] - s['time'][0][1]) * min(1.0, key['at'] / s['duration'])
         f = body.i(t)
-        things = [('ball', body.X[f], BALL)] + [('ring', q, 0.02) for q in ring] + [(f'face {w}', J['head'][f], 0.13) for w, J in body.J.items()]
+        things = [('ball', body.X[f], BALL)] + [('basket', q, 0.02) for q in ring] + [(f'face {w}', J['head'][f], 0.13) for w, J in body.J.items()]
         things += [(f'hand {w}', H.palm[f], 0.08) for w, Hs in body.hands.items() if w == body.touch_man(f) for H in Hs.values()]
         for name, q, r in things:
             a, b = seen(key['rig'], q), seen(key['rig'], (q[0], q[1], q[2] + r))
-            if a is None or b is None or math.dist(a, b) < 0.008:                      # a face in the far background is no face
+            if a is None or b is None or name.startswith('face') and math.dist(a, b) < 0.008:      # a face in the far background is no face
                 continue
             ry = math.dist(a, b)
             if x0 < a[0] + ry * 16 / 9 and a[0] - ry * 16 / 9 < x1 and y0 < a[1] + ry and a[1] - ry < y1:
@@ -247,7 +247,7 @@ def touched(E, i, layer, body):
 
 
 def quiet(E, S, P):
-    """every label leaves before a face, the ball or the ring comes to its corner: the longest clear piece of its shot, or the first one that is long enough to be read. Says what it did"""
+    """every label leaves before a face, the ball or the basket comes to its corner: the longest clear piece of its shot, or the first one that is long enough to be read. Says what it did"""
     said, clip = [], 0.0
     for i, s in enumerate(S):
         L = next(x for x in E['layers'] if x['type'] in ('hook', 'replay') and clip - 1e-6 <= x['t0'] < clip + E['shots'][i]['duration'])
