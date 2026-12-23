@@ -242,7 +242,7 @@ def _expand(r, n):
     return out
 
 
-LAYUP_RELAX = 0.7      # share by which the free hand of a layup (the one that left the ball before the release) straightens its wrist (V2.1 / round 1: 0, the hand
+LAYUP_RELAX = float(os.environ.get('GEV2_LAYUP_RELAX', 0.7))   # share by which the free hand of a layup (the one that left the ball before the release) straightens its wrist (V2.1 / round 1: 0, the hand
                        # stood bent back 70 to 80 degrees like a stop sign for half a second)
 
 
