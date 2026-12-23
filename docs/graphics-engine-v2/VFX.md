@@ -65,6 +65,7 @@ mark, `"roll.start+0.2"`): the graphic moves with the play, slow motion included
 
 ## 3. How it is drawn
 - One brush (`beam`): dark bed, soft halo, thin core, hot centre. `WEIGHT` (1.3) is the one knob for all lines: at 1.0 the thinnest did not survive 360 px.
+- Halos are 11 strokes whose sum falls off smoothly (`falloff`): five strokes with fixed alpha left visible steps around every line on the dark key.
 - Areas (`wash`) are almost clear in the middle and bright along the edges. A flat gold area on navy looks brown.
 - Light floors (`court.proj.ink`): the same calls draw paint instead of light: no bed, no hot centre, air effects with normal blending.
 - Gold = attack and advantage, ice / white = defence, space, information, red = defensive error only.
@@ -74,7 +75,9 @@ mark, `"roll.start+0.2"`): the graphic moves with the play, slow motion included
 The time map slows down for 0.16 s of play, stands still, and ramps back. During that time `calm` takes light and colour from everybody who does not
 matter; the players of the idea keep theirs, the floor keeps soft pools around them, and the graphics are added afterwards, so they stand out.
 A decision always stands still: ring under the ball, then the two or three best real options of the event one after the other (0.42 s apart), each with a ring
-filled to its measured value; after the last one the chosen option turns gold and the others step back; then the play shows it.
+filled to its measured value; after the last one the chosen option turns gold and the others step back; then the play shows it. An option thrown over the top is an arc in
+the air, the floor only shows where it passes. By hand: `time: freezeMap(1.6, 5.8, [{at: 3.86, hold: 2.8}])` (`vfx/time.ts`) and `clipAt(time, t)` for the clip second.
+Every effect says which floor keeps its light (`light` in the catalogue: the lane, the corner, the side) and how far the rest steps back (`calm`, 0.45 while the play moves, 1 frozen).
 
 ## 5. Words
 `px` = cap height on screen for a 1080 px wide frame, never under 34 (default 48). Above a player with a thin stem, or on the floor turned to the camera. The place is the
@@ -111,3 +114,12 @@ place is free the browser prints `gev2 label "X": n overlaps ...` (look for it i
   premultiplied sRGB: decoded, a soft edge gave only alpha^2.2 of the light and took 0.7 alpha of the wood away, so halos looked dirty). If that line of `Court.tsx`
   changes, `rep()` stops with an error instead of losing the effect silently.
 - Several worlds can live at the same time (transitions): uniforms are written in `update`, right before the picture is drawn.
+
+## 10. Tried and rejected
+- Ring centred on the mean of the feet: a foot in the air is stored as 0, 0, 0, 0, so the ring jumped up to a metre. Now hips, pulled to the feet only when both are planted.
+- Flat colour in areas and light in proportion to the decoded canvas: brown on navy, dirty halos on wood.
+- Side of the floor or empty corner shown only by a light area: does not read on honey maple. Taking light from the rest does.
+- Fixed camera for the sheet and `dist` by hand: ideas out of the picture. The camera now fits the points of the idea, same angle for all.
+- Floor arrow and air arc for the same lob: two graphics for one pass. The floor keeps a thin dashed shadow.
+- Lines at weight 1.0: thinnest one gone at 360 px. Calm at 0.66 / 0.62: the crowd disappeared, picture felt switched off; 0.6 / 0.55 stays a gym.
+
