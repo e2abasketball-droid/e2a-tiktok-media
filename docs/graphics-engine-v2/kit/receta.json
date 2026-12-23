@@ -11,7 +11,7 @@
  ],
  "cuts": [{"after": 2, "type": "navyCurtain"}],
  "layers": [
-  {"type": "hook", "t0": 0.1, "t1": 2.55, "args": {"kicker": "Read your defender", "lines": ["He goes", "under?"], "accent": 1, "size": 138}},
+  {"type": "hook", "t0": 0.1, "t1": 2.55, "args": {"kicker": "Ball screen", "lines": ["He goes", "under?"], "accent": 1, "size": 138}},
   {"type": "subtitles", "args": {"cues": [{"t0": 2.8, "t1": 4.7, "text": "He goes under the screen."}, {"t0": 4.95, "t1": 6.6, "text": "Stop behind it and shoot."}]}},
   {"type": "closing", "t0": 7.0, "args": {"line": "Read him first. Then decide."}}
  ]

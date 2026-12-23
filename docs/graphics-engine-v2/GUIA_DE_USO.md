@@ -98,7 +98,8 @@ python3 ../tools/gev2/flash.py borrador.mp4                                     
 python3 ../tools/gev2/qc/run.py --spec edit.json --video borrador.mp4 --out qc                   # seis jueces: cuerpos, balón, táctica, cámara, gráficos, imagen
 ```
 Abre `qc/qc.jpg` y **mira el borrador entero en un móvil**. Con la receta del kit todos los controles estaban en verde y al mirarla (9 s, a media medida) salieron tres cosas que ningún control dice: un subtítulo
-encima de las piernas del tirador (corregido con `safe`), el antetítulo rozando la cabeza del defensor del fondo y mucha madera vacía debajo en el plano táctico (D07). PASS significa "ningún juez encontró un fallo que conoce", no "aprobado".
+encima de las piernas del tirador (corregido con `safe`), el antetítulo sobre la cabeza del defensor del fondo (corregido con uno más corto) y mucha madera vacía debajo en el plano táctico (D07).
+Las dos correcciones se han comprobado con figuras sencillas y con los controles; **falta verlas dibujadas**. PASS significa "ningún juez encontró un fallo que conoce", no "aprobado".
 
 ### Paso 10. Exportar
 ```bash
