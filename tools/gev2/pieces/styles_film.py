@@ -25,6 +25,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))      # tool
 from gev2.pieces import common as Q  # noqa: E402
 
 PLAY, WHO, FPS, BEATS = 'gev2-spain', ['O1', 'O5', 'X1', 'X5'], 30, 6
+FILM = 11                                   # the film of V2 shows the first eleven; the looks of V2.1 come with --only (13 looks would last 40 s)
 SHOT = 14.0                                 # seconds on the shot clock of the hall and of the score bug at the first frame of a look: one clock, not two
 TRACK = Q.bpm_of('cine-09')
 SEC = BEATS * 60 / TRACK['bpm']             # one look
@@ -39,7 +40,9 @@ LOOKS = [('signatureV2', 'Signature', 'The everyday reel'),
          ('cinematic', 'Theatre', 'First version, one warm key'),
          ('hybridBroadcast', 'Hybrid Broadcast', 'Game situations'),
          ('darkElite', 'Dark Elite', 'Scouting an opponent'),
-         ('whiteLab', 'White Lab', 'Technique, step by step')]
+         ('whiteLab', 'White Lab', 'Technique, step by step'),
+         ('socialV21', 'Social V2.1', 'Hooks and close shots'),
+         ('tacticalV21', 'Tactical V2.1', 'Explaining, hall visible')]
 
 
 def window(P):
@@ -66,7 +69,7 @@ def build(music=True, full=False, only=()):
     time, shots, layers = window(P), [], []
     path = camera(time)
     edge = lambda i: round(i * SEC * FPS)      # noqa: E731  cuts on the frame nearest to the beat: never more than half a frame off, nothing adds up
-    for i, (style, name, use) in enumerate([q for q in LOOKS if not only or q[0] in only]):
+    for i, (style, name, use) in enumerate([q for q in LOOKS if q[0] in only] if only else LOOKS[:FILM]):
         a, b = edge(i) / FPS, edge(i + 1) / FPS
         stop = round(b - 0.002, 3)      # words end with their look, not on the first frame of the next one
         s = {'anim': P.anim, 'play': P.raw, 'intel': P.intel, 'style': style, 'tier': 'PRODUCTION', 'duration': round(b - a, 4), 'time': time, 'camera': path, 'shotClock': round(SHOT + time[0][1], 3),
