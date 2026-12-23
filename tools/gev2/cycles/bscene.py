@@ -24,7 +24,7 @@ F = np.float32
 #: quality of the light transport and the few looks that three.js cannot give; every value can be overridden with --set key=value
 LOOK = {'lens': 0.36,          # share of the spec aperture that the physical lens uses (three.js keeps `range` metres sharp, a lens does not)
         'key_radius': 0.75,    # radius of the key lights in metres (soft shadow edge that starts hard at the shoe)
-        'key': 1.0, 'rim': 1.0, 'env': 1.0, 'skin_sss': 0.35, 'varnish': 1.0, 'varnish_rough': 0.085, 'floor_rough': 0.85, 'crowd': 1.0, 'led': 1.0}
+        'key': 1.0, 'rim': 1.0, 'env': 1.0, 'skin_sss': 0.5, 'skin_rough': 0.95, 'sweat': 0.08, 'varnish': 1.0, 'varnish_rough': 0.085, 'floor_rough': 0.85, 'crowd': 1.0, 'led': 1.0}
 
 
 # ------------------------------------------------------------------------------------------------ meshes and node helpers
@@ -170,11 +170,19 @@ def athlete_material(part, body, folder, look):
         base = hs.outputs[0]
         orm = m.node('SeparateColor')
         m.link(m.tex(T('skin_orm.jpg'), True).outputs[0], orm.inputs[0])
-        r = m.math('MULTIPLY', orm.outputs[1], 0.82)
+        r = m.math('MULTIPLY', orm.outputs[1], look['skin_rough'])
         m.link(m.math('ADD', m.math('MULTIPLY', r, m.math('SUBTRACT', 1, hair)), m.math('MULTIPLY', hair, 0.95)), 'Roughness')
-        m.set('Subsurface Weight', look['skin_sss']).set('Subsurface Radius', (1.0, 0.36, 0.2)).set('Subsurface Scale', 0.010)
-        m.set('Coat Roughness', 0.34)
-        m.link(m.math('MULTIPLY', m.math('SUBTRACT', 1, hair), 0.22), 'Coat Weight')  # a film of sweat
+        m.set('Subsurface Weight', look['skin_sss']).set('Subsurface Radius', (1.0, 0.36, 0.2)).set('Subsurface Scale', 0.0045)   # mean free path of skin: 4 / 1.5 / 0.9 mm
+        m.set('Coat Roughness', 0.38)
+        m.link(m.math('MULTIPLY', m.math('SUBTRACT', 1, hair), look['sweat']), 'Coat Weight')
+        pore = m.node('TexNoise')                                               # pores and fine folds: they break the highlights that make skin look like plastic
+        pore.inputs['Scale'].default_value, pore.inputs['Detail'].default_value = 700, 2
+        m.link(m.node('TexCoord').outputs[2], pore.inputs['Vector'])
+        bp = m.node('Bump')
+        bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = 0.35, 0.0006
+        m.link(pore.outputs[0], bp.inputs['Height'])
+        m.link(nm.outputs[0], bp.inputs['Normal'])
+        m.link(bp.outputs[0], 'Normal')
     elif n in ('E2A_jersey', 'E2A_shorts'):
         orm = m.node('SeparateColor')
         m.link(m.tex(T(f'{n[4:]}_orm.jpg'), True).outputs[0], orm.inputs[0])
@@ -350,8 +358,7 @@ class Scene:
         for n in ('players', 'arena', 'stands'):
             self.coll[n] = bpy.data.collections.new(n)
             s.collection.children.link(self.coll[n])
-        a = anim or os.path.join(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'), os.path.basename(self.S['anim']))
-        self.anim = AN.Anim.load(a if os.path.exists(a) else os.path.join(PUB, self.S['anim']))
+        self.anim = AN.Anim.load(anim or os.path.join(folder, 'anim.json'))
         self.lit = bpy.data.collections.new('lit')            # receivers of the rim lights
         self.lit.children.link(self.coll['players'])
         self.lit.children.link(self.coll['arena'])

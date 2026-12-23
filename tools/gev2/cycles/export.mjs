@@ -55,4 +55,5 @@ p.kill();
 srv.close();
 srv.closeAllConnections?.();
 if (err) { console.error('export failed:', err); process.exit(1); }
+fs.copyFileSync(find(spec.anim), path.join(out, 'anim.json'));                       // the export stays what it is when the animation is baked again
 console.log(`exported ${frames.length} frame(s) to ${out} in ${((Date.now() - t0) / 1000).toFixed(1)} s`);

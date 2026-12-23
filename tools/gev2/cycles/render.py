@@ -39,7 +39,7 @@ def settings(s, W, H, a):
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_direct, c.sample_clamp_indirect, c.blur_glossy = 0, 4, 0.6
     c.use_light_tree = True
-    c.filter_width = 1.4
+    c.filter_width = 1.2
     r.use_persistent_data = True
     r.threads_mode, r.threads = 'FIXED', a.threads
     r.resolution_x, r.resolution_y, r.resolution_percentage = round(W * a.scale), round(H * a.scale), 100
@@ -91,9 +91,9 @@ if __name__ == '__main__':
         with open('/tmp/gev2/render.lock', 'w') as lk:
             if not a.no_lock:
                 fcntl.flock(lk, fcntl.LOCK_EX)
-            t3 = time.time()
+            t3, c3 = time.time(), time.process_time()
             bpy.ops.render.render(write_still=True)
-            t4 = time.time()
+            t4, c4 = time.time(), time.process_time()
         E = read_exr(exr, ('Combined.R', 'Combined.G', 'Combined.B', 'Depth.Z'))
         ch = lambda q: next(v for k, v in E.items() if k.endswith(q))
         C = np.stack([ch(f'Combined.{c}') for c in 'RGB'], -1)
@@ -105,7 +105,7 @@ if __name__ == '__main__':
         im.save(out, **({} if out.endswith('.png') else {'quality': 93, 'subsampling': 0}))
         if not a.exr:
             os.remove(exr)
-        r = {'frame': f['frame'], 'pose': t2 - t1, 'wait': t3 - t2, 'render': t4 - t3, 'finish': time.time() - t4, 'rss_mb': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024}
+        r = {'frame': f['frame'], 'pose': t2 - t1, 'wait': t3 - t2, 'render': t4 - t3, 'cpu': c4 - c3, 'finish': time.time() - t4, 'rss_mb': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024}
         log['frames'].append(r)
         print(out, ' '.join(f'{k} {v:.1f}' if isinstance(v, float) else f'{k} {v}' for k, v in r.items()), flush=True)
     if a.time:
