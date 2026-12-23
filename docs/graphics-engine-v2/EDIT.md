@@ -95,7 +95,7 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `chapter` | `{"n": "02", "title": "The back screen", "sub": "The big is never alone"}` | where we are in the lesson |
 | `word` | `{"text": "Late", "sub": "The tag starts from the corner", "y": 0.62}` | one word at the moment it is true |
 | `shade` | `{"k": 0.85, "size": 0.34}` | navy from the top edge, behind a `word` that stands in front of lettered boards |
-| `number` | `{"value": 2.7, "decimals": 1, "unit": "M", "label": "from the help to his man"}` | one measured figure, counted once |
+| `number` | `{"value": 2.7, "decimals": 1, "unit": "m", "label": "from the help to his man"}` | one measured figure, counted once |
 | `subtitles` | `{"cues": [{"t0": 0.4, "t1": 1.6, "text": "The help is late,\nso the lob is open."}]}` | the voice. White only, no plate, one or two lines (`produccion/E2A_SUBTITLE_STANDARD.md`) |
 | `callout` | `{"on": "O5", "text": "Free", "sub": "2.7 m from his defender"}` | names what happens to this player, with a line to him. Place found automatically where it hides least; `dx`, `dy` (shares of the frame) fix it |
 | `score` | `{"home": {"name": "NAVY", "score": 71}, "away": {"name": "WHITE", "score": 70}, "period": "Q4", "clock": 18.4, "shot": 14, "ball": "home"}` | game situation. Clocks run with the PLAY: slow motion slows them |
@@ -106,7 +106,7 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `possession` | `{"label": "Seconds on the ball"}` | who holds the ball and how long, from the ball track |
 | `advantage` | `{"event": "advantage"}` | five against the defenders still in the play, with the measured metres |
 | `options` | `{"event": {"type": "decision", "players": ["O1"]}}` | two options with the openness the engine measured (0 to 1); the one he takes locks in gold. `pick: [i, j]` chooses others |
-| `stats` | `{"title": "The hammer in numbers", "rows": [{"label": "Closeout of 10", "value": 4.7, "max": 5, "text": "4.7 M"}], "source": "Measured in this play"}` | up to four thin bars |
+| `stats` | `{"title": "The hammer in numbers", "rows": [{"label": "Closeout of 10", "value": 4.7, "max": 5, "text": "4.7 m"}], "source": "Measured in this play"}` | up to four thin bars |
 | `replay` | `{}` | we see it again; the speed is read from the time map of the shot |
 | `lower` | `{"title": "Weak side hammer", "sub": "Drive, back screen, corner three"}` | lower third for a person, a team, a source |
 | `logo` | `{"ground": true}` | reveal of the 2026 logo, 1.8 s (the PNG is uncovered, never redrawn) |

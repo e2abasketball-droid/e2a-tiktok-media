@@ -88,7 +88,7 @@ Every effect says which floor keeps its light (`light` in the catalogue: the lan
 `px` = cap height on screen for a 1080 px wide frame, never under 34 (default 48). Above a player with a thin stem, or on the floor turned to the camera. The place is the
 cheapest of a ring of candidates over seven moments of its life: never over a face or the ball, rather not on the shirt of somebody else (it looks like his name), inside x 56-1024, y 250-1500 of 1080 x 1920, away from other words. If no
 place is free the browser prints `gev2 label "X": n overlaps ...` (look for it in the render log).
-Numbers and words painted on the wood (`4.5 M`, `0.4 S`, the chain) have their size in metres and grow with the distance of the camera: also never under 34 px (`cap` in `floorLayer.ts`).
+Numbers and words painted on the wood (`4.5 m`, `0.4 s`: units in lower case, figures in cells of equal width, `floorFigure` in `light.ts`; the chain) have their size in metres and grow with the distance of the camera: also never under 34 px (`cap` in `floorLayer.ts`).
 A painter also knows how far a floor point is from the side of the picture (`c.across(p)`, -1 to 1): the words of the chain turn inwards at the edge. The seconds of `contestClock` stand below the ring or `side`
 degrees round it, clear of the ring at every size; a generator can look for the free place with the same formula and the real camera (`seconds`, `figure`, `quiet` in `tools/gev2/pieces/tactical.py`:
 no body in front, right limit 88 % in the lower half because of the app buttons).

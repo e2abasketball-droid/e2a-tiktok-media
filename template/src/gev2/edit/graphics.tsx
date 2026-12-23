@@ -113,12 +113,12 @@ const Tied: React.FC<{c: LayerCtx; id: string; value: string; unit: string; labe
 /** SPEED {id, max?: km/h of the full bar, peak?: true shows the highest value of the shot so far} : live, from the baked motion */
 const Speed: React.FC<LayerProps> = ({a, c}) => {
   const id = a.id ?? 'O1', s = c.shot, v = a.peak ? peakOf(s.anim, id, Math.max(0, a.from ?? 0), s.pt).v : speedOf(s.anim, id, s.pt);
-  return <Tied c={c} id={id} value={v.toFixed(1)} unit="KM/H" label={(a.label ?? (a.peak ? 'TOP SPEED' : 'SPEED')).toUpperCase()} dx={a.dx} dy={a.dy} bar={v / (a.max ?? 28)} />;
+  return <Tied c={c} id={id} value={v.toFixed(1)} unit="km/h" label={(a.label ?? (a.peak ? 'TOP SPEED' : 'SPEED')).toUpperCase()} dx={a.dx} dy={a.dy} bar={v / (a.max ?? 28)} />;
 };
 /** DISTANCE {id, from?: play second} : metres covered since then, from the baked motion */
 const Distance: React.FC<LayerProps> = ({a, c}) => {
   const id = a.id ?? 'O1', s = c.shot, v = distanceOf(s.anim, id, a.from ?? 0, Math.min(s.pt, a.to ?? 1e9));
-  return <Tied c={c} id={id} value={v.toFixed(1)} unit="M" label={(a.label ?? 'COVERED').toUpperCase()} dx={a.dx} dy={a.dy} />;
+  return <Tied c={c} id={id} value={v.toFixed(1)} unit="m" label={(a.label ?? 'COVERED').toUpperCase()} dx={a.dx} dy={a.dy} />;
 };
 /** POSSESSION {max?} : the chain of the ball, one dot per spell with its seconds, from the ball track of the baked file */
 const Possession: React.FC<LayerProps> = ({a, c}) => {
