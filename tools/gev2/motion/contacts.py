@@ -3,7 +3,7 @@
 
     python3 tools/gev2/motion/contacts.py --anim x.anim.json [--out y.anim.json] [--report r.json]      (default: writes into the same file)
 
-Arms  a forearm or a hand that is inside another body moves out of it, the shortest way, over about a quarter of a second (elbow by two-bone
+Arms  a forearm or a hand that is inside another body moves out of it, back towards the own ribs, over about a quarter of a second (elbow by two-bone
       IK, the hand keeps its direction). What is left is a legal light contact: LIGHT metres. Hands on the ball never move.
 Feet  two shoes in the same place: the foot that swings passes beside the planted one; of two planted feet the one that arrives later stands
       a little further out, for its whole stance, so nothing slides.
