@@ -124,6 +124,71 @@ class Pieces(unittest.TestCase):
             for a, b in zip(cues, cues[1:]):
                 self.assertGreaterEqual(b['t0'], a['t1'], (p, a, b))
 
+    def test_no_shoe_of_a_leading_player_under_the_words(self):
+        for p, (E, shots) in self.P.items():
+            S, sub = self.S[p], next(x for x in E['layers'] if x['type'] == 'subtitles')['args']
+            self.assertEqual(sub['y'], c.TEXT)                                                         # one height during the whole film
+            for s in (s for s in shots if s.who and s.name != 'ball and feet'):
+                hit = 0
+                for i in range(s.n):
+                    if any(q['t0'] <= (s.f0 + i) / 30 < q['t1'] for q in sub['cues']):
+                        x, y, _ = screen(s.keys[i], [S.at(w, j, c.time_at(s.K, i / 30)) for w in s.who for j in ('toeL', 'toeR', 'heelL', 'heelR')])
+                        hit += bool(np.any((np.abs(y - c.TEXT) < 0.016) & (x > 0.2) & (x < 0.74)))
+                self.assertLessEqual(hit, 6, (p, s.name))                                              # a step may touch the line for a fifth of a second
+
+    def test_words_of_the_ribbon_are_whole_when_it_matters(self):
+        """first frame, step past the hip, release: no word of the LED ribbon is cut by the edge, one phrase with the name is whole (Arena.tsx: path of the ribbon, 5 loops, 4 phrases, 0.022 per second)"""
+        d, pts = 13 * 0.84 + 0.15, []
+        hx, hy, r = 11.2 + d, 19.4 + d, 6 + d
+        for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+            pts += [(sx * (hx - r) + r * math.cos(math.radians(90 * i + 90 / 14 * j)), 14 + sy * (hy - r) + r * math.sin(math.radians(90 * i + 90 / 14 * j)), 0.55 + 13 * 0.42 + 1.22) for j in range(15)]
+        P = np.array(pts + pts[:1])
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        at = lambda q: np.array([np.interp(q, s, P[:, j]) for j in range(3)])   # noqa: E731
+        for p, (E, shots) in self.P.items():
+            for x, spec in zip(shots, E['shots']):
+                if not x.words:
+                    continue
+                pre, whole = x.pre / 30, 0
+                f = round((x.words[0] + pre) * 30)
+                for i, (phrase, m) in enumerate(c.LED):
+                    for k in range(-1, 7):
+                        mid = s[-1] / 5 * ((x.words[0] + pre + spec['boards']) * 0.022 - (i + 0.5) / 4 + k)
+                        if not m < mid < s[-1] - m:
+                            continue
+                        for w in phrase.split(' '):
+                            a = phrase.index(w) / len(phrase)
+                            u, v, z = screen(x.keys[f], [at(mid + m * (0.5 - a)), at(mid + m * (0.5 - a - len(w) / len(phrase)))])
+                            if z.min() < 1 or abs(u[1] - u[0]) > 1 or v.max() < 0 or v.min() > 1:
+                                continue
+                            inside = max(0.0, min(u.max(), 1) - max(u.min(), 0)) / (u.max() - u.min())
+                            self.assertFalse(0.15 < inside < 0.85, (p, x.name, w, u))
+                            whole += len(w) > 5 and inside > 0.99
+                if p == 'gev2-iso' and x.name in ('dark hall', 'drive', 'jump shot'):
+                    self.assertGreater(whole, 0, (p, x.name))
+
+    def test_first_frame_is_a_picture(self):
+        for p, (E, shots) in self.P.items():
+            s, h = shots[0], c.house_at(E['shots'][0]['house'], 0)
+            self.assertGreater(min(h['rim']), 2.5, p)                                                  # both outlines burn, stands and floor answer
+            self.assertGreater(h['hall'], 0.1, p)
+            x, y, _ = screen(s.keys[0], [self.S[p].at(w, j, s.K[0][1]) for w in s.who for j in ('head', 'toeL', 'toeR', 'heelL', 'heelR')])
+            self.assertTrue(x.min() > 0 and x.max() < 1 and y.max() - y.min() > 0.45, (p, x, y))
+
+    def test_true_shutter_costs_no_picture_and_no_jump(self):
+        for p, (E, shots) in self.P.items():
+            F, i = json.loads(json.dumps(E)), [s.name for s in shots].index('jump shot')
+            k = c.frame(30.5) - shots[i].f0
+            c.split(F, i, k)
+            k -= k % 2
+            q, a, b = E['shots'][i], F['shots'][i], F['shots'][i + 1]
+            self.assertEqual(round(a['duration'] * 30) + round(b['duration'] * 30), round(q['duration'] * 30))
+            for f in range(round(q['duration'] * 30)):
+                s, g = (a, f) if f < k else (b, f - k)
+                self.assertAlmostEqual(c.time_at(s['time'], g / 30), c.time_at(q['time'], f / 30), places=3)
+                self.assertEqual(s['camera'][g]['rig'], q['camera'][f]['rig'])
+                self.assertAlmostEqual(c.house_at(s['house'], g / 30).get('ev', 0), c.house_at(q['house'], f / 30).get('ev', 0), places=2)
+
     def test_restraint(self):
         for p, (E, _) in self.P.items():
             self.assertLessEqual(len(E['cuts']), 2)

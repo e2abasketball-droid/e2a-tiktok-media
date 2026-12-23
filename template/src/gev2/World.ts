@@ -24,7 +24,7 @@ import {buildEnv, buildLights, lightOf} from './lights';
 import type {LightPreset} from './lights';
 import {GRADES, Pipeline, TIERS} from './post';
 import type {Grade} from './post';
-import {NOISE, patch, rep, SHADOW, smooth} from './shader';
+import {LATE, NOISE, patch, rep, SHADOW, smooth} from './shader';
 import type {Style, StyleName} from './styles';
 import {styleOf} from './styles';
 import type {VfxSpec} from './vfx/layer';
@@ -38,6 +38,8 @@ export type FocusKey = {at: number; on: 'target' | 'ball' | string | V3; apertur
 export type HouseKey = {at: number; key?: number; /** one share for all rim lights, or one per rim light in the order of the light preset */ rim?: number | number[]; hall?: number;
   /** ambient light of the players only (share of the preset's `body`) */ body?: number;
   /** own light of the ball (share of its colour): it stays orange on its dark side instead of black */ ball?: number;
+  /** eye light: a small lamp beside the lens that only the eyes answer to, one soft point in each (0 = off, the default; 1 for a face in close-up) */ eyes?: number;
+  /** a black flag beside the lens: what players show nearer than this many metres goes dark, so the shoulder of an over-the-shoulder shot frames the face instead of shining (0 = off, the default) */ flag?: number;
   /** exposure in stops: an iris that was open for the dark hall burns for a moment when the lights come on, then closes (`ev` 1.2 -> 0) */ ev?: number;
   /** the lamps are carried to another place for this shot (metres from the focus, x, y to half court, z up; as in lights.ts): key light, rim lights in the order of the preset */ keyFrom?: V3; rimFrom?: (V3 | null)[]};
 export type Gev2Spec = VfxSpec & {
@@ -81,7 +83,7 @@ export const houseAt = (h: HouseKey[], clip: number) => {
     const x = unit(f(a) ?? own), y = unit(f(b) ?? own);
     return unit([0, 1, 2].map((j) => x[j] * (1 - u) + y[j] * u) as V3);
   };
-  return {key: mix((q) => q.key ?? 1), hall: mix((q) => q.hall ?? 1), body: mix((q) => q.body ?? 1), ball: mix((q) => q.ball ?? 0), ev: mix((q) => q.ev ?? 0),
+  return {key: mix((q) => q.key ?? 1), hall: mix((q) => q.hall ?? 1), body: mix((q) => q.body ?? 1), ball: mix((q) => q.ball ?? 0), eyes: mix((q) => q.eyes ?? 0), flag: mix((q) => q.flag ?? 0), ev: mix((q) => q.ev ?? 0),
     rim: (n: number) => mix((q) => (Array.isArray(q.rim) ? q.rim[n] ?? 1 : q.rim ?? 1)), from: (group: string, n: number, own: V3) => way((q) => (group === 'key' ? (n ? undefined : q.keyFrom) : q.rimFrom?.[n]), own)};
 };
 /** a light preset as it stands at one moment of the house lights, for a renderer that takes one preset per picture (tools/gev2/cycles) */
@@ -128,6 +130,26 @@ export const projector = (s: Gev2Spec, play: Play | undefined, clip: number, W: 
   const v = new THREE.Vector3();
   return (p: V3) => { v.set(...P3(p)).project(c); return {x: (v.x * 0.5 + 0.5) * W, y: (0.5 - v.y * 0.5) * H, visible: v.z > -1 && v.z < 1}; };
 };
+
+/** eye light (`eyes` of the house lights): one soft point on the cornea and a little light in the iris, as from a small lamp low beside the lens (or the shining floor).
+ *  The eyes of the athletes are plain spheres, so the bulge of the cornea is computed: the way the eye looks comes from bind space (+z = straight ahead) through the derivatives of both positions */
+const EYE = {uEye: {value: 0}}, FLAG = {uFlag: {value: 0}};
+LATE.push((_m, key, sh) => {
+  if (/^(skin|fabric|trim|elastic|hair|shoe|sole|eye|frame|other)/.test(key)) {
+    Object.assign(sh.uniforms, FLAG);
+    sh.fragmentShader = 'uniform float uFlag;\n' + rep(sh.fragmentShader, '#include <opaque_fragment>', 'if (uFlag > 0.0) outgoingLight *= mix(0.05, 1.0, smoothstep(uFlag - 0.12, uFlag, vViewPosition.z));\n#include <opaque_fragment>');
+  }
+  if (!key.startsWith('eyeA4')) return;
+  Object.assign(sh.uniforms, EYE);
+  sh.fragmentShader = 'uniform float uEye;\n' + rep(sh.fragmentShader, '#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+    if (uEye > 0.0) {
+      vec3 a1 = dFdx(vBind), a2 = dFdy(vBind), a3 = normalize(cross(a1, a2)), b1 = dFdx(-vViewPosition), b2 = dFdy(-vViewPosition), b3 = normalize(cross(b1, b2));
+      float s = length(b1) / max(length(a1), 1e-9); vec3 c = inverse(mat3(a1, a2, a3)) * vec3(0.0, 0.0, 1.0);
+      vec3 gaze = normalize((c.x * b1 + c.y * b2) / s + c.z * b3), h = normalize(normalize(vViewPosition) + normalize(vec3(-0.45, -0.2, 0.87)));
+      vec3 side = 0.65 * (h - dot(h, gaze) * gaze), spot = side + sqrt(max(0.0, 1.0 - dot(side, side))) * gaze;
+      totalEmissiveRadiance += uEye * (0.30 * diffuseColor.rgb + vec3(1.0, 0.94, 0.84) * smoothstep(0.9925, 0.9965, dot(normal, spot)));
+    }`);
+});
 
 const ballEvents = (a: Anim, play?: Play): BallEvent[] => {
   const ev = (a.extra as any)?.ball?.events as BallEvent[] | undefined;
@@ -281,6 +303,7 @@ export class World {
 
   /** house lights of this moment; nothing is touched without `house` */
   private power(clip: number) {
+    EYE.uEye.value = FLAG.uFlag.value = 0;
     if (!this.spec.house?.length) return;
     const H = houseAt(this.spec.house, clip);
     let rims = 0;
@@ -297,6 +320,8 @@ export class World {
     this.bodyNow = H.body;
     this.grade = H.ev ? {...this.film, exposure: this.film.exposure * 2 ** H.ev} : this.film;
     this.ball.material.emissive.setScalar(H.ball);
+    EYE.uEye.value = H.eyes;
+    FLAG.uFlag.value = H.flag;
   }
 
   render(clip: number, frame: number) {

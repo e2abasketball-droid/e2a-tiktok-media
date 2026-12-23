@@ -6,31 +6,45 @@
   python3 tools/gev2/pieces/cinematic.py gev2-hammer edit.json               # first draft for another play (a pass and a corner three)
 
 Shots of gev2-iso. Beat = 0.4286 s; beat 0 = second 3.40 of the music: hits on beats 0, 8, 16, 24, 32, 36, the drop on 6, silence from 26 to 30, impact on 30.5.
- #  beats        what we see                      why                              camera, lens                                       text
- 1  0 - 8        dark hall, two outlines,         who against whom; the hall goes  a hand above the floor, square to the two, slow    -
-                 lights on at beat 6              on with the drop                 push; gold edge behind attack, cold behind defence
- 2  8 - 12       ball, then the defender's feet   where the answer is              push into the ball (depthPush), then a calm pan    Read his feet.
+ #  beats        what we see                      why                              camera, lens, light                                 text
+ 1  0 - 8        two burning outlines, shining    who against whom; frame 0 is a   a hand above the floor, walks round the two and     -
+                 floor; the hall goes on (6)      picture already, then it opens   comes closer; gold edge attack, cold edge defence
+ 2  8 - 12       ball, then the defender's feet   where the answer is              push into the ball (depthPush), then a calm pan     Read his feet.
                                                                                    with a focus pull to both feet: the front one drops
- 3  12 - 14      face of the attacker             he has seen it                   over the defender's shoulder                       -
- 4  14 - 16      face of the defender, eyes down  he watches the ball              over the attacker's arm                            -
- 5  16 - 24      change of direction, 0.34 x      the weight goes the wrong way    knee height beside the defender, goes with the     Show him the middle. / Go when he leans.
-                                                                                   ball, whole bodies
- 6  24 - 26      the drive, 0.86 x                speed                            beside him at hip height, room in front of him      -
- 7  26 - 28      the helper steps in, 0.47 x      the second defender decides      over the helper's shoulder, he stays soft            Now the help comes.
- 8  28 - 32      pull-up; silence until release   rise before he arrives           low behind the shooter, rim in the picture; the     Rise before he arrives.
-                                                                                   focus leaves with the ball
- 9  32 - 33.5    net, match cut on the ball       the answer                       under the board, 20 degrees                         -
- 10 33.5 - 35.7  highest point, nearly still      remember this picture            low in front of him, both hands in his face, motto  -
- 11 35.7 - 39.7  closing on navy                  signature                        -                                                  Read it. Then play it.
+ 3  12 - 14      face of the attacker             he has seen it                   past the ear of the defender, point in the eyes      -
+ 4  14 - 16      face of the defender, eyes down  he watches the ball              past the dark shoulder of the attacker (`flag`)     -
+ 5  16 - 24      change of direction, 0.30 x      the weight goes the wrong way,   low BEHIND the ball, on the line to the rim: chest   Show him the middle. / Go when he leans.
+                                                  the gap opens with the rim in it and feet of the defender open, leaves with the ball
+ 6  24 - 26      the first step past the hip,     speed becomes advantage          low beside his path on the free side: lean, stride   -
+                 0.47 x                                                            and the defender left behind the hip
+ 7  26 - 32      the helper comes out of the      the second defender decides;     low behind the shooter, 35 degrees beside the line   Now the help comes. / Rise before he arrives.
+                 depth, pull-up; silence until    his hand is late                 to the rim: ball free beside the head, late hand
+                 the release (30.5)                                                between him and the glass; focus leaves with the ball
+ 8  32 - 33.5    net, match cut on the ball       the answer                       under the board, 20 degrees                         -
+ 9  33.5 - 35.7  highest point, nearly still      remember this picture            low in front of him, both hands in his face, motto  -
+ 10 35.7 - 39.7  closing on navy                  signature                        -                                                  Read it. Then play it.
 Sounds (E2A library, under the music): lamps on (6), push into the ball (8), riser that ends with the release (30.5), shutter of the picture (33.5).
+What he does is what the words say (gev2-iso): his front foot is the one on the middle side, the first step goes there, the defender drops and leans that way, the ball changes to the outside,
+the helper is the low man of the weak side (X4), and he is 1.5 m away when the ball leaves the hand.
+Kept by the generator and the tests: every subtitle at one height (`TEXT`) with the shoes above it, the words of the LED ribbon whole at the key moment of each shot (`lettering`), the shoulder of a
+close-up dark (`flag`), one ball place across the cut to the net.
 
-Everything is computed: who (intelligence of the play), when (marks and ball events), where (bodies of the baked animation). For another play: copy a `story_*()`, put other
-people and other seconds into the set-ups (`dark_hall`, `ball_and_feet`, `face`, `turn`, `drive`, `help_in`, `clash`, `jumper`, `net`, `picture`), run the camera validator and the
-sheet. No coordinates of players anywhere. Lamps move with the camera of the shot (`film()`), as on a set.
+RECIPE for another play (about ten minutes)
+ 1. python3 tools/gev2/pieces/cinematic.py <play> /tmp/x.json        a duel with a pull-up takes `story_duel`, a drive that ends with a pass and a shot takes `story_pass`:
+    gev2-hammer is ready as it is; gev2-rotation comes out whole (17 s) but its help shot stands in the basket support ($CAM check says it): give that shot another place.
+    A play without a duel (gev2-spain-dunk: screens and a lob) needs its own `story_*()`: copy the nearest one and give the set-ups other people and other seconds
+    (`dark_hall`, `ball_and_feet`, `face`, `read`, `turn`, `drive`, `help_in`, `clash`, `jumper`, `net`, `picture`). `roles()` reads who and when from the play and its intelligence
+ 2. $CAM previs /tmp/x.json /tmp/x.jpg 34 12 and $CAM check /tmp/x.json (docs CAMERA.md; two seconds, no render): is the story right, is everybody in the picture?
+ 3. the same command with --sheet /tmp/s.jpg --serve <bundle> [--only 5,7]: real light and lens, 1 s per frame; then tools/gev2/edit_frames.py for the texts
+ 4. tools/gev2/qc/run.py --spec /tmp/x.json --out dir, exporter --lint, final render with --shutter (see SHUTTER)
+
+Everything is computed: who (intelligence of the play), when (marks, ball events, the moment he is level with the hip), where (bodies of the baked animation). No coordinates of players
+anywhere, so the cut survives other bodies and other marks. Lamps move with the camera of the shot (`film()`), as on a set.
 """
 import argparse
 import json
 import math
+import os
 import pathlib
 import subprocess
 import sys
@@ -45,6 +59,7 @@ FPS, BEAT = 30, 60 / 140
 MUSIC, MUSIC_LUFS = {'src': 'music/cinematic/cine-08.mp3', 'from': 3.40, 'fadeIn': 0.02, 'fadeOut': 0.9}, -13.3     # ebur128 of these 17 s
 RIM = np.array([0, 1.575, 3.05])
 frame = lambda beat: round(beat * BEAT * FPS)   # noqa: E731
+TEXT = 0.782     # height of every subtitle (share of the frame): dark floor under the shoes; shots with a text keep the feet above 0.745
 
 
 # ------------------------------------------------------------------------------------------------ the play: who, when, where
@@ -98,7 +113,10 @@ def roles(S):
     m, shot = S.marks, next(b for b in S.play['ball'] if b['type'] in ('shot', 'layup'))
     adv, hlp = S.event('advantage'), S.event('help_commit')
     r = {'me': adv['players'][0], 'man': adv['players'][1], 'helper': hlp['players'][0], 'shooter': shot['player'], 'release': shot['t0'], 'make': shot['t1'],
-         'beat': adv['t0'], 'help': hlp['t0'], 'go': m['drive.start'], 'turn': m.get('CROSSOVER', m['drive.start'])}
+         'beat': adv['t0'], 'help': hlp['t0'], 'go': m.get('drive.start', adv['t0'] - 0.9), 'turn': m.get('CROSSOVER', m.get('drive.start', adv['t0'] - 0.9))}
+    ts = np.arange(r['turn'] + 0.2, r['release'], 1 / 60)                        # level with the hip of his man on the way to the rim: the picture of every drive
+    gap = [np.linalg.norm(S.at(r['me'], 'pelvis', t)[:2] - RIM[:2]) - np.linalg.norm(S.at(r['man'], 'pelvis', t)[:2] - RIM[:2]) for t in ts]
+    r['hip'] = float(next((t for t, g in zip(ts, gap) if g < 0), r['beat'] + 0.3))
     return r
 
 
@@ -142,14 +160,14 @@ def film(cam, gold=-1, az=100, el=40, back=140, rel=24, **k):
     return {'key': 1, 'rim': [1.4, 1.4], 'hall': 0.55, 'ball': 0.15, 'keyFrom': lamp(cam, -az * gold, el), 'rimFrom': [lamp(cam, back * gold, rel), lamp(cam, -back * gold, rel)], **k}
 
 
-def fit(S, keys, ts, who, m=(0.07, 0.07, 0.10, 0.10), ball=True, calm=0.45, far=1.35, aspect=9 / 16):
+def fit(S, keys, ts, who, m=(0.07, 0.07, 0.10, 0.10), ball=True, calm=0.45, far=1.35, loose=(), aspect=9 / 16):
     """keep whole bodies in the picture: the camera trucks, rises and steps back just enough, never closer than planned. Margins = left, right, top, bottom as shares of the frame.
-    The step back is the largest one needed within `calm` seconds, then averaged, so the correction is as calm as the move itself"""
-    J = ('head', 'palmL', 'palmR', 'elL', 'elR', 'toeL', 'toeR', 'heelL', 'heelR', 'knL', 'knR')
+    The step back is the largest one needed within `calm` seconds, then averaged, so the correction is as calm as the move itself. loose = players whose hands may touch the edge"""
+    J = ('head', 'toeL', 'toeR', 'heelL', 'heelR', 'knL', 'knR', 'palmL', 'palmR', 'elL', 'elR')
     N, out = len(keys), []
     D = np.zeros((N, 3))    # truck, rise, factor of the distance
     for i, (pos, look, fov, *_) in enumerate(keys):
-        P = [S.at(w, j, ts[i]) + ([0, 0, 0.24] if j == 'head' else 0) for w in who for j in J] + ([S.at('ball', '', ts[i])] if ball else [])
+        P = [S.at(w, j, ts[i]) + ([0, 0, 0.24] if j == 'head' else 0) for w in who for j in (J[:7] if w in loose else J)] + ([S.at('ball', '', ts[i])] if ball else [])
         P = np.array(P)
         pos, look = np.asarray(pos, float), np.asarray(look, float)
         f = unit(look - pos)
@@ -192,13 +210,59 @@ def fit(S, keys, ts, who, m=(0.07, 0.07, 0.10, 0.10), ball=True, calm=0.45, far=
 
 
 # ------------------------------------------------------------------------------------------------ one shot on the clock of the piece
+# the LED ribbon between the decks (Arena.tsx): order and metres of its phrases, 0.022 of a loop per second, five loops round the house, 6.4 to 7.3 m above the floor
+LED = [('E2A SPORTS', 5.0), ('MORE THAN A GAME', 6.5), ('E2A BASKETBALL', 6.9), ('MORE THAN A GAME', 6.5)]
+
+
+def lettering(views):
+    """`boards` of a shot: seconds added to the clock of the LED ribbon, so that no word is cut by the edge of the picture at the moments that matter and the name of the house is whole.
+    views: [(camera key, clip second)], the first one counts double"""
+    hx, hy, r = 11.2 + 11.07, 19.4 + 11.07, 6 + 11.07
+    P = np.array([(cx + math.cos(a) * r, cy + 14 + math.sin(a) * r, 7.23) for cx, cy, a0 in ((hx - r, hy - r, 0), (r - hx, hy - r, 90), (r - hx, r - hy, 180), (hx - r, r - hy, 270)) for a in np.radians(np.linspace(a0, a0 + 90, 15))])
+    P = np.vstack([P, P[:1]])
+    way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    q = np.linspace(0, way[-1], 1500)
+    Q, loop = np.stack([np.interp(q, way, P[:, j]) for j in range(3)], 1), way[-1] / 5
+    see = []
+    for (pos, look, fov, *_), t in views:            # place of every point of the ribbon in the picture, 0 to 1 from left to right
+        f = unit(np.asarray(look, float) - pos)
+        side = unit(np.cross(f, [0, 0, 1]))
+        z = (Q - pos) @ f
+        see.append((np.where(z > 0.5, 0.5 + ((Q - pos) @ side) / np.maximum(z, 0.5) / (2 * math.tan(math.radians(fov) / 2) * 9 / 16), np.nan), t))
+    best = (1e9, 0.0)
+    for b in np.arange(0, 1 / 0.022, 0.25):
+        cost = 0.0
+        for j, (X, t) in enumerate(see):
+            name = 0.0
+            for i, (phrase, m) in enumerate(LED):
+                for k in range(-1, 7):
+                    c = loop * ((t + b) * 0.022 - (i + 0.5) / 4 + k)          # metres along the ribbon; the text reads against them
+                    if not m < c < way[-1] - m:
+                        continue
+                    for w in phrase.split(' '):
+                        a = phrase.index(w) / len(phrase)
+                        e = np.interp([c + m * (0.5 - a), c + m * (0.5 - a - len(w) / len(phrase))], q, X)
+                        if np.isnan(e).any() or abs(e[1] - e[0]) > 1.5:
+                            continue
+                        lo, hi = min(e), max(e)
+                        inside = max(0.0, min(hi, 0.985) - max(lo, 0.015)) / (hi - lo)
+                        cost += (2 if j == 0 else 1) * 4 * inside * (1 - inside)
+                        if len(w) > 5 and inside > 0.999:
+                            name = 1.0
+            cost += (2 if j == 0 else 1) * 0.6 * (1 - name)
+        if cost < best[0] - 1e-9:
+            best = cost, float(b)
+    return best[1]
+
+
 class Shot:
     """times are BEATS of the piece. time: [(beat, play second)], cam(p, t) -> (position, look, fov[, roll]) with p = seconds since the cut and t = play second,
     focus(p, t) -> (point, aperture, range), house: [(beat, {...})], into: (transition, frames, args) from the shot before,
     sound: [(id in the E2A library, beat, dB against the music)]"""
 
-    def __init__(s, name, a, b, time, cam, focus, house, why, who, part=None, role='hero', allow=(), text=(), fit=None, into=None, sound=(), **spec):
+    def __init__(s, name, a, b, time, cam, focus, house, why, who, part=None, role='hero', allow=(), text=(), fit=None, into=None, sound=(), words=(), **spec):
         s.name, s.a, s.b, s.time, s.cam, s.focus, s.house, s.why, s.who, s.part, s.role, s.allow, s.text, s.fit, s.into, s.sound, s.spec = name, a, b, time, cam, focus, house, why, who, part, role, list(allow), list(text), fit, into, list(sound), spec
+        s.words = words      # seconds after the cut at which the words of the LED ribbon have to stand whole in the picture (`lettering`)
         s.pre = s.post = 0   # frames that a transition borrows before and after
         s.since = 0.0        # seconds after the cut from which the people of `who` matter
 
@@ -224,6 +288,8 @@ class Shot:
             pt, ap, rg = s.focus(i / FPS - head, time_at(s.K, i / FPS))
             foc.append({'at': round(i / FPS, 4), 'on': [round(float(x), 3) for x in pt], 'aperture': round(ap, 4), 'range': round(rg, 3)})
         s.house_ = [{'at': round(max(0, sec(b)), 4), **h} for b, h in s.house]
+        if s.words:
+            s.spec['boards'] = lettering([(s.keys[max(0, min(s.n - 1, round((w + head) * FPS)))], w + head) for w in s.words])
         ess = [{'ids': list(s.who), **({'part': s.part} if s.part else {}), 't0': round(time_at(s.K, s.since + head) if s.since else s.K[0][1], 3), 't1': round(s.K[-1][1], 3)}] if s.who else []
         return {'anim': f'gev2/anim/{S.id}.anim.json', 'play': S.play, 'style': style, 'duration': s.n / FPS, 'time': s.K, 'camera': cam, 'focus': foc, 'house': s.house_, 'shotClock': 9,
                 'cam': {'beat': s.name, 'role': s.role, 'why': s.why, 'essential': ess, **({'allow': s.allow} if s.allow else {})}, **s.spec}
@@ -255,16 +321,15 @@ def side_of(S, a, b, t, toward):
     return u, n * (1 if np.dot(np.asarray(toward[:2]) - S.avg(a, 'pelvis', t)[:2], n) >= 0 else -1)
 
 
-def duel(S, a, b, t0, side, d=(5.25, 4.65), h=0.2, z=0.78, fov=34, slide=0.12, push=3.6):
-    """square to the line between two players, a hand above the floor; both faces in profile"""
+def duel(S, a, b, t0, side, ob=(44, 26), d=(4.1, 3.7), h=0.16, z=0.97, fov=37, push=3.6):
+    """two players face to face, a hand above the floor; the camera walks round them and comes closer. ob = degrees from square towards the back of a (from, to): the more, the closer both
+    fit into a portrait frame and the freer the ball between them"""
     u, n = side_of(S, a, b, t0, side)
 
     def cam(p, t):
         q = ease(p / push)
-        m = (S.avg(a, 'pelvis', t, 1.0) + S.avg(b, 'pelvis', t, 1.0))[:2] / 2
-        D = d[0] + (d[1] - d[0]) * q
-        pos = np.array([*(m + n * D + u * slide * (1 - 2 * q)), h]) + hand(p, 0.35)
-        return pos, np.array([*(m + u * slide * 0.4 * (1 - 2 * q)), z]), fov
+        m, w = (S.avg(a, 'pelvis', t, 1.0) + S.avg(b, 'pelvis', t, 1.0))[:2] / 2, math.radians(ob[0] + (ob[1] - ob[0]) * q)
+        return np.array([*(m + (n * math.cos(w) - u * math.sin(w)) * (d[0] + (d[1] - d[0]) * q)), h]) + hand(p, 0.35), np.array([*m, z]), fov
     return cam
 
 
@@ -286,13 +351,13 @@ def pull(a, b, at, dur=0.42, aperture=0.13, rng=(0.08, 0.18)):
 
 
 def dark_hall(S, a, b, beats, time, side, on=6, **k):
-    """two outlines in front of the LED boards; the hall goes on with the drop, the iris is still open for a moment"""
+    """two outlines and a shining floor from the FIRST frame (a phone at half brightness must show them); the hall goes on with the drop, the iris is still open for a moment"""
     c, b0 = duel(S, a, b, time[0][1] + 0.27, side), beats[0]
     L = lambda back=132, **q: film(c(1.5, time[0][1] + 0.37), gold=-1, back=back, rel=26, **q)   # noqa: E731
-    dark = dict(key=0, hall=0.03, ball=0.06)
-    house = [(b0, L(**dark, rim=[0.9, 0])), (b0 + 1.1, L(**dark, rim=[3.0, 0.0])), (b0 + 2.9, L(**dark, rim=[3.0, 0.2])), (b0 + 4.1, L(**dark, rim=[3.0, 3.4])), (b0 + on - 0.08, L(**dark, rim=[3.0, 3.4])),
-             (b0 + on + 0.08, L(key=1, rim=[1.8, 1.8], hall=0.5, ev=0.9)), (b0 + on + 1.9, L(key=1, rim=[1.5, 1.5], hall=0.65, ev=0))]
-    return Shot('dark hall', *beats, time, c, on_body(S, a, 0.4, 0.5, 0.10, 0.7), house, 'two players, one ball: who against whom', [a, b], role='intro', allow=['size'], fit={'m': (0.03, 0.03, 0.12, 0.16)}, **k)
+    dark = dict(key=0, ball=0.10)
+    house = [(b0, L(**dark, hall=0.20, rim=[3.8, 3.6], ev=0.35)), (b0 + 1.5, L(**dark, hall=0.10, rim=[2.9, 2.9])), (b0 + on - 0.6, L(**dark, hall=0.10, rim=[2.9, 2.9])), (b0 + on - 0.08, L(**dark, hall=0.12, rim=[3.2, 3.4])),
+             (b0 + on + 0.08, L(key=1, rim=[1.8, 1.8], hall=0.6, ev=0.9)), (b0 + on + 1.9, L(key=1, rim=[1.5, 1.5], hall=0.7, ev=0))]
+    return Shot('dark hall', *beats, time, c, on_body(S, a, 0.4, 0.5, 0.10, 0.7), house, 'two players, one ball: who against whom', [a, b], role='intro', allow=['size'], fit={'m': (0.02, 0.02, 0.10, 0.12), 'far': 1.6}, words=(0, 0.3, on * BEAT + 0.2, on * BEAT + 0.7), **k)
 
 
 def free_place(S, man, side, t0, t1, ds=(1.45, 1.6, 1.75, 1.9, 2.05)):
@@ -351,14 +416,24 @@ def ball_and_feet(S, man, side, beats, time, at=0.38, dur=1.0, fov=(37, 45), **k
     return s
 
 
-def face(S, of, over, side, beats, time, name, why, back=0.95, off=0.62, fov=30, look_dx=0.08, z=1.5, drop=0.24, push=0.10, az=95, body=0.9, **k):
-    """a face over the shoulder of the other one. side = a point on the side of the line where the camera stays"""
+def face(S, of, over, side, beats, time, name, why, back=0.90, off=0.62, fov=24, look_dx=0.05, z=1.5, drop=0.13, push=0.10, az=-50, el=28, body=0.8, rim=(1.4, 1.4), **k):
+    """a face over the shoulder of the other one. side = a point on the side of the line where the camera stays.
+    The shoulder in the foreground is dark (`flag`): everything nearer than it, never the face"""
     def cam(p, t):
         h, d = S.avg(of, 'head', t, 0.4) + HEAD, S.avg(over, 'head', t, 0.4) + HEAD
         a, n = unit((d - h)[:2]), side_of(S, of, over, t, side)[1]
         pos = np.array([*(d[:2] + a * (back - ease(p / 0.95) * push) + n * off), z]) + hand(p, 0.45, 2)
         return pos, np.array([*(h[:2] + a * 0.1 + n * look_dx), h[2] - drop]), fov
-    return Shot(name, *beats, time, cam, on_eyes(S, of), [(beats[0], film(cam(0.4, time[0][1] + 0.1), gold=-1, az=az, el=35, hall=0.5, body=body))], why, [], role='detail', allow=['angle', 'line'], **k)      # no `essential`: the validator knows no part smaller than the upper body
+    face_, near = [], []
+    for u in np.linspace(0, 1, 5):                   # metres from the lens along the view: the face, and what of the other one is in the picture
+        t = time[0][1] + (time[-1][1] - time[0][1]) * u
+        pos, look, _ = cam(u * (beats[1] - beats[0]) * BEAT, t)
+        f = unit(look - pos)
+        r_ = unit(np.cross(f, [0, 0, 1]))
+        face_.append((S.at(of, 'head', t) + HEAD - pos) @ f)
+        near += [v @ f for v in (S.at(over, j, t) - pos for j in ('head', 'shL', 'shR')) if abs(v @ r_) < 0.45 * max(0.1, v @ f)]
+    flag = round(float(min(min(face_) - 0.12, max([min(face_) - 0.30, *(q + 0.15 for q in near)]))), 3)
+    return Shot(name, *beats, time, cam, on_eyes(S, of), [(beats[0], film(cam(0.4, time[0][1] + 0.1), gold=-1, az=az, el=el, hall=0.6, body=body, rim=list(rim), eyes=1, flag=flag))], why, [], role='detail', allow=['angle', 'line'], words=(0.4, 0.15, 0.7), **k)      # no `essential`: the validator knows no part smaller than the upper body
 
 
 def turn(S, me, man, at, beats, time, yaw=(117, 101), D=(4.3, 4.8), fov=36, **k):
@@ -373,22 +448,51 @@ def turn(S, me, man, at, beats, time, yaw=(117, 101), D=(4.3, 4.8), fov=36, **k)
                 'he leans to the middle, the ball goes the other way', [me, man], role='action', allow=['line'], fit={'m': (0.05, 0.05, 0.14, 0.16)}, **k)
 
 
-def drive(S, me, beats, time, out, along=0.80, D=4.15, fov=37, **k):
-    """beside him at hip height, room in front of him, the hall flies past. out = unit vector from him to the camera (floor)"""
-    out, v = np.asarray(out, float), unit((S.avg(me, 'pelvis', time[-1][1], 0.4) - S.avg(me, 'pelvis', time[0][1], 0.4))[:2])
-    v = unit(v - out * np.dot(v, out))
+def read(S, me, man, at, beats, time, off=0.0, D=3.9, h=0.42, z=0.86, fov=38, share=(0.50, 0.70), **k):
+    """the first step as the ball handler feels it: low behind him on his line to the rim (off = degrees beside it), the feet and the chest of the defender open to us, the rim in the gap that opens.
+    at = play second of the change of direction; then the camera leaves with the ball"""
+    w = lambda t, s_: mix(S.avg(man, 'pelvis', t, 0.6), S.avg(me, 'pelvis', t, 0.6), s_)[:2]   # noqa: E731
+    f = unit(RIM[:2] - w(at, 0.5))
+    a = math.radians(off)
+    f = np.array([f[0] * math.cos(a) - f[1] * math.sin(a), f[0] * math.sin(a) + f[1] * math.cos(a)])
+
+    def cam(p, t):
+        m = w(t, share[0] + (share[1] - share[0]) * ease((t - at) / 0.5))
+        return np.array([*(m - f * D), h]) + hand(p, 0.7, 3), np.array([*m, z]), fov
+    return Shot('the read', *beats, time, cam, on_body(S, man, 0.35, 0.5, 0.10, 1.1), [(beats[0], film(cam(1.7, at + 0.2), gold=-1, az=100, el=38, rim=[1.5, 1.7], body=1.15))],
+                'he leans to the middle, the ball goes the other way: the gap opens', [me, man], role='action', allow=['line', 'angle'], fit={'m': (0.05, 0.05, 0.12, 0.255), 'loose': [man], 'calm': 0.35, 'far': 1.6},
+                words=[(beats[1] - beats[0]) * BEAT * x for x in (0.72, 0.2, 0.45, 0.95)], **k)
+
+
+def drive(S, me, beats, time, out=None, man=None, ahead=75, lead=0.22, along=0.80, D=4.15, h=0.86, z=0.92, fov=37, **k):
+    """past the hip of his man. With man: low beside them on the free side, `ahead` degrees off his path (75 shows lean and stride; 40 and 58 looked like walking and brought the legs of others
+    into the picture); lead = metres that the camera gains on him, room for the step.
+    With out (unit vector from him to the camera): beside him at hip height, room in front of him, the hall flies past"""
+    v = unit((S.avg(me, 'pelvis', time[-1][1], 0.4) - S.avg(me, 'pelvis', time[0][1], 0.4))[:2])
+    if man:
+        n = np.array([v[1], -v[0]])
+        mid = time[len(time) // 2][1]
+        n = n * (1 if np.dot(S.avg(me, 'pelvis', mid)[:2] - S.avg(man, 'pelvis', mid)[:2], n) >= 0 else -1)      # the free side: away from the defender
+        out, D, h, along, a = v * math.cos(math.radians(ahead)) + n * math.sin(math.radians(ahead)), 3.5, 0.40, 0.0, math.radians(ahead)
+    else:
+        out = np.asarray(out, float)
+        v = unit(v - out * np.dot(v, out))
 
     def cam(p, t):
         o = S.avg(me, 'pelvis', t, 0.6)
-        return np.array([*(o[:2] + out * (D - 0.3 * p) - v * along), 0.86]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), 0.92]), fov
+        if man:
+            m = mix(o, S.avg(man, 'pelvis', t, 0.6), 0.3)[:2] + v * lead * ease(p / ((beats[1] - beats[0]) * BEAT))
+            return np.array([*(m + out * (D - 0.2 * p)), h]) + hand(p, 1.3, 4), np.array([*m, z]), fov
+        return np.array([*(o[:2] + out * (D - 0.3 * p) - v * along), h]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), z]), fov
     c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
-    s = Shot('drive', *beats, time, cam, on_body(S, me, 0.3, 0.2, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=100, rim=[1.6, 1.6]))],
-             'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.10, 0.12, 0.14, 0.14)}, **k)
+    s = Shot('drive', *beats, time, cam, on_body(S, me, 0.3, 0.2, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=100, rim=[1.7, 1.8], body=1.1))],
+             'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.05, 0.03, 0.12, 0.14), 'who': [me, man], 'loose': [man], 'far': 1.6} if man else {'m': (0.10, 0.12, 0.14, 0.14)},
+             words=[(beats[1] - beats[0]) * BEAT * x for x in (0.95, 0.7, 0.4)], **k)
     s.stand = c[0]
     return s
 
 
-def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, **k):
+def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, z=0.84, **k):
     """behind the helper: he steps into the picture and closes the lane; the attacker stays free and sharp. near = a point on the side of the line where the camera stays;
     it takes the other side when somebody else stands there"""
     def line(t):
@@ -407,18 +511,20 @@ def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, **k):
 
     def cam(p, t):
         x, o, n, q = place(t, side)
-        return np.array([*q, 1.30]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.70 + x[:2] * 0.30 + n * 0.20), 1.10]), 35
+        return np.array([*q, 1.30]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.70 + x[:2] * 0.30 + n * 0.20), z]), 35
     c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
     return Shot('help', *beats, time, cam, on_body(S, me, 0.35, 0.2, 0.13, 0.35), [(beats[0], film(c, gold=-side, az=100, rim=[1.6, 2.0], hall=0.45, body=1.2))],
                 'the low man leaves his player: the second defender decides', [me], role='hero', allow=['angle', 'line'], **k)
 
 
-def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39, z=1.20, aim=-0.10, tilt=0.54, **k):
-    """low behind the shooter, rim in the picture; the light opens with the release. hit = beat of the release"""
-    o = S.at(me, 'pelvis', rel)
-    g = math.atan2(*(RIM[:2] - o[:2]))              # direction to the rim, clockwise from +y
+def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39, z=1.20, aim=-0.10, tilt=0.54, helper=None, **k):
+    """low behind the shooter, rim in the picture; the light opens with the release. hit = beat of the release. swing = degrees beside the line to the rim: 30 and more frees the ball
+    beside the head and shows the space between him and the next defender. helper: he comes out of the depth first, the focus goes from him to the shooter"""
+    o1 = S.at(me, 'pelvis', rel)
+    g = math.atan2(*(RIM[:2] - o1[:2]))             # direction to the rim, clockwise from +y
 
     def cam(p, t):
+        o = S.avg(me, 'pelvis', min(t, rel), 0.5) if helper else o1
         q, up = ease(p / 1.9), ease((t - rel + 0.40) / 0.42)
         w, d = g + math.radians(swing[0] + (swing[1] - swing[0]) * q), D[0] + (D[1] - D[0]) * q
         f, n = np.array([math.sin(w), math.cos(w)]), np.array([math.cos(w), -math.sin(w)])
@@ -426,16 +532,17 @@ def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39
     c = cam(1.0, rel)
     F = lambda **q: film(c, gold=-1, az=105, el=36, **q)   # noqa: E731
     body = on_body(S, me, 0.4, 0.2, 0.10, 0.8)
-    lens = lambda p, t: (mix(body(p, t)[0], S.at('ball', '', t), ease((t - rel - 0.06) / 0.30)), 0.10, 0.8)   # noqa: E731   (the focus leaves with the ball)
+    deep = lambda p: 1 - ease((p - 0.75) / 0.5) if helper else 0.0   # noqa: E731   (while the helper comes out of the depth both are sharp, then the shooter alone)
+    lens = lambda p, t: (mix(body(p, t)[0], S.at('ball', '', t), ease((t - rel - 0.06) / 0.30)), 0.10 - 0.045 * deep(p), 0.8 + 2.6 * deep(p))   # noqa: E731   (the focus leaves with the ball)
     return Shot('jump shot', *beats, time, cam, lens,
-                [(beats[0], F(rim=[1.5, 1.7], hall=0.42)), (hit - 0.1, F(rim=[1.6, 1.8], hall=0.42)), (hit + 0.1, F(rim=[2.2, 2.2], hall=0.6, ev=0.25)), (hit + 1.1, F(rim=[1.6, 1.8], hall=0.5))],
-                'up before the second hand is there', [me], role='hero', allow=['angle', 'line', 'flight'], **k)
+                [(beats[0], F(rim=[1.5, 1.7], hall=0.42) if not helper else F(rim=[2.0, 2.6], hall=0.5, body=1.7)), (hit - 0.1, F(rim=[1.6, 1.8], hall=0.42)), (hit + 0.1, F(rim=[2.2, 2.2], hall=0.6, ev=0.25)), (hit + 1.1, F(rim=[1.6, 1.8], hall=0.5))],
+                'up before the second hand is there', [me], role='hero', allow=['angle', 'line', 'flight'], words=[(hit - beats[0]) * BEAT + x for x in (0, -0.3, 0.3)], **k)
 
 
 def net(S, me, make, rel, beats, **k):
     """the answer: under the board with a long lens, on the side of the shooter; the gold light of the board burns with the make"""
     d = unit(S.at(me, 'pelvis', rel)[:2] - RIM[:2])
-    x = -2.34 * d[1] + 0.2 if abs(d[1]) > 0.35 else math.copysign(2.1, d[0])
+    x = -2.34 * d[1] + 0.1 if abs(d[1]) > 0.35 else math.copysign(2.1, d[0])
 
     def cam(p, t):
         return np.array([RIM[0] + x, RIM[1] + 3.1, 1.25]) + hand(p, 0.6, 7), np.array([0.0, 1.62, 2.93]), 20.5 - 0.8 * p
@@ -465,23 +572,22 @@ def story_duel(S, r):
     me, man, hp, rel = r['me'], r['man'], r['helper'], r['release']
     side = S.avg('ball', '', 0.3, 0.6)               # the camera stays on the side of the ball hand: ball in front of the body, attack from left to right
     b0 = S.bounce(0.6)                               # second bounce: the ball of shot 2
-    dr = drive(S, me, (24, 26), [(24, r['beat'] - 0.14), (26, r['help'] + 0.26)], (-1, 0))
     return [
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
         ball_and_feet(S, man, side, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
-        face(S, me, man, side, (12, 14), [(12, b0 + 0.24), (14, b0 + 0.47)], 'attacker', 'he has seen it'),
-        face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
-        turn(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.34), (24, r['beat'] - 0.12)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
-        dr,
-        help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.20), (28, r['help'] + 0.61)], dr.stand, text=[(25.75, 28.0, 'Now the help comes.')]),
-        jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, D=(4.75, 4.5), tilt=0.45, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
+        face(S, me, man, side, (12, 14), [(12, b0 + 0.24), (14, b0 + 0.47)], 'attacker', 'he has seen it', az=-75, el=30, body=0.9),
+        face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.82, off=0.92, fov=27, look_dx=0.01, z=1.54, drop=0.11, az=-80, el=32, body=1.45, rim=(0.6, 1.2)),
+        read(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (24, r['turn'] + 0.47)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
+        drive(S, me, (24, 26), [(24, r['hip'] - 0.41), (26, r['hip'] - 0.02)], man=man),
+        jumper(S, me, rel, (26, 32), [(26, r['help'] + 0.20), (28, r['help'] + 0.61), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.66)], 30.5, swing=(-38, -32), D=(3.75, 4.4), fov=45, z=0.78, aim=0.60, tilt=0.50, helper=hp,
+               sound=[('riser_2s', 30.5, -14)], text=[(26.0, 28.2, 'Now the help comes.'), (28.4, 31.0, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
         picture(S, me, rel, (33.5, 35.7), boards=6.2, sound=[('shutter_a', 33.5, -12)]),                                                 # a photograph is taken; MORE THAN A GAME stands behind him
     ]
 
 
-def clash(S, a, b, at, beats, time, side, name, why, D=4.3, fov=37, **k):
-    """contact between two bodies (a screen, a box-out), square to them at knee height; the camera shakes once at the contact"""
+def clash(S, a, b, at, beats, time, side, name, why, D=4.3, fov=37, floor=0.14, **k):
+    """contact between two bodies (a screen, a box-out), square to them at knee height; the camera shakes once at the contact. floor = free share under the shoes (0.26 with a text)"""
     u, n = side_of(S, a, b, at, side)
 
     def cam(p, t):
@@ -490,7 +596,7 @@ def clash(S, a, b, at, beats, time, side, name, why, D=4.3, fov=37, **k):
     q = [(b_, t_) for b_, t_ in time]
     hit = (q[0][0] + (q[-1][0] - q[0][0]) * (at - q[0][1]) / (q[-1][1] - q[0][1]) - beats[0]) * BEAT
     return Shot(name, *beats, time, cam, on_body(S, b, 0.35, 0.3, 0.11, 0.8), [(beats[0], film(cam(0.4, at), gold=-1, az=100, rim=[1.6, 1.9], hall=0.5, body=1.15))], why, [a, b], role='action', allow=['angle', 'line', 'flight', 'contact'],
-                fit={'m': (0.05, 0.05, 0.12, 0.14), 'ball': False}, **k)
+                fit={'m': (0.05, 0.05, 0.12, floor), 'ball': False}, **k)
 
 
 def story_pass(S, r):
@@ -504,19 +610,20 @@ def story_pass(S, r):
     out = [
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
         ball_and_feet(S, man, side, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
-        face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it'),
+        face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it', body=1.3),
         face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
-        turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], D=(3.7, 3.7), fov=42, text=[(17, 20.8, 'Beat the first man.')]),
+        read(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] - 0.15)], text=[(17, 20.8, 'Beat the first man.')]),
         dr,
-        help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.75, 26.0, 'Now the help comes.')]),
+        help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.75, 26, 'Now the help comes.')]),
     ]
     if scr:
         a, b, at = scr['players'][0], scr['players'][1], scr['t0']
         up = S.avg(b, 'pelvis', at) + [0, 3, 0]      # from half court: the pass crosses the picture behind the screen, towards the shooter of the next shot
-        out.append(clash(S, a, b, at, (26, 28), [(26, at - 0.04), (28, at + 0.28)], up, 'screen', 'the shooter\'s man runs into the screen while the pass is in the air', text=[(26.2, 28.4, 'Screen his man.')]))
+        out.append(clash(S, a, b, at, (26, 28), [(26, at - 0.04), (28, at + 0.28)], up, 'screen', 'the shooter\'s man runs into the screen while the pass is in the air', floor=0.30, text=[(26.2, 28.4, 'Screen his man.')]))
     k = 1 if S.at(sh, 'pelvis', rel)[0] > 0 else -1  # corner on the right or on the left
+    b1, t1 = (28, ps['t1'] + 0.02) if scr else (26, ps['t1'] - 0.35)            # no screen in the play: the pass arrives in this shot
     out += [
-        jumper(S, sh, rel, (28, 32), [(28, ps['t1'] + 0.02), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 3.7), fov=44, aim=0.35 * k, tilt=0.36, text=[(28.8, 31.6, 'The corner is open.')]),
+        jumper(S, sh, rel, (b1, 32), [(b1, t1), (30.5, rel), (32, rel + 0.33)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 4.2), fov=46, z=0.66, aim=0.42 * k, tilt=0.42, text=[(28.8, 31.6, 'The corner is open.')]),
         net(S, sh, r['make'], rel, (32, 33.5)),
         picture(S, sh, rel, (33.5, 35.7), off=48 * k, sound=[('shutter_a', 33.5, -12)]),
     ]
@@ -534,7 +641,26 @@ def sounds(shots):
     return out
 
 
-SPEED = ('drive', 'jump shot')     # shots that gain from a real shutter; the rest is slow motion or stands
+# SHUTTER: which pictures gain from a true shutter (tier CINEMATIC_GL, 7-8 s per frame). Measured on the screen at 1080 px: the ball falls 98 px per frame through the net, hands and ball leave with 50 to 160 px after the
+# release, legs and ball of the drive move 26 to 85 px. Everything else is slow motion (2 to 13 px) or stands. gev2-iso: 25 + 19 + 20 = 64 pictures, about 8 minutes. (shot, beat from which it matters or None)
+SPEED = {'drive': None, 'jump shot': 30.5, 'net': None}
+
+
+def split(E, i, k):
+    """shot i of the edit as two shots that meet at frame k without a visible join: same camera path, clock, light, focus and words on the boards. A tier belongs to a whole shot, so only the second part pays for the shutter"""
+    q = E['shots'][i]
+    n = round(q['duration'] * FPS)
+    k -= k % 2                       # the focus has a key on every second frame
+    out = []
+    for a, b in ((0, k), (k, n)):
+        c = lambda f: round((f - a) / FPS, 4)   # noqa: E731
+        out.append({**q, 'duration': (b - a) / FPS, 'time': [[c(f), round(time_at(q['time'], f / FPS), 5)] for f in range(a, b + 1)], 'camera': [{**q['camera'][f], 'at': c(f)} for f in range(a, b + 1)],
+                    'focus': [{**x, 'at': c(round(x['at'] * FPS))} for x in q['focus'] if a <= round(x['at'] * FPS) <= b], 'house': [{**house_at(q['house'], f / FPS), 'at': c(f)} for f in range(a, b + 1)],
+                    'boards': q.get('boards', 0) + a / FPS})
+    out[1]['cam'] = {**q['cam'], 'allow': [*q['cam'].get('allow', []), 'angle', 'size', 'contact']}
+    E['shots'][i:i + 1] = out
+    for x in E['cuts']:
+        x['after'] += x['after'] >= i
 
 
 STORIES = {'gev2-iso': story_duel, 'gev2-hammer': story_pass}
@@ -553,8 +679,8 @@ def piece(S, style='cinematic3d', story=None):
     specs = [s.build(S, style) for s in shots]
     a = frame(shots[-1].b)
     specs.append({'anim': f'gev2/anim/{S.id}.anim.json', 'duration': (min(frame(end), 510) - a) / FPS, 'camera': [{'at': 0, 'rig': specs[-1]['camera'][0]['rig']}], 'still': 'navy'})
-    cues = [{'t0': round(b0 * BEAT, 3), 't1': round(b1 * BEAT, 3), 'text': t} for s in shots for b0, b1, t in s.text]
-    layers = [{'type': 'subtitles', 'args': {'cues': cues}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.', 'cover': 0.22, 'pace': 1.5}}]
+    cues = [{'t0': round(frame(b0) / FPS, 3), 't1': round(frame(b1) / FPS, 3), 'text': t} for s in shots for b0, b1, t in s.text]     # whole frames: a text is gone when its shot is cut
+    layers = [{'type': 'subtitles', 'args': {'cues': cues, 'y': TEXT}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.', 'cover': 0.22, 'pace': 1.5}}]
     return {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': specs, 'cuts': cuts, 'layers': layers, 'audio': [MUSIC, *sounds(shots)]}, shots
 
 
@@ -606,7 +732,7 @@ def house_at(H, c):
     u = 0 if a is b else ease((c - a['at']) / max(1e-6, b['at'] - a['at']))
     out = {}
     for k in set(a) | set(b):
-        d = 0 if k in ('ev', 'ball') else 1
+        d = 0 if k in ('ev', 'ball', 'eyes', 'flag') else 1
         x, y = a.get(k, d), b.get(k, d)
         out[k] = [mix(p, q, u).round(4).tolist() for p, q in zip(x, y)] if isinstance(x, list) else float(mix(x, y, u))
     return out
@@ -615,9 +741,9 @@ def house_at(H, c):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('play'), p.add_argument('out'), p.add_argument('--style', default='cinematic3d'), p.add_argument('--px', type=float), p.add_argument('--tier')
-    p.add_argument('--shutter', action='store_true', help='final render: true shutter blur (CINEMATIC_GL, 7-8 s per frame) for the shots with speed')
+    p.add_argument('--shutter', action='store_true', help='final render: true shutter blur (CINEMATIC_GL, 7-8 s per frame) for the pictures with speed only (SPEED): drive, release, net')
     p.add_argument('--sheet'), p.add_argument('--serve', default='/tmp/gev2/bundle/v2'), p.add_argument('--per', type=int, default=4), p.add_argument('--cols', type=int, default=8), p.add_argument('--only')
-    p.add_argument('--at', help='seconds inside every shot'), p.add_argument('--width', type=int, default=2000), p.add_argument('--size', type=int, default=540, help='width of a frame in the sheet; 1080 = final size'), p.add_argument('--anim', default='/tmp/gev2/anim')
+    p.add_argument('--at', help='seconds inside every shot'), p.add_argument('--width', type=int, default=2000), p.add_argument('--size', type=int, default=540, help='width of a frame in the sheet; 1080 = final size'), p.add_argument('--anim', default=os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'), help='baked bodies, the same folder as in the bundle ($GEV2_ANIM)')
     a = p.parse_args()
     S = Stage(a.play, a.anim)
     E, shots = piece(S, a.style)
@@ -625,9 +751,15 @@ def main():
         E['px'] = a.px
     if a.tier:
         E['tier'] = a.tier
-    for q, s in zip(E['shots'], shots):
-        if a.shutter and s.name in SPEED:
-            q['tier'] = 'CINEMATIC_GL'
+    if a.shutter:
+        for i in range(len(shots) - 1, -1, -1):
+            s = shots[i]
+            if s.name in SPEED:
+                if SPEED[s.name]:
+                    split(E, i, frame(SPEED[s.name]) - s.f0)
+                    i += 1
+                E['shots'][i]['tier'] = 'CINEMATIC_GL'
+        print('true shutter:', sum(round(q['duration'] * FPS) for q in E['shots'] if q.get('tier') == 'CINEMATIC_GL'), 'pictures')
     pathlib.Path(a.out).write_text(json.dumps(E))
     for i, s in enumerate(shots):
         print(f'{i + 1:2d} {s.name:22s} {s.f0 / FPS:6.2f} - {(s.f0 + s.n) / FPS:6.2f} s  play {s.K[0][1]:.2f} - {s.K[-1][1]:.2f}  {(s.K[-1][1] - s.K[0][1]) / (s.n / FPS):.2f} x  {" / ".join(t for *_, t in s.text)}')
