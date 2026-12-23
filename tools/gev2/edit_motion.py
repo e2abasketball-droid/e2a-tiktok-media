@@ -6,7 +6,7 @@
 
 For everything that is a question of time: cuts on the music, how the camera moves, speed of the play, how long a word stands, where the light goes on.
 Exact: cameras, time maps, cuts, house lights, words with their times, the plates of an old picture, the sound. Not shown: materials, faces, light, blur.
-White = attack, blue = defence. The floor changes colour with the style. Graphics on the floor and arcs are not drawn, only named (small, bottom left)."""
+Kits and floor have the colours of the style. Graphics on the floor and arcs are not drawn, only named (small, bottom left)."""
 import argparse, functools, json, multiprocessing, pathlib, re, subprocess, sys, tempfile
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
@@ -19,7 +19,9 @@ T, PUB = R / 'template', R / 'template/public'
 GOLD, WHITE, NAVY = (201, 162, 77), (255, 255, 255), (11, 28, 61)
 WOOD = {'nightGlass': ((8, 14, 34), (14, 24, 60)), 'goldenHour': ((198, 132, 66), (84, 52, 30)), 'darkElite': ((96, 74, 58), (18, 28, 58)), 'whiteLab': ((226, 230, 238), (196, 206, 224)),
         'cinematic3d': ((112, 104, 112), (24, 34, 66)), 'tacticalPro': ((222, 184, 130), (36, 62, 122)), 'hybridBroadcast': ((132, 82, 48), (20, 30, 60))}
-KIT = {'white': ((240, 240, 236), (214, 216, 220)), 'navy': ((40, 72, 138), (30, 54, 108)), 'gold': ((214, 172, 80), (186, 146, 62)), 'ice': ((196, 214, 236), (170, 190, 216)), 'whiteGold': ((244, 238, 220), (222, 208, 176))}
+KIT = {'white': ((240, 240, 236), (214, 216, 220)), 'navy': ((40, 72, 138), (30, 54, 108)), 'gold': ((214, 172, 80), (186, 146, 62)), 'ice': ((196, 214, 236), (170, 190, 216)),
+       'whiteGold': ((244, 238, 220), (222, 208, 176)), 'cobalt': ((44, 96, 190), (34, 76, 156)), 'midnight': ((26, 34, 62), (20, 26, 48))}
+WEARS = {m[1]: (m[2], m[3]) for m in re.finditer(r"^  (\w+): \{name: .*?kits: \{O: '(\w+)', X: '(\w+)'\}", (T / 'src/gev2/styles.ts').read_text(), re.M)}      # style: kit of the attack, kit of the defence
 
 
 @functools.lru_cache(None)
@@ -87,7 +89,8 @@ def one(shot, c, fig, W, H):
     wood = WOOD.get(shot.get('style'))
     previs.FLOOR = {'apron': (20, 34, 66), 'wood': wood[0] if wood else (196, 154, 104), 'paint': wood[1] if wood else (30, 50, 92)}
     kits = (shot.get('overrides') or {}).get('kits') or {}
-    previs.KIT = {'O': KIT.get(kits.get('O'), KIT['white']), 'X': KIT.get(kits.get('X'), KIT['navy'])}
+    wears = dict(zip('OX', WEARS.get(shot.get('style'), ('navy', 'white'))), **{k: v for k, v in kits.items() if isinstance(v, str)})
+    previs.KIT = {k: KIT.get(v, KIT['navy' if k == 'O' else 'white']) for k, v in wears.items()}
     f = {**fig, 'need': False, 'bodies': [{**b, 'id': b['id'][0] + ' '} for b in fig['bodies']]}      # no names, nobody paler: as in the film
     im = previs.draw(f, W, H, ss=1, label=False)
     d, u = ImageDraw.Draw(im), W / 540
