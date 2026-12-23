@@ -82,7 +82,7 @@ python3 ../tools/gev2/edit_frames.py /tmp/receta.json /tmp/hoja.jpg --every 15 -
 | Qué | Dónde | ¿Se puede rehacer? |
 |---|---|---|
 | Cuerpos calculados | `/tmp/gev2/anim` (77 MB) | sí: `python3 tools/gev2/bodies.py --all` (71 s); con el código de `5c0d912` salen idénticos, comprobado <!-- OLA3: la rama de cuerpos cambia el código. En `/tmp/gev2/anim`, las cinco jugadas `gev2-*` y el mate ya son nuevas (05:51, idénticas a las que calcula la copia unida); las cinco antiguas son de las 03:55: `bodies.py --all` después de fusionar, y empaquetar otra vez. Añadir a la lista `gev2-lineup`, `gev2-lineup-wedge` y `gev2-spain-dunk` --> |
-| Cuerpos del motor antiguo para comparar | `/tmp/gev2/anim-oldprod` (11 MB) | sí, con las opciones que describe `COMPARISON.md` <!-- OLA3: confirmar --> |
+| Cuerpos del motor antiguo para comparar | `/tmp/gev2/anim-oldprod` (11 MB) | sí: `python3 tools/gev2/compare.py old-bundle` (46 s, rama `gev2/w3-compare`; según `COMPARISON.md`, salen idénticos byte a byte) |
 | Proyecto empaquetado | `/tmp/gev2/bundle` | sí, `scripts/gev2-bundle.sh` |
 | Imágenes de prueba del registro | `/tmp/gev2/out/bench/proof` (unas 50 imágenes, 12 MB) | en parte; conviene copiarlas a la carpeta del proyecto |
 | Captura de movimiento original | `/tmp/gev2/mocap` (536 MB) | descarga pública; solo hace falta para rehacer `motion/library.npz`, que sí está en el repositorio |

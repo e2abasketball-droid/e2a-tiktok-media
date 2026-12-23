@@ -169,7 +169,7 @@ Un gesto claro, un balón visible, una frase de dos a cuatro palabras. El títul
 | Portadas con luz real, archivos para otros programas | `tools/gev2/cycles/` | `CYCLES.md` |
 | Control de calidad | `tools/gev2/qc/run.py` | `CAMERA.md` |
 | Recetas con nombre | `docs/graphics-engine-v2/kit/`, `tools/gev2/kit.py` | esta |
-| Piezas de la noche | `tools/gev2/pieces/` | <!-- OLA3: completar --> |
+| Piezas de la noche | `tools/gev2/pieces/` | apartado 8 |
 | Licencias de lo que no es nuestro | - | `LICENSES.md` |
 | Pruebas automáticas | `tools/tests/test_gev2_*.py` | abajo |
 
@@ -204,3 +204,15 @@ for f in scripts/test-gev2-cam.mts src/gev2/edit/edit.test.mts src/gev2/vfx/vfx.
 | `through each other` | dos cuerpos se atraviesan | separa los caminos en el escenario o cambia el plano |
 | salen otras zapatillas u otras caras que en la guía | el paquete cogió los jugadores de `/tmp/gev2/athletes` | paso 5, con `GEV2_ATHLETES=/nada` |
 | el programa no hace nada durante minutos | espera su turno de dibujo | normal; mira quién lo tiene con `ps aux` |
+
+## 8. Las piezas de la noche: una orden cada una
+Cada programa escribe el montaje completo en segundos, sin dibujar. Después se sigue desde el paso 8 (`--lint`, hoja, borrador). Llegan con las ramas de la ola 3; probadas juntas en una copia con las ocho ramas (23 de diciembre, 05:57 UTC).
+| Pieza | Para qué | Dura | Orden (desde la raíz) | Rama |
+|---|---|---|---|---|
+| SIGNATURE | el reel de cada día; sirve para cualquier jugada que tenga una decisión antes de un pase | unos 17 s | `python3 tools/gev2/pieces/signature.py gev2-spain --out <carpeta>` | `gev2/w3-sig` |
+| CINEMATIC | un duelo contado como una película; con otra jugada sale un primer borrador | 17 s | `python3 tools/gev2/pieces/cinematic.py gev2-iso edit.json` | `gev2/w3-cine` |
+| TACTICAL | una lección; otra jugada = una entrada en `LESSON` (tres marcas y nueve textos cortos) | 19 s | `python3 tools/gev2/pieces/tactical.py gev2-rotation --out edit.json` | `gev2/w3-tac` |
+| SHOWCASE | película interna que enseña lo que sabe hacer el motor | 55 s | `python3 tools/gev2/pieces/showcase.py edit.json` | `gev2/w3-show` |
+| ANTES / AHORA | el motor de hoy y el nuevo en el mismo recorrido; antes hay que dibujar las imágenes viejas (`python3 tools/gev2/compare.py plates`) | 24 s | `python3 tools/gev2/pieces/before_after.py edit.json` | `gev2/w3-compare` |
+
+`tools/gev2/pieces/beatfilm.py` (rama `gev2/w3-show`) es la base para montar sobre música: se escribe en golpes de compás, no en segundos. Ninguna de estas piezas lleva voz.
