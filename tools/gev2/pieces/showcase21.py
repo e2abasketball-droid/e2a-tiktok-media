@@ -143,8 +143,8 @@ def materials():
 
 def ball():
     lab = 'gev2-lab-ball'
-    F.shot('low', 29, 33, play=lab, time=real(29, 33, 'walk.start+0.02'), cam=Look(['O1', 'ball'], yaw=(-84, -74), pitch=93, fov=36, tall=0.62, wide=0.78, at=(0.5, 0.41), calm=0.8, low=0.16), **SOCIAL, judge=note('detail', 'he walks the ball up, the lens stands on the floor', 'O1', 'line', 'angle'))
-    F.shot('cross', 33, 37, play='gev2-iso-b', time=real(33, 37, 'CROSSOVER', 34.4), cam=Look(['O2', 'X2:core', 'ball'], yaw=(122, 104), pitch=86, fov=44, tall=0.62, wide=0.76, at=(0.5, 0.42), calm=0.7, low=0.3), **SOCIAL,
+    F.shot('low', 29, 33, play=lab, time=real(29, 33, 'walk.start+0.02'), cam=Look(['O1', 'ball'], yaw=(-84, -74), pitch=93, fov=36, tall=0.58, wide=0.78, at=(0.5, 0.415), calm=0.8, low=0.16), **SOCIAL, judge=note('detail', 'he walks the ball up, the lens stands on the floor', 'O1', 'line', 'angle'))
+    F.shot('cross', 33, 37, play='gev2-iso-b', time=real(33, 37, 'CROSSOVER', 34.4), cam=Look(['O2', 'X2:core', 'ball'], yaw=(122, 104), pitch=86, fov=44, tall=0.62, wide=0.76, at=(0.5, 0.41), calm=0.7, low=0.3), **SOCIAL,
            judge=note('action', 'the ball changes the hand, the defender is beaten', 'O2', 'line', 'angle'))
     F.shot('shield', 37, 40, play=lab, time=real(37, 40, 'SHIELD+0.55'), cam=Look(['O1', 'X1:core', 'ball'], yaw=(74, 90), pitch=86, fov=34, tall=0.62, wide=0.82, at=(0.5, 0.42), calm=0.8, low=0.3), **SOCIAL, judge=note('action', 'ball, body, defender: the body stands between them', 'O1 X1', 'line', 'angle'))
 
@@ -164,7 +164,7 @@ def replay():
     F.shot('replay', 53, 58, play='gev2-spain-dunk-b', time=[(53, 'finish.make-0.46'), (56, 'finish.make'), (58, 'finish.make+0.306')], cam=Look(['O5', 'rim', 'ball'], yaw=(153, 140), pitch=95, fov=46, tall=0.72, wide=0.70, at=(0.57, 0.46), calm=0.8, low=0.25), **SOCIAL,
            judge=note('hero', 'the same dunk from under the basket, 0.3x, the ball goes in on the first beat of a bar', 'O5', 'flight', 'contact', 'line', 'angle', 'replay'))
     F.layer('replay', 53.15, 57.9)
-    F.shot('above', 58, 63, play='gev2-zone23', time=real(58, 63, 'wing.release-0.55'), cam=Look(['O1:core', 'O2:core', 'O3:core', 'O4:core', 'O5', 'X1', 'X2', 'X4', 'X5', 'ball'], yaw=(-96, -82), pitch=(24, 34), fov=38, tall=0.78, wide=0.92, at=(0.5, 0.45), calm=1.0), **SOCIAL,
+    F.shot('above', 58, 63, play='gev2-zone23', time=real(58, 63, 'wing.release-0.55'), cam=Look(['O1:core', 'O2:core', 'O3:core', 'O4:core', 'O5', 'X1', 'X2', 'X4', 'X5', 'ball'], yaw=(-96, -82), pitch=(24, 34), fov=38, tall=0.78, wide=0.92, at=(0.5, 0.415), calm=1.0), **SOCIAL,
            judge=note('aerial', 'one pass and the whole zone moves', '', 'flight', 'line', 'angle', 'size', 'refs'))
 
 
@@ -174,7 +174,7 @@ def one_possession():
     rot = 'gev2-rotation-b'
     t, net = Stage.get(rot).t, 78                             # the net moves on beat 78; the tactical shot ends in the moment in which the last one starts
     clock, (halt, on) = stop(67, 75, t('ADVANTAGE+0.08'), t('help.set+0.06'), t('shot.make') - (net - 75) * B)
-    F.shot('social', 63, 67, play=rot, time=real(63, 67, 'ADVANTAGE+0.08', 67), cam=Look(['O2', 'X2:core', 'ball'], yaw=(-36, -30), pitch=86, fov=38, tall=0.62, wide=0.73, at=(0.5, 0.42), calm=0.7, low=0.35), **SOCIAL,
+    F.shot('social', 63, 67, play=rot, time=real(63, 67, 'ADVANTAGE+0.08', 67), cam=Look(['O2', 'X2:core', 'ball'], yaw=(-36, -30), pitch=86, fov=38, tall=0.62, wide=0.73, at=(0.5, 0.46), calm=0.7, low=0.35), **SOCIAL,
            judge=note('action', 'the drive: he turns the hip of his man', 'O2 X2', 'line', 'angle'))
     drive = Look(['O2:core', 'X2:core', 'X4:core', 'O4:core', 'ball', 'rim'], yaw=(50, 56), pitch=62, fov=32, tall=0.60, wide=0.92, at=(0.5, 0.45), calm=1.0, hold=0.5)          # the drive, the help, the free man and the basket
     turn = Look(['O4:core', 'X3:core', 'O3:core', 'X4:core', 'ball'], yaw=(70, 76), pitch=62, fov=32, tall=0.60, wide=0.90, at=(0.5, 0.45), calm=1.0, hold=0.4)                    # two passes against the rotation
@@ -189,10 +189,11 @@ def one_possession():
 
 
 def labels():
-    """one quiet system: one or two words at the bottom left, always in the same place, one for every shot between the title and the possession"""
+    """one quiet system: one or two words on the left, one for every shot between the title and the possession: at the bottom, at the top only where feet would stand behind them"""
     L = [(FACES[0][0], 8, 'Face'), (FACES[1][0], 11, 'Skin'), ('O1', 14, 'Eyes up'), ('O1', 17, 'Jersey'), ('O1', 20, 'Shorts'), ('O1', 23, 'Shoes'), ('O1', 26, 'Leather'), ('O1', 29, 'Low dribble'), ('O2', 33, 'Crossover'), ('O1', 37, 'Shield'),
-         ('X1', 40, 'Slide'), ('O5', 43, 'Screen'), ('O2', 47, 'Skip pass'), ('O2', 49, 'Corner three')]
-    F.layer('lineup', 8.1, 52.9, num=False, px=66, y=0.73, scrim=False, items=[{'id': i, 'role': w, 'at': round(max(0.0, F.s(b - 8.1)), 4)} for i, b, w in L])
+         ('X1', 40, 'Slide'), ('O5', 43, 'Screen'), ('O2', 47, 'Skip pass')]
+    F.layer('lineup', 8.1, 48.95, num=False, px=66, y=0.73, scrim=False, items=[{'id': i, 'role': w, 'at': round(max(0.0, F.s(b - 8.1)), 4)} for i, b, w in L])
+    F.layer('lineup', 49.1, 52.9, num=False, px=66, y=0.135, scrim=False, items=[{'id': 'O2', 'role': 'Corner three', 'at': 0}])          # at the top where feet stand at the bottom left
     F.layer('lineup', 58.2, 62.8, num=False, px=66, y=0.762, scrim=False, items=[{'id': 'O1', 'role': 'From above', 'at': 0}])
     F.layer('lineup', 63.2, 69.0, num=False, px=66, y=0.135, scrim=False, items=[{'id': 'O2', 'role': 'Cinematic social', 'at': 0}, {'id': 'O2', 'role': 'Tactical professional', 'at': round(F.s(67 - 63.2), 4)}])
 
