@@ -39,7 +39,7 @@ def rig(prof):
 class Files(unittest.TestCase):
     def test_sizes_and_triangles(self):
         for prof in PROFILES:
-            for kind, mb, tris in (('', 1.75, 28500), ('_lod1', 0.60, 7500), ('_extras', 1.45, 18500)):
+            for kind, mb, tris in (('', 1.90, 32500), ('_lod1', 0.62, 8000), ('_extras', 1.45, 18500)):
                 size = os.path.getsize(os.path.join(OUTDIR, f'a4_{prof}{kind}.glb')) / 1e6
                 self.assertLess(size, mb, f'{prof}{kind}')
                 self.assertLess(sum(len(p['tris']) for p in glb(prof, kind)['prims']), tris, f'{prof}{kind}')

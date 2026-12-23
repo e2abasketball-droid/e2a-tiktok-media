@@ -148,9 +148,10 @@ const part = (g: THREE.BufferGeometry, p: number, arm = 0) => {
   q.setAttribute('arm', new THREE.BufferAttribute(new Float32Array(n).fill(arm), 1));
   return q;
 };
-const limb = (a: number[], b: number[], r0: number, r1: number, seg: number) => {
+/** open: no end caps, where both ends lie inside other parts */
+const limb = (a: number[], b: number[], r0: number, r1: number, seg: number, open = false) => {
   const A = new THREE.Vector3(...(a as [number, number, number])), B = new THREE.Vector3(...(b as [number, number, number]));
-  const g = new THREE.CylinderGeometry(r1, r0, A.distanceTo(B), seg, 1, false);
+  const g = new THREE.CylinderGeometry(r1, r0, A.distanceTo(B), seg, 1, open);
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()));
   g.translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2);
   return g;
@@ -168,11 +169,11 @@ const shoulders = (g: THREE.BufferGeometry, h: number) => {
 /** head and hair of a spectator with its centre at height y and depth z. Near ones have a jaw, ears and a nose, and their hair lies outside of the
  *  skull all round, so the hairline is a line and not the saw of two spheres that cut each other */
 const headParts = (y: number, z: number, lod: number) => {
-  const head = new THREE.SphereGeometry(0.105, lod ? 7 : 14, lod ? 5 : 11), hair = new THREE.SphereGeometry(0.113, lod ? 7 : 14, lod ? 4 : 7, 0, Math.PI * 2, 0, Math.PI * (lod ? 0.52 : 0.56));
+  const head = new THREE.SphereGeometry(0.105, lod ? 7 : 12, lod ? 5 : 10), hair = new THREE.SphereGeometry(0.113, lod ? 7 : 12, lod ? 4 : 6, 0, Math.PI * 2, 0, Math.PI * (lod ? 0.52 : 0.55));
   head.scale(0.86, 1.14, 0.98);
   hair.scale(lod ? 0.9 : 0.88, 1.08, lod ? 1.0 : 1.03);
-  hair.rotateX(lod ? -0.42 : -0.5);
-  hair.translate(0, 0.015, lod ? -0.017 : -0.004);
+  hair.rotateX(lod ? -0.42 : -0.72);
+  hair.translate(0, lod ? 0.015 : 0.012, lod ? -0.017 : -0.006);
   const L: THREE.BufferGeometry[] = [head];
   if (!lod) {
     const p = head.attributes.position as THREE.BufferAttribute;
@@ -180,8 +181,10 @@ const headParts = (y: number, z: number, lod: number) => {
       const t = Math.min(1, Math.max(0, -p.getY(i) / 0.12)), f = p.getZ(i) > 0 ? 1 : 0;                       // 0 at the eyes, 1 at the chin
       p.setXYZ(i, p.getX(i) * (1 - 0.30 * t * t), p.getY(i) * (1 - 0.05 * t), p.getZ(i) * (f ? 0.95 : 1 - 0.34 * t) + 0.013 * t * f);
     }
-    for (const k of [-1, 1]) L.push(new THREE.SphereGeometry(0.026, 6, 4).scale(0.45, 1.15, 0.8).translate(0.088 * k, -0.012, -0.008));
-    L.push(new THREE.ConeGeometry(0.017, 0.045, 4).rotateX(-0.28).translate(0, -0.022, 0.101));
+    for (const k of [-1, 1]) L.push(new THREE.SphereGeometry(0.026, 5, 3).scale(0.45, 1.15, 0.8).translate(0.088 * k, -0.012, -0.008));
+    const nose = new THREE.ConeGeometry(0.015, 0.046, 4).rotateX(-0.26).translate(0, -0.020, 0.098), q = nose.attributes.position, m = nose.attributes.normal;
+    for (let i = 0; i < q.count; i++) { const v = new THREE.Vector3(q.getX(i) * 28, 0.1, 1).normalize(); m.setXYZ(i, v.x, v.y, v.z); }      // lit like the face it stands on
+    L.push(nose);
   }
   return [...L.map((g) => part(g.translate(0, y, z), 0, 10 + z)), part(hair.translate(0, y, z), 3, 10 + z)];
 };
@@ -197,12 +200,12 @@ const personGeometry = (pose: number, lod: number) => {
   torso.rotateX(Math.atan2(lean, 0.5));
   torso.translate(0, 0.72, lean * 0.45);
   L.push(part(torso, 1));
-  const neck = limb([0, 0.95, lean], [0, 1.08, lean + 0.02], 0.055, 0.05, s);
+  const neck = limb([0, 0.95, lean], [0, 1.08, lean + 0.02], 0.055, 0.05, s, true);
   if (!lod) L.push(part(neck, 0));
   L.push(...headParts(1.17, lean + 0.045, lod));
   for (const k of [-1, 1]) {
     L.push(part(limb([0.09 * k, 0.5, 0.02], [0.125 * k, 0.5, 0.44], 0.088, 0.062, s), 2));
-    L.push(part(limb([0.125 * k, 0.5, 0.43], [0.13 * k, 0.09, 0.42], 0.058, 0.044, s), 2));
+    L.push(part(limb([0.125 * k, 0.5, 0.43], [0.13 * k, 0.09, 0.42], 0.058, 0.044, s, !lod), 2));
     if (!lod) { const f = new THREE.BoxGeometry(0.085, 0.07, 0.25); f.translate(0.13 * k, 0.045, 0.49); L.push(part(f, 4)); }
     const S = [0.168 * k, sh[1] - 0.035, sh[2]];
     const [E, H] = pose === 1 ? [[0.17 * k, 0.6, 0.36], [0.03 * k, 0.72, 0.5]] // leaning on the knees, hands together
@@ -212,8 +215,9 @@ const personGeometry = (pose: number, lod: number) => {
             : pose === 5 ? [[0.26 * k, 0.72, 0.08], [-0.06 * k, 0.77 + 0.03 * k, 0.21]] // arms crossed
               : [[0.245 * k, 0.7, 0.1], [0.12 * k, 0.58, 0.33]]; // hands on the lap
     const arm = pose === 3 || pose === 2 || (pose === 4 && k > 0) ? k : 0;
-    L.push(part(limb(S, E, 0.055, 0.045, s), 1));
-    L.push(part(limb(E, H, lod ? 0.04 : 0.043, 0.032, s), 0.25, arm));
+    if (lod) L.push(part(limb(S, E, 0.055, 0.045, s), 1));
+    else { const M = S.map((v, i) => v + 0.6 * (E[i] - v)); L.push(part(limb(S, M, 0.057, 0.055, s), 1), part(limb(M, E, 0.043, 0.041, s, true), 0.25)); }      // a short sleeve ends above the elbow
+    L.push(part(limb(E, H, lod ? 0.04 : 0.043, 0.032, s, !lod), 0.25, arm));
     if (!lod) L.push(part(hand(E, H), 0, arm));
   }
   const g = mergeGeometries(L, false)!;
