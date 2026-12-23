@@ -5,6 +5,9 @@ import * as THREE from 'three';
 export type Kit = {jersey: string; side: string; trim: string; number: string; outline: string; shorts: string; stripe: string; sock: string; shoe: string; shoeAccent: string; sole: string; word?: string};
 export const KITS = {
   navy: {jersey: '#12264F', side: '#C9A24D', trim: '#C9A24D', number: '#FFFFFF', outline: '#0A1733', shorts: '#12264F', stripe: '#C9A24D', sock: '#F3F1EC', shoe: '#F5F4F0', shoeAccent: '#C9A24D', sole: '#E9E4D8', word: 'E2A'},
+  /** V3 (reel, round 2): navy in the brand's own navy #0B1C3D. In the socialV21 reel views it stands further off the blue paint (legibility.py, 3 wide frames:
+   *  worst patch dE +1.3 to +4.0, on dark floor +0.5 to +3.3, greyscale on dark +0.9 to +2.6) and nothing is crushed. Not the default: not measured in the other styles */
+  navyBrand: {jersey: '#0B1C3D', side: '#C9A24D', trim: '#C9A24D', number: '#FFFFFF', outline: '#0A1733', shorts: '#0B1C3D', stripe: '#C9A24D', sock: '#F3F1EC', shoe: '#F5F4F0', shoeAccent: '#C9A24D', sole: '#E9E4D8', word: 'E2A'},
   white: {jersey: '#F2F3F5', side: '#12264F', trim: '#12264F', number: '#12264F', outline: '#F2F3F5', shorts: '#F2F3F5', stripe: '#12264F', sock: '#F3F1EC', shoe: '#1A2036', shoeAccent: '#C9A24D', sole: '#F0EEE8', word: 'E2A'},
   whiteGold: {jersey: '#F4F2EC', side: '#C9A24D', trim: '#C9A24D', number: '#0B1C3D', outline: '#C9A24D', shorts: '#F4F2EC', stripe: '#C9A24D', sock: '#F6F4EF', shoe: '#F7F6F2', shoeAccent: '#C9A24D', sole: '#D8C08A', word: 'E2A'},
   gold: {jersey: '#C99B3B', side: '#0B1C3D', trim: '#0B1C3D', number: '#0B1C3D', outline: '#F4E3B4', shorts: '#C99B3B', stripe: '#0B1C3D', sock: '#0B1C3D', shoe: '#F4F2EC', shoeAccent: '#C9A24D', sole: '#0B1C3D', word: 'E2A'},

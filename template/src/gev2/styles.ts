@@ -15,7 +15,9 @@ export type Style = {name: string; court: CourtCfg; arena: ArenaName | ArenaCfg;
   /** default lens when the spec has no focus keys: background falls off, players within `range` metres stay sharp */
   dof?: {aperture: number; range: number};
   /** softness of everything outside the court (radius in screen widths); default 0.0045 in arenas with stands, 0 elsewhere */
-  stands?: number};
+  stands?: number;
+  /** V3, 0..1 (default 0): the softness of the stands grows when they are nearer than 10 m to the lens (post.ts STANDS; E07, near crowd that reads as dolls) */
+  standsNear?: number};
 // paint is lit by a warm key: the pigment is bluer and lighter than the brand navy so that it READS as #0B1C3D on screen
 const NAVY = '#07355F', DEEP = '#052A4C', GOLD = '#C9A24D';
 /** the E2A court, the same design in every final direction: gold inlay, motto tone on tone in the paint, darker boards behind the arc, logos */
@@ -70,6 +72,10 @@ export const STYLES = {
   /** V3 · LIGHTING F, Hybrid (the choice): Cinematic Social's court, house and warm identity, an even floor and the overlay palette of Tactical Professional */
   hybridV3: {name: 'E2A Hybrid V3', dof: {aperture: 0.08, range: 7}, arena: 'gameHall', light: 'hybridV3', grade: 'hybridV3', kits: {O: 'navy', X: 'white'}, palette: {...PALETTE, attack: '#F5B93A'}, stands: 0.0075,
     court: {...E2A_COURT, wood: 'courtMaple', key: '#154571', apron: DEEP, circle: '#154571', surround: '#16233F', halo: 0.5, boards: {width: 0.95, hue: 0.45}, varnish: {lobe: 0.11, sheen: 0.5, mirror: 0.9, cap: 0.28, fade: 0.75, paint: 0.48}, proj: {gain: 1.65, under: 0.72}}},
+  /** V3 round 2 · Tactical V3 (opt-in, for wide teaching views with a white attack): tacticalV21 with light `tacticalV3` (players lit a step more than the floor), the warm courtMaple boards and
+   *  the paint one step lighter (#285A88) so that navy defenders in the zone keep a silhouette. Reel wide views: phone (45 %) contrast of the weaker team +2.5..+4.3 dE (EXPERIMENT_LOG_V3_LIGHT L3-20) */
+  tacticalV3: {name: 'E2A Tactical V3', arena: 'teachingHall', light: 'tacticalV3', grade: 'tacticalV21', kits: {O: 'navy', X: 'white'}, palette: {...PALETTE, attack: '#F5B93A'}, stands: 0.0092,
+    court: {...E2A_COURT, wood: 'courtMaple', line: '#FFFFFF', key: '#285A88', apron: '#17406A', circle: '#285A88', surround: '#24365A', halo: 0.5, boards: {width: 0.95, hue: 0.35}, identity: {inlay: GOLD, motto: 0.1, stain: 0.09}, varnish: {lobe: 0.2, sheen: 0.25, mirror: 0.6, cap: 0.25, fade: 0.6, paint: 0.4}, proj: {gain: 1.5, under: 0.8}}},
 } satisfies Record<string, Style>;
 export type StyleName = keyof typeof STYLES;
 /** the owner's six lighting proposals (V3, section 23) as style names. B, C and E are V2/V2.1 styles that already were that proposal; A, D and F are new in V3 */

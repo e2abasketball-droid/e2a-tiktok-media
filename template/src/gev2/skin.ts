@@ -53,11 +53,20 @@ export const SKIN_ZONES = (o: SkinLook) => (o.zones > 0 ? /* glsl */ `
         float nose = 1.0 - smoothstep(0.012, 0.030, distance(b, vec3(0.0, 1.925, 0.188))), brow = smoothstep(1.990, 2.010, b.y) * smoothstep(2.085, 2.060, b.y) * smoothstep(0.120, 0.140, b.z) * smoothstep(0.065, 0.045, b.x);
         float cheek = 1.0 - smoothstep(0.012, 0.032, distance(b, vec3(0.048, 1.930, 0.148))), ear = smoothstep(0.072, 0.084, b.x) * step(1.89, b.y) * smoothstep(0.10, 0.06, b.z);
         float top = 1.0 - smoothstep(0.04, 0.10, distance(b.xy, vec2(0.165, 1.725)));
-        e2aWet = ${n3(o.zones)} * max(max(nose, brow), 0.8 * top); e2aBlood = ${n3(o.zones)} * max(max(0.8 * nose, cheek), 0.9 * ear); }` : '');
+        e2aWet = ${n3(o.zones)} * max(max(nose, brow), 0.8 * top); e2aBlood = ${n3(o.zones)} * max(max(0.8 * nose, cheek), 0.9 * ear); }${LIP.k > 0 ? `
+      float e2aLip, e2aSeam, e2aLow;
+      { float du = vMapUv.x - ${LIP_UV[0].toFixed(4)}, dv = abs(vMapUv.y - ${LIP_UV[1].toFixed(4)}) / 0.0188, env = sqrt(max(0.0, 1.0 - dv * dv)), side = 1.0 - smoothstep(0.88, 1.04, dv);
+        e2aLip = ${n3(LIP.k * o.zones)} * smoothstep(-0.0063 * env - 0.0008, -0.0063 * env + 0.0010, du) * (1.0 - smoothstep(0.0165 * env - 0.0030, 0.0165 * env + 0.0010, du)) * side;
+        e2aSeam = ${n3(LIP.k * o.zones)} * exp(-du * du / 1.0e-6) * (1.0 - smoothstep(0.75, 1.0, dv)); e2aLow = step(0.0, du); }` : ''}` : '');
 /** V3 `zones` in the paint (after SKIN_PAINT): redder blood, 6 % at most on light skin and a third of it on deep skin */
-export const SKIN_BLOOD = (o: SkinLook) => (o.zones > 0 ? 'diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.955, 0.94), e2aBlood * (1.0 - 0.65 * uDeep) * (1.0 - e2aHair));' : '');
+export const SKIN_BLOOD = (o: SkinLook) => (o.zones > 0 ? 'diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.955, 0.94), e2aBlood * (1.0 - 0.65 * uDeep) * (1.0 - e2aHair));' + (LIP.k > 0 ? `
+      { float l = e2aLip * (1.0 - e2aHair); diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.86, 0.64, 0.63), vec3(0.70, 0.56, 0.60), uDeep) * mix(0.78, 1.0, e2aLow), l) * (1.0 - 0.55 * e2aSeam * (1.0 - e2aHair)); }` : '') : '');
+/** V3 lips (face close-ups): the red of the lips, the upper one a little darker, a dark seam between them and a moist lower lip, found by uv (same layout on
+ *  every body; centre of the seam = LIPS of hair.ts). Needs zones; k 0 = V2.1 */
+export const LIP = {k: 1};
+const LIP_UV = [0.9031, 0.5168];
 /** V3 `zones` in the gloss: drier off the wet zones (+0.09 roughness, +0.04 on deep skin), the damp patches only inside them */
-export const SKIN_DRY = (o: SkinLook) => (o.zones > 0 ? `roughnessFactor = mix(min(1.0, roughnessFactor + ${n3(0.09 * o.zones)} * (1.0 - 0.55 * uDeep)), roughnessFactor, e2aWet);` : '');      // deep skin lives on its highlights: half as dry, or the face sinks
+export const SKIN_DRY = (o: SkinLook) => (o.zones > 0 ? `roughnessFactor = mix(min(1.0, roughnessFactor + ${n3(0.09 * o.zones)} * (1.0 - 0.55 * uDeep)), roughnessFactor, e2aWet);${LIP.k > 0 ? ' roughnessFactor = mix(roughnessFactor, 0.55 * roughnessFactor, e2aLip * mix(0.4, 1.0, e2aLow) * (1.0 - e2aHair));' : ''}` : '');      // deep skin lives on its highlights: half as dry, or the face sinks
 /** declarations: e2aForm = normal before the fine relief, e2aThin = 1 where the body is thin enough for light from behind */
 export const SKIN_PARS = /* glsl */ `
   vec3 e2aForm = vec3(0.0, 0.0, 1.0); float e2aThin = 0.0;

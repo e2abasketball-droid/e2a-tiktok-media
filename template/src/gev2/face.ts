@@ -36,6 +36,8 @@ export const eyeU = (eyes: THREE.BufferGeometry | undefined, iris: IrisName, mor
 const LID_UV = '0.8285, 0.4853';
 /** albedo of the white of the eye: least (dark skin) and most (light skin). In between it is a tenth lighter than the skin of the lid. V2.1 round 1 had 0.55 for everybody: on brown skin three times the skin */
 const WHITE = [0.115, 0.36];
+/** V3: glint 1 = the window of light on the cornea a little brighter, and wider from far (where the eye is a few pixels), so the eye still reads as wet and alive; 0 = V2.1 */
+export const EYE = {glint: 1};
 export const eyeMaterial = (U: EyeU) => {
   const m = new THREE.MeshPhysicalMaterial({color: '#ffffff', roughness: 0.30, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.07, specularIntensity: 0.3});
   return patch(m, 'eyeA4v21', (sh: Shader) => {
@@ -73,7 +75,7 @@ export const eyeMaterial = (U: EyeU) => {
       `);
     f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n      material.clearcoat *= wet * mix(0.30, 1.0, smoothstep(0.2, 2.2, under)) * (0.55 - 0.40 * far);');
     f = rep(f, '#include <opaque_fragment>', `{ vec3 lit = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) / max(diffuseColor.rgb, vec3(0.05)), nE = normalize(normal + 0.115 * (vEx * t.x + vEy * t.y) / max(length(vEx), 1e-6) * dome);
-        float c = dot(nE, normalize(normalize(vViewPosition) + normalize(vec3(-0.42, 0.40, 0.82)))); outgoingLight += lit * wet * 0.55 * (1.0 - 0.5 * far) * smoothstep(0.9915, 0.9962, c); }                           // one soft window of light on the cornea, as bright as the light he stands in
+        float c = dot(nE, normalize(normalize(vViewPosition) + normalize(vec3(-0.42, 0.40, 0.82)))); outgoingLight += lit * wet * ${EYE.glint ? '0.90 * (1.0 - 0.15 * far) * smoothstep(0.9870 - 0.0090 * far, 0.9945 - 0.0045 * far, c)' : '0.55 * (1.0 - 0.5 * far) * smoothstep(0.9915, 0.9962, c)'}; }                           // one soft window of light on the cornea, as bright as the light he stands in
       #include <opaque_fragment>`);
     sh.fragmentShader = f;
   });
@@ -91,21 +93,60 @@ export const NOSE_VERT = /* glsl */ `
     transformed.x *= 1.0 + NOSE_GAIN * uNose.x * w; transformed.z += 0.001 * NOSE_GAIN * uNose.y * tip; transformed.y -= 0.001 * NOSE_GAIN * uNose.z * tip; }`;
 
 // ---------------------------------------------------------------- the inside of the mouth
-/** the heads are hollow: what shows between the lips when he breathes through the mouth is this small arch, dark with the edge of the upper teeth */
+/** V3: what shows between the lips. teeth 1 = upper teeth one by one (incisors, laterals, canines, premolars, with a dark seam between them and a
+ *  scalloped, slightly grey edge), gum above them, a dim lower row set back and a dark tongue; 0 = V2.1 (a dark arch with one light band) */
+export const MOUTH = {teeth: 1};
+/** the seams between the upper teeth along the arch, metres from the middle (central incisor 8.5 mm, lateral 6.5, canine 7.5, premolars) */
+const SEAMS = [0, 0.0085, 0.0150, 0.0222, 0.0290];
+/** the heads are hollow: what shows between the lips when he breathes through the mouth is this small arch */
 export const growMouth = (body: THREE.SkinnedMesh, morph: Record<string, number>) => {
   const g = body.geometry, P = g.attributes.position, UV = g.attributes.uv, MP = g.morphAttributes.position ?? [], D = body.morphTargetDictionary ?? {}, c = new THREE.Vector3(), bone = body.skeleton.bones.findIndex((b) => b.name === 'head');
   let k = 0, near = 1;
   for (let i = 0; i < P.count; i++) { const d = Math.hypot(UV.getX(i) - LIPS[0], UV.getY(i) - LIPS[1]); if (d < near) { near = d; k = i; } }
   c.fromBufferAttribute(P, k);
   for (const [n, w] of Object.entries(morph)) if (w && D[n] !== undefined) c.addScaledVector(new THREE.Vector3().fromBufferAttribute(MP[D[n]], k), w);
-  const p: number[] = [], col: number[] = [], nor: number[] = [], idx: number[] = [], Y = [0.010, 0.0012, 0.0004, -0.014], N = 9;
-  for (let j = 0; j < Y.length; j++) for (let i = 0; i < N; i++) { const x = ((i / (N - 1)) * 2 - 1) * 0.0265, t = j < 2 ? 1 - 0.75 * Math.abs(x) / 0.0265 : 0; p.push(c.x + x, c.y + Y[j], c.z - 0.0105 - 16 * x * x - (j === 3 ? 0.004 : 0)); nor.push(x * 30, 0, 1); col.push(0.02 + 0.30 * t, 0.007 + 0.28 * t, 0.006 + 0.235 * t); }
-  for (let j = 0; j + 1 < Y.length; j++) for (let i = 0; i + 1 < N; i++) { const a = j * N + i; idx.push(a, a + N, a + 1, a + 1, a + N, a + N + 1); }
+  const p: number[] = [], col: number[] = [], nor: number[] = [], idx: number[] = [], W = 0.0265;
+  let N: number;
+  if (!MOUTH.teeth) {
+    const Y = [0.010, 0.0012, 0.0004, -0.014]; N = 9;
+    for (let j = 0; j < Y.length; j++) for (let i = 0; i < N; i++) { const x = ((i / (N - 1)) * 2 - 1) * W, t = j < 2 ? 1 - 0.75 * Math.abs(x) / W : 0; p.push(c.x + x, c.y + Y[j], c.z - 0.0105 - 16 * x * x - (j === 3 ? 0.004 : 0)); nor.push(x * 30, 0, 1); col.push(0.02 + 0.30 * t, 0.007 + 0.28 * t, 0.006 + 0.235 * t); }
+    for (let j = 0; j + 1 < Y.length; j++) for (let i = 0; i + 1 < N; i++) { const a = j * N + i; idx.push(a, a + N, a + 1, a + 1, a + N, a + N + 1); }
+  } else {
+    // columns: every seam twice (0.35 mm each side, dark), the middle of each tooth once (its lowest point)
+    const xs: [number, number][] = [];                                       // [x, 1 = middle of a tooth, 0 = seam]
+    for (let s = 0; s < SEAMS.length; s++) {
+      if (s) { xs.push([SEAMS[s] - 0.00035, 0]); }
+      xs.push([SEAMS[s] + (s ? 0.00035 : 0), 0]);
+      if (s + 1 < SEAMS.length) xs.push([(SEAMS[s] + SEAMS[s + 1]) / 2, 1]);
+    }
+    xs.push([W, 0]);
+    const cols = [...xs.slice(1).map(([x, m]) => [-x, m] as [number, number]).reverse(), ...xs];
+    N = cols.length;
+    // rows, top to bottom: gum, top of the teeth, body, edge (lower in the middle of a tooth), dark gap, lower teeth (set back), tongue
+    type Row = {y: number; ym?: number; z: number; rgb: [number, number, number]; seam: number};
+    const R: Row[] = [
+      {y: 0.0110, z: -0.0030, rgb: [0.16, 0.045, 0.045], seam: 1},
+      {y: 0.0050, z: 0, rgb: [0.40, 0.36, 0.29], seam: 0.55},
+      {y: 0.0006, z: 0, rgb: [0.46, 0.44, 0.38], seam: 0.65},
+      {y: -0.0002, ym: -0.0009, z: 0.0002, rgb: [0.30, 0.30, 0.29], seam: 0.50},
+      {y: -0.0016, z: -0.0010, rgb: [0.012, 0.006, 0.005], seam: 1},
+      {y: -0.0042, z: -0.0030, rgb: [0.17, 0.16, 0.14], seam: 0.40},
+      {y: -0.0090, z: -0.0035, rgb: [0.10, 0.09, 0.08], seam: 0.6},
+      {y: -0.0160, z: -0.0080, rgb: [0.035, 0.010, 0.010], seam: 1},
+    ];
+    for (const r of R) for (const [x, mid] of cols) {
+      const ax = Math.abs(x), side = 1 - 0.70 * Math.min(1, ax / W) ** 1.3, seamD = mid ? 1 : r.seam;              // darker towards the corners: the cheeks shade them
+      const y = mid && r.ym !== undefined ? r.ym : r.y;
+      p.push(c.x + x, c.y + y, c.z - 0.0105 - 16 * x * x + r.z); nor.push(x * 30, 0, 1);
+      col.push(r.rgb[0] * side * seamD, r.rgb[1] * side * seamD, r.rgb[2] * side * seamD);
+    }
+    for (let j = 0; j + 1 < R.length; j++) for (let i = 0; i + 1 < N; i++) { const a = j * N + i; idx.push(a, a + N, a + 1, a + 1, a + N, a + N + 1); }
+  }
   const q = new THREE.BufferGeometry(), f = (a: number[], n: number) => new THREE.BufferAttribute(new Float32Array(a), n), n = p.length / 3;
   q.setAttribute('position', f(p, 3)); q.setAttribute('normal', f(nor, 3)); q.setAttribute('color', f(col, 3)); q.setAttribute('uv', f(new Array(n * 2).fill(0), 2));
   q.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(new Array(n).fill([bone, 0, 0, 0]).flat()), 4)); q.setAttribute('skinWeight', f(new Array(n).fill([1, 0, 0, 0]).flat(), 4));
   q.setIndex(idx);
-  const m = new THREE.SkinnedMesh(q, patch(new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: 0.45, specularIntensity: 0.3}), 'other|E2A_mouth'));
+  const m = new THREE.SkinnedMesh(q, patch(new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: MOUTH.teeth ? 0.32 : 0.45, specularIntensity: 0.3}), 'other|E2A_mouth'));
   m.name = 'E2A_Mouth'; m.material.name = 'E2A_mouth'; m.receiveShadow = true; m.frustumCulled = false;
   m.position.copy(body.position); m.quaternion.copy(body.quaternion); m.scale.copy(body.scale);
   m.bind(body.skeleton, body.bindMatrix);
@@ -150,7 +191,7 @@ const targetAt = (a: Anim, id: string, t: number): V3 | null => {
   if (holder === id) {
     if (next) return next[2] && next[2] !== id && a.players[next[2]].team === mine ? eyesOf(a, next[2], Math.min(a.duration, next[0] + 0.25)) : RIM;       // the pass to where the mate will be, the shot to the rim
     const man = near(a, id, t, true), mate = Object.keys(a.players).filter((q) => q !== id && a.players[q].team === mine);
-    if (man.id && man.d < 2.6 && r < 0.45) return eyesOf(a, man.id, t);
+    if (man.id && man.d < 2.6 && r < (GAZE.spread ? GAZE.man : 0.45)) return eyesOf(a, man.id, t);          // V3: the man in front of him more often (a duel, the hook of a reel)
     return r < 0.75 || !mate.length ? [RIM[0], RIM[1], 2.4] : eyesOf(a, mate[k % mate.length], t);                                                            // head up: the rim, a mate; never the dribble
   }
   if (flight || !holder) {                                      // the ball is in the air
@@ -174,7 +215,7 @@ const targetAt = (a: Anim, id: string, t: number): V3 | null => {
 };
 /** V3 gaze (owner, section 13: "avoid that all look in the same direction at the same time"). spread 0 = V2.1; lag = the slowest reaction of a player to the ball (s),
  *  each player has his own between 0.25 and 1 of it; near = within this distance of the ball in flight everybody follows it (m) */
-export const GAZE = {spread: 1, lag: 0.24, near: 4.5};
+export const GAZE = {spread: 1, lag: 0.24, near: 4.5, /** share of the time a ball handler with a man within 2.6 m looks at him (V2.1 0.45) */ man: 0.6};
 /** this player's own reaction time: his eyes reach a new target late by this much */
 const lagOf = (id: string) => (GAZE.spread ? GAZE.lag * (0.25 + 0.75 * rnd(hash(id) ^ 0x7a11, 11)) : 0);
 const blinkAt = (a: Anim, id: string, t: number) => {
