@@ -225,9 +225,10 @@ The last line was taken with both bundles in turn (now, first, now) while seven 
 
 ## Proof images
 All from the real engine (tier `PRODUCTION`, `engine_shots.py`), in `docs/graphics-engine-v2/athletes/`:
-(`02`, `03`, `04` and `06` are rendered with the final state. `01` and `05` are older than the last small changes: `01` still has the
-light palms with an edge at the wrist and a little more gloss; `05` still has the round elastic at the waist and the stronger
-shading that made white shorts look stained. The final waist and arm hole close-ups were not rendered again.)
+(`02` and `04` show the final state, `06` the state before the last repair of strap and hem, which cannot be seen at that size. `03` and `05` are a little older:
+new shoe, but before the repair of hairline, socks, strap and hem. `01` is the oldest: its lower row still has the light palms with an edge at the wrist and a
+little more gloss, and it is cut above the old shoes. In `../edit/world_type.jpg` the small shoes are softened, because that sheet is older than the E2A
+shoe; `edit_sheets.py world` renders it again.)
 
 - `01_hands_before_now.jpg`: relaxed, dribble, hold, follow-through, defence; first build above, now below, same frames and cameras
 - `02_characters.jpg`: c1 to c12, whole body and portrait, front three-quarter
