@@ -1,5 +1,7 @@
 """Helpers shared by the pieces of tools/gev2/pieces/: a play with its marks and events, time maps through musical beats, the camera solver, sheets.
 Additive file: every piece may add a function here, nobody changes what another piece uses. Pure functions of the play files, no random numbers."""
+import array
+import base64
 import json
 import math
 import os
@@ -57,6 +59,19 @@ class Play:
     @property
     def finish(self):
         return next((f for f in reversed(self.flights) if f['type'] != 'pass'), None)
+
+    @property
+    def made(self):
+        """play second at which the last shot really falls through the ring in the baked animation (the ball work times a flight by its physics, up to 0.15 s off the mark of the
+        play file); without an animation file: the mark"""
+        m = self.marks.get('finish.make', self.marks.get('shot.make', self.finish['t1']))
+        f = pathlib.Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')) / f'{self.id}.anim.json'
+        if not f.exists():
+            return m
+        d = json.loads(f.read_text())
+        q = array.array('f', base64.b64decode(d['ball']['pos']))[2::3]
+        down = [i + (q[i] - 3.05) / (q[i] - q[i + 1]) for i in range(int((m - 0.3) * d['fps']), min(len(q) - 1, int((m + 0.4) * d['fps']))) if q[i] >= 3.05 > q[i + 1]]
+        return round(down[0] / d['fps'], 3) if down else m
 
     @property
     def last_pass(self):

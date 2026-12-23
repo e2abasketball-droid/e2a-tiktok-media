@@ -75,6 +75,7 @@ if (cmd === 'presets') {
       if (!e) throw new Error(`no event "${v.event}" in ${st.play.id}`);
       const F = V.effect(v.effect), o = {clip: v.clip as [number, number], play: st.play, intel: st.intel!, words: v.words !== false, frozen: v.frozen}, b = V.join(F.build(e, o), {calm: v.calm === false ? [] : V.calmFor(F, e, o, v.calm)}), beat = v.beat ?? `${i}-${v.effect}`;
       if (v.args) for (const x of [...b.floor, ...b.fx]) if (!v.on || v.on.includes((x as any).painter ?? (x as any).fx)) (x as any).args = {...(x as any).args, ...v.args};
+      if (v.light) for (const x of b.calm) x.players = [...new Set([...(x.players ?? []), ...v.light])];     // more players who stay lit while the rest calms down
       if (v.label) b.labels = b.labels.map((x, k) => ({...x, ...(Array.isArray(v.label) ? v.label[k] ?? {} : v.label)}));
       for (const l of [b.floor, b.fx, b.labels, b.calm]) for (const x of l) (x as any).beat = beat;
       return b;

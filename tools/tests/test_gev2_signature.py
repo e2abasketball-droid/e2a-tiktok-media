@@ -36,8 +36,7 @@ class Recipe(unittest.TestCase):
             self.assertTrue(15 <= at <= 18.5, f'{pid}: {at} s')
             for i in (1, 2, 3, 5, 6):                                              # hard cuts on a beat
                 self.assertAlmostEqual(start[i] / BEAT, round(start[i] / BEAT), 5, f'cut {i} at {start[i]}')
-            make = p.marks.get('finish.make', p.marks.get('shot.make', p.finish['t1']))
-            clip = next(c for c, t in S[4]['time'] if abs(t - make) < 0.002)
+            clip = next(c for c, t in S[4]['time'] if abs(t - p.made) < 0.002)
             self.assertAlmostEqual(start[4] + clip + E['audio'][0]['from'], 16.0, 2, 'the make falls on the climax of the music')
             for s in S[:6]:                                                        # time never runs backwards inside a shot
                 self.assertTrue(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(s['time'], s['time'][1:])), (pid, s['time']))
