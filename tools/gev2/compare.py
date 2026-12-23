@@ -71,10 +71,10 @@ def old_bundle(ref=OLD_REF):
 
 def old_episode(shots, env='game', look=LOOK2, **more):
     """shots = [{play, seconds, time: [[clip, play], ...], camera, ov3?, screen?}] in the format of the production generators (lm2_lib.episode)."""
-    at, out, plays = 0.0, [], {}
+    at, out, plays = 0.0, [], {}      # 'at' is cut, not rounded: rounded up, the first frame would still belong to the shot before
     for i, s in enumerate(shots):
         plays[s['play']] = dict(play(s['play']), look2=look)
-        out.append({'id': f's{i}', 'at': r3(at), 'name': f's{i}', 'play': s['play'], 'remap': [[r3(a), r3(b)] for a, b in s['time']], 'camera': s['camera'],
+        out.append({'id': f's{i}', 'at': math.floor(at * 1e4) / 1e4, 'name': f's{i}', 'play': s['play'], 'remap': [[r3(a), r3(b)] for a, b in s['time']], 'camera': s['camera'],
                     'ov3': s.get('ov3', []), 'screen': s.get('screen', []), 'sfx': []})
         at += s['seconds']
     ep = {'id': 'compare', 'title': 'compare', 'fps': 30, 'voice': 'lm/silence.mp3', 'tail': 0.0, 'autoSfx': False, 'pinV2': True, 'env': env, 'athleteRenderer': 'v33',
@@ -117,7 +117,7 @@ def pair(ids, z=0.98, window=0.9):
 PLATES = {      # 'seconds' of the old engine; keys after that belong to the new shot that goes on (tools/gev2/pieces/before_after.py)
     'spain-wide': {'play': 'gev2-spain', 'seconds': 2.0, 'time': [[0, 1.95], [2, 3.7]], 'what': 'the two screens (contacts at 2.34 and 3.08), elevated camera, basket up',
                    'camera': [{'at': 0, 'rig': orbit([-0.45, 6.6, 0.9], 13.4, 57, 18, 36)}, {'at': 2, 'rig': orbit([-1.55, 6.1, 0.9], 12.9, 57, 12, 36), 'ease': 'inOut'}],
-                   'on': {'time': [[2.667, 4.283], [3.934, 5.6]], 'camera': [{'at': 3.934, 'rig': orbit([0.35, 3.6, 1.2], 13.2, 60, 6, 36), 'ease': 'inOut'}]}},
+                   'on': {'time': [[2.667, 4.283], [3.934, 5.6]], 'camera': [{'at': 3.934, 'rig': orbit([0.1, 2.9, 1.4], 12.2, 62, 5, 36), 'ease': 'inOut'}]}},
     'iso-close': {'play': 'gev2-iso', 'seconds': 2.0, 'time': [[0, 1.35], [2, 3.25]], 'what': 'attack, crossover (2.29) and first defender beaten (3.06), medium camera from the side',
                   'camera': [{'at': 0, 'rig': orbit(pair(['O2', 'X2']), 7.0, 75, 118, 36)}, {'at': 2, 'rig': orbit(pair(['O2', 'X2']), 6.7, 75, 110, 36), 'ease': 'inOut'}],
                   'on': {'time': [[2.667, 3.883], [3.934, 4.74]], 'camera': [{'at': 3.934, 'rig': orbit(pair(['O2', 'X2', 'X4'], 1.5), 8.0, 79, 84, 36), 'ease': 'inOut'}]}},
