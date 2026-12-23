@@ -113,7 +113,7 @@ def plant_hit(rig, qc, hips, sc, feet, c, load, longest=4):
             th, sh, j, to = (IX[f'{x}.{s}'] for x in ('thigh', 'shin', 'foot', 'toe'))
             l1, l2 = [float(np.linalg.norm(rig.head[u] - rig.head[v])) * sc for u, v in ((th, sh), (sh, j))]
             m = 0
-            while m < min(need, 10 if sg < 0 else 5) and np.linalg.norm(P[at + sg * (m + 1), th] - P[at, j]) < 0.985 * (l1 + l2):
+            while m < min(need, 20 if sg < 0 else 12) and np.linalg.norm(P[at + sg * (m + 1), th] - P[at, j]) < 0.985 * (l1 + l2):
                 m += 1
             if m < 1:
                 continue
