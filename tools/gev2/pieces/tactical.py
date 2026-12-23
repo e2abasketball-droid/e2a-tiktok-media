@@ -369,8 +369,9 @@ class Piece:
         secs = [tick - 0.05, go + 0.05]
         side, = self.quiet(cam, time, secs, lambda r, t, side: seconds(s, r, t, s.shooter, 0.62, side), [(0,), (-30,), (30,), (-50,), (50,), (-90,), (90,)], 0.8)
         floor.append({'painter': 'contestClock', 'args': {'id': s.shooter, 'size': 0.62, 'side': side}, 'clip': secs, 'in': 0.1, 'out': 0.15})
-        # light: the hall goes down when time stops, the graphics carry the picture; it comes back with the shot
-        house = [{'at': 0}, {'at': fz - 0.1}, {'at': fz + 1.6 * b, 'key': 0.45, 'rim': 0.8, 'hall': 0.5}, {'at': ex + 4.8 * b, 'key': 0.45, 'rim': 0.8, 'hall': 0.5}, {'at': ex + 6.8 * b}]
+        # light: a little under full so that white words read on the pale floor; the hall goes down when time stops, the graphics carry the picture; full light comes with the shot
+        play, still = {'key': 0.8, 'rim': 0.95, 'hall': 0.85}, {'key': 0.45, 'rim': 0.8, 'hall': 0.5}
+        house = [{'at': 0, **play}, {'at': fz - 0.1, **play}, {'at': fz + 1.6 * b, **still}, {'at': ex + 4.8 * b, **still}, {'at': ex + 6.8 * b, 'key': 0.95, 'rim': 1, 'hall': 1}]
         return {'floor': floor, 'fx': fx, 'house': house}
 
     def recap(self):
