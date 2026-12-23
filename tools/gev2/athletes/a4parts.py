@@ -100,6 +100,51 @@ def interior_dir(loop, T, V):
     return D / np.maximum(np.linalg.norm(D, axis=1, keepdims=True), 1e-9)
 
 
+def hem_band(lp, V, T, N, inn, s, wd, lod):
+    """hem trim cut out of the cloth's own triangles between the edge lp (s = 0) and the line s = wd (s = metres from the edge, per vertex), lifted
+    2 mm: a fold of the cloth can never come through it. Rolls round the edge and closes inside. Returns Q, T, UV, src like ribbon()"""
+    side = np.sign(V[lp][:, 0].mean()); F = T[(s[T].min(1) < wd) & (np.sign(V[T][:, :, 0].mean(1)) == side)]
+    ids, rows, tri, cut = {}, [], [], []
+
+    def vert(key, row):
+        if key not in ids:
+            ids[key] = len(rows); rows.append(row)
+        return ids[key]
+    for t in F:
+        poly, on = [], []
+        for a, b in zip(t, np.roll(t, -1)):
+            if s[a] <= wd:
+                poly.append(vert((a, a), ((a, 1.0),)))
+            if (s[a] - wd) * (s[b] - wd) < 0:
+                i, j = min(a, b), max(a, b); u = (wd - s[i]) / (s[j] - s[i]); k = vert((i, j), ((i, 1 - u), (j, u))); poly.append(k); on.append(k)
+        tri += [(poly[0], poly[i], poly[i + 1]) for i in range(1, len(poly) - 1)]
+        if len(on) == 2:                                      # the cut runs from the point where the outline leaves the band to where it comes back
+            cut.append(tuple(on) if poly[(poly.index(on[0]) + 1) % len(poly)] == on[1] else tuple(on[::-1]))
+    n = len(rows); S = sp.csr_matrix(([w for r in rows for _, w in r], ([i for i, r in enumerate(rows) for _ in r], [v for r in rows for v, _ in r])), shape=(n, len(V)))
+    q, nn, d = S @ V, S @ N, S @ s; nn /= np.linalg.norm(nn, axis=1, keepdims=True); tri = np.array(tri); m = len(lp); h = np.array([ids[(v, v)] for v in lp])
+    I = inn.copy()
+    for _ in range(3):
+        I = I + 0.5 * (np.roll(I, 1, 0) + np.roll(I, -1, 0)); I /= np.linalg.norm(I, axis=1, keepdims=True)
+    up = 0.0021 if lod == '0' else 0.0022 - 0.0010 * np.clip(d / wd, 0, 1)
+    Q, SS, TT = [q + nn * (np.ones(n) * up)[:, None]], [S], [tri]
+    fw = np.array([(i, j) for i, j in zip(h, np.roll(h, -1))]); e = set(map(tuple, np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]).tolist()))
+    if tuple(fw[0]) not in e:                                 # along the edge in the sense of the triangles
+        fw = fw[:, ::-1]
+    pos = {k: i for i, k in enumerate(h)}
+    strip = lambda e_, a, b: [x for i, j in e_ for x in ((b[i], b[j], a[j]), (b[i], a[j], a[i]))]
+    ring = [{k: k for k in h}]; o = n
+    for along, off in ((-0.0010, 0.0002), (0.0005, -0.0018)) if lod == '0' else ((0.0008, -0.0020),):
+        Q.append(q[h] + I * along + nn[h] * off); SS.append(S[h]); ring.append({k: o + i for i, k in enumerate(h)}); TT.append(np.array(strip(fw, ring[-2], ring[-1]))); o += m
+    if lod == '0':
+        c = sorted({i for x in cut for i in x}); low = {k: o + i for i, k in enumerate(c)}; Q.append(q[c] - nn[c] * 0.0004); SS.append(S[c]); o += len(c)      # the step down to the cloth
+        TT.append(np.array(strip(cut, {k: k for k in c}, low)))
+        inside = np.setdiff1d(np.arange(n), h); at = {**{k: o + i for i, k in enumerate(inside)}, **ring[-1]}; Q.append(q[inside] - nn[inside] * 0.0026); SS.append(S[inside])
+        TT.append(np.array([[at[a], at[c_], at[b]] for a, b, c_ in tri]))
+    Q, SS = np.concatenate(Q), sp.vstack(SS).tocsr(); l = np.r_[0, np.cumsum(np.linalg.norm(np.roll(V[lp], -1, 0) - V[lp], axis=1))][:-1]
+    near = cKDTree(V[lp]).query(Q)[1]
+    return Q, np.concatenate(TT), np.stack([l[near], SS @ s], 1) / 0.05, SS
+
+
 def every(loop, k):
     return loop if k <= 1 else loop[::k]
 
@@ -170,11 +215,9 @@ def shorts_trims(p, H, b, lod):
             x.morph = {k: v * 0 for k, v in x.morph.items()}
             band.append(x)
         else:
-            wd = 0.020
-            pr = [(wd, 0.0006), (wd - 0.0012, 0.0020), (0.0016, 0.0024), (0.0002, 0.0018), (-0.0010, 0.0002), (0.0005, -0.0018), (wd, -0.0026)]
-            if lod == '1':
-                pr = [(wd, 0.0008), (0.0, 0.0022), (0.001, -0.002)]
-            Q, Tq, UV, src = ribbon(lp, V, N, I, pr, F=T)
+            v = p.UV[rep][:, 1]; e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); hem = np.abs(v - 1) < 1e-5; e = e[hem[e[:, 0]] != hem[e[:, 1]]]      # v of the pattern = 1 at the hem
+            k = np.percentile(np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1) / np.abs(v[e[:, 0]] - v[e[:, 1]]), 10)                                               # metres per v: the edges that run straight up
+            Q, Tq, UV, src = hem_band(lp, V, T, N, I, (1 - v) * k, 0.018, lod)
             out.append(follow('x', 'E2A_trim', p, rep, Q, Tq, UV, src))
     r = []
     if out:
@@ -274,205 +317,14 @@ def socks(b, t, V, Nb, W, corr, lod):
     return [merge('E2A_Socks', 'E2A_sock', out)]
 
 
-# ------------------------------------------------------------------------------------------------ basketball shoe (mid-top, own design)
-def _ell(p, c, r):
-    q = (p - np.array(c)) / np.array(r); k = np.linalg.norm(q, axis=-1); g = np.linalg.norm(q / np.array(r), axis=-1)
-    return k * (k - 1) / np.maximum(g, 1e-6)
-
-
-def _cone(p, a, b, ra, rb, sw=1.0):
-    a, b = np.array(a, float), np.array(b, float)
-    p = p * [1, sw, 1]; a = a * [1, sw, 1]; b = b * [1, sw, 1]
-    t = np.clip(((p - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
-    return np.linalg.norm(p - (a + t[..., None] * (b - a)), axis=-1) - (ra + (rb - ra) * t)
-
-
-def _smin(a, b, k):
-    h = np.clip(0.5 + 0.5 * (b - a) / k, 0, 1)
-    return b + (a - b) * h - k * h * (1 - h)
-
-
-def shoe_sdf(p):
-    """upper of the left shoe, cm: s forward from the heel, w lateral, h up"""
-    d = _ell(p, (27.6, -0.7, 3.6), (5.9, 4.7, 2.9))                                   # toe box
-    d = _smin(d, _ell(p, (22.0, 0.0, 3.9), (7.4, 5.5, 3.9)), 1.6)                     # ball of the foot
-    d = _smin(d, _cone(p, (20.0, -0.2, 5.0), (12.6, -0.1, 9.4), 2.9, 3.9), 2.2)       # instep / eyestay
-    d = _smin(d, _ell(p, (14.5, 0.2, 3.6), (9.0, 4.5, 4.6)), 1.8)                     # midfoot
-    d = _smin(d, _ell(p, (6.1, 0.0, 4.4), (5.7, 4.25, 6.2)), 1.8)                     # heel
-    q = (p - np.array([8.4, 0.0, 0.0])) / np.array([6.35, 4.55, 1.0])                  # shaft round the ankle
-    r = np.linalg.norm(q[..., :2], axis=-1)
-    shaft = np.maximum((r - 1) * 4.9, np.maximum(6.0 - p[..., 2], p[..., 2] - 22.0))
-    return _smin(d, shaft, 2.4)
-
-
-def hm(s):      # top of the midsole wall
-    return 3.0 - 0.75 * smo((s - 6) / 13) + 0.85 * smo((s - 27.5) / 5.5)
-
-
-def hb(s):      # bottom of the outsole: toe spring, rolled heel
-    return 1.7 * smo((s - 24.5) / 9.2) ** 1.3 + 0.7 * smo((2.6 - s) / 2.6)
-
-
-def ray_out(c, d, it=60, rmax=30):
-    r = np.zeros(len(c)) + 0.2
-    for _ in range(it):
-        v = shoe_sdf(c + d * r[:, None])
-        r = np.minimum(r + np.clip(-v, -1, 3) * 0.7, rmax)
-    return r
-
-
-def shoe_local(lod):
-    """one left shoe in cm: list of (kind, V, T, UV)"""
-    nr1, nr2, ns = (10, 12, 24) if lod == '0' else (5, 6, 12)
-    S = np.linspace(33.0, 15.5, nr1) if lod == '1' else 33.05 - 17.5 * (np.linspace(0, 1, nr1) ** 0.8)
-    rings = []
-    for s in S:
-        rings.append((np.array([s, -0.5 * smo((s - 20) / 9), 4.3 + 0.9 * smo((24 - s) / 9)]), np.array([0, 0, 1.0])))
-    for f in np.linspace(0, 1, nr2 + 1)[1:]:
-        a = math.radians(90) * f
-        c0, c1 = np.array([15.5, 0, 5.2]), np.array([8.4, 0, 14.6])
-        c = np.array([c0[0] + (c1[0] - c0[0]) * math.sin(a), 0, c0[2] + (c1[2] - c0[2]) * (1 - math.cos(a))])
-        rings.append((c, np.array([math.sin(a), 0, math.cos(a)])))
-    psi = np.linspace(0, 2 * np.pi, ns + 1)
-    P = []
-    for c, e in rings:
-        d = np.cos(psi)[:, None] * e + np.sin(psi)[:, None] * np.array([0, 1.0, 0])
-        r = ray_out(np.tile(c, (ns + 1, 1)), d)
-        P.append(c + d * r[:, None])
-    P = np.array(P)
-    # collar line: heel tab high, dips under the ankle bones, up to the tongue
-    top = P[-1]
-    k = np.cos(psi)
-    top[:, 2] = 14.3 + 1.3 * np.clip(-k, 0, 1) ** 2 + 0.7 * np.clip(k, 0, 1) - 1.0 * np.sin(psi) ** 2
-    P[-1] = top
-    P[-2, :, 2] = np.minimum(P[-2, :, 2], top[:, 2] - 0.8)
-    P[..., 2] = np.maximum(P[..., 2], hm(P[..., 0]) - 0.35)
-    n = P.shape[0]; m = ns + 1
-    l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, ns // 4], axis=0), axis=1))]
-    UV = np.stack([np.repeat(l / l[-1], m), np.tile(psi / (2 * np.pi), n)], 1)
-    T = []
-    for i in range(n - 1):
-        for j in range(ns):
-            a, b, c, d = i * m + j, i * m + j + 1, (i + 1) * m + j, (i + 1) * m + j + 1
-            T += [(a, b, d), (a, d, c)]
-    V = P.reshape(-1, 3)
-    cap = len(V)
-    V = np.vstack([V, P[0].mean(0) + [0.35, 0, 0]]); UV = np.vstack([UV, [0, 0.5]])
-    T += [(j + 1, j, cap) for j in range(ns)]
-    T = np.array(T)
-    # drop what is inside the midsole (flat bottom)
-    c = V[T].mean(1)
-    T = T[c[:, 2] > hm(c[:, 0]) - 0.30]
-    out = [('E2A_shoe', V, T, UV)]
-    # padded collar: outward roll, then down into the shoe (lining)
-    cc = top[:ns].mean(0); rad = top - cc; rad[:, 2] = 0; rad /= np.linalg.norm(rad, axis=1, keepdims=True)
-    lv = [(0.0, 0.0), (0.45, 0.40), (0.15, 0.95), (-0.60, 0.65), (-0.85, -1.6)] if lod == '0' else [(0, 0), (0.1, 0.8), (-0.8, -0.8)]
-    Vc = np.concatenate([top + rad * a + [0, 0, z] for a, z in lv]); Tc = []
-    for i in range(len(lv) - 1):
-        for j in range(ns):
-            a, b, c, d = i * m + j, i * m + j + 1, (i + 1) * m + j, (i + 1) * m + j + 1
-            Tc += [(a, b, d), (a, d, c)]
-    UVc = np.stack([np.tile(psi * 6 / 5, len(lv)), np.repeat(np.arange(len(lv)) * 0.12, m)], 1)
-    out.append(('E2A_shoe_lining', Vc, np.array(Tc), UVc))
-    # tongue: padded plate over the instep, above the collar at the front
-    if lod == '0':
-        rows = []
-        idx = list(range(nr1 + 1, n))
-        for q, i in enumerate(idx):
-            c, e = rings[i]
-            a = np.radians(np.linspace(-34, 34, 7))
-            d = np.cos(a)[:, None] * e + np.sin(a)[:, None] * np.array([0, 1.0, 0])
-            r = ray_out(np.tile(c, (7, 1)), d)
-            lift = 0.10 + 0.30 * smo((q - 1) / 4)
-            rows.append(c + d * (r + lift - 0.42 * np.abs(np.linspace(-1, 1, 7)) ** 3)[:, None])
-        last = rows[-1]
-        for up, back in ((1.2, 0.1), (2.3, 0.35), (2.7, 0.0)):
-            rows.append(last + np.array([back * 0.6 + 0.25, 0, up]) * 1.0 - np.array([0, 0, 0.35]) * (np.abs(np.linspace(-1, 1, 7)) ** 2)[:, None])
-        rows.append(rows[-1] + [-0.9, 0, -0.1]); rows.append(rows[-1] + [-0.4, 0, -3.4])
-        R = np.array(rows); k_ = R.shape[1]
-        Tt = []
-        for i in range(len(R) - 1):
-            for j in range(k_ - 1):
-                a, b, c, d = i * k_ + j, i * k_ + j + 1, (i + 1) * k_ + j, (i + 1) * k_ + j + 1
-                Tt += [(a, b, d), (a, d, c)]
-        out.append(('E2A_shoe_tongue', R.reshape(-1, 3), np.array(Tt), np.stack([np.tile(np.linspace(0, 1, k_), len(R)), np.repeat(np.linspace(0, 2, len(R)), k_)], 1)))
-        # laces: flat bars across the tongue
-        Vl, Tl, Ul = [], [], []
-        for q, f in enumerate(np.linspace(0.10, 0.86, 7)):
-            x = nr1 - 1 + f * nr2
-            i0 = int(x); t = x - i0
-            c = rings[i0][0] * (1 - t) + rings[min(i0 + 1, n - 1)][0] * t; e = rings[i0][1] * (1 - t) + rings[min(i0 + 1, n - 1)][1] * t; e /= np.linalg.norm(e)
-            fwd = np.array([e[2], 0, -e[0]])
-            a = np.radians(np.linspace(-31, 31, 6)) + 0
-            sl = np.linspace(-0.35, 0.35, 6) * (1 if q % 2 else -1)
-            d = np.cos(a)[:, None] * e + np.sin(a)[:, None] * np.array([0, 1.0, 0])
-            r = ray_out(np.tile(c, (6, 1)), d)
-            mid = c + d * (r + 0.55 - 0.25 * np.abs(np.linspace(-1, 1, 6)) ** 4)[:, None] + fwd * sl[:, None]
-            o = sum(len(v) for v in Vl)
-            sec = [(-0.42, -0.25), (-0.36, 0.10), (0.36, 0.10), (0.42, -0.25)]
-            Vl.append(np.concatenate([mid + fwd * a_ + d * b_ for a_, b_ in sec]))
-            for i in range(3):
-                for j in range(5):
-                    a_, b_, c_, d_ = o + i * 6 + j, o + i * 6 + j + 1, o + (i + 1) * 6 + j, o + (i + 1) * 6 + j + 1
-                    Tl += [(a_, c_, b_), (b_, c_, d_)]
-            Ul.append(np.stack([np.tile(np.linspace(0, 1, 6), 4), np.repeat(np.linspace(0, 0.2, 4), 6)], 1))
-        out.append(('E2A_shoe_lace', np.concatenate(Vl), np.array(Tl), np.concatenate(Ul)))
-    # sole: outline of the upper at the wall height, midsole wall with a sculpted line, outsole
-    na = 40 if lod == '0' else 18
-    an = np.linspace(0, 2 * np.pi, na, endpoint=False)
-    d = np.stack([np.cos(an), 0.30 * np.sin(an), np.zeros(na)], 1); d /= np.linalg.norm(d, axis=1, keepdims=True)
-    c = np.tile([16.6, 0.0, 3.4], (na, 1))
-    O = c + d * ray_out(c, d)[:, None]
-    for _ in range(2):
-        O = 0.5 * O + 0.25 * (np.roll(O, 1, 0) + np.roll(O, -1, 0))
-    tg = np.roll(O, -1, 0) - np.roll(O, 1, 0); nn = np.stack([tg[:, 1], -tg[:, 0], np.zeros(na)], 1); nn /= np.linalg.norm(nn, axis=1, keepdims=True)
-    if ((O - c) * nn).sum() < 0:
-        nn = -nn
-    s = O[:, 0]; zb, zt = hb(s), hm(s)
-    kick = 0.35 * smo((5 - s) / 5) + 0.15 * smo((s - 27) / 5)
-    mid = zt - zb
-    lv = [(zb + 0.62, 0.42), (zb + 0.62 + 0.18 * mid, 0.62 + kick), (zb + 0.62 + 0.42 * (mid - 0.62), 0.50 + kick * 0.6), (zt - 0.30, 0.52), (zt + 0.18, 0.34), (zt + 0.20, 0.0)]
-    if lod == '1':
-        lv = [(zb + 0.5, 0.45), (zt + 0.18, 0.4), (zt + 0.2, 0.0)]
-
-    def wall(levels, bottom):
-        V = np.concatenate([np.c_[(O + nn * np.broadcast_to(o, (na,))[:, None])[:, :2], np.broadcast_to(z, (na,))] for z, o in levels]); T = []
-        for i in range(len(levels) - 1):
-            for j in range(na):
-                a, b, c_, d_ = i * na + j, i * na + (j + 1) % na, (i + 1) * na + j, (i + 1) * na + (j + 1) % na
-                T += [(a, b, d_), (a, d_, c_)]
-        seg = np.linalg.norm(np.roll(O, -1, 0) - O, axis=1); l_ = np.r_[0, np.cumsum(seg)][:-1]
-        UV = np.stack([np.tile(l_ / 5, len(levels)), np.repeat(np.arange(len(levels)) * 0.2, na)], 1)
-        if bottom:
-            # flat bottom: strip of ribs between mirrored outline points
-            q = np.argsort(O[:, 0]); lat = [i for i in range(na) if nn[i, 1] >= 0]; med = [i for i in range(na) if nn[i, 1] < 0]
-            cen = len(V); ss = np.linspace(O[:, 0].min() + 0.6, O[:, 0].max() - 0.6, 9)
-            V = np.vstack([V, np.c_[ss, np.zeros(9), hb(ss)]]); UV = np.vstack([UV, np.c_[ss / 5, np.zeros(9)]])
-            near = np.abs(O[:, 0][:, None] - ss[None]).argmin(1)
-            for j in range(na):
-                b = (j + 1) % na
-                T.append((b, j, cen + near[j]))
-                if near[j] != near[b]:
-                    T.append((b, cen + near[j], cen + near[b]))
-        return V, np.array(T), UV
-    V, T, UV = wall(lv, False); out.append(('E2A_sole_mid', V, T, UV))
-    V, T, UV = wall([(zb, 0.10), (zb + 0.10, 0.36), (zb + 0.55, 0.50), (zb + 0.68, 0.40)] if lod == '0' else [(zb, 0.2), (zb + 0.55, 0.45)], True); out.append(('E2A_sole', V, T, UV))
-    fix = []
-    for nm, V, T, UV in out:                                  # outward winding (checked against the shoe axis)
-        n_ = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); c = V[T].mean(1)
-        ax = np.stack([np.clip(c[:, 0], 6, 28), np.zeros(len(c)), np.where(c[:, 0] < 14, np.clip(c[:, 2], 3, 13), 3.6)], 1)
-        if nm in ('E2A_shoe', 'E2A_sole_mid', 'E2A_sole', 'E2A_shoe_tongue', 'E2A_shoe_lace') and ((c - ax) * n_).sum() < 0:
-            T = T[:, ::-1]
-        fix.append((nm, V, T, UV))
-    return fix
-
-
+# ------------------------------------------------------------------------------------------------ basketball shoe: geometry and design in a4shoe.py
 _shoe = {}
 
 
 def shoes(b, V, lod):
+    import a4shoe
     if lod not in _shoe:
-        _shoe[lod] = shoe_local(lod)
+        _shoe[lod] = a4shoe.local(lod)
     out = []
     r = b.reg[:NBODY]
     by = {}
@@ -483,7 +335,8 @@ def shoes(b, V, lod):
         k = L / 0.337
         xc = an[0]
         yb = b.J[f'toe3-1.{s_}____head'][1]
-        for nm, P, T, UV in _shoe[lod]:
+        for mat, nm, P, T, UV in _shoe[lod]:
+            UV = UV if sg > 0 or mat != 'E2A_shoe' else np.stack([UV[:, 0], 1 - UV[:, 1]], 1)      # the mirrored shoe reads the picture from the other side: lettering stays readable
             Q = np.stack([xc + sg * P[:, 1] / 100 * k, yh - P[:, 0] / 100 * k, P[:, 2] / 100 * (0.5 + 0.5 * k)], 1)
             T = T if sg > 0 else T[:, ::-1]
             # local frame (s forward = -y, w lateral = +x for L, h up) keeps the orientation for the left shoe
@@ -491,10 +344,9 @@ def shoes(b, V, lod):
             toe = smo((yb + 0.022 - Q[:, 1]) / 0.045)
             sh = 0.55 * smo((Q[:, 2] - 0.095) / 0.06)
             W[:, BI['toe.' + s_]] = toe * (1 - sh); W[:, BI['foot.' + s_]] = (1 - toe) * (1 - sh); W[:, BI['shin.' + s_]] = sh
-            by.setdefault(nm, []).append(Part('x', nm, Q, T, UV, W))
-    names = {'E2A_shoe': 'E2A_Shoes', 'E2A_shoe_lining': 'E2A_ShoeLining', 'E2A_shoe_tongue': 'E2A_ShoeTongue', 'E2A_shoe_lace': 'E2A_ShoeLaces', 'E2A_sole_mid': 'E2A_Midsole', 'E2A_sole': 'E2A_Outsole'}
-    for nm, pp in by.items():
-        out.append(merge(names[nm], nm, pp))
+            by.setdefault((nm, mat), []).append(Part('x', mat, Q, T, UV, W))
+    for (nm, mat), pp in by.items():
+        out.append(merge(nm, mat, pp))
     return out
 
 
@@ -685,9 +537,10 @@ def clip_tris(T, n, s):
     return np.array(out), S
 
 
-def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off, bump=None):
+def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off, bump=None, size=(0.3, 0.3)):
     """compression sleeve: the skin itself, a few mm out, same weights and correctives, so it fits in every pose;
-    `cuts` = scalar fields, the piece ends in a clean line where one of them is 0"""
+    `cuts` = scalar fields, the piece ends in a clean line where one of them is 0 (size = metres per unit: v of the UV = distance to the edge / 5 cm,
+    the engine draws the hem with it)"""
     F = b.F[mask[b.F].all(1)]
     used = np.unique(F); mp = -np.ones(NBODY, int); mp[used] = np.arange(len(used)); T = tris_of(mp[F])
     S = sp.identity(len(used), format='csr')
@@ -701,7 +554,7 @@ def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off, bump=None):
         o = o + S @ bump[used]
     P = S @ V[used] + (S @ Nb[used]) * o[:, None]
     C = {k: S @ d[used] for k, d in corr.items()}
-    return Part(name, 'E2A_accessory', P, T, np.tile([0.5 / 14, 0.0], (len(P), 1)), S @ W[used], {k: d for k, d in C.items() if np.abs(d).max() > 2e-4}, optional=True)
+    return Part(name, 'E2A_accessory', P, T, np.stack([np.full(len(P), 0.5 / 14), S @ np.min([c[used] * k_ for c, k_ in zip(cuts, size)], 0) / 0.05], 1), S @ W[used], {k: d for k, d in C.items() if np.abs(d).max() > 2e-4}, optional=True)
 
 
 BAND = dict(n=(0, 0.13, 1.0), c=(0, -0.035, 2.0225), half=0.019)
@@ -751,6 +604,9 @@ def glasses(b, ref, V, faces, V_all=None):
                 p0, p1 = o + k * m + i, o + k * m + (i + 1) % m; q0, q1 = o + ((k + 1) % 4) * m + i, o + ((k + 1) % 4) * m + (i + 1) % m
                 TF.extend([(p0, p1, q1), (p0, q1, q0)])
     yf = lambda x: -0.1775 + 5.4 * x ** 2
+    skin_ = b.F[np.isin(b.F, region_ids(b, [0])).all(1)]
+    reach = np.max([V] + [V + d for d in faces.values()], 0) * (V[:, :1] > 0) + np.min([V] + [V + d for d in faces.values()], 0) * (V[:, :1] <= 0)
+    bt = BVHTree.FromPolygons([Vector((a_, y_, z_)) for a_, (_, y_, z_) in zip(reach[:, 0], V)], skin_.tolist())      # widest temple of all face recipes
     for sg in (1, -1):
         a = np.arange(26) * 2 * np.pi / 26; ce, se = np.cos(a), np.sin(a)
         X = sg * (0.0345 + 0.0275 * np.sign(ce) * np.abs(ce) ** 0.72); Z = 1.9765 + 0.0195 * np.sign(se) * np.abs(se) ** 0.72 - 0.004 * (np.abs(X) - 0.034) / 0.027 * (se < 0)
@@ -758,7 +614,13 @@ def glasses(b, ref, V, faces, V_all=None):
         tube(ring, 0.0022, 0.0021, True)
         o = sum(len(q) for q in PL); mid = np.array([sg * 0.0345, yf(0.0345), 1.9765]) + dz
         PL.append(np.vstack([ring, mid])); TL += [(o + i, o + (i + 1) % 26, o + 26) if sg > 0 else (o + (i + 1) % 26, o + i, o + 26) for i in range(26)]
-        tube(np.array([[sg * 0.0615, yf(0.0615) + 0.001, 1.979], [sg * 0.0705, -0.142, 1.981], [sg * 0.0765, -0.120, 1.985], [sg * 0.0815, -0.095, 1.990]]) + dz, 0.0016, 0.0050, False)
+        arm = np.array([[0.0615, yf(0.0615) + 0.001, 1.979], [0.0705, -0.142, 1.981], [0.0765, -0.120, 1.985], [0.0815, -0.095, 1.990]]); q_ = np.linspace(0, 3, 13)
+        arm = np.stack([np.interp(q_, range(4), arm[:, k]) for k in range(3)], 1) * [sg, 1, 1] + dz
+        for p_ in arm[2:]:                                     # no head is as narrow as the frame: the arm lies on the temple of this one, in every face
+            h_ = bt.ray_cast(Vector((sg * 0.2, p_[1], p_[2])), Vector((-sg, 0, 0)), 0.2)
+            if h_[0] is not None:
+                p_[0] = sg * max(abs(p_[0]), abs(h_[0][0]) + 0.0042)
+        tube(arm, 0.0016, 0.0046, False)
     tube(np.array([[x, yf(x) - 0.0006, 1.9815 + 0.002 * (1 - (x / 0.0085) ** 2)] for x in (-0.0085, -0.004, 0, 0.004, 0.0085)]) + dz, 0.0020, 0.0024, False)
     H = np.zeros((NBODY, 27)); H[:, BI['head']] = 1
     n = np.array([0, -0.25, 1.0]); n /= np.linalg.norm(n); c = np.array([0, -0.05, 2.002]) + dz
@@ -788,14 +650,14 @@ def extras(prof, b, ref, t, V, Nb, W, corr, faces):
     for s_ in 'LR':
         mine = (V[:, 0] > 0) if s_ == 'L' else (V[:, 0] < 0)
         w, e, sh = J[f'wrist.{s_}____head'], J[f'lowerarm01.{s_}____head'], J[f'upperarm01.{s_}____head']
-        out.append(skin_layer(f'E2A_ArmSleeve_{s_}', b, V, Nb, W, corr, mine & np.isin(r, [4, 5, 255]) & (V[:, 2] > 0.9) & (fr(w, e) > -0.15) & (fr(e, sh) < 0.70), [fr(w, e) - 0.10, 0.46 - fr(e, sh)], 0.0030))
+        out.append(skin_layer(f'E2A_ArmSleeve_{s_}', b, V, Nb, W, corr, mine & np.isin(r, [4, 5, 255]) & (V[:, 2] > 0.9) & (fr(w, e) > -0.15) & (fr(e, sh) < 0.70), [fr(w, e) - 0.10, 0.46 - fr(e, sh)], 0.0030, size=(np.linalg.norm(e - w), np.linalg.norm(sh - e))))
         k, hp, an = J[f'lowerleg01.{s_}____head'], J[f'upperleg01.{s_}____head'], J[f'foot.{s_}____head']
         leg = mine & np.isin(r, [7, 8, 255]) & (V[:, 2] < 0.9) & (fr(k, an) < 0.45) & (fr(k, hp) < 0.45)
-        out.append(skin_layer(f'E2A_KneeSleeve_{s_}', b, V, Nb, W, corr, leg, [0.24 - fr(k, an), 0.24 - fr(k, hp)], 0.0034))
+        out.append(skin_layer(f'E2A_KneeSleeve_{s_}', b, V, Nb, W, corr, leg, [0.24 - fr(k, an), 0.24 - fr(k, hp)], 0.0034, size=(np.linalg.norm(an - k), np.linalg.norm(hp - k))))
         # padded knee: a cushion of three ribs over the kneecap
         q = V - k; q = q - np.outer(q @ (hp - k), hp - k) / ((hp - k) @ (hp - k)); a_ = np.arctan2(np.abs(q[:, 0]), -q[:, 1]); h_ = (V[:, 2] - k[2] - 0.012) / 0.072
         cush = smo((1 - np.abs(h_) ** 3 - (a_ / 1.05) ** 4) / 0.35) * (0.0105 + 0.0022 * np.cos(h_ * 3 * np.pi))
-        out.append(skin_layer(f'E2A_KneePad_{s_}', b, V, Nb, W, corr, leg, [0.21 - fr(k, an), 0.20 - fr(k, hp)], 0.0036, cush))
+        out.append(skin_layer(f'E2A_KneePad_{s_}', b, V, Nb, W, corr, leg, [0.21 - fr(k, an), 0.20 - fr(k, hp)], 0.0036, cush, (np.linalg.norm(an - k), np.linalg.norm(hp - k))))
     for st in STYLES:
         if st != DEFAULT[prof]['hair']:
             p = hair(st, b, ref, t, V, Nb, faces, '0')[0]

@@ -10,10 +10,10 @@ from a4lib import OUTDIR, np
 TONES = {1: '#DBA683', 2: '#CF9A72', 3: '#A9714A', 4: '#84523A', 5: '#64402D', 6: '#462C20'}   # mean albedo (sRGB), light -> deep
 HAIRCOL = {1: '#2A1C13', 2: '#15100D', 3: '#120D0B', 4: '#0F0B09', 5: '#0D0A09', 6: '#0B0908'}
 KITS = {
-    'white': dict(jersey='#F3F2EE', shorts='#F3F2EE', trim='#C9A24D', number='#C9A24D', outline='#0B1C3D', panel='#C9A24D', panel2='#0B1C3D', sock='#F4F4F2', shoe='#F2F2EF', accent='#C9A24D', mid='#FAFAF8', sole='#C9A24D', lace='#F7F7F5', lining='#1B1D22'),
-    'navy': dict(jersey='#0B1C3D', shorts='#0B1C3D', trim='#FFFFFF', number='#FFFFFF', outline='#C9A24D', panel='#FFFFFF', panel2='#C9A24D', sock='#0B1C3D', shoe='#101B33', accent='#FFFFFF', mid='#F4F4F2', sole='#12161F', lace='#F4F4F2', lining='#0A0F1C'),
-    'black': dict(jersey='#17181B', shorts='#17181B', trim='#C9A24D', number='#C9A24D', outline='#FFFFFF', panel='#C9A24D', panel2='#A9842F', sock='#17181B', shoe='#1B1C20', accent='#C9A24D', mid='#1F2024', sole='#C9A24D', lace='#17181B', lining='#C9A24D'),
-    'lab': dict(jersey='#F0F0EE', shorts='#F0F0EE', trim='#D5D7DA', number='#7E8690', outline='#F0F0EE', panel='#DDDFE2', panel2='#C9CDD2', sock='#EFEFED', shoe='#EDEDEB', accent='#D2D5D9', mid='#F4F4F2', sole='#DADCDF', lace='#F2F2F0', lining='#B9BEC5'),
+    'white': dict(jersey='#F3F2EE', shorts='#F3F2EE', trim='#C9A24D', number='#C9A24D', outline='#0B1C3D', panel='#C9A24D', panel2='#0B1C3D', sock='#F4F4F2', shoe='#F2F2EF', overlay='#E6E6E2', ink='#0B1C3D', accent='#C9A24D', mid='#FAFAF8', sole='#C9A24D', lace='#F7F7F5', lining='#1B1D22'),
+    'navy': dict(jersey='#0B1C3D', shorts='#0B1C3D', trim='#FFFFFF', number='#FFFFFF', outline='#C9A24D', panel='#FFFFFF', panel2='#C9A24D', sock='#0B1C3D', shoe='#101B33', overlay='#172543', ink='#0B1C3D', accent='#C9A24D', mid='#F4F4F2', sole='#12161F', lace='#F4F4F2', lining='#0A0F1C'),
+    'black': dict(jersey='#17181B', shorts='#17181B', trim='#C9A24D', number='#C9A24D', outline='#FFFFFF', panel='#C9A24D', panel2='#A9842F', sock='#17181B', shoe='#1B1C20', overlay='#26272C', ink='#17181B', accent='#C9A24D', mid='#1F2024', sole='#C9A24D', lace='#17181B', lining='#C9A24D'),
+    'lab': dict(jersey='#F0F0EE', shorts='#F0F0EE', trim='#D5D7DA', number='#7E8690', outline='#F0F0EE', panel='#DDDFE2', panel2='#C9CDD2', sock='#EFEFED', shoe='#EDEDEB', overlay='#E2E3E3', ink='#8A929C', accent='#D2D5D9', mid='#F4F4F2', sole='#DADCDF', lace='#F2F2F0', lining='#B9BEC5'),
 }
 # finishes: improved stylised / semi-realistic (recommended) / realistic. All numbers are three.js MeshPhysicalMaterial parameters.
 FINISH = {
@@ -30,7 +30,7 @@ FINISH = {
         'cloth': dict(roughness=0.78, normalScale=1.25, sheen=0.45, sheenRoughness=0.55, specularIntensity=0.35, aoMapIntensity=1.0, fabricScale=0.7),
         'shoe': dict(roughness=0.38, normalScale=1.2, clearcoat=0.35, clearcoatRoughness=0.25, specularIntensity=0.7), 'hair': dict(roughness=0.74, normalScale=1.3), 'eye': dict(roughness=0.30, clearcoat=0.45, clearcoatRoughness=0.03, specularIntensity=0.35)},
 }
-CLOTH = ('E2A_jersey', 'E2A_shorts', 'E2A_trim', 'E2A_trim_waist', 'E2A_sock', 'E2A_accessory', 'E2A_shoe_lace', 'E2A_shoe_tongue', 'E2A_shoe_lining')
+CLOTH = ('E2A_jersey', 'E2A_shorts', 'E2A_trim', 'E2A_trim_waist', 'E2A_sock', 'E2A_accessory', 'E2A_shoe_lace', 'E2A_shoe_lining')
 SHOE = ('E2A_shoe', 'E2A_sole_mid', 'E2A_sole')
 
 
@@ -70,7 +70,7 @@ def gltf(ch, kit='white'):
         if p not in img:
             img.append(p)
         return img.index(p)
-    col = {'E2A_trim': K['trim'], 'E2A_trim_waist': K['shorts'], 'E2A_sock': K['sock'], 'E2A_shoe_lining': K['lining'], 'E2A_shoe_tongue': K['shoe'], 'E2A_shoe_lace': K['lace'], 'E2A_sole_mid': K['mid'], 'E2A_sole': K['sole'],
+    col = {'E2A_trim': K['trim'], 'E2A_trim_waist': K['shorts'], 'E2A_sock': K['sock'], 'E2A_shoe_lining': K['lining'], 'E2A_shoe_lace': K['lace'], 'E2A_sole_mid': K['mid'], 'E2A_sole': K['sole'],
            'E2A_hair': HAIRCOL[ch['tone']], 'E2A_accessory': K['trim'], 'E2A_frame': '#15171C', 'E2A_lens': '#DDE6F0', 'E2A_shoe': '#FFFFFF', 'E2A_eye': '#FFFFFF', 'E2A_skin': '#FFFFFF', 'E2A_jersey': '#FFFFFF', 'E2A_shorts': '#FFFFFF'}
     maps = {'E2A_skin': (f'skin_{ch["char"]}.jpg', 'skin_normal.jpg', 'skin_orm.jpg'), 'E2A_jersey': (f'jersey_{kit}.jpg', 'jersey_normal.jpg', 'jersey_orm.jpg'), 'E2A_shorts': (f'shorts_{kit}.jpg', 'shorts_normal.jpg', 'shorts_orm.jpg'),
             'E2A_shoe': (f'shoe_{kit}.jpg', 'shoe_normal.jpg', None), 'E2A_eye': ('eye.jpg', None, None), 'E2A_hair': (None, 'curl_normal.jpg', None), 'E2A_sock': (None, 'rib_normal.jpg', None), 'E2A_trim': (None, 'rib_normal.jpg', None),
@@ -103,7 +103,7 @@ def gltf(ch, kit='white'):
             ex['KHR_materials_specular'] = {'specularFactor': p['specularIntensity']}
         if ex:
             m['extensions'] = ex
-        if n in ('E2A_jersey', 'E2A_shorts', 'E2A_shoe_tongue', 'E2A_shoe_lace', 'E2A_hair', 'E2A_shoe_lining'):
+        if n in ('E2A_jersey', 'E2A_shorts', 'E2A_shoe_lace', 'E2A_hair', 'E2A_shoe_lining'):
             m['doubleSided'] = True
         if n == 'E2A_lens':
             m['alphaMode'] = 'BLEND'; m['pbrMetallicRoughness']['baseColorFactor'][3] = 0.16; m['pbrMetallicRoughness']['roughnessFactor'] = 0.06
@@ -115,7 +115,7 @@ def gltf(ch, kit='white'):
 MESHES = {  # mesh: (material, what it is)
     'E2A_Body': ('E2A_skin', 'skin that is visible outside the kit'), 'E2A_Eyes': ('E2A_eye', ''), 'E2A_Hair': ('E2A_hair', 'only on characters with hair volume (twists, curls, afro); buzz and fade are painted on the skin'),
     'E2A_Jersey': ('E2A_jersey', 'numbers and colours: jersey canvas'), 'E2A_JerseyTrim': ('E2A_trim', 'neck and arm-hole piping'), 'E2A_Shorts': ('E2A_shorts', ''), 'E2A_ShortsTrim': ('E2A_trim', 'hem piping'),
-    'E2A_Waistband': ('E2A_trim_waist', 'elastic waistband'), 'E2A_Socks': ('E2A_sock', 'ribbed crew socks'), 'E2A_Shoes': ('E2A_shoe', 'upper'), 'E2A_ShoeLining': ('E2A_shoe_lining', ''), 'E2A_ShoeTongue': ('E2A_shoe_tongue', ''),
+    'E2A_Waistband': ('E2A_trim_waist', 'elastic waistband'), 'E2A_Socks': ('E2A_sock', 'ribbed crew socks'), 'E2A_Shoes': ('E2A_shoe', 'upper'), 'E2A_ShoeLining': ('E2A_shoe_lining', ''), 'E2A_ShoeTongue': ('E2A_shoe', 'tongue with label, padded collar, pull tab'),
     'E2A_ShoeLaces': ('E2A_shoe_lace', ''), 'E2A_Midsole': ('E2A_sole_mid', ''), 'E2A_Outsole': ('E2A_sole', ''),
     'E2A_Headband': ('E2A_accessory', 'optional; set the morph `band` of the hair to 1'), **{f'E2A_{n}_{s}': ('E2A_accessory', 'optional') for n in ('Wristband', 'ArmSleeve', 'KneeSleeve', 'KneePad') for s in 'LR'},
     'E2A_Glasses': ('E2A_frame', 'optional, with E2A_GlassesLens'), 'E2A_GlassesLens': ('E2A_lens', 'transparent, casts no shadow'), **{'E2A_HairAlt_' + h: ('E2A_hair', 'optional, instead of E2A_Hair') for h in ('twists', 'curls', 'afro', 'crop', 'hightop', 'bun')}}
@@ -134,9 +134,9 @@ def spec():
             'E2A_shorts': {'map': 'tex/shorts_<kit>.jpg or a canvas', 'normalMap': 'tex/shorts_normal.jpg', 'aoMap': 'tex/shorts_orm.jpg', 'roughnessMap': 'tex/shorts_orm.jpg'},
             'E2A_shoe': {'map': 'tex/shoe_<kit>.jpg', 'normalMap': 'tex/shoe_normal.jpg'}, 'E2A_eye': {'map': 'tex/eye.jpg'}, 'E2A_hair': {'normalMap': 'tex/curl_normal.jpg'},
             **{n: {'normalMap': 'tex/rib_normal.jpg'} for n in ('E2A_trim', 'E2A_trim_waist', 'E2A_sock', 'E2A_accessory')}}
-    kitcol = {'E2A_trim': 'trim', 'E2A_trim_waist': 'shorts', 'E2A_sock': 'sock', 'E2A_shoe_lining': 'lining', 'E2A_shoe_tongue': 'shoe', 'E2A_shoe_lace': 'lace', 'E2A_sole_mid': 'mid', 'E2A_sole': 'sole', 'E2A_accessory': 'trim'}
+    kitcol = {'E2A_trim': 'trim', 'E2A_trim_waist': 'shorts', 'E2A_sock': 'sock', 'E2A_shoe_lining': 'lining', 'E2A_shoe_lace': 'lace', 'E2A_sole_mid': 'mid', 'E2A_sole': 'sole', 'E2A_accessory': 'trim'}
     mats = {}
-    for n in ('E2A_skin', 'E2A_eye', 'E2A_hair', 'E2A_jersey', 'E2A_shorts', 'E2A_trim', 'E2A_trim_waist', 'E2A_sock', 'E2A_accessory', 'E2A_shoe', 'E2A_shoe_tongue', 'E2A_shoe_lace', 'E2A_shoe_lining', 'E2A_sole_mid', 'E2A_sole'):
+    for n in ('E2A_skin', 'E2A_eye', 'E2A_hair', 'E2A_jersey', 'E2A_shorts', 'E2A_trim', 'E2A_trim_waist', 'E2A_sock', 'E2A_accessory', 'E2A_shoe', 'E2A_shoe_lace', 'E2A_shoe_lining', 'E2A_sole_mid', 'E2A_sole'):
         fin = {}
         for f in FINISH:
             p = params(n, f); q = {'metalness': 0.0}
@@ -158,7 +158,7 @@ def spec():
             if 'subsurface' in p:
                 q['subsurfaceHint'] = p['subsurface']
             fin[f] = q
-        mats[n] = {'three': 'MeshPhysicalMaterial', 'vertexColors': True, 'side': 'DoubleSide' if n in ('E2A_jersey', 'E2A_shorts', 'E2A_shoe_tongue', 'E2A_shoe_lace', 'E2A_hair', 'E2A_shoe_lining') else 'FrontSide',
+        mats[n] = {'three': 'MeshPhysicalMaterial', 'vertexColors': True, 'side': 'DoubleSide' if n in ('E2A_jersey', 'E2A_shorts', 'E2A_shoe_lace', 'E2A_hair', 'E2A_shoe_lining') else 'FrontSide',
                    'maps': maps.get(n, {}), 'color': ('kit.' + kitcol[n]) if n in kitcol else ('hair.<tone>' if n == 'E2A_hair' else '#ffffff'), 'finish': fin}
     d = {'schema': 'e2a.gev2.athletes/1', 'recommendedFinish': 'semi', 'licence': 'CC0-1.0 parts from MakeHuman (base mesh, skins, eyebrows, eyes) + E2A own work, see docs/graphics-engine-v2/LICENSES.md',
          'conventions': {'colorTextures': 'sRGB', 'dataTextures': 'linear (normal, orm)', 'flipY': False, 'normalMap': 'tangent space, green = up in the image (glTF). GLTFLoader sets normalScale (s, s) or (s, -s) itself; for hand-made materials without tangents use (s, -s)', 'orm': 'R = ambient occlusion, G = roughness', 'vertexColors': 'COLOR_0 = baked ambient occlusion of the assembled athlete (grey), multiply'},

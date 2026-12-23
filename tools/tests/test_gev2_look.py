@@ -177,3 +177,24 @@ def test_varnish_check_finds_a_dot_and_its_disappearance():
     n, before, after = V.dots(dot, floor)
     assert n == 1 and before > 8 and abs(after) < 0.01
     assert V.dots(floor, floor)[0] == 0 and V.text_range(floor) == 0
+
+
+def test_owner_pages_show_every_preset_and_name_what_is_missing(tmp_path):
+    """one field per preset, title with the real count, the frame of the style stands in for its own light / grade / floor, a hole is reported"""
+    import sys
+    from PIL import Image
+    sys.path.insert(0, os.path.join(ROOT, 'tools/gev2'))
+    import legibility as L
+    import look_pages as P
+    assert set(P.LAYOUT) == set(P.TITLE) and all(set(m) <= set(L.AXES[ax]) for ax, m in (('styles', P.USE), ('lights', P.USE), ('grades', P.USE), ('floors', P.FLOOR)))
+    frame = lambda name: Image.new('RGB', (270, 480), '#808080').save(tmp_path / name)
+    for ax in P.LAYOUT:
+        for n in L.AXES[ax]:
+            if n != P.BASE.get(ax): frame(f'{ax}_{n}_tactical.jpg')
+    for ax, (cols, y0, y1) in P.LAYOUT.items():
+        S, miss = P.page(ax, str(tmp_path), str(tmp_path / 'out')); a = np.asarray(S.convert('RGB')).astype(int)
+        assert S.width == 2000 and not miss and (tmp_path / 'out' / f'{len(L.AXES[ax])}_{ax}.jpg').exists()
+        grey = (abs(a - 128).max(-1) < 3).mean() * a.shape[0] * a.shape[1]; w = (2000 - 88 - (cols - 1) * 20) // cols
+        assert abs(grey / (len(L.AXES[ax]) * w * w * (y1 - y0) * 16 / 9) - 1) < 0.02
+    os.remove(tmp_path / 'styles_nightGlass_tactical.jpg')
+    assert P.page('styles', str(tmp_path), str(tmp_path / 'out'))[1] == ['nightGlass']

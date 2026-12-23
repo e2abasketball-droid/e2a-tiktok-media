@@ -78,6 +78,10 @@ const fill = (f: string) => rep(rep(f, '#include <aomap_fragment>', `{ vec3 nW =
   #elif defined( USE_COLOR )
     diffuseColor.rgb *= mix(vec3(1.0), vColor, 0.6);
   #endif`);
+/** GLSL: tilt `normal` by a height field h in metres (screen derivatives); only where a millimetre is worth a pixel */
+const HEIGHT = /* glsl */ `
+  vec3 e2aHeight(vec3 n, vec3 p, float h) { vec3 sx = dFdx(p), sy = dFdy(p), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1); return normalize(abs(d) * n - sign(d) * (dFdx(h) * r1 + dFdy(h) * r2)); }
+`;
 type VertOpts = {cloth?: ClothU; panel?: number; bias?: number; strap?: number};
 /** bind-space position for procedural detail that is glued to the body + cloth motion + depth bias */
 const vert = (sh: Shader, o: VertOpts) => {
@@ -136,7 +140,7 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
     f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       { float n1 = e2aN3(vBind * 9.0); float n2 = e2aN3(vBind * 42.0);
         diffuseColor.rgb *= mix(1.0, 0.90 + 0.16 * n1 + 0.05 * n2, ${k.toFixed(2)});
-        diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)}); }
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)});${src ? '\n        diffuseColor.rgb *= 0.56 + 0.44 * smoothstep(0.286, 0.306, vBind.y);   // the sock lies on the calf\n     ' : ''} }
       ${src ? `float e2aL = dot(diffuseColor.rgb, vec3(0.30, 0.59, 0.11)); float e2aHair = 1.0 - smoothstep(0.006, 0.016, e2aL);   // painted hair is matte
       diffuseColor.rgb = mix(vec3(e2aL) * vec3(1.05, 1.0, 0.95), diffuseColor.rgb, 0.80);
       ${F.detail < 0.8 ? `{ vec3 flat_ = textureLod(map, vMapUv, 6.0).rgb; diffuseColor.rgb = mix(mix(flat_, diffuseColor.rgb, ${f2(F.detail)}), diffuseColor.rgb, e2aHair); }` : ''}` : 'const float e2aHair = 0.0;'}`);
@@ -147,7 +151,7 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
       roughnessFactor = clamp(roughnessFactor, 0.30, 1.0);` : 'roughnessFactor *= 0.86 + 0.28 * e2aN3(vBind * 26.0);'} roughnessFactor = mix(roughnessFactor, 0.95, e2aHair);`);
     f = rep(f, '#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', `
       { float raw = dot(geometryNormal, directLight.direction);
-        vec3 w = vec3(${f2(0.40 * wr)}, ${f2(0.20 * wr)}, ${f2(0.13 * wr)});
+        vec3 w = vec3(${f2((src ? 0.375 : 0.40) * wr)}, ${f2((src ? 0.21 : 0.20) * wr)}, ${f2((src ? 0.145 : 0.13) * wr)});      // a4: less red, under warm light the edge of the shadow looked like wax
         vec3 e = saturate((vec3(raw) + w) / (1.0 + w));
         reflectedLight.directDiffuse += e * mix(vec3(1.0), e, 0.35) * directLight.color * BRDF_Lambert(material.diffuseColor); }`));
     f = rep(f, '#include <opaque_fragment>', RIM);
@@ -170,12 +174,12 @@ export const loadRelief = async () => {
 };
 
 /** knitted sports fabric: fold relief (normal + cavity), hexagonal mesh that fades out before it can alias, sheen, dark inside */
-export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; relief?: THREE.Texture; folds?: number; mesh?: number; double?: boolean; src?: THREE.MeshPhysicalMaterial; /** a4: cells of the knit round and along the garment */ knit?: [number, number]; finish?: Finish} & VertOpts) => {
+export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; relief?: THREE.Texture; folds?: number; mesh?: number; double?: boolean; src?: THREE.MeshPhysicalMaterial; /** a4: cells of the knit round and along the garment */ knit?: [number, number]; finish?: Finish; /** a4: the sock (folds over the shoe, ribbed cuff) or a sleeve (v of its uv = distance to the edge / 5 cm: hem and stitches) */ piece?: 'sock' | 'sleeve'} & VertOpts) => {
   const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(o.color ?? '#ffffff'), map: o.map ?? null, roughness: 0.86, metalness: 0, sheen: 0.55, sheenRoughness: 0.5, sheenColor: new THREE.Color('#BFC9DD'), side: o.double ? THREE.DoubleSide : THREE.FrontSide});
   const F = FINISH[o.finish ?? DEFAULT_FINISH].cloth, knit = o.src && o.knit && F.knit > 0 ? F.knit : 0;
   if (o.src) { own(m, o.src); m.normalScale.multiplyScalar(F.normal); m.roughness = o.src.roughnessMap ? F.rough : 0.86; m.sheen = F.sheen; m.aoMapIntensity *= 0.55; }     // full occlusion in every fold reads as dirt on a white kit
   const uvOn = !!o.map;
-  return patch(m, `fabric|${uvOn ? 1 : 0}|${o.relief ? 1 : 0}|${o.bias ?? 0}|${o.strap ?? 0}|${o.panel ?? 0}|${o.cloth ? 1 : 0}|${o.mesh ?? 0}|${o.src ? 1 : 0}|${knit ? `${knit}x${o.knit}` : 0}|${o.double ? 1 : 0}`, (sh) => {
+  return patch(m, `fabric|${uvOn ? 1 : 0}|${o.relief ? 1 : 0}|${o.bias ?? 0}|${o.strap ?? 0}|${o.panel ?? 0}|${o.cloth ? 1 : 0}|${o.mesh ?? 0}|${o.src ? 1 : 0}|${knit ? `${knit}x${o.knit}` : 0}|${o.double ? 1 : 0}|${o.piece ?? ''}`, (sh) => {
     vert(sh, o);
     sh.uniforms.uRelief = {value: o.relief ?? null};
     sh.uniforms.uFolds = {value: o.folds ?? 1};
@@ -183,7 +187,7 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
     Object.assign(sh.uniforms, BODY);
     let f = 'varying vec3 vBind;\nuniform sampler2D uRelief; uniform float uFolds; uniform float uRimK; uniform float uFill; uniform vec3 uBounce;\n' + NOISE + `
       float e2aHex(vec2 p) { p.x *= 1.1547; p.y += mod(floor(p.x), 2.0) * 0.5; p = abs(fract(p) - 0.5); return abs(max(p.x * 1.5 + p.y, p.y * 2.0) - 1.0); }
-    ` + fill(sh.fragmentShader);
+    ` + (o.piece ? HEIGHT : '') + fill(sh.fragmentShader);
     if (uvOn && o.relief) {
       f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       vec4 e2aR = texture2D(uRelief, vMapUv);
@@ -203,17 +207,29 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
       ${knit && uvOn ? `{ vec2 q = vMapUv * vec2(${o.knit![0].toFixed(1)}, ${o.knit![1].toFixed(1)}); float fw = max(fwidth(q.x), fwidth(q.y)), k = 1.0 - smoothstep(0.20, 0.46, fw);   // gone before a cell is 2 pixels: no moire
         if (k > 0.0) { q.x += 0.5 * mod(floor(q.y), 2.0); vec2 c = fract(q) - 0.5; diffuseColor.rgb *= 1.0 - ${f2(0.5 * knit)} * k * (1.0 - smoothstep(0.06, 0.34, length(c * vec2(1.0, 0.8)))); } }` : ''}`);
     }
+    // a sock hangs in two or three soft folds over the shoe and ends in a thicker cuff; a sleeve ends in a stitched hem
+    if (o.piece) f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { float px = length(dFdx(vViewPosition)) + length(dFdy(vViewPosition)), h, dark;
+        ${o.piece === 'sock' ? `float y = vBind.y, w = smoothstep(0.112, 0.132, y) * (1.0 - smoothstep(0.158, 0.222, y)), s = sin(y * 300.0 + 7.0 * e2aN3(vBind * vec3(17.0, 9.0, 17.0)));
+        h = 0.0017 * w * s + 0.0011 * smoothstep(0.2590, 0.2625, y); dark = 0.13 * w * smoothstep(0.1, -0.9, s) + 0.20 * exp(-pow((y - 0.2600) / 0.0018, 2.0));`
+        : `float d = 1.0, on = 0.0;
+        #ifdef USE_NORMALMAP_TANGENTSPACE
+          d = vNormalMapUv.y * 0.05; on = step(fwidth(vNormalMapUv.x), 1e-7);      // knitted bands run round the limb: no hem
+        #endif
+        h = on * 0.0010 * (1.0 - smoothstep(0.0120, 0.0145, d)); dark = on * (0.26 * exp(-pow((d - 0.0135) / 0.0012, 2.0)) + 0.20 * exp(-pow(d / 0.0016, 2.0)));`}
+        float k = 1.0 - smoothstep(0.0016, 0.0060, px);
+        normal = e2aHeight(normal, -vViewPosition, h * k); diffuseColor.rgb *= 1.0 - dark * k; }`);
     // inside of the garment: a little darker than outside (it is lit through the cloth), never a black hole
     if (o.double) f = rep(f, '#include <alphamap_fragment>', `#include <alphamap_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= ${o.src ? '0.62' : '0.35'};`);
     f = rep(f, '#include <opaque_fragment>', RIM);
     sh.fragmentShader = f;
   });
 };
-const simple = (key: string, p: THREE.MeshPhysicalMaterialParameters, o: VertOpts & {src?: THREE.MeshPhysicalMaterial} = {}, frag?: string) => patch((() => { const m = new THREE.MeshPhysicalMaterial(p); if (o.src) own(m, o.src); return m; })(), `${key}|${o.bias ?? 0}|${o.strap ?? 0}|${o.cloth ? 1 : 0}|${o.panel ?? 0}`, (sh) => {
+const simple = (key: string, p: THREE.MeshPhysicalMaterialParameters, o: VertOpts & {src?: THREE.MeshPhysicalMaterial; /** own uniforms and their declarations */ uni?: Record<string, {value: unknown}>; decl?: string} = {}, frag?: string) => patch((() => { const m = new THREE.MeshPhysicalMaterial(p); if (o.src) own(m, o.src); return m; })(), `${key}|${o.bias ?? 0}|${o.strap ?? 0}|${o.cloth ? 1 : 0}|${o.panel ?? 0}`, (sh) => {
   vert(sh, o);
-  Object.assign(sh.uniforms, BODY);
+  Object.assign(sh.uniforms, BODY, o.uni);
   sh.fragmentShader = fill(sh.fragmentShader);
-  sh.fragmentShader = 'varying vec3 vBind;\nuniform float uFill; uniform vec3 uBounce;\n' + NOISE + (frag ? rep(sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>\n${frag}`) : sh.fragmentShader);
+  sh.fragmentShader = `varying vec3 vBind;\nuniform float uFill; uniform vec3 uBounce;\n${o.decl ?? ''}` + NOISE + (frag ? rep(sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>\n${frag}`) : sh.fragmentShader);
 });
 
 // ---------------------------------------------------------------- mesh helpers for the v32 garments
@@ -344,7 +360,7 @@ export class Athlete {
     const A4 = model.kind === 'a4', ch = look.character, finish = ch?.finish ?? DEFAULT_FINISH, F = FINISH[finish];
     if (A4) this.fixed = lookMorphs(ch);
     const lum = (h: string) => { const c = new THREE.Color(h); return 0.21 * c.r + 0.72 * c.g + 0.07 * c.b; };
-    const lightShoe = lum(kit.shoe) > 0.35;
+    const shoeC = new THREE.Color(kit.shoe), shoeTex = lum(kit.shoe) > 0.35 ? 'shoe_white' : shoeC.b - shoeC.r < 0.01 ? 'shoe_black' : 'shoe_navy';
     const bias = model.bias ? 1 : 0;
     for (const m of meshes) {
       m.castShadow = true;
@@ -370,9 +386,10 @@ export class Athlete {
           else if (n === 'E2A_trim') r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {src, cloth, panel: 0.15} : {src, cloth});
           else if (n === 'E2A_trim_waist') r = simple('elasticA4', {color: kit.shorts, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, {src, cloth}, `
             { float a = atan(vBind.z, vBind.x) * 40.0, k = 1.0 - smoothstep(0.25, 0.7, fwidth(a)); diffuseColor.rgb *= 0.94 - 0.16 * k * smoothstep(0.22, 0.45, abs(fract(a) - 0.5)); }   // ribs of the elastic`);
-          else if (n === 'E2A_sock' || n === 'E2A_accessory') r = fabricMaterial({color: n === 'E2A_sock' ? kit.sock : kit.trim, src});
-          else if (n === 'E2A_shoe') r = simple(`shoeA4${finish}`, {map: castTexture(lightShoe ? 'shoe_white' : 'shoe_navy') ?? old.map, roughness: F.shoe.rough, clearcoat: F.shoe.coat, clearcoatRoughness: 0.3}, {src});
-          else if (n === 'E2A_shoe_tongue') r = simple('shoeS', {color: kit.shoe, roughness: 0.75}, {src});
+          else if (n === 'E2A_sock' || n === 'E2A_accessory') r = fabricMaterial({color: n === 'E2A_sock' ? kit.sock : kit.trim, src, piece: n === 'E2A_sock' ? 'sock' : 'sleeve'});
+          else if (n === 'E2A_shoe') r = simple(`shoeA4${finish}`, {map: castTexture(shoeTex) ?? old.map, roughness: F.shoe.rough, clearcoat: F.shoe.coat, clearcoatRoughness: 0.3}, {src, uni: {uAccent: {value: new THREE.Color(kit.shoeAccent)}}, decl: 'uniform vec3 uAccent;\n'}, `
+            { vec3 gold = vec3(0.5841, 0.3613, 0.0742); float a = saturate((diffuseColor.r - diffuseColor.b) / (gold.r - gold.b));                 // the painted accent is gold; it takes the accent of the kit
+              diffuseColor.rgb = max(diffuseColor.rgb + a * (uAccent - gold), 0.0); }`);
           else if (n === 'E2A_shoe_lace') r = simple('shoeS', {color: '#F4F3EE', roughness: 0.8}, {src});
           else if (n === 'E2A_shoe_lining') r = simple('shoeS', {color: '#1B1D22', roughness: 0.9}, {src});
           else if (n === 'E2A_sole_mid') r = simple('shoeS', {color: '#F6F5F1', roughness: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.35}, {src});
@@ -396,9 +413,9 @@ export class Athlete {
         else if (n.startsWith('E2A_sock')) r = fabricMaterial({color: kit.sock});
         else if (n.startsWith('E2A_shoe')) r = simple('shoe', {color: kit.shoe, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.25}, {}, `
           { vec3 acc = vec3(${new THREE.Color(kit.shoeAccent).toArray().map((x) => x.toFixed(4)).join(',')});
-            float swoosh = smoothstep(0.012, 0.009, abs(vBind.y - 0.062 - 0.22 * (vBind.z - 0.06))) * step(-0.03, vBind.z) * step(vBind.z, 0.15);
+            float band = smoothstep(0.012, 0.009, abs(vBind.y - 0.062 - 0.22 * (vBind.z - 0.06))) * step(-0.03, vBind.z) * step(vBind.z, 0.15);
             float heel = smoothstep(-0.052, -0.058, vBind.z);
-            diffuseColor.rgb = mix(diffuseColor.rgb, acc, max(swoosh, heel)); }`);
+            diffuseColor.rgb = mix(diffuseColor.rgb, acc, max(band, heel)); }`);
         else if (n.startsWith('E2A_sole')) r = simple('sole', {color: kit.sole, roughness: 0.6});
         else if (n.startsWith('E2A_hair') || n.startsWith('E2A_brow')) r = simple('hair', {color: hair, roughness: 0.72, sheen: 0.35, sheenRoughness: 0.4, sheenColor: new THREE.Color('#8A7A6A')}, {}, 'diffuseColor.rgb *= 0.55 + 0.9 * e2aN3(vBind * vec3(420.0, 260.0, 420.0));');
         else if (n.startsWith('E2A_eye')) { const e = old.clone(); (e as THREE.MeshStandardMaterial).roughness = 0.12; (e as THREE.MeshStandardMaterial).envMapIntensity = 1.2; r = patch(e, 'eye'); }

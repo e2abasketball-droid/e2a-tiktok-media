@@ -137,7 +137,8 @@ const cubeTexture = () => canvasTexture(1024, 604, (g) => {
 });
 
 // ---------------------------------------------------------------- seated person (one merged geometry per LOD and pose)
-/** p = colour slot, arm = -1 / 1 for the forearm and hand of each side (they clap and wave), 0 for the rest */
+/** p = colour slot, arm = -1 / 1 for the forearm and hand of each side (they clap and wave), 10 + depth of its centre for the head
+ *  (it turns), 0 for the rest */
 const part = (g: THREE.BufferGeometry, p: number, arm = 0) => {
   const q = g.index ? g.toNonIndexed() : g, n = q.attributes.position.count;
   q.deleteAttribute('uv');
@@ -152,13 +153,20 @@ const limb = (a: number[], b: number[], r0: number, r1: number, seg: number) => 
   g.translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2);
   return g;
 };
-/** facing +z, seat surface at y = 0.42, metres. parts: 0 skin, 1 shirt, 2 trousers, 3 hair, 4 shoes */
+/** a capsule has round shoulders: broader at the top, narrower at the waist (h = half height of the straight part and cap) */
+const shoulders = (g: THREE.BufferGeometry, h: number) => {
+  const p = g.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) { const k = Math.min(1, Math.max(0, p.getY(i) / h * 0.5 + 0.5)); p.setX(i, p.getX(i) * (0.92 + 0.24 * k)); }
+};
+/** facing +z, seat surface at y = 0.42, metres. parts: 0 skin, 1 shirt, 2 trousers, 3 hair, 4 shoes.
+ *  poses: 0 hands on the lap, 1 leaning on the knees, 2 arms up, 3 clapping, 4 one fist up, 5 arms crossed, leaning back */
 const personGeometry = (pose: number, lod: number) => {
   const s = lod ? 5 : 8, L: THREE.BufferGeometry[] = [];
-  const lean = [0.06, 0.24, -0.02, 0.1][pose];
+  const lean = [0.06, 0.24, -0.02, 0.1, 0.05, -0.06][pose];
   const sh = [0, 0.98, lean + 0.02];
   const torso = new THREE.CapsuleGeometry(0.155, 0.30, lod ? 2 : 4, lod ? 7 : 12);
   torso.scale(1.18, 1, 0.78);
+  shoulders(torso, 0.24);
   torso.rotateX(Math.atan2(lean, 0.5));
   torso.translate(0, 0.72, lean * 0.45);
   L.push(part(torso, 1));
@@ -167,22 +175,24 @@ const personGeometry = (pose: number, lod: number) => {
   const head = new THREE.SphereGeometry(0.105, lod ? 7 : 12, lod ? 5 : 9);
   head.scale(0.86, 1.14, 0.98);
   head.translate(0, 1.17, lean + 0.045);
-  L.push(part(head, 0));
+  L.push(part(head, 0, 10.045 + lean));
   const hair = new THREE.SphereGeometry(0.113, lod ? 7 : 12, lod ? 4 : 6, 0, Math.PI * 2, 0, Math.PI * 0.52);
   hair.scale(0.9, 1.08, 1.0);
   hair.rotateX(-0.42);
   hair.translate(0, 1.185, lean + 0.028);
-  L.push(part(hair, 3));
+  L.push(part(hair, 3, 10.045 + lean));
   for (const k of [-1, 1]) {
     L.push(part(limb([0.09 * k, 0.5, 0.02], [0.125 * k, 0.5, 0.44], 0.088, 0.062, s), 2));
     L.push(part(limb([0.125 * k, 0.5, 0.43], [0.13 * k, 0.09, 0.42], 0.058, 0.044, s), 2));
     if (!lod) { const f = new THREE.BoxGeometry(0.085, 0.07, 0.25); f.translate(0.13 * k, 0.045, 0.49); L.push(part(f, 4)); }
-    const S = [0.2 * k, sh[1] - 0.05, sh[2]];
+    const S = [0.168 * k, sh[1] - 0.035, sh[2]];
     const [E, H] = pose === 1 ? [[0.17 * k, 0.6, 0.36], [0.03 * k, 0.72, 0.5]] // leaning on the knees, hands together
       : pose === 2 ? [[0.29 * k, 1.2, 0.12], [0.2 * k, 1.47, 0.12]] // arms up
         : pose === 3 ? [[0.24 * k, 0.72, 0.2], [0.05 * k, 0.88, 0.36]] // clapping
-          : [[0.245 * k, 0.7, 0.1], [0.12 * k, 0.58, 0.33]]; // hands on the lap
-    const arm = pose === 3 || pose === 2 ? k : 0;
+          : pose === 4 && k > 0 ? [[0.3, 1.12, 0.14], [0.24, 1.4, 0.2]] // one fist up
+            : pose === 5 ? [[0.26 * k, 0.72, 0.08], [-0.06 * k, 0.77 + 0.03 * k, 0.21]] // arms crossed
+              : [[0.245 * k, 0.7, 0.1], [0.12 * k, 0.58, 0.33]]; // hands on the lap
+    const arm = pose === 3 || pose === 2 || (pose === 4 && k > 0) ? k : 0;
     L.push(part(limb(S, E, 0.055, 0.045, s), 1));
     L.push(part(limb(E, H, 0.04, 0.032, s), 0, arm));
     if (!lod) { const h = new THREE.SphereGeometry(0.043, 6, 5); h.translate(H[0], H[1], H[2]); L.push(part(h, 0, arm)); }
@@ -190,33 +200,39 @@ const personGeometry = (pose: number, lod: number) => {
   const g = mergeGeometries(L, false)!;
   return g;
 };
-/** standing, arms crossed (staff, camera crew, coaches), 1.80 m, facing +z */
-const standingGeometry = () => {
-  const L: THREE.BufferGeometry[] = [], s = 8;
-  const torso = new THREE.CapsuleGeometry(0.16, 0.34, 4, 12);
+/** standing, 1.80 m, facing +z. arms: 0 crossed (staff, camera crew, coaches), 1 clapping, 2 both up (people in the stands) */
+const standingGeometry = (arms = 0, lod = 0) => {
+  const L: THREE.BufferGeometry[] = [], s = lod ? 5 : 8;
+  const torso = new THREE.CapsuleGeometry(0.16, 0.34, lod ? 2 : 4, lod ? 7 : 12);
   torso.scale(1.16, 1, 0.78);
+  shoulders(torso, 0.26);
   torso.translate(0, 1.2, 0);
-  L.push(part(torso, 1), part(limb([0, 1.44, 0], [0, 1.58, 0.02], 0.056, 0.05, s), 0));
-  const head = new THREE.SphereGeometry(0.105, 12, 9);
+  L.push(part(torso, 1));
+  if (!lod) L.push(part(limb([0, 1.44, 0], [0, 1.58, 0.02], 0.056, 0.05, s), 0));
+  const head = new THREE.SphereGeometry(0.105, lod ? 7 : 12, lod ? 5 : 9);
   head.scale(0.86, 1.14, 0.98);
   head.translate(0, 1.67, 0.03);
-  const hair = new THREE.SphereGeometry(0.113, 12, 6, 0, Math.PI * 2, 0, Math.PI * 0.52);
+  const hair = new THREE.SphereGeometry(0.113, lod ? 7 : 12, lod ? 4 : 6, 0, Math.PI * 2, 0, Math.PI * 0.52);
   hair.scale(0.9, 1.08, 1.0);
   hair.rotateX(-0.42);
   hair.translate(0, 1.685, 0.012);
-  L.push(part(head, 0), part(hair, 3));
+  L.push(part(head, 0, 10.03), part(hair, 3, 10.03));
   for (const k of [-1, 1]) {
     L.push(part(limb([0.09 * k, 0.98, 0], [0.11 * k, 0.52, 0.02], 0.09, 0.066, s), 2), part(limb([0.11 * k, 0.53, 0.02], [0.12 * k, 0.09, -0.01], 0.062, 0.045, s), 2));
-    const f = new THREE.BoxGeometry(0.09, 0.07, 0.26); f.translate(0.12 * k, 0.045, 0.05); L.push(part(f, 4));
-    L.push(part(limb([0.2 * k, 1.42, 0], [0.25 * k, 1.15, 0.08], 0.056, 0.046, s), 1), part(limb([0.25 * k, 1.15, 0.08], [-0.05 * k, 1.2 + 0.03 * k, 0.19], 0.042, 0.034, s), 1));
+    if (!lod) { const f = new THREE.BoxGeometry(0.09, 0.07, 0.26); f.translate(0.12 * k, 0.045, 0.05); L.push(part(f, 4)); }
+    const [E, H] = arms === 1 ? [[0.25 * k, 1.2, 0.14], [0.04 * k, 1.36, 0.33]] : arms === 2 ? [[0.3 * k, 1.66, 0.06], [0.22 * k, 1.95, 0.1]] : [[0.25 * k, 1.15, 0.08], [-0.05 * k, 1.2 + 0.03 * k, 0.19]];
+    L.push(part(limb([0.168 * k, 1.43, 0], E, 0.058, 0.046, s), 1), part(limb(E, H, 0.042, 0.034, s), arms ? 0 : 1, arms ? k : 0));
   }
   return mergeGeometries(L, false)!;
 };
-type Person = {m: THREE.Matrix4; c: THREE.Color[]; ph: number};
+/** hd = how far the head is turned to the play, radians */
+type Person = {m: THREE.Matrix4; c: THREE.Color[]; ph: number; hd?: number};
 const rng = (seed: number) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const SHIRTS = ['#0F2450', '#C4C6CB', '#23262E', '#5D6B86', '#1B3A78', '#A9A59B', '#7B869B', '#3A4152', '#2C4A7E', '#5B4A3A', '#0B1C3D', '#6F7C95', '#4B3440', '#96A2B8'];
-/** the block behind the basket wears the colours of the house: a calm, ordered background for the play */
+/** the colours of the house: most of the block behind the basket (a calm, ordered background for the play), a third of the rest */
 const FANS = ['#0F2450', '#16305F', '#C9A24D', '#0B1C3D', '#A9842F', '#1B3A78', '#D3D2CE', '#12264F'];
+/** people who came together look alike: every group of two to six neighbours takes one of these */
+const GROUPS = [['#0F2450', '#0B1C3D', '#16305F', '#12264F'], ['#0F2450', '#1B3A78', '#B9BDC6', '#0B1C3D'], ['#AEB3BD', '#BFC2C8', '#9CA3B0', '#5D6B86'], ['#A9842F', '#8F7130', '#0B1C3D', '#0F2450'], ['#0B1C3D', '#B8923F', '#B9BDC6', '#16305F']];
 const PANTS = ['#1C2130', '#2B3346', '#3E4A63', '#15181F', '#5A5F6B', '#232838'];
 const SK = ['#6E4630', '#C48C62', '#8A5636', '#DCAA84', '#50311F', '#B3784F', '#E2B793', '#D2996F'];
 const HR = ['#0E0B0A', '#17100C', '#241812', '#3A2618', '#5B4128', '#8A6A40', '#77716A', '#0D0A09'];
@@ -454,38 +470,50 @@ export class Arena {
       m.color.setScalar(c.ledK ?? 1.5);
       this.add(sweep([[dTop + 0.15, top + 0.75], [dTop + 0.15, top + 1.7]]), m, undefined, {reflect: true});
     }
-    // people and seats
+    // people and seats. Nobody sits like his neighbour: groups in similar colours, small gaps, tall and small people, some on their feet,
+    // bodies and heads turned to the play
     const R = rng(20261223);
-    type P = {m: THREE.Matrix4; c: THREE.Color[]; ph: number; pose: number; lod: number; sec: number};
+    type P = Person & {pose: number; lod: number; sec: number};
     const ppl: P[] = [], seats: {m: THREE.Matrix4; sec: number}[] = [];
-    const place = (d: number, z: number, lod: number, dens: number) => {
+    const hash = (n: number) => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+    const pick = <T,>(l: T[]) => l[Math.floor(R() * l.length)];
+    const place = (row: number, d: number, z: number, lod: number, dens: number) => {
       const path = bowlPath(d), n = Math.floor(path.len / 0.56);
+      let left = 0, wear = SHIRTS, up = false;
       for (let i = 0; i < n; i++) {
         const q = (i + 0.5) * 0.56;
-        if (Math.floor(q / 0.56) % 17 === 0) continue; // aisle
+        if (Math.floor(q / 0.56) % 17 === 0) { left = 0; continue; } // aisle
         const {p, n: nn} = path.at(q);
         const x = p.x, y = p.y + 14;
         if (c.house && y < -4 && d < 4.4 && Math.abs(Math.abs(x) - PORTAL.x) < PORTAL.w / 2 + 0.55) continue;   // tunnel
         const pos = W(x, y, z), yaw = Math.atan2(-nn.x, nn.y);
         const sec = (Math.floor(((Math.atan2(p.y, p.x) / (Math.PI * 2) + 1) % 1) * 12) % 12) + (lod ? 12 : 0);
-        const base = new THREE.Matrix4().makeRotationY(yaw).setPosition(pos);
-        seats.push({m: base.clone(), sec});
-        if (R() > dens) { R(); continue; }
-        const s = 0.93 + 0.14 * R();
-        const m = new THREE.Matrix4().makeRotationY(yaw + (R() - 0.5) * 0.5).scale(new THREE.Vector3(s, s, s)).setPosition(pos.clone().add(new THREE.Vector3((R() - 0.5) * 0.08, 0, (R() - 0.5) * 0.08)));
-        const r = R(), fan = y < -4 && Math.abs(x) < 10 ? 0.72 : 0.16, sh = R() < fan ? FANS : SHIRTS, cap = R() < 0.1 ? FANS[Math.floor(R() * 5)] : '';
-        ppl.push({m, lod, sec, ph: R(), pose: r < 0.5 ? 0 : r < 0.76 ? 1 : r < 0.95 ? 3 : 2, c: [SK[Math.floor(R() * SK.length)], sh[Math.floor(R() * sh.length)], PANTS[Math.floor(R() * PANTS.length)], cap || HR[Math.floor(R() * HR.length)]].map((h) => new THREE.Color(h))});
+        seats.push({m: new THREE.Matrix4().makeRotationY(yaw).setPosition(pos), sec});
+        if (left-- <= 0) {
+          left = 1 + Math.floor(R() * 5);
+          const home = y < -4 && Math.abs(x) < 10;
+          wear = home && R() < 0.42 ? GROUPS[0] : R() < (home ? 0.75 : 0.42) ? pick(GROUPS) : SHIRTS;
+          up = row > 1 && R() < 0.03;
+        }
+        if (R() > Math.min(0.985, dens * (0.8 + 0.36 * hash(Math.floor(i / 5) + row * 131)))) continue;
+        // the play is in the half in front of the basket: turn there, the body a little, the head more
+        const look = Math.atan2(-x, y - 5.5) - yaw, see = Math.max(-0.8, Math.min(0.8, Math.atan2(Math.sin(look), Math.cos(look)))), kid = R() < 0.06 ? 0.8 : 1, h = kid * (0.92 + 0.15 * R()), w = kid * (0.9 + 0.24 * R());
+        const stands = up || (row > 0 && R() < 0.015), r = R(), pose = stands ? (r < 0.3 ? 6 : r < 0.75 ? 7 : 8) : r < 0.32 ? 0 : r < 0.55 ? 1 : r < 0.72 ? 5 : r < 0.9 ? 3 : r < 0.95 ? 4 : 2;
+        const m = new THREE.Matrix4().makeRotationY(yaw + see * 0.3 + (R() - 0.5) * 0.5).scale(new THREE.Vector3(w, h, 0.5 * (w + h))).setPosition(pos.clone()
+          .add(new THREE.Vector3(nn.y, 0, nn.x).multiplyScalar((R() - 0.5) * 0.2)).add(new THREE.Vector3(-nn.x, 0, nn.y).multiplyScalar(stands ? 0.2 : (R() - 0.35) * 0.12)));
+        const cap = R() < 0.1 ? FANS[Math.floor(R() * 5)] : '';
+        ppl.push({m, lod, sec, ph: R(), hd: see * 0.5 + (R() - 0.5) * 0.9, pose, c: [pick(SK), pick(wear), pick(PANTS), cap || pick(HR)].map((v) => new THREE.Color(v))});
       }
     };
-    for (let i = 0; i < rows; i++) place((i + 0.45) * D, H0 + i * H, i < 5 ? 0 : 1, (c.crowd ?? 0.85) * density);
-    for (let i = 0; i < rowsU; i++) place(dTop + 0.2 + (i + 0.45) * 0.8, top + 2.1 + i * 0.55, 1, (c.crowd ?? 0.85) * density * 0.8);
+    for (let i = 0; i < rows; i++) place(i, (i + 0.45) * D, H0 + i * H, i < 5 ? 0 : 1, (c.crowd ?? 0.85) * density);
+    for (let i = 0; i < rowsU; i++) place(rows + i, dTop + 0.2 + (i + 0.45) * 0.8, top + 2.1 + i * 0.55, 1, (c.crowd ?? 0.85) * density * 0.8);
     const mat = this.peopleMaterial(this.dim);
-    for (let lod = 0; lod < 2; lod++) for (let pose = 0; pose < 4; pose++) {
-      const geo = personGeometry(pose, lod);
+    for (let lod = 0; lod < 2; lod++) for (let pose = 0; pose < 9; pose++) {
+      const geo = pose < 6 ? personGeometry(pose, lod) : standingGeometry(pose - 6, lod);
       for (let sec = 0; sec < 24; sec++) {
         const L = ppl.filter((p) => p.lod === lod && p.pose === pose && p.sec === sec);
         if (!L.length) continue;
-        const im = this.people(geo, mat, L);
+        const im = this.people(geo, mat, L, pose > 5);
         if (!lod) im.layers.enable(1);
       }
     }
@@ -519,29 +547,54 @@ export class Arena {
   private peopleMaterial(dim: {value: number}) {
     return patch(new THREE.MeshLambertMaterial({color: '#ffffff'}), 'crowd', (sh) => {
       Object.assign(sh.uniforms, {uDim: dim, uRim: this.rim, uTime: this.time, uCam: this.camU, uCheer: this.cheer});
-      sh.vertexShader = 'attribute float part; attribute float arm; attribute vec3 i0; attribute vec3 i1; attribute vec3 i2; attribute vec3 i3; attribute float iPh; uniform float uTime, uCheer; uniform vec3 uCam; varying vec3 vC;\n' + sh.vertexShader;
+      sh.vertexShader = 'attribute float part; attribute float arm; attribute vec3 i0; attribute vec3 i1; attribute vec3 i2; attribute vec3 i3; attribute float iPh; attribute float iHd; uniform float uTime, uCheer; uniform vec3 uCam; varying vec3 vC; varying vec4 vH;\n' + sh.vertexShader;
       sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
         vC = part < 0.5 ? i0 : part < 1.5 ? i1 : part < 2.5 ? i2 : part < 3.5 ? i3 : vec3(0.05);
-        float up = smoothstep(0.45, 1.1, position.y);
-        transformed.x += up * 0.018 * sin(uTime * (1.3 + iPh) + iPh * 40.0);
-        transformed.y += up * 0.012 * sin(uTime * (2.1 + iPh * 1.4) + iPh * 70.0);
-        transformed.z += up * 0.03 * sin(uTime * (0.7 + 0.5 * iPh) + iPh * 90.0);
+        float up = step(5.0, iHd), isHead = step(5.0, arm), side = arm * (1.0 - isHead), stood = position.y - 0.5 * up;
+        vC *= mix(0.46, 1.1, smoothstep(0.25, 1.05, stood));                 // the row in front keeps the light away from laps and legs
+        vH = vec4(position.x / 0.09, (stood - 1.17) / 0.12, (position.z - arm + 10.0) / 0.103, isHead * step(part, 0.5) * (1.0 + step(fract(iPh * 9.13), 0.26)));
+        if (isHead > 0.5 && part < 0.5) vC = mix(vC, i3, smoothstep(0.52, 0.74, vH.y - 0.45 * min(vH.z, 0.0)));   // the hair begins on the head: no notch where the cap of hair is thin
+        if (part > 0.5 && part < 1.5 && iHd != 0.0 && iHd != 10.0 && fract(iPh * 3.77) < 0.10) vH = vec4(position.x, stood, position.z, -1.0);   // a scarf of the house (not for the crew)
+        // nobody has the same posture: hair length, turn of the head, lean of the upper body
+        float longHair = isHead * step(0.5, part) * step(fract(iPh * 5.31), 0.36);
+        transformed.y -= longHair * 0.2 * smoothstep(0.02, -0.06, stood - 1.17);
+        transformed.x *= 1.0 + 0.12 * longHair * smoothstep(0.02, -0.06, stood - 1.17);
+        if (isHead > 0.5) { float a = iHd - 10.0 * up, z = position.z - arm + 10.0; transformed.xz = vec2(transformed.x * cos(a) + z * sin(a), z * cos(a) - transformed.x * sin(a) + arm - 10.0); }
+        float lift = max(stood - 0.5, 0.0);
+        transformed.x += lift * 0.22 * (fract(iPh * 31.7) - 0.5);
+        transformed.z += lift * 0.3 * (fract(iPh * 23.1) - 0.5);
+        float free = smoothstep(0.45, 1.1, position.y);
+        transformed.x += free * 0.018 * sin(uTime * (1.3 + iPh) + iPh * 40.0);
+        transformed.y += free * 0.012 * sin(uTime * (2.1 + iPh * 1.4) + iPh * 70.0);
+        transformed.z += free * 0.03 * sin(uTime * (0.7 + 0.5 * iPh) + iPh * 90.0);
         float hot = uCheer * step(0.3, iPh);
-        transformed.x += arm * (0.05 + 0.045 * sin(uTime * (5.0 + 3.0 * iPh + 4.0 * hot) + iPh * 50.0)) * step(0.12, fract(iPh * 7.3) + hot);
+        transformed.x += side * (0.05 + 0.045 * sin(uTime * (5.0 + 3.0 * iPh + 4.0 * hot) + iPh * 50.0)) * step(0.12, fract(iPh * 7.3) + hot);
         transformed.y += hot * (0.20 + 0.07 * abs(sin(uTime * 6.0 + iPh * 30.0))) * smoothstep(0.1, 0.5, position.y);
         if (distance((modelMatrix * instanceMatrix * vec4(0.0, 0.8, 0.0, 1.0)).xyz, uCam) < 3.2) transformed *= 0.0;`);
-      sh.fragmentShader = 'uniform float uDim; uniform vec3 uRim; varying vec3 vC;\n' + sh.fragmentShader;
-      sh.fragmentShader = rep(sh.fragmentShader, '#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= vC;');
+      sh.fragmentShader = 'uniform float uDim; uniform vec3 uRim; varying vec3 vC; varying vec4 vH;\n' + sh.fragmentShader;
+      sh.fragmentShader = rep(sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>
+        diffuseColor.rgb *= vC;
+        float fine = 1.0 - smoothstep(0.12, 0.4, fwidth(vH.y));               // below about 8 pixels a head stays plain: no shimmer
+        if (vH.w > 0.5) {                                                      // eyes, mouth, a beard for a third
+          float front = smoothstep(0.2, 0.6, vH.z) * fine;
+          vec2 e = vec2(abs(vH.x) - 0.42, vH.y - 0.08) / vec2(0.26, 0.17), m = vec2(vH.x, vH.y + 0.46) / vec2(0.36, 0.08);
+          float dark = 0.62 * exp(-dot(e, e)) + 0.4 * exp(-dot(m, m)) + (vH.w > 1.5 ? 0.34 * smoothstep(-0.30, -0.62, vH.y) : 0.0);
+          diffuseColor.rgb *= 1.0 - front * min(dark, 0.75);
+        } else if (vH.w < -0.5) {
+          float neck = smoothstep(0.945, 0.965, vH.y - 0.35 * abs(vH.x)), ends = step(0.0, vH.z) * smoothstep(0.034, 0.024, abs(abs(vH.x) - 0.062)) * step(vH.y, 0.97) * smoothstep(0.70, 0.72, vH.y);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.479, 0.291, 0.060), max(neck, ends));
+        }`);
       sh.fragmentShader = rep(sh.fragmentShader, '#include <opaque_fragment>', `outgoingLight *= uDim;
         float upN = max(dot(normal, (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), 0.0);
         outgoingLight += uRim * upN * upN * (0.35 + vC);
         #include <opaque_fragment>`);
     });
   }
-  private people(geo: THREE.BufferGeometry, mat: THREE.Material, L: Person[]) {
+  private people(geo: THREE.BufferGeometry, mat: THREE.Material, L: Person[], standing = false) {
     const ig = geo.clone();
     for (let k = 0; k < 4; k++) ig.setAttribute(`i${k}`, new THREE.InstancedBufferAttribute(new Float32Array(L.flatMap((p) => p.c[k].toArray())), 3));
     ig.setAttribute('iPh', new THREE.InstancedBufferAttribute(new Float32Array(L.map((p) => p.ph)), 1));
+    ig.setAttribute('iHd', new THREE.InstancedBufferAttribute(new Float32Array(L.map((p) => (p.hd ?? 0) + (standing ? 10 : 0))), 1));
     const im = new THREE.InstancedMesh(ig, mat, L.length);
     L.forEach((p, i) => im.setMatrixAt(i, p.m));
     im.computeBoundingSphere();
@@ -600,7 +653,7 @@ export class Arena {
     ci.computeBoundingSphere();
     this.group.add(ci);
     sit.forEach((L, pose) => { if (L.length) this.people(personGeometry(pose, 0), crew, L).layers.enable(1); });
-    this.people(standingGeometry(), crew, stand).layers.enable(1);
+    this.people(standingGeometry(), crew, stand, true).layers.enable(1);
     // banners under the roof behind both baskets
     const cloth = (t: THREE.Texture) => { const m = new THREE.MeshBasicMaterial({map: t, side: THREE.DoubleSide}); m.color.setScalar(0.1 + 0.5 * this.dim.value); return m; };
     ['E2A|SPORTS', 'MORE|THAN|A GAME', '', 'MORE|THAN|A GAME', 'E2A|SPORTS'].forEach((t, i) => { const m = cloth(bannerTexture(t, i % 2 === 0)); for (const [y, r] of [[-12.6, Math.PI], [40.6, 0]]) this.add(new THREE.PlaneGeometry(1.9, 3.8), m, W((i - 2) * 4.1, y, 11.2)).rotation.y = r; });

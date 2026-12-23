@@ -93,6 +93,9 @@ Same frame, same camera, same grade, side by side (`compare.py sheet`); judged b
 ![Iso frame in PRODUCTION, CINEMATIC_GL and Cycles](cycles/iso.jpg)
 ![Close-up of the same frames](cycles/close.jpg)
 
+(The first picture is cut above the shoes: it was rendered before the E2A shoe existed. Close-up: head from that first render, shoes and floor from the
+same scene and camera with the present cast and shoe, 12 samples.)
+
 Better than `PRODUCTION`:
 - **Contours.** Hair, fingers, ball seams, jersey edges against the crowd are truly antialiased; three.js shows steps there at full size.
 - **Dark skin.** The face of the defender in the iso frame can be read, in `PRODUCTION` it is almost a silhouette. Part of it is light that bounces from the wood, part is a weak
@@ -106,7 +109,7 @@ Not better, or worse:
 - The navy paint of the key is darker (mean of the lower quarter of the spain frame 33 31 44 against 62 52 62): the engine reflects lamps in the roof that Cycles does not have. The
   `PRODUCTION` floor looks richer there.
 - `CINEMATIC_GL` equals `PRODUCTION` in light and material. Its 12 sub-frames smooth the contours, but they also carry the film shutter, which blurs a face in a fast frame: right for
-  slow motion, wrong for a cover. The shutter belongs to the tier (`World.ts`); as a field of the spec it would give sharp covers with smooth contours in about a minute.
+  slow motion, wrong for a cover. The spec field `"shutter": 0` closes it: all sub-frames show the same moment, so contours stay smooth and nothing smears.
 
 ## 5. Hybrid pipeline
 | Shot | Renderer | Why |
@@ -119,6 +122,8 @@ Not better, or worse:
 | Never | - | wide tactical views, animated floor graphics, long clips, anything that is still being edited |
 
 ![Freeze: engine frame, path-traced frame, camera move with an arrow under the player](cycles/hold.jpg)
+
+(Shoes and floor below the socks come from the later render of the same scene and camera, see above.)
 
 **The freeze** is where path tracing pays in a teaching reel, because the play stands still anyway. `render.py --plate` keeps the linear picture, the depth and the player index;
 `hold.py` moves a camera through it (0.28 m forward by default), each body with its own parallax, the basket as one rigid plane. It starts as the engine frame and dissolves into the

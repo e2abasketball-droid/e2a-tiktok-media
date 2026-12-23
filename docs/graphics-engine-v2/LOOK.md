@@ -41,7 +41,9 @@ mirror image. `light.pool.lamps` = other lamp groups for a light set-up.
 `court.identity`: `inlay` (thin gold line inside the key, round the centre circle, along the apron), `motto` (MORE THAN A GAME tone on tone in the paint,
 fades out before the letters get smaller than a few pixels), `stain` (boards behind the three-point line darker: spacing reads at a glance),
 `seams` (a giant ball round the centre logo; only for top views, see section 9). `court.logo`: `center`, `apron` (left and right of the baseline
-lettering), `key`. The logo is always the 2026 file, never redrawn. `court.halo`: follow light on dark paint under every player.
+lettering), `key`. The logo is always the 2026 file, never redrawn. **A centre logo that the frame cuts goes quiet by itself**: as soon as one of its
+corners crosses the edge of the picture (default tactical camera, close shots) it fades to 38 % of its opacity, and it is back in full when all of it can be
+seen (`vLogo` in `Court.tsx`). A cut logo at full strength pulls the eye to the edge of the frame; smaller or elsewhere it would be wrong in every wide shot. `court.halo`: follow light on dark paint under every player.
 The graphics layer lies above all of it; the contrast of motto and stain stays under the weakest graphic (motto 20 %, stain 13 %).
 
 ## 4. The house (`house: true` in an arena)
@@ -49,6 +51,12 @@ Two tunnels beside the basket, photographers and TV cameras on the baseline, tab
 with a light front, banners under the roof behind both baskets, a cube over the centre circle (not drawn when the camera is under or beside
 it), roof steel that catches the lamps. Fans behind the basket wear navy, gold and white: an ordered background instead of confetti. Idle
 motion of all people is a pure function of the clip time (sway, nod, claps, waves); after a made basket they get up for about three seconds.
+
+**The people** (`Arena.tsx`): no row of dolls. They come in groups of one to five who share a palette (navy; navy with white; dim white; dim gold with navy; mixed), gaps
+follow a slow noise along the row (19 to 24 % of the seats stay empty), nine postures (hands in the lap, leaning, arms crossed, clapping, a fist, both arms up; standing with
+crossed arms, clapping, arms up), height 0.92 to 1.07, some children, bodies turned a little and heads more towards the play. About 4 % stand: single people from the second
+row on, groups from the third. Faces, beards and the hairline appear only when a head is bigger than about 8 pixels, so they cannot shimmer. Gold and white are dimmed: the
+kits stay the brightest cloth in the picture. Cost: 2.14 to 2.25 million triangles in a full house against 2.17 to 2.33 million before (`scripts/test-gev2-stands.mjs` watches it).
 Everything is E2A lettering or the logo: no sponsor, club or league marks.
 
 ## 5. Separation: players, ball, floor
@@ -76,65 +84,118 @@ Numbers are CIELAB distances (dE) between the cloth and what lies directly aroun
   maple of `signatureV2` the same sheen cost contrast (greyscale 7.5 to 2.7) and is off. When the ball is the topic, mark it with the graphics layer.
 
 ## 6. Light matrix: 14 set-ups, same frame, same camera
-Style `signatureV2` (floor, arena, kits, grade), only `light` changes. t = 2.45 s of `gev2-spain`, tier PRODUCTION. O = navy attack, X = white defence.
+Style `signatureV2` (floor, arena, kits, grade), only `light` changes. t = 2.45 s of `gev2-spain`, tier PRODUCTION, tactical camera and court level (`hero`).
+O = navy attack, X = white defence. All rows come from one run and one bundle (23 December), with the present hands, shoes and stands; * = court level from the first run (older shoes, stands and hands).
 
-| light | tactical O / X (worst) | ball | hero O / X | ball | blown / crushed % | L | s/frame |
+| light | tactical O / X (worst) | ball | 45 % O / X | blown / crushed % | L | hero O / X | ball |
 |---|---|---|---|---|---|---|---|
-| `signatureV2` | 52 / 53 (21 / 27) | 28 | 24 / 45 | 28 | 0.0 / 0.58 | 37 | - |
-| `cinematic3d` | 52 / 52 (20 / 28) | 23 | 19 / 48 | 24 | 0.0 / 0.55 | 32 | - |
-| `tacticalPro` | 52 / 55 (19 / 29) | 30 | 23 / 47 | 33 | 0.0 / 5.35 | 38 | - |
-| `signature` | 46 / 50 (19 / 30) | 27 | 22 / 41 | 26 | 0.0 / 0.6 | 36 | - |
-| `arenaBroadcast` | 54 / 48 (20 / 27) | 32 | 26 / 39 | 37 | 0.0 / 0.31 | 45 | - |
+| `signatureV2` | 48 / 55 (18 / 27) | 28 | 36 / 42 | 0 / 0.44 | 37 | 24 / 45* | 28* |
+| `cinematic3d` | 49 / 50 (18 / 27) | 23 | 38 / 39 | 0 / 0.49 | 32 | 19 / 48* | 24* |
+| `tacticalPro` | 53 / 56 (18 / 28) | 30 | 40 / 42 | 0 / 5.74 | 38 | 23 / 47* | 33* |
+| `signature` | 50 / 53 (19 / 28) | 27 | 38 / 40 | 0 / 0.69 | 37 | 22 / 41* | 26* |
+| `arenaBroadcast` | 56 / 50 (21 / 26) | 33 | 43 / 39 | 0 / 0.33 | 45 | 26 / 39* | 37* |
+| `theatre` | 51 / 54 (18 / 26) | 23 | 38 / 41 | 0 / 2.6 | 34 | 23 / 40 | 21 |
+| `eliteCool` | 41 / 55 (29 / 27) | 31 | 32 / 42 | 0 / 1.54 | 38 | 23 / 46 | 27 |
+| `goldenHour` | 50 / 55 (14 / 22) | 25 | 38 / 42 | 0 / 7.22 | 30 | 15 / 42 | 34 |
+| `studioSoft` | 54 / 55 (18 / 29) | 30 | 41 / 42 | 0 / 5.61 | 38 | 19 / 42 | 35 |
+| `whiteLab` | 50 / 52 (18 / 30) | 30 | 38 / 39 | 0 / 0.01 | 39 | 17 / 38 | 39 |
+| `noirRim` | 33 / 35 (15 / 19) | 14 | 23 / 26 | 0 / 11.44 | 20 | 13 / 21 | 9 |
+| `daylight` | 50 / 54 (18 / 28) | 34 | 37 / 41 | 0 / 0.01 | 37 | 20 / 42 | 45 |
+| `fourPoint` | 50 / 50 (21 / 29) | 28 | 38 / 39 | 0 / 1.41 | 37 | 18 / 39 | 30 |
+| `corporate` | 51 / 54 (20 / 30) | 29 | 38 / 41 | 0 / 0.1 | 37 | 23 / 39 | 31 |
 
-Not rendered in this run (render queue): `theatre`, `eliteCool`, `goldenHour`, `studioSoft`, `whiteLab`, `noirRim`, `daylight`, `fourPoint`, `corporate`.
+Nothing is blown in any of them. In the tactical camera every set-up keeps both teams over the limit of 18 (even `noirRim`, 33 / 35); the ball falls under its limit of 25 in
+`cinematic3d` (23.3), `theatre` (23.0), `goldenHour` (24.8) and `noirRim` (13.6). At court level navy in front of a dark house is the weak pair in all of them.
 
-**The best three of the measured ones, and why**
-1. `signatureV2`: no weak number: navy and white both above 50 in the tactical camera, the ball at 28, nothing blown. The key from the left front models the
-   bodies, the gold rim left and the cool rim right carry the colours of the brand. It is the light that needs no second thought.
-2. `cinematic3d`: the long shadows of its single key draw movement on the floor, and the rims lift bodies out of a dark house. Navy gets weak in it (19 at court
-   level), which is why this direction brings its own kits, white-gold against cobalt.
-3. `tacticalPro`: the most even light: the best values of the matrix at 45 % brightness, short soft shadows that never cover a route or a line, the same light in
-   the corner as in the paint. With its own floor no limit is broken in either camera. In a full arena it leaves the stands
-   black (5.4 % of the picture crushed): keep it in its quiet room.
-`arenaBroadcast` is worth keeping in mind: the best ball of the measured lights (32 and 37) and the best navy at court level (26), at the price of
-less mood and of white kits that stand out less (48 and 39).
+**The three in use, and why they stay**
+1. `signatureV2`: no weak number in the tactical camera, the ball at 28, 0.4 % crushed. The key from the left front models the bodies, the gold rim left and the
+   cool rim right carry the colours of the brand. It is the light that needs no second thought.
+2. `cinematic3d`: the long shadows of its single key draw movement on the floor, and the rims lift bodies out of a dark house. On this maple the ball is
+   too close to the floor (23): the direction brings its own dark floor, leather sheen and kits, and there the ball is back at 28 (section 8).
+3. `tacticalPro`: even light, short soft shadows that never cover a route or a line, the same light in the corner as in the paint; navy 53 and white 56, ball 30.
+   In a full arena it leaves the stands black (5.7 % of the picture crushed): keep it in its quiet room.
 
-**The other nine, judged by eye only**, from the sheet of wave 1 (older floor, court level; `sheets.py lights --cam hero`). They still need their numbers:
-- `noirRim`: faces and shirt numbers sink into the shadow. For the first second of a hook, never for a play.
-- `theatre`, `eliteCool`: dark stands, players readable; warm against neutral white. The nearest relatives of `cinematic3d` without its long shadows.
-- `goldenHour`: everything turns orange, also the ball's surroundings. For an ending, not for explanations.
-- `daylight`: window shadows across the floor compete with lines and graphics. `fourPoint`: several faint shadows per player cross each other.
-- `studioSoft`, `corporate`: soft and even, little character; `tacticalPro` does the same job better lit. `whiteLab`: lifted blacks, the flattest of all; for its own white floor.
+**The other eleven, seen and measured**
+- `arenaBroadcast`: the brightest, the best navy (56) and a strong ball (33), less mood. First choice when a reel needs the look of a television game.
+- `eliteCool`: neutral white, dark house, short shadows right under the bodies. Navy lower on average (41), but the outline that gets lost first is the best of all (29).
+  The spare for `signatureV2` when a reel should look cooler.
+- `studioSoft`: nearly the numbers of `tacticalPro`, softer still, and the stands go black too (5.6 % crushed). `corporate`: soft, no weak number, little character.
+- `signature`: the older main light: two points more on navy, two less on white, a little more of the picture in black (0.7 %).
+- `theatre`: warm key in a dark house, the nearest relative of `cinematic3d` without its long shadows; ball 23, so not on light maple.
+- `daylight`: the best ball of all (34 and 45), but its low sun throws body shadows of three metres across the floor; they compete with routes, lines and graphics.
+- `fourPoint`: honest arena light, four faint shadows per player that cross each other. `whiteLab`: lifted blacks, flat, navy 17 at court level; for its own white floor.
+- `goldenHour`: everything turns orange, also what surrounds the ball (24.8), navy 15 at court level, 7 % crushed. For an ending, not for explanations.
+- `noirRim`: faces, numbers, even the backboard sink into the shadow (33 / 35, ball 14, 11 % crushed). For the first second of a hook, never for a play.
 
-## 7. Grades and materials
+## 7. Grades and floors
 Same frame, style `signatureV2`, only `grade` changes:
 
-| grade | O / X (worst) | ball | 45 % O / X | blown / crushed % | L |
-|---|---|---|---|---|---|
+| grade | O / X (worst) | ball | 45 % O / X | grey O / X | blown / crushed % | L |
+|---|---|---|---|---|---|---|
+| `signature` | 48 / 56 (19 / 28) | 27 | 36 / 42 | 29 / 42 | 0 / 1.4 | 36 |
+| `cinematic` | 48 / 57 (18 / 24) | 26 | 37 / 44 | 29 / 42 | 0 / 0.58 | 36 |
+| `studio` | 53 / 57 (16 / 29) | 30 | 40 / 44 | 28 / 41 | 0 / 0 | 45 |
+| `darkElite` | 47 / 53 (18 / 27) | 26 | 35 / 41 | 29 / 42 | 0 / 0.71 | 35 |
+| `whiteLab` | 55 / 61 (17 / 30) | 28 | 41 / 46 | 29 / 43 | 0 / 0.07 | 40 |
+| `broadcast` | 48 / 55 (19 / 29) | 30 | 37 / 42 | 28 / 40 | 0 / 0.74 | 38 |
+| `heritage` | 41 / 51 (16 / 21) | 24 | 31 / 39 | 28 / 40 | 0 / 2 | 36 |
+| `signatureV2` | 48 / 55 (18 / 27) | 28 | 36 / 42 | 28 / 41 | 0 / 0.44 | 37 |
+| `cinematic3d` | 48 / 57 (17 / 23) | 26 | 37 / 44 | 29 / 41 | 0 / 0.13 | 38 |
+| `tacticalPro` | 55 / 59 (17 / 30) | 30 | 42 / 45 | 29 / 42 | 0 / 0.01 | 45 |
 
-Not rendered in this run (render queue): `signature`, `cinematic`, `studio`, `darkElite`, `whiteLab`, `broadcast`, `heritage`, `signatureV2`, `cinematic3d`, `tacticalPro`.
+- Ten grades differ far less than ten lights: they set the mood, not the separation. Only `heritage` breaks a limit (ball 24, and navy loses 7 points). `signature` and
+  `heritage` press the most into black (1.4 and 2.0 %), the three grades in use stay under 0.5 %.
+- `whiteLab` has the highest contrast between cloth and floor (55 / 61) and `tacticalPro` the highest one that still looks like a sports hall (55 / 59, ball 30).
 
-Materials (`sheets.py materials`, square close-ups in the light of the style): five woods, paint with the motto, glass, ball leather, navy and white cloth, dark and
-light skin. The close-ups were not rendered in this run (render queue); the axis is ready.
+Floors, same frame, only `court.wood` changes. Rendered at half size: compare these rows with each other, not with the tables above.
+
+| floor | used by | O / X (worst) | ball | 45 % O / X | grey O / X | L |
+|---|---|---|---|---|---|---|
+| `honeyMaple` | `signature`, `hybridBroadcast` | 43 / 52 (19 / 32) | 27 | 33 / 39 | 18 / 32 | 36 |
+| `clearMaple` | **`signatureV2`** | 41 / 47 (19 / 27) | 29 | 31 / 35 | 18 / 32 | 37 |
+| `naturalOak` | `cinematic`, `goldenHour` | 39 / 44 (20 / 24) | 31 | 30 / 34 | 16 / 31 | 36 |
+| `smokedOak` | **`cinematic3d`** | 34 / 46 (24 / 35) | 30 | 25 / 36 | 11 / 33 | 26 |
+| `darkWalnut` | none | 26 / 47 (24 / 30) | 35 | 21 / 36 | 7 / 39 | 18 |
+| `ash` | `tacticalStudio` | 36 / 44 (21 / 18) | 34 | 28 / 34 | 17 / 31 | 36 |
+| `mattMaple` | **`tacticalPro`** | 40 / 43 (20 / 21) | 33 | 30 / 32 | 21 / 30 | 38 |
+| `whiteLab` | `whiteLab` | 36 / 42 (20 / 9) | 42 | 28 / 32 | 21 / 31 | 41 |
+| `charcoal` | `darkElite` | 24 / 47 (8 / 11) | 42 | 19 / 36 | 9 / 36 | 23 |
+| `navyGlass` | `nightGlass` | 25 / 52 (18 / 30) | 45 | 20 / 39 | 10 / 41 | 14 |
+
+- **A dark floor lifts the ball and swallows navy.** `darkWalnut`, `charcoal` and `navyGlass` bring the ball to 35 and more, but the navy kit falls to 24 to 26, on
+  `charcoal` its worst part to 8: dark floors need light attack kits, as in `cinematic3d` (`smokedOak` with white-gold).
+- On `whiteLab` the white defence loses parts of its outline (worst 9): that floor wants navy against gold.
+- `honeyMaple` keeps both kits two to five points better than `clearMaple`, but no floor hides the ball more (27 against 29).
+
+There are ten floors, not eleven. The square close-ups of the materials (`sheets.py materials`: woods, paint, glass, leather, cloth, skin) have not been rendered; the axis is ready.
 
 ## 8. Legibility of every style
-Tactical camera, same frame. Limits: team dE 18, ball dE 25 (12.5 when dimmed or grey), digits 9 px and ball 7 px at 360 px width, blown 1 %.
+Tactical camera, same frame, one run. Limits: team dE 18 (its worst part 8), ball dE 25 (12.5 when dimmed or grey), digits 9 px and ball 7 px at 360 px width, blown 1 %.
 
 | style | O / X (worst) | 45 % | grey | deuteranopia | ball: normal / grey / deut. | blown / crushed % | under a limit |
 |---|---|---|---|---|---|---|---|
-| `signatureV2` | 51 / 55 (23 / 27) | 39 / 42 | 26 / 41 | 53 / 57 | 28 / 8 / 16 | 0.0 / 0.38 | grey: ball dE 7.5; deut.: ball dE 15.5 |
-| `cinematic3d` | 55 / 29 (21 / 7) | 42 / 21 | 52 / 18 | 53 / 29 | 27 / 5 / 19 | 0.0 / 0.09 | grey: ball dE 5.4; deut.: ball dE 19.1 |
-| `tacticalPro` | 56 / 51 (19 / 26) | 43 / 39 | 31 / 40 | 58 / 53 | 37 / 14 / 25 | 0.006 / 0.03 | none |
-| `signature` | 48 / 55 (16 / 37) | 37 / 42 | 29 / 46 | 50 / 56 | 25 / 6 / 12 | 0.0 / 2.28 | ball dE 24.6; grey: ball dE 6.5; deut.: ball dE 12.1 |
+| `signatureV2` | 48 / 55 (18 / 27) | 36 / 42 | 28 / 41 | 49 / 56 | 28 / 10 / 16 | 0 / 0.44 | grey: ball dE 9.5; deut.: ball dE 15.5 |
+| `cinematic3d` | 55 / 29 (31 / 8) | 42 / 22 | 52 / 19 | 53 / 29 | 28 / 6 / 20 | 0 / 0.1 | grey: ball dE 6.1; deut.: ball dE 20.1 |
+| `tacticalPro` | 57 / 54 (20 / 25) | 43 / 41 | 38 / 40 | 59 / 56 | 37 / 14 / 26 | 0.01 / 0.03 | none |
+| `signature` | 55 / 57 (16 / 35) | 42 / 43 | 33 / 43 | 56 / 58 | 24 / 8 / 12 | 0 / 2.11 | ball dE 24.3; grey: ball dE 7.8; deut.: ball dE 12.4 |
+| `cinematic` | 32 / 16 (18 / 10) | 24 / 12 | 27 / 10 | 31 / 16 | 25 / 7 / 14 | 0 / 0.63 | team X dE 15.8; dim45: team X dE 12.1; grey: team X dE 9.8; grey: ball dE 6.7; deut.: team X dE 16.1; deut.: ball dE 13.5; cloth X: crushed 4.02 % |
+| `tacticalStudio` | 51 / 58 (11 / 21) | 39 / 45 | 35 / 51 | 53 / 60 | 38 / 13 / 28 | 0 / 0.01 | none |
+| `darkElite` | 51 / 49 (24 / 11) | 38 / 37 | 30 / 49 | 52 / 49 | 38 / 5 / 33 | 0 / 1.06 | grey: ball dE 5.4 |
+| `whiteLab` | 51 / 61 (34 / 50) | 39 / 47 | 46 / 22 | 51 / 62 | 48 / 10 / 41 | 0 / 0.03 | grey: ball dE 10.1 |
+| `hybridBroadcast` | 60 / 52 (21 / 36) | 46 / 40 | 36 / 38 | 61 / 54 | 33 / 18 / 20 | 0 / 0.46 | deut.: ball dE 20.1 |
+| `nightGlass` | 60 / 50 (26 / 23) | 45 / 38 | 35 / 45 | 62 / 50 | 39 / 2 / 36 | 0 / 0.19 | grey: ball dE 1.6 |
+| `goldenHour` | 34 / 14 (16 / 9) | 26 / 9 | 30 / 11 | 32 / 14 | 24 / 9 / 10 | 0 / 0.06 | team X dE 14.5; ball dE 23.5; dim45: team X dE 9.0; grey: team X dE 10.8; grey: ball dE 9.3; deut.: team X dE 14.3; deut.: ball dE 9.7; cloth X: crushed 1.29 % |
 
-Not rendered in this run (render queue): `cinematic`, `tacticalStudio`, `darkElite`, `whiteLab`, `hybridBroadcast`, `nightGlass`, `goldenHour`.
+- `tacticalPro` and its forerunner `tacticalStudio` break no limit; `tacticalPro` is the better one, the worst part of its navy outline is 20 against 11.
+- `signatureV2` and `hybridBroadcast` are the arena looks that are safe for a play; both only miss the ball for colour-blind viewers, `signatureV2` also in grey.
+  The older `signature` misses the ball limit in normal colours too (24) and presses 2.1 % of the picture into black.
+- `cinematic` and `goldenHour` dress the defence in midnight and navy on dark paint: 16 and 14, under the limit in every version. Good for a mood, not for a play;
+  they need a light defence kit before they may explain anything.
+- `darkElite` and `nightGlass` separate the teams well (gold against ice on dark); there the ball lives from its colour only (5 and 2 in grey).
+- `whiteLab` has the best ball of all (48) and the best outlines (worst part 34 / 50). Its defence wears gold: keep gold graphics away from the shirts.
+- Court-level numbers of `signatureV2` (24 / 45, ball 28) come from the first run.
 
-`tacticalPro` is the only one that breaks no limit, at court level neither. The older `signature` loses the ball and 2.3 % of the picture to black; that is what
-`signatureV2` repairs (0.4 %). Row `signatureV2`: cloth from the frame with the final body light (1.85), ball from the frame before it, because the newer frame
-still had the leather sheen that is switched off now (the body light does not touch the ball). Court-level numbers of `signatureV2` (24 / 45, ball 28) are from the
-earlier body light 1.5; the brighter one has not been rendered from there yet.
-
-Phone size in this camera: ball 20 px, tallest digits 14 px at 360 px width; at court level 34 px and 20 px.
+Phone size in this camera: ball 20 px, tallest digits 17 px at 360 px width; at court level 34 px and 24 px.
 
 ## 9. Decisions, and what was tried and rejected
 | Tried | Result |
@@ -159,20 +220,31 @@ Old floor and arena against the new ones, `signature`, tactical camera, PRODUCTI
 frame 1.25 s before, 1.30 s after (+4 %, budget +8 %). The medians (1.69 and 1.42 s) say more about the load of the machine than about the code. The wide
 camera and the seconds per light set-up are still to be measured (`legibility.py lights --time`).
 
-Flicker (`blink.py`, still camera): new floor and house in `signature`, 8 frames in the tactical camera: 0.315 % blinking pixels (before 0.327 %),
-0.006 % blinking all the time, PASS. **The one-second clips of the three final directions are still to be rendered**
-(`tools/gev2/flick.sh <style>`).
+Flicker (`tools/gev2/flick.sh <style>`: one second of `gev2-spain`, still tactical camera, 30 frames, tier PRODUCTION; `blink.py`), with the new stands:
+
+| look | pixels that blink, mean | worst frame | blinking all the time | brightness step | |
+|---|---|---|---|---|---|
+| `signatureV2` | 0.299 % | 0.411 % | 0.0000 % | 0.30 | PASS |
+| `cinematic3d` | 0.349 % | 0.504 % | 0.0002 % | 0.26 | PASS |
+| `tacticalPro` | 0.270 % | 0.389 % | 0.0002 % | 0.28 | PASS |
+
+Stands alone, from court level and without lens blur (the worst case; `signatureV2`): still camera, 14 frames, 0.098 % blinking pixels against 0.097 % with the old
+stands, mean change per frame 1.21 against 1.20 grey levels, PASS. In a pan (12 frames) the picture was followed at full size: the people look the same from frame to
+frame, the change after following is 1.1 grey levels, as with a still camera. Nothing crawls.
+
+Cost of the new stands: 1 to 3 % fewer triangles, about 100 more draw calls (section 4). Times of a whole frame could not be used, the machine was too busy: one run said
++80 %, but ambient occlusion, which cannot depend on the stands, rose by 65 % in it; the other said -25 %. Measure again with `engine_shots.py cost` on a quiet machine.
 
 Known weaknesses:
 - The matrix is one frame of one play from two cameras: enough to compare presets with each other, no promise for every play. Run `legibility.py frame` on
   the key frame of a new reel.
 - Ball against wood for red-green colour-blind viewers and in greyscale stays the weakest number of `signatureV2` and `cinematic3d` (section 8).
-- `cinematic3d` is no teaching look: the cobalt defence keeps dE 29 on average, but the weakest 10 % of its outline fall to 7 on the dark floor. Explain the play in
+- `cinematic3d` is no teaching look: the cobalt defence keeps dE 29 on average, but the weakest 10 % of its outline fall to 8 on the dark floor. Explain the play in
   `tacticalPro`.
-- Shirt numbers do not identify players in the tactical camera on a phone: of five visible numbers one is taller than 9 px at 360 px width (at court
+- Shirt numbers do not identify players in the tactical camera on a phone: of five visible numbers two are taller than 9 px at 360 px width (at court
   level all five). Explanations need labels from the graphics layer.
 - The lettering in the paint and on the apron reads from behind half court; from behind the baseline it stands on its head, as on a real court.
-- People in the stands are simple bodies. They hold in the blur of the stands and at distance; no sharp close-ups of the crowd.
+- People in the stands are simple bodies. They hold in the blur of the stands, at distance and at mid distance; within a few metres and in focus their round torsos show.
 - Seconds per frame come from a machine shared by seven workers: compare values of one run only.
 
 ## 11. Commands
@@ -183,6 +255,7 @@ python3 tools/gev2/legibility.py lights --time --serve /tmp/gev2/bundle/look --o
 python3 tools/gev2/legibility.py frame picture.jpg --mask mask.png --sheet phone.jpg                                       # one finished frame
 python3 tools/gev2/sheets.py finals --cam tactical,hero --anim gev2/anim/gev2-spain.anim.json --play template/tactical/plays/gev2-spain.json --serve /tmp/gev2/bundle/look
 python3 tools/gev2/sheets.py materials --style signatureV2 --anim gev2/anim/gev2-spain.anim.json --play template/tactical/plays/gev2-spain.json --serve /tmp/gev2/bundle/look
+python3 tools/gev2/look_pages.py --frames /tmp/gev2/out/look/leg --out /tmp/gev2/out/look/sheets                            # 2000 px pages for the owner: 14 lights, 10 grades, 10 floors, 11 styles
 tools/gev2/flick.sh signatureV2 tactical /tmp/gev2/bundle/look /tmp/gev2/out/look                                            # one second, still camera, blink.py
 python3 -m pytest -q tools/tests/test_gev2_look.py
 ```

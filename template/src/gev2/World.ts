@@ -38,6 +38,8 @@ export type FocusKey = {at: number; on: 'target' | 'ball' | string | V3; apertur
 export type HouseKey = {at: number; key?: number; rim?: number; hall?: number};
 export type Gev2Spec = VfxSpec & {
   id?: string; fps?: number; duration?: number; width?: number; height?: number;
+  /** CINEMATIC_GL: open part of the frame time (0.5 = 180 degrees, the default). 0 = sharp cover: the sub-frames still smooth edges and lens blur */
+  shutter?: number;
   /** baked animation (public path or URL) and its play (object, or public path / URL of the JSON) */
   anim: string; play?: Play | string;
   style?: StyleName | Style; overrides?: unknown; tier?: keyof typeof TIERS;
@@ -275,7 +277,7 @@ export class World {
     if (spec.shotClock !== undefined) this.arena.setClock(String(Math.max(0, Math.ceil(spec.shotClock - t)))); else this.arena.setClock('24');
     const focus = this.focusAt(clip, t, k);
     const tier = this.pipe.tier;
-    const span = tier.sub > 1 ? tier.shutter / (spec.fps ?? 30) : 0;
+    const span = tier.sub > 1 ? (spec.shutter ?? tier.shutter) / (spec.fps ?? 30) : 0;
     this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
       sub: tier.sub > 1 ? (o) => { this.pose(clip + o * span); } : undefined}, this.light.haze && this.keyNow !== 1 ? {...this.light.haze, k: this.light.haze.k * this.keyNow} : this.light.haze);
     if (spec.profile) console.log(`gev2 frame ${frame}: ${(performance.now() - T0).toFixed(0)} ms | ${Object.entries({pose: tP - T0, floor: tF - tP, ...this.pipe.prof!}).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' | ')} | calls ${this.gl.info.render.calls} tris ${this.gl.info.render.triangles}`);
