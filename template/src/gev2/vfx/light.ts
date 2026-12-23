@@ -1,0 +1,141 @@
+// E2A Graphics Engine V2, tactical effects: how light is drawn on the wood. One line = a darkened bed (contrast on honey maple), a soft halo,
+// a thin core and a hot centre. On light floors (court.proj.ink = 1) the same call draws paint: no bed, no hot centre.
+import type {V2} from './geom';
+import {clamp} from './geom';
+
+type G = CanvasRenderingContext2D;
+export type Beam = {color: string; /** core width in metres */ w?: number; a?: number; glow?: number; under?: number; dash?: number[]; off?: number;
+  /** alpha along the line: from `lo` at a to 1 at b */ fade?: {a: V2; b: V2; lo: number}; cap?: CanvasLineCap};
+const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+export const tint = (h: string, a: number) => { const c = rgb(h); return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a).toFixed(4)})`; };
+export const blend = (p: string, q: string, u: number) => { const a = rgb(p), b = rgb(q); return `#${a.map((x, i) => Math.round(x + (b[i] - x) * clamp(u)).toString(16).padStart(2, '0')).join('')}`; };
+/** width factor, extra metres, alpha */
+const BED = [[7.5, 0.06, 0.09], [4.6, 0.04, 0.13], [2.8, 0.02, 0.2], [1.7, 0.01, 0.34]], HALO = [[9.5, 0.03, 0.035], [6.6, 0.02, 0.05], [4.4, 0.01, 0.08], [2.9, 0, 0.13], [1.8, 0, 0.24]];
+
+export const beam = (g: G, p: Path2D, s: Beam, ink = 0) => {
+  const w = s.w ?? 0.06, A = g.globalAlpha * (s.a ?? 1), gl = s.glow ?? 1, un = (s.under ?? 1) * (1 - ink);
+  if (A < 0.004) return;
+  const paint = (c: string, a: number) => {
+    if (!s.fade) return tint(c, a);
+    const gr = g.createLinearGradient(s.fade.a[0], s.fade.a[1], s.fade.b[0], s.fade.b[1]);
+    gr.addColorStop(0, tint(c, a * s.fade.lo));
+    gr.addColorStop(0.55, tint(c, a * (s.fade.lo + (1 - s.fade.lo) * 0.62)));
+    gr.addColorStop(1, tint(c, a));
+    return gr;
+  };
+  g.save();
+  g.globalAlpha = 1;
+  g.lineCap = s.cap ?? 'round';
+  g.lineJoin = 'round';
+  g.setLineDash(s.dash ?? []);
+  g.lineDashOffset = s.off ?? 0;
+  if (un > 0) for (const [k, m, q] of BED) { g.lineWidth = w * k + m; g.strokeStyle = paint('#000000', q * A * un); g.stroke(p); }
+  if (gl > 0) for (const [k, m, q] of HALO) { g.lineWidth = w * k + m; g.strokeStyle = paint(s.color, q * A * gl * (1 - 0.55 * ink)); g.stroke(p); }
+  g.lineWidth = w;
+  g.strokeStyle = paint(s.color, A);
+  g.stroke(p);
+  if (ink < 0.5) { g.lineWidth = w * 0.42; g.strokeStyle = paint(blend(s.color, '#FFFFFF', 0.6), A * 0.85); g.stroke(p); }
+  g.restore();
+};
+
+// ---------------------------------------------------------------- shapes
+export const poly = (p: V2[], close = false) => {
+  const q = new Path2D();
+  if (!p.length) return q;
+  q.moveTo(p[0][0], p[0][1]);
+  if (p.length < 3) p.slice(1).forEach((v) => q.lineTo(v[0], v[1]));
+  else { for (let i = 1; i < p.length - 1; i++) q.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2); q.lineTo(p[p.length - 1][0], p[p.length - 1][1]); }
+  if (close) q.closePath();
+  return q;
+};
+/** straight edges */
+export const edges = (p: V2[], close = true) => { const q = new Path2D(); p.forEach((v, i) => (i ? q.lineTo(v[0], v[1]) : q.moveTo(v[0], v[1]))); if (close) q.closePath(); return q; };
+/** closed smooth curve through the middle of the edges */
+export const blob = (p: V2[]) => {
+  const q = new Path2D(), n = p.length, m = (i: number): V2 => [(p[i % n][0] + p[(i + 1) % n][0]) / 2, (p[i % n][1] + p[(i + 1) % n][1]) / 2];
+  const s = m(n - 1);
+  q.moveTo(s[0], s[1]);
+  for (let i = 0; i < n; i++) { const e = m(i); q.quadraticCurveTo(p[i][0], p[i][1], e[0], e[1]); }
+  q.closePath();
+  return q;
+};
+export const arc = (x: number, y: number, r: number, a0 = 0, a1 = Math.PI * 2) => { const q = new Path2D(); q.arc(x, y, r, a0, a1); return q; };
+/** ring of n arcs with gaps, turned by `spin`; on = how much of every arc is drawn (0..1) */
+export const broken = (x: number, y: number, r: number, n: number, gap: number, spin = 0, on = 1) => {
+  const q = new Path2D(), step = (Math.PI * 2) / n;
+  for (let i = 0; i < n; i++) { const a = spin + i * step, b = a + step * (1 - gap) * clamp(on); q.moveTo(x + r * Math.cos(a), y + r * Math.sin(a)); q.arc(x, y, r, a, b); }
+  return q;
+};
+/** soft pool of light (hole = dark centre, 0..1) */
+export const pool = (g: G, x: number, y: number, r: number, color: string, a: number, hole = 0) => {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  for (let i = 0; i <= 8; i++) { const u = i / 8, e = Math.exp(-3.2 * u * u) * (1 - u ** 4); gr.addColorStop(u, tint(color, a * e * (hole ? clamp((u - hole * 0.5) / Math.max(0.05, hole * 0.5)) : 1))); }
+  g.fillStyle = gr;
+  g.beginPath();
+  g.arc(x, y, r, 0, 7);
+  g.fill();
+};
+/** filled area with a gradient from a (alpha lo) to b (alpha hi), on a slightly darker bed */
+export const wash = (g: G, p: Path2D, color: string, a: V2, b: V2, lo: number, hi: number, ink = 0) => {
+  const bed = g.createLinearGradient(a[0], a[1], b[0], b[1]), gr = g.createLinearGradient(a[0], a[1], b[0], b[1]);
+  bed.addColorStop(0, tint('#000000', lo * 0.9 * (1 - ink)));
+  bed.addColorStop(1, tint('#000000', hi * 0.9 * (1 - ink)));
+  g.fillStyle = bed;
+  g.fill(p);
+  gr.addColorStop(0, tint(color, lo));
+  gr.addColorStop(1, tint(color, hi));
+  g.fillStyle = gr;
+  g.fill(p);
+};
+/** open arrow head of light at the end of a direction */
+export const head = (g: G, at: V2, dir: number, size: number, s: Beam, ink = 0) => {
+  const q = new Path2D(), c = Math.cos(dir), n = Math.sin(dir), P = (u: number, v: number): V2 => [at[0] + (c * u - n * v) * size, at[1] + (n * u + c * v) * size];
+  const [a, b, d, e] = [P(0, 0), P(-1, 0.62), P(-0.68, 0), P(-1, -0.62)];
+  q.moveTo(...a); q.lineTo(...b); q.lineTo(...d); q.lineTo(...e); q.closePath();
+  g.save();
+  const A = g.globalAlpha * (s.a ?? 1);
+  g.globalAlpha = 1;
+  if (ink < 0.5) for (const [k, z] of [[0.3, 0.16], [0.14, 0.3]]) { g.lineWidth = size * k; g.lineJoin = 'round'; g.strokeStyle = tint('#000000', z * A); g.stroke(q); }
+  g.lineWidth = size * 0.34;
+  g.strokeStyle = tint(s.color, 0.1 * A);
+  g.stroke(q);
+  g.fillStyle = tint(ink < 0.5 ? blend(s.color, '#FFFFFF', 0.25) : s.color, A);
+  g.fill(q);
+  g.restore();
+};
+/** words and numbers lying on the floor, turned to the camera (yaw in degrees); size = cap height in metres */
+export const floorText = (g: G, text: string, x: number, y: number, size: number, color: string, yaw: number, ink = 0, align: CanvasTextAlign = 'center') => {
+  g.save();
+  g.translate(x, y);
+  g.rotate((yaw * Math.PI) / 180 + Math.PI);
+  g.scale(size / 100, -size / 100);
+  g.font = `400 ${100 / 0.86}px Anton, Impact, sans-serif`;
+  g.letterSpacing = '4px';
+  g.textAlign = align;
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  const A = g.globalAlpha;
+  if (ink < 0.5) for (const [w, a] of [[58, 0.1], [36, 0.16], [18, 0.3]]) { g.lineWidth = w; g.globalAlpha = A * a; g.strokeStyle = '#000000'; g.strokeText(text, 0, 4); }
+  g.globalAlpha = A;
+  g.fillStyle = color;
+  g.fillText(text, 0, 4);
+  g.restore();
+};
+/** numbered node: disc of light with a dark figure */
+export const badge = (g: G, n: string, x: number, y: number, r: number, color: string, yaw: number, ink = 0) => {
+  pool(g, x, y, r * 2.4, ink < 0.5 ? '#000000' : color, 0.5 * (1 - ink) + 0.12 * ink);
+  g.fillStyle = color;
+  g.beginPath();
+  g.arc(x, y, r, 0, 7);
+  g.fill();
+  g.save();
+  g.translate(x, y);
+  g.rotate((yaw * Math.PI) / 180 + Math.PI);
+  g.scale(r / 100, -r / 100);
+  g.font = '400 138px Anton, Impact, sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillStyle = ink < 0.5 ? '#0B1C3D' : '#FFFFFF';
+  g.fillText(n, 0, 10);
+  g.restore();
+};

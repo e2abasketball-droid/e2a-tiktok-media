@@ -36,10 +36,13 @@ const shadowChunk = () => {
   return out;
 };
 
+/** hooks that run after the material's own changes (vfx/calm.ts) */
+export const LATE: ((m: THREE.Material, key: string, sh: Shader) => void)[] = [];
 export const patch = <M extends THREE.Material>(m: M, key: string, f?: (sh: Shader) => void): M => {
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace('#include <shadowmap_pars_fragment>', shadowChunk());
     f?.(sh as unknown as Shader);
+    for (const h of LATE) h(m, key, sh as unknown as Shader);
   };
   m.customProgramCacheKey = () => `gev2|${key}|${SHADOW.blocker}|${SHADOW.taps}`;
   return m;

@@ -26,6 +26,8 @@ import type {Grade} from './post';
 import {NOISE, patch, rep, SHADOW, smooth} from './shader';
 import type {Style, StyleName} from './styles';
 import {styleOf} from './styles';
+import type {VfxSpec} from './vfx/layer';
+import {VfxLayer} from './vfx/layer';
 
 export type V3 = [number, number, number];
 /** aperture in metres (0 = everything sharp); range = metres around the focus that stay sharp (tactics first) */
@@ -50,7 +52,7 @@ export type Gev2Spec = {
   shotClock?: number;
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
   profile?: boolean;
-};
+} & VfxSpec;
 export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel; extras?: THREE.Group}>};
 
 /** monotone cubic through the time keys: speed ramps without a jerk, never backwards */
@@ -127,6 +129,7 @@ export class World {
   ball = ballMesh();
   pipe: Pipeline;
   private fx: FxLayer;
+  private vfx: VfxLayer;
   private play?: Play;
   private anim: Anim;
   private light: LightPreset;
@@ -176,8 +179,11 @@ export class World {
       s.add(at.obj);
     });
     s.add(this.ball);
-    this.fx = new FxLayer(spec.fx ?? [], a.anim, a.play, this.style.palette);
-    s.add(this.fx.group);
+    const ink = this.style.court.proj?.ink ?? 0;
+    this.fx = new FxLayer(spec.fx ?? [], a.anim, a.play, this.style.palette, ink);
+    this.vfx = new VfxLayer({spec, anim: a.anim, models: a.models, pal: this.style.palette, ink, arena: this.arena.group, ball: this.ball, athletes: this.athletes, W, H, dur: spec.duration ?? 5, time: (c) => timeAt(spec.time, c),
+      cam: (c) => { const k = new THREE.PerspectiveCamera(); applyCam(k, camAt(spec, a.play, c), W / H); return k; }});
+    s.add(this.fx.group, this.vfx.group);
     this.pipe = new Pipeline(gl, W, H, tier);
     tick('athletes+pipeline');
     if (spec.profile) console.log(`gev2 build (ms since start): ${lap.join(' | ')}`);
@@ -202,6 +208,7 @@ export class World {
     applyCam(this.camera, k, this.W / this.H);
     this.ball.updateMatrixWorld(true);
     this.fx.update(t, clip, this.camera);
+    this.vfx.update(t, clip, this.camera);
     return {t, k};
   }
   private spin(t: number, b: V3) {
@@ -228,7 +235,7 @@ export class World {
     const tP = performance.now();
     // floor projection layer
     const yaw = (Math.atan2(k.target[0] - k.pos[0], k.pos[1] - k.target[1]) * 180) / Math.PI;
-    const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw}));
+    const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw, ink: this.style.court.proj?.ink}));
     this.court.commit(n);
     const tF = performance.now();
     const mk = this.events.find((e) => e.k === 'make')?.t;
