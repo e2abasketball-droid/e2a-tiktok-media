@@ -95,6 +95,7 @@ if (M.total !== total) throw new Error(`the composition has ${M.total} frames, t
 if (missing.length) throw new Error(`frames missing: ${missing.slice(0, 10).join(', ')}`);
 // the repeated frame of every join must be the same picture
 const joins = fs.readdirSync(dir).filter((f) => f.startsWith('joinf') && f.endsWith(ext)).map((f) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-i', path.join(dir, f), '-i', path.join(dir, f.slice(4)), '-lavfi', 'psnr', '-f', 'null', '-'], {encoding: 'utf8'}); const p = /average:(\S+)/.exec(r.stderr)?.[1] ?? '?'; return {frame: Number(f.slice(5, 10)), psnr: p === 'inf' ? 'identical' : Number(p)}; });
+const bad = joins.filter((j) => j.psnr !== 'identical' && !(j.psnr > 50)); // below 50 dB the two parts are not the same edit (measured: 70 dB and more when they are, 31 dB after a change of 0.016 s in a time map)
 const sound = tracks.length ? path.join(dir, 'audio.wav') : null;
 let loud = null;
 if (sound) {
@@ -107,7 +108,8 @@ const au = sound ? ['-i', sound] : [], ac = sound ? (P.audio === 'pcm' ? ['-c:a'
 fs.mkdirSync(path.dirname(path.resolve(out)), {recursive: true});
 run('ffmpeg', ['-y', '-v', 'error', '-framerate', String(M.fps), '-start_number', String(first), '-i', path.join(dir, `f%05d.${ext}`), ...au, '-frames:v', String(n), ...vf, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', ...ac, out]);
 const info = JSON.parse(run('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,codec_name,width,height,nb_read_frames,pix_fmt,color_space:format=duration,size,bit_rate', '-of', 'json', out]).stdout), v = info.streams.find((s) => s.codec_type === 'video');
-const report = {file: path.resolve(out), preset: pn, frames: n, encoded: Number(v.nb_read_frames), size: `${v.width}x${v.height}`, fps: M.fps, seconds: Number(info.format.duration), mbps: Number((info.format.bit_rate / 1e6).toFixed(2)), mb: Number((info.format.size / 1048576).toFixed(2)), color: v.color_space, lint: found, joins, audio: loud, segments: log, minutes: Number(((Date.now() - T0) / 60000).toFixed(1))};
+const report = {file: path.resolve(out), preset: pn, frames: n, encoded: Number(v.nb_read_frames), size: `${v.width}x${v.height}`, fps: M.fps, seconds: Number(info.format.duration), mbps: Number((info.format.bit_rate / 1e6).toFixed(2)), mb: Number((info.format.size / 1048576).toFixed(2)), color: v.color_space, lint: found, joins, joinsOk: !bad.length, audio: loud, segments: log, minutes: Number(((Date.now() - T0) / 60000).toFixed(1))};
 if (report.encoded !== n) throw new Error(`encoded ${report.encoded} frames, expected ${n}`);
 fs.writeFileSync(`${out}.report.json`, JSON.stringify(report, null, 1));
 console.log(JSON.stringify(report));
+if (bad.length) { console.error(`JOIN FAILED at frame ${bad.map((j) => `${j.frame} (${j.psnr} dB)`).join(', ')}: the parts were rendered from different versions of the edit; delete the older frames in ${dir} and start again`); process.exitCode = 5; }
