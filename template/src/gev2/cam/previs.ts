@@ -27,26 +27,31 @@ const ring = (c: V3, r: number, n = 14): V3[] => Array.from({length: n}, (_, i) 
 const PAINT: [string, V3[]][] = [['apron', [[-W - 3, -2.5, 0], [W + 3, -2.5, 0], [W + 3, 17, 0], [-W - 3, 17, 0]]], ['wood', LINES[0].slice(0, 4)], ['paint', LINES[1]]];
 const BOARD: V3[] = LINES[5].slice(0, 4), POST: V3[] = [[0, 1.0, 3.3], [0, -0.6, 3.0], [0, -1.3, 0.2]];
 
-/** n frames spread over the piece, or every frame of it when fps is given (clip) */
+/** one picture: shot k (from 0) at clip second c; at = second of the piece at which the shot starts */
+const figure = (x: ShotLite, k: number, c: number, at: number): any => {
+  const t = Math.min(x.stage.duration, timeAt(x.spec.time, c)), cam = camOf(x, c), v = viewOf(cam, aspectOf(x.spec));
+  const xy = (p: V3): P2 => { const q = v(p); return [+q.x.toFixed(4), +q.y.toFixed(4)]; };
+  // everything is cut at a plane 0.25 m in front of the lens
+  const cut = (a: V3, b: V3): V3 => { const p = v(a).d, q = v(b).d, u = (0.25 - p) / (q - p); return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; };
+  const area = (P: V3[]) => { const o: V3[] = []; P.forEach((p, j) => { const q = P[(j + 1) % P.length], a = v(p).d > 0.25, b = v(q).d > 0.25; if (a) o.push(p); if (a !== b) o.push(cut(p, q)); }); return o.map(xy); };
+  const line = (P: V3[]) => { const o: (P2 | null)[] = []; P.forEach((p, j) => { if (!j) return; const q = P[j - 1], a = v(q).d > 0.25, b = v(p).d > 0.25; if (!a && !b) return void o.push(null); if (!o.length || o[o.length - 1] === null || !a) o.push(null, xy(a ? q : cut(q, p))); o.push(xy(b ? p : cut(p, q))); }); return o; };
+  const capsOf = (id: string) => x.stage.capsules(id, t).map(([a, b, r]) => { const p = v(a), q = v(b), z = (p.d + q.d) / 2; return {d: z, a: [p.x, p.y], b: [q.x, q.y], r: r / Math.max(0.2, z)}; }).filter((q) => q.d > 0.25);
+  const need = new Set((((x.spec as any).cam?.essential ?? []) as {ids: string[]; t0: number; t1: number}[]).filter((e) => t >= e.t0 - 0.05 && t <= e.t1 + 0.05).flatMap((e) => e.ids));
+  const bodies = x.stage.ids.map((id) => { const b = x.stage.body(id, t), caps = capsOf(id), top = v(b.top); return {id, d: v(b.chest).d, need: need.has(id), caps, top: [top.x, top.y], shadow: area(ring(b.hips, 0.42))}; }).filter((b) => b.caps.length === 10).sort((a, b) => b.d - a.d);
+  const B = x.stage.ball(t), b = v(B);
+  return {shot: k + 1, clip: at + c, t, need: need.size > 0, floor: PAINT.map(([c2, P]) => [c2, area(P)]), lines: LINES.slice(0, 4).map(line), rim: line(LINES[4]), board: area(BOARD), post: line(POST), hoopD: v([0, 1.4, 3.2]).d, bodies, ball: [b.x, b.y, 0.121 / Math.max(0.2, b.d), b.d], ballShadow: area(ring(B, 0.14)), k: 0.5 / Math.tan((cam.fov * Math.PI) / 360), aspect: aspectOf(x.spec)};
+};
+
+/** n pictures spread over the piece, or every frame of it when fps is given (clip) */
 export const previs = (shots: ShotLite[], n: number, fps?: number) => {
   const total = shots.reduce((a, s) => a + (s.spec.duration ?? 5), 0), frames: any[] = [];
   let at = 0;
   for (const [k, x] of shots.entries()) {
-    const d = x.spec.duration ?? 5, m = Math.max(1, Math.round(fps ? d * fps : (n * d) / total));
-    for (let i = 0; i < m; i++) {
-      const c = fps ? i / fps : (m === 1 ? 0.5 : i / (m - 1)) * (d - 1e-3), t = Math.min(x.stage.duration, timeAt(x.spec.time, c)), cam = camOf(x, c), v = viewOf(cam, aspectOf(x.spec));
-      const xy = (p: V3): P2 => { const q = v(p); return [+q.x.toFixed(4), +q.y.toFixed(4)]; };
-      // everything is cut at a plane 0.25 m in front of the lens
-      const cut = (a: V3, b: V3): V3 => { const p = v(a).d, q = v(b).d, u = (0.25 - p) / (q - p); return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; };
-      const area = (P: V3[]) => { const o: V3[] = []; P.forEach((p, j) => { const q = P[(j + 1) % P.length], a = v(p).d > 0.25, b = v(q).d > 0.25; if (a) o.push(p); if (a !== b) o.push(cut(p, q)); }); return o.map(xy); };
-      const line = (P: V3[]) => { const o: (P2 | null)[] = []; P.forEach((p, j) => { if (!j) return; const q = P[j - 1], a = v(q).d > 0.25, b = v(p).d > 0.25; if (!a && !b) return void o.push(null); if (!o.length || o[o.length - 1] === null || !a) o.push(null, xy(a ? q : cut(q, p))); o.push(xy(b ? p : cut(p, q))); }); return o; };
-      const capsOf = (id: string) => x.stage.capsules(id, t).map(([a, b, r]) => { const p = v(a), q = v(b), z = (p.d + q.d) / 2; return {d: z, a: [p.x, p.y], b: [q.x, q.y], r: r / Math.max(0.2, z)}; }).filter((q) => q.d > 0.25);
-      const need = new Set((((x.spec as any).cam?.essential ?? []) as {ids: string[]; t0: number; t1: number}[]).filter((e) => t >= e.t0 - 0.05 && t <= e.t1 + 0.05).flatMap((e) => e.ids));
-      const bodies = x.stage.ids.map((id) => { const b = x.stage.body(id, t), caps = capsOf(id), top = v(b.top); return {id, d: v(b.chest).d, need: need.has(id), caps, top: [top.x, top.y], shadow: area(ring(b.hips, 0.42))}; }).filter((b) => b.caps.length === 10).sort((a, b) => b.d - a.d);
-      const B = x.stage.ball(t), b = v(B);
-      frames.push({shot: k + 1, clip: at + c, t, need: need.size > 0, floor: PAINT.map(([c2, P]) => [c2, area(P)]), lines: LINES.slice(0, 4).map(line), rim: line(LINES[4]), board: area(BOARD), post: line(POST), hoopD: v([0, 1.4, 3.2]).d, bodies, ball: [b.x, b.y, 0.121 / Math.max(0.2, b.d), b.d], ballShadow: area(ring(B, 0.14)), k: 0.5 / Math.tan((cam.fov * Math.PI) / 360), aspect: aspectOf(x.spec)});
-    }
+    const d = x.spec.duration ?? 5, m = x.stage ? Math.max(1, Math.round(fps ? d * fps : (n * d) / total)) : 0;      // a closing card has no court
+    for (let i = 0; i < m; i++) frames.push(figure(x, k, fps ? i / fps : (m === 1 ? 0.5 : i / (m - 1)) * (d - 1e-3), at));
     at += d;
   }
   return frames;
 };
+/** pictures of chosen moments: [shot from 0, clip second] */
+export const figuresAt = (shots: ShotLite[], when: [number, number][]) => when.map(([k, c]) => figure(shots[k], k, c, shots.slice(0, k).reduce((a, s) => a + (s.spec.duration ?? 5), 0)));

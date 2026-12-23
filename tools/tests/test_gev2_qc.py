@@ -383,6 +383,16 @@ def test_whole_command_on_a_video(tmp_path, spec):
     assert not r['broken'], r['measured']
     assert abs(F['black']['t'] - 1.0) < 0.04 and 'flicker' in F and r['measured']['picture']['frames'] == 48
     assert r['verdict'] == 'FAIL' and 'length' not in F
+    # the moments as pictures: the black frame comes from the video, without a video the same moment is drawn with figures
+    import evidence
+    from PIL import Image
+    B = [x for x in r['findings'] if x['code'] == 'black'] + [{'level': 'WARN', 'cat': 'camera', 'code': 'x', 'text': 'O1 is small', 't': 0.4}, {'level': 'INFO', 'cat': 'camera', 'code': 'y', 'text': 'no picture', 't': 1.4}]
+    assert [round(m['t'], 1) for m in evidence.moments(Piece(f), B)] == [0.4, 1.0]
+    for video, dark in ((v, True), (None, False)):
+        o = np.asarray(Image.open(evidence.sheet(Piece(f), B, str(tmp_path / 'qc.jpg'), video)).convert('L'), float)
+        H = o.shape[0] - evidence.CAP
+        assert o.shape[1] == 2 * evidence.W and (o[20:H - 20, evidence.W + 20:-20].mean() < 12) == dark
+    assert evidence.sheet(Piece(f), [], str(tmp_path / 'no.jpg')) is None and not os.path.exists(tmp_path / 'no.jpg')
 
 
 @baked

@@ -10,7 +10,7 @@ camera    essential players, ball, references, cuts, movement (src/gev2/cam/chec
 graphics  two overlays at most, reading time, safe area, words on each other, red only for an error
 picture   needs --video: black, blank, repeated frames, flashes, flicker, clipped, crushed, ball contrast, size on a phone
 
-Writes <out>/qc.json and <out>/qc.md and prints the table. Exit code 1 when something FAILs, 2 when a judge could not run.
+Writes <out>/qc.json, <out>/qc.md and <out>/qc.jpg (the moments of the findings) and prints the table. Exit code 1 when something FAILs, 2 when a judge could not run.
 A PASS is NOT an approval for publishing: people look at the picture and the owner decides."""
 import argparse
 import json
@@ -20,6 +20,7 @@ import time
 import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import evidence  # noqa: E402
 import judge_bodies  # noqa: E402
 import judge_camera  # noqa: E402
 import judge_game  # noqa: E402
@@ -89,6 +90,10 @@ def main():
         os.makedirs(a.out, exist_ok=True)
         json.dump(r, open(os.path.join(a.out, 'qc.json'), 'w'), indent=1)
         open(os.path.join(a.out, 'qc.md'), 'w').write(table(r, 10 ** 6))
+        try:
+            evidence.sheet(Piece(a.spec), r['findings'], os.path.join(a.out, 'qc.jpg'), a.video)
+        except Exception as e:                                    # the pictures are a help, the verdict stands without them
+            print(f'no qc.jpg: {type(e).__name__}: {str(e)[:200]}')
     print(md)
     print(f"{r['verdict']}. {NOTE}")
     sys.exit(1 if r['verdict'] == 'FAIL' else 2 if r['broken'] else 0)

@@ -91,7 +91,8 @@ taken and the log says why. The result is a draft for a person: `"cam".beat` and
 | graphics | more than two overlays at once, too little time to read, words outside the safe area, cut, on each other or too small, red without a defensive error, unknown marks | new |
 | picture (`--video`) | black, blank, repeated frames, flashes, flicker (only where the camera stands still), clipped, crushed, ball contrast and size on a phone, red nobody asked for | new + `blink.py` |
 
-Writes `qc.json` and `qc.md` (time, reason) and prints the table; about 3 s without video, plus 1 s per 45 frames of video. Exit code 1 = FAIL, 2 = a judge could not run.
+Writes `qc.json`, `qc.md` (time, reason) and `qc.jpg` (the moments of the findings: frames of the video, or simple figures, with the players it is about
+framed) and prints the table; about 3 s without video, plus 1 s per 45 frames of video. Exit code 1 = FAIL, 2 = a judge could not run.
 Reads a single spec, a shot list or a piece of the editing layer (`cuts`, `layers`, closing cards with `still`; it takes the length of the
 transitions and the rules of `src/gev2/edit/` when that folder is there, `GEV2_EDIT` = another place). What no shot shows cannot fail a piece: it is a WARN. **A PASS is not an approval for publishing.** Five rings under five players at the same
 time are ONE graphic; give graphics that belong together the same `"beat"`. Red needs `args.why`, `args.event` (id of an event) or a defender whom an

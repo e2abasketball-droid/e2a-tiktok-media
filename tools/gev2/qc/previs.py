@@ -27,7 +27,7 @@ def capsule(d, a, b, r, col):
         d.ellipse([q[0] - r, q[1] - r, q[0] + r, q[1] + r], fill=col)
 
 
-def draw(f, W, H, ss=2):
+def draw(f, W, H, ss=2, label=True):
     w, h = W, H
     W, H = W * ss, H * ss
     u = W / 360
@@ -92,7 +92,8 @@ def draw(f, W, H, ss=2):
         if b['need'] or not f['need']:
             p = P(b['top'])
             d.text((p[0], p[1] - 5 * u), b['id'], font=ft, fill=(255, 255, 255), stroke_width=round(1.4 * u), stroke_fill=(12, 18, 36), anchor='ms')
-    d.text((6 * u, 4 * u), 'S%d  clip %.2f  t %.2f' % (f['shot'], f['clip'], f['t']), font=ImageFont.truetype(FONT, round(13 * u)), fill=(255, 220, 120), stroke_width=round(u), stroke_fill=(12, 18, 36))
+    if label:
+        d.text((6 * u, 4 * u), 'S%d  clip %.2f  t %.2f' % (f['shot'], f['clip'], f['t']), font=ImageFont.truetype(FONT, round(13 * u)), fill=(255, 220, 120), stroke_width=round(u), stroke_fill=(12, 18, 36))
     return im.resize((w, h), Image.LANCZOS)
 
 
