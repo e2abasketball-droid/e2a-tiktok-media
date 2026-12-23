@@ -11,7 +11,10 @@ Plays: learn/episodes/E2AL-002/plays.py -> tactical/plays/e2al2-*.json (+ 4 E2AL
 """
 import argparse, json, math, os, re, sys
 
+
 D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
+import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'scripts'))
 from tactical_framing import fit_orbit  # noqa: E402
@@ -48,6 +51,7 @@ CAM_TOP = cam(COURT, pitch=16, fov=40, safe=(0.03, 0.03, 0.11, 0.07))
 CAM_TOP_PANEL = cam(COURT, pitch=16, fov=40, safe=(0.03, 0.34, 0.11, 0.07))
 CAM_CLOSE = cam((-4.6, 6.4, 0.2, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
 CAM_CLOSE_L = cam((-6.4, 4.6, 0.2, 8.6), pitch=36, safe=(0.04, 0.04, 0.13, 0.15))
+CAM_OUTLET = cam((-7.3, 7.3, -0.1, 14.2), safe=(0.03, 0.03, 0.12, 0.2))                       # V4 (C-002-3): court widened to y 14 for the outlet + run
 CAM_INTRO_A = {**CAM_MAIN, 'yaw': -24, 'pitch': 46, 'dist': round(CAM_MAIN['dist'] * 0.92, 3)}
 key = lambda at, rig, ease='inOut': {'at': r3(at), 'rig': rig, 'ease': ease}
 
@@ -85,6 +89,59 @@ def passes(k, t_lo=0, t_hi=99, fr=None, to=None):
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------- V4 no-flicker
+def read_time(learn, wps=3.3, base=0.6):
+    """SYS-7 (owner 13 Dec): a caption / point stays on screen at least words/3.3 + 0.6 s. The 'from' (voice anchor)
+    never moves: the 'to' is extended, up to the start of the next item of the same type."""
+    for i, it in enumerate(learn):
+        if it['type'] not in ('caption', 'point') or it['to'] <= 0:
+            continue
+        txt = ' '.join([it.get('text', ''), it.get('sub', ''), it.get('heading', '')] + [x.get('text', '') for x in it.get('items', [])])
+        need = len(txt.split()) / wps + base
+        if it['to'] - it['from'] >= need:
+            continue
+        nxt = min([o['from'] for o in learn if o is not it and o['type'] == it['type'] and o['from'] >= it['from']] + [1e9])
+        it['to'] = r3(min(it['from'] + need, nxt))
+        if it['to'] - it['from'] < need - 1e-3:
+            print('SYS-7 WARNING: still short', it['type'], it['from'], txt)
+
+
+def bridge_cuts(shots, learn, eps=0.06):
+    """V4 (13 Dec audit E2AL-002-V-FLICKER): an overlay that is the same on both sides of a cut (player markers, zone
+    links, the same floor label...) used to fade out at the end of one shot and fade in at the start of the next: 2-3
+    frames without it. Same overlay (all keys but from/to) ending at the cut and starting at it -> emitted as one span:
+    the outgoing one runs past the cut, the incoming one starts before it (no fades at the cut). Same for consecutive
+    identical screen items (pins) and Learn items (badges, tags) that touch."""
+    sig = lambda o: json.dumps({k: v for k, v in o.items() if k not in ('from', 'to')}, sort_keys=True)
+    for A, B in zip(shots, shots[1:]):
+        if A['play'] != B['play']:
+            continue                                      # another play: the markers really are other players
+        cut = r3(B['at'] - A['at'])
+        for key_ in ('ov3', 'screen'):
+            nxt = {}
+            for o in B[key_]:
+                if o.get('from') is not None and abs(o['from']) <= eps:
+                    nxt.setdefault(sig(o), []).append(o)
+            for o in A[key_]:
+                if o.get('to') is None or abs(o['to'] - cut) > eps:
+                    continue
+                m = nxt.get(sig(o))
+                if m:
+                    o['to'] = r3(cut + 1.0)
+                    m.pop(0)['from'] = -1.0
+                    if not m:
+                        nxt.pop(sig(o))
+    learn.sort(key=lambda x: x['from'])
+    for i, a in enumerate(learn):
+        for b in learn[i + 1:]:
+            if b['from'] > a['to'] + eps:
+                break
+            if b is not a and a['type'] in ('badge',) and sig(a) == sig(b) and abs(b['from'] - a['to']) <= eps + 0.1:
+                a['to'] = b['to']
+                b['_drop'] = True
+    learn[:] = [x for x in learn if not x.pop('_drop', False)]
+
+
 # ---------------------------------------------------------------------------------------------------------- the edit
 def pend(k):
     return M[k]['end']
@@ -94,6 +151,7 @@ def pend(k):
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -118,6 +176,13 @@ def build(words, voice, music=None):
             assert -1e-6 <= v <= 1.12, (sid, 'playback speed', round(v, 3), a, b)
             sp.append(round(v, 2))
         assert rml[-1][1] <= PL[play]['duration'] + 1e-3, (sid, 'remap past the play end', rml[-1][1], PL[play]['duration'])
+        # V4 (audit V-CATCHSNAP): at exactly t = duration no hold is active (holds end at `to`, exclusive), so the v33
+        # ball fell back to the engine ball, 0.7 m away from the hands, for the frozen tail of a clip. Play time is kept
+        # 4 ms short of the end (strictly increasing, as the engine needs).
+        cap = PL[play]['duration'] - 0.004
+        for i in range(len(rml) - 1, -1, -1):
+            lim = cap if i == len(rml) - 1 else rml[i + 1][1] - 0.0001
+            rml[i][1] = r3(min(rml[i][1], lim)) if rml[i][1] > lim else rml[i][1]
         SPEEDS[sid] = sp
         conv = []
         for o in ov:
@@ -186,8 +251,8 @@ def build(words, voice, music=None):
                            ring('X5', tc, t1, WHITE, 0.95, True), protect(W(2, 'rim') - 0.2, t1)],
         pins([('X1', 'TOP', ta + 0.2, t1, 'gold'), ('X2', 'TOP', ta + 0.35, t1, 'gold'), ('X3', 'LOW', tb + 0.3, t1, 'gold'),
               ('X4', 'LOW', tb + 0.45, t1, 'gold'), ('X5', 'MIDDLE', tc + 0.2, t1, 'gold')]))
-    item('caption', ta, tb - 0.15, text='2 DEFENDERS AT THE TOP')
-    item('caption', tb, tc - 0.15, text='2 LOW DEFENDERS', sub='one on each side of the lane')
+    item('caption', ta, tb - 0.15, text='2 AT THE TOP')   # V4 S-READ: 4 words in 1.8 s
+    item('caption', tb, tc - 0.15, text='2 LOW DEFENDERS', sub='each side of the lane')   # SYS-7 read time
     item('caption', tc, Ee(2) + 0.1, text='1 IN THE MIDDLE', sub='in front of the rim')
     # objectives (line 3): frozen picture, panel; the paint / rim protection and the coverage shape
     t0 = cut['c1o']
@@ -272,7 +337,7 @@ def build(words, voice, music=None):
                            links(W(8, 'calls'), t1, hull=True)],
         pins([('X5', 'THE ANCHOR', W(8, 'anchor') - 0.3, W(8, 'calls') - 0.1, 'gold'), ('X5', 'CALLS EVERY ROTATION', W(8, 'calls'), t1, 'gold')]))
     item('badge', t0 + 0.1, t1, text='MIDDLE DEFENDER')
-    item('caption', W(8, 'because'), t1 + 0.1, text='THE MIDDLE SEES THE WHOLE FLOOR', sub='so the middle talks')
+    item('caption', W(8, 'because'), t1 + 0.1, text='THE MIDDLE SEES IT ALL', sub='and talks')   # V4 S-READ
 
     # ===================================================================================== CH3 DEFENSIVE ROTATIONS
     t0 = cut['ch3']
@@ -338,8 +403,8 @@ def build(words, voice, music=None):
     item('summary', W(16, 'Pressure') - 0.2, t1 + 0.2, heading='EVERY ROTATION', items=[
         {'text': 'PRESSURE ON THE BALL', 'at': r3(W(16, 'Pressure') - 0.1)}, {'text': 'HELP BEHIND IT', 'at': r3(W(16, 'Help') - 0.1)},
         {'text': 'SOMEONE AT THE RIM · ALWAYS', 'at': r3(W(16, 'Someone') - 0.1)}]) if False else None
-    item('caption', W(16, 'Pressure') - 0.1, W(16, 'Help') - 0.1, text='PRESSURE ON THE BALL')
-    item('caption', W(16, 'Help'), W(16, 'Someone') - 0.1, text='HELP BEHIND IT')
+    item('caption', W(16, 'Pressure') - 0.1, W(16, 'Help') - 0.1, text='BALL PRESSURE')   # V4 S-READ
+    item('caption', W(16, 'Help'), W(16, 'Someone') - 0.1, text='HELP BEHIND')   # SYS-7 read time (next caption anchored to 'Someone')
     item('caption', W(16, 'Someone'), t1 + 0.2, text='SOMEONE AT THE RIM · ALWAYS')
 
     # ================================================================================ CH4 HIGH POST & SHORT CORNER
@@ -353,7 +418,7 @@ def build(words, voice, music=None):
     pts += play_at(pts[-1][0] + 0.001, mh['p_hp_c'] + 0.05, mh['p_hp_c'] + 1.0, 0.45)
     add('04-hp', t0, 'hp', RM(t0, t1, pts), [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.95))],
         markers(t0, t1) + [band(['X1', 'X2'], W(18, 'between'), W(18, 'When') - 0.1, WHITE, 0.18), band(['X3', 'X5', 'X4'], W(18, 'between') + 0.2, W(18, 'When') - 0.1, WHITE, 0.18),
-                           space(0.1, 5.0, W(18, 'high') - 0.2, W(18, 'When'), 0.9), ftext('HIGH POST', 0.1, 5.0, W(18, 'high'), W(18, 'When') - 0.1, 0.5),
+                           space(0.6, 5.7, W(18, 'high') - 0.2, W(18, 'When'), 0.9), ftext('HIGH POST', 0.6, 5.7, W(18, 'high'), W(18, 'When') - 0.1, 0.5),   # V4: the catch is at the FT line
                            route('X5', mh['stepup'], mh['p_hp_c'] + 0.9, W(18, 'middle') - 0.2, t1, WHITE, True),
                            route('X3', mh['stepup'], mh['p_hp_c'] + 0.9, W(18, 'pinch') - 0.4, t1, WHITE, True), route('X4', mh['stepup'], mh['p_hp_c'] + 0.9, W(18, 'pinch') - 0.4, t1, WHITE, True)]
         + passes('hp', mh['p_hp'] - 0.05, mh['p_hp'] + 0.05, t0, t1),
@@ -380,7 +445,8 @@ def build(words, voice, music=None):
         + passes('hp', mh['p_sc'] - 0.05, mh['p_sc'] + 0.05, t0, t1),
         pins([('O5', 'DANGER', t0 + 0.4, W(20, 'The') - 0.2, 'red'), ('X4', 'MEETS THE CATCH', W(20, 'meets') - 0.2, W(20, 'recovers') - 0.2, 'gold'),
               ('X5', 'RECOVERS TO THE RIM', W(20, 'recovers') - 0.1, t1, 'gold')]))
-    item('caption', S(20), W(20, 'The') - 0.1, text='HIGH POST → SHORT CORNER', sub='the most dangerous pass', tone='red')
+    # V4 S-READ: held to the end of the shot (was 1.6 s for 9 words); S-CONTRAST: the red sub line in a lighter red (>= 4.5:1 on navy)
+    item('caption', S(20), t1 + 0.1, text='HIGH POST → SHORT CORNER', sub='the most dangerous pass', tone='red')
     # overload (line 21)
     t0 = cut['c4ov']
     mo = M['overload']
@@ -447,7 +513,9 @@ def build(words, voice, music=None):
     add('05-list', t0, 'c5-good', RM(t0, t1, [(t0, mg['p_rev2_c'] + 0.9)]), [key(t0, CAM_PANEL), key(t1, CAM_PANEL)],
         markers(t0, t1) + [links(t0, t1, hull=True)])
     item('point', t0 + 0.1, t1 + 0.3, heading='Defensive discipline', items=[
-        {'text': 'See the ball and your area', 'at': r3(W(26, 'See') - 0.1)}, {'text': 'Close out short', 'at': r3(W(26, 'Close') - 0.1)},
+        {'text': 'See the ball and your area', 'at': r3(W(26, 'See') - 0.1)}, {'text': 'Close out under control', 'at': r3(W(26, 'Close') - 0.1)},
+        {'text': 'Shooter → tight, high hand', 'at': r3(W(26, 'tight') - 0.1), 'tone': 'white'}, {'text': 'Driver → a step back', 'at': r3(W(26, 'step') - 0.1), 'tone': 'white'},
+        {'text': 'Both → balanced', 'at': r3(W(26, 'balanced') - 0.1), 'tone': 'white'},
         {'text': 'Protect the gaps', 'at': r3(W(26, 'Protect') - 0.1)}, {'text': 'No collapse without a reason', 'at': r3(W(26, 'Never') - 0.1)},
         {'text': 'Recover fast', 'at': r3(W(26, 'Recover') - 0.1)}])
 
@@ -464,26 +532,32 @@ def build(words, voice, music=None):
     pts = [(t0, 0.0)] + play_at(gs - 0.5, mr['shot'] - 0.5, mr['shot'] + 0.05, 1.0)
     pts += play_at(pts[-1][0] + 0.001, mr['shot'] + 0.05, mr['rim'] + 0.15, 0.28)       # slow: find a body, box out
     gb = pts[-1][0]
-    pts += [(max(gb + 0.3, W(29, 'Most') - 0.2), mr['rim'] + 0.1501)]                  # freeze on the seal
+    pts += [(max(gb + 0.3, W(29, 'Read') - 0.2), mr['rim'] + 0.1501)]                  # freeze on the seal
     pts += play_at(pts[-1][0] + 0.001, mr['rim'] + 0.1502, mr['reb'] + 0.5, 0.4)         # the rebound, slow
-    add('06-box', t0, 'reb', RM(t0, t1, pts), [key(t0, CAM_CLOSE), key(t1, push(CAM_CLOSE, 0.95))],
-        markers(t0, t1) + [cov('X3', 'O3', W(28, 'find'), W(29, 'Most') - 0.2, GOLD), cov('X5', 'O4', W(28, 'find') + 0.15, W(29, 'Most') - 0.2, GOLD),
-                           cov('X4', 'O5', W(28, 'find') + 0.3, W(29, 'Most') - 0.2, GOLD),
-                           space(-1.6, 2.3, W(29, 'Most'), W(29, 'top') - 0.1, 1.3, 1.9, 0.3, WHITE), ftext('WEAK SIDE', -2.6, 3.9, W(29, 'Most') + 0.1, W(29, 'top') - 0.1, 0.45),
+    # V4 (audit E2AL-002-V-BALLFRAME): no push-in, 10 % wider, target 1.0 m higher, so the whole shot arc stays in frame to the rim
+    CAM_CLOSE_HI = {**CAM_CLOSE, 'dist': r3(CAM_CLOSE['dist'] * 1.1), 'target': [CAM_CLOSE['target'][0], CAM_CLOSE['target'][1], r3(CAM_CLOSE['target'][2] + 1.0)]}
+    add('06-box', t0, 'reb', RM(t0, t1, pts), [key(t0, CAM_CLOSE_HI), key(t1, CAM_CLOSE_HI)],
+        markers(t0, t1) + [cov('X3', 'O3', W(28, 'find'), W(29, 'Read') - 0.2, GOLD), cov('X5', 'O4', W(28, 'find') + 0.15, W(29, 'Read') - 0.2, GOLD),
+                           cov('X4', 'O5', W(28, 'find') + 0.3, W(29, 'Read') - 0.2, GOLD),
+                           space(-1.6, 2.3, W(29, 'Read'), W(29, 'top') - 0.1, 1.3, 1.9, 0.3, WHITE), ftext('WEAK SIDE', -2.6, 3.9, W(29, 'Read') + 0.1, W(29, 'top') - 0.1, 0.45),
                            ring('X1', W(29, 'top'), t1, WHITE, 0.95), ring('X2', W(29, 'top') + 0.1, t1, WHITE, 0.95), ring('X3', W(29, 'top') + 0.8, t1, GOLD, 1.0, True)],
         pins([('X3', 'FIND A BODY', W(28, 'find'), W(29, 'box') - 0.1, 'gold'), ('X3', 'BOX OUT', W(29, 'box') - 0.1, W(29, 'top') - 0.1, 'gold'),
               ('X5', 'BOX OUT', W(29, 'box'), W(29, 'top') - 0.1, 'gold'), ('X4', 'BOX OUT', W(29, 'box') + 0.15, W(29, 'top') - 0.1, 'gold'),
               ('X1', 'LONG REBOUND', W(29, 'top'), t1, 'gold')]))
     item('badge', gs, t1, text='SLOW MOTION')
     item('caption', S(28), W(28, 'So') - 0.1, text='NOBODY STARTS ON ONE PLAYER', tone='white')
-    item('caption', W(28, 'So'), W(29, 'Most') - 0.1, text='SHOT GOES UP → FIND A BODY → BOX OUT')
-    item('caption', W(29, 'Most'), W(29, 'top') - 0.1, text='MOST MISSES LAND ON THE WEAK SIDE')
+    item('caption', W(28, 'So'), W(29, 'Read') - 0.1, text='SHOT GOES UP → FIND A BODY → BOX OUT')
+    item('caption', W(29, 'Read'), W(29, 'top') - 0.1, text='READ THE SHOT', sub='long misses come off the weak side')   # V4 S-PANEL: shorter sub line
     item('caption', W(29, 'top'), t1 + 0.1, text='TOP DEFENDERS: LONG REBOUNDS')
     t0 = cut['c6c']
     cut['ch7'] = r3(S(31) - 0.7)
     t1 = cut['ch7']
     pts = [(t0, mr['reb'] + 0.5)] + play_at(t0 + 0.4, mr['reb'] + 0.5, min(mr['end'], mr['reb'] + 0.5 + (t1 - t0 - 0.4)), 1.0)
-    add('06-outlet', t0, 'reb', RM(t0, t1, pts), [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+    # V4 (audit E2AL-002-V-OUTLET-OFFSCREEN): the outlet receiver, the ball and X1 ran out of the bottom of the fixed
+    # camera. The crashers already sprint back at the cut (rebound + 0.3 s), so the camera widens toward half court from
+    # the cut (inOut 1.0 s, done before the outlet leaves the rebounder's hands) and holds
+    g_out = r3(min(W(30, 'outlet') - 0.3, t0 + 0.05))
+    add('06-outlet', t0, 'reb', RM(t0, t1, pts), [key(t0, CAM_MAIN), key(g_out, CAM_MAIN), key(g_out + 0.8, CAM_OUTLET), key(t1, CAM_OUTLET)],
         markers(t0, t1) + passes('reb', mr['reb'], 99, t0, t1) + [route('X1', mr['reb'], mr['p_outlet_c'] + 2.0, W(30, 'outlet') - 0.3, t1, WHITE, True)],
         pins([('X3', 'SECURE IT', W(30, 'Secure') - 0.2, W(30, 'outlet') - 0.1, 'gold'), ('X1', 'OUTLET · RUN', W(30, 'outlet') - 0.1, t1, 'gold')]))
     item('caption', S(30), W(30, 'Secure') - 0.1, text='NOT OVER UNTIL WE HAVE THE BALL')
@@ -499,16 +573,16 @@ def build(words, voice, music=None):
         (32, 'moves', 'm-static', 0.2, 'rot', m['p_wing'] - 0.5, CAM_MAIN, 'STANDING STILL', 'MOVE ON THE PASS',
          lambda a, b: [ring('X1', a + 0.6, b, RED, 0.9), ring('X4', a + 0.6, b, RED, 0.9)],
          lambda a, b: [prev(DEF, m['p_wing'] - 0.05, m['p_wing_c'] + 1.2, a + 1.6, b)]),
-        (33, 'player', 'm-double', 0.3, 'rot', m['p_wing'] - 0.3, CAM_MAIN, 'TWO ON THE SAME PLAYER', 'ONE BALL · ONE AREA',
+        (33, 'accident', 'm-double', 0.3, 'rot', m['p_wing'] - 0.3, CAM_MAIN, 'TWO ON THE SAME PLAYER · BY ACCIDENT', 'NO TRAP CALLED → ONE BALL · ONE AREA',
          lambda a, b: [ring('X2', a + 1.2, b, RED, 0.9), ring('X4', a + 1.2, b, RED, 0.9), space(6.85, 1.25, a + 1.4, b, 0.9, None, 0, RED)],
          lambda a, b: [ring('X2', a + 0.9, b, WHITE, 0.95), ring('X4', a + 0.9, b, WHITE, 0.95)]),
-        (34, 'post', 'c6-c-highpost', 0.3, 'm-hp-good', 0.3, CAM_MAIN, 'AN EMPTY HIGH POST', 'SOMEBODY IS THERE',
+        (34, 'post', 'c6-c-highpost', 0.3, 'm-hp-good', 0.3, CAM_MAIN, 'AN EMPTY HIGH POST', 'BALL ON THE WING: WEAK-SIDE TOP DROPS IN',
          lambda a, b: [space(0.3, 5.2, a + 0.4, b, 0.9, None, 0, RED)],
          lambda a, b: [ring('X1', a + 0.6, b, WHITE, 0.95)]),
         (35, 'cutter', 'c5-bad', M['c5-bad']['p_rev2_c'] - 0.4, 'c5-good', M['c5-good']['p_rev2'] - 0.6, CAM_MAIN, 'LOSING THE BASELINE CUTTER', 'CALL IT · BUMP IT',
          lambda a, b: [route('O5', M['c5-bad']['cut'], M['c5-bad']['p_cut_c'], a, b, RED)],
          lambda a, b: [ring('X5', a + 0.3, b, WHITE, 0.95)]),
-        (36, 'shooter', 'c6-b-drive', 0.2, 'c5-good', M['c5-good']['p_rev2'] - 0.2, CAM_MAIN, 'FLYING AT A SHOOTER', 'CLOSE OUT SHORT · HIGH HANDS',
+        (36, 'shooter', 'c6-b-drive', 0.2, 'c5-good', M['c5-good']['p_rev2'] - 0.2, CAM_MAIN, 'FLYING AT A SHOOTER', 'UNDER CONTROL · A HIGH HAND',
          lambda a, b: [ring('X2', a + 0.7, b, RED, 0.9)],
          lambda a, b: [ring('X1', a + 0.5, b, WHITE, 0.95)]),
         (37, 'side', 'c6-f-skip', 0.9, 'rot', m['p_skip'] - 0.4, CAM_MAIN, 'A SLOW WEAK SIDE', 'ROTATE WHILE THE BALL IS IN THE AIR',
@@ -526,8 +600,10 @@ def build(words, voice, music=None):
         rate_b = 0.85
         ptsb = [(a, sb)] + play_at(a + 0.15, sb, min(PL[pb]['duration'], sb + (split - a - 0.15) * rate_b), rate_b)
         add(f'07-m{i + 1}-bad', a, pb, RM(a, split, ptsb), [key(a, cm), key(split, cm)], markers(a, split) + passes(pb, 0, 99, a, split) + ovb(a, split))
-        ptsg = [(split, sg)] + play_at(split + 0.1, sg, min(PL[pg]['duration'], sg + (b - split - 0.1) * 0.9), 0.9)
-        add(f'07-m{i + 1}-good', split, pg, RM(split, b, ptsg), [key(split, cm), key(b, cm)], markers(split, b) + passes(pg, sg - 0.05, 99, split, b) + ovg(split, b))
+        rg = 0.82 if k == 38 else 0.9     # 9 Dec: the box-out clip ends on the secured rebound, before the outlet is in the air
+        ptsg = [(split, sg)] + play_at(split + 0.1, sg, min(PL[pg]['duration'], sg + (b - split - 0.1) * rg), rg)
+        cg = cm if k != 38 else cam((-4.6, 6.4, 0.2, 12.0), pitch=36, safe=(0.04, 0.04, 0.13, 0.2))   # V4 (V-BALLFRAME): O1 (back to half court) stays in frame
+        add(f'07-m{i + 1}-good', split, pg, RM(split, b, ptsg), [key(split, cg), key(b, cg)], markers(split, b) + passes(pg, sg - 0.05, 99, split, b) + ovg(split, b))
         # 9 Dec owner review: a 2-3 word verdict stamp opens every wrong and every right clip (reusable 'verdict' item);
         # the description caption (bottom) comes in as the stamp lands
         item('verdict', a + 0.02, split, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
@@ -540,7 +616,7 @@ def build(words, voice, music=None):
     mf = M['full']
     item('chapter', t0, Ee(39) + 0.6, n=8, total=8, title='A COMPLETE POSSESSION', sub='at game speed')
     cut['replay'] = r3(S(40) - 0.15)
-    g_go = Ee(39) - 2.0
+    g_go = Ee(39) - 2.35   # 9 Dec: the live possession now ends on the secured rebound
     p_go = max(0.0, mf['end'] - (cut['replay'] - g_go) - 0.6)
     p_go = 0.0
     add('08-live', t0, 'full', RM(t0, cut['replay'], [(t0, 0.0)] + play_at(g_go, 0.0, min(mf['end'], cut['replay'] - g_go), 1.0)),
@@ -568,9 +644,13 @@ def build(words, voice, music=None):
            route('X4', mf['p_skip'], mf['p_skip_c'] + 0.5, W(44, 'weak') - 0.2, W(44, 'drive') - 0.1, WHITE, True),
            ring('X4', W(44, 'drive') - 0.1, g45 - 0.3, WHITE, 0.95), ring('X5', W(44, 'drive'), g45 - 0.3, WHITE, 0.95),
            cov('X3', 'O5', g45, t1, GOLD), cov('X5', 'O4', g45 + 0.1, t1, GOLD), ring('X3', W(45, 'Rebound') - 0.1, t1, GOLD, 1.0, True)],
+        # V4 (audit V-LABEL-COVER, SYS-3.3): STEPS UP / RECOVERS covered the rim support and the high-post ball handler:
+        # STEPS UP lifted 0.75 m (z 3.0 instead of 2.25), RECOVERS under his feet (off the rim support); never two X5 labels together
+        [{**pin('X5', 'STEPS UP', W(42, 'middle') - 0.1, g43 - 0.35, 'gold'), 'z': 3.0},
+         {**pin('X5', 'RECOVERS', W(43, 'recovers') - 0.1, g44 - 0.35, 'gold'), 'z': 0.0, 'dy': 70}] +
         pins([('X3', 'LOW WING', W(41, 'swap') - 0.2, g42 - 0.3, 'gold'), ('X4', 'TO THE RIM', W(41, 'swap'), g42 - 0.3, 'gold'),
-              ('X5', 'STEPS UP', W(42, 'middle') - 0.1, g43 - 0.3, 'gold'), ('X3', 'PINCH', W(42, 'pinch') - 0.2, g43 - 0.3, 'gold'),
-              ('X3', 'MEETS IT', W(43, 'meets') - 0.2, g44 - 0.3, 'gold'), ('X5', 'RECOVERS', W(43, 'recovers') - 0.1, g44 - 0.3, 'gold'),
+              ('X3', 'PINCH', W(42, 'pinch') - 0.2, g43 - 0.3, 'gold'),
+              ('X3', 'MEETS IT', W(43, 'meets') - 0.2, g44 - 0.3, 'gold'),
               ('X4', 'CLOSES OUT SHORT', W(44, 'weak') - 0.1, W(44, 'drive') - 0.1, 'gold'), ('X5', 'THE WALL', W(44, 'wall') - 0.3, W(44, 'contested') - 0.1, 'gold'),
               ('X4', 'CONTEST', W(44, 'contested') - 0.2, g45 - 0.3, 'gold'), ('X3', 'BOX OUT', g45, W(45, 'Rebound') - 0.1, 'gold'),
               ('X3', 'REBOUND', W(45, 'Rebound') - 0.1, t1, 'gold')]))
@@ -605,6 +685,8 @@ def build(words, voice, music=None):
     item('bug', W(0, 'You') + 0.4, cut['outro'])
     item('progress', W(0, 'You'), cut['outro'], marks=[r3(c) for c in chs[1:8]], end=r3(cut['outro']))
     learn = [x for x in learn if x]
+    bridge_cuts(shots, learn)
+    read_time(learn)
 
     ep = {'id': 'e2al-002-2-3-zone-defense', 'title': 'E2A LEARN 002 - The 2-3 Zone Defense', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
