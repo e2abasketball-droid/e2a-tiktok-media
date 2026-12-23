@@ -77,7 +77,21 @@ heads); c6 and c12 are on the bench. All invented; no real person was used as a 
 
 ## Finishes
 `character.finish` = `stylised`, `semi` (default) or `realistic`; numbers in `FINISH` (`Athlete.tsx`).
-FINISH_TEXT
+Same meshes and textures, other material parameters:
+
+| | `stylised` | `semi` | `realistic` |
+|---|---|---|---|
+| Skin relief (pores) | 0.25 | 1 | 1.45 |
+| Skin gloss: roughness factor, specular, second coat | 1.35, 0.45, none | 1.18, 0.62, none | 1.0, 0.8, 0.1 |
+| Painted detail kept | 40 % | 85 % | 100 % |
+| Damp patches (never one even film) | none | 0.34 | 0.5 |
+| Soft terminator (cheap subsurface look) | wide | normal | narrow |
+| Knit of the cloth, seen from close only | none | 0.55 | 1 |
+| Folds of the cloth | 0.75 | 1 | 1.25 |
+
+FINISH_VERDICT
+The knit is procedural and fades out before one cell is two pixels wide, so it cannot shimmer or make moire at a distance; the herringbone of the
+sole does the same.
 
 ## Kits
 `kits.ts`; new: `black` (black, gold, off-white numbers) and `lab` (light grey body for explanations, no team colour). Two teams must differ in lightness,
@@ -161,4 +175,12 @@ COST_TEXT
 PROOF_TEXT
 
 ## Known limits
-LIMITS_TEXT
+- Heads are made for a height of 60 to 250 px. Closer than that the hair volumes show facets at their edge and light tones have no real pores.
+- Finger nails are not modelled, and one hand has four shapes and their mixes: no separate finger for a pointing play caller.
+- `grip` is fitted to a ball in the hand. Where the baked ball is away from the palm the hand closes on air: at the two-hand hold of
+  `gev2-spain` (O5, 4.80 s) the ball touches the left palm and is 8 cm from the right one. That is motion data, not the mesh.
+- The cloth follows the body with correctives and a hem spring; it is not simulated per play, so a hard cut does not throw the jersey.
+- Skin in the leg opening ends 19 cm above the hem. No court camera looks that far in; a camera on the floor straight under a raised thigh would.
+- The five bodies share one topology and one jersey pattern; all are adult men. A women's team needs its own macro set and pattern.
+- `white` against `lab` and `navy` against `black` are not told apart (see Kits); the engine does not stop a spec from doing it.
+- LOD1 looks like LOD0 up to about 350 px body height (compared as shaded drawings without textures); strap edges have small nicks when closer.

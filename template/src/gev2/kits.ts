@@ -35,7 +35,7 @@ const W = 2048, H = 1024;
 export type JerseyLayout = {m: number; sx: number; sy: number; front: [number, number]; back: [number, number]; word: [number, number]; /** lines round the digits (trim, outline; part of the em) and extra space between two digits: thick lines close the gaps of an 8 at phone size */ ring?: [number, number]; gap?: number};
 export const LAYOUTS = {
   v32: {m: 0.734, sx: 1.04, sy: 0.86, front: [0.215, 0.555], back: [0.29, 0.5], word: [0.054, 0.325]},
-  a4: {m: 0.7661, sx: 1, sy: 0.756, front: [0.186, 0.598], back: [0.29, 0.462], word: [0.034, 0.424], ring: [0.11, 0.085], gap: 0.03},
+  a4: {m: 0.7661, sx: 1.16, sy: 0.756, front: [0.186, 0.598], back: [0.29, 0.462], word: [0.034, 0.424], ring: [0.11, 0.085], gap: 0.03},
 } satisfies Record<string, JerseyLayout>;
 /** jersey: UV cylinder, u around (frontU = centre of the chest), v down */
 export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: keyof typeof LAYOUTS = 'v32') => {

@@ -190,7 +190,7 @@ def skin():
         col *= (1 + 0.022 * blot + 0.014 * blot2)[..., None]
         dk = (0.10 if tone >= 3 else 0.05)
         col *= (1 - dk * (np.clip(knee, 0, 1) + el))[..., None]                                                   # knees / elbows slightly darker
-        pal = palms[..., None] * (0.55 if tone >= 4 else 0.25 if tone == 3 else 0.08)
+        pal = palms[..., None] * (0.34 if tone >= 4 else 0.20 if tone == 3 else 0.08)
         col = col * (1 - pal) + pal * np.array([0.80, 0.58, 0.46]) * (0.80 if tone >= 5 else 0.95)
         if tone <= 2:                                          # light faces: as deep as the neck and arms, a little warmer (no pale mask)
             col = col * (1 - wh * (1 - np.array([0.93, 0.885, 0.86])))
@@ -312,7 +312,7 @@ def _palm(b, reg, NN, P):
         if (tt - K_) @ n < 0:
             n = -n
         m = (reg == 6) & (np.sign(P[..., 0]) == sg)
-        out[m] = smo((NN[m] @ n - 0.05) / 0.45)
+        out[m] = smo((NN[m] @ n - 0.05) / 0.45) * smo(((P[m] - W_) @ ((K_ - W_) / np.linalg.norm(K_ - W_)) + 0.004) / 0.045)     # no edge at the wrist
     return gf(out, 3)
 
 

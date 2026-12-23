@@ -2,6 +2,7 @@
 
   python3 engine_shots.py hands  out.jpg --serve /tmp/gev2/bundle/athletes [--before /tmp/gev2/bundle/old]    five hand situations from close
   python3 engine_shots.py cast | finishes | kits | defects  out.jpg --serve ...    twelve characters | production player and three finishes | five kits + greyscale + deuteranopia | the spots that used to fail
+  python3 engine_shots.py cost --serve NEW --before OLD      milliseconds and processor seconds per frame, tactical view, PRODUCTION, both bundles in turn
   python3 engine_shots.py numbers      no browser: kits that can face each other (greyscale, deuteranopia), size of the numbers at phone width
 Run from anywhere; every browser start goes through tools/gev2/lock.sh. Animations: /tmp/gev2/anim (or $GEV2_ANIM).
 """
@@ -10,6 +11,8 @@ import base64
 import json
 import math
 import os
+import re
+import resource
 import subprocess
 import sys
 import tempfile
@@ -55,6 +58,9 @@ def spec(play, t, camera, w=720, h=720, tier='PRODUCTION', style='signature', **
 MODE = {'prepare': None, 'collect': None}    # --prepare DIR writes the jobs without a browser (many sheets, one lock), --collect DIR joins the pictures
 
 
+LOCK = [] if os.environ.get('GEV2_LOCKED') else [f'{ROOT}/tools/gev2/lock.sh']     # GEV2_LOCKED=1: the caller holds the render lock already
+
+
 def run(jobs, serve, scale=1):
     """jobs: [(name, spec)] -> {name: image}; one browser per call"""
     d = MODE['prepare'] or MODE['collect'] or tempfile.mkdtemp(prefix='gev2-ath-'); d = os.path.join(d, os.path.basename(serve.rstrip('/'))) if MODE['prepare'] or MODE['collect'] else d
@@ -63,7 +69,7 @@ def run(jobs, serve, scale=1):
         json.dump(J, open(f'{d}/jobs.json', 'w'))
         if MODE['prepare']:
             print('prepared', f'{d}/jobs.json', len(jobs)); return {}
-        r = subprocess.run([f'{ROOT}/tools/gev2/lock.sh', 'node', 'scripts/gev2-stills.mjs', f'{d}/jobs.json'], cwd=f'{ROOT}/template', capture_output=True, text=True)
+        r = subprocess.run([*LOCK, 'node', 'scripts/gev2-stills.mjs', f'{d}/jobs.json'], cwd=f'{ROOT}/template', capture_output=True, text=True)
         bad = [x for x in (r.stdout + r.stderr).splitlines() if not x.startswith('ok')]
         if bad:
             print('\n'.join(bad)[:3000])
@@ -343,12 +349,33 @@ def kit_numbers(names=('white', 'navy', 'black', 'gold', 'lab')):
     return out
 
 
+def cost(new, old, rounds=2, n=6):
+    """cost of a frame with ten players, both bundles in turn: best and median of the wall clock per stage (other work on the machine only adds), and
+    processor seconds of the whole browser for n more frames (start-up cancels out)"""
+    d = tempfile.mkdtemp(prefix='gev2-cost-'); c = [{'at': 0, 'rig': {'type': 'orbit', 'target': [0, 4.6, 1.0], 'dist': 14, 'pitch': 56, 'yaw': 14, 'fov': 42}}]
+    s = {k: v for k, v in spec('gev2-spain', 2.95, c, 1080, 1920, profile=True).items() if k != 'focus'}; s.update(duration=0.4, time=[[0, 2.95], [0.4, 3.35]]); json.dump(s, open(f'{d}/s.json', 'w')); F, CPU = {}, {}
+
+    def go(b, k):
+        u = resource.getrusage(resource.RUSAGE_CHILDREN); u0 = u.ru_utime + u.ru_stime
+        r = subprocess.run([*LOCK, 'node', 'scripts/gev2-clip.mjs', f'{d}/s.json', f'{d}/f', '--serve', b, '--range', f'0-{k}'], cwd=f'{ROOT}/template', capture_output=True, text=True); u = resource.getrusage(resource.RUSAGE_CHILDREN)
+        L = [dict([('all', float(m.group(2)))] + [(a, float(v)) for a, v in re.findall(r'([a-z+]+) (\d+) \|', m.group(3))]) for m in re.finditer(r'gev2 frame (\d+): (\d+) ms \|(.*)', r.stdout + r.stderr) if int(m.group(1)) > 0]
+        return L, u.ru_utime + u.ru_stime - u0
+    for _ in range(rounds):
+        for nm, b in (('before', old), ('now', new)):
+            _, c0 = go(b, 0); L, c1 = go(b, n); F.setdefault(nm, []).extend(L); CPU.setdefault(nm, []).append((c1 - c0) / n)
+    for k in ('all', 'shadow+reflection', 'beauty', 'ao'):
+        a, b = ([x[k] for x in F[q] if k in x] for q in ('before', 'now')); print(f'{k:18s} best {min(a):6.0f} -> {min(b):6.0f} ms ({100 * (min(b) / min(a) - 1):+.1f} %)   median {np.median(a):6.0f} -> {np.median(b):6.0f} ms ({100 * (np.median(b) / np.median(a) - 1):+.1f} %)')
+    print('processor seconds per frame, every round:', {k: [round(x, 2) for x in v] for k, v in CPU.items()})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('what'); ap.add_argument('out', nargs='?', default='/tmp/gev2/out/athletes/sheet.jpg'); ap.add_argument('--serve', default='/tmp/gev2/bundle/athletes'); ap.add_argument('--before'); ap.add_argument('--tier', default='PRODUCTION'); ap.add_argument('--w', type=int, default=480); ap.add_argument('--prepare'); ap.add_argument('--collect')
     a = ap.parse_args(); MODE.update(prepare=a.prepare, collect=a.collect)
     if a.what == 'numbers':
         return kit_numbers()
+    if a.what == 'cost':
+        return cost(a.serve, a.before)
     if a.what in ('hands', 'defects'):
         J = hands_jobs(a.tier) if a.what == 'hands' else defect_jobs(a.tier); rows = []
         for lab, sv in (('before', a.before), ('now' if a.before else '', a.serve)):

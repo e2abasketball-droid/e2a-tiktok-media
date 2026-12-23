@@ -173,7 +173,7 @@ export const loadRelief = async () => {
 export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; relief?: THREE.Texture; folds?: number; mesh?: number; double?: boolean; src?: THREE.MeshPhysicalMaterial; /** a4: cells of the knit round and along the garment */ knit?: [number, number]; finish?: Finish} & VertOpts) => {
   const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(o.color ?? '#ffffff'), map: o.map ?? null, roughness: 0.86, metalness: 0, sheen: 0.55, sheenRoughness: 0.5, sheenColor: new THREE.Color('#BFC9DD'), side: o.double ? THREE.DoubleSide : THREE.FrontSide});
   const F = FINISH[o.finish ?? DEFAULT_FINISH].cloth, knit = o.src && o.knit && F.knit > 0 ? F.knit : 0;
-  if (o.src) { own(m, o.src); m.normalScale.multiplyScalar(F.normal); m.roughness = o.src.roughnessMap ? F.rough : 0.86; m.sheen = F.sheen; }
+  if (o.src) { own(m, o.src); m.normalScale.multiplyScalar(F.normal); m.roughness = o.src.roughnessMap ? F.rough : 0.86; m.sheen = F.sheen; m.aoMapIntensity *= 0.55; }     // full occlusion in every fold reads as dirt on a white kit
   const uvOn = !!o.map;
   return patch(m, `fabric|${uvOn ? 1 : 0}|${o.relief ? 1 : 0}|${o.bias ?? 0}|${o.strap ?? 0}|${o.panel ?? 0}|${o.cloth ? 1 : 0}|${o.mesh ?? 0}|${o.src ? 1 : 0}|${knit ? `${knit}x${o.knit}` : 0}|${o.double ? 1 : 0}`, (sh) => {
     vert(sh, o);
@@ -199,7 +199,7 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
         if (det > 0.0) normal = normalize(normal + (T * s.x + B * s.y) * inversesqrt(det) * faceDirection); }`);
     } else {
       f = rep(f, '#include <map_fragment>', `#include <map_fragment>
-      diffuseColor.rgb *= 0.92 + 0.12 * e2aN3(vBind * 60.0);
+      diffuseColor.rgb *= ${o.src ? '0.985 + 0.03' : '0.92 + 0.12'} * e2aN3(vBind * 60.0);
       ${knit && uvOn ? `{ vec2 q = vMapUv * vec2(${o.knit![0].toFixed(1)}, ${o.knit![1].toFixed(1)}); float fw = max(fwidth(q.x), fwidth(q.y)), k = 1.0 - smoothstep(0.20, 0.46, fw);   // gone before a cell is 2 pixels: no moire
         if (k > 0.0) { q.x += 0.5 * mod(floor(q.y), 2.0); vec2 c = fract(q) - 0.5; diffuseColor.rgb *= 1.0 - ${f2(0.5 * knit)} * k * (1.0 - smoothstep(0.06, 0.34, length(c * vec2(1.0, 0.8)))); } }` : ''}`);
     }
@@ -368,7 +368,8 @@ export class Athlete {
           else if (n === 'E2A_jersey') r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU, 'a4'), src, double: true, cloth, panel: 0.15, knit: [300, 200], finish});
           else if (n === 'E2A_shorts') r = fabricMaterial({map: shortsTexture(kit), src, double: true, cloth, knit: [330, 150], finish});
           else if (n === 'E2A_trim') r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {src, cloth, panel: 0.15} : {src, cloth});
-          else if (n === 'E2A_trim_waist') r = simple('trim', {color: kit.shorts, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, {src, cloth});
+          else if (n === 'E2A_trim_waist') r = simple('elasticA4', {color: kit.shorts, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, {src, cloth}, `
+            { float a = atan(vBind.z, vBind.x) * 40.0, k = 1.0 - smoothstep(0.25, 0.7, fwidth(a)); diffuseColor.rgb *= 0.94 - 0.16 * k * smoothstep(0.22, 0.45, abs(fract(a) - 0.5)); }   // ribs of the elastic`);
           else if (n === 'E2A_sock' || n === 'E2A_accessory') r = fabricMaterial({color: n === 'E2A_sock' ? kit.sock : kit.trim, src});
           else if (n === 'E2A_shoe') r = simple(`shoeA4${finish}`, {map: castTexture(lightShoe ? 'shoe_white' : 'shoe_navy') ?? old.map, roughness: F.shoe.rough, clearcoat: F.shoe.coat, clearcoatRoughness: 0.3}, {src});
           else if (n === 'E2A_shoe_tongue') r = simple('shoeS', {color: kit.shoe, roughness: 0.75}, {src});
@@ -379,12 +380,14 @@ export class Athlete {
             { float zz = vBind.z * 110.0 + abs(fract(vBind.x * 28.0) - 0.5) * 3.0, k = 1.0 - smoothstep(0.25, 0.7, fwidth(zz));   // herringbone tread, 9 mm, fades out before it can alias
               diffuseColor.rgb *= 1.0 - 0.34 * k * smoothstep(0.30, 0.42, abs(fract(zz) - 0.5)); }`);
           else if (n === 'E2A_hair') {
-            r = simple(`hairA4${finish}`, {color: ch ? hairOf(ch) : hair, roughness: F.hair.rough, side: THREE.DoubleSide, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#8A7A6A')}, {src});
+            r = simple(`hairA4${finish}`, {color: ch ? hairOf(ch) : hair, roughness: F.hair.rough, side: THREE.DoubleSide, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#8A7A6A')}, {src}, `
+            { float n = e2aN3(vBind * 95.0), k = 1.0 - smoothstep(0.3, 1.0, fwidth(vBind.y) * 330.0);     // strands: darker and lighter locks, so a curl is not a smooth bead
+              diffuseColor.rgb *= 0.70 + 0.44 * n + 0.75 * k * (e2aN3(vBind * vec3(420.0, 230.0, 420.0)) - 0.5); }`);
             (r as THREE.MeshPhysicalMaterial).normalScale.multiplyScalar(F.hair.normal);
           }
           else if (n === 'E2A_frame') r = simple('frameA4', {color: '#15171C', roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.2}, {src});
           else if (n === 'E2A_lens') r = simple('lensA4', {color: '#E8EEF6', roughness: 0.08, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide, specularIntensity: 1});
-          else if (n === 'E2A_eye') r = simple('eyeA4', {map: old.map, roughness: 0.34, clearcoat: 0.3, clearcoatRoughness: 0.06, specularIntensity: 0.35}, {src});
+          else if (n === 'E2A_eye') r = simple('eyeA4', {map: old.map, color: new THREE.Color(1.55, 1.55, 1.55), roughness: 0.34, clearcoat: 0.3, clearcoatRoughness: 0.06, specularIntensity: 0.35}, {src});
           else r = patch(old.clone(), `other|${n}`);
         } else if (n.startsWith('E2A_skin')) r = skinMaterial(skin, {}, old.map && !old.map.name.startsWith('jersey') ? old.map : null);
         else if (n.startsWith('E2A_jersey')) r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU), relief: relief.jersey, folds: 1.7, mesh: 150, double: true, cloth, panel: 0.15, bias: bias * 0.012, strap: bias * 0.03});

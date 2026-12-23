@@ -154,16 +154,16 @@ def shorts_trims(p, H, b, lod):
     for lp in boundary_loops(T, len(V)):
         z = V[lp][:, 2].mean()
         I = interior_dir(lp, T, V)
-        if z > 1.2:                                          # elastic waistband: 4.4 cm, 6 mm proud, closes over the jersey tuck
+        if z > 1.2:                                          # elastic waistband: 4.4 cm, 4 mm proud and flat with a small round edge (not a tube), closes over the jersey tuck
             c = V[lp].mean(0); R = V[lp] - c; R[:, 2] = 0; R /= np.linalg.norm(R, axis=1, keepdims=True)
             q = V[lp].copy()
             for _ in range(4):
                 q = 0.5 * q + 0.25 * (np.roll(q, 1, 0) + np.roll(q, -1, 0))
             V2 = V.copy(); V2[lp] = q
             down = np.tile([0, 0, -1.0], (len(lp), 1)); NR = N.copy(); NR[lp] = R
-            pr = [(-0.002, -0.004), (-0.0036, 0.0034), (0.0006, 0.0064), (0.0200, 0.0068), (0.0380, 0.0058), (0.0415, 0.0012)]
+            pr = [(-0.002, -0.004), (-0.0032, 0.0022), (-0.0016, 0.0038), (0.0014, 0.0042), (0.0376, 0.0040), (0.0402, 0.0033), (0.0414, 0.0008)]
             if lod == '1':
-                pr = [(-0.004, 0.001), (0.0, 0.0066), (0.038, 0.0062), (0.0415, 0.0012)]
+                pr = [(-0.004, 0.001), (0.0, 0.0042), (0.039, 0.0040), (0.0414, 0.0008)]
             Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr, F=T)
             x = follow('x', 'E2A_trim_waist', p, rep, Q, Tq, UV, src)
             W = np.zeros_like(x.W); W[:, BI['hips']] = 1; x.W = W
@@ -171,9 +171,9 @@ def shorts_trims(p, H, b, lod):
             band.append(x)
         else:
             wd = 0.020
-            pr = [(wd, 0.0010), (wd - 0.0012, 0.0034), (wd * 0.5, 0.0040), (0.001, 0.0036), (-0.0014, 0.0004), (0.0005, -0.0022), (wd, -0.0030)]
+            pr = [(wd, 0.0006), (wd - 0.0012, 0.0020), (0.0016, 0.0024), (0.0002, 0.0018), (-0.0010, 0.0002), (0.0005, -0.0018), (wd, -0.0026)]
             if lod == '1':
-                pr = [(wd, 0.0008), (0.0, 0.0026), (0.001, -0.002)]
+                pr = [(wd, 0.0008), (0.0, 0.0022), (0.001, -0.002)]
             Q, Tq, UV, src = ribbon(lp, V, N, I, pr, F=T)
             out.append(follow('x', 'E2A_trim', p, rep, Q, Tq, UV, src))
     r = []
