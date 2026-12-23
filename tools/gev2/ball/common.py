@@ -217,11 +217,13 @@ def smooth_run(v, s):
 PRONATION = (np.radians(-20), np.radians(200))      # palm normal about the forearm: 0 = biceps side (supine), 90 = midline, 180 = pronated
 
 
-def arm_ik(A, pid, side, palm_to, n_to, w=None, limit=None, twist_share=0.65, bend_max=np.radians(68), swing_max=np.radians(40), cw=None, pole_to=None, pole_w=None):
+def arm_ik(A, pid, side, palm_to, n_to, w=None, limit=None, twist_share=0.65, bend_max=np.radians(68), swing_max=np.radians(40), cw=None, pole_to=None, pole_w=None, ease=0.0):
     """Moves one arm so that the palm centre goes to `palm_to` (n,3) with its normal turned toward `n_to` (n,3).
     Two-bone IK with the baked elbow plane kept (its jumps smoothed); the palm turns by forearm pronation inside the human range
     (PRONATION, measured from the elbow plane, never through the outside), continuous in time, plus a wrist swing.
     w (n,) scales the displacement, cw (n,) 0..1 the turn of the palm (default w). NaN targets = untouched frame.
+    ease 0..1: the hand turns about its own palm normal until the fingers lie along the forearm (the palm stays where it is on the ball), which takes
+    half of the bend out of the wrist.
     pole_to (n,3) with weight pole_w (n,) 0..1: where the elbow points to (a led arm) instead of the elbow plane of the file.
     Writes A.players[pid].q. Returns {'disp': wrist displacement (n,), 'asked', 'gap': palm distance left to the target}."""
     p = A.players[pid]
@@ -316,6 +318,15 @@ def arm_ik(A, pid, side, palm_to, n_to, w=None, limit=None, twist_share=0.65, be
         sw = from_rotvec(rotvec(sw) * cc[:, None])
         qh1 = qnorm(qmul(sw, qmul(qtw, qh)))
         ha = qrot(qh1, np.broadcast_to(aloc, (len(k), 3)))
+        if ease > 0:
+            nn = qrot(qh1, np.broadcast_to(nloc, (len(k), 3)))
+            pa, pf = ha - nn * dot(ha, nn)[:, None], ax - nn * dot(ax, nn)[:, None]
+            psi = np.arctan2(dot(np.cross(pa, pf), nn), dot(pa, pf)) * smooth((np.linalg.norm(pf, axis=1) - 0.15) / 0.35)
+            psi = np.clip(psi, -np.radians(50), np.radians(50)) * ease * cc
+            for q in runs:
+                psi[q] = smooth_run(psi[q], 2.0) if len(q) > 4 else psi[q]
+            qh1 = qnorm(qmul(from_rotvec(nn * psi[:, None]), qh1))
+            ha = qrot(qh1, np.broadcast_to(aloc, (len(k), 3)))
         be = np.arccos(np.clip(dot(ha, ax), -1, 1))
         qh1 = qnorm(qmul(from_rotvec(norm(np.cross(ha, ax)) * np.maximum(0, be - bmax)[:, None]), qh1))
         if it == 3 and cc.max() > 1e-4:           # last pass: the turn of the hand is smooth in time, the wrist is solved for it

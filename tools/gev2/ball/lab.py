@@ -45,8 +45,8 @@ def lab_play(spec):
     for f in L.get('face', []):
         a, b, side = ev(f['from']), ev(f['to']), L.get('hand', 1) * (-1) ** sum(c <= ev(f['from']) for c in cross)
         p, q = at(play['tracks'][who], 0.5 * (a + b)), at(play['tracks'][f['shield']], 0.5 * (a + b))
-        d = math.atan2(q[1] - p[1], q[0] - p[0])                       # to the defender; the ball is on the other side: turn 100 degrees towards the ball hand's far side
-        faces.append({'type': 'face', 'face': round(d - side * math.radians(100), 4), 'from': a, 'to': b})
+        d = math.atan2(q[1] - p[1], q[0] - p[0])                       # to the defender; the shoulder without the ball points at him, the ball is behind the far hip
+        faces.append({'type': 'face', 'face': round(d - side * math.radians(70), 4), 'from': a, 'to': b})
     if faces:
         out = []
         for a in play['actions'][who]:                                 # the lab's headings cut a hole into the ones of the engine
@@ -113,12 +113,12 @@ def figures(A, play=None):
             sl, wr = [], []
             for k, (o, h, _) in rows:
                 h_ = H[o][h]
-                if k - 1 in i or k == i[0]:
+                if h in (touch[k - 1] or '') and ow[k - 1] == o:                    # two frames with the same hand on it: a first touch is a meeting, not a slide
                     c = norm(h_.palm[k] - X[k]) * R                                # the point of the ball under the palm
                     vb = (X[k] - X[k - 1]) * f + np.cross(om[k], c)
                     sl.append(float(np.linalg.norm(vb - (h_.palm[k] - h_.palm[k - 1]) * f)))
                 wr.append(float(np.degrees(np.arccos(np.clip(dot(h_.ax[k], norm(h_.wr[k] - h_.el[k])), -1, 1)))))
-            r['slide'] = [round(float(np.percentile(sl, p)), 2) for p in (50, 95)]
+            r['slide'] = [round(float(np.percentile(sl, p)), 2) for p in (50, 95)] if sl else None
             r['wrist'] = [round(float(np.percentile(wr, p))) for p in (50, 95, 100)]
         out[name] = r
     # ---- the floor: what a film sees between two samples (linear between frames, or the exact contact of the engine)
@@ -135,7 +135,7 @@ def figures(A, play=None):
             sp.append([round(float(np.degrees(np.linalg.norm(om[max(1, k - 2)])))), round(float(np.degrees(np.linalg.norm(om[min(n - 1, k + 3)]))))])
         # the hand while the ball is away: how much the wrist bends between push and touch, and how fast the palm goes when they meet
         out['bounces'] = {'n': len(t), 'floor_gap_linear_cm': [round(float(np.median(lin)), 1), round(float(max(lin)), 1)], 'floor_gap_engine_cm': 0.0 if bl.get('events') else None,
-                          'period_s': [round(x, 2) for x in per], 'height_top_cm': [round(x) for x in top], 'spin_down_up': sp}
+                          'period_s': [round(float(x), 2) for x in per], 'height_top_cm': [round(x) for x in top], 'spin_down_up': sp}
     return out
 
 

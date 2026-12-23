@@ -29,6 +29,7 @@ from gev2.ball.common import (HOLD, R, RIM, RING_IN, UP, Anim, qrot, roll_hand, 
 ALPHA = 0.09       # share of V*T by which release / catch points move along the ball's way (balances the wind-up)
 ZH = (0.96, 0.12, 0.02)       # height of the ball centre when it leaves the hand and when it is met, share of the pelvis height: free, less with a defender close, more on the run
 PLACE = (0.27, 0.20)          # palm of a standing dribble from the shoulder of that arm: ahead, outside (m)
+EASE = 0.8                    # share of the avoidable bend of the wrist that is taken out by turning the hand about the palm normal
 WRIST = (28.0, 9.0)           # degrees: bend after the push, opening before the next touch
 ELBOW = (0.80, 0.50, 0.28)    # the elbow of the dribbling arm points back, down and a little outside
 FOLLOW, MEET = 0.34, 0.55      # share of the ball's speed that the dribbling hand keeps after the push, and has when it meets the ball again
@@ -593,7 +594,8 @@ class Refit:
                         else:
                             om[f & (t < b.tf)] = np.cross(UP, b.v1) / R * 0.7
                             om[f & (t >= b.tf)] = np.cross(UP, b.v2) / R
-                        a = (b.tc, b.C, b.vel_catch, 0.14)
+                        far = float(np.linalg.norm(b.C - self.base_at(self.held(pid, b.s1), b.tc))) if getattr(b, 'nat', False) and k == len(bs) - 1 else 0.0
+                        a = (b.tc, b.C, b.vel_catch, 0.14 + float(np.clip(0.35 * (far - 0.35), 0, 0.12)))      # a gather that brings the ball across the body takes longer: no swipe
                         lo = b.tc
                         events.append({'k': 'bounce', 't': round(b.tf, 4), 'who': pid, 'p': [round(float(x), 3) for x in b.F]})
                 # contact phases of the live dribble belong to dribble_up / dribble_down (split at the top of the ball)
@@ -835,7 +837,7 @@ class Refit:
                 if led is not None:
                     rt, busy = self.frame(pid)[1], (on & (w[:, 0] > 0.3)) | led['fly'][s]
                     po = dict(pole_to=-fwd * ELBOW[0] - UP * ELBOW[1] + rt * (ELBOW[2] * (1 if s == 'R' else -1)), pole_w=smooth(1 - distance(busy) / (0.25 * self.fps)) * led['pole'] if busy.any() else np.zeros(n))
-                r = arm_ik(A, pid, s, h[s].palm + d, n_to, (np.abs(d).sum(1) > 1e-5).astype(float), cw=cw, **po)
+                r = arm_ik(A, pid, s, h[s].palm + d, n_to, (np.abs(d).sum(1) > 1e-5).astype(float), cw=cw, ease=0.0 if self.rhythm_mode == 'authored' else EASE, **po)
                 stat['wrist_move_max'] = max(stat['wrist_move_max'], float(r['disp'].max()))
                 far = on & (r['gap'] > 0.02)                     # the arm is already straight: the body has to come down / closer
                 stat['out_of_reach_frames'] += int(far.sum())
