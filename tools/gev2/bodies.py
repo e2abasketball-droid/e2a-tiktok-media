@@ -67,6 +67,7 @@ def one(ref, a):
         if pid.startswith('gev2-lineup'):                   # nobody plays: motion/lineup.py stands them up
             run([sys.executable, 'tools/gev2/motion/lineup.py', '--formation', pid[12:] or 'row', '--out', a.out])
             run([sys.executable, 'tools/gev2/motion/clearance.py', o('.anim.json'), o('.anim.json')])
+            run([sys.executable, 'tools/gev2/motion/cloth.py', o('.anim.json'), o('.anim.json')])
             rep['seconds']['m2'] = round(time.time() - t0, 1)
             rep['final'] = judge(o('.anim.json'), play, o('.final.tmp'))
             with open(o('.bodies.json'), 'w') as f:
@@ -90,6 +91,7 @@ def one(ref, a):
         run([sys.executable, 'tools/gev2/motion/contacts.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.contacts.report.json')])
         run([sys.executable, 'tools/gev2/motion/handpose.py', '--play', play, '--anim', o('.anim.json')])
         run([sys.executable, 'tools/gev2/motion/clearance.py', o('.anim.json'), o('.anim.json')])
+        run([sys.executable, 'tools/gev2/motion/cloth.py', o('.anim.json'), o('.anim.json')])
         rep['seconds']['ball'] = round(time.time() - t, 1)
         t = time.time()
         for stage, ext in (('v33', '.v33.anim.json'), ('m2', '.m2.anim.json'), ('final', '.anim.json')):

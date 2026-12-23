@@ -352,8 +352,8 @@ class Piece:
 
     def number(self, floor, cam, time, d, o, clip, size, at=None, soft=0.1, **args):
         """metres between two players, live: the bars and the ring move, the figure stands still; soft = 0: it takes over what is there from one frame to the next"""
-        at = at or self.still(cam, time, clip, size, lambda t: (d, o))
-        floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, 'size': size, 'at': at, **args}, 'clip': [round(q, 4) for q in clip], 'in': soft, 'out': 0.1})
+        # V2.1: the figure belongs to its rule (vfx/lines.ts); the painter finds its place on the rule or beside it
+        floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, **args}, 'clip': [round(q, 4) for q in clip], 'in': soft, 'out': 0.1})
 
     def graphics(self, cam, time, go):
         s, b, T = self.s, self.b, self.T
@@ -372,13 +372,11 @@ class Piece:
         # the same disc and the same ring go over to the next graphic between two frames: a fade out and a fade in would blink
         still = same and near == ch1['d']
         over = (round(ps * FPS) - 0.5) / FPS if still else ps - 0.02
-        floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near, 'ring': True}, 'clip': [g, round(over if still else ps, 4)], 'in': 0.1, 'out': 0 if still else 0.1})
         # one place beside the open man for both: first how far his own man is, then how far the next one still has to run
-        at = self.still(cam, time, [g + 0.6 * b, ex - 0.2], 1.05, lambda t: (d0 if t < s.t_freeze + 0.006 else ch1['d'], s.open_man)) if same else None
         # a breath between the two: another defender is measured, the number does not jump
-        self.number(floor, cam, time, d0, s.open_man, [g + 0.6 * b, ps - 0.2], size=1.05, at=at, open=False)
+        self.number(floor, cam, time, d0, s.open_man, [g + 0.6 * b, ps - 0.2], size=1.05, open=True)
         fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
-        self.number(floor, cam, time, ch1['d'], ch1['o'], [over, ex - 0.2], size=1.05, at=at, soft=0 if still else 0.1, room='still' if still else True, open='still' if same else True, **{'from': ch1['t0']})
+        self.number(floor, cam, time, ch1['d'], ch1['o'], [over, ex - 0.2], size=1.05, soft=0.1, room=True, open='still' if same else True, **{'from': ch1['t0']})
         # there a moment before the ball leaves: the whole way can be read, then it runs, it stands while he catches (that is the room he has) and leaves before the camera goes down
         self.number(floor, cam, time, ch2['d'], ch2['o'], [ex - 0.22, min(go, c2 + 0.84)], size=1.05, room=True, **{'from': s.t_freeze})
         # the two the figure speaks about and the man with the ball keep their light; one goes over into the next (0.3 s), the hall does not pulse
@@ -419,12 +417,8 @@ class Piece:
         near = fit(P, 0, 40, 30, (0.05, 0.05, 0.36, 0.2), rest=0.5)
         up = fit(P, 0, 40, 30, (0.05, 0.05, 0.1, 0.3), rest=0.45)      # in the middle while the steps run; it sinks when the sentence needs the room
         cam = moves(up, [(1.7 * b, 3.75 * b, near)], d, 0.008)
-        if s.help:                                                     # beside his way, not on a pass
-            at = lambda i, t: s.at(i, t)
-            lines = lambda t: [(at(p['from'], p['t0']), at(p['to'], p['t1'])) for p in s.passes]
-            way = (s.at(s.helper, s.help['t0']) + s.at(s.helper, s.t_freeze)) / 2
-            near_way = lambda t: [(way + (0, 0.9), way + (0.01, 0.9))]
-            steps[0]['at'], _ = self.place(cam, time, [0.1, d], 0.72, 2.2, lines=lambda t: lines(t) + near_way(t) * 6, low=0.8)
+        # the run that comes too late, on the beat of the second pass: without it nobody sees why the shooter is free
+        steps.append({'kind': 'rotation', 'id': c2['d'], 'from': round(c2['t0'], 3), 'to': round(c2['t1'], 3), 'with': True})
         return self.spec(d, time, cam, {'role': 'aerial', 'why': 'the board every coach knows, basket up: help, pass, rotation, pass, one per beat'}, court={'word': '', 'circle': '', 'logo': {'center': 0, 'apron': 1.5}},      # no big sign at half court under the steps
                          house=[{'at': 0, 'key': 0.6, 'hall': 0.6}],
                          floor=[{'painter': 'lessonSteps', 'args': {'steps': steps, 'step': b}, 'clip': [0, d + 1], 'in': 0.04, 'out': 0.2}])
@@ -448,6 +442,7 @@ class Piece:
         cover = 0.24                                                   # the navy of the last card has closed exactly on the last hit of the music
         layers = [{'type': 'hook', 't0': -0.75, 't1': round(T['question'][1] - 0.3, 3), 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1, 'size': title(L['question'])}},   # complete in the first picture: it is the cover
                   {'type': 'subtitles', 'args': {'y': 0.78, 'cues': [{'t0': round(a, 3), 't1': round(z, 3), 'text': x} for a, z, x in cues]}},
+                  {'type': 'replay', 't0': round(T['recap'][0] + 0.03, 3), 't1': round(T['recap'][0] + 3.0 * b, 3), 'args': {}},
                   {'type': 'hook', 't0': round(T['recap'][0] + 3.1 * b, 3), 't1': round(T['recap'][1] - 0.01, 3), 'args': {'lines': L['rule'], 'accent': 0, 'size': title(L['rule'])}},
                   {'type': 'closing', 't0': round(T['closing'][0] - cover, 3), 'args': {'pace': 1.9, 'cover': 0.42}}]
         dc = T['closing'][1] - T['closing'][0]

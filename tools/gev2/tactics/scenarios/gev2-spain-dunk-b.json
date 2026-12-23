@@ -28,7 +28,7 @@
   {"id": "back1", "who": "O1", "do": "dribble", "start": "setup.end+0.04", "path": [[0.45, 9.7]], "pace": 2.4},
   {"id": "use", "who": "O1", "do": "use", "screen": "pnr", "start": "pnr.set+0.22", "path": [[-2.2, 7.55, 3.6], [-3.0, 6.55], [-3.2, 5.75], [-3.15, 5.4]], "pace": 4.4},
   {"id": "back", "who": "O2", "do": "screen", "kind": "back", "on": "X5", "for": "O5", "near": [-1.4, 5.1], "start": "pnr.set-0.66", "ref": "pnr.shoulder+0.2", "use": "roll.start", "want": [-1.95, 4.0], "leave": "contact.back+0.38", "exit": "pop", "via": [[-0.75, 3.75]]},
-  {"id": "roll", "who": "O5", "do": "roll", "start": "use.shoulder+0.25", "path": [[0.35, 6.4], [0.8, 4.7], [0.75, 3.85, 4.1, "catch"], [0.45, 2.6, 2.6, "finish"], [0.3, 2.35]], "pace": 5.0},
+  {"id": "roll", "who": "O5", "do": "roll", "start": "use.shoulder+0.30", "path": [[0.35, 6.4], [0.8, 4.7], [0.75, 3.85, 4.1, "catch"], [0.45, 2.6, 2.6, "finish"], [0.3, 2.35]], "pace": 5.0},
   {"id": "pop", "who": "O2", "do": "pop", "start": "contact.back+0.40", "guess": 3.8, "path": [[-0.6, 6.6], [0.3, 8.6]]},
   {"id": "lob", "do": "pass", "from": "O1", "to": "O5", "style": "overhead", "arc": 3.7, "speed": 5.0, "lob": true, "catch": "roll.catch"},
   {"id": "finish", "who": "O5", "do": "dunk", "make": "lob.catch+0.908", "contested": true}

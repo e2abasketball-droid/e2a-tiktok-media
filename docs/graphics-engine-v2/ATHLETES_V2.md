@@ -210,6 +210,8 @@ Bundles take the athletes from `/tmp/gev2/athletes` when that folder exists; to 
 - **Shorts** (`build_a4.py: shorts_folds()`, `a4parts.py: shorts_trims()`, `textures.py: sewing()`): five uneven soft folds round each leg, about 12 mm deep at the hem,
   in the mesh itself (60 columns per leg; weights and correctives are those of every second column, so the skinning is the old one), a hem that hangs with the folds, a flat
   elastic that spans the gathers; gathers, side panel, rise, inner seam and hem stitches in the normal map (`textures.py shorts`, 8 s); dark up the leg, shade on the thigh.
+- **Cloth in motion** (`tools/gev2/motion/cloth.py`, `template/src/gev2/cloth.ts`): last stage of a play. Three tubes per player (legs of the shorts, trunk of the jersey), position based dynamics with small steps,
+  gravity, air drag, air in the leg opening, no stretch, the thigh inside; stored as a cosine series, evaluated in the vertex shader, which adds the folds of loose cloth. Tests: `tools/tests/test_gev2_cloth.py`.
 - **Skinning** (`build_a4.py`): MakeHuman weights on 27 bones, spread round the joints; jersey hangs from chest and clavicles, shorts from
   hips and thighs. Correctives = delta mush in the key pose + push out of the posed body, carried back with a damped inverse. Skin under
   the kit takes the weights and correctives of the cloth above it. Skin that can never be seen is removed; 9.5 cm round neck and arm holes and
@@ -270,7 +272,7 @@ shoe; `edit_sheets.py world` renders it again.)
 - Finger nails are painted, not modelled, and one hand has four shapes and their mixes: no separate finger for a pointing play caller.
 - `grip` is fitted to a ball in the hand. Where the baked ball is away from the palm the hand closes on air: at the two-hand hold of
   `gev2-spain` (O5, 4.80 s) the ball touches the left palm and is 8 cm from the right one. That is motion data, not the mesh.
-- The cloth follows the body with correctives and a hem spring; it is not simulated per play, so a hard cut does not throw the jersey.
+- Shorts and the trunk of the jersey are simulated per play when the animation has the key `drape` (`motion/cloth.py`, CONTRACTS.md 1d; 63 bytes per player and frame); without it they follow the body with correctives and a hem spring. The straps, the elastic and the accessories only follow the body.
 - Skin in the leg opening ends 19 cm above the hem. No court camera looks that far in; a camera on the floor straight under a raised thigh would.
 - The five bodies share one topology and one jersey pattern; all are adult men. A women's team needs its own macro set and pattern.
 - `white` against `lab` and `navy` against `black` are not told apart (see Kits); the engine does not stop a spec from doing it.

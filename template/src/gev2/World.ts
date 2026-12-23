@@ -18,6 +18,7 @@ import type {FxItem} from './fx';
 import {FxLayer} from './fx';
 import type {CastName, Character} from './cast';
 import {CHARACTERS} from './cast';
+import {faceAt} from './face';
 import {handsAt} from './hands';
 import {kitOf} from './kits';
 import {buildEnv, buildLights, lightOf} from './lights';
@@ -335,6 +336,7 @@ export class World {
     const U = this.court.u;
     Object.entries(this.athletes).forEach(([id, at], i) => {
       at.pose(poseOf(this.anim, id, t), this.anim.players[id].sc, handsAt(this.anim, id, t));
+      at.look(faceAt(this.anim, id, t));                          // eyes: ball, mate, own man, rim; blink (face.ts)
       if (i > 9) return;
       const c = at.contacts();
       c.feet.forEach((f, j) => { U.uFoot.value[i * 2 + j].set(f[0], f[1], f[2], f[3]); U.uFootK.value[i * 2 + j] = f[4]; });

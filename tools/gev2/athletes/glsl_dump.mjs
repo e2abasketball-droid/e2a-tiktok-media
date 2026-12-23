@@ -69,6 +69,7 @@ if (bare) {
   const a = new H.Athlete(await mesh(glb), rig, rig.bones.map((b) => b.name), {glb: `gev2/athletes/${glb}`, kind: 'a4', frontU: 0.25}, {kit: H.KITS.navy, num: '7', skin: 0, hair: 0, character: {...c, finish}}, await mesh(`a4_${c.profile}_extras.glb`));
   const n = sources.length;
   renderer.compile(stage(a.obj), new T.PerspectiveCamera());
+  a.obj.traverse((q) => { if (q.isMesh && q.customDepthMaterial) q.material = q.customDepthMaterial; }); renderer.compile(stage(a.obj), new T.PerspectiveCamera());      // the own shadow programs of the clothes
   for (let i = n; i < sources.length; i++) fs.writeFileSync(`${out}/${String(i >> 1).padStart(3, '0')}_${finish}_${k}.${sources[i][0]}`, sources[i][1]);
 }
 // the floor, the stands and the people of the house: every program of an arena with a crowd

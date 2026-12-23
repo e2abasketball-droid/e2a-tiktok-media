@@ -195,7 +195,7 @@ def build(pid):
     # 5b a dunk once more from the floor behind the basket: his face, his hands, the net; the ball goes through on the beat
     other = {'after': False, 'allow': ['line', 'flight', 'contact', 'angle']}
     if dunk:
-        shot('second', 1.0, keys((0, make - 0.30), (0.5, make), (1.0, make + 0.22)), 'under', {'ids': [hero], 'key': make, **other}, 'the finish from under the basket', focus=[{'at': 0, 'on': hero, 'aperture': 0.05, 'range': 4}])
+        shot('second', 1.4, keys((0, make - 0.30), (0.7, make), (1.4, make + 0.22)), 'under', {'ids': [hero], 'key': make, **other}, 'the finish from under the basket', focus=[{'at': 0, 'on': hero, 'aperture': 0.05, 'range': 4}])
     # 6 again from the other side: the screen that made it, or the finish when the play has no screen
     back = {**other, 'safe': {**LOW, 't': 0.1}}
     if key:
@@ -213,16 +213,16 @@ def build(pid):
     at, start = 0.0, []
     for i, s in enumerate(S):
         start.append(at)
-        at += s['duration'] - (SWEEP / FPS if i == 3 else 0)
+        at += s['duration']
     t_make, last = start[4] + half + pay, len(S) - 2
     cue = lambda i, t0, t1, text: {'t0': round(start[i] + t0, 3), 't1': round(start[i] + t1, 3), 'text': text}
     lines = [(0, 0.1, 1.95, 'hook'), (1, 0.1, 1.95, 'cause1'), (2, 0.1, 1.95, 'cause2'), (3, 0.7, 3.3, 'read'), (last, 0.05, 2.5 - COVER, 'replay')]
     return {
-        'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'id': f'signature-{pid}', 'shots': S, 'cuts': [{'after': 3, 'type': 'goldSweep', 'frames': SWEEP}],
-        'layers': [{'type': 'subtitles', 'args': {'cues': [cue(i, u, v, row[k]) for i, u, v, k in lines if row[k]]}}, {'type': 'closing', 't0': round(start[-1] - COVER, 3), 'args': {'line': row['closing'], 'pace': PACE, 'cover': COVER * PACE, 'logoAt': -0.7}}],
+        'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'id': f'signature-{pid}', 'shots': S, 'cuts': [],                    # hard cut on the release: a sweep here hid the ball leaving the hands
+        'layers': [*[{'type': 'replay', 't0': round(start[i] + 0.03, 3), 't1': round(start[i] + S[i]['duration'] - 0.1, 3), 'args': {}} for i in range(5, last + 1)], {'type': 'subtitles', 'args': {'cues': [cue(i, u, v, row[k]) for i, u, v, k in lines if row[k]]}}, {'type': 'closing', 't0': round(start[-1] - COVER, 3), 'args': {'line': row['closing'], 'pace': PACE, 'cover': COVER * PACE, 'logoAt': -0.7}}],
         # quiet weight under the picture: a screen lands (only when it is one), time starts again after the read, the finish from below
         'audio': [{'src': 'music/cinematic/cine-02.mp3', 'from': round(16.0 - t_make, 3), 'fadeIn': 0.03, 'fadeOut': 0.7},
-                  *[sound('impact_soft_screen', start[i] + 1.0) for i, e in ((1, a), (2, b)) if screen(e)], sound('whoosh_deep_a', start[4] + half, -7.0), *([sound('impact_hook_sub_b', start[5] + 0.5, -7.0)] if dunk else [])],
+                  *[sound('impact_soft_screen', start[i] + 1.0) for i, e in ((1, a), (2, b)) if screen(e)], sound('whoosh_deep_a', start[4] + half, -7.0), *([sound('impact_hook_sub_b', start[5] + 0.7, -7.0)] if dunk else [])],
     }, p
 
 
