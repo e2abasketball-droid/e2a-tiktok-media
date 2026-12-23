@@ -40,13 +40,15 @@ camera for proofs (gev2-spain, judged by `gev2-cam.mts check`: 15.8 frame height
 | `laneReveal` | nobody between a player and the rim | drive, roll, cut | `open_lane` | id, to | attack | 0.36 / 0.6 s |
 | `screenImpact` | the screen hits: wall of light at the contact and how long he is held | at the contact, never before | `screen_impact` | screener, defender, at, t, held | attack | 0.22 / 0.7 s |
 | `helpCommit` | a defender leaves his man for the ball: his man lights up | the first step of the helper | `help_commit`, `switch` | d, man, t0, t1 | defence | 0.36 / 0.9 s |
+| `helpStep` | the moment a defender leaves his man, LOUD: his whole way as one wide arrow, two waves out of his ring, the thread to his man breaks | once per lesson, with slow motion, `calm` and the word HELP | by hand | d, man, t0, t1 | defence | 0.42 / 0.9 s |
 | `rotationChain` | who rotates, in which order | after the first help, frozen or in slow motion | `rotation` | links, steps, ends, size, passes | defence | 0.36 / 1.2 s |
+| `lessonSteps` | the lesson once more on the coach's board, one step per beat: help, pass, rotation, pass. Player = whole line, pass = dashed; the newest step is loud, a rotation steps back, the passes keep their gold and their number | recap from above, before the sentence | by hand | steps, step, draw | both | 0.34 / 0.5 s per step |
 | `doubleTeam` | two on the ball, and who is free behind them | trap, two at the rim | `double_team` | id, d, open | defence | 0.36 / 0.9 s |
 | `mismatch` | big on small (or small on big) after a switch | post up, isolation after a switch | `mismatch` | small, big | attack | 0.36 / 0.9 s |
 | `weakSide` | the side the defence has left | before a skip pass, after a help | `weak_side_focus` | sign, ids | space | 0.45 / 0.9 s |
 | `emptyCorner` | nobody in the corner: room for a drive or a cut | side pick and roll, baseline drive | `empty_corner` | at, corner | space | 0.36 / 0.9 s |
 | `closeoutDistance` | how many metres the defender has to run, live | at the catch | `closeout` | d, o, number | defence | 0.36 / 0.9 s |
-| `chase` | one rotation the way a coach counts it: order number on the defender, the way he has run, the metres that are still missing (live); `room` adds the disc below | every pass after a help, slow motion | `closeout` | d, o, from, n, size, side, u, room, tail, open | defence | 0.36 / 0.9 s |
+| `chase` | one rotation the way a coach counts it: order number on the defender, the way he has run, the metres that are still missing (live); `room` adds the disc below | every pass after a help, slow motion | `closeout` | d, o, from, n, size, at (the figure stands still there), side, u, room, tail, open | defence | 0.36 / 0.9 s |
 | `room` | how much floor he has: nobody of the defence is inside the disc, it shrinks while they arrive | after a help, at the catch | `open_shooter` | id, by | attack | 0.6 / 0.9 s |
 | `spacingGrid` | distances between the five attackers | first picture of a play, frozen (frozen) | by hand | ids, numbers | space | 0.5 / 1.2 s |
 | `advantagePulse` | the first defender is beaten: the wedge between him and the line to the rim | the moment he is past the hip | `advantage` | a, d | attack | 0.36 / 0.7 s |
@@ -90,8 +92,9 @@ cheapest of a ring of candidates over seven moments of its life: never over a fa
 place is free the browser prints `gev2 label "X": n overlaps ...` (look for it in the render log).
 Numbers and words painted on the wood (`4.5 m`, `0.4 s`: units in lower case, figures in cells of equal width, `floorFigure` in `light.ts`; the chain) have their size in metres and grow with the distance of the camera: also never under 34 px (`cap` in `floorLayer.ts`).
 A painter also knows how far a floor point is from the side of the picture (`c.across(p)`, -1 to 1): the words of the chain turn inwards at the edge. The seconds of `contestClock` stand below the ring or `side`
-degrees round it, clear of the ring at every size; a generator can look for the free place with the same formula and the real camera (`seconds`, `figure`, `quiet` in `tools/gev2/pieces/tactical.py`:
-no body in front, right limit 88 % in the lower half because of the app buttons).
+degrees round it, clear of the ring at every size. A figure the viewer has to read for more than a second does not travel with the players: give `chase` a place (`at`), and look for
+that place with the real camera over the whole life of the figure (`Piece.place` in `tools/gev2/pieces/tactical.py`: no body in front, no foot, way or ring under it, not on the side line, inside the
+picture, right limit 88 % in the lower half because of the app buttons; the worst moment counts, not only the mean).
 
 ## 6. The director's rules (all tested)
 1. One idea at a time; at most `max` overlays (the idea and the ring of the man with the ball).

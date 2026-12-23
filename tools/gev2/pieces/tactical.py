@@ -269,7 +269,7 @@ class Piece:
         # chosen by the size of the players that matter (search over yaw, pitch, lens): a long lens from far away keeps the far group large as well
         q = fit(run([s.handler, s.helper, s.open_man, s.shooter, mark[0]], tf - 0.07, tf), k * 64, 71, 38, (0.05, 0.06, 0.38, 0.14), rest=0.4)   # the answer is in the picture, far away; the beaten man stands beside the ball, not before it
         a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * 42, 67, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)
-        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.2, tf) + R, k * 38, 67, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him
+        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 38, 67, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him
         m = [fit(run([s.handler, s.near_ball, s.helper, mark[0]], tf) + RIM, k * y, 61, 40, (0.07, 0.07, 0.10, 0.24)) for y in (-12, -48)]      # on the way round ball, help and the next defender stay in the picture
         ring = lambda i, t, r=0.85: [[*(s.at(i, t) + (x, y)), 0] for x in (-r, r) for y in (-r, r)]                          # nothing on the floor is cut by the edge
         c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + ring(s.open_man, tf) + R, k * -84, 62, 36, (0.05, 0.05, 0.08, 0.27))
@@ -309,8 +309,9 @@ class Piece:
         picture, clear of the app buttons, near the way it speaks about. It never moves: only its value changes"""
         s, X, Y = self.s, np.arange(-7.3, 8.3, step), np.arange(0.4, 11.5, step)
         M = np.array([(x, y) for x in X for y in Y])
-        cost, n = np.zeros(len(M)), 11
+        cost, worst, n = np.zeros(len(M)), np.zeros(len(M)), 11
         for k in range(n):
+            before = cost.copy()
             c = clip[0] + 0.1 + (clip[1] - clip[0] - 0.15) * k / (n - 1)
             r, t = cam[min(len(cam) - 1, int(round(c * FPS)))]['rig'], play_at(time, c)
             f, u, rt = axes(r['yaw'], r['pitch'])
@@ -334,7 +335,9 @@ class Piece:
             for p in ring(t):
                 rel = M - p
                 cost += 0.6 * ((np.abs(rel @ right) < hw + 0.62) & (np.abs(rel @ dn) < hh + 0.62))
-        return [round(float(x), 2) for x in M[int(np.argmin(cost / n))]], float(cost.min() / n)
+            worst = np.maximum(worst, cost - before)
+        cost = cost / n + 0.7 * worst                                  # one bad moment is enough to lose a figure
+        return [round(float(x), 2) for x in M[int(np.argmin(cost))]], float(cost.min())
 
     def still(self, cam, time, clip, size, who):
         """where a figure about these pairs (defender at a play second, receiver) stands for the whole clip"""
@@ -369,8 +372,8 @@ class Piece:
         self.number(floor, cam, time, d0, s.open_man, [g + b, ps], size=1.05, at=at, open='still')
         fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
         self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.1, ex - 0.2], size=1.05, at=at, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
-        # there a moment before the ball leaves: the whole way can be read, then it runs, and it stands while he catches
-        self.number(floor, cam, time, ch2['d'], ch2['o'], [ex - 0.22, go + 0.04], size=1.05, room=True, **{'from': s.t_freeze})
+        # there a moment before the ball leaves: the whole way can be read, then it runs, it stands while he catches (that is the room he has) and leaves before the camera goes down
+        self.number(floor, cam, time, ch2['d'], ch2['o'], [ex - 0.22, min(go, c2 + 0.84)], size=1.05, room=True, **{'from': s.t_freeze})
         # the two the figure speaks about and the man with the ball keep their light
         for a, z, who in ((g + b - 0.1, ps - 0.05, [d0, s.open_man, s.handler]), (ps - 0.1, ex - 0.25, [ch1['d'], ch1['o'], s.handler]), (ex - 0.3, go - 0.1, [ch2['d'], ch2['o'], s.last['from']])):
             calm.append({'clip': [round(a, 3), round(z, 3)], 'players': who, 'k': 0.55, 'in': 0.3, 'out': 0.3})
