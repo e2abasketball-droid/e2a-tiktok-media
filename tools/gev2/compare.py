@@ -472,12 +472,19 @@ def old_titles(pics):
     return out
 
 
-def sheet_type(serve):
-    D, L = cells(), (('type-hook', 'the promise'), ('type-chapter', 'chapter'), ('type-label', 'a player'), ('type-floor', 'the floor'))
-    old = old_cells([c for c, _ in L], D)
-    old.update(old_titles({c: (old[c], D[c]['title']) for c, _ in L if 'title' in D[c]}))
+TYPE = (('type-hook', 'the promise'), ('type-chapter', 'chapter'), ('type-label', 'a player'), ('type-floor', 'the floor'))
+
+
+def type_old(D):
+    old = old_cells([c for c, _ in TYPE], D)
+    old.update(old_titles({c: (old[c], D[c]['title']) for c, _ in TYPE if 'title' in D[c]}))
+    return old
+
+
+def type_new(serve, D):
+    """titles of the new engine: one short edit, one shot per title"""
     shots, layers, pick, new = [], [], {}, {}
-    for i, (c, _) in enumerate(L):
+    for i, (c, _) in enumerate(TYPE):
         x = D[c]
         sp = new_spec({'play': x['play'], 'seconds': 2.5, 'time': [[0, x['t']], [2.5, x['t']]], 'camera': [{'at': 0, 'rig': x['cam']}]}, intel=intel(x['play']))
         for k in ('floor', 'fx'):
@@ -489,7 +496,13 @@ def sheet_type(serve):
         new[c] = cached('new', c, [{k: v for k, v in x.items() if not k.startswith('old') and k != 'title'}, bundle_key(serve), 'edit'])
         pick[75 * i + 60] = new[c]
     render(serve, 'Gev2Edit', {'format': 'reel', 'fps': 30, 'tier': 'PRODUCTION', 'shots': shots, 'layers': layers}, pick, tag='new titles')
-    board('Typography: the same words', [[(f'{w}, {t}', picture(P[c], e, contrast=1 if 'title' in D[c] else 1.02)) for c, t in L] for w, e, P in (('Old', 'old', old), ('New', 'new', new))], OUT / 'sheet_type.jpg')
+    return new
+
+
+def sheet_type(serve):
+    D = cells()
+    old, new = type_old(D), type_new(serve, D)
+    board('Typography: the same words', [[(f'{w}, {t}', picture(P[c], e, contrast=1 if 'title' in D[c] else 1.02)) for c, t in TYPE] for w, e, P in (('Old', 'old', old), ('New', 'new', new))], OUT / 'sheet_type.jpg')
 
 
 def sheet_camera(serve, plays_=('gev2-spain', 'gev2-hammer', 'gev2-rotation')):
