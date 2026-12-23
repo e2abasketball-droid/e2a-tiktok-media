@@ -242,8 +242,10 @@ def test_the_line_up_stands_and_breathes(p):
     H = {w: q.hips for w, q in A.players.items()}
     ids = list(H)
     for x, i in enumerate(ids):
-        assert np.ptp(H[i][:, :2], axis=0).max() < 0.12                              # weight shift, no walk
-        assert np.ptp(A.joints(i)['wrL'], axis=0).max() > 0.004                       # nobody is a statue
+        J = A.joints(i)
+        assert np.ptp(H[i][:, :2], axis=0).max() < 0.20                              # the weight goes from one leg to the other, no walk
+        assert max(np.ptp(J['an' + s], axis=0).max() for s in 'LR') < 0.015           # both feet stand
+        assert np.ptp(J['wrL'], axis=0).max() > 0.004                                 # nobody is a statue
         for j in ids[x + 1:]:
             assert np.linalg.norm(H[i][:, :2] - H[j][:, :2], axis=1).min() > 0.6
     n = min(q.shape[0] for q in H.values())
