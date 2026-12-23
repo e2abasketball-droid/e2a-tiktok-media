@@ -441,7 +441,7 @@ def arms(rig, q, h, sc, t, tm, tl, K, F, S, e_, A, pid, X0, Pa, qa, final):
         ww[a0:] = 1
         if final:                                    # the end of the file keeps its own arms
             ww = ww * smooth01((K['letgo'] + 0.05 - t) / 0.05)
-        Q, _ = arm_ik(rig, q, h, sc, s, tgt, qh, ww, None, pole, 0.8 * ww)
+        Q, _ = arm_ik(rig, q, h, sc, s, tgt, qh, ww, None, pole, 0.8 * ww * smooth01((t - K['splice']) / 0.16))          # elbows leave the pose of the catch slowly
         ks = [IX[f'{b}.{s}'] for b in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')]
         mm = np.where(ww > 0)[0]
         q[np.ix_(mm, ks)] = Q[np.ix_(mm, ks)]
@@ -509,10 +509,10 @@ def ball_after(A, pid, X, ir, vr, F, S, K, tm, palm):
 
 
 # where the finisher and his helper run after the catch: (time, x, y) of the pelvis, measured from the dunk itself / beside his landing space
-PATHS = {'gev2-spain-dunk': {'O5': [[4.6, 0.7, 3.505], [4.7, 0.581, 3.162], [4.8, 0.473, 2.877], [4.9, 0.39, 2.652], [5.0, 0.333, 2.495], [5.1, 0.286, 2.366], [5.2, 0.235, 2.226],
+PATHS = {'gev2-spain-dunk': {'O5': [[4.62, 0.668, 3.435], [4.7, 0.581, 3.162], [4.8, 0.473, 2.877], [4.9, 0.39, 2.652], [5.0, 0.333, 2.495], [5.1, 0.286, 2.366], [5.2, 0.235, 2.226],
                                     [5.3, 0.198, 2.123], [5.4, 0.186, 2.088], [5.5, 0.167, 2.038], [5.6, 0.144, 1.974], [5.7, 0.129, 1.93], [5.8, 0.118, 1.898], [6.0, 0.112, 1.885],
                                     [6.2, 0.112, 1.885]],
-                             'X3': [[5.02, 1.06, 2.36], [5.1, 1.01, 2.22], [5.2, 0.985, 2.12], [5.35, 0.975, 2.06], [5.8, 0.975, 2.04], [6.3, 0.985, 2.05]]}}
+                             'X3': [[5.02, 1.06, 2.345], [5.1, 0.995, 2.215], [5.2, 0.978, 2.115], [5.35, 0.975, 2.06], [5.8, 0.975, 2.04], [6.3, 0.985, 2.05]]}}
 
 
 LAND = 6.2
@@ -529,13 +529,13 @@ def derive(src, dst):
     P.update(id=dst, title='Spain pick and roll: the lob and the dunk')
     hold = next(x for x in P['ball'] if x['type'] == 'hold' and x['player'] == who and abs(x['to'] - e['t0']) < 1e-6)
     hold['to'] = round(make - 0.055, 3)
-    e.update(t0=hold['to'], t1=make, dunk=True, hands=2)
+    e.update(t0=hold['to'], t1=make, dunk=True, hands=2, plan={'splice': -0.74})            # he lands from the catch 0.17 s after it, on the foot of the last push
     paths = PATHS[dst]
     for k, w in paths.items():
         if w:
             P['tracks'][k] = [x for x in P['tracks'][k] if x[0] < w[0][0] - 0.02] + w + ([[P['duration'], *w[-1][1:]]] if w[-1][0] < P['duration'] - 0.02 else [])
     m = P['marks']
-    t = {k: make + v for k, v in T.items()}
+    t = {k: make + v for k, v in {**T, **e['plan']}.items()}
     m.update({'roll.finish': round(t['plant'], 3), 'finish.takeoff': round(t['takeoff'], 3), 'finish.release': e['t0'], 'FINISH': e['t0'], 'finish.make': make, 'finish.hang': round(t['grab'], 3),
               'finish.letgo': round(t['letgo'], 3), 'finish.land': LAND, 'roll.end': LAND})
     P['marks'] = dict(sorted(m.items(), key=lambda x: x[1]))
