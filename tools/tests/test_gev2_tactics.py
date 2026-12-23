@@ -365,3 +365,12 @@ def test_scenario_language_errors_are_clear():
     s['actions'][1]['start'] = 'nothing.end+0.1'
     with pytest.raises(Exception):
         SC.build(s)
+
+
+def test_the_example_in_the_document_works():
+    import re
+    doc = open(os.path.join(ROOT, 'docs', 'graphics-engine-v2', 'TACTICS_V2.md')).read()
+    s = json.loads(re.search(r'```json\n(\{"id": "my-pnr".*?)```', doc, re.S).group(1))
+    p, R = SC.build(s)
+    rep = SC.validate(p, s)
+    assert rep['ok'] and not R['bumps'], SC.summary(rep)

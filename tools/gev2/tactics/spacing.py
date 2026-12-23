@@ -131,7 +131,7 @@ def report(play, step=0.1, scr=()):
                 if moving and d > 1.6:
                     continue                                  # a cutter running past a team mate
                 flag('CROWDED', f'{a}-{b}', t, f'{a} and {b} are {d:.1f} m apart (one defender guards two)', round(d, 2))
-        for nm, sg in (('right', 1), ('left', -1)):
+        for nm, sg in (('left', 1), ('right', -1)):                 # seen by the coach: basket up, engine +x on the left
             corners[nm].append(any(in_corner(S.P[o][k]) and S.P[o][k].real * sg > 0 for o in S.off))
         if h and S.live[k] and abs(S.V[h][k]) > 2.5:          # the driver's path must be free of his own team mates
             u = unit(S.V[h][k])
@@ -146,7 +146,7 @@ def report(play, step=0.1, scr=()):
             flag('PAINT_FULL', ','.join(sorted(paint)), t, f"{' and '.join(sorted(paint))} are both in the lane", round(-len(paint), 1))
         near = [min(abs(S.P[o][k] - S.P[q][k]) for q in S.off if q != o) for o in S.off]
         rows.append({'t': round(t, 2), 'min': round(min(near), 2), 'mean_nearest': round(sum(near) / len(near), 2),
-                     'left': sum(S.P[o][k].real < -1 for o in S.off), 'right': sum(S.P[o][k].real > 1 for o in S.off),
+                     'left': sum(S.P[o][k].real > 1 for o in S.off), 'right': sum(S.P[o][k].real < -1 for o in S.off),
                      'paint': len(paint), 'three': sum(is_three(S.P[o][k]) for o in S.off)})
     occ = {nm: round(sum(v) / max(1, len(v)), 2) for nm, v in corners.items()}
     if rows:
