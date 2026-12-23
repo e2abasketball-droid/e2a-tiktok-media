@@ -48,7 +48,7 @@ export const LIGHTS = {
     lights: [{color: '#EEF4FF', k: 2.6, from: [4, 6, 14], shadow: 0.1}, {color: '#DDE8FF', k: 1.0, from: [-8, 4, 12], shadow: 0.12}, {color: GOLD, k: 1.5, from: [-9, -8, 6]}, {color: '#8FB4FF', k: 1.8, from: [9, -8, 6]}],
     pool: {r0: 9, r1: 18, min: 0.35}, crowd: 0.5, haze: {color: '#2B4172', k: 0.010}, beams: 0.35, beamColor: '#A9C4FF'},
   /** FINAL A: the signature with more modelling: key a little lower, gold and cool rims 25 % stronger, a pool that hugs the half court */
-  signatureV2: {body: 1.5, bounce: 0.55, env: {top: '#0C1428', horizon: '#15203A', floor: '#3E2C1A', boxes: 4, boxK: 7, ribbon: GOLD, ribbonK: 3, front: 0.9, k: 0.66}, hemi: ['#CBD7F2', '#6B4A2C', 0.4],
+  signatureV2: {body: 1.85, bounce: 0.6, env: {top: '#0C1428', horizon: '#15203A', floor: '#3E2C1A', boxes: 4, boxK: 7, ribbon: GOLD, ribbonK: 3, front: 0.9, k: 0.66}, hemi: ['#CBD7F2', '#6B4A2C', 0.4],
     lights: [{color: '#FFF0DA', k: 3.35, from: [5.5, 5, 14.5], shadow: 0.05}, {color: '#EAF0FF', k: 0.95, from: [-8, 7, 13], shadow: 0.07}, {color: GOLD, k: 2.9, from: [-9, -9, 5.5]}, {color: COOL, k: 2.7, from: [10, -8, 6]}],
     pool: {r0: 7.5, r1: 16, min: 0.17}, crowd: 0.66, crowdRim: ['#8FA8DC', 0.13], haze: {color: '#1B2C55', k: 0.010}, beams: 0.5, beamColor: '#BFD0FF', ball: 0.7},
   /** FINAL B: dark house, one strong warm key from the side of the camera, hard rims, air */

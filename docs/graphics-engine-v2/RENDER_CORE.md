@@ -68,6 +68,7 @@ plus `GEV2_LOG=info` prints milliseconds per stage.
   from court metres `[x, y, z]` to the pixel of the same camera (`{x, y, visible}`).
 
 ## 4. Add things
+- **Which look**: the three final directions `signatureV2`, `cinematic3d`, `tacticalPro`, the light matrix and the legibility tests are in `LOOK.md`.
 - **Style**: copy an entry in `styles.ts` and change the data. `STYLES`: `signature` (A), `cinematic` (B), `tacticalStudio` (C),
   `darkElite` (D), `whiteLab` (E), `hybridBroadcast` (F), `nightGlass` and `goldenHour` (originals).
 - **Floor**: an entry in `WOODS` (`Court.tsx`): light and dark board colour, tone spread, grain, gaps, roughness, reflection.
