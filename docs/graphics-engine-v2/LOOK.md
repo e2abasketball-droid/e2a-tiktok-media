@@ -149,7 +149,8 @@ frame 1.25 s before, 1.30 s after (+4 %, budget +8 %). The medians (1.69 and 1.4
 camera and the seconds per light set-up are still to be measured (`legibility.py lights --time`).
 
 Flicker (`blink.py`, still camera): new floor and house in `signature`, 8 frames in the tactical camera: 0.315 % blinking pixels (before 0.327 %),
-0.006 % blinking all the time, PASS. **The one-second clips of the three final directions are still to be rendered.**
+0.006 % blinking all the time, PASS. **The one-second clips of the three final directions are still to be rendered**
+(`tools/gev2/flick.sh <style>`).
 
 Known weaknesses:
 - The matrix is one frame of one play from two cameras: enough to compare presets with each other, no promise for every play. Run `legibility.py frame` on
@@ -169,6 +170,7 @@ python3 tools/gev2/legibility.py lights --time --serve /tmp/gev2/bundle/look --o
 python3 tools/gev2/legibility.py frame picture.jpg --mask mask.png --sheet phone.jpg                                       # one finished frame
 python3 tools/gev2/sheets.py finals --cam tactical,hero --anim gev2/anim/gev2-spain.anim.json --play template/tactical/plays/gev2-spain.json --serve /tmp/gev2/bundle/look
 python3 tools/gev2/sheets.py materials --style signatureV2 --anim gev2/anim/gev2-spain.anim.json --play template/tactical/plays/gev2-spain.json --serve /tmp/gev2/bundle/look
+tools/gev2/flick.sh signatureV2 tactical /tmp/gev2/bundle/look /tmp/gev2/out/look                                            # one second, still camera, blink.py
 python3 -m pytest -q tools/tests/test_gev2_look.py
 ```
 The measuring frame is the same spec with `"debug": "mask"` and the kits `maskO` / `maskX`; it must come from the same bundle as the picture (same poses).
