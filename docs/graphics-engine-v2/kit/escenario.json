@@ -1,0 +1,23 @@
+{
+ "id": "gev2-under", "title": "Ball screen: he goes under, you shoot", "concept": "pick-and-roll",
+ "teaches": "Read your own defender. If he goes under the screen, stop behind it and shoot the three.",
+ "target": "He goes under: shoot", "duration": 6.0, "ball": "O1", "live": true,
+ "offence": {
+  "O1": {"at": [0.3, 9.3], "role": "Ball handler"}, "O5": {"at": [-2.6, 5.9], "role": "Screener, then roller"},
+  "O2": {"at": [-6.3, 5.6], "role": "Ball-side wing"}, "O3": {"at": [6.85, 1.35], "role": "Weak-side corner"}, "O4": {"at": [-6.85, 1.35], "role": "Ball-side corner"}},
+ "defence": {
+  "X1": {"guards": "O1", "role": "On the ball, goes under"}, "X5": {"guards": "O5", "role": "Drop big"}, "X2": {"guards": "O2"}, "X3": {"guards": "O3"}, "X4": {"guards": "O4"}},
+ "coverage": {"scheme": "man", "ball_screen": "drop", "on_ball": "under"},
+ "actions": [
+  {"id": "pnr", "who": "O5", "do": "screen", "kind": "ball", "on": "X1", "for": "O1", "near": [-0.5, 8.1], "via": [[-1.9, 7.2]], "start": 0.35, "leave": "use.shoulder+0.3"},
+  {"id": "use", "who": "O1", "do": "use", "screen": "pnr", "start": "pnr.set+0.22", "path": [[-2.0, 8.4, 3.2]], "pace": 3.6},
+  {"id": "roll", "who": "O5", "do": "roll", "start": "use.shoulder+0.3", "path": [[0.6, 6.0], [0.8, 4.4], [0.8, 3.6]], "pace": 4.6},
+  {"id": "shot", "who": "O1", "do": "shoot", "start": "use.end+0.05", "flight": 1.15}],
+ "expect": [
+  {"order": ["pnr.set", "use.start", "roll.start", "shot.release"], "says": "set, use, roll, shot"},
+  {"screen": "O5", "says": "the ball screen is legal and it hits"},
+  {"open": "O1", "at": "shot.release", "min": 1.8, "says": "the shooter is open because X1 went under"}],
+ "key_moments": {"SCREEN": "pnr.set", "READ": "use.end", "SHOT": "shot.release"},
+ "camera": {"shot": "3/4 from half court, basket up", "focus": "O1"},
+ "mistakes": ["Keeps dribbling into the big", "Stops before he is behind the screen"]
+}

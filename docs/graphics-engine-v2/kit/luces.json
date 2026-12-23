@@ -1,0 +1,16 @@
+{
+ "signatureV2":    {"para": "La luz de la casa. Sin ningún número débil: para casi todo.", "medida": true, "shot": {"overrides": {"light": "signatureV2"}}},
+ "cinematic3d":    {"para": "Una luz principal de lado y sombras largas. Con equipaciones blanco-oro contra cobalto.", "medida": true, "shot": {"overrides": {"light": "cinematic3d"}}},
+ "tacticalPro":    {"para": "La más pareja: igual en la esquina que en la zona. Deja las gradas negras: usar en su sala tranquila.", "medida": true, "shot": {"overrides": {"light": "tacticalPro"}}},
+ "signature":      {"para": "Primera versión de la luz de la casa. Más oscura; se conserva por si una pieza ya la usa.", "medida": true, "shot": {"overrides": {"light": "signature"}}},
+ "arenaBroadcast": {"para": "Luz de televisión: el mejor balón y el azul marino más claro a ras de pista. Menos ambiente.", "medida": true, "shot": {"overrides": {"light": "arenaBroadcast"}}},
+ "theatre":        {"para": "Grada oscura, jugadores legibles, tono cálido.", "medida": false, "shot": {"overrides": {"light": "theatre"}}},
+ "eliteCool":      {"para": "Como theatre, en blanco neutro.", "medida": false, "shot": {"overrides": {"light": "eliteCool"}}},
+ "goldenHour":     {"para": "Todo se vuelve naranja, también lo que rodea al balón: para un final, no para explicar.", "medida": false, "shot": {"overrides": {"light": "goldenHour"}}},
+ "studioSoft":     {"para": "Suave y pareja, poco carácter. tacticalPro hace lo mismo mejor.", "medida": false, "shot": {"overrides": {"light": "studioSoft"}}},
+ "whiteLab":       {"para": "Solo para el suelo blanco de su propio estilo.", "medida": false, "shot": {"overrides": {"light": "whiteLab"}}},
+ "noirRim":        {"para": "Solo siluetas: el primer segundo de un gancho, nunca una jugada.", "medida": false, "shot": {"overrides": {"light": "noirRim"}}},
+ "daylight":       {"para": "Sombras de ventanas en el suelo: compiten con las líneas y los gráficos.", "medida": false, "shot": {"overrides": {"light": "daylight"}}},
+ "fourPoint":      {"para": "Pabellón pequeño: varias sombras débiles que se cruzan.", "medida": false, "shot": {"overrides": {"light": "fourPoint"}}},
+ "corporate":      {"para": "Suave, tono azulado: presentaciones.", "medida": false, "shot": {"overrides": {"light": "corporate"}}}
+}
