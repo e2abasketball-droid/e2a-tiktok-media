@@ -86,6 +86,7 @@ Every effect says which floor keeps its light (`light` in the catalogue: the lan
 `px` = cap height on screen for a 1080 px wide frame, never under 34 (default 48). Above a player with a thin stem, or on the floor turned to the camera. The place is the
 cheapest of a ring of candidates over seven moments of its life: never over a face or the ball, rather not on the shirt of somebody else (it looks like his name), inside x 56-1024, y 250-1500 of 1080 x 1920, away from other words. If no
 place is free the browser prints `gev2 label "X": n overlaps ...` (look for it in the render log).
+Numbers and words painted on the wood (`4.5 M`, `0.4 S`, the chain) have their size in metres and grow with the distance of the camera: also never under 34 px (`cap` in `floorLayer.ts`).
 
 ## 6. The director's rules (all tested)
 1. One idea at a time; at most `max` overlays (the idea and the ring of the man with the ball).
@@ -125,6 +126,7 @@ place is free the browser prints `gev2 label "X": n overlaps ...` (look for it i
 - Side of the floor or empty corner shown only by a light area: does not read on honey maple. Taking light from the rest does.
 - Fixed camera for the sheet and `dist` by hand: ideas out of the picture. The camera now fits the points of the idea, same angle for all.
 - Floor arrow and air arc for the same lob: two graphics for one pass. The floor keeps a thin dashed shadow.
+- Numbers on the floor with a fixed size of 0.38 m: 43 px of cap height from 14 m, only 25 px from 23 m.
 - Lines at weight 1.0: thinnest one gone at 360 px. Calm at 0.66 / 0.62: the crowd disappeared, picture felt switched off; 0.6 / 0.55 stays a gym.
 - One still camera per idea with half-second moves between them: 15.8 frame heights/s2 at the swings. The solver of `cam/` follows the same list of players with 0.7.
 - The lesson read from the play by default: gev2-spain told two screens and skipped the advantage. Default is now the general chain; a lesson is asked for by name (or `auto`).
