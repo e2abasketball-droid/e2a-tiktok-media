@@ -174,7 +174,7 @@ def closeout_path(x, f0, f1, arr):
             lo, hi = (m, hi) if way(E, m)[-1] < S[-1] else (lo, m)
         if best is None or hi <= SPRINT:
             best = (E, hi)
-    if best is None:                                                                      # the window is shorter than the shortest run: keep the authored way
+    if best is None:                                                                        # flight ends after the authored arrival: nothing to retime
         return x
     s = np.minimum(way(*best), S[-1])
     s = s * S[-1] / max(s[-1], 1e-6)

@@ -25,6 +25,7 @@ import {layout, progress, ramp, shotAt, transAt} from './timeline';
 import type {Side} from './transitions';
 import {FRAMES, TRANSITIONS} from './transitions';
 import './worldType';
+import '../learn';
 
 export type EditLayer = {type: string; t0?: number; t1?: number; /** index of the shot it talks about; default: the shot that is seen */ shot?: number; args?: any};
 export type EditAudio = {src: string; from?: number; gainDb?: number; fadeIn?: number; fadeOut?: number};

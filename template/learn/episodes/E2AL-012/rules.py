@@ -129,6 +129,27 @@ if __name__ == '__main__':
     for k in ('c6-shot', 'c6-base', 'c6-drive', 'c6-rev'):
         who(P + k, 'p_hp_c', 0.8, [('X1 turns and pressures the high post', on_ball('X1', 1.4)), ('the lows stay home (both inside 3.3 m of the rim)',
              lambda Q, b: (max(d(Q['X4'], RIM), d(Q['X5'], RIM)) <= 3.3, f"{d(Q['X4'], RIM):.2f} / {d(Q['X5'], RIM):.2f} m"))])
+    # (20 Dec 2026, owner V4 "3:10") X1 closes the passing line, then pressures from the rim side; wings ready to help
+    def rim_side(x, o, r=1.3, off=0.6):
+        def f(Q, b):
+            vx, vy = RIM[0] - Q[o][0], RIM[1] - Q[o][1]
+            L = math.hypot(vx, vy)
+            px, py = Q[x][0] - Q[o][0], Q[x][1] - Q[o][1]
+            al = (px * vx + py * vy) / L
+            of = abs(px * vy - py * vx) / L
+            return 0.3 < al <= r and of <= off, f'{x} along {al:.2f} off {of:.2f}'
+        return f
+    for k in ('c6-shot', 'c6-base', 'c6-drive', 'c6-rev'):
+        who(P + k, 'p_hp_c', 0.0, [('X1 closed the passing line (within 1.0 m of the receiver on the catch)', lambda Q, b: (d(Q['X1'], Q['O5']) <= 1.0, f"{d(Q['X1'], Q['O5']):.2f} m"))])
+        who(P + k, 'p_hp_c', 0.6, [('X1 pressures between the high post and the rim', rim_side('X1', 'O5')),
+                                   ('both wings ready to help (within 3.0 m of the ball)', lambda Q, b: (max(d(Q['X2'], Q['O5']), d(Q['X3'], Q['O5'])) <= 3.0,
+                                    f"{d(Q['X2'], Q['O5']):.2f} / {d(Q['X3'], Q['O5']):.2f} m"))])
+    who(P + 'c6-drive', 'wall', 0.0, [('advantage: the wing X3 jumps and stops the ball', lambda Q, b: (d(Q['X3'], Q['O5']) <= 1.2, f"{d(Q['X3'], Q['O5']):.2f} m")),
+                                      ('the lows stay home', lambda Q, b: (max(d(Q['X4'], RIM), d(Q['X5'], RIM)) <= 2.0, f"{d(Q['X4'], RIM):.2f} / {d(Q['X5'], RIM):.2f} m"))])
+    who(P + 'c6-drive', 'p_out_c', 0.9, [('X-out: X1 closes out the kick-out (X3\'s man)', on_ball('X1', 1.5)), ('X3 dropped inside', at_rim('X3', 2.2))])
+    # (20 Dec 2026, owner V4 "6:55") corner -> short corner: X4 out, X3 rim, X5 stays with the corner
+    who(P + 'g2', 'p_sc_c', 0.9, [('X4 steps out to the short corner', on_ball('X4', 1.4)), ('X3 rotates to protect the rim', at_rim('X3', 1.7)),
+                                 ('X5 stays with the corner shooter', lambda Q, b: (d(Q['X5'], Q['O4']) <= 1.4, f"{d(Q['X5'], Q['O4']):.2f} m"))])
     who(P + 'c6-base', 'p_base_c', 1.0, [('the low closes out the baseline pass', on_ball('X5', 1.5))])
     who(P + 'c6-rev', 'p_rev_c', 1.0, [('X2 closes out the reversal', on_ball('X2', 1.6))])
     who(P + 'c6-step', 'step', 0.6, [('variation: X4 steps up', on_ball('X4', 1.4)), ('the rim is still covered (X2 behind it)', at_rim('X2', 1.6))])

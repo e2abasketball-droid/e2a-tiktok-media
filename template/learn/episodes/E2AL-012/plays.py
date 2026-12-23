@@ -60,6 +60,21 @@ def outlet(p, reb, to, catch, lane=-1):
     return c
 
 
+# (13 Dec 2026, audit E2AL-012-S-HIGHPASS / SYS-2) half-court skip / kick-out passes: flight capped at 0.95 s (V3.3 apex = chord 2.25 + g*T^2/8 = 3.36 m <= 3.4, SYS-2) and drawn as
+# a real gravity parabola (ballistic): apex = chord + g*T^2/8 ~ 2.9 m, not the 3.4-4.2 m 'moon ball' of a 1.2-1.5 s flight.
+SKIP_FL = 0.95
+# with the faster pass the zone still arrives as narrated: the defenders read the passer's overhead load (0.35 s before
+# the release, visible on screen) instead of waiting for the release -> negative reaction = they leave on the load
+SKIP_REACT = {'X3': -0.20, 'X1': -0.15, 'X2': -0.15, 'X4': -0.10, 'X5': -0.10}
+
+
+def skip_pass(p, a, b, t, mark, fl=SKIP_FL):
+    c = p.pass_(a, b, t, style='overhead', fl=fl, mark=mark)
+    p.ball[-1]['ballistic'] = True
+    p.ball[-1].pop('arc', None)        # ignored by the engine for a ballistic pass: do not leave a misleading number
+    return c
+
+
 LINE5 = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': 'L_CORNER'}
 WING = Z('R_WING')
 CORNER = Z('R_CORNER')
@@ -79,8 +94,8 @@ def rot():
     c = p.pass_('O2', 'O1', r3(c + 1.4), mark='p_rev1'); p.zone(p.marks['p_rev1'], 'TOP', catch=c, onball='X1')
     c = p.pass_('O1', 'O3', r3(c + 1.2), mark='p_rev2'); p.zone(p.marks['p_rev2'], 'L_WING', catch=c, onball='X2')
     t = r3(c + 2.2)
-    c2 = p.pass_('O3', 'O2', t, style='overhead', arc=3.6, mark='p_skip')
-    p.zone(t, {**WING, 'X3': (4.25, 6.3)}, catch=c2, onball='X3', react={'X3': 0.08})
+    c2 = skip_pass(p, 'O3', 'O2', t, mark='p_skip')
+    p.zone(t, {**WING, 'X3': (4.25, 6.3)}, catch=c2, onball='X3', react=SKIP_REACT)
     return reg(p, end=c2 + 2.2)
 
 
@@ -165,15 +180,16 @@ def collapse():
            react={'X3': 0.05, 'X1': 0.1, 'X5': 0.1, 'X4': 0.15, 'X2': 0.15}, kinds={'X2': 'run'})
     p.mark('sink', d0 + 0.6)
     t = r3(d1 + 0.05)
-    c = p.pass_('O2', 'O3', t, style='overhead', arc=3.4, mark='p_kick')
-    p.zone(t, {'X2': (-3.7, 5.6)}, catch=c, only={'X2'}, react={'X2': 0.3}, kinds={'X2': 'run'})
+    c = skip_pass(p, 'O2', 'O3', t, mark='p_kick', fl=0.95)
+    # (mistake clip) X2 still arrives ~0.5 s after the catch, as in V2: the shooter is open because all five sank
+    p.zone(t, {'X2': (-3.7, 5.6)}, catch=c, only={'X2'}, react={'X2': 0.05}, kinds={'X2': 'run'})
     p.claim(type='open', player='O3', at='p_kick_c', min=2.4, says='all five sank: open shooter')
     p.shot('O3', r3(c + 0.6), three=True)
     return reg(p)
 
 
 # ------------------------------------------------------------------------------------- CH6: high post
-HPSET = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.3, 3.9)}
+HPSET = {'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.75, 3.9)}   # SYS-1: outside the lane
 HPZ = {'X1': (0.75, 5.95), 'X3': (3.9, 6.05), 'X2': (-1.6, 5.7), 'X5': (2.05, 2.5), 'X4': (-0.55, 2.2)}   # pinched
 
 
@@ -181,7 +197,9 @@ def hp_deny():
     """ball on the wing, the big flashes to the high post: X1 drops into the lane, the weak wing pinches, the lows stay
     home -> no entry, the ball goes back to the top"""
     p = Play32('e2al12-c6-deny', 'E2AL-012 ch6: discourage the high-post entry', concept=C)
-    p.start(HPSET, WING, ball='O2')
+    # (13 Dec 2026, audit E2AL-012-S-3SEC / SYS-1) O5 waits outside the lane line (|x| >= 2.6) and leaves the high post
+    # 0.5 s earlier, back out of the lane: no 3-second violation (was 3.2 s in the paint)
+    p.start({**HPSET, 'O5': (-2.75, 3.9)}, WING, ball='O2')
     p.move('O5', 0.5, [(-0.9, 5.0), (0.3, 5.15)], 'cut', tag='flash')
     p.mark('flash', 0.5)
     p.zone(0.55, {'X1': (0.95, 5.55), 'X2': (-1.35, 5.55)}, only={'X1', 'X2'}, react={'X1': 0.05, 'X2': 0.1})
@@ -189,18 +207,42 @@ def hp_deny():
     t = 2.3
     c = p.pass_('O2', 'O1', t, mark='p_back')
     p.zone(t, 'TOP', catch=c, onball='X1')
-    p.move('O5', r3(t + 0.3), [(-1.4, 4.4)], 'adjust')
+    p.move('O5', r3(t - 0.2), [(-1.6, 4.75), (-2.75, 4.5)], 'jog', tag='out of the lane')
     return reg(p, end=c + 1.6)
 
 
 def hp_entry(p):
     """common start: top -> wing, X1's drop to the elbow is a beat late, the big flashes to the middle of the high post"""
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.2, 4.4)}, Z('TOP'), ball='O1')
+    # (13 Dec 2026, SYS-1) the big waits OUTSIDE the lane line and flashes to the free-throw line (catch at y 6.1, just
+    # above the lane): no 3-second count while he reads (was 5-7.6 s in the paint in V2)
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.8, 4.6)}, Z('TOP'), ball='O1')
     c0 = p.pass_('O1', 'O2', 0.4, mark='p_wing')
     p.zone(0.4, 'R_WING', catch=c0, onball='X3', over={'X3': (4.75, 6.1), 'X1': (1.6, 6.8)})
-    p.move('O5', 0.6, [(-1.0, 5.1), (-0.15, 5.25)], 'cut', tag='flash')
+    p.move('O5', 0.6, [(-1.0, 5.1), (-0.3, 5.7), (-0.15, 6.1)], 'cut', tag='flash')
     p.move('O3', 0.9, [(-6.2, 4.2)], 'jog', tag='drift')
     return c0
+
+
+# (20 Dec 2026, owner review V4, "minuto 3:10") the high-post catch, the three top defenders:
+#   - while the pass is in the air X1 closes the line between the ball and the receiver (arrives on the rim side of the
+#     passing lane, hand in the lane), it does NOT wait on the top side of the high post;
+#   - on the catch X1 pressures from a coherent defensive position: between the receiver and the rim, ~0.9 m, facing him
+#     (protects the way to the basket);
+#   - the two wings pinch to the elbows in a ready stance, facing the ball: ready to jump to help (X-out if needed);
+#   - the lows stay home.
+HP_X1_LANE = (0.65, 5.8)      # on the rim side of the O2 -> O5 passing lane, next to the receiver
+HP_X1_PRESS = (-0.05, 5.2)    # between O5 (-0.15, 6.1) and the rim, 0.9 m
+HP_READY = {'X1': HP_X1_PRESS, 'X3': (2.45, 5.65), 'X2': (-2.45, 5.65), 'X5': (1.45, 2.6), 'X4': (-1.45, 2.6)}
+
+
+def hp_catch(p, t, c):
+    p.move('X1', r3(t + 0.04), [HP_X1_LANE], 'run', tag='closes the passing line')
+    p.zone(t, {k: v for k, v in HP_READY.items() if k != 'X1'}, catch=c, only={'X2', 'X3', 'X4', 'X5'})
+    p.move('X1', r3(max(c + 0.02, p.m['X1'].t + 0.01)), [HP_X1_PRESS], 'shuffle', tag='pressure, rim side')
+    p.mark('catch', c)
+    p.act('O5', {'type': 'face', 'face': 'rim', 'from': r3(c + 0.05), 'to': r3(c + 0.7)})
+    for x in ('X1', 'X2', 'X3'):
+        p.act(x, {'type': 'face', 'face': 'O5', 'from': r3(c + 0.1), 'to': r3(c + 1.15)})
 
 
 def hp(kind):
@@ -210,13 +252,12 @@ def hp(kind):
     c0 = hp_entry(p)
     t = r3(max(c0 + 0.5, p.m['O5'].t - 0.25))
     c = p.pass_('O2', 'O5', t, mark='p_hp')
-    p.zone(t, {**Z('HIGH_POST'), 'X1': (0.15, 6.25)}, catch=c, onball='X1', react={'X1': 0.05})
-    p.mark('catch', c)
-    p.act('O5', {'type': 'face', 'face': 'rim', 'from': r3(c + 0.05), 'to': r3(c + 0.7)})
+    hp_catch(p, t, c)
     t2 = r3(c + 1.2)
     if kind == 'shot':
-        # the turn and the jumper: X1 contests from behind / beside, no foul; the lows box out; X5 rebounds
-        p.move('X1', r3(c + 0.4), [(0.2, 6.0)], 'adjust')
+        # the turn and the jumper: X1 contests from the rim side (between the shooter and the basket), no foul; the
+        # lows box out; X4 rebounds
+        p.move('X1', r3(c + 0.4), [(-0.05, 5.4)], 'adjust')
         rel = r3(c + 1.0)
         rim = p.miss('O5', rel, hit=0.12, hitLat=-0.2, three=False)
         p.move('O4', r3(rel + 0.05), [(5.3, 1.6)], 'jog', tag='crash')
@@ -229,18 +270,27 @@ def hp(kind):
     if kind == 'base':
         p.move('O4', r3(c - 0.2), [(5.6, 0.9)], 'adjust')
         c2 = p.pass_('O5', 'O4', t2, mark='p_base')
-        p.zone(t2, {'X5': (4.85, 1.35), 'X3': (3.9, 4.6), 'X1': (0.9, 5.2), 'X4': (1.0, 2.1), 'X2': (-1.3, 3.2)}, catch=c2, onball='X5')
+        p.zone(t2, {'X5': (4.85, 1.35), 'X3': (3.9, 4.6), 'X1': (1.15, 5.6), 'X4': (1.0, 2.1), 'X2': (-1.3, 3.2)}, catch=c2, onball='X5')
         return reg(p, end=c2 + 1.8)
     if kind == 'drive':
-        d1 = p.dribble('O5', t2 - 0.6, r3(t2 + 0.3), [(0.0, 4.2)], kind='jog', mark='drive')
-        p.zone(t2 - 0.5, {'X5': (1.0, 2.8), 'X4': (-0.85, 3.2), 'X1': (0.3, 5.6)}, only={'X5', 'X4', 'X1'},
-               react={'X5': 0.05, 'X4': 0.05, 'X1': 0.0}, kinds={'X5': 'shuffle', 'X4': 'shuffle'})
+        # (20 Dec 2026, owner V4) ADVANTAGE: O5 beats X1 to the right; the ball-side wing X3 JUMPS into the gap and stops
+        # the ball, the lows stay home (wall at the rim); O5 kicks to X3's man (O2): X-OUT, X1 sprints out to O2 while X3
+        # drops in (their paths cross), X2 sinks to the middle
+        d1 = p.dribble('O5', t2 - 0.6, r3(t2 + 0.3), [(0.85, 5.75), (1.5, 4.6)], kind='jog', mark='drive')
+        p.move('X1', r3(t2 - 0.5), [(0.25, 5.25)], 'adjust', tag='beaten')
+        p.move('X3', r3(t2 - 0.5), [(1.25, 3.85)], 'run', tag='jumps to help')
+        p.move('X2', r3(t2 - 0.4), [(-0.9, 5.0)], 'shuffle', tag='sinks')
+        p.move('X5', r3(t2 - 0.4), [(1.3, 2.75)], 'shuffle', tag='wall')
+        p.move('X4', r3(t2 - 0.4), [(-0.75, 2.8)], 'shuffle', tag='wall')
         p.mark('wall', d1)
-        p.act('X5', {'type': 'face', 'face': 'O5', 'from': r3(d1 - 0.3), 'to': r3(d1 + 0.8)})
-        p.act('X4', {'type': 'face', 'face': 'O5', 'from': r3(d1 - 0.3), 'to': r3(d1 + 0.8)})
-        t3 = r3(d1 + 0.7)
-        c3 = p.pass_('O5', 'O4', t3, mark='p_out')
-        p.zone(t3, {**CORNER, 'X5': (6.0, 1.6)}, catch=c3, onball='X5', react={'X5': 0.3})
+        p.act('X3', {'type': 'face', 'face': 'O5', 'from': r3(d1 - 0.3), 'to': r3(d1 + 0.8)})
+        t3 = r3(d1 + 0.45)
+        c3 = p.pass_('O5', 'O2', t3, mark='p_out')
+        p.move('X1', r3(t3 + 0.05), [(3.3, 6.0), (4.45, 6.55)], 'closeout', tag='X-out')
+        p.mark('xout', r3(t3 + 0.05))
+        p.move('X3', r3(t3 + 0.1), [(0.6, 3.5)], 'shuffle', tag='X-out: drops in')
+        p.move('O5', r3(t3 + 0.35), [(0.35, 5.2), (-0.4, 6.25)], 'jog', tag='replace')   # SYS-1: out of the lane after the kick (behind X1's X-out path)
+        p.act('X1', {'type': 'contest', 'face': 'O2', 'from': r3(c3 + 0.15), 'to': r3(c3 + 1.0)})
         return reg(p, end=c3 + 1.6)
     # reversal to the weak-side wing: X2 closes out, everybody slides
     c2 = p.pass_('O5', 'O3', t2, mark='p_rev')
@@ -255,9 +305,12 @@ def hp_step():
     c0 = hp_entry(p)
     t = r3(max(c0 + 0.5, p.m['O5'].t - 0.25))
     c = p.pass_('O2', 'O5', t, mark='p_hp')
-    p.zone(t, {'X4': (-0.15, 4.3), 'X1': (0.0, 6.45), 'X2': (-1.3, 2.3), 'X3': (3.2, 6.05), 'X5': (1.2, 2.2)},
+    p.zone(t, {'X4': (-0.15, 4.85), 'X1': (0.65, 7.5), 'X2': (-1.3, 2.3), 'X3': (3.2, 6.05), 'X5': (1.2, 2.2)},
            catch=c, onball='X4', kinds={'X4': 'closeout'}, react={'X4': 0.05, 'X2': 0.4})
     p.mark('step', c)
+    # SYS-1: the catch is on the free-throw line (y 6.1), so the stepping low defender meets it at 4.85 m (validate.py opt-in)
+    _td = p.to_dict
+    p.to_dict = lambda: {**_td(), 'lowStepUp': 4.9}
     return reg(p, end=c + 2.2)
 
 
@@ -401,13 +454,13 @@ def m_double():
     """both lows on one player: the baseline cutter pulls X4 AND X5; the high-post player dives into the empty paint.
     Also the 'silent defense' example (nobody called the cutter)."""
     p = Play32('e2al12-m-double', 'E2AL-012 ch11 mistake: both low defenders on the same player', concept=C)
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': (-1.2, 5.0), 'O5': 'L_SHORT'}, {**WING, 'X3': (3.85, 7.05)}, ball='O2')
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': (0.3, 6.3), 'O5': 'L_SHORT'}, {**WING, 'X3': (3.85, 7.05)}, ball='O2')
     p.move('O5', 0.4, [(-2.4, 0.75), (0.0, 0.62), (2.4, 0.7), (4.25, 0.95)], 'run', tag='baseline')
     p.move('X4', 0.55, [(-1.0, 1.55)], 'shuffle', tag='meets')
     p.move('X4', 1.15, [(3.1, 1.3)], 'run', tag='chases')
     p.move('X5', 1.2, [(3.9, 2.0)], 'shuffle', tag='also')
     p.mark('double', r3(p.m['X4'].t))
-    p.move('O4', 1.6, [(-0.4, 3.6), (0.2, 2.6)], 'cut', tag='dive')
+    p.move('O4', 1.6, [(0.05, 4.4), (0.2, 2.6)], 'cut', tag='dive')
     t = r3(p.m['O4'].t - 0.35)
     c = p.pass_('O2', 'O4', t, style='bounce', mark='p_dive')
     p.claim(type='open', player='O4', at='p_dive_c', min=1.2, says='nobody home: layup')
@@ -434,11 +487,11 @@ def m_post():
 def m_hp():
     """an open high post: X1 stays with the passer instead of dropping; the flash catches and hits the jumper"""
     p = Play32('e2al12-m-hp', 'E2AL-012 ch11 mistake: X1 does not drop, the high post is open', concept=C)
-    p.start(HPSET, {**WING, 'X1': (3.4, 7.3), 'X2': (-2.3, 6.1)}, ball='O2')
-    p.move('O5', 0.5, [(-0.9, 5.0), (0.2, 5.15)], 'cut', tag='flash')
+    p.start(HPSET, {**WING, 'X1': (4.1, 7.85), 'X2': (-2.3, 6.1)}, ball='O2')
+    p.move('O5', 0.5, [(-1.3, 5.2), (0.2, 6.1)], 'cut', tag='flash')   # SYS-1: catch on the free-throw line
     t = r3(p.m['O5'].t - 0.25)
     c = p.pass_('O2', 'O5', t, mark='p_hp')
-    p.zone(t, {'X1': (1.9, 6.3)}, catch=c, only={'X1'}, react={'X1': 0.4})
+    p.zone(t, {'X1': (2.2, 6.45)}, catch=c, only={'X1'}, react={'X1': 0.4})
     p.claim(type='open', player='O5', at='p_hp_c', min=1.6, says='nobody in the high post')
     p.shot('O5', r3(c + 1.2), three=False)
     return reg(p)
@@ -478,13 +531,13 @@ def m_base():
 def g1():
     """possession 1: quick passing and reversal; controlled closeouts; contested three; box out; secured"""
     p = Play32('e2al12-g1', 'E2AL-012 ch12 possession 1: perimeter ball movement', concept=C)
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.6, 3.8)}, Z('TOP'))
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.8, 3.8)}, Z('TOP'))   # SYS-1: outside the lane
     c = p.pass_('O1', 'O2', 0.7, mark='p_wing'); p.zone(0.7, 'R_WING', catch=c, onball='X3')
     c = p.pass_('O2', 'O1', r3(c + 0.9), mark='p_rev1'); p.zone(p.marks['p_rev1'], 'TOP', catch=c, onball='X1')
     c = p.pass_('O1', 'O3', r3(c + 0.5), min_hold=0.85, mark='p_rev2'); p.zone(p.marks['p_rev2'], 'L_WING', catch=c, onball='X2')
     t = r3(c + 1.0)
-    c = p.pass_('O3', 'O2', t, style='overhead', arc=3.6, mark='p_skip')
-    p.zone(t, {**WING, 'X3': (4.25, 6.3)}, catch=c, onball='X3', react={'X3': 0.05})
+    c = skip_pass(p, 'O3', 'O2', t, mark='p_skip')
+    p.zone(t, {**WING, 'X3': (4.25, 6.3)}, catch=c, onball='X3', react={**SKIP_REACT, 'X3': -0.23})
     p.move('O5', r3(t + 0.2), [(-1.7, 3.0)], 'adjust')
     p.mark('closeout', c)
     rel = r3(c + 0.85)
@@ -505,10 +558,14 @@ def g1():
 
 
 def g2():
-    """possession 2: wing -> corner -> short corner. X5 corner, X4 post, then X5 meets the short-corner catch, X4 inside;
-    turnaround jumper contested, X4 rebounds"""
+    """possession 2: wing -> corner -> short corner. X5 takes the corner, X4 is on the ball-side post. On the pass to the
+    short corner (20 Dec 2026, owner V4, "minuto 6:55"): X4 steps out to the short-corner receiver, X3 rotates down to
+    protect the rim, X5 STAYS with the corner shooter (does not leave him); X1 fills the wing area X3 left, X2 holds the
+    weak side. Turnaround jumper contested by X4, X3 rebounds."""
     p = Play32('e2al12-g2', 'E2AL-012 ch12 possession 2: corner and short corner', concept=C)
-    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.4, 1.0)}, Z('TOP'))
+    # (13 Dec 2026, audit E2AL-012-S-3SEC / SYS-1) O5 starts on the weak-side block OUTSIDE the lane line: the baseline
+    # cut is his only time in the paint (was 3.2 s in the lane)
+    p.start({'O1': 'TOP', 'O2': 'R_WING', 'O3': 'L_WING', 'O4': 'R_CORNER', 'O5': (-2.75, 1.0)}, Z('TOP'))
     c = p.pass_('O1', 'O2', 0.6, mark='p_wing'); p.zone(0.6, 'R_WING', catch=c, onball='X3')
     t = r3(c + 0.8)
     c = p.pass_('O2', 'O4', t, mark='p_corner')
@@ -517,16 +574,20 @@ def g2():
     p.mark('cut', t - 0.3)
     t2 = r3(max(c + 1.0, p.m['O5'].t + 0.1))
     c2 = p.pass_('O4', 'O5', t2, style='bounce', fl=0.42, mark='p_sc')
-    p.zone(t2, {**Z('R_SHORT'), 'X5': (3.55, 1.6)}, catch=c2, onball='X5', react={'X5': 0.05})
+    # reaction times: X4 leaves on the pass (0.05 s), X3 drops right behind it (0.15 s), X5 only adjusts (stays home)
+    p.zone(t2, {'X4': (3.5, 1.55), 'X3': (1.0, 2.35), 'X5': (5.75, 1.85), 'X1': (3.0, 5.2), 'X2': (-1.6, 3.6)},
+           catch=c2, onball='X4', react={'X4': 0.05, 'X3': 0.08, 'X5': 0.25, 'X1': 0.15, 'X2': 0.2},
+           kinds={'X4': 'closeout', 'X3': 'run', 'X5': 'adjust'})
     p.move('O4', r3(t2 + 0.3), [(6.6, 2.6)], 'adjust')
     rel = r3(c2 + 0.9)
     rim = p.miss('O5', rel, hit=0.1, hitLat=0.25, three=False)
-    p.act('X5', {'type': 'contest', 'face': 'O5', 'from': r3(rel - 0.1), 'to': r3(rel + 0.6)})
+    p.act('X4', {'type': 'contest', 'face': 'O5', 'from': r3(rel - 0.1), 'to': r3(rel + 0.6)})
     p.move('O2', r3(rel + 0.1), [(3.6, 4.6)], 'jog', tag='crash')
-    p.boxout('X3', 'O2', r3(rel + 0.25), r3(rim + 0.3))
+    p.boxout('X1', 'O2', r3(rel + 0.25), r3(rim + 0.3))
+    p.boxout('X5', 'O4', r3(rel + 0.25), r3(rim + 0.3))
     catch = r3(rim + 0.75)
-    p.move('X4', r3(max(p.m['X4'].t + 0.01, rim + 0.15)), [(0.9, 1.85)], 'adjust')
-    p.rebound('X4', catch)
+    p.move('X3', r3(max(p.m['X3'].t + 0.01, rim + 0.15)), [(0.9, 1.95)], 'adjust')
+    p.rebound('X3', catch)
     p.mark('secured', catch)
     return reg(p, end=catch + 1.8)
 

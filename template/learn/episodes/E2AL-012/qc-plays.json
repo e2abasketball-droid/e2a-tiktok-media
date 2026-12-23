@@ -438,7 +438,7 @@
    "play": "e2al12-c5-collapse",
    "check": "claim 'all five sank: open shooter' (O3 open >= 2.4 m)",
    "pass": true,
-   "info": "2.70 m"
+   "info": "2.73 m"
   },
   {
    "play": "e2al12-c6-base",
@@ -1122,7 +1122,7 @@
    "play": "e2al12-c9-nobox",
    "check": "claim 'nobody boxed out the weak side' (O3 open >= 0.75 m)",
    "pass": true,
-   "info": "3.09 m"
+   "info": "2.01 m"
   },
   {
    "play": "e2al12-c9-reb",
