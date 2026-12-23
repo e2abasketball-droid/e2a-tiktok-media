@@ -325,6 +325,8 @@ class Lib:
         self.handz = np.minimum(J['wrL'][:, 2], J['wrR'][:, 2])
         self.handtop = np.maximum(J['wrL'][:, 2] - J['shL'][:, 2], J['wrR'][:, 2] - J['shR'][:, 2])      # highest wrist over its shoulder
         self.handgap = np.linalg.norm(J['wrL'] - J['wrR'], axis=1)
+        d = J['anL'] - J['anR']
+        self.lead = d[:, 0] * np.cos(self.yaw) + d[:, 1] * np.sin(self.yaw)      # metres the left foot is ahead of the right one
         self.lean = np.degrees(np.arccos(np.clip(unit(J['neck'] - J['pelvis'])[:, 2], -1, 1)))
         # quasi-static frames: both feet planted, slow body: may be played slowly forwards and backwards (weight shift of a hold)
         both = self.contact.any(2).all(1)

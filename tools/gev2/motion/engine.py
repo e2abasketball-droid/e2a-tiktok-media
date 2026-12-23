@@ -269,6 +269,29 @@ def athletic(rig, qc, hips, sc, drop, lean):
     return qc, hips
 
 
+def alive(qc, hips, speed, sc, seed, gate, fps=60):
+    """small weight shift and breathing for a waiting player (feet stay planted: this runs before the foot lock). Every player has his own rhythm"""
+    n = len(qc)
+    r = np.random.default_rng(7000 + seed)
+    t = np.arange(n) / fps
+    w = gauss(((1 - smooth01((speed - 0.1) / 0.7)) * gate)[:, None], 12)[:, 0]
+    f = np.array([0.33, 0.24, 0.29, 0.19]) * r.uniform(0.85, 1.2, 4)
+    p = r.uniform(0, 2 * np.pi, 4)
+    # the rhythm itself drifts: no metronome
+    s = [np.sin(2 * np.pi * f[k] * t + p[k] + 0.7 * np.sin(2 * np.pi * 0.11 * t + p[(k + 1) % 4])) for k in range(4)]
+    y = yaw_of(qc[:, 0])
+    fw, lf = np.stack([np.cos(y), np.sin(y)], -1), np.stack([-np.sin(y), np.cos(y)], -1)
+    hips, qc = hips.copy(), qc.copy()
+    hips[:, :2] += sc * w[:, None] * (0.024 * s[0][:, None] * lf + 0.012 * s[1][:, None] * fw)
+    hips[:, 2] -= sc * w * 0.008 * (1 + s[1]) * 0.5
+    left = np.concatenate([lf, np.zeros((n, 1))], 1)
+    q = qmul(qz(np.radians(2.2) * s[3] * w), axang(left, np.radians(1.3) * s[2] * w))
+    for i, b in enumerate(BONES):
+        if b.split('.')[0] in ('chest', 'neck', 'head', 'clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):
+            qc[:, i] = qmul(q, qc[:, i])
+    return qc, hips
+
+
 def straighten(qc, lim, k=0.65):
     """a trunk that leans further forward than `lim` (radians, per frame) is raised by a part of the excess; the arms go with it"""
     qc = qc.copy()

@@ -185,6 +185,9 @@ def player_metrics(A, pid):
     m['stance_kneeflex'] = float(np.median(kn[still])) if still.any() else None
     m['stance_width'] = float(np.median(np.linalg.norm((J['anL'] - J['anR'])[still, :2], axis=1))) if still.any() else None
     m['_leg'] = hp(lL - lR) * mv
+    c, s = np.cos(-py), np.sin(-py)
+    d = np.stack([J[k] - J['pelvis'] for k in ('wrL', 'wrR', 'elL', 'elR', 'knL', 'knR', 'anL', 'anR', 'head', 'chest')], 1)
+    m['_pose'] = np.stack([c[:, None] * d[..., 0] - s[:, None] * d[..., 1], s[:, None] * d[..., 0] + c[:, None] * d[..., 1], d[..., 2]], -1) / sc, still
     return m
 
 
@@ -223,8 +226,21 @@ def play_metrics(A):
                 best, who = c, (ids[i], ids[j])
     tot['in_step'] = best
     tot['in_step_pair'] = who
+    # copies: share of the time in which two team mates that both wait hold the same pose (mean joint distance below 5 cm)
+    same = both = 0
+    for i in range(len(ids)):
+        for j in range(i + 1, len(ids)):
+            if A.players[ids[i]].team != A.players[ids[j]].team:
+                continue
+            (p0, w0), (p1, w1) = P[ids[i]]['_pose'], P[ids[j]]['_pose']
+            k = w0 & w1
+            both += int(k.sum())
+            if k.any():
+                same += int((np.linalg.norm(p0[k] - p1[k], axis=-1).mean(1) < 0.05).sum())
+    tot['clone_share'] = same / both if both else 0.0
     for m in P.values():
         m.pop('_leg', None)
+        m.pop('_pose', None)
     # ball in the hands
     tot['palm_ball_p90'], tot['palm_in_ball'] = ball_hand(A)
     return {'play': A.play, 'engine': A.engine, 'total': tot, 'players': P}
@@ -250,7 +266,7 @@ def ball_hand(A):
 
 ROWS = [('stances', '%d'), ('drift_mean', '%.4f'), ('drift_max', '%.3f'), ('slides2', '%d'), ('slides4', '%d'), ('plant_speed', '%.3f'), ('plant_p90', '%.3f'), ('pen_max', '%.3f'), ('pen_frames', '%d'), ('knee_locked', '%d'),
         ('limit_frames', '%d'), ('feet_cross', '%d'), ('shins_cross', '%d'), ('arm_trunk', '%d'), ('pelvis_acc_p99', '%.1f'), ('pelvis_acc_max', '%.0f'), ('pops', '%d'), ('bone_pops', '%d'), ('ang_vel_max', '%.0f'),
-        ('arm_amp', '%.3f'), ('arm_phase', '%.2f'), ('counter_rot', '%.2f'), ('counter_amp', '%.1f'), ('bob', '%.3f'), ('cadence', '%.2f'), ('speed_mv', '%.2f'), ('frozen_s', '%.1f'), ('still_s', '%.1f'), ('wrist_jerk', '%.0f'), ('in_step', '%.2f'), ('palm_ball_p90', '%.3f'), ('palm_in_ball', '%d')]
+        ('arm_amp', '%.3f'), ('arm_phase', '%.2f'), ('counter_rot', '%.2f'), ('counter_amp', '%.1f'), ('bob', '%.3f'), ('cadence', '%.2f'), ('speed_mv', '%.2f'), ('frozen_s', '%.1f'), ('still_s', '%.1f'), ('wrist_jerk', '%.0f'), ('in_step', '%.2f'), ('clone_share', '%.2f'), ('palm_ball_p90', '%.3f'), ('palm_in_ball', '%d')]
 
 
 def main():

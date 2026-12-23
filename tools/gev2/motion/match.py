@@ -48,6 +48,8 @@ class Matcher:
             ok = (j >= L.first) & (j <= L.last)
             j = np.clip(j, 0, L.n - 1)
             self.back[k] = np.where(ok & L.qs & L.qs[j] & (L.clip[j] == L.clip), j, -1)
+        self.legs = np.clip(L.lead / 0.35, -1, 1).astype(np.float32)      # which leg is in front (+1 left)
+        self.phase = {}  # team -> leg signal per step of the players solved so far
         self.used = {}   # step -> list of frames in use by other players
 
     def targets(self, q, n):
@@ -69,7 +71,7 @@ class Matcher:
         F = np.concatenate([(np.stack(P, 1) / SIG[None, :, None]).reshape(len(S), -1), np.stack(Y, 1) / SIGY[None], v / 0.55], 1) * np.sqrt(self.W)[None]
         return S, F.astype(np.float32)
 
-    def solve(self, q, n, hand=None, seed=0, jump=1.35, locks=None, wtag=1.0, K=420, SRC=90, verbose=False):
+    def solve(self, q, n, hand=None, seed=0, lead=0, team='', jump=1.35, locks=None, wtag=1.0, K=420, SRC=90, verbose=False):
         """returns db frame per step and the jump flags. hand: +1 right / -1 left / 0 per frame; locks: list of (step from, step to, mask)"""
         L = self.L
         S, Q = self.targets(q, n)
@@ -109,6 +111,12 @@ class Matcher:
                 loc += self.narrow
             if hand is not None and hand[S[i]] != 0:
                 loc = loc + 0.9 * (self.handL if hand[S[i]] > 0 else self.handR)
+            if stat[i] and lead:             # a waiting player shows the lead foot of his side of the court (five defenders are not five copies)
+                loc = loc + 1.1 * np.clip(-lead * L.lead / 0.18, 0, 1).astype(np.float32)
+            if q.speed[S[i]] > 1.4:          # team mates do not run in step
+                for g in self.phase.get(team, ()):
+                    if abs(g[i]) > 0.15:
+                        loc = loc + (0.9 * np.clip(g[i] * self.legs, 0, 1)).astype(np.float32)
             for (f0, f1, w) in self.used.get(i, ()):
                 loc[f0:f1] += w
             loc = (loc * dt).astype(np.float32)
@@ -170,15 +178,16 @@ class Matcher:
                 d = b
         return S, path, jumps, total
 
-    def claim(self, S, path, span=20):
+    def claim(self, S, path, team=''):
         """mark the frames in use so that nobody else plays the same bar at the same time"""
         L = self.L
+        self.phase.setdefault(team, []).append(np.where(L.speed[path] > 1.4, self.legs[path], 0.0))
         half = len(L.names) // 2
         for i, d in enumerate(path):
             rng = []
-            span = 5 if L.qs[d] else 20
-            for x in (d,):
-                rng.append((max(L.first[x], x - span), min(L.last[x], x + span) + 1, 2.5))
-                m = x + L.n // 2 if x < L.n // 2 else x - L.n // 2
-                rng.append((max(L.first[m], m - span), min(L.last[m], m + span) + 1, 1.2))
+            m = d + L.n // 2 if d < L.n // 2 else d - L.n // 2       # the mirrored twin of the frame
+            # a hold looks the same for a second or more of capture: the whole neighbourhood is taken
+            for span, w0, w1 in (((5, 1.6, 0.6), (50, 1.4, 0.5)) if L.qs[d] else ((20, 2.5, 1.2),)):
+                rng.append((max(L.first[d], d - span), min(L.last[d], d + span) + 1, w0))
+                rng.append((max(L.first[m], m - span), min(L.last[m], m + span) + 1, w1))
             self.used.setdefault(i, []).extend(rng)

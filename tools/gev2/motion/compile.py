@@ -14,7 +14,7 @@ import numpy as np
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
-from engine import IX, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
+from engine import IX, alive, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
 from layers import arm_ik, arms_screen, calm_elbows, cloth, copy_arm, despike, fold, look_at, morphs, palm, smooth_arms, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
 from match import Matcher  # noqa: E402
@@ -80,8 +80,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
         ball_context(q, base, rig)
         q.v33 = smooth_arms(q.v33)
         hand = np.where(q.dribble, q.hand33, 0)
-        S, path, jumps, cost = M.solve(q, n, hand=hand, seed=i)
-        M.claim(S, path)
+        lead = 0 if q.has_ball.any() else 1 if np.median(q.root[:, 0]) < 0 else -1
+        S, path, jumps, cost = M.solve(q, n, hand=hand, seed=i, lead=lead, team=q.team)
+        M.claim(S, path, q.team)
         if only and pid not in only:
             continue
         qc, hips, con, dbg = synth(lib, q, S, path, jumps, n)
@@ -95,6 +96,10 @@ def compile_play(play, base, lib, only=None, verbose=True):
         lean = sm(q.dribble * slow * 0.16 + q.holdb * slow * 0.06 + np.where(q.dribble | q.holdb, 0, np.maximum(scr0 * 0.05, free0 * slow * 0.05)))
         qc, hips = athletic(rig, qc, hips, q.sc, drop, lean)
         qc = straighten(qc, np.radians(27) + np.radians(14) * smooth01((q.speed - 1.0) / 2.5) + np.radians(6) * q.dribble)
+        gate = np.ones(n)
+        for kind, t0, _, _ in q.events:
+            gate = gate * smooth01((np.abs(np.arange(n) - t0 * FPS) - 6) / 30)
+        qc, hips = alive(qc, hips, q.speed, q.sc, i, gate)
         # ---- whole-body V3.3 windows
         p33 = base.players[pid]
         c33 = v33_contacts(rig, q.v33, p33.hips, p33.sc, p33.feet)
