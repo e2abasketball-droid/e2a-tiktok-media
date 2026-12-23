@@ -19,7 +19,8 @@ export type PresetParams = Partial<Omit<FrameOpts, 'need' | 'window'>> & {
   /** extra moves on top of the framing */
   moves?: MoveSpec[]};
 export type Made = {path: Path; keys: CamKey3[]; seconds: number; framing: Framing};
-type Preset = {role: Role; about: string; opts: (s: Stage, p: PresetParams, t: (c: number) => number) => FrameOpts; moves?: MoveSpec[]; wrap?: (f: Framing, p: PresetParams) => Path};
+type Preset = {role: Role; about: string; opts: (s: Stage, p: PresetParams, t: (c: number) => number) => FrameOpts; moves?: MoveSpec[]; wrap?: (f: Framing, p: PresetParams) => Path;
+  /** ranges of yaw that are framed one after the other when nobody gives a yaw: the best one is taken */ sides?: (s: Stage, p: PresetParams, t: (c: number) => number) => [number, number][]};
 
 const mid = (p: PresetParams, t: (c: number) => number) => p.key ?? t((p.seconds ?? 4) / 2);
 const live = (s: Stage, most: number, rim = true) => (t: number): Need => ({ids: whoMatters(s, t, {most}), ball: true, rim: rim && rimMatters(s, t)});
@@ -55,6 +56,12 @@ export const PRESETS = {
     opts: (s) => ({need: near(s), yaw: [128, 165], pitch: [78, 84], fov: [32, 42], like: {yaw: 145, pitch: 81}, goal: 0.38, max: 0.52, min: 0.28, calm: [0.4, 0.6, 0.9], accel: 2, low: 0.7, high: 3, aim: AIM.low})},
   behindAttacker: {role: 'hero', about: 'over the shoulder of the attacker: what he sees, his defender and the rim',
     opts: (s, p, t) => { const k = mid(p, t), id = p.ids?.[0] ?? attacker(s, k), y = behindYaw(s, id, k); return {need: (x) => ({ids: [id, ...whoMatters(s, x, {most: 3}).filter((q) => s.team(q) !== s.team(id)).slice(0, 1)], ball: true, rim: true, fixed: true}), yaw: [y - 24, y + 24], pitch: [70, 80], fov: [36, 46], like: {yaw: y, pitch: 76}, goal: 0.36, max: 0.62, min: 0.2, calm: [0.7, 1.1, 1.6], accel: 1.2, low: 1.2, high: 5}; }},
+  cover: {role: 'hero', about: 'first picture of a reel: the man with the ball and his defender in the lower two thirds, over their heads the free hall for a word that stands on the boards behind the baseline (World Type z: 1); from the side, so that the basket does not hang in the word',
+    sides: (s, p, t) => { const k = mid(p, t), y = behindYaw(s, p.ids?.[0] ?? attacker(s, k), k); return [[y + 23, y + 33], [y - 33, y - 23]]; },
+    opts: (s, p, t) => { const k = mid(p, t), id = p.ids?.[0] ?? attacker(s, k), g = p.ids?.[1] ?? guard(s, id, k, 3); return {need: () => ({ids: [id, g].filter((x): x is string => !!x), ball: true, rim: false, fixed: true}), pitch: [78, 80], fov: [38, 44], like: {pitch: 79}, goal: 0.44, max: 0.5, min: 0.3, calm: [1.1, 1.6], accel: 1.2, low: 1.2, high: 4, safe: {t: 0.18, b: 0.28, l: 0.07, r: 0.07}, aim: 0.5}; }},
+  under: {role: 'hero', about: 'from the floor beside the basket support up to the ring: the face of the man who finishes, his hands and the net (a second angle: mark it with cam.allow: ["line", "flight"])',
+    sides: () => [[146, 162], [-162, -146]],
+    opts: (s, p, t) => { const id = p.ids?.[0] ?? attacker(s, mid(p, t)); return {need: () => ({ids: [id], ball: true, rim: true, fixed: true}), pitch: [96, 102], fov: [42, 48], like: {pitch: 100}, goal: 0.6, max: 0.8, min: 0.3, calm: [0.6, 1], accel: 2, low: 0.35, high: 1.8, safe: {t: 0.1, b: 0.1}}; }},
   alongPass: {role: 'hero', about: 'from behind the passer along the ball: passer in front, receiver and rim behind him; a long pass fits into a portrait frame',
     opts: (s, p, t) => { const k = mid(p, t), f = s.flights.filter((x) => x.type === 'pass').sort((a, b) => Math.abs(a.t0 - k) - Math.abs(b.t0 - k))[0], a = f?.from ?? attacker(s, k), b = f?.to ?? whoMatters(s, k).find((x) => x !== a) ?? a;
       const A = s.body(a, f?.t0 ?? k).hips, B = s.body(b, f?.t1 ?? k).hips, y = deg(Math.atan2(B[0] - A[0], A[1] - B[1])), done = f ? f.t0 + 0.35 : 1e9;
@@ -82,12 +89,12 @@ export const make = (name: PresetName, s: Stage, p: PresetParams = {}): Made => 
   const {moves, key, ids, ...over} = p, o = P.opts(s, {...p, seconds, time}, at);
   void key;
   const full: FrameOpts = {...o, ...(clean(over) as Partial<FrameOpts>), like: {...(o.like ?? {}), ...(p.like ?? {})}, seconds, time};
-  if (ids && !['behindAttacker', 'alongPass', 'screenDetail', 'feetDetail', 'ballDetail'].includes(name)) { const n0 = o.need!; full.need = (t) => ({...n0(t), ids, fixed: true}); }
+  if (ids && !['behindAttacker', 'cover', 'under', 'alongPass', 'screenDetail', 'feetDetail', 'ballDetail'].includes(name)) { const n0 = o.need!; full.need = (t) => ({...n0(t), ids, fixed: true}); }
   // `rim`, `ball` and `points` said by hand are essential (or not) for the whole shot, whatever the preset thinks
   const by = clean({rim: p.rim, ball: p.ball, points: p.points}) as Partial<Need>;
   if (Object.keys(by).length && full.need) { const n1 = full.need; full.need = (t) => ({...n1(t), ...by}); }
   // side views exist on both sides of the court: take the better one (an explicit yaw decides)
-  const sides: [number, number][] = p.yaw === undefined && (name === 'sideline' || name === 'baseline') ? both(...(o.yaw as [number, number])) : [];
+  const sides: [number, number][] = p.yaw !== undefined ? [] : P.sides ? P.sides(s, {...p, seconds, time}, at) : name === 'sideline' || name === 'baseline' ? both(...(o.yaw as [number, number])) : [];
   const f = sides.length ? sides.map((y) => frameFor(s, {...full, yaw: y, like: {...full.like, yaw: (y[0] + y[1]) / 2}})).reduce((a, b) => (b.score > a.score ? b : a)) : frameFor(s, full);
   const path = withMoves(P.wrap ? P.wrap(f, p) : f.path, seconds, [...(P.moves ?? []), ...(moves ?? [])], s, at);
   return {path, keys: bake(path, seconds, p.fps ?? 30), seconds, framing: f};

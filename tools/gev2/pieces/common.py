@@ -90,6 +90,32 @@ class Play:
         top = max(q[int(f['t0'] * fps):int(f['t1'] * fps) + 1])
         return {'peak': round(max(0.2, 2 * (top - 1.65)), 2)}      # the curve of passArc (hands at 1.5 and 1.7 m) tops out at 1.65 m + peak / 2
 
+    @functools.cached_property
+    def ball(self):
+        """(frames per second, x y z of the ball per frame) of the baked animation; None without an animation file"""
+        f = pathlib.Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')) / f'{self.id}.anim.json'
+        if not f.exists():
+            return None
+        d = json.loads(f.read_text())
+        return d['fps'], array.array('f', base64.b64decode(d['ball']['pos']))
+
+    def ball_at(self, t):
+        """where the ball really is at play second t (m), None without an animation file"""
+        if not self.ball:
+            return None
+        fps, q = self.ball
+        x = max(0.0, min(len(q) / 3 - 1.001, t * fps))
+        i, u = int(x), x - int(x)
+        return [round(q[3 * i + k] + (q[3 * i + 3 + k] - q[3 * i + k]) * u, 3) for k in range(3)]
+
+    def real_arc(self, f):
+        """`from`, `to` and `peak` for the pass arc of vfx, so that the curve IS the way of the ball in the baked animation: point of release, point of the catch, height half way
+        (a thrown ball flies a parabola, and so does the curve). {} without an animation file"""
+        if not f or not self.ball:
+            return {}
+        a, m, b = (self.ball_at(t) for t in (f['t0'] + 0.02, (f['t0'] + f['t1']) / 2, f['t1'] - 0.02))
+        return {'from': a, 'to': b, 'peak': round(2 * m[2] - (a[2] + b[2]) / 2 - max(a[2], b[2]), 3)}
+
     @property
     def last_pass(self):
         f = self.finish
