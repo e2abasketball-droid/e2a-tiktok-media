@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """The engine of today's videos (Tactical3D, V3.3 athletes, look2) against Graphics Engine V2: same play, same second, same camera.
 
-  python3 tools/gev2/compare.py old-bundle                       newest production source of the old engine -> $GEV2_OLD (default /tmp/gev2/bundle/old-prod)
-  python3 tools/gev2/compare.py plates [name ...]                picture sequences of the old engine for edits (/tmp/gev2/seq/old-<name>/####.jpg, README.json, new.json)
-  python3 tools/gev2/compare.py sheet <name> [--serve <bundle>]  players movement court light camera graphics effects type (or: all)
-  python3 tools/gev2/compare.py numbers                          bodies, ball, framing of both engines on the five plays (no lock)
+  python3 tools/gev2/compare.py old-bundle [branch]              newest production source of the old engine -> $GEV2_OLD (default /tmp/gev2/bundle/old-prod), its bodies of
+                                                                 the five plays -> $GEV2_ANIM_OLD (/tmp/gev2/anim-oldprod). About 40 s, no lock
+  python3 tools/gev2/compare.py plates [name ...] [--every 12]   picture sequences of the old engine for edits (/tmp/gev2/seq/old-<name>/####.jpg, README.json, new.json)
+  python3 tools/gev2/compare.py sheet <name ...> [--serve <bundle>]   players movement court light camera graphics effects type (or: all) -> /tmp/gev2/out/compare/sheet_<name>.jpg
+  python3 tools/gev2/compare.py old-cells | new-cells [cell[@look] ...]   the single pictures of the sheets
+  python3 tools/gev2/compare_numbers.py bodies | framing | pictures      the numbers of docs/graphics-engine-v2/COMPARISON.md
 
 Old engine at its best: the settings of the last reels (THE LAST MAN V002, ZONE OVERLOAD, 20-21 Dec 2026): `look2` with sport2 lights, premium athletes, ambient
 occlusion, 1.5x supersampling, ACES at 0.97, fog 44-120; V3.3 bodies with every fix the plays ask for (`v33legs` too); its own vignette and the 1.02 contrast of
 its edit. The pictures are rendered with the same orbit keys (`src/t3d/camera3d.ts` is shared by both engines). Every picture is cached by its description."""
-import argparse, hashlib, json, math, os, pathlib, subprocess, sys
+import argparse, hashlib, json, math, os, pathlib, shutil, subprocess, sys
 
 R = pathlib.Path(__file__).resolve().parents[2]
 T = R / 'template'
@@ -32,6 +34,41 @@ def intel(pid):
 
 
 # ---------------------------------------------------------------- old engine
+OLD_REF = 'origin/claude/project-thread-cjfmqm'      # The Last Man V002/V003, Zone Overload V002 (20-21 Dec 2026)
+OLD_SRC = pathlib.Path(os.environ.get('GEV2_OLD_SRC', '/tmp/gev2/oldprod'))
+OLD_ANIM = pathlib.Path(os.environ.get('GEV2_ANIM_OLD', '/tmp/gev2/anim-oldprod'))
+BUNDLER = """import {createRequire} from 'node:module'; import fs from 'node:fs';
+const [src, out] = process.argv.slice(2), {bundle} = await import(createRequire(src + '/package.json').resolve('@remotion/bundler'));
+fs.rmSync(out + '.new', {recursive: true, force: true});
+await bundle({entryPoint: src + '/src/index.ts', outDir: out + '.new', publicDir: src + '/public', onProgress: () => {}});
+fs.rmSync(out, {recursive: true, force: true}); fs.renameSync(out + '.new', out);"""
+
+
+def old_bundle(ref=OLD_REF):
+    """source of the old engine from its branch (without media), the five plays put beside it, bundled and baked by its own code"""
+    t = OLD_SRC / 'template'
+    if t.exists():
+        sys.exit(f'{t} exists already: move it away or give another GEV2_OLD_SRC')
+    OLD_SRC.mkdir(parents=True, exist_ok=True)
+    keep = ['src', 'data', 'episodes', 'learn', 'tactical', 'package.json', 'tsconfig.json', 'audio-mix.json', *('public/' + x for x in ('brand', 'fonts', 'players3d', 'sfx', 'anton.woff2', 'inter.woff2'))]
+    tar = subprocess.run(['git', 'archive', ref, *('template/' + k for k in keep)], cwd=R, stdout=subprocess.PIPE, check=True).stdout
+    subprocess.run(['tar', '-x', '-C', str(OLD_SRC)], input=tar, check=True)
+    (t / 'node_modules').symlink_to((T / 'node_modules').resolve())
+    (t / 'public/lm').mkdir(exist_ok=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', '60', str(t / 'public/lm/silence.mp3')], check=True)      # the engine wants a voice file
+    (t / 'scripts').mkdir(exist_ok=True)
+    (OLD_SRC / 'tools/lab/ball').mkdir(parents=True, exist_ok=True)
+    copy = [(T / 'scripts/gev2-bake-v33.mts', t / 'scripts'), *((x, OLD_SRC / 'tools/lab/ball') for x in (R / 'tools/lab/ball').glob('json_hook*'))]
+    for a, b in copy + [(PLAYS / f'{p}{e}', t / 'tactical/plays') for p in FIVE for e in ('.json', '.intel.json')]:
+        shutil.copy(a, b)
+    (OLD_SRC / 'bundle.mjs').write_text(BUNDLER)
+    subprocess.run(['node', str(OLD_SRC / 'bundle.mjs'), str(t), OLD], check=True)
+    OLD_ANIM.mkdir(parents=True, exist_ok=True)
+    for p in FIVE:
+        subprocess.run(['node', '--experimental-strip-types', '--no-warnings', '--import', '../tools/lab/ball/json_hook.mjs', 'scripts/gev2-bake-v33.mts', f'tactical/plays/{p}.json', str(OLD_ANIM / f'{p}.v33.anim.json')], cwd=t, check=True, stdout=subprocess.DEVNULL)
+    print(f'{ref} -> {OLD}, bodies -> {OLD_ANIM}')
+
+
 def old_episode(shots, env='game', look=LOOK2, **more):
     """shots = [{play, seconds, time: [[clip, play], ...], camera, ov3?, screen?}] in the format of the production generators (lm2_lib.episode)."""
     at, out, plays = 0.0, [], {}
@@ -500,8 +537,12 @@ def main():
         plates(a.names, a.every)
     elif a.cmd == 'sheet':
         sheet(a.names, a.serve)
+    elif a.cmd == 'old-bundle':
+        old_bundle(*a.names[:1])
     elif a.cmd in ('old-cells', 'new-cells'):
         print(json.dumps({k: str(v) for k, v in (old_cells(a.names or list(cells())) if a.cmd == 'old-cells' else new_cells(a.serve, a.names or list(cells()))).items()}, indent=1))
+    else:
+        sys.exit(__doc__)
 
 
 if __name__ == '__main__':

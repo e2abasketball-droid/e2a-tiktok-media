@@ -15,7 +15,7 @@ import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import compare as K  # noqa: E402
 
-OLD_ANIM = pathlib.Path(os.environ.get('GEV2_ANIM_OLD', '/tmp/gev2/anim-oldprod'))
+OLD_ANIM = K.OLD_ANIM
 PY = [sys.executable, '-W', 'ignore']
 
 
