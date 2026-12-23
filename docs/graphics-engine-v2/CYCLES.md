@@ -93,6 +93,9 @@ Same frame, same camera, same grade, side by side (`compare.py sheet`); judged b
 ![Iso frame in PRODUCTION, CINEMATIC_GL and Cycles](cycles/iso.jpg)
 ![Close-up of the same frames](cycles/close.jpg)
 
+(The first picture is cut above the shoes: it was rendered before the E2A shoe existed. Close-up: head from that first render, shoes and floor from the
+same scene and camera with the present cast and shoe, 12 samples.)
+
 Better than `PRODUCTION`:
 - **Contours.** Hair, fingers, ball seams, jersey edges against the crowd are truly antialiased; three.js shows steps there at full size.
 - **Dark skin.** The face of the defender in the iso frame can be read, in `PRODUCTION` it is almost a silhouette. Part of it is light that bounces from the wood, part is a weak
@@ -119,6 +122,8 @@ Not better, or worse:
 | Never | - | wide tactical views, animated floor graphics, long clips, anything that is still being edited |
 
 ![Freeze: engine frame, path-traced frame, camera move with an arrow under the player](cycles/hold.jpg)
+
+(Shoes and floor below the socks come from the later render of the same scene and camera, see above.)
 
 **The freeze** is where path tracing pays in a teaching reel, because the play stands still anyway. `render.py --plate` keeps the linear picture, the depth and the player index;
 `hold.py` moves a camera through it (0.28 m forward by default), each body with its own parallax, the basket as one rigid plane. It starts as the engine frame and dissolves into the
