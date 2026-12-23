@@ -97,12 +97,14 @@ def shape(A, play, e, style=None):
     rig, sc = Rig.get(p.rig), p.sc
     qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
     hips = p.hips
-    own = 0
+    own = fr
     for i, s in reversed(A.ball.state_rle):                                                    # the first frame of the ball in his hands: a pass or a bounce in the air is not ours
         if i < fr:
             if s not in ('reception', 'controlled'):
                 break
             own = i
+    if fr - own < 8:                                                                           # a tip has no shot form
+        return None
     a = max(0, fr - 34, own)
     T = fr - a
     push, stop = min(S['push'], max(6, int(0.36 * T))), min(S['stop'], max(0, T - 28))         # a quick catch and shoot has no time to wait at the set point
