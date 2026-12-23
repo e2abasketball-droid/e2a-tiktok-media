@@ -11,24 +11,24 @@
   reducida de todas en `/tmp/gev2/out/bench/proof/`. Esa carpeta desaparece con la máquina: ver `NEXT_ACTIONS.md`.
 - Un cambio de un número que nadie miró **no** es un experimento y no se cuenta.
 - *Ola 3*: las filas que nombran una rama `gev2/w3-...` salen de la guía de esa rama tal como estaba a las 05:46 UTC del 23 de diciembre, no de una prueba repetida aquí, salvo donde se dice.
-<!-- OLA3: la dirección añade lo que sig, cine, tac, show, bodies, fix y compare cuenten en sus informes finales y todavía no esté aquí -->
+- *Ola 4* (06:26 a 07:40 UTC): filas de los informes finales de sus siete líneas; las imágenes están en `/tmp/gev2/out/w4<línea>/`. Las filas cuya prueba es "informe de la línea" son cosas que alguien probó, vio fallar y no guardó en imagen.
 
 ## Cuántas pruebas hay, contadas sin adornos
 | Grupo | Objetivo del propietario | Filas aquí | Variantes distintas vistas en imagen | Aprobado para continuar | Prometedor | Necesita mejoras | Descartado | Bloqueado |
 |---|---|---|---|---|---|---|---|---|
-| ART · direcciones de arte | 8 | 15 | 11 estilos completos (el resto son textos) | 5 | 3 | 3 | 4 | 0 |
-| PLY · personajes | 12 | 25 | 12 personajes y 5 cuerpos | 17 | 2 | 1 | 5 | 0 |
-| LGT · luces | 12 | 15 | 14 luces, todas con números | 3 | 4 | 2 | 6 | 0 |
+| ART · direcciones de arte | 8 | 19 | 11 estilos completos (el resto son textos) | 7 | 3 | 3 | 6 | 0 |
+| PLY · personajes | 12 | 30 | 12 personajes y 5 cuerpos | 19 | 2 | 1 | 8 | 0 |
+| LGT · luces | 12 | 19 | 14 luces, todas con números | 5 | 4 | 2 | 8 | 0 |
 | MAT · materiales | 10 | 18 | 10 maderas y 10 tratamientos de color, con números | 6 | 4 | 2 | 6 | 0 |
-| ENV · pistas y pabellones | 8 | 14 | 9 salas | 3 | 2 | 3 | 6 | 0 |
-| CAM · cámaras | 12 | 21 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 7 | 6 | 2 | 5 | 1 |
-| FX · efectos tácticos | 20 | 35 | 24 efectos en un momento real | 16 | 9 | 3 | 7 | 0 |
-| MOV · movimiento corporal | 15 | 38 | ver filas | 15 | 5 | 3 | 14 | 1 |
-| BAL · física del balón | 15 | 17 | ver filas | 13 | 0 | 1 | 2 | 1 |
-| TRN · transiciones | 12 | 15 | 14 transiciones | 5 | 8 | 1 | 1 | 0 |
-| QC · control y herramientas | - | 13 | ver filas | 13 | 0 | 0 | 0 | 0 |
-| CYC · Cycles y Unreal | - | 11 | ver filas | 4 | 2 | 1 | 2 | 2 |
-| **Total** | **124** | **237** | | **107** | **45** | **22** | **58** | **5** |
+| ENV · pistas y pabellones | 8 | 16 | 9 salas | 3 | 3 | 3 | 7 | 0 |
+| CAM · cámaras | 12 | 28 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 11 | 6 | 2 | 8 | 1 |
+| FX · efectos tácticos | 20 | 42 | 24 efectos en un momento real | 17 | 9 | 3 | 13 | 0 |
+| MOV · movimiento corporal | 15 | 45 | ver filas | 17 | 5 | 3 | 19 | 1 |
+| BAL · física del balón | 15 | 19 | ver filas | 14 | 0 | 1 | 3 | 1 |
+| TRN · transiciones | 12 | 16 | 14 transiciones | 6 | 8 | 1 | 1 | 0 |
+| QC · control y herramientas | - | 15 | ver filas | 15 | 0 | 0 | 0 | 0 |
+| CYC · Cycles y Unreal | - | 12 | ver filas | 4 | 3 | 1 | 2 | 2 |
+| **Total** | **124** | **279** | | **124** | **47** | **22** | **81** | **5** |
 
 Los diez grupos del propietario tienen al menos tantas filas como pedía. Honestidad sobre lo que falta:
 - **Las 14 luces, los 11 estilos, las 10 maderas y los 10 tratamientos de color tienen números** (rama `gev2/w3-fix`). Los primeros planos de materiales no se han dibujado nunca: **no cuentan** como experimento.
@@ -58,6 +58,10 @@ límites de trabajo 18 y 25. Los 11 estilos salen de una sola pasada con las man
 | ART-13 | subtítulo blanco sin caja sobre madera clara | sombra más suave y más densa | se lee sin caja, como pide el estándar | contraste junto a la letra de 3,3 a 4,3 | la primera sombra era dura y se veía sucia | Aprobado para continuar | `8987e50` |
 | ART-14 | misma frase en la valla y en el suelo | MORE THAN A GAME dos veces | parece un error | - | valla MORE THAN A GAME, suelo E2A BASKETBALL | Descartado | `LOOK.md` §9 |
 | ART-15 | el estilo nuevo se lee mejor que el del motor actual | `signatureV2` contra el motor antiguo, mismas jugadas, segundos y cámaras: dos planos tácticos y siete cercanos | mejor sala, cuerpos y ropa; en la bandeja, el atacante azul se pierde contra la valla azul | desde lejos, ataque 41 (antes 29), balón 32 (29); de cerca, ataque / defensa / balón 28 / 40 / 51 (antes 49 / 55 / 62) | lo nuevo no gana en todo: con zona, valla y grada azules, el ataque de azul sobra. Probar el ataque de blanco (`e2a-blanco` en el kit) | Necesita mejoras | `compare/sheet_light.jpg`, `compare/sheet_movement.jpg` |
+| ART-16 | los once estilos se comparan mejor en movimiento | `pieces/styles_film.py`: los mismos 3 s de Spain, misma cámara, corte cada 6 golpes de música | ninguno sale roto; cada sala se reconoce en un segundo | 1007 fotogramas, 33,6 s; `--lint` 0 avisos | cámara con coordenadas escritas a mano: corta al que bota; cámara libre: oscila a 4 m/s | Aprobado para continuar | `w4compare/film/final_check.jpg`, `02b287e` |
+| ART-17 | la palabra SPAIN tiene que leerse en el primer fotograma | letras de pie detrás de los jugadores, a la altura de la grada | portada legible a 360 px, las cabezas tapan solo el tercio bajo | letras entre el 7 y el 26 % de la altura | en el suelo o en las vallas: tapada o cortada | Aprobado para continuar | `w4sig/slots/c5/f00000.jpg`, `d4833e6` |
+| ART-18 | una portada más clara llama más | aspecto "light" en el gancho de Signature | plano, sin profundidad | - | la sala oscura da el contraste de la palabra | Descartado | informe de la línea sig |
+| ART-19 | la ropa blanca enseña mejor el tejido | equipación blanca en el capítulo Materiales | una mancha crema, el logotipo desaparece | - | materiales se enseñan con azul marino | Descartado | informe de la línea show |
 
 ## PLY · Jugadores
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
@@ -87,6 +91,11 @@ límites de trabajo 18 y 25. Los 11 estilos salen de una sola pasada con las man
 | PLY-23 | zapatilla con franjas | tres líneas paralelas | muy parecida a una marca real | - | no se puede publicar así: se rehace en la ola 3 | Necesita mejoras | `w3/s_spain.jpg` |
 | PLY-24 | versión ligera para jugadores lejanos | 6.082 a 7.030 triángulos | igual hasta unos 350 px de alto | - | muescas en los tirantes de cerca | Aprobado para continuar | `athletes/08_accessories_lod.jpg` |
 | PLY-25 | azul un poco más claro para verse en la zona azul | `navyPro`, `midnightPro` | no se nota | 18,9 frente a 18,8 | era el suelo, no la camiseta (ver MAT-17) | Descartado | `LOOK.md` §5 |
+| PLY-26 | el final de la camiseta no se ve bajo la goma | borde metido dentro del pantalón por geometría | cintura limpia | visible en 241 de 720 vistas antes, 0 de 720 ahora; sin agujeros nuevos | - | Aprobado para continuar | `w4details/proof1_lineup.jpg`, `1db2b2a` |
+| PLY-27 | el pantalón deja de parecer un tubo pintado | pliegues suaves, dobladillo con interior oscuro, costuras, goma plana fruncida | a 2,2 m parece tela | unos 3.600 triángulos más por cuerpo | el coste por debajo del 5 % no está demostrado (máquina cargada) | Aprobado para continuar | `w4details/proof1_lineup.jpg` |
+| PLY-28 | una goma más barata | goma con la mitad de columnas o con bordes suavizados | el pantalón asoma por la goma | - | - | Descartado | informe de la línea details |
+| PLY-29 | pliegues solo con mapa de relieve en el jugador lejano | sin geometría | desaparecen | - | de lejos solo cuenta la silueta | Descartado | informe de la línea details |
+| PLY-30 | un pliegue fuerte en la entrepierna | arruga marcada en estrella | parece una cremallera | - | - | Descartado | informe de la línea details |
 
 ## LGT · Luces
 Mismo fotograma de `gev2-spain` con el estilo `signatureV2`; solo cambia la luz. Números = distancia de color al suelo, atacante / defensor / balón (más es mejor; límite de trabajo 18, balón 25).
@@ -110,6 +119,10 @@ es la pareja débil a ras de pista (13 a 26).
 | LGT-13 | pabellón de barrio, cuatro focos | `fourPoint` | varias sombras débiles por jugador | 50/50/28 | las sombras se cruzan y ensucian | Descartado | `bench/kit_luces.jpg` |
 | LGT-14 | corporativa | `corporate` | neutra | 51/54/29 | sin carácter | Descartado | `bench/kit_luces.jpg` |
 | LGT-15 | muchos focos reflejados como puntos | lámparas como objetos en el espejo del suelo | bolas de luz por toda la pista | manchas de +11,2 a +0,6 tras el cambio | el fallo que más se veía en la primera ola; ahora el foco se reparte en el barniz | Descartado (resuelto) | `look/proof_1_varnish_before_after.jpg` |
+| LGT-16 | retratos de "día de prensa" | luz `mediaDay`: fondo casi negro, clave cálida a 45 grados, dos contraluces, luz en los ojos | el capítulo más flojo pasa a ser el mejor: cinco cuerpos distintos, número gigante detrás | - | el grupo ocupa solo el 36 % de la altura: manda el ancho | Aprobado para continuar | `w4show/proof_1_players.jpg`, `a3c3bbf` |
+| LGT-17 | retratos con la luz del estudio táctico | `tacticalPro`, cortina azul | caras que desaparecen, aspecto de maniquí | - | la luz que explica no es la luz que presenta | Descartado | fotogramas de la dirección, 06:23 |
+| LGT-18 | empezar en negro crea expectación | primer segundo casi negro en Cinematic y en el showcase | en un móvil es una pantalla vacía | - | ahora el fotograma 0 enseña dos siluetas encendidas y el suelo brillante | Descartado | `w4cine/final.jpg`, `1097217` |
+| LGT-19 | el hombro del primer plano no debe ser una mancha clara | bandera de sombra (`flag`) en la luz de la sala | cara del defensor limpia | brillo de la esquina 107 -> 2,5 (de 255) | mover la luz principal oscurecía la cara y el hombro seguía claro | Aprobado para continuar | `w4cine/shoulder.jpg` |
 
 ## MAT · Materiales
 Cifras de las diez maderas: atacante / defensor / balón, mismo fotograma, solo cambia el suelo, a media medida (`LOOK.md` §7 en la rama `gev2/w3-fix`): se comparan entre ellas, no con las otras tablas.
@@ -152,6 +165,8 @@ Cifras de las diez maderas: atacante / defensor / balón, mismo fotograma, solo 
 | ENV-12 | costuras de balón gigantes alrededor del logo central | radio 7 m y 5,2 m | se confunden con líneas de la jugada; a 5,2 m, una mancha | - | solo como opción para planos cenitales | Descartado | `LOOK.md` §9 |
 | ENV-13 | público de cuerpos sencillos | muñecos iguales sentados | de lejos vale; en primer plano son muñecos repetidos | - | se mejora en ENV-14 | Necesita mejoras | `w3/s_spain.jpg`, `look/crowd.jpg` |
 | ENV-14 | público en grupos, no en filas | de una a cinco personas que comparten colores, nueve posturas, 19 a 24 % de asientos vacíos, un 4 % de pie, nada más brillante que las camisetas | ya no hay filas iguales; muy de cerca siguen siendo muñecos sencillos | 2,14 a 2,25 millones de triángulos con la casa llena (antes 2,17 a 2,33); parpadeo de la grada sola 0,098 % (antes 0,097); en un barrido de cámara nada vibra. Tiempo por fotograma: sin dato fiable | la cara y el pelo solo aparecen cuando la cabeza pasa de unos 8 píxeles: así no vibran | Prometedor | hoja 05 de `athletes/` en `gev2/w3-fix` (`c2fdf9f`) |
+| ENV-15 | la primera fila deja de parecer de muñecos | mandíbula, orejas, manos planas, mangas; filas 0 a 2 un 38 % más oscuras | no distrae en el fondo | triángulos de la grada +1,7 % | muy de cerca y nítidos siguen siendo sencillos | Prometedor | `w4details/proof4_crowd.jpg` |
+| ENV-16 | cabezas más redondas en la grada | 14 segmentos por cabeza | apenas se nota | pasa el límite de triángulos | - | Descartado | informe de la línea details |
 
 ## CAM · Cámaras
 Todas vistas en la misma jugada (`gev2-under`; `alongPass` en `gev2-hammer`). El programa elige ángulo, distancia y lente; la persona elige el plano.
@@ -179,6 +194,13 @@ Todas vistas en la misma jugada (`gev2-under`; `alongPass` en `gev2-hammer`). El
 | CAM-19 | el director automático enseña más grande a quien importa | 15 planos de cinco jugadas contra las dos reglas de encuadre de los últimos reels | - | altura media de los jugadores que importan 26,1 % (antes 10,1 % / 18,4 %); cuerpo entero dentro 100 %; balón en pantalla 90 % (antes 98 % / 80 %) | en los planos de detalle el balón queda fuera: el plano de antes y el de después tienen que decir dónde está | Aprobado para continuar | `COMPARISON.md` §2 |
 | CAM-20 | bajar la acción en el cuadro táctico: menos madera vacía | `aim`: el centro de los que importan al 52 % de la altura; antes, al centro de la zona segura (46 %) | jugadores del mismo tamaño, menos suelo vacío debajo | bajo el último pie, director automático: spain 39 → 34 %, hammer 34 → 29, zone23 42 → 36, iso 37 → 33, rotation 39 → 34; avisos de tirón en 55 planos, 6 → 8 | mejor, no resuelto: sigue vacío un tercio de la imagen. Aro, balón y subtítulo mandan sobre este deseo | Aprobado para continuar | ola 3, `gev2/w3-sig`, `CAMERA.md` |
 | CAM-21 | ver ritmo, cámaras y palabras en movimiento antes de dibujar | figuras sencillas con las cámaras exactas y el sonido terminado: `gev2-cam.mts previs edit.json move.mp4`, `tools/gev2/edit_motion.py` | se entiende la historia; no hay materiales, luz ni gráficos de suelo | 55 s de película en unos 60 s, sin cola | el ritmo y el tiempo de lectura ya están bien o mal aquí | Aprobado para continuar | ola 3, `gev2/w3-sig` y `gev2/w3-show`, `EDIT.md` |
+| CAM-22 | el bloqueo se ve de lado y a la altura del pecho | cámara a 4,3 a 5,1 m, el golpe en el centro del plano a un cuarto de velocidad | se ven los dos pechos y las dos caras | jugadores 25 % más altos que antes en el plano táctico | no cabe a 2,6 a 3,2 m: manda el ancho de la pareja | Aprobado para continuar | `w4sig/slots/c4.jpg` |
+| CAM-23 | el mate merece un segundo ángulo | desde debajo del aro, 1,0 s, más lento | la imagen más fuerte de la noche | - | en las bandejas la cámara se mete en una valla: solo para el mate | Aprobado para continuar | `w4sig/slots/c4.jpg` |
+| CAM-24 | la penetración desde un lado y baja | 75 grados respecto a su camino | se ve el paso por encima de la cadera del defensor | - | a 40 y 58 grados hay brazos delante; de frente parece que camina | Aprobado para continuar | `w4cine/s7.jpg` |
+| CAM-25 | tiro tras bote visto desde atrás | -14, +25 y -45 grados | balón detrás de la cabeza, ayuda tapada, aro fuera | - | se eligió el ángulo con el balón libre junto a la cabeza | Descartado | informe de la línea cine |
+| CAM-26 | abrir Tactical Pro desde el techo | diez jugadores vistos de arriba con la pregunta WHO IS OPEN? | nadie puede responder: son diez puntos | - | la portada es ahora la decisión congelada, de cerca | Descartado | `w4tac/p2_cover.jpg`, `7ea36a4` |
+| CAM-27 | penetración desde justo detrás | eje del atacante | la espalda tapa el balón | balón tapado el 89 % del tiempo; con un paso al lado, visible del 11 al 57 % | - | Descartado | `w4tac/p3_drive.jpg` |
+| CAM-28 | bloqueo Hammer desde la línea de fondo | 3,3 m en el momento del golpe | las dos caras visibles | - | desde el medio campo: espaldas y una cara negra | Aprobado para continuar | `w4show/proof_3_play.jpg` |
 
 ## FX · Efectos tácticos
 Cada uno en un momento real de una jugada y con la intensidad normal. Todos en `vfx/proof/1_effects_24.jpg`; en el móvil, `vfx/proof/4_phone_360px.jpg`.
@@ -220,6 +242,13 @@ Cada uno en un momento real de una jugada y con la intensidad normal. Todos en `
 | FX-33 | `chase`: una rotación contada como un entrenador: orden, camino corrido y metros que faltan (ola 3, `gev2/w3-tac`) | - | - | para cada pase después de una ayuda | Prometedor |
 | FX-34 | `room`: disco de suelo libre que encoge mientras llegan (ola 3, `gev2/w3-tac`) | - | - | en la recepción, después de una ayuda | Prometedor |
 | FX-35 | decisión de esquina a esquina: parar el tiempo, viajar al lado débil y mirar a lo largo del pase (ola 3, `gev2/w3-tac`) | el hombre libre, grande y delante; el aro sigue en la imagen | desde medio campo los jugadores miden el 8,6 % de la altura | sustituye al árbol desde lejos (FX-24) | Prometedor |
+| FX-36 | la distancia es la idea de la película: una sola cifra grande, en un sitio fijo buscado por programa, cifras de ancho igual, unidad en minúscula (ola 4) | 7,3 m; 3,6 a 1,3 m; 3,0 m en la recepción: se entiende sin sonido | 80 a 89 px de altura; coincide con el archivo de la jugada (3,59 y 3,01) | prueba: `w4tac/p4_metres.jpg` | Aprobado para continuar |
+| FX-37 | numerar a los defensores que rotan: fichas 2 y 3 sobre ellos (ola 4) | se leen como dorsales | - | prueba: informe de la línea tac | Descartado |
+| FX-38 | un cronómetro en la recepción: 0,4 s en el suelo (ola 4) | segunda idea a la vez | - | una idea cada vez; prueba: informe de la línea tac | Descartado |
+| FX-39 | la cifra viaja con la línea: cifra en el centro del tramo (ola 4) | acaba debajo de los pies | - | prueba: informe de la línea tac | Descartado |
+| FX-40 | resumen con todas las líneas a la vez: ayuda, pases y rotaciones juntos (ola 4) | demasiado para 2,5 s | - | ahora paso a paso con la música y la frase al final; prueba: `w4tac/p1_story.jpg` | Descartado |
+| FX-41 | dos opciones en la congelación de Spain: LOB y CORNER (ola 4) | para que quepa la esquina todos bajan al 14 % de altura | con una sola opción, 20 % | una opción bien vista enseña más que dos lejos; prueba: informe de la línea sig | Descartado |
+| FX-42 | etiquetas de jugador en el estilo retransmisión: como `callout`, sobre la cabeza y a los pies (ola 4) | tercer gráfico, ilegible | `--lint` FAIL | valen las etiquetas de escena con su línea; prueba: informe de la línea compare | Descartado |
 
 Pruebas de FX-25 a FX-31: `VFX.md` §10.
 
@@ -264,6 +293,13 @@ Pruebas de FX-25 a FX-31: `VFX.md` §10.
 | MOV-36 | más sitio entre defensores para que no se toquen | 0,86 m como mínimo | - | 27 fotogramas de cruce en otro sitio | vale 0,66; solo `gev2-zone23` usa 0,78 | Descartado | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
 | MOV-37 | diez jugadores de pie para una apertura | `gev2-lineup` (fila) y `gev2-lineup-wedge` (cuña), con captura real de cinco personas | - | 0 patinazos de más de 2 cm; la cadera del que más se mueve recorre 18 cm en 9 s | en triángulo de bolos la última fila no se ve | Prometedor | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
 | MOV-38 | un tiro empieza con los dos pies en el suelo | último pie de la bandeja y ambos pies del tiro apoyados hasta que el cuerpo sube | - | antes el bloqueo de pies los dejaba 8 cm en el aire; ahora separados 0,19 a 0,33 m, centrados bajo el tirador | bajar los pies sin ensanchar la base: una zapatilla encima de la otra (tobillos a 9 cm) | Aprobado para continuar | ola 3, `gev2/w3-bodies`, `b6e465a` |
+| MOV-39 | un bloqueo tiene que tocar | distancia entre pieles (`motion/touch.py`) y camino del defensor doblado hacia el bloqueador (`motion/screening.py`) | el defensor choca, frena por el cuerpo que tiene delante y rodea | hueco entre troncos 33,7 -> -0,4 cm (Spain ciego), 11,1 -> -0,8 cm (directo), 23,7 -> -0,9 cm (Hammer); 0 cuerpos atravesados | en `gev2-under` solo tocan cadera y muslo (9 cm entre troncos) | Aprobado para continuar | `w4contact/engine_ball_after.jpg`, `9e02db6` |
+| MOV-40 | resolver el contacto con el brazo, o antes de fijar los pies | dos versiones | brazos hundidos o pies que patinan | - | el contacto va después de los pies y con el tronco | Descartado | informe de la línea contact |
+| MOV-41 | inclinar siempre 15 grados al que choca | valor fijo | parece que se cae | - | cede 3 cm y 4,5 grados, y vuelve | Descartado | informe de la línea contact |
+| MOV-42 | la mano del defensor en el pecho del bloqueador, o alta | dos poses | se tapa su propia cara | - | brazo bajo por delante | Descartado | informe de la línea contact |
+| MOV-43 | suavizar el choque en 2,5 fotogramas | desplazamiento corto | tirón | 71 m/s2 en la cadera | - | Descartado | informe de la línea contact |
+| MOV-44 | la mano relajada no atraviesa el pantalón | `motion/clearance.py`: gira todo el brazo desde el hombro | manos fuera de la tela | fotogramas con la mano más de 5 mm dentro: 28 a 32 % -> 0 a 3,4 %; patinazos, balón y contactos iguales | los puños de quien bloquea siguen dentro de su propia ropa | Aprobado para continuar | `w4details/proof2_game.jpg` |
+| MOV-45 | sacar del todo los brazos cruzados del que bloquea | giro libre | un brazo recto a lo largo del defensor: parece bloqueo ilegal | - | límite de 8 grados; con 13 no se gana nada | Descartado | informe de la línea details |
 
 ## BAL · Física del balón
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
@@ -285,6 +321,8 @@ Pruebas de FX-25 a FX-31: `VFX.md` §10.
 | BAL-15 | mate con el sistema de la bandeja | `dunk` = bandeja a tabla | balón dentro del hierro | 6,8 cm y 0,3 s tarde | necesita su propio cálculo: ola 3 | Bloqueado (en marcha) | `BALL_V2.md` §10 |
 | BAL-16 | pase a través de un cuerpo | solo se avisa | el balón roza una cabeza | 3 cm en una jugada | no se dobla el pase: se corrige la jugada | Necesita mejoras | `BALL_V2.md` §10 |
 | BAL-17 | corte a canasta con el pasador detrás | primer corte de la zona | el balón da la vuelta al cuerpo | 21,8 m/s → 12,7 al mover el corte 0,2 m | medir la velocidad del balón en cada corte nuevo | Descartado (resuelto) | `5e3bd35` |
+| BAL-18 | un pase bombeado de verdad | suelta delante de X5, por encima de su mano, el pívot lo coge en el salto | se lee LOB sin la etiqueta | 0,58 -> 1,03 s; altura máxima 2,07 -> 3,54 m; 2,97 m sobre X5; recepción a 2,48 m | la mano de X5 llega arriba 0,1 s después del balón | Aprobado para continuar | `w4sig/z5.jpg`, `9e02db6` |
+| BAL-19 | lob más corto, o recepción con saltito suave | 0,95 s; salto suavizado; manos subidas del todo | el pívot flota o el balón queda a 10 cm de las manos | - | necesita un salto de verdad | Descartado | informe de la línea contact |
 
 ## TRN · Transiciones
 Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s por fotograma a media resolución, frente a 0,8 de un plano normal, porque se dibujan dos escenas.
@@ -306,6 +344,7 @@ Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s 
 | TRN-13 | `perspective` | corte en acción, otra cámara | giro del plano | - | Prometedor |
 | TRN-14 | `speedRamp` | tiempo muerto | acelera, salta, aterriza | - | Prometedor |
 | TRN-15 | primeras versiones de `whip`, `ballMatch` y `depthPush` | - | costuras y dobles imágenes | se calcula 10 a 28 veces dentro de cada fotograma | Descartado (resuelto), `8d7d9b4` |
+| TRN-16 | el logotipo viene impreso en el azul que sube (`logoAt`) | ningún fotograma vacío antes del logotipo (ola 4) | continuo; de 0,5 s de azul vacío a menos de 0,2 s | prueba: `d4833e6` | Aprobado para continuar |
 
 ## QC · Control de calidad y herramientas
 | Id | Hipótesis | Configuración | Resultado | Problema o lección | Decisión | Prueba |
@@ -323,6 +362,8 @@ Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s 
 | QC-11 | los cuerpos se rehacen iguales desde el repositorio | `bodies.py --all` en una carpeta vacía, comparado con los archivos de la noche | 8 de 10 idénticos; `spain-a-roll-ss` y `hammer-a-skip-ss` salían con 5 errores de balón en vez de 0 | la orden no decía el modo del motor antiguo en jugadas que no lo indican. Corregido: 10 de 10 idénticos byte a byte, 71 s | Aprobado para continuar | `3d078bd` |
 | QC-12 | la receta del kit sirve para otra jugada | `gev2-hammer`: otro `play`, tres tramos de tiempo, tres `key`, jugadores y textos | primera prueba: 2 FAIL (corte con el pase en el aire) y un aviso de lectura; segunda: 0 FAIL | todo se vio antes de dibujar. El plano alto deja a los jugadores al 12 a 15 % | Aprobado para continuar | `bench/hammer_block.png` |
 | QC-13 | al corregir un montaje no hace falta dibujarlo todo otra vez | el exportador compara montajes y repite solo los fotogramas afectados; `--step 14` da una hoja, `--step 2` medio borrador | cada pasada aprovecha las imágenes de la anterior | con otro empaquetado se niega a mezclar imágenes viejas y nuevas | Aprobado para continuar | ola 3, `gev2/w3-show`, `EDIT.md` |
+| QC-14 | medir el hueco de cada bloqueo | el juez de baloncesto da la distancia entre troncos y cuánto tiempo se tocan | - | prueba positiva y negativa en `test_gev2_screens.py` | - | Aprobado para continuar | `9e02db6` |
+| QC-15 | avisar cuando una comparación usa imágenes viejas | `compare.py` compara la jugada guardada con la actual (`stale`) | - | detectó 110 imágenes del motor antiguo de la jugada anterior | - | Aprobado para continuar | `a3c3bbf` |
 
 ## CYC · Cycles (render de fotografía) y Unreal
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
@@ -338,6 +379,7 @@ Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s 
 | CYC-09 | lo mismo con Alembic | una malla por fotograma | - | 2.181 MB, sin esqueleto | cien veces más grande | Descartado | `CYCLES.md` §3 |
 | CYC-10 | Unreal Engine | solo análisis | - | sin dato | el PC del propietario no está conectado; no se ha probado nada en Unreal | Bloqueado | `CYCLES.md` §6 |
 | CYC-11 | la foto con los 12 personajes de ahora | portada del kit, 540 x 960, 8 y 12 muestras | primero no salía; después, calvos y con gafas negras; ahora como en el motor | 11 s y 35 s de dibujo | el lector esperaba una cara con nombre y el reparto da una mezcla; el pelo propio y el cristal seguían reglas viejas. Las tres cosas usan ya la regla del motor | Aprobado para continuar | `bench/portada_cyc2.jpg` |
+| CYC-12 | obturador real solo donde se nota | `cinematic.py --shutter`: 64 imágenes (penetración, tiro y red) | estela de verdad en manos y balón | 12 s por imagen a mitad de tamaño con la máquina cargada | la zapatilla de atrás enseña pasos separados | Prometedor | `w4cine/shutter.jpg` |
 
 ## Las diez lecciones que más tiempo ahorran
 1. **El suelo antes que la ropa.** El azul marino no se veía en la zona azul: aclarar la camiseta no sirvió, aclarar la pintura sí (PLY-25, MAT-17).
