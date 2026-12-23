@@ -90,7 +90,7 @@ const main = async () => {
   const first = at(req.frames[0] / fps);
   const arena = new Arena(ac, {crowdLight: light.crowd, crowdRim: light.crowdRim, beams: 0, beamColor: '#FFFFFF', density: style.crowd ?? 1, focus: pool.c});
   arena.setNet(first.t, first.ball, ev);
-  arena.update({t: first.t, clip: first.clip, cam: new THREE.Vector3(first.cam.pos[0], first.cam.pos[2], -first.cam.pos[1]), make: mk});
+  arena.update({t: first.t, clip: first.clip + (spec.boards ?? 0), cam: new THREE.Vector3(first.cam.pos[0], first.cam.pos[2], -first.cam.pos[1]), make: mk});
   arena.setClock(spec.shotClock !== undefined ? String(Math.max(0, Math.ceil(spec.shotClock - first.t))) : '24');
   const net = (arena as any).net as THREE.Object3D; // the cords are built in Blender from the knots of every frame
   net.removeFromParent();
