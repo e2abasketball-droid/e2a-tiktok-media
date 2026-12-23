@@ -325,7 +325,8 @@ registerPainter('contestClock', (g, c, a) => {
   pool(g, p[0], p[1], 1.35, color, 0.45);
   beam(g, arc(p[0], p[1], r), {color: c.pal.space, w: 0.02, a: 0.5, glow: 0.4}, c.ink);
   if (f > 0.02) beam(g, arc(p[0], p[1], r, a0, a0 + Math.PI * 2 * f * on), {color, w: 0.1}, c.ink);
-  if (a.number !== false && c.since > 0.15) { const z = ((a.side ?? 0) * Math.PI) / 180, m = add(add(p, down(c), 1.12 * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))), right(c), 1.3 * Math.sin(z)); floorWord(g, c, `${s.toFixed(1)} S`, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink); }
+  // the seconds stand below the ring; side = degrees round it (90 = right, -90 = left), clear of the ring at every size
+  if (a.number !== false && c.since > 0.15) { const z = ((a.side ?? 0) * Math.PI) / 180, h = a.size ?? 0.4, m = add(add(p, down(c), (0.92 + h / 2) * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))), right(c), (0.8 + 1.25 * h) * Math.sin(z)); floorWord(g, c, `${s.toFixed(1)} S`, m[0], m[1], h, c.pal.ink, c.yaw, c.ink); }
 });
 /** {att: [ids], def: [ids]}: who can take whom; the attacker nobody can take lights up */
 registerPainter('superiority', (g, c, a) => {
