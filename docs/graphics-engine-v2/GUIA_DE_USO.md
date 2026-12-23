@@ -18,7 +18,7 @@ Hace falta: `template/node_modules` instalado, los cuerpos de jugador en `templa
 Dibujar imágenes usa toda la máquina: todos los programas de dibujo pasan solos por un turno (`tools/gev2/lock.sh`). Si hay cola, esperan.
 
 ## 1. Los diez pasos
-Tiempos de una máquina de 4 núcleos sin tarjeta gráfica. Del paso 1 al 8 no se dibuja nada en alta calidad: todo junto son unos 30 segundos de cálculo.
+Tiempos de una máquina de 4 núcleos sin tarjeta gráfica. Del paso 1 al 8 no se dibuja nada en alta calidad: todo junto es alrededor de un minuto de cálculo.
 
 ### Paso 1. Escribir la jugada (0,6 s)
 Un *escenario* dice quién hace qué y cuándo. La defensa no se dibuja a mano: el programa la mueve según la cobertura elegida y con tiempo de reacción humano.
