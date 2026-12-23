@@ -293,10 +293,10 @@ def build_topology(ref):
     n1 = (nr + 1) * (nc + 1)
     SP = D['S_pos'][D['S_weld']]
     SP = smooth(adjacency(np.concatenate([D['S_weld'][D['S_quad']][:, [0, 1, 2]], D['S_weld'][D['S_quad']][:, [0, 2, 3]]]), len(SP)), SP, 2, 0.5)[D['S_weld']]
-    SP0 = SP; SP = SP + shorts_folds(SP, D)
+    SP = SP + shorts_folds(SP, D)
     t.shorts = {}
     kc = int(D['kc'])
-    for lod, (rs, cs, SP_) in (('0', (3, 2, SP)), ('1', (5, 6, SP0)), ('fine', (3, 1, SP))):        # far away the folds are in the normal map only
+    for lod, (rs, cs) in (('0', (3, 2)), ('1', (5, 3)), ('fine', (3, 1))):
         rows = sorted(set(range(0, nr + 1, rs)) | {kc, nr}); cols = list(range(0, nc + 1, cs))
         rows = [r for r in rows if not (r != kc and abs(r - kc) < rs * 0.5 and r not in (0, nr))]
         idx = np.array([r * (nc + 1) + c for r in rows for c in cols]); idx = np.r_[idx, idx + n1]
@@ -315,7 +315,7 @@ def build_topology(ref):
         uv = np.concatenate([uv, uv[used] + [1.0, 0.0]])
         on = np.zeros(len(idx), bool); on[np.unique(q)] = True; mp = np.cumsum(on) - 1
         idx, w, uv, q = idx[on], w[on], uv[on], mp[q]
-        t.shorts[lod] = dict(P=SP_[idx], T=q, UV=uv, weld=np.unique(w, return_inverse=True)[1], rows=m, cols=k, kc=rows.index(kc), idx=idx)
+        t.shorts[lod] = dict(P=SP[idx], T=q, UV=uv, weld=np.unique(w, return_inverse=True)[1], rows=m, cols=k, kc=rows.index(kc), idx=idx)
     # the visible mesh has a column between every two of '0', where it takes the mean of their weights and correctives: same skinning, round folds
     at = {g: i for i, g in enumerate(t.shorts['0']['idx'])}; ij = [(i, at[h], 0.5 if (g % n1) % (nc + 1) % 2 else 1.0) for i, g in enumerate(t.shorts['fine']['idx']) for h in ((g - 1, g + 1) if (g % n1) % (nc + 1) % 2 else (g,))]
     i_, j_, x_ = map(np.array, zip(*ij)); t.shorts['fine']['M'] = sp.csr_matrix((x_, (i_, j_)), shape=(len(t.shorts['fine']['idx']), len(t.shorts['0']['idx'])))
@@ -402,7 +402,7 @@ def build_topology(ref):
 
 def shorts_folds(P, D):
     """soft vertical folds of a loose leg: five uneven lobes round each leg that begin below the hip, each at its own height, and open towards the
-    hem (about 9 mm there). Nothing at the front, inner and back seam, so the legs never meet and the halves stay joined"""
+    hem (about 12 mm there). Nothing at the front, inner and back seam, so the legs never meet and the halves stay joined"""
     uv, w, q = D['S_pat'], D['S_weld'], D['S_quad']; n = len(uv) // 2; rep = np.zeros(w.max() + 1, int); rep[w] = np.arange(len(w))
     N = vnormals(P[rep], w[np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])], len(rep))[w]
     h = np.zeros(len(uv)); v = uv[:, 1]
@@ -412,7 +412,7 @@ def shorts_folds(P, D):
         f = 0.74 * np.sin(2 * math.pi * 5 * k + a) + 0.40 * np.sin(2 * math.pi * 3 * k + b)
         on = 0.08 + 0.20 * (0.5 + 0.5 * np.sin(2 * math.pi * 2 * x + b))
         h[side] = f * smo((y - on) / 0.78) * smo(x / 0.15) * smo((1 - x) / 0.15)
-    return N * (0.0085 * h)[:, None]
+    return N * (0.0115 * h)[:, None] - [0, 0, 1] * (0.0045 * h * smo((v - 0.75) / 0.25))[:, None]         # the edge hangs lower where the cloth stands out
 
 
 def uv_islands(FU, UV):

@@ -102,7 +102,8 @@ def interior_dir(loop, T, V):
 
 def hem_band(lp, V, T, N, inn, s, wd, lod):
     """hem trim cut out of the cloth's own triangles between the edge lp (s = 0) and the line s = wd (s = metres from the edge, per vertex), lifted
-    2 mm: a fold of the cloth can never come through it. Rolls round the edge and closes inside. Returns Q, T, UV, src like ribbon()"""
+    2 mm: a fold of the cloth can never come through it. Rolls round the edge and closes inside. Returns Q, T, UV, src like ribbon() and the normals of
+    its outer face (those of the cloth: a flat band with a thin edge; averaged with the edge it looks like a tube)"""
     side = np.sign(V[lp][:, 0].mean()); F = T[(s[T].min(1) < wd) & (np.sign(V[T][:, :, 0].mean(1)) == side)]
     ids, rows, tri, cut = {}, [], [], []
 
@@ -142,7 +143,7 @@ def hem_band(lp, V, T, N, inn, s, wd, lod):
         TT.append(np.array([[at[a], at[c_], at[b]] for a, b, c_ in tri]))
     Q, SS = np.concatenate(Q), sp.vstack(SS).tocsr(); l = np.r_[0, np.cumsum(np.linalg.norm(np.roll(V[lp], -1, 0) - V[lp], axis=1))][:-1]
     near = cKDTree(V[lp]).query(Q)[1]
-    return Q, np.concatenate(TT), np.stack([l[near], SS @ s], 1) / 0.05, SS
+    return Q, np.concatenate(TT), np.stack([l[near], SS @ s], 1) / 0.05, SS, nn
 
 
 def every(loop, k):
@@ -163,7 +164,10 @@ def merge(name, mat, parts):
             mo[k].append(p.morph[k])
         for k in at:
             at[k].append(p.attr[k])
-    return Part(name, mat, np.concatenate(V), np.concatenate(T), np.concatenate(UV), np.concatenate(W), {k: np.concatenate(v) for k, v in mo.items()}, {k: np.concatenate(v) for k, v in at.items()}, weld=np.concatenate(wl))
+    q = Part(name, mat, np.concatenate(V), np.concatenate(T), np.concatenate(UV), np.concatenate(W), {k: np.concatenate(v) for k, v in mo.items()}, {k: np.concatenate(v) for k, v in at.items()}, weld=np.concatenate(wl))
+    if all(p.N is not None for p in parts):
+        q.N = np.concatenate([p.N for p in parts])
+    return q
 
 
 # ------------------------------------------------------------------------------------------------ jersey and shorts trims
@@ -200,17 +204,19 @@ def shorts_trims(p, H, b, lod):
         z = V[lp][:, 2].mean()
         I = interior_dir(lp, T, V)
         if z > 1.2:                                          # elastic waistband: a flat band of 4.1 cm, 2.6 mm proud of the cloth, with thin edges (extra rows next to them keep the face flat in the light); it closes over the end of the jersey
-            lp = lp[::2] if lod == '0' else lp
             c = V[lp].mean(0); R = V[lp] - c; R[:, 2] = 0; R /= np.linalg.norm(R, axis=1, keepdims=True)
-            q = V[lp].copy()
-            for _ in range(4):
-                q = 0.5 * q + 0.25 * (np.roll(q, 1, 0) + np.roll(q, -1, 0))
-            V2 = V.copy(); V2[lp] = q
+            V2 = V.copy()                                    # the edge of the cloth as it is: a smoothed ring would cut into it at the sides
             down = np.tile([0, 0, -1.0], (len(lp), 1)); NR = N.copy(); NR[lp] = R
             pr = [(0.0036, -0.0032), (-0.0012, -0.0004), (0.0004, 0.0021), (0.0036, 0.0026), (0.0374, 0.0026), (0.0402, 0.0019), (0.0414, -0.0004)]
             if lod == '1':
                 pr = [(-0.002, 0.000), (0.0010, 0.0028), (0.0385, 0.0028), (0.0414, 0.0004)]
-            Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr, F=T)
+            Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr, F=T); m = len(lp); c = c[:2]
+            for j in range(len(pr)):                         # the elastic spans the hollows of the gathered cloth and never cuts into its ridges
+                if pr[j][1] > 0.001:
+                    d = Q[j * m:(j + 1) * m, :2] - c; r = r0 = np.linalg.norm(d, axis=1)
+                    for _ in range(6):
+                        r = np.maximum(r, 0.5 * r + 0.25 * (np.roll(r, 1) + np.roll(r, -1)))
+                    Q[j * m:(j + 1) * m, :2] = c + d * (r / r0)[:, None]
             x = follow('x', 'E2A_trim_waist', p, rep, Q, Tq, UV, src)
             W = np.zeros_like(x.W); W[:, BI['hips']] = 1; x.W = W
             x.morph = {k: v * 0 for k, v in x.morph.items()}
@@ -218,8 +224,8 @@ def shorts_trims(p, H, b, lod):
         else:
             v = p.UV[rep][:, 1]; e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); hem = np.abs(v - 1) < 1e-5; e = e[hem[e[:, 0]] != hem[e[:, 1]]]      # v of the pattern = 1 at the hem
             k = np.percentile(np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1) / np.abs(v[e[:, 0]] - v[e[:, 1]]), 10)                                               # metres per v: the edges that run straight up
-            Q, Tq, UV, src = hem_band(lp, V, T, N, I, (1 - v) * k, 0.018, lod)
-            out.append(follow('x', 'E2A_trim', p, rep, Q, Tq, UV, src))
+            Q, Tq, UV, src, face = hem_band(lp, V, T, N, I, (1 - v) * k, 0.018, lod)
+            x = follow('x', 'E2A_trim', p, rep, Q, Tq, UV, src); x.N = x.normals(); x.N[:len(face)] = face; out.append(x)
     r = []
     if out:
         r.append(merge('E2A_ShortsTrim', 'E2A_trim', out))
