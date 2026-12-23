@@ -307,7 +307,15 @@ class Refit:
     def release_base(self, prev, q):
         pid = q['player']
         side = self.end_side(prev) if prev is not None and prev['player'] == pid else None
-        return self.held(pid, side)
+        b = self.held(pid, side)
+        if q['kind'] == 'pass':
+            return b
+        b, i = b.copy(), int(q['t0'] * self.fps + 1e-6)   # last frame in the hand: how the baked arm drops after a shot does not count
+        if i < 1 or i + 1 >= self.n or b[i + 1, 2] > b[i, 2] - 0.03:
+            return b
+        for k in range(1, min(4, self.n - i)):
+            b[i + k] = b[i] + 0.5 * (b[i] - b[i - 1]) * k
+        return b
 
     def stroke(self, base, t, v, sign, tmax):
         """time window and shift of the hand stroke for a ball velocity v at the end of a control interval"""
