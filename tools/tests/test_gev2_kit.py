@@ -56,3 +56,12 @@ def test_the_recipe_becomes_a_complete_edit():
     assert len(E['shots']) == 4 and all(s['camera'] for s in E['shots'])
     assert all(isinstance(s['play'], dict) and s['anim'].endswith('gev2-under.anim.json') for s in E['shots'])
     assert not any(k in s for s in E['shots'] for k in ('look', 'view', 'light', 'kits'))
+
+
+def test_a_finished_picture_replaces_the_3d_of_the_first_shot(tmp_path):
+    f = tmp_path / 'cover.jpg'
+    f.write_bytes(b'not a real picture')
+    E = K.photo({'shots': [{'duration': 1}, {'duration': 1}], 'layers': [{'type': 'hook'}]}, f)
+    assert E['shots'][0]['still'].startswith('data:image/jpeg;base64,') and 'still' not in E['shots'][1] and E['layers']
+    with pytest.raises(SystemExit):
+        K.photo({'shots': [{}]}, tmp_path / 'nothing.jpg')

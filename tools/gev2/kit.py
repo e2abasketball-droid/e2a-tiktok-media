@@ -3,7 +3,8 @@
 
   python3 tools/gev2/kit.py list                                     what the kit has and what it is for
   python3 tools/gev2/kit.py expand recipe.json edit.json             recipe -> complete edit (Gev2Edit) for the linter, the sheets and the exporter
-                                                                     (--shot 1: only that shot as a Gev2Spec, for gev2-clip.mjs and for Cycles)
+                                                                     (--shot 1: only that shot as a Gev2Spec, for gev2-clip.mjs and for Cycles;
+                                                                      --photo cover.jpg: this picture instead of the 3D of the first shot, titles on top)
   python3 tools/gev2/kit.py sheet luces out.jpg --serve <bundle>     one quick real picture of every entry: looks | luces | camaras | equipaciones
                                                                      (--style tacticalPro, --play gev2-iso, --t 2.4: other look, play or second)
   python3 tools/gev2/kit.py colours '#0E5A4A' '#F3EFE4'              can two jerseys be told apart without colour (sun, colour-blind viewer)?
@@ -14,6 +15,7 @@ A shot of a recipe is a shot of an edit (EDIT.md) in which these keys are short:
 Everything else is merged on top, so any field of a spec can be written by hand. Bodies: $GEV2_ANIM or /tmp/gev2/anim.
 """
 import argparse
+import base64
 import json
 import os
 import subprocess
@@ -88,6 +90,16 @@ def expand(recipe):
     return E
 
 
+def photo(E, file):
+    """the first shot shows a finished picture (Cycles, a frame that was retouched) and keeps its titles; the picture travels inside the JSON"""
+    f = Path(file)
+    if not f.exists():
+        sys.exit(f'no picture {f}')
+    kind = {'.jpg': 'jpeg', '.jpeg': 'jpeg', '.png': 'png'}[f.suffix.lower()]
+    E['shots'][0]['still'] = f'data:image/{kind};base64,' + base64.b64encode(f.read_bytes()).decode()
+    return E
+
+
 def lightness(h):
     """L* of a colour, 0 black to 100 white"""
     c = [int(h.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)]
@@ -155,6 +167,7 @@ def main():
     p.add_argument('--t', type=float, default=2.45)
     p.add_argument('--cols', type=int, default=7)
     p.add_argument('--shot', type=int, help='expand: only this shot (1 = first) as a spec')
+    p.add_argument('--photo', help='expand: picture instead of the 3D render of the first shot')
     a = p.parse_args()
     if a.cmd == 'list':
         for n in ('looks', 'luces', 'camaras', 'equipaciones', 'exportar'):
@@ -163,6 +176,7 @@ def main():
                 print(f'  {k:16s} {e["para"]}')
     elif a.cmd == 'expand':
         E = expand(json.loads(Path(a.src).read_text()))
+        E = photo(E, a.photo) if a.photo else E
         n, sec = len(E['shots']), sum(s['duration'] for s in E['shots'])
         if a.shot:
             s = E['shots'][a.shot - 1]

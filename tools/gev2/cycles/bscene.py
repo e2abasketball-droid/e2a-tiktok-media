@@ -148,8 +148,8 @@ def athlete_material(part, body, folder, look):
     lum = lin(kit['shoe']) @ np.array([0.21, 0.72, 0.07])
     maps = {'E2A_skin': T(f"skin_{ch.get('skin', 'c1')}.jpg"), 'E2A_jersey': os.path.join(folder, pl['jersey']), 'E2A_shorts': os.path.join(folder, pl['shorts']), 'E2A_shoe': T('shoe_white.jpg' if lum > 0.35 else 'shoe_navy.jpg'), 'E2A_eye': T('eye.jpg')}
     col = {'E2A_trim': kit['stripe'] if lower else kit['trim'], 'E2A_trim_waist': kit['shorts'], 'E2A_sock': kit['sock'], 'E2A_accessory': kit['trim'], 'E2A_shoe_tongue': kit['shoe'], 'E2A_shoe_lace': '#F4F3EE', 'E2A_shoe_lining': '#1B1D22',
-           'E2A_sole_mid': '#F6F5F1', 'E2A_sole': kit['shoeAccent'], 'E2A_hair': pl['hair']}.get(n, '#888888')
-    rough = {'E2A_skin': 0.5, 'E2A_jersey': 0.9, 'E2A_shorts': 0.86, 'E2A_shoe': 0.44, 'E2A_shoe_tongue': 0.75, 'E2A_shoe_lace': 0.8, 'E2A_shoe_lining': 0.9, 'E2A_sole_mid': 0.5, 'E2A_sole': 0.62, 'E2A_hair': 0.8, 'E2A_eye': 0.25}.get(n, 0.82)
+           'E2A_sole_mid': '#F6F5F1', 'E2A_sole': kit['shoeAccent'], 'E2A_hair': pl['hair'], 'E2A_frame': '#15171C', 'E2A_lens': '#E8EEF6'}.get(n, '#888888')
+    rough = {'E2A_skin': 0.5, 'E2A_jersey': 0.9, 'E2A_shorts': 0.86, 'E2A_shoe': 0.44, 'E2A_shoe_tongue': 0.75, 'E2A_shoe_lace': 0.8, 'E2A_shoe_lining': 0.9, 'E2A_sole_mid': 0.5, 'E2A_sole': 0.62, 'E2A_hair': 0.8, 'E2A_eye': 0.25, 'E2A_frame': 0.42, 'E2A_lens': 0.08}.get(n, 0.82)
     m = Mat(f'{n}.{body.pid}.{part["name"]}', lin(col), rough)
     base = m.tex(maps[n]).outputs[0] if n in maps else None
     # occlusion baked in the vertices: a third of it, the rest is computed by the light itself
@@ -199,6 +199,8 @@ def athlete_material(part, body, folder, look):
         m.set('Coat Weight', 0.6).set('Coat Roughness', 0.04)
     elif n == 'E2A_hair':
         m.set('Specular IOR Level', 0.25)
+    elif n == 'E2A_lens':
+        m.set('Alpha', 0.14)                                                   # clear glasses, as in Athlete.tsx, not sunglasses
     m.link(base, 'Base Color')
     return m.m
 
