@@ -373,7 +373,7 @@ def build_topology(ref):
     log('body tris', n0, '->', len(T2), 'verts', len(UV2))
     # LOD 1: skin under the kit goes first (never seen at that size), then plain quadric decimation (no vertex group: it wrecks thin limbs)
     P2 = t.body['S'] @ Vb
-    hid = (t.body['S'] @ (cov & (np.where(covJ, d1, 9) > 0.022) & (np.where(covS, d2, 9) > 0.05)).astype(float)) > 0.97
+    hid = (t.body['S'] @ (cov & (np.where(covJ, d1, 9) > 0.012) & (np.where(covS, d2, 9) > 0.05)).astype(float)) > 0.97
     T2b = T2[~hid[T2].all(1)]
     used = np.unique(T2b); mp = -np.ones(len(P2), int); mp[used] = np.arange(len(used))
     T3, UV3, S3, v3 = decimate(P2[used], mp[T2b], UV2[used], np.unique(v2[used], return_inverse=True)[1], 2500 / len(T2b), None)
@@ -474,6 +474,8 @@ def build_profile(prof, t, ref, lods=('0', '1')):
         fr = np.clip(-(Pw[:, 1] - float(t.D['yc'])) / 0.08, 0, 1); bd = smo((zt - 1.31) / 0.05) * smo((1.54 - zt) / 0.07)
         ph = np.sin(2 * math.pi * (zt - 1.30) / 0.062 + 1.3 * np.sin(9 * Pw[:, 0]))
         cj['trunk'] = cj['trunk'] + Nj * (0.0065 * ph * fr * bd)[:, None] * gate[:, None]
+        if lod == '1':                               # coarse skin: the straps sit a little higher
+            Pw = Pw + Nj * (0.0035 * smo((zt - 1.50) / 0.08))[:, None]
         pj = Part('E2A_Jersey', 'E2A_jersey', Pw[G['weld']], G['T'], G['UV'], Wj[G['weld']], {k: v[G['weld']] for k, v in cj.items()}, weld=G['weld'])
         free = smo((1.60 - zt) / 0.14) * smo((zt - t.D['Z_TUCK'] - 0.055) / 0.09)
         ease = np.clip(cKDTree(V).query(Pw)[0], 0.0, 0.08)
