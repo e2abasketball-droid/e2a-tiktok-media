@@ -15,7 +15,7 @@ from gev2.ball import lab as L  # noqa: E402
 from gev2.ball import puppet as P  # noqa: E402
 from gev2.ball import refit as RF  # noqa: E402
 from gev2.ball import states as ST  # noqa: E402
-from gev2.ball.common import R, UP, arm_ik, dot, hands, norm, qconj, qmul, rotvec  # noqa: E402
+from gev2.ball.common import HOLD, R, UP, arm_ik, dot, hands, norm, qconj, qmul, rotvec  # noqa: E402
 
 FPS = 60
 
@@ -136,15 +136,70 @@ console.log(JSON.stringify({at: ballAt(a, tf)[2] - R, low: low - R, lowPlain: lo
     assert 0.02 <= o['flat'] <= 0.045 and o['round'] == 0 and o['none'] == 0
 
 
-def test_elbows_of_a_caught_ball_take_the_bend_out_of_the_wrists():
-    """hold_elbow: the elbows swing to where the wrists of the catch bend less; the palms stay on the ball and the ball on its way"""
-    out = []
-    for k in (0.0, 1.0):
+@pytest.fixture(scope='module')
+def passed():
+    """a skip pass with the clamp of V2 (two=False) and with the grip of two hands"""
+    out = {}
+    for two in (False, True):
         A, play, _ = P.build('skip')
-        r = RF.Refit(A, play, hold_elbow=k)
+        r = RF.Refit(A, play, two=two)
         r.run()
-        out.append((L.figures(r.A)['reception'], np.array(r.A.ball.pos)))
-    (a, X0), (b, X1) = out
-    assert b['wrist'][0] <= a['wrist'][0] - 4 and b['wrist'][2] <= a['wrist'][2] - 4, (a['wrist'], b['wrist'])
-    assert b['palm'][1] < a['palm'][1] + 0.3 and b['through'] < 0.5
-    assert np.abs(X0 - X1).max() < 0.005
+        out[two] = (r, next(e for e in play['ball'] if e['type'] == 'pass'))
+    return out
+
+
+def arm(r, pid, s):
+    h = hands(r.A, pid)[s]
+    return h, np.degrees(np.arccos(np.clip(dot(norm(h.wr - h.el), h.ax), -1, 1))), np.linalg.norm(h.palm - r.X, axis=1) - HOLD
+
+
+def test_two_hands_hold_the_ball_with_long_wrists(passed):
+    """the palms lie beside the ball, never in front of it by more than a little, the elbows hang, the wrists bend less than with the clamp and the palms stay on the ball"""
+    bend = {}
+    for two, (r, e) in passed.items():
+        x = []
+        for pid, a, z in ((e['from'], e['t0'] - 0.45, e['t0'] - 0.1), (e['to'], e['t1'] - 0.1, e['t1'] + 0.45)):
+            k = np.arange(int(a * FPS), int(z * FPS))
+            fwd, rt = RF.chest_frame(r.A, pid)
+            for s, sg in (('L', -1), ('R', 1)):
+                h, b, gap = arm(r, pid, s)
+                if pid == e['to']:
+                    x.append(b[k])
+                if two:
+                    k = k[k >= e['t1'] * FPS] if pid == e['to'] else k
+                    u = norm(h.palm - r.X)
+                    assert np.abs(gap[k]).max() < 0.004
+                    assert (dot(u, rt)[k] * sg).min() > 0.55 and dot(u, fwd)[k].max() < 0.35
+        bend[two] = np.concatenate(x)
+    assert np.percentile(bend[True], 95) < 36 and np.percentile(bend[True], 95) < np.percentile(bend[False], 95) - 6, {k: np.percentile(v, [50, 95]) for k, v in bend.items()}
+
+
+def test_hands_wait_for_the_pass_and_follow_the_ball(passed):
+    r, e = passed[True]
+    c, z = int(np.ceil(e['t1'] * FPS)), int(np.ceil(e['t0'] * FPS))
+    for s in 'LR':
+        h, _, _ = arm(r, e['to'], s)
+        long = np.linalg.norm(h.wr - h.sh, axis=1) / (np.linalg.norm(h.el - h.sh, axis=1) + np.linalg.norm(h.wr - h.el, axis=1))
+        assert np.linalg.norm(h.palm[c - 6] - r.X[c]) < 0.26                          # a tenth of a second before the ball the hand is where it will come
+        assert long[c] > long[c:c + 9].min() + 0.1                                           # caught with long arms, then taken in
+        h, _, _ = arm(r, e['from'], s)
+        long = np.linalg.norm(h.wr - h.sh, axis=1) / (np.linalg.norm(h.el - h.sh, axis=1) + np.linalg.norm(h.wr - h.el, axis=1))
+        assert long[z + 6:z + 13].min() > 0.85                                         # both arms go after the pass
+        way = norm(r.X[z + 6] - r.X[z])
+        assert dot(h.palm[z + 9] - h.sh[z + 9], way) > 0.35
+
+
+def test_a_straight_arm_takes_the_shoulder_with_it():
+    A, play, _ = P.build('crossover')
+    r = RF.Refit(A, play)
+    pid = play['ball'][0]['player']
+    h = hands(r.A, pid)['R']
+    q0, far = r.A.players[pid].q.copy(), h.sh + norm(np.array([0.3, 1.0, -0.6])) * 0.70
+    gap = np.zeros(A.n)
+    gap[60:70] = 0.03
+    assert r.stretch(pid, 'R', gap, far)
+    d = np.linalg.norm(hands(r.A, pid)['R'].sh - h.sh, axis=1)
+    assert 0.02 < d.max() < 0.07 and d[:40].max() == 0 and d[95:].max() == 0
+    assert np.abs(np.diff(d, 2)).max() < 0.01                                         # in and out without a jump
+    names = [i for i, b in enumerate(A.bones) if b != 'clavicle.R']
+    assert np.array_equal(r.A.players[pid].q[:, names], q0[:, names])
