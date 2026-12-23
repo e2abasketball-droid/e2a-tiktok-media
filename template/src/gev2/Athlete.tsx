@@ -13,6 +13,8 @@ import {HAIRS, jerseyTexture, shortsTexture, SKINS} from './kits';
 import {armChain, armOffsets} from './hands';
 import {NOISE, patch, rep} from './shader';
 import type {Shader} from './shader';
+import {GROIN, setTubes, TRUNK_DECL, TUBE_DECL, TUBE_VERT, tubeAttr, tubeDepth, tubeU} from './cloth';
+import type {TubeU} from './cloth';
 
 /** glb / rig: path under public/ or a URL; bias: view-space depth bias for meshes whose skin pokes through the cloth (v32) */
 export type AthleteModel = {glb: string; rig?: string; bias?: boolean; frontU?: number; /** a4: the mesh brings its own maps (normal, occlusion, painted skins) */ kind?: 'v32' | 'a4'; /** optional accessories and other hair on the same skeleton */ extras?: string};
@@ -82,7 +84,7 @@ const fill = (f: string) => rep(rep(f, '#include <aomap_fragment>', `{ vec3 nW =
 const HEIGHT = /* glsl */ `
   vec3 e2aHeight(vec3 n, vec3 p, float h) { vec3 sx = dFdx(p), sy = dFdy(p), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1); return normalize(abs(d) * n - sign(d) * (dFdx(h) * r1 + dFdy(h) * r2)); }
 `;
-type VertOpts = {cloth?: ClothU; panel?: number; bias?: number; strap?: number};
+type VertOpts = {cloth?: ClothU; /** the mesh has aTube: legs of the shorts, trunk of the jersey */ tube?: TubeU; trunk?: boolean; panel?: number; bias?: number; strap?: number};
 /** bind-space position for procedural detail that is glued to the body + cloth motion + depth bias */
 const vert = (sh: Shader, o: VertOpts) => {
   let v = 'varying vec3 vBind;\n' + sh.vertexShader;
@@ -90,9 +92,10 @@ const vert = (sh: Shader, o: VertOpts) => {
     Object.assign(sh.uniforms, o.cloth);
     v = 'uniform vec3 uSway; uniform float uTwist; uniform float uFlutter; uniform float uPhase; uniform vec3 uPelvis; uniform float uMaxDisp;\nattribute float _e2a_hem; attribute float _e2a_ease;\n' + v;
   }
+  if (o.tube) { Object.assign(sh.uniforms, o.tube); v = (o.trunk ? TRUNK_DECL : TUBE_DECL) + v; }
   if (o.strap) v = 'attribute float e2aStrap;\n' + v;
   v = rep(v, '#include <begin_vertex>', '#include <begin_vertex>\n  vBind = position;');
-  if (o.cloth) v = rep(v, '#include <skinning_vertex>', `#include <skinning_vertex>${CLOTH_VERT(o.panel ?? 0)}`);
+  if (o.cloth) v = rep(v, '#include <skinning_vertex>', `#include <skinning_vertex>${o.tube ? `\n  if (uDrapeOn < 0.5)${CLOTH_VERT(o.panel ?? 0)}${TUBE_VERT(true, o.trunk)}` : CLOTH_VERT(o.panel ?? 0)}`);
   if (o.bias) v = rep(v, '#include <project_vertex>', `#include <project_vertex>${BIAS_VERT(o.bias, o.strap ?? 0)}`);
   sh.vertexShader = v;
 };
@@ -118,9 +121,9 @@ const own = (m: THREE.MeshPhysicalMaterial, src: THREE.MeshPhysicalMaterial) => 
  *  detail stays, width of the soft terminator, damp patches; cloth: folds, sheen, knit; hair and shoes */
 type FinishLook = {skin: {normal: number; rough: number; spec: number; coat: number; detail: number; wrap: number; sweat: number}; cloth: {normal: number; sheen: number; rough: number; knit: number}; hair: {normal: number; rough: number}; shoe: {rough: number; coat: number}};
 export const FINISH: Record<Finish, FinishLook> = {
-  stylised: {skin: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0}, cloth: {normal: 0.75, sheen: 0.35, rough: 1, knit: 0}, hair: {normal: 0.5, rough: 0.92}, shoe: {rough: 0.6, coat: 0}},
-  semi: {skin: {normal: 1, rough: 1.24, spec: 0.56, coat: 0, detail: 0.85, wrap: 1, sweat: 0.34}, cloth: {normal: 1, sheen: 0.45, rough: 0.98, knit: 0.55}, hair: {normal: 1, rough: 0.82}, shoe: {rough: 0.46, coat: 0.3}},
-  realistic: {skin: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5}, cloth: {normal: 1.25, sheen: 0.6, rough: 0.9, knit: 1}, hair: {normal: 1.3, rough: 0.74}, shoe: {rough: 0.38, coat: 0.45}},
+  stylised: {skin: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0}, cloth: {normal: 0.75, sheen: 0.16, rough: 1, knit: 0}, hair: {normal: 0.5, rough: 0.92}, shoe: {rough: 0.6, coat: 0}},
+  semi: {skin: {normal: 1, rough: 1.24, spec: 0.56, coat: 0, detail: 0.85, wrap: 1, sweat: 0.34}, cloth: {normal: 1, sheen: 0.18, rough: 1.04, knit: 0.55}, hair: {normal: 1, rough: 0.82}, shoe: {rough: 0.46, coat: 0.3}},
+  realistic: {skin: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5}, cloth: {normal: 1.25, sheen: 0.24, rough: 1, knit: 1}, hair: {normal: 1.3, rough: 0.74}, shoe: {rough: 0.38, coat: 0.45}},
 };
 export const DEFAULT_FINISH: Finish = 'semi';
 const f2 = (x: number) => x.toFixed(3);
@@ -177,17 +180,18 @@ export const loadRelief = async () => {
 export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; relief?: THREE.Texture; folds?: number; mesh?: number; double?: boolean; src?: THREE.MeshPhysicalMaterial; /** a4: cells of the knit round and along the garment */ knit?: [number, number]; finish?: Finish; /** a4: the sock (folds over the shoe, ribbed cuff), a sleeve (v of its uv = distance to the edge / 5 cm: hem and stitches) or the elastic of the shorts (gathers and four rows of stitches) */ piece?: 'sock' | 'sleeve' | 'waist'; /** a4 shorts: it gets dark up the leg */ leg?: boolean} & VertOpts) => {
   const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(o.color ?? '#ffffff'), map: o.map ?? null, roughness: 0.86, metalness: 0, sheen: 0.55, sheenRoughness: 0.5, sheenColor: new THREE.Color('#BFC9DD'), side: o.double ? THREE.DoubleSide : THREE.FrontSide});
   const F = FINISH[o.finish ?? DEFAULT_FINISH].cloth, knit = o.src && o.knit && F.knit > 0 ? F.knit : 0;
-  if (o.src) { own(m, o.src); m.normalScale.multiplyScalar(F.normal); m.roughness = o.src.roughnessMap ? F.rough : 0.86; m.sheen = F.sheen; m.aoMapIntensity *= 0.55; }     // full occlusion in every fold reads as dirt on a white kit
+  if (o.src) { own(m, o.src); m.normalScale.multiplyScalar(F.normal); m.roughness = o.src.roughnessMap ? F.rough : 0.86; m.sheen = F.sheen; m.specularIntensity = 0.45; m.aoMapIntensity *= 0.45; }     // full occlusion in every fold reads as dirt on a white kit; a strong highlight as satin
   const uvOn = !!o.map;
-  return patch(m, `fabric|${uvOn ? 1 : 0}|${o.relief ? 1 : 0}|${o.bias ?? 0}|${o.strap ?? 0}|${o.panel ?? 0}|${o.cloth ? 1 : 0}|${o.mesh ?? 0}|${o.src ? 1 : 0}|${knit ? `${knit}x${o.knit}` : 0}|${o.double ? 1 : 0}|${o.piece ?? ''}|${o.leg ? 1 : 0}`, (sh) => {
+  return patch(m, `fabric|${uvOn ? 1 : 0}|${o.relief ? 1 : 0}|${o.bias ?? 0}|${o.strap ?? 0}|${o.panel ?? 0}|${o.cloth ? 1 : 0}|${o.mesh ?? 0}|${o.src ? 1 : 0}|${knit ? `${knit}x${o.knit}` : 0}|${o.double ? 1 : 0}|${o.piece ?? ''}|${o.leg ? 1 : 0}|${o.tube ? (o.trunk ? 2 : 1) : 0}`, (sh) => {
     vert(sh, o);
     sh.uniforms.uRelief = {value: o.relief ?? null};
     sh.uniforms.uFolds = {value: o.folds ?? 1};
-    sh.uniforms.uRimK = {value: 0.7};
+    sh.uniforms.uRimK = {value: o.src ? 0.32 : 0.7};
     Object.assign(sh.uniforms, BODY);
     let f = 'varying vec3 vBind;\nuniform sampler2D uRelief; uniform float uFolds; uniform float uRimK; uniform float uFill; uniform vec3 uBounce;\n' + NOISE + `
       float e2aHex(vec2 p) { p.x *= 1.1547; p.y += mod(floor(p.x), 2.0) * 0.5; p = abs(fract(p) - 0.5); return abs(max(p.x * 1.5 + p.y, p.y * 2.0) - 1.0); }
-    ` + (o.piece ? HEIGHT : '') + fill(sh.fragmentShader);
+    ` + (o.piece || o.leg ? HEIGHT : '') + (o.leg && o.tube ? 'uniform vec2 uFlex;\n' : '') + fill(sh.fragmentShader);
+    if (o.leg && o.tube) f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>${GROIN}`);
     if (uvOn && o.relief) {
       f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       vec4 e2aR = texture2D(uRelief, vMapUv);
@@ -221,6 +225,9 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
         h = on * 0.0010 * (1.0 - smoothstep(0.0120, 0.0145, d)); dark = on * (0.26 * exp(-pow((d - 0.0135) / 0.0012, 2.0)) + 0.20 * exp(-pow(d / 0.0016, 2.0)));`}
         float k = 1.0 - smoothstep(0.0016, 0.0060, px);
         normal = e2aHeight(normal, -vViewPosition, h * k); diffuseColor.rgb *= 1.0 - dark * k; }`);
+    // thin knitted cloth lets light through: the edge between light and shade is soft, a fold is never a hard patch
+    if (o.src) f = rep(f, '#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', `
+      reflectedLight.directDiffuse += saturate((dot(geometryNormal, directLight.direction) + 0.12) / 1.12) * directLight.color * BRDF_Lambert(material.diffuseColor);`));
     // inside of the garment: a little darker than outside (it is lit through the cloth), never a black hole
     if (o.double) f = rep(f, '#include <alphamap_fragment>', `#include <alphamap_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= ${o.leg ? 'mix(0.46, 0.07, smoothstep(0.700, 0.840, vBind.y))' : o.src ? '0.62' : '0.35'};`);
     if (o.leg) f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  #ifdef USE_SHEEN\n    if (!gl_FrontFacing) material.sheenColor *= 0.15;\n  #endif');
@@ -228,7 +235,7 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
     sh.fragmentShader = f;
   });
 };
-const simple = (key: string, p: THREE.MeshPhysicalMaterialParameters, o: VertOpts & {src?: THREE.MeshPhysicalMaterial; /** own uniforms and their declarations */ uni?: Record<string, {value: unknown}>; decl?: string} = {}, frag?: string) => patch((() => { const m = new THREE.MeshPhysicalMaterial(p); if (o.src) own(m, o.src); return m; })(), `${key}|${o.bias ?? 0}|${o.strap ?? 0}|${o.cloth ? 1 : 0}|${o.panel ?? 0}`, (sh) => {
+const simple = (key: string, p: THREE.MeshPhysicalMaterialParameters, o: VertOpts & {src?: THREE.MeshPhysicalMaterial; /** own uniforms and their declarations */ uni?: Record<string, {value: unknown}>; decl?: string} = {}, frag?: string) => patch((() => { const m = new THREE.MeshPhysicalMaterial(p); if (o.src) own(m, o.src); return m; })(), `${key}|${o.bias ?? 0}|${o.strap ?? 0}|${o.cloth ? 1 : 0}|${o.panel ?? 0}|${o.tube ? (o.trunk ? 2 : 1) : 0}`, (sh) => {
   vert(sh, o);
   Object.assign(sh.uniforms, BODY, o.uni);
   sh.fragmentShader = fill(sh.fragmentShader);
@@ -295,6 +302,9 @@ export class Athlete {
   private fixed: Record<string, number> = {};
   private uj = clothU();
   private us = clothU();
+  private legs = tubeU();
+  /** inverse rest rotation of hips and chest */
+  private R0: Record<string, THREE.Quaternion> = {};
   private rootQ = new THREE.Quaternion();
   /** arms of this body and of the body the animation was made on, see reach() */
   private arms: {idx: number[]; own: THREE.Vector3[]; diff: THREE.Vector3[]}[] = [];
@@ -317,6 +327,7 @@ export class Athlete {
       const bone = (this.obj.getObjectByName(b.name) ?? this.obj.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(b.name))) as THREE.Bone | undefined;
       if (!bone) throw new Error(`gev2: bone ${b.name} missing in ${model.glb}`);
       const R = new THREE.Quaternion(b.R[0], b.R[2], -b.R[1], b.R[3]).normalize();
+      if (b.name === 'hips' || b.name === 'chest') this.R0[b.name] = R.clone().invert();
       // rest = R^-1 * rest world orientation of the glb bone: world = q * rest
       const rest = R.invert().multiply(bone.getWorldQuaternion(new THREE.Quaternion()));
       at.set(b.name, this.order.length);
@@ -378,15 +389,17 @@ export class Athlete {
       if (src && m.geometry !== src) copyAttrs(src, m.geometry);
       const cloth = src && m.geometry.getAttribute('_e2a_hem') ? (isJ ? this.uj : this.us) : undefined;
       if (isJ && bias) strapWeights(m.geometry);
+      const trunk = isJ, tube = A4 && src && !m.name.includes('Waistband') ? this.legs : undefined;
+      if (tube) { tubeAttr(src!, m.geometry, trunk); m.customDepthMaterial = tubeDepth(tube, trunk); }
       const one = (mt: THREE.Material): THREE.Material => {
         const old = mt as THREE.MeshStandardMaterial, n = mt.name;
         let r: THREE.Material;
         const src = old as THREE.MeshPhysicalMaterial;
         if (A4) {
           if (n === 'E2A_skin') r = skinMaterial('#ffffff', {}, (ch && castTexture(`skin_${ch.skin}`)) || old.map, src, finish);
-          else if (n === 'E2A_jersey') r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU, 'a4'), src, double: true, cloth, panel: 0.15, knit: [300, 200], finish});
-          else if (n === 'E2A_shorts') r = fabricMaterial({map: shortsTexture(kit), src, double: true, leg: true, cloth, knit: [330, 150], finish});
-          else if (n === 'E2A_trim') r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {src, cloth, panel: 0.15} : {src, cloth});
+          else if (n === 'E2A_jersey') r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU, 'a4'), src, double: true, cloth, tube, trunk, panel: 0.15, knit: [300, 200], finish});
+          else if (n === 'E2A_shorts') r = fabricMaterial({map: shortsTexture(kit), src, double: true, leg: true, cloth, tube, knit: [330, 150], finish});
+          else if (n === 'E2A_trim') r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {src, cloth, tube, trunk, panel: 0.15} : {src, cloth, tube});
           else if (n === 'E2A_trim_waist') r = fabricMaterial({color: kit.shorts, src, cloth, piece: 'waist'});
           else if (n === 'E2A_sock' || n === 'E2A_accessory') r = fabricMaterial({color: n === 'E2A_sock' ? kit.sock : kit.trim, src, piece: n === 'E2A_sock' ? 'sock' : 'sleeve'});
           else if (n === 'E2A_shoe') r = simple(`shoeA4${finish}`, {map: castTexture(shoeTex) ?? old.map, roughness: F.shoe.rough, clearcoat: F.shoe.coat, clearcoatRoughness: 0.3}, {src, uni: {uAccent: {value: new THREE.Color(kit.shoeAccent)}}, decl: 'uniform vec3 uAccent;\n'}, `
@@ -460,5 +473,8 @@ export class Athlete {
     };
     setU(this.uj, 0);
     setU(this.us, 6);
+    const at = (n: string) => order.find((o) => o.name === n)!, turn = (n: string) => p.quats[at(n).idx].clone().multiply(this.R0[n]);
+    this.legs.uFlex.value.set(p.morph['hip.L'] ?? 0, p.morph['hip.R'] ?? 0);
+    setTubes(this.legs, p.cloth, 12, [['thigh.L', 'shin.L'], ['thigh.R', 'shin.R'], ['chest', 'hips']].map(([a, b]) => [at(a).bone, at(b).bone]), sc, [turn('hips'), turn('chest')]);
   }
 }

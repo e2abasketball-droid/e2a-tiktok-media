@@ -345,6 +345,9 @@ def _face_ink(col, brow, lid, hair, beard, tone, strands, ink=None):
 
 
 # ================================================================================================ jersey and shorts: folds
+BROAD = {'jersey': 0.45, 'shorts': 0.55}                       # how much of the waves wider than about 7 cm goes out of the relief
+
+
 def cloth_maps(name, P, T, UV, weld, cP, cT, cUV, cW, W=2048, H=1024, size_m=(1.0, 1.0)):
     """tangent-space normal (fine drape against the game mesh), cavity AO + roughness"""
     wrap = True
@@ -369,6 +372,8 @@ def cloth_maps(name, P, T, UV, weld, cP, cT, cUV, cW, W=2048, H=1024, size_m=(1.
     n = dilate(n, m)
     for k in range(2):
         n[..., k] = gf(n[..., k], 2.0, mode=('nearest', 'wrap'))
+        # broad waves are the business of the mesh and of the simulated cloth: painted into the relief they stay where they are, whatever the player does, and on a white kit they read as stains
+        n[..., k] -= BROAD[name] * gf(n[..., k], (0.022 / size_m[1] * H, 0.022 / size_m[0] * W), mode=('nearest', 'wrap'))
     # extra soft creases (finer than the simulation) that follow the drape: ridged noise stretched along the fall of the cloth
     rng = np.random.default_rng(7)
     q = gf(rng.normal(0, 1, (H, W)), (46, 13), mode=('nearest', 'wrap')); q /= q.std()
@@ -393,7 +398,7 @@ def cloth_maps(name, P, T, UV, weld, cP, cT, cUV, cW, W=2048, H=1024, size_m=(1.
         g = np.gradient(gf(n[..., 0], s_, mode=('nearest', 'wrap')), axis=1) * s_ * 1.0 - np.gradient(gf(n[..., 1], s_, mode=('nearest', 'wrap')), axis=0) * s_
         cav = cav + w_ * g
     save(enc(n), f'{name}_normal.jpg', 86)
-    ao = np.clip(1.0 + np.clip(cav, -1, 0.0) * 1.9, 0.35, 1)
+    ao = np.clip(1.0 + np.clip(cav, -1, 0.0) * 1.5, 0.55, 1)      # a fold is a line of shade, not a grey patch
     R = np.clip(0.86 + 0.05 * gf(rng.normal(0, 1, (H, W)), 1.2) - 0.03 * np.clip(cav, 0, 1), 0.6, 1)
     save(np.stack([ao, R, np.zeros_like(R)], -1)[::1, ::1], f'{name}_orm.jpg', 82)
 

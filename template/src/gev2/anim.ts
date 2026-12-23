@@ -4,6 +4,8 @@ import React from 'react';
 import * as THREE from 'three';
 import {continueRender, delayRender, staticFile} from 'remotion';
 import offRig from '../t3d/realism-v3-2/rigs/e2a-off-v32.rig.json';
+import {drapeAt, drapeOf} from './cloth';
+import type {Drape} from './cloth';
 import defRig from '../t3d/realism-v3-2/rigs/e2a-def-v32.rig.json';
 
 export type V3 = [number, number, number];
@@ -13,7 +15,7 @@ export const RIGS: Record<string, RigDesc> = {'e2a-off-v32': offRig as unknown a
 
 type Rle = [number, string | null][];
 export type PlayerTrack = {id: string; team: 'O' | 'X'; rig: string; sc: number; q: Int16Array; hips: Float32Array; feet: Float32Array;
-  morphNames: string[]; morph: Float32Array; cloth: Float32Array; tags?: Rle; /** weights / 255 of the hand shapes (CONTRACTS.md 1b) */ hands?: Record<string, Uint8Array>};
+  morphNames: string[]; morph: Float32Array; cloth: Float32Array; tags?: Rle; /** weights / 255 of the hand shapes (CONTRACTS.md 1b) */ hands?: Record<string, Uint8Array>; /** simulated cloth (cloth.ts, CONTRACTS.md 1d) */ drape?: Drape};
 export type Anim = {play: string; engine: string; fps: number; n: number; duration: number; bones: string[]; players: Record<string, PlayerTrack>;
   ball: {pos: Float32Array; holder: Rle; flight: Rle; state?: Rle; spin?: Float32Array}; extra?: Record<string, unknown>};
 
@@ -31,7 +33,7 @@ export const parseAnim = (d: any): Anim => {
   for (const [id, p] of Object.entries(d.players as Record<string, any>)) {
     const mn = (p.morphNames ?? []) as string[];
     players[id] = {id, team: p.team, rig: p.rig, sc: p.sc, q: new Int16Array(bytes(p.q)), hips: f32(p.hips, d.n * 3), feet: f32(p.feet, d.n * 8), morphNames: mn,
-      morph: f32(p.morph, mn.length * d.n), cloth: f32(p.cloth, d.n * 12), tags: p.tags,
+      morph: f32(p.morph, mn.length * d.n), cloth: f32(p.cloth, d.n * 12), tags: p.tags, drape: drapeOf(p.drape),
       hands: p.hands ? Object.fromEntries(Object.entries(p.hands as Record<string, string>).map(([k, v]) => [k, new Uint8Array(bytes(v))])) : undefined};
   }
   return {play: d.play, engine: d.engine, fps: d.fps, n: d.n, duration: d.duration, bones: d.bones, players,
@@ -108,6 +110,7 @@ export const poseOf = (a: Anim, id: string, t: number): Pose2 => {
   p.morphNames.forEach((n, k) => { const o = k * a.n + i; morph[n] = p.morph[o] + (p.morph[Math.min(o + 1, (k + 1) * a.n - 1)] - p.morph[o]) * u; });
   const cloth: number[] = [], feet: number[] = [];
   for (let k = 0; k < 12; k++) cloth.push(p.cloth[i * 12 + k] + (p.cloth[(i + 1) * 12 + k] - p.cloth[i * 12 + k]) * u);
+  if (p.drape) drapeAt(p.drape, i + u, cloth);
   for (let k = 0; k < 8; k++) feet.push(p.feet[i * 8 + k] + (p.feet[(i + 1) * 8 + k] - p.feet[i * 8 + k]) * u);
   return {quats, hips: lerp3(p.hips, i, u), morph, cloth, feet};
 };

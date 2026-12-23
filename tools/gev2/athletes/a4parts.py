@@ -182,10 +182,12 @@ def jersey_trims(p, G, lod):
             continue                                        # hem: inside the waistband
         neck = abs(V[lp][:, 0].mean()) < 0.05
         # smooth the edge itself
-        wd = 0.017 if neck else 0.0125
-        prof = [(wd, 0.0008), (wd - 0.0010, 0.0034), (wd * 0.5, 0.0040), (0.0010, 0.0036), (-0.0014, 0.0006), (0.0008, -0.0022)]
+        wd = 0.0205 if neck else 0.0150
+        # a flat knitted band sewn on: a wide face with a row in the middle, so that it follows the shoulder (without that row, or lower than 3 mm, the cloth
+        # came through as dots), and narrow edges (evenly round it looks like a hose)
+        prof = [(wd + 0.0004, 0.0002), (wd - 0.0014, 0.0034), (wd * 0.5, 0.0038), (0.0026, 0.0035), (0.0003, 0.0025), (-0.0008, 0.0000), (0.0026, -0.0024)]
         if lod == '1':
-            prof = [(wd, 0.0010), (0.0, 0.0044), (0.0005, -0.002)]
+            prof = [(wd, 0.0010), (0.0, 0.0040), (0.0005, -0.002)]
         I = interior_dir(lp, T, V)
         for _ in range(5 if lod == '0' else 1):
             I = 0.5 * I + 0.25 * (np.roll(I, 1, 0) + np.roll(I, -1, 0))
@@ -317,7 +319,7 @@ def socks(b, t, V, Nb, W, corr, lod):
         d = (k - an) / (k - an)[2]
         p0, p1 = an + d * (0.092 - an[2]), an + d * (0.292 - an[2])
         ids = region_ids(b, [8, 9, 255, 7], s_, 0.05, 0.40)
-        res = limb_tube(V, b.F, ids, p0, p1, 7 if lod == '0' else 4, 18 if lod == '0' else 9, 0.0042, W)
+        res = limb_tube(V, b.F, ids, p0, p1, 7 if lod == '0' else 4, 26 if lod == '0' else 9, 0.0042, W)          # 26 sides: a straight piece of the cuff is 1.2 cm (was 1.7); more would break the triangle limit of base
         P = res[0]; c = an + np.outer(P[:, 2] - an[2], d); k_ = 0.66 + 0.34 * smo((P[:, 2] - 0.112) / 0.034)      # below the collar it goes INTO the shoe, it does not bulge through the upper
         P[:] = c + (P - c) * k_[:, None]
         out.append(limb_part('E2A_Sock.' + s_, 'E2A_sock', res))
