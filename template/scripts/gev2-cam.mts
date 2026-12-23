@@ -1,0 +1,85 @@
+// E2A Graphics Engine V2: cameras from the command line (src/gev2/cam). Run from template/:
+//   node --experimental-strip-types --no-warnings --import ../tools/lab/ball/json_hook.mjs scripts/gev2-cam.mts <command> ...
+//     presets                                       names and purpose of all presets and moves
+//     preset <play id> <preset> <out.json> ['{"seconds":4,"time":[[0,1],[4,5]]}']      one shot with that camera
+//     auto <play id> <out.json> [--style signature|cinematic|tactical] [--seconds 24]     shot list of a reel
+//     check <spec.json | edit.json> [--json report.json]    camera validator, exit code 1 when something FAILs (a PASS is not an approval)
+//     sample <spec.json> <out.json> [frames=12]     the same frames as ONE quick spec: scripts/gev2-clip.mjs out.json folder/ renders the contact sheet of an edit
+//     geo <spec.json | edit.json> <out.json>        per frame: ball, bodies, floor words on the screen, movement; when overlays are on (for tools/gev2/qc)
+//     previs <spec.json> <out.jpg> [frames=12] [columns=6]  contact sheet with simple figures in a second, no render (safe area drawn)
+//     previs <spec.json> <out.mp4>                 the camera moving, simple figures, a few seconds, no render lock needed
+// Baked bodies: $GEV2_ANIM or /tmp/gev2/anim/<play>.anim.json.
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import * as cam from '../src/gev2/cam/index.ts';
+
+const [cmd, ...a] = process.argv.slice(2), opt = (n: string, d?: string) => { const i = a.indexOf(`--${n}`); return i < 0 ? d : a[i + 1]; };
+const ANIM = process.env.GEV2_ANIM ?? '/tmp/gev2/anim', here = path.resolve(import.meta.dirname, '..');
+const read = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const stages = new Map<string, cam.Stage>();
+/** play, bodies and events of a play id (or of the files named in a spec) */
+export const stage = (id: string, anim?: string, play?: any): cam.Stage => {
+  const key = `${id}|${anim ?? ''}`;
+  if (!stages.has(key)) {
+    const pf = `${here}/tactical/plays/${id}.json`, inf = `${here}/tactical/plays/${id}.intel.json`;
+    const af = [anim, anim && `${here}/public/${anim}`, anim && `${ANIM}/${path.basename(anim)}`, `${ANIM}/${id}.anim.json`].find((f) => f && fs.existsSync(f));
+    if (!af) throw new Error(`no baked animation for ${id} (looked in ${ANIM})`);
+    stages.set(key, cam.stageOf(play && typeof play === 'object' ? play : read(pf), cam.parseLite(read(af)), fs.existsSync(inf) ? read(inf) : undefined));
+  }
+  return stages.get(key)!;
+};
+const stageOfSpec = (s: any) => { const play = typeof s.play === 'string' ? read([s.play, `${here}/public/${s.play}`, `${here}/${s.play}`].find((f) => fs.existsSync(f))!) : s.play; const id = play?.id ?? path.basename(s.anim).replace(/\..*$/, ''); return stage(id, s.anim, play); };
+
+if (cmd === 'presets') {
+  for (const [k, v] of Object.entries(cam.PRESETS)) console.log(`${k.padEnd(16)} ${v.about}`);
+  console.log('\nmoves: ' + Object.keys(cam.MOVES).join(', '));
+} else if (cmd === 'preset') {
+  const [id, name, out, p] = a, s = stage(id), P = p ? JSON.parse(p) : {};
+  const seconds = P.seconds ?? 4, time = P.time ?? [[0, P.from ?? 0.2], [seconds, (P.from ?? 0.2) + seconds]];
+  const m = cam.make(name as cam.PresetName, s, {...P, seconds, time}), camera = m.keys;
+  fs.writeFileSync(out, JSON.stringify({anim: `gev2/anim/${id}.anim.json`, play: s.play, style: 'signature', tier: 'DEVELOPMENT', fps: 30, duration: seconds, time, camera, cam: {role: cam.PRESETS[name as cam.PresetName].role, preset: name, essential: cam.essentialOf(m.framing, (c) => cam.timeAt(time, c))}}));
+  const f = m.framing;
+  console.log(`${name}: yaw ${f.yaw.map((x) => x.toFixed(0)).join('..')} pitch ${f.pitch[0].toFixed(0)} fov ${f.fov} | players ${(100 * f.mean).toFixed(0)} % (smallest ${(100 * f.smallest).toFixed(0)}) hidden ${(100 * f.hidden).toFixed(0)} % ball hidden ${(100 * f.ballHidden).toFixed(0)} % | look-ahead ${f.calm} s, ${f.accel.toFixed(1)} h/s2 | ${f.tried} cameras tried -> ${out}`);
+} else if (cmd === 'auto') {
+  const [id, out] = a, s = stage(id);
+  const r = cam.autoShots(s.play, s.intel!, {anim: s.anim, style: (opt('style', 'signature') as cam.DirectorStyle), seconds: Number(opt('seconds', '22'))});
+  fs.writeFileSync(out, JSON.stringify({fps: 30, shots: r.shots}));
+  for (const l of r.log) console.log(l);
+} else if (cmd === 'check') {
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], rep = cam.checkShots(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), {fps: spec.fps, cuts: spec.cuts});
+  if (opt('json')) fs.writeFileSync(opt('json')!, JSON.stringify(rep, null, 1));
+  console.log(cam.reportText(rep));
+  process.exitCode = rep.verdict === 'FAIL' ? 1 : 0;
+} else if (cmd === 'sample') {
+  // one play, one world: time and camera jump from key to key, so n frames of a whole edit cost one short render
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], n = Number(a[2] ?? 12), total = shots.reduce((q: number, s: any) => q + s.duration, 0), time: number[][] = [], camera: any[] = [], labels: string[] = [];
+  let at = 0;
+  for (const s of shots) {
+    const st = stageOfSpec(s), m = shots.length === 1 ? n : Math.max(1, Math.round((n * s.duration) / total));
+    for (let i = 0; i < m; i++) {
+      const c = (m === 1 ? 0.5 : i / (m - 1)) * (s.duration - 1e-3), k = cam.camOf({spec: s, stage: st}, c), t = cam.timeAt(s.time, c), q = cam.fromCam(k);
+      labels.push(`${s.cam?.preset ?? ''} ${(at + c).toFixed(1)}s (${t.toFixed(2)})`);
+      time.push([labels.length - 1, t]); camera.push({at: labels.length - 1, ease: 'linear', rig: {type: 'orbit', ...q}});
+    }
+    at += s.duration;
+  }
+  const {cam: _c, focus: _f, ...first} = shots[0];
+  void _c; void _f;
+  fs.writeFileSync(a[1], JSON.stringify({...first, tier: 'DEVELOPMENT', fps: 1, duration: labels.length, time, camera, labels}));
+  console.log(a[1], labels.length, 'frames');
+} else if (cmd === 'geo') {
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec];
+  fs.writeFileSync(a[1], JSON.stringify(cam.geometryOf(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), spec.fps ?? shots[0].fps ?? 30)));
+} else if (cmd === 'previs') {
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], n = Number(a[2] ?? 12), fps = spec.fps ?? shots[0].fps ?? 30, mp4 = a[1].endsWith('.mp4');
+  const L = shots.map((s: any) => ({spec: s, stage: s.still ? null : stageOfSpec(s)})), at = opt('at');
+  if (at) fs.writeFileSync(a[1], JSON.stringify(cam.figuresAt(L, at.split(',').map((q) => q.split(':').map(Number) as [number, number]))));
+  else {
+    const tmp = `/tmp/gev2-previs-${process.pid}.json`;
+    fs.writeFileSync(tmp, JSON.stringify(cam.previs(L, n, mp4 ? fps : undefined)));
+    const r = spawnSync('python3', [path.resolve(here, '../tools/gev2/qc/previs.py'), tmp, a[1], mp4 ? String(fps) : a[3] ?? '6'], {encoding: 'utf8'});
+    fs.rmSync(tmp);
+    console.log(r.stdout, r.stderr);
+  }
+} else console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 12).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
