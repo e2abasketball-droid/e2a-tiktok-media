@@ -91,7 +91,10 @@ def one(shot, c, fig, W, H):
     kits = (shot.get('overrides') or {}).get('kits') or {}
     wears = dict(zip('OX', WEARS.get(shot.get('style'), ('navy', 'white'))), **{k: v for k, v in kits.items() if isinstance(v, str)})
     previs.KIT = {k: KIT.get(v, KIT['navy' if k == 'O' else 'white']) for k, v in wears.items()}
-    f = {**fig, 'need': False, 'bodies': [{**b, 'id': b['id'][0] + ' '} for b in fig['bodies']]}      # no names, nobody paler: as in the film
+    gone = {k for k, v in (shot.get('players') or {}).items() if v.get('hide')}
+    f = {**fig, 'need': False, 'bodies': [{**b, 'id': b['id'][0] + ' '} for b in fig['bodies'] if b['id'] not in gone]}      # no names, nobody paler: as in the film
+    if 'ball' in gone:
+        f.update(ball=[-9, -9, *fig['ball'][2:]], ballShadow=[])
     im = previs.draw(f, W, H, ss=1, label=False)
     d, u = ImageDraw.Draw(im), W / 540
     top = {b['id']: b['top'] for b in fig['bodies']}
@@ -172,7 +175,7 @@ def main():
     H = 2 * round(W * 8 / 9)
     P = picks(TL, frames, fps)
     G = figures(edit, sorted({q for on, _ in P for q in on if not E['shots'][q[0]].get('still')}))
-    slim = [{k: v for k, v in s.items() if k in ('style', 'overrides', 'labels', 'fx', 'floor', 'house', 'still', 'stillN', 'stillFrom', 'stillStep')} for s in E['shots']]
+    slim = [{k: v for k, v in s.items() if k in ('style', 'overrides', 'players', 'labels', 'fx', 'floor', 'house', 'still', 'stillN', 'stillFrom', 'stillStep')} for s in E['shots']]
     jobs = ((f, on, u, [slim[k] for k, _ in on], [G.get(q) for q in on], E.get('layers', []), fps, W, H) for f, (on, u) in zip(frames, P))
     with multiprocessing.Pool(a.procs) as pool:
         if sheet:

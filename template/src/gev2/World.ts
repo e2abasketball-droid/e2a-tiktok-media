@@ -230,6 +230,7 @@ export class World {
       s.add(at.obj);
     });
     s.add(this.ball);
+    this.ball.visible = !spec.players?.ball?.hide;      // players: {ball: {hide: true}} = a portrait without the ball of the man beside him
     if (L.ball) Object.assign(this.ball.material, {sheen: L.ball, sheenRoughness: 0.4, sheenColor: new THREE.Color('#FFC08A')});   // light preset: edge of the ball
     this.fx = new FxLayer(spec.fx ?? [], a.anim, a.play, this.style.palette);
     s.add(this.fx.group);
