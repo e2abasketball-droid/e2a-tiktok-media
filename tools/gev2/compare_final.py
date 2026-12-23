@@ -40,7 +40,19 @@ def cells():
         D[f'drive{i}'] = C(I, K.r3(t), orbit(pair(['O2'], 0.98, 0.5), 5.6, 78, 100, 32))
     for i, t in enumerate(SLIDE):
         D[f'slide{i}'] = C(Z, K.r3(t), orbit(pair(['X4'], 0.92, 0.5), 5.2, 74, 12, 32))
-    D['read'] = dict(D['read'], cam=orbit([-2.4, 4.8, 0.9], 14.5, 60, -50, 36))       # a sheet shows all three (ball, lob, corner) from head to foot; the moving plate keeps its own camera
+    # help and read of the hammer (one story: the helper leaves his man, the pass goes to the corner), seen along the pass; who and what the options are worth comes from the events of the play
+    ev = lambda kind: next(e for e in K.intel(H)['events'] if e['type'] == kind)      # noqa: E731
+    paint, light, word = (lambda p, **a: {'painter': p, 'args': a}), (lambda fx, **a: {'fx': fx, 'args': a}), (lambda text, on, role='attack', **k: dict(text=text, on=on, role=role, **k))
+    lift, read = ev('help_commit'), ev('decision')
+    d, _, man = lift['players']
+    me, worth = read['players'][0], {q['option']: q['value'] for q in read['geometry']['options']}
+    to, t = read['geometry']['taken'].split()[1], K.r3(K.play(H)['marks']['skip.release'] - 0.11)
+    D['help'] = C(H, 3.0, orbit([-0.8, 1.75, 0.9], 12.6, 58, 100, 36), old=[K.soft(d, K.CYAN), K.O('arrow3d', player=d, t0=lift['t0'], t1=lift['t1'], color=K.CYAN, width=0.2, draw=0.3, consume=True), K.soft(man, '#FFFFFF')],
+                  old_screen=[K.pin(d, 'HELP', 'white')], floor=[paint('helpCommit', d=d, man=man, t0=lift['t0'], t1=lift['t1'])], labels=[word('HELP', d, 'defence')])
+    D['read'] = C(H, t, orbit([1.7, 1.9, 0.9], 15.0, 60, 100, 36), age=2.7, old=[K.pulse(me), *K.dashed(H, me, to, t), *K.dashed(H, me, [0, 1.575], t, dim=True)], old_screen=[K.pin(to, 'CORNER'), K.pin(me, 'DRIVE', 'white')],
+                  floor=[paint('decisionTree', **{'from': me, 'options': [{'to': 'rim', 'value': worth['drive'], 'kind': 'drive'}, {'to': to, 'value': worth[f'pass {to}'], 'kind': 'pass', 'over': True}], 'taken': 1, 'step': 0.42, 'lock': 1.6})],
+                  fx=[light('passArc', **{'from': me, 'to': to, 'taken': True, 'delay': 0.54, 'lock': 1.6})], labels=[word('DRIVE', [0, 1.775], 'space', px=38), word('CORNER', to, px=38)],
+                  calm=[{'players': [me, to, d], 'at': [[0, 1.575, 0.9]], 'r': 1.35, 'k': 1}])
     return D
 
 
@@ -229,7 +241,7 @@ LOOKS = (('Signature', ''), ('Cinematic', '@cinematic3d'), ('Tactical Pro', '@ta
 def s03(P):
     two = ['light-close', 'light-wide']
     P.get(two, [c + k for c in two for _, k in LOOKS])
-    p = Page('03', 'Iluminación', 'De cerca y desde la cámara táctica, con cuatro luces: la de antes y los tres acabados nuevos. Las cifras dicen cuánto se separa cada color de lo que tiene al lado: más es mejor.')
+    p = Page('03', 'Iluminación', 'La luz de antes y los tres acabados nuevos, de cerca y desde la cámara táctica. Las cifras: cuánto se separa cada color de lo que tiene al lado. Más es mejor.')
     seen = {}
     for c in two:
         L = [('ANTES', 'old', c)] + [(f'AHORA · {n}', 'new', c + k) for n, k in LOOKS]
@@ -309,7 +321,7 @@ def s07(P):
     p.save('07_efectos')
 
 
-TAC = (('who', 'Quién tiene el balón y quién le defiende', (0, 0.1, 1, 0.9)), ('route', 'La continuación hacia el aro', (0, 0.04, 1, 0.84)), ('help', 'La ayuda: quién sale y a quién deja', (0, 0.04, 1, 0.84)), ('read', 'La lectura: globo o esquina', (0, 0.1, 1, 0.9)))
+TAC = (('who', 'Quién tiene el balón y quién le defiende', (0, 0.1, 1, 0.9)), ('route', 'La continuación hacia el aro', (0, 0.04, 1, 0.84)), ('help', 'La ayuda: quién sale y a quién deja', (0, 0.15, 1, 0.95)), ('read', 'La lectura: aro o esquina', (0, 0.16, 1, 0.96)))
 
 
 def s08(P):

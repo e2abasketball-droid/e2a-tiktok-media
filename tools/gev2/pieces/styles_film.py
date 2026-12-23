@@ -25,6 +25,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as Q  # noqa: E402
 
 PLAY, WHO, FPS, BEATS = 'gev2-spain', ['O1', 'O5', 'X1', 'X5'], 30, 6
+SHOT = 14.0                                 # seconds on the shot clock of the hall and of the score bug at the first frame of a look: one clock, not two
 TRACK = Q.bpm_of('cine-09')
 SEC = BEATS * 60 / TRACK['bpm']             # one look
 #         style, name, what it is for
@@ -48,9 +49,10 @@ def window(P):
 
 
 def camera(time):
-    """one path for all looks, solved from who matters (no typed coordinates): low enough to see the hall, basket below the score bug, free wood at the lower left for the words"""
+    """one path for all looks, solved from who matters (no typed coordinates): low enough to see the hall, a little from the side (from the middle the emblem on the floor is cut by the
+    edge of the picture), basket and shot clock below the score bug, free wood at the lower left for the words"""
     with tempfile.NamedTemporaryFile(suffix='.json') as f:
-        Q.node('preset', PLAY, 'elevated', f.name, json.dumps({'seconds': round(SEC, 3), 'time': time, 'ids': WHO[:2], 'rim': True, 'yaw': 10, 'pitch': 76, 'fov': 34, 'safe': {'t': 0.24, 'b': 0.28}}))
+        Q.node('preset', PLAY, 'elevated', f.name, json.dumps({'seconds': round(SEC, 3), 'time': time, 'ids': WHO[:2], 'rim': True, 'yaw': 30, 'pitch': 78, 'fov': 34, 'safe': {'t': 0.3, 'b': 0.27}}))
         return json.loads(pathlib.Path(f.name).read_text())['camera']
 
 
@@ -67,13 +69,13 @@ def build(music=True, full=False, only=()):
     for i, (style, name, use) in enumerate([q for q in LOOKS if not only or q[0] in only]):
         a, b = edge(i) / FPS, edge(i + 1) / FPS
         stop = round(b - 0.002, 3)      # words end with their look, not on the first frame of the next one
-        s = {'anim': P.anim, 'play': P.raw, 'intel': P.intel, 'style': style, 'tier': 'PRODUCTION', 'duration': round(b - a, 4), 'time': time, 'camera': path,
+        s = {'anim': P.anim, 'play': P.raw, 'intel': P.intel, 'style': style, 'tier': 'PRODUCTION', 'duration': round(b - a, 4), 'time': time, 'camera': path, 'shotClock': round(SHOT + time[0][1], 3),
              'cam': {'role': 'tactical', 'why': f'the look {name}', 'essential': [{'ids': WHO, 't0': time[0][1], 't1': time[1][1]}], 'allow': ['line', 'angle', 'contact']}}
-        layers.append({'type': 'lower', 't0': round(a + 0.06, 3), 't1': stop, 'args': {'title': name, 'sub': use}})
+        layers.append({'type': 'lower', 't0': round(a + 0.06, 3) if i else -0.6, 't1': stop, 'args': {'title': name, 'sub': use}})      # the first picture of the film has its words already
         if style == 'hybridBroadcast':
-            layers.append({'type': 'score', 't0': round(a + 0.06, 3), 't1': stop, 'args': {'home': {'name': 'NAVY', 'score': 71}, 'away': {'name': 'WHITE', 'score': 70}, 'period': 'Q4', 'clock': 18.4 + time[0][1], 'shot': 14 + time[0][1], 'ball': 'home', 'beat': 'broadcast'}})
-            for who, role, t0, t1 in (('O1', 'Point guard', 0.1, 1.52), ('O5', 'Center', 1.58, stop - a)):       # who throws, then who catches; one package with the score bug
-                layers.append({'type': 'callout', 't0': round(a + t0, 3), 't1': round(a + t1, 3), 'args': {'on': who, 'text': f'No. {shirt(who)}', 'sub': role, 'beat': 'broadcast'}})
+            layers.append({'type': 'score', 't0': round(a + 0.06, 3), 't1': stop, 'args': {'home': {'name': 'NAVY', 'score': 71}, 'away': {'name': 'WHITE', 'score': 70}, 'period': 'Q4', 'clock': 18.4 + time[0][1], 'shot': round(SHOT + time[0][1], 3), 'ball': 'home', 'beat': 'broadcast'}})
+            for who, role, t0, t1, dx, dy in (('O1', 'Point guard', 0.1, 1.52, -0.1, -0.17), ('O5', 'Center', 1.58, stop - a, 0.1, -0.15)):       # who throws, then who catches; one package with the score bug
+                layers.append({'type': 'callout', 't0': round(a + t0, 3), 't1': round(a + t1, 3), 'args': {'on': who, 'text': f'No. {shirt(who)}', 'sub': role, 'dx': dx, 'dy': dy, 'beat': 'broadcast'}})      # on the dark stands, above the letters of the boards
         shots.append(s)
     E = {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': [], 'layers': layers}
     if not full:

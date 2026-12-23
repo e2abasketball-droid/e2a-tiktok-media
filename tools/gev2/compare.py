@@ -114,6 +114,7 @@ def pair(ids, z=0.98, window=0.9):
     return {'follow': ids, 'z': z, 'window': window}
 
 
+READ = round(play('gev2-spain')['marks']['LOB'] - 0.023, 3)          # the last moment before the lob leaves his hands: here time stands still
 PLATES = {      # 'seconds' of the old engine; keys after that belong to the new shot that goes on (tools/gev2/pieces/before_after.py)
     'spain-wide': {'play': 'gev2-spain', 'seconds': 2.0, 'time': [[0, 1.95], [2, 3.7]], 'what': 'the two screens (contacts at 2.34 and 3.08), elevated camera, basket up',
                    'camera': [{'at': 0, 'rig': orbit([-0.45, 6.6, 0.9], 13.4, 57, 18, 36)}, {'at': 2, 'rig': orbit([-1.55, 6.1, 0.9], 12.9, 57, 12, 36), 'ease': 'inOut'}],
@@ -126,7 +127,7 @@ PLATES = {      # 'seconds' of the old engine; keys after that belong to the new
     'light': {'play': 'gev2-rotation', 'seconds': 50 / 30, 'time': [[0, 4.95], [2, 6.19], [3.934, 7.39]], 'what': 'open three from the wing (release 5.56, make 6.61), low camera behind the shooter',
               'camera': [{'at': 0, 'rig': orbit([3.95, 4.3, 1.25], 7.9, 81, -45, 44)}, {'at': 3.934, 'rig': orbit([3.75, 4.0, 1.3], 8.2, 82, -39, 44), 'ease': 'inOut'}]},
     'camera': {'play': 'gev2-zone23', 'seconds': 50 / 30, 'time': [[0, 4.75], [2, 5.95], [3.934, 7.1]], 'what': 'pass inside (5.41) and finish (6.38), old automatic framing of the players who matter', 'auto': ['O1', 'O4', 'X3'], 'preset_new': 'behindAttacker'},
-    'read': {'play': 'gev2-spain', 'seconds': 50 / 30, 'time': [[0, 3.9], [3.05, 3.9], [3.934, 4.55]], 'what': 'time stands still on the read of the ball handler: lob or corner', 'cell': 'read',
+    'read': {'play': 'gev2-spain', 'seconds': 50 / 30, 'time': [[0, READ], [3.05, READ], [3.934, 4.55]], 'what': 'time stands still on the read of the ball handler: lob or corner', 'cell': 'read',
              'camera': [{'at': 0, 'rig': orbit([-2.1, 4.9, 0.9], 15.0, 50, -34, 36)}, {'at': 3.05, 'rig': orbit([-2.2, 4.5, 0.9], 14.8, 53, -43, 36), 'ease': 'inOut'}, {'at': 3.934, 'rig': orbit([-1.3, 3.6, 1.3], 14.8, 58, -44, 36), 'ease': 'inOut'}]},
 }
 
@@ -243,13 +244,13 @@ def cells():
     # light
     D['light-close'], D['light-wide'] = C(I, 3.3, orbit(pair(['O2', 'X2'], 1.0), 6.6, 77, 60, 34)), C(S, 2.5, orbit([-0.95, 6.4, 0.9], 13.2, 57, 16, 36))
     # tactical graphics: the same idea
-    roll, help_, read = play(S)['marks'], event(S, 'help_commit', 1), event(S, 'decision', players=['O1'])
+    roll, help_ = play(S)['marks'], event(S, 'help_commit', -1)          # the last help before the lob
     D['who'] = C(S, 1.3, orbit([0.1, 7.0, 0.9], 10.8, 56, 16, 36), old=[O('marker', player='O1', team='attack'), O('marker', player='X1', team='defense')], floor=[F('playerRing', ids=['O1'], state='handler'), F('playerRing', ids=['X1'], state='defender')])
     D['route'] = C(S, 4.2, orbit([-1.3, 4.7, 0.9], 13.0, 57, 8, 36), old=[pulse('O5'), O('route', player='O5', t0=roll['roll.start'], t1=5.127, color=GOLD, dashed=False, trail=True, width=0.12, decay=1.4)],
                    floor=[F('bodyRoute', id='O5', **{'from': roll['roll.start'], 'to': 5.127}), F('playerRing', ids=['O5'], state='attacker')])
     D['help'] = C(S, 3.88, orbit([-1.3, 4.9, 0.9], 12.4, 57, 8, 36), old=[soft(help_['players'][0], CYAN), O('arrow3d', player=help_['players'][0], t0=help_['t0'], t1=help_['t1'], color=CYAN, width=0.2, draw=0.3, consume=True), soft(help_['players'][2], '#FFFFFF')],
                   old_screen=[pin(help_['players'][0], 'HELP', 'white')], floor=[F('helpCommit', d=help_['players'][0], man=help_['players'][2], t0=help_['t0'], t1=help_['t1'])], labels=[W('HELP', help_['players'][0], 'defence')])
-    D['read'] = C(S, 3.9, orbit([-3.1, 3.3, 0.9], 14.5, 60, -50, 36), age=2.7, old=[pulse('O1'), *dashed(S, 'O1', 'O5', 3.9), *dashed(S, 'O1', 'O4', 3.9, dim=True)], old_screen=[pin('O5', 'LOB'), pin('O4', 'CORNER', 'white')],
+    D['read'] = C(S, READ, orbit([-3.1, 3.3, 0.9], 14.5, 60, -50, 36), age=2.7, old=[pulse('O1'), *dashed(S, 'O1', 'O5', READ), *dashed(S, 'O1', 'O4', READ, dim=True)], old_screen=[pin('O5', 'LOB'), pin('O4', 'CORNER', 'white')],
                   floor=[F('decisionTree', **{'from': 'O1', 'options': [{'to': 'O4', 'value': 0.29, 'kind': 'pass', 'over': True}, {'to': 'O5', 'value': 0.43, 'kind': 'pass', 'over': True}], 'taken': 1, 'step': 0.42, 'lock': 1.6})],
                   fx=[X('passArc', **{'from': 'O1', 'to': 'O4', 'taken': False, 'delay': 0.12, 'lock': 1.6}), X('passArc', **{'from': 'O1', 'to': 'O5', 'taken': True, 'delay': 0.54, 'lock': 1.6})],
                   labels=[W('CORNER', 'O4', 'space', px=38), W('LOB', 'O5', px=38)], calm=[{'players': ['O1', 'O4', 'O5'], 'at': [[0, 1.575, 0.9]], 'r': 1.35, 'k': 1}])
@@ -287,7 +288,7 @@ def old_cells(names, D=None, scale=1.0):
         ov, sc = x.get('old', []), x.get('old_screen', [])
         s = {'play': x['play'], 'seconds': 2.0 if ov or sc else 0.2, 'time': [[0, x['t']], [2.0 if ov or sc else 0.2, x['t']]], 'camera': [{'at': 0, 'rig': x['cam']}], 'ov3': ov, 'screen': sc}
         shots.append(s)
-        out[n] = cached('old', n, [s, LOOK2, 'game'] + ([scale] if scale != 1 else []))
+        out[n] = cached('old', n, [s, LOOK2, 'game', hashlib.sha1((PLAYS / f"{x['play']}.json").read_bytes()).hexdigest()] + ([scale] if scale != 1 else []))      # a play that was edited is another picture
         pick[round((at + (min(x.get('age', 1.4), 1.6) if ov or sc else 0.1)) * 30)] = out[n]
         at += s['seconds']
     render(OLD, 'Tactical3D', old_episode(shots), pick, scale, tag='old cells')
