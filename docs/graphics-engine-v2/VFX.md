@@ -58,7 +58,7 @@ is the structure that camera, titles and voice follow.
 By hand, without an event: `{painter: 'playerRing', args: {ids: ['O1'], state: 'handler'}, clip: [0.2, 1.8]}` in `spec.floor`, `{fx: 'column', args: {on: 'O2'}, clip}`
 in `spec.fx`, `{clip, players: ['O1', 'O5']}` in `spec.calm`, `{text: 'OPEN', on: 'O2', clip}` in `spec.labels`. Two more painters without a tactical meaning of their
 own: `floorWord` and `glow`. States of `playerRing`: handler, attacker, defender, helper (looks at the ball), beaten, open (pulses), error (red, only for a
-defensive error, never chosen by the director).
+defensive error, never chosen by the director). The painters of wave 1 (`ring pulse route pass corridor zone screen label`, fx `ballTrail beacon`) still work.
 
 **`clip` or `t0 / t1`.** `clip: [a, b]` = seconds of the clip: use it for everything that is shown while time stands still. `t0 / t1` = seconds of the play (or a
 mark, `"screen.set+0.2"`): the graphic moves with the play, slow motion included.
