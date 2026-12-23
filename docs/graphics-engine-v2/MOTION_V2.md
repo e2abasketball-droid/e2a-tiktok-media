@@ -208,6 +208,10 @@ from the authored one. The largest one, 1.07 m, is spain X3 in the second after 
 Better or equal in most cells. Worse: v4-horns-twist (one ball error more: 10 cm into his own thigh at 1.92 s; an arm in the trunk for 7 frames
 against 2), twirl2-help, zone32d and zb212 (joint limits for 5, 3 and 2 frames), zone131 (O2 puts his pivot foot down 0.25 m away: TRAVEL).
 
+Nine further plays (blindpig2-a-layup, e2al12-c9-nobox, e2al3-g1, e2al4-blitz-split, e2al7-mid-short, fbcv-v4t-a, iq01-open-player, pfh-keep,
+stkr-roll) ran without a crash: every contest +0.53 m or more, no slide over 2 cm. Ball errors: none in five of them, old / new 1 / 1, 4 / 3, 12 / 2 and
+2 / 4 (pfh-keep: a pass 0.33 s after the start leaves 13 cm beside the palm) in the other four.
+
 ### Tried and rejected
 - Second arm of a contest out to the side: reaches into the shooter. Hands that rise in front of the body: push a finisher. They rise beside it.
 - The arm of a screened defender "feeling" the screener with the hand: it ends behind his own back. He now tucks it in.
