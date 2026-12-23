@@ -390,8 +390,8 @@ def picture(f, engine, box=(0, 0, 1, 1), contrast=1.02):
 def board(title, rows, out, note='', width=2000, gap=10):
     """rows = [[(label, image), ...], ...]; every row fills the width, labels are small and neutral"""
     from PIL import Image, ImageDraw
-    big, small, L = font(44, 'Bold'), font(26, 'Medium'), 44
-    lay, y = [], 96
+    big, small, L = font(58, 'Bold'), font(36, 'Medium'), 56      # readable when the sheet is as wide as a phone
+    lay, y = [], 112
     for r in rows:
         k = (width - gap * (len(r) + 1)) / sum(im.width / im.height for _, im in r)
         x = gap
@@ -400,14 +400,14 @@ def board(title, rows, out, note='', width=2000, gap=10):
             lay.append((x, y, label, im.resize((w, round(k)), Image.LANCZOS)))
             x += w + gap
         y += round(k) + L + gap
-    S = Image.new('RGB', (width, y + (50 if note else 6)), NAVY)
+    S = Image.new('RGB', (width, y + (60 if note else 6)), NAVY)
     D = ImageDraw.Draw(S)
     D.text((gap + 6, 24), title, font=big, fill='#FFFFFF')
     for x, y0, label, im in lay:
-        D.text((x + 6, y0 + 7), label, font=small, fill=INK)
+        D.text((x + 6, y0 + 8), label, font=small, fill=INK)
         S.paste(im, (x, y0 + L))
     if note:
-        D.text((gap + 6, y + 6), note, font=font(24, 'Regular'), fill='#AEB8CC')
+        D.text((gap + 6, y + 8), note, font=font(32, 'Regular'), fill='#AEB8CC')
     pathlib.Path(out).parent.mkdir(parents=True, exist_ok=True)
     S.save(out, quality=92)
     print(out, S.size)

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Numbers of both engines on the same five plays, for docs/graphics-engine-v2/COMPARISON.md. No render, no lock (the picture part reads finished cells).
+"""Numbers of both engines on the same five plays, for docs/graphics-engine-v2/COMPARISON.md. No render, no lock (the picture part reads finished cells), except `cost`.
 
   python3 tools/gev2/compare_numbers.py bodies [--old DIR] [--new DIR]     feet, bodies, ball: slide.py, behaviour.py, ball/validate.py on the baked motion of both engines
   python3 tools/gev2/compare_numbers.py framing                            old automatic framing against the smart camera in 15 shots (gev2-cam.mts check)
   python3 tools/gev2/compare_numbers.py pictures [cell ...]                contrast of the teams and the ball against the floor, crushed and blown pixels, lines and digits at 360 px
+  python3 tools/gev2/compare_numbers.py cost                               seconds per frame of the same moving picture, both engines in one hold of the render lock
   options: --json out.json
 
 Old motion = V3.3 as the last reels render it: scripts/gev2-bake-v33.mts run on the production branch (DIR/<play>.v33.anim.json, default /tmp/gev2/anim-oldprod).
 The judges were written while the new engine was built; they measure any file with the same rules and labels in a file are not trusted."""
-import argparse, json, math, os, pathlib, subprocess, sys, tempfile
+import argparse, json, math, os, pathlib, shutil, subprocess, sys, tempfile
 
 import numpy as np
 
@@ -189,15 +190,34 @@ def picture_numbers(engine, x, file):
     return out
 
 
+def cost(serve, n=10):
+    """seconds per frame of the same moving picture (movement plate, 1080x1920, production settings) in both engines, one after the other in ONE hold of the render lock"""
+    p, tmp, jobs = K.path('iso-close'), pathlib.Path(tempfile.mkdtemp(dir=K.OUT)), []
+    old = K.old_episode([{'play': p['play'], 'seconds': 2.0, 'time': p['time'], 'camera': p['camera']}])
+    new = {'shots': [K.new_spec(dict(p, seconds=2.0))], 'fps': 30, 'width': 1080, 'height': 1920}
+    for e, url, comp, props in (('old', K.OLD, 'Tactical3D', old), ('new', serve, 'Gev2Clip', new)):
+        f = tmp / f'{e}.json'
+        f.write_text(json.dumps({'serveUrl': url, 'comp': comp, 'props': props, 'dir': str(tmp), 'ext': 'jpg', 'frames': 'jpeg', 'scale': 1, 'budget': 38, 'pick': {20 + i: str(tmp / f'{e}{i}.jpg') for i in range(n)}}))
+        jobs.append(f'node scripts/gev2-export.mjs --worker {f}')
+    r = subprocess.run([str(K.R / 'tools/gev2/lock.sh'), 'sh', '-c', '; '.join(jobs)], cwd=K.T, capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if 's/frame' in l]
+    load = os.getloadavg()[0]
+    shutil.rmtree(tmp)
+    return {e: l for e, l in zip(('old', 'new'), lines)} | {'load': f'{load:.1f} jobs waiting for 4 cores'}
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('cmd', choices=['bodies', 'framing', 'pictures']), a.add_argument('names', nargs='*'), a.add_argument('--old', default=str(OLD_ANIM)), a.add_argument('--new', default=str(K.ANIM)), a.add_argument('--json')
+    a.add_argument('cmd', choices=['bodies', 'framing', 'pictures', 'cost']), a.add_argument('names', nargs='*'), a.add_argument('--old', default=str(OLD_ANIM)), a.add_argument('--new', default=str(K.ANIM)), a.add_argument('--json'), a.add_argument('--serve', default='/tmp/gev2/bundle/compare')
     a = a.parse_args()
     f1 = lambda v: '-' if v is None else f'{v:.1f}'      # noqa: E731
     if a.cmd == 'bodies':
         R = {'old': bodies({p: pathlib.Path(a.old) / f'{p}.v33.anim.json' for p in K.FIVE}), 'new': bodies({p: pathlib.Path(a.new) / f'{p}.anim.json' for p in K.FIVE})}
         for k in R['old']:
             print(f'{k:16s}', *(json.dumps(R[e][k]) if not isinstance(R[e][k], float) else f'{R[e][k]:.3f}' for e in R), sep=' | ')
+    elif a.cmd == 'cost':
+        R = cost(a.serve)
+        print('\n'.join(f'{k}: {v}' for k, v in R.items()))
     elif a.cmd == 'framing':
         R, S = framing(), {}
         for r in R:
@@ -219,6 +239,9 @@ def main():
                 if F:
                     R[f'{n} {e}'] = picture_numbers(e, D[n], F[-1])
                     print(f'{n:12s} {e}', ' '.join(f'{k} {f1(v)}' for k, v in R[f'{n} {e}'].items()))
+        for e in ('old', 'new'):
+            L = [v for k, v in R.items() if k.endswith(e)]
+            print(f'median       {e}', ' '.join(f'{k} {np.median([v[k] for v in L if v.get(k) is not None]):.1f}' for k in ('O', 'X', 'ball', 'crushed', 'blown', 'digits360', 'lines360') if any(v.get(k) is not None for v in L)))
     if a.json:
         pathlib.Path(a.json).write_text(json.dumps(R, indent=1, default=float))
 
