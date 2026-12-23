@@ -140,11 +140,28 @@ class Sheets(unittest.TestCase):
                 Path(f'{d}/x.mp4.frames/f{f:05d}.jpg').write_bytes(b'x')
             b = plan()
             self.assertEqual((b[0]['from'], b[-1]['to']), (70, a[-1]['to']))
-            e = json.loads(spec)                                    # a changed edit does not continue in the pictures of the old one
-            e['layers'][0]['args']['cues'][0]['text'] = 'Another text.'
+            # a changed edit: only the pictures the change can touch are gone (here the last shot; the pictures of the first shots stay)
+            for f in range(70, a[-1]['to'] + 1):
+                Path(f'{d}/x.mp4.frames/f{f:05d}.jpg').write_bytes(b'x')
+            e = json.loads(spec)
+            e['shots'][-1]['style'] = 'whiteLab' if e['shots'][-1].get('style') != 'whiteLab' else 'signatureV2'
             Path(f'{d}/demo.json').write_text(json.dumps(e))
-            r = subprocess.run(['node', 'scripts/gev2-export.mjs', f'{d}/demo.json', f'{d}/x.mp4', '--plan'], cwd=R / 'template', capture_output=True, text=True)
-            self.assertEqual(r.returncode, 4, r.stdout + r.stderr[-500:])
+            c = [json.loads(x.read_text()) for x in (Path(q) for q in self.export(d, '--plan', '--segment', '50').stdout.split('\n') if q.endswith('.json'))]
+            n = round(e['shots'][-1].get('duration', 5) * 30)
+            self.assertEqual((c[0]['from'], c[-1]['to']), (a[-1]['to'] + 1 - n, a[-1]['to']))
+            # every second picture: the rest of the film is there already, so only even frames of the last shot are asked for
+            q = [json.loads(Path(x).read_text()) for x in self.export(d, '--plan', '--step', '2').stdout.split('\n') if x.endswith('.json')]
+            want = [int(f) for j in q for f in j['pick']]
+            self.assertTrue(want and all(f % 2 == 0 and f >= c[0]['from'] for f in want))
+            # another engine: the exporter does not mix, unless it is told that the pictures are still right
+            os.makedirs(f'{d}/b')
+            Path(f'{d}/b/bundle.js').write_text('new')
+            self.assertEqual(self.export(d, '--plan', '--serve', f'{d}/b').returncode, 4)
+            self.assertEqual(self.export(d, '--plan', '--keep', '--serve', f'{d}/b').returncode, 0)
+
+    @staticmethod
+    def export(d, *a):
+        return subprocess.run(['node', 'scripts/gev2-export.mjs', f'{d}/demo.json', f'{d}/x.mp4', *a], cwd=R / 'template', capture_output=True, text=True)
 
 
 if __name__ == '__main__':

@@ -84,7 +84,7 @@ if (pics.length && fs.existsSync(keyFile)) {
 }
 fs.writeFileSync(sigFile, JSON.stringify(sigs)); fs.writeFileSync(keyFile, key);
 const first = range ? range[0] : 0, end = Math.min(total - 1, range ? range[1] : 1e9), have = (f) => fs.existsSync(path.join(dir, name(f, ext))), jobs = [];
-const job = (a, o) => { const j = path.join(dir, `seg_${name(a, 'json')}`); fs.writeFileSync(j, JSON.stringify({serveUrl, props, dir, scale, frames: P.frames, ext, budget: Number(opt('budget', 85)), ...o})); return j; };
+const job = (a, o) => { const j = path.join(dir, `seg_${step > 1 ? `every${step}_` : ''}${name(a, 'json')}`); fs.writeFileSync(j, JSON.stringify({serveUrl, props, dir, scale, frames: P.frames, ext, budget: Number(opt('budget', 85)), ...o})); return j; };
 const wanted = Array.from({length: Math.floor((end - first) / step) + 1}, (_, i) => first + i * step);
 if (step > 1) { const todo = wanted.filter((f) => !have(f)); for (let i = 0; i < todo.length; i += seg) { const q = todo.slice(i, i + seg); jobs.push([job(q[0], {meta: true, pick: Object.fromEntries(q.map((f) => [f, path.join(dir, name(f, ext))]))}), q]); } }
 else for (let a = first; a <= end; ) {
