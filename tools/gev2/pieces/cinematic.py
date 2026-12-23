@@ -180,6 +180,7 @@ def fit(S, keys, ts, who, m=(0.07, 0.07, 0.10, 0.10), ball=True, calm=0.45, far=
         u = np.cross(r, f)
         o = r * dx + u * dy
         q = look - f * np.linalg.norm(look - pos) * k + o
+        q[:2] = np.clip(q[:2], [-9.5, -2.2], [9.5, 30])                 # inside the LED boards
         low = max(0.0, 0.24 - q[2])
         out.append((q + [0, 0, low], look + o + [0, 0, low * 0.5], fov, *rest))
     return out
@@ -322,14 +323,14 @@ def turn(S, me, man, at, beats, time, yaw=(117, 101), D=(4.3, 4.8), **k):
                 'he leans to the middle, the ball goes the other way', [me, man], role='action', allow=['line'], fit={'m': (0.05, 0.05, 0.14, 0.16)}, **k)
 
 
-def drive(S, me, beats, time, out, along=0.80, **k):
+def drive(S, me, beats, time, out, along=0.80, D=4.15, **k):
     """beside him at hip height, room in front of him, the hall flies past. out = unit vector from him to the camera (floor)"""
     out, v = np.asarray(out, float), unit((S.avg(me, 'pelvis', time[-1][1], 0.4) - S.avg(me, 'pelvis', time[0][1], 0.4))[:2])
     v = unit(v - out * np.dot(v, out))
 
     def cam(p, t):
         o = S.avg(me, 'pelvis', t, 0.6)
-        return np.array([*(o[:2] + out * (4.15 - 0.3 * p) - v * along), 0.86]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), 0.92]), 37
+        return np.array([*(o[:2] + out * (D - 0.3 * p) - v * along), 0.86]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), 0.92]), 37
     c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
     s = Shot('drive', *beats, time, cam, on_body(S, me, 0.3, 0.2, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=100, rim=[1.6, 1.6]))],
              'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.05, 0.12, 0.14, 0.14)}, **k)
@@ -338,19 +339,27 @@ def drive(S, me, beats, time, out, along=0.80, **k):
 
 
 def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, **k):
-    """behind the helper: he steps into the picture and closes the lane; the attacker stays free and sharp. near = a point on the side of the line where the camera stays"""
-    def cam(p, t):
+    """behind the helper: he steps into the picture and closes the lane; the attacker stays free and sharp. near = a point on the side of the line where the camera stays;
+    it takes the other side when somebody else stands there"""
+    def place(t, side):
         x, o = S.avg(helper, 'pelvis', t, 1.1), S.avg(me, 'pelvis', t, 0.6)
         a = unit((x - o)[:2])
         n = np.array([a[1], -a[0]])
-        n = n * (1 if np.dot(n, np.asarray(near[:2]) - o[:2]) > 0 else -1)
-        return np.array([*(x[:2] + a * back + n * off), 1.30]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.70 + x[:2] * 0.30 + n * 0.20), 1.10]), 35
+        n = n * side * (1 if np.dot(n, np.asarray(near[:2]) - o[:2]) > 0 else -1)
+        return x, o, n, x[:2] + a * back + n * off
+    ts = np.linspace(time[0][1], time[-1][1], 6)
+    room = lambda side: min(np.linalg.norm(S.at(w, 'pelvis', t)[:2] - place(t, side)[3]) for t in ts for w in S.A.players if w not in (helper, me))   # noqa: E731
+    side = 1 if room(1) > 1.0 or room(1) >= room(-1) else -1
+
+    def cam(p, t):
+        x, o, n, q = place(t, side)
+        return np.array([*q, 1.30]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.70 + x[:2] * 0.30 + n * 0.20), 1.10]), 35
     c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
-    return Shot('help', *beats, time, cam, on_body(S, me, 0.35, 0.2, 0.13, 0.35), [(beats[0], film(c, gold=-1, az=100, rim=[1.6, 2.0], hall=0.45, body=1.2))],
+    return Shot('help', *beats, time, cam, on_body(S, me, 0.35, 0.2, 0.13, 0.35), [(beats[0], film(c, gold=-side, az=100, rim=[1.6, 2.0], hall=0.45, body=1.2))],
                 'the low man leaves his player: the second defender decides', [me], role='hero', allow=['angle', 'line'], **k)
 
 
-def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39, z=1.20, aim=-0.10, **k):
+def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39, z=1.20, aim=-0.10, tilt=0.54, **k):
     """low behind the shooter, rim in the picture; the light opens with the release. hit = beat of the release"""
     o = S.at(me, 'pelvis', rel)
     g = math.atan2(*(RIM[:2] - o[:2]))              # direction to the rim, clockwise from +y
@@ -359,7 +368,7 @@ def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39
         q, up = ease(p / 1.9), ease((t - rel + 0.40) / 0.42)
         w, d = g + math.radians(swing[0] + (swing[1] - swing[0]) * q), D[0] + (D[1] - D[0]) * q
         f, n = np.array([math.sin(w), math.cos(w)]), np.array([math.cos(w), -math.sin(w)])
-        return np.array([*(o[:2] - f * d), 0.32 + 0.10 * q]) + hand(p, 0.6, 6) + kick(p, (hit - beats[0]) * BEAT, 0.5), np.array([*(o[:2] + f * 0.5 + n * aim), z + 0.54 * up]), fov
+        return np.array([*(o[:2] - f * d), 0.32 + 0.10 * q]) + hand(p, 0.6, 6) + kick(p, (hit - beats[0]) * BEAT, 0.5), np.array([*(o[:2] + f * 0.5 + n * aim), z + tilt * up]), fov
     c = cam(1.0, rel)
     F = lambda **q: film(c, gold=-1, az=105, el=36, **q)   # noqa: E731
     return Shot('jump shot', *beats, time, cam, on_body(S, me, 0.4, 0.2, 0.10, 0.8),
@@ -407,7 +416,7 @@ def story_duel(S, r):
         turn(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.36), (24, r['beat'] + 0.04)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
         dr,
         help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.18), (28, r['help'] + 0.66)], dr.stand, text=[(25.4, 28.0, 'Now the help comes.')]),
-        jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
+        jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, D=(4.75, 4.5), tilt=0.45, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
         picture(S, me, rel, (33.5, 36), sound=[('shutter_a', 33.5, -12)]),                                                             # a photograph is taken
     ]
@@ -433,23 +442,23 @@ def story_pass(S, r):
     ps = next(b for b in reversed(S.play['ball']) if b['type'] == 'pass' and b['to'] == sh)
     scr = S.event('screen_impact')
     v = unit((S.avg(me, 'pelvis', r['help'] + 0.4, 0.4) - S.avg(me, 'pelvis', r['beat'], 0.4))[:2])
-    dr = drive(S, me, (21, 24), [(21, r['beat'] + 0.10), (24, r['help'] + 0.62)], (v[1], -v[0]))     # attack from left to right
+    dr = drive(S, me, (21, 24), [(21, r['beat'] + 0.10), (24, r['help'] + 0.34)], (v[1], -v[0]), D=3.5)     # attack from left to right, inside the boards
     out = [
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
         ball_and_feet(S, man, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
         face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it'),
         face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, az=80, body=1.25),
-        turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], text=[(17, 20.8, 'Beat the first man.')]),
+        turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], D=(3.7, 3.9), text=[(17, 20.8, 'Beat the first man.')]),
         dr,
         help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.6, 26.0, 'Now the help comes.')]),
     ]
     if scr:
         a, b, at = scr['players'][0], scr['players'][1], scr['t0']
-        base = S.avg(b, 'pelvis', at) - [0, 3, 0]    # from the baseline: the pass flies from left to right
-        out.append(clash(S, a, b, at, (26, 28), [(26, at - 0.22), (28, at + 0.24)], base, 'screen', 'the shooter\'s man runs into the screen while the pass is in the air', text=[(26.2, 28.4, 'Screen his man.')]))
+        up = S.avg(b, 'pelvis', at) + [0, 3, 0]      # from half court: the pass crosses the picture behind the screen, towards the shooter of the next shot
+        out.append(clash(S, a, b, at, (26, 28), [(26, at - 0.04), (28, at + 0.28)], up, 'screen', 'the shooter\'s man runs into the screen while the pass is in the air', text=[(26.2, 28.4, 'Screen his man.')]))
     k = 1 if S.at(sh, 'pelvis', rel)[0] > 0 else -1  # corner on the right or on the left
     out += [
-        jumper(S, sh, rel, (28, 32), [(28, ps['t1'] + 0.02), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 3.7), fov=44, aim=0.35 * k, text=[(28.8, 31.6, 'The corner is open.')]),
+        jumper(S, sh, rel, (28, 32), [(28, ps['t1'] + 0.02), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 3.7), fov=44, aim=0.35 * k, tilt=0.36, text=[(28.8, 31.6, 'The corner is open.')]),
         net(S, sh, r['make'], rel, (32, 33.5)),
         picture(S, sh, rel, (33.5, 36), off=48 * k, look=0.2, sound=[('shutter_a', 33.5, -12)]),
     ]

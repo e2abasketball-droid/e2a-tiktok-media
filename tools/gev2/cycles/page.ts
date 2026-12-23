@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {Arena, ARENAS, loadArenaTextures} from '../../../template/src/gev2/Arena';
 import {ballAt, loadAnim, poseOf} from '../../../template/src/gev2/anim';
 import {netKnots, netCords, netResponse, NET} from '../../../template/src/gev2/ball/net';
-import {a4Of, CHARACTERS, extrasOf, hairOf} from '../../../template/src/gev2/cast';
+import {a4Of, CHARACTERS, extrasOf, hairOf, ownHair} from '../../../template/src/gev2/cast';
 import {Court, floorColor} from '../../../template/src/gev2/Court';
 import {FLOOR, makeCtx, paintFloor} from '../../../template/src/gev2/floorLayer';
 import {jerseyTexture, kitOf, shortsTexture} from '../../../template/src/gev2/kits';
@@ -118,7 +118,7 @@ const main = async () => {
   for (const [id, p] of Object.entries(anim.players)) {
     const o = spec.players?.[id] ?? {}, m = o.model ?? a4Of(id), ch = o.character ?? CHARACTERS[id], kit = kitOf(o.kit ?? style.kits[p.team]), num = o.num ?? defaultNum(id);
     if (o.hide) continue;
-    players[id] = {team: p.team, sc: p.sc, glb: m.glb, rig: m.rig, extrasGlb: m.extras, extras: extrasOf(ch), character: ch, ownHair: ch?.hair === undefined || ch.hair === true, hair: hairOf(ch), kit, num,
+    players[id] = {team: p.team, sc: p.sc, glb: m.glb, rig: m.rig, extrasGlb: m.extras, extras: extrasOf(ch, m.glb), character: ch, ownHair: ownHair(ch, m.glb), hair: hairOf(ch), kit, num,
       jersey: await png(`jersey_${id}.png`, jerseyTexture(kit, num, m.frontU ?? 0.25, 'a4').image as HTMLCanvasElement), shorts: await png(`shorts_${id}.png`, shortsTexture(kit).image as HTMLCanvasElement)};
   }
   const cu: any = {};

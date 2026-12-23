@@ -64,6 +64,10 @@ plus `GEV2_LOG=info` prints milliseconds per stage.
 - `house`: house lights over the shot, `at` in clip seconds: `[{"at": 0, "key": 0, "rim": 0, "hall": 0.05}, {"at": 0.75, "key": 0, "rim": 1.1, "hall": 0.05}, {"at": 1.6, "key": 0, "rim": 1.1, "hall": 0.08},
   {"at": 1.72, "key": 1, "rim": 1, "hall": 0.3}, {"at": 2.6, "key": 1, "rim": 1, "hall": 1}]`. `key` = lights with shadow, `rim` = edge lights, `hall` = ambient light, stands and roof. The LED boards stay on:
   first the boards in the black floor, then two outlines, then the hall. Strongest in `cinematic3d` with a camera at court level.
+  More fields of a key, for shots lit one by one as on a film set: `rim` as a list (one share per rim light: the gold outline first, then the cold one), `body` = ambient light of the players only,
+  `ball` = own light of the ball (0.15 keeps it orange on its dark side), `ev` = exposure in stops (`ev` 0.9 when the lights go on, 0 two beats later: an iris that was open for the dark),
+  `keyFrom` / `rimFrom` = place of the lamps for this shot, in metres from the focus. `film(camera, ...)` in `tools/gev2/pieces/cinematic.py` places them seen from the camera: gold edge behind the attacker, cold edge on the other side.
+- `boards`: seconds added to the clock of the LED boards = which words stand behind the players (the text runs 0.022 of its loop per second).
 - `overrides` is merged into the style (any depth).
 - Several shots with hard cuts: `{"fps": 30, "shots": [spec, spec, ...]}` in the same clip script; every spec has its own `duration`,
   camera, style and play. `--range 120-239` renders a part, so long pieces can be made in segments and joined.
