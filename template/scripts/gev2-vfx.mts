@@ -33,7 +33,7 @@ const AGE: Record<string, number> = {screenImpact: 0.34, decisionTree: 2.75, bre
 /** metres around the points that have to be in the picture (default 1): words that stand beside them, the far man of a pass */
 const WIDE: Record<string, number> = {breakdownChain: 2.2, passWindow: 1.6, decisionTree: 1.6};
 /** play where the event behind an effect is clearest */
-const HOME: Record<string, string> = {weakSide: 'gev2-hammer', emptyCorner: 'gev2-hammer', closeoutDistance: 'gev2-hammer', superiority: 'gev2-zone23', breakdownChain: 'gev2-hammer', rotationChain: 'gev2-rotation', chase: 'gev2-rotation', openShooter: 'gev2-rotation', passWindow: 'gev2-hammer', route: 'gev2-hammer', shotArc: 'gev2-hammer'};
+const HOME: Record<string, string> = {weakSide: 'gev2-hammer', emptyCorner: 'gev2-hammer', closeoutDistance: 'gev2-hammer', superiority: 'gev2-zone23', breakdownChain: 'gev2-hammer', rotationChain: 'gev2-rotation', chase: 'gev2-rotation', room: 'gev2-rotation', openShooter: 'gev2-rotation', passWindow: 'gev2-hammer', route: 'gev2-hammer', shotArc: 'gev2-hammer'};
 
 const atlas = (p: string, names?: string[], style = styles[0]) => {
   const {play, intel} = load(p), at = where(play), marks = play.marks as Record<string, number>, first = play.ball.find((b: any) => b.type === 'pass'), shot = play.ball.find((b: any) => b.type === 'shot' || b.type === 'layup');

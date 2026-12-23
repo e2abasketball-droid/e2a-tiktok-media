@@ -33,7 +33,7 @@ export type CourtCfg = {
   /** half width / depth of the painted apron beyond the lines */
   apronW?: number;
   logo?: {center?: number; key?: number; /** width of the two logos beside the baseline lettering */ apron?: number; tint?: string; opacity?: number};
-  word?: string; wordColor?: string;
+  word?: string; wordColor?: string; /** false = lettering on the baseline only: from the weak side the word of the near sideline stands on its head */ wordSides?: boolean;
   /** E2A identity in the floor, always quieter than the graphics. inlay: thin line inside the key, round the centre circle and along the
    *  apron; motto: rows of text in the paint (contrast 0..1); seams: a giant ball in the boards round the centre logo; stain: boards
    *  outside the three-point line are this much darker (spacing reads at a glance) */
@@ -199,7 +199,7 @@ const FRAG_COLOR = /* glsl */ `
     vec2 q = vec2(0.5 - P.x / 9.6, (-P.y - 0.42) / 1.2);
     if (P.y < 0.0 && q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) w = texture2D(uWord, q).a;
     vec2 r = vec2(0.5 - sign(P.x) * (P.y - 7.0) / 9.6, (abs(P.x) - 7.95) / 1.2);
-    if (abs(P.x) > 7.6 && r.x > 0.0 && r.x < 1.0 && r.y > 0.0 && r.y < 1.0) w = max(w, texture2D(uWord, r).a);
+    if (abs(P.x) > 7.6 && uWordOn > 0.89 && r.x > 0.0 && r.x < 1.0 && r.y > 0.0 && r.y < 1.0) w = max(w, texture2D(uWord, r).a);
     C = mix(C, uWordC * grainThrough, w * uWordOn);
   }
   // ---- lines, 5 cm
@@ -289,7 +289,7 @@ export class Court {
       uProjR: {value: new THREE.Vector4(FLOOR.x0, FLOOR.y0, FLOOR.x1 - FLOOR.x0, FLOOR.y1 - FLOOR.y0)},
       uProjK: {value: new THREE.Vector3(cfg.proj?.gain ?? 1.5, cfg.proj?.under ?? 0.72, cfg.proj?.ink ?? 0)},
       uPool: {value: new THREE.Vector4(pool.c[0], pool.c[1], pool.r0, pool.r1)}, uPoolMin: {value: pool.min}, uApronW: {value: cfg.apronW ?? 2.1},
-      uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uLineAuto: {value: lum(V(w.light)) > 0.6 && lum(V(cfg.line)) > 0.5 ? 1 : 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? 0.9 : 0}, uReflM: {value: new THREE.Matrix4()},
+      uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uLineAuto: {value: lum(V(w.light)) > 0.6 && lum(V(cfg.line)) > 0.5 ? 1 : 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? (cfg.wordSides === false ? 0.88 : 0.9) : 0}, uReflM: {value: new THREE.Matrix4()},
       uFoot: {value: Array.from({length: 20}, () => new THREE.Vector4(99, 99, 99, 99))}, uFootK: {value: new Array(20).fill(0)}, uBody: {value: Array.from({length: 10}, () => new THREE.Vector4(99, 99, 0, 1))},
       uMotto: {value: id.motto ? mottoTexture(id.text ?? 'MORE THAN A GAME') : null}, uInlayC: {value: V(id.inlay ?? '#C9A24D')}, uIdent: {value: new THREE.Vector4(id.inlay ? 1 : 0, id.motto ?? 0, id.seams ?? 0, id.stain ?? 0)}, uHalo: {value: cfg.halo ?? 0},
       uLamp: {value: Array.from({length: LAMPS}, (_, i) => new THREE.Vector4(...(lamps.at[i] ?? [0, 0, 10, 0])))}, uLampC: {value: V(lamps.color ?? '#FFF1DC')},

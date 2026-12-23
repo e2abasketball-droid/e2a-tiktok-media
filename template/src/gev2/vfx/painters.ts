@@ -5,7 +5,7 @@ import type {FloorCtx, Palette} from '../floorLayer';
 import {registerPainter} from '../floorLayer';
 import type {V2} from './geom';
 import {area, bow, centre, clamp, contest, cut, dist, easeLock, easeOut, groundPath, HOOP, hull, lengthOf, lerp2, mix, pairs, passWindow, smooth, speedAt, team, TIMING, toLine} from './geom';
-import {arc, badge, beam, blend, blob, broken, edges, floorText, head, poly, pool, wash} from './light';
+import {arc, badge, beam, blend, blob, broken, edges, floorText, head, poly, pool, tint, wash} from './light';
 import {quietSpot, wordSpots} from './place';
 
 type G = CanvasRenderingContext2D;
@@ -228,21 +228,50 @@ registerPainter('closeoutDistance', (g, c, a) => {
   const rt = right(c), s = n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1, m = add(P(mix(r1, r0, 0.5)), n, s * (0.42 + 0.35 * Math.abs(n[0] * rt[0] + n[1] * rt[1])));
   if (a.number !== false && c.since > 0.15) floorWord(g, c, `${L.toFixed(1)} M`, m[0], m[1], a.size ?? 0.38, c.pal.ink, c.yaw, c.ink);
 });
-/** {d, o, from, n?, size?, tail?, number?, open?: false = the ring of the receiver is drawn by somebody else}: ONE rotation as a coach counts it. The order number runs with the defender, behind him lies the way he has run, in front of him
- *  one bar per metre that is still missing, and the metres, live. The bars lie still on the wood (a ruler from the receiver): he eats them up. {d, o} without n = a plain
- *  distance with strong bars */
+/** floor round a player that belongs to him: a disc as wide as the way of the nearest defender, cut by the lines of the court, one thin ring per metre. The defender
+ *  stands on its edge and pushes it in */
+const disc = (g: G, c: FloorCtx, o: V2, r: number, color: string, on: number) => {
+  const R = r * easeOut(on);
+  if (R < 0.45) return;
+  const A = g.globalAlpha, k = smooth(0.45, 1.1, r);
+  g.save();
+  g.globalAlpha = A * k;
+  g.beginPath();
+  g.rect(-7.5, 0, 15, 14);
+  g.clip();
+  const gr = (h: string, a: number, b: number) => { const q = g.createRadialGradient(o[0], o[1], R * 0.2, o[0], o[1], R); q.addColorStop(0, tint(h, a)); q.addColorStop(0.7, tint(h, mix(a, b, 0.45))); q.addColorStop(1, tint(h, b)); return q; };
+  if (c.ink < 0.5) { g.fillStyle = gr('#000000', 0.12, 0.3); g.fill(arc(o[0], o[1], R)); }
+  g.fillStyle = gr(color, 0.2, 0.5);
+  g.fill(arc(o[0], o[1], R));
+  for (let m = 1; m < R - 0.25; m++) beam(g, arc(o[0], o[1], m), {color, w: 0.013, a: 0.4, glow: 0.2, under: 0}, c.ink);
+  beam(g, arc(o[0], o[1], R), {color, w: 0.05, a: 0.95}, c.ink);
+  g.restore();
+};
+/** {id, by?}: how much floor he has: nobody of the defence (or not the named defender) is inside the disc; live */
+registerPainter('room', (g, c, a) => {
+  const o = c.foot(a.id), L = a.by ? dist(c.foot(a.by), o) : Math.min(...others(c, 'X').map((q) => dist(q.p, o)));
+  disc(g, c, o, L - 0.5, col(c, a, 'attack'), c.since / (a.draw ?? 0.6));
+});
+/** {d, o, from, n?, size?, tail?, number?, room?, side?: 1 | -1 = right or left of the way as the camera sees it, u?: place along the way from the receiver, 0..1, open?: false = no ring
+ *  at the receiver, 'still' = it is there already}: ONE rotation as a coach counts it. The order number runs with the defender, behind him lies the way he has run, in front of
+ *  him one bar per metre that is still missing, and the metres, live. The bars lie still on the wood (a ruler from the receiver): he eats them up. room = the disc of the
+ *  floor that belongs to the receiver shrinks with it. {d, o} without n = a plain distance with strong bars */
 registerPainter('chase', (g, c, a) => {
-  const d = c.foot(a.d), o = c.foot(a.o), L = dist(d, o), th = ang(d, o), on = easeOut(c.since / D), ice = col(c, a, 'defence'), n: V2 = [-Math.sin(th), Math.cos(th)], rt = right(c), dn = down(c);
+  const d = c.foot(a.d), o = c.foot(a.o), L = dist(d, o), th = ang(d, o), on = easeOut(c.since / D), ice = col(c, a, 'defence'), rt = right(c), dn = down(c), size = a.size ?? 0.5;
   const P = (r: number): V2 => [o[0] - Math.cos(th) * r, o[1] - Math.sin(th) * r], r0 = 0.66, r1 = L - 0.62, w = a.w ?? 0.1;
+  if (a.room) disc(g, c, o, L - 0.5, c.pal.attack, a.room === 'still' ? 1 : c.since / 0.6);
   if (a.from !== undefined) { const p = groundPath(c.anim, a.d, Math.max(c.mark(a.from), c.t - (a.tail ?? 1.4)), Math.max(c.mark(a.from) + 0.02, c.t)); if (lengthOf(p) > 0.5) beam(g, poly(p), {color: ice, w: 0.045, a: 0.5 * on, fade: {a: p[0], b: p[p.length - 1], lo: 0.05}}, c.ink); }
-  if (a.open !== false) mark(g, c, a.o, 'open', on);
+  if (a.open !== false) mark(g, c, a.o, 'open', a.open === 'still' ? 1 : on);
   mark(g, c, a.d, 'helper', on);
-  const near = smooth(1.35, 1.75, L), A = g.globalAlpha, s = n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1, wide = Math.abs(n[0] * rt[0] + n[1] * rt[1]);
+  let n: V2 = [-Math.sin(th), Math.cos(th)];
+  if ((n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1) !== (a.side ?? 1)) n = [-n[0], -n[1]];
+  const near = smooth(1.35, 1.75, L), A = g.globalAlpha, wide = Math.abs(n[0] * rt[0] + n[1] * rt[1]);
   g.globalAlpha = A * near;
   for (let k = 0; k < 9; k++) { const x0 = Math.max(r0, k + 0.07), x1 = Math.min(r1, k + 0.93), u = clamp(on * (r1 + 1) - k); if (x1 - x0 > 0.06 && u > 0) beam(g, edges([P(x0), P(mix(x0, x1, u))], false), {color: ice, w, cap: 'butt'}, c.ink); }
-  if (a.number !== false && c.since > 0.12) { const m = add(P((r0 + Math.max(r0, r1)) / 2), n, s * ((a.size ?? 0.5) * 0.62 + 0.18 + 0.62 * (a.size ?? 0.5) * 1.35 * wide)); floorWord(g, c, `${L.toFixed(1)} M`, m[0], m[1], a.size ?? 0.5, c.pal.ink, c.yaw, c.ink); }
+  if (a.number !== false && c.since > 0.12) { const m = add(P(mix(r0, Math.max(r0, r1), a.u ?? 0.5)), n, size * 0.62 + 0.2 + size * 0.85 * wide); floorWord(g, c, `${L.toFixed(1)} M`, m[0], m[1], size, c.pal.ink, c.yaw, c.ink); }
   g.globalAlpha = A;
-  if (a.n) { const q = add(add(d, rt, -s * 0.95), dn, 0.12); badge(g, String(a.n), q[0], q[1], (a.r ?? 0.34) * easeLock(clamp(c.since / 0.3)), ice, c.yaw, c.ink); }
+  // the order number: behind him seen from the receiver, but on the side of the camera, so that neither his body nor the bars cover it
+  if (a.n) { const v: V2 = [-Math.cos(th) + 0.8 * dn[0], -Math.sin(th) + 0.8 * dn[1]], l = Math.hypot(v[0], v[1]), q = l > 0.35 ? add(d, [v[0] / l, v[1] / l], 0.98) : add(d, rt, -0.98 * (a.side ?? 1)); badge(g, String(a.n), q[0], q[1], (a.r ?? 0.34) * easeLock(clamp(c.since / 0.3)), ice, c.yaw, c.ink); }
 });
 /** {ids?, numbers?}: hull and distances of the attackers */
 registerPainter('spacingGrid', (g, c, a) => {

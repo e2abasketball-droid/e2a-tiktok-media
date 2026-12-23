@@ -43,7 +43,7 @@ LESSON = {
     'gev2-rotation': {
         'open': 'start', 'act': 'jab.end', 'freeze': 'KICK',
         'kicker': 'Drive and kick', 'question': ['Who is', 'open?'],
-        'act_line': 'The low man has to help.', 'freeze_line': 'His man is {left:.1f} m away.',
+        'act_line': 'The low man has to help.', 'freeze_line': 'His man is alone.',
         'pass_line': 'First rotation: he gets there.', 'extra_line': 'Second rotation: he is late.', 'end_line': 'Open three.',
         'recap_line': 'One help. Two rotations.', 'rule': ['Two passes', 'beat one help.']},
     'gev2-zone23': {
@@ -55,10 +55,10 @@ LESSON = {
 }
 HOOP = (0.0, 1.575, 3.05)
 RIM = [[0.23, 1.575, 3.05], [-0.23, 1.575, 3.05]]
-BOARD = [[0.9, 1.2, 3.95], [-0.9, 1.2, 3.95], [0.9, 1.2, 2.9], [-0.9, 1.2, 2.9]]
+BOARD = [[0.9, 1.2, 3.7], [-0.9, 1.2, 3.7], [0.9, 1.2, 2.9], [-0.9, 1.2, 2.9]]
 FPS = 30
 #: the drawing room of the style with its side walls farther out: the camera looks across the whole floor from the weak side
-ROOM = {'kind': 'studio', 'bg': '#0C1426', 'bgTop': '#070C18', 'wall': '#15223F', 'accent': '#8F7534', 'side': 21}
+ROOM = {'kind': 'studio', 'bg': '#0C1426', 'bgTop': '#070C18', 'wall': '#15223F', 'accent': '#8F7534', 'side': 25}
 
 
 # ------------------------------------------------------------------------------------------------ the play
@@ -78,7 +78,9 @@ class Story:
         P = [b for b in B if b['type'] == 'pass']
         self.passes = [b for b in P if b['t0'] >= self.t_key - 0.02]          # from the frozen moment on
         self.shot = next(b for b in B if b['type'] in ('shot', 'layup'))
-        self.make = next((v for k, v in M.items() if k.endswith('make')), self.shot['t1'])
+        # the DRAWN ball decides when it is in: nearest to the middle of the ring after the release
+        f0, f1 = self.frame(self.shot['t0']), self.frame(self.shot['t1'] + 0.4)
+        self.make = (f0 + int(np.argmin(np.linalg.norm(np.asarray(self.anim.ball.pos)[f0:f1] - HOOP, axis=1)))) / self.anim.fps
         self.handler = next(b['player'] for b in B if b['type'] == 'hold' and b['to'] >= self.t_key - 0.02)
         #: everybody who has the ball between the start of the action and the frozen moment
         self.touch = list(dict.fromkeys(b['player'] for b in B if b['type'] == 'hold' and b['to'] > self.t_act and b['from'] < self.t_key))
@@ -166,6 +168,20 @@ def rig(v):
     return {'type': 'orbit', 'target': [round(float(x), 3) for x in v[:3]], 'dist': round(math.exp(float(v[3])), 3), 'pitch': round(float(v[4]), 2), 'yaw': round(float(v[5]), 2), 'fov': round(float(v[6]), 2)}
 
 
+def bounds(r, P):
+    """x0, y0, x1, y1 of points on the screen (0..1, y down)"""
+    f, u, rt = axes(r['yaw'], r['pitch'])
+    T = math.tan(math.radians(r['fov']) / 2)
+    q = np.array(P, float) - (np.array(r['target']) - f * r['dist'])
+    d = q @ f
+    x, y = 0.5 + 0.5 * (q @ rt) / (d * T * 9 / 16), 0.5 - 0.5 * (q @ u) / (d * T)
+    return float(x.min()), float(y.min()), float(x.max()), float(y.max())
+
+
+def play_at(time, c):
+    return float(np.interp(c, [k[0] for k in time], [k[1] for k in time]))
+
+
 def ease(u):
     x = min(1.0, max(0.0, u))
     return x * x * x * (x * (x * 6 - 15) + 10)
@@ -203,20 +219,19 @@ class Piece:
     def spec(self, dur, time, camera, cam, **more):
         n = self.s.name
         return {'anim': f'gev2/anim/{n}.anim.json', 'play': self.s.play, 'style': 'tacticalPro', 'tier': self.tier, 'fps': FPS, 'duration': round(dur, 4),
-                'time': [[round(a, 4), round(p, 4)] for a, p in time], 'camera': camera, 'cam': cam, 'overrides': {'arena': ROOM}, **more}
+                'time': [[round(a, 4), round(p, 4)] for a, p in time], 'camera': camera, 'cam': cam, 'overrides': {'arena': ROOM, 'court': {'wordSides': False}}, **more}
 
-    def board(self, pitch=14, safe=(0.02, 0.02, 0.30, 0.2)):
+    def board(self, pitch=30, safe=(0.02, 0.02, 0.34, 0.2)):
         """the coach's board: the whole half court from above, basket up"""
         yaw = {'ball': 90, 'weak': -90}.get(self.view, 0) * self.s.side
         P = [[x, y, 0] for x in (-7.5, 7.5) for y in (0, 10.2 if yaw == 0 else 9.4)]
-        return fit(P, yaw, pitch, 30, safe if yaw == 0 else (0.03, 0.03, 0.14, 0.14), rest=0.35)
+        return fit(P, yaw, pitch, 30, safe if yaw == 0 else (0.03, 0.03, 0.14, 0.14), rest=0.25)
 
     def question(self):
         s, T = self.s, self.T['question']
         d = T[1] - T[0]
-        o = self.board()
-        A = [i for i in s.J if i[0] == 'O']
-        return self.spec(d, [[0, s.t_open], [d, s.t_act]], moves(o, [], d, 0.012), {'role': 'aerial', 'why': 'the board every coach knows: five and five, one question'},
+        A = [i for i in s.J if i[0] == 'O']                            # flat like a board, then it tilts and the marks become players
+        return self.spec(d, [[0, s.t_open], [d, s.t_act]], moves(self.board(22), [(-0.3, d + 0.1, self.board(36))], d, 0), {'role': 'aerial', 'why': 'the board every coach knows: five and five, one question'},
                          house=[{'at': 0, 'key': 0.72, 'hall': 0.75}],
                          floor=[{'painter': 'spacingGrid', 'args': {'ids': A, 'numbers': False, 'role': 'attack'}, 'clip': [0.12, d], 'in': 0.1, 'out': 0.2}])
 
@@ -226,14 +241,15 @@ class Piece:
         B, R = s.body, RIM + BOARD
         run = lambda ids, *ts: [p for i in ids for t in ts for p in B(i, t)]
         mark = [e['d'] for e in s.chasers]
-        yaw = {'take': (42, 38, -72, -66, -58), 'classic': (0, 0, 0, 0, 0), 'ball': (42, 38, 75, 75, 70), 'weak': (-90, -85, -72, -66, -58)}[self.view]
+        yaw = {'take': (42, 38, -84, -78, -74), 'classic': (0, 0, 0, 0, 0), 'ball': (42, 38, 75, 75, 70), 'weak': (-90, -88, -84, -78, -74)}[self.view]
         ta, tf = s.t_act + 0.15, s.t_freeze
         p1, p2 = s.first, s.last
-        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * yaw[0], 62, 38, (0.07, 0.07, 0.12, 0.24))
-        b = fit(run([s.handler, s.near_ball, s.helper], tf) + R, k * yaw[1], 64, 38, (0.07, 0.07, 0.12, 0.24))
-        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + R, k * yaw[2], 58, 50, (0.06, 0.06, 0.12, 0.24))
-        d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + RIM, k * yaw[3], 60, 46, (0.06, 0.08, 0.12, 0.24))
-        e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + R, k * yaw[4], 68, 40, (0.07, 0.10, 0.12, 0.24))
+        # chosen by the size of the players that matter (search over yaw, pitch, lens): a long lens from far away keeps the far group large as well
+        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * yaw[0], 67, 42, (0.07, 0.07, 0.09, 0.30))
+        b = fit(run([s.handler, s.near_ball, s.helper], tf) + R, k * yaw[1], 67, 42, (0.07, 0.07, 0.09, 0.30))
+        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + R, k * yaw[2], 62, 36, (0.06, 0.06, 0.08, 0.28))
+        d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + RIM, k * yaw[3], 63, 38, (0.06, 0.08, 0.10, 0.28))
+        e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + R, k * yaw[4], 70, 40, (0.07, 0.10, 0.09, 0.29))
         return a, b, c, d, e
 
     def take(self):
@@ -249,7 +265,8 @@ class Piece:
                 [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
         a, bb, c, dd, e = self.poses()
         legs = [(0, fz, bb), (fz - 0.35, fz + 3 * b, c), (ps, ps + 4 * b, dd), (ex + 0.3 * b, ex + 3.2 * b, e)]
-        return self.spec(d, time, moves(a, legs, d), {'role': 'tactical', 'why': 'the camera goes where the ball goes: behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()}, **self.graphics(at))
+        cam = moves(a, legs, d)
+        return self.spec(d, time, cam, {'role': 'tactical', 'why': 'the camera goes where the ball goes: behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()}, **self.graphics(at, cam, time))
 
     def essential(self):
         """who has to be in the picture, by play time (read by scripts/gev2-cam.mts check)"""
@@ -257,7 +274,38 @@ class Piece:
         return [{'ids': [s.handler, s.near_ball, s.helper], 't0': s.t_act, 't1': s.t_freeze - 0.01}, {'ids': [s.helper, s.open_man, s.shooter, s.chasers[0]['d']], 't0': s.t_freeze + 0.0015, 't1': s.last['t0']},
                 {'ids': [s.shooter, s.chasers[-1]['d']], 't0': s.last['t0'], 't1': s.make}]
 
-    def graphics(self, at):
+    def number(self, floor, cam, time, d, o, clip, size, **args):
+        """metres between two players. Side and place of the figure: where no body stands before it and the picture has room, looked at with the real camera"""
+        s, best = self.s, None
+        for side in (1, -1):
+            for u in (0.5, 0.36, 0.64):
+                cost = 0.02 * abs(u - 0.5) + (0.001 if side < 0 else 0)
+                for k in range(9):
+                    c = clip[0] + 0.2 + (clip[1] - clip[0] - 0.3) * k / 8
+                    r, t = cam[min(len(cam) - 1, int(round(c * FPS)))]['rig'], play_at(time, c)
+                    f, up, rt = axes(r['yaw'], r['pitch'])
+                    y = math.radians(r['yaw'])
+                    dn, right = np.array([-math.sin(y), math.cos(y)]), rt[:2] / np.linalg.norm(rt[:2])
+                    P, Q = s.at(o, t), s.at(d, t)
+                    L = float(np.linalg.norm(Q - P))
+                    if L < 1.6:
+                        continue
+                    dir_ = (Q - P) / L
+                    n = np.array([-dir_[1], dir_[0]])
+                    n = n if (n @ right >= 0) == (side > 0) else -n
+                    m = P + dir_ * (0.66 + u * max(0, L - 0.62 - 0.66)) + n * (size * 0.62 + 0.2 + size * 0.85 * abs(n @ right))
+                    box = [m + right * size * 1.3 * a + dn * size * 0.6 * z for a in (-1, 1) for z in (-1, 1)]
+                    x0, y0, x1, y1 = bounds(r, [[*q, 0] for q in box])
+                    cost += 6 * (max(0, 0.04 - x0) + max(0, x1 - 0.95) + max(0, y1 - 0.715))
+                    for i in s.J:
+                        a0, b0, a1, b1 = bounds(r, s.body(i, t))
+                        w = max(0, min(x1, a1 + 0.012) - max(x0, a0 - 0.012)) * max(0, min(y1, b1) - max(y0, b0))
+                        cost += w / max(1e-6, (x1 - x0) * (y1 - y0))
+                if best is None or cost < best[0]:
+                    best = (cost, side, u)
+        floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, 'size': size, 'side': best[1], 'u': best[2], **args}, 'clip': [round(q, 3) for q in clip], 'in': 0.1, 'out': 0.1})
+
+    def graphics(self, at, cam, time):
         s, b = self.s, self.b
         fz, ps, ex = at('freeze'), at('pass'), at('extra')
         floor, fx = [], []
@@ -270,14 +318,15 @@ class Piece:
             floor.append({'painter': 'helpCommit', 'args': {'d': s.helper, 'man': s.open_man, 't0': s.help['t0'], 't1': s.help['t1']}, 'clip': [clip(s.help['t0']), fz + 0.1], 'in': 0.1, 'out': 0.25})
         g = fz + 4 * b                                                 # three beats of camera, one beat of nothing: the viewer looks first
         c1, c2 = ps + 5 * b * (s.first['t1'] - s.first['t0']) / (s.last['t0'] - s.first['t0']), ex + 2 * b     # the two catches
-        ring = lambda i, t0, t1: {'painter': 'playerRing', 'args': {'ids': [i], 'state': 'open'}, 'clip': [t0, t1], 'in': 0.1, 'out': 0.25}
-        if s.space:
-            floor.append({'painter': 'freeSpace', 'args': {'id': s.open_man, 'frames': s.space['geometry']['frames']}, 'clip': [g, ps + 0.1], 'in': 0.1, 'out': 0.25})
-        floor += [ring(s.open_man, g, ex + 0.1), ring(s.shooter, ex - 0.1, ex + 6 * b)]
-        floor.append({'painter': 'chase', 'args': {'d': s.helper, 'o': s.open_man, 'size': 0.7, 'open': False}, 'clip': [g + b, ps], 'in': 0.1, 'out': 0.2})
+        # never more than two graphics: the numbers carry the ring and the floor of the receiver themselves (still = it is there already)
+        near = s.nearest(s.t_freeze, s.at(s.open_man, s.t_freeze), 'X')
+        floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near}, 'clip': [g, ps], 'in': 0.1, 'out': 0.1})
+        floor.append({'painter': 'playerRing', 'args': {'ids': [s.open_man], 'state': 'open'}, 'clip': [g, g + b + 0.1], 'in': 0.1, 'out': 0.1})
+        self.number(floor, cam, time, s.helper, s.open_man, [g + b, ps], size=0.74, open='still')
         fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
-        floor.append({'painter': 'chase', 'args': {'d': ch1['d'], 'o': ch1['o'], 'from': ch1['t0'], 'n': 2, 'size': 0.62, 'open': False}, 'clip': [ps + 0.05, ex - 0.1], 'in': 0.1, 'out': 0.2})
-        floor.append({'painter': 'chase', 'args': {'d': ch2['d'], 'o': ch2['o'], 'from': s.t_freeze, 'n': 3, 'size': 0.62, 'open': False}, 'clip': [ex + 0.02, c2 + 1.2 * b], 'in': 0.1, 'out': 0.2})
+        same = ch1['o'] == s.open_man
+        self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.1, ex - 0.1], size=0.66, n=2, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
+        self.number(floor, cam, time, ch2['d'], ch2['o'], [ex + 0.02, c2 + 1.2 * b], size=0.66, n=3, room=True, **{'from': s.t_freeze})
         floor.append({'painter': 'contestClock', 'args': {'id': s.shooter, 'size': 0.62}, 'clip': [c2 + 1.2 * b, ex + 5 * b], 'in': 0.1, 'out': 0.2})
         # light: the hall goes down when time stops, the graphics carry the picture; it comes back with the shot
         house = [{'at': 0}, {'at': fz - 0.1}, {'at': fz + 1.6 * b, 'key': 0.45, 'rim': 0.8, 'hall': 0.5}, {'at': ex + 4.8 * b, 'key': 0.45, 'rim': 0.8, 'hall': 0.5}, {'at': ex + 6.8 * b}]
@@ -288,7 +337,7 @@ class Piece:
         d, b = T[1] - T[0], self.b
         t = s.shot['t0'] - 0.02
         links = [{'id': s.helper, 'from': s.help['t0'] if s.help else s.t_act, 'to': s.t_freeze}] + [{'id': c['d'], 'from': c['t0'], 'to': c['t1']} for c in s.chasers[:1] + s.chasers[-1:]]
-        return self.spec(d, [[0, t], [d, t + 0.01]], moves(self.board(), [], d, 0.008), {'role': 'aerial', 'why': 'the same board as in the question: now with the answer'},
+        return self.spec(d, [[0, t], [d, t + 0.01]], moves(self.board(36), [(-0.2, d, self.board(28))], d, 0), {'role': 'aerial', 'why': 'the same board as in the question: now with the answer'},
                          house=[{'at': 0, 'key': 0.5, 'hall': 0.55}],
                          floor=[{'painter': 'rotationChain', 'args': {'links': links, 'steps': True, 'step': b, 'ends': True, 'size': 0.46, 'passes': [[p['from'], p['to']] for p in s.passes]}, 'clip': [0, d], 'in': 0.1, 'out': 0.2}])
 
