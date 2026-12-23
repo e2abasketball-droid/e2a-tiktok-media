@@ -400,7 +400,7 @@ def read(S, me, man, at, beats, time, off=0.0, D=3.9, h=0.42, z=0.86, fov=38, sh
                 'he leans to the middle, the ball goes the other way: the gap opens', [me, man], role='action', allow=['line', 'angle'], fit={'m': (0.05, 0.05, 0.12, 0.255), 'loose': [man], 'calm': 0.35, 'far': 1.6}, **k)
 
 
-def drive(S, me, beats, time, out=None, man=None, ahead=14, along=0.80, D=4.15, h=0.86, z=0.92, fov=37, **k):
+def drive(S, me, beats, time, out=None, man=None, ahead=58, along=0.80, D=4.15, h=0.86, z=0.92, fov=37, **k):
     """past the hip of his man. With man: low in front of them, `ahead` degrees off his path on the free side, so the first step comes past the defender towards us.
     With out (unit vector from him to the camera): beside him at hip height, room in front of him, the hall flies past"""
     v = unit((S.avg(me, 'pelvis', time[-1][1], 0.4) - S.avg(me, 'pelvis', time[0][1], 0.4))[:2])
@@ -408,7 +408,7 @@ def drive(S, me, beats, time, out=None, man=None, ahead=14, along=0.80, D=4.15, 
         n = np.array([v[1], -v[0]])
         mid = time[len(time) // 2][1]
         n = n * (1 if np.dot(S.avg(me, 'pelvis', mid)[:2] - S.avg(man, 'pelvis', mid)[:2], n) >= 0 else -1)      # the free side: away from the defender
-        out, D, h, along, a = v * math.cos(math.radians(ahead)) + n * math.sin(math.radians(ahead)), 3.6, 0.42, 0.0, math.radians(ahead)
+        out, D, h, along, a = v * math.cos(math.radians(ahead)) + n * math.sin(math.radians(ahead)), 3.5, 0.40, 0.0, math.radians(ahead)
     else:
         out = np.asarray(out, float)
         v = unit(v - out * np.dot(v, out))
@@ -469,7 +469,7 @@ def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39
     deep = lambda p: 1 - ease((p - 0.75) / 0.5) if helper else 0.0   # noqa: E731   (while the helper comes out of the depth both are sharp, then the shooter alone)
     lens = lambda p, t: (mix(body(p, t)[0], S.at('ball', '', t), ease((t - rel - 0.06) / 0.30)), 0.10 - 0.045 * deep(p), 0.8 + 2.6 * deep(p))   # noqa: E731   (the focus leaves with the ball)
     return Shot('jump shot', *beats, time, cam, lens,
-                [(beats[0], F(rim=[1.5, 1.7], hall=0.42)), (hit - 0.1, F(rim=[1.6, 1.8], hall=0.42)), (hit + 0.1, F(rim=[2.2, 2.2], hall=0.6, ev=0.25)), (hit + 1.1, F(rim=[1.6, 1.8], hall=0.5))],
+                [(beats[0], F(rim=[1.5, 1.7], hall=0.42) if not helper else F(rim=[2.0, 2.6], hall=0.5, body=1.7)), (hit - 0.1, F(rim=[1.6, 1.8], hall=0.42)), (hit + 0.1, F(rim=[2.2, 2.2], hall=0.6, ev=0.25)), (hit + 1.1, F(rim=[1.6, 1.8], hall=0.5))],
                 'up before the second hand is there', [me], role='hero', allow=['angle', 'line', 'flight'], **k)
 
 
@@ -512,8 +512,8 @@ def story_duel(S, r):
         face(S, me, man, side, (12, 14), [(12, b0 + 0.24), (14, b0 + 0.47)], 'attacker', 'he has seen it', az=-75, el=30, body=0.9),
         face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.82, off=0.98, fov=27, look_dx=0.02, z=1.54, drop=0.11, az=-80, el=32, body=1.45, rim=(0.6, 1.2)),
         read(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (24, r['turn'] + 0.47)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
-        drive(S, me, (24, 26), [(24, r['hip'] - 0.32), (26, r['hip'] + 0.12)], man=man),
-        jumper(S, me, rel, (26, 32), [(26, r['help'] + 0.20), (28, r['help'] + 0.61), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.66)], 30.5, swing=(-38, -32), D=(4.0, 4.4), fov=45, z=0.76, aim=0.60, tilt=0.52, helper=hp,
+        drive(S, me, (24, 26), [(24, r['hip'] - 0.41), (26, r['hip'] - 0.02)], man=man),
+        jumper(S, me, rel, (26, 32), [(26, r['help'] + 0.20), (28, r['help'] + 0.61), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.66)], 30.5, swing=(-38, -32), D=(3.75, 4.4), fov=45, z=0.78, aim=0.60, tilt=0.50, helper=hp,
                sound=[('riser_2s', 30.5, -14)], text=[(26.0, 28.2, 'Now the help comes.'), (28.4, 31.0, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
         picture(S, me, rel, (33.5, 35.7), boards=6.2, sound=[('shutter_a', 33.5, -12)]),                                                 # a photograph is taken; MORE THAN A GAME stands behind him
