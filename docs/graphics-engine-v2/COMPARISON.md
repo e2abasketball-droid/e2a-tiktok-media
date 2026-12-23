@@ -3,7 +3,7 @@
 Same play, same second, same camera. Measured on 23 December 2026. Where the old engine is better it says so.
 
 **In short.** The new engine is better at feet, contact of bodies, hands of defenders, ball flight, size of the players who matter, court and light. The old engine is better at contrast of shirts
-and ball in near pictures, render time, preparation and an empty background. The hardest jolts of the body are the same in both. Faces in close-up and the nearest spectators of the new
+and ball in near pictures, preparation, the start of a render and an empty background. The hardest jolts of the body are the same in both. Faces in close-up and the nearest spectators of the new
 engine still look like a game.
 
 ## 1. What was compared
@@ -66,7 +66,7 @@ Limits, so that nobody reads more into the numbers than they say:
 | crushed pixels | 0.0 % | 0.5 %, at most 1.9 % | **old**, small | same |
 | blown pixels | 0.0 % | 0.0 % | same | same |
 | **Cost** | | | | |
-| rendering, 1080x1920, the same ten moving pictures, one engine after the other | <!-- C1 --> | <!-- C2 --> | <!-- C3 --> | `N cost` |
+| rendering, the same 14 moving pictures 1080x1920, one job directly after the other (load 3 to 4) | 1.13 s/frame, 20 s with the start | 1.25 s/frame, 25 s with the start | **old**, a little | `N cost` |
 | rendering, 31 still pictures of the sheets out of five plays, start included | 52 s | 82 s | **old** | `compare.py old-cells` / `new-cells` with an empty `cells/` folder |
 | work before the first picture, one play | none | 10 s for bodies and ball, 3 to 8 s for the bundle | **old** | `time python3 tools/gev2/bodies.py gev2-spain --out DIR --jobs 1`, `scripts/gev2-bundle.sh` |
 | files in `public` | 22 MB | 31 MB, and 2.0 to 2.4 MB per play | **old** | `du -sh template/public/players3d template/public/gev2` |
@@ -86,10 +86,14 @@ Limits, so that nobody reads more into the numbers than they say:
 - **More things can get into the picture**: shot clock, banners, scoreboard, heads of the front row. Two cameras of these sheets had to move for that reason.
   The old hall had nothing that could. The score cube hid the whole play from the old wide framing (camera high behind the centre circle); since this comparison it is not
   drawn for such a camera (`Arena.tsx`).
+- **The letters of the hall compete with words.** Boards, baseline and emblem carry text exactly where titles and labels stand in 9:16 (sheet type, chapter and player; the third chapter of the
+  before/after video). Put the word in front of the crowd or of quiet wood, or lay a `shade` under it (EDIT.md). The old hall had no letters at all.
 - **The smart camera pays for its size.** The rule of the last zone reel keeps the ball in the frame 98 % of the time, the smart camera 90 %: its detail shots look at a
   screen and leave the ball outside (hammer 84 %, Spain 52 % of the shot). The shot before and after must say where the ball is.
 - **Its plan is a draft.** In the finish of the Spain play the scorer is half behind a defender and two players stand large in front of him (sheet camera, first row). The
   check says nothing, because all four count as players who matter. A person has to look at every automatic shot.
+- **Rendering is not cheaper.** A moving frame costs about a tenth more (1.25 against 1.13 s). The start is heavier, because every play is a world to load: 31 single pictures from five plays
+  took 82 s against 52 s. On the busy machine both needed up to 2.8 s per frame.
 - **Preparation.** The old engine works out the bodies while it renders: one play file is enough. The new one needs the baked motion first (`tools/gev2/bodies.py`,
   2.0 to 2.4 MB per play) and a fresh bundle when anything in `public` changes. A play that is edited and not baked again shows the old movement.
 - **More to look after**: 31 MB in `template/public/gev2`, a motion library made from the CMU database, bodies made from MakeHuman, Blender to build the athletes

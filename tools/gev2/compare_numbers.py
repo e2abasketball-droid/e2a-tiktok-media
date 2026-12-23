@@ -190,9 +190,9 @@ def picture_numbers(engine, x, file):
     return out
 
 
-def cost(serve, n=10):
-    """seconds per frame of the same moving picture (movement plate, 1080x1920, production settings) in both engines, one after the other in ONE hold of the render lock"""
-    p, tmp, jobs = K.path('iso-close'), pathlib.Path(tempfile.mkdtemp(dir=K.OUT)), []
+def cost(serve, n=14):
+    """seconds per frame of the same moving pictures (plate `players`, 1080x1920, production settings) in both engines, one after the other in ONE hold of the render lock"""
+    p, tmp, jobs = K.path('players'), pathlib.Path(tempfile.mkdtemp(dir=K.OUT)), []
     old = K.old_episode([{'play': p['play'], 'seconds': 2.0, 'time': p['time'], 'camera': p['camera']}])
     new = {'shots': [K.new_spec(dict(p, seconds=2.0))], 'fps': 30, 'width': 1080, 'height': 1920}
     for e, url, comp, props in (('old', K.OLD, 'Tactical3D', old), ('new', serve, 'Gev2Clip', new)):
