@@ -9,9 +9,9 @@ bar_arm     his near arm comes up on the screener, the other one is tucked in
 import numpy as np
 
 from anim import BONES
-from behave import _inv, reach
+from behave import reach
 from engine import IX, Foot, fk, foot_quat, leg_ik
-from mx import axang, gauss, qmul, qz, smooth01, unit, wrap, yaw_of
+from mx import axang, gauss, qmul, qz, smooth01, unit, yaw_of
 from plan import FPS, HOLD, bump, dilate
 from touch import TRUNK, Skin, signed
 
@@ -109,7 +109,7 @@ class Meet:
         self.core = (self.f >= c) & (self.f <= c + HOLD)
         y = yaw_of(qc[c:c + HOLD, IX['chest']])
         behind = float((self.u[c:c + HOLD] * np.stack([np.cos(y), np.sin(y)], -1)).sum(-1).mean()) < -0.55
-        self.lean_max = np.radians(6 if behind else 17)
+        self.lean_max = np.radians(11 if behind else 17)
         self.s, self.th, self.sh = np.zeros(len(self.fr)), np.zeros(len(self.fr)), np.zeros(n)
 
     def apply(self, qc, hips):
@@ -138,7 +138,7 @@ class Meet:
         return up, low
 
     def ease(self, qc, hips, rounds=3):
-        """after the arms: a raised arm lifts the shoulder with it. What went into the other man goes back by leaning away, pelvis and feet stay"""
+        """after the arms: an arm takes its shoulder with it. What went into the other man goes back by leaning away, pelvis and feet stay"""
         for _ in range(rounds):
             a = np.clip((REST - _gap(self.rig, qc, hips, self.sc, self.pid, self.S, self.fr, SOLID, SOLID)) / 0.46, 0, np.radians(8))
             qc = tilt(qc, self.ax, -gauss(dilate(np.interp(self.f, self.fr, a), 2)[:, None], 3)[:, 0])
@@ -152,13 +152,10 @@ class Meet:
 
 
 def bar_arm(rig, qc, hips, sc, root, scr, c):
-    """arms of the screened defender: the near one comes up on the chest or the shoulder of the screener (forearm across him), the other one stays in
-    front of his own ribs. When the screener is behind him the near elbow goes back a little and feels him"""
+    """arms of the screened defender: the near one leads him past the screener (forearm along his front), the other one stays in front of his own ribs.
+    When the screener is behind him the near elbow goes back a little and feels him"""
     n = len(qc)
-    P2 = fk(scr['rig'], scr['qc'], scr['hips'], scr['q'].sc)
-    s2 = scr['q'].sc
-    cy2, cy = (gauss(np.unwrap(yaw_of(q[:, IX['chest']]))[:, None], 4)[:, 0] for q in (scr['qc'], qc))
-    fw2 = np.stack([np.cos(cy2), np.sin(cy2), np.zeros(n)], -1)
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
     fw, lf = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1), np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1)
     zz = np.array([0, 0, 1.0])
     to = unit(np.concatenate([(scr['hips'] - hips)[:, :2], np.zeros((n, 1))], 1))
@@ -170,15 +167,9 @@ def bar_arm(rig, qc, hips, sc, root, scr, c):
     near = 'L' if side > 0 else 'R'
     w = bump(n, c - 2, c + HOLD + 6, 14, 18)
     for s, sg in (('L', 1), ('R', -1)):
-        P = fk(rig, qc, hips, sc)
-        sh = P[:, IX[f'upperarm.{s}']]
-        if s == near and not behind:                              # his hand in front of the nearer shoulder of the screener, elbow down
-            s2_ = min('LR', key=lambda x: np.linalg.norm((P2[:, IX[f'upperarm.{x}']] - sh)[c:c + HOLD, :2], axis=1).mean())
-            tgt = P2[:, IX[f'upperarm.{s2_}']] + fw2 * 0.15 * s2 - zz * 0.04 * s2 - to * 0.03
-            d = tgt - sh
-            L = np.linalg.norm(d, axis=1)
-            full = (np.linalg.norm(rig.head[IX[f'forearm.{s}']] - rig.head[IX[f'upperarm.{s}']]) + np.linalg.norm(rig.head[IX[f'hand.{s}']] - rig.head[IX[f'forearm.{s}']])) * sc
-            qc = reach(rig, qc, hips, sc, s, d, np.clip(gauss((L / full)[:, None], 3)[:, 0], 0.50, 0.85), to, 0.9 * w, curl=0.18, fingers=0.60 * zz + 0.45 * fw + 0.25 * to, elbow=(0.30, 0.95, 0.0))
+        if s == near and not behind:                              # he gets thin: the near hand goes first, low along the front of the screener, elbow down
+            front = max(0.0, float((to * fw)[c:c + HOLD].sum(-1).mean()))
+            qc = reach(rig, qc, hips, sc, s, 0.66 * fw + (0.16 - 0.10 * front) * to - 0.52 * zz, 0.80 - 0.26 * front, to, 0.85 * w, curl=0.2, fingers=0.80 * fw + 0.20 * zz + 0.15 * to, elbow=(0.30, 0.95, 0.0))
         elif s == near:
             qc = reach(rig, qc, hips, sc, s, 0.34 * fw - 0.80 * zz + 0.46 * sg * lf, 0.74, -fw - 0.2 * zz, 0.85 * w, curl=0.25, fingers=0.5 * fw - 0.6 * zz + 0.3 * sg * lf, elbow=(0.6, 0.45, 0.65))
         else:

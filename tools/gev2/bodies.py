@@ -86,7 +86,7 @@ def one(ref, a):
             if any(e.get('dunk') and e.get('hands') == 2 for e in json.load(f)['ball']):      # a two-hand dunk replaces the solved layup
                 run([sys.executable, 'tools/gev2/motion/dunk.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.dunk.report.json')])
         run([sys.executable, 'tools/gev2/motion/life.py', '--play', play, '--anim', o('.anim.json')])
-        run([sys.executable, 'tools/gev2/motion/contacts.py', '--anim', o('.anim.json'), '--report', o('.contacts.report.json')])
+        run([sys.executable, 'tools/gev2/motion/contacts.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.contacts.report.json')])
         run([sys.executable, 'tools/gev2/motion/handpose.py', '--play', play, '--anim', o('.anim.json')])
         rep['seconds']['ball'] = round(time.time() - t, 1)
         t = time.time()
