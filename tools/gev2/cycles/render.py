@@ -4,6 +4,7 @@
   /opt/venv-bpy/bin/python tools/gev2/cycles/render.py /tmp/x out.jpg      out.jpg, or out/0000.jpg ... for several frames
       --frames 0,3-5 (default: all exported)  --scale 0.5  --samples 32  --threads 3  --no-blur  --no-lens  --set key_radius=1.5 (bscene.LOOK)
       --crop 0.2,0.1,0.8,0.5 (x0,y0,x1,y1 of the frame, y down)  --exr (keep the linear picture)  --no-lock  --time log.json
+      --over 1.5 (render larger and shrink before the grade: the denoiser keeps finer detail for the same number of rays)
       --samples 8,16,32 (several qualities of one scene: out.8.jpg, out.16.jpg ... for compare.py knee)
 
 The scene is built outside the render lock; every frame takes the lock of tools/gev2/lock.sh for itself, so other workers get their turn.
@@ -43,7 +44,8 @@ def settings(s, W, H, a):
     c.filter_width = 1.2
     r.use_persistent_data = True
     r.threads_mode, r.threads = 'FIXED', a.threads
-    r.resolution_x, r.resolution_y, r.resolution_percentage = round(W * a.scale), round(H * a.scale), 100
+    k = a.scale * getattr(a, 'over', 1)
+    r.resolution_x, r.resolution_y, r.resolution_percentage = round(W * k), round(H * k), 100
     r.use_motion_blur = not a.no_blur
     if a.crop:
         x0, y0, x1, y1 = map(float, a.crop.split(','))
@@ -59,7 +61,7 @@ def settings(s, W, H, a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('folder'); p.add_argument('out')
-    p.add_argument('--frames'); p.add_argument('--scale', type=float, default=1.0); p.add_argument('--samples', default='16'); p.add_argument('--noise', type=float, default=0.02)
+    p.add_argument('--frames'); p.add_argument('--scale', type=float, default=1.0); p.add_argument('--over', type=float, default=1.0); p.add_argument('--samples', default='16'); p.add_argument('--noise', type=float, default=0.02)
     p.add_argument('--threads', type=int, default=3); p.add_argument('--set', action='append', default=[]); p.add_argument('--time'); p.add_argument('--crop')
     for k in ('--no-blur', '--no-lens', '--exr', '--no-lock', '--raw'):
         p.add_argument(k, action='store_true')
@@ -102,8 +104,12 @@ if __name__ == '__main__':
             t4, c4 = time.time(), time.process_time()
         E = read_exr(exr, ('Combined.R', 'Combined.G', 'Combined.B', 'Depth.Z'))
         ch = lambda n: next(v for k, v in E.items() if k.endswith(n))
-        C = np.stack([ch(f'Combined.{c}') for c in 'RGB'], -1)
-        img = finish(C, S['grade'], S['light'].get('haze'), next((v for k, v in E.items() if k.endswith('Depth.Z')), None), f['frame'])
+        C, Z = np.stack([ch(f'Combined.{c}') for c in 'RGB'], -1), ch('Depth.Z')
+        if a.over != 1:
+            size = round(S['width'] * a.scale), round(S['height'] * a.scale)
+            fit = lambda x, how: np.asarray(Image.fromarray(x.astype('float32')).resize(size, how))
+            C, Z = np.stack([fit(np.minimum(C[..., k], 60), Image.BOX if a.over >= 2 else Image.HAMMING) for k in range(3)], -1), fit(Z, Image.NEAREST)
+        img = finish(C, S['grade'], S['light'].get('haze'), Z, f['frame'])
         im = Image.fromarray((img * 255 + 0.5).astype('uint8'))
         if a.crop:
             w, h = im.size
