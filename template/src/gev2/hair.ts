@@ -230,14 +230,15 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
         else if (uShape > 0.5) g *= oval;                                                                                      // goatee
         on = low > 0.5 ? smoothstep(0.03, 0.85, g + 0.22 * edge) * uK.x : 0.78 * smoothstep(0.10, 0.80, M.b + 0.15 * edge);
         if (on < 0.02) discard;
-        on = e2aHairs(vRoot, on);` : `
+        float strand = e2aN2(vec2(vRoot.y * 2300.0 - x * 900.0, x * 210.0));                                                   // brows: fine hairs that lie outwards and a little up, over the painted ones
+        on = low > 0.5 ? e2aHairs(vRoot * (vLen > 0.002 ? vec3(1.0, 0.30, 1.0) : vec3(1.0)), on) : on * mix(0.80, smoothstep(0.34, 0.74, strand), e2aSee(2300.0));` : `
         float up = smoothstep(uK.y, mix(uK.y, uK.z, 0.5), vRoot.y);                                                                            // 0 at the bottom of the fade, 1 on top
         on = smoothstep(0.02, 0.34, M.r + 0.10 * edge) * mix(uK.x, 1.0, up);
         if (on < 0.02) discard;
         ${under ? 'on = 0.96 * e2aHairs(vRoot, on);' : 'on = smoothstep(-0.12, 0.12, on - 0.74 - 0.30 * grain - 0.20 * edge);'}`}
         if (on < 0.02) discard;
         ${FIELDS[field]}${face ? `
-        if (low < 0.5) { float s = (e2aN2(vec2(vRoot.y * 1250.0 - x * 420.0, x * 170.0)) - 0.5) * e2aSee(1250.0); tip = 0.72 + 1.1 * s; tone = 1.0 + 0.7 * s; }      // brows: short hairs that lie outwards and a little up` : ''}
+        if (low < 0.5) { float s = (strand - 0.5) * e2aSee(2300.0); tip = 0.75 + 0.7 * s; tone = 1.0 + 0.6 * s; }` : ''}
         ${under ? 'diffuseColor.a = on; h = 0.45; diffuseColor.rgb *= tone * 0.62;' : `float soft = max(0.10, 0.9 * fwidth(tip));
         diffuseColor.a = ${face ? '(1.0 - pow(1.0 - 0.995 * on, 1.0 / max(1.0, clamp(tip, 0.3, 1.0) * uShells)))' : 'on'} * smoothstep(-0.5 * soft, 0.5 * soft, tip - h + 0.5 / uShells);
         diffuseColor.rgb *= tone * mix(${face ? '0.55' : '0.34'}, 1.10, smoothstep(0.05, 1.0, h / max(tip, 0.25))) * mix(${face ? '0.70' : '0.42'}, 1.22, smoothstep(0.30, 1.02, tip));      // the light does not reach the roots nor the gaps between the locks`}
