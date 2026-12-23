@@ -52,11 +52,11 @@ Limits, so that nobody reads more into the numbers than they say:
 | **Ball** | | | | |
 | errors / warnings (gravity, bounce, hands, travel, rim) | 62 / 29 | 0 / 4 | new | `N bodies` (`ball/validate.py`) |
 | **Framing**, 15 shots, the same players who matter. Old automatic framing with its two rules: last zone reel (Zone Overload V002, one still frame, rim included) / nearest rule (The Point Guard V3, goes along) | | | | |
-| height of a player who matters, mean | 10.0 % / 18.3 % of the frame | 26.5 % | new | `N framing` (`gev2-cam.mts check`) |
-| the smallest of them, mean of the shots | 9.2 % / 16.5 % | 22.4 % | new | same |
+| height of a player who matters, mean | 10.1 % / 18.4 % of the frame | 26.1 % | new | `N framing` (`gev2-cam.mts check`) |
+| the smallest of them, mean of the shots | 9.4 % / 16.5 % | 22.0 % | new | same |
 | whole body in the frame, share of the time | 100 % / 95 % | 100 % | same / new | same |
-| ball in the frame | 98 % / 79 % | 90 % | **old zone rule** / new | same |
-| hidden behind others | 0.4 % / 1.7 % | 0.9 % | **old zone rule**, small / new | same |
+| ball in the frame | 98 % / 80 % | 90 % | **old zone rule** / new | same |
+| hidden behind others | 0.4 % / 1.7 % | 1.5 % | **old zone rule**, small / same | same |
 | **Picture**, medians of finished pictures of both engines. Contrast = colour distance (CIE Lab) of the shirt or the ball to what lies directly beside it | | | | |
 | two tactical pictures: attack / defence / ball | 29 / 46 / 29 | 41 / 45 / 32 | new, defence the same | `N pictures light-wide who` |
 | seven near pictures: attack / defence / ball | 49 / 55 / 62 | 28 / 40 / 51 | **old** | `N pictures light-close dribble crossover screen closeout shot finish` |
