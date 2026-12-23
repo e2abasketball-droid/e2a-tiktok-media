@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 
-from mx import axang, between, gauss, qconj, qmul, qnorm, qrot, qz, rotvec, slerp, smooth01, unit, wrap, yaw_of
+from mx import axang, between, gauss, qconj, qmul, qnorm, qrot, qz, rotvec, segdist, slerp, smooth01, unit, wrap, yaw_of
 from anim import BONES, ROOT, Rig
 from retarget import FPS, IX, RIG, SWAP, joints, retarget
 
@@ -328,6 +328,9 @@ class Lib:
         d = J['anL'] - J['anR']
         self.lead = d[:, 0] * np.cos(self.yaw) + d[:, 1] * np.sin(self.yaw)      # metres the left foot is ahead of the right one
         self.lean = np.degrees(np.arccos(np.clip(unit(J['neck'] - J['pelvis'])[:, 2], -1, 1)))
+        self.twist = np.degrees(np.abs(wrap(yaw_of(self.q[:, IX['chest']]) - yaw_of(self.q[:, 0]))))
+        a, b = J['pelvis'] + 0.25 * (J['chest'] - J['pelvis']), J['chest']
+        self.armgap = np.min([segdist(p, J['wr' + s_], a, b) for s_ in 'LR' for p in (J['knk' + s_], 0.5 * (J['el' + s_] + J['wr' + s_]))], 0)
         # quasi-static frames: both feet planted, slow body: may be played slowly forwards and backwards (weight shift of a hold)
         both = self.contact.any(2).all(1)
         jv = np.zeros(n)

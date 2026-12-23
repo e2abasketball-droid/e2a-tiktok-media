@@ -1,6 +1,7 @@
 """Offline motion matching with global optimisation: the whole track is known, so a Viterbi pass over the full database finds the
 cheapest sequence (contiguous playback at 0.83x / 1x / 1.17x is almost free; jumps cost pose distance + a constant)."""
 import numpy as np
+from scipy.ndimage import maximum_filter1d
 
 from library import DEF, HANDL, HANDR, HOR
 from mx import gauss, wrap
@@ -35,9 +36,17 @@ class Matcher:
         still = L.speed < 0.5
         self.upright = (2.2 * still * np.clip((24 - L.kflex) / 14, 0, 1)).astype(np.float32)      # locked knees: only when the play is over
         self.narrow = (2.6 * np.clip((0.46 - L.width) / 0.22, 0, 1)).astype(np.float32)            # a screener stands wide
+        self.close = (1.5 * still * np.clip((0.33 - L.width) / 0.15, 0, 1)).astype(np.float32)      # nobody waits with his feet together
         # a ball held high in the capture looks like hands on the face without the ball: not for players off the ball
         self.high = (3.0 * np.clip((L.handtop + 0.16) / 0.22, 0, 1) * (L.handgap < 0.5)).astype(np.float32)
         self.bent = (3.0 * np.clip((L.lean - 24) / 14, 0, 1)).astype(np.float32)                    # nor a trunk bent over a low ball
+        self.stoop = (3.0 * np.clip((L.lean - 38) / 10, 0, 1) * ((L.tag & DEF) == 0)).astype(np.float32)
+        # never used: trunk almost level, trunk turned far against the hips, forearm through the trunk
+        odd = np.maximum(np.maximum(np.clip((L.lean - 50) / 8, 0, 1), np.clip((L.twist - np.where(L.tag & DEF, 36, 30)) / 8, 0, 1)), L.armgap < 0.115)
+        for i in range(len(L.names)):              # nor the quarter of a second around them
+            a, b = L.start[i], L.start[i + 1]
+            odd[a:b] = maximum_filter1d(odd[a:b], 31)
+        self.odd = (6.0 * odd).astype(np.float32)
         self.deep = (3.0 * np.clip((0.97 - L.hips[:, 2]) / 0.10, 0, 1)).astype(np.float32)          # almost kneeling: not for attackers
         self.handR = ((L.tag & HANDR) > 0)
         self.handL = ((L.tag & HANDL) > 0)
@@ -80,7 +89,7 @@ class Matcher:
         rng = np.random.default_rng(1000 + seed)
         clipbias = rng.uniform(0, 0.55, len(L.names)).astype(np.float32)[L.clip]
         base = np.zeros(L.n, np.float32)
-        base += clipbias + self.leap + self.lazy
+        base += clipbias + self.leap + self.lazy + self.odd
         blk = np.arange(L.n) // 9
         qnoise = rng.uniform(0, 1.0, (N_ // 6 + 2, blk.max() + 1)).astype(np.float32)
         qs = np.where(L.qs)[0]
@@ -103,12 +112,16 @@ class Matcher:
                 loc += self.upright
             if prof[S[i]] not in ('def', 'stance', 'defrun'):
                 loc += self.deep
+            if prof[S[i]] not in ('drib', 'hold'):
+                loc += self.stoop
             if prof[S[i]] in ('ready', 'screen', 'relax', 'free'):
                 loc += self.high
                 if q.speed[S[i]] < 1.5:
                     loc += self.bent
             if prof[S[i]] == 'screen':
                 loc += self.narrow
+            if prof[S[i]] in ('ready', 'relax', 'hold', 'drib'):
+                loc += self.close
             if hand is not None and hand[S[i]] != 0:
                 loc = loc + 0.9 * (self.handL if hand[S[i]] > 0 else self.handR)
             if stat[i] and lead:             # a waiting player shows the lead foot of his side of the court (five defenders are not five copies)

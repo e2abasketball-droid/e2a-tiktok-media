@@ -419,6 +419,8 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
                 b, e = b2, e2
             if e - b < 3:
                 continue
+            if len(bpt) != e - b:             # shortened in the last pass
+                A, yy, pp, Q, bpt, nd = lock(b, e)
             sh = np.zeros(3)
             for _ in range(2):
                 dv = apart(b, e, bpt, Q)
@@ -574,9 +576,9 @@ def leg_ik(qt, qs, hip, knee, ankle, target, l1, l2, reach=0.998):
     kv = knee - hip
     e_a = kv - (kv * d0).sum(-1, keepdims=True) * d0
     ea = np.linalg.norm(e_a, axis=1)
-    w = smooth01((ea / l1 - 0.06) / 0.14)[:, None]
+    # a knee that a blend left behind the hip-ankle line comes back in front of it (the hinge of the thigh decides)
+    w = (smooth01((ea / l1 - 0.06) / 0.14) * smooth01(((unit(e_a) * e_h).sum(-1) + 0.1) / 0.5))[:, None]
     e0 = unit(w * unit(e_a) + (1 - w) * e_h)
-    # never let the knee point backwards
     d1 = target - hip
     D = np.linalg.norm(d1, axis=1)
     over = np.maximum(0, D - (l1 + l2) * reach)
