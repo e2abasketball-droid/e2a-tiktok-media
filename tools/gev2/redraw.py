@@ -36,10 +36,20 @@ def play_time(K, c):
     return time_at(K, c) if len(K) > 1 else K[0][1] + c
 
 
-def lens(keys, c):
-    """position, axes and focal length (picture heights) of the camera at clip second c"""
+def aim(target, play, t):
+    """the point a camera key looks at in play second t; a `follow` target moves with the routes of the play, averaged over its window (camera3d.ts)"""
+    if not isinstance(target, dict):
+        return target
+    ids = [target['follow']] if isinstance(target['follow'], str) else target['follow']
+    w = np.clip(t + target.get('lead', 0) + np.linspace(-0.5, 0.5, 9) * target.get('window', 0.35), 0, play['duration'])
+    xy = np.mean([[np.interp(w, *zip(*[(k[0], k[j]) for k in play['tracks'][i]])).mean() for j in (1, 2)] for i in ids], 0) + target.get('offset', (0, 0))
+    return [*xy, target.get('z', 1.0)]
+
+
+def lens(keys, c, play=None, second=0.0):
+    """position, axes and focal length (picture heights) of the camera at clip second c, play second `second`"""
     t = [k['at'] for k in keys]
-    v = [np.interp(c, t, [q(k['rig']) for k in keys]) for q in [lambda r, j=j: r['target'][j] for j in range(3)] + [lambda r, n=n: r.get(n, 0) for n in ('dist', 'pitch', 'yaw', 'fov')]]
+    v = [np.interp(c, t, [q(k['rig']) for k in keys]) for q in [lambda r, j=j: aim(r['target'], play, second)[j] for j in range(3)] + [lambda r, n=n: r.get(n, 0) for n in ('dist', 'pitch', 'yaw', 'fov')]]
     p, y = math.radians(v[4]), math.radians(v[5])
     b = np.array([-math.sin(y), math.cos(y)])
     f = np.array([-math.sin(p) * b[0], -math.sin(p) * b[1], -math.cos(p)])
@@ -59,8 +69,9 @@ def moved(edit, old, new, px=3.0, height=1920, aspect=9 / 16):
             s = E['shots'][i]
             if s.get('still') or pathlib.Path(s.get('anim', '')).name != name or not s.get('camera'):
                 continue
-            k = min(n - 1, max(0, round(play_time(s.get('time') or [[0, 0], [1, 1]], c) * A.fps)))
-            pos, fw, up, right, F = lens(s['camera'], c)
+            sec = play_time(s.get('time') or [[0, 0], [1, 1]], c)
+            k = min(n - 1, max(0, round(sec * A.fps)))
+            pos, fw, up, right, F = lens(s['camera'], c, s.get('play'), sec)
             xy = []
             for X in (P[k], Q[k]):
                 d = X - pos

@@ -5,6 +5,7 @@ import os
 import pathlib
 import sys
 
+import numpy as np
 import pytest
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -38,6 +39,15 @@ def test_only_the_pictures_that_show_the_change(tmp_path):
     got = RD.moved(edit(tmp_path), str(FILE), str(other))
     assert RD.runs(got) == [[36, 45]] and min(got.values()) > 20             # second shot (frames 30-59 show 2.0-3.0 s); the still never counts
     assert RD.moved(edit(tmp_path, {**RIG, 'target': [0, -30, 1]}), str(FILE), str(other)) == {}      # nobody in the picture
+
+
+def test_a_camera_that_follows_a_player():
+    play = {'duration': 2, 'tracks': {'O1': [[0, 0, 4], [2, 2, 4]], 'X1': [[0, 0, 6], [2, 2, 6]]}}
+    assert RD.aim([1, 2, 3], play, 1) == [1, 2, 3]
+    assert np.allclose(RD.aim({'follow': ['O1', 'X1'], 'z': 1.4, 'window': 0.6}, play, 1.0), [1, 5, 1.4])
+    assert np.allclose(RD.aim({'follow': 'O1', 'lead': 0.5, 'offset': [0, -1]}, play, 1.0), [1.5, 3, 1.0])
+    key = [{'at': 0, 'rig': {**RIG, 'target': {'follow': 'O1'}}}]
+    assert np.allclose(RD.lens(key, 0, play, 1.0)[0] - RD.lens(key, 0, play, 0.5)[0], [0.5, 0, 0])       # the camera goes along with him
 
 
 def test_runs():
