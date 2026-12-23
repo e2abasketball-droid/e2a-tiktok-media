@@ -141,7 +141,7 @@ def knees_apart(rig, qc, hips, sc, scr, c, load, inside=0.012, most=18.0):
     """his knee passes beside the knee of the screener: the leg turns about the line from hip to ankle by the degrees that are missing. The foot stays"""
     n, s2 = len(qc), scr['q'].sc
     f, qc = np.arange(n), qc.copy()
-    legs = lambda P, s, k: [(P[:, IX[f'thigh.{s}']], P[:, IX[f'shin.{s}']], 0.075 * k), (P[:, IX[f'shin.{s}']], P[:, IX[f'foot.{s}']], 0.05 * k)]      # noqa: E731
+    legs = lambda P, s, k: [(P[:, IX[f'thigh.{s}']], P[:, IX[f'shin.{s}']], 0.090 * k), (P[:, IX[f'shin.{s}']], P[:, IX[f'foot.{s}']], 0.05 * k)]      # noqa: E731
     P2 = fk(scr['rig'], scr['qc'], scr['hips'], s2)
     other = [x for t in 'LR' for x in legs(P2, t, s2)]
     for _ in range(3):
