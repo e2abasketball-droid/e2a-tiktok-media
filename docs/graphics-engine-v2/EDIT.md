@@ -171,6 +171,8 @@ It can be started again after a stop (frames that exist are kept). After a chang
 moment); after a new BUNDLE it refuses to mix old and new pictures: delete `out.mp4.frames`, or `--keep`. `--step 14`, then `--step 2`, then no step = the same film as a sheet, as a draft with half the
 pictures and in full; every run uses the pictures of the one before. Sound: stems placed and faded, one fixed gain to -14 LUFS, true-peak limiter at -1 dBTP
 (`tools/gev2/audio_finish.py`, meter of `tools/audio/e2a_sound_events.py`).
+A long queue: put slots into it first and decide late. `tools/gev2/lock.sh node scripts/gev2-export.mjs --worker job.json` reads `job.json` when its turn comes; with `sets` = [[frames], [frames], ...] it renders the
+first list that has missing pictures (most important first), with `until` = milliseconds it leaves at once when it is too late. Start it detached (`setsid nohup ... &`): a slot that belongs to a job with a time limit is lost with it.
 
 **A film that is cut on music** is written in beats: `tools/gev2/pieces/beatfilm.py` (shots with beats and marks of the play, cameras that say WHAT must be in the picture, bars of the music in any order, one
 segment in several worlds, effects from events). Example: `tools/gev2/pieces/showcase.py`.
