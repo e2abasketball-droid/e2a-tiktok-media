@@ -12,12 +12,12 @@ import {abs, antonWidth, BODY, leave, Rise, Scrim, Thread} from './titles';
 export const LogoReveal: React.FC<{s: number; w: number; whole?: number; style?: React.CSSProperties}> = ({s, w, whole = DUR.logo, style}) => {
   const q = s / whole, h = w / LOGO_ASPECT, arcs = go(q, 0.0, 0.42, 'io'), wipe = go(q, 0.24, 0.42, 'io'), gleam = go(q, 0.56, 0.4, 'io'), src = staticFile(LOGO), cx = 49.5, cy = 50.7;
   const full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'}, ring = `radial-gradient(circle at ${cx}% ${cy}%, transparent ${w * 0.366}px, #000 ${w * 0.3675}px)`;
-  const arc = (from: number, flip: boolean): React.CSSProperties => { const m = `${ring}, conic-gradient(from ${from}deg at ${cx}% ${cy}%, ${flip ? '' : ''}#000 ${arcs * 180}deg, transparent ${arcs * 180 + 3}deg 360deg)`; return {...full, maskImage: m, WebkitMaskImage: m, maskComposite: 'intersect', WebkitMaskComposite: 'source-in'}; };
+  const arc = (from: number): React.CSSProperties => { const m = `${ring}, conic-gradient(from ${from}deg at ${cx}% ${cy}%, #000 ${arcs * 180}deg, transparent ${arcs * 180 + 3}deg 360deg)`; return {...full, maskImage: m, WebkitMaskImage: m, maskComposite: 'intersect', WebkitMaskComposite: 'source-in'}; };
   const soft = `linear-gradient(100deg, #000 ${wipe * 128 - 14}%, transparent ${wipe * 128}%)`, sheen = `linear-gradient(105deg, transparent ${gleam * 150 - 38}%, ${INK.goldLight} ${gleam * 150 - 20}%, ${INK.gold} ${gleam * 150 - 14}%, transparent ${gleam * 150}%)`;
   return (
     <div style={{position: 'relative', width: w, height: h, transform: `scale(${mix(1.07, 1, go(q, 0, 1))})`, ...style}}>
-      <div style={{...full, clipPath: 'polygon(0 0, 100% 0, 100% 32.6%, 0 32.6%)'}}><Img src={src} style={arc(-90, false)} /></div>
-      <div style={{...full, clipPath: 'polygon(0 73.2%, 100% 73.2%, 100% 100%, 0 100%)'}}><Img src={src} style={arc(90, false)} /></div>
+      <div style={{...full, clipPath: 'polygon(0 0, 100% 0, 100% 32.6%, 0 32.6%)'}}><Img src={src} style={arc(-90)} /></div>
+      <div style={{...full, clipPath: 'polygon(0 73.2%, 100% 73.2%, 100% 100%, 0 100%)'}}><Img src={src} style={arc(90)} /></div>
       <Img src={src} style={{...full, maskImage: soft, WebkitMaskImage: soft, opacity: wipe > 0 ? 1 : 0}} />
       <div style={{...full, background: sheen, maskImage: `url(${src})`, WebkitMaskImage: `url(${src})`, maskSize: '100% 100%', WebkitMaskSize: '100% 100%', opacity: gleam > 0 && gleam < 1 ? 0.85 : 0}} />
     </div>
