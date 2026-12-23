@@ -411,7 +411,7 @@ def under_the_dunk(A, play, pid, tm, reach=2.3):
         qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
         y = float(yaw_of(qc[f0:f0 + 1, IX['chest']])[0])
         jumped = f0 > m
-        how = dict(deg=14.0, sink=0.03, turn=40.0) if jumped else dict(deg=24.0, sink=0.10, turn=32.0)
+        how = dict(deg=14.0, sink=0.03, turn=40.0, arm=0.0) if jumped else dict(deg=24.0, sink=0.10, turn=32.0)
         y += float(np.clip((np.arctan2(v[1], v[0]) - y + np.pi) % (2 * np.pi) - np.pi, -np.radians(how['turn']), np.radians(how['turn'])))       # where he looks once he has turned
         near = 'L' if (-v @ np.array([-np.sin(y), np.cos(y)])) > 0 else 'R'                  # the arm on the side of the dunk goes up
         qc, p.hips = impact.duck(rig, qc, p.hips, p.sc, f0, v, near, **how)

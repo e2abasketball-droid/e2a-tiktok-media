@@ -165,7 +165,7 @@ def knees_apart(rig, qc, hips, sc, scr, c, load, inside=0.012, most=18.0):
     return qc
 
 
-def duck(rig, qc, hips, sc, t0, away, near, deg=24.0, turn=32.0, sink=0.10, keep=26):
+def duck(rig, qc, hips, sc, t0, away, near, deg=24.0, turn=32.0, sink=0.10, keep=26, arm=0.9):
     """a defender beside a dunk: from frame t0 he turns his face and chest away, bends and gives at the knees, the forearm on that side goes up in front of the head;
     then he comes up again. away (2,) = direction from the dunk to him, near = side of the dunk ('L' or 'R'). The feet stay where they are"""
     from behave import reach
@@ -191,5 +191,6 @@ def duck(rig, qc, hips, sc, t0, away, near, deg=24.0, turn=32.0, sink=0.10, keep
     fw = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
     lf = np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1)
     sg, zz = (1 if near == 'L' else -1), np.array([0, 0, 1.0])
-    qc = reach(rig, qc, hips, sc, near, 0.62 * fw + 0.55 * zz + 0.30 * sg * lf, 0.60, unit(0.8 * sg * lf + 0.5 * zz), 0.9 * w * smooth01((f - t0) / 18.0), curl=0.2, elbow=(0.6, 0.5, 0.3))
+    if arm > 0:
+        qc = reach(rig, qc, hips, sc, near, 0.62 * fw + 0.55 * zz + 0.30 * sg * lf, 0.60, unit(0.8 * sg * lf + 0.5 * zz), arm * w * smooth01((f - t0) / 18.0), curl=0.2, elbow=(0.6, 0.5, 0.3))
     return qc, hips
