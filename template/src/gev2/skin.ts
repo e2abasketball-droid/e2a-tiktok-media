@@ -20,7 +20,7 @@ export type SkinLook = {
 };
 export const SKIN: Record<'stylised' | 'semi' | 'realistic', SkinLook> = {
   stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0},
-  semi: {normal: 1, rough: 1.08, spec: 0.7, coat: 0, detail: 0.9, wrap: 1.1, sweat: 0.42, pores: 8, sat: 0.8, bleed: 0.7, through: 0.5, rim: 0.22, open: 1, limit: 1.3},
+  semi: {normal: 1, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.1, sweat: 0.38, pores: 8, sat: 0.8, bleed: 0.7, through: 0.5, rim: 0.22, open: 0.8, limit: 1.3},
   realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0},
 };
 /** the look of one player: the finish, changed by character.look of the spec (portraits, tests) */
@@ -65,10 +65,10 @@ export const SKIN_LIMIT = (o: SkinLook) => (o.limit > 0 ? `
   { float q = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)), a = ${n3(o.limit * 0.45)}, b = ${n3(o.limit * 0.55)}; if (q > a) outgoingLight *= (a + b * (1.0 - exp((a - q) / b))) / q; }
 ` : '');
 /** shader.ts PCSS: ten taps on a wide disc often miss a thin or far caster; such a pixel came out fully lit beside dark ones (white specks on the neck under
- *  the jaw). The tap in the middle counts as three, and a shadow that only one or two taps have seen is a weak one: no jump from 0 to 1. Exact patch for shader.ts: the same lines */
+ *  the jaw). The tap in the middle counts as three, and a FAR caster that only one or two taps have seen gives a weak shadow: no jump from 0 to 1. Near casters
+ *  (folds of the armpit) stay as they were. Exact patch for shader.ts: the same lines */
 export const NO_SPECKS: [string, string][] = [
   ['if (nb < 0.5) return 1.0;', `{ float d = unpackRGBAToDepth(texture2D(shadowMap, shadowCoord.xy)); if (d < shadowCoord.z - 0.0002) { zb += 3.0 * d; nb += 3.0; } }
-    if (nb < 0.5) return 1.0;
-    float sure = min(1.0, nb / 3.0);`],
-  ['shadowIntensity);', 'shadowIntensity * sure);'],
+    if (nb < 0.5) return 1.0;`],
+  ['shadowIntensity);', 'shadowIntensity * mix(1.0, min(1.0, nb / 3.0), smoothstep(3.0 * px, search, (shadowCoord.z - zb) * shadowRadius)));'],
 ];

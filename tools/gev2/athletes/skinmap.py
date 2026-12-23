@@ -110,7 +110,7 @@ def regions(col, tone, hx, P, N, reg, m, H, palm, elbow, knee, hidden, rng, deta
     # nails: plate, half moon, free edge
     nl = np.array(NAIL[tone]); col = col * (1 - 0.72 * H['nail'][..., None]) + 0.72 * H['nail'][..., None] * nl; col = mix(col, np.clip(nl * 1.10 + 0.03, 0, 1), 0.55 * H['moon']); col = mix(col, np.clip(nl * 1.06 + 0.06, 0, 1), 0.65 * H['edge'])
     # mottling: light and red wander apart from each other, large and small
-    sh = reg.shape; a1, a2, a3, r1, r2 = (noise(rng, sh, s) for s in (46, 15, 2.6, 30, 7)); on = np.where(hidden, 0.4, 1.0) * np.where(head, 0.55, 1.0) * (1 - 0.6 * H['nail'])
+    sh = reg.shape; a1, a2, a3, r1, r2 = (noise(rng, sh, s) for s in (46, 15, 2.6, 30, 7)); on = (1 - 0.6 * hidden) * np.where(head, 0.55, 1.0) * (1 - 0.6 * H['nail'])
     lum = 1 + on * (0.026 * a1 + 0.019 * a2 + 0.016 * a3); red = on * (0.9 * r1 + 0.7 * r2) * (1.0 - 0.25 * dark)
     return np.clip(col * lum[..., None] * (1 + red[..., None] * np.array([0.006, -0.015, -0.017])), 0.02, 0.97)
 

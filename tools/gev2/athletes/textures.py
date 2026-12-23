@@ -168,6 +168,7 @@ def skin():
     brow = _brow_layer(b, P, head, W, H)
     beard_z = _beard(P, b, head)
     hidden = _hidden_mask(P, reg)                                                # under the kit: flat tone, no body detail
+    cover = SM.soft(hidden.astype(float), m, 24)                                  # it fades in over three centimetres: a sharp border showed as a scratch beside the strap
     # ---------------- albedo per tone
     palms = _palm(b, reg, NN, P)
     knee = smo(1 - np.abs(z - 0.645) / 0.055) * (y < -0.03) * ((reg == 7) | (reg == 8) | (reg == 255))
@@ -185,8 +186,8 @@ def skin():
         wh = np.where(head, 1.0, 0.0); wh = gf(wh, 14)[..., None]
         ref_ = mean_b * (1 - wh) + (0.45 * mean_b + 0.55 * mean_f) * wh
         ratio = src / ref_
-        flat = np.clip(np.maximum(hidden.astype(float), np.where(head, np.maximum(smo((hsd + 0.012) / 0.010), smo((y + 0.045) / 0.06) * smo((z - 1.80) / 0.05)), np.where(reg == 1, smo((y + 0.045) / 0.06), 0))), 0, 1)     # scalp (wider at the nape: the source has long hair painted there) and covered skin
-        flat = gf(flat, 5)[..., None]
+        flat = np.clip(np.where(hidden, 0.0, np.where(head, np.maximum(smo((hsd + 0.012) / 0.010), smo((y + 0.045) / 0.06) * smo((z - 1.80) / 0.05)), np.where(reg == 1, smo((y + 0.045) / 0.06), 0))), 0, 1)     # scalp (wider at the nape: the source has long hair painted there) and covered skin
+        flat = np.maximum(gf(flat, 5), cover)[..., None]
         # the source is painted with its own short hair at the temples and behind the ears: outside of our hairline that reads as dirt.
         # There the skin takes the soft tone of the face around it
         ear_ = (np.abs(x) > 0.0800) & (((y + 0.053) / 0.0185) ** 2 + ((z - 1.950) / 0.034) ** 2 < 1)
@@ -200,7 +201,7 @@ def skin():
         r = np.clip(ratio, 0.25, 2.6) ** g
         col = h2(hx) * r
         col *= (1 + 0.022 * blot + 0.014 * blot2)[..., None]
-        col = SM.regions(col, tone, h2(hx), P, NN, reg, m, HD, palms, el, knee, hidden, np.random.default_rng(20 + tone), np.clip(lum(r) / np.maximum(gf(lum(r), 6), 0.05), 0.6, 1.5))      # joints, palms, inner arm, neck, ears, nails, mottling
+        col = SM.regions(col, tone, h2(hx), P, NN, reg, m, HD, palms, el, knee, cover, np.random.default_rng(20 + tone), np.clip(lum(r) / np.maximum(gf(lum(r), 6), 0.05), 0.6, 1.5))      # joints, palms, inner arm, neck, ears, nails, mottling
         if tone <= 2:                                          # light faces: as deep as the neck and arms, a little warmer (no pale mask)
             col = col * (1 - wh * (1 - np.array([0.93, 0.885, 0.86])))
         # warm centre of the face, lips

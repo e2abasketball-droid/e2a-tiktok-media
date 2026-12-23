@@ -19,11 +19,12 @@ import a4hands as AH
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-HAND_TRIS = (1250, 1.45)         # LOD0: triangles per hand, LOD1: how much bigger the collapse sees a hand
+HAND_TRIS = (1100, 1.45)         # LOD0: triangles per hand, LOD1: how much bigger the collapse sees a hand
 LOD1_BODY = 3400                 # LOD1: triangles of the skin (2500 in the first build)
 WRIST = (0.085, 0.030, 14)        # the bend of the wrist: reach on the forearm, on the hand (metres), passes
 ROUND = (('upperarm01', 1.75, 0.05, 0.20), ('lowerarm01', 1.45, 0.03, 0.12))      # joint, how much bigger, reach (metres)
-LIMB_SHARE = 1.40                # LOD0: triangles of arms and legs against the unrefined MakeHuman mesh (0.64 in V2: corners on shoulder, elbow and wrist)
+LIMB_SHARE = float(os.environ.get('GEV2_LIMBS', 0.67))      # LOD0: triangles of arms, legs and shoulders against the unrefined mesh (V2: 0.64). 0.67 = as many as the
+# limit of test_gev2_athletes allows (32500 a player); 0.86 = 33300 and visibly rounder; 1.40 = 37500, bodies for close shots
 T0 = time.time()
 log = lambda *x: print('[%.0fs]' % (time.time() - T0), *x, flush=True)
 
@@ -417,7 +418,7 @@ def build_topology(ref):
     keep = ~fl
     log('body faces kept', keep.sum(), 'of', len(F), 'hidden under the kit', int(deep[F].all(1).sum()))
     # arms, shoulders, neck, knees and calves get one step of subdivision before the collapse: it then spends its triangles where the outline bends
-    Fk, FUk = F[keep], FU[keep]; rf, ck = reg[Fk[:, 0]], Vb[Fk].mean(1); sel = np.isin(rf, [1, 4, 5]) | ((rf == 6) & (np.linalg.norm(ck - np.where(ck[:, :1] > 0, ref.J['wrist.L____head'], ref.J['wrist.R____head']), axis=1) < 0.05)) | ((rf == 2) & (ck[:, 2] > 1.62)) | (np.isin(rf, [7, 8, 255]) & (ck[:, 2] < 0.80))
+    Fk, FUk = F[keep], FU[keep]; rf, ck = reg[Fk[:, 0]], Vb[Fk].mean(1); sel = np.isin(rf, [4, 5]) | ((rf == 1) & (ck[:, 2] < 1.78)) | ((rf == 6) & (np.linalg.norm(ck - np.where(ck[:, :1] > 0, ref.J['wrist.L____head'], ref.J['wrist.R____head']), axis=1) < 0.05)) | ((rf == 2) & (ck[:, 2] > 1.62)) | (np.isin(rf, [7, 8, 255]) & (ck[:, 2] < 0.80))
     n_limb = 2 * int((np.isin(rf, [1, 2, 3, 4, 5, 7, 8, 255]) & (ck[:, 2] < 1.80)).sum())
     T_, TU_, C_, UVr = refine(Fk, FUk, UV, NBODY, sel); near = np.asarray(abs(C_).argmax(1)).ravel()
     # split by (vertex, uv)
