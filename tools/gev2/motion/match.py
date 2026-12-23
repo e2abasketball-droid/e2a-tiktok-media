@@ -35,6 +35,9 @@ class Matcher:
         still = L.speed < 0.5
         self.upright = (2.2 * still * np.clip((24 - L.kflex) / 14, 0, 1)).astype(np.float32)      # locked knees: only when the play is over
         self.narrow = (2.6 * np.clip((0.46 - L.width) / 0.22, 0, 1)).astype(np.float32)            # a screener stands wide
+        # a ball held high in the capture looks like hands on the face without the ball: not for players off the ball
+        self.high = (3.0 * np.clip((L.handtop + 0.16) / 0.22, 0, 1) * (L.handgap < 0.5)).astype(np.float32)
+        self.bent = (3.0 * np.clip((L.lean - 24) / 14, 0, 1)).astype(np.float32)                    # nor a trunk bent over a low ball
         self.handR = ((L.tag & HANDR) > 0)
         self.handL = ((L.tag & HANDL) > 0)
         idx = np.arange(L.n)
@@ -95,6 +98,10 @@ class Matcher:
             loc = loc + base + wtag * self.tab[prof[S[i]]]
             if prof[S[i]] in ('ready', 'screen', 'hold', 'drib'):
                 loc += self.upright
+            if prof[S[i]] in ('ready', 'screen', 'relax', 'free'):
+                loc += self.high
+                if q.speed[S[i]] < 1.5:
+                    loc += self.bent
             if prof[S[i]] == 'screen':
                 loc += self.narrow
             if hand is not None and hand[S[i]] != 0:

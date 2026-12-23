@@ -136,13 +136,13 @@ def tag_cost(q, n):
 PROFILE = {  # cost added per frame situation and database tag (squared-sigma units, per second)
     'drib': {FREE: 2.2, BALL: 0.0, HOLD: 1.6, DEF: 6.0, SHOOT: 3.0, LAYUP: 3.0, IDLE: 1.0},
     'hold': {FREE: 2.0, BALL: 1.6, HOLD: 0.0, DEF: 5.0, SHOOT: 1.5, LAYUP: 3.0, IDLE: 0.6},
-    'def': {FREE: 2.0, BALL: 3.4, HOLD: 9.0, DEF: 0.0, SHOOT: 14.0, LAYUP: 14.0, IDLE: 5.0},
+    'def': {FREE: 2.0, BALL: 5.0, HOLD: 9.0, DEF: 0.0, SHOOT: 14.0, LAYUP: 14.0, IDLE: 5.0},
     'stance': {FREE: 9.0, BALL: 9.0, HOLD: 9.0, DEF: 0.0, SHOOT: 12.0, LAYUP: 12.0, IDLE: 9.0},
-    'defrun': {FREE: 0.0, BALL: 1.6, HOLD: 8.0, DEF: 0.6, SHOOT: 14.0, LAYUP: 14.0, IDLE: 2.0},
+    'defrun': {FREE: 0.0, BALL: 3.4, HOLD: 8.0, DEF: 0.6, SHOOT: 14.0, LAYUP: 14.0, IDLE: 2.0},
     'screen': {FREE: 0.8, BALL: 3.0, HOLD: 0.2, DEF: 2.4, SHOOT: 3.0, LAYUP: 12.0, IDLE: 0.4},
     'ready': {FREE: 0.6, BALL: 3.0, HOLD: 0.0, DEF: 5.0, SHOOT: 4.0, LAYUP: 12.0, IDLE: 0.5},
     'relax': {FREE: 0.2, BALL: 3.0, HOLD: 1.0, DEF: 1.6, SHOOT: 3.0, LAYUP: 6.0, IDLE: 0.0},
-    'free': {FREE: 0.0, BALL: 1.9, HOLD: 4.0, DEF: 2.2, SHOOT: 12.0, LAYUP: 12.0, IDLE: 0.4},
+    'free': {FREE: 0.0, BALL: 3.2, HOLD: 4.0, DEF: 2.2, SHOOT: 12.0, LAYUP: 12.0, IDLE: 0.4},
 }
 
 

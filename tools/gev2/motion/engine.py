@@ -93,6 +93,12 @@ def synth(L, q, S, path, jumps, n, fps=60, half=0.10, syaw=12, sroot=16):
         t2 = min(t + 1, n - 1)
         dy[t] = Y[t2] - Y[t] if t2 > t and seg[t2] == seg[t] else 0
         dr[t] = rot2(-Y[t], R[t2] - R[t]) if t2 > t and seg[t2] == seg[t] else 0
+    # a segment that runs into the end of its clip keeps its speed until the next one takes over
+    stop = np.zeros(n, bool)
+    stop[1:] = (np.abs(idx[1:] - idx[:-1]) < 0.45) & (seg[1:] == seg[:-1]) & ((idx[1:] >= L.last[idx[1:].astype(int)] - 0.55) | (idx[1:] <= L.first[idx[1:].astype(int)] + 0.55))
+    for t in np.where(stop)[0]:
+        if t > 1 and np.linalg.norm(dr[t - 1]) > np.linalg.norm(dr[t]):
+            dr[t], dy[t] = 0.97 * dr[t - 1], 0.97 * dy[t - 1]
     # the root and heading velocities do not jump either: the old velocity fades into the new one
     dtm = 1 / fps
     for t in j:
@@ -262,6 +268,25 @@ def athletic(rig, qc, hips, sc, drop, lean):
     return qc, hips
 
 
+def straighten(qc, lim, k=0.65):
+    """a trunk that leans further forward than `lim` (radians, per frame) is raised by a part of the excess; the arms go with it"""
+    qc = qc.copy()
+    n = len(qc)
+    up = qrot(qc[:, IX['chest']], np.broadcast_to([0, 0, 1.0], (n, 3)))
+    y = yaw_of(qc[:, IX['chest']])
+    fwd = np.stack([np.cos(y), np.sin(y)], -1)
+    a = np.arctan2((up[:, :2] * fwd).sum(-1), up[:, 2])
+    ex = gauss((np.maximum(0, a - lim) * k)[:, None], 6)[:, 0]
+    left = np.stack([-np.sin(y), np.cos(y), np.zeros(n)], -1)
+    grp = {'spine': 0.45, 'chest': 1.0, 'neck': 1.0, 'head': 0.8}
+    for i, b in enumerate(BONES):
+        r = b.split('.')[0]
+        w = grp.get(r, 1.0 if r in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb') else 0.0)
+        if w:
+            qc[:, i] = qmul(axang(left, -ex * w), qc[:, i])
+    return qc
+
+
 def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, return_dbg=False):
     """returns corrected qc, hips and the feet track (n, 2, 4)"""
     n = len(qc)
@@ -276,6 +301,7 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
     for i, s in enumerate('LR'):
         F = FS[i]
         fi, ti = IX[f'foot.{s}'], IX[f'toe.{s}']
+        fi_ = rig.index[f'foot.{s}']
         a = P[:, fi]
         qf = qc[:, fi]
         yaw, pit, rol = foot_angles(F, qf)
@@ -286,7 +312,9 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
         Bq = qf.copy(); Bp = ball.copy()
         lockP = np.full((n, 3), np.nan); lockQ = np.zeros((n, 4)); S_ = np.zeros(n)
         pitL = np.zeros(n)
-        for (b, e) in rs:
+        leg = (np.linalg.norm(rig.head[rig.index[f'shin.{s}']] - rig.head[rig.index[f'thigh.{s}']]) + np.linalg.norm(rig.head[fi_] - rig.head[rig.index[f'shin.{s}']])) * sc
+
+        def lock(b, e):
             k = np.arange(b, e)
             tc = con[b:e, i, 1]
             w = np.hanning(len(k) + 2)[1:-1] + 0.05
@@ -303,6 +331,12 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
             both = gauss(both[:, None], 1.2)[:, 0] if len(k) > 3 else both
             pp = pp * (1 - np.clip(both, 0, 1))
             pp = np.where(pp < 0, np.maximum(pp, np.radians(-28)), np.minimum(pp, np.radians(62)))
+            # toes up only at the heel strike: a standing foot is flat or on its ball
+            pp = np.where(pp < 0, pp * (1 - smooth01((np.arange(len(k)) - 5) / 8)), pp)
+            up = pp < -0.01                   # on the heel: no turn of the foot
+            if up.any() and not up.all():
+                x = np.where(~up)[0]
+                yy = np.where(up, yy[x[np.argmin(np.abs(np.arange(len(k))[:, None] - x[None]), 1)]], yy)
             fl = np.where(both > 0.5)[0]
             if len(fl):                       # heel strike: the foot lands with the yaw it will stand on
                 yy = np.where(np.arange(len(k)) < fl[0], yy[fl[0]], yy)
@@ -314,6 +348,31 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
             # flat foot: heel = anchor - L d. toe-up: the heel stays, the ball rises; heel-up: the ball stays
             heel = np.array([A[0], A[1], 0.0]) - F.L * d
             bpt = np.where((pp >= 0)[:, None], np.array([A[0], A[1], 0.0]), heel + qrot(Q, np.broadcast_to(F.ball - F.heel, (len(k), 3))))
+            # how far the pelvis would have to come down for this ankle
+            v = P[k, IX[f'thigh.{s}']] - (bpt - qrot(Q, np.broadcast_to(F.ball, (len(k), 3))))
+            r = leg * reach
+            nd = v[:, 2] - np.sqrt(np.maximum(r * r - np.minimum(np.linalg.norm(v[:, :2], axis=1), r * 0.995) ** 2, 1e-6))
+            return A, yy, pp, Q, bpt, nd
+
+        for (b, e) in rs:
+            for _ in range(5):                # a foot the body has left behind (or that lands too far ahead) is released, the pelvis is not pulled down to it
+                A, yy, pp, Q, bpt, nd = lock(b, e)
+                bad = nd > 0.055 * sc
+                if not bad.any() or e - b <= 5:
+                    break
+                g = np.where(~bad)[0]
+                if not len(g):
+                    b = e
+                    break
+                b2, e2 = b + g[0], b + g[-1] + 1
+                if (b2, e2) == (b, e) or e2 - b2 < 4:
+                    if e2 - b2 < 4:
+                        b = e
+                    break
+                b, e = b2, e2
+            if e - b < 3:
+                continue
+            k = np.arange(b, e)
             lockP[k], lockQ[k], S_[k], pitL[k] = bpt, Q, 1.0, pp
             feet[k, i, :2] = A; feet[k, i, 3] = 1.0
         # offsets: exact in stance, interpolated in swing
@@ -385,7 +444,7 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
         nt = qmul(nq, rel)
         yl, pl, rl = foot_angles(F, nq)
         flat, _ = foot_quat(F, yl, np.zeros(n), 0 * rl)
-        wt = gauss((on * smooth01((pl - np.radians(4)) / np.radians(14)))[:, None], 2.0)[:, 0]
+        wt = gauss((on * smooth01((pl + np.radians(5)) / np.radians(4)))[:, None], 2.0)[:, 0]
         nt = _mix(nt, flat, wt)
         TA.append(ank); TQ.append(nq); TT.append(nt); sup.append(on)
     # pelvis: every stance ankle must be reachable

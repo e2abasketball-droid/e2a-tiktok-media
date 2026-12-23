@@ -14,8 +14,8 @@ import numpy as np
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
-from engine import IX, athletic, fk, footlock, playback, rot2, synth  # noqa: E402
-from layers import arm_ik, cloth, copy_arm, despike, look_at, morphs, palm, smooth_arms, splice, v33_contacts  # noqa: E402
+from engine import IX, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
+from layers import arm_ik, arms_screen, cloth, copy_arm, despike, look_at, morphs, palm, smooth_arms, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
 from match import Matcher  # noqa: E402
 from mx import gauss, qconj, qmul, qrot, qz, smooth01, wrap, yaw_of  # noqa: E402
@@ -94,6 +94,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         drop = sm(q.dribble * slow * 0.085 + q.holdb * slow * 0.04 + np.where(q.dribble | q.holdb, 0, np.maximum(scr0 * 0.075, free0 * slow * 0.03)))
         lean = sm(q.dribble * slow * 0.16 + q.holdb * slow * 0.06 + np.where(q.dribble | q.holdb, 0, np.maximum(scr0 * 0.05, free0 * slow * 0.05)))
         qc, hips = athletic(rig, qc, hips, q.sc, drop, lean)
+        qc = straighten(qc, np.radians(27) + np.radians(14) * smooth01((q.speed - 1.0) / 2.5) + np.radians(6) * q.dribble)
         # ---- whole-body V3.3 windows
         p33 = base.players[pid]
         c33 = v33_contacts(rig, q.v33, p33.hips, p33.sc, p33.feet)
@@ -123,15 +124,14 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 wa = np.maximum(wa, ramp(n, f0 - 20, f0 + 6, 14)[:, None])
         two = q.holdb & (q.dist33.max(1) < 0.35)
         wa = np.maximum(wa, gauss(np.repeat(two[:, None].astype(float), 2, 1), 4))
-        slow = q.speed < 1.2
-        scr = q.screen & slow
-        wa = np.maximum(wa, gauss(np.repeat(scr[:, None].astype(float), 2, 1), 6))
         wa = np.maximum(wa, gauss(np.repeat(q.contest[:, None].astype(float), 2, 1), 5))
         for k, sgn in ((0, -1), (1, 1)):
             wa[:, k] = np.maximum(wa[:, k], gauss((q.dribble & (q.hand33 == sgn)).astype(float)[:, None], 4)[:, 0])
         wa = np.clip(np.maximum(wa, full[:, None]), 0, 1)
         for k, s in enumerate('LR'):
             qc = copy_arm(qc, q.v33, s, wa[:, k])
+        scr = gauss((q.screen & (q.speed < 1.2) & ~q.has_ball).astype(float)[:, None], 7)[:, 0] * (1 - wa.max(1))
+        qc = arms_screen(rig, qc, hips, q.sc, scr)
         # ---- ball moves with the body in the middle of a possession, exact at the events
         hold = q.has_ball
         if hold.any():

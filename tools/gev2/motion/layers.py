@@ -177,6 +177,35 @@ def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None, pole=None, wpole=N
     return qc, over * w
 
 
+def arms_screen(rig, qc, hips, sc, w):
+    """a legal screen: forearms crossed low in front of the body, elbows close to the ribs, inside the player's own cylinder"""
+    if w.max() <= 0:
+        return qc
+    n = len(qc)
+    qc = qc.copy()
+    y = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
+    fw = np.stack([np.cos(y), np.sin(y), np.zeros(n)], -1)
+    lf = np.stack([-np.sin(y), np.cos(y), np.zeros(n)], -1)
+    for s, sg in (('L', 1), ('R', -1)):
+        ua, fo, ha = (IX[f'{b}.{s}'] for b in ('upperarm', 'forearm', 'hand'))
+        P = fk(rig, qc, hips, sc)
+        mid = 0.5 * (P[:, IX['upperarm.L']] + P[:, IX['upperarm.R']])
+        tgt = mid + sc * ((0.27 if s == 'R' else 0.22) * fw - sg * 0.035 * lf + np.array([0, 0, -0.44 if s == 'R' else -0.47]))
+        tgt = P[:, ha] * (1 - w[:, None]) + tgt * w[:, None]
+        l1 = np.linalg.norm(rig.head[fo] - rig.head[ua]) * sc
+        l2 = np.linalg.norm(rig.head[ha] - rig.head[fo]) * sc
+        pole = -0.55 * fw + 0.45 * sg * lf + np.array([0, 0, -0.75])
+        old = qc[:, fo].copy()
+        (q1, q2), _, _ = limb_ik(qc[:, ua], qc[:, fo], P[:, ua], P[:, fo], P[:, ha], tgt, l1, l2, REST[f'upperarm.{s}'][1], 0.995, pole, w)
+        qc[:, ua], qc[:, fo] = q1, q2
+        # straight wrist; the fingers keep their curl
+        loc = {b: qmul(qconj(qc[:, ha]), qc[:, IX[f'{b}.{s}']]) for b in ('fingers1', 'fingers2', 'thumb')}
+        qc[:, ha] = mixc(qmul(qmul(q2, qconj(old)), qc[:, ha]), q2, w)
+        for b, r in loc.items():
+            qc[:, IX[f'{b}.{s}']] = qmul(qc[:, ha], r)
+    return qc
+
+
 def _runs(c):
     d = np.diff(np.concatenate([[0], np.asarray(c, int), [0]]))
     return zip(np.where(d == 1)[0], np.where(d == -1)[0])
