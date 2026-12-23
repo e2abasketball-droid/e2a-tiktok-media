@@ -69,7 +69,7 @@ Es un **borrador**: enseña qué planos funcionan. El montaje final lo decide un
 ### Paso 7. Efectos tácticos (0,4 s)
 ```bash
 $FX direct gev2-under fx.json --anims $GEV2_ANIM                   # propone una idea por momento; nunca más de dos gráficos a la vez
-$FX list                                                           # los 24 efectos (26 con la rama gev2/w3-tac)
+$FX list                                                           # los 26 efectos
 ```
 Ojo: este comando no lee `$GEV2_ANIM`. Sin `--anims` avisa "simple camera" y usa una cámara peor.
 
@@ -103,6 +103,7 @@ Las dos correcciones se han comprobado con figuras sencillas y con los controles
 
 ### Paso 10. Exportar
 ```bash
+node scripts/gev2-export.mjs edit.json final.mp4 --preset reel --serve $B --step 14               # antes: una de cada 14 imágenes, para mirar una hoja; después --step 2 (medio borrador); lo dibujado se aprovecha
 node scripts/gev2-export.mjs edit.json final.mp4 --preset reel --serve $B                        # tiktok, shorts, learn (16:9), square (4:5), master (ProRes)
 ```
 Un reel de 40 s son 1.200 fotogramas a 1,1 a 2,4 s: entre 22 y 48 minutos de máquina. Se puede parar y seguir. El sonido se añade en el campo `audio` del montaje (archivos que ya existen; se ajusta solo a -14 LUFS).
@@ -196,7 +197,7 @@ for f in scripts/test-gev2-cam.mts src/gev2/edit/edit.test.mts src/gev2/vfx/vfx.
 ## 7. Mensajes que asustan y qué significan
 | Mensaje | Causa | Arreglo |
 |---|---|---|
-| `holds pictures of another version of this edit` (salida 4) | cambiaste el montaje, o usaste `--plan` antes con el mismo nombre | borra `<salida>.mp4.frames` y repite |
+| `holds pictures of another version of the engine` (salida 4) | empaquetaste otra vez el proyecto, o cambió el tamaño | borra `<salida>.mp4.frames` y repite; `--keep` solo si sabes que esas imágenes siguen valiendo. Si solo cambió el montaje no hace falta nada: el exportador repite los fotogramas afectados |
 | `ENOENT ... <jugada>.anim.json` | faltan los cuerpos o el paquete es anterior | paso 4 y luego paso 5 |
 | `simple camera, cam/ not used` | falta `--anims` en el paso 7 | añade `--anims $GEV2_ANIM` |
 | `FAIL cut-contact` | el corte cae en el choque del bloqueo | corta 0,2 s antes |
@@ -207,13 +208,14 @@ for f in scripts/test-gev2-cam.mts src/gev2/edit/edit.test.mts src/gev2/vfx/vfx.
 | el programa no hace nada durante minutos | espera su turno de dibujo | normal; mira quién lo tiene con `ps aux` |
 
 ## 8. Las piezas de la noche: una orden cada una
-Cada programa escribe el montaje completo en segundos, sin dibujar. Después se sigue desde el paso 8 (`--lint`, hoja, borrador). Llegan con las ramas de la ola 3; probadas juntas en una copia con las ocho ramas (23 de diciembre, 05:57 UTC).
-| Pieza | Para qué | Dura | Orden (desde la raíz) | Rama |
-|---|---|---|---|---|
-| SIGNATURE | el reel de cada día; sirve para cualquier jugada con un final y dos acciones antes (bloqueo, ventaja, ayuda…); cómo usarlo con la próxima jugada: arriba en el propio programa | 17 s, con mate 18 s | `python3 tools/gev2/pieces/signature.py gev2-spain-dunk --out <carpeta>` | `gev2/w3-sig` |
-| CINEMATIC | un duelo contado como una película; con otra jugada sale un primer borrador | 17 s | `python3 tools/gev2/pieces/cinematic.py gev2-iso edit.json` | `gev2/w3-cine` |
-| TACTICAL | una lección; otra jugada = una entrada en `LESSON` (tres marcas y ocho textos cortos). Solo la idea, sin pregunta ni cierre: `gev2-zone23 --chain`, 7 s | 20 s | `python3 tools/gev2/pieces/tactical.py gev2-rotation --out edit.json` | `gev2/w4-tac` |
-| SHOWCASE | película interna que enseña lo que sabe hacer el motor | 55 s | `python3 tools/gev2/pieces/showcase.py edit.json` | `gev2/w3-show` |
-| ANTES / AHORA | el motor de hoy y el nuevo en el mismo recorrido; antes hay que dibujar las imágenes viejas (`python3 tools/gev2/compare.py plates`) | 24 s | `python3 tools/gev2/pieces/before_after.py edit.json` | `gev2/w3-compare` |
+Cada programa escribe el montaje completo en segundos, sin dibujar. Después se sigue desde el paso 8 (`--lint`, hoja, borrador).
+| Pieza | Para qué | Dura | Orden (desde la raíz) |
+|---|---|---|---|
+| SIGNATURE | el reel de cada día; sirve para cualquier jugada con un final y dos acciones antes (bloqueo, ventaja, ayuda…); cómo usarlo con la próxima jugada: arriba en el propio programa | 17 s, con mate 18 s | `python3 tools/gev2/pieces/signature.py gev2-spain-dunk --out <carpeta>` |
+| CINEMATIC | un duelo contado como una película; con otra jugada sale un primer borrador | 17 s | `python3 tools/gev2/pieces/cinematic.py gev2-iso edit.json` |
+| TACTICAL | una lección; otra jugada = una entrada en `LESSON` (tres marcas y ocho textos cortos). Solo la idea, sin pregunta ni cierre: `gev2-zone23 --chain`, 7 s | 20 s | `python3 tools/gev2/pieces/tactical.py gev2-rotation --out edit.json` |
+| SHOWCASE | película interna que enseña lo que sabe hacer el motor | 55 s | `python3 tools/gev2/pieces/showcase.py edit.json` |
+| ANTES / AHORA | el motor de hoy y el nuevo en el mismo recorrido, ocho capítulos; antes hay que dibujar las imágenes viejas (`python3 tools/gev2/compare.py plates`) | 32 s | `python3 tools/gev2/pieces/before_after.py edit.json` |
+| ESTILOS | el mismo instante en los once estilos, un corte cada seis golpes de la música | 34 s | `python3 tools/gev2/pieces/styles_film.py edit.json` |
 
-`tools/gev2/pieces/beatfilm.py` (rama `gev2/w3-show`) es la base para montar sobre música: se escribe en golpes de compás, no en segundos. Ninguna de estas piezas lleva voz.
+`tools/gev2/pieces/beatfilm.py` es la base para montar sobre música: se escribe en golpes de compás, no en segundos. Ninguna de estas piezas lleva voz.

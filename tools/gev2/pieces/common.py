@@ -228,3 +228,44 @@ def write(piece, out):
     plan.write_text(json.dumps(piece))
     print(node('fill', plan, out).rstrip())
     return out
+
+
+CLOCK = [(x, 0.9, z) for x in (-0.33, 0.33) for z in (4.17, 4.67)]      # corners of the shot clock over the basket (Arena.tsx)
+
+
+def seen(rig, q, aspect=9 / 16):
+    """where a point of the hall (m) lies in the picture of an orbit camera: shares from the left and from the top edge; None behind the camera"""
+    yaw, pitch, half = math.radians(rig['yaw']), math.radians(rig['pitch']), math.tan(math.radians(rig['fov'] / 2))
+    look = (math.sin(yaw) * math.sin(pitch), -math.cos(yaw) * math.sin(pitch), -math.cos(pitch))
+    right = (look[1], -look[0], 0.0)
+    n = math.hypot(*right)
+    right = [c / n for c in right]
+    up = (right[1] * look[2], -right[0] * look[2], right[0] * look[1] - right[1] * look[0])
+    d = [a - b + rig['dist'] * c for a, b, c in zip(q, rig['target'], look)]
+    deep, u, v = (sum(a * b for a, b in zip(d, e)) for e in (look, right, up))
+    return None if deep < 0.1 else (0.5 + u / deep / half / aspect / 2, 0.5 - v / deep / half / 2)
+
+
+def clock_whole(E, most=0.12):
+    """a shot whose upper edge cuts through the shot clock from beginning to end looks like a mistake: the lens gets longer, 1 % at a time, until the clock is outside. The players get larger, the
+    middle of the picture stays. Says what it changed"""
+    said = []
+    for i, s in enumerate(E['shots']):
+        rigs = [k['rig'] for k in s.get('camera', []) if k['rig'].get('type') == 'orbit' and isinstance(k['rig']['target'], list)]
+
+        def cut(k):
+            """shares of the keys in which the edge goes through the clock, with a lens that is k longer"""
+            n = 0
+            for r in rigs:
+                c = [seen({**r, 'fov': 2 * math.degrees(math.atan(math.tan(math.radians(r['fov'] / 2)) * (1 - k)))}, q) for q in CLOCK]
+                if all(c) and max(x for x, _ in c) > 0 and min(x for x, _ in c) < 1:
+                    n += min(y for _, y in c) < 0 < max(y for _, y in c)
+            return n / max(1, len(rigs))
+        if s.get('still') or cut(0) < 1:
+            continue
+        k = next((q / 100 for q in range(1, round(most * 100) + 1) if not cut(q / 100)), None)
+        if k:
+            for r in rigs:
+                r['fov'] = round(2 * math.degrees(math.atan(math.tan(math.radians(r['fov'] / 2)) * (1 - k))), 3)
+        said.append(f'shot {i}: the edge cut the shot clock, ' + (f'lens {k:.0%} longer' if k else f'more than {most:.0%} would be needed, left alone'))
+    return said

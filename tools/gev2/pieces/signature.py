@@ -36,7 +36,7 @@ import pathlib
 import subprocess
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))      # tools/: `common` and `states` by their full names, the Lab has them too
-from gev2.pieces.common import R, Play, keys, node, sound, write, writes_at  # noqa: E402
+from gev2.pieces.common import R, Play, clock_whole, keys, node, sound, write, writes_at  # noqa: E402
 
 BEAT = 0.5
 FPS = 30
@@ -234,6 +234,7 @@ if __name__ == '__main__':
     out = write(piece, pathlib.Path(o.out) / f'signature-{o.play}.json')
     piece = json.loads(out.read_text())
     print(f'the word stands {word_behind(piece, play)} m behind the farthest player')
+    print('\n'.join(clock_whole(piece)) or 'no shot cuts the shot clock')
     out.write_text(json.dumps(piece))
     print(node('check', out).rstrip())
     if o.figures:

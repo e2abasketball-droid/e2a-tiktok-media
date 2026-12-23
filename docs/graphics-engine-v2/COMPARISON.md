@@ -187,7 +187,7 @@ All of them are built again from one command each, into `/tmp/gev2/out/compare/`
 | effects | ball in the air, screen contact, free player, attention | `... sheet effects` |
 | type | the promise, chapter, a player, the floor | `... sheet type` |
 
-The moving comparison is `tools/gev2/pieces/before_after.py` (23.6 s, six chapters). Its old half are pictures of the old engine on the same time map and the
+The moving comparison is `tools/gev2/pieces/before_after.py` (31.5 s, eight chapters). Its old half are pictures of the old engine on the same time map and the
 same camera keys (`python3 tools/gev2/compare.py plates`), so the change in the middle of a chapter runs on without a jump.
 `python3 -m pytest -q tools/tests/test_gev2_before_after.py` checks exactly that.
 

@@ -11,7 +11,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'gev2/pieces'))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))      # tools/: `common` and `states` by their full names, the Lab has them too
-from gev2.pieces.common import PLAYS, Play, R  # noqa: E402
+from gev2.pieces.common import CLOCK, PLAYS, Play, R, clock_whole, seen  # noqa: E402
 from signature import BEAT, FPS, PIECE, SWEEP, build, row_of, word_behind  # noqa: E402
 
 IDS = [i for i in sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json')) if Play(i).read()]      # the recipe needs a read
@@ -104,6 +104,19 @@ class Recipe(unittest.TestCase):
         front = cut(0)
         self.assertGreater(word_behind(front, p), 1.0)
         self.assertEqual(front['shots'][0]['fx'][0]['args']['at'], [0, -2.78])
+
+    def test_the_edge_never_cuts_the_shot_clock(self):
+        """the camera of the first tactical shot before the correction: the clock was cut from beginning to end. A clock that is whole, outside or only passes through the edge is left alone"""
+        rig = {'type': 'orbit', 'target': [-0.14, 7.99, 0.87], 'dist': 10.07, 'pitch': 72.4, 'yaw': 18, 'fov': 38}
+        shot = lambda *rigs: {'camera': [{'at': i, 'rig': dict(r)} for i, r in enumerate(rigs)]}      # noqa: E731
+        higher, farther = {**rig, 'target': [-0.14, 7.99, 0.2]}, {**rig, 'dist': 13}
+        E = {'shots': [shot(rig, rig), shot(higher), shot(farther), shot(rig, farther)]}
+        said = clock_whole(E)
+        self.assertEqual(len(said), 1)
+        self.assertLess(E['shots'][0]['camera'][0]['rig']['fov'], 37.5)
+        self.assertLess(max(seen(E['shots'][0]['camera'][0]['rig'], q)[1] for q in CLOCK), 0)
+        self.assertEqual([s['camera'][0]['rig']['fov'] for s in E['shots'][1:]], [38, 38, 38])
+        self.assertEqual(clock_whole(E), [])
 
     def test_words(self):
         for pid, E, p in self.each():

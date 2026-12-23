@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Numbers of both engines on the same five plays, for docs/graphics-engine-v2/COMPARISON.md. No render, no lock (the picture part reads finished cells), except `cost`.
+"""Numbers of both engines on the same five plays, for docs/graphics-engine-v2/COMPARISON.md. No render, no lock (the picture part reads finished cells), except `cost` and `tiers`.
 
   python3 tools/gev2/compare_numbers.py bodies [--old DIR] [--new DIR]     feet, bodies, ball: slide.py, behaviour.py, ball/validate.py on the baked motion of both engines
   python3 tools/gev2/compare_numbers.py framing                            old automatic framing (its two rules) against the smart camera in 15 shots (gev2-cam.mts check)
   python3 tools/gev2/compare_numbers.py pictures [cell ...]                contrast of the teams and the ball against the floor, crushed and blown pixels, lines and digits at 360 px
   python3 tools/gev2/compare_numbers.py cost                               seconds per frame of the same moving picture, both engines in one hold of the render lock
+  python3 tools/gev2/compare_numbers.py tiers                              the same picture, old engine and the three tiers of the new one: seconds, memory, size of the file (four holds, 2 to 3 min)
   options: --json out.json
 
 Old motion = V3.3 as the last reels render it: scripts/gev2-bake-v33.mts run on the production branch (DIR/<play>.v33.anim.json, default /tmp/gev2/anim-oldprod).
 The judges were written while the new engine was built; they measure any file with the same rules and labels in a file are not trusted."""
-import argparse, json, math, os, pathlib, shutil, subprocess, sys, tempfile
+import argparse, json, math, os, pathlib, shutil, subprocess, sys, tempfile, time
 
 import numpy as np
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import compare as K  # noqa: E402
@@ -113,7 +115,6 @@ LIMBS = (('head', 'chest', 0.2), ('chest', 'pelvis', 0.27), ('hipL', 'knL', 0.17
 
 
 def picture_numbers(engine, x, file):
-    from PIL import Image, ImageDraw
     im = K.picture(file, engine)
     out = {}
     a = np.asarray(im)
@@ -206,9 +207,57 @@ def cost(serve, n=14):
     return {e: l for e, l in zip(('old', 'new'), lines)} | {'load': f'{load:.1f} jobs waiting for 4 cores'}
 
 
+def pss(root):
+    """MB of memory of a process and all its children (shared pages counted once)"""
+    kids, total = {}, 0
+    for d in os.listdir('/proc'):
+        if d.isdigit():
+            try:
+                kids.setdefault(int(pathlib.Path(f'/proc/{d}/stat').read_text().rsplit(')', 1)[1].split()[1]), []).append(int(d))
+            except (OSError, IndexError):
+                pass
+    row = [root]
+    for k in row:
+        row += kids.get(k, [])
+        try:
+            total += next(int(l.split()[1]) for l in pathlib.Path(f'/proc/{k}/smaps_rollup').read_text().splitlines() if l.startswith('Pss:'))
+        except (OSError, StopIteration):
+            pass
+    return total / 1024
+
+
+# name -> engine, tier, scale of the finished picture, frames that are timed
+TIERS = {'old': (None, 1, 14), 'DEVELOPMENT': ('DEVELOPMENT', 0.5, 14), 'PRODUCTION': ('PRODUCTION', 1, 14), 'CINEMATIC_GL': ('CINEMATIC_GL', 1, 4)}
+
+
+def tiers(serve):
+    """what a second of video costs: seconds per frame, seconds to the first picture, peak memory of browser and node, MB per second of the finished file (settings of the `reel` preset)"""
+    reel, out = json.loads((K.T / 'src/gev2/edit/presets.json').read_text())['reel'], {}
+    for name, (tier, scale, n) in TIERS.items():
+        p, tmp = K.path('players'), pathlib.Path(tempfile.mkdtemp(dir=K.OUT))
+        props = {'shots': [K.new_spec(dict(p, seconds=2.0)) | {'tier': tier}], 'fps': 30, 'width': 1080, 'height': 1920} if tier else K.old_episode([{'play': p['play'], 'seconds': 2.0, 'time': p['time'], 'camera': p['camera']}])
+        job = tmp / 'job.json'
+        job.write_text(json.dumps({'serveUrl': serve if tier else K.OLD, 'comp': 'Gev2Clip' if tier else 'Tactical3D', 'props': props, 'dir': str(tmp), 'ext': 'jpg', 'frames': 'jpeg', 'scale': scale, 'budget': 80,
+                                   'pick': {20 + i: str(tmp / f'{i:03d}.jpg') for i in range(n)}}))
+        run = subprocess.Popen([str(K.R / 'tools/gev2/lock.sh'), 'node', 'scripts/gev2-export.mjs', '--worker', str(job)], cwd=K.T, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        top = 0
+        while run.poll() is None:
+            top = max(top, pss(run.pid))
+            time.sleep(0.5)
+        line = next(l for l in run.stdout.read().splitlines() if 's/frame' in l)
+        each, hold = float(line.split(': ')[1].split(' ')[0]), float(line.split('hold ')[1].split(' ')[0])
+        film = tmp / 'x.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-framerate', '30', '-i', str(tmp / '%03d.jpg'), '-c:v', 'libx264', '-preset', reel['x264'], '-crf', str(reel['crf']), '-pix_fmt', 'yuv420p', str(film)], check=True)
+        w, h = Image.open(tmp / '000.jpg').size
+        out[name] = {'size': f'{w}x{h}', 's_per_frame': each, 'start_s': round(hold - each * (n - 1), 1), 'memory_MB': round(top), 'MB_per_s': round(film.stat().st_size / 1e6 / (n / 30), 2), 'load': round(os.getloadavg()[0], 1)}
+        print(name, out[name], flush=True)
+        shutil.rmtree(tmp)
+    return out
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('cmd', choices=['bodies', 'framing', 'pictures', 'cost']), a.add_argument('names', nargs='*'), a.add_argument('--old', default=str(OLD_ANIM)), a.add_argument('--new', default=str(K.ANIM)), a.add_argument('--json'), a.add_argument('--serve', default='/tmp/gev2/bundle/compare')
+    a.add_argument('cmd', choices=['bodies', 'framing', 'pictures', 'cost', 'tiers']), a.add_argument('names', nargs='*'), a.add_argument('--old', default=str(OLD_ANIM)), a.add_argument('--new', default=str(K.ANIM)), a.add_argument('--json'), a.add_argument('--serve', default='/tmp/gev2/bundle/compare')
     a = a.parse_args()
     f1 = lambda v: '-' if v is None else f'{v:.1f}'      # noqa: E731
     if a.cmd == 'bodies':
@@ -218,6 +267,8 @@ def main():
     elif a.cmd == 'cost':
         R = cost(a.serve)
         print('\n'.join(f'{k}: {v}' for k, v in R.items()))
+    elif a.cmd == 'tiers':
+        R = tiers(a.serve)
     elif a.cmd == 'framing':
         R, S = framing(), {}
         for r in R:
