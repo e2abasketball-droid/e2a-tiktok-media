@@ -289,7 +289,8 @@
    "material": "E2A_shoe_lining"
   },
   "E2A_ShoeTongue": {
-   "material": "E2A_shoe_tongue"
+   "material": "E2A_shoe",
+   "note": "tongue with label, padded collar, pull tab"
   },
   "E2A_ShoeLaces": {
    "material": "E2A_shoe_lace"
@@ -810,36 +811,6 @@
      "clearcoat": 0.35,
      "clearcoatRoughness": 0.25,
      "specularIntensity": 0.7
-    }
-   }
-  },
-  "E2A_shoe_tongue": {
-   "three": "MeshPhysicalMaterial",
-   "vertexColors": true,
-   "side": "DoubleSide",
-   "maps": {},
-   "color": "kit.shoe",
-   "finish": {
-    "stylised": {
-     "metalness": 0.0,
-     "roughness": 0.92,
-     "sheen": 0.35,
-     "sheenRoughness": 0.8,
-     "specularIntensity": 0.25
-    },
-    "semi": {
-     "metalness": 0.0,
-     "roughness": 0.86,
-     "sheen": 0.28,
-     "sheenRoughness": 0.7,
-     "specularIntensity": 0.22
-    },
-    "realistic": {
-     "metalness": 0.0,
-     "roughness": 0.78,
-     "sheen": 0.45,
-     "sheenRoughness": 0.55,
-     "specularIntensity": 0.35
     }
    }
   },

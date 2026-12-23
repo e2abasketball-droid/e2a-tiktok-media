@@ -139,13 +139,15 @@ def skin():
     head = (reg == 0) & m
     hsd = np.full((H, W), -1.0); hsd[head] = AP.hair_sd(P[head])
     hsd = np.where(head, hsd, -1)
-    crisp = smo((hsd + 0.0012) / 0.0045)
+    e1_, e2_ = gf(rng.normal(0, 1, (H, W)), 1.6), gf(rng.normal(0, 1, (H, W)), 5)
+    ragged = hsd + 0.0011 * e1_ / e1_.std() + 0.0012 * e2_ / e2_.std()                # hair ends one by one, not at a stencil
+    crisp = smo((ragged + 0.0022) / 0.0080)
     top = smo((z - (1.988 + 0.022 * smo((y + 0.04) / 0.12))) / 0.040)            # low fade: skin at the ears, full density 4 cm above
     lowf = smo((z - 1.965) / 0.05)
     strands = np.clip(0.5 + 0.55 * (gf(rng.normal(0, 1, (H, W)), 1.0) * 2.2), 0, 1)
     dens = {'fade': crisp * (0.06 + 0.94 * top), 'buzz': crisp * (0.35 + 0.65 * lowf) * 0.86, 'curls': crisp * (0.10 + 0.90 * top), 'afro': crisp * (0.25 + 0.75 * lowf), 'twists': crisp * (0.05 + 0.95 * top)}
     # crop, bun = straight hair pulled or cut close; high top = skin fade; shaved = shadow only; cornrows = braids from the forehead to the nape
-    dens['crop'] = crisp * (0.30 + 0.70 * lowf); dens['bun'] = crisp * (0.55 + 0.45 * lowf); dens['hightop'] = crisp * smo((z - (2.006 + 0.014 * smo((y + 0.04) / 0.12))) / 0.028); dens['shaved'] = 0.26 * crisp * (0.4 + 0.6 * lowf)
+    dens['crop'] = crisp * (0.30 + 0.70 * lowf); dens['bun'] = crisp * (0.55 + 0.45 * lowf); dens['hightop'] = crisp * smo((z - (2.006 + 0.014 * smo((y + 0.04) / 0.12))) / 0.028); dens['shaved'] = 0.24 * smo((ragged + 0.010) / 0.026) * (0.4 + 0.6 * lowf)
     ang = np.arctan2(x, np.maximum(z - 1.965, 0.004)); row = np.abs(((ang / 0.235 + 0.5) % 1) - 0.5) * 2                        # distance from the parting
     plait = 0.82 + 0.18 * np.cos((y + 0.0025 * np.sin(ang * 26)) * 2 * np.pi / 0.0085 + np.sign(np.sin(ang / 0.235 * np.pi)) * row * 1.6)
     dens['cornrows'] = crisp * (0.35 + 0.65 * lowf) * np.clip((1 - smo((row - 0.70) / 0.22)) * plait + 0.10, 0, 1)
@@ -183,6 +185,13 @@ def skin():
         ratio = src / ref_
         flat = np.clip(np.maximum(hidden.astype(float), np.where(head, np.maximum(smo((hsd + 0.012) / 0.010), smo((y + 0.045) / 0.06) * smo((z - 1.80) / 0.05)), np.where(reg == 1, smo((y + 0.045) / 0.06), 0))), 0, 1)     # scalp (wider at the nape: the source has long hair painted there) and covered skin
         flat = gf(flat, 5)[..., None]
+        # the source is painted with its own short hair at the temples and behind the ears: outside of our hairline that reads as dirt.
+        # There the skin takes the soft tone of the face around it
+        ear_ = (np.abs(x) > 0.0800) & (((y + 0.053) / 0.0185) ** 2 + ((z - 1.950) / 0.034) ** 2 < 1)
+        side = gf(np.where(head & ~ear_, smo((y + 0.130) / 0.020) * smo((z - 1.922 + 0.030 * smo((y + 0.045) / 0.02)) / 0.022), 0), 4)[..., None]
+        ok_ = (head & (hsd < -0.010) & (y < -0.05) & (lum(ratio) > 0.80)).astype(float); so = gf(ok_, 40)[..., None]
+        soft = (gf(ratio * ok_[..., None], (40, 40, 0)) + 0.02) / (so + 0.02)
+        ratio = ratio * (1 - side) + side * soft
         ratio = ratio * (1 - flat) + flat
         g = 0.80 if tone >= 4 else 0.92
         r = np.clip(ratio, 0.25, 2.6) ** g

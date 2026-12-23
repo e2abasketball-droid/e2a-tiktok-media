@@ -9,9 +9,9 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../template'), [out, bare, from] = process.argv.slice(2);
 const {build} = createRequire(`${root}/package.json`)('esbuild');
 fs.mkdirSync(out, {recursive: true});
-await build({nodePaths: [`${root}/node_modules`], stdin: {contents: bare ? "export * from './src/gev2/Athlete.tsx'; export * as THREE from 'three';" : "export * from './src/gev2/Athlete.tsx'; export {KITS} from './src/gev2/kits.ts'; export {CAST} from './src/gev2/cast.ts'; export * as THREE from 'three'; export {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';", resolveDir: from ?? root},
+await build({nodePaths: [`${root}/node_modules`], stdin: {contents: bare ? "export * from './src/gev2/Athlete.tsx'; export * as THREE from 'three';" : "export * from './src/gev2/Athlete.tsx'; export {KITS} from './src/gev2/kits.ts'; export {CAST} from './src/gev2/cast.ts'; export {Arena, ARENAS} from './src/gev2/Arena.tsx'; export {Court} from './src/gev2/Court.tsx'; export {STYLES} from './src/gev2/styles.ts'; export * as THREE from 'three'; export {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';", resolveDir: from ?? root},
   bundle: true, format: 'esm', platform: 'node', outfile: `${out}/bundle.mjs`, logLevel: 'error', banner: {js: "import {createRequire} from 'node:module'; const require = createRequire(import.meta.url);"}});
-const canvas = () => ({width: 64, height: 64, style: {}, addEventListener() {}, removeEventListener() {}, getContext: () => new Proxy({}, {get: () => () => ({}), set: () => true})});
+const canvas = () => ({width: 64, height: 64, style: {}, addEventListener() {}, removeEventListener() {}, getContext: () => new Proxy({}, {get: (_, k) => (k === 'measureText' ? () => ({width: 32}) : () => ({addColorStop() {}, data: new Uint8ClampedArray(4 * 64 * 64)})), set: () => true})});
 globalThis.document ??= {createElement: canvas, createElementNS: canvas};
 globalThis.self ??= globalThis;
 const H = await import(pathToFileURL(`${out}/bundle.mjs`).href), T = H.THREE;
@@ -70,4 +70,11 @@ if (bare) {
   const n = sources.length;
   renderer.compile(stage(a.obj), new T.PerspectiveCamera());
   for (let i = n; i < sources.length; i++) fs.writeFileSync(`${out}/${String(i >> 1).padStart(3, '0')}_${finish}_${k}.${sources[i][0]}`, sources[i][1]);
+}
+// the floor, the stands and the people of the house: every program of an arena with a crowd
+if (!bare) {
+  const n = sources.length, a = new H.Arena(H.ARENAS.homeCourt, {crowdLight: 0.5, beams: 0, beamColor: '#ffffff', density: 0.3, focus: [0, 5]});
+  a.group.add(new H.Court(H.STYLES.signatureV2.court, {c: [0, 5], r0: 6, r1: 12, min: 0.4}).mesh);
+  renderer.compile(stage(a.group), new T.PerspectiveCamera());
+  for (let i = n; i < sources.length; i++) fs.writeFileSync(`${out}/${String(i >> 1).padStart(3, '0')}_arena.${sources[i][0]}`, sources[i][1]);
 }

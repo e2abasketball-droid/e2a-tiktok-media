@@ -494,9 +494,10 @@ def clip_tris(T, n, s):
     return np.array(out), S
 
 
-def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off, bump=None):
+def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off, bump=None, size=(0.3, 0.3)):
     """compression sleeve: the skin itself, a few mm out, same weights and correctives, so it fits in every pose;
-    `cuts` = scalar fields, the piece ends in a clean line where one of them is 0"""
+    `cuts` = scalar fields, the piece ends in a clean line where one of them is 0 (size = metres per unit: v of the UV = distance to the edge / 5 cm,
+    the engine draws the hem with it)"""
     F = b.F[mask[b.F].all(1)]
     used = np.unique(F); mp = -np.ones(NBODY, int); mp[used] = np.arange(len(used)); T = tris_of(mp[F])
     S = sp.identity(len(used), format='csr')
@@ -510,7 +511,7 @@ def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off, bump=None):
         o = o + S @ bump[used]
     P = S @ V[used] + (S @ Nb[used]) * o[:, None]
     C = {k: S @ d[used] for k, d in corr.items()}
-    return Part(name, 'E2A_accessory', P, T, np.tile([0.5 / 14, 0.0], (len(P), 1)), S @ W[used], {k: d for k, d in C.items() if np.abs(d).max() > 2e-4}, optional=True)
+    return Part(name, 'E2A_accessory', P, T, np.stack([np.full(len(P), 0.5 / 14), S @ np.min([c[used] * k_ for c, k_ in zip(cuts, size)], 0) / 0.05], 1), S @ W[used], {k: d for k, d in C.items() if np.abs(d).max() > 2e-4}, optional=True)
 
 
 BAND = dict(n=(0, 0.13, 1.0), c=(0, -0.035, 2.0225), half=0.019)
@@ -560,6 +561,9 @@ def glasses(b, ref, V, faces, V_all=None):
                 p0, p1 = o + k * m + i, o + k * m + (i + 1) % m; q0, q1 = o + ((k + 1) % 4) * m + i, o + ((k + 1) % 4) * m + (i + 1) % m
                 TF.extend([(p0, p1, q1), (p0, q1, q0)])
     yf = lambda x: -0.1775 + 5.4 * x ** 2
+    skin_ = b.F[np.isin(b.F, region_ids(b, [0])).all(1)]
+    reach = np.max([V] + [V + d for d in faces.values()], 0) * (V[:, :1] > 0) + np.min([V] + [V + d for d in faces.values()], 0) * (V[:, :1] <= 0)
+    bt = BVHTree.FromPolygons([Vector((a_, y_, z_)) for a_, (_, y_, z_) in zip(reach[:, 0], V)], skin_.tolist())      # widest temple of all face recipes
     for sg in (1, -1):
         a = np.arange(26) * 2 * np.pi / 26; ce, se = np.cos(a), np.sin(a)
         X = sg * (0.0345 + 0.0275 * np.sign(ce) * np.abs(ce) ** 0.72); Z = 1.9765 + 0.0195 * np.sign(se) * np.abs(se) ** 0.72 - 0.004 * (np.abs(X) - 0.034) / 0.027 * (se < 0)
@@ -567,7 +571,13 @@ def glasses(b, ref, V, faces, V_all=None):
         tube(ring, 0.0022, 0.0021, True)
         o = sum(len(q) for q in PL); mid = np.array([sg * 0.0345, yf(0.0345), 1.9765]) + dz
         PL.append(np.vstack([ring, mid])); TL += [(o + i, o + (i + 1) % 26, o + 26) if sg > 0 else (o + (i + 1) % 26, o + i, o + 26) for i in range(26)]
-        tube(np.array([[sg * 0.0615, yf(0.0615) + 0.001, 1.979], [sg * 0.0705, -0.142, 1.981], [sg * 0.0765, -0.120, 1.985], [sg * 0.0815, -0.095, 1.990]]) + dz, 0.0016, 0.0050, False)
+        arm = np.array([[0.0615, yf(0.0615) + 0.001, 1.979], [0.0705, -0.142, 1.981], [0.0765, -0.120, 1.985], [0.0815, -0.095, 1.990]]); q_ = np.linspace(0, 3, 13)
+        arm = np.stack([np.interp(q_, range(4), arm[:, k]) for k in range(3)], 1) * [sg, 1, 1] + dz
+        for p_ in arm[2:]:                                     # no head is as narrow as the frame: the arm lies on the temple of this one, in every face
+            h_ = bt.ray_cast(Vector((sg * 0.2, p_[1], p_[2])), Vector((-sg, 0, 0)), 0.2)
+            if h_[0] is not None:
+                p_[0] = sg * max(abs(p_[0]), abs(h_[0][0]) + 0.0042)
+        tube(arm, 0.0016, 0.0046, False)
     tube(np.array([[x, yf(x) - 0.0006, 1.9815 + 0.002 * (1 - (x / 0.0085) ** 2)] for x in (-0.0085, -0.004, 0, 0.004, 0.0085)]) + dz, 0.0020, 0.0024, False)
     H = np.zeros((NBODY, 27)); H[:, BI['head']] = 1
     n = np.array([0, -0.25, 1.0]); n /= np.linalg.norm(n); c = np.array([0, -0.05, 2.002]) + dz
@@ -597,14 +607,14 @@ def extras(prof, b, ref, t, V, Nb, W, corr, faces):
     for s_ in 'LR':
         mine = (V[:, 0] > 0) if s_ == 'L' else (V[:, 0] < 0)
         w, e, sh = J[f'wrist.{s_}____head'], J[f'lowerarm01.{s_}____head'], J[f'upperarm01.{s_}____head']
-        out.append(skin_layer(f'E2A_ArmSleeve_{s_}', b, V, Nb, W, corr, mine & np.isin(r, [4, 5, 255]) & (V[:, 2] > 0.9) & (fr(w, e) > -0.15) & (fr(e, sh) < 0.70), [fr(w, e) - 0.10, 0.46 - fr(e, sh)], 0.0030))
+        out.append(skin_layer(f'E2A_ArmSleeve_{s_}', b, V, Nb, W, corr, mine & np.isin(r, [4, 5, 255]) & (V[:, 2] > 0.9) & (fr(w, e) > -0.15) & (fr(e, sh) < 0.70), [fr(w, e) - 0.10, 0.46 - fr(e, sh)], 0.0030, size=(np.linalg.norm(e - w), np.linalg.norm(sh - e))))
         k, hp, an = J[f'lowerleg01.{s_}____head'], J[f'upperleg01.{s_}____head'], J[f'foot.{s_}____head']
         leg = mine & np.isin(r, [7, 8, 255]) & (V[:, 2] < 0.9) & (fr(k, an) < 0.45) & (fr(k, hp) < 0.45)
-        out.append(skin_layer(f'E2A_KneeSleeve_{s_}', b, V, Nb, W, corr, leg, [0.24 - fr(k, an), 0.24 - fr(k, hp)], 0.0034))
+        out.append(skin_layer(f'E2A_KneeSleeve_{s_}', b, V, Nb, W, corr, leg, [0.24 - fr(k, an), 0.24 - fr(k, hp)], 0.0034, size=(np.linalg.norm(an - k), np.linalg.norm(hp - k))))
         # padded knee: a cushion of three ribs over the kneecap
         q = V - k; q = q - np.outer(q @ (hp - k), hp - k) / ((hp - k) @ (hp - k)); a_ = np.arctan2(np.abs(q[:, 0]), -q[:, 1]); h_ = (V[:, 2] - k[2] - 0.012) / 0.072
         cush = smo((1 - np.abs(h_) ** 3 - (a_ / 1.05) ** 4) / 0.35) * (0.0105 + 0.0022 * np.cos(h_ * 3 * np.pi))
-        out.append(skin_layer(f'E2A_KneePad_{s_}', b, V, Nb, W, corr, leg, [0.21 - fr(k, an), 0.20 - fr(k, hp)], 0.0036, cush))
+        out.append(skin_layer(f'E2A_KneePad_{s_}', b, V, Nb, W, corr, leg, [0.21 - fr(k, an), 0.20 - fr(k, hp)], 0.0036, cush, (np.linalg.norm(an - k), np.linalg.norm(hp - k))))
     for st in STYLES:
         if st != DEFAULT[prof]['hair']:
             p = hair(st, b, ref, t, V, Nb, faces, '0')[0]

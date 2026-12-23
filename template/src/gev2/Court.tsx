@@ -110,7 +110,7 @@ const wordTexture = (text: string) => {
 
 const FRAG_PARS = /* glsl */ `
   #define LAMPS ${LAMPS}
-  varying vec3 vWP;
+  varying vec3 vWP; varying float vLogo;
   uniform sampler2D uWood, uLogo, uWord, uProj, uRefl, uMotto;
   uniform vec3 uInlayC; uniform vec4 uIdent;   // inlay, motto, seams, stain
   uniform vec4 uLamp[LAMPS];                   // lamp groups in the roof: play x, y, height, strength
@@ -185,7 +185,7 @@ const FRAG_COLOR = /* glsl */ `
   // ---- logo decals
   if (uLogoK.z > 0.0) {
     vec2 q = 0.5 - vec2(P.x, P.y - 14.0) / vec2(uLogoK.x, uLogoK.x / uLogoK.w);   // readable from behind half court
-    if (uLogoK.x > 0.0 && q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) { vec4 l = texture2D(uLogo, q); C = mix(C, l.rgb * grainThrough, l.a * uLogoK.z); }
+    if (uLogoK.x > 0.0 && q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) { vec4 l = texture2D(uLogo, q); C = mix(C, l.rgb * grainThrough, l.a * uLogoK.z * vLogo); }
     q = 0.5 - vec2(P.x, yN - 3.75) / vec2(uLogoK.y, uLogoK.y / uLogoK.w);
     if (uLogoK.y > 0.0 && P.y < 14.0 && q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) { vec4 l = texture2D(uLogo, q); C = mix(C, l.rgb * grainThrough, l.a * uLogoK.z); }
   }
@@ -299,7 +299,13 @@ export class Court {
     };
     const m = patch(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.4, metalness: 0}), 'court', (sh) => {
       Object.assign(sh.uniforms, this.u);
-      sh.vertexShader = rep('varying vec3 vWP;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n vWP = (modelMatrix * vec4(position, 1.0)).xyz;');
+      sh.vertexShader = rep('varying vec3 vWP; varying float vLogo; uniform vec4 uLogoK;\n' + sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
+        vWP = (modelMatrix * vec4(position, 1.0)).xyz;
+        vLogo = 1.0;                                              // a centre logo cut by the edge of the picture goes quiet; it comes back as soon as all of it is in
+        for (int i = 0; i < 4 && uLogoK.x > 0.0; i++) {
+          vec4 c = projectionMatrix * viewMatrix * vec4(uLogoK.x * (i < 2 ? 0.5 : -0.5), 0.0, uLogoK.x / uLogoK.w * (i % 2 == 0 ? 0.5 : -0.5) - 14.0, 1.0);
+          vLogo = min(vLogo, 1.0 - 0.62 * smoothstep(0.93, 1.04, c.w > 0.0 ? max(abs(c.x), abs(c.y)) / c.w : 2.0));
+        }`);
       let f = NOISE + FRAG_PARS + sh.fragmentShader;
       f = rep(f, '#include <map_fragment>', FRAG_COLOR);
       f = rep(f, '#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(woodRough, 0.05, 1.0);');

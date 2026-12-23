@@ -20,7 +20,7 @@ def material(name, ctx, prim):
     tone = ctx.get('tone', 5)
     p_ = lambda n: os.path.join(TEX, n)
     has = lambda n: os.path.exists(p_(n))
-    col = {'E2A_trim': K['trim'], 'E2A_trim_waist': K['shorts'], 'E2A_sock': K['sock'], 'E2A_shoe_lining': K['lining'], 'E2A_shoe_tongue': K['shoe'], 'E2A_shoe_lace': K['lace'], 'E2A_sole_mid': K['mid'], 'E2A_sole': K['sole'],
+    col = {'E2A_trim': K['trim'], 'E2A_trim_waist': K['shorts'], 'E2A_sock': K['sock'], 'E2A_shoe_lining': K['lining'], 'E2A_shoe_lace': K['lace'], 'E2A_sole_mid': K['mid'], 'E2A_sole': K['sole'],
            'E2A_hair': K4.HAIRCOL.get(tone, '#0D0A09'), 'E2A_accessory': K['trim'], 'E2A_skin': K4.TONES[tone], 'E2A_jersey': K['jersey'], 'E2A_shorts': K['shorts'], 'E2A_shoe': K['shoe'], 'E2A_eye': '#2E1F16'}.get(name, '#888888')
     m, b = principled(f'{name}.{ctx["uid"]}', col, p['roughness'] if name != 'E2A_skin' else 0.55)
     nt = m.node_tree; L = nt.links

@@ -82,7 +82,9 @@ class Body:
             self.sets.append({**X, 'prims': [p for p in X['prims'] if p['node'] in pl['extras'] or p['name'] in pl['extras']]})
         self.rig = AN.Rig(path(pl['rig']))
         self.hem = hem_attributes(path(pl['glb']))
-        self.face = (pl.get('character') or {}).get('face')
+        self.face = (pl.get('character') or {}).get('face') or {}                     # one recipe or a mix {recipe: weight}, as in cast.ts
+        self.face = self.face if isinstance(self.face, dict) else {self.face: 1.0}
+        self.band = 'E2A_Headband' in (pl['extras'] or [])                             # hair lies flat under the headband
         self.parts = [p for s in self.sets for p in s['prims']]
 
     def state(self, t):
@@ -92,8 +94,9 @@ class Body:
         u = f - i
         mix = lambda x: x[i] * (1 - u) + x[i + 1] * u
         morph = {k: float(mix(a.morph[j])) for j, k in enumerate(a.morph_names)}
-        if self.face:
-            morph[self.face] = 1.0
+        morph.update({(k if k.startswith('face.') else f'face.{k}'): w for k, w in self.face.items()})
+        if self.band:
+            morph['band'] = 1.0
         return slerp(a.q[i], a.q[i + 1], u), mix(a.hips), morph, mix(a.cloth)
 
     def pose(self, t):

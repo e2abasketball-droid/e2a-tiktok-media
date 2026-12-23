@@ -11,7 +11,7 @@ cat > "$D/README.txt.new-$$" <<'T'
 E2A athletes "A4" (Graphics Engine V2). Usable set, refreshed by tools/gev2/athletes/publish.sh. Details: docs/graphics-engine-v2/ATHLETES_V2.md
 
 FILES (profile = base | escolta | alero | ala-pivot | pivot)
-  a4_<profile>.glb        full athlete (about 26k triangles, 1100 per hand), textures by relative path tex/...
+  a4_<profile>.glb        full athlete (25k to 28k triangles, 1100 per hand), textures by relative path tex/...
   a4_<profile>_lod1.glb   distant player (about 7k triangles, 500 per hand), same materials, bones, UVs, morphs
   a4_<profile>_extras.glb optional meshes on the same skeleton: Headband, Glasses + GlassesLens, Wristband_L/R, ArmSleeve_L/R, KneeSleeve_L/R,
                           KneePad_L/R, HairAlt_twists | curls | afro | crop | hightop | bun
@@ -25,7 +25,7 @@ SKELETON  27 bones, names, order, parents and rest rotations of e2a-off-v32. H s
 MORPHS    grip.L open.L flick.L fist.L and .R on E2A_Body (0 = relaxed; CONTRACTS.md 1b); knee.L elbow.L knee.R elbow.R hip.L hip.R trunk
   shoulder.L shoulder.R (driven by rig.correctives); face.f1 .. face.f5 (default face of the profile is baked in, mixes allowed, sum = 1);
   band on every hair mesh (1 = pressed flat under the Headband)
-MATERIALS E2A_skin E2A_eye E2A_hair E2A_jersey E2A_shorts E2A_trim E2A_trim_waist E2A_sock E2A_shoe E2A_shoe_tongue E2A_shoe_lace E2A_shoe_lining
+MATERIALS E2A_skin E2A_eye E2A_hair E2A_jersey E2A_shorts E2A_trim E2A_trim_waist E2A_sock E2A_shoe E2A_shoe_lace E2A_shoe_lining
   E2A_sole_mid E2A_sole E2A_accessory E2A_frame E2A_lens (transparent, no shadow)
 JERSEY UV u .25 = FRONT centre, u .75 = BACK centre, v 0 = top. 2:1 canvas: draw text with ctx.scale(1, 0.669). See materials.json > jerseyUV.
 SKIN      tex/skin_c1 .. c12.jpg = characters with hairline, brows, beard painted; tex/skin_tone1 .. 6.jpg = clean tones (brows only)

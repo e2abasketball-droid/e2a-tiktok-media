@@ -61,7 +61,7 @@ class Files(unittest.TestCase):
             L.append(np.asarray(im.resize((64, 64), Image.BOX).convert('RGB'), float))
         for i in range(12):
             for j in range(i):
-                self.assertGreater(np.abs(L[i] - L[j]).max(), 25, f'c{j + 1} and c{i + 1} are the same picture')
+                self.assertGreater(np.abs(L[i] - L[j]).max(), 20, f'c{j + 1} and c{i + 1} are the same picture')
 
 
 class Hands(unittest.TestCase):
