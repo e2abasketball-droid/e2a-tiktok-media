@@ -8,7 +8,7 @@ A4 = os.path.join(R, 'template/public/gev2/athletes')
 AN = '/tmp/gev2/anim/'
 OUT = '/tmp/gev2/out/athletes/'
 CH = {'base': ('c1', 5), 'escolta': ('c2', 1), 'alero': ('c3', 3), 'ala-pivot': ('c4', 6), 'pivot': ('c5', 4)}
-OLD = dict(old=True, glb=R + '/template/public/players3d/e2a_player_off_v32.glb', rig=R + '/template/src/t3d/realism-v3-2/rigs/e2a-off-v32.rig.json', number='5')
+OLD = dict(old=True, glb=R + '/template/public/players3d/e2a_player_off_v32_fbcv.glb', rig=R + '/template/src/t3d/realism-v3-2/rigs/e2a-off-v32.rig.json', number='5')
 SC = {'base': 1.88 / 2.1, 'escolta': 1.96 / 2.1, 'alero': 2.02 / 2.1, 'ala-pivot': 2.07 / 2.1, 'pivot': 2.13 / 2.1}
 POSE = {  # stress poses from the baked V3.3 animations
     'stance': ('zo-main', 'X1', 426), 'lowstance': ('lab-lm-right-v4', 'X4', 72), 'sprint': ('hammer-a-skip-ss', 'O4', 68), 'layup': ('e2al9-iso', 'O2', 239), 'overhead': ('spain-a-roll-ss', 'O5', 202),

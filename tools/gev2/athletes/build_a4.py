@@ -332,6 +332,8 @@ def build_topology(ref):
     d1 = cKDTree(open_).query(Vb)[0]; d2 = cKDTree(t.fineS['P'][hemi]).query(Vb)[0]
     t.cov = cov; t.dJ, t.dS = d1, d2
     deep = cov & (d1 > 0.055) & (d2 > 0.11)
+    # the crotch looks down between the legs, its rays miss the shorts: always hidden
+    deep |= (np.abs(Vb[:, 0]) < 0.12) & (Vb[:, 2] > float(D['Z_HEM']) + 0.18) & (Vb[:, 2] < float(D['Z_W'])) & ~np.isin(reg[:NBODY], [4, 5, 6])
     sj = np.where(covJ, d1, -d1); ss_ = np.where(covS & ~covJ, d2, -1.0)
     flat_ = np.isin(reg[:NBODY], [0, 5, 6]) | ((reg[:NBODY] == 4) & ~covJ & (d1 > 0.004))
     t.shrink = np.where(flat_, 0.0, np.maximum(0.0085 * smo((sj + 0.005) / 0.017), 0.006 * smo((ss_ - 0.004) / 0.02)))     # the skin gives way under the piping
