@@ -80,6 +80,20 @@ export const LIGHTS = {
   tacticalV21: {body: 1.5, bounce: 0.6, front: 0.28, pure: [0.35, 0.2], env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.95}, hemi: ['#EAF0FF', '#94785A', 0.64],
     lights: [{color: '#FFF8EC', k: 2.8, from: [5, 6, 14], shadow: 0.08}, {color: '#EEF3FF', k: 0.95, from: [-8, 5, 12], shadow: 0.12}, {color: '#FFE2B0', k: 2.0, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 2.0, from: [9, -8, 6]}],
     pool: {r0: 2.4, r1: 8.6, min: 0.34, follow: 0.85}, crowd: 0.58, crowdRim: ['#8FA8DC', 0.10], haze: {color: '#3A4970', k: 0.005}},
+  /** V3 · LIGHTING A: the televised light of arenaBroadcast with the crowd one step quieter (it must not compete with the play) */
+  broadcastV3: {body: 1.1, env: {top: '#2A3346', horizon: '#3A455C', floor: '#6A4C2E', boxes: 6, boxK: 7, front: 1.2, k: 1.2}, hemi: ['#EEF3FC', '#8A6440', 0.95],
+    lights: [{color: '#F6F9FF', k: 2.3, from: [7, 4, 16], shadow: 0.05}, {color: '#F6F9FF', k: 1.5, from: [-7, 5, 16], shadow: 0.05}, {color: NEUT, k: 0.9, from: [-9, -9, 8]}, {color: NEUT, k: 0.9, from: [9, -9, 8]}],
+    pool: {r0: 13, r1: 24, min: 0.6}, crowd: 1.0, haze: {color: '#34415E', k: 0.005}},
+  /** V3 · LIGHTING D, Hyperreal Arena: what a real hall has and nothing else. Two banks of house lamps high over the court (about 5000 K, the same colour), soft but
+   *  directional shadows from both, no rim lights and no card beside the lens: the fill comes from the floor and the walls (environment). Everything a body shows is from these */
+  hyperrealV3: {body: 1.45, bounce: 0.75, front: 0.06, pure: [0.12, 0.08], env: {top: '#1A2134', horizon: '#2A3248', floor: '#6A4C2E', boxes: 8, boxK: 6.5, front: 0.5, k: 1.0}, hemi: ['#E4EAF6', '#8A6440', 0.55],
+    lights: [{color: '#FFF6EA', k: 2.6, from: [4, 4, 17], shadow: 0.04}, {color: '#FFF6EA', k: 1.6, from: [-6, -3, 16], shadow: 0.05}, {color: '#F3F6FF', k: 0.45, from: [0, -12, 9]}],
+    pool: {r0: 10, r1: 22, min: 0.5}, crowd: 0.7, crowdRim: ['#8FA8DC', 0.06], haze: {color: '#2A3654', k: 0.006}},
+  /** V3 · LIGHTING F, Hybrid: the warm key and the two-tone rims of Cinematic Social (identity), the even floor of Tactical Professional (the pool keeps half of the light
+   *  everywhere, nobody walks into a dark zone), and the soft overhead second bank of Hyperreal for plausible shadows */
+  hybridV3: {body: 1.7, bounce: 0.65, front: 0.24, pure: [0.4, 0.22], env: {top: '#101A30', horizon: '#22314F', floor: '#4A3520', boxes: 6, boxK: 6.5, ribbon: GOLD, ribbonK: 2.2, front: 1.0, k: 0.8}, hemi: ['#D6E0F4', '#7A5634', 0.52],
+    lights: [{color: '#FFF1DE', k: 3.1, from: [5.6, 5, 14], shadow: 0.06}, {color: '#EEF3FF', k: 1.25, from: [-7, 5, 14], shadow: 0.08}, {color: GOLD, k: 2.1, from: [-9, -9, 5.5]}, {color: COOL, k: 2.0, from: [10, -8, 6]}],
+    pool: {r0: 5, r1: 15, min: 0.5, follow: 0.75}, crowd: 0.66, crowdRim: ['#8FA8DC', 0.12], haze: {color: '#22366A', k: 0.008}, beams: 0.35, beamColor: '#E4E6FF'},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);

@@ -61,8 +61,19 @@ export const STYLES = {
   /** H, original: late sun through a training hall, oak and warm shadows */
   goldenHour: {name: 'Golden Hour', dof: {aperture: 0.12, range: 5}, arena: 'corporate', light: 'goldenHour', grade: 'heritage', kits: {O: 'whiteGold', X: 'navy'}, palette: {...PALETTE, attack: '#FFD27A', defence: '#CFE3FF'},
     court: {wood: 'naturalOak', line: '#FBF3E2', key: '#1D4A82', apron: '#173C6C', circle: '#1D4A82', surround: '#141B2C', logo: {center: 2.9}, word: 'E2A BASKETBALL', wordColor: GOLD, proj: {gain: 1.6, under: 0.75}}},
+  /** V3 · LIGHTING A, Professional Broadcast: the house of Cinematic Social with the televised light (house lamps on, even from both sides), natural colours, satin floor */
+  broadcastV3: {name: 'E2A Professional Broadcast V3', dof: {aperture: 0.05, range: 8}, arena: 'gameHall', light: 'broadcastV3', grade: 'broadcastV3', kits: {O: 'navy', X: 'white'}, palette: PALETTE, stands: 0.0068,
+    court: {...E2A_COURT, wood: 'courtMaple', key: '#0C3D6D', apron: DEEP, circle: '#0C3D6D', surround: '#16233F', halo: 0.4, boards: {width: 0.95, hue: 0.45}, varnish: {lobe: 0.12, sheen: 0.45, mirror: 0.8, cap: 0.28, fade: 0.7, paint: 0.45}, proj: {gain: 1.6, under: 0.75}}},
+  /** V3 · LIGHTING D, Hyperreal Arena: two banks of house lamps, no rims, no lens card; natural maple, satin varnish, AgX tone curve */
+  hyperrealV3: {name: 'E2A Hyperreal Arena V3', dof: {aperture: 0.08, range: 6}, arena: 'gameHall', light: 'hyperrealV3', grade: 'hyperrealV3', kits: {O: 'navy', X: 'white'}, palette: PALETTE, stands: 0.0068,
+    court: {...E2A_COURT, wood: 'courtMaple', key: '#0C3D6D', apron: DEEP, circle: '#0C3D6D', surround: '#16233F', halo: 0, boards: {width: 0.95, hue: 0.5}, varnish: {lobe: 0.1, sheen: 0.6, mirror: 0.9, cap: 0.3, fade: 0.8, paint: 0.5}, proj: {gain: 1.7, under: 0.7}}},
+  /** V3 · LIGHTING F, Hybrid (the choice): Cinematic Social's court, house and warm identity, an even floor and the overlay palette of Tactical Professional */
+  hybridV3: {name: 'E2A Hybrid V3', dof: {aperture: 0.08, range: 7}, arena: 'gameHall', light: 'hybridV3', grade: 'hybridV3', kits: {O: 'navy', X: 'white'}, palette: {...PALETTE, attack: '#F5B93A'}, stands: 0.0075,
+    court: {...E2A_COURT, wood: 'courtMaple', key: '#154571', apron: DEEP, circle: '#154571', surround: '#16233F', halo: 0.5, boards: {width: 0.95, hue: 0.45}, varnish: {lobe: 0.11, sheen: 0.5, mirror: 0.9, cap: 0.28, fade: 0.75, paint: 0.48}, proj: {gain: 1.65, under: 0.72}}},
 } satisfies Record<string, Style>;
 export type StyleName = keyof typeof STYLES;
+/** the owner's six lighting proposals (V3, section 23) as style names. B, C and E are V2/V2.1 styles that already were that proposal; A, D and F are new in V3 */
+export const LIGHTING: Record<'A' | 'B' | 'C' | 'D' | 'E' | 'F', StyleName> = {A: 'broadcastV3', B: 'cinematic3d', C: 'socialV21', D: 'hyperrealV3', E: 'tacticalV21', F: 'hybridV3'};
 
 const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
 export const merge = <T,>(a: T, b: unknown): T => {
