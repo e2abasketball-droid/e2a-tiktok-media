@@ -228,6 +228,13 @@ Flicker (`tools/gev2/flick.sh <style>`: one second of `gev2-spain`, still tactic
 | `cinematic3d` | 0.349 % | 0.504 % | 0.0002 % | 0.26 | PASS |
 | `tacticalPro` | 0.270 % | 0.389 % | 0.0002 % | 0.28 | PASS |
 
+Stands alone, from court level and without lens blur (the worst case; `signatureV2`): still camera, 14 frames, 0.098 % blinking pixels against 0.097 % with the old
+stands, mean change per frame 1.21 against 1.20 grey levels, PASS. In a pan (12 frames) the picture was followed at full size: the people look the same from frame to
+frame, the change after following is 1.1 grey levels, as with a still camera. Nothing crawls.
+
+Cost of the new stands: 1 to 3 % fewer triangles, about 100 more draw calls (section 4). Times of a whole frame could not be used, the machine was too busy: one run said
++80 %, but ambient occlusion, which cannot depend on the stands, rose by 65 % in it; the other said -25 %. Measure again with `engine_shots.py cost` on a quiet machine.
+
 Known weaknesses:
 - The matrix is one frame of one play from two cameras: enough to compare presets with each other, no promise for every play. Run `legibility.py frame` on
   the key frame of a new reel.
