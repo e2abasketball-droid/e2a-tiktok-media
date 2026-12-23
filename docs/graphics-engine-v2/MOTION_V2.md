@@ -19,6 +19,7 @@ sequence of REAL movement for every player and adapts it to the authored tactics
 | Plan | `plan.py` | before the search: who reacts to a shot, landing space, screeners 0.2 s earlier, distance at a screen (section 6) |
 | Behaviour | `behave.py` | contests, dribble stance, screens, pass, catch, follow-through, layup knee, eyes, on top of the captured bodies (section 6) |
 | Hands | `handpose.py` | the `grip / open / flick / fist` channel of `CONTRACTS.md` 1b, from the ball states |
+| Pictures | `meshstrip.py` | before / after sheets of the skinned A4 mesh with numpy and PIL: poses and contacts, not the look of the engine |
 | Basketball judge | `behaviour.py` | contests, finish, stance, screens, overlaps for ANY `e2a.anim/v1` file |
 | Detector | `slide.py` | foot sliding, floor penetration, pops, joint limits, intersections, naturalness, for ANY `e2a.anim/v1` file. Labels in the file are not trusted |
 
@@ -26,11 +27,13 @@ sequence of REAL movement for every player and adapts it to the authored tactics
 ```
 python3 tools/gev2/bodies.py <play ids> | --all [--out DIR] [--jobs 3]   # everything: bake, bodies, ball, hands, judges (about 40 s for the ten plays)
 python3 tools/gev2/motion/behaviour.py x.anim.json [--play P.json] [--json out.json]     # basketball judge
+python3 tools/gev2/motion/meshstrip.py before.anim.json after.anim.json --who O2,X2 --times 4.05,4.25,4.40 --labels BEFORE,AFTER --out s.jpg
+                                                                      # the real athlete mesh WITHOUT a browser or the render lock, 0.2 s per cell
 python3 tools/gev2/motion/library.py build <cmu-mocap/data>          # once, offline (9 s); the BVH never enters the repository
 python3 tools/gev2/motion/compile.py --play template/tactical/plays/X.json --base X.v33.anim.json --out X.m2.anim.json --report X.m2.report.json
 python3 tools/gev2/motion/slide.py X.v33.anim.json X.m2.anim.json [--per-player] [--pops] [--json out.json]
 python3 -m pytest -q tools/tests/test_gev2_motion.py                  # 23 tests; the compiler tests need a V3.3 bake (GEV2_ANIM=<file>)
-GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 19 tests of section 6 on the finished files of the ten plays
+GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 20 tests of section 6 on the finished files of the ten plays
 ```
 Needs numpy and scipy. Same input, same bytes (tested). Compile time on the shared 4-core machine: 4 to 10 s (up to 33 s while other jobs ran) per play.
 
@@ -211,8 +214,11 @@ Better or equal in most cells. Worse: v4-horns-twist (one ball error more: 8 cm 
 - Blending a hand in a straight line from one pose to another: passes through the chest and snaps. `reach` goes over a point beside the shoulder.
 - An earlier screener by moving only his path: the captured step lands even later. He needs the held moment.
 - Holding the screener until the authored end of the screen: his pelvis snaps at 1300 deg/s when he is let go. He leaves with the screened man.
+- Arms of the screened defender at shoulder height with the elbows out: looks like a bird. Hands now at the ribs, elbows down.
 - Hands ready for a passer behind the back (arm through the trunk) and before the V3.3 catch arms (up, down, up).
 - Step of the passer landing before the release: travel. Forcing the pivot foot of a standing holder: the foot lock lets it go, the captured body steps.
+- A screener whose pelvis stops in one frame (90 to 121 m/s2 in two unseen plays): `soft_stop` gives him a few frames.
+- The ball of the handler always beside his hip: 8 to 11 cm through his own thigh in one unseen play. The pull is off where his leg passes.
 - 1.04 m of room for a shooter: one 2.9 cm slide (gev2-iso X4). 0.98 m is the most the ten plays allow.
 
 ## 7. Known defects of M2

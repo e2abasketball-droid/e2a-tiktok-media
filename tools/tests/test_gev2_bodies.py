@@ -231,6 +231,24 @@ class Plays(unittest.TestCase):
 
 
 @unittest.skipUnless(FILES, 'no finished plays (tools/gev2/bodies.py --all)')
+class Strip(unittest.TestCase):
+
+    @unittest.skipUnless(FILES, 'needs finished files')
+    def test_real_mesh_without_a_browser(self):
+        from PIL import Image
+        import meshstrip as MS
+        A = load(FILES[0])[0]
+        with tempfile.TemporaryDirectory() as d:
+            src, out = os.path.join(d, 'a.anim.json'), [os.path.join(d, f'{i}.png') for i in (0, 1)]
+            A.save(src)
+            for o in out:
+                MS.sheet([src], ['O1', 'X1'], [1.0], o, size=(120, 170))
+            im = [np.asarray(Image.open(o)).astype(int) for o in out]
+        self.assertEqual(im[0].shape, (170, 120, 3))
+        self.assertTrue((im[0] == im[1]).all())                                                       # same file, same picture
+        self.assertGreater((np.abs(im[0] - im[0][0, -1]).sum(-1) > 60).mean(), 0.3)                    # floor and two athletes are there
+
+
 class Hands(unittest.TestCase):
 
     def test_range_sum_and_smoothness(self):

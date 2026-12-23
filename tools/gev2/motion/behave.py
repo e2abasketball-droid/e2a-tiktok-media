@@ -122,9 +122,9 @@ def open_hand(rig, s, qh, curl=0.10):
             'thumb': qmul(qh, np.broadcast_to(axang(ta, np.array(0.05)), qh.shape))}
 
 
-def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None, via=(1.0, 0.35)):
+def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None, via=(1.0, 0.35), elbow=(0.9, 0.25, 0.25)):
     """arm of side s along `way` (n, 3) from its shoulder, `share` of its length, fingers along the arm (or `fingers`), palm towards `palm`.
-    via = (forward, outward): side on which a hand passes the shoulder on its way"""
+    via = (forward, outward): side on which a hand passes the shoulder on its way; elbow = (outward, down, back): where the elbow points"""
     n = len(qc)
     P = fk(rig, qc, hips, sc)
     ua, fo, ha = (rig.index[f'{b}.{s}'] for b in ('upperarm', 'forearm', 'hand'))
@@ -147,7 +147,7 @@ def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None, vi
     qhb = mixc(qc[:, IX[f'hand.{s}']], qh, w)
     fr_ = np.broadcast_to((np.array(fr['palm']) - np.array(fr['W'])) * sc, (n, 3))
     tgt = P[:, IX[f'upperarm.{s}']] + d * (cl * (1 - u) + (L * share)[:, None] * u) + qrot(qhb, fr_)
-    pole = 0.9 * out + np.array([0, 0, -0.25]) - 0.25 * fwd
+    pole = elbow[0] * out - np.array([0, 0, elbow[1]]) - elbow[2] * fwd
     on = smooth01(w / 0.12)
     fg = open_hand(rig, s, qhb, curl)
     keep = {b: qmul(qhb, qmul(_inv(qc[:, IX[f'hand.{s}']]), qc[:, IX[f'{b}.{s}']])) for b in fg}
@@ -434,6 +434,20 @@ def hold_screen(rig, sc, q, h, con, root, a, b, touched=(), width=0.56):
     return qo, ho, co
 
 
+def soft_stop(hips, lim=40.0):
+    """a screener who arrives or leaves at speed: his pelvis takes a few frames to stop (horizontal acceleration below lim, m/s2). Before the foot lock"""
+    hips = hips.copy()
+    for _ in range(6):
+        x = hips[:, :2]
+        acc = np.zeros(len(x))
+        acc[1:-1] = np.linalg.norm(x[2:] - 2 * x[1:-1] + x[:-2], axis=1) * FPS ** 2
+        if acc.max() < lim:
+            break
+        w = np.clip(gauss(dilate((acc > lim).astype(float), 12)[:, None], 4), 0, 1)
+        hips[:, :2] = x + (gauss(x, 4) - x) * w
+    return hips
+
+
 def screen_trunk(qc, hips, sc, root, scr, c):
     """the screened defender at the contact (frame c): his trunk turns side-on, back to the screener, and gives a little. Before the foot lock"""
     n = len(qc)
@@ -469,9 +483,9 @@ def screen_arms(rig, qc, hips, sc, root, c):
     zz = np.array([0, 0, 1.0])
     for s, sg in (('L', 1), ('R', -1)):
         if s == front:
-            qc = reach(rig, qc, hips, sc, s, np.broadcast_to(0.85 * v - 0.12 * zz, (n, 3)) + 0.25 * fw, 0.90, 0.6 * fw - 0.6 * sg * lf, 0.9 * w)
+            qc = reach(rig, qc, hips, sc, s, np.broadcast_to(0.80 * v - 0.50 * zz, (n, 3)) + 0.30 * fw, 0.82, 0.6 * fw - 0.6 * sg * lf, 0.9 * w, elbow=(0.35, 0.9, 0.2))
         else:                                          # tucked in front of the ribs: he makes himself thin
-            qc = reach(rig, qc, hips, sc, s, 0.62 * fw - 0.62 * zz + 0.22 * sg * lf, 0.66, -0.7 * sg * lf - 0.4 * zz, 0.85 * w, curl=0.3, fingers=0.7 * fw + 0.25 * zz - 0.35 * sg * lf)
+            qc = reach(rig, qc, hips, sc, s, 0.62 * fw - 0.62 * zz + 0.22 * sg * lf, 0.66, -0.7 * sg * lf - 0.4 * zz, 0.85 * w, curl=0.3, fingers=0.7 * fw + 0.25 * zz - 0.35 * sg * lf, elbow=(0.3, 0.9, 0.35))
     return qc
 
 

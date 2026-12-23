@@ -91,6 +91,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
         tags = [tagname(lib, int(round(x)), q, f) for f, x in enumerate(dbg['idx'])]
         for a, b in q.sets:
             qc, hips, con = BH.hold_screen(rig, q.sc, qc, hips, con, q.root, a, b, q.touched)
+        if q.sets:
+            hips = BH.soft_stop(hips)
         # ---- athletic posture: handlers low, screeners wide and low, shot-ready spacers slightly bent
         slow = 1 - smooth01((q.speed - 0.6) / 1.4)
         scr0 = (q.screen & (q.speed < 1.0)).astype(float)
