@@ -98,7 +98,6 @@ class Plate:
         """C (h, w, 3) linear, Z (h, w) depth in metres, K index of the body at the same size or larger, rigid = basket()"""
         from PIL import Image
         h, w = self.shape = Z.shape
-        self.still = C, Z
         self.f, self.c = h / 2 / math.tan(math.radians(fov) / 2), ((w - 1) / 2, (h - 1) / 2)
         fit = lambda m: np.clip(np.asarray(Image.fromarray(m.astype(F)).resize((w, h), Image.HAMMING if K.shape != Z.shape else Image.NEAREST), F), 0, 1)
         A = {k: fit(K == k) for k in np.unique(K) if k}
@@ -129,6 +128,9 @@ class Plate:
         self.layers.sort(key=lambda e: -e[0])
         y, x = np.mgrid[0:h, 0:w].astype(F)
         self.u, self.v = x - self.c[0], y - self.c[1]
+        self.rest = None
+        cut, depth = self(0, 1e-9)
+        self.rest, self.still = C - cut, (C, depth)                                         # what the cut changed along the contours fades out while the camera leaves: nothing jumps
 
     def __call__(self, d, s):
         """(picture, depth) after the camera went d metres forward and s metres to the right; self.matte = cover of bodies and ball"""
@@ -137,14 +139,17 @@ class Plate:
             for _, q, _, _, a in self.layers:
                 A[q] = np.maximum(A[q], a[..., 0])
             return self.still
-        x, y, z = warp(self.zb, self.u, self.v, self.f, d, s, self.c)
-        C, Z = sample(self.back, x, y), z - d
+        bx, by, z = warp(self.zb, self.u, self.v, self.f, d, s, self.c)
+        C, Z, keep = sample(self.back, bx, by), z - d, np.ones(self.shape, F)
         for _, q, c, zk, a in self.layers:
             o = self.c[0] - q[1].start, self.c[1] - q[0].start
             x, y, z = warp(zk, self.u[q], self.v[q], self.f, d, s, o)
             m = sample(a, x, y)
             C[q] = C[q] * (1 - m) + sample(c, x, y) * m
             Z[q], A[q] = np.where(m[..., 0] > 0.5, z - d, Z[q]), np.maximum(A[q], m[..., 0])
+            keep[q] = np.minimum(keep[q], 1 - np.hypot(x + q[1].start - bx[q], y + q[0].start - by[q]) / 4)     # gone when body and background are 4 px apart
+        if self.rest is not None:
+            C += sample(self.rest, bx, by) * np.maximum(keep, 0)[..., None]
         return C, Z
 
 

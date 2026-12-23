@@ -155,10 +155,8 @@ def test_hold_moves_every_body_with_its_own_parallax():
     assert clean[:, 0].max() < 1.05                                                      # no red contour
     wall = I[20, 40:120, 0] * w                                                          # x of the still that is seen there
     assert abs((wall - np.arange(40, 120)).mean() - f * 0.1 / 10) < 0.3
-    I0, _ = P(0.0, 0.0)
-    far = np.abs(I0 - C).max(-1)
-    far[74:126, 54:106] = 0
-    assert far.max() < 0.02                                                              # at rest the picture is the still
+    assert np.array_equal(P(0.0, 0.0)[0], C)                                             # at rest the picture is the still
+    assert np.abs(P(0.0, 1e-5)[0] - C).max() < 0.02                                      # and the first step of the camera does not jump, contours included
     assert move(0, 1, 1) == (0, 0) and move(1, 0.3, 0.1) == (0.3, 0.1)
 
 
