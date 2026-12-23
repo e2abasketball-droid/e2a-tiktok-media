@@ -147,6 +147,18 @@ def repair(q, thr=26.0, gap=14):
                     loc[m, i] = slerp(np.broadcast_to(loc[lo, i], (len(m), 4)), np.broadcast_to(loc[hi, i], (len(m), 4)), w)
     for i in RIG.order:
         q[:, i] = loc[:, i] if par[i] < 0 else qmul(q[:, par[i]], loc[:, i])
+    # a knee behind the hip-ankle line (one capture subject hyper-extends up to 19 degrees): the mirrored solution of the same leg, same hip and ankle
+    for s in 'LR':
+        t, k, f = (IX[f'{b}.{s}'] for b in ('thigh', 'shin', 'foot'))
+        B = qrot(q[:, t], np.broadcast_to(RIG.head[k] - RIG.head[t], (n, 3)))
+        S_ = qrot(q[:, k], np.broadcast_to(RIG.head[f] - RIG.head[k], (n, 3)))
+        ln = unit(B + S_)
+        fw = unit(np.cross(ln, qrot(q[:, t], np.broadcast_to([1.0, 0, 0], (n, 3)))))
+        c = np.minimum((B * fw).sum(-1, keepdims=True), 0)
+        B2 = B - 2 * c * fw
+        q[:, t] = qmul(between(B, B2), q[:, t])
+        q[:, k] = qmul(between(S_, B + S_ - B2), q[:, k])
+        fixed += int((c < -0.02).sum())
     return q, fixed
 
 
