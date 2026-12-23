@@ -158,7 +158,7 @@ Generic play gate `test-play.mts`: 82/82 checks for the five plays together. All
 | intel events / rejected | 17 / 0 | 20 / 0 | 37 / 0 | 10 / 0 | 23 / 0 |
 
 `tools/lab/qc/qc2.py --play ... --no-skeleton`: 0 ERROR on the five plays; alerts for a person: 13-18 short accelerations per play over its
-8.0 m/s2 (8.0-9.2; defenders are capped at 8.2), 1-6 fast body turns, O2 popping backwards in `gev2-spain`, a few pass-orientation notes. Foot skate and motion look: not checked.
+8.0 m/s2 (8.0-9.2; defenders are capped at 8.2), 3-6 fast body turns, O2 popping backwards in `gev2-spain`, a few pass-orientation notes. Foot skate and motion look: not checked.
 
 `tools/iq_play_validate.py` was not run: it only accepts the owner's IQ02 canonical file. Its idea (canonical facts, tolerance, PASS/FAIL) is what
 `expect` does here.
