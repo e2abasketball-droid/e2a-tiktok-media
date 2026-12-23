@@ -47,6 +47,18 @@ export const LIGHTS = {
   corporate: {body: 1.25, env: {top: '#1C2A4A', horizon: '#2C3E66', floor: '#3E3A3C', boxes: 5, boxK: 6, boxColor: '#EAF1FF', ribbon: '#8FB4FF', ribbonK: 3, front: 1.2, k: 0.95}, hemi: ['#DCE8FF', '#5C5A66', 0.7],
     lights: [{color: '#EEF4FF', k: 2.6, from: [4, 6, 14], shadow: 0.1}, {color: '#DDE8FF', k: 1.0, from: [-8, 4, 12], shadow: 0.12}, {color: GOLD, k: 1.5, from: [-9, -8, 6]}, {color: '#8FB4FF', k: 1.8, from: [9, -8, 6]}],
     pool: {r0: 9, r1: 18, min: 0.35}, crowd: 0.5, haze: {color: '#2B4172', k: 0.010}, beams: 0.35, beamColor: '#A9C4FF'},
+  /** FINAL A: the signature with more modelling: key a little lower, gold and cool rims 25 % stronger, a pool that hugs the half court */
+  signatureV2: {body: 1.5, bounce: 0.55, env: {top: '#0C1428', horizon: '#15203A', floor: '#3E2C1A', boxes: 4, boxK: 7, ribbon: GOLD, ribbonK: 3, front: 0.9, k: 0.66}, hemi: ['#CBD7F2', '#6B4A2C', 0.4],
+    lights: [{color: '#FFF0DA', k: 3.35, from: [5.5, 5, 14.5], shadow: 0.05}, {color: '#EAF0FF', k: 0.95, from: [-8, 7, 13], shadow: 0.07}, {color: GOLD, k: 2.9, from: [-9, -9, 5.5]}, {color: COOL, k: 2.7, from: [10, -8, 6]}],
+    pool: {r0: 7.5, r1: 16, min: 0.17}, crowd: 0.55, haze: {color: '#1B2C55', k: 0.010}, beams: 0.5, beamColor: '#BFD0FF'},
+  /** FINAL B: dark house, one strong warm key from the side of the camera, hard rims, air */
+  cinematic3d: {body: 1.9, bounce: 0.6, env: {top: '#04060C', horizon: '#0A1226', floor: '#2C1B0E', boxes: 2, boxK: 8, boxColor: '#FFE9C8', ribbon: GOLD, ribbonK: 1.8, front: 0.55, k: 0.6}, hemi: ['#93A9DA', '#4A2E16', 0.3],
+    lights: [{color: '#FFE6C4', k: 4.6, from: [7.5, 4.5, 11], shadow: 0.045}, {color: GOLD, k: 3.6, from: [-9, -8, 5]}, {color: '#8FB6FF', k: 3.8, from: [9, -9, 6]}],
+    pool: {r0: 5.0, r1: 11.5, min: 0.05}, crowd: 0.2, crowdRim: ['#9DB4E6', 0.4], haze: {color: '#1B2F5E', k: 0.017}, beams: 1.35, beamColor: '#FFE3B8'},
+  /** FINAL C: big soft sources, short soft shadows, the same light everywhere on the half court; rims only as thin outlines */
+  tacticalPro: {body: 1.5, bounce: 0.6, env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.95}, hemi: ['#F2F6FF', '#94785A', 0.8],
+    lights: [{color: '#FFFBF4', k: 2.0, from: [4, 6, 15], shadow: 0.12}, {color: '#FFFFFF', k: 0.8, from: [-7, 5, 13], shadow: 0.16}, {color: '#FFE2B0', k: 1.7, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 1.7, from: [9, -8, 6]}],
+    pool: {r0: 11, r1: 21, min: 0.42}, crowd: 0.3, haze: {color: '#323C58', k: 0.004}},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);

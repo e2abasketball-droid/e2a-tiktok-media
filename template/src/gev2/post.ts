@@ -31,6 +31,9 @@ export const GRADES = {
   whiteLab: {exposure: 0.86, tone: 'neutral', contrast: 1.06, sat: 1.02, lift: [0, 0, 0.002], gamma: [0.98, 0.98, 0.99], gain: [1, 1, 1.01], shadowTint: '#5B6C8C', highTint: '#FFFFFF', split: 0.08, vignette: 0.1, grain: 0.008, bloom: 0.2, bloomThr: 2.2},
   broadcast: {exposure: 1.04, tone: 'filmic', contrast: 1.03, sat: 1.14, lift: [0.002, 0.002, 0.004], gamma: [1.02, 1.02, 1.02], gain: [1.0, 1.0, 1.0], shadowTint: '#1F2C44', highTint: '#FFF6E6', split: 0.06, vignette: 0.16, grain: 0.012, bloom: 0.4, bloomThr: 1.15},
   heritage: {exposure: 1.02, tone: 'filmic', contrast: 1.02, sat: 0.9, lift: [0.010, 0.007, 0.004], gamma: [1.02, 1, 0.97], gain: [1.05, 1.0, 0.91], shadowTint: '#3A2B22', highTint: '#FFD9A0', split: 0.28, vignette: 0.42, grain: 0.045, bloom: 0.6, bloomThr: 1.0},
+  signatureV2: {exposure: 1.03, tone: 'filmic', contrast: 1.05, sat: 1.05, lift: [0.002, 0.004, 0.012], gamma: [1.01, 1.01, 1.03], gain: [1.02, 1.0, 0.98], shadowTint: '#16294F', highTint: '#FFE6B8', split: 0.18, vignette: 0.3, grain: 0.018, bloom: 0.5, bloomThr: 1.05, sharpen: 0.3},
+  cinematic3d: {exposure: 1.08, tone: 'filmic', contrast: 1.1, sat: 0.98, lift: [0.002, 0.007, 0.020], gamma: [1.0, 1.01, 1.04], gain: [1.06, 1.0, 0.92], shadowTint: '#0C3350', highTint: '#FFCF8E', split: 0.34, vignette: 0.5, grain: 0.032, bloom: 1.0, bloomThr: 0.85, sharpen: 0.2},
+  tacticalPro: {exposure: 1.03, tone: 'neutral', contrast: 1.03, sat: 1.04, lift: [0, 0.001, 0.004], gamma: [1.01, 1.01, 1.02], gain: [1, 1, 1], shadowTint: '#22304E', highTint: '#FFF4E0', split: 0.08, vignette: 0.12, grain: 0.008, bloom: 0.28, bloomThr: 1.25, sharpen: 0.4},
 } satisfies Record<string, Grade>;
 export type GradeName = keyof typeof GRADES;
 

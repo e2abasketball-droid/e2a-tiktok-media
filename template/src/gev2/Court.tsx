@@ -13,6 +13,10 @@ export const WOODS = {
   naturalOak: {light: '#D3B48A', dark: '#A98558', tone: 0.75, grain: 0.75, gap: 0.5, rough: 0.42, reflect: 0.8},
   darkWalnut: {light: '#6E4A32', dark: '#3F281A', tone: 0.8, grain: 0.7, gap: 0.6, rough: 0.3, reflect: 1.35},
   ash: {light: '#C3B193', dark: '#9C8867', tone: 0.55, grain: 0.7, gap: 0.45, rough: 0.4, reflect: 0.85},
+  /** amber brown, between oak and walnut: dark enough for light kits to glow, light enough for a midnight kit */
+  smokedOak: {light: '#A8794B', dark: '#704A2A', tone: 0.72, grain: 0.62, gap: 0.55, rough: 0.3, reflect: 1.2},
+  /** pale, matt, quiet boards: the floor of a drawing table */
+  mattMaple: {light: '#CDB48C', dark: '#B79C74', tone: 0.34, grain: 0.3, gap: 0.34, rough: 0.72, reflect: 0.5},
   whiteLab: {light: '#D3D7DD', dark: '#B4BBC6', tone: 0.45, grain: 0.22, gap: 0.45, rough: 0.28, reflect: 1.0},
   charcoal: {light: '#6B7180', dark: '#434956', tone: 0.75, grain: 0.7, gap: 0.6, rough: 0.3, reflect: 1.15},
   navyGlass: {light: '#113156', dark: '#0C2645', tone: 0.1, grain: 0.0, gap: 0.0, rough: 0.12, reflect: 2.4},

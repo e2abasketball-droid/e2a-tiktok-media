@@ -15,7 +15,18 @@ export type Style = {name: string; court: CourtCfg; arena: ArenaName | ArenaCfg;
   stands?: number};
 // paint is lit by a warm key: the pigment is bluer and lighter than the brand navy so that it READS as #0B1C3D on screen
 const NAVY = '#07355F', DEEP = '#052A4C', GOLD = '#C9A24D';
+/** the E2A court, the same design in every final direction: gold inlay, motto in the paint, ball seams round the logo, darker boards behind the arc */
+const E2A_COURT = {line: '#F7F4EC', logo: {center: 3.0, apron: 1.5}, word: 'E2A BASKETBALL', wordColor: GOLD, identity: {inlay: GOLD, motto: 0.2, seams: 0.12, stain: 0.07}} satisfies Partial<CourtCfg>;
 export const STYLES = {
+  /** FINAL A, daily identity: warm maple, navy paint, gold light, medium contrast, full house */
+  signatureV2: {name: 'E2A Signature V2', dof: {aperture: 0.10, range: 6}, arena: 'homeCourt', light: 'signatureV2', grade: 'signatureV2', kits: {O: 'navy', X: 'white'}, palette: PALETTE,
+    court: {...E2A_COURT, wood: 'honeyMaple', key: NAVY, apron: DEEP, circle: NAVY, surround: '#0A1226', halo: 0.6, varnish: {lobe: 0.075, sheen: 1, mirror: 1}, proj: {gain: 1.7, under: 0.7}}},
+  /** FINAL B, film: dark house, one strong key, haze, deep gloss, warm lights against cool shadows */
+  cinematic3d: {name: 'E2A Cinematic 3D', dof: {aperture: 0.15, range: 3.5}, arena: 'nightHouse', light: 'cinematic3d', grade: 'cinematic3d', kits: {O: 'whiteGold', X: 'midnight'}, palette: {...PALETTE, space: '#FFE9BF'},
+    court: {...E2A_COURT, wood: 'smokedOak', line: '#F1E8D4', key: '#0B3358', apron: '#07243F', circle: '#0B3358', surround: '#05080F', halo: 0.5, varnish: {lobe: 0.055, sheen: 1.5, mirror: 1.15}, proj: {gain: 1.6, under: 0.75}}},
+  /** FINAL C, teaching: calm room, matt floor, even light, everything serves lines, players and graphics */
+  tacticalPro: {name: 'E2A Tactical Pro', arena: 'drawingRoom', light: 'tacticalPro', grade: 'tacticalPro', kits: {O: 'navy', X: 'white'}, palette: {...PALETTE, attack: '#F5B93A'},
+    court: {...E2A_COURT, wood: 'mattMaple', line: '#FFFFFF', key: '#1C4670', apron: '#123253', circle: '#1C4670', surround: '#0C1424', halo: 0.5, identity: {inlay: GOLD, motto: 0.1, seams: 0.07, stain: 0.08}, varnish: {lobe: 0.2, sheen: 0.35, mirror: 0.6}, proj: {gain: 1.5, under: 0.8}}},
   /** A: the E2A look. Honey maple, navy paint, gold inlay, two-tone rim light, arena at night */
   signature: {name: 'E2A Signature 2.0', dof: {aperture: 0.11, range: 6}, arena: 'proArena', light: 'signature', grade: 'signature', kits: {O: 'navy', X: 'white'}, palette: PALETTE,
     court: {wood: 'honeyMaple', line: '#F7F4EC', key: NAVY, apron: DEEP, circle: NAVY, surround: '#0A1226', logo: {center: 2.9}, word: 'E2A BASKETBALL', wordColor: GOLD, proj: {gain: 1.7, under: 0.7}}},

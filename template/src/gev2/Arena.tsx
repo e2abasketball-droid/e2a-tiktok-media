@@ -18,6 +18,11 @@ export const ARENAS = {
   proArena: {kind: 'bowl', bg: '#070C1A', crowd: 0.86, seat: '#14264D', step: '#1A2238', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.6, boards: true, truss: true, house: true},
   darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05, roof: 0.35, roofColor: '#BFD2FF', house: true},
   tacticalStudio: {kind: 'studio', bg: '#0A1120', bgTop: '#050912', wall: '#111C34', accent: '#F2C14E'},
+  /** the house of signatureV2 and cinematic3d: boards a little quieter, so that they never win against a graphic */
+  homeCourt: {kind: 'bowl', bg: '#080E1E', crowd: 0.88, seat: '#14264D', step: '#1A2238', led: '#EDBB4C', ledBg: '#0B1C3D', ledK: 1.2, boards: true, truss: true, roof: 0.85, house: true},
+  nightHouse: {kind: 'bowl', bg: '#040813', crowd: 0.92, seat: '#0D1730', step: '#0C1222', led: '#E9C46A', ledBg: '#071229', ledK: 0.95, boards: true, truss: true, phones: 0.04, roof: 0.4, roofColor: '#FFE3B8', house: true},
+  /** one quiet navy room */
+  drawingRoom: {kind: 'studio', bg: '#0C1426', bgTop: '#070C18', wall: '#15223F', accent: '#8F7534'},
   minimal: {kind: 'minimal', bg: '#0C1730', bgTop: '#050A16'},
   whiteLab: {kind: 'lab', bg: '#C3CBD6', bgTop: '#D8DEE7', wall: '#C9D0DA', accent: '#C9A24D'},
   corporate: {kind: 'hall', bg: '#0B1530', bgTop: '#070D1C', wall: '#14264B', accent: '#F2C14E', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.3, boards: true},
