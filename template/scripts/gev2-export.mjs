@@ -21,29 +21,31 @@ const name = (f, ext) => `f${String(f).padStart(5, '0')}.${ext}`;
 
 if (argv[0] === '--worker') {
   // one hold of the lock: goes on with the first missing frame of its segment, stops when the time is over
-  const J = JSON.parse(fs.readFileSync(argv[1], 'utf8')), has = (f) => fs.existsSync(path.join(J.dir, name(f, J.ext)));
-  let a = J.from, b;
-  while (a <= J.to && has(a)) a++;
-  if (a > J.to) { console.log(`frames ${J.from}-${J.to}: there already`); process.exit(0); }
-  for (b = a; b < J.to && !has(b + 1);) b++;
-  const repeat = a > J.first ? a - 1 : -1, {makeCancelSignal, openBrowser, renderFrames, selectComposition} = await import('@remotion/renderer');
+  // (a job with `pick` = {frame: file} renders single frames of one edit: the proof sheets of tools/gev2/edit_sheets.py)
+  const J = JSON.parse(fs.readFileSync(argv[1], 'utf8')), pick = J.pick ? Object.keys(J.pick).map(Number).filter((f) => !fs.existsSync(J.pick[f])).sort((x, y) => x - y) : null;
+  const file = (f) => (pick ? J.pick[f] : path.join(J.dir, name(f, J.ext))), has = (f) => fs.existsSync(file(f));
+  let a = pick ? pick[0] ?? Infinity : J.from, b;
+  while (!pick && a <= J.to && has(a)) a++;
+  if (pick ? !pick.length : a > J.to) { console.log(pick ? 'pictures: there already' : `frames ${J.from}-${J.to}: there already`); process.exit(0); }
+  if (pick) { b = pick.at(-1); for (const f of pick) fs.mkdirSync(path.dirname(file(f)), {recursive: true}); } else for (b = a; b < J.to && !has(b + 1);) b++;
+  const repeat = !pick && a > J.first ? a - 1 : -1, {makeCancelSignal, openBrowser, renderFrames, selectComposition} = await import('@remotion/renderer');
   const HS = process.env.GEV2_BROWSER ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', chromiumOptions = {gl: process.env.GEV2_GL ?? 'swangle'}, t0 = Date.now();
   const browser = await openBrowser('chrome', {browserExecutable: HS, chromiumOptions});
   const common = {serveUrl: J.serveUrl, inputProps: J.props, puppeteerInstance: browser, browserExecutable: HS, chromiumOptions, timeoutInMilliseconds: 280000, logLevel: 'error'};
   const composition = await selectComposition({id: 'Gev2Edit', ...common}), {cancelSignal, cancel} = makeCancelSignal();
-  fs.writeFileSync(path.join(J.dir, 'meta.json'), JSON.stringify({total: composition.durationInFrames, fps: composition.fps, width: composition.width, height: composition.height}));
+  if (!pick) fs.writeFileSync(path.join(J.dir, 'meta.json'), JSON.stringify({total: composition.durationInFrames, fps: composition.fps, width: composition.width, height: composition.height}));
   let n = 0, late = false, end = a - 1, t1 = Date.now();
-  await renderFrames({composition, outputDir: null, imageFormat: J.frames, ...(J.frames === 'jpeg' ? {jpegQuality: 96} : {}), concurrency: 1, scale: J.scale, frameRange: [repeat < 0 ? a : repeat, Math.min(b, composition.durationInFrames - 1)], onStart: () => {}, onFrameUpdate: () => {}, cancelSignal,
+  await renderFrames({composition, outputDir: null, imageFormat: J.frames, ...(J.frames === 'jpeg' ? {jpegQuality: 96} : {}), concurrency: 1, scale: J.scale, ...(pick ? {frames: pick} : {frameRange: [repeat < 0 ? a : repeat, Math.min(b, composition.durationInFrames - 1)]}), onStart: () => {}, onFrameUpdate: () => {}, cancelSignal,
     onFrameBuffer: (pic, f) => {
       if (late) return;
-      const o = path.join(J.dir, f === repeat ? `join${name(f, J.ext)}` : name(f, J.ext));
+      const o = f === repeat ? path.join(J.dir, `join${name(f, J.ext)}`) : file(f);
       fs.writeFileSync(`${o}.tmp`, pic); fs.renameSync(`${o}.tmp`, o);
       if (!n++) t1 = Date.now(); else end = f;
       if (f < b && (Date.now() - t0) / 1000 > (J.budget ?? 85)) { late = true; cancel(); }
     },
     onBrowserLog: (l) => { if (l.type === 'error') console.log('[browser]', l.text.slice(0, 500)); }, ...common}).catch((e) => { if (!late) throw e; });
   await browser.close({silent: true}).catch(() => {});
-  console.log(`frames ${a}-${end}: ${((Date.now() - t1) / 1000 / Math.max(1, n - 1)).toFixed(2)} s/frame, hold ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.log(`${pick ? `${n} of ${pick.length} pictures` : `frames ${a}-${end}`}: ${((Date.now() - t1) / 1000 / Math.max(1, n - 1)).toFixed(2)} s/frame, hold ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   process.exit(0);
 }
 

@@ -172,5 +172,6 @@ It can be started again after a stop (frames that exist are kept: delete `out.mp
 | `template/scripts/gev2-block.mjs`, `tools/gev2/edit_block.py` | blocking sheet |
 | `Gev2Scene` `onFrame` | the one hook in the render core: hands the finished canvas to the compositor in the same moment it is drawn |
 
-Proof sheets: `python3 tools/gev2/edit_sheets.py layers | transitions | world | formats` (renders through the lock); `spec demo` and `spec cuts` print the demo edit and the reel
-of all transitions.
+Proof sheets: `python3 tools/gev2/edit_sheets.py plates`, then `layers | transitions | world | formats` (renders through the lock); `spec demo` and `spec cuts` print the demo edit and
+the reel of all transitions. A sheet is one long edit of which only the needed frames are rendered (`gev2-export.mjs --worker` with `pick`), so the page, the fonts and the athletes
+load once: use the same way for covers and for checking single moments of an edit.

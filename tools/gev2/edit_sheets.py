@@ -10,10 +10,11 @@
   python3 tools/gev2/edit_sheets.py spec cuts > cuts.json   all transitions one after the other over the plates, with their names
   python3 tools/gev2/edit_sheets.py contact clip.mp4 out.jpg [0.4,1.5,2.7]   frames of a finished clip, 360 px wide like a phone
 Environment: SERVE (bundle, default /tmp/gev2/bundle/edit), OUT (default /tmp/gev2/out/edit), SCALE. Renders go through tools/gev2/lock.sh.
-MODE=jobs only writes the job files (for gev2-stills.mjs, when the queue is managed by hand), MODE=sheet only puts pictures that exist on the sheet.
+A sheet is ONE edit of which only the needed frames are rendered (gev2-export.mjs --worker, job with `pick`): the page, the fonts and the athletes
+are loaded once. MODE=jobs only writes the job files (when the queue is managed by hand), MODE=sheet only puts pictures that exist on the sheet.
 The grounds are A4 athletes on the baked plays gev2-spain and gev2-hammer ($GEV2_ANIM when the bundle is made).
 """
-import json, os, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]
@@ -51,6 +52,41 @@ def run(jobs, scale, name):
     bad = [l for l in r.stdout.splitlines() if not l.startswith('ok')]
     print('\n'.join(l[:900] for l in bad) or f'{name}: {len(jobs)} stills', file=sys.stderr)
     return [j['out'] for j in jobs if os.path.exists(j['out'])]
+
+
+FPS = 30
+FRAMES = {m[0]: int(m[1]) for m in re.findall(r'^  (\w+): \{frames: (\d+)', (R / 'template/src/gev2/edit/transitions.ts').read_text(), re.M)}
+
+
+def strip(cells, name, scale, **top):
+    """many proofs as single frames of one edit. cell = {shots, cuts?, layers?, pics: [(frame of the cell, file)]}; returns the pictures that exist"""
+    E, pick, at = {'format': 'reel', 'fps': FPS, **top, 'shots': [], 'cuts': [], 'layers': []}, {}, 0
+    for c in cells:
+        n, T = len(E['shots']), at / FPS
+        E['cuts'] += [{**k, 'after': k['after'] + n, 'frames': FRAMES[k['type']]} for k in c.get('cuts', [])]
+        for l in c.get('layers', []):
+            a = dict(l['args'])
+            if 'cues' in a:
+                a['cues'] = [{**q, 't0': q['t0'] + T, 't1': q['t1'] + T} for q in a['cues']]
+            E['layers'].append({**l, 't0': l['t0'] + T, 't1': l['t1'] + T, 'args': a})
+        E['shots'] += c['shots']
+        pick.update({at + f: str(o) for f, o in c['pics']})
+        at += sum(round(s['duration'] * FPS) for s in c['shots']) - sum(FRAMES[k['type']] for k in c.get('cuts', []))
+    job, mode, left = OUT / f'_{name}.json', os.environ.get('MODE'), lambda: [o for o in pick.values() if not os.path.exists(o)]
+    job.parent.mkdir(parents=True, exist_ok=True)
+    if mode != 'sheet':
+        if not mode:                                       # asked for again = rendered again
+            for o in pick.values():
+                Path(o).unlink(missing_ok=True)
+        job.write_text(json.dumps({'serveUrl': SERVE, 'props': E, 'pick': pick, 'scale': scale, 'frames': 'jpeg', 'ext': 'jpg', 'budget': 85}))
+        print(job, file=sys.stderr)
+    while not mode and left():
+        k = len(left())
+        r = subprocess.run([str(R / 'tools/gev2/lock.sh'), 'node', 'scripts/gev2-export.mjs', '--worker', str(job)], cwd=R / 'template', capture_output=True, text=True)
+        print(r.stdout[-900:], r.stderr[-900:] if r.returncode else '', file=sys.stderr)
+        if len(left()) == k:
+            sys.exit(f'{name}: no picture came out of this hold')
+    return [o for o in pick.values() if os.path.exists(o)]
 
 
 def plate(name, dur=6.0, slow=0.0):
@@ -127,46 +163,35 @@ def sheet(files, names, cols, cell, out, label=34):
 
 def layers(only=()):
     use_plates()
-    todo = [l for l in LAYERS if not only or l[0] in only]
-    jobs = []
-    for n, pl, ls, at in todo:
-        jobs.append({'props': {'shots': [plate(pl, slow=0.5 if n == 'replay' else 0)], 'layers': [{'type': t, 't0': 0, 't1': 5, 'args': a} for t, a in ls]}, 'frame': round(at * 30), 'out': str(OUT / f'layers/{n}.jpg')})
-    ok = run(jobs, float(os.environ.get('SCALE', 0.5)), 'layers')
+    cells = [{'shots': [plate(pl, slow=0.5 if n == 'replay' else 0)], 'layers': [{'type': t, 't0': 0, 't1': 5, 'args': a} for t, a in ls], 'pics': [(round(at * FPS), OUT / f'layers/{n}.jpg')]} for n, pl, ls, at in LAYERS if not only or n in only]
+    ok = strip(cells, 'layers', float(os.environ.get('SCALE', 0.5)))
     sheet(ok, [Path(f).stem for f in ok], min(6, len(ok)), (360, 640), OUT / ('sheet_layers.jpg' if not only else 'sheet_layers_part.jpg'))
 
 
 def transitions(only=()):
     use_plates()
-    jobs, names = [], []
-    frames = dict(goldSweep=12, navyCurtain=14, courtLine=13, ballMatch=14, whip=10, depthPush=12, focusShift=14, freezeFlash=12, jersey=14, typeWipe=14, playerMask=14, woodGrain=14, perspective=10, speedRamp=8)
+    cells, names = [], {}
     for n, (args, a, b) in CUTS.items():
         if only and n not in only:
             continue
-        k = frames[n]
+        k, pics = FRAMES[n], []
         for q in (0.25, 0.5, 0.75):
-            f = min(k - 1, max(0, round(q * (k + 1)) - 1))
-            jobs.append({'props': {'shots': [plate(a, 2.0), plate(b, 2.0)], 'cuts': [{'after': 0, 'type': n, 'args': args}]}, 'frame': 60 - k + f, 'out': str(OUT / f'cuts/{n}_{int(q * 100)}.jpg')})
-            names.append(f'{n}  {f + 1}/{k}')
-    ok = []
-    for i in range(0, len(jobs), 21):  # two short holds of the lock instead of a long one
-        ok += run(jobs[i:i + 21], float(os.environ.get('SCALE', 0.34)), f'cuts{i}')
-    names = [n for n, j in zip(names, jobs) if j['out'] in ok]
+            f, o = min(k - 1, max(0, round(q * (k + 1)) - 1)), str(OUT / f'cuts/{n}_{int(q * 100)}.jpg')
+            pics.append((30 - k + f, o))
+            names[o] = f'{n}  {f + 1}/{k}'
+        cells.append({'shots': [plate(a, 1.0), plate(b, 1.0)], 'cuts': [{'after': 0, 'type': n, 'args': args}], 'pics': pics})
+    ok = strip(cells, 'transitions', float(os.environ.get('SCALE', 0.34)))
+    names = [names[o] for o in ok]
     sheet(ok, names, 6 if len(ok) > 6 else max(3, len(ok)), (330, 587), OUT / ('sheet_transitions.jpg' if not only else 'sheet_transitions_part.jpg'))
 
 
 def formats():
     """text layouts on the ground of the brand: the plates are 9:16 pictures, so nothing here is tied to a player"""
     pick = {'hook', 'chapter', 'number', 'subtitles', 'score', 'advantage', 'options', 'stats', 'replay', 'lower', 'player', 'closing'}
-    jobs = []
-    for fmt in ('learn', 'square'):
-        for n, pl, ls, at in LAYERS:
-            if n in pick:
-                jobs.append({'props': {'format': fmt, 'guides': n != 'closing', 'shots': [{**plate(pl), 'still': 'navy'}], 'layers': [{'type': t, 't0': 0, 't1': 5, 'args': a} for t, a in ls]}, 'frame': round(at * 30), 'out': str(OUT / f'formats/{fmt}_{n}.jpg')})
-    ok = run(jobs, 0.3, 'formats')
-    for fmt, cell in (('learn', (480, 270)), ('square', (270, 338))):
-        f = [x for x in ok if f'/{fmt}_' in x]
-        if f:
-            sheet(f, [Path(x).stem.split('_')[1] for x in f], 4 if fmt == 'learn' else 6, cell, OUT / f'sheet_{fmt}.jpg')
+    for fmt, cell, cols in (('learn', (480, 270), 4), ('square', (270, 338), 6)):
+        cells = [{'shots': [{**plate(pl), 'still': 'navy'}], 'layers': [{'type': t, 't0': 0, 't1': 5, 'args': a} for t, a in ls], 'pics': [(round(at * FPS), OUT / f'formats/{fmt}_{n}.jpg')]} for n, pl, ls, at in LAYERS if n in pick]
+        ok = strip(cells, fmt, 0.3, format=fmt, guides=True)
+        sheet(ok, [Path(x).stem.split('_')[1] for x in ok], cols, cell, OUT / f'sheet_{fmt}.jpg')
 
 
 # World Type: name, second of the shot shown, shot
@@ -186,9 +211,8 @@ def worlds():
 def world(only=()):
     """TIER and PX (size factor of the composition) come from the environment: DEVELOPMENT 0.5 to try, PRODUCTION for the proof"""
     tier, px, W = os.environ.get('TIER', 'PRODUCTION'), float(os.environ.get('PX', 0.6)), worlds()
-    names = [n for n in W if not only or n in only]
-    jobs = [{'props': {'tier': tier, 'px': px, 'shots': [W[n][1]]}, 'frame': round(W[n][0] * 30), 'out': str(OUT / f'world/{n}.jpg')} for n in names]
-    ok = run(jobs, 1, 'world')
+    cells = [{'shots': [W[n][1]], 'pics': [(round(W[n][0] * FPS), OUT / f'world/{n}.jpg')]} for n in W if not only or n in only]
+    ok = strip(cells, 'world', 1, tier=tier, px=px)
     sheet(ok, [Path(f).stem for f in ok], min(3, len(ok)), (540, 960), OUT / ('sheet_world.jpg' if not only else 'sheet_world_part.jpg'))
 
 
@@ -241,21 +265,20 @@ def eval_rate(clip):
 def reel():
     """every transition in motion, named; made of finished pictures, so it costs almost nothing. For the eye and for flash.py, not a model of an edit"""
     names = list(CUTS)
-    frames = dict(goldSweep=12, navyCurtain=14, courtLine=13, ballMatch=14, whip=10, depthPush=12, focusShift=14, freezeFlash=12, jersey=14, typeWipe=14, playerMask=14, woodGrain=14, perspective=10, speedRamp=8)
     pics, order = list(PLATES), ['tac']
     for n in names:                                       # B of a cut is A of the next one: keep the plates of the table where that is possible
         want = CUTS[n][2]
         order.append(want if want != order[-1] else next(q for q in pics if q != order[-1]))
-    n_in = [0] + [frames[n] for n in names]
-    n_out = [frames[n] for n in names] + [0]
+    n_in = [0] + [FRAMES[n] for n in names]
+    n_out = [FRAMES[n] for n in names] + [0]
     shots = [plate(p, round((16 + a + b) / 30, 4)) for p, a, b in zip(order, n_in, n_out)]
     layers_, at = [], 0
     for i, s in enumerate(shots):
         k = round(s['duration'] * 30)
         if i < len(names):
-            t = (at + k - frames[names[i]]) / 30
-            layers_.append({'type': 'lower', 't0': round(max(0, t - 0.36), 3), 't1': round(t + frames[names[i]] / 30 + 0.12, 3), 'args': {'title': ''.join(' ' + c if c.isupper() else c for c in names[i]), 'y': 0.74}})
-            at += k - frames[names[i]]
+            t = (at + k - FRAMES[names[i]]) / 30
+            layers_.append({'type': 'lower', 't0': round(max(0, t - 0.36), 3), 't1': round(t + FRAMES[names[i]] / 30 + 0.12, 3), 'args': {'title': ''.join(' ' + c if c.isupper() else c for c in names[i]), 'y': 0.74}})
+            at += k - FRAMES[names[i]]
     return {'format': 'reel', 'fps': 30, 'px': 0.5, 'shots': shots, 'cuts': [{'after': i, 'type': n, 'args': CUTS[n][0]} for i, n in enumerate(names)], 'layers': layers_}
 
 

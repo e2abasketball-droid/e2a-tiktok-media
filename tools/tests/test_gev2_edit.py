@@ -84,6 +84,23 @@ class Sheets(unittest.TestCase):
             bad = run({**e, 'layers': [{'type': 'options', 't0': 3, 't1': 4, 'args': {'event': 'no-such-event'}}, {'type': 'tittle', 't0': 0, 't1': 1}]})
             self.assertEqual({p['layer'] for p in bad['problems']}, {'options', 'tittle'})
 
+    def test_sheet_pictures_are_frames_of_one_edit(self):
+        """every proof of a sheet shows its own element: the picked frame lies in the right shot and carries the right transition or layer"""
+        with tempfile.TemporaryDirectory() as d:
+            env = {**os.environ, 'MODE': 'jobs', 'OUT': d, 'SERVE': f'{d}/bundle'}
+            os.makedirs(f'{d}/plates')
+            for n in ('tac', 'dec', 'ham', 'hero'):
+                Path(f'{d}/plates/{n}.jpg').write_bytes(b'x')
+            for kind, key in (('layers', 'layers'), ('transitions', 'trans')):
+                subprocess.run([sys.executable, str(R / 'tools/gev2/edit_sheets.py'), kind], env=env, capture_output=True, text=True, check=True)
+                job = json.loads(Path(f'{d}/_{kind}.json').read_text())
+                Path(f'{d}/e.json').write_text(json.dumps(job['props']))
+                r = json.loads(subprocess.run(['node', 'scripts/gev2-block.mjs', f'{d}/e.json', ','.join(job['pick'])], cwd=R / 'template', capture_output=True, text=True, check=True).stdout)
+                self.assertEqual(r['problems'], [])
+                self.assertEqual(len(r['frames']), len(job['pick']))
+                for f in r['frames']:
+                    self.assertIn(Path(job['pick'][str(f['f'])]).stem.split('_')[0], f[key], f"frame {f['f']}")
+
     def test_segments_cover_the_piece_once(self):
         """the exporter splits a piece without a gap or an overlap and goes on where it stopped"""
         with tempfile.TemporaryDirectory() as d:
