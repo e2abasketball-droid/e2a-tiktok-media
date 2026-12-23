@@ -339,7 +339,7 @@ def drive(S, me, beats, time, out, along=0.80, D=4.15, fov=37, **k):
         return np.array([*(o[:2] + out * (D - 0.3 * p) - v * along), 0.86]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), 0.92]), fov
     c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
     s = Shot('drive', *beats, time, cam, on_body(S, me, 0.3, 0.2, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=100, rim=[1.6, 1.6]))],
-             'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.05, 0.12, 0.14, 0.14)}, **k)
+             'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.10, 0.12, 0.14, 0.14)}, **k)
     s.stand = c[0]
     return s
 
