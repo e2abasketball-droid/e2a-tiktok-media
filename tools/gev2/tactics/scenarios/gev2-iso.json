@@ -12,7 +12,7 @@
  "coverage": {"scheme": "man", "one_pass": "gap", "help": "auto"},
  "actions": [
   {"id": "probe", "who": "O2", "do": "dribble", "path": [[-3.35, 8.35]], "start": 0.4, "pace": 1.5},
-  {"id": "drive", "who": "O2", "do": "drive", "start": "probe.end+0.35", "path": [[-2.3, 7.65, 2.5, "cross"], [-3.05, 6.45], [-2.95, 4.9], [-2.6, 3.8]]},
+  {"id": "drive", "who": "O2", "do": "drive", "start": "probe.end+0.35", "path": [[-1.95, 7.75, null, "cross"], [-3.05, 6.55], [-2.85, 4.9], [-2.5, 3.75]]},
   {"id": "shot", "who": "O2", "do": "pullup", "start": "drive.end+0.3", "contested": true}],
  "expect": [
   {"order": ["drive.cross", "beat", "help", "shot.release"], "says": "crossover beats the first defender, then the low man comes, then the shot"},

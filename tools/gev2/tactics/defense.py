@@ -27,6 +27,7 @@ from geo import (DT, HOOP, F, clamp, cross, dot, in_corner, is_three, seg, side,
 V_SLIDE, V_BACK, V_RUN, V_SPRINT = 3.6, 3.2, 4.6, 6.3
 A_LAT, A_BRAKE, A_TOT = 7.0, 6.5, 8.2
 R_BODY = 0.64                                  # closest a defender lets his centre come to another body (m)
+BLIND = ('back', 'hammer')                     # screens set where he does not look: he only learns about them at the contact
 CONTACT = 0.80                                 # centres closer than this = body contact with a screen
 
 
@@ -178,17 +179,23 @@ def detour(P, T, obstacles):
 
 def step(P, V, T, VT, vcap, brake, bodies):
     """one 0.02 s step toward T (moving with VT): arrive at rest with a braking law, inside the human acceleration circle"""
-    aim, blocked = detour(P, T, bodies)
+    aim, blocked = detour(P, T, [b[:3] for b in bodies if len(b) < 4 or b[3]])
     d = abs(T - P) if not blocked else abs(aim - P) + abs(T - aim)
     Vd = unit(aim - P) * min(vcap, math.sqrt(2 * brake * max(0.0, d))) + VT * (0.0 if blocked else 1.0)
     if abs(Vd) > vcap:
         Vd = unit(Vd) * vcap
-    for C, R, _ in bodies:                            # never into another body: no closing speed inside the contact radius
+    for n, room in ((1j, P.imag - 0.42), (1 + 0j, P.real + 7.2), (-1 + 0j, 7.2 - P.real)):      # the lines: nobody defends from outside
+        vin, ok = -dot(Vd, n), math.sqrt(2 * 4.5 * max(0.0, room))
+        if vin > ok:
+            Vd += n * (vin - ok)
+    for b in bodies:                                  # never into another body: no closing speed inside the contact radius
+        C, R = b[0], b[1]
         w = P - C
         gap = abs(w) - R
         if gap < 1.2:
             n = unit(w) if abs(w) > 1e-6 else 1 + 0j
-            vin, ok = -dot(Vd, n), math.sqrt(2 * 5.0 * max(0.0, gap - 0.02))
+            vb = clamp(dot(b[4], n), 0.0, 3.5) if len(b) > 4 else 0.0        # a body that comes at him: he gives way
+            vin, ok = vb * (1 - smooth(gap, 0.0, 0.7)) - dot(Vd, n), math.sqrt(2 * 5.0 * max(0.0, gap - 0.02))
             if vin > ok:                              # closing speed he can still brake before the contact
                 Vd += n * (vin - ok)
             if gap < 0.0:
@@ -329,7 +336,7 @@ class Defence:
             return
         c, H, V = self.c, self.c.P[own][k], self.c.V[own][k]
         vd = max(3.0, abs(V))
-        best = None
+        cand = []
         weak = [d for d in self.free_helpers(own, b) if side(c.P[self.man[d]][k], 0.8) != side(H, 0.3)]
         lowman = min(weak, key=lambda d: abs(self.pos[d] - HOOP)) if weak else None
         for d in self.free_helpers(own, b):
@@ -348,14 +355,14 @@ class Defence:
             m = -9 if m is None else m
             low = abs(self.pos[d] - HOOP)
             score = m - 0.05 * low - (0.5 if abs(M - H) < 4.5 and is_three(M) else 0.0)
-            if d == lowman and m > -0.65:                             # the low man owns the rim: he goes first if he can be there
-                score += 0.8
             if self.cov.get('help') == d:
                 score += 99
-            if best is None or score > best[0]:
-                best = (score, d, m)
-        if best:
-            d = best[1]
+            cand.append((score, d))
+        if cand:
+            cand.sort(reverse=True)
+            d = cand[0][1]
+            if any(x == lowman and sc > cand[0][0] - 0.45 for sc, x in cand):
+                d = lowman                                            # the low man owns the rim: he goes, unless another is clearly earlier
             self.helper, self.help_k = d, k + self.rk[d]
             self.broken = True
             self.marks['help'] = c.t[k] + self.react[d]
@@ -367,7 +374,7 @@ class Defence:
         best = None
         big = next((d for d in self.ids if self.home[d] == r), None)
         for d in self.ids:
-            if d in (b, big) or self.man[d] in (own, None) or d == self.helper:
+            if d in (b, big) or self.man[d] in (own, None) or d == self.helper or (self.cov.get('tag') in self.ids and d != self.cov['tag']):
                 continue
             q = P + (HOOP - P) * 0.62
             s = self.react[d] + time_for(abs(q - self.pos[d]))
@@ -407,6 +414,10 @@ class Defence:
                 else:
                     T = shell_spot(c.P[o][k], C, self.cov.get('one_pass', 'gap'))
                     w = time_for(abs(T - self.pos[d]), max(0.0, dot(self.vel[d], unit(T - self.pos[d]))))
+                if d == self.helper and o == e['from']:
+                    w += 0.7                                          # X-out: the helper never runs back the way he came, he takes the next open man
+                if self.man[d] != o and self.cov.get('hug', {}).get(d, 0) >= 0.9:
+                    w += 2.5                                          # scouting report: he never leaves this shooter
                 cost[d, o] = w + (0.0 if self.man[d] == o else 0.12)
         best = min(itertools.permutations(offs), key=lambda pr: sum(cost[d, o] for d, o in zip(self.ids, pr)))
         for d, o in zip(self.ids, best):
@@ -414,7 +425,9 @@ class Defence:
                 self.pend[d] = (k + self.rk[d], o)
                 self.log.append({'who': d, 'what': ('closes out to ' if o == rcv else 'rotates to ') + o, 'from': self.man[d],
                                  'stimulus': f"pass {e['from']}->{rcv}", 'stim': round(e['t0'], 2), 'delay': round(self.react[d], 2)})
-        self.helper = self.tagger = None
+        self.helper = None
+        if self.tagger and rcv != self.tag_on:                        # the tagger stays with the roller when the pass goes to him
+            self.tagger = None
         self.beat_k = None
         self.beat_n = 0
         if all(self.home[d] == o for d, o in zip(self.ids, best)):
@@ -458,7 +471,8 @@ class Defence:
         if lead and lead != d and fl is None:                        # help the helper: the next defender guards two
             hm = self.man[lead]
             if hm and hm != own and side(c.P[hm][k]) == side(c.P[man][k]) != 0 and self.next_man(d, lead, k):
-                T = split_spot(M, c.P[hm][kd], B)
+                kb = min([kd] + [c.k(x['start']) for x in c.screens if x['on'] == d and x['who'] == hm and x['kind'] in BLIND])
+                T = split_spot(M, c.P[hm][kb], B)                     # (he watches the ball: he does not see the screener's last steps)
                 return T, 0j, V_RUN, 5.0, 'split', 0.12
         strong = in_corner(M) and side(M) == side(B, 0.3)          # the strong corner never sinks away from his shooter
         T = shell_spot(M, B, cov.get('one_pass', 'gap'), cov.get('hug', {}).get(d, 0.45 if strong else 0.0),
@@ -510,9 +524,9 @@ class Defence:
         if how in ('drop', 'ice'):
             gap = clamp(0.36 * dr, 1.25, 2.5)
             T = B + unit(HOOP - B) * gap
-            ahead = dot(R - B, unit(HOOP - B))                         # the roller must never get behind him: sink with him
-            if ahead > gap - 0.5 and abs(R - HOOP) < 6.0:
-                T += (R + unit(HOOP - R) * 0.9 - T) * 0.35
+            ahead = dot(R - B, unit(HOOP - B))                         # the roller must never get behind him: the closer he is, the more he goes with him
+            if kd * DT > s['end'] and abs(R - HOOP) < 7.6:
+                T += (R + unit(HOOP - R) * 1.25 - T) * 0.70 * smooth(ahead, gap - 2.0, gap + 0.2)
             return T, VB * 0.75, V_RUN, 4.5, 'drop', 0.15
         if how in ('hedge', 'show') and dt < 0.75:
             T = B + unit(VB if abs(VB) > 1 else toward) * 1.05
@@ -536,7 +550,7 @@ class Defence:
         u = unit(HOOP - B)
         rel = self.pos[d] - B
         front = dot(rel, u)
-        helped = self.helper and k >= (self.help_k or 0) + 10 and abs(self.pos[self.helper] - B) < 1.9
+        helped = self.helper and k >= (self.help_k or 0) + 6
         if front < 0.2 and dot(VB, u) > 1.0 and not helped:           # beaten: turn, run, get back between the ball and the rim
             T = B + VB * 0.22 + u * 0.95
             return T, VB * 0.9, V_SPRINT, 5.0, 'chase', 0.05
@@ -555,7 +569,7 @@ class Defence:
     def help(self, d, k, own, B, VB):
         """stop the ball: straight at it, between ball and basket, chest to the ball, about 1 m away, slowing down all the way"""
         P = self.pos[d]
-        aim = HOOP + 1j * 1.3 * smooth(-B.imag, -1.9, -0.9)
+        aim = HOOP + 1j * 1.7 * smooth(-B.imag, -1.9, -0.9)
         u = unit(aim - B)
         vd = max(0.0, dot(VB, u))
         gap = 1.08
@@ -575,12 +589,18 @@ class Defence:
         T = zone_spot(d, B)
         # the ball defender of the zone: the nearest one whose area holds the ball. He closes out, the others slide.
         spots = {x: zone_spot(x, B) for x in self.ids}
-        ball_x = min(self.ids, key=lambda x: abs(spots[x] - B))
+        lane = abs(B.real) < 2.7 and abs(B - HOOP) < 4.6
+        goal = lambda x: 1.3 if dot(self.pos[x] - B, unit(HOOP - B)) < 0 else 0.0           # behind the ball = he cannot stop it
+        post = abs(B - HOOP) < 5.0 and abs(B.real) < 4.9 and not lane                       # posts and gaps on both sides belong to the middle man
+        ball_x = min(self.ids, key=lambda x: (0.75 * abs(self.pos[x] - B) + goal(x) if lane else 0.0) + (0.25 if lane else 1.0) * abs(spots[x] - B)
+                     - (2.2 if post and x == 'X5' else 0.0))
         flash = None
         for o in c.P:                                                 # a man standing inside his area pulls him one step (never out of it)
             if o == own:
                 continue
             Q = c.P[o][kd]
+            if dot(unit(Q - self.pos[d]), unit(B - self.pos[d])) < -0.17:     # behind his eyes (he watches the ball): the blind-side cut
+                continue
             if abs(Q - T) < 1.7 and min(self.ids, key=lambda x: abs(spots[x] - Q)) == d:
                 flash = Q
         if d == ball_x:
@@ -590,8 +610,10 @@ class Defence:
                 return T2, 0j, V_SPRINT, 3.6, 'closeout', 0.05
             far = abs(self.pos[d] - T2) > 0.6
             return T2, VB * 0.9, V_SPRINT if far else V_SLIDE, 3.8 if far else 5.0, 'closeout' if far else 'on-ball', 0.15
-        if flash is not None:
-            T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.35
+        if lane:                                                      # ball in the middle: everybody shrinks to the rim, nobody runs away from it
+            T = HOOP + unit(self.pos[d] - HOOP) * clamp(abs(self.pos[d] - HOOP) * 0.7, 1.5, 4.2)
+        elif flash is not None:
+            T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40
         return T, VB * 0.25, V_RUN + 0.6, 4.8, 'zone', 0.28
 
     def after_shot(self, d, k):
@@ -612,17 +634,19 @@ class Defence:
         c, out = self.c, []
         for o in c.P:
             Q = c.P[o][min(c.n - 1, k + 5)] if abs(c.V[o][k]) < 6.5 else c.P[o][k]
-            sd = 0
+            sd, seen = 0, True
             for s in c.screens:
+                if s['who'] == o and s['on'] == d and s['kind'] in BLIND and s['id'] not in self.contact and c.k(s['start']) <= k <= c.k(s['end']):
+                    seen = False
                 if s['who'] == o and s['on'] == d and c.k(s['set']) - 5 <= k <= c.k(s['end']) + 10:
                     way = self.cov.get('on_ball' if s['kind'] == 'ball' else 'off_screen', 'over')
                     if way in ('over', 'trail', 'under') and s.get('user_side'):
                         sd = s['user_side'](self.pos[d]) * (1 if way in ('over', 'trail') else -1)
             r = R_BODY + (0.08 if o == self.man[d] or o == c.owner[k] else 0.0)
-            out.append((Q, r, sd))
+            out.append((Q, r if seen else 0.60, sd, seen, c.V[o][k]))
         for x in self.ids:
             if x != d:
-                out.append((self.pos[x], R_BODY, 0))
+                out.append((self.pos[x], R_BODY, 0, True, self.vel[x]))
         return out
 
     def run(self):
@@ -672,7 +696,13 @@ class Defence:
                 if left < 0.55:                                       # every run is over before the clip ends
                     self.stopping[d] = True
                 if self.stopping.get(d):                              # the last steps of a stop: a clean, smooth end of the run
-                    V2 = V - unit(V) * min(abs(V), max(4.0, abs(V) / max(0.04, left - 0.04) if left < 0.55 else 0.0) * DT)
+                    dec = max(4.0, abs(V) / max(0.04, left - 0.04) if left < 0.55 else 0.0)
+                    for b in bs:                                      # somebody stands in his way: brake harder
+                        w = b[0] - P
+                        fwd, gap = dot(w, unit(V)), abs(w) - b[1]
+                        if fwd > 0 and abs(cross(w, unit(V))) < b[1] and abs(V) > 0.1:
+                            dec = max(dec, min(9.0, abs(V) ** 2 / (2 * max(0.05, gap - 0.03))))
+                    V2 = V - unit(V) * min(abs(V), dec * DT)
                     P2 = P + (V + V2) / 2 * DT
                     if abs(V2) < 1e-6:
                         self.moving[d] = self.stopping[d] = False

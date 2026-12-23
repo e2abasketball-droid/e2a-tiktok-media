@@ -32,7 +32,7 @@ def spot(kind, D, user, exit_, want=None, dist=None, VD=0j):
     if want is None:
         want = exit_ + unit(HOOP - exit_) * 1.0
     if dist is None:
-        dist = STEP_M + 0.06 if KINDS.get(kind, {}).get('blind') else CONTACT_D
+        dist = STEP_M + 0.06 if KINDS.get(kind, {}).get('blind') else 0.92      # never in his lap: he runs into it, the screener does not
     if kind == 'ball':
         # on the side the ball will use, a little below the defender: he has to go over the top or duck under
         down = unit(D - user)
@@ -136,7 +136,7 @@ def check(play, facing=None):
             f = unit(look - P(on, t_set))
             ang = math.degrees(math.acos(clamp(dot(f, unit(P(who, t_set) - P(on, t_set))), -1, 1)))
             gap = abs(P(who, t_set) - P(on, t_set))
-            blind = ang > 95
+            blind = ang > 110
             if blind and gap < STEP_M - 0.12 and tc is not None:
                 prob.append(f'blind screen set {gap:.2f} m from {on}: he needs one step (0.9 m)')
             # the user goes shoulder to hip

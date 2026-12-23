@@ -11,9 +11,9 @@
  "coverage": {"scheme": "man", "help": "auto"},
  "actions": [
   {"id": "jab", "who": "O2", "do": "dribble", "path": [[-5.75, 5.95]], "start": 0.5, "pace": 2.6},
-  {"id": "drive", "who": "O2", "do": "drive", "start": "jab.end+0.06", "path": [[-4.55, 6.35], [-2.7, 5.2], [-1.75, 4.35]]},
+  {"id": "drive", "who": "O2", "do": "drive", "start": "jab.end+0.06", "path": [[-4.6, 6.55], [-2.6, 5.05], [-1.45, 3.75]]},
   {"id": "kick", "do": "pass", "from": "O2", "to": "O4", "style": "overhead", "arc": 3.0, "start": "max(help.set+0.1, drive.end+0.25)", "guess": 3.0},
-  {"id": "extra", "do": "pass", "from": "O4", "to": "O3", "style": "chest", "start": "kick.catch+0.5", "guess": 4.6},
+  {"id": "extra", "do": "pass", "from": "O4", "to": "O3", "style": "chest", "start": "kick.catch+0.4", "guess": 4.6},
   {"id": "shot", "who": "O3", "do": "shoot", "start": "extra.catch+0.62", "contested": true}],
  "expect": [
   {"order": ["beat", "help", "kick.release", "kick.catch", "extra.release", "extra.catch", "shot.release"], "says": "beaten, help, kick, extra pass, shot"},

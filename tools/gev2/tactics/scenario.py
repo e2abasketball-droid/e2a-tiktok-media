@@ -168,7 +168,7 @@ def offence(spec, marks, spots, notes):
         if s['use'] is None:
             s['use'] = ev(a.get('use', s['set'] + 0.25), {**marks, **mk}, s['set'] + 0.25)
             mk[s['id'] + '.use'] = s['use']
-        s['end'] = ev(a['leave'], {**marks, **mk}, s['use'] + 0.5) if 'leave' in a else s['use'] + S.KINDS[s['kind']]['leave']
+        s['end'] = ev(a['leave'], {**marks, **mk}, s['use'] + 1.0) if 'leave' in a else s['use'] + S.KINDS[s['kind']]['leave']
         mk[s['id'] + '.end'] = s['end']
         if s['exit_to'] is None:
             s['exit_to'] = M[s['for']].pos
@@ -294,7 +294,8 @@ def engine_actions(R, dur):
                 cuts.append((e['t1'] + 0.12, max(e['t1'] + 0.14, nxt - 0.36), 'face', 'rim'))
         for s in R['screens']:
             if s['who'] == o:
-                cuts.append((s['set'], s['end'], 'screen', s['on']))
+                tc = df.contact.get(s['id'], s['use'])
+                cuts.append((min(s['set'] + 0.2, max(s['set'] + 0.04, tc - 0.04)), s['end'], 'screen', s['on']))
         if fin and fin['player'] == o:
             cuts.append((max(0, fin['t0'] - 0.5), fin['t0'] + 0.6, 'face', 'rim'))
         cuts.sort()
@@ -315,6 +316,9 @@ def engine_actions(R, dur):
         sp = [abs(P[min(k + 1, len(P) - 1)] - P[max(0, k - 1)]) / (2 * DT) for k in range(len(P))]
         lab = []
         for k, m in enumerate(df.mode[x]):
+            if lab and lab[-1][0] == 'closeout' and sp[k] > 1.45 and m in ('on-ball', 'closeout', 'zone', 'help'):
+                lab.append(lab[-1])                               # a closeout is over when he has chopped his speed away, not before
+                continue
             if fin and m != 'boxout' and fin['t0'] - 0.12 <= k * DT <= fin['t0'] + 0.5 and abs(P[k] - ctx.P[fin['player']][min(k, ctx.n - 1)]) < 2.6:
                 lab.append(('contest', fin['player']))
             elif m == 'closeout':
