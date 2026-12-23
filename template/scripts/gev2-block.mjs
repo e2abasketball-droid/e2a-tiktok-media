@@ -38,6 +38,11 @@ for (let f = 0; f < tl.total; f++) for (const l of e.layers ?? []) {
     if (/NaN|Infinity|>undefined/.test(h)) throw new Error('a value is not a number');
   } catch (x) { const error = String(x.message ?? x).slice(0, 300), key = (e.layers.indexOf(l)) + error, p = seen.get(key); if (p) p.frames++; else seen.set(key, {frame: f, frames: 1, layer: l.type, error}); }
 }
+// the ball match needs a ball in both pictures
+for (const t of tl.trans) if (t.type === 'ballMatch') for (const [k, i] of [[0, t.i], [0.45, t.i], [0.55, t.i + 1], [1, t.i + 1]]) {
+  const f = t.from + Math.round(k * (t.n - 1)), s = makeShot(data[i], i, slot(f, i).clip, W, H), b = s.at('ball'), q = s.px(b), r = Math.abs(s.px([b[0], b[1], b[2] + 0.12]).y - q.y);
+  if (!q.visible || q.x < -r || q.x > W + r || q.y < -r || q.y > H + r) seen.set('ball' + f, {frame: f, frames: 1, layer: 'cut ballMatch', error: 'the ball is outside of the picture of shot ' + i});
+}
 const out = (list ? list.split(',').map(Number) : tl.slots.flatMap((s) => [s.from + 2, s.from + Math.round(s.n / 2), s.from + s.n - 3])).filter((f) => f >= 0 && f < tl.total).map((f) => {
   const {i, clip} = slot(f, shotAt(tl, f)), s = makeShot(data[i], i, clip, W, H), P = (p) => { const q = s.px(p); return [q.x, q.y, q.visible]; }, arc = (a) => [6.75 * Math.sin(a), 1.575 + 6.75 * Math.cos(a)], L = (a, b, n = 12) => Array.from({length: n}, (_, k) => [[a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n], [a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n]]);
   const words = [...(s.spec.fx ?? []).filter((x) => x.fx === 'worldType'), ...(s.spec.floor ?? []).filter((x) => x.painter === 'worldTypeFloor')].map(({args: a, painter}) => {

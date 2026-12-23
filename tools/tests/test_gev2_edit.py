@@ -89,6 +89,9 @@ class Sheets(unittest.TestCase):
             self.assertAlmostEqual((left + right) / 2, 270, delta=4)
             bad = run({**e, 'layers': [{'type': 'options', 't0': 3, 't1': 4, 'args': {'event': 'no-such-event'}}, {'type': 'tittle', 't0': 0, 't1': 1}]})
             self.assertEqual({p['layer'] for p in bad['problems']}, {'options', 'tittle'})
+            for k in e['shots'][1]['camera']:                            # the second picture looks away from the ball
+                k['rig']['target'][0] += 9
+            self.assertIn('cut ballMatch', {p['layer'] for p in run(e)['problems']})
 
     def test_sheet_pictures_are_frames_of_one_edit(self):
         """every proof of a sheet shows its own element: the picked frame lies in the right shot and carries the right transition or layer"""
