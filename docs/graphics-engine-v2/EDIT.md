@@ -58,7 +58,8 @@ runs it first: a FAIL stops the export. A clean list is not an approval.
 - `cuts`: `after` = index of the shot before the cut, `type` (§5), `frames` 8-14 (each type has its own default), `args`. The two shots overlap by these frames, so the
   piece gets shorter by them. No entry = hard cut.
 - `layers`: `t0`, `t1` in seconds of the piece; `args` as in §4. A layer speaks about the shot that is seen; `shot` (index) fixes another one.
-- `audio`: one stem or a list (`src`, `from`, `at`, `gainDb`, `fadeIn`, `fadeOut`): files that exist already; nothing is generated here.
+- `audio`: one stem or a list (`src`, `from`, `at`, `gainDb`, `fadeIn`, `fadeOut`): files that exist already, path from the repository root or from
+  `template/public`; nothing is generated here. `from` can put the drop of the music on the moment of insight.
 - `px`: size factor of the whole piece with the same layout (0.5 = 540 x 960, about a quarter of the pixels for the renderer; `--scale` only shrinks the finished picture).
 
 ## 3. World Type

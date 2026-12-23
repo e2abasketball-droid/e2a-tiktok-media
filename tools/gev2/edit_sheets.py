@@ -8,6 +8,7 @@
   python3 tools/gev2/edit_sheets.py world [name ...]        World Type in the scene (real 3D renders; TIER, PX)
   python3 tools/gev2/edit_sheets.py spec demo > demo.json   the demo edit as JSON (render it with template/scripts/gev2-export.mjs)
   python3 tools/gev2/edit_sheets.py spec cuts > cuts.json   all transitions one after the other over the plates, with their names
+  python3 tools/gev2/edit_sheets.py contact clip.mp4 out.jpg [0.4,1.5,2.7]   frames of a finished clip, 360 px wide like a phone
 Environment: SERVE (bundle, default /tmp/gev2/bundle/edit), OUT (default /tmp/gev2/out/edit), SCALE. Renders go through tools/gev2/lock.sh.
 MODE=jobs only writes the job files (for gev2-stills.mjs, when the queue is managed by hand), MODE=sheet only puts pictures that exist on the sheet.
 The grounds are A4 athletes on the baked plays gev2-spain and gev2-hammer ($GEV2_ANIM when the bundle is made).
@@ -215,6 +216,28 @@ def demo():
 
 
 
+
+def contact(clip, out, seconds=''):
+    fps = eval_rate(clip)
+    n = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', clip], capture_output=True, text=True, check=True).stdout.strip().strip(','))
+    at = [min(n - 1, round(float(t) * fps)) for t in seconds.split(',')] if seconds else [round((i + 0.5) * n / 12) for i in range(12)]
+    files = []
+    tmp = OUT / 'contact'
+    tmp.mkdir(parents=True, exist_ok=True)
+    for f in at:
+        o = tmp / f'{f:05d}.png'
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', clip, '-vf', f'select=eq(n\\,{f})', '-frames:v', '1', str(o)], check=True)
+        files.append(str(o))
+    from PIL import Image
+    w, h = Image.open(files[0]).size
+    sheet(files, [f'{f / fps:.2f} s' for f in at], min(6, len(files)), (360, round(360 * h / w)), out)
+
+
+def eval_rate(clip):
+    a, b = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', clip], capture_output=True, text=True, check=True).stdout.strip().strip(',').split('/')
+    return int(a) / int(b)
+
+
 def reel():
     """every transition in motion, named; made of finished pictures, so it costs almost nothing. For the eye and for flash.py, not a model of an edit"""
     names = list(CUTS)
@@ -238,4 +261,4 @@ def reel():
 
 if __name__ == '__main__':
     cmd, rest = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
-    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest), 'formats': formats, 'world': lambda: world(rest), 'spec': lambda: print(json.dumps(reel() if rest[:1] == ['cuts'] else demo()))}.get(cmd, lambda: sys.exit(__doc__))()
+    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest), 'formats': formats, 'world': lambda: world(rest), 'contact': lambda: contact(*rest), 'spec': lambda: print(json.dumps(reel() if rest[:1] == ['cuts'] else demo()))}.get(cmd, lambda: sys.exit(__doc__))()
