@@ -180,7 +180,7 @@ def shape(A, play, e, style=None):
     qg = mixc(qc[:, IX[f'hand.{off}']], qg1, inb)
     ong = np.where(f < a, 0, np.where(f < fr + 10, 1.0, smooth01((fr + 40 - f) / 30)))
     # ---- arms: elbows in front of the shoulders, the one of the shooting hand under the ball, the other one a little out
-    for s, tgt, q, o, pole, c in ((side, hand, qh, on, 0.90 * d + 0.10 * lat - 0.42 * UP, curl), (off, guide, qg, ong, 0.80 * d - 0.42 * lat - 0.42 * UP, keys(k, [-40, -5, 4, 30], [0.28, 0.24, 0.12, 0.25]))):
+    for s, tgt, q, o, pole, c in ((side, hand, qh, on, 0.90 * d + float(np.clip(0.10 + 2.2 * (xl + 0.06), -0.40, 0.10)) * lat - 0.42 * UP, curl), (off, guide, qg, ong, 0.80 * d - 0.42 * lat - 0.42 * UP, keys(k, [-40, -5, 4, 30], [0.28, 0.24, 0.12, 0.25]))):
         fing = {b: np.where((o > 0)[:, None], x, qc[:, IX[f'{b}.{s}']]) for b, x in fingers(rig, s, q, c).items()}
         qc = arm_ik(rig, qc, hips, sc, s, tgt, q, o, fing, np.broadcast_to(pole, (n, 3)), o * np.where(f < fr, inb, 1.0))[0]
     b1 = min(n, fr + max(S['hold'] + 23, 41))                                                  # legs, hips and every other frame stay as they were, to the bit
