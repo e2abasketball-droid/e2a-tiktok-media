@@ -38,6 +38,8 @@ WIPE = {'type': 'courtLine', 'frames': 13}
 SLOW, HOLD, INTO, OUT = 0.33, 0.70, 0.36, 0.30
 #: seconds the film stays on the two men of the duel before the camera has the whole floor
 OPEN = 0.85
+#: second at which the question goes: only then the light behind the ball comes (two graphics at a time, never three)
+HOOK = 1.95
 #: beats of the track that are played (first, last): a strong bar, the phrase before the quiet part, the quiet part under the stops, the climax on the shot, its end under the last hit
 SCORE = {'src': 'music/cinematic/cine-01.mp3', 'parts': [(8, 12), (16, 44), (52, 60)]}
 NUM = {'O1': 4, 'O2': 11, 'O3': 23, 'O4': 8, 'O5': 15, 'X1': 7, 'X2': 10, 'X3': 21, 'X4': 9, 'X5': 14}
@@ -81,16 +83,20 @@ class Story(T.Story):
 
 
 # ------------------------------------------------------------------------------------------------ time
-def clock(p0, parts):
-    """[[clip second, play second]]: ('run', play second, speed) or ('hold', seconds)"""
+def clock(p0, parts, soft=0.12):
+    """[[clip second, play second]]: ('run', play second, speed) or ('hold', seconds). The renderer draws a smooth curve through the keys: a long run at real speed gets a key near both of its ends,
+    so that only the last `soft` seconds bend into the next speed and the rest is exactly 1.0x"""
     K, c, p = [[0.0, p0]], 0.0, p0
     for kind, x, *v in parts:
         if kind == 'run':
-            c, p = c + (x - p) / v[0], x
+            z, q = c + (x - p) / v[0], x
+            if v[0] == 1.0 and z - c > 3 * soft:
+                K += [[c + soft, p + soft], [z - soft, x - soft]]
+            c, p = z, q
         else:
             c += x
-        K.append([round(c, 4), round(p, 4)])
-    return K
+        K.append([c, p])
+    return [[round(a, 4), round(b, 4)] for a, b in K]
 
 
 def play_at(K, c):
@@ -203,16 +209,21 @@ class Film:
     def whole(self):
         s, d = self.s, self.T['play'][1] + self.half
         p0 = round(s.make + 0.5 - self.T['play'][1], 3)               # the ball is through the net before the wipe comes
-        K = [[0, p0], [round(d, 4), round(p0 + d, 4)]]
+        K = [[0, p0], [round(d, 4), round(p0 + d, 4)]]                # 1.0x from the first to the last frame
         self.A = K
         c = lambda t: t - p0
         wide = [s.handler, s.guard, s.helper, s.open_man]
-        top, low = (0.05, 0.05, 0.27, 0.17), (0.045, 0.045, 0.14, 0.17)
-        need = [(0, {'ids': [s.handler, s.guard], 'safe': (0.13, 0.13, 0.27, 0.36)}), (OPEN, {'ids': wide, 'safe': top}), (1.6, {'ids': wide, 'safe': low}), (c(s.t_key - 0.6), {'ids': [s.handler, s.helper, s.open_man, s.rotator, s.shooter], 'safe': low}),
-                (c(s.first['t1'] - 0.1), {'ids': [s.open_man, s.shooter, s.rotator, s.late], 'safe': low}), (c(s.last['t1']), {'ids': [s.shooter, s.late], 'rim': True, 'safe': low, 'extra': self.arc()})]
+        top, low, go = (0.05, 0.05, 0.27, 0.15), (0.045, 0.045, 0.14, 0.15), (0.05, 0.12, 0.13, 0.17)
+        need = [(0, {'ids': [s.handler, s.guard], 'safe': (0.13, 0.13, 0.27, 0.36)}), (OPEN, {'ids': wide, 'safe': top}), (1.6, {'ids': wide, 'safe': low}), (c(s.t_key - 0.6), {'ids': [s.handler, s.helper, s.open_man, s.rotator, s.shooter], 'safe': go}),
+                (c(s.first['t1'] - 0.1), {'ids': [s.open_man, s.shooter, s.rotator, s.late], 'safe': go}), (c(s.last['t1']), {'ids': [s.shooter, s.late], 'rim': True, 'safe': go, 'extra': self.arc()})]
         cam = follow(s, K, d, need, [(0, -106), (c(s.t_key), -104), (c(s.release + 0.3), -86)], [(0, 71)], [(0, 27)], calm=0.5)
         ess = [{'ids': wide, 't0': p0, 't1': s.t_key}, {'ids': [s.open_man, s.rotator, s.shooter, s.late], 't0': s.t_key, 't1': s.last['t1']}, {'ids': [s.shooter, s.late], 't0': s.last['t1'], 't1': s.make + 0.3}]
-        return self.spec(d, K, cam, 'tactical', 'the whole possession once at real speed, seen along the pass: nobody who matters is hidden', ess, floor=self.ball_ring(p0, s.release, c), fx=[{'fx': 'trail', 'args': {}, 'clip': [0, round(d, 3)]}])
+        return self.spec(d, K, cam, 'tactical', 'the whole possession once at real speed, seen along the pass: nobody who matters is hidden', ess, floor=self.ball_ring(p0, s.release, c), fx=self.trail((HOOK, d - 2 * self.half)))
+
+    @staticmethod
+    def trail(*clips):
+        """the light behind a flying ball, only while less than two other graphics are on"""
+        return [{'fx': 'trail', 'args': {}, 'clip': [round(a, 3), round(z, 3)]} for a, z in clips]
 
     def arc(self, n=9):
         s = self.s
@@ -238,20 +249,20 @@ class Film:
         S = self.stops = [round(c(t - 0.002) + HOLD / 2, 3) for t in (s.t1, s.t2, s.t3)]
         one, two = [s.handler, s.guard, s.helper, s.open_man], [s.handler, s.helper, s.open_man, s.rotator]
         three = [s.open_man, s.shooter, s.rotator, s.late]
-        safe, near, low = (0.045, 0.045, 0.215, 0.17), (0.1, 0.1, 0.17, 0.24), (0.06, 0.06, 0.13, 0.2)
+        first, safe, near, low = (0.045, 0.045, 0.205, 0.125), (0.045, 0.045, 0.215, 0.155), (0.08, 0.1, 0.17, 0.22), (0.05, 0.11, 0.13, 0.2)
         end = c(s.release)
-        need = [(0, {'ids': one[:3], 'safe': safe}), (c(s.help['t0'] - 0.8) + 0.35, {'ids': one, 'safe': safe}), (S[0] + 0.75, {'ids': two, 'safe': safe}), (S[1] + 0.5, {'ids': [*three, s.handler], 'safe': safe}), (S[1] + 1.1, {'ids': three, 'safe': safe}),
-                (S[2] + HOLD / 2 + 0.5, {'ids': [s.shooter, s.late], 'safe': near}), (end + 0.45, {'ids': [s.shooter], 'rim': True, 'safe': low, 'extra': self.arc()})]
-        cam = follow(s, K, d, need, [(0, -107), (S[2], -107), (end, -101), (c(s.make), -91)], [(0, 71)], [(0, 27)], calm=0.55)
+        need = [(0, {'ids': one[:3], 'safe': first}), (c(s.help['t0'] - 0.8) + 0.35, {'ids': one, 'safe': first}), (S[0] + 0.75, {'ids': two, 'safe': safe}), (S[1] + 0.5, {'ids': [*three, s.handler], 'safe': safe}), (S[1] + 1.1, {'ids': three, 'safe': safe}),
+                (S[2] + HOLD / 2 + 0.5, {'ids': [s.shooter, s.late], 'safe': near}), (end + 0.3, {'ids': [s.shooter], 'rim': True, 'safe': low, 'extra': self.arc()})]
+        cam = follow(s, K, d, need, [(0, -92), (S[0] - 0.3, -107), (S[2], -107), (end, -101), (c(s.make), -91)], [(0, 71)], [(0, 27)], calm=0.55)
         a, h, r = [(round(x - HOLD / 2 - INTO, 3), round(x + HOLD / 2 + OUT, 3)) for x in S]
         floor = [{'painter': 'advantagePulse', 'args': {'a': s.handler, 'd': s.guard}, 'clip': [a[0], a[1]], 'in': 0.1, 'out': 0.24},
                  {'painter': 'helpCommit', 'args': {'d': s.helper, 'man': s.open_man, 't0': round(s.help['t0'], 3), 't1': round(s.t2, 3), 'number': True}, 'clip': [round(h[0] - 0.3, 3), h[1]], 'in': 0.1, 'out': 0.24},
                  {'painter': 'chase', 'args': {'d': s.late, 'o': s.shooter, 'from': round(s.chasers[-1]['t0'] - 0.5, 3), 'size': 0.6}, 'clip': [r[0], round(c(s.release + 0.08), 3)], 'in': 0.1, 'out': 0.2}]
-        ring = [x for x in self.ball_ring(q0, s.t1 - 0.2, c)]
+        ring = self.ball_ring(q0, play_at(K, a[0] - 0.12), c)
         calm = [{'clip': [round(x - 0.35, 3), round(y + 0.35, 3)], 'players': who, 'k': 0.7, 'in': 0.5, 'out': 0.5} for (x, y), who in ((a, [s.handler, s.guard]), (h, [s.handler, s.helper, s.open_man]), (r, [s.late, s.shooter, s.open_man]))]
         ess = [{'ids': one, 't0': s.help['t0'] - 0.8, 't1': s.t1 + 0.1}, {'ids': two, 't0': s.t1 + 0.1, 't1': s.t_key}, {'ids': three, 't0': s.t_key, 't1': got}, {'ids': [s.shooter, s.late], 't0': got, 't1': s.release + 0.2}, {'ids': [s.shooter], 't0': s.release + 0.2, 't1': s.make}]
-        self.life = [(a[0] - 0.42, a[1] + 0.42), (h[0] - 0.3, h[1] + 0.12), (r[0] - 0.3, r[1] + 0.62)]
-        return self.spec(d, K, cam, 'tactical', 'the same seconds again in one take, time stops three times: who is beaten, who helps and whom he leaves, how far the last man has to run; then the shot', ess, floor=[*ring, *floor], calm=calm, fx=[{'fx': 'trail', 'args': {}, 'clip': [0, round(d, 3)]}])
+        self.life = [(a[0] - 0.42, a[1] + 0.42), (h[0] - 0.3, h[1] + 0.12), (r[0] - 0.7, r[1] + 0.2)]
+        return self.spec(d, K, cam, 'tactical', 'the same seconds again in one take, time stops three times: who is beaten, who helps and whom he leaves, how far the last man has to run; then the shot', ess, floor=[*ring, *floor], calm=calm, fx=self.trail((h[1] + 0.12, r[0] - 0.05), (self.life[2][1] + 0.05, d)))
 
     def words(self):
         s, b = self.s, self.T['why'][0] - self.half
@@ -259,7 +270,7 @@ class Film:
         m1, m2, m3 = s.off(s.t1)[0], s.gap(s.helper, s.open_man, s.t2), s.gap(s.late, s.shooter, s.t3)
         self.metres = {'advantage': round(m1, 2), 'help': round(m2, 2), 'rotation': round(m3, 2), 'release': round(s.gap(s.late, s.shooter, s.release), 2)}
         L = [('1', 'Advantage', f'{n(s.guard)} beaten by {m1:.1f} m'), ('2', 'Help', f'{n(s.helper)} leaves {n(s.open_man)}'), ('3', 'Rotation', f'{n(s.late)} is late to {n(s.shooter)}')]
-        out = [{'type': 'hook', 't0': -0.75, 't1': 1.95, 'args': {'kicker': 'Drive & kick', 'lines': ['Who is open?'], 'size': T.title(['Who is open?'], 0.845, 176), 'scrim': 0.7}},
+        out = [{'type': 'hook', 't0': -0.75, 't1': HOOK, 'args': {'kicker': 'Drive & kick', 'lines': ['Who is open?'], 'size': T.title(['Who is open?'], 0.845, 176), 'scrim': 0.7}},
                {'type': 'replay', 't0': round(b + 0.03, 3), 't1': round(b + self.life[0][0] - 0.03, 3), 'args': {'text': 'Replay'}}]
         out += [{'type': 'chapter', 't0': round(b + x, 3), 't1': round(b + y, 3), 'args': {'n': k, 'title': t, 'sub': u, 'scrim': 0.55}} for (x, y), (k, t, u) in zip(self.life, L)]
         rel = b + clip_at(self.K, s.release)
