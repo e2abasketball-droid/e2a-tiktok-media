@@ -115,6 +115,9 @@ def _base_cached(p):
 
 
 M.base = _base_cached  # the pack is parsed once per process
+# mh_body.curl_fingers bends the fingers about the PALM NORMAL (sideways): middle and ring finger cross over the index, the "claw" of every
+# earlier mesh. A4 starts from the straight MakeHuman hand and poses it in a4hands.py.
+mh_body.curl_fingers = lambda P, B, J: P
 
 
 class Body:
@@ -548,14 +551,8 @@ def pose_glb(G, rig, q, hips, sc=1.0, morph=None):
 
 
 # ------------------------------------------------------------------------------------------------ rig JSON
-def rig_json(body, prof, correctives, kit=None):
-    rest, lm, J = body.rest, body.lm, body.J
-    rj = {'pelvis': rest['hips']['head'], 'chest': rest['neck']['head'], 'head': rest['head']['head'] + np.array([0, -0.06, 0.07])}
-    for s_ in 'LR':
-        rj.update({'hip' + s_: rest['thigh.' + s_]['head'], 'knee' + s_: rest['shin.' + s_]['head'], 'ankle' + s_: rest['foot.' + s_]['head'],
-                   'toe' + s_: rest['toe.' + s_]['tail'], 'shoulder' + s_: rest['upperarm.' + s_]['head'], 'elbow' + s_: rest['forearm.' + s_]['head'],
-                   'wrist' + s_: rest['hand.' + s_]['head'], 'hand' + s_: lm['handtip' + s_],
-                   'ball' + s_: np.array([lm['ball' + s_][0], lm['ball' + s_][1], 0.0]), 'heel' + s_: np.array([lm['heel' + s_][0], lm['heel' + s_][1], 0.0])})
+def finger_frames(J):
+    """hand landmarks of the rig JSON (palm point and direction = where tools/gev2/ball puts the ball)"""
     fing = {}
     for s_ in 'LR':
         g_ = lambda k: np.asarray(J[k.replace('#', s_)], float)
@@ -571,6 +568,18 @@ def rig_json(body, prof, correctives, kit=None):
         tax = np.cross(tseg, pn); tax /= np.linalg.norm(tax)
         palm = (W_ + K_) / 2 + pn * 0.012
         fing[s_] = {k: np.round(v, 5).tolist() for k, v in (('K', K_), ('M', M_), ('T', T_), ('TB', TB), ('TT', TT), ('W', W_), ('palm', palm), ('axis', ax), ('thumbAxis', tax), ('palmN', pn))}
+    return fing
+
+
+def rig_json(body, prof, correctives, kit=None):
+    rest, lm, J = body.rest, body.lm, body.J
+    rj = {'pelvis': rest['hips']['head'], 'chest': rest['neck']['head'], 'head': rest['head']['head'] + np.array([0, -0.06, 0.07])}
+    for s_ in 'LR':
+        rj.update({'hip' + s_: rest['thigh.' + s_]['head'], 'knee' + s_: rest['shin.' + s_]['head'], 'ankle' + s_: rest['foot.' + s_]['head'],
+                   'toe' + s_: rest['toe.' + s_]['tail'], 'shoulder' + s_: rest['upperarm.' + s_]['head'], 'elbow' + s_: rest['forearm.' + s_]['head'],
+                   'wrist' + s_: rest['hand.' + s_]['head'], 'hand' + s_: lm['handtip' + s_],
+                   'ball' + s_: np.array([lm['ball' + s_][0], lm['ball' + s_][1], 0.0]), 'heel' + s_: np.array([lm['heel' + s_][0], lm['heel' + s_][1], 0.0])})
+    fing = finger_frames(J)
     return {'version': 'e2a-athlete-a4', 'variant': prof, 'H': 2.1, 'height_m': PROFILES[prof]['height_m'], 'role': PROFILES[prof]['role'],
             'source': 'MakeHuman base mesh and targets (ara3d-data 1.1.0, CC0-1.0) morphed by tools/gev2/athletes/build_a4.py',
             'kit': kit or {}, 'bones': [{'name': b, 'parent': rest[b]['parent'], 'head': np.round(rest[b]['head'], 5).tolist(), 'tail': np.round(rest[b]['tail'], 5).tolist(),

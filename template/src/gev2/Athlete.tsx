@@ -10,6 +10,7 @@ import type {Kit} from './kits';
 import type {Character} from './cast';
 import {castTexture, extrasOf, hairOf} from './cast';
 import {HAIRS, jerseyTexture, shortsTexture, SKINS} from './kits';
+import {armChain, armOffsets} from './hands';
 import {NOISE, patch, rep} from './shader';
 import type {Shader} from './shader';
 
@@ -256,7 +257,10 @@ export class Athlete {
   private uj = clothU();
   private us = clothU();
   private rootQ = new THREE.Quaternion();
-  constructor(template: THREE.Object3D, rig: RigDesc, boneOrder: string[], model: AthleteModel, look: AthleteLook, extras?: THREE.Object3D) {
+  /** arms of this body and of the body the animation was made on, see reach() */
+  private arms: {idx: number[]; own: THREE.Vector3[]; diff: THREE.Vector3[]}[] = [];
+  /** src = rig of the animation: when it is another body, the arms are fitted so that the hands (and the ball in them) stay where it put them */
+  constructor(template: THREE.Object3D, rig: RigDesc, boneOrder: string[], model: AthleteModel, look: AthleteLook, extras?: THREE.Object3D, src?: RigDesc) {
     this.obj = SkeletonUtils.clone(template);
     for (const n of extras ? extrasOf(look.character) : []) {
       // hang the accessory on the bones of this athlete
@@ -280,7 +284,32 @@ export class Athlete {
       this.order.push({name: b.name, bone, parent: b.parent ? at.get(b.parent)! : -1, rest, idx: boneOrder.indexOf(b.name)});
     }
     this.order[0].bone.parent!.getWorldQuaternion(this.rootQ);
+    if (src && src !== rig && model.kind === 'a4') for (const s of ['L', 'R'] as const) {
+      const a = armOffsets(rig, s, 0.92).map((v) => new THREE.Vector3(...P3(v))), b = armOffsets(src, s, 0.92).map((v) => new THREE.Vector3(...P3(v)));
+      this.arms.push({idx: armChain(s).map((n) => boneOrder.indexOf(n)), own: a, diff: b.map((v, i) => v.clone().sub(a[i]))});
+    }
     this.dress(model, look);
+  }
+
+  /** two-bone reach: upper arm and forearm turn by a few degrees until the ball point of this hand lies where the rig of the animation has it */
+  private reach(p: Pose2, sc: number) {
+    const v = new THREE.Vector3(), q = new THREE.Quaternion();
+    for (const {idx, own, diff} of this.arms) {
+      const Q = idx.map((i) => p.quats[i]), at = [new THREE.Vector3(...P3(p.hips))], d = new THREE.Vector3();
+      for (let i = 0; i < 7; i++) {
+        if (i < 6) at.push(at[i].clone().add(v.copy(own[i]).applyQuaternion(Q[i]).multiplyScalar(sc)));
+        d.add(v.copy(diff[i]).applyQuaternion(Q[i]).multiplyScalar(sc));
+      }
+      const S = at[4], E = at[5], W = at[6], T = W.clone().add(d.clampLength(0, 0.06));
+      const a = E.distanceTo(S), b = W.distanceTo(E), n = T.clone().sub(S), L = Math.min(n.length(), (a + b) * 0.9995);
+      n.normalize();
+      const c = Math.max(-1, Math.min(1, (a * a + L * L - b * b) / (2 * a * L)));
+      const side = E.clone().sub(S).addScaledVector(n, -E.clone().sub(S).dot(n));
+      if (side.length() < 1e-5) continue;
+      const E2 = S.clone().addScaledVector(n, a * c).addScaledVector(side.normalize(), a * Math.sqrt(1 - c * c)), T2 = S.clone().addScaledVector(n, L);
+      Q[4].premultiply(q.setFromUnitVectors(E.clone().sub(S).normalize(), E2.clone().sub(S).normalize()));
+      Q[5].premultiply(q.setFromUnitVectors(W.clone().sub(E).normalize(), T2.sub(E2).normalize()));
+    }
   }
 
   private dress(model: AthleteModel, look: AthleteLook) {
@@ -350,8 +379,10 @@ export class Athlete {
     }
   }
 
-  pose(p: Pose2, sc: number) {
+  /** hands = weights of the hand morphs at this moment (hands.ts) */
+  pose(p: Pose2, sc: number, hands?: Record<string, number>) {
     const {obj, order} = this;
+    if (this.arms.length) this.reach(p, sc);
     obj.scale.setScalar(sc);
     const h = P3(p.hips);
     for (let i = 0; i < order.length; i++) {
@@ -367,7 +398,7 @@ export class Athlete {
     root.parent!.worldToLocal(vW.set(h[0], h[1], h[2]));
     root.position.copy(vW);
     obj.updateMatrixWorld(true);
-    for (const m of this.morphs) for (const [k, i] of Object.entries(m.morphTargetDictionary!)) m.morphTargetInfluences![i] = this.fixed[k] ?? p.morph[k] ?? 0;
+    for (const m of this.morphs) for (const [k, i] of Object.entries(m.morphTargetDictionary!)) m.morphTargetInfluences![i] = this.fixed[k] ?? hands?.[k] ?? p.morph[k] ?? 0;
     const setU = (u: ClothU, o: number) => {
       const s = P3(p.cloth, o);
       u.uSway.value.set(s[0] / sc, s[1] / sc, s[2] / sc);

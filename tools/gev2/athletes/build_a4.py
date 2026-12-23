@@ -15,10 +15,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from a4lib import *  # noqa
 import bpy
 import a4parts as AP
-import bpy
+import a4hands as AH
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+HAND_TRIS = (1100, 1.45)         # LOD0: triangles per hand, LOD1: how much bigger the collapse sees a hand
+LOD1_BODY = 3400                 # LOD1: triangles of the skin (2500 in the first build)
 T0 = time.time()
 log = lambda *x: print('[%.0fs]' % (time.time() - T0), *x, flush=True)
 
@@ -357,7 +359,6 @@ def build_topology(ref):
     r = reg[src]
     zt, yz = P[:, 2], P[:, 1]
     vw = np.zeros(len(P))
-    vw[r == 6] = 1.0
     hj = ref.J['head____head']
     scalp = (r == 0) & ((zt > hj[2] + 0.095) | ((yz > hj[1] + 0.02) & (zt > hj[2] - 0.03)))
     ear = (r == 0) & (np.abs(P[:, 0]) > 0.079) & (yz > hj[1] - 0.045) & (yz < hj[1] + 0.04) & (np.abs(zt - hj[2] - 0.03) < 0.05)
@@ -371,16 +372,27 @@ def build_topology(ref):
     lm = (r1 > 0.5) & (P1[:, 2] < 1.80); nl = int(lm[T2].all(1).sum())
     T2, UV2, S_, v2 = decimate(P1, T2, UV2, v2, 1 - 0.36 * nl / len(T2), lm.astype(float))
     S = S_ @ S
+    # hands: fingers need triangles (the first build left 87 per hand: claws). Their own step, about HAND_TRIS each
+    P1 = S @ P; hd = S @ (r == 6).astype(float) > 0.5; nh = int(hd[T2].all(1).sum())
+    T2, UV2, S_, v2 = decimate(P1, T2, UV2, v2, 1 - (nh - 2 * HAND_TRIS[0]) / len(T2), hd.astype(float))
+    S = S_ @ S
     t.body = dict(T=T2, UV=UV2, S=S @ sp.csr_matrix((np.ones(len(src)), (np.arange(len(src)), src)), shape=(len(src), NBODY)), weld=v2)
-    log('body tris', n0, '->', len(T2), 'verts', len(UV2))
+    log('body tris', n0, '->', len(T2), 'verts', len(UV2), 'left hand', int((np.linalg.norm(S @ P - ref.J['finger3-1.L____head'], axis=1) < 0.10)[T2].all(1).sum()))
     # LOD 1: skin under the kit goes first (never seen at that size), then plain quadric decimation (no vertex group: it wrecks thin limbs)
     P2 = t.body['S'] @ Vb
     hid = (t.body['S'] @ (cov & (np.where(covJ, d1, 9) > 0.012) & (np.where(covS, d2, 9) > 0.05)).astype(float)) > 0.97
     T2b = T2[~hid[T2].all(1)]
     used = np.unique(T2b); mp = -np.ones(len(P2), int); mp[used] = np.arange(len(used))
-    T3, UV3, S3, v3 = decimate(P2[used], mp[T2b], UV2[used], np.unique(v2[used], return_inverse=True)[1], 2500 / len(T2b), None)
+    # the collapse sees hands and head enlarged, so fingers and face keep their share of the triangles
+    Pm = P2.copy()
+    for s_ in 'LR':
+        w_, k_ = ref.J[f'wrist.{s_}____head'], ref.J[f'finger3-1.{s_}____head']; ax = (k_ - w_) / np.linalg.norm(k_ - w_)
+        u_ = (P2 - w_) @ ax; m_ = (np.linalg.norm(P2 - w_, axis=1) < 0.30)
+        Pm += ((HAND_TRIS[1] - 1) * smo(u_ / 0.05) * m_)[:, None] * (P2 - w_)
+    hc = ref.J['head____head']; Pm += (0.35 * smo((P2[:, 2] - hc[2]) / 0.06))[:, None] * (P2 - hc)
+    T3, UV3, S3, v3 = decimate(Pm[used], mp[T2b], UV2[used], np.unique(v2[used], return_inverse=True)[1], LOD1_BODY / len(T2b), None)
     t.body1 = dict(T=T3, UV=UV3, S=S3 @ t.body['S'][used], weld=v3)
-    log('body LOD1 tris', len(T3))
+    P3 = S3 @ P2[used]; log('body LOD1 tris', len(T3), 'left hand', int((np.linalg.norm(P3 - ref.J['finger3-1.L____head'], axis=1) < 0.10)[T3].all(1).sum()))
     return t
 
 
@@ -422,8 +434,14 @@ def build_profile(prof, t, ref, lods=('0', '1')):
     dF = {f: b.face_delta(f) for f in FACES}
     base_face = dF[face]
     V_all = b.V + base_face                         # default face baked in; the others are morph targets relative to it
+    # hands: the MakeHuman hand is posed here (relaxed) and gets its morph targets; the finger bones of the rig move no vertex any more
+    V_all = V_all.copy()
+    V_all[:NBODY], hands = AH.hand_shapes(b, V_all[:NBODY], prof, finger_frames(b.J), log)
     V = V_all[:NBODY]
     W0 = smooth_weights(b, t)
+    for s_ in 'LR':
+        for f_ in ('fingers1.', 'fingers2.', 'thumb.'):
+            W0[:, BI['hand.' + s_]] += W0[:, BI[f_ + s_]]; W0[:, BI[f_ + s_]] = 0
     poses = key_poses(b)
     Nb = vnormals(V, t.Fb)
     disp = V - ref.V[:NBODY]
@@ -462,7 +480,7 @@ def build_profile(prof, t, ref, lods=('0', '1')):
     W /= W.sum(1, keepdims=True)
     corr, posed = body_correctives(b, V, W, t.Ab, poses)
     faces = {f'face.{f}': (dF[f] - base_face)[:NBODY] for f in FACES if f != face}
-    names = list(poses) + list(faces)
+    names = list(poses) + list(faces) + list(hands)
     for lod in lods:
         parts = []
         # ---- garments
@@ -499,7 +517,7 @@ def build_profile(prof, t, ref, lods=('0', '1')):
         N0 = S @ Nb; p.N = N0 / np.linalg.norm(N0, axis=1, keepdims=True)
         p.morphN = {}
         for nm in names:
-            d = corr[nm] if nm in corr else faces[nm]
+            d = corr[nm] if nm in corr else faces[nm] if nm in faces else hands[nm]
             p.morph[nm] = S @ d
             if np.abs(d).max() > 1e-5:
                 n1 = S @ vnormals(V + d, t.Fb); n1 /= np.linalg.norm(n1, axis=1, keepdims=True)
@@ -515,7 +533,7 @@ def build_profile(prof, t, ref, lods=('0', '1')):
         parts += AP.eyes(b, V_all, {f'face.{f}': dF[f] - base_face for f in FACES if f != face}, lod)
         parts += AP.hair(AP.DEFAULT[prof]['hair'], b, ref, t, V, Nb, faces, lod)
         out[lod] = parts
-    return b, out, [dict(name=n, **poses[n]['meta']) for n in ('knee.L', 'elbow.L', 'knee.R', 'elbow.R', 'hip.L', 'hip.R', 'trunk', 'shoulder.L', 'shoulder.R')], (V, V_all, Nb, W, corr, faces, dF, base_face)
+    return b, out, [dict(name=n, **poses[n]['meta']) for n in ('knee.L', 'elbow.L', 'knee.R', 'elbow.R', 'hip.L', 'hip.R', 'trunk', 'shoulder.L', 'shoulder.R')], (V, V_all, Nb, W, corr, faces, dF, base_face, hands)
 
 
 def smooth_jersey_weights(b, t, W, P, A):
@@ -617,8 +635,8 @@ def main():
             fn = os.path.join(OUTDIR, f'a4_{prof}.glb' if lod == '0' else f'a4_{prof}_lod1.glb')
             sz = write_glb(fn, pp, b.rest, *AP.gltf_materials(prof), extras={'profile': prof, 'height_m': PROFILES[prof]['height_m'], 'face': AP.DEFAULT[prof]['face'], 'licence': 'CC0-1.0 (MakeHuman base) + E2A own work'})
             if lod == '0':
-                V, V_all, Nb, W, corr_, faces, dF, base_face = info
-                ex = AP.extras(prof, b, ref, t, V, Nb, W, {**corr_, **faces}, faces)
+                V, V_all, Nb, W, corr_, faces, dF, base_face, hands = info
+                ex = AP.extras(prof, b, ref, t, V, Nb, W, {**corr_, **faces, **hands}, faces)
                 ez = write_glb(os.path.join(OUTDIR, f'a4_{prof}_extras.glb'), ex, b.rest, *AP.gltf_materials(prof), extras={'profile': prof, 'note': 'optional meshes on the skeleton of a4_' + prof})
                 log('  extras', {p.name: len(p.T) for p in ex}, '%.2f MB' % (ez / 1e6))
             tr = {p.name: len(p.T) for p in pp}
