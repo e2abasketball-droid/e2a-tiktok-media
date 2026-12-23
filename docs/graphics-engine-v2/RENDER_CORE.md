@@ -12,16 +12,18 @@ rendered in another tab.
 | `Gev2Scene.tsx`, `entry.tsx` | React wrapper (loads, holds the frame, mounts one canvas) and compositions `Gev2Still` (one spec), `Gev2Clip` (list of shots) |
 | `anim.ts` | Loader and sampler of the animation file (slerp between baked frames), forward kinematics |
 | `Athlete.tsx` | Skinned GLB, materials (skin, fabric, shoes, hair), cloth motion, morphs, kit; `MODELS` = which mesh for which rig |
+| `cast.ts` | Who plays: A4 body profile per position, painted character, face and hair per player; `cast: "v32"` in the spec returns to the V3.x meshes |
 | `kits.ts` | Kits as data + painter of jersey (numbers front and back) and shorts |
 | `Court.tsx` | Floor shader: FIBA lines as signed distances, wood species, paint, logo, lettering, contact shadows, planar reflection, projection layer |
 | `floorLayer.ts` | **Floor projection layer**: painter API and built-in painters |
+| `fx.ts` | Light effects inside the scene by name (`ballTrail`, `beacon`): additive, occluded by players, mirrored by the floor |
 | `lights.ts` | Light presets as data (softbox environment, keys with contact-hardening shadows, rims, light pool, haze, beams) |
-| `Arena.tsx` | Six environments, seated crowd, LED ribbon and boards, trusses, basket with glass, padding, ring, net, shot clock |
+| `Arena.tsx` | Six environments, seated crowd, LED ribbon and boards, trusses, far roof lamps, basket with glass, padding, shot clock; ring and net move with the ball (`ball/net.ts`) |
 | `post.ts` | Pipeline, three tiers and seven grades as data |
 | `styles.ts` | Style presets = court + arena + light + grade + kits + overlay palette + default lens |
 | `shader.ts` | Shared shader plumbing (soft shadows are patched per material: global three.js chunks stay untouched) |
 
-Assets (original, procedural, deterministic): `public/gev2/floor/wood-detail.jpg` (`tools/gev2/make_wood.py`),
+Athletes A4 (GLB, rig, maps) come from `tools/gev2/athletes`; assets of the render core (original, procedural, deterministic): `public/gev2/floor/wood-detail.jpg` (`tools/gev2/make_wood.py`),
 `public/gev2/athletes/{jersey,shorts}-relief.jpg` (`tools/gev2/make_fabric.py`).
 
 ## 2. Render
@@ -30,6 +32,7 @@ cd template
 scripts/gev2-bundle.sh /tmp/gev2/bundle/v2                       # 3-8 s; copies ~10 MB instead of the 720 MB public folder
 ../tools/gev2/lock.sh node scripts/gev2-stills.mjs jobs.json     # stills (one browser, many jobs)
 ../tools/gev2/lock.sh node scripts/gev2-clip.mjs spec.json out.mp4 [--range 0-29] [--scale 1] [--crf 16]
+../tools/gev2/sheets.py styles --cam tactical,hero               # same frame in all styles (also: lights, floors, arenas, grades)
 ```
 `lock.sh` serialises renders between workers and selects the fast rasteriser (Mesa lavapipe). Baked animations are taken from
 `/tmp/gev2/anim` (`$GEV2_ANIM`), extra athlete meshes from `/tmp/gev2/athletes` (`$GEV2_ATHLETES`). `"profile": true` in the spec
@@ -46,7 +49,8 @@ plus `GEV2_LOG=info` prints milliseconds per stage.
   "focus": [{"at": 0, "on": "O5", "aperture": 0.11, "range": 6}],
   "floor": [{"painter": "ring", "args": {"ids": ["O5"]}, "t0": "roll"},
             {"painter": "route", "args": {"id": "O5", "from": "roll", "to": "catch"}, "t0": "roll", "t1": 3.3}],
-  "players": {"O5": {"num": "15", "skin": 0}}, "shotClock": 14,
+  "fx": [{"fx": "ballTrail", "args": {"seconds": 0.4}}, {"fx": "beacon", "args": {"on": "O5"}, "t0": "catch"}],
+  "players": {"O5": {"num": "15"}}, "cast": "a4", "shotClock": 14,
   "overrides": {"court": {"wood": "darkWalnut"}, "light": "theatre", "kits": {"X": "ice"}}
 }
 ```
@@ -63,6 +67,9 @@ plus `GEV2_LOG=info` prints milliseconds per stage.
 - **Light**: an entry in `LIGHTS` (`lights.ts`). Positions are metres from the focus (x, y to half court, z up). `shadow` = tangent of the
   half angle of the source (0.045 crisp arena key, 0.1 soft studio). `body` lifts the ambient light of the players only.
 - **Grade**: an entry in `GRADES` (`post.ts`). **Kit**: an entry in `KITS` (`kits.ts`). **Environment**: `ARENAS` (`Arena.tsx`).
+- **Light on bodies**: `body` (ambient) and `bounce` (share of the key light that the floor sends back, coloured by the boards; default 0.5).
+- **Graphics on a light floor**: `court.proj.ink` 0..1 turns the projection from light into paint (style `whiteLab` uses 0.92).
+- **Scene effect**: `registerFx('name', (args, palette) => ({object, update: (c) => {...}}))` in `fx.ts`; `c.ball(-0.1)`, `c.player('O5')`, `c.k` (fade).
 - **Athlete mesh**: put `<name>.glb` + `<name>.rig.json` in `public/gev2/athletes/` and use the rig path in the animation, or
   `"players": {"O5": {"model": {"glb": "gev2/athletes/<name>.glb", "rig": "gev2/athletes/<name>.rig.json"}}}`. Material names are the API.
 - **Floor painter**:

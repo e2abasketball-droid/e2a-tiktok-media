@@ -273,7 +273,7 @@ export class Arena {
     this.clock = {tex: t, g: cv.getContext('2d')!, last: ''};
     box(0.66, 0.5, 0.12, 0.03, std('clock', {color: '#0A0D14', roughness: 0.5}), W(0, 0.9, 4.42));
     const face = this.add(new THREE.PlaneGeometry(0.6, 0.45), (() => { const m = new THREE.MeshBasicMaterial({map: t}); m.color.setScalar(2.2); return m; })(), W(0, 0.965, 4.42), {reflect: true});
-    void face;
+    face.rotation.y = Math.PI;   // towards the court
     beam(W(0, 0.88, 3.45), W(0, 0.88, 4.2), 0.05, 0.05);
     void g;
   }

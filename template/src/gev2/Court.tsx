@@ -170,7 +170,7 @@ const FRAG_COLOR = /* glsl */ `
   vec4 proj = vec4(0.0);
   if (qp.x > 0.0 && qp.x < 1.0 && qp.y > 0.0 && qp.y < 1.0) proj = texture2D(uProj, qp);
   C *= 1.0 - uProjK.y * proj.a * (1.0 - uProjK.z);
-  C = mix(C, proj.rgb / max(1e-3, pow(proj.a, 2.2)), min(1.0, proj.a * 1.15) * uProjK.z);
+  C = mix(C, proj.rgb / max(1e-3, pow(proj.a, 2.2)), min(1.0, proj.a * 1.5) * uProjK.z);
   // ---- analytic contact shadows (stable: no screen-space noise): under each shoe and a wide one under the body
   float contact = 1.0;
   for (int i = 0; i < 20; i++) if (uFootK[i] > 0.01) {
