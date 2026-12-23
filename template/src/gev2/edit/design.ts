@@ -48,7 +48,9 @@ export const go = (t: number, a: number, d: number, e: Ease = 'out') => EASE[e](
 export const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 export {clamp};
 /** how a word comes and goes, for every letter: 1 = stands, 0 = under the floor. Tested: starts at 0, ends at 0, never above 1 */
-export const riseOf = (clip: number, i: number, n: number, a: {from?: number; to?: number; in?: number; out?: number; stagger?: number}) => {
-  const from = a.from ?? 0, st = Math.min(a.stagger ?? 0.055, 0.5 / Math.max(1, n)), u = go(clip, from + i * st, a.in ?? 0.7, 'out');
-  return a.to === undefined ? u : u * (1 - go(clip, a.to - (a.out ?? 0.4) - st * n * 0.4 + i * st * 0.4, a.out ?? 0.4, 'in'));
+export const riseOf = (clip: number, i: number, n: number, a: {from?: number; to?: number; in?: number; out?: number; stagger?: number; every?: number}) => {
+  const from = a.from ?? 0, st = a.every ?? Math.min(a.stagger ?? 0.055, 0.5 / Math.max(1, n)),   // every: exact seconds between two letters (one per beat)
+    u = go(clip, from + i * st, a.in ?? 0.7, 'out');
+  const so = a.every === undefined ? st * 0.4 : 0;               // letters that came one by one with `every` go out together
+  return a.to === undefined ? u : u * (1 - go(clip, a.to - (a.out ?? 0.4) - so * n + i * so, a.out ?? 0.4, 'in'));
 };

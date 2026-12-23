@@ -63,6 +63,19 @@ class Audio(unittest.TestCase):
             self.assertLess(np.abs(pcm[:47000]).max(), 1e-4)      # silence before `at`
             self.assertGreater(np.abs(pcm[60000:96000]).max(), 0.05)
 
+    def test_repeated_bars_join_without_overlap(self):
+        """two parts of one file (`dur`) one after the other: the first stops where the second begins"""
+        sys.path.insert(0, str(R / 'tools/gev2'))
+        import audio_finish
+        with tempfile.TemporaryDirectory() as d:
+            src, out = f'{d}/two.wav', f'{d}/out.wav'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=f=300:d=4:r=48000', '-f', 'lavfi', '-i', 'sine=f=1200:d=4:r=48000', '-filter_complex', '[0][1]concat=n=2:v=0:a=1', src], check=True)
+            audio_finish.place({'duration': 4, 'tracks': [{'src': src, 'from': 5, 'at': 0, 'dur': 2, 'fadeIn': 0.006, 'fadeOut': 0.01}, {'src': src, 'from': 1, 'at': 2, 'fadeIn': 0.006, 'fadeOut': 0.1}]}, out)
+            pcm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', out, '-ac', '1', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
+            high = lambda a, b: (lambda q, f: q[np.abs(f - 1200) < 30].max() / q[np.abs(f - 300) < 30].max())(np.abs(np.fft.rfft(pcm[int(a * 48000):int(b * 48000)])), np.fft.rfftfreq(int(b * 48000) - int(a * 48000), 1 / 48000))
+            self.assertGreater(high(0.5, 1.9), 50)       # only the second half of the file
+            self.assertLess(high(2.1, 3.5), 0.02)        # only the first half
+
 
 @unittest.skipUnless((Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')) / 'gev2-spain.anim.json').exists() and (R / 'template/node_modules').exists(), 'needs the baked plays and node_modules')
 class Sheets(unittest.TestCase):
@@ -127,11 +140,69 @@ class Sheets(unittest.TestCase):
                 Path(f'{d}/x.mp4.frames/f{f:05d}.jpg').write_bytes(b'x')
             b = plan()
             self.assertEqual((b[0]['from'], b[-1]['to']), (70, a[-1]['to']))
-            e = json.loads(spec)                                    # a changed edit does not continue in the pictures of the old one
-            e['layers'][0]['args']['cues'][0]['text'] = 'Another text.'
+            # a changed edit: only the pictures the change can touch are gone (here the last shot; the pictures of the first shots stay)
+            for f in range(70, a[-1]['to'] + 1):
+                Path(f'{d}/x.mp4.frames/f{f:05d}.jpg').write_bytes(b'x')
+            e = json.loads(spec)
+            e['shots'][-1]['style'] = 'whiteLab' if e['shots'][-1].get('style') != 'whiteLab' else 'signatureV2'
             Path(f'{d}/demo.json').write_text(json.dumps(e))
-            r = subprocess.run(['node', 'scripts/gev2-export.mjs', f'{d}/demo.json', f'{d}/x.mp4', '--plan'], cwd=R / 'template', capture_output=True, text=True)
-            self.assertEqual(r.returncode, 4, r.stdout + r.stderr[-500:])
+            c = [json.loads(x.read_text()) for x in (Path(q) for q in self.export(d, '--plan', '--segment', '50').stdout.split('\n') if q.endswith('.json'))]
+            n = round(e['shots'][-1].get('duration', 5) * 30)
+            self.assertEqual((c[0]['from'], c[-1]['to']), (a[-1]['to'] + 1 - n, a[-1]['to']))
+            # every second picture: the rest of the film is there already, so only even frames of the last shot are asked for
+            q = [json.loads(Path(x).read_text()) for x in self.export(d, '--plan', '--step', '2').stdout.split('\n') if x.endswith('.json')]
+            want = [int(f) for j in q for f in j['pick']]
+            self.assertTrue(want and all(f % 2 == 0 and f >= c[0]['from'] for f in want))
+            # another engine: the exporter does not mix, unless it is told that the pictures are still right
+            os.makedirs(f'{d}/b')
+            Path(f'{d}/b/bundle.js').write_text('new')
+            self.assertEqual(self.export(d, '--plan', '--serve', f'{d}/b').returncode, 4)
+            self.assertEqual(self.export(d, '--plan', '--keep', '--serve', f'{d}/b').returncode, 0)
+
+    @staticmethod
+    def export(d, *a):
+        return subprocess.run(['node', 'scripts/gev2-export.mjs', f'{d}/demo.json', f'{d}/x.mp4', *a], cwd=R / 'template', capture_output=True, text=True)
+
+
+class WaitingSlot(unittest.TestCase):
+    """a job that waits in the queue for the lock: decides what to do when its turn comes (no browser is started in these cases)"""
+    def run_job(self, **job):
+        with tempfile.TemporaryDirectory() as d:
+            for f in job.pop('there', []):
+                Path(d, f'f{f:05d}.jpg').touch()
+            Path(d, 'job.json').write_text(json.dumps({'dir': d, 'ext': 'jpg', 'props': {}, 'serveUrl': '-', **job}))
+            r = subprocess.run(['node', 'scripts/gev2-export.mjs', '--worker', f'{d}/job.json'], cwd=R / 'template', capture_output=True, text=True)
+            return r.returncode, r.stdout
+
+    def test_leaves_at_once_when_it_is_too_late(self):
+        self.assertEqual(self.run_job(sets=[[0, 2]], until=1), (0, 'too late: nothing rendered\n'))
+
+    def test_nothing_left_in_any_list(self):
+        self.assertEqual(self.run_job(sets=[[0, 2], [4]], there=[0, 2, 4]), (0, 'pictures: there already\n'))
+
+
+class Motion(unittest.TestCase):
+    """the moving sketch (edit_motion.py): which shot a frame of the film shows, and the house lights"""
+    def setUp(self):
+        import edit_motion
+        self.M = edit_motion
+        self.TL = {'slots': [{'i': 0, 'from': 0, 'n': 30}, {'i': 1, 'from': 20, 'n': 30}, {'i': 2, 'from': 40, 'n': 30}],
+                   'trans': [{'i': 0, 'from': 20, 'n': 10, 'type': 'whip'}, {'i': 1, 'from': 40, 'n': 10, 'type': 'goldSweep'}], 'total': 70}
+
+    def test_whip_shows_one_shot_and_changes_in_the_middle(self):
+        p = self.M.picks(self.TL, [19, 20, 24, 25, 29, 30], 30)
+        self.assertEqual([[k for k, _ in on] for on, _ in p], [[0], [0], [0], [1], [1], [1]])
+        self.assertAlmostEqual(p[3][0][0][1], 5 / 30)         # seconds of the clip, not of the film
+
+    def test_sweep_needs_both_pictures(self):
+        p = self.M.picks(self.TL, [39, 40, 49, 50], 30)
+        self.assertEqual([[k for k, _ in on] for on, _ in p], [[1], [1, 2], [1, 2], [2]])
+        self.assertTrue(0 < p[1][1] < p[2][1] < 1)
+
+    def test_house_lights(self):
+        s = {'house': [{'at': 0, 'key': 0.0}, {'at': 1, 'key': 0.0}, {'at': 1.5, 'key': 1.0}]}
+        self.assertEqual([round(self.M.key(s, c), 2) for c in (0, 1, 1.25, 1.5, 9)], [0, 0, 0.5, 1, 1])
+        self.assertEqual(self.M.key({}, 3), 1)
 
 
 if __name__ == '__main__':

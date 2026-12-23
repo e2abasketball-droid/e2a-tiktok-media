@@ -20,7 +20,7 @@ export const fitWorld = (d: ShotData, a: any, W: number, H: number, safe: Safe, 
   for (let k = 0; k < 5; k++) {
     // letters on the floor: their foot stays inside the safe area, so the word may have to lie nearer to the basket
     for (let j = 0; floor && j < 80 && Math.max(f(P(s0 - (wide * h) / 2, 0)).y, f(P(s0 + (wide * h) / 2, 0)).y) > safe.y1; j++) { base[0] += Math.sin(yaw) * 0.05; base[1] -= Math.cos(yaw) * 0.05; }
-    const z = floor ? 0 : h * 0.5 * lines.length;
+    const z = floor ? 0 : (a.z ?? 0) + h * 0.5 * lines.length;
     // the word is centred by its two ends (perspective makes one half look longer than the other)
     s0 = zero((s) => (X(s - (wide * h) / 2, z) + X(s + (wide * h) / 2, z)) / 2 - mid, -9, 9);
     h = zero((q) => X(s0 + (wide * q) / 2, z) - X(s0 - (wide * q) / 2, z) - goal, 0.15, a.maxH ?? (floor ? 3.2 : 2.6 / lines.length));   // the word stays under the glass (2.9 m)

@@ -45,6 +45,15 @@ export const shotAt = (tl: Timeline, f: number) => {
   return i;
 };
 
+/** for every frame a text with everything that can change its picture: the shots that are on screen with their place, their transitions, the graphics
+ *  of that moment (0.6 s margin for fades) and the settings of the whole piece. Two versions of an edit have the same text = the same picture. */
+export const signatures = (e: any, defaults: Record<string, number> = {}): string[] => {
+  const {shots, cuts, layers, audio, ...rest} = e, fps = e.fps ?? 30, tl = layout(shots, cuts, fps, defaults), J = JSON.stringify;
+  const S = tl.slots.map((s) => J([s.from, s.n, shots[s.i], tl.trans.filter((t) => t.i === s.i || t.i === s.i - 1)])), L = (layers ?? []).map((l: any) => ({a: (l.t0 ?? 0) - 0.6, b: (l.t1 ?? tl.total / fps) + 0.6, s: J([l, l.t1 === undefined ? tl.total : 0])}));
+  const all = J(rest);
+  return Array.from({length: tl.total}, (_, f) => [all, ...tl.slots.filter((s) => f >= s.from && f < s.from + s.n).map((s) => S[s.i]), ...L.filter((l: any) => f / fps >= l.a && f / fps <= l.b).map((l: any) => l.s)].join('|'));
+};
+
 type Time = [number, number][];
 /** speed ramp into (side 'end') or out of (side 'start') a cut: play time runs up to `gain` times faster at the cut, over `sec` seconds.
  *  Works on the time map of the shot, so bodies, ball, net and graphics accelerate together. */

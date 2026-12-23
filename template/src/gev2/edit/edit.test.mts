@@ -5,7 +5,7 @@ import test from 'node:test';
 import {bezier, DUR, EASE, FORMATS, go, PLATFORMS, read, riseOf, TYPE} from './design.ts';
 import {lintEdit} from './lint.ts';
 import {clockText, distanceOf, peakOf, speedOf, spellsOf} from './metrics.ts';
-import {layout, progress, ramp, shotAt, transAt} from './timeline.ts';
+import {layout, progress, ramp, shotAt, signatures, transAt} from './timeline.ts';
 
 const S = (...d: number[]) => d.map((duration) => ({duration}));
 const near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b} +- ${e}`);
@@ -19,6 +19,16 @@ test('timeline: shots overlap only while the transition lasts', () => {
   assert.equal(transAt(t, 50)?.type, 'whip');
   assert.equal(transAt(t, 59)?.type, 'whip');
   assert.equal(transAt(t, 60), undefined);
+});
+test('timeline: a change touches only the frames it can change (exporter)', () => {
+  const e = () => ({fps: 30, format: 'reel', shots: [{duration: 2, style: 'a'}, {duration: 3, style: 'a'}, {duration: 1, style: 'a'}], cuts: [{after: 0, type: 'whip', frames: 10}], layers: [{type: 'chapter', t0: 3, t1: 4}, {type: 'closing', t0: 5}]}) as any;
+  const base = signatures(e()), diff = (f: (x: any) => void) => { const x = e(); f(x); const q = signatures(x); return base.map((v, i) => (q[i] === v ? -1 : i)).filter((i) => i >= 0); }, ends = (a: number[]) => [a[0], a[a.length - 1]];
+  assert.equal(base.length, 170);
+  assert.deepEqual(diff(() => {}), []);
+  assert.deepEqual(ends(diff((x) => { x.shots[1].style = 'b'; })), [50, 139]);                    // the shot with its part of the whip
+  assert.deepEqual(ends(diff((x) => { x.cuts[0].args = {dir: 1}; })), [0, 139]);                                     // both shots of a cut
+  assert.deepEqual(ends(diff((x) => { x.layers[0].title = 'x'; })), [72, 138]);                                  // 0.6 s before and after
+  assert.equal(diff((x) => { x.format = 'square'; }).length, 170);
 });
 test('timeline: progress is new in every frame, symmetric, never 0 or 1', () => {
   const t = layout(S(2, 2), [{after: 0, type: 'whip', frames: 10}], 30).trans[0], p = Array.from({length: 10}, (_, i) => progress(t, t.from + i));
@@ -55,6 +65,9 @@ test('World Type letters: under the floor before, standing, under the floor afte
   const a = {from: 0.5, to: 3}, n = 5;
   for (let i = 0; i < n; i++) { assert.equal(riseOf(0.4, i, n, a), 0); assert.ok(riseOf(1.9, i, n, a) > 0.995); assert.ok(riseOf(3.05, i, n, a) < 0.01, `${riseOf(3.05, i, n, a)}`); }
   assert.ok(riseOf(0.7, 0, n, a) > riseOf(0.7, 4, n, a));
+  // one letter per beat: exact, however long the word is, and all of them go out in the same frame
+  const b = {from: 0.5, to: 4, in: 0.02, out: 0.01, every: 0.476};
+  for (let i = 0; i < 3; i++) { assert.equal(riseOf(0.5 + i * 0.476 - 0.001, i, 3, b), 0); assert.equal(riseOf(0.5 + i * 0.476 + 0.03, i, 3, b), 1); assert.equal(riseOf(3.98, i, 3, b), 1); assert.ok(riseOf(4.001, i, 3, b) < 1e-6); }
 });
 test('sizes: nothing below 34 px, the reel frame keeps the margins of all three apps free', () => {
   for (const [k, v] of Object.entries(TYPE)) if (k !== 'track') assert.ok(v >= 34, k);

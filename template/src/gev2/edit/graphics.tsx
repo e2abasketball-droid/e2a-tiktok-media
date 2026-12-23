@@ -70,6 +70,31 @@ const Player: React.FC<LayerProps> = ({a, c}) => {
     </>
   );
 };
+/** LINEUP {items: [{id, role?, line?, at}], y?} : one card for several players. The card stays where the eye is; number, position and line roll over at `at` (seconds of the layer) */
+const Lineup: React.FC<LayerProps> = ({a, c}) => {
+  const L = a.items as {id: string; role?: string; line?: string; at: number}[], i = Math.max(0, L.reduce((q, x, n) => (c.since >= x.at - 1e-6 ? n : q), 0)), k = i ? go(c.since - L[i].at, 0, 0.2) : go(c.since, 0, 0.35), out = leave(c);
+  const S = (a.size ?? 200) * c.u, R1 = 66 * c.u, R2 = 62 * c.u, y = a.y !== undefined ? a.y * c.H : c.safe.y1 - S, num = (x: {id: string}) => c.shot.num(x.id), role = (x: {id: string; role?: string}) => (x.role ?? ROLE[x.id.replace(/\D/g, '')] ?? '').toUpperCase();
+  const nw = Math.max(...L.map((x) => antonWidth(num(x)))) * S, rw = Math.max(...L.map((x) => antonWidth(role(x)))) * R1;
+  const roll = (h: number, w: number, draw: (x: (typeof L)[number]) => React.ReactNode) => (
+    <div style={{position: 'relative', overflow: 'hidden', height: h, width: w}}>
+      {i ? <div style={{position: 'absolute', left: 0, top: 0, transform: `translateY(${-k * 104}%)`}}>{draw(L[i - 1])}</div> : null}
+      <div style={{position: 'absolute', left: 0, top: 0, transform: `translateY(${((1 - k) - out) * 104}%)`}}>{draw(L[i])}</div>
+    </div>
+  );
+  return (
+    <>
+      <Scrim side="bottom" k={go(c.since, 0, 0.35) * c.k * 0.9} size={0.42} />
+      <div style={abs(c.safe.x0, y, {display: 'flex', alignItems: 'flex-end', gap: 26 * c.u})}>
+        {roll(S, nw + 8 * c.u, (x) => <div style={anton(S)}>{num(x)}</div>)}
+        <div style={{paddingBottom: S * 0.04}}>
+          {roll(R1 * 1.04, rw + 12 * c.u, (x) => <div style={anton(R1)}>{role(x)}</div>)}
+          <Thread k={go(c.since, 0.1, 0.5, 'io')} out={out} w={rw} h={LINE.hair * c.u} style={{margin: `${12 * c.u}px 0 ${10 * c.u}px`}} />
+          {roll(R2 * 1.04, rw + 12 * c.u, (x) => <div style={{...anton(R2), color: INK.goldLight}}>{x.line ?? ''}</div>)}
+        </div>
+      </div>
+    </>
+  );
+};
 /** a figure tied to a player: value, unit, small line, leader */
 const Tied: React.FC<{c: LayerCtx; id: string; value: string; unit: string; label: string; dx?: number; dy?: number; bar?: number; children?: React.ReactNode}> = ({c, id, value, unit, label, dx, dy, bar, children}) => {
   const S = TYPE.value * c.u, w = Math.max(value.length * S * 0.46 + unit.length * S * 0.24 + 20 * c.u, label.length * TYPE.small * c.u * 0.62), h = S * 1.75, p = c.shot.px(c.shot.at(id, 2.0)), f = floatAt(c, id, 2.0, dx, dy, w, h), right = f.x + w / 2 > p.x, out = leave(c);
@@ -211,4 +236,4 @@ const Lower: React.FC<LayerProps> = ({a, c}) => {
     </>
   );
 };
-export const GRAPHICS: Record<string, React.FC<LayerProps>> = {score: Score, shotClock: ShotClock, player: Player, speed: Speed, distance: Distance, possession: Possession, advantage: Advantage, options: Options, stats: Stats, replay: Replay, lower: Lower};
+export const GRAPHICS: Record<string, React.FC<LayerProps>> = {score: Score, shotClock: ShotClock, player: Player, lineup: Lineup, speed: Speed, distance: Distance, possession: Possession, advantage: Advantage, options: Options, stats: Stats, replay: Replay, lower: Lower};

@@ -80,6 +80,7 @@ the players in front, mirrored in the varnish; they rise out of the floor one af
 | `fit` | share of the free width the word fills at second `fitAt` of the shot (default: 0.7 s after `from`); height and centre are solved through the camera, then the letters stay where they are. The word is never higher than 2.6 m in total (`maxH` per line changes it), so it stays under the glass. Without `fit`: `h` (cap height in m) or, on the floor, `w` / `size` |
 | `look` | `signature` ivory face, gold sides · `gold` · `navy` for white halls · `light` letters of light for dark halls (the strongest one: it shines on the floor); or `colors`. `gold` needs a bright hall: in the wood hall the side away from the light turns dark bronze |
 | `from`, `to`, `in`, `out`, `stagger`, `gleam`, `dim` | seconds of the SHOT; `gleam: 0` switches the running light off |
+| `every`, `z` | exact seconds from letter to letter (one letter per beat); height of the word when it floats |
 | floor only | `outline`, `color`, `rule: false` (thin gold line under the word), `yaw` (default: reads from the camera) |
 
 Rules: one word in the world per shot, at most eight letters in a 9:16 frame; it is the headline, so no 2D title beside it; not in front of players, never across the
@@ -113,7 +114,8 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `track` | `{"on": "O5", "seconds": 1.3}` | signature line: the path really travelled |
 | `decision` | `{"event": {"type": "decision", "players": ["O1"]}}` | gold corners close around the moment, then the choice |
 | `mark` | `{}` | small logo in the corner |
-| `closing` | `{"line": "Read it. Then play it."}` | last card: navy, logo, MORE THAN A GAME. Give it 2.2 s or more and put a `"still": "navy"` shot under it |
+| `lineup` | `{"items": [{"id": "O1", "role": "Point guard", "line": "1.88 m", "at": 0}, ...]}` | one player after the other: number, position, one fact; `at` = second of the layer |
+| `closing` | `{"line": "Read it. Then play it."}` | last card: navy, logo, MORE THAN A GAME. Give it 2.2 s or more and put a `"still": "navy"` shot under it. Over a dark hall: `ground: false`, with `w`, `y` (logo) and `pace` |
 
 ## 5. Transitions
 Each one is a small GLSL function over the two pictures in linear light, evaluated 10 to 28 times inside the shutter of every frame: what travels is really blurred (focusShift, freezeFlash and woodGrain do not travel).
@@ -138,6 +140,9 @@ Each one is a small GLSL function over the two pictures in linear light, evaluat
 
 ## 6. Export
 Quick look at a cut, real frames with titles, effects and transitions: `python3 tools/gev2/edit_frames.py edit.json sheet.jpg --every 15 --serve <bundle>` (0.3 s per frame).
+The whole piece as movement, without a render and without the lock: `python3 tools/gev2/edit_motion.py edit.json sketch.mp4 --step 1` (simple figures, exact cameras, time maps, cuts,
+house lights, words, old plates and the finished sound; 55 s of film in about 60 s) and `... sketch.jpg --beats 126 --cols 20` (one picture per beat in 2 s). Do this first: rhythm, camera and
+reading time are right or wrong here already. Materials, light, blur, arcs and floor graphics need real frames.
 ```bash
 cd template
 scripts/gev2-bundle.sh /tmp/gev2/bundle/mine
@@ -162,8 +167,15 @@ Cost measured on the 4-core machine without a GPU (`PRODUCTION`, `px` 0.5): 0.8 
 
 The exporter renders frames in segments, each under its own short hold of the render lock (`--budget` seconds at most, the rest queues again), and encodes once at the end: there is no join in the stream. The first frame of
 a segment repeats the last one of the segment before; both are compared and the PSNR is written to `out.mp4.report.json` with frames, size, bit rate and loudness; below 50 dB the exporter says JOIN FAILED (exit 5).
-It can be started again after a stop (frames that exist are kept); after a change of the edit or of the bundle it refuses to mix old and new pictures: delete `out.mp4.frames`, or `--keep`. Sound: stems placed and faded, one fixed gain to -14 LUFS, true-peak limiter at -1 dBTP
+It can be started again after a stop (frames that exist are kept). After a change of the EDIT only the frames that change can touch are rendered again (the shot, both shots of a cut, the graphics of that
+moment); after a new BUNDLE it refuses to mix old and new pictures: delete `out.mp4.frames`, or `--keep`. `--step 14`, then `--step 2`, then no step = the same film as a sheet, as a draft with half the
+pictures and in full; every run uses the pictures of the one before. Sound: stems placed and faded, one fixed gain to -14 LUFS, true-peak limiter at -1 dBTP
 (`tools/gev2/audio_finish.py`, meter of `tools/audio/e2a_sound_events.py`).
+A long queue: put slots into it first and decide late. `tools/gev2/lock.sh node scripts/gev2-export.mjs --worker job.json` reads `job.json` when its turn comes; with `sets` = [[frames], [frames], ...] it renders the
+first list that has missing pictures (most important first), with `until` = milliseconds it leaves at once when it is too late. Start it detached (`setsid nohup ... &`): a slot that belongs to a job with a time limit is lost with it.
+
+**A film that is cut on music** is written in beats: `tools/gev2/pieces/beatfilm.py` (shots with beats and marks of the play, cameras that say WHAT must be in the picture, bars of the music in any order, one
+segment in several worlds, effects from events). Example: `tools/gev2/pieces/showcase.py`.
 
 ## 7. Files and how to add something
 | | |
