@@ -70,6 +70,24 @@ def full_windows(q, base):
     return out
 
 
+def lift_catch(play, base, q, ball, high=1.30):
+    """the V3.3 run-up to a layup can sink to the floor (full_windows) and takes the catch down to the knees: the ball (changed in place) is caught at the chest.
+    Returns the frames of these catches"""
+    z, out = base.players[q.id].hips[:, 2], []
+    for a, b, kind in full_windows(q, base):
+        for k, t0, t1, _ in q.events:
+            f = int(round(t0 * FPS))
+            if kind == 'layup' and k == 'catch' and a - 30 <= f < a + 3 and z[f] < 0.8 * np.median(z) and ball[f, 2] < high:
+                g = f + int(np.argmax(ball[f:b, 2] >= high))
+                r = next((int(round(e['t0'] * FPS)) for e in play['ball'] if e['type'] == 'pass' and e['to'] == q.id and abs(e['t1'] - t0) < 0.05), f - 12)
+                up = np.zeros(len(ball))
+                up[f:g] = high - ball[f:g, 2]
+                up[r:f] = up[f] * np.linspace(0, 1, f - r, endpoint=False)
+                ball[:, 2] += gauss(up[:, None], 1.5)[:, 0]
+                out.append(f)
+    return out
+
+
 def compile_play(play, base, lib, only=None, verbose=True):
     n = base.n
     M = Matcher(lib)
@@ -77,6 +95,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
     rep = {'play': play['id'], 'players': {}}
     out_players = {}
     ball = base.ball.pos.copy()
+    sunk = {}
+    for pid, q in Q.items():
+        sunk[pid] = lift_catch(play, base, q, ball)
     ball_w = np.zeros((n, 3))
     M2 = {}
     for i, (pid, q) in enumerate(Q.items()):
@@ -172,7 +193,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
             f0 = int(round(t0 * FPS))
             if kind == 'pass':
                 wa = np.maximum(wa, ramp(n, f0 - 20, f0 + 16, 12)[:, None])
-            elif kind == 'catch':
+            elif kind == 'catch' and f0 not in sunk[pid]:
                 wa = np.maximum(wa, ramp(n, f0 - 20, f0 + 6, 14)[:, None])
         two = q.holdb & (q.dist33.max(1) < 0.35)
         wa = np.maximum(wa, gauss(np.repeat(two[:, None].astype(float), 2, 1), 4))
@@ -188,7 +209,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 if frm and not any(a <= t0 * FPS - 30 < b for a, b, _ in W):
                     free = 1 - gauss(q.has_ball.astype(float)[:, None], 4)[:, 0]
                     if free[max(0, int(t0 * FPS) - 50):max(1, int(t0 * FPS) - 8)].min(initial=1) > 0.95:
-                        qc = BH.ready_hands(rig, qc, hips, q.sc, int(round(t0 * FPS)), np.concatenate([Q[frm].root, np.full((n, 1), 1.4)], 1))
+                        qc = BH.ready_hands(rig, qc, hips, q.sc, int(round(t0 * FPS)), np.concatenate([Q[frm].root, np.full((n, 1), 1.4)], 1),
+                                            2 if int(round(t0 * FPS)) in sunk[pid] else -14)
         scr = gauss((q.screen & (q.speed < 1.2) & ~q.has_ball).astype(float)[:, None], 7)[:, 0] * (1 - wa.max(1))
         qc = arms_screen(rig, qc, hips, q.sc, scr)
         for scr, c in q.hits:

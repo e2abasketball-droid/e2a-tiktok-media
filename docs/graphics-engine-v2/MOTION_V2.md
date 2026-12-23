@@ -36,7 +36,7 @@ python3 tools/gev2/motion/compile.py --play template/tactical/plays/X.json --bas
 python3 tools/gev2/motion/slide.py X.v33.anim.json X.m2.anim.json [--per-player] [--pops] [--json out.json]
 python3 -m pytest -q tools/tests/test_gev2_motion.py                  # 23 tests; the compiler tests need a V3.3 bake (GEV2_ANIM=<file>)
 GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 20 tests of section 6 on the finished files of the ten plays
-GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_closeup.py  # 23 tests of section 6b
+GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_closeup.py  # 24 tests of section 6b
 python3 tools/gev2/motion/lineup.py --help                                # the line-up: row or wedge, seconds, who holds the ball
 ```
 Needs numpy and scipy. Same input, same bytes (tested). Compile time on the shared 4-core machine: 4 to 10 s (up to 33 s while other jobs ran) per play.
@@ -237,6 +237,7 @@ Order inside `bodies.py`: V3.3 bake, `compile.py`, `ball/refit.py`, `dunk.py` (o
 | situation | what the bodies do now |
 |---|---|
 | Layup | the OUTSIDE hand finishes (left of the ring for the attack = left hand): `gev2-bake-v33.mts --outside-hand`, on for every play except the five classic ones. The ball lies on the hand from above (0.74 to 0.87 of the way from palm to ball is straight up), the fingers go to the ring, after the release the wrist rolls over in 0.15 s and hangs loose. A `hand` in the event wins |
+| Catch before a layup | at the chest (1.30 m) also when the V3.3 run-up sinks to the floor (left-hand finish of zone23: it was 0.96 m, the hands dived 0.7 m for the ball) |
 | Take-off | the last foot of a layup and BOTH feet of a jump shot are on the floor until the body rises (V3.3 labels only the first frames of that stance, so the foot lock kept them 8 cm in the air: every shot started from one leg or from none). The feet of a shooter stand 0.19 to 0.33 m apart, centred under him |
 | Two-hand dunk | one-foot take-off after two legal steps, trunk to the ring, eyes up, both palms on the ball (gap 1.2 cm) until it is through, 0.29 s on the ring (it gives 3 cm, `extra.ball.events` k `hang`), legs that trail, both feet down with bent knees. `gev2-spain-dunk`: O5 is 2.06 m; pelvis 1.13 m standing, 2.05 m at the top = 0.91 m of rise (about 36 inches), 4.05 m/s up at the take-off, ball centre 3.20 m at its highest, 3.98 m/s at the landing, 1.19 s off the floor with the hang. `dunk.report.json` has these numbers for any dunk: read them before you use one for a smaller player |
 | Hand or forearm in another body | goes back towards the own ribs over a quarter of a second, as far as needed: a light contact of 1 to 3 cm stays. Eight rounds, the best one is kept. A hand on the ball never moves. The elbow follows by IK |

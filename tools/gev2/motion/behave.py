@@ -234,10 +234,10 @@ def in_front(qc, d, lim):
     return np.stack([np.cos(a), np.sin(a), np.zeros(len(a))], -1)
 
 
-def ready_hands(rig, qc, hips, sc, f0, src):
-    """the receiver shows his hands before the pass leaves: both palms to the passer (src, n x 3), chest high, elbows bent"""
+def ready_hands(rig, qc, hips, sc, f0, src, end=-14):
+    """the receiver shows his hands before the pass leaves: both palms to the passer (src, n x 3), chest high, elbows bent. Until `end` frames after the catch"""
     n = len(qc)
-    w = bump(n, f0 - 38, f0 - 14, 14, 8)
+    w = bump(n, f0 - 38, f0 + end, 14, 8)
     zz = np.array([0, 0, 1.0])
     P = fk(rig, qc, hips, sc)
     d = in_front(qc, gauss(unit((src - P[:, IX['chest']]) * [1, 1, 0]), 5), np.radians(55))

@@ -275,3 +275,15 @@ def test_a_jump_starts_from_the_floor(p):
             assert both.sum() >= 5
             k = np.arange(off - 24, off + 1)[both]
             assert np.linalg.norm((J['anL'] - J['anR'])[k, :2], axis=1).min() > 0.18
+
+
+@needs('gev2-zone23')
+def test_a_chest_pass_into_a_layup_is_caught_at_the_chest():
+    """the V3.3 run-up of a left-hand layup sinks to the floor; the catch must not go down with it"""
+    A, P = load('gev2-zone23'), play('gev2-zone23')
+    e = [x for x in P['ball'] if x['type'] == 'pass'][-1]
+    f, J = int(round(e['t1'] * 60)), A.joints(e['to'])
+    assert e['style'] == 'chest' and A.ball.pos[f, 2] > J['pelvis'][f, 2] + 0.15
+    for s in 'LR':
+        z = J['palm' + s][f - 12:f + 12, 2]
+        assert z.min() > J['pelvis'][f, 2] + 0.10 and np.ptp(z) < 0.45                  # hands wait for the ball, they do not dive for it
