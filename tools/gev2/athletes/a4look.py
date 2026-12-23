@@ -71,7 +71,7 @@ def gltf(ch, kit='white'):
             img.append(p)
         return img.index(p)
     col = {'E2A_trim': K['trim'], 'E2A_trim_waist': K['shorts'], 'E2A_sock': K['sock'], 'E2A_shoe_lining': K['lining'], 'E2A_shoe_tongue': K['shoe'], 'E2A_shoe_lace': K['lace'], 'E2A_sole_mid': K['mid'], 'E2A_sole': K['sole'],
-           'E2A_hair': HAIRCOL[ch['tone']], 'E2A_accessory': K['trim'], 'E2A_shoe': '#FFFFFF', 'E2A_eye': '#FFFFFF', 'E2A_skin': '#FFFFFF', 'E2A_jersey': '#FFFFFF', 'E2A_shorts': '#FFFFFF'}
+           'E2A_hair': HAIRCOL[ch['tone']], 'E2A_accessory': K['trim'], 'E2A_frame': '#15171C', 'E2A_lens': '#DDE6F0', 'E2A_shoe': '#FFFFFF', 'E2A_eye': '#FFFFFF', 'E2A_skin': '#FFFFFF', 'E2A_jersey': '#FFFFFF', 'E2A_shorts': '#FFFFFF'}
     maps = {'E2A_skin': (f'skin_{ch["char"]}.jpg', 'skin_normal.jpg', 'skin_orm.jpg'), 'E2A_jersey': (f'jersey_{kit}.jpg', 'jersey_normal.jpg', 'jersey_orm.jpg'), 'E2A_shorts': (f'shorts_{kit}.jpg', 'shorts_normal.jpg', 'shorts_orm.jpg'),
             'E2A_shoe': (f'shoe_{kit}.jpg', 'shoe_normal.jpg', None), 'E2A_eye': ('eye.jpg', None, None), 'E2A_hair': (None, 'curl_normal.jpg', None), 'E2A_sock': (None, 'rib_normal.jpg', None), 'E2A_trim': (None, 'rib_normal.jpg', None),
             'E2A_trim_waist': (None, 'rib_normal.jpg', None), 'E2A_accessory': (None, 'rib_normal.jpg', None)}
@@ -105,6 +105,8 @@ def gltf(ch, kit='white'):
             m['extensions'] = ex
         if n in ('E2A_jersey', 'E2A_shorts', 'E2A_shoe_tongue', 'E2A_shoe_lace', 'E2A_hair', 'E2A_shoe_lining'):
             m['doubleSided'] = True
+        if n == 'E2A_lens':
+            m['alphaMode'] = 'BLEND'; m['pbrMetallicRoughness']['baseColorFactor'][3] = 0.16; m['pbrMetallicRoughness']['roughnessFactor'] = 0.06
         out.append(m)
     return out, img
 

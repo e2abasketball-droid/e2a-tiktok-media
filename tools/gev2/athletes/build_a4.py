@@ -531,7 +531,7 @@ def build_profile(prof, t, ref, lods=('0', '1')):
         parts += AP.socks(b, t, V, Nb, W, corr, lod)
         parts += AP.shoes(b, V, lod)
         parts += AP.eyes(b, V_all, {f'face.{f}': dF[f] - base_face for f in FACES if f != face}, lod)
-        parts += AP.hair(AP.DEFAULT[prof]['hair'], b, ref, t, V, Nb, faces, lod)
+        parts += [AP.under_band(q, b, ref, V, faces) for q in AP.hair(AP.DEFAULT[prof]['hair'], b, ref, t, V, Nb, faces, lod)]
         out[lod] = parts
     return b, out, [dict(name=n, **poses[n]['meta']) for n in ('knee.L', 'elbow.L', 'knee.R', 'elbow.R', 'hip.L', 'hip.R', 'trunk', 'shoulder.L', 'shoulder.R')], (V, V_all, Nb, W, corr, faces, dF, base_face, hands)
 

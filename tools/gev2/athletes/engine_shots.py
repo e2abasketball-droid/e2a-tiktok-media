@@ -108,12 +108,32 @@ def hands_jobs(tier='PRODUCTION'):
     return out
 
 
+def body_frame(play, pid, t):
+    """joints and the horizontal forward / left direction of the chest"""
+    A = anim(play); p = A.players[pid]; r = Rig.get(p.rig); f = int(round(t * A.fps)); H = r.fk(p.q[f:f + 1], p.hips[f:f + 1], p.sc)[0]; i = r.index['chest']
+    fw = qrot(p.q[f, i], qrot(qconj(r.R[i]), np.array([0, -1.0, 0]))); fw = unit(fw * [1, 1, 0])
+    return {n: H[k] for n, k in r.index.items()}, fw, np.array([-fw[1], fw[0], 0])
+
+
+# (name, play, player, second, joint, offset up, camera: forward, left, up; distance)
+DEFECT_SHOTS = [('headband', 'gev2-spain', 'O1', 6.9, 'head', 0.10, (0.8, 0.6, 0.12), 1.75), ('thigh high', 'gev2-spain', 'O5', 4.7, 'hips', -0.12, (0.85, -0.5, -0.12), 2.6), ('waist', 'gev2-spain', 'O5', 6.9, 'hips', 0.10, (-0.9, 0.45, 0.25), 1.9),
+                ('arm hole', 'gev2-spain', 'X1', 0.6, 'upperarm.L', -0.03, (0.55, 0.85, 0.35), 1.7), ('arm hole up', 'gev2-spain', 'O5', 5.25, 'upperarm.R', -0.05, (0.5, -0.9, 0.0), 1.8), ('neck', 'gev2-spain', 'O2', 6.9, 'neck', -0.06, (0.95, -0.35, 0.35), 1.7)]
+
+
+def defect_jobs(tier='PRODUCTION'):
+    out = []
+    for nm, play, pid, t, j, dz, (a, b, u), dist in DEFECT_SHOTS:
+        J, fw, le = body_frame(play, pid, t)
+        out.append((nm, spec(play, t, cam(a * fw + b * le + np.array([0, 0, u]), J[j] + [0, 0, dz], dist, 22), tier=tier)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('what'); ap.add_argument('out'); ap.add_argument('--serve', default='/tmp/gev2/bundle/athletes'); ap.add_argument('--before'); ap.add_argument('--tier', default='PRODUCTION'); ap.add_argument('--w', type=int, default=480)
     a = ap.parse_args()
-    if a.what == 'hands':
-        J = hands_jobs(a.tier); rows = []
+    if a.what in ('hands', 'defects'):
+        J = hands_jobs(a.tier) if a.what == 'hands' else defect_jobs(a.tier); rows = []
         for lab, sv in (('before', a.before), ('now' if a.before else '', a.serve)):
             if sv:
                 R = run(J, sv); rows.append((lab, [(n, R[n]) for n, _ in J if n in R]))
