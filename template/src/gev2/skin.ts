@@ -56,8 +56,8 @@ export const SKIN_ZONES = (o: SkinLook) => (o.zones > 0 ? /* glsl */ `
         e2aWet = ${n3(o.zones)} * max(max(nose, brow), 0.8 * top); e2aBlood = ${n3(o.zones)} * max(max(0.8 * nose, cheek), 0.9 * ear); }` : '');
 /** V3 `zones` in the paint (after SKIN_PAINT): redder blood, 6 % at most on light skin and a third of it on deep skin */
 export const SKIN_BLOOD = (o: SkinLook) => (o.zones > 0 ? 'diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.955, 0.94), e2aBlood * (1.0 - 0.65 * uDeep) * (1.0 - e2aHair));' : '');
-/** V3 `zones` in the gloss: drier off the wet zones (+0.09 roughness), the damp patches only inside them */
-export const SKIN_DRY = (o: SkinLook) => (o.zones > 0 ? `roughnessFactor = mix(min(1.0, roughnessFactor + ${n3(0.09 * o.zones)}), roughnessFactor, e2aWet);` : '');
+/** V3 `zones` in the gloss: drier off the wet zones (+0.09 roughness, +0.04 on deep skin), the damp patches only inside them */
+export const SKIN_DRY = (o: SkinLook) => (o.zones > 0 ? `roughnessFactor = mix(min(1.0, roughnessFactor + ${n3(0.09 * o.zones)} * (1.0 - 0.55 * uDeep)), roughnessFactor, e2aWet);` : '');      // deep skin lives on its highlights: half as dry, or the face sinks
 /** declarations: e2aForm = normal before the fine relief, e2aThin = 1 where the body is thin enough for light from behind */
 export const SKIN_PARS = /* glsl */ `
   vec3 e2aForm = vec3(0.0, 0.0, 1.0); float e2aThin = 0.0;
