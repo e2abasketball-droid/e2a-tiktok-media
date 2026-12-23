@@ -130,13 +130,20 @@ export const projector = (s: Gev2Spec, play: Play | undefined, clip: number, W: 
   return (p: V3) => { v.set(...P3(p)).project(c); return {x: (v.x * 0.5 + 0.5) * W, y: (0.5 - v.y * 0.5) * H, visible: v.z > -1 && v.z < 1}; };
 };
 
-/** eye light (`eyes` of the house lights): the reflection of a lamp beside the lens on the wet front of the eye. Nothing else in the scene sees it */
+/** eye light (`eyes` of the house lights): one soft point on the cornea and a little light in the iris, as from a small lamp low beside the lens (or the shining floor).
+ *  The eyes of the athletes are plain spheres, so the bulge of the cornea is computed: the way the eye looks comes from bind space (+z = straight ahead) through the derivatives of both positions */
 const EYE = {uEye: {value: 0}};
 LATE.push((_m, key, sh) => {
   if (!key.startsWith('eyeA4')) return;
   Object.assign(sh.uniforms, EYE);
   sh.fragmentShader = 'uniform float uEye;\n' + rep(sh.fragmentShader, '#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-    totalEmissiveRadiance += uEye * vec3(1.0, 0.94, 0.84) * smoothstep(0.988, 0.9955, dot(normal, normalize(normalize(vViewPosition) + normalize(vec3(-0.26, 0.32, 0.91)))));`);
+    if (uEye > 0.0) {
+      vec3 a1 = dFdx(vBind), a2 = dFdy(vBind), a3 = normalize(cross(a1, a2)), b1 = dFdx(-vViewPosition), b2 = dFdy(-vViewPosition), b3 = normalize(cross(b1, b2));
+      float s = length(b1) / max(length(a1), 1e-9); vec3 c = inverse(mat3(a1, a2, a3)) * vec3(0.0, 0.0, 1.0);
+      vec3 gaze = normalize((c.x * b1 + c.y * b2) / s + c.z * b3), h = normalize(normalize(vViewPosition) + normalize(vec3(-0.45, -0.2, 0.87)));
+      vec3 side = 0.65 * (h - dot(h, gaze) * gaze), spot = side + sqrt(max(0.0, 1.0 - dot(side, side))) * gaze;
+      totalEmissiveRadiance += uEye * (0.30 * diffuseColor.rgb + vec3(1.0, 0.94, 0.84) * smoothstep(0.9925, 0.9965, dot(normal, spot)));
+    }`);
 });
 
 const ballEvents = (a: Anim, play?: Play): BallEvent[] => {
