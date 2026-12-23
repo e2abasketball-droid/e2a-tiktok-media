@@ -1,0 +1,32 @@
+{
+ "id": "gev2-zone23", "title": "2-3 zone: overload one side, two against the last man", "concept": "zone-overload",
+ "teaches": "Three attackers on one side pull three zone defenders out: the wing, the corner, the gap. Now the middle is empty. Cut it, and the last man has to guard two.",
+ "target": "Overload, cut the middle, two against one", "duration": 8.4, "ball": "O1", "live": true,
+ "offence": {
+  "O1": {"at": [0.3, 8.9], "role": "Point, cuts through the middle"}, "O2": {"at": [-5.1, 6.9], "role": "Wing (overload)"}, "O3": {"at": [-6.85, 1.35], "role": "Corner (overload)"},
+  "O5": {"at": [-1.3, 5.2], "role": "High post, slides to the gap"}, "O4": {"at": [3.7, 1.7], "role": "Weak side low: holds the last defender"}},
+ "defence": {
+  "X1": {"guards": "O1", "role": "Top of the zone, weak side"}, "X2": {"guards": "O2", "role": "Top of the zone, ball side"}, "X3": {"guards": "O4", "role": "Low, weak side: the last man"},
+  "X4": {"guards": "O3", "role": "Low, ball side: must take the corner"}, "X5": {"guards": "O5", "role": "Middle of the zone"}},
+ "coverage": {"scheme": "zone23"},
+ "actions": [
+  {"id": "wing", "do": "pass", "from": "O1", "to": "O2", "style": "chest", "start": 1.0},
+  {"id": "corner", "do": "pass", "from": "O2", "to": "O3", "style": "chest", "start": "wing.catch+0.55"},
+  {"id": "slide", "who": "O5", "do": "cut", "start": "corner.release+0.05", "path": [[-2.6, 4.3], [-3.6, 3.2]], "pace": 4.2},
+  {"id": "gap", "do": "pass", "from": "O3", "to": "O5", "style": "overhead", "arc": 3.0, "speed": 8.0, "start": "corner.catch+0.55"},
+  {"id": "cut", "who": "O1", "do": "cut", "start": "gap.release+0.12", "path": [[1.2, 7.0], [1.1, 4.7, 3.4, "catch"], [0.95, 3.9]], "pace": 5.0},
+  {"id": "feed", "do": "pass", "from": "O5", "to": "O1", "style": "overhead", "arc": 2.7, "speed": 8.5, "catch": "cut.catch"},
+  {"id": "step", "who": "O4", "do": "space", "start": "feed.catch+0.1", "path": [[2.7, 1.9], [1.45, 2.0], [1.25, 2.0]], "pace": 3.4},
+  {"id": "dump", "do": "pass", "from": "O1", "to": "O4", "style": "chest", "speed": 6.6, "start": "feed.catch+0.5"},
+  {"id": "finish", "who": "O4", "do": "layup", "start": "dump.catch+0.62", "contested": true}],
+ "expect": [
+  {"order": ["wing.release", "corner.release", "corner.catch", "gap.catch", "feed.release", "feed.catch", "dump.release", "dump.catch", "finish.release"], "says": "wing, corner, gap, cut, dump-off, finish"},
+  {"near": ["X4", "O3"], "at": "gap.release", "max": 2.2, "says": "the low defender has left the lane for the corner"},
+  {"near": ["X5", "O5"], "at": "feed.release", "max": 1.7, "says": "the middle defender has stepped up to the gap"},
+  {"open": "O1", "at": "feed.catch", "min": 1.3, "says": "the cutter catches free in the middle"},
+  {"open": "O4", "at": "dump.catch", "min": 1.3, "says": "the last man stepped up: the man behind him is free"}],
+ "options": [{"if": "the last man steps up", "then": "dump-off to the weak-side low"}, {"if": "the last man stays", "then": "finish the cut"}],
+ "key_moments": {"OVERLOAD": "wing.catch", "CORNER": "corner.catch", "GAP": "gap.catch", "CUT": "cut.start", "FEED": "feed.release", "DECISION": "feed.catch+0.2", "DUMP": "dump.release", "FINISH": "finish.release"},
+ "camera": {"shot": "high behind the ball, basket up, the five zone defenders in frame", "focus": "X3"},
+ "mistakes": ["Two attackers in the same area", "Cut before the middle defender steps up"]
+}
