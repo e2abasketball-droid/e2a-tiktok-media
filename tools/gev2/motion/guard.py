@@ -329,12 +329,13 @@ def keep_room(play, out, team, hits, n, dmin=1.04, most=0.12, side=0.94):
     easy = {k: 0.02 + slow[k] * (0.15 + smooth01((np.linalg.norm(out[k] - at, axis=1) - 1.0) / 2.5)) for k in foes}
     fight = {k: np.max([bump(n, c - 34, c + 44, 20, 24) for _, h, _, _, c in hits if h == k] + [np.zeros(n)], axis=0) for k in foes}
     D = {k: np.zeros((n, 2)) for k in foes}
+    end = smooth01((f - shots[-1] + 24) / 20) if shots else np.zeros(n)          # from the last shot on nobody has to hold his place: more room
     for _ in range(10):
         add = {k: np.zeros((n, 2)) for k in foes}
         for i, a in enumerate(foes):
             for b in foes[i + 1:]:
                 v = out[a] + D[a] - out[b] - D[b]
-                need = np.clip(side - np.linalg.norm(v, axis=1), 0, 0.2) * np.maximum(slow[a], slow[b]) * (1 - np.maximum(fight[a], fight[b]))
+                need = np.clip(side + 0.16 * end - np.linalg.norm(v, axis=1), 0, 0.2) * np.maximum(slow[a], slow[b]) * (1 - np.maximum(fight[a], fight[b]))
                 if need.max() > 0.005:
                     push = unit(v) * need[:, None]
                     x = (easy[a] / (easy[a] + easy[b]))[:, None]
@@ -342,7 +343,7 @@ def keep_room(play, out, team, hits, n, dmin=1.04, most=0.12, side=0.94):
                     add[b] -= (1 - x) * push
         for k in foes:
             D[k] = D[k] + 0.7 * add[k]
-            D[k] = D[k] * np.minimum(1, 0.18 / np.maximum(np.linalg.norm(D[k], axis=1), 1e-6))[:, None]
+            D[k] = D[k] * np.minimum(1, (0.18 + 0.12 * end) / np.maximum(np.linalg.norm(D[k], axis=1), 1e-6))[:, None]
     for k in foes:
         if np.abs(D[k]).max() > 0.004:
             out[k] = out[k] + gauss(D[k], 8)
