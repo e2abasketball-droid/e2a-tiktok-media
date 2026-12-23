@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'gev2/pieces'))
 from common import PLAYS  # noqa: E402
-from signature import BEAT, COVER, FPS, SWEEP, build  # noqa: E402
+from signature import BEAT, FPS, SWEEP, build  # noqa: E402
 
 IDS = sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json'))
 
@@ -68,9 +68,8 @@ class Recipe(unittest.TestCase):
                 self.assertFalse(re.search(r'insane|unstoppable|crazy|!', c['text'], re.I))
             self.assertTrue(all(a['t1'] <= b['t0'] for a, b in zip(cues, cues[1:])))
             self.assertLessEqual(cues[-1]['t1'], card['t0'] + 1e-6, 'the navy card never covers a line')
-            left = sum(s['duration'] for s in E['shots']) - SWEEP / FPS - card['t0'] - card['args']['lineAt']
+            left = sum(s['duration'] for s in E['shots']) - SWEEP / FPS - card['t0'] - 1.2 / card['args']['pace']
             self.assertGreaterEqual(left, 0.45 + 0.055 * len(card['args']['line']), card)
-            self.assertAlmostEqual(COVER, 0.35)
 
     def test_sounds(self):
         for pid, E, p in self.each():

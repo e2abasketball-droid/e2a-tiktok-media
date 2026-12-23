@@ -29,14 +29,15 @@ from common import R, Play, keys, node, sound, write
 BEAT = 0.5
 FPS = 30
 SWEEP = 12   # frames of the gold sweep (read -> payoff): the moment time starts again
-COVER = 0.35 # seconds the navy card needs to slide over the last picture
+PACE = 2.0   # the closing card is drawn twice as fast as in a long film: its line stands after 0.6 s
+COVER = 0.2  # seconds the navy card needs to slide over the last picture
 
 # one row per play: lines, and camera parameters of a beat (see docs/graphics-engine-v2/CAMERA.md). Everything has a default.
 PIECE = {
     'gev2-spain': {
         'word': 'Spain', 'hook': 'Two screens. One lob.',
         'cause1': 'Screen one: on the ball.', 'cause2': 'Screen two: on the big.',
-        'read': 'The big is stuck.\nThe roller is free.', 'replay': 'The big never sees it.', 'closing': 'Screen the big. Free the roller.',
+        'read': 'The big is stuck.\nThe roller is free.', 'replay': 'The big never sees it.', 'closing': 'Screen the big, too.',
         # the basket stays on the left from the second screen to the finish; the replay looks from the other side
         'cam': {'cause1': {'yaw': [10, 25]}, 'read': {'yaw': [-60, -35], 'pitch': [56, 64]}, 'payoff': {'yaw': [-55, -40]}, 'replay': {'yaw': [115, 145]}},
     },
@@ -119,7 +120,7 @@ def build(pid):
     else:
         shot('replay', 2.0, keys((0, end['t0'] - 0.3), (0.7, end['t0'] + 0.02), (2.0, make + 0.12)), 'baseline', {'ids': [hero], 'key': end['t0'], **back}, 'the finish again from behind the basket', focus=[{'at': 0, 'on': hero, 'aperture': 0.07, 'range': 4}])
     # 7 closing card: as long as its line needs, on a beat
-    card = max(2.0, math.ceil((0.35 + 0.45 + 0.055 * len(row['closing']) - COVER) / BEAT) * BEAT)
+    card = max(2.0, math.ceil((1.2 / PACE + 0.45 + 0.055 * len(row['closing']) - COVER) / BEAT) * BEAT)
     S.append({'anim': p.anim, 'duration': card, 'still': 'navy', 'camera': [{'at': 0, 'rig': {'type': 'orbit', 'target': [0, 5, 1], 'dist': 12, 'pitch': 60, 'yaw': 0, 'fov': 40}}]})
 
     # seconds of the piece
@@ -132,7 +133,7 @@ def build(pid):
     lines = [(0, 0.25, 1.95, 'hook'), (1, 0.1, 1.95, 'cause1'), (2, 0.1, 1.95, 'cause2'), (3, 0.7, 3.3, 'read'), (5, 0.0, 2.0 - COVER, 'replay')]
     return {
         'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'id': f'signature-{pid}', 'shots': S, 'cuts': [{'after': 3, 'type': 'goldSweep', 'frames': SWEEP}],
-        'layers': [{'type': 'subtitles', 'args': {'cues': [cue(i, u, v, row[k]) for i, u, v, k in lines if row[k]]}}, {'type': 'closing', 't0': round(start[6] - COVER, 3), 'args': {'line': row['closing'], 'lineAt': 0.4}}],
+        'layers': [{'type': 'subtitles', 'args': {'cues': [cue(i, u, v, row[k]) for i, u, v, k in lines if row[k]]}}, {'type': 'closing', 't0': round(start[6] - COVER, 3), 'args': {'line': row['closing'], 'pace': PACE}}],
         # quiet weight under the picture: a screen lands (only when it is one), time starts again after the read
         'audio': [{'src': 'music/cinematic/cine-02.mp3', 'from': round(16.0 - t_make, 3), 'fadeIn': 0.03, 'fadeOut': 0.7},
                   *[sound('impact_soft_screen', start[i] + c) for i, c, e in ((1, 1.0, a), (2, 0.5, b)) if e['type'] == 'screen_impact'], sound('whoosh_deep_a', start[4] + half, -7.0)],

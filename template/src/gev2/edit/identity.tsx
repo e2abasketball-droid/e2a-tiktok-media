@@ -38,7 +38,7 @@ const Logo: React.FC<LayerProps> = ({a, c}) => {
   return <div style={{position: 'absolute', inset: 0, opacity: c.k}}>{a.ground ? <NavyGround u={c.u} W={c.W} H={c.H} k={go(c.since, 0, 1.4, 'io')} /> : <div style={{position: 'absolute', inset: 0, background: `radial-gradient(74% 46% at 50% ${(a.y ?? 0.42) * 100}%, rgba(5,13,31,.88), rgba(5,13,31,.62) 55%, rgba(5,13,31,.18))`, opacity: go(c.since, 0, 0.5)}} />}
     <LogoReveal s={c.since} w={w} style={{position: 'absolute', left: (c.W - w) / 2, top: (a.y ?? 0.42) * c.H - h / 2}} /></div>;
 };
-/** CLOSING {line?, sub?, motto?, lineAt?} : last card. Navy, logo, gold thread, MORE THAN A GAME. `lineAt` = second of the layer when the line comes (1.2; a short card wants it early) */
+/** CLOSING {line?, sub?, motto?} : last card. Navy, logo, gold thread, MORE THAN A GAME */
 const Closing: React.FC<LayerProps> = ({a, c}) => {
   const w = 0.60 * Math.min(c.W, c.H * 0.92), h = w / LOGO_ASPECT, wide = c.W > c.H, cy = c.H * (wide ? 0.36 : 0.40), motto = String(a.motto ?? 'MORE THAN A GAME'), S = 40 * c.u, y = cy + h / 2 + (wide ? 34 : 70) * c.u, open = go(c.since, 0, a.cover ?? 0.34, 'io');
   return (
@@ -49,7 +49,7 @@ const Closing: React.FC<LayerProps> = ({a, c}) => {
       <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <Thread k={go(c.since, 0.9, 0.6, 'io')} from="center" w={300 * c.u} h={LINE.hair * c.u} />
         <Rise k={go(c.since, 1.05, DUR.in)} size={S} font={BODY} weight={700} track={0.24} style={{marginTop: 30 * c.u}}><span style={{marginRight: '-.24em'}}>{motto.toUpperCase()}</span></Rise>
-        {a.line ? <Rise k={go(c.since, a.lineAt ?? 1.2, DUR.in)} size={TYPE.callout * c.u} color={INK.goldLight} style={{marginTop: 44 * c.u}}>{String(a.line).toUpperCase()}</Rise> : null}
+        {a.line ? <Rise k={go(c.since, 1.2, DUR.in)} size={TYPE.callout * c.u} color={INK.goldLight} style={{marginTop: 44 * c.u}}>{String(a.line).toUpperCase()}</Rise> : null}
         {a.sub ? <Rise k={go(c.since, 1.3, DUR.in)} size={TYPE.label * c.u} font={BODY} weight={600} track={0} style={{marginTop: 14 * c.u}}>{a.sub}</Rise> : null}
       </div>
     </div>
