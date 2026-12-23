@@ -86,7 +86,7 @@ def one(ref, a):
             if any(e.get('dunk') and e.get('hands') == 2 for e in json.load(f)['ball']):      # a two-hand dunk replaces the solved layup
                 run([sys.executable, 'tools/gev2/motion/dunk.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.dunk.report.json')])
         run([sys.executable, 'tools/gev2/motion/life.py', '--play', play, '--anim', o('.anim.json')])
-        run([sys.executable, 'tools/gev2/motion/contacts.py', '--anim', o('.anim.json'), '--report', o('.contacts.report.json')])
+        run([sys.executable, 'tools/gev2/motion/contacts.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.contacts.report.json')])
         run([sys.executable, 'tools/gev2/motion/handpose.py', '--play', play, '--anim', o('.anim.json')])
         rep['seconds']['ball'] = round(time.time() - t, 1)
         t = time.time()
@@ -145,6 +145,9 @@ def summary(r):
     print('   basketball  %s; handler hips %s of standing; %d screens; %d frames of overlapping bodies' % (
         '%d contests, lowest hand %+.2f m over the shoulder, closest body %.2f m' % (len(c), min(x['hand'] for x in c), min(x['gap'] for x in c)) if c else 'no defender within 2 m of a shot',
         '/'.join('%.2f' % s['hip'] for s in b['stance']) or '-', len(b['screens']), b['overlap_frames']))
+    for s in b['screens']:
+        if 'trunk_gap' in s:
+            print('   screen      %s on %s: trunk gap at the contact %+.1f cm, trunks touch %.2f s, bodies %.2f s' % (s['who'], s['on'], 100 * s['trunk_gap'], s['touch_s'], s['body_s']))
     return 1 if err else 0
 
 

@@ -247,6 +247,99 @@ def ready_hands(rig, qc, hips, sc, f0, src, end=-14):
     return qc
 
 
+def tall(qc, hips, con, sc, f1, land=None, T=26):
+    """a lob is caught in the air: he pushes off, flies T frames as a body in free fall does and comes down on the next foot in frame `land` (default:
+    top at the catch); 9 frames of push before it, the knee takes the landing. The legs hurry so that this foot is there. Before the foot lock"""
+    n = len(hips)
+    f = np.arange(n)
+    qc, hips, con = qc.copy(), hips.copy(), con.copy()
+    land = min(f1 + T // 2, land or n)
+    to = land - T
+    t, D = (f - to) / FPS, T / FPS
+    V = 0.5 * G * D                                                                       # take-off speed; the pelvis has gained some height before
+    up = 0.35 * V * 9 / FPS
+    z = np.where((f >= to) & (f <= land), up + V * t - 0.5 * G * t * t, 0.0)
+    z = np.where((f < to) & (f >= to - 9), hermite(0, 0, up, V, 9 / FPS, t + 9 / FPS), z)
+    z = np.where((f > land) & (f <= land + 12), hermite(up, -V, 0, 0, 12 / FPS, t - D), z)
+    hips[:, 2] += gauss(z[:, None], 1.0)[:, 0]
+    late = {i: next((g for g in range(land, min(n, land + 15)) if con[g, i].any()), None) for i in (0, 1)}
+    con[max(0, to):land] = False
+    late = {i: g for i, g in late.items() if g is not None}
+    if late and min(late.values()) > land:
+        i = min(late, key=late.get)
+        d = late[i] - land
+        x = np.clip(f + d * smooth01((f - to) / (T - 3)) * smooth01((land + 2 * d + 10 - f) / (2 * d + 6)), 0, n - 1)
+        lo = np.minimum(x.astype(int), n - 2)
+        for b in ('thigh', 'shin', 'foot', 'toe'):
+            for s in 'LR':
+                k = IX[f'{b}.{s}']
+                qc[:, k] = mixc(qc[lo, k], qc[lo + 1, k], x - lo)
+        con[land:late[i], i] = con[late[i], i]
+    return qc, hips, con
+
+
+def lob_catch(rig, qc, hips, sc, ball, f1):
+    """both hands go up early, meet the ball above the head with long arms and bring it down to the chin; then the arms of the finish take over.
+    Returns (qc, ball, weight per frame)"""
+    n = len(qc)
+    f = np.arange(n)
+    P = fk(rig, qc, hips, sc)
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 5)[:, 0]
+    fw, lf = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1), np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1)
+    zz = np.array([0, 0, 1.0])
+    sh = gauss(0.5 * (P[:, IX['upperarm.L']] + P[:, IX['upperarm.R']]), 1.5)
+    fr = rig.fingers['L']
+    arm = (np.linalg.norm(rig.head[IX['forearm.L']] - rig.head[IX['upperarm.L']]) + np.linalg.norm(rig.head[IX['hand.L']] - rig.head[IX['forearm.L']]) + 0.8 * np.linalg.norm(np.array(fr['palm']) - np.array(fr['W']))) * sc
+    ahead = 0.20 * sc
+    high = sh + ahead * fw + (np.sqrt((0.985 * arm) ** 2 - ahead ** 2) + 0.03) * zz
+    chin = sh + 0.31 * sc * fw - 0.02 * sc * zz
+    u, v = smooth01((f - f1) / 15)[:, None], smooth01((f - f1 - 12) / 16)[:, None]
+    own = high * (1 - u) + chin * u
+    new = np.where((f >= f1)[:, None], own * (1 - v) + ball * v, own)
+    w = smooth01((f - f1 + 32) / 22) * (1 - v[:, 0])
+    ball = np.where((f >= f1 - 1)[:, None], new, ball)
+    for s, sg in (('L', 1), ('R', -1)):
+        to = unit(-0.45 * fw + 0.82 * sg * lf - 0.30 * zz)                       # hands behind and beside the ball
+        pn = -to
+        fing = unit(0.95 * zz + 0.25 * fw - 0.10 * sg * lf)
+        fing = unit(fing - (fing * pn).sum(-1, keepdims=True) * pn)
+        r0 = REST[f'hand.{s}']
+        qh = align(np.broadcast_to(r0[0], (n, 3)), np.broadcast_to(r0[1], (n, 3)), fing, pn)
+        gap = 0.133 + 0.05 * smooth01((f1 - f) / 8)                              # a little open until the ball is there
+        qc = arm_ik(rig, qc, hips, sc, s, new + to * gap[:, None], qh, w, open_hand(rig, s, qh, 0.14), 0.55 * sg * lf + 0.35 * fw - 0.5 * zz, 0.7 * w)[0]
+    return qc, ball, w
+
+
+def lob_release(rig, qc, hips, sc, ball, f0, up=0.22, back=0.07):
+    """a lob leaves the hands above the head: arms and ball go up during the last quarter of a second before the release. Returns (qc, ball)"""
+    n = len(qc)
+    f = np.arange(n)
+    w = smooth01((f - f0 + 17) / 15) * smooth01((f0 + 16 - f) / 14)
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
+    fw = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
+    off = sc * w[:, None] * (np.array([0, 0, up]) - back * fw)
+    P = fk(rig, qc, hips, sc)
+    old = {s: palm_of(rig, qc, P, sc, s) for s in 'LR'}
+    for s in 'LR':
+        qc = arm_ik(rig, qc, hips, sc, s, old[s] + off, qc[:, IX[f'hand.{s}']], smooth01(w * 6), None, None, None)[0]
+    P = fk(rig, qc, hips, sc)
+    got = np.mean([palm_of(rig, qc, P, sc, s) - old[s] for s in 'LR'], 0)                       # as far as the arms can: the ball stays in the hands
+    return qc, np.where((f <= f0)[:, None], ball + got, ball)
+
+
+def wave(rig, qc, hips, sc, ball, a, b):
+    """a defender under a lob: one hand goes up at the ball while it passes him (frames a to b), too late or too short"""
+    n = len(qc)
+    P = fk(rig, qc, hips, sc)
+    m = (a + b) // 2
+    cy = yaw_of(qc[m:m + 1, IX['chest']])[0]
+    side = np.array([-np.sin(cy), np.cos(cy), 0])
+    s = 'L' if (ball[m] - P[m, IX['chest']]) @ side > 0 else 'R'
+    d = unit(ball - P[:, IX[f'upperarm.{s}']])
+    zz = np.array([0, 0, 1.0])
+    return reach(rig, qc, hips, sc, s, 0.85 * zz + 0.45 * d, 0.97, unit(d * [1, 1, 0.2]), bump(n, a, b, 14, 18), via=UP_SIDE)
+
+
 def clear_legs(rig, qc, hips, sc, feet, gap=0.115):
     """a swinging leg passes beside the standing leg, not through it: the foot in the air makes a small arc to its own side. After the foot lock"""
     qc = qc.copy()
@@ -462,10 +555,11 @@ def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
 
 # ------------------------------------------------------------------------------------------------ screens
 
-def hold_screen(rig, sc, q, h, con, root, a, b, touched=(), width=0.56):
+def hold_screen(rig, sc, q, h, con, root, a, b, touched=(), width=0.56, aim=None, base=None):
     """the screener from frame a (his track stands) to b: one captured moment with both feet down is held, so nobody steps while the screen is set.
     He turns into it during his last steps and leaves it when the captured man turns away (never before the contact), so the pelvis does not snap.
-    The last step lands within 0.15 s; breathing and weight shift come from alive()"""
+    The last step lands within 0.15 s; breathing and weight shift come from alive(). aim = yaw of his chest (the way the screened man comes from),
+    base = function that puts the held moment on a wide, level base (screening.wide_base)"""
     n = len(q)
     P = fk(rig, q, h, sc)
     lo, hi = min(a + 6, n - 1), max(a + 7, min(b - 4, n - 1))
@@ -476,36 +570,40 @@ def hold_screen(rig, sc, q, h, con, root, a, b, touched=(), width=0.56):
     r = lo + int(np.argmin(score))
     dev = np.unwrap(yaw_of(q[:, 0]))
     dev = dev - dev[r]                                # how far the captured man has turned against the held moment
+    turn = 0.0 if aim is None else float(np.clip(wrap(aim - yaw_of(q[r:r + 1, 0])[0]), -np.radians(60), np.radians(60)))
     f = np.arange(n)
     if b <= n - 25:
         c = max([r + 6] + [t + 10 for t in touched if a <= t <= b])
         off = np.where(np.abs(dev[c:b]) > np.radians(20))[0]
         if len(off) and c + off[0] - a > 24:
             b = c + int(off[0])
-        N = max(14, int(abs(wrap(dev[min(b, n - 1)])) / np.radians(200) * FPS))
+        N = max(14, int(abs(wrap(dev[min(b, n - 1)] - turn)) / np.radians(200 if aim is None else 135) * FPS))
         w = np.where(f >= b, 1 - smooth01((f - b) / N), 0.0)
     else:
         w = np.zeros(n)
-    N = int(np.clip(abs(wrap(dev[a])) / np.radians(200) * FPS, 14, 34))
+    N = int(np.clip(abs(wrap(dev[a] - turn)) / np.radians(200) * FPS, 14, 34))
     w = np.where(f < a, smooth01((f - a + N) / N), w)
-    q = qmul(qz(-dev * w)[:, None], q)
+    w = np.where((f >= a) & (f < b), 1.0, w) if aim is not None else w
+    q = qmul(qz((turn - dev) * w)[:, None], q)
     P = fk(rig, q, h, sc)
+    qr, hr = (q[r], h[r]) if base is None else base(q[r], h[r])
+    Pr = fk(rig, qr[None], hr[None], sc)[0]
     foot = [P[:, IX[f'foot.{s}'], :2] for s in 'LR']
     qb, hb, cb = q.copy(), h.copy(), con.copy()
     m = np.arange(a, b)
     low = [i for i, x in enumerate(BONES) if x.split('.')[0] in ('hips', 'thigh', 'shin', 'foot', 'toe')]
     up = [i for i in range(len(BONES)) if i not in low]
-    qb[a:b][:, low] = q[r, low]
-    d = qmul(q[r, 0], _inv(q[m, 0]))
+    qb[a:b][:, low] = qr[low]
+    d = qmul(qr[0], _inv(q[m, 0]))
     qb[np.ix_(m, up)] = qmul(d[:, None], q[np.ix_(m, up)])
-    hb[a:b] = h[r] + np.concatenate([root[m] - root[r], np.zeros((b - a, 1))], 1)
+    hb[a:b] = hr + np.concatenate([root[m] - root[r], np.zeros((b - a, 1))], 1)
     cb[a:b] = True
     if b > n - 25:
         b = n                                     # he still stands when the clip ends
         k = np.arange(a, b)
         qb[k], cb[k] = np.concatenate([qb[m], np.repeat(qb[m[-1]:m[-1] + 1], b - a - len(m), 0)]), True
         hb[k] = np.concatenate([hb[m], np.repeat(hb[m[-1]:m[-1] + 1], b - a - len(m), 0)])
-    far = [float(np.linalg.norm(foot[i][max(0, a - 1)] - (foot[i][r] + root[a] - root[r]))) for i in range(2)]
+    far = [float(np.linalg.norm(foot[i][max(0, a - 1)] - (Pr[IX[f'foot.{"LR"[i]}'], :2] + root[a] - root[r]))) for i in range(2)]
     down = con[max(0, a - 1)].any(1)
     last = int(np.argmax([far[i] + (0 if down[i] else 1) for i in range(2)]))
     if far[last] > 0.06 or not down[last]:
