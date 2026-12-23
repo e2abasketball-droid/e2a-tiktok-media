@@ -68,9 +68,9 @@ Numbers are CIELAB distances (dE) between the cloth and what lies directly aroun
 - **White on the white floor** (`whiteLab`) is under the limit: 17.9, at 45 % brightness 13.7; ice is worse (11.4). That style keeps navy against gold.
 - `cobalt` is made for the dark paint of `cinematic3d`; on the lighter paint of `signatureV2` it drops to 13.9. Do not swap it in there.
 - Clipping inside the cloth (`cloth_clip`): dark kits 0.03 to 0.07 % crushed in the final directions (old `signature`, hero: 1.29 %), white kits at most 0.02 % blown.
-- **The ball** is found by colour more than by brightness: in greyscale dE falls to 8 (`signatureV2`) and 1 (`cinematic3d`). Another leather tone moves the problem from one background to
-  the other (tried five), so the final lights give the leather a sheen (`light.ball`) and the rims draw its edge. When the ball is the topic,
-  mark it with the graphics layer as well.
+- **The ball** is found by colour more than by brightness: in greyscale dE falls to 3 (`signatureV2`) and 5 (`cinematic3d`). A light floor wants a darker ball, a dark
+  floor a lighter one, so only `cinematic3d` gives the leather a sheen (`light.ball`): normal 24 to 27, greyscale 1 to 5, deuteranopia 14 to 19. On the
+  maple of `signatureV2` the same sheen cost contrast (greyscale 7.5 to 2.7) and is off. When the ball is the topic, mark it with the graphics layer.
 
 ## 6. Light matrix: 14 set-ups, same frame, same camera
 Style `signatureV2` (floor, arena, kits, grade), only `light` changes. t = 2.45 s of `gev2-spain`, tier PRODUCTION. O = navy attack, X = white defence.
@@ -110,8 +110,8 @@ Tactical camera, same frame. Limits: team dE 18, ball dE 25 (12.5 when dimmed or
 
 | style | O / X (worst) | 45 % | grey | deuteranopia | ball: normal / grey / deut. | blown / crushed % | under a limit |
 |---|---|---|---|---|---|---|---|
-| `signatureV2` | 52 / 53 (21 / 27) | 40 / 41 | 27 / 39 | 54 / 55 | 28 / 8 / 16 | 0.0 / 0.58 | grey: ball dE 7.5; deut.: ball dE 15.5 |
-| `cinematic3d` | 55 / 29 (21 / 7) | 42 / 21 | 52 / 18 | 53 / 29 | 24 / 1 / 14 | 0.0 / 0.1 | ball dE 24.0; grey: ball dE 0.8; deut.: ball dE 14.3 |
+| `signatureV2` | 51 / 55 (23 / 27) | 39 / 42 | 26 / 41 | 53 / 57 | 28 / 3 / 17 | 0.0 / 0.38 | grey: ball dE 2.7; deut.: ball dE 17.0 |
+| `cinematic3d` | 55 / 29 (21 / 7) | 42 / 21 | 52 / 18 | 53 / 29 | 27 / 5 / 19 | 0.0 / 0.09 | grey: ball dE 5.4; deut.: ball dE 19.1 |
 | `tacticalPro` | 56 / 51 (19 / 26) | 43 / 39 | 31 / 40 | 58 / 53 | 37 / 14 / 25 | 0.006 / 0.03 | none |
 | `signature` | 48 / 55 (16 / 37) | 37 / 42 | 29 / 46 | 50 / 56 | 25 / 6 / 12 | 0.0 / 2.28 | ball dE 24.6; grey: ball dE 6.5; deut.: ball dE 12.1 |
 
@@ -135,7 +135,8 @@ Phone size in this camera: ball 20 px, tallest digits 14 px at 360 px width; at 
 | Navy kit one or two steps lighter | no gain on the paint (18.9 against 18.8) and no longer E2A navy |
 | Darker paint in `tacticalPro` (`#143E68`) | worst part of the navy outline 8.7 instead of 19.3 |
 | Clear maple as light as the lines (`#DFBB8C`) | lines vanish or have to turn navy; one step darker, lines stay white |
-| Five other leather tones for the ball | better on one background, worse on the other |
+| Other leather tones for the ball (seven, computed from the frames) | better on one background, worse on the other |
+| Leather sheen in every direction | good on smoked oak, costs greyscale contrast on maple (7.5 to 2.7): only in `cinematic3d` |
 | Many bright phones in the stands | dots again, this time in the background; few and dim |
 
 ## 10. Cost, flicker, known weaknesses
