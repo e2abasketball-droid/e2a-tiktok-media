@@ -320,7 +320,7 @@ export class Arena {
             float gy = abs(fract(p.y / 7.5) - 0.5) * 7.5, gx = abs(fract(p.x / 8.4 + 0.5) - 0.5) * 8.4, pu = abs(fract(p.x / 1.4) - 0.5) * 1.4;
             float main = max(smoothstep(0.5 + fw.y, 0.5, gy), 0.8 * smoothstep(0.32 + fw.x, 0.32, gx)), thin = smoothstep(0.07 + fw.x, 0.07, pu) * smoothstep(0.5, 0.15, fw.x);
             float wash = 0.35 + 0.65 * exp(-r * 5.0);
-            col += lc * k * (5.5 * lamp + 0.05 * halo) + mix(lc, vec3(0.45, 0.62, 1.0), 0.55) * (0.35 + 0.65 * k) * inside * wash * (0.018 + 0.060 * main + 0.022 * thin);
+            col += lc * k * (5.5 * lamp + 0.05 * halo) + mix(lc, vec3(0.45, 0.62, 1.0), 0.55) * (0.35 + 0.65 * k) * inside * wash * (0.026 + 0.090 * main + 0.032 * thin);
           }
           gl_FragColor = vec4(col, 1.0); }`});
     const s = this.add(new THREE.SphereGeometry(75, 24, 16), m, W(0, 14, 0));
