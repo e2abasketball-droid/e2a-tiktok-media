@@ -50,15 +50,18 @@ move for a dribble. 72 to 408 angles and lenses are compared by size, who hides 
 distance to the shot before, and calm. Safe area: top 12 %, bottom 20 %, sides 5 %. When keeping everybody would make the players
 too small, the least important ones are let go first (`keep`: how many always stay).
 
-Whole play, 1:1 time, `$CAM check`, fixed tactical camera (target 0/5/1, 13.5 m, pitch 58, yaw 14, fov 42) against `elevated`:
+Whole play in ONE shot, 1:1 time, `$CAM check` with the bodies of 23 December 03:45 UTC, fixed tactical camera (target 0/5/1, 13.5 m, pitch 58, yaw 14, fov 42) against `elevated`:
 
 | play | ball in the picture | whole body inside, mean of the essential players | their mean height |
 |---|---|---|---|
-| spain | 85 -> 100 % | 91 -> 100 % | 15.5 -> 17.1 % |
+| spain | 85 -> 100 % | 91 -> 100 % | 15.4 -> 17.1 % |
 | hammer | 26 -> 100 % | 35 -> 100 % | 14.3 -> 12.1 % |
-| zone23 | 56 -> 100 % | 43 -> 100 % | 14.6 -> 13.9 % |
-| iso | 47 -> 100 % | 64 -> 100 % | 15.7 -> 18.9 % |
-| rotation | 29 -> 100 % | 17 -> 100 % | 14.7 -> 12.2 % |
+| zone23 | 56 -> 100 % | 43 -> 100 % | 14.5 -> 14.0 % |
+| iso | 47 -> 100 % | 64 -> 100 % | 15.7 -> 18.4 % |
+| rotation | 29 -> 100 % | 17 -> 100 % | 14.7 -> 12.3 % |
+
+The validator fails the fixed camera on all five plays. After: PASS on spain, zone23 and iso, WARN on hammer, FAIL on rotation (two players 9 % tall during the
+cross-court pass): such a play needs a cut, and the auto director makes one.
 
 ## Rules (`rules.ts`) and validator (`check.ts`)
 FAIL: camera inside a body, the board, the floor or the stands (`place`); essential player not whole for more than 12 % of the shot (`cut-off`; WARN from 3 %); ball outside
