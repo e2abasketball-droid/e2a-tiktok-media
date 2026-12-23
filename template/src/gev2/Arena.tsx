@@ -18,6 +18,10 @@ export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg
   side?: number;
   /** studio: light that climbs the walls (1 = default, 0 = the black walls of V2) */
   wash?: number;
+  /** V2.1: how calm the people in the stands are: [colour taken out, contrast taken out (both 0..1), light]. Without it they are as sharp and as colourful as the players and win the eye from above */
+  quiet?: [number, number, number];
+  /** the first rows also in the mirror of the boards (always so in arenas without `quiet`) */
+  mirrorCrowd?: boolean;
   /** false = a set without a basket (portraits) */
   basket?: boolean};
 export const ARENAS = {
@@ -28,8 +32,8 @@ export const ARENAS = {
   homeCourt: {kind: 'bowl', bg: '#080E1E', crowd: 0.88, seat: '#14264D', step: '#1A2238', led: '#EDBB4C', ledBg: '#0B1C3D', ledK: 1.2, boards: true, truss: true, roof: 0.85, house: true},
   /** V2.1. The same house for the two final profiles: roof lamps calmer (they compete with the ball in low shots), boards a step quieter; `teachingHall` = the house during a lesson:
    *  stands dim but there, boards as dark as the walls */
-  gameHall: {kind: 'bowl', bg: '#0A1226', crowd: 0.9, seat: '#1A2F5C', step: '#26304A', led: '#EDBB4C', ledBg: '#0B1C3D', ledK: 1.05, boards: true, truss: true, roof: 0.6, house: true},
-  teachingHall: {kind: 'bowl', bg: '#0E1830', crowd: 0.8, seat: '#263F78', step: '#4A5C86', led: '#C9A24D', ledBg: '#10244A', ledK: 0.62, boards: true, truss: true, roof: 0.35, house: true},
+  gameHall: {kind: 'bowl', bg: '#0A1226', crowd: 0.9, seat: '#1A2F5C', step: '#26304A', led: '#EDBB4C', ledBg: '#0B1C3D', ledK: 1.05, boards: true, truss: true, roof: 0.6, house: true, quiet: [0.32, 0.24, 0.90]},
+  teachingHall: {kind: 'bowl', quiet: [0.55, 0.46, 0.80], bg: '#0E1830', crowd: 0.8, seat: '#1E3160', step: '#34436A', led: '#C9A24D', ledBg: '#10244A', ledK: 0.62, boards: true, truss: true, roof: 0.35, house: true},
   nightHouse: {kind: 'bowl', bg: '#040813', crowd: 0.92, seat: '#0D1730', step: '#0C1222', led: '#E9C46A', ledBg: '#071229', ledK: 0.95, boards: true, truss: true, phones: 0.015, roof: 0.4, roofColor: '#FFE3B8', house: true},
   /** one quiet navy room */
   drawingRoom: {kind: 'studio', bg: '#0C1426', bgTop: '#070C18', wall: '#15223F', accent: '#8F7534'},
@@ -340,10 +344,16 @@ export class Arena {
   /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
   private ceiling: THREE.Object3D[] = [];
   private hoop!: Basket;
+  private quiet = {value: new THREE.Vector3(0, 0, 1)};
+  /** staff and benches stand next to the players: they keep more of their own colour than the stands (grey skin looks dead) */
+  private quietCrew = {value: new THREE.Vector3(0, 0, 1)};
+  /** the people in the stands and their two materials: sitting (nearly always) and getting up round a basket, which has more to work out per vertex */
+  private fans: {all: THREE.InstancedMesh[]; idle?: THREE.Material; up?: THREE.Material; on: boolean} = {all: [], on: true};
   constructor(cfg: ArenaCfg, o: {crowdLight: number; crowdRim?: [string, number]; beams: number; beamColor: string; density: number; focus: [number, number]}) {
     this.dim.value = o.crowdLight;
     if (o.crowdRim) this.rim.value.set(o.crowdRim[0]).multiplyScalar(o.crowdRim[1]);
     this.base = {dim: o.crowdLight, rim: this.rim.value.clone()};
+    if (cfg.quiet) { const [a, b, k] = cfg.quiet; this.quiet.value.set(a, b, k); this.quietCrew.value.set(0.3 * a, 0.3 * b, 1 - 0.5 * (1 - k)); }
     this.sky(cfg);
     const first = this.group.children.length;
     this.basket(cfg);
@@ -476,9 +486,11 @@ export class Arena {
         ppl.push({m, lod, sec, ph: R(), hd: see * 0.5 + (R() - 0.5) * 0.9, pose, c: [pick(SK), pick(wear), pick(PANTS), cap || pick(HR)].map((v) => new THREE.Color(v).multiplyScalar(row < 3 ? 0.62 : 1 - 0.028 * (row - 3)))});   // the rows next to the light of the court stay behind the players
       }
     };
-    for (let i = 0; i < rows; i++) place(i, (i + 0.45) * D, H0 + i * H, i < 5 ? 0 : 1, (c.crowd ?? 0.85) * density);
+    const fine = c.quiet && c.quiet[1] > 0.3 ? 2 : 5;            // rows with fingers and necks; a calm hall is soft from the third row on
+    for (let i = 0; i < rows; i++) place(i, (i + 0.45) * D, H0 + i * H, i < fine ? 0 : 1, (c.crowd ?? 0.85) * density);
     for (let i = 0; i < rowsU; i++) place(rows + i, dTop + 0.2 + (i + 0.45) * 0.8, top + 2.1 + i * 0.55, 1, (c.crowd ?? 0.85) * density * 0.8);
-    const mat = this.peopleMaterial(this.dim, true);
+    const mat = (this.fans.up = this.peopleMaterial(this.dim, true));
+    this.fans.idle = this.peopleMaterial(this.dim, false, this.quiet);
     for (let lod = 0; lod < 2; lod++) for (let pose = 0; pose < 9; pose++) {
       const geo = pose < 6 ? personGeometry(pose, lod) : standingGeometry(pose - 6, lod);
       geo.setAttribute('up', cheerOf(geo, pose < 6 ? personGeometry(pose, lod, true) : standingGeometry(2, lod)));
@@ -486,8 +498,9 @@ export class Arena {
         const L = ppl.filter((p) => p.lod === lod && p.pose === pose && p.sec === sec);
         if (!L.length) continue;
         const im = this.people(geo, mat, L, pose > 5);
+        this.fans.all.push(im);
         if (im.boundingSphere) im.boundingSphere.radius += 0.8;      // they get up after a basket
-        if (!lod) im.layers.enable(1);
+        if (!lod && (!c.quiet || c.mirrorCrowd)) im.layers.enable(1);      // V2.1 looks: the varnish fades out what stands higher than a shoe, the first rows were drawn twice for nothing
       }
     }
     // seats: back + cushion
@@ -531,9 +544,9 @@ export class Arena {
   }
 
   /** one material for everybody who is not playing. Idle motion = pure function of the clip time: sway, nod, claps, waves, the jump after a basket */
-  private peopleMaterial(dim: {value: number}, fans = false) {
+  private peopleMaterial(dim: {value: number}, fans = false, quiet = fans ? this.quiet : this.quietCrew) {
     return patch(new THREE.MeshLambertMaterial({color: '#ffffff'}), fans ? 'crowd|fans' : 'crowd', (sh) => {
-      Object.assign(sh.uniforms, {uDim: dim, uRim: this.rim, uTime: this.time, uCam: this.camU, uNear: this.near, uMake: fans ? this.made : {value: -99}});
+      Object.assign(sh.uniforms, {uQuiet: quiet, uDim: dim, uRim: this.rim, uTime: this.time, uCam: this.camU, uNear: this.near, uMake: fans ? this.made : {value: -99}});
       sh.vertexShader = `attribute float part; attribute float arm; attribute vec3 i0; attribute vec3 i1; attribute vec3 i2; attribute vec3 i3; attribute float iPh; attribute float iHd;${fans ? ' attribute vec4 up;' : ''} uniform float uTime, uMake; uniform vec3 uCam; uniform float uNear; varying vec3 vC; varying vec4 vH;\n` + sh.vertexShader;
       sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
         vC = part < 0.5 ? i0 : part < 1.5 ? i1 : part < 2.5 ? i2 : part < 3.5 ? i3 : vec3(0.05);
@@ -563,7 +576,7 @@ export class Arena {
           vec3 u = up.xyz + vec3(up.w * 0.075 * sin(uTime * (7.0 + 4.0 * iPh) + iPh * 50.0), 0.09 * abs(sin(uTime * (5.2 + 1.5 * iPh) + iPh * 30.0)) * s, 0.0);
           transformed = mix(transformed, u, s); }` : ''}
         transformed *= smoothstep(uNear - 0.8, uNear + 0.05, distance((modelMatrix * instanceMatrix * vec4(0.0, 0.8, 0.0, 1.0)).xyz, uCam));`);
-      sh.fragmentShader = 'uniform float uDim; uniform vec3 uRim; varying vec3 vC; varying vec4 vH;\n' + sh.fragmentShader;
+      sh.fragmentShader = 'uniform vec3 uQuiet; uniform float uDim; uniform vec3 uRim; varying vec3 vC; varying vec4 vH;\n' + sh.fragmentShader;
       sh.fragmentShader = rep(sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>
         diffuseColor.rgb *= vC;
         float fine = 1.0 - smoothstep(0.12, 0.4, fwidth(vH.y));               // below about 8 pixels a head stays plain: no shimmer
@@ -579,6 +592,7 @@ export class Arena {
       sh.fragmentShader = rep(sh.fragmentShader, '#include <opaque_fragment>', `outgoingLight = max(outgoingLight, diffuseColor.rgb * 0.30) * uDim;      // light comes back from the boards and from the other stands: no face with a black half
         float upN = max(dot(normal, (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), 0.0);
         outgoingLight += uRim * upN * upN * (0.35 + vC);
+        { float l = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722)); outgoingLight = mix(outgoingLight, l * vec3(0.86, 0.97, 1.32), uQuiet.x); outgoingLight = mix(outgoingLight, vec3(0.034, 0.042, 0.066) * (0.4 + uDim), uQuiet.y) * uQuiet.z; }      // towards the blue air of the hall, then towards the mean of the stands
         #include <opaque_fragment>`);
     });
   }
@@ -843,6 +857,8 @@ export class Arena {
     for (const t of this.led) t.offset.x = (c.clip * 0.022) % 1;
     let a = -1;
     this.made.value = c.make === undefined ? -99 : a = c.t - c.make;
+    const rise = a > -0.6 && a < 4.7, F = this.fans;
+    if (F.on !== rise && F.idle && F.up) { F.on = rise; for (const m of F.all) m.material = rise ? F.up : F.idle; }
     this.behindNet(c.cam);
     if (this.cube) this.cube.visible = (Math.hypot(c.cam.x, c.cam.z + 14) > 7.5 || c.cam.y < 4) && !(c.cam.y > 8 && c.cam.z < -14);   // nor from high behind it: it would hide the play
   }

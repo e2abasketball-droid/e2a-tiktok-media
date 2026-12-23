@@ -68,6 +68,9 @@ export const lookMorphs = (c?: Character): Record<string, number> => {
 };
 const HAIR = ['#2A1C13', '#2A1C13', '#15100D', '#120D0B', '#0F0B09', '#0D0A09', '#0B0908'];
 export const hairOf = (c: Character) => c.ink ?? HAIR[c.tone];
+/** mean colour of the painted skins (tools/gev2/athletes/a4look.py TONES): beards, brows and short hair let it through */
+const TONE = ['#A8765F', '#D8A58F', '#CB977E', '#A8765F', '#805C4B', '#6A4D3F', '#584136'];
+export const toneOf = (c: Character) => TONE[c.tone];
 
 const DIR = 'gev2/athletes/';
 export const a4 = (profile: Profile, lod = false): AthleteModel => ({glb: `${DIR}a4_${profile}${lod ? '_lod1' : ''}.glb`, rig: `${DIR}a4-${profile}.rig.json`, extras: `${DIR}a4_${profile}_extras.glb`, kind: 'a4', frontU: 0.25});

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 
 export type LightDef = {color: string; k: number; from: [number, number, number]; shadow?: number};
 export type EnvRig = {top: string; horizon: string; floor: string; boxes: number; boxK: number; boxColor?: string; ribbon?: string; ribbonK?: number; front?: number; /** soft panel on the half-court side, at eye height: fill and eye light for players who look there (portraits) */ eye?: number; k: number};
-export type LightPreset = {env: EnvRig; hemi: [string, string, number]; lights: LightDef[]; pool: {r0: number; r1: number; min: number; c?: [number, number]}; crowd: number; /** light of the LED ribbon on hair and shoulders: keeps the people of a dark arena as silhouettes */ crowdRim?: [string, number]; /** ambient multiplier for the players only */ body?: number; /** share of the floor light that reaches the bodies from below (default 0.5) */ bounce?: number; haze?: {color: string; k: number}; beams?: number; beamColor?: string; /** sheen of the ball's leather 0..1: lifts the ball from a DARK floor; on light boards it costs contrast (LOOK.md) */ ball?: number;
+export type LightPreset = {env: EnvRig; hemi: [string, string, number]; lights: LightDef[]; pool: {r0: number; r1: number; min: number; c?: [number, number]; /** V2.1, 0..1: the pool stays with the ten players (their mean place, so it moves as slowly as the whole team), not with the half court: empty floor falls off, wherever the camera stands */ follow?: number}; crowd: number; /** light of the LED ribbon on hair and shoulders: keeps the people of a dark arena as silhouettes */ crowdRim?: [string, number]; /** ambient multiplier for the players only */ body?: number; /** share of the floor light that reaches the bodies from below (default 0.5) */ bounce?: number; haze?: {color: string; k: number}; beams?: number; beamColor?: string; /** sheen of the ball's leather 0..1: lifts the ball from a DARK floor; on light boards it costs contrast (LOOK.md) */ ball?: number;
   /** soft light from beside the lens, on players only (V2.1): the side of a face or shirt that looks at the camera is never black, whatever the rims do.
    *  Dark skin gets more of it, as a photographer would open for it. `front` of the house lights dims it; with the key off 70 % of it stays (World.ts FRONT_STAYS). Without a value: World.ts FRONT */
   front?: number;
@@ -74,12 +74,12 @@ export const LIGHTS = {
    *  card beside the lens for faces and chests. The boards fall off to a third, not to black; the stands stay a place */
   socialV21: {body: 1.85, bounce: 0.6, front: 0.24, pure: [0.42, 0.25], env: {top: '#0C1428', horizon: '#1C2B4C', floor: '#3E2C1A', boxes: 4, boxK: 7, ribbon: GOLD, ribbonK: 3, front: 0.9, k: 0.68}, hemi: ['#CBD7F2', '#6B4A2C', 0.46],
     lights: [{color: '#FFEFD9', k: 3.4, from: [6.2, 5, 13], shadow: 0.06}, {color: '#EAF0FF', k: 1.15, from: [-8, 7, 12.5], shadow: 0.09}, {color: GOLD, k: 2.8, from: [-9, -9, 5.5]}, {color: COOL, k: 2.7, from: [10, -8, 6]}],
-    pool: {r0: 8, r1: 18, min: 0.34}, crowd: 0.72, crowdRim: ['#8FA8DC', 0.14], haze: {color: '#22366A', k: 0.010}, beams: 0.6, beamColor: '#E4E6FF'},
+    pool: {r0: 4.5, r1: 15, min: 0.34, follow: 0.7}, crowd: 0.72, crowdRim: ['#8FA8DC', 0.14], haze: {color: '#22366A', k: 0.010}, beams: 0.6, beamColor: '#E4E6FF'},
   /** V2.1 · Tactical Professional. The same lamps as big soft banks (about 5000 K): one direction, so a body has a lit and a shaded side and its shadow says where the feet are, but no part of the half
    *  court is darker than the rest; the boards beside the court and the hall keep two thirds of the light */
   tacticalV21: {body: 1.5, bounce: 0.6, front: 0.28, pure: [0.35, 0.2], env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.95}, hemi: ['#EAF0FF', '#94785A', 0.64],
     lights: [{color: '#FFF8EC', k: 2.8, from: [5, 6, 14], shadow: 0.08}, {color: '#EEF3FF', k: 0.95, from: [-8, 5, 12], shadow: 0.12}, {color: '#FFE2B0', k: 2.0, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 2.0, from: [9, -8, 6]}],
-    pool: {r0: 12, r1: 24, min: 0.66}, crowd: 0.62, crowdRim: ['#8FA8DC', 0.10], haze: {color: '#3A4970', k: 0.005}},
+    pool: {r0: 2.4, r1: 8.6, min: 0.34, follow: 0.85}, crowd: 0.58, crowdRim: ['#8FA8DC', 0.10], haze: {color: '#3A4970', k: 0.005}},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);

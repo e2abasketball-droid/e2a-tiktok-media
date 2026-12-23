@@ -36,7 +36,7 @@ export const GRADES = {
   tacticalPro: {exposure: 1.03, tone: 'neutral', contrast: 1.03, sat: 1.04, lift: [0, 0.001, 0.004], gamma: [1.01, 1.01, 1.02], gain: [1, 1, 1], shadowTint: '#22304E', highTint: '#FFF4E0', split: 0.08, vignette: 0.12, grain: 0.008, bloom: 0.28, bloomThr: 1.25, sharpen: 0.4},
   /** V2.1 */
   socialV21: {exposure: 1.06, tone: 'filmic', contrast: 1.04, sat: 1.02, lift: [0.004, 0.007, 0.016], gamma: [1.02, 1.02, 1.04], gain: [1.01, 1.0, 0.985], shadowTint: '#1A2E56', highTint: '#FFEBC8', split: 0.16, vignette: 0.24, grain: 0.014, bloom: 0.42, bloomThr: 1.1, sharpen: 0.3},
-  tacticalV21: {exposure: 1.04, tone: 'neutral', contrast: 1.03, sat: 1.04, lift: [0.004, 0.007, 0.014], gamma: [1.02, 1.02, 1.03], gain: [1, 1, 1], shadowTint: '#22304E', highTint: '#FFF4E0', split: 0.08, vignette: 0.08, grain: 0.006, bloom: 0.24, bloomThr: 1.3, sharpen: 0.4},
+  tacticalV21: {exposure: 1.04, tone: 'neutral', contrast: 1.03, sat: 1.04, lift: [0.004, 0.007, 0.014], gamma: [1.02, 1.02, 1.03], gain: [1, 1, 1], shadowTint: '#22304E', highTint: '#FFF4E0', split: 0.08, vignette: 0.14, grain: 0.006, bloom: 0.24, bloomThr: 1.3, sharpen: 0.4},
 } satisfies Record<string, Grade>;
 export type GradeName = keyof typeof GRADES;
 
@@ -72,7 +72,7 @@ export class Pipeline {
   private ao: any;
   private mirror = new THREE.PerspectiveCamera();
   private mDepth?: THREE.ShaderMaterial;
-  private mBlur; private mDown; private mUp; private mDof; private mFill; private mOut; private mAcc;
+  private mBlur; private mBlur1; private mDown; private mUp; private mDof; private mFill; private mOut; private mAcc;
   constructor(private gl: THREE.WebGLRenderer, private w: number, private h: number, readonly tier: Tier) {
     const W = Math.round(w * tier.ss), H = Math.round(h * tier.ss);
     this.beauty = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: tier.msaa, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter});
@@ -102,7 +102,7 @@ export class Pipeline {
     // longer along the view than across it, by 1 / tan(elevation): lamps, boards and players turn into soft vertical streaks at court level.
     // Three passes: long vertical, horizontal, short vertical (closes the gaps between the taps of the first one)
     // V2.1: what is mirrored fades with its height over the floor (first pass, tap by tap): shoes and shins stay, faces, boards and stands do not come back out of the boards
-    this.mBlur = mat(`uniform sampler2D t, d; uniform vec2 dir; uniform mat4 ip, cw; uniform vec3 eye; uniform float aspect, lobe, fade; uniform vec4 hy, hw;
+    const blur = (dies: boolean) => mat(`uniform sampler2D t, d; uniform vec2 dir; uniform mat4 ip, cw; uniform vec3 eye; uniform float aspect, lobe, fade; uniform vec4 hy, hw;
       float up(vec2 u){ vec4 q = vec4(u * 2.0 - 1.0, texture2D(d, u).x * 2.0 - 1.0, 1.0); return max(0.0, dot(hy, q) / dot(hw, q)); }
       void main(){
         float z = texture2D(d, vUv).x; vec4 v = ip * vec4(vUv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 p = (cw * vec4(v.xyz / v.w, 1.0)).xyz;
@@ -111,8 +111,9 @@ export class Pipeline {
         float across = 0.0008 + lobe * min(te, 1.0) * rad, along = 0.0010 + lobe * 1.35 * rad;
         vec2 st = dir.y == 0.0 ? vec2(across * dir.x, 0.0) : vec2(0.0, along * dir.y * aspect);
         vec3 c = vec3(0.0); float w = 0.0;
-        for (int i = -7; i <= 7; i++) { float f = float(i) / 7.0; float g = exp(-2.6 * f * f); vec2 u = vUv + st * f; c += min(texture2D(t, u).rgb, vec3(2.5)) * g * (fade > 0.0 ? exp(-up(u) / fade) : 1.0); w += g; }
+        for (int i = -7; i <= 7; i++) { float f = float(i) / 7.0; float g = exp(-2.6 * f * f); vec2 u = vUv + st * f; c += min(texture2D(t, u).rgb, vec3(2.5)) * g ${dies ? ' * exp(-up(u) / fade)' : ''}; w += g; }
         gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.refl.depthTexture}, dir: {value: new THREE.Vector2()}, ip: {value: new THREE.Matrix4()}, cw: {value: new THREE.Matrix4()}, eye: {value: new THREE.Vector3()}, aspect: {value: w / h}, lobe: {value: 0.16}, fade: {value: 0}, hy: {value: new THREE.Vector4()}, hw: {value: new THREE.Vector4(0, 0, 0, 1)}});
+    this.mBlur = blur(false); this.mBlur1 = blur(true); this.mBlur1.uniforms = this.mBlur.uniforms;      // only the first of the three passes reads the height of every tap: in one program all three paid for it
     this.mDown = mat(`uniform sampler2D t; uniform vec2 px; uniform float thr, first;
       vec3 S(vec2 o){ vec3 c = min(texture2D(t, vUv + o * px).rgb, vec3(24.0)); if (first > 0.5) { float l = max(c.r, max(c.g, c.b)); float k = clamp(l - thr + 0.25, 0.0, 0.5); k = k * k / 1.0001; c *= max(k, l - thr) / max(l, 1e-4); c /= 1.0 + 0.08 * l; } return c; }
       void main(){ vec3 c = S(vec2(0.0)) * 0.125; c += (S(vec2(-1.0,-1.0)) + S(vec2(1.0,-1.0)) + S(vec2(-1.0,1.0)) + S(vec2(1.0,1.0))) * 0.125;
@@ -221,7 +222,7 @@ export class Pipeline {
         b.t.value = from.texture;
         b.dir.value.set(x, y);
         b.fade.value = from === this.refl ? fade : 0;
-        this.pass(this.mBlur, to);
+        this.pass(b.fade.value > 0 ? this.mBlur1 : this.mBlur, to);
       }
       o.court.u.uRefl.value = this.r1.texture;
       gl.setRenderTarget(null);

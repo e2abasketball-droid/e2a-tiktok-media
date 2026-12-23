@@ -34,6 +34,8 @@ export const eyeU = (eyes: THREE.BufferGeometry | undefined, iris: IrisName, mor
 };
 /** uv of the skin of the upper lid (same layout on every body) */
 const LID_UV = '0.8285, 0.4853';
+/** albedo of the white of the eye: least (dark skin) and most (light skin). In between it is a tenth lighter than the skin of the lid. V2.1 round 1 had 0.55 for everybody: on brown skin three times the skin */
+const WHITE = [0.115, 0.36];
 export const eyeMaterial = (U: EyeU) => {
   const m = new THREE.MeshPhysicalMaterial({color: '#ffffff', roughness: 0.30, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.07, specularIntensity: 0.3});
   return patch(m, 'eyeA4v21', (sh: Shader) => {
@@ -47,27 +49,31 @@ export const eyeMaterial = (U: EyeU) => {
     let f = `varying vec3 vBind; varying vec3 vEx; varying vec3 vEy; uniform vec3 uEyeC; uniform vec4 uGaze; uniform vec4 uLid; uniform vec3 uIrisA; uniform vec3 uIrisB; uniform sampler2D uSkinMap;\n` + NOISE + sh.fragmentShader;
     f = rep(f, '#include <map_fragment>', `
       float sd = vBind.x > 0.0 ? 1.0 : -1.0; vec3 e = (vBind - vec3(sd * uEyeC.x, uEyeC.yz)) * 1000.0;       // mm from the middle of this eyeball
-      vec2 t = e.xy - (sd > 0.0 ? uGaze.xy : uGaze.zw); float r = length(t) / ${IRIS_R.toFixed(1)}, aa = fwidth(e.y) + fwidth(e.x), ar = aa / ${IRIS_R.toFixed(1)}, xo = e.x * sd - 1.8;
+      // px = millimetres per pixel; far = 1 from about 3 mm on (6 m, medium lens): there an eye is a sign, not an organ. The iris is drawn a sixth larger and darker, or the white eats it and he looks blind
+      float px = 0.5 * (fwidth(e.x) + fwidth(e.y)), far = smoothstep(0.8, 2.6, px), RI = ${IRIS_R.toFixed(1)} * (1.0 + 0.17 * far);
+      vec2 t = e.xy - (sd > 0.0 ? uGaze.xy : uGaze.zw); float r = length(t) / RI, aa = 1.1 * px, ar = aa / RI, xo = e.x * sd - 1.8;
       float open = uLid.x - uLid.w - 0.030 * xo * xo, low = uLid.y + 0.016 * xo * xo, edge = mix(open, low, uLid.z), under = edge - e.y;      // under = mm below the edge of the upper lid
       float ang = atan(t.y, t.x), fib = 0.6 * e2aN2(vec2(ang * 7.0 + 40.0, r * 1.7)) + 0.4 * e2aN2(vec2(ang * 19.0 + 90.0, r * 3.1));
-      vec3 iris = mix(uIrisB, uIrisA, smoothstep(0.34, 0.86, r)) * (0.55 + 0.95 * fib) * (1.0 - 0.80 * smoothstep(0.80, 1.02, r));                                 // golden round the pupil, dark at the rim
-      iris *= 0.75 + 0.85 * smoothstep(0.35, -0.85, t.y / ${IRIS_R.toFixed(1)});                                    // light falls in from above and gathers at the bottom
-      iris = mix(vec3(0.0035), iris, smoothstep(0.33 - 0.6 * ar, 0.36 + 0.6 * ar, r));
-      vec3 white = mix(vec3(0.60, 0.545, 0.50), vec3(0.46, 0.245, 0.20), 0.75 * smoothstep(7.0, 12.0, abs(xo + 0.3))) * (0.94 + 0.12 * e2aN2(e.xy * vec2(0.5, 2.2) + 7.0));
-      vec3 eyeC = mix(iris, white, smoothstep(0.93 - ar, 1.05 + ar, r));
-      eyeC *= mix(0.22, 1.0, smoothstep(-0.2, 3.0, under)) * mix(0.62, 1.0, smoothstep(0.0, 1.3, e.y - low)) * (1.0 - 0.45 * smoothstep(5.5, 12.0, abs(xo)));              // shade of the lids and of the corners: a ball in a socket, no sticker
+      vec3 iris = mix(uIrisB, uIrisA, smoothstep(0.34, 0.86, r)) * (0.42 + 0.78 * fib) * (1.0 - 0.80 * smoothstep(0.80, 1.02, r)) * (1.0 - 0.45 * far);             // golden round the pupil, dark at the rim
+      iris *= 0.75 + 0.70 * smoothstep(0.35, -0.85, t.y / RI);                                    // light falls in from above and gathers at the bottom
+      float pup = 0.36 + 0.10 * far; iris = mix(vec3(0.0035), iris, smoothstep(pup - 0.6 * ar - 0.02, pup + 0.6 * ar, r));
+      // the white follows the skin around it: never a lamp in a dark face
+      vec3 lidS = textureLod(uSkinMap, vec2(${LID_UV}), 3.0).rgb; float wk = clamp(1.10 * dot(lidS, vec3(0.30, 0.59, 0.11)), ${WHITE[0].toFixed(3)}, ${WHITE[1].toFixed(3)});
+      vec3 white = wk * mix(vec3(1.10, 0.985, 0.90), vec3(0.90, 0.50, 0.41), 0.75 * smoothstep(7.0, 12.0, abs(xo + 0.3))) * (0.94 + 0.12 * e2aN2(e.xy * vec2(0.5, 2.2) + 7.0));
+      vec3 eyeC = mix(iris, white, smoothstep(0.95 - 0.6 * ar, 1.04 + 0.6 * ar, r));
+      eyeC *= mix(0.22, 1.0, smoothstep(-0.2, 3.0, under)) * mix(0.62, 1.0, smoothstep(0.0, 1.3, e.y - low)) * (1.0 - 0.55 * smoothstep(5.0, 12.0, abs(xo)));              // shade of the lids and of the corners: a ball in a socket, no sticker
       float lid = smoothstep(-0.5 * aa - 0.05, 0.5 * aa + 0.05, -under);
-      float lash = smoothstep(1.0, 0.15, under) * smoothstep(-0.55, -0.10, under) * (0.30 + 0.70 * smoothstep(0.35, 0.75, e2aN2(vec2(e.x * 3.6, 2.0)))) * 0.85 + exp(-under * under * 9.0);                   // root line of the lashes and the lashes themselves
-      vec3 skinL = textureLod(uSkinMap, vec2(${LID_UV}), 3.0).rgb * mix(0.72, 1.10, smoothstep(0.0, 2.5, -under));
+      float lw = max(0.333, 0.25 + 0.60 * px), lash = smoothstep(1.0, 0.15, under) * smoothstep(-0.55, -0.10, under) * (0.30 + 0.70 * smoothstep(0.35, 0.75, e2aN2(vec2(e.x * 3.6, 2.0)))) * 0.85 * (1.0 - far) + min(1.0, 0.75 / lw) * exp(-under * under / (lw * lw));                   // root line of the lashes and the lashes themselves; from far one dark line, as wide as a pixel needs and as strong as 1.3 mm of lashes are
+      vec3 skinL = lidS * mix(0.72, 1.10, smoothstep(0.0, 2.5, -under));
       diffuseColor.rgb = mix(mix(eyeC, skinL, lid), vec3(0.010, 0.007, 0.006), clamp(lash, 0.0, 0.92));
       float wet = (1.0 - lid) * (1.0 - clamp(lash, 0.0, 1.0)), dome = wet * (1.0 - smoothstep(0.95, 1.18, r));`);
     f = rep(f, '#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n      roughnessFactor = mix(0.62, roughnessFactor, wet);');
     f = rep(f, '#include <clearcoat_normal_fragment_begin>', `#include <clearcoat_normal_fragment_begin>
       { vec3 bulge = (vEx * t.x + vEy * t.y) / max(length(vEx), 1e-6); clearcoatNormal = normalize(clearcoatNormal + 0.115 * bulge * dome); }                              // the cornea is a second, smaller ball
       `);
-    f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n      material.clearcoat *= wet * mix(0.30, 1.0, smoothstep(0.2, 2.2, under));');
+    f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n      material.clearcoat *= wet * mix(0.30, 1.0, smoothstep(0.2, 2.2, under)) * (0.55 - 0.40 * far);');
     f = rep(f, '#include <opaque_fragment>', `{ vec3 lit = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) / max(diffuseColor.rgb, vec3(0.05)), nE = normalize(normal + 0.115 * (vEx * t.x + vEy * t.y) / max(length(vEx), 1e-6) * dome);
-        float c = dot(nE, normalize(normalize(vViewPosition) + normalize(vec3(-0.42, 0.40, 0.82)))); outgoingLight += lit * wet * (0.55 * smoothstep(0.9915, 0.9962, c) + 0.05 * smoothstep(0.93, 0.99, c)); }                           // one soft window of light on the cornea, as bright as the light he stands in
+        float c = dot(nE, normalize(normalize(vViewPosition) + normalize(vec3(-0.42, 0.40, 0.82)))); outgoingLight += lit * wet * 0.55 * (1.0 - 0.5 * far) * smoothstep(0.9915, 0.9962, c); }                           // one soft window of light on the cornea, as bright as the light he stands in
       #include <opaque_fragment>`);
     sh.fragmentShader = f;
   });

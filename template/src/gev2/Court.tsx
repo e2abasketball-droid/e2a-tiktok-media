@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import {staticFile} from 'remotion';
 import {LOGO, LOGO_ASPECT} from '../brand.ts';
+import {BALL_AT} from './ball/leather';
 import {FLOOR, floorSize} from './floorLayer';
 import {NOISE, patch, rep} from './shader';
 
@@ -118,7 +119,7 @@ const wordTexture = (text: string) => {
 
 const FRAG_PARS = /* glsl */ `
   #define LAMPS ${LAMPS}
-  varying vec3 vWP; varying float vLogo;
+  varying vec3 vWP; varying float vLogo; varying vec2 vPool;
   uniform sampler2D uWood, uLogo, uWord, uProj, uRefl, uMotto;
   uniform vec3 uInlayC; uniform vec4 uIdent;   // inlay, motto, seams, stain
   uniform vec4 uLamp[LAMPS];                   // lamp groups in the roof: play x, y, height, strength
@@ -266,7 +267,7 @@ const FRAG_COLOR = /* glsl */ `
   contact = max(contact, 0.16);                                          // shade of a hall full of light, never a hole
   C *= 1.0 + uHalo * min(1.0, follow) * (1.0 - smoothstep(0.02, 0.16, dot(C, vec3(0.3, 0.6, 0.1))));
   diffuseColor.rgb = C;
-  float poolD = length((P - uPool.xy) * vec2(1.0, 0.82));
+  float poolD = length((P - vPool) * vec2(1.0, 0.82));
   float pool = mix(uPoolMin, 1.0, 1.0 - smoothstep(uPool.z, uPool.w, poolD));
 `;
 
@@ -281,7 +282,7 @@ export class Court {
   private dirty = true;
   u: Record<string, {value: any}>;
   private lampC?: THREE.Color;
-  constructor(cfg: CourtCfg, pool: {c: [number, number]; r0: number; r1: number; min: number; lamps?: Lamps}) {
+  constructor(cfg: CourtCfg, pool: {c: [number, number]; r0: number; r1: number; min: number; lamps?: Lamps; follow?: number}) {
     const w: Wood = typeof cfg.wood === 'string' ? WOODS[cfg.wood] : cfg.wood;
     const [cw, ch] = floorSize();
     this.canvas = document.createElement('canvas');
@@ -303,20 +304,22 @@ export class Court {
       uLogoK: {value: new THREE.Vector4(cfg.logo?.center ?? 0, cfg.logo?.key ?? 0, cfg.logo ? cfg.logo.opacity ?? 0.95 : 0, LOGO_ASPECT)},
       uProjR: {value: new THREE.Vector4(FLOOR.x0, FLOOR.y0, FLOOR.x1 - FLOOR.x0, FLOOR.y1 - FLOOR.y0)},
       uProjK: {value: new THREE.Vector3(cfg.proj?.gain ?? 1.5, cfg.proj?.under ?? 0.72, cfg.proj?.ink ?? 0)},
-      uPool: {value: new THREE.Vector4(pool.c[0], pool.c[1], pool.r0, pool.r1)}, uPoolMin: {value: pool.min}, uApronW: {value: cfg.apronW ?? 2.1},
+      uPool: {value: new THREE.Vector4(pool.c[0], pool.c[1], pool.r0, pool.r1)}, uPoolMin: {value: pool.min}, uFollow: {value: pool.follow ?? 0}, uApronW: {value: cfg.apronW ?? 2.1},
       uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uLineAuto: {value: lum(V(w.light)) > 0.6 && lum(V(cfg.line)) > 0.5 ? 1 : 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? (cfg.wordSides === false ? 0.88 : 0.9) : 0}, uReflM: {value: new THREE.Matrix4()},
       uFoot: {value: Array.from({length: 20}, () => new THREE.Vector4(99, 99, 99, 99))}, uFootK: {value: new Array(20).fill(0)}, uBody: {value: Array.from({length: 10}, () => new THREE.Vector4(99, 99, 0, 1))},
       uMotto: {value: id.motto ? mottoTexture(id.text ?? 'MORE THAN A GAME') : null}, uInlayC: {value: V(id.inlay ?? '#C9A24D')}, uIdent: {value: new THREE.Vector4(id.inlay ? 1 : 0, id.motto ?? 0, id.seams ?? 0, id.stain ?? 0)}, uHalo: {value: cfg.halo ?? 0},
       uLamp: {value: Array.from({length: LAMPS}, (_, i) => new THREE.Vector4(...(lamps.at[i] ?? [0, 0, 10, 0])))}, uLampC: {value: V(lamps.color ?? '#FFF1DC')},
       uVarnish: {value: new THREE.Vector4(vn.lobe ?? 0.075, (vn.sheen ?? 1) * (lamps.k ?? 1), vn.mirror ?? 1, cfg.logo?.apron ?? 0)},
       uNba: {value: nba ? 1 : 0},
-      uMirror: {value: new THREE.Vector4(vn.cap ?? 0.32, vn.fade ?? 0.9, vn.paint ?? 0.5, cfg.boards?.hue ?? 0)}, uBoard: {value: new THREE.Vector2(cfg.boards?.width ?? 1, cfg.boards?.across ? -1 : 1)}, uBallP: {value: new THREE.Vector4(99, 99, 9, 0.121)},
+      uMirror: {value: new THREE.Vector4(vn.cap ?? 0.32, vn.fade ?? 0.9, vn.paint ?? 0.5, cfg.boards?.hue ?? 0)}, uBoard: {value: new THREE.Vector2(cfg.boards?.width ?? 1, cfg.boards?.across ? -1 : 1)}, uBallP: BALL_AT,
       uRules: {value: nba ? new THREE.Vector2(6.7056, 7.239) : new THREE.Vector2(6.6, 6.75)},
     };
     const m = patch(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.4, metalness: 0}), 'court', (sh) => {
       Object.assign(sh.uniforms, this.u);
-      sh.vertexShader = rep('varying vec3 vWP; varying float vLogo; uniform vec4 uLogoK;\n' + sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
+      sh.vertexShader = rep('varying vec3 vWP; varying float vLogo; varying vec2 vPool; uniform vec4 uLogoK, uPool, uBody[10]; uniform float uFollow;\n' + sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
         vWP = (modelMatrix * vec4(position, 1.0)).xyz;
+        { vec3 m = vec3(0.0); for (int i = 0; i < 10; i++) if (uBody[i].z > 0.01) m += vec3(clamp(uBody[i].xy, vec2(-7.5, 0.0), vec2(7.5, 14.0)), 1.0);      // mean place of the players
+          vPool = m.z > 3.5 ? mix(uPool.xy, m.xy / m.z, uFollow) : uPool.xy; }
         vLogo = 1.0;                                              // a centre logo cut by the edge of the picture goes quiet; it comes back as soon as all of it is in
         for (int i = 0; i < 4 && uLogoK.x > 0.0; i++) {
           vec4 c = projectionMatrix * viewMatrix * vec4(uLogoK.x * (i < 2 ? 0.5 : -0.5), 0.0, uLogoK.x / uLogoK.w * (i % 2 == 0 ? 0.5 : -0.5) - 14.0, 1.0);

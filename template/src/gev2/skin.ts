@@ -20,7 +20,7 @@ export type SkinLook = {
 };
 export const SKIN: Record<'stylised' | 'semi' | 'realistic', SkinLook> = {
   stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0},
-  semi: {normal: 1, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.1, sweat: 0.38, pores: 8, sat: 0.8, bleed: 0.7, through: 0.5, rim: 0.22, open: 0.8, limit: 1.3},
+  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.8, bleed: 0.7, through: 0.5, rim: 0.30, open: 1.4, limit: 1.3},
   realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0},
 };
 /** the look of one player: the finish, changed by character.look of the spec (portraits, tests) */
@@ -59,7 +59,7 @@ export const SKIN_DIFFUSE = (o: SkinLook, a4: boolean) => { const w = a4 ? [0.37
         reflectedLight.directDiffuse += e * mix(vec3(1.0), e, 0.35) * directLight.color * BRDF_Lambert(material.diffuseColor);${o.through > 0 ? `
         reflectedLight.directDiffuse += e2aThin * saturate(0.05 - 0.95 * raw) * (0.08 + 0.55 * material.diffuseColor.r) * vec3(0.90, 0.24, 0.12) * directLight.color * RECIPROCAL_PI;` : ''} }`; };
 /** replaces the fill line of skinMaterial(); e2aL = luminance of the paint, so light skin does not change */
-export const SKIN_FILL = (o: SkinLook) => (o.open > 0 ? `reflectedLight.indirectDiffuse *= uFill * (1.0 + ${n3(o.open)} * (1.0 - smoothstep(0.06, 0.30, e2aL)) * (1.0 - e2aHair));` : 'reflectedLight.indirectDiffuse *= uFill;');
+export const SKIN_FILL = (o: SkinLook) => (o.open > 0 ? `reflectedLight.indirectDiffuse *= uFill * (1.0 + ${n3(o.open)} * (1.0 - smoothstep(0.05, 0.26, e2aL)) * (1.0 - e2aHair));` : 'reflectedLight.indirectDiffuse *= uFill;');
 /** last thing before the picture: strong keys (1.45 in the openings) burnt light shoulders to 250 of 255 */
 export const SKIN_LIMIT = (o: SkinLook) => (o.limit > 0 ? `
   { float q = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)), a = ${n3(o.limit * 0.45)}, b = ${n3(o.limit * 0.55)}; if (q > a) outgoingLight *= (a + b * (1.0 - exp((a - q) / b))) / q; }

@@ -8,7 +8,7 @@ import type {Pose2, RigDesc} from './anim';
 import {P3, RIGS} from './anim';
 import type {Kit} from './kits';
 import type {Character, Finish} from './cast';
-import {beardOf, castTexture, cutOf, extrasOf, hairOf, irisOf, lookMorphs, ownFace, ownHair} from './cast';
+import {beardOf, castTexture, cutOf, extrasOf, hairOf, irisOf, lookMorphs, ownFace, ownHair, toneOf} from './cast';
 import {eyeMaterial, eyeU, lookAt, growMouth} from './face';
 import type {EyeU, FaceNow} from './face';
 import {growHair} from './hair';
@@ -137,7 +137,7 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
   m.envMapIntensity = 1;
   const F = skinLook(finish, look);
   if (src) { own(m, src); m.normalScale.multiplyScalar(F.normal); m.roughness = F.rough; m.specularIntensity = F.spec; m.clearcoat = F.coat; m.clearcoatRoughness = 0.45; }
-  const k = src ? 0.35 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0};      // the old player (v32) keeps its skin
+  const k = src ? 0.62 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0};      // the old player (v32) keeps its skin
   return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish + (look ? JSON.stringify(look) : '') : 0}`, (sh) => {
     vert(sh, o);
     Object.assign(sh.uniforms, BODY);
@@ -147,7 +147,7 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
     f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       { float n1 = e2aN3(vBind * 9.0); float n2 = e2aN3(vBind * 42.0);
         diffuseColor.rgb *= mix(1.0, 0.90 + 0.16 * n1 + 0.05 * n2, ${k.toFixed(2)});
-        diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)});${src ? '\n        diffuseColor.rgb *= 0.56 + 0.44 * smoothstep(0.286, 0.306, vBind.y);   // the sock lies on the calf\n        if (vBind.y < 1.1 && abs(vBind.x) < 0.32) diffuseColor.rgb *= 1.0 - 0.52 * smoothstep(0.655, 0.715, vBind.y);   // the thigh goes into the shade of the shorts\n     ' : ''} }
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)});${src ? '\n        float n3 = (e2aN3(vBind * 140.0) - 0.5) * (1.0 - smoothstep(0.30, 0.62, length(fwidth(vBind)) * 140.0)); diffuseColor.rgb *= 1.0 + 0.13 * n3 * vec3(0.55, 1.0, 1.15);      // blood under the skin: 7 mm patches, a little redder or paler\n        diffuseColor.rgb *= 0.56 + 0.44 * smoothstep(0.286, 0.306, vBind.y);   // the sock lies on the calf\n        if (vBind.y < 1.1 && abs(vBind.x) < 0.32) diffuseColor.rgb *= 1.0 - 0.52 * smoothstep(0.655, 0.715, vBind.y);   // the thigh goes into the shade of the shorts\n     ' : ''} }
       ${src ? `float e2aL = dot(diffuseColor.rgb, vec3(0.30, 0.59, 0.11)); float e2aHair = 1.0 - smoothstep(0.006, 0.016, e2aL);   // painted hair is matte
       diffuseColor.rgb = mix(vec3(e2aL) * vec3(1.05, 1.0, 0.95), diffuseColor.rgb, ${f2(F.sat)});
       ${F.detail < 0.8 ? `{ vec3 flat_ = textureLod(map, vMapUv, 6.0).rgb; diffuseColor.rgb = mix(mix(flat_, diffuseColor.rgb, ${f2(F.detail)}), diffuseColor.rgb, e2aHair); }` : ''}` : 'const float e2aHair = 0.0;'}`);
@@ -284,6 +284,7 @@ const frontUOf = (g?: THREE.BufferGeometry) => {
 };
 
 const qInv = new THREE.Quaternion(), qW = new THREE.Quaternion(), vW = new THREE.Vector3();
+const mW = new THREE.Matrix4(), REACH = 1.9;      // metres from the hips to the farthest finger tip of the tallest man, with air
 export class Athlete {
   obj: THREE.Object3D;
   /** after pose(): [ankle x, y, toe x, y, contact 0..1] of the L and R shoe and [x, y, height] of the pelvis, play metres */
@@ -303,6 +304,8 @@ export class Athlete {
   private fixed: Record<string, number> = {};
   /** x = breathes through the mouth, y = concentration (brows): skin, beard and brows move together */
   private mood = {value: new THREE.Vector2()};
+  /** every skinned piece of him: who is not in the picture (nor in the reach of a lamp) costs no vertices */
+  private parts: THREE.SkinnedMesh[] = [];
   private uj = clothU();
   private us = clothU();
   private legs = tubeU();
@@ -416,7 +419,7 @@ export class Athlete {
             { float zz = vBind.z * 110.0 + abs(fract(vBind.x * 28.0) - 0.5) * 3.0, k = 1.0 - smoothstep(0.25, 0.7, fwidth(zz));   // herringbone tread, 9 mm, fades out before it can alias
               diffuseColor.rgb *= 1.0 - 0.34 * k * smoothstep(0.30, 0.42, abs(fract(zz) - 0.5)); }`);
           else if (n === 'E2A_hair') {
-            r = simple(`hairA4${finish}`, {color: ch ? hairOf(ch) : hair, roughness: F.hair.rough, side: THREE.DoubleSide, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#8A7A6A')}, {src}, `
+            r = simple(`hairA4${finish}`, {color: ch ? hairOf(ch) : hair, roughness: Math.min(1, F.hair.rough + 0.1), specularIntensity: 0.45, side: THREE.DoubleSide, sheen: 0.08, sheenRoughness: 0.5, sheenColor: new THREE.Color('#8A7A6A')}, {src}, `
             { vec3 w = fwidth(vBind); float fw = max(w.x, max(w.y, w.z)), k1 = 1.0 - smoothstep(0.3, 0.8, fw * 95.0), k2 = 1.0 - smoothstep(0.3, 0.8, fw * 420.0);
               diffuseColor.rgb *= 0.92 + 0.44 * k1 * (e2aN3(vBind * 95.0) - 0.5) + 0.75 * k2 * (e2aN3(vBind * vec3(420.0, 230.0, 420.0)) - 0.5); }     // locks and strands, so a curl is not a smooth bead; both fade out before they can flicker`);
             (r as THREE.MeshPhysicalMaterial).normalScale.multiplyScalar(F.hair.normal);
@@ -450,8 +453,9 @@ export class Athlete {
       m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material);
     }
     const body = meshes.find((m) => m.name === 'E2A_Body') as THREE.SkinnedMesh | undefined, cut = cutOf(ch);
-    if (A4 && ch && body && cut !== undefined) growHair(body, {cut, beard: beardOf(ch), ink: hairOf(ch), morph: this.fixed, headband: !!ch.wear?.includes('Headband'), fill: BODY, mood: this.mood});
+    if (A4 && ch && body && cut !== undefined) growHair(body, {cut, beard: beardOf(ch), ink: hairOf(ch), skin: toneOf(ch), morph: this.fixed, headband: !!ch.wear?.includes('Headband'), fill: BODY, mood: this.mood});
     if (A4 && ch && body?.morphTargetDictionary?.['face.breathe'] !== undefined) growMouth(body, this.fixed);
+    this.obj.traverse((o) => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) { m.frustumCulled = true; m.boundingSphere = new THREE.Sphere(); this.parts.push(m); } });
   }
 
   /** the eyes of this moment (face.ts: faceAt), after pose(). Without this call he looks straight ahead and never blinks */
@@ -481,6 +485,7 @@ export class Athlete {
     root.parent!.worldToLocal(vW.set(h[0], h[1], h[2]));
     root.position.copy(vW);
     obj.updateMatrixWorld(true);
+    for (const m of this.parts) { m.boundingSphere!.center.set(h[0], h[1], h[2]).applyMatrix4(mW.copy(m.matrixWorld).invert()); m.boundingSphere!.radius = REACH / m.matrixWorld.getMaxScaleOnAxis(); }
     for (const m of this.morphs) for (const [k, i] of Object.entries(m.morphTargetDictionary!)) m.morphTargetInfluences![i] = this.fixed[k] ?? hands?.[k] ?? p.morph[k] ?? 0;
     const setU = (u: ClothU, o: number) => {
       const s = P3(p.cloth, o);
