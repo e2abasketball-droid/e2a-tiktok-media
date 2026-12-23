@@ -294,7 +294,8 @@ class Piece:
         time += [[fz - 0.3, tf - 0.2], [fz, tf], [ps - 0.3, tf + 0.004], [ps, p1['t0']], [ps + 5 * b * (p1['t1'] - p1['t0']) / (p2['t0'] - p1['t0']), p1['t1']],
                  [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
         q0, q, a, bb, m, c, dd, e = self.poses()
-        legs = [(-0.9, ac - 0.4, q), (ac - 0.7, ac + 0.18, a), (ac + 0.2, lv + 0.6, bb), (fz - 0.35, fz + 1.7 * b, m[0]), (fz + 0.1 * b, fz + 2.9 * b, m[1]), (fz + 1.2 * b, fz + 3.9 * b, c), (ps, ps + 4 * b, dd), (ex + 1.5 * b, go + 0.1, e)]
+        # the turn begins while he still runs and goes through the stop of time: the next defender is in the picture a third of a second after it
+        legs = [(-0.9, ac - 0.4, q), (ac - 0.7, ac + 0.18, a), (ac + 0.2, lv + 0.6, bb), (fz - 0.7, fz + 1.3 * b, m[0]), (fz + 0.3 * b, fz + 3.0 * b, m[1]), (fz + 1.2 * b, fz + 3.9 * b, c), (ps, ps + 4 * b, dd), (ex + 1.5 * b, go + 0.1, e)]
         cam = moves(q0, legs, d, 0.004)
         return self.spec(d, time, cam, {'role': 'tactical', 'why': 'one take: what he sees, back to the start, behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()},
                          **self.graphics(cam, time, go))
