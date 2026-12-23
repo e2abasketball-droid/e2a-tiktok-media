@@ -1,11 +1,15 @@
 {
  "id": "E2AL-005",
  "title": "The 1-2-1-1 Diamond Press",
- "note": "E2A Learn 005. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index.",
+ "note": "E2A Learn 005. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index. | V5 (owner review 16 Dec, errors 01-10): spoken chapter intros (10 new lines, the card titles), situation 3 rewritten (D3 jumps the middle catch, D4 recovers and takes over, D3 back to his side), mistake corrections without the repeated \"Fix\", full close \"E two A Learn. More than a game.\" ONE Nathaniel patch take (831 cr, flow Sr4SYbeahZvCpOyolcRv node qU4MKcBJPybAXrE315xQ gen v7fvB2FR4zkpVIQXuDTn) -> public/e2al005/patch-v5.mp3. Never regenerate. v5_src: orig = take-raw.mp3, p3 = V3 patch line inside take-raw.v3.flac, p5 = patch-v5.mp3. | V5 delayed trap (owner chose it 16 Dec 11:31Z after the reference reel): lines 'd1'/'d2' after V2 line 15, ONE Nathaniel patch (168 cr, same flow, gen lGHI3oa7qqKOcOnEFDOt) -> public/e2al005/patch-v5b.mp3. Never regenerate.",
  "lines": [
   [
    "tag:calm, confident, authoritative coaching tone",
    "The one-two-one-one diamond press. One purpose: take time and space from the offense, from the inbound to half court."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Chapter one. Understanding the press."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -18,6 +22,10 @@
   [
    "tag:calm, clear coaching tone",
    "But it is not only about steals. Every second in the backcourt is a second the offense cannot use in the half court."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Chapter two. Individual responsibilities."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -41,6 +49,10 @@
   ],
   [
    "tag:calm, clear coaching tone",
+   "Chapter three. Forcing the first pass."
+  ],
+  [
+   "tag:calm, clear coaching tone",
    "Before the inbound, D one shades the middle. The wings play the inside shoulder, and D four sits in the middle lane."
   ],
   [
@@ -49,11 +61,15 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "The wrong version: the wing plays behind, the receiver catches in the middle and sees the whole floor. The press is beaten."
+   "The wrong version: the wing plays behind, the receiver catches in the middle and sees the whole floor. Now the press is in trouble: the defense must sprint back below the ball, and recover."
   ],
   [
    "tag:calm, clear coaching tone",
    "On the sideline, half the court disappears. That is why the middle comes first."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Chapter four. The first trap."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -69,15 +85,31 @@
   ],
   [
    "tag:calm, clear coaching tone",
+   "There is a second option: the delayed trap. D one does not jump the catch. He takes away the pass back, while D two keeps the ball in front, up the sideline."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The moment the dribble dies, D one snaps the trap from behind. The ball is dead on the sideline, and D three and D four already own the next passes."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Chapter five. Trapping areas."
+  ],
+  [
+   "tag:calm, clear coaching tone",
    "The best traps are where the court gets small: deep corners, the sideline, near half court, and just after crossing into the frontcourt."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Once the offense has frontcourt status, FIBA rules do not let it return the ball to the backcourt. The half-court line becomes a defender."
+   "Once the offense controls the ball in its frontcourt, it cannot send it back and be the first to touch it in the backcourt. The half-court line becomes a defender."
   ],
   [
    "tag:calm, clear coaching tone",
    "But an area is not an order to trap. Read the ball, the spacing, your support and the passes. If the trap risks an easy basket, contain."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Chapter six. Rotations."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -89,11 +121,11 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Two: the pass up the sideline. D two chases, D four cuts it off: a second trap near half court. D one rotates to the middle."
+   "Two: the pass up the sideline. D two chases, and if D four has the angle and D one covers the middle, they trap again near half court. If not, D four contains, and the press drops back."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Three: the pass to the middle, the dangerous one. D four stops the ball without lunging, the trappers sprint back below the ball, D five protects the basket."
+   "Three: the pass to the middle, the dangerous one. D three is the closest, so D three jumps the catch and stops the ball, without lunging. D four recovers to the middle and takes over. Only then does D three go back to his side. The trappers sprint back below the ball, and D five protects the basket."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -105,7 +137,11 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Good offense can beat a good press. Once the ball is past the trap and moving forward, it is over."
+   "Chapter seven. When the press is broken."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Good offense can beat a good press. If the ball is stopped, or goes back, keep pressing. Once it is past the trap and moving forward, the press is over."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -121,47 +157,55 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "One. A catch in the middle. Fix: deny the middle, give the sideline."
+   "Chapter eight. Common mistakes."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Two. Trapping too early. Fix: arrive with the ball."
+   "One. A catch in the middle. Instead, deny the middle and give them the sideline."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Three. Trapping without support. Fix: trap only when the middle is covered."
+   "Two. Trapping too early. It's all about timing: arrive with the ball, not before it."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Four. Bad angles. Fix: cut off the sideline and the middle."
+   "Three. Trapping without support. Here's the correction: trap only when the middle is covered."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Five. A gap in the trap. Fix: knee to knee."
+   "Four. Bad angles. Watch what changes: D two cuts off the sideline, D one takes away the middle."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Six. An empty middle. Fix: someone always owns it."
+   "Five. A gap in the trap. The solution is simple: knee to knee, so nobody splits it."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Seven. Gambling for steals. Fix: only what you can reach."
+   "Six. An empty middle. Here's how to avoid it: someone always owns the middle."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Eight. A safety too high. Fix: deeper than the deepest attacker."
+   "Seven. Gambling for steals. A better approach: only go for what you can reach."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Nine. Silent rotations. Fix: call the trap, the ball, the rotation."
+   "Eight. A safety too high. This is how it should look: deeper than the deepest attacker."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Ten. Pressing a broken press. Fix: sprint back."
+   "Nine. Silent rotations. Talk it through: call the trap, the ball, the rotation."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Eleven. Unnecessary fouls. Fix: move your feet, no reaching."
+   "Ten. Pressing a broken press. Once it's broken, stop chasing and sprint back."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Eleven. Unnecessary fouls. Make this adjustment instead: move your feet, no reaching."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Chapter nine. When to use it."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -170,6 +214,10 @@
   [
    "tag:calm, clear coaching tone",
    "The price: it is demanding, it risks easy baskets and fouls, and quick passing through the middle beats it. A tool, not an answer to every game."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Chapter ten. Game possessions and summary."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -201,7 +249,507 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "E2A Learn. More than a game."
+   "E two A Learn. More than a game."
+  ]
+ ],
+ "v3_map": [
+  [
+   "old",
+   0
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "old",
+   1
+  ],
+  [
+   "old",
+   2
+  ],
+  [
+   "old",
+   3
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "old",
+   4
+  ],
+  [
+   "old",
+   5
+  ],
+  [
+   "old",
+   6
+  ],
+  [
+   "old",
+   7
+  ],
+  [
+   "old",
+   8
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "old",
+   9
+  ],
+  [
+   "old",
+   10
+  ],
+  [
+   "chg",
+   11
+  ],
+  [
+   "old",
+   12
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "old",
+   13
+  ],
+  [
+   "old",
+   14
+  ],
+  [
+   "old",
+   15
+  ],
+  [
+   "add",
+   "d1"
+  ],
+  [
+   "add",
+   "d2"
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "old",
+   16
+  ],
+  [
+   "chg",
+   17
+  ],
+  [
+   "old",
+   18
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "old",
+   19
+  ],
+  [
+   "old",
+   20
+  ],
+  [
+   "chg",
+   21
+  ],
+  [
+   "chg",
+   22
+  ],
+  [
+   "old",
+   23
+  ],
+  [
+   "old",
+   24
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "chg",
+   25
+  ],
+  [
+   "old",
+   26
+  ],
+  [
+   "old",
+   27
+  ],
+  [
+   "old",
+   28
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "chg",
+   29
+  ],
+  [
+   "chg",
+   30
+  ],
+  [
+   "chg",
+   31
+  ],
+  [
+   "chg",
+   32
+  ],
+  [
+   "chg",
+   33
+  ],
+  [
+   "chg",
+   34
+  ],
+  [
+   "chg",
+   35
+  ],
+  [
+   "chg",
+   36
+  ],
+  [
+   "chg",
+   37
+  ],
+  [
+   "chg",
+   38
+  ],
+  [
+   "chg",
+   39
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "old",
+   40
+  ],
+  [
+   "old",
+   41
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "old",
+   42
+  ],
+  [
+   "old",
+   43
+  ],
+  [
+   "old",
+   44
+  ],
+  [
+   "old",
+   45
+  ],
+  [
+   "old",
+   46
+  ],
+  [
+   "old",
+   47
+  ],
+  [
+   "old",
+   48
+  ],
+  [
+   "chg",
+   49
+  ]
+ ],
+ "v5_src": [
+  [
+   "orig",
+   0
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "orig",
+   1
+  ],
+  [
+   "orig",
+   2
+  ],
+  [
+   "orig",
+   3
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "orig",
+   4
+  ],
+  [
+   "orig",
+   5
+  ],
+  [
+   "orig",
+   6
+  ],
+  [
+   "orig",
+   7
+  ],
+  [
+   "orig",
+   8
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "orig",
+   9
+  ],
+  [
+   "orig",
+   10
+  ],
+  [
+   "p3",
+   11
+  ],
+  [
+   "orig",
+   12
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "orig",
+   13
+  ],
+  [
+   "orig",
+   14
+  ],
+  [
+   "orig",
+   15
+  ],
+  [
+   "p6",
+   null
+  ],
+  [
+   "p6",
+   null
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "orig",
+   16
+  ],
+  [
+   "p3",
+   17
+  ],
+  [
+   "orig",
+   18
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "orig",
+   19
+  ],
+  [
+   "orig",
+   20
+  ],
+  [
+   "p3",
+   21
+  ],
+  [
+   "p5",
+   22
+  ],
+  [
+   "orig",
+   23
+  ],
+  [
+   "orig",
+   24
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "p3",
+   25
+  ],
+  [
+   "orig",
+   26
+  ],
+  [
+   "orig",
+   27
+  ],
+  [
+   "orig",
+   28
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "p5",
+   29
+  ],
+  [
+   "p5",
+   30
+  ],
+  [
+   "p5",
+   31
+  ],
+  [
+   "p5",
+   32
+  ],
+  [
+   "p5",
+   33
+  ],
+  [
+   "p5",
+   34
+  ],
+  [
+   "p5",
+   35
+  ],
+  [
+   "p5",
+   36
+  ],
+  [
+   "p5",
+   37
+  ],
+  [
+   "p5",
+   38
+  ],
+  [
+   "p5",
+   39
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "orig",
+   40
+  ],
+  [
+   "orig",
+   41
+  ],
+  [
+   "p5",
+   null
+  ],
+  [
+   "orig",
+   42
+  ],
+  [
+   "orig",
+   43
+  ],
+  [
+   "orig",
+   44
+  ],
+  [
+   "orig",
+   45
+  ],
+  [
+   "orig",
+   46
+  ],
+  [
+   "orig",
+   47
+  ],
+  [
+   "orig",
+   48
+  ],
+  [
+   "p5",
+   49
   ]
  ]
 }

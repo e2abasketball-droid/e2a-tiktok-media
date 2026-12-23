@@ -11,9 +11,13 @@ Reusable edit helpers for full-court lessons (E2AL-006): learn/lib/fcedit.py (cl
 """
 import argparse, json, os, sys
 
+
 D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
+import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'learn', 'lib'))
+from fullcourt import fc_cam  # noqa: E402
 from fcedit import (Edit, GOLD, WHITE, RED, r3, norm, key, push, markers, ring, route, line, dash, space, ftext, cov, pin, deny,
                     lane, trap_area, CAMS, cam_of, job_pins)  # noqa: E402
 
@@ -25,12 +29,15 @@ CHAPTERS = ['Understanding the press', 'Individual responsibilities', 'Forcing t
             'Trapping areas', 'Rotations', 'When the press is broken', 'Common mistakes', 'When to use it',
             'Game possessions and summary']
 C = CAMS
+DELAY_CAM = fc_cam((-0.8, 7.6, 16.4, 28.9), safe=(0.03, 0.03, 0.12, 0.25))   # V5 delayed trap: right half of the backcourt, caption-safe bottom
+PRICE_CAM = fc_cam((-7.6, 7.6, -0.3, 21.0), safe=(0.36, 0.03, 0.12, 0.09), fov=42)  # V4 09-price follow camera (frontcourt, left panel clear; wider lens, fog > 38 m)
 OFF, DEF = ['O1', 'O2', 'O3', 'O4', 'O5'], ['X1', 'X2', 'X3', 'X4', 'X5']
 
 
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -44,8 +51,13 @@ def build(words, voice, music=None):
     clip, item = ed.clip, ed.item
     std = lambda play, fr, to, **kw: markers(fr, to) + ed.passes(play, fr=fr, to=to, **kw)
     cut = {}
-    ch_at = lambda k: r3(Ee(k - 1) + 0.35)          # chapter card starts in the pause before line k
-    card = lambda n, k, title, sub=None: item('chapter', ch_at(k), S(k) + 0.55, n=n, total=10, title=title.upper(), **({'sub': sub} if sub else {}))
+    PREV = {16: 'd2'} if 'd2' in L else {}         # V5 delayed trap: chapter 5 follows the two named lines d1 / d2
+    ch_at = lambda k: r3(Ee(PREV.get(k, k - 1)) + 0.35)          # chapter card starts in the pause before line k
+    # V5 (owner Errors 07-09): every chapter has a spoken intro ("Chapter N. Title.", inserted line '<k-1>+1'); the card
+    # comes in during the pause before it, carries the spoken title and leaves 0.5 s after it (content starts under the fade)
+    intro = lambda k: f'{k - 1}+1' if f'{k - 1}+1' in L else None
+    card = lambda n, k, title, sub=None: item('chapter', ch_at(k), (Ee(intro(k)) + 0.5) if intro(k) else S(k) + 0.55, n=n, total=10,
+                                              title=title.upper(), **({'sub': sub} if sub else {}))
 
     # =========================================================================================== 00 INTRO (line 0)
     cut['ch1'] = ch_at(1)
@@ -140,7 +152,7 @@ def build(words, voice, music=None):
          std('deny-bad', a, b, color=GOLD) + [ring('X2', W(11, 'wing'), b, RED, 1.0), space(1.0, 22.2, W(11, 'middle') - 0.1, b, 1.5, 1.2, color=RED)],
          [pin('X2', 'PLAYS BEHIND', W(11, 'wing'), W(11, 'receiver') - 0.1, 'red'), pin('O3', 'CATCH IN THE MIDDLE', W(11, 'middle'), b, 'red')])
     item('badge', S(11), b, text='INCORRECT', tone='red')
-    item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is beaten', tone='red')
+    item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is in trouble: sprint back below the ball', tone='red')
     a, b = b, ch_at(13)
     cut['ch4'] = b
     clip('03-why', a, b, 'trap1', [(a, 1.6), (b, 3.4)], [key(a, C['FULL']), key(b, C['FULL'])],
@@ -165,13 +177,43 @@ def build(words, voice, music=None):
         {'text': 'Short steps, low hips', 'at': r3(W(14, 'Short'))}, {'text': 'Knees together: no split', 'at': r3(W(14, 'knees'))},
         {'text': 'Hands up, mirror the ball', 'at': r3(W(14, 'Hands'))}, {'text': 'Use the sideline', 'at': r3(W(14, 'use'))},
         {'text': 'No reaching: legal contact only', 'at': r3(W(14, 'No')), 'tone': 'red'}])
-    a, b = b, ch_at(16)
-    cut['ch5'] = b
+    a, b = b, (r3(S('d1') - 0.15) if 'd1' in L else ch_at(16))
+    cut['ch5'] = ch_at(16)
     clip('04-three', a, b, 'trap1', [(a, 2.9), (b, 5.0)], [key(a, C['FULL']), key(b, C['FULL'])],
-         std('trap1', a, b) + [ring('X4', W(15, 'D', 0), b, GOLD, 1.0, True), ring('X3', W(15, 'D', 1), b, GOLD, 1.0, True), ring('X5', W(15, 'D', 2), b, GOLD, 1.0, True)],
-         [pin('X4', 'UP THE LINE', W(15, 'D', 0), b, 'gold'), pin('X3', 'MIDDLE', W(15, 'D', 1), b, 'gold'), pin('X5', 'DEEP', W(15, 'D', 2), b, 'gold'),
+         std('trap1', a, b) + [ring('X4', W(15, 'D', 0), b, GOLD, 1.0, True), ring('X3', W(15, 'D', 1), b, GOLD, 1.0, True), ring('X5', W(15, 'D', 2), b, GOLD, 1.0, True),
+                               # V5 (owner reference reel 16 Dec, "steal the panic pass"): the two escape passes out of the trap,
+                               # red, each ending on the attacker D4 / D3 now deny from ~1 m (Error 01)
+                               {'type': 'passLane', 'src': 'O1', 'dst': 'O3', 'color': RED, 'from': W(15, 'D', 0), 'to': b},
+                               {'type': 'passLane', 'src': 'O1', 'dst': 'O2', 'color': RED, 'from': W(15, 'D', 1), 'to': b}],
+         [pin('X4', 'UP THE LINE · LANE CLOSED', W(15, 'D', 0), b, 'gold'), pin('X3', 'MIDDLE · READS THE PASSER', W(15, 'D', 1), b, 'gold'), pin('X5', 'DEEP', W(15, 'D', 2), b, 'gold'),
           pin('X1', 'D1', W(15, 'D', 0), b, 'white', 22), pin('X2', 'D2', W(15, 'D', 0), b, 'white', 22)])
     item('caption', S(15), b, text='THE OTHER THREE NEVER STAND STILL')
+    if 'd1' in L:
+        # V5 (owner choice 16 Dec, from the reference reel): OPTION 2, THE DELAYED TRAP (play e2al5-delay)
+        a, b = b, cut['ch5']
+        m = M['delay']
+        wc, wb, wd = W('d1', 'catch.'), W('d1', 'back,'), W('d1', 'D', 1)
+        wdie, wsnap, wdead, wnext = W('d2', 'dies,'), W('d2', 'snaps'), W('d2', 'dead'), W('d2', 'D', 1)
+        clip('04-delay', a, b, 'delay',
+             [(a, 0.6), (wc - 0.3, m['inbound_c'] - 0.05), (wb, m['dribble']), (wd + 0.2, m['dribble'] + 0.15),
+              (Ee('d1') + 0.2, m['dead'] - 0.75), (wdie, m['dead'] - 0.2), (wsnap + 0.2, m['snap'] + 0.15),
+              (wdead, m['trap']), (b, m['trap'] + 1.6)],
+             [key(a, DELAY_CAM), key(b, push(DELAY_CAM, 0.96), 'linear')],
+             markers(a, b) + [
+                 ring('X1', W('d1', 'one') - 0.1, b, GOLD, 1.0, True),
+                 deny('X1', (-1.5, 25.7), wb - 0.2, wsnap - 0.1),
+                 ring('X2', wd - 0.1, b, GOLD, 1.0, True),
+                 route('X1', m['snap'], m['trap'], wsnap - 0.3, b, GOLD),
+                 trap_area('sideline_r', wdead - 0.1, b),
+                 ring('X3', wnext - 0.2, b, GOLD, 0.95), ring('X4', wnext - 0.2, b, GOLD, 0.95),
+                 {'type': 'passLane', 'src': 'O1', 'dst': 'O3', 'color': RED, 'from': wnext - 0.1, 'to': b},
+                 {'type': 'passLane', 'src': 'O1', 'dst': 'O2', 'color': RED, 'from': wnext + 0.1, 'to': b}],
+             [pin('X1', 'DENIES THE PASS BACK', wb - 0.2, wsnap - 0.35, 'gold'),
+              pin('X2', 'BALL IN FRONT · UP THE LINE', wd - 0.1, wdie - 0.1, 'gold'),
+              pin('O1', 'DEAD DRIBBLE', wdie - 0.05, wsnap - 0.35, 'white'),
+              pin('X1', 'SNAP THE TRAP', wsnap - 0.3, wnext - 0.2, 'gold'),
+              pin('X4', 'NEXT PASS: DENIED', wnext - 0.1, b, 'gold'), pin('X3', 'NEXT PASS: DENIED', wnext + 0.1, b, 'gold')])
+        item('caption', S('d1'), b, text='OPTION 2 · THE DELAYED TRAP', sub='deny the pass back · contain · snap on the dead dribble')
 
     # =========================================================================================== CH5 (lines 16-18)
     card(5, 16, CHAPTERS[4], 'Where the court gets small')
@@ -183,10 +225,10 @@ def build(words, voice, music=None):
             ftext('HALF COURT', 6.0, 16.4, W(16, 'half'), b, 0.8, GOLD), ftext('CROSSED', 6.0, 11.6, W(16, 'frontcourt'), b, 0.8, GOLD)])
     item('caption', S(16), b, text='TRAP WHERE THE COURT GETS SMALL')
     a, b = b, r3(S(18) - 0.15)
-    clip('05-fiba', a, b, 'sideline', [(a, 4.2), (W(17, 'FIBA'), 4.9), (b, 6.9)], [key(a, C['HALF']), key(b, C['HALF'])],
+    clip('05-fiba', a, b, 'sideline', [(a, 4.2), (W(17, 'controls'), 4.9), (b, 6.9)], [key(a, C['HALF']), key(b, C['HALF'])],
          std('sideline', a, b) + [line([(-7.5, 14.0), (7.5, 14.0)], W(17, 'half-court') - 0.1, b, RED), ring('X2', W(17, 'defender') - 0.3, b, GOLD, 1.0),
-                                  ring('X4', W(17, 'defender') - 0.3, b, GOLD, 1.0), ftext('NO RETURN', 3.4, 14.9, W(17, 'return') - 0.1, b, 1.0, RED)])
-    item('caption', S(17), W(17, 'half-court') - 0.1, text='FIBA: FRONTCOURT STATUS', sub='no return to the backcourt')
+                                  ring('X4', W(17, 'defender') - 0.3, b, GOLD, 1.0), ftext('BACKCOURT RULE', 3.4, 14.9, W(17, 'back') - 0.1, b, 1.0, RED)])
+    item('caption', S(17), W(17, 'half-court') - 0.1, text='FIBA RULES · ART. 30', sub='from the frontcourt, the offense cannot send it back and touch it first')
     item('caption', W(17, 'half-court'), b, text='THE HALF-COURT LINE BECOMES A DEFENDER')
     a, b = b, ch_at(19)
     cut['ch6'] = b
@@ -215,11 +257,39 @@ def build(words, voice, music=None):
         g_pass = S(k) + 0.9
         g_fz = r3(b - 1.6)                                       # freeze on the settled rotation, annotated
         pf = min(p1, DUR[play] - 0.05)
-        clip(f'06-s{i + 1}', a, b, play, [(a, p0), (g_pass, m[m0]), (g_fz, pf), (b, pf + 0.0001)], [key(a, C[cm]), key(b, push(C[cm], 0.97), 'linear')],
-             std(play, a, b) + [ring(x, g_fz - 1.2, b, GOLD, 0.95) for x in DEF],
-             job_pins(state, side if state == 'BACK' else 1, g_fz - 1.2, b) + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'from': g_fz, 'to': b}])
+        cams = [key(a, C[cm]), key(b, push(C[cm], 0.97), 'linear')]
+        if k == 21:      # V4 (audit V-BALLFRAME): open on the corner trap (ball + inbounder in shot), follow the lob up the line
+            cams = [key(a, C['BACK']), key(g_pass + 0.25, C['BACK']), key(g_pass + 2.0, C[cm]), key(b, push(C[cm], 0.97), 'linear')]
+        if k == 22:
+            # V5 (owner Errors 02 / 03): the responsibilities in ORDER, each shown when the narrator says it.
+            # 1 D3 (closest) jumps the catch and stops the ball - 2 D4 recovers to the middle and takes over -
+            # 3 only then D3 goes back to his side - trappers sprint back below the ball - D5 basket
+            pf = DUR[play] - 0.05
+            wj, wr, wo, wt = W(22, 'jumps'), W(22, 'recovers'), W(22, 'Only'), W(22, 'trappers')
+            anchors = [(a, 2.4), (W(22, 'pass'), m['middle']), (wj, m['middle_c']), (wr, m['middle_c'] + 0.35), (wo, m['d3_back']),
+                       (W(22, 'side.') + 0.4, m['d4_ball']), (g_fz, pf), (b, pf + 0.0001)]
+            ov = std(play, a, b) + [
+                ring('X3', wj - 0.2, wr - 0.1, GOLD, 1.0, True), route('X3', m['middle'], m['middle_c'] + 0.3, wj - 0.3, wo, GOLD),
+                ring('X4', wr - 0.1, b, GOLD, 1.0, True), route('X4', m['middle'] + 0.2, m['d4_ball'], wr - 0.2, b, GOLD),
+                route('X3', m['d3_back'], m['d4_ball'] + 0.6, wo - 0.1, b, WHITE, True),
+                ring('X5', W(22, 'protects') - 0.1, b, GOLD, 0.95), ring('X1', wt - 0.1, b, WHITE, 0.95), ring('X2', wt - 0.1, b, WHITE, 0.95)]
+            sc = [pin('X3', '1 · JUMPS THE CATCH', wj - 0.2, wr - 0.1, 'gold'), pin('X4', '2 · RECOVERS · TAKES THE BALL', wr - 0.1, b, 'gold'),
+                  pin('X3', '3 · BACK TO HIS SIDE', wo - 0.1, b, 'white'), pin('X1', 'SPRINT BACK', wt, b, 'white', 22),
+                  pin('X2', 'SPRINT BACK', wt, b, 'white', 22), pin('X5', 'BASKET', W(22, 'protects') - 0.1, b, 'white', 22)]
+            clip(f'06-s{i + 1}', a, b, play, anchors, cams, ov,
+                 sc + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])
+        else:
+            clip(f'06-s{i + 1}', a, b, play, [(a, p0), (g_pass, m[m0]), (g_fz, pf), (b, pf + 0.0001)], cams,
+                 std(play, a, b) + [ring(x, g_fz - 1.2, b, GOLD, 0.95) for x in DEF],
+                 job_pins(state, side if state == 'BACK' else 1, g_fz - 1.2, b) + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])  # V4 S-CONTRAST
         item('badge', a + 0.05, b, text=f'SITUATION {i + 1} / 5')
-        item('caption', S(k), b, text=head.upper(), sub='ball · middle · nearest pass · basket · recovery')
+        if k == 21:      # V3 (audit 005-03): the second trap needs conditions; otherwise contain and drop back
+            item('caption', S(k), W(21, 'If') - 0.1, text=head.upper(), sub='second trap: angle + middle covered')  # V4 S-READ (was 9 words)
+            item('caption', W(21, 'If'), b, text='NO ANGLE? CONTAIN', sub='D four contains · the press drops back', tone='white')
+        elif k == 22:   # V5: the new rotation, in order
+            item('caption', S(k), b, text=head.upper(), sub='D3 jumps · D4 recovers and takes over · D3 back')
+        else:
+            item('caption', S(k), b, text=head.upper(), sub='ball · middle · nearest pass · basket · recovery')
     cut['ch7'] = b
 
     # =========================================================================================== CH7 (lines 25-28)
@@ -228,7 +298,8 @@ def build(words, voice, music=None):
     mb = M['broken-good']
     clip('07-beat', a, b, 'broken-good', [(a, 1.2), (W(25, 'past'), mb['beat_c']), (b, mb['attack'] + 0.8)], [key(a, C['FULL']), key(b, C['FULL'])],
          std('broken-good', a, b) + [line([(-7.5, 14.0), (7.5, 14.0)], W(25, 'over') - 0.3, b, RED)])
-    item('caption', S(25), b, text='PAST THE TRAP AND MOVING FORWARD', sub='the press is over', tone='red')
+    item('caption', W(25, 'If'), W(25, 'Once') - 0.1, text='STOPPED OR GOING BACK?', sub='keep pressing', tone='white')
+    item('caption', W(25, 'Once'), b, text='PAST THE TRAP AND MOVING FORWARD', sub='the press is over', tone='red')
     a, b = b, r3(S(27) - 0.15)
     clip('07-back', a, b, 'broken-good', [(a, mb['attack'] + 0.8), (b, mb['kick'])], [key(a, C['FULL']), key(b, C['FRONT_L'])],
          std('broken-good', a, b) + [{'type': 'glow', 'hoop': True, 'at': [0.0, 1.575], 'r': 2.2, 'color': GOLD, 'from': W(26, 'Basket') - 0.2, 'to': b}])
@@ -259,8 +330,8 @@ def build(words, voice, music=None):
         (33, 'split-bad', 4.9, 'A GAP IN THE TRAP', 'trap1', 3.2, 'KNEE TO KNEE', ['X1', 'X2'], 'CORNER'),
         (34, 'emptymid-bad', 5.4, 'AN EMPTY MIDDLE', 'trap1', 4.0, 'SOMEONE ALWAYS OWNS IT', ['X3'], 'BACK'),
         (35, 'gamble-bad', 6.8, 'GAMBLING FOR STEALS', 'pos1', 4.8, 'ONLY WHAT YOU CAN REACH', ['X4'], 'BACK'),
-        (36, 'safety-bad', 8.9, 'A SAFETY TOO HIGH', 'long', 6.4, 'DEEPER THAN THE DEEPEST ATTACKER', ['X5'], 'FULL'),
-        (37, 'silent-bad', 7.6, 'SILENT ROTATIONS', 'skip', 6.2, 'CALL THE TRAP, THE BALL, THE ROTATION', ['X1', 'X4'], 'BACK'),
+        (36, 'safety-bad', 9.8, 'A SAFETY TOO HIGH', 'long', 6.4, 'DEEPER THAN THE DEEPEST ATTACKER', ['X5'], 'FULL'),
+        (37, 'silent-bad', 7.45, 'SILENT ROTATIONS', 'skip', 6.2, 'CALL THE TRAP, THE BALL, THE ROTATION', ['X1', 'X4'], 'BACK'),
         (38, 'broken-bad', 9.3, 'PRESSING A BROKEN PRESS', 'broken-good', 7.6, 'SPRINT BACK', ['X1', 'X2'], 'FULL'),
         (39, 'foul-bad', 4.4, 'UNNECESSARY FOULS', 'trap1', 3.6, 'MOVE YOUR FEET, NO REACHING', ['X1'], 'CORNER')]
     XB = {  # extra floor graphics on the incorrect clip
@@ -280,7 +351,11 @@ def build(words, voice, music=None):
     for i, (k, bad, be, txt, good, ge, fix, rg, cm) in enumerate(MI):
         a = cut['ch8'] if i == 0 else b
         b = r3(S(k + 1) - 0.15) if k < 39 else ch_at(40)
-        gc = r3(W(k, 'Fix') - 0.2)
+        # V5 (owner Error 10): the corrections no longer all start with "Fix": the good clip starts on the first word of
+        # the correction sentence (the word after the mistake's name, where _voice.py puts the in-line pause)
+        ws_ = [w['text'] for w in L[k]]
+        jf = next(j for j in range(1, len(ws_)) if ws_[j - 1].endswith('.') and j >= 2)
+        gc = r3(L[k][jf]['start'] - 0.2)
         bs = max(0.0, be - (gc - a))
         gs = max(0.0, ge - (b - gc))
         clip(f'08-m{i + 1}-bad', a, gc, bad, [(a, bs), (gc, be)], [key(a, C[cm]), key(gc, C[cm])],
@@ -304,7 +379,14 @@ def build(words, voice, music=None):
         {'text': 'Raise the tempo', 'at': r3(W(40, 'raise'))}, {'text': 'Break a rhythm', 'at': r3(W(40, 'break'))}, {'text': 'Come back', 'at': r3(W(40, 'come'))}])
     a, b = b, ch_at(42)
     cut['ch10'] = b
-    clip('09-price', a, b, 'broken-good', [(a, 1.6), (b, 1.6 + (b - a) * 0.6)], [key(a, C['BACK_L']), key(b, C['BACK_L'])], std('broken-good', a, b))
+    # V4 (audit E2AL-005-V-OUTLET-OFFSCREEN): the consequence of the broken press happened off screen (fixed BACK_L on the
+    # empty backcourt). Hold BACK_L until the ball passes y ~ 20 (the lob O1 -> O3 up the line), then pan in 1.0 s
+    # (inOut) to the frontcourt rig, still clear of the left panel, and follow the play to the end of the shot
+    mbg = M['broken-good']
+    pt20 = mbg['beat'] + (25.3 - 20.0) / (25.3 - 17.0) * (mbg['beat_c'] - mbg['beat'])   # ball at y = 20 inside the lob
+    e20 = r3(a + (pt20 - 1.6) / 0.6)
+    clip('09-price', a, b, 'broken-good', [(a, 1.6), (b, 1.6 + (b - a) * 0.6)],
+         [key(a, C['BACK_L']), key(e20, C['BACK_L']), key(e20 + 1.0, PRICE_CAM), key(b, PRICE_CAM)], std('broken-good', a, b))
     item('point', S(41) - 0.1, b + 0.1, side='left', heading='The price', items=[
         {'text': 'Physically demanding', 'at': r3(W(41, 'demanding'))}, {'text': 'Risk of easy baskets', 'at': r3(W(41, 'easy')), 'tone': 'red'},
         {'text': 'Risk of fouls', 'at': r3(W(41, 'fouls')), 'tone': 'red'}, {'text': 'Quick passing through the middle', 'at': r3(W(41, 'quick')), 'tone': 'red'},
@@ -343,7 +425,7 @@ def build(words, voice, music=None):
         {'text': 'PROTECT THE BASKET', 'at': r3(W(48, 'Protect', 1) - 0.1)}])
     cut['outro'] = b
     clip('11-end', b, END, 'trap1', [(b, 5.0), (END, 5.0001)], [key(b, C['FULL']), key(END, C['FULL'])])
-    item('outro', b, END, line1='E2A LEARN', line2='MORE THAN A GAME')
+    item('outro', b, END, line1='E2A LEARN', line2='MORE THAN A GAME', line2At=r3(W(49, 'More') - b - 0.1))   # V5: lands on the spoken words
 
     # persistent layer
     chs = [cut[f'ch{n}'] for n in range(1, 11)]
