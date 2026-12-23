@@ -109,7 +109,10 @@ python3 tools/gev2/motion/slide.py $O $N ; python3 tools/gev2/motion/behaviour.p
 ```
 Los cuerpos antiguos los preparó el equipo de comparación con las opciones que usan los reels. Un juez automático no ve si algo *parece* natural: por eso falta la nota del jurado.
 
-<!-- OLA3: zapatillas sin tres rayas, gradas y planos cortos (fix); cuerpos nuevos y mate (bodies): con ellos cambian las tablas 3 y 3b, repetirlas con `tools/gev2/compare_numbers.py bodies` (6 s). Adelanto con `d9df7ed` unido a esta rama (05:33 UTC), sumas de las cinco jugadas: errores del balón 0, avisos 4, patinazos 0, pie apoyado 1,5 cm como máximo, pies cruzados 25 fotogramas, espinillas 3, congelado 0,0 s, saltos de un hueso 7 (antes 17), mano al puntear +49 a +54 cm; muñecas y cadera igual que ahora -->
+**Con los cuerpos de `gev2/w3-bodies`** (`f89e5ce`, calculados de nuevo en una copia con las ocho ramas unidas, 05:55 UTC; orden spain, hammer, zone23, iso, rotation) cambian estas filas:
+pie apoyado en zone23, 1,5 cm; un pie dentro del otro, 3 / 0 / 9 / 6 / 7 fotogramas; espinillas, 0 / 0 / 3 / 0 / 0; congelado, 0,0 s en las cinco; avisos del balón, 1 / 1 / 1 / 0 / 1; saltos bruscos de un hueso,
+10 en total (motor antiguo 148). Una mano o una pierna dentro de otro cuerpo: de 3 FAIL y 7 avisos a ninguno (tabla de `MOTION_V2.md` §6b). Muñecas y cadera siguen igual de bruscas (criterio 5).
+<!-- OLA3: al fusionar, pasar estas cifras a la tabla; se repiten con `tools/gev2/compare_numbers.py bodies` (10 s) -->
 
 ## 4. Lo que empeora o no cambia (honesto)
 - **No es más rápido.** Con la máquina tranquila cuesta lo mismo que el motor antiguo; un fotograma dentro de una transición cuesta unas tres veces más (se dibujan dos escenas).

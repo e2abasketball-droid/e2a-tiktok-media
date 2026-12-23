@@ -59,7 +59,7 @@ Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C
 | D10 | `breakdownChain`, árbol de decisión de esquina a esquina, `spacingGrid` | palabras que chocan, opciones fuera de la pantalla, cuadrícula que no lee | B | tac: en `gev2/w3-tac` las palabras buscan sitio y la decisión lejana se cuenta viajando con el tiempo parado; `spacingGrid` sigue igual <!-- OLA3 --> |
 | D11 | `tri3-help`, `v4-horns-twist` | mano en la cabeza del que puntea; balón 10 cm dentro del propio muslo | B | nadie |
 | D12 | dedos | al botar, la mano parece una garra de cerca; uñas pintadas | C | nadie |
-| D13 | balón sobre madera | contraste flojo en gris (7,5 y 5,4) y para daltónicos en `signatureV2` y `cinematic3d` | C | nadie |
+| D13 | balón sobre madera | contraste flojo sin color (9,5 y 6,1; hace falta 12,5) y para daltónicos en `signatureV2` y `cinematic3d` | C | nadie |
 | D14 | `cinematic3d` | no sirve para explicar: parte del contorno de la defensa se pierde en el suelo oscuro | C | por diseño: usar `tacticalPro` |
 | D15 | cancha `rules: "nba"` | cambia solo las líneas, no el tamaño | C | nadie |
 | D16 | exportador | `--plan` deja una carpeta `.frames`; la siguiente exportación con ese nombre se para con el código 4 | C | show; en la guía está el remedio <!-- OLA3: arreglado en la rama `gev2/w3-show` (al cambiar el montaje solo repite los fotogramas afectados); al fusionarla, borrar D16 y la primera fila de `GUIA_DE_USO.md` §7, y contar allí `--step 14` (hoja) y `--step 2` (medio borrador) --> |
