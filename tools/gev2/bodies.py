@@ -54,6 +54,13 @@ def one(ref, a):
     t0 = time.time()
     rep = {'play': pid, 'seconds': {}}
     try:
+        if pid.startswith('gev2-lineup'):                   # nobody plays: motion/lineup.py stands them up
+            run([sys.executable, 'tools/gev2/motion/lineup.py', '--formation', 'wedge' if pid.endswith('wedge') else 'row', '--out', a.out])
+            rep['seconds']['m2'] = round(time.time() - t0, 1)
+            rep['final'] = judge(o('.anim.json'), play, o('.final.tmp'))
+            with open(o('.bodies.json'), 'w') as f:
+                json.dump(rep, f, indent=1)
+            return rep
         if not (a.keep_v33 and os.path.exists(o('.v33.anim.json'))):
             run(['node', '--experimental-strip-types', '--no-warnings', '--import', '../tools/lab/ball/json_hook.mjs', 'scripts/gev2-bake-v33.mts',
                  os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60'], cwd=os.path.join(REPO, 'template'))
@@ -107,6 +114,11 @@ def summary(r):
         return 1
     print('%-20s %s' % (r['play'], json.dumps(r['seconds'])))
     err = 0
+    if 'v33' not in r:
+        t = r['final']['slide'][0]['total']
+        err = r['final']['ball']['errors']
+        print('   line-up  ball errors %d; slides over 2 cm %d; joint limits and arm in trunk %d; frozen %.1f of %.0f player-seconds' % (err, t['slides2'], t['limit_frames'] + t['arm_trunk'], t['frozen_s'], t['still_s']))
+        return 1 if err else 0
     for st in ('v33', 'm2', 'final'):
         b = r[st]['ball']
         n = b.get('errors', b.get('n_errors'))
