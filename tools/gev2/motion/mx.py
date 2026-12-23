@@ -39,6 +39,14 @@ def mat2q(M):
     return qnorm(out)
 
 
+def matrices(q):
+    """rotation matrices (..., 3, 3) of unit quaternions x, y, z, w"""
+    x, y, z, w = np.moveaxis(q, -1, 0)
+    return np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y),
+                     2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x),
+                     2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)], -1).reshape(*q.shape[:-1], 3, 3)
+
+
 def frame(d, s):
     """orthonormal frame matrix with first column d and second column s made orthogonal to d"""
     x = unit(d)

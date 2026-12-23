@@ -12,7 +12,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path[:0] = [os.path.join(REPO, 'tools', 'gev2', 'motion'), os.path.join(REPO, 'tools', 'gev2'), os.path.join(REPO, 'tools')]
 import clearance as C  # noqa: E402
 from anim import Anim, BallAnim, PlayerAnim, Rig  # noqa: E402
-from mx import between, qmul, smooth01, unit  # noqa: E402
+from mx import between, qconj, qmul, qrot, smooth01, unit  # noqa: E402
 
 RIG = 'template/public/gev2/athletes/a4-alero.rig.json'
 
@@ -52,6 +52,25 @@ def screener(n=30):
         for j, x, y in ((b[0], e - s0, e2 - s0), (b[1], w - e, T - e2)):
             p.q[:, j] = qmul(between(x[None], y[None]), p.q[:, j])
     return A
+
+
+class Skinning(unittest.TestCase):
+    def test_one_matrix_per_vertex_is_the_plain_sum_over_the_bones(self):
+        S, p = C.Suit.of('O3'), hanging().players['O3']
+        rig, q, hips, sc, n = S.rig, p.q[::8], p.hips[::8], p.sc, len(p.q[::8])
+        for part in (S.cloth[1], S.arm['R'], S.few['L']):
+            w = {k: np.linspace(0, 0.8, n) for k in part['mo']}
+            x = np.broadcast_to(part['v'][None] + sum(w[k][:, None, None] * d[None] for k, d in part['mo'].items()), (n, len(part['v']), 3))
+            P, D = rig.fk(q, hips, sc), qmul(q, np.broadcast_to(qconj(rig.R), q.shape))
+            v, m = np.zeros_like(x), np.zeros_like(x)
+            for j, k in zip(part['j'].T, part['w'].T):
+                v = v + k[None, :, None] * (P[:, j] + qrot(D[:, j], (x - rig.head[j][None]) * sc))
+                m = m + k[None, :, None] * qrot(D[:, j], np.broadcast_to(part['n'], x.shape))
+            got, normal = C.skin(part, rig, q, hips, sc, w, True)
+            self.assertLess(np.abs(got - v).max(), 1e-12)
+            self.assertLess(np.abs(normal - unit(m)).max(), 1e-12)
+            some = C.skin(part, rig, q[2:4], hips[2:4], sc, {k: x[2:4] for k, x in w.items()})
+            self.assertLess(np.abs(some - v[2:4]).max(), 1e-12)                 # a part of the frames is posed like the whole
 
 
 class Clearance(unittest.TestCase):

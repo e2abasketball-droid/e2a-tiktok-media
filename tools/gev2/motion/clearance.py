@@ -24,7 +24,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', 'ball')), os.path.abspath(os.path.join(HERE, '..', '..'))]
 from anim import ROOT, Anim, Rig, qconj, qmul, qrot  # noqa: E402
-from mx import between, expmap, gauss, rotvec, smooth01, unit  # noqa: E402
+from mx import between, expmap, gauss, matrices, rotvec, smooth01, unit  # noqa: E402
 
 DIR = os.path.join(ROOT, 'template', 'public', 'gev2', 'athletes')
 PROFILES = ('base', 'escolta', 'alero', 'ala-pivot', 'pivot')
@@ -163,24 +163,34 @@ def reach(rig, src, q, hips, sc):
     return q
 
 
+def moving(weights):
+    """the shape weights that do something somewhere in the play: asked once for all frames, so that a part of the frames is posed like the whole"""
+    return {k: w for k, w in weights.items() if np.abs(w).max() > 1e-4}
+
+
 def skin(p, rig, q, hips, sc, weights, normals=False):
-    """linear blend skinning with morphs for all frames: (n, V, 3)"""
-    P, D = rig.fk(q, hips, sc), qmul(q, np.broadcast_to(qconj(rig.R), q.shape))
-    n, V = len(q), len(p['v'])
-    x = np.broadcast_to(p['v'], (n, V, 3)).copy()
-    for k, d in p['mo'].items():
-        if k in weights and np.abs(weights[k]).max() > 1e-4:
-            x += weights[k][:, None, None] * d[None]
-    out, nn = np.zeros((n, V, 3)), np.zeros((n, V, 3)) if normals else None
-    for i in range(4):
-        w = p['w'][:, i]
-        if w.max() <= 0:
-            continue
-        j = p['j'][:, i]
-        dj = D[:, j]
-        out += w[None, :, None] * (P[:, j] + qrot(dj, (x - rig.head[j][None]) * sc))
-        if normals:
-            nn += w[None, :, None] * qrot(dj, np.broadcast_to(p['n'], (n, V, 3)))
+    """linear blend skinning with morphs for all frames: (n, V, 3). Every vertex gets one blended matrix; weights = `moving(...)`"""
+    n, V, B = len(q), len(p['v']), q.shape[1]
+    if 'on' not in p:                                                       # the bones that carry this part, and its weights as one table
+        full = np.zeros((V, B))
+        np.add.at(full, (np.repeat(np.arange(V), 4), p['j'].ravel()), p['w'].ravel())
+        p['on'] = np.where(full.max(0) > 0)[0]
+        p['table'] = full[:, p['on']]
+    on, P = p['on'], rig.fk(q, hips, sc)[:, p['on']]
+    M = matrices(qmul(q[:, on], np.broadcast_to(qconj(rig.R[on]), (n, len(on), 4))))
+    T = P - np.einsum('nbij,bj->nbi', M, rig.head[on]) * sc
+    bones = np.concatenate([M.reshape(n, len(on), 9), T], 2)
+    out, nn = np.empty((n, V, 3)), np.empty((n, V, 3)) if normals else None
+    for a in range(0, n, 64):
+        G = p['table'] @ bones[a:a + 64]
+        x = p['v'][None]
+        for k, d in p['mo'].items():
+            if k in weights:
+                x = x + weights[k][a:a + 64, None, None] * d[None]
+        for i in range(3):
+            out[a:a + 64, :, i] = (G[..., 3 * i] * x[..., 0] + G[..., 3 * i + 1] * x[..., 1] + G[..., 3 * i + 2] * x[..., 2]) * sc + G[..., 9 + i]
+            if normals:
+                nn[a:a + 64, :, i] = G[..., 3 * i] * p['n'][:, 0] + G[..., 3 * i + 1] * p['n'][:, 1] + G[..., 3 * i + 2] * p['n'][:, 2]
     return (out, unit(nn)) if normals else out
 
 
@@ -220,7 +230,7 @@ class Clothes:
     def __init__(self, A, pid, folder=DIR):
         p = A.players[pid]
         self.S, self.src, self.p = Suit.of(pid, folder), Rig.get(p.rig), p
-        w = {k: p.morph[i] for i, k in enumerate(p.morph_names)}
+        w = moving({k: p.morph[i] for i, k in enumerate(p.morph_names)})
         q = reach(self.S.rig, self.src, p.q, p.hips, p.sc)
         X, N = [], []
         for g in self.S.cloth:
@@ -249,8 +259,7 @@ class Clothes:
 
 def arm_skin(A, pid, C, q, s, few=True, fr=slice(None)):
     p = A.players[pid]
-    w = {k: p.morph[i][fr] for i, k in enumerate(p.morph_names)}
-    w.update({k: v[fr] for k, v in (p.hands or {}).items()})
+    w = {k: v[fr] for k, v in moving({**{k: p.morph[i] for i, k in enumerate(p.morph_names)}, **(p.hands or {})}).items()}
     qq = reach(C.S.rig, C.src, q[fr], p.hips[fr], p.sc)
     part = (C.S.few if few else C.S.arm)[s]
     return skin(part, C.S.rig, qq, p.hips[fr], p.sc, w), C.S.rig.fk(qq, p.hips[fr], p.sc)
@@ -327,12 +336,13 @@ def share(A, pid, s, C, W, caps):
     """(n,) how much of the turn W is allowed: never out of the cloth into the next man"""
     if not caps or np.abs(W).max() <= 0:
         return np.ones(A.n)
-    p, names = A.players[pid], list(A.bones)
-    a, k = touch(caps, arm_skin(A, pid, C, p.q, s, True)[0]), np.zeros(A.n)
+    p, names, on, k = A.players[pid], list(A.bones), np.where(np.abs(W).max(1) > 0)[0], np.ones(A.n)
+    near = [(name, a[on], b[on], r) for name, a, b, r in caps]
+    a, got = touch(near, arm_skin(A, pid, C, p.q, s, True, on)[0]), np.zeros(len(on))
     for part in (0.33, 0.66, 1.0):
-        b = touch(caps, arm_skin(A, pid, C, turned(p.q, part * W, s, names), s, True)[0])
-        k = np.where((b <= np.maximum(a, 0.0) + 0.006) & (k >= part - 0.34), part, k)
-    k = np.where(np.abs(W).max(1) > 0, k, 1.0)
+        b = touch(near, arm_skin(A, pid, C, turned(p.q, part * W, s, names), s, True, on)[0])
+        got = np.where((b <= np.maximum(a, 0.0) + 0.006) & (got >= part - 0.34), part, got)
+    k[on] = got
     return 1 - np.clip(1.15 * envelope(1 - k), 0, 1) if (k < 1).any() else k
 
 
@@ -346,25 +356,26 @@ def clear_arm(A, pid, s, C, ball, fold):
     free = ball < 0.5
     todo = np.where(free)[0]
     ub = C.S.rig.index[f'upperarm.{s}']
-    need = np.zeros((n, 3))
+    need, middle = np.zeros((n, 3)), floor + 0.5 * (air - floor)
+    worst, lift, seen = np.full(n, np.inf), np.zeros((n, 3)), None         # of every frame: how close, the turn that would help, the turn it was asked with
     for it in range(ROUNDS + 1):
-        X, P = arm_skin(A, pid, C, turned(p.q, W, s, names), s, True)
-        worst, step = np.zeros(n), np.zeros((n, 3))
-        aim = floor if it == 0 else floor + 0.5 * (air - floor)
-        for f in todo:
-            sd, N, ok = C.depth(f, X[f])
+        ask = todo if seen is None else todo[(W[todo] != seen[todo]).any(1)]
+        seen = W
+        X, P = arm_skin(A, pid, C, turned(p.q, W, s, names), s, True, ask)
+        for x, h, f in zip(X, P[:, ub], ask):
+            sd, N, ok = C.depth(f, x)
             sd = np.where(ok, sd, 1.0)
-            m = sd.min()
-            worst[f] = m
-            if m >= aim[f]:
+            m = worst[f] = sd.min()
+            lift[f] = 0
+            if m >= middle[f]:
                 continue
             d = np.maximum(air[f] - sd, 0)
             w = d * d
             nn = unit((N * w[:, None]).sum(0)[None])[0]
-            c = (X[f] * w[:, None]).sum(0) / w.sum()
-            r = c - P[f, ub]
-            ax = np.cross(r, nn)
-            step[f] = ax / max(ax @ ax, 0.02) * min(air[f] - m, 0.07)
+            c = (x * w[:, None]).sum(0) / w.sum()
+            ax = np.cross(c - h, nn)
+            lift[f] = ax / max(ax @ ax, 0.02) * min(air[f] - m, 0.07)
+        step = np.where((worst < (floor if it == 0 else middle))[:, None], lift, 0)
         left = float(np.maximum(floor - worst, 0)[todo].sum()) if len(todo) else 0.0
         if left < best[0] - 1e-9:
             best = (left, W)
@@ -382,20 +393,23 @@ def clear_arm(A, pid, s, C, ball, fold):
     return best[1]
 
 
-def measure(A, who=None, folder=DIR, C=None, tol=0.005):
+def measure(A, who=None, folder=DIR, C=None, tol=0.005, known=None):
     """share of the player frames with skin of a hand or a forearm more than `tol` inside the own clothes, all vertices of LOD0, hands on the ball and
-    hands on the own body left out. Returns {player: (n, 2) depth in m}"""
+    hands on the own body left out. Returns {player: (n, 2) depth in m}. known = (a result, frames (n,) bool): the other frames are taken from it"""
     out = {}
     for pid in who or A.players:
         c = (C or {}).get(pid) or Clothes(A, pid, folder)
         ball = ball_weight(A, pid, A.n)
-        D = np.zeros((A.n, 2))
+        D, ask = np.zeros((A.n, 2)), np.ones(A.n, bool)
+        if known:
+            D, ask = np.where(known[1][:, None], 0, known[0]), known[1]
         for k, s in enumerate('LR'):
             if on_purpose(A, pid, s):
                 continue
-            X, _ = arm_skin(A, pid, c, A.players[pid].q, s, False)
-            for f in np.where(ball[:, k] < 0.5)[0]:
-                sd, _, ok = c.depth(f, X[f])
+            fr = np.where((ball[:, k] < 0.5) & ask)[0]
+            X, _ = arm_skin(A, pid, c, A.players[pid].q, s, False, fr)
+            for x, f in zip(X, fr):
+                sd, _, ok = c.depth(f, x)
                 x = np.sort(np.where(ok, sd, 1.0))
                 D[f, k] = max(0.0, -x[2])                                  # the third deepest vertex: one lost point is not a hand
         out[pid] = D
@@ -446,7 +460,8 @@ def apply(A, folder=DIR, report=None):
             p.q = q
             refresh_arm_morphs(A, pid)
             p.morph = np.where(ch[None], p.morph, m0)
-            after.update(measure(A, [pid], folder, {pid: C}))
+            ch |= ((ball_weight(A, pid, A.n) < 0.5) != (ball < 0.5)).any(1)              # a palm that moved may have come to the ball or left it
+            after.update(measure(A, [pid], folder, {pid: C}, known=(before[pid], ch)))
             p.q = old                                                      # the next player still sees everybody where the file has him
         else:
             after[pid] = before[pid]

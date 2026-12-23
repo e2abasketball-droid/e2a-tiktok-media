@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..'))]
 from anim import Anim, Rig  # noqa: E402
 from meshstrip import Mesh  # noqa: E402
-from mx import qconj, qmul, qrot, unit  # noqa: E402
+from mx import matrices, qconj, qmul, unit  # noqa: E402
 
 FPS = 60
 TRUNK = ('hips', 'spine', 'chest', 'clavicle', 'shoulder')      # shoulder = the first 10 cm of the upper arm: it is where it is, whatever the arm does
@@ -43,6 +43,8 @@ class Skin:
         nor = np.where(cap[:, None], 0.0, M.nor)
         m |= cap
         self.v, self.n, self.j, self.w, self.rig, self.part = M.v[m], nor[m], M.j[m], M.w[m], M.rig, name[m]
+        self.table = np.zeros((len(self.v), len(top)))                       # weights as one table: vertex x bone
+        np.add.at(self.table, (np.repeat(np.arange(len(self.v)), self.j.shape[1]), self.j.ravel()), self.w.ravel())
         self.side = np.array([b.split('.')[1] if '.' in b else '' for b in top])[self.j[np.arange(len(self.j)), self.w.argmax(1)]]
 
     @classmethod
@@ -58,25 +60,29 @@ class Skin:
         d = qmul(q, qconj(R.R))
         o = [R.index[b] for b in self.rig.names]
         d, P = d[o], P[o]
-        v, n = np.zeros_like(self.v), np.zeros_like(self.v)
-        for k in range(4):
-            j, w = self.j[:, k], self.w[:, k:k + 1]
-            v += w * (P[j] + qrot(d[j], (self.v - self.rig.head[j]) * sc))
-            n += w * qrot(d[j], self.n)
-        return v, unit(n)
+        M = matrices(d)
+        G = self.table @ np.concatenate([M.reshape(-1, 9), P - np.einsum('bij,bj->bi', M, self.rig.head) * sc], 1)     # one blended matrix per vertex
+        turn = G[:, :9].reshape(-1, 3, 3)
+        return np.einsum('vij,vj->vi', turn, self.v) * sc + G[:, 9:], unit(np.einsum('vij,vj->vi', turn, self.n))
 
 
 def signed(va, na, vb, nb):
     """smallest signed distance of two point clouds with normals, and where: (gap, point on a, point on b)"""
-    t = cKDTree(vb)
-    d, i = t.query(va, k=3)
-    r = va[:, None] - vb[i]
-    ins = ((r * nb[i]).sum(-1) < 0).sum(1) >= 2                         # behind the skin of most of its neighbours = inside
-    ins &= d[:, 0] < 0.12
-    s = np.where(ins, -np.abs((r * nb[i]).sum(-1)).min(1), d[:, 0])
-    s[~na.any(1) | ~nb[i[:, 0]].any(1)] = 9.0                            # one of the two is beyond the edge of the patch
-    k = int(s.argmin())
-    return float(s[k]), va[k], vb[i[k, 0]]
+    t = cKDTree(vb, balanced_tree=False, compact_nodes=False)
+
+    def ask(a):
+        d, i = t.query(va[a], k=3)
+        r = va[a][:, None] - vb[i]
+        h = (r * nb[i]).sum(-1)
+        ins = ((h < 0).sum(1) >= 2) & (d[:, 0] < 0.12)                  # behind the skin of most of its neighbours = inside
+        s = np.where(ins, -np.abs(h).min(1), d[:, 0])
+        s[~na[a].any(1) | ~nb[i[:, 0]].any(1)] = 9.0                     # one of the two is beyond the edge of the patch
+        k = int(s.argmin())
+        return float(s[k]), va[a][k], vb[i[k, 0]]
+    # no point is closer to b than to the box around b: what lies further off than the best of the nearest ones (and too far to be inside) is not asked
+    box = np.linalg.norm(va - np.clip(va, vb.min(0), vb.max(0)), axis=1)
+    best = ask(np.argpartition(box, min(96, len(box) - 1))[:96])[0]
+    return ask(np.where(box <= max(best, 0.12) + 1e-9)[0] if best < 9 else np.arange(len(va)))
 
 
 def pair_gap(A, a, b, frames, pa=TRUNK, pb=TRUNK):

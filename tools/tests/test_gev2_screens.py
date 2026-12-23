@@ -42,6 +42,25 @@ def load(p):
     return _cache[p]
 
 
+def test_the_distance_of_two_skins_is_the_smallest_of_all_points():
+    """`signed` asks only the points near the other body: the answer is that of asking every point, apart, touching and one inside the other"""
+    rng = np.random.default_rng(3)
+    u, v = (x / np.linalg.norm(x, axis=1, keepdims=True) for x in (rng.normal(size=(1500, 3)), rng.normal(size=(1200, 3))))
+    va, vb = u * [0.20, 0.13, 0.35], v * [0.18, 0.12, 0.40]
+    na, nb = u.copy(), v.copy()
+    na[u[:, 2] > 0.8] = 0                                                       # the edge of the patch has no normal
+    for gap in (-0.10, -0.02, 0.0, 0.01, 0.15, 0.60, 3.0):
+        b = vb + [0.0, 0.25 + gap, 0.1]
+        d = np.linalg.norm(va[:, None] - b[None], axis=-1)
+        i = np.argsort(d, axis=1)[:, :3]
+        d, h = np.take_along_axis(d, i, 1), ((va[:, None] - b[i]) * nb[i]).sum(-1)
+        s = np.where(((h < 0).sum(1) >= 2) & (d[:, 0] < 0.12), -np.abs(h).min(1), d[:, 0])
+        s[~na.any(1) | ~nb[i[:, 0]].any(1)] = 9.0
+        k = int(s.argmin())
+        g, p, q = TC.signed(va, na, b, nb)
+        assert abs(g - s[k]) < 1e-12 and np.abs(p - va[k]).max() < 1e-12 and np.abs(q - b[i[k, 0]]).max() < 1e-12
+
+
 def moved(A, who, by):
     """the same file with one player somewhere else"""
     B = copy.copy(A)
