@@ -170,6 +170,30 @@ class Tactical(unittest.TestCase):
                     if q['t0'] <= t <= q['t1']:
                         self.assertLess(max(T.bounds(self.rig(take, c), s.body(i, t))[3] for i in q['ids']), 0.775, f'{p}: feet in the subtitle at {c:.2f} s')
 
+    def test_no_line_of_the_floor_runs_through_the_words(self):
+        """apron edge (9.47 and 9.62 m), sidelines, arc and free-throw circle against the box of every subtitle, seen with the real camera"""
+        import numpy as np
+        way = lambda p, q: np.array([[p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, 0] for u in np.linspace(0, 1, 240)])
+        turn = lambda r, y, a: np.array([[r * math.cos(x), y + r * math.sin(x), 0] for x in np.linspace(a, math.pi - a, 240)])
+        lines = [way((x, -2), (x, 28)) for x in (-9.62, -9.47, -7.5, 7.5, 9.47, 9.62)] + [turn(6.75, 1.575, 0.212), turn(1.8, 5.8, 0)]
+        films = [self.E[MAIN]] if MAIN in self.E else []
+        films += [T.Chain(T.Story(ZONE, ANIM, True)).edit()] if ZONE in PLAYS else []
+        for e in films:
+            take = e['shots'][0]
+            for c in next(x for x in e['layers'] if x['type'] == 'subtitles')['args']['cues']:
+                F, hit = range(int(c['t0'] * T.FPS) + 3, min(int(c['t1'] * T.FPS) - 2, len(take['camera']) - 1)), 0
+                for f in F:
+                    r = take['camera'][f]['rig']
+                    d, u, rt = T.axes(r['yaw'], r['pitch'])
+                    V, eye = math.tan(math.radians(r['fov']) / 2), np.array(r['target']) - d * r['dist']
+                    for q in lines:
+                        z = (q - eye) @ d
+                        x, y = 0.5 + 0.5 * ((q - eye) @ rt) / (z * V * 9 / 16), 0.5 - 0.5 * ((q - eye) @ u) / (z * V)
+                        if ((z > 0.1) & (abs(x - 0.5) < 0.0117 * len(c['text'])) & (abs(y - 0.78) < 0.012)).any():
+                            hit += 1
+                            break
+                self.assertLessEqual(hit / len(F), 0.4 if e is not films[0] and len(F) < 40 else 0.12, f"{e['id']}: {c['text']}")      # the chain goes to the rim under its last short line
+
     def test_release_arc_and_rim_in_one_picture(self):
         for p, s, x, e, take in self.each():
             for k in range(12):
