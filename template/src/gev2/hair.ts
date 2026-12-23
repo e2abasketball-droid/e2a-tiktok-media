@@ -91,7 +91,7 @@ const ss = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min
 // ---------------------------------------------------------------- geometry: the triangles of the skin under the hair
 type Vtx = {/** how far the skin moves here when he breathes through the mouth (0-2) and when he concentrates (3-5) */ mood: number[]; p: THREE.Vector3; n: THREE.Vector3; uv: [number, number]; si: number[]; sw: number[]};
 /** ch: 0 = scalp (each triangle in four, bent like the skull), 1 = beard and brows. band = the headband holds the hair down: [height of its upper edge over a point, plane normal] */
-const roots = (body: THREE.SkinnedMesh, morph: Record<string, number>, M: Mask, ch: 0 | 1, beard: boolean) => {
+const roots = (body: THREE.SkinnedMesh, morph: Record<string, number>, M: Mask, ch: 0 | 1, beard: boolean, fine = false) => {
   const g = body.geometry, P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, I = g.index!.array;
   const tex = maskTexture(U as THREE.BufferAttribute, I, M), MP = g.morphAttributes.position ?? [], dict = body.morphTargetDictionary ?? {};
   const use = Object.entries(morph).filter(([k, w]) => w && dict[k] !== undefined).map(([k, w]) => [MP[dict[k]], w] as const);
@@ -124,7 +124,7 @@ const roots = (body: THREE.SkinnedMesh, morph: Record<string, number>, M: Mask, 
     out.push(...miss);
     T.push(vert(t[0]), vert(t[1]), vert(t[2]));
   }
-  if (ch === 0 && T.length > 900) {                                              // (not on the simple body for wide shots) four triangles for one, the new points bulge like the skull (Phong tessellation): no corners in the outline
+  if (ch === 0 && (T.length > 900 || fine)) {                                              // (not on the simple body for wide shots) four triangles for one, the new points bulge like the skull (Phong tessellation): no corners in the outline
     const mid = new Map<string, number>(), half = (a: number, b: number) => {
       const key = a < b ? `${a}|${b}` : `${b}|${a}`;
       let k = mid.get(key);
@@ -173,7 +173,7 @@ const FIELDS: Record<Field, string> = {
     vec3 w = q * 74.0 * uSize + 1.6 * vec3(e2aN3(q * 52.0), e2aN3(q * 52.0 + 11.3), e2aN3(q * 52.0 + 23.7));
     float v = e2aN3(w), r = 1.0 - abs(2.0 * v - 1.0), s1 = e2aSee(150.0 * uSize), s3 = e2aSee(520.0), n1 = (e2aN3(q * 40.0 + 1.7) - 0.5);      // r = 1 on the middle line of a lock, the strands run along it
     float hair = sin(v * 74.0 + 5.0 * e2aN3(q * 120.0)) * s3, n3 = (e2aN3(q * 560.0 + 7.7) - 0.5) * s3;
-    tip = mix(0.70, 0.42 + 0.56 * smoothstep(0.22, 0.98, r), s1) + 0.42 * n1 + 0.10 * hair + 0.40 * n3; tone = 1.0 + 0.24 * hair + 0.5 * n3;`,
+    tip = mix(0.70, 0.42 + 0.56 * smoothstep(0.22, 0.98, r), s1) + 0.42 * n1 + 0.10 * hair + 0.40 * n3; tone = 1.0 + 0.24 * hair + 0.5 * n3 + 1.5 * (e2aN3(q * 84.0 + 3.3) - 0.5) * e2aSee(84.0) * (1.0 - s1);`,
   wave: `
     vec3 o = vRoot - vec3(0.0, uCrown - 0.098, 0.030); float side = smoothstep(0.046, 0.070, abs(o.x));      // on top combed from the forehead over the crown to the nape, on the sides back and down behind the ear
     vec2 w = vec2(0.0);
@@ -215,7 +215,7 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
       vec2 e2aComb(float a, float z) {
         a += 0.16 * z + 0.0021 * sin(z * 118.0 + 7.0 * e2aN2(vec2(a * 46.0, 3.0)));
         float lock = (e2aN2(vec2(a * 125.0 * uSize, z * 21.0)) - 0.5) * e2aSee(125.0), sub = (e2aN2(vec2(a * 360.0 + 9.0, z * 36.0)) - 0.5) * e2aSee(360.0), hair = (e2aN2(vec2(a * 1100.0, z * 80.0)) - 0.5) * e2aSee(1100.0);
-        return vec2(0.52 * lock + 0.46 * sub + 0.42 * hair, 0.55 * hair + 0.35 * sub); }
+        return vec2(0.52 * lock + 0.46 * sub + 0.42 * hair, 0.55 * hair + 0.35 * sub + 1.2 * (e2aN2(vec2(a * 78.0, z * 14.0)) - 0.5) * e2aSee(78.0) * (1.0 - e2aSee(200.0))); }
     ` + HEIGHT + sh.fragmentShader;
     f = rep(f, '#include <map_fragment>', `
       e2aFw = max(length(dFdx(vRoot)), length(dFdy(vRoot)));
@@ -287,7 +287,7 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
   };
   const uni = (tex: THREE.Texture): HairU => ({uMask: {value: tex}, uShells: {value: 1}, uSize: {value: 1}, uCrown: {value: crown}, uK: {value: new THREE.Vector4()}, uShape: {value: 0}, uMouth: {value: mouth}, uMood: o.mood ?? {value: new THREE.Vector2()}, ...o.fill});
   if (o.cut) {
-    const C = o.cut, {V, T, out, tex} = roots(body, o.morph, M, 0, false), U = uni(tex), bn = new THREE.Vector3(0, 1, -0.13).normalize(), bc = new THREE.Vector3(0, crown - 0.0755, 0.035);
+    const C = o.cut, {V, T, out, tex} = roots(body, o.morph, M, 0, false, !!C.box), U = uni(tex), bn = new THREE.Vector3(0, 1, -0.13).normalize(), bc = new THREE.Vector3(0, crown - 0.0755, 0.035);
     const len = V.map((v) => {
       let d = 1;
       for (const q of out) d = Math.min(d, q.distanceToSquared(v.p));
