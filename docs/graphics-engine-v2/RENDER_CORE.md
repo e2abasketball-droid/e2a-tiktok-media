@@ -110,15 +110,15 @@ registerPainter('myCut', (g, c, a) => {            // g: 2D canvas in COURT METR
 | Bundle | 2.5-7 s |
 | Building the world of a shot | 0.2-0.45 s; first frame 4.7-9.6 s (shader compilation) |
 | `PRODUCTION`, V3.x meshes | 0.77 s/frame without lens blur, 1.1-1.45 with it; 150-frame moving clip: 1.74 s/frame everything included (load 5-7) |
-| `PRODUCTION`, A4 athletes | 1.4-2.5 s/frame (load 5-7), 3.0 at load 9; 180-frame moving clip (tactical view to layup): 2.38 s/frame everything included at load 9-12 |
-| `DEVELOPMENT` | 0.5-0.7 s/frame (V3.x meshes) |
+| `PRODUCTION`, A4 athletes | 1.40 s/frame with everything included on the quiet machine (load 3); 1.4-2.5 at load 5-7; 180-frame moving clip (tactical view to layup) 2.38 at load 9-12 |
+| `DEVELOPMENT`, A4 athletes (light meshes) | 0.37 s/frame, 0.65 with start and first frame (30 frames, load 3) |
 | `CINEMATIC_GL` | 7.2-7.8 s/frame (V3.x meshes); one A4 still 27-77 s including loading and compilation (load 9-12) |
 
-One A4 frame splits roughly into shadows and mirror 440 ms, beauty pass 490, ambient occlusion 140, lens and finishing 300. The machine was
+One A4 frame splits roughly into shadows and mirror 350-450 ms, beauty pass 400-500, ambient occlusion 140, lens and finishing 300. The machine was
 shared, so read these as upper bounds, not as a benchmark.
 
-Flicker test (still camera, 24 frames, `signature`, PRODUCTION): PASS, 0.32 % of pixels blink on average (moving players and their
-shadow), 0.0006 % blink all the time. A clip with synthetic flicker fails, as it should.
+Flicker test (still camera, 24 frames, PRODUCTION): `signature` PASS, 0.32 % of pixels blink on average (moving players and their
+shadow), 0.0006 % blink all the time; `cinematic` PASS, 0.43 % and 0.0004 %. A clip with synthetic flicker fails, as it should.
 
 ## 7. Known weaknesses
 - The A4 athletes are looked for in `public/gev2/athletes`; until that branch is merged the bundle script copies them from
