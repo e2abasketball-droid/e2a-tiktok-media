@@ -3,7 +3,7 @@
 // Times of cuts and layers are seconds of the piece. Two shots live at the same time only while a transition lasts.
 import React from 'react';
 import * as THREE from 'three';
-import {AbsoluteFill, Audio, continueRender, delayRender, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, Freeze, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Play} from '../../tactical/play.ts';
 import {LOGO, LOGO_ASPECT} from '../../brand.ts';
 import {ballAt, loadAnim, P3, poseOf} from '../anim';
@@ -18,6 +18,7 @@ import type {EditShot, LayerCtx, ShotData} from './ctx';
 import {makeShot, safeRect} from './ctx';
 import type {FormatName} from './design';
 import {DUR, FORMATS, go} from './design';
+import {fitShot} from './fit';
 import {LAYERS} from './layers';
 import type {Cut, Timeline, Trans} from './timeline';
 import {layout, progress, ramp, shotAt, transAt} from './timeline';
@@ -77,10 +78,11 @@ class Silhouette {
 }
 type Bus = {comp: Compositor; sil: Silhouette; put: (shot: number, frame: number, pic: HTMLCanvasElement | HTMLImageElement) => void};
 
-const loadAll = async (e: EditSpec, shots: EditShot[], bus: Bus) => {
+const loadAll = async (e: EditSpec, shots: EditShot[], bus: Bus, W: number, H: number) => {
   const data = await Promise.all(shots.map(async (spec): Promise<ShotData> => {
     const [anim, play, intel] = await Promise.all([loadAnim(spec.anim), json<Play>(spec.play), json<Intel>(spec.intel)]);
-    return {spec, anim, play, intel};
+    const d = {spec, anim, play, intel};
+    return {...d, spec: fitShot(d, W, H, safeRect(W, H, FORMATS[e.format ?? 'reel'].safe))};
   }));
   const L = new THREE.TextureLoader(), jobs: Promise<unknown>[] = [document.fonts.load('400 100px Anton', 'E2A 0123456789'), document.fonts.load('600 40px Inter', 'E2A'), document.fonts.load('800 40px Inter', 'E2A')];
   const raw = (t: THREE.Texture) => { t.colorSpace = THREE.NoColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
@@ -111,7 +113,7 @@ const Mixer: React.FC<{bus: Bus; tl: Timeline; data: ShotData[]; tr?: Trans}> = 
     const h = delayRender(`gev2 transition ${tr.type}, frame ${frame}`, {timeoutInMilliseconds: 180000}), a = tl.slots[tr.i], b = tl.slots[tr.i + 1], p = progress(tr, frame);
     const ca = (frame - a.from) / tl.fps, cb = (frame - b.from) / tl.fps;
     bus.comp.maskScene = (id) => bus.sil.draw(data[tr.i], tr.i, id, TRANSITIONS[tr.type]?.freeze ? (tr.from - a.from) / tl.fps : ca, W / H);
-    bus.comp.expect({frame, type: tr.type, p, dp: 1 / (tr.n + 1), done: () => continueRender(h),
+    bus.comp.expect({frame, frameA: TRANSITIONS[tr.type]?.freeze ? tr.from : frame, type: tr.type, p, dp: 1 / (tr.n + 1), done: () => continueRender(h),
       set: (tex) => TRANSITIONS[tr.type].set?.({W, H, p, a: sideOf(data[tr.i], tr.i, ca, W, H), b: sideOf(data[tr.i + 1], tr.i + 1, cb, W, H), ...tex}, tr.args) ?? {}});
     return () => continueRender(h);
   }, [frame, tr, tl, data, bus, W, H]);
@@ -144,23 +146,23 @@ export const Gev2Edit: React.FC<EditSpec> = (e) => {
     return {comp, sil: new Silhouette(), put: (shot, f, pic) => {
       const t = transAt(tl, f);
       if (!t || (t.i !== shot && t.i + 1 !== shot)) return;
-      comp.put(t.i === shot ? 'A' : 'B', f, pic, TRANSITIONS[t.type]?.freeze ? t.from : undefined);
+      comp.put(t.i === shot ? 'A' : 'B', f, pic);
     }};
   }, [tl, W, H]);
   const [data, setData] = React.useState<ShotData[] | null>(null);
   const [h] = React.useState(() => delayRender('gev2 edit: data', {timeoutInMilliseconds: 180000}));
-  React.useEffect(() => { let on = true; loadAll(e, shots, bus).then((d) => { if (on) setData(d); }, (x) => { throw x; }); return () => { on = false; }; }, [shots, bus]);
+  React.useEffect(() => { let on = true; loadAll(e, shots, bus, W, H).then((d) => { if (on) setData(d); }, (x) => { throw x; }); return () => { on = false; }; }, [shots, bus]);
   React.useEffect(() => { if (data) continueRender(h); }, [data, h]);
   const hand = React.useMemo(() => tl.slots.map((s) => (pic: HTMLCanvasElement | HTMLImageElement, f: number) => bus.put(s.i, s.from + f, pic)), [tl, bus]);
   const F = FORMATS[e.format ?? 'reel'], safe = safeRect(W, H, F.safe), tr = transAt(tl, frame);
   if (!data) return <AbsoluteFill style={{backgroundColor: '#04070F'}} />;
   return (
     <AbsoluteFill style={{backgroundColor: '#04070F', overflow: 'hidden'}}>
-      {tl.slots.map((s) => (
+      {tl.slots.map((s) => { const z = tl.trans.find((t) => t.i === s.i && TRANSITIONS[t.type]?.freeze), at = z ? z.from - s.from : 0; return (
         <Sequence key={s.i} from={s.from} durationInFrames={s.n} layout="none">
-          <AbsoluteFill>{shots[s.i].still ? <Still src={shots[s.i].still!} onFrame={hand[s.i]} /> : <Gev2Scene spec={shots[s.i]} onFrame={hand[s.i]} />}</AbsoluteFill>
+          <Freeze frame={at} active={(f) => !!z && f >= at}><AbsoluteFill>{data[s.i].spec.still ? <Still src={data[s.i].spec.still!} onFrame={hand[s.i]} /> : <Gev2Scene spec={data[s.i].spec} onFrame={hand[s.i]} />}</AbsoluteFill></Freeze>
         </Sequence>
-      ))}
+      ); })}
       <Mixer bus={bus} tl={tl} data={data} tr={tr} />
       {(e.layers ?? []).map((l, i) => <Layer key={i} l={l} tl={tl} data={data} safe={safe} />)}
       {([] as EditAudio[]).concat(e.audio ?? []).map((a, i) => {

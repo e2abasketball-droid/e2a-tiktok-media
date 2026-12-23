@@ -6,7 +6,7 @@ import type {TCtx, U} from './transitions';
 import {COLOURS, GLSL, MAIN, TRANSITIONS} from './transitions';
 
 type Pic = HTMLCanvasElement | HTMLImageElement;
-type Job = {frame: number; type: string; p: number; dp: number; set: (tex: Pick<TCtx, 'text' | 'mask' | 'logo' | 'wood'>) => U; done: () => void};
+type Job = {/** frame of the piece whose picture of A is wanted: differs from `frame` when A stands still */ frameA: number; frame: number; type: string; p: number; dp: number; set: (tex: Pick<TCtx, 'text' | 'mask' | 'logo' | 'wood'>) => U; done: () => void};
 const plain = (t: THREE.Texture) => { t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; return t; };
 
 export class Compositor {
@@ -16,7 +16,6 @@ export class Compositor {
   private mats = new Map<string, THREE.ShaderMaterial>();
   private pic: Record<'A' | 'B', THREE.Texture> = {A: plain(new THREE.Texture()), B: plain(new THREE.Texture())};
   private seen: Record<'A' | 'B', number> = {A: -1, B: -1};
-  private froze = -1;
   private job?: Job;
   private words = new Map<string, {tex: THREE.Texture; asp: number; solid: [number, number]}>();
   private rt?: THREE.WebGLRenderTarget;
@@ -35,22 +34,19 @@ export class Compositor {
     return this.gl;
   }
   /** a scene has just drawn: its picture is only valid inside this call, so it is uploaded here */
-  put(side: 'A' | 'B', frame: number, pic: Pic, freezeAt?: number) {
-    if (!(side === 'A' && freezeAt !== undefined && this.froze === freezeAt)) {
-      const t = this.pic[side], w = (pic as HTMLImageElement).naturalWidth ?? pic.width, h = (pic as HTMLImageElement).naturalHeight ?? pic.height, o = t.image as Pic | undefined;
-      if (o && (((o as HTMLImageElement).naturalWidth ?? o.width) !== w || ((o as HTMLImageElement).naturalHeight ?? o.height) !== h)) t.dispose();
-      t.image = pic;
-      t.needsUpdate = true;
-      this.renderer().initTexture(t);
-      if (side === 'A') this.froze = freezeAt ?? -1;
-    }
+  put(side: 'A' | 'B', frame: number, pic: Pic) {
+    const t = this.pic[side], w = (pic as HTMLImageElement).naturalWidth ?? pic.width, h = (pic as HTMLImageElement).naturalHeight ?? pic.height, o = t.image as Pic | undefined;
+    if (o && (((o as HTMLImageElement).naturalWidth ?? o.width) !== w || ((o as HTMLImageElement).naturalHeight ?? o.height) !== h)) t.dispose();
+    t.image = pic;
+    t.needsUpdate = true;
+    this.renderer().initTexture(t);
     this.seen[side] = frame;
     this.run();
   }
   expect(job: Job) { this.job = job; this.run(); }
   private run() {
     const j = this.job;
-    if (!j || this.seen.A !== j.frame || this.seen.B !== j.frame) return;
+    if (!j || this.seen.A !== j.frameA || this.seen.B !== j.frame) return;
     this.job = undefined;
     this.draw(j);
     j.done();

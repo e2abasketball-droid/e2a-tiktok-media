@@ -10,7 +10,7 @@ import {registerFx} from '../fx';
 import {registerPainter} from '../floorLayer';
 import {patch, rep} from '../shader';
 import raw from './anton-outlines.json';
-import {DUR, EASE, clamp, go, INK} from './design';
+import {go, INK, riseOf} from './design';
 
 type Font = {em: number; cap: number; g: Record<string, [number, string]>; k: Record<string, number>};
 const F = raw as unknown as Font;
@@ -48,7 +48,7 @@ const geoOf = (ch: string, depth: number) => {
   let g = geos.get(key);
   if (!g) {
     const k = F.em / F.cap; // cap height = 1
-    g = new THREE.ExtrudeGeometry(shapesOf(ch), {depth: depth / k, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.0085, bevelOffset: -0.0085, bevelSegments: 3, curveSegments: 7});
+    g = new THREE.ExtrudeGeometry(shapesOf(ch), {depth: depth / k, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.0125, bevelOffset: -0.0125, bevelSegments: 3, curveSegments: 7});
     g.scale(k, k, k);
     geos.set(key, g);
   }
@@ -58,7 +58,7 @@ const geoOf = (ch: string, depth: number) => {
 export type Look = {front: string; side: string; metal: number; rough: number; sideRough: number; glow: number; sideGlow: number};
 export const LOOKS: Record<string, Look> = {
   /** ivory faces, gold flanks: the E2A look on wood and in the dark */
-  signature: {front: '#EFEAE0', side: '#C9962F', metal: 0, rough: 0.5, sideRough: 0.3, glow: 0.16, sideGlow: 0.10},
+  signature: {front: '#F3EBDB', side: '#D09A2E', metal: 0, rough: 0.46, sideRough: 0.28, glow: 0.30, sideGlow: 0.14},
   gold: {front: '#D9A642', side: '#8A6420', metal: 1, rough: 0.34, sideRough: 0.4, glow: 0.10, sideGlow: 0.03},
   /** for light floors and halls */
   navy: {front: '#0E2C57', side: '#C9962F', metal: 0, rough: 0.38, sideRough: 0.3, glow: 0.03, sideGlow: 0.06},
@@ -69,24 +69,18 @@ export const LOOKS: Record<string, Look> = {
 const material = (color: string, metal: number, rough: number, glow: number, u: Record<string, THREE.IUniform>) => patch(new THREE.MeshPhysicalMaterial({color, metalness: metal, roughness: rough, emissive: color, emissiveIntensity: glow, clearcoat: 0.25, clearcoatRoughness: 0.35, envMapIntensity: 1.1}), 'worldType', (sh) => {
   Object.assign(sh.uniforms, u);
   sh.vertexShader = rep('varying vec3 vWT; varying float vAcross;\nuniform vec4 uSpan;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n vWT = (modelMatrix * vec4(position, 1.0)).xyz; vAcross = dot(vWT.xz - uSpan.xy, uSpan.zw) + vWT.y * 0.25;');
-  let f = 'varying vec3 vWT; varying float vAcross; uniform float uGleam, uDim;\n' + sh.fragmentShader;
+  let f = 'varying vec3 vWT; varying float vAcross; uniform float uGleam, uDim, uTop;\n' + sh.fragmentShader;
   f = rep(f, '#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if (vWT.y < 0.0015) discard;');
   f = rep(f, '#include <opaque_fragment>', /* glsl */ `
     { float q = (vAcross - uGleam) / 0.55; outgoingLight += diffuseColor.rgb * 0.9 * exp(-q * q); }
-    outgoingLight *= uDim * mix(0.55, 1.0, smoothstep(0.0, 0.55, vWT.y));          // the foot of the letters sinks into the floor
+    outgoingLight *= uDim * mix(0.50, 1.0, smoothstep(0.0, 0.30 * uTop, vWT.y)) * mix(0.94, 1.12, smoothstep(0.3 * uTop, uTop, vWT.y));   // foot in the shade of the hall, head in the light
     #include <opaque_fragment>`);
   sh.fragmentShader = f;
 });
 
-/** how a word comes and goes, for every letter: 1 = stands, 0 = under the floor. Tested: starts at 0, ends at 0, never above 1 */
-export const riseOf = (clip: number, i: number, n: number, a: {from?: number; to?: number; in?: number; out?: number; stagger?: number}) => {
-  const from = a.from ?? 0, st = Math.min(a.stagger ?? 0.055, 0.5 / Math.max(1, n)), u = go(clip, from + i * st, a.in ?? 0.7, 'out');
-  return a.to === undefined ? u : u * (1 - go(clip, a.to - (a.out ?? 0.4) - st * n * 0.4 + i * st * 0.4, a.out ?? 0.4, 'in'));
-};
-
 registerFx('worldType', (a) => {
-  const lines: string[] = a.lines ?? [a.text ?? 'E2A'], h = a.h ?? 2.2, look: Look = {...LOOKS[a.look ?? 'signature'], ...(a.colors ?? {})}, depth = (a.depth ?? 0.16) / h;
-  const yaw = ((a.yaw ?? 0) * Math.PI) / 180, u = {uGleam: {value: -99}, uDim: {value: 1}, uSpan: {value: new THREE.Vector4()}};
+  const lines: string[] = a.lines ?? [a.text ?? 'E2A'], h = a.h ?? 2.2, look: Look = {...LOOKS[a.look ?? 'signature'], ...(a.colors ?? {})}, depth = (a.depth ?? Math.min(0.42, 0.13 * h)) / h;
+  const yaw = ((a.yaw ?? 0) * Math.PI) / 180, u = {uGleam: {value: -99}, uDim: {value: 1}, uTop: {value: h}, uSpan: {value: new THREE.Vector4()}};
   const mats = [material(look.front, look.metal, look.rough, look.glow, u), material(look.side, 1, look.sideRough, look.sideGlow, u)];
   const root = new THREE.Group(), letters: {o: THREE.Mesh; y: number; i: number}[] = [], gap = a.leading ?? 0.14, set = lines.map((l) => setLine(l, a.track ?? 0.012)), W = Math.max(...set.map((l) => l.width));
   let n = 0;
@@ -105,6 +99,7 @@ registerFx('worldType', (a) => {
   root.position.set(a.at?.[0] ?? 0, a.z ?? 0, -(a.at?.[1] ?? -0.9));
   root.rotation.y = yaw + Math.PI; // yaw 0 reads from half court, same sense as the cameras
   const dir = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), root.rotation.y), half = (W * h) / 2, top = h * (lines.length + (lines.length - 1) * gap);
+  u.uTop.value = top;
   u.uSpan.value.set(root.position.x, root.position.z, dir.x, dir.z);
   return {object: root, update: (c: FxCtx) => {
     const from = a.from ?? 0;
@@ -121,7 +116,7 @@ registerFx('worldType', (a) => {
 
 /** a word that lies on the floor like light on the wood: {text, at, w (width in m) or size (cap height in m), yaw, color, from, to, outline} */
 registerPainter('worldTypeFloor', (g, c, a) => {
-  const from = a.from ?? 0, text = String(a.text ?? 'E2A'), l = setLine(text, a.track ?? 0.02), size = a.size ?? (a.w ?? 8) / l.width, W = l.width * size;
+  const from = a.from ?? 0, text = String(a.text ?? 'E2A'), l = setLine(text, a.track ?? 0.02), size = a.size ?? (a.w ?? 8) / l.width;
   const out = a.to === undefined ? 0 : go(c.clip, a.to - 0.35, 0.35, 'in');
   g.save();
   g.translate(a.at?.[0] ?? 0, a.at?.[1] ?? 10.5);
@@ -149,7 +144,6 @@ registerPainter('worldTypeFloor', (g, c, a) => {
     g.fillRect(x0, -0.13, l.width * k, 0.026);
   }
   g.restore();
-  void W;
 });
 const pathOf = (g: CanvasRenderingContext2D, ch: string) => {
   const s = 1 / F.cap, t = (F.g[ch]?.[1] ?? '').split(' ');
@@ -158,4 +152,3 @@ const pathOf = (g: CanvasRenderingContext2D, ch: string) => {
     if (c === 'M') g.moveTo(n(), n()); else if (c === 'L') g.lineTo(n(), n()); else if (c === 'Q') g.quadraticCurveTo(n(), n(), n(), n()); else if (c === 'C') g.bezierCurveTo(n(), n(), n(), n(), n(), n()); else if (c === 'Z') g.closePath();
   }
 };
-void DUR; void EASE; void clamp;
