@@ -118,7 +118,7 @@ def players():
     F.shot('cloth', 29, 30, play=five, time=[(29, 5.4), (30, 5.7)], cam=close('O2:chest', (-30, -24), 1.75, dz=-0.02), **solo('O2'), judge=CLOSE)
     F.shot('hand', 30, 31, play=five, time=[(30, 5.4), (31, 5.7)], cam=close('ball', (-34, -26), 1.45, pitch=86), **solo('O1'), judge=CLOSE)
     F.shot('face', 31, 32, play=five, time=[(31, 5.2), (32, 5.5)], cam=Look(['O5:face'], yaw=(20, 15), pitch=89, fov=26, tall=0.50, wide=0.8, at=(0.5, 0.47), calm=0.1), **solo('O5'), judge=CLOSE)
-    F.layer('heights', 17.05, 18.9, items=[{'id': f'O{i}', 'text': f"{HEIGHT[f'O{i}']} m", 'z': round(float(HEIGHT[f'O{i}']) + (0.16 if i in (1, 5) else 0.10), 2)} for i in range(1, 6)])
+    F.layer('heights', 17.05, 18.9, px=40, items=[{'id': f'O{i}', 'text': f"{HEIGHT[f'O{i}']} m", 'z': round(float(HEIGHT[f'O{i}']) + (0.16 if i in (1, 5) else 0.10), 2)} for i in range(1, 6)])
     F.layer('lineup', 19, 29, num=False, stack=True, px=74, y=0.70, items=[{'id': f'O{i + 1}', 'role': ROLE[f'O{i + 1}'], 'line': f"{HEIGHT[f'O{i + 1}']} m", 'at': round(F.s(2 * i), 4)} for i in range(5)])
 
 
