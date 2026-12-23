@@ -206,7 +206,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 to = Q[q.passes[round(t0, 3)]]
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
-        lock = lambda x, y: footlock(rig, x, y, con, q.sc, widen=np.maximum(np.maximum(sm(scr0), probe), wide), held=held, return_dbg=True)      # noqa: E731
+        still = [(a + 9, max([b - 6] + [c + SC.HOLD for _, c in struck if a <= c <= b + 6])) for a, b in q.sets]
+        lock = lambda x, y: footlock(rig, x, y, con, q.sc, widen=np.maximum(np.maximum(sm(scr0), probe), wide), held=held, return_dbg=True, still=still)      # noqa: E731
         meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet
         for m in meets:
             for _ in range(4):
@@ -216,6 +217,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
             qc, hips = m.apply(qc, hips)
         qc, hips, feet, over = lock(qc, hips)
         qc = BH.clear_legs(rig, qc, hips, q.sc, feet)
+        for scr, c in q.hits:
+            if scr in M2:
+                qc = SC.step_round(rig, qc, hips, q.sc, feet, M2[scr], c)
         # ---- arms
         full = np.zeros(n)
         for a, b, _ in W:

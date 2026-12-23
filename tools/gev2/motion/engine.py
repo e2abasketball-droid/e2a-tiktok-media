@@ -206,9 +206,9 @@ def shrink(x, a):
     return np.sign(x) * np.maximum(np.abs(x) - a, 0)
 
 
-def stance_plan(con, balls, lows, n, fps=60, split=0.13):
+def stance_plan(con, balls, lows, n, fps=60, split=0.13, still=()):
     """stance runs per foot (list of [from, to)): tiny low hops are merged, long stances in which the body carried the raw foot
-    away are split by a real step (never both feet at the same time)"""
+    away are split by a real step (never both feet at the same time, never inside the frames `still` = [(from, to)] of a set screener)"""
     C = []
     for i in range(2):
         c = close_runs(con[:, i].any(1), 3, 4)
@@ -243,7 +243,8 @@ def stance_plan(con, balls, lows, n, fps=60, split=0.13):
                     continue
                 other = C[1 - i]
                 # the other foot must stand through the whole step
-                ok = np.array([other[max(0, x - 2):x + 14].all() for x in k])
+                free = lambda x: not any(x + 12 > u and x < v for u, v in still)            # noqa: E731
+                ok = np.array([other[max(0, x - 2):x + 14].all() and free(x) for x in k])
                 if not ok.any():
                     continue
                 score = trav - 0.04 * np.abs(k - 0.5 * (a0 + a1)) / max(L, 1)
@@ -252,7 +253,7 @@ def stance_plan(con, balls, lows, n, fps=60, split=0.13):
                 # the step happens when the captured foot travels, not at the start of the window that contains the travel
                 sp = np.linalg.norm(np.diff(b[x:min(x + w, n - 1) + 1, :2], axis=0), axis=1)
                 y = int(np.clip(round(x + (np.arange(len(sp)) * sp).sum() / max(sp.sum(), 1e-9) - 5.5), k[0], k[-1]))
-                if other[max(0, y - 2):y + 14].all():
+                if other[max(0, y - 2):y + 14].all() and free(y):
                     x = y
                 C[i][x:x + 12] = False
                 done = False
@@ -320,8 +321,9 @@ def straighten(qc, lim, k=0.65):
     return qc
 
 
-def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, iters=2, return_dbg=False):
-    """returns corrected qc, hips and the feet track (n, 2, 4). held: [(gather, release)] of a player who ends a dribble or catches on the run"""
+def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, iters=2, return_dbg=False, still=()):
+    """returns corrected qc, hips and the feet track (n, 2, 4). held: [(gather, release)] of a player who ends a dribble or catches on the run;
+    still: [(from, to)] frames of a screen he sets: no step"""
     n = len(qc)
     qc, hips = qc.copy(), hips.copy()
     P = fk(rig, qc, hips, sc)
@@ -331,7 +333,7 @@ def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, i
     FS = [Foot(rig, s, sc) for s in 'LR']
     balls = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.ball, (n, 3))) for F in FS]
     heels = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.heel, (n, 3))) for F in FS]
-    plan = stance_plan(con, balls, [np.minimum(b[:, 2], h[:, 2]) for b, h in zip(balls, heels)], n)
+    plan = stance_plan(con, balls, [np.minimum(b[:, 2], h[:, 2]) for b, h in zip(balls, heels)], n, still=still)
     for g, r in held:                         # two steps after the gather: a third foot that would land just before the ball is gone lands after it
         late = sorted((b, i, j) for i in range(2) for j, (b, e) in enumerate(plan[i]) if g < b <= r)[2:]
         for b, i, j in late[::-1]:

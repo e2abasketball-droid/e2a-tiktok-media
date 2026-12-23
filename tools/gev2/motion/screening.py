@@ -3,15 +3,16 @@ athletes (touch.py), the track of the play and the time of the contact; nothing 
 
 wide_base   one still moment of the screener: feet wider than the shoulders and level, toes and knees out, pelvis over them
 take_hit    the screener gives 3 cm and 4 degrees when the other man arrives, and holds
+step_round  the swinging leg of the defender passes beside the legs of the screener
 Meet        the defender: horizontal shift and lean, frame by frame, so that the skins touch (REST) from the contact for HOLD frames and never go deeper
-bar_arm     his near arm comes up on the screener, the other one is tucked in
+bar_arm     his near arm leads him past the screener, the other one is tucked in
 """
 import numpy as np
 
 from anim import BONES
 from behave import reach
 from engine import IX, Foot, fk, foot_quat, leg_ik
-from mx import axang, gauss, qmul, qz, smooth01, unit, yaw_of
+from mx import axang, gauss, qmul, qz, segdist, smooth01, unit, yaw_of
 from plan import FPS, HOLD, bump, dilate
 from touch import TRUNK, Skin, signed
 
@@ -114,7 +115,8 @@ class Meet:
 
     def apply(self, qc, hips):
         allow = np.interp(self.f, self.fr, self.s)                             # further in he would be inside the other man
-        sh = gauss(np.where(self.core, allow, np.minimum(np.where(allow > 0, allow * self.on, allow), allow))[:, None], 4)[:, 0]
+        sh = np.where(self.core, allow, np.minimum(np.where(allow > 0, allow * self.on, allow), allow))
+        sh = gauss(-dilate(-sh, 2)[:, None], 4)[:, 0]                          # the way back starts early enough
         self.sh = sh
         hips = hips.copy()
         hips[:, :2] += self.u * sh[:, None]
@@ -128,7 +130,7 @@ class Meet:
         """qc, hips = the body as it is now, with the last shift and lean in it"""
         up, low = self.gaps(qc, hips)
         d = np.minimum(up, low) - REST
-        d = np.where(d < 0, 1.8, 0.7) * d                                       # the shift is smoothed: a little air is better than one body inside the other
+        d = np.where(d < 0, 2.6, 0.7) * d                                       # the shift is smoothed: a little air is better than one body inside the other
         self.s = np.clip(np.where(self.core[self.fr], self.s, self.sh[self.fr]) + gain * d, -0.34, 0.34)       # outside the contact nothing may add up
         P = fk(self.rig, qc, hips, self.sc)
         v = P[:, IX['neck']] - P[:, IX['hips']]
@@ -149,6 +151,31 @@ class Meet:
         k = (self.fr >= self.c) & (self.fr <= self.c + HOLD)
         return dict(on=self.on_id, contact=round(self.c / FPS, 2), shift=round(float(np.abs(self.sh).max()), 3), lean=round(float(np.degrees(np.abs(self.th[k]).max())), 1),
                     trunk=[round(float(x), 3) for x in up[k]], legs=[round(float(x), 3) for x in low[k]])
+
+
+def step_round(rig, qc, hips, sc, feet, scr, c, gap=0.058):
+    """after the contact his swinging leg goes round the legs of the screener, not through them: the foot in the air makes a small arc away from him.
+    After the foot lock"""
+    n, s2 = len(qc), scr['q'].sc
+    f, qc = np.arange(n), qc.copy()
+    P2 = fk(scr['rig'], scr['qc'], scr['hips'], s2)
+    away = unit(gauss(unit(((hips - scr['hips']) * [1, 1, 0])), 4))
+    for _ in range(3):
+        for i, s in enumerate('LR'):
+            P = fk(rig, qc, hips, sc)
+            T, S, F = IX[f'thigh.{s}'], IX[f'shin.{s}'], IX[f'foot.{s}']
+            d = np.min([segdist(P[:, S], P[:, F], P2[:, IX[f'shin.{t}']], P2[:, IX[f'foot.{t}']]) for t in 'LR'], 0)
+            down = np.where(feet[:, i, 3] >= 0.5)[0]
+            far = np.min(np.abs(f[:, None] - down[None]), 1) if len(down) else np.full(n, 99)
+            need = np.clip(gap * (sc + s2) - d, 0, None) * (far > 0) * (f > c - 20) * (f < c + HOLD + 50)
+            w = gauss(dilate(need, 5)[:, None], 3)[:, 0] * smooth01(far / 4)
+            if w.max() < 0.005:
+                continue
+            l1, l2 = [float(np.linalg.norm(rig.head[a] - rig.head[b])) * sc for a, b in ((T, S), (S, F))]
+            (qt, qs), _, _ = leg_ik(qc[:, T], qc[:, S], P[:, T], P[:, S], P[:, F], P[:, F] + away * (1.5 * w)[:, None], l1, l2)
+            on = w > 1e-4
+            qc[on, T], qc[on, S] = qt[on], qs[on]
+    return qc
 
 
 def bar_arm(rig, qc, hips, sc, root, scr, c):
