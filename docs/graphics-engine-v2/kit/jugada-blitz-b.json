@@ -1,0 +1,59 @@
+{
+ "_": "Bloqueo directo central contra dos contra uno (blitz): pase al pivot en el tiro libre, ayuda de la esquina, triple solo.",
+ "name": "Dos al balón: juega el cuatro contra tres",
+ "id": "gev2-jugada-blitz-b",
+ "idea": "short-roll",
+ "teaches": "Dos al balón: cuatro contra tres. Busca al que sale a ayudar.",
+ "seconds": 8.5,
+ "possession": {"ball": "O1", "shotClock": 14},
+ "players": {
+  "O1": {"at": [-1.1, 9.5], "role": "Ball handler"},
+  "O2": {"at": [6.2, 6.4], "role": "Ball-side wing"},
+  "O3": {"at": [7.05, 1.3], "role": "Ball-side corner"},
+  "O4": {"at": [-7.1, 1.3], "role": "Weak-side corner, shoots"},
+  "O5": {"at": [-0.6, 5.3], "role": "Screener, then short roll"},
+  "X1": {"guards": "O1", "role": "On the ball"},
+  "X2": {"guards": "O2"},
+  "X3": {"guards": "O3"},
+  "X4": {"guards": "O4", "role": "Low man"},
+  "X5": {"guards": "O5", "at": [1.6, 5.9], "role": "Blitzes the ball"}
+ },
+ "defence": {"ball_screen": "blitz", "on_ball": "over", "help": "X4", "shade": {"X1": 0.35}, "braking": {"help": 5.6, "closeout": 4.6}, "recover": {"X4": 0.3}, "closeout": {"X4": 1.6}},
+ "actions": [
+  {"id": "walk", "who": "O1", "do": "dribble", "path": [[-0.5, 9.3]], "pace": 1.8},
+  {"id": "pnr", "who": "O5", "do": "screen", "on": "X1", "for": "O1", "near": [0.3, 8.1], "via": [[0.6, 6.6], [1.6, 7.8]], "exit": "roll", "leave": "use.shoulder+0.25"},
+  {"id": "use", "who": "O1", "do": "use", "screen": "pnr", "path": [[1.8, 8.7, 3.0], [3.4, 9.2]], "pace": 3.4},
+  {"id": "roll", "who": "O5", "do": "roll", "path": [[0.4, 6.9], [1.0, 5.8]], "pace": 3.8},
+  {"id": "lift2", "who": "O2", "do": "lift", "path": [[6.0, 7.6]], "pace": 2.6},
+  {"id": "pocket", "do": "pass", "from": "O1", "to": "O5", "style": "overhead", "arc": 3.3, "speed": 9.5},
+  {"id": "rise4", "who": "O4", "do": "lift", "path": [[-7.08, 2.3]], "pace": 2.1, "guess": 4.2},
+  {"id": "rise3", "who": "O3", "do": "lift", "path": [[7.02, 2.6]], "pace": 2.6},
+  {"id": "kick", "do": "pass", "from": "O5", "to": "O4", "style": "overhead", "arc": 3.0, "speed": 11.0, "guess": 4.9},
+  {"id": "shot", "who": "O4", "do": "shoot", "flight": 1.15}
+ ],
+ "timing": {"start": {"walk": 0.15, "pnr": 0.0, "use": "pnr.set+0.25", "roll": "use.shoulder+0.25", "lift2": "use.start+0.5", "pocket": "use.end-0.2", "rise4": "pocket.release+0.3", "rise3": "pocket.release+0.1", "kick": "max(pocket.catch+0.85, tag+1.1)", "shot": "kick.catch+0.55"}},
+ "moments": {"SCREEN": "pnr.set", "BLITZ": "pocket.release-0.3", "SHORT_ROLL": "pocket.catch", "HELP": "tag", "KICK": "kick.release", "SHOT": "shot.release"},
+ "checks": [
+  {"screen": "O5", "says": "el bloqueo es legal y toca al defensor"},
+  {"near": ["X1", "O1"], "at": "pocket.release", "max": 1.45, "says": "el defensor del base llega al balón"},
+  {"near": ["X5", "O1"], "at": "pocket.release", "max": 1.45, "says": "el segundo defensor llega al balón"},
+  {"who": "X4", "does": "tags", "says": "ayuda el defensor de la esquina"},
+  {"order": ["pnr.set", "pocket.release", "pocket.catch", "kick.release", "shot.release"], "says": "bloqueo, dos al balón, pase al pívot, ayuda, pase a la esquina, tiro"},
+  {"moves": ["O2", "O3", "O4"], "from": "use.start", "to": "kick.catch", "min": 0.9, "says": "los atacantes sin balón se mueven"},
+  {"near": ["X4", "O5"], "at": "kick.release", "max": 2.0, "says": "el que ayuda ha llegado al pívot"},
+  {"open": "O4", "at": "shot.release", "min": 2.0, "says": "el tirador de la esquina está solo"}
+ ],
+ "look": {"style": "tacticalPro", "kits": "e2a-blanco", "court": {"wood": "clearMaple"}},
+ "camera": {"profile": "tactical", "seconds": 11},
+ "effects": "auto",
+ "texts": {
+  "kicker": "Short roll",
+  "hook": ["Two on", "the ball?"],
+  "lines": [
+   {"at": "pocket.release-0.75", "text": "Two on the ball: 4 on 3."},
+   {"at": "pocket.catch", "text": "Who helps?"},
+   {"at": "kick.release", "text": "His man is open."}
+  ],
+  "closing": "Find the helper."
+ }
+}
