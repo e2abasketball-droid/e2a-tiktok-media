@@ -42,8 +42,9 @@ if (argv[0] === '--worker') {
   const browser = await openBrowser('chrome', {browserExecutable: HS, chromiumOptions});
   const common = {serveUrl: J.serveUrl, inputProps: J.props, puppeteerInstance: browser, browserExecutable: HS, chromiumOptions, timeoutInMilliseconds: 280000, logLevel: 'error'};
   const composition = await selectComposition({id: 'Gev2Edit', ...common}), {cancelSignal, cancel} = makeCancelSignal();
-  if (!pick || J.meta) fs.writeFileSync(path.join(J.dir, 'meta.json'), JSON.stringify({total: composition.durationInFrames, fps: composition.fps, width: composition.width, height: composition.height}));
+  if (!pick) fs.writeFileSync(path.join(J.dir, 'meta.json'), JSON.stringify({total: composition.durationInFrames, fps: composition.fps, width: composition.width, height: composition.height}));
   let n = 0, late = false, end = a - 1, t1 = Date.now();
+  if (pick && J.meta) fs.writeFileSync(path.join(J.dir, 'meta.json'), JSON.stringify({total: composition.durationInFrames, fps: composition.fps, width: composition.width, height: composition.height}));
   await renderFrames({composition, outputDir: null, imageFormat: J.frames, ...(J.frames === 'jpeg' ? {jpegQuality: 96} : {}), concurrency: 1, scale: J.scale, ...(pick ? {frames: pick} : {frameRange: [repeat < 0 ? a : repeat, Math.min(b, composition.durationInFrames - 1)]}), onStart: () => {}, onFrameUpdate: () => {}, cancelSignal,
     onFrameBuffer: (pic, f) => {
       if (late) return;

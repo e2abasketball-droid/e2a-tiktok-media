@@ -24,7 +24,7 @@ def main():
     p.add_argument('--width', type=int, default=2000, help='width of the sheet in px'), p.add_argument('--full', action='store_true', help='tier of the edit and full size'), p.add_argument('--keep')
     a = p.parse_args()
     E = json.load(open(a.edit))
-    E.pop('audio', None)        # pictures only: the sound files need not be in the bundle
+    E.pop('audio', None)  # pictures only: the exporter finishes the sound, the browser would look for the file in the bundle
     if not a.full:
         E['px'], E['tier'] = 0.5, 'DEVELOPMENT'
         for s in E['shots']:
