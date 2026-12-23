@@ -365,10 +365,11 @@ class Piece:
         self.number(floor, cam, time, s.helper if s.help else near, s.open_man, [g + b, ps], size=0.74, open='still')
         fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
         same = ch1['o'] == s.open_man
-        self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.1, ex - 0.1], size=0.66, n=n, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
-        self.number(floor, cam, time, ch2['d'], ch2['o'], [ex + 0.02, tick + 0.05], size=0.66, n=n + 1, room=True, **{'from': s.t_freeze})
+        self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.1, ex - 0.2], size=0.66, n=n, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
+        # there a moment before the ball leaves: the whole way can be read, then it runs
+        self.number(floor, cam, time, ch2['d'], ch2['o'], [ex - 0.22, tick + 0.05], size=0.66, n=n + 1, room=True, **{'from': s.t_freeze})
         secs = [tick - 0.05, go + 0.05]
-        side, = self.quiet(cam, time, secs, lambda r, t, side: seconds(s, r, t, s.shooter, 0.62, side), [(0,), (-30,), (30,), (-50,), (50,), (-90,), (90,)], 0.8)
+        side, = self.quiet(cam, time, secs, lambda r, t, side: seconds(s, r, t, s.shooter, 0.62, side), [(-90,), (90,), (-50,), (50,), (-30,), (30,), (0,)], 0.76)
         floor.append({'painter': 'contestClock', 'args': {'id': s.shooter, 'size': 0.62, 'side': side}, 'clip': secs, 'in': 0.1, 'out': 0.15})
         # light: a little under full so that white words read on the pale floor; the hall goes down when time stops, the graphics carry the picture; full light comes with the shot
         play, still = {'key': 0.8, 'rim': 0.95, 'hall': 0.85}, {'key': 0.45, 'rim': 0.8, 'hall': 0.5}
