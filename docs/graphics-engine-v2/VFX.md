@@ -89,6 +89,9 @@ Every effect says which floor keeps its light (`light` in the catalogue: the lan
 cheapest of a ring of candidates over seven moments of its life: never over a face or the ball, rather not on the shirt of somebody else (it looks like his name), inside x 56-1024, y 250-1500 of 1080 x 1920, away from other words. If no
 place is free the browser prints `gev2 label "X": n overlaps ...` (look for it in the render log).
 Numbers and words painted on the wood (`4.5 M`, `0.4 S`, the chain) have their size in metres and grow with the distance of the camera: also never under 34 px (`cap` in `floorLayer.ts`).
+A painter also knows how far a floor point is from the side of the picture (`c.across(p)`, -1 to 1): the words of the chain turn inwards at the edge. The seconds of `contestClock` stand below the ring or `side`
+degrees round it, clear of the ring at every size; a generator can look for the free place with the same formula and the real camera (`seconds`, `figure`, `quiet` in `tools/gev2/pieces/tactical.py`:
+no body in front, right limit 88 % in the lower half because of the app buttons).
 
 ## 6. The director's rules (all tested)
 1. One idea at a time; at most `max` overlays (the idea and the ring of the man with the ball).
@@ -134,8 +137,9 @@ Numbers and words painted on the wood (`4.5 M`, `0.4 S`, the chain) have their s
 - The lesson read from the play by default: gev2-spain told two screens and skipped the advantage. Default is now the general chain; a lesson is asked for by name (or `auto`).
 
 ## 11. Known weak points
-- `breakdownChain`: words now look for their own place beside the number (`wordSpots` in `place.ts`: no number, no other word, few lines under them; tested with four causes two metres
-  apart in three camera directions). A step at the very edge of the picture can still lose letters. The director does not choose this effect.
+- `breakdownChain`: words now look for their own place beside the number (`wordSpots` in `place.ts`: no number, no other word, no body in front, few lines under them, inside
+  the picture; tested with four causes two metres apart in three camera directions and with a step at the edge). A step whose number itself is outside the picture stays lost: the camera has to hold it. The
+  director does not choose this effect.
 - Decisions from corner to corner do not fit 9:16 from half court (players 8.6 % of the picture in gev2-rotation). What works: stop the time, travel round to the weak side while nothing
   moves, and look back along the pass: the open man stands large in front, the rim stays in the picture (`tools/gev2/pieces/tactical.py`).
 - No finished play has a `mismatch` event yet: the book shows the longest moment in which a guard has a big in front of him.
