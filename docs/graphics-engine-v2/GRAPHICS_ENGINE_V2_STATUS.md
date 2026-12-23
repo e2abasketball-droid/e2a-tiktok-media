@@ -35,7 +35,7 @@ que todavía trabajan; las rellena quien dirige la noche.
 | Comparación con el motor antiguo | mismas jugadas, segundos y cámaras en los dos motores: ocho hojas y un vídeo antes / ahora | sí | sí; cuerpos, balón, encuadre y contraste repetidos por otra persona, iguales | <!-- OLA3: compare --> en marcha | que la mire alguien de fuera | `COMPARISON.md` |
 | Piezas de muestra | SIGNATURE, CINEMATIC, TACTICAL, SHOWCASE | en marcha | en marcha | en marcha | <!-- OLA3: sig, cine, tac, show --> | carpeta `tools/gev2/pieces/` |
 
-**Pruebas automáticas** (05:05 UTC): Python 281 pasan, 1 se salta (`python3 -m pytest tools/tests -q -k gev2`, 128 s con la máquina ocupada); JavaScript 49 pasan (cámara 17, edición 15,
+**Pruebas automáticas** (05:29 UTC): Python 284 pasan, 1 se salta (`python3 -m pytest tools/tests -q -k gev2`, 95 s con la máquina ocupada); JavaScript 49 pasan (cámara 17, edición 15,
 efectos 11, jugadores 6; comandos en `GUIA_DE_USO.md` §5). `npx tsc --noEmit -p .` en `template/`: 0 errores. La colección completa del repositorio tiene un fallo **anterior** a este trabajo:
 `test_narrator.py::test_params_one_take_and_tags_only_on_change` (archivos sin tocar desde el 11 de diciembre).
 
@@ -45,11 +45,11 @@ Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C
 | # | Dónde | Defecto | Grav. | Quién |
 |---|---|---|---|---|
 | D01 | todas las zapatillas | tres líneas paralelas en el lateral: parecen una marca real | A | fix <!-- OLA3: la rama `gev2/w3-fix` tiene ya una zapatilla propia y las hojas de la guía rehechas; confirmar que está fusionada --> |
-| D02 | `gev2-spain` 2,37 s | mano de X1 dentro del tronco de O1 | A | bodies <!-- OLA3 --> |
-| D03 | `gev2-spain` 5,98 s | mano de X3 dentro de O5 en la finalización | A | bodies <!-- OLA3 --> |
+| D02 | `gev2-spain` 2,37 s | mano de X1 dentro del tronco de O1 | A | bodies: arreglado en `gev2/w3-bodies` (`d9df7ed`) <!-- OLA3: probado a las 05:32 unido a esta rama, sin FAIL en las cinco jugadas; borrar la fila al fusionar --> |
+| D03 | `gev2-spain` 5,98 s | mano de X3 dentro de O5 en la finalización | A | bodies: arreglado en `gev2/w3-bodies` (`d9df7ed`) <!-- OLA3: probado a las 05:32 unido a esta rama, sin FAIL en las cinco jugadas; borrar la fila al fusionar --> |
 | D04 | `gev2-spain` 1,95 s | dos zapatillas se tocan | C | bodies <!-- OLA3 --> |
-| D05 | `gev2-zone23` 5,38 s | mano de X3 dentro de O1 durante 0,28 s | A | bodies <!-- OLA3 --> |
-| D06 | defensor que choca con un bloqueo | al girar, su mano o su antebrazo cruza el tronco del bloqueador unos 0,1 s (hasta 17 cm). En el ejemplo del kit se evitó moviendo el sitio del bloqueo; queda un aviso: 10 cm, 0,05 s, a los 2,47 s | B | nadie: el arreglo de verdad está en `motion/behave.py` |
+| D05 | `gev2-zone23` 5,38 s | mano de X3 dentro de O1 durante 0,28 s | A | bodies: arreglado en `gev2/w3-bodies` (`d9df7ed`) <!-- OLA3: probado a las 05:32 unido a esta rama, sin FAIL en las cinco jugadas; borrar la fila al fusionar --> |
+| D06 | defensor que choca con un bloqueo | al girar, su mano o su antebrazo cruza el tronco del bloqueador unos 0,1 s (hasta 17 cm). En el ejemplo del kit se evitó moviendo el sitio del bloqueo; queda un aviso: 10 cm, 0,05 s, a los 2,47 s | B | bodies: su rama ya aparta manos y pies, no los muslos <!-- OLA3: la primera versión del ejemplo pasa de 3 FAIL a 1 (muslo, 11 cm, 0,08 s); la del kit sigue sin FAIL --> |
 | D07 | plano táctico | jugadores en el 55 % superior, madera vacía abajo | B | sig <!-- OLA3 --> |
 | D08 | grada | filas de muñecos iguales en cuanto no están desenfocadas | B | fix <!-- OLA3 --> |
 | D09 | finalizaciones | la bandeja usa la mano del motor antiguo, no la mano lejos del defensor; no hay mate | B | bodies <!-- OLA3 --> |
@@ -88,4 +88,4 @@ laboratorio no podían correr juntas; dos jugadas antiguas salían distintas al 
 | De dónde venimos | `BENCHMARK_RESULTS.md` |
 | Qué se probó y qué falló | `EXPERIMENT_LOG.md` (218 pruebas) |
 | Qué toca ahora | `ACTIVE_TASK_QUEUE.md` y `NEXT_ACTIONS.md` |
-| Cuerpos calculados | **fuera del repositorio**, `$GEV2_ANIM/<jugada>.anim.json`; se rehacen con `tools/gev2/bodies.py` en unos 8 s por jugada; las diez de referencia salen idénticas byte a byte (comprobado, 71 s) |
+| Cuerpos calculados | **fuera del repositorio**, `$GEV2_ANIM/<jugada>.anim.json`; se rehacen con `tools/gev2/bodies.py` en unos 8 s por jugada; con el mismo código salen idénticas byte a byte (comprobado en las diez de referencia, 71 s) |
