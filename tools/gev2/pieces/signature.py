@@ -40,7 +40,7 @@ from gev2.pieces.common import R, Play, clock_whole, keys, node, sound, write, w
 
 BEAT = 0.5
 FPS = 30
-SWEEP = 12   # frames of the gold sweep (read -> payoff): the moment time starts again
+SWEEP = 0    # frames of the gold sweep (read -> payoff). V2.1 cuts hard on the release (the sweep hid the ball leaving the hands), so no frame is shared and every later cut is on its beat again
 PACE = 2.0   # the closing card is drawn twice as fast as in a long film
 COVER = 0.45  # seconds the navy card needs to rise over the last picture; the logo draws itself during that time, so there is never an empty frame
 
@@ -52,8 +52,8 @@ PIECE = {
         'read': 'The big is stuck.\nThe roller is free.', 'replay': 'The big never sees it.', 'closing': 'Screen the big, too.',
         # the read of this play is one pass. The corner has a chance too (0.29 against 0.43), but with him in the picture everybody is small (14 % of the height instead of 22 %)
         'options': ['pass O5'],
-        # the basket stays over the play, the ball goes to the right and comes back to the rim; the second angle and the replay look from the other side
-        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -80}, 'read': {'yaw': -8}, 'payoff': {'yaw': -30}, 'second': {'yaw': 155}, 'replay': {'yaw': 84}},
+        # V2.1: the camera of the read goes to the side of the run (every body in its own column), the finish is seen from the side of the jump, the second angle shows face and ring (camera line, round 1)
+        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -80}, 'read': {'yaw': [-38, -32], 'pitch': [58, 66], 'fov': [32, 36], 'rim': False, 'points': [], 'read': 1.5}, 'payoff': {'yaw': [-74, -58], 'pitch': [82, 88], 'read': 1.6}, 'second': {'yaw': [100, 118], 'read': 1.6}, 'replay': {'yaw': 84}},
     },
 }
 # default lines: what a coach says about this kind of event
@@ -135,7 +135,7 @@ def build(pid):
     key = p.special()                                        # the contact the play is named after, if there is one
     make = p.made                                            # the ball in the net, as baked
     ball, hero = d['players'][0], end['from']                # who reads, who finishes
-    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': None, 'cause1': say(a), 'cause2': say(b), 'read': f"{GAVE[b['type']]}\n{OPEN[p.option_name(d)]} is open.", 'replay': say(key) if key else 'Again: the finish.', 'closing': p.gev2.get('target', 'Read it. Then play it.'), 'cam': {}, **row_of(pid)}
+    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': None, 'cause1': say(a), 'cause2': say(b), 'read': f"{GAVE[b['type']]}\n{OPEN[p.option_name(d)]} is open.", 'replay': say(key) if key else 'Again: the finish.', 'closing': target if len(target := p.gev2.get('target', '')) in range(1, 45) else 'Read it. Then play it.', 'cam': {}, **row_of(pid)}
     pair = lambda e: [e['players'][1], e['players'][0]] if e['type'] == 'screen_impact' else [e['players'][0], e['players'][1]]
     options, receivers = p.options(d)                        # what he can really do, and who has to be in the picture for it
     if row.get('options'):                                   # chosen by a person
@@ -195,7 +195,7 @@ def build(pid):
     # 5b a dunk once more from the floor behind the basket: his face, his hands, the net; the ball goes through on the beat
     other = {'after': False, 'allow': ['line', 'flight', 'contact', 'angle']}
     if dunk:
-        shot('second', 1.4, keys((0, make - 0.30), (0.7, make), (1.4, make + 0.22)), 'under', {'ids': [hero], 'key': make, **other}, 'the finish from under the basket', focus=[{'at': 0, 'on': hero, 'aperture': 0.05, 'range': 4}])
+        shot('second', 1.5, keys((0, make - 0.20), (0.5, make), (1.5, make + 0.40)), 'under', {'ids': [hero], 'key': make, **other}, 'the finish from under the basket', focus=[{'at': 0, 'on': hero, 'aperture': 0.05, 'range': 4}])
     # 6 again from the other side: the screen that made it, or the finish when the play has no screen
     back = {**other, 'safe': {**LOW, 't': 0.1}}
     if key:

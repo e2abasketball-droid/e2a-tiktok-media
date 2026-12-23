@@ -25,6 +25,11 @@ def play_at(time, clip):
     return time[-1][1]
 
 
+def layer(E, kind):
+    """the first layer of a kind: the REPLAY marks came before the words in V2.1"""
+    return next(x for x in E['layers'] if x['type'] == kind)
+
+
 class Recipe(unittest.TestCase):
     def each(self):
         return [(pid, *build(pid)) for pid in IDS]
@@ -45,6 +50,19 @@ class Recipe(unittest.TestCase):
             self.assertAlmostEqual(start[4] + clip + E['audio'][0]['from'], 16.0, 2, 'the make falls on the climax of the music')
             for s in S[:-1]:                                                        # time never runs backwards inside a shot
                 self.assertTrue(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(s['time'], s['time'][1:])), (pid, s['time']))
+
+    def test_what_is_shown_again_says_so(self):
+        """V2.1: the second angle and the replay carry the REPLAY mark from their first to their last frames"""
+        for pid, E, _ in self.each():
+            at, again = 0.0, []
+            for s in E['shots']:
+                if s.get('cam', {}).get('beat') in ('second', 'replay'):
+                    again.append((at, at + s['duration']))
+                at += s['duration']
+            marks = [(x['t0'], x['t1']) for x in E['layers'] if x['type'] == 'replay']
+            self.assertEqual(len(marks), len(again), pid)
+            for (a, b), (c, d) in zip(marks, again):
+                self.assertTrue(c <= a <= c + 0.1 and d - 0.2 <= b <= d, (pid, a, b, c, d))
 
     def test_the_clock_never_runs_back_at_a_cut(self):
         """three jurors saw the same jump twice across a cut. Only the finish from below and the replay show something again"""
@@ -130,8 +148,8 @@ class Recipe(unittest.TestCase):
 
     def test_words(self):
         for pid, E, p in self.each():
-            cues = E['layers'][0]['args']['cues']
-            card = E['layers'][1]
+            cues = layer(E, 'subtitles')['args']['cues']
+            card = layer(E, 'closing')
             for c in cues:
                 n = len(c['text'].replace('\n', ' '))
                 self.assertLessEqual(c['text'].count('\n'), 1)
@@ -160,7 +178,7 @@ class Recipe(unittest.TestCase):
             for why, name in zip(('', 'overhead pass'), names):
                 d = {'players': ['O1'], 't0': 0, 'geometry': {'taken': 'pass O2', 'options': [{'option': 'pass O2', 'why': why}]}}
                 self.assertEqual(p.option_name(d), name, spot)
-        line = {pid: E['layers'][0]['args']['cues'] for pid, E, _ in self.each()}
+        line = {pid: layer(E, 'subtitles')['args']['cues'] for pid, E, _ in self.each()}
         self.assertTrue(any(c['text'] == 'The help has come.\nThe corner is open.' for c in line['gev2-hammer']))
 
     def test_a_flat_pass_is_not_drawn_like_a_lob(self):
