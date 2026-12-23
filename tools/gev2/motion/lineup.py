@@ -49,8 +49,8 @@ CAST = {
     'X1': ('77_02', 0.4, 0.78, True, 'hang', 0.4, 3.9, 0.155, 11, -7, 2.4, 32),
 }
 # media day: place (x, + = left in the picture; y in front of 6.4), body turned, first look at (s) of the group picture, yaw of his own camera (deg), where he looks before (deg, + = his left)
-MEDIA = {'O1': (1.36, 0.0, 12, 0.45, 22, -34), 'O2': (0.68, -0.16, 5, 0.85, -20, 36), 'O3': (0.02, 0.0, 0, 0.65, 16, -36), 'O4': (-0.64, -0.16, -4, 1.10, -22, 30), 'O5': (-1.38, 0.0, -10, 0.95, 18, -32)}
-MEDIA_CAM, MEDIA_GROUP, MEDIA_T = (4.9, 1.30), (0.0, 7.6, 1.25), (3.0, 4.4)            # portrait camera: metres, height; group camera: x, metres, height; end of the group picture, heads turn to the own camera
+MEDIA = {'O1': (1.08, 0.0, 12, 0.45, 22, -34), 'O2': (0.53, -0.30, 5, 0.85, -20, 36), 'O3': (0.04, 0.06, 0, 0.65, 16, -36), 'O4': (-0.45, -0.30, -4, 1.10, -22, 30), 'O5': (-1.06, 0.0, -10, 0.95, 18, -32)}
+MEDIA_CAM, MEDIA_GROUP, MEDIA_T = (4.9, 1.30), (0.0, 6.6, 1.25), (3.0, 4.4)            # portrait camera: metres, height; group camera: x, metres, height; end of the group picture, heads turn to the own camera
 ROLES = {'1': 'Point guard', '2': 'Shooting guard', '3': 'Small forward', '4': 'Power forward', '5': 'Center'}
 FRONT = 6.4            # y of the front man: the basket stands behind the group
 

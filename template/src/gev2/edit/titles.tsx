@@ -57,7 +57,7 @@ const Chapter: React.FC<LayerProps> = ({a, c}) => {
   const out = leave(c), S = TYPE.chapter * c.u, h = S * (a.sub ? 1.72 : 1.0), y = a.y !== undefined ? a.y * c.H : c.safe.y0 + 8 * c.u;
   return (
     <>
-      <Scrim side="top" k={go(c.since, 0, 0.35) * c.k * 0.8} size={0.38} />
+      <Scrim side="top" k={go(c.since, 0, 0.35) * c.k * (a.scrim ?? 0.8)} size={0.38} />
       <div style={abs(c.safe.x0, y, {display: 'flex', alignItems: 'flex-start', gap: 22 * c.u})}>
         <Rise k={go(c.since, 0.08, DUR.in)} out={out} size={h * 1.04} color={INK.goldLight}>{a.n ?? '01'}</Rise>
         <div style={{width: LINE.hair * c.u, height: h, marginTop: h * 0.04, background: INK.gold, transform: `scaleY(${out > 0 ? 1 - out : go(c.since, 0, 0.45, 'io')})`, transformOrigin: out > 0 ? 'top' : 'bottom'}} />

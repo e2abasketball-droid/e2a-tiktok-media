@@ -41,7 +41,8 @@ CHAPTERS = [('players', 'Players', 'signatureV2', [(['O2'], 'start')]),
             ('camera', 'Camera', 'signatureV2', [(['O1', 'O4'], 'start'), (['O4'], 'dump.release')]),
             ('read', 'Explanation', 'signatureV2', [(['O1', 'O4', 'O5'], 'start'), (['O5'], 'LOB')])]
 
-BOARDS = ('spain-wide', 'court')                   # chapters where the new hall has letters behind the word: a shade under it (the old hall has none)
+BOARDS = ('spain-wide', 'court', 'materials')      # chapters where the new picture has letters or skin behind the word: a shade under it
+CORNER = ('court', 'camera')                       # chapters whose old picture has the basket in the corner of the logo: the logo comes with the new picture
 
 
 def essential(pid, who):
@@ -94,9 +95,10 @@ def build(music=True):
             layers.append({'type': 'shade', 't0': s(mid), 't1': s(at + BAR2), 'args': {'k': 0.85}})
         layers += [word('Before', at, mid), word('Now', mid + 3, at + BAR2 - 1, gold=True)]
         at += BAR2
-    # logo: not over the basket of the old picture in `camera`, and not in the last chapter, where its place belongs to the label of the corner player
-    c = [n for n, *_ in CHAPTERS].index('camera')
-    layers += [{'type': 'mark', 't0': s(a), 't1': s(b), 'args': {'y': 0.148}} for a, b in ((START, c * BAR2), (c * BAR2 + START + SWEEP // 2, (c + 1) * BAR2))]
+    # logo: from the first new picture on; not over the basket of an old picture (CORNER) and not in the last chapter, where its place belongs to the label of the corner player
+    names = [n for n, *_ in CHAPTERS]
+    c, off = names.index('camera'), [names.index(n) for n in CORNER]
+    layers += [{'type': 'mark', 't0': s(a), 't1': s(b), 'args': {'y': 0.148}} for a, b in zip([START, *[i * BAR2 + START + SWEEP // 2 for i in off]], [*[i * BAR2 for i in off], (len(names) - 1) * BAR2])]
     E = {'format': 'reel', 'fps': 30, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': cuts, 'layers': layers}
     if music:       # 122 bpm, a chapter = 8 beats. Beats 9 to 24 are played twice, so the climax of the track (beat 36, 17.73 s) falls on the change of the chapter `camera`
         beat = lambda n: 0.03 + n * 60 / 122      # noqa: E731

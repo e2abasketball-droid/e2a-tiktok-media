@@ -72,11 +72,12 @@ const Player: React.FC<LayerProps> = ({a, c}) => {
 };
 /** LINEUP {items: [{id, role?, line?, at}], y?, num?: false} : one card for several players. The card stays where the eye is; `at` = the cut to this player (seconds of the layer): the words of
  *  the one before leave WITH his picture, the new ones rise when the new picture stands. num: false = no number on the card (it stands in the picture already); px = size of the words (66);
- *  scrim: false = no shade behind them; ink: 'navy' in an item = dark words on a light picture */
+ *  scrim: false = no shade behind them; ink: 'navy' in an item = dark words on a light picture; stack: true = one word of the role per line (narrow: stays beside the player) */
 const Lineup: React.FC<LayerProps> = ({a, c}) => {
   const L = a.items as {id: string; role?: string; line?: string; at: number}[], i = Math.max(0, L.reduce((q, x, n) => (c.since >= x.at - 1e-6 ? n : q), 0)), k = go(c.since - (i ? L[i].at : 0), i ? 0.03 : 0.1, 0.24), out = leave(c);
   const S = (a.size ?? 200) * c.u, R1 = (a.px ?? 66) * c.u, R2 = R1 * 0.94, dark = (L[i] as {ink?: string}).ink === 'navy', y = a.y !== undefined ? a.y * c.H : c.safe.y1 - S, num = (x: {id: string}) => c.shot.num(x.id), role = (x: {id: string; role?: string}) => (x.role ?? ROLE[x.id.replace(/\D/g, '')] ?? '').toUpperCase();
-  const nw = Math.max(...L.map((x) => antonWidth(num(x)))) * S, rw = Math.max(...L.map((x) => antonWidth(role(x)))) * R1;
+  const rows = (x: {id: string; role?: string}) => (a.stack ? role(x).split(' ') : [role(x)]), most = Math.max(...L.map((x) => rows(x).length));
+  const nw = Math.max(...L.map((x) => antonWidth(num(x)))) * S, rw = Math.max(...L.flatMap((x) => rows(x).map((w) => antonWidth(w)))) * R1;
   const roll = (h: number, w: number, draw: (x: (typeof L)[number]) => React.ReactNode) => (
     <div style={{position: 'relative', overflow: 'hidden', height: h, width: w}}>
       <div style={{position: 'absolute', left: 0, top: 0, transform: `translateY(${((1 - k) - out) * 104}%)`}}>{draw(L[i])}</div>
@@ -88,7 +89,7 @@ const Lineup: React.FC<LayerProps> = ({a, c}) => {
       <div style={abs(c.safe.x0, y, {display: 'flex', alignItems: 'flex-end', gap: 26 * c.u})}>
         {a.num === false ? null : roll(S, nw + 8 * c.u, (x) => <div style={anton(S)}>{num(x)}</div>)}
         <div style={{paddingBottom: S * 0.04}}>
-          {roll(R1 * 1.04, rw + 12 * c.u, (x) => <div style={dark ? {...anton(R1), color: INK.navy, textShadow: 'none'} : anton(R1)}>{role(x)}</div>)}
+          {roll(R1 * 1.04 * most, rw + 12 * c.u, (x) => <div style={{...anton(R1), lineHeight: 1.04, paddingTop: R1 * 1.04 * (most - rows(x).length), ...(dark ? {color: INK.navy, textShadow: 'none'} : {})}}>{rows(x).map((w) => <div key={w}>{w}</div>)}</div>)}
           <Thread k={go(c.since, 0.1, 0.5, 'io')} out={out} w={rw} h={LINE.hair * c.u} style={{margin: `${12 * c.u}px 0 ${10 * c.u}px`}} />
           {L.some((x) => x.line) ? roll(R2 * 1.04, rw + 12 * c.u, (x) => <div style={{...anton(R2), color: INK.goldLight}}>{x.line ?? ''}</div>) : null}
         </div>
@@ -102,7 +103,7 @@ const Heights: React.FC<LayerProps> = ({a, c}) => {
   return (
     <>
       {L.map((x, i) => {
-        const p = c.shot.px(c.shot.at(x.id, x.z)), k = go(c.since, i * 0.07, 0.35), w = 104 * c.u;
+        const p = c.shot.px(c.shot.at(x.id, x.z)), k = go(c.since, i * 0.07, 0.35), w = antonWidth(x.text) * S + 14 * c.u;
         return (
           <div key={x.id} style={abs(p.x - w / 2, p.y - S * 1.5, {width: w, textAlign: 'center'})}>
             <div style={{overflow: 'hidden', height: S * 1.06}}><div style={{...anton(S), transform: `translateY(${((1 - k) + out) * 104}%)`}}>{x.text}</div></div>
