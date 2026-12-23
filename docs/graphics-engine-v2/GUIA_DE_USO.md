@@ -106,10 +106,11 @@ Las dos correcciones se han comprobado con figuras sencillas y con los controles
 node scripts/gev2-export.mjs edit.json final.mp4 --preset reel --serve $B --step 14               # antes: una de cada 14 imágenes, para mirar una hoja; después --step 2 (medio borrador); lo dibujado se aprovecha
 node scripts/gev2-export.mjs edit.json final.mp4 --preset reel --serve $B                        # tiktok, shorts, learn (16:9), square (4:5), master (ProRes)
 ```
-Un reel de 40 s son 1.200 fotogramas a 1,1 a 2,4 s: entre 22 y 48 minutos de máquina. Se puede parar y seguir. El sonido se añade en el campo `audio` del montaje (archivos que ya existen; se ajusta solo a -14 LUFS).
+Tiempo real de los prototipos, de principio a fin y con otros programas en marcha: Tactical Pro (20 s) 17 minutos; Signature V2 (18 s) 22 minutos. A ese ritmo, un reel de 40 s son 35 a 50 minutos de máquina.
+Se puede parar y seguir, y si cambias el montaje solo se repiten los fotogramas afectados. Si cambias los **cuerpos** (otro `anim`), borra tú los fotogramas de `final.mp4.frames/`: el exportador no lo nota.
+El sonido se añade en el campo `audio` del montaje (archivos que ya existen; se ajusta solo a -14 LUFS).
 La voz sigue el proceso de siempre (Nathaniel, una sola toma, controles de narración): este motor no genera voz ni música.
-**No se ha hecho a tamaño completo para esta guía**: la exportación final la hace la dirección después de la revisión.
-<!-- OLA3: tiempo real de la primera exportación a tamaño completo -->
+El control se repite sobre el archivo terminado: `python3 ../tools/gev2/qc/run.py --spec edit.json --video final.mp4 --out qc` (unos 12 s) y `python3 ../tools/gev2/flash.py final.mp4`.
 
 ## 2. Elegir el aspecto
 | Quiero | Estilo | Sala y suelo | Cuidado |
@@ -170,6 +171,8 @@ Un gesto claro, un balón visible, una frase de dos a cuatro palabras. El títul
 | Títulos, transiciones, exportación | `template/src/gev2/edit/`, `template/scripts/gev2-export.mjs` | `EDIT.md` |
 | Portadas con luz real, archivos para otros programas | `tools/gev2/cycles/` | `CYCLES.md` |
 | Control de calidad | `tools/gev2/qc/run.py` | `CAMERA.md` |
+| Comparar con el motor antiguo | `tools/gev2/compare.py` (imágenes), `tools/gev2/compare_numbers.py` (cifras) | `COMPARISON.md` |
+| Jurado a ciegas | `tools/gev2/jury.py`, instrucciones en `kit/jurado.md` | `BENCHMARK_RESULTS.md` §2b |
 | Recetas con nombre | `docs/graphics-engine-v2/kit/`, `tools/gev2/kit.py` | esta |
 | Piezas de la noche | `tools/gev2/pieces/` | apartado 8 |
 | Licencias de lo que no es nuestro | - | `LICENSES.md` |
