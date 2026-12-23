@@ -610,7 +610,7 @@ def story_pass(S, r):
     out = [
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
         ball_and_feet(S, man, side, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
-        face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it'),
+        face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it', body=1.3),
         face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
         read(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] - 0.15)], text=[(17, 20.8, 'Beat the first man.')]),
         dr,
