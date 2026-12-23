@@ -409,7 +409,7 @@ def main():
     if a.srt and f.cues:
         with open(a.srt, 'w') as h:
             h.write(srt(f.cues))
-    print(f"{a.out}: {f.cut['end'] / FPS:.2f} s, {len(f.shots)} shots; " + ', '.join(f"{r['key']} {b.shot['t0']:.2f} / {b.make:.2f}" for r, b in zip(f.R, f.B)) + ' (release / in the net, play seconds)')
+    print(f"{a.out}: {sum(s['duration'] for s in e['shots']):.2f} s, {len(e['shots'])} shots; " + ', '.join(f"{r['key']} {b.shot['t0']:.2f} / {b.make:.2f}" for r, b in zip(f.R, f.B)) + ' (release / in the net, play seconds)')
 
 
 if __name__ == '__main__':
