@@ -115,7 +115,7 @@ def build(pid):
     near = ('screenDetail', {'ids': pair(b), 'key': b['t0'], 'safe': {**LOW, 't': 0.19}}) if hit else ('elevated', {'ids': p.close([p.holder(b['t0']), *pair(b)], b['t0'] + 0.3), 'rim': True, 'yaw': [-60, 60], 'pitch': [60, 70], 'fov': [34, 40], 'safe': LOW, **writes_at(b)})
     shot('cause2', 2.0, slow_b, *near, b['text'], [mark(b, [0.5, 2.0])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.08 if hit else 0.05, 'range': 3 if hit else 9}])
     # 4 the read: time stands still, his real options, one locks
-    shot('read', hold, keys((0, r0), (run, freeze), (hold - 0.36, freeze), (hold, ps['t0'] - 0.012)), 'elevated', {'ids': [ball, *receivers], 'rim': True, 'yaw': [-75, 75], 'pitch': [58, 68], 'fov': [36, 42], 'safe': {'b': 0.3}}, d['text'],
+    shot('read', hold, keys((0, r0), (run, freeze), (hold - 0.36, freeze), (hold, ps['t0'] - 0.012)), 'elevated', {'ids': [ball, *receivers], 'rim': True, 'yaw': [-75, 75], 'pitch': [58, 68], 'fov': [36, 42], 'safe': {'b': 0.32}}, d['text'],
          [{'effect': 'decisionTree', 'event': d['id'], 'geometry': {'options': options}, 'clip': [run, hold - 0.12], 'frozen': True, 'on': ['decisionTree', 'passArc'], 'args': {'lock': 2.0 - run}, 'light': pair(b) if hit else pair(b)[:1]}], focus=[{'at': 0, 'on': 'target', 'aperture': 0.04, 'range': 12}])
     # 5 the payoff: pass and finish, only the ball draws
     shot('payoff', after, keys((0, ps['t0'] - 0.05), *([(half + (ps['t1'] - ps['t0']) / (make - ps['t0']) * pay, ps['t1'])] if ps is not end else []), (half + pay, make), (after, make + 0.2)), 'sideline', {'ids': [hero], 'yaw': [-75, 75], 'like': {'yaw': 0, 'k': 0}, 'pitch': [76, 82], 'calm': 0.9}, f'{hero} finishes',

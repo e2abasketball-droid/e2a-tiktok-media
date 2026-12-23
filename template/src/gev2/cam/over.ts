@@ -8,7 +8,7 @@ import {aspectOf, camOf} from './previs.ts';
 import type {ShotLite} from './previs.ts';
 
 type Cue = {t0: number; t1: number; text: string};
-export type Over = {words: {text: string; x: number; y: number; w: number; h: number; role: string}[]; arcs: {p: ([number, number] | null)[]; taken: boolean; k: number}[]; cue?: string};
+export type Over = {words: {text: string; x: number; y: number; w: number; h: number; role: string}[]; arcs: {p: ([number, number] | null)[]; taken: boolean; k: number}[]; /** rings around feet, on the floor */ rings: {p: ([number, number] | null)[]; role: string}[]; cue?: string};
 const FACE = 0.1, ABOVE = 0.15, GLYPH = 0.52;          // m over the joint of the head, m over the middle of the face, width of an Anton letter in heights
 const ease = (u: number) => 1 - (1 - clamp(u, 0, 1)) ** 3;
 
@@ -36,10 +36,12 @@ export const overOf = (x: ShotLite): ((clip: number) => Over) => {
     }
     done.push({it: {...it, clip: [a, b]}, w, h, pl: it.kind === 'floor' || it.dx !== undefined || it.dy !== undefined ? {dx: it.kind === 'floor' ? 0 : it.dx ?? 0, dy: it.kind === 'floor' ? 0 : it.dy ?? 0, at: it.kind === 'floor' ? 'feet' : it.at ?? 'head', cost: 0, hits: 0, out: 0} : placeLabel(L, w + 10, h + 26, safe)});
   }
-  const arcs = ((S.fx ?? []) as any[]).filter((q) => q.fx === 'passArc');
+  const arcs = ((S.fx ?? []) as any[]).filter((q) => q.fx === 'passArc'), marks = ((S.floor ?? []) as any[]).filter((q) => q.painter === 'playerRing' || q.painter === 'decisionTree');
   return (c) => {
     const {t, P} = at(c), spot = (v: any, z: number): V3 => { if (v === 'rim') return [0, 1.575, 3.05]; const f = foot(v, t); return [f[0], f[1], Array.isArray(v) ? v[2] ?? z : z]; };
+    const circle = (on: any, r: number, role: string) => { const f = foot(on, t); return {role, p: Array.from({length: 33}, (_, i) => { const u = (i / 32) * 2 * Math.PI, z = P([f[0] + r * Math.cos(u), f[1] + r * Math.sin(u), 0]); return z.d > 0.25 ? [z.x / W, z.y / H] as [number, number] : null; })}; };
     return {
+      rings: marks.filter((q) => c >= (q.clip?.[0] ?? 0) && c <= (q.clip?.[1] ?? 1e9)).flatMap((q) => (q.painter === 'playerRing' ? (q.args.ids ?? []).map((id: string) => circle(id, 0.62, 'attack')) : [circle(q.args.from, 0.62, 'attack'), ...q.args.options.flatMap((o: any, i: number) => (o.to === 'rim' ? [] : [circle(o.to, 0.5, i === q.args.taken ? 'attack' : 'space')]))])),
       words: done.filter((o) => c >= o.it.clip[0] && c <= o.it.clip[1]).map((o) => { const s = P(o.pl.at === 'head' ? tip(o.it.on, t) : foot(o.it.on, t)); return {text: o.it.text, x: (s.x + o.pl.dx) / W, y: (s.y + o.pl.dy) / H, w: o.w / W, h: o.h / H, role: o.it.role ?? 'attack'}; }),
       arcs: arcs.filter((q) => c > (q.clip?.[0] ?? 0) + (q.args.delay ?? 0) && c < (q.clip?.[1] ?? 1e9)).map((q) => {
         const g = q.args, s = c - (q.clip?.[0] ?? 0), p = spot(g.from, 1.5), e = spot(g.to, g.z1 ?? 1.7), top = Math.max(p[2], e[2]) + (g.peak ?? 0.9 + 0.12 * Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2])), m: V3 = [(p[0] + e[0]) / 2, (p[1] + e[1]) / 2, top], on = ease((s - (g.delay ?? 0)) / 0.42), lock = g.lock === undefined || s > g.lock + 0.15;

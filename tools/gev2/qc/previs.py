@@ -65,6 +65,9 @@ def draw(f, W, H, ss=2, label=True):
     if len(f['ballShadow']) > 2:
         d.polygon([P(p) for p in f['ballShadow']], fill=(104, 78, 52))
 
+    for q in (f.get('over') or {}).get('rings', []):
+        path(q['p'], RULE.get(q['role'], (255, 255, 255)), 2.4)
+
     def hoop():
         path(f['post'], (58, 76, 118), 5)
         if len(f['board']) > 2:
