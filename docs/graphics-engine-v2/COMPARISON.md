@@ -66,7 +66,7 @@ Limits, so that nobody reads more into the numbers than they say:
 | crushed pixels | 0.0 % | 0.5 %, at most 1.9 % | **old**, small | same |
 | blown pixels | 0.0 % | 0.0 % | same | same |
 | **Cost** | | | | |
-| rendering, moving pictures 1080x1920 | 1.5 to 2.8 s/frame (four plates, load 5 to 9) | 1.1 to 2.4 s/frame (load 3 to 12) | about the same | log of `compare.py plates`; RENDER_CORE.md, table of the tiers. `N cost` measures both in one go |
+| rendering, the same 14 moving pictures 1080x1920, one job directly after the other (load 3 to 4) | 1.13 s/frame, 20 s with the start | 1.25 s/frame, 25 s with the start | **old**, a little | `N cost` |
 | rendering, 31 still pictures of the sheets out of five plays, start included | 52 s | 82 s | **old** | `compare.py old-cells` / `new-cells` with an empty `cells/` folder |
 | work before the first picture, one play | none | 10 s for bodies and ball, 3 to 8 s for the bundle | **old** | `time python3 tools/gev2/bodies.py gev2-spain --out DIR --jobs 1`, `scripts/gev2-bundle.sh` |
 | files in `public` | 22 MB | 31 MB, and 2.0 to 2.4 MB per play | **old** | `du -sh template/public/players3d template/public/gev2` |
@@ -92,8 +92,8 @@ Limits, so that nobody reads more into the numbers than they say:
   screen and leave the ball outside (hammer 84 %, Spain 52 % of the shot). The shot before and after must say where the ball is.
 - **Its plan is a draft.** In the finish of the Spain play the scorer is half behind a defender and two players stand large in front of him (sheet camera, first row). The
   check says nothing, because all four count as players who matter. A person has to look at every automatic shot.
-- **Rendering is not cheaper.** A moving frame costs about the same in both. The start of the new engine is heavier, because every play is a world to load: 31 single pictures from five plays
-  took 82 s against 52 s.
+- **Rendering is not cheaper.** A moving frame costs about a tenth more (1.25 against 1.13 s). The start is heavier, because every play is a world to load: 31 single pictures from five plays
+  took 82 s against 52 s. On the busy machine both needed up to 2.8 s per frame.
 - **Preparation.** The old engine works out the bodies while it renders: one play file is enough. The new one needs the baked motion first (`tools/gev2/bodies.py`,
   2.0 to 2.4 MB per play) and a fresh bundle when anything in `public` changes. A play that is edited and not baked again shows the old movement.
 - **More to look after**: 31 MB in `template/public/gev2`, a motion library made from the CMU database, bodies made from MakeHuman, Blender to build the athletes
