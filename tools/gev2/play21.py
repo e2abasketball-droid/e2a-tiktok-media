@@ -6,7 +6,7 @@
   --until play|bodies|edit|film    stop after that step          --final      film in full quality (default --draft: half size, quick look)
   --option NAME                    a second option of the file   --force      calculate again although nothing has changed
   --bundle DIR                     finished bundle to render from; it must hold the bodies of this play (default: made in <out>/bundle)
-  --export "--range 0-89"          more options for the exporter (scripts/gev2-export.mjs), for example only the first three seconds
+  --export "--range 0-89"          more options for the exporter (scripts/gev2-export.mjs), for example only the first three seconds (a piece is not judged)
 
 play     the file is read and checked, scenario engine (offence as written, defence simulated), rules of the game, gate of the engine, events of the play
 bodies   whole bodies, hands and ball (tools/gev2/bodies.py)
@@ -500,6 +500,8 @@ class Run:
         self.sh(['node', 'scripts/gev2-export.mjs', self.edit, self.film, '--preset', 'reel' if self.a.final else 'draft', '--serve', b, '--budget', '50', *shlex.split(self.a.export)])            # short turns at the lock: others wait too
         if not self.film.exists():
             raise Fault('La exportación ha terminado sin película; mira log.txt.')
+        if '--range' in self.a.export:                                            # seconds of a piece do not match the seconds of the edit
+            return f'{self.film} ({self.film.stat().st_size / 1e6:.1f} MB), solo un trozo: los jueces de la imagen necesitan la película entera'
         q = self.judges('qc-film', self.film)
         return f'{self.film} ({self.film.stat().st_size / 1e6:.1f} MB), jueces {q["verdict"]}'
 

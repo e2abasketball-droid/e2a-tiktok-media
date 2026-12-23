@@ -110,3 +110,22 @@ def test_second_option_keeps_the_first_part():
 def test_seconds_of_the_film():
     slots = [(0.0, {'time': [[0, 1.0], [2, 2.0]], 'duration': 2}), (2.0, {'time': [[0, 2.0], [1, 3.0]], 'duration': 1})]
     assert P.Run.seconds(slots, 1.5) == pytest.approx(1.0) and P.Run.seconds(slots, 2.5) == pytest.approx(2.5) and P.Run.seconds(slots, 9) is None
+
+
+@pytest.mark.parametrize('extra,judged', [('', True), ('--range 0-44', False)])
+def test_a_piece_of_the_film_is_not_judged_as_the_whole_film(tmp_path, monkeypatch, extra, judged):
+    """the exporter is replaced here (no browser in the tests): what is checked is the order of the last step"""
+    class A:
+        out, force, final, bundle, export = str(tmp_path), False, False, None, extra
+    r = P.Run(ONE, P.read(ONE), A)
+    calls = []
+
+    def sh(cmd, **k):
+        calls.append([str(c) for c in cmd])
+        if 'scripts/gev2-export.mjs' in calls[-1]:
+            r.film.write_bytes(b'0' * 10)
+    monkeypatch.setattr(r, 'sh', sh)
+    monkeypatch.setattr(r, 'judges', lambda name, film: calls.append(['judges', str(film)]) or {'verdict': 'PASS'})
+    text = r.make_film()
+    assert [c[1] for c in calls[:2]] == ['scripts/gev2-bundle.sh', 'scripts/gev2-export.mjs'] and calls[1][5:7] == ['draft', '--serve']
+    assert (calls[-1][0] == 'judges') == judged and ('solo un trozo' in text) != judged
