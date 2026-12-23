@@ -215,6 +215,53 @@ def palms_back(A):
     return worst
 
 
+GO_WITH = 0.6          # share of the speed of the arriving ball that the palms have at the meeting (they give; V2.1: none)
+GIVE = 10              # frames before a catch in which the palms take the speed the ball will have in them (V2.1: 0, the hand met the ball with 4 to 6 m/s between them)
+
+
+def catch_give(A, frames=GIVE):
+    """a ball that is caught does not appear in the hands: over the last `frames` frames before the catch each palm that will touch it goes on a curve that
+    ends where it meets the ball, moving with GO_WITH of the ball's speed (the hands give with it); a hand that the ball would reach
+    earlier on that curve keeps its way.
+    The palm never enters the ball on the way.
+    Returns {'pid@frame': largest move in cm}"""
+    from gev2.ball.common import HOLD, arm_ik, hands, hermite, refresh_arm_morphs
+    n, X, f, out = A.n, A.ball.pos, A.fps, {}
+    if frames <= 1:
+        return out
+    st, owner = expand(A.ball.state_rle, n), expand(A.ball.holder_rle, n)
+    touch = expand(((A.extra or {}).get('ball') or {}).get('touch') or [[0, '']], n)
+    for c in range(frames + 2, n - 2):
+        if st[c] != 'reception' or st[c - 1] == 'reception' or owner[c] is None:
+            continue
+        pid, moved = owner[c], False
+        for s in 'LR':
+            if s not in (touch[c] or ''):
+                continue
+            h = hands(A, pid)[s]
+            k0 = c - frames
+            q = np.arange(k0, c + 1)
+            v0, v1 = h.palm[k0] - h.palm[k0 - 1], (X[c] - X[c - 1]) * GO_WITH
+            path = hermite(h.palm[k0], v0, h.palm[c], v1, float(frames), (q - k0).astype(float))      # the palm arrives going with the ball
+            L = np.linalg.norm(path - X[q], axis=1)
+            if (L[:-1] < HOLD - 0.002).any():                         # the ball would reach this palm before the catch: that hand stays as it was (not solved yet)
+                out[f'{pid}.{s}@{c}'] = 'kept'
+                continue
+            d = path - X[q]
+            L = np.linalg.norm(d, axis=1)
+            path = np.where((L < HOLD)[:, None], X[q] + d / np.maximum(L, 1e-9)[:, None] * HOLD, path)       # never into the ball
+            tgt = np.full((n, 3), np.nan)
+            tgt[q] = path
+            w = np.zeros(n)
+            w[q] = 1.0
+            arm_ik(A, pid, s, tgt, h.n, w, cw=np.zeros(n))
+            out[f'{pid}.{s}@{c}'] = round(100 * float(np.linalg.norm(path - h.palm[q], axis=1).max()), 1)
+            moved = True
+        if moved:
+            refresh_arm_morphs(A, pid)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--play', required=True)
@@ -226,10 +273,11 @@ def main():
         play = json.load(f)
     high = keep_high(A, play)
     back = palms_back(A)
+    give = catch_give(A)
     for pid, w in hand_weights(A, play).items():
         A.players[pid].hands = w
     A.save(a.out or a.anim)
-    print('hands', A.play, '%d players' % len(A.players), 'palms back on the ball %.1f cm' % (100 * back), *(['ball kept high', high] if high else []), '->', a.out or a.anim)
+    print('hands', A.play, '%d players' % len(A.players), 'palms back on the ball %.1f cm' % (100 * back), 'catch give %s' % give, *(['ball kept high', high] if high else []), '->', a.out or a.anim)
 
 
 if __name__ == '__main__':
