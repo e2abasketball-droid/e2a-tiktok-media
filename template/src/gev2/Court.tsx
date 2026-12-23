@@ -45,7 +45,7 @@ export type CourtCfg = {
   /** projection gain: emitted light and how much the floor darkens under the graphics */
   proj?: {gain?: number; under?: number; /** 0 = light on the floor, 1 = paint on it (needed on light floors, where light has no contrast) */ ink?: number};
   reflect?: number;
-  /** varnish: lobe = roughness of the lamp sheen (0.05 gloss, 0.12 satin, 0.2 matt), sheen = its strength, mirror = share of the mirror image */
+  /** varnish: lobe = roughness of the lamp sheen (0.05 gloss, 0.075 satin, 0.12 to 0.2 matt), sheen = its strength, mirror = share of the mirror image */
   varnish?: {lobe?: number; sheen?: number; mirror?: number};
   /** lines glow (emissive), for the dark glass floors; grid = luminous 1 m measuring grid */
   lineGlow?: number; grid?: number;
