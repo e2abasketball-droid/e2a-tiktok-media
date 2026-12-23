@@ -154,6 +154,9 @@ in every frame: a wrong name or a missing event is found before the machine rend
 | `master` | format of the piece | ProRes 422 HQ from PNG frames (.mov) | PCM 24 bit |
 | `draft` | format of the piece, half size | tier DEVELOPMENT, crf 21 | AAC 160 |
 
+Cost measured on the 4-core machine without a GPU (`PRODUCTION`, `px` 0.5): 0.8 s per frame of a shot, 2.7 s per frame inside a transition (two scenes are drawn and mixed), about
+11 to 18 s for every start of the browser and 7 s when a new hall enters. A closing card over `"still": "navy"` costs almost nothing.
+
 The exporter renders frames in segments, each under its own short hold of the render lock (`--budget` seconds at most, the rest queues again), and encodes once at the end: there is no join in the stream. The first frame of
 a segment repeats the last one of the segment before; both are compared and the PSNR is written to `out.mp4.report.json` with frames, size, bit rate and loudness.
 It can be started again after a stop (frames that exist are kept); after a change of the edit or of the bundle it refuses to mix old and new pictures: delete `out.mp4.frames`, or `--keep`. Sound: stems placed and faded, one fixed gain to -14 LUFS, true-peak limiter at -1 dBTP
