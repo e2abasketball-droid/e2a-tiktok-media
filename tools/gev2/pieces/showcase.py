@@ -178,7 +178,7 @@ def ending():
     F.shot('end', 108, 112, play=wedge, time=[(108, 3.4), (112, 5.4)], cam=Look(['O1:core', 'O2:core', 'X1:core'], yaw=(5, -3), pitch=88, fov=44, tall=0.44, wide=0.80, at=(0.5, 0.72), push=(0.98, 1.10), low=0.16), style='signatureV2',
            house=[{'at': 0, **lit}, {'at': 3.88, **lit}, {'at': 4.0, **dark}],
            judge=note('intro', 'the ten players, the name', ''))
-    F.layer('closing', 109, None, line='Graphics Engine V2', ground=False, w=0.5, y=0.25, pace=1.25)
+    F.layer('closing', 109, None, line='Graphics Engine V2', ground=False, w=0.46, y=0.24, pace=1.25)          # the words end 2 % above the heads
 
 
 def words():
