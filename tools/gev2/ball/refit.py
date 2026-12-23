@@ -39,6 +39,34 @@ def gsm(x, s):
     return np.stack([np.convolve(p[:, i], g, 'valid') for i in range(x.shape[1])], 1)
 
 
+def dilate(x, k):
+    p = np.pad(x, k, mode='edge')
+    return np.max(np.stack([p[i:i + len(x)] for i in range(2 * k + 1)]), 0)
+
+
+def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(None), passes=3):
+    """moves a ball track out of body capsules, smoothly in time (the push starts before and ends after the contact)"""
+    b = b.copy()
+    for _ in range(passes):
+        worst = 0.0
+        for name, a, c, rad in caps:
+            if not name.startswith(tuple(parts)):
+                continue
+            a, c = a[idx], c[idx]
+            ab = c - a
+            u = np.clip(dot(b - a, ab) / np.maximum(dot(ab, ab), 1e-9), 0, 1)
+            d = b - (a + ab * u[:, None])
+            need = np.maximum(0, rad + R + margin - np.linalg.norm(d, axis=1))
+            if need.max() < 1e-4:
+                continue
+            worst = max(worst, float(need.max()))
+            amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.5)[:, 0], need)
+            b = b + gsm(norm(d), 1.0) * amp[:, None]
+        if worst < 1e-3:
+            break
+    return b
+
+
 class Refit:
     def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, strict=False, arms=True):
         self.A, self.play, self.fps, self.n = A, play, A.fps, A.n
@@ -83,20 +111,7 @@ class Refit:
         alt = np.where(two[:, None], mid, self.track(pid, side) if side else h['R'].hold())
         w = smooth((0.075 - np.minimum(gap['L'], gap['R'])) / 0.03)[:, None]
         b = gsm(self.b0 * w + alt * (1 - w), 0.6)
-        # keep the held ball out of the holder's own trunk, head and thighs
-        for _ in range(3):
-            push = np.zeros_like(b)
-            for name, a, c, rad in self.caps(pid):
-                if name[:5] not in ('trunk', 'head', 'thigh'):
-                    continue
-                ab = c - a
-                u = np.clip(dot(b - a, ab) / np.maximum(dot(ab, ab), 1e-9), 0, 1)
-                d = b - (a + ab * u[:, None])
-                L = np.linalg.norm(d, axis=1)
-                push += norm(d) * np.maximum(0, rad + R + 0.012 - L)[:, None]
-            if np.abs(push).max() < 1e-3:
-                break
-            b = b + np.maximum(gsm(np.abs(push), 2.0), np.abs(push)) * np.sign(push)
+        b = push_out(b, self.caps(pid))    # never inside the holder's own trunk, head or thighs
         self.base_cache[key] = b
         return b
 
@@ -191,9 +206,12 @@ class Refit:
                 sides = self.sides(pid, floors, w)
                 tr = {s: self.track(pid, s) for s in 'LR'}
                 rt = self.frame(pid)[1]
-                legs = [c for c in self.caps(pid) if c[0][:4] in ('thig', 'shin', 'foot')]
+                i0, i1 = int(w[0] * fps), int(w[1] * fps) + 1
+                hip = self.A.players[pid].hips
+                near = [k for k in self.team if k == pid or np.linalg.norm((self.A.players[k].hips - hip)[i0:i1, :2], axis=1).min() < 1.4]
+                legs = [c for k in near for c in self.caps(k) if c[0][:4] in ('thig', 'shin', 'foot')]
                 mid = int(0.5 * (w[0] + w[1]) * fps)
-                d = D.Dribble(tr, fps, w[0], w[1], floors, sides, legs, limit=0.09, out={'R': rt[mid], 'L': -rt[mid]})
+                d = D.Dribble(tr, fps, w[0], w[1], floors, sides, legs, limit=0.08, leg_limit=self.dw, out={'R': rt[mid], 'L': -rt[mid]})
                 p['bounces'] += d.bounces
                 p['win'] = w
                 self.rep['dribbles'].append({'player': pid, 'window': [round(x, 3) for x in w], 'rhythm': src, 'bounces': d.report(), 'notes': d.notes})
@@ -315,9 +333,9 @@ class Refit:
         q.update(flight=f, pos=f.pos, base1=b, sh=sh)
 
     # ------------------------------------------------------------------ assemble the ball path
-    def control(self, t, base, a, b):
+    def control(self, t, base, a, b, cycle=False):
         """ball in the hands on [a.t, b.t]; a / b = None or (time, position, velocity, stroke time)"""
-        if a is not None and b is not None and b[0] - a[0] < 0.36:
+        if cycle and b[0] - a[0] < 0.36:
             return hermite(a[1], a[2], b[1], b[2], b[0] - a[0], t - a[0])
         p = self.base_at(base, t)
         L = (b[0] if b else 1e9) - (a[0] if a else -1e9)
@@ -362,7 +380,7 @@ class Refit:
                     side = b.s0 if b is not None else (bs[-1].s1 if bs else None)
                     z = (b.tp, b.P, b.vel_push, 0.16) if b is not None else end
                     if m.any():
-                        X[m] = self.control(t[m], self.held(pid, side), a, z)
+                        X[m] = push_out(self.control(t[m], self.held(pid, side), a, z, k > 0 and b is not None), self.caps(pid), margin=0.004, idx=np.where(m)[0])
                         mark(m, 'controlled', pid)
                         touch[m] = side if (k and b is not None) else 'auto' + (side or '')
                     if b is not None:

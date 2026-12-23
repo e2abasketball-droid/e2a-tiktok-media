@@ -135,7 +135,8 @@ class Dribble:
     tracks: {'L': (n,3), 'R': (n,3)} ball-centre track of each hand; floors: floor contact times; sides: list of (push hand,
     receiving hand) per bounce; legs: capsules of legs and feet"""
 
-    def __init__(self, tracks, fps, t0, t1, floors, sides, legs=(), limit=0.08, kappa=KAPPA, out=None, e_goal=E_FLOOR, kinds=None):
+    def __init__(self, tracks, fps, t0, t1, floors, sides, legs=(), limit=0.08, kappa=KAPPA, out=None, e_goal=E_FLOOR, kinds=None, leg_limit=None):
+        leg_limit = leg_limit or limit
         self.fps, self.t0, self.t1 = fps, t0, t1
         self.tracks = tracks
         self.bounces, self.notes = [], []
@@ -147,20 +148,33 @@ class Dribble:
             sol = solve_bounce(tracks[s0], tracks[s1], fps, tf, per, e_goal, kappa, limit, lo, t1)
             kd = kinds[k] if kinds else ('dribble' if s0 == s1 else 'crossover')
             b = make_bounce(tracks[s0], tracks[s1], fps, tf, sol, s0, s1, kappa, kind=kd)
-            sh, g0 = np.zeros(3), None
-            for _ in range(4):
-                push, g = leg_shift(b, legs, fps, out=None if out is None or s0 != s1 else out[s0]) if legs else (np.zeros(3), 9.0)
-                g0 = g if g0 is None else g0
-                if np.linalg.norm(push) < 1e-4:
-                    break
-                sh = sh + push
-                L = np.linalg.norm(sh)
-                sh = sh * min(1.0, limit / max(L, 1e-9))
-                b = make_bounce(tracks[s0], tracks[s1], fps, tf, sol, s0, s1, kappa, sh, kd)
             b.leg_gap = leg_shift(b, legs, fps)[1] if legs else None
+            if legs and b.leg_gap < 0.02:
+                b = self.clear_legs(b, (tracks[s0], tracks[s1], fps, tf, sol, s0, s1, kappa), kd, legs, leg_limit)
             if b.leg_gap is not None and b.leg_gap < 0:
                 self.notes.append(f'bounce at {tf:.2f} s: ball {-b.leg_gap * 100:.1f} cm into a leg')
             self.bounces.append(b)
+
+    def clear_legs(self, b, args, kd, legs, limit, want=0.02):
+        """smallest sideways / forward move of the hand (release and catch together) that takes the ball path clear of every leg,
+        foot and nearby body part; if none is clear, the one that leaves most room"""
+        fps = self.fps
+        t = np.linspace(b.tp, b.tc, 19)
+        near = [(lerp_at(a, t * fps), lerp_at(c, t * fps), rad) for _, a, c, rad in legs]
+        P0 = b.pos(t)
+        near = [q for q in near if (seg_dist(P0, q[0], q[1])[0] - q[2] - R).min() < limit + want]
+        best = (-9.0, 9.0, np.zeros(3))
+        for r in np.arange(0.0, limit + 1e-6, 0.02):
+            for th in np.arange(0, 2 * np.pi, np.pi / 8) if r > 0 else (0.0,):
+                sh = np.array([np.cos(th), np.sin(th), 0.0]) * r
+                g = min(float((seg_dist(P0 + sh, x, y)[0] - rad - R).min()) for x, y, rad in near)
+                if min(g, want) > best[0] + 1e-4:
+                    best = (min(g, want), r, sh)
+            if best[0] >= want - 1e-6:
+                break
+        b = make_bounce(*args[:3], args[3], args[4], args[5], args[6], args[7], best[2], kd)
+        b.leg_gap = leg_shift(b, legs, fps)[1]
+        return b
 
     def touching(self, t):
         """hand(s) on the ball at time t: 'L', 'R' or None"""
