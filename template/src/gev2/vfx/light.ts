@@ -132,6 +132,34 @@ export const floorText = (g: G, text: string, x: number, y: number, size: number
   g.fillText(text, 0, 4);
   g.restore();
 };
+/** a measured figure on the wood: 7.3 m, 0.4 s. Figures in cells of equal width (a running number neither trembles nor changes its width), the unit small and lower case, as it is
+ *  written. size = cap height of the figures in metres, the middle of the whole at x, y. FIGURE = widths in em of Anton, for a generator that looks for a free place */
+export const FIGURE = {cell: 0.505, dot: 0.235, gap: 0.09, unit: 0.62, em: 1 / 0.86};
+export const floorFigure = (g: G, value: string, unit: string, x: number, y: number, size: number, color: string, yaw: number, ink = 0) => {
+  const E = 100 * FIGURE.em, cells = [...value].map((ch) => (/\d/.test(ch) ? FIGURE.cell : FIGURE.dot) * E);
+  g.save();
+  g.translate(x, y);
+  g.rotate((yaw * Math.PI) / 180 + Math.PI);
+  g.scale(size / 100, -size / 100);
+  g.textBaseline = 'alphabetic';
+  g.lineJoin = 'round';
+  g.letterSpacing = '0px';
+  const big = `400 ${E}px Anton, Impact, sans-serif`, small = `400 ${E * FIGURE.unit}px Anton, Impact, sans-serif`;
+  g.font = small;
+  const uw = unit ? g.measureText(unit).width : 0, W = cells.reduce((s, w) => s + w, 0) + (unit ? FIGURE.gap * E + uw : 0), A = g.globalAlpha;
+  const each = (f: (text: string, x: number) => void) => {
+    let p = -W / 2;
+    g.font = big;
+    g.textAlign = 'center';
+    [...value].forEach((ch, i) => { f(ch, p + cells[i] / 2); p += cells[i]; });
+    if (unit) { g.font = small; g.textAlign = 'left'; f(unit, p + FIGURE.gap * E); }
+  };
+  if (ink < 0.5) for (const [w, a] of [[70, 0.05], [58, 0.08], [46, 0.11], [34, 0.16], [24, 0.3], [15, 0.75]]) { g.lineWidth = w; g.globalAlpha = A * a; g.strokeStyle = '#000000'; each((t, q) => g.strokeText(t, q, 50)); }
+  g.globalAlpha = A;
+  g.fillStyle = color;
+  each((t, q) => g.fillText(t, q, 50));
+  g.restore();
+};
 /** numbered node: disc of light with a dark figure */
 export const badge = (g: G, n: string, x: number, y: number, r: number, color: string, yaw: number, ink = 0) => {
   pool(g, x, y, r * 2.4, ink < 0.5 ? '#000000' : color, 0.5 * (1 - ink) + 0.12 * ink);
