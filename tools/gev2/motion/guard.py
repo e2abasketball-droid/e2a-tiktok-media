@@ -242,7 +242,15 @@ def paths(play, tr, n, hits=(), sets=None, own=None):
             out[k] = closeout_path(out[k], f0, f1, arr)
     for e in play['ball']:
         if e['type'] == 'pass' and e.get('style') != 'handoff' and e['from'] in out:
-            out[e['from']] = plant_pass(out[e['from']], int(round(e['t0'] * FPS)))
+            k = e['from']
+            x = plant_pass(out[k], int(round(e['t0'] * FPS)))
+            for o in out:                               # earlier on his way he must not come nearer to anybody than the play says
+                if o != k:
+                    v = x - out[o]
+                    need = np.clip(np.minimum(np.linalg.norm(out[k] - out[o], axis=1), 0.95) - np.linalg.norm(v, axis=1), 0, 0.14)
+                    if need.max() > 0.01:
+                        x = x + unit(gauss(unit(v), 7)) * gauss(dilate(need, 5)[:, None], 6)
+            out[k] = x
     keep = {k: [] for k in tr}                          # frames at which somebody has to be exactly where the play says
     for e in play['ball']:
         for who, t in ((e.get('from'), 't0'), (e.get('to'), 't1'), (e.get('player'), 't0'), (e.get('player'), 't1')):
