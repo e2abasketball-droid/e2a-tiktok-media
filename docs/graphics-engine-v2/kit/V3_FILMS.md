@@ -62,6 +62,13 @@ python3 tools/gev2/pieces/v3_stills.py all --out /tmp/gev3/films/stills [--draft
 - `sheet_movement_{feet,hands,still_open}.jpg`: `tools/gev2/follow.py --vs` strips from the comparison edit (every 0.2 s; upper row V2.1, lower V3.0).
   The frames are drawn into `compare/move_{v21,v3}.frames` (step 6), so this needs `v3_compare.py edit` first.
 
-## 4. Cost (measured on this machine, 23 Dec, four engineers sharing the lock)
-See the table in the round-2 report of the films line (EXPERIMENT_LOG_V3_FILMS.md). Rule of thumb from the measured holds: PRODUCTION 1080x1920 costs
-1.3 s/frame on a quiet machine (BRIEF) and 4.4–7.8 s/frame under tonight's load; one browser start ≈ 10–15 s per hold.
+## 4. Cost (measured 23 Dec on this machine)
+| job | frames | measured | estimate quiet machine | estimate 4 workers on the lock |
+|---|---|---|---|---|
+| comparison, both sides + style F | 2 x 1240 + 60 = 2540 | full size, 12 contiguous frames: V3 close-up 1.49, V3 wide 1.97, V2.1 wide 1.84 s/frame (+ ~9 s browser start per hold); draft step 14: 23-24 min per side under load | ≈ 85 min + 3 min assembly | 3.5-4.5 h: start it first |
+| showcase | 1182 | draft step 14 (85 frames): 5.5 min, 2.8-3.9 s/frame | ≈ 40 min | ≈ 2 h |
+| stills + sheets | 12 + 12 + 6 + 62 | draft: 13 min under load | ≈ 10 min | ≈ 30 min |
+
+Run the three jobs one after the other (never two exports at the same time: they only queue on the lock). The exporter resumes where it stopped.
+Outputs: `<out>/E2A_GRAPHICS_ENGINE_V21_VS_V3_COMPARISON.mp4`, the showcase path given on the command line, `<out>/stills/*.jpg` and `<out>/sheet_*.jpg`.
+Checked in the drafts: same instant and framing on both halves of all 16 scenes; showcase audio -14.0 LUFS, -1.5 dBTP, no sound effects.
