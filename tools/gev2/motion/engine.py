@@ -364,7 +364,8 @@ def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, i
         leg = (np.linalg.norm(rig.head[rig.index[f'shin.{s}']] - rig.head[rig.index[f'thigh.{s}']]) + np.linalg.norm(rig.head[fi_] - rig.head[rig.index[f'shin.{s}']])) * sc
 
         def apart(b, e, bpt, Q):
-            """shift of this stance that keeps its sole clear of the other planted foot"""
+            """shift of this stance that keeps its sole clear of the other planted foot (further where a step was added: both feet are down for longer, the shins too)"""
+            room = (0.105 if soft is None or not soft[b:e].any() else 0.17) * sc
             if not LK:
                 return np.zeros(3)
             k = np.arange(b, e)
@@ -376,13 +377,13 @@ def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, i
             o0, o1 = LK[0][0][k], LK[0][1][k]
             d = np.where(m, segdist(h * [1, 1, 0], tp * [1, 1, 0], o1 * [1, 1, 0], o0 * [1, 1, 0]), 9.0)
             x = int(np.argmin(d))
-            if d[x] > 0.105 * sc:
+            if d[x] > room:
                 return np.zeros(3)
             v = (0.5 * (h[x] + tp[x]) - 0.5 * (o0[x] + o1[x])) * [1, 1, 0]
             y = yaw_of(qc[k[x]:k[x] + 1, 0])[0]
             side = np.array([-np.sin(y), np.cos(y), 0.0]) * (1 if s == 'L' else -1)
             u = unit(unit(v) + 0.6 * side) if np.linalg.norm(v) > 0.03 else side
-            return u * (0.105 * sc - d[x])
+            return u * (room - d[x])
 
         def lock(b, e, shift=0.0):
             k = np.arange(b, e)

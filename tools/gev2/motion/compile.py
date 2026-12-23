@@ -243,6 +243,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
             if kind == 'pass' and style != 'handoff' and 8 < f0 < n - 24 and not any(a <= f0 < b for a, b, _ in W):
                 qc = plant_hit(rig, qc, hips, q.sc, feet, f0 - 6, 12, longest=1)
         qc, q.eased = GR.ease_swings(rig, qc, hips, q.sc, feet, planned)
+        if q.steps or q.eased:
+            qc = BH.clear_legs(rig, qc, hips, q.sc, feet)
         # ---- arms
         full = np.zeros(n)
         for a, b, _ in W:

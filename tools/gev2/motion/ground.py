@@ -10,11 +10,12 @@ from mx import gauss, qconj, qmul, qrot, rotvec, smooth01
 WALK = 1.8                   # m/s: slower than this he walks
 BOTH, SWING = 4, 11          # frames in which both feet are down in a walk; the shortest step
 ROUNDS = 6
+SINK = 0.09                  # m: the pelvis comes down at most this much to reach a foot
 
 
 def flight(v):
     """longest gap between two steps (frames) at the speed v (m/s)"""
-    return 0 if v < WALK else float(np.interp(v, (WALK, 3.2, 5.0), (1, 8, 9)))
+    return 0 if v < WALK else float(np.interp(v, (WALK, 2.4, 3.2), (2, 8, 11)))
 
 
 def raw_feet(rig, qc, hips, sc):
@@ -33,13 +34,13 @@ def raw_feet(rig, qc, hips, sc):
     return out
 
 
-def missed(R, con, a, b, v, last, sc):
+def missed(R, a, b, v, last, sc, slow=0.62, near=0.50):
     """a stance inside [a, b) that the captured contacts lost: a foot that hardly moves while the body passes over it. The foot that does not carry him at a comes first.
     Returns (foot, from, to) or None"""
     best = None
     for i in (0, 1):
         r = R[i]
-        ok = (r['v'] < max(1.3, 0.62 * v)) & (r['d'] < 0.50 * sc)
+        ok = (r['v'] < max(1.3, slow * v)) & (r['d'] < near * sc)
         ok[:max(0, a - 2)] = False
         ok[b:] = False
         for x, y in runs(ok):
@@ -65,27 +66,29 @@ def swing_of(sup, i, a, b):
     return e, s
 
 
-def bridge(sup, feet, a, b, room):
-    """[(foot, from, to, on)]: the smallest change of the two swings around the gap [a, b) that leaves at most `room` frames without a foot (0 = BOTH frames with both)"""
+def bridges(sup, feet, a, b, room):
+    """[[(foot, from, to, on)]]: the small changes of the two swings around the gap [a, b) that leave at most `room` frames without a foot (0 = BOTH frames with both)"""
     n = len(sup)
     E, S = zip(*(swing_of(sup, i, a, b) for i in (0, 1)))
     way = [np.linalg.norm(feet[S[i], i, :2] - feet[E[i] - 1, i, :2]) if E[i] > 0 and S[i] < n else 9.0 for i in (0, 1)]
-    i = int(np.argmin(way))
-    if way[i] < 0.075 and room == 0 or way[i] < 0.04:                      # it comes down where it left: it stays there
-        return [(i, E[i], S[i], True)]
+    out = [[(i, E[i], S[i], True)] for i in (0, 1) if S[i] - E[i] <= 30 and way[i] < (0.075 if room == 0 else 0.04)]                 # it comes down where it left: it stays there
     j = int(np.argmax(E))                                                  # the foot he stood on last
     k = 1 - j
     lap = BOTH if room == 0 else -room
-    if S[k] <= S[j]:                                                       # a step: the front foot comes down earlier, the back foot leaves later
+    if S[k] <= S[j]:                                                       # a step: the front foot comes down earlier, the back foot leaves later, or one of the two
         t1 = int(np.clip(round(0.5 * (a + b) - 0.5 * lap), min(E[k] + SWING, b), b))
         t2 = int(np.clip(t1 + lap, a, max(a, S[j] - SWING)))
-        return [(k, t1, S[k], True), (j, E[j], t2, True)]
-    if a - BOTH - E[k] >= SWING:                                           # a quick step inside a slow one: the slow foot is down before
-        return [(k, a - BOTH, S[k], True)]
+        out.append([(k, t1, S[k], True), (j, E[j], t2, True)])
+        if S[j] - SWING >= b + min(lap, 0):
+            out.append([(j, E[j], b + min(lap, 0), True)])
+        if E[k] + SWING <= a - min(lap, 0):
+            out.append([(k, a - min(lap, 0), S[k], True)])
+        return out
+    t = a - BOTH                                                           # a quick step inside a slow one: the slow foot is down before
+    if t - E[k] >= SWING and S[k] - t <= 24:
+        out.append([(k, t, S[k], True)])
     t = b + BOTH                                                           # or it leaves afterwards
-    out = [(k, E[k], t, True)]
-    if S[k] < t + SWING:
-        out.append((k, S[k], min(n, t + SWING), False))
+    out.append([(k, E[k], t, True)] + ([(k, S[k], min(n, t + SWING), False)] if S[k] < t + SWING else []))
     return out
 
 
@@ -96,7 +99,7 @@ def reach(R, i, x, y, spot):
     ank = np.append(spot, 0.0) + r['ank'][m] + [0, 0, 0.0]
     dxy = np.linalg.norm((r['hip'][m] - ank)[:, :2], axis=1)
     top = ank[:, 2] + np.sqrt(np.maximum((0.975 * r['leg'])**2 - np.minimum(dxy, 0.9 * r['leg'])**2, 1e-6))
-    return np.clip(r['hip'][m, 2] - top, 0, 0.17)
+    return np.maximum(r['hip'][m, 2] - top, 0)
 
 
 def ground(rig, qc, hips, con, sc, speed, lock, soft, planned=()):
@@ -107,7 +110,7 @@ def ground(rig, qc, hips, con, sc, speed, lock, soft, planned=()):
     free = np.zeros(n, bool)
     for a, b in planned:
         free[max(0, a):max(0, b)] = True
-    log = []
+    log, tried, low = [], set(), hips[:, 2] - SINK
     for it in range(ROUNDS):
         feet = lock(qc, hips, con)[2]
         sup = feet[:, :, 3] > 0.5
@@ -119,8 +122,11 @@ def ground(rig, qc, hips, con, sc, speed, lock, soft, planned=()):
             if b - a <= max(room, 1) or a == 0 or b >= n:
                 continue
             last = int(np.argmax([swing_of(sup, i, a, b)[0] for i in (0, 1)]))
-            new = missed(R, con, a, b, v, last, sc) if b - a >= 12 else None
+            new = missed(R, a, b, v, last, sc) if b - a >= 12 and (a, b, 0) not in tried else None
+            if not new and b - a >= 20 and (a, b, 0) not in tried:         # so long that any slow phase of a foot is better than none
+                new = missed(R, a, b, v, last, sc, 0.95, 0.60)
             if new:
+                tried.add((a, b, 0))
                 i, x, y = new
                 con[x:y, i, 1], con[x:y, i, 0] = True, R[i]['flat'][x:y]
                 soft[x:y, i] = 2
@@ -128,21 +134,34 @@ def ground(rig, qc, hips, con, sc, speed, lock, soft, planned=()):
                 down[x:y] = np.maximum(down[x:y], reach(R, i, x, y, spot))
                 log.append((round(a / 60, 2), round(b / 60, 2), round(v, 1), 'step', 'LR'[i], x, y))
             else:
-                for i, x, y, on in bridge(sup, feet, a, b, room):
+                plans = []
+                for plan in bridges(sup, feet, a, b, room):
+                    need = 0.0
+                    for i, x, y, on in plan:
+                        if on and y > x:
+                            spot = feet[x - 1, i, :2] if x > 0 and sup[x - 1, i] else feet[min(y, n - 1), i, :2]
+                            need = max(need, float(reach(R, i, x, y, spot).max()))
+                    plans.append((need + 0.001 * sum(max(0, y - x) for _, x, y, _ in plan), need, plan))
+                cost, need, plan = min(plans, key=lambda z: z[0])
+                if need > SINK or (a, b) in tried:                         # no foot is near enough: he keeps his small hop
+                    continue
+                tried.add((a, b))
+                for i, x, y, on in plan:
                     if y <= x:
                         continue
                     spot = feet[x - 1, i, :2] if x > 0 and sup[x - 1, i] else feet[min(y, n - 1), i, :2]
                     con[x:y, i] = on
                     soft[x:y, i] = np.where(soft[x:y, i] == 2, 2, 1) if on else 0
-                    if on and np.any(spot):
+                    if on:
                         down[x:y] = np.maximum(down[x:y], reach(R, i, x, y, spot))
                     log.append((round(a / 60, 2), round(b / 60, 2), round(v, 1), 'hold' if on else 'late', 'LR'[i], x, y))
             done = False
         if done:
             break
         if down.max() > 0.002:
-            p = np.pad(down, 4, mode='edge')
+            p = np.pad(np.minimum(down, SINK), 4, mode='edge')
             hips[:, 2] -= gauss(np.max(np.stack([p[j:j + n] for j in range(9)]), 0)[:, None], 4.0)[:, 0]
+            hips[:, 2] = np.maximum(hips[:, 2], low)
     if log:                                                                # between two steps the pelvis flies as a body in free fall does, it is not lifted
         q_, h_, feet, _ = lock(qc, hips, con)
         air, less = ~(feet[:, :, 3] > 0.5).any(1), np.zeros(n)
@@ -190,7 +209,7 @@ def ease_swings(rig, qc, hips, sc, feet, skip=()):
             fast = lambda x_, w_: np.linalg.norm(np.diff(x_, axis=0), axis=1).max() * 60 > FAST or w_ > TURN      # noqa: E731
             if not fast(x, max(turn[a - 1:b][:, [th, sh]].max(), turn[a - 1:b, fo].max() - 350)):
                 continue
-            u = (k - k[0]) / (k[-1] - k[0])
+            u = np.clip((k - k[0] - 1.5) / max(1.0, k[-1] - k[0] - 3.0), 0, 1)        # up first, then on its way
             j = np.minimum(k - k[0], k[-1] - k)
             base = x[0] + (x[-1] - x[0]) * smooth01(u)[:, None]
             r = x - base
@@ -202,7 +221,7 @@ def ease_swings(rig, qc, hips, sc, feet, skip=()):
                 w = smooth01(j / 3.0)
                 q = {b_: level(qc[k, b_], sigma, w) for b_ in (th, sh, fo, to)}
                 low = np.minimum((new + qrot(q[fo], np.broadcast_to(F.ball, new.shape)))[:, 2], (new + qrot(q[fo], np.broadcast_to(F.heel, new.shape)))[:, 2])
-                new[:, 2] += np.maximum(0, 0.012 * w - low) * (j > 0)
+                new[:, 2] += np.maximum(0, 0.034 * w - low) * (j > 0)
                 Q = qc[k].copy()
                 for b_ in q:
                     Q[:, b_] = q[b_]
