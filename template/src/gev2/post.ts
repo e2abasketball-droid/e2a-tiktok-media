@@ -39,7 +39,11 @@ const mat = (fs: string, uniforms: Record<string, {value: unknown}>, extra: Part
 const HF = {type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false} as const;
 
 export type Focus = {dist: number; aperture: number; range?: number};
-export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; court: {u: Record<string, {value: any}>}; grade: Grade; focus?: Focus; seed: number; reflect: boolean;
+/** blur of everything outside the court (stands, boards, walls), whatever the focus: the eye stays on the play. World position from depth */
+const STANDS = `uniform vec3 uC, uF, uR, uU; uniform float stands;
+      float outside(vec2 u, float z){ vec3 w = uC + z * (uF + uR * (u.x * 2.0 - 1.0) + uU * (u.y * 2.0 - 1.0)); return stands * smoothstep(1.6, 5.0, max(abs(w.x) - 7.5, max(w.z, -w.z - 28.0))); }\n`;
+const standsU = () => ({uC: {value: new THREE.Vector3()}, uF: {value: new THREE.Vector3()}, uR: {value: new THREE.Vector3()}, uU: {value: new THREE.Vector3()}, stands: {value: 0}});
+export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; court: {u: Record<string, {value: any}>}; grade: Grade; focus?: Focus; /** blur radius outside the court, in screen widths */ stands?: number; seed: number; reflect: boolean;
   /** called for each sub-frame with the time offset in -0.5..0.5 of the shutter; CINEMATIC_GL only */
   sub?: (offset: number) => void};
 
@@ -101,24 +105,24 @@ export class Pipeline {
       void main(){ vec3 c = texture2D(t, vUv).rgb * 4.0; c += (texture2D(t, vUv + vec2(px.x, 0.0)).rgb + texture2D(t, vUv - vec2(px.x, 0.0)).rgb + texture2D(t, vUv + vec2(0.0, px.y)).rgb + texture2D(t, vUv - vec2(0.0, px.y)).rgb) * 2.0;
         c += texture2D(t, vUv + px).rgb + texture2D(t, vUv - px).rgb + texture2D(t, vUv + vec2(px.x, -px.y)).rgb + texture2D(t, vUv + vec2(-px.x, px.y)).rgb; gl_FragColor = vec4(texture2D(s, vUv).rgb + c / 16.0 * k, 1.0); }`,
     {t: {value: null}, s: {value: null}, px: {value: new THREE.Vector2()}, k: {value: 1}});
-    this.mDof = mat(`uniform sampler2D t, d; uniform float near, far, focus, ap, aspect, maxR, range; uniform vec2 res;
+    this.mDof = mat(STANDS + `uniform sampler2D t, d; uniform float near, far, focus, ap, aspect, maxR, range; uniform vec2 res;
       float lin(float z){ float n = z * 2.0 - 1.0; return 2.0 * near * far / (far + near - n * (far - near)); }
       float coc(float z){ float q = z - focus; q = sign(q) * max(0.0, abs(q) - range); return clamp(ap * q / z, -maxR, maxR); }
-      void main(){ float z0 = lin(texture2D(d, vUv).x); float c0 = coc(z0); float r0 = abs(c0);
+      void main(){ float z0 = lin(texture2D(d, vUv).x); float r0 = min(maxR, max(abs(coc(z0)), outside(vUv, z0)));
         vec3 c = texture2D(t, vUv).rgb; float w = 1.0; float phi = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
         float R = maxR;
         if (r0 < maxR) R = min(maxR, max(r0, 0.35 * maxR));
         for (int i = 0; i < 28; i++) { float f = sqrt((float(i) + 0.5) / 28.0); float th = float(i) * 2.39996323 + phi; vec2 o = vec2(cos(th), sin(th)) * f * R; vec2 u = vUv + vec2(o.x, o.y * aspect);
-          float z = lin(texture2D(d, u).x); float cz = abs(coc(z)); if (z > z0) cz = min(cz, r0 * 2.0); float k = smoothstep(f * R - 0.0012, f * R + 0.0012, cz);
+          float z = lin(texture2D(d, u).x); float cz = min(maxR, max(abs(coc(z)), outside(u, z))); if (z > z0) cz = min(cz, r0 * 2.0); float k = smoothstep(f * R - 0.0012, f * R + 0.0012, cz);
           vec3 s = texture2D(t, u).rgb; k *= 1.0 + 0.35 * min(4.0, max(0.0, max(s.r, max(s.g, s.b)) - 1.0)); c += s * k; w += k; }
-        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, focus: {value: 10}, ap: {value: 0}, aspect: {value: w / h}, maxR: {value: 0.011}, range: {value: 0}, res: {value: new THREE.Vector2(W, H)}});
+        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, focus: {value: 10}, ap: {value: 0}, aspect: {value: w / h}, maxR: {value: 0.011}, range: {value: 0}, res: {value: new THREE.Vector2(W, H)}, ...standsU()});
     // second DOF pass: a small blur scaled by the local circle of confusion closes the gaps between the samples of the first one
-    this.mFill = mat(`uniform sampler2D t, d; uniform float near, far, focus, ap, aspect, maxR, range, k;
+    this.mFill = mat(STANDS + `uniform sampler2D t, d; uniform float near, far, focus, ap, aspect, maxR, range, k;
       float lin(float z){ float n = z * 2.0 - 1.0; return 2.0 * near * far / (far + near - n * (far - near)); }
-      float coc(vec2 u){ float z = lin(texture2D(d, u).x); float q = z - focus; q = max(0.0, abs(q) - range); return min(ap * q / z, maxR); }
+      float coc(vec2 u){ float z = lin(texture2D(d, u).x); float q = z - focus; q = max(0.0, abs(q) - range); return min(max(ap * q / z, outside(u, z)), maxR); }
       void main(){ float c0 = coc(vUv); vec3 c = texture2D(t, vUv).rgb; float w = 1.0; float R = c0 * k;
         if (R > 0.0004) for (int i = 0; i < 12; i++) { float f = sqrt((float(i) + 0.5) / 12.0); float th = float(i) * 2.39996323; vec2 u = vUv + vec2(cos(th), sin(th) * aspect) * f * R; float g = smoothstep(0.2, 0.7, coc(u) / c0); c += texture2D(t, u).rgb * g; w += g; }
-        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, focus: {value: 10}, ap: {value: 0}, aspect: {value: w / h}, maxR: {value: 0.011}, range: {value: 0}, k: {value: 0.42}});
+        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, focus: {value: 10}, ap: {value: 0}, aspect: {value: w / h}, maxR: {value: 0.011}, range: {value: 0}, k: {value: 0.42}, ...standsU()});
     this.mAcc = mat('uniform sampler2D t; uniform float k; void main(){ gl_FragColor = vec4(min(texture2D(t, vUv).rgb, vec3(30.0)) * k, 1.0); }', {t: {value: null}, k: {value: 1}}, {blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true});
     this.mOut = mat(`uniform sampler2D t, bl, d; uniform vec2 px; uniform float ex, contrast, sat, split, vig, grain, bk, seed, aspect, near, far, sharp, hazeK; uniform vec3 lift, gam, gain, sT, hT, hazeC; uniform int tone;
       float h1(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -251,10 +255,16 @@ export class Pipeline {
       cam.clearViewOffset();
       src = this.acc;
     } else this.view(o, this.a);
-    if (tier.dof === 'gather' && o.focus && o.focus.aperture > 0) {
+    const lens = o.focus && o.focus.aperture > 0 ? o.focus : null, stands = o.stands ?? 0;
+    if (tier.dof === 'gather' && (lens || stands > 0)) {
       // circle of confusion in screen widths: A * f' / z * |z - zf| / z, f' = 1 / (2 tan(hfov / 2))
-      const ap = (2 * o.focus.aperture) / (o.focus.dist * 2 * Math.tan((o.camera.fov * Math.PI) / 360) * o.camera.aspect) / 2;
-      const set = (m: THREE.ShaderMaterial, t: THREE.WebGLRenderTarget) => { const d = m.uniforms as any; d.t.value = t.texture; d.near.value = o.camera.near; d.far.value = o.camera.far; d.focus.value = o.focus!.dist; d.range.value = o.focus!.range ?? 0; d.ap.value = ap; };
+      const cam = o.camera, th = Math.tan((cam.fov * Math.PI) / 360), e = cam.matrixWorld.elements;
+      const ap = lens ? lens.aperture / (lens.dist * 2 * th * cam.aspect) : 0;
+      const set = (m: THREE.ShaderMaterial, t: THREE.WebGLRenderTarget) => {
+        const d = m.uniforms as any;
+        d.t.value = t.texture; d.near.value = cam.near; d.far.value = cam.far; d.focus.value = lens?.dist ?? 10; d.range.value = lens?.range ?? 0; d.ap.value = ap; d.stands.value = stands;
+        d.uC.value.setFromMatrixPosition(cam.matrixWorld); d.uF.value.set(-e[8], -e[9], -e[10]); d.uR.value.set(e[0], e[1], e[2]).multiplyScalar(th * cam.aspect); d.uU.value.set(e[4], e[5], e[6]).multiplyScalar(th);
+      };
       set(this.mDof, src);
       this.pass(this.mDof, this.b);
       set(this.mFill, this.b);

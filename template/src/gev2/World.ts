@@ -90,7 +90,7 @@ export const projector = (s: Gev2Spec, play: Play | undefined, clip: number, W: 
 const ballEvents = (a: Anim, play?: Play): BallEvent[] => {
   const ev = (a.extra as any)?.ball?.events as BallEvent[] | undefined;
   if (ev?.length) return ev;
-  const t = (play as any)?.marks?.make as number | undefined;
+  const marks = ((play as any)?.marks ?? {}) as Record<string, number>, t = marks.make ?? Object.entries(marks).find(([k]) => k.endsWith('.make'))?.[1]; // 'make', 'shot.make', 'finish.make'
   if (t === undefined) return [];
   const p = ballAt(a, t - 0.02), q = ballAt(a, t + 0.02);
   return [{k: 'make', t, v: [(q[0] - p[0]) / 0.04, (q[1] - p[1]) / 0.04, Math.min(-3, (q[2] - p[2]) / 0.04)]}];
@@ -132,6 +132,7 @@ export class World {
   private light: LightPreset;
   /** light returned by the floor: irradiance of the keys x mean colour of the boards */
   private bounce = new THREE.Color();
+  private stands = 0;
   /** bounces, releases, makes ... of the ball (extra.ball.events of the baked file; the make of the play when it has none) */
   readonly events: BallEvent[];
   constructor(private gl: THREE.WebGLRenderer, readonly spec: Gev2Spec, a: Loaded, private W: number, private H: number) {
@@ -160,6 +161,7 @@ export class World {
     this.bounce.lerp(new THREE.Color(grey, grey, grey), 0.55).multiplyScalar(E * (L.bounce ?? 0.5));
     tick('env+court');
     const ac: ArenaCfg = typeof this.style.arena === 'string' ? ARENAS[this.style.arena] : this.style.arena;
+    this.stands = this.style.stands ?? (ac.kind === 'bowl' ? 0.0045 : 0);
     this.arena = new Arena(ac, {crowdLight: L.crowd, crowdRim: L.crowdRim, beams: L.beams ?? 0, beamColor: L.beamColor ?? '#FFFFFF', density: tier.crowd * (this.style.crowd ?? 1), focus: c0});
     s.add(this.arena.group);
     tick('arena');
@@ -235,7 +237,7 @@ export class World {
     const focus = this.focusAt(clip, t, k);
     const tier = this.pipe.tier;
     const span = tier.sub > 1 ? tier.shutter / (spec.fps ?? 30) : 0;
-    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
+    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
       sub: tier.sub > 1 ? (o) => { this.pose(clip + o * span); } : undefined}, this.light.haze);
     if (spec.profile) console.log(`gev2 frame ${frame}: ${(performance.now() - T0).toFixed(0)} ms | ${Object.entries({pose: tP - T0, floor: tF - tP, ...this.pipe.prof!}).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' | ')} | calls ${this.gl.info.render.calls} tris ${this.gl.info.render.triangles}`);
   }

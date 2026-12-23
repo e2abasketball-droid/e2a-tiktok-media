@@ -62,6 +62,10 @@ plus `GEV2_LOG=info` prints milliseconds per stage.
 - `floor[].t0 / t1`: play seconds or the name of a mark of the play; `in` / `out` = fades (0.25 s).
 - `focus`: `on` = `target`, `ball`, a player or a point; `aperture` in metres (0 = all sharp); `range` = metres around the focus that stay sharp. Without keys the style's lens is used; `false` switches it off.
 - `overrides` is merged into the style (any depth).
+- Several shots with hard cuts: `{"fps": 30, "shots": [spec, spec, ...]}` in the same clip script; every spec has its own `duration`,
+  camera, style and play. `--range 120-239` renders a part, so long pieces can be made in segments and joined.
+- 2D titles and labels: a React component over `<Gev2Scene spec={spec} />`; `projector(spec, play, clipSeconds, W, H)` returns a function
+  from court metres `[x, y, z]` to the pixel of the same camera (`{x, y, visible}`).
 
 ## 4. Add things
 - **Style**: copy an entry in `styles.ts` and change the data. `STYLES`: `signature` (A), `cinematic` (B), `tacticalStudio` (C),
@@ -69,6 +73,8 @@ plus `GEV2_LOG=info` prints milliseconds per stage.
 - **Floor**: an entry in `WOODS` (`Court.tsx`): light and dark board colour, tone spread, grain, gaps, roughness, reflection.
 - **Light**: an entry in `LIGHTS` (`lights.ts`). Positions are metres from the focus (x, y to half court, z up). `shadow` = tangent of the
   half angle of the source (0.045 crisp arena key, 0.1 soft studio). `body` lifts the ambient light of the players only.
+- **Soft stands**: `stands` in the style (radius in screen widths, default 0.0045 in arenas with a crowd) blurs what lies outside the court,
+  whatever the focus; players, basket and boards stay sharp. 0 switches it off.
 - **Lines on a light floor**: a light line colour turns navy by itself where the boards are light (floor `whiteLab`), and stays light on paint.
 - **Grade**: an entry in `GRADES` (`post.ts`). **Kit**: an entry in `KITS` (`kits.ts`). **Environment**: `ARENAS` (`Arena.tsx`).
 - **Dark stands**: `crowd` is the light on the people, `crowdRim: [colour, k]` the edge light of the LED ribbon on hair and shoulders.

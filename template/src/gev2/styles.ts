@@ -10,7 +10,9 @@ import type {Grade, GradeName} from './post';
 
 export type Style = {name: string; court: CourtCfg; arena: ArenaName | ArenaCfg; light: LightName | LightPreset; grade: GradeName | Grade; kits: {O: KitName | Kit; X: KitName | Kit}; palette: Palette; crowd?: number;
   /** default lens when the spec has no focus keys: background falls off, players within `range` metres stay sharp */
-  dof?: {aperture: number; range: number}};
+  dof?: {aperture: number; range: number};
+  /** softness of everything outside the court (radius in screen widths); default 0.0045 in arenas with stands, 0 elsewhere */
+  stands?: number};
 // paint is lit by a warm key: the pigment is bluer and lighter than the brand navy so that it READS as #0B1C3D on screen
 const NAVY = '#07355F', DEEP = '#052A4C', GOLD = '#C9A24D';
 export const STYLES = {
