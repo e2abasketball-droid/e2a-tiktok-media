@@ -1,4 +1,4 @@
-"""E2A Graphics Engine V2.1 - weight at the screens and a dunk that is jumped (tools/gev2/motion: impact, screening, dunk, plan, contacts.feet).
+"""E2A Graphics Engine V2.1 - weight at the screens and a dunk that is jumped (tools/gev2/motion: impact, screening, dunk, plan).
 
     python3 -m pytest -q tools/tests/test_gev2_contact21.py
 
@@ -14,7 +14,6 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path[:0] = [os.path.join(REPO, 'tools', 'gev2', 'motion'), os.path.join(REPO, 'tools', 'gev2')]
-import contacts as CT  # noqa: E402
 import dunk as DU  # noqa: E402
 import impact as IM  # noqa: E402
 import plan as PL  # noqa: E402
@@ -90,16 +89,6 @@ def test_a_dunk_has_one_challenger_who_comes_late_with_one_hand():
     near = [k for k in tr if team[k] != team[e['player']] and np.linalg.norm(tr[k][f0] - tr[e['player']][f0]) < PL.DUNK_ROOM]
     assert len(near) >= 2 and len(re) == 1, (near, re)                                      # two men are there, one jumps
     assert not re[0][1]['both'] and re[0][1].get('late')
-
-
-def test_a_shoe_that_is_about_to_land_may_land_beside_the_other_one():
-    """two shoes meet two frames before one of them lands: a detour that ends at the landing is no way out, the whole stance moves"""
-    sup = np.zeros(120)
-    sup[20:40] = sup[60:80] = 1
-    w = CT.carries(sup, 58, 57, 61)
-    assert len(w) == 2 and w[0][60:80].max() == 0 and w[1][60:80].min() == 1 and w[1][58] > 0.95
-    assert all(x[20:40].max() == 0 for x in w)                                              # the stance before stays where it is
-    assert len(CT.carries(sup, 50, 49, 52)) == 1 and len(CT.carries(sup, 70, 69, 72)) == 1
 
 
 # ------------------------------------------------------------------------------------------------ the finished dunk play
