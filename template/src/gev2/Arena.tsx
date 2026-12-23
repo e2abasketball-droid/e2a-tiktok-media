@@ -553,8 +553,9 @@ export class Arena {
         }
         if (R() > Math.min(0.985, dens * (0.8 + 0.36 * hash(Math.floor(i / 5) + row * 131)))) continue;
         // the play is in the half in front of the basket: turn there, the body a little, the head more
+        // nobody stands in the last three rows of the lower deck: he would cover the words of the LED ring behind him
         const look = Math.atan2(-x, y - 5.5) - yaw, see = Math.max(-0.8, Math.min(0.8, Math.atan2(Math.sin(look), Math.cos(look)))), kid = R() < 0.06 ? 0.8 : 1, h = kid * (0.92 + 0.15 * R()), w = kid * (0.9 + 0.24 * R());
-        const stands = up || (row > 0 && R() < 0.015), r = R(), pose = stands ? (r < 0.3 ? 6 : r < 0.75 ? 7 : 8) : r < 0.32 ? 0 : r < 0.55 ? 1 : r < 0.72 ? 5 : r < 0.9 ? 3 : r < 0.95 ? 4 : 2;
+        const stands = (up || (row > 0 && R() < 0.015)) && (row < rows - 3 || row >= rows), r = R(), pose = stands ? (r < 0.3 ? 6 : r < 0.75 ? 7 : 8) : r < 0.32 ? 0 : r < 0.55 ? 1 : r < 0.72 ? 5 : r < 0.9 ? 3 : r < 0.95 ? 4 : 2;
         const m = new THREE.Matrix4().makeRotationY(yaw + see * 0.3 + (R() - 0.5) * 0.5).scale(new THREE.Vector3(w, h, 0.5 * (w + h))).setPosition(pos.clone()
           .add(new THREE.Vector3(nn.y, 0, nn.x).multiplyScalar((R() - 0.5) * 0.2)).add(new THREE.Vector3(-nn.x, 0, nn.y).multiplyScalar(stands ? 0.2 : (R() - 0.35) * 0.12)));
         const cap = R() < 0.1 ? FANS[Math.floor(R() * 5)] : '';
