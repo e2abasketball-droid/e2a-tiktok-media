@@ -176,8 +176,34 @@ DEFECT_SHOTS = [('headband', 'gev2-spain', 'O1', 6.9, 'head', 0.10, (0.8, 0.6, 0
                 ('arm hole', 'gev2-spain', 'X1', 0.6, 'upperarm.L', -0.03, (0.55, 0.85, 0.35), 1.7), ('arm hole up', 'gev2-spain', 'O5', 5.25, 'upperarm.R', -0.05, (0.5, -0.9, 0.0), 1.8), ('neck', 'gev2-spain', 'O2', 6.9, 'neck', -0.06, (0.95, -0.35, 0.35), 1.7)]
 
 
+def shoe_view(play, pid, side, t, w, dz=0.0):
+    """centre of a shoe and a direction to it: weights of its outer side, its toes, up"""
+    A = anim(play); p = A.players[pid]; r = Rig.get(p.rig); f = int(round(t * A.fps)); H = r.fk(p.q[f:f + 1], p.hips[f:f + 1], p.sc); q = p.q[f:f + 1]
+    heel, ball = (r.point(q, H, p.sc, f'foot.{side}', r.restJoints[f'{k}{side}'])[0] for k in ('heel', 'ball')); d = unit((ball - heel) * [1, 1, 0]); o = np.array([-d[1], d[0], 0]) * (1 if side == 'L' else -1)
+    return (heel + ball) / 2 + [0, 0, 0.05 + dz], unit(w[0] * o + w[1] * d + np.array([0, 0, w[2]])), heel[2] - ball[2]
+
+
+def sole_frame(play, w, dist):
+    """player, side, second: heel highest over the toes (the tread shows to the back) with a free view"""
+    A = anim(play); best = None
+    for pid in A.players:
+        for f in range(20, A.n - 60, 3):
+            for s in 'LR':
+                at, e, lift = shoe_view(play, pid, s, f / A.fps, w)
+                if lift > 0.13 and clear(play, pid, f / A.fps, at + e * dist, at) > 0.5 and (best is None or lift > best[0]):
+                    best = (lift, pid, s, f / A.fps)
+    return best
+
+
+def shoe_jobs(tier='PRODUCTION'):
+    a, b = (0.9, 0.35, 0.35), (0.35, -0.95, 0.12); _, pid, s, t = sole_frame('gev2-spain', b, 1.5); J = []
+    for nm, (p, sd, tt), w in (('shoe', ('O2', 'R', 6.9), a), ('sole', (pid, s, t), b)):
+        at, e, _ = shoe_view('gev2-spain', p, sd, tt, w); J.append((nm, spec('gev2-spain', tt, cam(e, at, 1.5, 22), tier=tier)))
+    return J
+
+
 def defect_jobs(tier='PRODUCTION'):
-    out = []
+    out = shoe_jobs(tier)
     for nm, play, pid, t, j, dz, (a, b, u), dist in DEFECT_SHOTS:
         J, fw, le = body_frame(play, pid, t)
         out.append((nm, spec(play, t, cam(a * fw + b * le + np.array([0, 0, u]), J[j] + [0, 0, dz], dist, 22), tier=tier)))
