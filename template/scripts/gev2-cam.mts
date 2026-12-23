@@ -120,7 +120,10 @@ if (cmd === 'presets') {
   if (at) fs.writeFileSync(a[1], JSON.stringify(cam.figuresAt(L, at.split(',').map((q) => q.split(':').map(Number) as [number, number]))));
   else {
     const tmp = `/tmp/gev2-previs-${process.pid}.json`;
-    fs.writeFileSync(tmp, JSON.stringify(cam.previs(L, n, mp4 ? fps : undefined)));
+    // words, arcs and subtitles of an edit stand in the picture, at the seconds of the finished piece
+    const {layout} = await import('../src/gev2/edit/timeline.ts'), long = Object.fromEntries([...fs.readFileSync(`${here}/src/gev2/edit/transitions.ts`, 'utf8').matchAll(/^  (\w+): \{frames: (\d+)/gm)].map((m) => [m[1], Number(m[2])]));
+    const starts = layout(shots, spec.cuts ?? [], fps, long).slots.map((q) => q.from / fps), cues = (spec.layers ?? []).filter((q: any) => q.type === 'subtitles').flatMap((q: any) => q.args?.cues ?? []);
+    fs.writeFileSync(tmp, JSON.stringify(cam.previs(L, n, mp4 ? fps : undefined, {starts, cues})));
     const r = spawnSync('python3', [path.resolve(here, '../tools/gev2/qc/previs.py'), tmp, a[1], mp4 ? String(fps) : a[3] ?? '6'], {encoding: 'utf8'});
     fs.rmSync(tmp);
     console.log(r.stdout, r.stderr);

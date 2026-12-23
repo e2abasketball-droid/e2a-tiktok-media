@@ -10,6 +10,8 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+BOLD = FONT
+RULE = {'attack': (255, 206, 92), 'space': (190, 214, 255), 'defence': (190, 214, 255)}
 FLOOR = {'apron': (20, 34, 66), 'wood': (196, 154, 104), 'paint': (30, 50, 92)}
 SKIN = (196, 142, 106)
 KIT = {'O': ((240, 240, 236), (214, 216, 220)), 'X': ((40, 72, 138), (30, 54, 108))}     # trunk, legs
@@ -92,6 +94,22 @@ def draw(f, W, H, ss=2, label=True):
         if b['need'] or not f['need']:
             p = P(b['top'])
             d.text((p[0], p[1] - 5 * u), b['id'], font=ft, fill=(255, 255, 255), stroke_width=round(1.4 * u), stroke_fill=(12, 18, 36), anchor='ms')
+    o = f.get('over') or {}
+    for q in o.get('arcs', []):
+        path(q['p'], mix((14, 24, 48), (255, 206, 92) if q['taken'] else (214, 232, 255), q['k']), 3.4 if q['taken'] else 2.2)
+
+    def word(text, x, y, wide, rule=None):
+        size = 40
+        size = max(6, round(size * wide * W / max(1, ImageFont.truetype(BOLD, size).getlength(text))))
+        g = ImageFont.truetype(BOLD, size)
+        d.text((x * W, y * H), text, font=g, fill=(255, 255, 255), stroke_width=max(1, round(0.9 * u)), stroke_fill=(12, 18, 36), anchor='mm')
+        if rule:
+            d.line([(x * W - 14 * u, y * H + 0.72 * size), (x * W + 14 * u, y * H + 0.72 * size)], fill=rule, width=max(1, round(2 * u)))
+    for q in o.get('words', []):
+        word(q['text'], q['x'], q['y'], q['w'], RULE.get(q['role'], (255, 255, 255)))
+    lines = (o.get('cue') or '').split('\n')
+    for i, t in enumerate(lines if o.get('cue') else []):
+        word(t, 0.5, 0.7375 + (i - (len(lines) - 1) / 2) * 0.034, 0.0224 * len(t))
     if label:
         d.text((6 * u, 4 * u), 'S%d  clip %.2f  t %.2f' % (f['shot'], f['clip'], f['t']), font=ImageFont.truetype(FONT, round(13 * u)), fill=(255, 220, 120), stroke_width=round(u), stroke_fill=(12, 18, 36))
     return im.resize((w, h), Image.LANCZOS)

@@ -6,6 +6,7 @@ export * from './frame.ts';
 export * from './moves.ts';
 export * from './presets.ts';
 export * from './previs.ts';
+export * from './over.ts';
 export * from './check.ts';
 export * from './director.ts';
 export * from './geo.ts';

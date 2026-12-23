@@ -176,6 +176,17 @@ test('figures for a quick look: every frame of a clip, court cut at the lens', (
     for (let i = 1; i < f.bodies.length; i++) assert.ok(f.bodies[i - 1].d >= f.bodies[i].d, 'far to near');
   }
 });
+test('figures carry the words, the pass arcs and the subtitles of an edit', () => {
+  const camera = [{at: 0, rig: orbit([0, 6.5, 1], 17, 66, 0)}], at = {from: 'O1', to: 'O5', taken: true, delay: 0.2, lock: 1};
+  const s = {spec: {camera, duration: 4, fps: 30, time: [[0, 0], [4, 0.01]], labels: [{text: 'LOB', on: 'O5', clip: [1, 3]}, {text: 'DRIVE', on: 'O1', clip: [1, 3], px: 38}], fx: [{fx: 'passArc', args: at, clip: [0.5, 3]}]} as any, stage: S0};
+  const F = cam.previs([s, s], 80, 10, {starts: [0, 3.5], cues: [{t0: 3.6, t1: 5, text: 'The roller is free.'}]}), one = (c: number) => F[Math.round(c * 10)].over;
+  assert.equal(one(0.5).words.length, 0); assert.deepEqual(one(2).words.map((q: any) => q.text), ['LOB', 'DRIVE']); assert.equal(one(3.4).words.length, 0);
+  for (const q of one(2).words) assert.ok(q.x - q.w / 2 > 0.04 && q.x + q.w / 2 < 0.96 && q.y > 0.12 && q.y < 0.8, JSON.stringify(q));
+  assert.equal(one(0.6).arcs.length, 0); assert.equal(one(1).arcs[0].taken, false); assert.equal(one(2).arcs[0].taken, true);
+  const arc = one(2).arcs[0].p, hips = (id: string) => { const q = cam.viewOf(cam.camOf(s, 2), cam.PORTRAIT)(S0.body(id, 0).chest); return [q.x, q.y]; }, [a, b] = [hips('O1'), hips('O5')];
+  assert.ok(Math.hypot(arc[0][0] - a[0], arc[0][1] - a[1]) < 0.06 && Math.hypot(arc[24][0] - b[0], arc[24][1] - b[1]) < 0.06, JSON.stringify([arc[0], a, arc[24], b]));
+  assert.equal(F[41].over.cue, 'The roller is free.'); assert.equal(F[30].over.cue, undefined); assert.equal(F[41].clip, 3.6);  // second shot starts at 3.5 s of the piece, its tenth of a second later the line is there
+});
 test('time ramps are gentle and monotone', () => {
   const K = cam.ramp(0.5, 3.8, 6.2, {at: 3.1, width: 0.8, slow: 0.45});
   let last = -1, lo = 9, hi = 0; for (let c = 0; c < 6.2; c += 0.05) { const t = cam.timeAt(K, c); assert.ok(t >= last); if (last >= 0) { lo = Math.min(lo, (t - last) / 0.05); hi = Math.max(hi, (t - last) / 0.05); } last = t; }
