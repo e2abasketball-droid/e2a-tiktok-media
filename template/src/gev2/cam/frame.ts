@@ -6,13 +6,14 @@
 // such positions over at most `calm` seconds, and every position in that average has the point of this moment inside, so the average
 // has it inside too (half-spaces are convex). The look-ahead is also the dead zone: the camera does not move while the action stays in its box,
 // and starts before the action leaves it, like a good operator.
-import type {CamKey3, Orbit, Path, V3} from './math.ts';
+import type {Cam3, CamKey3, Orbit, Path, V3} from './math.ts';
 import {add, axes, bake, clamp, cruise, dot, mix, posOf, rad, timeAt, viewOf} from './math.ts';
 import {toCam} from '../../t3d/camera3d.ts';
 import type {Safe} from './rules.ts';
 import {crossesLine, obstacle, PORTRAIT, references, SAFE, yawGap} from './rules.ts';
 import type {Part, Stage} from './stage.ts';
 import {BALL_R, HOOP, RIM} from './stage.ts';
+import {unread} from './read.ts';
 
 /** what must be visible at one play second */
 /** `fixed` = never drop anybody to keep the bodies large; `keep` = so many of the first ones always stay (default 2) */
@@ -47,6 +48,8 @@ export type FrameOpts = {
   aim?: number;
   /** camera height limits (m) */
   low?: number; high?: number;
+  /** weight of the reading (read.ts `unread`): bodies in a column, basket hidden at the finish, distances seen along their own direction, a take-off from behind. 0 = as in V2 */
+  read?: number;
 };
 export type Framing = {path: Path; keys: CamKey3[]; seconds: number; /** first and last angle */ yaw: [number, number]; pitch: [number, number]; fov: number; calm: number;
   /** measured on the path: smallest and mean height of the essential players, hidden share of their bodies, share of time the ball is hidden */
@@ -199,7 +202,7 @@ export const frameFor = (s: Stage, o: FrameOpts): Framing => {
         if (q < top[i] - 2.2) return q - 1;
         const key = `${j}|${i}|${ck}`;
         let h = hide.get(key);
-        if (h === undefined) { const L = needs[i].ids.map((id) => s.hidden(id, cs[i], P[j][i])); h = L.length ? 1.5 * (L.reduce((a, b) => a + b, 0) / L.length) + 0.7 * Math.max(...L) : 0; if (needs[i].ball && s.ballHidden(cs[i], P[j][i])) h += 0.5; hide.set(key, h); }
+        if (h === undefined) { const L = needs[i].ids.map((id) => s.hidden(id, cs[i], P[j][i])); h = L.length ? 1.5 * (L.reduce((a, b) => a + b, 0) / L.length) + 0.7 * Math.max(...L) : 0; if (needs[i].ball && s.ballHidden(cs[i], P[j][i])) h += 0.5; if (o.read) { const c: Cam3 = {pos: P[j][i], target: add(P[j][i], S[j].ax.f, 5), up: S[j].ax.u, fov}; h += o.read * unread(s, needs[i].ids, cs[i], c, viewOf(c, asp), asp); } hide.set(key, h); }
         return q - h;
       }));
       // best sequence of angles: one angle for the whole shot, or a slow orbit (at most `roam` degrees per second)
@@ -293,6 +296,20 @@ export const whoMatters = (s: Stage, t: number, o: {lead?: number; tail?: number
   const best = new Map<string, number>();
   for (const [id, k] of L) best.set(id, Math.max(best.get(id) ?? 0, k));
   return [...best].sort((a, b) => b[1] - a[1]).slice(0, most).map(([id]) => id);
+};
+/** players who will be free within `lead` seconds: the receiver of a pass that comes, the man whose defender leaves him, the open shooter. They have to be in the picture BEFORE it
+ *  happens, otherwise the viewer is told about a man he has never seen (V2, Tactical Pro: "HELP" on the screen, the open man outside). One entry per player and moment, strongest first:
+ *  `t` = when he is free, `used` = the ball goes to him within 1.6 s (only then his absence is an error; the others are shown when there is room) */
+export const freeSoon = (s: Stage, t: number, lead = 0.8): {id: string; t: number; k: number; used: boolean}[] => {
+  const L: {id: string; t: number; k: number; used: boolean}[] = [], gets = (id: string, at: number) => s.flights.some((f) => f.type === 'pass' && f.to === id && f.t0 > at - 0.1 && f.t0 < at + 1.6);
+  const put = (id: string | undefined, at: number, until: number, k: number, used?: boolean) => { if (id && s.ids.includes(id) && t >= at - lead && t <= until) { const u = used ?? gets(id, at); L.push({id, t: at, k: u ? k : 0.5 * k, used: u}); } };
+  for (const f of s.flights) if (f.type === 'pass') put(f.to, f.t0, f.t1, 9, true);
+  for (const e of s.events()) {
+    if (e.type === 'help_commit') put(e.players[2], e.t0, e.t0 + 0.5, 8 * e.score);       // the help leaves his man (players: helper, ball, his man)
+    if (e.type === 'open_shooter') put(e.players[0], e.t0, e.t0 + 0.2, 9 * e.score, true);
+    if (e.type === 'free_space') put(e.players[0], e.t0, e.t1, 7);
+  }
+  return L.sort((a, b) => b.k - a.k);
 };
 /** the rim matters: a shot is near or in the air */
 export const rimMatters = (s: Stage, t: number, lead = 0.6, tail = 0.6) => s.flights.some((f) => f.type !== 'pass' && t > f.t0 - lead && t < f.t1 + tail);

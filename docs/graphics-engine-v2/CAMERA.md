@@ -40,6 +40,27 @@ In code: `make(name, stage, params) -> {path, keys, framing}` or `preset(name, p
 | `intro` | intro | crane from low and far into the exact tactical frame |
 | `replay` | replay | three-quarter view that walks around the key moment |
 
+### Two sets on the same play (V2.1)
+| preset | set | shows |
+|---|---|---|
+| `tacticalMain` | Tactical Professional, MAIN | from about half court, frontal (at most 15 degrees), elevated (pitch 54 to 64), long lens, no turn: ball, screener, handler, helpers, the man who becomes free |
+| `tacticalMainClose` | variant | the same, nearer: the duel or the screen that is explained and the ball |
+| `tacticalWing` | variant | elevated from the wing, along the way of the pass: a play as wide as the court fits into 9:16 (rotation: 17 % tall, smallest 14 %, against 9 % and 6 % in the main view) |
+| `tacticalLow` | variant | from the first rows, 25 to 55 degrees beside the action: contacts, closeouts |
+| `socialLow` | Cinematic Social | court level, the duel with both bodies apart |
+| `socialTrack` | | runs beside one player. In a crowd it can end behind somebody (`gev2-hammer`): look at `check` |
+| `socialShoulder` | | over the shoulder of the ball handler, 20 to 40 degrees beside his back |
+| `socialOrbit` | | walks round the key moment, 17 degrees per second, for slow motion |
+| `socialDribble` | | hand, ball and feet |
+| `socialRim` | | the finish from a low side view: ring and net free |
+
+`$CAM preset <play> best x.json '{"seconds":4,"time":[[0,1],[4,5]]}'` (code: `bestTactical`) takes the main view when the players are 14 % tall in it, otherwise the wing or the low view.
+Push-in, handheld and slow motion are parameters of every one of them (`moves`, `time`). The V2 presets are unchanged.
+- **Who becomes free is essential 0.8 s before it happens** (`freeSoon`: passes, `help_commit`, `open_shooter`, `free_space`; `essentialNow` = whoever matters plus them). The V2 presets do not use it.
+- **14 %**: a V2.1 tactical view leaves out players who would be smaller, but only when the others reach the size by it; `hint` names them.
+- **35 degrees per second** is the fastest turn of a V2.1 view (`limitTurn`): the renderer has no motion blur. The turn gets more time, the first and the last picture stay. A `whip` asked for by name is not touched.
+- `read` (weight, 0 = V2) makes `frameFor` prefer angles that can be read: no three bodies in a column, trunks apart, basket free at a finish, distances not seen along their own direction (`read.ts`).
+
 Parameters every preset takes: `seconds`, `time` (the time map of the shot, needed for slow motion), `ids`, `key` (play second of the idea),
 `pitch`, `yaw`, `fov`, `goal` (wanted size), `aim` (height of the action), `safe`, `rim` / `ball` / `points` (essential for the whole shot, whatever the preset thinks: `"rim": true` keeps the basket in a tactical picture), `after` (angle of the shot before: keeps 30 degrees and the side of the line), `moves`.
 In a plan, an entry of `vfx` takes `args` (every painter it makes) and `set` (`{"passArc": {...}}`: by the name of the painter). `Play.real_arc(flight)` in `tools/gev2/pieces/common.py` gives `from`, `to` and `peak` of the pass arc from the baked ball, so the drawn curve is the way the ball flies.
@@ -101,6 +122,32 @@ A spec can say what a shot is for; the renderer ignores it:
 (`"cuts": [{"after": 1, "type": "ballMatch", "allow": ["flight"]}]`). Without `essential` the validator takes whoever has the ball, his defender and the players of
 the events of that moment, and wants them whole: a shot from the waist up says `"part": "upper"`. Sizes asked for (share of the frame height): tactical 15 %,
 detail 45 % (WARN at nine tenths of that, FAIL at 9.5 % and 26 %).
+
+## Continuity (`continuity.ts`, V2.1)
+`$CAM continuity <edit.json> [--json out.json] [--blur]`: what an edit can say wrongly although every camera alone is right. Exit code 1 on a FAIL. It is a command of its own: `check` and the
+verdicts of the V2 pieces did not change.
+
+| code | finds | limit | exception |
+|---|---|---|---|
+| `time-back` | time runs back at a cut without a sign (transition, or REPLAY / AGAIN / REWIND on the screen) and something is seen twice (from 1 s on: always) | 0.2 s | `allow: ["replay"]` |
+| `direction`, `basket-side` | the attack changes its direction, the basket jumps to the other side | 45 degrees | `line` |
+| `stacked` | three bodies in one column, two of them from the lesson | 30 % of the shot | |
+| `basket-hidden` | ring and net behind bodies, the frame of the board or outside while the ball goes in | 40 % | |
+| `take-off` | a layup or dunk seen from straight behind | 30 degrees | |
+| `flat-distance` | closeout or open shooter seen along the distance that is the argument | 60 % shown | |
+| `free-late` | tactical shot: he becomes free, gets the ball, and is not in the picture before | 0.8 s | `free` |
+| `false-touch` | a defender's hand lies on the ball in the picture and is far from it | 0.9 m | `touch` |
+| `consequence` | the replay of a contact does not show who got free | | |
+| `whip` | turn without motion blur | 35 degrees/s | `whip`, `--blur` |
+| `stranger` | nobody from the two shots before and no ball in the first picture | | |
+
+On the six V2 films (27 findings): the two with an audit had 14, of which 13 are defects of that audit and one is new; the eleven styles had none. The showcase has 4 `time-back` that are meant
+(five men of a line-up shown one after the other): mark such a row with `replay`. **No finding is not an approval.**
+
+## Benchmark
+`python3 tools/gev2/pieces/bench21.py --style before|after --out <edit.json>`: five scenes, one edit, 454 frames, 15.13 s: iso (0 to 119), Spain (120 to 209), drive and help (210 to 303), extra pass and
+shot (304 to 378), dunk (379 to 453). The cameras are written by hand (one key per frame) and are the SAME in both, so every difference is the engine. `before` takes the plays from the tag `gev2-v2.0`
+and is drawn with the V2 bundle and the V2 bodies; `after` takes the working copy.
 
 ## Auto director (`autoShots`)
 `autoShots(play, intel, {anim, style, seconds})` -> `{shots, story, log}`: where are we, action, detail, payoff, replay. The key moment comes from the

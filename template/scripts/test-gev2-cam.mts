@@ -22,7 +22,7 @@ const scene = (tracks: Record<string, [number, number, number][]>, ball: any[], 
   const pos = new Float32Array(n * 3), holder: any[] = [], flight: any[] = [];
   for (let f = 0; f < n; f++) {
     const t = f / FPS, e = ball.find((x) => t >= (x.from0 ?? x.t0) && t < (x.to0 ?? x.t1)) ?? ball[ball.length - 1], hand = (id: string, x: number) => { const p = at(tracks[id], x); return [p[0] - 0.35, p[1] - 0.3, 1.1]; };
-    let p = e.type === 'hold' ? hand(e.player, t) : (() => { const a = hand(e.from, e.t0), b = hand(e.to, e.t1), u = (t - e.t0) / (e.t1 - e.t0); return a.map((v, k) => v + (b[k] - v) * u); })();
+    let p = e.type === 'hold' ? hand(e.player, t) : (() => { const a = hand(e.from, e.t0), b = e.to ? hand(e.to, e.t1) : [0, 1.575, 3.05], u = Math.min(1, (t - e.t0) / (e.t1 - e.t0)); return a.map((v, k) => v + (b[k] - v) * u); })();
     pos.set(p, f * 3); const h = e.type === 'hold' ? e.player : null, l = e.type === 'hold' ? null : e.type;
     if (!holder.length || holder[holder.length - 1][1] !== h) holder.push([f, h]); if (!flight.length || flight[flight.length - 1][1] !== l) flight.push([f, l]);
   }
@@ -214,6 +214,88 @@ test('time ramps are gentle and monotone', () => {
   const K = cam.ramp(0.5, 3.8, 6.2, {at: 3.1, width: 0.8, slow: 0.45});
   let last = -1, lo = 9, hi = 0; for (let c = 0; c < 6.2; c += 0.05) { const t = cam.timeAt(K, c); assert.ok(t >= last); if (last >= 0) { lo = Math.min(lo, (t - last) / 0.05); hi = Math.max(hi, (t - last) / 0.05); } last = t; }
   assert.ok(Math.abs(cam.timeAt(K, 6.2) - 3.8) < 1e-6 && hi < 1.3 && lo > 0.15 && hi / lo < 4, `${lo} ${hi}`);
+});
+
+// ---------------------------------------------------------------- V2.1: continuity of a shot list and reading; every rule with a case that is right and one that is wrong
+const cut = (S: any, camera: any[], o: any = {}) => ({stage: S, spec: spec(camera, {duration: 2, time: [[0, 0], [2, 2]], ...o})}) as any;
+const lies = (L: any[], o: any = {}) => cam.checkContinuity(L, {fps: FPS, ...o}).map((x) => x.code as string);
+const still = (r: any) => [{at: 0, rig: r}];
+const wide = still(orbit([0, 5, 1.2], 16, 62, 20, 40));
+test('continuity: time runs back only with a sign the viewer sees', () => {
+  const A = cut(S0, wide), on = cut(S0, wide, {time: [[0, 2], [2, 4]]}), back = cut(S0, wide, {time: [[0, 0.8], [2, 2.8]]});
+  assert.deepEqual(lies([A, on]), []);
+  assert.deepEqual(lies([A, back]), ['time-back']);
+  assert.deepEqual(lies([A, back], {cuts: [{after: 0, type: 'whip', frames: 8}]}), [], 'a transition is a sign');
+  assert.deepEqual(lies([A, back], {words: [{t0: 2, t1: 3, text: 'AGAIN'}]}), [], 'a word is a sign');
+  assert.deepEqual(lies([A, back], {words: [{t0: 0, t1: 1, text: 'AGAIN'}]}), ['time-back'], 'a word of the shot before is none');
+  assert.deepEqual(lies([A, cut(S0, wide, {time: [[0, 0.8], [2, 2.8]], cam: {role: 'action', essential: [], allow: ['replay']}})]), [], 'marked by hand');
+  assert.deepEqual(lies([{...A, spec: {...A.spec, style: 'a'}}, {...back, spec: {...back.spec, style: 'b'}}]), [], 'two looks of one moment are a comparison');
+  const one = (id: string, t: number) => { const p = S0.body(id, t).hips; return still(orbit([p[0], p[1], 1.5], 2.2, 80, 0, 24)); };
+  assert.ok(!lies([cut(S0, one('O3', 2)), cut(S0, one('X5', 1.5), {time: [[0, 1.5], [0.2, 1.7]], duration: 0.2})]).includes('time-back'), 'half a second back and nothing is seen twice');
+  assert.ok(lies([cut(S0, one('O3', 2)), cut(S0, one('X5', 0.5), {time: [[0, 0.5], [0.2, 0.7]], duration: 0.2})]).includes('time-back'), 'more than a second back is always told');
+});
+test('continuity: the attack keeps its direction on the screen', () => {
+  const left = cut(S0, still(orbit([-0.5, 5, 1.2], 15, 64, 78, 44))), right = cut(S0, still(orbit([-0.5, 5, 1.2], 15, 64, -78, 44)), {time: [[0, 2], [2, 4]]}), same = cut(S0, still(orbit([-0.5, 5, 1.2], 15, 64, 50, 44)), {time: [[0, 2], [2, 4]]});
+  assert.ok(lies([left, right]).includes('direction'));
+  assert.ok(!lies([left, same]).includes('direction'));
+  assert.ok(!lies([left, right], {cuts: [{after: 0, allow: ['line']}]}).includes('direction'));
+});
+test('continuity: three bodies in one column explain nothing', () => {
+  const S = scene({O1: [[0, 0, 7], [4, 0, 7]], X1: [[0, 0, 6], [4, 0, 6]], O5: [[0, 0, 5], [4, 0, 5]], X5: [[0, 0.1, 4.2], [4, 0.1, 4.2]]}, [hold('O1', 0, 4)]), meta = {cam: {role: 'action', essential: [{ids: ['O1', 'X1', 'O5']}]}};
+  assert.ok(lies([cut(S, still(orbit([0, 5.6, 1], 7, 84, 0)), meta)]).includes('stacked'));
+  assert.ok(!lies([cut(S, still(orbit([0, 5.6, 1], 7, 84, 60)), meta)]).includes('stacked'));
+});
+const LAY = scene({O5: [[0, 0, 7], [1.6, 0, 3.2], [4, 0, 3]], X5: [[0, -3.4, 5], [4, -3.4, 5]]}, [hold('O5', 0, 1.6), {type: 'layup', from: 'O5', t0: 1.6, t1: 2}]);
+test('continuity: basket and take-off are seen when he finishes', () => {
+  const o = {duration: 3, time: [[0, 0], [3, 3]]}, behind = lies([cut(LAY, still(orbit([0, 3, 1.9], 1.63, 137, 0, 64)), o)]), side = lies([cut(LAY, still(orbit([0, 2.6, 1.8], 7, 84, 90, 50)), o)]);
+  assert.ok(behind.includes('basket-hidden') && behind.includes('take-off'), behind.join());
+  assert.ok(!side.includes('basket-hidden') && !side.includes('take-off'), side.join());
+});
+test('continuity: a distance is not seen from its own direction', () => {
+  const S = scene({O3: [[0, 5, 5], [4, 5, 5]], X4: [[0, 3, 4], [4, 3, 4]]}, [hold('O3', 0, 2), {type: 'shot', from: 'O3', t0: 2, t1: 3}], 4, [{id: 'o', type: 'open_shooter', t0: 1.2, t1: 2.2, players: ['O3', 'X4'], geometry: {}, score: 1, text: '', short: '', how: ''}]);
+  const yaw = (Math.atan2(-2, 1) * 180) / Math.PI, o = {duration: 3, time: [[0, 0], [3, 3]], cam: {role: 'tactical', essential: [{ids: ['O3', 'X4']}]}};
+  assert.ok(lies([cut(S, still(orbit([4, 4.5, 1], 9, 76, yaw, 40)), o)]).includes('flat-distance'));
+  assert.ok(!lies([cut(S, still(orbit([4, 4.5, 1], 9, 76, yaw + 75, 40)), o)]).includes('flat-distance'));
+});
+test('continuity: a hand far behind the ball does not lie on it', () => {
+  const S = scene({O1: [[0, 0, 7], [4, 0, 7]], X1: [[0, 0.9, 5.4], [4, 0.9, 5.4]]}, [hold('O1', 0, 4)]), b = S.ball(1), h = S.body('X1', 1).hand[0], d = Math.hypot(h[0] - b[0], h[1] - b[1], h[2] - b[2]), f = [0, 1, 2].map((i) => (h[i] - b[i]) / d);
+  assert.ok(d > 1, `${d}`);
+  const pitch = (Math.acos(-f[2]) * 180) / Math.PI, yaw = (Math.atan2(f[0], -f[1]) * 180) / Math.PI;
+  assert.ok(lies([cut(S, still(orbit(b as V3, 12, pitch, yaw, 34)))]).includes('false-touch'), JSON.stringify({d, pitch, yaw}));
+  assert.ok(!lies([cut(S, still(orbit(b as V3, 12, pitch, yaw + 40, 34)))]).includes('false-touch'));
+});
+const FREE = scene({O1: [[0, -3, 7], [4, -3, 7]], X1: [[0, -2.6, 6], [4, -2.6, 6]], O3: [[0, 6.6, 1.6], [4, 6.6, 1.6]], X4: [[0, 5, 2.4], [2, 0.4, 4], [4, 4.2, 2.6]]}, [hold('O1', 0, 2), {type: 'pass', from: 'O1', to: 'O3', t0: 2, t1: 2.8}, hold('O3', 2.8, 4)], 4, [{id: 'h', type: 'help_commit', t0: 1.6, t1: 2.2, players: ['X4', 'O1', 'O3'], geometry: {}, score: 1, text: '', short: '', how: ''}]);
+test('the man who becomes free is essential 0.8 s before it happens, and the continuity rule wants him in the picture', () => {
+  assert.deepEqual(cam.freeSoon(FREE, 0.7).map((x) => x.id), []);
+  assert.ok(cam.freeSoon(FREE, 0.9).some((x) => x.id === 'O3' && x.used));
+  assert.ok(cam.essentialNow(FREE, 0.9).ids.includes('O3'));
+  const o = {duration: 3, time: [[0, 0], [3, 3]], cam: {role: 'tactical', essential: [{ids: ['O1']}]}};
+  assert.ok(lies([cut(FREE, still(orbit([-3, 6.6, 1], 8, 66, 0, 34)), o)]).includes('free-late'));
+  assert.ok(!lies([cut(FREE, still(orbit([1.6, 4.6, 1], 17, 62, 70, 44)), o)]).includes('free-late'));
+  assert.ok(!lies([cut(FREE, still(orbit([-3, 6.6, 1], 8, 66, 0, 34)), {...o, cam: {...o.cam, allow: ['free']}})]).includes('free-late'));
+});
+test('a turn of the camera is slow enough for the eye, the first and the last picture stay', () => {
+  const p = (c: number) => ({target: [0, 5, 1] as V3, dist: 12, pitch: 62, yaw: 120 * cam.ease(Math.max(0, Math.min(1, (c - 1.5) / 1))), fov: 38}), L = cam.limitTurn(p, 6, 35, 30);
+  assert.ok(L.before > 100 && L.peak <= 35 && !L.short, JSON.stringify([L.before, L.peak]));
+  assert.ok(Math.abs(L.path(0).yaw - p(0).yaw) < 1.5 && Math.abs(L.path(6).yaw - p(6).yaw) < 1.5);
+  assert.ok(cam.limitTurn(p, 2.6, 35, 30).short || cam.limitTurn(p, 2.6, 35, 30).peak <= 35, 'when the shot is too short it says so');
+  const keys = (q: (c: number) => any) => cam.bake(q, 6, 30), o = {duration: 6, time: [[0, 0], [6, 4]]};
+  assert.ok(lies([cut(S0, keys(p), o)]).includes('whip') && !lies([cut(S0, keys(L.path), o)]).includes('whip'));
+  assert.ok(!lies([cut(S0, keys(p), o)], {blur: true}).includes('whip'), 'motion blur of the renderer allows it');
+});
+test('V2.1 tactical views: nearly frontal and still, the wing view for a play as wide as the court', () => {
+  const t = {seconds: 3, time: [[0, 0], [3, 3]] as [number, number][]}, main = cam.make('tacticalMain', FREE, t), wing = cam.make('tacticalWing', FREE, t), best = cam.bestTactical(FREE, t);
+  assert.ok(main.keys.every((k: any) => Math.abs(k.rig.yaw) <= 15.01), 'the main view is frontal');
+  assert.ok(wing.framing.mean > 1.2 * main.framing.mean, `${wing.framing.mean} ${main.framing.mean}`);
+  assert.notEqual(best.name, 'tacticalMain'); assert.ok(best.framing.mean >= wing.framing.mean - 0.02); assert.match(main.hint ?? '', /too narrow/);
+  for (const m of [main, wing, best]) assert.ok(!lies([{stage: FREE, spec: spec(m.keys, {duration: 3, time: t.time, cam: {role: 'tactical', essential: cam.essentialOf(m.framing, (c: number) => c)}})}]).some((x) => x === 'free-late' || x === 'whip'));
+});
+test('V2.1 social views solve on every scene and never turn faster than 35 degrees per second', () => {
+  for (const n of ['socialLow', 'socialTrack', 'socialShoulder', 'socialOrbit', 'socialDribble', 'socialRim'] as cam.PresetName[]) for (const S of [S1, LAY]) {
+    const m = cam.make(n, S, {seconds: 2.4, time: [[0, 0.2], [2.4, 2.4]]});
+    assert.ok(m.keys.length > 60 && m.framing.mean > 0.2, `${n} ${m.framing.mean}`);
+    assert.ok(!lies([{stage: S, spec: spec(m.keys, {duration: 2.4, time: [[0, 0.2], [2.4, 2.4]]})}]).includes('whip'), n);
+  }
 });
 
 // ---------------------------------------------------------------- real plays (when their bodies are baked on this machine)

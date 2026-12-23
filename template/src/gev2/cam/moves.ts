@@ -48,4 +48,23 @@ export const MOVES = {
 export const withMoves = (p: Path, seconds: number, list: MoveSpec[] | undefined, s?: Stage, at?: (c: number) => number): Path => (list ?? []).reduce((q, m) => { const f = MOVES[m.move] as Move | undefined; if (!f) throw new Error(`gev2 camera: unknown move "${m.move}" (known: ${Object.keys(MOVES).join(', ')})`); return f(q, seconds, {...m, ...(at ? {at} : {})} as MoveArgs, s); }, p);
 /** from one path into another, without a jump in position, speed or acceleration */
 export const blendPath = (a: Path, b: Path, t0: number, t1: number): Path => (c) => { const u = cruise((c - t0) / Math.max(1e-3, t1 - t0), 0.42); if (u <= 0) return a(c); if (u >= 1) return b(c); const o = a(c), q = b(c); return blendOrbit({...o, yaw: q.yaw + wrap(o.yaw - q.yaw)}, q, u, true); };
+/** SPEED LIMIT of a travelling camera. A camera that turns faster than about 35 degrees per second is read as a row of still pictures when there is no motion blur (V2, Tactical Pro: 71 degrees
+ *  per second, 61 px per frame). The same way is spread over more time: the path is averaged over a window that grows until the turn is slow enough. Start and end stay where they are when
+ *  there is room, nothing overshoots; a path that is slow already comes back unchanged. `short` = the shot is too short for this way: cut, or put the camera nearer to its goal */
+export const limitTurn = (p: Path, seconds: number, max = 35, fps = 30): {path: Path; peak: number; before: number; short: boolean} => {
+  const n = Math.max(2, Math.round(seconds * fps) + 1), raw = Array.from({length: n}, (_, i) => p(i / fps));
+  for (let i = 1; i < n; i++) raw[i] = {...raw[i], yaw: raw[i - 1].yaw + wrap(raw[i].yaw - raw[i - 1].yaw)};
+  const row = (o: Orbit) => [...o.target, Math.log(o.dist), o.pitch, o.yaw, o.fov, o.roll ?? 0], w = Math.max(1, Math.round(0.2 * fps));
+  const peakOf = (L: Orbit[]) => { let m = 0; for (let i = w; i < L.length; i++) { const a = axes(L[i - w].yaw, L[i - w].pitch).f, b = axes(L[i].yaw, L[i].pitch).f; m = Math.max(m, (Math.acos(clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1)) * 180) / Math.PI / (w / fps)); } return m; };
+  const before = peakOf(raw), rows = raw.map(row);
+  let out = raw, peak = before;
+  // triangular average; the window is mirrored in value at both ends, so the first and the last picture keep their place
+  for (let k = 2; peak > max && k < n; k = Math.ceil(k * 1.18)) {
+    const soft = rows.map((_, i) => rows[0].map((__, c) => { let v = 0, g = 0; for (let j = -k; j <= k; j++) { const u = k + 1 - Math.abs(j), x = i + j, q = x < 0 ? 2 * rows[0][c] - rows[Math.min(n - 1, -x)][c] : x > n - 1 ? 2 * rows[n - 1][c] - rows[Math.max(0, 2 * (n - 1) - x)][c] : rows[x][c]; v += u * q; g += u; } return v / g; }));
+    out = soft.map((q) => ({target: [q[0], q[1], q[2]] as V3, dist: Math.exp(q[3]), pitch: q[4], yaw: q[5], fov: q[6], ...(q[7] ? {roll: q[7]} : {})}));
+    peak = peakOf(out);
+  }
+  const at = (c: number): Orbit => { const x = clamp(c * fps, 0, n - 1), i = Math.min(n - 2, Math.floor(x)); return blendOrbit(out[i], out[i + 1], x - i, true); };
+  return {path: peak === before ? p : at, peak, before, short: peak > max};
+};
 export {mix};

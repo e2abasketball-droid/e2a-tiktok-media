@@ -1,9 +1,10 @@
 // E2A Graphics Engine V2: cameras from the command line (src/gev2/cam). Run from template/:
 //   node --experimental-strip-types --no-warnings --import ../tools/lab/ball/json_hook.mjs scripts/gev2-cam.mts <command> ...
 //     presets                                       names and purpose of all presets and moves
-//     preset <play id> <preset> <out.json> ['{"seconds":4,"time":[[0,1],[4,5]]}']      one shot with that camera
+//     preset <play id> <preset> <out.json> ['{"seconds":4,"time":[[0,1],[4,5]]}']      one shot with that camera; preset "best" = the tactical view in which this play is read best (V2.1)
 //     auto <play id> <out.json> [--style signature|cinematic|tactical] [--seconds 24]     shot list of a reel
 //     check <spec.json | edit.json> [--json report.json]    camera validator, exit code 1 when something FAILs (a PASS is not an approval)
+//     continuity <edit.json> [--json out.json] [--blur]     V2.1: what the cuts and the pictures can lie about (time back, side of the court, stacked bodies, hidden basket, flat distance, free man too late, whip); exit code 1 on a FAIL
 //     fill <plan.json> <edit.json>                  an edit whose shots name a preset and effects of events instead of camera keys: solves all of them (docs CAMERA.md "Fill")
 //     balance [play ids] [--style signature,tactical]   where the action sits in the frame (automatic direction and one long tactical shot per play)
 //     sample <spec.json> <out.json> [frames=12]     the same frames as ONE quick spec: scripts/gev2-clip.mjs out.json folder/ renders the contact sheet of an edit
@@ -37,12 +38,14 @@ if (cmd === 'presets') {
   for (const [k, v] of Object.entries(cam.PRESETS)) console.log(`${k.padEnd(16)} ${v.about}`);
   console.log('\nmoves: ' + Object.keys(cam.MOVES).join(', '));
 } else if (cmd === 'preset') {
-  const [id, name, out, p] = a, s = stage(id), P = p ? JSON.parse(p) : {};
+  const [id, name0, out, p] = a, s = stage(id), P = p ? JSON.parse(p) : {};
   const seconds = P.seconds ?? 4, time = P.time ?? [[0, P.from ?? 0.2], [seconds, (P.from ?? 0.2) + seconds]];
-  const m = cam.make(name as cam.PresetName, s, {...P, seconds, time}), camera = m.keys;
+  const best = name0 === 'best' ? cam.bestTactical(s, {...P, seconds, time}) : null, name = best?.name ?? name0;
+  const m = best ?? cam.make(name as cam.PresetName, s, {...P, seconds, time}), camera = m.keys;
   fs.writeFileSync(out, JSON.stringify({anim: `gev2/anim/${id}.anim.json`, play: s.play, style: 'signature', tier: 'DEVELOPMENT', fps: 30, duration: seconds, time, camera, cam: {role: cam.PRESETS[name as cam.PresetName].role, preset: name, essential: cam.essentialOf(m.framing, (c) => cam.timeAt(time, c))}}));
   const f = m.framing;
   console.log(`${name}: yaw ${f.yaw.map((x) => x.toFixed(0)).join('..')} pitch ${f.pitch[0].toFixed(0)} fov ${f.fov} | players ${(100 * f.mean).toFixed(0)} % (smallest ${(100 * f.smallest).toFixed(0)}) hidden ${(100 * f.hidden).toFixed(0)} % ball hidden ${(100 * f.ballHidden).toFixed(0)} % | look-ahead ${f.calm} s, ${f.accel.toFixed(1)} h/s2 | ${f.tried} cameras tried -> ${out}`);
+  if (m.hint) console.log(`  ${m.hint}`);
 } else if (cmd === 'auto') {
   const [id, out] = a, s = stage(id);
   const r = cam.autoShots(s.play, s.intel!, {anim: s.anim, style: (opt('style', 'signature') as cam.DirectorStyle), seconds: Number(opt('seconds', '22'))});
@@ -53,6 +56,16 @@ if (cmd === 'presets') {
   if (opt('json')) fs.writeFileSync(opt('json')!, JSON.stringify(rep, null, 1));
   console.log(cam.reportText(rep));
   process.exitCode = rep.verdict === 'FAIL' ? 1 : 0;
+} else if (cmd === 'continuity') {
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec];
+  // a shot without a play of its own (still, closing card, bodies that are not here) is passed over, and said so
+  const L = shots.map((s: any, i: number) => { if (s.still) return null; try { return {spec: s, stage: stageOfSpec(s)}; } catch (e) { console.log(`shot ${i + 1} not judged: ${String((e as Error).message).slice(0, 120)}`); return null; } });
+  const lies = cam.checkContinuity(L, {fps: spec.fps, cuts: spec.cuts, words: cam.wordsOf(spec), blur: a.includes('--blur')});
+  if (opt('json')) fs.writeFileSync(opt('json')!, JSON.stringify(lies, null, 1));
+  for (const x of lies) console.log(`${x.level} ${x.code} shot ${x.shot} at ${x.clip.toFixed(2)} s (play ${x.play.toFixed(2)}): ${x.text}`);
+  const fails = lies.filter((x) => x.level === 'FAIL').length;
+  console.log(`continuity: ${fails} FAIL, ${lies.length - fails} WARN in ${L.filter(Boolean).length} of ${shots.length} shots`);
+  process.exitCode = fails ? 1 : 0;
 } else if (cmd === 'fill') {
   // plan = edit JSON; a shot may say {"preset": "elevated", "params": {"goal": 0.2}, "vfx": [{"effect": "screenImpact", "event": "screen_impact-1", "clip": [0.9, 2]}]}. Everything else is passed on.
   const V = await import('../src/gev2/vfx/catalogue.ts'), E = read(a[0]), fps = E.fps ?? 30;
