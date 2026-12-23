@@ -293,6 +293,19 @@ def test_intel_hammer_and_spain():
     assert has('gev2-spain', 'screen_impact', players=['O2', 'X5']) and has('gev2-spain', 'screen_impact', players=['O5', 'X1'])
 
 
+def test_the_man_who_throws_the_lob_reads_it():
+    """O1 throws before a helper gets to him: he still has one read, opened by the beaten defender, and the lob is valued where it is caught. A passer with a read of his own gets no second one"""
+    for i in ('gev2-spain', 'gev2-spain-dunk'):
+        E = json.load(open(os.path.join(PLAYS, i + '.intel.json')))['events']
+        d = [e for e in E if e['type'] == 'decision' and e['players'] == ['O1']]
+        lob = next(e for e in play(i)['ball'] if e['type'] == 'pass' and e.get('lob'))
+        assert len(d) == 1 and d[0]['t1'] == pytest.approx(lob['t0'], abs=0.03) and d[0]['t1'] - d[0]['t0'] >= 0.3
+        take = next(o for o in d[0]['geometry']['options'] if o['option'] == d[0]['geometry']['taken'])
+        assert take['option'] == 'pass O5' and take['why'].startswith('overhead') and take['value'] == max(o['value'] for o in d[0]['geometry']['options']) > 0.3
+    late = [e for e in json.load(open(os.path.join(PLAYS, 'gev2-hammer.intel.json')))['events'] if e['type'] == 'decision' and e['players'] == ['O1']]
+    assert len(late) == 1 and 'is beaten and the window' not in late[0]['how']
+
+
 def test_intel_zone():
     e = has('gev2-zone23', 'superiority')
     assert e['kind'] == 'overload' and e['geometry']
