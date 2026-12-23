@@ -23,7 +23,7 @@ export const fitWorld = (d: ShotData, a: any, W: number, H: number, safe: Safe, 
     const z = floor ? 0 : h * 0.5 * lines.length;
     // the word is centred by its two ends (perspective makes one half look longer than the other)
     s0 = zero((s) => (X(s - (wide * h) / 2, z) + X(s + (wide * h) / 2, z)) / 2 - mid, -9, 9);
-    h = zero((q) => X(s0 + (wide * q) / 2, z) - X(s0 - (wide * q) / 2, z) - goal, 0.15, a.maxH ?? (floor ? 3.2 : 4));
+    h = zero((q) => X(s0 + (wide * q) / 2, z) - X(s0 - (wide * q) / 2, z) - goal, 0.15, a.maxH ?? (floor ? 3.2 : 2.6 / lines.length));   // the word stays under the glass (2.9 m)
   }
   const at = [base[0] + dir[0] * s0, base[1] + dir[1] * s0];
   return floor ? {...a, at, yaw: deg, size: h} : {...a, at, yaw: deg, h};

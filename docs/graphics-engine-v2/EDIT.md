@@ -74,7 +74,7 @@ the players in front, mirrored in the varnish; they rise out of the floor one af
 | `lines` / `text` | one or two short lines, capitals are made here |
 | `at` | metres on the court. Behind the baseline (`y` -0.9 to -1.4) the word stands under the basket and everybody plays in front of it |
 | `yaw` | same sense as the cameras: use the yaw of the shot and the word faces the viewer |
-| `fit` | share of the free width the word fills at second `fitAt` of the shot (default: 0.7 s after `from`); height and centre are solved through the camera, then the letters stay where they are. Without it: `h` (cap height in m) or, on the floor, `w` / `size` |
+| `fit` | share of the free width the word fills at second `fitAt` of the shot (default: 0.7 s after `from`); height and centre are solved through the camera, then the letters stay where they are. The word is never higher than 2.6 m in total (`maxH` per line changes it), so it stays under the glass. Without `fit`: `h` (cap height in m) or, on the floor, `w` / `size` |
 | `look` | `signature` ivory face, gold sides · `gold` · `navy` for white halls · `light` letters of light for dark halls; or `colors` |
 | `from`, `to`, `in`, `out`, `stagger`, `gleam`, `dim` | seconds of the SHOT; `gleam: 0` switches the running light off |
 | floor only | `outline`, `color`, `rule: false` (thin gold line under the word), `yaw` (default: reads from the camera) |
