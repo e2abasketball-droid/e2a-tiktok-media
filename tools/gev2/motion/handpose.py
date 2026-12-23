@@ -349,6 +349,65 @@ def roll_with_hands(A, share=ROLL):
     A.ball.spin = q_new / np.linalg.norm(q_new, axis=1, keepdims=True)
     return {'held_frames': held, 'slide_p95_before': round(float(np.percentile(before, 95)), 2), 'slide_p95_after': round(float(np.percentile(after, 95)), 2)}
 
+THUMB_OUT = float(os.environ.get('GEV2_THUMB_OUT', 1.0))   # rad, the most a thumb opens to stay out of the ball (0 = round 1: the thumb that leads the hand to a rising
+                                                            # dribble or a catch went 3 to 5 cm into the ball for a few frames)
+
+
+def thumbs_out(A, most=THUMB_OUT):
+    """a thumb tip inside the ball of its own player (held, dribbled, about to be touched) opens about its own axis just enough to lie on the surface:
+    the smallest angle per frame, kept while needed and eased in and out over a few frames. Returns {'pid.side': [deepest before, after] cm}"""
+    from gev2.ball.common import R, from_rotvec
+    from anim import Rig
+    from engine import IX, fk
+    from mx import qconj, qmul, qrot
+    out = {}
+    if most <= 0:
+        return out
+    n, X = A.n, A.ball.pos
+    owner = expand(A.ball.holder_rle, n)
+    grid = np.linspace(0, most, 21)
+    for pid in sorted({o for o in owner if o}):
+        p = A.players[pid]
+        rig = Rig.get(p.rig)
+        mine = owner == pid
+        changed = False
+        for s in 'LR':
+            qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
+            P = fk(rig, qc, p.hips, p.sc)
+            jt, jh = IX[f'thumb.{s}'], IX[f'hand.{s}']
+            fg = rig.fingers[s]
+            head = P[:, jt]
+            arm = qrot(qc[:, jt], np.broadcast_to((np.array(fg['TT']) - rig.head[jt]) * p.sc, (n, 3)))
+            tax = qrot(qc[:, jh], np.broadcast_to(np.asarray(fg['thumbAxis'], float), (n, 3)))
+            depth = lambda th: np.linalg.norm(head + qrot(from_rotvec(-tax * th), arm) - X, axis=1) - R - 0.004  # noqa: E731
+            d0 = depth(0.0)
+            need = mine & (d0 < 0) & (np.linalg.norm(head - X, axis=1) < 0.3)
+            if not need.any():
+                continue
+            ang = np.zeros(n)
+            left = need.copy()
+            for th in grid[1:]:
+                ok = left & (depth(th) >= 0)
+                ang[ok] = th
+                left &= ~ok
+            ang[left] = most
+            a = ang
+            for _ in range(3):                                  # smooth in time, never less than needed
+                a = np.maximum(gauss(a[:, None], 1.5)[:, 0], ang)
+            a = gauss(a[:, None], 1.0)[:, 0]
+            a[a < 1e-3] = 0
+            dq = from_rotvec(-tax * a[:, None])
+            qn = qc.copy()
+            qn[:, jt] = qmul(dq, qc[:, jt])
+            q = np.array(p.q)
+            m = a > 0
+            q[m, jt] = qmul(qn[m, jt], rig.R[jt][None])
+            p.q = q
+            after = np.linalg.norm(head + qrot(dq, arm) - X, axis=1) - R
+            out[f'{pid}.{s}'] = [round(100 * float((d0 + 0.004)[mine].min()), 1), round(100 * float(after[mine].min()), 1)]
+            changed = True
+    return out
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -364,10 +423,11 @@ def main():
     back = palms_back(A)
     give = catch_give(A)
     roll = roll_with_hands(A, a.roll)
+    thumbs = thumbs_out(A)
     for pid, w in hand_weights(A, play).items():
         A.players[pid].hands = w
     A.save(a.out or a.anim)
-    print('hands', A.play, '%d players' % len(A.players), 'palms back on the ball %.1f cm' % (100 * back), 'catch give %s' % give, 'roll %s' % roll, *(['ball kept high', high] if high else []), '->', a.out or a.anim)
+    print('hands', A.play, '%d players' % len(A.players), 'palms back on the ball %.1f cm' % (100 * back), 'catch give %s' % give, 'roll %s' % roll, 'thumbs %s' % thumbs, *(['ball kept high', high] if high else []), '->', a.out or a.anim)
 
 
 if __name__ == '__main__':
