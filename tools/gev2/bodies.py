@@ -23,10 +23,14 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 PLAYS = os.path.join(REPO, 'template', 'tactical', 'plays')
 SCENARIOS = ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation']
 CLASSIC = ['spain-a-roll-ss', 'hammer-a-skip-ss', 'zo-main', 'e2al9-iso', 'lab-lm-right-v4']
+BAKE = 'scripts/gev2-bake-v33.mts'
 
 
 def run(cmd, cwd=REPO, ok=(0,)):
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    more = mode(os.path.join(cwd, cmd[cmd.index(BAKE) + 1])) if BAKE in cmd else []
+    p = subprocess.run(cmd + more, cwd=cwd, capture_output=True, text=True)
+    if more and p.returncode:                               # a play that the compiled mode refuses (pfh-keep): the mode of its own
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     if p.returncode not in ok:
         raise RuntimeError('%s\n%s' % (' '.join(cmd), (p.stdout + p.stderr)[-1500:]))
     return p
@@ -61,15 +65,8 @@ def one(ref, a):
     rep = {'play': pid, 'seconds': {}}
     try:
         if not (a.keep_v33 and os.path.exists(o('.v33.anim.json'))):
-            bake = lambda opt: run(['node', '--experimental-strip-types', '--no-warnings', '--import', '../tools/lab/ball/json_hook.mjs', 'scripts/gev2-bake-v33.mts',  # noqa: E731
-                                    os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60', *opt], cwd=os.path.join(REPO, 'template'))
-            try:
-                bake(mode(play))
-            except RuntimeError:
-                if not mode(play):
-                    raise
-                bake([])                    # a play that the compiled mode refuses (pfh-keep): the mode of its own
-                rep['v33_mode'] = 'plain'
+            run(['node', '--experimental-strip-types', '--no-warnings', '--import', '../tools/lab/ball/json_hook.mjs', 'scripts/gev2-bake-v33.mts',
+                 os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60'], cwd=os.path.join(REPO, 'template'))
         rep['seconds']['v33'] = round(time.time() - t0, 1)
         t = time.time()
         run([sys.executable, 'tools/gev2/motion/compile.py', '--play', play, '--base', o('.v33.anim.json'), '--out', o('.m2.anim.json'),
