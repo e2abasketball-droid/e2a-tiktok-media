@@ -46,8 +46,9 @@ Los gráficos leen este archivo: así ningún rótulo dice algo que no pasa en l
 ```bash
 mkdir -p $GEV2_ANIM && python3 ../tools/gev2/bodies.py gev2-under --out $GEV2_ANIM
 ```
-Al final escribe un resumen. Tiene que decir `final ball errors 0`. Lee también `frames of overlapping bodies`: cuerpos que se atraviesan. El ejemplo tiene 9 fotogramas (bloqueador y defensor):
-si un plano corto cae justo ahí, cambia el plano o separa los caminos.
+Al final escribe un resumen. Tiene que decir `final ball errors 0` y `0 frames of overlapping bodies`. El control de calidad del paso 9 mira además manos y pies y dice quién, dónde y cuándo.
+Si dos cuerpos se atraviesan, cambia en el escenario el camino (`via`), el sitio (`spot`) o el segundo del bloqueador y repite los pasos 1 a 4 (10 s). En el ejemplo hicieron falta 19 variantes:
+el camino de llegada quitó un fallo y mover el bloqueo 9 cm quitó los otros dos.
 
 ### Paso 5. Empaquetar (3 a 20 s, cada vez que cambian el código o los cuerpos)
 ```bash

@@ -9,7 +9,7 @@
   "X1": {"guards": "O1", "role": "On the ball, goes under"}, "X5": {"guards": "O5", "role": "Drop big"}, "X2": {"guards": "O2"}, "X3": {"guards": "O3"}, "X4": {"guards": "O4"}},
  "coverage": {"scheme": "man", "ball_screen": "drop", "on_ball": "under"},
  "actions": [
-  {"id": "pnr", "who": "O5", "do": "screen", "kind": "ball", "on": "X1", "for": "O1", "near": [-0.5, 8.1], "via": [[-1.9, 7.2]], "start": 0.35, "leave": "use.shoulder+0.3"},
+  {"id": "pnr", "who": "O5", "do": "screen", "kind": "ball", "on": "X1", "for": "O1", "near": [-0.5, 8.1], "spot": [-0.70, 8.22], "via": [[-3.0, 7.1]], "start": 0.0, "leave": "use.shoulder+0.3"},
   {"id": "use", "who": "O1", "do": "use", "screen": "pnr", "start": "pnr.set+0.22", "path": [[-2.0, 8.4, 3.2]], "pace": 3.6},
   {"id": "roll", "who": "O5", "do": "roll", "start": "use.shoulder+0.3", "path": [[0.6, 6.0], [0.8, 4.4], [0.8, 3.6]], "pace": 4.6},
   {"id": "shot", "who": "O1", "do": "shoot", "start": "use.end+0.05", "flight": 1.15}],

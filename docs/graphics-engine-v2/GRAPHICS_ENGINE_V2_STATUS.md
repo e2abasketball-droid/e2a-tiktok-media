@@ -31,7 +31,7 @@ las rellena quien dirige la noche.
 | Edición | montaje en un archivo de datos, 14 transiciones, letras dentro de la sala, exportador | sí | 0,8 s por fotograma de plano, 2,7 en transición (tamaño final con píxel a la mitad) | sí | ninguna pieza larga exportada a tamaño final | `EDIT.md` |
 | Cycles | fotografía de la misma escena (portadas, congelados) | sí | 118 a 120 s por imagen de 1080x1920; clip 44 s por fotograma a 720x1280 | sí | demasiado lento para clips sin tarjeta gráfica | `CYCLES.md` |
 | Control de calidad | seis jueces en un comando | sí | unos 3 s sin vídeo | sí | no juzga si algo parece natural; no aprueba nada | `CAMERA.md` |
-| Kit y guía | 3 estilos, 14 luces, 14 cámaras, 3 clubes, 7 formatos, un montaje completo | sí | 14 archivos y hojas probados | sí | la jugada de ejemplo tiene 3 fallos de cuerpos (apartado 4) | `GUIA_DE_USO.md` |
+| Kit y guía | 3 estilos, 14 luces, 14 cámaras, 3 clubes, 7 formatos, un montaje completo | sí | 14 archivos y hojas probados | sí | probarlo con una segunda jugada y con quien no lo ha construido | `GUIA_DE_USO.md` |
 | Comparación con el motor antiguo | hojas y vídeo antes / ahora | en marcha | en marcha | en marcha | <!-- OLA3: compare --> | `COMPARISON.md` |
 | Piezas de muestra | SIGNATURE, CINEMATIC, TACTICAL, SHOWCASE | en marcha | en marcha | en marcha | <!-- OLA3: sig, cine, tac, show --> | carpeta `tools/gev2/pieces/` |
 
@@ -49,7 +49,7 @@ Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C
 | D03 | `gev2-spain` 5,98 s | mano de X3 dentro de O5 en la finalización | A | bodies <!-- OLA3 --> |
 | D04 | `gev2-spain` 1,95 s | dos zapatillas se tocan | C | bodies <!-- OLA3 --> |
 | D05 | `gev2-zone23` 5,38 s | mano de X3 dentro de O1 durante 0,28 s | A | bodies <!-- OLA3 --> |
-| D06 | `gev2-under` (ejemplo del kit) 0,87 / 2,35 / 2,95 s | mano de X5 16 cm dentro de O5; muslo y antebrazo de X1 en O5 (12 y 15 cm) | B | nadie |
+| D06 | defensor que choca con un bloqueo | al girar, su mano o su antebrazo cruza el tronco del bloqueador unos 0,1 s (hasta 17 cm). En el ejemplo del kit se evitó moviendo el sitio del bloqueo; queda un aviso: 10 cm, 0,05 s, a los 2,47 s | B | nadie: el arreglo de verdad está en `motion/behave.py` |
 | D07 | plano táctico | jugadores en el 55 % superior, madera vacía abajo | B | sig <!-- OLA3 --> |
 | D08 | grada | filas de muñecos iguales en cuanto no están desenfocadas | B | fix <!-- OLA3 --> |
 | D09 | finalizaciones | la bandeja usa la mano del motor antiguo, no la mano lejos del defensor; no hay mate | B | bodies <!-- OLA3 --> |
@@ -62,8 +62,8 @@ Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C
 | D16 | exportador | `--plan` deja una carpeta `.frames`; la siguiente exportación con ese nombre se para con el código 4 | C | show; en la guía está el remedio |
 | D17 | `gev2-vfx.mts direct` | no lee `GEV2_ANIM`; hay que pasar `--anims` | C | tac; en la guía está el remedio |
 
-Arreglado durante este trabajo: las imágenes de Cycles fallaban con los 12 personajes actuales (la cara es una mezcla y el lector esperaba un nombre); las pruebas del motor nuevo y las del
-laboratorio no podían correr juntas.
+Arreglado durante este trabajo: las imágenes de Cycles se paraban con los 12 personajes actuales, y después salían sin pelo y con gafas negras; las pruebas del motor nuevo y las del
+laboratorio no podían correr juntas; la jugada de ejemplo tenía tres cuerpos que se atravesaban.
 
 ## 5. Lo que no se ha hecho nunca (para no suponerlo)
 - Exportar un reel entero a 1080x1920 con el motor nuevo y contar el tiempo real. <!-- OLA3 -->
