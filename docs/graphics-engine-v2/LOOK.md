@@ -220,15 +220,19 @@ Old floor and arena against the new ones, `signature`, tactical camera, PRODUCTI
 frame 1.25 s before, 1.30 s after (+4 %, budget +8 %). The medians (1.69 and 1.42 s) say more about the load of the machine than about the code. The wide
 camera and the seconds per light set-up are still to be measured (`legibility.py lights --time`).
 
-Flicker (`blink.py`, still camera): new floor and house in `signature`, 8 frames in the tactical camera: 0.315 % blinking pixels (before 0.327 %),
-0.006 % blinking all the time, PASS. **The one-second clips of the three final directions are still to be rendered**
-(`tools/gev2/flick.sh <style>`).
+Flicker (`tools/gev2/flick.sh <style>`: one second of `gev2-spain`, still tactical camera, 30 frames, tier PRODUCTION; `blink.py`), with the new stands:
+
+| look | pixels that blink, mean | worst frame | blinking all the time | brightness step | |
+|---|---|---|---|---|---|
+| `signatureV2` | 0.299 % | 0.411 % | 0.0000 % | 0.30 | PASS |
+| `cinematic3d` | 0.349 % | 0.504 % | 0.0002 % | 0.26 | PASS |
+| `tacticalPro` | 0.270 % | 0.389 % | 0.0002 % | 0.28 | PASS |
 
 Known weaknesses:
 - The matrix is one frame of one play from two cameras: enough to compare presets with each other, no promise for every play. Run `legibility.py frame` on
   the key frame of a new reel.
 - Ball against wood for red-green colour-blind viewers and in greyscale stays the weakest number of `signatureV2` and `cinematic3d` (section 8).
-- `cinematic3d` is no teaching look: the cobalt defence keeps dE 29 on average, but the weakest 10 % of its outline fall to 7 on the dark floor. Explain the play in
+- `cinematic3d` is no teaching look: the cobalt defence keeps dE 29 on average, but the weakest 10 % of its outline fall to 8 on the dark floor. Explain the play in
   `tacticalPro`.
 - Shirt numbers do not identify players in the tactical camera on a phone: of five visible numbers two are taller than 9 px at 360 px width (at court
   level all five). Explanations need labels from the graphics layer.
