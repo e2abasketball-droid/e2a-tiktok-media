@@ -18,6 +18,7 @@ sequence of REAL movement for every player and adapts it to the authored tactics
 | Compiler | `compile.py` | command line, tags per frame (`slide:L`, `run`, `dribble`, `v33:shot`...), JSON report per player: path error, clips used, V3.3 windows |
 | Plan | `plan.py` | before the search: who reacts to a shot, landing space, screeners 0.2 s earlier, distance at a screen (section 6) |
 | Behaviour | `behave.py` | contests, dribble stance, screens, pass, catch, follow-through, layup knee, eyes, on top of the captured bodies (section 6) |
+| Screens that touch | `touch.py`, `screening.py` | distance of two skins, a set screener who takes the hit, a defender whose trunk runs into him (section 6a) |
 | Dunk, life, contacts | `dunk.py`, `life.py`, `contacts.py` | two-hand dunk, waiting bodies that are alive from close, hands and shoes outside of the other players (section 6b) |
 | Line-up | `lineup.py` | ten standing players for an opening picture, `row` or `wedge` (section 6b) |
 | Hands | `handpose.py` | the `grip / open / flick / fist` channel of `CONTRACTS.md` 1b, from the ball states |
@@ -35,6 +36,8 @@ python3 tools/gev2/motion/library.py build <cmu-mocap/data>          # once, off
 python3 tools/gev2/motion/compile.py --play template/tactical/plays/X.json --base X.v33.anim.json --out X.m2.anim.json --report X.m2.report.json
 python3 tools/gev2/motion/slide.py X.v33.anim.json X.m2.anim.json [--per-player] [--pops] [--json out.json]
 python3 -m pytest -q tools/tests/test_gev2_motion.py                  # 23 tests; the compiler tests need a V3.3 bake (GEV2_ANIM=<file>)
+GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_screens.py  # 11 tests of section 6a and of the lob
+python3 tools/gev2/motion/touch.py x.anim.json --pair O5,X1 --t0 2.2 --t1 3.0   # distance of two trunks and of two whole bodies, skin to skin, in cm
 GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 20 tests of section 6 on the finished files of the ten plays
 GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_closeup.py  # 24 tests of section 6b
 python3 tools/gev2/motion/lineup.py --help                                # the line-up: row or wedge, seconds, who holds the ball
@@ -159,7 +162,7 @@ distances, speeds and events of the play, never per play; the authored basketbal
 | Shooter | arm stays up 0.55 s, wrist broken down within 0.12 s, the guide hand comes down first. Layup: the knee on the ball side goes up while that foot is in the air |
 | Handler below 1.2 m/s | hips at 0.81 to 0.84 of standing, chest over them, feet 0.40 m or more, ball beside the hip (not where his own leg passes), the free forearm guards it |
 | Pass and catch | a standing passer turns his trunk to the receiver, steps 0.20 m (the foot lands 0.05 s AFTER the release, before it the judge calls a travel) and his arms stay on the line of the pass. The receiver shows both palms from 0.6 s before the catch |
-| Screen | the screener arrives 0.2 s earlier and holds one captured moment: both feet down, wide, hips at 0.87 of standing, fists. The defender keeps off his legs until half a second before the contact, then slows down, turns side-on, reaches round him and goes round, not through. The screener turns out of the screen when that man has turned away, at 200 deg/s |
+| Screen | the screener arrives 0.2 s earlier and holds one captured moment: both feet down, wide, hips at 0.87 of standing, fists. The defender runs into him and goes round, not through: section 6a. The screener turns out of the screen when that man has turned away, at 135 deg/s |
 | Waiting | weight shift and breathing for everybody who stands; a swinging leg passes beside the standing one; free arms that snapped are spread over 0.2 s |
 | Eyes | handler: rim and next receiver; attackers: ball; defenders off the ball: ball and man in turn; everybody: a shot. The head stays within 85 deg of the chest and turns below 620 deg/s |
 
@@ -232,6 +235,31 @@ stkr-roll) ran without a crash: every contest +0.53 m or more, no slide over 2 c
   his leg passes: the first of the two is gone, the second is still there.
 - 1.04 m of room for a shooter: one 2.9 cm slide (gev2-iso X4). 0.98 m is the most the ten plays allow.
 
+## 6a. Screens that touch (wave 4: `touch.py`, `screening.py`)
+Up to wave 3 the screened defender stopped 11 to 34 cm in front of the screener: roots 0.64 m apart by the scenario, two trunks of 0.3 m, air. Now the SKINS meet. `touch.Skin` poses the light A4 mesh
+(trunk, shoulders, or the whole body), a KD-tree gives the distance to the other man, the sign comes from the normals. `screening.py` works on both men inside `compile.py`, around the foot lock:
+
+| part | what it does |
+|---|---|
+| Screener | feet 0.57 to 0.64 m apart, hips at 0.87 of standing, chest over the knees, fists crossed in front of his own chest. Both feet are down 0.27 s or more before the authored start and take no step until he leaves (`footlock(still=...)`). The hit moves him 3 cm and 4.5 degrees back, then he stands again |
+| Defender (`Meet`) | a horizontal shift (up to 0.25 m) and a lean of the trunk, corrected seven times from the measured skins (four times before the foot lock, three after it), so that trunk and shoulders lie on the screener for 0.37 s (`HOLD`) and never deeper. In 28 frames, out 30. The feet are planned again on the new path; the leg that swings goes round the legs of the screener (`step_round`) |
+| His arms (`bar_arm`) | the near hand leads low along the front of the screener, elbow down, the other arm stays in front of his own ribs. `contacts.py` may push the arms of a set screener 5 cm, not more |
+
+| before / after, skin to skin at the contact | ball screen O5 on X1 (spain) | back screen O2 on X5 (spain / dunk) | hammer O4 on X2 | under O5 on X1 |
+|---|---|---|---|---|
+| gap between the trunks (cm) | 11.1 / -0.7 | 33.7 / -0.5, +1.4 | 23.7 / -0.7 | - / 8.5 (hip and thigh touch) |
+| trunks touch for (s) | 0 / 0.63 | 0 / 0.23, 0.20 | 0 / 0.60 | 0 / 0 |
+| any part touches for (s) | 0 / 0.67 | 0 / 0.40, 0.30 | 0 / 0.60 | - / 0.23 |
+
+`bodies.py` prints these numbers for every screen, `behaviour.py` writes them (`trunk_gap, touch_s, body_gap, body_s`). A gap from -2 to +3 cm is a contact. The user of the screen passes the outside shoulder at 6 cm (spain).
+Overlapping bodies, slides, pelvis pops, joint limits: 0 in the four plays. The largest acceleration of a pelvis is 47 to 53 m/s2.
+
+### Tried and rejected (wave 4)
+- The contact solved on the upper arm (the arm is in, the chest is 15 cm away) or only before the foot lock (the lock moves the pelvis 3 cm again).
+- One lean for every screen: 15 degrees more on a man who already leans is a dive. The limit is the lean he has at the end: 17 degrees, 11 when the screener comes from behind.
+- Hand of the defender on the chest or on the far shoulder of the screener, or raised to the near one: it stands in front of his own face.
+- A light smoothing of the shift (2.5 frames): 71 m/s2 at the pelvis. Now 4 frames, and the correction cannot wind up while nobody touches.
+
 ## 6b. Finishes, contacts and life from close (wave 3: `dunk.py`, `contacts.py`, `life.py`, `lineup.py`)
 Order inside `bodies.py`: V3.3 bake, `compile.py`, `ball/refit.py`, `dunk.py` (only a layup event with `"dunk": true, "hands": 2`), `life.py`,
 `contacts.py`, `handpose.py`, judges. The marks of the play (pelvis paths, events, ball flights) are not touched by `life` and `contacts`.
@@ -303,13 +331,13 @@ What is left is the fists of the screeners while they touch the other man (`gev2
 About 35 s per play.
 
 ## 7. Known defects of M2
+- `gev2-under`: only hip and thigh touch (0.23 s), the trunks stay 8.5 cm apart. Back screen: the trunks touch 0.2 s, then hip and thigh. The upper arm of the hammer defender presses 1 to 5 cm into the screener.
 - One kind of dunk only: two hands, one-foot take-off, from in front of the ring. A `dunk` without `"hands": 2` is still solved as a layup. The finishing hand is the outside
   hand of the floor side, not the hand away from the defender.
 - The hand mesh has one curl for all four fingers: from less than 2 m a relaxed hand still looks simple.
 - A screen set late by the play itself: zo O4 lands his last foot 0.18 s after the authored start (0.48 s before the contact), because his track still
   moves; spain-a O5 moves 0.39 m while he "stands".
-- The screened defender is held up, but no force passes between the bodies: the smallest gap to the screener is -2 to 35 cm in the seven screens
-  he runs into (`behaviour.py`, trunk, head and legs as capsules).
+- The five classic plays keep their old files: their screened defenders still stop in front of the screener. `bodies.py <play>` builds them with section 6a.
 - zo O5 and X4: thigh 4 cm inside thigh for 0.18 s when the screener arrives. zone23: 13 frames in 8.4 s with feet or shins of the same player crossing.
 - tri3-help: the guide hand of the shooter touches the head of the close-out man 0.4 s after the release.
 - A travel that the play asks for stays: e2al9 O2 at 0.0 s (two captured steps before the first dribble).
