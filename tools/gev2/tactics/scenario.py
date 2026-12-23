@@ -443,6 +443,9 @@ def validate(play, spec=None):
                     k = at(e['at'])
                     d = min((abs(st.P[x][k] - st.P[e['open']][k]), x) for x in st.deff)
                     ok, val = e.get('min', 0) <= d[0] <= e.get('max', 99), f'{d[1]} {d[0]:.2f} m'
+                elif 'lane' in e:
+                    m1, d1 = SP.lane(st, e['lane'], at(e['at']))
+                    ok, val = m1 >= e.get('min', 1.0), f'{d1} {m1:.2f} m from the line to the rim'
                 elif 'near' in e:
                     k = at(e['at'])
                     d = abs(st.P[e['near'][0]][k] - st.P[e['near'][1]][k])

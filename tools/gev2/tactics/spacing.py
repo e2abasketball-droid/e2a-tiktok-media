@@ -3,7 +3,7 @@ the tracks of any play. report(play) returns numbers and a list of timed warning
 """
 import math
 
-from geo import DT, HOOP, F, clamp, dot, in_corner, in_paint, is_three, seg, side, time_for, unit
+from geo import DT, HOOP, F, arm, ball_z, clamp, dot, in_corner, in_paint, is_three, seg, side, time_for, unit
 
 MIN_GAP = 2.8            # m between two attackers who are not in a screen, hand-off or cut (template/src/lab/vi TH.tooClose)
 IDEAL = (3.6, 7.5)       # m to the nearest team mate for perimeter players (European spacing: 4-5 m)
@@ -41,6 +41,22 @@ class State:
 
     def k(self, t):
         return max(0, min(self.n - 1, int(round(t * self.hz))))
+
+
+def flight_clearance(S, e):
+    """the ball of a real pass against every defender where he IS at that moment: smallest (distance - arm reach at the height of
+    the ball), who, when (s after the release), ball height. > 0 = the ball really clears everybody."""
+    k0, k1 = S.k(e['t0']), S.k(e['t1'])
+    A, B = S.P[e['from']][k0], S.P[e['to']][k1]
+    best = (9.0, None, 0.0, 0.0)
+    for k in range(k0 + 2, max(k0 + 3, k1 - 1)):
+        u = (S.t[k] - e['t0']) / max(1e-6, e['t1'] - e['t0'])
+        Q, z = A + (B - A) * u, ball_z(e, u)
+        for d in S.deff:
+            m = abs(S.P[d][k] - Q) - arm(z)
+            if m < best[0]:
+                best = (m, d, S.t[k] - e['t0'], z)
+    return best
 
 
 def openness(S, a, b, k, speed=8.5, skip=()):
@@ -138,13 +154,13 @@ def report(play, step=0.1, scr=()):
             continue
         k0, k1 = S.k(e['t0']), S.k(e['t1'])
         A, B = S.P[e['from']][k0], S.P[e['to']][k1]
-        near = min(((min(abs(S.P[d][k] - (A + (B - A) * ((S.t[k] - e['t0']) / max(1e-6, e['t1'] - e['t0'])))) for k in range(k0 + 2, max(k0 + 3, k1 - 1))), d) for d in S.deff))
+        near = flight_clearance(S, e)
         cd = min((abs(S.P[d][k1] - S.P[e['to']][k1]), d) for d in S.deff)
         passes.append({'from': e['from'], 'to': e['to'], 't0': e['t0'], 't1': e['t1'], 'length': round(abs(A - B), 2), 'speed': round(abs(A - B) / (e['t1'] - e['t0']), 1),
-                       'clearance': round(near[0], 2), 'closest': near[1], 'defender_at_catch': cd[1], 'distance_at_catch': round(cd[0], 2)})
-        if near[0] < 0.6 and e.get('style') != 'handoff':
+                       'clearance': round(near[0], 2), 'closest': near[1], 'at': round(near[2], 2), 'ball_height': round(near[3], 2), 'defender_at_catch': cd[1], 'distance_at_catch': round(cd[0], 2)})
+        if near[0] < 0.0 and e.get('style') != 'handoff':
             warn.append({'code': 'PASS_LINE_TIGHT', 'who': f"{e['from']}->{e['to']}", 't0': round(e['t0'], 2), 't1': round(e['t1'], 2), 'value': round(near[0], 2),
-                         'text': f"{near[1]} is {near[0]:.2f} m from the line of the pass"})
+                         'text': f"{near[1]} can touch the ball {near[2]:.2f} s after the release ({-near[0]:.2f} m inside his arms, ball at {near[3]:.1f} m)"})
     # cut timing: the cutter arrives when the ball can see him
     cuts = []
     for e in play['ball']:

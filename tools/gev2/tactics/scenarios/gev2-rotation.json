@@ -10,8 +10,8 @@
   "X4": {"guards": "O4", "role": "Low man"}, "X5": {"guards": "O5", "role": "Stays with the strong corner"}},
  "coverage": {"scheme": "man", "help": "auto"},
  "actions": [
-  {"id": "jab", "who": "O2", "do": "dribble", "path": [[-5.75, 5.95]], "start": 0.5, "pace": 2.6},
-  {"id": "drive", "who": "O2", "do": "drive", "start": "jab.end+0.06", "path": [[-4.6, 6.55], [-2.6, 5.05], [-1.45, 3.75]]},
+  {"id": "jab", "who": "O2", "do": "dribble", "path": [[-5.85, 6.0]], "start": 0.5, "pace": 2.6},
+  {"id": "drive", "who": "O2", "do": "drive", "start": "jab.end+0.06", "path": [[-4.6, 6.9], [-3.4, 6.35], [-2.4, 5.15], [-1.45, 3.75]]},
   {"id": "kick", "do": "pass", "from": "O2", "to": "O4", "style": "overhead", "arc": 3.0, "start": "max(help.set+0.1, drive.end+0.25)", "guess": 3.0},
   {"id": "extra", "do": "pass", "from": "O4", "to": "O3", "style": "chest", "start": "kick.catch+0.4", "guess": 4.6},
   {"id": "shot", "who": "O3", "do": "shoot", "start": "extra.catch+0.62", "contested": true}],

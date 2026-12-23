@@ -162,3 +162,23 @@ def plan_run(p0, pts, t0, pace, t1=None):
     names = {p[3]: t0 + tt[i] for i, p in zip(idx, pts) if len(p) > 3 and p[3]}
     keys = F.keys_from(path, v, t0)
     return keys, t0 + tt[-1], names
+
+
+def ball_z(e, u):
+    """height of the ball on a pass at u (0..1), same formulas as template/src/tactical/play.ts (hand heights: 1.35 m chest,
+    2.05 m loaded overhead, catch 1.40 m)"""
+    T, st = e['t1'] - e['t0'], e.get('style', 'chest')
+    if st == 'overhead':
+        z0, z1 = 2.05, 1.40
+        return z0 + (z1 - z0) * u + max(0.25, e.get('arc', 2.4) - (z0 + z1) / 2) * math.sin(math.pi * u)
+    if st == 'bounce':
+        k = 0.62
+        return 1.20 * (1 - u / k) ** 1.15 + 0.12 * (u / k) if u < k else 0.12 + 1.1 * math.sin(((u - k) / (1 - k)) * math.pi * 0.5)
+    if st == 'handoff':
+        return 1.0
+    return 1.35 + 0.05 * u + 0.5 * 9.81 * T * T * u * (1 - u)
+
+
+def arm(z):
+    """horizontal distance a standing defender covers with his arms at height z (m): 0.75 up to the shoulders, 0 above 2.75"""
+    return 0.75 * (1 - clamp((z - 1.9) / 0.85, 0.0, 1.0))

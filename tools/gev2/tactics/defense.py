@@ -125,6 +125,7 @@ _Z = {'TOP': ((0.0, 8.75), {'X1': (1.65, 7.05), 'X2': (-1.65, 7.05), 'X3': (3.25
       'WING': ((-5.05, 7.0), {'X1': (-0.55, 6.3), 'X2': (-4.15, 6.1), 'X3': (1.25, 2.3), 'X4': (-4.15, 2.75), 'X5': (-1.95, 2.25)}),
       'CORNER': ((-6.85, 1.25), {'X1': (-0.3, 5.45), 'X2': (-3.15, 5.0), 'X3': (0.6, 2.15), 'X4': (-6.0, 1.65), 'X5': (-2.35, 1.85)}),
       'SHORT': ((-4.25, 0.95), {'X1': (-0.15, 5.5), 'X2': (-3.0, 5.3), 'X3': (0.8, 2.1), 'X4': (-4.9, 1.75), 'X5': (-3.2, 1.45)}),
+      'GAP': ((-3.6, 3.2), {'X1': (-0.9, 5.35), 'X2': (-3.3, 5.0), 'X3': (0.95, 2.3), 'X4': (-5.1, 2.3), 'X5': (-2.6, 2.75)}),   # ball in the mid-post gap: engine addition
       'HIGH': ((0.0, 5.25), {'X1': (0.9, 6.45), 'X2': (-0.9, 6.45), 'X3': (2.6, 2.5), 'X4': (-2.6, 2.5), 'X5': (0.0, 3.05)})}
 _MIR = {'X1': 'X2', 'X2': 'X1', 'X3': 'X4', 'X4': 'X3', 'X5': 'X5'}
 ZONE_KEYS = []
@@ -192,7 +193,7 @@ def step(P, V, T, VT, vcap, brake, bodies):
         C, R = b[0], b[1]
         w = P - C
         gap = abs(w) - R
-        if gap < 1.2:
+        if gap < 2.4:
             n = unit(w) if abs(w) > 1e-6 else 1 + 0j
             vb = clamp(dot(b[4], n), 0.0, 3.5) if len(b) > 4 else 0.0        # a body that comes at him: he gives way
             vin, ok = vb * (1 - smooth(gap, 0.0, 0.7)) - dot(Vd, n), math.sqrt(2 * 5.0 * max(0.0, gap - 0.02))
@@ -295,9 +296,9 @@ class Defence:
                 self.beat_k = k
                 self.marks['beat'] = c.t[k]
                 self.marks['beat.' + own] = c.t[k]
-                if self.big_on(k) is None:
+                if self.big_on(k) is None and not (self.tagger and own == self.tag_on):
                     self.pick_helper(k, own, b)
-        if self.beat_k is not None and self.helper is None and b and self.big_on(k) is None and self.cov.get('help') != 'none' and abs(H - HOOP) < 7.5:
+        if self.beat_k is not None and self.helper is None and not (self.tagger and own == self.tag_on) and b and self.big_on(k) is None and self.cov.get('help') != 'none' and abs(H - HOOP) < 7.5:
             self.pick_helper(k, own, b)
         # a roller / cutter free behind the defence: the low man tags him
         if self.tagger is None and self.cov.get('scheme') != 'zone23' and self.cov.get('tag', 'auto') != 'none':
@@ -328,6 +329,8 @@ class Defence:
         for d in self.ids:
             if d == b or self.man[d] == own or self.man[d] is None:
                 continue
+            if self.cov.get('hug', {}).get(d, 0) >= 0.9 and self.cov.get('help') != d:
+                continue                                              # scouting report: he never leaves this shooter
             out.append(d)
         return out
 
@@ -545,17 +548,18 @@ class Defence:
             return T, 0j, V_SPRINT, 3.1, 'closeout', 0.05
         far = abs(self.pos[d] - guard_spot(B))
         since = next((k * DT - e['t1'] for e in reversed(c.ball) if e['type'] == 'pass' and e['to'] == own and e['t1'] <= k * DT), 9)
-        if since < 1.2 and far > 0.45 and abs(VB) < 1.5:              # still running at the catcher
-            return closeout_spot(B), 0j, V_SPRINT, 3.1, 'closeout', 0.05
         u = unit(HOOP - B)
         rel = self.pos[d] - B
         front = dot(rel, u)
-        helped = self.helper and k >= (self.help_k or 0) + 6
+        if since < 1.2 and far > 0.45 and abs(VB) < 1.5 and front > 0.2:              # still running at the catcher
+            return closeout_spot(B), 0j, V_SPRINT, 3.1, 'closeout', 0.05
+        helped = (self.helper and k >= (self.help_k or 0) + 6) or (self.tagger and self.tagger != d and own == self.tag_on and k >= self.tag_k + 6)
         if front < 0.2 and dot(VB, u) > 1.0 and not helped:           # beaten: turn, run, get back between the ball and the rim
             T = B + VB * 0.22 + u * 0.95
             return T, VB * 0.9, V_SPRINT, 5.0, 'chase', 0.05
-        if helped and front < 0.6:                                    # the help has the front: take away the pass back to the middle
-            T = B + unit(complex(0, 7.0) - B) * 0.95
+        if helped and front < 0.75:                                   # the help has the front: stay on the hip where he is, take away the pull-back
+            dv = unit(VB) if abs(VB) > 1.2 else u
+            T = B + dv * 1j * (1 if cross(dv, rel) > 0 else -1) * 0.80 - dv * 0.60
             return T, VB * 0.6, V_RUN, 4.5, 'recover', 0.12
         sh = cov.get('shade', {}).get(d, 0.0)
         s = next((x for x in c.screens if x['kind'] == 'ball' and x['on'] == d and c.k(x['set']) - 12 <= k <= c.k(x['use']) + 10), None)
@@ -563,13 +567,17 @@ class Defence:
             n = unit(B - complex(0, B.imag)) * -1                     # get on the high side, send the ball to the sideline
             T = B + unit(unit(HOOP - B) * 0.55 + n * 0.8) * 1.0
             return T, VB * 0.9, V_SLIDE, 5.5, 'ice', 0.12
+        s = next((x for x in c.screens if x['kind'] == 'ball' and x['on'] == d and x.get('shoulder') is not None and c.k(x['use']) <= kd_(k, self.rk[d]) <= c.k(x['use']) + 90), None)
+        if s and cov.get('on_ball', 'over') == 'over' and dot(self.pos[d] - s['spot'], unit(s['exit_dir'])) < 0.35:
+            T = s['spot'] + unit(s['shoulder'] - s['spot']) * 0.74 + unit(s['exit_dir']) * 0.55     # over the top: chase his hip, behind the screener's back
+            return T, VB * 0.35, V_SLIDE, 5.5, 'over', 0.05
         T = guard_spot(B, None if abs(VB) < 3.0 else 0.95, sh)
         return T, VB * 0.92, V_SLIDE if front > 0.45 else V_SPRINT, 5.5, 'on-ball', 0.20
 
     def help(self, d, k, own, B, VB):
         """stop the ball: straight at it, between ball and basket, chest to the ball, about 1 m away, slowing down all the way"""
         P = self.pos[d]
-        aim = HOOP + 1j * 1.7 * smooth(-B.imag, -1.9, -0.9)
+        aim = HOOP + 1j * 2.2 * smooth(-B.imag, -1.9, -0.9)
         u = unit(aim - B)
         vd = max(0.0, dot(VB, u))
         gap = 1.08
@@ -581,7 +589,7 @@ class Defence:
         near = abs(P - T)
         if near < 0.35 and 'help.set' not in self.marks:
             self.marks['help.set'] = self.c.t[k]
-        return T, VB * 0.35, V_SPRINT, 4.2, 'help', 0.06
+        return T, (VB * 0.35 if near > 2.2 else 0j), V_SPRINT, 3.7, 'help', 0.06      # the last steps are slow: he waits for the ball, he does not jump at it
 
     def zone(self, d, k, own, B, VB, fl):
         c = self.c
@@ -592,7 +600,8 @@ class Defence:
         lane = abs(B.real) < 2.7 and abs(B - HOOP) < 4.6
         goal = lambda x: 1.3 if dot(self.pos[x] - B, unit(HOOP - B)) < 0 else 0.0           # behind the ball = he cannot stop it
         post = abs(B - HOOP) < 5.0 and abs(B.real) < 4.9 and not lane                       # posts and gaps on both sides belong to the middle man
-        ball_x = min(self.ids, key=lambda x: (0.75 * abs(self.pos[x] - B) + goal(x) if lane else 0.0) + (0.25 if lane else 1.0) * abs(spots[x] - B)
+        G = B + unit(HOOP - B)                                        # in the lane: whoever gets first between the ball and the rim steps up
+        ball_x = min(self.ids, key=lambda x: (0.75 * abs(self.pos[x] - G) + goal(x) if lane else 0.0) + (0.25 if lane else 1.0) * abs(spots[x] - B)
                      - (2.2 if post and x == 'X5' else 0.0))
         flash = None
         for o in c.P:                                                 # a man standing inside his area pulls him one step (never out of it)
@@ -604,7 +613,7 @@ class Defence:
             if abs(Q - T) < 1.7 and min(self.ids, key=lambda x: abs(spots[x] - Q)) == d:
                 flash = Q
         if d == ball_x:
-            gap = 1.05 if abs(B - HOOP) < 7.6 else 1.3
+            gap = 1.05 if abs(B - HOOP) < 7.1 else 1.5
             T2 = B + unit(HOOP - B) * gap
             if fl is not None:
                 return T2, 0j, V_SPRINT, 3.6, 'closeout', 0.05
@@ -717,6 +726,10 @@ class Defence:
 
 
 NO_HELP_R = 1.55
+
+
+def kd_(k, r):
+    return max(0, k - r)
 
 
 def to_track(rec, dur):
