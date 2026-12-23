@@ -347,12 +347,16 @@ def drive(S, me, beats, time, out, along=0.80, D=4.15, fov=37, **k):
 def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, **k):
     """behind the helper: he steps into the picture and closes the lane; the attacker stays free and sharp. near = a point on the side of the line where the camera stays;
     it takes the other side when somebody else stands there"""
-    def place(t, side):
+    def line(t):
         x, o = S.avg(helper, 'pelvis', t, 1.1), S.avg(me, 'pelvis', t, 0.6)
         a = unit((x - o)[:2])
-        n = np.array([a[1], -a[0]])
-        n = n * side * (1 if np.dot(n, np.asarray(near[:2]) - o[:2]) > 0 else -1)
-        return x, o, n, x[:2] + a * back + n * off
+        return x, o, a, np.array([a[1], -a[0]])
+    _, o0, _, n0 = line(time[0][1])
+    sign = 1 if np.dot(n0, np.asarray(near[:2]) - o0[:2]) > 0 else -1            # decided once: a camera does not change sides during a shot
+
+    def place(t, side):
+        x, o, a, n = line(t)
+        return x, o, n * side * sign, x[:2] + a * back + n * side * sign * off
     ts = np.linspace(time[0][1], time[-1][1], 6)
     room = lambda side: min(np.linalg.norm(S.at(w, 'pelvis', t)[:2] - place(t, side)[3]) for t in ts for w in S.A.players if w not in (helper, me))   # noqa: E731
     side = 1 if room(1) > 1.0 or room(1) >= room(-1) else -1
@@ -416,15 +420,15 @@ def story_duel(S, r):
     me, man, hp, rel = r['me'], r['man'], r['helper'], r['release']
     side = S.avg('ball', '', 0.3, 0.6)               # the camera stays on the side of the ball hand: ball in front of the body, attack from left to right
     b0 = S.bounce(0.6)                               # second bounce: the ball of shot 2
-    dr = drive(S, me, (24, 26), [(24, r['beat']), (26, r['help'] + 0.32)], (-1, 0))
+    dr = drive(S, me, (24, 26), [(24, r['beat'] - 0.14), (26, r['help'] + 0.26)], (-1, 0))
     return [
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
         ball_and_feet(S, man, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
         face(S, me, man, side, (12, 14), [(12, b0 + 0.24), (14, b0 + 0.47)], 'attacker', 'he has seen it'),
-        face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, az=80, body=1.25),
-        turn(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.36), (24, r['beat'] + 0.04)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
+        face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
+        turn(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.34), (24, r['beat'] - 0.12)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
         dr,
-        help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.18), (28, r['help'] + 0.66)], dr.stand, text=[(25.4, 28.0, 'Now the help comes.')]),
+        help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.20), (28, r['help'] + 0.61)], dr.stand, text=[(25.4, 28.0, 'Now the help comes.')]),
         jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, D=(4.75, 4.5), tilt=0.45, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
         picture(S, me, rel, (33.5, 35.7), sound=[('shutter_a', 33.5, -12)]),                                                             # a photograph is taken
@@ -456,7 +460,7 @@ def story_pass(S, r):
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
         ball_and_feet(S, man, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
         face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it'),
-        face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, az=80, body=1.25),
+        face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
         turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], D=(3.7, 3.7), fov=42, text=[(17, 20.8, 'Beat the first man.')]),
         dr,
         help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.6, 26.0, 'Now the help comes.')]),
