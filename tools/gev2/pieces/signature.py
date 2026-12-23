@@ -94,9 +94,9 @@ def tree(p, d, options, ps):
 
 def build(pid):
     p = Play(pid)
-    d, end = p.decision(), p.finish
+    d, end = p.read(), p.finish
     if not (d and end):
-        raise SystemExit(f'{pid}: this reel needs a finish in the play and a decision of the passer (or finisher) in its intelligence file')
+        raise SystemExit(f'{pid}: this reel needs a finish in the play and, when nobody passes before it, a decision of the finisher in its intelligence file')
     ps = p.last_pass or end
     freeze = round(min(d['t1'], ps['t0']) - 0.06, 3)         # the last moment he can still choose
     led = p.causes(freeze)                                   # what led to it
@@ -156,12 +156,12 @@ def build(pid):
     seen = list(dict.fromkeys([ball, *receivers, *(x for x in (pair(b) if screen(b) else []) if math.dist(p.at(x, freeze), p.at(ball, freeze)) < 5)]))      # and the two of the screen that opened it
     runs = real and math.dist(catch, p.at(ps['to'], freeze)) > 0.9
     shot('read', hold, keys((0, r0), (run, freeze), (hold - 0.36, freeze), (hold, ps['t0'] - 0.012)), 'elevated', {'ids': seen, 'rim': True, 'yaw': [-75, 75], **near, 'pitch': [70, 75], 'like': {'pitch': 72}, 'safe': {'b': 0.31}, **({'points': [[*catch, 0.1], arc['to']] if arc else [[*catch, 0.1]]} if real else {}), 'moves': [{'move': 'pushIn', 'k': 0.05, 't0': run}], **({'allow': ['contact']} if screen(b) else {})}, d['text'],
-         [{'effect': 'decisionTree', 'event': d['id'], 'geometry': {'options': options}, 'clip': [run, hold - 0.12], 'frozen': True, 'calm': 0.72, 'beat': 'read', 'set': {'decisionTree': {'options': tree(p, d, options, ps if real else None), 'lock': 2.0 - run}, 'passArc': {'lock': 2.0 - run, **arc}}, 'light': pair(b) if screen(b) else pair(b)[:1]},
+         [{'effect': 'decisionTree', **({'event': d['id']} if d['id'] else {'players': d['players'], 't': [d['t0'], d['t1']]}), 'geometry': {'options': options, 'taken': d['geometry']['taken']}, 'clip': [run, hold - 0.12], 'frozen': True, 'calm': 0.72, 'beat': 'read', 'set': {'decisionTree': {'options': tree(p, d, options, ps if real else None), 'lock': 2.0 - run}, 'passArc': {'lock': 2.0 - run, **arc}}, 'light': pair(b) if screen(b) else pair(b)[:1]},
           *([{'effect': 'ghostRoute', 'players': [ps['to']], 't': [freeze, ps['t1']], 'clip': [run + 0.55, hold - 0.12], 'calm': False, 'beat': 'read'}] if runs else [])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.04, 'range': 12}])
     # 5 the payoff: pass and finish, only the ball draws. The longest and the largest picture
     rim, dunk = math.dist(p.at(hero, end['t0']), (0, 1.575)) < 2.6, bool(end.get('dunk'))
     low = {'like': {'yaw': 0, 'pitch': 84, 'k': 0}, 'pitch': [81, 85], 'fov': [38, 42], 'goal': 0.52, 'max': 0.64, 'safe': {'t': 0.07, 'b': 0.17}} if rim else {'like': {'yaw': 0, 'k': 0}, 'pitch': [76, 82]}
-    shot('payoff', after, keys((0, ps['t0'] - 0.05), *([(half + (ps['t1'] - ps['t0']) / (make - ps['t0']) * pay, ps['t1'])] if ps is not end else []), (half + pay, make), (after, make + 0.24)), 'sideline', {'ids': [hero], 'yaw': [-75, 75], 'calm': 0.9, **low}, f'{hero} finishes',
+    shot('payoff', after, keys((0, ps['t0'] - 0.05), *([(half + (ps['t1'] - ps['t0']) / (make - ps['t0']) * pay, ps['t1'])] if ps is not end else []), (half + pay, make), (after, make + 0.24)), 'sideline', {'ids': [hero], 'yaw': [-75, 75], 'calm': 0.9, **low, **({'allow': ['contact']} if screen(b) and ps['t0'] < b['t1'] + 0.1 else {})}, f'{hero} finishes',
          [{'effect': 'ballTrail', 'players': [], 'clip': [0, half + pay], 'calm': False, 'set': {'trail': {'seconds': 0.2}}}], focus=[{'at': 0, 'on': hero, 'aperture': 0.06, 'range': 5}])
     # 5b a dunk once more from the floor behind the basket: his face, his hands, the net; the ball goes through on the beat
     other = {'after': False, 'allow': ['line', 'flight', 'contact', 'angle']}

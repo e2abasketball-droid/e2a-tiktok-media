@@ -129,6 +129,15 @@ class Play:
         d = [e for e in self.events if e['type'] == 'decision' and e['players'][0] == who and e['t0'] < end + 0.05]
         return d[-1] if d else None
 
+    def read(self):
+        """`decision()`; when the intelligence names no decision of the passer (he throws before a second option is there), the pass itself: one option, the one he takes"""
+        d, f = self.decision(), self.last_pass
+        if d or not f:
+            return d
+        take = f"pass {f['to']}"
+        return {'id': None, 'type': 'decision', 't0': round(f['t0'] - 0.1, 3), 't1': f['t0'], 'players': [f['from']], 'text': f"{f['from']} reads: {take}",
+                'geometry': {'at': [round(v, 2) for v in self.at(f['from'], f['t0'])], 'taken': take, 'options': [{'option': take, 'value': 0.6, 'why': 'overhead pass' if f.get('style') == 'overhead' else 'pass'}]}}
+
     def option_name(self, d):
         """what the option he takes is called on the floor: the rule of `optionName` in vfx/catalogue.ts (where the pass is caught, never a guess)"""
         g, who = d['geometry'], d['players'][0]

@@ -13,7 +13,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))      # tool
 from gev2.pieces.common import PLAYS, Play, R  # noqa: E402
 from signature import BEAT, FPS, PIECE, SWEEP, build, row_of  # noqa: E402
 
-IDS = [i for i in sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json')) if Play(i).decision()]      # the recipe needs a read before a pass
+IDS = [i for i in sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json')) if Play(i).read()]      # the recipe needs a read
 
 
 def play_at(time, clip):
@@ -56,7 +56,7 @@ class Recipe(unittest.TestCase):
 
     def test_options_are_real(self):
         for pid, E, p in self.each():
-            d = p.decision()
+            d = p.read()
             v = E['shots'][3]['vfx'][0]
             out, tree = v['geometry']['options'], v['set']['decisionTree']['options']
             self.assertTrue(1 <= len(out) <= 3 and all(o in d['geometry']['options'] for o in out))
@@ -64,6 +64,14 @@ class Recipe(unittest.TestCase):
             self.assertEqual([o['value'] for o in tree][-1], next(o['value'] for o in out if o['option'] == d['geometry']['taken']), 'the one he takes locks last')
             who = [o['option'][5:] for o in out if o['option'].startswith('pass ')]
             self.assertTrue(set(who) <= set(E['shots'][3]['params']['ids']), 'every receiver with a name is in the picture')
+
+    def test_a_pass_without_a_decision_event_is_still_a_read(self):
+        """a lob thrown before anybody has to choose leaves no decision in the intelligence file: the pass itself is the one option"""
+        p = Play('gev2-spain')
+        p.events = [e for e in p.events if e['type'] != 'decision']
+        d = p.read()
+        self.assertIsNone(d['id'])
+        self.assertEqual((d['players'], d['geometry']['taken'], d['t1'], p.option_name(d)), (['O1'], 'pass O5', p.last_pass['t0'], 'LOB'))
 
     def test_the_lob_on_the_screen_is_the_lob_of_the_play(self):
         """ring where the ball is caught, arc = parabola through the release, the middle and the catch of the baked ball"""
