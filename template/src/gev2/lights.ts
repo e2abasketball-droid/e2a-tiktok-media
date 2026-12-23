@@ -12,9 +12,10 @@ export const LIGHTS = {
   signature: {body: 1.3, env: {top: '#0A1226', horizon: '#121C34', floor: '#3A2A1A', boxes: 4, boxK: 7, ribbon: GOLD, ribbonK: 3, front: 0.7, k: 0.62}, hemi: ['#C9D6F2', '#6B4A2C', 0.38],
     lights: [{color: WARM, k: 3.3, from: [4.5, 5, 16], shadow: 0.045}, {color: '#EAF0FF', k: 1.0, from: [-8, 6, 13], shadow: 0.06}, {color: GOLD, k: 2.1, from: [-9, -9, 5.5]}, {color: COOL, k: 2.0, from: [10, -8, 6]}],
     pool: {r0: 7, r1: 15, min: 0.18}, crowd: 0.62, haze: {color: '#1B2C55', k: 0.010}, beams: 0.5, beamColor: '#BFD0FF'},
-  arenaBroadcast: {env: {top: '#1A2030', horizon: '#232B3E', floor: '#5A4026', boxes: 6, boxK: 7, front: 1.0, k: 1.05}, hemi: ['#E8EEFA', '#8A6440', 0.85],
-    lights: [{color: NEUT, k: 2.1, from: [6, 4, 16], shadow: 0.08}, {color: NEUT, k: 1.3, from: [-6, 5, 16], shadow: 0.08}, {color: WARM, k: 1.0, from: [-9, -9, 8]}, {color: COOL, k: 1.0, from: [9, -9, 8]}],
-    pool: {r0: 10, r1: 19, min: 0.4}, crowd: 0.8, haze: {color: '#2A3550', k: 0.006}, beams: 0.15},
+  /** televised game: house lights on, even neutral light from both sides, the crowd is part of the picture */
+  arenaBroadcast: {body: 1.1, env: {top: '#2A3346', horizon: '#3A455C', floor: '#6A4C2E', boxes: 6, boxK: 7, front: 1.2, k: 1.2}, hemi: ['#EEF3FC', '#8A6440', 0.95],
+    lights: [{color: '#F6F9FF', k: 2.3, from: [7, 4, 16], shadow: 0.05}, {color: '#F6F9FF', k: 1.5, from: [-7, 5, 16], shadow: 0.05}, {color: NEUT, k: 0.9, from: [-9, -9, 8]}, {color: NEUT, k: 0.9, from: [9, -9, 8]}],
+    pool: {r0: 13, r1: 24, min: 0.6}, crowd: 1.35, haze: {color: '#34415E', k: 0.005}},
   theatre: {body: 2.1, env: {top: '#04060C', horizon: '#0A1020', floor: '#2A1C10', boxes: 3, boxK: 7, ribbon: GOLD, ribbonK: 1.6, front: 0.7, k: 0.6}, hemi: ['#A6B8E0', '#4A2F18', 0.36],
     lights: [{color: '#FFF3E2', k: 3.7, from: [3, 5, 17], shadow: 0.05}, {color: GOLD, k: 2.4, from: [-9, -8, 5]}, {color: COOL, k: 2.6, from: [9, -9, 6]}],
     pool: {r0: 4.6, r1: 10.5, min: 0.05}, crowd: 0.14, haze: {color: '#14203F', k: 0.014}, beams: 1, beamColor: '#CFDCFF'},
@@ -24,24 +25,28 @@ export const LIGHTS = {
   goldenHour: {body: 1.35, env: {top: '#1C1626', horizon: '#5A3A20', floor: '#5B3A1C', boxes: 3, boxK: 6, boxColor: '#FFDFAE', ribbon: '#FFB65A', ribbonK: 5, front: 1.0, k: 1.1}, hemi: ['#E2D6D8', '#9A6A3C', 0.85],
     lights: [{color: '#FFD9A0', k: 3.2, from: [9, 5, 9], shadow: 0.06}, {color: '#FFB45E', k: 2.4, from: [-9, -9, 5]}, {color: '#9FB6F0', k: 1.4, from: [9, -9, 7]}],
     pool: {r0: 8, r1: 17, min: 0.28}, crowd: 0.4, haze: {color: '#4A3320', k: 0.012}, beams: 0.6, beamColor: '#FFD79A'},
-  studioSoft: {body: 1.15, env: {top: '#2A2F3B', horizon: '#3B4150', floor: '#4A3B2A', boxes: 6, boxK: 5.5, front: 1.5, k: 0.85}, hemi: ['#F2F5FC', '#9A7A58', 0.55],
-    lights: [{color: '#FFF8EE', k: 2.4, from: [5, 6, 14], shadow: 0.08}, {color: '#FFFFFF', k: 0.8, from: [-8, 4, 12], shadow: 0.1}, {color: '#FFE6BD', k: 1.2, from: [-8, -9, 6]}, {color: '#D7E4FF', k: 1.2, from: [9, -8, 6]}],
-    pool: {r0: 9, r1: 18, min: 0.35}, crowd: 0.5, haze: {color: '#39415A', k: 0.004}},
+  /** big softboxes: hardly any shadow, nothing hides, the background steps back */
+  studioSoft: {body: 1.35, bounce: 0.65, env: {top: '#39404F', horizon: '#4A5264', floor: '#5A4A38', boxes: 6, boxK: 5.5, front: 1.9, k: 1.0}, hemi: ['#F4F7FD', '#9A7A58', 0.75],
+    lights: [{color: '#FFFAF2', k: 1.9, from: [5, 6, 13], shadow: 0.17}, {color: '#FFFFFF', k: 1.0, from: [-8, 5, 12], shadow: 0.2}, {color: '#FFE6BD', k: 0.9, from: [-8, -9, 6]}, {color: '#D7E4FF', k: 0.9, from: [9, -8, 6]}],
+    pool: {r0: 9, r1: 18, min: 0.35}, crowd: 0.3, haze: {color: '#39415A', k: 0.004}},
   whiteLab: {env: {top: '#C9D2DF', horizon: '#BBC5D3', floor: '#9AA2AE', boxes: 6, boxK: 2.6, front: 1.0, k: 0.62}, hemi: ['#FFFFFF', '#B9C0CB', 0.62],
     lights: [{color: '#FFFFFF', k: 1.95, from: [5, 6, 14], shadow: 0.07}, {color: '#F3F7FF', k: 0.6, from: [-8, 4, 12], shadow: 0.1}, {color: '#FFE9C6', k: 0.9, from: [-9, -9, 6]}, {color: '#D6E6FF', k: 0.9, from: [9, -9, 6]}],
     pool: {r0: 30, r1: 50, min: 1}, crowd: 1, haze: {color: '#E6ECF4', k: 0.006}},
   noirRim: {body: 1.8, env: {top: '#020306', horizon: '#05070D', floor: '#120D08', boxes: 1, boxK: 5, front: 0.12, k: 0.35}, hemi: ['#5C6E9A', '#1E140B', 0.16],
     lights: [{color: '#FFEBD0', k: 1.7, from: [-2, 1, 18], shadow: 0.05}, {color: GOLD, k: 4.6, from: [-9, -9, 4.5]}, {color: COOL, k: 4.4, from: [9, -9, 4.5]}],
     pool: {r0: 3.6, r1: 9, min: 0.04}, crowd: 0.05, haze: {color: '#0C1428', k: 0.018}, beams: 1.2, beamColor: '#FFE0AE'},
-  daylight: {env: {top: '#7FA0D0', horizon: '#DCE6F2', floor: '#8A6B48', boxes: 2, boxK: 3, front: 1.2, k: 1.1}, hemi: ['#CFE0F8', '#A07A50', 0.9],
-    lights: [{color: '#FFF1D6', k: 3.3, from: [12, 6, 12], shadow: 0.035}, {color: '#CFE0FF', k: 0.9, from: [-10, -6, 9]}],
+  /** sun through high side windows: one long crisp shadow, blue sky fill */
+  daylight: {env: {top: '#7FA0D0', horizon: '#DCE6F2', floor: '#8A6B48', boxes: 2, boxK: 3, front: 1.2, k: 1.05}, hemi: ['#CFE0F8', '#A07A50', 0.8],
+    lights: [{color: '#FFEFD0', k: 3.9, from: [14, 5, 9], shadow: 0.018}, {color: '#CFE0FF', k: 0.9, from: [-10, -6, 9]}],
     pool: {r0: 20, r1: 34, min: 0.7}, crowd: 0.9, haze: {color: '#B8C8DC', k: 0.006}},
-  fourPoint: {env: {top: '#0C1120', horizon: '#141D33', floor: '#4A331E', boxes: 4, boxK: 6, front: 0.6, k: 0.8}, hemi: ['#C9D6F2', '#6B4A2C', 0.45],
-    lights: [{color: NEUT, k: 1.35, from: [8, 8, 14], shadow: 0.06}, {color: NEUT, k: 1.35, from: [-8, 8, 14], shadow: 0.06}, {color: '#FFF0D8', k: 1.2, from: [8, -8, 14], shadow: 0.06}, {color: '#FFF0D8', k: 1.2, from: [-8, -8, 14], shadow: 0.06}],
-    pool: {r0: 8, r1: 16, min: 0.25}, crowd: 0.45, haze: {color: '#1B2848', k: 0.008}, beams: 0.4},
-  corporate: {env: {top: '#101A33', horizon: '#1A2745', floor: '#4B3722', boxes: 5, boxK: 6, ribbon: GOLD, ribbonK: 4, front: 1.0, k: 0.8}, hemi: ['#DCE5F8', '#7A5936', 0.5],
-    lights: [{color: '#FFF6E8', k: 2.5, from: [4, 5, 15], shadow: 0.1}, {color: '#E6EEFF', k: 0.9, from: [-8, 4, 12], shadow: 0.12}, {color: GOLD, k: 1.8, from: [-9, -8, 6]}, {color: COOL, k: 1.3, from: [9, -8, 6]}],
-    pool: {r0: 9, r1: 17, min: 0.3}, crowd: 0.5, haze: {color: '#1D2B50', k: 0.007}, beams: 0.2},
+  /** four floodlights: every player throws four crisp shadows, like a European night game */
+  fourPoint: {body: 1.5, env: {top: '#0A0F1C', horizon: '#10182B', floor: '#3E2A18', boxes: 4, boxK: 7, front: 0.5, k: 0.5}, hemi: ['#C9D6F2', '#6B4A2C', 0.2],
+    lights: [{color: '#F2F6FF', k: 1.75, from: [9, 9, 12], shadow: 0.022}, {color: '#F2F6FF', k: 1.75, from: [-9, 9, 12], shadow: 0.022}, {color: '#FFF4E2', k: 1.45, from: [9, -9, 12], shadow: 0.022}, {color: '#FFF4E2', k: 1.45, from: [-9, -9, 12], shadow: 0.022}],
+    pool: {r0: 7, r1: 14, min: 0.14}, crowd: 0.3, haze: {color: '#1B2848', k: 0.009}, beams: 0.7},
+  /** clean and cool, for presentations: neutral whites, blue air, a thin gold rim */
+  corporate: {body: 1.25, env: {top: '#1C2A4A', horizon: '#2C3E66', floor: '#3E3A3C', boxes: 5, boxK: 6, boxColor: '#EAF1FF', ribbon: '#8FB4FF', ribbonK: 3, front: 1.2, k: 0.95}, hemi: ['#DCE8FF', '#5C5A66', 0.7],
+    lights: [{color: '#EEF4FF', k: 2.6, from: [4, 6, 14], shadow: 0.1}, {color: '#DDE8FF', k: 1.0, from: [-8, 4, 12], shadow: 0.12}, {color: GOLD, k: 1.5, from: [-9, -8, 6]}, {color: '#8FB4FF', k: 1.8, from: [9, -8, 6]}],
+    pool: {r0: 9, r1: 18, min: 0.35}, crowd: 0.5, haze: {color: '#2B4172', k: 0.010}, beams: 0.35, beamColor: '#A9C4FF'},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);
