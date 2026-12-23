@@ -1,4 +1,5 @@
-"""E2A Graphics Engine V2.1: the 2-1-2 zone (coverage `zone212`), one play with three reads out of one base file, and the reel made with them (pieces/zone_offense.py + zone_offense_audio.py).
+"""E2A Graphics Engine V2.1: the 2-1-2 zone (coverage `zone212`), one play with three reads out of one base file, and the reel format made with them (pieces/reads.py + reads_audio.py,
+one story file per reel).
 
     python3 -m pytest -q tools/tests/test_gev2_zone_offense.py"""
 import json
@@ -97,14 +98,22 @@ def test_nobody_is_near_the_man_who_finishes():
 
 
 # ---- the reel (needs the drawn bodies, which live outside of the repository)
+STORY = f'{REPO}/tools/gev2/pieces/stories/zone-212-two-screens.json'
+
+
+def film(**k):
+    from gev2.pieces import reads as R
+    S, words = R.load(STORY)
+    S.update(k.pop('story', {}))
+    f = R.Film(S, ANIM, words, **k)
+    return f, f.edit(), words
+
+
 @pytest.mark.skipif(not have, reason='no baked bodies in $GEV2_ANIM')
 def test_the_film_fits_its_voice():
-    from gev2.pieces import zone_offense as Z
-    words = json.load(open(f'{REPO}/tools/gev2/pieces/zone_offense.words.json'))
-    f = Z.Film(ANIM, words)
-    e = f.edit()
+    f, e, words = film()
     n = sum(round(s['duration'] * 30) for s in e['shots'])
-    assert n == Z.CUT['end'] == 1122
+    assert n == f.cut['end'] == 1122 and f.check() == []
     said = ' '.join(re.sub(r'[^a-z\- ]', '', w['word'].lower()) for w in words)
     for c in f.cues:                                                              # every subtitle is what the voice says, in the seconds in which it says it
         assert re.sub(r'[^a-z\- ]', '', c['text'].replace('\n', ' ').lower()) in said
@@ -116,12 +125,29 @@ def test_the_film_fits_its_voice():
         assert s['overrides']['kits'] == {'O': 'white', 'X': 'navy'}
     a, b = (e['shots'][f.at[k]]['camera'][0]['rig'] for k in ('read2', 'read3'))
     assert all(a[k] == b[k] for k in ('target', 'pitch', 'yaw', 'fov')) and abs(a['dist'] / b['dist'] - 1) < 0.02      # one and the same place for the camera at the decision
-    clean = Z.Film(ANIM, words, clean=True).edit()
-    assert not clean['layers'] and not any(s.get('floor') or s.get('fx') or s.get('calm') for s in clean['shots']) and sum(round(s['duration'] * 30) for s in clean['shots']) == Z.CUT['card']
+
+
+@pytest.mark.skipif(not have, reason='no baked bodies in $GEV2_ANIM')
+def test_the_clean_version_has_no_words_and_no_marks():
+    f, e, _ = film(clean=True)
+    assert not e['layers'] and not any(s.get('floor') or s.get('fx') or s.get('calm') for s in e['shots']) and sum(round(s['duration'] * 30) for s in e['shots']) == f.cut['card']
+
+
+@pytest.mark.skipif(not have, reason='no baked bodies in $GEV2_ANIM')
+def test_the_same_format_with_two_answers():
+    """the story file is the whole difference between two reels: without the second answer the film gets shorter and nothing else has to be written"""
+    S = json.load(open(STORY))
+    cut = {k: v for k, v in S['cut'].items() if k not in ('back3', 'read3', 'finish3', 'recap3')}
+    cut.update(back2=562, read2=575, finish2=680, recap1=749, recap2=777, card=804, end=925)
+    subs = [s for s in S['subs'] if s[0] not in ('But', 'The ball-handler', 'a WIDE-OPEN')]
+    inside = {**S['reads'][2], 'say': {'who': 'MIDDLE', 'room': ['steps', 25]}}
+    f, e, words = film(story={'reads': [S['reads'][0], inside], 'cut': cut, 'subs': subs})
+    assert [s['cam']['beat'] for s in e['shots']] == ['hook', 'glimpse', 'promise', 'setup', 'finish1', 'back2', 'read2', 'finish2', 'recap1', 'recap2', 'card']
+    assert [i['word'] for i in next(x for x in e['layers'] if x['type'] == 'tracker')['args']['items']] == ['Cut', 'Inside']
 
 
 def test_the_sounds_exist_and_none_is_banned():
-    src = open(f'{REPO}/tools/gev2/pieces/zone_offense_audio.py').read()
+    src = open(f'{REPO}/tools/gev2/pieces/reads_audio.py').read()
     lib = {s['id'] for s in json.load(open(f'{REPO}/template/public/sfx/e2a/library.json'))['sounds']}
     used = set(re.findall(r"sound='(\w+)'", src))
     assert used and used <= lib

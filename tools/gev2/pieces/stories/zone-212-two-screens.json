@@ -1,0 +1,92 @@
+{
+ "id": "e2a-zone-offense-remaster",
+ "words": "zone-212-two-screens.words.json",
+ "side": 1,
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "cast": {
+  "ball": "O1",
+  "screeners": ["O2", "O5"],
+  "screened": ["X1", "X2"],
+  "middle": "X5"
+ },
+ "reads": [
+   {"key": "cut", "play": "gev2-z212-cut", "kind": "comes", "who": "X3", "start": "cut.start", "with": ["O1", "X3", "O3"], "room": "left", "say": {"who": "low", "room": "up..."}, "tab": "Cut", "title": "Cut *behind*", "recap": "*Cut.*", "finish": {"yaw": [68, 60], "pitch": [86, 88]}, "again": {"yaw": [77, 71], "pitch": 95}, "why": "one take: ten men, two screens, the free ball, the low man comes, the corner cuts behind him"},
+   {"key": "three", "play": "gev2-z212-three", "kind": "stays", "who": "X3", "with": ["O1", "X3", "X5"], "say": {"who": ["defense", 19], "room": "stays"}, "tab": "Three", "title": "Open *three*", "recap": "Open *three.*", "finish": {"yaw": [24, 27], "pitch": [90, 90]}, "again": {"yaw": [221, 215], "pitch": 94}, "why": "the same moment, the low man and the middle man stay at home: he is alone"},
+   {"key": "inside", "play": "gev2-z212-inside", "kind": "comes", "who": "X5", "start": "dive.start", "with": ["O1", "X5", "O5"], "room": "catch", "say": {"who": "MIDDLE", "room": ["steps", 25]}, "tab": "Inside", "title": "Attack the *paint*", "recap": "*Inside.*", "finish": {"yaw": [25, 17], "pitch": [74, 78]}, "again": {"yaw": [54, 48], "pitch": 93}, "why": "the same moment, the man in the middle comes: the screener takes the paint"}
+ ],
+ "say": {
+  "free": 12.64,
+  "move": "They",
+  "screeners": ["two", 6.3],
+  "screened": "both",
+  "decide": "If"
+ },
+ "hook": {
+  "lines": ["This play makes", "zone defenses", "*look useless.*"],
+  "say": ["zone", "look"]
+ },
+ "promise": {
+  "lines": ["Two *screens.*", "*Three ways* to score."],
+  "say": ["Two", "THREE"]
+ },
+ "subs": [
+   ["Watch", "screeners.", "Watch the two screeners."],
+   ["They", "defenders...", "They move up to screen\nboth top defenders,"],
+   ["opening", "ball-handler.", "opening a gap\nfor the ball-handler."],
+   ["If", "up...", "If the low defender\nsteps up..."],
+   ["the corner", "him.", "the corner player\ncuts behind him."],
+   ["That's", "finish.", "That's an easy finish."],
+   ["But", "home?", "But what if the defense\nstays home?"],
+   ["The ball-handler", "has", "The ball-handler has"],
+   ["a WIDE-OPEN", "three.", "a wide-open three."],
+   ["And", "out?", "And if the middle defender\nsteps out?"],
+   ["The screener", "behind.", "The screener dives into\nthe space he leaves behind."],
+   ["Same", "play.", "Same play."],
+   ["Three different", "answers.", "Three different answers."],
+   ["Follow", "basketball.", "Follow for more\nEuropean basketball."]
+ ],
+ "end": {
+  "content": {"lines": ["Videos like ours", "for your *club?*"], "action": "DM 'CONTENT'"},
+  "follow": {"lines": ["Follow *E2A*", "for more", "*basketball IQ.*"], "size": 176}
+ },
+ "sound": {
+  "hit": "USELESS.",
+  "voice": {"take": "lIJLJ5PN5tZhcHOqUYYT", "cut_at": 32.73, "gap": 0.78, "curve": [
+   ["This play makes zone defenses look USELESS.", 1.0, "A"],
+   ["Two screens. THREE ways to score.", 1.0, "A"],
+   ["Watch the two screeners.", 0.5, "B"],
+   ["They move up to screen both top defenders... opening a gap for the ball-handler.", 0.5, "B"],
+   ["If the low defender steps up...", 0.5, "C"],
+   ["the corner player cuts BEHIND him.", 1.0, "C"],
+   ["That's an easy finish.", 0.5, "C"],
+   ["But what if the defense stays home?", 0.5, "D"],
+   ["The ball-handler has a WIDE-OPEN three.", 1.0, "D"],
+   ["And if the MIDDLE defender steps out?", 0.5, "E"],
+   ["The screener dives into the space he leaves behind.", 1.0, "E"],
+   ["Same play. Three different answers.", 1.0, "F"],
+   ["Follow for more European basketball.", 0.5, "F"]
+  ]},
+  "music": {"track": "music/cinematic/cine-10.mp3", "under_voice_db": 14.5}
+ },
+ "cut": {
+  "hook": 0,
+  "glimpse": 72,
+  "promise": 102,
+  "setup": 184,
+  "finish1": 482,
+  "back2": 562,
+  "read2": 575,
+  "finish2": 641,
+  "back3": 725,
+  "read3": 737,
+  "finish3": 842,
+  "recap1": 911,
+  "recap2": 939,
+  "recap3": 974,
+  "card": 1001,
+  "end": 1122
+ }
+}
