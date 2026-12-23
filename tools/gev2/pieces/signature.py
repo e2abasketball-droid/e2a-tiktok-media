@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
-"""E2A SIGNATURE V2: the daily teaching reel, 9:16, 17 s, one play, no voice. One command for any play with an intelligence file.
+"""E2A SIGNATURE V2: the daily teaching reel, 9:16, 17-18 s, one play, no voice. One command for any play with an intelligence file.
 
-  python3 tools/gev2/pieces/signature.py gev2-spain [--out dir] [--figures 36] [--clip] [--sheet [--every 15] --serve bundle]
-writes the plan and the finished edit (cameras, effects, words, sound) and prints what the camera validator thinks of it. Look at a draft in this order:
---figures = sheet of simple figures with every word in its place (1 s), --clip = the same as a moving clip with the finished sound (20 s), both without the
-render lock; --sheet = real frames (one hold of the lock). Then `gev2-export.mjs` makes the film.
+  python3 tools/gev2/pieces/signature.py gev2-spain-dunk [--out dir] [--figures 36] [--clip] [--sheet [--every 15] --serve bundle]
+writes the plan and the finished edit (cameras, effects, words, sound) and prints what the camera validator thinks of it.
 
-| shot      | seconds | what the viewer gets                         | why                                                      | camera                                  | text                         |
-|-----------|---------|----------------------------------------------|----------------------------------------------------------|-----------------------------------------|------------------------------|
-| hook      | 2.0     | the name of the play stands in the hall      | 0.7 s: basketball, E2A, a play begins                    | low, behind the ball handler, travels   | World Type, one short line   |
-| cause 1   | 2.0     | the first contact or advantage               | where it starts, near real time, contact on the beat     | elevated, basket in the picture         | event word, line             |
-| cause 2   | 2.0     | the contact (or the help) that opens it      | who hits whom, slow after the contact                    | close and low, both bodies in profile   | event word, line             |
-| read      | 3.5     | frozen: his real options, one locks in gold  | the decision is the lesson                               | elevated, every option in the picture   | option names, line           |
-| payoff    | 3.0     | the pass and the finish, only the ball draws | the reward; the make falls on the climax of the music    | low, runs with the finisher             | none                         |
-| replay    | 2.0     | the screen again, from the other side        | why he was free                                          | close, reverse angle, slow              | line                         |
-| closing   | 2.0-2.5 | navy, logo, one line of a coach              | the same end every day                                   | -                                       | line                         |
+THE NEXT PLAY, in four steps
+ 1. The play needs its files in `template/tactical/plays/` (play + `.intel.json`) and its bodies (`template/public/gev2/anim/<play>.anim.json`): a finish, a pass or a shot that somebody decides, and
+    two events before it (screen, advantage, help, closeout, double team, overload). The generator says which one is missing.
+ 2. `signature.py <play> --figures 40`: a sheet of simple figures with every word in its place, 1 s, no render lock. `--clip` = the same as a moving clip with the finished sound, 20 s.
+ 3. Write one row in PIECE: the name for the cover, six short lines, and only where the sheet asks for it the camera of a beat (`'cam': {'read': {'yaw': -5}}`, parameters in docs/graphics-engine-v2/CAMERA.md).
+    Without a row the reel is a draft with the default lines of a coach. A version of a play (`gev2-spain-dunk`) uses the row of the play it comes from.
+ 4. `--sheet` = real frames (one hold of the lock); then `gev2-export.mjs` makes the film.
 
-What comes from the play: contacts, who is beaten, who helps, the decision and its options, ball flights, the players of every shot, the closing line (`gev2.target`).
-What a person decides: one row of PIECE below (lines and, when the draft asks for it, camera parameters of a beat). Without a row the reel is a draft with default lines.
-Music cine-02, 120 beats per minute: one beat = 0.5 s; every cut, contact, lock and make sits on a beat. The piece starts at second 4.0 of the track, so its drop (8.0) is
-the cut to the second contact, its next hit (12.0) locks the read and its climax (16.0) is the ball in the net.
+| shot      | seconds | what the viewer gets                           | why                                                      | camera                                    | text                       |
+|-----------|---------|------------------------------------------------|----------------------------------------------------------|-------------------------------------------|----------------------------|
+| hook      | 2.0     | the name of the play stands in the hall        | the cover: everything is there in the first frame        | low, close, behind the ball handler       | World Type, one short line |
+| cause 1   | 2.0     | the first contact or advantage                 | where it starts, near real time, contact in the middle   | first rows, basket over the play          | event word, line           |
+| cause 2   | 2.0     | the contact (or the help) that opens it        | who hits whom: the hit in the middle, at a third of speed | close and low, the two bodies only       | event word, line           |
+| read      | 3.7     | frozen: his real options, one locks in gold    | the decision is the lesson; the arc is the real pass     | first rows, both ends of the pass         | option name, two lines     |
+| payoff    | 3.2     | the pass and the finish, only the ball draws   | the reward; the make falls on the climax of the music    | low, runs with the finisher               | none                       |
+| second    | 1.0     | a dunk once more: his face, his hands, the net | only when the finish is a dunk                           | on the floor under the basket             | none                       |
+| replay    | 2.5     | the screen again, from the other side          | why he was free                                          | close, reverse angle, slow                | line                       |
+| closing   | 2.0     | navy, logo, one line of a coach                | rises over the last picture: never an empty frame        | -                                         | line                       |
+
+What comes from the play: contacts, who is beaten, who helps, the decision and its options, ball flights, the players of every shot, the closing line (`gev2.target`). Nothing here is a second of
+the play or a place on the floor: when the play changes, the reel follows.
+Music cine-02, 120 beats per minute: one beat = 0.5 s; every cut, contact, lock and make sits on a beat. The make is second 16.0 of the track (its climax) in every reel, so the read locks on
+12.0 and the second contact is cut in on 8.0 (the drop) when the pass takes the usual 2.5 s.
 """
 import sys
 import argparse
