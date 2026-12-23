@@ -24,7 +24,7 @@ LOD1_BODY = 3400                 # LOD1: triangles of the skin (2500 in the firs
 WRIST = (0.085, 0.030, 14)        # the bend of the wrist: reach on the forearm, on the hand (metres), passes
 ROUND = (('upperarm01', 1.75, 0.05, 0.20), ('lowerarm01', 1.45, 0.03, 0.12))      # joint, how much bigger, reach (metres)
 LIMB_SHARE = float(os.environ.get('GEV2_LIMBS', 0.67))      # LOD0: triangles of arms, legs and shoulders against the unrefined mesh (V2: 0.64). 0.67 = as many as the
-# limit of test_gev2_athletes allows (32500 a player); 0.86 = 33300 and visibly rounder; 1.40 = 37500, bodies for close shots
+# limit of test_gev2_athletes allowed in V2 (32500 a player; 33000 since the hair has a measured base); 0.86 = 33300 and visibly rounder; 1.40 = 37500, bodies for close shots
 T0 = time.time()
 log = lambda *x: print('[%.0fs]' % (time.time() - T0), *x, flush=True)
 

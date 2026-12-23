@@ -39,7 +39,8 @@ def rig(prof):
 class Files(unittest.TestCase):
     def test_sizes_and_triangles(self):
         for prof in PROFILES:
-            for kind, mb, tris in (('', 1.90, 32500), ('_lod1', 0.62, 8000), ('_extras', 1.45, 18500)):
+            # V2.1: five more face shapes (+0.25 MB), the two cloth attributes _E2A_EASE and _E2A_HEM (+0.2 MB), the measured base of the hair (+400 triangles)
+            for kind, mb, tris in (('', 2.45, 33000), ('_lod1', 0.75, 8000), ('_extras', 2.20, 18500)):
                 size = os.path.getsize(os.path.join(OUTDIR, f'a4_{prof}{kind}.glb')) / 1e6
                 self.assertLess(size, mb, f'{prof}{kind}')
                 self.assertLess(sum(len(p['tris']) for p in glb(prof, kind)['prims']), tris, f'{prof}{kind}')
@@ -51,7 +52,7 @@ class Files(unittest.TestCase):
                 self.assertEqual(b['material'], 'E2A_skin')
                 for m in SHAPES + CORR:
                     self.assertIn(m, b['morph'], f'{prof}{kind}')
-                self.assertEqual(sum(k.startswith('face.') for k in b['morph']), 4)
+                self.assertEqual(sum(k.startswith('face.') for k in b['morph']), 9)
 
     def test_twelve_painted_characters(self):
         from PIL import Image
