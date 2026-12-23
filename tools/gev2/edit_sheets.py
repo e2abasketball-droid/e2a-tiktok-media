@@ -34,7 +34,6 @@ def shot(play, t0, t1, cam, dur=None, embed=True, **k):
 PLATES = {  # name: play, play second, camera
     'tac': ('gev2-spain', 2.95, dict(target=[0, 4.6, 1.0], dist=14.0, pitch=56, yaw=14, fov=42)),
     'dec': ('gev2-spain', 3.88, dict(target=[-0.6, 4.9, 1.0], dist=13.2, pitch=60, yaw=10, fov=42)),
-    'zone': ('gev2-zone23', 5.3, dict(target=[-0.4, 4.2, 1.0], dist=14.0, pitch=56, yaw=10, fov=42)),
     'ham': ('gev2-hammer', 4.5, dict(target=[2.2, 3.6, 1.2], dist=12.5, pitch=66, yaw=-22, fov=42)),
     'hero': ('gev2-spain', 2.45, dict(target=[-0.4, 6.6, 1.25], dist=7.4, pitch=78, yaw=12, fov=42)),
 }
@@ -117,9 +116,9 @@ LAYERS = [
     ('hook', 'hero', [('hook', {'lines': ['Spain', 'pick & roll'], 'kicker': 'Euro actions', 'accent': 1})], 1.4),
     ('chapter', 'tac', [('chapter', {'n': '02', 'title': 'The back screen', 'sub': 'The big is never alone'})], 1.4),
     ('word', 'tac', [('word', {'text': 'Late', 'sub': 'The tag starts from the corner', 'y': 0.62})], 1.4),
-    ('number', 'dec', [('number', {'value': 2.5, 'decimals': 1, 'unit': 'M', 'label': 'from the help to his man'})], 1.4),
+    ('number', 'dec', [('number', {'value': 2.7, 'decimals': 1, 'unit': 'M', 'label': 'from the help to his man'})], 1.4),
     ('subtitles', 'dec', [('subtitles', {'cues': [{'t0': 0, 't1': 3, 'text': 'The help is late,\nso the lob is open.'}]})], 1.4),
-    ('callout', 'dec', [('callout', {'on': 'O5', 'text': 'Free', 'sub': '2.6 m from his defender'})], 1.4),
+    ('callout', 'dec', [('callout', {'on': 'O5', 'text': 'Free', 'sub': '2.7 m from his defender'})], 1.4),
     ('score', 'tac', [('score', {'home': {'name': 'NAVY', 'score': 71}, 'away': {'name': 'WHITE', 'score': 70}, 'period': 'Q4', 'clock': 18.4, 'shot': 14, 'ball': 'home', 'at': 0})], 1.4),
     ('shotClock', 'dec', [('shotClock', {'from': 8.4, 'at': 0})], 1.4),
     ('player', 'hero', [('player', {'id': 'O1', 'line': 'Attacks the hip of the screener'})], 1.6),
@@ -127,7 +126,7 @@ LAYERS = [
     ('distance', 'dec', [('distance', {'id': 'O5', 'from': 2.9, 'label': 'on the roll'})], 1.4),
     ('possession', 'ham', [('possession', {'label': 'Seconds on the ball'})], 1.4),
     ('advantage', 'tac', [('advantage', {'event': 'advantage'})], 1.8),
-    ('options', 'zone', [('options', {'event': {'type': 'decision', 'players': ['O1']}})], 2.2),
+    ('options', 'dec', [('options', {'event': {'type': 'decision', 'players': ['O1']}})], 2.2),
     ('stats', 'ham', [('stats', {'title': 'The hammer in numbers', 'rows': [{'label': 'Closeout of 10', 'value': 4.7, 'max': 5, 'text': '4.7 M'}, {'label': 'Short at the catch', 'value': 4.0, 'max': 5, 'text': '4.0 M'}, {'label': 'Time to shoot', 'value': 1.0, 'max': 5, 'text': '1.0 S'}], 'source': 'Measured in this play'})], 1.6),
     ('replay', 'hero', [('replay', {})], 1.4),
     ('lower', 'ham', [('lower', {'title': 'Weak side hammer', 'sub': 'Drive, back screen, corner three'})], 1.4),
@@ -137,7 +136,7 @@ LAYERS = [
     ('goldReveal', 'ham', [('goldReveal', {})], 0.62),
     ('pulse', 'dec', [('pulse', {'on': 'O5'})], 0.17),
     ('track', 'dec', [('track', {'on': 'O5', 'seconds': 1.3})], 1.4),
-    ('decision', 'zone', [('decision', {'event': {'type': 'decision', 'players': ['O1']}})], 1.8),
+    ('decision', 'dec', [('decision', {'event': {'type': 'decision', 'players': ['O1']}})], 1.8),
 ]
 CUTS = {  # args, plate of A, plate of B
     'goldSweep': ({}, 'tac', 'dec'), 'navyCurtain': ({'logo': True}, 'hero', 'ham'), 'courtLine': ({}, 'tac', 'ham'), 'ballMatch': ({}, 'hero', 'dec'), 'whip': ({'dir': 1}, 'dec', 'ham'),
@@ -244,7 +243,7 @@ def world(only=()):
 def demo():
     """the proof: two plays, three shots, World Type, one sports graphic at a time, subtitles, closing card. 10.4 s"""
     orbit = lambda at, target, dist, pitch, yaw, fov=42: {'at': at, 'rig': {'type': 'orbit', 'target': target, 'dist': dist, 'pitch': pitch, 'yaw': yaw, 'fov': fov}, 'ease': 'inOut'}
-    a = shot('gev2-spain', 0, 1, [orbit(0, [-0.05, 5.4, 1.45], 10.4, 81, 1), orbit(2.9, [-0.85, 5.4, 1.45], 9.3, 80.5, 5)], 2.9,
+    a = shot('gev2-spain', 0, 1, [orbit(0, [-0.05, 5.4, 1.45], 10.4, 81, 1), orbit(2.9, [-0.55, 5.4, 1.45], 9.0, 80.5, 5)], 2.9,
              fx=[{'fx': 'worldType', 'args': {'lines': ['Spain'], 'from': 0.1, 'fit': 0.96, 'fitAt': 1.5, 'at': [0, -1.1], 'yaw': 3}}], focus=[{'at': 0, 'on': [0, 3.0, 1.2], 'aperture': 0.07, 'range': 8}])
     a['time'] = [[0, 1.0], [1.6, 2.3], [2.9, 3.02]]
     b = shot('gev2-spain', 0, 1, [orbit(0, [-1.25, 5.6, 1.0], 14.2, 57, 4), orbit(3.8, [-1.3, 4.8, 1.0], 13.0, 60, 6)], 3.8)
@@ -258,7 +257,7 @@ def demo():
             'layers': [
                 {'type': 'subtitles', 'args': {'cues': [cue(0.45, 1.45, 'Spain pick and roll.'), cue(1.55, 2.55, 'The roller gets\na screen too.'), cue(3.95, 5.65, 'The big steps up.\nThe roller is free.'), cue(6.35, 7.75, 'Drive, back screen,\ncorner three.')]}},
                 {'type': 'pulse', 't0': 3.62, 't1': 4.2, 'args': {'on': 'O5'}},
-                {'type': 'speed', 't0': 3.95, 't1': 5.7, 'args': {'id': 'O5'}},
+                {'type': 'options', 't0': 3.75, 't1': 5.7, 'args': {'event': {'type': 'decision', 'players': ['O1']}}},
                 {'type': 'distance', 't0': 6.35, 't1': 7.75, 'args': {'id': 'X2', 'from': 4.2, 'label': 'closeout'}},
                 {'type': 'closing', 't0': 7.9, 'args': {}}],
             'audio': {'src': 'music/cinematic/cine-03.mp3', 'from': 4.03, 'fadeIn': 0.05, 'fadeOut': 0.9}}   # its drop (7.65 s) falls on the pulse
