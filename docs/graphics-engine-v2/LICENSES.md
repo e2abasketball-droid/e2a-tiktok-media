@@ -8,8 +8,8 @@ One section per source. A source is listed here BEFORE any file derived from it 
 |---|---|
 | Source | Carnegie Mellon University Graphics Lab Motion Capture Database, mocap.cs.cmu.edu |
 | Copy used | BVH conversion by Bruce Hahne (cgspeed.com), mirrored in the public GitHub repository `una-dinosauria/cmu-mocap` |
-| Subjects used | 06 and 102 (basketball), 09, 16, 104, 124, 127, 128, 141 (running, stopping, turning, jumping, walking, standing): 157 clips, 8.4 minutes |
-| What is in this repository | `template/public/gev2/motion/library.npz` (5.08 MB): joint rotations and hip positions, resampled to 60 fps, retargeted to the E2A 27-bone rig, cleaned, cut and tagged |
+| Subjects used | 06 and 102 (basketball), 09, 16, 104, 124, 127, 128, 141 (running, stopping, turning, jumping, walking, standing): 157 clips, 8.4 minutes; 77, 82, 111, 113, 137 (standing and waiting, only for the line-up): 5 clips, 49 seconds |
+| What is in this repository | `template/public/gev2/motion/library.npz` (5.08 MB): joint rotations and hip positions, resampled to 60 fps, retargeted to the E2A 27-bone rig, cleaned, cut and tagged; `standing.npz` beside it (0.24 MB): the same for the five standing clips, 30 fps |
 | What is NOT in this repository | the BVH files, any video, any name, face or likeness of a performer |
 | Commercial use | allowed |
 

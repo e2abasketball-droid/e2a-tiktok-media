@@ -63,7 +63,28 @@ def full_windows(q, base):
             for k2, tc, _, _ in q.events:
                 if k2 == 'catch' and 0 <= t0 - tc < 1.0:
                     a = min(a, int(round((tc - 0.28) * FPS)))
+            if kind == 'layup':              # the V3.3 run-up can miss a step (the hips sink to the floor): those frames stay with the mocap run
+                low = np.where(p.hips[a:f0, 2] < 0.8 * np.median(p.hips[:, 2]))[0]
+                a += int(low[-1]) + 3 if len(low) else 0
             out.append([max(0, a), min(n, f + 14), kind])
+    return out
+
+
+def lift_catch(play, base, q, ball, high=1.30):
+    """the V3.3 run-up to a layup can sink to the floor (full_windows) and takes the catch down to the knees: the ball (changed in place) is caught at the chest.
+    Returns the frames of these catches"""
+    z, out = base.players[q.id].hips[:, 2], []
+    for a, b, kind in full_windows(q, base):
+        for k, t0, t1, _ in q.events:
+            f = int(round(t0 * FPS))
+            if kind == 'layup' and k == 'catch' and a - 30 <= f < a + 3 and z[f] < 0.8 * np.median(z) and ball[f, 2] < high:
+                g = f + int(np.argmax(ball[f:b, 2] >= high))
+                r = next((int(round(e['t0'] * FPS)) for e in play['ball'] if e['type'] == 'pass' and e['to'] == q.id and abs(e['t1'] - t0) < 0.05), f - 12)
+                up = np.zeros(len(ball))
+                up[f:g] = high - ball[f:g, 2]
+                up[r:f] = up[f] * np.linspace(0, 1, f - r, endpoint=False)
+                ball[:, 2] += gauss(up[:, None], 1.5)[:, 0]
+                out.append(f)
     return out
 
 
@@ -74,6 +95,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
     rep = {'play': play['id'], 'players': {}}
     out_players = {}
     ball = base.ball.pos.copy()
+    sunk = {}
+    for pid, q in Q.items():
+        sunk[pid] = lift_catch(play, base, q, ball)
     ball_w = np.zeros((n, 3))
     M2 = {}
     for i, (pid, q) in enumerate(Q.items()):
@@ -116,12 +140,20 @@ def compile_play(play, base, lib, only=None, verbose=True):
         p33 = base.players[pid]
         c33 = v33_contacts(rig, q.v33, p33.hips, p33.sc, p33.feet)
         W = full_windows(q, base)
+        wide = np.zeros(n)
         for a, b, kind in W:
             qc, hips, con = splice(qc, hips, con, q.v33, p33.hips, c33, a, b)
             tags[a:b] = [f'v33:{kind}'] * (b - a)
+            if kind in ('layup', 'shot'):
+                f0 = min(n - 1, int(round(next(t0 for k, t0, _, _ in q.events if k == kind and a <= t0 * FPS < b) * FPS)))
+            if kind == 'shot':                      # a jump shot goes off both feet
+                for s in 'LR':
+                    con = BH.takeoff_foot(rig, qc, hips, con, q.sc, s, f0)
+                wide = np.maximum(wide, BH.shot_base(rig, qc, hips, con, q.sc, f0))
             if kind == 'layup':
-                f0 = min(n - 1, int(round(next(t0 for k, t0, _, _ in q.events if k == 'layup' and a <= t0 * FPS < b) * FPS)))
-                qc = BH.drive_knee(rig, qc, hips, con, q.sc, 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L', f0)
+                knee = 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L'
+                con = BH.takeoff_foot(rig, qc, hips, con, q.sc, 'L' if knee == 'R' else 'R', f0)
+                qc = BH.drive_knee(rig, qc, hips, con, q.sc, knee, f0)
         # ---- reactions to a shot: vertical jumps (whole body), a tall trunk for the high hand of a close-out
         for r in q.react:
             if r['kind'] == 'jump':
@@ -150,7 +182,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 to = Q[q.passes[round(t0, 3)]]
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
-        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(sm(scr0), probe), held=held, return_dbg=True)
+        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(np.maximum(sm(scr0), probe), wide), held=held, return_dbg=True)
         qc = BH.clear_legs(rig, qc, hips, q.sc, feet)
         # ---- arms
         full = np.zeros(n)
@@ -161,7 +193,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
             f0 = int(round(t0 * FPS))
             if kind == 'pass':
                 wa = np.maximum(wa, ramp(n, f0 - 20, f0 + 16, 12)[:, None])
-            elif kind == 'catch':
+            elif kind == 'catch' and f0 not in sunk[pid]:
                 wa = np.maximum(wa, ramp(n, f0 - 20, f0 + 6, 14)[:, None])
         two = q.holdb & (q.dist33.max(1) < 0.35)
         wa = np.maximum(wa, gauss(np.repeat(two[:, None].astype(float), 2, 1), 4))
@@ -177,7 +209,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 if frm and not any(a <= t0 * FPS - 30 < b for a, b, _ in W):
                     free = 1 - gauss(q.has_ball.astype(float)[:, None], 4)[:, 0]
                     if free[max(0, int(t0 * FPS) - 50):max(1, int(t0 * FPS) - 8)].min(initial=1) > 0.95:
-                        qc = BH.ready_hands(rig, qc, hips, q.sc, int(round(t0 * FPS)), np.concatenate([Q[frm].root, np.full((n, 1), 1.4)], 1))
+                        qc = BH.ready_hands(rig, qc, hips, q.sc, int(round(t0 * FPS)), np.concatenate([Q[frm].root, np.full((n, 1), 1.4)], 1),
+                                            2 if int(round(t0 * FPS)) in sunk[pid] else -14)
         scr = gauss((q.screen & (q.speed < 1.2) & ~q.has_ball).astype(float)[:, None], 7)[:, 0] * (1 - wa.max(1))
         qc = arms_screen(rig, qc, hips, q.sc, scr)
         for scr, c in q.hits:
@@ -285,6 +318,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 qc = BH.pass_follow(rig, qc, hips, q.sc, f0, np.concatenate([to.root, np.full((n, 1), 1.4)], 1), style in ('overhead', 'lob', 'skip'))
             if kind in ('shot', 'layup') and f0 < n - 8:
                 side = 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L'
+                if kind == 'layup':
+                    qc, ball = BH.lay_hand(rig, qc, hips, q.sc, ball, side, f0, np.array([0, 1.575, 3.05]))
                 qc = BH.follow_through(rig, qc, hips, q.sc, kind, f0 + 1, np.array([0, 1.575, 3.05]), side)
         qc = soften_arms(qc, np.stack(WI, 1))
         q.wa = wa

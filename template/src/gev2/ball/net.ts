@@ -7,7 +7,7 @@
 //   cords: knot (row, k) goes to (row + 1, k) and (row + 1, k - 1) when row is even, to (row + 1, k) and (row + 1, k + 1) when it is odd
 // The Python twin is tools/gev2/ball/net.py (same numbers, checked by tools/tests/test_gev2_ball.py).
 export type V3 = [number, number, number];
-/** entries of `extra.ball.events`: `make` = ball centre in the ring plane (v = velocity), `rim` / `board` = contacts (v = speed) */
+/** entries of `extra.ball.events`: `make` = ball centre in the ring plane (v = velocity), `rim` / `board` = contacts (v = speed), `hang` = hands on the ring (t .. t1, v = metres the front gives) */
 export type BallEvent = {k: string; t: number; v?: V3 | number; [key: string]: unknown};
 export type NetResponse = {
   /** depth of the ball centre under the ring plane (m) and radius the cords need there (0 = no ball in the net) */
@@ -35,6 +35,12 @@ export const netRestRadius = (s: number): number => NET.rBottom + (NET.rTop - NE
 export const rimShake = (t: number, events: BallEvent[]): V3 => {
   let x = 0, y = 0, z = 0;
   for (const e of events) {
+    if (e.k === 'hang') {   // hands on the ring from t to t1: its front goes down by v metres, then rings out
+      const w = t - e.t, t1 = typeof e.t1 === 'number' ? e.t1 : e.t, d = typeof e.v === 'number' ? e.v : 0.03;
+      const load = (x: number) => { const s = clamp(x / 0.1, 0, 1); return d * s * s * (3 - 2 * s) * (1 + 0.3 * Math.exp(-7 * x) * Math.sin(TAU * 4.5 * x)); };
+      if (w > 0 && t < t1 + 1.2) z -= t <= t1 ? load(w) : load(t1 - e.t) * Math.exp(-6 * (t - t1)) * Math.cos(TAU * 5.5 * (t - t1));
+      continue;
+    }
     if (e.k !== 'rim' && e.k !== 'board') continue;
     const u = t - e.t;
     if (u < 0 || u > 0.9) continue;

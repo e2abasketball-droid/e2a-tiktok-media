@@ -75,6 +75,7 @@ Exactly one state per frame. Owner only in the states marked with *.
    close, never through the ball. The report lists who was moved and how far (`hands_off_the_ball`).
 7. Writes `ball.pos`, `.spin`, `.holder`, `.flight`, `.state` and `extra.ball`:
    `events` [{k: bounce release catch make board rim floor body, t, who, p, v}], `touch` (which hand), `retimed`, `net` {t, v}.
+   A dunk adds `{k: hang, t, t1, who, p}`: hands on the ring from t to t1. `netResponse` (net.py and net.ts, same numbers) lets the ring give 3 cm and swing back.
 
 ## 6. The judge
 | code | ERROR when | WARN when |
@@ -169,7 +170,8 @@ the authored `t1`: use `extra.ball.retimed` for cuts that wait for the ball to g
   motion. The follow-through comes from `motion/behave.py`, so a V3.3 bake that only went through the refit still has none.
 - zo-main O3, 6.03 s and spain O5, 3.10 s: one frame each with a hand turn of 30 and 26 deg.
 - Fingers follow the ball only with a simple curl; the dribbling hand looks a little like a claw in the close-ups.
-- Dunks are not modelled: a `dunk` is solved as a layup off the glass (bhbs, 8.29 s: ball 6.8 cm into the ring, 0.3 s later than authored).
+- Dunks: only the two-hand dunk (`"dunk": true, "hands": 2` in the layup event, `motion/dunk.py`) has its own body and ball. The ball stays in both palms until it is under the ring plane,
+  then falls with the speed of the push. Any other `dunk` is still solved as a layup off the glass (bhbs, 8.29 s: ball 6.8 cm into the ring, 0.3 s later than authored).
 - A shot straight out of a live dribble whose baked arms fall before the release leaves the hands 5 to 10 cm off the ball in its last frame
   (pistol-a-under-ss, 3.73 s).
 - A rebounder who waits exactly under the ring makes the ball cross the iron (e2al12-c6-shot, 5.45 s: 5.9 cm, reported).
@@ -181,5 +183,5 @@ the authored `t1`: use `extra.ball.retimed` for cuts that wait for the ball to g
 ## 11. Next
 1. Bake layup times of 0.50 s or more in the play generator, so that nothing has to be retimed (validator rule: ring clearance).
 2. Motion engine: read `extra.ball` (floor and hand times) and drive the arms from them, so that the correction goes under 8 cm.
-3. Dunks, tip-ins, deflections and steals as states with their own solver; finger contact on the ball surface.
+3. One-hand dunks, tip-ins, deflections and steals as states with their own solver; finger contact on the ball surface.
 4. Run `validate.py` on every play before a render, as a gate beside the FIBA and spacing validators.

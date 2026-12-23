@@ -363,7 +363,7 @@ class Judge:
                 pv = st[a - 1] if a else None
                 nx = st[b] if b < self.n else None
                 gk = 'start' if pv is None else 'pickup' if pv.startswith('dribble') else 'catch' if pv in ('pass', 'reception') else 'rebound' if pv in ('rebound', 'rim', 'board') else 'recovery'
-                ek = 'end' if nx is None else 'dribble' if nx.startswith('dribble') else 'pass' if nx == 'pass' else self.shot_kind(b) if nx == 'shot' else 'end'
+                ek = 'end' if nx is None else 'dribble' if nx.startswith('dribble') else 'pass' if nx == 'pass' else self.shot_kind(b) if nx == 'shot' else 'layup' if nx == 'dead' and self.dunks(k, a, b) else 'end'
                 r = FT.analyse(frames, k, a / fps, b / fps, ek, gk, fi)
                 res.append({x: r[x] for x in ('player', 't_gather', 't_end', 'gather', 'end', 'mode', 'verdict', 'basis')} | {'steps': r.get('steps_feet', r.get('steps_est'))})
                 if r['verdict'] == 'TRAVEL':
@@ -372,19 +372,38 @@ class Judge:
                     self.add('TRAVEL', 'WARN', a, '; '.join(r['reasons']) + f' [{r["basis"]}]', who=k, f1=b)
         self.m['held_segments'] = res
 
+    def dunks(self, k, a, b):
+        """the ball leaves these hands under the ring: a dunk of the play"""
+        return any(e.get('dunk') and e.get('hands') == 2 and e['player'] == k and a / self.fps < e['t1'] <= b / self.fps + TOL['sync'] for e in (self.play or {}).get('ball', []))
+
+    def dunk(self, e):
+        """two-hand dunk: both hands on the ball until its centre is through the ring, then it is free"""
+        fps, who = self.fps, e['player']
+        k = int(np.ceil(e['t1'] * fps - 1e-6))
+        z = self.X[:, 2] - RIM[2]
+        if self.owners[k] != who or not z[k] < 0.02:
+            self.add('EVENT', 'ERROR', k, f'dunk: the ball is out of the hands (or still over the ring) at {k / fps:.2f} s', who=who)
+        end = next((f for f in range(k, self.n) if self.owners[f] != who), self.n)
+        if end / fps - e['t1'] > TOL['sync'] + 1 / fps:
+            self.add('EVENT', 'ERROR', end, f'dunk: he keeps the ball {end / fps - e["t1"]:.2f} s after the ring', who=who)
+        g = self.palm[who][k - 6:k + 1].max()
+        if g > TOL['hand']:
+            self.add('HAND_CONTACT', 'ERROR' if g > TOL['hand_err'] else 'WARN', k, f'dunk: a hand is {g * 100:.0f} cm off the ball while it goes through the ring', who=who, value=g)
+        self.m['dunk'] = {'through': round(k / fps, 3), 'free': round(end / fps, 3), 'palm_cm': round(float(g) * 100, 1), 'top': round(float(self.X[k - 12:k + 1, 2].max()), 3)}
+
     def shot_kind(self, f):
         return ST.state_at(self.A.ball.flight_rle, f) or 'shot'
 
     # ------------------------------------------------------------------ the basket
     def hoop(self):
         X, fps = self.X, self.fps
-        ev = [(e['t0'], e['t1'], e.get('make') is not False, e['type'], e['player']) for e in (self.play or {}).get('ball', []) if e['type'] in ('shot', 'layup')]
+        ev = [(e['t0'], e['t1'], e.get('make') is not False, 'dunk' if e.get('dunk') and e.get('hands') == 2 else e['type'], e['player']) for e in (self.play or {}).get('ball', []) if e['type'] in ('shot', 'layup')]
         if not ev:
             fl = ST.expand(self.A.ball.flight_rle, self.n)
             ev = [(a / fps, (b - 1) / fps, None, fl[a], None) for a, b in runs(np.array([x in ('shot', 'layup') for x in fl]))]
         res = []
         for t0, t1, make, kind, who in ev:
-            a, b = int(np.ceil(t0 * fps)), min(self.n - 1, int((t1 + 0.7) * fps))
+            a, b, dunk = int(np.ceil(t0 * fps)), min(self.n - 1, int((t1 + 0.7) * fps)), kind == 'dunk'
             z = X[:, 2] - RIM[2]
             down = [f for f in range(a, b) if z[f] >= 0 > z[f + 1] and np.hypot(*(X[f] - RIM)[:2]) < 0.6]
             up = [f for f in range(a, b) if z[f] < 0 <= z[f + 1]]
@@ -393,7 +412,7 @@ class Judge:
                 u = z[f] / (z[f] - z[f + 1])
                 p = X[f] + (X[f + 1] - X[f]) * u
                 rho = float(np.hypot(*(p - RIM)[:2]))
-                g = max(1, min(f, 3))
+                g = 1 if dunk else max(1, min(f, 3))           # a dunk is pushed: no arc to average
                 v = (X[f] - X[f - g]) * fps / g
                 c = (f, rho, float(np.degrees(np.arctan2(-v[2] + G * (0.5 * g) / fps, np.hypot(v[0], v[1])))))
                 if rho < 0.225:
@@ -447,6 +466,9 @@ class Judge:
                     self.add('EVENT', 'ERROR', f, f"play says {e['player']} has the ball, the file says {ow[f]}", who=e['player'])
                 continue
             if e['type'] == 'pass' and e.get('style') == 'handoff':
+                continue
+            if e.get('dunk') and e.get('hands') == 2:
+                self.dunk(e)
                 continue
             who, t0, t1 = e.get('from') or e['player'], e['t0'], e['t1']
             want = 'pass' if e['type'] == 'pass' else 'shot'

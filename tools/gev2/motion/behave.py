@@ -11,6 +11,7 @@ import numpy as np
 from anim import BONES
 from engine import IX, Foot, athletic, fk, foot_quat, leg_ik
 from layers import arm_ik, mixc, splice
+from layers import palm as palm_of
 from mx import align, axang, gauss, qmul, qrot, qz, segdist, smooth01, unit, wrap, yaw_of
 from plan import FPS, LA, TO, bump, dilate
 from retarget import REST
@@ -233,10 +234,10 @@ def in_front(qc, d, lim):
     return np.stack([np.cos(a), np.sin(a), np.zeros(len(a))], -1)
 
 
-def ready_hands(rig, qc, hips, sc, f0, src):
-    """the receiver shows his hands before the pass leaves: both palms to the passer (src, n x 3), chest high, elbows bent"""
+def ready_hands(rig, qc, hips, sc, f0, src, end=-14):
+    """the receiver shows his hands before the pass leaves: both palms to the passer (src, n x 3), chest high, elbows bent. Until `end` frames after the catch"""
     n = len(qc)
-    w = bump(n, f0 - 38, f0 - 14, 14, 8)
+    w = bump(n, f0 - 38, f0 + end, 14, 8)
     zz = np.array([0, 0, 1.0])
     P = fk(rig, qc, hips, sc)
     d = in_front(qc, gauss(unit((src - P[:, IX['chest']]) * [1, 1, 0]), 5), np.radians(55))
@@ -300,6 +301,44 @@ def drive_knee(rig, qc, hips, con, sc, side, f0):
     return qc
 
 
+def takeoff_foot(rig, qc, hips, con, sc, side, f0):
+    """layup and jump shot: the feet push off FROM the floor. V3.3 labels only the first frames of that stance as a contact; a foot without contact is kept 8 cm above the
+    floor by the foot lock, so the jump started from the air. The whole stance (same place, last one before the release) becomes a contact"""
+    n = len(qc)
+    i, f = 'LR'.index(side), IX[f'foot.{side}']
+    P = fk(rig, qc, hips, sc)
+    H, B = (P[:, f] + qrot(qc[:, f], np.broadcast_to((rig.restJoints[f'{k}{side}'] - rig.head[f]) * sc, (n, 3))) for k in ('heel', 'ball'))
+    z = np.minimum(H[:, 2], B[:, 2])
+    v = np.linalg.norm(np.gradient(gauss(B[:, :2], 1), axis=0), axis=1) * FPS
+    ok = (v < 1.0) & (z < 0.10)
+    ok[:max(0, f0 - 40)] = ok[max(0, f0 - 4):] = False
+    k = np.where(ok)[0]
+    if not len(k):
+        return con
+    e = s0 = int(k[-1])
+    while ok[s0 - 1]:
+        s0 -= 1
+    if e - s0 < 5:
+        return con
+    con, h = con.copy(), float(np.percentile(z[s0:e + 1], 20))
+    for g in range(s0, e + 1):
+        con[g, i] = con[g, i] | (H[g, 2] < h + 0.025, B[g, 2] < h + 0.03)
+    return con
+
+
+def shot_base(rig, qc, hips, con, sc, f0):
+    """jump shot: weight (n,) for the `widen` of the foot lock, so that the feet of the shooter stand 0.30 m apart (times his size) and not on each other"""
+    n = len(qc)
+    P = fk(rig, qc, hips, sc)
+    B = [(P[:, IX[f'foot.{s}']] + qrot(qc[:, IX[f'foot.{s}']], np.broadcast_to((rig.restJoints[f'ball{s}'] - rig.head[IX[f'foot.{s}']]) * sc, (n, 3))))[:, :2] for s in 'LR']
+    k = np.arange(max(0, f0 - 40), max(1, f0 - 4))
+    k = k[con[k].any(2).all(1)]
+    w = np.zeros(n)
+    if len(k) > 3:
+        w[max(0, f0 - 44):f0 - 4] = np.clip(1 - np.linalg.norm(B[0][k] - B[1][k], axis=1).mean() / (0.30 * sc), 0, 1)
+    return w
+
+
 def pass_body(rig, qc, hips, con, sc, f0, dst):
     """a standing passer steps into his pass: weight back, the front foot lands towards the receiver (dst, xy) as the ball leaves, the trunk turns to him.
     The pelvis is where it was at the release itself, so ball and event keep their place. Before the foot lock"""
@@ -359,8 +398,49 @@ def pass_follow(rig, qc, hips, sc, f0, dst, high):
     return qc
 
 
+def lay_hand(rig, qc, hips, sc, ball, side, f0, rim):
+    """layup: over the last 0.3 s the finishing hand goes under the ball (palm up and a little forward, wrist bent back, fingers behind the ball), so
+    that the ball leaves from above the hand; the ball is carried a little higher until the arm is long. Fingers towards the ring under the ball
+    would need a forearm turned by 175 degrees with this elbow (measured), so the hand is the one of an overhand layup. Returns (qc, ball)"""
+    n = len(qc)
+    f = np.arange(n)
+    w = smooth01((f - (f0 - 22)) / 16) * smooth01((f0 + 6 - f) / 4)
+    fr = rig.fingers[side]
+    d = np.concatenate([rim[:2] - ball[:, :2], np.zeros((n, 1))], 1)
+    d = unit(gauss(unit(d), 4))
+    d[f0:] = d[f0]
+    zz = np.array([0, 0, 1.0])
+    out = np.cross(d, zz) * (-1 if side == 'L' else 1)                 # to his right for the right hand
+    P = fk(rig, qc, hips, sc)
+    pa = palm_of(rig, qc, P, sc, side)
+    c0 = unit(pa - ball)
+    c1 = unit(-0.87 * zz - 0.48 * d + 0.10 * out)
+    c = unit(c0 * (1 - w[:, None]) + c1 * w[:, None])
+    fing = unit(-0.74 * d + 0.60 * zz + 0.28 * out)
+    r0 = REST[f'hand.{side}']
+    nn = -c1
+    qh = align(np.broadcast_to(r0[1], (n, 3)), np.broadcast_to(r0[0], (n, 3)), nn, unit(fing - (fing * nn).sum(-1, keepdims=True) * nn))
+    qh = mixc(qc[:, IX[f'hand.{side}']], qh, w)
+    dist = np.linalg.norm(pa - ball, axis=1, keepdims=True)
+    tgt = ball + c * dist
+    # room left in the arm at the release -> the ball goes up with it
+    wrist = tgt - qrot(qh, np.broadcast_to((np.array(fr['palm']) - np.array(fr['W'])) * sc, (n, 3)))
+    ua, fo, ha = (IX[f'{b}.{side}'] for b in ('upperarm', 'forearm', 'hand'))
+    L = (np.linalg.norm(rig.head[fo] - rig.head[ua]) + np.linalg.norm(rig.head[ha] - rig.head[fo])) * sc
+    v = wrist[f0] - P[f0, ua]
+    up = float(np.clip(np.sqrt(max(1e-6, (0.965 * L) ** 2 - v[0] ** 2 - v[1] ** 2)) - v[2], 0, 0.16))
+    lift = up * smooth01((f - (f0 - 24)) / 24) * smooth01((f0 + 14 - f) / 14)
+    lift = lift[:, None] * zz
+    cy = yaw_of(qc[:, IX['chest']])
+    fwd = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
+    on = smooth01(w / 0.15)
+    qc = arm_ik(rig, qc, hips, sc, side, tgt + lift, qh, on, None, 0.7 * out - 0.6 * zz + 0.2 * fwd, 0.5 * w)[0]
+    return qc, ball + lift
+
+
 def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
-    """after the release: arm up towards the rim, wrist broken down; the guide hand stays beside the head and comes down first"""
+    """after the release: arm up towards the rim. Jump shot: the wrist breaks down. Layup: the ball has rolled off the fingers, they follow it up.
+    The guide hand stays beside the head and comes down first"""
     n = len(qc)
     f = np.arange(n)
     P = fk(rig, qc, hips, sc)
@@ -371,10 +451,13 @@ def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
     w = smooth01((f - f0) / 5) * smooth01((f0 + hold + 16 - f) / 16)
     turn = np.cross(zz, d)                               # about this axis an arm goes from straight up towards the rim
     way = np.broadcast_to(unit(0.93 * zz + 0.30 * d if kind == 'layup' else 0.86 * zz + 0.50 * d), (n, 3))
-    # the wrist breaks within 0.12 s of the release: 75 degrees after a jump shot, 40 after a layup (soft fingers under the ball)
-    snap = axang(turn, np.radians(40 if kind == 'layup' else 75) * smooth01((f - f0) / 7))
-    fing, palm = qrot(snap, way), qrot(snap, d)
-    return reach(rig, qc, hips, sc, side, way, 0.975, palm, np.where(f >= f0, w, 0), curl=0.22, fingers=fing)
+    if kind == 'layup':                                  # wrist bent back under the ball, then the fingers come up behind it (0.15 s) and the hand hangs loose
+        roll = axang(turn, np.radians(-50 + 76 * smooth01((f - f0) / 9) + 34 * smooth01((f - f0 - 16) / 20)))
+        fing, face = qrot(roll, np.broadcast_to(zz, (n, 3))), qrot(roll, d)
+    else:                                                # the wrist breaks within 0.12 s of the release
+        snap = axang(turn, np.radians(75) * smooth01((f - f0) / 7))
+        fing, face = qrot(snap, way), qrot(snap, d)
+    return reach(rig, qc, hips, sc, side, way, 0.975, face, np.where(f >= f0, w, 0), curl=0.22, fingers=fing)
 
 
 # ------------------------------------------------------------------------------------------------ screens

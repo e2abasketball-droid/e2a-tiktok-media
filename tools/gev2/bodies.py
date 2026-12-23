@@ -6,7 +6,7 @@
   options: --out DIR (default $GEV2_ANIM or /tmp/gev2/anim)  --jobs 3  --keep-v33 (reuse an existing V3.3 bake)
 
 play JSON -> V3.3 bake (whole-body shots and layups, hand intentions) -> M2 bodies (captured motion, planted feet) -> physical ball
-fitted to the hands -> hand shapes -> judges. Writes <id>.v33.anim.json, <id>.m2.anim.json, <id>.anim.json (final, the one to render) and
+fitted to the hands -> life in wrists, fingers and shoulders -> hands and shoes out of other bodies -> hand shapes -> judges. Writes <id>.v33.anim.json, <id>.m2.anim.json, <id>.anim.json (final, the one to render) and
 <id>.bodies.json (figures of the slide detector and the ball validator for all three stages, basketball judge of the final one). Exit code
 1 = a stage failed or the final file has ball errors. The judges find errors, they do not approve a video.
 """
@@ -64,9 +64,16 @@ def one(ref, a):
     t0 = time.time()
     rep = {'play': pid, 'seconds': {}}
     try:
+        if pid.startswith('gev2-lineup'):                   # nobody plays: motion/lineup.py stands them up
+            run([sys.executable, 'tools/gev2/motion/lineup.py', '--formation', 'wedge' if pid.endswith('wedge') else 'row', '--out', a.out])
+            rep['seconds']['m2'] = round(time.time() - t0, 1)
+            rep['final'] = judge(o('.anim.json'), play, o('.final.tmp'))
+            with open(o('.bodies.json'), 'w') as f:
+                json.dump(rep, f, indent=1)
+            return rep
         if not (a.keep_v33 and os.path.exists(o('.v33.anim.json'))):
             run(['node', '--experimental-strip-types', '--no-warnings', '--import', '../tools/lab/ball/json_hook.mjs', 'scripts/gev2-bake-v33.mts',
-                 os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60'], cwd=os.path.join(REPO, 'template'))
+                 os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60'] + ([] if pid in CLASSIC else ['--outside-hand']), cwd=os.path.join(REPO, 'template'))
         rep['seconds']['v33'] = round(time.time() - t0, 1)
         t = time.time()
         run([sys.executable, 'tools/gev2/motion/compile.py', '--play', play, '--base', o('.v33.anim.json'), '--out', o('.m2.anim.json'),
@@ -75,6 +82,11 @@ def one(ref, a):
         t = time.time()
         run([sys.executable, 'tools/gev2/ball/refit.py', '--play', play, '--anim', o('.m2.anim.json'), '--out', o('.anim.json'),
              '--report', o('.ball.report.json')])
+        with open(play) as f:
+            if any(e.get('dunk') and e.get('hands') == 2 for e in json.load(f)['ball']):      # a two-hand dunk replaces the solved layup
+                run([sys.executable, 'tools/gev2/motion/dunk.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.dunk.report.json')])
+        run([sys.executable, 'tools/gev2/motion/life.py', '--play', play, '--anim', o('.anim.json')])
+        run([sys.executable, 'tools/gev2/motion/contacts.py', '--anim', o('.anim.json'), '--report', o('.contacts.report.json')])
         run([sys.executable, 'tools/gev2/motion/handpose.py', '--play', play, '--anim', o('.anim.json')])
         rep['seconds']['ball'] = round(time.time() - t, 1)
         t = time.time()
@@ -117,6 +129,11 @@ def summary(r):
         return 1
     print('%-20s %s' % (r['play'], json.dumps(r['seconds'])))
     err = 0
+    if 'v33' not in r:
+        t = r['final']['slide'][0]['total']
+        err = r['final']['ball']['errors']
+        print('   line-up  ball errors %d; slides over 2 cm %d; joint limits and arm in trunk %d; frozen %.1f of %.0f player-seconds' % (err, t['slides2'], t['limit_frames'] + t['arm_trunk'], t['frozen_s'], t['still_s']))
+        return 1 if err else 0
     for st in ('v33', 'm2', 'final'):
         b = r[st]['ball']
         n = b.get('errors', b.get('n_errors'))
