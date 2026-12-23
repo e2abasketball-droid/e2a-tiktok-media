@@ -4,6 +4,7 @@
         measures the shift between the two pictures around every visible foot, the ring, the ball and the court corners (phase
         correlation of the edges, 0.1 px), prints median / maximum and draws both edge pictures over each other (gold = three.js, blue = Cycles)
   python3 compare.py sheet  <out.jpg> <height> <picture>=<label> ... [crop=x0,y0,x1,y1]      side by side, the same crop of every picture
+  python3 compare.py knee   <reference picture> <picture> ...                                 error against a picture with many samples: where do more samples stop paying?
   python3 compare.py light  <picture> ...                                                     mean colour of floor, light and dark parts (display values)
 """
 import json
@@ -101,6 +102,19 @@ def sheet(out, height, items, crop=None):
     print(out, S.size)
 
 
+def knee(ref, paths):
+    g = lambda p: np.asarray(Image.open(p).convert('RGB'), F)
+    fine = lambda a: a - np.asarray(Image.fromarray(a.clip(0, 255).astype('uint8')).resize((a.shape[1] // 3, a.shape[0] // 3), Image.BOX).resize((a.shape[1], a.shape[0]), Image.BILINEAR), F)
+    R = g(ref)
+    for p in paths:
+        a = g(p)
+        e = np.abs(a - R).mean(-1)
+        h, w = (n // 16 * 16 for n in e.shape)
+        b = e[:h, :w].reshape(h // 16, 16, w // 16, 16).mean((1, 3))                     # what the eye finds first is the worst patch, not the mean
+        print('%-28s PSNR %.1f dB   mean error %.2f / 255   worst 5 %% of the 16 px patches %.1f   fine detail %.0f %%' % (
+            os.path.basename(p), 10 * np.log10(255 ** 2 / max(((a - R) ** 2).mean(), 1e-9)), e.mean(), np.percentile(b, 95), 100 * fine(a).std() / fine(R).std()))
+
+
 def light(paths):
     for p in paths:
         a = np.asarray(Image.open(p).convert('RGB').resize((270, 480), Image.LANCZOS), F)
@@ -118,5 +132,7 @@ if __name__ == '__main__':
     elif a[0] == 'sheet':
         c = next(([float(v) for v in x[5:].split(',')] for x in a if x.startswith('crop=')), None)
         sheet(a[1], int(a[2]), [x for x in a[3:] if not x.startswith('crop=')], c)
+    elif a[0] == 'knee':
+        knee(a[1], a[2:])
     else:
         light(a[1:])

@@ -4,6 +4,7 @@
   /opt/venv-bpy/bin/python tools/gev2/cycles/render.py /tmp/x out.jpg      out.jpg, or out/0000.jpg ... for several frames
       --frames 0,3-5 (default: all exported)  --scale 0.5  --samples 32  --threads 3  --no-blur  --no-lens  --set key_radius=1.5 (bscene.LOOK)
       --crop 0.2,0.1,0.8,0.5 (x0,y0,x1,y1 of the frame, y down)  --exr (keep the linear picture)  --no-lock  --time log.json
+      --samples 8,16,32 (several qualities of one scene: out.8.jpg, out.16.jpg ... for compare.py knee)
 
 The scene is built outside the render lock; every frame takes the lock of tools/gev2/lock.sh for itself, so other workers get their turn.
 """
@@ -58,7 +59,7 @@ def settings(s, W, H, a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('folder'); p.add_argument('out')
-    p.add_argument('--frames'); p.add_argument('--scale', type=float, default=1.0); p.add_argument('--samples', type=int, default=32); p.add_argument('--noise', type=float, default=0.02)
+    p.add_argument('--frames'); p.add_argument('--scale', type=float, default=1.0); p.add_argument('--samples', default='16'); p.add_argument('--noise', type=float, default=0.02)
     p.add_argument('--threads', type=int, default=3); p.add_argument('--set', action='append', default=[]); p.add_argument('--time'); p.add_argument('--crop')
     for k in ('--no-blur', '--no-lens', '--exr', '--no-lock', '--raw'):
         p.add_argument(k, action='store_true')
@@ -74,17 +75,22 @@ if __name__ == '__main__':
     look = {k: float(v) for k, v in (x.split('=') for x in a.set)}
     sc = Scene(a.folder, blur=not a.no_blur, look=look, lens=not a.no_lens)
     S = sc.S
-    todo = frames_of(a.frames, len(S['frames']))
+    quality = [int(x) for x in a.samples.split(',')]
+    todo = [(i, q) for i in frames_of(a.frames, len(S['frames'])) for q in quality]
+    a.samples = quality[0]
     settings(sc.s, S['width'], S['height'], a)
-    many = len(todo) > 1 or not os.path.splitext(a.out)[1]
+    many = len(todo) > len(quality) or not os.path.splitext(a.out)[1]
     os.makedirs(a.out if many else os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    log = {'build': time.time() - t0, 'frames': [], 'samples': a.samples, 'size': [sc.s.render.resolution_x, sc.s.render.resolution_y], 'threads': a.threads}
+    log = {'build': time.time() - t0, 'frames': [], 'size': [sc.s.render.resolution_x, sc.s.render.resolution_y], 'threads': a.threads}
     print('scene built in %.1f s' % log['build'], flush=True)
-    for i in todo:
+    for i, q in todo:
         t1 = time.time()
         f = sc.frame(i)
+        sc.s.cycles.samples, sc.s.cycles.adaptive_min_samples = q, max(4, q // 4)
         sc.s.cycles.seed = f['frame']
         out = os.path.join(a.out, '%04d.jpg' % f['frame']) if many else a.out
+        if len(quality) > 1:
+            out = '%s.%d%s' % (os.path.splitext(out)[0], q, os.path.splitext(out)[1])
         exr = os.path.splitext(out)[0] + '.exr'
         sc.s.render.filepath = os.path.abspath(exr)
         t2 = time.time()
@@ -95,17 +101,17 @@ if __name__ == '__main__':
             bpy.ops.render.render(write_still=True)
             t4, c4 = time.time(), time.process_time()
         E = read_exr(exr, ('Combined.R', 'Combined.G', 'Combined.B', 'Depth.Z'))
-        ch = lambda q: next(v for k, v in E.items() if k.endswith(q))
+        ch = lambda n: next(v for k, v in E.items() if k.endswith(n))
         C = np.stack([ch(f'Combined.{c}') for c in 'RGB'], -1)
         img = finish(C, S['grade'], S['light'].get('haze'), next((v for k, v in E.items() if k.endswith('Depth.Z')), None), f['frame'])
         im = Image.fromarray((img * 255 + 0.5).astype('uint8'))
         if a.crop:
             w, h = im.size
-            im = im.crop([round(q * z) for q, z in zip(map(float, a.crop.split(',')), (w, h, w, h))])
+            im = im.crop([round(k * z) for k, z in zip(map(float, a.crop.split(',')), (w, h, w, h))])
         im.save(out, **({} if out.endswith('.png') else {'quality': 93, 'subsampling': 0}))
         if not a.exr:
             os.remove(exr)
-        r = {'frame': f['frame'], 'pose': t2 - t1, 'wait': t3 - t2, 'render': t4 - t3, 'cpu': c4 - c3, 'finish': time.time() - t4, 'rss_mb': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024}
+        r = {'frame': f['frame'], 'samples': q, 'load': os.getloadavg()[0], 'pose': t2 - t1, 'wait': t3 - t2, 'render': t4 - t3, 'cpu': c4 - c3, 'finish': time.time() - t4, 'rss_mb': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024}
         log['frames'].append(r)
         print(out, ' '.join(f'{k} {v:.1f}' if isinstance(v, float) else f'{k} {v}' for k, v in r.items()), flush=True)
     if a.time:
