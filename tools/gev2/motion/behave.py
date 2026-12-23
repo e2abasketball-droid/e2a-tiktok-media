@@ -361,8 +361,9 @@ def pass_follow(rig, qc, hips, sc, f0, dst, high):
 
 
 def lay_hand(rig, qc, hips, sc, ball, side, f0, rim):
-    """layup: over the last 0.3 s the finishing hand goes under the ball (palm up, fingers towards the ring), so that the ball leaves from above the
-    hand; the ball is carried a little higher until the arm is long. Returns (qc, ball)"""
+    """layup: over the last 0.3 s the finishing hand goes under the ball (palm up and a little forward, wrist bent back, fingers behind the ball), so
+    that the ball leaves from above the hand; the ball is carried a little higher until the arm is long. Fingers towards the ring under the ball
+    would need a forearm turned by 175 degrees with this elbow (measured), so the hand is the one of an overhand layup. Returns (qc, ball)"""
     n = len(qc)
     f = np.arange(n)
     w = smooth01((f - (f0 - 22)) / 16) * smooth01((f0 + 6 - f) / 4)
@@ -375,9 +376,9 @@ def lay_hand(rig, qc, hips, sc, ball, side, f0, rim):
     P = fk(rig, qc, hips, sc)
     pa = palm_of(rig, qc, P, sc, side)
     c0 = unit(pa - ball)
-    c1 = unit(-0.92 * zz - 0.34 * d + 0.12 * out)
+    c1 = unit(-0.87 * zz - 0.48 * d + 0.10 * out)
     c = unit(c0 * (1 - w[:, None]) + c1 * w[:, None])
-    fing = unit(0.90 * d + 0.42 * zz - 0.10 * out)
+    fing = unit(-0.74 * d + 0.60 * zz + 0.28 * out)
     r0 = REST[f'hand.{side}']
     nn = -c1
     qh = align(np.broadcast_to(r0[1], (n, 3)), np.broadcast_to(r0[0], (n, 3)), nn, unit(fing - (fing * nn).sum(-1, keepdims=True) * nn))
@@ -412,10 +413,9 @@ def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
     w = smooth01((f - f0) / 5) * smooth01((f0 + hold + 16 - f) / 16)
     turn = np.cross(zz, d)                               # about this axis an arm goes from straight up towards the rim
     way = np.broadcast_to(unit(0.93 * zz + 0.30 * d if kind == 'layup' else 0.86 * zz + 0.50 * d), (n, 3))
-    if kind == 'layup':                                  # palm up under the ball, then the fingers come up behind it (0.15 s) and the hand hangs loose
-        a = np.radians(66 - 44 * smooth01((f - f0) / 9) + 62 * smooth01((f - f0 - 16) / 20))
-        roll = axang(turn, a)
-        fing, face = qrot(roll, np.broadcast_to(zz, (n, 3))), qrot(roll, -d)
+    if kind == 'layup':                                  # wrist bent back under the ball, then the fingers come up behind it (0.15 s) and the hand hangs loose
+        roll = axang(turn, np.radians(-50 + 76 * smooth01((f - f0) / 9) + 34 * smooth01((f - f0 - 16) / 20)))
+        fing, face = qrot(roll, np.broadcast_to(zz, (n, 3))), qrot(roll, d)
     else:                                                # the wrist breaks within 0.12 s of the release
         snap = axang(turn, np.radians(75) * smooth01((f - f0) / 7))
         fing, face = qrot(snap, way), qrot(snap, d)

@@ -8,6 +8,7 @@ Arms  a forearm or a hand that is inside another body moves out of it, the short
 Feet  two shoes in the same place: the foot that swings passes beside the planted one; of two planted feet the one that arrives later stands
       a little further out, for its whole stance, so nothing slides.
 Heads a pass that would go through a head: the defender leans out of its way.
+Wrists hand and forearm turn together: no wrist twisted beyond what an arm can do.
 Toes  that snap flat in one frame at a landing take 0.1 s.
 Pelvis, trunk, ball and every mark of the play stay where they are.
 """
@@ -24,7 +25,7 @@ from anim import Anim, Rig, qconj, qmul, qnorm, qrot  # noqa: E402
 from behave import arm_ik, leg_ik  # noqa: E402
 from common import capsules, refresh_arm_morphs  # noqa: E402
 from engine import IX, fk  # noqa: E402
-from layers import soften_arms  # noqa: E402
+from layers import REST, soften_arms  # noqa: E402
 from mx import axang, gauss, rotvec, smooth01, unit, yaw_of  # noqa: E402
 
 FPS = 60
@@ -386,6 +387,59 @@ def dodge(A, room=0.02):
     return rep
 
 
+def wrists(A, limit=105.0, share=0.62):
+    """a hand turns with the forearm, not at the wrist (a skin twisted by 170 degrees looks like a sweet wrapper). The roll of the hand against the
+    upper arm is shared: 62 % in the forearm (up to 85 degrees), the rest at the wrist. What no arm can do (wrist bent more than 85 degrees, roll far
+    over the limit) is replaced for a free hand by the way from the last possible pose to the next one; a roll over `limit` is turned back"""
+    n, c, before, after = A.n, lambda a: (a + 180) % 360 - 180, 0, 0        # noqa: E731
+    for i, p in A.players.items():
+        rig = Rig.get(p.rig)
+        qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
+        ball = on_ball(A, i, n, 7)
+        for k, s in enumerate('LR'):
+            U, F, H = (IX[f'{b}.{s}'] for b in ('upperarm', 'forearm', 'hand'))
+            fing = [IX[f'{b}.{s}'] for b in ('fingers1', 'fingers2', 'thumb')]
+            r0 = unit(REST[f'forearm.{s}'][0])
+            fd = unit(qrot(qc[:, F], np.broadcast_to(r0, (n, 3))))
+
+            def twist(a, b):
+                r = qmul(a, qconj(b))
+                return c(2 * np.degrees(np.arctan2((r[:, :3] * fd).sum(-1), r[:, 3])))
+            b = twist(qc[:, F], qc[:, U])
+            before += int((np.abs(twist(qc[:, H], qc[:, F])) > 70).sum())
+            ref = qmul(axang(fd, -np.radians(b)), qc[:, F])                                         # the forearm without its roll
+            hand = qc[:, H].copy()
+            bend = np.degrees(np.arccos(np.clip((qrot(hand, np.broadcast_to(r0, (n, 3))) * fd).sum(-1), -1, 1)))
+            bad = ((bend > 85) | (np.abs(twist(hand, ref)) > 140)) & (ball[:, k] < 0.3)
+            if bad.any():
+                bad = (np.convolve(bad.astype(float), np.ones(9), 'same') > 0) & (ball[:, k] < 0.6)
+                L = qmul(qconj(ref), hand)
+                for f, g in stances(bad.astype(float)):
+                    if f == 0 and g == n:
+                        continue
+                    x = smooth01((np.arange(f, g) - f + 1) / (g - f + 1))[:, None]
+                    q0, q1 = L[max(f - 1, 0)] if f else L[g], L[g] if g < n else L[f - 1]
+                    q1 = q1 if (q0 * q1).sum() >= 0 else -q1
+                    v = rotvec(qmul(q1[None], qconj(q0[None])))[0]
+                    a = np.linalg.norm(v)
+                    L[f:g] = qmul(axang(np.broadcast_to(v / max(a, 1e-9), (g - f, 3)), a * x[:, 0]), np.broadcast_to(q0, (g - f, 4)))
+                hand = np.where(bad[:, None], qnorm(qmul(ref, L)), hand)
+            T = twist(hand, ref)
+            over = np.convolve((np.abs(T) > limit).astype(float), np.ones(25), 'same').clip(0, 1)      # a normal hand stays as it is
+            over = gauss(over[:, None], 5)[:, 0] * (1 - ball[:, k])
+            dT = c(gauss(np.clip(T, -limit, limit)[:, None], 6)[:, 0] - T) * over
+            hand = qmul(axang(fd, np.radians(dT)), hand)
+            lo = gauss(np.clip(share * (T + dT), -85, 85)[:, None], 4)[:, 0]
+            qc[:, F] = qmul(axang(fd, np.radians(lo)), ref)
+            dq = qmul(hand, qconj(qc[:, H]))
+            for x in [H] + fing:
+                qc[:, x] = qmul(dq, qc[:, x])
+            after += int((np.abs(twist(qc[:, H], qc[:, F])) > 70).sum())
+        p.q = qmul(qc, np.broadcast_to(rig.R, qc.shape))
+        refresh_arm_morphs(A, i)
+    return [before, after]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--anim', required=True)
@@ -393,12 +447,12 @@ def main():
     ap.add_argument('--report')
     a = ap.parse_args()
     A = Anim.load(a.anim)
-    rep = {'play': A.play, 'dodge': dodge(A), 'feet': feet(A), 'arms': arms(A), 'toe_frames': toes(A)}
+    rep = {'play': A.play, 'dodge': dodge(A), 'feet': feet(A), 'arms': arms(A), 'toe_frames': toes(A), 'twisted_wrist_frames': wrists(A)}
     A.save(a.out or a.anim)
     if a.report:
         with open(a.report, 'w') as f:
             json.dump(rep, f, indent=1)
-    print('contacts', A.play, f"{len(rep['arms'])} arm moves, {len(rep['feet'])} foot moves")
+    print('contacts', A.play, f"{len(rep['arms'])} arm moves, {len(rep['feet'])} foot moves, frames with a wrist twisted over 70 degrees {rep['twisted_wrist_frames'][0]} -> {rep['twisted_wrist_frames'][1]}")
     for k in ('dodge', 'feet', 'arms'):
         for x in rep[k]:
             print('  ', k, json.dumps(x))

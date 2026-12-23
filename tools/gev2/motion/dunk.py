@@ -394,6 +394,8 @@ def arms(rig, q, h, sc, t, tm, tl, K, F, S, e_, A, pid, X0, Pa, qa, final):
         c, d = unit(ca * (1 - w) + c * w), unit(fd * (1 - w) + d * w)
         dist = dist + k((-0.07, 0.0), (0.0, 0.021), (0.03, 0.021))[:, None]                          # through the ring: pushed by the fingers, the wrists stay over the iron
         tgt, qh = X + c * dist, grip(rig, s, d, -c)
+        w = smooth01((t - K['splice'] + 1 / FPS) / 0.20)
+        qh = blend(qa[:, ha_], qh, w)                             # out of the hand of the catch, no turn in one frame
         # the ring: over the iron, then hanging on it
         on = RIM * [1, 1, 0] + RING * np.cos(PHI) * e_ + g * RING * np.sin(PHI) * S + 3.05 * UP
         radial = unit((on - RIM) * [1, 1, 0])
