@@ -155,3 +155,14 @@ def test_the_varnish_never_goes_back_to_dots():
     """lamps stay out of the mirror image: neither the truss lamps nor the roof lamps are drawn by the mirror camera"""
     t = open(os.path.join(SRC, 'Arena.tsx')).read()
     assert 'face.layers.enable(1)' not in t and 'cam.layers.isEnabled(0) ? roof : 0' in t
+
+
+@pytest.mark.parametrize('cam', ['tactical', 'hero', 'top'])
+def test_the_flicker_test_has_a_still_camera(tmp_path, cam):
+    """blink.py is only valid when nothing but the players moves: no follow camera, one second at normal speed, PRODUCTION"""
+    import json, subprocess
+    for style in ('signatureV2', 'cinematic3d', 'tacticalPro'):
+        subprocess.run([f'{ROOT}/tools/gev2/flick.sh', style, cam, 'no-bundle', str(tmp_path)], env={**os.environ, 'DRY': '1'}, check=True, capture_output=True)
+        s = json.load(open(tmp_path / f'flick_{style}_{cam}.json'))
+        assert s['style'] == style and s['tier'] == 'PRODUCTION' and s['duration'] * s['fps'] == 30 and s['time'] == [[0, 2.0], [1, 3.0]]
+        assert len(s['camera']) == 1 and all(isinstance(v, (int, float)) for v in s['camera'][0]['rig']['target'])
