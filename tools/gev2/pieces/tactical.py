@@ -17,7 +17,7 @@ SHOT TABLE (beats of 0.48 s)
                      then the free floor and the distance             then the picture proves it         rim behind them
  4  pass        5    first pass, first rotation, metres run live      the order of the defence           same place, follows the ball         first rotation
  5  extra       8    second pass, second rotation: the longest way    the answer, and why it is open     behind the shooter, rim ahead       seconds before a hand is there
- 6  recap       7    the chain once: 1 help, 2 and 3 rotations        one picture to take home           the board again                     the rule
+ 6  recap       7    the chain once: 1 help, 2 and 3 rotations        one picture to take home           the board, then nearer to the chain the rule
  7  closing     4    logo                                             the signature                      navy                                MORE THAN A GAME
 Shots 2-5 are one take: no cut can lose the direction of the attack.
 """
@@ -44,7 +44,7 @@ LESSON = {
         'open': 'start', 'act': 'jab.end', 'freeze': 'KICK',
         'kicker': 'Drive & kick', 'question': ['Who is', 'open?'],
         'act_line': 'The low man has to help.', 'freeze_line': 'His man is alone.',
-        'pass_line': 'First rotation: he gets there.', 'extra_line': 'Second rotation: he is late.', 'end_line': 'Shoot on the catch.',
+        'pass_line': 'First rotation gets there.', 'extra_line': 'The second one is late.', 'end_line': 'Shoot on the catch.',
         'recap_line': 'One help. Two rotations.', 'rule': ['Two passes', 'beat one help.']},
     'gev2-zone23': {
         'open': 'start', 'act': 'corner.release', 'freeze': 'FEED',
@@ -222,6 +222,13 @@ def moves(first, legs, length, push=0.006):
     return K
 
 
+def title(lines, width=0.845, top=176):
+    """size of a title that really fits the safe area: real widths of the letters (the layer estimates them, a long line then runs 7 % wide)"""
+    A = json.load(open(f'{ROOT}/template/src/gev2/edit/anton-outlines.json'))
+    w = lambda x: (sum(A['g'][c][0] if c in A['g'] else 0.21 * A['em'] for c in x) + sum(A['k'].get(x[i:i + 2], 0) for i in range(len(x) - 1))) / A['em']
+    return int(min(top, width * 1080 / max(w(x.upper()) for x in lines)))
+
+
 # ------------------------------------------------------------------------------------------------ the piece
 class Piece:
     def __init__(self, story, view='take', tier='FINAL_REEL'):
@@ -232,6 +239,9 @@ class Piece:
             t += n * b
         self.end = round(t, 4)
         self.b = b
+        #: the shot runs at its real speed and falls on the phrase of the music; half a beat after the catch the metres become seconds
+        self.release = self.T['extra'][0] + 7 * b - (story.make - story.shot['t0'])
+        self.tick = self.T['extra'][0] + 2.55 * b
 
     # ---- shots
     def spec(self, dur, time, camera, cam, **more):
@@ -278,8 +288,7 @@ class Piece:
         fz, ps, ex = at('freeze'), at('pass'), at('extra')
         p1, p2, sh = s.first, s.last, s.shot
         # ---- time: full speed, still, slow while the defence runs, still again on the catch, full speed for the shot
-        fly = s.make - sh['t0']                                        # the shot runs at its real speed and falls on the phrase of the music
-        go = ex + 7 * b - fly
+        fly, go = s.make - sh['t0'], self.release - t0
         time = [[0, s.t_act], [fz - 0.42, s.t_freeze - 0.2], [fz, s.t_freeze], [ps - 0.3, s.t_freeze + 0.004], [ps, p1['t0']], [ps + 5 * b * (p1['t1'] - p1['t0']) / (p2['t0'] - p1['t0']), p1['t1']],
                 [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
         a, bb, c, dd, e = self.poses()
@@ -316,7 +325,7 @@ class Piece:
         floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, 'size': size, 'side': best[1], 'u': best[2], **args}, 'clip': [round(q, 3) for q in clip], 'in': 0.1, 'out': 0.1})
 
     def graphics(self, at, cam, time, go):
-        s, b = self.s, self.b
+        s, b, T0 = self.s, self.b, self.T['act'][0]
         fz, ps, ex = at('freeze'), at('pass'), at('extra')
         floor, fx = [], []
         ch1, ch2 = s.chasers[0], s.chasers[-1]
@@ -331,7 +340,7 @@ class Piece:
         # never more than two graphics: the numbers carry the ring and the floor of the receiver themselves (still = it is there already)
         near = s.nearest(s.t_freeze, s.at(s.open_man, s.t_freeze), 'X')
         n = 2 if s.help else 1                                         # the help is number 1
-        tick = ex + 2.55 * b                                           # half a beat after the catch the metres become seconds
+        tick = self.tick - T0
         floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near}, 'clip': [g, ps], 'in': 0.1, 'out': 0.1})
         floor.append({'painter': 'playerRing', 'args': {'ids': [s.open_man], 'state': 'open'}, 'clip': [g, g + b + 0.1], 'in': 0.1, 'out': 0.1})
         self.number(floor, cam, time, s.helper if s.help else near, s.open_man, [g + b, ps], size=0.74, open='still')
@@ -349,7 +358,12 @@ class Piece:
         d, b = T[1] - T[0], self.b
         t = s.shot['t0'] - 0.02
         links = ([{'id': s.helper, 'from': s.help['t0'], 'to': s.t_freeze}] if s.help else []) + [{'id': c['d'], 'from': c['t0'], 'to': c['t1']} for c in s.chasers[:1] + s.chasers[-1:]]
-        return self.spec(d, [[0, t], [d, t + 0.01]], moves(self.board(36), [(-0.2, d, self.board(28))], d, 0), {'role': 'aerial', 'why': 'the same board as in the question: now with the answer'},
+        # first the whole board, then nearer to the players of the chain and their ways: the numbers grow while they are counted
+        who = [s.handler, *(l['id'] for l in links), *(p['to'] for p in s.passes)]
+        P = RIM + [q for i in who for q in s.body(i, t)] + [[*s.at(l['id'], a), 0] for l in links for a in np.linspace(l['from'], l['to'], 7)]
+        wide, near = self.board(36), fit(P, 0, 30, 30, (0.05, 0.05, 0.36, 0.235), rest=0.35)
+        near['dist'] = max(near['dist'], 0.58 * wide['dist'])          # still a board, not a close-up
+        return self.spec(d, [[0, t], [d, t + 0.01]], moves(wide, [(-0.5, 5.2 * b, near)], d, 0.004), {'role': 'aerial', 'why': 'the same board as in the question: now with the answer'},
                          house=[{'at': 0, 'key': 0.5, 'hall': 0.55}],
                          floor=[{'painter': 'rotationChain', 'args': {'links': links, 'steps': True, 'step': b, 'ends': True, 'size': 0.46, 'passes': [[p['from'], p['to']] for p in s.passes]}, 'clip': [0, d], 'in': 0.1, 'out': 0.2}])
 
@@ -365,12 +379,12 @@ class Piece:
         s, T, L = self.s, self.T, self.s.L
         left = round(math.dist(s.at(s.helper, s.t_freeze), s.at(s.open_man, s.t_freeze)), 1)
         say = lambda k: L[k].format(left=left)
-        cues = [(T['act'][0] + 0.25, T['act'][1] + 0.1, say('act_line')), (T['freeze'][0] + 4 * self.b, T['freeze'][1] + 0.3, say('freeze_line')),
-                (T['pass'][0] + 0.45, T['pass'][1], say('pass_line')), (T['extra'][0] + 0.2, T['extra'][0] + 4.3 * self.b, say('extra_line')),
-                (T['extra'][0] + 4.7 * self.b, T['extra'][1], say('end_line')), (T['recap'][0] + 0.15, T['recap'][0] + 3 * self.b, say('recap_line'))]
-        layers = [{'type': 'hook', 't0': 0.04, 't1': T['question'][1], 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1}},
+        b = self.b                                                     # a line leaves before a figure comes to its place: the seconds stand alone
+        cues = [(T['act'][0] + 0.25, T['act'][1] + 0.1, say('act_line')), (T['freeze'][0] + 4 * b, T['pass'][0] + 0.05, say('freeze_line')), (T['pass'][0] + 0.17, T['extra'][0] - 0.45, say('pass_line')),
+                (T['extra'][0] - 0.33, self.tick - 0.03, say('extra_line')), (self.release + 0.05, T['extra'][1], say('end_line')), (T['recap'][0] + 0.15, T['recap'][0] + 2.85 * b, say('recap_line'))]
+        layers = [{'type': 'hook', 't0': 0.04, 't1': T['question'][1], 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1, 'size': title(L['question'])}},
                   {'type': 'subtitles', 'args': {'y': 0.768, 'cues': [{'t0': round(a, 3), 't1': round(z, 3), 'text': x} for a, z, x in cues]}},
-                  {'type': 'hook', 't0': round(T['recap'][0] + 3 * self.b, 3), 't1': T['recap'][1], 'args': {'lines': L['rule'], 'accent': 1}},
+                  {'type': 'hook', 't0': round(T['recap'][0] + 2.9 * b, 3), 't1': T['recap'][1], 'args': {'lines': L['rule'], 'accent': 1, 'size': title(L['rule'])}},
                   {'type': 'closing', 't0': T['closing'][0]}]
         dc = T['closing'][1] - T['closing'][0]
         end = self.spec(dc, [[0, s.shot['t0']], [dc, s.shot['t0'] + 0.01]], moves(self.board(), [], 0.1), {'role': 'aerial'}, still='navy')
