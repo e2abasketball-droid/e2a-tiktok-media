@@ -4,18 +4,19 @@
   python3 tools/gev2/pieces/showcase.py /tmp/gev2/out/show/edit.json          then (cd template) scripts/gev2-bundle.sh, tools/gev2/edit_frames.py, scripts/gev2-export.mjs
 
 beats    picture                                                        play, time                       camera                                            words
-0-11     dark hall, two outlines, letters of light; lights on at 8      spain, before the first screen   a hand above the floor, creeping in               E2A (World Type)
-11-16    lob over the defence and the finish                            spain, lob.release               low, from the baseline, rim in the picture        -
-16-18    ten players, the captain in front                              lineup, wedge                    chest height, moving in                           01 PLAYERS
-18-28    five bodies, one after the other (2 beats each)                lineup, row                      travels along the row and rests on every player   number, role, height
-28-32    cloth, hand, shoe, face (1 beat each)                          lineup                           close                                             -
-32-48    hand and ball, crossover, feet that stand, pull-up, net        iso (feet: hammer)               close, 0.3 to 0.6 of real time                    02 MOVEMENT
-48-64    hammer: drive, help, screen, corner three                      hammer                           high three-quarter, contact, behind the shooter   03 SCREENS
-64-80    superiority, closeout distance, freeze with options, finish    zone23, rotation                 tactical, low, slow walk around the frozen ball   04 SPACE
+0-11     dark hall, two outlines, letters of light; lights on at 8      spain, before the first screen   above the floor, creeping; then with the ball     E2A (World Type)
+11-16    lob over the defence and the finish                            spain, lob.catch                 low, from the baseline, rim in the picture        -
+16-18    ten players, the captain in front                              line-up, wedge                   chest height, moving in                           01 PLAYERS
+18-28    five bodies, one after the other (2 beats each)                line-up, row                     same height and distance for all: size is real    number, position, height
+28-32    cloth, hand, shoe, face (1 beat each)                          line-up                          close                                             -
+32-48    hand and ball, crossover, foot that stands, pull-up, net       iso (foot: hammer)               close, 0.3 to 0.9 of real time                    02 MOVEMENT
+48-64    drive and help, the screen, corner three                       hammer                           high three-quarter, low, over the shooter         03 SCREENS
+64-72    superiority against the zone, distance of the closeout         zone23, rotation                 tactical, from the baseline                       04 SPACE
+72-80    the ball stands still, three options, the one he takes         zone23, DECISION                 slow walk around the play, low under the rim      SHOT, CORNER, LOB
 80-88    one play, eight worlds: a new world on every beat              rotation, drive                  ONE move that never stops                          05 ONE PLAY, EIGHT WORLDS
 88-96    four cameras (2 beats each)                                    rotation, kick-out to three      with the pass, from above, over the shoulder, rim  -
-96-108   old engine, a sweep of light, new engine: wide and close       spain, iso                       the same camera and the same second               BEFORE / NOW
-108-end  logo, name                                                     -                                -                                                 GRAPHICS ENGINE V2, MORE THAN A GAME
+96-108   old engine, a sweep of light, new engine: wide and close       spain, iso                       the same camera and the same second               06 BEFORE / NOW
+108-end  the ten players; on the last stroke the lights go out          line-up, wedge                   standing back                                     logo, GRAPHICS ENGINE V2, MORE THAN A GAME
 
 Music: cinematic/cine-10. Its bars are played in the order 2-5, 8-15, 8-19, 18-21 (see FORM), so that its hits fall on the beats 8 (lights), 16, 32, 48, 64, 80 (eight
 worlds), 104 and 112 (last stroke). To make the film for other plays: change the play ids and the marks in the table of shots below; cameras find their players themselves.
@@ -116,16 +117,16 @@ def screens():
            effects=[{'effect': 'helpCommit', 'event': 'help_commit-5', 'beats': [2.0, 5.0]}],
            judge=note('tactical', 'drive, help comes, the weak side moves', 'O1 O4 X2 O2'))
     F.shot('contact', 54, 58, play='gev2-hammer', time=[(54, 'skip.release-0.05'), (56, 'contact.ham'), (58, 'contact.ham+0.18')], cam=Look(['O4:core', 'X2:core', 'O2:core'], yaw=(92, 82), pitch=85, fov=34, tall=0.56, wide=0.88, at=(0.5, 0.55)), style='signatureV2',
-           effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [1.6, 3.9]}],
+           effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [1.15, 3.95]}],
            judge=note('detail', 'the screen holds the defender while the pass is in the air', 'O4 X2', 'flight', 'contact'))
     F.shot('corner', 58, 64, play='gev2-hammer', time=[(58, 'skip.catch-0.12'), (60, 'shot.release-0.03'), (63, 'shot.make'), (64, 'shot.make+0.4')], cam=Look(['O2', 'rim', 'ball'], yaw=(-66, -70), pitch=90, fov=62, tall=0.82, wide=0.80, at=(0.5, 0.48), low=0.4, calm=0.9, hold=0.6), style='signatureV2',
-           effects=[{'effect': 'openShooter', 'event': 'open_shooter-17', 'beats': [0.2, 2.0]}],
+           effects=[{'effect': 'openShooter', 'event': 'open_shooter-17', 'beats': [0.1, 2.4]}],
            judge=note('action', 'catch and shot over his shoulder', 'O2', 'flight', 'line'))
 
 
 def space():
     F.shot('overload', 64, 69, play='gev2-zone23', time=[(64, 'superiority-12.t0+0.05'), (69, 'superiority-12.t1-0.2')], cam=Look(['O2', 'O3', 'O5', 'X2', 'X4', 'X5'], yaw=(26, 6), pitch=(58, 62), fov=36, tall=0.6, wide=0.88, at=(0.5, 0.54), calm=1.0), style='tacticalPro',
-           effects=[{'effect': 'superiority', 'event': 'superiority-12', 'beats': [0.3, 4.9]}],
+           effects=[{'effect': 'superiority', 'event': 'superiority-12', 'beats': [1.0, 4.9]}],
            judge=note('tactical', 'more attackers than defenders on one side', 'O3 O5 X4 X5'))
     F.shot('closeout', 69, 72, play='gev2-rotation', time=[(69, 'closeout-19.t0+0.06'), (72, 'closeout-19.t1-0.14')], cam=Look(['X4:core', 'O3:core'], yaw=(170, 150), pitch=66, fov=36, tall=0.52, wide=0.84, at=(0.5, 0.54)), style='signatureV2',
            effects=[{'effect': 'closeoutDistance', 'event': 'closeout-19', 'beats': [0.1, 2.9]}],
@@ -176,7 +177,7 @@ def ending():
 
 
 def words():
-    C = [(16.0, 18.2, '01', 'Players'), (32.2, 35, '02', 'Movement'), (48.2, 51, '03', 'Screens'), (64.2, 67, '04', 'Space'), (80.1, 84.2, '05', 'One play, eight worlds'), (96.1, 98.4, '06', 'Before'), (98.9, 101.8, '06', 'Now'), (102.1, 104.4, '06', 'Before'), (104.9, 107.8, '06', 'Now')]
+    C = [(16.0, 18.2, '01', 'Players'), (32.2, 35, '02', 'Movement'), (48.1, 50.4, '03', 'Screens'), (64.1, 66.3, '04', 'Space'), (80.1, 84.2, '05', 'One play, eight worlds'), (96.1, 98.4, '06', 'Before'), (98.9, 101.8, '06', 'Now'), (102.1, 104.4, '06', 'Before'), (104.9, 107.8, '06', 'Now')]
     for a, b, n, t in C:
         F.layer('chapter', a, b, n=n, title=t)
 

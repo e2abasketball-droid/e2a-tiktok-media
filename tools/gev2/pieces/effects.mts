@@ -12,6 +12,7 @@ const out = J.ask.map((q: any) => {
   const o = {clip: q.clip, play: P.play, intel: P.intel, words: q.words !== false, frozen: q.frozen || E.frozen}, I = E.build(e, o as any);
   for (const f of I.floor ?? []) Object.assign(f.args ??= {}, q.args ?? {});
   if (typeof q.words === 'string') for (const l of I.labels ?? []) l.text = q.words;
+  for (const l of [I.floor, I.fx, I.labels]) for (const i of l ?? []) (i as any).beat = `${q.effect}@${q.clip[0]}`; // the parts of one effect are one idea (vfx/director.ts, qc)
   return {floor: I.floor ?? [], fx: I.fx ?? [], labels: I.labels ?? [], calm: [...(I.calm ?? []), ...(q.calm === 0 ? [] : calmFor(E, e, o as any, q.calm))]};
 });
 console.log(JSON.stringify(out));
