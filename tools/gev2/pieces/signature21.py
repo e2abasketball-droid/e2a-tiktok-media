@@ -201,7 +201,7 @@ def build(pid):
     c = Cam(pid, T['hook'], HOOK)
     rigs = c.keys(look('hook', what=[f'{man}:core', f'{guard}:core', 'ball'], yaw=(-side * 38, -side * 17), pitch=82, fov=40, tall=0.44, wide=0.64, at=(0.49, 0.515), calm=0.8, push=(1.0, 0.95), low=0.7))
     shot('hook', HOOK, rigs, 'the play begins', [{'ids': [man, guard]}], 'hero',
-         fx=[{'fx': 'worldType', 'args': {'lines': [row['word']], **hang(p, c.S, rigs, T['hook'], [man, guard]), 'look': 'signature', 'colors': {'glow': 0.5}, 'from': -0.9}}], focus=[{'at': 0, 'on': man, 'aperture': 0.03, 'range': 14}])
+         fx=[{'fx': 'worldType', 'args': {'lines': [row['word']], **hang(p, c.S, rigs, T['hook'], [man, guard]), 'look': 'signature', 'from': -0.9}}], focus=[{'at': 0, 'on': man, 'aperture': 0.03, 'range': 14}])
     # 2 the whole play once, one take, real speed
     c = Cam(pid, T['live'], LIVE)
     clip = lambda t: t - T['live'][0][1]
