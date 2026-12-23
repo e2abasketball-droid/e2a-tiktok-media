@@ -134,7 +134,7 @@ def build(pid):
         S.append({'anim': p.anim, 'play': f'{R}/template/tactical/plays/{pid}.json', 'style': 'signatureV2', 'duration': round(seconds, 4), 'time': time, 'preset': preset,
                   'params': {**params, **row['cam'].get(beat, {})}, 'cam': {'beat': beat, 'why': why}, 'vfx': list(vfx), **more})
     def mark(e, clip, **more):
-        word = {'label': {'text': 'BALL SCREEN'}} if screen(e) and e.get('kind') == 'ball' else {}
+        word = {'label': {'clip': [0.93, clip[1]], **({'text': 'BALL SCREEN'} if e.get('kind') == 'ball' else {})}} if screen(e) else {}      # the name comes with the hit and stays long enough to be read
         return {'effect': EFFECT[e['type']], 'event': e['id'], 'clip': clip, **word, **more}
     ring = {'effect': 'playerRing', 'players': [p.holder(a['t0'])], 'geometry': {'state': 'handler'}}
     near = {'pitch': [72, 77], 'like': {'pitch': 75}, 'fov': [32, 38], 'goal': 0.34, 'max': 0.5}        # tactical, but from the first rows: the basket stands right over the players, who fill the width
