@@ -362,7 +362,7 @@ class Film:
         three = [s.open_man, s.shooter, s.rotator, s.late]
         first, safe, near, low = (0.045, 0.045, 0.2, 0.115), (0.045, 0.045, 0.205, 0.10), (0.08, 0.1, 0.17, 0.20), (0.04, 0.08, 0.17, 0.14)
         end = c(s.release)
-        need = [(0, {'ids': one[:3], 'safe': first}), (c(s.help['t0'] - 0.8) - 0.1, {'ids': one, 'safe': first}), (S[0] + 0.75, {'ids': [*two, s.guard], 'rim': True, 'safe': (0.045, 0.06, 0.2, 0.1)}), (S[1] + 0.85, {'ids': three, 'safe': (0.045, 0.075, 0.205, 0.10), 'rest': REST['catch']}),
+        need = [(0, {'ids': one[:3], 'safe': first}), (c(s.help['t0'] - 0.8) - 0.1, {'ids': one, 'safe': first}), (S[0] + 0.75, {'ids': [*two, s.guard], 'rim': True, 'safe': (0.015, 0.025, 0.187, 0.09)}), (S[1] + 0.85, {'ids': three, 'safe': (0.045, 0.075, 0.205, 0.10), 'rest': REST['catch']}),
                 (S[2] + HOLD / 2 + 0.5, {'ids': [s.shooter, s.late], 'safe': near, 'rest': REST['shot']}), (end + 0.35, {'ids': [s.shooter], 'rim': True, 'safe': low, 'rest': REST['net'], 'extra': self.arc()})]
         turn, high = [(0, YAW['open']), (S[1], YAW['help']), (S[2], YAW['shot']), (end, YAW['shot']), (c(s.make), YAW['net'])], [(0, PITCH['open']), (S[1], PITCH['help']), (S[2], PITCH['shot']), (end, PITCH['shot']), (c(s.make), PITCH['net'])]
         shoot = lambda: follow(s, K, d, need, turn, high, [(S[0], LENS['open']), (S[1], LENS['shot'])], *SMOOTH[1])
