@@ -1,5 +1,8 @@
 # Guía de uso: de una idea a un reel terminado
 
+> **Camino corto (V2.1):** una jugada es un archivo y una orden. `python3 tools/gev2/play21.py docs/graphics-engine-v2/kit/jugada.json --out /tmp/mi-jugada --draft`. Cómo se escribe el archivo: `kit/JUGADA.md`. Los estilos
+> nuevos son `socialV21` (reels) y `tacticalV21` (explicar). Estado, cifras y defectos: `STATUS_V21.md`. Los diez pasos de abajo siguen valiendo cuando se quiere controlar cada parte.
+
 **Para el propietario:** lee el apartado 1 (qué se hace en cada paso), el 2 (elegir el aspecto) y el 6 (qué no hacer). No hace falta entender los comandos.
 **Para una Claude futura:** los comandos están ejecutados el 23 de diciembre de 2026, en este orden y con el ejemplo del kit (`gev2-under`). Cópialos y cambia el nombre de la jugada.
 No repitas la investigación: primero `EXPERIMENT_LOG.md` (qué se probó y qué falló), después esta guía.

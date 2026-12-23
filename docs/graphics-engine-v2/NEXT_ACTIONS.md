@@ -1,5 +1,7 @@
 # Próximos pasos del Graphics Engine V2
 
+> **Después de la V2.1** cambian las prioridades de trabajo: `STATUS_V21.md` §3 (defectos E01 a E11) y el apartado 6 de este documento. Las decisiones del propietario del apartado 1 siguen abiertas.
+
 Fecha: 23 de diciembre de 2026. Para el propietario: apartados 1 y 2. Para la próxima Claude: apartado 5. La lista completa de tareas está en `ACTIVE_TASK_QUEUE.md`.
 
 ## 1. Lo que tiene que decidir el propietario
@@ -88,3 +90,23 @@ python3 ../tools/gev2/edit_frames.py /tmp/receta.json /tmp/hoja.jpg --every 15 -
 
 **Reglas que no cambian:** no publicar ni programar sin orden expresa; no generar voz ni gastar créditos sin permiso; nada de imágenes de terceros en el repositorio (es público);
 nunca un sonido que recuerde a un bote; rojo solo para un error defensivo; como máximo dos gráficos a la vez.
+
+## 6. Cola después de la V2.1 (23 de diciembre, tarde)
+Orden de trabajo recomendado: primero lo que se nota en cada vídeo. Los códigos E son los de `STATUS_V21.md` §3.
+
+| Prioridad | Qué | Por qué | Cómo se sabrá que está hecho |
+|---|---|---|---|
+| P0 | Que el propietario y un entrenador vean las cuatro películas en movimiento | nadie lo ha hecho; los jueces automáticos no juzgan si algo parece natural | sus notas, por escrito |
+| P0 | Reel piloto con voz (`PILOT_SPAIN.md`), sin publicar, con `socialV21` | probar la cadena completa: voz, subtítulos, sonido, versión de prueba | un reel entero al lado del publicado |
+| P1 | E09: capturar o conseguir con licencia cierres al tirador, primer paso y defensa que recupera | hoy esas piernas son calculadas; es el techo de la naturalidad | la biblioteca tiene al menos 10 clips de cada, con su licencia |
+| P1 | E01: quitar los saltitos que quedan | los ve cualquiera a cámara lenta | `behaviour.py`: 0 `hops` en las jugadas `-b` |
+| P1 | E02: carga y muñecas antes del mate | es el momento más mirado de la película | mediana de la muñeca por debajo de 45° y el balón delante del cuerpo |
+| P1 | E08: cámara táctica más baja o encuadre 4:5 | un tercio de la imagen es suelo vacío | menos del 20 % por debajo del último pie |
+| P1 | E05: pasar las jugadas antiguas a su versión `-b` (`spain`, `hammer`, `zone23`) | conservan fallos ya resueltos en las nuevas | 0 fallos de cuerpos, balón y defensa |
+| P2 | Tarjeta gráfica: dibujar una película en el PC | 1,0 a 1,5 s por fotograma es el freno de todo | la misma película, con su tiempo |
+| P2 | E06 y E07: barbas en sombra, dientes, público | solo se ve de cerca | un primer plano aceptado por el propietario |
+| P2 | `edit_block.py` no tiene en cuenta la altura de una palabra colgada; `cueBox` (`cam/over.ts`) no lee la altura del subtítulo | avisos falsos o que faltan | un caso de prueba para cada uno |
+| P3 | Un juez de "naturalidad" entrenado con las notas de personas | los de hoy cuentan fallos conocidos | acierta el orden que dan las personas en 8 de 10 parejas |
+
+**Para no repetir trabajo:** el esfuerzo máximo solo compensa para tocar el motor. Una jugada nueva con `play21.py` se hace igual de bien con esfuerzo bajo (`STATUS_V21.md` §5). La música `cine-02` tiene sus golpes en 8,0 y 16,0 s, no en 7,5 y 15,5 como dice
+`music/cinematic/library.json`; no se ha cambiado porque ese archivo lo usan los reels de siempre.

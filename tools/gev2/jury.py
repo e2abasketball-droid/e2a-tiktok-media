@@ -3,6 +3,7 @@
 
     python3 tools/gev2/jury.py deal  --out DIR --key KEY.json --clip original=a.mp4 --clip signature=b.mp4 ... [--pairs CELLS] [--jurors 3]
     python3 tools/gev2/jury.py score --out DIR --key KEY.json [--also "performance:10=original:6,signature:5.5" ...] [--json out.json]
+    ... deal --brief docs/graphics-engine-v2/kit/jurado-v21.md --weights motion:25,graphics:20,ball:15,clarity:15,light:10     other instructions, other criteria (kept in the key)
 
 deal   one folder per juror (juror1, juror2 ...) with A.mp4, B.mp4 ... in an order of its own: picture only, the same encoder settings, no metadata.
        --pairs takes the cells of `compare.py stills` (old-<name>-*.jpg and new-<name>-*.jpg): pairs/01_left.jpg, 01_right.jpg ..., sides and order at
@@ -68,8 +69,11 @@ def deal(a):
             for where, (_, f) in zip(('left', 'right'), sides):
                 Image.open(f).convert('RGB').save(d / 'pairs' / f'{i:02d}_{where}.jpg', quality=93)
             K['pairs'][str(j)][f'{i:02d}'] = {'cell': n, 'left': sides[0][0], 'right': sides[1][0]}
-    if BRIEF.exists():
-        shutil.copyfile(BRIEF, out / 'BRIEF.md')
+    if a.weights:
+        K['weights'] = {c: float(w) for c, w in (x.split(':') for x in a.weights.split(','))}
+    brief = pathlib.Path(a.brief) if a.brief else BRIEF
+    if brief.exists():
+        shutil.copyfile(brief, out / 'BRIEF.md')
     key.write_text(json.dumps(K, indent=1))
     print(f'{a.jurors} jurors, {len(clips)} clips, {len(cells)} pairs in {out}; key in {key}')
 
@@ -77,14 +81,15 @@ def deal(a):
 def collect(out, key):
     """{system: {criterion: [marks], 'details': [[marks] x 14], 'best' 'worst' 'errors' 'why': [...]}}, pairs, orders"""
     K, S, P, O = json.loads(pathlib.Path(key).read_text()), {}, [], []
+    W = K.get('weights') or WEIGHTS
     for f in sorted(pathlib.Path(out).glob('juror*/marks.json')):
         j, M = f.parent.name[5:], json.loads(f.read_text())
         for letter, name in K['clips'][j].items():
-            s = S.setdefault(name, {**{c: [] for c in WEIGHTS}, 'details': [[] for _ in DETAILS], 'why': [], 'best': [], 'worst': [], 'errors': []})
+            s = S.setdefault(name, {**{c: [] for c in W}, 'details': [[] for _ in DETAILS], 'why': [], 'best': [], 'worst': [], 'errors': []})
             m = M[letter]
-            for c in WEIGHTS:
+            for c in W:
                 s[c].append(float(m[c]))
-            for i, v in enumerate(m['details'][:len(DETAILS)]):
+            for i, v in enumerate((m.get('details') or [])[:len(DETAILS)]):
                 if v is not None:
                     s['details'][i].append(float(v))
             s['why'].append(m['why'])
@@ -98,9 +103,9 @@ def collect(out, key):
     return S, P, O
 
 
-def matrix(S, also=()):
+def matrix(S, also=(), weights=None):
     """rows (criterion, weight, {system: mark}) and {system: total out of 10}; also = measured criteria: name, weight, {system: mark}"""
-    rows = [(c, w, {n: statistics.mean(s[c]) for n, s in S.items()}) for c, w in WEIGHTS.items()] + list(also)
+    rows = [(c, w, {n: statistics.mean(s[c]) for n, s in S.items()}) for c, w in (weights or WEIGHTS).items()] + list(also)
     weight = sum(w for _, w, _ in rows)
     return rows, {n: sum(w * m[n] for _, w, m in rows) / weight for n in S}
 
@@ -109,19 +114,20 @@ def score(a):
     S, P, O = collect(a.out, a.key)
     if not S:
         sys.exit('no marks.json yet')
-    names = [n for n in json.loads(pathlib.Path(a.key).read_text())['clips']['1'].values()]
+    K = json.loads(pathlib.Path(a.key).read_text())
+    names, W = list(K['clips']['1'].values()), K.get('weights') or WEIGHTS
     names = a.order.split(',') if a.order else sorted(names)
     also = []
     for x in a.also or []:
         head, marks = x.split('=', 1)
         c, w = head.split(':')
         also.append((c, float(w), {k: float(v) for k, v in (m.split(':') for m in marks.split(','))}))
-    rows, total = matrix(S, also)
+    rows, total = matrix(S, also, W)
     line = '|' + '---|' * (len(names) + 2)
     each = lambda v: ' '.join(f'{x:g}' for x in v)                                          # noqa: E731
     print('| criterion | weight | ' + ' | '.join(names) + ' |\n' + line)
     for c, w, m in rows:
-        print(f'| {c} | {w:g} % | ' + ' | '.join(f'{m[n]:.1f}' + (f' ({each(S[n][c])})' if c in WEIGHTS else '') for n in names) + ' |')
+        print(f'| {c} | {w:g} % | ' + ' | '.join(f'{m[n]:.1f}' + (f' ({each(S[n][c])})' if c in W else '') for n in names) + ' |')
     print(f'| **total** | {sum(w for _, w, _ in rows):g} % | ' + ' | '.join(f'**{total[n]:.2f}**' for n in names) + ' |')
     print('\n| detail | | ' + ' | '.join(names) + ' |\n' + line)
     for i, d in enumerate(DETAILS):
@@ -152,6 +158,8 @@ def main():
             q.add_argument('--pairs', help='folder with old-<cell>-*.jpg and new-<cell>-*.jpg')
             q.add_argument('--cells', help='only these, comma separated')
             q.add_argument('--jurors', type=int, default=3)
+            q.add_argument('--brief', help='instructions of the jurors (default: docs/graphics-engine-v2/kit/jurado.md)')
+            q.add_argument('--weights', help='criteria and weights of these instructions: motion:25,graphics:20,...')
         else:
             q.add_argument('--also', action='append', help='a measured criterion: "performance:10=original:6,signature:5.5"')
             q.add_argument('--order', help='order of the columns, comma separated')

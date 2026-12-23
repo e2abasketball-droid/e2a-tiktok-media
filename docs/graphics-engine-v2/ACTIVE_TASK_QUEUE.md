@@ -1,5 +1,7 @@
 # Cola de trabajo del Graphics Engine V2
 
+> La cola de la **V2.1** está en `NEXT_ACTIONS.md` §6. Lo de abajo es la cola tal como quedó al cerrar la V2.
+
 Actualizada: 23 de diciembre de 2026, al cerrar la sesión de diez horas. El estado de cada módulo y los defectos con su número (D07...) están en `GRAPHICS_ENGINE_V2_STATUS.md`; las decisiones del propietario, en `NEXT_ACTIONS.md`.
 
 **Cómo se usa.** Se trabaja de arriba abajo. Una tarea se cierra cuando se cumple "terminado cuando", no cuando el código compila. Quien cierra una tarea añade una fila a `EXPERIMENT_LOG.md`

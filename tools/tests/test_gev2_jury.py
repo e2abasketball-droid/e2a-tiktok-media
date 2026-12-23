@@ -50,6 +50,22 @@ def test_deal_and_score(tmp_path):
     assert '| **all** | 9 | 0 | 0 |' in r.stdout and '| criterion | weight | old | new |' in r.stdout
 
 
+@pytest.mark.skipif(shutil.which('ffmpeg') is None, reason='no ffmpeg')
+def test_other_criteria_travel_in_the_key(tmp_path):
+    brief, out, key = tmp_path / 'b.md', tmp_path / 'jury', tmp_path / 'key.json'
+    brief.write_text('other instructions')
+    for n in 'ab':
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=red:s=64x64:d=0.2', str(tmp_path / f'{n}.mp4')], check=True)
+    subprocess.run([sys.executable, TOOL, 'deal', '--out', str(out), '--key', str(key), '--clip', f'a={tmp_path}/a.mp4', '--clip', f'b={tmp_path}/b.mp4', '--jurors', '1', '--brief', str(brief),
+                    '--weights', 'motion:25,ball:15'], check=True)
+    K = json.loads(key.read_text())
+    assert (out / 'BRIEF.md').read_text() == 'other instructions' and K['weights'] == {'motion': 25, 'ball': 15}
+    (out / 'juror1/marks.json').write_text(json.dumps({letter: {'motion': 4 if n == 'a' else 8, 'ball': 2, 'why': {}} for letter, n in K['clips']['1'].items()} | {'pairs': {}}))
+    subprocess.run([sys.executable, TOOL, 'score', '--out', str(out), '--key', str(key), '--json', str(tmp_path / 's.json')], check=True, capture_output=True)
+    S = json.loads((tmp_path / 's.json').read_text())
+    assert S['total'] == pytest.approx({'a': (25 * 4 + 15 * 2) / 40, 'b': (25 * 8 + 15 * 2) / 40})
+
+
 def test_the_key_never_lies_beside_the_jurors(tmp_path):
     r = subprocess.run([sys.executable, TOOL, 'deal', '--out', str(tmp_path / 'j'), '--key', str(tmp_path / 'j' / 'key.json'), '--clip', 'a=x.mp4'], capture_output=True, text=True)
     assert r.returncode and 'outside' in r.stderr

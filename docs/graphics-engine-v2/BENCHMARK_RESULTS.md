@@ -254,3 +254,52 @@ python3 tools/gev2/jury.py deal  --out jurado --key clave.json --clip original=r
 python3 tools/gev2/jury.py score --out jurado --key clave.json --order original,signature,cinematic,tactical --also "performance:10=original:6,..." --also "reuse:5=original:4,..."
 python3 tools/gev2/matrix_sheet.py lamina.json --name 13_matriz      # la lámina 13: una nota y una imagen por criterio y vídeo
 ```
+
+## 6. V2.1 frente a V2, con el mismo medidor (23 de diciembre, tarde)
+Cómo se repite: `python3 tools/gev2/pieces/bench21.py --style before|after`, exportar las dos, `tools/gev2/compare_film.py`. Los cuerpos se miden con `compare_numbers.py bodies` y `motion/behaviour.py`; las manos, con la medida por fases de la línea `hands2`.
+La V2 se mide con sus propias jugadas (etiqueta `gev2-v2.0`). Aviso de honradez: el juez de movimiento se escribió durante la V2.1, así que la V2.1 se ha construido mirándolo; la V2, no.
+
+### Las tres jugadas de la comparación (mismo identificador en los dos motores)
+| Jugada | Fallos de movimiento V2 | V2.1 | Lo que queda en la V2.1 |
+|---|---|---|---|
+| `gev2-iso` | 8 | 2 | dos saltitos de O2 (2,12 y 3,83 s) |
+| `gev2-spain-dunk` | 10 | 1 | X5 usa a ratos un movimiento de alguien con balón |
+| `gev2-rotation` | 17 | 4 | tres saltitos y X3 0,43 s en el aire |
+| **Suma** | **35** | **7** | |
+
+| Muñeca (mediana en grados) | `gev2-iso` V2 → V2.1 | `gev2-spain-dunk` | `gev2-rotation` |
+|---|---|---|---|
+| al botar | 67 → 15 | 66 → 16 | 61 → 11 |
+| antes del pase | sin pase | 62 → 30 | 67 → 31 |
+| al recibir | sin recepción | 62 → 31 | 68 → 36 |
+| antes de tirar | 54 → 46 | 35 → **53** (peor) | 54 → 39 |
+
+Hueco entre palma y balón, peor caso: antes del pase 8,0 → 0,2 cm (`gev2-spain-dunk`), antes de tirar 3,9 → 0,0 cm (`gev2-rotation`), al botar 2,1 → 0,0 cm (`gev2-iso`).
+Palma que resbala al recibir (95 %): 2,95 → **3,50 m/s** en `gev2-rotation` (peor).
+Pies cruzados (fotogramas, suma de las tres): 20 → 10. Pie apoyado que se mueve, peor caso: 1,1 → **2,5 cm** (peor).
+Un cuerpo dentro de otro: 0 → **5 fotogramas** (0,08 s) en `gev2-spain-dunk`, el muslo del bloqueador O5 dentro del de X1 (peor; la versión `-b` de las películas no lo tiene).
+Coro de movimientos (1 = todos iguales): `gev2-iso` 0,32 → **0,53** y `gev2-rotation` 0,46 → **0,54** (peor), `gev2-spain-dunk` 0,85 → 0,74.
+
+### Las jugadas de las películas (V2: `spain-dunk`, `rotation`, `iso`; V2.1: las versiones `-b`)
+| Medida | V2 | V2.1 |
+|---|---|---|
+| Fallos de movimiento | 35 | 5 |
+| Errores de balón / avisos | 0 / 2 | 0 / 0 |
+| Fotogramas con un cuerpo dentro de otro | 0 | 0 |
+| Pies que resbalan más de 2 cm | 0 | 0 |
+| Pie apoyado que se mueve, peor caso | 1,1 cm | **2,0 cm** (peor) |
+| Fotogramas con los pies cruzados | 20 | 4 |
+| Fotogramas con las espinillas cruzadas | 3 | **4** (peor) |
+| Apoyos de pie en el suelo | 453 | 579 |
+| Jugadores que se mueven a la vez (1 = todos iguales) | 0,85 | 0,44 |
+| Trozos de movimiento copiados | 8,9 % | 4,2 % |
+| Giros bruscos de un hueso | 9 | 8 |
+| Hueco entre troncos en los dos bloqueos | −0,3 y +1,5 cm | −0,8 y −0,3 cm |
+| Tiempo de contacto en los dos bloqueos | 0,40 y 0,13 s | **0,27** y 0,47 s |
+
+### Las cinco jugadas antiguas, rehechas con el motor nuevo
+Mejoran los pies cruzados (30 → 16), las espinillas (9 → 6), lo copiado (13,2 → 5,6 %) y los apoyos (827 → 963). Empeoran: un error de balón (`gev2-zone23`), 6 fotogramas con un cuerpo dentro de otro (`gev2-spain`), un pie que
+resbala más de 2 cm, los giros bruscos (14 → 16) y el movimiento del pie apoyado (1,5 → 2,5 cm). Por eso se recomienda usar las versiones `-b`.
+
+### La imagen (77 fotogramas iguales de las cinco escenas)
+@@IMAGEN@@

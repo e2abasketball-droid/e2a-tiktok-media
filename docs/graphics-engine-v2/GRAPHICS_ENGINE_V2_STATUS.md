@@ -1,5 +1,7 @@
 # Estado del Graphics Engine V2
 
+> **Hay una V2.1** (23 de diciembre, por la tarde): `STATUS_V21.md`. Lo de abajo describe la V2 tal como se entregó por la mañana (etiqueta `gev2-v2.0`) y no se ha reescrito.
+
 Fecha: 23 de diciembre de 2026, 11:04 UTC. Rama `claude/project-thread-ea4muq`, con las cuatro rondas de trabajo unidas (las ramas de cada equipo, `gev2/w3-...` y `w4...`, ya están dentro). Nada está en `main`.
 
 ## 1. En cinco frases
