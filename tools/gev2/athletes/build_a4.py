@@ -1,0 +1,582 @@
+"""E2A Graphics Engine V2 / athletes "A4": build the skinned GLB athletes (Blender venv, headless).
+
+  /opt/venv-bpy/bin/python tools/gev2/athletes/build_a4.py [--profiles base,escolta,alero,ala-pivot,pivot] [--lod 0,1]
+
+One topology for every profile (built once on the reference body, `alero`): the shared normal / AO maps and the UV layouts fit all
+five. Per profile: body morphs, face morph targets, garments carried by the body displacement, corrective morphs (delta mush in the
+key pose + collision with the posed body), own rig JSON. See docs/graphics-engine-v2/ATHLETES_V2.md.
+"""
+import argparse
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from a4lib import *  # noqa
+import bpy
+import a4parts as AP
+import bpy
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+T0 = time.time()
+log = lambda *x: print('[%.0fs]' % (time.time() - T0), *x, flush=True)
+
+
+def decimate(P, T, UV, weld, ratio, vw=None, sym=True):
+    """collapse decimation with UVs (Blender), mapped back to the source surface.
+    P (n,3) split vertices, T tris, UV (n,2), weld ids; returns T2, UV2, S (sparse n2 x n: barycentric source of every new vertex)"""
+    nw = weld.max() + 1
+    rep = np.zeros(nw, int); rep[weld] = np.arange(len(P))
+    Pw = P[rep]; Tw = weld[T]
+    good = (Tw[:, 0] != Tw[:, 1]) & (Tw[:, 1] != Tw[:, 2]) & (Tw[:, 0] != Tw[:, 2])
+    Tw, Tk = Tw[good], T[good]
+    me = bpy.data.meshes.new('d'); me.from_pydata(Pw.tolist(), [], Tw.tolist()); me.update()
+    ul = me.uv_layers.new(name='UVMap')
+    ul.data.foreach_set('uv', UV[Tk.ravel()].ravel().astype(np.float32))
+    ob = bpy.data.objects.new('d', me); bpy.context.collection.objects.link(ob)
+    if vw is not None:
+        w = np.zeros(nw); w[weld] = vw
+        vg = ob.vertex_groups.new(name='w')
+        for i in np.where(w > 0)[0]:
+            vg.add([int(i)], float(w[i]), 'REPLACE')
+    m = ob.modifiers.new('d', 'DECIMATE'); m.ratio = ratio; m.use_collapse_triangulate = True
+    if vw is not None:
+        m.vertex_group = 'w'; m.vertex_group_factor = 1000
+    if sym:
+        m.use_symmetry = True; m.symmetry_axis = 'X'
+    d = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    c = np.zeros(len(d.vertices) * 3); d.vertices.foreach_get('co', c); c = c.reshape(-1, 3)
+    d.calc_loop_triangles()
+    lt = np.zeros(len(d.loop_triangles) * 3, int); d.loop_triangles.foreach_get('vertices', lt)
+    ll = np.zeros(len(d.loop_triangles) * 3, int); d.loop_triangles.foreach_get('loops', ll)
+    uv = np.zeros(len(d.loops) * 2); d.uv_layers[0].data.foreach_get('uv', uv); uv = uv.reshape(-1, 2)[ll]
+    key = np.c_[lt, np.round(uv * 8192).astype(int)]
+    uq, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    inv = inv.ravel()
+    T2 = inv.reshape(-1, 3); UV2 = uv[first]; v2 = lt[first]
+    bt = BVHTree.FromPolygons([Vector(p) for p in Pw.tolist()], Tw.tolist())
+    dd, ii = cKDTree(Pw).query(c)
+    ri, ci, va = [], [], []
+    for k in range(len(c)):
+        if dd[k] < 1e-6:
+            ri.append(k); ci.append(rep[ii[k]]); va.append(1.0); continue
+        loc, nn, fi, _ = bt.find_nearest(Vector(c[k]))
+        t = Tw[fi]; q = np.array(loc)
+        a_, b_, c_ = Pw[t[0]], Pw[t[1]], Pw[t[2]]
+        v0, v1, v2_ = b_ - a_, c_ - a_, q - a_
+        d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2_ @ v0, v2_ @ v1
+        den = max(d00 * d11 - d01 * d01, 1e-18)
+        bb = np.clip([1 - (d11 * d20 - d01 * d21 + d00 * d21 - d01 * d20) / den, (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den], 0, 1); bb /= bb.sum()
+        ri += [k] * 3; ci += [rep[j] for j in t]; va += bb.tolist()
+    S = sp.csr_matrix((va, (ri, ci)), shape=(len(c), len(P)))[v2]
+    bpy.data.objects.remove(ob); bpy.data.meshes.remove(me)
+    return T2, UV2, S, v2
+
+
+def knn_bind(P, B, ids, k=10, sig=0.03):
+    """smooth transfer matrix (n x len(B)): gaussian weights over the k nearest allowed body vertices"""
+    d, i = cKDTree(B[ids]).query(P, k=k)
+    w = np.exp(-(d ** 2 - d[:, :1] ** 2) / (2 * sig ** 2)) + 1e-9
+    w /= w.sum(1, keepdims=True)
+    return sp.csr_matrix((w.ravel(), (np.repeat(np.arange(len(P)), k), ids[i].ravel())), shape=(len(P), len(B)))
+
+
+# ------------------------------------------------------------------------------------------------ correctives
+def children_of(bone):
+    out = [bone]
+    for n_, par, *_ in SK.BONES:
+        if par in out and n_ not in out:
+            out.append(n_)
+    return out
+
+
+def axang(ax, th):
+    k = np.asarray(ax, float) / np.linalg.norm(ax)
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + math.sin(th) * K + (1 - math.cos(th)) * K @ K
+
+
+def lbs(V, W, moves):
+    """moves: [(bone, pivot, R)] applied in order to the bone and its children (world rotations about the pivots). Returns posed V and
+    the per-vertex linear part."""
+    M4 = {n: np.eye(4) for n in NAMES}
+    for bone, piv, R in moves:
+        A = np.eye(4); A[:3, :3] = R; A[:3, 3] = piv - R @ piv
+        for n in children_of(bone):
+            M4[n] = A @ M4[n]
+    B = np.stack([M4[n] for n in NAMES])
+    X = np.einsum('nk,kij->nij', W, B)
+    return np.einsum('nij,nj->ni', X[:, :3, :3], V) + X[:, :3, 3], X[:, :3, :3]
+
+
+def dmush(V, Pp, L, A, mask, iters):
+    """delta mush: smooth the posed surface, add the rest detail back (rotated by the skinning matrix)"""
+    dm = lambda P: smooth(A, P, iters, 0.5, mask)
+    off = V - dm(V)
+    U_, _, Vt = np.linalg.svd(L)
+    R = U_ @ Vt
+    return dm(Pp) + np.einsum('nij,nj->ni', R, off)
+
+
+def pushout(P, Q, N, eps, k=1, cap=0.05):
+    """move P out of the surface sampled by points Q with normals N until it is eps outside"""
+    d, i = cKDTree(Q).query(P, k=4)
+    w = 1 / np.maximum(d, 1e-4) ** 2; w /= w.sum(1, keepdims=True)
+    q = (Q[i] * w[..., None]).sum(1); n = (N[i] * w[..., None]).sum(1); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+    s = ((P - q) * n).sum(1)
+    near = d[:, 0] < 0.08
+    m = near & (s < eps)
+    P = P.copy(); P[m] += n[m] * np.minimum(eps - s[m], cap)[:, None]
+    return P
+
+
+def key_poses(b):
+    J = b.J
+    out = {}
+    for s_ in 'LR':
+        ep = J[f'lowerarm01.{s_}____head']; ua = ep - J[f'upperarm01.{s_}____head']; ua = ua / np.linalg.norm(ua)
+        eax = np.cross(ua, np.array([0, -1.0, 0])); eax /= np.linalg.norm(eax)
+        out[f'knee.{s_}'] = dict(moves=[(f'shin.{s_}', J[f'lowerleg01.{s_}____head'], axang([1, 0, 0], math.radians(110)))], piv=J[f'lowerleg01.{s_}____head'], rad=0.125,
+                                 meta={'bone': f'shin.{s_}', 'parent': f'thigh.{s_}', 'key': 110})
+        out[f'elbow.{s_}'] = dict(moves=[(f'forearm.{s_}', ep, axang(eax, math.radians(100)))], piv=ep, rad=0.09,
+                                  meta={'bone': f'forearm.{s_}', 'parent': f'upperarm.{s_}', 'key': 100, 'axis': np.round(eax, 5).tolist()})
+    for s_ in 'LR':
+        out[f'hip.{s_}'] = dict(moves=[(f'thigh.{s_}', J[f'upperleg01.{s_}____head'], axang([-1, 0, 0], math.radians(80)))], piv=J[f'upperleg01.{s_}____head'], rad=0.2,
+                                meta={'bone': f'thigh.{s_}', 'parent': 'hips', 'key': 80, 'mode': 'flex'})
+    sp_, ch_ = J['spine03____head'], J['spine01____head']
+    out['trunk'] = dict(moves=[('spine', sp_, axang([1, 0, 0], math.radians(22))), ('chest', None, axang([1, 0, 0], math.radians(23)))], piv=(sp_ + ch_) / 2, rad=0.24,
+                        meta={'bone': 'chest', 'parent': 'hips', 'key': 45, 'mode': 'flexUp'})
+    for s_ in 'LR':
+        sg = 1 if s_ == 'L' else -1
+        p = J[f'upperarm01.{s_}____head']; c = J[f'clavicle.{s_}____head']
+        out[f'shoulder.{s_}'] = dict(moves=[(f'clavicle.{s_}', c, axang([0, -sg, 0], math.radians(14))), (f'upperarm.{s_}', None, axang([0, -sg, 0], math.radians(76)))], piv=p, rad=0.15,
+                                     meta={'bone': f'upperarm.{s_}', 'parent': 'chest', 'key': 90, 'mode': 'raise'})
+    return out
+
+
+HEADS = {}
+
+
+def resolve_moves(b, moves):
+    """pivot None = the bone head after the previous moves"""
+    out = []
+    for bone, piv, R in moves:
+        if piv is None:
+            p = b.rest[bone]['head'].copy()
+            for b2, p2, R2 in out:
+                if bone in children_of(b2):
+                    p = R2 @ (p - p2) + p2
+            piv = p
+        out.append((bone, np.asarray(piv, float), R))
+    return out
+
+
+def body_correctives(b, V, W, A, poses):
+    out, posed = {}, {}
+    for nm, k in poses.items():
+        mv = resolve_moves(b, k['moves'])
+        Pp, L = lbs(V, W, mv)
+        d = np.linalg.norm(V - k['piv'], axis=1)
+        mask = np.exp(-(d / k['rad']) ** 2); mask[mask < 0.03] = 0
+        # opposite limb never moves; the head never moves
+        mask = mask * (1 - smo((W[:, BI['head']] - 0.1) / 0.4))
+        if nm == 'trunk':
+            mask *= 0.0
+        P2 = dmush(V, Pp, L, A, mask, 22)
+        c = P2 - Pp
+        out[nm] = np.linalg.solve(L, c[..., None])[..., 0] * (mask > 0)[:, None]
+        posed[nm] = (P2, mv)
+    return out, posed
+
+
+def garment_correctives(b, G, Vb, Fb, posed, poses, use, eps, radk=1.25, iters=18):
+    """G: dict(V, W, A, T) of a garment; same key poses: delta mush, then out of the posed body, carried back through the skinning"""
+    out = {}
+    for nm in poses:
+        if nm not in use:
+            out[nm] = np.zeros_like(G['V']); continue
+        k = poses[nm]; PB, mv = posed[nm]
+        Pp, L = lbs(G['V'], G['W'], mv)
+        d = np.linalg.norm(G['V'] - k['piv'], axis=1)
+        mask = np.exp(-(d / (k['rad'] * radk)) ** 2); mask[mask < 0.03] = 0
+        if 'gate' in G:
+            mask = mask * G['gate']
+        P2 = dmush(G['V'], Pp, L, G['A'], mask, iters)
+        NB = vnormals(PB, Fb)
+        for _ in range(3):
+            P3 = pushout(P2, PB, NB, eps)
+            P2 = P2 + smooth(G['A'], P3 - P2, 2, 0.5)
+        P3 = pushout(P2, PB, NB, eps * 0.7)
+        m = (mask > 0)[:, None] if nm not in ('trunk',) else 1.0
+        c = (P3 - Pp) * m
+        out[nm] = np.linalg.solve(L, c[..., None])[..., 0]
+    return out
+
+
+# ================================================================================================ topology on the reference body
+def tri_lookup(pat2, T, q):
+    """barycentric lookup of points q in a planar triangulation (nearest triangle when outside)"""
+    c = pat2[T].mean(1)
+    _, cand = cKDTree(c).query(q, k=14)
+    best = np.full(len(q), -1e9); bi = np.zeros(len(q), int); bb = np.zeros((len(q), 3))
+    for j in range(cand.shape[1]):
+        t = T[cand[:, j]]
+        a_, b_, c_ = pat2[t[:, 0]], pat2[t[:, 1]], pat2[t[:, 2]]
+        v0, v1, v2 = b_ - a_, c_ - a_, q - a_
+        den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]
+        w1 = (v2[:, 0] * v1[:, 1] - v1[:, 0] * v2[:, 1]) / den
+        w2 = (v0[:, 0] * v2[:, 1] - v2[:, 0] * v0[:, 1]) / den
+        w = np.stack([1 - w1 - w2, w1, w2], 1)
+        m = w.min(1)
+        u = m > best
+        best[u] = m[u]; bi[u] = cand[u, j]; bb[u] = w[u]
+    bb = np.clip(bb, 0, 1); bb /= bb.sum(1, keepdims=True)
+    return T[bi], bb
+
+
+class Topo:
+    pass
+
+
+def build_topology(ref):
+    t = Topo()
+    D = np.load(os.path.join(WORK, 'drape_ref.npz'), allow_pickle=True)
+    V, F, FU, UV, reg = ref.V, ref.F, ref.FU, ref.UV, ref.reg
+    Vb = V[:NBODY]
+    t.Fb = tris_of(F)
+    t.Ab = adjacency(t.Fb, NBODY)
+    t.D = D
+    Nb = vnormals(Vb, t.Fb)
+    # ---------------- jersey
+    CJ, YT = float(D['CJ']), float(D['YTOP']) + 0.004
+    t.CJ, t.YT = CJ, YT
+    fine_pos = smooth(adjacency(D['J_weld'][D['J_tri']], len(D['J_pos'])), D['J_pos'], 2, 0.5)
+    fine_pos = fine_pos[D['J_weld']]
+    t.jerseys = {}
+    for lod in ('0', '1'):
+        pat, tri, weld, tag = D[f'G{lod}_pat'], D[f'G{lod}_tri'], D[f'G{lod}_weld'], D[f'G{lod}_tag']
+        P = np.zeros((len(pat), 3))
+        for side in (0, 1):
+            m = pat[:, 2] == side
+            Tf = D['J_tri'][D['J_pat'][D['J_tri'][:, 0], 2] == side]
+            tt, bb = tri_lookup(D['J_pat'][:, :2], Tf, pat[m, :2])
+            P[m] = np.einsum('nk,nkj->nj', bb, fine_pos[tt])
+        P = P[weld]
+        u = np.where(pat[:, 2] == 0, 0.25 + pat[:, 0] / CJ, 0.75 - pat[:, 0] / CJ)
+        uv = np.stack([u, 1 - pat[:, 1] / YT], 1)
+        t.jerseys[lod] = dict(P=P, T=tri, UV=uv, weld=np.unique(weld, return_inverse=True)[1], tag=tag, pat=pat)
+    t.fineJ = dict(P=fine_pos, T=D['J_tri'], UV=np.stack([np.where(D['J_pat'][:, 2] == 0, 0.25 + D['J_pat'][:, 0] / CJ, 0.75 - D['J_pat'][:, 0] / CJ), 1 - D['J_pat'][:, 1] / YT], 1), weld=D['J_weld'])
+    # ---------------- shorts (grid, one column / row in two)
+    nr, nc = int(D['NROW']), int(D['NCOL'])
+    n1 = (nr + 1) * (nc + 1)
+    SP = D['S_pos'][D['S_weld']]
+    SP = smooth(adjacency(np.concatenate([D['S_weld'][D['S_quad']][:, [0, 1, 2]], D['S_weld'][D['S_quad']][:, [0, 2, 3]]]), len(SP)), SP, 2, 0.5)[D['S_weld']]
+    t.shorts = {}
+    kc = int(D['kc'])
+    for lod, (rs, cs) in (('0', (2, 2)), ('1', (5, 6))):
+        rows = sorted(set(range(0, nr + 1, rs)) | {kc, nr}); cols = list(range(0, nc + 1, cs))
+        rows = [r for r in rows if not (r != kc and abs(r - kc) < rs * 0.5 and r not in (0, nr))]
+        idx = np.array([r * (nc + 1) + c for r in rows for c in cols]); idx = np.r_[idx, idx + n1]
+        m, k = len(rows), len(cols)
+        q = []
+        for i in range(m - 1):
+            for j in range(k - 1):
+                a0, b0, c0, d0 = i * k + j, i * k + j + 1, (i + 1) * k + j + 1, (i + 1) * k + j
+                q += [(a0, d0, c0), (a0, c0, b0)]
+                q += [(a0 + m * k, c0 + m * k, d0 + m * k), (a0 + m * k, b0 + m * k, c0 + m * k)]
+        w = D['S_weld'][idx]
+        t.shorts[lod] = dict(P=SP[idx], T=np.array(q), UV=D['S_pat'][idx], weld=np.unique(w, return_inverse=True)[1], rows=m, cols=k, kc=rows.index(kc))
+    q = D['S_quad']
+    t.fineS = dict(P=SP, T=np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]), UV=D['S_pat'], weld=D['S_weld'])
+    # ---------------- body: what stays visible
+    fj = BVHTree.FromPolygons([Vector(p) for p in t.fineJ['P'].tolist()], t.fineJ['T'].tolist())
+    fs = BVHTree.FromPolygons([Vector(p) for p in t.fineS['P'].tolist()], t.fineS['T'].tolist())
+    cov = np.zeros(NBODY, bool); covJ, covS = cov.copy(), cov.copy()
+    zone = (Vb[:, 2] > float(D['Z_HEM']) - 0.02) & (Vb[:, 2] < 1.90) & np.isin(reg[:NBODY], [1, 2, 3, 4, 7, 255])
+    for i in np.where(zone)[0]:
+        n, p = Vector(Nb[i]), Vector(Vb[i] + Nb[i] * 0.001)
+        h1, h2 = fj.ray_cast(p, n, 0.16), fs.ray_cast(p, n, 0.16)
+        covJ[i], covS[i] = h1[0] is not None, h2[0] is not None
+    cov = covJ | covS
+    t.covJ, t.covS = covJ, covS
+    tag = D['J_tag']
+    open_ = np.concatenate([t.fineJ['P'][np.isin(tag, ['neck', 'arm'])]])
+    hemi = np.where(np.abs(t.fineS['UV'][:, 1] - 1) < 1e-6)[0]
+    d1 = cKDTree(open_).query(Vb)[0]; d2 = cKDTree(t.fineS['P'][hemi]).query(Vb)[0]
+    t.cov = cov; t.dJ, t.dS = d1, d2
+    deep = cov & (d1 > 0.055) & (d2 > 0.11)
+    t.shrink = np.where(cov, 0.006 * smo((np.minimum(d1, d2) - 0.004) / 0.02), 0.0)
+    fl = np.zeros(len(F), bool)
+    isl = uv_islands(FU, UV)
+    fl |= np.isin(isl, [i for i in np.unique(isl) if is_inner(F[isl == i], FU[isl == i], UV)])
+    c = Vb[F].mean(1)
+    SOCK_Z = t.SOCK_Z = 0.285
+    fl |= deep[F].all(1)
+    fl |= (reg[F[:, 0]] == 9) | ((c[:, 2] < SOCK_Z - 0.03) & np.isin(reg[F[:, 0]], [8, 255]))
+    keep = ~fl
+    log('body faces kept', keep.sum(), 'of', len(F), 'hidden under the kit', int(deep[F].all(1).sum()))
+    # split by (vertex, uv)
+    key = np.stack([F[keep].ravel(), FU[keep].ravel()], 1)
+    uq, inv = np.unique(key, axis=0, return_inverse=True)
+    q = inv.ravel().reshape(-1, 4)
+    T = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
+    src = uq[:, 0]
+    uv = np.stack([UV[uq[:, 1], 0], 1 - UV[uq[:, 1], 1]], 1)
+    P = Vb[src]
+    r = reg[src]
+    zt, yz = P[:, 2], P[:, 1]
+    vw = np.zeros(len(P))
+    vw[r == 6] = 1.0
+    hj = ref.J['head____head']
+    scalp = (r == 0) & ((zt > hj[2] + 0.095) | ((yz > hj[1] + 0.02) & (zt > hj[2] - 0.03)))
+    ear = (r == 0) & (np.abs(P[:, 0]) > 0.079) & (yz > hj[1] - 0.045) & (yz < hj[1] + 0.04) & (np.abs(zt - hj[2] - 0.03) < 0.05)
+    vw[scalp] = 0.92; vw[ear] = 0.8
+    weld = np.unique(src, return_inverse=True)[1]
+    n0 = len(T)
+    n_fix = int((~(vw[T].min(1) > 0)).sum())
+    target = n_fix + 0.25 * (n0 - n_fix)
+    T2, UV2, S, v2 = decimate(P, T, uv, weld, target / n0, vw)
+    t.body = dict(T=T2, UV=UV2, S=S @ sp.csr_matrix((np.ones(len(src)), (np.arange(len(src)), src)), shape=(len(src), NBODY)), weld=v2)
+    log('body tris', n0, '->', len(T2), 'verts', len(UV2))
+    # LOD 1
+    P2 = t.body['S'] @ Vb
+    vw1 = np.ones(len(P2)); vw1[(P2[:, 2] > hj[2] - 0.05) & (P2[:, 1] < hj[1] - 0.05)] = 0.75
+    T3, UV3, S3, v3 = decimate(P2, T2, UV2, v2, 0.235, vw1)
+    t.body1 = dict(T=T3, UV=UV3, S=S3 @ t.body['S'], weld=v3)
+    log('body LOD1 tris', len(T3))
+    return t
+
+
+def uv_islands(FU, UV):
+    import scipy.sparse.csgraph as cg
+    e = np.concatenate([FU[:, [0, 1]], FU[:, [1, 2]], FU[:, [2, 3]]])
+    A = sp.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(UV), len(UV)))
+    return cg.connected_components(A, directed=False)[1][FU[:, 0]]
+
+
+def is_inner(F, FU, UV):
+    """mouth cavity and eye sockets: small islands of the MakeHuman layout"""
+    u = UV[FU].reshape(-1, 2); lo, hi = u.min(0), u.max(0)
+    return (lo[0] > 0.75 and hi[1] < 0.14) or (hi[0] < 0.16 and lo[1] > 0.5 and hi[1] < 0.64)
+
+
+# ================================================================================================ one profile
+def grp(ref_reg, regs):
+    return np.where(np.isin(ref_reg[:NBODY], regs))[0]
+
+
+def smooth_weights(b, t):
+    """MakeHuman weights on 27 bones, spread a little more round shoulders, hips, elbows and knees"""
+    W = b.W[:NBODY].copy()
+    V = b.V[:NBODY]
+    m = np.zeros(NBODY)
+    J = b.J
+    for s_ in 'LR':
+        for j, r in ((f'upperarm01.{s_}____head', 0.15), (f'upperleg01.{s_}____head', 0.17), (f'lowerarm01.{s_}____head', 0.07), (f'lowerleg01.{s_}____head', 0.09), (f'wrist.{s_}____head', 0.05)):
+            m = np.maximum(m, np.exp(-(np.linalg.norm(V - J[j], axis=1) / r) ** 2))
+    m[m < 0.05] = 0
+    W = smooth(t.Ab, W, 7, 0.5, m)
+    return W / W.sum(1, keepdims=True)
+
+
+def build_profile(prof, t, ref, lods=('0', '1')):
+    b = Body(prof)
+    face = AP.DEFAULT[prof]['face']
+    dF = {f: b.face_delta(f) for f in FACES}
+    base_face = dF[face]
+    V_all = b.V + base_face                         # default face baked in; the others are morph targets relative to it
+    V = V_all[:NBODY]
+    W0 = smooth_weights(b, t)
+    poses = key_poses(b)
+    Nb = vnormals(V, t.Fb)
+    disp = V - ref.V[:NBODY]
+    out = {}
+    reg = b.reg[:NBODY]
+    torso = grp(b.reg, [2, 3])
+    x = ref.V[:NBODY, 0]
+    low = np.where(np.isin(reg, [2, 3, 7, 255]) & (ref.V[:NBODY, 2] < 1.40))[0]
+    iL, iR = low[x[low] >= -0.005], low[x[low] <= 0.005]
+
+    def jersey_base(lod):
+        G = t.jerseys[lod]
+        PJ = G['P']
+        St = knn_bind(PJ, ref.V[:NBODY], torso, 16, 0.045)
+        A = adjacency(G['weld'][G['T']], G['weld'].max() + 1)
+        rep = np.zeros(A.shape[0], int); rep[G['weld']] = np.arange(len(PJ))
+        Pw = pushout(PJ[rep] + smooth(A, (St @ disp)[rep], 6, 0.5), V, Nb, 0.006)
+        return G, PJ, rep, A, Pw, smooth_jersey_weights(b, t, (St @ W0)[rep], PJ[rep], A)
+
+    def shorts_base(lod):
+        H = t.shorts[lod]
+        PS = H['P']
+        A = adjacency(H['weld'][H['T']], H['weld'].max() + 1)
+        rep = np.zeros(A.shape[0], int); rep[H['weld']] = np.arange(len(PS))
+        Pr = PS[rep]
+        SL, SR = knn_bind(Pr, ref.V[:NBODY], iL, 16, 0.045), knn_bind(Pr, ref.V[:NBODY], iR, 16, 0.045)
+        wl = smo((Pr[:, 0] + 0.015) / 0.03)[:, None]
+        ds = smooth(A, wl * (SL @ disp) + (1 - wl) * (SR @ disp), 6, 0.5)
+        return H, PS, rep, A, Pr, pushout(Pr + ds, V, Nb, 0.006), smooth_shorts_weights(b, t, wl * (SL @ W0) + (1 - wl) * (SR @ W0), Pr, A)
+    # the skin that is covered by the kit moves WITH the kit (same weights, blended in over the first 2.5 cm from the edge): it can never
+    # come through the cloth, whatever the pose
+    J0, S0 = jersey_base('0'), shorts_base('0')
+    kj = np.where(t.covJ, smo((t.dJ + 0.002) / 0.026), 0.0); ks = np.where(t.covS & ~t.covJ, smo((t.dS - 0.004) / 0.05), 0.0)
+    bj, bs = knn_bind(ref.V[:NBODY], J0[1][J0[2]], np.arange(len(J0[2])), 5, 0.012), knn_bind(ref.V[:NBODY], S0[4], np.arange(len(S0[2])), 5, 0.012)
+    W = W0 * (1 - kj - ks)[:, None] + kj[:, None] * (bj @ J0[5]) + ks[:, None] * (bs @ S0[6])
+    W /= W.sum(1, keepdims=True)
+    corr, posed = body_correctives(b, V, W, t.Ab, poses)
+    faces = {f'face.{f}': (dF[f] - base_face)[:NBODY] for f in FACES if f != face}
+    names = list(poses) + list(faces)
+    for lod in lods:
+        parts = []
+        # ---- garments
+        G, PJ, rep, A, Pw, Wj = jersey_base(lod) if lod != '0' else J0
+        GJ = dict(V=Pw, W=Wj, A=A, T=G['weld'][G['T']])
+        zt = PJ[rep][:, 2]
+        gate = smo((zt - t.D['Z_TUCK'] - 0.03) / 0.05); GJ['gate'] = gate
+        cj = garment_correctives(b, GJ, V, t.Fb, posed, poses, ('trunk', 'shoulder.L', 'shoulder.R'), 0.007)
+        # soft folds of the belly when the trunk bends (fabric bunches, it does not shorten)
+        Nj = vnormals(Pw, GJ['T'])
+        fr = np.clip(-(Pw[:, 1] - float(t.D['yc'])) / 0.08, 0, 1); bd = smo((zt - 1.31) / 0.05) * smo((1.54 - zt) / 0.07)
+        ph = np.sin(2 * math.pi * (zt - 1.30) / 0.062 + 1.3 * np.sin(9 * Pw[:, 0]))
+        cj['trunk'] = cj['trunk'] + Nj * (0.0065 * ph * fr * bd)[:, None] * gate[:, None]
+        pj = Part('E2A_Jersey', 'E2A_jersey', Pw[G['weld']], G['T'], G['UV'], Wj[G['weld']], {k: v[G['weld']] for k, v in cj.items()}, weld=G['weld'])
+        free = smo((1.60 - zt) / 0.14) * smo((zt - t.D['Z_TUCK'] - 0.055) / 0.09)
+        ease = np.clip(cKDTree(V).query(Pw)[0], 0.0, 0.08)
+        pj.attr = {'_E2A_HEM': (0.45 * free)[G['weld']], '_E2A_EASE': ease[G['weld']]}
+        H, PS, rep, A, Pr, Ps, Ws = shorts_base(lod) if lod != '0' else S0
+        GS = dict(V=Ps, W=Ws, A=A, T=H['weld'][H['T']], gate=smo((float(t.D['Z_W']) - 0.045 - Pr[:, 2]) / 0.05))
+        cs = garment_correctives(b, GS, V, t.Fb, posed, poses, ('hip.L', 'hip.R'), 0.008)
+        ps_ = Part('E2A_Shorts', 'E2A_shorts', Ps[H['weld']], H['T'], H['UV'], Ws[H['weld']], {k: v[H['weld']] for k, v in cs.items()}, weld=H['weld'])
+        hem = 0.42 * smo((float(t.D['Z_HEM']) + 0.24 - Pr[:, 2]) / 0.24)
+        ps_.attr = {'_E2A_HEM': hem[H['weld']], '_E2A_EASE': np.clip(cKDTree(V).query(Ps)[0], 0, 0.08)[H['weld']]}
+        if lod == '0':                               # covered skin also takes the garment correctives
+            for nm in corr:
+                corr[nm] = corr[nm] * (1 - kj - ks)[:, None] + kj[:, None] * (bj @ cj[nm]) + ks[:, None] * (bs @ cs[nm])
+        # ---- skin
+        B = t.body if lod == '0' else t.body1
+        S = B['S']
+        Vs = S @ (V - Nb * t.shrink[:, None])
+        p = Part('E2A_Body', 'E2A_skin', Vs, B['T'], B['UV'], S @ W, weld=B['weld'])
+        N0 = S @ Nb; p.N = N0 / np.linalg.norm(N0, axis=1, keepdims=True)
+        p.morphN = {}
+        for nm in names:
+            d = corr[nm] if nm in corr else faces[nm]
+            p.morph[nm] = S @ d
+            if np.abs(d).max() > 1e-5:
+                n1 = S @ vnormals(V + d, t.Fb); n1 /= np.linalg.norm(n1, axis=1, keepdims=True)
+                p.morphN[nm] = np.where(np.abs(p.morph[nm]).max(1, keepdims=True) > 5e-5, n1 - p.N, 0)
+        parts.append(p)
+        parts.append(pj)
+        parts += AP.jersey_trims(pj, G, lod)
+        parts.append(ps_)
+        parts += AP.shorts_trims(ps_, H, b, lod)
+        # ---- shoes, socks, eyes, hair
+        parts += AP.socks(b, t, V, Nb, W, corr, lod)
+        parts += AP.shoes(b, V, lod)
+        parts += AP.eyes(b, V_all, {f'face.{f}': dF[f] - base_face for f in FACES if f != face}, lod)
+        parts += AP.hair(AP.DEFAULT[prof]['hair'], b, ref, t, V, Nb, faces, lod)
+        out[lod] = parts
+    return b, out, [dict(name=n, **poses[n]['meta']) for n in ('knee.L', 'elbow.L', 'knee.R', 'elbow.R', 'hip.L', 'hip.R', 'trunk', 'shoulder.L', 'shoulder.R')], (V, V_all, Nb, W, corr, faces, dF, base_face)
+
+
+def smooth_jersey_weights(b, t, W, P, A):
+    W = W.copy()
+    z = P[:, 2]
+    for s_ in 'LR':
+        ua, cl, th = BI['upperarm.' + s_], BI['clavicle.' + s_], BI['thigh.' + s_]
+        mv = W[:, ua] * 0.88; W[:, ua] -= mv; W[:, cl] += mv
+        lowr = smo((1.68 - z) / 0.12) * 0.55
+        mv = W[:, cl] * lowr; W[:, cl] -= mv; W[:, BI['chest']] += mv
+        W[:, BI['hips']] += W[:, th]; W[:, th] = 0
+    for n in ('neck', 'head'):
+        W[:, BI['chest']] += W[:, BI[n]]; W[:, BI[n]] = 0
+    k = smo((float(t.D['Z_TUCK']) + 0.09 - z) / 0.05)[:, None]
+    H = np.zeros_like(W); H[:, BI['hips']] = 1
+    W = W * (1 - k) + H * k
+    it = 26 if len(P) > 1200 else 8
+    m = 1 - smo((float(t.D['Z_TUCK']) + 0.07 - z) / 0.03)
+    W = smooth(A, W, it, 0.5, m)
+    return W / W.sum(1, keepdims=True)
+
+
+def smooth_shorts_weights(b, t, W, P, A):
+    W = W.copy()
+    z = P[:, 2]
+    for n in ('spine', 'chest'):
+        W[:, BI['hips']] += W[:, BI[n]]; W[:, BI[n]] = 0
+    for s_ in 'LR':
+        W[:, BI['thigh.' + s_]] += W[:, BI['shin.' + s_]]; W[:, BI['shin.' + s_]] = 0
+    hz = b.J['HIPC'][2]
+    k = smo((z - hz + 0.01) / 0.07)[:, None]
+    H = np.zeros_like(W); H[:, BI['hips']] = 1
+    W = W * (1 - k) + H * k
+    legs = smo((hz - 0.24 - z) / 0.08)[:, None]       # the leg tubes follow their thigh
+    L_ = np.zeros_like(W); L_[P[:, 0] >= 0, BI['thigh.L']] = 1; L_[P[:, 0] < 0, BI['thigh.R']] = 1
+    W = W * (1 - legs) + L_ * legs
+    W = smooth(A, W, 16 if len(P) > 700 else 5, 0.5, 1 - smo((z - hz - 0.05) / 0.03))
+    return W / W.sum(1, keepdims=True)
+
+
+def vertex_ao(parts, rays=40, dist=0.22, lo=0.5):
+    """ambient occlusion per vertex of the assembled athlete in the rest pose (cos-weighted hemisphere, BVH ray casts)"""
+    P, T, o = [], [], 0
+    for p in parts:
+        P.append(p.V); T.append(p.T + o); o += len(p.V)
+    P, T = np.concatenate(P), np.concatenate(T)
+    bt = BVHTree.FromPolygons([Vector(q) for q in P.tolist()], T.tolist())
+    rng = np.random.default_rng(3)
+    u1, u2 = rng.random(rays), rng.random(rays)
+    r, th = np.sqrt(u1), 2 * np.pi * u2
+    H = np.stack([r * np.cos(th), r * np.sin(th), np.sqrt(1 - u1)], 1)
+    for p in parts:
+        N = p.N if p.N is not None else p.normals()
+        nw = p.weld.max() + 1; rep = np.zeros(nw, int); rep[p.weld] = np.arange(len(p.V))
+        ao = np.ones(nw)
+        for k in range(nw):
+            i = rep[k]
+            n = N[i]; a_ = np.array([0, 0, 1.0]) if abs(n[2]) < 0.9 else np.array([1.0, 0, 0])
+            x = np.cross(a_, n); x /= np.linalg.norm(x) + 1e-12; y = np.cross(n, x)
+            o_ = Vector(p.V[i] + n * (0.006 if p.name in ('E2A_Jersey', 'E2A_Shorts') else 0.0035))
+            occ = 0.0
+            for h in H:
+                hit = bt.ray_cast(o_, Vector(h[0] * x + h[1] * y + h[2] * n), dist)
+                if hit[0] is not None:
+                    occ += 1 - hit[3] / dist
+            ao[k] = 1 - occ / rays
+        p.color = (lo + (1 - lo) * np.clip(ao * 1.12, 0, 1))[p.weld]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--profiles', default=','.join(PROFILES))
+    ap.add_argument('--lod', default='0,1')
+    ap.add_argument('--no-ao', action='store_true')
+    a = ap.parse_args()
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    ref = Body('alero')
+    t = build_topology(ref)
+    np.savez_compressed(os.path.join(WORK, 'topo.npz'), bT=t.body['T'], bUV=t.body['UV'], jT=t.jerseys['0']['T'], jUV=t.jerseys['0']['UV'], jP=t.jerseys['0']['P'], jW=t.jerseys['0']['weld'],
+                        sT=t.shorts['0']['T'], sUV=t.shorts['0']['UV'], sP=t.shorts['0']['P'], sW=t.shorts['0']['weld'], fjP=t.fineJ['P'], fjT=t.fineJ['T'], fjUV=t.fineJ['UV'], fjW=t.fineJ['weld'],
+                        fsP=t.fineS['P'], fsT=t.fineS['T'], fsUV=t.fineS['UV'], fsW=t.fineS['weld'], CJ=t.CJ, YT=t.YT)
+    os.makedirs(OUTDIR, exist_ok=True)
+    stats = {}
+    for prof in a.profiles.split(','):
+        b, parts, corr, info = build_profile(prof, t, ref, a.lod.split(','))
+        rig = rig_json(b, prof, corr, AP.DEFAULT[prof])
+        json.dump(rig, open(os.path.join(OUTDIR, f'a4-{prof}.rig.json'), 'w'), separators=(',', ':'))
+        for lod, pp in parts.items():
+            if not a.no_ao and lod == '0':
+                vertex_ao(pp)
+            fn = os.path.join(OUTDIR, f'a4_{prof}.glb' if lod == '0' else f'a4_{prof}_lod1.glb')
+            sz = write_glb(fn, pp, b.rest, *AP.gltf_materials(prof), extras={'profile': prof, 'height_m': PROFILES[prof]['height_m'], 'face': AP.DEFAULT[prof]['face'], 'licence': 'CC0-1.0 (MakeHuman base) + E2A own work'})
+            tr = {p.name: len(p.T) for p in pp}
+            stats[os.path.basename(fn)] = {'bytes': sz, 'tris': sum(tr.values()), 'verts': sum(len(p.V) for p in pp), 'parts': tr}
+            log(os.path.basename(fn), 'tris', sum(tr.values()), 'verts', stats[os.path.basename(fn)]['verts'], '%.2f MB' % (sz / 1e6), tr)
+    sf = os.path.join(WORK, 'stats.json')
+    old = json.load(open(sf)) if os.path.exists(sf) else {}
+    old.update(stats); json.dump(old, open(sf, 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()
