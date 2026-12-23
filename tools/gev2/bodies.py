@@ -61,8 +61,15 @@ def one(ref, a):
     rep = {'play': pid, 'seconds': {}}
     try:
         if not (a.keep_v33 and os.path.exists(o('.v33.anim.json'))):
-            run(['node', '--experimental-strip-types', '--no-warnings', '--import', '../tools/lab/ball/json_hook.mjs', 'scripts/gev2-bake-v33.mts',
-                 os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60', *mode(play)], cwd=os.path.join(REPO, 'template'))
+            bake = lambda opt: run(['node', '--experimental-strip-types', '--no-warnings', '--import', '../tools/lab/ball/json_hook.mjs', 'scripts/gev2-bake-v33.mts',  # noqa: E731
+                                    os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60', *opt], cwd=os.path.join(REPO, 'template'))
+            try:
+                bake(mode(play))
+            except RuntimeError:
+                if not mode(play):
+                    raise
+                bake([])                    # a play that the compiled mode refuses (pfh-keep): the mode of its own
+                rep['v33_mode'] = 'plain'
         rep['seconds']['v33'] = round(time.time() - t0, 1)
         t = time.time()
         run([sys.executable, 'tools/gev2/motion/compile.py', '--play', play, '--base', o('.v33.anim.json'), '--out', o('.m2.anim.json'),
