@@ -19,11 +19,13 @@ export type SkinLook = {
   /** bright edge against the dark (0.55 in V2: looked like wax) */ rim: number;
   /** more fill light on dark skin only, like the white board of a portrait photographer: its shadows keep their form */ open: number;
   /** brightest that lit skin gets in scene light (film shoulder that starts at 45 % of it, hue stays); 0 = no limit */ limit: number;
+  /** how much of the painted relief goes away on the front of the shoulder: with the arm forward its triangles are squeezed and the relief turned over there
+   *  (facets and black specks under a side light, seen on the close-up of a face) */ fold: number;
 };
 export const SKIN: Record<'stylised' | 'semi' | 'realistic', SkinLook> = {
-  stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, pigment: 1, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0},
-  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3},
-  realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, pigment: 1, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0},
+  stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, pigment: 1, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
+  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3, fold: 1},
+  realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, pigment: 1, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
 };
 /** the look of one player: the finish, changed by character.look of the spec (portraits, tests) */
 export const skinLook = (finish: keyof typeof SKIN, look?: Partial<SkinLook>): SkinLook => (look ? {...SKIN[finish], ...look} : SKIN[finish]);
@@ -47,10 +49,12 @@ export const SKIN_PARS = /* glsl */ `
       du * vec3(k1 + k4 * u.y + k6 * u.z + k7 * u.y * u.z, k2 + k5 * u.z + k4 * u.x + k7 * u.z * u.x, k3 + k6 * u.x + k5 * u.y + k7 * u.x * u.y)); }
 `;
 /** after the normal map: the fine relief. Plateaus with narrow grooves; the grooves are a little darker and matte, so a highlight breaks up */
-export const SKIN_RELIEF = (o: SkinLook) => /* glsl */ `
+export const SKIN_RELIEF = (o: SkinLook) => /* glsl */ `${o.fold > 0 ? `
+  float e2aFold = ${n3(o.fold)} * (1.0 - smoothstep(0.11, 0.18, distance(vec3(abs(vBind.x), vBind.yz), vec3(0.235, 1.66, 0.07))));
+  normal = normalize(mix(normal, nonPerturbedNormal, e2aFold));` : ''}
   e2aForm = normal;${o.pores > 0 ? `
   { vec3 bx = dFdx(vBind), by = dFdy(vBind); float px = max(length(bx), length(by)), k1 = 1.0 - smoothstep(0.30, 0.62, px * 380.0), k2 = 1.0 - smoothstep(0.30, 0.62, px * 800.0);
-    k1 *= 1.0 - 0.8 * e2aHair;
+    k1 *= 1.0 - 0.8 * e2aHair;${o.fold > 0 ? ' k1 *= 1.0 - e2aFold; k2 *= 1.0 - e2aFold;' : ''}
     if (k1 > 0.0) {
       vec4 q = e2aNd(vBind * 380.0); float v = q.x; vec3 gr = q.yzw * (2.0 * (1.0 - v)) * (380.0 * ${n3(o.pores * 1e-5)} * k1); float gv = (1.0 - v) * (1.0 - v) * k1;
       if (k2 > 0.0) { q = e2aNd(vBind * 800.0 + 7.3); gr += q.yzw * (2.0 * (1.0 - q.x)) * (800.0 * ${n3(o.pores * 0.55e-5)} * k2); gv = mix(gv, (1.0 - q.x) * (1.0 - q.x), 0.4 * k2); }

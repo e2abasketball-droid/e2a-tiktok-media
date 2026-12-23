@@ -483,3 +483,16 @@ Los diez grupos del encargo superan su objetivo. Lo que ese total **no** dice:
 | TC3-13 | Final desde 111, más cerca | giro 111 | Menos grada, aro entero | 25-28 %, #23 al 18 % en la repetición | Sin fotograma real | cálculo | Prometedor | previs4.jpg |
 | TC3-14 | Apertura más corta y suave | 0,85 → 0,60 s | #8 entra antes | FAIL 22 % → WARN 19 % | Sigue entrando cortado | cálculo | Aprobado | previs4.jpg |
 | TC3-15 | Parada 2 un 5 % más cerca | márgenes 0,045/0,06 → 0,015/0,025 | Todos llegan al 14 % que pide el encargo | #21 13,3 → 14,1 % | La cabeza de #8 roza el rótulo en 8,7 s | cálculo | Aprobado | previs4.jpg |
+
+## Corrección al revisar la película final (15:00 a 15:08 UTC, fuera de la cuenta de 390)
+Al mirar los primeros planos del Showcase apareció una mancha con puntos negros en el hombro de #8 y otra más suave en el de #23.
+
+| Prueba | Qué se cambió | Resultado | Decisión |
+|---|---|---|---|
+| Piel sin poros en todo el cuerpo | `pores` 0 | Quedan triángulos con el borde duro: la causa es también el relieve pintado | Descartado |
+| Piel sin relieve en todo el cuerpo | `pores` 0, `normal` 0,2 | Hombro limpio, pero la cara pierde el grano | Descartado |
+| Quitar el relieve solo en el pliegue, al 85 %, radio 14 y 17 cm | `fold` 0,85 | Quedan unos puntos junto a la axila | Descartado |
+| Quitarlo del todo en el pliegue, radio 18 cm con borde suave | `fold` 1 | Hombro limpio en los dos jugadores, cara idéntica | Aprobado |
+
+Motivo: con el brazo hacia delante los triángulos de la parte de delante del hombro se aprietan y el relieve pintado se da la vuelta. Signature, Tactical y Motion and Ball se
+dibujaron antes de esta corrección; en ellas ningún plano se acerca tanto al hombro.

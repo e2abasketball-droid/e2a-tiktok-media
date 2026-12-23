@@ -137,7 +137,7 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
   m.envMapIntensity = 1;
   const F = skinLook(finish, look);
   if (src) { own(m, src); m.normalScale.multiplyScalar(F.normal); m.roughness = F.rough; m.specularIntensity = F.spec; m.clearcoat = F.coat; m.clearcoatRoughness = 0.45; }
-  const k = src ? 0.62 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0};      // the old player (v32) keeps its skin
+  const k = src ? 0.62 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0, fold: 0};      // the old player (v32) keeps its skin
   return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish + (look ? JSON.stringify(look) : '') : 0}`, (sh) => {
     vert(sh, o);
     Object.assign(sh.uniforms, BODY);

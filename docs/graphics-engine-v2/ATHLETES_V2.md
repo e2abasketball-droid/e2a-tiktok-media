@@ -111,6 +111,7 @@ change the look of one player for a test or a portrait: `"players": {"O5": {"cha
 | `sat` | how much of the colour of light skin stays (dark skin keeps all of it, see `pigment`) | 0.80 | 0.88 |
 | `pigment` | keeps dark tones dark and brown while they are lit (`DEEP`: one number per person, 0 for the light tones) | none | 1.25 |
 | `limit` | film shoulder for lit skin: no burnt light shoulders | 0 | 1.3 |
+| `fold` | how much of the painted relief and of the pores goes away on the front of the shoulder (18 cm around the crease, soft edge). With the arm forward the triangles there are squeezed and the relief turned over: facets and black specks under a side light, seen on the close-ups of the Showcase | none | 1 |
 | `rough`, `spec`, `sweat` | gloss of the whole body, specular, damp patches | 1.24, 0.56, 0.34 | 1.12, 0.66, 0.38 |
 
 `skinmap.py` paints what one flat colour does not have: nails with half moon and edge, folds over the finger joints, tendons, veins on forearm, biceps
