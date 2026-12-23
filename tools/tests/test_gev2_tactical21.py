@@ -8,6 +8,8 @@ import re
 import sys
 import unittest
 
+import numpy as np
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'gev2', 'pieces'))
 import tactical as T  # noqa: E402
@@ -122,13 +124,32 @@ class Tactical21(unittest.TestCase):
     # ---- what is seen
     def test_everybody_of_the_idea_is_in_the_picture(self):
         s, f = self.s, self.f
-        for c, who, size in ((f.stops[0], [s.handler, s.guard, s.helper, s.open_man], 0.10), (f.stops[1], [s.handler, s.helper, s.open_man, s.rotator], 0.14), (f.stops[2], [s.open_man, s.shooter, s.rotator, s.late], 0.12),
-                             (self.clip(s.release), [s.late], 0.16), (self.clip(s.release), [s.shooter], 0.2)):
+        # the duel and the men of the idea at least 16 % of the height, whoever explains it at least 14 %, the shooter 20 %
+        for c, who, size in ((f.stops[0], [s.handler, s.guard], 0.16), (f.stops[0], [s.helper, s.open_man], 0.135), (f.stops[1], [s.handler, s.helper, s.guard], 0.16), (f.stops[1], [s.open_man, s.rotator], 0.14),
+                             (f.stops[2], [s.shooter, s.late], 0.16), (f.stops[2], [s.open_man, s.rotator], 0.14), (self.clip(s.release), [s.shooter], 0.20), (self.clip(s.release), [s.late], 0.17)):
             r, t = self.rig(self.b, c), M.play_at(self.b['time'], c)
             for i in who:
                 x0, y0, x1, y1 = T.bounds(r, s.body(i, t))
                 self.assertTrue(x0 > 0.01 and x1 < 0.99 and y0 > 0.12 and y1 < 0.88, (i, round(c, 2), x0, y0, x1, y1))
                 self.assertGreater(y1 - y0, size, (i, round(c, 2)))
+
+    def test_the_ball_is_seen_at_every_stop(self):
+        for t, c in zip((self.s.t1, self.s.t2, self.s.t3, self.s.release), (*self.f.stops, self.clip(self.s.release))):
+            r = self.rig(self.b, c)
+            self.assertGreater(self.s.seen(t, r['yaw'], r['pitch']), 0.6, t)
+
+    def test_words_leave_heads_ball_and_basket_free(self):
+        s = self.s
+        for q in self.e['layers']:
+            if q['type'] != 'chapter':
+                continue
+            for c in [q['t0'] + 0.15 + 0.1 * k for k in range(int((q['t1'] - q['t0'] - 0.15) * 10))]:
+                r, t = self.rig(self.b, c - self.start), M.play_at(self.b['time'], c - self.start)
+                things = {i: [s.J[i]['head'][s.frame(t)] + (0, 0, z) for z in (-0.12, 0.17)] for i in s.J}
+                things.update(ball=[s.ball(t)], basket=M.RIM)
+                for n, P in things.items():
+                    x0, y0, x1, y1 = T.bounds(r, P)
+                    self.assertFalse(x1 > 0.055 and x0 < 0.8 and y1 > 0.118 and y0 < 0.193, (q['args']['title'], n, round(c, 2)))
 
     def test_net_and_shooter_at_the_end(self):
         for shot, c in ((self.a, M.clip_at(self.a['time'], self.s.make)), (self.b, self.clip(self.s.make))):
@@ -148,18 +169,35 @@ class Tactical21(unittest.TestCase):
                 c = it['clip'][0] + 0.12 + (it['clip'][1] - it['clip'][0] - 0.2) * k / 11
                 r, t = self.rig(self.b, c), M.play_at(self.b['time'], c)
                 a, b = s.ground(d, t), s.ground(o, t)
-                box = T.word(r, T.figure_at(r, a, b, 0.6), 1.0)
+                at = q.get('at')
+                if at:                                                                                          # its own place: the painter takes it only while it is near its rule (painters.ts chase, LIMIT.figure)
+                    v = (b - a) / math.dist(a, b)
+                    self.assertLess(abs((at[0] - a[0]) * v[1] - (at[1] - a[1]) * v[0]) - 0.3, 0.6, round(c, 2))
+                place = lambda size: at or T.figure_at(r, a, b, size)
+                box = T.word(r, place(0.6), 1.0)
                 size = max(0.6, 56 / ((box[3] - box[1]) / 1.1 * 1920))                                           # the painter makes it larger until 56 px are reached (lines.ts least)
-                x0, y0, x1, y1 = T.word(r, T.figure_at(r, a, b, size), size)
+                x0, y0, x1, y1 = T.word(r, place(size), size)
                 self.assertTrue(x0 > 0.01 and x1 < 0.99 and y1 < 0.85, (it['painter'], c, x0, x1, y1))
                 for i in s.J:
                     p0, q0, p1, q1 = T.bounds(r, s.body(i, t))
                     self.assertLess(max(0, min(x1, p1) - max(x0, p0)) * max(0, min(y1, q1) - max(y0, q0)) / ((x1 - x0) * (y1 - y0)), 0.25, (it['painter'], i, round(c, 2)))
 
+    def test_nothing_of_the_near_side_in_the_picture(self):
+        """the lowest line of sight passes over the boards beside the floor (x = -10.15, 1.05 m high): their dark back filled up to a fifth of the picture before"""
+        for shot in (self.a, self.b):
+            for k in shot['camera'][::5]:
+                r = k['rig']
+                (f, u, right), h = T.axes(r['yaw'], r['pitch']), math.tan(math.radians(r['fov']) / 2)
+                eye = np.array(r['target']) - f * r['dist']
+                for side in (-1, 0, 1):
+                    ray = f - u * h + right * side * h * 9 / 16
+                    self.assertGreater(eye[2] + ray[2] * (-10.15 - eye[0]) / ray[0], 1.05, f"boards in the picture at {k['at']} s")
+
     def test_camera_is_calm_and_on_one_side(self):
         for shot in (self.a, self.b):
             R = [k['rig'] for k in shot['camera']]
-            self.assertTrue(all(-115 <= r['yaw'] <= -80 for r in R))
+            self.assertTrue(all(44 <= r['yaw'] <= 112 for r in R), 'it stands on the strong side and goes with the ball')
+            self.assertTrue(all(q['yaw'] >= p['yaw'] - 1e-3 for p, q in zip(R, R[1:])), 'it turns one way only')
             self.assertLess(max(abs(p['yaw'] - q['yaw']) * M.FPS for p, q in zip(R, R[1:])), 35)
             for r in R:
                 x, y, z = [a - b * r['dist'] for a, b in zip(r['target'], T.axes(r['yaw'], r['pitch'])[0])]
