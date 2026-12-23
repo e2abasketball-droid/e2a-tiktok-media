@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from a4lib import OUTDIR, np
 
-TONES = {1: '#DBA683', 2: '#CF9A72', 3: '#A9714A', 4: '#84523A', 5: '#64402D', 6: '#462C20'}   # mean albedo (sRGB), light -> deep
+TONES = {1: '#D8A58F', 2: '#CB977E', 3: '#A8765F', 4: '#8A6554', 5: '#6E5143', 6: '#584136'}   # mean albedo (sRGB), light -> deep. V2.1: hue 18 to 20 and less colour, because the warm lights of the arena add yellow and saturation; the two deepest are lighter: a face in the shade must stay a face
 HAIRCOL = {1: '#2A1C13', 2: '#15100D', 3: '#120D0B', 4: '#0F0B09', 5: '#0D0A09', 6: '#0B0908'}
 KITS = {
     'white': dict(jersey='#F3F2EE', shorts='#F3F2EE', trim='#C9A24D', number='#C9A24D', outline='#0B1C3D', panel='#C9A24D', panel2='#0B1C3D', sock='#F4F4F2', shoe='#F2F2EF', overlay='#E6E6E2', ink='#0B1C3D', accent='#C9A24D', mid='#FAFAF8', sole='#C9A24D', lace='#F7F7F5', lining='#1B1D22'),
