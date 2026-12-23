@@ -17,11 +17,11 @@ engine side in `template/src/gev2/Athlete.tsx`, `cast.ts` (who plays), `hands.ts
 
 | Profile | Height | Shoulder joints | Arm (shoulder-wrist) | LOD0 triangles / MB | LOD1 triangles / MB |
 |---|---|---|---|---|---|
-| `base` | 1.88 m | 0.44 m | 0.56 m | 26,659 / 1.61 | 6,847 / 0.50 |
-| `escolta` | 1.96 m | 0.47 m | 0.59 m | 25,692 / 1.58 | 6,802 / 0.51 |
-| `alero` | 2.02 m | 0.49 m | 0.61 m | 23,775 / 1.40 | 6,082 / 0.43 |
-| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 23,775 / 1.40 | 6,082 / 0.43 |
-| `pivot` | 2.13 m | 0.55 m | 0.64 m | 26,058 / 1.61 | 7,030 / 0.53 |
+| `base` | 1.88 m | 0.44 m | 0.56 m | 26,779 / 1.61 | 6,847 / 0.50 |
+| `escolta` | 1.96 m | 0.47 m | 0.59 m | 25,812 / 1.59 | 6,802 / 0.51 |
+| `alero` | 2.02 m | 0.49 m | 0.61 m | 23,895 / 1.41 | 6,082 / 0.43 |
+| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 23,895 / 1.40 | 6,082 / 0.43 |
+| `pivot` | 2.13 m | 0.55 m | 0.64 m | 26,178 / 1.61 | 7,030 / 0.53 |
 
 Textures: 6.9 MB in total for twelve characters, six clean tones and four kits. The engine loads only the skins of the players in the shot.
 
@@ -124,7 +124,9 @@ cannot; use the floor label there.
    baked in, so all weights at 0 is correct; a mix must add up to 1 (what is missing is the default face). Set it on body, eyes and hair.
 4. Meshes found by name (`Jersey`, `Shorts`, `Trim`); attributes `_e2a_hem` and `_e2a_ease` are on the garments and their trims.
 5. Vertex colours carry baked ambient occlusion (white = open). Eyes carry a lid shadow there.
-6. Hand-made materials: `texture.flipY = false`; without tangents use `normalScale (s, -s)`, as GLTFLoader does.
+6. The kit pictures `tex/jersey_*.jpg`, `tex/shorts_*.jpg` and the colours inside the GLBs are only for viewers and Blender. The engine paints its own
+   kits from `kits.ts`; colours and number sizes differ a little.
+7. Hand-made materials: `texture.flipY = false`; without tangents use `normalScale (s, -s)`, as GLTFLoader does.
 
 **Jersey UV.** Front u = 0.25, back u = 0.75, v = 0 at the top (the old GLB has them swapped). On a 2:1 canvas 1 m of cloth is 1768 px across and
 1337 px down, and the drape takes up 11.5 % across.
@@ -182,7 +184,7 @@ Render cost against the first build (limit: +5 %):
 |---|---|---|
 | Skin, processor time per shaded pixel (`glsl_cost.py e3ebf24~1`) | 90 ns | 71 ns (-22 %, no second glossy coat) |
 | Jersey and shorts, per shaded pixel | 71 ns | 71 ns (+1 %; +1 % from close, with the knit) |
-| Triangles per player, LOD0 (`base` to `pivot`) | 22.6 to 25.5 thousand | 23.9 to 26.8 thousand (+5 %) |
+| Triangles per player, LOD0 (`base` to `pivot`) | 22.6 to 25.5 thousand | 23.9 to 26.8 thousand (+5 to 6 %) |
 | Whole frame, ten players, 1080 x 1920, `PRODUCTION`, tactical view, `"profile": true`, best of 3 frames | 3.2 s | 2.0 and 2.1 s |
 
 The last line was taken with both bundles in turn (now, first, now) while seven jobs shared the machine: read it as "not slower", not as a gain.
@@ -199,7 +201,7 @@ All from the real engine (tier `PRODUCTION`, `engine_shots.py`), in `docs/graphi
 
 ## Known limits
 - Heads are made for a height of 60 to 250 px. Closer than that the hair volumes show facets at their edge and light tones have no real pores.
-- Finger nails are not modelled, and one hand has four shapes and their mixes: no separate finger for a pointing play caller.
+- Finger nails are painted, not modelled, and one hand has four shapes and their mixes: no separate finger for a pointing play caller.
 - `grip` is fitted to a ball in the hand. Where the baked ball is away from the palm the hand closes on air: at the two-hand hold of
   `gev2-spain` (O5, 4.80 s) the ball touches the left palm and is 8 cm from the right one. That is motion data, not the mesh.
 - The cloth follows the body with correctives and a hem spring; it is not simulated per play, so a hard cut does not throw the jersey.
