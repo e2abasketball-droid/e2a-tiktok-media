@@ -113,6 +113,32 @@ def despike(qc, thr=1500.0, fps=60, sigma=3.0):
     return qc
 
 
+def calm_elbows(rig, qc, hips, sc, thr=1500.0, fps=60):
+    """an elbow that swings round the shoulder-wrist line within a few frames gets a smooth swivel; shoulder, wrist and hand stay where they are"""
+    n = len(qc)
+    for s in 'LR':
+        ua, fo, ha = (IX[f'{b}.{s}'] for b in ('upperarm', 'forearm', 'hand'))
+        for _ in range(3):
+            w = np.degrees(np.linalg.norm(rotvec(qmul(qc[1:, ua], qconj(qc[:-1, ua]))), axis=-1)) * fps
+            bad = np.zeros(n); bad[1:] = w > thr
+            if not bad.any():
+                break
+            P = fk(rig, qc, hips, sc)
+            ax = unit(P[:, ha] - P[:, ua])
+            e = P[:, fo] - P[:, ua]
+            e = unit(e - (e * ax).sum(-1, keepdims=True) * ax)
+            c = qc[:, IX['chest']]
+            loc = gauss(qrot(qconj(c), e), 5.0)
+            m = np.clip(gauss(np.convolve(bad, np.ones(9), 'same')[:, None].clip(0, 1), 3.0)[:, 0] * 1.15, 0, 1)
+            l1 = np.linalg.norm(rig.head[fo] - rig.head[ua]) * sc
+            l2 = np.linalg.norm(rig.head[ha] - rig.head[fo]) * sc
+            qc = qc.copy()
+            (q1, q2), _, _ = limb_ik(qc[:, ua], qc[:, fo], P[:, ua], P[:, fo], P[:, ha], P[:, ha], l1, l2, REST[f'upperarm.{s}'][1], 0.9999, qrot(c, unit(loc)), m)
+            on = m > 1e-3
+            qc[on, ua], qc[on, fo] = q1[on], q2[on]
+    return qc
+
+
 def copy_arm(qc, v33, s, w):
     """V3.3 arm (relative to the chest) blended in with weight w (n,)"""
     if w.max() <= 0:
@@ -153,6 +179,15 @@ def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None, pole=None, wpole=N
         k = IX[f'{b}.{s}']
         qc[:, k] = qmul(dq, qc[:, k])
     P = fk(rig, qc, hips, sc)
+    # a wrist target closer to the shoulder than a folded elbow allows is pushed forward (a stable direction), not away from the shoulder
+    lo = fold(l1, l2) + 0.012
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
+    fwd = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
+    out = np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1) * (1 if s == 'L' else -1)
+    for _ in range(3):
+        d = wrist - P[:, ua]
+        D = np.linalg.norm(d, axis=1)
+        wrist = wrist + unit(fwd + 0.25 * out + 0.5 * d / np.maximum(D, 0.08)[:, None]) * (np.maximum(0, lo - D) * 1.05)[:, None]
     hinge = REST[f'upperarm.{s}'][1]
     (q1, q2), A, over = limb_ik(qc[:, ua], qc[:, fo], P[:, ua], P[:, fo], P[:, ha], wrist, l1, l2, hinge, 0.995, pole, wpole)
     old_f = qc[:, fo].copy()
@@ -211,6 +246,11 @@ def _runs(c):
     return zip(np.where(d == 1)[0], np.where(d == -1)[0])
 
 
+def fold(l1, l2):
+    """shortest shoulder-wrist distance: an elbow folds up to about 153 degrees"""
+    return np.sqrt(l1 * l1 + l2 * l2 - 2 * l1 * l2 * np.cos(np.radians(27)))
+
+
 def limb_ik(q1, q2, A, B, C, target, l1, l2, hinge_rest, reach, pole=None, wpole=None):
     n = len(q1)
     d0 = unit(C - A)
@@ -225,8 +265,7 @@ def limb_ik(q1, q2, A, B, C, target, l1, l2, hinge_rest, reach, pole=None, wpole
     d1 = target - A
     D = np.linalg.norm(d1, axis=1)
     over = np.maximum(0, D - (l1 + l2) * reach)
-    lo = np.sqrt(l1 * l1 + l2 * l2 - 2 * l1 * l2 * np.cos(np.radians(27)))      # an elbow folds up to about 153 degrees
-    D = np.clip(D, lo, (l1 + l2) * reach)
+    D = np.clip(D, fold(l1, l2), (l1 + l2) * reach)
     d1 = unit(d1)
     e1 = qrot(between(d0, d1), e0)
     e1 = unit(e1 - (e1 * d1).sum(-1, keepdims=True) * d1)

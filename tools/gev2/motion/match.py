@@ -38,6 +38,7 @@ class Matcher:
         # a ball held high in the capture looks like hands on the face without the ball: not for players off the ball
         self.high = (3.0 * np.clip((L.handtop + 0.16) / 0.22, 0, 1) * (L.handgap < 0.5)).astype(np.float32)
         self.bent = (3.0 * np.clip((L.lean - 24) / 14, 0, 1)).astype(np.float32)                    # nor a trunk bent over a low ball
+        self.deep = (3.0 * np.clip((0.97 - L.hips[:, 2]) / 0.10, 0, 1)).astype(np.float32)          # almost kneeling: not for attackers
         self.handR = ((L.tag & HANDR) > 0)
         self.handL = ((L.tag & HANDL) > 0)
         idx = np.arange(L.n)
@@ -98,6 +99,8 @@ class Matcher:
             loc = loc + base + wtag * self.tab[prof[S[i]]]
             if prof[S[i]] in ('ready', 'screen', 'hold', 'drib'):
                 loc += self.upright
+            if prof[S[i]] not in ('def', 'stance', 'defrun'):
+                loc += self.deep
             if prof[S[i]] in ('ready', 'screen', 'relax', 'free'):
                 loc += self.high
                 if q.speed[S[i]] < 1.5:

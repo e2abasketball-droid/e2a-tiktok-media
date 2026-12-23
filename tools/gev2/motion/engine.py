@@ -5,7 +5,7 @@ import numpy as np
 from anim import BONES, Rig
 from library import close_runs
 from match import STEP
-from mx import align, axang, between, expmap, gauss, qconj, qmul, qnorm, qrot, qz, rotvec, slerp, smooth01, unit, wrap, yaw_of
+from mx import align, axang, between, expmap, gauss, qconj, qmul, qnorm, qrot, qz, rotvec, segdist, slerp, smooth01, unit, wrap, yaw_of
 
 IX = {b: i for i, b in enumerate(BONES)}
 GROUPS = [[IX[b + '.' + s] for b in g] for s in 'LR' for g in (('thigh', 'shin', 'foot', 'toe'), ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'))]
@@ -161,6 +161,7 @@ class Foot:
         self.dir = unit((J[f'ball{s}'] - J[f'heel{s}']) * [1, 1, 0])
         self.lat = unit(np.cross(self.dir, [0, 0, 1.0]))   # points to the right of the foot
         self.L = np.linalg.norm(self.ball - self.heel)
+        self.tip = (rig.tail[rig.index[f'toe.{s}']] - self.ank0) * sc
 
 
 def foot_angles(F, q):
@@ -294,6 +295,7 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
     P = fk(rig, qc, hips, sc)
     feet = np.zeros((n, 2, 4))
     TA, TQ, TT, sup = [], [], [], []
+    LK = []
     FS = [Foot(rig, s, sc) for s in 'LR']
     balls = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.ball, (n, 3))) for F in FS]
     heels = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.heel, (n, 3))) for F in FS]
@@ -314,7 +316,28 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
         pitL = np.zeros(n)
         leg = (np.linalg.norm(rig.head[rig.index[f'shin.{s}']] - rig.head[rig.index[f'thigh.{s}']]) + np.linalg.norm(rig.head[fi_] - rig.head[rig.index[f'shin.{s}']])) * sc
 
-        def lock(b, e):
+        def apart(b, e, bpt, Q):
+            """shift of this stance that keeps its sole clear of the other planted foot"""
+            if not LK:
+                return np.zeros(3)
+            k = np.arange(b, e)
+            m = LK[0][2][k] > 0
+            if not m.any():
+                return np.zeros(3)
+            h = bpt + qrot(Q, np.broadcast_to(F.heel - F.ball, (len(k), 3)))
+            tp = bpt + qrot(Q, np.broadcast_to(F.tip - F.ball, (len(k), 3)))
+            o0, o1 = LK[0][0][k], LK[0][1][k]
+            d = np.where(m, segdist(h * [1, 1, 0], tp * [1, 1, 0], o1 * [1, 1, 0], o0 * [1, 1, 0]), 9.0)
+            x = int(np.argmin(d))
+            if d[x] > 0.105 * sc:
+                return np.zeros(3)
+            v = (0.5 * (h[x] + tp[x]) - 0.5 * (o0[x] + o1[x])) * [1, 1, 0]
+            y = yaw_of(qc[k[x]:k[x] + 1, 0])[0]
+            side = np.array([-np.sin(y), np.cos(y), 0.0]) * (1 if s == 'L' else -1)
+            u = unit(unit(v) + 0.6 * side) if np.linalg.norm(v) > 0.03 else side
+            return u * (0.105 * sc - d[x])
+
+        def lock(b, e, shift=0.0):
             k = np.arange(b, e)
             tc = con[b:e, i, 1]
             w = np.hanning(len(k) + 2)[1:-1] + 0.05
@@ -324,6 +347,7 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
                 o = (balls[1 - i][k, :2]).mean(0)
                 dv = A - o
                 A = A + dv / max(np.linalg.norm(dv), 1e-3) * float(np.clip(0.56 * sc - np.linalg.norm(dv), 0, 0.10)) * float(widen[k].mean())
+            A = A + np.broadcast_to(shift, 3)[:2]
             y0 = (yaw[k] * w).sum() / w.sum()
             yy = y0 + shrink(yaw[k] - y0, np.radians(14))
             pp = shrink(pit[k], np.radians(4))
@@ -372,9 +396,17 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
                 b, e = b2, e2
             if e - b < 3:
                 continue
+            sh = np.zeros(3)
+            for _ in range(2):
+                dv = apart(b, e, bpt, Q)
+                if np.linalg.norm(dv) < 1e-3:
+                    break
+                sh = sh + dv
+                A, yy, pp, Q, bpt, nd = lock(b, e, sh)
             k = np.arange(b, e)
             lockP[k], lockQ[k], S_[k], pitL[k] = bpt, Q, 1.0, pp
             feet[k, i, :2] = A; feet[k, i, 3] = 1.0
+        LK.append((lockP + qrot(lockQ, np.broadcast_to(F.tip - F.ball, (n, 3))), lockP + qrot(lockQ, np.broadcast_to(F.heel - F.ball, (n, 3))), S_.copy()))
         # offsets: exact in stance, interpolated in swing
         oP = np.zeros((n, 3)); oR = np.zeros((n, 3))
         on = S_ > 0
@@ -447,6 +479,24 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
         wt = gauss((on * smooth01((pl + np.radians(5)) / np.radians(4)))[:, None], 2.0)[:, 0]
         nt = _mix(nt, flat, wt)
         TA.append(ank); TQ.append(nq); TT.append(nt); sup.append(on)
+    # a swinging foot passes beside the standing leg, not through it
+    py = yaw_of(qc[:, 0])
+    lf = np.stack([-np.sin(py), np.cos(py)], -1)
+    for i, sg in ((0, 1.0), (1, -1.0)):
+        d = TA[i][:, :2] - TA[1 - i][:, :2]
+        lat = (d * lf).sum(-1) * sg
+        clear = 0.13 * sc
+        need = np.where(np.linalg.norm(d, axis=1) < clear, np.sqrt(np.maximum(clear ** 2 - (np.linalg.norm(d, axis=1) ** 2 - lat ** 2), 0)) - np.abs(lat), 0) * (~sup[i])
+        if need.max() < 1e-3:
+            continue
+        side = np.where(lat > -0.04, 1.0, -1.0) * sg
+        mx_ = np.max(np.stack([np.roll(np.pad(need * side, (4, 4)), j)[4:-4] for j in range(-2, 3)]), 0) + np.min(np.stack([np.roll(np.pad(need * side, (4, 4)), j)[4:-4] for j in range(-2, 3)]), 0)
+        push = gauss(mx_[:, None], 2.2)[:, 0]
+        for a0, a1 in runs(~sup[i]):
+            u = (np.arange(a0, a1) - a0 + 1) / (a1 - a0 + 1)
+            push[a0:a1] *= smooth01(np.minimum(u if a0 > 0 else 1.0, 1 - u if a1 < n else 1.0) * 5)
+        push[sup[i]] = 0
+        TA[i][:, :2] += lf * push[:, None]
     # pelvis: every stance ankle must be reachable
     L1 = [np.linalg.norm(rig.head[rig.index[f'shin.{s}']] - rig.head[rig.index[f'thigh.{s}']]) * sc for s in 'LR']
     L2 = [np.linalg.norm(rig.head[rig.index[f'foot.{s}']] - rig.head[rig.index[f'shin.{s}']]) * sc for s in 'LR']

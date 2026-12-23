@@ -15,7 +15,7 @@ import numpy as np
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
 from engine import IX, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
-from layers import arm_ik, arms_screen, cloth, copy_arm, despike, look_at, morphs, palm, smooth_arms, splice, v33_contacts  # noqa: E402
+from layers import arm_ik, arms_screen, calm_elbows, cloth, copy_arm, despike, fold, look_at, morphs, palm, smooth_arms, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
 from match import Matcher  # noqa: E402
 from mx import gauss, qconj, qmul, qrot, qz, smooth01, wrap, yaw_of  # noqa: E402
@@ -156,14 +156,37 @@ def compile_play(play, base, lib, only=None, verbose=True):
             nb[:, 2] = 0.121 + (nb[:, 2] - 0.121) * (1 + (kz - 1) * wz)
             new = np.where(hold[:, None], nb, ball)
             pal = np.stack([new + _rz(th, q.palm33[:, k] - base.ball.pos) for k in range(2)], 1)
-            for k, s in enumerate('LR'):
+            WI = []
+            for k, sgn in ((0, -1), (1, 1)):
                 near = 1 - smooth01((q.dist33[:, k] - 0.20) / 0.14)
-                wi = near * hold
-                sgn = -1 if k == 0 else 1
-                wi = np.maximum(wi, (q.dribble & (q.hand33 == sgn) & hold).astype(float))
+                wi = np.maximum(near * hold, (q.dribble & (q.hand33 == sgn) & hold).astype(float))
                 # full weight during every contact, smooth ramps around it
                 wi = np.max(np.stack([np.roll(np.pad(wi, 6, 'edge'), j)[6:-6] for j in range(-6, 7)]), 0)
-                wi = np.clip(gauss(wi[:, None], 2.2)[:, 0], 0, 1)
+                WI.append(np.clip(gauss(wi[:, None], 2.2)[:, 0], 0, 1))
+            # a ball lifted past the shoulders travels in front of them: ball and hands go forward together until no elbow is over-folded
+            P = fk(rig, qc, hips, q.sc)
+            cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
+            fwd = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
+            sh = np.zeros(n)
+            for k, s in enumerate('LR'):
+                lo = 0.030 + fold(*[np.linalg.norm(rig.head[IX[f'{a}.{s}']] - rig.head[IX[f'{b}.{s}']]) * q.sc for a, b in (('forearm', 'upperarm'), ('hand', 'forearm'))])
+                fr = rig.fingers[s]
+                d = pal[:, k] - qrot(qmul(qz(th), q.v33[:, IX[f'hand.{s}']]), np.broadcast_to((np.array(fr['palm']) - np.array(fr['W'])) * q.sc, (n, 3))) - P[:, IX[f'upperarm.{s}']]
+                a = (d * fwd).sum(-1)
+                x = np.sqrt(np.maximum(lo * lo - (d * d).sum(-1) + a * a, 0)) - a
+                sh = np.maximum(sh, np.where((np.linalg.norm(d, axis=1) < lo) & (WI[k] > 0.3), np.maximum(x, 0), 0))
+            if sh.max() > 0:
+                sh = np.max(np.stack([np.roll(np.pad(sh, 5), j)[5:-5] for j in range(-5, 6)]), 0)
+                sh = np.clip(gauss(sh[:, None], 3.0)[:, 0], 0, 0.22)
+                for a, b, _ in W:
+                    sh = sh * (1 - ramp(n, a, b, 8))
+                for kind, t0, t1, style in q.events:
+                    sh = sh * smooth01((np.abs(np.arange(n) - t0 * FPS) - 1) / 6)
+                new = new + np.where(hold[:, None], fwd * sh[:, None], 0)
+                pal = pal + (fwd * sh[:, None])[:, None]
+            for k, s in enumerate('LR'):
+                sgn = -1 if k == 0 else 1
+                wi = WI[k]
                 qh = qmul(qz(th), q.v33[:, IX[f'hand.{s}']])
                 fing = {b: qmul(qz(th), q.v33[:, IX[f'{b}.{s}']]) for b in ('fingers1', 'fingers2', 'thumb')}
                 # dribbling elbow: behind and slightly outside the shoulder-wrist line, never a raised wing
@@ -174,7 +197,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 wp = 0.8 * gauss((q.dribble & (q.hand33 == sgn)).astype(float)[:, None], 6)[:, 0]
                 qc, ov = arm_ik(rig, qc, hips, q.sc, s, pal[:, k], qh, wi, fing, pole, wp)
                 q.arm_over = np.maximum(getattr(q, 'arm_over', np.zeros(n)), ov)
-            qc = despike(qc)
+            qc = despike(calm_elbows(rig, qc, hips, q.sc))
             # a hand that cannot reach (or an elbow at its limit) keeps the ball: the ball follows it, never the other way round
             P = fk(rig, qc, hips, q.sc)
             miss, wm = np.zeros((n, 3)), np.zeros(n)
@@ -188,7 +211,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
             new = new + np.where(hold[:, None], gauss(miss, 1.2), 0)
             ball = np.where(hold[:, None], new, ball)
         else:
-            qc = despike(qc)
+            qc = despike(calm_elbows(rig, qc, hips, q.sc))
         q.wa = wa
         M2[pid] = dict(q=q, qc=qc, hips=hips, feet=feet, over=over, tags=tags, W=W, rig=rig, dbg=dbg, jumps=S[np.where(jumps)[0]], cost=cost, con=con, path=path)
     # ---- head look (needs the final ball), export

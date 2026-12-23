@@ -17,7 +17,7 @@ import numpy as np
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, Rig  # noqa: E402
-from mx import gauss, qconj, qmul, qrot, rotvec, unit, wrap, yaw_of  # noqa: E402
+from mx import gauss, qconj, qmul, qrot, rotvec, segdist, unit, wrap, yaw_of  # noqa: E402
 from retarget import joints  # noqa: E402
 
 Z_ON, V_ON, BOTH = 0.035, 2.4, 0.008
@@ -65,18 +65,6 @@ def foot_stances(heel, ball, fps):
         dr = float(np.linalg.norm(c.max(0) - c.min(0)))
         out.append((a, b, dr, float(sp[a2:b2].mean()), float(np.percentile(sp[a2:b2], 90)), float(z[a:b].min())))
     return out, sp, on
-
-
-def segdist(p1, q1, p2, q2):
-    """distance between segments p1q1 and p2q2 (vectorised over frames)"""
-    d1, d2, r = q1 - p1, q2 - p2, p1 - p2
-    a, e, f = (d1 * d1).sum(-1), (d2 * d2).sum(-1), (d2 * r).sum(-1)
-    c, b = (d1 * r).sum(-1), (d1 * d2).sum(-1)
-    den = np.maximum(a * e - b * b, 1e-9)
-    s = np.clip((b * f - c * e) / den, 0, 1)
-    t = np.clip((b * s + f) / np.maximum(e, 1e-9), 0, 1)
-    s = np.clip((b * t - c) / np.maximum(a, 1e-9), 0, 1)
-    return np.linalg.norm(p1 + d1 * s[..., None] - p2 - d2 * t[..., None], axis=-1)
 
 
 def flex(qp, qc_, axis=(1.0, 0, 0)):
@@ -238,16 +226,14 @@ def play_metrics(A):
     for m in P.values():
         m.pop('_leg', None)
     # ball in the hands
-    pd = []
-    for f0, h in A.ball.holder_rle:
-        pass
-    tot['palm_ball_p90'] = ball_hand(A)
+    tot['palm_ball_p90'], tot['palm_in_ball'] = ball_hand(A)
     return {'play': A.play, 'engine': A.engine, 'total': tot, 'players': P}
 
 
 def ball_hand(A):
-    """distance palm - ball centre of the nearest hand over the frames in which somebody holds the ball (p90, metres)"""
-    out = []
+    """distance palm - ball centre of the nearest hand over the frames in which somebody holds the ball (p90, metres), and the
+    number of frames in which a palm is inside the ball (closer to its centre than the radius)"""
+    out, inside = [], 0
     n = A.n
     r = A.ball.holder_rle
     for k, (f0, h) in enumerate(r):
@@ -258,12 +244,13 @@ def ball_hand(A):
         d = np.minimum(np.linalg.norm(J['palmL'] - A.ball.pos, axis=1), np.linalg.norm(J['palmR'] - A.ball.pos, axis=1))
         up = A.ball.pos[:, 2] > 0.75
         out.append(d[f0:f1][up[f0:f1]])
-    return float(np.percentile(np.concatenate(out), 90)) if out and sum(map(len, out)) else None
+        inside += int((d[f0:f1] < 0.120).sum())
+    return (float(np.percentile(np.concatenate(out), 90)) if out and sum(map(len, out)) else None), inside
 
 
 ROWS = [('stances', '%d'), ('drift_mean', '%.4f'), ('drift_max', '%.3f'), ('slides2', '%d'), ('slides4', '%d'), ('plant_speed', '%.3f'), ('plant_p90', '%.3f'), ('pen_max', '%.3f'), ('pen_frames', '%d'), ('knee_locked', '%d'),
         ('limit_frames', '%d'), ('feet_cross', '%d'), ('shins_cross', '%d'), ('arm_trunk', '%d'), ('pelvis_acc_p99', '%.1f'), ('pelvis_acc_max', '%.0f'), ('pops', '%d'), ('bone_pops', '%d'), ('ang_vel_max', '%.0f'),
-        ('arm_amp', '%.3f'), ('arm_phase', '%.2f'), ('counter_rot', '%.2f'), ('counter_amp', '%.1f'), ('bob', '%.3f'), ('cadence', '%.2f'), ('speed_mv', '%.2f'), ('frozen_s', '%.1f'), ('still_s', '%.1f'), ('wrist_jerk', '%.0f'), ('in_step', '%.2f'), ('palm_ball_p90', '%.3f')]
+        ('arm_amp', '%.3f'), ('arm_phase', '%.2f'), ('counter_rot', '%.2f'), ('counter_amp', '%.1f'), ('bob', '%.3f'), ('cadence', '%.2f'), ('speed_mv', '%.2f'), ('frozen_s', '%.1f'), ('still_s', '%.1f'), ('wrist_jerk', '%.0f'), ('in_step', '%.2f'), ('palm_ball_p90', '%.3f'), ('palm_in_ball', '%d')]
 
 
 def main():

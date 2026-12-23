@@ -136,3 +136,15 @@ def gauss(x, sig):
 def smooth01(x):
     x = np.clip(x, 0, 1)
     return x * x * x * (x * (6 * x - 15) + 10)
+
+
+def segdist(p1, q1, p2, q2):
+    """distance between segments p1q1 and p2q2 (vectorised over frames)"""
+    d1, d2, r = q1 - p1, q2 - p2, p1 - p2
+    a, e, f = (d1 * d1).sum(-1), (d2 * d2).sum(-1), (d2 * r).sum(-1)
+    c, b = (d1 * r).sum(-1), (d1 * d2).sum(-1)
+    den = np.maximum(a * e - b * b, 1e-9)
+    s = np.clip((b * f - c * e) / den, 0, 1)
+    t = np.clip((b * s + f) / np.maximum(e, 1e-9), 0, 1)
+    s = np.clip((b * t - c) / np.maximum(a, 1e-9), 0, 1)
+    return np.linalg.norm(p1 + d1 * s[..., None] - p2 - d2 * t[..., None], axis=-1)
