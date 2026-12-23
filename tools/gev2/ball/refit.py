@@ -762,6 +762,33 @@ class Refit:
         self.contact = np.array([('L' if a else '') + ('R' if b else '') for a, b in zip(contact_all['L'], contact_all['R'])], object)
         self.rep['arms'] = {k: round(v, 3) if isinstance(v, float) else v for k, v in stat.items()}
 
+    def clear_others(self):
+        """hands and forearms of the players who do not have the ball stay off it: a defender's hand comes close, never through it"""
+        A, X, moved = self.A, self.X, {}
+        for pid in A.players:
+            near = np.linalg.norm(A.players[pid].hips[:, :2] - X[:, :2], axis=1) < 1.25
+            free = near & (self.owner != pid)
+            if not free.any():
+                continue
+            for s in 'LR':
+                for _ in range(3):
+                    need, way = np.zeros(self.n), np.zeros((self.n, 3))
+                    for name, a, b, rad in capsules(A, pid):
+                        if name in ('forearm' + s, 'hand' + s, 'upperarm' + s):
+                            g, q = seg_dist(X, a, b)
+                            x = np.maximum(0, rad + R + 0.012 - g) * free
+                            m = x > need
+                            need, way = np.where(m, x, need), np.where(m[:, None], norm(q - X), way)
+                    if need.max() < 0.008:
+                        break
+                    moved[f'{pid}.{s}'] = max(moved.get(f'{pid}.{s}', 0.0), float(need.max()))
+                    amp = np.maximum(gsm(dilate(need, 5)[:, None], 2.5)[:, 0], need)
+                    h = hands(A, pid)[s]
+                    arm_ik(A, pid, s, h.palm + norm(gsm(way, 2.5)) * amp[:, None] * 1.5, h.n, smooth(amp / 0.01), cw=np.zeros(self.n))
+            refresh_arm_morphs(A, pid)
+        if moved:
+            self.rep['hands_off_the_ball'] = {k: round(v, 3) for k, v in moved.items()}
+
     def spin(self):
         """ball orientation: spin set by the release / the floor, carried by the holder's turning while held"""
         om = self.om.copy()
@@ -785,6 +812,7 @@ class Refit:
         self.build()
         if self.arms:
             self.fit_arms()
+            self.clear_others()
         else:
             self.contact = np.array([x.replace('auto', '') for x in self.touch], object)
         A = self.A

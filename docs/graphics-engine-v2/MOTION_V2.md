@@ -16,14 +16,24 @@ sequence of REAL movement for every player and adapts it to the authored tactics
 | Foot lock | `engine.py` `footlock` | one anchor per stance, heel / flat / toe-off about the right point, a foot left behind is released (the pelvis is not dragged down), a step happens when the captured foot travels, feet and shins kept apart, two-bone leg IK |
 | Layers | `layers.py` | V3.3 arms where the ball decides (section 4), palm IK, look-at, elbow and flip repair, corrective morphs, cloth |
 | Compiler | `compile.py` | command line, tags per frame (`slide:L`, `run`, `dribble`, `v33:shot`...), JSON report per player: path error, clips used, V3.3 windows |
+| Plan | `plan.py` | before the search: who reacts to a shot, landing space, screeners 0.2 s earlier, distance at a screen (section 6) |
+| Behaviour | `behave.py` | contests, dribble stance, screens, pass, catch, follow-through, layup knee, eyes, on top of the captured bodies (section 6) |
+| Hands | `handpose.py` | the `grip / open / flick / fist` channel of `CONTRACTS.md` 1b, from the ball states |
+| Pictures | `meshstrip.py` | before / after sheets of the skinned A4 mesh with numpy and PIL: poses and contacts, not the look of the engine |
+| Basketball judge | `behaviour.py` | contests, finish, stance, screens, overlaps for ANY `e2a.anim/v1` file |
 | Detector | `slide.py` | foot sliding, floor penetration, pops, joint limits, intersections, naturalness, for ANY `e2a.anim/v1` file. Labels in the file are not trusted |
 
 ## 2. Commands
 ```
+python3 tools/gev2/bodies.py <play ids> | --all [--out DIR] [--jobs 3]   # everything: bake, bodies, ball, hands, judges (about 40 s for the ten plays)
+python3 tools/gev2/motion/behaviour.py x.anim.json [--play P.json] [--json out.json]     # basketball judge
+python3 tools/gev2/motion/meshstrip.py before.anim.json after.anim.json --who O2,X2 --times 4.05,4.25,4.40 --labels BEFORE,AFTER --out s.jpg
+                                                                      # the real athlete mesh WITHOUT a browser or the render lock, 0.2 s per cell
 python3 tools/gev2/motion/library.py build <cmu-mocap/data>          # once, offline (9 s); the BVH never enters the repository
 python3 tools/gev2/motion/compile.py --play template/tactical/plays/X.json --base X.v33.anim.json --out X.m2.anim.json --report X.m2.report.json
 python3 tools/gev2/motion/slide.py X.v33.anim.json X.m2.anim.json [--per-player] [--pops] [--json out.json]
 python3 -m pytest -q tools/tests/test_gev2_motion.py                  # 23 tests; the compiler tests need a V3.3 bake (GEV2_ANIM=<file>)
+GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 20 tests of section 6 on the finished files of the ten plays
 ```
 Needs numpy and scipy. Same input, same bytes (tested). Compile time on the shared 4-core machine: 4 to 10 s (up to 33 s while other jobs ran) per play.
 
@@ -132,22 +142,106 @@ Strips V3.3 above, M2 below: `/tmp/gev2/out/motion/cmp_attack.jpg`, `cmp_defence
 Judged by eye: weight goes into the first step and out of the stop, the off arm is alive, five defenders are five different people.
 V3.3 repeats one raised elbow and stiff legs.
 
-## 6. Known defects of M2
-- Finger poses are synthetic (the capture has no fingers).
-- Screens inside the authored window. A set screener now keeps both feet down: spain O2 stands still from 1.92 to 5.00 s, hammer O4 from
-  1.95 to 3.22 s. The last foot still lands 0.20 to 0.22 s AFTER the authored start of the screen, and hammer O4 leaves 0.18 s early;
-  V3.3 has no step there. When the play itself moves the screener (zo O2, O4, O5) both engines step.
-  Median distance between the ankles, V3.3 / M2: spain O2 0.30 / 0.63 m, spain O5 0.65 / 0.48, hammer O4 0.63 / 0.59, zo O2 0.29 / 0.62,
-  zo O4 0.30 / 0.67, zo O5 0.32 / 0.57.
-- lab X3, about 3.9 to 4.6 s: the left elbow stays high (V3.3 contest arm). lab X2 and X3 run partly in step (0.64).
-- Off-ball defenders with the ball more than 90 degrees from the chest, share of the time they stand, V3.3 / M2: hammer 0.54 / 0.32 (X5 still
-  0.88 of his time, X3 0.42), spain 0.11 / 0.03, the rest 0.02 or less. The head turns towards the ball.
-- Arm snaps that come from the V3.3 hands: e2al9 O2 3.65 s, zo O3 6.05 s, zo O1 2.25 s, gev2-zone23 O5 4.27 s, gev2-spain O5 4.98 s.
-- The ball of zo-main jumps at 2.23 to 2.25 s (about 30 m/s). It is already in the V3.3 bake.
-- No contact between bodies: a defender does not feel the screen, a dribbler does not bump.
+## 6. Basketball behaviour (wave 2: `plan.py`, `behave.py`, `handpose.py`, `behaviour.py`)
+The captured bodies move like people but do not know the game. This layer adds what a coach looks for. Everything is decided from
+distances, speeds and events of the play, never per play; the authored basketball (who, when, which shot) stays.
 
-## 7. Next
-1. Real jump shots and layups from 124_05, 124_06, 06_14, 06_15, warped to the authored release point.
+| situation | what the bodies do now |
+|---|---|
+| Shot | the two nearest defenders within 2.3 m (three at a layup) react: a man closer than 1.0 m, or 1.9 m when he is not running, jumps straight up: both feet push, 27 cm, highest 0.10 s after the release, both feet land under him, knees give. A running man closes out with a high hand and stays on the floor. The nearest man at the rim goes up with both arms. Helpers within 4.8 m show a hand |
+| Landing space | 0.98 m of room for a shooter, 0.84 to 1.14 m for a finisher (more in front of him), 0.96 m between two defenders at a finish |
+| Shooter | arm stays up 0.55 s, wrist broken down within 0.12 s, the guide hand comes down first. Layup: the knee on the ball side goes up while that foot is in the air |
+| Handler below 1.2 m/s | hips at 0.81 to 0.84 of standing, chest over them, feet 0.40 m or more, ball beside the hip (not where his own leg passes), the free forearm guards it |
+| Pass and catch | a standing passer turns his trunk to the receiver, steps 0.20 m (the foot lands 0.05 s AFTER the release, before it the judge calls a travel) and his arms stay on the line of the pass. The receiver shows both palms from 0.6 s before the catch |
+| Screen | the screener arrives 0.2 s earlier and holds one captured moment: both feet down, wide, hips at 0.87 of standing, fists. The defender keeps off his legs until half a second before the contact, then slows down, turns side-on, reaches round him and goes round, not through. The screener turns out of the screen when that man has turned away, at 200 deg/s |
+| Waiting | weight shift and breathing for everybody who stands; a swinging leg passes beside the standing one; free arms that snapped are spread over 0.2 s |
+| Eyes | handler: rim and next receiver; attackers: ball; defenders off the ball: ball and man in turn; everybody: a shot. The head stays within 85 deg of the chest and turns below 620 deg/s |
+
+### Judges, before / after (`bodies.py --all`; before = the state at the start of wave 2)
+| before / after | gev2-spain | gev2-hammer | gev2-zone23 | gev2-iso | gev2-rotation | spain-a | hammer-a | zo | e2al9 | lab-lm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| slides over 2 cm | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| largest drift (m) | 0.010 / 0.010 | 0.010 / 0.012 | 0.008 / 0.018 | 0.010 / 0.010 | 0.010 / 0.010 | 0.008 / 0.010 | 0.008 / 0.005 | 0.010 / 0.009 | 0.009 / 0.020 | 0.009 / 0.010 |
+| pelvis pops | 0 / 0 | 0 / 0 | 1 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| pelvis acceleration, max (m/s2) | 52 / 52 | 49 / 50 | 60 / 52 | 43 / 44 | 37 / 37 | 43 / 44 | 55 / 55 | 52 / 52 | 56 / 56 | 35 / 35 |
+| fast bones (frames) | 11 / 7 | 1 / 1 | 5 / 4 | 2 / 3 | 3 / 2 | 2 / 4 | 3 / 3 | 12 / 8 | 4 / 4 | 6 / 3 |
+| fastest bone (deg/s) | 2253 / 1961 | 1709 / 1709 | 2296 / 1993 | 1843 / 1879 | 3021 / 2035 | 1777 / 1966 | 1760 / 1760 | 2509 / 2509 | 2042 / 2042 | 2307 / 1938 |
+| feet / shins crossing (frames) | 4+4 / 3+0 | 4+3 / 0+0 | 15+16 / 7+6 | 8+5 / 6+0 | 9+8 / 7+0 | 0+3 / 0+1 | 5+1 / 0+0 | 0+0 / 0+0 | 0+0 / 0+0 | 1+6 / 0+0 |
+| joint limits, arm in trunk (frames) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| frozen (player-seconds) | 1.2 / 0.0 | 2.3 / 0.0 | 1.5 / 0.1 | 3.1 / 0.5 | 1.0 / 0.0 | 1.8 / 0.1 | 1.0 / 0.0 | 0.5 / 0.0 | 1.2 / 0.1 | 2.3 / 0.3 |
+| ball errors / warnings | 1-1 / 0-1 | 0-1 / 0-1 | 1-2 / 0-2 | 0-0 / 0-0 | 0-1 / 0-1 | 0-1 / 0-1 | 0-0 / 0-0 | 0-1 / 0-1 | 1-1 / 1-1 | 0-1 / 0-1 |
+| bodies inside each other (frames) | 89 / 0 | 0 / 0 | 62 / 0 | 14 / 0 | 0 / 0 | 11 / 0 | 0 / 0 | 0 / 11 | 0 / 0 | 0 / 0 |
+| error to the planned path, max (m) | 0.10 / 0.11 | 0.11 / 0.11 | 0.12 / 0.19 | 0.19 / 0.19 | 0.12 / 0.12 | 0.13 / 0.11 | 0.12 / 0.14 | 0.12 / 0.12 | 0.12 / 0.13 | 0.10 / 0.10 |
+| planned path moved from the authored one, max (m) | 1.07 | 0.50 | 0.50 | 0.74 | 0.20 | 0.58 | 0.76 | 0.39 | 0.02 | 0.20 |
+Read with care: the path error is measured against the PLANNED track (landing space, earlier screeners); the last line says how far that track is
+from the authored one. The largest one, 1.07 m, is spain X3 in the second after the release, when he lands beside the shooter and not on him.
+
+### Basketball judge, before / after (`behaviour.py`)
+| what | before | after |
+|---|---|---|
+| highest hand of a defender within 2 m at the release, against his shoulder (8 contests) | -0.41 to -0.14 m | +0.51 to +0.55 m |
+| smallest gap between his body and the shooter (0.2 s before to 0.6 s after) | -0.10 to 0.85 m | 0.24 to 0.91 m |
+| hips of the probing handler, share of standing (12 stances) | 0.84 to 0.91 | 0.81 to 0.84 |
+| his ankles apart | 0.24 to 0.77 m | 0.40 to 0.77 m |
+| last foot of a screener down, against the authored start (9 screens) | -0.18 to +0.18 s | -0.29 to +0.18 s; before the contact by 0.41 s or more in all seven with a contact |
+| hips of a set screener, share of standing | 0.89 to 0.95 | 0.87 |
+| knee below the hip at the release of a layup (5 layups) | 0.26 to 0.45 m | 0.09 to 0.17 m |
+| wrist of the shooter over his shoulder 0.45 s after the release (9 shots) | -0.01 to +0.32 m | +0.46 to +0.54 m |
+| landing of the shooter: lowest hips, deepest knee | 0.81 of standing, 75 to 80 deg | the same (it was soft already) |
+
+### Twelve plays that were not used while building (same command, new code against the code before wave 2)
+| old / new | slides | frozen (player-s) | fast bones | fastest (deg/s) | pelvis pops | limits + arm in trunk | crossing feet + shins | ball errors | bodies inside (frames) | lowest contest hand (m) | handler hips |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tri3-help | 0 / 0 | 2.9 / 0.8 | 6 / 2 | 2383 / 1971 | 0 / 0 | 0 / 0 | 15 / 2 | 1 / 1 | 5 / 4 | -0.24 / +0.52 | 0.90 / 0.82 |
+| tsz-cut | 1 / 0 | 0.9 / 0.5 | 2 / 0 | 2318 / 1499 | 0 / 0 | 0 / 0 | 2 / 3 | 1 / 1 | 6 / 0 | -0.46 / +0.53 | 0.85 0.87 / 0.83 0.83 |
+| twirl2-help | 0 / 0 | 0.2 / 0.4 | 5 / 4 | 1928 / 2036 | 0 / 0 | 1 / 5 | 9 / 2 | 0 / 0 | 0 / 0 | - / - | 0.88 / 0.82 |
+| v4-horns-twist | 0 / 0 | 2.1 / 0.7 | 10 / 9 | 2865 / 2166 | 1 / 1 | 2 / 7 | 4 / 1 | 1 / 2 | 9 / 10 | - / - | 0.92 / 0.83 |
+| veer-stay | 0 / 0 | 0.0 / 0.0 | 13 / 10 | 2349 / 2392 | 0 / 0 | 0 / 0 | 26 / 14 | 2 / 2 | 0 / 0 | -0.25 / +0.48 | 0.90 / 0.83 |
+| xout2 | 0 / 0 | 1.2 / 0.1 | 10 / 3 | 2805 / 2959 | 0 / 0 | 7 / 7 | 4 / 1 | 3 / 2 | 5 / 0 | - / - | 0.90 / 0.82 |
+| z131x-traps | 0 / 0 | 5.7 / 1.3 | 2 / 3 | 2084 / 2084 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | - / - | 0.90 / 0.82 |
+| z23-main | 0 / 0 | 8.4 / 0.6 | 18 / 13 | 3753 / 2258 | 0 / 0 | 8 / 5 | 11 / 5 | 1 / 1 | 0 / 0 | - / - | - / - |
+| zb212-inside | 0 / 0 | 0.5 / 0.1 | 12 / 6 | 3371 / 2534 | 0 / 0 | 0 / 2 | 5 / 4 | 5 / 5 | 0 / 0 | -0.50 / +0.53 | - / - |
+| zerocut3-a-layup | 0 / 0 | 0.7 / 0.2 | 0 / 0 | 1681 / 1681 | 2 / 2 | 0 / 0 | 10 / 3 | 1 / 1 | 0 / 0 | - / - | - / - |
+| zone131-a-corner-trap | 0 / 0 | 3.0 / 0.4 | 3 / 1 | 2118 / 2118 | 0 / 0 | 0 / 0 | 11 / 7 | 0 / 1 | 0 / 0 | - / - | - / - |
+| zone32d-c-shot-boxout | 0 / 0 | 0.2 / 0.0 | 1 / 2 | 2510 / 2510 | 0 / 0 | 0 / 3 | 0 / 0 | 0 / 0 | 0 / 0 | -0.24 / +0.52 | - / - |
+
+Better or equal in most cells. Worse: v4-horns-twist (one ball error more: 10 cm into his own thigh at 1.92 s; an arm in the trunk for 7 frames
+against 2), twirl2-help, zone32d and zb212 (joint limits for 5, 3 and 2 frames), zone131 (O2 puts his pivot foot down 0.25 m away: TRAVEL).
+
+Nine further plays (blindpig2-a-layup, e2al12-c9-nobox, e2al3-g1, e2al4-blitz-split, e2al7-mid-short, fbcv-v4t-a, iq01-open-player, pfh-keep,
+stkr-roll) ran without a crash: every contest +0.53 m or more, no slide over 2 cm. Ball errors: none in five of them, old / new 1 / 1, 4 / 3, 12 / 2 and
+2 / 4 (pfh-keep: a pass 0.33 s after the start leaves 13 cm beside the palm) in the other four.
+
+### Tried and rejected
+- Second arm of a contest out to the side: reaches into the shooter. Hands that rise in front of the body: push a finisher. They rise beside it.
+- The arm of a screened defender "feeling" the screener with the hand: it ends behind his own back. He now tucks it in.
+- Blending a hand in a straight line from one pose to another: passes through the chest and snaps. `reach` goes over a point beside the shoulder.
+- An earlier screener by moving only his path: the captured step lands even later. He needs the held moment.
+- Holding the screener until the authored end of the screen: his pelvis snaps at 1300 deg/s when he is let go. He leaves with the screened man.
+- Arms of the screened defender at shoulder height with the elbows out: looks like a bird. Hands now at the ribs, elbows down.
+- Hands ready for a passer behind the back (arm through the trunk) and before the V3.3 catch arms (up, down, up).
+- Step of the passer landing before the release: travel. Forcing the pivot foot of a standing holder: the foot lock lets it go, the captured body steps.
+- A screener whose pelvis stops in one frame (90 to 121 m/s2 in two unseen plays): `soft_stop` gives him a few frames.
+- The ball of the handler always beside his hip: 5 and 11 cm through his own thighs in one unseen play (v4-horns-twist). The pull is off where
+  his leg passes: the first of the two is gone, the second is still there.
+- 1.04 m of room for a shooter: one 2.9 cm slide (gev2-iso X4). 0.98 m is the most the ten plays allow.
+
+## 7. Known defects of M2
+- No dunk: it is solved as a layup (body and ball). The hand of a layup is the one of V3.3, not chosen as the hand away from the defender: among
+  the layups with a defender within 1.2 m it is on his side in one (zb212-inside), away from him or in line in the other three.
+- A screen set late by the play itself: zo O4 lands his last foot 0.18 s after the authored start (0.48 s before the contact), because his track still
+  moves; spain-a O5 moves 0.39 m while he "stands".
+- The screened defender is held up, but no force passes between the bodies: the smallest gap to the screener is -2 to 35 cm in the seven screens
+  he runs into (`behaviour.py`, trunk, head and legs as capsules).
+- zo O5 and X4: thigh 4 cm inside thigh for 0.18 s when the screener arrives. zone23: 13 frames in 8.4 s with feet or shins of the same player crossing.
+- tri3-help: the guide hand of the shooter touches the head of the close-out man 0.4 s after the release.
+- A travel that the play asks for stays: e2al9 O2 at 0.0 s (two captured steps before the first dribble).
+- Fingers: the mesh of this wave shows them only when the athlete GLB has the morph targets of `CONTRACTS.md` 1b.
+- lab X3, about 3.9 to 4.6 s: the left elbow stays high (V3.3 contest arm). lab X2 and X3 run partly in step (0.64).
+- Fast arms that remain come from V3.3 hands on the ball: about 2000 deg/s in overhead passes, 2509 in zo-main (dribble).
+
+## 8. Next
+1. Real jump shots and layups from 124_05, 124_06, 06_14, 06_15, warped to the authored release point; a two-hand dunk with its own ball path.
 2. More capture of screens, box-outs and close-outs (the CMU set has almost none).
-3. Contact on the screen: hip and forearm targets for screener and defender.
-4. Refit the ball to the new hands (ball module), then drop the V3.3 dribbling arm.
+3. Layup hand from the position of the nearest defender (ball path, arms and footwork together).
+4. Play generator: screeners who are still 0.3 s before the contact, layups of 0.50 s or more.

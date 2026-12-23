@@ -113,6 +113,31 @@ def despike(qc, thr=1500.0, fps=60, sigma=3.0):
     return qc
 
 
+def soften_arms(qc, busy, thr=1150.0, sigma=4.5, fps=60):
+    """a free arm that snaps (blends between far apart poses) takes about 0.2 s for the same way. busy (n, 2) = 1 while the hand is on the ball: untouched"""
+    qc = qc.copy()
+    n = len(qc)
+    cont = lambda r: r * np.cumprod(np.concatenate([[1.0], np.where((r[1:] * r[:-1]).sum(-1) < 0, -1.0, 1.0)]))[:, None]
+    for k, s in enumerate('LR'):
+        chain = [IX['chest'], IX[f'upperarm.{s}'], IX[f'forearm.{s}'], IX[f'hand.{s}']]
+        free = 1 - np.clip(gauss(np.convolve(np.pad(busy[:, k] > 0.02, 8, 'edge'), np.ones(17), 'same')[8:-8, None].clip(0, 1), 2.0)[:, 0] * 1.02, 0, 1)
+        fing = {b: qmul(qconj(qc[:, chain[3]]), qc[:, IX[f'{b}.{s}']]) for b in ('fingers1', 'fingers2', 'thumb')}
+        for _ in range(3):
+            loc = [cont(qmul(qconj(qc[:, a]), qc[:, b])) for a, b in zip(chain, chain[1:])]
+            v = np.max([np.degrees(np.linalg.norm(rotvec(qmul(r[1:], qconj(r[:-1]))), axis=-1)) * fps for r in loc], 0)
+            bad = np.zeros(n); bad[1:] = v > thr
+            if not (bad * free > 0.5).any():
+                break
+            m = np.clip(gauss(np.convolve(np.pad(bad, 7), np.ones(15), 'same')[7:-7, None].clip(0, 1), 3.0)[:, 0] * 1.1, 0, 1) * free
+            q = qc[:, chain[0]]
+            for r, b in zip(loc, chain[1:]):
+                q = qmul(q, _mix(qnorm(r), qnorm(gauss(r, sigma)), m))
+                qc[:, b] = q
+            for b, r in fing.items():
+                qc[:, IX[f'{b}.{s}']] = qmul(q, r)
+    return qc
+
+
 def calm_elbows(rig, qc, hips, sc, thr=1500.0, fps=60):
     """an elbow that swings round the shoulder-wrist line within a few frames gets a smooth swivel; shoulder, wrist and hand stay where they are"""
     n = len(qc)
@@ -304,6 +329,11 @@ def look_at(qc, hips, P, target, w=0.8, lim=np.radians(62), pitch=True):
     hy = np.unwrap(yaw_of(qc[:, hd]))
     cur = wrap(hy - cy)
     dl = gauss(((rel - cur) * w)[:, None], 5)[:, 0]
+    # a glance takes its time: where the face would turn faster than about 400 degrees a second (trunk and neck in the same direction) it is spread out
+    y2 = hy + dl
+    v = np.degrees(np.abs(np.gradient(gauss(y2[:, None], 1.5)[:, 0]))) * 60
+    k = gauss(np.max(np.stack([np.roll(np.pad(np.clip((v - 330) / 200, 0, 1), 9), i)[9:-9] for i in range(-9, 10)]), 0)[:, None], 6)[:, 0]
+    dl = dl + (gauss(y2[:, None], 11)[:, 0] - y2) * k
     qc[:, nk] = qmul(qz(dl * 0.45), qc[:, nk])
     qc[:, hd] = qmul(qz(dl), qc[:, hd])
     if pitch:

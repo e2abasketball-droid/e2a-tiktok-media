@@ -71,7 +71,9 @@ Exactly one state per frame. Owner only in the states marked with *.
 5. Arms: two-bone IK of the arms that touch the ball. The palm turns to the ball by forearm rotation inside the human range (-20 to
    200 deg from supine) and a wrist swing; one-frame arm jumps of the baked motion are spread; hands stay out of the own head and trunk
    (fingers that would cross the face turn about the palm normal). At a catch ball and hands go on with half of the closing speed.
-6. Writes `ball.pos`, `.spin`, `.holder`, `.flight`, `.state` and `extra.ball`:
+6. Hands, forearms and upper arms of everybody WITHOUT the ball stay 1.2 cm off it (`clear_others`): a contest or a reaching hand comes
+   close, never through the ball. The report lists who was moved and how far (`hands_off_the_ball`).
+7. Writes `ball.pos`, `.spin`, `.holder`, `.flight`, `.state` and `extra.ball`:
    `events` [{k: bounce release catch make board rim floor body, t, who, p, v}], `touch` (which hand), `retimed`, `net` {t, v}.
 
 ## 6. The judge
@@ -145,6 +147,13 @@ e2al12-c6-shot 4/3 -> 2/1, e2al2-m-nobox 5/2 -> 2/2, e2al41-dho 13/9 -> 2/0, pis
 
 Proposal for new plays: layups from in front of the ring 0.50-0.55 s, from beside it off the glass, 1.12 s or more for a mid-range shot.
 
+### What the bodies do for the ball (wave 2)
+- A probing handler (below 1.2 m/s) sits lower, so his dribble is lower too, and the ball stays beside his hip (0.39 to 0.54 m from the pelvis,
+  measured by `motion/behaviour.py`) except where his own leg passes. A change of hands stays in front of him.
+- The shooting arm stays up for 0.55 s after the release and the wrist breaks down: the hand no longer stops dead in the frame after the shot.
+- `motion/handpose.py` runs after the refit and reads `ball.state`: `grip` on the ball, `open` for a receiver, a contest and after a pass,
+  `flick` after a shot, `fist` for a screener and a sprint (`CONTRACTS.md` 1b).
+
 ## 9. Using it in the renderer
 Position, spin and net are read per frame, in any order:
 `const ev = anim.extra.ball.events; const r = netResponse(t, ballPosAt(t), ev); const p = netPoint(row, strand, t, r);` (play space, metres;
@@ -152,10 +161,12 @@ three.js = x, z, -y). `r.rim` moves the ring. `ball.spin` is a world quaternion 
 the authored `t1`: use `extra.ball.retimed` for cuts that wait for the ball to go in.
 
 ## 10. Known defects
+- After wave 2 (bodies of `MOTION_V2.md` section 6, `python3 tools/gev2/bodies.py --all`) the ten benchmark plays have 1 ERROR, the travel of
+  e2al9 O2 at 0.0 s, against 3 before (gone: spain and zone23). See the table there for the twelve plays that were not used while building.
 - The wrist correction is above the 8 cm guide where a dribble had to leave the legs or where the baked hands were far from the ball
   (table above; up to 31 cm in three of the extra plays). It is smooth, but the elbow can look high for 2 or 3 frames.
-- The shooting hand stops in one frame after the release (hammer O2, 3.10 s: from 5.4 to 0.3 m/s), as in the baked motion: the arm is already
-  straight there, so there is no follow-through.
+- The refit alone leaves the shooting hand dead in one frame after the release (hammer O2, 3.10 s: from 5.4 to 0.3 m/s), as in the baked
+  motion. The follow-through comes from `motion/behave.py`, so a V3.3 bake that only went through the refit still has none.
 - zo-main O3, 6.03 s and spain O5, 3.10 s: one frame each with a hand turn of 30 and 26 deg.
 - Fingers follow the ball only with a simple curl; the dribbling hand looks a little like a claw in the close-ups.
 - Dunks are not modelled: a `dunk` is solved as a layup off the glass (bhbs, 8.29 s: ball 6.8 cm into the ring, 0.3 s later than authored).
@@ -166,7 +177,6 @@ the authored `t1`: use `extra.ball.retimed` for cuts that wait for the ball to g
 - Players who overlap in the bake keep the ball inside the other body (e2al2-m-nobox, 3.72 s: 14.8 cm into the thigh of X3, 15.0 before);
   a dribble beside a defender's hand can touch it (pistol-a-under-ss, 0.65 s: 5.2 cm).
 - The judge measures the body with capsules, not with the skinned mesh. No air in the flights (see section 4).
-- Strips and numbers were reviewed; no 3D render of the refitted files has been reviewed yet.
 
 ## 11. Next
 1. Bake layup times of 0.50 s or more in the play generator, so that nothing has to be retimed (validator rule: ring clearance).

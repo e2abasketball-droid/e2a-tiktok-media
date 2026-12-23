@@ -287,13 +287,17 @@ def alive(qc, hips, speed, sc, seed, gate, fps=60):
     y = yaw_of(qc[:, 0])
     fw, lf = np.stack([np.cos(y), np.sin(y)], -1), np.stack([-np.sin(y), np.cos(y)], -1)
     hips, qc = hips.copy(), qc.copy()
-    hips[:, :2] += sc * w[:, None] * (0.024 * s[0][:, None] * lf + 0.012 * s[1][:, None] * fw)
+    hips[:, :2] += sc * w[:, None] * (0.032 * s[0][:, None] * lf + 0.017 * s[1][:, None] * fw)
     hips[:, 2] -= sc * w * 0.008 * (1 + s[1]) * 0.5
     left = np.concatenate([lf, np.zeros((n, 1))], 1)
     q = qmul(qz(np.radians(2.2) * s[3] * w), axang(left, np.radians(1.3) * s[2] * w))
     for i, b in enumerate(BONES):
         if b.split('.')[0] in ('chest', 'neck', 'head', 'clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):
             qc[:, i] = qmul(q, qc[:, i])
+    for k, x in enumerate('LR'):                                       # the forearms are never still either, each in its own time
+        e = axang(left, np.radians(4.0) * np.sin(2 * np.pi * f[2 + k] * 1.4 * t + p[k] + 1.3) * w)
+        for b in ('forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):
+            qc[:, IX[f'{b}.{x}']] = qmul(e, qc[:, IX[f'{b}.{x}']])
     return qc, hips
 
 
@@ -316,8 +320,8 @@ def straighten(qc, lim, k=0.65):
     return qc
 
 
-def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, return_dbg=False):
-    """returns corrected qc, hips and the feet track (n, 2, 4)"""
+def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, iters=2, return_dbg=False):
+    """returns corrected qc, hips and the feet track (n, 2, 4). held: [(gather, release)] of a player who ends a dribble or catches on the run"""
     n = len(qc)
     qc, hips = qc.copy(), hips.copy()
     P = fk(rig, qc, hips, sc)
@@ -328,6 +332,12 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
     balls = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.ball, (n, 3))) for F in FS]
     heels = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.heel, (n, 3))) for F in FS]
     plan = stance_plan(con, balls, [np.minimum(b[:, 2], h[:, 2]) for b, h in zip(balls, heels)], n)
+    for g, r in held:                         # two steps after the gather: a third foot that would land just before the ball is gone lands after it
+        late = sorted((b, i, j) for i in range(2) for j, (b, e) in enumerate(plan[i]) if g < b <= r)[2:]
+        for b, i, j in late[::-1]:
+            e = plan[i][j][1]
+            if r + 2 - b <= 14 and e > r + 6:
+                plan[i][j] = (r + 2, e)
     for i, s in enumerate('LR'):
         F = FS[i]
         fi, ti = IX[f'foot.{s}'], IX[f'toe.{s}']
@@ -374,7 +384,7 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
             if widen is not None and widen[k].max() > 0:       # a screener stands wide: anchor moved sideways, away from the other foot
                 o = (balls[1 - i][k, :2]).mean(0)
                 dv = A - o
-                A = A + dv / max(np.linalg.norm(dv), 1e-3) * float(np.clip(0.62 * sc - np.linalg.norm(dv), 0, 0.15)) * float(widen[k].mean())
+                A = A + dv / max(np.linalg.norm(dv), 1e-3) * float(np.clip(0.62 * sc - np.linalg.norm(dv), 0, 0.15)) * float(np.percentile(widen[k], 80))
             A = A + np.broadcast_to(shift, 3)[:2]
             y0 = (yaw[k] * w).sum() / w.sum()
             yy = y0 + shrink(yaw[k] - y0, np.radians(14))
