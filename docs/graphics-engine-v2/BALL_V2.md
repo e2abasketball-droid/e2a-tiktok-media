@@ -123,7 +123,7 @@ The remaining error of e2al9-iso is a travel of the baked feet: pick-up 2.75 s, 
 
 The 25 cm of zo-main are at 2.27 s, where the baked arm itself jumps (24 m/s in one frame); 18 % of its contact frames are above 8 cm.
 
-With the improved body motion `m2` as input (files of 23 Dec, 01:56 UTC, still being changed by the motion engine): 10/4 -> 0/1,
+With the improved body motion `m2` as input (files of 23 Dec, 02:01 UTC, still being changed by the motion engine): 10/4 -> 0/1,
 8/3 -> 0/0, 20/12 -> 0/1, 11/4 -> 1/1, 6/6 -> 0/0. The one error is a travel that the feet of `m2` already have in e2al9-iso.
 
 Fifteen more plays, not tuned one by one (V3.3 bake, errors / warnings):
