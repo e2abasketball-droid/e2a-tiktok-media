@@ -95,6 +95,8 @@ A painter also knows how far a floor point is from the side of the picture (`c.a
 degrees round it, clear of the ring at every size. A figure the viewer has to read for more than a second does not travel with the players: give `chase` a place (`at`), and look for
 that place with the real camera over the whole life of the figure (`Piece.place` in `tools/gev2/pieces/tactical.py`: no body in front, no foot, way or ring under it, not on the side line, inside the
 picture, right limit 88 % in the lower half because of the app buttons; the worst moment counts, not only the mean).
+A graphic that goes on where another one stops (the disc of `room`, then `chase` with `room: "still"`) takes over between two frames: `out: 0` on the first, `in: 0` on the second, the same
+second half a frame off the grid. A fade out next to a fade in is a blink; two `calm` items that follow each other overlap by their fade (0.3 s), then the hall does not pulse.
 
 ## 6. The director's rules (all tested)
 1. One idea at a time; at most `max` overlays (the idea and the ring of the man with the ball).
