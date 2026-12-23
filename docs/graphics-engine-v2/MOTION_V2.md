@@ -205,7 +205,7 @@ from the authored one. The largest one, 1.07 m, is spain X3 in the second after 
 | zone131-a-corner-trap | 0 / 0 | 3.0 / 0.4 | 3 / 1 | 2118 / 2118 | 0 / 0 | 0 / 0 | 11 / 7 | 0 / 1 | 0 / 0 | - / - | - / - |
 | zone32d-c-shot-boxout | 0 / 0 | 0.2 / 0.0 | 1 / 2 | 2510 / 2510 | 0 / 0 | 0 / 3 | 0 / 0 | 0 / 0 | 0 / 0 | -0.24 / +0.52 | - / - |
 
-Better or equal in most cells. Worse: v4-horns-twist (one ball error more: 8 cm into his own thigh at 1.92 s; an arm in the trunk for 7 frames
+Better or equal in most cells. Worse: v4-horns-twist (one ball error more: 10 cm into his own thigh at 1.92 s; an arm in the trunk for 7 frames
 against 2), twirl2-help, zone32d and zb212 (joint limits for 5, 3 and 2 frames), zone131 (O2 puts his pivot foot down 0.25 m away: TRAVEL).
 
 ### Tried and rejected
@@ -218,16 +218,18 @@ against 2), twirl2-help, zone32d and zb212 (joint limits for 5, 3 and 2 frames),
 - Hands ready for a passer behind the back (arm through the trunk) and before the V3.3 catch arms (up, down, up).
 - Step of the passer landing before the release: travel. Forcing the pivot foot of a standing holder: the foot lock lets it go, the captured body steps.
 - A screener whose pelvis stops in one frame (90 to 121 m/s2 in two unseen plays): `soft_stop` gives him a few frames.
-- The ball of the handler always beside his hip: 8 to 11 cm through his own thigh in one unseen play. The pull is off where his leg passes.
+- The ball of the handler always beside his hip: 5 and 11 cm through his own thighs in one unseen play (v4-horns-twist). The pull is off where
+  his leg passes: the first of the two is gone, the second is still there.
 - 1.04 m of room for a shooter: one 2.9 cm slide (gev2-iso X4). 0.98 m is the most the ten plays allow.
 
 ## 7. Known defects of M2
-- No dunk: it is solved as a layup (body and ball). The hand of a layup is the one of V3.3, not chosen as the hand away from the defender.
+- No dunk: it is solved as a layup (body and ball). The hand of a layup is the one of V3.3, not chosen as the hand away from the defender: among
+  the layups with a defender within 1.2 m it is on his side in one (zb212-inside), away from him or in line in the other three.
 - A screen set late by the play itself: zo O4 lands his last foot 0.18 s after the authored start (0.48 s before the contact), because his track still
   moves; spain-a O5 moves 0.39 m while he "stands".
 - The screened defender is held up, but no force passes between the bodies: the smallest gap to the screener is -2 to 35 cm in the seven screens
   he runs into (`behaviour.py`, trunk, head and legs as capsules).
-- zo O5 and X4: thigh 4 cm inside thigh for 0.18 s when the screener arrives. zone23: 13 frames in 7 s with feet or shins of the same player crossing.
+- zo O5 and X4: thigh 4 cm inside thigh for 0.18 s when the screener arrives. zone23: 13 frames in 8.4 s with feet or shins of the same player crossing.
 - tri3-help: the guide hand of the shooter touches the head of the close-out man 0.4 s after the release.
 - A travel that the play asks for stays: e2al9 O2 at 0.0 s (two captured steps before the first dribble).
 - Fingers: the mesh of this wave shows them only when the athlete GLB has the morph targets of `CONTRACTS.md` 1b.
