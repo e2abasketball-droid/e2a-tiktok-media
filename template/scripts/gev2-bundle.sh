@@ -19,7 +19,12 @@ node --input-type=module -e "
 import {bundle} from '@remotion/bundler';
 import fs from 'node:fs';
 const t = Date.now();
-fs.rmSync('$OUT', {recursive: true, force: true});
-await bundle({entryPoint: process.cwd() + '/src/gev2/entry.tsx', outDir: '$OUT', publicDir: '$PUB', onProgress: () => {}});
+// build beside it and swap: a render that starts meanwhile never finds a half-written bundle
+const tmp = '$OUT.new-' + process.pid, old = '$OUT.old-' + process.pid;
+fs.mkdirSync('$(dirname "$OUT")', {recursive: true});
+await bundle({entryPoint: process.cwd() + '/src/gev2/entry.tsx', outDir: tmp, publicDir: '$PUB', onProgress: () => {}});
+if (fs.existsSync('$OUT')) fs.renameSync('$OUT', old);
+fs.renameSync(tmp, '$OUT');
+fs.rmSync(old, {recursive: true, force: true});
 console.log('bundle', '$OUT', ((Date.now() - t) / 1000).toFixed(1) + 's');
 "
