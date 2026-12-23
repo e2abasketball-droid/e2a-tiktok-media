@@ -186,7 +186,7 @@ Render cost against the first build (limit: +5 %):
 | | First build | Now |
 |---|---|---|
 | Skin, processor time per shaded pixel (`glsl_cost.py e3ebf24~1`) | 90 ns | 71 ns (-22 %, no second glossy coat) |
-| Jersey and shorts, per shaded pixel | 71 ns | 71 ns (+1 %; +1 % from close, with the knit) |
+| Jersey and shorts, per shaded pixel | 71 ns | 71 ns (+1 %; +1.3 and +2.6 % from close in two runs, with the knit) |
 | Triangles per player, LOD0 (`base` to `pivot`) | 22.6 to 25.5 thousand | 23.9 to 26.8 thousand (+5 to 6 %) |
 | Whole frame, ten players, 1080 x 1920, `PRODUCTION`, tactical view, `"profile": true`, best of 3 frames | 3.2 s | 2.0 and 2.1 s |
 
