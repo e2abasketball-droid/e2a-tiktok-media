@@ -48,9 +48,8 @@
  ],
  "look": {"style": "tacticalV21", "kits": "e2a-blanco"},
  "camera": {"profile": "tactical", "seconds": 11},
- "effects": "auto",
+ "effects": [{"effect": "doubleTeam", "event": "double_team-9", "t": [2.7, 3.7]}, {"effect": "openShooter", "event": "open_shooter-20", "t": [5.54, 6.34]}],
  "texts": {
-  "kicker": "Beat the blitz",
   "hook": ["Two on", "the ball"],
   "lines": [
    {"at": "use.shoulder", "text": "Two jump the ball."},
