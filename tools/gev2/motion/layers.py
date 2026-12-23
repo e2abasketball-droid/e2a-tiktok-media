@@ -237,7 +237,7 @@ def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None, pole=None, wpole=N
     return qc, over * w
 
 
-def arms_screen(rig, qc, hips, sc, w):
+def arms_screen(rig, qc, hips, sc, w, tight=False):
     """a legal screen: forearms crossed low in front of the body, elbows close to the ribs, inside the player's own cylinder"""
     if w.max() <= 0:
         return qc
@@ -250,7 +250,8 @@ def arms_screen(rig, qc, hips, sc, w):
         ua, fo, ha = (IX[f'{b}.{s}'] for b in ('upperarm', 'forearm', 'hand'))
         P = fk(rig, qc, hips, sc)
         mid = 0.5 * (P[:, IX['upperarm.L']] + P[:, IX['upperarm.R']])
-        tgt = mid + sc * ((0.27 if s == 'R' else 0.22) * fw - sg * 0.035 * lf + np.array([0, 0, -0.44 if s == 'R' else -0.47]))
+        far = (0.13 if s == 'R' else 0.09) if tight else 0.27 if s == 'R' else 0.22         # tight = somebody runs into him: fists on the own body
+        tgt = mid + sc * (far * fw - sg * 0.035 * lf + np.array([0, 0, -0.44 if s == 'R' else -0.47]))
         tgt = P[:, ha] * (1 - w[:, None]) + tgt * w[:, None]
         l1 = np.linalg.norm(rig.head[fo] - rig.head[ua]) * sc
         l2 = np.linalg.norm(rig.head[ha] - rig.head[fo]) * sc
