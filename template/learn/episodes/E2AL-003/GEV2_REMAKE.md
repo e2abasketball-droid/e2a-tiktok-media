@@ -96,3 +96,9 @@ ffmpeg -i $M -vn -c:a pcm_s24le -ar 48000 mix.final.wav         # para el puente
 Uso de jugadas: e2al3-r1 ×19, e2al3-r2 ×3, e2al3-c6-help ×3, e2al3-g1 ×3, e2al3-c2-bad ×2, e2al3-c3-late ×2, e2al3-m-angle ×2, e2al3-g2 ×2, e2al3-g3 ×2, e2al3-c3-early ×1, e2al3-r3 ×1, e2al3-c5-drop ×1, e2al3-c5-switch ×1, e2al3-c5-slip ×1, e2al3-c5-hedge ×1, e2al3-m-norelocate ×1, e2al3-m-rollstop ×1, e2al3-m-predetermine ×1, e2al3-m-moving ×1, e2al3-m-static ×1
 
 Overlays learn[]: 106 (intro 1, point 4, chapter 8, caption 47, badge 17, verdict 16, summary 1, outro 1, tag 8, legend 1, bug 1, progress 1)
+
+## Prueba de cuerpos en el motor nuevo (23 dic ~00:10Z, rama del motor 15b62b8c = V2.1+)
+`OMP_NUM_THREADS=1 python3 tools/gev2/bodies.py <e2al3-*> --out /tmp/e3anim --jobs 4` (hace falta `pip install scipy`). Las jugadas Learn entran tal cual: 20/20 cocinadas en 4,5 min.
+- Limpias (0 errores de balón, 0 cuerpos solapados): c2-bad, c3-late, c5-drop, c6-help, m-angle, m-moving, r1, r3.
+- Solapes leves: c3-early 2, c5-hedge 2, c5-switch 2 fotogramas. Solapes a revisar: g1 20, r2 16, g2 6, g3 6 (contacto del bloqueo de O2 sobre X5 / cierre de X5).
+- Errores de balón (1 cada una): c5-slip PENETRATION 4,3 cm en el aro a 3,13 s; g3 SNAP pase de O1 a 4,65 s; TRAVEL (pie de pivote que vuelve a apoyar 0,27–0,34 m más lejos) de O1 en m-norelocate 3,4 s, m-rollstop 3,4 s, m-static 3,2 s y de X2 en m-predetermine 3,23 s.
