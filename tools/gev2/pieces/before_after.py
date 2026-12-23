@@ -19,7 +19,7 @@
 | 8 | Explanation | Spain: the read, time stands still, then the lob | high, behind the ball handler, slow turn      | dashed lines and pins against two passes in the air, the right one locks in |
 
 One chapter = 118 frames = two bars of cine-07 (122 bpm): old for three beats, 12 frames of `goldSweep`, new for five beats, hard cut. Time and camera run on through
-the change: the old pictures are frames 0-49 of the path, the new shot starts at frame 38 of the same path. The teams keep the colours of the old pictures. Words: BEFORE / NOW with the name of the chapter, nothing else,
+the change: the old pictures are frames 0-49 of the path, the new shot starts at frame 38 of the same path. The teams keep the colours of the old pictures (not in `materials`: one player alone). Words: BEFORE / NOW with the name of the chapter, nothing else,
 top left, where no picture has a player.
 Copy it for another play: change CHAPTERS here and PLATES in tools/gev2/compare.py (play, time from its marks, camera), then run the lines above."""
 import argparse, json, pathlib, sys
@@ -74,10 +74,10 @@ def new_shot(name, style, cam):
             shot[k] = p[k]
     if (K.PLAYS / f"{p['play']}.intel.json").exists():
         shot['intel'] = K.intel(p['play'])
-    if style == 'signatureV2':
+    if name == 'materials':         # so close a lens has no sharp stands; one player alone, and navy cloth carries the word and the logo (white turns to flat cream here)
+        shot['overrides'] = {**shot.get('overrides', {}), 'dof': {'aperture': 0.12, 'range': 0.4}}
+    elif style == 'signatureV2':
         shot['overrides'] = {**shot.get('overrides', {}), 'kits': OLD_KITS}
-    if name == 'materials':
-        shot['overrides']['dof'] = {'aperture': 0.12, 'range': 0.4}          # so close a lens has no sharp stands
     if p.get('empty'):
         shot['players'] = {k: {'hide': True} for k in shot['play']['tracks']}      # nobody on the court
     shot['cam'] = cam

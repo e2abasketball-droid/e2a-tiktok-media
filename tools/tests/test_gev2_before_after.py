@@ -28,7 +28,7 @@ def test_same_second_same_camera():
     for i, (name, _, look, _) in enumerate(B.CHAPTERS):
         old, new = E['shots'][2 * i], E['shots'][2 * i + 1]
         assert old['anim'] == new['anim'] and old['stillN'] == B.OLD_N and new['style'] == look
-        assert look != 'signatureV2' or new['overrides']['kits'] == B.OLD_KITS, f'{name}: the teams change colour in the sweep'
+        assert look != 'signatureV2' or name == 'materials' or new['overrides']['kits'] == B.OLD_KITS, f'{name}: the teams change colour in the sweep'
         for f in range(B.SWEEP + 1):        # while both are on the screen: frame START + f of the old pictures, frame f of the new shot
             told, tnew = B.along(old['time'], (B.START + f) / 30), B.along(new['time'], f / 30)
             assert abs(told - tnew) < 2e-3, f'{name}: old {told:.4f}, new {tnew:.4f} at frame {f}'
