@@ -109,7 +109,7 @@ export const direct = (play: Play, intel: Intel, o: DirectOpt = {}): Directed =>
     if (hero && pass && max > 1) { const r0 = Math.max(from, pass.t0 - 0.35), r1 = shot && shot.id === hero ? shot.t0 : pass.t1; const move = playerTravel(play, hero, r0, r1); if (move > 1) items = join(items, tag({floor: [{painter: 'bodyRoute', args: {id: hero, from: r0, to: r1}, clip: [round(c1), round(Math.min(dur, at(r1) + 0.5))], in: 0.2, out: 0.35}]}, id)); }
   }
   // ring under the ball holder, wherever the idea itself does not already draw him and there is room for a second overlay
-  if (max > 1) for (const h of ((play as any).ball as any[]).filter((q) => q.type === 'hold')) {
+  if (max > 1) for (const h of holders(play)) {
     const a = Math.max(from, h.from), b = Math.min(end, h.to);
     if (b - a < 0.15) continue;
     let free: [number, number][] = [[at(a), Math.max(at(a), at(b))]];
@@ -119,6 +119,8 @@ export const direct = (play: Play, intel: Intel, o: DirectOpt = {}): Directed =>
   return {...items, time, duration: dur, beats};
 };
 const labelOf = (q: Items, id: string) => { const l = q.labels.filter((x) => (x as any).beat === id); return l.length ? l[l.length - 1].text : null; };
+/** who has the ball, from when to when; dribble and gather of the same man are one interval (a ring that fades in between would blink) */
+export const holders = (play: Play) => ((play as any).ball as any[]).filter((q) => q.type === 'hold' || q.type === 'dribble').sort((a, b) => a.from - b.from).reduce<{player: string; from: number; to: number}[]>((l, h) => { const p = l[l.length - 1]; if (p && p.player === h.player && h.from - p.to < 0.12) p.to = Math.max(p.to, h.to); else l.push({player: h.player, from: h.from, to: h.to}); return l; }, []);
 const playerTravel = (play: Play, id: string, t0: number, t1: number) => { const k = ((play as any).tracks[id] as number[][]).filter((q) => q[0] >= t0 && q[0] <= t1); return k.reduce((s, q, i) => (i ? s + Math.hypot(q[1] - k[i - 1][1], q[2] - k[i - 1][2]) : 0), 0); };
 /** overlays at a clip second: everything of one beat is one idea; calm and words belong to their idea */
 export const countAt = (q: Items, c: number, edge = 0.27) => new Set([...q.floor, ...q.fx].filter((i) => i.clip && c > i.clip[0] + 0.02 && c < i.clip[1] - edge).map((i) => ((i as any).beat === undefined ? JSON.stringify(i) : `${(i as any).beat}${(i as any).beat.includes('payoff') ? ((i as any).painter ?? (i as any).fx) : ''}`))).size;
