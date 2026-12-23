@@ -245,7 +245,7 @@ class Film:
         self.A = K
         c = lambda t: t - p0
         wide = [s.handler, s.guard, s.helper, s.open_man]
-        top, low, go = (0.05, 0.05, 0.27, 0.15), (0.045, 0.045, 0.14, 0.15), (0.05, 0.12, 0.13, 0.17)
+        top, low, go = (0.05, 0.05, 0.27, 0.13), (0.045, 0.045, 0.14, 0.13), (0.05, 0.12, 0.13, 0.15)
         need = [(0, {'ids': [s.handler, s.guard], 'safe': (0.13, 0.13, 0.27, 0.36)}), (OPEN, {'ids': wide, 'safe': top}), (1.6, {'ids': wide, 'safe': low}), (c(s.t_key - 0.6), {'ids': [s.handler, s.helper, s.open_man, s.rotator, s.shooter], 'safe': go}),
                 (c(s.first['t1'] - 0.1), {'ids': [s.open_man, s.shooter, s.rotator, s.late], 'safe': go}), (c(s.last['t1']), {'ids': [s.shooter, s.late], 'rim': True, 'safe': go, 'extra': self.arc()})]
         cam = follow(s, K, d, need, [(0, -106), (c(s.t_key), -104), (c(s.release + 0.3), -86)], [(0, 71)], [(0, 27)], calm=0.5)
@@ -299,9 +299,12 @@ class Film:
         S = self.stops = [round(c(t - 0.002) + HOLD / 2, 3) for t in (s.t1, s.t2, s.t3)]
         one, two = [s.handler, s.guard, s.helper, s.open_man], [s.handler, s.helper, s.open_man, s.rotator]
         three = [s.open_man, s.shooter, s.rotator, s.late]
-        first, safe, near, low = (0.045, 0.045, 0.205, 0.125), (0.045, 0.045, 0.205, 0.15), (0.08, 0.1, 0.17, 0.22), (0.05, 0.11, 0.13, 0.2)
+        first, safe, near, low = (0.045, 0.045, 0.205, 0.125), (0.045, 0.045, 0.205, 0.13), (0.08, 0.1, 0.17, 0.22), (0.05, 0.11, 0.13, 0.2)
         end = c(s.release)
-        need = [(0, {'ids': one[:3], 'safe': first}), (c(s.help['t0'] - 0.8) + 0.35, {'ids': one, 'safe': first}), (S[0] + 0.75, {'ids': two, 'safe': safe}), (S[1] + 0.5, {'ids': [*three, s.handler], 'safe': safe}), (S[1] + 1.1, {'ids': three, 'safe': (0.03, 0.03, 0.205, 0.15)}),
+        # the figure between the helper and his man lies near the left edge: its whole width has to be in the picture as well
+        side = T.edges({'yaw': -107, 'pitch': 71})[1]
+        room = [[*(T.figure_at({'yaw': -107, 'pitch': 71}, s.ground(s.helper, s.t2), s.ground(s.open_man, s.t2), 0.75) - side * 1.15), 0]]
+        need = [(0, {'ids': one[:3], 'safe': first}), (c(s.help['t0'] - 0.8) + 0.35, {'ids': one, 'safe': first}), (S[0] + 0.75, {'ids': two, 'safe': safe, 'extra': room}), (S[1] + 0.85, {'ids': [*three, s.handler], 'safe': safe}), (S[1] + 1.35, {'ids': three, 'safe': (0.03, 0.03, 0.205, 0.13)}),
                 (S[2] + HOLD / 2 + 0.5, {'ids': [s.shooter, s.late], 'safe': near}), (end + 0.3, {'ids': [s.shooter], 'rim': True, 'safe': low, 'extra': self.arc()})]
         cam = follow(s, K, d, need, [(0, -92), (S[0] - 0.3, -107), (S[2], -107), (end, -101), (c(s.make), -91)], [(0, 71)], [(0, 27)], calm=0.55)
         a, h, r = [(round(x - HOLD / 2 - INTO, 3), round(x + HOLD / 2 + OUT, 3)) for x in S]
@@ -325,7 +328,9 @@ class Film:
                {'type': 'replay', 't0': round(b + 0.03, 3), 't1': round(b + self.life[0][0] - 0.03, 3), 'args': {'text': 'Replay'}}]
         out += [{'type': 'chapter', 't0': round(b + x, 3), 't1': round(b + y, 3), 'args': {'n': k, 'title': t, 'sub': u, 'scrim': 0.75}} for (x, y), (k, t, u) in zip(self.life, L)]
         rel = b + clip_at(self.K, s.release)
-        out += [{'type': 'subtitles', 'args': {'y': 0.785, 'cues': [{'t0': round(rel + 0.3, 3), 't1': round(self.T['card'][0] - 0.2, 3), 'text': 'Two passes beat one help.'}]}},
+        # the answer stands where the question stood
+        rule = ['Two passes beat one help.']
+        out += [{'type': 'hook', 't0': round(rel + 0.3, 3), 't1': round(self.T['card'][0] - 0.2, 3), 'args': {'lines': rule, 'size': T.title(rule, 0.845, 176), 'scrim': 0.7}},
                 {'type': 'closing', 't0': round(self.T['card'][0] - 0.24, 3), 'args': {'pace': 1.9, 'cover': 0.42}}]
         return out
 

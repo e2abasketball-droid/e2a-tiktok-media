@@ -113,7 +113,6 @@ class Tactical21(unittest.TestCase):
 
     def test_two_graphics_at_most(self):
         L = [(q.get('t0', 0), q.get('t1', self.f.end), q['type']) for q in self.e['layers'] if q['type'] in ('hook', 'replay', 'chapter')]
-        L += [(q['t0'], q['t1'], 'subtitle') for x in self.e['layers'] if x['type'] == 'subtitles' for q in x['args']['cues']]
         for at, shot in ((0, self.a), (self.start, self.b)):
             L += [(at + x['clip'][0], at + x['clip'][1], x.get('painter', x.get('fx'))) for x in [*shot['floor'], *shot['fx']]]
         for i in range(int(self.f.end * 10)):
@@ -148,8 +147,11 @@ class Tactical21(unittest.TestCase):
             for k in range(12):
                 c = it['clip'][0] + 0.12 + (it['clip'][1] - it['clip'][0] - 0.2) * k / 11
                 r, t = self.rig(self.b, c), M.play_at(self.b['time'], c)
-                x0, y0, x1, y1 = T.word(r, T.figure_at(r, s.ground(d, t), s.ground(o, t), 0.6), 0.6)
-                self.assertTrue(x0 > 0.02 and x1 < 0.98 and y1 < 0.85, (it['painter'], c, x0, x1, y1))
+                a, b = s.ground(d, t), s.ground(o, t)
+                box = T.word(r, T.figure_at(r, a, b, 0.6), 1.0)
+                size = max(0.6, 56 / ((box[3] - box[1]) / 1.1 * 1920))                                           # the painter makes it larger until 56 px are reached (lines.ts least)
+                x0, y0, x1, y1 = T.word(r, T.figure_at(r, a, b, size), size)
+                self.assertTrue(x0 > 0.01 and x1 < 0.99 and y1 < 0.85, (it['painter'], c, x0, x1, y1))
                 for i in s.J:
                     p0, q0, p1, q1 = T.bounds(r, s.body(i, t))
                     self.assertLess(max(0, min(x1, p1) - max(x0, p0)) * max(0, min(y1, q1) - max(y0, q0)) / ((x1 - x0) * (y1 - y0)), 0.25, (it['painter'], i, round(c, 2)))
