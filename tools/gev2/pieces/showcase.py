@@ -58,7 +58,7 @@ def opening():
            cam=follow,
            style='signatureV2',
            house=[{'at': 0, 'rim': 0.55, **dark}, {'at': 1.5, 'rim': 1.0, **dark}, {'at': 7.86, 'rim': 1.0, **dark}, {'at': 8.0, 'rim': 1.0, 'key': 1.0, 'hall': 1.0}],
-           fx=[{'fx': 'worldType', 'beats': [0, 11], 'args': {'lines': ['E2A'], 'fit': 0.68, 'fitAt': 1.9, 'at': [0, -0.6], 'z': 2.1, 'look': 'light', 'fromBeat': 1, 'everyBeat': 1, 'toBeat': 8, 'in': 0.02, 'out': 0.01, 'gleam': 0}}],
+           fx=[{'fx': 'worldType', 'beats': [0, 11], 'args': {'lines': ['E2A'], 'fit': 0.68, 'fitAt': 1.9, 'at': [0, -0.6], 'z': 1.86, 'look': 'light', 'fromBeat': 1, 'everyBeat': 1, 'toBeat': 8, 'in': 0.02, 'out': 0.01, 'gleam': 0}}],
            judge=note('action', 'the ball handler in the dark, then with him to the screen', 'O1', 'contact', 'flight'))
     dunk = (ANIM / 'gev2-spain-dunk.anim.json').exists()         # the same play with a two-hand dunk (tools/gev2/motion/dunk.py)
     F.shot('lob', 11, 16, play='gev2-spain-dunk' if dunk else 'gev2-spain', cut='whip',
@@ -82,9 +82,9 @@ def players():
 
         def portrait(S, sec, t_of, x=x, y=y, side=side):
             n = len(sec)
-            return [{'type': 'orbit', 'target': [round(x, 4), round(y, 4), 1.50], 'dist': round(3.45 - 0.22 * k / n, 4), 'pitch': 88, 'yaw': round(side * (9 - 4 * k / n), 3), 'fov': 32} for k in range(n)]
+            return [{'type': 'orbit', 'target': [round(x, 4), round(y, 4), 1.50], 'dist': round(3.28 - 0.2 * k / n, 4), 'pitch': 88, 'yaw': round(side * (9 - 4 * k / n), 3), 'fov': 32} for k in range(n)]
         F.shot(f'five{i}', b, b + 2, play=row, time=[(b, f'look.O{i}+0.25'), (b + 2, f'look.O{i}+1.2')], cam=portrait, style=LIGHT, judge=note('detail', 'one body, his number, position and height', '', 'angle'))
-    F.shot('cloth', 28, 29, play=row, time=[(28, 2.0), (29, 2.3)], cam=Look(['O2:chest', 'O2:hips'], yaw=(26, 18), pitch=86, fov=26, tall=0.44, wide=0.95, at=(0.5, 0.52), calm=0.1), style=LIGHT, judge=CLOSE)
+    F.shot('cloth', 28, 29, play=row, time=[(28, 2.0), (29, 2.3)], cam=Look(['O2:shL', 'O2:shR'], yaw=(34, 24), pitch=85, fov=26, tall=0.9, wide=1.12, at=(0.52, 0.20), calm=0.1), style=LIGHT, judge=CLOSE)
     F.shot('hand', 29, 30, play=row, time=[(29, 2.0), (30, 2.3)], cam=Look(['ball'], yaw=(-70, -76), pitch=84, fov=28, tall=0.40, wide=0.56, at=(0.47, 0.50), calm=0.1), style=LIGHT, judge=CLOSE)
     F.shot('shoe', 30, 31, play=row, time=[(30, 2.0), (31, 2.3)], cam=Look(['O1:feet'], yaw=(-62, -70), pitch=83, fov=28, tall=0.3, wide=0.6, at=(0.5, 0.6), calm=0.1, low=0.08), style=LIGHT, judge=CLOSE)
     F.shot('face', 31, 32, play=row, time=[(31, 'look.O4+0.4'), (32, 'look.O4+0.7')], cam=Look(['O4:face'], yaw=(14, 8), pitch=88, fov=26, tall=0.42, wide=0.8, at=(0.5, 0.46), calm=0.1), style=LIGHT, judge=CLOSE)
@@ -123,7 +123,7 @@ def screens():
            effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [1.15, 3.95]}],
            judge=note('detail', 'the screen holds the defender while the pass is in the air', 'O4 X2', 'flight', 'contact'))
     F.shot('corner', 58, 64, play='gev2-hammer', time=[(58, 'skip.catch-0.12'), (60, 'shot.release-0.03'), (63, 'shot.make'), (64, 'shot.make+0.4')], cam=Look(['O2', 'rim', 'ball'], yaw=(-66, -70), pitch=90, fov=62, tall=0.82, wide=0.80, at=(0.5, 0.48), low=0.4, calm=0.9, hold=0.6), style='signatureV2',
-           effects=[{'effect': 'openShooter', 'event': 'open_shooter-17', 'beats': [0.1, 2.4]}],
+           effects=[{'effect': 'openShooter', 'event': 'open_shooter-17', 'beats': [0.1, 2.4], 'drop': ['contestClock']}],
            judge=note('action', 'catch and shot over his shoulder', 'O2', 'flight', 'line'))
 
 
@@ -135,7 +135,7 @@ def space():
            effects=[{'effect': 'closeoutDistance', 'event': 'closeout-19', 'beats': [0.1, 2.9]}],
            judge=note('detail', 'two bodies and the distance the defender still has to run', 'O3 X4', 'flight', 'line', 'size'))
     F.shot('read', 72, 78, play='gev2-zone23', time=[(72, 'DECISION-0.32'), (72.7, 'DECISION'), (77.0, 'DECISION+0.004'), (78, 'dump.release+0.10')],
-           cam=Look(['O1:core', 'O3:core', 'O4:core', 'rim'], yaw=(-66, -104), pitch=(64, 58), fov=40, tall=0.74, wide=0.84, at=(0.5, 0.56), calm=0.9), style='darkElite',
+           cam=Look(['O1:core', 'O3:core', 'O4:core', 'rim'], yaw=(-64, -94), pitch=(64, 58), fov=40, tall=0.74, wide=0.84, at=(0.5, 0.56), calm=0.9), style='darkElite',
            effects=[{'effect': 'decisionTree', 'event': 'decision-28', 'beats': [0.75, 5.0], 'frozen': True}],
            judge=note('tactical', 'the ball stands still, the three options appear: all of them in the picture', 'O1 O3 O4', 'flight'))
     F.shot('paid', 78, 80, play='gev2-zone23', time=[(78, 'dump.catch-0.12'), (80, 'finish.make-0.1')], cam=Look(['O4', 'ball', 'rim'], yaw=(-162, -148), pitch=87, fov=64, tall=0.74, wide=0.80, at=(0.5, 0.52), calm=0.7), style='darkElite',

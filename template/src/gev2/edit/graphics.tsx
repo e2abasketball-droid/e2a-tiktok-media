@@ -73,7 +73,7 @@ const Player: React.FC<LayerProps> = ({a, c}) => {
 /** LINEUP {items: [{id, role?, line?, at}], y?} : one card for several players. The card stays where the eye is; number, position and line roll over at `at` (seconds of the layer) */
 const Lineup: React.FC<LayerProps> = ({a, c}) => {
   const L = a.items as {id: string; role?: string; line?: string; at: number}[], i = Math.max(0, L.reduce((q, x, n) => (c.since >= x.at - 1e-6 ? n : q), 0)), k = i ? go(c.since - L[i].at, 0, 0.2) : go(c.since, 0, 0.35), out = leave(c);
-  const S = (a.size ?? 200) * c.u, R1 = 66 * c.u, R2 = 44 * c.u, y = a.y !== undefined ? a.y * c.H : c.safe.y1 - S, num = (x: {id: string}) => c.shot.num(x.id), role = (x: {id: string; role?: string}) => (x.role ?? ROLE[x.id.replace(/\D/g, '')] ?? '').toUpperCase();
+  const S = (a.size ?? 200) * c.u, R1 = 66 * c.u, R2 = 62 * c.u, y = a.y !== undefined ? a.y * c.H : c.safe.y1 - S, num = (x: {id: string}) => c.shot.num(x.id), role = (x: {id: string; role?: string}) => (x.role ?? ROLE[x.id.replace(/\D/g, '')] ?? '').toUpperCase();
   const nw = Math.max(...L.map((x) => antonWidth(num(x)))) * S, rw = Math.max(...L.map((x) => antonWidth(role(x)))) * R1;
   const roll = (h: number, w: number, draw: (x: (typeof L)[number]) => React.ReactNode) => (
     <div style={{position: 'relative', overflow: 'hidden', height: h, width: w}}>
@@ -89,7 +89,7 @@ const Lineup: React.FC<LayerProps> = ({a, c}) => {
         <div style={{paddingBottom: S * 0.04}}>
           {roll(R1 * 1.04, rw + 12 * c.u, (x) => <div style={anton(R1)}>{role(x)}</div>)}
           <Thread k={go(c.since, 0.1, 0.5, 'io')} out={out} w={rw} h={LINE.hair * c.u} style={{margin: `${12 * c.u}px 0 ${10 * c.u}px`}} />
-          {roll(R2 * 1.3, rw, (x) => <div style={small(c, {fontSize: R2, lineHeight: 1.3, letterSpacing: 0, fontWeight: 600, color: INK.goldLight})}>{x.line ?? ''}</div>)}
+          {roll(R2 * 1.04, rw + 12 * c.u, (x) => <div style={{...anton(R2), color: INK.goldLight}}>{(x.line ?? '').toUpperCase()}</div>)}
         </div>
       </div>
     </>
