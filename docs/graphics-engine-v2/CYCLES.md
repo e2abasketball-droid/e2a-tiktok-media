@@ -16,7 +16,7 @@ node tools/gev2/cycles/export.mjs tools/gev2/cycles/shots/iso.json /tmp/x --fram
 /opt/venv-bpy/bin/python tools/gev2/cycles/check.py /tmp/x                           # two meshes in one plane would be painted black; no render, no lock
 # 3. the same frame in three.js, and the comparison
 SERVE=<bundle folder> python3 tools/gev2/cycles/gl.py tools/gev2/cycles/shots/iso.json gl.jpg PRODUCTION 5
-python3 tools/gev2/cycles/compare.py match /tmp/x gl.jpg still.jpg overlay.jpg       # shift in pixels at feet, ring, ball, court corners
+python3 tools/gev2/cycles/compare.py match /tmp/x gl.jpg still.jpg overlay.jpg       # shift in pixels at toes, ankles, hands, heads, ring, board, ball
 python3 tools/gev2/cycles/compare.py sheet both.jpg 1200 gl.jpg=PRODUCTION still.jpg=Cycles [crop=0.2,0.3,0.7,0.6]
 python3 tools/gev2/cycles/compare.py knee reference.jpg a.jpg b.jpg                  # quality of a sample count against a slow reference
 tools/gev2/lock.sh /opt/venv-bpy/bin/python tools/gev2/cycles/cost.py /tmp/x        # CPU seconds with one effect off at a time
@@ -61,6 +61,7 @@ Machine of this test: 4 shared CPU cores, 3 threads for Cycles, no GPU, other wo
 - Three free cores should need about CPU seconds / 3: 45 s at 1080x1920. That is an estimate, the machine was never free during the test.
 - The same frames in three.js: `PRODUCTION` 8-10 s for a single still with browser start (1.1-2.4 s per frame inside a clip, RENDER_CORE.md), `CINEMATIC_GL` 37-73 s.
 - The rule "clip only if a 720x1280 frame costs under 20 s" was not met (44 s), so no 24 fps clip was rendered. 36 frames would have been about 26 minutes of lock.
+  With 8 samples on a free machine a frame should come to about 20 s (58 CPU seconds by the ratio of the table below; calculated, not measured).
 
 Samples (`compare.py knee`, region of the face and the shoulder, against 128 samples with the same grain):
 
