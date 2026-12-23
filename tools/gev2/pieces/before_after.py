@@ -19,7 +19,7 @@
 | 8 | Explanation | Spain: the read, time stands still, then the lob | high, behind the ball handler, slow turn      | dashed lines and pins against two passes in the air, the right one locks in |
 
 One chapter = 118 frames = two bars of cine-07 (122 bpm): old for three beats, 12 frames of `goldSweep`, new for five beats, hard cut. Time and camera run on through
-the change: the old pictures are frames 0-49 of the path, the new shot starts at frame 38 of the same path. Words: BEFORE / NOW with the name of the chapter, nothing else,
+the change: the old pictures are frames 0-49 of the path, the new shot starts at frame 38 of the same path. The teams keep the colours of the old pictures. Words: BEFORE / NOW with the name of the chapter, nothing else,
 top left, where no picture has a player.
 Copy it for another play: change CHAPTERS here and PLATES in tools/gev2/compare.py (play, time from its marks, camera), then run the lines above."""
 import argparse, json, pathlib, sys
@@ -42,7 +42,7 @@ CHAPTERS = [('players', 'Players', 'signatureV2', [(['O2'], 'start')]),
             ('read', 'Explanation', 'signatureV2', [(['O1', 'O4', 'O5'], 'start'), (['O5'], 'LOB')])]
 
 BOARDS = ('spain-wide', 'court', 'materials')      # chapters where the new picture has letters or skin behind the word: a shade under it
-OLD_KITS = {'O': 'whiteGold', 'X': 'navy'}         # the colours of the old pictures: the white player before the sweep is the white player after it
+OLD_KITS = {'O': 'whiteGold', 'X': 'navy'}         # the colours of the old pictures: the white player before the sweep is the white player after it (cinematic3d has white and blue of its own)
 CORNER = ('court', 'camera')                       # chapters whose old picture has the basket in the corner of the logo: the logo comes with the new picture
 
 
@@ -74,7 +74,8 @@ def new_shot(name, style, cam):
             shot[k] = p[k]
     if (K.PLAYS / f"{p['play']}.intel.json").exists():
         shot['intel'] = K.intel(p['play'])
-    shot['overrides'] = {**shot.get('overrides', {}), 'kits': OLD_KITS}
+    if style == 'signatureV2':
+        shot['overrides'] = {**shot.get('overrides', {}), 'kits': OLD_KITS}
     if name == 'materials':
         shot['overrides']['dof'] = {'aperture': 0.12, 'range': 0.4}          # so close a lens has no sharp stands
     if p.get('empty'):
