@@ -33,7 +33,9 @@ export const BEARDS = {
   goatee: {len: 0.0056, k: 0.95, shape: 1}, chinstrap: {len: 0.0038, k: 0.92, shape: 2}, moustache: {len: 0.0042, k: 0.95, shape: 3},
 } satisfies Record<string, {len: number; k: number; shape: number} | null>;
 export type BeardName = keyof typeof BEARDS;
-const BROW = 0.0014, LIPS = [0.9031, 0.5168];
+const BROW = 0.0014;
+/** uv of the line between the lips, in the middle (same layout on every body) */
+export const LIPS = [0.9031, 0.5168];
 
 // ---------------------------------------------------------------- where hair may grow
 type Mask = {n: number; px: Uint8ClampedArray; tex: THREE.DataTexture | null};
@@ -85,12 +87,13 @@ const at = (M: Mask, u: number, v: number, ch: number) => { const x = Math.max(0
 const ss = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 // ---------------------------------------------------------------- geometry: the triangles of the skin under the hair
-type Vtx = {p: THREE.Vector3; n: THREE.Vector3; uv: [number, number]; si: number[]; sw: number[]};
+type Vtx = {/** how far the skin moves here when he breathes through the mouth (0-2) and when he concentrates (3-5) */ mood: number[]; p: THREE.Vector3; n: THREE.Vector3; uv: [number, number]; si: number[]; sw: number[]};
 /** ch: 0 = scalp (each triangle in four, bent like the skull), 1 = beard and brows. band = the headband holds the hair down: [height of its upper edge over a point, plane normal] */
 const roots = (body: THREE.SkinnedMesh, morph: Record<string, number>, M: Mask, ch: 0 | 1, beard: boolean) => {
   const g = body.geometry, P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, I = g.index!.array;
   const tex = maskTexture(U as THREE.BufferAttribute, I, M), MP = g.morphAttributes.position ?? [], dict = body.morphTargetDictionary ?? {};
   const use = Object.entries(morph).filter(([k, w]) => w && dict[k] !== undefined).map(([k, w]) => [MP[dict[k]], w] as const);
+  const dz = MP[dict['face.zero'] ?? -1], moods = [MP[dict['face.breathe'] ?? -1], MP[dict['face.focus'] ?? -1]];
   const V: Vtx[] = [], map = new Map<number, number>(), T: number[] = [];
   const eyeY = 1.99;
   const vert = (i: number) => {
@@ -99,7 +102,7 @@ const roots = (body: THREE.SkinnedMesh, morph: Record<string, number>, M: Mask, 
       const p = new THREE.Vector3().fromBufferAttribute(P, i);
       for (const [a, w] of use) { p.x += a.getX(i) * w; p.y += a.getY(i) * w; p.z += a.getZ(i) * w; }
       k = V.length;
-      V.push({p, n: new THREE.Vector3().fromBufferAttribute(N, i).normalize(), uv: [U.getX(i), U.getY(i)], si: [SI.getX(i), SI.getY(i), SI.getZ(i), SI.getW(i)], sw: [SW.getX(i), SW.getY(i), SW.getZ(i), SW.getW(i)]});
+      V.push({mood: moods.flatMap((a) => [0, 1, 2].map((q) => (a && dz ? a.getComponent(i, q) - dz.getComponent(i, q) : 0))), p, n: new THREE.Vector3().fromBufferAttribute(N, i).normalize(), uv: [U.getX(i), U.getY(i)], si: [SI.getX(i), SI.getY(i), SI.getZ(i), SI.getW(i)], sw: [SW.getX(i), SW.getY(i), SW.getZ(i), SW.getW(i)]});
       map.set(i, k);
     }
     return k;
@@ -130,7 +133,7 @@ const roots = (body: THREE.SkinnedMesh, morph: Record<string, number>, M: Mask, 
         const top = [...w.entries()].sort((x, y) => y[1] - x[1]).slice(0, 4), sum = top.reduce((s, x) => s + x[1], 0);
         while (top.length < 4) top.push([0, 0]);
         k = V.length;
-        V.push({p: m.multiplyScalar(0.25).addScaledVector(pa.add(pc), 0.375), n: A.n.clone().add(C.n).normalize(), uv: [(A.uv[0] + C.uv[0]) / 2, (A.uv[1] + C.uv[1]) / 2], si: top.map((x) => x[0]), sw: top.map((x) => x[1] / sum)});
+        V.push({mood: A.mood.map((q, j) => (q + C.mood[j]) / 2), p: m.multiplyScalar(0.25).addScaledVector(pa.add(pc), 0.375), n: A.n.clone().add(C.n).normalize(), uv: [(A.uv[0] + C.uv[0]) / 2, (A.uv[1] + C.uv[1]) / 2], si: top.map((x) => x[0]), sw: top.map((x) => x[1] / sum)});
         mid.set(key, k);
       }
       return k;
@@ -141,12 +144,13 @@ const roots = (body: THREE.SkinnedMesh, morph: Record<string, number>, M: Mask, 
   }
   return {V, T, out, tex};
 };
-const geometryOf = (V: Vtx[], T: number[], len: number[], lift?: number) => {
+const geometryOf = (V: Vtx[], T: number[], len: number[], lift?: number, mood = false) => {
   const g = lift === undefined ? new THREE.InstancedBufferGeometry() : new THREE.BufferGeometry(), n = V.length, f = (k: number, get: (v: Vtx, i: number) => number[]) => new THREE.BufferAttribute(new Float32Array(V.flatMap(get)), k);
   void n;
   g.setAttribute('position', f(3, (v, i) => (lift === undefined ? v.p : v.p.clone().addScaledVector(v.n, len[i] * lift)).toArray()));
   g.setAttribute('normal', f(3, (v) => v.n.toArray()));
   g.setAttribute('uv', f(2, (v) => v.uv));
+  if (mood) { g.setAttribute('aBreathe', f(3, (v) => v.mood.slice(0, 3))); g.setAttribute('aFocus', f(3, (v) => v.mood.slice(3))); }
   g.setAttribute('aLen', new THREE.BufferAttribute(new Float32Array(len), 1));
   g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(V.flatMap((v) => v.si)), 4));
   g.setAttribute('skinWeight', f(4, (v) => v.sw));
@@ -182,7 +186,7 @@ const FIELDS: Record<Field, string> = {
     float w = cos(vRoot.z * 739.2 + sign(fract(a + 0.5) - 0.5) * row * 2.2), n3 = (e2aN3(vec3(a * 60.0, vRoot.yz * 330.0)) - 0.5) * s3;      // three strands over each other, one turn in 8.5 mm
     tip = (0.12 + 0.88 * smoothstep(0.10, 0.62, crest)) * (0.86 + 0.14 * w * e2aSee(240.0)) + 0.25 * n3; tone = 0.92 + 0.16 * w * e2aSee(240.0) + 0.5 * n3;`,
 };
-type HairU = {uMask: {value: THREE.Texture}; uShells: {value: number}; uSize: {value: number}; uCrown: {value: number}; uK: {value: THREE.Vector4}; uShape: {value: number}; uMouth: {value: number}; uFill: {value: number}; uBounce: {value: THREE.Color}};
+type HairU = {uMask: {value: THREE.Texture}; uShells: {value: number}; uSize: {value: number}; uCrown: {value: number}; uK: {value: THREE.Vector4}; uShape: {value: number}; uMouth: {value: number}; uFill: {value: number}; uBounce: {value: THREE.Color}; uMood: {value: THREE.Vector2}};
 /** face = beard and brows (green and blue of the map) instead of the scalp */
 const material = (field: Field, face: boolean, ink: string, U: HairU, under = false) => {
   const soft = face || under;                                   // laid over the skin with real transparency (short hair, edges), or cut out of the shells (volume)
@@ -190,9 +194,10 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
   m.name = 'E2A_hairshell';
   return patch(m, `hairShell|${field}|${face ? 1 : under ? 2 : 0}`, (sh: Shader) => {
     Object.assign(sh.uniforms, U);
-    sh.vertexShader = 'uniform float uShells; attribute float aLen; varying vec3 vRoot; varying vec3 vNb; varying vec2 vUvH; varying float vH; varying float vLen;\n'
+    sh.vertexShader = (face ? 'uniform vec2 uMood; attribute vec3 aBreathe; attribute vec3 aFocus; ' : '') + 'uniform float uShells; attribute float aLen; varying vec3 vRoot; varying vec3 vNb; varying vec2 vUvH; varying float vH; varying float vLen;\n'
       + rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
       vH = ${face ? '(float(gl_InstanceID) + 0.6) / uShells' : '1.0 - float(gl_InstanceID) / uShells'}; vRoot = position; vNb = normal; vUvH = uv; vLen = aLen;      // volume: the longest hair first, what lies under it fails the depth test; beards are laid on from the skin outwards
+      ${face ? 'transformed += aBreathe * uMood.x + aFocus * uMood.y;' : ''}
       transformed += normal * ${under ? '0.0005' : 'aLen * vH'};`);
     let f = `varying vec3 vRoot; varying vec3 vNb; varying vec2 vUvH; varying float vH; varying float vLen;
       uniform sampler2D uMask; uniform float uShells; uniform float uSize; uniform float uCrown; uniform vec4 uK; uniform float uShape; uniform float uMouth; uniform float uFill; uniform vec3 uBounce;
@@ -241,7 +246,7 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
 };
 
 // ---------------------------------------------------------------- one head
-export type HairOpts = {cut?: CutLook | null; beard?: BeardName; ink: string; /** morph weights of the face */ morph: Record<string, number>; headband?: boolean; fill: {uFill: {value: number}; uBounce: {value: THREE.Color}}; /** scale of the body in the game */ scale?: number};
+export type HairOpts = {cut?: CutLook | null; beard?: BeardName; ink: string; /** morph weights of the face */ morph: Record<string, number>; headband?: boolean; fill: {uFill: {value: number}; uBounce: {value: THREE.Color}}; /** Athlete.look(): breathing, concentration */ mood?: {value: THREE.Vector2}};
 /** adds the shells to the skeleton of `body`; returns the meshes. Nothing happens (and the old volumes stay) when the map was not loaded */
 export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMesh[] => {
   if (!mask) return [];
@@ -255,8 +260,8 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
     if (d < near) { near = d; mouth = y; }
   }
   const hang = (g: THREE.BufferGeometry, m: THREE.Material) => { const s = new THREE.SkinnedMesh(g, m); s.bind(body.skeleton, body.bindMatrix); s.frustumCulled = false; s.position.copy(body.position); s.quaternion.copy(body.quaternion); s.scale.copy(body.scale); host.add(s); made.push(s); return s; };
-  const shells = (V: Vtx[], T: number[], len: number[], mat: THREE.Material, U: HairU, most: number) => {
-    const g = geometryOf(V, T, len) as THREE.InstancedBufferGeometry, s = hang(g, mat), c = V.reduce((a, v) => a.add(v.p), new THREE.Vector3()).multiplyScalar(1 / V.length), p = new THREE.Vector3(), bone = body.skeleton.bones.findIndex((b) => b.name === 'head'), X = new THREE.Matrix4(), long = Math.max(...len);
+  const shells = (V: Vtx[], T: number[], len: number[], mat: THREE.Material, U: HairU, most: number, face = false) => {
+    const g = geometryOf(V, T, len, undefined, face) as THREE.InstancedBufferGeometry, s = hang(g, mat), c = V.reduce((a, v) => a.add(v.p), new THREE.Vector3()).multiplyScalar(1 / V.length), p = new THREE.Vector3(), bone = body.skeleton.bones.findIndex((b) => b.name === 'head'), X = new THREE.Matrix4(), long = Math.max(...len);
     g.instanceCount = most;
     s.name = 'E2A_HairShells';
     s.castShadow = false;
@@ -272,7 +277,7 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
     };
     return s;
   };
-  const uni = (tex: THREE.Texture): HairU => ({uMask: {value: tex}, uShells: {value: 1}, uSize: {value: 1}, uCrown: {value: crown}, uK: {value: new THREE.Vector4()}, uShape: {value: 0}, uMouth: {value: mouth}, ...o.fill});
+  const uni = (tex: THREE.Texture): HairU => ({uMask: {value: tex}, uShells: {value: 1}, uSize: {value: 1}, uCrown: {value: crown}, uK: {value: new THREE.Vector4()}, uShape: {value: 0}, uMouth: {value: mouth}, uMood: o.mood ?? {value: new THREE.Vector2()}, ...o.fill});
   if (o.cut) {
     const C = o.cut, {V, T, out, tex} = roots(body, o.morph, M, 0, false), U = uni(tex), bn = new THREE.Vector3(0, 1, -0.13).normalize(), bc = new THREE.Vector3(0, crown - 0.0755, 0.035);
     const len = V.map((v) => {
@@ -297,7 +302,7 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
     U.uK.value.set(B?.k ?? 0, 0, 0, 0);
     U.uShape.value = B?.shape ?? 0;
     const len = V.map((v) => v.p.y > crown - 0.140 ? BROW : (B?.len ?? 0.001) * (0.35 + 0.65 * ss(0.05, 0.8, at(M, v.uv[0], v.uv[1], 1))));
-    shells(V, T, len, material('stub', true, o.ink, U), U, B && B.len > 0.004 ? 8 : 5);
+    shells(V, T, len, material('stub', true, o.ink, U), U, B && B.len > 0.004 ? 8 : 5, true);
   }
   return made;
 };

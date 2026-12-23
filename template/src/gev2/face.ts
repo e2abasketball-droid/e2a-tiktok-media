@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type {Anim} from './anim';
 import {ballAt, flightAt, hipsAt, holderAt, P3} from './anim';
 import type {V3} from './anim';
+import {LIPS} from './hair';
 import {NOISE, patch, rep} from './shader';
 import type {Shader} from './shader';
 
@@ -72,9 +73,31 @@ export const eyeMaterial = (U: EyeU) => {
   });
 };
 
+// ---------------------------------------------------------------- the inside of the mouth
+/** the heads are hollow: what shows between the lips when he breathes through the mouth is this small arch, dark with the edge of the upper teeth */
+export const growMouth = (body: THREE.SkinnedMesh, morph: Record<string, number>) => {
+  const g = body.geometry, P = g.attributes.position, UV = g.attributes.uv, MP = g.morphAttributes.position ?? [], D = body.morphTargetDictionary ?? {}, c = new THREE.Vector3(), bone = body.skeleton.bones.findIndex((b) => b.name === 'head');
+  let k = 0, near = 1;
+  for (let i = 0; i < P.count; i++) { const d = Math.hypot(UV.getX(i) - LIPS[0], UV.getY(i) - LIPS[1]); if (d < near) { near = d; k = i; } }
+  c.fromBufferAttribute(P, k);
+  for (const [n, w] of Object.entries(morph)) if (w && D[n] !== undefined) c.addScaledVector(new THREE.Vector3().fromBufferAttribute(MP[D[n]], k), w);
+  const p: number[] = [], col: number[] = [], nor: number[] = [], idx: number[] = [], Y = [0.010, 0.0012, 0.0004, -0.014], N = 9;
+  for (let j = 0; j < Y.length; j++) for (let i = 0; i < N; i++) { const x = ((i / (N - 1)) * 2 - 1) * 0.0265, t = j < 2 ? 1 - 0.75 * Math.abs(x) / 0.0265 : 0; p.push(c.x + x, c.y + Y[j], c.z - 0.0105 - 16 * x * x - (j === 3 ? 0.004 : 0)); nor.push(x * 30, 0, 1); col.push(0.02 + 0.30 * t, 0.007 + 0.28 * t, 0.006 + 0.235 * t); }
+  for (let j = 0; j + 1 < Y.length; j++) for (let i = 0; i + 1 < N; i++) { const a = j * N + i; idx.push(a, a + N, a + 1, a + 1, a + N, a + N + 1); }
+  const q = new THREE.BufferGeometry(), f = (a: number[], n: number) => new THREE.BufferAttribute(new Float32Array(a), n), n = p.length / 3;
+  q.setAttribute('position', f(p, 3)); q.setAttribute('normal', f(nor, 3)); q.setAttribute('color', f(col, 3)); q.setAttribute('uv', f(new Array(n * 2).fill(0), 2));
+  q.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(new Array(n).fill([bone, 0, 0, 0]).flat()), 4)); q.setAttribute('skinWeight', f(new Array(n).fill([1, 0, 0, 0]).flat(), 4));
+  q.setIndex(idx);
+  const m = new THREE.SkinnedMesh(q, patch(new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: 0.45, specularIntensity: 0.3}), 'other|E2A_mouth'));
+  m.name = 'E2A_Mouth'; m.material.name = 'E2A_mouth'; m.receiveShadow = true; m.frustumCulled = false;
+  m.position.copy(body.position); m.quaternion.copy(body.quaternion); m.scale.copy(body.scale);
+  m.bind(body.skeleton, body.bindMatrix);
+  body.parent!.add(m);
+};
+
 // ---------------------------------------------------------------- where he looks
-/** target in play metres (null = straight ahead), how far the lids are closed 0..1, how much they are narrowed (mm: concentration) */
-export type FaceNow = {to: V3 | null; blink: number; narrow: number};
+/** target in play metres (null = straight ahead), how far the lids are closed 0..1, how much they are narrowed (mm: concentration), breathing through the mouth 0..1, brows of concentration 0..1 */
+export type FaceNow = {to: V3 | null; blink: number; narrow: number; breathe?: number; focus?: number};
 export const RIM: V3 = [0, 1.575, 3.05];
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 /** the same number for the same seed and index, 0..1 */
@@ -139,7 +162,13 @@ export const faceAt = (a: Anim, id: string, t: number): FaceNow => {
   const s: V3 = [0, 0, 0]; let n = 0;
   for (let i = 0; i < 5; i++) { const q = targetAt(a, id, Math.max(0, t - i * 0.016)); if (q) { s[0] += q[0]; s[1] += q[1]; s[2] += q[2]; n++; } }                                          // a jump of the eyes takes about 60 ms
   const h = holderAt(a, t), busy = h === id || (!!h && near(a, id, t, true).id === h && a.players[h].team !== a.players[id].team);
-  return {to: n ? [s[0] / n, s[1] / n, s[2] / n] : null, blink: blinkAt(a, id, t), narrow: busy ? 0.55 : 0.15};
+  if (!n) return {to: null, blink: blinkAt(a, id, t), narrow: 0.15, breathe: 0, focus: 0};
+  // work of the last 1.6 s (path of the hips) opens the mouth, one breath takes 1.5 s; the brows come together when he has something to do. Small on purpose: no theatre
+  let way = 0;
+  for (let i = 0; i < 4; i++) { const p = hipsAt(a, id, Math.max(0, t - i * 0.4)), q = hipsAt(a, id, Math.max(0, t - (i + 1) * 0.4)); way += Math.hypot(p[0] - q[0], p[1] - q[1]); }
+  const work = Math.min(1, Math.max(0, (way / 1.6 - 0.8) / 3.0)), act = marksOf(a).out.reduce((m, o) => (o[1] === id || o[2] === id ? Math.max(m, 1 - Math.abs(t - o[0]) / 0.6) : m), 0);
+  return {to: [s[0] / n, s[1] / n, s[2] / n], blink: blinkAt(a, id, t), narrow: busy ? 0.55 : 0.15,
+    breathe: 0.10 + 0.55 * work * (0.65 + 0.35 * Math.sin((2 * Math.PI * t) / 1.5 + 6.28 * rnd(hash(id), 3))), focus: Math.min(1, 0.20 + (busy ? 0.45 : 0) + 0.35 * Math.max(0, act))};
 };
 
 const M = new THREE.Matrix4(), X = new THREE.Vector3(), D = new THREE.Vector3();

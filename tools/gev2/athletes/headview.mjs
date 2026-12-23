@@ -51,7 +51,7 @@ for (const h of J.heads) {
   H.setHairMap(J.mask.n, new Uint8ClampedArray(px));
   const a = new H.Athlete(await load(`${f}${h.lod ?? ''}.glb`), rig, rig.bones.map((b) => b.name), {glb: `${f}${h.lod ?? ''}.glb`, kind: 'a4', frontU: 0.25}, {kit: H.KITS.navy, num: '7', skin: 0, hair: 0, character: c}, await load(`${f}_extras.glb`)), L = [];
   if (h.face) a.look(h.face);
-  const M = []; a.obj.updateMatrixWorld(true); a.obj.traverse((m) => { if (m.isMesh && m.visible && m.material.colorWrite !== false && (J.keep ?? ['E2A_Body', 'E2A_Eyes', 'E2A_Hair', 'E2A_Headband', 'E2A_Glasses']).some((k) => m.name.startsWith(k)) && !m.name.includes('Lens')) M.push(m); });
+  const M = []; a.obj.updateMatrixWorld(true); a.obj.traverse((m) => { if (m.isMesh && m.visible && m.material.colorWrite !== false && (J.keep ?? ['E2A_Body', 'E2A_Eyes', 'E2A_Hair', 'E2A_Headband', 'E2A_Glasses', 'E2A_Mouth']).some((k) => m.name.startsWith(k)) && !m.name.includes('Lens')) M.push(m); });
   M.sort((x, y) => Number(x.material.transparent) - Number(y.material.transparent));
   for (const m of M) {
     const g = m.geometry, n = sources.length, mat = m.material, s = new T.Scene(), sun = new T.DirectionalLight();
@@ -62,7 +62,8 @@ for (const h of J.heads) {
     R.compile(s, new T.PerspectiveCamera());
     if (!prog.has(key)) { const k = `p${prog.size}`; if (sources.length > n) { for (let i = n; i < sources.length; i++) fs.writeFileSync(`${out}/${k}.${sources[i][0]}`, sources[i][1]); prog.set(key, k); } else { console.log('no program for', m.name, key); continue; } }
     const P = g.attributes.position.clone(), D = m.morphTargetDictionary ?? {};
-    for (const [k, w] of Object.entries(a.fixed)) if (w && D[k] !== undefined) { const q = g.morphAttributes.position[D[k]]; for (let i = 0; i < P.count; i++) P.setXYZ(i, P.getX(i) + w * q.getX(i), P.getY(i) + w * q.getY(i), P.getZ(i) + w * q.getZ(i)); }
+    const W = {...a.fixed, ...(h.face ? {'face.breathe': h.face.breathe ?? 0, 'face.focus': h.face.focus ?? 0, 'face.zero': -(h.face.breathe ?? 0) - (h.face.focus ?? 0)} : {})};
+    for (const [k, w] of Object.entries(W)) if (w && D[k] !== undefined) { const q = g.morphAttributes.position[D[k]]; for (let i = 0; i < P.count; i++) P.setXYZ(i, P.getX(i) + w * q.getX(i), P.getY(i) + w * q.getY(i), P.getZ(i) + w * q.getZ(i)); }
     const put = (nm, arr) => { const fn = `${res.length}_${L.length}_${nm}.bin`; fs.writeFileSync(`${out}/${fn}`, Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength)); return fn; };
     const flat = (at) => { const k = at.itemSize, v = new Float32Array(at.count * k); for (let i = 0; i < at.count; i++) for (let j = 0; j < k; j++) v[i * k + j] = at.getComponent(i, j); return [put, v, k]; };
     const attr = {}; for (const nm of ['position', 'normal', 'uv', 'color', 'aLen', 'skinIndex', 'skinWeight', 'aBreathe', 'aFocus']) { const at = nm === 'position' ? P : g.attributes[nm]; if (at) { const [, v, k] = flat(at); attr[nm] = [put(nm, v), k]; } }

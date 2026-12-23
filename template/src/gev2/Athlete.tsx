@@ -9,7 +9,7 @@ import {P3, RIGS} from './anim';
 import type {Kit} from './kits';
 import type {Character, Finish} from './cast';
 import {beardOf, castTexture, cutOf, extrasOf, hairOf, irisOf, lookMorphs, ownFace, ownHair} from './cast';
-import {eyeMaterial, eyeU, lookAt} from './face';
+import {eyeMaterial, eyeU, lookAt, growMouth} from './face';
 import type {EyeU, FaceNow} from './face';
 import {growHair} from './hair';
 import {HAIRS, jerseyTexture, shortsTexture, SKINS} from './kits';
@@ -296,6 +296,8 @@ export class Athlete {
   private morphs: THREE.Mesh[] = [];
   /** morphs that never change during a shot (the face, hair under the headband) */
   private fixed: Record<string, number> = {};
+  /** x = breathes through the mouth, y = concentration (brows): skin, beard and brows move together */
+  private mood = {value: new THREE.Vector2()};
   private uj = clothU();
   private us = clothU();
   private rootQ = new THREE.Quaternion();
@@ -437,12 +439,16 @@ export class Athlete {
       m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material);
     }
     const body = meshes.find((m) => m.name === 'E2A_Body') as THREE.SkinnedMesh | undefined, cut = cutOf(ch);
-    if (A4 && ch && body && cut !== undefined) growHair(body, {cut, beard: beardOf(ch), ink: hairOf(ch), morph: this.fixed, headband: !!ch.wear?.includes('Headband'), fill: BODY});
+    if (A4 && ch && body && cut !== undefined) growHair(body, {cut, beard: beardOf(ch), ink: hairOf(ch), morph: this.fixed, headband: !!ch.wear?.includes('Headband'), fill: BODY, mood: this.mood});
+    if (A4 && ch && body?.morphTargetDictionary?.['face.breathe'] !== undefined) growMouth(body, this.fixed);
   }
 
   /** the eyes of this moment (face.ts: faceAt), after pose(). Without this call he looks straight ahead and never blinks */
   look(f: FaceNow | null) {
     if (this.eye) lookAt(this.eye.u, this.eye.head, this.eye.inverse, f);
+    const b = f?.breathe ?? 0, c = f?.focus ?? 0;
+    this.mood.value.set(b, c);
+    for (const m of this.morphs) { const d = m.morphTargetDictionary!, w = m.morphTargetInfluences!; if (d['face.zero'] !== undefined) { w[d['face.breathe']] = b; w[d['face.focus']] = c; w[d['face.zero']] = -b - c; } }      // zero = the face of the body itself: what is left is the expression alone, on top of any face
   }
 
   /** hands = weights of the hand morphs at this moment (hands.ts) */
