@@ -202,8 +202,9 @@ def strip(paths, out, t0=0.0, t1=None, cells=14, times=None, who=None, axis=None
             f = min(f, A.n - 1)
             o = who or ow[f] or last or next((x for x in ow[f:] if x), None)
             last = o
-            if o and o not in Jc:
-                Jc[o] = A.joints(o)
+            if o:
+                if o not in Jc:
+                    Jc[o] = A.joints(o)
                 H(o)
             v = axis
             if v is None:
