@@ -27,7 +27,7 @@ def sheet(name, title, cells, cols, scale=1.0, q=88):
 
 
 sheet('01_old_vs_new_front_back.jpg', 'OLD PLAYER (LEFT) AND A4 (RIGHT): SAME POSE, CAMERA AND LIGHT', [('ovn_front.jpg', 'FRONT'), ('ovn_34back.jpg', '3/4 BACK')], 2)
-sheet('02_old_vs_new_close.jpg', 'HEAD AND TORSO, SAME POSE, CAMERA AND LIGHT', [('ovn_close_old.jpg', 'OLD: E2A_PLAYER_OFF_V32'), ('ovn_close_new.jpg', 'NEW: A4 ALERO')], 2)
+sheet('02_old_vs_new_close.jpg', 'HEAD AND TORSO, SAME POSE, CAMERA AND LIGHT', [('ovn_close_old.jpg', 'OLD: E2A_PLAYER_OFF_V32_FBCV'), ('ovn_close_new.jpg', 'NEW: A4 ALERO')], 2)
 sheet('03_profiles.jpg', 'FIVE PROFILES: BASE 1.88  ESCOLTA 1.96  ALERO 2.02  ALA-PIVOT 2.07  PIVOT 2.13 M', [('profiles.jpg', 'REST POSE, SAME SCALE')], 1)
 C = {'c1': 'C1 TWISTS, GOATEE', 'c2': 'C2 CURLS, STUBBLE', 'c3': 'C3 BUZZ CUT', 'c4': 'C4 FADE, SHORT BEARD', 'c5': 'C5 AFRO, GOATEE', 'c6': 'C6 CURLS'}
 sheet('04_heads.jpg', 'SIX FICTIONAL HEADS', [(f'head_{c}_{v}.jpg', t) for v in 'fq' for c, t in C.items()], 6)
