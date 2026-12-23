@@ -80,17 +80,17 @@ def pair(ids, z=0.98, window=0.9):
 PLATES = {      # 'seconds' of the old engine; keys after that belong to the new shot that goes on (tools/gev2/pieces/before_after.py)
     'spain-wide': {'play': 'gev2-spain', 'seconds': 2.0, 'time': [[0, 1.95], [2, 3.7]], 'what': 'the two screens (contacts at 2.34 and 3.08), elevated camera, basket up',
                    'camera': [{'at': 0, 'rig': orbit([-0.45, 6.6, 0.9], 13.4, 57, 18, 36)}, {'at': 2, 'rig': orbit([-1.55, 6.1, 0.9], 12.9, 57, 12, 36), 'ease': 'inOut'}],
-                   'on': {'time': [[2.667, 4.283], [3.934, 5.6]], 'camera': [{'at': 3.934, 'rig': orbit([-0.75, 3.9, 1.2], 12.4, 60, 8, 36), 'ease': 'inOut'}]}},
+                   'on': {'time': [[2.667, 4.283], [3.934, 5.6]], 'camera': [{'at': 3.934, 'rig': orbit([0.35, 3.6, 1.2], 13.2, 60, 6, 36), 'ease': 'inOut'}]}},
     'iso-close': {'play': 'gev2-iso', 'seconds': 2.0, 'time': [[0, 1.35], [2, 3.25]], 'what': 'attack, crossover (2.29) and first defender beaten (3.06), medium camera from the side',
                   'camera': [{'at': 0, 'rig': orbit(pair(['O2', 'X2']), 7.0, 75, 118, 36)}, {'at': 2, 'rig': orbit(pair(['O2', 'X2']), 6.7, 75, 110, 36), 'ease': 'inOut'}],
-                  'on': {'time': [[2.667, 3.883], [3.934, 5.0]], 'camera': [{'at': 3.934, 'rig': orbit(pair(['O2', 'X2', 'X4'], 1.25), 7.4, 79, 84, 36), 'ease': 'inOut'}]}},
+                  'on': {'time': [[2.667, 3.883], [3.934, 4.74]], 'camera': [{'at': 3.934, 'rig': orbit(pair(['O2', 'X2', 'X4'], 1.5), 8.0, 79, 84, 36), 'ease': 'inOut'}]}},
     'players': {'play': 'gev2-hammer', 'seconds': 50 / 30, 'time': [[0, 4.05], [2, 4.89], [3.934, 5.72]], 'what': 'catch in the corner (4.46) and shot (5.08), whole body, slow motion',
-                'camera': [{'at': 0, 'rig': orbit(pair(['O2'], 1.02, 0.6), 5.2, 81, 126, 32)}, {'at': 2.45, 'rig': orbit(pair(['O2'], 1.38, 0.6), 6.0, 83, 138, 32), 'ease': 'inOut'}, {'at': 3.934, 'rig': orbit(pair(['O2'], 1.2, 0.6), 5.5, 83, 146, 32), 'ease': 'inOut'}]},
+                'camera': [{'at': 0, 'rig': orbit(pair(['O2'], 1.02, 0.6), 5.2, 81, 126, 32)}, {'at': 2.45, 'rig': orbit(pair(['O2'], 1.38, 0.6), 6.0, 83, 138, 32), 'ease': 'inOut'}, {'at': 3.934, 'rig': orbit(pair(['O2'], 1.0, 0.6), 5.5, 83, 146, 32), 'ease': 'inOut'}]},
     'light': {'play': 'gev2-rotation', 'seconds': 50 / 30, 'time': [[0, 4.95], [2, 6.19], [3.934, 7.39]], 'what': 'open three from the wing (release 5.56, make 6.61), low camera behind the shooter',
-              'camera': [{'at': 0, 'rig': orbit([4.15, 4.3, 1.6], 7.9, 82, -45, 44)}, {'at': 3.934, 'rig': orbit([3.6, 4.0, 1.75], 8.3, 82, -39, 44), 'ease': 'inOut'}]},
+              'camera': [{'at': 0, 'rig': orbit([3.95, 4.3, 1.25], 7.9, 81, -45, 44)}, {'at': 3.934, 'rig': orbit([3.75, 4.0, 1.3], 8.2, 82, -39, 44), 'ease': 'inOut'}]},
     'camera': {'play': 'gev2-zone23', 'seconds': 50 / 30, 'time': [[0, 4.75], [2, 5.95], [3.934, 7.1]], 'what': 'pass inside (5.41) and finish (6.38), old automatic framing of the players who matter', 'auto': ['O1', 'O4', 'X3'], 'preset_new': 'behindAttacker'},
     'read': {'play': 'gev2-spain', 'seconds': 50 / 30, 'time': [[0, 3.9], [3.05, 3.9], [3.934, 4.55]], 'what': 'time stands still on the read of the ball handler: lob or corner', 'cell': 'read',
-             'camera': [{'at': 0, 'rig': orbit([-3.1, 3.3, 0.9], 15.0, 60, -57, 36)}, {'at': 3.05, 'rig': orbit([-2.9, 3.4, 0.9], 14.2, 60, -48, 36), 'ease': 'inOut'}, {'at': 3.934, 'rig': orbit([-1.5, 3.3, 1.2], 14.2, 60, -45, 36), 'ease': 'inOut'}]},
+             'camera': [{'at': 0, 'rig': orbit([-2.1, 4.9, 0.9], 15.0, 50, -34, 36)}, {'at': 3.05, 'rig': orbit([-2.2, 4.5, 0.9], 14.8, 53, -43, 36), 'ease': 'inOut'}, {'at': 3.934, 'rig': orbit([-1.3, 3.6, 1.3], 14.8, 58, -44, 36), 'ease': 'inOut'}]},
 }
 
 
@@ -119,10 +119,10 @@ def path(name, total=118 / 30, start=38 / 30):
     if 'cell' in p:
         c = cells()[p['cell']]
         p['old'], p['old_screen'] = c['old'], c['old_screen']
-        lit = [0.2, 1.8]
-        for k in ('floor', 'fx', 'labels', 'calm'):
-            p[k] = [dict(json.loads(json.dumps(q).replace('"lock": 1.6', '"lock": 1.05').replace('"delay": 0.54', '"delay": 0.42').replace('"step": 0.42', '"step": 0.3')), clip=lit, **({} if k == 'calm' else {'in': 0.12, 'out': 0.2})) for q in c.get(k, [])]
-        p['fx'] = p['fx'] + [{'fx': 'trail', 'args': {'seconds': 0.5}, 'clip': [1.7, 9], 'in': 0.1, 'out': 0.1}]
+        lit = [0.2, 1.8]       # the piece: the two passes in the air and their names, one idea; the lines on the floor of the still are left out
+        for k in ('fx', 'labels', 'calm'):
+            p[k] = [dict(json.loads(json.dumps(q).replace('"lock": 1.6', '"lock": 1.05').replace('"delay": 0.54', '"delay": 0.42')), clip=lit, **({} if k == 'calm' else {'in': 0.12, 'out': 0.2, 'beat': 'the read'})) for q in c.get(k, [])]
+        p['fx'] = p['fx'] + [{'fx': 'trail', 'args': {'seconds': 0.5}, 'clip': [1.8, 9], 'in': 0.1, 'out': 0.1}]
     return p
 
 
@@ -167,11 +167,15 @@ soft = lambda p, color=SOFT: O('ring', player=p, size=0.85, color=color, edge=Tr
 pin = lambda p, text, tone='gold', **k: O('pin', player=p, text=text, tone=tone, size=34, z=2.0, dy=-46, **k)      # noqa: E731
 
 
-def dashed(pid, src, dst, t, color='#FFFFFF', trim=0.55):
+def dashed(pid, src, dst, t, dim=False, trim=0.55):
+    """a possible pass as THE LAST MAN V002 draws it (dline: navy under white dashes). Its two-point line comes out whole or not at all (the ribbon of overlays3d.tsx
+    switches dashes on and off from point to point), so the line gets a point every 0.1 m here: the dashes the old engine was meant to have"""
     a, b = joint(pid, t, src, 'pelvis')[:2], (joint(pid, t, dst, 'pelvis')[:2] if isinstance(dst, str) else dst)
     L = max(1e-6, ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5)
-    u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]
-    return O('route', player=src, t0=t, t1=t + 0.5, pts=[[r3(a[0] + u[0] * trim), r3(a[1] + u[1] * trim)], [r3(b[0] - u[0] * trim), r3(b[1] - u[1] * trim)]], dashed=True, color=color, width=0.075, draw=0.3)
+    n = max(2, round((L - 2 * trim) / 0.1))
+    pts = [[r3(a[k] + (b[k] - a[k]) / L * (trim + (L - 2 * trim) * i / n)) for k in (0, 1)] for i in range(n + 1)]
+    line = lambda color, w: O('route', player=src, t0=t, t1=t + 0.5, pts=pts, dashed=True, color=color, width=w, draw=0.3)      # noqa: E731
+    return [line(NAVY, 0.15), line('#C9CED4' if dim else '#FFFFFF', 0.09)]
 
 
 def C(play_id, t, cam, **more):
@@ -208,7 +212,7 @@ def cells():
                    floor=[F('bodyRoute', id='O5', **{'from': roll['roll.start'], 'to': 5.127}), F('playerRing', ids=['O5'], state='attacker')])
     D['help'] = C(S, 3.88, orbit([-1.3, 4.9, 0.9], 12.4, 57, 8, 36), old=[soft(help_['players'][0], CYAN), O('arrow3d', player=help_['players'][0], t0=help_['t0'], t1=help_['t1'], color=CYAN, width=0.2, draw=0.3, consume=True), soft(help_['players'][2], '#FFFFFF')],
                   old_screen=[pin(help_['players'][0], 'HELP', 'white')], floor=[F('helpCommit', d=help_['players'][0], man=help_['players'][2], t0=help_['t0'], t1=help_['t1'])], labels=[W('HELP', help_['players'][0], 'defence')])
-    D['read'] = C(S, 3.9, orbit([-3.1, 3.3, 0.9], 14.5, 60, -50, 36), age=2.7, old=[pulse('O1'), dashed(S, 'O1', 'O5', 3.9, GOLD), dashed(S, 'O1', 'O4', 3.9)], old_screen=[pin('O5', 'LOB'), pin('O4', 'CORNER', 'white')],
+    D['read'] = C(S, 3.9, orbit([-3.1, 3.3, 0.9], 14.5, 60, -50, 36), age=2.7, old=[pulse('O1'), *dashed(S, 'O1', 'O5', 3.9), *dashed(S, 'O1', 'O4', 3.9, dim=True)], old_screen=[pin('O5', 'LOB'), pin('O4', 'CORNER', 'white')],
                   floor=[F('decisionTree', **{'from': 'O1', 'options': [{'to': 'O4', 'value': 0.29, 'kind': 'pass', 'over': True}, {'to': 'O5', 'value': 0.43, 'kind': 'pass', 'over': True}], 'taken': 1, 'step': 0.42, 'lock': 1.6})],
                   fx=[X('passArc', **{'from': 'O1', 'to': 'O4', 'taken': False, 'delay': 0.12, 'lock': 1.6}), X('passArc', **{'from': 'O1', 'to': 'O5', 'taken': True, 'delay': 0.54, 'lock': 1.6})],
                   labels=[W('CORNER', 'O4', 'space', px=38), W('LOB', 'O5', px=38)], calm=[{'players': ['O1', 'O4', 'O5'], 'at': [[0, 1.575, 0.9]], 'r': 1.35, 'k': 1}])
@@ -376,7 +380,7 @@ def board(title, rows, out, note='', width=2000, gap=10):
 SHEETS = {
     'players': ('Players: same moment, same camera', [
         [('old', 'body-o', 'Old', (0, 0.02, 1, 0.98)), ('new', 'body-o', 'New', (0, 0.02, 1, 0.98)), ('old', 'body-x', 'Old', (0, 0.02, 1, 0.98)), ('new', 'body-x', 'New', (0, 0.02, 1, 0.98))],
-        [('old', 'face', 'Old', (0.05, 0.12, 0.95, 0.62)), ('new', 'face', 'New', (0.05, 0.12, 0.95, 0.62)), ('old', 'hand', 'Old', (0.05, 0.25, 0.95, 0.75)), ('new', 'hand', 'New', (0.05, 0.25, 0.95, 0.75))],
+        [('old', 'face', 'Old', (0.05, 0.27, 0.95, 0.69)), ('new', 'face', 'New', (0.05, 0.27, 0.95, 0.69)), ('old', 'hand', 'Old', (0.03, 0.46, 0.97, 0.9)), ('new', 'hand', 'New', (0.03, 0.46, 0.97, 0.9))],
         [('old', f'p{i}', f'Old, attacker {i}', (0.06, 0.03, 0.94, 0.97)) for i in range(1, 6)], [('new', f'p{i}', f'New, attacker {i}', (0.06, 0.03, 0.94, 0.97)) for i in range(1, 6)]]),
     'movement': ('Movement: eight moments of the same plays', [
         [(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0.1, 1, 0.86)) for c, t in L] for L in ((('dribble', 'dribble'), ('crossover', 'crossover'), ('screen', 'screen contact'), ('closeout', 'closeout')), (('shot', 'shot'), ('landing', 'landing'), ('catch', 'catch'), ('finish', 'finish')))

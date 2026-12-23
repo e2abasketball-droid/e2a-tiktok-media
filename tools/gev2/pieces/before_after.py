@@ -13,10 +13,11 @@
 | 3 | The screen  | Spain: two screens, lob, finish               | elevated, basket up                               | contact of the bodies, who is free                        |
 | 4 | Light       | rotation: corner to wing, three               | low behind the shooter, rim and stands in sight   | one strong key against even light (look `cinematic3d`)    |
 | 5 | Camera      | zone: pass inside, finish                     | before: old automatic framing, now: smart camera  | size of the two who matter. The only chapter where the camera changes: that is its subject |
-| 6 | Explanation | Spain: the read, time stands still, then the lob | high from the weak side, slow turn             | dashed lines and pins against options that lock in        |
+| 6 | Explanation | Spain: the read, time stands still, then the lob | high, behind the ball handler, slow turn      | dashed lines and pins against two passes in the air, the right one locks in |
 
 One chapter = 118 frames = two bars of cine-07 (122 bpm): old for three beats, 12 frames of `goldSweep`, new for five beats, hard cut. Time and camera run on through
-the change: the old pictures are frames 0-49 of the path, the new shot starts at frame 38 of the same path. Words: BEFORE / NOW with the name of the chapter, nothing else.
+the change: the old pictures are frames 0-49 of the path, the new shot starts at frame 38 of the same path. Words: BEFORE / NOW with the name of the chapter, nothing else,
+top left, where no picture has a player.
 Copy it for another play: change CHAPTERS (play, time from marks, camera) and run the four lines above."""
 import argparse, json, pathlib, sys
 
@@ -27,8 +28,20 @@ import compare as K  # noqa: E402
 BAR2, OLD_N, SWEEP = 118, 50, 12          # frames of a chapter, of its old part (transition included), of the transition
 START = OLD_N - SWEEP                     # frame of the path where the new shot begins
 s = lambda f: round(f / 30, 4)            # noqa: E731
-CHAPTERS = [('players', 'Players', 'signatureV2'), ('iso-close', 'Movement', 'signatureV2'), ('spain-wide', 'The screen', 'signatureV2'),
-            ('light', 'Light', 'cinematic3d'), ('camera', 'Camera', 'signatureV2'), ('read', 'Explanation', 'signatureV2')]
+#           plate, word, look, who matters: [(players, from this mark on), ...] (tells the checks what the picture is about)
+CHAPTERS = [('players', 'Players', 'signatureV2', [(['O2'], 'start')]),
+            ('iso-close', 'Movement', 'signatureV2', [(['O2', 'X2'], 'start'), (['O2'], 'ADVANTAGE')]),
+            ('spain-wide', 'The screen', 'signatureV2', [(['O1', 'O5', 'X1'], 'start'), (['O1', 'O2', 'O5', 'X5'], 'contact.back'), (['O5', 'X5'], 'lob.catch')]),
+            ('light', 'Light', 'cinematic3d', [(['O3'], 'start')]),
+            ('camera', 'Camera', 'signatureV2', [(['O1', 'O4'], 'start'), (['O4'], 'dump.catch')]),
+            ('read', 'Explanation', 'signatureV2', [(['O1', 'O4', 'O5'], 'start'), (['O5'], 'LOB')])]
+
+
+def essential(pid, who):
+    """[(players, mark), ...] -> the list of the camera checks, by play second"""
+    M, end = K.play(pid)['marks'], 99
+    t = [M[m] for _, m in who] + [end]
+    return [{'ids': ids, 't0': a, 't1': b} for (ids, _), a, b in zip(who, t, t[1:])]
 
 
 def along(keys, t):
@@ -39,7 +52,7 @@ def along(keys, t):
     return keys[-1][1]
 
 
-def new_shot(name, style):
+def new_shot(name, style, cam):
     """second half of the path: same time map, same camera keys, clock set back by the first 38 frames"""
     p, t0, sec = K.path(name), s(START), s(BAR2 - START)
     # straight until the sweep is over (both engines show the same instant), then free
@@ -48,22 +61,23 @@ def new_shot(name, style):
     for k in ('floor', 'fx', 'labels', 'calm'):
         if p.get(k):
             shot[k] = p[k]
-    shot['intel'] = K.intel(p['play'])
+    shot['intel'], shot['cam'] = K.intel(p['play']), cam
     return shot
 
 
 def build(music=True):
     shots, cuts, layers, missing, at = [], [], [], [], 0
-    for i, (name, title, style) in enumerate(CHAPTERS):
-        d = K.SEQ / f'old-{name}'
+    for i, (name, title, style, who) in enumerate(CHAPTERS):
+        d, p = K.SEQ / f'old-{name}', K.path(name)
         missing += [f'{name}/{f:04d}' for f in range(OLD_N) if not (d / f'{f:04d}.jpg').exists()]
+        cam = {'why': p['what'], 'essential': essential(p['play'], who), 'allow': ['line', 'angle', 'flight', 'contact']}      # every chapter is another play: nothing to match at its cut
         # an old shot is a moving picture; anim and camera only tell the checks what is in it
-        shots.append(dict(K.new_spec(dict(K.path(name), seconds=s(OLD_N))), still=f'gev2/seq/old-{name}/####.jpg', stillN=OLD_N))
-        shots.append(new_shot(name, style))
+        shots.append(dict(K.new_spec(dict(p, seconds=s(OLD_N))), still=f'gev2/seq/old-{name}/####.jpg', stillN=OLD_N, cam=cam))
+        shots.append(new_shot(name, style, cam))
         cuts.append({'after': 2 * i, 'type': 'goldSweep', 'frames': SWEEP})
         mid = at + START + SWEEP // 2
-        layers += [{'type': 'word', 't0': s(at + (0 if i == 0 else 2)), 't1': s(mid - 3), 'args': {'text': 'Before', 'sub': title, 'size': 92, 'align': 'left', 'y': 0.685}},
-                   {'type': 'word', 't0': s(mid + 3), 't1': s(at + BAR2 - 1), 'args': {'text': 'Now', 'sub': title, 'size': 92, 'align': 'left', 'gold': True, 'y': 0.685}}]
+        word = lambda t, a, b, **k: {'type': 'word', 't0': s(a), 't1': s(b), 'args': {'text': t, 'sub': title, 'size': 92, 'align': 'left', 'y': 0.135, **k}}      # noqa: E731
+        layers += [word('Before', at, mid), word('Now', mid + 3, at + BAR2 - 1, gold=True)]
         at += BAR2
     layers.append({'type': 'mark', 't0': s(START), 't1': s(at)})
     E = {'format': 'reel', 'fps': 30, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': cuts, 'layers': layers}
