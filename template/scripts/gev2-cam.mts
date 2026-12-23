@@ -66,7 +66,7 @@ if (cmd === 'presets') {
   }
   const {cam: _c, focus: _f, ...first} = shots[0];
   void _c; void _f;
-  fs.writeFileSync(a[1], JSON.stringify({...first, tier: 'DEVELOPMENT', fps: 1, duration: labels.length, time, camera, labels}));
+  fs.writeFileSync(a[1], JSON.stringify({...first, tier: 'DEVELOPMENT', fps: 1, duration: labels.length, time, camera, labels: undefined, frameNames: labels}));
   console.log(a[1], labels.length, 'frames');
 } else if (cmd === 'geo') {
   const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec];

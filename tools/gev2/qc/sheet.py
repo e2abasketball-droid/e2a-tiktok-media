@@ -26,7 +26,7 @@ def frames(spec, n, serve, scale):
         fs = sorted(glob.glob(d + '/fr/*.jp*g'))
         if not fs:
             raise SystemExit('render failed: ' + (r.stdout + r.stderr)[-1500:])
-        return [(Image.open(f).copy(), lb) for f, lb in zip(fs, json.load(open(s))['labels'])]
+        return [(Image.open(f).copy(), lb) for f, lb in zip(fs, json.load(open(s))['frameNames'])]
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
