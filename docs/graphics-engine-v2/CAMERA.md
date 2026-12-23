@@ -111,3 +111,4 @@ Write a function in `presets.ts` that calls `frameFor` with who matters (`need`)
 - `halfCourt` in 9:16: players about 6 to 8 % tall. It is a "where are we" view, not a teaching view.
 - Occlusion is measured with capsules, not with cloth and hair. Words that an edit draws on the screen (not on the floor) are checked by time and
   zone, not by reading the picture. Flicker is not measured while the camera moves.
+- Bodies through each other are measured in 3D, also where the camera cannot see it: look at `qc.jpg` before you repair a hand that is hidden anyway.
