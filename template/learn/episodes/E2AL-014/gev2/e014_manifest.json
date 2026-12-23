@@ -1,0 +1,904 @@
+{
+ "chapters": [
+  {
+   "n": 2,
+   "title": "WEAKNESSES OF THE 1-3-1",
+   "at": 18.002
+  },
+  {
+   "n": 3,
+   "title": "OFFENSIVE POSITIONING",
+   "at": 55.642
+  },
+  {
+   "n": 4,
+   "title": "THE TWO-GUARD FRONT",
+   "at": 80.827
+  },
+  {
+   "n": 5,
+   "title": "ATTACKING THE CORNERS",
+   "at": 108.44
+  },
+  {
+   "n": 6,
+   "title": "BASELINE MOVEMENT & SHORT CORNER",
+   "at": 162.45
+  },
+  {
+   "n": 7,
+   "title": "USING THE HIGH POST",
+   "at": 194.624
+  },
+  {
+   "n": 8,
+   "title": "SKIP PASSES & BALL REVERSAL",
+   "at": 230.131
+  },
+  {
+   "n": 9,
+   "title": "ESCAPING TRAPS",
+   "at": 258.075
+  },
+  {
+   "n": 10,
+   "title": "ATTACKING NUMERICAL ADVANTAGES",
+   "at": 296.825
+  },
+  {
+   "n": 11,
+   "title": "COMMON MISTAKES",
+   "at": 328.665
+  }
+ ],
+ "shots": [
+  {
+   "id": "01-intro",
+   "at": 0.0,
+   "end": 12.005,
+   "play": "e2al14-c2-shift",
+   "remap_play": [
+    0.0,
+    4.53
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "01-break",
+   "at": 12.005,
+   "end": 18.002,
+   "play": "e2al14-c2-shift",
+   "remap_play": [
+    4.53,
+    9.397
+   ],
+   "cams": 2,
+   "ov3": 15,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "02-structure",
+   "at": 18.002,
+   "end": 28.152,
+   "play": "e2al14-c2-shift",
+   "remap_play": [
+    0.0,
+    0.0
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "02-trap",
+   "at": 28.152,
+   "end": 35.232,
+   "play": "e2al14-c9-wingtrap",
+   "remap_play": [
+    0.0,
+    2.95
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "02-spots",
+   "at": 35.232,
+   "end": 48.805,
+   "play": "e2al14-c2-shift",
+   "remap_play": [
+    0.0,
+    0.0
+   ],
+   "cams": 2,
+   "ov3": 20,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "02-distance",
+   "at": 48.805,
+   "end": 55.642,
+   "play": "e2al14-c2-shift",
+   "remap_play": [
+    0.7,
+    4.63
+   ],
+   "cams": 2,
+   "ov3": 15,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "03-bad",
+   "at": 55.642,
+   "end": 59.162,
+   "play": "e2al14-c3-bad",
+   "remap_play": [
+    0.6,
+    3.82
+   ],
+   "cams": 2,
+   "ov3": 11,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "03-good",
+   "at": 59.162,
+   "end": 73.952,
+   "play": "e2al14-c3-good",
+   "remap_play": [
+    0.0,
+    1.1
+   ],
+   "cams": 2,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "03-threats",
+   "at": 73.952,
+   "end": 80.827,
+   "play": "e2al14-c3-good",
+   "remap_play": [
+    1.1,
+    5.068
+   ],
+   "cams": 2,
+   "ov3": 18,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "04-chaser",
+   "at": 80.827,
+   "end": 89.857,
+   "play": "e2al14-c4-wing",
+   "remap_play": [
+    0.3,
+    1.788
+   ],
+   "cams": 2,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "04-stepup",
+   "at": 89.857,
+   "end": 97.157,
+   "play": "e2al14-c4-wing",
+   "remap_play": [
+    1.788,
+    4.531
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "04-hp",
+   "at": 97.157,
+   "end": 101.531,
+   "play": "e2al14-c4-hp",
+   "remap_play": [
+    1.818,
+    3.148
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "04-move",
+   "at": 101.531,
+   "end": 108.44,
+   "play": "e2al14-c4-hp",
+   "remap_play": [
+    0.4,
+    5.268
+   ],
+   "cams": 2,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "05-corner",
+   "at": 108.44,
+   "end": 118.108,
+   "play": "e2al14-c5-middle",
+   "remap_play": [
+    0.2,
+    1.1
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "05-middle",
+   "at": 118.108,
+   "end": 130.601,
+   "play": "e2al14-c5-middle",
+   "remap_play": [
+    1.1,
+    3.911
+   ],
+   "cams": 3,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "05-skip",
+   "at": 130.601,
+   "end": 140.608,
+   "play": "e2al14-c5-skip",
+   "remap_play": [
+    1.894,
+    5.764
+   ],
+   "cams": 2,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "05-wing",
+   "at": 140.608,
+   "end": 156.728,
+   "play": "e2al14-c5-wing",
+   "remap_play": [
+    0.4,
+    5.349
+   ],
+   "cams": 3,
+   "ov3": 16,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "05-wing-skip",
+   "at": 156.728,
+   "end": 162.45,
+   "play": "e2al14-c5-wing-skip",
+   "remap_play": [
+    1.894,
+    5.814
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "06-eyes",
+   "at": 162.45,
+   "end": 168.64,
+   "play": "e2al14-c6-lay",
+   "remap_play": [
+    0.2,
+    2.605
+   ],
+   "cams": 2,
+   "ov3": 15,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "06-runner",
+   "at": 168.64,
+   "end": 177.36,
+   "play": "e2al14-c6-lay",
+   "remap_play": [
+    2.605,
+    5.15
+   ],
+   "cams": 2,
+   "ov3": 15,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "06-sc-layup",
+   "at": 177.36,
+   "end": 187.48,
+   "play": "e2al14-c6-lay",
+   "remap_play": [
+    5.15,
+    8.105
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "06-sc-dump",
+   "at": 187.48,
+   "end": 191.12,
+   "play": "e2al14-c6-dump",
+   "remap_play": [
+    5.1,
+    7.825
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "06-sc-kick",
+   "at": 191.12,
+   "end": 194.624,
+   "play": "e2al14-c6-kick",
+   "remap_play": [
+    7.383,
+    10.411
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "07-hp",
+   "at": 194.624,
+   "end": 204.121,
+   "play": "e2al14-c7-stepup",
+   "remap_play": [
+    0.0,
+    3.142
+   ],
+   "cams": 2,
+   "ov3": 15,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "07-read-stepup",
+   "at": 204.121,
+   "end": 212.691,
+   "play": "e2al14-c7-stepup",
+   "remap_play": [
+    2.492,
+    6.287
+   ],
+   "cams": 3,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "07-read-pinch",
+   "at": 212.691,
+   "end": 217.451,
+   "play": "e2al14-c7-pinch",
+   "remap_play": [
+    2.592,
+    6.2
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "07-read-shoot",
+   "at": 217.451,
+   "end": 222.755,
+   "play": "e2al14-c7-shoot",
+   "remap_play": [
+    2.592,
+    5.062
+   ],
+   "cams": 2,
+   "ov3": 11,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "07-flash",
+   "at": 222.755,
+   "end": 230.131,
+   "play": "e2al14-c7-stepup",
+   "remap_play": [
+    0.2,
+    2.85
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "08-reversal",
+   "at": 230.131,
+   "end": 238.401,
+   "play": "e2al14-c8-reversal",
+   "remap_play": [
+    0.3,
+    5.525
+   ],
+   "cams": 2,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "08-skip",
+   "at": 238.401,
+   "end": 248.481,
+   "play": "e2al14-c8-skip",
+   "remap_play": [
+    0.0,
+    2.4
+   ],
+   "cams": 2,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "08-longrun",
+   "at": 248.481,
+   "end": 258.075,
+   "play": "e2al14-c8-skip",
+   "remap_play": [
+    0.9,
+    3.92
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "09-wingtrap",
+   "at": 258.075,
+   "end": 260.775,
+   "play": "e2al14-c9-wingtrap",
+   "remap_play": [
+    0.0,
+    1.53
+   ],
+   "cams": 2,
+   "ov3": 11,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "09-cornertrap",
+   "at": 260.775,
+   "end": 269.625,
+   "play": "e2al14-c9-cornertrap",
+   "remap_play": [
+    1.396,
+    2.796
+   ],
+   "cams": 2,
+   "ov3": 11,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "09-retreat",
+   "at": 269.625,
+   "end": 277.025,
+   "play": "e2al14-c9-retreat",
+   "remap_play": [
+    0.2,
+    3.336
+   ],
+   "cams": 2,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "09-escape",
+   "at": 277.025,
+   "end": 284.985,
+   "play": "e2al14-c9-wingtrap",
+   "remap_play": [
+    0.55,
+    3.05
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "09-outlets",
+   "at": 284.985,
+   "end": 296.825,
+   "play": "e2al14-c9-cornertrap",
+   "remap_play": [
+    1.594,
+    5.116
+   ],
+   "cams": 3,
+   "ov3": 16,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "10-4v3",
+   "at": 296.825,
+   "end": 303.442,
+   "play": "e2al14-c10-short",
+   "remap_play": [
+    0.0,
+    1.485
+   ],
+   "cams": 2,
+   "ov3": 16,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "10-pass-out",
+   "at": 303.442,
+   "end": 311.935,
+   "play": "e2al14-c10-short",
+   "remap_play": [
+    1.485,
+    4.15
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "10-fly",
+   "at": 311.935,
+   "end": 320.345,
+   "play": "e2al14-c10-fly",
+   "remap_play": [
+    2.75,
+    7.085
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "10-short",
+   "at": 320.345,
+   "end": 324.385,
+   "play": "e2al14-c10-short",
+   "remap_play": [
+    3.55,
+    5.77
+   ],
+   "cams": 2,
+   "ov3": 11,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "10-extra",
+   "at": 324.385,
+   "end": 328.665,
+   "play": "e2al14-c10-extra",
+   "remap_play": [
+    3.55,
+    7.426
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m1-wrong",
+   "at": 328.665,
+   "end": 334.475,
+   "play": "e2al14-m1-wrong",
+   "remap_play": [
+    0.4,
+    6.116
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m1-right",
+   "at": 334.475,
+   "end": 339.385,
+   "play": "e2al14-m1-right",
+   "remap_play": [
+    0.4,
+    5.292
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m2-wrong",
+   "at": 339.385,
+   "end": 346.715,
+   "play": "e2al14-m2-wrong",
+   "remap_play": [
+    0.1,
+    4.45
+   ],
+   "cams": 2,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m2-right",
+   "at": 346.715,
+   "end": 351.545,
+   "play": "e2al14-c3-good",
+   "remap_play": [
+    0.6,
+    5.168
+   ],
+   "cams": 2,
+   "ov3": 17,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m3-wrong",
+   "at": 351.545,
+   "end": 358.715,
+   "play": "e2al14-m3-wrong",
+   "remap_play": [
+    0.5,
+    7.705
+   ],
+   "cams": 2,
+   "ov3": 15,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m3-right",
+   "at": 358.715,
+   "end": 363.385,
+   "play": "e2al14-c8-reversal",
+   "remap_play": [
+    0.5,
+    5.299
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m4-wrong",
+   "at": 363.385,
+   "end": 371.115,
+   "play": "e2al14-m4-wrong",
+   "remap_play": [
+    0.4,
+    3.268
+   ],
+   "cams": 2,
+   "ov3": 13,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m4-right",
+   "at": 371.115,
+   "end": 376.305,
+   "play": "e2al14-c6-dump",
+   "remap_play": [
+    3.549,
+    7.725
+   ],
+   "cams": 2,
+   "ov3": 14,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m5-wrong",
+   "at": 376.305,
+   "end": 383.235,
+   "play": "e2al14-m5-wrong",
+   "remap_play": [
+    0.2,
+    2.74
+   ],
+   "cams": 2,
+   "ov3": 12,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "11-m5-right",
+   "at": 383.235,
+   "end": 387.995,
+   "play": "e2al14-c8-skip",
+   "remap_play": [
+    0.3,
+    2.6
+   ],
+   "cams": 2,
+   "ov3": 11,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "12-summary",
+   "at": 387.995,
+   "end": 404.945,
+   "play": "e2al14-c3-good",
+   "remap_play": [
+    0.6,
+    6.444
+   ],
+   "cams": 2,
+   "ov3": 11,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  },
+  {
+   "id": "13-end",
+   "at": 404.945,
+   "end": 409.145,
+   "play": "e2al14-c3-good",
+   "remap_play": [
+    0.0,
+    0.0
+   ],
+   "cams": 2,
+   "ov3": 0,
+   "keys": [
+    "screen",
+    "sfx"
+   ]
+  }
+ ]
+}
