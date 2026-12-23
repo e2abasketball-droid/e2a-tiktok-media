@@ -34,6 +34,33 @@ MID = {(8, 'paint.'): 0.8, (15, 'penetration.'): 0.8, (25, 'decisions.'): 0.8, (
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 
+# ---- V3 (corrections batch 01, 2026-12-11): patched take (learn/tools/v3_splice.py) + V3 script.json; PAUSES / MID
+# above stay in V2 line indexes and are remapped through script.json "v3_map" (learn/tools/v3map.py).
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+from v3map import remap_pauses  # noqa: E402
+_S3 = json.load(open(os.path.join(D, 'script.json')))
+WORDS = 'e2al004.words.json'
+if _S3.get('v3_map'):
+    RAW = os.path.join(T, 'public/e2al004/take-raw.v3.flac')     # lossless copy of v3_splice.py's take-raw.v3.wav (tracked in git)
+    if not os.path.exists(RAW):
+        RAW = os.path.join(T, 'public/e2al004/take-raw.v3.wav')
+    WORDS = 'e2al004.words.v3.json'
+    if _S3.get('v6'):
+        # V6 (owner 16 Dec, Errors 09/10): V3 take + localized patch (_v6_take.py). The summary keeps its 1.4 s pause
+        # before the new principles intro; a short beat after the intro, a breath before "E two A Learn" and between
+        # "Learn." and "More than a game." (natural pause of the brand close)
+        RAW = os.path.join(T, _S3['v6']['take'])
+        WORDS = _S3['v6']['words']
+        MID = {**MID, (54, 'adapt.'): 0.55, (54, 'Learn.'): 0.3}
+    PAUSES, MID, V3_DROPPED_MID = remap_pauses(PAUSES, globals().get('MID', {}), _S3)
+    if _S3.get('v6'):
+        _i = [k for k, (kind, j) in enumerate(_S3['v3_map']) if kind == 'new'][-1]   # the principles intro
+        PAUSES[_i - 1], PAUSES[_i] = 1.4, 0.5
+    if V3_DROPPED_MID:
+        print('V3: in-line pauses dropped (word reworded):', V3_DROPPED_MID)
+
+
 def load(p):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                                         capture_output=True, check=True).stdout, dtype=np.float32).copy()
@@ -57,7 +84,7 @@ def quietest(x, a, b, win=0.02):
 
 def main():
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
-    words = json.load(open(os.path.join(D, 'e2al004.words.json')))
+    words = json.load(open(os.path.join(D, WORDS)))
     x = load(RAW)
     sil = silences(RAW)
     sil_short = silences(RAW, d=0.1)

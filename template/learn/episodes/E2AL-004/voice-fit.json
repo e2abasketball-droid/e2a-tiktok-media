@@ -1,6 +1,6 @@
 {
- "take_s": 306.48,
- "voice_s": 396.78,
+ "take_s": 371.818,
+ "voice_s": 464.868,
  "lead": 3.2,
  "tail": 4.0,
  "cuts": [
@@ -8,21 +8,21 @@
    "after_line": 0,
    "after_word": null,
    "silence": [
-    9.603,
-    10.261
+    10.885,
+    11.518
    ],
-   "cut": 9.8109,
+   "cut": 11.143,
    "pause": 1.2,
-   "rms_db_pm40ms": -86.6
+   "rms_db_pm40ms": -93.0
   },
   {
    "after_line": 1,
    "after_word": null,
    "silence": [
-    13.508,
-    14.005
+    14.765,
+    15.262
    ],
-   "cut": 13.8612,
+   "cut": 15.1179,
    "pause": 0.8,
    "rms_db_pm40ms": -86.5
   },
@@ -30,10 +30,10 @@
    "after_line": 2,
    "after_word": null,
    "silence": [
-    23.344,
-    23.752
+    24.601,
+    25.009
    ],
-   "cut": 23.552,
+   "cut": 24.8086,
    "pause": 0.6,
    "rms_db_pm40ms": -86.9
   },
@@ -41,10 +41,10 @@
    "after_line": 3,
    "after_word": null,
    "silence": [
-    31.721,
-    32.138
+    32.977,
+    33.395
    ],
-   "cut": 31.9151,
+   "cut": 33.1718,
    "pause": 1.0,
    "rms_db_pm40ms": -86.8
   },
@@ -52,10 +52,10 @@
    "after_line": 4,
    "after_word": null,
    "silence": [
-    39.455,
-    39.943
+    40.712,
+    41.2
    ],
-   "cut": 39.6512,
+   "cut": 40.9078,
    "pause": 1.0,
    "rms_db_pm40ms": -86.3
   },
@@ -63,10 +63,10 @@
    "after_line": 5,
    "after_word": null,
    "silence": [
-    41.894,
-    42.267
+    43.151,
+    43.524
    ],
-   "cut": 42.1636,
+   "cut": 43.4203,
    "pause": 0.8,
    "rms_db_pm40ms": -87.2
   },
@@ -74,10 +74,10 @@
    "after_line": 6,
    "after_word": null,
    "silence": [
-    48.794,
-    49.124
+    50.049,
+    50.38
    ],
-   "cut": 49.0218,
+   "cut": 50.2784,
    "pause": 0.8,
    "rms_db_pm40ms": -88.8
   },
@@ -85,10 +85,10 @@
    "after_line": 7,
    "after_word": null,
    "silence": [
-    53.992,
-    54.367
+    55.249,
+    55.624
    ],
-   "cut": 54.186,
+   "cut": 55.4426,
    "pause": 1.2,
    "rms_db_pm40ms": -88.4
   },
@@ -96,10 +96,10 @@
    "after_line": 8,
    "after_word": "paint.",
    "silence": [
-    58.685,
-    59.057
+    59.941,
+    60.314
    ],
-   "cut": 58.8692,
+   "cut": 60.1259,
    "pause": 0.8,
    "rms_db_pm40ms": -89.4
   },
@@ -107,10 +107,10 @@
    "after_line": 8,
    "after_word": null,
    "silence": [
-    62.213,
-    62.533
+    63.469,
+    63.79
    ],
-   "cut": 62.3454,
+   "cut": 63.602,
    "pause": 1.5,
    "rms_db_pm40ms": -87.8
   },
@@ -118,10 +118,10 @@
    "after_line": 9,
    "after_word": null,
    "silence": [
-    68.02,
-    68.322
+    69.277,
+    69.579
    ],
-   "cut": 68.1783,
+   "cut": 69.4346,
    "pause": 1.4,
    "rms_db_pm40ms": -86.9
   },
@@ -129,54 +129,54 @@
    "after_line": 10,
    "after_word": null,
    "silence": [
-    71.61,
-    71.946
+    73.252,
+    73.608
    ],
-   "cut": 71.7478,
+   "cut": 73.3514,
    "pause": 1.6,
-   "rms_db_pm40ms": -87.2
+   "rms_db_pm40ms": -180.0
   },
   {
    "after_line": 11,
    "after_word": null,
    "silence": [
-    76.285,
-    76.787
+    87.188,
+    88.124
    ],
-   "cut": 76.4682,
+   "cut": 87.4319,
    "pause": 1.0,
-   "rms_db_pm40ms": -88.4
+   "rms_db_pm40ms": -97.0
   },
   {
    "after_line": 12,
    "after_word": null,
    "silence": [
-    78.806,
-    79.198
+    91.173,
+    92.145
    ],
-   "cut": 78.9868,
+   "cut": 91.4576,
    "pause": 0.8,
-   "rms_db_pm40ms": -88.8
+   "rms_db_pm40ms": -91.4
   },
   {
    "after_line": 13,
    "after_word": null,
    "silence": [
-    83.682,
-    84.026
+    99.79,
+    100.459
    ],
-   "cut": 83.8576,
+   "cut": 100.1694,
    "pause": 0.6,
-   "rms_db_pm40ms": -87.3
+   "rms_db_pm40ms": -91.9
   },
   {
    "after_line": 14,
    "after_word": null,
    "silence": [
-    93.452,
-    93.792
+    109.836,
+    110.168
    ],
-   "cut": 93.6282,
+   "cut": 110.0126,
    "pause": 1.4,
    "rms_db_pm40ms": -88.8
   },
@@ -184,21 +184,21 @@
    "after_line": 15,
    "after_word": "penetration.",
    "silence": [
-    96.769,
-    97.181
+    113.154,
+    113.566
    ],
-   "cut": 97.031,
+   "cut": 113.4154,
    "pause": 0.8,
-   "rms_db_pm40ms": -87.9
+   "rms_db_pm40ms": -88.0
   },
   {
    "after_line": 15,
    "after_word": null,
    "silence": [
-    100.582,
-    100.903
+    116.966,
+    117.287
    ],
-   "cut": 100.7369,
+   "cut": 117.1213,
    "pause": 1.2,
    "rms_db_pm40ms": -87.3
   },
@@ -206,540 +206,617 @@
    "after_line": 16,
    "after_word": null,
    "silence": [
-    108.122,
-    108.549
+    125.004,
+    125.387
    ],
-   "cut": 108.351,
-   "pause": 1.8,
-   "rms_db_pm40ms": -88.6
+   "cut": 125.1098,
+   "pause": 0.35,
+   "rms_db_pm40ms": -180.0
   },
   {
    "after_line": 17,
    "after_word": null,
    "silence": [
-    110.616,
-    110.983
+    133.836,
+    134.88
    ],
-   "cut": 110.7878,
-   "pause": 0.8,
-   "rms_db_pm40ms": -89.2
+   "cut": 134.2018,
+   "pause": 0.35,
+   "rms_db_pm40ms": -91.9
   },
   {
    "after_line": 18,
    "after_word": null,
    "silence": [
-    119.121,
-    119.472
+    142.599,
+    143.646
    ],
-   "cut": 119.3134,
-   "pause": 1.2,
-   "rms_db_pm40ms": -87.5
+   "cut": 142.9597,
+   "pause": 0.35,
+   "rms_db_pm40ms": -92.7
   },
   {
    "after_line": 19,
    "after_word": null,
    "silence": [
-    124.657,
-    124.996
+    151.564,
+    152.583
    ],
-   "cut": 124.7814,
-   "pause": 0.8,
-   "rms_db_pm40ms": -86.7
+   "cut": 151.8994,
+   "pause": 0.35,
+   "rms_db_pm40ms": -94.4
   },
   {
    "after_line": 20,
    "after_word": null,
    "silence": [
-    129.963,
-    130.263
+    157.543,
+    158.219
    ],
-   "cut": 130.1444,
-   "pause": 1.0,
-   "rms_db_pm40ms": -87.4
+   "cut": 157.9294,
+   "pause": 1.8,
+   "rms_db_pm40ms": -95.6
   },
   {
    "after_line": 21,
    "after_word": null,
    "silence": [
-    135.486,
-    135.832
+    160.215,
+    160.583
    ],
-   "cut": 135.6963,
-   "pause": 1.8,
-   "rms_db_pm40ms": -88.0
+   "cut": 160.3872,
+   "pause": 0.8,
+   "rms_db_pm40ms": -89.2
   },
   {
    "after_line": 22,
    "after_word": null,
    "silence": [
-    142.366,
-    142.748
+    168.72,
+    169.07
    ],
-   "cut": 142.5502,
-   "pause": 1.6,
-   "rms_db_pm40ms": -89.2
+   "cut": 168.9127,
+   "pause": 1.2,
+   "rms_db_pm40ms": -87.6
   },
   {
    "after_line": 23,
    "after_word": null,
    "silence": [
-    144.782,
-    145.143
+    174.256,
+    174.595
    ],
-   "cut": 144.8957,
+   "cut": 174.3808,
    "pause": 0.8,
-   "rms_db_pm40ms": -86.9
+   "rms_db_pm40ms": -86.7
   },
   {
    "after_line": 24,
    "after_word": null,
    "silence": [
-    153.183,
-    153.417
+    179.562,
+    179.862
    ],
-   "cut": 153.3484,
-   "pause": 1.2,
-   "rms_db_pm40ms": -86.9
-  },
-  {
-   "after_line": 25,
-   "after_word": "decisions.",
-   "silence": [
-    158.286,
-    158.542
-   ],
-   "cut": 158.4603,
-   "pause": 0.8,
-   "rms_db_pm40ms": -88.0
+   "cut": 179.7438,
+   "pause": 1.0,
+   "rms_db_pm40ms": -87.4
   },
   {
    "after_line": 25,
    "after_word": null,
    "silence": [
-    161.558,
-    161.816
+    185.085,
+    185.432
    ],
-   "cut": 161.7409,
-   "pause": 1.4,
-   "rms_db_pm40ms": -87.9
+   "cut": 185.2957,
+   "pause": 1.8,
+   "rms_db_pm40ms": -88.0
   },
   {
    "after_line": 26,
    "after_word": null,
    "silence": [
-    169.148,
-    169.432
+    191.965,
+    192.347
    ],
-   "cut": 169.3402,
-   "pause": 2.0,
-   "rms_db_pm40ms": -88.5
+   "cut": 192.1496,
+   "pause": 1.6,
+   "rms_db_pm40ms": -89.3
   },
   {
    "after_line": 27,
    "after_word": null,
    "silence": [
-    175.981,
-    176.42
+    194.381,
+    194.742
    ],
-   "cut": 176.193,
-   "pause": 1.2,
-   "rms_db_pm40ms": -86.8
+   "cut": 194.4951,
+   "pause": 0.8,
+   "rms_db_pm40ms": -86.9
   },
   {
    "after_line": 28,
    "after_word": null,
    "silence": [
-    178.474,
-    178.775
+    202.782,
+    203.017
    ],
-   "cut": 178.6898,
+   "cut": 202.9482,
+   "pause": 1.2,
+   "rms_db_pm40ms": -86.9
+  },
+  {
+   "after_line": 29,
+   "after_word": "decisions.",
+   "silence": [
+    207.886,
+    208.142
+   ],
+   "cut": 208.0597,
    "pause": 0.8,
-   "rms_db_pm40ms": -87.5
+   "rms_db_pm40ms": -88.0
   },
   {
    "after_line": 29,
    "after_word": null,
    "silence": [
-    186.312,
-    186.628
+    211.157,
+    211.416
    ],
-   "cut": 186.538,
-   "pause": 1.2,
-   "rms_db_pm40ms": -87.8
+   "cut": 211.3403,
+   "pause": 1.4,
+   "rms_db_pm40ms": -87.9
   },
   {
    "after_line": 30,
    "after_word": null,
    "silence": [
-    193.551,
-    193.844
+    218.747,
+    219.338
    ],
-   "cut": 193.6591,
-   "pause": 1.6,
-   "rms_db_pm40ms": -70.7
-  },
-  {
-   "after_line": 31,
-   "after_word": "collapses.",
-   "silence": [
-    199.298,
-    199.566
-   ],
-   "cut": 199.489,
-   "pause": 1.0,
-   "rms_db_pm40ms": -87.4
+   "cut": 218.9856,
+   "pause": 2.0,
+   "rms_db_pm40ms": -93.8
   },
   {
    "after_line": 31,
    "after_word": null,
    "silence": [
-    201.988,
-    202.453
+    229.477,
+    230.314
    ],
-   "cut": 202.2701,
-   "pause": 2.2,
-   "rms_db_pm40ms": -86.6
+   "cut": 229.9466,
+   "pause": 1.2,
+   "rms_db_pm40ms": -93.4
   },
   {
    "after_line": 32,
    "after_word": null,
    "silence": [
-    205.589,
-    205.865
+    232.368,
+    232.669
    ],
-   "cut": 205.7764,
+   "cut": 232.5838,
    "pause": 0.8,
-   "rms_db_pm40ms": -89.0
+   "rms_db_pm40ms": -87.5
   },
   {
    "after_line": 33,
    "after_word": null,
    "silence": [
-    220.866,
-    221.253
+    240.206,
+    240.521
    ],
-   "cut": 221.015,
-   "pause": 1.5,
-   "rms_db_pm40ms": -73.5
+   "cut": 240.4319,
+   "pause": 1.2,
+   "rms_db_pm40ms": -87.8
   },
   {
    "after_line": 34,
    "after_word": null,
    "silence": [
-    226.616,
-    227.041
+    247.445,
+    247.738
    ],
-   "cut": 226.7416,
-   "pause": 1.2,
-   "rms_db_pm40ms": -73.0
+   "cut": 247.553,
+   "pause": 1.6,
+   "rms_db_pm40ms": -70.7
+  },
+  {
+   "after_line": 35,
+   "after_word": "collapses.",
+   "silence": [
+    253.193,
+    253.46
+   ],
+   "cut": 253.3832,
+   "pause": 1.0,
+   "rms_db_pm40ms": -87.4
   },
   {
    "after_line": 35,
    "after_word": null,
    "silence": [
-    229.589,
-    229.878
+    256.53,
+    256.879
    ],
-   "cut": 229.7815,
-   "pause": 0.8,
-   "rms_db_pm40ms": -88.0
+   "cut": 256.6273,
+   "pause": 2.2,
+   "rms_db_pm40ms": -180.0
   },
   {
    "after_line": 36,
    "after_word": null,
    "silence": [
-    233.586,
-    233.943
+    259.402,
+    260.471
    ],
-   "cut": 233.7334,
-   "pause": 1.4,
-   "rms_db_pm40ms": -76.5
+   "cut": 259.8298,
+   "pause": 0.8,
+   "rms_db_pm40ms": -94.6
   },
   {
    "after_line": 37,
    "after_word": null,
    "silence": [
-    238.434,
-    238.763
+    278.97,
+    279.73
    ],
-   "cut": 238.549,
-   "pause": 1.4,
-   "rms_db_pm40ms": -72.8
+   "cut": 279.4398,
+   "pause": 1.5,
+   "rms_db_pm40ms": -96.2
   },
   {
    "after_line": 38,
    "after_word": null,
    "silence": [
-    242.531,
-    242.813
+    284.883,
+    285.308
    ],
-   "cut": 242.7311,
-   "pause": 1.4,
-   "rms_db_pm40ms": -87.8
+   "cut": 285.0086,
+   "pause": 1.2,
+   "rms_db_pm40ms": -73.0
   },
   {
    "after_line": 39,
    "after_word": null,
    "silence": [
-    248.446,
-    248.757
+    287.856,
+    288.145
    ],
-   "cut": 248.6619,
-   "pause": 1.4,
-   "rms_db_pm40ms": -88.6
+   "cut": 288.0484,
+   "pause": 0.8,
+   "rms_db_pm40ms": -88.0
   },
   {
    "after_line": 40,
    "after_word": null,
    "silence": [
-    252.382,
-    252.661
+    291.853,
+    292.21
    ],
-   "cut": 252.5808,
+   "cut": 292.0003,
    "pause": 1.4,
-   "rms_db_pm40ms": -88.7
+   "rms_db_pm40ms": -76.5
   },
   {
    "after_line": 41,
    "after_word": null,
    "silence": [
-    254.632,
-    255.016
+    296.701,
+    297.03
    ],
-   "cut": 254.8212,
-   "pause": 1.0,
-   "rms_db_pm40ms": -87.0
+   "cut": 296.8159,
+   "pause": 1.4,
+   "rms_db_pm40ms": -72.8
   },
   {
    "after_line": 42,
    "after_word": null,
    "silence": [
-    257.617,
-    257.886
+    300.798,
+    301.08
    ],
-   "cut": 257.8087,
-   "pause": 0.8,
-   "rms_db_pm40ms": -88.8
-  },
-  {
-   "after_line": 43,
-   "after_word": "communication.",
-   "silence": [
-    259.063,
-    259.275
-   ],
-   "cut": 259.212,
-   "pause": 1.6,
-   "rms_db_pm40ms": -87.5
+   "cut": 300.998,
+   "pause": 1.4,
+   "rms_db_pm40ms": -87.8
   },
   {
    "after_line": 43,
    "after_word": null,
    "silence": [
-    260.172,
-    260.496
+    306.711,
+    307.024
    ],
-   "cut": 260.405,
+   "cut": 306.9288,
+   "pause": 1.4,
+   "rms_db_pm40ms": -88.6
+  },
+  {
+   "after_line": 44,
+   "after_word": null,
+   "silence": [
+    310.648,
+    310.928
+   ],
+   "cut": 310.8478,
+   "pause": 1.4,
+   "rms_db_pm40ms": -88.7
+  },
+  {
+   "after_line": 45,
+   "after_word": null,
+   "silence": [
+    312.899,
+    313.282
+   ],
+   "cut": 313.0881,
+   "pause": 1.0,
+   "rms_db_pm40ms": -87.0
+  },
+  {
+   "after_line": 46,
+   "after_word": null,
+   "silence": [
+    315.884,
+    316.153
+   ],
+   "cut": 316.0758,
+   "pause": 0.8,
+   "rms_db_pm40ms": -88.9
+  },
+  {
+   "after_line": 47,
+   "after_word": "communication.",
+   "silence": [
+    317.33,
+    317.542
+   ],
+   "cut": 317.479,
+   "pause": 1.6,
+   "rms_db_pm40ms": -87.5
+  },
+  {
+   "after_line": 47,
+   "after_word": null,
+   "silence": [
+    318.439,
+    318.763
+   ],
+   "cut": 318.672,
    "pause": 1.3,
    "rms_db_pm40ms": -87.4
   },
   {
-   "after_line": 44,
+   "after_line": 48,
    "after_word": "angle.",
    "silence": [
-    261.824,
-    262.028
+    320.091,
+    320.297
    ],
-   "cut": 261.967,
+   "cut": 320.2353,
    "pause": 1.6,
    "rms_db_pm40ms": -86.0
   },
   {
-   "after_line": 44,
+   "after_line": 48,
    "after_word": null,
    "silence": [
-    263.551,
-    263.877
+    321.818,
+    322.144
    ],
-   "cut": 263.7812,
+   "cut": 322.0481,
    "pause": 1.3,
    "rms_db_pm40ms": -87.8
   },
   {
-   "after_line": 45,
+   "after_line": 49,
    "after_word": "recovery.",
    "silence": [
-    265.31,
-    265.546
+    323.577,
+    323.813
    ],
-   "cut": 265.3956,
+   "cut": 323.6625,
    "pause": 1.6,
    "rms_db_pm40ms": -69.7
   },
   {
-   "after_line": 45,
+   "after_line": 49,
    "after_word": null,
    "silence": [
-    266.636,
-    266.935
+    324.903,
+    325.202
    ],
-   "cut": 266.8503,
+   "cut": 325.1172,
    "pause": 1.3,
    "rms_db_pm40ms": -87.8
   },
   {
-   "after_line": 46,
+   "after_line": 50,
    "after_word": "switch.",
    "silence": [
-    268.366,
-    268.512
+    326.633,
+    326.779
    ],
-   "cut": 268.4216,
+   "cut": 326.6885,
    "pause": 1.6,
    "rms_db_pm40ms": -67.0
   },
   {
-   "after_line": 46,
+   "after_line": 50,
    "after_word": null,
    "silence": [
-    269.561,
-    269.888
+    327.828,
+    328.155
    ],
-   "cut": 269.67,
+   "cut": 327.9369,
    "pause": 1.3,
    "rms_db_pm40ms": -75.3
   },
   {
-   "after_line": 47,
+   "after_line": 51,
    "after_word": "hedge.",
    "silence": [
-    271.89,
-    272.029
+    330.157,
+    330.296
    ],
-   "cut": 271.9825,
+   "cut": 330.2494,
    "pause": 1.6,
-   "rms_db_pm40ms": -83.2
+   "rms_db_pm40ms": -83.4
   },
   {
-   "after_line": 47,
+   "after_line": 51,
    "after_word": null,
    "silence": [
-    272.839,
-    273.223
+    331.106,
+    331.49
    ],
-   "cut": 273.07,
+   "cut": 331.3369,
    "pause": 1.3,
    "rms_db_pm40ms": -86.0
   },
   {
-   "after_line": 48,
+   "after_line": 52,
    "after_word": "blitz.",
    "silence": [
-    274.268,
-    274.472
+    332.534,
+    332.739
    ],
-   "cut": 274.411,
+   "cut": 332.6778,
    "pause": 1.6,
    "rms_db_pm40ms": -87.5
-  },
-  {
-   "after_line": 48,
-   "after_word": null,
-   "silence": [
-    275.369,
-    275.672
-   ],
-   "cut": 275.5815,
-   "pause": 1.3,
-   "rms_db_pm40ms": -88.6
-  },
-  {
-   "after_line": 49,
-   "after_word": "roller.",
-   "silence": [
-    277.051,
-    277.251
-   ],
-   "cut": 277.169,
-   "pause": 1.6,
-   "rms_db_pm40ms": -85.4
-  },
-  {
-   "after_line": 49,
-   "after_word": null,
-   "silence": [
-    278.93,
-    279.221
-   ],
-   "cut": 279.1309,
-   "pause": 1.3,
-   "rms_db_pm40ms": -87.7
-  },
-  {
-   "after_line": 50,
-   "after_word": "rotation.",
-   "silence": [
-    280.916,
-    281.176
-   ],
-   "cut": 281.0979,
-   "pause": 1.6,
-   "rms_db_pm40ms": -87.5
-  },
-  {
-   "after_line": 50,
-   "after_word": null,
-   "silence": [
-    282.501,
-    282.841
-   ],
-   "cut": 282.7403,
-   "pause": 1.3,
-   "rms_db_pm40ms": -87.2
-  },
-  {
-   "after_line": 51,
-   "after_word": "coverages.",
-   "silence": [
-    284.727,
-    284.901
-   ],
-   "cut": 284.8475,
-   "pause": 1.6,
-   "rms_db_pm40ms": -85.2
-  },
-  {
-   "after_line": 51,
-   "after_word": null,
-   "silence": [
-    286.68,
-    287.066
-   ],
-   "cut": 286.8698,
-   "pause": 1.3,
-   "rms_db_pm40ms": -86.8
   },
   {
    "after_line": 52,
    "after_word": null,
    "silence": [
-    288.961,
-    289.285
+    333.636,
+    333.939
    ],
-   "cut": 289.0973,
-   "pause": 0.8,
-   "rms_db_pm40ms": -77.9
+   "cut": 333.8484,
+   "pause": 1.3,
+   "rms_db_pm40ms": -88.6
+  },
+  {
+   "after_line": 53,
+   "after_word": "roller.",
+   "silence": [
+    335.318,
+    335.518
+   ],
+   "cut": 335.4359,
+   "pause": 1.6,
+   "rms_db_pm40ms": -85.4
   },
   {
    "after_line": 53,
    "after_word": null,
    "silence": [
-    298.542,
-    298.839
+    337.197,
+    337.488
    ],
-   "cut": 298.6535,
+   "cut": 337.3978,
+   "pause": 1.3,
+   "rms_db_pm40ms": -87.7
+  },
+  {
+   "after_line": 54,
+   "after_word": "rotation.",
+   "silence": [
+    339.183,
+    339.443
+   ],
+   "cut": 339.3649,
+   "pause": 1.6,
+   "rms_db_pm40ms": -87.5
+  },
+  {
+   "after_line": 54,
+   "after_word": null,
+   "silence": [
+    340.767,
+    341.108
+   ],
+   "cut": 341.0072,
+   "pause": 1.3,
+   "rms_db_pm40ms": -87.2
+  },
+  {
+   "after_line": 55,
+   "after_word": "coverages.",
+   "silence": [
+    342.994,
+    343.168
+   ],
+   "cut": 343.1145,
+   "pause": 1.6,
+   "rms_db_pm40ms": -85.2
+  },
+  {
+   "after_line": 55,
+   "after_word": null,
+   "silence": [
+    344.947,
+    345.332
+   ],
+   "cut": 345.1367,
+   "pause": 1.3,
+   "rms_db_pm40ms": -86.8
+  },
+  {
+   "after_line": 56,
+   "after_word": null,
+   "silence": [
+    347.764,
+    348.118
+   ],
+   "cut": 347.8625,
+   "pause": 0.8,
+   "rms_db_pm40ms": -180.0
+  },
+  {
+   "after_line": 57,
+   "after_word": null,
+   "silence": [
+    358.384,
+    358.695
+   ],
+   "cut": 358.5693,
    "pause": 1.4,
-   "rms_db_pm40ms": -74.5
+   "rms_db_pm40ms": -87.0
+  },
+  {
+   "after_line": 58,
+   "after_word": null,
+   "silence": [
+    361.515,
+    362.053
+   ],
+   "cut": 361.7724,
+   "pause": 0.5,
+   "rms_db_pm40ms": -90.8
+  },
+  {
+   "after_line": 59,
+   "after_word": "adapt.",
+   "silence": [
+    368.131,
+    368.666
+   ],
+   "cut": 368.3015,
+   "pause": 0.55,
+   "rms_db_pm40ms": -86.9
+  },
+  {
+   "after_line": 59,
+   "after_word": "Learn.",
+   "silence": [
+    370.315,
+    370.695
+   ],
+   "cut": 370.5888,
+   "pause": 0.3,
+   "rms_db_pm40ms": -88.1
   }
  ],
  "skipped_boundaries": [],
@@ -748,278 +825,303 @@
  "lines": [
   {
    "k": 0,
-   "start": 3.286,
-   "end": 12.846
+   "start": 3.548,
+   "end": 14.148
   },
   {
    "k": 1,
-   "start": 14.726,
-   "end": 19.206
+   "start": 15.983,
+   "end": 20.463
   },
   {
    "k": 2,
-   "start": 19.286,
-   "end": 29.526
+   "start": 20.543,
+   "end": 30.783
   },
   {
    "k": 3,
-   "start": 29.566,
-   "end": 38.926
+   "start": 30.823,
+   "end": 40.183
   },
   {
    "k": 4,
-   "start": 38.966,
-   "end": 47.766
+   "start": 40.223,
+   "end": 49.023
   },
   {
    "k": 5,
-   "start": 47.806,
-   "end": 50.899
+   "start": 49.063,
+   "end": 52.156
   },
   {
    "k": 6,
-   "start": 50.953,
-   "end": 58.486
+   "start": 52.21,
+   "end": 59.743
   },
   {
    "k": 7,
-   "start": 58.526,
-   "end": 64.966
+   "start": 59.783,
+   "end": 66.223
   },
   {
    "k": 8,
-   "start": 65.006,
-   "end": 75.426
+   "start": 66.263,
+   "end": 76.683
   },
   {
    "k": 9,
-   "start": 75.466,
-   "end": 82.653
+   "start": 76.723,
+   "end": 83.91
   },
   {
    "k": 10,
-   "start": 82.679,
-   "end": 87.866
+   "start": 83.936,
+   "end": 87.523
   },
   {
    "k": 11,
-   "start": 87.906,
-   "end": 93.706
+   "start": 89.608,
+   "end": 103.128
   },
   {
    "k": 12,
-   "start": 93.906,
-   "end": 96.959
+   "start": 105.043,
+   "end": 108.163
   },
   {
    "k": 13,
-   "start": 97.013,
-   "end": 102.346
+   "start": 109.871,
+   "end": 117.551
   },
   {
    "k": 14,
-   "start": 102.386,
-   "end": 113.506
+   "start": 118.77,
+   "end": 129.89
   },
   {
    "k": 15,
-   "start": 113.546,
-   "end": 122.613
+   "start": 129.93,
+   "end": 138.997
   },
   {
    "k": 16,
-   "start": 122.639,
-   "end": 132.106
+   "start": 139.023,
+   "end": 146.69
   },
   {
    "k": 17,
-   "start": 132.146,
-   "end": 135.306
+   "start": 147.484,
+   "end": 155.964
   },
   {
    "k": 18,
-   "start": 135.346,
-   "end": 144.986
+   "start": 157.234,
+   "end": 165.234
   },
   {
    "k": 19,
-   "start": 145.026,
-   "end": 151.306
+   "start": 166.424,
+   "end": 174.544
   },
   {
    "k": 20,
-   "start": 151.346,
-   "end": 157.586
+   "start": 175.694,
+   "end": 180.894
   },
   {
    "k": 21,
-   "start": 157.626,
-   "end": 164.986
+   "start": 183.145,
+   "end": 186.305
   },
   {
    "k": 22,
-   "start": 165.026,
-   "end": 173.466
+   "start": 186.345,
+   "end": 195.985
   },
   {
    "k": 23,
-   "start": 173.506,
-   "end": 176.666
+   "start": 196.025,
+   "end": 202.305
   },
   {
    "k": 24,
-   "start": 176.706,
-   "end": 186.066
+   "start": 202.345,
+   "end": 208.585
   },
   {
    "k": 25,
-   "start": 186.146,
-   "end": 195.186
+   "start": 208.625,
+   "end": 215.985
   },
   {
    "k": 26,
-   "start": 196.826,
-   "end": 206.266
+   "start": 216.025,
+   "end": 224.465
   },
   {
    "k": 27,
-   "start": 206.506,
-   "end": 214.386
+   "start": 224.505,
+   "end": 227.665
   },
   {
    "k": 28,
-   "start": 214.666,
-   "end": 217.786
+   "start": 227.705,
+   "end": 237.065
   },
   {
    "k": 29,
-   "start": 217.986,
-   "end": 226.879
+   "start": 237.145,
+   "end": 246.185
   },
   {
    "k": 30,
-   "start": 226.933,
-   "end": 235.666
+   "start": 247.825,
+   "end": 255.265
   },
   {
    "k": 31,
-   "start": 235.706,
-   "end": 247.506
+   "start": 257.767,
+   "end": 268.052
   },
   {
    "k": 32,
-   "start": 247.546,
-   "end": 251.746
+   "start": 269.96,
+   "end": 273.08
   },
   {
    "k": 33,
-   "start": 251.786,
-   "end": 268.619
+   "start": 273.28,
+   "end": 282.173
   },
   {
    "k": 34,
-   "start": 268.673,
-   "end": 275.566
+   "start": 282.227,
+   "end": 290.96
   },
   {
    "k": 35,
-   "start": 275.606,
-   "end": 279.246
+   "start": 291.0,
+   "end": 300.6
   },
   {
    "k": 36,
-   "start": 279.286,
-   "end": 284.713
+   "start": 303.512,
+   "end": 305.975
   },
   {
    "k": 37,
-   "start": 284.739,
-   "end": 290.939
+   "start": 307.655,
+   "end": 326.415
   },
   {
    "k": 38,
-   "start": 290.993,
-   "end": 296.406
+   "start": 328.34,
+   "end": 335.233
   },
   {
    "k": 39,
-   "start": 296.446,
-   "end": 303.739
+   "start": 335.273,
+   "end": 338.913
   },
   {
    "k": 40,
-   "start": 303.793,
-   "end": 309.086
+   "start": 338.953,
+   "end": 344.38
   },
   {
    "k": 41,
-   "start": 309.166,
-   "end": 312.366
+   "start": 344.406,
+   "end": 350.606
   },
   {
    "k": 42,
-   "start": 312.406,
-   "end": 316.086
+   "start": 350.66,
+   "end": 356.073
   },
   {
    "k": 43,
-   "start": 316.166,
-   "end": 321.506
+   "start": 356.113,
+   "end": 363.406
   },
   {
    "k": 44,
-   "start": 321.546,
-   "end": 327.886
+   "start": 363.46,
+   "end": 368.753
   },
   {
    "k": 45,
-   "start": 327.966,
-   "end": 333.826
+   "start": 368.833,
+   "end": 372.033
   },
   {
    "k": 46,
-   "start": 333.906,
-   "end": 339.739
+   "start": 372.073,
+   "end": 375.753
   },
   {
    "k": 47,
-   "start": 339.793,
-   "end": 345.919
+   "start": 375.833,
+   "end": 381.173
   },
   {
    "k": 48,
-   "start": 345.973,
-   "end": 351.286
+   "start": 381.213,
+   "end": 387.553
   },
   {
    "k": 49,
-   "start": 351.326,
-   "end": 357.719
+   "start": 387.633,
+   "end": 393.493
   },
   {
    "k": 50,
-   "start": 357.773,
-   "end": 364.206
+   "start": 393.573,
+   "end": 399.406
   },
   {
    "k": 51,
-   "start": 364.246,
-   "end": 371.346
+   "start": 399.46,
+   "end": 405.586
   },
   {
    "k": 52,
-   "start": 371.386,
-   "end": 374.386
+   "start": 405.64,
+   "end": 410.953
   },
   {
    "k": 53,
-   "start": 374.426,
-   "end": 385.272
+   "start": 410.993,
+   "end": 417.386
   },
   {
    "k": 54,
-   "start": 385.346,
-   "end": 392.946
+   "start": 417.44,
+   "end": 423.873
+  },
+  {
+   "k": 55,
+   "start": 423.913,
+   "end": 431.013
+  },
+  {
+   "k": 56,
+   "start": 431.053,
+   "end": 433.253
+  },
+  {
+   "k": 57,
+   "start": 434.53,
+   "end": 446.409
+  },
+  {
+   "k": 58,
+   "start": 446.412,
+   "end": 449.079
+  },
+  {
+   "k": 59,
+   "start": 450.294,
+   "end": 460.833
   }
  ]
 }
