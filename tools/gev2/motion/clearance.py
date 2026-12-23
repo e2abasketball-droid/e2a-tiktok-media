@@ -9,7 +9,8 @@ the hand (shape weights included) and of the forearm, posed as `Athlete.tsx` doe
 cloth, or is inside of it, the whole arm turns a few degrees about the shoulder: upper arm, elbow and hand move together, the wrist keeps its angle.
 The turn grows and fades over about a quarter of a second and is exactly zero where there is no conflict: those frames stay bit for bit.
 Untouched: a hand on the ball, a hand that is put on the own body on purpose (line-up: hands on the hips, arms folded, in front, behind), pelvis, trunk,
-legs, ball. An arm never goes out of the cloth into another player: what would touch him is taken back.
+legs, ball. An arm never goes out of the cloth into another player: what would touch him is taken back. The crossed arms of a screener stay crossed:
+both go together, 8 degrees at most, and the fists may press the cloth.
 """
 import argparse
 import json
@@ -23,7 +24,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', 'ball')), os.path.abspath(os.path.join(HERE, '..', '..'))]
 from anim import ROOT, Anim, Rig, qconj, qmul, qrot  # noqa: E402
-from mx import between, expmap, gauss, rotvec, unit  # noqa: E402
+from mx import between, expmap, gauss, rotvec, smooth01, unit  # noqa: E402
 
 DIR = os.path.join(ROOT, 'template', 'public', 'gev2', 'athletes')
 PROFILES = ('base', 'escolta', 'alero', 'ala-pivot', 'pivot')
@@ -33,6 +34,8 @@ DEEP = 0.12                 # m: a point further than this from the cloth has no
 WIDTH, SIGMA = 9, 5.0       # frames: a turn is held this long to both sides, then smoothed
 ROUNDS = 7
 MAXTURN = np.radians(24)
+FOLD = (0.10, 0.18)         # m between the wrists: closer = arms crossed in front of the body (a screener), further apart = two single hands
+FOLDTURN, FOLDAIR = np.radians(8), -0.012        # crossed arms stay crossed: a small turn only, the fists press the cloth
 HOLD = 0.133                # palm to ball centre (hands.ts)
 ARMBONES = ('upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')
 CHAIN = ('hips', 'spine', 'chest', 'clavicle', 'upperarm', 'forearm', 'hand')
@@ -305,10 +308,39 @@ def touch(caps, pts):
     return out
 
 
-def clear_arm(A, pid, s, C, ball, caps):
+def crossed(A, pid, C, ball):
+    """(n,) 0..1: the arms are crossed or the hands lie on each other in front of the body, without the ball, for at least 8 frames"""
+    p, rig = A.players[pid], C.S.rig
+    P = rig.fk(reach(rig, C.src, p.q, p.hips, p.sc), p.hips, p.sc)
+    d = np.linalg.norm(P[:, rig.index['hand.L']] - P[:, rig.index['hand.R']], axis=1) / p.sc
+    w = (1 - smooth01((d - FOLD[0]) / (FOLD[1] - FOLD[0]))) * (1 - ball.max(1))
+    on = np.concatenate([[0], (w > 0.5).astype(int), [0]])
+    a, b = np.where(np.diff(on) > 0)[0], np.where(np.diff(on) < 0)[0]
+    keep = np.zeros(A.n)
+    for i, j in zip(a, b):
+        if j - i >= 8:
+            keep[max(0, i - 12):j + 12] = 1
+    return np.clip(gauss((w * keep)[:, None], 3)[:, 0], 0, 1)
+
+
+def share(A, pid, s, C, W, caps):
+    """(n,) how much of the turn W is allowed: never out of the cloth into the next man"""
+    if not caps or np.abs(W).max() <= 0:
+        return np.ones(A.n)
+    p, names = A.players[pid], list(A.bones)
+    a, k = touch(caps, arm_skin(A, pid, C, p.q, s, True)[0]), np.zeros(A.n)
+    for part in (0.33, 0.66, 1.0):
+        b = touch(caps, arm_skin(A, pid, C, turned(p.q, part * W, s, names), s, True)[0])
+        k = np.where((b <= np.maximum(a, 0.0) + 0.006) & (k >= part - 0.34), part, k)
+    k = np.where(np.abs(W).max(1) > 0, k, 1.0)
+    return 1 - np.clip(1.15 * envelope(1 - k), 0, 1) if (k < 1).any() else k
+
+
+def clear_arm(A, pid, s, C, ball, fold):
     """rotation vectors (n, 3) of the shoulder that bring hand and forearm of side s out of the clothes"""
     p = A.players[pid]
     n, names = A.n, list(A.bones)
+    lim, air, floor = MAXTURN + fold * (FOLDTURN - MAXTURN), AIR + fold * (FOLDAIR - AIR), FLOOR + fold * (FOLDAIR - 0.008 - FLOOR)
     W = np.zeros((n, 3))
     best = (np.inf, W)
     free = ball < 0.5
@@ -318,22 +350,22 @@ def clear_arm(A, pid, s, C, ball, caps):
     for it in range(ROUNDS + 1):
         X, P = arm_skin(A, pid, C, turned(p.q, W, s, names), s, True)
         worst, step = np.zeros(n), np.zeros((n, 3))
-        aim = FLOOR if it == 0 else FLOOR + 0.5 * (AIR - FLOOR)
+        aim = floor if it == 0 else floor + 0.5 * (air - floor)
         for f in todo:
             sd, N, ok = C.depth(f, X[f])
             sd = np.where(ok, sd, 1.0)
             m = sd.min()
             worst[f] = m
-            if m >= aim:
+            if m >= aim[f]:
                 continue
-            d = np.maximum(AIR - sd, 0)
+            d = np.maximum(air[f] - sd, 0)
             w = d * d
             nn = unit((N * w[:, None]).sum(0)[None])[0]
             c = (X[f] * w[:, None]).sum(0) / w.sum()
             r = c - P[f, ub]
             ax = np.cross(r, nn)
-            step[f] = ax / max(ax @ ax, 0.02) * min(AIR - m, 0.07)
-        left = float(np.maximum(FLOOR - worst[todo], 0).sum()) if len(todo) else 0.0
+            step[f] = ax / max(ax @ ax, 0.02) * min(air[f] - m, 0.07)
+        left = float(np.maximum(floor - worst, 0)[todo].sum()) if len(todo) else 0.0
         if left < best[0] - 1e-9:
             best = (left, W)
         hit = np.linalg.norm(step, axis=1) > 0
@@ -341,21 +373,13 @@ def clear_arm(A, pid, s, C, ball, caps):
             break
         need = np.where(hit[:, None], W + step, need)
         L = np.linalg.norm(need, axis=1)
-        need *= np.minimum(1, MAXTURN / np.maximum(L, 1e-9))[:, None]
-        L = np.minimum(L, MAXTURN)
+        need *= np.minimum(1, lim / np.maximum(L, 1e-9))[:, None]
+        L = np.minimum(L, lim)
         # direction: the need of the neighbours, weighted by its size; it turns slowly
         u = unit(gauss(need, 6) + 1e-12)
-        W = u * envelope(L)[:, None] * (1 - ball)[:, None]
+        W = u * (np.minimum(envelope(L), lim) * (1 - ball))[:, None]
         W[np.linalg.norm(W, axis=1) < 2e-4] = 0
-    W = best[1]
-    if caps and np.abs(W).max() > 0:                                       # never out of the cloth into the next man
-        a = touch(caps, arm_skin(A, pid, C, p.q, s, True)[0])
-        b = touch(caps, arm_skin(A, pid, C, turned(p.q, W, s, names), s, True)[0])
-        bad = (b > np.maximum(a, 0.0) + 0.006) & (np.abs(W).max(1) > 0)
-        if bad.any():
-            k = 1 - np.clip(1.25 * envelope(bad.astype(float)), 0, 1)
-            W = W * k[:, None]
-    return W
+    return best[1]
 
 
 def measure(A, who=None, folder=DIR, C=None, tol=0.005):
@@ -393,13 +417,14 @@ def apply(A, folder=DIR, report=None):
     for pid, p in A.players.items():
         C = Clothes(A, pid, folder)
         before.update(measure(A, [pid], folder, {pid: C}))
-        ball, caps, q = ball_weight(A, pid, A.n), None, p.q
-        for k, s in enumerate('LR'):
-            if on_purpose(A, pid, s):
-                continue
-            if caps is None:
-                caps = foes(A, pid)
-            W = clear_arm(A, pid, s, C, ball[:, k], caps)
+        ball, q = ball_weight(A, pid, A.n), p.q
+        fold, hands = crossed(A, pid, C, ball), [s for s in 'LR' if not on_purpose(A, pid, s)]
+        arms = {s: clear_arm(A, pid, s, C, ball[:, 'LR'.index(s)], fold) for s in hands}
+        caps = foes(A, pid) if any(np.abs(W).max() > 0 for W in arms.values()) else []
+        part = {s: share(A, pid, s, C, W, caps) for s, W in arms.items()}
+        both = np.min(list(part.values()), 0) if part else 1.0
+        for s in hands:
+            W = arms[s] * (part[s] + fold * (both - part[s]))[:, None]                # crossed arms go together
             a = np.degrees(np.linalg.norm(W, axis=1))
             if a.max() <= 0:
                 continue
