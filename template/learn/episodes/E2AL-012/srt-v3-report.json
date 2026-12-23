@@ -1,0 +1,10 @@
+{
+ "cues": 111,
+ "max_line_chars": 42,
+ "max_lines": 2,
+ "min_dur": 1.0,
+ "max_dur": 5.8,
+ "short_cues": [],
+ "long_cues": [],
+ "long_lines": []
+}
