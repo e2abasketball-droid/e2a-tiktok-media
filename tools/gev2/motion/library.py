@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 
-from mx import axang, gauss, qconj, qmul, qnorm, qrot, qz, wrap, yaw_of
+from mx import axang, between, gauss, qconj, qmul, qnorm, qrot, qz, rotvec, slerp, smooth01, unit, wrap, yaw_of
 from anim import BONES, ROOT, Rig
 from retarget import FPS, IX, RIG, SWAP, joints, retarget
 
@@ -115,13 +115,50 @@ def foot_offsets(raw):
     return out
 
 
+def repair(q, thr=26.0, gap=14):
+    """capture glitches: a joint that turns more than `thr` degrees in one 60 fps frame (Euler flips of the foot in the sprints, of the hand and
+    forearm in some dribbles) is rebuilt: the forearm as a pure elbow hinge, the others by interpolation in the parent's frame"""
+    par, n = RIG.parent, len(q)
+    q = q.copy()
+    ang = lambda a: np.degrees(np.linalg.norm(rotvec(qmul(a[1:], qconj(a[:-1]))), axis=-1))
+    fixed = 0
+    for s in 'LR':
+        u, f, h = IX['upperarm.' + s], IX['forearm.' + s], IX['hand.' + s]
+        if (ang(qmul(qconj(q[:, u]), q[:, f])) > thr).any():
+            d0 = np.broadcast_to(unit(RIG.head[RIG.index['hand.' + s]] - RIG.head[RIG.index['forearm.' + s]]), (n, 3))
+            q[:, f] = qmul(between(qrot(q[:, u], d0), qrot(q[:, f], d0)), q[:, u])
+    loc = np.stack([q[:, i] if par[i] < 0 else qmul(qconj(q[:, par[i]]), q[:, i]) for i in range(q.shape[1])], 1)
+    for b in ('thigh', 'shin', 'foot', 'toe', 'upperarm', 'hand'):
+        for s in 'LR':
+            i = IX[f'{b}.{s}']
+            k = np.where(ang(loc[:, i]) > thr)[0]
+            if not len(k):
+                continue
+            for g in np.split(k, np.where(np.diff(k) > gap)[0] + 1):
+                lo, hi = g[0] - 2, g[-1] + 3
+                fixed += hi - lo
+                if g[0] < 12:                    # the clip starts in the flipped state
+                    loc[:min(hi, n - 1), i] = loc[min(hi, n - 1), i]
+                elif g[-1] > n - 14:
+                    loc[lo:, i] = loc[lo, i]
+                else:
+                    m = np.arange(lo, hi + 1)
+                    w = smooth01((m - lo) / (hi - lo))
+                    loc[m, i] = slerp(np.broadcast_to(loc[lo, i], (len(m), 4)), np.broadcast_to(loc[hi, i], (len(m), 4)), w)
+    for i in RIG.order:
+        q[:, i] = loc[:, i] if par[i] < 0 else qmul(q[:, par[i]], loc[:, i])
+    return q, fixed
+
+
 def build(data_dir, out=PATH, verbose=True):
-    raw = {}
+    raw, fixes = {}, 0
     for c in CLIPS:
         f = os.path.join(data_dir, '%03d' % int(c.split('_')[0]), c + '.bvh')
         if not os.path.exists(f):
             print('missing', c); continue
         m = retarget(f)
+        m['q'], nf = repair(m['q'])
+        fixes += nf
         J = joints(m['q'], m['hips'])
         z = np.min([J['heelL'][:, 2], J['heelR'][:, 2], J['toeL'][:, 2], J['toeR'][:, 2]], 0)
         m['hips'] = m['hips'] - [0, 0, np.percentile(z, 8)]
@@ -172,6 +209,7 @@ def build(data_dir, out=PATH, verbose=True):
     np.savez_compressed(out, names=np.array(names), start=np.array(start), q=np.round(qnorm(Q[:, :21]) * 32767).astype(np.int16), hips=Hp.astype(np.float32), tag=T.astype(np.int16),
                         contact=np.packbits(Cn.reshape(len(Cn), 4), axis=1).astype(np.uint8), fps=FPS)
     if verbose:
+        print('repaired joint-frames', fixes)
         print('library:', len(names), 'clips', len(Q), 'frames', '%.1f min' % (len(Q) / FPS / 60), '%.2f MB' % (os.path.getsize(out) / 1e6))
         for k, v in off.items():
             print('  foot pitch offset', k, '%.1f deg' % np.degrees(v))

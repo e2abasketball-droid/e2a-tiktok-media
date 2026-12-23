@@ -8,7 +8,7 @@ from match import STEP
 from mx import align, axang, between, expmap, gauss, qconj, qmul, qnorm, qrot, qz, rotvec, slerp, smooth01, unit, wrap, yaw_of
 
 IX = {b: i for i, b in enumerate(BONES)}
-PAR = {}
+GROUPS = [[IX[b + '.' + s] for b in g] for s in 'LR' for g in (('thigh', 'shin', 'foot', 'toe'), ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'))]
 
 
 def fk(rig, qc, hips, sc):
@@ -117,11 +117,16 @@ def synth(L, q, S, path, jumps, n, fps=60, half=0.10, syaw=12, sroot=16):
         o0 = rotvec(qmul(pred, qconj(Ql[t])))
         v0 = (w_out - w_in) / dtm
         v0 = np.clip(v0, -8, 8)
+        # a large change of pose takes longer (one half-life per limb, so that a limb keeps its shape)
+        hl = np.full((len(o0), 1), half)
+        mag = np.linalg.norm(o0, axis=1)
+        for g in GROUPS:
+            hl[g] = np.clip(half * mag[g].max() / 0.75, half, 0.17)
         m = np.arange(t, n)
         tt = (m - t) * dtm
         keep = tt < 0.8
         m, tt = m[keep], tt[keep]
-        out[m] = qmul(expmap(decay(o0, v0, tt, half)), out[m])
+        out[m] = qmul(expmap(decay(o0, v0, tt, hl)), out[m])
         p1, p2 = offo[t - 1], offo[t - 2]
         o0 = p1 + (p1 - p2) - off[t]
         v0 = ((p1 - p2) - (off[tn] - off[t])) / dtm
@@ -348,8 +353,32 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
             d = np.linalg.norm(nb[a1, :2] - nb[a0 - 1, :2])
             hmin = np.clip(0.045 + 0.09 * d, 0.05, 0.10)
             want[a0:a1] = hmin * np.sin(np.pi * u) ** 0.6
+        # the foot comes down only when it has arrived (and rises as it leaves): clearance grows with the distance to its anchors
+        for a0, a1 in runs(~on):
+            d = np.full(a1 - a0, 9.0)
+            if a0 > 0:
+                d = np.minimum(d, np.linalg.norm(nb[a0:a1, :2] - nb[a0 - 1, :2], axis=1))
+            if a1 < n:
+                d = np.minimum(d, np.linalg.norm(nb[a0:a1, :2] - nb[a1, :2], axis=1))
+            want[a0:a1] = np.maximum(want[a0:a1], np.minimum(0.080, 0.55 * d))
         lift = np.maximum(0, want - low) * (~on)
         nb[:, 2] += lift
+        # a foot close to the floor belongs to its anchor: horizontal travel happens while it is up (no skimming at lift-off / landing)
+        low = np.minimum(nb[:, 2], nb[:, 2] + (heelp - ball - oP)[:, 2])
+        for a0, a1 in runs(~on):
+            z = low[a0:a1]
+            top = z.max()
+            thr = min(0.075, 0.9 * top)
+            if thr < 0.036:
+                continue
+            w = smooth01((thr - z) / (thr - 0.030))
+            pk = int(np.argmax(z))
+            if a0 > 0:
+                ws = np.minimum.accumulate(w[:pk + 1])
+                nb[a0:a0 + pk + 1, :2] += (nb[a0 - 1, :2] - nb[a0:a0 + pk + 1, :2]) * ws[:, None]
+            if a1 < n:
+                we = np.minimum.accumulate(w[pk:][::-1])[::-1]
+                nb[a0 + pk:a1, :2] += (nb[a1, :2] - nb[a0 + pk:a1, :2]) * we[:, None]
         ank = nb - qrot(nq, np.broadcast_to(F.ball, (n, 3)))
         # toes: flat on the floor in toe-off, raw relation otherwise
         rel = qmul(qconj(qf), qc[:, ti])
