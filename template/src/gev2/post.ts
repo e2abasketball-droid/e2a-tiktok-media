@@ -34,6 +34,9 @@ export const GRADES = {
   signatureV2: {exposure: 1.03, tone: 'filmic', contrast: 1.05, sat: 1.05, lift: [0.002, 0.004, 0.012], gamma: [1.01, 1.01, 1.03], gain: [1.02, 1.0, 0.98], shadowTint: '#16294F', highTint: '#FFE6B8', split: 0.18, vignette: 0.3, grain: 0.018, bloom: 0.5, bloomThr: 1.05, sharpen: 0.3},
   cinematic3d: {exposure: 1.08, tone: 'filmic', contrast: 1.1, sat: 0.98, lift: [0.002, 0.007, 0.020], gamma: [1.0, 1.01, 1.04], gain: [1.06, 1.0, 0.92], shadowTint: '#0C3350', highTint: '#FFCF8E', split: 0.34, vignette: 0.5, grain: 0.032, bloom: 1.0, bloomThr: 0.85, sharpen: 0.2},
   tacticalPro: {exposure: 1.03, tone: 'neutral', contrast: 1.03, sat: 1.04, lift: [0, 0.001, 0.004], gamma: [1.01, 1.01, 1.02], gain: [1, 1, 1], shadowTint: '#22304E', highTint: '#FFF4E0', split: 0.08, vignette: 0.12, grain: 0.008, bloom: 0.28, bloomThr: 1.25, sharpen: 0.4},
+  /** V2.1 */
+  socialV21: {exposure: 1.06, tone: 'filmic', contrast: 1.04, sat: 1.02, lift: [0.004, 0.007, 0.016], gamma: [1.02, 1.02, 1.04], gain: [1.01, 1.0, 0.985], shadowTint: '#1A2E56', highTint: '#FFEBC8', split: 0.16, vignette: 0.24, grain: 0.014, bloom: 0.42, bloomThr: 1.1, sharpen: 0.3},
+  tacticalV21: {exposure: 1.04, tone: 'neutral', contrast: 1.03, sat: 1.04, lift: [0.004, 0.007, 0.014], gamma: [1.02, 1.02, 1.03], gain: [1, 1, 1], shadowTint: '#22304E', highTint: '#FFF4E0', split: 0.08, vignette: 0.08, grain: 0.006, bloom: 0.24, bloomThr: 1.3, sharpen: 0.4},
 } satisfies Record<string, Grade>;
 export type GradeName = keyof typeof GRADES;
 
@@ -98,7 +101,9 @@ export class Pipeline {
     // mirrored view: the lobe of the varnish. Blur grows with the length of the reflected ray (sharp at the feet, soft at the head) and is
     // longer along the view than across it, by 1 / tan(elevation): lamps, boards and players turn into soft vertical streaks at court level.
     // Three passes: long vertical, horizontal, short vertical (closes the gaps between the taps of the first one)
-    this.mBlur = mat(`uniform sampler2D t, d; uniform vec2 dir; uniform mat4 ip, cw; uniform vec3 eye; uniform float aspect, lobe;
+    // V2.1: what is mirrored fades with its height over the floor (first pass, tap by tap): shoes and shins stay, faces, boards and stands do not come back out of the boards
+    this.mBlur = mat(`uniform sampler2D t, d; uniform vec2 dir; uniform mat4 ip, cw; uniform vec3 eye; uniform float aspect, lobe, fade; uniform vec4 hy, hw;
+      float up(vec2 u){ vec4 q = vec4(u * 2.0 - 1.0, texture2D(d, u).x * 2.0 - 1.0, 1.0); return max(0.0, dot(hy, q) / dot(hw, q)); }
       void main(){
         float z = texture2D(d, vUv).x; vec4 v = ip * vec4(vUv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 p = (cw * vec4(v.xyz / v.w, 1.0)).xyz;
         vec3 r = p - eye; float tp = -eye.y / (abs(r.y) < 1e-5 ? 1e-5 : r.y); float L = length(r); float dl = max(0.0, L * (1.0 - clamp(tp, 0.0, 1.0)));
@@ -106,8 +111,8 @@ export class Pipeline {
         float across = 0.0008 + lobe * min(te, 1.0) * rad, along = 0.0010 + lobe * 1.35 * rad;
         vec2 st = dir.y == 0.0 ? vec2(across * dir.x, 0.0) : vec2(0.0, along * dir.y * aspect);
         vec3 c = vec3(0.0); float w = 0.0;
-        for (int i = -7; i <= 7; i++) { float f = float(i) / 7.0; float g = exp(-2.6 * f * f); c += min(texture2D(t, vUv + st * f).rgb, vec3(2.5)) * g; w += g; }
-        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.refl.depthTexture}, dir: {value: new THREE.Vector2()}, ip: {value: new THREE.Matrix4()}, cw: {value: new THREE.Matrix4()}, eye: {value: new THREE.Vector3()}, aspect: {value: w / h}, lobe: {value: 0.16}});
+        for (int i = -7; i <= 7; i++) { float f = float(i) / 7.0; float g = exp(-2.6 * f * f); vec2 u = vUv + st * f; c += min(texture2D(t, u).rgb, vec3(2.5)) * g * (fade > 0.0 ? exp(-up(u) / fade) : 1.0); w += g; }
+        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.refl.depthTexture}, dir: {value: new THREE.Vector2()}, ip: {value: new THREE.Matrix4()}, cw: {value: new THREE.Matrix4()}, eye: {value: new THREE.Vector3()}, aspect: {value: w / h}, lobe: {value: 0.16}, fade: {value: 0}, hy: {value: new THREE.Vector4()}, hw: {value: new THREE.Vector4(0, 0, 0, 1)}});
     this.mDown = mat(`uniform sampler2D t; uniform vec2 px; uniform float thr, first;
       vec3 S(vec2 o){ vec3 c = min(texture2D(t, vUv + o * px).rgb, vec3(24.0)); if (first > 0.5) { float l = max(c.r, max(c.g, c.b)); float k = clamp(l - thr + 0.25, 0.0, 0.5); k = k * k / 1.0001; c *= max(k, l - thr) / max(l, 1e-4); c /= 1.0 + 0.08 * l; } return c; }
       void main(){ vec3 c = S(vec2(0.0)) * 0.125; c += (S(vec2(-1.0,-1.0)) + S(vec2(1.0,-1.0)) + S(vec2(-1.0,1.0)) + S(vec2(1.0,1.0))) * 0.125;
@@ -210,9 +215,12 @@ export class Pipeline {
       b.eye.value.copy(m.position);
       const lobe = o.court.u.uVarnish?.value.x ?? 0.075;
       b.lobe.value = 2.1 * lobe;
+      const M = new THREE.Matrix4().multiplyMatrices(m.matrixWorld, m.projectionMatrixInverse).elements, fade = o.court.u.uMirror?.value.y ?? 0;
+      b.hy.value.set(M[1], M[5], M[9], M[13]); b.hw.value.set(M[3], M[7], M[11], M[15]);
       for (const [from, x, y, to] of [[this.refl, 0, 1, this.r1], [this.r1, 1, 0, this.r2], [this.r2, 0, 0.16, this.r1]] as const) {
         b.t.value = from.texture;
         b.dir.value.set(x, y);
+        b.fade.value = from === this.refl ? fade : 0;
         this.pass(this.mBlur, to);
       }
       o.court.u.uRefl.value = this.r1.texture;

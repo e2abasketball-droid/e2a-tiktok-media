@@ -19,6 +19,10 @@ export const WOODS = {
   smokedOak: {light: '#A8794B', dark: '#704A2A', tone: 0.72, grain: 0.62, gap: 0.55, rough: 0.3, reflect: 1.2},
   /** pale, matt, quiet boards: the floor of a drawing table */
   mattMaple: {light: '#CDB48C', dark: '#B79C74', tone: 0.34, grain: 0.3, gap: 0.34, rough: 0.72, reflect: 0.5},
+  /** V2.1: maple as it lies in a hall: strips of 57 mm, a satin varnish that spreads the light, tones between straw and honey */
+  courtMaple: {light: '#D8B286', dark: '#B48A5B', tone: 0.72, grain: 0.5, gap: 0.5, rough: 0.46, reflect: 0.9},
+  /** the same boards, matt: nothing shines under the graphics */
+  courtMatt: {light: '#D2B48A', dark: '#B4946A', tone: 0.5, grain: 0.36, gap: 0.42, rough: 0.7, reflect: 0.5},
   whiteLab: {light: '#D3D7DD', dark: '#B4BBC6', tone: 0.45, grain: 0.22, gap: 0.45, rough: 0.28, reflect: 1.0},
   charcoal: {light: '#6B7180', dark: '#434956', tone: 0.75, grain: 0.7, gap: 0.6, rough: 0.3, reflect: 1.15},
   navyGlass: {light: '#113156', dark: '#0C2645', tone: 0.1, grain: 0.0, gap: 0.0, rough: 0.12, reflect: 2.4},
@@ -46,7 +50,11 @@ export type CourtCfg = {
   proj?: {gain?: number; under?: number; /** 0 = light on the floor, 1 = paint on it (needed on light floors, where light has no contrast) */ ink?: number};
   reflect?: number;
   /** varnish: lobe = roughness of the lamp sheen (0.05 gloss, 0.075 satin, 0.12 to 0.2 matt), sheen = its strength, mirror = share of the mirror image */
-  varnish?: {lobe?: number; sheen?: number; mirror?: number};
+  /** ... cap = the mirror image never carries more than this share of the light of the thing (V2.1, default 0.32; 1 = as in V2), fade = height in metres over which it dies away
+   *  (default 0.9), paint = share left on painted areas (default 0.5) */
+  varnish?: {lobe?: number; sheen?: number; mirror?: number; cap?: number; fade?: number; paint?: number};
+  /** boards: width factor (1 = 60 mm, 0.95 = 57 mm maple strips), colour variation from board to board 0..1, across = laid from sideline to sideline instead of along the court */
+  boards?: {width?: number; hue?: number; across?: boolean};
   /** lines glow (emissive), for the dark glass floors; grid = luminous 1 m measuring grid */
   lineGlow?: number; grid?: number;
 };
@@ -116,6 +124,9 @@ const FRAG_PARS = /* glsl */ `
   uniform vec4 uLamp[LAMPS];                   // lamp groups in the roof: play x, y, height, strength
   uniform vec3 uLampC; uniform vec4 uVarnish;  // lobe, sheen, mirror, width of the apron logos
   uniform float uHalo;
+  uniform vec4 uMirror;     // cap, fade height, share on paint, colour variation of the boards
+  uniform vec2 uBoard;      // board size factor across, along
+  uniform vec4 uBallP;      // ball: x, y, height of its centre, radius
   uniform vec3 uLight, uDark, uLineC, uKeyC, uApronC, uCircleC, uThreeC, uSurround, uWordC;
   uniform vec4 uPaint;      // opacity of key, apron, circle, three
   uniform vec4 uWoodK;      // tone, grain, gap, roughness
@@ -141,12 +152,13 @@ const FRAG_COLOR = /* glsl */ `
   float yN = min(P.y, 28.0 - P.y);              // both halves share the markings
   float aX = e2aAA(vec2(1.0, 0.0)), aY = e2aAA(vec2(0.0, 1.0));
   // ---- wood
-  vec4 wd = texture2D(uWood, P / vec2(3.84, 7.68));
+  vec4 wd = texture2D(uWood, (uBoard.y < 0.0 ? P.yx : P) / (vec2(3.84, 7.68) * abs(uBoard)));
   float slow = e2aN2(P * vec2(0.55, 0.22)) - 0.5;
   float tone = clamp(0.5 + (wd.r - 0.5) * 1.6 * uWoodK.x + slow * 0.22, 0.0, 1.0);
   vec3 wood = mix(uDark, uLight, tone);
   wood *= 1.0 + (wd.g - 0.5) * 1.5 * uWoodK.y;
   wood *= mix(1.0, wd.b, uWoodK.z);
+  if (uMirror.w > 0.0) { float hq = fract(wd.r * 7.31); wood *= mix(vec3(1.0), hq < 0.5 ? vec3(1.06, 0.985, 0.90) : vec3(0.97, 1.0, 1.05), uMirror.w * abs(2.0 * hq - 1.0)); }   // some boards are redder, some paler
   float rH = length(P - vec2(0.0, 14.0));
   if (uIdent.z > 0.0) {   // a giant ball round the centre logo, like a darker stain of the boards
     // radius 5.2 m: it stays between the two three-point lines, so no seam can be read as a line of the play
@@ -245,10 +257,13 @@ const FRAG_COLOR = /* glsl */ `
   // ---- analytic contact shadows (stable: no screen-space noise): under each shoe and a wide one under the body
   float contact = 1.0, follow = 0.0;
   for (int i = 0; i < 20; i++) if (uFootK[i] > 0.01) {
-    float d = e2aSeg(P, uFoot[i].xy, uFoot[i].zw);
-    contact *= 1.0 - uFootK[i] * (0.62 * exp(-d * d / 0.0045) + 0.30 * exp(-d * d / 0.032));
+    // V2.1: dark up to the edge of the sole (half width 4.2 cm) and a line of 2 cm outside of it, then the soft one: the shoe stands ON the boards
+    float d = e2aSeg(P, uFoot[i].xy, uFoot[i].zw - 0.035 * normalize(uFoot[i].zw - uFoot[i].xy + 1e-5)), o = max(0.0, d - 0.042);
+    contact *= 1.0 - uFootK[i] * (0.56 * exp(-o * o / 0.00050) + 0.34 * exp(-d * d / 0.032));
   }
+  { vec2 q = P - uBallP.xy; float h = max(uBallP.z, uBallP.w), r = uBallP.w; contact *= 1.0 - 0.93 * clamp(r * r * h / pow(dot(q, q) + h * h, 1.5), 0.0, 1.0); }   // a sphere over a plane: exact
   for (int i = 0; i < 10; i++) if (uBody[i].z > 0.01) { vec2 q = P - uBody[i].xy; contact *= 1.0 - uBody[i].z * exp(-dot(q, q) / (uBody[i].w * uBody[i].w)); follow += exp(-dot(q, q) / 1.1); }
+  contact = max(contact, 0.16);                                          // shade of a hall full of light, never a hole
   C *= 1.0 + uHalo * min(1.0, follow) * (1.0 - smoothstep(0.02, 0.16, dot(C, vec3(0.3, 0.6, 0.1))));
   diffuseColor.rgb = C;
   float poolD = length((P - uPool.xy) * vec2(1.0, 0.82));
@@ -295,6 +310,7 @@ export class Court {
       uLamp: {value: Array.from({length: LAMPS}, (_, i) => new THREE.Vector4(...(lamps.at[i] ?? [0, 0, 10, 0])))}, uLampC: {value: V(lamps.color ?? '#FFF1DC')},
       uVarnish: {value: new THREE.Vector4(vn.lobe ?? 0.075, (vn.sheen ?? 1) * (lamps.k ?? 1), vn.mirror ?? 1, cfg.logo?.apron ?? 0)},
       uNba: {value: nba ? 1 : 0},
+      uMirror: {value: new THREE.Vector4(vn.cap ?? 0.32, vn.fade ?? 0.9, vn.paint ?? 0.5, cfg.boards?.hue ?? 0)}, uBoard: {value: new THREE.Vector2(cfg.boards?.width ?? 1, cfg.boards?.across ? -1 : 1)}, uBallP: {value: new THREE.Vector4(99, 99, 9, 0.121)},
       uRules: {value: nba ? new THREE.Vector2(6.7056, 7.239) : new THREE.Vector2(6.6, 6.75)},
     };
     const m = patch(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.4, metalness: 0}), 'court', (sh) => {
@@ -325,7 +341,7 @@ export class Court {
     // boards and lamps never outshine the graphics on the floor: their peaks are compressed, more so from above
     float pk = max(R.r, max(R.g, R.b));
     R *= 1.0 / (1.0 + max(0.0, pk - mix(0.35, 0.8, graze)) * mix(2.6, 0.7, graze));
-    float gloss = (1.0 - 0.75 * outside) * mix(1.0, wd.b, 0.5) * (1.12 - 0.5 * woodRough);
+    float gloss = (1.0 - 0.75 * outside) * mix(1.0, wd.b, 0.5) * (1.12 - 0.5 * woodRough) * mix(1.0, uMirror.z, painted * (1.0 - outside));
     // the painted apron lies right under the boards: from above their text would be readable in it
     float k = uReflK * uVarnish.z * gloss * mix(1.0, mix(0.3, 1.0, graze), inApron);
     // sheen of the lamps: one lobe per lamp group in slope space; a grazing view stretches it along the view by itself, as on real varnish
@@ -335,7 +351,8 @@ export class Court {
       vec2 sl = Hv.xz / Hv.y + tilt * 0.11; float g = 1.0 + dot(sl, sl) / a2;
       sh += uLamp[i].w / (g * g);
     }
-    outgoingLight = outgoingLight * (1.0 - min(0.55, F * k)) + R * min(0.9, F * mix(1.0, 2.5, graze) + 0.012) * k
+    float mir = min(uMirror.x, min(0.9, F * mix(1.0, 2.5, graze) + 0.012) * k);      // V2.1: never brighter than a third of the thing itself, and nothing shines out of a contact shadow
+    outgoingLight = outgoingLight * (1.0 - min(0.55, F * k) * min(1.0, uMirror.x / 0.55)) + R * mir * contact
       + uLampC * sh * uVarnish.y * uReflK * gloss * (0.14 + 1.5 * graze) * min(1.0, F * 2.0);
   }
   outgoingLight *= pool;
