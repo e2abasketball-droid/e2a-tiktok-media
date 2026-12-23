@@ -32,7 +32,7 @@ import {VfxLayer} from './vfx/layer';
 export type V3 = [number, number, number];
 /** aperture in metres (0 = everything sharp); range = metres around the focus that stay sharp (tactics first) */
 export type FocusKey = {at: number; on: 'target' | 'ball' | string | V3; aperture: number; range?: number};
-export type Gev2Spec = {
+export type Gev2Spec = VfxSpec & {
   id?: string; fps?: number; duration?: number; width?: number; height?: number;
   /** baked animation (public path or URL) and its play (object, or public path / URL of the JSON) */
   anim: string; play?: Play | string;
@@ -52,7 +52,7 @@ export type Gev2Spec = {
   shotClock?: number;
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
   profile?: boolean;
-} & VfxSpec;
+};
 export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel; extras?: THREE.Group}>};
 
 /** monotone cubic through the time keys: speed ramps without a jerk, never backwards */
@@ -179,11 +179,13 @@ export class World {
       s.add(at.obj);
     });
     s.add(this.ball);
+    this.fx = new FxLayer(spec.fx ?? [], a.anim, a.play, this.style.palette);
+    s.add(this.fx.group);
     const ink = this.style.court.proj?.ink ?? 0;
-    this.fx = new FxLayer(spec.fx ?? [], a.anim, a.play, this.style.palette, ink);
+    if (ink) this.fx.build(ink);
     this.vfx = new VfxLayer({spec, anim: a.anim, models: a.models, pal: this.style.palette, ink, arena: this.arena.group, ball: this.ball, athletes: this.athletes, W, H, dur: spec.duration ?? 5, time: (c) => timeAt(spec.time, c),
       cam: (c) => { const k = new THREE.PerspectiveCamera(); applyCam(k, camAt(spec, a.play, c), W / H); return k; }});
-    s.add(this.fx.group, this.vfx.group);
+    s.add(this.vfx.group);
     this.pipe = new Pipeline(gl, W, H, tier);
     tick('athletes+pipeline');
     if (spec.profile) console.log(`gev2 build (ms since start): ${lap.join(' | ')}`);

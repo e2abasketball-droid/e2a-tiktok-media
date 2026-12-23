@@ -21,12 +21,15 @@ export const fxNames = () => [...reg.keys()];
 
 export class FxLayer {
   group = new THREE.Group();
-  private items: {it: FxItem; fx: Fx}[];
-  constructor(list: FxItem[], private anim: Anim, private play: Play | undefined, private pal: Palette, ink = 0) {
-    this.items = list.map((it) => {
+  private items: {it: FxItem; fx: Fx}[] = [];
+  constructor(private list: FxItem[], private anim: Anim, private play: Play | undefined, private pal: Palette) { this.build(0); }
+  /** ink = 1: light floor, paint instead of light (World.ts knows the style) */
+  build(ink: number) {
+    this.group.clear();
+    this.items = this.list.map((it) => {
       const f = reg.get(it.fx);
       if (!f) throw new Error(`gev2: unknown effect "${it.fx}" (known: ${fxNames().join(', ')})`);
-      const fx = f(it.args ?? {}, pal, ink);
+      const fx = f(it.args ?? {}, this.pal, ink);
       fx.object.traverse((o) => { o.frustumCulled = false; o.layers.enable(1); });
       this.group.add(fx.object);
       return {it, fx};
