@@ -10,6 +10,7 @@ It prints the shot list with its numbers, the camera check, the continuity check
 of the play (or from the drawn ball), cameras from the presets of `gev2-cam.mts` (who has to be in the picture, never a coordinate), every number from the baked bodies (`Bodies` below), and every
 label leaves its corner before a face, the ball or the basket comes there (`quiet`). No number is typed by hand: when it gets worse, the film shows the worse number.
 
+The pitch of every camera keeps the lettered LED ribbon of the hall (over the heads of the crowd) out of the corner of the label.
 Music cine-10, 126 beats a minute, played from its first second: its hits fall on the beats 16, 32, 48 and 64. All cuts sit on beats; the ball falls through the net on 32, the dunk goes in on 64.
 
 | #  | beats   | play              | speed | what a coach looks at                                        | camera                              | number                                        |
@@ -17,12 +18,12 @@ Music cine-10, 126 beats a minute, played from its first second: its hits fall o
 | 1  | 0-4     | lab, standing     | 1.0   | hand, ball, floor, knees, eyes; the defender lives           | low, in front of the two            | seconds from bounce to bounce                 |
 | 2  | 4-8     | the same, goes on | 0.3   | the ball lands, comes up, the palm takes it and pushes       | hand, ball and feet, a metre away   | bend of the wrist with the hand on the ball   |
 | 3  | 8-16    | lab, walk, run    | 1.0   | walk becomes run, steps, trunk, ball beside the hip          | runs with him, on the side of the ball | his top speed                              |
-| 4  | 16-22   | lab, stop, shield | 1.0   | he brakes, turns, body between ball and man                  | low, from half court                | nearest the hand of the defender ever comes to the ball |
+| 4  | 16-22   | lab, stop, shield | 1.0   | he brakes, turns, body between ball and man                  | eye height, from half court         | nearest the hand of the defender ever comes to the ball |
 | 5  | 22-26   | lab, crossovers   | 1.0   | three changes of hand, low, weight from foot to foot         | low, from the baseline              | changes and seconds                           |
 | 6  | 26-33   | lab, drive, shot  | 1.0   | first step, gather with two feet, jump, one-hand release, net | low, from half court: man and basket | height of the jump                           |
 | 7  | 33-41   | iso-b             | 1.0   | defender: stance, answer to the feint, slide, beaten hip     | court level, both bodies apart      | distance to his man until the crossover       |
 | 8  | 41-48   | rotation-b        | 1.0   | the helper steps in, the pass goes over him, catch, close-out | along the pass                     | helper to the ball at the pass                |
-| 9  | 48-54   | rotation-b        | 1.0   | extra pass, catch, shot, a late man, net                     | over the shoulder of the shooter    | nearest defender at the release               |
+| 9  | 48-54   | rotation-b        | 1.0   | extra pass, catch, shot, a late man, net                     | above the shoulder of the shooter   | nearest defender at the release               |
 | 10 | 54-58.5 | spain-dunk-b      | 1.0   | the big man runs, stops, stands; the defender hits him       | near, the two bodies                | seconds of contact                            |
 | 11 | 58.5-66 | spain-dunk-b      | 1.0   | roll, lob, catch, take-off, dunk, landing                    | low, beside him, the ring comes in  | height of the jump of the dunk                |
 | 12 | 66-71   | spain-dunk-b      | 0.3   | REPLAY: hands, ring, net, he lets go                         | from the floor beside the basket    | -                                             |
@@ -163,7 +164,7 @@ def plan(P):
     """the shot list: every second from a mark or from the drawn ball, every figure from the bodies"""
     lab, iso, rot, dunk = (P[k] for k in (LAB, ISO, ROT, DUNK))
     m, I, r, d = lab.marks, iso.marks, rot.marks, dunk.marks
-    made, slam = lab.when('make'), dunk.when('make')
+    made, slam = lab.when('make') or m['shot.make'], dunk.when('make') or d['finish.make']      # the drawn ball first, the plan of the play if it has no such event
     a1 = m['WALK'] - 0.45                                      # the standing dribble ends here, slow motion goes on from the same moment
     run = lambda n: n * BEAT  # noqa: E731
     a2 = a1 + SLOW * run(4)
@@ -181,12 +182,12 @@ def plan(P):
     shot('standing', LAB, (0, 4), a1 - run(4), 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [118, 158], 'pitch': [84, 84.5]}, 'Dribble', f'bounce {lab.rhythm(0, a1 + 0.2):.2f} s', focus='O1', why='hand, ball, floor, eyes')
     shot('palm', LAB, (4, 8), a1, 'socialDribble', {'ids': ['O1']}, 'Hand on ball', f"wrist {lab.wrist('O1', a1, a2):.0f}°", speed=SLOW, focus='ball', why='the ball lands, the palm takes it')
     shot('run', LAB, (8, 16), a2, 'socialTrack', {'ids': ['O1'], 'yaw': [-102, -98]}, 'Walk, then run', f"top speed {lab.speed('O1', a2, a3):.1f} m/s", focus='O1', why='steps, trunk, ball in front of the hip')
-    shot('shield', LAB, (16, 22), a3, 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [4, 28], 'pitch': [84, 85], 'goal': 0.36, 'max': 0.44}, 'Protect the ball', f"never closer than {lab.hand_to_ball('X1', a3, a3 + run(6)):.1f} m", focus='O1', why='he brakes, his body stands between ball and man')
+    shot('shield', LAB, (16, 22), a3, 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [4, 28], 'pitch': [82.5, 83.2], 'goal': 0.36, 'max': 0.44}, 'Protect the ball', f"never closer than {lab.hand_to_ball('X1', a3, a3 + run(6)):.1f} m", focus='O1', why='he brakes, his body stands between ball and man')
     shot('hands', LAB, (22, 26), a5 - run(4), 'socialLow', {'ids': ['O1', 'X1'], 'yaw': [-150, -120], 'pitch': [92, 93]}, 'Crossover', f'{len(cross)} in {cross[-1] - cross[0]:.1f} s' if len(cross) > 1 else '', focus='O1', why='low ball, weight from foot to foot')
     shot('drive', LAB, (26, 33), a5, 'socialRim', {'ids': ['O1'], 'key': made, 'yaw': [-30, -14], 'pitch': [91, 92], 'goal': 0.4, 'max': 0.5, 'drift': 0, 'safe': {'t': 0.08, 'b': 0.2, 'l': 0.06, 'r': 0.1}}, 'Drive, shot', f'jump {100 * jump:.0f} cm', focus='O1', why='first step, gather, jump, one hand, net')
     shot('duel', ISO, (33, 41), I['size.start'], 'socialLow', {'ids': ['O2', 'X2'], 'yaw': [-60, -30], 'pitch': [83.5, 84]}, 'On-ball defence', f"{iso.gap('O2', 'X2', I['size.start'], I['CROSSOVER']):.1f} m from his man", focus='O2', why='stance, answer to the feint, slide', until=I['CROSSOVER'], after=False)
     shot('help', ROT, (41, 48), k4 - run(7), 'alongPass', {'key': r['KICK'], 'yaw': [60, 66], 'pitch': [75, 77], 'fov': [28], 'safe': {'t': 0.22, 'b': 0.13}}, 'Help, pass, catch', f"helper {rot.to_ball('X4', r['KICK']):.1f} m away", why='he steps in, the pass goes over him, the next one runs', after=False)
-    shot('open', ROT, (48, 54), k4, 'socialShoulder', {'ids': ['O3'], 'yaw': [-18, -6], 'pitch': [78, 79], 'goal': 0.36}, 'Late close-out', f'{w:.1f} m of space', focus='O3', why='extra pass, catch, shot, net')
+    shot('open', ROT, (48, 54), k4, 'socialShoulder', {'ids': ['O3'], 'yaw': [-18, -6], 'pitch': [76, 76.8], 'goal': 0.36}, 'Late close-out', f'{w:.1f} m of space', focus='O3', why='extra pass, catch, shot, net')
     shot('screen', DUNK, (54, 58.5), s0, 'screenDetail', {'ids': ['O5', 'X1', 'O1'], 'key': d['contact.pnr'], 'yaw': [84, 104]}, 'Screen', f"contact {dunk.contact('O5', 'X1', d['BALL_SCREEN'], d['BACK_SCREEN']):.1f} s", focus='O5', why='he runs, stops and stands; the defender hits him', after=False)
     shot('dunk', DUNK, (58.5, 66), s0 + run(4.5), 'socialRim', {'ids': ['O5'], 'key': slam, 'yaw': [-52, -48], 'drift': -6, 'pitch': [91, 92]}, 'Dunk', f"jump {100 * dunk.jump('O5', d['finish.takeoff'], d['finish.hang']):.0f} cm", focus='O5', why='roll, catch in the air, take-off, dunk, landing')
     shot('ring', DUNK, (66, 71), slam - 0.24, 'under', {'ids': ['O5'], 'key': slam, 'yaw': [104, 116], 'pitch': [92, 97], 'goal': 0.48, 'safe': {'t': 0.12, 'b': 0.12, 'l': 0.3, 'r': 0.02}}, '', speed=SLOW, focus='O5', why='hands, ring, net, he lets go', replay=True)
