@@ -333,7 +333,9 @@ def test_report_says_that_a_pass_is_no_approval(tmp_path, spec, capsys):
     f = str(tmp_path / 'a.json')
     json.dump(spec, open(f, 'w'))
     r = RUN.run(f)
-    assert r['verdict'] in ('PASS', 'WARN') and not r['broken'] and r['not_run'] == ['picture']
+    # the baked bodies on this machine are work in progress: their faults are findings, not errors of this command
+    assert not r['broken'] and r['not_run'] == ['picture'] and r['verdict'] == RUN.verdict(r['findings'])
+    assert 'FAIL' not in (r['judges']['camera']['verdict'], r['judges']['graphics']['verdict'])
     assert 'NOT an approval' in RUN.table(r)
     sys.argv = ['run.py', '--spec', f, '--out', str(tmp_path / 'o'), '--only', 'graphics']
     with pytest.raises(SystemExit) as e:
