@@ -39,6 +39,12 @@ class Flash(unittest.TestCase):
         y[:, :10] = np.where((np.arange(90) // 3 % 2)[:, None] == 1, 0.8, 0.1)
         self.assertEqual(self.most(y), 0)
 
+    def test_letters_that_travel_are_movement(self):
+        y = clip(lambda f: 0.1)
+        for f in range(90):
+            y[f, (np.arange(20) + 3 * f) % 60] = 0.8       # a third of the screen is white, somewhere else in every frame
+        self.assertLessEqual(self.most(y), 1)
+
     def test_two_bright_pictures_do_not_flash(self):
         self.assertEqual(self.most(clip(lambda f: 0.85 if (f // 3) % 2 else 1.0)), 0)
 

@@ -3,8 +3,9 @@
 
   python3 tools/gev2/flash.py clip.mp4 [--limit 3] [--json]        exit code 0 = PASS, 1 = FAIL
 The picture is divided into 6 x 10 blocks (mean relative luminance, sRGB decoded). A block changes when it moves by 0.10 or more away from its last
-extreme and the darker state is below 0.80 (the thresholds of the WCAG 2 flash rule). When a quarter of the blocks change in the same direction within
-5 frames, the screen has changed once. Limit: 3 changes in any second (WCAG allows three flashes = six changes; ours is stricter).
+extreme and the darker state is below 0.80 (the thresholds of the WCAG 2 flash rule). The screen has changed once when, within 5 frames, the blocks that
+go one way outnumber those that go the other way by a quarter of the screen: bright letters or a white line that travel through the picture darken
+one place and light another one, that is movement and not a flash. Limit: 3 changes in any second (WCAG allows three flashes = six changes).
 """
 import json, subprocess, sys
 import numpy as np
@@ -41,7 +42,7 @@ def changes(y):
         last = -JOIN
         for f in range(n):
             a = max(0, f - JOIN + 1)
-            if f - last >= JOIN and marks[a:f + 1, d].any(0).mean() >= AREA:
+            if f - last >= JOIN and marks[a:f + 1, d].any(0).mean() - marks[a:f + 1, 1 - d].any(0).mean() >= AREA:
                 out.append((f, 'up' if d == 0 else 'down'))
                 last = f
                 marks[a:f + 1, d] = False
