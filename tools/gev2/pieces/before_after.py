@@ -5,6 +5,7 @@
   python3 tools/gev2/compare.py plates                                 old engine pictures into /tmp/gev2/seq (goes on where it stopped)
   cd template && scripts/gev2-bundle.sh <bundle>                       after the pictures: the bundle takes them with it
   python3 tools/gev2/edit_frames.py edit.json sheet.jpg --every 12 --serve <bundle>
+  cd template && node scripts/gev2-export.mjs edit.json before_after.mp4 --preset reel --serve <bundle>
 
 | # | chapter     | play, moment (from its marks)                 | camera, the same keys before and after            | what the eye compares                                     |
 |---|-------------|-----------------------------------------------|---------------------------------------------------|-----------------------------------------------------------|
@@ -18,7 +19,7 @@
 One chapter = 118 frames = two bars of cine-07 (122 bpm): old for three beats, 12 frames of `goldSweep`, new for five beats, hard cut. Time and camera run on through
 the change: the old pictures are frames 0-49 of the path, the new shot starts at frame 38 of the same path. Words: BEFORE / NOW with the name of the chapter, nothing else,
 top left, where no picture has a player.
-Copy it for another play: change CHAPTERS (play, time from marks, camera) and run the four lines above."""
+Copy it for another play: change CHAPTERS here and PLATES in tools/gev2/compare.py (play, time from its marks, camera), then run the lines above."""
 import argparse, json, pathlib, sys
 
 R = pathlib.Path(__file__).resolve().parents[3]

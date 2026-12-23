@@ -22,6 +22,7 @@ Limits, so that nobody reads more into the numbers than they say:
 
 - The judges of bodies and ball were written while the new engine was built. They use one rule for both files and trust no label in a file, but they look for the faults the new engine set out to remove.
 - Five plays made for this project, not the published videos.
+- State of the engine: bodies baked on 23 December at 03:55 UTC, looks of the same morning. Whoever changes motion or looks later runs the commands again; the numbers do not follow by themselves.
 - The attack is white in the old engine and navy in the new one. The contrast rows compare what a viewer sees, not one shirt under two lights.
 - The machine was shared by eight workers: seconds per frame are for comparing, not for planning.
 
