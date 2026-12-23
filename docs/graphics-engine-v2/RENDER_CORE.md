@@ -110,7 +110,7 @@ registerPainter('myCut', (g, c, a) => {            // g: 2D canvas in COURT METR
 | Bundle | 2.5-7 s |
 | Building the world of a shot | 0.2-0.45 s; first frame 4.7-9.6 s (shader compilation) |
 | `PRODUCTION`, V3.x meshes | 0.77 s/frame without lens blur, 1.1-1.45 with it; 150-frame moving clip: 1.74 s/frame everything included (load 5-7) |
-| `PRODUCTION`, A4 athletes | 1.40 s/frame with everything included on the quiet machine (load 3); 1.4-2.5 at load 5-7; 180-frame moving clip (tactical view to layup) 2.38 at load 9-12 |
+| `PRODUCTION`, A4 athletes | 180-frame moving clip (tactical view to layup), everything included: 1.08 s/frame with the machine almost free (load 3), 2.38 at load 9-12 |
 | `DEVELOPMENT`, A4 athletes (light meshes) | 0.37 s/frame, 0.65 with start and first frame (30 frames, load 3) |
 | `CINEMATIC_GL` | 7.2-7.8 s/frame (V3.x meshes); one A4 still 27-77 s including loading and compilation (load 9-12) |
 
