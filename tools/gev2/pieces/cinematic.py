@@ -54,7 +54,7 @@ FPS, BEAT = 30, 60 / 140
 MUSIC, MUSIC_LUFS = {'src': 'music/cinematic/cine-08.mp3', 'from': 3.40, 'fadeIn': 0.02, 'fadeOut': 0.9}, -13.3     # ebur128 of these 17 s
 RIM = np.array([0, 1.575, 3.05])
 frame = lambda beat: round(beat * BEAT * FPS)   # noqa: E731
-TEXT = 0.78     # height of every subtitle (share of the frame): dark floor under the shoes; shots with a text keep the feet above 0.745
+TEXT = 0.782     # height of every subtitle (share of the frame): dark floor under the shoes; shots with a text keep the feet above 0.745
 
 
 # ------------------------------------------------------------------------------------------------ the play: who, when, where
@@ -513,8 +513,8 @@ def story_duel(S, r):
         face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.82, off=0.98, fov=27, look_dx=0.02, z=1.54, drop=0.11, az=-80, el=32, body=1.45, rim=(0.6, 1.2)),
         read(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (24, r['turn'] + 0.47)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
         drive(S, me, (24, 26), [(24, r['hip'] - 0.32), (26, r['hip'] + 0.12)], man=man),
-        jumper(S, me, rel, (26, 32), [(26, r['help'] + 0.20), (28, r['help'] + 0.61), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, swing=(-38, -32), D=(4.0, 4.2), fov=44, z=0.92, aim=0.45, tilt=0.45, helper=hp,
-               sound=[('riser_2s', 30.5, -14)], text=[(26.0, 28.3, 'Now the help comes.'), (28.7, 31.5, 'Rise before he arrives.')]),
+        jumper(S, me, rel, (26, 32), [(26, r['help'] + 0.20), (28, r['help'] + 0.61), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.66)], 30.5, swing=(-38, -32), D=(4.0, 4.4), fov=45, z=0.76, aim=0.60, tilt=0.52, helper=hp,
+               sound=[('riser_2s', 30.5, -14)], text=[(26.0, 28.2, 'Now the help comes.'), (28.4, 31.0, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
         picture(S, me, rel, (33.5, 35.7), boards=6.2, sound=[('shutter_a', 33.5, -12)]),                                                 # a photograph is taken; MORE THAN A GAME stands behind him
     ]
@@ -548,12 +548,12 @@ def story_pass(S, r):
         face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
         read(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] - 0.15)], text=[(17, 20.8, 'Beat the first man.')]),
         dr,
-        help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(24, 26, 'Now the help comes.')]),
+        help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.75, 26, 'Now the help comes.')]),
     ]
     if scr:
         a, b, at = scr['players'][0], scr['players'][1], scr['t0']
         up = S.avg(b, 'pelvis', at) + [0, 3, 0]      # from half court: the pass crosses the picture behind the screen, towards the shooter of the next shot
-        out.append(clash(S, a, b, at, (26, 28), [(26, at - 0.04), (28, at + 0.28)], up, 'screen', 'the shooter\'s man runs into the screen while the pass is in the air', text=[(26, 28, 'Screen his man.')]))
+        out.append(clash(S, a, b, at, (26, 28), [(26, at - 0.04), (28, at + 0.28)], up, 'screen', 'the shooter\'s man runs into the screen while the pass is in the air', text=[(26.2, 28.4, 'Screen his man.')]))
     k = 1 if S.at(sh, 'pelvis', rel)[0] > 0 else -1  # corner on the right or on the left
     out += [
         jumper(S, sh, rel, (28, 32), [(28, ps['t1'] + 0.02), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 3.7), fov=44, aim=0.35 * k, tilt=0.36, text=[(28.8, 31.6, 'The corner is open.')]),
