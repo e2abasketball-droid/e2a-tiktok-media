@@ -91,6 +91,17 @@ def test_who_is_hit_from_behind_or_far_from_the_ball_does_not_open():
         assert np.abs(over(**k)[0]).max() < 1e-6, k
 
 
+def test_an_elbow_hangs_under_the_hand_wherever_it_starts():
+    n = 40
+    S, H, d, down = np.zeros((n, 3)), np.tile([0.42, 0.0, 0.0], (n, 1)), np.tile([1.0, 0.0, 0.0], (n, 1)), np.tile([0.0, 0.0, -1.0], (n, 1))
+    for a in np.radians(np.arange(-180, 180, 20)):                                         # his own side, all the way round the arm
+        E = np.tile([0.21, 0.2 * np.sin(a), 0.2 * np.cos(a)], (n, 1))
+        p = BH.elbow_side(S, E, H, d, down, np.full(n, 0.69))                              # the weight of a defender's hand; as a blend of angles up to 112 degrees off
+        assert np.degrees(np.arccos(np.clip(-p[:, 2], -1, 1))).max() < 30, np.degrees(a)
+        own = BH.elbow_side(S, E, H, d, down, np.zeros(n))
+        assert np.abs(own - E * [0, 1, 1] / 0.2).max() < 1e-6                               # without a weight it stays where it is
+
+
 def test_five_men_have_five_habits():
     H = [GD.Habit(f'X{i}', 'X') for i in range(1, 6)]
     assert H[0].hip < H[2].hip < H[4].hip and H[0].wide < H[4].wide and H[0].step < H[4].step and H[0].lean > H[4].lean      # guards low and quick, big men high and wide
