@@ -31,7 +31,7 @@ transitions in a row because both are nice, add a sound for every line (never ba
 `learn` 1920 x 1080 7 / 9 / 5 %; `square` 1080 x 1350 6 / 8 / 6.7 %. `PLATFORMS` lists what each app covers (working values: check them on a phone when an app
 changes its buttons). `"guides": true` draws the area.
 
-`lintEdit()` (`lint.ts`) checks what a machine can check (reading time, two at a time, zones, subtitle lines, red without a reason, flashes) and the exporter
+`lintEdit()` (`lint.ts`) checks what a machine can check (reading time, two at a time, zones, subtitle lines, red without a reason, flashes, too many transitions, World Type) and the exporter
 runs it first: a FAIL stops the export. A clean list is not an approval.
 
 ## 2. One piece = one JSON

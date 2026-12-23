@@ -5,7 +5,8 @@ import type {Cut} from './timeline.ts';
 import {layout} from './timeline.ts';
 
 type L = {type: string; t0?: number; t1?: number; args?: any};
-type E = {fps?: number; shots: {duration?: number}[]; cuts?: Cut[]; layers?: L[]};
+type Word = {fx?: string; painter?: string; args?: any};
+type E = {format?: string; fps?: number; shots: {duration?: number; fx?: Word[]; floor?: Word[]}[]; cuts?: Cut[]; layers?: L[]};
 export type Finding = {level: 'FAIL' | 'WARN'; t: number; rule: string; text: string};
 /** part of the frame a layer needs; two titles never share one */
 export const ZONE: Record<string, 'top' | 'middle' | 'bottom' | 'full' | 'free'> = {hook: 'top', chapter: 'top', number: 'top', score: 'top', possession: 'top', advantage: 'top', options: 'top', stats: 'top', replay: 'top', decision: 'top',
@@ -36,6 +37,17 @@ export const lintEdit = (e: E, defaults: Record<string, number> = {}): Finding[]
     last = g.length > 2 ? key : `z${key}`;
   }
   tl.trans.forEach((t, i) => { const c = tl.trans[i + 2]; if (c && (c.from - t.from) / fps < 10) add('WARN', t.from / fps, 'cut', `three transitions within ten seconds (${t.type}, ${tl.trans[i + 1].type}, ${c.type}): use hard cuts between them`); });
+  // World Type: one word in the hall per shot, short, and it is the headline
+  e.shots.forEach((q, i) => {
+    const w = [...(q.fx ?? []).filter((x) => x.fx === 'worldType'), ...(q.floor ?? []).filter((x) => x.painter === 'worldTypeFloor')], t0 = tl.slots[i].from / fps, most = e.format === 'learn' ? 14 : 8;
+    if (w.length > 1) add('FAIL', t0, 'world', `${w.length} words in the world of shot ${i}, one is allowed`);
+    for (const x of w) {
+      const a = x.args ?? {}, from = t0 + (a.from ?? 0), to = Math.min(t0 + tl.slots[i].n / fps, t0 + (a.to ?? 1e9));
+      for (const line of a.lines ?? [a.text ?? '']) if (String(line).length > most) add('WARN', from, 'world', `"${line}" has ${String(line).length} letters, at most ${most} stay large in this format`);
+      const l = ls.find((k) => ['hook', 'chapter', 'word', 'number'].includes(k.type) && k.a < to && k.b > from);
+      if (l) add('WARN', Math.max(from, l.a), 'world', `${l.type} beside World Type: the word in the hall is the headline`);
+    }
+  });
   const fl = tl.trans.filter((t) => t.type === 'freezeFlash');
   fl.forEach((t, i) => { if (i && (t.from - fl[i - 1].from) / fps < 3) add('WARN', t.from / fps, 'flash', 'two flashes within three seconds'); });
   return out;

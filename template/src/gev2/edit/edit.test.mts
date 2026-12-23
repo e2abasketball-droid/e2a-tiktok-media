@@ -102,3 +102,12 @@ test('lint: three transitions in ten seconds are too many, two are fine', () => 
   const n = (k: number) => lintEdit({shots: S(3, 3, 3, 3), cuts: Array.from({length: k}, (_, i) => ({after: i, type: 'whip', frames: 10})), layers: []}).filter((f) => f.rule === 'cut').length;
   assert.equal(n(3), 1); assert.equal(n(2), 0);
 });
+test('lint: World Type is one short word per shot and the headline', () => {
+  const w = (args: any) => ({fx: 'worldType', args}), rules = (fx: any[], layers: any[] = [], format = 'reel') => lintEdit({format, shots: [{duration: 3, fx}], layers}).map((f) => f.rule);
+  assert.deepEqual(rules([w({lines: ['Spain'], from: 0.1})]), []);
+  assert.deepEqual(rules([w({lines: ['Transition']})]), ['world']);
+  assert.deepEqual(rules([w({lines: ['Transition']})], [], 'learn'), []);
+  assert.deepEqual(rules([w({lines: ['One']}), w({lines: ['Two']})]), ['world']);
+  assert.deepEqual(rules([w({lines: ['Spain']})], [{type: 'hook', t0: 0, t1: 2.5, args: {lines: ['Spain']}}]), ['world']);
+  assert.deepEqual(rules([w({lines: ['Spain'], to: 1})], [{type: 'hook', t0: 1.2, t1: 3, args: {lines: ['Spain']}}]), []);
+});
