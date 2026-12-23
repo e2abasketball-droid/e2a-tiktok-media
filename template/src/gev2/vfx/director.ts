@@ -63,9 +63,9 @@ export const choose = (intel: Intel, o: {lesson: string | null; ideas: number; f
 };
 
 export const direct = (play: Play, intel: Intel, o: DirectOpt = {}): Directed => {
-  const lesson = lessonOf(o.lesson ?? `${(play as any).concept ?? ''} ${gev2(play).target ?? ''}`), max = o.max ?? 2, words = o.words !== false, shot = shotOf(play), end = Math.min(play.duration, o.to ?? (shot ? shot.t1 + 0.4 : play.duration));
+  const lesson = lessonOf(o.lesson ?? `${(play as any).concept ?? ''} ${gev2(play).target ?? ''}`), max = o.max ?? 2, words = o.words !== false, shot = shotOf(play), end = Math.min(play.duration, o.to ?? (shot ? shot.t1 + 0.3 : play.duration));
   const story = choose(intel, {lesson, ideas: o.ideas ?? 3, from: o.from ?? 0, to: Math.min(end, shot?.t0 ?? end), beats: o.beats, key: keysOf(play)});
-  const from = o.from ?? Math.max(0, (story[0]?.t0 ?? 1) - 0.8), T = new Timeline(from), beats: Beat[] = [];
+  const from = o.from ?? Math.max(0, (story[0]?.t0 ?? 1) - 0.7), T = new Timeline(from), beats: Beat[] = [];
   let items: Items = join();
   const tag = (q: Partial<Items>, beat: string): Items => { const j = join(q); for (const l of [j.floor, j.fx, j.labels, j.calm]) for (const i of l) (i as any).beat = beat; return j; };
   story.forEach((e, i) => {

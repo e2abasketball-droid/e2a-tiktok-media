@@ -1,6 +1,8 @@
 // node --experimental-strip-types --no-warnings --test src/gev2/vfx/vfx.test.ts        (from template/)
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
@@ -37,6 +39,16 @@ test('catalogue: at least 20 effects, complete data, painters and effects exist'
   }
   for (const e of EFFECTS) assert.ok(e.purpose && e.when && e.params && e.min >= 0.3 && typeof e.build === 'function', e.name);
   assert.throws(() => effect('nope'), /no effect/);
+});
+
+test('book: every effect finds a real moment in one of the five plays, all numbers finite', () => {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gev2-vfx-')), 'book.json');
+  const r = JSON.parse(execFileSync(process.execPath, ['--experimental-strip-types', '--no-warnings', 'scripts/gev2-vfx.mts', 'book', f], {cwd: path.resolve(here, '../../..'), encoding: 'utf8'}));
+  assert.deepEqual(r.missing, []);
+  assert.deepEqual([...r.names].sort(), EFFECTS.map((e) => e.name).sort());
+  const B = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const s of B.shots) for (const l of [s.floor, s.fx, s.labels, s.calm]) for (const i of l) JSON.stringify(i, (k, v) => { assert.ok(v !== null, `${JSON.stringify(i)}: ${k}`); return v; });
+  assert.equal(B.shots.reduce((n: number, s: any) => n + s.duration, 0), EFFECTS.length * 4);
 });
 
 test('director: rules hold on five plays and every lesson', () => {

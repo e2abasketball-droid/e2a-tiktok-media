@@ -1,10 +1,10 @@
 // E2A Graphics Engine V2, tactical effects from the command line (run from template/):
 //   R="node --experimental-strip-types --no-warnings scripts/gev2-vfx.mts"
-//   $R list                                    the effects and what they explain
+//   $R list [--md]                             the effects and what they explain (--md: the table of docs/graphics-engine-v2/VFX.md)
 //   $R direct <play> <out.json> [--lesson "..."] [--from 1.2] [--to 6] [--beats id,id] [--ideas 3] [--no-freeze] [--words 0]    the director's choice as a Gev2Spec
 //   $R atlas  <play> <out.json> [--names a,b] [--words 0]    one frame per effect that the events of this play can drive
 //   $R book   <out.json> [--names a,b]                       one frame of EVERY effect, each in the play where its event is clearest
-// Common: [--style signature] [--tier DEVELOPMENT] [--cam '<camera keys>'] [--spec '<json merged into the spec>'] [--dist --pitch --yaw]
+// Common: [--style signature (book: several, a,b)] [--tier DEVELOPMENT] [--cam '<camera keys>'] [--spec '<json merged into the spec>'] [--dist --pitch --yaw]
 // Render: scripts/gev2-clip.mjs out.json <dir or mp4>. Atlas and book use 4 s slots at 10 fps: one browser, --every 40 --range 26-<last> (printed).
 import fs from 'node:fs';
 import {effect, EFFECTS, effectFor, join, own} from '../src/gev2/vfx/catalogue.ts';
@@ -15,7 +15,8 @@ const argv = process.argv.slice(2), cmd = argv[0], [id, out] = cmd === 'book' ? 
 const opt = (n: string, d?: string) => { const i = argv.indexOf(`--${n}`); return i < 0 ? d : argv[i + 1]; };
 const read = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const load = (p: string) => ({play: read(`tactical/plays/${p}.json`), intel: read(`tactical/plays/${p}.intel.json`)});
-const base = (p: string, play: any) => ({anim: `gev2/anim/${p}.anim.json`, play, style: opt('style', 'signature'), tier: opt('tier', 'DEVELOPMENT'), cast: 'a4', ...(opt('cam') ? {camera: JSON.parse(opt('cam')!)} : {}), ...(opt('spec') ? JSON.parse(opt('spec')!) : {})});
+const styles = opt('style', 'signature')!.split(',');
+const base = (p: string, play: any, style = styles[0]) => ({anim: `gev2/anim/${p}.anim.json`, play, style, tier: opt('tier', 'DEVELOPMENT'), cast: 'a4', ...(opt('cam') ? {camera: JSON.parse(opt('cam')!)} : {}), ...(opt('spec') ? JSON.parse(opt('spec')!) : {})});
 const where = (play: any) => (p: string, t: number) => { const k = play.tracks[p] as number[][], q = k.filter((v) => v[0] <= t).pop() ?? k[0]; return [q[1], q[2]]; };
 
 /** seconds the graphic is old when the frame is taken */
@@ -24,7 +25,7 @@ const WIDE = ['spacingGrid', 'weakSide', 'ballSide', 'breakdownChain', 'rotation
 /** play where the event behind an effect is clearest */
 const HOME: Record<string, string> = {weakSide: 'gev2-hammer', emptyCorner: 'gev2-hammer', closeoutDistance: 'gev2-hammer', superiority: 'gev2-zone23', breakdownChain: 'gev2-hammer', rotationChain: 'gev2-rotation', openShooter: 'gev2-rotation', passWindow: 'gev2-hammer', route: 'gev2-hammer'};
 
-const atlas = (p: string, names?: string[]) => {
+const atlas = (p: string, names?: string[], style = styles[0]) => {
   const {play, intel} = load(p), at = where(play), marks = play.marks as Record<string, number>, first = play.ball.find((b: any) => b.type === 'pass'), shot = play.ball.find((b: any) => b.type === 'shot' || b.type === 'layup');
   const best = (n: string) => { const E = effect(n); return intel.events.filter((e: any) => E.from.includes(e.type) && (n !== 'passWindow' || e.actual)).sort((a: any, b: any) => E.from.indexOf(a.type) - E.from.indexOf(b.type) || b.score - a.score)[0]; };
   // no mismatch event in the play: the longest moment when a guard has a big in front of him (nearest defender, closer than 2.4 m)
@@ -56,10 +57,11 @@ const atlas = (p: string, names?: string[]) => {
     return effect(q.n).build(q.e, {clip, play, intel, frozen: true, words: opt('words') !== '0'});
   });
   const items: Items = join(...S), names2 = L.map((q) => q.n);
-  return {names: names2, missing: want.filter((n) => !names2.includes(n)), spec: {...base(p, play), ...(opt('cam') ? {} : {camera}), ...items, duration: L.length * 4, time}};
+  return {names: names2, missing: want.filter((n) => !names2.includes(n)), spec: {...base(p, play, style), ...(opt('cam') ? {} : {camera}), ...items, duration: L.length * 4, time}};
 };
 
-if (cmd === 'list') for (const e of EFFECTS) console.log(`${e.name.padEnd(17)} ${e.role.padEnd(8)} ${e.purpose}`);
+if (cmd === 'list' && argv.includes('--md')) { console.log('| effect | explains | when to use it | event | parameters | colour | draw-on / shortest life |\n|---|---|---|---|---|---|---|'); for (const e of EFFECTS) console.log(`| \`${e.name}\` | ${e.purpose} | ${e.when}${e.frozen ? ' (frozen)' : ''} | ${e.from.map((x) => `\`${x}\``).join(', ') || 'by hand'} | ${e.params} | ${e.role} | ${e.draw} / ${e.min} s |`); }
+else if (cmd === 'list') for (const e of EFFECTS) console.log(`${e.name.padEnd(17)} ${e.role.padEnd(8)} ${e.purpose}`);
 else if (cmd === 'atlas') {
   const a = atlas(id, opt('names')?.split(','));
   fs.writeFileSync(out, JSON.stringify({...a.spec, fps: 10}));
@@ -67,9 +69,9 @@ else if (cmd === 'atlas') {
 } else if (cmd === 'book') {
   const want = opt('names')?.split(',') ?? EFFECTS.map((e) => e.name), by: Record<string, string[]> = {};
   for (const n of want) (by[HOME[n] ?? 'gev2-spain'] ??= []).push(n);
-  const A = Object.entries(by).map(([p, n]) => atlas(p, n)), names = A.flatMap((a) => a.names);
+  const A = styles.flatMap((st) => Object.entries(by).map(([p, n]) => atlas(p, n, st))), names = A.flatMap((a) => (styles.length > 1 ? a.names.map((n) => `${n} · ${a.spec.style}`) : a.names));
   fs.writeFileSync(out, JSON.stringify({fps: 10, tier: opt('tier', 'DEVELOPMENT'), shots: A.map((a) => a.spec)}));
-  console.log(JSON.stringify({names, every: 40, range: `26-${names.length * 40 - 1}`, missing: want.filter((n) => !names.includes(n))}));
+  console.log(JSON.stringify({names, every: 40, range: `26-${names.length * 40 - 1}`, missing: want.filter((n) => !names.some((q) => q.split(' ')[0] === n))}));
 } else if (cmd === 'direct') {
   const {play, intel} = load(id), pos = where(play), num = (n: string) => (opt(n) ? Number(opt(n)) : undefined);
   const d = direct(play, intel, {lesson: opt('lesson'), from: num('from'), to: num('to'), ideas: num('ideas'), beats: opt('beats')?.split(','), words: opt('words') !== '0', freeze: !argv.includes('--no-freeze'), max: 2}), cam: any[] = [];

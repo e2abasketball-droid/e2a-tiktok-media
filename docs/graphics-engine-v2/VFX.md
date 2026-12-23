@@ -1,0 +1,97 @@
+# VFX: tactical effects and the director
+
+Status: experimental, opt-in (2026-12-23). Code: `template/src/gev2/vfx/`. Light that is drawn on the wood and in the air and explains the play at
+the exact moment. Every number on screen is measured on the drawn bodies or read from `<play>.intel.json`; nothing is placed by hand.
+
+| file | what it does |
+|---|---|
+| `vfx/catalogue.ts` | the 24 effects as data (purpose, moment, event, colour role, timing) and how an event becomes items |
+| `vfx/painters.ts` | the effects on the floor (canvas in court metres, part of the wood: players hide them, the floor mirrors them) |
+| `vfx/air.ts` | ball trail, shot arc, passing arc, column of light |
+| `vfx/calm.ts` | Freeze & Explain / spot: everything that does not matter gets darker and less colourful (one uniform per material, no render pass) |
+| `vfx/labels.ts`, `place.ts` | short words above a player or on the floor, with a search for a quiet place |
+| `vfx/director.ts`, `time.ts` | which ideas, in which order, when, how long; the time map (slow-down, stand still, ramp back) |
+| `vfx/geom.ts`, `light.ts` | measures (steady anchor, free corridor, time to contest, pairs), one brush for all lines |
+| `vfx/vfx.test.ts` | rules of the director and of the measures |
+
+## 1. Commands (from `template/`)
+```bash
+R="node --experimental-strip-types --no-warnings scripts/gev2-vfx.mts"
+$R direct gev2-spain clip.json --style signature          # the director's choice as a Gev2Spec (also: --lesson, --beats, --ideas, --from, --to, --no-freeze, --words 0)
+$R book book.json                                         # one frame of EVERY effect; atlas <play> = the effects this play can drive
+$R list                                                   # names and purposes
+../tools/gev2/lock.sh node scripts/gev2-clip.mjs clip.json clip.mp4 --serve <bundle>
+../tools/gev2/lock.sh node scripts/gev2-clip.mjs book.json frames/ --serve <bundle> --scale 0.5 --every 40 --range 26-959
+node --experimental-strip-types --no-warnings --test src/gev2/vfx/vfx.test.ts
+```
+In code: `const d = direct(play, intel, {lesson: 'spain', max: 2})`, then `{...spec, ...d}`. `d.beats` (`id, clip, t, kind, players, text, detail, frozen, event`)
+is the structure that camera, titles and voice follow.
+
+## 2. The effects
+| effect | explains | when to use it | event | parameters | colour | draw-on / shortest life |
+|---|---|---|---|---|---|---|
+| `playerRing` | who matters now: ball handler, attacker, defender, helper, beaten, open | one or two players at a time; the hero of the play all the way | by hand | ids, state, r | attack | 0.4 / 0.6 s |
+| `spot` | the picture calms down except one to three players | before an idea, instead of a second graphic | by hand | players, r, k | info | 0.3 / 0.6 s |
+| `route` | where a body really goes, written by the body | a cut, a roll, a drive that decides the play | by hand | id, from, to, lead, tail | attack | 0 / 0.6 s |
+| `ghostRoute` | what comes next | frozen picture, one player (frozen) | by hand | id, from, to | attack | 0.5 / 0.9 s |
+| `passWindow` | a pass is on: the corridor is as wide as the measured clearance, it opens and closes with the defenders | just before the pass | `passing_window` | a, b, style, step, actual | attack | 0.36 / 0.6 s |
+| `laneReveal` | nobody between a player and the rim | drive, roll, cut | `open_lane` | id, to | attack | 0.36 / 0.6 s |
+| `screenImpact` | the screen hits: wall of light at the contact and how long he is held | at the contact, never before | `screen_impact` | screener, defender, at, t, held | attack | 0.22 / 0.7 s |
+| `helpCommit` | a defender leaves his man for the ball: his man lights up | the first step of the helper | `help_commit`, `switch` | d, man, t0, t1 | defence | 0.36 / 0.9 s |
+| `rotationChain` | who rotates, in which order | after the first help, frozen or in slow motion | `rotation` | links, steps | defence | 0.36 / 1.2 s |
+| `doubleTeam` | two on the ball, and who is free behind them | trap, two at the rim | `double_team` | id, d, open | defence | 0.36 / 0.9 s |
+| `mismatch` | big on small (or small on big) after a switch | post up, isolation after a switch | `mismatch` | small, big | attack | 0.36 / 0.9 s |
+| `weakSide` | the side the defence has left | before a skip pass, after a help | `weak_side_focus` | sign, ids | space | 0.45 / 0.9 s |
+| `emptyCorner` | nobody in the corner: room for a drive or a cut | side pick and roll, baseline drive | `empty_corner` | at, corner | space | 0.36 / 0.9 s |
+| `closeoutDistance` | how many metres the defender has to run, live | at the catch | `closeout` | d, o, number | defence | 0.36 / 0.9 s |
+| `spacingGrid` | distances between the five attackers | first picture of a play, frozen (frozen) | by hand | ids, numbers | space | 0.5 / 1.2 s |
+| `advantagePulse` | the first defender is beaten: the wedge between him and the line to the rim | the moment he is past the hip | `advantage` | a, d | attack | 0.36 / 0.7 s |
+| `openShooter` | he is open, and for how long | at the catch | `open_shooter`, `contested_catch` | id | attack | 0.36 / 0.7 s |
+| `freeSpace` | floor an attacker reaches before any defender | after a help, on the weak side | `free_space` | id, frames | space | 0.45 / 0.9 s |
+| `superiority` | more attackers than defenders: who is nobody's man | 2 v 1 at the rim, overload of a zone, 3 v 2 behind the help | `superiority`, `weak_side_focus` | att, def | attack | 0.45 / 0.9 s |
+| `ballSide` | which side the ball is on | orientation at the start, side changes | `ball_side` | sign | attack | 0.45 / 0.9 s |
+| `shotArc` | the way of the shot, it stays in the air | finish | by hand | from, to, ghost | attack | 0 / 0.6 s |
+| `ballTrail` | the eye finds the ball | every fast pass | by hand | seconds, width | attack | 0 / 0.3 s |
+| `breakdownChain` | cause and consequence, step by step | replay, frozen at the finish (frozen) | `breakdown` | steps | attack | 0.36 / 2.2 s |
+| `decisionTree` | what the player with the ball really has, and what he takes | frozen at the decision (frozen) | `decision` | from, options, taken, step, lock | attack | 0.36 / 2 s |
+
+By hand, without an event: `{painter: 'playerRing', args: {ids: ['O1'], state: 'handler'}, clip: [0.2, 1.8]}` in `spec.floor`, `{fx: 'column', args: {on: 'O2'}, clip}`
+in `spec.fx`, `{clip, players: ['O1', 'O5']}` in `spec.calm`, `{text: 'OPEN', on: 'O2', clip}` in `spec.labels`. Two more painters without a tactical meaning of their
+own: `floorWord` and `glow`. States of `playerRing`: handler, attacker, defender, helper (looks at the ball), beaten, open (pulses), error (red, only for a
+defensive error, never chosen by the director).
+
+**`clip` or `t0 / t1`.** `clip: [a, b]` = seconds of the clip: use it for everything that is shown while time stands still. `t0 / t1` = seconds of the play (or a
+mark, `"screen.set+0.2"`): the graphic moves with the play, slow motion included.
+
+## 3. How it is drawn
+- One brush (`beam`): dark bed, soft halo, thin core, hot centre. `WEIGHT` (1.3) is the one knob for all lines: at 1.0 the thinnest did not survive 360 px.
+- Areas (`wash`) are almost clear in the middle and bright along the edges. A flat gold area on navy looks brown.
+- Light floors (`court.proj.ink`): the same calls draw paint instead of light: no bed, no hot centre, air effects with normal blending.
+- Gold = attack and advantage, ice / white = defence, space, information, red = defensive error only.
+- Draw-on 0.36 s with ease-out, hold, fade 0.26 s (`TIMING`). Rings follow a steady anchor: the hips, pulled toward the feet when both are planted.
+
+## 4. Freeze & Explain, decision tree
+The time map slows down for 0.16 s of play, stands still, and ramps back. During that time `calm` takes light and colour from everybody who does not
+matter; the players of the idea keep theirs, the floor keeps soft pools around them, and the graphics are added afterwards, so they stand out.
+A decision always stands still: ring under the ball, then the two or three best real options of the event one after the other (0.42 s apart), each with a ring
+filled to its measured value; after the last one the chosen option turns gold and the others step back; then the play shows it.
+
+## 5. Words
+`px` = cap height on screen for a 1080 px wide frame, never under 34 (default 48). Above a player with a thin stem, or on the floor turned to the camera. The place is the
+cheapest of a ring of candidates over seven moments of its life: never over a face or the ball, inside x 56-1024, y 250-1500 of 1080 x 1920, away from other words. If no
+place is free the browser prints `gev2 label "X": n overlaps ...` (look for it in the render log).
+
+## 6. The director's rules (all tested)
+1. One idea at a time; at most `max` overlays (the idea and the ring of the man with the ball).
+2. A word can be read for at least 0.9 s after it has appeared.
+3. A graphic never starts before what it says is true. If the play is faster than the eye, time slows down (not under 0.4x) or stands still.
+4. The same kind of idea twice is a repetition, except two screens.
+5. Setup and payoff have no words: the ball writes its way, the man who gets it writes his.
+6. The lesson moves the weights (`LESSONS`: spain, screen, help, rotation, zone, iso, spacing); without one it is read from the play (`concept`, `gev2.target`).
+   `beats: ['screen_impact-5', 'decision-10']` tells the story by hand.
+
+## 7. Adding an effect
+1. Painter in `painters.ts` (`registerPainter(name, (g, c, a) => ...)`): positions from `c.foot(id)`, `c.ball()`, never typed in; colours `c.pal[role]`; age in `c.since`; lines with
+   `beam`, areas with `wash`, pass `c.ink`. Something in the air: `registerFx` in `air.ts`.
+2. One entry in `EFFECTS` (`catalogue.ts`): purpose, moment, event types in `from`, `min`, `cast`, `build`.
+3. `$R atlas <play> x.json --names <effect>`, one frame, look at it at 360 px. The test checks that every entry builds something from real events.
