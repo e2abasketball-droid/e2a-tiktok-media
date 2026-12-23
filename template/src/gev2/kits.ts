@@ -13,6 +13,12 @@ export const KITS = {
   midnight: {jersey: '#0C1530', side: '#1B2C57', trim: '#DDE6F5', number: '#DDE6F5', outline: '#050A18', shorts: '#0C1530', stripe: '#DDE6F5', sock: '#0C1530', shoe: '#E9EDF4', shoeAccent: '#1B2C57', sole: '#AFBBD0', word: 'E2A'},
   black: {jersey: '#17181B', side: '#C9A24D', trim: '#C9A24D', number: '#F6F2E6', outline: '#17181B', shorts: '#17181B', stripe: '#C9A24D', sock: '#17181B', shoe: '#1B1C20', shoeAccent: '#C9A24D', sole: '#C9A24D', word: 'E2A'},
   lab: {jersey: '#E9EAEC', side: '#C3C8CF', trim: '#C3C8CF', number: '#4A525E', outline: '#E9EAEC', shorts: '#E9EAEC', stripe: '#C3C8CF', sock: '#EFEFED', shoe: '#EDEDEB', shoeAccent: '#C3C8CF', sole: '#DADCDF', word: 'E2A'},
+  /** the blue of the defence in cinematic3d: against smoked oak and dark paint it separates by hue and by lightness (midnight does neither). Not for the
+   *  lighter paint of signatureV2, there it is the weakest kit (LOOK.md) */
+  cobalt: {jersey: '#2C52A0', side: '#E9EDF4', trim: '#E9EFFA', number: '#FFFFFF', outline: '#0A1330', shorts: '#2C52A0', stripe: '#E9EDF4', sock: '#E9EDF4', shoe: '#E9EDF4', shoeAccent: '#2C52A0', sole: '#C3CDDF', word: 'E2A'},
+  /** pure colours for the measuring frame (post.ts mask, tools/gev2/legibility.py), never for a picture */
+  maskO: {jersey: '#FF0000', side: '#FF0000', trim: '#FF0000', number: '#FF00FF', outline: '#FF0000', shorts: '#FF0000', stripe: '#FF0000', sock: '#FF0000', shoe: '#FF0000', shoeAccent: '#FF0000', sole: '#FF0000'},
+  maskX: {jersey: '#00FF00', side: '#00FF00', trim: '#00FF00', number: '#00FFFF', outline: '#00FF00', shorts: '#00FF00', stripe: '#00FF00', sock: '#00FF00', shoe: '#00FF00', shoeAccent: '#00FF00', sole: '#00FF00'},
 } satisfies Record<string, Kit>;
 export type KitName = keyof typeof KITS;
 export const kitOf = (k: KitName | Kit): Kit => (typeof k === 'string' ? KITS[k] : k);

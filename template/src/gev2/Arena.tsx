@@ -11,11 +11,18 @@ import {patch, rep} from './shader';
 
 export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg: string; bgTop?: string; crowd?: number; seat?: string; step?: string; led?: string; ledText?: string; ledBg?: string; ledK?: number; boards?: boolean; truss?: boolean; wall?: string; accent?: string; phones?: number;
   /** far roof lamps of the bowls: 0 = black roof, 1 = arena with the house lights on */
-  roof?: number; roofColor?: string};
+  roof?: number; roofColor?: string;
+  /** what makes a bowl a real house: tunnels beside the basket, table side with benches, photographers, TV cameras, cube, banners */
+  house?: boolean};
 export const ARENAS = {
-  proArena: {kind: 'bowl', bg: '#070C1A', crowd: 0.86, seat: '#14264D', step: '#1A2238', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.6, boards: true, truss: true},
-  darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05, roof: 0.22, roofColor: '#BFD2FF'},
+  proArena: {kind: 'bowl', bg: '#070C1A', crowd: 0.86, seat: '#14264D', step: '#1A2238', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.6, boards: true, truss: true, house: true},
+  darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05, roof: 0.35, roofColor: '#BFD2FF', house: true},
   tacticalStudio: {kind: 'studio', bg: '#0A1120', bgTop: '#050912', wall: '#111C34', accent: '#F2C14E'},
+  /** the house of signatureV2 and cinematic3d: boards a little quieter, so that they never win against a graphic */
+  homeCourt: {kind: 'bowl', bg: '#080E1E', crowd: 0.88, seat: '#14264D', step: '#1A2238', led: '#EDBB4C', ledBg: '#0B1C3D', ledK: 1.2, boards: true, truss: true, roof: 0.85, house: true},
+  nightHouse: {kind: 'bowl', bg: '#040813', crowd: 0.92, seat: '#0D1730', step: '#0C1222', led: '#E9C46A', ledBg: '#071229', ledK: 0.95, boards: true, truss: true, phones: 0.015, roof: 0.4, roofColor: '#FFE3B8', house: true},
+  /** one quiet navy room */
+  drawingRoom: {kind: 'studio', bg: '#0C1426', bgTop: '#070C18', wall: '#15223F', accent: '#8F7534'},
   minimal: {kind: 'minimal', bg: '#0C1730', bgTop: '#050A16'},
   whiteLab: {kind: 'lab', bg: '#C3CBD6', bgTop: '#D8DEE7', wall: '#C9D0DA', accent: '#C9A24D'},
   corporate: {kind: 'hall', bg: '#0B1530', bgTop: '#070D1C', wall: '#14264B', accent: '#F2C14E', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.3, boards: true},
@@ -61,11 +68,81 @@ const ledTexture = (text: string, fg: string, bg: string, aspect?: number) => {
   return t;
 };
 
+/** tunnels in the lower stand, left and right of the basket: centre x, width, height */
+const PORTAL = {x: 5.3, w: 2.7, h: 2.35};
+const canvasTexture = (w: number, h: number, f: (g: CanvasRenderingContext2D) => void) => {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  f(c.getContext('2d')!);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+};
+/** corridor in one-point perspective: navy walls, light panels, warm light at the end */
+const tunnelTexture = () => canvasTexture(512, 446, (g) => {
+  g.fillStyle = '#0A1226';
+  g.fillRect(0, 0, 512, 446);
+  const vx = 256, vy = 205, at = (x: number, y: number, k: number): [number, number] => [vx + (x - vx) * k, vy + (y - vy) * k];
+  const quad = (P: [number, number][], fill: string) => { g.fillStyle = fill; g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
+  for (let i = 0; i < 7; i++) {
+    const a = 1 / (1 + i * 0.55), b = 1 / (1 + (i + 1) * 0.55), k = 1.15 + i * 0.16;
+    const mix = (r: number, gg: number, bb: number) => `rgb(${r * k},${gg * k},${bb * k})`;
+    quad([at(0, 0, a), at(0, 446, a), at(0, 446, b), at(0, 0, b)], mix(30, 46, 84));
+    quad([at(512, 0, a), at(512, 446, a), at(512, 446, b), at(512, 0, b)], mix(24, 38, 72));
+    quad([at(0, 0, a), at(512, 0, a), at(512, 0, b), at(0, 0, b)], mix(14, 20, 38));
+    quad([at(0, 446, a), at(512, 446, a), at(512, 446, b), at(0, 446, b)], mix(78, 72, 70));
+    const m = (a * 2 + b) / 3, n = (a + b * 2) / 3;
+    quad([at(170, 0, m), at(342, 0, m), at(342, 0, n), at(170, 0, n)], `rgba(255,236,200,${0.55 + 0.06 * i})`);
+    quad([at(0, 190, a), at(0, 206, a), at(0, 206, b), at(0, 190, b)], '#7A6536');
+    quad([at(512, 190, a), at(512, 206, a), at(512, 206, b), at(512, 190, b)], '#6B5628');
+  }
+  const e = g.createRadialGradient(vx, vy, 8, vx, vy, 230);
+  e.addColorStop(0, 'rgba(255,226,172,0.95)');
+  e.addColorStop(0.35, 'rgba(255,205,130,0.35)');
+  e.addColorStop(1, 'rgba(255,190,110,0)');
+  g.fillStyle = e;
+  g.fillRect(0, 0, 512, 446);
+});
+const fitText = (g: CanvasRenderingContext2D, s: string, x: number, y: number, px: number, w: number) => { g.font = `400 ${px}px Anton, Impact, sans-serif`; const k = Math.min(1, w / g.measureText(s).width); g.font = `400 ${Math.floor(px * k)}px Anton, Impact, sans-serif`; g.fillText(s, x, y); };
+const drawLogo = (g: CanvasRenderingContext2D, x: number, y: number, w: number) => { if (logoTex) g.drawImage(logoTex.image as CanvasImageSource, x - w / 2, y - w / LOGO_ASPECT / 2, w, w / LOGO_ASPECT); };
+/** hanging banner: lines of text, or the logo */
+const bannerTexture = (text: string, navy: boolean) => canvasTexture(384, 768, (g) => {
+  g.fillStyle = navy ? '#0B1C3D' : '#C9A24D';
+  g.fillRect(0, 0, 384, 768);
+  g.strokeStyle = navy ? '#C9A24D' : '#0B1C3D';
+  g.lineWidth = 8;
+  g.strokeRect(18, 18, 348, 732);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  if (!text) { drawLogo(g, 192, 384, 320); return; }
+  g.fillStyle = navy ? '#F2E6C4' : '#0B1C3D';
+  const L = text.split('|');
+  L.forEach((s, i) => fitText(g, s, 192, 384 + (i - (L.length - 1) / 2) * 170, 170, 290));
+});
+const cubeTexture = () => canvasTexture(1024, 604, (g) => {
+  const b = g.createLinearGradient(0, 0, 0, 604);
+  b.addColorStop(0, '#13306A');
+  b.addColorStop(1, '#081530');
+  g.fillStyle = b;
+  g.fillRect(0, 0, 1024, 604);
+  drawLogo(g, 512, 262, 440);
+  g.fillStyle = '#C9A24D';
+  g.fillRect(0, 508, 1024, 96);
+  g.fillStyle = '#0B1C3D';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  fitText(g, 'MORE THAN A GAME', 512, 560, 74, 940);
+});
+
 // ---------------------------------------------------------------- seated person (one merged geometry per LOD and pose)
-const part = (g: THREE.BufferGeometry, p: number) => {
-  const q = g.index ? g.toNonIndexed() : g;
+/** p = colour slot, arm = -1 / 1 for the forearm and hand of each side (they clap and wave), 0 for the rest */
+const part = (g: THREE.BufferGeometry, p: number, arm = 0) => {
+  const q = g.index ? g.toNonIndexed() : g, n = q.attributes.position.count;
   q.deleteAttribute('uv');
-  q.setAttribute('part', new THREE.BufferAttribute(new Float32Array(q.attributes.position.count).fill(p), 1));
+  q.setAttribute('part', new THREE.BufferAttribute(new Float32Array(n).fill(p), 1));
+  q.setAttribute('arm', new THREE.BufferAttribute(new Float32Array(n).fill(arm), 1));
   return q;
 };
 const limb = (a: number[], b: number[], r0: number, r1: number, seg: number) => {
@@ -105,15 +182,41 @@ const personGeometry = (pose: number, lod: number) => {
       : pose === 2 ? [[0.29 * k, 1.2, 0.12], [0.2 * k, 1.47, 0.12]] // arms up
         : pose === 3 ? [[0.24 * k, 0.72, 0.2], [0.05 * k, 0.88, 0.36]] // clapping
           : [[0.245 * k, 0.7, 0.1], [0.12 * k, 0.58, 0.33]]; // hands on the lap
+    const arm = pose === 3 || pose === 2 ? k : 0;
     L.push(part(limb(S, E, 0.055, 0.045, s), 1));
-    L.push(part(limb(E, H, 0.04, 0.032, s), 0));
-    if (!lod) { const h = new THREE.SphereGeometry(0.043, 6, 5); h.translate(H[0], H[1], H[2]); L.push(part(h, 0)); }
+    L.push(part(limb(E, H, 0.04, 0.032, s), 0, arm));
+    if (!lod) { const h = new THREE.SphereGeometry(0.043, 6, 5); h.translate(H[0], H[1], H[2]); L.push(part(h, 0, arm)); }
   }
   const g = mergeGeometries(L, false)!;
   return g;
 };
+/** standing, arms crossed (staff, camera crew, coaches), 1.80 m, facing +z */
+const standingGeometry = () => {
+  const L: THREE.BufferGeometry[] = [], s = 8;
+  const torso = new THREE.CapsuleGeometry(0.16, 0.34, 4, 12);
+  torso.scale(1.16, 1, 0.78);
+  torso.translate(0, 1.2, 0);
+  L.push(part(torso, 1), part(limb([0, 1.44, 0], [0, 1.58, 0.02], 0.056, 0.05, s), 0));
+  const head = new THREE.SphereGeometry(0.105, 12, 9);
+  head.scale(0.86, 1.14, 0.98);
+  head.translate(0, 1.67, 0.03);
+  const hair = new THREE.SphereGeometry(0.113, 12, 6, 0, Math.PI * 2, 0, Math.PI * 0.52);
+  hair.scale(0.9, 1.08, 1.0);
+  hair.rotateX(-0.42);
+  hair.translate(0, 1.685, 0.012);
+  L.push(part(head, 0), part(hair, 3));
+  for (const k of [-1, 1]) {
+    L.push(part(limb([0.09 * k, 0.98, 0], [0.11 * k, 0.52, 0.02], 0.09, 0.066, s), 2), part(limb([0.11 * k, 0.53, 0.02], [0.12 * k, 0.09, -0.01], 0.062, 0.045, s), 2));
+    const f = new THREE.BoxGeometry(0.09, 0.07, 0.26); f.translate(0.12 * k, 0.045, 0.05); L.push(part(f, 4));
+    L.push(part(limb([0.2 * k, 1.42, 0], [0.25 * k, 1.15, 0.08], 0.056, 0.046, s), 1), part(limb([0.25 * k, 1.15, 0.08], [-0.05 * k, 1.2 + 0.03 * k, 0.19], 0.042, 0.034, s), 1));
+  }
+  return mergeGeometries(L, false)!;
+};
+type Person = {m: THREE.Matrix4; c: THREE.Color[]; ph: number};
 const rng = (seed: number) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-const SHIRTS = ['#0F2450', '#F0EEE8', '#C9A24D', '#23262E', '#5D6B86', '#1B3A78', '#D9D4C8', '#8893A8', '#3A4152', '#A9842F', '#EDEBE5', '#0B1C3D', '#6F7C95', '#B9C3D4'];
+const SHIRTS = ['#0F2450', '#C4C6CB', '#23262E', '#5D6B86', '#1B3A78', '#A9A59B', '#7B869B', '#3A4152', '#2C4A7E', '#5B4A3A', '#0B1C3D', '#6F7C95', '#4B3440', '#96A2B8'];
+/** the block behind the basket wears the colours of the house: a calm, ordered background for the play */
+const FANS = ['#0F2450', '#16305F', '#C9A24D', '#0B1C3D', '#A9842F', '#1B3A78', '#D3D2CE', '#12264F'];
 const PANTS = ['#1C2130', '#2B3346', '#3E4A63', '#15181F', '#5A5F6B', '#232838'];
 const SK = ['#6E4630', '#C48C62', '#8A5636', '#DCAA84', '#50311F', '#B3784F', '#E2B793', '#D2996F'];
 const HR = ['#0E0B0A', '#17100C', '#241812', '#3A2618', '#5B4128', '#8A6A40', '#77716A', '#0D0A09'];
@@ -162,6 +265,9 @@ export class Arena {
   private camU = {value: new THREE.Vector3()};
   private dim = {value: 1};
   private rim = {value: new THREE.Color(0, 0, 0)};
+  /** 0..1 after a made basket: the stands get up */
+  private cheer = {value: 0};
+  private cube?: THREE.Group;
   private led: THREE.Texture[] = [];
   private boardGlow?: THREE.MeshBasicMaterial;
   /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
@@ -176,6 +282,7 @@ export class Arena {
     this.sky(cfg);
     this.basket(cfg);
     if (cfg.kind === 'bowl') this.bowl(cfg, o.density);
+    if (cfg.house) this.house(cfg);
     if (cfg.boards) this.boards(cfg);
     if (cfg.kind === 'studio') this.studio(cfg);
     if (cfg.kind === 'lab' || cfg.kind === 'hall') this.hall(cfg);
@@ -207,12 +314,17 @@ export class Arena {
             vec3 dc = normalize(vec3(q.x, H, q.y)); float r = length(d - dc), dist = length(vec3(q.x, H, q.y));
             float s = max(0.0032, 0.24 / dist);
             float lamp = exp(-r * r / (s * s)), halo = exp(-r / (s * 5.0));
-            float inside = smoothstep(29.0, 25.0, abs(p.x)) * smoothstep(50.0, 46.0, abs(p.y));
-            float rib = smoothstep(0.5, 0.0, abs(p.y / cell.y - floor(p.y / cell.y + 0.5)) * cell.y - 0.1);
-            col += lc * k * (5.5 * lamp + 0.05 * halo + 0.006 * inside * (0.6 + rib));
+            float inside = smoothstep(31.0, 24.0, abs(p.x)) * smoothstep(54.0, 44.0, abs(p.y));
+            // steel of the roof: main girders, thin purlins, panels that catch the light of the lamps between them. Never a black hole
+            vec2 fw = fwidth(p) + 1e-4;
+            float gy = abs(fract(p.y / 7.5) - 0.5) * 7.5, gx = abs(fract(p.x / 8.4 + 0.5) - 0.5) * 8.4, pu = abs(fract(p.x / 1.4) - 0.5) * 1.4;
+            float main = max(smoothstep(0.5 + fw.y, 0.5, gy), 0.8 * smoothstep(0.32 + fw.x, 0.32, gx)), thin = smoothstep(0.07 + fw.x, 0.07, pu) * smoothstep(0.5, 0.15, fw.x);
+            float wash = 0.35 + 0.65 * exp(-r * 5.0);
+            col += lc * k * (5.5 * lamp + 0.05 * halo) + mix(lc, vec3(0.45, 0.62, 1.0), 0.55) * (0.35 + 0.65 * k) * inside * wash * (0.018 + 0.060 * main + 0.022 * thin);
           }
           gl_FragColor = vec4(col, 1.0); }`});
     const s = this.add(new THREE.SphereGeometry(75, 24, 16), m, W(0, 14, 0));
+    s.onBeforeRender = (_g, _s, cam) => { m.uniforms.k.value = cam.layers.isEnabled(0) ? roof : 0; m.uniformsNeedUpdate = true; };   // no roof lamps in the mirror
     s.renderOrder = -10;
     s.frustumCulled = false;
     s.layers.enable(1);
@@ -229,6 +341,8 @@ export class Arena {
     // base, post and arm (behind the baseline)
     box(1.15, 0.95, 1.7, 0.09, pad, W(0, -3.3, 0.49));
     box(0.5, 1.75, 0.42, 0.06, pad, W(0, -2.62, 1.55), -0.32);
+    // the logo on the pad of the stanchion: in the picture whenever the basket is
+    if (logoTex) { const p = this.add(new THREE.PlaneGeometry(0.98, 0.98 / LOGO_ASPECT), new THREE.MeshBasicMaterial({map: logoTex, transparent: true, depthWrite: false}), W(0, -2.435, 0.5), {reflect: true}); p.rotation.y = Math.PI; p.renderOrder = 2; (p.material as THREE.MeshBasicMaterial).color.setScalar(0.42 + 0.3 * this.dim.value); }
     const beam = (a: THREE.Vector3, b: THREE.Vector3, w: number, h: number) => {
       const x = this.add(new THREE.BoxGeometry(w, h, a.distanceTo(b)), steel, a.clone().lerp(b, 0.5), {reflect: true, shadow: true});
       x.lookAt(b);
@@ -347,6 +461,7 @@ export class Arena {
         if (Math.floor(q / 0.56) % 17 === 0) continue; // aisle
         const {p, n: nn} = path.at(q);
         const x = p.x, y = p.y + 14;
+        if (c.house && y < -4 && d < 4.4 && Math.abs(Math.abs(x) - PORTAL.x) < PORTAL.w / 2 + 0.55) continue;   // tunnel
         const pos = W(x, y, z), yaw = Math.atan2(-nn.x, nn.y);
         const sec = (Math.floor(((Math.atan2(p.y, p.x) / (Math.PI * 2) + 1) % 1) * 12) % 12) + (lod ? 12 : 0);
         const base = new THREE.Matrix4().makeRotationY(yaw).setPosition(pos);
@@ -354,41 +469,20 @@ export class Arena {
         if (R() > dens) { R(); continue; }
         const s = 0.93 + 0.14 * R();
         const m = new THREE.Matrix4().makeRotationY(yaw + (R() - 0.5) * 0.5).scale(new THREE.Vector3(s, s, s)).setPosition(pos.clone().add(new THREE.Vector3((R() - 0.5) * 0.08, 0, (R() - 0.5) * 0.08)));
-        const r = R();
-        ppl.push({m, lod, sec, ph: R(), pose: r < 0.5 ? 0 : r < 0.78 ? 1 : r < 0.93 ? 3 : 2, c: [SK[Math.floor(R() * SK.length)], SHIRTS[Math.floor(R() * SHIRTS.length)], PANTS[Math.floor(R() * PANTS.length)], HR[Math.floor(R() * HR.length)]].map((h) => new THREE.Color(h))});
+        const r = R(), fan = y < -4 && Math.abs(x) < 10 ? 0.72 : 0.16, sh = R() < fan ? FANS : SHIRTS, cap = R() < 0.1 ? FANS[Math.floor(R() * 5)] : '';
+        ppl.push({m, lod, sec, ph: R(), pose: r < 0.5 ? 0 : r < 0.76 ? 1 : r < 0.95 ? 3 : 2, c: [SK[Math.floor(R() * SK.length)], sh[Math.floor(R() * sh.length)], PANTS[Math.floor(R() * PANTS.length)], cap || HR[Math.floor(R() * HR.length)]].map((h) => new THREE.Color(h))});
       }
     };
     for (let i = 0; i < rows; i++) place((i + 0.45) * D, H0 + i * H, i < 5 ? 0 : 1, (c.crowd ?? 0.85) * density);
     for (let i = 0; i < rowsU; i++) place(dTop + 0.2 + (i + 0.45) * 0.8, top + 2.1 + i * 0.55, 1, (c.crowd ?? 0.85) * density * 0.8);
-    const mat = patch(new THREE.MeshLambertMaterial({color: '#ffffff'}), 'crowd', (sh) => {
-      Object.assign(sh.uniforms, {uDim: this.dim, uRim: this.rim, uTime: this.time, uCam: this.camU});
-      sh.vertexShader = 'attribute float part; attribute vec3 i0; attribute vec3 i1; attribute vec3 i2; attribute vec3 i3; attribute float iPh; uniform float uTime; uniform vec3 uCam; varying vec3 vC;\n' + sh.vertexShader;
-      sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
-        vC = part < 0.5 ? i0 : part < 1.5 ? i1 : part < 2.5 ? i2 : part < 3.5 ? i3 : vec3(0.05);
-        float up = smoothstep(0.45, 1.1, position.y);
-        transformed.x += up * 0.018 * sin(uTime * (1.3 + iPh) + iPh * 40.0);
-        transformed.y += up * 0.012 * sin(uTime * (2.1 + iPh * 1.4) + iPh * 70.0);
-        if (distance((modelMatrix * instanceMatrix * vec4(0.0, 0.8, 0.0, 1.0)).xyz, uCam) < 3.2) transformed *= 0.0;`);
-      sh.fragmentShader = 'uniform float uDim; uniform vec3 uRim; varying vec3 vC;\n' + sh.fragmentShader;
-      sh.fragmentShader = rep(sh.fragmentShader, '#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= vC;');
-      sh.fragmentShader = rep(sh.fragmentShader, '#include <opaque_fragment>', `outgoingLight *= uDim;
-        float upN = max(dot(normal, (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), 0.0);
-        outgoingLight += uRim * upN * upN * (0.35 + vC);
-        #include <opaque_fragment>`);
-    });
+    const mat = this.peopleMaterial(this.dim);
     for (let lod = 0; lod < 2; lod++) for (let pose = 0; pose < 4; pose++) {
       const geo = personGeometry(pose, lod);
       for (let sec = 0; sec < 24; sec++) {
         const L = ppl.filter((p) => p.lod === lod && p.pose === pose && p.sec === sec);
         if (!L.length) continue;
-        const ig = geo.clone();
-        for (let k = 0; k < 4; k++) ig.setAttribute(`i${k}`, new THREE.InstancedBufferAttribute(new Float32Array(L.flatMap((p) => p.c[k].toArray())), 3));
-        ig.setAttribute('iPh', new THREE.InstancedBufferAttribute(new Float32Array(L.map((p) => p.ph)), 1));
-        const im = new THREE.InstancedMesh(ig, mat, L.length);
-        L.forEach((p, i) => im.setMatrixAt(i, p.m));
-        im.computeBoundingSphere();
+        const im = this.people(geo, mat, L);
         if (!lod) im.layers.enable(1);
-        this.group.add(im);
       }
     }
     // seats: back + cushion
@@ -409,12 +503,113 @@ export class Arena {
     // phone lights in the dark arena
     if (c.phones) {
       const L = ppl.filter(() => R() < c.phones!);
-      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.022, 6, 5), glow('#E8F0FF', 5), L.length);
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.018, 6, 5), glow('#E8F0FF', 3.2), L.length);
       const m = new THREE.Matrix4(), v = new THREE.Vector3();
       L.forEach((p, i) => { v.set(0.08, 1.02, 0.42).applyMatrix4(p.m); im.setMatrixAt(i, m.makeTranslation(v.x, v.y, v.z)); });
       im.frustumCulled = false;
       this.group.add(im);
     }
+  }
+
+  /** one material for everybody who is not playing. Idle motion = pure function of the clip time: sway, nod, claps, waves, the jump after a basket */
+  private peopleMaterial(dim: {value: number}) {
+    return patch(new THREE.MeshLambertMaterial({color: '#ffffff'}), 'crowd', (sh) => {
+      Object.assign(sh.uniforms, {uDim: dim, uRim: this.rim, uTime: this.time, uCam: this.camU, uCheer: this.cheer});
+      sh.vertexShader = 'attribute float part; attribute float arm; attribute vec3 i0; attribute vec3 i1; attribute vec3 i2; attribute vec3 i3; attribute float iPh; uniform float uTime, uCheer; uniform vec3 uCam; varying vec3 vC;\n' + sh.vertexShader;
+      sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
+        vC = part < 0.5 ? i0 : part < 1.5 ? i1 : part < 2.5 ? i2 : part < 3.5 ? i3 : vec3(0.05);
+        float up = smoothstep(0.45, 1.1, position.y);
+        transformed.x += up * 0.018 * sin(uTime * (1.3 + iPh) + iPh * 40.0);
+        transformed.y += up * 0.012 * sin(uTime * (2.1 + iPh * 1.4) + iPh * 70.0);
+        transformed.z += up * 0.03 * sin(uTime * (0.7 + 0.5 * iPh) + iPh * 90.0);
+        float hot = uCheer * step(0.3, iPh);
+        transformed.x += arm * (0.05 + 0.045 * sin(uTime * (5.0 + 3.0 * iPh + 4.0 * hot) + iPh * 50.0)) * step(0.12, fract(iPh * 7.3) + hot);
+        transformed.y += hot * (0.20 + 0.07 * abs(sin(uTime * 6.0 + iPh * 30.0))) * smoothstep(0.1, 0.5, position.y);
+        if (distance((modelMatrix * instanceMatrix * vec4(0.0, 0.8, 0.0, 1.0)).xyz, uCam) < 3.2) transformed *= 0.0;`);
+      sh.fragmentShader = 'uniform float uDim; uniform vec3 uRim; varying vec3 vC;\n' + sh.fragmentShader;
+      sh.fragmentShader = rep(sh.fragmentShader, '#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= vC;');
+      sh.fragmentShader = rep(sh.fragmentShader, '#include <opaque_fragment>', `outgoingLight *= uDim;
+        float upN = max(dot(normal, (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), 0.0);
+        outgoingLight += uRim * upN * upN * (0.35 + vC);
+        #include <opaque_fragment>`);
+    });
+  }
+  private people(geo: THREE.BufferGeometry, mat: THREE.Material, L: Person[]) {
+    const ig = geo.clone();
+    for (let k = 0; k < 4; k++) ig.setAttribute(`i${k}`, new THREE.InstancedBufferAttribute(new Float32Array(L.flatMap((p) => p.c[k].toArray())), 3));
+    ig.setAttribute('iPh', new THREE.InstancedBufferAttribute(new Float32Array(L.map((p) => p.ph)), 1));
+    const im = new THREE.InstancedMesh(ig, mat, L.length);
+    L.forEach((p, i) => im.setMatrixAt(i, p.m));
+    im.computeBoundingSphere();
+    this.group.add(im);
+    return im;
+  }
+
+  // -------------------------------------------------------------- the house: tunnels, table side, press, cube, banners
+  private house(c: ArenaCfg) {
+    const R = rng(77), pick = (l: string[]) => new THREE.Color(l[Math.floor(R() * l.length)]);
+    const lit = {value: Math.min(1, 0.22 + this.dim.value * 0.95)}, crew = this.peopleMaterial(lit);
+    const dark = std('house', {color: '#101A33', roughness: 0.8}), steel = std('housesteel', {color: '#20283A', roughness: 0.5, metalness: 0.5}), gold = glow('#C9A24D', 0.5 + 0.5 * this.dim.value);
+    const at = (x: number, y: number, z: number, dx: number, dy: number, s = 1) => new THREE.Matrix4().makeRotationY(Math.atan2(dx, -dy)).scale(new THREE.Vector3(s, s, s)).setPosition(W(x, y, z));
+    const person = (m: THREE.Matrix4, shirt: string[], pants: string[]): Person => ({m, ph: R(), c: [pick(SK), pick(shirt), pick(pants), pick(HR)]});
+    const box = (w: number, h: number, d: number, p: THREE.Vector3, m: THREE.Material, reflect = false) => this.add(new THREE.BoxGeometry(w, h, d), m, p, {reflect});
+    const sit: Person[][] = [[], [], [], []], stand: Person[] = [];
+    // tunnels beside the basket: painted corridor behind a light frame (it is always out of focus: a picture is enough)
+    const tun = tunnelTexture();
+    for (const sx of [-1, 1]) {
+      const x = PORTAL.x * sx, w = PORTAL.w, h = PORTAL.h, y = -4.92;
+      const m = new THREE.MeshBasicMaterial({map: tun});
+      m.color.setScalar(0.5 + 0.7 * this.dim.value);
+      this.add(new THREE.PlaneGeometry(w, h), m, W(x, y, h / 2), {reflect: true}).rotation.y = Math.PI;
+      for (const k of [-1, 1]) { box(0.3, h + 0.62, 4.9, W(x + k * (w / 2 + 0.15), y - 2.42, (h + 0.62) / 2), dark); box(0.028, h, 0.03, W(x + k * (w / 2 - 0.014), y + 0.04, h / 2), gold); }
+      box(w + 0.6, 0.6, 4.9, W(x, y - 2.42, h + 0.32), dark);
+      box(w, 0.028, 0.03, W(x, y + 0.04, h - 0.014), gold);
+      stand.push(person(at(x + sx * 1.15, y + 0.5, 0, 0, 1), ['#15181F', '#0B1C3D'], ['#15181F']));
+    }
+    // press on the baseline: photographers on low stools behind the boards, one TV camera on each side
+    const photo: THREE.Matrix4[] = [], tv: THREE.Matrix4[] = [];
+    for (const x of [-7.0, -5.6, -4.4, -3.1, -2.0, 2.1, 3.0, 4.3, 5.7, 6.8]) {
+      const dx = -x * 0.12, s = 0.92 + 0.1 * R(), m = at(x, -3.62 - 0.12 * R(), -0.08, dx, 1, s);
+      if (R() < 0.5) { sit[3].push(person(m, ['#2B3040', '#3A4152', '#23262E', '#4C5568'], ['#15181F', '#2B3346'])); photo.push(m); } else sit[1].push(person(m, ['#23262E', '#2B3040', '#5D6B86'], ['#15181F']));
+    }
+    for (const x of [-8.7, 8.7]) { const m = at(x, -3.5, 0, -x * 0.12, 1); tv.push(m); stand.push(person(at(x, -4.15, 0, -x * 0.1, 1), ['#15181F', '#23262E'], ['#15181F'])); }
+    const cam = mergeGeometries([new THREE.BoxGeometry(0.15, 0.11, 0.09), new THREE.CylinderGeometry(0.045, 0.05, 0.2, 12).rotateX(Math.PI / 2).translate(0, 0, 0.13)].map((g) => g.toNonIndexed().translate(0, 1.14, 0.25)), false)!;
+    const legs = [0, 2.1, 4.2].map((a) => limb([0, 1.32, 0], [0.42 * Math.sin(a), 0.02, 0.42 * Math.cos(a)], 0.022, 0.018, 6).toNonIndexed());
+    const big = mergeGeometries([new THREE.BoxGeometry(0.2, 0.26, 0.5).toNonIndexed().translate(0, 1.5, 0), new THREE.BoxGeometry(0.24, 0.2, 0.3).toNonIndexed().translate(0, 1.5, 0.4), new THREE.CylinderGeometry(0.09, 0.1, 0.12, 14).rotateX(Math.PI / 2).toNonIndexed().translate(0, 1.5, 0.6), ...legs], false)!;
+    for (const [g, L] of [[cam, photo], [big, tv]] as const) { const im = new THREE.InstancedMesh(g, steel, L.length); L.forEach((m, i) => im.setMatrixAt(i, m)); im.computeBoundingSphere(); this.group.add(im); }
+    // table side (x > 0): benches in both halves, scorer's table with a light front at the centre line
+    const chairs: THREE.Matrix4[] = [], X = 9.86;
+    for (const [y0, shirt, pants] of [[2.2, ['#12264F', '#0F2450'], ['#12264F']], [19.2, ['#D3D2CE', '#C4C6CB'], ['#C4C6CB']]] as [number, string[], string[]][]) for (let i = 0; i < 11; i++) {
+      const y = y0 + i * 0.64, m = at(X, y, 0, -1, 0, 0.98 + 0.1 * R()), staff = i > 7;
+      chairs.push(at(X, y, 0, -1, 0));
+      sit[[0, 1, 1, 0, 3][Math.floor(R() * 5)]].push(person(m, staff ? ['#15181F', '#23262E'] : shirt, staff ? ['#15181F'] : pants));
+    }
+    stand.push(person(at(9.3, 9.6, 0, -1, -0.5), ['#15181F'], ['#1C2130']), person(at(9.3, 18.6, 0, -1, -0.6), ['#23262E'], ['#1C2130']));
+    for (let i = 0; i < 6; i++) { const y = 11.7 + i * 0.92; chairs.push(at(X + 0.42, y, 0, -1, 0)); sit[i % 3 ? 0 : 1].push(person(at(X + 0.42, y, 0, -1, 0), ['#5D6B86', '#3A4152', '#23262E'], ['#15181F'])); }
+    box(0.62, 0.04, 6.4, W(X - 0.16, 14, 0.78), dark, true);
+    const front = new THREE.MeshBasicMaterial({map: ledTexture('E2A BASKETBALL', c.led ?? '#F2C14E', c.ledBg ?? '#0B1C3D', 6.4 / 0.76)});
+    front.color.setScalar(c.ledK ?? 1.4);
+    this.add(new THREE.PlaneGeometry(6.4, 0.76), front, W(X - 0.48, 14, 0.39), {reflect: true}).rotation.y = -Math.PI / 2;
+    for (let i = 0; i < 4; i++) box(0.05, 0.28, 0.44, W(X - 0.16, 12.2 + i * 1.2, 0.95), steel);
+    const ci = new THREE.InstancedMesh(mergeGeometries([new THREE.BoxGeometry(0.47, 0.44, 0.05).translate(0, 0.66, -0.23), new THREE.BoxGeometry(0.46, 0.07, 0.42).translate(0, 0.4, 0), new THREE.BoxGeometry(0.4, 0.36, 0.34).translate(0, 0.18, 0)], false)!, dark, chairs.length);
+    chairs.forEach((m, i) => ci.setMatrixAt(i, m));
+    ci.computeBoundingSphere();
+    this.group.add(ci);
+    sit.forEach((L, pose) => { if (L.length) this.people(personGeometry(pose, 0), crew, L).layers.enable(1); });
+    this.people(standingGeometry(), crew, stand).layers.enable(1);
+    // banners under the roof behind both baskets
+    const cloth = (t: THREE.Texture) => { const m = new THREE.MeshBasicMaterial({map: t, side: THREE.DoubleSide}); m.color.setScalar(0.1 + 0.5 * this.dim.value); return m; };
+    ['E2A|SPORTS', 'MORE|THAN|A GAME', '', 'MORE|THAN|A GAME', 'E2A|SPORTS'].forEach((t, i) => { const m = cloth(bannerTexture(t, i % 2 === 0)); for (const [y, r] of [[-12.6, Math.PI], [40.6, 0]]) this.add(new THREE.PlaneGeometry(1.9, 3.8), m, W((i - 2) * 4.1, y, 11.2)).rotation.y = r; });
+    // cube over the centre circle: only drawn when the camera is not right under or beside it
+    this.cube = new THREE.Group();
+    const face = cloth(cubeTexture());
+    face.color.setScalar(0.9);
+    for (let i = 0; i < 4; i++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 2.3), face); p.position.copy(W(0, 14, 9.4)).add(new THREE.Vector3(Math.sin((i * Math.PI) / 2) * 2, 0, Math.cos((i * Math.PI) / 2) * 2)); p.rotation.y = (i * Math.PI) / 2; this.cube.add(p); }
+    for (const [w, h, z] of [[4.1, 0.16, 10.62], [4.1, 0.16, 8.18], [3.0, 0.5, 7.8]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), dark); b.position.copy(W(0, 14, z)); this.cube.add(b); }
+    const ring = new THREE.Mesh(new THREE.BoxGeometry(3.06, 0.05, 3.06), gold);
+    ring.position.copy(W(0, 14, 7.6));
+    this.cube.add(ring);
+    this.group.add(this.cube);
   }
 
   // -------------------------------------------------------------- courtside LED boards
@@ -438,8 +633,8 @@ export class Arena {
       const bk = this.add(new THREE.BoxGeometry(L + 0.04, 0.88, 0.1), back, W((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.44).add(new THREE.Vector3(-Math.sin(yaw) * 0.06, 0, -Math.cos(yaw) * 0.06)), {reflect: true, shadow: false});
       bk.rotation.y = yaw;
     };
-    board([-1.35, -2.75], [-7.6, -2.75], c.kind === 'hall' ? 'E2A SPORTS' : 'MORE THAN A GAME');
-    board([7.6, -2.75], [1.35, -2.75], 'E2A BASKETBALL');
+    board([-1.35, -2.75], [-7.6, -2.75], 'E2A SPORTS');
+    board([7.6, -2.75], [1.35, -2.75], c.kind === 'hall' ? 'E2A BASKETBALL' : 'MORE THAN A GAME');   // the baseline lettering already says E2A BASKETBALL
     board([-10.15, -0.6], [-10.15, 28.5]);
     board([10.15, 28.5], [10.15, -0.6]);
   }
@@ -524,8 +719,7 @@ export class Arena {
     let k = 0;
     for (const y of [-3, 5.5, 14]) for (let i = 0; i < 9; i++) { const p = W(-8 + 2 * i, y, Z - 0.28); lamp.setMatrixAt(k, m.makeTranslation(p)); face.setMatrixAt(k, m.makeRotationX(Math.PI / 2).setPosition(p.clone().add(new THREE.Vector3(0, -0.16, 0)))); k++; }
     lamp.count = face.count = k;
-    lamp.frustumCulled = face.frustumCulled = false;
-    face.layers.enable(1);
+    lamp.frustumCulled = face.frustumCulled = false;   // not in the mirror: the varnish shows them as sheen (LAMP_GROUPS in Court.tsx), not as dots
     this.group.add(lamp, face);
     this.ceiling.push(lamp, face);
   }
@@ -550,6 +744,9 @@ export class Arena {
     for (const o of this.ceiling) if (c.cam.y > 8.6) o.layers.disable(0); else o.layers.enable(0);
     for (const t of this.led) t.offset.x = (c.clip * 0.022) % 1;
     const a = c.make === undefined ? -1 : c.t - c.make;
+    const e = Math.max(0, Math.min(1, (a - 0.12) / 0.4)) * Math.max(0, Math.min(1, (4 - a) / 1.5));
+    this.cheer.value = e * e * (3 - 2 * e);
+    if (this.cube) this.cube.visible = Math.hypot(c.cam.x, c.cam.z + 14) > 7.5 || c.cam.y < 4;
     this.boardGlow?.color.set('#F2C14E').multiplyScalar(a >= 0 && a < 1.6 ? 7 * (1 - a / 1.6) : 0.02);
   }
 }
