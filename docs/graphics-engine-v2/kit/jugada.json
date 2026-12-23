@@ -1,0 +1,64 @@
+{
+ "_": "Una jugada entera en un archivo. python3 tools/gev2/play21.py docs/graphics-engine-v2/kit/jugada.json --out /tmp/gev2/jugada   (qué significa cada apartado: JUGADA.md)",
+ "name": "Bloqueo directo: pasa por detrás, tira",
+ "id": "gev2-jugada-bloqueo",
+ "idea": "pick-and-roll",
+ "teaches": "Lee a tu defensor. Si pasa por detrás del bloqueo, párate detrás de él y tira.",
+ "seconds": 6.0,
+ "possession": {"ball": "O1", "shotClock": 12, "hands": {"O1": "R"}},
+ "players": {
+  "O1": {"at": [0.3, 9.3], "role": "Ball handler"},
+  "O2": {"at": [-6.3, 5.6], "role": "Ball-side wing"},
+  "O3": {"at": [6.95, 1.3], "role": "Weak-side corner"},
+  "O4": {"at": [-6.95, 1.3], "role": "Ball-side corner"},
+  "O5": {"at": [-2.6, 5.9], "role": "Screener, then roller"},
+  "X1": {"guards": "O1", "role": "On the ball"},
+  "X2": {"guards": "O2"},
+  "X3": {"guards": "O3"},
+  "X4": {"guards": "O4"},
+  "X5": {"guards": "O5", "role": "Drop big"}
+ },
+ "defence": {"ball_screen": "drop", "on_ball": "under"},
+ "actions": [
+  {"id": "pnr", "who": "O5", "do": "screen", "on": "X1", "for": "O1", "near": [-0.5, 8.1], "spot": [-0.70, 8.22], "via": [[-3.0, 7.1]], "leave": "use.shoulder+0.3"},
+  {"id": "use", "who": "O1", "do": "use", "screen": "pnr", "path": [[-2.0, 8.4, 3.2]], "pace": 3.6},
+  {"id": "roll", "who": "O5", "do": "roll", "path": [[0.6, 6.0], [0.8, 4.4], [0.8, 3.6]], "pace": 4.6},
+  {"id": "shot", "who": "O1", "do": "shoot", "flight": 1.15}
+ ],
+ "timing": {"start": {"pnr": 0.0, "use": "pnr.set+0.22", "roll": "use.shoulder+0.3", "shot": "use.end+0.05"}},
+ "moments": {"SCREEN": "pnr.set", "READ": "use.end", "SHOT": "shot.release"},
+ "checks": [
+  {"screen": "O5", "says": "el bloqueo es legal y toca al defensor"},
+  {"open": "O1", "at": "shot.release", "min": 1.8, "says": "el tirador está solo porque X1 pasó por detrás"}
+ ],
+ "options": [
+  {"name": "te-persigue", "title": "si te persigue, sal hacia dentro y busca al que abre", "from": "use",
+   "defence": {"on_ball": "over"},
+   "actions": [
+    {"id": "use", "who": "O1", "do": "use", "screen": "pnr", "path": [[-2.4, 7.5], [-2.6, 6.4]], "pace": 4.2},
+    {"id": "pop", "who": "O5", "do": "pop", "path": [[1.9, 8.55]], "pace": 3.8},
+    {"id": "back", "do": "pass", "from": "O1", "to": "O5", "style": "overhead", "speed": 10.5},
+    {"id": "shot", "who": "O5", "do": "shoot"}
+   ],
+   "timing": {"start": {"pnr": 0.0, "use": "pnr.set+0.22", "pop": "use.shoulder+0.35", "back": "max(use.end-0.1, pop.end-0.2)", "shot": "back.catch+0.6"}},
+   "moments": {"SCREEN": "pnr.set", "POP": "back.release", "SHOT": "shot.release"},
+   "checks": [
+    {"screen": "O5", "says": "el bloqueo es legal y toca al defensor"},
+    {"open": "O5", "at": "shot.release", "min": 1.8, "says": "el pívot que se abre está solo: su defensor se quedó atrás"}
+   ],
+   "texts": {"kicker": "Ball screen", "hook": ["He chases", "you?"],
+    "lines": [{"at": "use.start", "text": "He chases you over the screen."}, {"at": "back.release-0.4", "text": "Two on the ball. Your big pops."}], "closing": "Read him first. Then decide."}}
+ ],
+ "look": {"style": "signatureV2", "light": "signatureV2", "kits": "e2a-blanco", "court": {"wood": "clearMaple"}},
+ "camera": {"profile": "social", "seconds": 11},
+ "effects": "auto",
+ "texts": {
+  "kicker": "Ball screen",
+  "hook": ["He goes", "under?"],
+  "lines": [
+   {"at": "use.start", "text": "He goes under the screen."},
+   {"at": "use.end-0.2", "text": "Stop behind it and shoot."}
+  ],
+  "closing": "Read him first. Then decide."
+ }
+}
