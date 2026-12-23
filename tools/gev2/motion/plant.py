@@ -269,7 +269,7 @@ def run_steps(rig, qc, hips, sc, skip=None, fps=FPS, every=9):
         lo, hi = max(0, a - 20), min(n, b + 20)
         c0, p0 = _cross(rig, qc, hips, sc, lo, hi), _pops(qc, lo, hi)
         best = None
-        for first, every, r, hold in [(f, e, r, h) for r, h in ((6, 2), (8, 2), (6, 0), (8, 0)) for e in (9, 11, 13) for f in (0, 1)]:
+        for first, every, r, hold in [(f, e, r, h) for r, h in ((6, 2), (8, 2), (6, 0), (8, 0)) for e in (9, 11, 13) for f in (0, 1)] + [(f, e, r, h) for r, h in ((6, 2), (8, 0), (10, 0)) for e in (7, 15) for f in (0, 1)]:
             D = np.zeros((n, 2, 3))
             f = np.arange(n)
             k = max(2, int(round((b - a) / every)))
