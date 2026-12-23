@@ -130,6 +130,10 @@ test('validator finds what is wrong on purpose', () => {
   const wall = scene({O1: [[0, 0, 5], [4, 0, 5]], X1: [[0, 0, 6.1], [4, 0, 6.1]], X2: [[0, 0.45, 6.2], [4, 0.45, 6.2]], X3: [[0, -0.45, 6.2], [4, -0.45, 6.2]]} as any, [hold('O1', 0, 4)]);
   assert.ok(codes(judge([{at: 0, rig: orbit([0, 5, 1], 6, 84, 0)}], {cam: {role: 'action', essential: [{ids: ['O1']}]}}, wall), 'FAIL').has('occluded'));
 });
+test('validator: a head close to the lens is reported even when the rest of him is below the picture', () => {
+  const at = (y: number) => judge([{at: 0, rig: orbit([0.3, 5, 1], 7, 74, 0)}], {}, scene({O1: [[0, 0, 5], [4, 0, 5]], X1: [[0, 0.9, 4.6], [4, 0.9, 4.6]], O5: [[0, 0.3, y], [4, 0.3, y]]}, [hold('O1', 0, 4)]));
+  assert.ok(codes(at(10)).has('foreground'), JSON.stringify(at(10).findings)); assert.ok(!codes(at(2)).has('foreground'));
+});
 test('validator: cuts', () => {
   const f = good(), A = (d: number, t0: number, t1: number, yaw: number, dist = 13, o: any = {}) => ({spec: {camera: [{at: 0, rig: orbit([-0.6, 6.4, 1], dist, 60, yaw)}], duration: d, fps: FPS, time: [[0, t0], [d, t1]] as [number, number][], cam: {role: 'tactical', essential: [{ids: ['O1']}], ...o}}, stage: S1});
   const C = (a: any, b: any) => codes(cam.checkShots([a, b], {fps: FPS}));

@@ -253,12 +253,12 @@ const trimmer = (s: Stage, need: (t: number) => Need, o: {T: number; asp: number
   for (const id of n.ids.slice(m)) if (width([...base, at(id)]) <= wide) { base.push(at(id)); keep.push(id); }
   return {...n, ids: keep};
 };
-/** share of the picture that somebody who does not matter covers from close by (0 = nobody) */
-export const clutter = (s: Stage, v: (p: V3) => {x: number; y: number; d: number}, t: number, ids: string[], fov: number) => {
+/** share of the picture that somebody who does not matter covers from close by (0 = nobody); `heads`: also when only his head and shoulders stand in the lower edge (validator) */
+export const clutter = (s: Stage, v: (p: V3) => {x: number; y: number; d: number}, t: number, ids: string[], fov: number, heads = false) => {
   if (!ids.length) return 0;
   const deep = Math.min(...ids.map((id) => v(s.body(id, t).hips).d));
   let c = 0;
-  for (const id of s.ids) { if (ids.includes(id)) continue; const b = s.body(id, t), q = v(b.chest), h = v(b.hips), e = q.d > 0.2 ? q : h; if (e.d < 0.2 || e.d > 0.62 * deep || e.x < -0.12 || e.x > 1.12 || Math.min(q.y, h.y) > 1) continue; c += Math.min(1, 0.5 / (e.d * Math.tan(rad(fov) / 2) * 1.1)); }
+  for (const id of s.ids) { if (ids.includes(id)) continue; const b = s.body(id, t), q = v(b.chest), h = v(b.hips), e = q.d > 0.2 ? q : h; if (e.d < 0.2 || e.d > 0.62 * deep || e.x < -0.12 || e.x > 1.12 || Math.min(q.y, h.y, heads ? v(b.head).y : 9) > 1) continue; c += Math.min(1, 0.5 / (e.d * Math.tan(rad(fov) / 2) * 1.1)); }
   return c;
 };
 const deckHit = (p: V3) => p[2] > 10.6 && p[2] < 12.1 && (Math.abs(p[1] - 5.5) < 0.6 || Math.abs(p[1] - 14) < 0.6 || Math.abs(Math.abs(p[0]) - 9) < 0.6); // trusses

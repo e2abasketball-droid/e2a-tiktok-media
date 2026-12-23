@@ -90,7 +90,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
       if (b.d > 0.15 && b.x > 0 && b.x < 1 && b.y > 0 && b.y < 1) ballIn++; else if (ballOut < 0) ballOut = c;
       if (S.ballHidden(t, cam.pos)) ballHid++;
       refs += references(v).length >= 2 ? 1 : 0;
-      if (clutter(S, v, t, E.map((e) => e.id), cam.fov) > 0.45) { near++; if (nearAt < 0) nearAt = c; }
+      if (clutter(S, v, t, E.map((e) => e.id), cam.fov, true) > 0.45) { near++; if (nearAt < 0) nearAt = c; }
     }
     const players: Seen[] = [...who].map(([id, w]) => ({id, inside: w.in / w.n, safe: w.safe / w.n, hidden: w.hid / w.n, small: w.small / w.n, height: w.h / w.n}));
     for (const p of players) {
