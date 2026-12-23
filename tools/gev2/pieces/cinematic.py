@@ -288,8 +288,9 @@ def dark_hall(S, a, b, beats, time, side, on=6, **k):
     """two outlines in front of the LED boards; the hall goes on with the drop, the iris is still open for a moment"""
     c, b0 = duel(S, a, b, time[0][1] + 0.27, side), beats[0]
     L = lambda back=132, **q: film(c(1.5, time[0][1] + 0.37), gold=-1, back=back, rel=26, **q)   # noqa: E731
-    house = [(b0, L(key=0, rim=[0.4, 0], hall=0.03)), (b0 + 1.1, L(key=0, rim=[3.0, 0.0], hall=0.03)), (b0 + 2.9, L(key=0, rim=[3.0, 0.2], hall=0.03)), (b0 + 4.1, L(key=0, rim=[3.0, 3.4], hall=0.03)),
-             (b0 + on - 0.08, L(key=0, rim=[3.0, 3.4], hall=0.04)), (b0 + on + 0.08, L(key=1, rim=[1.8, 1.8], hall=0.5, ev=0.9)), (b0 + on + 1.9, L(key=1, rim=[1.5, 1.5], hall=0.65, ev=0))]
+    dark = dict(key=0, hall=0.03, ball=0.06)
+    house = [(b0, L(**dark, rim=[0.4, 0])), (b0 + 1.1, L(**dark, rim=[3.0, 0.0])), (b0 + 2.9, L(**dark, rim=[3.0, 0.2])), (b0 + 4.1, L(**dark, rim=[3.0, 3.4])), (b0 + on - 0.08, L(**dark, rim=[3.0, 3.4])),
+             (b0 + on + 0.08, L(key=1, rim=[1.8, 1.8], hall=0.5, ev=0.9)), (b0 + on + 1.9, L(key=1, rim=[1.5, 1.5], hall=0.65, ev=0))]
     return Shot('dark hall', *beats, time, c, on_body(S, a, 0.4, 0.5, 0.10, 0.7), house, 'two players, one ball: who against whom', [a, b], role='intro', allow=['size'], fit={'m': (0.03, 0.03, 0.12, 0.16)}, **k)
 
 
@@ -316,26 +317,26 @@ def face(S, of, over, side, beats, time, name, why, back=0.95, off=0.62, fov=30,
     return Shot(name, *beats, time, cam, on_eyes(S, of), [(beats[0], film(cam(0.4, time[0][1] + 0.1), gold=-1, az=az, el=35, hall=0.5, body=body))], why, [], role='detail', allow=['angle', 'line'], **k)      # no `essential`: the validator knows no part smaller than the upper body
 
 
-def turn(S, me, man, at, beats, time, yaw=(117, 101), D=(4.3, 4.8), **k):
+def turn(S, me, man, at, beats, time, yaw=(117, 101), D=(4.3, 4.8), fov=36, **k):
     """change of direction, whole bodies, camera beside the defender at knee height; it goes with the ball. at = play second of the turn"""
     def cam(p, t):
         q = ease((t - at + 0.10) / 0.80)
         m = mix(S.avg(me, 'pelvis', t, 0.7), S.avg(man, 'pelvis', t, 0.7), 0.5)[:2]
         w, d = math.radians(yaw[0] + (yaw[1] - yaw[0]) * q), D[0] + (D[1] - D[0]) * q
-        return np.array([m[0] - math.sin(w) * d, m[1] + math.cos(w) * d, 0.42]) + hand(p, 0.7, 3), np.array([*m, 0.90]), 36
+        return np.array([m[0] - math.sin(w) * d, m[1] + math.cos(w) * d, 0.42]) + hand(p, 0.7, 3), np.array([*m, 0.90]), fov
     c = cam(1.7, at + 0.25)
     return Shot('change of direction', *beats, time, cam, on_body(S, me, 0.35, 0.5, 0.11, 0.75), [(beats[0], film(c, gold=-1, az=100, el=38, rim=[1.5, 1.7], body=1.15))],
                 'he leans to the middle, the ball goes the other way', [me, man], role='action', allow=['line'], fit={'m': (0.05, 0.05, 0.14, 0.16)}, **k)
 
 
-def drive(S, me, beats, time, out, along=0.80, D=4.15, **k):
+def drive(S, me, beats, time, out, along=0.80, D=4.15, fov=37, **k):
     """beside him at hip height, room in front of him, the hall flies past. out = unit vector from him to the camera (floor)"""
     out, v = np.asarray(out, float), unit((S.avg(me, 'pelvis', time[-1][1], 0.4) - S.avg(me, 'pelvis', time[0][1], 0.4))[:2])
     v = unit(v - out * np.dot(v, out))
 
     def cam(p, t):
         o = S.avg(me, 'pelvis', t, 0.6)
-        return np.array([*(o[:2] + out * (D - 0.3 * p) - v * along), 0.86]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), 0.92]), 37
+        return np.array([*(o[:2] + out * (D - 0.3 * p) - v * along), 0.86]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), 0.92]), fov
     c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
     s = Shot('drive', *beats, time, cam, on_body(S, me, 0.3, 0.2, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=100, rim=[1.6, 1.6]))],
              'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.05, 0.12, 0.14, 0.14)}, **k)
@@ -450,13 +451,13 @@ def story_pass(S, r):
     ps = next(b for b in reversed(S.play['ball']) if b['type'] == 'pass' and b['to'] == sh)
     scr = S.event('screen_impact')
     v = unit((S.avg(me, 'pelvis', r['help'] + 0.4, 0.4) - S.avg(me, 'pelvis', r['beat'], 0.4))[:2])
-    dr = drive(S, me, (21, 24), [(21, r['beat'] + 0.10), (24, r['help'] + 0.34)], (v[1], -v[0]), D=3.5)     # attack from left to right, inside the boards
+    dr = drive(S, me, (21, 24), [(21, r['beat'] + 0.10), (24, r['help'] + 0.34)], (v[1], -v[0]), D=3.4, fov=44)     # attack from left to right, inside the boards
     out = [
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
         ball_and_feet(S, man, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
         face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it'),
         face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, az=80, body=1.25),
-        turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], D=(3.7, 3.9), text=[(17, 20.8, 'Beat the first man.')]),
+        turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], D=(3.7, 3.7), fov=42, text=[(17, 20.8, 'Beat the first man.')]),
         dr,
         help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.6, 26.0, 'Now the help comes.')]),
     ]
@@ -563,7 +564,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('play'), p.add_argument('out'), p.add_argument('--style', default='cinematic3d'), p.add_argument('--px', type=float), p.add_argument('--tier')
     p.add_argument('--sheet'), p.add_argument('--serve', default='/tmp/gev2/bundle/cine'), p.add_argument('--per', type=int, default=4), p.add_argument('--cols', type=int, default=8), p.add_argument('--only')
-    p.add_argument('--at', help='seconds inside every shot'), p.add_argument('--width', type=int, default=2000), p.add_argument('--anim', default='/tmp/gev2/anim')
+    p.add_argument('--at', help='seconds inside every shot'), p.add_argument('--width', type=int, default=2000), p.add_argument('--size', type=int, default=540, help='width of a frame in the sheet; 1080 = final size'), p.add_argument('--anim', default='/tmp/gev2/anim')
     a = p.parse_args()
     S = Stage(a.play, a.anim)
     E, shots = piece(S, a.style)
@@ -576,7 +577,7 @@ def main():
         print(f'{i + 1:2d} {s.name:22s} {s.f0 / FPS:6.2f} - {(s.f0 + s.n) / FPS:6.2f} s  play {s.K[0][1]:.2f} - {s.K[-1][1]:.2f}  {(s.K[-1][1] - s.K[0][1]) / (s.n / FPS):.2f} x  {" / ".join(t for *_, t in s.text)}')
     print(f'{a.out}: {(sum(round(q["duration"] * FPS) for q in E["shots"]) - sum(c["frames"] for c in E["cuts"])) / FPS:.2f} s')
     if a.sheet:
-        sheet(S, E, shots, a.sheet, a.serve, a.per, a.cols, [int(x) for x in a.only.split(',')] if a.only else None, a.width, at=[float(x) for x in a.at.split(',')] if a.at else None)
+        sheet(S, E, shots, a.sheet, a.serve, a.per, a.cols, [int(x) for x in a.only.split(',')] if a.only else None, a.width, (a.size, a.size * 16 // 9), at=[float(x) for x in a.at.split(',')] if a.at else None)
 
 
 if __name__ == '__main__':
