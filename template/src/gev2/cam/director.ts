@@ -82,6 +82,8 @@ const plan = (s: Stage, y: Story, style: DirectorStyle): Plan[] => {
 
 /** what to use when the validator does not like the first choice */
 const FALL: Record<Beat, PresetName[]> = {where: ['halfCourt', 'elevated'], action: ['elevated', 'halfCourt'], detail: ['sideline', 'replay', 'elevated'], payoff: ['sideline', 'behindAttacker', 'elevated'], replay: ['elevated', 'replay', 'aerial']};
+/** warnings that everybody sees: worth another try */
+const UGLY = new Set(['jump-cut', 'line', 'foreground']);
 const FOCUS: Record<string, [number, number]> = {tactical: [0.05, 9], wide: [0.03, 14], aerial: [0.0, 20], action: [0.08, 4], hero: [0.08, 4.5], detail: [0.09, 2.2], intro: [0.06, 8], replay: [0.08, 4]};
 /** (play, intel, options) -> shot list; `log` explains every decision in one line per shot */
 export const autoShots = (play: Play, intel: Intel, o: AutoOpts): {shots: AutoShot[]; story: Story; log: string[]} => {
@@ -99,7 +101,7 @@ export const autoShots = (play: Play, intel: Intel, o: AutoOpts): {shots: AutoSh
         focus: [{at: 0, on: main ?? 'target', aperture, range}], cam: {beat: q.beat, role, preset: n, why: own || q.beat === 'detail' ? q.why : PRESETS[n].about, essential: essentialOf(m.framing, (c) => timeAt(time, c)), ...(q.allow ? {allow: q.allow} : {})}};
       // the director looks at his own shot with the eyes of the validator, together with the shot before
       const L = shots.length ? [shots[shots.length - 1], shot] : [shot], F = checkShots(L.map((x) => ({spec: x, stage: s})), {fps}).findings.filter((f) => f.shot === L.length);
-      return {n, m, shot, cost: F.reduce((x, f) => x + (f.level === 'FAIL' ? 10 : f.code === 'jump-cut' || f.code === 'line' ? 3 : 0), 0), why: F.find((f) => f.level === 'FAIL' || f.code === 'jump-cut' || f.code === 'line')?.code};
+      return {n, m, shot, cost: F.reduce((x, f) => x + (f.level === 'FAIL' ? 10 : UGLY.has(f.code) ? 3 : 0), 0), why: F.find((f) => f.level === 'FAIL' || UGLY.has(f.code))?.code};
     };
     let best = names.map((n, i) => ({...build(n, true), bias: -0.25 * i})).reduce((x, z) => (z.m.framing.score + z.bias - z.cost > x.m.framing.score + x.bias - x.cost ? z : x)), note = '';
     if (best.why === 'jump-cut') { const x = {...build(best.n, true, 44), bias: 0}; if (x.cost < best.cost) best = x; }

@@ -81,8 +81,8 @@ detail 45 % (WARN at nine tenths of that, FAIL at 9.5 % and 26 %).
 ## Auto director (`autoShots`)
 `autoShots(play, intel, {anim, style, seconds})` -> `{shots, story, log}`: where are we, action, detail, payoff, replay. The key moment comes from the
 events (a contact first, then who is beaten), cuts sit only where the rules allow them, time slows down softly around the key moment
-(never under a third of real speed). Every shot is checked with the validator together with the shot before; when it fails, another preset is
-taken and the log says why. The result is a draft for a person: `"cam".beat` and `"why"` name the idea of each shot.
+(never under a third of real speed). Every shot is checked with the validator together with the shot before; when it fails, cuts badly or has
+somebody large in the foreground, another preset is tried and the log says why. The result is a draft for a person: `"cam".beat` and `"why"` name the idea of each shot.
 
 ## Quality control in one command (`tools/gev2/qc/run.py`)
 | judge | finds | source |
