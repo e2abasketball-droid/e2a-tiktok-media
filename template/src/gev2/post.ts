@@ -86,16 +86,19 @@ export class Pipeline {
       ao.configuration.color = new THREE.Color('#0A0F1E');
       this.ao = ao;
     }
-    // mirrored view: blur radius grows with the length of the reflected ray (sharp at the feet, soft at the head), longer along y
-    this.mBlur = mat(`uniform sampler2D t, d; uniform vec2 dir; uniform mat4 ip, cw; uniform vec3 eye; uniform float aspect;
+    // mirrored view: the lobe of the varnish. Blur grows with the length of the reflected ray (sharp at the feet, soft at the head) and is
+    // longer along the view than across it, by 1 / tan(elevation): lamps, boards and players turn into soft vertical streaks at court level.
+    // Three passes: long vertical, horizontal, short vertical (closes the gaps between the taps of the first one)
+    this.mBlur = mat(`uniform sampler2D t, d; uniform vec2 dir; uniform mat4 ip, cw; uniform vec3 eye; uniform float aspect, lobe;
       void main(){
         float z = texture2D(d, vUv).x; vec4 v = ip * vec4(vUv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 p = (cw * vec4(v.xyz / v.w, 1.0)).xyz;
         vec3 r = p - eye; float tp = -eye.y / (abs(r.y) < 1e-5 ? 1e-5 : r.y); float L = length(r); float dl = max(0.0, L * (1.0 - clamp(tp, 0.0, 1.0)));
-        float rad = clamp(dl / max(L, 0.1), 0.0, 1.0) * (z > 0.99999 ? 1.0 : 1.0);
-        vec2 st = dir * (0.0009 + 0.020 * rad); st.y *= aspect; if (dir.y > 0.0) st *= 1.7;
+        float rad = clamp(dl / max(L, 0.1), 0.0, 1.0), se = clamp(abs(r.y) / max(L, 0.1), 0.06, 1.0), te = se / sqrt(max(1e-3, 1.0 - se * se));
+        float across = 0.0008 + lobe * min(te, 1.0) * rad, along = 0.0010 + lobe * 1.35 * rad;
+        vec2 st = dir.y == 0.0 ? vec2(across * dir.x, 0.0) : vec2(0.0, along * dir.y * aspect);
         vec3 c = vec3(0.0); float w = 0.0;
-        for (int i = -6; i <= 6; i++) { float f = float(i) / 6.0; float g = exp(-3.0 * f * f); c += min(texture2D(t, vUv + st * f).rgb, vec3(6.0)) * g; w += g; }
-        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.refl.depthTexture}, dir: {value: new THREE.Vector2()}, ip: {value: new THREE.Matrix4()}, cw: {value: new THREE.Matrix4()}, eye: {value: new THREE.Vector3()}, aspect: {value: w / h}});
+        for (int i = -7; i <= 7; i++) { float f = float(i) / 7.0; float g = exp(-2.6 * f * f); c += min(texture2D(t, vUv + st * f).rgb, vec3(2.5)) * g; w += g; }
+        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.refl.depthTexture}, dir: {value: new THREE.Vector2()}, ip: {value: new THREE.Matrix4()}, cw: {value: new THREE.Matrix4()}, eye: {value: new THREE.Vector3()}, aspect: {value: w / h}, lobe: {value: 0.16}});
     this.mDown = mat(`uniform sampler2D t; uniform vec2 px; uniform float thr, first;
       vec3 S(vec2 o){ vec3 c = min(texture2D(t, vUv + o * px).rgb, vec3(24.0)); if (first > 0.5) { float l = max(c.r, max(c.g, c.b)); float k = clamp(l - thr + 0.25, 0.0, 0.5); k = k * k / 1.0001; c *= max(k, l - thr) / max(l, 1e-4); c /= 1.0 + 0.08 * l; } return c; }
       void main(){ vec3 c = S(vec2(0.0)) * 0.125; c += (S(vec2(-1.0,-1.0)) + S(vec2(1.0,-1.0)) + S(vec2(-1.0,1.0)) + S(vec2(1.0,1.0))) * 0.125;
@@ -196,13 +199,14 @@ export class Pipeline {
       b.ip.value.copy(m.projectionMatrixInverse);
       b.cw.value.copy(m.matrixWorld);
       b.eye.value.copy(m.position);
-      b.t.value = this.refl.texture;
-      b.dir.value.set(1, 0);
-      this.pass(this.mBlur, this.r1);
-      b.t.value = this.r1.texture;
-      b.dir.value.set(0, 1);
-      this.pass(this.mBlur, this.r2);
-      o.court.u.uRefl.value = this.r2.texture;
+      const lobe = o.court.u.uVarnish?.value.x ?? 0.075;
+      b.lobe.value = 2.1 * lobe;
+      for (const [from, x, y, to] of [[this.refl, 0, 1, this.r1], [this.r1, 1, 0, this.r2], [this.r2, 0, 0.16, this.r1]] as const) {
+        b.t.value = from.texture;
+        b.dir.value.set(x, y);
+        this.pass(this.mBlur, to);
+      }
+      o.court.u.uRefl.value = this.r1.texture;
       gl.setRenderTarget(null);
       this.mark('shadow+reflection');
     }
@@ -226,6 +230,37 @@ export class Pipeline {
     }
     gl.setRenderTarget(null);
     this.mark('ao');
+  }
+
+  /** measuring frame for tools/gev2/legibility.py: flat colours, no light. red = attack, green = defence (cloth 255, digits + blue 255, body
+   *  128), blue = ball, floor blue 64, rest black. Kits must be the two mask kits (kits.ts) so that the digits can be told apart */
+  mask(scene: THREE.Scene, camera: THREE.PerspectiveCamera, teams: {obj: THREE.Object3D; team: 'O' | 'X'}[], ball: THREE.Object3D, floor: THREE.Object3D) {
+    const {gl} = this, flat = (r: number, g: number, b: number, map?: THREE.Texture | null) => { const m = new THREE.MeshBasicMaterial({side: THREE.DoubleSide, map: map ?? null}); m.color.setRGB(r, g, b, THREE.LinearSRGBColorSpace); return m; };
+    const black = flat(0, 0, 0), keep = new Map<THREE.Object3D, THREE.Mesh['material']>(), vis = new Map<THREE.Object3D, boolean>();
+    const put = (o: THREE.Object3D, f: (m: THREE.Mesh) => THREE.Material) => o.traverse((x) => { const m = x as THREE.Mesh; if (!m.isMesh) return; if (!keep.has(m)) keep.set(m, m.material); m.material = f(m); });
+    put(scene, () => black);
+    scene.traverse((x) => { const m = keep.get(x) as THREE.Material | undefined; if (m && !Array.isArray(m) && (m.transparent || m.depthWrite === false)) { vis.set(x, x.visible); x.visible = false; } });
+    for (const t of teams) put(t.obj, (m) => { const old = keep.get(m) as THREE.MeshStandardMaterial; const cloth = /jersey|shorts/i.test(old.name); return cloth && old.map ? flat(1, 1, 1, old.map) : t.team === 'O' ? flat(0.5, 0, 0) : flat(0, 0.5, 0); });
+    put(ball, () => flat(0, 0, 1));
+    put(floor, () => flat(0, 0, 0.25));
+    gl.toneMapping = THREE.NoToneMapping;
+    gl.outputColorSpace = THREE.LinearSRGBColorSpace;
+    const env = scene.environment, sh = gl.shadowMap.enabled;
+    scene.environment = null;
+    gl.shadowMap.enabled = false;
+    gl.setRenderTarget(this.beauty);   // the canvas itself has no depth buffer
+    gl.setClearColor(0x000000, 1);
+    gl.clear();
+    gl.render(scene, camera);
+    this.mAcc.blending = THREE.NoBlending;
+    (this.mAcc.uniforms as any).t.value = this.beauty.texture;
+    (this.mAcc.uniforms as any).k.value = 1;
+    this.pass(this.mAcc, null);
+    this.mAcc.blending = THREE.CustomBlending;
+    scene.environment = env;
+    gl.shadowMap.enabled = sh;
+    keep.forEach((m, o) => { (o as THREE.Mesh).material = m; });
+    vis.forEach((v, o) => { o.visible = v; });
   }
 
   render(o: FrameArgs, haze?: {color: string; k: number}) {

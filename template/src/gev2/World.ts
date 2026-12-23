@@ -50,6 +50,8 @@ export type Gev2Spec = {
   shotClock?: number;
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
   profile?: boolean;
+  /** 'mask' = flat colours per team, ball and floor instead of the picture (tools/gev2/legibility.py) */
+  debug?: 'mask';
 };
 export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel; extras?: THREE.Group}>};
 
@@ -225,6 +227,7 @@ export class World {
     BODY.uFill.value = this.light.body ?? 1;
     BODY.uBounce.value.copy(this.bounce);
     const {t, k} = this.pose(clip);
+    if (spec.debug === 'mask') return this.pipe.mask(this.scene, this.camera, Object.entries(this.athletes).map(([id, a]) => ({obj: a.obj, team: this.anim.players[id].team})), this.ball, this.court.mesh);
     const tP = performance.now();
     // floor projection layer
     const yaw = (Math.atan2(k.target[0] - k.pos[0], k.pos[1] - k.target[1]) * 180) / Math.PI;

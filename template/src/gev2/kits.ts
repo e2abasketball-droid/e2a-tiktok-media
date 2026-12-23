@@ -11,6 +11,9 @@ export const KITS = {
   ice: {jersey: '#C6D2E4', side: '#0B1C3D', trim: '#0B1C3D', number: '#0B1C3D', outline: '#EEF3FA', shorts: '#C6D2E4', stripe: '#0B1C3D', sock: '#0B1C3D', shoe: '#0F1D3C', shoeAccent: '#DCE6F5', sole: '#E6ECF5', word: 'E2A'},
   charcoal: {jersey: '#2B3140', side: '#8E99AE', trim: '#8E99AE', number: '#F2F4F8', outline: '#161A24', shorts: '#2B3140', stripe: '#8E99AE', sock: '#20242F', shoe: '#ECEEF2', shoeAccent: '#8E99AE', sole: '#C9CED8', word: 'E2A'},
   midnight: {jersey: '#0C1530', side: '#1B2C57', trim: '#DDE6F5', number: '#DDE6F5', outline: '#050A18', shorts: '#0C1530', stripe: '#DDE6F5', sock: '#0C1530', shoe: '#E9EDF4', shoeAccent: '#1B2C57', sole: '#AFBBD0', word: 'E2A'},
+  /** pure colours for the measuring frame (post.ts mask, tools/gev2/legibility.py), never for a picture */
+  maskO: {jersey: '#FF0000', side: '#FF0000', trim: '#FF0000', number: '#FF00FF', outline: '#FF0000', shorts: '#FF0000', stripe: '#FF0000', sock: '#FF0000', shoe: '#FF0000', shoeAccent: '#FF0000', sole: '#FF0000'},
+  maskX: {jersey: '#00FF00', side: '#00FF00', trim: '#00FF00', number: '#00FFFF', outline: '#00FF00', shorts: '#00FF00', stripe: '#00FF00', sock: '#00FF00', shoe: '#00FF00', shoeAccent: '#00FF00', sole: '#00FF00'},
 } satisfies Record<string, Kit>;
 export type KitName = keyof typeof KITS;
 export const kitOf = (k: KitName | Kit): Kit => (typeof k === 'string' ? KITS[k] : k);
