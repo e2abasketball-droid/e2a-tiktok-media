@@ -185,6 +185,9 @@ def test_hands_wait_for_the_pass_and_follow_the_ball(passed):
         h, _, _ = arm(r, e['from'], s)
         long = np.linalg.norm(h.wr - h.sh, axis=1) / (np.linalg.norm(h.el - h.sh, axis=1) + np.linalg.norm(h.wr - h.el, axis=1))
         assert long[z + 6:z + 13].min() > 0.85                                         # both arms go after the pass
+        q = h.wr - h.sh
+        jump = np.linalg.norm(q[2:] - 2 * q[1:-1] + q[:-2], axis=1) * FPS
+        assert jump[z - 2:z + 5].max() < 2.0 and np.diff(long[z - 1:z + 5]).min() > -0.02          # the hand goes on as it went, it is not pulled back when the ball leaves
         way = norm(r.X[z + 6] - r.X[z])
         assert dot(h.palm[z + 9] - h.sh[z + 9], way) > 0.35
 
