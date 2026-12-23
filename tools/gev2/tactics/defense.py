@@ -19,6 +19,16 @@ Coverage dictionary (scenario spec, key "coverage"):
   closeout      {'X4': 1.9}   metres from the shooter where this defender ends his close-out (default 1.1). A man who is LATE stops
                               short with a hand up: he never runs into the space where the shooter has to land
   reaction      0.18          base reaction (s)
+  braking       {'help': 5.6, 'closeout': 5.4}   m/s^2 of the stop (defaults 3.7 and 3.1: long, soft stops). Higher = he RUNS until the last
+                              metre and stops on two feet
+  meet          0.2           the helper picks one spot on the line of the drive where he is set this many seconds before the ball comes and
+                              stops there with two feet (default: he keeps walking with the ball)
+  rotate        'x-out'       after a kick to the helper's man: next man to the ball, helper to the other shooter, the rest stay (default: the
+                              five solve the match-ups by distance)
+  recover       {'X4': 0.2}   extra seconds before a defender who has just helped runs out to the next shooter (he has to turn round)
+  trail         {'X5': 1.7}   a man hit by a blind screen turns late and stays this far behind the cutter he lost: he does not contest
+  hip           [1.05, 0.75]  metres beside and behind the driver at which the beaten defender chases once the help has the front (0.80, 0.60)
+  tag_gap       1.25          the low man who tags a roller stops this far from him, on the side he comes from (default: in front of the rim)
 """
 import cmath
 import itertools
@@ -240,6 +250,8 @@ class Defence:
         self.pos, self.vel, self.mode, self.moving = {}, {}, {d: [] for d in self.ids}, {d: False for d in self.ids}
         self.start = start or {}
         self.contact, self.stopping = {}, {}
+        self.stand = {}
+        self.meet, self.lost_k = None, {}               # spot of a helper who stops the drive; defender -> step at which a blind screen hit him
 
     # ---- perception
     def see(self, o, k, d):
@@ -409,6 +421,8 @@ class Defence:
                 self.log.append({'who': d, 'what': 'closes out to ' + rcv, 'stimulus': f"pass {e['from']}->{rcv}", 'stim': round(e['t0'], 2), 'delay': round(self.react[d], 2)})
             return
         offs = list(c.P)
+        if self.cov.get('rotate') == 'x-out':                         # by the rule: next man to the ball, helper to his man, the rest stay
+            return self.x_out(k, e, rcv, C)
         cost = {}
         for d in self.ids:
             for o in offs:
@@ -426,8 +440,11 @@ class Defence:
                 cost[d, o] = w + (0.0 if self.man[d] == o else 0.12)
         best = min(itertools.permutations(offs), key=lambda pr: sum(cost[d, o] for d, o in zip(self.ids, pr)))
         for d, o in zip(self.ids, best):
+            if d in self.lost_k and o == self.man[d]:
+                self.log.append({'who': d, 'what': 'was screened and trails ' + o, 'from': o, 'stimulus': f"pass {e['from']}->{rcv}", 'stim': round(e['t0'], 2), 'delay': round(self.react[d], 2)})
+                continue
             if o != self.man[d] or o == rcv:
-                self.pend[d] = (k + self.rk[d], o)
+                self.pend[d] = (k + self.rk[d] + (int(round(self.cov.get('recover', {}).get(d, 0.0) / DT)) if d == self.helper else 0), o)
                 self.log.append({'who': d, 'what': ('closes out to ' if o == rcv else 'rotates to ') + o, 'from': self.man[d],
                                  'stimulus': f"pass {e['from']}->{rcv}", 'stim': round(e['t0'], 2), 'delay': round(self.react[d], 2)})
         self.helper = None
@@ -437,6 +454,26 @@ class Defence:
         self.beat_n = 0
         if all(self.home[d] == o for d, o in zip(self.ids, best)):
             self.broken = False
+
+    def x_out(self, k, e, rcv, C):
+        """kick to the man the helper left: the defender who was guarding two runs at the ball, the helper takes the other shooter. Any other
+        pass: everybody keeps the man he already has"""
+        now = {d: self.pend[d][1] if d in self.pend else self.man[d] for d in self.ids}
+        h = self.helper
+        if h and now[h] == rcv:
+            split = min((d for d in self.ids if d != h and now[d] != e['from'] and side(self.c.P[now[d]][k]) == side(C)), key=lambda d: abs(self.pos[d] - C), default=None)
+            if split:
+                now[split], now[h] = rcv, now[split]
+        for d, o in now.items():
+            if o == rcv or o != self.man[d]:
+                late = self.cov.get('recover', {}).get(d, 0.0) if d == h else 0.0
+                if late:
+                    self.stand[d] = k + self.rk[d] + int(round(late / DT))
+                self.pend[d] = (max(self.pend[d][0] if d in self.pend else 0, k + self.rk[d] + int(round(late / DT))), o)
+                self.log.append({'who': d, 'what': ('closes out to ' if o == rcv else 'rotates to ') + o, 'from': self.man[d], 'stimulus': f"pass {e['from']}->{rcv}",
+                                 'stim': round(e['t0'], 2), 'delay': round(self.react[d] + late, 2)})
+        self.helper = None
+        self.beat_k, self.beat_n = None, 0
 
     # ---- what defender d wants at step k -> (target, its velocity, speed cap, braking, mode, dead band)
     def decide(self, d, k):
@@ -457,6 +494,10 @@ class Defence:
         if cov.get('scheme') == 'zone23':
             return self.zone(d, k, own, B, VB, fl)
         M, VM = self.see(man, k, d)
+        if d in self.lost_k and (fl is not None or man == own or k >= self.lost_k[d] + int(round(0.45 / DT))):
+            return self.trail(d, k, M, VM)
+        if k < self.stand.get(d, 0):                                   # he has just stopped the ball: two feet on the floor, the pass goes over him, he turns
+            return self.pos[d], 0j, 1.0, 5.0, 'help', 0.10
         if man == own:
             return self.ball_defender(d, k, own, B, VB, fl)
         s = self.my_screen(d, k)
@@ -471,6 +512,8 @@ class Defence:
             T = R + unit(HOOP - R) * min(1.0, max(0.75, abs(HOOP - R) * 0.45))
             if abs(R - HOOP) < 1.7:
                 T = HOOP + unit(R - HOOP) * 0.75
+            if 'tag_gap' in cov:                                       # late: he never gets in front, he arrives from his side
+                T = R + unit(self.pos[d] - R) * cov['tag_gap']
             return T, VR * 0.6, V_SPRINT, 4.5, 'tag', 0.06
         lead = self.helper if self.helper and k >= self.help_k + 3 else self.tagger if self.tagger and k >= self.tag_k + 3 else None
         if lead and lead != d and fl is None:                        # help the helper: the next defender guards two
@@ -548,24 +591,25 @@ class Defence:
 
     def ball_defender(self, d, k, own, B, VB, fl):
         c, cov = self.c, self.cov
-        stop = cov.get('closeout', {}).get(d, 1.1)
+        stop, brk = cov.get('closeout', {}).get(d, 1.1), cov.get('braking', {}).get('closeout', 3.1)
         if fl is not None or (k - self.rk[d] < 1 and False):
             T = closeout_spot(B, stop)
-            return T, 0j, V_SPRINT, 3.1, 'closeout', 0.05
+            return T, 0j, V_SPRINT, brk, 'closeout', 0.05
         far = abs(self.pos[d] - guard_spot(B))
         since = next((k * DT - e['t1'] for e in reversed(c.ball) if e['type'] == 'pass' and e['to'] == own and e['t1'] <= k * DT), 9)
         u = unit(HOOP - B)
         rel = self.pos[d] - B
         front = dot(rel, u)
         if since < 1.2 and far > 0.45 and abs(VB) < 1.5 and front > 0.2:              # still running at the catcher
-            return closeout_spot(B, stop), 0j, V_SPRINT, 3.1, 'closeout', 0.05
+            return closeout_spot(B, stop), 0j, V_SPRINT, brk, 'closeout', 0.05
         helped = (self.helper and k >= (self.help_k or 0) + 6) or (self.tagger and self.tagger != d and own == self.tag_on and k >= self.tag_k + 6)
         if front < 0.2 and dot(VB, u) > 1.0 and not helped:           # beaten: turn, run, get back between the ball and the rim
             T = B + VB * 0.22 + u * 0.95
             return T, VB * 0.9, V_SPRINT, 5.0, 'chase', 0.05
         if helped and front < 0.75:                                   # the help has the front: stay on the hip where he is, take away the pull-back
             dv = unit(VB) if abs(VB) > 1.2 else u
-            T = B + dv * 1j * (1 if cross(dv, rel) > 0 else -1) * 0.80 - dv * 0.60
+            sd, back = cov.get('hip', (0.80, 0.60))
+            T = B + dv * 1j * (1 if cross(dv, rel) > 0 else -1) * sd - dv * back
             return T, VB * 0.6, V_RUN, 4.5, 'recover', 0.12
         sh = cov.get('shade', {}).get(d, 0.0)
         s = next((x for x in c.screens if x['kind'] == 'ball' and x['on'] == d and c.k(x['set']) - 12 <= k <= c.k(x['use']) + 10), None)
@@ -586,6 +630,9 @@ class Defence:
         aim = HOOP + 1j * 2.2 * smooth(-B.imag, -1.9, -0.9)
         u = unit(aim - B)
         vd = max(0.0, dot(VB, u))
+        brk = self.cov.get('braking', {}).get('help', 3.7)
+        if 'meet' in self.cov:
+            return self.meet_drive(d, k, B, VB, aim, brk)
         gap = 1.08
         for _ in range(4):                                            # meet the drive where he can be set 1 m in front of it
             q = B + u * gap
@@ -595,7 +642,31 @@ class Defence:
         near = abs(P - T)
         if near < 0.35 and 'help.set' not in self.marks:
             self.marks['help.set'] = self.c.t[k]
-        return T, (VB * 0.35 if near > 2.2 else 0j), V_SPRINT, 3.7, 'help', 0.06      # the last steps are slow: he waits for the ball, he does not jump at it
+        return T, (VB * 0.35 if near > 2.2 else 0j), V_SPRINT, brk, 'help', 0.06      # the last steps are slow: he waits for the ball, he does not jump at it
+
+    def meet_drive(self, d, k, B, VB, aim, brk):
+        """run to ONE spot on the line of the drive, the nearest to the ball where he can stand on two feet before it comes, and wait there"""
+        P = self.pos[d]
+        v = max(2.0, abs(VB))
+        dv = unit(unit(VB) + unit(aim - B) * 0.9) if abs(VB) > 1.0 else unit(aim - B)       # where the drive is going: his run, pulled to the basket
+        end = abs(VB) ** 2 / (2 * 4.5)                                 # a driver who sees a wall needs this much floor to stop
+        best = B + unit(aim - B) * 1.08
+        for i in range(1, 80 if abs(VB) > 1.0 else 1):
+            s = 0.05 * i                                               # metres the ball still runs before it meets him
+            q = B + dv * s
+            if abs(q - HOOP) < 2.48:                                   # never inside the no-charge semicircle (1.25 m)
+                break
+            best = q + unit(aim - q) * 1.08
+            if s >= end and s / v >= time_for(abs(best - P), max(0.0, dot(self.vel[d], unit(best - P)))) + 0.30 + self.cov['meet']:
+                break
+        if self.meet is None or abs(best - self.meet) > (0.30 if abs(P - self.meet) < 0.5 else 0.12):      # set = small steps only when the ball really goes elsewhere
+            self.meet = best
+        T = self.meet
+        if abs(B - T) < 0.95:                                          # the ball reached him: chest to chest, one metre
+            T = B + unit(T - B) * 0.95
+        if abs(P - T) < 0.30 and 'help.set' not in self.marks:
+            self.marks['help.set'] = self.c.t[k]
+        return T, 0j, V_SPRINT, brk, 'help', 0.08
 
     def zone(self, d, k, own, B, VB, fl):
         c = self.c
@@ -631,8 +702,17 @@ class Defence:
             T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40
         return T, VB * 0.25, V_RUN + 0.6, 4.8, 'zone', 0.28
 
+    def trail(self, d, k, M, VM):
+        """hit by a screen he did not see: he was watching the ball, so he looks for his man late and stays behind him"""
+        P, far = self.pos[d], self.cov['trail'][d]
+        w = P - M
+        T = M + unit(w) * far if abs(w) > far else P
+        return T, VM * 0.3 if abs(w) > far else 0j, V_RUN, 4.5, 'late', 0.15
+
     def after_shot(self, d, k):
         c = self.c
+        if d in self.lost_k:
+            return self.pos[d], 0j, 1.5, 4.0, 'late', 0.3
         man = self.man[d]
         M = c.P[man][min(c.n - 1, k)] if man else c.P[c.shooter][k]
         P = self.pos[d]
@@ -705,6 +785,8 @@ class Defence:
                             if s['id'] not in self.contact:
                                 self.contact[s['id']] = c.t[k]
                                 self.marks['contact.' + s['id']] = c.t[k]
+                                if s['kind'] in BLIND and d in self.cov.get('trail', {}):
+                                    self.lost_k[d] = k
                             if hit[d] * DT < 0.45:
                                 vcap = min(vcap, 1.7)
                 left = (c.n - 1 - k) * DT

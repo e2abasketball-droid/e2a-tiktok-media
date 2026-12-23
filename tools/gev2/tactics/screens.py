@@ -26,9 +26,11 @@ KINDS = {'ball': dict(leave=0.45), 'down': dict(leave=0.55), 'back': dict(leave=
          'hammer': dict(leave=0.90, blind=True), 'stagger': dict(leave=0.55), 'elevator': dict(leave=0.60), 'handoff': dict(leave=0.40)}
 
 
-def spot(kind, D, user, exit_, want=None, dist=None, VD=0j):
+def spot(kind, D, user, exit_, want=None, dist=None, VD=0j, angle=None):
     """centre of a legal screen on defender D (complex) who guards `user`; exit_ = where the user will go; want = where the
-    defender will want to run (default: goal side of the exit). VD = the defender's velocity when the screen is hit."""
+    defender will want to run (default: goal side of the exit). VD = the defender's velocity when the screen is hit.
+    angle (ball screens) = degrees the screener stands BEHIND the defender's shoulder: 0 = flat beside him, 30-45 = the angled screen that
+    sends the ball downhill, his back to the corner of the board."""
     if want is None:
         want = exit_ + unit(HOOP - exit_) * 1.0
     if dist is None:
@@ -37,13 +39,13 @@ def spot(kind, D, user, exit_, want=None, dist=None, VD=0j):
         # on the side the ball will use, a little below the defender: he has to go over the top or duck under
         down = unit(D - user)
         lat = (exit_ - user) - down * dot(exit_ - user, down)
-        n = unit(unit(lat) + down * 0.10)
+        n = unit(unit(lat) + down * (0.10 if angle is None else math.tan(math.radians(angle))))
         return D + n * dist
     n = unit(want - D)
     return D + n * dist + VD * 0.0
 
 
-def shoulder(C, D, user, exit_, clear=USER_CLEAR, kind='ball'):
+def shoulder(C, D, user, exit_, clear=USER_CLEAR, kind='ball', angle=None):
     """the point beside the screener where the user passes (shoulder to hip): on the side away from the defender. Off the ball he
     runs past the screener: closest point of his run, on his own side of the screener"""
     if kind in ('down', 'flare', 'stagger', 'elevator'):
@@ -51,6 +53,10 @@ def shoulder(C, D, user, exit_, clear=USER_CLEAR, kind='ball'):
         side_ = dot(user - C, n)
         return C + n * math.copysign(clear, side_ if abs(side_) > 0.25 else dot(C - D, n))
     away = unit(C - D)
+    if angle:                                                          # angled screen: past the end of his shoulders on the user's side, then downhill
+        perp = away * 1j
+        perp *= math.copysign(1.0, dot(user - C, perp))
+        return C + unit(perp + away * 0.45 + unit(exit_ - C) * 0.25) * clear
     n = unit(away * 0.9 + unit(user - C) * 0.55 + unit(exit_ - C) * 0.25)
     return C + n * clear
 

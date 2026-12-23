@@ -84,7 +84,7 @@ def offence(spec, marks, spots, notes):
     """the attackers' tracks, ball events and screens for the current marks (defensive marks come from the last simulation)"""
     M = {o: Mover(o, v['at']) for o, v in spec['offence'].items()}
     mk = {k: v for k, v in marks.items() if k.split('.')[0] in ('beat', 'help', 'tag', 'contact', 'pass') or re.match(r'X\d', k)}
-    screens, passes, finish, ballmoves = [], [], None, []
+    screens, passes, finish, ballmoves, hands = [], [], None, [], []
     acts = spec['actions']
     for i, a in enumerate(acts):
         nm, do, who = a.get('id', f'a{i}'), a['do'], a.get('who')
@@ -118,6 +118,9 @@ def offence(spec, marks, spots, notes):
             passes.append(e)
             mk[nm + '.release'], mk[nm + '.catch'] = t0, t1
             continue
+        if do == 'dunk':                                                # two hands, from a catch on the move (motion/dunk.py draws the body)
+            finish = dunk_finish(M[who], ev(a['make'], {**marks, **mk}, g), a, nm, mk, notes, float(spec['duration']))
+            continue
         if do in ('shoot', 'layup', 'pullup'):
             t0 = round(ev(a['start'], {**marks, **mk}, g), 3)
             fl = a.get('flight', 0.4 if do == 'layup' else 1.05 if do == 'shoot' else 0.85)
@@ -144,14 +147,14 @@ def offence(spec, marks, spots, notes):
             t0, te, names = m.go(t0, pts, pace, t1)
             mk[nm + '.start'], mk[nm + '.set'] = t0, te
             screens.append({'id': nm, 'kind': a.get('kind', 'ball'), 'who': who, 'on': a['on'], 'for': a['for'], 'start': t0, 'set': te,
-                            'use': None, 'end': None, 'spot': C, 'exit': a.get('exit'), 'exit_to': c(a['toward']) if 'toward' in a else None, 'a': a})
+                            'use': None, 'end': None, 'spot': C, 'angle': a.get('angle'), 'exit': a.get('exit'), 'exit_to': c(a['toward']) if 'toward' in a else None, 'a': a})
             m.t = te
             continue
         pts = [list(p) for p in a.get('path', [])] or [list(a['to'])]
         if do == 'use':
             s = next(x for x in screens if x['id'] == a['screen'])
             Dp = marks.get('_D.' + s['id'], s['spot'] + unit(HOOP - s['spot']) * 0.3 - 0.3)
-            sh = S.shoulder(s['spot'], Dp, m.pos, c(pts[0]), a.get('clear', S.USER_CLEAR), s['kind'])
+            sh = S.shoulder(s['spot'], Dp, m.pos, c(pts[0]), a.get('clear', S.USER_CLEAR), s['kind'], s['angle'])
             s['shoulder'] = sh
             pts = [[*xy(sh), a.get('shoulder_speed', 3.6), 'shoulder'], *pts]
             if a.get('before'):
@@ -167,6 +170,8 @@ def offence(spec, marks, spots, notes):
             mk[s['id'] + '.shoulder'] = names.get('shoulder', t0)
         if do in BALL_MOVES:
             ballmoves.append((who, t0, te))
+            x = a.get('cross', [])
+            hands += [(who, q) for q in (x if isinstance(x, list) else [x])]
     for s in screens:
         a = s.pop('a')
         if s['use'] is None:
@@ -183,16 +188,45 @@ def offence(spec, marks, spots, notes):
     for o, m in M.items():
         if m.late:
             notes.append(f'{o}: an action had to wait {max(m.late):.2f} s for the previous one')
+    mk['_cross'] = sorted((round(ev(q, {**marks, **mk}, 0.0), 3), who) for who, q in hands)       # changes of the dribbling hand
     return M, mk, screens, passes, finish, ballmoves
+
+
+# run of a two-hand dunk, measured from the solved body (gev2-spain-dunk): seconds from the make -> metres from the ring to the pelvis, on the line he comes from
+DUNK_RUN = ((-0.795, 1.976), (-0.715, 1.69), (-0.615, 1.385), (-0.515, 1.145), (-0.415, 0.978), (-0.315, 0.841), (-0.215, 0.692), (-0.115, 0.583), (-0.015, 0.546), (0.085, 0.492),
+            (0.185, 0.424), (0.285, 0.378), (0.385, 0.344), (0.585, 0.33), (0.785, 0.33))
+DUNK_MARKS = {'plant': -0.61, 'takeoff': -0.40, 'hang': 0.065, 'letgo': 0.35, 'land': 0.785}
+
+
+def dunk_finish(m, make, a, nm, mk, notes, dur):
+    """the finisher runs the path of the dunk from 0.8 s before the ball is in the ring; his own path only has to bring him there"""
+    make = round(make, 3)
+    t0 = make + DUNK_RUN[0][0]
+    p = _at(m, t0)
+    e = unit(p - HOOP)
+    off = abs(p - HOOP) - DUNK_RUN[0][1]
+    if abs(off) > 0.12:
+        notes.append(f'{m.id}: {abs(off):.2f} m too {"far from" if off > 0 else "near"} the ring 0.8 s before the dunk (needs {DUNK_RUN[0][1]:.2f} m): move the catch or the make')
+    m.keys = [k for k in m.keys if k[0] < t0 - 0.02] + [[round(make + dt, 4), *xy(HOOP + e * r)] for dt, r in DUNK_RUN]
+    m.pos, m.t = complex(*m.keys[-1][1:]), m.keys[-1][0]
+    for k, v in DUNK_MARKS.items():
+        mk[f'{nm}.{k}'] = make + v
+    mk[nm + '.release'], mk[nm + '.make'] = make - 0.055, make
+    f = {'type': 'layup', 'player': m.id, 't0': round(make - 0.055, 3), 't1': make, 'make': True, 'dunk': True, 'hands': 2, 'plan': {'splice': a.get('splice', -0.74)}}
+    if a.get('contested'):
+        f['contested'] = True
+    return f
 
 
 def _at(m, t):
     return complex(*F.EngineTrack(m.track(max(t + 1, m.t + 1))).pos(t))
 
 
-def ball_events(spec, passes, finish, ballmoves, dur):
-    """possessions -> hold / dribble / pick-up / pass / shot events in the engine format"""
+def ball_events(spec, passes, finish, ballmoves, dur, cross=()):
+    """possessions -> hold / dribble / pick-up / pass / shot events in the engine format. spec['hands'] = {'O2': 'R'} and the `cross` of the
+    actions say which hand dribbles and on which bounce it changes; without them the engine takes the hand near the ball, as always"""
     out, who, ta = [], spec['ball'], 0.0
+    first = {o: 1 if h == 'R' else -1 for o, h in spec.get('hands', {}).items()}
     ends = sorted(passes, key=lambda e: e['t0']) + ([finish] if finish else [])
     live0 = spec.get('live', True)
     for e in ends + [None]:
@@ -209,7 +243,14 @@ def ball_events(spec, passes, finish, ballmoves, dur):
             if dt - df > 0.3:
                 if df - ta > 0.02:
                     out.append({'type': 'hold', 'player': who, 'from': round(ta, 3), 'to': round(df, 3)})
-                out.append({'type': 'hold', 'player': who, 'from': round(df, 3), 'to': round(dt, 3), 'dribble': True})
+                d = {'type': 'hold', 'player': who, 'from': round(df, 3), 'to': round(dt, 3), 'dribble': True}
+                mine = [t for t, w in cross if w == who]
+                if who in first or mine:
+                    d['hand'] = first.get(who, 1) * (-1) ** sum(t <= df for t in mine)
+                    d['cross'] = [t for t in mine if df < t < dt]
+                    if not d['cross']:
+                        del d['cross']
+                out.append(d)
                 ta = dt
         if tb - ta > 1e-3:
             out.append({'type': 'hold', 'player': who, 'from': round(ta, 3), 'to': round(tb, 3)})
@@ -232,7 +273,7 @@ def simulate(spec, verbose=False, iters=10):
         notes = []
         M, mk, scr, passes, fin, bm = offence(spec, marks, spots, notes)
         tracks = {o: m.track(dur) for o, m in M.items()}
-        ball = ball_events(spec, passes, fin, bm, dur)
+        ball = ball_events(spec, passes, fin, bm, dur, mk.get('_cross', ()))
         for s in scr:
             if s.get('shoulder') is not None:
                 s['user_side'] = S.user_side(s['spot'], s['shoulder'])
@@ -249,7 +290,7 @@ def simulate(spec, verbose=False, iters=10):
             new['_D.' + s['id']] = r
             if s['fixed']:
                 continue
-            q = S.spot(s['kind'], r, _at(M[s['for']], s['use']), s['exit_to'], s['want'])
+            q = S.spot(s['kind'], r, _at(M[s['for']], s['use']), s['exit_to'], s['want'], angle=s['angle'])
             old = spots.get(s['id'])
             if old is not None:
                 q = old + (q - old) * (1.0 if it < 2 else 0.5)
@@ -317,6 +358,8 @@ def engine_actions(R, dur):
             t = min(b, dur)
         if dur - t > 0.04:
             out.append({'type': 'face', 'face': 'ball', 'from': round(t, 3), 'to': dur})
+        if o in R.get('hands', ()):                              # the ball hangs from his body now: he looks at the rim, not at his own ball
+            out = [x for a in out for x in rim_while_dribbling(a, [e for e in R['ball'] if e['type'] == 'hold' and e['player'] == o and e.get('dribble')])]
         A[o] = out
     for x in df.ids:
         P = R['rec'][x]
@@ -330,7 +373,7 @@ def engine_actions(R, dur):
             if lab and lab[-1][0] == 'closeout' and sp[k] > 1.45 and m in ('on-ball', 'closeout', 'zone', 'help') and front(k) > 0.2:
                 lab.append(lab[-1])                               # a closeout is over when he has chopped his speed away, not before
                 continue
-            if fin and m != 'boxout' and fin['t0'] - 0.12 <= k * DT <= fin['t0'] + 0.5 and abs(P[k] - ctx.P[fin['player']][min(k, ctx.n - 1)]) < 2.6:
+            if fin and m not in ('boxout', 'late') and fin['t0'] - 0.12 <= k * DT <= fin['t0'] + 0.5 and abs(P[k] - ctx.P[fin['player']][min(k, ctx.n - 1)]) < 2.6:
                 lab.append(('contest', fin['player']))
             elif m == 'closeout':
                 near = abs(P[k] - (ctx.P[df_owner(ctx, k)][k] if df_owner(ctx, k) else P[k]))
@@ -380,12 +423,20 @@ def engine_actions(R, dur):
     return A
 
 
+def rim_while_dribbling(a, holds):
+    if a['type'] != 'face' or a['face'] != 'ball':
+        return [a]
+    cut = sorted({a['from'], a['to'], *(t for h in holds for t in (h['from'], h['to']) if a['from'] + 0.04 < t < a['to'] - 0.04)})
+    return [{**a, 'from': t0, 'to': t1, 'face': 'rim' if any(h['from'] - 0.05 <= t0 and t1 <= h['to'] + 0.05 for h in holds) else 'ball'} for t0, t1 in zip(cut, cut[1:])]
+
+
 def df_owner(ctx, k):
     return next((ctx.owner[j] for j in range(min(k, ctx.n - 1), -1, -1) if ctx.owner[j]), None)
 
 
 def build(spec, verbose=False):
     R = simulate(spec, verbose)
+    R['hands'] = spec.get('hands', {})
     dur = float(spec['duration'])
     tracks = dict(R['tracks'])
     for x in R['df'].ids:
@@ -410,6 +461,8 @@ def build(spec, verbose=False):
                      'screens': [{k: (xy(v) if isinstance(v, complex) else round(v, 3) if isinstance(v, float) else v) for k, v in s.items()
                                   if k in ('id', 'kind', 'who', 'on', 'for', 'start', 'set', 'use', 'end', 'spot', 'exit')} for s in R['screens']]},
             'notes': ['Generated by tools/gev2/tactics/scenario.py from scenarios/%s.json.' % spec['id'], *R['notes']]}
+    if 'shotClock' in spec:                                           # seconds on the shot clock at t = 0 of the play (the scene shows ceil(shotClock - t))
+        play['shotClock'] = spec['shotClock']
     if spec.get('coverage', {}).get('scheme') == 'zone23':
         play['zone'] = {'type': '2-3', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low left', 'X4': 'low right', 'X5': 'middle'}}
     return play, R
@@ -476,6 +529,10 @@ def validate(play, spec=None):
                     k = at(e['at'])
                     d = abs(st.P[e['near'][0]][k] - st.P[e['near'][1]][k])
                     ok, val = e.get('min', 0) <= d <= e.get('max', 99), f'{d:.2f} m'
+                elif 'moves' in e:                                     # nobody stands still outside while the ball drives
+                    ka, kb = at(e.get('from', 0)), at(e.get('to', play['duration']))
+                    d = {i: max(abs(st.P[i][k] - st.P[i][ka]) for k in range(ka, kb + 1)) for i in e['moves']}
+                    ok, val = min(d.values()) >= e.get('min', 1.0), ', '.join(f'{i} {x:.2f} m' for i, x in d.items())
                 elif 'who' in e:
                     r = next((x for x in rep['reactions'] if x['who'] == e['who'] and e['does'] in x['what']), None)
                     ok, val = r is not None, r and f"{r['what']} {r['stim']}+{r['delay']} s"
