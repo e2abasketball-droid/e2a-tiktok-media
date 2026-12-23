@@ -11,9 +11,13 @@ import type {AthleteLook, AthleteModel} from './Athlete';
 import {Arena, ARENAS} from './Arena';
 import type {ArenaCfg} from './Arena';
 import type {BallEvent} from './ball/net';
-import {Court} from './Court';
+import {Court, floorColor} from './Court';
 import {makeCtx, paintFloor} from './floorLayer';
 import type {FloorItem} from './floorLayer';
+import type {FxItem} from './fx';
+import {FxLayer} from './fx';
+import type {CastName, Character} from './cast';
+import {CHARACTERS} from './cast';
 import {kitOf} from './kits';
 import {buildEnv, buildLights, lightOf} from './lights';
 import type {LightPreset} from './lights';
@@ -37,8 +41,12 @@ export type Gev2Spec = {
   camera: CamKey3[];
   focus?: FocusKey[] | false;
   floor?: FloorItem[];
+  /** light effects inside the scene, by name (fx.ts): ballTrail, beacon, ... */
+  fx?: FxItem[];
   /** per player: number, skin / hair (index or colour), kit override, other mesh */
-  players?: Record<string, Partial<{num: string; skin: number | string; hair: number | string; kit: any; model: AthleteModel; hide: boolean}>>;
+  /** a4 = new athletes (default), v32 = the meshes of engine V3.x */
+  cast?: CastName;
+  players?: Record<string, Partial<{character: Character; num: string; skin: number | string; hair: number | string; kit: any; model: AthleteModel; hide: boolean}>>;
   shotClock?: number;
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
   profile?: boolean;
@@ -118,9 +126,12 @@ export class World {
   athletes: Record<string, Athlete> = {};
   ball = ballMesh();
   pipe: Pipeline;
+  private fx: FxLayer;
   private play?: Play;
   private anim: Anim;
   private light: LightPreset;
+  /** light returned by the floor: irradiance of the keys x mean colour of the boards */
+  private bounce = new THREE.Color();
   /** bounces, releases, makes ... of the ball (extra.ball.events of the baked file; the make of the play when it has none) */
   readonly events: BallEvent[];
   constructor(private gl: THREE.WebGLRenderer, readonly spec: Gev2Spec, a: Loaded, private W: number, private H: number) {
@@ -143,6 +154,10 @@ export class World {
     s.add(buildLights(L, [0, 5.4], {map: tier.shadowMap, half: 10.5}));
     this.court = new Court(this.style.court, {...L.pool, c: c0});
     s.add(this.court.mesh);
+    const E = L.lights.reduce((k, l) => k + (l.shadow ? (l.k * l.from[2]) / Math.hypot(...l.from) : 0), 0);
+    this.bounce.copy(floorColor(this.style.court));
+    const grey = 0.3 * this.bounce.r + 0.6 * this.bounce.g + 0.1 * this.bounce.b;
+    this.bounce.lerp(new THREE.Color(grey, grey, grey), 0.25).multiplyScalar(E * (L.bounce ?? 0.5));
     tick('env+court');
     const ac: ArenaCfg = typeof this.style.arena === 'string' ? ARENAS[this.style.arena] : this.style.arena;
     this.arena = new Arena(ac, {crowdLight: L.crowd, beams: L.beams ?? 0, beamColor: L.beamColor ?? '#FFFFFF', density: tier.crowd * (this.style.crowd ?? 1), focus: c0});
@@ -153,12 +168,14 @@ export class World {
       const p = this.anim.players[id], o = spec.players?.[id] ?? {};
       if (o.hide) return;
       const m = a.models[id];
-      const look: AthleteLook = {kit: kitOf(o.kit ?? this.style.kits[p.team]), num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10};
+      const look: AthleteLook = {kit: kitOf(o.kit ?? this.style.kits[p.team]), num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: m.model.kind === 'a4' ? o.character ?? CHARACTERS[id] : undefined};
       const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look);
       this.athletes[id] = at;
       s.add(at.obj);
     });
     s.add(this.ball);
+    this.fx = new FxLayer(spec.fx ?? [], a.anim, a.play, this.style.palette);
+    s.add(this.fx.group);
     this.pipe = new Pipeline(gl, W, H, tier);
     tick('athletes+pipeline');
     if (spec.profile) console.log(`gev2 build (ms since start): ${lap.join(' | ')}`);
@@ -182,6 +199,7 @@ export class World {
     const k = camAt(this.spec, this.play, clip);
     applyCam(this.camera, k, this.W / this.H);
     this.ball.updateMatrixWorld(true);
+    this.fx.update(t, clip, this.camera);
     return {t, k};
   }
   private spin(t: number, b: V3) {
@@ -203,6 +221,7 @@ export class World {
     const T0 = performance.now();
     if (spec.profile) this.pipe.prof = {};
     BODY.uFill.value = this.light.body ?? 1;
+    BODY.uBounce.value.copy(this.bounce);
     const {t, k} = this.pose(clip);
     const tP = performance.now();
     // floor projection layer

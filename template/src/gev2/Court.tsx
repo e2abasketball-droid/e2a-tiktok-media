@@ -28,9 +28,10 @@ export type CourtCfg = {
   apronW?: number;
   logo?: {center?: number; key?: number; tint?: string; opacity?: number};
   word?: string; wordColor?: string;
+  /** 'nba' = three-point line at 7.24 / 6.71 m and dashed free-throw circle; the court stays 28 x 15 m so FIBA plays fit */
   rules?: 'fiba' | 'nba';
   /** projection gain: emitted light and how much the floor darkens under the graphics */
-  proj?: {gain?: number; under?: number};
+  proj?: {gain?: number; under?: number; /** 0 = light on the floor, 1 = paint on it (needed on light floors, where light has no contrast) */ ink?: number};
   reflect?: number;
   /** lines glow (emissive), for the dark glass floors; grid = luminous 1 m measuring grid */
   lineGlow?: number; grid?: number;
@@ -75,11 +76,12 @@ const FRAG_PARS = /* glsl */ `
   uniform vec4 uWoodK;      // tone, grain, gap, roughness
   uniform vec4 uLogoK;      // centre width, key width, opacity, aspect
   uniform vec4 uProjR;      // x0, y0, w, h of the projected canvas
-  uniform vec2 uProjK;      // gain, under
+  uniform vec3 uProjK;      // gain, under, ink
   uniform vec4 uPool;       // light pool: centre x, y, r0, r1
   uniform float uPoolMin, uApronW, uReflK, uLineGlow, uWordOn, uGrid;
   uniform mat4 uReflM;
   uniform vec2 uRules;      // corner three x, three radius
+  uniform float uNba;
   uniform vec4 uFoot[20];   // contact shadows: ankle x, y, toe x, y of every shoe
   uniform float uFootK[20]; // 1 = on the floor, 0 = in the air
   uniform vec4 uBody[10];   // pelvis x, y, strength, radius
@@ -145,6 +147,7 @@ const FRAG_COLOR = /* glsl */ `
   if (yN > 0.0) {
     L = max(L, e2aBand(max(abs(P.x) - 2.425, yN - 5.775), h, aE));                                    // key + free-throw line
     if (yN > 5.8) L = max(L, e2aBand(rF - 1.775, h, aF));                                              // free-throw semicircle
+    else if (uNba > 0.5) L = max(L, e2aBand(rF - 1.775, h, aF) * smoothstep(0.0, 0.03, 0.197 - abs(fract(atan(P.x, 5.8 - yN) * 1.775 / 0.788) - 0.5) * 0.788));   // NBA: dashed half inside the key
     if (yN < joinY) L = max(L, e2aBand(abs(P.x) - uRules.x + 0.025, h, aX)); else L = max(L, e2aBand(rB - uRules.y + 0.025, h, aB));
     if (yN > 1.575) L = max(L, e2aBand(rB - 1.275, h, aB)); else if (yN > 1.2) L = max(L, e2aBand(abs(P.x) - 1.275, h, aX));
     float mx = abs(P.x) - 2.5;                                                                         // rebound places
@@ -166,7 +169,8 @@ const FRAG_COLOR = /* glsl */ `
   vec2 qp = (P - uProjR.xy) / uProjR.zw;
   vec4 proj = vec4(0.0);
   if (qp.x > 0.0 && qp.x < 1.0 && qp.y > 0.0 && qp.y < 1.0) proj = texture2D(uProj, qp);
-  C *= 1.0 - uProjK.y * proj.a;
+  C *= 1.0 - uProjK.y * proj.a * (1.0 - uProjK.z);
+  C = mix(C, proj.rgb / max(1e-3, pow(proj.a, 2.2)), min(1.0, proj.a * 1.15) * uProjK.z);
   // ---- analytic contact shadows (stable: no screen-space noise): under each shoe and a wide one under the body
   float contact = 1.0;
   for (int i = 0; i < 20; i++) if (uFootK[i] > 0.01) {
@@ -178,6 +182,9 @@ const FRAG_COLOR = /* glsl */ `
   float poolD = length((P - uPool.xy) * vec2(1.0, 0.82));
   float pool = mix(uPoolMin, 1.0, 1.0 - smoothstep(uPool.z, uPool.w, poolD));
 `;
+
+/** mean colour of the boards (linear), for the light the floor sends back */
+export const floorColor = (cfg: CourtCfg) => { const w: Wood = typeof cfg.wood === 'string' ? WOODS[cfg.wood] : cfg.wood; return new THREE.Color(w.light).lerp(new THREE.Color(w.dark), 0.5); };
 
 export class Court {
   mesh: THREE.Mesh;
@@ -207,10 +214,11 @@ export class Court {
       uWoodK: {value: new THREE.Vector4(w.tone, w.grain, w.gap, w.rough)},
       uLogoK: {value: new THREE.Vector4(cfg.logo?.center ?? 0, cfg.logo?.key ?? 0, cfg.logo ? cfg.logo.opacity ?? 0.95 : 0, LOGO_ASPECT)},
       uProjR: {value: new THREE.Vector4(FLOOR.x0, FLOOR.y0, FLOOR.x1 - FLOOR.x0, FLOOR.y1 - FLOOR.y0)},
-      uProjK: {value: new THREE.Vector2(cfg.proj?.gain ?? 1.5, cfg.proj?.under ?? 0.72)},
+      uProjK: {value: new THREE.Vector3(cfg.proj?.gain ?? 1.5, cfg.proj?.under ?? 0.72, cfg.proj?.ink ?? 0)},
       uPool: {value: new THREE.Vector4(pool.c[0], pool.c[1], pool.r0, pool.r1)}, uPoolMin: {value: pool.min}, uApronW: {value: cfg.apronW ?? 2.1},
       uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? 0.9 : 0}, uReflM: {value: new THREE.Matrix4()},
       uFoot: {value: Array.from({length: 20}, () => new THREE.Vector4(99, 99, 99, 99))}, uFootK: {value: new Array(20).fill(0)}, uBody: {value: Array.from({length: 10}, () => new THREE.Vector4(99, 99, 0, 1))},
+      uNba: {value: nba ? 1 : 0},
       uRules: {value: nba ? new THREE.Vector2(6.7056, 7.239) : new THREE.Vector2(6.6, 6.75)},
     };
     const m = patch(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.4, metalness: 0}), 'court', (sh) => {
@@ -236,7 +244,7 @@ export class Court {
   }
   outgoingLight *= pool;
   if (uGrid > 0.0) { vec2 gq = abs(fract(P + 0.5) - 0.5); float gl = max(e2aBand(gq.x, 0.007, aX), e2aBand(gq.y, 0.007, aY)); outgoingLight += uLineC * gl * uGrid * (1.0 - outside) * (1.0 - L) * pool; }
-  outgoingLight += proj.rgb * uProjK.x + uLineC * L * uLineGlow * (1.0 - outside);
+  outgoingLight += proj.rgb * uProjK.x * (1.0 - uProjK.z) + uLineC * L * uLineGlow * (1.0 - outside);
   #include <opaque_fragment>`);
       sh.fragmentShader = f;
     });

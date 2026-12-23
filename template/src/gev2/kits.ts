@@ -29,9 +29,16 @@ const finish = (key: string, c: HTMLCanvasElement) => {
   return t;
 };
 const W = 2048, H = 1024;
-/** jersey: UV cylinder, u around (frontU = centre of the chest), v down (1 v = 0.734 m, 1 u = ~1.25 m) */
-export const jerseyTexture = (kit: Kit, num: string, frontU: number) => {
-  const key = `J|${JSON.stringify(kit)}|${num}|${frontU}`;
+/** where things go on the UV cylinder of a jersey: m = metres per v, sx / sy keep the shape of the digits, numbers and word: height (m) and centre v */
+export type JerseyLayout = {m: number; sx: number; sy: number; front: [number, number]; back: [number, number]; word: [number, number]};
+export const LAYOUTS = {
+  v32: {m: 0.734, sx: 1.04, sy: 0.86, front: [0.215, 0.555], back: [0.29, 0.5], word: [0.054, 0.325]},
+  a4: {m: 0.7661, sx: 1, sy: 0.756, front: [0.158, 0.603], back: [0.258, 0.455], word: [0.036, 0.425]},
+} satisfies Record<string, JerseyLayout>;
+/** jersey: UV cylinder, u around (frontU = centre of the chest), v down */
+export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: keyof typeof LAYOUTS = 'v32') => {
+  const Y = LAYOUTS[layout];
+  const key = `J|${JSON.stringify(kit)}|${num}|${frontU}|${layout}`;
   const hit = texCache.get(key);
   if (hit) return hit;
   const c = document.createElement('canvas');
@@ -52,15 +59,14 @@ export const jerseyTexture = (kit: Kit, num: string, frontU: number) => {
     g.lineWidth = 8;
     g.stroke();
   }
-  const sy = 0.86; // px per metre along v / along u: keeps the shape of the digits
   const digits = (u: number, hM: number, cy: number) => {
     g.save();
     g.translate(u * W, cy * H);
-    g.scale(1.04, sy);
+    g.scale(Y.sx, Y.sy);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.lineJoin = 'round';
-    const px = (hM / 0.734) * H / sy / 0.86; // Anton cap height = 0.86 em
+    const px = (hM / Y.m) * H / Y.sy / 0.86; // Anton cap height = 0.86 em
     g.font = `400 ${px}px Anton, Impact, sans-serif`;
     g.lineWidth = px * 0.15;
     g.strokeStyle = kit.trim;
@@ -73,15 +79,15 @@ export const jerseyTexture = (kit: Kit, num: string, frontU: number) => {
     g.restore();
   };
   const back = (frontU + 0.5) % 1;
-  digits(frontU, 0.215, 0.555);
-  digits(back, 0.29, 0.5);
+  digits(frontU, ...(Y.front as [number, number]));
+  digits(back, ...(Y.back as [number, number]));
   if (kit.word) {
     g.save();
-    g.translate(frontU * W, 0.325 * H);
-    g.scale(1.04, sy);
+    g.translate(frontU * W, Y.word[1] * H);
+    g.scale(Y.sx, Y.sy);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.font = '400 88px Anton, Impact, sans-serif';
+    g.font = `400 ${((Y.word[0] / Y.m) * H / Y.sy / 0.86).toFixed(0)}px Anton, Impact, sans-serif`;
     g.fillStyle = kit.number;
     g.letterSpacing = '6px';
     g.fillText(kit.word, 0, 0);

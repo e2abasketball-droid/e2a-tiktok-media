@@ -13,6 +13,7 @@ cp public/players3d/e2a_player_{off,def}_v32_straps.glb "$PUB/players3d/"
 cp -r public/gev2/. "$PUB/gev2/"
 [ -d "${GEV2_ANIM:-/tmp/gev2/anim}" ] && cp "${GEV2_ANIM:-/tmp/gev2/anim}"/*.json "$PUB/gev2/anim/" 2>/dev/null || true
 [ -d "${GEV2_ATHLETES:-/tmp/gev2/athletes}" ] && mkdir -p "$PUB/gev2/athletes" && cp "${GEV2_ATHLETES:-/tmp/gev2/athletes}"/*.{glb,json} "$PUB/gev2/athletes/" 2>/dev/null || true
+[ -d "${GEV2_ATHLETES:-/tmp/gev2/athletes}/tex" ] && cp -r "${GEV2_ATHLETES:-/tmp/gev2/athletes}/tex" "$PUB/gev2/athletes/" || true
 for d in "$@"; do cp -r "public/$d" "$PUB/$d"; done
 node --input-type=module -e "
 import {bundle} from '@remotion/bundler';

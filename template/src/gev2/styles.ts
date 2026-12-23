@@ -28,7 +28,7 @@ export const STYLES = {
     court: {wood: 'charcoal', line: '#E9EDF5', key: '#0C2B4C', apron: '#081E38', circle: '#0C2B4C', surround: '#04070E', logo: {center: 2.9}, word: 'E2A BASKETBALL', wordColor: GOLD, reflect: 1.3, proj: {gain: 1.7, under: 0.6}}},
   /** E: performance laboratory, high key */
   whiteLab: {name: 'White Performance Lab', arena: 'whiteLab', light: 'whiteLab', grade: 'whiteLab', kits: {O: 'navy', X: 'gold'}, palette: {...PALETTE, attack: '#0F2E6B', defence: '#C58A12', space: '#2F6FD6', pass: '#0B1C3D', ink: '#0B1C3D'},
-    court: {wood: 'whiteLab', line: '#0B1C3D', key: '#9DB0CB', apron: '#C9A24D', circle: '#9DB0CB', surround: '#CDD3DC', apronW: 0.5, logo: {center: 2.9}, reflect: 1.1, proj: {gain: 0.55, under: 0.82}}},
+    court: {wood: 'whiteLab', line: '#0B1C3D', key: '#9DB0CB', apron: '#C9A24D', circle: '#9DB0CB', surround: '#CDD3DC', apronW: 0.5, logo: {center: 2.9}, reflect: 1.1, proj: {gain: 0.55, under: 0.82, ink: 0.92}}},
   /** F: live-production clarity: even light, saturated floor, bright boards */
   hybridBroadcast: {name: 'Hybrid Broadcast', dof: {aperture: 0.05, range: 8}, arena: 'proArena', light: 'arenaBroadcast', grade: 'broadcast', kits: {O: 'navy', X: 'white'}, palette: {...PALETTE, attack: '#FFC53D', defence: '#7FD0FF'},
     court: {wood: 'honeyMaple', line: '#FFFFFF', key: '#0B3F6C', apron: '#0B3F6C', circle: '#0B3F6C', surround: '#111A2E', logo: {center: 2.9}, word: 'E2A BASKETBALL', wordColor: '#FFFFFF', proj: {gain: 1.6, under: 0.75}}},
