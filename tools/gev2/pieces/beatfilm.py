@@ -206,9 +206,10 @@ class Look:
 
 
 def blend(a, b, b0, b1, bpm=126):
-    """camera a until film beat b0, camera b from beat b1, a soft hand-over between them (one move, no cut)"""
+    """camera a until film beat b0, camera b from beat b1, a soft hand-over between them (one move, no cut); a and b can be blends themselves"""
     def cam(S, sec, t_of):
-        A, B, out = a.solve(S, sec, t_of), b.solve(S, sec, t_of), []
+        A, B = (q.solve(S, sec, t_of) if isinstance(q, Look) else q(S, sec, t_of) for q in (a, b))
+        out = []
         for s, p, q in zip(sec, A, B):
             u = min(1.0, max(0.0, (s * bpm / 60 - b0) / (b1 - b0)))
             u = u * u * u * (u * (6 * u - 15) + 10)

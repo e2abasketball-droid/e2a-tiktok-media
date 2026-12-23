@@ -49,10 +49,11 @@ F = Film(bpm=126, music=('music/cinematic/cine-10.mp3', FORM), tail=1.3)
 def opening():
     dark = {'key': 0.0, 'hall': 0.03}
     # until the lights: the two outlines; afterwards the camera goes with the ball handler, who uses the screen
-    turn = [(0, 57), (0.727, 54), (1, 31)]
+    turn = [(0, 57), (0.62, 54), (1, 36)]
     a = Look(['O1:core', 'X1:core'], yaw=turn, pitch=87, fov=38, tall=0.46, wide=0.74, at=(0.5, 0.66), calm=0.9, push=(1.2, 0.94), low=0.16)
     b = Look(['O1:core', 'O5:core'], yaw=turn, pitch=87, fov=38, tall=0.52, wide=0.80, at=(0.5, 0.58), calm=0.9, low=0.16)
-    follow = blend(a, b, 7.8, 10.2)
+    c = Look(['O1:core', 'X5:core'], yaw=turn, pitch=87, fov=38, tall=0.50, wide=0.78, at=(0.5, 0.57), calm=0.7, low=0.16)
+    follow = blend(blend(a, b, 7.8, 9.4), c, 8.4, 11.6)         # him and his man, the screen, him and the next defender
     F.shot('dark', 0, 11, play='gev2-spain', time=[(0, 0.62), (7, 1.42), (8, 1.66), (11, 3.05)],
            cam=follow,
            style='signatureV2',
