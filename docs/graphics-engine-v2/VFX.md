@@ -5,7 +5,7 @@ the exact moment. Every number on screen is measured on the drawn bodies or read
 
 | file | what it does |
 |---|---|
-| `vfx/catalogue.ts` | the 24 effects as data (purpose, moment, event, colour role, timing) and how an event becomes items |
+| `vfx/catalogue.ts` | the 26 effects as data (purpose, moment, event, colour role, timing) and how an event becomes items |
 | `vfx/painters.ts` | the effects on the floor (canvas in court metres, part of the wood: players hide them, the floor mirrors them) |
 | `vfx/air.ts` | ball trail, shot arc, passing arc, column of light |
 | `vfx/calm.ts` | Freeze & Explain / spot: everything that does not matter gets darker and less colourful (one uniform per material, no render pass) |
@@ -40,12 +40,14 @@ camera for proofs (gev2-spain, judged by `gev2-cam.mts check`: 15.8 frame height
 | `laneReveal` | nobody between a player and the rim | drive, roll, cut | `open_lane` | id, to | attack | 0.36 / 0.6 s |
 | `screenImpact` | the screen hits: wall of light at the contact and how long he is held | at the contact, never before | `screen_impact` | screener, defender, at, t, held | attack | 0.22 / 0.7 s |
 | `helpCommit` | a defender leaves his man for the ball: his man lights up | the first step of the helper | `help_commit`, `switch` | d, man, t0, t1 | defence | 0.36 / 0.9 s |
-| `rotationChain` | who rotates, in which order | after the first help, frozen or in slow motion | `rotation` | links, steps | defence | 0.36 / 1.2 s |
+| `rotationChain` | who rotates, in which order | after the first help, frozen or in slow motion | `rotation` | links, steps, ends, size, passes | defence | 0.36 / 1.2 s |
 | `doubleTeam` | two on the ball, and who is free behind them | trap, two at the rim | `double_team` | id, d, open | defence | 0.36 / 0.9 s |
 | `mismatch` | big on small (or small on big) after a switch | post up, isolation after a switch | `mismatch` | small, big | attack | 0.36 / 0.9 s |
 | `weakSide` | the side the defence has left | before a skip pass, after a help | `weak_side_focus` | sign, ids | space | 0.45 / 0.9 s |
 | `emptyCorner` | nobody in the corner: room for a drive or a cut | side pick and roll, baseline drive | `empty_corner` | at, corner | space | 0.36 / 0.9 s |
 | `closeoutDistance` | how many metres the defender has to run, live | at the catch | `closeout` | d, o, number | defence | 0.36 / 0.9 s |
+| `chase` | one rotation the way a coach counts it: order number on the defender, the way he has run, the metres that are still missing (live); `room` adds the disc below | every pass after a help, slow motion | `closeout` | d, o, from, n, size, side, u, room, tail, open | defence | 0.36 / 0.9 s |
+| `room` | how much floor he has: nobody of the defence is inside the disc, it shrinks while they arrive | after a help, at the catch | `open_shooter` | id, by | attack | 0.6 / 0.9 s |
 | `spacingGrid` | distances between the five attackers | first picture of a play, frozen (frozen) | by hand | ids, numbers | space | 0.5 / 1.2 s |
 | `advantagePulse` | the first defender is beaten: the wedge between him and the line to the rim | the moment he is past the hip | `advantage` | a, d | attack | 0.36 / 0.7 s |
 | `openShooter` | he is open, and for how long | at the catch | `open_shooter`, `contested_catch` | id | attack | 0.36 / 0.7 s |
@@ -87,6 +89,9 @@ Every effect says which floor keeps its light (`light` in the catalogue: the lan
 cheapest of a ring of candidates over seven moments of its life: never over a face or the ball, rather not on the shirt of somebody else (it looks like his name), inside x 56-1024, y 250-1500 of 1080 x 1920, away from other words. If no
 place is free the browser prints `gev2 label "X": n overlaps ...` (look for it in the render log).
 Numbers and words painted on the wood (`4.5 M`, `0.4 S`, the chain) have their size in metres and grow with the distance of the camera: also never under 34 px (`cap` in `floorLayer.ts`).
+A painter also knows how far a floor point is from the side of the picture (`c.across(p)`, -1 to 1): the words of the chain turn inwards at the edge. The seconds of `contestClock` stand below the ring or `side`
+degrees round it, clear of the ring at every size; a generator can look for the free place with the same formula and the real camera (`seconds`, `figure`, `quiet` in `tools/gev2/pieces/tactical.py`:
+no body in front, right limit 88 % in the lower half because of the app buttons).
 
 ## 6. The director's rules (all tested)
 1. One idea at a time; at most `max` overlays (the idea and the ring of the man with the ball).
@@ -132,9 +137,11 @@ Numbers and words painted on the wood (`4.5 M`, `0.4 S`, the chain) have their s
 - The lesson read from the play by default: gev2-spain told two screens and skipped the advantage. Default is now the general chain; a lesson is asked for by name (or `auto`).
 
 ## 11. Known weak points
-- `breakdownChain`: from a far camera the words grow to 34 px; two steps closer than about 2.5 m then write over each other and a step near the edge loses its last letters. Next step: a place for
-  each word with `place.ts`, or numbers on the floor and the words in the title. The director does not choose this effect.
-- Decisions from corner to corner do not fit 9:16 (gev2-iso, gev2-rotation: one option outside the picture, the chosen one inside); in gev2-zone23 the players get small.
+- `breakdownChain`: words now look for their own place beside the number (`wordSpots` in `place.ts`: no number, no other word, no body in front, few lines under them, inside
+  the picture; tested with four causes two metres apart in three camera directions and with a step at the edge). A step whose number itself is outside the picture stays lost: the camera has to hold it. The
+  director does not choose this effect.
+- Decisions from corner to corner do not fit 9:16 from half court (gev2-rotation: the four players that matter 9-11 % of the picture height, from the weak side 16-20 %). What works: stop the time, travel round to the weak side while nothing
+  moves, and look back along the pass: the open man stands large in front, the rim stays in the picture (`tools/gev2/pieces/tactical.py`).
 - No finished play has a `mismatch` event yet: the book shows the longest moment in which a guard has a big in front of him.
 - A word keeps one place for its whole life; what cannot be avoided is only logged. The thin line to its player looks loose when the word stands far to the side.
 - White floors: the chosen option, the arc and the numbers have less contrast than on wood and dark floors.

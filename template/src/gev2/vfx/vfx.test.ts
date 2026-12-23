@@ -10,9 +10,9 @@ import type {Anim} from '../anim';
 import type {Intel} from '../intel';
 import {effect, EFFECTS, effectFor, optionName, optionsOf, rotationLinks} from './catalogue.ts';
 import {choose, countAt, direct, holders, keysOf, lessonOf, LESSONS} from './director.ts';
-import {arm, contest, cut, groundAt, hull, lengthOf, markOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
+import {acrossOf, arm, contest, cut, groundAt, hull, lengthOf, markOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
 import type {V2} from './geom.ts';
-import {placeLabel, SAFE} from './place.ts';
+import {placeLabel, quietSpot, SAFE, wordSpots} from './place.ts';
 import {clipAt, freezeMap, playAt} from './time.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), plays = path.resolve(here, '../../../tactical/plays');
@@ -214,6 +214,32 @@ test('words: never over a face or the ball, inside the safe area', () => {
   const two = placeLabel([{x: 540, y: 800, fx: 540, fy: 1100, avoid: [], taken: [[400, 690, 680, 780]]}], 200, 70);
   const y = 800 + two.dy, x = 540 + two.dx;
   assert.ok(two.at === 'feet' || x + 100 < 400 || x - 100 > 680 || y + 35 < 690 || y - 35 > 780);
+});
+
+test('floor: number and words find a free place: no node, no other word, no body under them', () => {
+  // four causes two metres apart (the old chain wrote every word to the right of its number, over the next number)
+  const N: V2[] = [[-1.4, 3.7], [-0.5, 2.4], [1.3, 2.6], [3.2, 2.9]], W = ['BEATEN', 'HELP', 'ROTATE', 'OPEN'];
+  for (const yaw of [0, 60, -75]) {
+    const r = (yaw * Math.PI) / 180, dn: V2 = [-Math.sin(r), Math.cos(r)], rt: V2 = [-dn[1], dn[0]], S = wordSpots(N, W, 0.4, rt, dn).map((q) => q!), U = N.map((p): V2 => [p[0] * rt[0] + p[1] * rt[1], p[0] * dn[0] + p[1] * dn[1]]);
+    S.forEach((a, i) => {
+      S.slice(i + 1).forEach((b) => assert.ok(a.box[2] <= b.box[0] + 1e-6 || b.box[2] <= a.box[0] + 1e-6 || a.box[3] <= b.box[1] + 1e-6 || b.box[3] <= a.box[1] + 1e-6, `yaw ${yaw}: words overlap`));
+      U.forEach((q, j) => assert.ok(q[0] + 0.3 <= a.box[0] || q[0] - 0.3 >= a.box[2] || q[1] + 0.3 <= a.box[1] || q[1] - 0.3 >= a.box[3], `yaw ${yaw}: ${W[i]} lies on number ${j + 1}`));
+      assert.ok(Math.hypot((a.box[0] + a.box[2]) / 2 - U[i][0], (a.box[1] + a.box[3]) / 2 - U[i][1]) < 2.1, 'word beside its own number');
+    });
+  }
+  // a camera so near that the last step stands at the edge of the picture: its word turns inwards, no letter is lost
+  const across = acrossOf([0, 11, 5], [0, 2.6, 1], 34);
+  assert.ok(across([-1, 2.6]) > 0.2 && across([1, 2.6]) < -0.2 && Math.abs(across([0, 2.6])) < 1e-9, 'x < 0 is on the right, seen from half court');
+  for (const edge of [-1, 1]) {
+    const S = wordSpots([[0, 3.2], [edge * 1.45, 2.6]], ['HELP', 'ROTATE'], 0.3, [-1, 0], [0, 1], 0.36, [], across).map((q) => q!), at = (q: number, y: number) => Math.abs(across([-q, y]));
+    for (const w of S) assert.ok(at(w.box[0], (w.box[1] + w.box[3]) / 2) < 0.97 && at(w.box[2], (w.box[1] + w.box[3]) / 2) < 0.97, `word leaves the picture at ${edge}`);
+    const wild = wordSpots([[0, 3.2], [edge * 1.45, 2.6]], ['HELP', 'ROTATE'], 0.3, [-1, 0], [0, 1], 0.36, [])[1]!;
+    if (edge < 0) assert.ok(at(wild.box[2], 2.6) > 0.97, 'the case is a real one');
+  }
+  const B: V2[] = [[4.7, 4.8], [5.75, 5.6], [5.8, 1.8], [6.85, 1.35]], line: V2[][] = [[[-0.5, 2.4], [4.7, 4.8]]], q = quietSpot(B[0], 0.4, B, line);
+  assert.ok(Math.min(...B.map((b) => Math.hypot(b[0] - q[0], b[1] - q[1]))) > 0.75, 'number on a body');
+  assert.ok(Math.hypot(q[0] - B[0][0], q[1] - B[0][1]) < 1.45 && Math.abs(q[0]) < 7.3, 'number too far away');
+  assert.deepEqual(quietSpot(B[0], 0.4, B, line), q);
 });
 
 test('time: freeze holds, slow-down before, ramp back; same curve as World.ts', () => {

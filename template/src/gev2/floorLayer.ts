@@ -12,13 +12,13 @@ import {routeOf} from '../tactical/play.ts';
 import type {Anim} from './anim';
 import {ballAt, hipsAt} from './anim';
 import {clamp01, smooth} from './shader';
-import {groundAt, markOf} from './vfx/geom';
+import {acrossOf, groundAt, markOf} from './vfx/geom';
 
 export type V2 = [number, number];
 export const C = {gold: '#F2C14E', goldDeep: '#C9A24D', ice: '#BFE0FF', white: '#FFFFFF', navy: '#0B1C3D', red: '#FF3B3B'};
 export type Palette = {attack: string; defence: string; space: string; pass: string; error: string; ink: string};
 export const PALETTE: Palette = {attack: C.gold, defence: C.ice, space: C.white, pass: '#FFF3D0', error: C.red, ink: '#FFFFFF'};
-export type FloorCtx = {t: number; clip: number; play?: Play; anim: Anim; k: number; since: number; /** seconds until the item ends */ left: number; pal: Palette; yaw: number; /** metres of cap height that give 34 px on a 1080 x 1920 picture at a floor point (0 without a camera) */ cap: (p: V2) => number; /** 0 = light on the floor, 1 = paint (light floors) */ ink: number;
+export type FloorCtx = {t: number; clip: number; play?: Play; anim: Anim; k: number; since: number; /** seconds until the item ends */ left: number; pal: Palette; yaw: number; /** metres of cap height that give 34 px on a 1080 x 1920 picture at a floor point (0 without a camera) */ cap: (p: V2) => number; /** where a floor point stands in a 1080 x 1920 picture, sideways: -1 = left edge, 1 = right edge (0 without a camera) */ across: (p: V2) => number; /** 0 = light on the floor, 1 = paint (light floors) */ ink: number;
   player: (id: string, dt?: number) => V2; /** steady ground point under the DRAWN body (feet and hips, smoothed over +-0.3 s) */ foot: (id: string, dt?: number) => V2; ball: () => [number, number, number]; mark: (m: string | number) => number};
 export type FloorPainter = (g: CanvasRenderingContext2D, c: FloorCtx, args: any) => void;
 export type FloorItem = {painter: string; args?: any; /** name of the idea it belongs to (director) */ beat?: string; t0?: number | string; t1?: number | string; in?: number; out?: number;
@@ -270,11 +270,12 @@ registerPainter('screen', (g, c, a) => {
 });
 registerPainter('label', (g, c, a) => { const [x, y] = arg(c, a.at); label(g, a.text, x + (a.dx ?? 0), y + (a.dy ?? 0), a.size ?? 0.5, {color: a.color ?? c.pal.ink, yaw: a.yaw ?? c.yaw, align: a.align}); });
 
-export const makeCtx = ({ink = 0, cam, ...o}: {t: number; clip: number; play?: Play; anim: Anim; pal: Palette; yaw: number; ink?: number; cam?: {pos: number[]; fov: number}}): Omit<FloorCtx, 'k' | 'since' | 'left'> => ({
+export const makeCtx = ({ink = 0, cam, ...o}: {t: number; clip: number; play?: Play; anim: Anim; pal: Palette; yaw: number; ink?: number; cam?: {pos: number[]; fov: number; target?: number[]}}): Omit<FloorCtx, 'k' | 'since' | 'left'> => ({
   ...o,
   ink,
   // text lies on the floor: its height shrinks with the distance and with the flat angle; not more than 0.85 m, a low camera would fill the court with it
   cap: (p) => { if (!cam) return 0; const [x, y, z] = cam.pos, d2 = (x - p[0]) ** 2 + (y - p[1]) ** 2 + z * z; return Math.min(0.85, (34 * d2 * Math.tan((cam.fov * Math.PI) / 360)) / (960 * Math.max(0.5, z))); },
+  across: cam?.target ? acrossOf(cam.pos, cam.target, cam.fov) : () => 0,
   foot: (id, dt = 0) => groundAt(o.anim, id, o.t + dt),
   player: (id, dt = 0) => { const h = hipsAt(o.anim, id, o.t + dt); return [h[0], h[1]]; },
   ball: () => ballAt(o.anim, o.t),

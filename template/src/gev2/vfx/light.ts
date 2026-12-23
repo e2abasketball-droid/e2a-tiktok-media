@@ -126,7 +126,7 @@ export const floorText = (g: G, text: string, x: number, y: number, size: number
   g.textBaseline = 'middle';
   g.lineJoin = 'round';
   const A = g.globalAlpha;
-  if (ink < 0.5) for (const [w, a] of [[70, 0.03], [58, 0.05], [46, 0.07], [34, 0.1], [22, 0.14], [12, 0.2]]) { g.lineWidth = w; g.globalAlpha = A * a; g.strokeStyle = '#000000'; g.strokeText(text, 0, 4); }
+  if (ink < 0.5) for (const [w, a] of [[70, 0.05], [58, 0.08], [46, 0.11], [34, 0.16], [24, 0.3], [15, 0.75]]) { g.lineWidth = w; g.globalAlpha = A * a; g.strokeStyle = '#000000'; g.strokeText(text, 0, 4); }
   g.globalAlpha = A;
   g.fillStyle = color;
   g.fillText(text, 0, 4);

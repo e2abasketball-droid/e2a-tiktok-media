@@ -5,7 +5,8 @@ import type {FloorCtx, Palette} from '../floorLayer';
 import {registerPainter} from '../floorLayer';
 import type {V2} from './geom';
 import {area, bow, centre, clamp, contest, cut, dist, easeLock, easeOut, groundPath, HOOP, hull, lengthOf, lerp2, mix, pairs, passWindow, smooth, speedAt, team, TIMING, toLine} from './geom';
-import {arc, badge, beam, blend, blob, broken, edges, floorText, head, poly, pool, wash} from './light';
+import {arc, badge, beam, blend, blob, broken, edges, floorText, head, poly, pool, tint, wash} from './light';
+import {quietSpot, wordSpots} from './place';
 
 type G = CanvasRenderingContext2D;
 export type Role = keyof Palette;
@@ -153,14 +154,23 @@ registerPainter('helpCommit', (g, c, a) => {
   // his own way to the ball
   if (a.t0 !== undefined) { const t0 = c.mark(a.t0); if (c.t > t0 + 0.1) run(g, c, groundPath(c.anim, a.d, t0, Math.min(c.t + 0.12, c.mark(a.t1 ?? 1e9))), 1, {color: ice, w: 0.045, a: 0.55, lo: 0.1, arrow: false}); }
 });
-/** {links: [{id, from, to}], steps?}: way of every defender who rotates, numbered in the order they leave; steps = one after the other while frozen */
+/** {links: [{id, from, to}], steps?, ends?, size?, passes?: [[from, to]]}: way of every defender who rotates, numbered in the order they leave; steps = one after the other
+ *  while frozen. ends = the number stands where he ARRIVES, on the free side of the bodies (the recap). passes = the ball's way over it, last, in gold */
 registerPainter('rotationChain', (g, c, a) => {
-  (a.links as {id: string; from: number | string; to: number | string}[]).forEach((l, i) => {
-    const t0 = c.mark(l.from), t1 = c.mark(l.to), s = a.steps ? clamp((c.since - i * (a.step ?? TIMING.step)) / D) : clamp((c.t + 0.2 - t0) / Math.max(0.2, t1 - t0)), color = col(c, a, 'defence');
+  const L = a.links as {id: string; from: number | string; to: number | string}[], st = a.step ?? TIMING.step, ice = col(c, a, 'defence'), W = L.map((l) => groundPath(c.anim, l.id, c.mark(l.from), c.mark(l.to))), r = a.size ?? 0.27;
+  const all = a.ends ? Object.keys(c.anim.players).map((i) => c.foot(i)) : [], spots: V2[] = [];
+  if (a.ends) W.forEach((p) => spots.push(quietSpot(p[p.length - 1], r, all, W, spots, r + 0.62)));
+  L.forEach((l, i) => {
+    const t0 = c.mark(l.from), t1 = c.mark(l.to), s = a.steps ? clamp((c.since - i * st) / D) : clamp((c.t + 0.2 - t0) / Math.max(0.2, t1 - t0)), q = a.ends ? spots[i] : W[i][0];
     if (s <= 0) return;
-    const p = groundPath(c.anim, l.id, t0, t1);
-    run(g, c, p, a.steps ? easeOut(s) : s, {color, w: 0.06, lo: 0.4});
-    badge(g, String(i + 1), p[0][0], p[0][1], 0.27 * easeLock(clamp(s * 3)), color, c.yaw, c.ink);
+    run(g, c, W[i], a.steps ? easeOut(s) : s, {color: ice, w: a.ends ? 0.085 : 0.06, lo: a.ends ? 0.55 : 0.4});
+    badge(g, String(i + 1), q[0], q[1], r * easeLock(clamp((a.ends ? s - 0.35 : s) * 3)), ice, c.yaw, c.ink);
+  });
+  ((a.passes ?? []) as [any, any][]).forEach(([p, q], i) => {
+    const s = clamp((c.since - L.length * st - i * st * 0.5) / D), A = pt(c, p), B = pt(c, q), d = dist(A, B);
+    if (s <= 0 || d < 1.4) return;
+    run(g, c, cut(bow(A, B, 0.06), 0.55, d - 0.55), easeOut(s), {color: c.pal.attack, w: 0.06, lo: 0.5, dash: [0.26, 0.2]});
+    if (i === a.passes.length - 1) mark(g, c, q, 'open', clamp((c.since - L.length * st - i * st * 0.5 - 0.2) / 0.4), {r: 0.62});
   });
 });
 /** {id, d: [ids], open?}: two arms close around the ball; the line shows the man they left */
@@ -218,6 +228,51 @@ registerPainter('closeoutDistance', (g, c, a) => {
   const rt = right(c), s = n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1, m = add(P(mix(r1, r0, 0.5)), n, s * (0.42 + 0.35 * Math.abs(n[0] * rt[0] + n[1] * rt[1])));
   if (a.number !== false && c.since > 0.15) floorWord(g, c, `${L.toFixed(1)} M`, m[0], m[1], a.size ?? 0.38, c.pal.ink, c.yaw, c.ink);
 });
+/** floor round a player that belongs to him: a disc as wide as the way of the nearest defender, cut by the lines of the court, one thin ring per metre. The defender
+ *  stands on its edge and pushes it in */
+const disc = (g: G, c: FloorCtx, o: V2, r: number, color: string, on: number) => {
+  const R = r * easeOut(on);
+  if (R < 0.45) return;
+  const A = g.globalAlpha, k = smooth(0.45, 1.1, r);
+  g.save();
+  g.globalAlpha = A * k;
+  g.beginPath();
+  g.rect(-7.5, 0, 15, 14);
+  g.clip();
+  const gr = (h: string, a: number, b: number) => { const q = g.createRadialGradient(o[0], o[1], R * 0.2, o[0], o[1], R); q.addColorStop(0, tint(h, a)); q.addColorStop(0.7, tint(h, mix(a, b, 0.45))); q.addColorStop(1, tint(h, b)); return q; };
+  if (c.ink < 0.5) { g.fillStyle = gr('#000000', 0.12, 0.3); g.fill(arc(o[0], o[1], R)); }
+  g.fillStyle = gr(color, 0.2, 0.5);
+  g.fill(arc(o[0], o[1], R));
+  for (let m = 1; m < R - 0.25; m++) beam(g, arc(o[0], o[1], m), {color, w: 0.013, a: 0.4, glow: 0.2, under: 0}, c.ink);
+  beam(g, arc(o[0], o[1], R), {color, w: 0.05, a: 0.95}, c.ink);
+  g.restore();
+};
+/** {id, by?}: how much floor he has: nobody of the defence (or not the named defender) is inside the disc; live */
+registerPainter('room', (g, c, a) => {
+  const o = c.foot(a.id), L = a.by ? dist(c.foot(a.by), o) : Math.min(...others(c, 'X').map((q) => dist(q.p, o)));
+  disc(g, c, o, L - 0.5, col(c, a, 'attack'), c.since / (a.draw ?? 0.6));
+});
+/** {d, o, from, n?, size?, tail?, number?, room?, side?: 1 | -1 = right or left of the way as the camera sees it, u?: place along the way from the receiver, 0..1, open?: false = no ring
+ *  at the receiver, 'still' = it is there already}: ONE rotation as a coach counts it. The order number runs with the defender, behind him lies the way he has run, in front of
+ *  him one bar per metre that is still missing, and the metres, live. The bars lie still on the wood (a ruler from the receiver): he eats them up. room = the disc of the
+ *  floor that belongs to the receiver shrinks with it. {d, o} without n = a plain distance with strong bars */
+registerPainter('chase', (g, c, a) => {
+  const d = c.foot(a.d), o = c.foot(a.o), L = dist(d, o), th = ang(d, o), on = easeOut(c.since / D), ice = col(c, a, 'defence'), rt = right(c), dn = down(c), size = a.size ?? 0.5;
+  const P = (r: number): V2 => [o[0] - Math.cos(th) * r, o[1] - Math.sin(th) * r], r0 = 0.66, r1 = L - 0.62, w = a.w ?? 0.1;
+  if (a.room) disc(g, c, o, L - 0.5, c.pal.attack, a.room === 'still' ? 1 : c.since / 0.6);
+  if (a.from !== undefined) { const p = groundPath(c.anim, a.d, Math.max(c.mark(a.from), c.t - (a.tail ?? 1.4)), Math.max(c.mark(a.from) + 0.02, c.t)); if (lengthOf(p) > 0.5) beam(g, poly(p), {color: ice, w: 0.045, a: 0.5 * on, fade: {a: p[0], b: p[p.length - 1], lo: 0.05}}, c.ink); }
+  if (a.open !== false) mark(g, c, a.o, 'open', a.open === 'still' ? 1 : on);
+  mark(g, c, a.d, 'helper', on);
+  let n: V2 = [-Math.sin(th), Math.cos(th)];
+  if ((n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1) !== (a.side ?? 1)) n = [-n[0], -n[1]];
+  const near = smooth(1.35, 1.75, L), A = g.globalAlpha, wide = Math.abs(n[0] * rt[0] + n[1] * rt[1]);
+  g.globalAlpha = A * near;
+  for (let k = 0; k < 9; k++) { const x0 = Math.max(r0, k + 0.07), x1 = Math.min(r1, k + 0.93), u = clamp(on * (r1 + 1) - k); if (x1 - x0 > 0.06 && u > 0) beam(g, edges([P(x0), P(mix(x0, x1, u))], false), {color: ice, w, cap: 'butt'}, c.ink); }
+  if (a.number !== false && c.since > 0.12) { const m = add(P(mix(r0, Math.max(r0, r1), a.u ?? 0.5)), n, size * 0.62 + 0.2 + size * 0.85 * wide); floorWord(g, c, `${L.toFixed(1)} M`, m[0], m[1], size, c.pal.ink, c.yaw, c.ink); }
+  g.globalAlpha = A;
+  // the order number: behind him seen from the receiver, but on the side of the camera, so that neither his body nor the bars cover it
+  if (a.n) { const v: V2 = [-Math.cos(th) + 0.8 * dn[0], -Math.sin(th) + 0.8 * dn[1]], l = Math.hypot(v[0], v[1]), q = l > 0.35 ? add(d, [v[0] / l, v[1] / l], 0.98) : add(d, rt, -0.98 * (a.side ?? 1)); badge(g, String(a.n), q[0], q[1], (a.r ?? 0.34) * easeLock(clamp(c.since / 0.3)), ice, c.yaw, c.ink); }
+});
 /** {ids?, numbers?}: hull and distances of the attackers */
 registerPainter('spacingGrid', (g, c, a) => {
   const ids = (a.ids ?? Object.keys(c.anim.players).filter((i) => team(i) === 'O')) as string[], P = ids.map((i) => c.foot(i)), H = hull(P), m = centre(H), on = easeOut(c.since / 0.5), color = col(c, a, 'space');
@@ -270,7 +325,8 @@ registerPainter('contestClock', (g, c, a) => {
   pool(g, p[0], p[1], 1.35, color, 0.45);
   beam(g, arc(p[0], p[1], r), {color: c.pal.space, w: 0.02, a: 0.5, glow: 0.4}, c.ink);
   if (f > 0.02) beam(g, arc(p[0], p[1], r, a0, a0 + Math.PI * 2 * f * on), {color, w: 0.1}, c.ink);
-  if (a.number !== false && c.since > 0.15) { const z = ((a.side ?? 0) * Math.PI) / 180, m = add(add(p, down(c), 1.12 * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))), right(c), 1.3 * Math.sin(z)); floorWord(g, c, `${s.toFixed(1)} S`, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink); }
+  // the seconds stand below the ring; side = degrees round it (90 = right, -90 = left), clear of the ring at every size
+  if (a.number !== false && c.since > 0.15) { const z = ((a.side ?? 0) * Math.PI) / 180, h = a.size ?? 0.4, m = add(add(p, down(c), (0.92 + h / 2) * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))), right(c), (0.8 + 1.25 * h) * Math.sin(z)); floorWord(g, c, `${s.toFixed(1)} S`, m[0], m[1], h, c.pal.ink, c.yaw, c.ink); }
 });
 /** {att: [ids], def: [ids]}: who can take whom; the attacker nobody can take lights up */
 registerPainter('superiority', (g, c, a) => {
@@ -287,13 +343,15 @@ registerPainter('superiority', (g, c, a) => {
 /** {steps: [{at, word?}], step?}: numbered nodes joined by a line, in the order things happened; nodes are where they happened */
 registerPainter('breakdownChain', (g, c, a) => {
   const S = a.steps as {at: V2; word?: string}[], st = a.step ?? TIMING.step, gold = c.pal.attack;
+  // words as large as they are drawn (never under 34 px on the screen), every one beside its number and away from the other words and lines
+  const size = Math.max(a.size ?? 0.4, ...S.map((q) => c.cap(q.at))), W = wordSpots(S.map((q) => q.at), S.map((q) => q.word), size, right(c), down(c), 0.36, Object.keys(c.anim.players).map((i) => c.foot(i)), c.across);
   S.forEach((s, i) => {
     const u = clamp((c.since - i * st) / D);
     if (u <= 0) return;
     if (i) { const p = S[i - 1].at, L = dist(p, s.at); if (L > 0.75) run(g, c, cut(bow(p, s.at, 0.1), 0.34, L - 0.3), easeOut(u), {color: gold, w: 0.045, lo: 0.4}); }
     const last = i === S.length - 1, k = easeLock(clamp((c.since - i * st - (i ? 0.16 : 0)) / 0.3));
     if (k > 0.01) badge(g, String(i + 1), s.at[0], s.at[1], (last ? 0.36 : 0.29) * k, last ? gold : c.pal.space, c.yaw, c.ink);
-    if (k > 0.5 && s.word) { const m = add(add(s.at, right(c), 0.5), down(c), 0.02); floorWord(g, c, s.word, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink, 'left'); }
+    if (k > 0.5 && W[i]) floorWord(g, c, s.word!, W[i]!.at[0], W[i]!.at[1], size, c.pal.ink, c.yaw, c.ink, W[i]!.align);
     if (last && u >= 1) { const v = ((c.since - i * st) % 1.2) / 1.2; beam(g, arc(s.at[0], s.at[1], 0.4 + 0.6 * easeOut(v)), {color: gold, w: 0.03, a: (1 - v) ** 1.5}, c.ink); }
   });
 });

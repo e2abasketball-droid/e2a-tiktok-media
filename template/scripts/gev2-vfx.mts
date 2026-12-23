@@ -33,7 +33,7 @@ const AGE: Record<string, number> = {screenImpact: 0.34, decisionTree: 2.75, bre
 /** metres around the points that have to be in the picture (default 1): words that stand beside them, the far man of a pass */
 const WIDE: Record<string, number> = {breakdownChain: 2.2, passWindow: 1.6, decisionTree: 1.6};
 /** play where the event behind an effect is clearest */
-const HOME: Record<string, string> = {weakSide: 'gev2-hammer', emptyCorner: 'gev2-hammer', closeoutDistance: 'gev2-hammer', superiority: 'gev2-zone23', breakdownChain: 'gev2-hammer', rotationChain: 'gev2-rotation', openShooter: 'gev2-rotation', passWindow: 'gev2-hammer', route: 'gev2-hammer', shotArc: 'gev2-hammer'};
+const HOME: Record<string, string> = {weakSide: 'gev2-hammer', emptyCorner: 'gev2-hammer', closeoutDistance: 'gev2-hammer', superiority: 'gev2-zone23', breakdownChain: 'gev2-hammer', rotationChain: 'gev2-rotation', chase: 'gev2-rotation', room: 'gev2-rotation', openShooter: 'gev2-rotation', passWindow: 'gev2-hammer', route: 'gev2-hammer', shotArc: 'gev2-hammer'};
 
 const atlas = (p: string, names?: string[], style = styles[0]) => {
   const {play, intel} = load(p), at = where(play), marks = play.marks as Record<string, number>, first = play.ball.find((b: any) => b.type === 'pass'), shot = play.ball.find((b: any) => b.type === 'shot' || b.type === 'layup');
@@ -57,7 +57,7 @@ const atlas = (p: string, names?: string[], style = styles[0]) => {
   const roll = (Object.entries(marks).find(([k]) => k === 'roll.start') ?? ['', 1])[1], hero = opt('hero') ?? (marks['drift.start'] ? 'O2' : 'O5'), cut = marks['drift.start'] ? marks['drift.start'] + 0.15 : roll;
   const hand: Record<string, () => any> = {playerRing: () => own(['O1'], 0.6, 1.6, {state: 'handler'}), spot: () => own(['O1', 'O5'], 2.0, 3), route: () => own([hero], cut, cut + 1.4), ghostRoute: () => own([hero], cut, cut + 1.7), spacingGrid: () => own(['O1', 'O2', 'O3', 'O4', 'O5'], 0.4, 1.4),
     shotArc: () => own([], 0, 9), ballTrail: () => (first ? own([], 0, 9) : null), rotationChain: () => best('rotationChain') ?? own(['X3'], 0, 9), mismatch: () => best('mismatch') ?? sizes()};
-  const when: Record<string, (e: any) => number> = {route: (e) => e.t1 - 0.35, shotArc: () => shot.t1 - 0.12, ballTrail: () => (first.t0 + first.t1) / 2 + 0.1, screenImpact: (e) => e.t0 + 0.3, helpCommit: (e) => Math.min(e.t1, e.t0 + 0.6), closeoutDistance: (e) => e.t0 + 0.35, passWindow: (e) => (e.t0 + e.t1) / 2, laneReveal: (e) => e.t0 + 0.3,
+  const when: Record<string, (e: any) => number> = {route: (e) => e.t1 - 0.35, shotArc: () => shot.t1 - 0.12, ballTrail: () => (first.t0 + first.t1) / 2 + 0.1, screenImpact: (e) => e.t0 + 0.3, helpCommit: (e) => Math.min(e.t1, e.t0 + 0.6), closeoutDistance: (e) => e.t0 + 0.35, chase: (e) => e.t0 + 0.35, passWindow: (e) => (e.t0 + e.t1) / 2, laneReveal: (e) => e.t0 + 0.3,
     advantagePulse: (e) => e.t0 + 0.35, superiority: (e) => e.t0 + 0.1, weakSide: (e) => e.t0 + 0.1, rotationChain: (e) => (e.type === 'rotation' ? e.t1 : 4), breakdownChain: () => shot.t0 + 0.2, mismatch: (e) => (e.t0 + e.t1) / 2};
   const want = names ?? EFFECTS.map((e) => e.name), L = want.map((n) => ({n, e: (hand[n] ?? (() => best(n)))()})).filter((q) => q.e).map((q) => ({...q, t: when[q.n]?.(q.e) ?? q.e.t0 + 0.1})).sort((a, b) => a.t - b.t);
   const time: number[][] = [], camera: any[] = [];

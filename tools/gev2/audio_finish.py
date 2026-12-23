@@ -2,7 +2,7 @@
 """E2A Graphics Engine V2: places finished stems under an edit and brings the sum to the delivery level.
 
   python3 tools/gev2/audio_finish.py audio.json out.wav      (called by template/scripts/gev2-export.mjs)
-audio.json = {"duration", "start", "total", "lufs": -14, "tp": -1, "tracks": [{"src", "from", "at", "gainDb", "fadeIn", "fadeOut"}]}
+audio.json = {"duration", "start", "total", "lufs": -14, "tp": -1, "tracks": [{"src", "from", "at", "dur"?, "gainDb", "fadeIn", "fadeOut"}]}
 `from` = second of the file, `at` = second of the piece where it begins. Loudness as in tools/audio/e2a_sound_events.py: ONE fixed gain, then a
 peak limiter; no compression and no loudness riding, so the dynamics of voice and music survive. Generates nothing.
 """
@@ -17,7 +17,7 @@ def place(spec, out):
     ins, fc, names = [], [], []
     for i, t in enumerate(spec['tracks']):
         at, frm = float(t.get('at', 0.0)), float(t.get('from', 0.0))
-        length = total - at
+        length = min(total - at, float(t.get('dur', 1e9)))   # dur: only this many seconds of the file (bars of a track that are repeated)
         ins += ['-ss', f'{frm:.4f}', '-t', f'{length:.4f}', '-i', t['src']]
         fo = float(t.get('fadeOut', 0.4))
         fc.append(f'[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={float(t.get("gainDb", 0))}dB,afade=t=in:d={float(t.get("fadeIn", 0.05))},'
