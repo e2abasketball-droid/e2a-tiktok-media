@@ -289,7 +289,7 @@ class Piece:
         p1, p2 = s.first, s.last
         # chosen by the size of the players that matter (search over yaw, pitch, lens): a long lens from far away keeps the far group large as well
         a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * yaw[0], 67, 42, (0.07, 0.07, 0.09, 0.28))
-        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.35, tf) + R, k * yaw[1], 67, 42, (0.07, 0.07, 0.09, 0.28))
+        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.2, tf) + R, k * yaw[1], 67, 42, (0.07, 0.07, 0.09, 0.29))      # it drives with him
         c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + R, k * yaw[2], 62, 36, (0.06, 0.06, 0.08, 0.27))
         d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + RIM, k * yaw[3], 63, 38, (0.06, 0.08, 0.10, 0.27))
         e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + R, k * yaw[4], 70, 40, (0.07, 0.10, 0.09, 0.28))
@@ -307,7 +307,7 @@ class Piece:
         time = [[0, s.t_act], [fz - 0.42, s.t_freeze - 0.2], [fz, s.t_freeze], [ps - 0.3, s.t_freeze + 0.004], [ps, p1['t0']], [ps + 5 * b * (p1['t1'] - p1['t0']) / (p2['t0'] - p1['t0']), p1['t1']],
                 [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
         a, bb, c, dd, e = self.poses()
-        legs = [(0, fz, bb), (fz - 0.4, fz + 3 * b, c, 16), (ps, ps + 4 * b, dd), (ex + 0.3 * b, ex + 3.2 * b, e)]
+        legs = [(0.3, fz, bb), (fz - 0.4, fz + 3 * b, c, 16), (ps, ps + 4 * b, dd), (ex + 0.3 * b, ex + 3.2 * b, e)]
         cam = moves(a, legs, d)
         return self.spec(d, time, cam, {'role': 'tactical', 'why': 'the camera goes where the ball goes: behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()}, **self.graphics(at, cam, time, go))
 
@@ -403,7 +403,7 @@ class Piece:
         cues = [(T['act'][0] + 0.25, T['act'][1] + 0.1, say('act_line')), (T['freeze'][0] + 4 * b, T['pass'][0] + 0.05, say('freeze_line')), (T['pass'][0] + 0.17, T['extra'][0] - 0.45, say('pass_line')),
                 (T['extra'][0] - 0.33, self.tick - 0.03, say('extra_line')), (self.release + 0.05, T['extra'][1], say('end_line')), (T['recap'][0] + 0.15, T['recap'][0] + 2.85 * b, say('recap_line'))]
         layers = [{'type': 'hook', 't0': 0.04, 't1': T['question'][1], 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1, 'size': title(L['question'])}},
-                  {'type': 'subtitles', 'args': {'y': 0.768, 'cues': [{'t0': round(a, 3), 't1': round(z, 3), 'text': x} for a, z, x in cues]}},
+                  {'type': 'subtitles', 'args': {'y': 0.78, 'cues': [{'t0': round(a, 3), 't1': round(z, 3), 'text': x} for a, z, x in cues]}},
                   {'type': 'hook', 't0': round(T['recap'][0] + 2.9 * b, 3), 't1': T['recap'][1], 'args': {'lines': L['rule'], 'accent': 1, 'size': title(L['rule'])}},
                   {'type': 'closing', 't0': T['closing'][0]}]
         dc = T['closing'][1] - T['closing'][0]
