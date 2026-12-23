@@ -323,7 +323,7 @@ def s07(P):
     p.save('07_efectos')
 
 
-TAC = (('who', 'Quién tiene el balón y quién le defiende', (0, 0.145, 1, 0.945)), ('route', 'La continuación hacia el aro', (0, 0.05, 1, 0.85)), ('help', 'La ayuda: quién sale y a quién deja', (0, 0.1, 1, 0.9)), ('read', 'La lectura: aro o esquina', (0, 0.17, 1, 0.97)))
+TAC = (('who', 'Quién tiene el balón y quién le defiende', (0, 0.145, 1, 0.945)), ('route', 'La continuación hacia el aro', (0, 0.05, 1, 0.85)), ('help', 'La ayuda: quién sale y a quién deja', (0, 0.1, 1, 0.9)), ('read', 'La lectura: aro o esquina', (0, 0.15, 1, 0.975)))
 
 
 def s08(P):

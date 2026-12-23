@@ -50,9 +50,9 @@ def window(P):
 
 def camera(time):
     """one path for all looks, solved from who matters (no typed coordinates): low enough to see the hall, a little from the side (from the middle the emblem on the floor is cut by the
-    edge of the picture), basket and shot clock below the score bug, free wood at the lower left for the words"""
+    edge of the picture), basket and shot clock below the score bug, the defender who chases the ball above the words, free wood at the lower left for them"""
     with tempfile.NamedTemporaryFile(suffix='.json') as f:
-        Q.node('preset', PLAY, 'elevated', f.name, json.dumps({'seconds': round(SEC, 3), 'time': time, 'ids': WHO[:2], 'rim': True, 'yaw': 30, 'pitch': 78, 'fov': 34, 'safe': {'t': 0.3, 'b': 0.29}}))
+        Q.node('preset', PLAY, 'elevated', f.name, json.dumps({'seconds': round(SEC, 3), 'time': time, 'ids': [*WHO[:2], 'X1'], 'rim': True, 'yaw': 30, 'pitch': 78, 'fov': 34, 'safe': {'t': 0.3, 'b': 0.29}}))
         return json.loads(pathlib.Path(f.name).read_text())['camera']
 
 
@@ -78,6 +78,7 @@ def build(music=True, full=False, only=()):
             s['labels'] = [{'text': f'{shirt(who)} {role}', 'on': who, 'role': 'attack', 'at': 'head', 'dx': dx, 'dy': dy, 'px': 40, 'beat': 'broadcast', 'clip': clip}
                            for who, role, dx, dy, clip in (('O1', 'GUARD', -70, -390, [0.1, 1.5]), ('O5', 'CENTER', 30, -350, [1.56, s['duration']]))]
         shots.append(s)
+    layers[-1]['t1'] = round(edge(len(shots)) / FPS + 0.6, 3)      # and the last picture still has its words
     E = {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': [], 'layers': layers}
     if not full:
         E['px'] = 0.6667
