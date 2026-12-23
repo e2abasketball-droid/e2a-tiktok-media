@@ -35,7 +35,10 @@ export type V3 = [number, number, number];
 export type FocusKey = {at: number; on: 'target' | 'ball' | string | V3; aperture: number; range?: number};
 /** house lights over the shot, `at` in clip seconds, smooth between keys: share of the key lights (with their beams and haze), of the rim lights, and of the hall
  *  (ambient light, stands, roof lamps, lamp sheen). LED boards and scoreboard stay on. Missing value = 1 */
-export type HouseKey = {at: number; key?: number; rim?: number; hall?: number};
+export type HouseKey = {at: number; key?: number; /** one share for all rim lights, or one per rim light in the order of the light preset */ rim?: number | number[]; hall?: number;
+  /** ambient light of the players only (share of the preset's `body`) */ body?: number;
+  /** exposure in stops: an iris that was open for the dark hall burns for a moment when the lights come on, then closes (`ev` 1.2 -> 0) */ ev?: number;
+  /** the lamps are carried to another place for this shot (metres from the focus, x, y to half court, z up; as in lights.ts): key light, rim lights in the order of the preset */ keyFrom?: V3; rimFrom?: (V3 | null)[]};
 export type Gev2Spec = VfxSpec & {
   id?: string; fps?: number; duration?: number; width?: number; height?: number;
   /** baked animation (public path or URL) and its play (object, or public path / URL of the JSON) */
@@ -143,8 +146,10 @@ export class World {
   /** light returned by the floor: irradiance of the keys x mean colour of the boards */
   private bounce = new THREE.Color();
   private stands = 0;
-  private lamps: {light: THREE.Light; k: number; group: 'key' | 'rim' | 'hall'}[] = [];
+  private lamps: {light: THREE.Light; k: number; group: 'key' | 'rim' | 'hall'; /** number inside its group */ n: number; from?: V3}[] = [];
   private keyNow = 1;
+  private bodyNow = 1;
+  private evNow = 0;
   /** bounces, releases, makes ... of the ball (extra.ball.events of the baked file; the make of the play when it has none) */
   readonly events: BallEvent[];
   constructor(private gl: THREE.WebGLRenderer, readonly spec: Gev2Spec, a: Loaded, private W: number, private H: number) {
@@ -167,7 +172,8 @@ export class World {
     const lights = buildLights(L, [0, 5.4], {map: tier.shadowMap, half: 10.5});
     s.add(lights);
     const suns = lights.children.filter((o) => (o as THREE.DirectionalLight).isDirectionalLight) as THREE.DirectionalLight[];
-    this.lamps = lights.children.filter((o) => (o as THREE.Light).isLight).map((o) => { const l = o as THREE.Light, i = suns.indexOf(l as THREE.DirectionalLight); return {light: l, k: l.intensity, group: i < 0 ? 'hall' : L.lights[i].shadow ? 'key' : 'rim'}; });
+    const count = {key: 0, rim: 0, hall: 0};
+    this.lamps = lights.children.filter((o) => (o as THREE.Light).isLight).map((o) => { const l = o as THREE.Light, i = suns.indexOf(l as THREE.DirectionalLight), group = i < 0 ? 'hall' : L.lights[i].shadow ? 'key' : 'rim'; return {light: l, k: l.intensity, group, n: count[group]++, from: L.lights[i]?.from}; });
     this.court = new Court(this.style.court, {...L.pool, c: c0});
     s.add(this.court.mesh);
     const E = L.lights.reduce((k, l) => k + (l.shadow ? (l.k * l.from[2]) / Math.hypot(...l.from) : 0), 0);
@@ -246,21 +252,33 @@ export class World {
     if (!h?.length) return;
     let i = 0;
     while (i < h.length - 1 && h[i + 1].at <= clip) i++;
-    const a = h[i], b = h[Math.min(h.length - 1, i + 1)], u = a === b ? 0 : smooth(a.at, b.at, clip);
-    const m = (g: 'key' | 'rim' | 'hall') => (a[g] ?? 1) * (1 - u) + (b[g] ?? 1) * u, k = {key: m('key'), rim: m('rim'), hall: m('hall')};
-    for (const l of this.lamps) l.light.intensity = l.k * k[l.group];
+    const a = h[i], b = h[Math.min(h.length - 1, i + 1)], u = a === b ? 0 : smooth(a.at, b.at, clip), mix = (x: number, y: number) => x * (1 - u) + y * u;
+    const rim = (q: HouseKey, n: number) => (Array.isArray(q.rim) ? q.rim[n] ?? 1 : q.rim ?? 1), k = {key: mix(a.key ?? 1, b.key ?? 1), hall: mix(a.hall ?? 1, b.hall ?? 1)};
+    let rims = 0;
+    for (const l of this.lamps) {
+      const share = l.group === 'rim' ? mix(rim(a, l.n), rim(b, l.n)) : k[l.group];
+      l.light.intensity = l.k * share;
+      if (l.group === 'rim') rims = Math.max(rims, share);
+      const place = (q: HouseKey) => (l.group === 'key' && !l.n ? q.keyFrom : l.group === 'rim' ? q.rimFrom?.[l.n] : undefined) ?? undefined, fa = place(a), fb = place(b);
+      if (l.from && (fa || fb)) {
+        const d = l.light as THREE.DirectionalLight, dir = new THREE.Vector3(...P3(fa ?? l.from)).normalize().lerp(new THREE.Vector3(...P3(fb ?? l.from)).normalize(), u).normalize();
+        d.position.copy(d.target.position).addScaledVector(dir, 26);
+      }
+    }
     this.scene.environmentIntensity = this.light.env.k * k.hall;
     this.court.power(k.hall);
-    this.arena.power(k.key, k.rim, k.hall);
+    this.arena.power(k.key, rims, k.hall);
     this.keyNow = k.key;
+    this.bodyNow = mix(a.body ?? 1, b.body ?? 1);
+    this.evNow = mix(a.ev ?? 0, b.ev ?? 0);
   }
 
   render(clip: number, frame: number) {
     const {spec} = this;
     const T0 = performance.now();
     if (spec.profile) this.pipe.prof = {};
-    BODY.uFill.value = this.light.body ?? 1;
     this.power(clip);
+    BODY.uFill.value = (this.light.body ?? 1) * this.bodyNow;
     BODY.uBounce.value.copy(this.bounce).multiplyScalar(this.keyNow);
     const {t, k} = this.pose(clip);
     if (spec.debug === 'mask') return this.pipe.mask(this.scene, this.camera, Object.entries(this.athletes).map(([id, a]) => ({obj: a.obj, team: this.anim.players[id].team})), this.ball, this.court.mesh);
@@ -276,7 +294,7 @@ export class World {
     const focus = this.focusAt(clip, t, k);
     const tier = this.pipe.tier;
     const span = tier.sub > 1 ? tier.shutter / (spec.fps ?? 30) : 0;
-    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
+    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.evNow ? {...this.grade, exposure: this.grade.exposure * 2 ** this.evNow} : this.grade, focus, stands: this.stands, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
       sub: tier.sub > 1 ? (o) => { this.pose(clip + o * span); } : undefined}, this.light.haze && this.keyNow !== 1 ? {...this.light.haze, k: this.light.haze.k * this.keyNow} : this.light.haze);
     if (spec.profile) console.log(`gev2 frame ${frame}: ${(performance.now() - T0).toFixed(0)} ms | ${Object.entries({pose: tP - T0, floor: tF - tP, ...this.pipe.prof!}).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' | ')} | calls ${this.gl.info.render.calls} tris ${this.gl.info.render.triangles}`);
   }
