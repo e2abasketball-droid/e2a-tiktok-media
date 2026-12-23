@@ -17,6 +17,8 @@ OVERLAP = 0.08                           # share of the smaller word that anothe
 # light that belongs to the scene, subtitles and marks are not one of the two graphics the eye follows
 QUIET = {'ballTrail', 'subtitles', 'mark', 'goldReveal', 'logo'}
 TEXT = ('kicker', 'n', 'title', 'text', 'sub', 'line', 'label')
+# events in which a defender is beaten, late or in the wrong place
+ERRORS = {'advantage', 'help_commit', 'closeout', 'open_shooter', 'contested_catch', 'double_team', 'switch', 'rotation', 'mismatch', 'breakdown'}
 NOT_ALLOWED = {'box': 'a box around the text', 'plate': 'a plate under the text', 'karaoke': 'karaoke words'}
 
 
@@ -69,19 +71,20 @@ def idea(x):
 
 
 def allowed_red(x, piece):
-    """red is for a defensive error: the item says which one, or it lies over a breakdown of the defence that the events know"""
+    """red is for a defensive error: the item says which one (args.why), names its event (args.event), or lies on the defender whom an event
+    of the same moment catches out"""
     a = {**x['it'], **(x['it'].get('args') or {})}
     if isinstance(a.get('why'), str) and a['why'].strip():
         return True
     if x['shot'] is None:
         return False
     s, g = piece.shots[x['shot']], piece.geo[x['shot']]
-    ev = [e for e in (s.intel or {}).get('events', []) if e['type'] == 'breakdown']
+    ev = [e for e in (s.intel or {}).get('events', []) if e['type'] in ERRORS]
     if a.get('event'):
         return any(e['id'] == a['event'] for e in ev)
-    who = [i for i in ([a.get('id')] + list(a.get('ids') or []) + [a.get('at'), a.get('a'), a.get('b')]) if isinstance(i, str)]
+    who = {i for i in [a.get('id'), a.get('at'), a.get('on'), a.get('a'), a.get('b'), *(a.get('ids') or [])] if isinstance(i, str) and i.startswith('X')}
     t = [f['t'] for f in g['frames'] if any(p <= f['c'] + s.start <= q for p, q in x['runs'])]
-    return bool(t) and any(e['t0'] - 0.3 <= t[-1] and e['t1'] + 0.6 >= t[0] and (not who or set(who) & set(e['players'])) for e in ev)
+    return bool(t) and any(e['t0'] - 0.3 <= t[-1] and e['t1'] + 0.6 >= t[0] and who & {str(i) for i in e['players']} for e in ev)
 
 
 def judge(piece):
@@ -107,7 +110,7 @@ def judge(piece):
             if a.get(k):
                 out.append(find('graphics', 'FAIL', 'house rule', f"{x['name']}: {v} is not allowed", t=t0, shot=sh))
         if (a.get('error') or a.get('role') == 'error' or any(is_red(a.get(k)) for k in ('color', 'colour', 'fill', 'stroke'))) and not allowed_red(x, piece):
-            out.append(find('graphics', 'FAIL', 'red', f"{x['name']} is red but names no defensive error (args.why, args.event or a breakdown in the events)", t=t0, shot=sh))
+            out.append(find('graphics', 'FAIL', 'red', f"{x['name']} is red but no defensive error stands behind it (args.why, args.event, or a defender whom an event catches out)", t=t0, shot=sh))
         if x['words']:
             out += place(x, sh)
     # two overlays at a time

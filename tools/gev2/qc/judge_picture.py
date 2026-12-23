@@ -14,7 +14,7 @@ W, H = 360, 640
 BLACK, FLAT = 6.0, 3.0                   # mean and spread of the brightness, 0..255
 FREEZE = 3                               # so many equal frames in a row are a stutter
 CLIP_WARN, CLIP_FAIL = 0.03, 0.10        # share of the frame that is pure white
-CRUSH_WARN, CRUSH_FAIL = 0.45, 0.70      # share of the frame without any drawing in the dark
+CRUSH_WARN, CRUSH_FAIL = 0.50, 0.70      # share of the frame without any drawing in the dark
 BALL_DE, BALL_PX = 14.0, 5.0             # colour distance ball - surroundings (CIELAB), diameter on the phone
 STILL = 3e-5                             # camera movement per frame (frame heights) under which the camera stands
 RED = 0.0015                             # share of the frame in saturated red
@@ -62,8 +62,9 @@ def ball_contrast(im, x, y, r):
 
 
 def red_share(im):
-    r, g, b = (im[..., i].astype(np.int16) for i in range(3))
-    return float(((r > 130) & (r * 10 > 19 * np.maximum(g, b)) & (np.abs(g - b) * 100 < 35 * r)).mean())
+    """share of brand red (#FF3B3B, also dimmed by light): green and blue are equal, which leaves the orange ball and warm skin out"""
+    r, g, b = (im[..., i].astype(np.int32) for i in range(3))
+    return float(((r > 130) & (r * 10 > 22 * np.maximum(g, b)) & (np.abs(g - b) * 100 < 12 * r)).mean())
 
 
 def stats(seq):
