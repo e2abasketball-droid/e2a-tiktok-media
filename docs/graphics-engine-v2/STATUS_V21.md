@@ -92,6 +92,17 @@ Medido en esta máquina (4 procesadores, sin tarjeta gráfica).
 | montaje y control del montaje | 17 a 75 s |
 | dibujo a 1080x1920 | 1,0 a 1,5 s por fotograma, más unos 11 s de arranque por tramo. En igualdad de condiciones cuesta lo mismo que la V2: 3,92 s de procesador por fotograma frente a 4,11 (mediana) |
 
+**Los tres perfiles**, el mismo momento con los diez jugadores (`compare_numbers.py tiers` con los estilos de la V2.1; memoria del navegador entero, tamaño con los ajustes `reel`):
+
+| Perfil | Estilo y nivel | Tamaño | s por fotograma | Memoria | MB por segundo de vídeo |
+|---|---|---|---|---|---|
+| Preview | `socialV21`, `DEVELOPMENT` | 540x960 | 0,36 | 2,6 GB | 0,53 |
+| Production, reels | `socialV21`, `PRODUCTION` | 1080x1920 | 1,33 | 3,2 GB | 1,75 |
+| Production, táctico | `tacticalV21`, `PRODUCTION` | 1080x1920 | 1,30 | 3,2 GB | 1,58 |
+| Cinematic | `socialV21`, `CINEMATIC_GL` | 1080x1920 | 14,11 | 3,3 GB | 1,58 |
+
+Los tres últimos se midieron con otros programas en marcha (carga 5 a 6 en 4 procesadores): son cifras prudentes. Memoria de tarjeta gráfica: no medible, no hay.
+
 **Esfuerzo alto o bajo, la misma orden de entrenador** ("dos contra uno sobre el balón, continuación corta, triple de esquina"), dos agentes sin contacto entre sí:
 
 | | Esfuerzo máximo | Esfuerzo bajo |
