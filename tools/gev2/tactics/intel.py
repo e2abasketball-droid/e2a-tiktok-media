@@ -93,7 +93,7 @@ class I:
 
     def add(self, type_, k0, k1, players, geometry, score, text, short, how, **extra):
         S = self.S
-        self.ev.append({'type': type_, 't0': round(S.t[k0], 2), 't1': round(S.t[min(k1, S.n - 1)], 2), 'players': [p for p in players if p], 'geometry': geometry,
+        self.ev.append({'type': type_, 't0': round(min(S.t[k0], S.dur), 2), 't1': math.floor(min(S.t[min(k1, S.n - 1)], S.dur) * 100 + 1e-6) / 100, 'players': [p for p in players if p], 'geometry': geometry,
                         'score': round(clamp(score, 0.0, 1.0), 2), 'text': text, 'short': short, 'how': how, **extra})
         return self.ev[-1]
 
@@ -244,6 +244,10 @@ class I:
                 else:
                     hit = 0
                 if hit == 4 and t_hit is None:
+                    cover = [d for d in S.deff if d != on and 0.3 < dot(S.P[d][k] - H, u) < 1.35 and abs(cross(S.P[d][k] - H, u)) < 0.55]
+                    if cover:                                     # a switch or a hedge already stands in front of the ball: nothing is won
+                        on, hit = cover[0], 0
+                        continue
                     t_hit = k - 3
                     k1 = t_hit
                     while k1 < b and not (dot(S.P[on][k1] - S.P[h][k1], unit(HOOP - S.P[h][k1])) > 0.7 and abs(cross(S.P[on][k1] - S.P[h][k1], unit(HOOP - S.P[h][k1]))) < 0.6):
@@ -252,7 +256,7 @@ class I:
                     f0, l0 = dot(dd - hh, unit(HOOP - hh)), abs(cross(dd - hh, unit(HOOP - hh)))
                     ev = self.add('advantage', t_hit, max(k1, t_hit + 10), [h, on], {'attacker': xy(hh, 2), 'defender': xy(dd, 2), 'to_rim': xy(HOOP, 3), 'front_m': round(f0, 2), 'side_m': round(l0, 2)},
                                   0.95 if done is None else 0.7, f'{h} has beaten {on}: he is {l0:.1f} m off the line to the rim', f'{on} BEATEN',
-                                  'driver moves to the rim at more than 1.6 m/s and his defender is no longer between him and the rim (less than 0.35 m in front, or further to the side than 0.62 x the distance in front) for 0.08 s')
+                                  'driver moves to the rim at more than 1.6 m/s and his defender is no longer between him and the rim (less than 0.35 m in front, or further to the side than 0.62 x the distance in front) for 0.08 s, and nobody else stands in front of the ball within 1.35 m')
                     done = done or ev
         self.adv = done
 
@@ -392,6 +396,12 @@ class I:
                 while k1 < self.end and S.holder[k1] == h and abs(S.P[d][k1] - S.P[h][k1]) < 2.2:
                     k1 += 1
                 left = abs(S.P[d][k1] - S.P[m][k1])
+                b0 = next((x for x in S.deff if x != d and self.man[k0][x] == h), None)
+                near = lambda x, j: abs(S.P[x][j] - S.P[m][j])
+                if b0 and min(near(b0, j) for j in range(max(0, k0 - 10), min(self.end, k0 + 25) + 1)) < 1.7 and near(b0, k1) < near(d, k1):
+                    self.add('switch', k0, k1, [d, b0, h, m], {d: xy(S.P[d][k0], 2), b0: xy(S.P[b0][k0], 2), h: xy(S.P[h][k0], 2), m: xy(S.P[m][k0], 2)}, 0.85,
+                             f'{d} and {b0} switch: {d} takes {h}, {b0} takes {m}', 'SWITCH', 'a defender leaves his man for the ball and the defender of the ball is at that moment closer than 1.7 m to the man who was left')
+                    continue
                 self.help.append((k0, k1, d, h, m))
                 self.add('help_commit', k0, k1, [d, h, m], {'from': xy(S.P[d][k0], 2), 'to': xy(S.P[d][k1], 2), 'path': [xy(S.P[d][j], 2) for j in range(k0, k1 + 1, 5)], 'leaves': xy(S.P[m][k1], 2),
                                                            'left_m': round(left, 2), 'stops_ball_at_m': round(abs(S.P[d][k1] - S.P[h][k1]), 2)},
@@ -481,18 +491,15 @@ class I:
 
         def rim(k):
             h = S.holder[k]
-            if not h or abs(S.P[h][k] - HOOP) > 3.6:
+            if not h or abs(S.P[h][k] - HOOP) > 4.2:
                 return [], []
-            H = S.P[h][k]
             at = [h] + [o for o in S.off if o != h and abs(S.P[o][k] - HOOP) < 4.2]
-            df = [d for d in S.deff if abs(S.P[d][k] - HOOP) < abs(H - HOOP) + 0.3 and
-                  min(time_for(max(0.0, abs(S.P[d][k] - S.P[o][k]) - 1.0), max(0.0, dot(S.V[d][k], unit(S.P[o][k] - S.P[d][k])))) for o in at) < 0.45]
-            return at, df
+            return at, [d for d in S.deff if any(SP.on_line(S.P[d][k], S.P[o][k]) < LANE for o in at)]
         for a, b in self.runs(lambda k: len(rim(k)[0]) >= 2 and len(rim(k)[1]) < len(rim(k)[0]), 0.2):
             at, df = rim(a)
-            self.add('superiority', a, b, [*at, *df], {'attackers': {o: xy(S.P[o][a], 2) for o in at}, 'defenders': {d: xy(S.P[d][a], 2) for d in df}, 'numbers': [len(at), len(df)]}, 0.85,
-                     f"{len(at)} against {len(df)} at the rim: {' and '.join(at)} against {' and '.join(df) or 'nobody'}", f'{len(at)} v {len(df)} AT THE RIM',
-                     'ball holder closer than 3.6 m and team mates closer than 4.2 m to the rim, against the defenders between the ball and the rim who can be within 1.0 m of one of them in less than 0.45 s', kind='rim')
+            self.add('superiority', a, b, [*at, *df], {'attackers': {o: xy(S.P[o][a], 2) for o in at}, 'defenders': {d: xy(S.P[d][a], 2) for d in df}, 'to': xy(HOOP, 3), 'numbers': [len(at), len(df)]}, 0.85,
+                     f"{len(at)} lines to the rim ({', '.join(at)}) against {len(df)} defender{'s' if len(df) != 1 else ''} ({', '.join(df) or 'nobody'})", f'{len(at)} v {len(df)} AT THE RIM',
+                     f'ball holder and team mates closer than 4.2 m to the rim, against the defenders closer than {LANE} m to one of their straight lines to the rim', kind='rim')
         if not self.zone:
             return
 
@@ -635,7 +642,7 @@ class I:
         arr, nd, dist = self.arrival(k, self.fin['player'])
         first = next((c for c in chain if c['type'] in ('advantage', 'screen_impact', 'superiority')), chain[0])
         self.add('breakdown', self.S.k(first['t']), k, [self.fin['player']], {'chain': chain, 'finish': xy(self.S.P[self.fin['player']][k], 2), 'nearest_at_finish_m': round(dist, 2)}, 0.8,
-                 f"The defence never gets even again: {len(chain)} steps from the first advantage to the finish ({nd} {dist:.1f} m away)", 'BREAKDOWN', 'the measured events in order, from the first advantage, screen impact or superiority to the release')
+                 f"The defence never gets even again: {len(chain)} step{'s' if len(chain) != 1 else ''} from the first advantage to the finish ({nd} {dist:.1f} m away)", 'BREAKDOWN', 'the measured events in order, from the first advantage, screen impact or superiority to the release')
 
     def build(self):
         S = self.S
@@ -650,6 +657,10 @@ class I:
             if m and k1 - a >= 5:
                 at.append((m, a, min(self.end, max(k1, a + 10)), f'{d} has left him'))
         self.spaces(at)
+        for w in [e for e in self.ev if e['type'] == 'switch']:        # after a switch the ball has a defender again
+            for e in self.ev:
+                if e['type'] == 'advantage' and e['players'][0] == w['players'][2] and e['t0'] < w['t1'] and e['t1'] > w['t0']:
+                    e['t1'] = round(max(e['t0'] + 0.2, min(e['t1'], w['t0'])), 2)
         self.breakdown()
         out, seen = [], set()
         for e in sorted(self.ev, key=lambda e: (e['t0'], -e['score'])):
@@ -713,6 +724,12 @@ def verify(play, intel):
                 n = sum(abs(S.P[d][k] - S.P[e['players'][0]][k]) < 1.55 for d in S.deff)
                 if n < 2:
                     no(e, k, 'less than two defenders near the ball')
+                    break
+            elif e['type'] == 'superiority' and e.get('kind') == 'rim':
+                at = [p for p in e['players'] if p in S.off]
+                n = sum(any(SP.on_line(S.P[d][k], S.P[o][k]) < LANE - 0.1 for o in at) for d in S.deff)
+                if n >= len(at):
+                    no(e, k, f'{n} defenders on the {len(at)} lines to the rim')
                     break
             elif e['type'] == 'empty_corner':
                 sg = 1 if g['corner'] == 'left' else -1

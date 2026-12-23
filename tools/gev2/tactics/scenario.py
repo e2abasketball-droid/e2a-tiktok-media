@@ -17,7 +17,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from geo import DT, HOOP, PACE, PLAYS, F, c, plan_run, unit, xy  # noqa: E402
+from geo import DT, HOOP, PACE, PLAYS, F, c, dot, plan_run, unit, xy  # noqa: E402
 import defense as D  # noqa: E402
 import screens as S  # noqa: E402
 import spacing as SP  # noqa: E402
@@ -148,11 +148,12 @@ def offence(spec, marks, spots, notes):
         if do == 'use':
             s = next(x for x in screens if x['id'] == a['screen'])
             Dp = marks.get('_D.' + s['id'], s['spot'] + unit(HOOP - s['spot']) * 0.3 - 0.3)
-            sh = S.shoulder(s['spot'], Dp, m.pos, c(pts[0]), a.get('clear', S.USER_CLEAR))
+            sh = S.shoulder(s['spot'], Dp, m.pos, c(pts[0]), a.get('clear', S.USER_CLEAR), s['kind'])
             s['shoulder'] = sh
             pts = [[*xy(sh), a.get('shoulder_speed', 3.6), 'shoulder'], *pts]
             if a.get('before'):
                 pts = [list(p) for p in a['before']] + pts
+            pts = S.go_round(m.pos, pts, s['spot'], Dp)
         t0, te, names = m.go(t0, pts, pace, t1)
         mk[nm + '.start'], mk[nm + '.end'] = t0, te
         for k, v in names.items():
@@ -237,6 +238,7 @@ def simulate(spec, verbose=False, iters=10):
         ctx = D.Ctx(dur, tracks, ball, scr)
         df = D.Defence(ctx, players, spec.get('coverage', {}), {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
         rec = df.run()
+        bumps = D.solid(rec, ctx)
         new = {**mk, **df.marks}
         moved = 0.0
         for s in scr:
@@ -261,7 +263,9 @@ def simulate(spec, verbose=False, iters=10):
             print('  iteration', it, 'marks moved', round(dt, 3), 's, screens moved', round(moved, 3), 'm')
         if dt < 0.011 and moved < 0.02:
             break
-    return dict(M=M, marks=marks, screens=scr, ball=ball, tracks=tracks, ctx=ctx, df=df, rec=rec, players=players, notes=notes, iterations=info, finish=fin)
+    for d, o, t, m in bumps:
+        notes.append(f'{o} runs into {d} at {t:.2f}: {d} is bumped {m:.2f} m off the path' + ('; bend the path of the attacker' if m > 0.2 and o in ctx.P else ''))
+    return dict(bumps=bumps, M=M, marks=marks, screens=scr, ball=ball, tracks=tracks, ctx=ctx, df=df, rec=rec, players=players, notes=notes, iterations=info, finish=fin)
 
 
 def spans(modes, pred, min_len=0.0):
@@ -315,15 +319,19 @@ def engine_actions(R, dur):
         P = R['rec'][x]
         sp = [abs(P[min(k + 1, len(P) - 1)] - P[max(0, k - 1)]) / (2 * DT) for k in range(len(P))]
         lab = []
+
+        def front(k):                                         # goal side of the man with the ball? (somebody who chases from behind is not closing out)
+            o = df_owner(ctx, k)
+            return 0.0 if not o else dot(P[k] - ctx.P[o][min(k, ctx.n - 1)], unit(HOOP - ctx.P[o][min(k, ctx.n - 1)]))
         for k, m in enumerate(df.mode[x]):
-            if lab and lab[-1][0] == 'closeout' and sp[k] > 1.45 and m in ('on-ball', 'closeout', 'zone', 'help'):
+            if lab and lab[-1][0] == 'closeout' and sp[k] > 1.45 and m in ('on-ball', 'closeout', 'zone', 'help') and front(k) > 0.2:
                 lab.append(lab[-1])                               # a closeout is over when he has chopped his speed away, not before
                 continue
             if fin and m != 'boxout' and fin['t0'] - 0.12 <= k * DT <= fin['t0'] + 0.5 and abs(P[k] - ctx.P[fin['player']][min(k, ctx.n - 1)]) < 2.6:
                 lab.append(('contest', fin['player']))
             elif m == 'closeout':
                 near = abs(P[k] - (ctx.P[df_owner(ctx, k)][k] if df_owner(ctx, k) else P[k]))
-                lab.append(('closeout', 'ball') if near < 2.4 else ('face', 'ball'))
+                lab.append(('closeout', 'ball') if near < 2.4 and front(k) > 0.3 else ('face', 'ball'))
             elif sp[k] > 2.6:
                 lab.append(('face', 'ball'))
             elif m == 'help':
@@ -499,6 +507,7 @@ def main():
     ap.add_argument('--report')
     ap.add_argument('-v', action='store_true')
     a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
     files = a.spec or [os.path.join(SCEN, f) for f in sorted(os.listdir(SCEN)) if f.endswith('.json')]
     bad = 0
     for f in files:

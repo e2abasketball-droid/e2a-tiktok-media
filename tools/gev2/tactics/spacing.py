@@ -79,6 +79,12 @@ def openness(S, a, b, k, speed=8.5, skip=()):
     return best
 
 
+def on_line(D, A):
+    """distance of a defender at D to the straight line A -> rim; 9 when he is behind the attacker"""
+    dd, u, q = seg(D, A, HOOP)
+    return dd if u > 0.02 else 9.0
+
+
 def lane(S, i, k, skip=()):
     """clearance of the straight line player i -> rim against the defenders: (metres, defender)"""
     A = S.P[i][k]

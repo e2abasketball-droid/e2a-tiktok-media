@@ -43,11 +43,40 @@ def spot(kind, D, user, exit_, want=None, dist=None, VD=0j):
     return D + n * dist + VD * 0.0
 
 
-def shoulder(C, D, user, exit_, clear=USER_CLEAR):
-    """the point beside the screener where the user passes (shoulder to hip): on the side away from the defender"""
+def shoulder(C, D, user, exit_, clear=USER_CLEAR, kind='ball'):
+    """the point beside the screener where the user passes (shoulder to hip): on the side away from the defender. Off the ball he
+    runs past the screener: closest point of his run, on his own side of the screener"""
+    if kind in ('down', 'flare', 'stagger', 'elevator'):
+        n = unit(exit_ - user) * 1j
+        side_ = dot(user - C, n)
+        return C + n * math.copysign(clear, side_ if abs(side_) > 0.25 else dot(C - D, n))
     away = unit(C - D)
     n = unit(away * 0.9 + unit(user - C) * 0.55 + unit(exit_ - C) * 0.25)
     return C + n * clear
+
+
+def go_round(p0, pts, C, D, clear=0.64, trigger=0.50, cap=3.6):
+    """The user's path (engine curve through pts) must go round the screener C, on the side away from the defender D: adds or
+    pushes out waypoints until the curve stays at least `trigger` from him. pts = [[x, y, (speed), (name)], ...]"""
+    pts = [list(p) for p in pts]
+    for _ in range(6):
+        W = [xy(p0)] + [p[:2] for p in pts]
+        path = F.catmull(W)
+        i = min(range(len(path)), key=lambda i: abs(complex(*path[i][:2]) - C))
+        q = complex(*path[i][:2])
+        if abs(q - C) >= trigger or i in (0, len(path) - 1):
+            break
+        t = unit(complex(*path[min(i + 2, len(path) - 1)][:2]) - complex(*path[max(0, i - 2)][:2])) * 1j
+        n = t * math.copysign(1.0, dot(C - D, t) if abs(q - C) < 0.15 else dot(q - C, t))
+        w = C + n * clear
+        j = min(range(1, len(W)), key=lambda j: abs(c(W[j]) - q))
+        if abs(c(W[j]) - q) < 0.40 and j < len(W) - 1:                       # a waypoint is already there: push it out
+            pts[j - 1][:2] = xy(w)
+        else:                                                              # new waypoint between its two neighbours on the curve
+            at = [min(range(len(path)), key=lambda m: abs(complex(*path[m][:2]) - c(x))) for x in W]
+            j = next((m for m in range(1, len(W)) if at[m] >= i), len(W) - 1)
+            pts.insert(j - 1, [*xy(w), cap])
+    return pts
 
 
 def user_side(C, way_point):

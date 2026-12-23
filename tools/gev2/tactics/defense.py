@@ -488,6 +488,9 @@ class Defence:
                 T += unit(q - T) * min(0.55, abs(q - T) * 0.4)
                 return T, VM * 0.5, V_SLIDE, 5.0, 'stunt', 0.15
         moving_man = abs(VM) > 2.2
+        if c.live[kd] and abs(VB) > 1.6 and abs(VM) < 1.5 and abs(B - HOOP) < 9.0 and cov.get('hug', {}).get(d, 0.0) < 0.5:      # the ball is coming: the help never gives ground back
+            n = unit(B - self.pos[d])
+            T -= n * min(0.0, dot(T - self.pos[d], n))
         return T, VM * 0.55 + VB * 0.18, V_SPRINT if moving_man else V_RUN, 5.0, 'shell' if not moving_man else 'follow', 0.30
 
     def next_man(self, d, lead, k):
@@ -726,6 +729,36 @@ class Defence:
 
 
 NO_HELP_R = 1.55
+SOLID, SOLID_TO = 0.50, 0.545
+
+
+def solid(rec, ctx, h=0.42):
+    """Bodies are solid. The attackers' paths are written by the author; if one of them runs through a defender who cannot get away in
+    time, the defender is bumped off the path (never more than needed, smooth over 2 x h s). Does nothing on a play without collisions.
+    Returns [(defender, other, t, metres moved)]: more than about 0.2 m means the attacker's path has to be bent, not the defender."""
+    out, n = [], ctx.n
+    for _ in range(6):
+        worst = None
+        for d in rec:
+            for o, Q in [*ctx.P.items(), *((x, rec[x]) for x in rec if x > d)]:
+                for k in range(n):
+                    g = abs(rec[d][k] - Q[min(k, len(Q) - 1)])
+                    if g < SOLID and (worst is None or g < worst[0]):
+                        worst = (g, d, o, k)
+        if worst is None:
+            break
+        g, d, o, k = worst
+        Q = ctx.P[o] if o in ctx.P else rec[o]
+        w = rec[d][k] - Q[k]
+        nrm = unit(w) if abs(w) > 0.02 else unit(1j * (Q[min(k + 3, n - 1)] - Q[max(0, k - 3)]) or 1j)
+        for j in range(n):
+            u = (j - k) * DT
+            f = smooth(u, -h, 0.0) if u <= 0 else 1 - smooth(u, 0.0, 2 * h)
+            if (n - 1 - k) * DT < 2 * h and u > 0:                  # too close to the end of the clip to come back: he stays there
+                f = 1.0
+            rec[d][j] += nrm * (SOLID_TO - g) * f
+        out.append((d, o, round(k * DT, 2), round(SOLID_TO - g, 2)))
+    return out
 
 
 def kd_(k, r):
