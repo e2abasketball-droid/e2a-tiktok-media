@@ -39,7 +39,8 @@ que todavía trabajan; las rellena quien dirige la noche.
 efectos 11, jugadores 6; comandos en `GUIA_DE_USO.md` §5). `npx tsc --noEmit -p .` en `template/`: 0 errores. La colección completa del repositorio tiene un fallo **anterior** a este trabajo:
 `test_narrator.py::test_params_one_take_and_tags_only_on_change` (archivos sin tocar desde el 11 de diciembre).
 Con **las ocho ramas de la ola 3 unidas** en una copia de prueba (05:46 UTC): `tsc` 0 errores; Python 338 pasan, 6 se saltan, 3 fallan, las tres en `test_gev2_closeup.py`. Una leía cuerpos calculados con el
-código anterior y pasa al rehacerlos. Las otras dos fallan de verdad: en `gev2-lineup` y `gev2-lineup-wedge` la cadera de O2 recorre 18 cm y la prueba admite 12. <!-- OLA3: repetir en la rama unida definitiva; el equipo bodies puede haberlo corregido después -->
+código anterior y pasa al rehacerlos. Las otras dos pedían a la fila de jugadores menos balanceo del que tiene (18 cm de cadera en 9 s); el equipo bodies cambió la prueba a las 05:52 (`cfdf73c`): ahora pide
+pies quietos y cambio de peso. <!-- OLA3: repetir en la rama unida definitiva -->
 
 ## 4. Defectos abiertos, con nombre
 Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C** se puede vivir con ello. La columna "quién" dice qué equipo de la ola 3 lo tenía asignado.
@@ -88,6 +89,6 @@ laboratorio no podían correr juntas; dos jugadas antiguas salían distintas al 
 | Archivos listos para usar | `docs/graphics-engine-v2/kit/` |
 | Cómo se hace un reel | `GUIA_DE_USO.md` |
 | De dónde venimos | `BENCHMARK_RESULTS.md` |
-| Qué se probó y qué falló | `EXPERIMENT_LOG.md` (236 pruebas) |
+| Qué se probó y qué falló | `EXPERIMENT_LOG.md` (237 pruebas) |
 | Qué toca ahora | `ACTIVE_TASK_QUEUE.md` y `NEXT_ACTIONS.md` |
 | Cuerpos calculados | **fuera del repositorio**, `$GEV2_ANIM/<jugada>.anim.json`; se rehacen con `tools/gev2/bodies.py` en unos 8 s por jugada; con el mismo código salen idénticas byte a byte (comprobado en las diez de referencia, 71 s) |

@@ -23,12 +23,12 @@
 | ENV · pistas y pabellones | 8 | 14 | 9 salas | 3 | 2 | 3 | 6 | 0 |
 | CAM · cámaras | 12 | 21 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 7 | 6 | 2 | 5 | 1 |
 | FX · efectos tácticos | 20 | 35 | 24 efectos en un momento real | 16 | 9 | 3 | 7 | 0 |
-| MOV · movimiento corporal | 15 | 37 | ver filas | 14 | 5 | 3 | 14 | 1 |
+| MOV · movimiento corporal | 15 | 38 | ver filas | 15 | 5 | 3 | 14 | 1 |
 | BAL · física del balón | 15 | 17 | ver filas | 13 | 0 | 1 | 2 | 1 |
 | TRN · transiciones | 12 | 15 | 14 transiciones | 5 | 8 | 1 | 1 | 0 |
 | QC · control y herramientas | - | 13 | ver filas | 13 | 0 | 0 | 0 | 0 |
 | CYC · Cycles y Unreal | - | 11 | ver filas | 4 | 2 | 1 | 2 | 2 |
-| **Total** | **124** | **236** | | **106** | **45** | **22** | **58** | **5** |
+| **Total** | **124** | **237** | | **107** | **45** | **22** | **58** | **5** |
 
 Los diez grupos del propietario tienen al menos tantas filas como pedía. Honestidad sobre lo que falta:
 - **Las 14 luces, los 11 estilos, las 10 maderas y los 10 tratamientos de color tienen números** (rama `gev2/w3-fix`). Los primeros planos de materiales no se han dibujado nunca: **no cuentan** como experimento.
@@ -256,13 +256,14 @@ Pruebas de FX-25 a FX-31: `VFX.md` §10.
 | MOV-28 | captura real y manos nuevas = cuerpos más naturales | las cinco jugadas, motor antiguo contra nuevo | manos arriba al puntear, donde antes colgaban | mano al puntear +51 a +54 cm (antes -14 a -24); palma dentro del balón 3 fotogramas (antes 121). Más brusco: muñecas 1,4 a 3,3 veces, cadera más fuerte en cuatro de cinco jugadas (37 a 52 m/s², antes 27 a 53) | un brazo que colgaba quieto daba un número bonito: el número solo no dice si se ve peor. Falta mirarlo a velocidad real con alguien de fuera | Necesita mejoras | `compare/sheet_movement.jpg`, `COMPARISON.md` §2 |
 | MOV-29 | mate a dos manos con cuerpo y balón propios | `"dunk": true, "hands": 2`; `motion/dunk.py`; `gev2-spain-dunk` | - | sube 0,91 m, despega a 4,05 m/s, balón a 3,20 m, 1,19 s en el aire con el colgarse (jugador de 2,06 m); palmas a 1,2 cm del balón | solo ese mate, saltando con un pie y de frente; antes de usarlo con alguien más bajo hay que leer `dunk.report.json` | Prometedor | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
 | MOV-30 | el mate sale del cuerpo de una mano del motor antiguo | añadir el segundo brazo | el brazo atraviesa la cabeza | - | hace falta su propio cuerpo | Descartado | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
-| MOV-31 | manos y zapatillas fuera de los demás jugadores | `motion/contacts.py`: la mano vuelve hacia las propias costillas en un cuarto de segundo | se conserva un contacto ligero de 1 a 3 cm | en las cinco jugadas, cuerpos sin ningún FAIL (antes 3; comprobado aquí a las 05:32) | una mano con el balón no se mueve nunca | Aprobado para continuar | ola 3, `gev2/w3-bodies`, `d9df7ed` |
+| MOV-31 | manos y zapatillas fuera de los demás jugadores | `motion/contacts.py`: la mano vuelve hacia las propias costillas en un cuarto de segundo | se conserva un contacto ligero de 1 a 3 cm | miembros dentro de otro cuerpo en las cinco jugadas, FAIL y avisos: 3 y 7 → 0 y 0 | una mano con el balón no se mueve nunca | Aprobado para continuar | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b (tabla) |
 | MOV-32 | sacar la mano por el camino más corto a la superficie | perpendicular al cuerpo, o una dirección fija | acaba detrás del otro hombre | quedan 9 a 16 cm dentro | hacia las propias costillas (MOV-31) | Descartado | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
-| MOV-33 | muñecas que un brazo humano puede hacer | el 62 % del giro va al antebrazo; más de 105 grados de giro u 85 de flexión se sustituye | - | fotogramas con más de 70 grados entre mano y antebrazo en `gev2-spain`: 289 → 0 | cortar el giro en un tope no sirve: salta al pasar por 180 grados (17 huesos rápidos en una jugada) | Aprobado para continuar | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
+| MOV-33 | muñecas que un brazo humano puede hacer | el 62 % del giro va al antebrazo; más de 105 grados de giro u 85 de flexión se sustituye | - | fotogramas con más de 70 grados entre mano y antebrazo en `gev2-spain`: 311 → 0 (102 a 182 en las otras cuatro → 0) | cortar el giro en un tope no sirve: salta al pasar por 180 grados (17 huesos rápidos en una jugada) | Aprobado para continuar | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
 | MOV-34 | jugadores que esperan y están vivos | `motion/life.py`: respiración, hombros, codos, muñecas y dedos, cada uno a su ritmo | - | tronco 2 grados, brazos 3 a 5, dedos 9 a 14 | con la mitad no se ve a 2,5 m; en la mano que bota, la palma se separa del balón | Prometedor | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
 | MOV-35 | bandeja con la mano de fuera | palma encima y detrás del balón, dedos hacia el aro | - | antebrazo girado de 0 a 105 grados | desde debajo del balón, el antebrazo tendría que girar 175: descartado | Prometedor | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
 | MOV-36 | más sitio entre defensores para que no se toquen | 0,86 m como mínimo | - | 27 fotogramas de cruce en otro sitio | vale 0,66; solo `gev2-zone23` usa 0,78 | Descartado | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
 | MOV-37 | diez jugadores de pie para una apertura | `gev2-lineup` (fila) y `gev2-lineup-wedge` (cuña), con captura real de cinco personas | - | 0 patinazos de más de 2 cm; la cadera del que más se mueve recorre 18 cm en 9 s | en triángulo de bolos la última fila no se ve | Prometedor | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
+| MOV-38 | un tiro empieza con los dos pies en el suelo | último pie de la bandeja y ambos pies del tiro apoyados hasta que el cuerpo sube | - | antes el bloqueo de pies los dejaba 8 cm en el aire; ahora separados 0,19 a 0,33 m, centrados bajo el tirador | bajar los pies sin ensanchar la base: una zapatilla encima de la otra (tobillos a 9 cm) | Aprobado para continuar | ola 3, `gev2/w3-bodies`, `b6e465a` |
 
 ## BAL · Física del balón
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
