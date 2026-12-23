@@ -41,6 +41,7 @@ TOBALL = 0.25                  # the grip turns this much from the way the chest
 EARLY, LATE = 0.18, -0.20      # share of the hold by which the ball is ahead of the file in the middle of its way before an overhead pass, behind it between the dribble and a shot
 PUSH = 0.35                    # so much further behind the ball at the release of a pass
 FOLLOWS = (0.24, 0.95)         # s, share of the arm: both arms follow a pass that long and that far
+REACH = (1.02, 0.90)           # share of the arm of the further hand at the release of a pass (the shoulder gives the rest) and at the catch
 STRETCH = np.radians(18)       # largest turn of the collarbone towards a ball that the straight arm does not reach
 SOFT = 0.5         # share of the closing speed left in the frame after a catch: 0.62 kg of ball against the hands and part of the forearms
 
@@ -160,13 +161,13 @@ class Refit:
         """{'L': (shoulder track, length shoulder to palm), 'R': ...}"""
         return {s: (h.sh, float(np.median(np.linalg.norm(h.el - h.sh, axis=1) + np.linalg.norm(h.wr - h.el, axis=1) + np.linalg.norm(h.palm - h.wr, axis=1)))) for s, h in self.hand(pid).items()}
 
-    def reachable(self, pid, t, X, both=False):
-        """ball centre X at time t, pulled back to where the nearer arm, almost straight, still has its palm on the ball (both: the further one, with a bent elbow)"""
+    def reachable(self, pid, t, X, both=0.0):
+        """ball centre X at time t, pulled back to where the nearer arm, almost straight, still has its palm on the ball (both: the further one, stretched to that share of its length)"""
         if both:
             S = [(lerp_at(S, t * self.fps), ln) for S, ln in self.arm(pid).values()]
             mid = 0.5 * (S[0][0] + S[1][0])
             for _ in range(3):
-                over = max(float(np.linalg.norm(X - c)) - 0.90 * ln for c, ln in S)
+                over = max(float(np.linalg.norm(X - c)) - both * ln for c, ln in S)
                 X = X - norm(X - mid) * max(0.0, over)
             return X
         d, over = min(((X - lerp_at(S, t * self.fps), ln) for S, ln in self.arm(pid).values()), key=lambda q: np.linalg.norm(q[0]) - q[1])
@@ -483,7 +484,7 @@ class Refit:
             f = PS.solve(style, P0 + d0, P1 + d1, t0, t1)
             q['T0'], d0 = self.stroke(a, t0, f.vel(t0), 1, 0.15)
             q['T1'], d1 = self.catch(e['to'], b, t1, self.soft(b, t1, f.vel(t1)), nxt)
-            d0, d1 = self.reachable(e['from'], t0, P0 + d0, self.two) - P0, self.reachable(e['to'], t1, P1 + d1, self.two) - P1
+            d0, d1 = self.reachable(e['from'], t0, P0 + d0, REACH[0] * self.two) - P0, self.reachable(e['to'], t1, P1 + d1, REACH[1] * self.two) - P1
         q.update(flight=f, pos=f.pos, base0=a, base1=b, v1=self.soft(b, t1, f.vel(t1)))
         kind = style if style != 'overhead' or f.speed * (t1 - t0) < 6.5 else 'skip'
         msgs, prop = PS.check(f, kind)
