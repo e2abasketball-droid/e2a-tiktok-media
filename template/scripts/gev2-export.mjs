@@ -27,7 +27,11 @@ const name = (f, ext) => `f${String(f).padStart(5, '0')}.${ext}`;
 if (argv[0] === '--worker') {
   // one hold of the lock: goes on with the first missing frame of its segment, stops when the time is over
   // (a job with `pick` = {frame: file} renders single frames of one edit: the proof sheets of tools/gev2/edit_sheets.py)
-  const J = JSON.parse(fs.readFileSync(argv[1], 'utf8')), pick = J.pick ? Object.keys(J.pick).map(Number).filter((f) => !fs.existsSync(J.pick[f])).sort((x, y) => x - y) : null;
+  // (`sets` = lists of frames in order of importance: a slot takes the first list that is not finished, whenever its turn comes; `until` = ms: after that it leaves at once)
+  const J = JSON.parse(fs.readFileSync(argv[1], 'utf8'));
+  if (J.until && Date.now() > J.until) { console.log('too late: nothing rendered'); process.exit(0); }
+  if (J.sets) J.pick = Object.fromEntries((J.sets.find((s) => s.some((f) => !fs.existsSync(path.join(J.dir, name(f, J.ext))))) ?? []).map((f) => [f, path.join(J.dir, name(f, J.ext))]));
+  const pick = J.pick ? Object.keys(J.pick).map(Number).filter((f) => !fs.existsSync(J.pick[f])).sort((x, y) => x - y) : null;
   const file = (f) => (pick ? J.pick[f] : path.join(J.dir, name(f, J.ext))), has = (f) => fs.existsSync(file(f));
   let a = pick ? pick[0] ?? Infinity : J.from, b;
   while (!pick && a <= J.to && has(a)) a++;

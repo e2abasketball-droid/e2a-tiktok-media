@@ -164,6 +164,23 @@ class Sheets(unittest.TestCase):
         return subprocess.run(['node', 'scripts/gev2-export.mjs', f'{d}/demo.json', f'{d}/x.mp4', *a], cwd=R / 'template', capture_output=True, text=True)
 
 
+class WaitingSlot(unittest.TestCase):
+    """a job that waits in the queue for the lock: decides what to do when its turn comes (no browser is started in these cases)"""
+    def run_job(self, **job):
+        with tempfile.TemporaryDirectory() as d:
+            for f in job.pop('there', []):
+                Path(d, f'f{f:05d}.jpg').touch()
+            Path(d, 'job.json').write_text(json.dumps({'dir': d, 'ext': 'jpg', 'props': {}, 'serveUrl': '-', **job}))
+            r = subprocess.run(['node', 'scripts/gev2-export.mjs', '--worker', f'{d}/job.json'], cwd=R / 'template', capture_output=True, text=True)
+            return r.returncode, r.stdout
+
+    def test_leaves_at_once_when_it_is_too_late(self):
+        self.assertEqual(self.run_job(sets=[[0, 2]], until=1), (0, 'too late: nothing rendered\n'))
+
+    def test_nothing_left_in_any_list(self):
+        self.assertEqual(self.run_job(sets=[[0, 2], [4]], there=[0, 2, 4]), (0, 'pictures: there already\n'))
+
+
 class Motion(unittest.TestCase):
     """the moving sketch (edit_motion.py): which shot a frame of the film shows, and the house lights"""
     def setUp(self):
