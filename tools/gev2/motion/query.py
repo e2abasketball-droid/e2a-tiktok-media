@@ -92,7 +92,7 @@ def build_queries(play, base):
                 q.events.append((e['type'], e['t0'], e['t1'], ''))
             elif e['type'] == 'reb' and e['player'] == pid:
                 q.events.append(('reb', e['t1'], e['t0'], ''))
-        q.screen = np.array([q.act('screen', t) for t in T])
+        q.screen = np.array([q.act('screen', t) or q.act('screen', t + 0.45) for t in T])      # he arrives wide, he does not widen afterwards
         q.stance = np.array([q.act('stance', t) for t in T])
         q.contest = np.array([q.act('contest', t) for t in T])
         q.over = T > end + 0.5 if end > 0 else np.zeros(n, bool)

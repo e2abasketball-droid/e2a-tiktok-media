@@ -120,6 +120,8 @@ class Matcher:
                     loc += self.bent
             if prof[S[i]] == 'screen':
                 loc += self.narrow
+                if stat[i]:
+                    loc += 15.0 * ~L.qs      # a set screener has both feet on the floor
             if prof[S[i]] in ('ready', 'relax', 'hold', 'drib'):
                 loc += self.close
             if hand is not None and hand[S[i]] != 0:
@@ -168,6 +170,8 @@ class Matcher:
             D = (A ** 2).sum(1)[:, None] + (B ** 2).sum(1)[None] - 2 * A @ B.T
             young = np.maximum(0, 3 - age[src]) * 0.8
             C = cost[src][:, None] + jump * 0.30 + 1.15 * np.maximum(D, 0) + young[:, None]
+            if prof[S[i]] == 'screen' and prof[S[i - 1]] == 'screen':
+                C += 8.0                     # a set screen: no change of pose, the feet stay where they are
             m = np.argmin(C, 0)
             cj = C[m, np.arange(len(tgt))]
             up = cj < best[tgt]

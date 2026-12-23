@@ -249,6 +249,11 @@ def stance_plan(con, balls, lows, n, fps=60, split=0.13):
                 score = trav - 0.04 * np.abs(k - 0.5 * (a0 + a1)) / max(L, 1)
                 score = np.where(ok, score, -1)
                 x = int(k[np.argmax(score)])
+                # the step happens when the captured foot travels, not at the start of the window that contains the travel
+                sp = np.linalg.norm(np.diff(b[x:min(x + w, n - 1) + 1, :2], axis=0), axis=1)
+                y = int(np.clip(round(x + (np.arange(len(sp)) * sp).sum() / max(sp.sum(), 1e-9) - 5.5), k[0], k[-1]))
+                if other[max(0, y - 2):y + 14].all():
+                    x = y
                 C[i][x:x + 12] = False
                 done = False
         if done:
@@ -369,7 +374,7 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
             if widen is not None and widen[k].max() > 0:       # a screener stands wide: anchor moved sideways, away from the other foot
                 o = (balls[1 - i][k, :2]).mean(0)
                 dv = A - o
-                A = A + dv / max(np.linalg.norm(dv), 1e-3) * float(np.clip(0.56 * sc - np.linalg.norm(dv), 0, 0.10)) * float(widen[k].mean())
+                A = A + dv / max(np.linalg.norm(dv), 1e-3) * float(np.clip(0.62 * sc - np.linalg.norm(dv), 0, 0.15)) * float(widen[k].mean())
             A = A + np.broadcast_to(shift, 3)[:2]
             y0 = (yaw[k] * w).sum() / w.sum()
             yy = y0 + shrink(yaw[k] - y0, np.radians(14))
@@ -380,6 +385,7 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
             pp = np.where(pp < 0, np.maximum(pp, np.radians(-28)), np.minimum(pp, np.radians(62)))
             # toes up only at the heel strike: a standing foot is flat or on its ball
             pp = np.where(pp < 0, pp * (1 - smooth01((np.arange(len(k)) - 5) / 8)), pp)
+            pp = np.where(np.maximum.accumulate(pp >= -0.01), np.maximum(pp, 0), pp)      # once flat, the toes do not come up again
             up = pp < -0.01                   # on the heel: no turn of the foot
             if up.any() and not up.all():
                 x = np.where(~up)[0]
