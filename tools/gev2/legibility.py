@@ -193,8 +193,8 @@ AXES = {
     'styles': ['signatureV2', 'cinematic3d', 'tacticalPro', 'signature', 'cinematic', 'tacticalStudio', 'darkElite', 'whiteLab', 'hybridBroadcast', 'nightGlass', 'goldenHour'],
     'lights': ['signatureV2', 'cinematic3d', 'tacticalPro', 'signature', 'arenaBroadcast', 'theatre', 'eliteCool', 'goldenHour', 'studioSoft', 'whiteLab', 'noirRim', 'daylight', 'fourPoint', 'corporate'],
     'grades': ['signature', 'cinematic', 'studio', 'darkElite', 'whiteLab', 'broadcast', 'heritage', 'signatureV2', 'cinematic3d', 'tacticalPro'],
-    'floors': ['honeyMaple', 'naturalOak', 'smokedOak', 'darkWalnut', 'ash', 'mattMaple', 'whiteLab', 'charcoal', 'navyGlass'],
-    'kits': ['navy', 'white', 'whiteGold', 'gold', 'ice', 'charcoal', 'midnight'],
+    'floors': ['honeyMaple', 'clearMaple', 'naturalOak', 'smokedOak', 'darkWalnut', 'ash', 'mattMaple', 'whiteLab', 'charcoal', 'navyGlass'],
+    'kits': ['navy', 'white', 'whiteGold', 'gold', 'ice', 'charcoal', 'midnight', 'cobalt'],
 }
 OVER = {'lights': lambda n: {'light': n}, 'grades': lambda n: {'grade': n}, 'floors': lambda n: {'court': {'wood': n}}, 'kits': lambda n: {'kits': {'O': n, 'X': n}}, 'styles': lambda n: {}}
 CAMS = {
@@ -220,9 +220,9 @@ def axis(a):
     if not a.sheet_only:
         jobs = [{'frame': 0, 'out': f'{a.out}/mask_{c}.png', 'props': {'spec': spec(a, names[0], c, True)}} for c in cams]
         jobs += [{'frame': 0, 'out': f'{a.out}/{a.axis}_{n}_{c}.jpg', 'props': {'spec': spec(a, n, c)}} for n in names for c in cams]
-        for i in range(0, len(jobs), 9):      # one hold of the render lock stays under 90 s
+        for i in range(0, len(jobs), 10):     # one hold of the render lock stays around 90 s
             jf = f'{a.out}/{a.axis}.{os.getpid()}.jobs.json'
-            json.dump({'serveUrl': a.serve, 'comp': 'Gev2Still', 'jobs': jobs[i:i + 9]}, open(jf, 'w'))
+            json.dump({'serveUrl': a.serve, 'comp': 'Gev2Still', 'jobs': jobs[i:i + 10]}, open(jf, 'w'))
             subprocess.run([f'{ROOT}/tools/gev2/lock.sh', 'node', 'scripts/gev2-stills.mjs', jf], cwd=f'{ROOT}/template', check=True)
             os.remove(jf)
     table = {}; sec = times(a, names, cams[0]) if a.time else {}

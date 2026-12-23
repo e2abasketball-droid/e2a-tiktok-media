@@ -20,7 +20,7 @@ export const ARENAS = {
   tacticalStudio: {kind: 'studio', bg: '#0A1120', bgTop: '#050912', wall: '#111C34', accent: '#F2C14E'},
   /** the house of signatureV2 and cinematic3d: boards a little quieter, so that they never win against a graphic */
   homeCourt: {kind: 'bowl', bg: '#080E1E', crowd: 0.88, seat: '#14264D', step: '#1A2238', led: '#EDBB4C', ledBg: '#0B1C3D', ledK: 1.2, boards: true, truss: true, roof: 0.85, house: true},
-  nightHouse: {kind: 'bowl', bg: '#040813', crowd: 0.92, seat: '#0D1730', step: '#0C1222', led: '#E9C46A', ledBg: '#071229', ledK: 0.95, boards: true, truss: true, phones: 0.04, roof: 0.4, roofColor: '#FFE3B8', house: true},
+  nightHouse: {kind: 'bowl', bg: '#040813', crowd: 0.92, seat: '#0D1730', step: '#0C1222', led: '#E9C46A', ledBg: '#071229', ledK: 0.95, boards: true, truss: true, phones: 0.015, roof: 0.4, roofColor: '#FFE3B8', house: true},
   /** one quiet navy room */
   drawingRoom: {kind: 'studio', bg: '#0C1426', bgTop: '#070C18', wall: '#15223F', accent: '#8F7534'},
   minimal: {kind: 'minimal', bg: '#0C1730', bgTop: '#050A16'},
@@ -320,7 +320,7 @@ export class Arena {
             float gy = abs(fract(p.y / 7.5) - 0.5) * 7.5, gx = abs(fract(p.x / 8.4 + 0.5) - 0.5) * 8.4, pu = abs(fract(p.x / 1.4) - 0.5) * 1.4;
             float main = max(smoothstep(0.5 + fw.y, 0.5, gy), 0.8 * smoothstep(0.32 + fw.x, 0.32, gx)), thin = smoothstep(0.07 + fw.x, 0.07, pu) * smoothstep(0.5, 0.15, fw.x);
             float wash = 0.35 + 0.65 * exp(-r * 5.0);
-            col += lc * k * (5.5 * lamp + 0.05 * halo) + mix(lc, vec3(0.45, 0.62, 1.0), 0.55) * (0.35 + 0.65 * k) * inside * wash * (0.0065 + 0.022 * main + 0.008 * thin);
+            col += lc * k * (5.5 * lamp + 0.05 * halo) + mix(lc, vec3(0.45, 0.62, 1.0), 0.55) * (0.35 + 0.65 * k) * inside * wash * (0.018 + 0.060 * main + 0.022 * thin);
           }
           gl_FragColor = vec4(col, 1.0); }`});
     const s = this.add(new THREE.SphereGeometry(75, 24, 16), m, W(0, 14, 0));
@@ -341,6 +341,8 @@ export class Arena {
     // base, post and arm (behind the baseline)
     box(1.15, 0.95, 1.7, 0.09, pad, W(0, -3.3, 0.49));
     box(0.5, 1.75, 0.42, 0.06, pad, W(0, -2.62, 1.55), -0.32);
+    // the logo on the pad of the stanchion: in the picture whenever the basket is
+    if (logoTex) { const p = this.add(new THREE.PlaneGeometry(0.98, 0.98 / LOGO_ASPECT), new THREE.MeshBasicMaterial({map: logoTex, transparent: true, depthWrite: false}), W(0, -2.435, 0.5), {reflect: true}); p.rotation.y = Math.PI; p.renderOrder = 2; (p.material as THREE.MeshBasicMaterial).color.setScalar(0.42 + 0.3 * this.dim.value); }
     const beam = (a: THREE.Vector3, b: THREE.Vector3, w: number, h: number) => {
       const x = this.add(new THREE.BoxGeometry(w, h, a.distanceTo(b)), steel, a.clone().lerp(b, 0.5), {reflect: true, shadow: true});
       x.lookAt(b);
@@ -501,7 +503,7 @@ export class Arena {
     // phone lights in the dark arena
     if (c.phones) {
       const L = ppl.filter(() => R() < c.phones!);
-      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.022, 6, 5), glow('#E8F0FF', 5), L.length);
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.018, 6, 5), glow('#E8F0FF', 3.2), L.length);
       const m = new THREE.Matrix4(), v = new THREE.Vector3();
       L.forEach((p, i) => { v.set(0.08, 1.02, 0.42).applyMatrix4(p.m); im.setMatrixAt(i, m.makeTranslation(v.x, v.y, v.z)); });
       im.frustumCulled = false;
@@ -562,9 +564,6 @@ export class Arena {
       for (const k of [-1, 1]) { box(0.3, h + 0.62, 4.9, W(x + k * (w / 2 + 0.15), y - 2.42, (h + 0.62) / 2), dark); box(0.028, h, 0.03, W(x + k * (w / 2 - 0.014), y + 0.04, h / 2), gold); }
       box(w + 0.6, 0.6, 4.9, W(x, y - 2.42, h + 0.32), dark);
       box(w, 0.028, 0.03, W(x, y + 0.04, h - 0.014), gold);
-      const t = new THREE.MeshBasicMaterial({map: ledTexture('E2A SPORTS', c.led ?? '#F2C14E', c.ledBg ?? '#0B1C3D', w / 0.5)});
-      t.color.setScalar(0.42 * (c.ledK ?? 1.4));
-      this.add(new THREE.PlaneGeometry(w, 0.5), t, W(x, y + 0.045, h + 0.33)).rotation.y = Math.PI;
       stand.push(person(at(x + sx * 1.15, y + 0.5, 0, 0, 1), ['#15181F', '#0B1C3D'], ['#15181F']));
     }
     // press on the baseline: photographers on low stools behind the boards, one TV camera on each side
@@ -611,8 +610,6 @@ export class Arena {
     ring.position.copy(W(0, 14, 7.6));
     this.cube.add(ring);
     this.group.add(this.cube);
-    // the logo on the pad of the stanchion: in the picture whenever the basket is
-    if (logoTex) { const p = this.add(new THREE.PlaneGeometry(0.98, 0.98 / LOGO_ASPECT), new THREE.MeshBasicMaterial({map: logoTex, transparent: true, depthWrite: false}), W(0, -2.435, 0.5), {reflect: true}); p.rotation.y = Math.PI; p.renderOrder = 2; (p.material as THREE.MeshBasicMaterial).color.setScalar(0.42 + 0.3 * this.dim.value); }
   }
 
   // -------------------------------------------------------------- courtside LED boards

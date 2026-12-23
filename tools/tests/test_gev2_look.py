@@ -88,3 +88,58 @@ def test_every_axis_has_an_override():
     assert all(f'  {n}: {{' in src for n in LG.AXES['lights']) and len(LG.AXES['lights']) >= 12
     src = open(os.path.join(ROOT, 'template', 'src', 'gev2', 'styles.ts')).read()
     assert all(f'  {n}: {{' in src for n in LG.AXES['styles'])
+
+
+# ---------------------------------------------------------------- presets as data (read from the TypeScript source)
+import re  # noqa: E402
+
+SRC = os.path.join(ROOT, 'template', 'src', 'gev2')
+
+
+def names(file, const):
+    """keys of one `export const X = {...} satisfies` table"""
+    t = open(os.path.join(SRC, file)).read()
+    body = t[t.index(f'export const {const} = {{'):]
+    return set(re.findall(r'^  (\w+): \{', body[:body.index('} satisfies')], re.M))
+
+
+def styles():
+    t = open(os.path.join(SRC, 'styles.ts')).read()
+    body = t[t.index('export const STYLES = {'):t.index('} satisfies Record<string, Style>')]
+    parts = re.split(r'^  (\w+): \{name:', body, flags=re.M)
+    return dict(zip(parts[1::2], parts[2::2]))
+
+
+def test_the_three_final_directions_exist_and_the_old_names_still_work():
+    S = styles()
+    assert {'signatureV2', 'cinematic3d', 'tacticalPro'} <= set(S)
+    assert {'signature', 'cinematic', 'tacticalStudio', 'darkElite', 'whiteLab', 'hybridBroadcast', 'nightGlass', 'goldenHour'} <= set(S)
+
+
+def test_every_style_points_to_presets_that_exist():
+    L, G, A, K, W = names('lights.ts', 'LIGHTS'), names('post.ts', 'GRADES'), names('Arena.tsx', 'ARENAS'), names('kits.ts', 'KITS'), names('Court.tsx', 'WOODS')
+    for n, t in styles().items():
+        get = lambda k: re.search(k + r": '(\w+)'", t)
+        assert get('light')[1] in L and get('grade')[1] in G and get('wood')[1] in W, n
+        assert get('arena') is None or get('arena')[1] in A, n
+        o, x = re.search(r"kits: \{O: '(\w+)', X: '(\w+)'\}", t).groups()
+        assert o in K and x in K and o != x and not {o, x} & {'maskO', 'maskX'}, n
+
+
+def test_final_directions_share_one_court_design():
+    S = styles()
+    assert all('...E2A_COURT' in S[n] for n in ('signatureV2', 'cinematic3d', 'tacticalPro'))
+
+
+def test_no_red_in_the_look():
+    """red belongs to a defensive error alone: no court, arena, light or grade colour may be red (rim iron and ball are objects, not colours of the look)"""
+    for f in ('styles.ts', 'lights.ts', 'post.ts'):
+        for h in re.findall(r"'#([0-9A-Fa-f]{6})'", open(os.path.join(SRC, f)).read()):
+            r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+            assert not (r > 150 and g < 0.45 * r and b < 0.45 * r), (f, h)
+
+
+def test_the_varnish_never_goes_back_to_dots():
+    """lamps stay out of the mirror image: neither the truss lamps nor the roof lamps are drawn by the mirror camera"""
+    t = open(os.path.join(SRC, 'Arena.tsx')).read()
+    assert 'face.layers.enable(1)' not in t and 'cam.layers.isEnabled(0) ? roof : 0' in t

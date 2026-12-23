@@ -13,6 +13,8 @@ export const WOODS = {
   naturalOak: {light: '#D3B48A', dark: '#A98558', tone: 0.75, grain: 0.75, gap: 0.5, rough: 0.42, reflect: 0.8},
   darkWalnut: {light: '#6E4A32', dark: '#3F281A', tone: 0.8, grain: 0.7, gap: 0.6, rough: 0.3, reflect: 1.35},
   ash: {light: '#C3B193', dark: '#9C8867', tone: 0.55, grain: 0.7, gap: 0.45, rough: 0.4, reflect: 0.85},
+  /** honey maple with less orange: still warm, but the ball stands out from it (LOOK.md) */
+  clearMaple: {light: '#DBB483', dark: '#B98B57', tone: 0.6, grain: 0.42, gap: 0.42, rough: 0.33, reflect: 1.0},
   /** amber brown, between oak and walnut: dark enough for light kits to glow, light enough for a midnight kit */
   smokedOak: {light: '#A8794B', dark: '#704A2A', tone: 0.72, grain: 0.62, gap: 0.55, rough: 0.3, reflect: 1.2},
   /** pale, matt, quiet boards: the floor of a drawing table */
@@ -286,7 +288,7 @@ export class Court {
       uProjR: {value: new THREE.Vector4(FLOOR.x0, FLOOR.y0, FLOOR.x1 - FLOOR.x0, FLOOR.y1 - FLOOR.y0)},
       uProjK: {value: new THREE.Vector3(cfg.proj?.gain ?? 1.5, cfg.proj?.under ?? 0.72, cfg.proj?.ink ?? 0)},
       uPool: {value: new THREE.Vector4(pool.c[0], pool.c[1], pool.r0, pool.r1)}, uPoolMin: {value: pool.min}, uApronW: {value: cfg.apronW ?? 2.1},
-      uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uLineAuto: {value: lum(V(w.light)) > 0.5 && lum(V(cfg.line)) > 0.5 ? 1 : 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? 0.9 : 0}, uReflM: {value: new THREE.Matrix4()},
+      uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uLineAuto: {value: lum(V(w.light)) > 0.6 && lum(V(cfg.line)) > 0.5 ? 1 : 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? 0.9 : 0}, uReflM: {value: new THREE.Matrix4()},
       uFoot: {value: Array.from({length: 20}, () => new THREE.Vector4(99, 99, 99, 99))}, uFootK: {value: new Array(20).fill(0)}, uBody: {value: Array.from({length: 10}, () => new THREE.Vector4(99, 99, 0, 1))},
       uMotto: {value: id.motto ? mottoTexture(id.text ?? 'MORE THAN A GAME') : null}, uInlayC: {value: V(id.inlay ?? '#C9A24D')}, uIdent: {value: new THREE.Vector4(id.inlay ? 1 : 0, id.motto ?? 0, id.seams ?? 0, id.stain ?? 0)}, uHalo: {value: cfg.halo ?? 0},
       uLamp: {value: Array.from({length: LAMPS}, (_, i) => new THREE.Vector4(...(lamps.at[i] ?? [0, 0, 10, 0])))}, uLampC: {value: V(lamps.color ?? '#FFF1DC')},
