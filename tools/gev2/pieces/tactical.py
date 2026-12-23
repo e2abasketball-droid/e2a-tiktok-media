@@ -348,10 +348,10 @@ class Piece:
         self.log.append(f"{'>'.join(who(play_at(time, clip[0])))} at {at} cost {cost:.2f}")
         return at
 
-    def number(self, floor, cam, time, d, o, clip, size, at=None, **args):
-        """metres between two players, live: the bars and the ring move, the figure stands still"""
+    def number(self, floor, cam, time, d, o, clip, size, at=None, soft=0.1, **args):
+        """metres between two players, live: the bars and the ring move, the figure stands still; soft = 0: it takes over what is there from one frame to the next"""
         at = at or self.still(cam, time, clip, size, lambda t: (d, o))
-        floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, 'size': size, 'at': at, **args}, 'clip': [round(q, 3) for q in clip], 'in': 0.1, 'out': 0.1})
+        floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, 'size': size, 'at': at, **args}, 'clip': [round(q, 4) for q in clip], 'in': soft, 'out': 0.1})
 
     def graphics(self, cam, time, go):
         s, b, T = self.s, self.b, self.T
@@ -366,18 +366,21 @@ class Piece:
         c2 = ex + 2 * b                                                # the second catch
         # never more than two graphics: the figure carries the ring and the floor of the receiver itself (still = it is there already)
         near = s.nearest(s.t_freeze, s.at(s.open_man, s.t_freeze), 'X')
-        floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near, 'ring': True}, 'clip': [g, ps], 'in': 0.1, 'out': 0.1})
         d0, same = s.helper if s.help else near, ch1['o'] == s.open_man
+        # the same disc and the same ring go over to the next graphic between two frames: a fade out and a fade in would blink
+        still = same and near == ch1['d']
+        over = (round(ps * FPS) - 0.5) / FPS if still else ps - 0.02
+        floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near, 'ring': True}, 'clip': [g, round(over if still else ps, 4)], 'in': 0.1, 'out': 0 if still else 0.1})
         # one place beside the open man for both: first how far his own man is, then how far the next one still has to run
         at = self.still(cam, time, [g + 0.6 * b, ex - 0.2], 1.05, lambda t: (d0 if t < s.t_freeze + 0.006 else ch1['d'], s.open_man)) if same else None
         # a breath between the two: another defender is measured, the number does not jump
         self.number(floor, cam, time, d0, s.open_man, [g + 0.6 * b, ps - 0.2], size=1.05, at=at, open=False)
         fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
-        self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.02, ex - 0.2], size=1.05, at=at, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
+        self.number(floor, cam, time, ch1['d'], ch1['o'], [over, ex - 0.2], size=1.05, at=at, soft=0 if still else 0.1, room='still' if still else True, open='still' if same else True, **{'from': ch1['t0']})
         # there a moment before the ball leaves: the whole way can be read, then it runs, it stands while he catches (that is the room he has) and leaves before the camera goes down
         self.number(floor, cam, time, ch2['d'], ch2['o'], [ex - 0.22, min(go, c2 + 0.84)], size=1.05, room=True, **{'from': s.t_freeze})
-        # the two the figure speaks about and the man with the ball keep their light
-        for a, z, who in ((g + 0.6 * b - 0.1, ps - 0.05, [d0, s.open_man, s.handler]), (ps - 0.1, ex - 0.25, [ch1['d'], ch1['o'], s.handler]), (ex - 0.3, go - 0.1, [ch2['d'], ch2['o'], s.last['from']])):
+        # the two the figure speaks about and the man with the ball keep their light; one goes over into the next (0.3 s), the hall does not pulse
+        for a, z, who in ((g + 0.6 * b - 0.1, ps + 0.05, [d0, s.open_man, s.handler]), (ps - 0.25, ex, [ch1['d'], ch1['o'], s.handler]), (ex - 0.3, go - 0.1, [ch2['d'], ch2['o'], s.last['from']])):
             calm.append({'clip': [round(a, 3), round(z, 3)], 'players': who, 'k': 0.55, 'in': 0.3, 'out': 0.3})
         fx.append({'fx': 'shotArc', 'args': {'from': s.shot['t0'], 'to': round(s.make, 3)}, 'clip': [go, T['extra'][1]], 'in': 0.05, 'out': 0.05})
         # light: full for the question, a little under full so that white words read on the pale floor; the hall goes down when time stops, the graphics carry the picture; full light comes with the shot

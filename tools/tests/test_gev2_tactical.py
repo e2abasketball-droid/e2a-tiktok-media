@@ -135,6 +135,22 @@ class Tactical(unittest.TestCase):
                     self.assertLessEqual(len(on), 2, f'{p}: {on}')
 
     # ---- the camera
+    def test_floor_and_light_do_not_blink_between_two_figures(self):
+        soft = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, x)))
+        for p, s, P, e, take in self.each():
+            def level(it, t):
+                (a, b), i, o = it['clip'], it['in'], it['out']
+                return min(soft((t - a) / i) if i else float(t >= a), soft((b - t) / o) if o else float(t <= b))
+            room = [f for f in take['floor'] if f['painter'] == 'room' or f['args'].get('room')]
+            if len(room) < 3 or room[1]['args']['room'] != 'still':
+                continue
+            a, z = room[0]['clip'][0] + 0.1, room[1]['clip'][1] - 0.1
+            for f in range(math.ceil(a * T.FPS), math.floor(z * T.FPS)):
+                self.assertAlmostEqual(sum(level(x, f / T.FPS) for x in room[:2]), 1.0, places=2, msg=f'{p} floor {f}')
+            calm = take['calm'][-3:]
+            for f in range(math.ceil((calm[0]['clip'][0] + 0.3) * T.FPS), math.floor((calm[-1]['clip'][1] - 0.3) * T.FPS)):
+                self.assertAlmostEqual(sum(level(x, f / T.FPS) for x in calm), 1.0, places=2, msg=f'{p} light {f}')
+
     def test_ball_and_rim_stay_while_the_camera_goes_round(self):
         """time stands still, only the camera moves: ball and rim are the two things that keep the direction of the attack"""
         for p, s, x, e, take in self.each():
