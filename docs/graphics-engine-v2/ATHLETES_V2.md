@@ -246,4 +246,7 @@ shading that made white shorts look stained. The final waist and arm hole close-
 - The five bodies share one topology and one jersey pattern; all are adult men. A women's team needs its own macro set and pattern.
 - `white` against `lab` and `navy` against `black` are not told apart (see Kits); the engine does not stop a spec from doing it.
 - White shorts keep a faint grey mottling when they fill the frame, and the side panel of the shorts has a few bright edge pixels. Not visible at 360 px.
+- Closest shots: calves and forearms are smooth (form, no veins or fine muscle lines), on light forearms faint facets show when an arm fills the frame, the
+  opening of the shorts has 30 corners per leg, the toe box of the shoe is a little flat and its pull tab shows a slit from the side.
+- An arm stretched far back (O2 in `gev2-iso`, 2.4 s) still leaves a small dent in the strap.
 - LOD1 looks like LOD0 up to about 350 px body height (compared as shaded drawings without textures); strap edges have small nicks when closer.
