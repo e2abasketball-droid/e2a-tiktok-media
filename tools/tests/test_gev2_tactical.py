@@ -63,6 +63,30 @@ class Tactical(unittest.TestCase):
                 x0, y0, x1, y1 = T.figure(s, r, t, f['args']['d'], f['args']['o'], f['args']['size'], f['args']['side'], f['args']['u'])
                 self.assertTrue(x0 > 0 and x1 < 1 and y1 < 0.8, f'{p}: {f["args"]["d"]} figure at {x0:.2f}..{x1:.2f}, {y1:.2f}')
 
+    def test_the_seconds_stand_alone(self):
+        """clear of the app buttons and of the subtitle, and no line of text is on while they run"""
+        src = open(f'{ROOT}/template/src/gev2/vfx/painters.ts').read()
+        self.assertIn('(0.92 + h / 2) * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))', src, 'generator and painter use one formula')
+        self.assertIn('(0.8 + 1.25 * h) * Math.sin(z)', src)
+        for p, e in self.E.items():
+            s, x, t0 = self.S[p], e['shots'][1], e['shots'][0]['duration']
+            f = next(f for f in x['floor'] if f['painter'] == 'contestClock')
+            for k in range(5):
+                c = f['clip'][0] + 0.2 + (f['clip'][1] - f['clip'][0] - 0.3) * k / 4
+                x0, _, x1, y1 = T.seconds(s, x['camera'][int(round(c * 30))]['rig'], T.play_at(x['time'], c), f['args']['id'], f['args']['size'], f['args']['side'])
+                self.assertTrue(x0 > 0.03 and x1 < 0.9 and y1 < 0.86, f'{p}: seconds at {x0:.2f}..{x1:.2f}, {y1:.2f}')
+            cues = next(q for q in e['layers'] if q['type'] == 'subtitles')['args']['cues']
+            on = [q['text'] for q in cues if q['t0'] < t0 + f['clip'][1] - 0.1 and q['t1'] > t0 + f['clip'][0] + 0.1]
+            self.assertEqual(on, [], p)
+
+    def test_titles_fit(self):
+        for p, e in self.E.items():
+            for q in e['layers']:
+                if q['type'] == 'hook':
+                    size = q['args']['size']
+                    self.assertTrue(110 < size <= 176, f'{p}: {q["args"]["lines"]} at {size}')
+                    self.assertGreaterEqual(T.title(q['args']['lines']), size)
+
     def test_at_most_two_ideas(self):
         for p, e in self.E.items():
             for x in e['shots']:
