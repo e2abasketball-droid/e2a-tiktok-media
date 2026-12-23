@@ -19,7 +19,7 @@ from engine import IX, alive, athletic, fk, footlock, rot2, straighten, synth  #
 from layers import arm_ik, arms_screen, calm_elbows, cloth, copy_arm, despike, fold, look_at, morphs, palm, smooth_arms, soften_arms, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
 from match import Matcher  # noqa: E402
-from mx import gauss, qconj, qmul, qrot, qz, smooth01, wrap, yaw_of  # noqa: E402
+from mx import gauss, qconj, qmul, qrot, qz, segdist, smooth01, wrap, yaw_of  # noqa: E402
 from query import build_queries, changes  # noqa: E402
 from track import load_play  # noqa: E402
 
@@ -209,6 +209,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
             loc = np.stack([loc[:, 0] - near * np.maximum(0, loc[:, 0] - 0.17 * q.sc), loc[:, 1] * (1 - near * np.clip(1 - 0.42 * q.sc / np.maximum(np.abs(loc[:, 1]), 1e-3), 0, 0.4))], 1)
             pull = gauss(rot2(cyb, loc) - rot2(th, rel[:, :2]), 4)
             nb = np.concatenate([r33[:, :2] + wb[:, None] * (r2 - r33)[:, :2] + rot2(th, rel[:, :2]) + pull, ball[:, 2:3]], 1)
+            leg = np.min([segdist(nb, nb + 1e-4, P[:, IX[f'{u}.{s}']], P[:, IX[f'{v}.{s}']]) - 0.121 - r * q.sc
+                          for s in 'LR' for u, v, r in (('thigh', 'shin', 0.085), ('shin', 'foot', 0.058))], 0)
+            nb[:, :2] -= pull * gauss(BH.dilate(smooth01((-0.02 - leg) / 0.05) * q.dribble, 8)[:, None], 6)      # not where his own leg passes
             nb[:, 2] += gauss((wb * (~q.dribble) * (c2 - c33_)[:, 2])[:, None], 4)[:, 0]
             # a lower body dribbles lower (the floor contact stays): scale the height over the ball radius
             kz = np.clip(1 + 0.9 * (r2[:, 2] - r33[:, 2]) / np.maximum(r33[:, 2] - 0.1, 0.4), 0.62, 1.12)
