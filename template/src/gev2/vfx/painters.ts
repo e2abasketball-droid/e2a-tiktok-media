@@ -286,10 +286,11 @@ const disc = (g: G, c: FloorCtx, o: V2, r: number, color: string, on: number) =>
   beam(g, arc(o[0], o[1], R), {color, w: 0.05, a: 0.95}, c.ink);
   g.restore();
 };
-/** {id, by?}: how much floor he has: nobody of the defence (or not the named defender) is inside the disc; live */
+/** {id, by?, ring?: true = his ring as well}: how much floor he has: nobody of the defence (or not the named defender) is inside the disc; live */
 registerPainter('room', (g, c, a) => {
   const o = c.foot(a.id), L = a.by ? dist(c.foot(a.by), o) : Math.min(...others(c, 'X').map((q) => dist(q.p, o)));
   disc(g, c, o, L - 0.5, col(c, a, 'attack'), c.since / (a.draw ?? 0.6));
+  if (a.ring) mark(g, c, a.id, 'open', easeOut(c.since / D));
 });
 /** {d, o, from, n?, size?, tail?, number?, room?, side?: 1 | -1 = right or left of the way as the camera sees it, u?: place along the way from the receiver, 0..1, open?: false = no ring
  *  at the receiver, 'still' = it is there already}: ONE rotation as a coach counts it. The order number runs with the defender, behind him lies the way he has run, in front of

@@ -366,8 +366,7 @@ class Piece:
         c2 = ex + 2 * b                                                # the second catch
         # never more than two graphics: the figure carries the ring and the floor of the receiver itself (still = it is there already)
         near = s.nearest(s.t_freeze, s.at(s.open_man, s.t_freeze), 'X')
-        floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near}, 'clip': [g, ps], 'in': 0.1, 'out': 0.1})
-        floor.append({'painter': 'playerRing', 'args': {'ids': [s.open_man], 'state': 'open'}, 'clip': [g, ps + 0.08], 'in': 0.1, 'out': 0.1})
+        floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near, 'ring': True}, 'clip': [g, ps], 'in': 0.1, 'out': 0.1})
         d0, same = s.helper if s.help else near, ch1['o'] == s.open_man
         # one place beside the open man for both: first how far his own man is, then how far the next one still has to run
         at = self.still(cam, time, [g + 0.6 * b, ex - 0.2], 1.05, lambda t: (d0 if t < s.t_freeze + 0.006 else ch1['d'], s.open_man)) if same else None
