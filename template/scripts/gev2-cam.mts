@@ -4,6 +4,8 @@
 //     preset <play id> <preset> <out.json> ['{"seconds":4,"time":[[0,1],[4,5]]}']      one shot with that camera
 //     auto <play id> <out.json> [--style signature|cinematic|tactical] [--seconds 24]     shot list of a reel
 //     check <spec.json | edit.json> [--json report.json]    camera validator, exit code 1 when something FAILs (a PASS is not an approval)
+//     fill <plan.json> <edit.json>                  an edit whose shots name a preset and effects of events instead of camera keys: solves all of them (docs CAMERA.md "Fill")
+//     balance [play ids] [--style signature,tactical]   where the action sits in the frame (automatic direction and one long tactical shot per play)
 //     sample <spec.json> <out.json> [frames=12]     the same frames as ONE quick spec: scripts/gev2-clip.mjs out.json folder/ renders the contact sheet of an edit
 //     geo <spec.json | edit.json> <out.json>        per frame: ball, bodies, floor words on the screen, movement; when overlays are on (for tools/gev2/qc)
 //     previs <spec.json> <out.jpg> [frames=12] [columns=6]  contact sheet with simple figures in a second, no render (safe area drawn)
@@ -51,6 +53,46 @@ if (cmd === 'presets') {
   if (opt('json')) fs.writeFileSync(opt('json')!, JSON.stringify(rep, null, 1));
   console.log(cam.reportText(rep));
   process.exitCode = rep.verdict === 'FAIL' ? 1 : 0;
+} else if (cmd === 'fill') {
+  // plan = edit JSON; a shot may say {"preset": "elevated", "params": {"goal": 0.2}, "vfx": [{"effect": "screenImpact", "event": "screen_impact-1", "clip": [0.9, 2]}]}. Everything else is passed on.
+  const V = await import('../src/gev2/vfx/catalogue.ts'), E = read(a[0]), fps = E.fps ?? 30;
+  let after: any;
+  E.shots = E.shots.map((q: any, i: number) => {
+    const {preset, params = {}, vfx = [], ...s} = q;
+    if (s.still) { after = undefined; return s; }
+    const st = stageOfSpec(s), time = s.time ?? [[0, 0], [s.duration, s.duration]], out = {...s, play: st.play, intel: st.intel, time, fps};
+    if (preset) {
+      const {after: back, allow, ...P} = params, m = cam.make(preset as cam.PresetName, st, {seconds: s.duration, time, fps, ...(back === false || !after ? {} : {after: {...after, ...(back ?? {})}}), ...P}), f = m.framing;
+      out.camera = m.keys;
+      out.cam = {role: cam.PRESETS[preset as cam.PresetName].role, preset, essential: cam.essentialOf(f, (c) => cam.timeAt(time, c)), ...(s.cam ?? {}), ...(allow ? {allow} : {})};
+      const last = cam.fromCam(cam.camOf({spec: out, stage: st} as any, s.duration - 1 / fps));
+      after = {yaw: last.yaw, pitch: last.pitch, size: f.ends[1]};
+      console.log(`${String(i).padEnd(2)} ${(s.cam?.beat ?? '').padEnd(8)} ${preset.padEnd(15)} ${s.duration.toFixed(2)} s  play ${time[0][1].toFixed(2)}-${time[time.length - 1][1].toFixed(2)}  yaw ${f.yaw.map((x) => x.toFixed(0)).join('..')} pitch ${f.pitch.map((x) => x.toFixed(0)).join('..')} fov ${f.fov}  players ${(100 * f.mean).toFixed(0)} % (smallest ${(100 * f.smallest).toFixed(0)}), hidden ${(100 * f.hidden).toFixed(0)} %`);
+    }
+    // effects by the id of their event (or by hand with players and play seconds): words, dimming and geometry come from the catalogue
+    const items = V.join(...vfx.map((v: any) => {
+      const e = v.event ? st.intel!.events.find((x) => x.id === v.event) : V.own(v.players ?? [], v.t?.[0] ?? 0, v.t?.[1] ?? 99, v.geometry ?? {});
+      if (!e) throw new Error(`no event "${v.event}" in ${st.play.id}`);
+      const F = V.effect(v.effect), o = {clip: v.clip as [number, number], play: st.play, intel: st.intel!, words: v.words !== false, frozen: v.frozen}, b = V.join(F.build(e, o), {calm: v.calm === false ? [] : V.calmFor(F, e, o, v.calm)}), beat = v.beat ?? `${i}-${v.effect}`;
+      if (v.args) for (const x of [...b.floor, ...b.fx]) if (!v.on || v.on.includes((x as any).painter ?? (x as any).fx)) (x as any).args = {...(x as any).args, ...v.args};
+      if (v.label) b.labels = b.labels.map((x, k) => ({...x, ...(Array.isArray(v.label) ? v.label[k] ?? {} : v.label)}));
+      for (const l of [b.floor, b.fx, b.labels, b.calm]) for (const x of l) (x as any).beat = beat;
+      return b;
+    }));
+    for (const k of ['floor', 'fx', 'labels', 'calm'] as const) if (items[k].length) out[k] = [...(s[k] ?? []), ...items[k]];
+    return out;
+  });
+  fs.writeFileSync(a[1], JSON.stringify(E));
+} else if (cmd === 'balance') {
+  // share of the frame below the lowest essential foot and height of the middle of the action, whole play in one `elevated` shot and every shot of the auto director
+  const ids = a.filter((x, i) => !x.startsWith('--') && !(a[i - 1] ?? '').startsWith('--')), rows: number[][] = [], pct = (x: number) => `${(100 * x).toFixed(0)} %`.padStart(6);
+  for (const id of ids.length ? ids : ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation']) {
+    const s = stage(id), S = s.duration - 0.4, time: [number, number][] = [[0, 0.2], [S, 0.2 + S]], m = cam.make('elevated', s, {seconds: S, time}), whole = {camera: m.keys, duration: S, fps: 30, time, cam: {role: 'tactical', preset: 'elevated (whole)', essential: cam.essentialOf(m.framing, (c) => cam.timeAt(time, c))}} as any;
+    const say = (name: string, shots: any[]) => { const r = cam.checkShots(shots.map((x) => ({spec: x, stage: s})), {fps: 30}); for (const q of r.shots) { const h = q.players.reduce((x, p) => x + p.height, 0) / Math.max(1, q.players.length); rows.push([['tactical', 'wide', 'intro'].includes(q.role) ? 1 : 0, q.below, q.centre, h]); console.log(`${id.padEnd(14)} ${name.padEnd(10)} ${(q.preset ?? q.role).padEnd(17)} action at ${pct(q.centre)}  below the feet ${pct(q.below)}  above the heads ${pct(q.above)}  players ${pct(h)}`); } console.log(`${id.padEnd(14)} ${name.padEnd(10)} ${r.verdict} ${r.findings.map((f) => `${f.level} ${f.code} ${f.shot}`).join(', ')}`); };
+    say('one shot', [whole]);
+    for (const style of opt('style', 'signature')!.split(',')) say(style, cam.autoShots(s.play, s.intel!, {anim: s.anim, style: style as cam.DirectorStyle, seconds: 22}).shots);
+  }
+  for (const [k, n] of [[1, 'tactical, wide, intro'], [0, 'action, hero, detail, replay']] as [number, string][]) { const L = rows.filter((r) => r[0] === k), av = (i: number) => L.reduce((x, r) => x + r[i], 0) / Math.max(1, L.length); console.log(`MEAN ${n.padEnd(30)} ${L.length} shots: action at ${pct(av(2))}, below the feet ${pct(av(1))}, players ${pct(av(3))}`); }
 } else if (cmd === 'sample') {
   // one play, one world: time and camera jump from key to key, so n frames of a whole edit cost one short render
   const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], n = Number(a[2] ?? 12), total = shots.reduce((q: number, s: any) => q + s.duration, 0), time: number[][] = [], camera: any[] = [], labels: string[] = [];

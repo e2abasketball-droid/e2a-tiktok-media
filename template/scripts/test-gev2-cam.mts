@@ -85,6 +85,12 @@ test('smart framing keeps whole bodies and ball inside the safe area, large and 
   assert.ok(F.accel < 1.2, `acceleration ${F.accel}`);
   assert.deepEqual(cam.frameFor(S0, {ids, window: [0, 4], yaw: [-60, 60], pitch: [50, 65], refs: 2, calm: [0.7, 1.2]}).keys, F.keys, 'same input, same camera');
 });
+test('height of the action: the middle of the bodies goes where it is wished, the safe area wins, nobody is lost and the camera stays calm', () => {
+  const look = (aim?: number, b = 0.2) => { const f = cam.frameFor(S0, {seconds: 4, time: [[0, 0], [4, 4]], need: () => ({ids: ['O1', 'X1'], ball: true}), yaw: 0, pitch: 58, fov: 40, safe: {b}, goal: 0.2, max: 0.24, aim}), r = cam.checkShots([{spec: spec(f.keys, {cam: {role: 'tactical', essential: [{ids: ['O1', 'X1'], t0: 0, t1: 4}]}}), stage: S0}], {fps: FPS}); return {...r.shots[0], accel: f.accel, cut: r.findings.filter((x) => ['cut-off', 'safe-area', 'ball-out'].includes(x.code)).length}; };
+  const free = look(), high = look(0.4), mid = look(0.52), low = look(0.99);
+  assert.ok(Math.abs(high.centre - 0.4) < 0.03 && Math.abs(mid.centre - 0.52) < 0.03, `${high.centre.toFixed(2)} ${mid.centre.toFixed(2)}`); assert.ok(mid.below < high.below - 0.08 && mid.above > high.above + 0.08);
+  assert.ok(low.below >= 0.185 && low.cut === 0, `feet stay above the subtitle: ${low.below.toFixed(3)}`); assert.equal(high.cut + mid.cut + free.cut, 0); assert.ok(mid.accel <= Math.max(0.9, 1.15 * free.accel), `${mid.accel} ${free.accel}`);
+});
 test('a corner far away does not make everybody small: the least important player is left out', () => {
   const F = cam.frameFor(S0, {need: () => ({ids: ['O1', 'X1', 'O3'], ball: true}), window: [0, 4], yaw: 0, pitch: 57, min: 0.17});
   assert.deepEqual(F.need(1).ids, ['O1', 'X1']);

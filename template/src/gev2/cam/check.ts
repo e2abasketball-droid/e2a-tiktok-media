@@ -18,7 +18,9 @@ export type CamMeta = {role?: Role; preset?: string; why?: string; allow?: strin
 export type CheckShot = {spec: ShotLite['spec'] & {cam?: CamMeta}; stage: Stage};
 export type Finding = {level: 'FAIL' | 'WARN'; code: string; shot: number; clip: number; play?: number; text: string; value?: number};
 export type Seen = {id: string; inside: number; safe: number; hidden: number; small: number; height: number};
-export type ShotReport = {shot: number; role: Role; preset?: string; seconds: number; players: Seen[]; ball: {inside: number; hidden: number}; refs: number; speed: number; accel: number; flow: number; turn: number; keys: number};
+export type ShotReport = {shot: number; role: Role; preset?: string; seconds: number; players: Seen[]; ball: {inside: number; hidden: number}; refs: number; speed: number; accel: number; flow: number; turn: number; keys: number;
+  /** where the action sits: mean height of the middle of the essential bodies (0 top .. 1 bottom), share of the frame below the lowest essential foot, share above the highest head */
+  centre: number; below: number; above: number};
 export type CutReport = {after: number; clip: number; angle: number; size: number; type: string; ok: boolean};
 export type CamReport = {verdict: 'PASS' | 'WARN' | 'FAIL'; note: string; shots: ShotReport[]; cuts: CutReport[]; findings: Finding[]};
 export const NOTE = 'A PASS only means that no error was found. It is NOT an approval for publishing: a person has to watch the video.';
@@ -58,7 +60,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
     // ------------------------------------------------ bodies, ball, references, places
     const step = o.step ?? 0.1, m = Math.max(3, Math.round(d / step)), who = new Map<string, {n: number; in: number; safe: number; hid: number; small: number; h: number; first: Record<string, number>}>();
     let ballIn = 0, ballHid = 0, refs = 0, stops = 0, near = 0, nearAt = -1;
-    const H: number[] = [];
+    const H: number[] = [], sit = {c: 0, b: 0, a: 0, n: 0};
     let ballOut = -1;
     const from = role === 'intro' ? 0.7 * d : 0; // the opening move is judged where it lands
     let used = 0;
@@ -66,12 +68,13 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
       const c = (i / m) * (d - 1e-3), t = play(c), cam = camOf(s, c), v = viewOf(cam, asp);
       const ob = obstacle(cam.pos, S, t, 0.12);
       if (ob && !stops++) add('FAIL', 'place', c, `camera ${ob.startsWith('inside') ? ob : `in the ${ob}`}`);
-      let hh = 0, hn = 0;
+      let hh = 0, hn = 0, cy = 0, lo = 0, hi = 1;
       const E = essentials(s, t, role);
-      for (const e of E) { const P = S.points(e.id, t, e.part).map(v), ys = P.map((p) => p.y); hh += Math.max(...ys) - Math.min(...ys); hn++; }
+      for (const e of E) { const P = S.points(e.id, t, e.part).map(v), ys = P.map((p) => p.y), y0 = Math.min(...ys), y1 = Math.max(...ys); hh += y1 - y0; cy += (y0 + y1) / 2; lo = Math.max(lo, y1); hi = Math.min(hi, y0); hn++; }
       H.push(hn ? hh / hn : 0);
       if (c < from) continue;
       used++;
+      if (hn) { sit.c += cy / hn; sit.b += Math.max(0, 1 - lo); sit.a += Math.max(0, hi); sit.n++; }
       for (const e of E) {
         const w = who.get(e.id) ?? {n: 0, in: 0, safe: 0, hid: 0, small: 0, h: 0, first: {}}, P = S.points(e.id, t, e.part).map(v), ys = P.map((p) => p.y), h = Math.max(...ys) - Math.min(...ys);
         const ins = P.every((p) => p.d > 0.15 && p.x > -0.005 && p.x < 1.005 && p.y > -0.005 && p.y < 1.005), sf = ins && P.every((p) => p.x > 0.015 && p.x < 0.985 && p.y > SAFE.t - 0.03 && p.y < 1 - SAFE.b + 0.04);
@@ -127,7 +130,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
       if (top(jump) <= 0.02 && top(ac) > 2 * L.accel) add('FAIL', 'jerk', when(ac), `camera acceleration ${top(ac).toFixed(1)} frame heights/s2 (${role}: at most ${L.accel})`, top(ac));
       else if (top(jump) <= 0.02 && top(ac) > L.accel) add('WARN', 'jerk', when(ac), `camera acceleration ${top(ac).toFixed(1)} frame heights/s2 (${role}: at most ${L.accel})`, top(ac));
     }
-    R.push({shot: k + 1, role, preset: s.spec.cam?.preset, seconds: d, players, ball: {inside: bi, hidden: bh}, refs: refs / used, speed: top(sp), accel: top(ac), flow: top(fm), turn: top(turn), keys: s.spec.camera.length});
+    R.push({shot: k + 1, role, preset: s.spec.cam?.preset, seconds: d, players, ball: {inside: bi, hidden: bh}, refs: refs / used, speed: top(sp), accel: top(ac), flow: top(fm), turn: top(turn), keys: s.spec.camera.length, centre: sit.c / Math.max(1, sit.n), below: sit.b / Math.max(1, sit.n), above: sit.a / Math.max(1, sit.n)});
     ends.push({s, role, a: cams[0], b: camOf(s, d - 1 / fps), ta: play(0), tb: play(d - 1 / fps), ha: H[0], hb: H[H.length - 1], at, d, allow});
     at += d;
   });
@@ -156,7 +159,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
 export const reportText = (r: CamReport): string => {
   const p = (x: number) => `${Math.round(100 * x)}%`.padStart(4), L = [`camera: ${r.verdict}`];
   for (const s of r.shots) {
-    L.push(`shot ${s.shot} ${(s.preset ?? s.role).padEnd(14)} ${s.seconds.toFixed(1)} s | ball in ${p(s.ball.inside)} hidden ${p(s.ball.hidden)} | 2+ references ${p(s.refs)} | picture ${s.flow.toFixed(2)} h/s, camera ${s.speed.toFixed(1)} m/s, ${s.accel.toFixed(1)} h/s2`);
+    L.push(`shot ${s.shot} ${(s.preset ?? s.role).padEnd(14)} ${s.seconds.toFixed(1)} s | ball in ${p(s.ball.inside)} hidden ${p(s.ball.hidden)} | 2+ references ${p(s.refs)} | picture ${s.flow.toFixed(2)} h/s, camera ${s.speed.toFixed(1)} m/s, ${s.accel.toFixed(1)} h/s2 | action at ${p(s.centre)} of the height, ${p(s.below)} below the feet`);
     L.push('        ' + s.players.map((q) => `${q.id} in ${p(q.inside)} hidden ${p(q.hidden)} height ${p(q.height)}`).join(' | '));
   }
   for (const c of r.cuts) L.push(`cut ${c.after}-${c.after + 1} at ${c.clip} s: ${c.angle} degrees, size x${c.size}${c.type === 'cut' ? '' : `, ${c.type}`} ${c.ok ? 'ok' : 'SEE BELOW'}`);
