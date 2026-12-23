@@ -6,7 +6,7 @@
     cd template && node scripts/gev2-export.mjs /tmp/gev2/out/tac/rotation.json /tmp/gev2/out/tac/rotation.mp4 --preset reel --serve <bundle>
 
 Idea of the piece: a question on the picture of the decision, and a camera that goes for the answer. The film opens with what the man with the ball sees (the open man is in the
-picture, small and far away), runs back to the start, plays the drive, stops on the same picture, and this time the camera travels round to the weak side: the viewer finds the
+picture, small and far away), runs back to the start, plays the drive, stops at the same moment, and this time the camera travels round to the weak side: the viewer finds the
 open man himself, half a second before the graphic does. One idea carries the whole film: DISTANCE. The same figure in the same place counts how far the defence still has to run.
 Every number on the screen is measured in the play (feet of the drawn bodies, <play>.intel.json). Nothing here is typed in metres or seconds when a mark, an event or a beat
 exists. Another play = one entry in LESSON (three marks and eight short texts).
@@ -15,8 +15,8 @@ SHOT TABLE (beats of 0.48 s)
  #  name      beats  what the viewer gets                             why                                camera                              words
  1  question    4    the decision stands still, then back to the      a question on a picture that        what he sees: ball near, help in     the question (complete in
                      start (last beat)                                hides the answer                    front of him, the far corner         the first frame: the cover)
- 2  act         6    the drive; on beat 3 one defender leaves his     the cause of everything: the        behind the attacker, drives with     who has to help
-                     man: slow, all others step back, HELP            loudest second of the film          him
+ 2  act         6    the drive; on beat 3 one defender leaves his     the cause of everything: the        behind him, a step to the side (his  who has to help
+                     man: slow, all others step back, HELP            loudest second of the film          back would hide the ball)
  3  freeze      7    time stands still, the camera goes round, then   he finds the open man himself,      over the play to the weak side,      his man is alone
                      the free floor and the distance                  then the picture proves it          ball and next defender stay in it
  4  pass        5    first pass, first rotation, metres run live      the order of the defence            same place, follows the ball         first rotation
