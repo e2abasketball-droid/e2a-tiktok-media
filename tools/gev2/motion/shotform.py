@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Shooting form: one hand shoots, the other one guides. Rewrites arms, wrists, the turn of the trunk and the ball in the hands of a jump shot.
+
+    python3 tools/gev2/motion/shotform.py --play P.json --anim x.anim.json [--out y.anim.json] [--report r.json] [--style NAME]      (default: same file)
+
+Stage of bodies.py right after ball/refit.py. The flight is authored: release point, release time and everything after it stay as they are, to the bit.
+The eight phases (frames of 1/60 s before / after the release; the numbers of the form come from the captured shots 124_03 and 124_04 of the CMU library):
+  preparation, stop, balance    the ball of the file in both palms, blended in from -34 on; feet and jump belong to the body engine
+  elevation                     the ball goes to the set point of the style: elbow under it, wrist bent back 50 to 60 degrees, guide palm on its side
+  extension                     elbow, then wrist: 8 to 11 frames instead of the 3 of a push, the ball reaches exactly the speed of its flight
+  wrist release                 the guide hand has left 3 to 5 frames earlier and stays where it was; the wrist breaks within 0.12 s
+  flight                        long arm at 60 degrees, loose hand, for 0.45 to 0.6 s
+  landing                       guide hand down first, then the shooting hand
+The trunk is turned up to 22 degrees away from the shooting side, so that this shoulder is ahead (captured: 21 to 38), the head stays on the ring.
+Styles are chosen from the play (`form` in the shot event overrides them): `pocket` catch and shoot, `corner` three from the corner, `high` pull-up or big man.
+"""
+import argparse
+import json
+import os
+import pathlib
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', 'ball'))]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))      # tools/: `common` and `states` by their full names, the Lab has them too
+from anim import Anim, Rig, qconj, qmul, qrot, rle  # noqa: E402
+from gev2.ball.common import HOLD, R, RIM, refresh_arm_morphs, seg_dist  # noqa: E402
+from behave import open_hand  # noqa: E402
+from engine import IX, fk  # noqa: E402
+from layers import arm_ik, mixc  # noqa: E402
+from layers import palm as palm_of  # noqa: E402
+from mx import align, gauss, qz, smooth01, unit, wrap, yaw_of  # noqa: E402
+from retarget import REST  # noqa: E402
+
+FPS, G = 60, 9.81
+UP = np.array([0.0, 0.0, 1.0])
+ARMS = ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')
+# set: ball centre from the shooting shoulder (towards the ring, up; metres at scale 1), push: frames of the extension, stop: frames the ball rests at the
+# set point, back: how far the hand is bent back there (degrees from upright), leave: guide hand off, hold: follow-through, turn: heading of the chest
+STYLES = {
+    'pocket': dict(set=(0.20, 0.38), push=9, stop=0, back=60, leave=3, hold=28, turn=18, out=0.02),
+    'corner': dict(set=(0.18, 0.43), push=10, stop=2, back=64, leave=4, hold=36, turn=22, out=0.03),
+    'high': dict(set=(0.13, 0.51), push=8, stop=6, back=68, leave=4, hold=32, turn=14, out=0.04),
+}
+
+
+def style_of(play, e, P0):
+    """catch and shoot, corner three, pull-up out of the dribble (or a big man)"""
+    if e.get('form') in STYLES:
+        return e['form']
+    pid, t0 = e['player'], e['t0']
+    before = [b for b in play['ball'] if b['type'] in ('pass', 'dribble', 'handoff') and b.get('t0', 0) < t0]
+    last = max(before, key=lambda b: b['t0']) if before else None
+    if last is None or last['type'] == 'dribble' or last.get('from') == pid or pid[-1] == '5':
+        return 'high'
+    return 'corner' if abs(P0[0]) > 6.0 and P0[1] < 3.2 else 'pocket'
+
+
+def hermite(p0, v0, p1, v1, T, u):
+    u = np.clip(u, 0, 1)[:, None]
+    return (2 * u**3 - 3 * u**2 + 1) * p0 + (u**3 - 2 * u**2 + u) * T * v0 + (3 * u**2 - 2 * u**3) * p1 + (u**3 - u**2) * T * v1
+
+
+def keys(f, k, v, s=1.0):
+    """smooth track through a few keys"""
+    return gauss(np.interp(f, k, v)[:, None], s)[:, 0]
+
+
+def turn_dir(a, b, w):
+    """direction from a (w = 0) to b (w = 1) on the sphere"""
+    c = np.clip((a * b).sum(-1), -1, 1)
+    o = np.maximum(np.arccos(c), 1e-4)
+    w = np.asarray(w, float)
+    return unit(a * (np.sin((1 - w) * o) / np.sin(o))[:, None] + b * (np.sin(w * o) / np.sin(o))[:, None])
+
+
+def shape(A, play, e, style=None):
+    """one jump shot of the file, in place. Returns the figures of the report"""
+    pid, n, f = e['player'], A.n, np.arange(A.n)
+    ev = [x for x in A.extra['ball']['events'] if x['k'] == 'release' and x['who'] == pid and x.get('what') == 'shot']
+    if not ev:
+        return None
+    ev = min(ev, key=lambda x: abs(x['t'] - e['t0']))
+    t0, P0 = float(ev['t']), np.asarray(ev['p'], float) if ev.get('p') is not None else None
+    fr = next(i for i, s in A.ball.state_rle if s == 'shot' and i >= t0 * FPS - 1.5)          # first frame of the flight
+    X = A.ball.pos
+    tb, ta = fr / FPS, (fr + 1) / FPS                                                          # speed and place of the release, from the flight itself
+    v = (X[fr + 1] - X[fr]) / (ta - tb) + 0.5 * G * (ta - tb) * UP
+    p0 = X[fr] - v * (tb - t0) - 0.5 * G * (tb - t0) ** 2 * UP
+    v0 = v + G * (tb - t0) * UP
+    P0 = p0 if P0 is None else P0
+    name = style or style_of(play, e, P0)
+    S = STYLES[name]
+    p = A.players[pid]
+    rig, sc = Rig.get(p.rig), p.sc
+    qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
+    hips = p.hips
+    a = max(0, fr - 34)
+    d = unit((RIM - P0) * [1, 1, 0])
+    P = fk(rig, qc, hips, sc)
+    side = min('RL', key=lambda s: np.linalg.norm(palm_of(rig, qc, P, sc, s)[fr - 3:fr] - X[fr - 3:fr], axis=1).mean() - (0.03 if s == 'R' else 0))
+    off, sg = ('L', 1.0) if side == 'R' else ('R', -1.0)
+    lat = np.array([d[1], -d[0], 0.0]) * sg                                                    # towards the shooting side
+    # ---- trunk: the shooting shoulder comes forward, the head keeps the ring
+    yaw = np.degrees(wrap(yaw_of(qc[:, IX['chest']]) - np.arctan2(d[1], d[0]))) * sg
+    add = np.clip(S['turn'] - yaw[max(0, fr - 8):fr + 4].mean(), 0, 22)
+    w = smooth01((f - (fr - 30)) / 20) * smooth01((fr + 36 - f) / 24)
+    ang = np.radians(add) * sg * w
+    for b, k in (('spine', 0.4), ('chest', 1.0), ('neck', 0.45)):
+        qc[:, IX[b]] = qmul(qz(k * ang), qc[:, IX[b]])
+    for s in 'LR':
+        for b in ARMS:
+            qc[:, IX[f'{b}.{s}']] = qmul(qz(ang), qc[:, IX[f'{b}.{s}']])
+    P = fk(rig, qc, hips, sc)
+    sh, so = P[:, IX[f'upperarm.{side}']], P[:, IX[f'upperarm.{off}']]
+    # ---- the ball in the hands: file -> set point over the shoulder -> extension that ends with the place and the speed of the flight
+    sh_ = gauss(sh, 1.5)
+    xl = (P0 - sh_[fr - 1]) @ lat                                                              # the ball stays in the vertical plane of its flight
+    setp = sh_ + S['set'][0] * sc * d + S['set'][1] * sc * UP + (xl - S['out']) * lat
+    w = smooth01((f - (fr - 32)) / max(6, 32 - S['push'] - S['stop']))[:, None]
+    B = X * (1 - w) + setp * w
+    i0 = fr - S['push']
+    rest = B[i0]
+    vb = (B[i0 + 1] - B[i0 - 1]) * FPS / 2
+    t1 = t0 - i0 / FPS
+    # no backswing: the end speed may ask for more room than there is, then the start gives
+    B[i0:fr] = hermite(rest, vb * 0.8, P0, v0, t1, (f[i0:fr] - i0) / FPS / t1)
+    for _ in range(3):                                                                         # on its way up the ball passes in front of the face, never through it
+        h0 = P[:, IX['head']]
+        gap, q = seg_dist(B, h0 + 0.45 * (h0 - P[:, IX['neck']]), h0 + 0.9 * (h0 - P[:, IX['neck']]))
+        need = np.maximum(0, 0.115 * sc + R + 0.02 - gap) * ((f >= a) & (f < fr - 2))
+        if need.max() < 0.002:
+            break
+        B = B + gauss(unit(unit(B - q) + 0.8 * d) * need[:, None] * 1.6, 3.0) * smooth01((fr - 1 - f) / 5)[:, None]
+    X = np.where((f < fr)[:, None] & (f >= a)[:, None], B, X)
+    # ---- shooting hand: an angle in the vertical plane of the shot, 0 = upright palm to the ring, negative = bent back under the ball
+    k = f - (t0 * FPS)
+    back = float(S['back'])
+    phi = np.radians(keys(k, [-40, -S['push'] - 3, -4, -2, 0, 2, 4, 6, 9, 14, 24, 40, 60], [-20, -back, -back, -back + 8, -36, 6, 50, 78, 90, 86, 78, 66, 40], 0.8))[:, None]
+    ax, nn = np.cos(phi) * UP + np.sin(phi) * d, -np.sin(phi) * UP + np.cos(phi) * d
+    r0 = REST[f'hand.{side}']
+    qh1 = align(np.broadcast_to(r0[0], (n, 3)), np.broadcast_to(r0[1], (n, 3)), ax + 0.10 * lat * -1, nn)
+    grip = (np.array(rig.fingers[side]['palm']) - np.array(rig.fingers[side]['W'])) * sc
+    inb = smooth01((f - a) / 16)                                                               # 0 = the hand of the file, 1 = this form
+    cur = palm_of(rig, qc, P, sc, side)
+    c0, D = unit(cur - A.ball.pos), np.linalg.norm(cur - A.ball.pos, axis=1)
+    c1 = -nn
+    hand = X + turn_dir(c0, c1, inb) * (D * (1 - inb) + HOLD * inb)[:, None]
+    qh = mixc(qc[:, IX[f'hand.{side}']], qh1, inb)
+    L = (np.linalg.norm(rig.head[IX[f'forearm.{side}']] - rig.head[IX[f'upperarm.{side}']]) + np.linalg.norm(rig.head[IX[f'hand.{side}']] - rig.head[IX[f'forearm.{side}']])) * sc
+    # after the release the wrist goes on with its own speed until the arm is long (critically damped), 60 degrees up
+    wr = hand - qrot(qh, np.broadcast_to(grip, (n, 3))) - sh
+    q0, u0 = wr[fr - 1], (wr[fr - 1] - wr[fr - 2]) * FPS
+    end = 1.025 * L * unit(0.50 * d + 0.86 * UP - 0.06 * lat)
+    om, tt = 26.0, np.maximum(0, f - (fr - 1))[:, None] / FPS
+    long = end + ((q0 - end) + (u0 + om * (q0 - end)) * tt) * np.exp(-om * tt)
+    long = long * np.minimum(1, 1.03 * L / np.maximum(np.linalg.norm(long, axis=1), 1e-6))[:, None]
+    sink = smooth01((f - fr - 14) / max(8, S['hold'] - 4))[:, None]                            # the arm gives a little while he lands
+    long = long * (1 - 0.05 * sink) + (0.05 * d - 0.05 * UP) * sink * L
+    hand = np.where((f >= fr)[:, None], sh + long + qrot(qh1, np.broadcast_to(grip, (n, 3))), hand)
+    on = np.where(f < a, 0, np.where(f < fr, 1.0, smooth01((fr + S['hold'] + 22 - f) / 22)))
+    curl = keys(k, [-40, -4, 0, 3, 8, 20], [0.30, 0.30, 0.12, 0.10, 0.30, 0.36])
+    # ---- guide hand: on the side of the ball, off it a few frames before the release, stays there while the other arm goes on
+    fg = f - (fr - S['leave'])
+    g1 = unit(0.10 * d - 0.97 * lat + 0.06 * UP)
+    r0 = REST[f'hand.{off}']
+    qg1 = align(np.broadcast_to(r0[1], (n, 3)), np.broadcast_to(r0[0], (n, 3)), np.broadcast_to(-g1, (n, 3)), np.broadcast_to(0.93 * UP + 0.22 * d, (n, 3)))
+    ggrip = (np.array(rig.fingers[off]['palm']) - np.array(rig.fingers[off]['W'])) * sc
+    cur = palm_of(rig, qc, P, sc, off)
+    c0, D = unit(cur - A.ball.pos), np.linalg.norm(cur - A.ball.pos, axis=1)
+    guide = X + turn_dir(c0, np.broadcast_to(g1, (n, 3)), inb) * (D * (1 - inb) + HOLD * inb)[:, None]
+    fl = fr - S['leave']
+    q0, u0 = guide[fl] - so[fl], ((guide[fl] - so[fl]) - (guide[fl - 1] - so[fl - 1])) * FPS
+    end = q0 - 0.12 * sc * UP - 0.11 * lat - 0.03 * d
+    om, tt = 16.0, np.maximum(0, f - fl)[:, None] / FPS
+    stay = end + ((q0 - end) + (0.7 * u0 + om * (q0 - end)) * tt) * np.exp(-om * tt)
+    guide = np.where((f > fl)[:, None], so + stay, guide)
+    qg = mixc(qc[:, IX[f'hand.{off}']], qg1, inb)
+    ong = np.where(f < a, 0, np.where(f < fr + 10, 1.0, smooth01((fr + 40 - f) / 30)))
+    # ---- arms: elbows in front of the shoulders, the one of the shooting hand under the ball, the other one a little out
+    for s, tgt, q, o, pole, c in ((side, hand, qh, on, 0.90 * d + 0.10 * lat - 0.42 * UP, curl), (off, guide, qg, ong, 0.80 * d - 0.42 * lat - 0.42 * UP, keys(k, [-40, -5, 4, 30], [0.28, 0.24, 0.12, 0.25]))):
+        fing = {b: np.where((o > 0)[:, None], x, qc[:, IX[f'{b}.{s}']]) for b, x in fingers(rig, s, q, c).items()}
+        qc = arm_ik(rig, qc, hips, sc, s, tgt, q, o, fing, np.broadcast_to(pole, (n, 3)), o * np.where(f < fr, inb, 1.0))[0]
+    p.q = qmul(qc, np.broadcast_to(rig.R, qc.shape))
+    A.ball.pos = X
+    # who touches the ball: only the shooting hand once the guide hand is off
+    touch = _expand(A.extra['ball']['touch'], n)
+    touch[fl + 1:fr] = side
+    A.extra['ball']['touch'] = rle(list(touch))
+    refresh_arm_morphs(A, pid)
+    return {'who': pid, 'style': name, 'hand': side, 't': round(t0, 3), 'turn': round(float(add), 1)}
+
+
+def fingers(rig, s, qh, curl):
+    """finger bones of a hand with a curl per frame"""
+    out = {}
+    for v in np.unique(np.round(curl, 2)):
+        m = np.round(curl, 2) == v
+        for b, x in open_hand(rig, s, qh[m], float(v)).items():
+            out.setdefault(b, np.zeros((len(qh), 4)))[m] = x
+    return out
+
+
+def _expand(r, n):
+    out = np.empty(n, object)
+    for k, (i, v) in enumerate(r):
+        out[i:r[k + 1][0] if k + 1 < len(r) else n] = v
+    return out
+
+
+def shotform(A, play, style=None):
+    return [x for x in (shape(A, play, e, style) for e in play['ball'] if e['type'] == 'shot') if x]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--play', required=True)
+    ap.add_argument('--anim', required=True)
+    ap.add_argument('--out')
+    ap.add_argument('--report')
+    ap.add_argument('--style', choices=list(STYLES))
+    a = ap.parse_args()
+    A = Anim.load(a.anim)
+    with open(a.play) as f:
+        rep = shotform(A, json.load(f), a.style)
+    A.save(a.out or a.anim)
+    if a.report:
+        with open(a.report, 'w') as f:
+            json.dump(rep, f, indent=1)
+    print('shotform', A.play, rep or 'no jump shot', '->', a.out or a.anim)
+
+
+if __name__ == '__main__':
+    main()
