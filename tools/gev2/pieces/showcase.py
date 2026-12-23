@@ -146,8 +146,8 @@ def worlds():
            judge=note('detail', 'one move through eight worlds: the jump IS the idea', 'O2', 'angle', 'flight', 'line'))
     F.shot('withball', 88, 90, play='gev2-rotation', time=[(88, 'kick.release+0.07'), (90, 'kick.catch-0.13')], cam=ride('O4', back=2.2, side=0.62, up=0.3, fov=50), style='signatureV2',
            judge=note('detail', 'the camera flies with the pass', '', 'line', 'flight', 'speed'))
-    F.shot('above', 90, 92, play='gev2-rotation', time=[(90, 'extra.release-0.05'), (92, 'extra.catch+0.1')], cam=Look(['ball', 'O4', 'O3', 'X4'], yaw=(20, 8), pitch=14, fov=40, tall=0.6, wide=0.8), style='signatureV2',
-           judge=note('aerial', 'the extra pass seen from above', 'O4 O3 X4', 'flight'))
+    F.shot('above', 90, 92, play='gev2-rotation', time=[(90, 'extra.release-0.05'), (92, 'extra.catch+0.1')], cam=Look(['ball', 'O4', 'O3'], yaw=(20, 8), pitch=14, fov=40, tall=0.62, wide=0.7, calm=0.9), style='signatureV2',
+           judge=note('aerial', 'the extra pass seen from above', 'O4 O3', 'flight'))
     F.shot('shoulder', 92, 94, play='gev2-rotation', time=[(92, 'shot.release-0.25'), (94, 'shot.release+0.55')], cam=Look(['O3', 'rim'], yaw=(-32, -40), pitch=90, fov=46, tall=0.76, wide=0.82, at=(0.5, 0.52)), style='signatureV2',
            judge=note('detail', 'over the shoulder of the shooter', 'O3', 'flight', 'line'))
     F.shot('iron', 94, 96, play='gev2-rotation', time=[(94, 'shot.make+0.0'), (96, 'shot.make+0.28')], cam=Look(['rim', [0, 1.575, 2.5]], yaw=(36, 24), pitch=37, fov=46, tall=0.30, wide=0.42, at=(0.5, 0.46), hold=1), style='signatureV2',
