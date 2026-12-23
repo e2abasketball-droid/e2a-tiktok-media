@@ -38,6 +38,7 @@ export type CourtCfg = {
 };
 
 const V = (h: string) => new THREE.Color(h);
+const lum = (c: THREE.Color) => 0.3 * c.r + 0.6 * c.g + 0.1 * c.b;
 let tex: {wood?: THREE.Texture; logo?: THREE.Texture} = {};
 export const loadCourtTextures = async () => {
   if (tex.wood) return tex;
@@ -78,7 +79,7 @@ const FRAG_PARS = /* glsl */ `
   uniform vec4 uProjR;      // x0, y0, w, h of the projected canvas
   uniform vec3 uProjK;      // gain, under, ink
   uniform vec4 uPool;       // light pool: centre x, y, r0, r1
-  uniform float uPoolMin, uApronW, uReflK, uLineGlow, uWordOn, uGrid;
+  uniform float uPoolMin, uApronW, uReflK, uLineGlow, uWordOn, uGrid, uLineAuto;
   uniform mat4 uReflM;
   uniform vec2 uRules;      // corner three x, three radius
   uniform float uNba;
@@ -158,7 +159,9 @@ const FRAG_COLOR = /* glsl */ `
     }
     if (abs(P.x) > 7.5 && abs(P.x) < 7.72) L = max(L, e2aBand(yN - 8.325, h, aY));                    // throw-in mark
   }
-  C = mix(C, uLineC * (0.93 + 0.07 * wd.b), L);
+  // a light line on light boards would vanish: there (and only there) it turns navy
+  vec3 lineC = mix(uLineC, vec3(0.0033, 0.0116, 0.0467), uLineAuto * smoothstep(0.25, 0.4, dot(C, vec3(0.3, 0.6, 0.1))));
+  C = mix(C, lineC * (0.93 + 0.07 * wd.b), L);
   woodRough = mix(woodRough, uWoodK.w * 1.15, L);
   // ---- beyond the apron
   float dOut = max(abs(P.x) - 7.5 - uApronW, abs(P.y - 14.0) - 14.0 - uApronW);
@@ -216,7 +219,7 @@ export class Court {
       uProjR: {value: new THREE.Vector4(FLOOR.x0, FLOOR.y0, FLOOR.x1 - FLOOR.x0, FLOOR.y1 - FLOOR.y0)},
       uProjK: {value: new THREE.Vector3(cfg.proj?.gain ?? 1.5, cfg.proj?.under ?? 0.72, cfg.proj?.ink ?? 0)},
       uPool: {value: new THREE.Vector4(pool.c[0], pool.c[1], pool.r0, pool.r1)}, uPoolMin: {value: pool.min}, uApronW: {value: cfg.apronW ?? 2.1},
-      uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? 0.9 : 0}, uReflM: {value: new THREE.Matrix4()},
+      uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uLineAuto: {value: lum(V(w.light)) > 0.5 && lum(V(cfg.line)) > 0.5 ? 1 : 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? 0.9 : 0}, uReflM: {value: new THREE.Matrix4()},
       uFoot: {value: Array.from({length: 20}, () => new THREE.Vector4(99, 99, 99, 99))}, uFootK: {value: new Array(20).fill(0)}, uBody: {value: Array.from({length: 10}, () => new THREE.Vector4(99, 99, 0, 1))},
       uNba: {value: nba ? 1 : 0},
       uRules: {value: nba ? new THREE.Vector2(6.7056, 7.239) : new THREE.Vector2(6.6, 6.75)},
@@ -239,6 +242,9 @@ export class Court {
     float cosV = saturate(dot(normalize(cameraPosition - vWP), vec3(0.0, 1.0, 0.0)));
     float F = 0.045 + 0.955 * pow(1.0 - cosV, 5.0);
     vec3 R = texture2D(uRefl, clamp(ruv, 0.002, 0.998)).rgb;
+    // seen from above, the lamps in the varnish would compete with the graphics: their peaks are calmed there, the grazing shine stays
+    float pk = max(R.r, max(R.g, R.b));
+    R *= mix(1.0, (0.9 + 0.2 * max(0.0, pk - 0.9)) / max(pk, 0.9), smoothstep(0.35, 0.65, cosV));
     float k = uReflK * (1.0 - 0.75 * outside) * mix(1.0, wd.b, 0.5) * (1.12 - 0.5 * woodRough);
     outgoingLight = outgoingLight * (1.0 - min(0.6, F * k)) + R * min(1.0, F * 2.4 + 0.02) * k;
   }

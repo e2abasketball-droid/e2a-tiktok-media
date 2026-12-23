@@ -160,7 +160,7 @@ export class World {
     this.bounce.lerp(new THREE.Color(grey, grey, grey), 0.55).multiplyScalar(E * (L.bounce ?? 0.5));
     tick('env+court');
     const ac: ArenaCfg = typeof this.style.arena === 'string' ? ARENAS[this.style.arena] : this.style.arena;
-    this.arena = new Arena(ac, {crowdLight: L.crowd, beams: L.beams ?? 0, beamColor: L.beamColor ?? '#FFFFFF', density: tier.crowd * (this.style.crowd ?? 1), focus: c0});
+    this.arena = new Arena(ac, {crowdLight: L.crowd, crowdRim: L.crowdRim, beams: L.beams ?? 0, beamColor: L.beamColor ?? '#FFFFFF', density: tier.crowd * (this.style.crowd ?? 1), focus: c0});
     s.add(this.arena.group);
     tick('arena');
     const ids = Object.keys(this.anim.players);

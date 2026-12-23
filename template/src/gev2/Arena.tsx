@@ -161,6 +161,7 @@ export class Arena {
   private time = {value: 0};
   private camU = {value: new THREE.Vector3()};
   private dim = {value: 1};
+  private rim = {value: new THREE.Color(0, 0, 0)};
   private led: THREE.Texture[] = [];
   private boardGlow?: THREE.MeshBasicMaterial;
   /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
@@ -169,8 +170,9 @@ export class Arena {
   private cords = netCords();
   private iron!: THREE.Group;
   private clock?: {tex: THREE.CanvasTexture; g: CanvasRenderingContext2D; last: string};
-  constructor(cfg: ArenaCfg, o: {crowdLight: number; beams: number; beamColor: string; density: number; focus: [number, number]}) {
+  constructor(cfg: ArenaCfg, o: {crowdLight: number; crowdRim?: [string, number]; beams: number; beamColor: string; density: number; focus: [number, number]}) {
     this.dim.value = o.crowdLight;
+    if (o.crowdRim) this.rim.value.set(o.crowdRim[0]).multiplyScalar(o.crowdRim[1]);
     this.sky(cfg);
     this.basket(cfg);
     if (cfg.kind === 'bowl') this.bowl(cfg, o.density);
@@ -359,7 +361,7 @@ export class Arena {
     for (let i = 0; i < rows; i++) place((i + 0.45) * D, H0 + i * H, i < 5 ? 0 : 1, (c.crowd ?? 0.85) * density);
     for (let i = 0; i < rowsU; i++) place(dTop + 0.2 + (i + 0.45) * 0.8, top + 2.1 + i * 0.55, 1, (c.crowd ?? 0.85) * density * 0.8);
     const mat = patch(new THREE.MeshLambertMaterial({color: '#ffffff'}), 'crowd', (sh) => {
-      Object.assign(sh.uniforms, {uDim: this.dim, uTime: this.time, uCam: this.camU});
+      Object.assign(sh.uniforms, {uDim: this.dim, uRim: this.rim, uTime: this.time, uCam: this.camU});
       sh.vertexShader = 'attribute float part; attribute vec3 i0; attribute vec3 i1; attribute vec3 i2; attribute vec3 i3; attribute float iPh; uniform float uTime; uniform vec3 uCam; varying vec3 vC;\n' + sh.vertexShader;
       sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
         vC = part < 0.5 ? i0 : part < 1.5 ? i1 : part < 2.5 ? i2 : part < 3.5 ? i3 : vec3(0.05);
@@ -367,9 +369,12 @@ export class Arena {
         transformed.x += up * 0.018 * sin(uTime * (1.3 + iPh) + iPh * 40.0);
         transformed.y += up * 0.012 * sin(uTime * (2.1 + iPh * 1.4) + iPh * 70.0);
         if (distance((modelMatrix * instanceMatrix * vec4(0.0, 0.8, 0.0, 1.0)).xyz, uCam) < 3.2) transformed *= 0.0;`);
-      sh.fragmentShader = 'uniform float uDim; varying vec3 vC;\n' + sh.fragmentShader;
+      sh.fragmentShader = 'uniform float uDim; uniform vec3 uRim; varying vec3 vC;\n' + sh.fragmentShader;
       sh.fragmentShader = rep(sh.fragmentShader, '#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= vC;');
-      sh.fragmentShader = rep(sh.fragmentShader, '#include <opaque_fragment>', 'outgoingLight *= uDim;\n#include <opaque_fragment>');
+      sh.fragmentShader = rep(sh.fragmentShader, '#include <opaque_fragment>', `outgoingLight *= uDim;
+        float upN = max(dot(normal, (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), 0.0);
+        outgoingLight += uRim * upN * upN * (0.35 + vC);
+        #include <opaque_fragment>`);
     });
     for (let lod = 0; lod < 2; lod++) for (let pose = 0; pose < 4; pose++) {
       const geo = personGeometry(pose, lod);

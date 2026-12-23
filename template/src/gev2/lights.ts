@@ -4,7 +4,7 @@ import * as THREE from 'three';
 
 export type LightDef = {color: string; k: number; from: [number, number, number]; shadow?: number};
 export type EnvRig = {top: string; horizon: string; floor: string; boxes: number; boxK: number; boxColor?: string; ribbon?: string; ribbonK?: number; front?: number; k: number};
-export type LightPreset = {env: EnvRig; hemi: [string, string, number]; lights: LightDef[]; pool: {r0: number; r1: number; min: number; c?: [number, number]}; crowd: number; /** ambient multiplier for the players only */ body?: number; /** share of the floor light that reaches the bodies from below (default 0.5) */ bounce?: number; haze?: {color: string; k: number}; beams?: number; beamColor?: string};
+export type LightPreset = {env: EnvRig; hemi: [string, string, number]; lights: LightDef[]; pool: {r0: number; r1: number; min: number; c?: [number, number]}; crowd: number; /** light of the LED ribbon on hair and shoulders: keeps the people of a dark arena as silhouettes */ crowdRim?: [string, number]; /** ambient multiplier for the players only */ body?: number; /** share of the floor light that reaches the bodies from below (default 0.5) */ bounce?: number; haze?: {color: string; k: number}; beams?: number; beamColor?: string};
 
 const GOLD = '#FFC766', COOL = '#A9C8FF', WARM = '#FFF1DC', NEUT = '#FFFFFF';
 export const LIGHTS = {
@@ -18,10 +18,10 @@ export const LIGHTS = {
     pool: {r0: 13, r1: 24, min: 0.6}, crowd: 1.35, haze: {color: '#34415E', k: 0.005}},
   theatre: {body: 2.1, env: {top: '#04060C', horizon: '#0A1020', floor: '#2A1C10', boxes: 3, boxK: 7, ribbon: GOLD, ribbonK: 1.6, front: 0.7, k: 0.6}, hemi: ['#A6B8E0', '#4A2F18', 0.36],
     lights: [{color: '#FFF3E2', k: 3.7, from: [3, 5, 17], shadow: 0.05}, {color: GOLD, k: 2.4, from: [-9, -8, 5]}, {color: COOL, k: 2.6, from: [9, -9, 6]}],
-    pool: {r0: 4.6, r1: 10.5, min: 0.05}, crowd: 0.14, haze: {color: '#14203F', k: 0.014}, beams: 1, beamColor: '#CFDCFF'},
+    pool: {r0: 4.6, r1: 10.5, min: 0.05}, crowd: 0.2, crowdRim: ['#9DB4E6', 0.34], haze: {color: '#14203F', k: 0.014}, beams: 1, beamColor: '#CFDCFF'},
   eliteCool: {body: 2.0, env: {top: '#050912', horizon: '#0C1833', floor: '#141C2E', boxes: 4, boxK: 8, boxColor: '#EEF3FF', ribbon: '#6FA5FF', ribbonK: 2.6, front: 0.9, k: 0.75}, hemi: ['#C4D3F2', '#1C2740', 0.5],
     lights: [{color: '#FBFCFF', k: 4.1, from: [-4, 5, 16], shadow: 0.055}, {color: '#7FB0FF', k: 2.8, from: [10, -9, 5]}, {color: GOLD, k: 2.3, from: [-10, -8, 5]}],
-    pool: {r0: 5.5, r1: 13, min: 0.1}, crowd: 0.16, haze: {color: '#10214A', k: 0.013}, beams: 0.8, beamColor: '#9DBEFF'},
+    pool: {r0: 5.5, r1: 13, min: 0.1}, crowd: 0.2, crowdRim: ['#86ACFF', 0.42], haze: {color: '#10214A', k: 0.013}, beams: 0.8, beamColor: '#9DBEFF'},
   goldenHour: {body: 1.35, env: {top: '#1C1626', horizon: '#5A3A20', floor: '#5B3A1C', boxes: 3, boxK: 6, boxColor: '#FFDFAE', ribbon: '#FFB65A', ribbonK: 5, front: 1.0, k: 1.1}, hemi: ['#E2D6D8', '#9A6A3C', 0.85],
     lights: [{color: '#FFD9A0', k: 3.2, from: [9, 5, 9], shadow: 0.06}, {color: '#FFB45E', k: 2.4, from: [-9, -9, 5]}, {color: '#9FB6F0', k: 1.4, from: [9, -9, 7]}],
     pool: {r0: 8, r1: 17, min: 0.28}, crowd: 0.4, haze: {color: '#4A3320', k: 0.012}, beams: 0.6, beamColor: '#FFD79A'},
@@ -34,7 +34,7 @@ export const LIGHTS = {
     pool: {r0: 30, r1: 50, min: 1}, crowd: 1, haze: {color: '#E6ECF4', k: 0.006}},
   noirRim: {body: 1.8, env: {top: '#020306', horizon: '#05070D', floor: '#120D08', boxes: 1, boxK: 5, front: 0.12, k: 0.35}, hemi: ['#5C6E9A', '#1E140B', 0.16],
     lights: [{color: '#FFEBD0', k: 1.7, from: [-2, 1, 18], shadow: 0.05}, {color: GOLD, k: 4.6, from: [-9, -9, 4.5]}, {color: COOL, k: 4.4, from: [9, -9, 4.5]}],
-    pool: {r0: 3.6, r1: 9, min: 0.04}, crowd: 0.05, haze: {color: '#0C1428', k: 0.018}, beams: 1.2, beamColor: '#FFE0AE'},
+    pool: {r0: 3.6, r1: 9, min: 0.04}, crowd: 0.06, crowdRim: ['#FFCF8A', 0.22], haze: {color: '#0C1428', k: 0.018}, beams: 1.2, beamColor: '#FFE0AE'},
   /** sun through high side windows: one long crisp shadow, blue sky fill */
   daylight: {env: {top: '#7FA0D0', horizon: '#DCE6F2', floor: '#8A6B48', boxes: 2, boxK: 3, front: 1.2, k: 1.05}, hemi: ['#CFE0F8', '#A07A50', 0.8],
     lights: [{color: '#FFEFD0', k: 3.9, from: [14, 5, 9], shadow: 0.018}, {color: '#CFE0FF', k: 0.9, from: [-10, -6, 9]}],

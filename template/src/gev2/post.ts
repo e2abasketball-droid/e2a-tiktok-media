@@ -17,7 +17,7 @@ export const TIERS: Record<'DEVELOPMENT' | 'PRODUCTION' | 'CINEMATIC_GL', Tier> 
   /** default for finished reels */
   PRODUCTION: {id: 'PRODUCTION', ss: 1, msaa: 4, shadowMap: 2048, blocker: 10, taps: 20, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'gather', sub: 1, shutter: 0, crowd: 1, anisotropy: 8},
   /** hero shots: 12 sub-frames over a 180 degree shutter, lens blur by sampling the aperture */
-  CINEMATIC_GL: {id: 'CINEMATIC_GL', ss: 1, msaa: 4, shadowMap: 3072, blocker: 12, taps: 24, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'off', sub: 12, shutter: 0.5, crowd: 1, anisotropy: 8},
+  CINEMATIC_GL: {id: 'CINEMATIC_GL', ss: 1, msaa: 4, shadowMap: 3072, blocker: 12, taps: 24, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'gather', sub: 12, shutter: 0.5, crowd: 1, anisotropy: 8},
 };
 
 export type Grade = {exposure: number; tone: 'filmic' | 'neutral' | 'agx'; contrast: number; sat: number; lift: [number, number, number]; gamma: [number, number, number]; gain: [number, number, number];
@@ -231,24 +231,15 @@ export class Pipeline {
     gl.autoClear = true;
     let src = this.a;
     if (tier.sub > 1 && o.sub && this.acc) {
-      const cam = o.camera, W = this.beauty.width, H = this.beauty.height, base = {p: new THREE.Vector3(), q: new THREE.Quaternion()};
+      // sub-frames = motion blur of the shutter + sub-pixel antialiasing. The one in the middle goes last: its depth drives the lens blur
+      const cam = o.camera, W = this.beauty.width, H = this.beauty.height, mid = tier.sub >> 1;
       gl.setRenderTarget(this.acc);
       gl.setClearColor(0x000000, 0);
       gl.clear();
-      for (let i = 0; i < tier.sub; i++) {
+      for (let j = 0; j < tier.sub; j++) {
+        const i = j === tier.sub - 1 ? mid : j >= mid ? j + 1 : j;
         o.sub((i + 0.5) / tier.sub - 0.5);
-        const r = Math.sqrt((i + 0.5) / tier.sub), th = i * 2.39996323;
         cam.setViewOffset(W, H, ((i * 0.754877666) % 1) - 0.5, ((i * 0.569840296) % 1) - 0.5, W, H);
-        if (o.focus && o.focus.aperture > 0) { // thin lens: move the eye on the aperture, keep the focus plane still
-          cam.updateMatrixWorld(true);
-          base.p.copy(cam.position);
-          base.q.copy(cam.quaternion);
-          const f = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(o.focus.dist).add(cam.position), u = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion);
-          cam.position.add(new THREE.Vector3(r * Math.cos(th) * o.focus.aperture, r * Math.sin(th) * o.focus.aperture, 0).applyQuaternion(cam.quaternion));
-          cam.up.copy(u);
-          cam.lookAt(f);
-          cam.updateMatrixWorld(true);
-        }
         this.view(o, this.a);
         const au: boolean = gl.autoClear;
         gl.autoClear = false;
@@ -256,25 +247,19 @@ export class Pipeline {
         (this.mAcc.uniforms as any).k.value = 1 / tier.sub;
         this.pass(this.mAcc, this.acc);
         gl.autoClear = au;
-        if (o.focus && o.focus.aperture > 0) { cam.position.copy(base.p); cam.quaternion.copy(base.q); }
       }
       cam.clearViewOffset();
       src = this.acc;
     } else this.view(o, this.a);
-    if ((tier.dof === 'gather' || tier.sub > 1) && o.focus && o.focus.aperture > 0) {
+    if (tier.dof === 'gather' && o.focus && o.focus.aperture > 0) {
       // circle of confusion in screen widths: A * f' / z * |z - zf| / z, f' = 1 / (2 tan(hfov / 2))
       const ap = (2 * o.focus.aperture) / (o.focus.dist * 2 * Math.tan((o.camera.fov * Math.PI) / 360) * o.camera.aspect) / 2;
-      const set = (m: THREE.ShaderMaterial, t: THREE.WebGLRenderTarget) => { const d = m.uniforms as any; d.t.value = t.texture; d.near.value = o.camera.near; d.far.value = o.camera.far; d.focus.value = o.focus!.dist; d.range.value = tier.sub > 1 ? 0 : o.focus!.range ?? 0; d.ap.value = ap; };
-      if (tier.dof === 'gather') {
-        set(this.mDof, src);
-        this.pass(this.mDof, this.b);
-        src = this.b;
-      }
-      const to = src === this.a ? this.b : this.a;
-      set(this.mFill, src);
-      (this.mFill.uniforms as any).k.value = tier.sub > 1 ? 0.62 : 0.42;
-      this.pass(this.mFill, to);
-      src = to;
+      const set = (m: THREE.ShaderMaterial, t: THREE.WebGLRenderTarget) => { const d = m.uniforms as any; d.t.value = t.texture; d.near.value = o.camera.near; d.far.value = o.camera.far; d.focus.value = o.focus!.dist; d.range.value = o.focus!.range ?? 0; d.ap.value = ap; };
+      set(this.mDof, src);
+      this.pass(this.mDof, this.b);
+      set(this.mFill, this.b);
+      this.pass(this.mFill, this.a);
+      src = this.a;
     }
     // bloom
     const g = o.grade, dn = this.mDown.uniforms as any, up = this.mUp.uniforms as any;

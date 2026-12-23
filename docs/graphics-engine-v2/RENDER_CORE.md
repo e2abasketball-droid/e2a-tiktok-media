@@ -33,7 +33,10 @@ scripts/gev2-bundle.sh /tmp/gev2/bundle/v2                       # 3-8 s; copies
 ../tools/gev2/lock.sh node scripts/gev2-stills.mjs jobs.json     # stills (one browser, many jobs)
 ../tools/gev2/lock.sh node scripts/gev2-clip.mjs spec.json out.mp4 [--range 0-29] [--scale 1] [--crf 16]
 ../tools/gev2/sheets.py styles --cam tactical,hero               # same frame in all styles (also: lights, floors, arenas, grades)
+../tools/gev2/blink.py clip.mp4 --map blink.png                  # flicker test for clips with a STILL camera, PASS / FAIL (exit code)
 ```
+`gev2-bundle.sh` builds beside the target and swaps it, but a render that is still running reads the old folder: bundle to a NEW
+folder while a queue is working.
 `lock.sh` serialises renders between workers and selects the fast rasteriser (Mesa lavapipe). Baked animations are taken from
 `/tmp/gev2/anim` (`$GEV2_ANIM`), extra athlete meshes from `/tmp/gev2/athletes` (`$GEV2_ATHLETES`). `"profile": true` in the spec
 plus `GEV2_LOG=info` prints milliseconds per stage.
@@ -66,7 +69,9 @@ plus `GEV2_LOG=info` prints milliseconds per stage.
 - **Floor**: an entry in `WOODS` (`Court.tsx`): light and dark board colour, tone spread, grain, gaps, roughness, reflection.
 - **Light**: an entry in `LIGHTS` (`lights.ts`). Positions are metres from the focus (x, y to half court, z up). `shadow` = tangent of the
   half angle of the source (0.045 crisp arena key, 0.1 soft studio). `body` lifts the ambient light of the players only.
+- **Lines on a light floor**: a light line colour turns navy by itself where the boards are light (floor `whiteLab`), and stays light on paint.
 - **Grade**: an entry in `GRADES` (`post.ts`). **Kit**: an entry in `KITS` (`kits.ts`). **Environment**: `ARENAS` (`Arena.tsx`).
+- **Dark stands**: `crowd` is the light on the people, `crowdRim: [colour, k]` the edge light of the LED ribbon on hair and shoulders.
 - **Light on bodies**: `body` (ambient) and `bounce` (share of the key light that the floor sends back, coloured by the boards; default 0.5).
 - **Graphics on a light floor**: `court.proj.ink` 0..1 turns the projection from light into paint (style `whiteLab` uses 0.92).
 - **Scene effect**: `registerFx('name', (args, palette) => ({object, update: (c) => {...}}))` in `fx.ts`; `c.ball(-0.1)`, `c.player('O5')`, `c.k` (fade).
@@ -85,3 +90,36 @@ registerPainter('myCut', (g, c, a) => {            // g: 2D canvas in COURT METR
   the camera), `strokeGlow`, `route`, `cutPath`. Built-in painters: `ring`, `pulse`, `route`, `pass`, `corridor`, `zone`, `screen`, `label`.
   The canvas is composited in the floor shader (the wood darkens under it, then its light is added), so it cannot flicker or z-fight, the
   players occlude it, and it needs no depth tricks. Colours: gold attack, ice / white defence and space, red only for a defensive error.
+
+## 5. Tiers
+| Tier | For | What it does |
+|---|---|---|
+| `DEVELOPMENT` | motion, cameras, timing | 0.6 of the size, light athlete meshes (5k triangles), no ambient occlusion, no lens blur |
+| `PRODUCTION` | every reel | MSAA 4, 2048 shadow maps with contact hardening, half-size ambient occlusion and mirror, lens blur, bloom |
+| `CINEMATIC_GL` | hero shots, covers | 12 sub-frames per frame: true motion blur of the shutter and sub-pixel antialiasing, 3072 shadow maps; same lens blur |
+
+## 6. Measured times (1080x1920, 23 Dec 2026, 4 CPU cores WITHOUT a GPU, Mesa lavapipe, other workers rendering at the same time)
+| What | Time |
+|---|---|
+| Bundle | 2.5-7 s |
+| Building the world of a shot | 0.2-0.45 s; first frame 4.7-9.6 s (shader compilation) |
+| `PRODUCTION`, V3.x meshes | 0.77 s/frame without lens blur, 1.1-1.45 with it; 150-frame moving clip: 1.74 s/frame everything included (load 5-7) |
+| `PRODUCTION`, A4 athletes | 1.4-2.5 s/frame (load 5-7), 3.0 at load 9; 180-frame moving clip (tactical view to layup): 2.38 s/frame everything included at load 9-12 |
+| `DEVELOPMENT` | 0.5-0.7 s/frame (V3.x meshes) |
+| `CINEMATIC_GL` | 7.2-7.8 s/frame (V3.x meshes); one A4 still 27-77 s including loading and compilation (load 9-12) |
+
+One A4 frame splits roughly into shadows and mirror 440 ms, beauty pass 490, ambient occlusion 140, lens and finishing 300. The machine was
+shared, so read these as upper bounds, not as a benchmark.
+
+Flicker test (still camera, 24 frames, `signature`, PRODUCTION): PASS, 0.32 % of pixels blink on average (moving players and their
+shadow), 0.0006 % blink all the time. A clip with synthetic flicker fails, as it should.
+
+## 7. Known weaknesses
+- The A4 athletes are looked for in `public/gev2/athletes`; until that branch is merged the bundle script copies them from
+  `/tmp/gev2/athletes`. Without them the spec needs `"cast": "v32"`.
+- People in the stands are simple bodies: good behind the play, not for a close-up of the crowd.
+- Low cameras in `darkArena` look into an almost black roof; use the hero or tactical angles there, or `proArena`.
+- `rules: 'nba'` changes the lines only (three-point line, dashed circle); the court stays 28 x 15 m and the key FIBA.
+- Lens blur is a screen-space effect: a very large aperture (over 0.2 m) softens the silhouette of the players in focus.
+- `"profile": true` prints harmless `readPixels` warnings in the `CINEMATIC_GL` tier.
+- Nothing here approves a video: basketball, legibility and final cut need the owner's eye.
