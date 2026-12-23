@@ -59,6 +59,7 @@ test('director: rules hold on five plays and every lesson', () => {
     assert.equal(JSON.stringify([play, intel]), before, `${tag}: input changed`);
     assert.deepEqual(direct(play, intel, {lesson, max}), d, `${tag}: not deterministic`);
     assert.ok(d.beats.some((b) => b.event), `${tag}: no idea chosen`);
+    JSON.stringify(d, (k, v) => { if (typeof v === 'number') assert.ok(Number.isFinite(v), `${tag}: ${k} = ${v}`); return v; });
     // time: from start to end, never backwards
     for (let i = 1; i < d.time.length; i++) assert.ok(d.time[i][0] > d.time[i - 1][0] && d.time[i][1] >= d.time[i - 1][1], `${tag}: time map`);
     assert.ok(Math.abs(d.time[d.time.length - 1][0] - d.duration) < 0.002);
@@ -76,6 +77,9 @@ test('director: rules hold on five plays and every lesson', () => {
       assert.ok(a >= e.t0 - 0.01, `${tag}: ${b.id} shown ${(e.t0 - a).toFixed(2)} s before it is true`);
       assert.ok(z <= Math.max(e.t1 + 0.35, a + 0.4) + 0.02, `${tag}: ${b.id} lives ${(z - e.t1).toFixed(2)} s after it ended`);
       for (const p of b.players) assert.ok(play.tracks[p], `${tag}: ${p}`);
+      // the players of the idea keep their light, nobody else is named
+      const C = d.calm.find((q) => q.beat === b.id)!;
+      assert.ok(C && C.players!.length <= 6 && (C.players!.length || C.at!.length), `${tag}: ${b.id} leaves nothing lit`);
       if (b.kind === 'decision') { const m = (b.clip[0] + b.clip[1]) / 2; assert.ok(Math.abs(playAt(d.time, m + 0.3) - playAt(d.time, m - 0.3)) < 1e-3, `${tag}: decision not frozen`); }
     }
   }

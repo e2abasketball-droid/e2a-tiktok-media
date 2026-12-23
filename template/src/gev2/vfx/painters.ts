@@ -26,6 +26,8 @@ const run = (g: G, c: FloorCtx, pts: V2[], p: number, o: {color: string; w: numb
   const e = cut(pts, 0, s1), end = e[e.length - 1], back = cut(pts, Math.max(0, s1 - Math.max(0.3, hs)), s1)[0];
   beam(g, poly(q), {color: o.color, w: o.w, a: o.a, dash: o.dash, off: o.off, glow: o.glow, fade: {a: q[0], b: end, lo: o.lo ?? 0.25}}, c.ink);
   if (hs && s1 > hs) head(g, end, ang(back, end), hs, {color: o.color, a: (o.a ?? 1) * smooth(hs, hs * 2.2, s1)}, c.ink);
+  // while it is being drawn the tip is the brightest point
+  if (p < 1 && c.ink < 0.5) pool(g, end[0], end[1], 0.34, blend(o.color, '#FFFFFF', 0.6), 0.55 * (o.a ?? 1) * Math.sin(Math.PI * clamp(p)));
   return end;
 };
 
