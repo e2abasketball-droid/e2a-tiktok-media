@@ -276,37 +276,56 @@ def miss(P0, t0, t1, hit='back', side=1, off=None):
 def rim_rebound(P0, t0, t1, H1, t2):
     """a miss whose rebound arrives in the rebounder's hands: the shot leaves P0 at t0, touches the iron at t1 and the ball is at H1 at t2,
     everything under gravity. The point of the iron is searched so that the change of velocity is a real impact: along the contact
-    normal (friction below 0.35 of it) with a restitution of 0.35-0.75. Returns (Shot, C, v_out, e, friction, cost)"""
+    normal (friction below 0.35 of it) with a restitution of 0.35-0.75. When the authored t1 gives a release angle outside the
+    human band, or no such impact, the moment of the contact moves (the catch does not) and it is noted.
+    Returns (Shot, C, v_out, restitution, friction, cost)"""
     P0, H1 = np.asarray(P0, float), np.asarray(H1, float)
-    Ta, Tb = t1 - t0, t2 - t1
     ph, ps = (x.ravel() for x in np.meshgrid(np.radians(np.arange(0, 360, 4.0)), np.radians(np.arange(8, 173, 4.0)), indexing='ij'))
     r = np.stack([np.cos(ph), np.sin(ph), 0 * ph], 1)
     n = r * np.cos(ps)[:, None] + UP * np.sin(ps)[:, None]
     C = RIM + r * (RING_IN + 0.009) + n * (R + 0.0095)
-    vi = (C - P0) / Ta - 0.5 * G * Ta * UP
-    vo = (H1 - C) / Tb + 0.5 * G * Tb * UP
-    a, b = (vi * n).sum(1), (vo * n).sum(1)
-    dv = vo - vi
-    dn = (dv * n).sum(1)
-    fr = np.linalg.norm(dv - dn[:, None] * n, axis=1) / np.maximum(dn, 1e-3)
-    e = b / np.maximum(-a, 1e-3)
-    J = fr / 0.35 + 10 * np.maximum(0, e - 0.70) + 10 * np.maximum(0, 0.40 - e) + 50 * (a > -0.4) + 50 * (b < 0.1) + 50 * (C[:, 1] < BOARD_Y + R + 0.004)
-    best = None
     u = np.linspace(0, 1, 60)[:, None]
-    for i in np.argsort(J)[:60]:
-        X0 = P0 + (vi[i] + G * Ta * UP) * Ta * u - 0.5 * G * UP * (Ta * u) ** 2
-        X1 = C[i] + vo[i] * Tb * u - 0.5 * G * UP * (Tb * u) ** 2
-        g = min(ring_gap(X0)[u[:, 0] * Ta < Ta - 0.03].min(), ring_gap(X1)[u[:, 0] * Tb > 0.03].min(), board_gap(X0).min(), board_gap(X1).min())
-        z = X1[:, 2] - RIM[2]
-        inn = ((z[:-1] >= 0) & (z[1:] < 0) & (np.hypot(*(X1[1:, :2] - RIM[:2]).T) < 0.23)).any()
-        c = J[i] + 60 * max(0.0, -g) + 20 * inn
-        if best is None or c < best[0]:
-            best = (float(c), i)
-    c, i = best
-    s = Shot(t0, t1, P0, vi[i] + G * Ta * UP, 'miss')
-    if c > 1.6:
-        s.notes.append(f'rebound authored for {Tb:.2f} s does not fit an impact on the iron (needs restitution {e[i]:.2f}, sideways push {fr[i]:.2f} of the impact)')
-    return s, C[i], vo[i], float(e[i]), float(fr[i]), c
+
+    def at(tc, top=25):
+        Ta, Tb = tc - t0, t2 - tc
+        vi = (C - P0) / Ta - 0.5 * G * Ta * UP
+        vo = (H1 - C) / Tb + 0.5 * G * Tb * UP
+        a, b = (vi * n).sum(1), (vo * n).sum(1)
+        dv = vo - vi
+        dn = (dv * n).sum(1)
+        fr = np.linalg.norm(dv - dn[:, None] * n, axis=1) / np.maximum(dn, 1e-3)
+        e = b / np.maximum(-a, 1e-3)
+        J = fr / 0.35 + 10 * np.maximum(0, e - 0.70) + 10 * np.maximum(0, 0.40 - e) + 50 * (a > -0.4) + 50 * (b < 0.1) + 50 * (C[:, 1] < BOARD_Y + R + 0.004)
+        best = None
+        for i in np.argsort(J)[:top]:
+            X0 = P0 + (vi[i] + G * Ta * UP) * Ta * u - 0.5 * G * UP * (Ta * u) ** 2
+            X1 = C[i] + vo[i] * Tb * u - 0.5 * G * UP * (Tb * u) ** 2
+            g = min(ring_gap(X0)[u[:, 0] * Ta < Ta - 0.03].min(), ring_gap(X1)[u[:, 0] * Tb > 0.03].min(), board_gap(X0).min(), board_gap(X1).min())
+            z = X1[:, 2] - RIM[2]
+            inn = ((z[:-1] >= 0) & (z[1:] < 0) & (np.hypot(*(X1[1:, :2] - RIM[:2]).T) < 0.23)).any()
+            c = J[i] + 60 * max(0.0, -g) + 20 * inn
+            if best is None or c < best[0]:
+                best = (float(c), i, g, inn)
+        c, i, g, inn = best
+        s = Shot(t0, tc, P0, vi[i] + G * Ta * UP, 'miss')
+        lo, hi = ANGLE['shot']
+        off = max(0.0, lo - s.release_deg, s.release_deg - hi)
+        return c + 0.25 * off, s, C[i], vo[i], float(e[i]), float(fr[i]), g, inn
+    w = at(t1)
+    ang = w[1].release_deg
+    if w[0] > 1.0:                                              # move the contact, not the catch
+        cand = [at(x, 8) for x in np.arange(max(t0 + 0.35, t1 - 0.35), min(t2 - 0.30, t1 + 0.35) + 1e-9, 0.05)]
+        k = min(cand, key=lambda x: x[0] + 1.5 * abs(x[1].t1 - t1))
+        if k[0] + 0.4 < w[0]:
+            w = k
+    c, s, Ci, vi, e, fr, g, inn = w
+    if abs(s.t1 - t1) > 1e-6:
+        s.notes.append(f'authored {t1 - t0:.2f} s to the iron = {ang:.0f} deg release and {t2 - t1:.2f} s to the rebounder: used {s.t1 - t0:.2f} s ({s.release_deg:.0f} deg) and {t2 - s.t1:.2f} s')
+    if g < -0.01 or inn:
+        s.notes.append('the way from the iron to the hands of the rebounder ' + (f'goes {-g * 100:.0f} cm through the ring' if g < -0.01 else 'goes through the hoop') + ': he waits under the ring')
+    elif c > 1.6:
+        s.notes.append(f'the rebound does not fit an impact on the iron (needs restitution {e:.2f}, sideways push {fr:.2f} of the impact, release {s.release_deg:.0f} deg)')
+    return s, Ci, vi, e, fr, c
 
 
 __all__ = ['Shot', 'jump_shot', 'layup', 'glass', 'arc', 'free_ball', 'miss', 'rim_rebound', 'time_for_angle', 'SPIN_HZ', 'ANGLE', 'lerp_at']

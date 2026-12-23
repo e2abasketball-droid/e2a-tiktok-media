@@ -23,7 +23,7 @@ import dribble as D  # noqa: E402
 import passes as PS  # noqa: E402
 import shot as S  # noqa: E402
 import states as ST  # noqa: E402
-from common import (HOLD, R, RIM, UP, Anim, arm_ik, capsules, chest_frame, curl_fingers, depop, dot, fill, from_rotvec, hands, hermite,  # noqa: E402
+from common import (HOLD, R, RIM, RING_IN, UP, Anim, arm_ik, capsules, chest_frame, curl_fingers, depop, dot, fill, from_rotvec, hands, hermite,  # noqa: E402
                     lerp_at, norm, qmul, qnorm, refresh_arm_morphs, rle, seg_dist, smooth, smooth_run)
 
 ALPHA = 0.09       # share of V*T by which release / catch points move along the ball's way (balances the wind-up)
@@ -97,6 +97,7 @@ class Refit:
         self.rhythm_mode = rhythm
         self.A, self.play, self.fps, self.n = A, play, A.fps, A.n
         self.wrist, self.dw, self.arms = wrist, dribble_wrist, arms
+        self.wide = {}                            # player -> larger palm limit where a dribble had to move off the legs
         self.b0 = A.ball.pos.copy()
         self.T = np.arange(self.n) / self.fps
         self.H, self.C, self.F = {}, {}, {}
@@ -138,6 +139,13 @@ class Refit:
         w = smooth((0.075 - np.minimum(gap['L'], gap['R'])) / 0.03)[:, None]
         b = gsm(self.b0 * w + alt * (1 - w), 0.6)
         b = push_out(b, self.caps(pid))    # never inside the holder's own trunk, head or thighs
+        for _ in range(3):                 # ... nor through the iron
+            d = b - RIM
+            q = RIM + norm(d * [1, 1, 0]) * (RING_IN + 0.009)
+            need = np.maximum(0, R + 0.02 - np.linalg.norm(b - q, axis=1))
+            if need.max() < 1e-3:
+                break
+            b = b + gsm(norm(b - q), 1.0) * np.maximum(gsm(dilate(need, 3)[:, None], 1.5)[:, 0], need)[:, None]
         self.base_cache[key] = b
         return b
 
@@ -338,9 +346,9 @@ class Refit:
                 re, b = rb['ev'], self.held(rb['ev']['player'], None)
                 H1 = self.base_at(b, re['t1']) + rb.get('d1', 0)
                 s, C, vo, er, fr, cost = S.rim_rebound(P0 + d0, t0, t1, H1, re['t1'])
-                f = PS.ballistic(C, H1, t1, re['t1'], 'reb')
+                f = PS.ballistic(C, H1, s.t1, re['t1'], 'reb')
                 rb['T1'], rb['d1'] = self.stroke(b, re['t1'], f.vel(re['t1']), -1, 0.13)
-                rb.update(flight=f, pos=f.pos, base1=b, rim=(t1, float(np.linalg.norm(s.vel(t1)))), impact={'restitution': round(er, 2), 'friction': round(fr, 2)})
+                rb.update(flight=f, pos=f.pos, base1=b, t0=s.t1, rim=(s.t1, float(np.linalg.norm(s.vel(s.t1)))), impact={'restitution': round(er, 2), 'friction': round(fr, 2)})
             else:
                 side = 1 if (e.get('side') or e.get('hitLat') or 1) > 0 else -1
                 s = S.miss(P0 + d0, t0, t1, 'back', side)
@@ -457,9 +465,15 @@ class Refit:
                     if len(m):
                         top = m[np.argmax(X[m, 2])]
                         state[m[m >= top]] = 'dribble_down'
-                if a is not None and prv is not None and prv['kind'] in ('pass', 'reb'):
+                if a is not None and prv is not None and prv.get('flight') is not None and prv['kind'] in ('pass', 'reb'):
                     m = (t >= prv['flight'].t1 - 1e-9) & (t < prv['flight'].t1 + 0.15) & (owner == pid) & (state == 'controlled')
                     state[m] = 'reception'
+                for b in bs:                     # a dribble moved far off the legs takes the hand with it
+                    far = float(np.linalg.norm(b.shift))
+                    if far > self.dw - 0.03:
+                        self.wide.setdefault(pid, np.zeros(n))
+                        m = np.abs(t - 0.5 * (b.tp + b.tc)) < 0.5 * (b.tc - b.tp) + 0.25
+                        self.wide[pid][m] = np.maximum(self.wide[pid][m], far + 0.07)
                 for s in 'LR':
                     w = np.zeros(n)
                     for b in bs:
@@ -598,7 +612,7 @@ class Refit:
                 tgt = X + u * HOLD
                 d = np.where(on[:, None], tgt - h[s].palm, 0)
                 L = np.linalg.norm(d, axis=1)
-                lim = np.where(w[:, 0] > 0.3, self.dw, np.maximum(self.wrist, 0.0) * 1.25)
+                lim = np.where(w[:, 0] > 0.3, np.maximum(self.dw, self.wide.get(pid, 0)), np.maximum(self.wrist, 0.0) * 1.25)
                 over = on & (L > lim)
                 for i in np.where(over)[0]:
                     self.rep.setdefault('over', []).append([round(i / self.fps, 3), pid, s, self.state[i], round(float(L[i]), 3), round(float(w[i, 0]), 2)])
@@ -635,6 +649,20 @@ class Refit:
                 amp[contact_all[s] & (self.owner == pid) & (need < 0.003)] = 0
                 opened = max(opened, float(need.max()))
                 arm_ik(A, pid, s, h[s].palm + norm(v) * amp[:, None], h[s].n, (amp > 1e-4).astype(float), cw=np.zeros(n))
+            for s in 'LR':                      # nor does the ball cross the forearm of a hand that is not holding it
+                free = ~(contact_all[s] & (self.owner == pid))
+                for _ in range(2):
+                    need, way = np.zeros(n), np.zeros((n, 3))
+                    for name, a, b, rad in capsules(A, pid):
+                        if name in ('forearm' + s, 'hand' + s):
+                            g, q = seg_dist(X, a, b)
+                            x = np.maximum(0, rad + R + 0.005 - g) * free
+                            m = x > need
+                            need, way = np.where(m, x, need), np.where(m[:, None], norm(q - X), way)
+                    if need.max() < 0.01:
+                        break
+                    amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.5)[:, 0], need) * free
+                    arm_ik(A, pid, s, hands(A, pid)[s].palm + norm(gsm(way, 1.5)) * amp[:, None] * 1.4, h[s].n, (amp > 1e-4).astype(float), cw=np.zeros(n))
             refresh_arm_morphs(A, pid)
         for pid in sorted({o for o in self.owner if o}):
             for s in 'LR':

@@ -92,7 +92,9 @@ class Judge:
         self.glass = board_gap(X) < 0.55 * v + 0.01
         d = X - RIM
         self.net = (np.hypot(d[:, 0], d[:, 1]) < 0.32) & (d[:, 2] < 0.03) & (d[:, 2] > -NET_L - 0.12)
-        self.free = ~(self.touch | self.floor | self.iron | self.glass | self.net | (self.other < 0.012))
+        loose = np.isin(self.states, ('none', 'dead', 'rebound'))        # a fast loose ball touches a body between two frames
+        self.hit = (self.other < 0.012) | (loose & (np.minimum(self.other, handcap) < np.minimum(0.55 * v, 0.10) + 0.012))
+        self.free = ~(self.touch | self.floor | self.iron | self.glass | self.net | self.hit)
 
     # ------------------------------------------------------------------ physics of the free ball
     def gravity(self):
@@ -132,7 +134,7 @@ class Judge:
         for f in np.where(st > TOL['step'])[0]:
             self.add('TELEPORT', 'ERROR', f, f'ball moves {st[f]:.2f} m in one frame ({st[f] * fps:.0f} m/s)', value=st[f] * fps)
         dv = np.linalg.norm(X[2:] - 2 * X[1:-1] + X[:-2], axis=1) * fps
-        solid = self.floor | self.iron | self.glass | self.net | (self.other < 0.012)
+        solid = self.floor | self.iron | self.glass | self.net | self.hit
         for f in np.where(dv > TOL['dv_free'])[0] + 1:
             w = slice(max(0, f - 1), f + 2)
             if solid[w].any() or st[f - 1] > TOL['step'] or st[f] > TOL['step']:
@@ -287,7 +289,9 @@ class Judge:
                     lv = None if 0.70 <= e <= 0.86 else 'WARN' if 0.60 <= e <= 0.95 else 'ERROR'
                     if lv:
                         self.add('RESTITUTION', lv, i, f'ball comes off the floor with {e * 100:.0f} % of its speed ({s[0]:.1f} -> {s[1]:.1f} m/s)', who=ow[i], value=e)
-            if dr and last is not None and last[2] == ow[i] and ow[i]:
+            if last is not None and (ow[last[1]:i + 1] != last[2]).any():      # somebody else had it (or it was loose): a new dribble
+                last = None
+            if dr and last is not None and ow[i]:
                 p = t - last[0]
                 g = self.palm[ow[i]][last[1]:i + 1]
                 c = float((g.min(1) < TOL['touch']).mean())

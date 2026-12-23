@@ -90,6 +90,9 @@ def make_bounce(h0, h1, fps, tf, sol, s0, s1, kappa=KAPPA, shift=None, kind='dri
     return Bounce(tf - T1, tf, tf + T2, s0, s1, P, F, C, v1, v2, vi - G * T1, vi, vu, vu - G * T2, vu / vi, (a, b), sh, kind)
 
 
+FAR = 0.26         # m: largest sideways move of a dribble whose hand track goes over the legs (reported)
+
+
 def leg_shift(b, legs, fps, margin=0.03, out=None):
     """horizontal shift that keeps the flying ball clear of legs and feet (list of capsules); returns (shift, worst gap)"""
     t = np.linspace(b.tp, b.tc, 25)
@@ -151,6 +154,9 @@ class Dribble:
             b.leg_gap = leg_shift(b, legs, fps)[1] if legs else None
             if legs and b.leg_gap < 0.02:
                 b = self.clear_legs(b, (tracks[s0], tracks[s1], fps, tf, sol, s0, s1, kappa), kd, legs, leg_limit)
+            far = float(np.linalg.norm(b.shift))
+            if far > leg_limit + 1e-6:
+                self.notes.append(f'bounce at {tf:.2f} s: hand moved {far * 100:.0f} cm to keep the ball off the legs')
             if b.leg_gap is not None and b.leg_gap < 0:
                 self.notes.append(f'bounce at {tf:.2f} s: ball {-b.leg_gap * 100:.1f} cm into a leg')
             self.bounces.append(b)
@@ -164,7 +170,9 @@ class Dribble:
         P0 = b.pos(t)
         near = [q for q in near if (seg_dist(P0, q[0], q[1])[0] - q[2] - R).min() < limit + want]
         best = (-9.0, 9.0, np.zeros(3))
-        for r in np.arange(0.0, limit + 1e-6, 0.02):
+        for r in np.arange(0.0, max(limit, FAR) + 1e-6, 0.02):
+            if r > limit + 1e-6 and best[0] >= 0:    # beyond the usual correction only while the ball would still be inside a leg
+                break
             for th in np.arange(0, 2 * np.pi, np.pi / 8) if r > 0 else (0.0,):
                 sh = np.array([np.cos(th), np.sin(th), 0.0]) * r
                 g = min(float((seg_dist(P0 + sh, x, y)[0] - rad - R).min()) for x, y, rad in near)

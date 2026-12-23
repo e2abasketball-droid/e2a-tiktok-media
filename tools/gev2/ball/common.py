@@ -257,7 +257,7 @@ def arm_ik(A, pid, side, palm_to, n_to, w=None, limit=None, twist_share=0.65, be
         turn = np.degrees(np.arccos(np.clip(dot(pole[q[1:]], pole[q[:-1]]), -1, 1)))
         bad = np.concatenate([[0], turn]) > 14
         if bad.any():
-            m = np.convolve(bad.astype(float), np.ones(9), 'same') > 0
+            m = np.convolve(bad.astype(float), np.ones(9), 'full')[4:4 + len(q)] > 0
             m = np.clip(smooth_run(m.astype(float), 1.5), 0, 1)
             m = np.minimum(m, np.minimum(np.arange(len(q)), np.arange(len(q))[::-1]) / 3.0)[:, None]
             pole[q] = norm(pole[q] * (1 - m) + smooth_run(pole[q], 3.0) * m)
