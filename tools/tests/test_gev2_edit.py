@@ -105,7 +105,12 @@ class Sheets(unittest.TestCase):
                 self.assertEqual(r['problems'], [])
                 self.assertEqual(len(r['frames']), len(job['pick']))
                 for f in r['frames']:
-                    self.assertIn(Path(job['pick'][str(f['f'])]).stem.split('_')[0], f[key], f"frame {f['f']}")
+                    o = Path(job['pick'][str(f['f'])])
+                    if kind == 'layers':
+                        self.assertEqual(f[key], [o.stem], f"frame {f['f']}")
+                    else:                                           # 00 = picture A, the last file = picture B, between them the transition
+                        inside = 0 < int(o.stem) < max(int(Path(q).stem) for q in job['pick'].values() if Path(q).parent == o.parent)
+                        self.assertEqual(f.get(key), o.parent.name if inside else None, f"frame {f['f']} {o}")
 
     def test_segments_cover_the_piece_once(self):
         """the exporter splits a piece without a gap or an overlap and goes on where it stopped"""

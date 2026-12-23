@@ -20,7 +20,7 @@ exact timing. If a picture is clear without a graphic, there is no graphic.
 | **Easing** | three curves: arrive `(0.16, 1, 0.3, 1)`, leave `(0.7, 0, 0.84, 0)`, travel `(0.65, 0, 0.35, 1)`. No bounce, no elastic, no spin |
 | **Movement** | letters rise from behind an edge (a mask), pictures move because the camera moves. What is tied to a player follows his hips averaged over 0.36 s; its text averaged over 1.1 s, so it floats and never shakes |
 | **Truth** | a figure about the play is measured in the play (baked bodies, ball track, `<play>.intel.json`). The author's own figures (`stats`, `number`) name their source |
-| **Light** | at most three large brightness changes per second over the whole screen; one flash per lesson (`tools/gev2/flash.py` measures it) |
+| **Light** | at most three large brightness changes per second over the whole screen; one flash per lesson (`tools/gev2/flash.py` measures it; bright letters that travel are movement, not a change of the screen) |
 | **Cut** | the hard cut is the normal cut. A transition needs a reason (table in §5), lasts 8 to 14 frames, and is used at most twice in ten seconds |
 
 Do: let the word stand in the hall and the players run in front of it; start a graphic when the eye is free (after the cut, not on it); let subtitles
@@ -114,7 +114,7 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `closing` | `{"line": "Read it. Then play it."}` | last card: navy, logo, MORE THAN A GAME. Give it 2.2 s or more and put a `"still": "navy"` shot under it |
 
 ## 5. Transitions
-Each one is a small GLSL function over the two pictures in linear light, evaluated 10 to 28 times inside the shutter of every frame: what moves is really blurred.
+Each one is a small GLSL function over the two pictures in linear light, evaluated 10 to 28 times inside the shutter of every frame: what travels is really blurred (focusShift, freezeFlash and woodGrain do not travel).
 
 | type | frames | reason to use it | args |
 |---|---|---|---|

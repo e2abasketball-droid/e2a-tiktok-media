@@ -19,10 +19,15 @@ def blocks(path):
     a, b = map(int, p['streams'][0]['r_frame_rate'].split('/'))
     w, h = COLS * 12, ROWS * 12
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', f'scale={w}:{h}:flags=area,format=rgb24', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
-    v = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3).astype(np.float32) / 255
+    return grid(np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)), a / b
+
+
+def grid(rgb):
+    """(frames, 120, 72, 3) bytes -> (frames, blocks) luminance"""
+    v = rgb.astype(np.float32) / 255
     lin = np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
     y = lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    return y.reshape(len(y), ROWS, 12, COLS, 12).mean((2, 4)).reshape(len(y), -1), a / b
+    return y.reshape(len(y), ROWS, 12, COLS, 12).mean((2, 4)).reshape(len(y), -1)
 
 
 def changes(y):

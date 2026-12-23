@@ -3,7 +3,7 @@
 
   python3 tools/gev2/edit_sheets.py plates                  four finished frames of the engine (PRODUCTION): grounds for the sheets
   python3 tools/gev2/edit_sheets.py layers [name ...]       every title / graphic / identity element at phone size (360 px wide)
-  python3 tools/gev2/edit_sheets.py transitions [name ...]  three frames of every transition
+  python3 tools/gev2/edit_sheets.py transitions [name ...]  three frames of every transition, a clip of all of them, and their light (flash.py)
   python3 tools/gev2/edit_sheets.py formats                 the text layouts in 16:9 and 4:5, with the safe area drawn
   python3 tools/gev2/edit_sheets.py world [name ...]        World Type in the scene (real 3D renders; TIER, PX)
   python3 tools/gev2/edit_sheets.py spec demo > demo.json   the demo edit as JSON (render it with template/scripts/gev2-export.mjs)
@@ -170,19 +170,42 @@ def layers(only=()):
 
 def transitions(only=()):
     use_plates()
-    cells, names = [], {}
-    for n, (args, a, b) in CUTS.items():
-        if only and n not in only:
-            continue
-        k, pics = FRAMES[n], []
-        for q in (0.25, 0.5, 0.75):
-            f, o = min(k - 1, max(0, round(q * (k + 1)) - 1)), str(OUT / f'cuts/{n}_{int(q * 100)}.jpg')
-            pics.append((30 - k + f, o))
-            names[o] = f'{n}  {f + 1}/{k}'
-        cells.append({'shots': [plate(a, 1.0), plate(b, 1.0)], 'cuts': [{'after': 0, 'type': n, 'args': args}], 'pics': pics})
-    ok = strip(cells, 'transitions', float(os.environ.get('SCALE', 0.34)))
-    names = [names[o] for o in ok]
-    sheet(ok, names, 6 if len(ok) > 6 else max(3, len(ok)), (330, 587), OUT / ('sheet_transitions.jpg' if not only else 'sheet_transitions_part.jpg'))
+    todo = [n for n in CUTS if not only or n in only]
+    file = lambda n, f: OUT / f'cuts/{n}/{f:02d}.jpg'            # 00 = picture A, 1..k = the transition, k + 1 = picture B
+    cells = [{'shots': [plate(CUTS[n][1], 1.0), plate(CUTS[n][2], 1.0)], 'cuts': [{'after': 0, 'type': n, 'args': CUTS[n][0]}],
+              'pics': [(29 - FRAMES[n] + f, file(n, f)) for f in range(FRAMES[n] + 2)]} for n in todo]
+    ok = set(strip(cells, 'transitions', 1, px=0.34))
+    three = [(n, min(FRAMES[n], max(1, round(q * (FRAMES[n] + 1))))) for n in todo for q in (0.25, 0.5, 0.75)]
+    three = [(n, f) for n, f in three if str(file(n, f)) in ok]
+    part = '_part' if only else ''
+    sheet([file(n, f) for n, f in three], [f'{n}  {f}/{FRAMES[n]}' for n, f in three], 6 if len(three) > 6 else 3, (330, 587), OUT / f'sheet_transitions{part}.jpg')
+    done = [n for n in todo if all(str(file(n, f)) in ok for f in range(FRAMES[n] + 2))]
+    if done:
+        cuts_clip(done, file, OUT / f'transitions{part}.mp4')
+
+
+def cuts_clip(names, file, out):
+    """the transitions one after the other, half a second of still picture between them; and how often the light of the screen changes in each"""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+    import flash
+    font = ImageFont.truetype(str(next(Path('/usr/share/fonts').rglob('Inter-SemiBold.otf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')), 20)
+    w, h = Image.open(file(names[0], 0)).size
+    ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h + 40}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out)], stdin=subprocess.PIPE)
+    for n in names:
+        k = FRAMES[n]
+        pics = [Image.open(file(n, f)).convert('RGB') for f in range(k + 2)]
+        for f in [0] * 14 + list(range(1, k + 1)) + [k + 1] * 14:
+            S = Image.new('RGB', (w, h + 40), '#081126')
+            ImageDraw.Draw(S).text((10, 8), n, font=font, fill='#EBCB83')
+            S.paste(pics[f], (0, 40))
+            ff.stdin.write(S.tobytes())
+        small = [np.asarray(q.resize((flash.COLS * 12, flash.ROWS * 12), Image.BOX)) for q in pics]
+        ch = flash.changes(flash.grid(np.stack([small[0]] * FPS + small[1:-1] + [small[-1]] * FPS)))
+        print(f"{n:12s} {k:2d} frames, brightness changes of the screen: {len(ch)} {'' if len(ch) <= 3 else 'TOO MANY'}")
+    ff.stdin.close()
+    ff.wait()
+    print(out)
 
 
 def formats():
