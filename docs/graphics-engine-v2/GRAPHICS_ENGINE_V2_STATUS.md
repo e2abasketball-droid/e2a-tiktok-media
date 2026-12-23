@@ -59,7 +59,7 @@ Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C
 | D13 | balón sobre madera | contraste flojo en gris (7,5 y 5,4) y para daltónicos en `signatureV2` y `cinematic3d` | C | nadie |
 | D14 | `cinematic3d` | no sirve para explicar: parte del contorno de la defensa se pierde en el suelo oscuro | C | por diseño: usar `tacticalPro` |
 | D15 | cancha `rules: "nba"` | cambia solo las líneas, no el tamaño | C | nadie |
-| D16 | exportador | `--plan` deja una carpeta `.frames`; la siguiente exportación con ese nombre se para con el código 4 | C | show; en la guía está el remedio |
+| D16 | exportador | `--plan` deja una carpeta `.frames`; la siguiente exportación con ese nombre se para con el código 4 | C | show; en la guía está el remedio <!-- OLA3: arreglado en la rama `gev2/w3-show` (al cambiar el montaje solo repite los fotogramas afectados); al fusionarla, borrar D16 y la primera fila de `GUIA_DE_USO.md` §7, y contar allí `--step 14` (hoja) y `--step 2` (medio borrador) --> |
 | D17 | `gev2-vfx.mts direct` | no lee `GEV2_ANIM`; hay que pasar `--anims` | C | tac; en la guía está el remedio |
 | D18 | planos cercanos en `signatureV2` | camisetas y balón destacan menos que en el motor antiguo (28 / 40 / 51 frente a 49 / 55 / 62; bandeja delante de la valla: ataque 8). El azul del ataque se acerca al azul de la zona, la valla y la grada | B | nadie; remedio de hoy: ataque de blanco (guía §3) |
 | D19 | muñecas y cadera | más bruscas que en el motor antiguo: muñecas 1,4 a 3,3 veces según la jugada; el golpe más fuerte de la cadera sube en cuatro de cinco (`motion/slide.py`: `wrist_jerk`, `pelvis_acc_max`). Parte es normal, antes los brazos colgaban quietos; falta mirarlo a velocidad real | B | nadie |
