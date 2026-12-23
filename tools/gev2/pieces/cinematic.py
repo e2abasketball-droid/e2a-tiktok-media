@@ -289,7 +289,7 @@ def dark_hall(S, a, b, beats, time, side, on=6, **k):
     c, b0 = duel(S, a, b, time[0][1] + 0.27, side), beats[0]
     L = lambda back=132, **q: film(c(1.5, time[0][1] + 0.37), gold=-1, back=back, rel=26, **q)   # noqa: E731
     dark = dict(key=0, hall=0.03, ball=0.06)
-    house = [(b0, L(**dark, rim=[0.4, 0])), (b0 + 1.1, L(**dark, rim=[3.0, 0.0])), (b0 + 2.9, L(**dark, rim=[3.0, 0.2])), (b0 + 4.1, L(**dark, rim=[3.0, 3.4])), (b0 + on - 0.08, L(**dark, rim=[3.0, 3.4])),
+    house = [(b0, L(**dark, rim=[0.9, 0])), (b0 + 1.1, L(**dark, rim=[3.0, 0.0])), (b0 + 2.9, L(**dark, rim=[3.0, 0.2])), (b0 + 4.1, L(**dark, rim=[3.0, 3.4])), (b0 + on - 0.08, L(**dark, rim=[3.0, 3.4])),
              (b0 + on + 0.08, L(key=1, rim=[1.8, 1.8], hall=0.5, ev=0.9)), (b0 + on + 1.9, L(key=1, rim=[1.5, 1.5], hall=0.65, ev=0))]
     return Shot('dark hall', *beats, time, c, on_body(S, a, 0.4, 0.5, 0.10, 0.7), house, 'two players, one ball: who against whom', [a, b], role='intro', allow=['size'], fit={'m': (0.03, 0.03, 0.12, 0.16)}, **k)
 
@@ -301,7 +301,7 @@ def ball_and_feet(S, man, beats, time, at=0.70, **k):
         v = unit((f - b)[:2])
         n = np.array([v[1], -v[0]])
         pos = np.array([*(b[:2] - v * (1.55 - 0.10 * ease(p / 1.7)) - n * 0.25), 0.50])
-        return pos + hand(p, 0.5, 1), np.array([*(b[:2] + v * 0.6 + n * (0.06 + 0.17 * u)), 0.46 - 0.07 * u]), 31
+        return pos + hand(p, 0.5, 1), np.array([*(b[:2] + v * 0.6 + n * (0.06 + 0.17 * u)), 0.46 - 0.20 * u]), 31
     c = cam(0.8, time[0][1] + 0.22)
     return Shot('ball and feet', *beats, time, cam, pull(lambda t: S.at('ball', '', t), lambda t: S.at(man, 'feet', t), at), [(beats[0], film(c, gold=-1, az=105, hall=0.5, rim=[1.5, 1.6]))],
                 'the answer is on the floor: his feet', [man], part='feet', role='detail', allow=['angle', 'size'], **k)
@@ -428,10 +428,10 @@ def story_duel(S, r):
         face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
         turn(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.34), (24, r['beat'] - 0.12)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
         dr,
-        help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.20), (28, r['help'] + 0.61)], dr.stand, text=[(25.4, 28.0, 'Now the help comes.')]),
+        help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.20), (28, r['help'] + 0.61)], dr.stand, text=[(25.75, 28.15, 'Now the help comes.')]),
         jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, D=(4.75, 4.5), tilt=0.45, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
-        picture(S, me, rel, (33.5, 35.7), sound=[('shutter_a', 33.5, -12)]),                                                             # a photograph is taken
+        picture(S, me, rel, (33.5, 35.7), boards=5.7, sound=[('shutter_a', 33.5, -12)]),                                                 # a photograph is taken; MORE THAN A GAME stands behind him
     ]
 
 
@@ -463,7 +463,7 @@ def story_pass(S, r):
         face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
         turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], D=(3.7, 3.7), fov=42, text=[(17, 20.8, 'Beat the first man.')]),
         dr,
-        help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.6, 26.0, 'Now the help comes.')]),
+        help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.75, 26.1, 'Now the help comes.')]),
     ]
     if scr:
         a, b, at = scr['players'][0], scr['players'][1], scr['t0']
@@ -489,6 +489,9 @@ def sounds(shots):
     return out
 
 
+SPEED = ('drive', 'jump shot')     # shots that gain from a real shutter; the rest is slow motion or stands
+
+
 STORIES = {'gev2-iso': story_duel, 'gev2-hammer': story_pass}
 
 
@@ -506,7 +509,7 @@ def piece(S, style='cinematic3d', story=None):
     a = frame(shots[-1].b)
     specs.append({'anim': f'gev2/anim/{S.id}.anim.json', 'duration': (min(frame(end), 510) - a) / FPS, 'camera': [{'at': 0, 'rig': specs[-1]['camera'][0]['rig']}], 'still': 'navy'})
     cues = [{'t0': round(b0 * BEAT, 3), 't1': round(b1 * BEAT, 3), 'text': t} for s in shots for b0, b1, t in s.text]
-    layers = [{'type': 'subtitles', 'args': {'cues': cues}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.'}}]
+    layers = [{'type': 'subtitles', 'args': {'cues': cues}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.', 'cover': 0.22, 'pace': 1.5}}]
     return {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': specs, 'cuts': cuts, 'layers': layers, 'audio': [MUSIC, *sounds(shots)]}, shots
 
 
@@ -567,6 +570,7 @@ def house_at(H, c):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('play'), p.add_argument('out'), p.add_argument('--style', default='cinematic3d'), p.add_argument('--px', type=float), p.add_argument('--tier')
+    p.add_argument('--shutter', action='store_true', help='final render: true shutter blur (CINEMATIC_GL, 7-8 s per frame) for the shots with speed')
     p.add_argument('--sheet'), p.add_argument('--serve', default='/tmp/gev2/bundle/cine'), p.add_argument('--per', type=int, default=4), p.add_argument('--cols', type=int, default=8), p.add_argument('--only')
     p.add_argument('--at', help='seconds inside every shot'), p.add_argument('--width', type=int, default=2000), p.add_argument('--size', type=int, default=540, help='width of a frame in the sheet; 1080 = final size'), p.add_argument('--anim', default='/tmp/gev2/anim')
     a = p.parse_args()
@@ -576,6 +580,9 @@ def main():
         E['px'] = a.px
     if a.tier:
         E['tier'] = a.tier
+    for q, s in zip(E['shots'], shots):
+        if a.shutter and s.name in SPEED:
+            q['tier'] = 'CINEMATIC_GL'
     pathlib.Path(a.out).write_text(json.dumps(E))
     for i, s in enumerate(shots):
         print(f'{i + 1:2d} {s.name:22s} {s.f0 / FPS:6.2f} - {(s.f0 + s.n) / FPS:6.2f} s  play {s.K[0][1]:.2f} - {s.K[-1][1]:.2f}  {(s.K[-1][1] - s.K[0][1]) / (s.n / FPS):.2f} x  {" / ".join(t for *_, t in s.text)}')
