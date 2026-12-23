@@ -159,8 +159,10 @@ El título se pone encima: usa la imagen como plano fijo del montaje (`"still": 
 | Pruebas automáticas | `tools/tests/test_gev2_*.py` | abajo |
 
 ```bash
-OMP_NUM_THREADS=1 python3 -m pytest tools/tests -q -k gev2                       # desde la raíz; unos 90 s. Por partes: -k "gev2 and (ball or look)"
+OMP_NUM_THREADS=1 python3 -m pytest tools/tests -q -k gev2                       # desde la raíz; 1,5 a 2 minutos. Por partes: -k "gev2 and (ball or look)"
 cd template && npx tsc --noEmit -p .                                             # 0 errores
+for f in scripts/test-gev2-cam.mts src/gev2/edit/edit.test.mts src/gev2/vfx/vfx.test.ts scripts/test-gev2-athletes.mjs; do
+  node --experimental-strip-types --no-warnings --import ../tools/lab/ball/json_hook.mjs --test $f | grep -E "^# (pass|fail)"; done      # 17, 15, 11 y 6; la de cámaras tarda más de un minuto
 ```
 
 ## 6. Qué NO hacer
