@@ -2,9 +2,11 @@
 
   python3 engine_shots.py hands  out.jpg --serve /tmp/gev2/bundle/athletes [--before /tmp/gev2/bundle/old]    five hand situations from close
   python3 engine_shots.py cast | finishes | kits | defects  out.jpg --serve ...    twelve characters | production player and three finishes | five kits + greyscale + deuteranopia | the spots that used to fail
+  python3 engine_shots.py numbers      no browser: kits that can face each other (greyscale, deuteranopia), size of the numbers at phone width
 Run from anywhere; every browser start goes through tools/gev2/lock.sh. Animations: /tmp/gev2/anim (or $GEV2_ANIM).
 """
 import argparse
+import base64
 import json
 import math
 import os
@@ -87,8 +89,8 @@ def sheet(rows, out, w=480, title=None):
 
 # ------------------------------------------------------------------------------------------------ what to show
 # (name, play, player, hand, play second, camera: weights of side of the hand, back of the hand, along the fingers, up; distance)
-HAND_SHOTS = [('relaxed', 'gev2-spain', 'O2', 'R', 6.9, (0.8, 0.5, 0.0, 0.25), 1.55), ('dribble', 'gev2-spain', 'O1', None, None, (0.75, 0.45, -0.2, 0.3), 1.6), ('hold', 'gev2-spain', 'O5', 'R', 4.85, (0.5, 0.75, 0.1, 0.2), 1.7),
-              ('follow-through', 'gev2-spain', 'O5', None, 5.3, (0.9, 0.3, 0.0, 0.1), 1.6), ('defence', 'gev2-spain', None, None, None, (0.35, -0.7, 0.3, 0.2), 1.6)]
+HAND_SHOTS = [('relaxed', 'gev2-spain', 'O2', 'R', 6.9, (0.8, 0.5, 0.0, 0.25), 1.55), ('dribble', 'gev2-spain', 'O1', None, None, (0.75, 0.45, -0.2, 0.3), 1.6), ('hold', 'gev2-spain', 'O5', None, None, (0.5, 0.75, 0.1, 0.2), 1.7),
+              ('follow-through', 'gev2-hammer', None, None, None, (0.9, 0.3, 0.0, 0.1), 1.6), ('defence', 'gev2-spain', None, None, None, (0.35, -0.7, 0.3, 0.2), 1.6)]
 
 
 def touch_frame(play, pid, t0, t1):
@@ -100,6 +102,18 @@ def touch_frame(play, pid, t0, t1):
             if best is None or d < best[0]:
                 best = (d, s, f / A.fps)
     return best
+
+
+def weight_frame(play, shape):
+    """player, hand, second: the first moment at which a baked hand weight is at its maximum"""
+    d = json.load(open(f'{ANIM}/{play}.anim.json')); best = (0, None)
+    for pid, p in d['players'].items():
+        for k, v in (p.get('hands') or {}).items():
+            if k.startswith(shape):
+                w = np.frombuffer(base64.b64decode(v), np.uint8)
+                if w.max() > best[0]:
+                    best = (w.max(), (pid, k[-1], float(np.argmax(w >= w.max() - 2) + 4) / d['fps']))
+    return best[1]
 
 
 def clear(play, pid, t, eye, at):
@@ -139,8 +153,10 @@ def hands_jobs(tier='PRODUCTION'):
     for nm, play, pid, s, t, (a, b, c, u), dist in HAND_SHOTS:
         if nm == 'dribble':
             _, s, t = touch_frame(play, pid, 0.5, 1.6)
+        if nm == 'hold':
+            _, s, t = touch_frame(play, pid, 4.55, 4.85)
         if nm == 'follow-through':
-            s = max('LR', key=lambda q: hand_frame(play, pid, q, t)[0][2])
+            pid, s, t = weight_frame(play, 'flick')
         if nm == 'defence':
             _, pid, s, t = defence_frame(play, (a, b, c, u), dist)
         e, at, _ = hand_view(play, pid, s, t, (a, b, c, u))
@@ -266,10 +282,47 @@ def deuteranopia(im):
 grey = lambda im: im.convert('L').convert('RGB')
 
 
+def ts_const(file, name, end):
+    """a constant of a TypeScript file as data (read through node)"""
+    src = open(f'{ROOT}/template/src/gev2/{file}').read(); a = src.index(f'export const {name} = ') + len(f'export const {name} = '); b = src.index(end, a) + 2
+    return json.loads(subprocess.run(['node', '-e', f'console.log(JSON.stringify({src[a:b]}))'], capture_output=True, text=True, check=True).stdout)
+
+
+def lab(c):
+    x = np.asarray(c, float) / 255; l = np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
+    q = l @ np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]).T / [0.9505, 1, 1.089]; f = np.where(q > 0.008856, np.cbrt(q), 7.787 * q + 16 / 116)
+    return np.array([116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])])
+
+
+def kit_numbers(names=('white', 'navy', 'black', 'gold', 'lab')):
+    """which kits can face each other: difference of lightness in greyscale (L*, 25 = clearly apart) and of colour for a deuteranope (dE); then the
+    size of the numbers at 360 px width from the tactical camera of a play"""
+    K = ts_const('kits.ts', 'KITS', '\n} satisfies'); rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)); out = {}
+    print('pair              dL* grey   dE deuteranopia')
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            A, B = (Image.new('RGB', (1, 1), rgb(K[k]['jersey'])) for k in (a, b))
+            g = abs(lab(grey(A).getpixel((0, 0)))[0] - lab(grey(B).getpixel((0, 0)))[0]); d = np.linalg.norm(lab(deuteranopia(A).getpixel((0, 0))) - lab(deuteranopia(B).getpixel((0, 0))))
+            out[a, b] = (g, d); print(f'{a:6s} {b:8s} {g:8.1f} {d:14.1f}   {"ok" if g >= 25 else "do not pair"}')
+    for n in names:
+        A, B = (Image.new('RGB', (1, 1), rgb(K[n][k])) for k in ('jersey', 'number')); print(f'number on {n:6s} dL* {abs(lab(grey(A).getpixel((0, 0)))[0] - lab(grey(B).getpixel((0, 0)))[0]):.1f}')
+    L = ts_const('kits.ts', 'LAYOUTS', '\n} satisfies')['a4']; cam_ = dict(target=(0, 4.6, 1.0), dist=14, pitch=56, yaw=14, fov=42); p, y = math.radians(cam_['pitch']), math.radians(cam_['yaw'])
+    e = np.array([-math.sin(p) * math.sin(y), math.sin(p) * math.cos(y), math.cos(p)]); C = np.array(cam_['target']) + e * cam_['dist']; f = 1920 / 2 / math.tan(math.radians(cam_['fov'] / 2)) / 3
+    A = anim('gev2-spain'); P = []
+    for k, pl in A.players.items():
+        z = (A.heads(k)[int(2.95 * A.fps)][Rig.get(pl.rig).index['chest']] - C) @ -e; P.append((k, *(h * pl.sc * f / z * math.sin(p) for h in (L['back'][0], L['front'][0]))))
+    print('number height / stroke in px at 360 px width (tactical camera 14 m, 42 deg; stroke of Anton = 0.21 of the height)')
+    for k, b, fr in P:
+        print(f'{k}  back {b:4.1f} / {b * 0.21:.1f}   front {fr:4.1f} / {fr * 0.21:.1f}')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('what'); ap.add_argument('out'); ap.add_argument('--serve', default='/tmp/gev2/bundle/athletes'); ap.add_argument('--before'); ap.add_argument('--tier', default='PRODUCTION'); ap.add_argument('--w', type=int, default=480); ap.add_argument('--prepare'); ap.add_argument('--collect')
+    ap.add_argument('what'); ap.add_argument('out', nargs='?', default='/tmp/gev2/out/athletes/sheet.jpg'); ap.add_argument('--serve', default='/tmp/gev2/bundle/athletes'); ap.add_argument('--before'); ap.add_argument('--tier', default='PRODUCTION'); ap.add_argument('--w', type=int, default=480); ap.add_argument('--prepare'); ap.add_argument('--collect')
     a = ap.parse_args(); MODE.update(prepare=a.prepare, collect=a.collect)
+    if a.what == 'numbers':
+        return kit_numbers()
     if a.what in ('hands', 'defects'):
         J = hands_jobs(a.tier) if a.what == 'hands' else defect_jobs(a.tier); rows = []
         for lab, sv in (('before', a.before), ('now' if a.before else '', a.serve)):

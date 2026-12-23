@@ -1,4 +1,4 @@
-// E2A Graphics Engine V2: hand logic of the athletes (src/gev2/hands.ts) on real baked files.   node --test scripts/test-gev2-hands.mjs
+// E2A Graphics Engine V2: engine side of the athletes (src/gev2: hands.ts, cast.ts, Athlete.tsx), no browser.   node --test scripts/test-gev2-athletes.mjs
 // The module imports JSON rigs and remotion, so it is bundled with esbuild first. Animations: $GEV2_ANIM or /tmp/gev2/anim (skipped without).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ import {build} from 'esbuild';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gev2-hands-'));
 const out = path.join(dir, 'hands.mjs');
-await build({stdin: {contents: "export * from './src/gev2/hands.ts'; export {parseAnim} from './src/gev2/anim.ts'; export {CAST, CHARACTERS, lookMorphs, extrasOf} from './src/gev2/cast.ts';", resolveDir: root}, bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error',
+await build({stdin: {contents: "export * from './src/gev2/hands.ts'; export {parseAnim, poseOf, RIGS} from './src/gev2/anim.ts'; export {Athlete, FINISH, DEFAULT_FINISH} from './src/gev2/Athlete.tsx'; export {KITS} from './src/gev2/kits.ts'; export * as THREE from 'three'; export {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'; export {CAST, CHARACTERS, lookMorphs, extrasOf} from './src/gev2/cast.ts';", resolveDir: root}, bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error',
   banner: {js: "import {createRequire} from 'node:module'; const require = createRequire(import.meta.url);"}});
 const H = await import(pathToFileURL(out).href);
 const ANIM = process.env.GEV2_ANIM ?? '/tmp/gev2/anim', plays = ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation'].filter((p) => fs.existsSync(`${ANIM}/${p}.anim.json`));
@@ -64,6 +64,39 @@ test('cast: twelve different athletes, ten on court, meshes and faces that exist
     assert.ok(Math.abs(w - 1) < 1e-6, `${k}: face weights add up to ${w}`);
     assert.ok(fs.existsSync(path.join(root, `public/gev2/athletes/tex/skin_${c.skin}.jpg`)));
     assert.equal(H.lookMorphs(c).band, c.wear?.includes('Headband') ? 1 : undefined);
+  }
+});
+// ---------------------------------------------------------------- the real meshes, dressed and posed (textures left out: Node has no images)
+const canvas = () => ({width: 0, height: 0, getContext: () => new Proxy({}, {get: () => () => ({}), set: () => true})});
+globalThis.document ??= {createElement: canvas, createElementNS: canvas};
+const mesh = async (n) => {
+  const b = fs.readFileSync(path.join(root, 'public/gev2/athletes', n)), len = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + len).toString());
+  delete j.images; delete j.textures; delete j.samplers;
+  for (const m of j.materials) { for (const k of ['normalTexture', 'occlusionTexture', 'emissiveTexture']) delete m[k]; delete m.pbrMetallicRoughness.baseColorTexture; delete m.pbrMetallicRoughness.metallicRoughnessTexture; }
+  const J = Buffer.from(JSON.stringify(j)), pad = (4 - (J.length % 4)) % 4, bin = b.subarray(20 + len), out = Buffer.alloc(20 + J.length + pad + bin.length, 0x20);
+  out.writeUInt32LE(0x46546c67, 0); out.writeUInt32LE(2, 4); out.writeUInt32LE(out.length, 8); out.writeUInt32LE(J.length + pad, 12); out.writeUInt32LE(0x4e4f534a, 16); J.copy(out, 20); bin.copy(out, 20 + J.length + pad);
+  return (await new H.GLTFLoader().parseAsync(out.buffer.slice(out.byteOffset, out.byteOffset + out.length), '')).scene;
+};
+test('every character can be dressed and posed on its body, in every finish', {skip: !plays.length}, async () => {
+  const a = load(plays[0]), bones = a.bones, id = 'O2', pose = () => H.poseOf(a, id, 2.5), hands = {'grip.L': 1, 'open.R': 0.5};
+  for (const lod of ['', '_lod1']) for (const [k, c] of Object.entries(H.CAST)) {
+    const n = `a4_${c.profile}${lod}.glb`, rig = JSON.parse(fs.readFileSync(path.join(root, `public/gev2/athletes/a4-${c.profile}.rig.json`), 'utf8'));
+    const [scene, extras] = [await mesh(n), await mesh(`a4_${c.profile}_extras.glb`)];
+    for (const finish of lod ? [undefined] : Object.keys(H.FINISH)) {
+      const at = new H.Athlete(scene, rig, bones, {glb: `gev2/athletes/${n}`, kind: 'a4', frontU: 0.25}, {kit: H.KITS.navy, num: '7', skin: 0, hair: 0, character: {...c, finish}}, extras, H.RIGS[a.players[id].rig]);
+      at.pose(pose(), a.players[id].sc, hands);
+      const M = new Map(); at.obj.traverse((o) => { if (o.isMesh) M.set(o.name, o); });
+      const w = (m, s) => M.get(m).morphTargetInfluences[M.get(m).morphTargetDictionary[s]];
+      assert.equal(w('E2A_Body', 'grip.L'), 1, k); assert.equal(w('E2A_Body', 'open.R'), 0.5, k); assert.equal(w('E2A_Body', 'fist.L'), 0, k);
+      for (const x of H.extrasOf(c, n)) assert.ok(M.has(x), `${k}: ${x} not on the body`);
+      for (const [f, v] of Object.entries(c.face)) { const i = M.get('E2A_Body').morphTargetDictionary[`face.${f}`]; if (i !== undefined) assert.equal(M.get('E2A_Body').morphTargetInfluences[i], v, `${k} face ${f}`); }
+      const hairs = [...M.values()].filter((o) => o.name.startsWith('E2A_Hair') && o.visible);
+      assert.equal(hairs.length, c.hair ? 1 : 0, `${k}: ${hairs.map((o) => o.name)}`);
+      if (c.hair && c.wear?.includes('Headband')) assert.equal(w(hairs[0].name, 'band'), 1);
+      const feet = at.contacts().feet;
+      assert.ok(feet.flat().every(Number.isFinite));
+      if (c.wear?.includes('Glasses')) { const l = M.get('E2A_GlassesLens'); assert.ok(l.material.transparent && !l.castShadow); }
+    }
   }
 });
 test.after?.(() => fs.rmSync(dir, {recursive: true, force: true}));

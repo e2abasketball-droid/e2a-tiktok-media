@@ -1,105 +1,148 @@
 # Athletes "A4" (Graphics Engine V2)
 
-Five basketball athletes as skinned GLB files on the existing 27-bone skeleton. They replace nothing: the old player and its
-pipeline are untouched. Files in `template/public/gev2/athletes/`, code in `tools/gev2/athletes/`.
+Twelve fictional basketball players on five skinned bodies and the existing 27-bone skeleton. They replace nothing: the old player and its
+pipeline are untouched (`"cast": "v32"` brings it back). Files in `template/public/gev2/athletes/`, builders in `tools/gev2/athletes/`,
+engine side in `template/src/gev2/Athlete.tsx`, `cast.ts` (who plays), `hands.ts` (what every hand does).
 
 ## Files
 | File | Content |
 |---|---|
 | `a4_<profile>.glb` | full athlete, `profile` = `base`, `escolta`, `alero`, `ala-pivot`, `pivot` |
-| `a4_<profile>_lod1.glb` | distant player, same bones, materials, UVs and textures |
-| `a4_<profile>_extras.glb` | optional meshes on the same skeleton: headband, two wristbands, right arm sleeve, left knee sleeve, other hair volumes |
+| `a4_<profile>_lod1.glb` | distant player, same bones, materials, UVs, morphs and textures (tier `DEVELOPMENT` uses it) |
+| `a4_<profile>_extras.glb` | optional meshes on the same skeleton: accessories and other hair volumes, see below |
 | `a4-<profile>.rig.json` | rig of that profile, same structure as `e2a-off-v32.rig.json`. Always pair GLB and rig of the same profile |
-| `materials.json` | three.js parameters per material for 3 finishes, kits, tones, characters, jersey UV recipe |
+| `materials.json` | three.js parameters per material for 3 finishes, kits, tones, characters, morph names, jersey UV recipe |
 | `tex/` | shared textures (JPG / PNG), referenced by the GLBs with relative URIs `tex/...` |
 | `jersey_uv_guide.png` | jersey UV with a 5 cm grid, number boxes, measured stretch |
 
 | Profile | Height | Shoulder joints | Arm (shoulder-wrist) | LOD0 triangles / MB | LOD1 triangles / MB |
 |---|---|---|---|---|---|
-| `base` | 1.88 m | 0.44 m | 0.56 m | 25,517 / 1.46 | 5,949 / 0.38 |
-| `escolta` | 1.96 m | 0.47 m | 0.59 m | 24,550 / 1.43 | 5,904 / 0.39 |
-| `alero` | 2.02 m | 0.49 m | 0.61 m | 22,633 / 1.26 | 5,184 / 0.32 |
-| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 22,633 / 1.25 | 5,184 / 0.32 |
-| `pivot` | 2.13 m | 0.55 m | 0.64 m | 24,916 / 1.44 | 6,132 / 0.40 |
+| `base` | 1.88 m | 0.44 m | 0.56 m | 26,659 / 1.61 | 6,847 / 0.50 |
+| `escolta` | 1.96 m | 0.47 m | 0.59 m | 25,692 / 1.58 | 6,802 / 0.51 |
+| `alero` | 2.02 m | 0.49 m | 0.61 m | 23,775 / 1.40 | 6,082 / 0.43 |
+| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 23,775 / 1.40 | 6,082 / 0.43 |
+| `pivot` | 2.13 m | 0.55 m | 0.64 m | 26,058 / 1.61 | 7,030 / 0.53 |
 
-Textures: 5.5 MB in total for six characters, six clean tones and four kits.
+Textures: 6.9 MB in total for twelve characters, six clean tones and four kits. The engine loads only the skins of the players in the shot.
 
-## Loading
-1. `GLTFLoader` reads the files as they are (checked with three.js in headless Chrome: 27 bones, morphs, maps, vertex colours).
-   The default look inside the GLB is character of the profile + white kit + finish `semi`.
-2. Scale = `height_m / 2.10` (the rig keeps H = 2.10 m, like today). Hip, knee and ankle heights equal `e2a-off-v32`, so the feet of
-   the existing baked `*.anim.json` stay planted. Bone names, order, parents and rest rotations are the same.
-3. Morphs: the nine correctives of today (`knee.L elbow.L knee.R elbow.R hip.L hip.R trunk shoulder.L shoulder.R`, driven by
-   `rig.correctives`), plus `face.f1` to `face.f5`. The default face is baked in, so all weights at 0 is correct. To change the head set one
-   `face.*` to 1 on `E2A_Body`, `E2A_Eyes` and `E2A_Hair`.
-4. Meshes found by name (`Jersey`, `Shorts`, `Trim`), attributes `_e2a_hem` and `_e2a_ease` are present on the garments and their trims.
-5. Vertex colours carry baked ambient occlusion (white = open). Multiply them, as GLTFLoader does. Eyes carry a lid shadow there.
+## Hands
+The first build bent the fingers sideways and kept 87 triangles per hand (claws). Now the MakeHuman hand is posed joint by joint, with its own
+decimation (about 1,100 triangles per hand in LOD0, 500 in LOD1), and the finger bones of the rig move no vertex any more.
+
+Morph targets on `E2A_Body`, both LODs, sides `.L` and `.R`, weights 0 to 1 (CONTRACTS.md 1b):
+
+| Weight | Shape |
+|---|---|
+| all 0 | relaxed: soft curl that grows towards the little finger, thumb beside the index |
+| `grip` | fingers spread on a ball of radius 0.121 m whose centre is where `tools/gev2/ball/common.py: hands()` puts it (palm point + 0.133 m) |
+| `open` | flat hand, fingers apart: defence, target hand, pass |
+| `flick` | the follow-through of a shot: wrist and fingers dropped |
+| `fist` | loose fist: runs, screens |
+
+- The solver (`a4hands.py`) closes every finger until the skin touches the ball and pushes what is left to the surface: nothing is inside
+  the ball, `tools/tests/test_gev2_athletes.py` checks that for all bodies and both hands (skin never deeper than 1.2 mm, at least 60
+  vertices within 12 mm). The wrist gives 9 to 13 degrees, because a ball does not fit a straight wrist.
+- `hands.ts`: the baked file says the weights (`players[id].hands`); without them they are derived once per file from the ball, the arms and
+  the tags (ball near the palm = grip, high or wide arms of a defender = open, half a second after the shot = flick, run = loose fist),
+  smoothed, and only sampled per frame. Same frame, same hands, in any order.
+- Baked animations were made on the V3 rig, whose palms are 0.8 to 2.9 cm from the palms of these bodies. `Athlete.reach()` turns upper arm and
+  forearm by a few degrees so that the ball point of the hand stays where the animation has it.
+
+## Characters
+`CAST` in `cast.ts`. Skin, hairline, brows and beard are painted (`tex/skin_c*.jpg`); face = a mix of five recipes `f1` to `f5`; hair volume and
+accessories are meshes. Any character fits any body. On court by default: O1 to O5 = c1 to c5, X1 to X5 = c10, c9, c11, c8, c7 (ten different
+heads); c6 and c12 are on the bench. All invented; no real person was used as a model.
+
+| | Body | Tone | Hair | Beard | Wears |
+|---|---|---|---|---|---|
+| c1 | base | 5 | twists | goatee | headband, wristband |
+| c2 | escolta | 1 | curls | stubble | wristband |
+| c3 | alero | 3 | buzz | none | arm sleeve |
+| c4 | ala-pivot | 6 | fade | short | knee pads |
+| c5 | pivot | 4 | afro | goatee | two wristbands |
+| c6 | escolta | 2 | curls | none | nothing |
+| c7 | pivot | 2 | brown crop | full | knee sleeve |
+| c8 | ala-pivot | 6 | shaved | full | arm sleeve |
+| c9 | escolta | 4 | cornrows | chin strap | headband, knee sleeve |
+| c10 | base | 1 | light brown crop, freckles | none | protective glasses |
+| c11 | alero | 3 | bun | moustache | wristband |
+| c12 | base | 5 | high top | stubble | knee pad, wristband |
+
+```json
+"players": {"O2": {"character": {"skin": "c7", "tone": 2, "face": {"f4": 0.6, "f2": 0.4}, "hair": "crop", "ink": "#3A281B", "wear": ["Glasses", "KneePad_L"], "finish": "realistic"}}}
+```
+- Hair: `twists`, `curls`, `afro`, `crop`, `hightop`, `bun` are volumes over the painted scalp; `false` = painted only.
+- Accessories (trim colour of the kit): `Headband`, `Glasses`, `Wristband_`, `ArmSleeve_`, `KneeSleeve_`, `KneePad_` + `L` / `R`.
+- `Headband` sets the morph `band` of the hair to 1: the hair under the band is pressed flat, nothing comes through (tested for every volume).
+
+## Finishes
+`character.finish` = `stylised`, `semi` (default) or `realistic`; numbers in `FINISH` (`Athlete.tsx`).
+FINISH_TEXT
+
+## Kits
+KITS_TEXT
+
+## Loading outside the engine
+1. `GLTFLoader` reads the files as they are. The look inside the GLB is the character of the profile + white kit + finish `semi`.
+2. Scale = `height_m / 2.10` (the rig keeps H = 2.10 m). Hip, knee and ankle heights equal `e2a-off-v32`, so the feet of the existing baked
+   `*.anim.json` stay planted. Bone names, order, parents and rest rotations are the same.
+3. Correctives `knee.L elbow.L knee.R elbow.R hip.L hip.R trunk shoulder.L shoulder.R` are driven by `rig.correctives`. `face.*`: the default face is
+   baked in, so all weights at 0 is correct; a mix must add up to 1 (what is missing is the default face). Set it on body, eyes and hair.
+4. Meshes found by name (`Jersey`, `Shorts`, `Trim`); attributes `_e2a_hem` and `_e2a_ease` are on the garments and their trims.
+5. Vertex colours carry baked ambient occlusion (white = open). Eyes carry a lid shadow there.
 6. Hand-made materials: `texture.flipY = false`; without tangents use `normalScale (s, -s)`, as GLTFLoader does.
 
-**Numbers.** In the old GLB the front of the jersey sits at u = 0.75 and the back at u = 0.25, so the engine paints its small number on
-the back. A4 follows the contract: front u = 0.25, back u = 0.75, v = 0 at the top. On a 2:1 canvas 1 m of cloth is 1768 px across and
-1337 px down, and the drape takes up 11.5 % across. Draw text with `ctx.scale(1, 0.669)`. Heights that work: wordmark 4 cm (v 0.42), front
-number 16 cm (v 0.572), back number 26.5 cm (v 0.437). Measured stretch in the number zones after that: see the guide.
-
-## Characters, kits, finishes
-Characters `c1` to `c6` = face recipe + skin tone (1 light to 6 deep) + hair + beard; painted in `tex/skin_c*.jpg`. `tex/skin_tone*.jpg`
-are clean (brows only), `tex/layers_buzz.png` and `layers_fade.png` hold hair (R), short beard (G), brows (B) for other combinations. Any
-skin fits any profile. Kits: `white`, `navy`, `black`, `lab`. Finishes: `stylised`, `semi` (recommended), `realistic`.
+**Jersey UV.** Front u = 0.25, back u = 0.75, v = 0 at the top (the old GLB has them swapped). On a 2:1 canvas 1 m of cloth is 1768 px across and
+1337 px down, and the drape takes up 11.5 % across.
 
 ## Pipeline
 ```
 export E2A_MH_ASSETS=/tmp/gev2/mh/pkg/package/assets
 B=/opt/venv-bpy/bin/python ; cd tools/gev2/athletes
 ../lock.sh $B drape.py                    # 25-50 s: cloth simulation of jersey and shorts on the reference body (alero)
-$B build_a4.py --lod 0,1                  # 30-50 s: five profiles, LOD1, extras, rig JSONs
-python3 textures.py                       # 60-90 s: skin, cloth normals / AO, kits, shoes, small maps (`guide` = UV guide)
-$B build_a4.py --lod 0,1                  # only the first time: GLBs reference the textures that exist
+$B build_a4.py --profiles base,pivot      # 10-20 s per profile: LOD0, LOD1, extras, rig JSON
+python3 textures.py                       # 2 min: skins, cloth normals / AO, kits, shoes, small maps (`guide` = UV guide)
 python3 a4look.py                         # materials.json
 $B qa_a4.py                               # skin through cloth in 120 animation frames per profile
-python3 shots.py pose /tmp/p.json && $B view.py /tmp/p.json      # proof renders (view.py = pose viewer); sheets.py joins them
-python3 three_check.py out.png semi [lod1] [close]               # the same poses in real three.js (headless Chrome, local server)
+python3 engine_shots.py hands|cast|finishes|kits|defects out.jpg --serve <bundle>     # proof sheets in the real engine
+python3 engine_shots.py numbers           # kits that can face each other, size of the numbers at phone width
+python3 -m unittest tools.tests.test_gev2_athletes ; (cd template && node --test scripts/test-gev2-athletes.mjs)      # from the root
+publish.sh                                # atomic copy to /tmp/gev2/athletes for the other workers
 ```
+Bundles take the athletes from `/tmp/gev2/athletes` when that folder exists; to see local files use `GEV2_ATHLETES=/nonexistent scripts/gev2-bundle.sh`.
 - **Body** (`a4lib.py`): MakeHuman young male + muscle / weight macros + local targets per profile (`PROFILES`), faces (`FACES`). One topology
   and one UV layout for all profiles, so every map is shared.
 - **Clothes** (`drape.py`): flat pattern pieces (front, back, shorts tubes with gusset) sewn and dropped on the body with Blender cloth, then
-  re-meshed in pattern space. The fine simulation is baked to the normal map against the game mesh. UV = the pattern, in metres.
+  re-meshed in pattern space. The fine simulation is baked to the normal map against the game mesh. UV = the pattern, in metres. The end of the
+  jersey is tucked 5 mm under the shorts, the elastic follows the shorts all round.
 - **Skinning** (`build_a4.py`): MakeHuman weights on 27 bones, spread round the joints; jersey hangs from chest and clavicles, shorts from
   hips and thighs. Correctives = delta mush in the key pose + push out of the posed body, carried back with a damped inverse. Skin under
-  the kit takes the weights and correctives of the cloth above it. Skin that can never be seen is removed.
-- **Accessories**: arm and knee sleeve are the skin surface itself moved out 3 mm (same weights and correctives, clean cut edges); headband
-  and wristbands are tubes fitted to the body.
-- **Hair**: buzz and fade are painted; twists, curls and afro add low-poly volumes over the painted scalp, so there is no cap edge.
+  the kit takes the weights and correctives of the cloth above it. Skin that can never be seen is removed; 9.5 cm round neck and arm holes and
+  19 cm above the hem stay, because they are seen along the shoulder blade and into the leg opening.
+- **Accessories** (`a4parts.py`): sleeves and pads are the skin surface itself moved out 3 mm (same weights and correctives, clean cut edges);
+  headband, wristbands and the strap of the glasses are tubes fitted to the body.
 
 ## Body parameters
 Macro and local targets with their weights are in `a4lib.py` (`PROFILES`): muscle rises from `base` (0.35 max-muscle) to `pivot`
 (0.72 + 0.16 average-muscle / max-weight), torso width from 0.15 to 0.95, forearm length up to +0.28, head size down with height.
 
 ## Measured
-Skin that comes through the kit (`qa_a4.py`, 120 frames of the baked plays per profile; about 460 skin vertices lie under the cloth):
+Skin that lies more than 2 mm outside the cloth (`qa_a4.py`, 120 frames of baked plays per profile, about 635 skin vertices under the kit):
 
-| Profile | median of vertices > 2 mm outside | 95th percentile | typical worst vertex |
+| Profile | median | 95th percentile | typical worst vertex |
 |---|---|---|---|
-| `base` | 0.00 % | 1.08 % | 1.4 mm |
-| `escolta` | 0.11 % | 1.29 % | 1.9 mm |
-| `alero` | 0.00 % | 1.09 % | 1.7 mm |
-| `ala-pivot` | 0.00 % | 1.09 % | 0.0 mm |
-| `pivot` | 0.00 % | 0.88 % | 0.1 mm |
+| `base` | 0.31 % | 1.26 % | 3.1 mm |
+| `escolta` | 0.31 % | 1.56 % | 3.6 mm |
+| `alero` | 0.16 % | 1.58 % | 3.8 mm |
+| `ala-pivot` | 0.16 % | 2.05 % | 3.9 mm |
+| `pivot` | 0.16 % | 2.07 % | 4.1 mm |
 
-The worst frame of all profiles is `spain-a-roll-ss` X2 f44 (3.4-3.9 % of the vertices, 29-42 mm): the legs cross and the thigh of one leg
-goes through the shorts of the other, which is in the animation. Six of the worst frames were rendered and looked at; an earlier build
-showed skin at the crotch in a wide stance (X2 f192), that skin is now removed and the frame is clean.
+These numbers are a little higher than in the first build (median 0 to 0.11 %) because the thigh inside the leg opening is there now. The three
+worst frames were drawn from four sides with the skin in red: none of it is visible, the vertices are on the inside of the crossed thighs.
+COST_TEXT
 
 ## Proof images
-`docs/graphics-engine-v2/athletes/*.jpg`: old against new, profiles, heads, kits, finishes, stress poses, accessories and LOD, real three.js.
-The old player in 01 and 02 is `e2a_player_off_v32_fbcv.glb` (the variant with straps) in the same viewer with simple materials, not a
-production frame.
+PROOF_TEXT
 
 ## Known limits
-- Heads are good at 60-250 px; closer than that the hair volumes show facets and the skin has no real pores on the light tones.
-- The hands keep the rest curl of the 27-bone rig (three finger bones), nails are not modelled.
-- With the thigh above horizontal the leg opening shows the inside of the shorts (dark, no hole). The cloth does not react to motion by
-  itself: use the existing hem spring with `_e2a_hem`.
-- LOD1 is for players below about 250 px: from close its strap edges have small nicks and the neck line is angular.
-- Jersey over the back of the waistband: the blouse covers part of the elastic; in some poses the visible part looks like a small block.
-- The proof renders are Cycles (soft studio light), not the engine. `09_three_js.jpg` and `10_three_js_close.jpg` are plain three.js with a
-  room environment, not the E2A court lighting. The production components (`SkinnedAthlete.tsx`) were not changed or run with these files.
+LIMITS_TEXT
