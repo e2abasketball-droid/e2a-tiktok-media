@@ -332,9 +332,12 @@ def ball_and_feet(S, man, side, beats, time, at=0.38, dur=1.0, fov=(37, 45), **k
     """detail from behind the ball; the focus goes from the ball to BOTH feet of the defender and the camera goes with it: from the ball in the left third to the stance in the middle"""
     c0 = free_place(S, man, side, time[0][1] + 0.05, time[-1][1])
     way = lambda q: math.atan2(q[1] - c0[1], q[0] - c0[0])   # noqa: E731
+    both = lambda t: sum(S.avg(man, j, t, 0.4) for j in ('anL', 'anR', 'toeL', 'toeR')) / 4   # noqa: E731
+    reach = max(abs(way(S.at(man, j + q, t)) - way(both(t))) for j in ('toe', 'heel') for q in 'LR' for t in (time[-1][1] - 0.1, time[-1][1]))
+    fov = fov[0], max(fov[1], math.degrees(2 * math.atan(math.tan(1.22 * reach) * 16 / 9)))       # a wide stance needs a wider lens
 
     def cam(p, t):
-        u, f = ease((p - at) / dur), sum(S.avg(man, j, t, 0.4) for j in ('anL', 'anR', 'toeL', 'toeR')) / 4
+        u, f = ease((p - at) / dur), both(t)
         b = way(S.avg('ball', '', t, 0.5))
         turn_ = (way(f) - b + math.pi) % (2 * math.pi) - math.pi
         w, D = b + turn_ * (0.22 + 0.86 * u), float(np.linalg.norm(f[:2] - c0))
