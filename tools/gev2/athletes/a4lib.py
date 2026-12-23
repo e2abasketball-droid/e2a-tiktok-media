@@ -79,18 +79,37 @@ PROFILES = {
                          'armslegs/#-lowerarm-scale-vert-incr': 0.28, 'armslegs/#-upperarm-scale-vert-incr': 0.18, 'armslegs/#-hand-scale-incr': 0.22,
                          'head/head-scale-vert-incr': 0.1, 'head/head-scale-horiz-incr': 0.08, 'head/head-scale-depth-incr': 0.06}),
 }
-# fictional generic faces: weights over MakeHuman face targets, applied to the head only (never modelled after a person)
+# fictional generic faces: weights over MakeHuman face targets, applied to the head only (never modelled after a person). V2.1: skull, nose, lips, jaw and eyes of
+# every recipe differ on purpose (the first five shared them), and left and right are never quite the same. f6 and f7 are new; `zero` and what follows it are not
+# faces but expressions, see face.ts: weight w of an expression together with -w of `zero` adds that expression to any mix of faces.
 FACES = {
-    'f1': {'macrodetails/african-male-young': 0.45, 'macrodetails/caucasian-male-young': -0.3, 'head/head-oval': 0.35, 'chin/chin-width-incr': 0.2, 'chin/chin-prominent-incr': 0.25, 'chin/chin-bones-incr': 0.4,
-           'cheek/#-cheek-bones-incr': 0.35, 'nose/nose-scale-horiz-incr': 0.15, 'mouth/mouth-lowerlip-volume-incr': 0.15, 'eyes/#-eye-height2-decr': 0.2, 'eyebrows/eyebrows-trans-forward': 0.3},
-    'f2': {'macrodetails/african-male-young': 0.35, 'macrodetails/caucasian-male-young': -0.25, 'head/head-square': 0.45, 'chin/chin-width-incr': 0.5, 'chin/chin-bones-incr': 0.6, 'chin/chin-height-incr': 0.2,
-           'nose/nose-width2-incr': 0.3, 'nose/nose-flaring-incr': 0.2, 'forehead/forehead-nubian-decr': 0.2, 'eyebrows/eyebrows-trans-down': 0.3, 'eyebrows/eyebrows-trans-forward': 0.45, 'eyes/#-eye-scale-decr': 0.15},
-    'f3': {'macrodetails/african-male-young': 0.1, 'macrodetails/caucasian-male-young': 0.15, 'macrodetails/asian-male-young': -0.1, 'head/head-rectangular': 0.35, 'chin/chin-width-incr': 0.25, 'chin/chin-bones-incr': 0.55,
-           'chin/chin-prominent-incr': 0.3, 'cheek/#-cheek-volume-decr': 0.35, 'nose/nose-scale-vert-incr': 0.15, 'nose/nose-hump-incr': 0.2, 'eyebrows/eyebrows-trans-forward': 0.35, 'eyebrows/eyebrows-angle-down': 0.25},
-    'f4': {'macrodetails/caucasian-male-young': 0.55, 'macrodetails/african-male-young': -0.45, 'macrodetails/asian-male-young': -0.1, 'head/head-rectangular': 0.25, 'head/head-square': 0.2, 'chin/chin-width-incr': 0.35, 'chin/chin-bones-incr': 0.55,
-           'chin/chin-prominent-incr': 0.3, 'nose/nose-point-width-incr': 0.15, 'nose/nose-hump-incr': 0.25, 'eyebrows/eyebrows-trans-forward': 0.45, 'eyebrows/eyebrows-trans-down': 0.25, 'mouth/mouth-scale-horiz-incr': 0.15},
-    'f5': {'macrodetails/asian-male-young': 0.45, 'macrodetails/african-male-young': -0.35, 'macrodetails/caucasian-male-young': -0.1, 'head/head-oval': 0.2, 'head/head-diamond': 0.2, 'chin/chin-bones-incr': 0.45, 'chin/chin-width-incr': 0.25,
-           'cheek/#-cheek-bones-incr': 0.3, 'eyebrows/eyebrows-trans-forward': 0.3, 'mouth/mouth-upperlip-volume-incr': 0.1},
+    'f1': {'macrodetails/african-male-young': 0.55, 'macrodetails/caucasian-male-young': -0.35, 'head/head-oval': 0.55, 'forehead/forehead-scale-vert-incr': 0.35, 'chin/chin-width-incr': 0.10, 'chin/chin-prominent-incr': 0.35, 'chin/chin-bones-incr': 0.35,
+           'cheek/#-cheek-bones-incr': 0.55, 'nose/nose-width3-incr': 0.45, 'nose/nose-scale-vert-decr': 0.20, 'nose/nose-point-up': 0.15, 'mouth/mouth-lowerlip-volume-incr': 0.40, 'mouth/mouth-upperlip-volume-incr': 0.35, 'mouth/mouth-scale-vert-incr': 0.25,
+           'eyes/#-eye-height2-decr': 0.2, 'eyebrows/eyebrows-trans-forward': 0.25, 'eyebrows/eyebrows-trans-up': 0.25, 'eyes/l-eye-corner2-up': 0.22, 'mouth/mouth-trans-in': 0.08},
+    'f2': {'macrodetails/african-male-young': 0.40, 'macrodetails/caucasian-male-young': -0.25, 'head/head-square': 0.65, 'head/head-fat-incr': 0.18, 'chin/chin-width-incr': 0.75, 'chin/chin-bones-incr': 0.75, 'chin/chin-height-incr': 0.25,
+           'nose/nose-width2-incr': 0.55, 'nose/nose-flaring-incr': 0.55, 'nose/nose-volume-incr': 0.30, 'forehead/forehead-nubian-decr': 0.35, 'eyebrows/eyebrows-trans-down': 0.45, 'eyebrows/eyebrows-trans-forward': 0.65, 'eyes/#-eye-scale-decr': 0.15,
+           'eyes/#-eye-push2-in': 0.25, 'mouth/mouth-scale-horiz-incr': 0.25, 'mouth/mouth-lowerlip-volume-incr': 0.30, 'eyes/r-eye-corner1-down': 0.15, 'nose/nose-trans-in': 0.06},
+    'f3': {'macrodetails/african-male-young': 0.10, 'macrodetails/caucasian-male-young': 0.15, 'macrodetails/asian-male-young': -0.1, 'head/head-rectangular': 0.60, 'head/head-fat-decr': 0.30, 'chin/chin-width-incr': 0.15, 'chin/chin-bones-incr': 0.50,
+           'chin/chin-prominent-incr': 0.45, 'chin/chin-height-incr': 0.25, 'cheek/#-cheek-volume-decr': 0.60, 'nose/nose-scale-vert-incr': 0.35, 'nose/nose-hump-incr': 0.45, 'nose/nose-scale-depth-incr': 0.20, 'nose/nose-point-down': 0.20,
+           'mouth/mouth-upperlip-volume-decr': 0.20, 'eyebrows/eyebrows-trans-forward': 0.35, 'eyebrows/eyebrows-angle-down': 0.40, 'eyes/#-eye-corner2-down': 0.25, 'cheek/l-cheek-bones-incr': 0.22, 'nose/nose-trans-out': 0.07},
+    'f4': {'macrodetails/caucasian-male-young': 0.65, 'macrodetails/african-male-young': -0.50, 'macrodetails/asian-male-young': -0.1, 'head/head-rectangular': 0.15, 'head/head-square': 0.30, 'chin/chin-width-incr': 0.40, 'chin/chin-bones-incr': 0.65,
+           'chin/chin-prominent-incr': 0.30, 'chin/chin-cleft-incr': 0.35, 'nose/nose-width2-decr': 0.25, 'nose/nose-width3-decr': 0.20, 'nose/nose-point-width-incr': 0.15, 'nose/nose-greek-incr': 0.25, 'eyebrows/eyebrows-trans-forward': 0.55,
+           'eyebrows/eyebrows-trans-down': 0.35, 'mouth/mouth-scale-horiz-incr': 0.20, 'mouth/mouth-upperlip-height-decr': 0.25, 'eyes/#-eye-trans-in': 0.12, 'mouth/mouth-angles-down': 0.10, 'eyes/l-eye-height2-decr': 0.18},
+    'f5': {'macrodetails/asian-male-young': 0.55, 'macrodetails/african-male-young': -0.35, 'macrodetails/caucasian-male-young': -0.15, 'head/head-oval': 0.10, 'head/head-diamond': 0.45, 'chin/chin-bones-incr': 0.30, 'chin/chin-width-decr': 0.15,
+           'cheek/#-cheek-bones-incr': 0.60, 'cheek/#-cheek-volume-incr': 0.15, 'nose/nose-curve-concave': 0.25, 'nose/nose-point-up': 0.25, 'nose/nose-scale-depth-decr': 0.20, 'eyebrows/eyebrows-trans-forward': 0.20, 'eyebrows/eyebrows-trans-up': 0.20,
+           'mouth/mouth-upperlip-volume-incr': 0.15, 'mouth/mouth-cupidsbow-incr': 0.30, 'eyes/r-eye-corner2-up': 0.20, 'chin/chin-prominent-decr': 0.10},
+    # young, narrow chin, short wide nose, big lips, ears that stand out
+    'f6': {'macrodetails/african-male-young': 0.30, 'macrodetails/asian-male-young': 0.10, 'macrodetails/caucasian-male-young': -0.25, 'head/head-invertedtriangular': 0.55, 'head/head-round': 0.20, 'forehead/forehead-nubian-incr': 0.35, 'chin/chin-width-decr': 0.35,
+           'chin/chin-bones-incr': 0.20, 'chin/chin-height-decr': 0.20, 'nose/nose-scale-vert-decr': 0.30, 'nose/nose-width3-incr': 0.35, 'nose/nose-point-up': 0.30, 'mouth/mouth-lowerlip-volume-incr': 0.55, 'mouth/mouth-upperlip-volume-incr': 0.50,
+           'mouth/mouth-scale-horiz-decr': 0.15, 'ears/#-ear-wing-incr': 0.45, 'ears/#-ear-scale-incr': 0.20, 'eyes/#-eye-corner2-up': 0.30, 'eyebrows/eyebrows-trans-up': 0.15, 'eyes/r-eye-height2-decr': 0.15},
+    # the veteran: long jaw, a nose that was broken once, lines round mouth and eyes
+    'f7': {'macrodetails/caucasian-male-young': 0.30, 'macrodetails/african-male-young': -0.05, 'head/head-rectangular': 0.30, 'head/head-age-incr': 0.30, 'forehead/forehead-temple-decr': 0.30, 'chin/chin-width-incr': 0.60, 'chin/chin-bones-incr': 0.60,
+           'chin/chin-jaw-drop-incr': 0.25, 'nose/nose-hump-incr': 0.55, 'nose/nose-width2-incr': 0.30, 'nose/nose-trans-in': 0.16, 'nose/nose-volume-incr': 0.25, 'mouth/mouth-laugh-lines-in': 0.45, 'mouth/mouth-upperlip-volume-decr': 0.15,
+           'eyes/#-eye-bag-incr': 0.35, 'eyebrows/eyebrows-trans-forward': 0.60, 'eyebrows/eyebrows-trans-down': 0.30, 'cheek/#-cheek-inner-decr': 0.30, 'ears/#-ear-lobe-incr': 0.30, 'eyes/r-eye-corner2-down': 0.20},
+    'zero': {},
+    # breathing hard: the mouth stands open a little, the nostrils wide; focus: brows down and together
+    'breathe': {'expression/units/caucasian/mouth-open': 0.34, 'expression/units/caucasian/nose-left-dilatation': 0.40, 'expression/units/caucasian/nose-right-dilatation': 0.40},
+    'focus': {'expression/units/caucasian/eyebrows-left-down': 0.75, 'expression/units/caucasian/eyebrows-right-down': 0.70, 'expression/units/caucasian/mouth-compression': 0.15},
 }
 FACES = {k: _lr(v) for k, v in FACES.items()}
 

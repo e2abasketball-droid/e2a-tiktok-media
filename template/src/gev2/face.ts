@@ -1,0 +1,161 @@
+// E2A Graphics Engine V2.1: living eyes. (1) eyeMaterial(): iris with fibres and a dark ring, small pupil, domed wet cornea, lid that throws a shadow and can close: all computed on the
+// eyeball the athlete has, no picture and no new mesh. (2) faceAt(): where a player looks and when he blinks, from the baked animation alone. Both are pure functions of the frame.
+import * as THREE from 'three';
+import type {Anim} from './anim';
+import {ballAt, flightAt, hipsAt, holderAt, P3} from './anim';
+import type {V3} from './anim';
+import {NOISE, patch, rep} from './shader';
+import type {Shader} from './shader';
+
+// ---------------------------------------------------------------- the eye
+/** iris: outer and inner colour (sRGB). Brown is the rule; light eyes are a character's own */
+export const IRIS = {dark: ['#2C170C', '#5B3317'], brown: ['#3C2110', '#7A4A22'], hazel: ['#4A3517', '#8A6A30'], green: ['#3B4A35', '#7E8450'], blue: ['#3A5268', '#8397A0']} satisfies Record<string, [string, string]>;
+export type IrisName = keyof typeof IRIS;
+export type EyeU = {uEyeC: {value: THREE.Vector3}; /** centre of the iris of the left (x, y) and of the right eye (z, w), mm from the centre of the eyeball */ uGaze: {value: THREE.Vector4};
+  /** upper edge of the opening, lower edge (mm over the centre of the eyeball), how far the lid is closed 0..1, extra lowering (mm) */ uLid: {value: THREE.Vector4}; uIrisA: {value: THREE.Color}; uIrisB: {value: THREE.Color}; uSkinMap: {value: THREE.Texture | null}};
+/** straight ahead: the opening of these heads lies a little under the middle of the eyeball */
+const REST = -2.1;
+const IRIS_R = 4.5;
+/** upper edge of the opening of each face recipe, measured on the meshes (mm) */
+const OPEN: Record<string, number> = {f1: 1.2, f2: 1.2, f3: 1.35, f4: 1.7, f5: 2.3};
+export const eyeU = (eyes: THREE.BufferGeometry | undefined, iris: IrisName, morph: Record<string, number>, own: string): EyeU => {
+  const c = new THREE.Vector3(0.0333, 1.977, 0.142), P = eyes?.attributes.position;
+  if (P) {                                                     // the eyeball is a sphere: its middle = the middle of the box of one eye, and 18.1 mm behind its front
+    let y0 = 9, y1 = -9, x0 = 9, x1 = -9, z1 = -9;
+    for (let i = 0; i < P.count; i++) if (P.getX(i) > 0) { y0 = Math.min(y0, P.getY(i)); y1 = Math.max(y1, P.getY(i)); x0 = Math.min(x0, P.getX(i)); x1 = Math.max(x1, P.getX(i)); z1 = Math.max(z1, P.getZ(i)); }
+    c.set((x0 + x1) / 2, (y0 + y1) / 2, z1 - 0.0181);
+  }
+  let open = 0, sum = 0;
+  for (const [k, w] of Object.entries(morph)) if (k.startsWith('face.') && OPEN[k.slice(5)]) { open += w * OPEN[k.slice(5)]; sum += w; }
+  open += Math.max(0, 1 - sum) * (OPEN[own] ?? 1.3);
+  const [a, b] = IRIS[iris];
+  return {uEyeC: {value: c}, uGaze: {value: new THREE.Vector4(0, REST, 0, REST)}, uLid: {value: new THREE.Vector4(open - 0.35, -6.6, 0, 0)}, uIrisA: {value: new THREE.Color(a)}, uIrisB: {value: new THREE.Color(b)}, uSkinMap: {value: null}};
+};
+/** uv of the skin of the upper lid (same layout on every body) */
+const LID_UV = '0.8285, 0.4853';
+export const eyeMaterial = (U: EyeU) => {
+  const m = new THREE.MeshPhysicalMaterial({color: '#ffffff', roughness: 0.30, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.07, specularIntensity: 0.3});
+  return patch(m, 'eyeA4v21', (sh: Shader) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = 'varying vec3 vBind; varying vec3 vEx; varying vec3 vEy;\n' + rep(rep(sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n  vBind = position;'), '#include <skinnormal_vertex>', `#include <skinnormal_vertex>
+      #ifdef USE_SKINNING
+        vEx = normalMatrix * (skinMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xyz; vEy = normalMatrix * (skinMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz;      // right and up of the head, as the lens sees them
+      #else
+        vEx = normalMatrix * vec3(1.0, 0.0, 0.0); vEy = normalMatrix * vec3(0.0, 1.0, 0.0);
+      #endif`);
+    let f = `varying vec3 vBind; varying vec3 vEx; varying vec3 vEy; uniform vec3 uEyeC; uniform vec4 uGaze; uniform vec4 uLid; uniform vec3 uIrisA; uniform vec3 uIrisB; uniform sampler2D uSkinMap;\n` + NOISE + sh.fragmentShader;
+    f = rep(f, '#include <map_fragment>', `
+      float sd = vBind.x > 0.0 ? 1.0 : -1.0; vec3 e = (vBind - vec3(sd * uEyeC.x, uEyeC.yz)) * 1000.0;       // mm from the middle of this eyeball
+      vec2 t = e.xy - (sd > 0.0 ? uGaze.xy : uGaze.zw); float r = length(t) / ${IRIS_R.toFixed(1)}, aa = fwidth(e.y) + fwidth(e.x), ar = aa / ${IRIS_R.toFixed(1)}, xo = e.x * sd - 1.8;
+      float open = uLid.x - uLid.w - 0.030 * xo * xo, low = uLid.y + 0.016 * xo * xo, edge = mix(open, low, uLid.z), under = edge - e.y;      // under = mm below the edge of the upper lid
+      float ang = atan(t.y, t.x), fib = 0.6 * e2aN2(vec2(ang * 7.0 + 40.0, r * 1.7)) + 0.4 * e2aN2(vec2(ang * 19.0 + 90.0, r * 3.1));
+      vec3 iris = mix(uIrisB, uIrisA, smoothstep(0.34, 0.86, r)) * (0.55 + 0.95 * fib) * (1.0 - 0.80 * smoothstep(0.80, 1.02, r));                                 // golden round the pupil, dark at the rim
+      iris *= 0.75 + 0.85 * smoothstep(0.35, -0.85, t.y / ${IRIS_R.toFixed(1)});                                    // light falls in from above and gathers at the bottom
+      iris = mix(vec3(0.0035), iris, smoothstep(0.33 - 0.6 * ar, 0.36 + 0.6 * ar, r));
+      vec3 white = mix(vec3(0.60, 0.545, 0.50), vec3(0.46, 0.245, 0.20), 0.75 * smoothstep(7.0, 12.0, abs(xo + 0.3))) * (0.94 + 0.12 * e2aN2(e.xy * vec2(0.5, 2.2) + 7.0));
+      vec3 eyeC = mix(iris, white, smoothstep(0.93 - ar, 1.05 + ar, r));
+      eyeC *= mix(0.22, 1.0, smoothstep(-0.2, 3.0, under)) * mix(0.62, 1.0, smoothstep(0.0, 1.3, e.y - low)) * (1.0 - 0.45 * smoothstep(5.5, 12.0, abs(xo)));              // shade of the lids and of the corners: a ball in a socket, no sticker
+      float lid = smoothstep(-0.5 * aa - 0.05, 0.5 * aa + 0.05, -under);
+      float lash = smoothstep(1.0, 0.15, under) * (0.30 + 0.70 * smoothstep(0.35, 0.75, e2aN2(vec2(e.x * 3.6, 2.0)))) * 0.85 + exp(-under * under * 9.0);                   // root line of the lashes and the lashes themselves
+      vec3 skinL = textureLod(uSkinMap, vec2(${LID_UV}), 3.0).rgb * mix(0.62, 0.95, smoothstep(0.0, 2.5, -under));
+      diffuseColor.rgb = mix(mix(eyeC, skinL, lid), vec3(0.010, 0.007, 0.006), clamp(lash, 0.0, 0.92));
+      float wet = (1.0 - lid) * (1.0 - clamp(lash, 0.0, 1.0)), dome = wet * (1.0 - smoothstep(0.95, 1.18, r));`);
+    f = rep(f, '#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n      roughnessFactor = mix(0.62, roughnessFactor, wet);');
+    f = rep(f, '#include <clearcoat_normal_fragment_begin>', `#include <clearcoat_normal_fragment_begin>
+      { vec3 bulge = (vEx * t.x + vEy * t.y) / max(length(vEx), 1e-6); clearcoatNormal = normalize(clearcoatNormal + 0.115 * bulge * dome); }                              // the cornea is a second, smaller ball
+      `);
+    f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n      material.clearcoat *= wet * mix(0.30, 1.0, smoothstep(0.2, 2.2, under));');
+    sh.fragmentShader = f;
+  });
+};
+
+// ---------------------------------------------------------------- where he looks
+/** target in play metres (null = straight ahead), how far the lids are closed 0..1, how much they are narrowed (mm: concentration) */
+export type FaceNow = {to: V3 | null; blink: number; narrow: number};
+export const RIM: V3 = [0, 1.575, 3.05];
+const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+/** the same number for the same seed and index, 0..1 */
+const rnd = (seed: number, i: number) => { let x = (seed + Math.imul(i + 1, 0x9e3779b9)) >>> 0; x = Math.imul(x ^ (x >>> 15), 0x85ebca6b) >>> 0; x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35) >>> 0; return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
+type Marks = {/** the ball leaves the hands of this player: [second, player, next holder or null, flight] */ out: [number, string, string | null, string | null][]};
+const marks = new WeakMap<Anim, Marks>();
+const marksOf = (a: Anim): Marks => {
+  let m = marks.get(a);
+  if (!m) {
+    m = {out: []};
+    const h = a.ball.holder;
+    for (let i = 0; i + 1 < h.length; i++) if (h[i][1] && h[i][1] !== h[i + 1][1]) {
+      const t = h[i + 1][0] / a.fps, next = h.slice(i + 1).find((x) => x[1]);
+      m.out.push([t, h[i][1]!, next ? next[1] : null, flightAt(a, Math.min(a.duration, t + 0.06))]);
+    }
+    marks.set(a, m);
+  }
+  return m;
+};
+const eyesOf = (a: Anim, id: string, t: number): V3 => { const h = hipsAt(a, id, t); return [h[0], h[1], h[2] + 0.62 * a.players[id].sc]; };
+const near = (a: Anim, id: string, t: number, other: boolean) => {
+  const me = hipsAt(a, id, t); let best: string | null = null, d = 1e9;
+  for (const q of Object.keys(a.players)) if (q !== id && (a.players[q].team !== a.players[id].team) === other) { const h = hipsAt(a, q, t), e = Math.hypot(h[0] - me[0], h[1] - me[1]); if (e < d) { d = e; best = q; } }
+  return {id: best, d};
+};
+const LEAD = 0.55;                                              // a player finds his target with the eyes this long before the ball leaves his hands
+/** what he looks at in this moment, before the eyes have moved there */
+const targetAt = (a: Anim, id: string, t: number): V3 | null => {
+  if (!a.players[id]) return null;
+  const holder = holderAt(a, t), flight = flightAt(a, t), ball = ballAt(a, t), seed = hash(id), k = Math.floor(t / 1.15 + rnd(seed, 7)), r = rnd(seed ^ 0x51ed, k), mine = a.players[id].team;
+  if (ball[2] < -0.5) return null;                              // line-ups and portraits: no ball on the court
+  const next = marksOf(a).out.find((m) => m[1] === id && m[0] > t && m[0] - t < LEAD);
+  if (holder === id) {
+    if (next) return next[2] && next[2] !== id && a.players[next[2]].team === mine ? eyesOf(a, next[2], Math.min(a.duration, next[0] + 0.25)) : RIM;       // the pass to where the mate will be, the shot to the rim
+    const man = near(a, id, t, true), mate = Object.keys(a.players).filter((q) => q !== id && a.players[q].team === mine);
+    if (man.id && man.d < 2.6 && r < 0.45) return eyesOf(a, man.id, t);
+    return r < 0.75 || !mate.length ? [RIM[0], RIM[1], 2.4] : eyesOf(a, mate[k % mate.length], t);                                                            // head up: the rim, a mate; never the dribble
+  }
+  if (flight || !holder) return ball;                           // the ball is in the air: everybody follows it
+  if (a.players[holder].team !== mine) {                        // defence: my man and the ball in turn, the man on the ball watches the ball handler
+    const man = near(a, id, t, true);
+    if (man.id === holder) return r < 0.7 ? [ball[0], ball[1], Math.max(ball[2], 0.75)] : eyesOf(a, holder, t);
+    return man.id && r < 0.42 ? eyesOf(a, man.id, t) : [ball[0], ball[1], Math.max(ball[2], 0.9)];
+  }
+  const man = near(a, id, t, true);
+  return r < 0.68 ? eyesOf(a, holder, t) : r < 0.86 && man.id ? eyesOf(a, man.id, t) : [RIM[0], RIM[1], 2.6];
+};
+const blinkAt = (a: Anim, id: string, t: number) => {
+  const seed = hash(`${id}|${a.play}`), out = marksOf(a).out.filter((m) => m[1] === id || m[2] === id).map((m) => m[0]);
+  let b = -2.2 + 3.4 * rnd(seed, 0), i = 1, v = 0;
+  while (b < t + 0.3) {
+    let c = b;
+    for (const o of out) if (c > o - 0.45 && c < o + 0.30) c = o + 0.34;                            // never while he passes, shoots or catches
+    const u = t - c;                                            // shut in 45 ms, open again in 95 ms
+    if (u > -0.05 && u < 0.11) v = Math.max(v, u < 0 ? 1 + u / 0.05 : u < 0.015 ? 1 : 1 - (u - 0.015) / 0.095);
+    b += 2.5 + 3.5 * rnd(seed, i++);
+  }
+  return v * v * (3 - 2 * v);
+};
+/** the face of one player at a play second */
+export const faceAt = (a: Anim, id: string, t: number): FaceNow => {
+  const s: V3 = [0, 0, 0]; let n = 0;
+  for (let i = 0; i < 5; i++) { const q = targetAt(a, id, Math.max(0, t - i * 0.016)); if (q) { s[0] += q[0]; s[1] += q[1]; s[2] += q[2]; n++; } }                                          // a jump of the eyes takes about 60 ms
+  const h = holderAt(a, t), busy = h === id || (!!h && near(a, id, t, true).id === h && a.players[h].team !== a.players[id].team);
+  return {to: n ? [s[0] / n, s[1] / n, s[2] / n] : null, blink: blinkAt(a, id, t), narrow: busy ? 0.55 : 0.15};
+};
+
+const M = new THREE.Matrix4(), X = new THREE.Vector3(), D = new THREE.Vector3();
+/** turns the eyes of a posed athlete to the target: at most 25 degrees from the way the head points, the lids follow a look down */
+export const lookAt = (U: EyeU, head: THREE.Bone, inverse: THREE.Matrix4, f: FaceNow | null) => {
+  const G = U.uGaze.value, L = U.uLid.value;
+  let pitch = 0;
+  if (f?.to) {
+    M.multiplyMatrices(head.matrixWorld, inverse).invert();
+    X.set(...P3(f.to)).applyMatrix4(M);
+    for (const [j, sd] of [[0, 1], [2, -1]] as const) {
+      D.set(X.x - sd * U.uEyeC.value.x, X.y - U.uEyeC.value.y, X.z - U.uEyeC.value.z);
+      let yaw = Math.atan2(D.x, Math.max(D.z, 0.02)), pit = Math.atan2(D.y, Math.hypot(D.x, D.z));
+      const lim = 0.436, k = Math.hypot(yaw, pit), s = k > 1e-4 ? (lim * Math.tanh(k / lim)) / k : 1;      // soft stop
+      yaw *= s; pit *= s;
+      G.setComponent(j, 8.6 * Math.sin(yaw)); G.setComponent(j + 1, REST + 7.2 * Math.sin(pit));
+      pitch += pit / 2;
+    }
+  } else G.set(0, REST, 0, REST);
+  L.z = f?.blink ?? 0;
+  L.w = (f?.narrow ?? 0.15) + (pitch < 0 ? -5.2 * Math.sin(pitch) : -2.4 * Math.sin(pitch));
+};
