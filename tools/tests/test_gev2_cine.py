@@ -116,6 +116,36 @@ class Pieces(unittest.TestCase):
                 out += not (x.min() > -0.005 and x.max() < 1.005 and y.min() > 0 and y.max() < 1 and z.min() > 0)
             self.assertLess(out / len(s.keys), 0.08, s.name)
 
+    def test_the_defender_is_in_sight_while_he_leans(self):
+        """the only explanation of the piece: from straight behind the ball handler his back covered the defender down to 0.28 of his body (three jurors saw it)"""
+        limbs = [('neck', 'head', 0.10), ('shL', 'shR', 0.11), ('chest', 'pelvis', 0.17), ('hipL', 'hipR', 0.14)]
+        limbs += [(a + s, b + s, r) for s in 'LR' for a, b, r in (('sh', 'el', 0.06), ('el', 'wr', 0.05), ('hip', 'kn', 0.10), ('kn', 'an', 0.07), ('an', 'toe', 0.05))]
+        parts = {'head': 2, 'chest': 3, 'pelvis': 2, 'knL': 1.5, 'knR': 1.5, **{k: 1 for k in ('shL', 'shR', 'elL', 'elR', 'wrL', 'wrR', 'anL', 'anR')}}
+        S, s = self.S[PLAYS[0]], next(x for x in self.P[PLAYS[0]][1] if x.name == 'the read')
+        me, man, seen = s.who[0], s.who[1], []
+        for i in range(0, s.n, 6):
+            t, key = c.time_at(s.K, i / 30), s.keys[i]
+            pos, look = np.asarray(key[0], float), np.asarray(key[1], float)
+            f = c.unit(look - pos)
+            r = c.unit(np.cross(f, [0, 0, 1]))
+
+            def flat(q):
+                z = (q - pos) @ f
+                return np.array([(q - pos) @ r, (q - pos) @ np.cross(r, f)]) / z, z
+            body = [(flat(S.at(me, a, t)), flat(S.at(me, b, t)), w) for a, b, w in limbs]
+            hid = 0
+            for j, w in parts.items():
+                p, z = flat(S.at(man, j, t))
+                for (a, za), (b, zb), rad in body:
+                    k = float(np.clip((p - a) @ (b - a) / max(1e-9, (b - a) @ (b - a)), 0, 1))
+                    near = za + (zb - za) * k
+                    if near < z - 0.05 and np.linalg.norm(p - a - (b - a) * k) < rad / near:
+                        hid += w
+                        break
+            seen.append(1 - hid / sum(parts.values()))
+        self.assertGreater(np.mean(seen), 0.9, seen)
+        self.assertGreater(min(seen), 0.7, seen)
+
     def test_words_can_be_read(self):
         for p, (E, _) in self.P.items():
             cues = sorted((q for x in E['layers'] if x['type'] == 'subtitles' for q in x['args']['cues']), key=lambda q: q['t0'])
