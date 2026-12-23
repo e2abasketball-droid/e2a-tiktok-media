@@ -231,6 +231,144 @@ def bundle_key(serve):
     return f.stat().st_size if f.exists() else 0
 
 
+# ---------------------------------------------------------------- old automatic framing (the "Tactical Master Camera" of the last reels) against the smart camera
+def old_auto(pid, time, seconds, ids, yaw=0, pitch=37, fov=39, safe=(0.03, 0.03, 0.17, 0.16), step=0.2):
+    """camera keys of the old automatic framing: tmc() of the reels (lm2_lib.py) on template/scripts/tactical_framing.py, given the players that matter"""
+    sys.path.insert(0, str(T / 'scripts'))
+    from tactical_framing import body_pts, fit_orbit, master_keys
+    A, out, n = play(pid), [], round(seconds / step)
+    at = lambda q, t: next(([a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u] for a, b in zip(q, q[1:]) for u in [(t - a[0]) / max(1e-9, b[0] - a[0])] if a[0] <= t <= b[0]), q[-1][1:3] if t > q[0][0] else q[0][1:3])      # noqa: E731
+    for i in range(n + 1):
+        lt = i * seconds / n
+        t = next((a[1] + (b[1] - a[1]) * (lt - a[0]) / max(1e-9, b[0] - a[0]) for a, b in zip(time, time[1:]) if a[0] <= lt <= b[0] + 1e-9), time[-1][1])
+        P = [q for la in (0.0, 0.3) for i_ in ids for q in body_pts(at(A['tracks'][i_], min(A['duration'], t + la)))]
+        out.append((r3(lt), fit_orbit(P, yaw, pitch, fov, 1080 / 1920, safe=safe, dmin=4.5)))
+    return master_keys(out, max_speed=1.2, max_zoom=0.1, widen_only=True)
+
+
+def cam_tool(*a):
+    r = subprocess.run(CAM + [str(x) for x in a], cwd=T, capture_output=True, text=True)
+    if r.returncode and a[0] != 'check':
+        sys.exit(r.stderr[-1500:])
+    return r.stdout
+
+
+def camera_moments(pid, beats=('action', 'detail', 'payoff')):
+    """three moments of a play as the smart camera films them (the plan of `gev2-cam.mts auto`), and the old automatic framing at the same play second with the same players"""
+    f, g = OUT / f'auto-{pid}.json', OUT / f'moments-{pid}.json'
+    OUT.mkdir(parents=True, exist_ok=True)
+    cam_tool('auto', pid, f, '--style', 'signature', '--seconds', 14)
+    E = json.loads(f.read_text())
+    E['shots'] = [s for s in E['shots'] if s['cam']['beat'] in beats]
+    f.write_text(json.dumps(E))
+    cam_tool('sample', f, g, len(E['shots']))
+    G, out = json.loads(g.read_text()), []
+    for i, s in enumerate(E['shots']):
+        t = G['time'][i][1]
+        ids = sorted({q for e in s['cam']['essential'] for q in e['ids'] if e['t0'] - 0.05 <= t <= e['t1'] + 0.05} or {q for e in s['cam']['essential'] for q in e['ids']})
+        k = old_auto(pid, s['time'], s['duration'], ids)
+        near = min(k, key=lambda q: abs(q['at'] - s['duration'] / 2))
+        out.append({'play': pid, 't': t, 'beat': s['cam']['beat'], 'ids': ids, 'smart': G['camera'][i]['rig'], 'old': near['rig'], 'spec': s, 'old_keys': k})
+    return out
+
+
+# ---------------------------------------------------------------- sheets
+NAVY, INK = '#0B1C3D', '#EDEFF3'
+
+
+def font(px, weight='SemiBold'):
+    from PIL import ImageFont
+    for f in (f'/usr/share/fonts/opentype/inter/Inter-{weight}.otf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'):
+        if os.path.exists(f):
+            return ImageFont.truetype(f, px)
+    return ImageFont.load_default()
+
+
+def picture(f, engine, box=(0, 0, 1, 1), contrast=1.02):
+    """a cell cut to a box (shares of the frame); the edit of the old reels adds contrast(1.02) to its plates, so the sheet does too"""
+    from PIL import Image
+    im = Image.open(f).convert('RGB')
+    if engine == 'old' and contrast != 1:
+        im = im.point([max(0, min(255, round((v / 255 - 0.5) * contrast * 255 + 127.5))) for v in range(256)] * 3)
+    W, H = im.size
+    return im.crop((round(box[0] * W), round(box[1] * H), round(box[2] * W), round(box[3] * H)))
+
+
+def board(title, rows, out, note='', width=2000, gap=10):
+    """rows = [[(label, image), ...], ...]; every row fills the width, labels are small and neutral"""
+    from PIL import Image, ImageDraw
+    big, small, L = font(44, 'Bold'), font(26, 'Medium'), 44
+    lay, y = [], 96
+    for r in rows:
+        k = (width - gap * (len(r) + 1)) / sum(im.width / im.height for _, im in r)
+        x = gap
+        for label, im in r:
+            w = round(k * im.width / im.height)
+            lay.append((x, y, label, im.resize((w, round(k)), Image.LANCZOS)))
+            x += w + gap
+        y += round(k) + L + gap
+    S = Image.new('RGB', (width, y + (50 if note else 6)), NAVY)
+    D = ImageDraw.Draw(S)
+    D.text((gap + 6, 24), title, font=big, fill='#FFFFFF')
+    for x, y0, label, im in lay:
+        D.text((x + 6, y0 + 7), label, font=small, fill=INK)
+        S.paste(im, (x, y0 + L))
+    if note:
+        D.text((gap + 6, y + 6), note, font=font(24, 'Regular'), fill='#AEB8CC')
+    pathlib.Path(out).parent.mkdir(parents=True, exist_ok=True)
+    S.save(out, quality=92)
+    print(out, S.size)
+
+
+# rows of a sheet: (cell, label, box); 'old' above 'new' with the same box
+SHEETS = {
+    'players': ('Players: same moment, same camera', [
+        [('old', 'body-o', 'Old', (0, 0.02, 1, 0.98)), ('new', 'body-o', 'New', (0, 0.02, 1, 0.98)), ('old', 'body-x', 'Old', (0, 0.02, 1, 0.98)), ('new', 'body-x', 'New', (0, 0.02, 1, 0.98))],
+        [('old', 'face', 'Old', (0.05, 0.12, 0.95, 0.62)), ('new', 'face', 'New', (0.05, 0.12, 0.95, 0.62)), ('old', 'hand', 'Old', (0.05, 0.25, 0.95, 0.75)), ('new', 'hand', 'New', (0.05, 0.25, 0.95, 0.75))],
+        [('old', f'p{i}', f'Old, attacker {i}', (0.06, 0.03, 0.94, 0.97)) for i in range(1, 6)], [('new', f'p{i}', f'New, attacker {i}', (0.06, 0.03, 0.94, 0.97)) for i in range(1, 6)]]),
+    'movement': ('Movement: eight moments of the same plays', [
+        [(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0.1, 1, 0.86)) for c, t in L] for L in ((('dribble', 'dribble'), ('crossover', 'crossover'), ('screen', 'screen contact'), ('closeout', 'closeout')), (('shot', 'shot'), ('landing', 'landing'), ('catch', 'catch'), ('finish', 'finish')))
+        for e in ('old', 'new')]),
+    'court': ('Court and materials', [[(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0, 1, 1)) for c, t in (('wide', 'half court'), ('floor', 'floor close'), ('basket', 'basket'), ('centre', 'centre circle'))] for e in ('old', 'new')]),
+    'light': ('Light: the same picture', [[('old', c, 'Old', (0, 0, 1, 1)), ('new', c, 'New, Signature', (0, 0, 1, 1)), ('new:cinematic3d', c, 'New, Cinematic', (0, 0, 1, 1)), ('new:tacticalPro', c, 'New, Tactical', (0, 0, 1, 1))] for c in ('light-close', 'light-wide')]),
+    'graphics': ('Tactical graphics: the same idea', [[(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0, 1, 1)) for c, t in (('who', 'ball and defender'), ('route', 'roll to the rim'), ('help', 'help'), ('read', 'the read'))] for e in ('old', 'new')]),
+    'effects': ('Effects: the same moment', [[(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0, 1, 1)) for c, t in (('trail', 'ball in the air'), ('impact', 'screen contact'), ('free', 'free player'), ('calm', 'attention'))] for e in ('old', 'new')]),
+}
+
+
+def need(rows):
+    want = {}
+    for r in rows:
+        for e, c, *_ in r:
+            if c not in want.setdefault(e, []):
+                want[e].append(c)
+    return want
+
+
+def sheet(names, serve):
+    names = list(SHEETS) + ['camera', 'type'] if not names or names == ['all'] else names
+    D, have = cells(), {}
+    for e, L in need([r for n in names if n in SHEETS for r in SHEETS[n][1]]).items():
+        got = old_cells(L, D) if e == 'old' else new_cells(serve, L, D, style=e.partition(':')[2] or 'signatureV2')
+        have.update({(e, k): v for k, v in got.items()})
+    for n in names:
+        if n in SHEETS:
+            title, rows = SHEETS[n]
+            board(title, [[(label, picture(have[e, c], e[:3], box)) for e, c, label, box in r] for r in rows], OUT / f'sheet_{n}.jpg')
+        elif n == 'camera':
+            sheet_camera(serve)
+
+
+def sheet_camera(serve, plays_=('gev2-spain', 'gev2-hammer', 'gev2-rotation')):
+    """both rows are pictures of the new engine: only the camera is different"""
+    M = {pid: camera_moments(pid) for pid in plays_}
+    D = {f'{pid}-{i}-{w}': C(pid, m['t'], m[w]) for pid, L in M.items() for i, m in enumerate(L) for w in ('old', 'smart')}
+    P = new_cells(serve, list(D), D, size=(720, 1280))
+    word = {'action': 'the action', 'detail': 'the detail', 'payoff': 'the finish'}
+    rows = [[(f"{w}, {word[m['beat']]}", picture(P[f'{pid}-{i}-{k}'], 'new')) for w, k in (('Old', 'old'), ('Smart', 'smart')) for i, m in enumerate(L)] for pid, L in M.items()]
+    board('Camera: automatic framing, old rule and smart camera', rows, OUT / 'sheet_camera.jpg', 'All pictures come from the new engine, so only the camera differs. Same second, same essential players.')
+
+
 def plates(names):
     for name in names or PLATES:
         p, d = PLATES[name], SEQ / f'old-{name}'
@@ -254,6 +392,8 @@ def main():
     a = a.parse_args()
     if a.cmd == 'plates':
         plates(a.names)
+    elif a.cmd == 'sheet':
+        sheet(a.names, a.serve)
     elif a.cmd in ('old-cells', 'new-cells'):
         print(json.dumps({k: str(v) for k, v in (old_cells(a.names or list(cells())) if a.cmd == 'old-cells' else new_cells(a.serve, a.names or list(cells()))).items()}, indent=1))
 
