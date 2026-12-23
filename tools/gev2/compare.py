@@ -319,7 +319,8 @@ def camera_moments(pid, beats=('action', 'detail', 'payoff')):
         ids = sorted({q for e in s['cam']['essential'] for q in e['ids'] if e['t0'] - 0.05 <= t <= e['t1'] + 0.05} or {q for e in s['cam']['essential'] for q in e['ids']})
         k = old_auto(pid, s['time'], s['duration'], ids)
         near = min(k, key=lambda q: abs(q['at'] - s['duration'] / 2))
-        out.append({'play': pid, 't': t, 'beat': s['cam']['beat'], 'ids': ids, 'smart': G['camera'][i]['rig'], 'old': near['rig'], 'spec': s, 'old_keys': k})
+        out.append({'play': pid, 't': t, 'beat': s['cam']['beat'], 'ids': ids, 'smart': G['camera'][i]['rig'], 'old': near['rig'], 'spec': s,
+                    'old_keys': old_auto(pid, s['time'], s['duration'], sorted({q for e in s['cam']['essential'] for q in e['ids']}))})      # a whole shot: everybody who matters in it
     return out
 
 
@@ -460,32 +461,39 @@ def sheet_camera(serve, plays_=('gev2-spain', 'gev2-hammer', 'gev2-rotation')):
     board('Camera: automatic framing, old rule and smart camera', rows, OUT / 'sheet_camera.jpg', 'All pictures come from the new engine, so only the camera differs. Same second, same essential players.')
 
 
-def plates(names, pick=None):
-    """pick = only these frames (for a contact sheet); without it all, going on where it stopped"""
-    for name in names or PLATES:
+def plates(names, every=0):
+    """pictures of the old engine, all plates as shots of one episode, going on where it stopped; every = first only each n-th frame (enough for a contact sheet)"""
+    names, shots, at, files, P = names or list(PLATES), [], 0, {}, {}
+    for name in names:
         p, d = dict(path(name), seconds=PLATES[name]['seconds']), SEQ / f'old-{name}'
         if 'on' in PLATES[name]:
             p.update(time=PLATES[name]['time'], camera=PLATES[name]['camera'])
         d.mkdir(parents=True, exist_ok=True)
         n = round(p['seconds'] * 30)
-        log = render(OLD, 'Tactical3D', old_episode([{**{k: p[k] for k in ('play', 'time', 'camera')}, 'seconds': p['seconds'] + 0.1, 'ov3': p.get('old', []), 'screen': p.get('old_screen', [])}]), {f: d / f'{f:04d}.jpg' for f in (pick or range(n)) if f < n}, tag=f'old-{name}')
-        s = [float(l.split(': ')[1].split(' s/frame')[0]) for l in log if 's/frame' in l]
-        spec = new_spec(p)
-        (d / 'new.json').write_text(json.dumps(spec, indent=1))
+        shots.append({**{k: p[k] for k in ('play', 'time', 'camera')}, 'seconds': (n + 3) / 30, 'ov3': p.get('old', []), 'screen': p.get('old_screen', [])})
+        files.update({at + f: d / f'{f:04d}.jpg' for f in range(n)})
+        P[name] = (p, d, n)
+        at += n + 3
+        (d / 'new.json').write_text(json.dumps(new_spec(p), indent=1))
+    first = {f: x for f, x in files.items() if every and int(x.stem) % every == 0}
+    log = (render(OLD, 'Tactical3D', old_episode(shots), first, tag='old plates, first') if first else []) + render(OLD, 'Tactical3D', old_episode(shots), files, tag='old plates')
+    s = [float(l.split(': ')[1].split(' s/frame')[0]) for l in log if 's/frame' in l]
+    for name, (p, d, n) in P.items():
+        have = sum((d / f'{f:04d}.jpg').exists() for f in range(n))
         old = json.loads((d / 'README.json').read_text()) if (d / 'README.json').exists() else {}
         (d / 'README.json').write_text(json.dumps({
             'what': f"old engine (Tactical3D, V3.3, look2 of the last reels), {p['what']}", 'play': p['play'], 'fps': 30, 'frames': n, 'size': [1080, 1920], 'time': p['time'], 'camera': p['camera'],
             'use': {'still': f'gev2/seq/old-{name}/####.jpg', 'stillN': n, 'duration': p['seconds'], 'note': 'frame k shows clip second k/30; new.json has the same play, time map and camera keys for the new engine'},
             'seconds_per_frame': (round(sum(s) / len(s), 2) if s else old.get('seconds_per_frame')), 'settings': LOOK2, 'env': 'game', 'made_by': 'python3 tools/gev2/compare.py plates ' + name}, indent=1))
-        print(f'{d}: {n} frames', f'{sum(s) / len(s):.2f} s/frame' if s else 'there already')
+        print(f'{d}: {have} of {n} frames')
 
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('cmd'), a.add_argument('names', nargs='*'), a.add_argument('--serve', default='/tmp/gev2/bundle/compare')
+    a.add_argument('cmd'), a.add_argument('names', nargs='*'), a.add_argument('--serve', default='/tmp/gev2/bundle/compare'), a.add_argument('--every', type=int, default=0)
     a = a.parse_args()
     if a.cmd == 'plates':
-        plates(a.names)
+        plates(a.names, a.every)
     elif a.cmd == 'sheet':
         sheet(a.names, a.serve)
     elif a.cmd in ('old-cells', 'new-cells'):
