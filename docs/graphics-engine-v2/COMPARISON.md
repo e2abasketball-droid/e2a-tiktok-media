@@ -150,11 +150,11 @@ The figures on the sheets are measured while the sheet is built, never typed: co
 `compare_numbers.py bodies` and `framing`, 10 from the light laboratory. A sentence such as "the only look that passes" is printed only when it is true for the pictures on the sheet.
 
 Bodies on the sheets of 07:30 UTC: 05 to 08 and the film with the last ones (contact in the screens, the higher lob), 01 to 04 and 09 to 11 with those of 05:51 UTC (same players, shoes and looks).
-The commands above, run once with the final bundle, bring the rest up to date: some 60 new pictures, about 7 minutes of rendering in holds of under a minute (estimated from 4.5 s per picture);
-the old engine is not rendered again.
+The commands above, run once with the final bundle, bring the rest up to date: some 60 new pictures, about 7 minutes of rendering in holds of under a minute (estimated from 4.5 s per picture).
+With `GEV2_COMPARE` on the folder of the last run its pictures of the old engine are used again; an empty folder adds about 50 of them.
 
 One picture alone: `python3 tools/gev2/compare_final.py cells m-shoe [--old] [--dev]` (`--dev`: half size, cheap, to judge a camera). New bodies or looks: point `GEV2_ANIM` to them, make a
-new bundle, run the sheets again; old pictures of the old engine stay valid.
+new bundle, run the sheets again. A picture is rendered again only when its bodies, play, camera, graphics or bundle changed.
 
 **The film of the styles** `tools/gev2/pieces/styles_film.py`: the on-ball screen of the Spain play up to the catch of the lob in all eleven styles, the same three seconds, camera and bodies, one
 look every six beats of cine-09, 33.6 s, 720 x 1280. The same time map for all on purpose: the eye compares looks only when nothing else changes. `--only signatureV2,hybridBroadcast` makes a part
@@ -167,7 +167,8 @@ What did not work, so that nobody tries it again:
 - player tags right over the heads (they fall on the letters of the boards), at the feet (too dim on the wood) or as a `callout` (a third graphic next to the score bug and the name of the look:
   the lint refuses it). What reads: a label of the scene with a stem, beside the player on the dark stands, one player after the other;
 - a camera from the middle of the court for the film: the score bug lies on the backboard and the emblem on the floor is cut by the lower edge. From 30° at the side, with 30 % of the height
-  free above the basket, both are solved, and the clock of the hall and the clock of the bug show the same second;
+  free above the basket, both are solved, and the clock of the hall and the clock of the bug show the same second. The defender who chases the ball belongs to the solved group: without him
+  his shoe runs into the name of the look;
 - the defensive slide of the iso (the attacker stands in front): the wing of the zone has nobody before him;
 - all poses of a move in one picture: eight tiles with a camera that goes along can be compared, a pile of bodies cannot.
 
