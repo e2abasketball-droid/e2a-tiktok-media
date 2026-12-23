@@ -108,7 +108,7 @@ def movement():
            judge=CLOSE)
     F.shot('crossover', 35, 40, play='gev2-iso', time=[(35, 'drive.cross-0.43'), (36, 'drive.cross-0.27'), (39, 'drive.cross+0.21'), (40, 'drive.cross+0.61')], cam=Look(['O2', 'X2:core', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.5, 0.55), calm=1.1), style='signatureV2',
            judge=note('detail', 'the ball changes the hand, the defender loses his balance', 'O2 X2', 'angle'))
-    F.shot('feet', 40, 42, play='gev2-hammer', time=[(40, 'jab.start+0.05'), (42, 'jab.end-0.04')], cam=Look(['O1:toeR', 'O1:heelR', 'O1:anR'], yaw=(50, 42), pitch=82, fov=28, tall=0.9, wide=0.30, at=(0.54, 0.70), calm=0.4, hold=1, low=0.24), style='signatureV2',
+    F.shot('feet', 40, 42, play='gev2-hammer', time=[(40, 'jab.start+0.05'), (42, 'jab.end-0.04')], cam=Look(['O1:toeR', 'O1:heelR', 'O1:anR'], yaw=(50, 42), pitch=82, fov=28, tall=0.9, wide=0.18, at=(0.54, 0.66), calm=0.4, hold=1, low=0.24), style='signatureV2',
            judge=CLOSE)
     F.shot('pullup', 42, 46, play='gev2-iso', time=[(42, 'beat.O2+0.29'), (44.6, 'shot.release-0.06'), (46, 'shot.release+0.22')], cam=Look(['O2', 'X2:chest', 'ball'], yaw=(84, 62), pitch=88, fov=36, tall=0.66, wide=0.78, at=(0.5, 0.53), calm=0.7, lead=0.08), style='signatureV2',
            judge=note('detail', 'stop, rise, release', 'O2', 'flight'))
