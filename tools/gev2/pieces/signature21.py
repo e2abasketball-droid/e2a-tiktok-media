@@ -225,7 +225,7 @@ def build(pid):
          calm=[{'clip': [round(C['stand'] - 0.3, 3), round(C['go'] + 0.3, 3)], 'players': [ball, hero, victim, screener], 'k': 0.6, 'r': 1.35}])
     # 4 the reward from the other side of the ring: his face, his hands, the net, and he lands
     c = Cam(pid, T['finish'], FINISH)
-    ring = dict(yaw=(-side * 106, -side * 116), pitch=(87, 85), fov=42, low=0.5)
+    ring = dict(yaw=Turn(-side * 106, -side * 130, 0.48, 0.9), pitch=(87, 85), fov=42, low=0.5)      # round him while he comes down: his hand would lie on the face of the man beside him
     a = look('finish', what=[[0.1, 1.9, 0.0], 'rim', [0.0, 1.575, 3.75]], tall=0.86, wide=0.7, at=(0.54, 0.48), calm=0.4, **ring)
     b = look('finish1', what=[f'{hero}:core', 'ball'], tall=0.6, wide=0.6, at=(0.5, 0.48), calm=0.8, **ring)
     far = spot(hero, end['t0']) - np.array([0.0, 1.575])
