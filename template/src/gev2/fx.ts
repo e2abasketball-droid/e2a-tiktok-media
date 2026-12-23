@@ -60,7 +60,7 @@ registerFx('ballTrail', (a, pal) => {
   g.setIndex(idx);
   const u = {c: {value: new THREE.Color(a.color ?? pal.pass)}, k: {value: 1}};
   const m = additive('varying vec2 q; void main(){ q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    'varying vec2 q; uniform vec3 c; uniform float k; void main(){ float e = 1.0 - abs(q.y * 2.0 - 1.0); float f = (1.0 - q.x) * (1.0 - q.x) * smoothstep(0.0, 0.10, q.x); gl_FragColor = vec4(c * k * f * (0.35 * e + 1.1 * pow(e, 5.0)), 1.0); }', u);
+    'varying vec2 q; uniform vec3 c; uniform float k; void main(){ float e = clamp(1.0 - abs(q.y * 2.0 - 1.0), 0.0, 1.0); float f = (1.0 - q.x) * (1.0 - q.x) * smoothstep(0.0, 0.10, q.x); gl_FragColor = vec4(c * k * f * (0.35 * e + 1.1 * pow(e, 5.0)), 1.0); }', u);
   return {object: new THREE.Mesh(g, m), update: (c) => {
     let live = 0;
     const side = new THREE.Vector3(), dir = new THREE.Vector3(), view = new THREE.Vector3();
@@ -85,7 +85,7 @@ registerFx('beacon', (a, pal) => {
   g.translate(0, H / 2, 0);
   const u = {c: {value: new THREE.Color(a.color ?? pal.attack)}, k: {value: 1}, H: {value: H}};
   const m = additive('varying vec3 n, v; varying float h; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); h = position.y; gl_Position = projectionMatrix * mv; }',
-    'varying vec3 n, v; varying float h; uniform vec3 c; uniform float k, H; void main(){ float f = abs(dot(normalize(n), normalize(v))); float e = pow(1.0 - f, 1.6) * smoothstep(0.0, 0.25, f); float y = clamp(h / H, 0.0, 1.0); gl_FragColor = vec4(c * k * (0.10 + 0.9 * e) * pow(1.0 - y, 2.2), 1.0); }', u);
+    'varying vec3 n, v; varying float h; uniform vec3 c; uniform float k, H; void main(){ float f = abs(dot(normalize(n), normalize(v))); float e = pow(clamp(1.0 - f, 0.0, 1.0), 1.6) * smoothstep(0.0, 0.25, f); float y = clamp(h / H, 0.0, 1.0); gl_FragColor = vec4(c * k * (0.10 + 0.9 * e) * pow(1.0 - y, 2.2), 1.0); }', u);
   const o = new THREE.Mesh(g, m);
   return {object: o, update: (c) => {
     const p = typeof a.on === 'string' ? c.player(a.on) : new THREE.Vector3(...P3([a.on[0], a.on[1], 0]));

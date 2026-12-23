@@ -51,7 +51,7 @@ export type Gev2Spec = {
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
   profile?: boolean;
 };
-export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel}>};
+export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel; extras?: THREE.Group}>};
 
 /** monotone cubic through the time keys: speed ramps without a jerk, never backwards */
 export const timeAt = (keys: [number, number][] | undefined, c: number): number => {
@@ -157,7 +157,7 @@ export class World {
     const E = L.lights.reduce((k, l) => k + (l.shadow ? (l.k * l.from[2]) / Math.hypot(...l.from) : 0), 0);
     this.bounce.copy(floorColor(this.style.court));
     const grey = 0.3 * this.bounce.r + 0.6 * this.bounce.g + 0.1 * this.bounce.b;
-    this.bounce.lerp(new THREE.Color(grey, grey, grey), 0.25).multiplyScalar(E * (L.bounce ?? 0.5));
+    this.bounce.lerp(new THREE.Color(grey, grey, grey), 0.55).multiplyScalar(E * (L.bounce ?? 0.5));
     tick('env+court');
     const ac: ArenaCfg = typeof this.style.arena === 'string' ? ARENAS[this.style.arena] : this.style.arena;
     this.arena = new Arena(ac, {crowdLight: L.crowd, beams: L.beams ?? 0, beamColor: L.beamColor ?? '#FFFFFF', density: tier.crowd * (this.style.crowd ?? 1), focus: c0});
@@ -169,7 +169,7 @@ export class World {
       if (o.hide) return;
       const m = a.models[id];
       const look: AthleteLook = {kit: kitOf(o.kit ?? this.style.kits[p.team]), num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: m.model.kind === 'a4' ? o.character ?? CHARACTERS[id] : undefined};
-      const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look);
+      const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look, m.extras);
       this.athletes[id] = at;
       s.add(at.obj);
     });

@@ -10,7 +10,7 @@ import '../theme';
 import {loadAnim} from './anim';
 import {loadGlb, loadRelief, loadRig, MODELS} from './Athlete';
 import {loadArenaTextures} from './Arena';
-import {a4Of, loadCastTextures} from './cast';
+import {a4Of, CHARACTERS, extrasOf, loadCastTextures} from './cast';
 import {loadCourtTextures} from './Court';
 import type {Gev2Spec, Loaded} from './World';
 import {World} from './World';
@@ -24,8 +24,9 @@ const load = async (s: Gev2Spec): Promise<Loaded> => {
   await Promise.all(Object.values(anim.players).map(async (p) => {
     const base = p.rig.replace(/\.rig\.json$/, '');
     const model = s.players?.[p.id]?.model ?? (a4 ? a4Of(p.id, s.tier === 'DEVELOPMENT') : MODELS[p.rig]) ?? {glb: `${base}.glb`, rig: `${base}.rig.json`};
-    const [scene, rig] = await Promise.all([loadGlb(model.glb), loadRig(p.rig, model.rig)]);
-    models[p.id] = {scene, rig, model};
+    const ch = model.kind === 'a4' ? s.players?.[p.id]?.character ?? CHARACTERS[p.id] : undefined;
+    const [scene, rig, extras] = await Promise.all([loadGlb(model.glb), loadRig(p.rig, model.rig), model.extras && extrasOf(ch).length ? loadGlb(model.extras) : undefined]);
+    models[p.id] = {scene, rig, model, extras};
   }));
   return {anim, play, models};
 };

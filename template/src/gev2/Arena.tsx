@@ -483,7 +483,7 @@ export class Arena {
     void back;
     for (const s of [-1, 1]) { const w = this.add(new THREE.PlaneGeometry(46, 9), wall, W(13.6 * s, 14, 4.5), {reflect: true}); w.rotation.y = (-s * Math.PI) / 2; }
     // ribs / slats
-    const slat = new THREE.InstancedMesh(new THREE.BoxGeometry(lab ? 0.09 : 0.07, 9, 0.14), std(lab ? 'labrib' : 'hallslat', {color: lab ? '#DDE3EC' : '#8A6238', roughness: 0.7}), 180), m = new THREE.Matrix4();
+    const slat = new THREE.InstancedMesh(new THREE.BoxGeometry(lab ? 0.09 : 0.07, 9, 0.14), std(lab ? 'labrib' : 'hallslat', {color: lab ? '#DDE3EC' : '#B5854F', roughness: 0.7}), 180), m = new THREE.Matrix4();
     let k = 0;
     for (let i = 0; i < 90; i++) { const u = (i - 44.5) * 0.17; if (Math.abs(u) < 7.65) slat.setMatrixAt(k++, m.makeTranslation(W((lab ? 1.7 : 1) * u, -7.3, 4.5))); }
     slat.count = k;

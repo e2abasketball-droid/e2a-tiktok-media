@@ -8,13 +8,13 @@ import type {Pose2, RigDesc} from './anim';
 import {P3, RIGS} from './anim';
 import type {Kit} from './kits';
 import type {Character} from './cast';
-import {castTexture, hairOf} from './cast';
+import {castTexture, extrasOf, hairOf} from './cast';
 import {HAIRS, jerseyTexture, shortsTexture, SKINS} from './kits';
 import {NOISE, patch, rep} from './shader';
 import type {Shader} from './shader';
 
 /** glb / rig: path under public/ or a URL; bias: view-space depth bias for meshes whose skin pokes through the cloth (v32) */
-export type AthleteModel = {glb: string; rig?: string; bias?: boolean; frontU?: number; /** a4: the mesh brings its own maps (normal, occlusion, painted skins) */ kind?: 'v32' | 'a4'};
+export type AthleteModel = {glb: string; rig?: string; bias?: boolean; frontU?: number; /** a4: the mesh brings its own maps (normal, occlusion, painted skins) */ kind?: 'v32' | 'a4'; /** optional accessories and other hair on the same skeleton */ extras?: string};
 export const MODELS: Record<string, AthleteModel> = {
   'e2a-off-v32': {glb: 'players3d/e2a_player_off_v32_straps.glb', bias: true},
   'e2a-def-v32': {glb: 'players3d/e2a_player_def_v32_straps.glb', bias: true},
@@ -122,9 +122,12 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
     f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       { float n1 = e2aN3(vBind * 9.0); float n2 = e2aN3(vBind * 42.0);
         diffuseColor.rgb *= mix(1.0, 0.90 + 0.16 * n1 + 0.05 * n2, ${k.toFixed(2)});
-        diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)}); }`);
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)}); }
+      ${src ? `float e2aL = dot(diffuseColor.rgb, vec3(0.30, 0.59, 0.11)); float e2aHair = 1.0 - smoothstep(0.006, 0.016, e2aL);   // painted hair is matte
+      diffuseColor.rgb = mix(vec3(e2aL) * vec3(1.05, 1.0, 0.95), diffuseColor.rgb, 0.80);` : 'const float e2aHair = 0.0;'}`);
+    f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.clearcoat *= 1.0 - e2aHair;');
     f = rep(f, '#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-      roughnessFactor *= 0.86 + 0.28 * e2aN3(vBind * 26.0);`);
+      roughnessFactor *= 0.86 + 0.28 * e2aN3(vBind * 26.0); roughnessFactor = mix(roughnessFactor, 0.95, e2aHair);`);
     f = rep(f, '#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', `
       { float raw = dot(geometryNormal, directLight.direction);
         vec3 w = vec3(0.40, 0.20, 0.13);
@@ -253,8 +256,18 @@ export class Athlete {
   private uj = clothU();
   private us = clothU();
   private rootQ = new THREE.Quaternion();
-  constructor(template: THREE.Object3D, rig: RigDesc, boneOrder: string[], model: AthleteModel, look: AthleteLook) {
+  constructor(template: THREE.Object3D, rig: RigDesc, boneOrder: string[], model: AthleteModel, look: AthleteLook, extras?: THREE.Object3D) {
     this.obj = SkeletonUtils.clone(template);
+    for (const n of extras ? extrasOf(look.character) : []) {
+      // hang the accessory on the bones of this athlete
+      const src = extras!.getObjectByName(n) as THREE.SkinnedMesh | undefined;
+      if (!src?.isSkinnedMesh) continue;
+      const m = src.clone(), bones = src.skeleton.bones.map((b) => this.obj.getObjectByName(b.name) as THREE.Bone);
+      let host: THREE.Object3D = this.obj;
+      this.obj.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh && o.parent) host = o.parent; });
+      host.add(m);
+      m.bind(new THREE.Skeleton(bones, src.skeleton.boneInverses), src.bindMatrix.clone());
+    }
     this.obj.updateMatrixWorld(true);
     const at = new Map<string, number>();
     for (const b of rig.bones) {
@@ -289,7 +302,7 @@ export class Athlete {
       m.receiveShadow = true;
       m.frustumCulled = false;
       m.layers.enable(1);
-      if (ch?.hair === false && nameOf(m).startsWith('E2A_hair')) m.visible = false;
+      if (ch && ch.hair !== undefined && ch.hair !== true && m.name === 'E2A_Hair') m.visible = false;
       if (m.morphTargetDictionary && m.morphTargetInfluences) this.morphs.push(m);
       const isJ = m === jersey || (m.name.includes('Jersey') && m !== shorts), isS = m === shorts || m.name.includes('Shorts') || m.name.includes('Waistband');
       const src = isJ ? jersey?.geometry : isS ? shorts?.geometry : undefined;

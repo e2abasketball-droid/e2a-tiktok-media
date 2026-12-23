@@ -21,7 +21,7 @@ export const LIGHTS = {
   eliteCool: {body: 2.0, env: {top: '#050912', horizon: '#0C1833', floor: '#141C2E', boxes: 4, boxK: 8, boxColor: '#EEF3FF', ribbon: '#6FA5FF', ribbonK: 2.6, front: 0.9, k: 0.75}, hemi: ['#C4D3F2', '#1C2740', 0.5],
     lights: [{color: '#FBFCFF', k: 4.1, from: [-4, 5, 16], shadow: 0.055}, {color: '#7FB0FF', k: 2.8, from: [10, -9, 5]}, {color: GOLD, k: 2.3, from: [-10, -8, 5]}],
     pool: {r0: 5.5, r1: 13, min: 0.1}, crowd: 0.16, haze: {color: '#10214A', k: 0.013}, beams: 0.8, beamColor: '#9DBEFF'},
-  goldenHour: {body: 1.35, env: {top: '#1C1626', horizon: '#5A3A20', floor: '#5B3A1C', boxes: 3, boxK: 6, boxColor: '#FFDFAE', ribbon: '#FFB65A', ribbonK: 5, front: 0.9, k: 1.0}, hemi: ['#D8D2EE', '#8A5A30', 0.62],
+  goldenHour: {body: 1.35, env: {top: '#1C1626', horizon: '#5A3A20', floor: '#5B3A1C', boxes: 3, boxK: 6, boxColor: '#FFDFAE', ribbon: '#FFB65A', ribbonK: 5, front: 1.0, k: 1.1}, hemi: ['#E2D6D8', '#9A6A3C', 0.85],
     lights: [{color: '#FFD9A0', k: 3.2, from: [9, 5, 9], shadow: 0.06}, {color: '#FFB45E', k: 2.4, from: [-9, -9, 5]}, {color: '#9FB6F0', k: 1.4, from: [9, -9, 7]}],
     pool: {r0: 8, r1: 17, min: 0.28}, crowd: 0.4, haze: {color: '#4A3320', k: 0.012}, beams: 0.6, beamColor: '#FFD79A'},
   studioSoft: {body: 1.15, env: {top: '#2A2F3B', horizon: '#3B4150', floor: '#4A3B2A', boxes: 6, boxK: 5.5, front: 1.5, k: 0.85}, hemi: ['#F2F5FC', '#9A7A58', 0.55],
