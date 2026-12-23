@@ -7,6 +7,7 @@
 //     sample <spec.json> <out.json> [frames=12]     the same frames as ONE quick spec: scripts/gev2-clip.mjs out.json folder/ renders the contact sheet of an edit
 //     geo <spec.json | edit.json> <out.json>        per frame: ball, bodies, floor words on the screen, movement; when overlays are on (for tools/gev2/qc)
 //     previs <spec.json> <out.jpg> [frames=12] [columns=6]  wire-frame contact sheet in a second, no render (safe area drawn)
+//     previs <spec.json> <out.mp4>                 the camera moving, as a wire-frame clip in a few seconds, no render lock needed
 // Baked bodies: $GEV2_ANIM or /tmp/gev2/anim/<play>.anim.json.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -71,10 +72,10 @@ if (cmd === 'presets') {
   const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec];
   fs.writeFileSync(a[1], JSON.stringify(cam.geometryOf(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), spec.fps ?? shots[0].fps ?? 30)));
 } else if (cmd === 'previs') {
-  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], n = Number(a[2] ?? 12);
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], n = Number(a[2] ?? 12), fps = spec.fps ?? shots[0].fps ?? 30;
   const tmp = `/tmp/gev2-previs-${process.pid}.json`;
-  fs.writeFileSync(tmp, JSON.stringify(cam.previs(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), n)));
-  const r = spawnSync('python3', [path.resolve(here, '../tools/gev2/qc/previs.py'), tmp, a[1], a[3] ?? '6'], {encoding: 'utf8'});
+  fs.writeFileSync(tmp, JSON.stringify(cam.previs(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), n, a[1].endsWith('.mp4') ? fps : undefined)));
+  const r = spawnSync('python3', [path.resolve(here, '../tools/gev2/qc/previs.py'), tmp, a[1], a[1].endsWith('.mp4') ? String(fps) : a[3] ?? '6'], {encoding: 'utf8'});
   fs.rmSync(tmp);
   console.log(r.stdout, r.stderr);
-} else console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 11).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+} else console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 12).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));

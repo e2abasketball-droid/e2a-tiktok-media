@@ -21,13 +21,14 @@ export const camOf = (x: ShotLite, clip: number) => camera3At(x.stage.play as Pl
 
 export const fromCam = (c: Cam3): Orbit => fromPosTarget(c.pos, c.target, c.fov, c.roll ?? 0);
 
-export const previs = (shots: ShotLite[], n: number) => {
+/** n frames spread over the piece, or every frame of it when fps is given (wire-frame clip) */
+export const previs = (shots: ShotLite[], n: number, fps?: number) => {
   const total = shots.reduce((a, s) => a + (s.spec.duration ?? 5), 0), frames: any[] = [];
   let at = 0;
   for (const [k, x] of shots.entries()) {
-    const d = x.spec.duration ?? 5, m = Math.max(1, Math.round((n * d) / total));
+    const d = x.spec.duration ?? 5, m = Math.max(1, Math.round(fps ? d * fps : (n * d) / total));
     for (let i = 0; i < m; i++) {
-      const c = (m === 1 ? 0.5 : i / (m - 1)) * (d - 1e-3), t = Math.min(x.stage.duration, timeAt(x.spec.time, c)), v = viewOf(camOf(x, c), aspectOf(x.spec));
+      const c = fps ? i / fps : (m === 1 ? 0.5 : i / (m - 1)) * (d - 1e-3), t = Math.min(x.stage.duration, timeAt(x.spec.time, c)), v = viewOf(camOf(x, c), aspectOf(x.spec));
       // clip lines at the near plane by dropping points behind the camera
       const L = (P: V3[]) => { const f: V3[] = []; P.forEach((p, i2) => { if (i2) { const q = P[i2 - 1], m2 = Math.max(1, Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 0.6)); for (let j = 1; j <= m2; j++) f.push([q[0] + ((p[0] - q[0]) * j) / m2, q[1] + ((p[1] - q[1]) * j) / m2, q[2] + ((p[2] - q[2]) * j) / m2]); } else f.push(p); }); return f.map(v).map((q) => (q.d > 0.3 ? [+q.x.toFixed(4), +q.y.toFixed(4)] : null)); };
       const caps = x.stage.ids.flatMap((id) => x.stage.capsules(id, t).map(([a, b, r]) => { const p = v(a), q = v(b); return {id, d: (p.d + q.d) / 2, a: [p.x, p.y], b: [q.x, q.y], r: r / Math.max(0.2, (p.d + q.d) / 2)}; })).filter((q) => q.d > 0.25).sort((a, b) => b.d - a.d);

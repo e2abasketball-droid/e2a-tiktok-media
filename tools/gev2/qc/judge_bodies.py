@@ -52,7 +52,7 @@ def feet(A):
 def pop_times(A, pid):
     """seconds at which the pelvis changes speed like no body can (more than 60 m/s2, the "pops" of slide.py)"""
     acc = np.linalg.norm(np.diff(slide.gauss(A.players[pid].hips, 0.7), 2, axis=0), axis=1) * A.fps ** 2
-    return [(a + 1) / A.fps for a, b in runs(acc > 60)]
+    return [(r[0] + 1) / A.fps for r in runs(acc > 60)]
 
 
 def seg_seg(p1, q1, p2, q2):

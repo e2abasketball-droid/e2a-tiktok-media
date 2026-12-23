@@ -137,7 +137,7 @@ def judge_ball(D, fps):
     sh, sm = float(np.mean(low)), float(np.mean(small))
     med = float(np.median([d[1] for d in C]))
     if sh > 0.15:
-        a, b = max(runs(low), key=lambda r: r[1] - r[0])
+        a = max(runs(low), key=lambda r: r[1] - r[0])[0]
         out.append(find('picture', 'FAIL' if sh > 0.5 else 'WARN', 'ball contrast', f'the ball is hard to tell from what is behind it in {100 * sh:.0f} % of the frames in which it is free (median distance {med:.0f}, at least {BALL_DE:.0f})', t=C[a][0], value=med))
     if sm > 0.3:
         a = small.index(True)

@@ -22,7 +22,7 @@ import judge_game as JG  # noqa: E402
 import judge_graphics as GR  # noqa: E402
 import judge_picture as JP  # noqa: E402
 import run as RUN  # noqa: E402
-from piece import NODE, TPL, Piece  # noqa: E402,F401
+from piece import TPL, Piece  # noqa: E402
 import test_gev2_motion as TM  # noqa: E402  (synthetic bodies: standing, turn)
 from anim import Anim, BallAnim, PlayerAnim  # noqa: E402
 from retarget import RIG, joints  # noqa: E402

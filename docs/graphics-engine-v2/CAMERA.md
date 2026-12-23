@@ -12,6 +12,7 @@ $CAM preset gev2-spain elevated out.json '{"seconds":4,"time":[[0,1],[4,5]]}'   
 $CAM auto gev2-spain edit.json --style signature --seconds 22     # shot list of a reel: signature | cinematic | tactical
 $CAM check edit.json --json report.json                          # camera validator, exit code 1 when something FAILs
 $CAM previs edit.json sheet.jpg 20 10                            # wire-frame contact sheet in a second, no render
+$CAM previs edit.json move.mp4                                   # the camera moving: wire-frame clip in 2-3 s, no render and no render lock
 python3 ../tools/gev2/qc/sheet.py edit.json sheet.jpg --frames 12 --serve <bundle>   # rendered sheet of an edit with ONE short render
 python3 ../tools/gev2/qc/run.py --spec edit.json --video x.mp4 --out dir             # the whole quality control (see below)
 ```
