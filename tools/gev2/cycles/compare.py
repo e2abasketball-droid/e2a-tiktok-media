@@ -42,6 +42,21 @@ def shift(a, b):
     return i + fr(c[j, i - 1], c[j, i], c[j, i + 1]) - c.shape[1] // 2, j + fr(c[j - 1, i], c[j, i], c[j + 1, i]) - c.shape[0] // 2, c[j, i] / (np.sort(c.ravel())[-60] + 1e-9)
 
 
+def joints(folder, S, index):
+    """pixel of the toes, ankles, hands and heads of every player: where to look (what is measured are the pictures)"""
+    from a4pose import AN, Body
+    from cspace import project
+    an, f, out = AN.Anim.load(os.path.join(folder, 'anim.json')), S['frames'][index], []
+    for k, pl in S['players'].items():
+        b = Body(k, pl, an)
+        q, hips, _, _ = b.state(f['t'])
+        J = b.rig.fk(q[None], hips[None], pl['sc'])[0]
+        for n in ('toe.L', 'toe.R', 'foot.L', 'foot.R', 'hand.L', 'hand.R', 'head'):
+            x, y, d = project(f['cam'], J[b.rig.index[n]][None], S['width'], S['height'])[0]
+            out.append({'n': f'{k} {n}', 'px': (x, y, 0 if 1 < d < 9 else 9)})
+    return out
+
+
 def match(folder, gl, cy, out=None, index=0, win=128):
     S = json.load(open(os.path.join(folder, 'scene.json')))
     a, b = Image.open(gl).convert('RGB'), Image.open(cy).convert('RGB')
@@ -49,7 +64,7 @@ def match(folder, gl, cy, out=None, index=0, win=128):
         b = b.resize(a.size, Image.LANCZOS)
     k = a.size[0] / S['width']
     A, B, rows = edges(a), edges(b), []
-    for p in S['frames'][index]['probes']:
+    for p in [p for p in S['frames'][index]['probes'] if '.' not in p['n']] + joints(folder, S, index):
         x, y, z = p['px']
         x, y = x * k, y * k
         h = win // 2
@@ -62,7 +77,7 @@ def match(folder, gl, cy, out=None, index=0, win=128):
         rows.append((p['n'], x, y, dx, dy, q))
     d = np.array([np.hypot(r[3], r[4]) for r in rows])
     for r, e in zip(rows, d):
-        print('  %-8s at %4.0f %4.0f   shift %+5.2f %+5.2f px' % (r[0], r[1], r[2], r[3], r[4]))
+        print('  %-10s at %4.0f %4.0f   shift %+5.2f %+5.2f px' % (r[0], r[1], r[2], r[3], r[4]))
     print('%d windows, shift median %.2f px, maximum %.2f px at %dx%d' % (len(d), np.median(d), d.max(), *a.size))
     if out:
         O = np.zeros((*A.shape, 3), F) + np.array([0.03, 0.05, 0.1], F)

@@ -44,6 +44,7 @@ def main(folder, samples=16, crop='0.3,0.3,0.62,0.48'):
         'varnish of the floor': lambda on: weight('Coat Weight', on), 'light from bounces': attr(c, 'max_bounces', 1), 'denoiser': attr(c, 'use_denoising', False)}
 
     def once():
+        sc.frame(0)                                                                         # tags the scene: settings of Cycles changed from Python reach a persistent render only then
         t, w = time.process_time(), time.time()
         bpy.ops.render.render(write_still=True)
         return time.process_time() - t, time.time() - w
