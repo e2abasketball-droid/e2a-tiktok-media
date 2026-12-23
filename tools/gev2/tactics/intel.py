@@ -352,7 +352,7 @@ class I:
                          'at the catch: nearest defender distance and the shortest time any defender needs to come within 1.0 m from his present speed', state=state)
             # closeout: the defender who runs at the catcher
             cand = [d for d in S.deff if dot(S.V[d][k], unit(P - S.P[d][k])) > 1.3 and abs(P - S.P[d][k]) > 1.3]
-            if cand:
+            if cand and (is_three(P) or dr > 4.2):                      # inside, a defender who runs at the catcher is a tag or a help, not a closeout
                 d = min(cand, key=lambda d: abs(P - S.P[d][k]))
                 k0 = k
                 while k0 > S.k(e['t0']) and dot(S.V[d][k0 - 1], unit(P - S.P[d][k0 - 1])) > 0.6:
@@ -420,7 +420,7 @@ class I:
                     P = S.P[o][k]
                     u = unit(HOOP - P)
                     own = S.P[m0][k]
-                    return abs(P - HOOP) < 5.2 and dot(S.V[o][k], u) > 1.5 and abs(S.P[d][k] - P) < 2.4 and dot(S.P[d][k] - P, u) > 0.2 and dot(S.V[d][k], unit(P + S.V[o][k] * 0.3 - S.P[d][k])) > 1.0 and \
+                    return abs(P - HOOP) < 5.2 and dot(S.V[o][k], u) > 1.5 and dot(S.P[d][k] - P, u) > 0.2 and dot(S.V[d][k], unit(P + S.V[o][k] * 0.3 - S.P[d][k])) > (1.0 if abs(S.P[d][k] - P) < 2.4 else 2.5) and abs(S.P[d][k] - P) < 4.5 and \
                         abs(own - S.P[d][k]) > MAN_FAR and (S.holder[k] != o or not S.live[k])
                 for a, b in self.runs(ok, 0.16):
                     k0 = a
@@ -430,8 +430,10 @@ class I:
                     if m == o or any(x[2] == d and x[4] == m and x[0] <= b and x[1] >= k0 for x in self.help):
                         continue
                     self.help.append((k0, b, d, o, m))
+                    kc = next((S.k(e['t1']) for e in self.passes if e['to'] == o and k0 <= S.k(e['t1']) <= b + 10), None)
+                    late = f', late: {abs(S.P[d][kc] - S.P[o][kc]):.1f} m away at the catch' if kc is not None and abs(S.P[d][kc] - S.P[o][kc]) > 1.5 else ''
                     self.add('help_commit', k0, b, [d, o, m], {'from': xy(S.P[d][k0], 2), 'to': xy(S.P[d][b], 2), 'path': [xy(S.P[d][j], 2) for j in range(k0, b + 1, 5)], 'leaves': xy(S.P[m][b], 2), 'left_m': round(abs(S.P[d][b] - S.P[m][b]), 2)},
-                             0.8, f'{d} leaves {m} to tag {o}', f'{d} TAGS, {m} FREE', 'a defender who guards somebody else runs in front of a cutter or roller inside 5.2 m of the rim (closer than 2.4 m, moving at him), more than 2.6 m away from his own man', kind='tag')
+                             0.8, f'{d} leaves {m} to tag {o}{late}', f'{d} TAGS, {m} FREE', 'a defender who guards somebody else runs at a cutter or roller inside 5.2 m of the rim, from the rim side (closer than 2.4 m, or closer than 4.5 m at more than 2.5 m/s), more than 2.6 m away from his own man', kind='tag')
 
     def doubles(self):
         S = self.S
@@ -642,7 +644,7 @@ class I:
         arr, nd, dist = self.arrival(k, self.fin['player'])
         first = next((c for c in chain if c['type'] in ('advantage', 'screen_impact', 'superiority')), chain[0])
         self.add('breakdown', self.S.k(first['t']), k, [self.fin['player']], {'chain': chain, 'finish': xy(self.S.P[self.fin['player']][k], 2), 'nearest_at_finish_m': round(dist, 2)}, 0.8,
-                 f"The defence never gets even again: {len(chain)} step{'s' if len(chain) != 1 else ''} from the first advantage to the finish ({nd} {dist:.1f} m away)", 'BREAKDOWN', 'the measured events in order, from the first advantage, screen impact or superiority to the release')
+                 f"{len(chain)} step{'s' if len(chain) != 1 else ''} from the first advantage to the finish; nearest defender at the release: {nd}, {dist:.1f} m", 'BREAKDOWN', 'the measured events in order, from the first advantage, screen impact or superiority to the release')
 
     def build(self):
         S = self.S

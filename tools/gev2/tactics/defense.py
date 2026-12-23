@@ -488,7 +488,7 @@ class Defence:
                 T += unit(q - T) * min(0.55, abs(q - T) * 0.4)
                 return T, VM * 0.5, V_SLIDE, 5.0, 'stunt', 0.15
         moving_man = abs(VM) > 2.2
-        if c.live[kd] and abs(VB) > 1.6 and abs(VM) < 1.5 and abs(B - HOOP) < 9.0 and cov.get('hug', {}).get(d, 0.0) < 0.5:      # the ball is coming: the help never gives ground back
+        if c.live[kd] and abs(VB) > 0.8 and abs(VM) < 1.5 and abs(B - HOOP) < 9.0 and cov.get('hug', {}).get(d, 0.0) < 0.5:      # the ball is coming: the help never gives ground back
             n = unit(B - self.pos[d])
             T -= n * min(0.0, dot(T - self.pos[d], n))
         return T, VM * 0.55 + VB * 0.18, V_SPRINT if moving_man else V_RUN, 5.0, 'shell' if not moving_man else 'follow', 0.30
