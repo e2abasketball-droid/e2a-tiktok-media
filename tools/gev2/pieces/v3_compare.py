@@ -60,7 +60,7 @@ TABLE = {'title': 'What the\njudges measured', 'sub': 'bench_v3.py, V2.1 bodies 
                   ['Hops and floats, bench + reel', '17', '0', 'better'], ['Judge alerts, bench + reel', '18', '1', 'better'],
                   ['Wrist before the dunk (deg)', '52.8', '22.1', 'better'], ['Bodies overlapping, reel (frames)', '16', '16', ''],
                   ['Crossed feet, reel', '5', '6', 'worse']],
-         'note': 'Same: defence behaviour, the lob hand, O1 round the screen.\nAt phone size most of the change is in feet and hands.'}
+         'note': 'Unchanged: defence behaviour, the lob hand,\nO1 round the screen. At phone size most of\nthe change is in feet and hands.'}
 
 
 # ------------------------------------------------------------------------------------------------------------------ the source edit
@@ -204,7 +204,7 @@ def film(out, draft, table, music, sheet=None):
 
     def pic(folder, f, start):
         """frame f of a side; a draft has only every `step`-th frame: the nearest drawn one, never a picture of another scene"""
-        g = f - (f - start) % step if draft else f
+        g = f - f % step if draft else f        # the exporter draws frames 0, step, 2 step ... of the whole edit
         p = pathlib.Path(folder) / f'f{g:05d}.jpg'
         if not p.exists():
             im = Image.new('RGB', (PW, PH), (30, 30, 30))
@@ -240,7 +240,7 @@ def film(out, draft, table, music, sheet=None):
                               '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-vf', f'scale={size}:out_color_matrix=bt709:out_range=tv', '-movflags', '+faststart', str(silent)], stdin=subprocess.PIPE)
         last, data = None, b''
         for item in T:
-            key = item if item[0] == 'scene' and not draft else (item[0], item[1], (item[2] - scenes[item[1]]['range'][0]) // step if item[0] == 'scene' else 0)
+            key = item if item[0] == 'scene' and not draft else (item[0], item[1], item[2] // step if item[0] == 'scene' else 0)
             if key != last:
                 last, data = key, draw(item).tobytes()
             p.stdin.write(data)
