@@ -103,7 +103,8 @@ def sheet(out, height, items, crop=None):
 
 
 def knee(ref, paths):
-    g = lambda p: np.asarray(Image.open(p).convert('RGB'), F)
+    size = Image.open(ref).size                                                          # pictures of another scale are compared at the size of the reference
+    g = lambda p: np.asarray(Image.open(p).convert('RGB').resize(size, Image.LANCZOS), F)
     fine = lambda a: a - np.asarray(Image.fromarray(a.clip(0, 255).astype('uint8')).resize((a.shape[1] // 3, a.shape[0] // 3), Image.BOX).resize((a.shape[1], a.shape[0]), Image.BILINEAR), F)
     R = g(ref)
     for p in paths:

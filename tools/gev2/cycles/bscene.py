@@ -24,7 +24,7 @@ F = np.float32
 #: quality of the light transport and the few looks that three.js cannot give; every value can be overridden with --set key=value
 LOOK = {'lens': 0.36,          # share of the spec aperture that the physical lens uses (three.js keeps `range` metres sharp, a lens does not)
         'key_radius': 0.75,    # radius of the key lights in metres (soft shadow edge that starts hard at the shoe)
-        'key': 1.0, 'rim': 1.0, 'env': 1.0, 'skin_sss': 0.5, 'skin_rough': 0.95, 'sweat': 0.08, 'varnish': 1.0, 'varnish_rough': 0.085, 'floor_rough': 0.85, 'crowd': 1.0, 'led': 1.0}
+        'key': 1.0, 'rim': 1.0, 'env': 1.0, 'fill': 0.4, 'skin_sss': 0.5, 'skin_rough': 0.95, 'sweat': 0.08, 'varnish': 1.0, 'varnish_rough': 0.085, 'floor_rough': 0.85, 'crowd': 1.0, 'led': 1.0}
 
 
 # ------------------------------------------------------------------------------------------------ meshes and node helpers
@@ -173,7 +173,7 @@ def athlete_material(part, body, folder, look):
         r = m.math('MULTIPLY', orm.outputs[1], look['skin_rough'])
         m.link(m.math('ADD', m.math('MULTIPLY', r, m.math('SUBTRACT', 1, hair)), m.math('MULTIPLY', hair, 0.95)), 'Roughness')
         m.set('Subsurface Weight', look['skin_sss']).set('Subsurface Radius', (1.0, 0.36, 0.2)).set('Subsurface Scale', 0.0045)   # mean free path of skin: 4 / 1.5 / 0.9 mm
-        m.set('Coat Roughness', 0.38)
+        m.set('Coat Roughness', 0.38).set('Specular IOR Level', 0.4)
         m.link(m.math('MULTIPLY', m.math('SUBTRACT', 1, hair), look['sweat']), 'Coat Weight')
         pore = m.node('TexNoise')                                               # pores and fine folds: they break the highlights that make skin look like plastic
         pore.inputs['Scale'].default_value, pore.inputs['Detail'].default_value = 700, 2
@@ -422,6 +422,13 @@ class Scene:
             look_at(o, focus + d * dist, c)
             if not key:                                       # flagged off the floor, as in the engine: there they would wash out the shadows of the keys
                 o.light_linking.receiver_collection = self.lit
+        # a soft lamp beside the camera that only the players see (`body` of the light preset): readable faces, a light in the eyes
+        if K['fill']:
+            b = bpy.data.lights.new('fill', 'AREA')
+            b.shape, b.size, b.color = 'DISK', 1.8, [float(x) for x in lin('#F2F4FF')]
+            self.fill = bpy.data.objects.new('fill', b)
+            self.s.collection.objects.link(self.fill)
+            self.fill.light_linking.receiver_collection = self.coll['players']
         # the stands: the same directions as plain suns (the keys are narrow cones now)
         for i, l in enumerate(sorted(L['lights'], key=lambda l: -l['k'])[:3]):
             b = bpy.data.lights.new(f'stands{i}', 'SUN')
@@ -607,6 +614,11 @@ class Scene:
             self.ball.location, self.ball.rotation_quaternion = g['ball'], q
             if self.blur:
                 key(self.ball, at)
+        if getattr(self, 'fill', None):
+            M, d = camera_matrix(f['cam']), max(2.0, (f.get('focus') or {}).get('dist') or 5.0)
+            tgt = M[:3, 3] - M[:3, 2] * d
+            look_at(self.fill, M[:3, 3] - M[:3, 0] * 1.7 + np.array([0, 0, 1.3]), tgt)
+            self.fill.data.energy = self.look['fill'] * self.S['light'].get('body', 1) * math.pi * ((np.array(self.fill.location) - tgt) ** 2).sum()
         for p in self.players:
             p.pose(f['t'], [sub[0]['t'], sub[1]['t']] if self.blur else None)
         me, n = self.net.data, self.S['net']
