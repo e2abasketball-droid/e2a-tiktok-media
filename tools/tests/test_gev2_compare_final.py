@@ -77,10 +77,13 @@ def test_film_cuts_on_the_beat_and_compares_the_same_picture():
 @baked
 def test_broadcast_tags_come_one_after_the_other():
     E, _ = M.build(only=['hybridBroadcast'])
-    tags = [x for x in E['layers'] if x['type'] == 'callout']
-    assert [x['args']['text'] for x in tags] == [f'No. {M.shirt(w)}' for w in ('O1', 'O5')]
-    assert tags[0]['t1'] < tags[1]['t0'] and tags[1]['t1'] <= E['shots'][0]['duration'] + 1e-6
-    assert {x['args'].get('beat') for x in E['layers'] if x['type'] in ('score', 'callout')} == {'broadcast'}      # one idea for the judge of the overlays
+    s, tags = E['shots'][0], E['shots'][0]['labels']
+    assert [x['text'] for x in tags] == [f'{M.shirt("O1")} GUARD', f'{M.shirt("O5")} CENTER']
+    assert tags[0]['clip'][1] < tags[1]['clip'][0] and tags[1]['clip'][1] <= s['duration']
+    bug = next(x for x in E['layers'] if x['type'] == 'score')['args']
+    assert {bug['beat'], *(x['beat'] for x in tags)} == {'broadcast'}      # one idea for the judge of the overlays
+    assert bug['shot'] == s['shotClock']                                    # the clock in the hall and the one on the screen are the same
+    assert [x['type'] for x in E['layers']] == ['lower', 'score']           # never more than two graphics (lint.ts)
 
 
 @baked

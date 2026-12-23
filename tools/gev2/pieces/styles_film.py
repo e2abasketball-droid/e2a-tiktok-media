@@ -74,8 +74,9 @@ def build(music=True, full=False, only=()):
         layers.append({'type': 'lower', 't0': round(a + 0.06, 3) if i else -0.6, 't1': stop, 'args': {'title': name, 'sub': use}})      # the first picture of the film has its words already
         if style == 'hybridBroadcast':
             layers.append({'type': 'score', 't0': round(a + 0.06, 3), 't1': stop, 'args': {'home': {'name': 'NAVY', 'score': 71}, 'away': {'name': 'WHITE', 'score': 70}, 'period': 'Q4', 'clock': 18.4 + time[0][1], 'shot': round(SHOT + time[0][1], 3), 'ball': 'home', 'beat': 'broadcast'}})
-            for who, role, t0, t1, z, dy in (('O1', 'Point guard', 0.1, 1.52, 1.6, -0.2), ('O5', 'Center', 1.58, stop - a, 2.0, -0.15)):       # who throws, then who catches; one package with the score bug
-                layers.append({'type': 'callout', 't0': round(a + t0, 3), 't1': round(a + t1, 3), 'args': {'on': who, 'text': f'No. {shirt(who)}', 'sub': role, 'z': z, 'dx': -0.1, 'dy': dy, 'beat': 'broadcast'}})      # on the dark stands: above the letters of the boards, away from the basket
+            # player tags stand in the scene (a stem goes to the head): on the dark stands, above the letters of the boards, away from the basket; who throws, then who catches
+            s['labels'] = [{'text': f'{shirt(who)} {role}', 'on': who, 'role': 'attack', 'at': 'head', 'dx': dx, 'dy': dy, 'px': 40, 'beat': 'broadcast', 'clip': clip}
+                           for who, role, dx, dy, clip in (('O1', 'GUARD', -70, -390, [0.1, 1.5]), ('O5', 'CENTER', -90, -350, [1.56, s['duration']]))]
         shots.append(s)
     E = {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': [], 'layers': layers}
     if not full:
