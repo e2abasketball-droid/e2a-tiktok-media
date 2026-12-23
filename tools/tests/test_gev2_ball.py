@@ -19,7 +19,7 @@ import puppet as P  # noqa: E402
 import shot as S  # noqa: E402
 import states as ST  # noqa: E402
 import validate as V  # noqa: E402
-from common import G, HOLD, NET_L, R, RIM, Anim, arm_ik, capsules, hands, ring_gap, rle, seg_dist  # noqa: E402
+from common import G, HOLD, NET_L, R, RIM, Anim, Rig, arm_ik, capsules, depop, from_rotvec, hands, qconj, qmul, ring_gap, rle, rotvec, seg_dist  # noqa: E402
 
 FPS = 60
 _cache = {}
@@ -61,6 +61,19 @@ def test_hand_changes_change_hands(name, kind):
     A = _cache[name][0]
     touch = {x for _, x in A.extra['ball']['touch']}
     assert {'L', 'R'} <= touch
+
+
+def test_give_and_go_is_a_new_dribble():
+    T = 4.2
+    n = P._n(T)
+    b = {'O1': P.body(n, (0.0, 7.0), 0.0), 'O2': P.body(n, (3.4, 7.0), np.pi)}
+    A, play, _ = P.scene('givego', [
+        {'type': 'hold', 'player': 'O1', 'from': 0.0, 'to': 1.0, 'dribble': True}, {'type': 'hold', 'player': 'O1', 'from': 1.0, 'to': 1.3},
+        {'type': 'pass', 'from': 'O1', 'to': 'O2', 't0': 1.3, 't1': 1.68, 'style': 'chest'}, {'type': 'hold', 'player': 'O2', 'from': 1.68, 'to': 2.1},
+        {'type': 'pass', 'from': 'O2', 'to': 'O1', 't0': 2.1, 't1': 2.48, 'style': 'chest'}, {'type': 'hold', 'player': 'O1', 'from': 2.48, 'to': 2.8},
+        {'type': 'hold', 'player': 'O1', 'from': 2.8, 'to': T, 'dribble': True}], b, T)
+    e, r = codes(A, play)
+    assert not e, r['findings']
 
 
 # ------------------------------------------------------------------------------------------------ positive: injected defects
@@ -371,6 +384,59 @@ def test_refit_keeps_palms_on_and_arms_out_of_the_trunk():
                 assert (seg_dist(H[s].wr, tr[1], tr[2])[0] - tr[3]).min() > -0.01
 
 
+def _arm_steps(A, pid, side):
+    J = A.joints(pid)
+    q = J['palm' + side] - J['chest']
+    r = Rig.get(A.players[pid].rig)
+    h = qmul(qconj(A.players[pid].q[:, r.index['chest']]), A.players[pid].q[:, r.index['hand.' + side]])
+    return np.linalg.norm(q[2:] - 2 * q[1:-1] + q[:-2], axis=1).max() * FPS, np.degrees(np.linalg.norm(rotvec(qmul(h[1:], qconj(h[:-1]))), axis=1)).max()
+
+
+def test_a_hand_turned_the_wrong_way_comes_back_without_a_jump():
+    A, _ = clip('skip')
+    h = hands(A, 'O3')['R']
+    b = np.zeros((A.n, 3)) + h.palm + 0.133 * np.array([0.0, -0.8, 0.6])         # the ball goes behind the back of the hand
+    w = np.clip(np.minimum(np.arange(A.n) - 40, 100 - np.arange(A.n)) / 14, 0, 1)
+    w = w * w * (3 - 2 * w)
+    arm_ik(A, 'O3', 'R', h.palm, b - h.palm, w, cw=w)
+    assert _arm_steps(A, 'O3', 'R')[1] < 25
+
+
+def test_baked_arm_jumps_are_spread():
+    A, _ = clip('skip')
+    p = A.players['O3']
+    r = Rig.get(p.rig)
+    turn = from_rotvec(np.array([[0.0, 0.0, 1.4]]))
+    for b in ('upperarm.R', 'forearm.R', 'hand.R'):
+        p.q[60:, r.index[b]] = qmul(np.repeat(turn, A.n - 60, 0), p.q[60:, r.index[b]])
+    j0, t0 = _arm_steps(A, 'O3', 'R')
+    assert j0 > 8 and depop(A, 'O3', 'R') >= 1
+    j1, t1 = _arm_steps(A, 'O3', 'R')
+    assert j1 < 4 and t1 < 20
+
+
+def test_dribble_moved_off_the_legs_stays_in_reach():
+    n = 60
+    tr = np.stack([np.linspace(0, 1.0, n), np.zeros(n), np.full(n, 0.93)], 1)
+    leg = [('shinR', tr * [1, 1, 0] + [0.0, 0.0, 0.05], tr * [1, 1, 0] + [0.0, 0.0, 0.50], 0.058)]
+    S = tr * [1, 1, 0] + [0.0, 0.10, 1.45]
+    arm = {s: (S, 0.60) for s in 'LR'}
+    d = D.Dribble({'L': tr, 'R': tr}, FPS, 0.0, 1.0, [0.3, 0.7], [('R', 'R')] * 2, leg, leg_limit=0.14, arm=arm)
+    for b in d.bounces:
+        for t, X in ((b.tp, b.P), (b.tc, b.C)):
+            assert np.linalg.norm(X + [0, 0, HOLD] - S[int(round(t * FPS))]) < 0.60 + 0.03
+        assert b.leg_gap > -0.01 and np.hypot(*b.shift[:2]) > 0.05
+
+
+def test_one_hand_change_per_bounce():
+    from refit import Refit
+    A, play = clip('standing')
+    pid = next(e['player'] for e in play['ball'] if e['type'] == 'hold')
+    play = {**play, 'ball': [{'type': 'hold', 'player': pid, 'from': 0.0, 'to': 3.0, 'dribble': True, 'hand': -1, 'cross': [1.62]}]}
+    s = Refit(A, play).sides(pid, [0.4, 0.9, 1.4, 1.9, 2.4], (0.0, 3.0))
+    assert s[0][0] == 'L' and s[-1][1] == 'R' and all(a[1] == b[0] for a, b in zip(s, s[1:])) and sum(a != b for a, b in s) == 1
+
+
 # ------------------------------------------------------------------------------------------------ net
 def test_net_rest_shape_and_swish():
     k = np.array([N.point(0, i, 0.0) for i in range(12)])
@@ -419,3 +485,11 @@ def test_refit_of_the_bakes(pid):
     A = Refit(Anim.load(src), play).run()
     after = V.validate(A, play)
     assert before['errors'] > 0 and after['errors'] == 0, after['findings']
+    raw = Anim.load(src)
+    for k in {o for _, o in A.ball.holder_rle if o}:            # the correction does not push a hand into the player's own face
+        for s in 'LR':
+            def depth(a):
+                c = {q[0]: q for q in capsules(a, k)}
+                h, d = c['hand' + s], c['head']
+                return min(float((seg_dist(h[1] + (h[2] - h[1]) * u, d[1], d[2])[0] - h[3] - d[3]).min()) for u in np.linspace(0, 1, 6))
+            assert depth(A) > min(depth(raw), 0.0) - 0.01, (k, s)

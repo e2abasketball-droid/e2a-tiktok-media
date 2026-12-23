@@ -199,18 +199,38 @@ def board_gap(P):
 
 
 # ------------------------------------------------------------------------------------------------------------- arm IK
-def arm_ik(A, pid, side, palm_to, n_to, w=None, rot_max=np.radians(80), limit=None, twist_share=0.65, bend_max=np.radians(68)):
+def _runs(k):
+    """splits a sorted frame list into contiguous runs (index arrays into k)"""
+    return np.split(np.arange(len(k)), np.where(np.diff(k) > 1)[0] + 1)
+
+
+def smooth_run(v, s):
+    """gaussian smoothing of one run (m, ...) with repeated ends"""
+    r = max(1, int(3 * s))
+    g = np.exp(-0.5 * (np.arange(-r, r + 1) / s) ** 2)
+    g /= g.sum()
+    v = np.asarray(v, float)
+    x = np.pad(v, [(r, r)] + [(0, 0)] * (v.ndim - 1), mode='edge')
+    return np.stack([np.tensordot(g, x[a:a + 2 * r + 1], axes=(0, 0)) for a in range(len(v))])
+
+
+PRONATION = (np.radians(-20), np.radians(200))      # palm normal about the forearm: 0 = biceps side (supine), 90 = midline, 180 = pronated
+
+
+def arm_ik(A, pid, side, palm_to, n_to, w=None, limit=None, twist_share=0.65, bend_max=np.radians(68), swing_max=np.radians(40), cw=None):
     """Moves one arm so that the palm centre goes to `palm_to` (n,3) with its normal turned toward `n_to` (n,3).
-    Two-bone IK with the baked elbow plane kept; the turn of the palm is split into forearm pronation (twist about the
-    forearm) and wrist swing. w (n,) 0..1 scales the correction. NaN targets = untouched frame. Writes A.players[pid].q.
-    Returns {'disp': wrist displacement (n,), 'asked': requested displacement, 'gap': palm distance left to the target}."""
+    Two-bone IK with the baked elbow plane kept (its jumps smoothed); the palm turns by forearm pronation inside the human range
+    (PRONATION, measured from the elbow plane, never through the outside), continuous in time, plus a wrist swing.
+    w (n,) scales the displacement, cw (n,) 0..1 the turn of the palm (default w). NaN targets = untouched frame.
+    Writes A.players[pid].q. Returns {'disp': wrist displacement (n,), 'asked', 'gap': palm distance left to the target}."""
     p = A.players[pid]
     r = Rig.get(p.rig)
     I = r.index
     n = len(p.q)
     ok = np.isfinite(palm_to).all(1)
     w = np.ones(n) if w is None else np.asarray(w, float)
-    ok &= w > 1e-4
+    cw = w if cw is None else np.asarray(cw, float)
+    ok &= (w > 1e-4) | (cw > 1e-4)
     res = {'disp': np.zeros(n), 'asked': np.zeros(n), 'gap': np.zeros(n)}
     k = np.where(ok)[0]
     if not len(k):
@@ -222,31 +242,86 @@ def arm_ik(A, pid, side, palm_to, n_to, w=None, rot_max=np.radians(80), limit=No
     qu, qf, qh = p.q[k, iu], p.q[k, ifo], p.q[k, ih]
     ploc = qrot(qconj(r.R[ih]), np.asarray(f['palm']) - r.head[ih]) * p.sc
     nloc = qrot(qconj(r.R[ih]), np.asarray(f['palmN'], float))
-    ww = w[k][:, None]
+    ww, cc = w[k][:, None], np.clip(cw[k], 0, 1)
     n0 = qrot(qh, np.broadcast_to(nloc, (len(k), 3)))
     P0 = W + qrot(qh, np.broadcast_to(ploc, (len(k), 3)))
     want = P0 + (palm_to[k] - P0) * ww
+    nt = norm(np.where(np.isfinite(n_to[k]), n_to[k], n0))
     l1, l2 = np.linalg.norm(E - S, axis=1), np.linalg.norm(W - E, axis=1)
+    runs = _runs(k)
+    # elbow plane of the file; a plane that turns more than 14 deg in a frame is a jump: smoothed around it
+    pole = norm((E - S) - norm(W - S) * dot(E - S, norm(W - S))[:, None])
+    for q in runs:
+        if len(q) < 5:
+            continue
+        turn = np.degrees(np.arccos(np.clip(dot(pole[q[1:]], pole[q[:-1]]), -1, 1)))
+        bad = np.concatenate([[0], turn]) > 14
+        if bad.any():
+            m = np.convolve(bad.astype(float), np.ones(9), 'full')[4:4 + len(q)] > 0
+            m = np.clip(smooth_run(m.astype(float), 1.5), 0, 1)
+            m = np.minimum(m, np.minimum(np.arange(len(q)), np.arange(len(q))[::-1]) / 3.0)[:, None]
+            pole[q] = norm(pole[q] * (1 - m) + smooth_run(pole[q], 3.0) * m)
     W1, E1 = W.copy(), E.copy()
     qh1 = qh
     aloc = qrot(qconj(r.R[ih]), norm(np.asarray(f['K'], float) - np.asarray(f['W'], float)))
     bend0 = np.arccos(np.clip(dot(qrot(qh, np.broadcast_to(aloc, (len(k), 3))), norm(W - E)), -1, 1))
-    bmax = np.maximum(bend_max, bend0)      # never bend a wrist further than an athlete can (or than the file already did)
-    for _ in range(3):  # wrist target depends on the hand rotation, the pronation axis on the wrist: 3 passes converge
+    bmax = np.maximum(bend_max, bend0 * (1 - cc))      # never bend a wrist further than an athlete can (or than the file already did)
+    sg = -1.0 if side == 'R' else 1.0
+    tw = tf = np.zeros(len(k))
+    for it in range(4):  # wrist target depends on the hand rotation, the pronation axis on the wrist: a few passes converge
         ax = norm(W1 - E1)
-        nt = n_to[k]
-        a0, a1 = n0 - ax * dot(n0, ax)[:, None], nt - ax * dot(nt, ax)[:, None]
-        tw = np.arctan2(dot(np.cross(a0, a1), ax), dot(a0, a1))
-        tw = np.where((np.linalg.norm(a1, axis=1) < 0.2) | (np.linalg.norm(a0, axis=1) < 0.2), 0.0, tw)
-        tw = np.clip(tw, -rot_max, rot_max) * ww[:, 0]
-        qtw = from_rotvec(ax * tw[:, None])
+        e1 = norm(-pole + ax * dot(pole, ax)[:, None])
+        e2 = np.cross(ax, e1) * sg
+
+        def ang(v):
+            a, b = dot(v, e1), dot(v, e2)
+            return np.arctan2(b, a), np.hypot(a, b) > 0.25
+        ph0, ok0 = ang(n0)
+        pht, okt = ang(nt)
+        pht = np.clip((pht + np.pi / 2) % (2 * np.pi) - np.pi / 2, *PRONATION)
+        tw, tf = np.zeros(len(k)), np.zeros(len(k))
+        for q in runs:
+            c = cc[q]
+            if c.max() <= 1e-4:
+                continue
+            x = np.arange(len(q))
+            a0, at = ph0[q], pht[q]
+            if ok0[q].any() and not ok0[q].all():
+                a0 = np.interp(x, x[ok0[q]], np.unwrap(a0[ok0[q]]))
+            if okt[q].any() and not okt[q].all():
+                at = np.interp(x, x[okt[q]], at[okt[q]])
+            at = smooth_run(at, 2.5) if len(q) > 4 else at
+            d = np.unwrap(at - np.unwrap(a0))
+            # each contact spell turns the short way in and out (whole turns do not show while the weight is 1)
+            on = np.where(c > 0.5)[0]
+            o, prev = np.zeros(len(q)), None
+            for z in (np.split(on, np.where(np.diff(on) > 1)[0] + 1) if len(on) else []):
+                lo = 0 if prev is None else prev + int(np.argmin(c[prev:z[0] + 1]))
+                mid = z[len(z) // 2] if c[z].max() < 0.999 else z[c[z] > 0.999][np.sum(c[z] > 0.999) // 2]
+                if prev is None or c[lo] < 0.02:            # really let go in between: a new turn, otherwise go on with the last one
+                    o[lo:mid + 1] = np.round(d[z[0]] / (2 * np.pi)) * 2 * np.pi
+                o[mid + 1:] = np.round(d[z[-1]] / (2 * np.pi)) * 2 * np.pi
+                prev = z[-1]
+            t = (d - o) * c
+            tw[q] = t
+            u = np.clip((t + np.pi) % (2 * np.pi) - np.pi, -np.radians(110), np.radians(110))
+            tf[q] = smooth_run(u, 2.5) if len(q) > 4 else u
+        qtw = from_rotvec(ax * (tw * sg)[:, None])
         n1 = qrot(qtw, n0)
-        sw = limit_angle(from_to(n1, nt), np.radians(40))
-        sw = from_rotvec(rotvec(sw) * ww)
+        sw = limit_angle(from_to(n1, nt), swing_max)
+        sw = from_rotvec(rotvec(sw) * cc[:, None])
         qh1 = qnorm(qmul(sw, qmul(qtw, qh)))
         ha = qrot(qh1, np.broadcast_to(aloc, (len(k), 3)))
         be = np.arccos(np.clip(dot(ha, ax), -1, 1))
         qh1 = qnorm(qmul(from_rotvec(norm(np.cross(ha, ax)) * np.maximum(0, be - bmax)[:, None]), qh1))
+        if it == 3 and cc.max() > 1e-4:           # last pass: the turn of the hand is smooth in time, the wrist is solved for it
+            for q in runs:
+                if len(q) > 6 and cc[q].max() > 1e-4:
+                    v = qh1[q].copy()
+                    flip = np.cumprod(np.concatenate([[1.0], np.where(dot(v[1:], v[:-1]) < 0, -1.0, 1.0)]))
+                    v *= flip[:, None]
+                    e = np.clip(5 * cc[q], 0, 1)[:, None]
+                    qh1[q] = qnorm(v * (1 - e) + smooth_run(v, 2.0) * e)
         Wt = want - qrot(qh1, np.broadcast_to(ploc, (len(k), 3)))
         dv = Wt - W
         dl = np.linalg.norm(dv, axis=1)
@@ -259,12 +334,11 @@ def arm_ik(A, pid, side, palm_to, n_to, w=None, rot_max=np.radians(80), limit=No
         W1 = S + u * Lc[:, None]
         a = (l1**2 - l2**2 + Lc**2) / (2 * Lc)
         hgt = np.sqrt(np.maximum(0, l1**2 - a**2))
-        kp = E - S
-        pole = norm(kp - u * dot(kp, u)[:, None])
-        E1 = S + u * a[:, None] + pole * hgt[:, None]
+        po = norm(pole - u * dot(pole, u)[:, None])
+        E1 = S + u * a[:, None] + po * hgt[:, None]
     res['asked'][k] = dl
     qu1 = qnorm(qmul(from_to(E - S, E1 - S), qu))
-    qtf = from_rotvec(norm(W1 - E1) * (tw * twist_share)[:, None])
+    qtf = from_rotvec(norm(W1 - E1) * (tf * sg * twist_share)[:, None])
     qf1 = qnorm(qmul(qtf, qmul(from_to(W - E, W1 - E1), qf)))
     dh = qmul(qh1, qconj(qh))
     for nm in ('fingers1', 'fingers2', 'thumb'):
@@ -274,6 +348,89 @@ def arm_ik(A, pid, side, palm_to, n_to, w=None, rot_max=np.radians(80), limit=No
     res['disp'][k] = np.linalg.norm(W1 - W, axis=1)
     res['gap'][k] = np.linalg.norm(W1 + qrot(qh1, np.broadcast_to(ploc, (len(k), 3))) - want, axis=1)
     return res
+
+
+def roll_hand(A, pid, side, ang):
+    """turns a hand about its palm normal by ang (n,) radians: palm point and normal stay, fingers and wrist go round them, the arm follows"""
+    p = A.players[pid]
+    I = Rig.get(p.rig).index
+    h = hands(A, pid)[side]
+    k = np.abs(ang) > 1e-4
+    t = from_rotvec(h.n * np.asarray(ang)[:, None])
+    for nm in ('hand', 'fingers1', 'fingers2', 'thumb'):
+        j = I[f'{nm}.{side}']
+        p.q[k, j] = qnorm(qmul(t[k], p.q[k, j]))
+    return arm_ik(A, pid, side, h.palm, h.n, k.astype(float), cw=np.zeros(len(p.q)))
+
+
+def depop(A, pid, side, free=None, lim=5.0):
+    """one-frame jumps of an arm in the baked motion (elbow, wrist or finger tip changing speed by more than lim m/s in a frame,
+    seen from the chest, or the hand turning more than 25 degrees) are spread: on `free` frames (no ball in this hand) over about 10 frames by the shortest turn between the pose before and
+    the pose after, elsewhere by local smoothing (the palm is put back on the ball afterwards). Returns the number of jumps found"""
+    p = A.players[pid]
+    r = Rig.get(p.rig)
+    I = r.index
+    J = A.joints(pid)
+    n = len(p.q)
+    acc = np.zeros(n)
+    for j in ('el', 'wr', 'palm'):
+        q = J[j + side] - J['chest']
+        acc[1:-1] = np.maximum(acc[1:-1], np.linalg.norm(q[2:] - 2 * q[1:-1] + q[:-2], axis=1) * A.fps)
+    hq = qmul(qconj(p.q[:, I['chest']]), p.q[:, I[f'hand.{side}']])
+    roll = np.degrees(np.linalg.norm(rotvec(qmul(hq[1:], qconj(hq[:-1]))), axis=1))      # a hand turning over in one frame
+    bad = np.where((acc > lim) | (np.concatenate([[0], roll]) > 25))[0]
+    if not len(bad):
+        return 0
+    # windows around the jumps: [first - 5, last + 5], joined when they touch
+    win, held = [], []
+    free = np.ones(n, bool) if free is None else free
+    for i in bad:
+        if not free[i]:
+            held.append(i)
+            continue
+        lo = hi = i
+        while lo > max(0, i - 5) and free[lo - 1]:
+            lo -= 1
+        while hi < min(n - 1, i + 5) and free[hi + 1]:
+            hi += 1
+        if hi - lo < 5:
+            held.append(i)
+            continue
+        if win and lo <= win[-1][1]:
+            win[-1][1] = hi
+        else:
+            win.append([lo, hi])
+    par = p.q[:, I['chest']]
+    names = [f'upperarm.{side}', f'forearm.{side}', f'hand.{side}']
+    hand0 = p.q[:, I[names[2]]].copy()
+    m = np.zeros(n)
+    for i in held:
+        m = np.maximum(m, np.clip(1.6 - np.abs(np.arange(n) - i) / 6.0, 0, 1))
+    m = smooth(m)[:, None]
+    for nm in names:
+        q = qmul(qconj(par), p.q[:, I[nm]])
+        if held:
+            for i in range(1, n):
+                if dot(q[i], q[i - 1]) < 0:
+                    q[i] = -q[i]
+            q = qnorm(q * (1 - m) + smooth_run(q, 2.5) * m)
+        for lo, hi in win:
+            x = smooth((np.arange(lo, hi + 1) - lo) / max(1, hi - lo))[:, None]
+            if hi - lo <= 28:                    # the short way from the pose before to the pose after
+                q[lo:hi + 1] = qmul(from_rotvec(rotvec(qmul(q[hi:hi + 1], qconj(q[lo:lo + 1]))) * x), np.repeat(q[lo:lo + 1], hi - lo + 1, 0))
+            else:
+                v = q[lo:hi + 1].copy()
+                for i in range(1, len(v)):
+                    if dot(v[i], v[i - 1]) < 0:
+                        v[i] = -v[i]
+                e = np.minimum(1, 4 * np.minimum(x, 1 - x))
+                q[lo:hi + 1] = qnorm(v * (1 - e) + smooth_run(v, 2.5) * e)
+        p.q[:, I[nm]] = qnorm(qmul(par, q))
+    dh = qmul(p.q[:, I[names[2]]], qconj(hand0))
+    for nm in ('fingers1', 'fingers2', 'thumb'):
+        j = I[f'{nm}.{side}']
+        p.q[:, j] = qnorm(qmul(dh, p.q[:, j]))
+    return len(win) + len(np.split(np.array(held), np.where(np.diff(held) > 4)[0] + 1)) * bool(held)
 
 
 def curl_fingers(A, pid, side, ball, w):
@@ -354,9 +511,10 @@ def refresh_arm_morphs(A, pid):
         p.morph[p.morph_names.index(c['name'])] = np.clip(v / np.radians(c['key']), 0, 1)
 
 
-def fill(c, known, fps, hold=0.12, gap_max=0.75):
-    """extend a correction c (n,k) known on `known` frames to every frame: smooth interpolation over short gaps, decay to 0
-    over `hold`..2x`hold` s elsewhere"""
+def fill(c, known, fps, gap_max=0.75, give=0.0, reach=0.09):
+    """extend a correction c (n,k) known on `known` frames to every frame: smooth interpolation over short gaps, decay to 0 in 0.2 s
+    elsewhere. give > 0: the hand already moves with that share of the ball's speed when it meets it (it reaches out up to `reach` m and
+    gives) and follows through after letting it go"""
     n = len(c)
     out = np.where(known[:, None], c, 0.0)
     idx = np.where(known)[0]
@@ -364,6 +522,16 @@ def fill(c, known, fps, hold=0.12, gap_max=0.75):
         return out
     dec = max(2, int(round(0.2 * fps)))
     t = np.arange(n)
+    Lp = max(3, int(round(0.12 * fps)))
+
+    def pulse(tau, v):
+        k = min(give, reach * 27 / 4 / max(1e-9, Lp * float(np.linalg.norm(v))))
+        x = np.clip(tau, 0, Lp)[:, None]
+        return v * k * x * (1 - x / Lp) ** 2
+
+    def vel(i, side):
+        j = i + side
+        return (c[j] - c[i]) * side if 0 <= j < n and known[j] else np.zeros(c.shape[1])
     for a, b in zip(idx[:-1], idx[1:]):
         if b - a > 1:
             m = t[a + 1:b]
@@ -374,8 +542,8 @@ def fill(c, known, fps, hold=0.12, gap_max=0.75):
                 k = min(1.0, 4.0 / L)      # tangents fade on long gaps (no overshoot)
                 out[a + 1:b] = hermite(c[a], va * k, c[b], vb * k, L, m - a)
             else:
-                out[a + 1:b] = c[a] * (1 - smooth((m - a) / dec))[:, None] + c[b] * (1 - smooth((b - m) / dec))[:, None]
+                out[a + 1:b] = c[a] * (1 - smooth((m - a) / dec))[:, None] + c[b] * (1 - smooth((b - m) / dec))[:, None] + pulse(m - a, vel(a, -1)) - pulse(b - m, vel(b, 1))
     a, b = idx[0], idx[-1]
-    out[:a] = c[a] * (1 - smooth((a - t[:a]) / dec))[:, None]
-    out[b + 1:] = c[b] * (1 - smooth((t[b + 1:] - b) / dec))[:, None]
+    out[:a] = c[a] * (1 - smooth((a - t[:a]) / dec))[:, None] - pulse(a - t[:a], vel(a, 1))
+    out[b + 1:] = c[b] * (1 - smooth((t[b + 1:] - b) / dec))[:, None] + pulse(t[b + 1:] - b, vel(b, -1))
     return out

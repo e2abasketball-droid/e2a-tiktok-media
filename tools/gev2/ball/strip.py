@@ -3,6 +3,7 @@
 palm-gap curves, state band and floor contacts.
 
   python3 tools/gev2/ball/strip.py --out strip.png [--t0 0 --t1 2.4] [--cells 14] before.anim.json after.anim.json
+  ... --hands       close-up of both hands on the ball (side and front of the player)
 """
 import argparse
 import os
@@ -13,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import states as ST  # noqa: E402
-from common import BOARD_Y, BOARD_Z, R, RIM, Anim, hands, norm  # noqa: E402
+from common import BOARD_Y, BOARD_Z, R, RIM, Anim, Rig, chest_frame, hands  # noqa: E402
 
 NAVY, GOLD, DEEP, WHITE, GREY, ORANGE = (11, 28, 61), (201, 162, 77), (169, 132, 47), (255, 255, 255), (120, 134, 160), (232, 120, 48)
 COL = {'none': (90, 90, 90), 'controlled': GOLD, 'dribble_down': (70, 130, 220), 'dribble_up': (120, 180, 250), 'pass': (80, 190, 120), 'reception': (240, 210, 120), 'shot': ORANGE, 'rim': (230, 60, 60),
@@ -35,12 +36,16 @@ def data(A):
     return st, ow
 
 
-def cell_view(A, J, H, f, who, size, trail=16, ax=None, scale=150):
+def cell_view(A, J, H, f, who, size, trail=16, ax=None, scale=150, near=()):
     """side view: horizontal axis `ax` (unit, plan), centred on `who`"""
     W, Ht = size
     im = Image.new('RGB', size, NAVY)
     d = ImageDraw.Draw(im)
     c = J[who]['pelvis'][f] if who else A.ball.pos[f]
+    lim = max(0.0, W / 2 - 1.6 * R * scale) / scale
+    dx = float(np.dot(A.ball.pos[f][:2] - c[:2], ax))
+    if abs(dx) > lim:               # keep the ball in the cell
+        c = c + np.array([ax[0], ax[1], 0.0]) * (dx - np.sign(dx) * lim)
     base = Ht - 14
 
     def P(p):
@@ -50,6 +55,10 @@ def cell_view(A, J, H, f, who, size, trail=16, ax=None, scale=150):
     d.line([r0, r1], fill=(230, 90, 60), width=3)
     b0, b1 = P(np.array([0, BOARD_Y, BOARD_Z[0]])), P(np.array([0, BOARD_Y, BOARD_Z[1]]))
     d.line([b0, b1], fill=GREY, width=2)
+    for k in near:                  # whoever is close to the ball, thin
+        j = J[k]
+        for a, b in (('pelvis', 'chest'), ('chest', 'head'), ('hipL', 'knL'), ('knL', 'anL'), ('hipR', 'knR'), ('knR', 'anR'), ('shL', 'elL'), ('elL', 'wrL'), ('shR', 'elR'), ('elR', 'wrR'), ('wrL', 'palmL'), ('wrR', 'palmR')):
+            d.line([P(j[a][f]), P(j[b][f])], fill=(90, 70, 110), width=2)
     if who:
         j = J[who]
         for a, b in (('pelvis', 'chest'), ('chest', 'head'), ('hipL', 'knL'), ('knL', 'anL'), ('anL', 'toeL'), ('hipR', 'knR'), ('knR', 'anR'), ('anR', 'toeR')):
@@ -73,6 +82,77 @@ def cell_view(A, J, H, f, who, size, trail=16, ax=None, scale=150):
         x2, y2 = P(A.ball.pos[f] + m)
         d.ellipse([x2 - 3, y2 - 3, x2 + 3, y2 + 3], fill=ORANGE)
     return im
+
+
+def hand_view(A, f, who, view, size=230, scale=430):
+    """close-up of both hands on the ball: view = plan direction (unit) of the horizontal axis"""
+    im = Image.new('RGB', (size, size), NAVY)
+    d = ImageDraw.Draw(im)
+    p = A.players[who]
+    r = Rig.get(p.rig)
+    q, hp = p.q[f:f + 1], p.hips[f:f + 1]
+    H = r.fk(q, hp, p.sc)
+    c = A.ball.pos[f]
+    dep = np.array([-view[1], view[0], 0.0])
+
+    def P(x):
+        return (size / 2 + float(np.dot(x[:2] - c[:2], view)) * scale, size / 2 - float(x[2] - c[2]) * scale)
+    items = [(float(np.dot(c, dep)), 'ball', None)]
+    for s, col in (('L', (150, 165, 195)), ('R', WHITE)):
+        fi = r.fingers[s]
+
+        def pt(bone, x):
+            return r.point(q, H, p.sc, f'{bone}.{s}', np.asarray(fi[x], float))[0]
+        el, wr = H[0, r.index[f'forearm.{s}']], H[0, r.index[f'hand.{s}']]
+        K, M, T, TB, TT = pt('hand', 'K'), pt('fingers1', 'M'), pt('fingers2', 'T'), pt('hand', 'TB'), pt('thumb', 'TT')
+        items.append((float(np.dot(K, dep)), 'hand', (col, el, wr, K, M, T, TB, TT)))
+    ch, hd = H[0, r.index['chest']], H[0, r.index['head']]
+    items.append((float(np.dot(ch, dep)), 'trunk', (H[0, r.index['hips']], ch, H[0, r.index['neck']], hd)))
+    for _, k, v in sorted(items, key=lambda x: -x[0]):
+        if k == 'ball':
+            x, y = P(c)
+            e = R * scale
+            d.ellipse([x - e, y - e, x + e, y + e], fill=(150, 80, 36), outline=ORANGE, width=2)
+        elif k == 'trunk':
+            d.line([P(x) for x in v], fill=(52, 72, 112), width=int(0.24 * scale), joint='curve')
+            x, y = P(v[3] + np.array([0, 0, 0.09]))
+            e = 0.10 * scale
+            d.ellipse([x - e, y - e * 1.2, x + e, y + e * 1.2], fill=(66, 88, 132))
+        else:
+            col, el, wr, K, M, T, TB, TT = v
+            d.line([P(el), P(wr)], fill=col, width=int(0.05 * scale))
+            d.line([P(wr), P(K)], fill=col, width=int(0.06 * scale))
+            d.line([P(K), P(M), P(T)], fill=GOLD, width=int(0.045 * scale), joint='curve')
+            d.line([P(wr + (K - wr) * 0.3), P(TB), P(TT)], fill=DEEP, width=int(0.02 * scale), joint='curve')
+    return im
+
+
+def hands_sheet(paths, out, times, who=None):
+    """one row per file and view (side, front): both hands on the ball at the given times"""
+    rows = []
+    for p in paths:
+        A = Anim.load(p)
+        st, ow = data(A)
+        for view in ('side', 'front'):
+            row = []
+            for t in times:
+                f = min(A.n - 1, int(round(t * A.fps)))
+                o = who or ow[f] or next((x for x in ow[f::-1] if x), None) or next(x for x in ow if x)
+                fw = chest_frame(A, o)[0][f]
+                v = fw[:2] if view == 'side' else np.array([-fw[1], fw[0]])
+                im = hand_view(A, f, o, v / np.linalg.norm(v))
+                ImageDraw.Draw(im).text((4, 3), f'{f / A.fps:.3f} {st[f]} {o} {view}', fill=WHITE, font=font(11))
+                row.append(im)
+            rows.append((f'{A.play} {A.engine}', row))
+    w = rows[0][1][0].width
+    sheet = Image.new('RGB', ((w + 3) * len(times), (w + 18) * len(rows)), (30, 40, 60))
+    d = ImageDraw.Draw(sheet)
+    for i, (n, row) in enumerate(rows):
+        d.text((4, i * (w + 18) + 2), n, fill=GOLD, font=font(12))
+        for j, im in enumerate(row):
+            sheet.paste(im, (j * (w + 3), i * (w + 18) + 16))
+    sheet.save(out)
+    return out
 
 
 def curves(A, st, ow, H, t0, t1, W, h=150):
@@ -113,6 +193,8 @@ def strip(paths, out, t0=0.0, t1=None, cells=14, times=None, who=None, axis=None
                 Hc[k] = hands(A, k)
             return Hc[k]
         fr = [int(round(x * A.fps)) for x in (times or np.linspace(t0, T1, cells))]
+        top = max(1.95, float(A.ball.pos[max(0, min(fr)):max(fr) + 1, 2].max()) + 0.2)
+        sc = min(scale, (ch - 18) / top)        # shots: zoom out until the arc fits
         im = Image.new('RGB', (cw * len(fr), ch + 200), NAVY)
         d = ImageDraw.Draw(im)
         last = who
@@ -120,15 +202,20 @@ def strip(paths, out, t0=0.0, t1=None, cells=14, times=None, who=None, axis=None
             f = min(f, A.n - 1)
             o = who or ow[f] or last or next((x for x in ow[f:] if x), None)
             last = o
-            if o and o not in Jc:
-                Jc[o] = A.joints(o)
+            if o:
+                if o not in Jc:
+                    Jc[o] = A.joints(o)
                 H(o)
             v = axis
             if v is None:
                 a, b = A.ball.pos[max(0, f - 25)], A.ball.pos[min(A.n - 1, f + 25)]
                 v = (b - a)[:2]
                 v = v / np.linalg.norm(v) if np.linalg.norm(v) > 0.4 else np.array([1.0, 0.0])
-            c = cell_view(A, Jc, Hc, f, o, (cw, ch), ax=np.asarray(v, float), scale=scale)
+            near = [k for k in A.players if k != o and np.linalg.norm(A.players[k].hips[f][:2] - A.ball.pos[f][:2]) < 1.3]
+            for k in near:
+                if k not in Jc:
+                    Jc[k] = A.joints(k)
+            c = cell_view(A, Jc, Hc, f, o, (cw, ch), ax=np.asarray(v, float), scale=sc, near=near)
             im.paste(c, (i * cw, 20))
             d.text((i * cw + 4, 3), f'{f / A.fps:.3f} {st[f]} {o or ""}', fill=WHITE, font=font(11))
         im.paste(curves(A, st, ow, H, t0, T1, im.width), (0, ch + 22))
@@ -149,7 +236,10 @@ if __name__ == '__main__':
     ap.add_argument('files', nargs='+'); ap.add_argument('--out', required=True)
     ap.add_argument('--t0', type=float, default=0.0); ap.add_argument('--t1', type=float); ap.add_argument('--cells', type=int, default=14)
     ap.add_argument('--who'); ap.add_argument('--axis', type=float, help='view direction angle in degrees (plan) of the horizontal axis')
+    ap.add_argument('--hands', action='store_true', help='close-up of the hands on the ball instead of the strip')
     a = ap.parse_args()
     ax = None if a.axis is None else np.array([np.cos(np.radians(a.axis)), np.sin(np.radians(a.axis))])
-    print(strip(a.files, a.out, a.t0, a.t1, a.cells, who=a.who, axis=ax))
-    _ = norm
+    if a.hands:
+        print(hands_sheet(a.files, a.out, np.linspace(a.t0, a.t1 if a.t1 is not None else a.t0 + 1, a.cells), a.who))
+    else:
+        print(strip(a.files, a.out, a.t0, a.t1, a.cells, who=a.who, axis=ax))
