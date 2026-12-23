@@ -23,12 +23,12 @@
 | ENV · pistas y pabellones | 8 | 16 | 9 salas | 3 | 3 | 3 | 7 | 0 |
 | CAM · cámaras | 12 | 30 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 13 | 6 | 2 | 8 | 1 |
 | FX · efectos tácticos | 20 | 42 | 24 efectos en un momento real | 17 | 9 | 3 | 13 | 0 |
-| MOV · movimiento corporal | 15 | 45 | ver filas | 17 | 5 | 3 | 19 | 1 |
+| MOV · movimiento corporal | 15 | 47 | ver filas | 18 | 5 | 3 | 20 | 1 |
 | BAL · física del balón | 15 | 19 | ver filas | 14 | 0 | 1 | 3 | 1 |
 | TRN · transiciones | 12 | 16 | 14 transiciones | 6 | 8 | 1 | 1 | 0 |
 | QC · control y herramientas | - | 15 | ver filas | 15 | 0 | 0 | 0 | 0 |
 | CYC · Cycles y Unreal | - | 12 | ver filas | 4 | 3 | 1 | 2 | 2 |
-| **Total** | **124** | **282** | | **127** | **47** | **22** | **81** | **5** |
+| **Total** | **124** | **284** | | **128** | **47** | **22** | **82** | **5** |
 
 Los diez grupos del propietario tienen al menos tantas filas como pedía. Honestidad sobre lo que falta:
 - **Las 14 luces, los 11 estilos, las 10 maderas y los 10 tratamientos de color tienen números.** Luces y estilos se midieron dos veces: la segunda, con la ropa definitiva (`LOOK.md` §6 y §8). Las filas de abajo guardan los primeros números.
@@ -304,6 +304,8 @@ Pruebas de FX-25 a FX-31: `VFX.md` §10.
 | MOV-43 | suavizar el choque en 2,5 fotogramas | desplazamiento corto | tirón | 71 m/s2 en la cadera | - | Descartado | informe de la línea contact |
 | MOV-44 | la mano relajada no atraviesa el pantalón | `motion/clearance.py`: gira todo el brazo desde el hombro | manos fuera de la tela | fotogramas con la mano más de 5 mm dentro: 28 a 32 % -> 0 a 3,4 %; patinazos, balón y contactos iguales | los puños de quien bloquea siguen dentro de su propia ropa | Aprobado para continuar | `w4details/proof2_game.jpg` |
 | MOV-45 | sacar del todo los brazos cruzados del que bloquea | giro libre | un brazo recto a lo largo del defensor: parece bloqueo ilegal | - | límite de 8 grados; con 13 no se gana nada | Descartado | informe de la línea details |
+| MOV-46 | empujar más lejos la mano atrapada en una espalda | hasta 30 cm, en la dirección "lejos de su columna" | arreglada en una jugada, igual de mal en la otra | mano 14 cm dentro del tronco en `gev2-spain-dunk`, 2,55 s | la mano cruza de un lado a otro de la columna: los dos empujones se anulan | Descartado | sin imagen; lo encontró el control del vídeo final de Signature |
+| MOV-47 | buscar la salida más corta para esa mano | `contacts.py`: 26 direcciones y 6 longitudes durante todo el contacto; gana la que tiene sitio con menos recorrido | la mano pasa por delante o por encima, no por dentro | fallos del control 1 -> 0 en `gev2-spain` y `gev2-spain-dunk`; en otras cuatro jugadas no cambia ni un fotograma | solo mueve brazos sin balón; prueba automática `test_a_man_who_walks_right_through_a_hand_does_not_keep_it_inside` | Aprobado para continuar | fotogramas 77 a 150 de Signature V2 |
 
 ## BAL · Física del balón
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |

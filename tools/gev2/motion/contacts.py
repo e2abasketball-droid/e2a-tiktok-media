@@ -5,6 +5,7 @@
 
 Arms  a forearm or a hand that is inside another body moves out of it, back towards the own ribs, over about a quarter of a second (elbow by two-bone
       IK, the hand keeps its direction). What is left is a legal light contact: LIGHT metres. Hands on the ball never move.
+      A hand between two men, where the way home leads through one of them: 26 directions and six lengths, the shortest one with room.
 Feet  two shoes in the same place: the foot that swings passes beside the planted one; of two planted feet the one that arrives later stands
       a little further out, for its whole stance, so nothing slides.
 Heads a pass that would go through a head: the defender leans out of its way.
@@ -37,6 +38,9 @@ ROUNDS = 8
 SHOE = 0.052                  # m: half the width of a shoe (the capsules of the judge are 0.045)
 PRESSED = 0.05               # m: as far as the arms of a set screener give way
 MAXPUSH = 0.55               # m, and never past the place where the hand is at rest in front of the own ribs
+SQUEEZED = 0.05              # m: a hand that is still that deep inside after all rounds is between two men; every way out is tried
+WAYS = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z], float)
+FURTHER = (0.06, 0.10, 0.14, 0.18, 0.24, 0.30)
 
 
 def kind(name):
@@ -179,13 +183,48 @@ def arms(A, screens=()):
                 pose(i)
         if moved < 0.004:
             break
+    for i in ids:
+        if S[i]['hit']:
+            for k in (0, 1):                                                          # the round that left the least, not the last one
+                S[i]['push'][k] = S[i]['best'][k][1]
+            pose(i)
+
+    def inside(i, k, C):
+        """(n,) metres that arm k of player i is inside other bodies now"""
+        p, st, out = A.players[i], S[i], np.zeros(n)
+        pts, rad, _ = arm_points(st['rig'], st['qc'], p.hips, p.sc, 'LR'[k])
+        for j, caps in C.items():
+            m = np.where(near[i, j] & (st['ball'][:, k] < 0.5))[0]
+            for name, a, b, r in caps:
+                if len(m) and kind(name) in LIGHT:
+                    d, _ = seg(pts[m], a[m][:, None], b[m][:, None])
+                    out[m] = np.maximum(out[m], (r + rad - LIGHT[kind(name)] - d).max(1))
+        return out
+
+    for i in ids:
+        for k in (0, 1):
+            if 'LR'[k] not in S[i]['hit']:
+                continue
+            C = {j: capsules(A, j) for j in ids if j != i and near[i, j].any()}
+            deep = inside(i, k, C)
+            if deep.max() <= SQUEEZED:
+                continue
+            env = envelope((deep > 0.02).astype(float)).clip(0, 1)                    # one way out for the whole contact
+            was, best = S[i]['push'][k].copy(), (float(np.maximum(deep - 0.003, 0).sum()), None)
+            for start in (was, was * (1 - env)):                                      # from where the rounds left it, and from its own place
+                for far in FURTHER:
+                    for way in WAYS:
+                        S[i]['push'][k] = start + env * far * unit(way)
+                        pose(i)
+                        cost = float(np.maximum(inside(i, k, C) - 0.003, 0).sum()) + 0.3 * far
+                        if cost < best[0]:
+                            best = (cost, S[i]['push'][k].copy())
+            S[i]['push'][k] = was if best[1] is None else best[1]
+            pose(i)
     rep = []
     for i in ids:
         if S[i]['hit']:
             p, st = A.players[i], S[i]
-            for k in (0, 1):                                                          # the round that left the least, not the last one
-                st['push'][k] = st['best'][k][1]
-            pose(i)
             hit = np.max([np.linalg.norm(st['push'][k], axis=1) for k in (0, 1)], 0) > 0        # an arm that has to hurry takes its time
             soft = soften_arms(st['qc'], np.maximum(st['ball'], 1.0 - gauss(hit.astype(float)[:, None], 6).clip(0, 1)))
             ch = np.abs(soft - st['qc']).reshape(n, -1).max(1) > 1e-7

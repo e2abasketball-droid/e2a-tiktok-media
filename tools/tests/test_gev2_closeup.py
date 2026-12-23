@@ -17,9 +17,10 @@ import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path[:0] = [os.path.join(REPO, 'tools', 'gev2', 'motion'), os.path.join(REPO, 'tools', 'gev2'), os.path.join(REPO, 'tools', 'gev2', 'ball')]
+sys.path[:0] = [os.path.join(REPO, 'tools', 'gev2', 'motion'), os.path.join(REPO, 'tools', 'gev2'), os.path.join(REPO, 'tools', 'gev2', 'ball'), os.path.join(REPO, 'tools', 'gev2', 'qc')]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))      # tools/: `common` and `states` by their full names, the Lab has them too
 import contacts as CT  # noqa: E402
+import judge_bodies as JB  # noqa: E402
 import life as LF  # noqa: E402
 from anim import Anim, Rig, qconj, qmul, qrot  # noqa: E402
 from gev2.ball.common import capsules  # noqa: E402
@@ -96,6 +97,29 @@ def test_a_hand_inside_a_trunk_comes_out_and_nothing_else_moves():
     assert depth(A, 'O2', 'L', 'O4').max() < 0.045 < before
     assert np.abs(p.q[:, IX['thigh.L']] - legs).max() < 1e-5 and np.array_equal(p.hips, hips)
     assert np.abs(A.players['O4'].q[:, IX['chest']] - trunk[:, IX['chest']]).max() < 1e-5
+
+
+@needs('gev2-iso')
+@pytest.mark.parametrize('off', [0.0, 0.03])
+def test_a_man_who_walks_right_through_a_hand_does_not_keep_it_inside(off):
+    A = cut(load('gev2-iso'), 0, 120)
+    # O4 comes from one side of the left hand of O2 and leaves on the other one: "away from his spine" turns round in the middle, so the
+    # pushes of the two halves cancel each other and only a way over, under or in front of him helps
+    K, J = A.joints('O2'), A.joints('O4')
+    ahead = unit((K['palmL'] - K['pelvis'])[60] * [1, 1, 0])
+    x = np.clip((np.arange(120) - 60) / 45.0, -1, 1)
+    across = np.cross([0, 0, 1], ahead) * (0.7 * x * (1.5 - 0.5 * x * x))[:, None]
+    A.players['O4'].hips = A.players['O4'].hips + (K['palmL'][60] - 0.5 * (J['pelvis'] + J['neck'])) * [1, 1, 0] + across + ahead * off
+    before = depth(A, 'O2', 'L', 'O4').max()
+    CT.arms(A)
+    assert depth(A, 'O2', 'L', 'O4').max() < 0.045 < 0.14 < before
+
+
+@pytest.mark.parametrize('p', ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation', 'gev2-spain-dunk'])
+def test_no_arm_goes_through_a_body_in_the_plays(p):
+    if not has(p):
+        pytest.skip('no baked file')
+    assert not [x['text'] for x in JB.through(load(p)) if x['level'] == 'FAIL']
 
 
 @needs('gev2-iso')

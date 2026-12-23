@@ -54,18 +54,18 @@ Limits, so that nobody reads more into the numbers than they say:
 | **Ball** | | | | |
 | errors / warnings (gravity, bounce, hands, travel, rim) | 62 / 29 | 0 / 6 | new | `N bodies` (`ball/validate.py`) |
 | **Framing**, 15 shots, the same players who matter. Old automatic framing with its two rules: last zone reel (Zone Overload V002, one still frame, rim included) / nearest rule (The Point Guard V3, goes along) | | | | |
-| height of a player who matters, mean | 11.0 % / 20.3 % of the frame | 26.5 % | new | `N framing` (`gev2-cam.mts check`) |
-| the smallest of them, mean of the shots | 10.2 % / 18.1 % | 22.5 % | new | same |
+| height of a player who matters, mean | 11.0 % / 20.3 % of the frame | 26.2 % | new | `N framing` (`gev2-cam.mts check`) |
+| the smallest of them, mean of the shots | 10.2 % / 18.0 % | 22.1 % | new | same |
 | whole body in the frame, share of the time | 100 % / 97 % | 100 % | same / new | same |
-| ball in the frame | 98 % / 78 % | 88 % | **old zone rule** / new | same |
-| hidden behind others | 0.6 % / 2.5 % | 1.4 % | **old zone rule**, small / new, small | same |
+| ball in the frame | 98 % / 79 % | 90 % | **old zone rule** / new | same |
+| hidden behind others | 0.7 % / 2.3 % | 1.4 % | **old zone rule**, small / new, small | same |
 | **Picture**, medians of finished pictures of both engines. Contrast = colour distance (CIE Lab) of the shirt or the ball to what lies directly beside it | | | | |
-| two tactical pictures: attack / defence / ball | 29 / 46 / 29 | 41 / 45 / 32 | new, defence the same | `N pictures light-wide who` |
-| seven near pictures: attack / defence / ball | 49 / 55 / 62 | 28 / 40 / 51 | **old** | `N pictures light-close dribble crossover screen closeout shot finish` |
+| two tactical pictures: attack / defence / ball | 29 / 44 / 26 | 38 / 46 / 33 | new, defence the same | `N pictures light-wide who` |
+| seven near pictures: attack / defence / ball | 49 / 55 / 62 | 27 / 38 / 57 | **old** | `N pictures light-close dribble crossover screen closeout shot finish` |
 | the worst near case | attack 4 (white shirt on pale wood, `screen`) | attack 3 (navy shirt before the stands, `dribble`) | none | same |
-| floor lines at 360 px, tactical / near (lightness steps) | 22 / 16 | 20 / 25 | same / new | same |
-| numbers at 360 px, tactical / near | 70 / 63 | 70 / 74 | same / new | same |
-| crushed pixels | 0.0 % | 0.5 %, at most 1.9 % | **old**, small | same |
+| floor lines at 360 px, tactical / near (lightness steps) | 22 / 16 | 20 / 26 | same / new | same |
+| numbers at 360 px, tactical / near | 70 / 63 | 71 / 74 | same / new | same |
+| crushed pixels | 0.0 % | 0.7 %, at most 3.1 % | **old**, small | same |
 | blown pixels | 0.0 % | 0.0 % | same | same |
 | **Cost** | | | | |
 | rendering, the same 14 moving pictures 1080x1920, one job directly after the other (load 3 to 4) | 1.13 s/frame, 20 s with the start | 1.25 s/frame, 25 s with the start | **old**, a little | `N cost` |
@@ -77,10 +77,10 @@ Limits, so that nobody reads more into the numbers than they say:
 ## 3. What got worse, and what did not change
 
 - **Shirts and ball stand out less in near pictures.** The lane is navy, boards and stands have colour, and the attack wears navy in `signatureV2`. A layup in front of
-  the boards is the worst case (attack 69 to 8, ball 79 to 49). From the tactical camera nothing is lost. Way out: for low cameras under the basket take a look that
+  the boards is the worst case (attack 69 to 8, ball 79 to 57). From the tactical camera nothing is lost. Way out: for low cameras under the basket take a look that
   dresses the attack in white (`cinematic3d` does) or put `kits` the other way round for the whole piece.
-- **On a phone only `tacticalPro` passes everything** (sheet 11, the tactical picture at 360 px; our own limits: 18 for shirts, 25 for the ball): attack 47, defence 43, ball 32, and in grey 33, 27, 25.
-  `signatureV2` keeps the teams apart (41 and 52) but the ball stays at 20 (old engine 18): mark it when it matters. In `cinematic3d` the navy defence disappears on the navy lane (12): hooks and
+- **On a phone only `tacticalPro` passes everything** (sheet 11, the tactical picture at 360 px; our own limits: 18 for shirts, 25 for the ball): attack 43, defence 44, ball 32; in grey the teams still pass (28 and 26), the ball does not (20).
+  `signatureV2` keeps the teams apart (37 and 48) but the ball stays at 20 (old engine 15): mark it when it matters. In `cinematic3d` the navy defence disappears on the navy lane (15): hooks and
   finishes only. At 40 % brightness no look reaches 25 for the ball.
 - **Hands are busier** (jerk 148 to 235) and **not nearer to the ball** (90th percentile 19 to 23 cm). Shots and layups are still the whole-body motion of V3.3
   (MOTION_V2.md, section 4), only hands, ball and landing are new.
@@ -93,8 +93,8 @@ Limits, so that nobody reads more into the numbers than they say:
   drawn for such a camera (`Arena.tsx`).
 - **The letters of the hall compete with words.** Boards, baseline and emblem carry text exactly where titles and labels stand in 9:16 (sheet type, chapter and player; the third chapter of the
   before/after video). Put the word in front of the crowd or of quiet wood, or lay a `shade` under it (EDIT.md). The old hall had no letters at all.
-- **The smart camera pays for its size.** The rule of the last zone reel keeps the ball in the frame 98 % of the time, the smart camera 88 %: its detail shots look at a
-  screen and leave the ball outside (hammer 84 %, Spain 88 % of the shot). The shot before and after must say where the ball is.
+- **The smart camera pays for its size.** The rule of the last zone reel keeps the ball in the frame 98 % of the time, the smart camera 90 %: its detail shots look at a
+  screen and leave the ball outside (mean of three shots: hammer 72 %, Spain 83 %). The shot before and after must say where the ball is.
 - **Its plan is a draft.** The check only knows the faults it was taught: an earlier version put the scorer of the Spain play half behind a defender and passed. A person has to look at every
   automatic shot.
 - **Rendering is not cheaper.** A moving frame costs about a tenth more (1.25 against 1.13 s). The start is heavier, because every play is a world to load: 31 single pictures from five plays
