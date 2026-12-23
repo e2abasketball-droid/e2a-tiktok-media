@@ -35,9 +35,9 @@ export const REST: NetResponse = {bulgeZ: 0, bulgeR: 0, hold: 0, pull: [0, 0], a
 /** throw of the hem (m at 6 m/s), its rhythm (Hz), how fast it dies (1/s), drag on the way through */
 export const FINISH: Record<NetFinish, {whip: number; hz: number; dec: number; drag: number}> = {
   clean: {whip: 0.150, hz: 2.3, dec: 4.6, drag: 0.10},
-  bank: {whip: 0.130, hz: 2.1, dec: 4.8, drag: 0.09},
-  layup: {whip: 0.150, hz: 1.9, dec: 5.0, drag: 0.09},
-  rim: {whip: 0.120, hz: 1.9, dec: 5.0, drag: 0.08},
+  bank: {whip: 0.130, hz: 2.1, dec: 4.0, drag: 0.09},
+  layup: {whip: 0.150, hz: 1.9, dec: 4.6, drag: 0.09},
+  rim: {whip: 0.120, hz: 1.9, dec: 4.0, drag: 0.08},
   dunk: {whip: 0.230, hz: 2.6, dec: 4.2, drag: 0.17},
 };
 const TAU = 2 * Math.PI;

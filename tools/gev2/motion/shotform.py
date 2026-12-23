@@ -40,9 +40,9 @@ ARMS = ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thum
 # set: ball centre from the shooting shoulder (towards the ring, up; metres at scale 1), push: frames of the extension, stop: frames the ball rests at the
 # set point, back: how far the hand is bent back there (degrees from upright), leave: guide hand off, hold: follow-through, turn: heading of the chest
 STYLES = {
-    'pocket': dict(set=(0.20, 0.38), push=9, stop=0, back=60, leave=3, hold=38, turn=18, out=0.02),
-    'corner': dict(set=(0.18, 0.43), push=10, stop=2, back=64, leave=4, hold=36, turn=22, out=0.03),
-    'high': dict(set=(0.13, 0.51), push=8, stop=6, back=68, leave=4, hold=32, turn=14, out=0.04),
+    'pocket': dict(set=(0.20, 0.38), push=9, stop=0, back=68, leave=3, hold=38, turn=18, out=0.02),
+    'corner': dict(set=(0.18, 0.43), push=10, stop=2, back=72, leave=4, hold=36, turn=22, out=0.03),
+    'high': dict(set=(0.13, 0.51), push=8, stop=6, back=76, leave=4, hold=32, turn=14, out=0.04),
 }
 
 
@@ -143,7 +143,7 @@ def shape(A, play, e, style=None):
     r0 = REST[f'hand.{side}']
     qh1 = align(np.broadcast_to(r0[0], (n, 3)), np.broadcast_to(r0[1], (n, 3)), ax + 0.10 * lat * -1, nn)
     grip = (np.array(rig.fingers[side]['palm']) - np.array(rig.fingers[side]['W'])) * sc
-    inb = smooth01((f - a) / 16)                                                               # 0 = the hand of the file, 1 = this form
+    inb = smooth01((f - a) / 22)                                                               # 0 = the hand of the file, 1 = this form
     cur = palm_of(rig, qc, P, sc, side)
     c0, D = unit(cur - A.ball.pos), np.linalg.norm(cur - A.ball.pos, axis=1)
     c1 = -nn

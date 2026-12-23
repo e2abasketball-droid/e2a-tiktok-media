@@ -12,7 +12,7 @@ LOOPS, ROWS, LENGTH, R_TOP, R_NECK, R_BOTTOM, NECK, HOOP, BALL_R, CORD = 12, 6, 
 TAU = 2 * math.pi
 REST = {'bulgeZ': 0.0, 'bulgeR': 0.0, 'hold': 0.0, 'pull': [0.0, 0.0], 'after': -1.0, 'whip': 0.0, 'hz': 2.0, 'dec': 5.0, 'swing': [0.0, 0.0], 'stretch': 0.0, 'rim': [0.0, 0.0, 0.0]}
 # throw of the hem (m at 6 m/s), its rhythm (Hz), how fast it dies (1/s), drag on the way through (share of the length)
-FINISH = {'clean': (0.150, 2.3, 4.6, 0.10), 'bank': (0.130, 2.1, 4.8, 0.09), 'layup': (0.150, 1.9, 5.0, 0.09), 'rim': (0.120, 1.9, 5.0, 0.08), 'dunk': (0.230, 2.6, 4.2, 0.17)}
+FINISH = {'clean': (0.150, 2.3, 4.6, 0.10), 'bank': (0.130, 2.1, 4.0, 0.09), 'layup': (0.150, 1.9, 4.6, 0.09), 'rim': (0.120, 1.9, 4.0, 0.08), 'dunk': (0.230, 2.6, 4.2, 0.17)}
 
 
 def clamp(x, a, b):
