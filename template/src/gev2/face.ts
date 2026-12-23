@@ -65,6 +65,9 @@ export const eyeMaterial = (U: EyeU) => {
       { vec3 bulge = (vEx * t.x + vEy * t.y) / max(length(vEx), 1e-6); clearcoatNormal = normalize(clearcoatNormal + 0.115 * bulge * dome); }                              // the cornea is a second, smaller ball
       `);
     f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n      material.clearcoat *= wet * mix(0.30, 1.0, smoothstep(0.2, 2.2, under));');
+    f = rep(f, '#include <opaque_fragment>', `{ vec3 lit = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) / max(diffuseColor.rgb, vec3(0.05)), nE = normalize(normal + 0.115 * (vEx * t.x + vEy * t.y) / max(length(vEx), 1e-6) * dome);
+        float c = dot(nE, normalize(normalize(vViewPosition) + normalize(vec3(-0.42, 0.40, 0.82)))); outgoingLight += lit * wet * (0.55 * smoothstep(0.9915, 0.9962, c) + 0.05 * smoothstep(0.93, 0.99, c)); }                           // one soft window of light on the cornea, as bright as the light he stands in
+      #include <opaque_fragment>`);
     sh.fragmentShader = f;
   });
 };

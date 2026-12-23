@@ -52,6 +52,7 @@ for (const h of J.heads) {
   const a = new H.Athlete(await load(`${f}${h.lod ?? ''}.glb`), rig, rig.bones.map((b) => b.name), {glb: `${f}${h.lod ?? ''}.glb`, kind: 'a4', frontU: 0.25}, {kit: H.KITS.navy, num: '7', skin: 0, hair: 0, character: c}, await load(`${f}_extras.glb`)), L = [];
   if (h.face) a.look(h.face);
   const M = []; a.obj.updateMatrixWorld(true); a.obj.traverse((m) => { if (m.isMesh && m.visible && m.material.colorWrite !== false && (J.keep ?? ['E2A_Body', 'E2A_Eyes', 'E2A_Hair', 'E2A_Headband', 'E2A_Glasses']).some((k) => m.name.startsWith(k)) && !m.name.includes('Lens')) M.push(m); });
+  M.sort((x, y) => Number(x.material.transparent) - Number(y.material.transparent));
   for (const m of M) {
     const g = m.geometry, n = sources.length, mat = m.material, s = new T.Scene(), sun = new T.DirectionalLight();
     m.receiveShadow = true; sun.castShadow = true;
@@ -70,7 +71,7 @@ for (const h of J.heads) {
     for (const k of ['map', 'normalMap', 'aoMap', 'roughnessMap']) if (mat[k]) uni[k] = {tex: mat[k].tag ?? '?'};
     if (mat.name === 'E2A_skin') uni.map = {tex: `tex/skin_${c.skin}.jpg`};
     if (mat.name === 'E2A_eye') uni.uSkinMap = {tex: `tex/skin_${c.skin}.jpg`};
-    L.push({name: m.name, prog: prog.get(key), attr, index: put('index', new Uint32Array(g.index.array)), count: g.index.count, inst: g.isInstancedBufferGeometry ? g.instanceCount : 0, uni, a2c: !!mat.alphaToCoverage, double: mat.side === T.DoubleSide});
+    L.push({name: m.name, prog: prog.get(key), attr, index: put('index', new Uint32Array(g.index.array)), count: g.index.count, inst: g.isInstancedBufferGeometry ? g.instanceCount : 0, uni, a2c: !!mat.alphaToCoverage, blend: !!mat.transparent, double: mat.side === T.DoubleSide});
   }
   res.push(L);
 }

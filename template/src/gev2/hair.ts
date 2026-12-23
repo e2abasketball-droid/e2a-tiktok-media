@@ -12,17 +12,17 @@ import type {Shader} from './shader';
 type Field = 'coil' | 'curl' | 'wave' | 'stub' | 'row';
 /** metres of the 2.10 m rig. top / side = length on the crown and round the ears; fade = where one becomes the other (metres below the crown); rise = distance from the hairline until the hair has its length;
  *  thin = share of the hairs that is left at the very bottom of a fade; layers = shells when the head fills the picture */
-export type CutLook = {field: Field; top: number; side: number; fade: [number, number]; rise: number; thin: number; layers: number; size?: number; /** the volume mesh of the GLB stays (knot of the bun, twists, flat top) */ mesh?: boolean};
+export type CutLook = {field: Field; top: number; side: number; fade: [number, number]; rise: number; thin: number; layers: number; size?: number; /** flat top: height over the crown and half width */ box?: [number, number]; /** the volume mesh of the GLB stays (knot of the bun, twists) */ mesh?: boolean};
 export const CUTS = {
   afro: {field: 'coil', top: 0.044, side: 0.026, fade: [0.070, 0.150], rise: 0.024, thin: 0.6, layers: 22, size: 1},
-  curls: {field: 'curl', top: 0.026, side: 0.0035, fade: [0.060, 0.112], rise: 0.013, thin: 0.35, layers: 18, size: 1},
+  curls: {field: 'curl', top: 0.026, side: 0.0035, fade: [0.058, 0.120], rise: 0.013, thin: 0.42, layers: 18, size: 1},
   crop: {field: 'wave', top: 0.017, side: 0.0040, fade: [0.052, 0.108], rise: 0.012, thin: 0.45, layers: 14, size: 1},
   buzz: {field: 'stub', top: 0.0042, side: 0.0026, fade: [0.050, 0.120], rise: 0.006, thin: 0.55, layers: 6},
-  fade: {field: 'coil', top: 0.0085, side: 0.0014, fade: [0.052, 0.092], rise: 0.009, thin: 0.18, layers: 9, size: 1.7},
+  fade: {field: 'coil', top: 0.0085, side: 0.0014, fade: [0.050, 0.108], rise: 0.009, thin: 0.18, layers: 9, size: 1.7},
   cornrows: {field: 'row', top: 0.0095, side: 0.0060, fade: [0.060, 0.130], rise: 0.008, thin: 0.7, layers: 10},
   bun: {field: 'wave', top: 0.0085, side: 0.0060, fade: [0.050, 0.120], rise: 0.010, thin: 0.6, layers: 9, size: 0.8, mesh: true},
-  twists: {field: 'coil', top: 0.0060, side: 0.0014, fade: [0.052, 0.092], rise: 0.008, thin: 0.18, layers: 7, size: 1.8, mesh: true},
-  hightop: {field: 'coil', top: 0.0080, side: 0.0012, fade: [0.050, 0.085], rise: 0.008, thin: 0.15, layers: 8, size: 1.7, mesh: true},
+  twists: {field: 'coil', top: 0.0060, side: 0.0014, fade: [0.050, 0.108], rise: 0.008, thin: 0.18, layers: 7, size: 1.8, mesh: true},
+  hightop: {field: 'coil', top: 0.070, side: 0.0012, fade: [0.040, 0.084], rise: 0.012, thin: 0.15, layers: 26, size: 1.1, box: [0.040, 0.084]},
   shaved: null,
 } satisfies Record<string, CutLook | null>;
 export type CutName = keyof typeof CUTS;
@@ -33,7 +33,7 @@ export const BEARDS = {
   goatee: {len: 0.0056, k: 0.95, shape: 1}, chinstrap: {len: 0.0038, k: 0.92, shape: 2}, moustache: {len: 0.0042, k: 0.95, shape: 3},
 } satisfies Record<string, {len: number; k: number; shape: number} | null>;
 export type BeardName = keyof typeof BEARDS;
-const BROW = 0.0022;
+const BROW = 0.0014, LIPS = [0.9031, 0.5168];
 
 // ---------------------------------------------------------------- where hair may grow
 type Mask = {n: number; px: Uint8ClampedArray; tex: THREE.DataTexture | null};
@@ -164,62 +164,72 @@ const FIELDS: Record<Field, string> = {
     float n1 = (e2aN3(q * 72.0 * uSize) - 0.5) * e2aSee(72.0 * uSize), n2 = (e2aN3(q * 205.0 * uSize + 3.1) - 0.5) * e2aSee(205.0 * uSize), n3 = (e2aN3(q * 610.0 + 7.7) - 0.5) * e2aSee(610.0);
     tip = 0.70 + 0.55 * n1 + 0.62 * n2 + 0.55 * n3; tone = 1.0 + 0.5 * n3;`,
   curl: `
-    vec3 w = q * 58.0 * uSize + 1.5 * vec3(e2aN3(q * 45.0), e2aN3(q * 45.0 + 11.3), e2aN3(q * 45.0 + 23.7));
-    float v = e2aN3(w), r = 1.0 - abs(2.0 * v - 1.0), s1 = e2aSee(150.0 * uSize), s3 = e2aSee(520.0);      // r = 1 on the middle line of a lock, the strands run along it
-    float hair = sin(v * 58.0 + 5.0 * e2aN3(q * 120.0)) * s3, n3 = (e2aN3(q * 560.0 + 7.7) - 0.5) * s3;
-    tip = mix(0.72, 0.34 + 0.72 * smoothstep(0.30, 0.96, r), s1) + 0.085 * hair + 0.34 * n3; tone = 1.0 + 0.16 * hair + 0.4 * n3;`,
+    vec3 w = q * 74.0 * uSize + 1.6 * vec3(e2aN3(q * 52.0), e2aN3(q * 52.0 + 11.3), e2aN3(q * 52.0 + 23.7));
+    float v = e2aN3(w), r = 1.0 - abs(2.0 * v - 1.0), s1 = e2aSee(150.0 * uSize), s3 = e2aSee(520.0), n1 = (e2aN3(q * 40.0 + 1.7) - 0.5);      // r = 1 on the middle line of a lock, the strands run along it
+    float hair = sin(v * 74.0 + 5.0 * e2aN3(q * 120.0)) * s3, n3 = (e2aN3(q * 560.0 + 7.7) - 0.5) * s3;
+    tip = mix(0.70, 0.42 + 0.56 * smoothstep(0.22, 0.98, r), s1) + 0.42 * n1 + 0.10 * hair + 0.40 * n3; tone = 1.0 + 0.24 * hair + 0.5 * n3;`,
   wave: `
-    float a = atan(vRoot.x, vRoot.y - uCrown + 0.105) * 0.095, z = vRoot.z - 0.9 * h * vLen;                 // hair combed along the head: what lies here has its root farther back
-    a += 0.0032 * sin(z * 165.0 + 9.0 * e2aN2(vec2(a * 60.0, 3.0)));
-    float lock = (e2aN2(vec2(a * 135.0 * uSize, z * 26.0)) - 0.5) * e2aSee(135.0), sub = (e2aN2(vec2(a * 380.0 + 9.0, z * 44.0)) - 0.5) * e2aSee(380.0), hair = (e2aN2(vec2(a * 1150.0, z * 95.0)) - 0.5) * e2aSee(1150.0);
-    tip = 0.70 + 0.62 * lock + 0.46 * sub + 0.42 * hair; tone = 1.0 + 0.55 * hair + 0.35 * sub;`,
+    vec3 o = vRoot - vec3(0.0, uCrown - 0.098, 0.030);                                                       // combed from the forehead over the crown to the nape; the poles of the pattern lie over the ears, where the hair is short
+    float a = asin(clamp(o.x / 0.086, -0.96, 0.96)) * 0.084, z = atan(o.y + 0.02, o.z) * 0.100 - 0.9 * h * vLen;
+    a += 0.16 * z + 0.0021 * sin(z * 118.0 + 7.0 * e2aN2(vec2(a * 46.0, 3.0)));
+    float lock = (e2aN2(vec2(a * 125.0 * uSize, z * 21.0)) - 0.5) * e2aSee(125.0), sub = (e2aN2(vec2(a * 360.0 + 9.0, z * 36.0)) - 0.5) * e2aSee(360.0), hair = (e2aN2(vec2(a * 1100.0, z * 80.0)) - 0.5) * e2aSee(1100.0);
+    tip = 0.70 + 0.52 * lock + 0.46 * sub + 0.42 * hair; tone = 1.0 + 0.55 * hair + 0.35 * sub;`,
   stub: `
-    float n3 = (e2aN3(vRoot * 860.0 + 7.7) - 0.5) * e2aSee(860.0), n2 = (e2aN3(vRoot * 230.0 + 3.1) - 0.5) * e2aSee(230.0);
-    tip = 0.62 + 1.25 * n3 + 0.30 * n2; tone = 1.0 + 0.45 * n3;`,
+    float n3 = grain, n2 = (e2aN3(vRoot * 230.0 + 3.1) - 0.5) * e2aSee(230.0);
+    tip = 0.70 + 0.80 * n3 + 0.36 * n2; tone = 1.0 + 0.95 * n3 + 0.45 * n2;`,
   row: `
-    float a = atan(vRoot.x, max(vRoot.y - uCrown + 0.133, 0.004)) / 0.235, row = abs(fract(a + 0.5) - 0.5) * 2.0, up = 1.0 - row * row, s3 = e2aSee(620.0);
+    float a = atan(vRoot.x, max(vRoot.y - uCrown + 0.133, 0.004)) / 0.235, row = abs(fract(a + 0.5) - 0.5) * 2.0, crest = 1.0 - row * row, s3 = e2aSee(620.0);
     float w = cos(vRoot.z * 739.2 + sign(fract(a + 0.5) - 0.5) * row * 2.2), n3 = (e2aN3(vec3(a * 60.0, vRoot.yz * 330.0)) - 0.5) * s3;      // three strands over each other, one turn in 8.5 mm
-    tip = (0.12 + 0.88 * smoothstep(0.10, 0.62, up)) * (0.86 + 0.14 * w * e2aSee(240.0)) + 0.25 * n3; tone = 0.92 + 0.16 * w * e2aSee(240.0) + 0.5 * n3;`,
+    tip = (0.12 + 0.88 * smoothstep(0.10, 0.62, crest)) * (0.86 + 0.14 * w * e2aSee(240.0)) + 0.25 * n3; tone = 0.92 + 0.16 * w * e2aSee(240.0) + 0.5 * n3;`,
 };
 type HairU = {uMask: {value: THREE.Texture}; uShells: {value: number}; uSize: {value: number}; uCrown: {value: number}; uK: {value: THREE.Vector4}; uShape: {value: number}; uMouth: {value: number}; uFill: {value: number}; uBounce: {value: THREE.Color}};
 /** face = beard and brows (green and blue of the map) instead of the scalp */
-const material = (field: Field, face: boolean, ink: string, U: HairU) => {
-  const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(ink), roughness: face ? 0.78 : 0.62, metalness: 0, specularIntensity: face ? 0.35 : 0.55, alphaToCoverage: true});
+const material = (field: Field, face: boolean, ink: string, U: HairU, under = false) => {
+  const soft = face || under;                                   // laid over the skin with real transparency (short hair, edges), or cut out of the shells (volume)
+  const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(ink), roughness: face ? 0.78 : 0.62, metalness: 0, specularIntensity: soft ? 0.30 : 0.55, alphaToCoverage: !soft, transparent: soft, depthWrite: !soft, polygonOffset: soft, polygonOffsetFactor: -1, polygonOffsetUnits: -2});
   m.name = 'E2A_hairshell';
-  return patch(m, `hairShell|${field}|${face ? 1 : 0}`, (sh: Shader) => {
+  return patch(m, `hairShell|${field}|${face ? 1 : under ? 2 : 0}`, (sh: Shader) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'uniform float uShells; attribute float aLen; varying vec3 vRoot; varying vec3 vNb; varying vec2 vUvH; varying float vH; varying float vLen;\n'
       + rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
-      vH = 1.0 - float(gl_InstanceID) / uShells; vRoot = position; vNb = normal; vUvH = uv; vLen = aLen;      // the longest hair first: what lies under it fails the depth test
-      transformed += normal * aLen * vH;`);
+      vH = ${face ? '(float(gl_InstanceID) + 0.6) / uShells' : '1.0 - float(gl_InstanceID) / uShells'}; vRoot = position; vNb = normal; vUvH = uv; vLen = aLen;      // volume: the longest hair first, what lies under it fails the depth test; beards are laid on from the skin outwards
+      transformed += normal * ${under ? '0.0005' : 'aLen * vH'};`);
     let f = `varying vec3 vRoot; varying vec3 vNb; varying vec2 vUvH; varying float vH; varying float vLen;
       uniform sampler2D uMask; uniform float uShells; uniform float uSize; uniform float uCrown; uniform vec4 uK; uniform float uShape; uniform float uMouth; uniform float uFill; uniform vec3 uBounce;
       float e2aFw;
       float e2aSee(float freq) { return 1.0 - smoothstep(0.28, 0.80, e2aFw * freq); }      // a detail goes before it is smaller than a pixel: nothing flickers from far
-    ` + NOISE + HEIGHT + sh.fragmentShader;
+    ` + NOISE + `
+      // share of the skin that is covered (0..1) -> hairs from close, their average as soon as one hair is smaller than a pixel: a fade is a fade at every distance
+      float e2aHairs(vec3 p, float share) {
+        share = clamp(share * (1.0 + 0.55 * (e2aN3(p * 430.0) - 0.5) * e2aSee(430.0)), 0.0, 1.0);
+        float g = clamp((e2aN3(p * 1150.0 + 5.3) - 0.5) * 1.75 + 0.5, 0.0, 1.0);
+        return mix(share, smoothstep(g - 0.2, g + 0.2, share), 0.8 * e2aSee(1150.0)); }
+    ` + HEIGHT + sh.fragmentShader;
     f = rep(f, '#include <map_fragment>', `
       e2aFw = max(length(dFdx(vRoot)), length(dFdy(vRoot)));
       float tip = 1.0, tone = 1.0, h = vH;
       { vec3 q = vRoot + vNb * (h * vLen);
-        vec3 M = texture2D(uMask, vUvH).rgb; float edge = (e2aN3(vRoot * 420.0) - 0.5) * e2aSee(420.0) + 0.6 * (e2aN3(vRoot * 160.0) - 0.5) * e2aSee(160.0), on;
+        vec3 M = texture2D(uMask, vUvH).rgb; float grain = (e2aN3(vRoot * 640.0) - 0.5) * e2aSee(640.0), edge = (e2aN3(vRoot * 260.0) - 0.5) * e2aSee(260.0), on;
         ${face ? `
         float x = abs(vRoot.x), low = smoothstep(0.004, -0.004, vRoot.y - uMouth - 0.055), g = M.g;
-        if (uShape > 2.5) g *= max(smoothstep(-0.004, 0.004, vRoot.y - uMouth), 0.7 * smoothstep(0.016, 0.011, x));          // moustache and a tuft under the lip
-        else if (uShape > 1.5) g *= max(smoothstep(0.004, -0.004, vRoot.y - (uMouth - 0.030 + 0.050 * smoothstep(0.120, 0.030, vRoot.z))), smoothstep(0.025, 0.018, x) * step(vRoot.y, uMouth));      // chin strap
-        else if (uShape > 0.5) g *= smoothstep(0.041, 0.034, x);                                                                // goatee
-        on = max(g * low * uK.x * 1.9, M.b * (1.0 - low) * 1.7);
-        if (on < 0.05) discard;
-        on = smoothstep(0.30, 0.62, on + 0.95 * edge);` : `
-        float up = smoothstep(uK.y, uK.z, vRoot.y);                                                                            // 0 at the bottom of the fade, 1 on top
-        on = smoothstep(0.03, 0.30, M.r);
+        float oval = smoothstep(1.10, 0.90, length(vec2(x / 0.036, (vRoot.y - uMouth + 0.013) / 0.041)) + 0.10 * edge) * smoothstep(0.080, 0.105, vRoot.z);
+        if (uShape > 2.5) g *= max(smoothstep(-0.003, 0.003, vRoot.y - uMouth - 0.20 * (0.018 - x)) * smoothstep(0.036, 0.029, x), 0.7 * smoothstep(0.014, 0.009, x)) * smoothstep(0.080, 0.105, vRoot.z);          // moustache and a tuft under the lip
+        else if (uShape > 1.5) g *= max(smoothstep(0.004, -0.004, vRoot.y - (uMouth - 0.030 + 0.050 * smoothstep(0.120, 0.030, vRoot.z)) + 0.005 * edge), 0.9 * oval * smoothstep(0.004, -0.002, vRoot.y - uMouth));      // chin strap
+        else if (uShape > 0.5) g *= oval;                                                                                      // goatee
+        on = low > 0.5 ? smoothstep(0.03, 0.85, g + 0.22 * edge) * uK.x : 0.78 * smoothstep(0.10, 0.80, M.b + 0.15 * edge);
         if (on < 0.02) discard;
-        on = smoothstep(0.36, 0.64, on * mix(uK.x + 0.22, 1.0, up) + 0.95 * edge);`}
+        on = e2aHairs(vRoot, on);` : `
+        float up = smoothstep(uK.y, mix(uK.y, uK.z, 0.5), vRoot.y);                                                                            // 0 at the bottom of the fade, 1 on top
+        on = smoothstep(0.02, 0.34, M.r + 0.10 * edge) * mix(uK.x, 1.0, up);
         if (on < 0.02) discard;
-        ${FIELDS[field]}
-        float soft = max(0.10, 0.9 * fwidth(tip));
-        diffuseColor.a = on * smoothstep(-0.5 * soft, 0.5 * soft, tip - h + 0.5 / uShells);
-        if (diffuseColor.a < 0.06) discard;
-        diffuseColor.rgb *= tone * mix(0.34, 1.12, smoothstep(0.05, 1.0, h / max(tip, 0.25)));                                 // the light does not reach the roots
+        ${under ? 'on = 0.96 * e2aHairs(vRoot, on);' : 'on = smoothstep(-0.12, 0.12, on - 0.74 - 0.30 * grain - 0.20 * edge);'}`}
+        if (on < 0.02) discard;
+        ${FIELDS[field]}${face ? `
+        if (low < 0.5) { float s = (e2aN2(vec2(vRoot.y * 1250.0 - x * 420.0, x * 170.0)) - 0.5) * e2aSee(1250.0); tip = 0.72 + 1.1 * s; tone = 1.0 + 0.7 * s; }      // brows: short hairs that lie outwards and a little up` : ''}
+        ${under ? 'diffuseColor.a = on; h = 0.45; diffuseColor.rgb *= tone * 0.62;' : `float soft = max(0.10, 0.9 * fwidth(tip));
+        diffuseColor.a = ${face ? '(1.0 - pow(1.0 - 0.995 * on, 1.0 / max(1.0, clamp(tip, 0.3, 1.0) * uShells)))' : 'on'} * smoothstep(-0.5 * soft, 0.5 * soft, tip - h + 0.5 / uShells);
+        diffuseColor.rgb *= tone * mix(${face ? '0.55' : '0.34'}, 1.10, smoothstep(0.05, 1.0, h / max(tip, 0.25))) * mix(${face ? '0.70' : '0.42'}, 1.22, smoothstep(0.30, 1.02, tip));      // the light does not reach the roots nor the gaps between the locks`}
+        if (diffuseColor.a < ${soft ? '0.01' : '0.06'}) discard;
       }`);
     f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       normal = e2aHeight(normal, -vViewPosition, clamp(tip, 0.0, 1.3) * vLen * 0.55);`);
@@ -236,8 +246,14 @@ export type HairOpts = {cut?: CutLook | null; beard?: BeardName; ink: string; /*
 export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMesh[] => {
   if (!mask) return [];
   const M = mask, made: THREE.SkinnedMesh[] = [], host = body.parent!, P = body.geometry.attributes.position;
-  let crown = 0;
-  for (let i = 0; i < P.count; i++) crown = Math.max(crown, P.getY(i));
+  const UV = body.geometry.attributes.uv, MP = body.geometry.morphAttributes.position ?? [], D = body.morphTargetDictionary ?? {}, use = Object.entries(o.morph).filter(([k, w]) => w && D[k] !== undefined).map(([k, w]) => [MP[D[k]], w] as const);
+  let crown = 0, mouth = 0, near = 1;
+  for (let i = 0; i < P.count; i++) {                           // crown and line of the mouth of THIS face (every body has the same UV layout)
+    if (P.getY(i) < 1.75) continue;
+    const y = use.reduce((q, [a, w]) => q + w * a.getY(i), P.getY(i)), d = Math.hypot(UV.getX(i) - LIPS[0], UV.getY(i) - LIPS[1]);
+    crown = Math.max(crown, y);
+    if (d < near) { near = d; mouth = y; }
+  }
   const hang = (g: THREE.BufferGeometry, m: THREE.Material) => { const s = new THREE.SkinnedMesh(g, m); s.bind(body.skeleton, body.bindMatrix); s.frustumCulled = false; s.position.copy(body.position); s.quaternion.copy(body.quaternion); s.scale.copy(body.scale); host.add(s); made.push(s); return s; };
   const shells = (V: Vtx[], T: number[], len: number[], mat: THREE.Material, U: HairU, most: number) => {
     const g = geometryOf(V, T, len) as THREE.InstancedBufferGeometry, s = hang(g, mat), c = V.reduce((a, v) => a.add(v.p), new THREE.Vector3()).multiplyScalar(1 / V.length), p = new THREE.Vector3(), bone = body.skeleton.bones.findIndex((b) => b.name === 'head'), X = new THREE.Matrix4(), long = Math.max(...len);
@@ -256,7 +272,7 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
     };
     return s;
   };
-  const uni = (tex: THREE.Texture): HairU => ({uMask: {value: tex}, uShells: {value: 1}, uSize: {value: 1}, uCrown: {value: crown}, uK: {value: new THREE.Vector4()}, uShape: {value: 0}, uMouth: {value: crown - 0.193}, ...o.fill});
+  const uni = (tex: THREE.Texture): HairU => ({uMask: {value: tex}, uShells: {value: 1}, uSize: {value: 1}, uCrown: {value: crown}, uK: {value: new THREE.Vector4()}, uShape: {value: 0}, uMouth: {value: mouth}, ...o.fill});
   if (o.cut) {
     const C = o.cut, {V, T, out, tex} = roots(body, o.morph, M, 0, false), U = uni(tex), bn = new THREE.Vector3(0, 1, -0.13).normalize(), bc = new THREE.Vector3(0, crown - 0.0755, 0.035);
     const len = V.map((v) => {
@@ -264,12 +280,14 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
       for (const q of out) d = Math.min(d, q.distanceToSquared(v.p));
       d = Math.sqrt(d);
       let L = (C.side + (C.top - C.side) * ss(crown - C.fade[1], crown - C.fade[0], v.p.y)) * (0.12 + 0.88 * ss(-0.002, C.rise, d));
+      if (C.box) L = Math.min(L, Math.max(0.0012, (crown + C.box[0] - v.p.y) / Math.max(0.05, v.n.y)), Math.max(0.0012, (C.box[1] - Math.hypot(v.p.x, v.p.z - 0.03)) / Math.max(0.05, Math.hypot(v.n.x, v.n.z))));
       if (o.headband) L = Math.min(L, 0.0015 + 0.10 * Math.max(0, v.p.clone().sub(bc).dot(bn) - 0.021));             // the band holds the hair down, above it the volume comes back
       return Math.max(0.0009, L);
     });
     U.uSize.value = C.size ?? 1;
     U.uK.value.set(C.thin, crown - C.fade[1] - 0.012, crown - C.fade[0], 0);
     shells(V, T, len, material(C.field, false, o.ink, U), U, C.layers);
+    hang(geometryOf(V, T, len, 0), material('stub', false, o.ink, U, true)).name = 'E2A_HairUnder';                              // the hair on the skin: soft hairline, fades and nape
     const cap = hang(geometryOf(V, T, len, 0.6), new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}));      // only for the shadow map
     cap.name = 'E2A_HairShadow';
     cap.castShadow = true;

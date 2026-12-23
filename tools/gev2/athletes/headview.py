@@ -82,7 +82,7 @@ class GL:
             if loc < 0: continue
             x = np.fromfile(f'{d}/{f}', np.float32); b = C.c_uint(); g.glGenBuffers(1, C.byref(b)); g.glBindBuffer(0x8892, b); g.glBufferData(0x8892, C.c_ssize_t(x.nbytes), x.ctypes.data_as(C.c_void_p), 0x88E4); g.glVertexAttribPointer(loc, k, 0x1406, 0, 0, None); g.glEnableVertexAttribArray(loc)
         x = np.fromfile(f'{d}/{m["index"]}', np.uint32); b = C.c_uint(); g.glGenBuffers(1, C.byref(b)); g.glBindBuffer(0x8893, b); g.glBufferData(0x8893, C.c_ssize_t(x.nbytes), x.ctypes.data_as(C.c_void_p), 0x88E4)
-        (g.glEnable if m['a2c'] else g.glDisable)(0x809E); (g.glDisable if m['double'] else g.glEnable)(0x0B44)
+        (g.glEnable if m['a2c'] else g.glDisable)(0x809E); (g.glDisable if m['double'] else g.glEnable)(0x0B44); (g.glEnable if m['blend'] else g.glDisable)(0x0BE2); (g.glEnable if m['blend'] else g.glDisable)(0x8037); g.glDepthMask(0 if m['blend'] else 1); g.glBlendFuncSeparate(0x0302, 0x0303, 1, 0x0303); g.glPolygonOffset(C.c_float(-1), C.c_float(-2))
         g.glDrawElementsInstanced(4, len(x), 0x1405, None, max(1, m['inst']))
 
     def read(s):
