@@ -25,7 +25,10 @@ export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg
   /** false = a set without a basket (portraits) */
   basket?: boolean;
   /** V3: `pro` = the stand of a professional portable basket: lettering, plates, bolts, gas spring, lamps in the glass (ball/stand.ts) */
-  hoop?: 'pro'};
+  hoop?: 'pro';
+  /** full court (E2A Learn presses, opt-in): a second basket at the far endline (play y = 28), the first one turned half a turn round the centre spot.
+   *  Its net hangs still (the physics of the ball knows only the basket at y = 0); the shot clock shows the same time */
+  farBasket?: boolean};
 export const ARENAS = {
   proArena: {kind: 'bowl', bg: '#070C1A', crowd: 0.86, seat: '#14264D', step: '#1A2238', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.6, boards: true, truss: true, house: true},
   darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05, roof: 0.35, roofColor: '#BFD2FF', house: true},
@@ -346,6 +349,7 @@ export class Arena {
   /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
   private ceiling: THREE.Object3D[] = [];
   private hoop!: Basket;
+  private farHoop?: Basket;
   private quiet = {value: new THREE.Vector3(0, 0, 1)};
   /** staff and benches stand next to the players: they keep more of their own colour than the stands (grey skin looks dead) */
   private quietCrew = {value: new THREE.Vector3(0, 0, 1)};
@@ -413,11 +417,29 @@ export class Arena {
   // -------------------------------------------------------------- basket
   /** stanchion, board, ring, net and shot clock: ball/basket.ts */
   private basket(c: ArenaCfg) {
-    this.hoop = new Basket(this.group, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value, pro: c.hoop === 'pro'});
+    const look = {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value, pro: c.hoop === 'pro'};
+    this.hoop = new Basket(this.group, (g, m, p, o) => this.add(g, m, p, o), look);
+    if (c.farBasket) {
+      // (x, y) -> (-x, 28 - y): a turn, not a mirror, so every face keeps its side. three.js: rotate pi round the vertical, then 28 m along -z
+      const far = new THREE.Group();
+      far.rotation.y = Math.PI;
+      far.position.set(0, 0, -28);
+      this.group.add(far);
+      const addFar = (g: THREE.BufferGeometry, m: THREE.Material, p?: THREE.Vector3, o: {reflect?: boolean; shadow?: boolean} = {}) => {
+        const x = new THREE.Mesh(g, m);
+        if (p) x.position.copy(p);
+        if (o.reflect) x.layers.enable(1);
+        x.castShadow = !!o.shadow;
+        far.add(x);
+        return x;
+      };
+      this.farHoop = new Basket(far, addFar, look);
+      this.farHoop.setNet(0, null, []);
+    }
   }
   /** net and iron at play time t, driven by the ball and its events (src/gev2/ball/net.ts) */
   setNet(t: number, ball: [number, number, number] | null, events: BallEvent[]) { this.hoop.setNet(t, ball, events); }
-  setClock(s: string) { this.hoop.setClock(s); }
+  setClock(s: string) { this.hoop.setClock(s); this.farHoop?.setClock(s); }
 
   // -------------------------------------------------------------- bowl with a seated crowd
   private bowl(c: ArenaCfg, density: number) {
@@ -706,6 +728,10 @@ export class Arena {
     board([7.6, -2.75], [1.35, -2.75], c.kind === 'hall' ? 'E2A BASKETBALL' : 'MORE THAN A GAME');   // the baseline lettering already says E2A BASKETBALL
     board([-10.15, -0.6], [-10.15, 28.5]);
     board([10.15, 28.5], [10.15, -0.6]);
+    if (c.farBasket) {      // full court: the same two boards behind the far endline, turned with the far basket ((x, y) -> (-x, 28 - y)); the inbounder (y ~ 28.75) keeps 2 m of floor
+      board([1.35, 30.75], [7.6, 30.75], 'E2A SPORTS');
+      board([-7.6, 30.75], [-1.35, 30.75], c.kind === 'hall' ? 'E2A BASKETBALL' : 'MORE THAN A GAME');
+    }
   }
 
   // -------------------------------------------------------------- studio / lab / hall

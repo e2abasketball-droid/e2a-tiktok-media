@@ -1,6 +1,6 @@
 {
- "pass": 119,
- "total": 119,
+ "pass": 138,
+ "total": 138,
  "checks": [
   {
    "play": "e2al12-rot",
@@ -64,13 +64,13 @@
   },
   {
    "play": "e2al12-rot",
-   "check": "pressure on the ball at 17.9s (O2)",
+   "check": "pressure on the ball at 17.4s (O2)",
    "pass": true,
    "info": "1.06 m"
   },
   {
    "play": "e2al12-rot",
-   "check": "someone at the rim at 17.9s",
+   "check": "someone at the rim at 17.4s",
    "pass": true,
    "info": "0.59 m"
   },
@@ -162,7 +162,7 @@
    "play": "e2al12-c6-rev",
    "check": "pressure on the ball at 4.1s (O5)",
    "pass": true,
-   "info": "1.04 m"
+   "info": "0.91 m"
   },
   {
    "play": "e2al12-c6-rev",
@@ -450,13 +450,13 @@
    "play": "e2al12-c6-deny",
    "check": "drop+0.3: X1 dropped between the ball and the high post",
    "pass": true,
-   "info": "1.02 m"
+   "info": "1.22 m"
   },
   {
    "play": "e2al12-c6-shot",
    "check": "p_hp_c+0.8: X1 turns and pressures the high post",
    "pass": true,
-   "info": "X1 0.85 m"
+   "info": "X1 0.91 m"
   },
   {
    "play": "e2al12-c6-shot",
@@ -468,7 +468,7 @@
    "play": "e2al12-c6-base",
    "check": "p_hp_c+0.8: X1 turns and pressures the high post",
    "pass": true,
-   "info": "X1 1.04 m"
+   "info": "X1 1.00 m"
   },
   {
    "play": "e2al12-c6-base",
@@ -480,25 +480,139 @@
    "play": "e2al12-c6-drive",
    "check": "p_hp_c+0.8: X1 turns and pressures the high post",
    "pass": true,
-   "info": "X1 1.10 m"
+   "info": "X1 0.88 m"
   },
   {
    "play": "e2al12-c6-drive",
    "check": "p_hp_c+0.8: the lows stay home (both inside 3.3 m of the rim)",
    "pass": true,
-   "info": "1.78 / 1.77 m"
+   "info": "1.78 / 1.78 m"
   },
   {
    "play": "e2al12-c6-rev",
    "check": "p_hp_c+0.8: X1 turns and pressures the high post",
    "pass": true,
-   "info": "X1 1.04 m"
+   "info": "X1 0.91 m"
   },
   {
    "play": "e2al12-c6-rev",
    "check": "p_hp_c+0.8: the lows stay home (both inside 3.3 m of the rim)",
    "pass": true,
    "info": "1.78 / 1.78 m"
+  },
+  {
+   "play": "e2al12-c6-shot",
+   "check": "p_hp_c+0.0: X1 closed the passing line (within 1.0 m of the receiver on the catch)",
+   "pass": true,
+   "info": "0.85 m"
+  },
+  {
+   "play": "e2al12-c6-shot",
+   "check": "p_hp_c+0.6: X1 pressures between the high post and the rim",
+   "pass": true,
+   "info": "X1 along 0.82 off 0.18"
+  },
+  {
+   "play": "e2al12-c6-shot",
+   "check": "p_hp_c+0.6: both wings ready to help (within 3.0 m of the ball)",
+   "pass": true,
+   "info": "2.34 / 2.64 m"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "p_hp_c+0.0: X1 closed the passing line (within 1.0 m of the receiver on the catch)",
+   "pass": true,
+   "info": "0.85 m"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "p_hp_c+0.6: X1 pressures between the high post and the rim",
+   "pass": true,
+   "info": "X1 along 0.87 off 0.13"
+  },
+  {
+   "play": "e2al12-c6-base",
+   "check": "p_hp_c+0.6: both wings ready to help (within 3.0 m of the ball)",
+   "pass": true,
+   "info": "2.34 / 2.64 m"
+  },
+  {
+   "play": "e2al12-c6-drive",
+   "check": "p_hp_c+0.0: X1 closed the passing line (within 1.0 m of the receiver on the catch)",
+   "pass": true,
+   "info": "0.85 m"
+  },
+  {
+   "play": "e2al12-c6-drive",
+   "check": "p_hp_c+0.6: X1 pressures between the high post and the rim",
+   "pass": true,
+   "info": "X1 along 0.82 off 0.18"
+  },
+  {
+   "play": "e2al12-c6-drive",
+   "check": "p_hp_c+0.6: both wings ready to help (within 3.0 m of the ball)",
+   "pass": true,
+   "info": "2.34 / 2.64 m"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "p_hp_c+0.0: X1 closed the passing line (within 1.0 m of the receiver on the catch)",
+   "pass": true,
+   "info": "0.85 m"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "p_hp_c+0.6: X1 pressures between the high post and the rim",
+   "pass": true,
+   "info": "X1 along 0.82 off 0.18"
+  },
+  {
+   "play": "e2al12-c6-rev",
+   "check": "p_hp_c+0.6: both wings ready to help (within 3.0 m of the ball)",
+   "pass": true,
+   "info": "2.34 / 2.64 m"
+  },
+  {
+   "play": "e2al12-c6-drive",
+   "check": "wall+0.0: advantage: the wing X3 jumps and stops the ball",
+   "pass": true,
+   "info": "0.79 m"
+  },
+  {
+   "play": "e2al12-c6-drive",
+   "check": "wall+0.0: the lows stay home",
+   "pass": true,
+   "info": "1.44 / 1.75 m"
+  },
+  {
+   "play": "e2al12-c6-drive",
+   "check": "p_out_c+0.9: X-out: X1 closes out the kick-out (X3's man)",
+   "pass": true,
+   "info": "X1 0.75 m"
+  },
+  {
+   "play": "e2al12-c6-drive",
+   "check": "p_out_c+0.9: X3 dropped inside",
+   "pass": true,
+   "info": "X3 2.02 m from the rim"
+  },
+  {
+   "play": "e2al12-g2",
+   "check": "p_sc_c+0.9: X4 steps out to the short corner",
+   "pass": true,
+   "info": "X4 1.03 m"
+  },
+  {
+   "play": "e2al12-g2",
+   "check": "p_sc_c+0.9: X3 rotates to protect the rim",
+   "pass": true,
+   "info": "X3 1.58 m from the rim"
+  },
+  {
+   "play": "e2al12-g2",
+   "check": "p_sc_c+0.9: X5 stays with the corner shooter",
+   "pass": true,
+   "info": "1.13 m"
   },
   {
    "play": "e2al12-c6-base",
@@ -516,7 +630,7 @@
    "play": "e2al12-c6-step",
    "check": "step+0.6: variation: X4 steps up",
    "pass": true,
-   "info": "X4 0.95 m"
+   "info": "X4 1.25 m"
   },
   {
    "play": "e2al12-c6-step",

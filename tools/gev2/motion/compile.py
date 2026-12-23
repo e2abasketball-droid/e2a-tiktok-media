@@ -71,6 +71,7 @@ def full_windows(q, base):
             if kind == 'layup':              # the V3.3 run-up can miss a step (the hips sink to the floor): those frames stay with the mocap run
                 low = np.where(p.hips[a:f0, 2] < 0.8 * np.median(p.hips[:, 2]))[0]
                 a += int(low[-1]) + 3 if len(low) else 0
+                a = min(a, f0 - 8)           # a run-up that sinks right before the take-off must still keep the take-off in its own window (E2AL-013 trapsoft)
             out.append([max(0, a), min(n, f + 14), kind])
     return out
 
@@ -175,7 +176,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
             qc, hips, con = splice(qc, hips, con, q.v33, p33.hips, c33, a, b)
             tags[a:b] = [f'v33:{kind}'] * (b - a)
             if kind in ('layup', 'shot'):
-                f0 = min(n - 1, int(round(next(t0 for k, t0, _, _ in q.events if k == kind and a <= t0 * FPS < b) * FPS)))
+                f0 = min(n - 1, int(round(next((t0 for k, t0, _, _ in q.events if k == kind and a <= t0 * FPS < b), (a + b) / 2 / FPS) * FPS)))
             if kind == 'shot':                      # a jump shot goes off both feet
                 for s in 'LR':
                     con = BH.takeoff_foot(rig, qc, hips, con, q.sc, s, f0)
