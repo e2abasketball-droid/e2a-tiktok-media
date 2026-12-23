@@ -154,26 +154,26 @@ def shorts_trims(p, H, b, lod):
     for lp in boundary_loops(T, len(V)):
         z = V[lp][:, 2].mean()
         I = interior_dir(lp, T, V)
-        if z > 1.2:                                          # elastic waistband: 4.4 cm, 9 mm proud, closes over the jersey tuck
+        if z > 1.2:                                          # elastic waistband: 4.4 cm, 4 mm proud and flat with a small round edge (not a tube), closes over the jersey tuck
             c = V[lp].mean(0); R = V[lp] - c; R[:, 2] = 0; R /= np.linalg.norm(R, axis=1, keepdims=True)
             q = V[lp].copy()
             for _ in range(4):
                 q = 0.5 * q + 0.25 * (np.roll(q, 1, 0) + np.roll(q, -1, 0))
             V2 = V.copy(); V2[lp] = q
             down = np.tile([0, 0, -1.0], (len(lp), 1)); NR = N.copy(); NR[lp] = R
-            pr = [(-0.002, -0.004), (-0.0042, 0.0060), (0.0006, 0.0112), (0.0200, 0.0116), (0.0388, 0.0108), (0.0415, 0.0030)]
+            pr = [(-0.002, -0.004), (-0.0032, 0.0022), (-0.0016, 0.0038), (0.0014, 0.0042), (0.0376, 0.0040), (0.0402, 0.0033), (0.0414, 0.0008)]
             if lod == '1':
-                pr = [(-0.004, 0.002), (0.0, 0.011), (0.040, 0.011), (0.0415, 0.003)]
-            Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr)
+                pr = [(-0.004, 0.001), (0.0, 0.0042), (0.039, 0.0040), (0.0414, 0.0008)]
+            Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr, F=T)
             x = follow('x', 'E2A_trim_waist', p, rep, Q, Tq, UV, src)
             W = np.zeros_like(x.W); W[:, BI['hips']] = 1; x.W = W
             x.morph = {k: v * 0 for k, v in x.morph.items()}
             band.append(x)
         else:
             wd = 0.020
-            pr = [(wd, 0.0010), (wd - 0.0012, 0.0034), (wd * 0.5, 0.0040), (0.001, 0.0036), (-0.0014, 0.0004), (0.0005, -0.0022), (wd, -0.0030)]
+            pr = [(wd, 0.0006), (wd - 0.0012, 0.0020), (0.0016, 0.0024), (0.0002, 0.0018), (-0.0010, 0.0002), (0.0005, -0.0018), (wd, -0.0026)]
             if lod == '1':
-                pr = [(wd, 0.0008), (0.0, 0.0026), (0.001, -0.002)]
+                pr = [(wd, 0.0008), (0.0, 0.0022), (0.001, -0.002)]
             Q, Tq, UV, src = ribbon(lp, V, N, I, pr, F=T)
             out.append(follow('x', 'E2A_trim', p, rep, Q, Tq, UV, src))
     r = []
@@ -268,6 +268,8 @@ def socks(b, t, V, Nb, W, corr, lod):
         p0, p1 = an + d * (0.092 - an[2]), an + d * (0.292 - an[2])
         ids = region_ids(b, [8, 9, 255, 7], s_, 0.05, 0.40)
         res = limb_tube(V, b.F, ids, p0, p1, 7 if lod == '0' else 4, 18 if lod == '0' else 9, 0.0042, W)
+        P = res[0]; c = an + np.outer(P[:, 2] - an[2], d); k_ = 0.66 + 0.34 * smo((P[:, 2] - 0.112) / 0.034)      # below the collar it goes INTO the shoe, it does not bulge through the upper
+        P[:] = c + (P - c) * k_[:, None]
         out.append(limb_part('E2A_Sock.' + s_, 'E2A_sock', res))
     return [merge('E2A_Socks', 'E2A_sock', out)]
 
@@ -524,7 +526,12 @@ def eyes(b, V_all, faces, lod):
 
 
 # ------------------------------------------------------------------------------------------------ hair
-HAIR = {'buzz': None, 'fade': None, 'curls': dict(T=0.010, d=0.0165, z0=2.010, z1=0.008, e=0.024, p=0.8), 'afro': dict(T=0.031, d=0.0190, z0=1.990, z1=-0.018, e=0.055, p=0.75), 'twists': dict(T=0.0, n=120)}
+HAIR = {'buzz': None, 'fade': None, 'curls': dict(T=0.010, d=0.0165, z0=2.010, z1=0.008, e=0.024, p=0.8), 'afro': dict(T=0.031, d=0.0190, z0=1.990, z1=-0.018, e=0.055, p=0.75), 'twists': dict(T=0.0, n=120),
+        'shaved': None, 'cornrows': None,                      # painted only
+        # short straight crop: thin cap, flat tufts that lie forward; high top: low sides, flat box on top; bun: pulled back, knot behind the crown
+        'crop': dict(T=0.0055, d=0.0135, z0=2.004, z1=0.006, e=0.020, p=0.8, lean=(0, -0.9, 0.15), lift=1.35), 'hightop': dict(T=0.004, d=0.0170, z0=2.020, z1=0.010, e=0.020, p=0.8, box=0.040),
+        'bun': dict(T=0.0050, d=9.0, z0=2.000, z1=0.004, e=0.022, p=0.7, bun=((0.0, 0.034, 2.088), 0.031))}
+STYLES = ('twists', 'curls', 'afro', 'crop', 'hightop', 'bun')   # styles with volume
 
 
 def hair(style, b, ref, t, V, Nb, faces, lod):
@@ -547,6 +554,10 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
         prof_ = lambda q: np.clip((q + 0.001) / h['e'], 0, 1) ** h['p']                                    # rises from the scalp: no visor
         th = h['T'] * prof_(K)
         shell = P + N * (th - 0.0045 * (1 - smo(K / 0.010)))[:, None]
+        if 'box' in h:                                         # rises straight up to a flat top, slightly higher in front
+            top_ = V[used][:, 2].max(); k_ = smo((K - 0.004) / 0.020) * smo((RR[:, 2] - 2.028) / 0.026)
+            lid_ = top_ + h['box'] - 0.09 * (P[:, 1] - P[:, 1].mean())
+            shell[:, 2] += k_ * np.maximum(0, (lid_ - shell[:, 2]) * 0.86)
         mo = {nm: d[used] for nm, d in faces.items()}
         uvf = lambda q: np.stack([q[:, 0] + 0.6 * q[:, 1], q[:, 2] + 0.8 * q[:, 1]], 1) / 0.055
         PV, TV, NV, UVV = [shell], [T], [vnormals(shell, T)], [uvf(RR)]
@@ -558,7 +569,7 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
         Q = np.einsum('nk,nkj->nj', bc, shell[T[pick]]); KQ = np.einsum('nk,nk->n', bc, K[T[pick]])
         dmin = h['d'] if lod == '0' else h['d'] * 1.7
         ch = []
-        for i in range(len(Q)):
+        for i in range(len(Q) if dmin < 1 else 0):
             if KQ[i] > 0.001 and all(((Q[i] - Q[j]) ** 2).sum() > dmin ** 2 for j in ch):
                 ch.append(i)
         ns = 5 if lod == '0' else 4
@@ -568,7 +579,9 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
             f, w = T[pick[i]], bc[i]
             n = w @ Ns[f] + rng.normal(0, 0.16, 3); n /= np.linalg.norm(n)
             g = smo(KQ[i] / (h['e'] * 0.8))
-            r = dmin * (0.70 + 0.22 * rng.random()) * (0.55 + 0.45 * g); hgt = r * (0.75 + 0.55 * rng.random()) * (0.35 + 0.65 * g)
+            r = dmin * (0.70 + 0.22 * rng.random()) * (0.55 + 0.45 * g); hgt = r * (0.75 + 0.55 * rng.random()) * (0.35 + 0.65 * g) * h.get('lift', 1.0)
+            if 'lean' in h:
+                n = n + np.array(h['lean']) * (0.8 + 0.4 * rng.random()); n /= np.linalg.norm(n)
             x = np.cross(n, [0.3, 0.9, 0.1]); x /= np.linalg.norm(x); y = np.cross(n, x); a0 = rng.random() * 6.28
             pts, nn = [], []
             for rr, hh, cz in ((1.0, -0.25, 0.0), (0.72, 0.68, 0.7)):
@@ -585,6 +598,18 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
             PV.append(pts); NV.append(np.array(nn)); TV.append(np.array(t_)); UVV.append(uvf(pts - (Q[i] - w @ RR[f])) + rng.random(2)); o += len(pts)
             for nm, d in mo.items():
                 mo2[nm].append(np.repeat((w @ d[f])[None], len(pts), 0))
+        if 'bun' in h:
+            c_, r_ = np.array(h['bun'][0]) + (V[used][:, :].max(0) - RR.max(0)) * [0, 1, 1], h['bun'][1]; nu, nv = (14, 9) if lod == '0' else (8, 6)
+            a = np.repeat(np.linspace(0, np.pi, nv), nu); q = np.tile(np.arange(nu) * 2 * np.pi / nu, nv)
+            d_ = np.stack([np.sin(a) * np.cos(q), np.sin(a) * np.sin(q), np.cos(a)], 1); wv = 1 + 0.05 * np.sin(5 * q + 4 * a)
+            pts = c_ + d_ * (r_ * wv)[:, None] * [1.0, 0.9, 0.92]; t_ = []
+            for i in range(nv - 1):
+                for j in range(nu):
+                    j2 = (j + 1) % nu; t_ += [(o + i * nu + j, o + (i + 1) * nu + j, o + (i + 1) * nu + j2), (o + i * nu + j, o + (i + 1) * nu + j2, o + i * nu + j2)]
+            PV.append(pts); NV.append(d_); TV.append(np.array(t_)); UVV.append(np.stack([q / 0.9, a / 0.45], 1)); o += len(pts)
+            top_ = RR[:, 2] > 2.06
+            for nm, d in mo.items():
+                mo2[nm].append(np.repeat(d[top_].mean(0)[None], len(pts), 0))
         P, T, UV = np.concatenate(PV), np.concatenate(TV), np.concatenate(UVV)
         part = Part('E2A_Hair', 'E2A_hair', P, T, UV, W1(len(P)), {nm: np.concatenate(v) for nm, v in mo2.items()})
         part.N = np.concatenate(NV)
@@ -660,7 +685,7 @@ def clip_tris(T, n, s):
     return np.array(out), S
 
 
-def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off):
+def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off, bump=None):
     """compression sleeve: the skin itself, a few mm out, same weights and correctives, so it fits in every pose;
     `cuts` = scalar fields, the piece ends in a clean line where one of them is 0"""
     F = b.F[mask[b.F].all(1)]
@@ -672,34 +697,109 @@ def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off):
     o = np.full(len(keep), off)
     for lp in boundary_loops(T, len(keep)):
         o[lp] = 0.0006                                         # the edge closes on the skin
+    if bump is not None:                                       # padding: extra thickness per skin vertex
+        o = o + S @ bump[used]
     P = S @ V[used] + (S @ Nb[used]) * o[:, None]
     C = {k: S @ d[used] for k, d in corr.items()}
     return Part(name, 'E2A_accessory', P, T, np.tile([0.5 / 14, 0.0], (len(P), 1)), S @ W[used], {k: d for k, d in C.items() if np.abs(d).max() > 2e-4}, optional=True)
 
 
+BAND = dict(n=(0, 0.13, 1.0), c=(0, -0.035, 2.0225), half=0.019)
+
+
+def headband(b, ref, V, faces):
+    dz = b.J['head____head'] - ref.J['head____head']
+    n = np.array(BAND['n']); n = n / np.linalg.norm(n); c = np.array(BAND['c']) + dz
+    H = np.zeros((NBODY, 27)); H[:, BI['head']] = 1
+    return limb_part('E2A_Headband', 'E2A_accessory', limb_tube(V, b.F, region_ids(b, [0]), c - n * BAND['half'], c + n * BAND['half'], 5, 28, 0.0050, H, faces), True), n, c
+
+
+def under_band(p, b, ref, V, faces):
+    """morph `band` of a hair volume: the band holds the hair down (it bulges above and below), nothing comes through"""
+    hb, n, c = headband(b, ref, V, faces)
+    x = np.array([1.0, 0, 0]); y = np.cross(n, x)
+    pol = lambda P: ((P - c) @ n, np.arctan2((P - c) @ y, (P - c) @ x), np.hypot((P - c) @ y, (P - c) @ x))
+    h, a, r = pol(p.V); d_ = np.cos(a)[:, None] * x + np.sin(a)[:, None] * y
+    bt = BVHTree.FromPolygons([Vector(q) for q in hb.V.tolist()], hb.T.tolist()); E = BAND['half'] - 0.003
+    lim = np.full(len(r), 1.0)                                 # radius of the band itself at this height and angle (never a mean: the temple is not round)
+    for i in np.where(h < BAND['half'] + 0.020)[0]:
+        for hh in (np.clip(h[i], -E, E), np.clip(h[i] - 0.004, -E, E), np.clip(h[i] + 0.004, -E, E)):
+            q = bt.ray_cast(Vector(c + n * hh), Vector(d_[i]), 0.2)
+            if q[0] is not None:
+                lim[i] = min(lim[i], q[3] - 0.0065)
+    w = 1 - smo((h - BAND['half'] - 0.005) / 0.014)            # in and below the band everything lies flat, above it the volume comes back
+    d = np.minimum(0, lim - r) * w
+    p.morph['band'] = d_ * d[:, None]
+    return p
+
+
+def glasses(b, ref, V, faces, V_all=None):
+    """protective sports glasses: two wrap-round frames with clear lenses, bridge, arms and an elastic strap round the head"""
+    dz = b.J['head____head'] - ref.J['head____head']
+    scz = 1.0
+    PF, TF, PL, TL = [], [], [], []
+
+    def tube(line, a, h_, closed):
+        """flat tube along a line: a = half thickness (outwards), h_ = half height"""
+        L = np.asarray(line, float); m = len(L); o = sum(len(q) for q in PF)
+        t = (np.roll(L, -1, 0) - np.roll(L, 1, 0)) if closed else np.gradient(L, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True)
+        fr = np.array([0, -1.0, 0]) + np.array([1.0, 0, 0]) * np.sign(L[:, :1]) * np.clip((np.abs(L[:, :1]) - 0.03) / 0.05, 0, 1); fr -= (fr * t).sum(1, keepdims=True) * t; fr /= np.linalg.norm(fr, axis=1, keepdims=True)
+        sd = np.cross(t, fr)
+        PF.append(np.concatenate([L + fr * i * a + sd * j * h_ for i, j in ((-1, -1), (1, -0.8), (1, 0.8), (-1, 1))]))
+        for i in range(m if closed else m - 1):
+            for k in range(4):
+                p0, p1 = o + k * m + i, o + k * m + (i + 1) % m; q0, q1 = o + ((k + 1) % 4) * m + i, o + ((k + 1) % 4) * m + (i + 1) % m
+                TF.extend([(p0, p1, q1), (p0, q1, q0)])
+    yf = lambda x: -0.1775 + 5.4 * x ** 2
+    for sg in (1, -1):
+        a = np.arange(26) * 2 * np.pi / 26; ce, se = np.cos(a), np.sin(a)
+        X = sg * (0.0345 + 0.0275 * np.sign(ce) * np.abs(ce) ** 0.72); Z = 1.9765 + 0.0195 * np.sign(se) * np.abs(se) ** 0.72 - 0.004 * (np.abs(X) - 0.034) / 0.027 * (se < 0)
+        ring = np.stack([X, yf(X), Z], 1) + dz
+        tube(ring, 0.0022, 0.0021, True)
+        o = sum(len(q) for q in PL); mid = np.array([sg * 0.0345, yf(0.0345), 1.9765]) + dz
+        PL.append(np.vstack([ring, mid])); TL += [(o + i, o + (i + 1) % 26, o + 26) if sg > 0 else (o + (i + 1) % 26, o + i, o + 26) for i in range(26)]
+        tube(np.array([[sg * 0.0615, yf(0.0615) + 0.001, 1.979], [sg * 0.0705, -0.142, 1.981], [sg * 0.0765, -0.120, 1.985], [sg * 0.0815, -0.095, 1.990]]) + dz, 0.0016, 0.0050, False)
+    tube(np.array([[x, yf(x) - 0.0006, 1.9815 + 0.002 * (1 - (x / 0.0085) ** 2)] for x in (-0.0085, -0.004, 0, 0.004, 0.0085)]) + dz, 0.0020, 0.0024, False)
+    H = np.zeros((NBODY, 27)); H[:, BI['head']] = 1
+    n = np.array([0, -0.25, 1.0]); n /= np.linalg.norm(n); c = np.array([0, -0.05, 2.002]) + dz
+    P, T, UV, W, mo = limb_tube(V, b.F, region_ids(b, [0]), c - n * 0.0065, c + n * 0.0065, 3, 28, 0.0038, H, faces)
+    T = T[P[T].mean(1)[:, 1] > -0.108 + dz[1]]
+    P1, T1 = np.concatenate(PF), np.array(TF); P2, T2 = np.concatenate(PL), np.array(TL)
+    # rigid on the face: every face recipe moves the frame as one piece
+    near = (np.abs(V[:, 2] - 1.985 - dz[2]) < 0.035) & (V[:, 1] < -0.12 + dz[1]) & (b.reg[:NBODY] == 0)
+    mf = {k: np.repeat(d[near].mean(0)[None], len(P1), 0) for k, d in faces.items()}; ml = {k: np.repeat(d[near].mean(0)[None], len(P2), 0) for k, d in faces.items()}
+    h1 = np.eye(27)[np.full(len(P1), BI['head'])]; h2 = np.eye(27)[np.full(len(P2), BI['head'])]
+    fr = Part('x', 'E2A_frame', P1, T1, np.zeros((len(P1), 2)), h1, mf); st = Part('x', 'E2A_frame', P, T, UV * 0, W / W.sum(1, keepdims=True), {k: v for k, v in mo.items()})
+    g = merge('E2A_Glasses', 'E2A_frame', [fr, st]); g.optional = True
+    le = Part('E2A_GlassesLens', 'E2A_lens', P2, T2, np.zeros((len(P2), 2)), h2, ml, optional=True)
+    return [g.compact(), le]
+
+
 def extras(prof, b, ref, t, V, Nb, W, corr, faces):
     J = b.J; out = []
-    dz = b.J['head____head'] - ref.J['head____head']
-    n = np.array([0, 0.13, 1.0]); n /= np.linalg.norm(n); c = np.array([0, -0.035, 2.0225]) + dz
-    ids = region_ids(b, [0])
-    H = np.zeros_like(W); H[:, BI['head']] = 1
-    out.append(limb_part('E2A_Headband', 'E2A_accessory', limb_tube(V, b.F, ids, c - n * 0.019, c + n * 0.019, 5, 28, 0.0050, H, faces), True))
+    out.append(headband(b, ref, V, faces)[0])
+    out += glasses(b, ref, V, faces)
     for s_ in 'LR':
         w, e = J[f'wrist.{s_}____head'], J[f'lowerarm01.{s_}____head']; d = (e - w) / np.linalg.norm(e - w)
         ids = region_ids(b, [5, 6, 4], s_)
-        out.append(limb_part(f'E2A_Wristband_{s_}', 'E2A_accessory', limb_tube(V, b.F, ids, w + d * 0.028, w + d * 0.098, 5, 16, 0.0050, W), True))
-    w, e, sh = J['wrist.R____head'], J['lowerarm01.R____head'], J['upperarm01.R____head']
+        out.append(limb_part(f'E2A_Wristband_{s_}', 'E2A_accessory', limb_tube(V, b.F, ids, w + d * 0.028, w + d * 0.098, 5, 16, 0.0050, W, {k: v for k, v in corr.items() if k.endswith('.' + s_) and k.split('.')[0] in ('grip', 'open', 'flick', 'fist')}), True))
     fr = lambda a, c: ((V - a) @ (c - a)) / ((c - a) @ (c - a))
-    r = b.reg[:NBODY]; right = V[:, 0] < 0
-    out.append(skin_layer('E2A_ArmSleeve_R', b, V, Nb, W, corr, right & np.isin(r, [4, 5, 255]) & (V[:, 2] > 0.9) & (fr(w, e) > -0.15) & (fr(e, sh) < 0.70),
-                          [fr(w, e) - 0.10, 0.46 - fr(e, sh)], 0.0030))
-    k, hp, an = J['lowerleg01.L____head'], J['upperleg01.L____head'], J['foot.L____head']
-    out.append(skin_layer('E2A_KneeSleeve_L', b, V, Nb, W, corr, ~right & np.isin(r, [7, 8, 255]) & (V[:, 2] < 0.9) & (fr(k, an) < 0.45) & (fr(k, hp) < 0.45),
-                          [0.24 - fr(k, an), 0.24 - fr(k, hp)], 0.0034))
-    for st in ('twists', 'curls', 'afro'):
+    r = b.reg[:NBODY]
+    for s_ in 'LR':
+        mine = (V[:, 0] > 0) if s_ == 'L' else (V[:, 0] < 0)
+        w, e, sh = J[f'wrist.{s_}____head'], J[f'lowerarm01.{s_}____head'], J[f'upperarm01.{s_}____head']
+        out.append(skin_layer(f'E2A_ArmSleeve_{s_}', b, V, Nb, W, corr, mine & np.isin(r, [4, 5, 255]) & (V[:, 2] > 0.9) & (fr(w, e) > -0.15) & (fr(e, sh) < 0.70), [fr(w, e) - 0.10, 0.46 - fr(e, sh)], 0.0030))
+        k, hp, an = J[f'lowerleg01.{s_}____head'], J[f'upperleg01.{s_}____head'], J[f'foot.{s_}____head']
+        leg = mine & np.isin(r, [7, 8, 255]) & (V[:, 2] < 0.9) & (fr(k, an) < 0.45) & (fr(k, hp) < 0.45)
+        out.append(skin_layer(f'E2A_KneeSleeve_{s_}', b, V, Nb, W, corr, leg, [0.24 - fr(k, an), 0.24 - fr(k, hp)], 0.0034))
+        # padded knee: a cushion of three ribs over the kneecap
+        q = V - k; q = q - np.outer(q @ (hp - k), hp - k) / ((hp - k) @ (hp - k)); a_ = np.arctan2(np.abs(q[:, 0]), -q[:, 1]); h_ = (V[:, 2] - k[2] - 0.012) / 0.072
+        cush = smo((1 - np.abs(h_) ** 3 - (a_ / 1.05) ** 4) / 0.35) * (0.0105 + 0.0022 * np.cos(h_ * 3 * np.pi))
+        out.append(skin_layer(f'E2A_KneePad_{s_}', b, V, Nb, W, corr, leg, [0.21 - fr(k, an), 0.20 - fr(k, hp)], 0.0036, cush))
+    for st in STYLES:
         if st != DEFAULT[prof]['hair']:
             p = hair(st, b, ref, t, V, Nb, faces, '0')[0]
-            p.name = 'E2A_HairAlt_' + st; p.optional = True; out.append(p)
+            p.name = 'E2A_HairAlt_' + st; p.optional = True; out.append(under_band(p, b, ref, V, faces))
     for p in out:
         p.color = np.ones(len(p.V))
     return out

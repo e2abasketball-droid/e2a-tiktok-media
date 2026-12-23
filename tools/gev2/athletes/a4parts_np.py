@@ -10,9 +10,13 @@ DEFAULT = {
     'pivot': dict(char='c5', face='f2', tone=4, hair='afro', beard='goatee'),
 }
 CHAR6 = dict(char='c6', face='f5', tone=2, hair='curls', beard='none')
+# second half of the squad (painted scalp, beard and brows; the engine mixes the face recipes, see cast.ts). ink = hair colour, freckles 0..1
+MORE = [dict(char='c7', face='f4', tone=2, hair='crop', beard='full', ink='#3A281B', brow='eyebrow001'), dict(char='c8', face='f1', tone=6, hair='shaved', beard='full', brow='eyebrow010'),
+        dict(char='c9', face='f3', tone=4, hair='cornrows', beard='chinstrap', brow='eyebrow006'), dict(char='c10', face='f5', tone=1, hair='crop', beard='none', ink='#8A6238', brow='eyebrow002', freckles=0.8),
+        dict(char='c11', face='f5', tone=3, hair='bun', beard='moustache', ink='#17100C', brow='eyebrow009'), dict(char='c12', face='f2', tone=5, hair='hightop', beard='stubble', brow='eyebrow004')]
 
 
-CHARS = list(DEFAULT.values()) + [CHAR6]
+CHARS = list(DEFAULT.values()) + [CHAR6] + MORE
 
 
 HL = np.array([(-0.40, 2.058), (-0.150, 2.056), (-0.128, 2.050), (-0.117, 2.040), (-0.107, 2.010), (-0.096, 1.997), (-0.080, 1.990), (-0.072, 1.958), (-0.058, 1.958), (-0.054, 1.986), (-0.038, 2.006), (-0.018, 2.000),

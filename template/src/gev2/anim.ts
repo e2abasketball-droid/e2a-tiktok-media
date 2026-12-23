@@ -13,7 +13,7 @@ export const RIGS: Record<string, RigDesc> = {'e2a-off-v32': offRig as unknown a
 
 type Rle = [number, string | null][];
 export type PlayerTrack = {id: string; team: 'O' | 'X'; rig: string; sc: number; q: Int16Array; hips: Float32Array; feet: Float32Array;
-  morphNames: string[]; morph: Float32Array; cloth: Float32Array; tags?: Rle};
+  morphNames: string[]; morph: Float32Array; cloth: Float32Array; tags?: Rle; /** weights / 255 of the hand shapes (CONTRACTS.md 1b) */ hands?: Record<string, Uint8Array>};
 export type Anim = {play: string; engine: string; fps: number; n: number; duration: number; bones: string[]; players: Record<string, PlayerTrack>;
   ball: {pos: Float32Array; holder: Rle; flight: Rle; state?: Rle; spin?: Float32Array}; extra?: Record<string, unknown>};
 
@@ -31,7 +31,8 @@ export const parseAnim = (d: any): Anim => {
   for (const [id, p] of Object.entries(d.players as Record<string, any>)) {
     const mn = (p.morphNames ?? []) as string[];
     players[id] = {id, team: p.team, rig: p.rig, sc: p.sc, q: new Int16Array(bytes(p.q)), hips: f32(p.hips, d.n * 3), feet: f32(p.feet, d.n * 8), morphNames: mn,
-      morph: f32(p.morph, mn.length * d.n), cloth: f32(p.cloth, d.n * 12), tags: p.tags};
+      morph: f32(p.morph, mn.length * d.n), cloth: f32(p.cloth, d.n * 12), tags: p.tags,
+      hands: p.hands ? Object.fromEntries(Object.entries(p.hands as Record<string, string>).map(([k, v]) => [k, new Uint8Array(bytes(v))])) : undefined};
   }
   return {play: d.play, engine: d.engine, fps: d.fps, n: d.n, duration: d.duration, bones: d.bones, players,
     ball: {pos: f32(d.ball.pos, d.n * 3), holder: d.ball.holder, flight: d.ball.flight, state: d.ball.state, spin: d.ball.spin ? f32(d.ball.spin, 0) : undefined}, extra: d.extra};

@@ -71,7 +71,7 @@ def gltf(ch, kit='white'):
             img.append(p)
         return img.index(p)
     col = {'E2A_trim': K['trim'], 'E2A_trim_waist': K['shorts'], 'E2A_sock': K['sock'], 'E2A_shoe_lining': K['lining'], 'E2A_shoe_tongue': K['shoe'], 'E2A_shoe_lace': K['lace'], 'E2A_sole_mid': K['mid'], 'E2A_sole': K['sole'],
-           'E2A_hair': HAIRCOL[ch['tone']], 'E2A_accessory': K['trim'], 'E2A_shoe': '#FFFFFF', 'E2A_eye': '#FFFFFF', 'E2A_skin': '#FFFFFF', 'E2A_jersey': '#FFFFFF', 'E2A_shorts': '#FFFFFF'}
+           'E2A_hair': HAIRCOL[ch['tone']], 'E2A_accessory': K['trim'], 'E2A_frame': '#15171C', 'E2A_lens': '#DDE6F0', 'E2A_shoe': '#FFFFFF', 'E2A_eye': '#FFFFFF', 'E2A_skin': '#FFFFFF', 'E2A_jersey': '#FFFFFF', 'E2A_shorts': '#FFFFFF'}
     maps = {'E2A_skin': (f'skin_{ch["char"]}.jpg', 'skin_normal.jpg', 'skin_orm.jpg'), 'E2A_jersey': (f'jersey_{kit}.jpg', 'jersey_normal.jpg', 'jersey_orm.jpg'), 'E2A_shorts': (f'shorts_{kit}.jpg', 'shorts_normal.jpg', 'shorts_orm.jpg'),
             'E2A_shoe': (f'shoe_{kit}.jpg', 'shoe_normal.jpg', None), 'E2A_eye': ('eye.jpg', None, None), 'E2A_hair': (None, 'curl_normal.jpg', None), 'E2A_sock': (None, 'rib_normal.jpg', None), 'E2A_trim': (None, 'rib_normal.jpg', None),
             'E2A_trim_waist': (None, 'rib_normal.jpg', None), 'E2A_accessory': (None, 'rib_normal.jpg', None)}
@@ -105,6 +105,8 @@ def gltf(ch, kit='white'):
             m['extensions'] = ex
         if n in ('E2A_jersey', 'E2A_shorts', 'E2A_shoe_tongue', 'E2A_shoe_lace', 'E2A_hair', 'E2A_shoe_lining'):
             m['doubleSided'] = True
+        if n == 'E2A_lens':
+            m['alphaMode'] = 'BLEND'; m['pbrMetallicRoughness']['baseColorFactor'][3] = 0.16; m['pbrMetallicRoughness']['roughnessFactor'] = 0.06
         out.append(m)
     return out, img
 
@@ -115,7 +117,8 @@ MESHES = {  # mesh: (material, what it is)
     'E2A_Jersey': ('E2A_jersey', 'numbers and colours: jersey canvas'), 'E2A_JerseyTrim': ('E2A_trim', 'neck and arm-hole piping'), 'E2A_Shorts': ('E2A_shorts', ''), 'E2A_ShortsTrim': ('E2A_trim', 'hem piping'),
     'E2A_Waistband': ('E2A_trim_waist', 'elastic waistband'), 'E2A_Socks': ('E2A_sock', 'ribbed crew socks'), 'E2A_Shoes': ('E2A_shoe', 'upper'), 'E2A_ShoeLining': ('E2A_shoe_lining', ''), 'E2A_ShoeTongue': ('E2A_shoe_tongue', ''),
     'E2A_ShoeLaces': ('E2A_shoe_lace', ''), 'E2A_Midsole': ('E2A_sole_mid', ''), 'E2A_Outsole': ('E2A_sole', ''),
-    'E2A_Headband': ('E2A_accessory', 'optional'), 'E2A_Wristband_L': ('E2A_accessory', 'optional'), 'E2A_Wristband_R': ('E2A_accessory', 'optional'), 'E2A_ArmSleeve_R': ('E2A_accessory', 'optional'), 'E2A_KneeSleeve_L': ('E2A_accessory', 'optional')}
+    'E2A_Headband': ('E2A_accessory', 'optional; set the morph `band` of the hair to 1'), **{f'E2A_{n}_{s}': ('E2A_accessory', 'optional') for n in ('Wristband', 'ArmSleeve', 'KneeSleeve', 'KneePad') for s in 'LR'},
+    'E2A_Glasses': ('E2A_frame', 'optional, with E2A_GlassesLens'), 'E2A_GlassesLens': ('E2A_lens', 'transparent, casts no shadow'), **{'E2A_HairAlt_' + h: ('E2A_hair', 'optional, instead of E2A_Hair') for h in ('twists', 'curls', 'afro', 'crop', 'hightop', 'bun')}}
 JERSEY_UV = {  # metres on the cloth, measured on the pattern of the reference body
     'circumference_m': 1.1581, 'height_m': 0.7661, 'front_centre_u': 0.25, 'back_centre_u': 0.75, 'v': '0 = top of the strap, 1 = hem edge (inside the shorts)',
     'canvas_px': [2048, 1024], 'px_per_m': [1768.5, 1336.7], 'drape_x': 0.885, 'text_y_scale': 0.669, 'note': 'on a 2:1 canvas draw text with ctx.scale(1, 0.669): 0.756 for the pixel aspect x 0.885 because the draped cloth is 11.5 % narrower than the pattern; font size in px = height_m * 1336.7 / 0.669 / cap height ratio (Anton 0.73)',
@@ -161,7 +164,10 @@ def spec():
          'conventions': {'colorTextures': 'sRGB', 'dataTextures': 'linear (normal, orm)', 'flipY': False, 'normalMap': 'tangent space, green = up in the image (glTF). GLTFLoader sets normalScale (s, s) or (s, -s) itself; for hand-made materials without tangents use (s, -s)', 'orm': 'R = ambient occlusion, G = roughness', 'vertexColors': 'COLOR_0 = baked ambient occlusion of the assembled athlete (grey), multiply'},
          'profiles': {p: {'glb': f'a4_{p}.glb', 'lod1': f'a4_{p}_lod1.glb', 'extras': f'a4_{p}_extras.glb', 'rig': f'a4-{p}.rig.json', 'defaultCharacter': c['char']} for p, c in AP.DEFAULT.items()},
          'characters': {c['char']: {k: v for k, v in c.items() if k != 'char'} for c in AP.CHARS}, 'skinTones': {str(k): v for k, v in TONES.items()}, 'hairColour': {str(k): v for k, v in HAIRCOL.items()}, 'kits': KITS,
+         'morphs': {'hands (E2A_Body, .L and .R)': ['grip', 'open', 'flick', 'fist'], 'correctives': ['knee', 'elbow', 'hip', 'shoulder', 'trunk'], 'faces (body, eyes, hair)': ['face.f1', 'face.f2', 'face.f3', 'face.f4', 'face.f5'], 'hair': ['band']},
          'meshes': {k: {'material': m, **({'note': t} if t else {})} for k, (m, t) in MESHES.items()}, 'materials': mats, 'jerseyUV': JERSEY_UV, 'shortsUV': SHORTS_UV}
+    mats['E2A_frame'] = {'three': 'MeshPhysicalMaterial', 'color': '#15171C', 'roughness': 0.42, 'clearcoat': 0.3}
+    mats['E2A_lens'] = {'three': 'MeshPhysicalMaterial', 'color': '#E8EEF6', 'roughness': 0.08, 'transparent': True, 'opacity': 0.14, 'depthWrite': False, 'side': 'DoubleSide'}
     fn = os.path.join(OUTDIR, 'materials.json'); json.dump(d, open(fn, 'w'), indent=1); print(fn, os.path.getsize(fn))
 
 

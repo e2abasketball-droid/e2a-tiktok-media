@@ -5,7 +5,7 @@ import type {Play} from '../tactical/play.ts';
 import {camera3At} from '../t3d/camera3d.ts';
 import type {Cam3, CamKey3} from '../t3d/camera3d.ts';
 import type {Anim, RigDesc} from './anim';
-import {ballAt, flightAt, hipsAt, P3, poseOf} from './anim';
+import {ballAt, flightAt, hipsAt, P3, poseOf, RIGS} from './anim';
 import {Athlete, BODY} from './Athlete';
 import type {AthleteLook, AthleteModel} from './Athlete';
 import {Arena, ARENAS} from './Arena';
@@ -18,6 +18,7 @@ import type {FxItem} from './fx';
 import {FxLayer} from './fx';
 import type {CastName, Character} from './cast';
 import {CHARACTERS} from './cast';
+import {handsAt} from './hands';
 import {kitOf} from './kits';
 import {buildEnv, buildLights, lightOf} from './lights';
 import type {LightPreset} from './lights';
@@ -171,7 +172,7 @@ export class World {
       if (o.hide) return;
       const m = a.models[id];
       const look: AthleteLook = {kit: kitOf(o.kit ?? this.style.kits[p.team]), num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: m.model.kind === 'a4' ? o.character ?? CHARACTERS[id] : undefined};
-      const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look, m.extras);
+      const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look, m.extras, RIGS[p.rig]);
       this.athletes[id] = at;
       s.add(at.obj);
     });
@@ -188,7 +189,7 @@ export class World {
     const t = Math.max(0, Math.min(this.anim.duration, timeAt(this.spec.time, clip)));
     const U = this.court.u;
     Object.entries(this.athletes).forEach(([id, at], i) => {
-      at.pose(poseOf(this.anim, id, t), this.anim.players[id].sc);
+      at.pose(poseOf(this.anim, id, t), this.anim.players[id].sc, handsAt(this.anim, id, t));
       if (i > 9) return;
       const c = at.contacts();
       c.feet.forEach((f, j) => { U.uFoot.value[i * 2 + j].set(f[0], f[1], f[2], f[3]); U.uFootK.value[i * 2 + j] = f[4]; });

@@ -1,5 +1,5 @@
-// E2A Graphics Engine V2: who plays. The A4 athletes (tools/gev2/athletes) = five body profiles by position, six painted characters.
-// Attack uses the character of each profile; defence uses the same bodies with other faces, skins and hair, so ten people are on court.
+// E2A Graphics Engine V2: who plays. The A4 athletes (tools/gev2/athletes) = five body profiles by position, twelve painted characters
+// (CAST). Ten of them are on court by default (CHARACTERS), so nobody shares a head; c6 and c12 are on the bench. All fictional.
 import * as THREE from 'three';
 import {staticFile} from 'remotion';
 import type {AthleteModel} from './Athlete';
@@ -7,21 +7,50 @@ import type {AthleteModel} from './Athlete';
 export type CastName = 'a4' | 'v32';
 export const PROFILES = ['base', 'escolta', 'alero', 'ala-pivot', 'pivot'] as const;
 export type Profile = (typeof PROFILES)[number];
-export type Wear = 'Headband' | 'Wristband_L' | 'Wristband_R' | 'ArmSleeve_R' | 'KneeSleeve_L';
-/** character = painted skin (hairline, brows, beard), tone 1 light .. 6 dark, face morph over the one baked in the profile, hair volume
- *  (true / undefined = the one of the profile, false = none, name = another one), accessories in the trim colour of the kit */
-export type Character = {skin: string; tone: number; face?: string; hair?: boolean | 'twists' | 'curls' | 'afro'; wear?: Wear[]};
-export const CHARACTERS: Record<string, Character> = {
-  O1: {skin: 'c1', tone: 5, wear: ['Headband', 'Wristband_L']}, O2: {skin: 'c2', tone: 1, wear: ['Wristband_R']}, O3: {skin: 'c3', tone: 3, wear: ['ArmSleeve_R']},
-  O4: {skin: 'c4', tone: 6, wear: ['KneeSleeve_L']}, O5: {skin: 'c5', tone: 4, wear: ['Wristband_L', 'Wristband_R']},
-  X1: {skin: 'c3', tone: 3, face: 'face.f3', hair: false, wear: ['Headband']}, X2: {skin: 'c4', tone: 6, face: 'face.f2', hair: false, wear: ['ArmSleeve_R']},
-  X3: {skin: 'c6', tone: 2, face: 'face.f5', hair: 'curls'}, X4: {skin: 'c1', tone: 5, face: 'face.f1', hair: 'twists', wear: ['Wristband_R']},
-  X5: {skin: 'c3', tone: 3, face: 'face.f3', hair: false, wear: ['KneeSleeve_L']},
-};
+export type HairName = 'twists' | 'curls' | 'afro' | 'crop' | 'hightop' | 'bun';
+type Side = 'L' | 'R';
+export type Wear = 'Headband' | 'Glasses' | `Wristband_${Side}` | `ArmSleeve_${Side}` | `KneeSleeve_${Side}` | `KneePad_${Side}`;
+/** how the materials are rendered (Athlete.tsx FINISH) */
+export type Finish = 'stylised' | 'semi' | 'realistic';
+/** character = painted skin (hairline, brows, beard), tone 1 light .. 6 dark; face = one recipe ('f3') or a mix whose weights add up to 1
+ *  ({f1: 0.5, f4: 0.5}); hair volume: true / undefined = the one of the profile, false = none (painted only), name = another one; ink = hair
+ *  colour when it is not the one of the tone; accessories in the trim colour of the kit */
+export type Character = {skin: string; tone: number; face?: string | Record<string, number>; hair?: boolean | HairName; ink?: string; wear?: Wear[]; finish?: Finish};
+/** the squad: profile = the body each of them was designed on (any character fits any body) */
+export const CAST = {
+  c1: {profile: 'base', skin: 'c1', tone: 5, face: {f1: 1}, hair: 'twists', wear: ['Headband', 'Wristband_L']},
+  c2: {profile: 'escolta', skin: 'c2', tone: 1, face: {f4: 1}, hair: 'curls', wear: ['Wristband_R']},
+  c3: {profile: 'alero', skin: 'c3', tone: 3, face: {f3: 1}, hair: false, wear: ['ArmSleeve_R']},
+  c4: {profile: 'ala-pivot', skin: 'c4', tone: 6, face: {f2: 1}, hair: false, wear: ['KneePad_L', 'KneePad_R']},
+  c5: {profile: 'pivot', skin: 'c5', tone: 4, face: {f2: 0.6, f3: 0.4}, hair: 'afro', wear: ['Wristband_L', 'Wristband_R']},
+  c6: {profile: 'escolta', skin: 'c6', tone: 2, face: {f5: 1}, hair: 'curls', ink: '#1B130E'},
+  c7: {profile: 'pivot', skin: 'c7', tone: 2, face: {f4: 0.6, f2: 0.4}, hair: 'crop', ink: '#3A281B', wear: ['KneeSleeve_R']},
+  c8: {profile: 'ala-pivot', skin: 'c8', tone: 6, face: {f1: 0.6, f3: 0.4}, hair: false, wear: ['ArmSleeve_L']},
+  c9: {profile: 'escolta', skin: 'c9', tone: 4, face: {f3: 0.5, f5: 0.5}, hair: false, wear: ['Headband', 'KneeSleeve_L']},
+  c10: {profile: 'base', skin: 'c10', tone: 1, face: {f5: 0.7, f4: 0.3}, hair: 'crop', ink: '#8A6238', wear: ['Glasses']},
+  c11: {profile: 'alero', skin: 'c11', tone: 3, face: {f5: 0.5, f1: 0.5}, hair: 'bun', ink: '#17100C', wear: ['Wristband_L']},
+  c12: {profile: 'base', skin: 'c12', tone: 5, face: {f2: 0.7, f5: 0.3}, hair: 'hightop', wear: ['KneePad_R', 'Wristband_R']},
+} satisfies Record<string, Character & {profile: Profile}>;
+/** the default ten: O1 .. O5 and X1 .. X5 = base .. pivot */
+export const CHARACTERS: Record<string, Character> = {O1: CAST.c1, O2: CAST.c2, O3: CAST.c3, O4: CAST.c4, O5: CAST.c5, X1: CAST.c10, X2: CAST.c9, X3: CAST.c11, X4: CAST.c8, X5: CAST.c7} as Record<string, Character>;
+/** hair and face every body brings by itself (tools/gev2/athletes/a4parts_np.py DEFAULT) */
+const OWN: Record<Profile, {hair?: HairName; face: string}> = {base: {hair: 'twists', face: 'f1'}, escolta: {hair: 'curls', face: 'f4'}, alero: {face: 'f3'}, 'ala-pivot': {face: 'f2'}, pivot: {hair: 'afro', face: 'f2'}};
+const profileOf = (glb: string) => PROFILES.find((p) => new RegExp(`a4_${p}(_|\\.)`).test(glb)) ?? 'base';
+/** does this body show its own hair mesh for this character? */
+export const ownHair = (c: Character | undefined, glb: string) => !c || c.hair === undefined || c.hair === true || c.hair === OWN[profileOf(glb)].hair;
 /** names of the meshes a character takes from the extras file */
-export const extrasOf = (c?: Character): string[] => (c ? [...(c.wear ?? []).map((w) => `E2A_${w}`), ...(typeof c.hair === 'string' ? [`E2A_HairAlt_${c.hair}`] : [])] : []);
+export const extrasOf = (c?: Character, glb = ''): string[] => (c ? [...(c.wear ?? []).flatMap((w) => (w === 'Glasses' ? ['E2A_Glasses', 'E2A_GlassesLens'] : [`E2A_${w}`])), ...(typeof c.hair === 'string' && !ownHair(c, glb) ? [`E2A_HairAlt_${c.hair}`] : [])] : []);
+/** morph weights that belong to the character: face recipe and hair pressed by the headband */
+export const lookMorphs = (c?: Character): Record<string, number> => {
+  const o: Record<string, number> = {};
+  const f = c?.face;
+  if (typeof f === 'string') o[f.startsWith('face.') ? f : `face.${f}`] = 1;
+  else for (const [k, w] of Object.entries(f ?? {})) o[`face.${k}`] = w;
+  if (c?.wear?.includes('Headband')) o.band = 1;
+  return o;
+};
 const HAIR = ['#2A1C13', '#2A1C13', '#15100D', '#120D0B', '#0F0B09', '#0D0A09', '#0B0908'];
-export const hairOf = (c: Character) => HAIR[c.tone];
+export const hairOf = (c: Character) => c.ink ?? HAIR[c.tone];
 
 const DIR = 'gev2/athletes/';
 export const a4 = (profile: Profile, lod = false): AthleteModel => ({glb: `${DIR}a4_${profile}${lod ? '_lod1' : ''}.glb`, rig: `${DIR}a4-${profile}.rig.json`, extras: `${DIR}a4_${profile}_extras.glb`, kind: 'a4', frontU: 0.25});
@@ -30,10 +59,10 @@ export const a4Of = (id: string, lod = false) => a4(PROFILES[Math.max(0, Math.mi
 
 const tex: Record<string, THREE.Texture> = {};
 export const castTexture = (n: string) => tex[n];
-/** painted skins and shoe colourways that are not referenced by the GLB itself */
-export const loadCastTextures = async () => {
+/** painted skins (`skins` = the ones this shot needs; default: the ten on court) and shoe colourways that are not referenced by the GLB itself */
+export const loadCastTextures = async (skins: (string | undefined)[] = Object.values(CHARACTERS).map((c) => c.skin)) => {
   const L = new THREE.TextureLoader();
-  await Promise.all(['skin_c1', 'skin_c2', 'skin_c3', 'skin_c4', 'skin_c5', 'skin_c6', 'shoe_white', 'shoe_navy', 'shoe_black', 'shoe_lab'].filter((n) => !tex[n]).map(async (n) => {
+  await Promise.all([...new Set(skins.filter((n) => !!n).map((n) => `skin_${n}`)), 'shoe_white', 'shoe_navy', 'shoe_black', 'shoe_lab'].filter((n) => !tex[n]).map(async (n) => {
     const t = await L.loadAsync(staticFile(`${DIR}tex/${n}.jpg`));
     t.colorSpace = THREE.SRGBColorSpace;
     t.flipY = false;

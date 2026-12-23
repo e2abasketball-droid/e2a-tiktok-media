@@ -11,6 +11,8 @@ export const KITS = {
   ice: {jersey: '#C6D2E4', side: '#0B1C3D', trim: '#0B1C3D', number: '#0B1C3D', outline: '#EEF3FA', shorts: '#C6D2E4', stripe: '#0B1C3D', sock: '#0B1C3D', shoe: '#0F1D3C', shoeAccent: '#DCE6F5', sole: '#E6ECF5', word: 'E2A'},
   charcoal: {jersey: '#2B3140', side: '#8E99AE', trim: '#8E99AE', number: '#F2F4F8', outline: '#161A24', shorts: '#2B3140', stripe: '#8E99AE', sock: '#20242F', shoe: '#ECEEF2', shoeAccent: '#8E99AE', sole: '#C9CED8', word: 'E2A'},
   midnight: {jersey: '#0C1530', side: '#1B2C57', trim: '#DDE6F5', number: '#DDE6F5', outline: '#050A18', shorts: '#0C1530', stripe: '#DDE6F5', sock: '#0C1530', shoe: '#E9EDF4', shoeAccent: '#1B2C57', sole: '#AFBBD0', word: 'E2A'},
+  black: {jersey: '#17181B', side: '#C9A24D', trim: '#C9A24D', number: '#F6F2E6', outline: '#17181B', shorts: '#17181B', stripe: '#C9A24D', sock: '#17181B', shoe: '#1B1C20', shoeAccent: '#C9A24D', sole: '#C9A24D', word: 'E2A'},
+  lab: {jersey: '#E9EAEC', side: '#C3C8CF', trim: '#C3C8CF', number: '#4A525E', outline: '#E9EAEC', shorts: '#E9EAEC', stripe: '#C3C8CF', sock: '#EFEFED', shoe: '#EDEDEB', shoeAccent: '#C3C8CF', sole: '#DADCDF', word: 'E2A'},
 } satisfies Record<string, Kit>;
 export type KitName = keyof typeof KITS;
 export const kitOf = (k: KitName | Kit): Kit => (typeof k === 'string' ? KITS[k] : k);
@@ -30,14 +32,14 @@ const finish = (key: string, c: HTMLCanvasElement) => {
 };
 const W = 2048, H = 1024;
 /** where things go on the UV cylinder of a jersey: m = metres per v, sx / sy keep the shape of the digits, numbers and word: height (m) and centre v */
-export type JerseyLayout = {m: number; sx: number; sy: number; front: [number, number]; back: [number, number]; word: [number, number]};
+export type JerseyLayout = {m: number; sx: number; sy: number; front: [number, number]; back: [number, number]; word: [number, number]; /** lines round the digits (trim, outline; part of the em) and extra space between two digits: thick lines close the gaps of an 8 at phone size */ ring?: [number, number]; gap?: number; /** widest number, outline included, as half widths in u (front, back): the back narrows between the arm holes */ fit?: [number, number]};
 export const LAYOUTS = {
   v32: {m: 0.734, sx: 1.04, sy: 0.86, front: [0.215, 0.555], back: [0.29, 0.5], word: [0.054, 0.325]},
-  a4: {m: 0.7661, sx: 1, sy: 0.756, front: [0.158, 0.603], back: [0.258, 0.455], word: [0.036, 0.425]},
+  a4: {m: 0.7661, sx: 1.16, sy: 0.756, front: [0.186, 0.598], back: [0.29, 0.462], word: [0.034, 0.424], ring: [0.11, 0.085], gap: 0.03, fit: [0.15, 0.158]},
 } satisfies Record<string, JerseyLayout>;
 /** jersey: UV cylinder, u around (frontU = centre of the chest), v down */
 export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: keyof typeof LAYOUTS = 'v32') => {
-  const Y = LAYOUTS[layout];
+  const Y: JerseyLayout = LAYOUTS[layout], [ringT, ringO] = Y.ring ?? [0.15, 0.075];
   const key = `J|${JSON.stringify(kit)}|${num}|${frontU}|${layout}`;
   const hit = texCache.get(key);
   if (hit) return hit;
@@ -59,28 +61,30 @@ export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: key
     g.lineWidth = 8;
     g.stroke();
   }
-  const digits = (u: number, hM: number, cy: number) => {
+  const digits = (u: number, hM: number, cy: number, fit?: number) => {
     g.save();
     g.translate(u * W, cy * H);
-    g.scale(Y.sx, Y.sy);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.lineJoin = 'round';
     const px = (hM / Y.m) * H / Y.sy / 0.86; // Anton cap height = 0.86 em
     g.font = `400 ${px}px Anton, Impact, sans-serif`;
-    g.lineWidth = px * 0.15;
+    const x0 = (px * (Y.gap ?? 0)) / 2;
+    if (Y.gap) g.letterSpacing = `${(px * Y.gap).toFixed(1)}px`;
+    g.scale(fit ? Math.min(Y.sx, (2 * fit * W) / (g.measureText(num).width - 2 * x0 + px * ringT)) : Y.sx, Y.sy);
+    g.lineWidth = px * ringT;
     g.strokeStyle = kit.trim;
-    g.strokeText(num, 0, px * 0.04);
-    g.lineWidth = px * 0.075;
+    g.strokeText(num, x0, px * 0.04);
+    g.lineWidth = px * ringO;
     g.strokeStyle = kit.outline;
-    g.strokeText(num, 0, px * 0.04);
+    g.strokeText(num, x0, px * 0.04);
     g.fillStyle = kit.number;
-    g.fillText(num, 0, px * 0.04);
+    g.fillText(num, x0, px * 0.04);
     g.restore();
   };
   const back = (frontU + 0.5) % 1;
-  digits(frontU, ...(Y.front as [number, number]));
-  digits(back, ...(Y.back as [number, number]));
+  digits(frontU, ...(Y.front as [number, number]), Y.fit?.[0]);
+  digits(back, ...(Y.back as [number, number]), Y.fit?.[1]);
   if (kit.word) {
     g.save();
     g.translate(frontU * W, Y.word[1] * H);

@@ -144,6 +144,11 @@ def skin():
     lowf = smo((z - 1.965) / 0.05)
     strands = np.clip(0.5 + 0.55 * (gf(rng.normal(0, 1, (H, W)), 1.0) * 2.2), 0, 1)
     dens = {'fade': crisp * (0.06 + 0.94 * top), 'buzz': crisp * (0.35 + 0.65 * lowf) * 0.86, 'curls': crisp * (0.10 + 0.90 * top), 'afro': crisp * (0.25 + 0.75 * lowf), 'twists': crisp * (0.05 + 0.95 * top)}
+    # crop, bun = straight hair pulled or cut close; high top = skin fade; shaved = shadow only; cornrows = braids from the forehead to the nape
+    dens['crop'] = crisp * (0.30 + 0.70 * lowf); dens['bun'] = crisp * (0.55 + 0.45 * lowf); dens['hightop'] = crisp * smo((z - (2.006 + 0.014 * smo((y + 0.04) / 0.12))) / 0.028); dens['shaved'] = 0.26 * crisp * (0.4 + 0.6 * lowf)
+    ang = np.arctan2(x, np.maximum(z - 1.965, 0.004)); row = np.abs(((ang / 0.235 + 0.5) % 1) - 0.5) * 2                        # distance from the parting
+    plait = 0.82 + 0.18 * np.cos((y + 0.0025 * np.sin(ang * 26)) * 2 * np.pi / 0.0085 + np.sign(np.sin(ang / 0.235 * np.pi)) * row * 1.6)
+    dens['cornrows'] = crisp * (0.35 + 0.65 * lowf) * np.clip((1 - smo((row - 0.70) / 0.22)) * plait + 0.10, 0, 1)
     nape = np.where(head, 1 - smo((y + 0.030) / 0.030) * (1 - smo((z - 1.900) / 0.065)), 1.0)      # the neck line fades out, no stencil
     dens = {k_: v_ * nape for k_, v_ in dens.items()}
     # lips / lids
@@ -185,22 +190,31 @@ def skin():
         col *= (1 + 0.022 * blot + 0.014 * blot2)[..., None]
         dk = (0.10 if tone >= 3 else 0.05)
         col *= (1 - dk * (np.clip(knee, 0, 1) + el))[..., None]                                                   # knees / elbows slightly darker
-        pal = palms[..., None] * (0.55 if tone >= 4 else 0.25 if tone == 3 else 0.08)
+        pal = palms[..., None] * (0.34 if tone >= 4 else 0.20 if tone == 3 else 0.08)
         col = col * (1 - pal) + pal * np.array([0.80, 0.58, 0.46]) * (0.80 if tone >= 5 else 0.95)
         if tone <= 2:                                          # light faces: as deep as the neck and arms, a little warmer (no pale mask)
             col = col * (1 - wh * (1 - np.array([0.93, 0.885, 0.86])))
         # warm centre of the face, lips
         fa_ = np.where(head, np.exp(-((x / 0.045) ** 2 + ((z - 1.945) / 0.05) ** 2)) * (y < -0.11), 0)[..., None]
         col *= 1 + fa_ * np.array([0.035, -0.015, -0.02])
+        if tone <= 2:                                          # light faces: the nose keeps its shading but takes the hue of the cheeks (it looked frozen)
+            ch_ = np.where(head, np.exp(-(((np.abs(x) - 0.045) / 0.016) ** 2 + ((z - 1.945) / 0.016) ** 2)) * (y < -0.10), 0) > 0.5; Y_ = lambda c: c @ np.array([0.30, 0.59, 0.11])
+            no = 0.70 * np.where(head, np.exp(-((np.abs(x) / 0.024) ** 4 + ((z - 1.948) / 0.036) ** 4)) * (y < -0.12), 0); no = gf(no, 6)[..., None]; cr = col[ch_].mean(0)
+            col = col * (1 - no) + no * cr * (Y_(col) / Y_(cr))[..., None]
         lipc = np.clip(h2(hx) * np.array([0.98, 0.74, 0.76]) + np.array([0.05, 0.012, 0.02]), 0, 1)
         col = col * (1 - 0.62 * lips[..., None]) + 0.62 * lips[..., None] * lipc * np.clip(r, 0.8, 1.2)
         base[tone] = np.clip(col, 0.02, 0.97)
     for tone in base:
         c = _face_ink(base[tone], brow, lid, None, None, tone, strands)
         save(dilate(c, m), f'skin_tone{tone}.jpg', 82)
+    frk = gf((rng.random((H, W)) > 0.9965).astype(float), 1.1); frk = np.clip(frk / 0.10, 0, 1) * np.where(head, np.exp(-(((z - 1.958) / 0.024) ** 2 + (np.abs(x) / 0.062) ** 4)) * (y < -0.10), 0.0)
     for ch in AP.CHARS:
-        c = _face_ink(base[ch['tone']], brow, lid, dens[ch['hair']], beard_z.get(ch['beard']), ch['tone'], strands)
-        save(dilate(c, m), f'skin_{ch["char"]}.jpg', 86)
+        br = _brow_layer(b, P, head, W, H, ch['brow']) if 'brow' in ch else brow
+        col = base[ch['tone']]
+        if ch.get('freckles'):
+            col = col * (1 - ch['freckles'] * 0.30 * frk[..., None] * np.array([0.6, 1.0, 1.2]))
+        c = _face_ink(col, br, lid, dens[ch['hair']], beard_z.get(ch['beard']), ch['tone'], strands, ch.get('ink'))
+        save(dilate(c, m), f'skin_{ch["char"]}.jpg', 84)
     # separate layers for other combinations (engine canvas): R = hair density, G = beard short, B = brows
     for hname in ('fade', 'buzz'):
         L = np.stack([dens[hname], beard_z['short'], brow], -1)
@@ -283,7 +297,8 @@ def _beard(P, b, head):
     chin = np.where(head & (y < -0.10), smo((mz - 0.013 - z) / 0.006) * jaw * (1 - smo((x - 0.021) / 0.008)), 0)
     link = np.where(head & (y < -0.11), np.exp(-(((x - 0.031) / 0.0055) ** 4)) * smo((mz + 0.014 - z) / 0.006) * jaw, 0) * (1 - lipz)
     full = np.maximum(full, must)
-    return {'stubble': 0.30 * full, 'short': 0.90 * full, 'goatee': 0.84 * np.clip(np.maximum(np.maximum(must, chin), link), 0, 1), 'none': 0.10 * full}
+    strap = np.where(head, full * np.clip(1 - smo((z - (chinz + 0.030 + 0.050 * smo((y + 0.12) / 0.09))) / 0.010) + 0.0, 0, 1), 0)
+    return {'full': np.clip(1.05 * np.maximum(full, 0.9 * np.maximum(chin, link)), 0, 1), 'moustache': np.clip(0.92 * must + 0.62 * chin * (x < 0.013), 0, 1), 'chinstrap': np.clip(0.80 * np.maximum(strap, chin) + 0.35 * must, 0, 1), 'stubble': 0.30 * full, 'short': 0.90 * full, 'goatee': 0.84 * np.clip(np.maximum(np.maximum(must, chin), link), 0, 1), 'none': 0.10 * full}
 
 
 def _hidden_mask(P, reg):
@@ -301,12 +316,12 @@ def _palm(b, reg, NN, P):
         if (tt - K_) @ n < 0:
             n = -n
         m = (reg == 6) & (np.sign(P[..., 0]) == sg)
-        out[m] = smo((NN[m] @ n - 0.05) / 0.45)
+        out[m] = smo((NN[m] @ n - 0.05) / 0.45) * smo(((P[m] - W_) @ ((K_ - W_) / np.linalg.norm(K_ - W_)) + 0.004) / 0.045)     # no edge at the wrist
     return gf(out, 3)
 
 
-def _face_ink(col, brow, lid, hair, beard, tone, strands):
-    ink = h2(LK.HAIRCOL[tone])
+def _face_ink(col, brow, lid, hair, beard, tone, strands, ink=None):
+    ink = h2(ink or LK.HAIRCOL[tone])
     out = col.copy()
     def lay(c, a):
         a = np.clip(a, 0, 1)[..., None]
