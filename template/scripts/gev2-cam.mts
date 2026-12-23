@@ -34,9 +34,10 @@ if (cmd === 'presets') {
 } else if (cmd === 'preset') {
   const [id, name, out, p] = a, s = stage(id), P = p ? JSON.parse(p) : {};
   const seconds = P.seconds ?? 4, time = P.time ?? [[0, P.from ?? 0.2], [seconds, (P.from ?? 0.2) + seconds]];
-  const camera = cam.preset(name as cam.PresetName, s.play, s.anim, {...P, seconds, time}, s.intel);
-  fs.writeFileSync(out, JSON.stringify({anim: `gev2/anim/${id}.anim.json`, play: s.play, style: 'signature', tier: 'DEVELOPMENT', fps: 30, duration: seconds, time, camera, cam: {role: cam.PRESETS[name as cam.PresetName].role}}));
-  console.log(out, camera.length, 'keys');
+  const m = cam.make(name as cam.PresetName, s, {...P, seconds, time}), camera = m.keys;
+  fs.writeFileSync(out, JSON.stringify({anim: `gev2/anim/${id}.anim.json`, play: s.play, style: 'signature', tier: 'DEVELOPMENT', fps: 30, duration: seconds, time, camera, cam: {role: cam.PRESETS[name as cam.PresetName].role, preset: name, essential: cam.essentialOf(m.framing, (c) => cam.timeAt(time, c))}}));
+  const f = m.framing;
+  console.log(`${name}: yaw ${f.yaw.map((x) => x.toFixed(0)).join('..')} pitch ${f.pitch[0].toFixed(0)} fov ${f.fov} | players ${(100 * f.mean).toFixed(0)} % (smallest ${(100 * f.smallest).toFixed(0)}) hidden ${(100 * f.hidden).toFixed(0)} % ball hidden ${(100 * f.ballHidden).toFixed(0)} % | look-ahead ${f.calm} s, ${f.accel.toFixed(1)} h/s2 | ${f.tried} cameras tried -> ${out}`);
 } else if (cmd === 'auto') {
   const [id, out] = a, s = stage(id);
   const r = cam.autoShots(s.play, s.intel!, {anim: s.anim, style: (opt('style', 'signature') as cam.DirectorStyle), seconds: Number(opt('seconds', '22'))});

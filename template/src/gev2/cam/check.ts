@@ -25,8 +25,9 @@ export const NOTE = 'A PASS only means that no error was found. It is NOT an app
 
 /** smallest height of an essential player on the screen: below `warn` it is noted, below `fail` it is an error */
 export const SIZE: Record<Role, {warn: number; fail: number}> = {tactical: {warn: 0.135, fail: 0.095}, wide: {warn: 0.075, fail: 0.05}, aerial: {warn: 0.03, fail: 0.015}, action: {warn: 0.26, fail: 0.17}, hero: {warn: 0.17, fail: 0.11}, detail: {warn: 0.4, fail: 0.26}, intro: {warn: 0.1, fail: 0.05}, replay: {warn: 0.2, fail: 0.12}};
-/** movement of the picture (frame heights per second of the floor under the target) and acceleration of the camera (m/s2) */
-export const MOTION: Record<Role, {flow: number; accel: number}> = {tactical: {flow: 0.75, accel: 7}, wide: {flow: 0.4, accel: 5}, aerial: {flow: 0.5, accel: 6}, action: {flow: 1.6, accel: 11}, hero: {flow: 1.4, accel: 10}, detail: {flow: 1.4, accel: 6}, intro: {flow: 1.1, accel: 9}, replay: {flow: 1.2, accel: 8}};
+/** movement as the viewer feels it: speed of the picture (frame heights per second of the floor under the target) and acceleration of the camera
+ *  in frame heights per second squared (metres divided by the height of the picture at the target) */
+export const MOTION: Record<Role, {flow: number; accel: number}> = {tactical: {flow: 0.75, accel: 1.4}, wide: {flow: 0.4, accel: 0.8}, aerial: {flow: 0.5, accel: 1}, action: {flow: 1.7, accel: 4}, hero: {flow: 1.5, accel: 3}, detail: {flow: 1.4, accel: 2}, intro: {flow: 1.1, accel: 1.8}, replay: {flow: 1.2, accel: 1.8}};
 const TACTICAL: Role[] = ['tactical', 'wide'];
 
 const guess = (s: CheckShot, d: number): Role => {
@@ -108,7 +109,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
       sp.push(dist(a.pos, b.pos) * fps);
       fl.push([(q.x - z.x) * asp * fps, (q.y - z.y) * fps, 0]);
       turn.push(viewAngle(a, b) * fps);
-      if (i > 2) { const p = cams[i - 3].pos, r = cams[i - 2].pos; void r; const v1 = a.pos.map((x, j) => ((x - p[j]) * fps) / 2), v2 = b.pos.map((x, j) => ((x - cams[i - 2].pos[j]) * fps) / 2); ac.push(Math.hypot(v2[0] - v1[0], v2[1] - v1[1], v2[2] - v1[2]) * fps); }
+      if (i > 2) { const p = cams[i - 3].pos, r = cams[i - 2].pos; void r; const v1 = a.pos.map((x, j) => ((x - p[j]) * fps) / 2), v2 = b.pos.map((x, j) => ((x - cams[i - 2].pos[j]) * fps) / 2); ac.push((Math.hypot(v2[0] - v1[0], v2[1] - v1[1], v2[2] - v1[2]) * fps) / Math.max(0.5, 2 * dist(b.pos, b.target) * Math.tan((b.fov * Math.PI) / 360))); }
     }
     const fm = fl.map((f) => Math.hypot(f[0], f[1])), top = (L: number[]) => (L.length ? Math.max(...L) : 0), when = (L: number[]) => (L.indexOf(top(L)) + 1) / fps;
     const jump = fl.map((f, i) => (i ? Math.hypot(f[0] - fl[i - 1][0], f[1] - fl[i - 1][1]) / fps : 0));
@@ -117,8 +118,8 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
       const L = MOTION[role];
       if (top(fm) > 1.8 * L.flow) add('FAIL', 'too-fast', when(fm), `the picture runs at ${top(fm).toFixed(2)} frame heights per second (${role}: at most ${L.flow})`, top(fm));
       else if (top(fm) > L.flow) add('WARN', 'too-fast', when(fm), `the picture runs at ${top(fm).toFixed(2)} frame heights per second (${role}: at most ${L.flow})`, top(fm));
-      if (top(jump) <= 0.02 && top(ac) > 2 * L.accel) add('FAIL', 'jerk', when(ac), `camera acceleration ${top(ac).toFixed(1)} m/s2 (${role}: at most ${L.accel})`, top(ac));
-      else if (top(jump) <= 0.02 && top(ac) > L.accel) add('WARN', 'jerk', when(ac), `camera acceleration ${top(ac).toFixed(1)} m/s2 (${role}: at most ${L.accel})`, top(ac));
+      if (top(jump) <= 0.02 && top(ac) > 2 * L.accel) add('FAIL', 'jerk', when(ac), `camera acceleration ${top(ac).toFixed(1)} frame heights/s2 (${role}: at most ${L.accel})`, top(ac));
+      else if (top(jump) <= 0.02 && top(ac) > L.accel) add('WARN', 'jerk', when(ac), `camera acceleration ${top(ac).toFixed(1)} frame heights/s2 (${role}: at most ${L.accel})`, top(ac));
     }
     R.push({shot: k + 1, role, preset: s.spec.cam?.preset, seconds: d, players, ball: {inside: bi, hidden: bh}, refs: refs / used, speed: top(sp), accel: top(ac), flow: top(fm), turn: top(turn), keys: s.spec.camera.length});
     ends.push({s, role, a: cams[0], b: camOf(s, d - 1 / fps), ta: play(0), tb: play(d - 1 / fps), ha: H[0], hb: H[H.length - 1], at, d, allow});
@@ -146,7 +147,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
 export const reportText = (r: CamReport): string => {
   const p = (x: number) => `${Math.round(100 * x)}%`.padStart(4), L = [`camera: ${r.verdict}`];
   for (const s of r.shots) {
-    L.push(`shot ${s.shot} ${(s.preset ?? s.role).padEnd(14)} ${s.seconds.toFixed(1)} s | ball in ${p(s.ball.inside)} hidden ${p(s.ball.hidden)} | 2+ references ${p(s.refs)} | picture ${s.flow.toFixed(2)} h/s, camera ${s.speed.toFixed(1)} m/s, ${s.accel.toFixed(1)} m/s2`);
+    L.push(`shot ${s.shot} ${(s.preset ?? s.role).padEnd(14)} ${s.seconds.toFixed(1)} s | ball in ${p(s.ball.inside)} hidden ${p(s.ball.hidden)} | 2+ references ${p(s.refs)} | picture ${s.flow.toFixed(2)} h/s, camera ${s.speed.toFixed(1)} m/s, ${s.accel.toFixed(1)} h/s2`);
     L.push('        ' + s.players.map((q) => `${q.id} in ${p(q.inside)} hidden ${p(q.hidden)} height ${p(q.height)}`).join(' | '));
   }
   for (const c of r.cuts) L.push(`cut ${c.after}-${c.after + 1} at ${c.clip} s: ${c.angle} degrees, size x${c.size}${c.type === 'cut' ? '' : `, ${c.type}`} ${c.ok ? 'ok' : 'SEE BELOW'}`);

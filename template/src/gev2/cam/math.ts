@@ -44,7 +44,7 @@ export const viewOf = (c: Cam3, aspect: number) => {
 export const ease = (u: number) => { const x = clamp(u, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); };
 /** 0..1 with a constant middle part: ramps of length a (0..0.5) at both ends; for moves that last the whole shot */
 export const cruise = (u: number, a = 0.3) => {
-  const x = clamp(u, 0, 1), k = clamp(a, 1e-3, 0.5), I = (s: number) => s * s * s * (s * (s - 3) + 2.5); // integral of the quintic ease, I(1) = 0.5
+  const x = clamp(u, 0, 1), k = clamp(a, 1e-3, 0.5), I = (s: number) => s * s * s * s * (s * (s - 3) + 2.5); // integral of the quintic ease, I(1) = 0.5
   const v = 1 / (1 - k);
   if (x < k) return v * k * I(x / k);
   if (x > 1 - k) return 1 - v * k * I((1 - x) / k);
