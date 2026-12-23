@@ -48,6 +48,9 @@ PIECE = {
 # default lines: what a coach says about this kind of event
 SAY = {('screen_impact', 'ball'): 'First, a ball screen.', ('screen_impact', 'back'): 'Then a back screen.', ('screen_impact', 'hammer'): 'The weak side screen.', ('screen_impact', None): 'A screen frees him.',
        ('advantage', None): 'He beats his man.', ('help_commit', None): 'The help has to come.', ('superiority', 'overload'): 'Overload one side.', ('closeout', None): 'A long way to close out.', ('double_team', None): 'Two on the ball.'}
+# default line of the read: what the defence has just given, and what is open because of it
+GAVE = {'screen_impact': 'The screen lands.', 'advantage': 'He has a step.', 'help_commit': 'The help has come.', 'superiority': 'They are one short.', 'closeout': 'They come late.', 'double_team': 'Two on the ball.'}
+OPEN = {'LOB': 'The lob', 'CORNER': 'The corner', 'WING': 'The wing', 'TOP': 'The top', 'INSIDE': 'Inside', 'SHOT': 'The shot', 'DRIVE': 'The lane', 'FINISH': 'The rim'}
 EFFECT = {'screen_impact': 'screenImpact', 'advantage': 'advantagePulse', 'help_commit': 'helpCommit', 'superiority': 'superiority', 'closeout': 'closeoutDistance', 'double_team': 'doubleTeam'}
 
 
@@ -80,7 +83,7 @@ def build(pid):
     key = p.special()                                        # the contact the play is named after, if there is one
     make = p.made                                            # the ball in the net, as baked
     ball, hero = d['players'][0], end['from']                # who reads, who finishes
-    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': None, 'cause1': say(a), 'cause2': say(b), 'read': 'He sees it\nand takes what is open.', 'replay': say(key) if key else 'Again: the finish.', 'closing': p.gev2.get('target', 'Read it. Then play it.'), 'cam': {}, **row_of(pid)}
+    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': None, 'cause1': say(a), 'cause2': say(b), 'read': f"{GAVE[b['type']]}\n{OPEN[p.option_name(d)]} is open.", 'replay': say(key) if key else 'Again: the finish.', 'closing': p.gev2.get('target', 'Read it. Then play it.'), 'cam': {}, **row_of(pid)}
     pair = lambda e: [e['players'][1], e['players'][0]] if e['type'] == 'screen_impact' else [e['players'][0], e['players'][1]]
     options, receivers = p.options(d)                        # what he can really do, and who has to be in the picture for it
     LOW = {'b': 0.27}                                        # room for a line under the feet

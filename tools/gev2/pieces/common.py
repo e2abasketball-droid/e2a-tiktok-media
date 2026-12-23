@@ -103,6 +103,21 @@ class Play:
         d = [e for e in self.events if e['type'] == 'decision' and e['players'][0] == who and e['t0'] < end + 0.05]
         return d[-1] if d else None
 
+    def option_name(self, d):
+        """what the option he takes is called on the floor: the rule of `optionName` in vfx/catalogue.ts (where the pass is caught, never a guess)"""
+        g, who = d['geometry'], d['players'][0]
+        o = next(q for q in g['options'] if q['option'] == g['taken'])
+        if not o['option'].startswith('pass '):
+            return o['option'].upper()
+        to = o['option'][5:]
+        f = next((f for f in self.flights if f['type'] == 'pass' and f['from'] == who and f['to'] == to and f['t0'] >= d['t0'] - 0.1), None)
+        x, y = self.at(to, f['t1'] if f else d['t0'])
+        if math.hypot(x, y - 1.575) < 4.6 and abs(x) < 3.4:
+            return 'LOB' if 'overhead' in o.get('why', '') else 'INSIDE'
+        if abs(x) > 5.6 and y < 3.4:
+            return 'CORNER'
+        return 'WING' if abs(x) > 3.2 else 'TOP' if y > 7 else 'INSIDE'
+
     def options(self, d, most=3, real=0.25, reach=9.0):
         """the options of a decision worth a name on the floor: the one he takes, and the strongest others with a real chance. A receiver farther than `reach` metres from the
         rest of the picture would make everybody small, so he is left out. Returns (options for the effect, receivers in the picture)"""

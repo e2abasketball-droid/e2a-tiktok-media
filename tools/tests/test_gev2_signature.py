@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """The signature recipe (tools/gev2/pieces/signature.py) on every GEV2 play that has an intelligence file: structure, beats, words. No render, no camera solver.
   python3 -m unittest tools/tests/test_gev2_signature.py"""
+import json
 import pathlib
 import re
+import subprocess
 import sys
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'gev2/pieces'))
-from common import PLAYS  # noqa: E402
+from common import PLAYS, Play, R  # noqa: E402
 from signature import BEAT, FPS, PIECE, SWEEP, build, row_of  # noqa: E402
 
 IDS = sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json'))
@@ -76,6 +78,28 @@ class Recipe(unittest.TestCase):
         self.assertEqual({k: S[k][5]['preset'] for k in S}, {**{k: S[k][5]['preset'] for k in S}, 'gev2-spain': 'screenDetail', 'gev2-hammer': 'screenDetail', 'gev2-rotation': 'sideline', 'gev2-iso': 'baseline'})
         self.assertIn('points', S['gev2-zone23'][2]['params'])
         self.assertNotIn('points', S['gev2-spain'][1]['params'])
+
+    def test_the_read_says_what_the_floor_shows(self):
+        """the line of the read and the word over the receiver come from one rule: `option_name` here, `optionName` in vfx/catalogue.ts"""
+        spots = [(x / 2, y / 2) for x in range(-14, 15) for y in range(23)]
+        js = "import {optionName as n} from './src/gev2/vfx/catalogue.ts'; console.log(JSON.stringify(JSON.parse(process.argv[1]).map((p) => ['', 'overhead pass'].map((w) => n('pass', p, w)))))"
+        r = subprocess.run(['node', '--experimental-strip-types', '--no-warnings', '--input-type=module', '-e', js, json.dumps(spots)], cwd=R / 'template', capture_output=True, text=True, check=True)
+        p = Play('gev2-hammer')
+        for spot, names in zip(spots, json.loads(r.stdout)):
+            p.at = lambda who, t: spot
+            for why, name in zip(('', 'overhead pass'), names):
+                d = {'players': ['O1'], 't0': 0, 'geometry': {'taken': 'pass O2', 'options': [{'option': 'pass O2', 'why': why}]}}
+                self.assertEqual(p.option_name(d), name, spot)
+        line = {pid: E['layers'][0]['args']['cues'] for pid, E, _ in self.each()}
+        self.assertTrue(any(c['text'] == 'The help has come.\nThe corner is open.' for c in line['gev2-hammer']))
+
+    def test_a_flat_pass_is_not_drawn_like_a_lob(self):
+        p = Play('gev2-hammer')
+        p.path = 60, [2.2 if p.last_pass['t0'] * 60 < i < p.last_pass['t1'] * 60 else 1.0 for i in range(600)]
+        self.assertAlmostEqual(p.arc(p.last_pass)['peak'], 1.1, 2)
+        self.assertEqual(p.arc({**p.last_pass, 'style': 'overhead'}), {})
+        p.path = None
+        self.assertEqual(p.arc(p.last_pass), {}, 'without an animation file the effect decides')
 
     def test_versions_of_a_play_share_its_row(self):
         self.assertIs(row_of('gev2-spain-dunk'), PIECE['gev2-spain'])
