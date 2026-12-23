@@ -40,6 +40,7 @@ anywhere, so the cut survives other bodies and other marks. Lamps move with the 
 import argparse
 import json
 import math
+import os
 import pathlib
 import subprocess
 import sys
@@ -676,7 +677,7 @@ def main():
     p.add_argument('play'), p.add_argument('out'), p.add_argument('--style', default='cinematic3d'), p.add_argument('--px', type=float), p.add_argument('--tier')
     p.add_argument('--shutter', action='store_true', help='final render: true shutter blur (CINEMATIC_GL, 7-8 s per frame) for the pictures with speed only (SPEED): drive, release, net')
     p.add_argument('--sheet'), p.add_argument('--serve', default='/tmp/gev2/bundle/v2'), p.add_argument('--per', type=int, default=4), p.add_argument('--cols', type=int, default=8), p.add_argument('--only')
-    p.add_argument('--at', help='seconds inside every shot'), p.add_argument('--width', type=int, default=2000), p.add_argument('--size', type=int, default=540, help='width of a frame in the sheet; 1080 = final size'), p.add_argument('--anim', default='/tmp/gev2/anim')
+    p.add_argument('--at', help='seconds inside every shot'), p.add_argument('--width', type=int, default=2000), p.add_argument('--size', type=int, default=540, help='width of a frame in the sheet; 1080 = final size'), p.add_argument('--anim', default=os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'), help='baked bodies, the same folder as in the bundle ($GEV2_ANIM)')
     a = p.parse_args()
     S = Stage(a.play, a.anim)
     E, shots = piece(S, a.style)
