@@ -347,7 +347,7 @@ export class Arena {
   private quiet = {value: new THREE.Vector3(0, 0, 1)};
   /** staff and benches stand next to the players: they keep more of their own colour than the stands (grey skin looks dead) */
   private quietCrew = {value: new THREE.Vector3(0, 0, 1)};
-  /** the people in the stands and their two materials: sitting (nearly always) and getting up round a basket, which costs a third more per vertex */
+  /** the people in the stands and their two materials: sitting (nearly always) and getting up round a basket, which has more to work out per vertex */
   private fans: {all: THREE.InstancedMesh[]; idle?: THREE.Material; up?: THREE.Material; on: boolean} = {all: [], on: true};
   constructor(cfg: ArenaCfg, o: {crowdLight: number; crowdRim?: [string, number]; beams: number; beamColor: string; density: number; focus: [number, number]}) {
     this.dim.value = o.crowdLight;
