@@ -25,22 +25,24 @@ def runs(c):
     return list(zip(np.where(d == 1)[0], np.where(d == -1)[0]))
 
 
+def moments(heel, toe, ankle, fps):
+    """[(kind, first frame, last + 1, cm travelled, peak speed)] of one foot; heel, toe, ankle (n, 3) in metres"""
+    speed = lambda P, k: np.linalg.norm(np.gradient(P[:, :k], axis=0), axis=1) * fps
+    tip = toe[:, 2] <= heel[:, 2]
+    low, v, fly = np.where(tip, toe[:, 2], heel[:, 2]), np.where(tip, speed(toe, 2), speed(heel, 2)), speed(ankle, 3)
+    return [(kind, p, q, round(100 * float(np.linalg.norm(P[q - 1] - P[p]))), round(float(w[p:q].max()), 1))
+            for kind, P, c, w, least in (('skim', toe, (low < LOW) & (v > FAST), v, SKIM_FRAMES), ('whip', ankle, fly > WHIP, fly, WHIP_FRAMES)) for p, q in runs(c) if q - p >= least]
+
+
 def judge(path):
     """list of events of one file: kind, player, foot, t0, t1 (play seconds), cm travelled, peak speed, mean speed of the body"""
-    a = Anim.load(path)
-    speed = lambda P, k: np.linalg.norm(np.gradient(P[:, :k], axis=0), axis=1) * a.fps
-    out = []
+    a, out = Anim.load(path), []
     for i in a.players:
         J = a.joints(i)
-        go = speed(J['pelvis'], 2)
+        go = np.linalg.norm(np.gradient(J['pelvis'][:, :2], axis=0), axis=1) * a.fps
         for s in 'LR':
-            heel, toe, ankle = J['heel' + s], J['toe' + s], J['an' + s]
-            tip = toe[:, 2] <= heel[:, 2]
-            low, v = np.where(tip, toe[:, 2], heel[:, 2]), np.where(tip, speed(toe, 2), speed(heel, 2))
-            fly = speed(ankle, 3)
-            for kind, P, c, w, least in (('skim', toe, (low < LOW) & (v > FAST), v, SKIM_FRAMES), ('whip', ankle, fly > WHIP, fly, WHIP_FRAMES)):
-                out += [{'kind': kind, 'player': i, 'foot': s, 't0': round(p / a.fps, 3), 't1': round(q / a.fps, 3), 'cm': round(100 * float(np.linalg.norm(P[q - 1] - P[p]))), 'peak': round(float(w[p:q].max()), 1), 'body': round(float(go[p:q].mean()), 1)}
-                        for p, q in runs(c) if q - p >= least]
+            out += [{'kind': k, 'player': i, 'foot': s, 't0': round(p / a.fps, 3), 't1': round(q / a.fps, 3), 'cm': cm, 'peak': top, 'body': round(float(go[p:q].mean()), 1)}
+                    for k, p, q, cm, top in moments(J['heel' + s], J['toe' + s], J['an' + s], a.fps)]
     return out
 
 
