@@ -299,7 +299,7 @@ class Film:
         S = self.stops = [round(c(t - 0.002) + HOLD / 2, 3) for t in (s.t1, s.t2, s.t3)]
         one, two = [s.handler, s.guard, s.helper, s.open_man], [s.handler, s.helper, s.open_man, s.rotator]
         three = [s.open_man, s.shooter, s.rotator, s.late]
-        first, safe, near, low = (0.045, 0.045, 0.205, 0.125), (0.045, 0.045, 0.205, 0.13), (0.08, 0.1, 0.17, 0.22), (0.05, 0.11, 0.13, 0.2)
+        first, safe, near, low = (0.0, 0.17, 0.205, 0.125), (0.045, 0.045, 0.205, 0.13), (0.08, 0.1, 0.17, 0.22), (0.05, 0.11, 0.13, 0.2)
         end = c(s.release)
         # the figure between the helper and his man lies near the left edge: its whole width has to be in the picture as well
         side = T.edges({'yaw': -107, 'pitch': 71})[1]
