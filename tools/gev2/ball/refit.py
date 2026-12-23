@@ -23,8 +23,8 @@ import dribble as D  # noqa: E402
 import passes as PS  # noqa: E402
 import shot as S  # noqa: E402
 import states as ST  # noqa: E402
-from common import (G, HOLD, R, RIM, UP, Anim, arm_ik, capsules, chest_frame, clearance, curl_fingers, dot, fill, from_rotvec,  # noqa: E402
-                    from_to, hands, hermite, lerp_at, norm, qmul, qnorm, qrot, refresh_arm_morphs, ring_gap, rle, rotvec, smooth)
+from common import (HOLD, R, RIM, UP, Anim, arm_ik, capsules, chest_frame, curl_fingers, depop, dot, fill, from_rotvec, hands, hermite,  # noqa: E402
+                    lerp_at, norm, qmul, qnorm, refresh_arm_morphs, rle, seg_dist, smooth, smooth_run)
 
 ALPHA = 0.09       # share of V*T by which release / catch points move along the ball's way (balances the wind-up)
 
@@ -44,8 +44,33 @@ def dilate(x, k):
     return np.max(np.stack([p[i:i + len(x)] for i in range(2 * k + 1)]), 0)
 
 
-def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(None), passes=3):
-    """moves a ball track out of body capsules, smoothly in time (the push starts before and ends after the contact)"""
+def spells(x):
+    """[(first, last + 1)] of the True runs of a mask"""
+    d = np.diff(np.concatenate([[0], x.astype(int), [0]]))
+    return list(zip(np.where(d == 1)[0], np.where(d == -1)[0]))
+
+
+def closing(x, k):
+    """fills the holes of a mask that are at most k frames long"""
+    i = np.where(x)[0]
+    y = x.copy()
+    for a, b in zip(i[:-1], i[1:]):
+        if 1 < b - a <= k + 1:
+            y[a:b] = True
+    return y
+
+
+def distance(x):
+    """frames to the nearest True"""
+    i = np.where(x)[0]
+    t = np.arange(len(x))
+    j = np.clip(np.searchsorted(i, t), 0, len(i) - 1)
+    return np.minimum(np.abs(t - i[j]), np.abs(t - i[np.maximum(j - 1, 0)])).astype(float)
+
+
+def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(None), passes=3, hand=0.045):
+    """moves a ball track out of body capsules, smoothly in time (the push starts before and ends after the contact); trunk and head
+    keep room for a hand between them and the ball"""
     b = b.copy()
     for _ in range(passes):
         worst = 0.0
@@ -56,7 +81,7 @@ def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(
             ab = c - a
             u = np.clip(dot(b - a, ab) / np.maximum(dot(ab, ab), 1e-9), 0, 1)
             d = b - (a + ab * u[:, None])
-            need = np.maximum(0, rad + R + margin - np.linalg.norm(d, axis=1))
+            need = np.maximum(0, rad + R + margin + (hand if name in ('trunk', 'head') else 0) - np.linalg.norm(d, axis=1))
             if need.max() < 1e-4:
                 continue
             worst = max(worst, float(need.max()))
@@ -68,10 +93,10 @@ def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(
 
 
 class Refit:
-    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, strict=False, arms=True, rhythm='authored'):
+    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, arms=True, rhythm='authored'):
         self.rhythm_mode = rhythm
         self.A, self.play, self.fps, self.n = A, play, A.fps, A.n
-        self.wrist, self.dw, self.strict, self.arms = wrist, dribble_wrist, strict, arms
+        self.wrist, self.dw, self.arms = wrist, dribble_wrist, arms
         self.b0 = A.ball.pos.copy()
         self.T = np.arange(self.n) / self.fps
         self.H, self.C, self.F = {}, {}, {}
@@ -405,7 +430,7 @@ class Refit:
                     side = b.s0 if b is not None else (bs[-1].s1 if bs else None)
                     z = (b.tp, b.P, b.vel_push, 0.16) if b is not None else end
                     if m.any():
-                        X[m] = push_out(self.control(t[m], self.held(pid, side), a, z, k > 0 and b is not None), self.caps(pid), margin=0.004, idx=np.where(m)[0])
+                        X[m] = push_out(self.control(t[m], self.held(pid, side), a, z, k > 0 and b is not None), self.caps(pid), margin=0.004, idx=np.where(m)[0], hand=0.03)
                         mark(m, 'controlled', pid)
                         touch[m] = side if (k and b is not None) else 'auto' + (side or '')
                     if b is not None:
@@ -504,6 +529,40 @@ class Refit:
         return X
 
     # ------------------------------------------------------------------ hands onto the ball
+    def off_body(self, pid, u, on):
+        """grip direction u (ball -> palm) turned until the back of the hand is out of the player's own trunk and head"""
+        for _ in range(4):
+            for name, a, b, rad in self.caps(pid):
+                if name in ('trunk', 'head'):
+                    p = self.X + u * (HOLD + 0.03)
+                    g, q = seg_dist(p, a, b)
+                    u = norm(p + norm(p - q) * (np.maximum(0, rad + 0.05 - g) * on)[:, None] - self.X)
+        return u
+
+    def keep_out(self, pid, s, raw, held):
+        """moves a free forearm / hand out of the own trunk and head where the correction left it deeper than the file had it"""
+        A, n = self.A, self.n
+        caps = [c for c in self.caps(pid) if c[0] in ('trunk', 'head')]
+
+        def gap(h):
+            best, way = np.full(n, 9.0), np.zeros((n, 3))
+            for p, r, f in ((0.5 * (h.el + h.wr), 0.045, 1.6), (0.2 * h.el + 0.8 * h.wr, 0.04, 1.2), (0.5 * (h.wr + h.tip), 0.03, 1.0), (h.tip, 0.02, 1.0)):
+                for name, a, b, rad in caps:
+                    d, q = seg_dist(p, a, b)
+                    g = d - rad - r
+                    m = g < best
+                    best, way = np.where(m, g, best), np.where(m[:, None], norm(p - q) * f, way)
+            return best, way
+        g0 = np.minimum(gap(raw)[0], 0.0)
+        for _ in range(3):
+            h = hands(A, pid)[s]
+            g, way = gap(h)
+            need = np.maximum(0, g0 - g) * ~held
+            if need.max() < 0.004:
+                return
+            amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.5)[:, 0], need) * ~held
+            arm_ik(A, pid, s, h.palm + gsm(way, 1.5) * amp[:, None], h.n, (amp > 1e-4).astype(float), cw=np.zeros(n))
+
     def fit_arms(self):
         n, X = self.n, self.X
         A = self.A
@@ -511,7 +570,7 @@ class Refit:
         contact_all = {s: np.zeros(n, bool) for s in 'LR'}
         for pid in sorted({o for o in self.owner if o}):
             own = self.owner == pid
-            h = self.hand(pid)
+            h = dict(self.hand(pid))
             fwd = self.frame(pid)[0]
             ctl = own & (self.touch != '')
             near = {s: np.linalg.norm(h[s].palm - X, axis=1) - R for s in 'LR'}
@@ -522,12 +581,20 @@ class Refit:
                 on = ctl & (np.where(auto, near[s] < 0.085, False) | (desig & ~auto) | (auto & (best == s) & (near[s] < 0.30)) | (desig & auto & (near[s] < 0.16)))
                 # no contact flicker: close holes and drop blips shorter than 5 frames
                 on = _debounce(on, 5) & ctl
-                # release / catch frame belongs to the hand
                 if not on.any():
                     continue
+                k = depop(A, pid, s, ~on)        # jumps of the baked arm while it does not hold the ball
+                if k:
+                    self.rep.setdefault('arm_jumps_spread', {})[f'{pid}.{s}'] = k
+                    h[s] = hands(A, pid)[s]
                 w = self.dirw.get((pid, s), np.zeros(n))[:, None]
                 u0 = norm(h[s].palm - X)
                 u = norm(u0 * (1 - w) + D.palm_dir(fwd, s) * w)
+                u = self.off_body(pid, u, on)
+                for a, z in spells(on):          # the grip does not skid around the ball from frame to frame
+                    if z - a > 4:
+                        u[a:z] = norm(smooth_run(u[a:z], 3.0))
+                u = self.off_body(pid, u, on)
                 tgt = X + u * HOLD
                 d = np.where(on[:, None], tgt - h[s].palm, 0)
                 L = np.linalg.norm(d, axis=1)
@@ -538,11 +605,13 @@ class Refit:
                 stat['over_limit_frames'] += int(over.sum())
                 d = d * np.minimum(1, lim / np.maximum(L, 1e-9))[:, None]
                 stat['palm_move_max'] = max(stat['palm_move_max'], float(np.linalg.norm(d, axis=1).max()))
-                rv = np.where(on[:, None], rotvec(from_to(h[s].n, -u)), 0)
-                d = fill(d, on, self.fps)
-                rv = gsm(fill(rv, on, self.fps), 1.6)
-                n_to = qrot(from_rotvec(rv), h[s].n)
-                r = arm_ik(A, pid, s, h[s].palm + d, n_to, np.where((np.abs(d).sum(1) > 1e-5) | (np.abs(rv).sum(1) > 1e-4), 1.0, 0.0))
+                d = fill(d, on, self.fps, give=0.7)
+                # the palm faces the ball: during the contact, in the short flights of a dribble and 0.2 s around both
+                near_on = closing(on, int(0.42 * self.fps))
+                far = distance(near_on)
+                cw = smooth(1 - far / (0.20 * self.fps))
+                n_to = np.where(on[:, None], -u, X - (h[s].palm + d))
+                r = arm_ik(A, pid, s, h[s].palm + d, n_to, (np.abs(d).sum(1) > 1e-5).astype(float), cw=cw)
                 stat['wrist_move_max'] = max(stat['wrist_move_max'], float(r['disp'].max()))
                 far = on & (r['gap'] > 0.02)                     # the arm is already straight: the body has to come down / closer
                 stat['out_of_reach_frames'] += int(far.sum())
@@ -565,7 +634,15 @@ class Refit:
                 amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.3)[:, 0], need)
                 amp[contact_all[s] & (self.owner == pid) & (need < 0.003)] = 0
                 opened = max(opened, float(need.max()))
-                arm_ik(A, pid, s, h[s].palm + norm(v) * amp[:, None], h[s].n, (amp > 1e-4).astype(float))
+                arm_ik(A, pid, s, h[s].palm + norm(v) * amp[:, None], h[s].n, (amp > 1e-4).astype(float), cw=np.zeros(n))
+            refresh_arm_morphs(A, pid)
+        for pid in sorted({o for o in self.owner if o}):
+            for s in 'LR':
+                held = contact_all[s] & (self.owner == pid)
+                h0 = hands(A, pid)[s]
+                if depop(A, pid, s, ~held, lim=7.0):         # whatever jump is left: spread, palm back on the ball
+                    arm_ik(A, pid, s, h0.palm, h0.n, held.astype(float), cw=np.zeros(n))
+                self.keep_out(pid, s, self.hand(pid)[s], contact_all[s] & (self.owner == pid))
             refresh_arm_morphs(A, pid)
         stat['palm_opened_max'] = opened
         self.H.clear(); self.C.clear()
@@ -631,10 +708,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--play', required=True); ap.add_argument('--anim', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--report'); ap.add_argument('--wrist', type=float, default=0.08); ap.add_argument('--dribble-wrist', type=float, default=0.14)
-    ap.add_argument('--rhythm', choices=['file', 'authored'], default='authored'); ap.add_argument('--strict-times', action='store_true'); ap.add_argument('--keep-arms', action='store_true')
+    ap.add_argument('--rhythm', choices=['file', 'authored'], default='authored'); ap.add_argument('--keep-arms', action='store_true')
     a = ap.parse_args()
     play = json.load(open(a.play))
-    r = Refit(Anim.load(a.anim), play, a.wrist, a.dribble_wrist, a.strict_times, not a.keep_arms, a.rhythm)
+    r = Refit(Anim.load(a.anim), play, a.wrist, a.dribble_wrist, not a.keep_arms, a.rhythm)
     A = r.run()
     A.save(a.out)
     if a.report:

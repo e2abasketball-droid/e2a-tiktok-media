@@ -35,12 +35,16 @@ def data(A):
     return st, ow
 
 
-def cell_view(A, J, H, f, who, size, trail=16, ax=None, scale=150):
+def cell_view(A, J, H, f, who, size, trail=16, ax=None, scale=150, near=()):
     """side view: horizontal axis `ax` (unit, plan), centred on `who`"""
     W, Ht = size
     im = Image.new('RGB', size, NAVY)
     d = ImageDraw.Draw(im)
     c = J[who]['pelvis'][f] if who else A.ball.pos[f]
+    lim = max(0.0, W / 2 - 1.6 * R * scale) / scale
+    dx = float(np.dot(A.ball.pos[f][:2] - c[:2], ax))
+    if abs(dx) > lim:               # keep the ball in the cell
+        c = c + np.array([ax[0], ax[1], 0.0]) * (dx - np.sign(dx) * lim)
     base = Ht - 14
 
     def P(p):
@@ -50,6 +54,10 @@ def cell_view(A, J, H, f, who, size, trail=16, ax=None, scale=150):
     d.line([r0, r1], fill=(230, 90, 60), width=3)
     b0, b1 = P(np.array([0, BOARD_Y, BOARD_Z[0]])), P(np.array([0, BOARD_Y, BOARD_Z[1]]))
     d.line([b0, b1], fill=GREY, width=2)
+    for k in near:                  # whoever is close to the ball, thin
+        j = J[k]
+        for a, b in (('pelvis', 'chest'), ('chest', 'head'), ('hipL', 'knL'), ('knL', 'anL'), ('hipR', 'knR'), ('knR', 'anR'), ('shL', 'elL'), ('elL', 'wrL'), ('shR', 'elR'), ('elR', 'wrR'), ('wrL', 'palmL'), ('wrR', 'palmR')):
+            d.line([P(j[a][f]), P(j[b][f])], fill=(90, 70, 110), width=2)
     if who:
         j = J[who]
         for a, b in (('pelvis', 'chest'), ('chest', 'head'), ('hipL', 'knL'), ('knL', 'anL'), ('anL', 'toeL'), ('hipR', 'knR'), ('knR', 'anR'), ('anR', 'toeR')):
@@ -113,6 +121,8 @@ def strip(paths, out, t0=0.0, t1=None, cells=14, times=None, who=None, axis=None
                 Hc[k] = hands(A, k)
             return Hc[k]
         fr = [int(round(x * A.fps)) for x in (times or np.linspace(t0, T1, cells))]
+        top = max(1.95, float(A.ball.pos[max(0, min(fr)):max(fr) + 1, 2].max()) + 0.2)
+        sc = min(scale, (ch - 18) / top)        # shots: zoom out until the arc fits
         im = Image.new('RGB', (cw * len(fr), ch + 200), NAVY)
         d = ImageDraw.Draw(im)
         last = who
@@ -128,7 +138,11 @@ def strip(paths, out, t0=0.0, t1=None, cells=14, times=None, who=None, axis=None
                 a, b = A.ball.pos[max(0, f - 25)], A.ball.pos[min(A.n - 1, f + 25)]
                 v = (b - a)[:2]
                 v = v / np.linalg.norm(v) if np.linalg.norm(v) > 0.4 else np.array([1.0, 0.0])
-            c = cell_view(A, Jc, Hc, f, o, (cw, ch), ax=np.asarray(v, float), scale=scale)
+            near = [k for k in A.players if k != o and np.linalg.norm(A.players[k].hips[f][:2] - A.ball.pos[f][:2]) < 1.3]
+            for k in near:
+                if k not in Jc:
+                    Jc[k] = A.joints(k)
+            c = cell_view(A, Jc, Hc, f, o, (cw, ch), ax=np.asarray(v, float), scale=sc, near=near)
             im.paste(c, (i * cw, 20))
             d.text((i * cw + 4, 3), f'{f / A.fps:.3f} {st[f]} {o or ""}', fill=WHITE, font=font(11))
         im.paste(curves(A, st, ow, H, t0, T1, im.width), (0, ch + 22))
