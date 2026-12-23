@@ -8,12 +8,14 @@ follow-through shooting arm up, wrist down, for half a second after the release
 """
 import numpy as np
 
-from anim import BONES
+import impact
+
+from anim import BONES, Rig
 from engine import IX, Foot, athletic, fk, foot_quat, leg_ik
 from layers import arm_ik, mixc, splice
 from layers import palm as palm_of
 from mx import align, axang, gauss, qmul, qrot, qz, segdist, smooth01, unit, wrap, yaw_of
-from plan import FPS, LA, TO, bump, dilate
+from plan import FPS, HOLD, LA, TO, bump, dilate
 from retarget import REST
 
 G = 9.81
@@ -630,25 +632,27 @@ def soft_stop(hips, lim=40.0):
 
 
 def screen_trunk(qc, hips, sc, root, scr, c):
-    """the screened defender at the contact (frame c): his trunk turns side-on, back to the screener, and gives a little. Before the foot lock"""
+    """the screened defender at the contact (frame c): the hit stops his chest, he stays low, turns side-on and goes over the screen with the near shoulder first.
+    Before the foot lock"""
     n = len(qc)
     w = bump(n, c + 1, c + 20, 14, 22)
     away = unit(gauss(root - scr, 4))
     cy = np.unwrap(yaw_of(qc[:, IX['chest']]))
     now = wrap(cy - yaw_of(qc[:, 0]))                       # chest against pelvis: never past 46 degrees
     turn = np.clip(wrap(np.arctan2(away[:, 1], away[:, 0]) - cy), np.minimum(0, np.radians(-46) - now), np.maximum(0, np.radians(46) - now))
-    turn = gauss(np.clip(turn, -np.radians(36), np.radians(36))[:, None], 6)[:, 0] * w
+    turn = gauss(np.clip(turn, -np.radians(30), np.radians(30))[:, None], 6)[:, 0] * w
     f = np.arange(n)
     jolt = np.where(f >= c, (f - c) / 4.0 * np.exp(1 - np.maximum(f - c, 0) / 4.0), 0)               # hit within 0.07 s, gone after 0.4 s
-    tilt = axang(np.stack([-away[:, 1], away[:, 0], np.zeros(n)], -1), np.radians(7) * gauss(jolt[:, None], 1.5)[:, 0])
-    qc, hips = qc.copy(), hips.copy()
-    for i, b in enumerate(BONES):
-        r = b.split('.')[0]
-        k = {'spine': 0.45, 'chest': 1.0, 'neck': 0.8, 'head': 0.5}.get(r, 1.0 if r in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb') else 0)
-        if k:
-            qc[:, i] = qmul(tilt, qmul(qz(turn * k), qc[:, i]))
-    hips[:, :2] += away * (0.03 * sc * gauss(jolt[:, None], 1.5)[:, 0])[:, None]
-    return qc, hips
+    jolt = gauss(jolt[:, None], 1.5)[:, 0]
+    qc = impact.turn_trunk(qc, qmul(axang(np.stack([-away[:, 1], away[:, 0], np.zeros(n)], -1), np.radians(10) * jolt), qz(turn)))
+    hips = hips.copy()
+    hips[:, :2] += away * (0.035 * sc * jolt)[:, None]
+    rig = Rig.get('e2a-def-v32')
+    cy0 = cy[c:c + HOLD]
+    behind = float((-away[c:c + HOLD] * np.stack([np.cos(cy0), np.sin(cy0)], -1)).sum(-1).mean()) < -0.55
+    how = impact.BEHIND if behind else impact.FRONT
+    qc, hips = impact.stay_low(rig, qc, hips, sc, c, HOLD, **how)
+    return impact.fight(qc, sc, root, scr, c, HOLD, **how), hips
 
 
 def screen_arms(rig, qc, hips, sc, root, c):

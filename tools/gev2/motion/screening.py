@@ -2,13 +2,14 @@
 athletes (touch.py), the track of the play and the time of the contact; nothing is written per play.
 
 wide_base   one still moment of the screener: feet wider than the shoulders and level, toes and knees out, pelvis over them
-take_hit    the screener gives 3 cm and 4 degrees when the other man arrives, and holds
+take_hit    the screener gives when the other man arrives (hips 5 cm, neck 12 cm, knees 4 cm), stands against it and comes back
 step_round  the swinging leg of the defender passes beside the legs of the screener
 Meet        the defender: horizontal shift and lean, frame by frame, so that the skins touch (REST) from the contact for HOLD frames and never go deeper
 bar_arm     his near arm leads him past the screener, the other one is tucked in
 """
 import numpy as np
 
+import impact
 from anim import BONES
 from behave import reach
 from engine import IX, Foot, fk, foot_quat, leg_ik
@@ -72,14 +73,19 @@ def chest_over_knees(rig, qc, hips, sc, w, deg=13.0):
     return tilt(qc, np.stack([-fw[:, 1], fw[:, 0], np.zeros(len(y))], -1), np.clip(np.radians(deg) - now, -np.radians(14), np.radians(20)) * w)
 
 
-def take_hit(qc, hips, sc, d, c, back=0.030, deg=4.5):
-    """d = horizontal direction of the push (2,), c = frame of the contact"""
+def take_hit(qc, hips, sc, d, c, back=0.055, deg=8.0, sink=0.038, turn=10.0):
+    """the screener takes the load: hips 5 cm, neck about 12 cm back, knees give 4 cm, the shoulder that is hit goes back first; then he stands against it and
+    is where he was. d = horizontal direction of the push (2,), c = frame of the contact. Before the foot lock: his feet do not move"""
     n = len(qc)
-    f = np.arange(n)
-    w = smooth01((f - c + 1) / 7) * (1 - 0.55 * smooth01((f - c - 12) / 20)) * (1 - smooth01((f - c - HOLD - 8) / 26))
     d = unit(np.asarray(d, float))
+    w = impact.give(n, c, HOLD)
     hips = hips.copy()
     hips[:, :2] += d[None] * (back * sc * w)[:, None]
+    x = (np.arange(n) - c + 1) / FPS
+    hips[:, 2] -= sink * sc * smooth01(x / 0.09) * (1 - smooth01((x - 0.14) / 0.30))
+    y = float(yaw_of(qc[c:c + 1, IX['chest']])[0])
+    side = float(np.clip(-(d @ np.array([-np.sin(y), np.cos(y)])) / 0.5, -1, 1))                       # +1: hit on his left
+    qc = impact.turn_trunk(qc, qz(np.radians(turn) * side * w))
     return tilt(qc, np.broadcast_to([-d[1], d[0], 0.0], (n, 3)), np.radians(deg) * w), hips
 
 
@@ -110,7 +116,7 @@ class Meet:
         self.core = (self.f >= c) & (self.f <= c + HOLD)
         y = yaw_of(qc[c:c + HOLD, IX['chest']])
         behind = float((self.u[c:c + HOLD] * np.stack([np.cos(y), np.sin(y)], -1)).sum(-1).mean()) < -0.55
-        self.lean_max = np.radians(11 if behind else 17)
+        self.lean_max = np.radians((impact.BEHIND if behind else impact.FRONT)['max'])
         self.s, self.th, self.sh = np.zeros(len(self.fr)), np.zeros(len(self.fr)), np.zeros(n)
 
     def apply(self, qc, hips):
@@ -175,7 +181,7 @@ def step_round(rig, qc, hips, sc, feet, scr, c, gap=0.058):
             (qt, qs), _, _ = leg_ik(qc[:, T], qc[:, S], P[:, T], P[:, S], P[:, F], P[:, F] + away * (1.5 * w)[:, None], l1, l2)
             on = w > 1e-4
             qc[on, T], qc[on, S] = qt[on], qs[on]
-    return qc
+    return impact.plant_hit(rig, qc, hips, sc, feet, c, HOLD + 10)
 
 
 def bar_arm(rig, qc, hips, sc, root, scr, c):
