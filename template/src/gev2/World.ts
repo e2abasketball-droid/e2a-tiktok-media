@@ -178,6 +178,7 @@ export class World {
       s.add(at.obj);
     });
     s.add(this.ball);
+    if (L.ball) Object.assign(this.ball.material, {sheen: L.ball, sheenRoughness: 0.4, sheenColor: new THREE.Color('#FFC08A')});   // light preset: edge of the ball
     this.fx = new FxLayer(spec.fx ?? [], a.anim, a.play, this.style.palette);
     s.add(this.fx.group);
     this.pipe = new Pipeline(gl, W, H, tier);

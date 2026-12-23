@@ -4,7 +4,7 @@ import * as THREE from 'three';
 
 export type LightDef = {color: string; k: number; from: [number, number, number]; shadow?: number};
 export type EnvRig = {top: string; horizon: string; floor: string; boxes: number; boxK: number; boxColor?: string; ribbon?: string; ribbonK?: number; front?: number; k: number};
-export type LightPreset = {env: EnvRig; hemi: [string, string, number]; lights: LightDef[]; pool: {r0: number; r1: number; min: number; c?: [number, number]}; crowd: number; /** light of the LED ribbon on hair and shoulders: keeps the people of a dark arena as silhouettes */ crowdRim?: [string, number]; /** ambient multiplier for the players only */ body?: number; /** share of the floor light that reaches the bodies from below (default 0.5) */ bounce?: number; haze?: {color: string; k: number}; beams?: number; beamColor?: string};
+export type LightPreset = {env: EnvRig; hemi: [string, string, number]; lights: LightDef[]; pool: {r0: number; r1: number; min: number; c?: [number, number]}; crowd: number; /** light of the LED ribbon on hair and shoulders: keeps the people of a dark arena as silhouettes */ crowdRim?: [string, number]; /** ambient multiplier for the players only */ body?: number; /** share of the floor light that reaches the bodies from below (default 0.5) */ bounce?: number; haze?: {color: string; k: number}; beams?: number; beamColor?: string; /** sheen of the ball's leather 0..1: the rims draw its edge, so it does not need its colour to be found */ ball?: number};
 
 const GOLD = '#FFC766', COOL = '#A9C8FF', WARM = '#FFF1DC', NEUT = '#FFFFFF';
 export const LIGHTS = {
@@ -50,15 +50,15 @@ export const LIGHTS = {
   /** FINAL A: the signature with more modelling: key a little lower, gold and cool rims 25 % stronger, a pool that hugs the half court */
   signatureV2: {body: 1.5, bounce: 0.55, env: {top: '#0C1428', horizon: '#15203A', floor: '#3E2C1A', boxes: 4, boxK: 7, ribbon: GOLD, ribbonK: 3, front: 0.9, k: 0.66}, hemi: ['#CBD7F2', '#6B4A2C', 0.4],
     lights: [{color: '#FFF0DA', k: 3.35, from: [5.5, 5, 14.5], shadow: 0.05}, {color: '#EAF0FF', k: 0.95, from: [-8, 7, 13], shadow: 0.07}, {color: GOLD, k: 2.9, from: [-9, -9, 5.5]}, {color: COOL, k: 2.7, from: [10, -8, 6]}],
-    pool: {r0: 7.5, r1: 16, min: 0.17}, crowd: 0.66, crowdRim: ['#8FA8DC', 0.13], haze: {color: '#1B2C55', k: 0.010}, beams: 0.5, beamColor: '#BFD0FF'},
+    pool: {r0: 7.5, r1: 16, min: 0.17}, crowd: 0.66, crowdRim: ['#8FA8DC', 0.13], haze: {color: '#1B2C55', k: 0.010}, beams: 0.5, beamColor: '#BFD0FF', ball: 0.7},
   /** FINAL B: dark house, one strong warm key from the side of the camera, hard rims, air */
   cinematic3d: {body: 1.9, bounce: 0.6, env: {top: '#04060C', horizon: '#0A1226', floor: '#2C1B0E', boxes: 2, boxK: 8, boxColor: '#FFE9C8', ribbon: GOLD, ribbonK: 1.8, front: 0.55, k: 0.6}, hemi: ['#93A9DA', '#4A2E16', 0.3],
     lights: [{color: '#FFE6C4', k: 4.6, from: [7.5, 4.5, 11], shadow: 0.045}, {color: GOLD, k: 3.6, from: [-9, -8, 5]}, {color: '#8FB6FF', k: 3.8, from: [9, -9, 6]}],
-    pool: {r0: 5.0, r1: 11.5, min: 0.06}, crowd: 0.24, crowdRim: ['#9DB4E6', 0.4], haze: {color: '#1B2F5E', k: 0.017}, beams: 1.35, beamColor: '#FFE3B8'},
+    pool: {r0: 5.0, r1: 11.5, min: 0.06}, crowd: 0.24, crowdRim: ['#9DB4E6', 0.4], haze: {color: '#1B2F5E', k: 0.017}, beams: 1.35, beamColor: '#FFE3B8', ball: 0.8},
   /** FINAL C: big soft sources, short soft shadows, the same light everywhere on the half court; rims only as thin outlines */
   tacticalPro: {body: 1.5, bounce: 0.6, env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.95}, hemi: ['#F2F6FF', '#94785A', 0.8],
     lights: [{color: '#FFFBF4', k: 2.0, from: [4, 6, 15], shadow: 0.12}, {color: '#FFFFFF', k: 0.8, from: [-7, 5, 13], shadow: 0.16}, {color: '#FFE2B0', k: 1.7, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 1.7, from: [9, -8, 6]}],
-    pool: {r0: 11, r1: 21, min: 0.42}, crowd: 0.3, haze: {color: '#323C58', k: 0.004}},
+    pool: {r0: 11, r1: 21, min: 0.42}, crowd: 0.3, haze: {color: '#323C58', k: 0.004}, ball: 0.5},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);

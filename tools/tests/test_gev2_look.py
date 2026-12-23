@@ -72,6 +72,12 @@ def test_blown_and_crushed():
     assert any('blown' in n for n in r['notes'])
 
 
+def test_clipped_cloth_is_counted_per_team():
+    r = LG.measure(*scene(kit_o=(0, 0, 0), kit_x=(255, 255, 255)))['cloth_clip']
+    assert r['O'] == {'blown': 0.0, 'crushed': 100.0} and r['X'] == {'blown': 100.0, 'crushed': 0.0}
+    assert all(v == 0 for q in LG.measure(*scene())['cloth_clip'].values() for v in q.values())
+
+
 def test_a_player_in_front_of_the_other_is_not_background():
     """the ring counts free floor only: a white defender behind a navy attacker must not raise his contrast"""
     img, m = scene(kit_o=(195, 148, 90)); img[800:1100, 360:400] = 255; m[800:1100, 360:400] = (0, 255, 0)

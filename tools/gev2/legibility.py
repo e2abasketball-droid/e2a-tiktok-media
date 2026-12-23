@@ -15,7 +15,7 @@ What the numbers are (Lab = CIELAB of the display values, distance dE = euclidea
   ratio      luminance contrast (Y1 + 0.05) / (Y2 + 0.05) of the same pair (WCAG formula)
   ball       dE and size of the ball (diameter in px at 1080 and at 360 px width)
   digits     height of the tallest number that can be seen, px at 360; dE digits / cloth
-  clip       share of pixels at 254+ (blown) or under 4 (crushed) in all channels, %
+  clip       share of pixels at 254+ (blown) or under 4 (crushed) in all channels, %; cloth_clip = the same inside the cloth of a team
   L          mean lightness of the picture, 0..100
 The limits in LIMITS are our own working values for a phone held at 30 cm (judgement, not a norm)."""
 import argparse, json, os, re, subprocess, sys
@@ -143,6 +143,8 @@ def measure(rgb, mask):
         res['views'][v] = q
     l = linear(rgb)
     res['blown'] = round(float((rgb >= 254).all(-1).mean() * 100), 3); res['crushed'] = round(float((rgb < 4).all(-1).mean() * 100), 2)
+    # the same inside the cloth of each team: a dark kit without folds or a white one without weave has lost its material
+    res['cloth_clip'] = {t: {'blown': round(float((rgb[near[t]] >= 254).all(-1).mean() * 100), 2), 'crushed': round(float((rgb[near[t]] < 4).all(-1).mean() * 100), 2)} for t in 'OX' if near[t].any()}
     res['meanL'] = round(float(lab(l)[..., 0].mean()), 1)
     fl = c['floor'] & ~ring(c['O_any'] | c['X_any'], 0, 2)
     if fl.any(): res['floorL'] = round(float(lab(l)[fl][:, 0].mean()), 1)
@@ -160,6 +162,7 @@ def judge(r):
     if r.get('ball') and r['ball']['px360'] < LIMITS['ball360']: n.append(f'ball {r["ball"]["px360"]} px at 360')
     if r['digits']['px360'] and r['digits']['px360'] < LIMITS['digits360']: n.append(f'digits {r["digits"]["px360"]} px at 360')
     if r['blown'] > LIMITS['clip']: n.append(f'blown {r["blown"]} %')
+    n += [f'cloth {t}: {k} {q[k]} %' for t, q in r['cloth_clip'].items() for k in q if q[k] > LIMITS['clip']]
     return n
 
 
@@ -269,10 +272,11 @@ def times(a, names, cam):
 
 def markdown(table):
     g = lambda q, k: '-' if not q else q[k]
-    L = ['| picture | O dE (worst) | O dark / light | O ratio | X dE (worst) | X dark / light | X ratio | ball dE | dim O/X | grey O/X | deut O/X | digits px@360 | ball px@360 | blown % | crushed % | L | s/frame |', '|' + '---|' * 17]
+    clip = lambda r, t: '-' if t not in r['cloth_clip'] else round(sum(r['cloth_clip'][t].values()), 2)
+    L = ['| picture | O dE (worst) | O dark / light | O ratio | X dE (worst) | X dark / light | X ratio | ball dE | dim O/X | grey O/X | deut O/X | digits px@360 | ball px@360 | blown % | crushed % | cloth clipped O/X % | L | s/frame |', '|' + '---|' * 18]
     for n, r in table.items():
         v = r['views']; q = v['large']; t = lambda w: '/'.join(str(g(v[w][k], 'dE')) for k in 'OX')
-        L.append(f"| {n} | {g(q['O'], 'dE')} ({g(q['O'], 'worst')}) | {g(q['O'], 'on_dark')} / {g(q['O'], 'on_light')} | {g(q['O'], 'ratio')} | {g(q['X'], 'dE')} ({g(q['X'], 'worst')}) | {g(q['X'], 'on_dark')} / {g(q['X'], 'on_light')} | {g(q['X'], 'ratio')} | {g(q.get('ball'), 'dE')} | {t('dim45')} | {t('grey')} | {t('deuteranopia')} | {r['digits']['px360']} | {r.get('ball', {}).get('px360', '-')} | {r['blown']} | {r['crushed']} | {r['meanL']} | {r.get('seconds', '-')} |")
+        L.append(f"| {n} | {g(q['O'], 'dE')} ({g(q['O'], 'worst')}) | {g(q['O'], 'on_dark')} / {g(q['O'], 'on_light')} | {g(q['O'], 'ratio')} | {g(q['X'], 'dE')} ({g(q['X'], 'worst')}) | {g(q['X'], 'on_dark')} / {g(q['X'], 'on_light')} | {g(q['X'], 'ratio')} | {g(q.get('ball'), 'dE')} | {t('dim45')} | {t('grey')} | {t('deuteranopia')} | {r['digits']['px360']} | {r.get('ball', {}).get('px360', '-')} | {r['blown']} | {r['crushed']} | {clip(r, 'O')}/{clip(r, 'X')} | {r['meanL']} | {r.get('seconds', '-')} |")
     return '\n'.join(L) + '\n'
 
 
