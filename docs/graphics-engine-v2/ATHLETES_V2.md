@@ -89,7 +89,11 @@ Same meshes and textures, other material parameters:
 | Knit of the cloth, seen from close only | none | 0.55 | 1 |
 | Folds of the cloth | 0.75 | 1 | 1.25 |
 
-FINISH_VERDICT
+**Recommendation: `semi`, and it is the default.** All three stand beside the production player in `14_finishes.jpg` (same pose, camera, light,
+kit). From the tactical camera nobody can tell the three apart: body, hair, shoes and kit carry the picture, so the choice is made by the close shot.
+There `stylised` loses the beard and the modelling of the face and turns reddish; `realistic` puts sharp wet highlights on shoulders and neck, which
+read as plastic under arena light, and darkens the face; `semi` keeps the face readable and gives the shoulder one broad soft light. Judged by eye.
+
 The knit is procedural and fades out before one cell is two pixels wide, so it cannot shimmer or make moire at a distance; the herringbone of the
 sole does the same.
 
@@ -107,9 +111,10 @@ jerseys in greyscale, 25 and more is clearly apart; colour difference dE for a s
 
 Numbers: lightness of the digits against the jersey 79.8 (white), 85.3 (navy), 87.2 (black), 55.3 (gold), 58.2 (lab). They are bigger than in the first
 build and the two lines round them thinner (`LAYOUTS.a4.ring`), because at 9 px the old double line closed the gaps of an 8. At 360 px width, from
-the tactical camera (14 m, 42 degrees), back numbers are 10.3 to 17.9 px high with a stroke of 2.2 to 3.8 px (before 9.1 to 15.9 px), front
-numbers 6.6 to 11.5 px with 1.4 to 2.4 px (before 5.6 to 9.7 px). So: the back can be read on every player, the front of the far players cannot;
-use the floor label there.
+the tactical camera (14 m, 42 degrees), back numbers are 10.3 to 17.9 px high with a stroke of 2.1 to 3.6 px (before 9.1 to 15.9 px and 1.9 to 3.3 px), front
+numbers 6.6 to 11.5 px with 1.6 to 2.8 px (before 5.6 to 9.7 px and 1.2 to 2.0 px). Digits are 16 % wider than Anton draws them; two-digit back numbers
+stay inside the cloth between the arm holes (`LAYOUTS.a4.fit`, scale 0.96). So: the back can be read on every player, the front of the far players
+cannot; use the floor label there.
 
 ## Loading outside the engine
 1. `GLTFLoader` reads the files as they are. The look inside the GLB is the character of the profile + white kit + finish `semi`.

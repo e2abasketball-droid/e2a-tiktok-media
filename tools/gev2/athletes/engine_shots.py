@@ -227,14 +227,20 @@ def model(prof, lod=''):
     return {'glb': f'{d}a4_{prof}{lod}.glb', 'rig': f'{d}a4-{prof}.rig.json', 'extras': f'{d}a4_{prof}_extras.glb', 'kind': 'a4', 'frontU': 0.25}
 
 
-def lineup(name, who, serve, eye=(0.0, 1.0), at=(0.0, 9.0), level=None):
+def far(width, height, wpx, hpx, fov=14):
+    """distance from which a camera sees width x height metres"""
+    return max(height, width * hpx / wpx) / 2 / math.tan(math.radians(fov / 2))
+
+
+def lineup(name, who, serve, eye=(0.0, 1.0), at=(0.0, 9.0), level=None, dist=1e3):
     """writes an animation of 0.1 s into the bundle. who: [dict(id, x (m along the picture, left to right), sc, turn (degrees away from the camera), pose, team)];
-    eye = horizontal direction from the players to the camera; level = put every head at this height (portraits)"""
+    eye = horizontal direction from the players to the camera, dist = how far away it is: everybody shows the same side; level = put every head at this
+    height (portraits)"""
     e = unit(np.array([eye[0], eye[1], 0.0])); right = np.array([-e[1], e[0], 0]); P = {}; n = 7
     for w in who:
         play, pid, t = w.get('pose', CALM); A = anim(play); p = A.players[pid]; f = min(A.n - 1, int(round(t * A.fps))); r = Rig.get(p.rig)
         fw = qrot(p.q[f, r.index['chest']], qrot(qconj(r.R[r.index['chest']]), np.array([0, -1.0, 0])))
-        want = math.atan2(e[1], e[0]) + math.radians(w.get('turn', 0)); h = (want - math.atan2(fw[1], fw[0])) / 2
+        to = e * dist - right * w['x']; want = math.atan2(to[1], to[0]) + math.radians(w.get('turn', 0)); h = (want - math.atan2(fw[1], fw[0])) / 2
         z = np.array([0, 0, math.sin(h), math.cos(h)]); q = qmul(np.tile(z, (p.q.shape[1], 1)), p.q[f])
         H = r.fk(q[None], np.zeros((1, 3)), w['sc'])[0]
         low = min(r.point(q[None], H[None], w['sc'], f'foot.{s}', r.restJoints[f'{k}{s}'])[0][2] for s in 'LR' for k in ('heel', 'ball'))
@@ -248,9 +254,8 @@ def lineup(name, who, serve, eye=(0.0, 1.0), at=(0.0, 9.0), level=None):
 
 def line_spec(name, width, height, wpx, hpx, eye=(0.0, 1.0), at=(0.0, 9.0), zc=1.05, up=0.05, tier='PRODUCTION', style='signature', fov=14, **kw):
     """camera square to the line that frames `width` x `height` metres"""
-    asp = wpx / hpx; hh = max(height, width / asp)
     s = {'anim': f'gev2/anim/{name}.anim.json', 'style': style, 'tier': tier, 'cast': 'a4', 'fps': 30, 'duration': 0.1, 'width': wpx, 'height': hpx, 'focus': False,
-         'camera': cam((eye[0], eye[1], up), (at[0], at[1], zc), hh / 2 / math.tan(math.radians(fov / 2)), fov)}
+         'camera': cam((eye[0], eye[1], up), (at[0], at[1], zc), far(width, height, wpx, hpx, fov), fov)}
     return {**s, **kw}
 
 
@@ -260,8 +265,8 @@ def cast_jobs(serve, tier, style='tacticalStudio', lod=''):
     for k in (0, 6):
         g = C[k:k + 6]
         pl = {f'P{i}': {'model': model(pr, lod), 'character': {'$cast': c}, 'num': str(int(c[1:]) + 3), 'kit': 'navy' if k == 0 else 'white'} for i, (c, pr) in enumerate(g)}
-        lineup(f'cast{k}', [dict(id=f'P{i}', x=(i - 2.5) * 0.98, sc=PROFILE[pr], turn=32, team='O') for i, (c, pr) in enumerate(g)], serve)
-        lineup(f'heads{k}', [dict(id=f'P{i}', x=(i - 2.5) * 0.60, sc=PROFILE[pr], turn=32, team='O') for i, (c, pr) in enumerate(g)], serve, level=1.60)
+        lineup(f'cast{k}', [dict(id=f'P{i}', x=(i - 2.5) * 0.98, sc=PROFILE[pr], turn=32, team='O') for i, (c, pr) in enumerate(g)], serve, dist=far(5.9, 2.22, 2160, 820))
+        lineup(f'heads{k}', [dict(id=f'P{i}', x=(i - 2.5) * 0.60, sc=PROFILE[pr], turn=32, team='O') for i, (c, pr) in enumerate(g)], serve, level=1.60, dist=far(3.6, 0.6, 2160, 480))
         J.append((f'body{k}', line_spec(f'cast{k}', 5.9, 2.22, 2160, 820, zc=1.0, tier=tier, style=style, players=pl)))
         J.append((f'head{k}', line_spec(f'heads{k}', 3.6, 0.6, 2160, 480, zc=1.64, tier=tier, style=style, players=pl)))
     return J
@@ -273,11 +278,11 @@ def finish_jobs(serve, tier, who='c1'):
     pl = {}
     for i, (n, f) in enumerate(L):
         pl[f'F{i}'] = {'model': {'glb': 'players3d/e2a_player_off_v32_straps.glb', 'bias': True}, 'num': '4', 'skin': '#6A4532', 'hair': '#15100D'} if f is None else {'model': model(pr), 'character': {'$cast': who, 'finish': f}, 'num': '4'}
-    lineup('finish', [dict(id=f'F{i}', x=(i - 1.5) * 1.0, sc=PROFILE[pr], turn=28, team='O') for i in range(4)], serve)
-    lineup('finishx', [dict(id=f'F{i}', x=(i - 1.5) * 0.72, sc=PROFILE[pr], turn=28, team='O') for i in range(4)], serve)
-    far = line_spec('finish', 11.4, 3.0, 1080, 400, zc=0.95, up=0.55, tier=tier, players=pl, fov=22)
+    lineup('finish', [dict(id=f'F{i}', x=(i - 1.5) * 1.0, sc=PROFILE[pr], turn=28, team='O') for i in range(4)], serve, dist=far(11.4, 3.0, 1080, 400, 22))
+    lineup('finishx', [dict(id=f'F{i}', x=(i - 1.5) * 0.72, sc=PROFILE[pr], turn=28, team='O') for i in range(4)], serve, dist=far(2.9, 0.98, 1920, 650))
+    wide = line_spec('finish', 11.4, 3.0, 1080, 400, zc=0.95, up=0.55, tier=tier, players=pl, fov=22)
     near = line_spec('finishx', 2.9, 0.98, 1920, 650, zc=1.42, up=0.03, tier=tier, players=pl)
-    return [('far', far), ('close', near)]
+    return [('far', wide), ('close', near)]
 
 
 def kit_jobs(serve, tier):
@@ -286,7 +291,7 @@ def kit_jobs(serve, tier):
     for i, k in enumerate(K):
         for j, turn in enumerate((14, 180 + 14)):
             pl[f'K{i}{j}'] = {'model': model('alero'), 'character': {'$cast': 'c3'}, 'kit': k, 'num': str((23, 8, 14, 5, 30)[i])}; who.append(dict(id=f'K{i}{j}', x=(i * 2 + j - 4.5) * 0.86, sc=0.914, turn=turn, team='O'))
-    lineup('kits', who, serve)
+    lineup('kits', who, serve, dist=far(8.7, 2.2, 2400, 640))
     return [('kits', line_spec('kits', 8.7, 2.2, 2400, 640, zc=1.0, tier=tier, players=pl))]
 
 
