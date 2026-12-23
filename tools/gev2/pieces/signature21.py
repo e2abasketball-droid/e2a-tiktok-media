@@ -7,17 +7,18 @@ writes <dir>/edit.json (cameras, effects, words, sound), then prints what the li
 
 | shot   | film s      | speed                         | camera                                                                    | what the viewer learns                              | words                     |
 |--------|-------------|-------------------------------|---------------------------------------------------------------------------|-----------------------------------------------------|---------------------------|
-| hook   | 0.0 - 1.5   | 1.0                           | close, low, behind the man with the ball: his man's face, the ball        | the name of the play, who to watch                  | World Type, one task      |
-| live   | 1.5 - 6.0   | 1.0                           | one take from the side of the run: both screens, the pass, the finish     | the WHOLE play, cause and result                    | one word per screen       |
-| again  | 6.0 - 11.5  | 1.0, 0.28 on the hit, 1.15 s  | one take: from the first screen to the second, half round the hit, then   | why: who gets hit, who is free, where the ball goes | REPLAY, two lines, one    |
-|        |             | of stand, 1.0                 | with the free man to the ring                                             |                                                     | gold line for the pass    |
-| finish | 11.5 - 14.5 | 0.33 to the ring, then 1.0    | the other side of the ring: face, hands, net, landing                     | the reward                                          | REPLAY                    |
+| hook   | 0.0 - 1.5   | 1.0                           | close and low beside the man with the ball: the ball, his man's face      | the name of the play and what to look for           | World Type, one line      |
+| live   | 1.5 - 6.0   | 1.0                           | one take from the ball to the side of the run: both screens, pass, finish | the WHOLE play, cause and result                    | one word per screen       |
+| again  | 6.0 - 11.5  | 1.0, 0.28 on the hit, 1.15 s  | one take: beside the hit; round to the front of the free man while time   | why: who gets hit, who is free, where the ball goes | REPLAY, two lines, one    |
+|        |             | of stand, 1.0                 | stands still; with him and the ball to his last step                      |                                                     | gold line for the pass    |
+| finish | 11.5 - 14.5 | 1.0, 0.28 to 0.4 from the     | the other side of the ring: face, hands, net, and down with him           | the reward                                          | REPLAY                    |
+|        |             | take-off to the net, then 1.0 |                                                                           |                                                     |                           |
 | card   | 14.5 - 16.0 | -                             | navy                                                                      | what to take home                                   | logo, one line            |
 
 THE CLOCK. Real speed first: the play runs from 5.0 s before the make to 1.0 s after it without a stop. Music cine-02 (120 beats per minute, one beat = 0.5 s) starts at its second 3.0, so the first make falls on
 its drop (8.0) and the second one on its climax (16.0), in every reel. Every cut is on a beat and never on a contact or while the ball is in the air.
 
-THE NEXT PLAY. A row in PIECE: the name for the hall and six short lines, and only where the figures ask for it the angles of a shot (`'cam': {'again': {'yaw': (-84, -60)}}`). Without a row the reel is a draft with
+THE NEXT PLAY. A row in PIECE: the name for the hall and six short lines, and only where the figures ask for it the angles of a shot (`'cam': {'live': {'yaw': (-20, -50)}, 'again0': {'pitch': 78}}`: a whole shot, or one of its looks). Without a row the reel is a draft with
 the default words of a coach. Everything else (contacts, who is free, who throws, the way of the ball, the side of the camera) is read from the play, its intelligence file and the baked bodies.
 """
 import argparse
@@ -50,7 +51,6 @@ PIECE = {
 # default words of a coach for a kind of event: while it happens, and what it did (for the replay)
 SAY = {'screen_impact': ('Screen.', 'He never sees it.'), 'advantage': ('He is past him.', 'One man is beaten.'), 'help_commit': ('Help.', 'The help has to come.'), 'superiority': ('Overload.', 'They are one short.'),
        'closeout': ('Late.', 'A long way to run.'), 'double_team': ('Two on the ball.', 'Two on the ball.')}
-NUMBERS = {'O1': 4, 'O2': 11, 'O3': 8, 'O4': 23, 'O5': 15, 'X1': 7, 'X2': 10, 'X3': 21, 'X4': 9, 'X5': 14}       # shirts of the ten athletes (kits.ts)
 
 
 def row_of(pid):
@@ -78,7 +78,7 @@ def replay_plan(hit, freeze, fly):
     """seconds the time stands still, end of the slow part and seconds of the replay before it: as much as there is room for, less when a long time passes between the hit and the read"""
     for still, tail in ((STAND, 0.30), (STAND, 0.15), (0.9, 0.15), (0.7, 0.05)):
         s0, s1 = around(hit, freeze, tail)
-        lead = AGAIN - fly - 0.12 - still - after(s1, freeze) - (s1 - s0) / SLOW - 0.16
+        lead = AGAIN - fly - 0.14 - still - after(s1, freeze) - (s1 - s0) / SLOW - 0.16
         if lead >= 0.2:
             break
     return still, s0, s1, lead
@@ -87,7 +87,7 @@ def replay_plan(hit, freeze, fly):
 def last_cut(ps, jump, hit, freeze):
     """play second of the cut to the finish: his last step, the ball in both hands, never while it is in the air; earlier when the replay has no room for all of it"""
     s0, s1 = around(hit, freeze)
-    room = AGAIN - 0.12 - STAND - after(s1, freeze) - (s1 - s0) / SLOW - 0.5      # play seconds the replay has left after the pass begins
+    room = AGAIN - 0.14 - STAND - after(s1, freeze) - (s1 - s0) / SLOW - 0.5      # play seconds the replay has left after the pass begins
     return max(ps['t1'] + 0.06, min(max(ps['t1'] + 0.1, jump - 0.22), ps['t0'] + room, jump - 0.1))
 
 
@@ -96,17 +96,17 @@ def times(p, hit, freeze, throw, take, jump):
     start = max(0.02, p.made - MAKE)                              # real speed: film second = play second minus this
     hook, live = keys((0, start), (HOOK, start + HOOK)), keys((0, start + HOOK), (LIVE, start + HOOK + LIVE))
     # the third shot is written backwards from its end: real speed from the pass to the last step, the stand, the hit, and before it as much of the play at real speed as there is room for
-    go = AGAIN - (take - throw) - 0.12                            # time runs again here
+    go = AGAIN - (take - throw) - 0.14                            # time runs again here
     still, slow0, slow1, lead = replay_plan(hit, freeze, take - throw)
     if lead <= 0:
         raise SystemExit(f'the replay has no room for the hit at {hit} s and the read at {freeze} s')
     stand, c0 = go - still, lead + 0.16
     c1 = c0 + (slow1 - slow0) / SLOW                              # the hit is over
-    again = [(0, slow0 - 0.1 - lead), (lead, slow0 - 0.1), (c0, slow0), (c0 + (hit - slow0) / SLOW, hit), (c1, slow1), (stand, freeze), (go, freeze), (go + 0.12, throw), (AGAIN, take)]
+    again = [(0, slow0 - 0.1 - lead + 0.01), *([(lead - 0.12, slow0 - 0.21)] if lead > 0.3 else []), (lead, slow0 - 0.1), (c0, slow0), (c0 + (hit - slow0) / SLOW, hit), (c1, slow1), (stand, freeze), (go, freeze), (go + 0.12, throw), (go + 0.3, throw + 0.16), (AGAIN - 0.1, take - 0.1), (AGAIN, take)]
     up, make, fall = max(0.1, jump - 0.04 - take), MAKE2 - HOOK - LIVE - AGAIN, p.made + 0.1      # real speed to the jump, slow from the take-off until the ball is through the net, real speed again
     slow = (p.made - (take + up)) / (make - up)
     end = make + (fall - p.made) / slow
-    finish = keys((0, take), (up, take + up), (make, p.made), (end, fall), (end + 0.16, fall + 0.1), (FINISH, fall + 0.1 + FINISH - end - 0.16))
+    finish = keys((0, take), (up, take + up), (make, p.made), (end, fall), (end + 0.16, fall + 0.1), (end + 0.36, fall + 0.28), (FINISH - 0.1, fall + 0.18 + FINISH - end - 0.36), (FINISH, fall + 0.28 + FINISH - end - 0.36))
     return {'hook': hook, 'live': live, 'again': keys(*again), 'finish': finish}, {'hit': c0 + (hit - slow0) / SLOW, 'stand': stand, 'go': go}
 
 
@@ -176,13 +176,16 @@ def build(pid):
     ball, hero = ps['from'], end['from']
     jump = p.marks.get('finish.takeoff', end['t0'] - 0.35)
     take = last_cut(ps, jump, two['t0'], freeze)
-    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': f"Watch number {NUMBERS[two['players'][1]]}.", 'one': SAY[one['type']][0], 'two': SAY[two['type']][0], 'why': SAY[two['type']][1], 'read': 'Now he is free.', 'card': 'Read it. Play it.', 'cam': {}, **row_of(pid)}
-    row = {'cam': {}, **row}
+    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': 'See it once. Then why.', 'one': SAY[one['type']][0], 'two': SAY[two['type']][0], 'why': SAY[two['type']][1], 'read': 'Now he is free.', 'card': 'Read it. Play it.', 'cam': {}, **row_of(pid)}
     T, C = times(p, two['t0'], freeze, ps['t0'], take, jump)
     side = -1 if p.at(ball, ps['t0'])[0] < 0 else 1               # the camera stands on the other side of the man who throws, so the man who runs to the ring passes in front of everybody else
     at = np.array([p.at(hero, ps['t1'])[0], p.at(hero, ps['t1'])[1]])
     screener, victim = two['players'][:2]
-    first = [x for x in dict.fromkeys([ball, *one['players'][:2]])]
+    spot = lambda x, t: np.array(p.at(x, t)[:2], float)
+    t0 = T['hook'][0][1] + HOOK / 2
+    man = p.holder(t0) or ball                                    # who has the ball in the hook, and who guards him
+    guard = min((x for x in p.raw['tracks'] if x[0] != man[0]), key=lambda x: np.linalg.norm(spot(x, t0) - spot(man, t0)))
+    near = lambda who, t, ids, r=6.5: [x for x in dict.fromkeys(ids) if np.linalg.norm(spot(x, t) - spot(who, t)) < r]      # a man on the other side of the court would make everybody else small
     S = []
 
     def shot(beat, seconds, camera, why, essential, role, **more):
@@ -191,30 +194,29 @@ def build(pid):
                   'cam': {'role': role, 'beat': beat, 'why': why, 'essential': essential, **({'allow': allow} if allow else {})}, **more})
 
     def look(beat, **k):
-        """a Look with the angles of the row, if it has some"""
-        return View(**{**k, **row['cam'].get(beat, {})})
+        """a Look with the angles of the row, if it has some: for the whole shot (`again`) or for one of its looks (`again1`)"""
+        return View(**{**k, **row['cam'].get(beat.rstrip('0123456789'), {}), **row['cam'].get(beat, {})})
 
     # 1 hook: he moves from the first frame; the ball beside him, the face of his man; the word stands on the boards behind them. The camera walks from the side of the ball to his back
     c = Cam(pid, T['hook'], HOOK)
-    guard = one['players'][1] if one['type'] == 'screen_impact' else one['players'][0]
-    rigs = c.keys(look('hook', what=[f'{ball}:core', f'{guard}:core', 'ball'], yaw=(-side * 38, -side * 17), pitch=82, fov=40, tall=0.44, wide=0.64, at=(0.49, 0.515), calm=0.8, push=(1.0, 0.95), low=0.7))
-    shot('hook', HOOK, rigs, 'the play begins', [{'ids': [ball, guard]}], 'hero',
-         fx=[{'fx': 'worldType', 'args': {'lines': [row['word']], **hang(p, c.S, rigs, T['hook'], [ball, guard]), 'look': 'signature', 'from': -0.9}}], focus=[{'at': 0, 'on': ball, 'aperture': 0.03, 'range': 14}])
+    rigs = c.keys(look('hook', what=[f'{man}:core', f'{guard}:core', 'ball'], yaw=(-side * 38, -side * 17), pitch=82, fov=40, tall=0.44, wide=0.64, at=(0.49, 0.515), calm=0.8, push=(1.0, 0.95), low=0.7))
+    shot('hook', HOOK, rigs, 'the play begins', [{'ids': [man, guard]}], 'hero',
+         fx=[{'fx': 'worldType', 'args': {'lines': [row['word']], **hang(p, c.S, rigs, T['hook'], [man, guard]), 'look': 'signature', 'colors': {'glow': 0.5}, 'from': -0.9}}], focus=[{'at': 0, 'on': man, 'aperture': 0.03, 'range': 14}])
     # 2 the whole play once, one take, real speed
     c = Cam(pid, T['live'], LIVE)
     clip = lambda t: t - T['live'][0][1]
     turn = (side * 27, side * 66)                                 # the ball side first, the side of the run at the end: 44 degrees from the hook, 32 from the replay
-    a = look('live0', what=[*(f'{x}:core' for x in first), f'{victim}:core', 'ball'], yaw=turn, pitch=77, fov=38, tall=0.62, wide=0.86, at=(0.5, 0.5), calm=1.0, low=0.9)
-    b = look('live1', what=[f'{ball}:core', f'{hero}:core', f'{victim}:core', f'{screener}:chest', 'ball'], yaw=turn, pitch=78, fov=38, tall=0.62, wide=0.86, at=(0.5, 0.5), calm=1.0, low=0.9)
+    a = look('live0', what=[*(f'{x}:core' for x in near(p.holder(one['t0']) or man, one['t0'], [man, *one['players'][:2], victim])), 'ball'], yaw=turn, pitch=77, fov=38, tall=0.62, wide=0.82, at=(0.485, 0.5), calm=1.0, low=0.9)
+    b = look('live1', what=[*(f'{x}:core' for x in near(ball, freeze, [ball, hero, victim])), *(f'{x}:chest' for x in near(ball, freeze, [screener])), 'ball'], yaw=turn, pitch=78, fov=38, tall=0.62, wide=0.86, at=(0.5, 0.5), calm=1.0, low=0.9)
     e = look('live2', what=[f'{hero}:core', 'ball', 'rim'], yaw=turn, pitch=81, fov=38, tall=0.64, wide=0.7, at=(0.5, 0.5), calm=1.5, low=0.9)
-    shot('live', LIVE, c.keys(a, (clip(one['t0']) - 0.2, clip(ps['t0']) - 0.2, b), (clip(ps['t0']) - 0.2, clip(ps['t1']) + 0.4, e)), 'the whole play as it happens',
-         [{'ids': [ball, one['players'][0]], 't1': two['t0'] - 0.1}, {'ids': [hero, victim, screener], 't0': two['t0'] - 0.1, 't1': ps['t0']}, {'ids': [hero], 't0': ps['t0']}], 'action')
+    shot('live', LIVE, c.keys(a, (clip(one['t0']) - 0.2, clip(ps['t0']) - 0.2, b), (clip(ps['t0']) - 0.3, clip(ps['t1']) + 0.45, e)), 'the whole play as it happens',
+         [{'ids': [p.holder(one['t0']) or man, one['players'][0]], 't1': two['t0'] - 0.1}, {'ids': [hero, victim, screener], 't0': two['t0'] - 0.1, 't1': ps['t0']}, {'ids': [hero], 't0': ps['t0']}], 'action')
     # 3 why, one take from the side: the second contact close and slow, the picture opens while time stands still, then with the ball to the free man
     c = Cam(pid, T['again'], AGAIN)
     arc = p.real_arc(ps)
     turn = Turn(side * 98, side * 66, (C['hit'] + 0.2) / AGAIN, (C['stand'] + 0.4) / AGAIN)      # when the hit has been seen the camera goes round to the front of the free man; it is there while time still stands
-    a = look('again0', what=[f'{victim}:core', f'{screener}:core'], yaw=turn, pitch=81, fov=36, tall=0.6, wide=0.62, at=(0.47, 0.5), calm=1.0, low=0.8)
-    b = look('again1', what=[f'{screener}:core', f'{victim}:core', f'{hero}:core', f'{ball}:upper', 'ball'], yaw=turn, pitch=79, fov=36, tall=0.6, wide=0.8, at=(0.5, 0.52), calm=0.8, low=0.9)
+    a = look('again0', what=[f'{victim}:core', f'{screener}:core'], yaw=turn, pitch=81, fov=36, tall=0.6, wide=0.68, at=(0.45, 0.5), calm=1.0, low=0.8)
+    b = look('again1', what=[*(f'{x}:core' for x in near(hero, freeze, [screener, victim, hero])), *(f'{x}:upper' for x in near(hero, freeze, [ball])), 'ball'], yaw=turn, pitch=79, fov=36, tall=0.6, wide=0.8, at=(0.5, 0.52), calm=0.8, low=0.9)
     e = look('again2', what=[f'{hero}:core', 'ball'], yaw=turn, pitch=81, fov=36, tall=0.6, wide=0.7, at=(0.5, 0.5), calm=1.2, low=0.9)
     shot('again', AGAIN, c.keys(a, (C['hit'] + 0.2, C['stand'] + 0.45, b), (C['go'] - 0.1, AGAIN - 0.1, e)), two['text'],
          [{'ids': [screener, victim], 't1': freeze - 0.02}, {'ids': [hero], 't0': freeze - 0.05}], 'action', allow=['contact'],
@@ -226,6 +228,12 @@ def build(pid):
     ring = dict(yaw=(-side * 106, -side * 116), pitch=(87, 85), fov=42, low=0.5)
     a = look('finish', what=[[0.1, 1.9, 0.0], 'rim', [0.0, 1.575, 3.75]], tall=0.86, wide=0.7, at=(0.54, 0.48), calm=0.4, **ring)
     b = look('finish1', what=[f'{hero}:core', 'ball'], tall=0.6, wide=0.6, at=(0.5, 0.48), calm=0.8, **ring)
+    far = spot(hero, end['t0']) - np.array([0.0, 1.575])
+    if np.linalg.norm(far) > 3:                                   # a shot from outside: from the ring to the face of the man who shoots, then with the ball
+        front = math.degrees(math.atan2(far[0], -far[1]))
+        away = dict(yaw=(front + 26, front + 16), pitch=84, fov=40, low=0.9, calm=1.0)
+        a = look('finish', what=[f'{hero}:core', 'ball'], tall=0.56, wide=0.6, at=(0.5, 0.48), **away)
+        b = look('finish1', what=[f'{hero}:core', 'ball'], tall=0.7, wide=0.7, at=(0.5, 0.46), **away)
     shot('finish', FINISH, c.keys(a, (MAKE2 - HOOK - LIVE - AGAIN + 0.2, FINISH + 0.2, b)), f'{hero} finishes', [{'ids': [hero]}], 'hero', allow=['line', 'angle'], focus=[{'at': 0, 'on': hero, 'aperture': 0.05, 'range': 5}])
     # 5 the card
     S.append({'anim': p.anim, 'duration': CARD, 'still': 'navy', 'camera': [{'at': 0, 'rig': {'type': 'orbit', 'target': [0, 5, 1], 'dist': 12, 'pitch': 60, 'yaw': 0, 'fov': 40}}]})
