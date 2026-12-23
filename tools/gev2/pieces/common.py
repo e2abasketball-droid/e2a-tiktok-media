@@ -36,6 +36,24 @@ class Play:
         u = min(1.0, max(0.0, (t - a[0]) / max(1e-6, b[0] - a[0])))
         return (a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u)
 
+    def holder(self, t):
+        """who has the ball at play second t (the passer while it is in the air)"""
+        for b in self.raw['ball']:
+            if b['type'] == 'hold' and t <= b['to']:
+                return b['player']
+            if b['type'] != 'hold' and t < b['t1']:
+                return b.get('from', b.get('player'))
+        return self.finish['from'] if self.finish else None
+
+    def grounded(self, t):
+        """t, or the moment before the pass that is in the air at t: a cut never hides a pass"""
+        return next((round(f['t0'] - 0.03, 3) for f in self.flights if f['type'] == 'pass' and f['t0'] - 0.03 < t < f['t1'] + 0.02), t)
+
+    def close(self, who, t, reach=7.0):
+        """the first two players, and the others only while they stand within `reach` metres of them: one far player makes everybody small"""
+        who = list(dict.fromkeys(x for x in who if x))
+        return who[:2] + [x for x in who[2:] if all(math.dist(self.at(x, t), self.at(q, t)) <= reach for q in who[:2])]
+
     @property
     def finish(self):
         return next((f for f in reversed(self.flights) if f['type'] != 'pass'), None)
@@ -92,6 +110,15 @@ def keys(*p):
 def bpm_of(track):
     t = next(x for x in json.loads(MUSIC.read_text())['tracks'] if x['id'] == track)
     return t
+
+
+def sound(name, at, under=-8.0, music=-14.0):
+    """one sound of the E2A Sound Design Library as an audio track of an edit: its onset (or its peak, for a whoosh) falls on second `at`, its loudest 100 ms lie `under` dB
+    below the music. Quiet on purpose, five in a reel at most, never two of a kind in a row that could sound like a dribble"""
+    lib = json.loads((R / 'template/public/sfx/e2a/library.json').read_text())
+    x = next(q for q in lib['sounds'] if q['id'] == name)
+    lead = x['measured']['peak_at_s'] if x['default_anchor'] == 'peak' else 0.0
+    return {'src': f"template/public/sfx/e2a/{x['file']}", 'from': 0, 'at': round(at - lead, 3), 'gainDb': round(music + under - x['measured']['k_loud_db'], 1), 'fadeIn': 0.002, 'fadeOut': 0.03}
 
 
 def node(*args):
