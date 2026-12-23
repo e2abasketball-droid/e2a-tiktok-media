@@ -423,7 +423,7 @@ export class World {
     const focus = this.focusAt(clip, t, k);
     const tier = this.pipe.tier;
     const span = tier.sub > 1 ? (spec.shutter ?? tier.shutter) / (spec.fps ?? 30) : 0;
-    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
+    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, standsNear: this.style.standsNear ?? 0, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
       sub: tier.sub > 1 ? (o) => { this.pose(clip + o * span); } : undefined}, this.light.haze && this.keyNow !== 1 ? {...this.light.haze, k: this.light.haze.k * this.keyNow} : this.light.haze);
     if (spec.profile) console.log(`gev2 frame ${frame}: ${(performance.now() - T0).toFixed(0)} ms | ${Object.entries({pose: tP - T0, floor: tF - tP, ...this.pipe.prof!}).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' | ')} | calls ${this.gl.info.render.calls} tris ${this.gl.info.render.triangles}`);
   }

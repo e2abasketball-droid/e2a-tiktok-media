@@ -76,3 +76,52 @@ python3 tools/gev2/legibility.py frame iso_F.jpg --mask iso_mask.png --json leg.
 node scripts/gev2-export.mjs edit_ultra.json x.mp4 --preset reel --serve <bundle> --range 50-59 --frames <dir>   # edit "tier": "ULTRA"
 bash tools/gev2/flick.sh hybridV3 tactical <bundle with gev2-spain> <out>
 ```
+
+## Round 2 (reel `edit_v001_final.json`, 37 s, white attack O / navy zone X; V3 round-1 bodies `/tmp/gev3/int1`)
+The reel uses `socialV21` on hero shots (0-2, 4, 7, 10-14) and `tacticalV21` on the wide tactical shots (3, 5, 6, 8, 9; players 8.9-10.6 % of the picture height,
+measured on the mask). Frames = Gev2Still of the reel shot at its local frame (no titles), scale 0.5, PRODUCTION: wide = shot 9 f45 (film 26.1 s), close = shot 7 f30
+(film 22.4 s), hook = shot 0 f30 (film 1.0 s); extra wide frames shot 3 f120 (film 10.1 s) and shot 6 f30 (film 20.2 s). Judge: `legibility.py frame` (O = white kit,
+X = navy kit); "phone min" = the weaker team's dE at 45 % brightness. Scratch and scripts: `/tmp/gev3/light2/` (`scripts/mk.py`, `scripts/leg.py`).
+
+| frame | style | O dE | X dE | X worst | ball dE | grey O | phone min |
+|---|---|---|---|---|---|---|---|
+| wide s9 | reel tacticalV21 | 32.6 | 48.2 | 25.3 | 30.4 | 16.7 | 24.8 |
+| wide s9 | F hybridV3 | 28.1 | 52.1 | 25.7 | 28.1 | 12.6 | 21.3 |
+| wide s9 | **tacticalV3** | 36.9 | 45.5 | 28.2 | 27.6 | 23.9 | **28.1** |
+| wide s3 | reel tacticalV21 | 39.4 | 28.1 | 14.1 | 29.0 | 20.1 | 21.7 |
+| wide s3 | F | 34.3 | 30.7 | 13.8 | 29.7 | 18.1 | 24.2 |
+| wide s3 | **tacticalV3** | 43.4 | 31.4 | 13.1 | 24.1 | 25.7 | **24.2** |
+| wide s6 | reel tacticalV21 | 30.8 | 43.7 | 27.9 | 30.8 | 14.9 | 23.6 |
+| wide s6 | F | 27.5 | 39.8 | 25.9 | 26.0 | 5.5 | 20.4 |
+| wide s6 | **tacticalV3** | 36.4 | 43.3 | 30.9 | 27.0 | 22.1 | **27.9** |
+| close s7 | reel socialV21 | 66.0 | 11.8 | 9.3 | 43.5 | 63.9 | 8.2 |
+| close s7 | F | 66.3 | 14.0 | 9.5 | 43.6 | 64.8 | 9.4 |
+| close s7 | tacticalV21 + T tweaks | 74.0 | 17.2 | 10.3 | 59.4 | 71.7 | 12.9 |
+| hook s0 | reel socialV21 | 33.6 | 55.2 | 24.2 | 29.7 | 19.2 | 25.4 |
+| hook s0 | F | 32.8 | 58.0 | 26.7 | 34.4 | 16.7 | 25.0 |
+| hook s0 | tacticalV21 + T tweaks | 41.0 | 54.3 | 23.9 | 32.4 | 23.0 | 31.4 |
+
+Why F loses on this reel: its filmic tone and warmer, dimmer fill take the white shirts from L* 77 to 66 in the wide views while the floor stays (ring L* 63 → 58), so white
+on maple loses 3-5 dE (grey 16.7 → 12.6, shot 6: 14.9 → 5.5). F was chosen on the bench with a navy attack; with a white attack it is the wrong balance for wide views.
+
+| id | what it tries to improve | parameters | compared against | result observed | cost | problems | decision | picture |
+|---|---|---|---|---|---|---|---|---|
+| L3-17 | should the V3 reel use F | style only swapped, reel overrides kept | reel styles, 3 reel frames | wide: white team worse (O dE 32.6→28.1, grey 16.7→12.6); close navy 11.8→14.0; hook ≈ | = | white kits grey in wide views | F NOT for the wide shots of this reel; hero shots: no gain worth a change | /tmp/gev3/light2/evidence/sheet_cmp3.jpg |
+| L3-18 | F with more light on players | F + body 2.0, front 0.36 | F, wide s9 | O 28.1→29.0 | = | still under the reel style | discarded | /tmp/gev3/light2/st/wide_c1.jpg |
+| L3-19 | F without the filmic shoulder | F grade, tone neutral | F, wide s9 | O 34.2, X 59.1 but grey O 14.2 (floor brighter too, floorL 54) | = | floor brighter | discarded | st/wide_c2.jpg |
+| L3-20 | white attack on maple in wide views | tacticalV21 + light body 1.9, front 0.4, hemi 0.45, env k 0.75 (c5); + courtMaple (c7); + paint #285A88 (T2/T3) | reel tacticalV21, 3 wide frames | T3: phone min 24.8/21.7/23.6 → 28.1/24.2/27.9; grey O +6.6..+7.2; X worst +2.9/−1.0/+3.0 | = | ball dE −2.8..−4.9 (shot 3: 24.1, under our 25) | kept as opt-in style `tacticalV3` (byte-identical to the override test) | /tmp/gev3/light2/evidence/sheet_wide.jpg |
+| L3-21 | navy kit on the dark hall in hero shots | socialV21 + body 2.25, front 0.34, hemi 0.34, env 0.54 | reel socialV21, close + hook | close X 11.8→11.8, hook O 33.6→34.0 | = | – | discarded | st/close_s1.jpg |
+| L3-22 | same, by a brighter crowd behind | socialV21 light crowd 1.05, crowdRim 0.3 (± body 2.1) | reel socialV21 | close X 11.8→11.4/11.8 | = | what is behind #21 is the navy board, not the crowd | discarded | st/close_s2.jpg |
+| L3-23 | ULTRA on a reel moment (lay-up, 0.62x speed) | reel edit, film frames 500-509, tier ULTRA | PRODUCTION, back to back | 4.26 → 7.68 s/frame (×1.8), load 6.0-12.2 | ×1.8 | blur hardly visible: the shot is slowed | – | /tmp/gev3/light2/evidence/ultra_crop_505.jpg |
+| L3-24 | ULTRA on the fastest reel moment (hook dribble, real time) | film frames 40-49 | PRODUCTION, back to back | 3.04 → 7.80 s/frame (×2.6), load 7.6-9.6; clear streak on the moving leg and ball at full size, faint copies on the number; subtle at phone size | ×2.6 | 5 samples show copies on the shirt number | stays opt-in; see recommendation | /tmp/gev3/light2/evidence/ultra_hook_crop_45.jpg |
+| L3-25 | E07 near crowd that reads as dolls | court-level camera beside the first rows (orbit target [-8.5, 8, 1.5], dist 5, yaw 270, pitch 95, fov 40): sharp (focus false, stands 0) / style default / `standsNear` 1 | each other | crowd Laplacian var 492 (dolls) / 22.2 / 14.0; at 3 m 4.6 → 3.4 (capped by maxR 0.011) | 0 | the style's stands blur already hides the dolls unless someone turns it off | kept as opt-in `standsNear` (default 0 = identical frames) | /tmp/gev3/light2/evidence/e07_fix.jpg, e07_abc.jpg |
+| L3-26 | gev2-stills.mjs said it took the lock but did not | re-exec under tools/gev2/lock.sh when CHROMIUM_LAVAPIPE_THREADS (set only by lock.sh) is missing; GEV2_NOLOCK=1 to skip | callers that use lock.sh | direct call, call under lock.sh and call while the lock is held all finish (no nested wait) | 0 | marker variable is a heuristic (lock.sh is not a file of this line) | kept | – |
+
+### ULTRA for the reel (recommendation for the 01:15 decision)
+Whole reel in ULTRA = 1120 frames × 7.7-7.8 s ≈ 2.4 h of the render lock at the load measured tonight (PRODUCTION 3.0-4.3 s/frame ≈ 57-80 min). The gain is visible only
+where something moves fast and large (hook dribble); in the wide tactical shots (≈ 17 s of the 37) and in the slowed replays it is not seen. Not "clearly better and
+affordable" for the whole film: do not redraw the reel in ULTRA. If wanted, set `"tier": "ULTRA"` on shot 0 only (72 frames, ≈ +6 min).
+
+### Recommendation for the V3 reel
+Keep `socialV21` on the hero shots (F brings nothing measurable there). On the wide tactical shots 3, 5, 6, 8, 9 use `"style": "tacticalV3"` (opt-in, phone contrast of the
+weaker team +2.5..+4.3 dE, white shirts stand off the boards); watch the ball on shot 3 (ball dE 29.0 → 24.1).
