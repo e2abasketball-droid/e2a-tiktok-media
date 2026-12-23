@@ -34,7 +34,7 @@ if (argv[0] === '--worker') {
   const HS = process.env.GEV2_BROWSER ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', chromiumOptions = {gl: process.env.GEV2_GL ?? 'swangle'}, t0 = Date.now();
   const browser = await openBrowser('chrome', {browserExecutable: HS, chromiumOptions});
   const common = {serveUrl: J.serveUrl, inputProps: J.props, puppeteerInstance: browser, browserExecutable: HS, chromiumOptions, timeoutInMilliseconds: 280000, logLevel: 'error'};
-  const composition = await selectComposition({id: 'Gev2Edit', ...common}), {cancelSignal, cancel} = makeCancelSignal();
+  const composition = await selectComposition({id: J.comp ?? 'Gev2Edit', ...common}), {cancelSignal, cancel} = makeCancelSignal();
   if (!pick) fs.writeFileSync(path.join(J.dir, 'meta.json'), JSON.stringify({total: composition.durationInFrames, fps: composition.fps, width: composition.width, height: composition.height}));
   let n = 0, late = false, end = a - 1, t1 = Date.now();
   await renderFrames({composition, outputDir: null, imageFormat: J.frames, ...(J.frames === 'jpeg' ? {jpegQuality: 96} : {}), concurrency: 1, scale: J.scale, ...(pick ? {frames: pick} : {frameRange: [repeat < 0 ? a : repeat, Math.min(b, composition.durationInFrames - 1)]}), onStart: () => {}, onFrameUpdate: () => {}, cancelSignal,
