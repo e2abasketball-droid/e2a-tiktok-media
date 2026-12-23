@@ -24,6 +24,14 @@ CAMS = json.load(open(os.path.join(ROOT, 'tools', 'tests', 'fixtures', 'gev2_cyc
 rng = np.random.RandomState(4)
 
 
+# ------------------------------------------------------------------------------------------------ the character has the same face as in the engine
+def test_character_morphs_follow_the_cast():
+    assert AP.character_morphs(None) == {}
+    assert AP.character_morphs({'face': 'f3'}) == {'face.f3': 1.0} == AP.character_morphs({'face': 'face.f3'})
+    m = AP.character_morphs({'face': {'f4': 0.6, 'f2': 0.4}, 'wear': ['Headband', 'Wristband_L']})
+    assert m == {'face.f4': 0.6, 'face.f2': 0.4, 'band': 1.0}
+
+
 # ------------------------------------------------------------------------------------------------ play space and Blender are the same space
 def test_axes_keep_handedness_lengths_and_the_way_back():
     P = rng.randn(50, 3)
