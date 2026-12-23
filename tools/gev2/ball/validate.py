@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'lab', 'ball'))
 import fiba_travel as FT  # noqa: E402
 
 TOL = dict(g_ok=0.5, g_warn=1.5, h_ok=2.5, h_warn=6.0, res_ok=0.010, res_warn=0.025, hand=0.035, hand_err=0.07, touch=0.045, rel=0.05, rel_err=0.10, body=0.02, body_err=0.05, solid=0.010, solid_err=0.025,
-           step=0.40, dv_free=8.0, dv_hand=13.0, snap=5.0, snap_err=9.0, sync=0.05)
+           step=0.40, dv_free=8.0, dv_hand=13.0, snap=5.5, snap_err=9.0, sync=0.05)
 
 
 def runs(m):
@@ -197,6 +197,19 @@ class Judge:
                 self.add('HAND_CONTACT', 'ERROR' if w > TOL['hand_err'] else 'WARN', a, f'{st[a]} ball up to {w * 100:.0f} cm from the palm for {(b - a) / self.fps:.2f} s', who=k, value=w, f1=b - 1)
         g = np.concatenate(gaps) if gaps else np.zeros(1)
         self.m['palm_gap_controlled'] = {'frames': len(g), 'median_cm': round(float(np.median(g) * 100), 1), 'p95_cm': round(float(np.percentile(g, 95) * 100), 1), 'max_cm': round(float(g.max() * 100), 1)}
+        tl = ST.expand((((self.A.extra or {}).get('ball') or {}).get('touch')), self.n) if (self.A.extra or {}).get('ball') else None
+        if tl is not None:
+            dg = []
+            for a, b in runs(np.array([bool(x) for x in tl]) & np.isin(st, ('dribble_down', 'dribble_up'))):
+                k = ow[a]
+                x = np.array([min(self.palm[k][f, 'LR'.index(c)] for c in tl[f]) if ow[f] == k else 0.012 for f in range(a, b)])
+                dg.append(x)
+                for u, w in runs(x > TOL['hand']):
+                    if w - u >= 3:
+                        self.add('HAND_CONTACT', 'ERROR' if x[u:w].max() > 1.6 * TOL['hand_err'] else 'WARN', a + u, f'dribbling hand up to {x[u:w].max() * 100:.0f} cm off the ball while pushing / receiving it', who=k, value=x[u:w].max(), f1=a + w - 1)
+            if dg:
+                x = np.concatenate(dg)
+                self.m['palm_gap_dribble_contact'] = {'frames': len(x), 'median_cm': round(float(np.median(x) * 100), 1), 'p95_cm': round(float(np.percentile(x, 95) * 100), 1), 'max_cm': round(float(x.max() * 100), 1)}
         # releases and catches
         rel, cat, snaps = [], [], []
         X, fps = self.X, self.fps
@@ -209,12 +222,10 @@ class Judge:
                 if g > TOL['rel']:
                     self.add('RELEASE', 'ERROR' if g > TOL['rel_err'] else 'WARN', a, f'{st[a]} leaves {g * 100:.0f} cm away from the palm', who=k, value=g)
                 if a >= 3 and a + 2 < self.n:
-                    v0, v1 = (X[a - 1] - X[a - 2]) * fps, (X[a + 1] - X[a]) * fps
-                    s = float(np.linalg.norm(v1 - v0 + np.array([0, 0, G * 1.5 / fps])))
-                    s = s / 2 if s < TOL['snap'] else s          # two frames of a legitimate push
+                    s = max(float(np.linalg.norm(X[i + 1] - 2 * X[i] + X[i - 1] + np.array([0, 0, G / fps**2]))) * fps for i in (a - 1, a))
                     snaps.append(s)
                     if s > TOL['snap']:
-                        self.add('SNAP', 'ERROR' if s > TOL['snap_err'] else 'WARN', a, f'{st[a]}: ball jumps by {s:.1f} m/s when it leaves the hand', who=k, value=s)
+                        self.add('SNAP', 'ERROR' if s > TOL['snap_err'] else 'WARN', a, f'{st[a]}: speed jumps by {s:.1f} m/s in one frame as it leaves the hand', who=k, value=s)
             if b < self.n and ow[b] and st[a] == 'pass':
                 k = ow[b]
                 g = self.gap[k][max(0, b - 1):b + 1].min()

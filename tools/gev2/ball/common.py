@@ -199,7 +199,7 @@ def board_gap(P):
 
 
 # ------------------------------------------------------------------------------------------------------------- arm IK
-def arm_ik(A, pid, side, palm_to, n_to, w=None, rot_max=np.radians(80), limit=None, twist_share=0.65):
+def arm_ik(A, pid, side, palm_to, n_to, w=None, rot_max=np.radians(80), limit=None, twist_share=0.65, bend_max=np.radians(68)):
     """Moves one arm so that the palm centre goes to `palm_to` (n,3) with its normal turned toward `n_to` (n,3).
     Two-bone IK with the baked elbow plane kept; the turn of the palm is split into forearm pronation (twist about the
     forearm) and wrist swing. w (n,) 0..1 scales the correction. NaN targets = untouched frame. Writes A.players[pid].q.
@@ -229,6 +229,9 @@ def arm_ik(A, pid, side, palm_to, n_to, w=None, rot_max=np.radians(80), limit=No
     l1, l2 = np.linalg.norm(E - S, axis=1), np.linalg.norm(W - E, axis=1)
     W1, E1 = W.copy(), E.copy()
     qh1 = qh
+    aloc = qrot(qconj(r.R[ih]), norm(np.asarray(f['K'], float) - np.asarray(f['W'], float)))
+    bend0 = np.arccos(np.clip(dot(qrot(qh, np.broadcast_to(aloc, (len(k), 3))), norm(W - E)), -1, 1))
+    bmax = np.maximum(bend_max, bend0)      # never bend a wrist further than an athlete can (or than the file already did)
     for _ in range(3):  # wrist target depends on the hand rotation, the pronation axis on the wrist: 3 passes converge
         ax = norm(W1 - E1)
         nt = n_to[k]
@@ -241,6 +244,9 @@ def arm_ik(A, pid, side, palm_to, n_to, w=None, rot_max=np.radians(80), limit=No
         sw = limit_angle(from_to(n1, nt), np.radians(40))
         sw = from_rotvec(rotvec(sw) * ww)
         qh1 = qnorm(qmul(sw, qmul(qtw, qh)))
+        ha = qrot(qh1, np.broadcast_to(aloc, (len(k), 3)))
+        be = np.arccos(np.clip(dot(ha, ax), -1, 1))
+        qh1 = qnorm(qmul(from_rotvec(norm(np.cross(ha, ax)) * np.maximum(0, be - bmax)[:, None]), qh1))
         Wt = want - qrot(qh1, np.broadcast_to(ploc, (len(k), 3)))
         dv = Wt - W
         dl = np.linalg.norm(dv, axis=1)

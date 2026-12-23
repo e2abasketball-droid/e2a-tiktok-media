@@ -4,7 +4,7 @@ the hands on the ball with a small arm IK. Tactics do not change: same passer, r
 authored times make impossible is REPORTED (and, for shots only, retimed: the arrival at the ring has no tactical meaning).
 
   python3 tools/gev2/ball/refit.py --play P.json --anim in.anim.json --out out.anim.json [--report r.json] [--wrist 0.08]
-      [--dribble-wrist 0.14] [--strict-times] [--keep-arms]
+      [--dribble-wrist 0.14] [--rhythm authored|file] [--keep-arms]
 
 How: possessions (hold / dribble events of one player, joined) are cut into CONTROL intervals (ball in the hands) and FREE
 flights (dribble bounces, passes, shots, loose ball). Free flights are solved exactly (gravity, restitution, friction). Control
@@ -68,7 +68,8 @@ def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(
 
 
 class Refit:
-    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, strict=False, arms=True):
+    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, strict=False, arms=True, rhythm='authored'):
+        self.rhythm_mode = rhythm
         self.A, self.play, self.fps, self.n = A, play, A.fps, A.n
         self.wrist, self.dw, self.strict, self.arms = wrist, dribble_wrist, strict, arms
         self.b0 = A.ball.pos.copy()
@@ -162,6 +163,16 @@ class Refit:
             while t1 - full[-1] > 0.42 + 1.2 * med:
                 full.append(full[-1] + med)
             fl = full
+        if self.rhythm_mode == 'authored' and len(fl) > 1:
+            # the last catch of the dribble falls on the authored end of the dribble (or 0.25 s before the pass / shot): no long
+            # carry after an early pick-up, which is what turns into a travel on a drive
+            rel = next((e['t0'] for e in self.play['ball'] if e['type'] != 'hold' and e['t0'] >= t1 - 1e-6), 1e9)
+            last = min(t1, rel - 0.25) - 0.19
+            if last > fl[-1] + 0.05:
+                k = max(1, int(round((last - fl[0]) / float(np.median(np.diff(fl))))))
+                if (last - fl[0]) / k < 0.40 and k > 1:
+                    k -= 1
+                fl, src = list(np.linspace(fl[0], last, k + 1)), src + ' stretched to the authored end'
         return [float(x) for x in fl], src
 
     def sides(self, pid, floors, w):
@@ -240,7 +251,7 @@ class Refit:
         """time window and shift of the hand stroke for a ball velocity v at the end of a control interval"""
         dv = v - self.vel_at(base, t)
         V = float(np.linalg.norm(dv))
-        T = float(np.clip(0.072 / max(1e-6, 0.09 * V), 0.05, tmax))
+        T = float(np.clip(0.080 / max(1e-6, 0.09 * V), 0.05, tmax))
         return T, dv * T * ALPHA * sign
 
     def solve_pass(self, q, prev, nxt):
@@ -336,7 +347,9 @@ class Refit:
     def control(self, t, base, a, b, cycle=False):
         """ball in the hands on [a.t, b.t]; a / b = None or (time, position, velocity, stroke time)"""
         if cycle and b[0] - a[0] < 0.36:
-            return hermite(a[1], a[2], b[1], b[2], b[0] - a[0], t - a[0])
+            p = hermite(a[1], a[2], b[1], b[2], b[0] - a[0], t - a[0])
+            u = np.clip((t - a[0]) / (b[0] - a[0]), 0, 1)[:, None]
+            return p + 0.6 * 16 * u**2 * (1 - u) ** 2 * (self.base_at(base, t) - p)    # leans on the hand's own pumping
         p = self.base_at(base, t)
         L = (b[0] if b else 1e9) - (a[0] if a else -1e9)
         if a is not None:
@@ -503,6 +516,8 @@ class Refit:
                 L = np.linalg.norm(d, axis=1)
                 lim = np.where(w[:, 0] > 0.3, self.dw, np.maximum(self.wrist, 0.0) * 1.25)
                 over = on & (L > lim)
+                for i in np.where(over)[0]:
+                    self.rep.setdefault('over', []).append([round(i / self.fps, 3), pid, s, self.state[i], round(float(L[i]), 3), round(float(w[i, 0]), 2)])
                 stat['over_limit_frames'] += int(over.sum())
                 d = d * np.minimum(1, lim / np.maximum(L, 1e-9))[:, None]
                 stat['palm_move_max'] = max(stat['palm_move_max'], float(np.linalg.norm(d, axis=1).max()))
@@ -516,6 +531,22 @@ class Refit:
                 curl_fingers(A, pid, s, X, np.where(wc > 0.02, wc, 0))
                 contact_all[s] |= on
             refresh_arm_morphs(A, pid)
+        # a hand that waits for the ball or has just let it go stays outside it (opens around the ball)
+        opened = 0.0
+        for pid in sorted({o for o in self.owner if o}):
+            h = hands(A, pid)
+            for s in 'LR':
+                v = h[s].palm - X
+                L = np.linalg.norm(v, axis=1)
+                need = np.maximum(0, HOLD - 0.001 - L) * (L < 0.4)
+                if need.max() < 0.003:
+                    continue
+                amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.3)[:, 0], need)
+                amp[contact_all[s] & (self.owner == pid) & (need < 0.003)] = 0
+                opened = max(opened, float(need.max()))
+                arm_ik(A, pid, s, h[s].palm + norm(v) * amp[:, None], h[s].n, (amp > 1e-4).astype(float))
+            refresh_arm_morphs(A, pid)
+        stat['palm_opened_max'] = opened
         self.H.clear(); self.C.clear()
         self.contact = np.array([('L' if a else '') + ('R' if b else '') for a, b in zip(contact_all['L'], contact_all['R'])], object)
         self.rep['arms'] = {k: round(v, 3) if isinstance(v, float) else v for k, v in stat.items()}
@@ -579,10 +610,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--play', required=True); ap.add_argument('--anim', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--report'); ap.add_argument('--wrist', type=float, default=0.08); ap.add_argument('--dribble-wrist', type=float, default=0.14)
-    ap.add_argument('--strict-times', action='store_true'); ap.add_argument('--keep-arms', action='store_true')
+    ap.add_argument('--rhythm', choices=['file', 'authored'], default='authored'); ap.add_argument('--strict-times', action='store_true'); ap.add_argument('--keep-arms', action='store_true')
     a = ap.parse_args()
     play = json.load(open(a.play))
-    r = Refit(Anim.load(a.anim), play, a.wrist, a.dribble_wrist, a.strict_times, not a.keep_arms)
+    r = Refit(Anim.load(a.anim), play, a.wrist, a.dribble_wrist, a.strict_times, not a.keep_arms, a.rhythm)
     A = r.run()
     A.save(a.out)
     if a.report:
