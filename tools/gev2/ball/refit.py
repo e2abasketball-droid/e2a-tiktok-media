@@ -1,0 +1,646 @@
+#!/usr/bin/env python3
+"""BALL / refit: replaces the ball path of any `e2a.anim/v1` file by a physical one, synchronised with the hands, and closes
+the hands on the ball with a small arm IK. Tactics do not change: same passer, receiver, shooter and event times; anything the
+authored times make impossible is REPORTED (and, for shots only, retimed: the arrival at the ring has no tactical meaning).
+
+  python3 tools/gev2/ball/refit.py --play P.json --anim in.anim.json --out out.anim.json [--report r.json] [--wrist 0.08]
+      [--dribble-wrist 0.14] [--rhythm authored|file] [--keep-arms]
+
+How: possessions (hold / dribble events of one player, joined) are cut into CONTROL intervals (ball in the hands) and FREE
+flights (dribble bounces, passes, shots, loose ball). Free flights are solved exactly (gravity, restitution, friction). Control
+intervals follow the hands of the file and are bent only near their ends so that position AND velocity are continuous with
+the flights: the ball speeds up with the hands before a release and is absorbed after a catch.
+"""
+import argparse
+import json
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dribble as D  # noqa: E402
+import passes as PS  # noqa: E402
+import shot as S  # noqa: E402
+import states as ST  # noqa: E402
+from common import (G, HOLD, R, RIM, UP, Anim, arm_ik, capsules, chest_frame, clearance, curl_fingers, dot, fill, from_rotvec,  # noqa: E402
+                    from_to, hands, hermite, lerp_at, norm, qmul, qnorm, qrot, refresh_arm_morphs, ring_gap, rle, rotvec, smooth)
+
+ALPHA = 0.09       # share of V*T by which release / catch points move along the ball's way (balances the wind-up)
+
+
+def gsm(x, s):
+    if s <= 0:
+        return x
+    k = int(np.ceil(3 * s))
+    g = np.exp(-0.5 * (np.arange(-k, k + 1) / s) ** 2)
+    g /= g.sum()
+    p = np.pad(x, ((k, k), (0, 0)), mode='edge')
+    return np.stack([np.convolve(p[:, i], g, 'valid') for i in range(x.shape[1])], 1)
+
+
+def dilate(x, k):
+    p = np.pad(x, k, mode='edge')
+    return np.max(np.stack([p[i:i + len(x)] for i in range(2 * k + 1)]), 0)
+
+
+def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(None), passes=3):
+    """moves a ball track out of body capsules, smoothly in time (the push starts before and ends after the contact)"""
+    b = b.copy()
+    for _ in range(passes):
+        worst = 0.0
+        for name, a, c, rad in caps:
+            if not name.startswith(tuple(parts)):
+                continue
+            a, c = a[idx], c[idx]
+            ab = c - a
+            u = np.clip(dot(b - a, ab) / np.maximum(dot(ab, ab), 1e-9), 0, 1)
+            d = b - (a + ab * u[:, None])
+            need = np.maximum(0, rad + R + margin - np.linalg.norm(d, axis=1))
+            if need.max() < 1e-4:
+                continue
+            worst = max(worst, float(need.max()))
+            amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.5)[:, 0], need)
+            b = b + gsm(norm(d), 1.0) * amp[:, None]
+        if worst < 1e-3:
+            break
+    return b
+
+
+class Refit:
+    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, strict=False, arms=True, rhythm='authored'):
+        self.rhythm_mode = rhythm
+        self.A, self.play, self.fps, self.n = A, play, A.fps, A.n
+        self.wrist, self.dw, self.strict, self.arms = wrist, dribble_wrist, strict, arms
+        self.b0 = A.ball.pos.copy()
+        self.T = np.arange(self.n) / self.fps
+        self.H, self.C, self.F = {}, {}, {}
+        self.rep = {'play': A.play, 'engine': A.engine, 'notes': [], 'impossible': [], 'retimed': [], 'dribbles': [], 'passes': [], 'shots': []}
+        self.team = {k: p.team for k, p in A.players.items()}
+        self.base_cache = {}
+
+    # ------------------------------------------------------------------ geometry of the file
+    def hand(self, pid):
+        if pid not in self.H:
+            self.H[pid] = hands(self.A, pid)
+        return self.H[pid]
+
+    def caps(self, pid):
+        if pid not in self.C:
+            self.C[pid] = capsules(self.A, pid)
+        return self.C[pid]
+
+    def frame(self, pid):
+        if pid not in self.F:
+            self.F[pid] = chest_frame(self.A, pid)
+        return self.F[pid]
+
+    def track(self, pid, s):
+        """where the ball centre is when the dribbling hand s is on top of it"""
+        return self.hand(pid)[s].palm - D.palm_dir(self.frame(pid)[0], s) * HOLD
+
+    def held(self, pid, side):
+        """ball-centre track while `pid` controls the ball: the file's own ball when it is in his hands, otherwise his hands"""
+        key = (pid, side)
+        if key in self.base_cache:
+            return self.base_cache[key]
+        h = self.hand(pid)
+        gap = {s: np.linalg.norm(h[s].palm - self.b0, axis=1) - R for s in 'LR'}
+        mid = 0.5 * (h['L'].palm + h['R'].palm)
+        span = np.linalg.norm(h['L'].palm - h['R'].palm, axis=1)
+        two = (span > 0.16) & (span < 0.40)
+        alt = np.where(two[:, None], mid, self.track(pid, side) if side else h['R'].hold())
+        w = smooth((0.075 - np.minimum(gap['L'], gap['R'])) / 0.03)[:, None]
+        b = gsm(self.b0 * w + alt * (1 - w), 0.6)
+        b = push_out(b, self.caps(pid))    # never inside the holder's own trunk, head or thighs
+        self.base_cache[key] = b
+        return b
+
+    # ------------------------------------------------------------------ timeline
+    def possessions(self):
+        """joins the hold events of one player into possessions: {'player', 't0', 't1', 'windows': [(t0, t1)] dribbles}"""
+        out = []
+        for e in self.play['ball']:
+            if e['type'] == 'hold':
+                if e['to'] - e['from'] < 1e-4:
+                    continue
+                if not out or out[-1]['kind'] != 'hold' or out[-1].get('player') != e['player'] or abs(out[-1]['t1'] - e['from']) > 0.02:
+                    out.append({'kind': 'hold', 'player': e['player'], 't0': e['from'], 't1': e['to'], 'windows': [], 'events': []})
+                p = out[-1]
+                p['t1'] = e['to']
+                p['events'].append(e)
+                if e.get('dribble'):
+                    if p['windows'] and abs(p['windows'][-1][1] - e['from']) < 0.05:
+                        p['windows'][-1] = (p['windows'][-1][0], e['to'])
+                    else:
+                        p['windows'].append((e['from'], e['to']))
+            else:
+                out.append({'kind': e['type'], 't0': e['t0'], 't1': e['t1'], 'ev': e, 'player': e.get('from') or e.get('player')})
+        return out
+
+    def rhythm(self, pid, w):
+        """floor contacts of a dribble window: the file's own rhythm, completed where the ball rested in the hand"""
+        f, t0, t1 = self.fps, *w
+        fl = D.detect_floors(self.b0[:, 2], f, int(t0 * f), int(t1 * f))
+        fl = [x for x in fl if t0 + 0.09 < x < t1 - 0.10]
+        gaps = np.diff(fl)
+        med = float(np.median(gaps)) if len(gaps) else 0.52
+        src = 'file'
+        if len(fl) < max(1, 0.8 * (t1 - t0) - 1) or med > 0.95:
+            sp = float(np.linalg.norm(np.diff(self.A.players[pid].hips[int(t0 * f):int(t1 * f) + 1, :2], axis=0), axis=1).mean() * f)
+            fl, src = D.plan_rhythm(t0, t1, 0.62 if sp < 1.5 else 0.52), 'planned'
+        else:
+            med = float(np.clip(med, 0.40, 0.70))
+            full = []
+            for a, b in zip(fl, fl[1:] + [None]):
+                full.append(a)
+                if b is not None and b - a > 1.45 * med and (b - a) / round((b - a) / med) >= 0.36:
+                    k = int(round((b - a) / med))
+                    full += [a + (b - a) * j / k for j in range(1, k)]
+                    self.rep['notes'].append(f'{pid}: ball rested {b - a:.2f} s between floor contacts at {a:.2f} s: {k - 1} bounce(s) added')
+            while full[0] - t0 > 0.45 + 1.2 * med:
+                full.insert(0, full[0] - med)
+            while t1 - full[-1] > 0.42 + 1.2 * med:
+                full.append(full[-1] + med)
+            fl = full
+        if self.rhythm_mode == 'authored' and len(fl) > 1:
+            # the last catch of the dribble falls on the authored end of the dribble (or 0.25 s before the pass / shot): no long
+            # carry after an early pick-up, which is what turns into a travel on a drive
+            rel = next((e['t0'] for e in self.play['ball'] if e['type'] != 'hold' and e['t0'] >= t1 - 1e-6), 1e9)
+            last = min(t1, rel - 0.25) - 0.19
+            if last > fl[-1] + 0.05:
+                k = max(1, int(round((last - fl[0]) / float(np.median(np.diff(fl))))))
+                if (last - fl[0]) / k < 0.40 and k > 1:
+                    k -= 1
+                fl, src = list(np.linspace(fl[0], last, k + 1)), src + ' stretched to the authored end'
+        return [float(x) for x in fl], src
+
+    def sides(self, pid, floors, w):
+        """dribbling hand per bounce = the palm nearest to the file's ball at the push and at the catch (hand / cross of the play win)"""
+        h, f = self.hand(pid), self.fps
+        ev = [e for e in self.play['ball'] if e['type'] == 'hold' and e.get('dribble') and e['player'] == pid]
+        fwd, rt = self.frame(pid)
+        hip = self.A.players[pid].hips
+
+        def near(t):
+            i = int(np.clip(round(t * f), 0, self.n - 1))
+            e = next((e for e in ev if e['from'] - 1e-6 <= t <= e['to'] + 1e-6), None)
+            if e is not None and e.get('hand'):
+                s = e['hand'] * (-1) ** sum(1 for c in e.get('cross') or [] if c <= t)
+                return 'R' if s > 0 else 'L'
+            g = {s: np.linalg.norm((h[s].palm[i] - self.b0[i]) * [1, 1, 0.5]) for s in 'LR'}
+            if abs(g['L'] - g['R']) < 0.06:
+                return 'R' if dot(self.b0[i] - hip[i], rt[i]) > 0 else 'L'
+            return min(g, key=g.get)
+        return [(near(max(w[0], t - 0.20)), near(min(w[1], t + 0.22))) for t in floors]
+
+    # ------------------------------------------------------------------ solve
+    def base_at(self, base, t):
+        p = lerp_at(base, np.asarray(t) * self.fps)
+        return p
+
+    def vel_at(self, base, t):
+        h = 1.0 / self.fps
+        return (lerp_at(base, (t + h) * self.fps) - lerp_at(base, (t - h) * self.fps)) / (2 * h)
+
+    def solve(self):
+        seg = self.possessions()
+        fps = self.fps
+        # 1. dribbles
+        for p in seg:
+            if p['kind'] != 'hold':
+                continue
+            p['bounces'] = []
+            pid = p['player']
+            for w in p['windows']:
+                floors, src = self.rhythm(pid, w)
+                sides = self.sides(pid, floors, w)
+                tr = {s: self.track(pid, s) for s in 'LR'}
+                rt = self.frame(pid)[1]
+                i0, i1 = int(w[0] * fps), int(w[1] * fps) + 1
+                hip = self.A.players[pid].hips
+                near = [k for k in self.team if k == pid or np.linalg.norm((self.A.players[k].hips - hip)[i0:i1, :2], axis=1).min() < 1.4]
+                legs = [c for k in near for c in self.caps(k) if c[0][:4] in ('thig', 'shin', 'foot')]
+                mid = int(0.5 * (w[0] + w[1]) * fps)
+                d = D.Dribble(tr, fps, w[0], w[1], floors, sides, legs, limit=0.08, leg_limit=self.dw, out={'R': rt[mid], 'L': -rt[mid]})
+                p['bounces'] += d.bounces
+                p['win'] = w
+                self.rep['dribbles'].append({'player': pid, 'window': [round(x, 3) for x in w], 'rhythm': src, 'bounces': d.report(), 'notes': d.notes})
+        # 2. flights: release and catch points move a little along the ball's way so that hands and ball share the velocity
+        for i, q in enumerate(seg):
+            if q['kind'] == 'hold':
+                continue
+            prev = next((p for p in reversed(seg[:i]) if p['kind'] == 'hold'), None)
+            nxt = seg[i + 1] if i + 1 < len(seg) and seg[i + 1]['kind'] == 'hold' else None
+            if q['kind'] in ('shot', 'layup') and i + 1 < len(seg) and seg[i + 1]['kind'] == 'reb' and q['ev'].get('make') is False:
+                q['reb'] = seg[i + 1]
+            getattr(self, 'solve_' + ('pass' if q['kind'] == 'pass' else 'reb' if q['kind'] == 'reb' else 'shot'))(q, prev, nxt)
+        self.seg = seg
+        return seg
+
+    def end_side(self, p, first=False):
+        b = p.get('bounces') or []
+        if not b:
+            return None
+        return b[0].s0 if first else b[-1].s1
+
+    def release_base(self, prev, q):
+        pid = q['player']
+        side = self.end_side(prev) if prev is not None and prev['player'] == pid else None
+        return self.held(pid, side)
+
+    def stroke(self, base, t, v, sign, tmax):
+        """time window and shift of the hand stroke for a ball velocity v at the end of a control interval"""
+        dv = v - self.vel_at(base, t)
+        V = float(np.linalg.norm(dv))
+        T = float(np.clip(0.080 / max(1e-6, 0.09 * V), 0.05, tmax))
+        return T, dv * T * ALPHA * sign
+
+    def solve_pass(self, q, prev, nxt):
+        e = q['ev']
+        a, b = self.release_base(prev, q), self.held(e['to'], self.end_side(nxt, True) if nxt and nxt['player'] == e['to'] else None)
+        style = e.get('style') or 'chest'
+        t0, t1 = e['t0'], min(e['t1'], (self.n - 1) / self.fps)
+        q['style'] = style
+        if style == 'handoff':
+            q['pos'] = PS.handoff(lambda t: self.base_at(a, t), lambda t: self.base_at(b, t), t0, t1)
+            q['handoff'] = True
+            self.rep['passes'].append({'from': e['from'], 'to': e['to'], 'style': style, 't0': t0, 't1': t1})
+            return
+        P0, P1 = self.base_at(a, t0), self.base_at(b, t1)
+        d0, d1 = np.zeros(3), np.zeros(3)
+        for _ in range(5):
+            f = PS.solve(style, P0 + d0, P1 + d1, t0, t1)
+            q['T0'], d0 = self.stroke(a, t0, f.vel(t0), 1, 0.15)
+            q['T1'], d1 = self.stroke(b, t1, f.vel(t1), -1, 0.13)
+        q.update(flight=f, pos=f.pos, base0=a, base1=b)
+        kind = style if style != 'overhead' or f.speed * (t1 - t0) < 6.5 else 'skip'
+        msgs, prop = PS.check(f, kind)
+        opp = {k: self.caps(k) for k in self.team if self.team[k] != self.team[e['from']]}
+        mates = {k: self.caps(k) for k in self.team if self.team[k] == self.team[e['from']] and k not in (e['from'], e['to'])}
+        lane = PS.lane_margin(f, opp, self.fps)
+        lm = PS.lane_margin(f, mates, self.fps)
+        r = {'from': e['from'], 'to': e['to'], 'style': kind, 't0': t0, 't1': t1, 'distance': round(float(np.hypot(*(f.P1 - f.P0)[:2])), 2), 'speed': round(f.speed, 2), 'apex': round(PS.apex(f), 2),
+             'release': [round(float(x), 3) for x in f.P0], 'catch': [round(float(x), 3) for x in f.P1], 'lane_gap_m': round(lane[0], 3), 'lane_nearest': f'{lane[1]} {lane[2]} at {lane[3]:.2f} s' if lane[1] else None,
+             'mate_gap_m': round(lm[0], 3), 'mate_nearest': f'{lm[1]} {lm[2]} at {lm[3]:.2f} s' if lm[1] else None, 'proposed_t1': None if prop is None else round(prop, 3)}
+        if f.tb is not None:
+            r.update(bounce_at=round(f.share, 3), bounce_t=round(f.tb, 3), e=f.e)
+        for lv, m in msgs:
+            self.rep['impossible'].append({'t': t0, 'what': f"pass {e['from']}->{e['to']}", 'level': lv, 'why': m, 'proposed_t1': r['proposed_t1']})
+        if lane[0] < 0.0:
+            self.rep['impossible'].append({'t': round(lane[3], 3), 'what': f"pass {e['from']}->{e['to']}", 'level': 'ERROR', 'why': f'the straight physical path goes {-lane[0] * 100:.0f} cm through {lane[1]} ({lane[2]})'})
+        self.rep['passes'].append(r)
+
+    def solve_shot(self, q, prev, nxt):
+        e = q['ev']
+        a = self.release_base(prev, q)
+        t0, t1 = e['t0'], e['t1']
+        P0 = self.base_at(a, t0)
+        make = e.get('make') is not False
+        d0, best = np.zeros(3), None
+        out = norm((P0 - RIM) * [1, 1, 0])
+        for it in range(5):
+            if q['kind'] == 'layup' and make:
+                cands = []
+                for k in ((0.0, 0.03, 0.06) if it < 2 else (best,)):
+                    s = S.layup(P0 + d0 + out * k, t0, t1)
+                    cands.append((s.t1 - t0 + 30 * max(0, -getattr(s, 'gap', 0)) + 2.0 * k, k, s))
+                _, best, s = min(cands, key=lambda c: c[0])
+            elif make:
+                s = S.jump_shot(P0 + d0, t0, t1)
+            elif q.get('reb'):               # the miss has to come off the iron into the rebounder's hands
+                rb = q['reb']
+                re, b = rb['ev'], self.held(rb['ev']['player'], None)
+                H1 = self.base_at(b, re['t1']) + rb.get('d1', 0)
+                s, C, vo, er, fr, cost = S.rim_rebound(P0 + d0, t0, t1, H1, re['t1'])
+                f = PS.ballistic(C, H1, t1, re['t1'], 'reb')
+                rb['T1'], rb['d1'] = self.stroke(b, re['t1'], f.vel(re['t1']), -1, 0.13)
+                rb.update(flight=f, pos=f.pos, base1=b, rim=(t1, float(np.linalg.norm(s.vel(t1)))), impact={'restitution': round(er, 2), 'friction': round(fr, 2)})
+            else:
+                side = 1 if (e.get('side') or e.get('hitLat') or 1) > 0 else -1
+                s = S.miss(P0 + d0, t0, t1, 'back', side)
+            q['T0'], d0 = self.stroke(a, t0, s.vel(t0), 1, 0.18)
+        end = (self.n - 1) / self.fps
+        q.update(flight=s, pos=s.pos, base0=a, make=make)
+        retime = s.t1 - t1
+        if abs(retime) > 0.05:
+            self.rep['retimed'].append({'event': f"{q['kind']} {e['player']}", 't1_authored': t1, 't1_used': round(s.t1, 3)})
+        for m in s.notes:
+            self.rep['impossible'].append({'t': t0, 'what': f"{q['kind']} {e['player']}", 'level': 'ERROR' if abs(retime) > 0.05 else 'WARN', 'why': m, 'proposed_t1': round(s.t1, 3)})
+        q['t1'] = s.t1
+        self.rep['shots'].append({'player': e['player'], 'kind': s.kind, 't0': t0, 't1': round(s.t1, 3), 'release_deg': round(s.release_deg, 1), 'entry_deg': round(s.entry_deg, 1), 'apex': round(s.apex, 2),
+                                  'release': [round(float(x), 3) for x in s.P0], 'glass': None if s.tg is None else [round(float(x), 3) for x in s.Pg], 'make': make,
+                                  'ring_gap': round(float(S._ok_ring(s)[0]), 3), **({'rebound': q['reb']['impact'] | {'player': q['reb']['ev']['player'], 't1': q['reb']['ev']['t1']}} if q.get('reb') else {})})
+        if s.t1 < end and not q.get('reb'):
+            bodies = [(f'{k} {c[0]}', c[1], c[2], c[3]) for k in self.team for c in self.caps(k)]
+            if make:
+                q['after'] = S.free_ball(s.pos(s.t1), s.vel(s.t1), s.t1, end + 0.02, bodies, self.fps, 'make')
+            else:
+                ts = s.t1 - 0.06
+                q['after'] = S.free_ball(s.pos(ts), s.vel(ts), ts, (nxt['t0'] if nxt else end) + 0.02, None, self.fps)
+                q['t1'] = ts
+            q['contacts'] = [(round(float(t), 3), k, round(float(v), 2)) for t, k, v in q['after'][3]]
+
+    def solve_reb(self, q, prev, nxt):
+        """off the ring into the rebounder's hands: solved with its miss; without one, gravity from the last free position to his hands"""
+        e = q['ev']
+        if q.get('flight') is not None:
+            return
+        b = self.held(e['player'], None)
+        sh = next((s for s in reversed(self.possessions()) if s['kind'] == 'shot' and s['t1'] <= e['t0'] + 1e-6), None)
+        P0 = self.b0[int(np.clip(round(e['t0'] * self.fps), 0, self.n - 1))]
+        d1 = np.zeros(3)
+        for _ in range(4):
+            f = PS.ballistic(P0, self.base_at(b, e['t1']) + d1, e['t0'], e['t1'], 'reb')
+            q['T1'], d1 = self.stroke(b, e['t1'], f.vel(e['t1']), -1, 0.13)
+        q.update(flight=f, pos=f.pos, base1=b, sh=sh)
+
+    # ------------------------------------------------------------------ assemble the ball path
+    def control(self, t, base, a, b, cycle=False):
+        """ball in the hands on [a.t, b.t]; a / b = None or (time, position, velocity, stroke time)"""
+        if cycle and b[0] - a[0] < 0.36:
+            p = hermite(a[1], a[2], b[1], b[2], b[0] - a[0], t - a[0])
+            u = np.clip((t - a[0]) / (b[0] - a[0]), 0, 1)[:, None]
+            return p + 0.6 * 16 * u**2 * (1 - u) ** 2 * (self.base_at(base, t) - p)    # leans on the hand's own pumping
+        p = self.base_at(base, t)
+        L = (b[0] if b else 1e9) - (a[0] if a else -1e9)
+        if a is not None:
+            T = min(a[3], L * 0.5)
+            p = p + np.where((t < a[0] + T)[:, None], hermite(a[1] - self.base_at(base, a[0]), a[2] - self.vel_at(base, a[0]), np.zeros(3), np.zeros(3), T, t - a[0]), 0.0)
+        if b is not None:
+            T = min(b[3], L * 0.5)
+            p = p + np.where((t > b[0] - T)[:, None], hermite(np.zeros(3), np.zeros(3), b[1] - self.base_at(base, b[0]), b[2] - self.vel_at(base, b[0]), T, t - (b[0] - T)), 0.0)
+        return p
+
+    def build(self):
+        seg = self.solve()
+        n, t = self.n, self.T
+        X = self.b0.copy()
+        state, owner, touch = np.array(['none'] * n, object), np.array([None] * n, object), np.array([''] * n, object)
+        flight = np.array([None] * n, object)
+        om = np.zeros((n, 3))
+        dirw = {}                                     # (player, side) -> weight of the 'hand on top' grip
+        events = []
+
+        def mark(m, st, ow=None, fl=None):
+            state[m], owner[m], flight[m] = st, ow, fl
+        for i, p in enumerate(seg):
+            prv, nxt = seg[i - 1] if i else None, seg[i + 1] if i + 1 < len(seg) else None
+            if p['kind'] == 'hold':
+                pid = p['player']
+                bs = p['bounces']
+                t0 = prv['t1'] if prv is not None and 't1' in prv and prv['kind'] != 'hold' else p['t0']
+                a = None
+                if prv is not None and prv.get('flight') is not None and prv['kind'] in ('pass', 'reb'):
+                    f = prv['flight']
+                    a = (f.t1, f.P1, f.vel(f.t1), prv['T1'])
+                end = None
+                if nxt is not None and nxt.get('flight') is not None and nxt['player'] == pid and nxt['kind'] != 'reb':
+                    f = nxt['flight']
+                    end = (f.t0, f.P0, f.vel(f.t0), nxt['T0'])
+                lo = t0
+                for k, b in enumerate(bs + [None]):
+                    hi = b.tp if b is not None else (end[0] if end else p['t1'] if nxt is not None else 1e9)
+                    m = (t >= lo - 1e-9) & (t < hi - 1e-9)
+                    side = b.s0 if b is not None else (bs[-1].s1 if bs else None)
+                    z = (b.tp, b.P, b.vel_push, 0.16) if b is not None else end
+                    if m.any():
+                        X[m] = push_out(self.control(t[m], self.held(pid, side), a, z, k > 0 and b is not None), self.caps(pid), margin=0.004, idx=np.where(m)[0])
+                        mark(m, 'controlled', pid)
+                        touch[m] = side if (k and b is not None) else 'auto' + (side or '')
+                    if b is not None:
+                        f = (t >= b.tp - 1e-9) & (t < b.tc - 1e-9)
+                        X[f] = b.pos(t[f])
+                        mark(f & (t < b.tf), 'dribble_down', pid)
+                        mark(f & (t >= b.tf), 'dribble_up', pid)
+                        touch[f] = ''
+                        om[f & (t < b.tf)] = np.cross(UP, b.v1) / R * 0.7
+                        om[f & (t >= b.tf)] = np.cross(UP, b.v2) / R
+                        a = (b.tc, b.C, b.vel_catch, 0.14)
+                        lo = b.tc
+                        events.append({'k': 'bounce', 't': round(b.tf, 4), 'who': pid, 'p': [round(float(x), 3) for x in b.F]})
+                # contact phases of the live dribble belong to dribble_up / dribble_down (split at the top of the ball)
+                for k, (b, c) in enumerate(zip(bs, bs[1:])):
+                    m = np.where((t >= b.tc - 1e-9) & (t < c.tp - 1e-9))[0]
+                    if len(m):
+                        top = m[np.argmax(X[m, 2])]
+                        state[m[m <= top]], state[m[m > top]] = 'dribble_up', 'dribble_down'
+                        if c.tp - b.tc > 0.55:       # rested in the hand: a carry, not a dribble
+                            self.rep['notes'].append(f'{pid}: hand contact of {c.tp - b.tc:.2f} s inside a dribble at {b.tc:.2f} s')
+                if bs:
+                    m = np.where((t < bs[0].tp - 1e-9) & (t >= max(t0, bs[0].tp - 0.12)))[0]
+                    if len(m):
+                        top = m[np.argmax(X[m, 2])]
+                        state[m[m >= top]] = 'dribble_down'
+                if a is not None and prv is not None and prv['kind'] in ('pass', 'reb'):
+                    m = (t >= prv['flight'].t1 - 1e-9) & (t < prv['flight'].t1 + 0.15) & (owner == pid) & (state == 'controlled')
+                    state[m] = 'reception'
+                for s in 'LR':
+                    w = np.zeros(n)
+                    for b in bs:
+                        if b.s0 == s:
+                            w = np.maximum(w, smooth((t - (b.tp - 0.16)) / 0.12) * (t <= b.tp + 1e-9))
+                        if b.s1 == s:
+                            w = np.maximum(w, smooth(1 - (t - b.tc - 0.04) / 0.16) * (t >= b.tc - 1e-9))
+                    for b, c in zip(bs, bs[1:]):
+                        if b.s1 == s and c.s0 == s and c.tp - b.tc < 0.36:
+                            w[(t >= b.tc - 1e-9) & (t <= c.tp + 1e-9)] = 1
+                    dirw[(pid, s)] = np.maximum(dirw.get((pid, s), np.zeros(n)), w)
+                continue
+            t0 = p['t0']
+            m = (t >= t0 - 1e-9) & (t < p['t1'] - 1e-9)
+            if p.get('handoff'):
+                X[m] = p['pos'](t[m])
+                h = 0.5 * (t0 + p['t1'])
+                mark(m & (t < h), 'controlled', p['player'], 'pass')
+                mark(m & (t >= h), 'reception', p['ev']['to'], 'pass')
+                touch[m] = 'auto'
+                continue
+            X[m] = p['pos'](t[m])
+            mark(m, {'pass': 'pass', 'reb': 'rebound'}.get(p['kind'], 'shot'), None, 'pass' if p['kind'] == 'pass' else 'layup' if p['kind'] == 'layup' else 'shot')
+            f = p['flight']
+            events.append({'k': 'release', 't': round(t0, 4), 'who': p['player'], 'what': p['kind']})
+            axis = norm(np.cross(UP, f.vel(t0) * [1, 1, 0]))
+            if p['kind'] == 'pass':
+                om[m] = axis * 2 * np.pi * PS.SPIN_HZ.get(p['style'], -2.0)
+                if f.tb is not None:
+                    om[m & (t >= f.tb)] = np.cross(UP, f.vb) / R * 0.85
+                    events.append({'k': 'bounce', 't': round(f.tb, 4), 'who': None, 'p': [round(float(x), 3) for x in f.F]})
+                events.append({'k': 'catch', 't': round(p['t1'], 4), 'who': p['ev']['to']})
+            elif p['kind'] == 'reb':
+                om[m] = axis * 2 * np.pi * 1.2         # the backspin of the shot is topspin for a ball that comes back
+                events[-1] = {'k': 'rim', 't': round(t0, 4), 'v': round(p['rim'][1], 2) if p.get('rim') else None}
+                events.append({'k': 'catch', 't': round(p['t1'], 4), 'who': p['ev']['player']})
+                state[(np.abs(t - t0) < 0.75 / self.fps) & m] = 'rim'
+            elif p['kind'] != 'reb':
+                om[m] = axis * 2 * np.pi * S.SPIN_HZ['glass' if f.kind == 'glass' else 'layup' if p['kind'] == 'layup' else 'shot']
+                if f.tg is not None:
+                    om[m & (t >= f.tg)] *= 0.3
+                    g = np.abs(t - f.tg) < 0.75 / self.fps
+                    state[g & m] = 'board'
+                    events.append({'k': 'board', 't': round(f.tg, 4)})
+                if p.get('after') is not None:
+                    ta, xa, va, ev = p['after']
+                    lim = nxt['t0'] if nxt is not None else 1e9
+                    m = (t >= p['t1'] - 1e-9) & (t < lim - 1e-9)
+                    X[m] = np.stack([np.interp(t[m], ta, xa[:, c]) for c in range(3)], 1)
+                    V = np.stack([np.interp(t[m], ta, va[:, c]) for c in range(3)], 1)
+                    mark(m, 'dead' if p['make'] else 'none', None)
+                    if p['make']:
+                        events.append({'k': 'make', 't': round(p['t1'], 4), 'who': p['player'], 'v': [round(float(x), 2) for x in f.vel(p['t1'])]})
+                    else:
+                        fl = m.copy()
+                        fl[m] = t[m] < (ev[0][0] if ev else 0)
+                        mark(fl, 'shot', None, 'shot')
+                    hz = np.where(X[m][:, 2] < R + 0.02, 1.0, 0.0)[:, None]
+                    dec = np.exp(-2.0 * (t[m] - p['t1']))[:, None]
+                    om[m] = axis * 2 * np.pi * S.SPIN_HZ['shot'] * 0.6 * dec * (1 - hz) + np.cross(UP, V) / R * np.maximum(hz, 1 - dec)
+                    for tt, k, v in ev:
+                        g = (np.abs(t - tt) < 0.75 / self.fps) & m
+                        if k in ('rim', 'board') and not p['make']:
+                            state[g] = k
+                        events.append({'k': k if not k.startswith('body') else 'body', 't': round(float(tt), 4), 'v': round(float(v), 2)})
+        self.X, self.state, self.owner, self.touch, self.flight, self.om, self.dirw, self.events = X, state, owner, touch, flight, om, dirw, events
+        return X
+
+    # ------------------------------------------------------------------ hands onto the ball
+    def fit_arms(self):
+        n, X = self.n, self.X
+        A = self.A
+        stat = {'palm_move_max': 0.0, 'wrist_move_max': 0.0, 'over_limit_frames': 0, 'out_of_reach_frames': 0}
+        contact_all = {s: np.zeros(n, bool) for s in 'LR'}
+        for pid in sorted({o for o in self.owner if o}):
+            own = self.owner == pid
+            h = self.hand(pid)
+            fwd = self.frame(pid)[0]
+            ctl = own & (self.touch != '')
+            near = {s: np.linalg.norm(h[s].palm - X, axis=1) - R for s in 'LR'}
+            best = np.where(near['L'] < near['R'], 'L', 'R')
+            for s in 'LR':
+                desig = np.array([(tc == s) or tc == 'auto' + s for tc in self.touch])
+                auto = np.array([tc.startswith('auto') for tc in self.touch])
+                on = ctl & (np.where(auto, near[s] < 0.085, False) | (desig & ~auto) | (auto & (best == s) & (near[s] < 0.30)) | (desig & auto & (near[s] < 0.16)))
+                # no contact flicker: close holes and drop blips shorter than 5 frames
+                on = _debounce(on, 5) & ctl
+                # release / catch frame belongs to the hand
+                if not on.any():
+                    continue
+                w = self.dirw.get((pid, s), np.zeros(n))[:, None]
+                u0 = norm(h[s].palm - X)
+                u = norm(u0 * (1 - w) + D.palm_dir(fwd, s) * w)
+                tgt = X + u * HOLD
+                d = np.where(on[:, None], tgt - h[s].palm, 0)
+                L = np.linalg.norm(d, axis=1)
+                lim = np.where(w[:, 0] > 0.3, self.dw, np.maximum(self.wrist, 0.0) * 1.25)
+                over = on & (L > lim)
+                for i in np.where(over)[0]:
+                    self.rep.setdefault('over', []).append([round(i / self.fps, 3), pid, s, self.state[i], round(float(L[i]), 3), round(float(w[i, 0]), 2)])
+                stat['over_limit_frames'] += int(over.sum())
+                d = d * np.minimum(1, lim / np.maximum(L, 1e-9))[:, None]
+                stat['palm_move_max'] = max(stat['palm_move_max'], float(np.linalg.norm(d, axis=1).max()))
+                rv = np.where(on[:, None], rotvec(from_to(h[s].n, -u)), 0)
+                d = fill(d, on, self.fps)
+                rv = gsm(fill(rv, on, self.fps), 1.6)
+                n_to = qrot(from_rotvec(rv), h[s].n)
+                r = arm_ik(A, pid, s, h[s].palm + d, n_to, np.where((np.abs(d).sum(1) > 1e-5) | (np.abs(rv).sum(1) > 1e-4), 1.0, 0.0))
+                stat['wrist_move_max'] = max(stat['wrist_move_max'], float(r['disp'].max()))
+                far = on & (r['gap'] > 0.02)                     # the arm is already straight: the body has to come down / closer
+                stat['out_of_reach_frames'] += int(far.sum())
+                for i in np.where(far)[0]:
+                    self.rep.setdefault('reach', []).append([round(i / self.fps, 3), pid, s, self.state[i], round(float(r['gap'][i]), 3)])
+                wc = gsm(on.astype(float)[:, None], 1.5)[:, 0]
+                curl_fingers(A, pid, s, X, np.where(wc > 0.02, wc, 0))
+                contact_all[s] |= on
+            refresh_arm_morphs(A, pid)
+        # a hand that waits for the ball or has just let it go stays outside it (opens around the ball)
+        opened = 0.0
+        for pid in sorted({o for o in self.owner if o}):
+            h = hands(A, pid)
+            for s in 'LR':
+                v = h[s].palm - X
+                L = np.linalg.norm(v, axis=1)
+                need = np.maximum(0, HOLD - 0.001 - L) * (L < 0.4)
+                if need.max() < 0.003:
+                    continue
+                amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.3)[:, 0], need)
+                amp[contact_all[s] & (self.owner == pid) & (need < 0.003)] = 0
+                opened = max(opened, float(need.max()))
+                arm_ik(A, pid, s, h[s].palm + norm(v) * amp[:, None], h[s].n, (amp > 1e-4).astype(float))
+            refresh_arm_morphs(A, pid)
+        stat['palm_opened_max'] = opened
+        self.H.clear(); self.C.clear()
+        self.contact = np.array([('L' if a else '') + ('R' if b else '') for a, b in zip(contact_all['L'], contact_all['R'])], object)
+        self.rep['arms'] = {k: round(v, 3) if isinstance(v, float) else v for k, v in stat.items()}
+
+    def spin(self):
+        """ball orientation: spin set by the release / the floor, carried by the holder's turning while held"""
+        om = self.om.copy()
+        ctl = self.touch != ''
+        for pid in {o for o in self.owner if o}:
+            f = self.frame(pid)[0] if pid in self.F else chest_frame(self.A, pid)[0]
+            yaw = np.unwrap(np.arctan2(f[:, 1], f[:, 0]))
+            m = ctl & (self.owner == pid)
+            om[m] = UP * (np.gradient(yaw) * self.fps)[m][:, None]
+        k = np.where(ctl)[0]
+        sm = gsm(om, 1.5)
+        om[k] = sm[k]
+        q = np.zeros((self.n, 4))
+        q[0] = [0, 0, 0, 1]
+        st = from_rotvec(om / self.fps)
+        for i in range(1, self.n):
+            q[i] = qnorm(qmul(st[i - 1], q[i - 1]))
+        return q
+
+    def run(self):
+        self.build()
+        if self.arms:
+            self.fit_arms()
+        else:
+            self.contact = np.array([x.replace('auto', '') for x in self.touch], object)
+        A = self.A
+        b = A.ball
+        b.pos = self.X
+        b.spin = self.spin()
+        b.holder_rle = rle(list(self.owner))
+        b.flight_rle = rle(list(self.flight))
+        b.state_rle = rle(list(self.state))
+        A.engine = (A.engine or '') + '+ball2'
+        net = next((e for e in self.events if e['k'] == 'make'), None)
+        A.extra = {**(A.extra or {}), 'ball': {'version': 1, 'touch': rle(list(self.contact)), 'events': self.events, 'retimed': self.rep['retimed'],
+                                               **({'net': {'t': net['t'], 'v': net['v']}} if net else {})}}
+        bad = ST.check([ST.state_at(b.state_rle, f) for f in range(self.n)], list(self.owner))
+        self.rep['state_errors'] = bad
+        return A
+
+
+def _debounce(x, k):
+    x = x.copy()
+    for val in (False, True):       # fill short holes first, then remove short blips
+        i = 0
+        while i < len(x):
+            j = i
+            while j < len(x) and x[j] == x[i]:
+                j += 1
+            if x[i] == val and j - i < k and i > 0 and j < len(x):
+                x[i:j] = not val
+            i = j
+    return x
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--play', required=True); ap.add_argument('--anim', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--report'); ap.add_argument('--wrist', type=float, default=0.08); ap.add_argument('--dribble-wrist', type=float, default=0.14)
+    ap.add_argument('--rhythm', choices=['file', 'authored'], default='authored'); ap.add_argument('--strict-times', action='store_true'); ap.add_argument('--keep-arms', action='store_true')
+    a = ap.parse_args()
+    play = json.load(open(a.play))
+    r = Refit(Anim.load(a.anim), play, a.wrist, a.dribble_wrist, a.strict_times, not a.keep_arms, a.rhythm)
+    A = r.run()
+    A.save(a.out)
+    if a.report:
+        json.dump(r.rep, open(a.report, 'w'), indent=1, default=float)
+    print(f"refit {A.play}: arms {r.rep['arms'] if 'arms' in r.rep else 'kept'} | impossible {len(r.rep['impossible'])} | retimed {len(r.rep['retimed'])} | state errors {len(r.rep['state_errors'])} -> {a.out}")
+
+
+if __name__ == '__main__':
+    main()
