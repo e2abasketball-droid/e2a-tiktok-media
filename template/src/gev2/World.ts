@@ -37,6 +37,7 @@ export type FocusKey = {at: number; on: 'target' | 'ball' | string | V3; apertur
  *  (ambient light, stands, roof lamps, lamp sheen). LED boards and scoreboard stay on. Missing value = 1 */
 export type HouseKey = {at: number; key?: number; /** one share for all rim lights, or one per rim light in the order of the light preset */ rim?: number | number[]; hall?: number;
   /** ambient light of the players only (share of the preset's `body`) */ body?: number;
+  /** own light of the ball (share of its colour): it stays orange on its dark side instead of black */ ball?: number;
   /** exposure in stops: an iris that was open for the dark hall burns for a moment when the lights come on, then closes (`ev` 1.2 -> 0) */ ev?: number;
   /** the lamps are carried to another place for this shot (metres from the focus, x, y to half court, z up; as in lights.ts): key light, rim lights in the order of the preset */ keyFrom?: V3; rimFrom?: (V3 | null)[]};
 export type Gev2Spec = VfxSpec & {
@@ -273,6 +274,11 @@ export class World {
     this.keyNow = k.key;
     this.bodyNow = mix(a.body ?? 1, b.body ?? 1);
     this.evNow = mix(a.ev ?? 0, b.ev ?? 0);
+    if (a.ball !== undefined || b.ball !== undefined) {
+      const m = this.ball.material as THREE.MeshPhysicalMaterial;
+      if (!m.emissiveMap) { m.emissiveMap = m.map; m.needsUpdate = true; }
+      m.emissive.setScalar(mix(a.ball ?? 0, b.ball ?? 0));
+    }
   }
 
   render(clip: number, frame: number) {

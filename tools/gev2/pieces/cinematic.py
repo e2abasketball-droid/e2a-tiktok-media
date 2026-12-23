@@ -134,7 +134,7 @@ def lamp(cam, az, el, r=12):
 def film(cam, gold=-1, az=100, el=40, back=140, rel=24, **k):
     """light of a shot: key from the far side, two rims from behind. gold = screen side of the gold rim (the attacker's back), cold on the other side.
     The key comes from the cold side unless az < 0. **k: any field of a `house` key (World.ts)"""
-    return {'key': 1, 'rim': [1.4, 1.4], 'hall': 0.55, 'keyFrom': lamp(cam, -az * gold, el), 'rimFrom': [lamp(cam, back * gold, rel), lamp(cam, -back * gold, rel)], **k}
+    return {'key': 1, 'rim': [1.4, 1.4], 'hall': 0.55, 'ball': 0.15, 'keyFrom': lamp(cam, -az * gold, el), 'rimFrom': [lamp(cam, back * gold, rel), lamp(cam, -back * gold, rel)], **k}
 
 
 def fit(S, keys, ts, who, m=(0.07, 0.07, 0.10, 0.10), ball=True, calm=0.45, far=1.35, aspect=9 / 16):
@@ -536,7 +536,7 @@ def house_at(H, c):
     u = 0 if a is b else ease((c - a['at']) / max(1e-6, b['at'] - a['at']))
     out = {}
     for k in set(a) | set(b):
-        d = 0 if k == 'ev' else 1
+        d = 0 if k in ('ev', 'ball') else 1
         x, y = a.get(k, d), b.get(k, d)
         out[k] = [mix(p, q, u).round(4).tolist() for p, q in zip(x, y)] if isinstance(x, list) else float(mix(x, y, u))
     return out
