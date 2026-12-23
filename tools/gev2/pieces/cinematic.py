@@ -470,7 +470,7 @@ def story_duel(S, r):
         face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
         turn(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.34), (24, r['beat'] - 0.12)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
         dr,
-        help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.20), (28, r['help'] + 0.61)], dr.stand, text=[(25.75, 28.15, 'Now the help comes.')]),
+        help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.20), (28, r['help'] + 0.61)], dr.stand, text=[(25.75, 28.0, 'Now the help comes.')]),
         jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, D=(4.75, 4.5), tilt=0.45, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
         picture(S, me, rel, (33.5, 35.7), boards=6.2, sound=[('shutter_a', 33.5, -12)]),                                                 # a photograph is taken; MORE THAN A GAME stands behind him
@@ -505,7 +505,7 @@ def story_pass(S, r):
         face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
         turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], D=(3.7, 3.7), fov=42, text=[(17, 20.8, 'Beat the first man.')]),
         dr,
-        help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.75, 26.1, 'Now the help comes.')]),
+        help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.75, 26.0, 'Now the help comes.')]),
     ]
     if scr:
         a, b, at = scr['players'][0], scr['players'][1], scr['t0']
