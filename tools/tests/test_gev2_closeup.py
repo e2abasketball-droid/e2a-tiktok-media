@@ -249,3 +249,29 @@ def test_the_line_up_stands_and_breathes(p):
     n = min(q.shape[0] for q in H.values())
     same = [abs(np.corrcoef(np.diff(H[i][:n, 0]), np.diff(H[j][:n, 0]))[0, 1]) for x, i in enumerate(ids) for j in ids[x + 1:]]
     assert max(same) < 0.95                                                           # no clones
+
+
+# ------------------------------------------------------------------------------------------------ take-offs start on the floor
+
+@pytest.mark.parametrize('p', ['gev2-spain', 'gev2-zone23', 'gev2-hammer', 'gev2-iso', 'gev2-rotation'])
+def test_a_jump_starts_from_the_floor(p):
+    """layup: one foot down until the body rises; jump shot: both feet down together, 0.18 m apart or more, for 0.08 s or longer"""
+    if not has(p):
+        pytest.skip('no baked file')
+    A, P = load(p), play(p)
+    for e in P['ball']:
+        if e['type'] not in ('shot', 'layup'):
+            continue
+        w, f0 = e['player'], int(round(e['t0'] * 60))
+        J, sup = A.joints(w), A.players[w].feet[:, :, 3] > 0.5
+        off = f0 - 1
+        while not sup[off].any():                 # last frame with a foot on the floor before the release
+            off -= 1
+        low = np.stack([np.minimum(J['heel' + s][:, 2], J['toe' + s][:, 2]) for s in 'LR'], 1)
+        assert J['pelvis'][off, 2] > J['pelvis'][off - 20:off + 1, 2].min() + 0.05, 'the body rises while a foot still pushes'
+        assert low[off - 5:off + 1].min(1).max() < 0.02
+        if e['type'] == 'shot':
+            both = sup[off - 24:off + 1].all(1)
+            assert both.sum() >= 5
+            k = np.arange(off - 24, off + 1)[both]
+            assert np.linalg.norm((J['anL'] - J['anR'])[k, :2], axis=1).min() > 0.18

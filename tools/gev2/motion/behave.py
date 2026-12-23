@@ -301,6 +301,44 @@ def drive_knee(rig, qc, hips, con, sc, side, f0):
     return qc
 
 
+def takeoff_foot(rig, qc, hips, con, sc, side, f0):
+    """layup and jump shot: the feet push off FROM the floor. V3.3 labels only the first frames of that stance as a contact; a foot without contact is kept 8 cm above the
+    floor by the foot lock, so the jump started from the air. The whole stance (same place, last one before the release) becomes a contact"""
+    n = len(qc)
+    i, f = 'LR'.index(side), IX[f'foot.{side}']
+    P = fk(rig, qc, hips, sc)
+    H, B = (P[:, f] + qrot(qc[:, f], np.broadcast_to((rig.restJoints[f'{k}{side}'] - rig.head[f]) * sc, (n, 3))) for k in ('heel', 'ball'))
+    z = np.minimum(H[:, 2], B[:, 2])
+    v = np.linalg.norm(np.gradient(gauss(B[:, :2], 1), axis=0), axis=1) * FPS
+    ok = (v < 1.0) & (z < 0.10)
+    ok[:max(0, f0 - 40)] = ok[max(0, f0 - 4):] = False
+    k = np.where(ok)[0]
+    if not len(k):
+        return con
+    e = s0 = int(k[-1])
+    while ok[s0 - 1]:
+        s0 -= 1
+    if e - s0 < 5:
+        return con
+    con, h = con.copy(), float(np.percentile(z[s0:e + 1], 20))
+    for g in range(s0, e + 1):
+        con[g, i] = con[g, i] | (H[g, 2] < h + 0.025, B[g, 2] < h + 0.03)
+    return con
+
+
+def shot_base(rig, qc, hips, con, sc, f0):
+    """jump shot: weight (n,) for the `widen` of the foot lock, so that the feet of the shooter stand 0.30 m apart (times his size) and not on each other"""
+    n = len(qc)
+    P = fk(rig, qc, hips, sc)
+    B = [(P[:, IX[f'foot.{s}']] + qrot(qc[:, IX[f'foot.{s}']], np.broadcast_to((rig.restJoints[f'ball{s}'] - rig.head[IX[f'foot.{s}']]) * sc, (n, 3))))[:, :2] for s in 'LR']
+    k = np.arange(max(0, f0 - 40), max(1, f0 - 4))
+    k = k[con[k].any(2).all(1)]
+    w = np.zeros(n)
+    if len(k) > 3:
+        w[max(0, f0 - 44):f0 - 4] = np.clip(1 - np.linalg.norm(B[0][k] - B[1][k], axis=1).mean() / (0.30 * sc), 0, 1)
+    return w
+
+
 def pass_body(rig, qc, hips, con, sc, f0, dst):
     """a standing passer steps into his pass: weight back, the front foot lands towards the receiver (dst, xy) as the ball leaves, the trunk turns to him.
     The pelvis is where it was at the release itself, so ball and event keep their place. Before the foot lock"""

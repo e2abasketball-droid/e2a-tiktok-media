@@ -119,12 +119,20 @@ def compile_play(play, base, lib, only=None, verbose=True):
         p33 = base.players[pid]
         c33 = v33_contacts(rig, q.v33, p33.hips, p33.sc, p33.feet)
         W = full_windows(q, base)
+        wide = np.zeros(n)
         for a, b, kind in W:
             qc, hips, con = splice(qc, hips, con, q.v33, p33.hips, c33, a, b)
             tags[a:b] = [f'v33:{kind}'] * (b - a)
+            if kind in ('layup', 'shot'):
+                f0 = min(n - 1, int(round(next(t0 for k, t0, _, _ in q.events if k == kind and a <= t0 * FPS < b) * FPS)))
+            if kind == 'shot':                      # a jump shot goes off both feet
+                for s in 'LR':
+                    con = BH.takeoff_foot(rig, qc, hips, con, q.sc, s, f0)
+                wide = np.maximum(wide, BH.shot_base(rig, qc, hips, con, q.sc, f0))
             if kind == 'layup':
-                f0 = min(n - 1, int(round(next(t0 for k, t0, _, _ in q.events if k == 'layup' and a <= t0 * FPS < b) * FPS)))
-                qc = BH.drive_knee(rig, qc, hips, con, q.sc, 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L', f0)
+                knee = 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L'
+                con = BH.takeoff_foot(rig, qc, hips, con, q.sc, 'L' if knee == 'R' else 'R', f0)
+                qc = BH.drive_knee(rig, qc, hips, con, q.sc, knee, f0)
         # ---- reactions to a shot: vertical jumps (whole body), a tall trunk for the high hand of a close-out
         for r in q.react:
             if r['kind'] == 'jump':
@@ -153,7 +161,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 to = Q[q.passes[round(t0, 3)]]
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
-        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(sm(scr0), probe), held=held, return_dbg=True)
+        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(np.maximum(sm(scr0), probe), wide), held=held, return_dbg=True)
         qc = BH.clear_legs(rig, qc, hips, q.sc, feet)
         # ---- arms
         full = np.zeros(n)
