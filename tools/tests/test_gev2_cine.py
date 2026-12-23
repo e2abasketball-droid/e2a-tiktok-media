@@ -128,7 +128,7 @@ class Pieces(unittest.TestCase):
         for p, (E, shots) in self.P.items():
             S, sub = self.S[p], next(x for x in E['layers'] if x['type'] == 'subtitles')['args']
             self.assertEqual(sub['y'], c.TEXT)                                                         # one height during the whole film
-            for s in (s for s in shots if p == 'gev2-iso' and s.who and s.name != 'ball and feet'):
+            for s in (s for s in shots if s.who and s.name != 'ball and feet'):
                 hit = 0
                 for i in range(s.n):
                     if any(q['t0'] <= (s.f0 + i) / 30 < q['t1'] for q in sub['cues']):

@@ -427,7 +427,7 @@ def drive(S, me, beats, time, out=None, man=None, ahead=58, along=0.80, D=4.15, 
     return s
 
 
-def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, **k):
+def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, z=0.84, **k):
     """behind the helper: he steps into the picture and closes the lane; the attacker stays free and sharp. near = a point on the side of the line where the camera stays;
     it takes the other side when somebody else stands there"""
     def line(t):
@@ -446,7 +446,7 @@ def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, **k):
 
     def cam(p, t):
         x, o, n, q = place(t, side)
-        return np.array([*q, 1.30]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.70 + x[:2] * 0.30 + n * 0.20), 1.10]), 35
+        return np.array([*q, 1.30]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.70 + x[:2] * 0.30 + n * 0.20), z]), 35
     c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
     return Shot('help', *beats, time, cam, on_body(S, me, 0.35, 0.2, 0.13, 0.35), [(beats[0], film(c, gold=-side, az=100, rim=[1.6, 2.0], hall=0.45, body=1.2))],
                 'the low man leaves his player: the second defender decides', [me], role='hero', allow=['angle', 'line'], **k)
@@ -521,8 +521,8 @@ def story_duel(S, r):
     ]
 
 
-def clash(S, a, b, at, beats, time, side, name, why, D=4.3, fov=37, **k):
-    """contact between two bodies (a screen, a box-out), square to them at knee height; the camera shakes once at the contact"""
+def clash(S, a, b, at, beats, time, side, name, why, D=4.3, fov=37, floor=0.14, **k):
+    """contact between two bodies (a screen, a box-out), square to them at knee height; the camera shakes once at the contact. floor = free share under the shoes (0.26 with a text)"""
     u, n = side_of(S, a, b, at, side)
 
     def cam(p, t):
@@ -531,7 +531,7 @@ def clash(S, a, b, at, beats, time, side, name, why, D=4.3, fov=37, **k):
     q = [(b_, t_) for b_, t_ in time]
     hit = (q[0][0] + (q[-1][0] - q[0][0]) * (at - q[0][1]) / (q[-1][1] - q[0][1]) - beats[0]) * BEAT
     return Shot(name, *beats, time, cam, on_body(S, b, 0.35, 0.3, 0.11, 0.8), [(beats[0], film(cam(0.4, at), gold=-1, az=100, rim=[1.6, 1.9], hall=0.5, body=1.15))], why, [a, b], role='action', allow=['angle', 'line', 'flight', 'contact'],
-                fit={'m': (0.05, 0.05, 0.12, 0.14), 'ball': False}, **k)
+                fit={'m': (0.05, 0.05, 0.12, floor), 'ball': False}, **k)
 
 
 def story_pass(S, r):
@@ -554,10 +554,10 @@ def story_pass(S, r):
     if scr:
         a, b, at = scr['players'][0], scr['players'][1], scr['t0']
         up = S.avg(b, 'pelvis', at) + [0, 3, 0]      # from half court: the pass crosses the picture behind the screen, towards the shooter of the next shot
-        out.append(clash(S, a, b, at, (26, 28), [(26, at - 0.04), (28, at + 0.28)], up, 'screen', 'the shooter\'s man runs into the screen while the pass is in the air', text=[(26.2, 28.4, 'Screen his man.')]))
+        out.append(clash(S, a, b, at, (26, 28), [(26, at - 0.04), (28, at + 0.28)], up, 'screen', 'the shooter\'s man runs into the screen while the pass is in the air', floor=0.30, text=[(26.2, 28.4, 'Screen his man.')]))
     k = 1 if S.at(sh, 'pelvis', rel)[0] > 0 else -1  # corner on the right or on the left
     out += [
-        jumper(S, sh, rel, (28, 32), [(28, ps['t1'] + 0.02), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 3.7), fov=44, aim=0.35 * k, tilt=0.36, text=[(28.8, 31.6, 'The corner is open.')]),
+        jumper(S, sh, rel, (28, 32), [(28, ps['t1'] + 0.02), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 4.2), fov=46, z=0.66, aim=0.35 * k, tilt=0.36, text=[(28.8, 31.6, 'The corner is open.')]),
         net(S, sh, r['make'], rel, (32, 33.5)),
         picture(S, sh, rel, (33.5, 35.7), off=48 * k, sound=[('shutter_a', 33.5, -12)]),
     ]
