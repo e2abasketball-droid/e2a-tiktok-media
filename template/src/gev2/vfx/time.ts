@@ -32,3 +32,22 @@ export const freezeMap = (from: number, to: number, stops: {at: number; hold: nu
   for (const s of [...stops].sort((a, b) => a.at - b.at)) l.run(s.at - ramp, speed).run(s.at, speed * 0.5).hold(s.hold).run(s.at + ramp, speed * 0.5);
   return l.run(to, speed).keys;
 };
+
+/** life of something that changes the light: clip seconds, or play seconds with play: true */
+export type Span = {a: number; b: number; in?: number; out?: number; play?: boolean};
+/** no ramp of the light is shorter (s): faster than that the hall pumps */
+export const RAMP = 0.5;
+/** strength 0..1 of every span now. Spans that follow each other (gap or overlap up to 0.7 s) hand over: their strengths add up to 1 while they change, so the light neither returns nor doubles
+ *  between two ideas. Pure: any frame, any order */
+export const spread = (S: Span[], clip: number, t: number): number[] => {
+  const ss = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a || 1e-9))); return u * u * (3 - 2 * u); }, out = S.map(() => 0), used = new Set<number>(), order = S.map((_, i) => i).sort((i, j) => S[i].a - S[j].a || i - j);
+  for (const i of order) {
+    if (used.has(i)) continue;
+    const L = [i];
+    used.add(i);
+    for (let go = true; go;) { const z = S[L[L.length - 1]], n = order.find((j) => !used.has(j) && !!S[j].play === !!z.play && Math.abs(S[j].a - z.b) <= 0.7 && S[j].b > z.b); go = n !== undefined; if (go) { L.push(n!); used.add(n!); } }
+    const f = S[L[0]], l = S[L[L.length - 1]], x = f.play ? t : clip, env = Math.min(ss(0, Math.max(RAMP, f.in ?? RAMP), x - f.a), ss(0, Math.max(RAMP, l.out ?? RAMP), l.b - x)), step = L.map((j, n) => { if (!n) return 1; const m = (S[L[n - 1]].b + S[j].a) / 2; return ss(m - RAMP / 2, m + RAMP / 2, x); });
+    L.forEach((j, n) => { out[j] = env * (step[n] - (step[n + 1] ?? 0)); });
+  }
+  return out;
+};
