@@ -122,9 +122,9 @@ class Tactical21(unittest.TestCase):
     # ---- what is seen
     def test_everybody_of_the_idea_is_in_the_picture(self):
         s, f = self.s, self.f
-        # the duel and the men of the idea at least 16 % of the height, whoever explains it at least 14 % (the next defender of the second stop 13 %), the shooter 18 %
+        # the duel and the men of the idea at least 16 % of the height, whoever explains it at least 14 % (the next defender of the second stop 13 %), the shooter 20 %
         for c, who, size in ((f.stops[0], [s.handler, s.guard], 0.16), (f.stops[0], [s.helper, s.open_man], 0.135), (f.stops[1], [s.handler, s.helper, s.guard], 0.16), (f.stops[1], [s.open_man], 0.14), (f.stops[1], [s.rotator], 0.13),
-                             (f.stops[2], [s.shooter, s.late], 0.16), (f.stops[2], [s.open_man, s.rotator], 0.14), (self.clip(s.release), [s.shooter], 0.18), (self.clip(s.release), [s.late], 0.17)):
+                             (f.stops[2], [s.shooter, s.late], 0.16), (f.stops[2], [s.open_man, s.rotator], 0.14), (self.clip(s.release), [s.shooter], 0.20), (self.clip(s.release), [s.late], 0.17)):
             r, t = self.rig(self.b, c), M.play_at(self.b['time'], c)
             for i in who:
                 x0, y0, x1, y1 = T.bounds(r, s.body(i, t))
@@ -183,7 +183,7 @@ class Tactical21(unittest.TestCase):
     def test_camera_is_calm_and_on_one_side(self):
         for shot in (self.a, self.b):
             R = [k['rig'] for k in shot['camera']]
-            self.assertTrue(all(44 <= r['yaw'] <= 104 for r in R), 'it stands on the strong side and goes with the ball')
+            self.assertTrue(all(44 <= r['yaw'] <= 112 for r in R), 'it stands on the strong side and goes with the ball')
             self.assertTrue(all(q['yaw'] >= p['yaw'] - 1e-3 for p, q in zip(R, R[1:])), 'it turns one way only')
             self.assertLess(max(abs(p['yaw'] - q['yaw']) * M.FPS for p, q in zip(R, R[1:])), 35)
             for r in R:

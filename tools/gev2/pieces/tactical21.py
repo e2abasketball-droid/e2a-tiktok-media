@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """E2A TACTICAL PRO V2.1: "Drive & kick and the defensive rotation", one possession told three times shorter than a coach would: what happened, why, and what it gave.
 
-    python3 tools/gev2/pieces/tactical21.py --out /tmp/gev2/w5/tac21/edit.json            # play gev2-rotation-b, bodies from $GEV2_ANIM
-    cd template && node scripts/gev2-export.mjs /tmp/gev2/w5/tac21/edit.json out.mp4 --preset reel --serve <bundle>
+    python3 tools/gev2/pieces/tactical21.py --out /tmp/gev2/w5/tac3/edit.json             # play gev2-rotation-b, bodies from $GEV2_ANIM
+    cd template && node scripts/gev2-export.mjs /tmp/gev2/w5/tac3/edit.json out.mp4 --preset reel --serve <bundle>
 
 SHOT TABLE (beats of 0.48 s, 125 bpm, cine-01)
  #  shot      beats  what the viewer gets                                   speed                              words
@@ -12,8 +12,11 @@ SHOT TABLE (beats of 0.48 s, 125 bpm, cine-01)
                      leaves, the way the last man has to run; then the                                         until the ball leaves, then the rule of the lesson
                      camera goes in for the catch, the ball leaves, the net
  C  card        3    logo                                                                                      MORE THAN A GAME
-One side of the floor for the whole film: the camera stands high beside the weak side and looks along the pass (yaw about -106). From half court (yaw 0) the same players are 5 to 8 % of the
-picture: a play that is as wide as the court does not fit into 9:16 from there. Every metre on the screen is measured on the drawn bodies; the words that carry a metre are written by the generator.
+The camera stands high on the strong side, where the drive starts, and goes with the ball: 47 degrees at the duel, 70 at the help (from there the helper stands beside the man with the ball, not
+behind him), 86 at the two catches, up to 111 while the shot flies. It turns one way only, at most 20 degrees per second, no cut inside of a look at the play. Before (round 2) it stood on the weak
+side and looked along the pass (-107): the duel was 11 to 13 % of the picture, now it is 20 %. The first stop is the last moment of the advantage in which the ball is not behind the legs of the
+dribbler (`seen`); the metres of the third stop lie beside their rule on a place where nobody stands before them (`spot`), one place until the catch, one while he shoots.
+Every metre on the screen is measured on the drawn bodies; the words that carry a metre are written by the generator.
 Another play with the same idea (beaten man, helper, free man, second pass) = its name on the command line: people, moments and metres come from the marks and events of the play.
 """
 import argparse
@@ -37,19 +40,19 @@ WIPE = {'type': 'courtLine', 'frames': 13}
 #: speed of the play around a stop and at the release; seconds of a stop
 SLOW, HOLD, INTO, OUT = 0.33, 0.70, 0.36, 0.30
 #: seconds the film stays on the two men of the duel before the camera has the whole floor
-OPEN = 0.85
+OPEN = 0.6
 #: second at which the question goes: only then the light behind the ball comes (two graphics at a time, never three)
 HOOK = 1.95
 #: beats of the track that are played (first, last): a strong bar, the phrase before the quiet part, the quiet part under the stops, the climax on the shot, its end under the last hit
 SCORE = {'src': 'music/cinematic/cine-01.mp3', 'parts': [(8, 12), (16, 44), (52, 60)]}
 #: the camera stands on the strong side, high, and goes with the ball to the weak side: degrees round the floor (0 = from half court, 90 = straight across), from straight above, lens
-YAW = {'open': 47, 'help': 72, 'shot': 86, 'net': 101}
-PITCH = {'open': 72, 'help': 64, 'shot': 58, 'net': 62}
-LENS = {'open': 23, 'shot': 26}
+YAW = {'open': 47, 'help': 70, 'shot': 86, 'net': 111}
+PITCH = {'open': 73, 'help': 64, 'shot': 58, 'net': 60}
+LENS = {'open': 21, 'shot': 26}
 #: where the group sits when the picture is higher than it needs (0 = low: more of the hall above, 1 = high: more floor below)
-REST = {'catch': 0.6, 'shot': 0.6, 'net': 0.35}
+REST = {'catch': 0.6, 'shot': 0.6, 'net': 0.5}
 #: seconds the camera looks ahead and back, softness of its way: the possession, the replay
-SMOOTH = [(0.25, 0.5), (0.15, 0.55)]
+SMOOTH = [(0.25, 0.6), (0.15, 0.55)]
 NUM = {'O1': 4, 'O2': 11, 'O3': 23, 'O4': 8, 'O5': 15, 'X1': 7, 'X2': 10, 'X3': 21, 'X4': 9, 'X5': 14}
 RIM = T.RIM
 #: bones and the thickness of the flesh round them, metres: what hides a ball
@@ -71,7 +74,8 @@ class Story(T.Story):
         ts = np.arange(a['t0'], min(a['t1'], a['t0'] + 0.8), 0.02)
         off = [self.off(t) for t in ts]
         best = max(o for o, u in off if u > 0.02)
-        self.t1 = round(float(max(t for t, (o, u) in zip(ts, off) if u > 0.02 and o >= 0.92 * best and self.seen(t, YAW['open'] + 4, PITCH['open']) > 0.9)), 3)
+        full = [t for t, (o, u) in zip(ts, off) if u > 0.02 and o >= 0.92 * best]
+        self.t1 = round(float(max([t for t in full if self.seen(t, YAW['open'] + 4, PITCH['open']) > 0.9] or full)), 3)
         self.t2 = round(min(self.M.get('help.set', self.t_key - 0.2) + 0.12, self.t_key - 0.09), 3)
         self.t3 = round(self.last['t0'] - 0.015, 3)
         self.release = self.shot['t0']
@@ -277,7 +281,7 @@ class Film:
         turn, high = [(0, YAW['open']), (c(s.t1 - 0.25), YAW['open'] + 5), (c(s.first['t1'] + 0.1), YAW['shot']), (c(s.release), YAW['shot']), (c(s.make) + 0.2, YAW['net'])], [(0, PITCH['open']), (c(s.t1 - 0.25), PITCH['open']), (c(s.first['t1'] + 0.1), PITCH['shot']), (c(s.release), PITCH['shot']), (c(s.make), PITCH['net'])]
         cam = follow(s, K, d, need, turn, high, [(c(s.t1), LENS['open']), (c(s.first['t1']), LENS['shot'])], *SMOOTH[0])
         ess = [{'ids': wide, 't0': p0, 't1': s.t_key}, {'ids': [s.open_man, s.rotator, s.shooter, s.late], 't0': s.t_key, 't1': s.last['t1']}, {'ids': [s.shooter, s.late], 't0': s.last['t1'], 't1': s.make + 0.3}]
-        return self.spec(d, K, cam, 'tactical', 'the whole possession once at real speed, seen along the pass: nobody who matters is hidden', ess, floor=self.ball_ring(p0, s.release, c), fx=self.trail((HOOK, d - 2 * self.half)))
+        return self.spec(d, K, cam, 'tactical', 'the whole possession once at real speed from the strong side: the camera goes with the ball to the weak side', ess, floor=self.ball_ring(p0, s.release, c), fx=self.trail((HOOK, d - 2 * self.half)))
 
     def wait(self, cam, K, d, o, c, size=0.6, most=0.2):
         """seconds until nobody stands before the figure of the distance d - o (at most 0.5): a number that cannot be read does not come"""
@@ -432,7 +436,7 @@ class Film:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('play', nargs='?', default='gev2-rotation-b')
-    ap.add_argument('--out', default='/tmp/gev2/w5/tac21/edit.json')
+    ap.add_argument('--out', default='/tmp/gev2/w5/tac3/edit.json')
     ap.add_argument('--anim', default=os.environ.get('GEV2_ANIM', '/tmp/gev2/w5/anim'), help='folder with <play>.anim.json (read only)')
     ap.add_argument('--tier', choices=['DEVELOPMENT', 'PRODUCTION', 'CINEMATIC_GL'], help='default: the preset of the exporter decides')
     a = ap.parse_args()
