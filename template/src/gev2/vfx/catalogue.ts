@@ -21,7 +21,7 @@ export type Effect = {
 };
 const F = (painter: string, args: any, clip: [number, number], o: Partial<FloorItem> = {}): FloorItem => ({painter, args, clip, in: 0.1, out: TIMING.fade, ...o});
 const X = (fx: string, args: any, clip: [number, number], o: Partial<FxItem> = {}): FxItem => ({fx, args, clip, in: 0.1, out: TIMING.fade, ...o});
-const W = (o: Build, text: string, on: string | number[], role: LabelItem['role'] = 'attack', more: Partial<LabelItem> = {}): LabelItem[] => (o.words === false ? [] : [{text, on, role, clip: [o.clip[0] + 0.12, o.clip[1]], ...more}]);
+const W = (o: Build, text: string, on: string | number[], role: LabelItem['role'] = 'attack', more: Partial<LabelItem> = {}): LabelItem[] => (o.words === false ? [] : [{text, on, role, clip: [o.clip[0] + 0.12, o.clip[1]], in: 0.24, ...more}]);
 const late = (c: [number, number], s: number): [number, number] => [c[0] + s, c[1]];
 const all = (e: IntelEvent) => e.players;
 
@@ -107,7 +107,7 @@ export const EFFECTS: Effect[] = [
   {name: 'breakdownChain', purpose: 'cause and consequence, step by step', when: 'replay, frozen at the finish', params: 'steps', role: 'attack', from: ['breakdown'], draw: 0.36, min: 2.2, frozen: true, cast: () => [],
     build: (e, o) => { const S: {at: V2; t: number; type: string}[] = []; for (const s of e.geometry.chain as {t: number; type: string; text: string}[]) { const q = o.intel.events.find((v) => v.type === s.type && Math.abs(v.t0 - s.t) < 0.02 && v.text === s.text) ?? o.intel.events.find((v) => v.type === s.type && Math.abs(v.t0 - s.t) < 0.02), p = q && placeOf(q); if (p && !S.some((z) => Math.hypot(z.at[0] - p[0], z.at[1] - p[1]) < 0.75)) S.push({at: p, t: s.t, type: s.type}); } return {floor: [F('breakdownChain', {steps: S.slice(0, 5)}, o.clip)]}; }},
   {name: 'decisionTree', purpose: 'what the player with the ball really has, and what he takes', when: 'frozen at the decision', params: 'from, options, taken, step, lock', role: 'attack', from: ['decision'], draw: 0.36, min: 2.0, frozen: true, cast: (e) => [e.players[0], ...(e.geometry.options as {option: string}[]).filter((x) => x.option.startsWith('pass ')).map((x) => x.option.slice(5))],
-    build: (e, o) => { const at = posAt(o, e.t0), {options, taken} = optionsOf(e, at), step = 0.5, lock = options.length * step + 0.35, [a, b] = o.clip;
+    build: (e, o) => { const now = posAt(o, e.t0), {options, taken} = optionsOf(e, (id) => { const p = ((o.play as any).ball as any[]).find((b) => b.type === 'pass' && b.from === e.players[0] && b.to === id && b.t0 >= e.t0 - 0.1 && e.geometry.taken === `pass ${id}`); return p ? posAt(o, p.t1)(id) : now(id); }), step = TIMING.step, lock = options.length * step + 0.35, [a, b] = o.clip;
       return {floor: [F('decisionTree', {from: e.players[0], options: options.map(({to, value, kind}) => ({to, value, kind})), taken, step, lock}, o.clip)],
         fx: options.filter((q) => q.over).map((q) => X('passArc', {from: e.players[0], to: q.to, taken: options.indexOf(q) === taken, delay: 0.12 + options.indexOf(q) * step, lock}, o.clip)),
         labels: o.words === false ? [] : options.map((q, i) => ({text: q.name, on: q.to === 'rim' ? [HOOP[0], HOOP[1] + 0.2] : q.to, role: i === taken ? 'attack' as const : 'space' as const, px: 38, clip: [a + 0.3 + i * step, i === taken ? b : a + lock + 0.3] as [number, number], ...(q.to === 'rim' ? {at: 'feet' as const} : {})}))}; }},

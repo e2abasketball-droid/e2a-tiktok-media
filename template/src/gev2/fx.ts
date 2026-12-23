@@ -10,7 +10,7 @@ import type {Palette, V2} from './floorLayer';
 import {clamp01} from './shader';
 import {groundAt} from './vfx/geom';
 
-export type FxItem = {fx: string; args?: any; t0?: number | string; t1?: number | string; in?: number; out?: number; /** life in CLIP seconds instead of play seconds */ clip?: [number, number]};
+export type FxItem = {fx: string; args?: any; /** name of the idea it belongs to (director) */ beat?: string; t0?: number | string; t1?: number | string; in?: number; out?: number; /** life in CLIP seconds instead of play seconds */ clip?: [number, number]};
 export type FxCtx = {t: number; clip: number; k: number; since: number; cam: THREE.PerspectiveCamera; pal: Palette; anim: Anim;
   ball: (dt?: number) => THREE.Vector3; player: (id: string, dt?: number) => THREE.Vector3; /** steady ground point under the drawn body, play metres */ foot: (id: string) => V2; mark: (m: number | string) => number};
 export type Fx = {object: THREE.Object3D; update: (c: FxCtx) => void};

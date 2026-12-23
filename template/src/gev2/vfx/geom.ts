@@ -19,7 +19,8 @@ export const TIMING = {draw: 0.36, fade: 0.26, read: 0.9, step: 0.42};
 
 // ---------------------------------------------------------------- where the DRAWN bodies stand
 const tracks = new WeakMap<Anim, Map<string, Float32Array>>();
-/** ground anchor of a body for every baked frame: mean of both feet and the hips, smoothed over +-0.3 s (symmetric: no lag, no jitter) */
+/** ground anchor of a body for every baked frame, smoothed over +-0.3 s (symmetric: no lag, no jitter): under the hips while he moves, between
+ *  the feet when both are planted (the file only gives a foot while it stands: support = 0 means no position) */
 export const groundTrack = (a: Anim, id: string): Float32Array => {
   let m = tracks.get(a);
   if (!m) tracks.set(a, (m = new Map()));
@@ -28,7 +29,10 @@ export const groundTrack = (a: Anim, id: string): Float32Array => {
   const p = a.players[id];
   if (!p) throw new Error(`gev2 vfx: no player ${id} in ${a.play}`);
   const raw = new Float64Array(a.n * 2);
-  for (let i = 0; i < a.n; i++) for (let k = 0; k < 2; k++) raw[i * 2 + k] = 0.25 * (p.feet[i * 8 + k] + p.feet[i * 8 + 4 + k]) + 0.5 * p.hips[i * 3 + k];
+  for (let i = 0; i < a.n; i++) {
+    const o = i * 8, both = 0.6 * clamp(p.feet[o + 3]) * clamp(p.feet[o + 7]);
+    for (let k = 0; k < 2; k++) raw[i * 2 + k] = mix(p.hips[i * 3 + k], (p.feet[o + k] + p.feet[o + 4 + k]) / 2, both);
+  }
   const sg = 0.11 * a.fps, R = Math.ceil(sg * 2.7), w: number[] = [];
   for (let j = -R; j <= R; j++) w.push(Math.exp((-0.5 * j * j) / (sg * sg)));
   g = new Float32Array(a.n * 2);

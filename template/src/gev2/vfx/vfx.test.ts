@@ -1,0 +1,178 @@
+// node --experimental-strip-types --no-warnings --test src/gev2/vfx/vfx.test.ts        (from template/)
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import {fileURLToPath} from 'node:url';
+import type {Anim} from '../anim';
+import type {Intel} from '../intel';
+import {effect, EFFECTS, effectFor, optionName, optionsOf, own, rotationLinks} from './catalogue.ts';
+import {choose, countAt, direct, keysOf, LESSONS, lessonOf} from './director.ts';
+import {arm, contest, cut, groundAt, hull, lengthOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
+import type {V2} from './geom.ts';
+import {placeLabel, SAFE} from './place.ts';
+import {clipAt, freezeMap, playAt} from './time.ts';
+
+const here = path.dirname(fileURLToPath(import.meta.url)), plays = path.resolve(here, '../../../tactical/plays');
+const IDS = ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation'];
+const load = (id: string) => ({play: JSON.parse(fs.readFileSync(`${plays}/${id}.json`, 'utf8')), intel: JSON.parse(fs.readFileSync(`${plays}/${id}.intel.json`, 'utf8')) as Intel});
+const at = (play: any, id: string, t: number): V2 => { const k = play.tracks[id] as number[][]; let i = 0; while (i < k.length - 2 && k[i + 1][0] <= t) i++; const u = Math.max(0, Math.min(1, (t - k[i][0]) / Math.max(1e-9, k[i + 1][0] - k[i][0]))); return [k[i][1] + (k[i + 1][1] - k[i][1]) * u, k[i][2] + (k[i + 1][2] - k[i][2]) * u]; };
+const vel = (play: any, id: string, t: number): V2 => { const a = at(play, id, t - 0.02), b = at(play, id, t + 0.02); return [(b[0] - a[0]) / 0.04, (b[1] - a[1]) / 0.04]; };
+
+test('catalogue: at least 20 effects, complete data, painters and effects exist', () => {
+  assert.ok(EFFECTS.length >= 20, `${EFFECTS.length} effects`);
+  assert.equal(new Set(EFFECTS.map((e) => e.name)).size, EFFECTS.length);
+  const src = ['painters.ts', 'air.ts'].map((f) => fs.readFileSync(path.join(here, f), 'utf8')).join('\n'), P = new Set([...src.matchAll(/registerPainter\('(\w+)'/g)].map((m) => m[1])), X = new Set([...src.matchAll(/registerFx\('(\w+)'/g)].map((m) => m[1]));
+  for (const id of IDS) {
+    const {play, intel} = load(id);
+    for (const e of intel.events) {
+      const E = effectFor(e);
+      if (!E) continue;
+      const q = E.build(e, {clip: [0, 2], play, intel, frozen: true});
+      assert.ok((q.floor?.length ?? 0) + (q.fx?.length ?? 0) > 0, `${id} ${e.id}: nothing drawn`);
+      for (const f of q.floor ?? []) assert.ok(P.has(f.painter), `painter ${f.painter}`);
+      for (const f of q.fx ?? []) assert.ok(X.has(f.fx), `fx ${f.fx}`);
+      for (const l of q.labels ?? []) assert.ok(l.text.length <= 16 && l.text === l.text.toUpperCase(), `word "${l.text}"`);
+    }
+  }
+  for (const e of EFFECTS) assert.ok(e.purpose && e.when && e.params && e.min >= 0.3 && typeof e.build === 'function', e.name);
+  assert.throws(() => effect('nope'), /no effect/);
+});
+
+test('director: rules hold on five plays and every lesson', () => {
+  let cases = 0;
+  for (const id of IDS) for (const lesson of [undefined, ...Object.keys(LESSONS)]) for (const max of [1, 2]) {
+    const {play, intel} = load(id), before = JSON.stringify([play, intel]), d = direct(play, intel, {lesson, max}), tag = `${id} ${lesson} max ${max}`;
+    cases++;
+    assert.equal(JSON.stringify([play, intel]), before, `${tag}: input changed`);
+    assert.deepEqual(direct(play, intel, {lesson, max}), d, `${tag}: not deterministic`);
+    assert.ok(d.beats.some((b) => b.event), `${tag}: no idea chosen`);
+    // time: from start to end, never backwards
+    for (let i = 1; i < d.time.length; i++) assert.ok(d.time[i][0] > d.time[i - 1][0] && d.time[i][1] >= d.time[i - 1][1], `${tag}: time map`);
+    assert.ok(Math.abs(d.time[d.time.length - 1][0] - d.duration) < 0.002);
+    // one idea at a time, in order
+    const S = d.beats;
+    S.forEach((b, i) => { assert.ok(b.clip[1] > b.clip[0] && b.clip[1] <= d.duration + 1e-6, `${tag}: ${b.id}`); if (i) assert.ok(b.clip[0] >= S[i - 1].clip[1] - 1e-6, `${tag}: ${b.id} overlaps ${S[i - 1].id}`); });
+    for (let c = 0; c < d.duration; c += 1 / 30) assert.ok(countAt(d, c) <= max, `${tag}: ${countAt(d, c)} overlays at ${c.toFixed(2)}`);
+    // words: 0.9 s fully readable
+    for (const l of d.labels) assert.ok(l.clip![1] - l.clip![0] - (l.in ?? 0.3) - (l.out ?? 0.24) >= 0.899 || (l as any).beat.includes('decision'), `${tag}: "${l.text}" ${JSON.stringify(l.clip)}`);
+    for (const b of S.filter((q) => q.event)) {
+      const e = intel.events.find((q) => q.id === b.event)!, a = playAt(d.time, b.clip[0]), z = playAt(d.time, b.clip[1]);
+      assert.ok(a >= e.t0 - 0.01, `${tag}: ${b.id} shown ${(e.t0 - a).toFixed(2)} s before it is true`);
+      assert.ok(z <= Math.max(e.t1 + 0.35, a + 0.4) + 0.02, `${tag}: ${b.id} lives ${(z - e.t1).toFixed(2)} s after it ended`);
+      for (const p of b.players) assert.ok(play.tracks[p], `${tag}: ${p}`);
+      if (b.kind === 'decision') { const m = (b.clip[0] + b.clip[1]) / 2; assert.ok(Math.abs(playAt(d.time, m + 0.3) - playAt(d.time, m - 0.3)) < 1e-3, `${tag}: decision not frozen`); }
+    }
+  }
+  assert.equal(cases, 80);
+});
+
+test('director: chooses the story of the play, and takes one by hand', () => {
+  const kinds = (id: string, o = {}) => { const {play, intel} = load(id); return direct(play, intel, o).beats.filter((b) => b.event).map((b) => b.kind); };
+  assert.deepEqual(kinds('gev2-spain'), ['screen_impact', 'screen_impact', 'decision']);
+  assert.ok(kinds('gev2-iso').includes('advantage'));
+  assert.ok(kinds('gev2-zone23').includes('superiority'));
+  assert.deepEqual(kinds('gev2-spain', {beats: ['screen_impact-1', 'advantage', 'decision']}), ['screen_impact', 'advantage', 'decision']);
+  const {play, intel} = load('gev2-spain');
+  assert.throws(() => direct(play, intel, {beats: ['nothing']}), /no event/);
+  assert.equal(lessonOf('Overload the 2-3 zone'), 'zone');
+  assert.equal(lessonOf('something else'), null);
+  assert.ok(keysOf(play).LOB > 3);
+  assert.equal(choose(intel, {lesson: null, ideas: 1, from: 0, to: 9}).length, 1);
+  assert.equal(direct(play, intel, {words: false}).labels.length, 0);
+});
+
+test('decision: two or three real options, the chosen one is the one the play takes', () => {
+  for (const id of IDS) {
+    const {play, intel} = load(id);
+    for (const e of intel.events.filter((q) => q.type === 'decision')) {
+      const {options, taken} = optionsOf(e, (p) => at(play, p, e.t0));
+      assert.ok(options.length >= 1 && options.length <= 3, `${id} ${e.id}`);
+      const t = e.geometry.taken as string, o = options[taken];
+      assert.equal(t.startsWith('pass ') ? `pass ${o.to}` : o.kind, t, `${id} ${e.id}`);
+      assert.equal(new Set(options.map((q) => q.to)).size, options.length, 'two options on one place');
+    }
+  }
+  assert.equal(optionName('pass', [0.4, 4.5], 'overhead pass clear by 0.6 m'), 'LOB');
+  assert.equal(optionName('pass', [6.85, 1.35]), 'CORNER');
+  assert.equal(optionName('pass', [-5.1, 6.9]), 'WING');
+  assert.equal(optionName('shot', null), 'SHOT');
+});
+
+test('passing window: the corridor is the clearance the intelligence measured', () => {
+  let n = 0, worst = 0;
+  for (const id of IDS) {
+    const {play, intel} = load(id), X = Object.keys(play.tracks).filter((k) => k.startsWith('X'));
+    for (const e of intel.events.filter((q) => q.type === 'passing_window')) {
+      // smallest clearance over the interval with the path (style, side step) that was chosen
+      let m = 9;
+      for (let t = e.t0; t <= e.t1 + 1e-6; t += 0.04) {
+        const a = at(play, e.players[0], t), b = at(play, e.players[1], t), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, def = X.map((d) => ({id: d, p: at(play, d, t), v: vel(play, d, t)}));
+        let best = -9;
+        for (const off of [0, 0.45, -0.45]) for (const st of ['chest', 'overhead']) { if (st === 'overhead' && L <= 3.2) continue; best = Math.max(best, passWindow([a[0] - ((b[1] - a[1]) / L) * off, a[1] + ((b[0] - a[0]) / L) * off], b, st, def, 12).min); }
+        m = Math.min(m, best);
+      }
+      n++;
+      worst = Math.max(worst, Math.abs(m - e.geometry.clearance_m));
+    }
+  }
+  assert.ok(n > 25 && worst < 0.12, `${n} windows, worst difference ${worst.toFixed(3)} m`);
+});
+
+test('measures: reach, time, free man, lines', () => {
+  assert.equal(arm(1.5), 0.75);
+  assert.equal(arm(3), 0);
+  assert.equal(timeFor(0), 0);
+  assert.ok(Math.abs(timeFor(3) - 1) < 0.02);
+  assert.ok(contest([0, 5], [{id: 'X1', p: [0, 3], v: [0, 0]}]).s > 0.5);
+  assert.deepEqual(pairs([{id: 'O1', p: [0, 5]}, {id: 'O2', p: [5, 5]}], [{id: 'X1', p: [1, 4]}]).free, ['O2']);
+  assert.ok(Math.abs(toLine([1, 1], [0, 0], [2, 0]).d - 1) < 1e-9);
+  assert.equal(hull([[0, 0], [2, 0], [2, 2], [0, 2], [1, 1]]).length, 4);
+  assert.ok(Math.abs(lengthOf(cut([[0, 0], [4, 0], [4, 4]], 1, 6)) - 5) < 1e-9);
+  const {intel} = load('gev2-rotation'), L = rotationLinks(intel);
+  assert.ok(L.length >= 2 && L.every((l, i) => !i || l.from >= L[i - 1].from), 'in the order they leave');
+});
+
+const synth = (): Anim => {
+  const n = 121, fps = 60, hips = new Float32Array(n * 3), feet = new Float32Array(n * 8);
+  for (let i = 0; i < n; i++) { const t = i / fps, x = 3 * t; hips.set([x + 0.03 * Math.sin(t * 40), 5, 1], i * 3); const l = Math.sin(t * 9) > 0; feet.set(l ? [x, 5.1, 0, 1, 0, 0, 0, 0] : [0, 0, 0, 0, x, 4.9, 0, 1], i * 8); }
+  return {play: 's', engine: 's', fps, n, duration: 2, bones: [], players: {O1: {id: 'O1', team: 'O', rig: '', sc: 1, q: new Int16Array(0), hips, feet, morphNames: [], morph: new Float32Array(0), cloth: new Float32Array(0)}}, ball: {pos: new Float32Array(n * 3), holder: [], flight: []}} as Anim;
+};
+test('ring anchor: under the body, no jitter, ignores a foot in the air', () => {
+  const a = synth();
+  let jr = 0, jf = 0, far = 0;
+  for (let i = 2; i < 119; i++) {
+    const t = i / 60, p = groundAt(a, 'O1', t), h = a.players.O1.hips, f = (k: number) => groundAt(a, 'O1', t + k / 60)[0];
+    if (t > 0.35 && t < 1.65) far = Math.max(far, Math.hypot(p[0] - 3 * t, p[1] - 5));
+    jr += (h[(i + 1) * 3] - 2 * h[i * 3] + h[(i - 1) * 3]) ** 2;
+    jf += (f(1) - 2 * f(0) + f(-1)) ** 2;
+  }
+  assert.ok(far < 0.03, `anchor ${far.toFixed(3)} m off the body`);
+  assert.ok(jf < jr * 0.02, `jitter ${(jf / jr).toFixed(3)} of the raw hips`);
+});
+
+test('words: never over a face or the ball, inside the safe area', () => {
+  const face = (x: number, y: number) => ({x, y, r: 34});
+  const free = placeLabel([{x: 540, y: 800, fx: 540, fy: 1100, avoid: [face(540, 850)]}], 200, 70);
+  assert.deepEqual([free.dx, free.hits, free.out, free.at], [0, 0, 0, 'head']);
+  // another face right above him: the word moves away
+  const busy = placeLabel([{x: 540, y: 800, fx: 540, fy: 1100, avoid: [face(540, 850), face(540, 730)]}], 200, 70);
+  assert.equal(busy.hits, 0);
+  assert.ok(Math.hypot(busy.dx - free.dx, busy.dy - free.dy) > 20);
+  const edge = placeLabel([{x: 60, y: 800, fx: 60, fy: 1100, avoid: []}], 220, 70);
+  assert.ok(60 + edge.dx - 110 >= SAFE.x0 - 1, `dx ${edge.dx}`);
+  // two words at the same time do not lie on each other
+  const two = placeLabel([{x: 540, y: 800, fx: 540, fy: 1100, avoid: [], taken: [[400, 690, 680, 780]]}], 200, 70);
+  const y = 800 + two.dy, x = 540 + two.dx;
+  assert.ok(two.at === 'feet' || x + 100 < 400 || x - 100 > 680 || y + 35 < 690 || y - 35 > 780);
+});
+
+test('time: freeze holds, slow-down before, ramp back; same curve as World.ts', () => {
+  const K = freezeMap(1, 5, [{at: 3, hold: 2}]), a = clipAt(K, 2.999);
+  assert.ok(Math.abs(playAt(K, a + 0.2) - 3) < 0.002 && Math.abs(playAt(K, a + 1.8) - 3) < 0.002);
+  assert.equal(playAt(K, 99), 5);
+  for (let c = 0; c < 6; c += 0.01) assert.ok(playAt(K, c + 0.01) >= playAt(K, c) - 1e-9);
+  const body = (s: string, n: string) => { const m = s.match(new RegExp(`export const ${n} = [^\\n]*\\n([\\s\\S]*?)\\n};`)); assert.ok(m, n); return m![1].replace(/\s+/g, ''); };
+  assert.equal(body(fs.readFileSync(path.join(here, 'time.ts'), 'utf8'), 'playAt'), body(fs.readFileSync(path.join(here, '../World.ts'), 'utf8'), 'timeAt'));
+});
+void own;

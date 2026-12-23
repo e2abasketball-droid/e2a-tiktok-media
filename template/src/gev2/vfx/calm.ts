@@ -9,12 +9,12 @@ import type {Shader} from '../shader';
 import {clamp, groundAt, smooth} from './geom';
 
 /** clip = life in clip seconds (or t0 / t1 in play seconds). players keep their light; at: more pools [x, y] or [x, y, x2, y2]; k = strength 0..1 */
-export type CalmItem = {clip?: [number, number]; t0?: number; t1?: number; players?: string[]; at?: number[][]; r?: number; k?: number; in?: number; out?: number};
+export type CalmItem = {beat?: string; clip?: [number, number]; t0?: number; t1?: number; players?: string[]; at?: number[][]; r?: number; k?: number; in?: number; out?: number};
 const N = 6;
 export const CALM = {
   world: {value: 0},
   /** how much light and how much colour is taken away at full strength */
-  look: {value: new THREE.Vector2(0.66, 0.62)},
+  look: {value: new THREE.Vector2(0.6, 0.55)},
   p: {value: Array.from({length: N}, () => new THREE.Vector4())}, r: {value: Array.from({length: N}, () => new THREE.Vector2(1, 0))},
 };
 const GLSL = /* glsl */ `

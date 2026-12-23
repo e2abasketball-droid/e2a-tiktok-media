@@ -9,11 +9,13 @@ export type Beam = {color: string; /** core width in metres */ w?: number; a?: n
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 export const tint = (h: string, a: number) => { const c = rgb(h); return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a).toFixed(4)})`; };
 export const blend = (p: string, q: string, u: number) => { const a = rgb(p), b = rgb(q); return `#${a.map((x, i) => Math.round(x + (b[i] - x) * clamp(u)).toString(16).padStart(2, '0')).join('')}`; };
+/** one knob for the weight of all lines: the thinnest must survive a phone, 360 px wide */
+export const WEIGHT = 1.3;
 /** width factor, extra metres, alpha */
 const BED = [[7.5, 0.06, 0.09], [4.6, 0.04, 0.13], [2.8, 0.02, 0.2], [1.7, 0.01, 0.34]], HALO = [[9.5, 0.03, 0.035], [6.6, 0.02, 0.05], [4.4, 0.01, 0.08], [2.9, 0, 0.13], [1.8, 0, 0.24]];
 
 export const beam = (g: G, p: Path2D, s: Beam, ink = 0) => {
-  const w = s.w ?? 0.06, A = g.globalAlpha * (s.a ?? 1), gl = s.glow ?? 1, un = (s.under ?? 1) * (1 - ink);
+  const w = (s.w ?? 0.06) * WEIGHT, A = g.globalAlpha * (s.a ?? 1), gl = s.glow ?? 1, un = (s.under ?? 1) * (1 - ink);
   if (A < 0.004) return;
   const paint = (c: string, a: number) => {
     if (!s.fade) return tint(c, a);

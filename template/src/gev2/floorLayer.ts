@@ -21,7 +21,7 @@ export const PALETTE: Palette = {attack: C.gold, defence: C.ice, space: C.white,
 export type FloorCtx = {t: number; clip: number; play?: Play; anim: Anim; k: number; since: number; /** seconds until the item ends */ left: number; pal: Palette; yaw: number; /** 0 = light on the floor, 1 = paint (light floors) */ ink: number;
   player: (id: string, dt?: number) => V2; /** steady ground point under the DRAWN body (feet and hips, smoothed over +-0.3 s) */ foot: (id: string, dt?: number) => V2; ball: () => [number, number, number]; mark: (m: string | number) => number};
 export type FloorPainter = (g: CanvasRenderingContext2D, c: FloorCtx, args: any) => void;
-export type FloorItem = {painter: string; args?: any; t0?: number | string; t1?: number | string; in?: number; out?: number;
+export type FloorItem = {painter: string; args?: any; /** name of the idea it belongs to (director) */ beat?: string; t0?: number | string; t1?: number | string; in?: number; out?: number;
   /** life in CLIP seconds instead of play seconds: keeps running while the play is frozen (vfx/director.ts writes these) */ clip?: [number, number]};
 
 const reg = new Map<string, FloorPainter>();
