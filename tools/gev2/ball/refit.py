@@ -208,7 +208,8 @@ class Refit:
             while t1 - full[-1] > 0.42 + 1.2 * med:
                 full.append(full[-1] + med)
             fl = full
-        if self.rhythm_mode == 'authored' and len(fl) > 1:
+        mode = self.rhythm_mode if isinstance(self.rhythm_mode, str) else self.rhythm_mode.get((pid, round(t0, 2)), 'authored')
+        if mode == 'authored' and len(fl) > 1:
             # the last catch of the dribble falls on the authored end of the dribble (or 0.25 s before the pass / shot): no long
             # carry after an early pick-up, which is what turns into a travel on a drive
             ev = next((e for e in self.play['ball'] if e['type'] != 'hold' and e['t0'] >= t1 - 1e-6), None)
@@ -759,6 +760,30 @@ def _debounce(x, k):
     return x
 
 
+def refit(anim, play, **kw):
+    """refit of a clip; a pick-up at the authored end of a dribble that turns out to be a travel (solved feet) is tried again with
+    the pick-up of the baked motion. anim: path or Anim (copied by the caller). Returns the Refit (r.A, r.rep)"""
+    import validate as V
+    r = Refit(Anim.load(anim), play, rhythm=kw.pop('rhythm', 'authored'), **kw)
+    r.run()
+    if r.rhythm_mode != 'authored':
+        return r
+
+    def score(q):
+        v = V.validate(q.A, play)
+        return v['errors'], v
+    n0, v = score(r)
+    bad = {(d['player'], round(d['window'][0], 2)) for f in v['findings'] if f['code'] == 'TRAVEL' and f['level'] == 'ERROR'
+           for d in r.rep['dribbles'] if d['player'] == f['who'] and d['window'][0] < f['t'] <= d['window'][1] + 0.05}
+    if bad:
+        r2 = Refit(Anim.load(anim), play, rhythm={k: 'file' for k in bad}, **kw)
+        r2.run()
+        if score(r2)[0] < n0:
+            r2.rep['notes'].append('pick-up of the baked motion kept (the authored end of the dribble would be a travel): ' + ', '.join(f'{p} {t}' for p, t in sorted(bad)))
+            return r2
+    return r
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--play', required=True); ap.add_argument('--anim', required=True); ap.add_argument('--out', required=True)
@@ -766,8 +791,8 @@ def main():
     ap.add_argument('--rhythm', choices=['file', 'authored'], default='authored'); ap.add_argument('--keep-arms', action='store_true')
     a = ap.parse_args()
     play = json.load(open(a.play))
-    r = Refit(Anim.load(a.anim), play, a.wrist, a.dribble_wrist, not a.keep_arms, a.rhythm)
-    A = r.run()
+    r = refit(a.anim, play, wrist=a.wrist, dribble_wrist=a.dribble_wrist, arms=not a.keep_arms, rhythm=a.rhythm)
+    A = r.A
     A.save(a.out)
     if a.report:
         json.dump(r.rep, open(a.report, 'w'), indent=1, default=float)

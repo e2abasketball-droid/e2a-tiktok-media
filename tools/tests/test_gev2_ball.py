@@ -415,6 +415,28 @@ def test_baked_arm_jumps_are_spread():
     assert j1 < 4 and t1 < 20
 
 
+def test_dribble_moved_off_the_legs_stays_in_reach():
+    n = 60
+    tr = np.stack([np.linspace(0, 1.0, n), np.zeros(n), np.full(n, 0.93)], 1)
+    leg = [('shinR', tr * [1, 1, 0] + [0.0, 0.0, 0.05], tr * [1, 1, 0] + [0.0, 0.0, 0.50], 0.058)]
+    S = tr * [1, 1, 0] + [0.0, 0.10, 1.45]
+    arm = {s: (S, 0.60) for s in 'LR'}
+    d = D.Dribble({'L': tr, 'R': tr}, FPS, 0.0, 1.0, [0.3, 0.7], [('R', 'R')] * 2, leg, leg_limit=0.14, arm=arm)
+    for b in d.bounces:
+        for t, X in ((b.tp, b.P), (b.tc, b.C)):
+            assert np.linalg.norm(X + [0, 0, HOLD] - S[int(round(t * FPS))]) < 0.60 + 0.03
+        assert b.leg_gap > -0.01 and np.hypot(*b.shift[:2]) > 0.05
+
+
+def test_one_hand_change_per_bounce():
+    from refit import Refit
+    A, play = clip('standing')
+    pid = next(e['player'] for e in play['ball'] if e['type'] == 'hold')
+    play = {**play, 'ball': [{'type': 'hold', 'player': pid, 'from': 0.0, 'to': 3.0, 'dribble': True, 'hand': -1, 'cross': [1.62]}]}
+    s = Refit(A, play).sides(pid, [0.4, 0.9, 1.4, 1.9, 2.4], (0.0, 3.0))
+    assert s[0][0] == 'L' and s[-1][1] == 'R' and all(a[1] == b[0] for a, b in zip(s, s[1:])) and sum(a != b for a, b in s) == 1
+
+
 # ------------------------------------------------------------------------------------------------ net
 def test_net_rest_shape_and_swish():
     k = np.array([N.point(0, i, 0.0) for i in range(12)])
