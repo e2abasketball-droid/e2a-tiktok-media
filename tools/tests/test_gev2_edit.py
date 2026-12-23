@@ -111,7 +111,7 @@ class Sheets(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             env = {**os.environ, 'MODE': 'jobs', 'OUT': d, 'SERVE': f'{d}/bundle'}
             os.makedirs(f'{d}/plates')
-            for n in ('tac', 'dec', 'ham', 'hero'):
+            for n in ('tac', 'dec', 'zone', 'ham', 'hero'):
                 Path(f'{d}/plates/{n}.jpg').write_bytes(b'x')
             for kind, key in (('layers', 'layers'), ('transitions', 'trans')):
                 subprocess.run([sys.executable, str(R / 'tools/gev2/edit_sheets.py'), kind], env=env, capture_output=True, text=True, check=True)
