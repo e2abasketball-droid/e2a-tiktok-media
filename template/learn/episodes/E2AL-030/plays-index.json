@@ -9,16 +9,16 @@
    "step": 2.05,
    "go": 2.825,
    "cut": 2.825,
-   "off1": 3.683,
+   "off1": 3.643,
    "off2": 4.281,
    "p_wing": 4.441,
    "p_wing_c": 5.119,
    "shot": 5.669,
    "shot_in": 6.739,
    "screen1": 1.9,
-   "screen1_hit": 3.52,
+   "screen1_hit": 3.48,
    "screen2": 2.5,
-   "screen2_hit": 5.16,
+   "screen2_hit": 5.2,
    "end": 7.939
   }
  },
@@ -40,7 +40,7 @@
    "layup_in": 7.161,
    "gather": 6.163,
    "screen1": 1.9,
-   "screen1_hit": 3.76,
+   "screen1_hit": 3.72,
    "screen2": 2.5,
    "screen2_hit": 4.96,
    "end": 8.361
@@ -57,7 +57,7 @@
    "go": 2.825,
    "cut": 2.825,
    "curl": 3.934,
-   "p_curl": 3.471,
+   "p_curl": 3.467,
    "p_curl_c": 4.257,
    "layup": 5.175,
    "layup_in": 5.575,
@@ -70,7 +70,7 @@
  },
  "e2al30-fade": {
   "title": "E2AL-030 fade: he cuts under, fade to the corner",
-  "duration": 8.412,
+  "duration": 8.501,
   "marks": {
    "start": 0.0,
    "set1": 1.9,
@@ -80,16 +80,16 @@
    "cut": 2.825,
    "read": 3.983,
    "fade": 4.253,
-   "p_fade": 4.332,
-   "p_fade_c": 5.592,
-   "shot": 6.142,
-   "shot_in": 7.212,
+   "p_fade": 4.713,
+   "p_fade_c": 5.681,
+   "shot": 6.231,
+   "shot_in": 7.301,
    "screen1": 1.9,
-   "screen1_hit": 3.52,
+   "screen1_hit": 3.48,
    "screen2": 2.5,
    "seal": 4.673,
-   "seal_hit": 5.12,
-   "end": 8.412
+   "seal_hit": 5.16,
+   "end": 8.501
   }
  },
  "e2al30-toplock": {
@@ -104,7 +104,7 @@
    "sell": 2.375,
    "plant": 3.209,
    "bd": 3.309,
-   "p_bd": 3.064,
+   "p_bd": 3.153,
    "p_bd_c": 4.1,
    "layup": 5.018,
    "layup_in": 5.418,
@@ -126,7 +126,7 @@
    "cut": 2.825,
    "switch": 3.075,
    "slip": 3.325,
-   "p_slip": 3.432,
+   "p_slip": 3.793,
    "p_slip_c": 4.575,
    "layup": 5.173,
    "layup_in": 5.573,
@@ -147,8 +147,8 @@
    "step": 2.05,
    "go": 2.825,
    "cut": 2.825,
-   "switch": 3.563,
-   "seal": 4.813,
+   "switch": 3.523,
+   "seal": 4.773,
    "p_wing": 4.441,
    "p_wing_c": 5.119,
    "p_post": 6.019,
@@ -157,7 +157,7 @@
    "layup_in": 8.684,
    "gather": 7.686,
    "screen1": 1.9,
-   "screen1_hit": 3.52,
+   "screen1_hit": 3.48,
    "screen2": 2.5,
    "screen2_hit": 4.763,
    "end": 9.884
@@ -186,7 +186,7 @@
    "layup_in": 11.421,
    "gather": 10.423,
    "screen1": 1.9,
-   "screen1_hit": 3.52,
+   "screen1_hit": 3.48,
    "screen2": 2.5,
    "ballscreen": 6.219,
    "ballscreen_hit": 6.969,
@@ -209,9 +209,9 @@
    "p_reset": 6.295,
    "p_reset_c": 6.973,
    "screen1": 1.9,
-   "screen1_hit": 3.56,
+   "screen1_hit": 3.52,
    "screen2": 2.5,
-   "screen2_hit": 4.44,
+   "screen2_hit": 4.52,
    "end": 8.173
   }
  },
@@ -220,7 +220,7 @@
   "duration": 8.197,
   "marks": {
    "start": 0.0,
-   "set1": 1.9,
+   "set1": 2.4,
    "set2": 2.5,
    "step": 2.05,
    "go": 2.825,
@@ -230,7 +230,7 @@
    "p_wing_c": 5.119,
    "p_reset": 6.319,
    "p_reset_c": 6.997,
-   "screen1": 1.9,
+   "screen1": 2.4,
    "screen2": 2.5,
    "screen2_hit": 4.72,
    "end": 8.197
@@ -238,7 +238,7 @@
  },
  "e2al30-m-moving": {
   "title": "E2AL-030 mistake: moving screen",
-  "duration": 8.345,
+  "duration": 8.365,
   "marks": {
    "start": 0.0,
    "set1": 1.9,
@@ -246,13 +246,13 @@
    "step": 2.05,
    "go": 2.825,
    "cut": 2.825,
-   "moving": 4.785,
-   "moving_hit": 5.145,
-   "foul": 5.145,
+   "moving": 4.825,
+   "moving_hit": 5.165,
+   "foul": 5.165,
    "screen1": 1.9,
-   "screen1_hit": 3.52,
+   "screen1_hit": 3.48,
    "screen2": 2.5,
-   "end": 8.345
+   "end": 8.365
   }
  },
  "e2al30-m-early": {
@@ -271,6 +271,7 @@
    "p_reset_c": 5.547,
    "screen1": 3.2,
    "screen2": 3.9,
+   "screen2_hit": 3.96,
    "end": 6.747
   }
  },
