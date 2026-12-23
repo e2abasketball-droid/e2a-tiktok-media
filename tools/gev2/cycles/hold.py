@@ -4,6 +4,7 @@ tactical point, hero second, cover in motion): the camera moves a little through
   render.py /tmp/x still.jpg --plate                                        writes still.npz (linear picture, depth, player index)
   hold.py /tmp/x still.npz hold.mp4 [--seconds 1.5] [--fps 24] [--dolly 0.28] [--slide 0.03]      metres; numpy only, no render lock
       --start gl.jpg --mix 0.25        dissolve from the last three.js frame of the moving play before the camera leaves (the two pictures match to a pixel)
+Writes hold.camera.json too: the same move as two camera keys of a Gev2Spec, so projector() of the engine places overlays on this film.
 
 Every player and the ball is a layer of its own over a filled background, so silhouettes stay clean. Keep the move small: what a player hid is
 not in the picture, the fill behind him is soft (up to 15 px of it become visible at these defaults).
@@ -18,6 +19,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cspace import camera_matrix  # noqa: E402
 from grading import CRISP, _blur, _down, _up, finish  # noqa: E402
 
 F = np.float32
@@ -115,9 +117,18 @@ class Plate:
 
 
 def move(t, dolly, slide):
-    """0..1 -> (dolly, slide): starts and ends at rest"""
-    e = t * t * (3 - 2 * t)
+    """0..1 -> (dolly, slide): starts and ends at rest, the `inOut` of camera3d.ts"""
+    e = 4 * t ** 3 if t < 0.5 else 1 - (2 - 2 * t) ** 3 / 2
     return dolly * e, slide * e
+
+
+def keys(cam, t0, t1, dolly, slide):
+    """the move as `camera` of a Gev2Spec: two orbits with the same angles, the target travels with the camera"""
+    M, tgt = camera_matrix(cam), np.asarray(cam['target'], float)
+    v = np.asarray(cam['pos'], float) - tgt
+    r = float(np.linalg.norm(v))
+    o = {'type': 'orbit', 'dist': r, 'pitch': math.degrees(math.acos(v[2] / r)), 'yaw': math.degrees(math.atan2(-v[0], v[1])), 'fov': cam['fov'], 'roll': cam.get('roll') or 0}
+    return [{'at': t, 'rig': {**o, 'target': (tgt - M[:3, 2] * d + M[:3, 0] * s).tolist()}} for t, d, s in ((t0, 0, 0), (t1, dolly, slide))]
 
 
 if __name__ == '__main__':
@@ -128,12 +139,14 @@ if __name__ == '__main__':
     p.add_argument('--start'); p.add_argument('--mix', type=float, default=0.25)
     a = p.parse_args()
     S = json.load(open(os.path.join(a.folder, 'scene.json')))
+    cam = S['frames'][int(a.frame)]['cam']
     with np.load(a.plate) as z:
-        P = Plate(z['c'].astype(F), np.clip(z['z'].astype(F), 0.5, 60), z['k'], S['frames'][int(a.frame)]['cam']['fov'])
+        P = Plate(z['c'].astype(F), np.clip(z['z'].astype(F), 0.5, 60), z['k'], cam['fov'])
     (h, w), n, m, first = P.shape, round(a.seconds * a.fps), 0, None
     if a.start:
         from PIL import Image
         first, m = np.asarray(Image.open(a.start).convert('RGB').resize((w, h), Image.LANCZOS), F) / 255, round(a.mix * a.fps)
+    json.dump(keys(cam, m / a.fps, (n - 1) / a.fps, a.dolly, a.slide), open(os.path.splitext(a.out)[0] + '.camera.json', 'w'), indent=1)
     enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(a.fps), '-i', '-', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-threads', '2',
                             '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', a.out], stdin=subprocess.PIPE)
     for i in range(n):

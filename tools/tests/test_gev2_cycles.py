@@ -159,3 +159,26 @@ def test_hold_moves_every_body_with_its_own_parallax():
     far[74:126, 54:106] = 0
     assert far.max() < 0.02                                                              # at rest the picture is the still
     assert move(0, 1, 1) == (0, 0) and move(1, 0.3, 0.1) == (0.3, 0.1)
+
+
+def test_hold_camera_keys_are_the_same_move():
+    """overlays: a point drawn with the camera keys (toCam of camera3d.ts) sits where hold.py moves its pixel"""
+    from hold import keys, move
+
+    def to_cam(o):
+        p, y = np.radians(o['pitch']), np.radians(o['yaw'])
+        b = np.array([-np.sin(p) * np.sin(y), np.sin(p) * np.cos(y), np.cos(p)])
+        up = [np.cos(p) * np.sin(y), -np.cos(p) * np.cos(y), np.sin(p)]
+        return {'pos': np.array(o['target']) + o['dist'] * b, 'target': o['target'], 'up': up, 'fov': o['fov'], 'roll': o['roll']}
+    W, H = 1080, 1920
+    cam = to_cam({'target': [-1.9, 7.2, 1.0], 'dist': 4.9, 'pitch': 80, 'yaw': 141, 'fov': 36, 'roll': 4})
+    k = keys(cam, 0.25, 1.5, 0.28, 0.03)
+    assert [e['at'] for e in k] == [0.25, 1.5]
+    f = H / 2 / np.tan(np.radians(18))
+    X = np.array([-1.9, 7.2, 1.0]) + rng.uniform(-1, 1, (20, 3))
+    a = C.project(cam, X, W, H)
+    assert np.abs(C.project(to_cam(k[0]['rig']), X, W, H) - a).max() < 1e-6
+    d, s = move(1.0, 0.28, 0.03)
+    z = a[:, 2]
+    want = np.stack([W / 2 + ((a[:, 0] - W / 2) * z - f * s) / (z - d), H / 2 + (a[:, 1] - H / 2) * z / (z - d)], 1)   # inverse of hold.warp
+    assert np.abs(C.project(to_cam(k[1]['rig']), X, W, H)[:, :2] - want).max() < 1e-6
