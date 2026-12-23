@@ -110,7 +110,7 @@ class Matcher:
             loc = loc + base + wtag * self.tab[prof[S[i]]]
             if prof[S[i]] in ('ready', 'screen', 'hold', 'drib'):
                 loc += self.upright
-            if prof[S[i]] not in ('def', 'stance', 'defrun'):
+            if prof[S[i]] not in ('def', 'stance', 'defrun', 'hit', 'hitrun', 'hitset'):
                 loc += self.deep
             if prof[S[i]] not in ('drib', 'hold'):
                 loc += self.stoop

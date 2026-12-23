@@ -681,10 +681,22 @@ def eyes(q, Q, ball, n, seed=0):
     if q.team == 'X' and man is not None:
         m = np.concatenate([man.root, np.full((n, 1), 1.35)], 1)
         s = 0.42 - 0.42 * np.sin(2 * np.pi * f / FPS / 2.7 + 1.9 * seed)              # share of the man, 0 .. 0.84, every defender in his own time
-        s = np.clip(s, 0, 0.8) * (1 - gauss(man.has_ball.astype(float)[:, None], 10)[:, 0])
+        s = s * (1 - gauss(man.has_ball.astype(float)[:, None], 10)[:, 0])
+        g = getattr(q, 'guard', None)
+        if g is not None:                                                             # who helps, closes out or defends the ball looks at it
+            s = s * (1 - np.clip(np.maximum(np.maximum(1.4 * g.help, g.close), g.on), 0, 1))
         for r in q.react:
             s = s * (1 - bump(n, r['f0'] - 26, r['f0'] + 60, 14, 30))
-        tgt = tgt * (1 - s[:, None]) + m * s[:, None]
+        s = smooth01((s - 0.40) / 0.22)                                               # he looks at one or at the other, not at the empty floor between them
+        # the glance goes past the front of his chest: angles, not the straight line between a ball that is near and a man who is far
+        yb, ym = (np.arctan2(*(p[:, :2] - q.root).T[::-1]) for p in (tgt, m))
+        rb, rm = (gauss(np.clip(wrap(a - q.yaw), -np.radians(110), np.radians(110))[:, None], 5)[:, 0] for a in (yb, ym))
+        a = q.yaw + rb * (1 - s) + rm * s
+        d = np.linalg.norm(tgt[:, :2] - q.root, axis=1)
+        z = tgt[:, 2] * (1 - s) + m[:, 2] * s
+        far = 3.0 * s + np.maximum(d, 0.4) * (1 - s)
+        w = smooth01(s / 0.05)[:, None]
+        tgt = tgt * (1 - w) + np.concatenate([q.root + np.stack([np.cos(a), np.sin(a)], 1) * far[:, None], z[:, None]], 1) * w
     if q.has_ball.any():
         rim = np.broadcast_to([0, 1.575, 2.5], (n, 3))
         h = gauss(q.has_ball.astype(float)[:, None], 7)

@@ -321,9 +321,10 @@ def straighten(qc, lim, k=0.65):
     return qc
 
 
-def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, iters=2, return_dbg=False, still=()):
+def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, iters=2, return_dbg=False, still=(), stride=None):
     """returns corrected qc, hips and the feet track (n, 2, 4). held: [(gather, release)] of a player who ends a dribble or catches on the run;
-    still: [(from, to)] frames of a screen he sets: no step"""
+    still: [(from, to)] frames of a screen he sets: no step; stride (n,): a foot farther than this from its hip joint (m, horizontal) is released: a low
+    body would else make lunges out of the captured steps"""
     n = len(qc)
     qc, hips = qc.copy(), hips.copy()
     P = fk(rig, qc, hips, sc)
@@ -340,6 +341,11 @@ def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, i
             e = plan[i][j][1]
             if r + 2 - b <= 14 and e > r + 6:
                 plan[i][j] = (r + 2, e)
+                last = max(((e2, i2, j2) for i2 in range(2) for j2, (b2, e2) in enumerate(plan[i2]) if (i2, j2) != (i, j) and g - 20 < b2 < b), default=None)
+                if last and last[0] < r + 5:              # and the foot he stands on stays down until then: nobody hangs in the air with the ball
+                    e2, i2, j2 = last
+                    nxt = plan[i2][j2 + 1][0] - 6 if j2 + 1 < len(plan[i2]) else n
+                    plan[i2][j2] = (plan[i2][j2][0], max(e2, min(r + 5, nxt)))
     for i, s in enumerate('LR'):
         F = FS[i]
         fi, ti = IX[f'foot.{s}'], IX[f'toe.{s}']
@@ -417,6 +423,8 @@ def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, i
             v = P[k, IX[f'thigh.{s}']] - (bpt - qrot(Q, np.broadcast_to(F.ball, (len(k), 3))))
             r = leg * reach
             nd = v[:, 2] - np.sqrt(np.maximum(r * r - np.minimum(np.linalg.norm(v[:, :2], axis=1), r * 0.995) ** 2, 1e-6))
+            if stride is not None:
+                nd = np.maximum(nd, np.where(np.linalg.norm(v[:, :2], axis=1) > stride[k], 1.0, 0.0))
             return A, yy, pp, Q, bpt, nd
 
         for (b, e) in rs:

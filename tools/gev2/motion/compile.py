@@ -15,6 +15,7 @@ import numpy as np
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
 import behave as BH  # noqa: E402
+import guard as GD  # noqa: E402
 import screening as SC  # noqa: E402
 from dunk import T as DUNK  # noqa: E402
 from engine import IX, alive, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
@@ -149,6 +150,16 @@ def compile_play(play, base, lib, only=None, verbose=True):
             if struck:                              # chest over the knees: the chest takes the hit, not the knees
                 qc = SC.chest_over_knees(rig, qc, hips, q.sc, ws)
         qc = straighten(qc, np.radians(27) + np.radians(14) * smooth01((q.speed - 1.0) / 2.5) + np.radians(6) * q.dribble)
+        hands_off = GD.busy(q, n)                    # screens and jumps have their own posture and hands
+        qc = GD.open_up(rig, qc, hips, q, base.ball.pos, hands_off)
+        qc, hips = GD.posture(rig, qc, hips, q, hands_off)
+        if q.team == 'X':
+            qc, hips, con = GD.chop_steps(rig, qc, hips, con, q)
+        at_ball = np.zeros(n)                        # catches, passes and shots have their own arms
+        for kind, t0, _, _ in q.events:
+            at_ball = np.maximum(at_ball, BH.bump(n, t0 * FPS - 34, t0 * FPS + 14, 18, 22))
+        qc, hips, waits = GD.wait_body(rig, qc, hips, q, np.maximum(np.maximum(sm(scr0), at_ball), hands_off))
+        qc = GD.lean_into(rig, qc, hips, q, np.maximum(hands_off, at_ball))
         gate = np.ones(n)
         for kind, t0, _, _ in q.events:
             gate = gate * smooth01((np.abs(np.arange(n) - t0 * FPS) - 6) / 30)
@@ -207,7 +218,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
         still = [(a + 9, max([b - 6] + [c + SC.HOLD for _, c in struck if a <= c <= b + 6])) for a, b in q.sets]
-        lock = lambda x, y: footlock(rig, x, y, con, q.sc, widen=np.maximum(np.maximum(sm(scr0), probe), wide), held=held, return_dbg=True, still=still)      # noqa: E731
+        lock = lambda x, y: footlock(rig, x, y, con, q.sc, widen=np.maximum(np.maximum(np.maximum(sm(scr0), probe), wide), 0.55 * waits), held=held, return_dbg=True, still=still, stride=GD.stride(q, hands_off))      # noqa: E731
         meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet
         for m in meets:
             for _ in range(4):
@@ -249,8 +260,13 @@ def compile_play(play, base, lib, only=None, verbose=True):
                                             2 if int(round(t0 * FPS)) in sunk[pid] else -14)
         scr = gauss((q.screen & (q.speed < 1.2) & ~q.has_ball).astype(float)[:, None], 7)[:, 0] * (1 - wa.max(1))
         qc = arms_screen(rig, qc, hips, q.sc, scr, tight=bool(struck))
+        set_w = scr
         for scr, c in q.hits:
             qc = SC.bar_arm(rig, qc, hips, q.sc, q.root, M2[scr], c) if scr in M2 else BH.screen_arms(rig, qc, hips, q.sc, q.root, c)
+        no = np.maximum(np.maximum(hands_off, wa.max(1)), at_ball)
+        qc = GD.run_arms(rig, qc, hips, q, np.maximum(no, gauss(q.has_ball.astype(float)[:, None], 6)[:, 0]))
+        qc = GD.arms(rig, qc, hips, q, base.ball.pos, np.maximum(hands_off, wa.max(1)))
+        qc = GD.wait_arms(rig, qc, hips, q, base.ball.pos, waits * (1 - np.maximum(no, set_w)))
         for m in meets:
             qc = m.ease(qc, hips)
         q.met = [m.report(qc, hips) for m in meets]
