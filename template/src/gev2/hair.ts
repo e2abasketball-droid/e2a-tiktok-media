@@ -2,7 +2,7 @@
 // combed hair and braids computed in the shader). Nothing is modelled and nothing new is downloaded: the shape of the head, its UVs and its skinning come from
 // E2A_Body, where hair may grow comes from tex/layers_buzz.png (red = scalp, green = beard, blue = brows; 1 pixel is about 1 mm).
 // Every fragment throws itself away before any light is computed, the outer shells are drawn first, and the number of shells follows the size of the head on the
-// screen: from the tactical camera a head costs four shells. Pure function of the frame: no state, no random without a seed.
+// screen: from the tactical camera a head costs two to four shells. Pure function of the frame: no state, no random without a seed.
 import * as THREE from 'three';
 import {staticFile} from 'remotion';
 import {NOISE, patch, rep} from './shader';
@@ -124,7 +124,7 @@ const roots = (body: THREE.SkinnedMesh, morph: Record<string, number>, M: Mask, 
     out.push(...miss);
     T.push(vert(t[0]), vert(t[1]), vert(t[2]));
   }
-  if (ch === 0) {                                              // four triangles for one, the new points bulge like the skull (Phong tessellation): no corners in the outline
+  if (ch === 0 && T.length > 900) {                                              // (not on the simple body for wide shots) four triangles for one, the new points bulge like the skull (Phong tessellation): no corners in the outline
     const mid = new Map<string, number>(), half = (a: number, b: number) => {
       const key = a < b ? `${a}|${b}` : `${b}|${a}`;
       let k = mid.get(key);
@@ -274,12 +274,12 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
     s.name = 'E2A_HairShells';
     s.castShadow = false;
     s.receiveShadow = true;
-    s.onBeforeRender = (gl, _s, cam) => {                       // shells by the size of the hair on the screen: one for every 2.2 pixels of its length
+    s.onBeforeRender = (gl, _s, cam) => {                       // shells by the size of the hair on the screen: one for every 2.4 pixels of its length and one more
       const cm = cam as THREE.PerspectiveCamera;
       X.multiplyMatrices(body.skeleton.bones[bone].matrixWorld, body.skeleton.boneInverses[bone]);
       p.copy(c).applyMatrix4(X).applyMatrix4(cm.matrixWorldInverse);
       const rt = gl.getRenderTarget(), H = rt ? rt.height : gl.domElement.height, px = (long * X.getMaxScaleOnAxis() * cm.projectionMatrix.elements[5] * H) / 2 / Math.max(0.1, -p.z);
-      g.instanceCount = Math.max(Math.min(4, most), Math.min(most, Math.ceil(px / 2.2) + 2));
+      g.instanceCount = Math.max(face ? 1 : 2, Math.min(most, Math.ceil(px / 2.4) + (px < 0.8 ? 0 : 1)));
       U.uShells.value = g.instanceCount;
       (mat as any).uniformsNeedUpdate = true;
     };
