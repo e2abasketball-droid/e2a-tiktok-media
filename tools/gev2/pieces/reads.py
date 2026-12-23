@@ -277,7 +277,8 @@ class Film:
         p0 = round(b.feed['t1'] + 0.07, 3)
         K = exact(p0, [('run', round(b.make + 0.09, 3), slow)], d)
         c = lambda t: clip_at(K, t)
-        need = [(0, {'ids': [b.finisher], 'rim': True, 'safe': self.mirror((0.07, 0.08, 0.285, 0.235)), 'rest': 0.3})]
+        up = next((t for t in np.arange(p0, b.shot['t0'], 1 / FPS) if min(q[2] for q in b.body(b.finisher, t)) > 0.1), b.shot['t0'] - 0.2)
+        need = [(u, {'ids': [b.finisher], 'rim': True, 'safe': self.mirror((0.07, 0.08, 0.285, low)), 'rest': 0.3}) for u, low in ((0, 0.305), (c(up), 0.235))]      # his steps stay clear of the subtitle, then the lens comes in with the jump
         cam = follow(b, K, d, need, [(0, s * a['yaw'][0]), (c(b.make), s * a['yaw'][1])], [(0, a['pitch'][0]), (c(b.make), a['pitch'][1])], [(0, a.get('fov', 38))], look=0.2, calm=0.35)
         self.add(k, b, K, cam, 'socialV21', 'hero', 'the advantage is explained: now it is a basket', [{'ids': [b.finisher], 't0': p0, 't1': b.make + 0.2}], allow=['line', 'angle', 'replay'],
                  **({'again': 'the lay-up of the hook, now with its reason'} if i == 0 else {}))
