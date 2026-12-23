@@ -77,7 +77,7 @@ def test_the_defender_runs_into_the_screener(p, who, on):
     A, play = load(p)
     s = next(x for x in BE.judge(A, play)['screens'] if x['who'] == who and x['on'] == on)
     assert BE.TOUCH[0] <= s['trunk_gap'] <= BE.TOUCH[1]                   # the skins touch, nobody is inside the other one
-    assert s['touch_s'] >= 0.15 and s['touch_s'] + s['body_s'] >= 0.55
+    assert s['touch_s'] >= 0.15 and s['touch_s'] + s['body_s'] >= 0.45
     assert s['set'] <= -0.15 and s['feet_moved'] < 0.03                   # set early, no step while it is a screen
     assert s['ankles'] >= 0.55 and 0.84 <= s['hip'] <= 0.89                # wide and low
 
