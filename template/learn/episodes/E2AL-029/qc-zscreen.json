@@ -1,0 +1,596 @@
+{
+ "checks": [
+  {
+   "play": "e2al29-area",
+   "screen": "O5>X2",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 1.423 / pass 2.0"
+  },
+  {
+   "play": "e2al29-area",
+   "screen": "O5>X2",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-area",
+   "screen": "O5>X2",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.58 s"
+  },
+  {
+   "play": "e2al29-area",
+   "screen": "O5>X2",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.60 m"
+  },
+  {
+   "play": "e2al29-area",
+   "screen": "O5>X2",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "0.98 s"
+  },
+  {
+   "play": "e2al29-area",
+   "screen": "-",
+   "check": "ADVANTAGE claim: Nobody is there",
+   "pass": true,
+   "expected": false,
+   "info": "checked by validate.py"
+  },
+  {
+   "play": "e2al29-areabad",
+   "screen": "O5>X1",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 2.806 / pass 3.0"
+  },
+  {
+   "play": "e2al29-areabad",
+   "screen": "O5>X1",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-areabad",
+   "screen": "O5>X1",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "0.59 s"
+  },
+  {
+   "play": "e2al29-areabad",
+   "screen": "O5>X1",
+   "check": "hits nobody (taught mistake)",
+   "pass": true,
+   "expected": true,
+   "info": "none: X1 was not going anywhere"
+  },
+  {
+   "play": "e2al29-base131",
+   "screen": "O5>X5",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 1.767 / pass 2.2"
+  },
+  {
+   "play": "e2al29-base131",
+   "screen": "O5>X5",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-base131",
+   "screen": "O5>X5",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.83 s"
+  },
+  {
+   "play": "e2al29-base131",
+   "screen": "O5>X5",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.53 m"
+  },
+  {
+   "play": "e2al29-base131",
+   "screen": "O5>X5",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "1.50 s"
+  },
+  {
+   "play": "e2al29-base131",
+   "screen": "-",
+   "check": "ADVANTAGE claim: The corner three is open",
+   "pass": true,
+   "expected": false,
+   "info": "checked by validate.py"
+  },
+  {
+   "play": "e2al29-crowd",
+   "screen": "O5>X4",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 1.627 / pass 1.95"
+  },
+  {
+   "play": "e2al29-crowd",
+   "screen": "O5>X4",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-crowd",
+   "screen": "O5>X4",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.72 s"
+  },
+  {
+   "play": "e2al29-crowd",
+   "screen": "O5>X4",
+   "check": "hits nobody (taught mistake)",
+   "pass": true,
+   "expected": true,
+   "info": "in the receiver space"
+  },
+  {
+   "play": "e2al29-delay32",
+   "screen": "O5>X4",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 1.344 / pass 1.7"
+  },
+  {
+   "play": "e2al29-delay32",
+   "screen": "O5>X4",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-delay32",
+   "screen": "O5>X4",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "2.06 s"
+  },
+  {
+   "play": "e2al29-delay32",
+   "screen": "O5>X4",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.65 m"
+  },
+  {
+   "play": "e2al29-delay32",
+   "screen": "O5>X4",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "1.68 s"
+  },
+  {
+   "play": "e2al29-delay32",
+   "screen": "-",
+   "check": "ADVANTAGE claim: the layup is open",
+   "pass": true,
+   "expected": false,
+   "info": "checked by validate.py"
+  },
+  {
+   "play": "e2al29-inner23",
+   "screen": "O5>X4",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 1.566 / pass 1.95"
+  },
+  {
+   "play": "e2al29-inner23",
+   "screen": "O5>X4",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-inner23",
+   "screen": "O5>X4",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.58 s"
+  },
+  {
+   "play": "e2al29-inner23",
+   "screen": "O5>X4",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.60 m"
+  },
+  {
+   "play": "e2al29-inner23",
+   "screen": "O5>X4",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "4.00 s"
+  },
+  {
+   "play": "e2al29-inner23",
+   "screen": "-",
+   "check": "ADVANTAGE claim: Too far",
+   "pass": true,
+   "expected": false,
+   "info": "checked by validate.py"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "screen": "O5>X4",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 1.566 / pass 1.95"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "screen": "O5>X4",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "screen": "O5>X4",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.58 s"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "screen": "O5>X4",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.60 m"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "screen": "O5>X4",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "1.22 s"
+  },
+  {
+   "play": "e2al29-inner23b",
+   "screen": "-",
+   "check": "ADVANTAGE claim: Layup",
+   "pass": true,
+   "expected": false,
+   "info": "checked by validate.py"
+  },
+  {
+   "play": "e2al29-late",
+   "screen": "O5>X4",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 3.916 / pass 4.248"
+  },
+  {
+   "play": "e2al29-late",
+   "screen": "O5>X4",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-late",
+   "screen": "O5>X4",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "0.83 s"
+  },
+  {
+   "play": "e2al29-late",
+   "screen": "O5>X4",
+   "check": "hits nobody (taught mistake)",
+   "pass": true,
+   "expected": true,
+   "info": "late: X4 already gone"
+  },
+  {
+   "play": "e2al29-moving",
+   "screen": "O5>X2",
+   "check": "SET before the pass it serves",
+   "pass": false,
+   "expected": true,
+   "info": "set 2.12 / pass 2.0"
+  },
+  {
+   "play": "e2al29-moving",
+   "screen": "O5>X2",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": false,
+   "expected": true,
+   "info": "2.33 m/s"
+  },
+  {
+   "play": "e2al29-moving",
+   "screen": "O5>X2",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.28 s"
+  },
+  {
+   "play": "e2al29-moving",
+   "screen": "O5>X2",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.74 m"
+  },
+  {
+   "play": "e2al29-moving",
+   "screen": "O5>X2",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "4.00 s"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "screen": "O5>X1",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 6.551 / pass 6.951"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "screen": "O5>X1",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "screen": "O5>X1",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.66 s"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "screen": "O5>X1",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.60 m"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "screen": "O5>X1",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "1.50 s"
+  },
+  {
+   "play": "e2al29-ovl23",
+   "screen": "-",
+   "check": "ADVANTAGE claim: Open three",
+   "pass": true,
+   "expected": false,
+   "info": "checked by validate.py"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "screen": "O5>X2",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 1.685 / pass 3.4"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "screen": "O5>X2",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "screen": "O5>X2",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "0.67 s"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "screen": "O5>X2",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.64 m"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "screen": "O5>X2",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "0.96 s"
+  },
+  {
+   "play": "e2al29-pnr23",
+   "screen": "-",
+   "check": "ADVANTAGE claim: The wing is open",
+   "pass": true,
+   "expected": false,
+   "info": "checked by validate.py"
+  },
+  {
+   "play": "e2al29-stand",
+   "screen": "O5>X4",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 1.566 / pass 1.95"
+  },
+  {
+   "play": "e2al29-stand",
+   "screen": "O5>X4",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-stand",
+   "screen": "O5>X4",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.58 s"
+  },
+  {
+   "play": "e2al29-stand",
+   "screen": "O5>X4",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.60 m"
+  },
+  {
+   "play": "e2al29-stand",
+   "screen": "O5>X4",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "4.00 s"
+  },
+  {
+   "play": "e2al29-top32",
+   "screen": "O5>X1",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 1.4 / pass 1.9"
+  },
+  {
+   "play": "e2al29-top32",
+   "screen": "O5>X1",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-top32",
+   "screen": "O5>X1",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.50 s"
+  },
+  {
+   "play": "e2al29-top32",
+   "screen": "O5>X1",
+   "check": "CONTACT distance 0.5-0.95 m",
+   "pass": true,
+   "expected": false,
+   "info": "0.57 m"
+  },
+  {
+   "play": "e2al29-top32",
+   "screen": "O5>X1",
+   "check": "DELAY the defender is held >= 0.35 s",
+   "pass": true,
+   "expected": false,
+   "info": "0.98 s"
+  },
+  {
+   "play": "e2al29-top32",
+   "screen": "-",
+   "check": "ADVANTAGE claim: Open shot",
+   "pass": true,
+   "expected": false,
+   "info": "checked by validate.py"
+  },
+  {
+   "play": "e2al29-wrong",
+   "screen": "O5>X5",
+   "check": "SET before the pass it serves",
+   "pass": true,
+   "expected": false,
+   "info": "set 2.268 / pass 2.5"
+  },
+  {
+   "play": "e2al29-wrong",
+   "screen": "O5>X5",
+   "check": "STILL while set (legal <= 0.15 m/s)",
+   "pass": true,
+   "expected": false,
+   "info": "0.00 m/s"
+  },
+  {
+   "play": "e2al29-wrong",
+   "screen": "O5>X5",
+   "check": "FACE the defender for the whole set",
+   "pass": true,
+   "expected": false,
+   "info": "1.63 s"
+  },
+  {
+   "play": "e2al29-wrong",
+   "screen": "O5>X5",
+   "check": "hits nobody (taught mistake)",
+   "pass": true,
+   "expected": true,
+   "info": "wrong defender"
+  }
+ ]
+}
