@@ -63,6 +63,19 @@ class Tactical(unittest.TestCase):
                 x0, y0, x1, y1 = T.figure(s, r, t, f['args']['d'], f['args']['o'], f['args']['size'], f['args']['side'], f['args']['u'])
                 self.assertTrue(x0 > 0 and x1 < 1 and y1 < 0.8, f'{p}: {f["args"]["d"]} figure at {x0:.2f}..{x1:.2f}, {y1:.2f}')
 
+    def test_the_rim_never_leaves_the_picture(self):
+        """one take from behind the attacker round to the weak side: the direction of the attack is always there; feet stay above the subtitle"""
+        for p, e in self.E.items():
+            s, x = self.S[p], e['shots'][1]
+            for k in range(0, len(x['camera']), 3):
+                r, c = x['camera'][k]['rig'], x['camera'][k]['at']
+                x0, y0, x1, y1 = T.bounds(r, T.RIM)
+                self.assertTrue(x0 > 0.05 and x1 < 0.95 and y0 > 0.05 and y1 < 0.5, f'{p}: rim at {x0:.2f}..{x1:.2f}, {y0:.2f} at {c:.2f} s')
+                t = T.play_at(x['time'], c)
+                for q in x['cam']['essential']:
+                    if q['t0'] <= t <= q['t1']:
+                        self.assertLess(max(T.bounds(r, s.body(i, t))[3] for i in q['ids']), 0.765, f'{p}: feet in the subtitle at {c:.2f} s')
+
     def test_the_seconds_stand_alone(self):
         """clear of the app buttons and of the subtitle, and no line of text is on while they run"""
         src = open(f'{ROOT}/template/src/gev2/vfx/painters.ts').read()
