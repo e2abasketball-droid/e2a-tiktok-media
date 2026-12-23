@@ -126,9 +126,9 @@ export const growMouth = (body: THREE.SkinnedMesh, morph: Record<string, number>
     type Row = {y: number; ym?: number; z: number; rgb: [number, number, number]; seam: number};
     const R: Row[] = [
       {y: 0.0110, z: -0.0030, rgb: [0.16, 0.045, 0.045], seam: 1},
-      {y: 0.0050, z: 0, rgb: [0.40, 0.36, 0.29], seam: 0.30},
-      {y: 0.0006, z: 0, rgb: [0.46, 0.44, 0.38], seam: 0.45},
-      {y: -0.0002, ym: -0.0009, z: 0.0002, rgb: [0.30, 0.30, 0.29], seam: 0.25},
+      {y: 0.0050, z: 0, rgb: [0.40, 0.36, 0.29], seam: 0.55},
+      {y: 0.0006, z: 0, rgb: [0.46, 0.44, 0.38], seam: 0.65},
+      {y: -0.0002, ym: -0.0009, z: 0.0002, rgb: [0.30, 0.30, 0.29], seam: 0.50},
       {y: -0.0016, z: -0.0010, rgb: [0.012, 0.006, 0.005], seam: 1},
       {y: -0.0042, z: -0.0030, rgb: [0.17, 0.16, 0.14], seam: 0.40},
       {y: -0.0090, z: -0.0035, rgb: [0.10, 0.09, 0.08], seam: 0.6},
