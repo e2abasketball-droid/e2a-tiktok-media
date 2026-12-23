@@ -106,8 +106,10 @@ change the look of one player for a test or a portrait: `"players": {"O5": {"cha
 | `pores` | two grains of fine relief (2.6 and 1.3 mm), height in hundredths of a millimetre, from noise with exact gradients; grooves are matte and 16 % darker, so a highlight breaks up. Gone before a grain is two pixels wide: nothing to shimmer, nothing to pay from the tactical camera | none | 8 |
 | `bleed` | red light sees the form, blue light sees every pore: the cheap look of light that runs under the skin | 0 | 0.7 |
 | `through` | light from behind through ears and fingers, coloured by the skin | 0 | 0.5 |
-| `rim` | bright edge against the dark; 0.55 looked like wax | 0.55 | 0.22 |
-| `open` | more fill on dark skin only (nothing above a luminance of 0.30), like the white board of a portrait photographer | 0 | 0.8 |
+| `rim` | bright edge against the dark; 0.55 looked like wax | 0.55 | 0.30 |
+| `open` | more fill on dark skin only (nothing above a luminance of 0.30), like the white board of a portrait photographer | 0 | 0.7 |
+| `sat` | how much of the colour of light skin stays (dark skin keeps all of it, see `pigment`) | 0.80 | 0.88 |
+| `pigment` | keeps dark tones dark and brown while they are lit (`DEEP`: one number per person, 0 for the light tones) | none | 1.25 |
 | `limit` | film shoulder for lit skin: no burnt light shoulders | 0 | 1.3 |
 | `rough`, `spec`, `sweat` | gloss of the whole body, specular, damp patches | 1.24, 0.56, 0.34 | 1.12, 0.66, 0.38 |
 
@@ -120,6 +122,9 @@ to 10 of 255. `TONES` (`a4look.py`) now have the hue of skin (18 to 20 degrees b
 same matrix) before the collapse, `ROUND` lets the collapse see shoulders and elbows bigger than they are, `LIMB_SHARE` is the number of triangles that stay
 (`GEV2_LIMBS=1.40` builds bodies for close shots: 37500 triangles a player, over the limit of the tests), `WRIST` spreads the bend of the wrist over the
 forearm. `NO_SPECKS` (white dots at the edge of a shadow on the neck) belongs in `shader.ts`; it lives in `skin.ts` until the shadow code takes it.
+
+**Lesson of the pale skin (23 December).** Four good settings of four people (fill for dark skin, more light, less colour, a brighter grade) added up: tone 4 went from 24 to 45 of L* and lost a third of
+its colour. Each sheet alone looked right; only the picture of V2 beside it showed the fault. Every change of light or skin is checked with `bench21.py` and `compare_film.py` beside V2, all tones, before a film is drawn.
 
 ## Kits
 `kits.ts`; new: `black` (black, gold, off-white numbers) and `lab` (light grey body for explanations, no team colour). Two teams must differ in lightness,

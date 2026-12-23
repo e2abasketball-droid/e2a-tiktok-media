@@ -1,5 +1,7 @@
 # E2A Graphics Engine V2 · body engine M2 (real basketball motion capture)
 
+> What changed in V2.1 (steps before the screen, coil and landing of the dunk, guard, recovery, one-hand shot) and what is still open: `STATUS_V21.md` §1 and §3; every try with its result: `EXPERIMENT_LOG_V21.md`.
+
 Status: experimental, opt-in. Offline tool: play JSON + V3.3 bake -> `*.m2.anim.json` in the common format `e2a.anim/v1`
 (`CONTRACTS.md`). The current engine, the plays and the defaults are untouched. Code: `tools/gev2/motion/`. Data licence: `LICENSES.md`.
 

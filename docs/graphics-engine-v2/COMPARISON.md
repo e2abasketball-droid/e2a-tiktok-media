@@ -1,5 +1,7 @@
 # COMPARISON: the engine of today's videos and Graphics Engine V2
 
+> V2 against V2.1 (same play, same camera, same second): `BENCHMARK_RESULTS.md` §6 and `STATUS_V21.md`. This page is the engine of today's videos against V2.
+
 Same play, same second, same camera. Measured on 23 December 2026. Where the old engine is better it says so.
 
 **In short.** The new engine is better at feet, contact of bodies, hands of defenders, ball flight, size of the players who matter, court and light. The old engine is better at contrast of shirts

@@ -1,5 +1,7 @@
 # E2A Graphics Engine V2 · look: light, floor, arena, grade, legibility
 
+> V2.1 adds two lights and two styles, `socialV21` and `tacticalV21`, chosen among twelve schemes on one scene: `EXPERIMENT_LOG_V21.md` (group Iluminación) and `STATUS_V21.md`. The styles of V2 keep their names and their look.
+
 Status: experimental, opt-in, wave 2. Code: `Court.tsx`, `lights.ts`, `Arena.tsx`, `post.ts`, `styles.ts`, `kits.ts` in `template/src/gev2/`.
 Measuring: `tools/gev2/legibility.py` (tests: `tools/tests/test_gev2_look.py`), comparison sheets: `tools/gev2/sheets.py`, flicker: `tools/gev2/blink.py`.
 Pictures of this document are proof images on the build machine (`/tmp/gev2/out/look/`); every one can be made again with the commands below.

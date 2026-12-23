@@ -1,5 +1,7 @@
 # Registro de experimentos: noche del 23 de diciembre de 2026
 
+> The 390 experiments of V2.1 are in `EXPERIMENT_LOG_V21.md`. Read "Descartado" in both before trying an idea again.
+
 **Para qué sirve.** Aquí está cada prueba con sentido de esta noche, también las que salieron mal. Quien siga trabajando (persona o Claude) mira primero aquí para no repetirla.
 
 **Cómo se lee**
