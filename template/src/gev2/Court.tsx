@@ -375,7 +375,8 @@ export class Court {
     }
     float bank = 0.0;
     if (uBankK.y > 0.0) {   // V3: follow the mirrored ray up to the roof; the banks there are rectangles, blurred by the coat and by the length of the way
-      vec2 tb = tilt * mix(0.045, 0.008, painted * (1.0 - outside));                           // bare boards break the image, paint and its thicker coat keep it whole
+      float fine = 1.0 / (1.0 + aE * aE / 0.0002);                                             // boards of a few pixels must not glitter when the camera moves
+      vec2 tb = tilt * mix(0.045, 0.008, painted * (1.0 - outside)) * fine;                    // bare boards break the image, paint and its thicker coat keep it whole
       vec3 Rb = reflect(-Vn, normalize(vec3(tb.x, 1.0, tb.y)));
       vec2 dir = vec2(Rb.x, -Rb.z) / max(0.08, Rb.y), Q = P + dir * uBankK.x;
       float way = uBankK.x * length(vec3(dir, 1.0));
