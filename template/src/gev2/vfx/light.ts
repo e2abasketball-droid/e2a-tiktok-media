@@ -5,7 +5,8 @@ import {clamp} from './geom';
 
 type G = CanvasRenderingContext2D;
 export type Beam = {color: string; /** core width in metres */ w?: number; a?: number; glow?: number; under?: number; dash?: number[]; off?: number;
-  /** alpha along the line: from `lo` at a to 1 at b */ fade?: {a: V2; b: V2; lo: number}; cap?: CanvasLineCap};
+  /** alpha along the line: from `lo` at a to 1 at b */ fade?: {a: V2; b: V2; lo: number}; cap?: CanvasLineCap;
+  /** false = only the dark bed and the glow: one soft shape under many short bars (a bed per bar leaves dark slits between them) */ core?: boolean};
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 export const tint = (h: string, a: number) => { const c = rgb(h); return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a).toFixed(4)})`; };
 export const blend = (p: string, q: string, u: number) => { const a = rgb(p), b = rgb(q); return `#${a.map((x, i) => Math.round(x + (b[i] - x) * clamp(u)).toString(16).padStart(2, '0')).join('')}`; };
@@ -38,6 +39,7 @@ export const beam = (g: G, p: Path2D, s: Beam, ink = 0) => {
   g.lineDashOffset = s.off ?? 0;
   if (un > 0) for (const [k, q] of BED) { g.lineWidth = w * k + 0.02; g.strokeStyle = paint('#000000', q * A * un); g.stroke(p); }
   if (gl > 0) for (const [k, q] of HALO) { g.lineWidth = w * k + 0.02; g.strokeStyle = paint(s.color, q * A * gl * (1 - 0.55 * ink)); g.stroke(p); }
+  if (s.core === false) return g.restore();
   g.lineWidth = w;
   g.strokeStyle = paint(s.color, A);
   g.stroke(p);

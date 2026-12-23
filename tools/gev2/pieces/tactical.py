@@ -268,7 +268,7 @@ class Piece:
         p1, p2 = s.first, s.last
         # chosen by the size of the players that matter (search over yaw, pitch, lens): a long lens from far away keeps the far group large as well
         # the answer is in the picture, far away; the beaten man stands beside the ball, not before it; the camera is on its way round already while the question is asked
-        q0, q = (fit(run([s.handler, s.helper, s.open_man, s.shooter, mark[0]], tf), k * y, 72, 38, (0.05, 0.06, 0.38, 0.14), rest=0.4) for y in (73, 63))
+        q0, q = (fit(run([s.handler, s.helper, s.open_man, s.shooter, mark[0]], tf), k * y, 72, 38, (0.09, 0.025, 0.38, 0.14), rest=0.4) for y in (73, 67))      # no half board at the edge
         a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * 42, 67, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)
         b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 38, 67, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him
         m = [fit(run([s.handler, s.near_ball, s.helper, mark[0]], tf) + RIM, k * y, 61, 40, (0.07, 0.07, 0.10, 0.24)) for y in (-12, -48)]      # on the way round ball, help and the next defender stay in the picture
@@ -419,7 +419,7 @@ class Piece:
             way = (s.at(s.helper, s.help['t0']) + s.at(s.helper, s.t_freeze)) / 2
             near_way = lambda t: [(way + (0, 0.9), way + (0.01, 0.9))]
             steps[0]['at'], _ = self.place(cam, time, [0.1, d], 0.72, 2.2, lines=lambda t: lines(t) + near_way(t) * 6, low=0.8)
-        return self.spec(d, time, cam, {'role': 'aerial', 'why': 'the board every coach knows, basket up: help, pass, rotation, pass, one per beat'}, court={'word': ''},
+        return self.spec(d, time, cam, {'role': 'aerial', 'why': 'the board every coach knows, basket up: help, pass, rotation, pass, one per beat'}, court={'word': '', 'circle': '', 'logo': {'center': 0, 'apron': 1.5}},      # no big sign at half court under the steps
                          house=[{'at': 0, 'key': 0.6, 'hall': 0.6}],
                          floor=[{'painter': 'lessonSteps', 'args': {'steps': steps, 'step': b}, 'clip': [0, d + 1], 'in': 0.04, 'out': 0.2}])
 
@@ -497,7 +497,7 @@ class Chain(Piece):
         t0 = t_leave - lv * 0.55
         time = [[0, t0], [lv, t_leave], [lv + 0.8, t_leave + 0.32], [fz - 0.25, tf - 0.14], [fz, tf], [ps - 0.3, tf + 0.004], [ps, p['t0']], [fi, p['t1']], [fi + fly, s.make], [end, s.make + max(0, end - fi - fly)]]
         three, rim = [s.handler, s.helper, s.open_man], RIM + BOARD
-        safe = (0.13, 0.08, 0.08, 0.27)                                # room beside the open man for his floor and the figure
+        safe = (0.11, 0.03, 0.08, 0.27)                                # room beside the open man for his floor and the figure
         a = self.look(three, (t0, t_leave, tf), rim, 67, 36, safe)
         c = self.look(three, (t_leave, tf), rim, 67, 36, safe, near=a['yaw'])
         e = self.look([s.shooter, s.helper], (p['t1'], sh['t0'], s.make), [list(s.ball(t)) for t in np.linspace(sh['t0'], s.make, 8)] + [x for t in (p['t1'], s.make) for x in s.body(s.handler, t)] + rim, 73, 38, safe, near=c['yaw'])

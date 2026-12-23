@@ -165,7 +165,11 @@ registerPainter('helpStep', (g, c, a) => {
   mark(g, c, a.d, 'helper', on, {r: 0.6});
   // the thread to his man: whole at first, then only pieces of it
   const gone = smooth(0.25, 0.9, c.since);
-  if (L > 1.6) beam(g, edges([add(d, [Math.cos(th), Math.sin(th)], 0.75), add(m, [Math.cos(th), Math.sin(th)], -0.7)], false), {color: ice, w: 0.05, a: 0.9 - 0.45 * gone, dash: [mix(0.5, 0.12, gone), mix(0.02, 0.3, gone)], cap: 'butt', under: 0.8}, c.ink);
+  if (L > 1.6) {
+    const line = edges([add(d, [Math.cos(th), Math.sin(th)], 0.75), add(m, [Math.cos(th), Math.sin(th)], -0.7)], false), k = 0.9 - 0.45 * gone;
+    beam(g, line, {color: ice, w: 0.05, a: k, under: 0.8, core: false}, c.ink);
+    beam(g, line, {color: ice, w: 0.05, a: k, dash: [mix(0.5, 0.12, gone), mix(0.02, 0.3, gone)], cap: 'butt', glow: 0, under: 0}, c.ink);
+  }
 });
 /** {steps: [{kind: 'help' | 'rotation', id, from, to, word?, at?} | {kind: 'pass', from, to, n?, bend?}], step?, draw?}: the lesson once more on the coach's board, ONE step per beat. The way
  *  of a player is a whole line, a pass is dashed (the language of every coach's board); ice = defence, gold = attack. The newest step is loud, a rotation steps back when the
@@ -303,7 +307,8 @@ registerPainter('chase', (g, c, a) => {
   if ((n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1) !== (a.side ?? 1)) n = [-n[0], -n[1]];
   const near = smooth(1.35, 1.75, L), A = g.globalAlpha, wide = Math.abs(n[0] * rt[0] + n[1] * rt[1]);
   g.globalAlpha = A * near;
-  for (let k = 0; k < 9; k++) { const x0 = Math.max(r0, k + 0.07), x1 = Math.min(r1, k + 0.93), u = clamp(on * (r1 + 1) - k); if (x1 - x0 > 0.06 && u > 0) beam(g, edges([P(x0), P(mix(x0, x1, u))], false), {color: ice, w, cap: 'butt'}, c.ink); }
+  if (r1 - r0 > 0.06) beam(g, edges([P(r0), P(mix(r0, r1, on))], false), {color: ice, w, core: false}, c.ink);      // one soft bed under all bars
+  for (let k = 0; k < 9; k++) { const x0 = Math.max(r0, k + 0.07), x1 = Math.min(r1, k + 0.93), u = clamp(on * (r1 + 1) - k); if (x1 - x0 > 0.06 && u > 0) beam(g, edges([P(x0), P(mix(x0, x1, u))], false), {color: ice, w, cap: 'butt', glow: 0, under: 0}, c.ink); }
   // `at` = one place on the floor for the whole life of the figure: it stands still while it counts, also when he has arrived
   if (a.at) g.globalAlpha = A;
   if (a.number !== false && c.since > 0.12) figure(g, c, L, 'm', a.at ?? add(P(mix(r0, Math.max(r0, r1), a.u ?? 0.5)), n, size * 0.62 + 0.2 + size * 0.85 * wide), size);
