@@ -12,7 +12,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path[:0] = [os.path.join(REPO, 'tools', 'gev2', 'motion'), os.path.join(REPO, 'tools', 'gev2'), os.path.join(REPO, 'tools')]
 import clearance as C  # noqa: E402
 from anim import Anim, BallAnim, PlayerAnim, Rig  # noqa: E402
-from mx import smooth01  # noqa: E402
+from mx import between, qmul, smooth01, unit  # noqa: E402
 
 RIG = 'template/public/gev2/athletes/a4-alero.rig.json'
 
@@ -33,6 +33,25 @@ def hanging(n=48):
         if C.measure(A)['O3'][-1, 1] > 0.03:
             return A
     raise AssertionError('the arm never reached the shorts')
+
+
+def screener(n=30):
+    """one player who stands with crossed arms, the wrists 5 cm apart and too deep in the jersey (a set screen)"""
+    A = hanging(n); p, S = A.players['O3'], C.Suit.of('O3')
+    p.q = np.repeat(p.q[:1], n, 0)
+    P, names, at = S.rig.fk(p.q[:1], p.hips[:1], 1.0)[0], list(A.bones), p.hips[0] - S.rig.head[0]
+    v = S.cloth[0]['v'] + at
+    front = v[np.abs(v[:, 2] - P[0, 2] - 0.06) < 0.03, 1].min()
+    for s in 'LR':
+        b = [names.index(f'{x}.{s}') for x in ('upperarm', 'forearm', 'hand')]
+        (s0, e, w), out = P[b], np.sign(P[b[2], 0])
+        T, a, c = np.array([-0.025 * out, front + 0.05, P[0, 2] + 0.06]), np.linalg.norm(e - s0), np.linalg.norm(w - e)
+        u, l = unit(T - s0), np.linalg.norm(T - s0)
+        k, pole = (a * a + l * l - c * c) / (2 * a * l), np.array([out, 0.4, 0.0])
+        e2 = s0 + u * a * k + unit(pole - u * (pole @ u)) * a * np.sqrt(1 - k * k)
+        for j, x, y in ((b[0], e - s0, e2 - s0), (b[1], w - e, T - e2)):
+            p.q[:, j] = qmul(between(x[None], y[None]), p.q[:, j])
+    return A
 
 
 class Clearance(unittest.TestCase):
@@ -60,6 +79,15 @@ class Clearance(unittest.TestCase):
         finally:
             C.ball_weight = keep
         self.assertTrue(np.array_equal(A.players['O3'].q, self.q0))
+
+    def test_crossed_arms_stay_crossed(self):
+        A, rep, k = screener(), {}, [self.names.index(f'hand.{s}') for s in 'LR']
+        gap = lambda: np.linalg.norm(np.diff(C.Suit.of('O3').rig.fk(A.players['O3'].q, A.players['O3'].hips, 1.0)[:, k], axis=1)[:, 0], axis=1)      # noqa: E731
+        before, g = C.measure(A)['O3'].max(), gap(); C.apply(A, report=rep)
+        self.assertGreater(before, 0.02)
+        self.assertLess(C.measure(A)['O3'].max(), before)                                                    # further out
+        self.assertLess(rep['largest_turn_deg'], np.degrees(C.FOLDTURN) + 0.1)                                # a little, not one arm straight ahead
+        self.assertLess(gap().max(), g.max() + 0.05)
 
 
 if __name__ == '__main__':
