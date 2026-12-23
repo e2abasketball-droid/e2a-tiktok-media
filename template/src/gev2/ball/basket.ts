@@ -7,12 +7,15 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {patch} from '../shader';
 import {NET, netPaths, netResponse} from './net';
+import {proStand} from './stand';
 import type {BallEvent, V3} from './net';
 
 const W = (x: number, y: number, z: number) => new THREE.Vector3(x, z, -y); // play metres -> three.js
 const std = (key: string, p: THREE.MeshStandardMaterialParameters) => patch(new THREE.MeshStandardMaterial(p), key);
 type Add = (g: THREE.BufferGeometry, m: THREE.Material, p?: THREE.Vector3, o?: {reflect?: boolean; shadow?: boolean}) => THREE.Mesh;
-export type BasketLook = {lab: boolean; logo: THREE.Texture | null; logoAspect: number; logoLight: number};
+export type BasketLook = {lab: boolean; logo: THREE.Texture | null; logoAspect: number; logoLight: number;
+  /** V3: the stand of a professional portable basket (./stand.ts) in the place of the plain beams */
+  pro?: boolean};
 
 /** ring: tube and centre line are the ones of the physics (tools/gev2/ball/common.py), so a hand that closes on it closes on what is drawn */
 export const RING = {tube: 0.009, centre: 0.234, hinge: 1.2, y: 1.575, z: 3.05};
@@ -42,15 +45,20 @@ export class Basket {
     const steel = std('steel', {color: o.lab ? '#C9CED6' : '#2A3245', roughness: 0.38, metalness: 0.75}), pad = std('pad', {color: '#0F2450', roughness: 0.62}), white = std('bwhite', {color: '#F4F5F7', roughness: 0.4});
     const box = (w: number, h: number, d: number, r: number, m: THREE.Material, p: THREE.Vector3, rx = 0) => { const x = add(new RoundedBoxGeometry(w, h, d, 3, r), m, p, {reflect: true, shadow: true}); x.rotation.x = rx; return x; };
     // base, post and arm (behind the baseline)
-    box(1.15, 0.95, 1.7, 0.09, pad, W(0, -3.3, 0.49));
-    box(0.5, 1.75, 0.42, 0.06, pad, W(0, -2.62, 1.55), -0.32);
+    if (o.pro) proStand(group, add, o);
+    else {
+      box(1.15, 0.95, 1.7, 0.09, pad, W(0, -3.3, 0.49));
+      box(0.5, 1.75, 0.42, 0.06, pad, W(0, -2.62, 1.55), -0.32);
+    }
     // the logo on the pad of the stanchion: in the picture whenever the basket is
     if (o.logo) { const p = add(new THREE.PlaneGeometry(0.98, 0.98 / o.logoAspect), new THREE.MeshBasicMaterial({map: o.logo, transparent: true, depthWrite: false}), W(0, -2.435, 0.5), {reflect: true}); p.rotation.y = Math.PI; p.renderOrder = 2; (p.material as THREE.MeshBasicMaterial).color.setScalar(o.logoLight); }
     const beam = (a: THREE.Vector3, b: THREE.Vector3, w: number, h: number) => { const x = add(new THREE.BoxGeometry(w, h, a.distanceTo(b)), steel, a.clone().lerp(b, 0.5), {reflect: true, shadow: true}); x.lookAt(b); return x; };
-    beam(W(0, -2.9, 1.0), W(0, 0.55, 3.42), 0.17, 0.2);
-    beam(W(0, -3.4, 0.9), W(0, 0.2, 2.95), 0.09, 0.1);
-    beam(W(0, 0.5, 3.42), W(0, 1.12, 3.42), 0.16, 0.16);
-    for (const s of [-1, 1]) { beam(W(0.05 * s, 0.4, 3.38), W(0.72 * s, 1.13, 3.78), 0.045, 0.045); beam(W(0.05 * s, 0.4, 3.38), W(0.72 * s, 1.13, 3.05), 0.045, 0.045); }
+    if (!o.pro) {
+      beam(W(0, -2.9, 1.0), W(0, 0.55, 3.42), 0.17, 0.2);
+      beam(W(0, -3.4, 0.9), W(0, 0.2, 2.95), 0.09, 0.1);
+      beam(W(0, 0.5, 3.42), W(0, 1.12, 3.42), 0.16, 0.16);
+      for (const s of [-1, 1]) { beam(W(0.05 * s, 0.4, 3.38), W(0.72 * s, 1.13, 3.78), 0.045, 0.045); beam(W(0.05 * s, 0.4, 3.38), W(0.72 * s, 1.13, 3.05), 0.045, 0.045); }
+    }
     // glass board, front face at y = 1.2
     const glass = new THREE.MeshPhysicalMaterial({color: '#BFD2EA', roughness: 0.04, metalness: 0, transparent: true, opacity: o.lab ? 0.2 : 0.13, envMapIntensity: 2.2, depthWrite: false, side: THREE.DoubleSide});
     add(new THREE.BoxGeometry(1.8, 1.05, 0.03), glass, W(0, 1.18, 3.425), {reflect: true}).renderOrder = 5;
