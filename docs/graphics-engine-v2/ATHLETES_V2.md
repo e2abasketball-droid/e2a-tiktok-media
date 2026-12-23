@@ -81,10 +81,10 @@ Same meshes and textures, other material parameters:
 
 | | `stylised` | `semi` | `realistic` |
 |---|---|---|---|
-| Skin relief (pores) | 0.25 | 1 | 1.45 |
-| Skin gloss: roughness factor, specular, second coat | 1.35, 0.45, none | 1.24, 0.56, none | 1.0, 0.8, 0.1 |
-| Painted detail kept | 40 % | 85 % | 100 % |
-| Damp patches (never one even film) | none | 0.34 | 0.5 |
+| Painted relief of the skin | 0.25 | 1 | 1.45 |
+| Skin gloss: roughness factor, specular, second coat | 1.35, 0.45, none | 1.12, 0.66, none | 1.0, 0.8, 0.1 |
+| Painted detail kept | 40 % | 90 % | 100 % |
+| Damp patches (never one even film) | none | 0.38 | 0.5 |
 | Soft terminator (cheap subsurface look) | wide | normal | narrow |
 | Knit of the cloth, seen from close only | none | 0.55 | 1 |
 | Folds of the cloth | 0.75 | 1 | 1.25 |
@@ -96,6 +96,30 @@ read as plastic under arena light, and darkens the face; `semi` keeps the face r
 
 The knit is procedural and fades out before one cell is two pixels wide, so it cannot shimmer or make moire at a distance; the herringbone of the
 sole does the same.
+
+## Skin V2.1
+Numbers per finish in `SKIN` (`template/src/gev2/skin.ts`), paint in `skinmap.py` (called by `textures.py skin()`), form in `build_a4.py`. A spec can
+change the look of one player for a test or a portrait: `"players": {"O5": {"character": {"look": {"pores": 12}}}}`.
+
+| Number | What it does | V2 | `semi` now |
+|---|---|---|---|
+| `pores` | two grains of fine relief (2.6 and 1.3 mm), height in hundredths of a millimetre, from noise with exact gradients; grooves are matte and 16 % darker, so a highlight breaks up. Gone before a grain is two pixels wide: nothing to shimmer, nothing to pay from the tactical camera | none | 8 |
+| `bleed` | red light sees the form, blue light sees every pore: the cheap look of light that runs under the skin | 0 | 0.7 |
+| `through` | light from behind through ears and fingers, coloured by the skin | 0 | 0.5 |
+| `rim` | bright edge against the dark; 0.55 looked like wax | 0.55 | 0.22 |
+| `open` | more fill on dark skin only (nothing above a luminance of 0.30), like the white board of a portrait photographer | 0 | 0.8 |
+| `limit` | film shoulder for lit skin: no burnt light shoulders | 0 | 1.3 |
+| `rough`, `spec`, `sweat` | gloss of the whole body, specular, damp patches | 1.24, 0.56, 0.34 | 1.12, 0.66, 0.38 |
+
+`skinmap.py` paints what one flat colour does not have: nails with half moon and edge, folds over the finger joints, tendons, veins on forearm, biceps
+and calf (all of them also in the normal map), palms, darker (dark skin) or redder (light skin) elbows, knees and knuckles, a lighter inside of the arm,
+a tanned neck, mottling, and gloss by region. `close_seams()` gives both sides of every cut of the UV layout the same colour: the wrist had a step of 5
+to 10 of 255. `TONES` (`a4look.py`) now have the hue of skin (18 to 20 degrees before the light) instead of roof tile and butter.
+
+`build_a4.py`: arms, shoulders, neck, knees and calves get one step of interpolating subdivision (`refine()`, linear, so weights, morphs and hands use the
+same matrix) before the collapse, `ROUND` lets the collapse see shoulders and elbows bigger than they are, `LIMB_SHARE` is the number of triangles that stay
+(`GEV2_LIMBS=1.40` builds bodies for close shots: 37500 triangles a player, over the limit of the tests), `WRIST` spreads the bend of the wrist over the
+forearm. `NO_SPECKS` (white dots at the edge of a shadow on the neck) belongs in `shader.ts`; it lives in `skin.ts` until the shadow code takes it.
 
 ## Kits
 `kits.ts`; new: `black` (black, gold, off-white numbers) and `lab` (light grey body for explanations, no team colour). Two teams must differ in lightness,

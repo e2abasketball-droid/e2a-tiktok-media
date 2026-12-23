@@ -21,6 +21,10 @@ from mathutils.bvhtree import BVHTree
 
 HAND_TRIS = (1100, 1.45)         # LOD0: triangles per hand, LOD1: how much bigger the collapse sees a hand
 LOD1_BODY = 3400                 # LOD1: triangles of the skin (2500 in the first build)
+WRIST = (0.085, 0.030, 14)        # the bend of the wrist: reach on the forearm, on the hand (metres), passes
+ROUND = (('upperarm01', 1.75, 0.05, 0.20), ('lowerarm01', 1.45, 0.03, 0.12))      # joint, how much bigger, reach (metres)
+LIMB_SHARE = float(os.environ.get('GEV2_LIMBS', 0.67))      # LOD0: triangles of arms, legs and shoulders against the unrefined mesh (V2: 0.64). 0.67 = as many as the
+# limit of test_gev2_athletes allows (32500 a player); 0.86 = 33300 and visibly rounder; 1.40 = 37500, bodies for close shots
 T0 = time.time()
 log = lambda *x: print('[%.0fs]' % (time.time() - T0), *x, flush=True)
 
@@ -74,6 +78,65 @@ def decimate(P, T, UV, weld, ratio, vw=None, sym=True):
     S = sp.csr_matrix((va, (ri, ci)), shape=(len(c), len(P)))[v2]
     bpy.data.objects.remove(ob); bpy.data.meshes.remove(me)
     return T2, UV2, S, v2
+
+
+def refine(F, FU, UV, nV, sel):
+    """one step of interpolating subdivision (four points, 9 9 -1 -1 over 16) on the chosen quads: the old points stay, the new ones lie on the curve through
+    their neighbours instead of on the straight edge, so a shoulder is round. Everything is linear, so weights, morphs and hands use the same matrix.
+    Returns triangles (T: points, TU: uv), C (points x nV) and the uv table; quads that only touch the chosen ones take the points of the shared edges (no holes)"""
+    ek = lambda a, b: (a, b) if a < b else (b, a)
+    faces = {}; around = {}
+    for fi, f in enumerate(F):
+        for k in range(4):
+            e = ek(int(f[k]), int(f[(k + 1) % 4])); faces.setdefault(e, []).append(fi); around.setdefault(e[0], set()).add(e); around.setdefault(e[1], set()).add(e)
+    split = {ek(int(F[i][k]), int(F[i][(k + 1) % 4])) for i in np.where(sel)[0] for k in range(4)}
+
+    def beyond(a, b):
+        """the point that continues the edge b -> a behind a: the edge at a that shares no quad with it"""
+        mine = set(faces[ek(a, b)]); E = [e for e in around[a] if not mine & set(faces[e])]
+        return (E[0][0] if E[0][1] == a else E[0][1]) if len(around[a]) == 4 and len(E) == 1 else None
+    ri, ci, va = list(range(nV)), list(range(nV)), [1.0] * nV; pid, n = {}, nV; row = {}
+    for a, b in sorted(split):
+        p, q = beyond(a, b), beyond(b, a); w = {a: 0.5, b: 0.5}
+        for far, near, other in ((p, a, b), (q, b, a)):
+            if far is not None:
+                w[near] += 1 / 16; w[far] = w.get(far, 0) - 1 / 16
+        pid[a, b] = n; row[n] = w; n += 1
+    uv, uid = [tuple(x) for x in UV], {}
+
+    def umid(a, b):
+        k = ek(int(a), int(b))
+        if k not in uid:
+            uid[k] = len(uv); uv.append(tuple(0.5 * (UV[k[0]] + UV[k[1]])))
+        return uid[k]
+    T, TU = [], []
+    for i, (f, fu) in enumerate(zip(F, FU)):
+        f = [int(x) for x in f]; fu = [int(x) for x in fu]; E = [ek(f[k], f[(k + 1) % 4]) for k in range(4)]
+        if sel[i]:
+            w = {}                                          # middle of the quad from its rim (Coons): half the four edge points minus a quarter of the corners
+            for e in E:
+                for v, x in row[pid[e]].items():
+                    w[v] = w.get(v, 0) + 0.5 * x
+            for v in f:
+                w[v] = w.get(v, 0) - 0.25
+            c = n; row[c] = w; n += 1; cu = len(uv); uv.append(tuple(np.mean([UV[x] for x in fu], 0)))
+            m = [pid[e] for e in E]; mu = [umid(fu[k], fu[(k + 1) % 4]) for k in range(4)]
+            for k in range(4):
+                q, qu = (f[k], m[k], c, m[k - 1]), (fu[k], mu[k], cu, mu[k - 1]); T += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]; TU += [(qu[0], qu[1], qu[2]), (qu[0], qu[2], qu[3])]
+        else:
+            P, U_ = [], []
+            for k in range(4):
+                P.append(f[k]); U_.append(fu[k])
+                if E[k] in pid:
+                    P.append(pid[E[k]]); U_.append(umid(fu[k], fu[(k + 1) % 4]))
+            s0 = next((k for k in range(len(P)) if P[k] >= nV), 0)              # fan from a new point: no triangle without area
+            P, U_ = P[s0:] + P[:s0], U_[s0:] + U_[:s0]
+            for k in range(1, len(P) - 1):
+                T.append((P[0], P[k], P[k + 1])); TU.append((U_[0], U_[k], U_[k + 1]))
+    for r, w in row.items():
+        for v, x in w.items():
+            ri.append(r); ci.append(v); va.append(x)
+    return np.array(T), np.array(TU), sp.csr_matrix((va, (ri, ci)), shape=(n, nV)), np.array(uv)
 
 
 def knn_bind(P, B, ids, k=10, sig=0.03):
@@ -354,15 +417,18 @@ def build_topology(ref):
     fl |= (reg[F[:, 0]] == 9) | ((c[:, 2] < SOCK_Z - 0.03) & np.isin(reg[F[:, 0]], [8, 255]))
     keep = ~fl
     log('body faces kept', keep.sum(), 'of', len(F), 'hidden under the kit', int(deep[F].all(1).sum()))
+    # arms, shoulders, neck, knees and calves get one step of subdivision before the collapse: it then spends its triangles where the outline bends
+    Fk, FUk = F[keep], FU[keep]; rf, ck = reg[Fk[:, 0]], Vb[Fk].mean(1); sel = np.isin(rf, [4, 5]) | ((rf == 1) & (ck[:, 2] < 1.78)) | ((rf == 6) & (np.linalg.norm(ck - np.where(ck[:, :1] > 0, ref.J['wrist.L____head'], ref.J['wrist.R____head']), axis=1) < 0.05)) | ((rf == 2) & (ck[:, 2] > 1.62)) | (np.isin(rf, [7, 8, 255]) & (ck[:, 2] < 0.80))
+    n_limb = 2 * int((np.isin(rf, [1, 2, 3, 4, 5, 7, 8, 255]) & (ck[:, 2] < 1.80)).sum())
+    T_, TU_, C_, UVr = refine(Fk, FUk, UV, NBODY, sel); near = np.asarray(abs(C_).argmax(1)).ravel()
     # split by (vertex, uv)
-    key = np.stack([F[keep].ravel(), FU[keep].ravel()], 1)
+    key = np.stack([T_.ravel(), TU_.ravel()], 1)
     uq, inv = np.unique(key, axis=0, return_inverse=True)
-    q = inv.ravel().reshape(-1, 4)
-    T = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
+    T = inv.ravel().reshape(-1, 3)
     src = uq[:, 0]
-    uv = np.stack([UV[uq[:, 1], 0], 1 - UV[uq[:, 1], 1]], 1)
-    P = Vb[src]
-    r = reg[src]
+    uv = np.stack([UVr[uq[:, 1], 0], 1 - UVr[uq[:, 1], 1]], 1)
+    Sr = C_[src]; P = Sr @ Vb
+    r = reg[near[src]]
     zt, yz = P[:, 2], P[:, 1]
     vw = np.zeros(len(P))
     hj = ref.J['head____head']
@@ -376,13 +442,17 @@ def build_topology(ref):
     T2, UV2, S, v2 = decimate(P, T, uv, weld, target / n0, vw)
     P1 = S @ P; r1 = np.round(S @ (np.isin(r, [4, 5, 7, 8, 255]) | (np.isin(r, [1, 2, 3]))).astype(float))
     lm = (r1 > 0.5) & (P1[:, 2] < 1.80); nl = int(lm[T2].all(1).sum())
-    T2, UV2, S_, v2 = decimate(P1, T2, UV2, v2, 1 - 0.36 * nl / len(T2), lm.astype(float))
+    Pm = P1.copy()                                            # the collapse sees shoulders and elbows bigger than they are: they keep more triangles, their outline stays round
+    for s_ in 'LR':
+        for j_, k_, r0, r1_ in ROUND:
+            q_ = P1 - ref.J[f'{j_}.{s_}____head']; Pm += ((k_ - 1) * smo((r1_ - np.linalg.norm(q_, axis=1)) / (r1_ - r0)))[:, None] * q_
+    T2, UV2, S_, v2 = decimate(Pm, T2, UV2, v2, 1 - (nl - LIMB_SHARE * n_limb) / len(T2), lm.astype(float)); log('limb tris', nl, '->', int(LIMB_SHARE * n_limb), 'unrefined', n_limb)
     S = S_ @ S
     # hands: fingers need triangles (the first build left 87 per hand: claws). Their own step, about HAND_TRIS each
     P1 = S @ P; hd = S @ (r == 6).astype(float) > 0.5; nh = int(hd[T2].all(1).sum())
     T2, UV2, S_, v2 = decimate(P1, T2, UV2, v2, 1 - (nh - 2 * HAND_TRIS[0]) / len(T2), hd.astype(float))
     S = S_ @ S
-    t.body = dict(T=T2, UV=UV2, S=S @ sp.csr_matrix((np.ones(len(src)), (np.arange(len(src)), src)), shape=(len(src), NBODY)), weld=v2)
+    t.body = dict(T=T2, UV=UV2, S=(S @ Sr).tocsr(), weld=v2)
     log('body tris', n0, '->', len(T2), 'verts', len(UV2), 'left hand', int((np.linalg.norm(S @ P - ref.J['finger3-1.L____head'], axis=1) < 0.10)[T2].all(1).sum()))
     # LOD 1: skin under the kit goes first (never seen at that size), then plain quadric decimation (no vertex group: it wrecks thin limbs)
     P2 = t.body['S'] @ Vb
@@ -446,6 +516,11 @@ def smooth_weights(b, t):
             m = np.maximum(m, np.exp(-(np.linalg.norm(V - J[j], axis=1) / r) ** 2))
     m[m < 0.05] = 0
     W = smooth(t.Ab, W, 7, 0.5, m)
+    m = np.zeros(NBODY)                                       # the wrist bends over 9 cm of the forearm, not in one crease; the heel of the hand stays with the hand (contact with the ball)
+    for s_ in 'LR':
+        w, e = J[f'wrist.{s_}____head'], J[f'lowerarm01.{s_}____head']; u = (V - w) @ (e - w) / np.linalg.norm(e - w); m = np.maximum(m, np.exp(-(np.linalg.norm(V - w, axis=1) / np.where(u > 0, WRIST[0], WRIST[1])) ** 2))
+    m[m < 0.05] = 0
+    W = smooth(t.Ab, W, WRIST[2], 0.5, m)
     return W / W.sum(1, keepdims=True)
 
 

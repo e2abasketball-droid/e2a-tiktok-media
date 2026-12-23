@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from a4lib import *  # noqa
 import a4look as LK
+import skinmap as SM
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter as gf, map_coordinates, binary_dilation, distance_transform_edt
 
@@ -132,7 +133,8 @@ def skin():
     hp = lum(ca); hp = hp - gf(hp, 5)
     rng = np.random.default_rng(1)
     pores = gf(rng.normal(0, 1, (H, W)), 0.9) - gf(rng.normal(0, 1, (H, W)), 2.2)
-    n = height_normal(Hm + 0.0012 * np.clip(hp, -0.12, 0.12) + 0.000035 * pores, mu, mv, W, H, 1.0)
+    HD = SM.hands(b, P, NN, reg); hr = gf(np.where((reg == 6) & m, HD['tip'], 0), 2)                  # skinmap.py: nails, folds of the joints, tendons; the relief of the source ends where our nails begin
+    n = height_normal(Hm + 0.0012 * np.clip(hp, -0.12, 0.12) * (1 - hr) + 0.000035 * pores + gf(HD['h'], 0.6) + gf(SM.veins(b, P, NN, reg, rng), 0.8), mu, mv, W, H, 1.0)
     save(enc(dilate(n, me)), 'skin_normal.jpg', 88)
     # ---------------- masks
     z, y, x = P[..., 2], P[..., 1], P[..., 0]
@@ -166,6 +168,7 @@ def skin():
     brow = _brow_layer(b, P, head, W, H)
     beard_z = _beard(P, b, head)
     hidden = _hidden_mask(P, reg)                                                # under the kit: flat tone, no body detail
+    cover = SM.soft(hidden.astype(float), m, 24)                                  # it fades in over three centimetres: a sharp border showed as a scratch beside the strap
     # ---------------- albedo per tone
     palms = _palm(b, reg, NN, P)
     knee = smo(1 - np.abs(z - 0.645) / 0.055) * (y < -0.03) * ((reg == 7) | (reg == 8) | (reg == 255))
@@ -183,8 +186,8 @@ def skin():
         wh = np.where(head, 1.0, 0.0); wh = gf(wh, 14)[..., None]
         ref_ = mean_b * (1 - wh) + (0.45 * mean_b + 0.55 * mean_f) * wh
         ratio = src / ref_
-        flat = np.clip(np.maximum(hidden.astype(float), np.where(head, np.maximum(smo((hsd + 0.012) / 0.010), smo((y + 0.045) / 0.06) * smo((z - 1.80) / 0.05)), np.where(reg == 1, smo((y + 0.045) / 0.06), 0))), 0, 1)     # scalp (wider at the nape: the source has long hair painted there) and covered skin
-        flat = gf(flat, 5)[..., None]
+        flat = np.clip(np.where(hidden, 0.0, np.where(head, np.maximum(smo((hsd + 0.012) / 0.010), smo((y + 0.045) / 0.06) * smo((z - 1.80) / 0.05)), np.where(reg == 1, smo((y + 0.045) / 0.06), 0))), 0, 1)     # scalp (wider at the nape: the source has long hair painted there) and covered skin
+        flat = np.maximum(gf(flat, 5), cover)[..., None]
         # the source is painted with its own short hair at the temples and behind the ears: outside of our hairline that reads as dirt.
         # There the skin takes the soft tone of the face around it
         ear_ = (np.abs(x) > 0.0800) & (((y + 0.053) / 0.0185) ** 2 + ((z - 1.950) / 0.034) ** 2 < 1)
@@ -193,14 +196,12 @@ def skin():
         soft = (gf(ratio * ok_[..., None], (40, 40, 0)) + 0.02) / (so + 0.02)
         ratio = ratio * (1 - side) + side * soft
         ratio = ratio * (1 - flat) + flat
+        lo_ = np.stack([gf(dilate(ratio[..., k_], me), 22) for k_ in range(3)], -1); ratio = ratio / (lo_ / lum(lo_)[..., None]) ** 0.7      # the source is green and yellow in places as large as a hand: its light and shade stay, its large stains go
         g = 0.80 if tone >= 4 else 0.92
         r = np.clip(ratio, 0.25, 2.6) ** g
         col = h2(hx) * r
         col *= (1 + 0.022 * blot + 0.014 * blot2)[..., None]
-        dk = (0.10 if tone >= 3 else 0.05)
-        col *= (1 - dk * (np.clip(knee, 0, 1) + el))[..., None]                                                   # knees / elbows slightly darker
-        pal = palms[..., None] * (0.34 if tone >= 4 else 0.20 if tone == 3 else 0.08)
-        col = col * (1 - pal) + pal * np.array([0.80, 0.58, 0.46]) * (0.80 if tone >= 5 else 0.95)
+        col = SM.regions(col, tone, h2(hx), P, NN, reg, m, HD, palms, el, knee, cover, np.random.default_rng(20 + tone), np.clip(lum(r) / np.maximum(gf(lum(r), 6), 0.05), 0.6, 1.5))      # joints, palms, inner arm, neck, ears, nails, mottling
         if tone <= 2:                                          # light faces: as deep as the neck and arms, a little warmer (no pale mask)
             col = col * (1 - wh * (1 - np.array([0.93, 0.885, 0.86])))
         # warm centre of the face, lips
@@ -212,7 +213,9 @@ def skin():
             col = col * (1 - no) + no * cr * (Y_(col) / Y_(cr))[..., None]
         lipc = np.clip(h2(hx) * np.array([0.98, 0.74, 0.76]) + np.array([0.05, 0.012, 0.02]), 0, 1)
         col = col * (1 - 0.62 * lips[..., None]) + 0.62 * lips[..., None] * lipc * np.clip(r, 0.8, 1.2)
-        base[tone] = np.clip(col, 0.02, 0.97)
+        x_, was, _, _ = SM.close_seams(col, b, uv, T, TU, m); fld = np.zeros((H, W, 3)); fld[m] = np.einsum('nk,nkj->nj', bc[m], x_[TU[tid[m]]])
+        print('tone', tone, 'colour step at the cuts of the layout before: %.1f of 255' % was)
+        base[tone] = np.clip(col + fld, 0.02, 0.97)
     for tone in base:
         c = _face_ink(base[tone], brow, lid, None, None, tone, strands)
         save(dilate(c, m), f'skin_tone{tone}.jpg', 82)
@@ -235,7 +238,8 @@ def skin():
     R -= 0.11 * fore + 0.12 * nose + 0.07 * cheek
     sh = np.isin(reg, [2, 4]) * smo((z - 1.62) / 0.10); R -= 0.075 * sh
     R += 0.09 * np.clip(knee, 0, 1) + 0.09 * el + 0.07 * palms - 0.10 * lips
-    R += np.where(head, 0.22 * crisp * top, 0) + 0.012 * blot2 + 0.02 * np.clip(pores, -1.5, 1.5)
+    R += np.where(head, 0.22 * crisp * top, 0)
+    R = SM.gloss(R, P, NN, reg, m, HD, palms, el, knee, np.random.default_rng(11), pores)
     R = np.clip(gf(dilate(R, m), 1.0), 0.32, 0.9)
     save(np.stack([np.ones_like(R), R, np.zeros_like(R)], -1)[::2, ::2], 'skin_orm.jpg', 86)
 

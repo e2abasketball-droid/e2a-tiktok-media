@@ -1,0 +1,74 @@
+// E2A Graphics Engine V2.1: how skin is lit. Numbers per finish (SKIN) and the GLSL that Athlete.tsx skinMaterial() puts into three.js' physical shader.
+// Everything is glued to the body (vBind = bind-space metres) and is a pure function of the picture: no clock, no texture of its own.
+// Tests and measurements: docs/graphics-engine-v2/ATHLETES_V2.md, section Skin V2.1. No imports: glsl_dump.mjs, the engine and the tests read the same file.
+
+export type SkinLook = {
+  /** strength of the painted relief (muscles, tendons, veins, nails): normal map */ normal: number;
+  /** factor over the painted gloss map */ rough: number;
+  /** specular intensity (1 = plastic, skin is about 0.7) */ spec: number;
+  /** second glossy coat (three.js clearcoat; 0 = none, it costs 25 % of the shader) */ coat: number;
+  /** how much of the painted detail stays */ detail: number;
+  /** width of the soft terminator (cheap subsurface look), red further than green and blue */ wrap: number;
+  /** damp patches */ sweat: number;
+  /** fine relief of the skin (two grains, 2.6 and 1.3 mm), height in hundredths of a millimetre; close only: gone before a grain is two pixels wide */ pores: number;
+  /** colour of the paint that stays, 1 = all of it */ sat: number;
+  /** how far light runs under the skin: the red part sees the form, the blue part sees every pore (0 = all see the same) */ bleed: number;
+  /** light that shines through ears and fingers from behind */ through: number;
+  /** bright edge against the dark (0.55 in V2: looked like wax) */ rim: number;
+  /** more fill light on dark skin only, like the white board of a portrait photographer: its shadows keep their form */ open: number;
+  /** brightest that lit skin gets in scene light (film shoulder that starts at 45 % of it, hue stays); 0 = no limit */ limit: number;
+};
+export const SKIN: Record<'stylised' | 'semi' | 'realistic', SkinLook> = {
+  stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0},
+  semi: {normal: 1, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.1, sweat: 0.38, pores: 8, sat: 0.8, bleed: 0.7, through: 0.5, rim: 0.22, open: 0.8, limit: 1.3},
+  realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0},
+};
+/** the look of one player: the finish, changed by character.look of the spec (portraits, tests) */
+export const skinLook = (finish: keyof typeof SKIN, look?: Partial<SkinLook>): SkinLook => (look ? {...SKIN[finish], ...look} : SKIN[finish]);
+
+const n3 = (x: number) => x.toFixed(4);
+/** declarations: e2aForm = normal before the fine relief, e2aThin = 1 where the body is thin enough for light from behind */
+export const SKIN_PARS = /* glsl */ `
+  vec3 e2aForm = vec3(0.0, 0.0, 1.0); float e2aThin = 0.0;
+  /** value noise and its exact gradient: no 2 x 2 pixel steps, as dFdx of a height has them */
+  vec4 e2aNd(vec3 x) { vec3 i = floor(x), f = fract(x), u = f * f * (3.0 - 2.0 * f), du = 6.0 * f * (1.0 - f);
+    float a = e2aH(i), b = e2aH(i + vec3(1,0,0)), c = e2aH(i + vec3(0,1,0)), d = e2aH(i + vec3(1,1,0)), e = e2aH(i + vec3(0,0,1)), g = e2aH(i + vec3(1,0,1)), h = e2aH(i + vec3(0,1,1)), k = e2aH(i + vec3(1,1,1));
+    float k1 = b - a, k2 = c - a, k3 = e - a, k4 = a - b - c + d, k5 = a - c - e + h, k6 = a - b - e + g, k7 = b - a + c - d + e - g - h + k;
+    return vec4(a + k1 * u.x + k2 * u.y + k3 * u.z + k4 * u.x * u.y + k5 * u.y * u.z + k6 * u.z * u.x + k7 * u.x * u.y * u.z,
+      du * vec3(k1 + k4 * u.y + k6 * u.z + k7 * u.y * u.z, k2 + k5 * u.z + k4 * u.x + k7 * u.z * u.x, k3 + k6 * u.x + k5 * u.y + k7 * u.x * u.y)); }
+`;
+/** after the normal map: the fine relief. Plateaus with narrow grooves; the grooves are a little darker and matte, so a highlight breaks up */
+export const SKIN_RELIEF = (o: SkinLook) => /* glsl */ `
+  e2aForm = normal;${o.pores > 0 ? `
+  { vec3 bx = dFdx(vBind), by = dFdy(vBind); float px = max(length(bx), length(by)), k1 = 1.0 - smoothstep(0.30, 0.62, px * 380.0), k2 = 1.0 - smoothstep(0.30, 0.62, px * 800.0);
+    k1 *= 1.0 - 0.8 * e2aHair;
+    if (k1 > 0.0) {
+      vec4 q = e2aNd(vBind * 380.0); float v = q.x; vec3 gr = q.yzw * (2.0 * (1.0 - v)) * (380.0 * ${n3(o.pores * 1e-5)} * k1); float gv = (1.0 - v) * (1.0 - v) * k1;
+      if (k2 > 0.0) { q = e2aNd(vBind * 800.0 + 7.3); gr += q.yzw * (2.0 * (1.0 - q.x)) * (800.0 * ${n3(o.pores * 0.55e-5)} * k2); gv = mix(gv, (1.0 - q.x) * (1.0 - q.x), 0.4 * k2); }
+      vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float d = dot(sx, r1);
+      normal = normalize(abs(d) * normal - sign(d) * (dot(gr, bx) * r1 + dot(gr, by) * r2));
+      roughnessFactor = min(1.0, roughnessFactor + 0.20 * gv); diffuseColor.rgb *= 1.0 - 0.16 * gv;
+    } }` : ''}${o.through > 0 ? `
+  e2aThin = ${n3(o.through)} * max(smoothstep(0.076, 0.088, abs(vBind.x)) * step(1.89, vBind.y), step(0.50, abs(vBind.x)) * smoothstep(1.262, 1.215, vBind.y));` : ''}`;
+/** in RE_Direct: replaces the Lambert line of three.js; the last term is light from behind through an ear or a finger, where only red comes out */
+export const SKIN_DIFFUSE = (o: SkinLook, a4: boolean) => { const w = a4 ? [0.375, 0.21, 0.145] : [0.40, 0.20, 0.13]; return /* glsl */ `
+      { float raw = dot(geometryNormal, directLight.direction);
+        ${o.bleed > 0 ? `float form = dot(e2aForm, directLight.direction); vec3 nl = mix(vec3(raw), vec3(form), ${n3(o.bleed)} * vec3(1.0, 0.55, 0.30));` : 'vec3 nl = vec3(raw);'}
+        vec3 w = vec3(${w.map((x) => n3(x * (a4 ? o.wrap : 1))).join(', ')});      // a4: less red, under warm light the edge of the shadow looked like wax
+        vec3 e = saturate((nl + w) / (1.0 + w));
+        reflectedLight.directDiffuse += e * mix(vec3(1.0), e, 0.35) * directLight.color * BRDF_Lambert(material.diffuseColor);${o.through > 0 ? `
+        reflectedLight.directDiffuse += e2aThin * saturate(0.05 - 0.95 * raw) * (0.08 + 0.55 * material.diffuseColor.r) * vec3(0.90, 0.24, 0.12) * directLight.color * RECIPROCAL_PI;` : ''} }`; };
+/** replaces the fill line of skinMaterial(); e2aL = luminance of the paint, so light skin does not change */
+export const SKIN_FILL = (o: SkinLook) => (o.open > 0 ? `reflectedLight.indirectDiffuse *= uFill * (1.0 + ${n3(o.open)} * (1.0 - smoothstep(0.06, 0.30, e2aL)) * (1.0 - e2aHair));` : 'reflectedLight.indirectDiffuse *= uFill;');
+/** last thing before the picture: strong keys (1.45 in the openings) burnt light shoulders to 250 of 255 */
+export const SKIN_LIMIT = (o: SkinLook) => (o.limit > 0 ? `
+  { float q = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)), a = ${n3(o.limit * 0.45)}, b = ${n3(o.limit * 0.55)}; if (q > a) outgoingLight *= (a + b * (1.0 - exp((a - q) / b))) / q; }
+` : '');
+/** shader.ts PCSS: ten taps on a wide disc often miss a thin or far caster; such a pixel came out fully lit beside dark ones (white specks on the neck under
+ *  the jaw). The tap in the middle counts as three, and a FAR caster that only one or two taps have seen gives a weak shadow: no jump from 0 to 1. Near casters
+ *  (folds of the armpit) stay as they were. Exact patch for shader.ts: the same lines */
+export const NO_SPECKS: [string, string][] = [
+  ['if (nb < 0.5) return 1.0;', `{ float d = unpackRGBAToDepth(texture2D(shadowMap, shadowCoord.xy)); if (d < shadowCoord.z - 0.0002) { zb += 3.0 * d; nb += 3.0; } }
+    if (nb < 0.5) return 1.0;`],
+  ['shadowIntensity);', 'shadowIntensity * mix(1.0, min(1.0, nb / 3.0), smoothstep(min(3.0 * px, 0.5 * search), search, (shadowCoord.z - zb) * shadowRadius)));'],
+];
