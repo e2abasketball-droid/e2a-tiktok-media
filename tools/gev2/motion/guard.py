@@ -365,7 +365,7 @@ def _mix(g, tab):
 def posture(rig, qc, hips, q, busy):
     """knees bent, chest over the knees: lowers a pelvis that is too high and leans (or raises) the trunk. Never lifts him. busy (n,) 1 = another layer works here"""
     from engine import IX, athletic, fk
-    g, sc, n = q.guard, q.sc, len(qc)
+    g, sc = q.guard, q.sc
     if g.team != 'X':
         return qc, hips
     H = rig.head[IX['hips']][2] * sc
@@ -637,7 +637,6 @@ def open_up(rig, qc, hips, q, ball, off):
 
 def lean_into(rig, qc, hips, q, off, k=0.30, lim=9.0):
     """the trunk goes into a start, a stop and a change of direction: a part of the angle that balances the acceleration of the body"""
-    from engine import IX
     from anim import BONES
     from mx import axang
     n = len(qc)
@@ -662,7 +661,7 @@ def run_arms(rig, qc, hips, q, off):
     """a runner whose captured arms hang wide (frames of a slide or of somebody who dribbled) swings them against his legs, elbows bent"""
     from behave import reach
     from engine import IX, fk
-    n, sc = len(qc), q.sc
+    sc = q.sc
     v = track_speed(q.root)
     w = smooth01((v - 2.5) / 1.0) * (1 - off)
     if w.max() < 0.05:
