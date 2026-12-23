@@ -310,7 +310,7 @@ def s06(P):
     p.save('06_camara')
 
 
-FX = (('trail', 'Balón en el aire: se ve su recorrido', (0, 0.06, 1, 0.82)), ('impact', 'Contacto del bloqueo: el suelo lo marca', (0, 0.08, 1, 0.84)), ('free', 'Jugador libre: luz sobre él', (0, 0.14, 1, 0.9)), ('calm', 'Atención: el resto baja de luz', (0, 0.12, 1, 0.88)))
+FX = (('trail', 'Balón en el aire: se ve su recorrido', (0, 0.06, 1, 0.82)), ('impact', 'Contacto del bloqueo: el suelo lo marca', (0, 0.045, 1, 0.805)), ('free', 'Jugador libre: luz sobre él', (0, 0.14, 1, 0.9)), ('calm', 'Atención: el resto baja de luz', (0, 0.12, 1, 0.88)))
 
 
 def s07(P):
@@ -323,7 +323,7 @@ def s07(P):
     p.save('07_efectos')
 
 
-TAC = (('who', 'Quién tiene el balón y quién le defiende', (0, 0.1, 1, 0.9)), ('route', 'La continuación hacia el aro', (0, 0.05, 1, 0.85)), ('help', 'La ayuda: quién sale y a quién deja', (0, 0.1, 1, 0.9)), ('read', 'La lectura: aro o esquina', (0, 0.17, 1, 0.97)))
+TAC = (('who', 'Quién tiene el balón y quién le defiende', (0, 0.145, 1, 0.945)), ('route', 'La continuación hacia el aro', (0, 0.05, 1, 0.85)), ('help', 'La ayuda: quién sale y a quién deja', (0, 0.1, 1, 0.9)), ('read', 'La lectura: aro o esquina', (0, 0.17, 1, 0.97)))
 
 
 def s08(P):
