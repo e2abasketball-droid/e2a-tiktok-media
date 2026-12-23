@@ -17,6 +17,7 @@ Update this file at the end of every task (date + evidence). Describe reality on
 Verified 14 Dec 22:56 Madrid: both PUBLISHED — TikTok https://www.tiktok.com/@e2a.basketball/video/7719280456834764053 · IG trial https://www.instagram.com/reel/Dg8dYV7O0b1/
 | 483302220 TikTok (public) | E2A Stories EP04 Caron Butler FULL V01 (with music) — owner order 23 Dec 23:27 Madrid | 24 Dec 10:00 Sydney / 24 Dec 00:00 Madrid | branch `claude/e2a-stories-ep04-caron-full-v01` 3658690 `media/manual/e2a-stories-caron-ep04-full-v01-20261224.mp4` (sha256 7c6d3006…, same edit as the chat delivery: audio bit-identical, video re-encoded for the 100 MB limit, SSIM 0.99; Metricool copy verified) |
 | 483302601 IG TRIAL_REEL | same file, NOT modified (owner order: same video for TikTok and trial reel) | 24 Dec 10:00 Sydney / 24 Dec 00:00 Madrid | same commit and file (Metricool copy verified) |
+Verified 24 Dec 00:10 Madrid: both PUBLISHED — TikTok https://www.tiktok.com/@e2a.basketball/video/7722639561951563016 · IG trial https://www.instagram.com/reel/DhTxR8whjGu/
 Note: E2A Stories is a separate production line (its own project folder, not this repo's pipeline); music rights for public use were still pending at scheduling time.
 After these times: re-read Metricool and record PUBLISHED + URLs (do not assume).
 
