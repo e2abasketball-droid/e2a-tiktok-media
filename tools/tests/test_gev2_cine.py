@@ -90,6 +90,22 @@ class Pieces(unittest.TestCase):
             x1, y1, _ = screen(b.keys[0], [S.at('ball', '', c.time_at(b.K, 0))])
             self.assertLess(math.hypot(x1[0] - x0[0], y1[0] - y0[0]), 0.06)
 
+    def test_both_feet_are_free_when_the_words_say_read_his_feet(self):
+        for p, (E, shots) in self.P.items():
+            S, s = self.S[p], next(x for x in shots if x.name == 'ball and feet')
+            for i in (s.n - 8, s.n - 1):
+                t, cam = c.time_at(s.K, i / 30), np.asarray(s.keys[i][0])[:2]
+                P = {j: S.at(s.who[0], j, t) for j in ('toeL', 'toeR', 'anL', 'anR')}
+                x, y, z = screen(s.keys[i], list(P.values()))
+                self.assertTrue(x.min() > 0.02 and x.max() < 0.98 and y.max() < 0.72, (p, x, y))        # in the picture and above the words
+                for j in ('anL', 'anR'):                                                              # no leg of somebody else in front of an ankle
+                    v = P[j][:2] - cam
+                    for w in S.A.players:
+                        for q in ('anL', 'anR', 'knL', 'knR') if w != s.who[0] else ():
+                            u = S.at(w, q, t)[:2] - cam
+                            if 0 < u @ v < v @ v:
+                                self.assertGreater(abs(u[0] * v[1] - u[1] * v[0]) / np.linalg.norm(v), 0.10, (p, j, w, q))
+
     def test_whole_bodies_where_the_shot_promises_them(self):
         E, shots = self.P[PLAYS[0]]
         for s in (s for s in shots if s.fit):

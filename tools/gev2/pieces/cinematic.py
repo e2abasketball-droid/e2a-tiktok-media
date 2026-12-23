@@ -9,8 +9,8 @@ Shots of gev2-iso. Beat = 0.4286 s; beat 0 = second 3.40 of the music: hits on b
  #  beats        what we see                      why                              camera, lens                                       text
  1  0 - 8        dark hall, two outlines,         who against whom; the hall goes  a hand above the floor, square to the two, slow    -
                  lights on at beat 6              on with the drop                 push; gold edge behind attack, cold behind defence
- 2  8 - 12       ball, then the defender's feet   where the answer is              push into the ball (depthPush), behind the ball,   Read his feet.
-                                                                                   30 degrees, focus pull from the ball to the shoe
+ 2  8 - 12       ball, then the defender's feet   where the answer is              push into the ball (depthPush), then a calm pan    Read his feet.
+                                                                                   with a focus pull to both feet: the front one drops
  3  12 - 14      face of the attacker             he has seen it                   over the defender's shoulder                       -
  4  14 - 16      face of the defender, eyes down  he watches the ball              over the attacker's arm                            -
  5  16 - 24      change of direction, 0.39 x      the weight goes the wrong way    knee height beside the defender, goes with the     Show him the middle. / Go when he leans.
@@ -200,6 +200,7 @@ class Shot:
     def __init__(s, name, a, b, time, cam, focus, house, why, who, part=None, role='hero', allow=(), text=(), fit=None, into=None, sound=(), **spec):
         s.name, s.a, s.b, s.time, s.cam, s.focus, s.house, s.why, s.who, s.part, s.role, s.allow, s.text, s.fit, s.into, s.sound, s.spec = name, a, b, time, cam, focus, house, why, who, part, role, list(allow), list(text), fit, into, list(sound), spec
         s.pre = s.post = 0   # frames that a transition borrows before and after
+        s.since = 0.0        # seconds after the cut from which the people of `who` matter
 
     def build(s, S, style):
         f0, f1 = frame(s.a) - s.pre, frame(s.b) + s.post
@@ -223,7 +224,7 @@ class Shot:
             pt, ap, rg = s.focus(i / FPS - head, time_at(s.K, i / FPS))
             foc.append({'at': round(i / FPS, 4), 'on': [round(float(x), 3) for x in pt], 'aperture': round(ap, 4), 'range': round(rg, 3)})
         s.house_ = [{'at': round(max(0, sec(b)), 4), **h} for b, h in s.house]
-        ess = [{'ids': list(s.who), **({'part': s.part} if s.part else {}), 't0': round(s.K[0][1], 3), 't1': round(s.K[-1][1], 3)}] if s.who else []
+        ess = [{'ids': list(s.who), **({'part': s.part} if s.part else {}), 't0': round(time_at(s.K, s.since + head) if s.since else s.K[0][1], 3), 't1': round(s.K[-1][1], 3)}] if s.who else []
         return {'anim': f'gev2/anim/{S.id}.anim.json', 'play': S.play, 'style': style, 'duration': s.n / FPS, 'time': s.K, 'camera': cam, 'focus': foc, 'house': s.house_, 'shotClock': 9,
                 'cam': {'beat': s.name, 'role': s.role, 'why': s.why, 'essential': ess, **({'allow': s.allow} if s.allow else {})}, **s.spec}
 
@@ -294,17 +295,57 @@ def dark_hall(S, a, b, beats, time, side, on=6, **k):
     return Shot('dark hall', *beats, time, c, on_body(S, a, 0.4, 0.5, 0.10, 0.7), house, 'two players, one ball: who against whom', [a, b], role='intro', allow=['size'], fit={'m': (0.03, 0.03, 0.12, 0.16)}, **k)
 
 
-def ball_and_feet(S, man, beats, time, at=0.70, **k):
-    """detail from behind the ball; the focus goes from the ball to the feet of the defender and the camera goes with it"""
+def free_place(S, man, side, t0, t1, ds=(1.45, 1.6, 1.75, 1.9, 2.05)):
+    """where a low camera stands behind the ball so that BOTH feet of a player are free: the legs of the others may not stand in the way at the end (t1), the ball
+    must be free at the start (t0), the way from one to the other is as short as possible, and the camera stays on its side of the pair (side = a point on that side)"""
+    b, f = S.avg('ball', '', t0, 0.3)[:2], S.avg(man, 'feet', t1, 0.2)[:2]
+    near = min((w for w in S.A.players if w != man), key=lambda w: np.linalg.norm(S.at(w, 'pelvis', t0)[:2] - b))
+    o = S.avg(near, 'pelvis', t0)[:2]
+    u = unit(S.avg(man, 'pelvis', t0)[:2] - o)
+    n = np.array([u[1], -u[0]]) * (1 if np.dot(np.asarray(side[:2]) - o, [u[1], -u[0]]) >= 0 else -1)
+    close = [w for w in S.A.players if w != man and np.linalg.norm(S.at(w, 'pelvis', t1)[:2] - f) < 2.6]
+    parts = [('an' + q, 0.08) for q in 'LR'] + [('kn' + q, 0.09) for q in 'LR'] + [('toe' + q, 0.05) for q in 'LR']
+    legs = lambda t: (np.array([S.at(w, j, t)[:2] for w in close for j, _ in parts]), np.array([r for _ in close for _, r in parts]))   # noqa: E731
+    w = np.radians(np.arange(0, 360, 4))
+    C = np.concatenate([b + d * np.stack([np.cos(w), np.sin(w)], 1) for d in ds])                                    # the candidates
+    far = np.repeat(ds, len(w))
+
+    def free(P, r, t):
+        """for every candidate: angle between a point of radius r and the nearest leg in front of it, in degrees"""
+        X, R_ = legs(t)
+        v, x = P[:2] - C, X[None] - C[:, None]
+        D, L = np.linalg.norm(v, axis=1), np.linalg.norm(x, axis=2)
+        dot = (x * v[:, None]).sum(2)
+        a = np.degrees(np.arccos(np.clip(dot / L / D[:, None], -1, 1)) - R_ / L - r / D[:, None])
+        return np.where((L < D[:, None]) & (dot > 0), a, 9.0).min(1)
+
+    cosine = lambda p, q: ((p - C) * (q - C)).sum(1) / np.linalg.norm(p - C, axis=1) / np.linalg.norm(q - C, axis=1)   # noqa: E731
+    pan = np.degrees(np.arccos(np.clip(cosine(b, f), -1, 1)))
+    feet = np.min([free(S.at(man, 'an' + q, t), 0.05, t) for q in 'LR' for t in np.linspace(t1 - 0.12, t1, 3)], 0)
+    ball = np.min([free(S.at('ball', '', t), 0.12, t) for t in np.linspace(t0, t0 + 0.12, 3)], 0)
+    score = 1.2 * np.minimum(feet, 2.5) + 0.5 * np.minimum(ball, 3) - 0.16 * pan - 3 * (far - 1.45)
+    score[((C - o) @ n < 0.6) | (np.linalg.norm(C - f, axis=1) < far)] = -99
+    return C[int(np.argmax(score))]
+
+
+def ball_and_feet(S, man, side, beats, time, at=0.38, dur=1.0, fov=(37, 45), **k):
+    """detail from behind the ball; the focus goes from the ball to BOTH feet of the defender and the camera goes with it: from the ball in the left third to the stance in the middle"""
+    c0 = free_place(S, man, side, time[0][1] + 0.05, time[-1][1])
+    way = lambda q: math.atan2(q[1] - c0[1], q[0] - c0[0])   # noqa: E731
+
     def cam(p, t):
-        b, f, u = S.avg('ball', '', t, 0.5), S.avg(man, 'feet', t, 0.5), ease((p - at + 0.08) / 0.6)
-        v = unit((f - b)[:2])
-        n = np.array([v[1], -v[0]])
-        pos = np.array([*(b[:2] - v * (1.55 - 0.10 * ease(p / 1.7)) - n * 0.25), 0.50])
-        return pos + hand(p, 0.5, 1), np.array([*(b[:2] + v * 0.6 + n * (0.06 + 0.17 * u)), 0.46 - 0.20 * u]), 31
+        u, f = ease((p - at) / dur), sum(S.avg(man, j, t, 0.4) for j in ('anL', 'anR', 'toeL', 'toeR')) / 4
+        b = way(S.avg('ball', '', t, 0.5))
+        turn_ = (way(f) - b + math.pi) % (2 * math.pi) - math.pi
+        w, D = b + turn_ * (0.22 + 0.86 * u), float(np.linalg.norm(f[:2] - c0))
+        v = np.array([math.cos(w), math.sin(w)])
+        pos = np.array([*(c0 + v * 0.10 * ease(p / 1.7)), 0.46])
+        return pos + hand(p, 0.5, 1), np.array([*(c0 + v * D), 0.46 - 0.17 * u]), fov[0] + (fov[1] - fov[0]) * u
     c = cam(0.8, time[0][1] + 0.22)
-    return Shot('ball and feet', *beats, time, cam, pull(lambda t: S.at('ball', '', t), lambda t: S.at(man, 'feet', t), at), [(beats[0], film(c, gold=-1, az=105, hall=0.5, rim=[1.5, 1.6]))],
-                'the answer is on the floor: his feet', [man], part='feet', role='detail', allow=['angle', 'size'], **k)
+    s = Shot('ball and feet', *beats, time, cam, pull(lambda t: S.at('ball', '', t), lambda t: S.at(man, 'feet', t), at + 0.22, 0.5, rng=(0.08, 0.36)), [(beats[0], film(c, gold=-1, az=105, hall=0.5, rim=[1.5, 1.6]))],
+             'the answer is on the floor: his feet', [man], part='feet', role='detail', allow=['angle', 'size'], **k)
+    s.since = at + 0.85 * dur     # the feet matter from the moment the camera is there
+    return s
 
 
 def face(S, of, over, side, beats, time, name, why, back=0.95, off=0.62, fov=30, look_dx=0.08, z=1.5, drop=0.24, push=0.10, az=95, body=0.9, **k):
@@ -424,7 +465,7 @@ def story_duel(S, r):
     dr = drive(S, me, (24, 26), [(24, r['beat'] - 0.14), (26, r['help'] + 0.26)], (-1, 0))
     return [
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
-        ball_and_feet(S, man, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
+        ball_and_feet(S, man, side, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
         face(S, me, man, side, (12, 14), [(12, b0 + 0.24), (14, b0 + 0.47)], 'attacker', 'he has seen it'),
         face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
         turn(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.34), (24, r['beat'] - 0.12)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
@@ -459,7 +500,7 @@ def story_pass(S, r):
     dr = drive(S, me, (21, 24), [(21, r['beat'] + 0.10), (24, r['help'] + 0.34)], (v[1], -v[0]), D=3.4, fov=44)     # attack from left to right, inside the boards
     out = [
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
-        ball_and_feet(S, man, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
+        ball_and_feet(S, man, side, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
         face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it'),
         face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
         turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], D=(3.7, 3.7), fov=42, text=[(17, 20.8, 'Beat the first man.')]),
