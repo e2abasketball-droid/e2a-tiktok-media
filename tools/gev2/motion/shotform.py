@@ -97,7 +97,15 @@ def shape(A, play, e, style=None):
     rig, sc = Rig.get(p.rig), p.sc
     qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
     hips = p.hips
-    a = max(0, fr - 34)
+    own = 0
+    for i, s in reversed(A.ball.state_rle):                                                    # the first frame of the ball in his hands: a pass or a bounce in the air is not ours
+        if i < fr:
+            if s not in ('reception', 'controlled'):
+                break
+            own = i
+    a = max(0, fr - 34, own)
+    T = fr - a
+    push, stop = min(S['push'], max(6, int(0.36 * T))), min(S['stop'], max(0, T - 28))         # a quick catch and shoot has no time to wait at the set point
     d = unit((RIM - P0) * [1, 1, 0])
     P = fk(rig, qc, hips, sc)
     side = min('RL', key=lambda s: np.linalg.norm(palm_of(rig, qc, P, sc, s)[fr - 3:fr] - X[fr - 3:fr], axis=1).mean() - (0.03 if s == 'R' else 0))
@@ -106,7 +114,7 @@ def shape(A, play, e, style=None):
     # ---- trunk: the shooting shoulder comes forward, the head keeps the ring
     yaw = np.degrees(wrap(yaw_of(qc[:, IX['chest']]) - np.arctan2(d[1], d[0]))) * sg
     add = np.clip(S['turn'] - yaw[max(0, fr - 8):fr + 4].mean(), 0, 22)
-    w = smooth01((f - (fr - 30)) / 20) * smooth01((fr + 36 - f) / 24)
+    w = smooth01((f - a - 4) / max(8, T - 14)) * smooth01((fr + 36 - f) / 24)
     ang = np.radians(add) * sg * w
     for b, k in (('spine', 0.4), ('chest', 1.0), ('neck', 0.45)):
         qc[:, IX[b]] = qmul(qz(k * ang), qc[:, IX[b]])
@@ -119,9 +127,9 @@ def shape(A, play, e, style=None):
     sh_ = gauss(sh, 1.5)
     xl = (P0 - sh_[fr - 1]) @ lat                                                              # the ball stays in the vertical plane of its flight
     setp = sh_ + S['set'][0] * sc * d + S['set'][1] * sc * UP + (xl - S['out']) * lat
-    w = smooth01((f - (fr - 32)) / max(6, 32 - S['push'] - S['stop']))[:, None]
+    w = smooth01((f - a - 2) / max(6, T - 2 - push - stop))[:, None]
     B = X * (1 - w) + setp * w
-    i0 = fr - S['push']
+    i0 = fr - push
     rest = B[i0]
     vb = (B[i0 + 1] - B[i0 - 1]) * FPS / 2
     t1 = t0 - i0 / FPS
@@ -138,12 +146,12 @@ def shape(A, play, e, style=None):
     # ---- shooting hand: an angle in the vertical plane of the shot, 0 = upright palm to the ring, negative = bent back under the ball
     k = f - (t0 * FPS)
     back = float(S['back'])
-    phi = np.radians(keys(k, [-40, -S['push'] - 3, -4, -2, 0, 2, 4, 6, 9, 14, 24, 40, 60], [-20, -back, -back, -back + 8, -36, 6, 50, 78, 90, 86, 78, 66, 40], 0.8))[:, None]
+    phi = np.radians(keys(k, [-40, -push - 3, -4, -2, 0, 2, 4, 6, 9, 14, 24, 40, 60], [-20, -back, -back, -back + 8, -36, 6, 50, 78, 90, 86, 78, 66, 40], 0.8))[:, None]
     ax, nn = np.cos(phi) * UP + np.sin(phi) * d, -np.sin(phi) * UP + np.cos(phi) * d
     r0 = REST[f'hand.{side}']
     qh1 = align(np.broadcast_to(r0[0], (n, 3)), np.broadcast_to(r0[1], (n, 3)), ax + 0.10 * lat * -1, nn)
     grip = (np.array(rig.fingers[side]['palm']) - np.array(rig.fingers[side]['W'])) * sc
-    inb = smooth01((f - a) / 22)                                                               # 0 = the hand of the file, 1 = this form
+    inb = smooth01((f - a) / min(22, max(10, T - push + 2)))                                                               # 0 = the hand of the file, 1 = this form
     cur = palm_of(rig, qc, P, sc, side)
     c0, D = unit(cur - A.ball.pos), np.linalg.norm(cur - A.ball.pos, axis=1)
     c1 = -nn

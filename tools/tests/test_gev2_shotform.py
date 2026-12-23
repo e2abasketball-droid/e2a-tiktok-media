@@ -15,7 +15,7 @@ from anim import Anim, Rig, qconj, qmul, qrot  # noqa: E402
 from engine import IX, fk  # noqa: E402
 
 ANIM = os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')
-PLAYS = [p for p in ('gev2-hammer', 'gev2-iso') if os.path.exists(os.path.join(ANIM, p + '.anim.json'))]
+PLAYS = [p for p in ('gev2-hammer', 'gev2-iso', 'hammer-a-skip-ss') if os.path.exists(os.path.join(ANIM, p + '.anim.json'))]
 _cache = {}
 
 
@@ -62,7 +62,10 @@ class Form(unittest.TestCase):
             self.assertTrue(rep, p)
             who, fr = rep[0]['who'], flight(A, rep[0]['t'])
             self.assertEqual(float(np.abs(A.ball.pos[fr:] - B.ball.pos[fr:]).max()), 0.0, p + ': the flight is not ours')
-            self.assertEqual(float(np.abs(A.ball.pos[:fr - 34] - B.ball.pos[:fr - 34]).max()), 0.0, p)
+            caught = max(i for i, x in A.ball.state_rle if i < fr and x not in ('reception', 'controlled'))      # start of the last pass or bounce before the shot
+            caught = min(i for i, x in A.ball.state_rle if i > caught)
+            own = max(fr - 34, caught)
+            self.assertEqual(float(np.abs(A.ball.pos[:own] - B.ball.pos[:own]).max()), 0.0, p + ': a pass in the air is not ours')
             for k in A.players:
                 self.assertEqual(float(np.abs(A.players[k].hips - B.players[k].hips).max()), 0.0, k)
                 if k != who:
