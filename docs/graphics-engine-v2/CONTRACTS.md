@@ -44,6 +44,9 @@ absent = 0. All weights 0 = the relaxed rest hand of the mesh. The names are als
 | `flick` | fingers together pointing down with the wrist: follow-through of a shot |
 | `fist` | closed hand: screener, sprint |
 
+Writer: `tools/gev2/motion/handpose.py` (runs inside `bodies.py`, works on any `e2a.anim/v1` file with ball states). Reader in Python:
+`Anim.load(f).players[id].hands` -> `{"grip.L": float array[n], ...}`; files without the channel give `None`.
+
 ### 1c. One command
 `python3 tools/gev2/bodies.py <play ids>`: play -> V3.3 bake -> M2 bodies -> physical ball -> judges. `<id>.anim.json` is the file to render.
 
