@@ -361,15 +361,16 @@ def test_verify_refuses_invented_events():
 
 
 def test_verify_refuses_a_stretched_window():
-    """take the real windows of the play and stretch them over a time when the line is covered"""
-    p = play('gev2-rotation')
-    it = IN.analyse(p)
+    """take the real windows of the plays that a defender closes and stretch them over a time when the line is covered"""
     n = 0
-    for e in it['events']:
-        if e['type'] == 'passing_window' and e.get('closed_by'):
-            f = copy.deepcopy(e)
-            f['t1'] = min(it['duration'], round(e['t1'] + 0.6, 2))
-            n += bool(IN.verify(p, {**it, 'events': [f]}))
+    for i in IDS:
+        p = play(i)
+        it = IN.analyse(p)
+        for e in it['events']:
+            if e['type'] == 'passing_window' and e.get('closed_by'):
+                f = copy.deepcopy(e)
+                f['t1'] = min(it['duration'], round(e['t1'] + 0.6, 2))
+                n += bool(IN.verify(p, {**it, 'events': [f]}))
     assert n >= 1
 
 
@@ -387,3 +388,15 @@ def test_the_example_in_the_document_works():
     p, R = SC.build(s)
     rep = SC.validate(p, s)
     assert rep['ok'] and not R['bumps'], SC.summary(rep)
+
+
+def test_a_late_man_stops_short_of_the_shooter():
+    """coverage `closeout`: the man who comes too late ends his run outside the landing space, and he is still far away at the release"""
+    s = spec('gev2-rotation')
+    gap = lambda R, m, t: abs(R['rec'][m][round(t / SC.DT)] - R['ctx'].P['O3'][round(t / SC.DT)])   # noqa: E731
+    p, R, rep = built('gev2-rotation')
+    t = p['marks']['shot.release']
+    assert gap(R, 'X4', t) > 1.6 and min(gap(R, 'X4', t + k * 0.1) for k in range(12)) > 1.45
+    s['id'], s['coverage'] = 'rotation-close', {k: v for k, v in s['coverage'].items() if k != 'closeout'}
+    q, Q, _ = built('rotation-close', s)
+    assert gap(Q, 'X4', q['marks']['shot.release'] + 0.5) < 1.2                # without it he runs up to the shooter, as before

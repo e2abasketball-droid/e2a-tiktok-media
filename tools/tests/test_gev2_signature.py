@@ -46,6 +46,16 @@ class Recipe(unittest.TestCase):
             for s in S[:-1]:                                                        # time never runs backwards inside a shot
                 self.assertTrue(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(s['time'], s['time'][1:])), (pid, s['time']))
 
+    def test_the_clock_never_runs_back_at_a_cut(self):
+        """three jurors saw the same jump twice across a cut. Only the finish from below and the replay show something again"""
+        for pid, E, _ in self.each():
+            S = E['shots']
+            for a, b in zip(S, S[1:]):
+                if b.get('cam', {}).get('beat', 'closing') in ('second', 'replay', 'closing'):
+                    break
+                back = a['time'][-1][1] - b['time'][0][1]
+                self.assertLess(back, 0.02 if b['cam']['beat'] == 'read' else 0.15, (pid, b['cam']['beat']))      # a few frames of overlap carry a movement over a cut, a jump shown again does not
+
     def test_the_contact_is_seen_on_its_beat(self):
         E, p = build('gev2-spain')
         one, two = [e for e in p.events if e['type'] == 'screen_impact']

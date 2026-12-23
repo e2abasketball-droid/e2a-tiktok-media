@@ -151,7 +151,7 @@ def build(pid):
     a1 = min(a['t0'] + 0.60, b0 + 0.14)
     b1 = p.grounded(max(b['t0'] + 0.34, min(freeze - 0.36, b['t0'] + (0.36 if screen(b) else 1.2))))
     slow_b = keys((0, b0), (1.0, b['t0'] + 0.02), (1.4, b['t0'] + 0.12), (2.0, b1)) if screen(b) else keys((0, b0), (2.0, b1))    # the hit in the middle of the shot, a third of real speed around it
-    r0 = p.grounded(min(b1, freeze - 0.3))
+    r0 = min(b1, freeze - 0.012) if b1 > freeze - 0.3 else p.grounded(freeze - 0.3)      # the clock never runs back at this cut: the same jump twice looks like a mistake
     run = 0.5 if freeze - r0 < 0.75 else 1.0                 # clip seconds until time stands still
     hold = 3.5 + SWEEP / 2 / FPS
     half = SWEEP / 2 / FPS

@@ -315,3 +315,39 @@ def test_a_chest_pass_into_a_layup_is_caught_at_the_chest():
     for s in 'LR':
         z = J['palm' + s][f - 12:f + 12, 2]
         assert z.min() > J['pelvis'][f, 2] + 0.10 and np.ptp(z) < 0.45                  # hands wait for the ball, they do not dive for it
+
+
+# ------------------------------------------------------------------------------------------------ toes, and two men who jump at one shot
+@pytest.mark.parametrize('p', ['gev2-iso', 'gev2-spain-dunk', 'gev2-rotation'])
+def test_a_toe_in_the_air_lies_in_line_with_its_shoe(p):
+    """seen by three jurors: the sole of a shoe in the air bent up like rubber. The bend goes, and no tip goes through the floor"""
+    f = pathlib.Path(ANIM) / f'{p}.m2.anim.json'           # before contacts.py: the toes as the motion library leaves them
+    if not f.exists():
+        pytest.skip(f'{f} (made by tools/gev2/bodies.py)')
+    A = Anim.load(str(f))
+
+    def tips():
+        out = {}
+        for i, q in A.players.items():
+            rig = Rig.get(q.rig)
+            H = rig.fk(q.q, q.hips, q.sc)
+            for s in 'LR':
+                out[i + s] = rig.point(q.q, H, q.sc, f'toe.{s}', rig.restJoints[f'ball{s}'] + np.array([0, -0.09, 0.0]))[:, 2]
+        return out
+
+    low, was = tips(), {i: q.q.copy() for i, q in A.players.items()}
+    before, after = CT.swing_toes(A)
+    assert before > 300 and after < 0.12 * before, (before, after)
+    for k, z in tips().items():
+        assert (z >= np.minimum(low[k], 0.003) - 2e-3).all(), k
+    for i, q in A.players.items():                         # nothing but the toes has moved
+        same = [b for b in range(q.q.shape[1]) if b not in (IX['toe.L'], IX['toe.R'])]
+        assert np.array_equal(q.q[:, same], was[i][:, same]), i
+
+
+def test_two_men_do_not_jump_like_one():
+    import plan as PL
+    jump = lambda d, k='jump': {'kind': k, 'f0': 300, 'dist': d}   # noqa: E731
+    react = {'X3': [jump(0.7)], 'X5': [jump(1.4)], 'X4': [jump(1.0, 'closeout')], 'X1': [{'kind': 'jump', 'f0': 90, 'dist': 1.8}]}
+    PL.second_later(react)
+    assert {k: v[0]['f0'] for k, v in react.items()} == {'X3': 300, 'X5': 308, 'X4': 300, 'X1': 90}

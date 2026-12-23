@@ -53,6 +53,13 @@ def roles(play, tr, n):
     return out
 
 
+def second_later(react, lag=8):
+    """two men who jump at the same shot do not jump like one: the one who is farther away leaves the floor 0.13 s later"""
+    for f0 in {r['f0'] for rs in react.values() for r in rs}:
+        for r in sorted((r for rs in react.values() for r in rs if r['kind'] == 'jump' and r['f0'] == f0), key=lambda r: r['dist'])[1:]:
+            r['f0'] += lag
+
+
 def contacts(play, tr, n):
     """[(screener, defender, first frame, last frame, frame of the contact)] of every authored screen that a defender runs into"""
     acts, out = play.get('actions') or {}, []
@@ -188,4 +195,5 @@ def plan_paths(play, tr, n):
             jump = p[a] + v * (f - a)[:, None]
             w = smooth01((f - (a - 16)) / 16) * smooth01((b + 48 - f) / 48)
             out[k] = gauss(out[k] * (1 - w[:, None]) + np.where((f <= b)[:, None], jump, jump[b]) * w[:, None], 3)
+    second_later(react)
     return out, react, hits, sets

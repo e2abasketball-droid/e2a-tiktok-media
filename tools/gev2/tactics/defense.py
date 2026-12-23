@@ -16,6 +16,8 @@ Coverage dictionary (scenario spec, key "coverage"):
   hug           {'X3': 0.4}   0 = full help position, 1 = attached to his shooter (scouting report)
   delay         {'X3': 0.1}   extra reaction seconds of one defender (attention on the shooter, blind side)
   shade         {'X2': 0.25}  metres the ball defender shades (+ = toward the middle, - = toward the sideline)
+  closeout      {'X4': 1.9}   metres from the shooter where this defender ends his close-out (default 1.1). A man who is LATE stops
+                              short with a hand up: he never runs into the space where the shooter has to land
   reaction      0.18          base reaction (s)
 """
 import cmath
@@ -546,8 +548,9 @@ class Defence:
 
     def ball_defender(self, d, k, own, B, VB, fl):
         c, cov = self.c, self.cov
+        stop = cov.get('closeout', {}).get(d, 1.1)
         if fl is not None or (k - self.rk[d] < 1 and False):
-            T = closeout_spot(B)
+            T = closeout_spot(B, stop)
             return T, 0j, V_SPRINT, 3.1, 'closeout', 0.05
         far = abs(self.pos[d] - guard_spot(B))
         since = next((k * DT - e['t1'] for e in reversed(c.ball) if e['type'] == 'pass' and e['to'] == own and e['t1'] <= k * DT), 9)
@@ -555,7 +558,7 @@ class Defence:
         rel = self.pos[d] - B
         front = dot(rel, u)
         if since < 1.2 and far > 0.45 and abs(VB) < 1.5 and front > 0.2:              # still running at the catcher
-            return closeout_spot(B), 0j, V_SPRINT, 3.1, 'closeout', 0.05
+            return closeout_spot(B, stop), 0j, V_SPRINT, 3.1, 'closeout', 0.05
         helped = (self.helper and k >= (self.help_k or 0) + 6) or (self.tagger and self.tagger != d and own == self.tag_on and k >= self.tag_k + 6)
         if front < 0.2 and dot(VB, u) > 1.0 and not helped:           # beaten: turn, run, get back between the ball and the rim
             T = B + VB * 0.22 + u * 0.95

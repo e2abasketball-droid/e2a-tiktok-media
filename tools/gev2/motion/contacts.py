@@ -408,6 +408,46 @@ def toes(A, lim=1300.0):
     return c
 
 
+def swing_toes(A, rest=10.0, keep=0.15):
+    """A toe that carries no weight lies in line with its shoe. The motion library keeps the bend of the push-off (up to 80 degrees) until the next
+    step: in a close picture the sole bends up like rubber. The bend goes as far as the floor allows: a foot that pushes off or lands on its ball keeps
+    what it needs. Returns [frames in the air with more than 20 degrees before, after]"""
+    before = after = 0
+    for p in A.players.values():
+        rig = Rig.get(p.rig)
+        for s in 'LR':
+            f, t = IX[f'foot.{s}'], IX[f'toe.{s}']
+            r = rotvec(qmul(qconj(p.q[:, f]), p.q[:, t]))
+            a = np.degrees(np.linalg.norm(r, axis=-1))
+            H = rig.fk(p.q, p.hips, p.sc)
+            ball = rig.restJoints[f'ball{s}']
+            z = rig.point(p.q, H, p.sc, f'foot.{s}', ball)[:, 2]
+            axis = r / np.maximum(1e-6, np.radians(a))[:, None]
+
+            def bend(d):
+                q = p.q.copy()
+                q[:, t] = qmul(p.q[:, f], qnorm(np.concatenate([axis * np.sin(np.radians(a - d) / 2)[:, None], np.cos(np.radians(a - d) / 2)[:, None]], -1)))
+                return q
+
+            tip = lambda q: rig.point(q, H, p.sc, f'toe.{s}', ball + np.array([0, -0.09, 0.0]))[:, 2]   # noqa: E731
+            low = np.minimum(tip(p.q), 0.003)
+
+            def allowed(d):
+                """as much of the change as the floor allows: a foot that pushes off keeps its bend"""
+                k, go = np.zeros(A.n), np.ones(A.n, bool)
+                for u in np.linspace(0.1, 1.0, 10):
+                    go &= tip(bend(d * u)) >= low
+                    k = np.where(go, u, k)
+                return d * k
+
+            d = allowed(gauss(allowed(np.maximum(0.0, a - rest) * (1 - keep))[:, None], 1.5)[:, 0])
+            air = z > 0.025
+            before += int((air & (a > 20)).sum())
+            after += int((air & (a - d > 20)).sum())
+            p.q = bend(d)
+    return [before, after]
+
+
 def dodge(A, room=0.02):
     """a pass that would go through the head of a defender: he sees it and leans out of its way (trunk and neck, a quarter of a second)"""
     rep, n = [], A.n
@@ -511,12 +551,13 @@ def main():
     if a.play:
         with open(a.play) as f:
             screens = [(k, int(x['from'] * FPS), int(x['to'] * FPS)) for k, v in (json.load(f).get('actions') or {}).items() for x in v if x['type'] == 'screen']
-    rep = {'play': A.play, 'dodge': dodge(A), 'feet': feet(A), 'arms': arms(A, screens), 'toe_frames': toes(A), 'twisted_wrist_frames': wrists(A)}
+    rep = {'play': A.play, 'dodge': dodge(A), 'feet': feet(A), 'arms': arms(A, screens), 'toe_frames': toes(A), 'bent_toes_in_the_air': swing_toes(A), 'twisted_wrist_frames': wrists(A)}
     A.save(a.out or a.anim)
     if a.report:
         with open(a.report, 'w') as f:
             json.dump(rep, f, indent=1)
-    print('contacts', A.play, f"{len(rep['arms'])} arm moves, {len(rep['feet'])} foot moves, frames with a wrist twisted over 70 degrees {rep['twisted_wrist_frames'][0]} -> {rep['twisted_wrist_frames'][1]}")
+    print('contacts', A.play, f"{len(rep['arms'])} arm moves, {len(rep['feet'])} foot moves, frames with a wrist twisted over 70 degrees {rep['twisted_wrist_frames'][0]} -> {rep['twisted_wrist_frames'][1]}, "
+          f"with a bent toe in the air {rep['bent_toes_in_the_air'][0]} -> {rep['bent_toes_in_the_air'][1]}")
     for k in ('dodge', 'feet', 'arms'):
         for x in rep[k]:
             print('  ', k, json.dumps(x))

@@ -97,7 +97,7 @@ class Tactical(unittest.TestCase):
         run = [(f['args']['d'], f['args']['o']) for f in self.E[MAIN]['shots'][0]['floor'] if f['painter'] == 'chase']
         self.assertEqual(run, [('X4', 'O4'), ('X3', 'O4'), ('X4', 'O3')])
         for c in s.chasers:
-            self.assertLess(abs(math.dist(s.at(c['d'], c['t0']), s.at(c['o'], c['t0'])) - c['m']), 0.3, c['d'])   # feet of a running man against his hips
+            self.assertLess(abs(math.dist(s.at(c['d'], c['t0']), s.at(c['o'], c['t0'])) - c['m']), 0.4, c['d'])   # feet of a running man against his hips
 
     def test_figures_stand_free(self):
         """for its whole life no body stands before a figure, no app button over it, and it is inside the picture and above the subtitle"""

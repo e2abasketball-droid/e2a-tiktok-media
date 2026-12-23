@@ -450,6 +450,7 @@ def turn(S, me, man, at, beats, time, yaw=(117, 101), D=(4.3, 4.8), fov=36, **k)
 
 def read(S, me, man, at, beats, time, off=0.0, D=3.9, h=0.42, z=0.86, fov=38, share=(0.50, 0.70), **k):
     """the first step as the ball handler feels it: low behind him on his line to the rim (off = degrees beside it), the feet and the chest of the defender open to us, the rim in the gap that opens.
+    Straight behind him his back covers the defender while he crosses in front of him (three jurors did not see the lean): 80 degrees beside the line both bodies are free, 0.99 of the defender on average.
     at = play second of the change of direction; then the camera leaves with the ball"""
     w = lambda t, s_: mix(S.avg(man, 'pelvis', t, 0.6), S.avg(me, 'pelvis', t, 0.6), s_)[:2]   # noqa: E731
     f = unit(RIM[:2] - w(at, 0.5))
@@ -573,11 +574,11 @@ def story_duel(S, r):
     side = S.avg('ball', '', 0.3, 0.6)               # the camera stays on the side of the ball hand: ball in front of the body, attack from left to right
     b0 = S.bounce(0.6)                               # second bounce: the ball of shot 2
     return [
-        dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
+        dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)], text=[(0.6, 7.4, 'Your defender tells you where to go.', 0.215)]),      # the lamps go on; the first words say what to look at
         ball_and_feet(S, man, side, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
         face(S, me, man, side, (12, 14), [(12, b0 + 0.24), (14, b0 + 0.47)], 'attacker', 'he has seen it', az=-75, el=30, body=0.9),
         face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.82, off=0.92, fov=27, look_dx=0.01, z=1.54, drop=0.11, az=-80, el=32, body=1.45, rim=(0.6, 1.2)),
-        read(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (24, r['turn'] + 0.47)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
+        read(S, me, man, r['turn'], (16, 24), off=80, time=[(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (24, r['turn'] + 0.47)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
         drive(S, me, (24, 26), [(24, r['hip'] - 0.41), (26, r['hip'] - 0.02)], man=man),
         jumper(S, me, rel, (26, 32), [(26, r['help'] + 0.20), (28, r['help'] + 0.61), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.66)], 30.5, swing=(-38, -32), D=(3.75, 4.4), fov=45, z=0.78, aim=0.60, tilt=0.50, helper=hp,
                sound=[('riser_2s', 30.5, -14)], text=[(26.0, 28.2, 'Now the help comes.'), (28.4, 31.0, 'Rise before he arrives.')]),
@@ -608,7 +609,7 @@ def story_pass(S, r):
     v = unit((S.avg(me, 'pelvis', r['help'] + 0.4, 0.4) - S.avg(me, 'pelvis', r['beat'], 0.4))[:2])
     dr = drive(S, me, (21, 24), [(21, r['beat'] + 0.10), (24, r['help'] + 0.34)], (v[1], -v[0]), D=3.4, fov=44)     # attack from left to right, inside the boards
     out = [
-        dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
+        dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)], text=[(0.6, 7.4, 'Your defender tells you where to go.', 0.215)]),      # the lamps go on; the first words say what to look at
         ball_and_feet(S, man, side, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
         face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it', body=1.3),
         face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
@@ -679,8 +680,10 @@ def piece(S, style='cinematic3d', story=None):
     specs = [s.build(S, style) for s in shots]
     a = frame(shots[-1].b)
     specs.append({'anim': f'gev2/anim/{S.id}.anim.json', 'duration': (min(frame(end), 510) - a) / FPS, 'camera': [{'at': 0, 'rig': specs[-1]['camera'][0]['rig']}], 'still': 'navy'})
-    cues = [{'t0': round(frame(b0) / FPS, 3), 't1': round(frame(b1) / FPS, 3), 'text': t} for s in shots for b0, b1, t in s.text]     # whole frames: a text is gone when its shot is cut
-    layers = [{'type': 'subtitles', 'args': {'cues': cues, 'y': TEXT}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.', 'cover': 0.22, 'pace': 1.5, 'logoAt': -0.2}}]
+    cues = {}                                        # by height: whole bodies down to the shoes leave no floor for a text, it stands in the dark above their heads (4th field of a text)
+    for b0, b1, t, *y in (x for s in shots for x in s.text):
+        cues.setdefault(y[0] if y else TEXT, []).append({'t0': round(frame(b0) / FPS, 3), 't1': round(frame(b1) / FPS, 3), 'text': t})     # whole frames: a text is gone when its shot is cut
+    layers = [*({'type': 'subtitles', 'args': {'cues': c, 'y': y}} for y, c in cues.items()), {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.', 'cover': 0.22, 'pace': 1.5, 'logoAt': -0.2}}]
     return {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': specs, 'cuts': cuts, 'layers': layers, 'audio': [MUSIC, *sounds(shots)]}, shots
 
 
@@ -762,7 +765,7 @@ def main():
         print('true shutter:', sum(round(q['duration'] * FPS) for q in E['shots'] if q.get('tier') == 'CINEMATIC_GL'), 'pictures')
     pathlib.Path(a.out).write_text(json.dumps(E))
     for i, s in enumerate(shots):
-        print(f'{i + 1:2d} {s.name:22s} {s.f0 / FPS:6.2f} - {(s.f0 + s.n) / FPS:6.2f} s  play {s.K[0][1]:.2f} - {s.K[-1][1]:.2f}  {(s.K[-1][1] - s.K[0][1]) / (s.n / FPS):.2f} x  {" / ".join(t for *_, t in s.text)}')
+        print(f'{i + 1:2d} {s.name:22s} {s.f0 / FPS:6.2f} - {(s.f0 + s.n) / FPS:6.2f} s  play {s.K[0][1]:.2f} - {s.K[-1][1]:.2f}  {(s.K[-1][1] - s.K[0][1]) / (s.n / FPS):.2f} x  {" / ".join(x[2] for x in s.text)}')
     print(f'{a.out}: {(sum(round(q["duration"] * FPS) for q in E["shots"]) - sum(c["frames"] for c in E["cuts"])) / FPS:.2f} s')
     if a.sheet:
         sheet(S, E, shots, a.sheet, a.serve, a.per, a.cols, [int(x) for x in a.only.split(',')] if a.only else None, a.width, (a.size, a.size * 16 // 9), at=[float(x) for x in a.at.split(',')] if a.at else None)
