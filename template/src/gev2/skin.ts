@@ -14,6 +14,7 @@ export type SkinLook = {
   /** colour of the paint that stays, 1 = all of it */ sat: number;
   /** density of the pigment of DEEP skin (tones 3 to 6): its paint to this power and with all its colour, so it stays brown and deep under the white fill light of V2.1
    *  (without it, 1, the darkest four of the ten came out pale and grey). Light skin keeps `sat` */ pigment: number;
+  /** V3, LIGHT skin only (tones 1 and 2, table LIGHT): all of its paint colour and a little density, so it stays warm and does not go pale grey-pink (E10). 0 = V2.1 */ warm: number;
   /** how far light runs under the skin: the red part sees the form, the blue part sees every pore (0 = all see the same) */ bleed: number;
   /** light that shines through ears and fingers from behind */ through: number;
   /** bright edge against the dark (0.55 in V2: looked like wax) */ rim: number;
@@ -23,9 +24,9 @@ export type SkinLook = {
    *  (facets and black specks under a side light, seen on the close-up of a face) */ fold: number;
 };
 export const SKIN: Record<'stylised' | 'semi' | 'realistic', SkinLook> = {
-  stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, pigment: 1, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
-  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3, fold: 1},
-  realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, pigment: 1, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
+  stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, pigment: 1, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
+  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, warm: 1, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3, fold: 1},
+  realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, pigment: 1, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
 };
 /** the look of one player: the finish, changed by character.look of the spec (portraits, tests) */
 export const skinLook = (finish: keyof typeof SKIN, look?: Partial<SkinLook>): SkinLook => (look ? {...SKIN[finish], ...look} : SKIN[finish]);
@@ -34,9 +35,14 @@ const n3 = (x: number) => x.toFixed(4);
 /** how much of `pigment` a tone gets (1 light .. 6 dark). One number per person, not per pixel: with the brightness of the pixel a face of tone 3 came out in patches */
 export const DEEP = [0, 0, 0.08, 0.45, 1, 1, 1];
 /** the paint before any light; uDeep = DEEP of the person, e2aL = luminance of the paint */
+/** V3: how much of `warm` a tone gets. Deep tones get none (their look is `pigment`'s): a change for light skin can never turn a dark player pale (lesson of V2.1) */
+export const LIGHT = [0, 1, 1, 0.5, 0, 0, 0];
+/** density that `warm` adds to light paint (power over the paint: 1.08 = a little deeper and more coloured) */
+const WARM_DENSITY = 0.08;
 export const SKIN_PAINT = (o: SkinLook) => {
   const less = (k: string) => `mix(vec3(e2aL) * vec3(1.05, 1.0, 0.95), diffuseColor.rgb, ${k})`;
-  return o.pigment === 1 ? `diffuseColor.rgb = ${less(n3(o.sat))};` : `diffuseColor.rgb = pow(max(${less(`mix(${n3(o.sat)}, 1.0, uDeep)`)}, vec3(0.0)), vec3(mix(1.0, ${n3(o.pigment)}, uDeep)));`;
+  const sat = o.warm > 0 ? `mix(${n3(o.sat)}, 1.0, max(uDeep, ${n3(o.warm)} * uLight))` : `mix(${n3(o.sat)}, 1.0, uDeep)`, dens = o.warm > 0 ? ` + ${n3(WARM_DENSITY * o.warm)} * uLight` : '';
+  return o.pigment === 1 ? `diffuseColor.rgb = ${less(n3(o.sat))};` : `diffuseColor.rgb = pow(max(${less(sat)}, vec3(0.0)), vec3(mix(1.0, ${n3(o.pigment)}, uDeep)${dens}));`;
 };
 /** declarations: e2aForm = normal before the fine relief, e2aThin = 1 where the body is thin enough for light from behind */
 export const SKIN_PARS = /* glsl */ `

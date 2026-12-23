@@ -18,7 +18,7 @@ import {NOISE, patch, rep} from './shader';
 import type {Shader} from './shader';
 import {GROIN, setTubes, TRUNK_DECL, TUBE_DECL, TUBE_VERT, tubeAttr, tubeDepth, tubeU} from './cloth';
 import type {TubeU} from './cloth';
-import {DEEP, NO_SPECKS, SKIN_FILL, SKIN_PAINT, SKIN_LIMIT, SKIN, SKIN_DIFFUSE, SKIN_PARS, SKIN_RELIEF, skinLook} from './skin';
+import {DEEP, LIGHT, NO_SPECKS, SKIN_FILL, SKIN_PAINT, SKIN_LIMIT, SKIN, SKIN_DIFFUSE, SKIN_PARS, SKIN_RELIEF, skinLook} from './skin';
 import type {SkinLook} from './skin';
 
 /** glb / rig: path under public/ or a URL; bias: view-space depth bias for meshes whose skin pokes through the cloth (v32) */
@@ -141,9 +141,9 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
   return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish + (look ? JSON.stringify(look) : '') : 0}`, (sh) => {
     vert(sh, o);
     Object.assign(sh.uniforms, BODY);
-    let f = 'varying vec3 vBind;\nuniform float uRimK; uniform float uDeep; uniform float uFill; uniform vec3 uBounce;\n' + NOISE + SKIN_PARS + fill(sh.fragmentShader);
+    let f = 'varying vec3 vBind;\nuniform float uRimK; uniform float uDeep; uniform float uLight; uniform float uFill; uniform vec3 uBounce;\n' + NOISE + SKIN_PARS + fill(sh.fragmentShader);
     sh.uniforms.uRimK = {value: src ? F.rim : 0.55};
-    sh.uniforms.uDeep = {value: DEEP[tone] ?? 0};
+    sh.uniforms.uDeep = {value: DEEP[tone] ?? 0}; sh.uniforms.uLight = {value: LIGHT[tone] ?? 0};
     if (src) { for (const x of NO_SPECKS) f = rep(f, ...x); f = rep(f, 'reflectedLight.indirectDiffuse *= uFill;', SKIN_FILL(L)); }
     f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       { float n1 = e2aN3(vBind * 9.0); float n2 = e2aN3(vBind * 42.0);
