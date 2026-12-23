@@ -388,7 +388,7 @@ export class Court {
       bank *= e2aBox(Q.x, uBankW.x, as.x + 1.5) * e2aBox(Q.y - 14.0, uBankW.y, as.y + 1.5);
       float bl = 1.0;                                                                          // players stand in the way of the light: dark streaks from the feet towards the eye
       for (int i = 0; i < 10; i++) if (uBody[i].z > 0.01) { float d = e2aSeg(uBody[i].xy, P, P + dir * 1.75); bl *= 1.0 - 0.85 * exp(-d * d / 0.05); }
-      bank = min(uBankC, bank * uBankK.y * F * gloss * bl) * contact;
+      bank *= uBankK.y * F * gloss * bl; bank = bank / (1.0 + bank / uBankC) * contact;          // rounds off towards the cap: a light, never a grey tile
     }
     float mir = min(uMirror.x, min(0.9, F * mix(1.0, 2.5, graze) + 0.012) * k);      // V2.1: never brighter than a third of the thing itself, and nothing shines out of a contact shadow
     outgoingLight = outgoingLight * (1.0 - min(0.55, F * k) * min(1.0, uMirror.x / 0.55)) + R * mir * contact

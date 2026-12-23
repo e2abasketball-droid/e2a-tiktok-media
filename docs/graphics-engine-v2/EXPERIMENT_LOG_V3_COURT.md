@@ -20,11 +20,16 @@ Reel used: `e2a-zone-offense-remaster` (frames 352, 430 = tactical view; 530, 69
 | C13 | Mirror image: cap 0.6, fade 1.6 m, share on paint 0.9 (close views) | Letters of the LED boards and legs come back in the floor | yes |
 | C14 | Mirror fade 3 m | Faces and stands come back too, restless | no |
 | C15 | Tilt of the boards fades when a board is only a few pixels wide | Second difference in time 11.1 -> 10.8 (V2.1 floor: 7.8, with a fifth less detail) | yes |
+| C16 | Cap as a hard ceiling (steps C4 to C15) seen from above in the hook | A flat grey tile on the blue paint | no |
+| C17 | Soft knee towards the cap, blur 0.06 to 0.08 | No tile, but the lights are gone | no |
+| C18 | Soft knee, blur 0.045, strength 48 close and 36 wide | Lights with a core and a soft edge, on wood and on paint | yes |
 
 **Values** (options of `CourtCfg`, off by default: a style that does not name them draws exactly as before)
 
-- wide: `wood courtMaple, panels {tone .05, seam .3}, varnish {cap .42, fade 1.1, mirror 1, paint .8}, banks {k 18, blur .04, cap .3, hx .45, hy 1.2, field [16, 34]}`
-- close: `panels {tone .05, seam .3}, varnish {cap .6, fade 1.6, mirror 1.2, paint .9}, banks {k 26, blur .035, cap .45, hx .45, hy 1.2, field [16, 34]}`
+- wide: `wood courtMaple, panels {tone .05, seam .3}, varnish {cap .42, fade 1.1, mirror 1, paint .8}, banks {k 36, blur .045, cap .42, hx .4, hy 1.1, field [16, 34]}`
+- close: `panels {tone .05, seam .3}, varnish {cap .6, fade 1.6, mirror 1.2, paint .9}, banks {k 48, blur .045, cap .55, hx .4, hy 1.1, field [16, 34]}`
+
+They are in `tools/gev2/pieces/looks.json`; `tools/gev2/pieces/upgrade.py edit.json new.json --look v3` puts them on any finished edit.
 
 Players hide the banks behind them (`uBody`, dark streaks from the feet towards the eye). The banks follow the house light (`power()`).
 Open: the reflected banks are a regular grid, not the lamps of the truss that the camera can see in the roof.
