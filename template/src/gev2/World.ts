@@ -24,7 +24,7 @@ import {buildEnv, buildLights, lightOf} from './lights';
 import type {LightPreset} from './lights';
 import {GRADES, Pipeline, TIERS} from './post';
 import type {Grade} from './post';
-import {NOISE, patch, rep, SHADOW, smooth} from './shader';
+import {LATE, NOISE, patch, rep, SHADOW, smooth} from './shader';
 import type {Style, StyleName} from './styles';
 import {styleOf} from './styles';
 import type {VfxSpec} from './vfx/layer';
@@ -38,6 +38,7 @@ export type FocusKey = {at: number; on: 'target' | 'ball' | string | V3; apertur
 export type HouseKey = {at: number; key?: number; /** one share for all rim lights, or one per rim light in the order of the light preset */ rim?: number | number[]; hall?: number;
   /** ambient light of the players only (share of the preset's `body`) */ body?: number;
   /** own light of the ball (share of its colour): it stays orange on its dark side instead of black */ ball?: number;
+  /** eye light: a small lamp beside the lens that only the eyes answer to, one soft point in each (0 = off, the default; 1 for a face in close-up) */ eyes?: number;
   /** exposure in stops: an iris that was open for the dark hall burns for a moment when the lights come on, then closes (`ev` 1.2 -> 0) */ ev?: number;
   /** the lamps are carried to another place for this shot (metres from the focus, x, y to half court, z up; as in lights.ts): key light, rim lights in the order of the preset */ keyFrom?: V3; rimFrom?: (V3 | null)[]};
 export type Gev2Spec = VfxSpec & {
@@ -81,7 +82,7 @@ export const houseAt = (h: HouseKey[], clip: number) => {
     const x = unit(f(a) ?? own), y = unit(f(b) ?? own);
     return unit([0, 1, 2].map((j) => x[j] * (1 - u) + y[j] * u) as V3);
   };
-  return {key: mix((q) => q.key ?? 1), hall: mix((q) => q.hall ?? 1), body: mix((q) => q.body ?? 1), ball: mix((q) => q.ball ?? 0), ev: mix((q) => q.ev ?? 0),
+  return {key: mix((q) => q.key ?? 1), hall: mix((q) => q.hall ?? 1), body: mix((q) => q.body ?? 1), ball: mix((q) => q.ball ?? 0), eyes: mix((q) => q.eyes ?? 0), ev: mix((q) => q.ev ?? 0),
     rim: (n: number) => mix((q) => (Array.isArray(q.rim) ? q.rim[n] ?? 1 : q.rim ?? 1)), from: (group: string, n: number, own: V3) => way((q) => (group === 'key' ? (n ? undefined : q.keyFrom) : q.rimFrom?.[n]), own)};
 };
 /** a light preset as it stands at one moment of the house lights, for a renderer that takes one preset per picture (tools/gev2/cycles) */
@@ -128,6 +129,15 @@ export const projector = (s: Gev2Spec, play: Play | undefined, clip: number, W: 
   const v = new THREE.Vector3();
   return (p: V3) => { v.set(...P3(p)).project(c); return {x: (v.x * 0.5 + 0.5) * W, y: (0.5 - v.y * 0.5) * H, visible: v.z > -1 && v.z < 1}; };
 };
+
+/** eye light (`eyes` of the house lights): the reflection of a lamp beside the lens on the wet front of the eye. Nothing else in the scene sees it */
+const EYE = {uEye: {value: 0}};
+LATE.push((_m, key, sh) => {
+  if (!key.startsWith('eyeA4')) return;
+  Object.assign(sh.uniforms, EYE);
+  sh.fragmentShader = 'uniform float uEye;\n' + rep(sh.fragmentShader, '#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+    totalEmissiveRadiance += uEye * vec3(1.0, 0.94, 0.84) * smoothstep(0.988, 0.9955, dot(normal, normalize(normalize(vViewPosition) + normalize(vec3(-0.26, 0.32, 0.91)))));`);
+});
 
 const ballEvents = (a: Anim, play?: Play): BallEvent[] => {
   const ev = (a.extra as any)?.ball?.events as BallEvent[] | undefined;
@@ -281,6 +291,7 @@ export class World {
 
   /** house lights of this moment; nothing is touched without `house` */
   private power(clip: number) {
+    EYE.uEye.value = 0;
     if (!this.spec.house?.length) return;
     const H = houseAt(this.spec.house, clip);
     let rims = 0;
@@ -297,6 +308,7 @@ export class World {
     this.bodyNow = H.body;
     this.grade = H.ev ? {...this.film, exposure: this.film.exposure * 2 ** H.ev} : this.film;
     this.ball.material.emissive.setScalar(H.ball);
+    EYE.uEye.value = H.eyes;
   }
 
   render(clip: number, frame: number) {

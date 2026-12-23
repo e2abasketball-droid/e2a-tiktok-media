@@ -45,6 +45,7 @@ FPS, BEAT = 30, 60 / 140
 MUSIC, MUSIC_LUFS = {'src': 'music/cinematic/cine-08.mp3', 'from': 3.40, 'fadeIn': 0.02, 'fadeOut': 0.9}, -13.3     # ebur128 of these 17 s
 RIM = np.array([0, 1.575, 3.05])
 frame = lambda beat: round(beat * BEAT * FPS)   # noqa: E731
+TEXT = 0.78     # height of every subtitle (share of the frame): dark floor under the shoes; shots with a text keep the feet above 0.745
 
 
 # ------------------------------------------------------------------------------------------------ the play: who, when, where
@@ -99,6 +100,9 @@ def roles(S):
     adv, hlp = S.event('advantage'), S.event('help_commit')
     r = {'me': adv['players'][0], 'man': adv['players'][1], 'helper': hlp['players'][0], 'shooter': shot['player'], 'release': shot['t0'], 'make': shot['t1'],
          'beat': adv['t0'], 'help': hlp['t0'], 'go': m['drive.start'], 'turn': m.get('CROSSOVER', m['drive.start'])}
+    ts = np.arange(r['turn'] + 0.2, r['release'], 1 / 60)                        # level with the hip of his man on the way to the rim: the picture of every drive
+    gap = [np.linalg.norm(S.at(r['me'], 'pelvis', t)[:2] - RIM[:2]) - np.linalg.norm(S.at(r['man'], 'pelvis', t)[:2] - RIM[:2]) for t in ts]
+    r['hip'] = float(next((t for t, g in zip(ts, gap) if g < 0), r['beat'] + 0.3))
     return r
 
 
@@ -255,16 +259,15 @@ def side_of(S, a, b, t, toward):
     return u, n * (1 if np.dot(np.asarray(toward[:2]) - S.avg(a, 'pelvis', t)[:2], n) >= 0 else -1)
 
 
-def duel(S, a, b, t0, side, d=(5.25, 4.65), h=0.2, z=0.78, fov=34, slide=0.12, push=3.6):
-    """square to the line between two players, a hand above the floor; both faces in profile"""
+def duel(S, a, b, t0, side, ob=(30, 12), d=(4.45, 4.0), h=0.16, z=0.88, fov=36, push=3.6):
+    """two players face to face, a hand above the floor; the camera walks round them and comes closer. ob = degrees from square towards the back of a (from, to): the more, the closer both
+    fit into a portrait frame and the freer the ball between them"""
     u, n = side_of(S, a, b, t0, side)
 
     def cam(p, t):
         q = ease(p / push)
-        m = (S.avg(a, 'pelvis', t, 1.0) + S.avg(b, 'pelvis', t, 1.0))[:2] / 2
-        D = d[0] + (d[1] - d[0]) * q
-        pos = np.array([*(m + n * D + u * slide * (1 - 2 * q)), h]) + hand(p, 0.35)
-        return pos, np.array([*(m + u * slide * 0.4 * (1 - 2 * q)), z]), fov
+        m, w = (S.avg(a, 'pelvis', t, 1.0) + S.avg(b, 'pelvis', t, 1.0))[:2] / 2, math.radians(ob[0] + (ob[1] - ob[0]) * q)
+        return np.array([*(m + (n * math.cos(w) - u * math.sin(w)) * (d[0] + (d[1] - d[0]) * q)), h]) + hand(p, 0.35), np.array([*m, z]), fov
     return cam
 
 
@@ -286,13 +289,13 @@ def pull(a, b, at, dur=0.42, aperture=0.13, rng=(0.08, 0.18)):
 
 
 def dark_hall(S, a, b, beats, time, side, on=6, **k):
-    """two outlines in front of the LED boards; the hall goes on with the drop, the iris is still open for a moment"""
+    """two outlines and a shining floor from the FIRST frame (a phone at half brightness must show them); the hall goes on with the drop, the iris is still open for a moment"""
     c, b0 = duel(S, a, b, time[0][1] + 0.27, side), beats[0]
     L = lambda back=132, **q: film(c(1.5, time[0][1] + 0.37), gold=-1, back=back, rel=26, **q)   # noqa: E731
-    dark = dict(key=0, hall=0.03, ball=0.06)
-    house = [(b0, L(**dark, rim=[0.9, 0])), (b0 + 1.1, L(**dark, rim=[3.0, 0.0])), (b0 + 2.9, L(**dark, rim=[3.0, 0.2])), (b0 + 4.1, L(**dark, rim=[3.0, 3.4])), (b0 + on - 0.08, L(**dark, rim=[3.0, 3.4])),
-             (b0 + on + 0.08, L(key=1, rim=[1.8, 1.8], hall=0.5, ev=0.9)), (b0 + on + 1.9, L(key=1, rim=[1.5, 1.5], hall=0.65, ev=0))]
-    return Shot('dark hall', *beats, time, c, on_body(S, a, 0.4, 0.5, 0.10, 0.7), house, 'two players, one ball: who against whom', [a, b], role='intro', allow=['size'], fit={'m': (0.03, 0.03, 0.12, 0.16)}, **k)
+    dark = dict(key=0, ball=0.10)
+    house = [(b0, L(**dark, hall=0.20, rim=[3.8, 3.6], ev=0.35)), (b0 + 1.5, L(**dark, hall=0.10, rim=[2.9, 2.9])), (b0 + on - 0.6, L(**dark, hall=0.10, rim=[2.9, 2.9])), (b0 + on - 0.08, L(**dark, hall=0.12, rim=[3.2, 3.4])),
+             (b0 + on + 0.08, L(key=1, rim=[1.8, 1.8], hall=0.6, ev=0.9)), (b0 + on + 1.9, L(key=1, rim=[1.5, 1.5], hall=0.7, ev=0))]
+    return Shot('dark hall', *beats, time, c, on_body(S, a, 0.4, 0.5, 0.10, 0.7), house, 'two players, one ball: who against whom', [a, b], role='intro', allow=['size'], fit={'m': (0.02, 0.02, 0.11, 0.13)}, **k)
 
 
 def free_place(S, man, side, t0, t1, ds=(1.45, 1.6, 1.75, 1.9, 2.05)):
@@ -351,14 +354,14 @@ def ball_and_feet(S, man, side, beats, time, at=0.38, dur=1.0, fov=(37, 45), **k
     return s
 
 
-def face(S, of, over, side, beats, time, name, why, back=0.95, off=0.62, fov=30, look_dx=0.08, z=1.5, drop=0.24, push=0.10, az=95, body=0.9, **k):
+def face(S, of, over, side, beats, time, name, why, back=0.90, off=0.62, fov=24, look_dx=0.05, z=1.5, drop=0.13, push=0.10, az=-50, el=28, body=0.8, rim=(1.4, 1.4), **k):
     """a face over the shoulder of the other one. side = a point on the side of the line where the camera stays"""
     def cam(p, t):
         h, d = S.avg(of, 'head', t, 0.4) + HEAD, S.avg(over, 'head', t, 0.4) + HEAD
         a, n = unit((d - h)[:2]), side_of(S, of, over, t, side)[1]
         pos = np.array([*(d[:2] + a * (back - ease(p / 0.95) * push) + n * off), z]) + hand(p, 0.45, 2)
         return pos, np.array([*(h[:2] + a * 0.1 + n * look_dx), h[2] - drop]), fov
-    return Shot(name, *beats, time, cam, on_eyes(S, of), [(beats[0], film(cam(0.4, time[0][1] + 0.1), gold=-1, az=az, el=35, hall=0.5, body=body))], why, [], role='detail', allow=['angle', 'line'], **k)      # no `essential`: the validator knows no part smaller than the upper body
+    return Shot(name, *beats, time, cam, on_eyes(S, of), [(beats[0], film(cam(0.4, time[0][1] + 0.1), gold=-1, az=az, el=el, hall=0.6, body=body, rim=list(rim), eyes=1))], why, [], role='detail', allow=['angle', 'line'], **k)      # no `essential`: the validator knows no part smaller than the upper body
 
 
 def turn(S, me, man, at, beats, time, yaw=(117, 101), D=(4.3, 4.8), fov=36, **k):
@@ -373,17 +376,43 @@ def turn(S, me, man, at, beats, time, yaw=(117, 101), D=(4.3, 4.8), fov=36, **k)
                 'he leans to the middle, the ball goes the other way', [me, man], role='action', allow=['line'], fit={'m': (0.05, 0.05, 0.14, 0.16)}, **k)
 
 
-def drive(S, me, beats, time, out, along=0.80, D=4.15, fov=37, **k):
-    """beside him at hip height, room in front of him, the hall flies past. out = unit vector from him to the camera (floor)"""
-    out, v = np.asarray(out, float), unit((S.avg(me, 'pelvis', time[-1][1], 0.4) - S.avg(me, 'pelvis', time[0][1], 0.4))[:2])
-    v = unit(v - out * np.dot(v, out))
+def read(S, me, man, at, beats, time, off=0.0, D=3.9, h=0.42, z=0.86, fov=38, share=(0.50, 0.60), **k):
+    """the first step as the ball handler feels it: low behind him on his line to the rim (off = degrees beside it), the feet and the chest of the defender open to us, the rim in the gap that opens.
+    at = play second of the change of direction; then the camera leaves with the ball"""
+    w = lambda t, s_: mix(S.avg(man, 'pelvis', t, 0.7), S.avg(me, 'pelvis', t, 0.7), s_)[:2]   # noqa: E731
+    f = unit(RIM[:2] - w(at, 0.5))
+    a = math.radians(off)
+    f = np.array([f[0] * math.cos(a) - f[1] * math.sin(a), f[0] * math.sin(a) + f[1] * math.cos(a)])
+
+    def cam(p, t):
+        m = w(t, share[0] + (share[1] - share[0]) * ease((t - at) / 0.5))
+        return np.array([*(m - f * D), h]) + hand(p, 0.7, 3), np.array([*m, z]), fov
+    return Shot('the read', *beats, time, cam, on_body(S, man, 0.35, 0.5, 0.10, 1.1), [(beats[0], film(cam(1.7, at + 0.2), gold=-1, az=100, el=38, rim=[1.5, 1.7], body=1.15))],
+                'he leans to the middle, the ball goes the other way: the gap opens', [me, man], role='action', allow=['line', 'angle'], fit={'m': (0.04, 0.04, 0.12, 0.255)}, **k)
+
+
+def drive(S, me, beats, time, out=None, man=None, ahead=42, along=0.80, D=4.15, h=0.86, z=0.92, fov=37, **k):
+    """past the hip of his man. With man: low in front of them, `ahead` degrees off his path on the free side, so the first step comes past the defender towards us.
+    With out (unit vector from him to the camera): beside him at hip height, room in front of him, the hall flies past"""
+    v = unit((S.avg(me, 'pelvis', time[-1][1], 0.4) - S.avg(me, 'pelvis', time[0][1], 0.4))[:2])
+    if man:
+        n = np.array([v[1], -v[0]])
+        mid = time[len(time) // 2][1]
+        n = n * (1 if np.dot(S.avg(me, 'pelvis', mid)[:2] - S.avg(man, 'pelvis', mid)[:2], n) >= 0 else -1)      # the free side: away from the defender
+        out, D, h, along, a = v * math.cos(math.radians(ahead)) + n * math.sin(math.radians(ahead)), 3.6, 0.42, 0.0, math.radians(ahead)
+    else:
+        out = np.asarray(out, float)
+        v = unit(v - out * np.dot(v, out))
 
     def cam(p, t):
         o = S.avg(me, 'pelvis', t, 0.6)
-        return np.array([*(o[:2] + out * (D - 0.3 * p) - v * along), 0.86]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), 0.92]), fov
+        if man:
+            m = mix(o, S.avg(man, 'pelvis', t, 0.6), 0.3)[:2]
+            return np.array([*(m + out * (D - 0.2 * p)), h]) + hand(p, 1.3, 4), np.array([*m, z]), fov
+        return np.array([*(o[:2] + out * (D - 0.3 * p) - v * along), h]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), z]), fov
     c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
-    s = Shot('drive', *beats, time, cam, on_body(S, me, 0.3, 0.2, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=100, rim=[1.6, 1.6]))],
-             'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.10, 0.12, 0.14, 0.14)}, **k)
+    s = Shot('drive', *beats, time, cam, on_body(S, me, 0.3, 0.2, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=100, rim=[1.7, 1.8], body=1.1))],
+             'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.08, 0.08, 0.12, 0.14)}, **k)
     s.stand = c[0]
     return s
 
@@ -413,12 +442,14 @@ def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, **k):
                 'the low man leaves his player: the second defender decides', [me], role='hero', allow=['angle', 'line'], **k)
 
 
-def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39, z=1.20, aim=-0.10, tilt=0.54, **k):
-    """low behind the shooter, rim in the picture; the light opens with the release. hit = beat of the release"""
-    o = S.at(me, 'pelvis', rel)
-    g = math.atan2(*(RIM[:2] - o[:2]))              # direction to the rim, clockwise from +y
+def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39, z=1.20, aim=-0.10, tilt=0.54, helper=None, **k):
+    """low behind the shooter, rim in the picture; the light opens with the release. hit = beat of the release. swing = degrees beside the line to the rim: 30 and more frees the ball
+    beside the head and shows the space between him and the next defender. helper: he comes out of the depth first, the focus goes from him to the shooter"""
+    o1 = S.at(me, 'pelvis', rel)
+    g = math.atan2(*(RIM[:2] - o1[:2]))             # direction to the rim, clockwise from +y
 
     def cam(p, t):
+        o = S.avg(me, 'pelvis', min(t, rel), 0.5) if helper else o1
         q, up = ease(p / 1.9), ease((t - rel + 0.40) / 0.42)
         w, d = g + math.radians(swing[0] + (swing[1] - swing[0]) * q), D[0] + (D[1] - D[0]) * q
         f, n = np.array([math.sin(w), math.cos(w)]), np.array([math.cos(w), -math.sin(w)])
@@ -426,7 +457,8 @@ def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39
     c = cam(1.0, rel)
     F = lambda **q: film(c, gold=-1, az=105, el=36, **q)   # noqa: E731
     body = on_body(S, me, 0.4, 0.2, 0.10, 0.8)
-    lens = lambda p, t: (mix(body(p, t)[0], S.at('ball', '', t), ease((t - rel - 0.06) / 0.30)), 0.10, 0.8)   # noqa: E731   (the focus leaves with the ball)
+    body0 = body if not helper else lambda p, t: (mix(S.avg(helper, 'pelvis', t, 0.4) + [0, 0, 0.35], body(p, t)[0], ease((p - 0.62) / 0.45)), 0.10, 0.8)
+    lens = lambda p, t: (mix(body0(p, t)[0], S.at('ball', '', t), ease((t - rel - 0.06) / 0.30)), 0.10, 0.8)   # noqa: E731   (the focus leaves with the ball)
     return Shot('jump shot', *beats, time, cam, lens,
                 [(beats[0], F(rim=[1.5, 1.7], hall=0.42)), (hit - 0.1, F(rim=[1.6, 1.8], hall=0.42)), (hit + 0.1, F(rim=[2.2, 2.2], hall=0.6, ev=0.25)), (hit + 1.1, F(rim=[1.6, 1.8], hall=0.5))],
                 'up before the second hand is there', [me], role='hero', allow=['angle', 'line', 'flight'], **k)
@@ -465,16 +497,15 @@ def story_duel(S, r):
     me, man, hp, rel = r['me'], r['man'], r['helper'], r['release']
     side = S.avg('ball', '', 0.3, 0.6)               # the camera stays on the side of the ball hand: ball in front of the body, attack from left to right
     b0 = S.bounce(0.6)                               # second bounce: the ball of shot 2
-    dr = drive(S, me, (24, 26), [(24, r['beat'] - 0.14), (26, r['help'] + 0.26)], (-1, 0))
     return [
         dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
         ball_and_feet(S, man, side, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
-        face(S, me, man, side, (12, 14), [(12, b0 + 0.24), (14, b0 + 0.47)], 'attacker', 'he has seen it'),
-        face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, drop=0.14, az=80, body=1.25),
-        turn(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.34), (24, r['beat'] - 0.12)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
-        dr,
-        help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.20), (28, r['help'] + 0.61)], dr.stand, text=[(25.75, 28.0, 'Now the help comes.')]),
-        jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, D=(4.75, 4.5), tilt=0.45, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
+        face(S, me, man, side, (12, 14), [(12, b0 + 0.24), (14, b0 + 0.47)], 'attacker', 'he has seen it', az=-75, el=30, body=0.9),
+        face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.82, off=0.98, fov=27, look_dx=0.02, z=1.54, drop=0.11, az=-100, el=35, body=1.3, rim=(0.4, 1.2)),
+        read(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.34), (24, r['beat'] - 0.12)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
+        drive(S, me, (24, 26), [(24, r['hip'] - 0.44), (24.8, r['hip'] - 0.12), (26, r['hip'] + 0.14)], man=man),
+        jumper(S, me, rel, (26, 32), [(26, r['help'] + 0.20), (28, r['help'] + 0.61), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, swing=(-38, -32), D=(4.4, 4.2), fov=44, z=0.92, aim=0.45, tilt=0.45, helper=hp,
+               sound=[('riser_2s', 30.5, -14)], text=[(25.75, 28.0, 'Now the help comes.'), (28.4, 31.4, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
         picture(S, me, rel, (33.5, 35.7), boards=6.2, sound=[('shutter_a', 33.5, -12)]),                                                 # a photograph is taken; MORE THAN A GAME stands behind him
     ]
@@ -554,7 +585,7 @@ def piece(S, style='cinematic3d', story=None):
     a = frame(shots[-1].b)
     specs.append({'anim': f'gev2/anim/{S.id}.anim.json', 'duration': (min(frame(end), 510) - a) / FPS, 'camera': [{'at': 0, 'rig': specs[-1]['camera'][0]['rig']}], 'still': 'navy'})
     cues = [{'t0': round(b0 * BEAT, 3), 't1': round(b1 * BEAT, 3), 'text': t} for s in shots for b0, b1, t in s.text]
-    layers = [{'type': 'subtitles', 'args': {'cues': cues}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.', 'cover': 0.22, 'pace': 1.5}}]
+    layers = [{'type': 'subtitles', 'args': {'cues': cues, 'y': TEXT}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.', 'cover': 0.22, 'pace': 1.5}}]
     return {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': specs, 'cuts': cuts, 'layers': layers, 'audio': [MUSIC, *sounds(shots)]}, shots
 
 
