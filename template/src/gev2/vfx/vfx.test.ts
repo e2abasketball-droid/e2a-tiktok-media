@@ -68,6 +68,9 @@ test('director: rules hold on five plays and every lesson', () => {
     for (let c = 0; c < d.duration; c += 1 / 30) assert.ok(countAt(d, c) <= max, `${tag}: ${countAt(d, c)} overlays at ${c.toFixed(2)}`);
     // words: 0.9 s fully readable
     for (const l of d.labels) assert.ok(l.clip![1] - l.clip![0] - (l.in ?? 0.3) - (l.out ?? 0.24) >= 0.899 || (l as any).beat.includes('decision'), `${tag}: "${l.text}" ${JSON.stringify(l.clip)}`);
+    // the ring of the man with the ball does not blink
+    const R = d.floor.filter((f) => f.painter === 'playerRing').sort((a, b) => a.clip![0] - b.clip![0]);
+    R.forEach((r, i) => { if (i && R[i - 1].args.id === r.args.id) assert.ok(r.clip![0] - R[i - 1].clip![1] > 0.3, `${tag}: ring of ${r.args.id} blinks at ${r.clip![0]}`); assert.ok(r.clip![1] - r.clip![0] > 0.45, `${tag}: ring for ${(r.clip![1] - r.clip![0]).toFixed(2)} s`); });
     for (const b of S.filter((q) => q.event)) {
       const e = intel.events.find((q) => q.id === b.event)!, a = playAt(d.time, b.clip[0]), z = playAt(d.time, b.clip[1]);
       assert.ok(a >= e.t0 - 0.01, `${tag}: ${b.id} shown ${(e.t0 - a).toFixed(2)} s before it is true`);
