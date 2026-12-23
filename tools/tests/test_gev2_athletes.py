@@ -118,6 +118,17 @@ class Headband(unittest.TestCase):
                 self.assertEqual(int(out.sum()), 0, f'{prof} {p["name"]}')
 
 
+class Numbers(unittest.TestCase):
+    def test_widest_number_fits_between_the_arm_holes(self):
+        import engine_shots
+        L = engine_shots.ts_const('kits.ts', 'LAYOUTS', '\n} satisfies')['a4']; trim = 0.0105          # half widths and the binding of the arm hole in u
+        for prof in PROFILES:
+            uv = [p for p in glb(prof)['prims'] if p['material'] == 'E2A_jersey'][0]['uv']
+            for (h, cy), fit, u0 in ((L['front'], L['fit'][0], 0.25), (L['back'], L['fit'][1], 0.75)):
+                for v in np.linspace(cy - h / L['m'] / 2, cy + h / L['m'] / 2, 9):
+                    q = (np.abs(uv[:, 1] - v) < 0.022) & (np.abs(uv[:, 0] - u0) < 0.249); self.assertGreater(np.abs(uv[q, 0] - u0).max() - trim, fit, f'{prof} u {u0} v {v:.2f}')
+
+
 class Shaders(unittest.TestCase):
     def test_every_character_and_finish_compiles(self):
         import tempfile
