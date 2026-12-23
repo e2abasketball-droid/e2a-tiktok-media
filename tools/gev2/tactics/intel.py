@@ -326,9 +326,14 @@ class I:
                     sc = 0.18 + 0.22 * clamp(max(m) / 1.0, 0, 1) + 0.45 * value + (0.15 if actual else 0.0)
                     after = None if y >= b - 2 else self.pass_options(min(b, y + STEP), h, r)
                     closer = after[2] if after else None
+                    thrown, how = None, 'over the top' if o[1] == 'overhead' else 'flat'
+                    if actual:                                              # the pass that is really thrown: its own ball path, not the best one
+                        c0 = SP.flight_clearance(S, nxt)
+                        thrown = {'style': nxt.get('style', 'chest'), 'clearance_m': round(c0[0], 2), 'closest': c0[1], 'after_s': round(c0[2], 2), 'ball_height_m': round(c0[3], 2)}
+                        how += f"; thrown as {'an' if thrown['style'][0] in 'aeiou' else 'a'} {thrown['style']} pass, {c0[0]:.1f} m from the reach of {c0[1]}" if c0[0] > 0.05 else f"; thrown as {'an' if thrown['style'][0] in 'aeiou' else 'a'} {thrown['style']} pass, right at the reach of {c0[1]}"
                     self.win.append(self.add('passing_window', x, y, [h, r], {'from': xy(S.P[h][y], 2), 'to': xy(S.P[r][y], 2), 'clearance_m': round(min(m), 2), 'best_clearance_m': round(max(m), 2),
-                                                                            'style': o[1], 'step': o[3], 'flight_s': round(T, 2), 'nearest_defender_m': round(dist, 2), 'arrival_s': round(arr, 2)},
-                                             sc, f"Window {h} to {r} is open ({'over the top' if o[1] == 'overhead' else 'flat'}, {min(m):.1f} m clear)" + (f', closed by {closer}' if closer else ''),
+                                                                            'style': o[1], 'step': o[3], 'flight_s': round(T, 2), 'nearest_defender_m': round(dist, 2), 'arrival_s': round(arr, 2), **({'thrown': thrown} if thrown else {})},
+                                             sc, f"Window {h} to {r} is open, {min(m):.1f} m clear {how}" + (f', closed by {closer}' if closer else ''),
                                              f'{h}>{r} OPEN', 'ball path (flat or over the top, stepping up to 0.45 m) against every defender: distance - arms at the height of the ball - ground covered after 0.25 s, positive at every sample', actual=bool(actual), closed_by=closer))
 
     def catches(self):

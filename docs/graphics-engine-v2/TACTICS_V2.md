@@ -110,7 +110,7 @@ it also works on old plays.
 |---|---|
 | `advantage` | the driver goes to the rim faster than 1.6 m/s and nobody is in front of him any more |
 | `open_lane` | nobody closer than 1.2 m to the straight line player-rim, at every sample |
-| `passing_window` | the ball (flat or over the top, 0.45 m side step) clears every defender: distance - arms at ball height - ground covered after 0.25 s. `actual` = the pass that is thrown; `closed_by` = who closes it |
+| `passing_window` | the ball (flat or over the top, 0.45 m side step) clears every defender: distance - arms at ball height - ground covered after 0.25 s. `actual` = the pass that is thrown, and `geometry.thrown` its real ball path; `closed_by` = who closes it |
 | `open_shooter`, `contested_catch` | at the catch: nearest defender and seconds until anybody can contest |
 | `closeout` | path, distance, how short at the catch, top speed |
 | `help_commit` (`kind: tag`), `switch`, `rotation` | who leaves whom for whom, path, how far from his man; late tags say so |
@@ -125,8 +125,9 @@ it also works on old plays.
 in `rejected`. The five benchmark plays have none.
 ```json
 {"type": "passing_window", "t0": 3.12, "t1": 3.64, "players": ["O1", "O2"], "actual": true, "closed_by": null, "score": 0.76,
- "geometry": {"from": [-2.8, 0.48], "to": [6.84, 2.73], "clearance_m": 0.21, "style": "overhead", "flight_s": 0.97, "nearest_defender_m": 4.32, "arrival_s": 1.43},
- "text": "Window O1 to O2 is open (over the top, 0.2 m clear)"}
+ "geometry": {"from": [-2.8, 0.48], "to": [6.84, 2.73], "clearance_m": 0.21, "style": "overhead", "flight_s": 0.97, "nearest_defender_m": 4.32, "arrival_s": 1.43,
+              "thrown": {"style": "chest", "clearance_m": -0.02, "closest": "X4", "after_s": 0.04, "ball_height_m": 1.51}},
+ "text": "Window O1 to O2 is open, 0.2 m clear over the top; thrown as a chest pass, right at the reach of X4"}
 ```
 
 ## 7. The five benchmark plays
@@ -135,7 +136,7 @@ in `rejected`. The five benchmark plays have none.
 |---|---|---|
 | `gev2-spain` 7.4 s | the drop big is not beaten, he is screened; the shooter's man cannot leave the pop | ball screen set 1.74, contact 2.32; X1 beaten 2.84; back screen set 2.74, hits X5 3.06; tag starts 3.55; lob 3.92, catch 4.51; finish 5.13 |
 | `gev2-hammer` 7.4 s | the baseline drive pulls the low man; his own man screens the last defender; skip to the corner | drive 1.11; beaten 2.00; X4 helps 2.20; screen set 3.10, contact 3.90; skip 3.66, catch 4.46; three 5.08 |
-| `gev2-zone23` 8.4 s | three attackers on one side pull wing, corner and gap defenders out; the middle is empty; the last man must guard two | wing 1.64; corner 2.84; gap 3.85; cut 3.51, feed 4.32, catch 4.90; dump-off 5.40; finish 6.35 |
+| `gev2-zone23` 8.4 s | three attackers on one side pull wing, corner and gap defenders out; the middle is empty; the last man must guard two | wing 1.64; corner 2.84; gap 3.85; cut 3.51, feed 4.33, catch 4.91; dump-off 5.41; finish 6.38 |
 | `gev2-iso` 7.0 s | attack the top foot, crossover, past the hip; the low man decides the finish | crossover 2.29; beaten 3.06; X4 helps 3.26; decision 3.46; pull-up 4.38 |
 | `gev2-rotation` 8.0 s | the low man helps, the next one splits, X-out; one more pass arrives before the last closeout | drive 1.24; beaten 2.14; X4 helps 2.39; kick 3.44, catch 4.14; extra pass 4.54, catch 4.94; three 5.56 |
 
@@ -144,17 +145,17 @@ Generic play gate `test-play.mts`: 82/82 checks for the five plays together. All
 
 | | spain | hammer | zone23 | iso | rotation |
 |---|---|---|---|---|---|
-| max speed (m/s) | 4.95 | 5.41 | 4.97 | 4.24 | 5.01 |
+| max speed (m/s) | 4.95 | 5.41 | 4.91 | 4.24 | 5.01 |
 | max acceleration (m/s2, limit 10.5 here, 22 in the gate) | 9.1 | 8.8 | 8.2 | 9.2 | 8.9 |
 | `lint_play` ERROR / WARN | 0 / 1 | 0 / 2 | 0 / 1 | 0 / 0 | 0 / 0 |
-| `states.py` ERROR | 0 | 0 | 2 (closeouts cut short by the next pass) | 0 | 0 |
-| smallest distance between two bodies (m) | 0.52 | 0.58 | 0.55 | 0.53 | 0.52 |
+| `states.py` ERROR | 0 | 0 | 3 (closeouts cut short by the next pass) | 0 | 0 |
+| smallest distance between two bodies (m) | 0.52 | 0.58 | 0.57 | 0.53 | 0.52 |
 | screens (feet set before contact, distance) | ball 0.58 s, 0.65 m; back 0.32 s, 0.64 m: LEGAL | hammer 0.80 s, 0.66 m: LEGAL | none | none | none |
 | reaction after the stimulus (s) | tag 0.25, closeout 0.19 | help 0.20, closeout 0.19 | at rest, first step 0.21-0.27 after a pass | help 0.20 | help 0.25, X-out 0.25, closeout 0.17 |
-| spacing warnings | two in the lane 4.0 | ball 0.02 m inside X4's reach at the release | dump-off 0.06 m inside X3's reach; two in the lane 5.7; O1-O4 1.8 m at 6.0-6.3 | none | none |
+| spacing warnings | two in the lane 4.0 | ball 0.02 m inside X4's reach at the release | dump-off 0.07 m inside X3's reach; two in the lane 5.7; O1-O4 1.9 m at 6.0-6.3 | none | none |
 | advantage (intel) | 2.84 | 1.96 | overload 2.80 | 3.02 | 2.10 |
-| defender at the catch / at the release of the shot (m) | 1.7 / 0.7 | 4.0 / 2.15 | 2.0 / 1.0 | - / 0.8 | 3.0 / 1.3 |
-| intel events / rejected | 17 / 0 | 20 / 0 | 38 / 0 | 10 / 0 | 23 / 0 |
+| defender at the catch / at the release of the shot (m) | 1.7 / 0.7 | 4.0 / 2.15 | 1.8 / 1.0 | - / 0.8 | 3.0 / 1.3 |
+| intel events / rejected | 17 / 0 | 20 / 0 | 37 / 0 | 10 / 0 | 23 / 0 |
 
 `tools/iq_play_validate.py` was not run: it only accepts the owner's IQ02 canonical file. Its idea (canonical facts, tolerance, PASS/FAIL) is what
 `expect` does here.
@@ -178,7 +179,8 @@ These numbers compare movement and legality, not video quality; the old plays we
 2. `gev2-spain`: X3 tags late and the finish is contested at 0.7 m; at that moment the weak corner is the most open man.
 3. `gev2-zone23`: O2 has 2.9 m on the wing and O3 2.4 m in the corner: both could shoot. The zone spot for the ball in the gap (mid-post) is
    mine, not from the coach table. The finish is made with the last man 1 m away.
-4. `gev2-hammer`: the skip leaves the hands with X4 at arm's length; right for a late read, tight as a model for young players.
+4. `gev2-hammer`: the skip leaves the hands with X4 at arm's length; right for a late read, tight as a model for young players. The ball
+   goes under the backboard (highest point 2.14 m, board 2.90 m).
 5. `gev2-rotation`: X3 leaves the lane to split from 2.4 s, one second before the pass. Too early?
 6. FIBA wording (screens) not live-verified.
 
@@ -191,6 +193,8 @@ These numbers compare movement and legality, not video quality; the old plays we
 - Mismatch uses the position numbers, there are no body sizes. Free space, races and contests use one speed model for everybody.
 - `states.py` sees a closeout that ends at more than 1.6 m/s when the ball leaves before the defender arrives (zone, X-out). The path is a normal
   deceleration; the label ends early.
+- The V3.3 body turns with steps; a cutter who catches with the passer behind him can throw the ball round his body in one or two frames (the first
+  version of the zone cut did: 21.8 m/s at 60 fps, now 12.7). It changes with 0.2 m of path, so measure the ball speed of the bake for every new cut.
 - Catch-and-pass under about 0.35 s, or an overhead pass out of a crowd, makes the ball jump in the hands (gate: ball speed). Keep 0.4 s.
 
 ## 10. Next
