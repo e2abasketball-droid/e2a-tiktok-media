@@ -17,11 +17,11 @@ engine side in `template/src/gev2/Athlete.tsx`, `cast.ts` (who plays), `hands.ts
 
 | Profile | Height | Shoulder joints | Arm (shoulder-wrist) | LOD0 triangles / MB | LOD1 triangles / MB |
 |---|---|---|---|---|---|
-| `base` | 1.88 m | 0.44 m | 0.56 m | 28,123 / 1.65 | 6,899 / 0.50 |
-| `escolta` | 1.96 m | 0.47 m | 0.59 m | 27,156 / 1.63 | 6,854 / 0.51 |
-| `alero` | 2.02 m | 0.49 m | 0.61 m | 25,239 / 1.45 | 6,134 / 0.44 |
-| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 25,239 / 1.45 | 6,134 / 0.44 |
-| `pivot` | 2.13 m | 0.55 m | 0.64 m | 27,522 / 1.66 | 7,082 / 0.53 |
+| `base` | 1.88 m | 0.44 m | 0.56 m | 28,243 / 1.66 | 6,919 / 0.50 |
+| `escolta` | 1.96 m | 0.47 m | 0.59 m | 27,276 / 1.64 | 6,874 / 0.51 |
+| `alero` | 2.02 m | 0.49 m | 0.61 m | 25,359 / 1.46 | 6,154 / 0.44 |
+| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 25,359 / 1.45 | 6,154 / 0.44 |
+| `pivot` | 2.13 m | 0.55 m | 0.64 m | 27,642 / 1.66 | 7,102 / 0.53 |
 
 Textures: 7.8 MB in total for twelve characters, six clean tones and four kits. The engine loads only the skins of the players in the shot.
 
@@ -139,6 +139,7 @@ What was repaired after five players were looked at in full-size close-ups of re
 | arms of the glasses went through the temple | every point is laid on the widest temple of all five faces | `a4parts.py` |
 | sock = painted tube, stood on the calf | folds above the shoe, cuff line, contact shadow on the calf | `Athlete.tsx`: `fabricMaterial(piece: 'sock')`, `skinMaterial` |
 | arm and knee sleeves without an end | stitched hem | `Athlete.tsx`: `fabricMaterial(piece: 'sleeve')` |
+| hem of the shorts broken into steps at every fold (the cloth came through its own trim) | trim cut out of the cloth's own triangles and lifted 2 mm: it follows every fold | `a4parts.py: hem_band()` |
 | light edge between light and shadow on skin too red (clay) | less saturated terminator | `Athlete.tsx`: `skinMaterial` |
 
 Cost: skin and jersey shader unchanged within the noise of the measurement (`glsl_cost.py 5c0d912`: skin 72 and 72 ns per pixel, cloth 72 and 72; from close 66 and 66).
@@ -212,7 +213,7 @@ Render cost against the first build (limit: +5 %):
 |---|---|---|
 | Skin, processor time per shaded pixel (`glsl_cost.py e3ebf24~1`) | 90 ns | 71 ns (-22 %, no second glossy coat) |
 | Jersey and shorts, per shaded pixel | 71 ns | 71 ns (+1 %; +1.3 and +2.6 % from close in two runs, with the knit) |
-| Triangles per player, LOD0 (all bodies) | 22.6 to 25.5 thousand | 25.2 to 28.1 thousand (+10 to 12 %; 1,344 of them are the new shoes) |
+| Triangles per player, LOD0 (all bodies) | 22.6 to 25.5 thousand | 25.4 to 28.2 thousand (+11 to 12 %; 1,344 of them are the new shoes, 120 the hem of the shorts) |
 | Whole frame, ten players, 1080 x 1920, `PRODUCTION`, tactical view, `"profile": true`, best of 3 frames | 3.2 s | 2.0 and 2.1 s |
 
 The last line was taken with both bundles in turn (now, first, now) while seven jobs shared the machine: read it as "not slower", not as a gain.

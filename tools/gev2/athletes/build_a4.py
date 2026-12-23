@@ -337,8 +337,8 @@ def build_topology(ref):
     # the crotch looks down between the legs, its rays miss the shorts: always hidden
     deep |= (np.abs(Vb[:, 0]) < 0.075) & (Vb[:, 2] > float(D["Z_HEM"]) + 0.23) & (Vb[:, 2] < float(D['Z_W'])) & ~np.isin(reg[:NBODY], [4, 5, 6])
     sj = np.where(covJ, d1, -d1); ss_ = np.where(covS & ~covJ, d2, -1.0)
-    flat_ = np.isin(reg[:NBODY], [0, 5, 6]) | ((reg[:NBODY] == 4) & ~covJ & (d1 > 0.004))
-    t.shrink = np.where(flat_, 0.0, np.maximum(0.0085 * smo((sj + 0.005) / 0.017), 0.006 * smo((ss_ - 0.004) / 0.02) + 0.009 * smo((ss_ - 0.07) / 0.06)))     # the skin gives way under the piping; deep in the leg opening it is only there to be seen from below
+    flat_ = np.isin(reg[:NBODY], [0, 5, 6]) | ((reg[:NBODY] == 4) & ~covJ & (d1 > 0.012))
+    t.shrink = np.where(flat_, 0.0, np.maximum(0.0085 * smo((sj + 0.012) / 0.024), 0.006 * smo((ss_ - 0.004) / 0.02) + 0.009 * smo((ss_ - 0.07) / 0.06)))     # the skin gives way under the piping; deep in the leg opening it is only there to be seen from below
     fl = np.zeros(len(F), bool)
     isl = uv_islands(FU, UV)
     fl |= np.isin(isl, [i for i in np.unique(isl) if is_inner(F[isl == i], FU[isl == i], UV)])
@@ -485,7 +485,7 @@ def build_profile(prof, t, ref, lods=('0', '1')):
         sd = (((Pw[m][:, None] - Ps[top][i]) * n[:, None]).sum(2) * q).sum(1)
         Pw[m] -= n * (np.maximum(0, sd + 0.005) * w[m])[:, None]
     J0, S0 = jersey_base('0'), shorts_base('0'); tuck_in(J0, S0)
-    sj = np.where(t.covJ, t.dJ, -t.dJ); kj = np.where(np.isin(reg, [0, 5, 6]), 0.0, smo((sj + 0.030) / 0.040)); kj[t.covS & ~t.covJ] = 0; kj = kj * (1 - smo((W0[:, BI['upperarm.L']] + W0[:, BI['upperarm.R']] - 0.45) / 0.35)); ks = np.where(t.covS & ~t.covJ, smo((t.dS - 0.004) / 0.05), 0.0)
+    sj = np.where(t.covJ, t.dJ, -t.dJ); kj = np.where(np.isin(reg, [0, 5, 6]), 0.0, smo((sj + 0.042) / 0.040)); kj[t.covS & ~t.covJ] = 0; kj = kj * (1 - smo((W0[:, BI['upperarm.L']] + W0[:, BI['upperarm.R']] - 0.45) / 0.35)); ks = np.where(t.covS & ~t.covJ, smo((t.dS - 0.004) / 0.05), 0.0)
     bj, bs = knn_bind(ref.V[:NBODY], J0[1][J0[2]], np.arange(len(J0[2])), 6, 0.016), knn_bind(ref.V[:NBODY], S0[4], np.arange(len(S0[2])), 5, 0.012)
     W = W0 * (1 - kj - ks)[:, None] + kj[:, None] * (bj @ J0[5]) + ks[:, None] * (bs @ S0[6])
     W /= W.sum(1, keepdims=True)

@@ -123,6 +123,50 @@ class Shoes(unittest.TestCase):
                     self.assertGreater((w[s & ok] < 0).mean(), 0.97, f'{prof}{kind}')
 
 
+def above(Q, P, T, N, reach=0.02, k=12):
+    """height of the points Q over the surface (P, T; N = vertex normals) where they lie over the inside of a triangle, else nan"""
+    from scipy.spatial import cKDTree
+    k = min(k, len(T)); i = cKDTree(P[T].mean(1)).query(Q, k=k)[1]; a, b, c = (P[T[i, j]] for j in range(3)); e0, e1, v = b - a, c - a, Q[:, None] - a
+    n = np.cross(e0, e1); n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12); n *= np.sign((n * N[T[i, 0]]).sum(-1))[..., None]
+    d = lambda x, y: (x * y).sum(-1)
+    den = np.maximum(d(e0, e0) * d(e1, e1) - d(e0, e1) ** 2, 1e-18); w1 = (d(e1, e1) * d(v, e0) - d(e0, e1) * d(v, e1)) / den; w2 = (d(e0, e0) * d(v, e1) - d(e0, e1) * d(v, e0)) / den
+    h = d(v, n); return np.where((w1 > 0) & (w2 > 0) & (w1 + w2 < 1) & (np.abs(h) < reach), h, np.nan)
+
+
+class Edges(unittest.TestCase):
+    """edges of the kit in close shots: folds through the hem, the shoulder through the strap"""
+
+    def test_the_cloth_never_comes_through_the_hem_trim(self):
+        for prof in PROFILES:
+            for kind in ('', '_lod1'):
+                g = glb(prof, kind); c, t = prim(g, 'E2A_Shorts'), prim(g, 'E2A_ShortsTrim'); P, T, v = c['pos'], c['tris'], c['uv'][:, 1]
+                e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); hem = np.abs(v - 1) < 1e-4; e = e[hem[e[:, 0]] != hem[e[:, 1]]]
+                k = np.percentile(np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1) / np.abs(v[e[:, 0]] - v[e[:, 1]]), 10); s = (1 - v) * k
+                rng = np.random.default_rng(1); F = T[s[T].min(1) < 0.017]; F = np.repeat(F, 12, 0); w = rng.dirichlet((1, 1, 1), len(F)); m = (w * s[F]).sum(1)
+                q = (P[F] * w[..., None]).sum(1)[(m > 0.001) & (m < 0.0165)]
+                nose = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); out = np.zeros_like(P); [np.add.at(out, T[:, j], nose) for j in range(3)]      # noqa: outward normals of the cloth
+                out *= np.sign((out * c['nor']).sum(1))[:, None]; tn = t['nor']; Tt = t['tris']; near = c['nor'][np.argmin(np.linalg.norm(P[None, ::4] - t['pos'][Tt].mean(1)[:, None], axis=2), 1) * 4]
+                Tt = Tt[(tn[Tt].mean(1) * near).sum(1) > 0.3]                          # only the outside of the trim
+                h = above(q, t['pos'], Tt, tn, 0.006); bad = np.nanmax(np.where(np.isnan(h), -1, h), 1) > 0.0004; seen = ~np.isnan(h).all(1)
+                self.assertGreater(seen.mean(), 0.9, f'{prof}{kind}: the trim does not cover the hem'); self.assertLess(bad.mean(), 0.01, f'{prof}{kind}: cloth through the trim')
+
+    @unittest.skipUnless(os.path.exists('/tmp/gev2/anim/gev2-iso.anim.json'), 'baked plays are not in the repository')
+    def test_the_shoulder_stays_under_the_strap(self):
+        """ten players of a play: skin near the arm hole more than 3 mm over the jersey in less than 8 % of the pictures (first build: 59 %)"""
+        from scipy.spatial import cKDTree
+        sys.path[:0] = [os.path.join(ROOT, 'tools', 'gev2', 'cycles')]
+        from a4pose import AN, Body
+        prof = dict(O1='base', O2='escolta', O3='alero', O4='ala-pivot', O5='pivot'); high = []
+        for play in ('gev2-iso', 'gev2-spain'):
+            an = AN.Anim.load(f'/tmp/gev2/anim/{play}.anim.json')
+            for pid in an.players:
+                pr = prof['O' + pid[1]]; B = Body(pid, dict(glb=f'gev2/athletes/a4_{pr}.glb', rig=f'gev2/athletes/a4-{pr}.rig.json', ownHair=False, extras=[], sc=GAME_SC[pr]), an); rest = {p['name']: p for p in B.parts}
+                tr = rest['E2A_JerseyTrim']['pos']; zone = np.where(cKDTree(tr[np.abs(tr[:, 0]) > 0.105]).query(rest['E2A_Body']['pos'])[0] < 0.03)[0]
+                for t in np.linspace(0.3, an.n / an.fps - 0.4, 5):
+                    G = {p['name']: q for p, q in zip(B.parts, B.pose(t))}; h = above(G['E2A_Body'][0][zone], G['E2A_Jersey'][0], rest['E2A_Jersey']['tris'], G['E2A_Jersey'][1], 0.03, 10); high.append(np.nanmax(np.where(np.isnan(h), -1, h)) > 0.003)
+        self.assertGreaterEqual(len(high), 80); self.assertLess(np.mean(high), 0.08)
+
+
 class Headband(unittest.TestCase):
     def test_no_hair_comes_through(self):
         for prof in PROFILES:
