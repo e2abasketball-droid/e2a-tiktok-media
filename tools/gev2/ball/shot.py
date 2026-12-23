@@ -149,9 +149,10 @@ def _hit(p, v, q, rad, e, keep=0.72):
     return p, vt * keep - e * vn * n, True
 
 
-def free_ball(P, v, t0, t1, bodies=None, fps=60, net=None, hz=480, omega=None):
+def free_ball(P, v, t0, t1, bodies=None, fps=60, net=None, hz=480, omega=None, centre=1.0):
     """simulates a loose ball from (P, v) at t0 to t1 against floor, board, ring, net and bodies. bodies: list of
     (name, a (n,3), b (n,3), radius) capsules sampled at fps. net: None, or 'make' when the ball is dropping through the ring.
+    centre: how much the cords stop the sideways speed (1 = a swish falls straight down, less for a ball that was thrown down).
     Returns (times, positions, velocities, contacts [(t, kind, speed)])"""
     dt = 1.0 / hz
     N = int(np.ceil((t1 - t0) * hz)) + 1
@@ -175,7 +176,7 @@ def free_ball(P, v, t0, t1, bodies=None, fps=60, net=None, hz=480, omega=None):
             else:
                 # the cords slow the ball and centre it (critically damped: no kick back): 0.45 m of net take a swish from ~5.5 m/s to ~3.5 m/s
                 brake = 3.4 * max(0.0, -v[2] - 2.0) * (1.0 if depth > 0.05 else 0.3)
-                v = v + (-d * 900 - v * [1, 1, 0] * 66.0) * dt * min(1.0, max(0.0, depth + 0.06) / 0.12) + UP * (brake - G) * dt
+                v = v + (-d * 900 * centre - v * [1, 1, 0] * 66.0 * centre) * dt * min(1.0, max(0.0, depth + 0.06) / 0.12) + UP * (brake - G) * dt
                 p = p + v * dt
                 continue
         if rest:

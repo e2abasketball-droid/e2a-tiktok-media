@@ -24,6 +24,15 @@ def rest_radius(s):
 def rim_shake(t, events):
     x = y = z = 0.0
     for e in events:
+        if e['k'] == 'hang':            # hands on the ring from t to t1: its front goes down by v metres, then rings out
+            t1, d, w = e.get('t1', e['t']), e.get('v', 0.03), t - e['t']
+
+            def load(x):
+                s = clamp(x / 0.1, 0, 1)
+                return d * s * s * (3 - 2 * s) * (1 + 0.3 * math.exp(-7 * x) * math.sin(TAU * 4.5 * x))
+            if w > 0 and t < t1 + 1.2:
+                z -= load(w) if t <= t1 else load(t1 - e['t']) * math.exp(-6 * (t - t1)) * math.cos(TAU * 5.5 * (t - t1))
+            continue
         if e['k'] not in ('rim', 'board'):
             continue
         u = t - e['t']

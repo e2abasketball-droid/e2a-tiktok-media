@@ -285,6 +285,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 qc = BH.pass_follow(rig, qc, hips, q.sc, f0, np.concatenate([to.root, np.full((n, 1), 1.4)], 1), style in ('overhead', 'lob', 'skip'))
             if kind in ('shot', 'layup') and f0 < n - 8:
                 side = 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L'
+                if kind == 'layup':
+                    qc, ball = BH.lay_hand(rig, qc, hips, q.sc, ball, side, f0, np.array([0, 1.575, 3.05]))
                 qc = BH.follow_through(rig, qc, hips, q.sc, kind, f0 + 1, np.array([0, 1.575, 3.05]), side)
         qc = soften_arms(qc, np.stack(WI, 1))
         q.wa = wa

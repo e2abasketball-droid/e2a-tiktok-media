@@ -6,7 +6,7 @@
 grip   fingers round the ball: hold, gather and catch 1.0; dribbling hand 0.75 on the ball, 0.5 while it waits for it
 open   flat hand: contest 1, defence 0.8, hands ready for a pass, guard arm and guide hand 0.6, both hands after a pass
 flick  shooting hand after the release, half a second
-fist   screener 0.8, sprint up to 0.7
+fist   screener 0.8, sprint up to 0.7, hands on the ring after a two-hand dunk 0.75
 Weights of one hand add up to 1 at most and change over about 0.1 s.
 """
 import argparse
@@ -95,6 +95,12 @@ def hand_weights(A, play):
             if e['type'] == 'pass' and e['from'] == pid:
                 for s in 'LR':
                     put(s, bump(n, f0 + 1, f0 + 22, 2, 14), open=1.0)
+            elif e.get('dunk') and e.get('hands') == 2 and e['player'] == pid:      # two-hand dunk: off the ball onto the ring, then open for the landing
+                h = next((x for x in (((A.extra or {}).get('ball') or {}).get('events') or []) if x['k'] == 'hang'), None)
+                if h:
+                    for s in 'LR':
+                        put(s, bump(n, h['t'] * FPS, h['t1'] * FPS - 2, 3, 7), fist=0.75)
+                        put(s, bump(n, h['t1'] * FPS + 8, h['t1'] * FPS + 40, 6, 20), open=0.5)
             elif e['type'] in ('shot', 'layup') and e['player'] == pid and f0 < n - 4:
                 i = min(n - 1, f0 + 12)
                 right = J['wrR'][i, 2] >= J['wrL'][i, 2]
