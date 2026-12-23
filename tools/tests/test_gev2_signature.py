@@ -2,6 +2,7 @@
 """The signature recipe (tools/gev2/pieces/signature.py) on every GEV2 play that has an intelligence file: structure, beats, words. No render, no camera solver.
   python3 -m unittest tools/tests/test_gev2_signature.py"""
 import json
+import math
 import pathlib
 import re
 import subprocess
@@ -11,7 +12,7 @@ import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'gev2/pieces'))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))      # tools/: `common` and `states` by their full names, the Lab has them too
 from gev2.pieces.common import PLAYS, Play, R  # noqa: E402
-from signature import BEAT, FPS, PIECE, SWEEP, build, row_of  # noqa: E402
+from signature import BEAT, FPS, PIECE, SWEEP, build, row_of, word_behind  # noqa: E402
 
 IDS = [i for i in sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json')) if Play(i).read()]      # the recipe needs a read
 
@@ -88,6 +89,21 @@ class Recipe(unittest.TestCase):
                 self.assertAlmostEqual(got, real, 2)
         p.ball = None
         self.assertEqual(p.real_arc(f), {})
+
+    def test_nobody_stands_inside_a_letter(self):
+        """the word faces the cover camera: seen from the side its end reaches the corner, so it moves behind the man who waits there; seen from the front it stays behind the baseline"""
+        p = Play('gev2-spain')
+        cut = lambda yaw: {'shots': [{'time': [[0, 0.05], [2, 1.54]], 'fx': [{'fx': 'worldType', 'args': {'at': [0, -2.78], 'fitAt': 1.0}}],
+                                      'camera': [{'at': t, 'rig': {'target': [0.17, 8.86, 0.52], 'dist': d, 'pitch': 80, 'yaw': yaw, 'fov': 38}} for t, d in ((0, 5.14), (2, 4.82))]}]}
+        E = cut(31)
+        self.assertAlmostEqual(word_behind(E, p), 1.0, delta=0.01)
+        at = E['shots'][0]['fx'][0]['args']['at']
+        self.assertGreater(-2.78 - at[1], 0.5)
+        self.assertAlmostEqual(word_behind(E, p), 1.0, delta=0.02)                       # once more changes nothing
+        self.assertLess(math.dist(at, E['shots'][0]['fx'][0]['args']['at']), 0.03)
+        front = cut(0)
+        self.assertGreater(word_behind(front, p), 1.0)
+        self.assertEqual(front['shots'][0]['fx'][0]['args']['at'], [0, -2.78])
 
     def test_words(self):
         for pid, E, p in self.each():

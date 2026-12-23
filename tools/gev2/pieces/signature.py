@@ -88,6 +88,27 @@ def over_heads(word):
     return round(1.87 - 4.6 / wide / 3, 2)
 
 
+def word_behind(E, p, gap=1.0):
+    """the word of the hall faces the cover camera, so one end of it reaches into the court, where a man in the corner would stand inside a letter: the word moves away from the camera until it
+    stands `gap` metres behind everybody who can meet it. Its size in the picture stays the same (`fit`)"""
+    s = E['shots'][0]
+    w = next(x['args'] for x in s['fx'] if x['fx'] == 'worldType')
+    k1 = next((k for k in s['camera'] if k['at'] >= w['fitAt']), s['camera'][-1])
+    k0 = [k for k in s['camera'] if k['at'] <= w['fitAt']][-1]
+    f = (w['fitAt'] - k0['at']) / max(1e-6, k1['at'] - k0['at'])
+    r = {n: k0['rig'][n] + (k1['rig'][n] - k0['rig'][n]) * f for n in ('dist', 'pitch', 'yaw', 'fov')}
+    aim, yaw, flat = [u + (v - u) * f for u, v in zip(k0['rig']['target'], k1['rig']['target'])], math.radians(r['yaw']), r['dist'] * math.sin(math.radians(r['pitch']))
+    view = (math.sin(yaw), -math.cos(yaw))
+    eye = (aim[0] - flat * view[0], aim[1] - flat * view[1])
+    deep = lambda q: (q[0] - eye[0]) * view[0] + (q[1] - eye[1]) * view[1]
+    side = lambda q: abs((q[0] - eye[0]) * view[1] - (q[1] - eye[1]) * view[0]) / max(0.1, deep(q)) / (math.tan(math.radians(r['fov'] / 2)) * 9 / 16)      # 1 = edge of the picture
+    t0, t1, wall = s['time'][0][1], s['time'][-1][1], deep(w['at'])
+    met = [deep(q) for i in range(9) for q in (p.at(x, t0 + (t1 - t0) * i / 8) for x in p.raw['tracks']) if deep(q) > 0 and side(q) < 1]
+    back = max(0.0, max(met, default=0.0) + gap - wall)
+    w['at'] = [round(w['at'][0] + back * view[0], 2), round(w['at'][1] + back * view[1], 2)]
+    return round(wall + back - max(met, default=0.0), 2)
+
+
 def tree(p, d, options, ps):
     """arguments of the decision tree for the option he takes: its ring lies where the ball is caught, its arc is the way the ball really flies. Same order as `optionsOf` in vfx/catalogue.ts: the
     one he takes comes last"""
@@ -211,6 +232,9 @@ if __name__ == '__main__':
     o = q.parse_args()
     piece, play = build(o.play)
     out = write(piece, pathlib.Path(o.out) / f'signature-{o.play}.json')
+    piece = json.loads(out.read_text())
+    print(f'the word stands {word_behind(piece, play)} m behind the farthest player')
+    out.write_text(json.dumps(piece))
     print(node('check', out).rstrip())
     if o.figures:
         print(node('previs', out, out.with_suffix('.fig.jpg'), o.figures, 9))
