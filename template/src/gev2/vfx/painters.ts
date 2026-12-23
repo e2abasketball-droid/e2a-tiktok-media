@@ -259,9 +259,10 @@ registerPainter('advantagePulse', (g, c, a) => {
   mark(g, c, a.d, 'beaten', on);
   mark(g, c, a.a, 'handler', on);
 });
-/** {id, side?, size?}: ring that empties with the time until the nearest defender can contest (live), and the seconds */
+/** {id, side?, size?, plus?, t?}: ring that empties with the time until the nearest defender can contest (live), and the seconds; plus = what a screen in
+ *  his way still costs him at `t` */
 registerPainter('contestClock', (g, c, a) => {
-  const p = c.foot(a.id), q = contest(p, others(c, 'X')), s = Math.min(a.max ?? 1.2, q.s), color = col(c, a, 'attack'), on = easeOut(c.since / D), r = 0.66, a0 = Math.PI / 2 + ((c.yaw * Math.PI) / 180), f = s / (a.max ?? 1.2);
+  const p = c.foot(a.id), q = contest(p, others(c, 'X')), s = Math.min(a.max ?? 1.2, q.s + (a.plus ? a.plus * (1 - clamp((c.t - c.mark(a.t)) / a.plus)) : 0)), color = col(c, a, 'attack'), on = easeOut(c.since / D), r = 0.66, a0 = Math.PI / 2 + ((c.yaw * Math.PI) / 180), f = s / (a.max ?? 1.2);
   pool(g, p[0], p[1], 1.35, color, 0.45);
   beam(g, arc(p[0], p[1], r), {color: c.pal.space, w: 0.02, a: 0.5, glow: 0.4}, c.ink);
   if (f > 0.02) beam(g, arc(p[0], p[1], r, a0, a0 + Math.PI * 2 * f * on), {color, w: 0.1}, c.ink);

@@ -7,7 +7,7 @@ import type {Intel, IntelEvent, IntelType} from '../intel';
 import type {CalmItem} from './calm';
 import type {LabelItem} from './labels';
 import type {V2} from './geom.ts';
-import {HOOP, TIMING} from './geom.ts';
+import {contest, HOOP, TIMING} from './geom.ts';
 
 export type Items = {floor: FloorItem[]; fx: FxItem[]; labels: LabelItem[]; calm: CalmItem[]};
 export type Build = {clip: [number, number]; play: Play; intel: Intel; /** false = no words */ words?: boolean; /** time stands still while it is shown */ frozen?: boolean};
@@ -51,13 +51,27 @@ export const optionsOf = (e: IntelEvent, at: (id: string) => V2 | null, max = 3)
   const seen = new Set<string>(), out = options.filter((o, i) => { const k = String(o.to); if (i === options.length - 1) return true; if (seen.has(k) || (k === 'rim' && options[options.length - 1].to === 'rim')) return false; seen.add(k); return true; });
   return {options: out, taken: out.length - 1};
 };
-const posAt = (o: Build, t: number) => (id: string): V2 | null => { const k = ((o.play as any).tracks?.[id] ?? []) as any[]; if (!k.length) return null; let i = 0; const T = (q: any) => (Array.isArray(q) ? q[0] : q.t), P = (q: any): V2 => (Array.isArray(q) ? [q[1], q[2]] : [q.x ?? q.p?.[0], q.y ?? q.p?.[1]]); while (i < k.length - 1 && T(k[i + 1]) <= t) i++; return P(k[i]); };
+const posAt = (o: Build, t: number) => (id: string): V2 | null => {
+  const k = ((o.play as any).tracks?.[id] ?? []) as number[][];
+  if (!k.length) return null;
+  let i = 0;
+  while (i < k.length - 2 && k[i + 1][0] <= t) i++;
+  const b = k[Math.min(i + 1, k.length - 1)], u = b[0] > k[i][0] ? Math.max(0, Math.min(1, (t - k[i][0]) / (b[0] - k[i][0]))) : 0;
+  return [k[i][1] + (b[1] - k[i][1]) * u, k[i][2] + (b[2] - k[i][2]) * u];
+};
 /** quiet side of a player for a number on the floor: 0 = toward the camera, 90 / -90 = right / left of the picture (yaw 0), farthest from everybody else */
 export const quietSide = (o: Build, id: string, t0: number, t1: number): number => {
   const T = [t0, (t0 + t1) / 2, t1], all = Object.keys((o.play as any).tracks).filter((k) => k !== id);
   let best = 0, m = -1;
   for (const [deg, x, y] of [[0, 0, 1.2], [90, -1.25, 0.25], [-90, 1.25, 0.25]]) { const d = Math.min(...T.map((t) => { const p = posAt(o, t)(id)!; return Math.min(...all.map((k) => { const q = posAt(o, t)(k)!; return Math.hypot(q[0] - p[0] - x, q[1] - p[1] - y); })); })) + (deg ? 0 : 0.15); if (d > m) { m = d; best = deg; } }
   return best;
+};
+/** what a set screen in the way adds to the time of the nearest defender (the intelligence counts it, the live measure of the painter does not) */
+export const heldUp = (o: Build, e: IntelEvent): number => {
+  if (e.geometry.arrival_s === undefined) return 0;
+  const p = posAt(o, e.t0)(e.players[0])!, X = Object.keys((o.play as any).tracks).filter((k) => k[0] === 'X').map((id) => { const a = posAt(o, e.t0 - 0.03)(id)!, b = posAt(o, e.t0 + 0.03)(id)!; return {id, p: posAt(o, e.t0)(id)!, v: [(b[0] - a[0]) / 0.06, (b[1] - a[1]) / 0.06] as V2}; });
+  const d = e.geometry.arrival_s - contest(p, X).s;
+  return d > 0.06 ? Math.round(d * 100) / 100 : 0;
 };
 /** where an event of the breakdown happened */
 export const placeOf = (e: IntelEvent): V2 | null => { const g = e.geometry; return g.point ?? (e.type === 'help_commit' || e.type === 'rotation' || e.type === 'closeout' ? g.to : null) ?? g.defender ?? g.ball ?? g.at ?? (g.attackers ? (Object.values(g.attackers)[0] as V2) : null); };
@@ -102,7 +116,7 @@ export const EFFECTS: Effect[] = [
   {name: 'advantagePulse', purpose: 'the first defender is beaten: the wedge between him and the line to the rim', when: 'the moment he is past the hip', params: 'a, d', role: 'attack', from: ['advantage'], draw: 0.36, min: 0.7, cast: all,
     build: (e, o) => ({floor: [F('advantagePulse', {a: e.players[0], d: e.players[1]}, o.clip)], labels: W(o, 'BEATEN', e.players[1], 'defence')})},
   {name: 'openShooter', purpose: 'he is open, and for how long', when: 'at the catch', params: 'id', role: 'attack', from: ['open_shooter', 'contested_catch'], draw: 0.36, min: 0.7, cast: (e) => [e.players[0]],
-    build: (e, o) => ({floor: [F('contestClock', {id: e.players[0], side: quietSide(o, e.players[0], e.t0, e.t0 + 0.5)}, o.clip)], fx: [X('column', {on: e.players[0]}, o.clip)], labels: W(o, e.state === 'tight' ? 'NOW' : 'OPEN', e.players[0])})},
+    build: (e, o) => ({floor: [F('contestClock', {id: e.players[0], side: quietSide(o, e.players[0], e.t0, e.t0 + 0.5), plus: heldUp(o, e), t: e.t0}, o.clip)], fx: [X('column', {on: e.players[0]}, o.clip)], labels: W(o, e.state === 'tight' ? 'NOW' : 'OPEN', e.players[0])})},
   {name: 'freeSpace', purpose: 'floor an attacker reaches before any defender', when: 'after a help, on the weak side', params: 'id, frames', role: 'space', from: ['free_space'], draw: 0.45, min: 0.9, cast: (e) => [e.players[0]],
     build: (e, o) => ({floor: [F('freeSpace', {id: e.players[0], frames: e.geometry.frames}, o.clip)], labels: W(o, 'SPACE', e.players[0], 'space')})},
   {name: 'superiority', purpose: 'more attackers than defenders: who is nobody\'s man', when: '2 v 1 at the rim, overload of a zone, 3 v 2 behind the help', params: 'att, def', role: 'attack', from: ['superiority', 'weak_side_focus'], draw: 0.45, min: 0.9, cast: all,

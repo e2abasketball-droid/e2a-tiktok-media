@@ -111,7 +111,7 @@ test('decision: two or three real options, the chosen one is the one the play ta
   assert.equal(optionName('shot', null), 'SHOT');
 });
 
-test('passing window: the corridor is the clearance the intelligence measured', () => {
+test('passing window: the corridor is the clearance the intelligence measured', (tt) => {
   let n = 0, worst = 0;
   for (const id of IDS) {
     const {play, intel} = load(id), X = Object.keys(play.tracks).filter((k) => k.startsWith('X'));
@@ -128,7 +128,26 @@ test('passing window: the corridor is the clearance the intelligence measured', 
       worst = Math.max(worst, Math.abs(m - e.geometry.clearance_m));
     }
   }
+  tt.diagnostic(`${n} windows, worst difference ${worst.toFixed(3)} m`);
   assert.ok(n > 25 && worst < 0.12, `${n} windows, worst difference ${worst.toFixed(3)} m`);
+});
+
+test('numbers on the floor: seconds of the open shooter and metres of the closeout are those of the intelligence', (tt) => {
+  let n = 0, ds = 0, dm = 0;
+  for (const id of IDS) {
+    const {play, intel} = load(id), X = Object.keys(play.tracks).filter((k) => k.startsWith('X'));
+    for (const e of intel.events.filter((q) => q.type === 'open_shooter' || q.type === 'contested_catch')) {
+      const q = contest(at(play, e.players[0], e.t0), X.map((d) => ({id: d, p: at(play, d, e.t0), v: vel(play, d, e.t0)})));
+      n++;
+      // the only thing the live measure does not see is a screen in the way: the item carries it
+      const plus = effectFor(e)!.build(e, {clip: [0, 2], play, intel}).floor![0].args.plus as number;
+      assert.ok(plus === 0 || Math.abs(plus - 0.45) < 0.25, `${id} ${e.id}: plus ${plus}`);
+      ds = Math.max(ds, Math.abs(q.s + plus - e.geometry.arrival_s));
+      dm = Math.max(dm, Math.abs(Math.hypot(...(at(play, e.players[0], e.t0).map((v, i) => v - at(play, e.players[1], e.t0)[i]) as V2)) - e.geometry.distance_m));
+    }
+  }
+  tt.diagnostic(`${n} catches, worst difference ${ds.toFixed(3)} s, ${dm.toFixed(3)} m`);
+  assert.ok(n >= 6 && ds < 0.05 && dm < 0.03, `${n} catches, ${ds.toFixed(3)} s, ${dm.toFixed(3)} m`);
 });
 
 test('measures: reach, time, free man, lines', () => {
