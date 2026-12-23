@@ -41,7 +41,7 @@ LATE.push((m: THREE.Material, key: string, sh: Shader) => {
   if (key === 'court') {
     // before the projection layer is added: the graphics keep their light
     Object.assign(sh.uniforms, {uCalmP: CALM.p, uCalmR: CALM.r, uLightSoft: CALM.soft});
-    sh.fragmentShader = `uniform float uLightSoft;\n${GLSL}${POOLS}` + rep(rep(sh.fragmentShader, 'proj = texture2D(uProj, qp);', SMOOTH), 'outgoingLight += proj.rgb', '{ float e2aS = e2aPools(P); outgoingLight = e2aCalm(outgoingLight, uCalm * (1.0 - e2aS)) * (1.0 + 0.22 * uCalm * e2aS); }\n  outgoingLight += proj.rgb / max(0.02, pow(max(proj.a, 1e-4), uLightSoft))');
+    sh.fragmentShader = `uniform float uLightSoft;\n${GLSL}${POOLS}` + rep(rep(sh.fragmentShader, 'proj = texture2D(uProj, qp);', SMOOTH), 'outgoingLight += proj.rgb', '{ float e2aS = e2aPools(P); outgoingLight = e2aCalm(outgoingLight, uCalm * (1.0 - e2aS)) * (1.0 + 0.22 * uCalm * e2aS); }\n  outgoingLight += proj.rgb * smoothstep(0.002, 0.03, proj.a) / max(0.02, pow(max(proj.a, 1e-4), uLightSoft))');
   } else if (sh.fragmentShader.includes('#include <opaque_fragment>')) sh.fragmentShader = GLSL + rep(sh.fragmentShader, '#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor.rgb = e2aCalm(gl_FragColor.rgb, uCalm);');
 });
 const each = (o: THREE.Object3D, f: (m: THREE.Material) => void) => o.traverse((q) => { const m = (q as THREE.Mesh).material; if (m) (Array.isArray(m) ? m : [m]).forEach(f); });
