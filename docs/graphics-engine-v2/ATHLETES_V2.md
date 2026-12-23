@@ -195,9 +195,9 @@ The last line was taken with both bundles in turn (now, first, now) while seven 
 
 ## Proof images
 All from the real engine (tier `PRODUCTION`, `engine_shots.py`), in `docs/graphics-engine-v2/athletes/`:
-(`02` to `06` show the state before the last round of small changes: flat ribbed elastic, weaker occlusion on white cloth, strands in the hair, eyes
-25 % brighter, wider digits, palms without an edge at the wrist, light noses, a little less gloss. Those were checked without the engine only: elastic,
-palms and faces as software drawings, number widths by measurement, all shaders compiled.)
+(`02`, `03`, `04` and `06` are rendered with the final state. `01` and `05` are older than the last small changes: `01` still has the
+light palms with an edge at the wrist and a little more gloss; `05` still has the round elastic at the waist and the stronger
+shading that made white shorts look stained. The final waist and arm hole close-ups were not rendered again.)
 
 - `01_hands_before_now.jpg`: relaxed, dribble, hold, follow-through, defence; first build above, now below, same frames and cameras
 - `02_characters.jpg`: c1 to c12, whole body and portrait, front three-quarter
@@ -215,4 +215,5 @@ palms and faces as software drawings, number widths by measurement, all shaders 
 - Skin in the leg opening ends 19 cm above the hem. No court camera looks that far in; a camera on the floor straight under a raised thigh would.
 - The five bodies share one topology and one jersey pattern; all are adult men. A women's team needs its own macro set and pattern.
 - `white` against `lab` and `navy` against `black` are not told apart (see Kits); the engine does not stop a spec from doing it.
+- White shorts keep a faint grey mottling when they fill the frame, and the side panel of the shorts has a few bright edge pixels. Not visible at 360 px.
 - LOD1 looks like LOD0 up to about 350 px body height (compared as shaded drawings without textures); strap edges have small nicks when closer.
