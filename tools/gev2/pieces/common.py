@@ -2,6 +2,7 @@
 Additive file: every piece may add a function here, nobody changes what another piece uses. Pure functions of the play files, no random numbers."""
 import array
 import base64
+import functools
 import json
 import math
 import os
@@ -60,7 +61,7 @@ class Play:
     def finish(self):
         return next((f for f in reversed(self.flights) if f['type'] != 'pass'), None)
 
-    @property
+    @functools.cached_property
     def made(self):
         """play second at which the last shot really falls through the ring in the baked animation (the ball work times a flight by its physics, up to 0.15 s off the mark of the
         play file); without an animation file: the mark"""

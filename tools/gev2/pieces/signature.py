@@ -69,9 +69,14 @@ def say(e):
 def build(pid):
     p = Play(pid)
     d, end = p.decision(), p.finish
+    if not (d and end):
+        raise SystemExit(f'{pid}: this reel needs a finish in the play and a decision of the passer (or finisher) in its intelligence file')
     ps = p.last_pass or end
     freeze = round(min(d['t1'], ps['t0']) - 0.06, 3)         # the last moment he can still choose
-    a, b = p.causes(freeze)                                  # what led to it
+    led = p.causes(freeze)                                   # what led to it
+    if len(led) < 2:
+        raise SystemExit(f'{pid}: fewer than two contacts, advantages or helps before the read at {freeze} s')
+    a, b = led
     key = p.special()                                        # the contact the play is named after, if there is one
     make = p.made                                            # the ball in the net, as baked
     ball, hero = d['players'][0], end['from']                # who reads, who finishes
