@@ -195,8 +195,8 @@ from the authored one. The largest one, 1.07 m, is spain X3 in the second after 
 | tri3-help | 0 / 0 | 2.9 / 0.8 | 6 / 2 | 2383 / 1971 | 0 / 0 | 0 / 0 | 15 / 2 | 1 / 1 | 5 / 4 | -0.24 / +0.52 | 0.90 / 0.82 |
 | tsz-cut | 1 / 0 | 0.9 / 0.5 | 2 / 0 | 2318 / 1499 | 0 / 0 | 0 / 0 | 2 / 3 | 1 / 1 | 6 / 0 | -0.46 / +0.53 | 0.85 0.87 / 0.83 0.83 |
 | twirl2-help | 0 / 0 | 0.2 / 0.4 | 5 / 4 | 1928 / 2036 | 0 / 0 | 1 / 5 | 9 / 2 | 0 / 0 | 0 / 0 | - / - | 0.88 / 0.82 |
-| v4-horns-twist | 0 / 0 | 2.1 / 0.7 | 10 / 9 | 2865 / 2166 | 1 / 2 | 2 / 3 | 4 / 1 | 1 / 2 | 9 / 10 | - / - | 0.92 / 0.83 |
-| veer-stay | 0 / 0 | 0.0 / 0.0 | 13 / 10 | 2349 / 2392 | 0 / 1 | 0 / 0 | 26 / 14 | 2 / 2 | 0 / 0 | -0.25 / +0.48 | 0.90 / 0.83 |
+| v4-horns-twist | 0 / 0 | 2.1 / 0.7 | 10 / 9 | 2865 / 2166 | 1 / 1 | 2 / 7 | 4 / 1 | 1 / 2 | 9 / 10 | - / - | 0.92 / 0.83 |
+| veer-stay | 0 / 0 | 0.0 / 0.0 | 13 / 10 | 2349 / 2392 | 0 / 0 | 0 / 0 | 26 / 14 | 2 / 2 | 0 / 0 | -0.25 / +0.48 | 0.90 / 0.83 |
 | xout2 | 0 / 0 | 1.2 / 0.1 | 10 / 3 | 2805 / 2959 | 0 / 0 | 7 / 7 | 4 / 1 | 3 / 2 | 5 / 0 | - / - | 0.90 / 0.82 |
 | z131x-traps | 0 / 0 | 5.7 / 1.3 | 2 / 3 | 2084 / 2084 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | - / - | 0.90 / 0.82 |
 | z23-main | 0 / 0 | 8.4 / 0.6 | 18 / 13 | 3753 / 2258 | 0 / 0 | 8 / 5 | 11 / 5 | 1 / 1 | 0 / 0 | - / - | - / - |
@@ -205,8 +205,8 @@ from the authored one. The largest one, 1.07 m, is spain X3 in the second after 
 | zone131-a-corner-trap | 0 / 0 | 3.0 / 0.4 | 3 / 1 | 2118 / 2118 | 0 / 0 | 0 / 0 | 11 / 7 | 0 / 1 | 0 / 0 | - / - | - / - |
 | zone32d-c-shot-boxout | 0 / 0 | 0.2 / 0.0 | 1 / 2 | 2510 / 2510 | 0 / 0 | 0 / 3 | 0 / 0 | 0 / 0 | 0 / 0 | -0.24 / +0.52 | - / - |
 
-Better or equal in most cells. Worse: v4-horns-twist (one ball error more: 8 cm into his own thigh at 1.92 s; one pelvis pop more) and veer-stay
-(one pop) in hard stops of the captured clip, twirl2-help and zone32d (joint limits for 5 and 3 frames), zone131 (pivot foot of O2 0.25 m).
+Better or equal in most cells. Worse: v4-horns-twist (one ball error more: 8 cm into his own thigh at 1.92 s; an arm in the trunk for 7 frames
+against 2), twirl2-help, zone32d and zb212 (joint limits for 5, 3 and 2 frames), zone131 (O2 puts his pivot foot down 0.25 m away: TRAVEL).
 
 ### Tried and rejected
 - Second arm of a contest out to the side: reaches into the shooter. Hands that rise in front of the body: push a finisher. They rise beside it.
