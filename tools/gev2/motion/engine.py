@@ -287,13 +287,17 @@ def alive(qc, hips, speed, sc, seed, gate, fps=60):
     y = yaw_of(qc[:, 0])
     fw, lf = np.stack([np.cos(y), np.sin(y)], -1), np.stack([-np.sin(y), np.cos(y)], -1)
     hips, qc = hips.copy(), qc.copy()
-    hips[:, :2] += sc * w[:, None] * (0.024 * s[0][:, None] * lf + 0.012 * s[1][:, None] * fw)
+    hips[:, :2] += sc * w[:, None] * (0.032 * s[0][:, None] * lf + 0.017 * s[1][:, None] * fw)
     hips[:, 2] -= sc * w * 0.008 * (1 + s[1]) * 0.5
     left = np.concatenate([lf, np.zeros((n, 1))], 1)
     q = qmul(qz(np.radians(2.2) * s[3] * w), axang(left, np.radians(1.3) * s[2] * w))
     for i, b in enumerate(BONES):
         if b.split('.')[0] in ('chest', 'neck', 'head', 'clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):
             qc[:, i] = qmul(q, qc[:, i])
+    for k, x in enumerate('LR'):                                       # the forearms are never still either, each in its own time
+        e = axang(left, np.radians(4.0) * np.sin(2 * np.pi * f[2 + k] * 1.4 * t + p[k] + 1.3) * w)
+        for b in ('forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):
+            qc[:, IX[f'{b}.{x}']] = qmul(e, qc[:, IX[f'{b}.{x}']])
     return qc, hips
 
 

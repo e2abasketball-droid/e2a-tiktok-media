@@ -246,6 +246,32 @@ def ready_hands(rig, qc, hips, sc, f0, src):
     return qc
 
 
+def drive_knee(rig, qc, hips, con, sc, side, f0):
+    """layup: the knee on the side of the ball goes up with it (thigh near the horizontal at the release), the shin hangs. Only while that foot is in the air"""
+    n = len(qc)
+    qc = qc.copy()
+    T, S, F, B = (IX[f'{b}.{side}'] for b in ('thigh', 'shin', 'foot', 'toe'))
+    air = ~con[:, 'LR'.index(side)].any(1)
+    a = b = min(f0 - 2, n - 1)
+    while a > 0 and air[a - 1]:
+        a -= 1
+    while b < n - 1 and air[b + 1]:
+        b += 1
+    if not air[min(f0 - 2, n - 1)] or b - a < 12:
+        return qc
+    up = min(16, max(4, f0 - 4 - a))
+    w = bump(n, f0 - 4, min(f0 + 3, b - 8), up, max(6, min(14, b - f0 - 3)))
+    P = fk(rig, qc, hips, sc)
+    d = unit(P[:, S] - P[:, T])
+    zz = np.array([0, 0, 1.0])
+    ax = unit(gauss(np.cross(d, zz), 3))
+    turn = gauss(np.clip(np.radians(-10) - np.arcsin(np.clip(d[:, 2], -1, 1)), 0, np.radians(42))[:, None], 3)[:, 0] * w
+    qc[:, T] = qmul(axang(ax, turn), qc[:, T])
+    for i in (S, F, B):
+        qc[:, i] = qmul(axang(ax, 0.30 * turn), qc[:, i])
+    return qc
+
+
 def pass_body(rig, qc, hips, con, sc, f0, dst):
     """a standing passer steps into his pass: weight back, the front foot lands towards the receiver (dst, xy) as the ball leaves, the trunk turns to him.
     The pelvis is where it was at the release itself, so ball and event keep their place. Before the foot lock"""
