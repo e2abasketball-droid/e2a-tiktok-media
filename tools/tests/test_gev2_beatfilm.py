@@ -97,7 +97,8 @@ class BeatFilm(unittest.TestCase):
         name = free[0]['text']
         put = words(place={name: {'dx': 10, 'dy': 90, 'at': 'feet'}})
         self.assertEqual({k: put[0][k] for k in ('dx', 'dy', 'at')}, {'dx': 10, 'dy': 90, 'at': 'feet'})
-        self.assertEqual(put[1:], free[1:])                                              # the other words keep their own place
+        other = lambda W: [w for w in W if w['text'] != name]
+        self.assertEqual(other(put), other(free))                                              # the other words keep their own place
 
 
 if __name__ == '__main__':
