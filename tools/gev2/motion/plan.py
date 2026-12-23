@@ -82,6 +82,19 @@ def plan_paths(play, tr, n):
     react = roles(play, tr, n)
     out = {k: v.copy() for k, v in tr.items()}
     f = np.arange(n)
+    def push(a, b, dmin, share=1.0):
+        """moves a away from b (and b from a by 1 - share) until they are dmin apart"""
+        for _ in range(8):
+            v = out[a] - out[b]
+            L = np.linalg.norm(v, axis=1)
+            need = np.maximum(0, dmin - L)
+            if need.max() < 0.004:
+                return
+            u = unit(gauss(unit(v), 7))
+            amp = gauss(dilate(need, 7)[:, None], 7)
+            out[a] = out[a] + u * amp * share
+            out[b] = out[b] - u * amp * (1 - share)
+
     # ---- the screener comes 0.2 s earlier: set, wide and still before anybody touches him
     for s, aa in (play.get('actions') or {}).items():
         for a in aa:
@@ -117,18 +130,23 @@ def plan_paths(play, tr, n):
                 sets[s].append((st, en))
     hits = contacts(play, out, n)
 
-    def push(a, b, dmin, share=1.0):
-        """moves a away from b (and b from a by 1 - share) until they are dmin apart"""
-        for _ in range(8):
-            v = out[a] - out[b]
-            L = np.linalg.norm(v, axis=1)
-            need = np.maximum(0, dmin - L)
-            if need.max() < 0.004:
-                return
-            u = unit(gauss(unit(v), 7))
-            amp = gauss(dilate(need, 7)[:, None], 7)
-            out[a] = out[a] + u * amp * share
-            out[b] = out[b] - u * amp * (1 - share)
+    # ---- arm's length to the man with the ball (further from a handler who probes low), nobody inside a team mate
+    has = {k: np.zeros(n) for k in tr}
+    for e in play['ball']:
+        if e['type'] == 'hold':
+            has[e['player']][int(e['from'] * FPS):int(e['to'] * FPS) + 1] = 1
+    def apart():
+        for k in tr:
+            for s in tr:
+                if team[k] != 'X' or team[s] == 'X' or np.linalg.norm(out[k] - out[s], axis=1).min() > 1.0:
+                    continue
+                v = np.linalg.norm(np.gradient(gauss(out[s], 4), axis=0), axis=1) * FPS
+                push(k, s, 0.54 + gauss((has[s] * (0.18 + 0.20 * (1 - smooth01((v - 1.4) / 1.4))))[:, None], 9)[:, 0])
+        ids = [k for k in tr if team[k] == 'X']
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                push(a, b, np.full(n, 0.66), 0.5)
+    apart()
     # ---- the screened defender is held up for a moment and goes round the screener, not through him
     for s, k, f0, f1, c in hits:
         out[k] = gauss(warp(out[k], -5.5 * bump(n, c + 6, c + 12, 14, 34)), 2)

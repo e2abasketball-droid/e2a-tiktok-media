@@ -10,7 +10,7 @@ import numpy as np
 
 from anim import BONES
 from engine import IX, Foot, athletic, fk, foot_quat, leg_ik
-from layers import arm_ik, splice
+from layers import arm_ik, mixc, splice
 from mx import align, axang, gauss, qmul, qrot, qz, smooth01, unit, wrap, yaw_of
 from plan import FPS, LA, TO, bump
 from retarget import REST
@@ -127,18 +127,30 @@ def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None):
     P = fk(rig, qc, hips, sc)
     ua, fo, ha = (rig.index[f'{b}.{s}'] for b in ('upperarm', 'forearm', 'hand'))
     fr = rig.fingers[s]
-    hand = np.linalg.norm(np.array(fr['palm']) - np.array(fr['W'])) * sc
     L = (np.linalg.norm(rig.head[fo] - rig.head[ua]) + np.linalg.norm(rig.head[ha] - rig.head[fo])) * sc
     way = unit(way)
     fing = way if fingers is None else unit(fingers)
     pn = unit(palm - (palm * fing).sum(-1, keepdims=True) * fing)
     qh = align(np.broadcast_to(REST[f'hand.{s}'][0], (n, 3)), np.broadcast_to(REST[f'hand.{s}'][1], (n, 3)), fing, pn)
     share = np.broadcast_to(np.asarray(share, float), (n,))
-    tgt = P[:, IX[f'upperarm.{s}']] + way * (L * share)[:, None] + fing * hand
     cy = yaw_of(qc[:, IX['chest']])
+    fwd = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
     out = np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1) * (1 if s == 'L' else -1)
-    pole = 0.9 * out + np.array([0, 0, -0.25]) - 0.25 * np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
-    return arm_ik(rig, qc, hips, sc, s, tgt, qh, w, open_hand(rig, s, qh, curl), pole, 0.8 * w)[0]
+    # the hand travels on an arc round the shoulder (through the front, never through the chest): direction and length are blended, not the position
+    c = P[:, IX[f'hand.{s}']] - P[:, IX[f'upperarm.{s}']]
+    cl = np.linalg.norm(c, axis=1, keepdims=True)
+    w = np.asarray(w, float)
+    u = w[:, None]
+    d = unit(c / np.maximum(cl, 1e-6) * (1 - u) + way * u + (fwd + 0.35 * out) * 1.6 * u * (1 - u) * (1 - (c / np.maximum(cl, 1e-6) * way).sum(-1, keepdims=True)) / 2)
+    qhb = mixc(qc[:, IX[f'hand.{s}']], qh, w)
+    fr_ = np.broadcast_to((np.array(fr['palm']) - np.array(fr['W'])) * sc, (n, 3))
+    tgt = P[:, IX[f'upperarm.{s}']] + d * (cl * (1 - u) + (L * share)[:, None] * u) + qrot(qhb, fr_)
+    pole = 0.9 * out + np.array([0, 0, -0.25]) - 0.25 * fwd
+    on = smooth01(w / 0.12)
+    fg = open_hand(rig, s, qhb, curl)
+    keep = {b: qmul(qhb, qmul(_inv(qc[:, IX[f'hand.{s}']]), qc[:, IX[f'{b}.{s}']])) for b in fg}
+    fg = {b: mixc(keep[b], fg[b], w) for b in fg}
+    return arm_ik(rig, qc, hips, sc, s, tgt, qhb, on, fg, pole, 0.8 * w)[0]
 
 
 def contest_arms(rig, qc, hips, sc, r, ball, shooter):
@@ -252,6 +264,11 @@ def hold_screen(rig, sc, q, h, con, root, a, b, width=0.56):
     qb[np.ix_(m, up)] = qmul(d[:, None], q[np.ix_(m, up)])
     hb[a:b] = h[r] + np.concatenate([root[m] - root[r], np.zeros((b - a, 1))], 1)
     cb[a:b] = True
+    if b > n - 25:
+        b = n                                     # he still stands when the clip ends
+        k = np.arange(a, b)
+        qb[k], cb[k] = np.concatenate([qb[m], np.repeat(qb[m[-1]:m[-1] + 1], b - a - len(m), 0)]), True
+        hb[k] = np.concatenate([hb[m], np.repeat(hb[m[-1]:m[-1] + 1], b - a - len(m), 0)])
     far = [float(np.linalg.norm(foot[i][max(0, a - 1)] - (foot[i][r] + root[a] - root[r]))) for i in range(2)]
     down = con[max(0, a - 1)].any(1)
     last = int(np.argmax([far[i] + (0 if down[i] else 1) for i in range(2)]))
@@ -270,7 +287,9 @@ def screen_trunk(qc, hips, sc, root, scr, c):
     w = bump(n, c + 1, c + 20, 14, 22)
     away = unit(gauss(root - scr, 4))
     cy = np.unwrap(yaw_of(qc[:, IX['chest']]))
-    turn = gauss((np.clip(wrap(np.arctan2(away[:, 1], away[:, 0]) - cy), -np.radians(36), np.radians(36)))[:, None], 6)[:, 0] * w
+    now = wrap(cy - yaw_of(qc[:, 0]))                       # chest against pelvis: never past 46 degrees
+    turn = np.clip(wrap(np.arctan2(away[:, 1], away[:, 0]) - cy), np.minimum(0, np.radians(-46) - now), np.maximum(0, np.radians(46) - now))
+    turn = gauss(np.clip(turn, -np.radians(36), np.radians(36))[:, None], 6)[:, 0] * w
     f = np.arange(n)
     jolt = np.where(f >= c, (f - c) / 4.0 * np.exp(1 - np.maximum(f - c, 0) / 4.0), 0)               # hit within 0.07 s, gone after 0.4 s
     tilt = axang(np.stack([-away[:, 1], away[:, 0], np.zeros(n)], -1), np.radians(7) * gauss(jolt[:, None], 1.5)[:, 0])
