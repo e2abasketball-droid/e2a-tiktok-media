@@ -1,0 +1,57 @@
+// E2A Graphics Engine V2: cameras from the command line (src/gev2/cam). Run from template/:
+//   node --experimental-strip-types --no-warnings --import ../tools/lab/ball/json_hook.mjs scripts/gev2-cam.mts <command> ...
+//     presets                                       names and purpose of all presets and moves
+//     preset <play id> <preset> <out.json> ['{"seconds":4,"time":[[0,1],[4,5]]}']      one shot with that camera
+//     auto <play id> <out.json> [--style signature|cinematic|tactical] [--seconds 24]     shot list of a reel
+//     check <spec.json | edit.json> [--json report.json]    camera validator, exit code 1 when something FAILs (a PASS is not an approval)
+//     previs <spec.json> <out.jpg> [frames=12] [columns=6]  wire-frame contact sheet in a second, no render (safe area drawn)
+// Baked bodies: $GEV2_ANIM or /tmp/gev2/anim/<play>.anim.json.
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import * as cam from '../src/gev2/cam/index.ts';
+
+const [cmd, ...a] = process.argv.slice(2), opt = (n: string, d?: string) => { const i = a.indexOf(`--${n}`); return i < 0 ? d : a[i + 1]; };
+const ANIM = process.env.GEV2_ANIM ?? '/tmp/gev2/anim', here = path.resolve(import.meta.dirname, '..');
+const read = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const stages = new Map<string, cam.Stage>();
+/** play, bodies and events of a play id (or of the files named in a spec) */
+export const stage = (id: string, anim?: string, play?: any): cam.Stage => {
+  const key = `${id}|${anim ?? ''}`;
+  if (!stages.has(key)) {
+    const pf = `${here}/tactical/plays/${id}.json`, inf = `${here}/tactical/plays/${id}.intel.json`;
+    const af = [anim, anim && `${here}/public/${anim}`, anim && `${ANIM}/${path.basename(anim)}`, `${ANIM}/${id}.anim.json`].find((f) => f && fs.existsSync(f));
+    if (!af) throw new Error(`no baked animation for ${id} (looked in ${ANIM})`);
+    stages.set(key, cam.stageOf(play && typeof play === 'object' ? play : read(pf), cam.parseLite(read(af)), fs.existsSync(inf) ? read(inf) : undefined));
+  }
+  return stages.get(key)!;
+};
+const stageOfSpec = (s: any) => { const play = typeof s.play === 'string' ? read([s.play, `${here}/public/${s.play}`, `${here}/${s.play}`].find((f) => fs.existsSync(f))!) : s.play; const id = play?.id ?? path.basename(s.anim).replace(/\..*$/, ''); return stage(id, s.anim, play); };
+
+if (cmd === 'presets') {
+  for (const [k, v] of Object.entries(cam.PRESETS)) console.log(`${k.padEnd(16)} ${v.about}`);
+  console.log('\nmoves: ' + Object.keys(cam.MOVES).join(', '));
+} else if (cmd === 'preset') {
+  const [id, name, out, p] = a, s = stage(id), P = p ? JSON.parse(p) : {};
+  const seconds = P.seconds ?? 4, time = P.time ?? [[0, P.from ?? 0.2], [seconds, (P.from ?? 0.2) + seconds]];
+  const camera = cam.preset(name as cam.PresetName, s.play, s.anim, {...P, seconds, time}, s.intel);
+  fs.writeFileSync(out, JSON.stringify({anim: `gev2/anim/${id}.anim.json`, play: s.play, style: 'signature', tier: 'DEVELOPMENT', fps: 30, duration: seconds, time, camera, cam: {role: cam.PRESETS[name as cam.PresetName].role}}));
+  console.log(out, camera.length, 'keys');
+} else if (cmd === 'auto') {
+  const [id, out] = a, s = stage(id);
+  const r = cam.autoShots(s.play, s.intel!, {anim: s.anim, style: (opt('style', 'signature') as cam.DirectorStyle), seconds: Number(opt('seconds', '22'))});
+  fs.writeFileSync(out, JSON.stringify({fps: 30, shots: r.shots}));
+  for (const l of r.log) console.log(l);
+} else if (cmd === 'check') {
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], rep = cam.checkShots(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), {fps: spec.fps, cuts: spec.cuts});
+  if (opt('json')) fs.writeFileSync(opt('json')!, JSON.stringify(rep, null, 1));
+  console.log(cam.reportText(rep));
+  process.exitCode = rep.verdict === 'FAIL' ? 1 : 0;
+} else if (cmd === 'previs') {
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], n = Number(a[2] ?? 12);
+  const tmp = `/tmp/gev2-previs-${process.pid}.json`;
+  fs.writeFileSync(tmp, JSON.stringify(cam.previs(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), n)));
+  const r = spawnSync('python3', [path.resolve(here, '../tools/gev2/qc/previs.py'), tmp, a[1], a[3] ?? '6'], {encoding: 'utf8'});
+  fs.rmSync(tmp);
+  console.log(r.stdout, r.stderr);
+} else console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 9).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
