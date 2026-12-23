@@ -1,14 +1,15 @@
 // The complete shaders three.js would send to the GPU for every character in every finish, written to a folder: a mock WebGL2 context, no
 // browser, nothing is drawn. glsl_check.py compiles them.   node glsl_dump.mjs <folder>
+// node glsl_dump.mjs <folder> <name> <template folder>: only the bare skin and jersey shader of any state of the engine, for glsl_cost.py
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../template'), out = process.argv[2];
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../template'), [out, bare, from] = process.argv.slice(2);
 const {build} = createRequire(`${root}/package.json`)('esbuild');
 fs.mkdirSync(out, {recursive: true});
-await build({stdin: {contents: "export * from './src/gev2/Athlete.tsx'; export {KITS} from './src/gev2/kits.ts'; export {CAST} from './src/gev2/cast.ts'; export * as THREE from 'three'; export {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';", resolveDir: root},
+await build({nodePaths: [`${root}/node_modules`], stdin: {contents: bare ? "export * from './src/gev2/Athlete.tsx'; export * as THREE from 'three';" : "export * from './src/gev2/Athlete.tsx'; export {KITS} from './src/gev2/kits.ts'; export {CAST} from './src/gev2/cast.ts'; export * as THREE from 'three'; export {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';", resolveDir: from ?? root},
   bundle: true, format: 'esm', platform: 'node', outfile: `${out}/bundle.mjs`, logLevel: 'error', banner: {js: "import {createRequire} from 'node:module'; const require = createRequire(import.meta.url);"}});
 const canvas = () => ({width: 64, height: 64, style: {}, addEventListener() {}, removeEventListener() {}, getContext: () => new Proxy({}, {get: () => () => ({}), set: () => true})});
 globalThis.document ??= {createElement: canvas, createElementNS: canvas};
@@ -46,14 +47,27 @@ const mesh = async (n) => {
   s.traverse((q) => { if (q.isMesh) for (const [k, v] of Object.entries(has.get(q.material.name) ?? {})) if (v) q.material[k] = tex(); });
   return s;
 };
-for (const finish of Object.keys(H.FINISH)) for (const [k, c] of Object.entries(H.CAST)) {
-  const glb = `a4_${c.profile}.glb`, rig = JSON.parse(fs.readFileSync(`${root}/public/gev2/athletes/a4-${c.profile}.rig.json`, 'utf8'));
-  const a = new H.Athlete(await mesh(glb), rig, rig.bones.map((b) => b.name), {glb: `gev2/athletes/${glb}`, kind: 'a4', frontU: 0.25}, {kit: H.KITS.navy, num: '7', skin: 0, hair: 0, character: {...c, finish}}, await mesh(`a4_${c.profile}_extras.glb`));
-  const s = new T.Scene(), sun = new T.DirectionalLight(), n = sources.length;
+const stage = (o) => {
+  const s = new T.Scene(), sun = new T.DirectionalLight();
   sun.castShadow = true;
   s.environment = Object.assign(tex(), {mapping: T.CubeUVReflectionMapping, image: {width: 768, height: 1024}});
-  s.add(a.obj, sun, sun.target, new T.DirectionalLight(), new T.HemisphereLight(), new T.SpotLight());
-  a.obj.traverse((o) => { if (o.isMesh) o.receiveShadow = true; });
-  renderer.compile(s, new T.PerspectiveCamera());
+  s.add(o, sun, sun.target, new T.DirectionalLight(), new T.HemisphereLight(), new T.SpotLight());
+  o.traverse((q) => { if (q.isMesh) q.receiveShadow = true; });
+  return s;
+};
+if (bare) {
+  const src = () => new T.MeshPhysicalMaterial({normalMap: tex(), aoMap: tex(), roughnessMap: tex(), vertexColors: true, map: tex()}), v = (value) => ({value});
+  const cloth = {uSway: v(new T.Vector3()), uTwist: v(0), uFlutter: v(0), uPhase: v(0), uPelvis: v(new T.Vector3()), uMaxDisp: v(0.06)};
+  for (const [k, m] of Object.entries({skin: H.skinMaterial('#ffffff', {}, tex(), src()), cloth: H.fabricMaterial({map: tex(), src: src(), double: true, cloth, panel: 0.15, knit: [300, 200]})})) {
+    const g = new T.BufferGeometry(), n = sources.length;
+    for (const [a, c] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 4], ['_e2a_hem', 1], ['_e2a_ease', 1]]) g.setAttribute(a, new T.BufferAttribute(new Float32Array(3 * c), c));
+    renderer.compile(stage(new T.Mesh(g, m)), new T.PerspectiveCamera());
+    for (let i = n; i < sources.length; i++) fs.writeFileSync(`${out}/${k}_${bare}.${sources[i][0]}`, sources[i][1]);
+  }
+} else for (const finish of Object.keys(H.FINISH)) for (const [k, c] of Object.entries(H.CAST)) {
+  const glb = `a4_${c.profile}.glb`, rig = JSON.parse(fs.readFileSync(`${root}/public/gev2/athletes/a4-${c.profile}.rig.json`, 'utf8'));
+  const a = new H.Athlete(await mesh(glb), rig, rig.bones.map((b) => b.name), {glb: `gev2/athletes/${glb}`, kind: 'a4', frontU: 0.25}, {kit: H.KITS.navy, num: '7', skin: 0, hair: 0, character: {...c, finish}}, await mesh(`a4_${c.profile}_extras.glb`));
+  const n = sources.length;
+  renderer.compile(stage(a.obj), new T.PerspectiveCamera());
   for (let i = n; i < sources.length; i++) fs.writeFileSync(`${out}/${String(i >> 1).padStart(3, '0')}_${finish}_${k}.${sources[i][0]}`, sources[i][1]);
 }

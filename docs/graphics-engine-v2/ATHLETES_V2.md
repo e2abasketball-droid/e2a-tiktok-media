@@ -89,7 +89,7 @@ Same meshes and textures, other material parameters:
 | Knit of the cloth, seen from close only | none | 0.55 | 1 |
 | Folds of the cloth | 0.75 | 1 | 1.25 |
 
-**Recommendation: `semi`, and it is the default.** All three stand beside the production player in `14_finishes.jpg` (same pose, camera, light,
+**Recommendation: `semi`, and it is the default.** All three stand beside the production player in `03_finishes.jpg` (same pose, camera, light,
 kit). From the tactical camera nobody can tell the three apart: body, hair, shoes and kit carry the picture, so the choice is made by the close shot.
 There `stylised` loses the beard and the modelling of the face and turns reddish; `realistic` puts sharp wet highlights on shoulders and neck, which
 read as plastic under arena light, and darkens the face; `semi` keeps the face readable and gives the shoulder one broad soft light. Judged by eye.
@@ -141,6 +141,7 @@ $B qa_a4.py                               # skin through cloth in 120 animation 
 python3 engine_shots.py hands|cast|finishes|kits|defects out.jpg --serve <bundle>     # proof sheets in the real engine
 python3 engine_shots.py numbers           # kits that can face each other, size of the numbers at phone width
 python3 glsl_check.py                     # 3 s, no browser: do all shaders of all characters and finishes compile?
+python3 glsl_cost.py <git revision>       # 10 s, no browser: processor time per pixel of skin and cloth, that revision against this state
 python3 -m unittest tools.tests.test_gev2_athletes ; (cd template && node --test scripts/test-gev2-athletes.mjs)      # from the root
 publish.sh                                # atomic copy to /tmp/gev2/athletes for the other workers
 ```
@@ -174,10 +175,26 @@ Skin that lies more than 2 mm outside the cloth (`qa_a4.py`, 120 frames of baked
 
 These numbers are a little higher than in the first build (median 0 to 0.11 %) because the thigh inside the leg opening is there now. The three
 worst frames were drawn from four sides with the skin in red: none of it is visible, the vertices are on the inside of the crossed thighs.
-COST_TEXT
+
+Render cost against the first build (limit: +5 %):
+
+| | First build | Now |
+|---|---|---|
+| Skin, processor time per shaded pixel (`glsl_cost.py e3ebf24~1`) | 90 ns | 71 ns (-22 %, no second glossy coat) |
+| Jersey and shorts, per shaded pixel | 71 ns | 71 ns (+1 %; +1 % from close, with the knit) |
+| Triangles per player, LOD0 (`base` to `pivot`) | 22.6 to 25.5 thousand | 23.9 to 26.8 thousand (+5 %) |
+| Whole frame, ten players, 1080 x 1920, `PRODUCTION`, tactical view, `"profile": true`, best of 3 frames | 3.2 s | 2.0 and 2.1 s |
+
+The last line was taken with both bundles in turn (now, first, now) while seven jobs shared the machine: read it as "not slower", not as a gain.
+`engine_shots.py cost --serve NEW --before OLD` repeats it with processor seconds.
 
 ## Proof images
-PROOF_TEXT
+All from the real engine (tier `PRODUCTION`, `engine_shots.py`), in `docs/graphics-engine-v2/athletes/`:
+- `01_hands_before_now.jpg`: relaxed, dribble, hold, follow-through, defence; first build above, now below, same frames and cameras
+- `02_characters.jpg`: c1 to c12, whole body and portrait, front three-quarter
+- `03_finishes.jpg`: production player, `stylised`, `semi`, `realistic`; tactical distance and close
+- `04_kits_grey_deuteranopia.jpg`: white, navy, black, gold, lab from the front and the back; as seen, in greyscale, simulated deuteranopia
+- `05_details.jpg`: shoe, sole, headband, thigh high, waist, arm holes, neck
 
 ## Known limits
 - Heads are made for a height of 60 to 250 px. Closer than that the hair volumes show facets at their edge and light tones have no real pores.
