@@ -36,7 +36,7 @@ python3 tools/gev2/motion/compile.py --play template/tactical/plays/X.json --bas
 python3 tools/gev2/motion/slide.py X.v33.anim.json X.m2.anim.json [--per-player] [--pops] [--json out.json]
 python3 -m pytest -q tools/tests/test_gev2_motion.py                  # 23 tests; the compiler tests need a V3.3 bake (GEV2_ANIM=<file>)
 GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 20 tests of section 6 on the finished files of the ten plays
-GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_closeup.py  # 18 tests of section 6b
+GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_closeup.py  # 23 tests of section 6b
 python3 tools/gev2/motion/lineup.py --help                                # the line-up: row or wedge, seconds, who holds the ball
 ```
 Needs numpy and scipy. Same input, same bytes (tested). Compile time on the shared 4-core machine: 4 to 10 s (up to 33 s while other jobs ran) per play.
@@ -236,29 +236,40 @@ Order inside `bodies.py`: V3.3 bake, `compile.py`, `ball/refit.py`, `dunk.py` (o
 
 | situation | what the bodies do now |
 |---|---|
-| Layup | the OUTSIDE hand finishes (left of the ring for the attack = left hand): `gev2-bake-v33.mts --outside-hand`, on for every play except the five classic ones. The palm is above and behind the ball (0.74 to 0.87 of the way over it), the fingers point at the ring, after the release the wrist rolls over in 0.15 s and hangs loose. A `hand` in the event wins |
+| Layup | the OUTSIDE hand finishes (left of the ring for the attack = left hand): `gev2-bake-v33.mts --outside-hand`, on for every play except the five classic ones. The ball lies on the hand from above (0.74 to 0.87 of the way from palm to ball is straight up), the fingers go to the ring, after the release the wrist rolls over in 0.15 s and hangs loose. A `hand` in the event wins |
+| Take-off | the last foot of a layup and BOTH feet of a jump shot are on the floor until the body rises (V3.3 labels only the first frames of that stance, so the foot lock kept them 8 cm in the air: every shot started from one leg or from none). The feet of a shooter stand 0.19 to 0.33 m apart, centred under him |
 | Two-hand dunk | one-foot take-off after two legal steps, trunk to the ring, eyes up, both palms on the ball (gap 1.2 cm) until it is through, 0.29 s on the ring (it gives 3 cm, `extra.ball.events` k `hang`), legs that trail, both feet down with bent knees. `gev2-spain-dunk`: O5 is 2.06 m; pelvis 1.13 m standing, 2.05 m at the top = 0.91 m of rise (about 36 inches), 4.05 m/s up at the take-off, ball centre 3.20 m at its highest, 3.98 m/s at the landing, 1.19 s off the floor with the hang. `dunk.report.json` has these numbers for any dunk: read them before you use one for a smaller player |
 | Hand or forearm in another body | goes back towards the own ribs over a quarter of a second, as far as needed: a light contact of 1 to 3 cm stays. Eight rounds, the best one is kept. A hand on the ball never moves. The elbow follows by IK |
 | Two shoes in one place | the swinging foot passes beside the planted one, or the whole stance of one of them moves (3 to 13 cm in the six plays, chosen by trying who, where and how far). Nothing slides |
 | Head in the way of a pass | the defender leans out of it with his trunk |
-| Wrists | 62 % of a roll sits in the forearm; more than 105 degrees of roll or 85 of bend is not an arm and is replaced by the way between the nearest possible poses (free hands only). Before: 289 frames over 70 degrees between hand and forearm in gev2-spain, now 0 |
+| Wrists | 62 % of a roll sits in the forearm; more than 105 degrees of roll or 85 of bend is not an arm and is replaced by the way between the nearest possible poses (free hands only). Frames with more than 70 degrees between hand and forearm: 311 in gev2-spain before, now 0 |
 | Waiting | breath, trunk 2 degrees, upper arms 3, elbows 5, wrists 5 to 8, fingers 9 to 14, head 3, each man in his own slow time, seeds from his name. Never on a hand that has the ball, waits for a pass, shoots or contests; pelvis and legs are left alone |
 | Line-up | `gev2-lineup` (row, 0.95 m) and `gev2-lineup-wedge` (captain in front), 9 s: real standing takes of five people, another take, moment, speed or side for everybody, one arm pose each, the captain with the ball under his arm, heads that turn to the camera side one after the other. Camera of the wedge about 7.3 m away at chest height |
 
 Play flag `"room": 0.78` (scenario `flags`, default 0.66): smallest distance between two defenders when the planner moves them. zone23 needs it, its low men met in the paint.
 
-@@TABLE@@
+### Before / after (`bodies.py`, same judges; before = the files at the end of wave 2)
+| before / after | gev2-spain | gev2-zone23 | gev2-hammer | gev2-iso | gev2-rotation |
+|---|---|---|---|---|---|
+| quality control: limb inside another body, FAIL + WARN | 2+2 / 0 | 1+3 / 0 | 0+2 / 0 | 0 / 0 | 0 / 0 |
+| wrist turned over 70 degrees (frames) | 311 / 0 | 138 / 0 | 164 / 0 | 102 / 0 | 182 / 0 |
+| fast bones (frames) | 7 / 4 | 4 / 3 | 1 / 0 | 3 / 1 | 2 / 2 |
+| frozen (player-seconds) | 0.02 / 0.00 | 0.08 / 0.00 | 0.00 / 0.00 | 0.50 / 0.00 | 0.03 / 0.02 |
+| feet + shins crossing (frames) | 3+0 / 3+0 | 7+6 / 9+3 | 0+0 / 0+0 | 6+0 / 6+0 | 7+0 / 7+0 |
+| ball errors / warnings | 0-1 / 0-1 | 0-2 / 0-1 | 0-1 / 0-1 | 0-0 / 0-0 | 0-1 / 0-1 |
+| largest move of a pelvis against the old file (m) | 0.00 | 0.15 | 0.00 | 0.00 | 0.00 |
+Slides, pelvis pops, joint limits, arm in the own trunk, overlapping bodies: 0 before and after. The dunk play: 0 errors, 0 warnings, 3 fast bones, limbs in bodies 0.
 
 ### Tried and rejected (wave 3)
-- Dunk from the V3.3 one-hand body: the second arm goes through the head. Two-foot gather: needs 0.25 s that the play does not have. Ball dropped in the middle of the net: falls
-  on the head of the dunker, it leaves in front of him. Palms behind the ball: pushes it over the ring.
+- Dunk: the V3.3 one-hand body as a base, a two-foot power gather, a ball centred by the net (it falls on the dunker), palms behind the ball.
 - Layup from under the ball: with the hand of the rig the forearm is turned 175 degrees. The overhand finish needs 0 to 105.
-- Hand out of a body along the surface normal: ends behind the other man. One constant direction for the whole contact: 9 to 16 cm stay inside. Without "the best round is kept" a last tiny contact
-  pushed a hand 14 cm back into the trunk (iso, 2.33 s).
+- Hand out of a body along the surface normal, or in one constant direction for the whole contact: 9 to 16 cm stay inside. Taking the last round instead of the best one: a last tiny
+  contact pushed a hand 14 cm back into the trunk (iso, 2.33 s).
 - Clamping the wrist roll at a limit: jumps at 180 degrees (17 fast bones in one play).
-- Life at half of these amplitudes: not visible from 2.5 m. Life on the dribbling hand: the judge finds the palm off the ball.
-- 0.86 m of room between defenders: 27 frames of overlap somewhere else.
-- Line-up from takes with a lean or a step, and as a bowling-pin triangle: the last row is hidden.
+- Take-off feet put down without a wider base: the shoes of the shooter stand on each other (ankles 9 cm apart).
+- The first, smaller amplitudes of `life`: not visible from 2.5 m. Life on the dribbling hand: the judge finds the palm off the ball.
+- 0.86 m of room between the zone defenders: 27 frames of overlap, 0.78 m has none.
+- Line-up: takes with a forward lean or steps, a bowling-pin triangle.
 
 ## 7. Known defects of M2
 - One kind of dunk only: two hands, one-foot take-off, from in front of the ring. A `dunk` without `"hands": 2` is still solved as a layup. The finishing hand is the outside

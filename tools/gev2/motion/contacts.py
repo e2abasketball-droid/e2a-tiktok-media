@@ -86,7 +86,7 @@ def arms(A):
     S = {}
     for pid, p in A.players.items():
         rig = Rig.get(p.rig)
-        S[pid] = dict(rig=rig, qc=qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape)), push=np.zeros((2, n, 3)), ball=on_ball(A, pid, n), hit=set(),
+        S[pid] = dict(rig=rig, qc=qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape)), push=np.zeros((2, n, 3)), ball=on_ball(A, pid, n), hit=set(), max={},
                       best=[(1e9, np.zeros((n, 3))), (1e9, np.zeros((n, 3)))])
         y = gauss(np.unwrap(yaw_of(S[pid]['qc'][:, IX['chest']]))[:, None], 6)[:, 0]
         S[pid]['fwd'], S[pid]['left'] = np.stack([np.cos(y), np.sin(y), 0 * y], 1), np.stack([-np.sin(y), np.cos(y), 0 * y], 1)
@@ -163,10 +163,9 @@ def arms(A):
                 moved = max(moved, float(bm.max()))
                 st['push'][k] += U * envelope(np.minimum(lam, 0.15)) * (1 - st['ball'][:, k:k + 1])
                 L = np.linalg.norm(st['push'][k], axis=1, keepdims=True)
-                if it == 0:
-                    st['max'] = st.get('max', {})
+                if k not in st['max']:                       # not only in the first round: an arm that makes room can touch the next man
                     st['max'][k] = np.clip(gauss(np.linalg.norm(home, axis=1, keepdims=True), 4) + 0.06, 0.10, MAXPUSH)
-                st['push'][k] *= np.minimum(1, st['max'].get(k, 0.3) / np.maximum(L, 1e-6))
+                st['push'][k] *= np.minimum(1, st['max'][k] / np.maximum(L, 1e-6))
                 st['hit'].add(s)
             if st['hit'] and it < ROUNDS:
                 pose(i)
