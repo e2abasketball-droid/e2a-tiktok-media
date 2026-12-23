@@ -273,7 +273,8 @@ class Piece:
         b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 27, 77, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him, a step to the side: from straight behind his back hides the ball; so low that the arc does not run through the subtitle
         m = [fit(run([s.handler, s.near_ball, s.helper, mark[0]], tf) + RIM, k * y, 61, 40, (0.07, 0.07, 0.10, 0.24)) for y in (-12, -48)]      # on the way round ball, help and the next defender stay in the picture
         ring = lambda i, t, r=0.85: [[*(s.at(i, t) + (x, y)), 0] for x in (-r, r) for y in (-r, r)]                          # nothing on the floor is cut by the edge
-        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + ring(s.open_man, tf) + R, k * -84, 62, 36, (0.05, 0.05, 0.08, 0.27))
+        # high in the picture: the gold edge of the floor passes over the words, not through them
+        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + ring(s.open_man, tf) + R, k * -84, 62, 36, (0.05, 0.05, 0.08, 0.27), rest=0.9)
         d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + ring(s.open_man, p1['t1']) + ring(s.shooter, p2['t1']) + RIM, k * -78, 62, 38, (0.05, 0.05, 0.10, 0.27))
         # release, the whole arc and the rim in one picture: from low behind him, his defender between him and the rim
         arc = [list(s.ball(t)) for t in np.linspace(s.shot['t0'], s.make, 12)]
@@ -439,9 +440,10 @@ class Piece:
     # ---- everything together
     def edit(self):
         s, T, L, b = self.s, self.T, self.s.L, self.b
-        # a line leaves before a figure comes to its place; nothing is written while the picture asks or while the board counts
+        # a line leaves before a figure comes to its place; nothing is written while the picture asks or while the board counts.
+        # the words of the second rotation leave with the catch: then the camera goes down behind the shooter and the lines of the floor would run through them
         cues = [(self.leave - 0.5, T['freeze'][0] + 1.3 * b, L['act_line']), (T['freeze'][0] + 4 * b, T['pass'][0] + 0.05, L['freeze_line']), (T['pass'][0] + 0.17, T['extra'][0] - 0.45, L['pass_line']),
-                (T['extra'][0] - 0.33, self.release - 0.12, L['extra_line']), (self.release + 0.05, T['extra'][1], L['end_line'])]
+                (T['extra'][0] - 0.33, min(self.release - 0.12, T['extra'][0] + 2 * b + 0.1), L['extra_line']), (self.release + 0.05, T['extra'][1], L['end_line'])]
         cover = 0.24                                                   # the navy of the last card has closed exactly on the last hit of the music
         layers = [{'type': 'hook', 't0': -0.75, 't1': round(T['question'][1] - 0.3, 3), 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1, 'size': title(L['question'])}},   # complete in the first picture: it is the cover
                   {'type': 'subtitles', 'args': {'y': 0.78, 'cues': [{'t0': round(a, 3), 't1': round(z, 3), 'text': x} for a, z, x in cues]}},
