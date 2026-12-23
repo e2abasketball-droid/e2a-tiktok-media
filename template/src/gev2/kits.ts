@@ -32,14 +32,14 @@ const finish = (key: string, c: HTMLCanvasElement) => {
 };
 const W = 2048, H = 1024;
 /** where things go on the UV cylinder of a jersey: m = metres per v, sx / sy keep the shape of the digits, numbers and word: height (m) and centre v */
-export type JerseyLayout = {m: number; sx: number; sy: number; front: [number, number]; back: [number, number]; word: [number, number]};
+export type JerseyLayout = {m: number; sx: number; sy: number; front: [number, number]; back: [number, number]; word: [number, number]; /** lines round the digits (trim, outline; part of the em) and extra space between two digits: thick lines close the gaps of an 8 at phone size */ ring?: [number, number]; gap?: number};
 export const LAYOUTS = {
   v32: {m: 0.734, sx: 1.04, sy: 0.86, front: [0.215, 0.555], back: [0.29, 0.5], word: [0.054, 0.325]},
-  a4: {m: 0.7661, sx: 1, sy: 0.756, front: [0.186, 0.598], back: [0.29, 0.462], word: [0.034, 0.424]},
+  a4: {m: 0.7661, sx: 1, sy: 0.756, front: [0.186, 0.598], back: [0.29, 0.462], word: [0.034, 0.424], ring: [0.11, 0.085], gap: 0.03},
 } satisfies Record<string, JerseyLayout>;
 /** jersey: UV cylinder, u around (frontU = centre of the chest), v down */
 export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: keyof typeof LAYOUTS = 'v32') => {
-  const Y = LAYOUTS[layout];
+  const Y: JerseyLayout = LAYOUTS[layout], [ringT, ringO] = Y.ring ?? [0.15, 0.075];
   const key = `J|${JSON.stringify(kit)}|${num}|${frontU}|${layout}`;
   const hit = texCache.get(key);
   if (hit) return hit;
@@ -70,14 +70,16 @@ export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: key
     g.lineJoin = 'round';
     const px = (hM / Y.m) * H / Y.sy / 0.86; // Anton cap height = 0.86 em
     g.font = `400 ${px}px Anton, Impact, sans-serif`;
-    g.lineWidth = px * 0.15;
+    const x0 = (px * (Y.gap ?? 0)) / 2;
+    if (Y.gap) g.letterSpacing = `${(px * Y.gap).toFixed(1)}px`;
+    g.lineWidth = px * ringT;
     g.strokeStyle = kit.trim;
-    g.strokeText(num, 0, px * 0.04);
-    g.lineWidth = px * 0.075;
+    g.strokeText(num, x0, px * 0.04);
+    g.lineWidth = px * ringO;
     g.strokeStyle = kit.outline;
-    g.strokeText(num, 0, px * 0.04);
+    g.strokeText(num, x0, px * 0.04);
     g.fillStyle = kit.number;
-    g.fillText(num, 0, px * 0.04);
+    g.fillText(num, x0, px * 0.04);
     g.restore();
   };
   const back = (frontU + 0.5) % 1;
