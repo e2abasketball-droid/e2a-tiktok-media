@@ -5,7 +5,7 @@ import type {FloorCtx, Palette} from '../floorLayer';
 import {registerPainter} from '../floorLayer';
 import type {V2} from './geom';
 import {area, bow, centre, clamp, contest, cut, dist, easeLock, easeOut, groundPath, HOOP, hull, lengthOf, lerp2, mix, pairs, passWindow, smooth, speedAt, team, TIMING, toLine} from './geom';
-import {arc, badge, beam, blend, blob, broken, edges, floorText, head, poly, pool, tint, wash} from './light';
+import {arc, badge, beam, blend, blob, broken, edges, floorFigure, floorText, head, poly, pool, tint, wash} from './light';
 import {quietSpot, wordSpots} from './place';
 
 type G = CanvasRenderingContext2D;
@@ -20,6 +20,8 @@ const down = (c: FloorCtx): V2 => { const r = (c.yaw * Math.PI) / 180; return [-
 const right = (c: FloorCtx): V2 => { const d = down(c); return [-d[1], d[0]]; };
 /** a word or a number on the wood, size = cap height in metres, on screen never under 34 px */
 const floorWord = (g: CanvasRenderingContext2D, c: FloorCtx, text: string, x: number, y: number, size: number, color: string, yaw: number, ink: number, align?: CanvasTextAlign) => floorText(g, text, x, y, Math.max(size, c.cap([x, y])), color, yaw, ink, align);
+/** a measured figure on the wood with its unit: 7.3 m, 0.4 s */
+const figure = (g: CanvasRenderingContext2D, c: FloorCtx, v: number, unit: string, m: V2, size: number) => floorFigure(g, v.toFixed(1), unit, m[0], m[1], Math.max(size, c.cap(m)), c.pal.ink, c.yaw, c.ink);
 const add = (p: V2, d: V2, k: number): V2 => [p[0] + d[0] * k, p[1] + d[1] * k];
 /** line with an arrow at the moving end; returns the end */
 const run = (g: G, c: FloorCtx, pts: V2[], p: number, o: {color: string; w: number; a?: number; lo?: number; dash?: number[]; arrow?: boolean; off?: number; glow?: number; from?: number}) => {
@@ -154,6 +156,43 @@ registerPainter('helpCommit', (g, c, a) => {
   // his own way to the ball
   if (a.t0 !== undefined) { const t0 = c.mark(a.t0); if (c.t > t0 + 0.1) run(g, c, groundPath(c.anim, a.d, t0, Math.min(c.t + 0.12, c.mark(a.t1 ?? 1e9))), 1, {color: ice, w: 0.045, a: 0.55, lo: 0.1, arrow: false}); }
 });
+/** {d, man, t0, t1}: the moment a defender leaves his man, LOUD: the whole way he goes as one wide arrow, two waves run out of his ring, and the thread to the man he leaves
+ *  breaks. For half a second with slow motion, `spec.calm` and one word (HELP) above him; helpCommit is the quiet version */
+registerPainter('helpStep', (g, c, a) => {
+  const t0 = c.mark(a.t0), t1 = c.mark(a.t1), ice = col(c, a, 'defence'), d = c.foot(a.d), m = c.foot(a.man), L = dist(d, m), th = ang(d, m), on = easeOut(c.since / 0.3), way = groundPath(c.anim, a.d, t0, t1);
+  for (let i = 0; i < 2; i++) { const u = (c.since - i * 0.2) / 0.75; if (u > 0 && u < 1) beam(g, arc(d[0], d[1], 0.5 + 1.7 * easeOut(u)), {color: ice, w: 0.09 * (1 - 0.6 * u), a: (1 - u) ** 1.2}, c.ink); }
+  run(g, c, way, easeOut(c.since / 0.42), {color: ice, w: 0.12, lo: 0.3});
+  mark(g, c, a.d, 'helper', on, {r: 0.6});
+  // the thread to his man: whole at first, then only pieces of it
+  const gone = smooth(0.25, 0.9, c.since);
+  if (L > 1.6) {
+    const line = edges([add(d, [Math.cos(th), Math.sin(th)], 0.75), add(m, [Math.cos(th), Math.sin(th)], -0.7)], false), k = 0.9 - 0.45 * gone;
+    beam(g, line, {color: ice, w: 0.05, a: k, under: 0.8, core: false}, c.ink);
+    beam(g, line, {color: ice, w: 0.05, a: k, dash: [mix(0.5, 0.12, gone), mix(0.02, 0.3, gone)], cap: 'butt', glow: 0, under: 0}, c.ink);
+  }
+});
+/** {steps: [{kind: 'help' | 'rotation', id, from, to, word?, at?} | {kind: 'pass', from, to, n?, bend?}], step?, draw?}: the lesson once more on the coach's board, ONE step per beat. The way
+ *  of a player is a whole line, a pass is dashed (the language of every coach's board); ice = defence, gold = attack. The newest step is loud, a rotation steps back when the
+ *  next one comes, the passes keep their gold and their number: what is left at the end is the sentence of the lesson */
+registerPainter('lessonSteps', (g, c, a) => {
+  const S = a.steps as any[], st = a.step ?? 0.48, dr = a.draw ?? 0.34, ice = c.pal.defence, gold = c.pal.attack;
+  S.forEach((s, i) => {
+    const age = c.since - i * st, A = g.globalAlpha, past = i < S.length - 1 ? smooth(st, st + 0.35, age) : 0;
+    if (age <= 0) return;
+    const on = easeOut(age / dr);
+    if (s.kind === 'pass') {
+      const p = pt(c, s.from), q = pt(c, s.to), b = bow(p, q, s.bend ?? 0.05), L = lengthOf(b), m = cut(b, 0, L * 0.5), h = m[m.length - 1], w = lerp2(p, q, 0.5), o = dist(w, h) || 1, k = (a.r ?? 0.42) + 0.34;
+      run(g, c, cut(b, 0.55, Math.max(0.9, L - 0.7)), on, {color: gold, w: 0.1, lo: 0.6, dash: [0.34, 0.24]});
+      mark(g, c, s.to, 'open', clamp((age - 0.12) / 0.3), {r: 0.66, a: mix(1, 0.45, past)});
+      if (s.n) badge(g, String(s.n), h[0] + ((h[0] - w[0]) / o) * k, h[1] + ((h[1] - w[1]) / o) * k, (a.r ?? 0.42) * easeLock(clamp((age - 0.08) / 0.28)), gold, c.yaw, c.ink);
+    } else {
+      g.globalAlpha = A * mix(1, s.kind === 'help' ? 0.8 : 0.3, past);
+      run(g, c, groundPath(c.anim, s.id, c.mark(s.from), c.mark(s.to)), on, {color: ice, w: 0.1, lo: 0.35});
+      if (s.word && s.at) { g.globalAlpha *= clamp((age - 0.05) / 0.15); floorWord(g, c, s.word, s.at[0], s.at[1], s.size ?? 0.6, ice, c.yaw, c.ink); }
+      g.globalAlpha = A;
+    }
+  });
+});
 /** {links: [{id, from, to}], steps?, ends?, size?, passes?: [[from, to]]}: way of every defender who rotates, numbered in the order they leave; steps = one after the other
  *  while frozen. ends = the number stands where he ARRIVES, on the free side of the bodies (the recap). passes = the ball's way over it, last, in gold */
 registerPainter('rotationChain', (g, c, a) => {
@@ -226,7 +265,7 @@ registerPainter('closeoutDistance', (g, c, a) => {
   beam(g, edges([P(r1), P(mix(r1, r0, on))], false), {color: ice, w: 0.045, fade: {a: P(r1), b: P(r0), lo: 0.5}}, c.ink);
   for (let r = 1; r < L - 0.6; r++) beam(g, edges([add(P(r), n, 0.14 * on), add(P(r), n, -0.14 * on)], false), {color: ice, w: 0.032, under: 0.6}, c.ink);
   const rt = right(c), s = n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1, m = add(P(mix(r1, r0, 0.5)), n, s * (0.42 + 0.35 * Math.abs(n[0] * rt[0] + n[1] * rt[1])));
-  if (a.number !== false && c.since > 0.15) floorWord(g, c, `${L.toFixed(1)} M`, m[0], m[1], a.size ?? 0.38, c.pal.ink, c.yaw, c.ink);
+  if (a.number !== false && c.since > 0.15) figure(g, c, L, 'm', m, a.size ?? 0.38);
 });
 /** floor round a player that belongs to him: a disc as wide as the way of the nearest defender, cut by the lines of the court, one thin ring per metre. The defender
  *  stands on its edge and pushes it in */
@@ -247,15 +286,17 @@ const disc = (g: G, c: FloorCtx, o: V2, r: number, color: string, on: number) =>
   beam(g, arc(o[0], o[1], R), {color, w: 0.05, a: 0.95}, c.ink);
   g.restore();
 };
-/** {id, by?}: how much floor he has: nobody of the defence (or not the named defender) is inside the disc; live */
+/** {id, by?, ring?: true = his ring as well}: how much floor he has: nobody of the defence (or not the named defender) is inside the disc; live */
 registerPainter('room', (g, c, a) => {
   const o = c.foot(a.id), L = a.by ? dist(c.foot(a.by), o) : Math.min(...others(c, 'X').map((q) => dist(q.p, o)));
   disc(g, c, o, L - 0.5, col(c, a, 'attack'), c.since / (a.draw ?? 0.6));
+  if (a.ring) mark(g, c, a.id, 'open', easeOut(c.since / D));
 });
 /** {d, o, from, n?, size?, tail?, number?, room?, side?: 1 | -1 = right or left of the way as the camera sees it, u?: place along the way from the receiver, 0..1, open?: false = no ring
  *  at the receiver, 'still' = it is there already}: ONE rotation as a coach counts it. The order number runs with the defender, behind him lies the way he has run, in front of
  *  him one bar per metre that is still missing, and the metres, live. The bars lie still on the wood (a ruler from the receiver): he eats them up. room = the disc of the
- *  floor that belongs to the receiver shrinks with it. {d, o} without n = a plain distance with strong bars */
+ *  floor that belongs to the receiver shrinks with it. {d, o} without n = a plain distance with strong bars. at: [x, y] = the figure stands still on this place (a generator
+ *  looks for it with the real camera) */
 registerPainter('chase', (g, c, a) => {
   const d = c.foot(a.d), o = c.foot(a.o), L = dist(d, o), th = ang(d, o), on = easeOut(c.since / D), ice = col(c, a, 'defence'), rt = right(c), dn = down(c), size = a.size ?? 0.5;
   const P = (r: number): V2 => [o[0] - Math.cos(th) * r, o[1] - Math.sin(th) * r], r0 = 0.66, r1 = L - 0.62, w = a.w ?? 0.1;
@@ -267,8 +308,11 @@ registerPainter('chase', (g, c, a) => {
   if ((n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1) !== (a.side ?? 1)) n = [-n[0], -n[1]];
   const near = smooth(1.35, 1.75, L), A = g.globalAlpha, wide = Math.abs(n[0] * rt[0] + n[1] * rt[1]);
   g.globalAlpha = A * near;
-  for (let k = 0; k < 9; k++) { const x0 = Math.max(r0, k + 0.07), x1 = Math.min(r1, k + 0.93), u = clamp(on * (r1 + 1) - k); if (x1 - x0 > 0.06 && u > 0) beam(g, edges([P(x0), P(mix(x0, x1, u))], false), {color: ice, w, cap: 'butt'}, c.ink); }
-  if (a.number !== false && c.since > 0.12) { const m = add(P(mix(r0, Math.max(r0, r1), a.u ?? 0.5)), n, size * 0.62 + 0.2 + size * 0.85 * wide); floorWord(g, c, `${L.toFixed(1)} M`, m[0], m[1], size, c.pal.ink, c.yaw, c.ink); }
+  if (r1 - r0 > 0.06) beam(g, edges([P(r0), P(mix(r0, r1, on))], false), {color: ice, w, core: false}, c.ink);      // one soft bed under all bars
+  for (let k = 0; k < 9; k++) { const x0 = Math.max(r0, k + 0.07), x1 = Math.min(r1, k + 0.93), u = clamp(on * (r1 + 1) - k); if (x1 - x0 > 0.06 && u > 0) beam(g, edges([P(x0), P(mix(x0, x1, u))], false), {color: ice, w, cap: 'butt', glow: 0, under: 0}, c.ink); }
+  // `at` = one place on the floor for the whole life of the figure: it stands still while it counts, also when he has arrived
+  if (a.at) g.globalAlpha = A;
+  if (a.number !== false && c.since > 0.12) figure(g, c, L, 'm', a.at ?? add(P(mix(r0, Math.max(r0, r1), a.u ?? 0.5)), n, size * 0.62 + 0.2 + size * 0.85 * wide), size);
   g.globalAlpha = A;
   // the order number: behind him seen from the receiver, but on the side of the camera, so that neither his body nor the bars cover it
   if (a.n) { const v: V2 = [-Math.cos(th) + 0.8 * dn[0], -Math.sin(th) + 0.8 * dn[1]], l = Math.hypot(v[0], v[1]), q = l > 0.35 ? add(d, [v[0] / l, v[1] / l], 0.98) : add(d, rt, -0.98 * (a.side ?? 1)); badge(g, String(a.n), q[0], q[1], (a.r ?? 0.34) * easeLock(clamp(c.since / 0.3)), ice, c.yaw, c.ink); }
@@ -326,7 +370,7 @@ registerPainter('contestClock', (g, c, a) => {
   beam(g, arc(p[0], p[1], r), {color: c.pal.space, w: 0.02, a: 0.5, glow: 0.4}, c.ink);
   if (f > 0.02) beam(g, arc(p[0], p[1], r, a0, a0 + Math.PI * 2 * f * on), {color, w: 0.1}, c.ink);
   // the seconds stand below the ring; side = degrees round it (90 = right, -90 = left), clear of the ring at every size
-  if (a.number !== false && c.since > 0.15) { const z = ((a.side ?? 0) * Math.PI) / 180, h = a.size ?? 0.4, m = add(add(p, down(c), (0.92 + h / 2) * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))), right(c), (0.8 + 1.25 * h) * Math.sin(z)); floorWord(g, c, `${s.toFixed(1)} S`, m[0], m[1], h, c.pal.ink, c.yaw, c.ink); }
+  if (a.number !== false && c.since > 0.15) { const z = ((a.side ?? 0) * Math.PI) / 180, h = a.size ?? 0.4, m = add(add(p, down(c), (0.92 + h / 2) * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))), right(c), (0.8 + 1.25 * h) * Math.sin(z)); figure(g, c, s, 's', m, h); }
 });
 /** {att: [ids], def: [ids]}: who can take whom; the attacker nobody can take lights up */
 registerPainter('superiority', (g, c, a) => {

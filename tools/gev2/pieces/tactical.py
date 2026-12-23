@@ -1,26 +1,31 @@
 #!/usr/bin/env python3
-"""E2A TACTICAL PRO: one lesson of about 19 seconds, written from the play and its intelligence.
+"""E2A TACTICAL PRO: one lesson of about 20 seconds, written from the play and its intelligence.
 
     python3 tools/gev2/pieces/tactical.py gev2-rotation --out /tmp/gev2/out/tac/rotation.json
-    python3 tools/gev2/pieces/tactical.py gev2-zone23   --out /tmp/gev2/out/tac/zone23.json
+    python3 tools/gev2/pieces/tactical.py gev2-zone23 --chain --out /tmp/gev2/out/tac/zone23_chain.json     # only the idea, 7 s: help -> next pass -> open man
     cd template && node scripts/gev2-export.mjs /tmp/gev2/out/tac/rotation.json /tmp/gev2/out/tac/rotation.mp4 --preset reel --serve <bundle>
 
-Idea of the piece: the camera goes where the ball goes. It starts on the coach's board, stands behind the attacker, and when the picture
-freezes it travels round to the weak side: the viewer finds the open man himself, half a second before the graphic does.
-Every number on the screen is measured in the play (feet of the drawn bodies, <play>.intel.json). Nothing here is typed in metres or seconds
-when a mark, an event or a beat exists. Another play = one entry in LESSON (three marks and nine short texts).
+Idea of the piece: a question on the picture of the decision, and a camera that goes for the answer. The film opens with what the man with the ball sees (the open man is in the
+picture, small and far away), runs back to the start, plays the drive, stops at the same moment, and this time the camera travels round to the weak side: the viewer finds the
+open man himself, half a second before the graphic does. One idea carries the whole film: DISTANCE. The same figure in the same place counts how far the defence still has to run.
+Every number on the screen is measured in the play (feet of the drawn bodies, <play>.intel.json). Nothing here is typed in metres or seconds when a mark, an event or a beat
+exists. Another play = one entry in LESSON (three marks and eight short texts).
 
 SHOT TABLE (beats of 0.48 s)
  #  name      beats  what the viewer gets                             why                                camera                              words
- 1  question    4    the half court as on a board, spacing once       five and five, one question        aerial, basket up                   the question
- 2  act         5    the ball attacks, one defender has to leave      the cause of everything            behind the attacker, drives with him who has to help
- 3  freeze      7    time stands still, the camera goes round,        he finds the open man himself,     weak side, open man in front,       the distance
-                     then the free floor and the distance             then the picture proves it         rim behind them
- 4  pass        5    first pass, first rotation, metres run live      the order of the defence           same place, follows the ball         first rotation
- 5  extra       8    second pass, second rotation: the longest way    the answer, and why it is open     behind the shooter, rim ahead       seconds before a hand is there
- 6  recap       7    the chain once: 1 help, 2 and 3 rotations        one picture to take home           the board, then nearer to the chain the rule
- 7  closing     4    logo                                             the signature                      navy                                MORE THAN A GAME
-Shots 2-5 are one take: no cut can lose the direction of the attack.
+ 1  question    4    the decision stands still, then back to the      a question on a picture that        what he sees: ball near, help in     the question (complete in
+                     start (last beat)                                hides the answer                    front of him, the far corner         the first frame: the cover)
+ 2  act         6    the drive; on beat 3 one defender leaves his     the cause of everything: the        behind him, a step to the side (his  who has to help
+                     man: slow, all others step back, HELP            loudest second of the film          back would hide the ball)
+ 3  freeze      7    time stands still, the camera goes round, then   he finds the open man himself,      over the play to the weak side,      his man is alone
+                     the free floor and the distance                  then the picture proves it          ball and next defender stay in it
+ 4  pass        5    first pass, first rotation, metres run live      the order of the defence            same place, follows the ball         first rotation
+ 5  extra       8    second pass, second rotation: the longest way,   the answer, and why it is open      down behind the shooter: release,    the second one is late
+                     the figure stands while he catches, the shot                                          whole arc and rim in one picture     shoot on the catch
+ 6  recap       7    help, pass, rotation, pass: one step per beat    one picture to take home            the coach's board, basket up          the rule (from step 4)
+ 7  closing     5    logo                                             the signature                       navy                                 MORE THAN A GAME
+Shots 1-5 are one take: no cut can lose the direction of the attack.
+Colours: gold = attack, the free man, a pass. Pale blue = defence and the way it has to run. White = what is measured. No numbers on the defenders: they were read as jerseys.
 """
 import argparse
 import json
@@ -35,24 +40,25 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'gev2'))
 from anim import Anim  # noqa: E402
 
-BEATS = {'question': 4, 'act': 5, 'freeze': 7, 'pass': 5, 'extra': 8, 'recap': 7, 'closing': 4}
+BEATS = {'question': 4, 'act': 6, 'freeze': 7, 'pass': 5, 'extra': 8, 'recap': 7, 'closing': 5}
 #: 125 bpm. The quiet part of the track (15.8-18.7) is the frozen picture, its climax (19.2) the first pass, the next phrase (23.04) the ball in the net,
 #: its last hit (26.88) the closing card; one bar (21.12-23.04) is played twice so that everything falls into place
 MUSIC = {'src': 'music/cinematic/cine-01.mp3', 'beat': 0.48, 'climax': 19.2, 'bar': (21.12, 23.04), 'last': 26.88}
-#: what only a person can write: three marks of the play and the words
+#: what only a person can write: three marks of the play and the words (`chain`: the same for the short cut)
 LESSON = {
     'gev2-rotation': {
         'open': 'start', 'act': 'jab.end', 'freeze': 'KICK',
         'kicker': 'Drive & kick', 'question': ['Who is', 'open?'],
         'act_line': 'The low man has to help.', 'freeze_line': 'His man is alone.',
         'pass_line': 'First rotation gets there.', 'extra_line': 'The second one is late.', 'end_line': 'Shoot on the catch.',
-        'recap_line': 'One help. Two rotations.', 'rule': ['Two passes', 'beat one help.']},
+        'rule': ['Two passes', 'beat one help.']},
     'gev2-zone23': {
         'open': 'start', 'act': 'corner.release', 'freeze': 'FEED',
         'kicker': '2-3 zone', 'question': ['Where is', 'the gap?'],
         'act_line': 'Overload: three on one side.', 'freeze_line': 'Ball in the gap. Who cuts?',
         'pass_line': 'The cutter draws the last man.', 'extra_line': 'One more: the dump-off.', 'end_line': 'Finish strong.',
-        'recap_line': 'Overload. Gap. Dump-off.', 'rule': ['Pull the zone.', 'Hit the gap.']},
+        'rule': ['Pull the zone.', 'Hit the gap.'],
+        'chain': {'freeze': 'DUMP', 'act_line': 'The cutter draws the last man.', 'freeze_line': 'His man is alone.', 'pass_line': 'One more pass.', 'end_line': 'Open man. Finish.'}},
 }
 HOOP = (0.0, 1.575, 3.05)
 RIM = [[0.23, 1.575, 3.05], [-0.23, 1.575, 3.05]]
@@ -66,11 +72,11 @@ ROOM = {'kind': 'studio', 'bg': '#0C1426', 'bgTop': '#070C18', 'wall': '#15223F'
 class Story:
     """who does what, read from the ball events, the marks and the intelligence"""
 
-    def __init__(self, name, anim_dir):
+    def __init__(self, name, anim_dir, chain=False):
         self.name = name
         self.play = json.load(open(f'{ROOT}/template/tactical/plays/{name}.json'))
         self.intel = json.load(open(f'{ROOT}/template/tactical/plays/{name}.intel.json'))
-        self.L = LESSON[name]
+        self.L = {**LESSON[name], **(LESSON[name]['chain'] if chain else {})}
         self.anim = Anim.load(f'{anim_dir}/{name}.anim.json')
         self.J = {i: self.anim.joints(i) for i in self.anim.players}
         M = self.M = self.play['marks']
@@ -145,7 +151,7 @@ def axes(yaw, pitch):
 
 def fit(P, yaw, pitch, fov, safe=(0.05, 0.05, 0.12, 0.2), rest=0.5, rad=0.1, asp=9 / 16):
     """nearest camera with this view that keeps all points inside the safe area (left, right, top, bottom); closed form.
-    rest = where the group sits when there is room left: 0 = high in the picture, 1 = low"""
+    rest = where the group sits when there is room left: 0 = low in the picture, 1 = high"""
     f, u, r = axes(yaw, pitch)
     T = math.tan(math.radians(fov) / 2)
     sl, sr, st, sb = safe
@@ -185,28 +191,14 @@ def edges(r):
     return np.array([-math.sin(y), math.cos(y)]), rt[:2] / np.linalg.norm(rt[:2])
 
 
-def word(r, m, size):
-    """box on the screen of a figure like 7.3 M that lies on the floor at m"""
+#: width of a figure like 7.3 m in cap heights: cells of light.ts FIGURE (two figures, the point, the gap, the unit in lower case)
+FIGURE = {'m': (2 * 0.505 + 0.235 + 0.09 + 0.62 * 0.76) / 0.86, 's': (2 * 0.505 + 0.235 + 0.09 + 0.62 * 0.44) / 0.86}
+
+
+def word(r, m, size, unit='m'):
+    """box on the screen of a figure like 7.3 m that lies on the floor at m"""
     dn, right = edges(r)
-    return bounds(r, [[*(m + right * size * 1.3 * a + dn * size * 0.6 * z), 0] for a in (-1, 1) for z in (-1, 1)])
-
-
-def figure(s, r, t, d, o, size, side, u):
-    """box on the screen of the metres that the painter `chase` writes beside the way of d to o (same formula as in vfx/painters.ts); None = he is there"""
-    right, P, Q = edges(r)[1], s.at(o, t), s.at(d, t)
-    L = float(np.linalg.norm(Q - P))
-    if L < 1.6:
-        return None
-    way = (Q - P) / L
-    n = np.array([-way[1], way[0]])
-    n = n if (n @ right >= 0) == (side > 0) else -n
-    return word(r, P + way * (0.66 + u * max(0, L - 0.62 - 0.66)) + n * (size * 0.62 + 0.2 + size * 0.85 * abs(n @ right)), size)
-
-
-def seconds(s, r, t, i, size, side):
-    """box on the screen of the seconds of the painter `contestClock` (same formula)"""
-    (dn, right), z = edges(r), math.radians(side)
-    return word(r, s.at(i, t) + dn * ((0.92 + size / 2) * math.cos(z) + 0.12 * abs(math.sin(z))) + right * (0.8 + 1.25 * size) * math.sin(z), size)
+    return bounds(r, [[*(m + right * size * FIGURE[unit] / 2 * a + dn * size * 0.55 * z), 0] for a in (-1, 1) for z in (-1, 1)])
 
 
 def play_at(time, c):
@@ -247,171 +239,219 @@ def title(lines, width=0.845, top=176):
 
 # ------------------------------------------------------------------------------------------------ the piece
 class Piece:
-    def __init__(self, story, view='take', tier=None):
-        self.s, self.view, self.tier, b = story, view, tier, MUSIC['beat']
+    def __init__(self, story, tier=None):
+        self.s, self.tier, b = story, tier, MUSIC['beat']
         self.T, t = {}, 0.0
         for k, n in BEATS.items():
             self.T[k] = (round(t, 4), round(t + n * b, 4))
             t += n * b
         self.end = round(t, 4)
         self.b = b
-        #: the shot runs at its real speed and falls on the phrase of the music; half a beat after the catch the metres become seconds
+        #: the shot runs at its real speed and falls on the phrase of the music
         self.release = self.T['extra'][0] + 7 * b - (story.make - story.shot['t0'])
-        self.tick = self.T['extra'][0] + 2.55 * b
+        #: the defender leaves his man exactly on a beat
+        self.leave = self.T['act'][0] + 3 * b
 
     # ---- shots
-    def spec(self, dur, time, camera, cam, **more):
+    def spec(self, dur, time, camera, cam, court=None, **more):
         n = self.s.name
         return {'anim': f'gev2/anim/{n}.anim.json', 'play': self.s.play, 'style': 'tacticalPro', 'fps': FPS, 'duration': round(dur, 4),
-                'time': [[round(a, 4), round(p, 4)] for a, p in time], 'camera': camera, 'cam': cam, 'overrides': {'arena': ROOM, 'court': {'wordSides': False}}, **more}
-
-    def board(self, pitch=30, safe=(0.02, 0.02, 0.34, 0.2)):
-        """the coach's board: the whole half court from above, basket up"""
-        yaw = {'ball': 90, 'weak': -90}.get(self.view, 0) * self.s.side
-        P = [[x, y, 0] for x in (-7.5, 7.5) for y in (0, 10.2 if yaw == 0 else 9.4)]
-        return fit(P, yaw, pitch, 30, safe if yaw == 0 else (0.03, 0.03, 0.14, 0.14), rest=0.25)
-
-    def question(self):
-        s, T = self.s, self.T['question']
-        d = T[1] - T[0]
-        A = [i for i in s.J if i[0] == 'O']                            # flat like a board, then it tilts and the marks become players
-        return self.spec(d, [[0, s.t_open], [d, s.t_act]], moves(self.board(22), [(-0.3, d + 0.1, self.board(36))], d, 0), {'role': 'aerial', 'why': 'the board every coach knows: five and five, one question'},
-                         house=[{'at': 0, 'key': 0.72, 'hall': 0.75}],
-                         floor=[{'painter': 'spacingGrid', 'args': {'ids': A, 'numbers': False, 'role': 'attack'}, 'clip': [0.12, d], 'in': 0.1, 'out': 0.2}])
+                'time': [[round(a, 4), round(p, 4)] for a, p in time], 'camera': camera, 'cam': cam, 'overrides': {'arena': ROOM, 'court': {'wordSides': False, **(court or {})}}, **more}
 
     def poses(self):
-        """camera places of the one take: behind the attacker, then the weak side, then behind the shooter"""
+        """camera places of the one take: what the man with the ball sees, behind the attacker, over the play, the weak side, behind the shooter"""
         s, k = self.s, self.s.side
         B, R = s.body, RIM + BOARD
         run = lambda ids, *ts: [p for i in ids for t in ts for p in B(i, t)]
         mark = [e['d'] for e in s.chasers]
-        yaw = {'take': (42, 38, -84, -78, -74), 'classic': (0, 0, 0, 0, 0), 'ball': (42, 38, 75, 75, 70), 'weak': (-90, -88, -84, -78, -74)}[self.view]
         ta, tf = s.t_act + 0.15, s.t_freeze
         p1, p2 = s.first, s.last
         # chosen by the size of the players that matter (search over yaw, pitch, lens): a long lens from far away keeps the far group large as well
-        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * yaw[0], 67, 42, (0.07, 0.07, 0.09, 0.28))
-        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.2, tf) + R, k * yaw[1], 67, 42, (0.07, 0.07, 0.09, 0.29))      # it drives with him
-        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + R, k * yaw[2], 62, 36, (0.06, 0.06, 0.08, 0.27))
-        d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + RIM, k * yaw[3], 63, 38, (0.06, 0.08, 0.10, 0.27))
-        e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + R, k * yaw[4], 70, 40, (0.07, 0.10, 0.09, 0.28))
-        e['dist'] = max(e['dist'], 10.0)                               # room for the floor and its figures, also when the shot is a layup
-        return a, b, c, d, e
+        # the answer is in the picture, far away; the beaten man stands beside the ball, not before it; the camera is on its way round already while the question is asked
+        q0, q = (fit(run([s.handler, s.helper, s.open_man, s.shooter, mark[0]], tf), k * y, 72, 38, (0.09, 0.025, 0.38, 0.14), rest=0.4) for y in (73, 67))      # no half board at the edge
+        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * 36, 76, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)
+        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 27, 77, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him, a step to the side: from straight behind his back hides the ball; so low that the arc does not run through the subtitle
+        m = [fit(run([s.handler, s.near_ball, s.helper, mark[0]], tf) + RIM, k * y, 61, 40, (0.07, 0.07, 0.10, 0.24)) for y in (-12, -48)]      # on the way round ball, help and the next defender stay in the picture
+        ring = lambda i, t, r=0.85: [[*(s.at(i, t) + (x, y)), 0] for x in (-r, r) for y in (-r, r)]                          # nothing on the floor is cut by the edge
+        # both high in the picture: the gold lines round the floor (9.47 and 9.97 m from the middle) pass over the words, not through them
+        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + ring(s.open_man, tf) + R, k * -84, 62, 36, (0.05, 0.05, 0.08, 0.27), rest=1)
+        d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + ring(s.open_man, p1['t1']) + ring(s.shooter, p2['t1']) + RIM, k * -78, 62, 38, (0.05, 0.05, 0.10, 0.27), rest=0.6)
+        # release, the whole arc and the rim in one picture: from low behind him, his defender between him and the rim
+        arc = [list(s.ball(t)) for t in np.linspace(s.shot['t0'], s.make, 12)]
+        e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + arc + R, k * -74, 77, 40, (0.05, 0.08, 0.065, 0.25), rest=0.6)
+        e['dist'] = max(e['dist'], 9.0)                                # room for the floor, also when the shot is a layup
+        return q0, q, a, b, m, c, d, e
 
     def take(self):
+        """question, drive, frozen picture, both passes and the shot without a cut"""
         s, T, b = self.s, self.T, self.b
-        t0, d = T['act'][0], T['extra'][1] - T['act'][0]
-        at = lambda name, beats=0.0: T[name][0] - t0 + beats * b      # seconds of this shot, counted in beats of a part
-        fz, ps, ex = at('freeze'), at('pass'), at('extra')
+        d, ac, fz, ps, ex, lv = T['extra'][1], T['act'][0], T['freeze'][0], T['pass'][0], T['extra'][0], self.leave
         p1, p2, sh = s.first, s.last, s.shot
-        # ---- time: full speed, still, slow while the defence runs, still again on the catch, full speed for the shot
-        fly, go = s.make - sh['t0'], self.release - t0
-        time = [[0, s.t_act], [fz - 0.42, s.t_freeze - 0.2], [fz, s.t_freeze], [ps - 0.3, s.t_freeze + 0.004], [ps, p1['t0']], [ps + 5 * b * (p1['t1'] - p1['t0']) / (p2['t0'] - p1['t0']), p1['t1']],
-                [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
-        a, bb, c, dd, e = self.poses()
-        legs = [(0.3, fz, bb), (fz - 0.4, fz + 3 * b, c, 16), (ps, ps + 4 * b, dd), (ex + 0.3 * b, ex + 3.2 * b, e)]
-        cam = moves(a, legs, d)
-        return self.spec(d, time, cam, {'role': 'tactical', 'why': 'the camera goes where the ball goes: behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()}, **self.graphics(at, cam, time, go))
+        fly, go, tf = s.make - sh['t0'], self.release, s.t_freeze
+        # ---- time: the decision stands still (the ball is over his head: everybody can see it), back to the start, full speed, slow while he leaves his man, still, slow while the defence runs, full speed for the shot
+        time = [[0, tf - 0.006], [ac - 0.55, tf], [ac - 0.04, s.t_act]]
+        if s.help:
+            time += [[lv - 0.06, s.help['t0'] - 0.1], [lv + 0.82, s.help['t0'] + 0.32]]
+        time += [[fz - 0.3, tf - 0.2], [fz, tf], [ps - 0.3, tf + 0.004], [ps, p1['t0']], [ps + 5 * b * (p1['t1'] - p1['t0']) / (p2['t0'] - p1['t0']), p1['t1']],
+                 [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
+        q0, q, a, bb, m, c, dd, e = self.poses()
+        # the turn begins while he still runs and goes through the stop of time: the next defender is in the picture a third of a second after it
+        legs = [(-0.9, ac - 0.4, q), (ac - 0.7, ac + 0.18, a), (ac + 0.2, lv + 0.6, bb), (fz - 0.7, fz + 1.3 * b, m[0]), (fz + 0.3 * b, fz + 3.0 * b, m[1]), (fz + 1.2 * b, fz + 3.9 * b, c), (ps, ps + 4 * b, dd), (ex + 1.5 * b, go + 0.1, e)]
+        cam = moves(q0, legs, d, 0.004)
+        return self.spec(d, time, cam, {'role': 'tactical', 'why': 'one take: what he sees, back to the start, behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()},
+                         **self.graphics(cam, time, go))
 
     def essential(self):
         """who has to be in the picture, by play time (read by scripts/gev2-cam.mts check)"""
         s = self.s
-        return [{'ids': [s.handler, s.near_ball, s.helper], 't0': s.t_act, 't1': s.t_freeze - 0.01}, {'ids': [s.helper, s.open_man, s.shooter, s.chasers[0]['d']], 't0': s.t_freeze + 0.0015, 't1': s.last['t0']},
+        return [{'ids': [s.handler, s.near_ball, s.helper], 't0': s.t_act, 't1': s.t_freeze - 0.21}, {'ids': [s.helper, s.open_man, s.shooter, s.chasers[0]['d']], 't0': s.t_freeze + 0.0015, 't1': s.last['t0']},
                 {'ids': [s.shooter, s.chasers[-1]['d']], 't0': s.last['t0'], 't1': s.make}]
 
-    def quiet(self, cam, time, clip, box, places, low=0.715):
-        """the first best place of a figure on the floor for the whole time it stands: no body before it, no app button over it, seen with the real camera"""
+    def place(self, cam, time, clip, size, width, lines=lambda t: [], ring=lambda t: [], low=0.715, step=0.3):
+        """the quiet place on the floor for a figure or a word for its WHOLE life, found with the real camera: no body before it, no foot on it, no line under it, inside the
+        picture, clear of the app buttons, near the way it speaks about. It never moves: only its value changes"""
+        s, X, Y = self.s, np.arange(-7.3, 8.3, step), np.arange(0.4, 11.5, step)
+        M = np.array([(x, y) for x in X for y in Y])
+        cost, worst, n = np.zeros(len(M)), np.zeros(len(M)), 11
+        for k in range(n):
+            before = cost.copy()
+            c = clip[0] + 0.1 + (clip[1] - clip[0] - 0.15) * k / (n - 1)
+            r, t = cam[min(len(cam) - 1, int(round(c * FPS)))]['rig'], play_at(time, c)
+            f, u, rt = axes(r['yaw'], r['pitch'])
+            dn, right = edges(r)
+            H, V, hw, hh = np.array(r['target']) - f * r['dist'], math.tan(math.radians(r['fov']) / 2), size * width / 2, size * 0.55
+            P = np.stack([np.c_[M + right * hw * a + dn * hh * z, np.zeros(len(M))] for a in (-1, 1) for z in (-1, 1)], 1) - H
+            D = P @ f
+            sx, sy = 0.5 + 0.5 * (P @ rt) / (D * V * 9 / 16), 0.5 - 0.5 * (P @ u) / (D * V)
+            x0, x1, y0, y1 = sx.min(1), sx.max(1), sy.min(1), sy.max(1)
+            side = np.abs(P[..., 0] + H[0])
+            cost += 0.8 * ((side.min(1) < 7.62) & (side.max(1) > 7.38))      # white figures do not lie on the white sideline
+            cost += 8 * (np.maximum(0, 0.055 - x0) + np.maximum(0, x1 - np.where(y1 > 0.5, 0.88, 0.94)) + np.maximum(0, y1 - low) + np.maximum(0, 0.3 - y0))
+            for i in s.J:
+                a0, b0, a1, b1 = bounds(r, s.body(i, t))
+                cost += 1.5 * np.maximum(0, np.minimum(x1, a1 + 0.014) - np.maximum(x0, a0 - 0.014)) * np.maximum(0, np.minimum(y1, b1 + 0.006) - np.maximum(y0, b0)) / ((x1 - x0) * (y1 - y0))
+            for p, q in lines(t):
+                W = p + (q - p) * np.linspace(0, 1, 15)[:, None]
+                rel = W[None] - M[:, None]
+                cost += 0.12 * ((np.abs(rel @ right) < hw + 0.2) & (np.abs(rel @ dn) < hh + 0.16)).sum(1)
+                cost += 0.11 * np.linalg.norm(M - (p + q) / 2, axis=1) - 0.05 * (M - (p + q) / 2) @ dn      # beside the way, rather on the side of the camera: larger there
+            for p in ring(t):
+                rel = M - p
+                cost += 0.6 * ((np.abs(rel @ right) < hw + 0.62) & (np.abs(rel @ dn) < hh + 0.62))
+            worst = np.maximum(worst, cost - before)
+        cost = cost / n + 0.7 * worst                                  # one bad moment is enough to lose a figure
+        return [round(float(x), 2) for x in M[int(np.argmin(cost))]], float(cost.min())
+
+    def still(self, cam, time, clip, size, who):
+        """where a figure about these pairs (defender at a play second, receiver) stands for the whole clip"""
+        s = self.s
+        at, cost = self.place(cam, time, clip, size, FIGURE['m'], lines=lambda t: [(s.at(who(t)[0], t), s.at(who(t)[1], t))], ring=lambda t: [s.at(i, t) for i in who(t)])
+        self.log.append(f"{'>'.join(who(play_at(time, clip[0])))} at {at} cost {cost:.2f}")
+        return at
+
+    def number(self, floor, cam, time, d, o, clip, size, at=None, soft=0.1, **args):
+        """metres between two players, live: the bars and the ring move, the figure stands still; soft = 0: it takes over what is there from one frame to the next"""
+        at = at or self.still(cam, time, clip, size, lambda t: (d, o))
+        floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, 'size': size, 'at': at, **args}, 'clip': [round(q, 4) for q in clip], 'in': soft, 'out': 0.1})
+
+    def graphics(self, cam, time, go):
+        s, b, T = self.s, self.b, self.T
+        ac, fz, ps, ex, lv = T['act'][0], T['freeze'][0], T['pass'][0], T['extra'][0], self.leave
+        floor, fx, calm, labels, self.log = [], [], [], [], []
+        ch1, ch2 = s.chasers[0], s.chasers[-1]
+        if s.help:                                                     # the loudest moment of the film: one thing, everything else steps back
+            floor.append({'painter': 'helpStep', 'args': {'d': s.helper, 'man': s.open_man, 't0': round(s.help['t0'] - 0.1, 3), 't1': round(s.t_freeze - 0.1, 3)}, 'clip': [lv, fz + 0.2], 'in': 0.04, 'out': 0.25})
+            calm.append({'clip': [lv - 0.06, lv + 1.0], 'players': [s.helper, s.handler], 'k': 0.85, 'in': 0.14, 'out': 0.4})
+            labels.append({'text': 'HELP', 'on': s.helper, 'clip': [lv, fz + 0.1], 'px': 80, 'role': 'defence', 'in': 0.16})
+        g = fz + 4 * b                                                 # nearly four beats of camera: the viewer looks first
+        c2 = ex + 2 * b                                                # the second catch
+        # never more than two graphics: the figure carries the ring and the floor of the receiver itself (still = it is there already)
+        near = s.nearest(s.t_freeze, s.at(s.open_man, s.t_freeze), 'X')
+        d0, same = s.helper if s.help else near, ch1['o'] == s.open_man
+        # the same disc and the same ring go over to the next graphic between two frames: a fade out and a fade in would blink
+        still = same and near == ch1['d']
+        over = (round(ps * FPS) - 0.5) / FPS if still else ps - 0.02
+        floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near, 'ring': True}, 'clip': [g, round(over if still else ps, 4)], 'in': 0.1, 'out': 0 if still else 0.1})
+        # one place beside the open man for both: first how far his own man is, then how far the next one still has to run
+        at = self.still(cam, time, [g + 0.6 * b, ex - 0.2], 1.05, lambda t: (d0 if t < s.t_freeze + 0.006 else ch1['d'], s.open_man)) if same else None
+        # a breath between the two: another defender is measured, the number does not jump
+        self.number(floor, cam, time, d0, s.open_man, [g + 0.6 * b, ps - 0.2], size=1.05, at=at, open=False)
+        fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
+        self.number(floor, cam, time, ch1['d'], ch1['o'], [over, ex - 0.2], size=1.05, at=at, soft=0 if still else 0.1, room='still' if still else True, open='still' if same else True, **{'from': ch1['t0']})
+        # there a moment before the ball leaves: the whole way can be read, then it runs, it stands while he catches (that is the room he has) and leaves before the camera goes down
+        self.number(floor, cam, time, ch2['d'], ch2['o'], [ex - 0.22, min(go, c2 + 0.84)], size=1.05, room=True, **{'from': s.t_freeze})
+        # the two the figure speaks about and the man with the ball keep their light; one goes over into the next (0.3 s), the hall does not pulse
+        for a, z, who in ((g + 0.6 * b - 0.1, ps + 0.05, [d0, s.open_man, s.handler]), (ps - 0.25, ex, [ch1['d'], ch1['o'], s.handler]), (ex - 0.3, go - 0.1, [ch2['d'], ch2['o'], s.last['from']])):
+            calm.append({'clip': [round(a, 3), round(z, 3)], 'players': who, 'k': 0.55, 'in': 0.3, 'out': 0.3})
+        fx.append({'fx': 'shotArc', 'args': {'from': s.shot['t0'], 'to': round(s.make, 3)}, 'clip': [go, T['extra'][1]], 'in': 0.05, 'out': 0.05})
+        # light: full for the question, a little under full so that white words read on the pale floor; the hall goes down when time stops, the graphics carry the picture; full light comes with the shot
+        play, still = {'key': 0.85, 'rim': 1, 'hall': 0.9}, {'key': 0.5, 'rim': 0.9, 'hall': 0.55}
+        house = [{'at': 0, 'key': 0.95, 'rim': 1.15, 'hall': 1.15}, {'at': ac - 0.5, 'key': 0.95, 'rim': 1.15, 'hall': 1.15}, {'at': ac, **play}, {'at': fz - 0.1, **play}, {'at': fz + 1.6 * b, **still}, {'at': ex + 2.8 * b, **still},
+                 {'at': go, 'key': 0.95, 'rim': 1, 'hall': 1}]
+        return {'floor': floor, 'fx': fx, 'calm': calm, 'labels': labels, 'house': house}
+
+    def bend(self, p, till):
+        """half a metre of bow to the side on which the number of this pass (same formula as in `lessonSteps`) stays free of bodies until the picture stands"""
         s, best = self.s, None
-        for n, place in enumerate(places):
-            cost = 0.004 * n
-            for k in range(9):
-                c = clip[0] + 0.2 + (clip[1] - clip[0] - 0.3) * k / 8
-                r, t = cam[min(len(cam) - 1, int(round(c * FPS)))]['rig'], play_at(time, c)
-                q = box(r, t, *place)
-                if not q:
-                    continue
-                x0, y0, x1, y1 = q
-                cost += 6 * (max(0, 0.05 - x0) + max(0, x1 - (0.88 if y1 > 0.5 else 0.93)) + max(0, y1 - low))
-                for i in s.J:
-                    a0, b0, a1, b1 = bounds(r, s.body(i, t))
-                    cost += max(0, min(x1, a1 + 0.012) - max(x0, a0 - 0.012)) * max(0, min(y1, b1) - max(y0, b0)) / max(1e-6, (x1 - x0) * (y1 - y0))
-            if best is None or cost < best[0]:
-                best = (cost, place)
+        for sign in (1, -1):
+            a, z = s.at(p['from'], p['t0']), s.at(p['to'], p['t1'])
+            L = float(np.linalg.norm(z - a))
+            n = np.array([-(z - a)[1], (z - a)[0]]) / L * sign
+            m = (a + z) / 2 + n * (0.25 + 0.76)
+            room = min(math.dist(m, s.at(i, t)) for i in s.J for t in np.linspace(p['t1'], till + 0.06, 7))
+            if best is None or min(room, 1.6) > best[0] + 0.05:
+                best = (min(room, 1.6), round(sign * 0.5 / L, 3))
         return best[1]
 
-    def number(self, floor, cam, time, d, o, clip, size, **args):
-        """metres between two players, live"""
-        side, u = self.quiet(cam, time, clip, lambda r, t, side, u: figure(self.s, r, t, d, o, size, side, u), [(1, 0.5), (-1, 0.5), (1, 0.36), (-1, 0.36), (1, 0.64), (-1, 0.64)])
-        floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, 'size': size, 'side': side, 'u': u, **args}, 'clip': [round(q, 3) for q in clip], 'in': 0.1, 'out': 0.1})
-
-    def graphics(self, at, cam, time, go):
-        s, b, T0 = self.s, self.b, self.T['act'][0]
-        fz, ps, ex = at('freeze'), at('pass'), at('extra')
-        floor, fx = [], []
-        ch1, ch2 = s.chasers[0], s.chasers[-1]
-        clip = lambda t: fz * (t - s.t_act) / (s.t_freeze - s.t_act)
-        if s.beaten:
-            q = clip(s.beaten['t0'])
-            floor.append({'painter': 'advantagePulse', 'args': {'a': s.beaten['players'][0], 'd': s.beaten['players'][1]}, 'clip': [q, q + 0.8], 'in': 0.1, 'out': 0.25})
-        if s.help:
-            floor.append({'painter': 'helpCommit', 'args': {'d': s.helper, 'man': s.open_man, 't0': s.help['t0'], 't1': s.help['t1']}, 'clip': [clip(s.help['t0']), fz + 0.1], 'in': 0.1, 'out': 0.25})
-        g = fz + 4 * b                                                 # three beats of camera, one beat of nothing: the viewer looks first
-        c1, c2 = ps + 5 * b * (s.first['t1'] - s.first['t0']) / (s.last['t0'] - s.first['t0']), ex + 2 * b     # the two catches
-        # never more than two graphics: the numbers carry the ring and the floor of the receiver themselves (still = it is there already)
-        near = s.nearest(s.t_freeze, s.at(s.open_man, s.t_freeze), 'X')
-        n = 2 if s.help else 1                                         # the help is number 1
-        tick = self.tick - T0
-        floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near}, 'clip': [g, ps], 'in': 0.1, 'out': 0.1})
-        floor.append({'painter': 'playerRing', 'args': {'ids': [s.open_man], 'state': 'open'}, 'clip': [g, g + b + 0.1], 'in': 0.1, 'out': 0.1})
-        self.number(floor, cam, time, s.helper if s.help else near, s.open_man, [g + b, ps], size=0.74, open='still')
-        fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
-        same = ch1['o'] == s.open_man
-        self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.1, ex - 0.2], size=0.66, n=n, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
-        # there a moment before the ball leaves: the whole way can be read, then it runs
-        self.number(floor, cam, time, ch2['d'], ch2['o'], [ex - 0.22, tick + 0.05], size=0.66, n=n + 1, room=True, **{'from': s.t_freeze})
-        secs = [tick - 0.05, go + 0.05]
-        side, = self.quiet(cam, time, secs, lambda r, t, side: seconds(s, r, t, s.shooter, 0.62, side), [(-90,), (90,), (-50,), (50,), (-30,), (30,), (0,)], 0.76)
-        floor.append({'painter': 'contestClock', 'args': {'id': s.shooter, 'size': 0.62, 'side': side}, 'clip': secs, 'in': 0.1, 'out': 0.15})
-        # light: a little under full so that white words read on the pale floor; the hall goes down when time stops, the graphics carry the picture; full light comes with the shot
-        play, still = {'key': 0.8, 'rim': 0.95, 'hall': 0.85}, {'key': 0.45, 'rim': 0.8, 'hall': 0.5}
-        house = [{'at': 0, **play}, {'at': fz - 0.1, **play}, {'at': fz + 1.6 * b, **still}, {'at': ex + 4.8 * b, **still}, {'at': ex + 6.8 * b, 'key': 0.95, 'rim': 1, 'hall': 1}]
-        return {'floor': floor, 'fx': fx, 'house': house}
-
     def recap(self):
+        """the coach's board, basket up: the same seconds once more at nearly double speed, one step of the chain per beat, then the sentence over a picture that stands"""
         s, T = self.s, self.T['recap']
         d, b = T[1] - T[0], self.b
-        t = s.shot['t0'] - 0.02
-        links = ([{'id': s.helper, 'from': s.help['t0'], 'to': s.t_freeze}] if s.help else []) + [{'id': c['d'], 'from': c['t0'], 'to': c['t1']} for c in s.chasers[:1] + s.chasers[-1:]]
-        # first the whole board, then nearer to the players of the chain and their ways: the numbers grow while they are counted
-        who = [s.handler, *(l['id'] for l in links), *(p['to'] for p in s.passes)]
-        P = RIM + [q for i in who for q in s.body(i, t)] + [[*s.at(l['id'], a), 0] for l in links for a in np.linspace(l['from'], l['to'], 7)]
-        wide, near = self.board(36), fit(P, 0, 30, 30, (0.05, 0.05, 0.36, 0.235), rest=0.35)
-        near['dist'] = max(near['dist'], 0.58 * wide['dist'])          # still a board, not a close-up
-        return self.spec(d, [[0, t], [d, t + 0.01]], moves(wide, [(-0.5, 5.2 * b, near)], d, 0.004), {'role': 'aerial', 'why': 'the same board as in the question: now with the answer'},
-                         house=[{'at': 0, 'key': 0.5, 'hall': 0.55}],
-                         floor=[{'painter': 'rotationChain', 'args': {'links': links, 'steps': True, 'step': b, 'ends': True, 'size': 0.46, 'passes': [[p['from'], p['to']] for p in s.passes]}, 'clip': [0, d], 'in': 0.1, 'out': 0.2}])
+        p1, p2, c1, c2 = s.first, s.last, s.chasers[0], s.chasers[-1]
+        t0 = s.t_freeze - 0.57                                         # every step runs at about the speed of the game
+        time = [[0, t0], [0.94 * b, s.t_freeze], [b, p1['t0']], [2 * b, p1['t1']], [3 * b, p2['t0']], [4 * b, p2['t1']], [d, p2['t1'] + 0.06]]
+        steps = [{'kind': 'help', 'id': s.helper, 'from': round(s.help['t0'] - 0.1, 3), 'to': round(s.t_freeze, 3), 'word': 'HELP', 'size': 0.72}] if s.help else [{'kind': 'rotation', 'id': s.helper, 'from': round(t0, 3), 'to': round(s.t_freeze, 3)}]
+        steps += [{'kind': 'pass', 'from': p1['from'], 'to': p1['to'], 'n': 1, 'bend': self.bend(p1, p2['t1'])}, {'kind': 'rotation', 'id': c1['d'], 'from': round(c1['t0'], 3), 'to': round(c1['t1'], 3)},
+                  {'kind': 'pass', 'from': p2['from'], 'to': p2['to'], 'n': 2, 'bend': self.bend(p2, p2['t1'])}]
+        who = list(dict.fromkeys([s.handler, s.helper, c1['d'], c2['d'], *(p['to'] for p in s.passes)]))
+        P = [q for i in who for t in (s.t_freeze, p1['t1'], p2['t1']) for q in s.body(i, t)] + s.body(s.handler, t0) + [[*(s.at(i, p2['t1']) + (x, 0)), 0] for i in (s.open_man, s.shooter) for x in (-0.8, 0.8)] + [[*s.at(l['id'], t), 0] for l in steps if 'id' in l for t in np.linspace(l['from'], l['to'], 6)] + RIM
+        near = fit(P, 0, 40, 30, (0.05, 0.05, 0.36, 0.2), rest=0.5)
+        up = fit(P, 0, 40, 30, (0.05, 0.05, 0.1, 0.3), rest=0.45)      # in the middle while the steps run; it sinks when the sentence needs the room
+        cam = moves(up, [(1.7 * b, 3.75 * b, near)], d, 0.008)
+        if s.help:                                                     # beside his way, not on a pass
+            at = lambda i, t: s.at(i, t)
+            lines = lambda t: [(at(p['from'], p['t0']), at(p['to'], p['t1'])) for p in s.passes]
+            way = (s.at(s.helper, s.help['t0']) + s.at(s.helper, s.t_freeze)) / 2
+            near_way = lambda t: [(way + (0, 0.9), way + (0.01, 0.9))]
+            steps[0]['at'], _ = self.place(cam, time, [0.1, d], 0.72, 2.2, lines=lambda t: lines(t) + near_way(t) * 6, low=0.8)
+        return self.spec(d, time, cam, {'role': 'aerial', 'why': 'the board every coach knows, basket up: help, pass, rotation, pass, one per beat'}, court={'word': '', 'circle': '', 'logo': {'center': 0, 'apron': 1.5}},      # no big sign at half court under the steps
+                         house=[{'at': 0, 'key': 0.6, 'hall': 0.6}],
+                         floor=[{'painter': 'lessonSteps', 'args': {'steps': steps, 'step': b}, 'clip': [0, d + 1], 'in': 0.04, 'out': 0.2}])
 
     def sounds(self):
-        """three quiet events of the E2A library, each one tells the ear what the eye sees; nothing that could be taken for a ball or a shoe"""
+        """quiet events of the E2A library, each one tells the ear what the eye sees; nothing that could be taken for a ball or a shoe"""
         T, b = self.T, self.b
         lib = {x['id']: x for x in json.load(open(f'{ROOT}/template/public/sfx/e2a/library.json'))['sounds']}
-        E = [('shutter_a', T['freeze'][0], -22, 'time stops'), ('reveal_air', T['freeze'][0] + 4 * b, -25, 'the free floor opens'), ('click_double_select', T['extra'][0] + 2.55 * b, -27, 'the seconds stand')]
+        E = [('whoosh_deep_rewind', T['act'][0] - 0.55, -25, 'back to the start'), ('shutter_a', T['freeze'][0], -22, 'time stops'), ('reveal_air', T['freeze'][0] + 4 * b, -25, 'the free floor opens')]
+        if self.s.help:
+            E.insert(1, ('accent_threat', self.leave, -25, 'he leaves his man'))
         return [{'src': 'sfx/e2a/' + lib[i]['file'], 'at': round(t, 3), 'gainDb': round(level - lib[i]['measured']['k_loud_db'], 1), 'fadeIn': 0.0, 'fadeOut': 0.05, 'why': why} for i, t, level, why in E]
 
     # ---- everything together
     def edit(self):
-        s, T, L = self.s, self.T, self.s.L
-        left = round(math.dist(s.at(s.helper, s.t_freeze), s.at(s.open_man, s.t_freeze)), 1)
-        say = lambda k: L[k].format(left=left)
-        b = self.b                                                     # a line leaves before a figure comes to its place: the seconds stand alone
-        cues = [(T['act'][0] + 0.25, T['act'][1] + 0.1, say('act_line')), (T['freeze'][0] + 4 * b, T['pass'][0] + 0.05, say('freeze_line')), (T['pass'][0] + 0.17, T['extra'][0] - 0.45, say('pass_line')),
-                (T['extra'][0] - 0.33, self.tick - 0.03, say('extra_line')), (self.release + 0.05, T['extra'][1], say('end_line')), (T['recap'][0] + 0.15, T['recap'][0] + 2.85 * b, say('recap_line'))]
-        layers = [{'type': 'hook', 't0': 0.04, 't1': T['question'][1], 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1, 'size': title(L['question'])}},
+        s, T, L, b = self.s, self.T, self.s.L, self.b
+        # a line leaves before a figure comes to its place; nothing is written while the picture asks or while the board counts.
+        # the words of the second rotation leave with the catch: then the camera goes down behind the shooter and the lines of the floor would run through them
+        cues = [(self.leave - 0.5, T['freeze'][0] + 1.3 * b, L['act_line']), (T['freeze'][0] + 4 * b, T['pass'][0] + 0.05, L['freeze_line']), (T['pass'][0] + 0.17, T['extra'][0] - 0.45, L['pass_line']),
+                (T['extra'][0] - 0.33, min(self.release - 0.12, T['extra'][0] + 2 * b + 0.1), L['extra_line']), (self.release + 0.05, T['extra'][1], L['end_line'])]
+        cover = 0.24                                                   # the navy of the last card has closed exactly on the last hit of the music
+        layers = [{'type': 'hook', 't0': -0.75, 't1': round(T['question'][1] - 0.3, 3), 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1, 'size': title(L['question'])}},   # complete in the first picture: it is the cover
                   {'type': 'subtitles', 'args': {'y': 0.78, 'cues': [{'t0': round(a, 3), 't1': round(z, 3), 'text': x} for a, z, x in cues]}},
-                  {'type': 'hook', 't0': round(T['recap'][0] + 2.9 * b, 3), 't1': T['recap'][1], 'args': {'lines': L['rule'], 'accent': 1, 'size': title(L['rule'])}},
-                  {'type': 'closing', 't0': T['closing'][0]}]
+                  {'type': 'hook', 't0': round(T['recap'][0] + 3.1 * b, 3), 't1': round(T['recap'][1] - 0.01, 3), 'args': {'lines': L['rule'], 'accent': 0, 'size': title(L['rule'])}},
+                  {'type': 'closing', 't0': round(T['closing'][0] - cover, 3), 'args': {'pace': 1.9, 'cover': 0.42}}]
         dc = T['closing'][1] - T['closing'][0]
-        end = self.spec(dc, [[0, s.shot['t0']], [dc, s.shot['t0'] + 0.01]], moves(self.board(), [], 0.1), {'role': 'aerial'}, still='navy')
-        shots = [self.question(), self.take(), self.recap(), end]
+        end = self.spec(dc, [[0, s.shot['t0']], [dc, s.shot['t0'] + 0.01]], moves(self.poses()[0], [], 0.1), {'role': 'aerial'}, still='navy')
+        shots = [self.take(), self.recap(), end]
         m0, m1 = MUSIC['bar']
         start = round(MUSIC['climax'] - T['pass'][0], 3)
         again = round(m1 - start, 3)
@@ -421,20 +461,86 @@ class Piece:
         return {'format': 'reel', 'fps': FPS, 'id': f'{s.name}-tactical-pro', **({'tier': self.tier} if self.tier else {}), 'shots': shots, 'cuts': [], 'layers': layers, 'audio': music}
 
 
+class Chain(Piece):
+    """the idea alone, 15 beats, one camera that looks for its own best place: help -> next pass -> open man. For any play in which a pass follows a help"""
+    PARTS = {'act': 5, 'freeze': 4, 'pass': 3, 'finish': 3}
+
+    def __init__(self, story, tier=None):
+        self.s, self.tier, self.b, self.T, t = story, tier, MUSIC['beat'], {}, 0.0
+        for k, n in self.PARTS.items():
+            self.T[k] = (round(t, 4), round(t + n * self.b, 4))
+            t += n * self.b
+        self.end, self.log = round(t, 4), []
+
+    def look(self, ids, times, extra, pitch, fov, safe, near=None, rest=0.9):
+        """the direction from which these players are large and nobody stands before them (search over the half circle on the side of the attack), not far from the last one"""
+        s, best = self.s, None
+        for yaw in range(-88, 89, 4):
+            r = fit([q for i in ids for t in times for q in s.body(i, t)] + extra, yaw, pitch, fov, safe, rest=rest)
+            f = axes(yaw, pitch)[0]
+            hid = 0.0
+            for t in times:
+                box = {i: bounds(r, s.body(i, t)) for i in s.J}
+                deep = {i: float(np.mean(s.body(i, t), 0) @ f) for i in s.J}
+                for i in ids:
+                    x0, y0, x1, y1 = box[i]
+                    hid += max([0.0] + [max(0, min(x1, q[2]) - max(x0, q[0])) * max(0, min(y1, q[3]) - max(y0, q[1])) / ((x1 - x0) * (y1 - y0)) for j, q in box.items() if j != i and deep[j] < deep[i] - 0.2])
+            size = min(bounds(r, s.body(i, times[-1]))[3] - bounds(r, s.body(i, times[-1]))[1] for i in ids)
+            v = size - 0.3 * hid / len(times) - (0.0006 * abs(yaw - near) if near is not None else 0)
+            if best is None or v > best[0]:
+                best = (v, r)
+        return best[1]
+
+    def edit(self):
+        s, T, b, L = self.s, self.T, self.b, self.s.L
+        fz, ps, fi, end = T['freeze'][0], T['pass'][0], T['finish'][0], self.end
+        p, sh, tf = s.last, s.shot, s.t_freeze
+        # the helper leaves when he is nearest to his man for the last time
+        ts = np.linspace(tf - 1.2, tf - 0.2, 41)
+        away = [math.dist(s.at(s.helper, t), s.at(s.open_man, t)) for t in ts]
+        t_leave = float(ts[max(i for i in range(len(ts)) if away[i] <= min(away) + 0.05)])
+        lv, fly = 2 * b, s.make - p['t1']
+        t0 = t_leave - lv * 0.55
+        time = [[0, t0], [lv, t_leave], [lv + 0.8, t_leave + 0.32], [fz - 0.25, tf - 0.14], [fz, tf], [ps - 0.3, tf + 0.004], [ps, p['t0']], [fi, p['t1']], [fi + fly, s.make], [end, s.make + max(0, end - fi - fly)]]
+        three, rim = [s.handler, s.helper, s.open_man], RIM + BOARD
+        safe = (0.11, 0.03, 0.08, 0.27)                                # room beside the open man for his floor and the figure
+        # it starts wide enough to show the man who passes and his ball, then it goes in; so low that the arc does not run through the subtitle
+        passer = min(s.J, key=lambda i: math.dist(s.at(i, t0), s.ball(t0)[:2]))
+        a = self.look(three, (t0, t_leave, tf), rim + s.body(passer, t0) + [list(s.ball(t)) for t in np.linspace(t0, t_leave, 6)], 72, 36, safe, rest=0.5)
+        c = self.look(three, (t_leave, tf), rim, 72, 36, safe, near=a['yaw'])
+        e = self.look([s.shooter, s.helper], (p['t1'], sh['t0'], s.make), [list(s.ball(t)) for t in np.linspace(sh['t0'], s.make, 8)] + [x for t in (p['t1'], s.make) for x in s.body(s.handler, t)] + rim, 74, 38, safe, near=c['yaw'])
+        cam = moves(a, [(0.35, lv + 0.8, c), (ps + 0.5 * b, fi + b, e)], end, 0.004)
+        floor, fx = [], [{'fx': 'trail', 'args': {}, 'clip': [ps, fi + 0.3]}]
+        floor.append({'painter': 'helpStep', 'args': {'d': s.helper, 'man': s.open_man, 't0': round(t_leave, 3), 't1': round(tf, 3)}, 'clip': [lv, fz + 0.2], 'in': 0.04, 'out': 0.25})
+        self.number(floor, cam, time, s.helper, s.open_man, [fz + b, fi + 0.06], size=0.72, room=True)
+        play, still = {'key': 0.85, 'rim': 1, 'hall': 0.9}, {'key': 0.5, 'rim': 0.9, 'hall': 0.55}
+        house = [{'at': 0, **play}, {'at': fz - 0.1, **play}, {'at': fz + b, **still}, {'at': ps + 2 * b, **still}, {'at': fi + 0.5 * b, 'key': 0.95, 'rim': 1, 'hall': 1}]
+        shot = self.spec(end, time, cam, {'role': 'tactical', 'why': 'help, next pass, open man', 'allow': ['speed'], 'essential': [{'ids': [s.handler, s.helper, s.open_man], 't0': t0, 't1': p['t1']}, {'ids': [s.shooter], 't0': p['t1'], 't1': s.make}]},
+                         floor=floor, fx=fx, house=house, calm=[{'clip': [lv - 0.06, lv + 1.0], 'players': [s.helper, s.handler], 'k': 0.85, 'in': 0.14, 'out': 0.4}],
+                         labels=[{'text': 'HELP', 'on': s.helper, 'clip': [lv, fz + 0.1], 'px': 80, 'role': 'defence', 'in': 0.16}])
+        cues = [(0.1, fz - 0.05, L['act_line']), (fz + b, ps - 0.02, L['freeze_line']), (ps + 0.08, fi - 0.02, L['pass_line']), (fi + 0.08, end, L['end_line'])]
+        start = round(MUSIC['climax'] - ps, 3)
+        return {'format': 'reel', 'fps': FPS, 'id': f'{s.name}-chain', **({'tier': self.tier} if self.tier else {}), 'shots': [shot], 'cuts': [],
+                'layers': [{'type': 'subtitles', 'args': {'y': 0.78, 'cues': [{'t0': round(x, 3), 't1': round(z, 3), 'text': t} for x, z, t in cues]}}], 'audio': [{'src': MUSIC['src'], 'from': start, 'at': 0, 'gainDb': 0, 'fadeIn': 0.05, 'fadeOut': 0.5}]}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('play', choices=list(LESSON))
     ap.add_argument('--out')
-    ap.add_argument('--anim', default='/tmp/gev2/anim', help='folder with <play>.anim.json (read only)')
-    ap.add_argument('--view', default='take', choices=['take', 'classic', 'ball', 'weak'], help='the camera solutions that were compared')
+    ap.add_argument('--anim', default=os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'), help='folder with <play>.anim.json (read only)')
+    ap.add_argument('--chain', action='store_true', help='only the idea, about 7 seconds: help -> next pass -> open man (plays with a `chain` entry)')
     ap.add_argument('--tier', choices=['DEVELOPMENT', 'PRODUCTION', 'CINEMATIC_GL'], help='default: the preset of the exporter decides')
     a = ap.parse_args()
-    s = Story(a.play, a.anim)
-    e = Piece(s, a.view, a.tier).edit()
+    if a.chain and 'chain' not in LESSON[a.play]:
+        ap.error(f"{a.play} has no `chain` entry in LESSON (the mark of the pass after the help and four short texts)")
+    s = Story(a.play, a.anim, a.chain)
+    p = (Chain if a.chain else Piece)(s, a.tier)
+    e = p.edit()
     out = a.out or f'/tmp/gev2/out/tac/{a.play}.json'
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(e, open(out, 'w'))
-    print(out, f"{sum(x['duration'] for x in e['shots']):.2f} s", f'{s.handler} -> {s.open_man} -> {s.shooter}, help {s.helper}, chasers', [(c['d'], c['o'], c['m']) for c in s.chasers])
+    print(out, f"{sum(x['duration'] for x in e['shots']):.2f} s", f'{s.handler} -> {s.open_man} -> {s.shooter}, help {s.helper}, chasers', [(c['d'], c['o'], c['m']) for c in s.chasers], *p.log)
 
 
 if __name__ == '__main__':

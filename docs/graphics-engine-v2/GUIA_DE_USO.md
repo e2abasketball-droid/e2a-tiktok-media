@@ -212,7 +212,7 @@ Cada programa escribe el montaje completo en segundos, sin dibujar. Después se 
 |---|---|---|---|---|
 | SIGNATURE | el reel de cada día; sirve para cualquier jugada con un final y dos acciones antes (bloqueo, ventaja, ayuda…); cómo usarlo con la próxima jugada: arriba en el propio programa | 17 s, con mate 18 s | `python3 tools/gev2/pieces/signature.py gev2-spain-dunk --out <carpeta>` | `gev2/w3-sig` |
 | CINEMATIC | un duelo contado como una película; con otra jugada sale un primer borrador | 17 s | `python3 tools/gev2/pieces/cinematic.py gev2-iso edit.json` | `gev2/w3-cine` |
-| TACTICAL | una lección; otra jugada = una entrada en `LESSON` (tres marcas y nueve textos cortos) | 19 s | `python3 tools/gev2/pieces/tactical.py gev2-rotation --out edit.json` | `gev2/w3-tac` |
+| TACTICAL | una lección; otra jugada = una entrada en `LESSON` (tres marcas y ocho textos cortos). Solo la idea, sin pregunta ni cierre: `gev2-zone23 --chain`, 7 s | 20 s | `python3 tools/gev2/pieces/tactical.py gev2-rotation --out edit.json` | `gev2/w4-tac` |
 | SHOWCASE | película interna que enseña lo que sabe hacer el motor | 55 s | `python3 tools/gev2/pieces/showcase.py edit.json` | `gev2/w3-show` |
 | ANTES / AHORA | el motor de hoy y el nuevo en el mismo recorrido; antes hay que dibujar las imágenes viejas (`python3 tools/gev2/compare.py plates`) | 24 s | `python3 tools/gev2/pieces/before_after.py edit.json` | `gev2/w3-compare` |
 
