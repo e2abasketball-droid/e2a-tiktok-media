@@ -271,7 +271,10 @@ def main():
     q.add_argument('--table', help='JSON of the last card (title, sub, rows [[name, V2.1, V3, better|worse|""]], note); default: V3_STATE handover 1')
     q.add_argument('--music', help='a track of the repository library, e.g. music/cinematic/cine-05.mp3 (-14 LUFS); default: silent')
     q.add_argument('--sheet', help='contact sheet: one picture per scene')
+    q.add_argument('--v21-bundle', default=BUNDLE['v21']), q.add_argument('--v3-bundle', default=BUNDLE['v3']), q.add_argument('--v21-template', default=TEMPLATE['v21'])
     a = q.parse_args()
+    BUNDLE.update(v21=a.v21_bundle, v3=a.v3_bundle, light=a.v3_bundle)
+    TEMPLATE['v21'] = a.v21_template
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if a.step in ('edit', 'all'):
