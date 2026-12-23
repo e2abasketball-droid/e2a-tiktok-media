@@ -139,6 +139,7 @@ What was repaired after five players were looked at in full-size close-ups of re
 | arms of the glasses went through the temple | every point is laid on the widest temple of all five faces | `a4parts.py` |
 | sock = painted tube, stood on the calf | folds above the shoe, cuff line, contact shadow on the calf | `Athlete.tsx`: `fabricMaterial(piece: 'sock')`, `skinMaterial` |
 | arm and knee sleeves without an end | stitched hem | `Athlete.tsx`: `fabricMaterial(piece: 'sleeve')` |
+| shoulder skin through the strap: a notch in the piping of almost every player | skin up to 4 cm outside the arm hole follows the cloth and gives way 4 mm | `build_a4.py` (`kj`, `t.shrink`) |
 | hem of the shorts broken into steps at every fold (the cloth came through its own trim) | trim cut out of the cloth's own triangles and lifted 2 mm: it follows every fold | `a4parts.py: hem_band()` |
 | light edge between light and shadow on skin too red (clay) | less saturated terminator | `Athlete.tsx`: `skinMaterial` |
 
@@ -198,14 +199,17 @@ Skin that lies more than 2 mm outside the cloth (`qa_a4.py`, 120 frames of baked
 
 | Profile | median | 95th percentile | typical worst vertex |
 |---|---|---|---|
-| `base` | 0.31 % | 1.26 % | 3.1 mm |
-| `escolta` | 0.31 % | 1.56 % | 3.6 mm |
-| `alero` | 0.16 % | 1.58 % | 3.8 mm |
-| `ala-pivot` | 0.16 % | 2.05 % | 3.9 mm |
-| `pivot` | 0.16 % | 2.07 % | 4.1 mm |
+| `base` | 0 % | 1.10 % | 0 mm |
+| `escolta` | 0 % | 1.41 % | 0 mm |
+| `alero` | 0 % | 1.58 % | 0 mm |
+| `ala-pivot` | 0 % | 1.90 % | 0 mm |
+| `pivot` | 0 % | 2.07 % | 0 mm |
 
-These numbers are a little higher than in the first build (median 0 to 0.11 %) because the thigh inside the leg opening is there now. The three
-worst frames were drawn from four sides with the skin in red: none of it is visible, the vertices are on the inside of the crossed thighs.
+(Before the skin at the strap followed the cloth: median 0.16 to 0.31 %, typical worst vertex 3.1 to 4.1 mm. What is left lies on the inside of
+crossed thighs in deep crouches; the worst frames were drawn from four sides in an earlier round, none of it could be seen.)
+
+**Shoulder and strap**, all players of three baked plays, 420 player frames (skin within 3 cm of the arm hole that stands more than 3 mm over the jersey): 59 % of the frames
+before, 3 % now; more than 6 mm: 38 % before, 0.2 % now. It was one vertex per shoulder that broke the piping in almost every close shot.
 
 Render cost against the first build (limit: +5 %):
 

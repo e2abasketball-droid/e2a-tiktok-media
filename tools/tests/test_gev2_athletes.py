@@ -152,7 +152,7 @@ class Edges(unittest.TestCase):
 
     @unittest.skipUnless(os.path.exists('/tmp/gev2/anim/gev2-iso.anim.json'), 'baked plays are not in the repository')
     def test_the_shoulder_stays_under_the_strap(self):
-        """ten players of a play: skin near the arm hole more than 3 mm over the jersey in less than 8 % of the pictures (first build: 59 %)"""
+        """ten players of a play: skin near the arm hole more than 3 mm over the jersey in less than 8 % of the pictures (before this was repaired: 59 %)"""
         from scipy.spatial import cKDTree
         sys.path[:0] = [os.path.join(ROOT, 'tools', 'gev2', 'cycles')]
         from a4pose import AN, Body
