@@ -65,7 +65,7 @@ const dumpArena = async (g: THREE.Group) => {
 };
 
 const main = async () => {
-  const req = await (await fetch('/request.json')).json() as {spec: Gev2Spec; frames: number[]};
+  const req = await (await fetch('/request.json')).json() as {spec: Gev2Spec; frames: number[]; shutter?: number};
   const {spec} = req, fps = spec.fps ?? 30, W = spec.width ?? 1080, H = spec.height ?? 1920;
   for (const [f, u] of [['Anton', 'anton.woff2'], ['Inter', 'inter.woff2']]) document.fonts.add(await new FontFace(f, `url(/pub/${u})`).load());
   await loadArenaTextures();
@@ -77,7 +77,7 @@ const main = async () => {
   const ev = (anim.extra as any)?.ball?.events ?? [], mk = ev.find((e: any) => e.k === 'make')?.t;
   const pool = {...light.pool, c: light.pool.c ?? ([0, 5.2] as [number, number])};
   const court = new Court(style.court, pool);
-  const span = TIERS.CINEMATIC_GL.shutter / fps;
+  const shutter = req.shutter ?? TIERS.CINEMATIC_GL.shutter, span = shutter / fps; // share of the frame time: 0.5 = film, 0.12 at 24 fps = 1/200 s, sports photograph
   const at = (clip: number) => {
     const t = Math.max(0, Math.min(anim.duration, timeAt(spec.time, clip))), k = camAt(spec, play, clip), b = ballAt(anim, t);
     applyCam(w.camera, k, W / H);
@@ -124,7 +124,7 @@ const main = async () => {
   const cu: any = {};
   for (const [k, u] of Object.entries(court.u)) { const v = u.value; if (typeof v === 'number') cu[k] = v; else if (v?.isColor) cu[k] = rgb(v); else if (v?.isVector2 || v?.isVector3 || v?.isVector4) cu[k] = v.toArray(); }
   if (style.court.word) cu.word = await png('word.png', court.u.uWord.value.image);
-  await post('scene.json', JSON.stringify({schema: 'e2a.cycles/v1', width: W, height: H, fps, shutter: TIERS.CINEMATIC_GL.shutter, spec: {...spec, play: play?.id ?? null}, anim: spec.anim, style: {name: style.name, dof: style.dof ?? null, stands: style.stands ?? null}, court: cu, floorRect: FLOOR,
+  await post('scene.json', JSON.stringify({schema: 'e2a.cycles/v1', width: W, height: H, fps, shutter, spec: {...spec, play: play?.id ?? null}, anim: spec.anim, style: {name: style.name, dof: style.dof ?? null, stands: style.stands ?? null}, court: cu, floorRect: FLOOR,
     floorMean: rgb(floorColor(style.court)), arena: {cfg: ac, bg: rgb(new THREE.Color(ac.bg)), bgTop: rgb(new THREE.Color((ac as any).bgTop ?? ac.bg)), meshes}, light, grade, net: {cords: netCords(), radius: NET.cord * 0.62}, players, frames}));
   await fetch('/done', {method: 'POST'});
 };

@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', 'athletes'), os.path.join(HERE, '..')]
 from a4lib import pose_glb, read_glb  # noqa: E402
 import anim as AN  # noqa: E402
-from space import from3, to3  # noqa: E402
+from cspace import from3, to3  # noqa: E402
 
 PUB = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'template', 'public'))
 

@@ -2,8 +2,8 @@
 
   node tools/gev2/cycles/export.mjs shot.json /tmp/x --frames 0            the world of the spec as data
   /opt/venv-bpy/bin/python tools/gev2/cycles/render.py /tmp/x out.jpg      out.jpg, or out/0000.jpg ... for several frames
-      --frames 0,3-5 (default: all exported)  --scale 0.5  --samples 32  --threads 3  --no-blur  --no-lens  --set key_radius=1.5 (scene.LOOK)
-      --exr (keep the linear picture)  --no-lock  --time log.json
+      --frames 0,3-5 (default: all exported)  --scale 0.5  --samples 32  --threads 3  --no-blur  --no-lens  --set key_radius=1.5 (bscene.LOOK)
+      --crop 0.2,0.1,0.8,0.5 (x0,y0,x1,y1 of the frame, y down)  --exr (keep the linear picture)  --no-lock  --time log.json
 
 The scene is built outside the render lock; every frame takes the lock of tools/gev2/lock.sh for itself, so other workers get their turn.
 """
@@ -44,6 +44,10 @@ def settings(s, W, H, a):
     r.threads_mode, r.threads = 'FIXED', a.threads
     r.resolution_x, r.resolution_y, r.resolution_percentage = round(W * a.scale), round(H * a.scale), 100
     r.use_motion_blur = not a.no_blur
+    if a.crop:
+        x0, y0, x1, y1 = map(float, a.crop.split(','))
+        r.use_border, r.use_crop_to_border = True, False
+        r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0, x1, 1 - y1, 1 - y0
     r.film_transparent = False
     i = r.image_settings
     i.media_type = 'MULTI_LAYER_IMAGE'
@@ -55,18 +59,18 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('folder'); p.add_argument('out')
     p.add_argument('--frames'); p.add_argument('--scale', type=float, default=1.0); p.add_argument('--samples', type=int, default=32); p.add_argument('--noise', type=float, default=0.02)
-    p.add_argument('--threads', type=int, default=3); p.add_argument('--set', action='append', default=[]); p.add_argument('--time')
+    p.add_argument('--threads', type=int, default=3); p.add_argument('--set', action='append', default=[]); p.add_argument('--time'); p.add_argument('--crop')
     for k in ('--no-blur', '--no-lens', '--exr', '--no-lock', '--raw'):
         p.add_argument(k, action='store_true')
     a = p.parse_args()
     os.nice(10)
     t0 = time.time()
-    from scene import Scene, bpy
+    from bscene import Scene, bpy
     import numpy as np
-    from bodies import AN  # noqa: F401
+    from a4pose import AN  # noqa: F401
     from PIL import Image
     from exr import read_exr
-    from finish import finish
+    from grading import finish
     look = {k: float(v) for k, v in (x.split('=') for x in a.set)}
     sc = Scene(a.folder, blur=not a.no_blur, look=look, lens=not a.no_lens)
     S = sc.S
@@ -95,6 +99,9 @@ if __name__ == '__main__':
         C = np.stack([ch(f'Combined.{c}') for c in 'RGB'], -1)
         img = finish(C, S['grade'], S['light'].get('haze'), next((v for k, v in E.items() if k.endswith('Depth.Z')), None), f['frame'])
         im = Image.fromarray((img * 255 + 0.5).astype('uint8'))
+        if a.crop:
+            w, h = im.size
+            im = im.crop([round(q * z) for q, z in zip(map(float, a.crop.split(',')), (w, h, w, h))])
         im.save(out, **({} if out.endswith('.png') else {'quality': 93, 'subsampling': 0}))
         if not a.exr:
             os.remove(exr)

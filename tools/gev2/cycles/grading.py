@@ -3,7 +3,7 @@ vignette, grain) in numpy, so a path-traced frame and a three.js frame of one st
 """
 import numpy as np
 
-from space import lin, linear_to_srgb
+from cspace import lin, linear_to_srgb
 
 F = np.float32
 
@@ -38,6 +38,8 @@ def bloom(c, thr, levels=6):
     c = c * np.maximum(k * k, l - thr) / np.maximum(l, 1e-4) / (1 + 0.08 * l)
     D = []
     for _ in range(levels):
+        if min(c.shape[:2]) < 4:
+            break
         c = _blur(_down(c))
         D.append(c)
     p = D[-1]

@@ -3,6 +3,7 @@
 Same world as three.js: camera, bodies, kits, boards, basket, net, crowd and court maps come from the export. Only the transport of
 light is new: soft area lights, one bounce of real floor light, glossy varnish, subsurface skin, physical lens and shutter.
 """
+import hashlib
 import json
 import math
 import os
@@ -10,20 +11,20 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from bodies import AN, PUB, Body  # noqa: E402  (first: it opens the way to Pillow for the Blender venv)
+from a4pose import AN, PUB, Body  # noqa: E402  (first: it opens the way to Pillow for the Blender venv)
 import bpy  # noqa: E402
 import mathutils  # noqa: E402
 import numpy as np  # noqa: E402
 
 import court_maps  # noqa: E402
-from space import camera_matrix, floor_region, from3, lens_mm, lin, mat_from3, spot_power  # noqa: E402
+from cspace import camera_matrix, floor_region, from3, lens_mm, lin, linear_to_srgb, mat_from3, spot_power  # noqa: E402
 
 TEX = os.path.join(PUB, 'gev2/athletes/tex')
 F = np.float32
 #: quality of the light transport and the few looks that three.js cannot give; every value can be overridden with --set key=value
 LOOK = {'lens': 0.36,          # share of the spec aperture that the physical lens uses (three.js keeps `range` metres sharp, a lens does not)
-        'key_radius': 1.0,     # radius of the key lights in metres (soft shadow edge that starts hard at the shoe)
-        'key': 1.0, 'rim': 1.0, 'env': 1.0, 'skin_sss': 0.35, 'varnish': 0.35, 'floor_rough': 0.62, 'crowd': 1.0, 'led': 1.0}
+        'key_radius': 0.75,    # radius of the key lights in metres (soft shadow edge that starts hard at the shoe)
+        'key': 1.0, 'rim': 1.0, 'env': 1.0, 'skin_sss': 0.35, 'varnish': 1.0, 'varnish_rough': 0.085, 'floor_rough': 0.85, 'crowd': 1.0, 'led': 1.0}
 
 
 # ------------------------------------------------------------------------------------------------ meshes and node helpers
@@ -121,17 +122,19 @@ def load_image(path, data=False):
     return im
 
 
-def array_image(name, a):
-    """float array (h, w) or (h, w, 3), row 0 = top -> Blender image with linear values"""
+def array_image(name, a, byte=None):
+    """array (h, w) or (h, w, 3), row 0 = top -> Blender image. byte None: linear floats; 'sRGB' / 'Non-Color': uint8 array, a quarter of the memory"""
     old = bpy.data.images.get(name)
     if old:
         bpy.data.images.remove(old)
     h, w = a.shape[:2]
-    im = bpy.data.images.new(name, w, h, alpha=False, float_buffer=True, is_data=True)
+    im = bpy.data.images.new(name, w, h, alpha=False, float_buffer=byte is None, is_data=byte != 'sRGB')
+    im.colorspace_settings.name = byte or 'Non-Color'
     p = np.ones((h, w, 4), F)
-    p[..., :3] = a if a.ndim == 3 else a[..., None]
+    p[..., :3] = (a if a.ndim == 3 else a[..., None]) if byte is None else a.astype(F) / 255
     im.pixels.foreach_set(p[::-1].ravel())
     im.update()
+    im.pack()
     return im
 
 
@@ -344,11 +347,14 @@ class Scene:
         bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
         s = self.s = bpy.context.scene
         self.coll = {}
-        for n in ('players', 'arena'):
+        for n in ('players', 'arena', 'stands'):
             self.coll[n] = bpy.data.collections.new(n)
             s.collection.children.link(self.coll[n])
         a = anim or os.path.join(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'), os.path.basename(self.S['anim']))
         self.anim = AN.Anim.load(a if os.path.exists(a) else os.path.join(PUB, self.S['anim']))
+        self.lit = bpy.data.collections.new('lit')            # receivers of the rim lights
+        self.lit.children.link(self.coll['players'])
+        self.lit.children.link(self.coll['arena'])
         self.camera()
         self.world()
         self.lights()
@@ -407,6 +413,29 @@ class Scene:
             self.s.collection.objects.link(o)
             c = np.array([*(pool.get('c') or [0, 5.2]), 0.0]) if key else focus + [0, 0, 1.0]
             look_at(o, focus + d * dist, c)
+            if not key:                                       # flagged off the floor, as in the engine: there they would wash out the shadows of the keys
+                o.light_linking.receiver_collection = self.lit
+        # the stands: the same directions as plain suns (the keys are narrow cones now)
+        for i, l in enumerate(sorted(L['lights'], key=lambda l: -l['k'])[:3]):
+            b = bpy.data.lights.new(f'stands{i}', 'SUN')
+            b.energy, b.angle, b.color = l['k'], 0.15, [float(x) for x in lin(l['color'])]
+            o = bpy.data.objects.new(b.name, b)
+            self.s.collection.objects.link(o)
+            look_at(o, np.array(l['from'], float), (0, 0, 0))
+            o.light_linking.receiver_collection = self.coll['stands']
+
+    def maps(self, region, ppm, floor=None):
+        """[albedo sRGB, (roughness, height, 0)] as uint8, light of the projection layer; kept beside the export: 3-8 s to compute, 0.1 s to read"""
+        S = self.S
+        key = hashlib.sha1(json.dumps([S['court'], [round(x, 4) for x in region], round(ppm, 3), floor and os.path.getmtime(os.path.join(self.folder, floor)), 2]).encode()).hexdigest()[:12]
+        fn = os.path.join(self.folder, f'court_{key}.npz')
+        if not os.path.exists(fn):
+            C, r, h, light = court_maps.court_maps(S['court'], region, ppm, self.folder, os.path.join(self.folder, floor) if floor else None, S['floorRect'])
+            u8 = lambda x: (np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8)
+            srf = np.stack([u8(r), u8(h * 1000 + 0.8), np.zeros_like(u8(r))], -1)      # height in millimetres + 0.8
+            np.savez(fn, a=u8(linear_to_srgb(C)), s=srf, **({'l': light.astype(np.float16)} if light is not None else {}))
+        with np.load(fn) as z:
+            return [z['a'], z['s']], z['l'].astype(F) if 'l' in z else None
 
     # ---- court: maps evaluated from the signed distances of Court.tsx, sharp where the camera looks, coarse elsewhere
     def court(self):
@@ -414,7 +443,7 @@ class Scene:
         W, H = S['width'], S['height']
         R = np.array([floor_region(f['cam'], W, H) for f in S['frames']])
         reg = [R[:, 0].min(), R[:, 1].max(), R[:, 2].min(), R[:, 3].max()]
-        ppm = min(500, 5200 / max(reg[1] - reg[0], reg[3] - reg[2]))
+        ppm = min(500, 4200 / max(reg[1] - reg[0], reg[3] - reg[2]))
         whole = [-9.7, 9.7, -2.6, 30.6]
         m = self.floor_mat = Mat('court')
         self.floor_reg, self.floor_ppm = reg, ppm
@@ -428,30 +457,31 @@ class Scene:
             return n.outputs[0]
         near, far = uv(reg), uv(whole)
         self.floor_nodes = {}
-        lo = court_maps.court_maps(S['court'], whole, 50, self.folder)
-        hi = court_maps.court_maps(S['court'], reg, ppm, self.folder, os.path.join(self.folder, f0['floor']) if f0.get('floor') else None, S['floorRect'])
+        lo, _ = self.maps(whole, 50)
+        hi, light = self.maps(reg, ppm, f0.get('floor'))
+        sep = m.node('SeparateXYZ')
+        m.link(near, sep.inputs[0])
+        ins = m.math('MULTIPLY', m.math('MULTIPLY', m.math('GREATER_THAN', sep.outputs[0], 0), m.math('LESS_THAN', sep.outputs[0], 1)), m.math('MULTIPLY', m.math('GREATER_THAN', sep.outputs[1], 0), m.math('LESS_THAN', sep.outputs[1], 1)))
         out = []
-        for k, name in enumerate(('albedo', 'rough', 'height')):
-            a = m.tex(array_image(f'court.{name}', hi[k] if k < 2 else hi[k] * 1000), uv=near, ext='CLIP')
-            b = m.tex(array_image(f'court.{name}.far', lo[k] if k < 2 else lo[k] * 1000), uv=far, ext='EXTEND')
+        for k, (name, space) in enumerate((('albedo', 'sRGB'), ('surface', 'Non-Color'))):
+            a = m.tex(array_image(f'court.{name}', hi[k], space), uv=near, ext='CLIP')
+            b = m.tex(array_image(f'court.{name}.far', lo[k], space), uv=far, ext='EXTEND')
             self.floor_nodes[name] = a
-            if k == 0:
-                sep = m.node('SeparateXYZ')
-                m.link(near, sep.inputs[0])
-                ins = m.math('MULTIPLY', m.math('MULTIPLY', m.math('GREATER_THAN', sep.outputs[0], 0), m.math('LESS_THAN', sep.outputs[0], 1)), m.math('MULTIPLY', m.math('GREATER_THAN', sep.outputs[1], 0), m.math('LESS_THAN', sep.outputs[1], 1)))
             out.append(m.mix(ins, b.outputs[0], a.outputs[0]))
         m.link(out[0], 'Base Color')
-        m.link(m.math('MULTIPLY', out[1], self.look['floor_rough']), 'Roughness')
+        srf = m.node('SeparateColor')
+        m.link(out[1], srf.inputs[0])
+        m.link(m.math('MULTIPLY', srf.outputs[0], self.look['floor_rough']), 'Roughness')
         n1 = m.node('TexNoise')
         n1.inputs['Scale'].default_value, n1.inputs['Detail'].default_value = 2.2, 2
         m.link(pos, n1.inputs['Vector'])
         bump = m.node('Bump')
         bump.inputs['Strength'].default_value, bump.inputs['Distance'].default_value = 0.5, 0.001
-        m.link(m.math('ADD', out[2], m.math('MULTIPLY', n1.outputs[0], 1.6)), bump.inputs['Height'])   # boards never lie perfectly flat: the mirror breaks a little
+        m.link(m.math('ADD', srf.outputs[1], m.math('MULTIPLY', n1.outputs[0], 1.6)), bump.inputs['Height'])   # boards never lie perfectly flat: the mirror breaks a little
         m.link(bump.outputs[0], 'Normal')
-        m.set('Coat Weight', self.look['varnish']).set('Coat Roughness', 0.07).set('Coat IOR', 1.45)
-        if hi[3] is not None:
-            e = m.tex(array_image('court.light', hi[3]), uv=near, ext='CLIP')
+        m.set('Coat Weight', self.look['varnish']).set('Coat Roughness', self.look['varnish_rough']).set('Coat IOR', 1.6)
+        if light is not None:
+            e = m.tex(array_image('court.light', light), uv=near, ext='CLIP')
             self.floor_nodes['light'] = e
             m.link(e.outputs[0], 'Emission Color')
             m.set('Emission Strength', 1.0)
@@ -502,7 +532,7 @@ class Scene:
                 ppl.append(P); cols.append(C * dim); T.append(Tk + at); at += len(P)
                 continue
             uv = np.tile(get(e['uv']).reshape(-1, 2)[t.ravel()], (len(M), 1)) if 'uv' in e else None
-            o = mesh_object(f'arena{k}.{e["key"]}', P, Tk, None, uv, smooth=e['key'] in ('rim', 'truss', 'lamp', 'pad'), coll=self.coll['arena'])
+            o = mesh_object(f'arena{k}.{e["key"]}', P, Tk, None, uv, smooth=e['key'] in ('rim', 'truss', 'lamp', 'pad'), coll=self.coll['stands' if e['key'] == 'step' else 'arena'])
             col = np.array(e['color'])
             if e['type'] == 'MeshBasicMaterial':
                 m = Mat(o.name, (0, 0, 0), 1.0, 0.0)
@@ -542,7 +572,7 @@ class Scene:
                 m.link(m.node('NewGeometry').outputs[1], sep.inputs[0])
                 m.link(m.math('MULTIPLY', m.math('POWER', m.math('MAXIMUM', sep.outputs[2], 0), 2), rim[1] * 0.5), 'Emission Strength')
                 m.b.inputs['Emission Color'].default_value = (*[float(x) for x in lin(rim[0])], 1)
-            self.crowd = mesh_object('crowd', np.concatenate(ppl), np.concatenate(T), m.m, col=np.concatenate(cols), coll=self.coll['arena'])
+            self.crowd = mesh_object('crowd', np.concatenate(ppl), np.concatenate(T), m.m, col=np.concatenate(cols), coll=self.coll['stands'])
 
     # ---- per frame
     def frame(self, i):
@@ -578,8 +608,8 @@ class Scene:
         for mp in getattr(self, 'scroll', []):
             mp.inputs[1].default_value[0] = (f['clip'] - self.S['frames'][0]['clip']) * 0.022
         if 'light' in self.floor_nodes and i and f.get('floor'):
-            hi = court_maps.court_maps(self.S['court'], self.floor_reg, self.floor_ppm, self.folder, os.path.join(self.folder, f['floor']), self.S['floorRect'])
-            for k, name in ((0, 'albedo'), (3, 'light')):
-                self.floor_nodes[name].image = array_image(f'court.{name}', hi[k])
+            hi, light = self.maps(self.floor_reg, self.floor_ppm, f['floor'])
+            self.floor_nodes['albedo'].image = array_image('court.albedo', hi[0], 'sRGB')
+            self.floor_nodes['light'].image = array_image('court.light', light)
         self.s.frame_set(1)
         return f

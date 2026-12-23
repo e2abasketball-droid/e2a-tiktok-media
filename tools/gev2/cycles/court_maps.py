@@ -6,7 +6,7 @@ import os
 import numpy as np
 from PIL import Image
 
-from space import srgb_to_linear
+from cspace import srgb_to_linear
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 PUB = os.path.join(ROOT, 'template', 'public')
