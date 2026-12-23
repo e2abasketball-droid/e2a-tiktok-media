@@ -41,6 +41,8 @@ STEPS = ('play', 'bodies', 'edit', 'film')
 TOP = {'name', 'id', 'idea', 'teaches', 'seconds', 'possession', 'players', 'defence', 'actions', 'timing', 'options', 'moments', 'checks', 'mistakes', 'look', 'camera', 'effects', 'texts'}
 #: camera profile -> style of the automatic direction, seconds of film without the last card, length of a shot is left to the director
 PROFILE = {'social': {'style': 'signature', 'seconds': 12, 'look': 'signatureV2'}, 'tactical': {'style': 'tactical', 'seconds': 16, 'look': 'tacticalPro'}}
+#: effects whose words come step by step on a picture that stands still: a running shot gives them no time
+STILL_ONLY = {'decisionTree', 'breakdownChain'}
 #: what an attacker can do, with the keys each one cannot do without (tools/gev2/tactics/scenario.py)
 DO = {'pass': ('from', 'to'), 'handoff': ('from', 'to'), 'screen': ('who', 'on', 'for'), 'use': ('who', 'screen', 'path'), 'shoot': ('who', 'start'), 'pullup': ('who', 'start'), 'layup': ('who', 'start'), 'dunk': ('who', 'make'),
       **{k: ('who', 'path') for k in ('dribble', 'drive', 'cut', 'roll', 'pop', 'lift', 'drift', 'fill', 'space', 'relocate', 'jab', 'move', 'run', 'sprint', 'jog', 'walk')}}
@@ -440,7 +442,7 @@ class Run:
             return 0
         if w == 'auto':
             self.sh([*NODE, 'scripts/gev2-vfx.mts', 'direct', self.id, fx, '--anims', self.anim, '--no-freeze', '--ideas', '4'])
-            w = [{'effect': b['effect'], **({'event': b['event']} if b.get('event') else {'players': b['players']}), 't': b['t']} for b in json.loads(fx.read_text())['beats'] if b.get('effect')]
+            w = [{'effect': b['effect'], **({'event': b['event']} if b.get('event') else {'players': b['players']}), 't': b['t']} for b in json.loads(fx.read_text())['beats'] if b.get('effect') and b['effect'] not in STILL_ONLY]
         used, n = set(), 0
         for v in w:
             v = dict(v)
@@ -469,7 +471,11 @@ class Run:
             raise Fault(f'Los jueces no han podido trabajar: {(r.stderr or r.stdout).strip()[-300:]}')
         q = json.loads(f.read_text())
         F = [x for x in q['findings'] if x['level'] == 'FAIL']
-        self.notes += [f'{x["cat"]}, {x["code"]}{" (%.1f s)" % x["t"] if "t" in x else ""}: {x["text"]}' for x in q['findings'] if x['level'] == 'WARN'][:8]
+        W = {}
+        for x in q['findings']:
+            if x['level'] == 'WARN':
+                W.setdefault((x['cat'], x['code'], x.get('shot')), []).append(x)
+        self.notes += [f'{L[0]["cat"]}, {L[0]["code"]}{" (%.1f s)" % L[0]["t"] if "t" in L[0] else ""}: {L[0]["text"]}' + (f' (y {len(L) - 1} más en ese plano)' if len(L) > 1 else '') for L in W.values()][:10]
         if F:
             raise Fault(f'{len(F)} fallos de los jueces; el primero ({F[0]["cat"]}, {F[0]["code"]}{", segundo %.1f" % F[0]["t"] if "t" in F[0] else ""}): {F[0]["text"]}')
         return q

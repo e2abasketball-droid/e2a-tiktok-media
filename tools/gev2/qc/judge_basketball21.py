@@ -1,4 +1,4 @@
-"""E2A Graphics Engine V2.1 / QC: faults of the GAME that no other judge looks for (docs/graphics-engine-v2/kit/jurado.md has the whole table).
+"""E2A Graphics Engine V2.1 / QC: faults of the GAME that no other judge looks for (docs/graphics-engine-v2/kit/JUECES.md has the whole table).
 
 of_play(play)          only the play file: two balls, possession that jumps, ball carried without a dribble, players out of the court, passes nobody can throw,
                        a shot after the shot clock, attackers who stand still outside while the ball drives
