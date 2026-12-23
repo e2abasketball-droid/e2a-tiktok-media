@@ -21,8 +21,8 @@ import re
 import sys
 import tempfile
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import common as Q  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))      # tools/: `common` by its full name, the Lab has one too
+from gev2.pieces import common as Q  # noqa: E402
 
 PLAY, WHO, FPS, BEATS = 'gev2-spain', ['O1', 'O5', 'X1', 'X5'], 30, 6
 SHOT = 14.0                                 # seconds on the shot clock of the hall and of the score bug at the first frame of a look: one clock, not two
