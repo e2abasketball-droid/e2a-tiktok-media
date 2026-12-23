@@ -31,7 +31,7 @@ que todavía trabajan; las rellena quien dirige la noche.
 | Edición | montaje en un archivo de datos, 14 transiciones, letras dentro de la sala, exportador | sí | 0,8 s por fotograma de plano, 2,7 en transición (tamaño final con píxel a la mitad) | sí | ninguna pieza larga exportada a tamaño final | `EDIT.md` |
 | Cycles | fotografía de la misma escena (portadas, congelados) | sí | 118 a 120 s por imagen de 1080x1920; clip 44 s por fotograma a 720x1280 | sí | demasiado lento para clips sin tarjeta gráfica | `CYCLES.md` |
 | Control de calidad | seis jueces en un comando | sí | unos 3 s sin vídeo | sí | no juzga si algo parece natural; no aprueba nada | `CAMERA.md` |
-| Kit y guía | 3 estilos, 14 luces, 14 cámaras, 3 clubes, 7 formatos, un montaje completo | sí | 14 archivos y hojas probados | sí | probarlo con una segunda jugada y con quien no lo ha construido | `GUIA_DE_USO.md` |
+| Kit y guía | 3 estilos, 14 luces, 14 cámaras, 3 clubes, 7 formatos, un montaje completo | sí | 14 archivos y hojas probados | sí | probado con dos jugadas; falta que lo use quien no lo ha construido | `GUIA_DE_USO.md` |
 | Comparación con el motor antiguo | hojas y vídeo antes / ahora | en marcha | en marcha | en marcha | <!-- OLA3: compare --> | `COMPARISON.md` |
 | Piezas de muestra | SIGNATURE, CINEMATIC, TACTICAL, SHOWCASE | en marcha | en marcha | en marcha | <!-- OLA3: sig, cine, tac, show --> | carpeta `tools/gev2/pieces/` |
 
@@ -63,7 +63,7 @@ Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C
 | D17 | `gev2-vfx.mts direct` | no lee `GEV2_ANIM`; hay que pasar `--anims` | C | tac; en la guía está el remedio |
 
 Arreglado durante este trabajo: las imágenes de Cycles se paraban con los 12 personajes actuales, y después salían sin pelo y con gafas negras; las pruebas del motor nuevo y las del
-laboratorio no podían correr juntas; la jugada de ejemplo tenía tres cuerpos que se atravesaban.
+laboratorio no podían correr juntas; dos jugadas antiguas salían distintas al rehacer los cuerpos desde cero; la jugada de ejemplo tenía tres cuerpos que se atravesaban.
 
 ## 5. Lo que no se ha hecho nunca (para no suponerlo)
 - Exportar un reel entero a 1080x1920 con el motor nuevo y contar el tiempo real. <!-- OLA3 -->
@@ -82,6 +82,6 @@ laboratorio no podían correr juntas; la jugada de ejemplo tenía tres cuerpos q
 | Archivos listos para usar | `docs/graphics-engine-v2/kit/` |
 | Cómo se hace un reel | `GUIA_DE_USO.md` |
 | De dónde venimos | `BENCHMARK_RESULTS.md` |
-| Qué se probó y qué falló | `EXPERIMENT_LOG.md` (211 pruebas) |
+| Qué se probó y qué falló | `EXPERIMENT_LOG.md` (215 pruebas) |
 | Qué toca ahora | `ACTIVE_TASK_QUEUE.md` y `NEXT_ACTIONS.md` |
-| Cuerpos calculados | **fuera del repositorio**, `$GEV2_ANIM/<jugada>.anim.json`; se rehacen con `tools/gev2/bodies.py` en unos 8 s por jugada |
+| Cuerpos calculados | **fuera del repositorio**, `$GEV2_ANIM/<jugada>.anim.json`; se rehacen con `tools/gev2/bodies.py` en unos 8 s por jugada; las diez de referencia salen idénticas byte a byte (comprobado, 71 s) |

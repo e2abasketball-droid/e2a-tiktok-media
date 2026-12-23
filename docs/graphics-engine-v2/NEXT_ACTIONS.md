@@ -80,7 +80,7 @@ python3 ../tools/gev2/edit_frames.py /tmp/receta.json /tmp/hoja.jpg --every 15 -
 **Lo que no está en el repositorio y desaparece con la máquina**
 | Qué | Dónde | ¿Se puede rehacer? |
 |---|---|---|
-| Cuerpos calculados | `/tmp/gev2/anim` (77 MB) | sí, `python3 tools/gev2/bodies.py --all` |
+| Cuerpos calculados | `/tmp/gev2/anim` (77 MB) | sí, idénticos: `python3 tools/gev2/bodies.py --all` (71 s, comprobado) <!-- OLA3: añadir `gev2-lineup`, `gev2-spain-dunk` si entran --> |
 | Cuerpos del motor antiguo para comparar | `/tmp/gev2/anim-oldprod` (11 MB) | sí, con las opciones que describe `COMPARISON.md` <!-- OLA3: confirmar --> |
 | Proyecto empaquetado | `/tmp/gev2/bundle` | sí, `scripts/gev2-bundle.sh` |
 | Imágenes de prueba del registro | `/tmp/gev2/out/bench/proof` (unas 50 imágenes, 12 MB) | en parte; conviene copiarlas a la carpeta del proyecto |

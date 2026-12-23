@@ -22,12 +22,12 @@
 | ENV · pistas y pabellones | 8 | 13 | 9 salas | 3 | 1 | 3 | 6 | 0 |
 | CAM · cámaras | 12 | 18 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 4 | 6 | 2 | 5 | 1 |
 | FX · efectos tácticos | 20 | 31 | 24 efectos en un momento real | 16 | 5 | 3 | 7 | 0 |
-| MOV · movimiento corporal | 15 | 26 | ver filas | 11 | 2 | 1 | 11 | 1 |
+| MOV · movimiento corporal | 15 | 27 | ver filas | 12 | 1 | 2 | 11 | 1 |
 | BAL · física del balón | 15 | 17 | ver filas | 13 | 0 | 1 | 2 | 1 |
 | TRN · transiciones | 12 | 15 | 14 transiciones | 5 | 8 | 1 | 1 | 0 |
-| QC · control y herramientas | - | 10 | ver filas | 10 | 0 | 0 | 0 | 0 |
-| CYC · Cycles y Unreal | - | 10 | ver filas | 3 | 2 | 1 | 2 | 2 |
-| **Total** | **124** | **211** | | **95** | **37** | **19** | **55** | **5** |
+| QC · control y herramientas | - | 12 | ver filas | 12 | 0 | 0 | 0 | 0 |
+| CYC · Cycles y Unreal | - | 11 | ver filas | 4 | 2 | 1 | 2 | 2 |
+| **Total** | **124** | **215** | | **99** | **36** | **20** | **55** | **5** |
 
 Los diez grupos del propietario tienen al menos tantas filas como pedía. Honestidad sobre lo que falta:
 - **Nueve luces y siete estilos no tienen números**, solo una opinión a ojo. Los acabados de color (10) y los primeros planos de materiales no se llegaron a mirar: **no cuentan** como experimento.
@@ -234,7 +234,8 @@ Pruebas de FX-25 a FX-31: `VFX.md` §10.
 | MOV-23 | defensor que corre hacia atrás a tope | andar de espaldas | raro a gran velocidad | - | se gira y corre | Descartado (resuelto) | `ab884ae` |
 | MOV-24 | defensa que reacciona a balón y hombre | caminos con tiempo de reacción | cinco defensores vivos | se mueven 5, 5, 5, 4 y 5 de 5 (antes 2, 2, 5, 1, 5); reacción 0,17 a 0,27 s | el entrenador tiene que decidir seis detalles | Aprobado para continuar | `tactics/gev2-spain.jpg` |
 | MOV-25 | "el tiro tras bote queda libre" contra defensa en `drop` | primer escenario del kit | parecía libre | defensor a 0,87 m; con cinco caminos distintos, 1,34 a 1,62 (hace falta 1,8) | la frase era falsa: se cambió la jugada, no el control | Descartado | `kit/escenario.json` |
-| MOV-26 | pasar por debajo del bloqueo deja el triple | `gev2-under` | se ve por qué está libre | 2,15 m; 13 de 13 comprobaciones; 0,8 s | bloqueador y defensor se rozan 9 fotogramas (hasta 9,9 cm) | Prometedor | `tactics/gev2-under.jpg` |
+| MOV-26 | pasar por debajo del bloqueo deja el triple | `gev2-under` | se ve por qué está libre | 2,09 m; 13 de 13 comprobaciones; 0,6 s | la primera versión (2,15 m) tenía tres cuerpos que se atravesaban, hasta 16 cm: ver MOV-27 | Aprobado para continuar | `tactics/gev2-under.jpg` |
+| MOV-27 | que nadie atraviese a nadie en un bloqueo, moviendo solo el escenario | 19 variantes del camino, el sitio, el segundo y la continuación del bloqueador | la limpia se ve igual que las demás | 1 de 19 sin FAIL; queda un aviso de 10 cm durante 0,05 s | el otro camino de llegada quita un fallo; los otros dos dependen de centímetros, porque el defensor bloqueado gira con el brazo abierto. A mano no se puede repetir en cada jugada: hay que arreglar el brazo en `behave.py` | Necesita mejoras | `kit/escenario.json` |
 
 ## BAL · Física del balón
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
@@ -291,6 +292,8 @@ Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s 
 | QC-08 | comprobar los materiales sin navegador | compilador aparte | encontró dos acabados que no compilaban | - | Aprobado para continuar | `669756e` |
 | QC-09 | todas las pruebas juntas | un solo proceso | se paraba: dos archivos con el mismo nombre | nombres completos (`gev2.ball`) y una prueba que lo vigila | Aprobado para continuar | `5ca187f` |
 | QC-10 | el control de la jugada para una frase falsa | escenario con defensa en `drop` | FAIL correcto (ver MOV-25) | cuando un control dice FAIL se corrige la jugada, no el control | Aprobado para continuar | `bench/step.log` |
+| QC-11 | los cuerpos se rehacen iguales desde el repositorio | `bodies.py --all` en una carpeta vacía, comparado con los archivos de la noche | 8 de 10 idénticos; `spain-a-roll-ss` y `hammer-a-skip-ss` salían con 5 errores de balón en vez de 0 | la orden no decía el modo del motor antiguo en jugadas que no lo indican. Corregido: 10 de 10 idénticos byte a byte, 71 s | Aprobado para continuar | `3d078bd` |
+| QC-12 | la receta del kit sirve para otra jugada | `gev2-hammer`: otro `play`, tres tramos de tiempo, tres `key`, jugadores y textos | primera prueba: 2 FAIL (corte con el pase en el aire) y un aviso de lectura; segunda: 0 FAIL | todo se vio antes de dibujar. El plano alto deja a los jugadores al 12 a 15 % | Aprobado para continuar | `bench/hammer_block.png` |
 
 ## CYC · Cycles (render de fotografía) y Unreal
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
@@ -305,6 +308,7 @@ Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s 
 | CYC-08 | llevar cuerpos a otros programas | USD y FBX | - | 18 MB y 30 MB; error 0,016 y 0,018 mm | la ropa, la pista y los gráficos no viajan | Prometedor | `1083938` |
 | CYC-09 | lo mismo con Alembic | una malla por fotograma | - | 2.181 MB, sin esqueleto | cien veces más grande | Descartado | `CYCLES.md` §3 |
 | CYC-10 | Unreal Engine | solo análisis | - | sin dato | el PC del propietario no está conectado; no se ha probado nada en Unreal | Bloqueado | `CYCLES.md` §6 |
+| CYC-11 | la foto con los 12 personajes de ahora | portada del kit, 540 x 960, 8 y 12 muestras | primero no salía; después, calvos y con gafas negras; ahora como en el motor | 11 s y 35 s de dibujo | el lector esperaba una cara con nombre y el reparto da una mezcla; el pelo propio y el cristal seguían reglas viejas. Las tres cosas usan ya la regla del motor | Aprobado para continuar | `bench/portada_cyc2.jpg` |
 
 ## Las diez lecciones que más tiempo ahorran
 1. **El suelo antes que la ropa.** El azul marino no se veía en la zona azul: aclarar la camiseta no sirvió, aclarar la pintura sí (PLY-25, MAT-17).

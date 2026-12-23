@@ -81,7 +81,11 @@ $CAM check edit.json
 python3 ../tools/gev2/edit_block.py edit.json bloque.png --every 24                              # el montaje en cajas, sin dibujar
 python3 ../tools/gev2/edit_frames.py edit.json hoja.jpg --every 15 --cols 7 --serve $B           # fotogramas reales a media medida (0,3 s cada uno más la cola)
 ```
-Textos en inglés, cortos y de entrenador. Una sola idea a la vez. No cortar durante el contacto de un bloqueo: el control lo marca como FAIL.
+**Con otra jugada** se copia `kit/receta.json` y se cambian: `play`; los tres tramos `time` (segundo del plano, segundo de la jugada); `key` (el momento que la cámara tiene que enseñar) e `ids`
+(quién tiene que verse); y los textos. Los segundos salen de `<jugada>.intel.json`. Probado con `gev2-hammer`: plano 1 de 1,5 a 3,0 s (la ayuda sale), plano 2 de 3,4 a 4,5 (bloqueo en 3,95),
+plano 3 de 4,5 a 6,4 (triple). El primer intento cortaba con el pase en el aire y el control lo dijo; bastó cortar 0,1 s más tarde.
+
+Textos en inglés, cortos y de entrenador. Una sola idea a la vez. No cortar durante el contacto de un bloqueo ni con el balón en el aire: el control lo marca como FAIL.
 
 ### Paso 9. Borrador y control de calidad
 ```bash
