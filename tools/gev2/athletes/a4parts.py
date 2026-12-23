@@ -161,7 +161,7 @@ def shorts_trims(p, H, b, lod):
                 q = 0.5 * q + 0.25 * (np.roll(q, 1, 0) + np.roll(q, -1, 0))
             V2 = V.copy(); V2[lp] = q
             down = np.tile([0, 0, -1.0], (len(lp), 1)); NR = N.copy(); NR[lp] = R
-            pr = [(-0.002, -0.004), (-0.0040, 0.0055), (0.0010, 0.0098), (0.0200, 0.0104), (0.0385, 0.0098), (0.0415, 0.0030)]
+            pr = [(-0.002, -0.004), (-0.0042, 0.0060), (0.0006, 0.0112), (0.0200, 0.0116), (0.0388, 0.0108), (0.0415, 0.0030)]
             if lod == '1':
                 pr = [(-0.004, 0.002), (0.0, 0.011), (0.040, 0.011), (0.0415, 0.003)]
             Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr)
@@ -507,7 +507,7 @@ def fit_proxy(name, V):
 def lid_shade(z):
     """upper lid shadow on the eyeball (vertex colour): a wide white eye stares"""
     c = 0.5 * (z.min() + z.max()); r = 0.5 * (z.max() - z.min())
-    return 0.40 + 0.60 * smo((c + 0.34 * r - z) / (0.42 * r))
+    return 0.30 + 0.52 * smo((c + 0.32 * r - z) / (0.42 * r))
 
 
 def eyes(b, V_all, faces, lod):

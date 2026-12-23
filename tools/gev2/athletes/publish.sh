@@ -19,7 +19,7 @@ MORPHS    knee.L elbow.L knee.R elbow.R hip.L hip.R trunk shoulder.L shoulder.R 
 MESHES    names contain Jersey / JerseyTrim / Shorts / ShortsTrim, so SkinnedAthlete's look-up finds them. Attributes _e2a_hem and _e2a_ease are there.
 MATERIALS E2A_skin E2A_eye E2A_hair E2A_jersey E2A_shorts E2A_trim E2A_trim_waist E2A_sock E2A_shoe E2A_shoe_tongue E2A_shoe_lace E2A_shoe_lining E2A_sole_mid E2A_sole
 JERSEY UV u .25 = FRONT centre, u .75 = BACK centre, v 0 = top (as CONTRACTS.md; the old GLB had front and back swapped). 2:1 canvas: draw text with
-  ctx.scale(1, 0.756), otherwise numbers get 32 % too tall. See materials.json > jerseyUV for centres and heights.
+  ctx.scale(1, 0.669), otherwise numbers get 50 % too tall (jersey_uv_guide.png). See materials.json > jerseyUV for centres and heights.
 SKIN      tex/skin_c1 .. c6.jpg = characters with hairline, brows, beard painted; tex/skin_tone1 .. 6.jpg = clean tones (brows only)
 T
 du -sh "$D"

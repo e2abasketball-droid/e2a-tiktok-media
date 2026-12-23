@@ -332,7 +332,9 @@ def build_topology(ref):
     d1 = cKDTree(open_).query(Vb)[0]; d2 = cKDTree(t.fineS['P'][hemi]).query(Vb)[0]
     t.cov = cov; t.dJ, t.dS = d1, d2
     deep = cov & (d1 > 0.055) & (d2 > 0.11)
-    t.shrink = np.where(cov, 0.006 * smo((np.minimum(d1, d2) - 0.004) / 0.02), 0.0)
+    sj = np.where(covJ, d1, -d1); ss_ = np.where(covS & ~covJ, d2, -1.0)
+    flat_ = np.isin(reg[:NBODY], [0, 5, 6]) | ((reg[:NBODY] == 4) & ~covJ & (d1 > 0.004))
+    t.shrink = np.where(flat_, 0.0, np.maximum(0.0085 * smo((sj + 0.005) / 0.017), 0.006 * smo((ss_ - 0.004) / 0.02)))     # the skin gives way under the piping
     fl = np.zeros(len(F), bool)
     isl = uv_islands(FU, UV)
     fl |= np.isin(isl, [i for i in np.unique(isl) if is_inner(F[isl == i], FU[isl == i], UV)])

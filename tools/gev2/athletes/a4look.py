@@ -47,7 +47,10 @@ def params(name, finish):
         return dict(f['hair'])
     if name == 'E2A_eye':
         return dict(f['eye'])
-    return dict(f['cloth'])
+    p = dict(f['cloth'])
+    if name in ('E2A_jersey', 'E2A_shorts'):
+        p['normalScale'] = round(p['normalScale'] * 1.35, 3)      # folds must read at phone size
+    return p
 
 
 def lin(h):
@@ -115,7 +118,7 @@ MESHES = {  # mesh: (material, what it is)
     'E2A_Headband': ('E2A_accessory', 'optional'), 'E2A_Wristband_L': ('E2A_accessory', 'optional'), 'E2A_Wristband_R': ('E2A_accessory', 'optional'), 'E2A_ArmSleeve_R': ('E2A_accessory', 'optional'), 'E2A_KneeSleeve_L': ('E2A_accessory', 'optional')}
 JERSEY_UV = {  # metres on the cloth, measured on the pattern of the reference body
     'circumference_m': 1.1581, 'height_m': 0.7661, 'front_centre_u': 0.25, 'back_centre_u': 0.75, 'v': '0 = top of the strap, 1 = hem edge (inside the shorts)',
-    'canvas_px': [2048, 1024], 'px_per_m': [1768.5, 1336.7], 'text_y_scale': 0.7559, 'note': 'draw text with ctx.scale(1, 0.7559) on a 2:1 canvas (or use a 2048 x 1355 canvas and no scale): 1 m on the cloth must be 1 m in both directions',
+    'canvas_px': [2048, 1024], 'px_per_m': [1768.5, 1336.7], 'drape_x': 0.885, 'text_y_scale': 0.669, 'note': 'on a 2:1 canvas draw text with ctx.scale(1, 0.669): 0.756 for the pixel aspect x 0.885 because the draped cloth is 11.5 % narrower than the pattern; font size in px = height_m * 1336.7 / 0.669 / cap height ratio (Anton 0.73)',
     'front_neckline_bottom_v': 0.371, 'back_neckline_bottom_v': 0.121, 'waistband_v': 0.74,
     'wordmark': {'u': 0.25, 'centre_v': 0.420, 'height_m': 0.040}, 'front_number': {'u': 0.25, 'centre_v': 0.572, 'height_m': 0.160}, 'back_number': {'u': 0.75, 'centre_v': 0.437, 'height_m': 0.265}}
 SHORTS_UV = {'front_centre_u': 0.25, 'back_centre_u': 0.75, 'his_left_side_u': 0.5, 'his_right_side_u': [0.0, 1.0], 'v': '0 = waist, 1 = hem', 'canvas_px': [1024, 512]}

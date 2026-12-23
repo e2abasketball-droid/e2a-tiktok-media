@@ -86,7 +86,7 @@
   }
  },
  "skinTones": {
-  "1": "#E2B08E",
+  "1": "#DBA683",
   "2": "#CF9A72",
   "3": "#A9714A",
   "4": "#84523A",
@@ -382,8 +382,8 @@
      "metalness": 0.0,
      "roughness": 0.92,
      "normalScale": [
-      0.75,
-      0.75
+      1.013,
+      1.013
      ],
      "sheen": 0.35,
      "sheenRoughness": 0.8,
@@ -394,24 +394,24 @@
      "metalness": 0.0,
      "roughness": 0.86,
      "normalScale": [
-      1.0,
-      1.0
+      1.35,
+      1.35
      ],
-     "sheen": 0.5,
-     "sheenRoughness": 0.6,
-     "specularIntensity": 0.35,
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22,
      "aoMapIntensity": 1.0
     },
     "realistic": {
      "metalness": 0.0,
      "roughness": 0.78,
      "normalScale": [
-      1.15,
-      1.15
+      1.688,
+      1.688
      ],
-     "sheen": 0.7,
-     "sheenRoughness": 0.45,
-     "specularIntensity": 0.45,
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35,
      "aoMapIntensity": 1.0
     }
    }
@@ -432,8 +432,8 @@
      "metalness": 0.0,
      "roughness": 0.92,
      "normalScale": [
-      0.75,
-      0.75
+      1.013,
+      1.013
      ],
      "sheen": 0.35,
      "sheenRoughness": 0.8,
@@ -444,24 +444,24 @@
      "metalness": 0.0,
      "roughness": 0.86,
      "normalScale": [
-      1.0,
-      1.0
+      1.35,
+      1.35
      ],
-     "sheen": 0.5,
-     "sheenRoughness": 0.6,
-     "specularIntensity": 0.35,
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22,
      "aoMapIntensity": 1.0
     },
     "realistic": {
      "metalness": 0.0,
      "roughness": 0.78,
      "normalScale": [
-      1.15,
-      1.15
+      1.688,
+      1.688
      ],
-     "sheen": 0.7,
-     "sheenRoughness": 0.45,
-     "specularIntensity": 0.45,
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35,
      "aoMapIntensity": 1.0
     }
    }
@@ -493,20 +493,20 @@
       0.5,
       0.5
      ],
-     "sheen": 0.5,
-     "sheenRoughness": 0.6,
-     "specularIntensity": 0.35
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
     },
     "realistic": {
      "metalness": 0.0,
      "roughness": 0.78,
      "normalScale": [
-      0.575,
-      0.575
+      0.625,
+      0.625
      ],
-     "sheen": 0.7,
-     "sheenRoughness": 0.45,
-     "specularIntensity": 0.45
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
     }
    }
   },
@@ -537,20 +537,20 @@
       0.5,
       0.5
      ],
-     "sheen": 0.5,
-     "sheenRoughness": 0.6,
-     "specularIntensity": 0.35
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
     },
     "realistic": {
      "metalness": 0.0,
      "roughness": 0.78,
      "normalScale": [
-      0.575,
-      0.575
+      0.625,
+      0.625
      ],
-     "sheen": 0.7,
-     "sheenRoughness": 0.45,
-     "specularIntensity": 0.45
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
     }
    }
   },
@@ -581,20 +581,20 @@
       0.5,
       0.5
      ],
-     "sheen": 0.5,
-     "sheenRoughness": 0.6,
-     "specularIntensity": 0.35
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
     },
     "realistic": {
      "metalness": 0.0,
      "roughness": 0.78,
      "normalScale": [
-      0.575,
-      0.575
+      0.625,
+      0.625
      ],
-     "sheen": 0.7,
-     "sheenRoughness": 0.45,
-     "specularIntensity": 0.45
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
     }
    }
   },
@@ -625,20 +625,20 @@
       0.5,
       0.5
      ],
-     "sheen": 0.5,
-     "sheenRoughness": 0.6,
-     "specularIntensity": 0.35
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
     },
     "realistic": {
      "metalness": 0.0,
      "roughness": 0.78,
      "normalScale": [
-      0.575,
-      0.575
+      0.625,
+      0.625
      ],
-     "sheen": 0.7,
-     "sheenRoughness": 0.45,
-     "specularIntensity": 0.45
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
     }
    }
   },
@@ -703,16 +703,16 @@
     "semi": {
      "metalness": 0.0,
      "roughness": 0.86,
-     "sheen": 0.5,
-     "sheenRoughness": 0.6,
-     "specularIntensity": 0.35
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
     },
     "realistic": {
      "metalness": 0.0,
      "roughness": 0.78,
-     "sheen": 0.7,
-     "sheenRoughness": 0.45,
-     "specularIntensity": 0.45
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
     }
    }
   },
@@ -733,16 +733,16 @@
     "semi": {
      "metalness": 0.0,
      "roughness": 0.86,
-     "sheen": 0.5,
-     "sheenRoughness": 0.6,
-     "specularIntensity": 0.35
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
     },
     "realistic": {
      "metalness": 0.0,
      "roughness": 0.78,
-     "sheen": 0.7,
-     "sheenRoughness": 0.45,
-     "specularIntensity": 0.45
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
     }
    }
   },
@@ -763,16 +763,16 @@
     "semi": {
      "metalness": 0.0,
      "roughness": 0.86,
-     "sheen": 0.5,
-     "sheenRoughness": 0.6,
-     "specularIntensity": 0.35
+     "sheen": 0.28,
+     "sheenRoughness": 0.7,
+     "specularIntensity": 0.22
     },
     "realistic": {
      "metalness": 0.0,
      "roughness": 0.78,
-     "sheen": 0.7,
-     "sheenRoughness": 0.45,
-     "specularIntensity": 0.45
+     "sheen": 0.45,
+     "sheenRoughness": 0.55,
+     "specularIntensity": 0.35
     }
    }
   },
@@ -849,8 +849,9 @@
    1768.5,
    1336.7
   ],
-  "text_y_scale": 0.7559,
-  "note": "draw text with ctx.scale(1, 0.7559) on a 2:1 canvas (or use a 2048 x 1355 canvas and no scale): 1 m on the cloth must be 1 m in both directions",
+  "drape_x": 0.885,
+  "text_y_scale": 0.669,
+  "note": "on a 2:1 canvas draw text with ctx.scale(1, 0.669): 0.756 for the pixel aspect x 0.885 because the draped cloth is 11.5 % narrower than the pattern; font size in px = height_m * 1336.7 / 0.669 / cap height ratio (Anton 0.73)",
   "front_neckline_bottom_v": 0.371,
   "back_neckline_bottom_v": 0.121,
   "waistband_v": 0.74,
