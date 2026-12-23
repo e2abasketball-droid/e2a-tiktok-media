@@ -294,6 +294,21 @@ export const whoMatters = (s: Stage, t: number, o: {lead?: number; tail?: number
   for (const [id, k] of L) best.set(id, Math.max(best.get(id) ?? 0, k));
   return [...best].sort((a, b) => b[1] - a[1]).slice(0, most).map(([id]) => id);
 };
+/** players who will be free within `lead` seconds: the receiver of a pass that comes, the man whose defender leaves him, the open shooter. They have to be in the picture BEFORE it
+ *  happens, otherwise the viewer is told about a man he has never seen (V2, Tactical Pro: "HELP" on the screen, the open man outside). `t` = when he is free, strongest first */
+export const freeSoon = (s: Stage, t: number, lead = 0.8): {id: string; t: number; k: number}[] => {
+  const L: {id: string; t: number; k: number}[] = [], put = (id: string | undefined, at: number, until: number, k: number) => { if (id && s.ids.includes(id) && t >= at - lead && t <= until) L.push({id, t: at, k}); };
+  for (const f of s.flights) if (f.type === 'pass') put(f.to, f.t0, f.t1, 9);
+  for (const e of s.events()) {
+    // the help leaves his man: that man is free from now on (players: helper, ball, his man)
+    if (e.type === 'help_commit') put(e.players[2], e.t0, e.t0 + 0.5, 8 * e.score);
+    if (e.type === 'open_shooter') put(e.players[0], e.t0, e.t0 + 0.2, 9 * e.score);
+    if (e.type === 'free_space' && s.flights.some((f) => f.type === 'pass' && f.to === e.players[0] && f.t0 > e.t0 - 0.1 && f.t0 < e.t1 + 0.3)) put(e.players[0], e.t0, e.t1, 7);
+  }
+  const best = new Map<string, {id: string; t: number; k: number}>();
+  for (const x of L) if (!best.has(x.id) || x.k > best.get(x.id)!.k) best.set(x.id, x);
+  return [...best.values()].sort((a, b) => b.k - a.k);
+};
 /** the rim matters: a shot is near or in the air */
 export const rimMatters = (s: Stage, t: number, lead = 0.6, tail = 0.6) => s.flights.some((f) => f.type !== 'pass' && t > f.t0 - lead && t < f.t1 + tail);
 export {posOf, RIM};

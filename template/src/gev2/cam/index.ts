@@ -8,5 +8,6 @@ export * from './presets.ts';
 export * from './previs.ts';
 export * from './over.ts';
 export * from './check.ts';
+export * from './continuity.ts';
 export * from './director.ts';
 export * from './geo.ts';

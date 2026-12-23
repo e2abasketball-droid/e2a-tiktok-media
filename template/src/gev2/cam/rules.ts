@@ -1,7 +1,7 @@
 // E2A Graphics Engine V2, cameras: the rules a camera has to respect. Used by the framing (to choose) and by the validator (to judge).
 import {FIBA} from '../../tactical/geometry.ts';
 import type {Cam3, Orbit, Shot2, V3} from './math.ts';
-import {deg, dist, dot, segSeg, sub, unit, wrap} from './math.ts';
+import {cross, deg, dist, dot, segSeg, sub, unit, wrap} from './math.ts';
 import type {Stage} from './stage.ts';
 import {HOOP, RIM} from './stage.ts';
 
@@ -57,6 +57,12 @@ export const sideOf = (o: {yaw: number}, ball: V3): number => {
 };
 /** a cut crosses the line when the attack changes its direction on the screen: both cameras clearly off the axis, on different sides */
 export const crossesLine = (a: {yaw: number}, b: {yaw: number}, ball: V3, neutral = 0.34) => { const p = sideOf(a, ball), q = sideOf(b, ball); return p * q < 0 && Math.min(Math.abs(p), Math.abs(q)) > neutral; };
+/** the attack in the picture: direction from the ball to the basket on the screen (unit vector, x right, y down; by the axes of the camera, so it also works from above and when
+ *  one of them is outside), and the place of the ring when it is in the picture */
+export const RIM_LINE = (c: Cam3, ball: V3, v: (p: V3) => Shot2): {dir: [number, number]; rim: Shot2 | null} => {
+  const f = unit(sub(c.target, c.pos)), r = unit(cross(f, c.up)), u = cross(r, f), a = [RIM[0] - ball[0], RIM[1] - ball[1]], far = Math.hypot(a[0], a[1]) < 1.2, d: V3 = far ? [0, -1, 0] : [a[0], a[1], 0], x = dot(d, r), y = -dot(d, u), L = Math.hypot(d[0], d[1]) || 1, q = v(RIM);
+  return {dir: [x / L, y / L], rim: q.d > 0.2 && q.x > 0 && q.x < 1 && q.y > 0 && q.y < 1 ? q : null};
+};
 /** angle between two views (degrees) */
 export const viewAngle = (a: Cam3, b: Cam3) => deg(Math.acos(Math.max(-1, Math.min(1, dot(unit(sub(a.target, a.pos)), unit(sub(b.target, b.pos)))))));
 export const yawGap = (a: number, b: number) => Math.abs(wrap(a - b));
