@@ -10,47 +10,50 @@
 - *Prueba*: siete letras y cifras (`5aa7f79`) son un cambio guardado en el repositorio (`git show 5aa7f79`). Una ruta es una imagen dentro de `/tmp/gev2/out/`; hay una copia
   reducida de todas en `/tmp/gev2/out/bench/proof/`. Esa carpeta desaparece con la máquina: ver `NEXT_ACTIONS.md`.
 - Un cambio de un número que nadie miró **no** es un experimento y no se cuenta.
-<!-- OLA3: la dirección añade al final los experimentos de sig, cine, tac, show, bodies, fix y compare -->
+- *Ola 3*: las filas que nombran una rama `gev2/w3-...` salen de la guía de esa rama tal como estaba a las 05:46 UTC del 23 de diciembre, no de una prueba repetida aquí, salvo donde se dice.
+<!-- OLA3: la dirección añade lo que sig, cine, tac, show, bodies, fix y compare cuenten en sus informes finales y todavía no esté aquí -->
 
 ## Cuántas pruebas hay, contadas sin adornos
 | Grupo | Objetivo del propietario | Filas aquí | Variantes distintas vistas en imagen | Aprobado para continuar | Prometedor | Necesita mejoras | Descartado | Bloqueado |
 |---|---|---|---|---|---|---|---|---|
 | ART · direcciones de arte | 8 | 15 | 11 estilos completos (el resto son textos) | 5 | 3 | 3 | 4 | 0 |
 | PLY · personajes | 12 | 25 | 12 personajes y 5 cuerpos | 17 | 2 | 1 | 5 | 0 |
-| LGT · luces | 12 | 15 | 14 luces, 5 con números | 3 | 4 | 2 | 6 | 0 |
-| MAT · materiales | 10 | 17 | 10 maderas (7 en la misma hoja) | 5 | 4 | 2 | 6 | 0 |
-| ENV · pistas y pabellones | 8 | 13 | 9 salas | 3 | 1 | 3 | 6 | 0 |
-| CAM · cámaras | 12 | 19 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 5 | 6 | 2 | 5 | 1 |
-| FX · efectos tácticos | 20 | 31 | 24 efectos en un momento real | 16 | 5 | 3 | 7 | 0 |
-| MOV · movimiento corporal | 15 | 28 | ver filas | 12 | 1 | 3 | 11 | 1 |
+| LGT · luces | 12 | 15 | 14 luces, todas con números | 3 | 4 | 2 | 6 | 0 |
+| MAT · materiales | 10 | 18 | 10 maderas y 10 tratamientos de color, con números | 6 | 4 | 2 | 6 | 0 |
+| ENV · pistas y pabellones | 8 | 14 | 9 salas | 3 | 2 | 3 | 6 | 0 |
+| CAM · cámaras | 12 | 21 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 7 | 6 | 2 | 5 | 1 |
+| FX · efectos tácticos | 20 | 35 | 24 efectos en un momento real | 16 | 9 | 3 | 7 | 0 |
+| MOV · movimiento corporal | 15 | 37 | ver filas | 14 | 5 | 3 | 14 | 1 |
 | BAL · física del balón | 15 | 17 | ver filas | 13 | 0 | 1 | 2 | 1 |
 | TRN · transiciones | 12 | 15 | 14 transiciones | 5 | 8 | 1 | 1 | 0 |
-| QC · control y herramientas | - | 12 | ver filas | 12 | 0 | 0 | 0 | 0 |
+| QC · control y herramientas | - | 13 | ver filas | 13 | 0 | 0 | 0 | 0 |
 | CYC · Cycles y Unreal | - | 11 | ver filas | 4 | 2 | 1 | 2 | 2 |
-| **Total** | **124** | **218** | | **100** | **36** | **22** | **55** | **5** |
+| **Total** | **124** | **236** | | **106** | **45** | **22** | **58** | **5** |
 
 Los diez grupos del propietario tienen al menos tantas filas como pedía. Honestidad sobre lo que falta:
-- **Nueve luces y siete estilos no tienen números**, solo una opinión a ojo. Los acabados de color (10) y los primeros planos de materiales no se llegaron a mirar: **no cuentan** como experimento.
+- **Las 14 luces, los 11 estilos, las 10 maderas y los 10 tratamientos de color tienen números** (rama `gev2/w3-fix`). Los primeros planos de materiales no se han dibujado nunca: **no cuentan** como experimento.
+- **Un número alto no es un estilo bueno**: mide si la camiseta y el balón se separan del suelo. Lo demás es opinión de quien miró.
 - **Los personajes se han visto de pie y a media distancia**, no uno por uno en juego.
 - **Las transiciones se han visto en tres fotogramas cada una**; en movimiento solo se ha visto la pieza de demostración.
 - **MOV y BAL** son decisiones de un sistema, no variantes de un catálogo: cada fila es algo que se probó y se midió o se vio fallar.
 
 ## ART · Direcciones de arte
-Misma jugada, mismo instante, misma cámara; cambia todo el estilo (suelo, sala, luz, ropa, color).
+Misma jugada, mismo instante, misma cámara; cambia todo el estilo (suelo, sala, luz, ropa, color). Cifras: distancia de color al suelo, atacante / defensor / balón, y parte de la imagen en negro cerrado;
+límites de trabajo 18 y 25. Los 11 estilos salen de una sola pasada con las manos, las zapatillas y la grada nuevas (`LOOK.md` §8 en la rama `gev2/w3-fix`, `c2fdf9f`).
 
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
 |---|---|---|---|---|---|---|---|
-| ART-01 | madera miel y sala oscura = imagen de marca | `signature` | cálido, elegante; manchas de focos en el suelo | color al suelo 48/55, balón 25; 2,3 % en negro cerrado | el balón baja del límite (25) y se pierde detalle en lo oscuro | Descartado (lo sustituye ART-09) | `render/sheet_styles_tactical.jpg` |
-| ART-02 | menos color = más cine | `cinematic` | suelo apagado, equipación clara | sin dato | se queda a medias: ni dramático ni claro | Descartado (lo sustituye ART-10) | `render/sheet_styles_tactical.jpg` |
-| ART-03 | sala vacía = más atención a la jugada | `tacticalStudio` | muy claro, tablas grises | sin dato | algo frío | Descartado (lo sustituye ART-11) | `render/sheet_styles_tactical.jpg` |
-| ART-04 | suelo gris oscuro para vídeos "de élite" | `darkElite` | distinto y serio, oro y blanco destacan | sin dato | falta medir lectura en móvil | Prometedor | `render/sheet_styles_tactical.jpg` |
-| ART-05 | laboratorio blanco para explicar | `whiteLab` | limpio, parece una pizarra | equipación blanca 17,9 sobre un límite de 18 | líneas y gráficos pasan a azul marino; el blanco de defensa no sirve ahí (se usa oro) | Necesita mejoras | `render/sheet_styles_tactical.jpg` |
-| ART-06 | aspecto de retransmisión | `hybridBroadcast` | claro, azul vivo, muy legible | sin dato | se parece a cualquier televisión | Prometedor | `render/sheet_styles_tactical.jpg` |
-| ART-07 | pista de cristal azul para un inicio | `nightGlass` | el más espectacular, reflejos largos | sin dato | los reflejos compiten con los gráficos: para dos segundos, no para enseñar | Prometedor | `render/sheet_styles_tactical.jpg` |
-| ART-08 | hora dorada para cerrar | `goldenHour` | todo naranja | sin dato | el balón se confunde con el entorno | Necesita mejoras | `render/sheet_styles_tactical.jpg` |
-| ART-09 | casa E2A para el reel diario | `signatureV2` | cálido, sala viva, sin manchas en el suelo | 51/55, balón 28, 0,38 % en negro | en gris (sin color) el balón queda en 7,5 | Aprobado para continuar | `look/proof_2_finals.jpg` |
-| ART-10 | una sola luz fuerte para ganchos y finales | `cinematic3d` | madera ahumada, sombras largas, blanco-oro contra cobalto | 55/29, balón 27, 0,09 % | lo peor de la silueta azul baja a 7: no sirve para explicar | Aprobado para continuar | `look/proof_2_finals.jpg` |
-| ART-11 | nada compite con la explicación | `tacticalPro` | luz pareja, sala tranquila | 56/51, balón 37, 0,03 %; único sin ningún límite roto | poco ambiente para un gancho | Aprobado para continuar | `look/proof_3_legibility.jpg` |
+| ART-01 | madera miel y sala oscura = imagen de marca | `signature` | cálido, elegante; manchas de focos en el suelo | 55/57/24; 2,1 % en negro | el balón queda bajo el límite y se pierde detalle en lo oscuro | Descartado (lo sustituye ART-09) | `render/sheet_styles_tactical.jpg` |
+| ART-02 | menos color = más cine | `cinematic` | suelo apagado, defensa de azul noche | 32/16/25 | se queda a medias: ni dramático ni claro; la defensa no pasa el límite en ninguna versión | Descartado (lo sustituye ART-10) | `render/sheet_styles_tactical.jpg` |
+| ART-03 | sala vacía = más atención a la jugada | `tacticalStudio` | muy claro, tablas grises | 51/58/38, ningún límite roto | algo frío; la peor parte del contorno azul en 11 (ART-11: 20) | Descartado (lo sustituye ART-11) | `render/sheet_styles_tactical.jpg` |
+| ART-04 | suelo gris oscuro para vídeos "de élite" | `darkElite` | distinto y serio, oro y blanco destacan | 51/49/38 | sin color el balón queda en 5: solo se ve por su color | Prometedor | `render/sheet_styles_tactical.jpg` |
+| ART-05 | laboratorio blanco para explicar | `whiteLab` | limpio, parece una pizarra | 51/61/48 con la defensa de oro: el mejor balón y los mejores contornos (con defensa blanca, 17,9) | líneas y gráficos pasan a azul marino; el blanco de defensa no sirve ahí (se usa oro) | Necesita mejoras | `render/sheet_styles_tactical.jpg` |
+| ART-06 | aspecto de retransmisión | `hybridBroadcast` | claro, azul vivo, muy legible | 60/52/33 | se parece a cualquier televisión; con `signatureV2`, la sala con público más segura para una jugada | Prometedor | `render/sheet_styles_tactical.jpg` |
+| ART-07 | pista de cristal azul para un inicio | `nightGlass` | el más espectacular, reflejos largos | 60/50/39; sin color el balón queda en 2 | los reflejos compiten con los gráficos: para dos segundos, no para enseñar | Prometedor | `render/sheet_styles_tactical.jpg` |
+| ART-08 | hora dorada para cerrar | `goldenHour` | todo naranja | 34/14/24 | ni la defensa ni el balón pasan el límite | Necesita mejoras | `render/sheet_styles_tactical.jpg` |
+| ART-09 | casa E2A para el reel diario | `signatureV2` | cálido, sala viva, sin manchas en el suelo | 48/55/28; 0,44 % en negro; parpadeo PASS (0,30 % de píxeles) | en gris (sin color) el balón queda en 9,5 | Aprobado para continuar | `look/proof_2_finals.jpg` |
+| ART-10 | una sola luz fuerte para ganchos y finales | `cinematic3d` | madera ahumada, sombras largas, blanco-oro contra cobalto | 55/29/28; 0,10 %; parpadeo PASS (0,35 %) | la peor parte del contorno azul baja a 8: no sirve para explicar | Aprobado para continuar | `look/proof_2_finals.jpg` |
+| ART-11 | nada compite con la explicación | `tacticalPro` | luz pareja, sala tranquila | 57/54/37; 0,03 %; ningún límite roto; parpadeo PASS (0,27 %) | poco ambiente para un gancho | Aprobado para continuar | `look/proof_3_legibility.jpg` |
 | ART-12 | palabras apoyadas en la pista | World Type | el texto parece pintado en el suelo o colgado del techo | revisor: ángulo, tamaño y tiempo de lectura | al cruzar el tablero no se leía: ahora queda debajo del cristal | Aprobado para continuar | `edit2/sheet_world.jpg`, `ed7561a` |
 | ART-13 | subtítulo blanco sin caja sobre madera clara | sombra más suave y más densa | se lee sin caja, como pide el estándar | contraste junto a la letra de 3,3 a 4,3 | la primera sombra era dura y se veía sucia | Aprobado para continuar | `8987e50` |
 | ART-14 | misma frase en la valla y en el suelo | MORE THAN A GAME dos veces | parece un error | - | valla MORE THAN A GAME, suelo E2A BASKETBALL | Descartado | `LOOK.md` §9 |
@@ -87,38 +90,42 @@ Misma jugada, mismo instante, misma cámara; cambia todo el estilo (suelo, sala,
 
 ## LGT · Luces
 Mismo fotograma de `gev2-spain` con el estilo `signatureV2`; solo cambia la luz. Números = distancia de color al suelo, atacante / defensor / balón (más es mejor; límite de trabajo 18, balón 25).
+Las 14 luces salen de una sola pasada con las manos, las zapatillas y la grada nuevas (`LOOK.md` §6 en la rama `gev2/w3-fix`, `c2fdf9f`). Ninguna quema el blanco; en todas, el azul delante de una sala oscura
+es la pareja débil a ras de pista (13 a 26).
 
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
 |---|---|---|---|---|---|---|---|
-| LGT-01 | luz de la casa: clave desde la izquierda, contra dorada | `signatureV2` | cuerpos con volumen, sin manchas | 52/53/28 | - | Aprobado para continuar | `look/proof_4_lights.jpg` |
-| LGT-02 | una luz clave y sombras largas | `cinematic3d` | dramática; la sombra dibuja el movimiento | 52/52/23 | el azul baja a 19 a ras de pista: necesita otra ropa | Aprobado para continuar | `look/proof_4_lights.jpg` |
-| LGT-03 | luz pareja en toda la pista | `tacticalPro` | igual en la esquina que en la zona | 52/55/30 | con público deja la grada negra (5,4 %): solo en su sala tranquila | Aprobado para continuar | `look/proof_4_lights.jpg` |
-| LGT-04 | primera luz de marca | `signature` | más oscura | 46/50/27 | peor que LGT-01 en todo | Descartado (sustituida) | `look/proof_4_lights.jpg` |
-| LGT-05 | luz de televisión | `arenaBroadcast` | la más clara | 54/48/32: mejor balón | menos ambiente, el blanco destaca menos | Prometedor | `look/proof_4_lights.jpg` |
-| LGT-06 | teatro: grada negra, pista encendida | `theatre` | cálida, jugadores legibles | sin dato | parecida a LGT-02 sin sus sombras | Prometedor | `render/sheet_lights_hero.jpg` |
-| LGT-07 | lo mismo en blanco neutro | `eliteCool` | fría y limpia | sin dato | - | Prometedor | `render/sheet_lights_hero.jpg` |
-| LGT-08 | sol bajo | `goldenHour` | todo naranja | sin dato | el balón pierde su color | Necesita mejoras | `render/sheet_lights_hero.jpg` |
-| LGT-09 | estudio suave | `studioSoft` | correcta, sin carácter | sin dato | LGT-03 hace lo mismo mejor | Descartado | `render/sheet_lights_hero.jpg` |
-| LGT-10 | laboratorio | `whiteLab` | negros levantados, plana | sin dato | solo tiene sentido con su suelo blanco | Necesita mejoras | `render/sheet_lights_hero.jpg` |
-| LGT-11 | solo siluetas | `noirRim` | impacto fuerte | sin dato | caras y dorsales desaparecen: un segundo de gancho, nunca una jugada | Prometedor | `render/sheet_lights_hero.jpg` |
-| LGT-12 | luz de día por ventanas | `daylight` | franjas de sombra en el suelo | sin dato | compiten con las líneas y los gráficos | Descartado | `bench/kit_luces.jpg` |
-| LGT-13 | pabellón de barrio, cuatro focos | `fourPoint` | varias sombras débiles por jugador | sin dato | las sombras se cruzan y ensucian | Descartado | `bench/kit_luces.jpg` |
-| LGT-14 | corporativa | `corporate` | neutra | sin dato | sin carácter | Descartado | `bench/kit_luces.jpg` |
+| LGT-01 | luz de la casa: clave desde la izquierda, contra dorada | `signatureV2` | cuerpos con volumen, sin manchas | 48/55/28; 0,4 % en negro | - | Aprobado para continuar | `look/proof_4_lights.jpg` |
+| LGT-02 | una luz clave y sombras largas | `cinematic3d` | dramática; la sombra dibuja el movimiento | 49/50/23 | el azul baja a 19 a ras de pista y el balón no llega sobre madera clara: necesita su suelo y su ropa (ART-10) | Aprobado para continuar | `look/proof_4_lights.jpg` |
+| LGT-03 | luz pareja en toda la pista | `tacticalPro` | igual en la esquina que en la zona | 53/56/30 | con público deja la grada negra (5,7 %): solo en su sala tranquila | Aprobado para continuar | `look/proof_4_lights.jpg` |
+| LGT-04 | primera luz de marca | `signature` | más oscura | 50/53/27 | dos puntos más en azul, dos menos en blanco, algo más de negro (0,7 %): no aporta nada propio | Descartado (sustituida por LGT-01) | `look/proof_4_lights.jpg` |
+| LGT-05 | luz de televisión | `arenaBroadcast` | la más clara | 56/50/33: el mejor azul | menos ambiente | Prometedor | `look/proof_4_lights.jpg` |
+| LGT-06 | teatro: grada negra, pista encendida | `theatre` | cálida, jugadores legibles | 51/54/23 | parecida a LGT-02 sin sus sombras; el balón no llega sobre madera clara | Prometedor | `render/sheet_lights_hero.jpg` |
+| LGT-07 | lo mismo en blanco neutro | `eliteCool` | fría y limpia | 41/55/31; el contorno que antes se pierde es el mejor de todas (29) | la suplente de LGT-01 cuando se quiera más fría | Prometedor | `render/sheet_lights_hero.jpg` |
+| LGT-08 | sol bajo | `goldenHour` | todo naranja | 50/55/25 (24,8); 7,2 % en negro | el balón pierde su color | Necesita mejoras | `render/sheet_lights_hero.jpg` |
+| LGT-09 | estudio suave | `studioSoft` | correcta, sin carácter | 54/55/30; 5,6 % en negro | casi los números de LGT-03 y ningún motivo para cambiar | Descartado | `render/sheet_lights_hero.jpg` |
+| LGT-10 | laboratorio | `whiteLab` | negros levantados, plana | 50/52/30 | solo tiene sentido con su suelo blanco | Necesita mejoras | `render/sheet_lights_hero.jpg` |
+| LGT-11 | solo siluetas | `noirRim` | impacto fuerte | 33/35/14; 11,4 % en negro | caras y dorsales desaparecen: un segundo de gancho, nunca una jugada | Prometedor | `render/sheet_lights_hero.jpg` |
+| LGT-12 | luz de día por ventanas | `daylight` | sombras de tres metros en el suelo | 50/54/34: el mejor balón | las sombras compiten con las líneas y los gráficos | Descartado | `bench/kit_luces.jpg` |
+| LGT-13 | pabellón de barrio, cuatro focos | `fourPoint` | varias sombras débiles por jugador | 50/50/28 | las sombras se cruzan y ensucian | Descartado | `bench/kit_luces.jpg` |
+| LGT-14 | corporativa | `corporate` | neutra | 51/54/29 | sin carácter | Descartado | `bench/kit_luces.jpg` |
 | LGT-15 | muchos focos reflejados como puntos | lámparas como objetos en el espejo del suelo | bolas de luz por toda la pista | manchas de +11,2 a +0,6 tras el cambio | el fallo que más se veía en la primera ola; ahora el foco se reparte en el barniz | Descartado (resuelto) | `look/proof_1_varnish_before_after.jpg` |
 
 ## MAT · Materiales
+Cifras de las diez maderas: atacante / defensor / balón, mismo fotograma, solo cambia el suelo, a media medida (`LOOK.md` §7 en la rama `gev2/w3-fix`): se comparan entre ellas, no con las otras tablas.
+
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
 |---|---|---|---|---|---|---|---|
-| MAT-01 | arce miel | `honeyMaple` | cálido, muy naranja | - | se come el balón y las zonas iluminadas | Descartado (lo sustituye MAT-08) | `render/sheet_floors_tactical.jpg` |
-| MAT-02 | roble | `naturalOak` | natural | - | - | Prometedor | `render/sheet_floors_tactical.jpg` |
-| MAT-03 | nogal | `darkWalnut` | elegante, reflejos fuertes | - | el azul marino se hunde | Necesita mejoras | `render/sheet_floors_tactical.jpg` |
-| MAT-04 | fresno | `ash` | gris arena | - | poco cálido para la marca | Prometedor | `render/sheet_floors_tactical.jpg` |
-| MAT-05 | blanco | `whiteLab` | pizarra | blanco sobre blanco 17,9 | líneas y gráficos en azul marino | Necesita mejoras | `render/sheet_floors_tactical.jpg` |
-| MAT-06 | gris carbón | `charcoal` | serio, el oro destaca | - | - | Prometedor | `render/sheet_floors_tactical.jpg` |
-| MAT-07 | cristal azul | `navyGlass` | espectacular | - | reflejos encima de los gráficos | Prometedor | `render/sheet_floors_tactical.jpg` |
-| MAT-08 | arce claro, un paso más oscuro que las líneas | `clearMaple` | luminoso, líneas blancas nítidas | atacante 63, defensor 35 | - | Aprobado para continuar | `look/proof_kits_maple.jpg` |
-| MAT-09 | roble ahumado | `smokedOak` | cine | balón 24 a 27 con brillo de cuero | pide equipación clara | Aprobado para continuar | `look/proof_2_finals.jpg` |
-| MAT-10 | arce mate para explicar | `mattMaple` | sin reflejos que molesten | balón 37 | - | Aprobado para continuar | `look/proof_2_finals.jpg` |
+| MAT-01 | arce miel | `honeyMaple` | cálido, muy naranja | 43/52/27 | las camisetas destacan más que en ningún otro, el balón menos que en ninguno | Descartado (lo sustituye MAT-08) | `render/sheet_floors_tactical.jpg` |
+| MAT-02 | roble | `naturalOak` | natural | 39/44/31 | - | Prometedor | `render/sheet_floors_tactical.jpg` |
+| MAT-03 | nogal | `darkWalnut` | elegante, reflejos fuertes | 26/47/35 | el azul marino se hunde | Necesita mejoras | `render/sheet_floors_tactical.jpg` |
+| MAT-04 | fresno | `ash` | gris arena | 36/44/34 | poco cálido para la marca | Prometedor | `render/sheet_floors_tactical.jpg` |
+| MAT-05 | blanco | `whiteLab` | pizarra | 36/42/42; el contorno blanco baja a 9 | líneas y gráficos en azul marino | Necesita mejoras | `render/sheet_floors_tactical.jpg` |
+| MAT-06 | gris carbón | `charcoal` | serio, el oro destaca | 24/47/42; el contorno azul baja a 8 | pide ataque claro | Prometedor | `render/sheet_floors_tactical.jpg` |
+| MAT-07 | cristal azul | `navyGlass` | espectacular | 25/52/45: el mejor balón | reflejos encima de los gráficos | Prometedor | `render/sheet_floors_tactical.jpg` |
+| MAT-08 | arce claro, un paso más oscuro que las líneas | `clearMaple` | luminoso, líneas blancas nítidas | 41/47/29 | - | Aprobado para continuar | `look/proof_kits_maple.jpg` |
+| MAT-09 | roble ahumado | `smokedOak` | cine | 34/46/30; balón de 24 a 27 en su estilo con el brillo de cuero | pide equipación clara | Aprobado para continuar | `look/proof_2_finals.jpg` |
+| MAT-10 | arce mate para explicar | `mattMaple` | sin reflejos que molesten | 40/43/33 | - | Aprobado para continuar | `look/proof_2_finals.jpg` |
 | MAT-11 | arce tan claro como las líneas | `#DFBB8C` | las líneas desaparecen | - | un paso más oscuro | Descartado | `LOOK.md` §9 |
 | MAT-12 | espejo igual de fuerte en todos los ángulos | 2,4 veces lo físico | se lee la valla en el suelo | texto de 40,5 a 13,1 al corregir | el reflejo tiene que crecer solo a ras de suelo | Descartado (resuelto) | `look/varnish_before_after.jpg` |
 | MAT-13 | espejo completo en la franja pintada | franja azul de fondo | texto al revés sobre el rótulo | - | 30 % desde arriba, completo a ras de pista | Descartado (resuelto) | `look/crop_apron.jpg` |
@@ -126,6 +133,7 @@ Mismo fotograma de `gev2-spain` con el estilo `signatureV2`; solo cambia la luz.
 | MAT-15 | brillo de cuero en el balón | `light.ball` | mejor en madera oscura | en gris, de 1 a 5 en oscuro; en arce de 7,5 a 2,7 | solo en `cinematic3d` | Aprobado para continuar (solo ahí) | `598ebfd` |
 | MAT-16 | zona azul más oscura para la explicación | `#143E68` | el azul de los jugadores se pierde | peor parte de la silueta 8,7 en vez de 19,3 | - | Descartado | `LOOK.md` §9 |
 | MAT-17 | zona más clara y luz que sigue al jugador | `#0C3D6D` y `court.halo` | el azul se separa y la zona sigue siendo azul marino | de 18,8 a 28,4 | cambiar el suelo funcionó, cambiar la ropa no (PLY-25) | Aprobado para continuar | `668a389` |
+| MAT-18 | diez tratamientos de color cambian el ambiente sin perder lectura | `grade`, los diez sobre el mismo fotograma | cambian mucho menos que las luces | atacante 41 a 55, defensor 51 a 61, balón 24 a 30; solo `heritage` rompe un límite (balón 24) | el color final da el ambiente, no la separación: esa la dan el suelo, la luz y la ropa | Aprobado para continuar | `LOOK.md` §7 en `c2fdf9f` |
 
 ## ENV · Pistas y pabellones
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
@@ -142,7 +150,8 @@ Mismo fotograma de `gev2-spain` con el estilo `signatureV2`; solo cambia la luz.
 | ENV-10 | marco dorado grueso en el túnel | muy brillante | el ojo va al túnel y no al balón | - | fino y oscuro | Descartado (resuelto) | `LOOK.md` §9 |
 | ENV-11 | muchos móviles encendidos en la grada | puntos de luz | parecen ruido | - | pocos y tenues | Descartado (resuelto) | `LOOK.md` §9 |
 | ENV-12 | costuras de balón gigantes alrededor del logo central | radio 7 m y 5,2 m | se confunden con líneas de la jugada; a 5,2 m, una mancha | - | solo como opción para planos cenitales | Descartado | `LOOK.md` §9 |
-| ENV-13 | público de cuerpos sencillos | muñecos iguales sentados | de lejos vale; en primer plano son muñecos repetidos | - | se mejora en la ola 3 | Necesita mejoras | `w3/s_spain.jpg`, `look/crowd.jpg` |
+| ENV-13 | público de cuerpos sencillos | muñecos iguales sentados | de lejos vale; en primer plano son muñecos repetidos | - | se mejora en ENV-14 | Necesita mejoras | `w3/s_spain.jpg`, `look/crowd.jpg` |
+| ENV-14 | público en grupos, no en filas | de una a cinco personas que comparten colores, nueve posturas, 19 a 24 % de asientos vacíos, un 4 % de pie, nada más brillante que las camisetas | ya no hay filas iguales; muy de cerca siguen siendo muñecos sencillos | 2,14 a 2,25 millones de triángulos con la casa llena (antes 2,17 a 2,33) | la cara y el pelo solo aparecen cuando la cabeza pasa de unos 8 píxeles: así no vibran | Prometedor | hoja 05 de `athletes/` en `gev2/w3-fix` (`c2fdf9f`) |
 
 ## CAM · Cámaras
 Todas vistas en la misma jugada (`gev2-under`; `alongPass` en `gev2-hammer`). El programa elige ángulo, distancia y lente; la persona elige el plano.
@@ -168,6 +177,8 @@ Todas vistas en la misma jugada (`gev2-under`; `alongPass` en `gev2-hammer`). El
 | CAM-17 | pase de lado a lado en vertical | `gev2-hammer`, `gev2-rotation` | jugadores al 9 a 14 % mientras vuela el balón | - | no hay cámara que lo arregle en 9:16: usar `alongPass` o cortar antes del pase | Bloqueado (límite del formato) | `CAMERA.md` |
 | CAM-18 | cortar justo en el contacto del bloqueo | primera versión de la pieza del kit | no se entiende quién choca | el revisor da FAIL `cut-contact` | cortar 0,2 s antes: la pieza pasó a 0 fallos | Descartado (resuelto) | `kit/receta.json` |
 | CAM-19 | el director automático enseña más grande a quien importa | 15 planos de cinco jugadas contra las dos reglas de encuadre de los últimos reels | - | altura media de los jugadores que importan 26,5 % (antes 10,0 % / 18,3 %); cuerpo entero dentro 100 %; balón en pantalla 90 % (antes 98 % / 79 %) | en los planos de detalle el balón queda fuera: el plano de antes y el de después tienen que decir dónde está | Aprobado para continuar | `COMPARISON.md` §2 |
+| CAM-20 | bajar la acción en el cuadro táctico: menos madera vacía | `aim`: el centro de los que importan al 52 % de la altura; antes, al centro de la zona segura (46 %) | jugadores del mismo tamaño, menos suelo vacío debajo | bajo el último pie, director automático: spain 39 → 34 %, hammer 34 → 29, zone23 42 → 36, iso 37 → 33, rotation 39 → 34; avisos de tirón en 55 planos, 6 → 8 | mejor, no resuelto: sigue vacío un tercio de la imagen. Aro, balón y subtítulo mandan sobre este deseo | Aprobado para continuar | ola 3, `gev2/w3-sig`, `CAMERA.md` |
+| CAM-21 | ver ritmo, cámaras y palabras en movimiento antes de dibujar | figuras sencillas con las cámaras exactas y el sonido terminado: `gev2-cam.mts previs edit.json move.mp4`, `tools/gev2/edit_motion.py` | se entiende la historia; no hay materiales, luz ni gráficos de suelo | 55 s de película en unos 60 s, sin cola | el ritmo y el tiempo de lectura ya están bien o mal aquí | Aprobado para continuar | ola 3, `gev2/w3-sig` y `gev2/w3-show`, `EDIT.md` |
 
 ## FX · Efectos tácticos
 Cada uno en un momento real de una jugada y con la intensidad normal. Todos en `vfx/proof/1_effects_24.jpg`; en el móvil, `vfx/proof/4_phone_360px.jpg`.
@@ -205,6 +216,10 @@ Cada uno en un momento real de una jugada y con la intensidad normal. Todos en `
 | FX-29 | apagar la sala al 62 % | parecía apagada la luz | - | 60 % en pista y 55 % en grada sigue siendo un pabellón | Descartado (resuelto) |
 | FX-30 | cifras del suelo siempre de 0,38 m | 43 px de cerca y 25 px desde 23 m | mínimo ahora 34 px | el tamaño depende de la cámara | Descartado (resuelto) |
 | FX-31 | contar primero la lección escrita en la jugada | en Spain explicaba dos bloqueos y se saltaba la ventaja | - | por defecto: bloqueo, ventaja, decisión, final | Descartado (resuelto) |
+| FX-32 | `breakdownChain`: cada palabra busca sitio junto a su número (ola 3, `gev2/w3-tac`, `VFX.md`) | ya no pisa número, palabra ni cuerpo | probado con cuatro causas a dos metros y tres direcciones de cámara | si el número queda fuera del cuadro, el paso se pierde: tiene que sostenerlo la cámara | Prometedor |
+| FX-33 | `chase`: una rotación contada como un entrenador: orden, camino corrido y metros que faltan (ola 3, `gev2/w3-tac`) | - | - | para cada pase después de una ayuda | Prometedor |
+| FX-34 | `room`: disco de suelo libre que encoge mientras llegan (ola 3, `gev2/w3-tac`) | - | - | en la recepción, después de una ayuda | Prometedor |
+| FX-35 | decisión de esquina a esquina: parar el tiempo, viajar al lado débil y mirar a lo largo del pase (ola 3, `gev2/w3-tac`) | el hombre libre, grande y delante; el aro sigue en la imagen | desde medio campo los jugadores miden el 8,6 % de la altura | sustituye al árbol desde lejos (FX-24) | Prometedor |
 
 Pruebas de FX-25 a FX-31: `VFX.md` §10.
 
@@ -232,13 +247,22 @@ Pruebas de FX-25 a FX-31: `VFX.md` §10.
 | MOV-19 | rodilla alta en la bandeja | rodilla de impulso | entrada creíble | de 26 a 45 cm bajo la cadera a 9 a 17 | - | Aprobado para continuar | `bodies/mesh_finish.jpg` |
 | MOV-20 | balón siempre junto a la cadera | tirón constante | balón dentro del muslo | 5 y 11 cm en una jugada nueva | se suelta cuando pasa la pierna; queda un caso | Necesita mejoras | `88f18ac` |
 | MOV-21 | probar en doce jugadas que no se usaron al construir | mismo comando | mejor o igual en la mayoría | fallos por jugada en la guía | algo peor en cinco de las doce (`v4-horns-twist` la que más) | Prometedor | `MOTION_V2.md` §6 |
-| MOV-22 | mate | se resuelve como bandeja | no es un mate | - | hace falta su propia solución: ola 3 | Bloqueado (en marcha) | `MOTION_V2.md` §7 |
+| MOV-22 | mate | se resuelve como bandeja | no es un mate | - | hace falta su propia solución: ver MOV-29 (a dos manos); a una mano sigue así | Bloqueado (a una mano) | `MOTION_V2.md` §7 |
 | MOV-23 | defensor que corre hacia atrás a tope | andar de espaldas | raro a gran velocidad | - | se gira y corre | Descartado (resuelto) | `ab884ae` |
 | MOV-24 | defensa que reacciona a balón y hombre | caminos con tiempo de reacción | cinco defensores vivos | se mueven 5, 5, 5, 4 y 5 de 5 (antes 2, 2, 5, 1, 5); reacción 0,17 a 0,27 s | el entrenador tiene que decidir seis detalles | Aprobado para continuar | `tactics/gev2-spain.jpg` |
 | MOV-25 | "el tiro tras bote queda libre" contra defensa en `drop` | primer escenario del kit | parecía libre | defensor a 0,87 m; con cinco caminos distintos, 1,34 a 1,62 (hace falta 1,8) | la frase era falsa: se cambió la jugada, no el control | Descartado | `kit/escenario.json` |
 | MOV-26 | pasar por debajo del bloqueo deja el triple | `gev2-under` | se ve por qué está libre | 2,09 m; 13 de 13 comprobaciones; 0,6 s | la primera versión (2,15 m) tenía tres cuerpos que se atravesaban, hasta 16 cm: ver MOV-27 | Aprobado para continuar | `tactics/gev2-under.jpg` |
 | MOV-27 | que nadie atraviese a nadie en un bloqueo, moviendo solo el escenario | 19 variantes del camino, el sitio, el segundo y la continuación del bloqueador | la limpia se ve igual que las demás | 1 de 19 sin FAIL; queda un aviso de 10 cm durante 0,05 s | el otro camino de llegada quita un fallo; los otros dos dependen de centímetros, porque el defensor bloqueado gira con el brazo abierto. A mano no se puede repetir en cada jugada: hay que arreglar el brazo en `behave.py` | Necesita mejoras | `kit/escenario.json` |
 | MOV-28 | captura real y manos nuevas = cuerpos más naturales | las cinco jugadas, motor antiguo contra nuevo | manos arriba al puntear, donde antes colgaban | mano al puntear +51 a +54 cm (antes -14 a -24); palma dentro del balón 3 fotogramas (antes 121). Más brusco: muñecas 1,4 a 3,3 veces, cadera más fuerte en cuatro de cinco jugadas (37 a 52 m/s², antes 27 a 53) | un brazo que colgaba quieto daba un número bonito: el número solo no dice si se ve peor. Falta mirarlo a velocidad real con alguien de fuera | Necesita mejoras | `compare/sheet_movement.jpg`, `COMPARISON.md` §2 |
+| MOV-29 | mate a dos manos con cuerpo y balón propios | `"dunk": true, "hands": 2`; `motion/dunk.py`; `gev2-spain-dunk` | - | sube 0,91 m, despega a 4,05 m/s, balón a 3,20 m, 1,19 s en el aire con el colgarse (jugador de 2,06 m); palmas a 1,2 cm del balón | solo ese mate, saltando con un pie y de frente; antes de usarlo con alguien más bajo hay que leer `dunk.report.json` | Prometedor | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
+| MOV-30 | el mate sale del cuerpo de una mano del motor antiguo | añadir el segundo brazo | el brazo atraviesa la cabeza | - | hace falta su propio cuerpo | Descartado | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
+| MOV-31 | manos y zapatillas fuera de los demás jugadores | `motion/contacts.py`: la mano vuelve hacia las propias costillas en un cuarto de segundo | se conserva un contacto ligero de 1 a 3 cm | en las cinco jugadas, cuerpos sin ningún FAIL (antes 3; comprobado aquí a las 05:32) | una mano con el balón no se mueve nunca | Aprobado para continuar | ola 3, `gev2/w3-bodies`, `d9df7ed` |
+| MOV-32 | sacar la mano por el camino más corto a la superficie | perpendicular al cuerpo, o una dirección fija | acaba detrás del otro hombre | quedan 9 a 16 cm dentro | hacia las propias costillas (MOV-31) | Descartado | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
+| MOV-33 | muñecas que un brazo humano puede hacer | el 62 % del giro va al antebrazo; más de 105 grados de giro u 85 de flexión se sustituye | - | fotogramas con más de 70 grados entre mano y antebrazo en `gev2-spain`: 289 → 0 | cortar el giro en un tope no sirve: salta al pasar por 180 grados (17 huesos rápidos en una jugada) | Aprobado para continuar | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
+| MOV-34 | jugadores que esperan y están vivos | `motion/life.py`: respiración, hombros, codos, muñecas y dedos, cada uno a su ritmo | - | tronco 2 grados, brazos 3 a 5, dedos 9 a 14 | con la mitad no se ve a 2,5 m; en la mano que bota, la palma se separa del balón | Prometedor | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
+| MOV-35 | bandeja con la mano de fuera | palma encima y detrás del balón, dedos hacia el aro | - | antebrazo girado de 0 a 105 grados | desde debajo del balón, el antebrazo tendría que girar 175: descartado | Prometedor | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
+| MOV-36 | más sitio entre defensores para que no se toquen | 0,86 m como mínimo | - | 27 fotogramas de cruce en otro sitio | vale 0,66; solo `gev2-zone23` usa 0,78 | Descartado | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
+| MOV-37 | diez jugadores de pie para una apertura | `gev2-lineup` (fila) y `gev2-lineup-wedge` (cuña), con captura real de cinco personas | - | 0 patinazos de más de 2 cm; la cadera del que más se mueve recorre 18 cm en 9 s | en triángulo de bolos la última fila no se ve | Prometedor | ola 3, `gev2/w3-bodies`, `MOTION_V2.md` §6b |
 
 ## BAL · Física del balón
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
@@ -297,6 +321,7 @@ Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s 
 | QC-10 | el control de la jugada para una frase falsa | escenario con defensa en `drop` | FAIL correcto (ver MOV-25) | cuando un control dice FAIL se corrige la jugada, no el control | Aprobado para continuar | `bench/step.log` |
 | QC-11 | los cuerpos se rehacen iguales desde el repositorio | `bodies.py --all` en una carpeta vacía, comparado con los archivos de la noche | 8 de 10 idénticos; `spain-a-roll-ss` y `hammer-a-skip-ss` salían con 5 errores de balón en vez de 0 | la orden no decía el modo del motor antiguo en jugadas que no lo indican. Corregido: 10 de 10 idénticos byte a byte, 71 s | Aprobado para continuar | `3d078bd` |
 | QC-12 | la receta del kit sirve para otra jugada | `gev2-hammer`: otro `play`, tres tramos de tiempo, tres `key`, jugadores y textos | primera prueba: 2 FAIL (corte con el pase en el aire) y un aviso de lectura; segunda: 0 FAIL | todo se vio antes de dibujar. El plano alto deja a los jugadores al 12 a 15 % | Aprobado para continuar | `bench/hammer_block.png` |
+| QC-13 | al corregir un montaje no hace falta dibujarlo todo otra vez | el exportador compara montajes y repite solo los fotogramas afectados; `--step 14` da una hoja, `--step 2` medio borrador | cada pasada aprovecha las imágenes de la anterior | con otro empaquetado se niega a mezclar imágenes viejas y nuevas | Aprobado para continuar | ola 3, `gev2/w3-show`, `EDIT.md` |
 
 ## CYC · Cycles (render de fotografía) y Unreal
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
