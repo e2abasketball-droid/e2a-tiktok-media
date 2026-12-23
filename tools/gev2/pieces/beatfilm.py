@@ -217,6 +217,30 @@ def blend(a, b, b0, b1, bpm=126):
     return cam
 
 
+def look_from(pos, target, fov):
+    """camera place and point it looks at -> orbit"""
+    v = np.asarray(pos, float) - np.asarray(target, float)
+    d = float(np.linalg.norm(v))
+    return {'type': 'orbit', 'target': [round(float(q), 4) for q in target], 'dist': round(d, 4), 'pitch': round(math.degrees(math.acos(v[2] / d)), 3), 'yaw': round(math.degrees(math.atan2(-v[0], v[1])), 3), 'fov': fov}
+
+
+def ride(to, back=2.0, side=0.9, up=0.35, ahead=0.55, fov=50, calm=0.25):
+    """the camera flies WITH a pass: `back` metres behind the ball, `side` beside its line, looking past the ball at the receiver (`ahead`: 0 = ball, 1 = his chest)"""
+    def cam(S, sec, t_of):
+        pad = int(round(calm * 30))
+        s = np.concatenate([sec[0] - np.arange(pad, 0, -1) / 30, sec, sec[-1] + np.arange(1, pad + 1) / 30])
+        t = np.clip(t_of(s), 0, S.A.duration)
+        ball, chest = S.at(S.A.ball.pos, t), S.points([f'{to}:chest'], t).mean(1)
+        way = np.array([*(ball[-pad - 1] - ball[pad])[:2], 0.0])
+        way /= max(1e-6, np.linalg.norm(way))
+        k = np.hanning(2 * pad + 1) / np.hanning(2 * pad + 1).sum()
+        calmed = np.stack([np.convolve(np.pad(q, pad, 'edge'), k, 'valid') for q in ball.T], 1)
+        pos = calmed - way * back + np.array([-way[1], way[0], 0]) * side + np.array([0, 0, up])
+        aim = calmed + (chest - calmed) * ahead
+        return [look_from(a, b, fov) for a, b in list(zip(pos, aim))[pad:len(s) - pad]]
+    return cam
+
+
 def project(o, p, asp=9 / 16):
     """orbit + point -> (x, y, depth), 0..1 of the frame, y down"""
     r, u, d = axes(np.float64(o['yaw']), np.float64(o['pitch']))
