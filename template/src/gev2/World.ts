@@ -178,7 +178,8 @@ export class World {
   private lamps: {light: THREE.Light; k: number; group: 'key' | 'rim' | 'hall'; /** number inside its group */ n: number; from?: V3}[] = [];
   private keyNow = 1;
   private bodyNow = 1;
-  private evNow = 0;
+  /** the grade of the style; `grade` is the one of this moment (`ev` of the house) */
+  private film: Grade;
   /** bounces, releases, makes ... of the ball (extra.ball.events of the baked file; the make of the play when it has none) */
   readonly events: BallEvent[];
   constructor(private gl: THREE.WebGLRenderer, readonly spec: Gev2Spec, a: Loaded, private W: number, private H: number) {
@@ -190,6 +191,7 @@ export class World {
     this.events = ballEvents(a.anim, a.play);
     this.style = styleOf(spec.style ?? 'signatureV2', spec.overrides);
     this.grade = typeof this.style.grade === 'string' ? GRADES[this.style.grade] : this.style.grade;
+    this.film = this.grade;
     this.light = lightOf(this.style.light);
     const s = this.scene, L = this.light, T0 = performance.now(), lap: string[] = [];
     const tick = (n: string) => { if (spec.profile) lap.push(`${n} ${(performance.now() - T0).toFixed(0)}`); };
@@ -291,7 +293,7 @@ export class World {
     this.arena.power(H.key, rims, H.hall);
     this.keyNow = H.key;
     this.bodyNow = H.body;
-    this.evNow = H.ev;
+    this.grade = H.ev ? {...this.film, exposure: this.film.exposure * 2 ** H.ev} : this.film;
     this.ball.material.emissive.setScalar(H.ball);
   }
 
@@ -316,7 +318,7 @@ export class World {
     const focus = this.focusAt(clip, t, k);
     const tier = this.pipe.tier;
     const span = tier.sub > 1 ? tier.shutter / (spec.fps ?? 30) : 0;
-    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.evNow ? {...this.grade, exposure: this.grade.exposure * 2 ** this.evNow} : this.grade, focus, stands: this.stands, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
+    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
       sub: tier.sub > 1 ? (o) => { this.pose(clip + o * span); } : undefined}, this.light.haze && this.keyNow !== 1 ? {...this.light.haze, k: this.light.haze.k * this.keyNow} : this.light.haze);
     if (spec.profile) console.log(`gev2 frame ${frame}: ${(performance.now() - T0).toFixed(0)} ms | ${Object.entries({pose: tP - T0, floor: tF - tP, ...this.pipe.prof!}).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' | ')} | calls ${this.gl.info.render.calls} tris ${this.gl.info.render.triangles}`);
   }
