@@ -53,7 +53,7 @@ PIECE = {
         # the read of this play is one pass. The corner has a chance too (0.29 against 0.43), but with him in the picture everybody is small (14 % of the height instead of 22 %)
         'options': ['pass O5'],
         # the basket stays over the play, the ball goes to the right and comes back to the rim; the second angle and the replay look from the other side
-        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -80}, 'read': {'yaw': -8}, 'payoff': {'yaw': [-60, -30]}, 'second': {'yaw': 155}, 'replay': {'yaw': 112}},
+        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -80}, 'read': {'yaw': -8}, 'payoff': {'yaw': -30}, 'second': {'yaw': 155}, 'replay': {'yaw': 112}},
     },
 }
 # default lines: what a coach says about this kind of event
