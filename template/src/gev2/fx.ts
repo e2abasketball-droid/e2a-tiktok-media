@@ -6,43 +6,43 @@ import * as THREE from 'three';
 import type {Play} from '../tactical/play.ts';
 import type {Anim} from './anim';
 import {ballAt, flightAt, hipsAt, P3} from './anim';
-import type {Palette} from './floorLayer';
+import type {Palette, V2} from './floorLayer';
 import {clamp01} from './shader';
+import {groundAt, markOf} from './vfx/geom';
 
-export type FxItem = {fx: string; args?: any; t0?: number | string; t1?: number | string; in?: number; out?: number};
+export type FxItem = {fx: string; args?: any; /** name of the idea it belongs to (director) */ beat?: string; t0?: number | string; t1?: number | string; in?: number; out?: number; /** life in CLIP seconds instead of play seconds */ clip?: [number, number]};
 export type FxCtx = {t: number; clip: number; k: number; since: number; cam: THREE.PerspectiveCamera; pal: Palette; anim: Anim;
-  ball: (dt?: number) => THREE.Vector3; player: (id: string, dt?: number) => THREE.Vector3; mark: (m: number | string) => number};
+  ball: (dt?: number) => THREE.Vector3; player: (id: string, dt?: number) => THREE.Vector3; /** steady ground point under the drawn body, play metres */ foot: (id: string) => V2; mark: (m: number | string) => number};
 export type Fx = {object: THREE.Object3D; update: (c: FxCtx) => void};
-const reg = new Map<string, (args: any, pal: Palette) => Fx>();
-export const registerFx = (name: string, f: (args: any, pal: Palette) => Fx) => { reg.set(name, f); };
+const reg = new Map<string, (args: any, pal: Palette, ink: number) => Fx>();
+/** ink = 1 on light floors: additive light would vanish there, draw paint instead */
+export const registerFx = (name: string, f: (args: any, pal: Palette, ink: number) => Fx) => { reg.set(name, f); };
 export const fxNames = () => [...reg.keys()];
 
 export class FxLayer {
   group = new THREE.Group();
-  private items: {it: FxItem; fx: Fx}[];
-  constructor(list: FxItem[], private anim: Anim, private play: Play | undefined, private pal: Palette) {
-    this.items = list.map((it) => {
+  private items: {it: FxItem; fx: Fx}[] = [];
+  constructor(private list: FxItem[], private anim: Anim, private play: Play | undefined, private pal: Palette) { this.build(0); }
+  /** ink = 1: light floor, paint instead of light (World.ts knows the style) */
+  build(ink: number) {
+    this.group.clear();
+    this.items = this.list.map((it) => {
       const f = reg.get(it.fx);
       if (!f) throw new Error(`gev2: unknown effect "${it.fx}" (known: ${fxNames().join(', ')})`);
-      const fx = f(it.args ?? {}, pal);
+      const fx = f(it.args ?? {}, this.pal, ink);
       fx.object.traverse((o) => { o.frustumCulled = false; o.layers.enable(1); });
       this.group.add(fx.object);
       return {it, fx};
     });
   }
-  private mark = (m: number | string) => {
-    if (typeof m === 'number') return m;
-    const v = (this.play as any)?.marks?.[m];
-    if (v === undefined) throw new Error(`gev2: mark "${m}" not in the play`);
-    return v as number;
-  };
+  private mark = (m: number | string) => markOf((this.play as any)?.marks, m);
   update(t: number, clip: number, cam: THREE.PerspectiveCamera) {
     const cl = (x: number) => Math.max(0, Math.min(this.anim.duration, x));
     for (const {it, fx} of this.items) {
-      const a = it.t0 === undefined ? -1e9 : this.mark(it.t0), b = it.t1 === undefined ? 1e9 : this.mark(it.t1);
-      const k = clamp01((t - a) / (it.in ?? 0.25)) * clamp01((b - t) / (it.out ?? 0.25));
+      const [a, b] = it.clip ?? [it.t0 === undefined ? -1e9 : this.mark(it.t0), it.t1 === undefined ? 1e9 : this.mark(it.t1)], now = it.clip ? clip : t;
+      const k = clamp01((now - a) / (it.in ?? 0.25)) * clamp01((b - now) / (it.out ?? 0.25));
       fx.object.visible = k > 0.001;
-      if (k > 0.001) fx.update({t, clip, k, since: t - a, cam, pal: this.pal, anim: this.anim, mark: this.mark,
+      if (k > 0.001) fx.update({t, clip, k, since: now - a, cam, pal: this.pal, anim: this.anim, mark: this.mark, foot: (id) => groundAt(this.anim, id, t),
         ball: (dt = 0) => new THREE.Vector3(...P3(ballAt(this.anim, cl(t + dt)))), player: (id, dt = 0) => new THREE.Vector3(...P3(hipsAt(this.anim, id, cl(t + dt))))});
     }
   }
