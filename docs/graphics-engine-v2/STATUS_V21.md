@@ -111,5 +111,6 @@ tokens, en parte porque miró diez fotogramas reales. Conclusión: bajar el esfu
 ## 6. Lo que no se ha hecho nunca (para no suponerlo)
 - Verla una persona en movimiento y escuchar el sonido. Una IA mira fotogramas, también seguidos.
 - Que la revise un entrenador.
+- Puntuarla un jurado que no la haya construido: tres agentes empezaron y el límite semanal del plan los cortó sin notas (`BENCHMARK_RESULTS.md` §6).
 - Dibujar con tarjeta gráfica o en Unreal: el PC del propietario no estaba conectado durante la sesión.
 - Voz, subtítulos sincronizados y versión modificada de prueba sobre este motor.

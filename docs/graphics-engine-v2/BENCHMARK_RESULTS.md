@@ -302,4 +302,25 @@ Mejoran los pies cruzados (30 → 16), las espinillas (9 → 6), lo copiado (13,
 resbala más de 2 cm, los giros bruscos (14 → 16) y el movimiento del pie apoyado (1,5 → 2,5 cm). Por eso se recomienda usar las versiones `-b`.
 
 ### La imagen (77 fotogramas iguales de las cinco escenas)
-@@IMAGEN@@
+Medido con `skin.py` (cara y cuello de los jugadores a la vista, zona de piel por tono) y con la parte de la imagen por debajo de L* 6. La V2.1 es la última versión, con la piel corregida.
+
+| Medida (mediana) | V2 | V2.1 |
+|---|---|---|
+| Imagen casi negra | 30,7 % | 26,9 % |
+| · uno contra uno / bloqueo / penetración / triple / mate | 36 / 31 / 24 / 21 / 35 % | 31 / 28 / 14 / 13 / 28 % |
+| Imagen quemada (algún canal por encima de 250) | 0,46 % | 0,40 % |
+| Piel, tono 1 (la más clara): luminosidad L* y saturación | 61,8 y 0,51 | 61,0 y 0,43 |
+| Piel, tono 3 | 46,8 y 0,61 | 51,4 y 0,54 |
+| Piel, tono 4 | 32,8 y 0,61 | 42,1 y 0,61 |
+| Piel, tono 6 (la más oscura) | 23,9 y 0,60 | 28,7 y 0,55 |
+
+Los tonos 2 y 5 salen en menos de diez muestras y no se comparan. En la ronda 2 el tono 4 había subido a L* 52,4 con 0,46 de saturación: era una cara oscura vuelta pálida, y por eso se rehízo el dibujo (`ATHLETES_V2.md`, «Lesson of the pale skin»).
+
+### El jurado a ciegas de la V2.1: sin notas
+Se repartieron las cuatro películas (Signature y Tactical de la V2 y de la V2.1) y diez parejas de fotogramas a tres agentes sin contacto entre sí. A los ocho minutos los cortó el límite semanal de uso del plan (23 de diciembre, 14:35 UTC) y ninguno
+llegó a escribir sus notas. **No hay notas de la V2.1 y no se comparan con las de la V2.** Para repetirlo hace falta una orden, con las películas de la carpeta del proyecto y las instrucciones de `kit/jurado-v21.md`:
+
+```bash
+python3 tools/gev2/jury.py deal --out DIR --key CLAVE.json --clip sigold=E2A_GEV2_PROTOTYPE_01_SIGNATURE_V2_V002.mp4 --clip signew=E2A_GEV21_SIGNATURE_REALISM_V001.mp4 \
+  --clip tacold=E2A_GEV2_PROTOTYPE_03_TACTICAL_PRO_V002.mp4 --clip tacnew=E2A_GEV21_TACTICAL_PRO_V001.mp4 --jurors 3 --brief docs/graphics-engine-v2/kit/jurado-v21.md --weights motion:25,graphics:20,ball:15,clarity:15,light:10
+```

@@ -97,6 +97,7 @@ Orden de trabajo recomendado: primero lo que se nota en cada vídeo. Los código
 | Prioridad | Qué | Por qué | Cómo se sabrá que está hecho |
 |---|---|---|---|
 | P0 | Que el propietario y un entrenador vean las cuatro películas en movimiento | nadie lo ha hecho; los jueces automáticos no juzgan si algo parece natural | sus notas, por escrito |
+| P0 | Repetir el jurado a ciegas (V2 contra V2.1) | el límite semanal de uso del plan lo cortó el 23 de diciembre antes de que diera notas; no hay puntuación de la V2.1 | tres `marks.json` completos y la tabla de `jury.py score` en `BENCHMARK_RESULTS.md` §6 |
 | P0 | Reel piloto con voz (`PILOT_SPAIN.md`), sin publicar, con `socialV21` | probar la cadena completa: voz, subtítulos, sonido, versión de prueba | un reel entero al lado del publicado |
 | P1 | E09: capturar o conseguir con licencia cierres al tirador, primer paso y defensa que recupera | hoy esas piernas son calculadas; es el techo de la naturalidad | la biblioteca tiene al menos 10 clips de cada, con su licencia |
 | P1 | E01: quitar los saltitos que quedan | los ve cualquiera a cámara lenta | `behaviour.py`: 0 `hops` en las jugadas `-b` |
