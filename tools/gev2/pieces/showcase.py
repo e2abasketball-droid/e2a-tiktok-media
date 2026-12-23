@@ -54,14 +54,15 @@ def opening():
     b = Look(['O1:core', 'O5:core'], yaw=turn, pitch=87, fov=38, tall=0.52, wide=0.80, at=(0.5, 0.58), calm=0.9, low=0.16)
     c = Look(['O1:core', 'X5:core'], yaw=turn, pitch=87, fov=38, tall=0.50, wide=0.78, at=(0.5, 0.57), calm=0.7, low=0.16)
     follow = blend(blend(a, b, 7.8, 9.4), c, 8.4, 11.6)         # him and his man, the screen, him and the next defender
-    F.shot('dark', 0, 11, play='gev2-spain', time=[(0, 0.62), (7, 1.42), (8, 1.66), (11, 3.05)],
+    dunk = (ANIM / 'gev2-spain-dunk.anim.json').exists()         # the same play with a two-hand dunk (tools/gev2/motion/dunk.py)
+    spain = 'gev2-spain-dunk' if dunk else 'gev2-spain'
+    F.shot('dark', 0, 11, play=spain, time=[(0, 'pnr.set-1.12'), (7, 'pnr.set-0.32'), (8, 'pnr.set-0.08'), (11, 'pnr.end+0.03')],          # the lights go on when the screen stands
            cam=follow,
            style='signatureV2',
            house=[{'at': 0, 'rim': 0.55, **dark}, {'at': 1.5, 'rim': 1.0, **dark}, {'at': 7.86, 'rim': 1.0, **dark}, {'at': 8.0, 'rim': 1.0, 'key': 1.0, 'hall': 1.0}],
            fx=[{'fx': 'worldType', 'beats': [0, 11], 'args': {'lines': ['E2A'], 'fit': 0.68, 'fitAt': 1.9, 'at': [0, -0.6], 'z': 1.86, 'look': 'light', 'fromBeat': 1, 'everyBeat': 1, 'toBeat': 8, 'in': 0.02, 'out': 0.01, 'gleam': 0}}],
            judge=note('action', 'the ball handler in the dark, then with him to the screen', 'O1', 'contact', 'flight'))
-    dunk = (ANIM / 'gev2-spain-dunk.anim.json').exists()         # the same play with a two-hand dunk (tools/gev2/motion/dunk.py)
-    F.shot('lob', 11, 16, play='gev2-spain-dunk' if dunk else 'gev2-spain', cut='whip',
+    F.shot('lob', 11, 16, play=spain, cut='whip',
            time=[(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.14'), (14, 'finish.make'), (14.8, 'finish.make+0.10'), (16, 'finish.letgo+0.02')] if dunk else [(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.04'), (16, 'finish.make+0.14')],
            cam=Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(128, 150), pitch=93, fov=46, tall=0.78, wide=0.74, at=(0.5, 0.51), calm=0.6), style='signatureV2',
            judge=note('action', 'the whip goes with the lob to the rim', 'O5', 'contact', 'flight', 'line'))
@@ -103,13 +104,13 @@ def players_without_lineup():
 
 
 def movement():
-    F.shot('dribble', 32, 35, play='gev2-iso', time=[(32, 0.55), (35, 1.35)], cam=Look(['O2:handR', 'O2:knL', 'O2:knR', 'O2:toeL', 'O2:toeR'], yaw=(98, 88), pitch=84, fov=30, tall=0.60, wide=0.84, at=(0.5, 0.55), calm=0.9, hold=0.7, low=0.24), style='signatureV2',
+    F.shot('dribble', 32, 35, play='gev2-iso', time=[(32, 'probe.start+0.15'), (35, 'drive.start-0.07')], cam=Look(['O2:handR', 'O2:knL', 'O2:knR', 'O2:toeL', 'O2:toeR'], yaw=(98, 88), pitch=84, fov=30, tall=0.60, wide=0.84, at=(0.5, 0.55), calm=0.9, hold=0.7, low=0.24), style='signatureV2',
            judge=CLOSE)
-    F.shot('crossover', 35, 40, play='gev2-iso', time=[(35, 1.86), (36, 2.02), (39, 2.5), (40, 2.9)], cam=Look(['O2', 'X2:core', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.5, 0.55), calm=1.1), style='signatureV2',
+    F.shot('crossover', 35, 40, play='gev2-iso', time=[(35, 'drive.cross-0.43'), (36, 'drive.cross-0.27'), (39, 'drive.cross+0.21'), (40, 'drive.cross+0.61')], cam=Look(['O2', 'X2:core', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.5, 0.55), calm=1.1), style='signatureV2',
            judge=note('detail', 'the ball changes the hand, the defender loses his balance', 'O2 X2', 'angle'))
     F.shot('feet', 40, 42, play='gev2-hammer', time=[(40, 'jab.start+0.05'), (42, 'jab.end-0.04')], cam=Look(['O1:toeR', 'O1:heelR', 'O1:anR'], yaw=(50, 42), pitch=82, fov=28, tall=0.9, wide=0.30, at=(0.54, 0.70), calm=0.4, hold=1, low=0.24), style='signatureV2',
            judge=CLOSE)
-    F.shot('pullup', 42, 46, play='gev2-iso', time=[(42, 3.35), (44.6, 'shot.release-0.06'), (46, 'shot.release+0.22')], cam=Look(['O2', 'X2:chest', 'ball'], yaw=(84, 62), pitch=88, fov=36, tall=0.66, wide=0.78, at=(0.5, 0.53), calm=0.7, lead=0.08), style='signatureV2',
+    F.shot('pullup', 42, 46, play='gev2-iso', time=[(42, 'beat.O2+0.29'), (44.6, 'shot.release-0.06'), (46, 'shot.release+0.22')], cam=Look(['O2', 'X2:chest', 'ball'], yaw=(84, 62), pitch=88, fov=36, tall=0.66, wide=0.78, at=(0.5, 0.53), calm=0.7, lead=0.08), style='signatureV2',
            judge=note('detail', 'stop, rise, release', 'O2', 'flight'))
     F.shot('net', 46, 48, play='gev2-iso', cut='ballMatch', time=[(46, 'shot.make-0.12'), (48, 'shot.make+0.34')], cam=Look(['rim', [0, 1.575, 2.5]], yaw=(20, 12), pitch=103, fov=34, tall=0.40, wide=0.62, at=(0.5, 0.48)), style='signatureV2',
            judge=CLOSE)
