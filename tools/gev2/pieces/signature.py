@@ -43,7 +43,7 @@ PIECE = {
 }
 # default lines: what a coach says about this kind of event
 SAY = {('screen_impact', 'ball'): 'First, a ball screen.', ('screen_impact', 'back'): 'Then a back screen.', ('screen_impact', 'hammer'): 'The weak side screen.', ('screen_impact', None): 'A screen frees him.',
-       ('advantage', None): 'He beats his man.', ('help_commit', None): 'The help has to come.', ('closeout', None): 'A long way to close out.', ('double_team', None): 'Two on the ball.'}
+       ('advantage', None): 'He beats his man.', ('help_commit', None): 'The help has to come.', ('superiority', 'overload'): 'Overload one side.', ('closeout', None): 'A long way to close out.', ('double_team', None): 'Two on the ball.'}
 EFFECT = {'screen_impact': 'screenImpact', 'advantage': 'advantagePulse', 'help_commit': 'helpCommit', 'superiority': 'superiority', 'closeout': 'closeoutDistance', 'double_team': 'doubleTeam'}
 
 
@@ -51,7 +51,7 @@ NUMBER = ['none', 'one', 'two', 'three', 'four', 'five']
 
 
 def say(e):
-    if e['type'] == 'superiority':
+    if e['type'] == 'superiority' and (e['type'], e.get('kind')) not in SAY:
         n = e['geometry']['numbers']
         return f'{NUMBER[n[0]].title()} against {NUMBER[n[1]]}.'
     return SAY.get((e['type'], e.get('kind'))) or SAY[(e['type'], None)]

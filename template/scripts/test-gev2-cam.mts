@@ -91,6 +91,10 @@ test('height of the action: the middle of the bodies goes where it is wished, th
   assert.ok(Math.abs(high.centre - 0.4) < 0.03 && Math.abs(mid.centre - 0.52) < 0.03, `${high.centre.toFixed(2)} ${mid.centre.toFixed(2)}`); assert.ok(mid.below < high.below - 0.08 && mid.above > high.above + 0.08);
   assert.ok(low.below >= 0.185 && low.cut === 0, `feet stay above the subtitle: ${low.below.toFixed(3)}`); assert.equal(high.cut + mid.cut + free.cut, 0); assert.ok(mid.accel <= Math.max(0.9, 1.15 * free.accel), `${mid.accel} ${free.accel}`);
 });
+test('rim, ball and points said by hand are essential for the whole shot', () => {
+  const m = cam.make('elevated', S0, {seconds: 3, time: [[0, 0], [3, 3]], ids: ['O1', 'X1'], rim: true, yaw: [-30, 30]}), plain = cam.make('elevated', S0, {seconds: 3, time: [[0, 0], [3, 3]], ids: ['O1', 'X1'], ball: false, yaw: [-30, 30]});
+  for (const c of [0, 1.5, 3]) { const v = cam.viewOf(camera3At(S0.play, m.keys, c, c), 9 / 16)([0, 1.575, 3.05]); assert.ok(v.x > 0.02 && v.x < 0.98 && v.y > 0.05 && v.y < 0.8, `rim at ${v.x.toFixed(2)} ${v.y.toFixed(2)}`); assert.equal(m.framing.need(c).rim, true); assert.equal(plain.framing.need(c).ball, false); }
+});
 test('a corner far away does not make everybody small: the least important player is left out', () => {
   const F = cam.frameFor(S0, {need: () => ({ids: ['O1', 'X1', 'O3'], ball: true}), window: [0, 4], yaw: 0, pitch: 57, min: 0.17});
   assert.deepEqual(F.need(1).ids, ['O1', 'X1']);

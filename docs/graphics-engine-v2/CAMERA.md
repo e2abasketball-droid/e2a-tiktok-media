@@ -39,7 +39,7 @@ In code: `make(name, stage, params) -> {path, keys, framing}` or `preset(name, p
 | `replay` | replay | three-quarter view that walks around the key moment |
 
 Parameters every preset takes: `seconds`, `time` (the time map of the shot, needed for slow motion), `ids`, `key` (play second of the idea),
-`pitch`, `yaw`, `fov`, `goal` (wanted size), `aim` (height of the action), `safe`, `after` (angle of the shot before: keeps 30 degrees and the side of the line), `moves`.
+`pitch`, `yaw`, `fov`, `goal` (wanted size), `aim` (height of the action), `safe`, `rim` / `ball` / `points` (essential for the whole shot, whatever the preset thinks: `"rim": true` keeps the basket in a tactical picture), `after` (angle of the shot before: keeps 30 degrees and the side of the line), `moves`.
 **Moves** stack on any preset: `moves: [{"move": "pushIn", "k": 0.08}, {"move": "handheld"}]`: `dolly`, `truck`, `rise`, `crane`, `orbit`,
 `pushIn`, `pullBack`, `tracking`, `handheld` (hundredths of a degree), `whip` (transition only). All start and end with zero speed and zero
 acceleration and never overshoot.
