@@ -125,3 +125,21 @@ tokens, en parte porque miró diez fotogramas reales. Conclusión: bajar el esfu
 - Puntuarla un jurado que no la haya construido: tres agentes empezaron y el límite semanal del plan los cortó sin notas (`BENCHMARK_RESULTS.md` §6).
 - Dibujar con tarjeta gráfica o en Unreal: el PC del propietario no estaba conectado durante la sesión.
 - Voz, subtítulos sincronizados y versión modificada de prueba sobre este motor.
+
+## 7. Las películas y lo que dicen sus jueces
+`tools/gev2/qc/run.py` con el vídeo final, sonoridad con ffmpeg (EBU R128) y destellos con `flash.py`. Un aviso no se borra: se explica.
+
+| Película | Duración | Fallos | Avisos | Sonido | Destellos |
+|---|---|---|---|---|---|
+| Signature Realism | 16,2 s | 1 | 10 | -14,1 LUFS, pico -1,3 dBTP | bien |
+| Tactical Pro | 18,8 s | 0 | 10 | -14,1 LUFS, pico -2,0 dBTP | bien |
+| Motion and Ball Test | 35,2 s | 0 | 15 | -14,0 LUFS, pico -1,5 dBTP | bien |
+| Realism Showcase | 50,3 s | 2 | 49 | -14,1 LUFS, pico -1,4 dBTP | bien |
+| Antes y después | 36,5 s | no se pasa: son dos películas ya juzgadas | | -14,1 LUFS, pico -2,0 dBTP | bien |
+
+Los tres fallos son reales y se han mirado en la imagen:
+- Signature, 6,0 s: el balón está fuera de la imagen el 39 % de la repetición del bloqueo. Es a propósito: el plano enseña el bloqueo ciego, no el balón.
+- Showcase, 19,0 s: la mano que bota roza el borde izquierdo un instante.
+- Showcase, 24,4 s: la suela de X2 baja 10 cm del suelo durante 0,07 s en la jugada antigua `gev2-hammer`. X2 está fuera de la imagen en ese momento.
+
+Ninguno es de baloncesto (`basketball` da 0 y 0 en las cuatro). Las cuatro siguen siendo **candidatas sin aprobar**: falta que una persona las vea en movimiento.
