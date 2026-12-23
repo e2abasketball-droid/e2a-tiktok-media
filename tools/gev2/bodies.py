@@ -6,7 +6,7 @@
   options: --out DIR (default $GEV2_ANIM or /tmp/gev2/anim)  --jobs 3  --keep-v33 (reuse an existing V3.3 bake)
 
 play JSON -> V3.3 bake (whole-body shots and layups, hand intentions) -> M2 bodies (captured motion, planted feet) -> physical ball
-fitted to the hands -> life in wrists, fingers and shoulders -> hands and shoes out of other bodies -> hand shapes -> judges. Writes <id>.v33.anim.json, <id>.m2.anim.json, <id>.anim.json (final, the one to render) and
+fitted to the hands -> life in wrists, fingers and shoulders -> hands and shoes out of other bodies -> hand shapes -> hands out of the own clothes -> judges. Writes <id>.v33.anim.json, <id>.m2.anim.json, <id>.anim.json (final, the one to render) and
 <id>.bodies.json (figures of the slide detector and the ball validator for all three stages, basketball judge of the final one). Exit code
 1 = a stage failed or the final file has ball errors. The judges find errors, they do not approve a video.
 """
@@ -65,7 +65,8 @@ def one(ref, a):
     rep = {'play': pid, 'seconds': {}}
     try:
         if pid.startswith('gev2-lineup'):                   # nobody plays: motion/lineup.py stands them up
-            run([sys.executable, 'tools/gev2/motion/lineup.py', '--formation', 'wedge' if pid.endswith('wedge') else 'row', '--out', a.out])
+            run([sys.executable, 'tools/gev2/motion/lineup.py', '--formation', pid[12:] or 'row', '--out', a.out])
+            run([sys.executable, 'tools/gev2/motion/clearance.py', o('.anim.json'), o('.anim.json')])
             rep['seconds']['m2'] = round(time.time() - t0, 1)
             rep['final'] = judge(o('.anim.json'), play, o('.final.tmp'))
             with open(o('.bodies.json'), 'w') as f:
@@ -88,6 +89,7 @@ def one(ref, a):
         run([sys.executable, 'tools/gev2/motion/life.py', '--play', play, '--anim', o('.anim.json')])
         run([sys.executable, 'tools/gev2/motion/contacts.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.contacts.report.json')])
         run([sys.executable, 'tools/gev2/motion/handpose.py', '--play', play, '--anim', o('.anim.json')])
+        run([sys.executable, 'tools/gev2/motion/clearance.py', o('.anim.json'), o('.anim.json')])
         rep['seconds']['ball'] = round(time.time() - t, 1)
         t = time.time()
         for stage, ext in (('v33', '.v33.anim.json'), ('m2', '.m2.anim.json'), ('final', '.anim.json')):
