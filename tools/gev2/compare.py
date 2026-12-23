@@ -89,6 +89,148 @@ def new_spec(p, style='signatureV2', **more):
     return {'anim': f"gev2/anim/{p['play']}.anim.json", 'play': play(p['play']), 'style': style, 'tier': 'PRODUCTION', 'fps': 30, 'duration': p['seconds'], 'time': p['time'], 'camera': p['camera'], **more}
 
 
+# ---------------------------------------------------------------- cells: one frozen moment each, the same camera keys in both engines
+ANIM = pathlib.Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'))
+_anims = {}
+
+
+def bodies(pid):
+    sys.path.insert(0, str(R / 'tools/gev2'))
+    from anim import Anim
+    if pid not in _anims:
+        _anims[pid] = Anim.load(str(ANIM / f'{pid}.anim.json'))
+    return _anims[pid]
+
+
+def joint(pid, t, who, name='head', dz=0.0):
+    """where a joint of the new body is (metres): a close-up needs the head, not the track on the floor"""
+    A = bodies(pid)
+    q = A.joints(who)[name]
+    q = q[min(round(t * A.fps), len(q) - 1)]
+    return [r3(float(q[0])), r3(float(q[1])), r3(float(q[2]) + dz)]
+
+
+def stand(pid, t, who, yaw, z=0.98, dist=4.5, pitch=80, fov=30):
+    return orbit(joint(pid, t, who, 'pelvis')[:2] + [z], dist, pitch, yaw, fov)
+
+
+def event(pid, kind, n=0, **has):
+    return [e for e in intel(pid)['events'] if e['type'] == kind and all(e.get(k) == v for k, v in has.items())][n]
+
+
+# the graphics of the old engine exactly as the generators of the last reels write them (episodes/lastman/v2/lm2_lib.py)
+GOLD, CYAN, SOFT = '#C9A24D', '#5FD3E6', '#8DB2F0'
+O = lambda type, **k: dict(type=type, **{'from': 0.0, 'to': 3.0}, **k)      # noqa: E731
+pulse = lambda p: O('ring', player=p, size=0.95, color=GOLD, edge=True, pulse=True)      # noqa: E731
+soft = lambda p, color=SOFT: O('ring', player=p, size=0.85, color=color, edge=True)      # noqa: E731
+pin = lambda p, text, tone='gold', **k: O('pin', player=p, text=text, tone=tone, size=34, z=2.0, dy=-46, **k)      # noqa: E731
+
+
+def dashed(pid, src, dst, t, color='#FFFFFF', trim=0.55):
+    a, b = joint(pid, t, src, 'pelvis')[:2], (joint(pid, t, dst, 'pelvis')[:2] if isinstance(dst, str) else dst)
+    L = max(1e-6, ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5)
+    u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]
+    return O('route', player=src, t0=t, t1=t + 0.5, pts=[[r3(a[0] + u[0] * trim), r3(a[1] + u[1] * trim)], [r3(b[0] - u[0] * trim), r3(b[1] - u[1] * trim)]], dashed=True, color=color, width=0.075, draw=0.3)
+
+
+def C(play_id, t, cam, **more):
+    return dict(play=play_id, t=t, cam=cam, **more)
+
+
+def cells():
+    """name -> moment, camera, what each engine draws (old: ov3 / screen of Tactical3D, new: floor / fx / calm / labels), age = seconds the graphics are old"""
+    S, H, Z, I, K = 'gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation'
+    F = lambda painter, **a: {'painter': painter, 'args': a}      # noqa: E731
+    X = lambda fx, **a: {'fx': fx, 'args': a}      # noqa: E731
+    W = lambda text, on, role='attack', **k: dict(text=text, on=on, role=role, **k)      # noqa: E731
+    D = {}
+    # players
+    D['body-o'], D['body-x'] = C(H, 4.6, stand(H, 4.6, 'O2', 138)), C(I, 3.46, stand(I, 3.46, 'X4', 95, z=0.88))
+    D['face'], D['hand'] = C(H, 4.6, orbit(joint(H, 4.6, 'O2', dz=0.02), 1.75, 84, 108, 26)), C(H, 4.6, orbit(joint(H, 4.6, 'O2', 'palmR', -0.02), 1.45, 78, 118, 26))
+    D['p1'], D['p2'], D['p3'] = C(Z, 0.6, stand(Z, 0.6, 'O1', 150)), C(S, 1.0, stand(S, 1.0, 'O2', 16)), C(S, 1.0, stand(S, 1.0, 'O3', 15))
+    D['p4'], D['p5'] = C(S, 1.0, stand(S, 1.0, 'O4', -52)), C(H, 0.6, stand(H, 0.6, 'O5', 20, z=1.02, dist=4.8))
+    # movement
+    D['dribble'], D['crossover'] = [C(I, t, orbit(pair(['O2', 'X2']), 6.2, 76, 112, 34)) for t in (0.75, 2.31)]
+    D['screen'], D['closeout'] = C(S, 2.46, orbit(pair(['O5', 'X1', 'O1']), 6.4, 74, -150, 34)), C(H, 4.98, orbit(pair(['O2', 'X2'], 1.1), 7.6, 78, -66, 34))
+    D['catch'] = C(H, 4.47, stand(H, 4.47, 'O2', 128, dist=5.0, fov=34))
+    D['shot'], D['landing'] = [C(I, t, orbit(pair(['O2', 'X4'], z), 6.6, 80, 75, 34)) for t, z in ((4.38, 1.35), (4.8, 1.05))]
+    D['finish'] = C(S, 5.1, stand(S, 5.1, 'O5', -30, z=1.85, dist=6.4, pitch=82, fov=36))
+    # court and materials
+    D['wide'], D['floor'] = C(S, 1.0, orbit([0.9, 6.6, 0], 18.5, 56, 20, 40)), C(S, 1.0, orbit([2.2, 5.4, 0.05], 3.4, 68, 32, 34))
+    D['basket'], D['centre'] = C(S, 1.0, orbit([-0.35, 1.2, 3.0], 6.4, 94, 28, 34)), C(S, 1.0, orbit([0, 13.8, 0.2], 10.5, 52, 0, 40))
+    # light
+    D['light-close'], D['light-wide'] = C(I, 3.3, orbit(pair(['O2', 'X2'], 1.0), 6.6, 77, 60, 34)), C(S, 2.5, orbit([-0.95, 6.4, 0.9], 13.2, 57, 16, 36))
+    # tactical graphics: the same idea
+    roll, help_, read = play(S)['marks'], event(S, 'help_commit', 1), event(S, 'decision', players=['O1'])
+    D['who'] = C(S, 1.3, orbit([0.1, 7.0, 0.9], 10.8, 56, 16, 36), old=[O('marker', player='O1', team='attack'), O('marker', player='X1', team='defense')], floor=[F('playerRing', ids=['O1'], state='handler'), F('playerRing', ids=['X1'], state='defender')])
+    D['route'] = C(S, 4.2, orbit([-1.3, 4.7, 0.9], 13.0, 57, 8, 36), old=[pulse('O5'), O('route', player='O5', t0=roll['roll.start'], t1=5.127, color=GOLD, dashed=False, trail=True, width=0.12, decay=1.4)],
+                   floor=[F('bodyRoute', id='O5', **{'from': roll['roll.start'], 'to': 5.127}), F('playerRing', ids=['O5'], state='attacker')])
+    D['help'] = C(S, 3.88, orbit([-1.3, 4.9, 0.9], 12.4, 57, 8, 36), old=[soft(help_['players'][0], CYAN), O('arrow3d', player=help_['players'][0], t0=help_['t0'], t1=help_['t1'], color=CYAN, width=0.2, draw=0.3, consume=True), soft(help_['players'][2], '#FFFFFF')],
+                  old_screen=[pin(help_['players'][0], 'HELP', 'white')], floor=[F('helpCommit', d=help_['players'][0], man=help_['players'][2], t0=help_['t0'], t1=help_['t1'])], labels=[W('HELP', help_['players'][0], 'defence')])
+    D['read'] = C(S, 3.9, orbit([-3.1, 3.3, 0.9], 14.5, 60, -50, 36), age=2.7, old=[pulse('O1'), dashed(S, 'O1', 'O5', 3.9, GOLD), dashed(S, 'O1', 'O4', 3.9)], old_screen=[pin('O5', 'LOB'), pin('O4', 'CORNER', 'white')],
+                  floor=[F('decisionTree', **{'from': 'O1', 'options': [{'to': 'O4', 'value': 0.29, 'kind': 'pass', 'over': True}, {'to': 'O5', 'value': 0.43, 'kind': 'pass', 'over': True}], 'taken': 1, 'step': 0.42, 'lock': 1.6})],
+                  fx=[X('passArc', **{'from': 'O1', 'to': 'O4', 'taken': False, 'delay': 0.12, 'lock': 1.6}), X('passArc', **{'from': 'O1', 'to': 'O5', 'taken': True, 'delay': 0.54, 'lock': 1.6})],
+                  labels=[W('CORNER', 'O4', 'space', px=38), W('LOB', 'O5', px=38)], calm=[{'players': ['O1', 'O4', 'O5'], 'at': [[0, 1.575, 0.9]], 'r': 1.35, 'k': 1}])
+    # effects
+    hit = event(S, 'screen_impact')
+    D['trail'] = C(S, 4.3, orbit([-1.35, 4.4, 1.5], 12.0, 64, 12, 38), old=[O('ballTrail', len=0.5)], fx=[X('trail', seconds=0.5)])
+    D['impact'] = C(S, 2.62, orbit(pair(['O5', 'X1', 'O1'], 0.8), 7.6, 66, 26, 34), age=0.4, old=[O('ripple', at=hit['geometry']['point'], color=GOLD, r=1.2), pulse('O5')],
+                    floor=[F('screenImpact', screener='O5', defender='X1', at=hit['geometry']['point'], t=hit['t0'], held=hit['geometry']['held_s'])])
+    D['free'] = C(K, 4.3, orbit([5.7, 2.9, 0.9], 10.5, 60, -14, 36), old=[O('glow', player='O4', r=0.95, color=GOLD, strength=0.55), pulse('O4')], fx=[X('column', on='O4')], floor=[F('playerRing', ids=['O4'], state='open')])
+    D['calm'] = C(I, 3.7, orbit([-1.4, 3.9, 0.9], 10.5, 60, 20, 36), old_screen=[O('focus', player='O2', r=430, strength=0.45)], calm=[{'players': ['O2', 'X4'], 'at': [], 'r': 1.35, 'k': 1}])
+    return D
+
+
+def cached(engine, name, what):
+    """picture of a cell: its name carries the description, so nothing old is ever shown for something new"""
+    d = OUT / 'cells'
+    d.mkdir(parents=True, exist_ok=True)
+    return d / f"{engine}-{name}-{hashlib.sha1(json.dumps(what, sort_keys=True).encode()).hexdigest()[:10]}.jpg"
+
+
+def old_cells(names, D=None):
+    """all cells of the old engine as shots of ONE episode: time stands still, the frame is taken when its graphics have finished drawing"""
+    D, shots, pick, out, at = D or cells(), [], {}, {}, 0.0
+    for n in names:
+        x = D[n]
+        ov, sc = x.get('old', []), x.get('old_screen', [])
+        s = {'play': x['play'], 'seconds': 2.0 if ov or sc else 0.2, 'time': [[0, x['t']], [2.0 if ov or sc else 0.2, x['t']]], 'camera': [{'at': 0, 'rig': x['cam']}], 'ov3': ov, 'screen': sc}
+        shots.append(s)
+        out[n] = cached('old', n, [s, LOOK2, 'game'])
+        pick[round((at + (min(x.get('age', 1.4), 1.6) if ov or sc else 0.1)) * 30)] = out[n]
+        at += s['seconds']
+    render(OLD, 'Tactical3D', old_episode(shots), pick, tag='old cells')
+    return out
+
+
+def new_cells(serve, names, D=None, style='signatureV2', tier='PRODUCTION', size=(1080, 1920)):
+    """cells of the new engine: one world per play, camera and time jump from cell to cell (4 s apart, 1 frame per second), so 20 pictures cost little more than one"""
+    D, groups, shots, pick, out, at = D or cells(), {}, [], {}, {}, 0
+    for n in names:
+        groups.setdefault((D[n]['play'], D[n].get('style', style)), []).append(n)
+    for (pid, st), L in groups.items():
+        spec = {'anim': f'gev2/anim/{pid}.anim.json', 'play': play(pid), 'style': st, 'tier': tier, 'time': [], 'camera': [], 'duration': 4 * len(L), 'floor': [], 'fx': [], 'calm': [], 'labels': []}
+        mt = (ANIM / f'{pid}.anim.json').stat().st_mtime
+        for i, n in enumerate(L):
+            x, a = D[n], 4 * i
+            spec['time'] += [[a, x['t']], [a + 3.6, x['t']]]
+            spec['camera'] += [{'at': a, 'rig': x['cam']}, {'at': a + 3.6, 'rig': x['cam']}]
+            clip = [r3(a + 3 - x.get('age', 1.4)), a + 3.5]
+            for k in ('floor', 'fx', 'calm', 'labels'):
+                spec[k] += [dict(it, clip=clip, **({} if k == 'calm' else {'in': 0.1, 'out': 0.1})) for it in x.get(k, [])]
+            out[n] = cached('new', n, [{k: v for k, v in x.items() if not k.startswith('old')}, st, tier, size, mt, bundle_key(serve)])
+            pick[at + a + 3] = out[n]
+        at += spec['duration']
+        shots.append(spec)
+    render(serve, 'Gev2Clip', {'shots': shots, 'fps': 1, 'width': size[0], 'height': size[1]}, pick, tag='new cells')
+    return out
+
+
+def bundle_key(serve):
+    f = pathlib.Path(serve) / 'bundle.js'
+    return f.stat().st_size if f.exists() else 0
+
+
 def plates(names):
     for name in names or PLATES:
         p, d = PLATES[name], SEQ / f'old-{name}'
@@ -112,6 +254,8 @@ def main():
     a = a.parse_args()
     if a.cmd == 'plates':
         plates(a.names)
+    elif a.cmd in ('old-cells', 'new-cells'):
+        print(json.dumps({k: str(v) for k, v in (old_cells(a.names or list(cells())) if a.cmd == 'old-cells' else new_cells(a.serve, a.names or list(cells()))).items()}, indent=1))
 
 
 if __name__ == '__main__':
