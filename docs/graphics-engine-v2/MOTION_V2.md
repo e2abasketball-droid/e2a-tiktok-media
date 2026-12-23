@@ -19,7 +19,7 @@ sequence of REAL movement for every player and adapts it to the authored tactics
 | Plan | `plan.py` | before the search: who reacts to a shot, landing space, screeners 0.2 s earlier, distance at a screen (section 6) |
 | Behaviour | `behave.py` | contests, dribble stance, screens, pass, catch, follow-through, layup knee, eyes, on top of the captured bodies (section 6) |
 | Dunk, life, contacts | `dunk.py`, `life.py`, `contacts.py` | two-hand dunk, waiting bodies that are alive from close, hands and shoes outside of the other players (section 6b) |
-| Line-up | `lineup.py` | ten standing players for an opening picture, `row` or `wedge` (section 6b) |
+| Line-up | `lineup.py` | ten standing players for an opening picture, `row` or `wedge`, or media day with `five` (section 6b) |
 | Hands | `handpose.py` | the `grip / open / flick / fist` channel of `CONTRACTS.md` 1b, from the ball states |
 | Pictures | `meshstrip.py` | before / after sheets of the skinned A4 mesh with numpy and PIL: poses and contacts, not the look of the engine |
 | Basketball judge | `behaviour.py` | contests, finish, stance, screens, overlaps for ANY `e2a.anim/v1` file |
@@ -37,7 +37,7 @@ python3 tools/gev2/motion/slide.py X.v33.anim.json X.m2.anim.json [--per-player]
 python3 -m pytest -q tools/tests/test_gev2_motion.py                  # 23 tests; the compiler tests need a V3.3 bake (GEV2_ANIM=<file>)
 GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 20 tests of section 6 on the finished files of the ten plays
 GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_closeup.py  # 24 tests of section 6b
-python3 tools/gev2/motion/lineup.py --help                                # the line-up: row or wedge, seconds, who holds the ball
+python3 tools/gev2/motion/lineup.py --help                                # the line-up: row, wedge or five, seconds, who holds the ball
 ```
 A bundle holds a COPY of the animation files: run `scripts/gev2-bundle.sh` again after `bodies.py`, or the renders keep the old bodies
 (test: `cmp /tmp/gev2/anim/<id>.anim.json <bundle>/public/gev2/anim/<id>.anim.json`).
@@ -248,6 +248,7 @@ Order inside `bodies.py`: V3.3 bake, `compile.py`, `ball/refit.py`, `dunk.py` (o
 | Wrists | 62 % of a roll sits in the forearm; more than 105 degrees of roll or 85 of bend is not an arm and is replaced by the way between the nearest possible poses (free hands only). Frames with more than 70 degrees between hand and forearm: 311 in gev2-spain before, now 0 |
 | Waiting | breath, trunk 2 degrees, upper arms 3, elbows 5, wrists 5 to 8, fingers 9 to 14, head 3, each man in his own slow time, seeds from his name. Never on a hand that has the ball, waits for a pass, shoots or contests; pelvis and legs are left alone |
 | Line-up | `gev2-lineup` (row, 0.95 m) and `gev2-lineup-wedge` (captain in front), 9 s: real standing takes of five people, another take, moment, speed or side for everybody, one arm pose each, the captain with the ball under his arm, heads that turn to the camera side one after the other. Camera of the wedge about 7.3 m away at chest height |
+| Media day | `gev2-lineup-five`: one team by height, close together, all eyes in the camera of the group (marks `group` to `group.end`); from `portrait` on every head turns into its own camera (`gev2.media` in the play: yaw of each player, distance, height) and lands there after half a second. Hide the other four and one bake gives a group picture and five portraits |
 
 Play flag `"room": 0.78` (scenario `flags`, default 0.66): smallest distance between two defenders when the planner moves them. zone23 needs it, its low men met in the paint.
 

@@ -5,19 +5,20 @@
 
 beats    picture                                                        play, time                       camera                                            words
 0-11     dark hall, two outlines, letters of light; lights on at 8      spain-dunk, until the screen     above the floor, creeping; then with the ball     E2A (World Type)
-11-16    lob over the defence, two-hand dunk, he hangs on the ring      spain-dunk, lob.catch            low, from the baseline, rim in the picture        -
-16-18    ten players, the captain in front                              line-up, wedge                   chest height, moving in                           01 PLAYERS
-18-28    five bodies, one after the other (2 beats each)                line-up, row                     same height and distance for all: size is real    number, position, height
-28-32    cloth, hand, shoe, face (1 beat each)                          line-up                          close                                             -
+11-16    lob over the defence, two-hand dunk, he hangs on the ring      spain-dunk, lob.catch            low, from the baseline; large at the catch        -
+16-19    media day: five outlines, then the light; who is how tall      lineup-five, group               chest height, long lens, moving in                01 PLAYERS, five heights
+19-29    five portraits, 2 beats each; the head turns into the lens     lineup-five, portrait            same place, lens and height for all: size is real  position, height; his number stands behind him
+29-32    cloth and number, hand on the ball, face (1 beat each)         lineup-five                      close, walking a little round the thing            -
 32-48    hand and ball, crossover, foot that stands, pull-up, net       iso (foot: hammer)               close, 0.3 to 0.9 of real time                    02 MOVEMENT
-48-64    drive and help, the screen, corner three                       hammer                           high three-quarter, low, over the shooter         03 SCREENS
+48-64    drive and help, the screen, corner three                       hammer                           high three-quarter, side view of the hit, over the shooter   03 SCREENS
 64-72    distance of the closeout; one side of the zone is flooded      rotation, zone23                 from the baseline, tactical                       04 SPACE
 72-80    the ball stands still, three options, the one he takes         zone23, DECISION                 slow walk around the play, low under the rim      SHOT, CORNER, LOB
-80-88    one play, eight worlds: a new world on every beat              rotation, drive                  ONE move that never stops                          05 ONE PLAY, EIGHT WORLDS
+80-88    the same step in eight worlds, one beat each                   rotation, drive                  the same camera eight times                       05 ONE PLAY, EIGHT WORLDS, name of each world
 88-96    four cameras (2 beats each)                                    rotation, kick-out to three      with the pass, from above, over the shoulder, rim  -
 96-108   old engine, a sweep of light, new engine: wide and close       spain, iso                       the same camera and the same second               06 BEFORE / NOW
 108-end  the ten players; on the last stroke the lights go out          line-up, wedge                   standing back                                     logo, GRAPHICS ENGINE V2, MORE THAN A GAME
 
+Bodies: $GEV2_ANIM (default /tmp/gev2/anim); the line-ups come from tools/gev2/motion/lineup.py --formation all.
 Music: cinematic/cine-10. Its bars are played in the order 2-5, 8-15, 8-19, 18-21 (see FORM), so that its hits fall on the beats 8 (lights), 16, 32, 48, 64, 80 (eight
 worlds), 104 and 112 (last stroke). To make the film for other plays: change the play ids and the marks in the table of shots below; cameras find their players themselves.
 """

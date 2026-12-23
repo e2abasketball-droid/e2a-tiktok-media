@@ -78,6 +78,7 @@ the players in front, mirrored in the varnish; they rise out of the floor one af
 | `at` | metres on the court. Behind the baseline (`y` -0.9 to -1.4) the word stands under the basket and everybody plays in front of it |
 | `yaw` | same sense as the cameras: use the yaw of the shot and the word faces the viewer |
 | `fit` | share of the free width the word fills at second `fitAt` of the shot (default: 0.7 s after `from`); height and centre are solved through the camera, then the letters stay where they are. The word is never higher than 2.6 m in total (`maxH` per line changes it), so it stays under the glass. Without `fit`: `h` (cap height in m) or, on the floor, `w` / `size` |
+| `top` | with `fit`: the upper edge of the word hangs at this height (m) whatever its size. A two-digit number behind a player shows beside his head, not beside his knees |
 | `look` | `signature` ivory face, gold sides · `gold` · `navy` for white halls · `light` letters of light for dark halls (the strongest one: it shines on the floor); or `colors`. `gold` needs a bright hall: in the wood hall the side away from the light turns dark bronze |
 | `from`, `to`, `in`, `out`, `stagger`, `gleam`, `dim` | seconds of the SHOT; `gleam: 0` switches the running light off |
 | `every`, `z` | exact seconds from letter to letter (one letter per beat); height of the word when it floats |
@@ -92,7 +93,7 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | type | example `args` | use it for |
 |---|---|---|
 | `hook` | `{"kicker": "Euro actions", "lines": ["Spain", "pick & roll"], "accent": 1}` | the promise, first two seconds (when no World Type says it) |
-| `chapter` | `{"n": "02", "title": "The back screen", "sub": "The big is never alone"}` | where we are in the lesson |
+| `chapter` | `{"n": "02", "title": "The back screen", "sub": "The big is never alone"}` | where we are in the lesson. `scrim: 0.25` = less navy behind it, when a head stands there (a head in the shade looks transparent) |
 | `word` | `{"text": "Late", "sub": "The tag starts from the corner", "y": 0.62}` | one word at the moment it is true |
 | `shade` | `{"k": 0.85, "size": 0.34}` | navy from the top edge, behind a `word` that stands in front of lettered boards |
 | `number` | `{"value": 2.7, "decimals": 1, "unit": "M", "label": "from the help to his man"}` | one measured figure, counted once |
@@ -115,7 +116,8 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `track` | `{"on": "O5", "seconds": 1.3}` | signature line: the path really travelled |
 | `decision` | `{"event": {"type": "decision", "players": ["O1"]}}` | gold corners close around the moment, then the choice |
 | `mark` | `{}` | small logo in the corner |
-| `lineup` | `{"items": [{"id": "O1", "role": "Point guard", "line": "1.88 m", "at": 0}, ...]}` | one player after the other: number, position, one fact; `at` = second of the layer |
+| `lineup` | `{"items": [{"id": "O1", "role": "Point guard", "line": "1.88 m", "at": 0}, ...]}` | one player after the other: number, position, one fact; `at` = second of the layer = the cut to this player: the old words leave with his picture, the new ones rise in the new one. `num: false` no number on the card, `stack: true` one word per line, `px` size, `y` place, `scrim: false` no shade, item `ink: "navy"` on a light picture |
+| `heights` | `{"items": [{"id": "O1", "text": "1.88 m", "z": 2.04}, ...]}` | who is how tall: a gold line at the top of every head, the figure above it, from the left to the right |
 | `closing` | `{"line": "Read it. Then play it."}` | last card: navy, logo, MORE THAN A GAME. Give it 2.2 s or more and put a `"still": "navy"` shot under it. Over a dark hall: `ground: false`, with `w`, `y` (logo) and `pace` |
 
 ## 5. Transitions
