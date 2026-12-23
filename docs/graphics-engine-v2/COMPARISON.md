@@ -22,7 +22,8 @@ Limits, so that nobody reads more into the numbers than they say:
 
 - The judges of bodies and ball were written while the new engine was built. They use one rule for both files and trust no label in a file, but they look for the faults the new engine set out to remove.
 - Five plays made for this project, not the published videos.
-- State of the engine: bodies baked on 23 December at 03:55 UTC, looks of the same morning. Whoever changes motion or looks later runs the commands again; the numbers do not follow by themselves.
+- State of the engine: numbers of bodies, ball and framing from the motion files of 23 December, 05:51 UTC; the pictures were made with those of 03:55 (centimetres of difference) and the
+  looks of that morning. Whoever changes motion or looks later runs the commands again, the numbers do not follow by themselves.
 - The attack is white in the old engine and navy in the new one. The contrast rows compare what a viewer sees, not one shirt under two lights.
 - The machine was shared by eight workers: seconds per frame are for comparing, not for planning.
 
@@ -33,23 +34,23 @@ Limits, so that nobody reads more into the numbers than they say:
 | | old | new | better | command |
 |---|---|---|---|---|
 | **Bodies** | | | | |
-| planted foot, largest drift | 25.8 cm | 1.8 cm | new | `N bodies` (`motion/slide.py`) |
-| slides over 2 cm / over 4 cm (785 and 834 stances) | 46 / 21 | 0 / 0 | new | same |
+| planted foot, largest drift | 25.8 cm | 1.5 cm | new | `N bodies` (`motion/slide.py`) |
+| slides over 2 cm / over 4 cm (785 and 841 stances) | 46 / 21 | 0 / 0 | new | same |
 | speed of the planted foot, largest mean of a play | 6.1 cm/s | 1.5 cm/s | new | same |
-| feet inside each other, frames of all players | 2269 | 23 | new | same |
-| shins crossing, frames | 447 | 6 | new | same |
+| feet inside each other, frames of all players | 2269 | 25 | new | same |
+| shins crossing, frames | 447 | 3 | new | same |
 | joints past their limit, frames | 37 | 0 | new | same |
-| jumps of the whole body / of single bones | 0 / 148 | 0 / 17 | new | same |
-| players completely still, player-seconds | 42.7 | 0.6 | new | same |
-| two players moving as copies, largest share of time | 53 % | 16 % | new | same |
+| jumps of the whole body / of single bones | 0 / 148 | 0 / 10 | new | same |
+| players completely still, player-seconds | 42.7 | 0.0 | new | same |
+| two players moving as copies, largest share of time | 53 % | 13 % | new | same |
 | bodies through each other, frames | 52 | 0 | new | `N bodies` (`motion/behaviour.py`) |
-| contest: hand of the defender over his shoulder | 14 to 24 cm **below** | 51 to 54 cm above | new | same |
+| contest: hand of the defender over his shoulder | 14 to 24 cm **below** | 49 to 54 cm above | new | same |
 | pairs in step, largest share | 87 % | 81 % | hardly | `N bodies` (`motion/slide.py`) |
 | largest acceleration of the pelvis | 52.8 m/s2 | 52.5 m/s2 | **same** | same |
-| palm to ball while a player holds it, 90th percentile | 19.4 cm | 22.9 cm | **old** | same |
-| largest jerk of a wrist (thousand m/s3) | 148 | 236 | **old** | same |
+| palm to ball while a player holds it, 90th percentile | 19.4 cm | 22.8 cm | **old** | same |
+| largest jerk of a wrist (thousand m/s3) | 148 | 235 | **old** | same |
 | **Ball** | | | | |
-| errors / warnings (gravity, bounce, hands, travel, rim) | 62 / 29 | 0 / 5 | new | `N bodies` (`ball/validate.py`) |
+| errors / warnings (gravity, bounce, hands, travel, rim) | 62 / 29 | 0 / 4 | new | `N bodies` (`ball/validate.py`) |
 | **Framing**, 15 shots, the same players who matter. Old automatic framing with its two rules: last zone reel (Zone Overload V002, one still frame, rim included) / nearest rule (The Point Guard V3, goes along) | | | | |
 | height of a player who matters, mean | 10.0 % / 18.3 % of the frame | 26.5 % | new | `N framing` (`gev2-cam.mts check`) |
 | the smallest of them, mean of the shots | 9.2 % / 16.5 % | 22.4 % | new | same |
@@ -76,7 +77,7 @@ Limits, so that nobody reads more into the numbers than they say:
 - **Shirts and ball stand out less in near pictures.** The lane is navy, boards and stands have colour, and the attack wears navy in `signatureV2`. A layup in front of
   the boards is the worst case (attack 69 to 8, ball 79 to 49). From the tactical camera nothing is lost. Way out: for low cameras under the basket take a look that
   dresses the attack in white (`cinematic3d` does) or put `kits` the other way round for the whole piece.
-- **Hands are busier** (jerk 148 to 236) and **not nearer to the ball** (90th percentile 19 to 23 cm). Shots and layups are still the whole-body motion of V3.3
+- **Hands are busier** (jerk 148 to 235) and **not nearer to the ball** (90th percentile 19 to 23 cm). Shots and layups are still the whole-body motion of V3.3
   (MOTION_V2.md, section 4), only hands, ball and landing are new.
 - **The largest jolt of the pelvis is the same** (52.8 and 52.5 m/s2), and two players of the Spain play still move in step for 81 % of the time.
 - **Faces.** The old face has no eyes; the new one is a person, but in a close-up still a person from a game: painted stubble, dark eyes with little life.
@@ -87,6 +88,8 @@ Limits, so that nobody reads more into the numbers than they say:
   drawn for such a camera (`Arena.tsx`).
 - **The smart camera pays for its size.** The rule of the last zone reel keeps the ball in the frame 98 % of the time, the smart camera 90 %: its detail shots look at a
   screen and leave the ball outside (hammer 84 %, Spain 52 % of the shot). The shot before and after must say where the ball is.
+- **Its plan is a draft.** In the finish of the Spain play the scorer is half behind a defender and two players stand large in front of him (sheet camera, first row). The
+  check says nothing, because all four count as players who matter. A person has to look at every automatic shot.
 - **Preparation.** The old engine works out the bodies while it renders: one play file is enough. The new one needs the baked motion first (`tools/gev2/bodies.py`,
   2.0 to 2.4 MB per play) and a fresh bundle when anything in `public` changes. A play that is edited and not baked again shows the old movement.
 - **More to look after**: 31 MB in `template/public/gev2`, a motion library made from the CMU database, bodies made from MakeHuman, Blender to build the athletes

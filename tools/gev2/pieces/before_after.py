@@ -34,7 +34,7 @@ CHAPTERS = [('players', 'Players', 'signatureV2', [(['O2'], 'start')]),
             ('iso-close', 'Movement', 'signatureV2', [(['O2', 'X2'], 'start'), (['O2'], 'ADVANTAGE')]),
             ('spain-wide', 'The screen', 'signatureV2', [(['O1', 'O5', 'X1'], 'start'), (['O1', 'O2', 'O5', 'X5'], 'contact.back'), (['O5', 'X5'], 'lob.catch')]),
             ('light', 'Light', 'cinematic3d', [(['O3'], 'start')]),
-            ('camera', 'Camera', 'signatureV2', [(['O1', 'O4'], 'start'), (['O4'], 'dump.catch')]),
+            ('camera', 'Camera', 'signatureV2', [(['O1', 'O4'], 'start'), (['O4'], 'dump.release')]),
             ('read', 'Explanation', 'signatureV2', [(['O1', 'O4', 'O5'], 'start'), (['O5'], 'LOB')])]
 
 BOARDS = ('spain-wide', 'read')           # chapters with letters of the hall behind the word: the same shade on both engines
@@ -84,7 +84,7 @@ def build(music=True):
             layers.append({'type': 'shade', 't0': s(at), 't1': s(at + BAR2), 'args': {'k': 0.85}})
         layers += [word('Before', at, mid), word('Now', mid + 3, at + BAR2 - 1, gold=True)]
         at += BAR2
-    layers.append({'type': 'mark', 't0': s(START), 't1': s(at - BAR2)})      # not in the last chapter: its place belongs to the label of the corner player
+    layers.append({'type': 'mark', 't0': s(START), 't1': s(at - BAR2), 'args': {'y': 0.148}})      # not in the last chapter: its place belongs to the label of the corner player
     E = {'format': 'reel', 'fps': 30, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': cuts, 'layers': layers}
     if music:       # the climax of the track (17.7 s) falls on the change of chapter 5
         E['audio'] = {'src': 'music/cinematic/cine-07.mp3', 'from': K.r3(17.7 - s(4 * BAR2 + START + SWEEP // 2)), 'fadeIn': 0.05, 'fadeOut': 1.2}
