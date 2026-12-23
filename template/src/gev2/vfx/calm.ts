@@ -44,10 +44,8 @@ const each = (o: THREE.Object3D, f: (m: THREE.Material) => void) => o.traverse((
 export class Calm {
   private own: Record<string, {value: number}> = {};
   /** call before the first frame: the uniform of a material is bound when its shader is compiled */
-  constructor(private items: CalmItem[], private anim: Anim, o: {arena: THREE.Object3D; ball: THREE.Object3D; athletes: Record<string, {obj: THREE.Object3D}>}, ink = 0) {
+  constructor(private items: CalmItem[], private anim: Anim, o: {arena: THREE.Object3D; ball: THREE.Object3D; athletes: Record<string, {obj: THREE.Object3D}>}, private ink = 0) {
     CALM.world.value = 0;
-    // a white floor turns grey and tired long before a wooden one: take less light, more colour
-    CALM.look.value.set(ink > 0.5 ? 0.34 : 0.6, ink > 0.5 ? 0.7 : 0.55);
     if (!items.length) return;
     each(o.ball, (m) => { m.userData.calm = {value: 0}; });
     for (const [id, a] of Object.entries(o.athletes)) { const u = (this.own[id] = {value: 0}); each(a.obj, (m) => { m.userData.calm = u; }); }
@@ -83,6 +81,8 @@ export class Calm {
       for (const q of it.at ?? []) pools.push({p: q.length > 2 ? q : [q[0], q[1], q[0], q[1]], r: it.r ?? 1.25, k});
     }
     CALM.world.value = clamp(w);
+    // a white floor turns grey and tired long before a wooden one: take less light, more colour (set here: several worlds can live at the same time)
+    CALM.look.value.set(this.ink > 0.5 ? 0.34 : 0.6, this.ink > 0.5 ? 0.7 : 0.55);
     for (const [id, u] of Object.entries(this.own)) u.value = clamp(own[id] ?? 0);
     pools.sort((a, b) => b.k - a.k);
     for (let i = 0; i < N; i++) { const q = pools[i]; if (q) { CALM.p.value[i].set(q.p[0], q.p[1], q.p[2], q.p[3]); CALM.r.value[i].set(q.r, q.k); } else CALM.r.value[i].set(1, 0); }
