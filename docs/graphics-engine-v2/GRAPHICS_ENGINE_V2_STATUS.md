@@ -1,6 +1,6 @@
 # Estado del Graphics Engine V2
 
-Fecha: 23 de diciembre de 2026, 05:55 UTC. Base: commit `5c0d912` más la rama `gev2/w3-bench`; lo que viene de otra rama de la ola 3 la nombra (`gev2/w3-...`) y vale cuando se fusione. Las marcas `OLA3` esperan los resultados de los equipos
+Fecha: 23 de diciembre de 2026, 06:00 UTC. Base: commit `5c0d912` más la rama `gev2/w3-bench`; lo que viene de otra rama de la ola 3 la nombra (`gev2/w3-...`) y vale cuando se fusione. Las marcas `OLA3` esperan los resultados de los equipos
 que todavía trabajan; las rellena quien dirige la noche.
 
 ## 1. En cinco frases
@@ -33,14 +33,13 @@ que todavía trabajan; las rellena quien dirige la noche.
 | Control de calidad | seis jueces en un comando | sí | unos 3 s sin vídeo | sí | no juzga si algo parece natural; no aprueba nada | `CAMERA.md` |
 | Kit y guía | 3 estilos, 14 luces, 14 cámaras, 4 equipaciones (una de un club inventado), 7 formatos, un montaje completo | sí | receta sin hallazgos en los controles; solo un aviso de cuerpos (D06) | sí: hojas, las dos portadas y la receta entera en borrador (9 s) | probado con dos jugadas; falta que lo use quien no lo ha construido | `GUIA_DE_USO.md` |
 | Comparación con el motor antiguo | mismas jugadas, segundos y cámaras en los dos motores: ocho hojas y un vídeo antes / ahora | sí | sí; cuerpos, balón, encuadre y contraste repetidos por otra persona, iguales | <!-- OLA3: compare --> en marcha | que la mire alguien de fuera | `COMPARISON.md` |
-| Piezas de muestra | SIGNATURE, CINEMATIC, TACTICAL, SHOWCASE | en marcha | en marcha | en marcha | <!-- OLA3: sig, cine, tac, show --> | carpeta `tools/gev2/pieces/` |
+| Piezas de muestra | SIGNATURE (17 s), CINEMATIC (17 s), TACTICAL (19 s), SHOWCASE (55 s) y ANTES / AHORA (24 s) | sí: cada una sale de una orden, en las ramas de sus equipos | normas de montaje (`--lint`) en la copia unida, 05:57 UTC: 0 hallazgos en las cuatro primeras; ANTES / AHORA, 4 avisos por transiciones demasiado seguidas | <!-- OLA3: sig, cine, tac, show, compare --> pendiente | exportarlas a tamaño final y que las mire alguien de fuera | `GUIA_DE_USO.md` §8 |
 
 **Pruebas automáticas** de esta rama (05:29 UTC): Python 284 pasan, 1 se salta (`python3 -m pytest tools/tests -q -k gev2`, 95 s con la máquina ocupada); JavaScript 49 pasan (cámara 17, edición 15,
 efectos 11, jugadores 6; comandos en `GUIA_DE_USO.md` §5). `npx tsc --noEmit -p .` en `template/`: 0 errores. La colección completa del repositorio tiene un fallo **anterior** a este trabajo:
 `test_narrator.py::test_params_one_take_and_tags_only_on_change` (archivos sin tocar desde el 11 de diciembre).
-Con **las ocho ramas de la ola 3 unidas** en una copia de prueba (05:46 UTC): `tsc` 0 errores; Python 338 pasan, 6 se saltan, 3 fallan, las tres en `test_gev2_closeup.py`. Una leía cuerpos calculados con el
-código anterior y pasa al rehacerlos. Las otras dos pedían a la fila de jugadores menos balanceo del que tiene (18 cm de cadera en 9 s); el equipo bodies cambió la prueba a las 05:52 (`cfdf73c`): ahora pide
-pies quietos y cambio de peso. <!-- OLA3: repetir en la rama unida definitiva -->
+Con **las ocho ramas de la ola 3 unidas** en una copia de prueba y todos los cuerpos calculados de nuevo (05:58 UTC): `tsc` 0 errores; Python **358 pasan, 2 se saltan, ninguna falla** (146 s). Hicieron falta
+los arreglos de nombres de la tarea Q01; sin ellos la colección de pruebas ni arranca. <!-- OLA3: repetir en la rama unida definitiva. Commits probados: bench f64e4fe, fix ca471c6, cine b3ec480, sig 30f2596, tac 447a682, show 4d1b6f4, bodies 94323fc, compare 8127d25 -->
 
 ## 4. Defectos abiertos, con nombre
 Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C** se puede vivir con ello. La columna "quién" dice qué equipo de la ola 3 lo tenía asignado.
