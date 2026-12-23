@@ -125,4 +125,5 @@ place is free the browser prints `gev2 label "X": n overlaps ...` (look for it i
 - Fixed camera for the sheet and `dist` by hand: ideas out of the picture. The camera now fits the points of the idea, same angle for all.
 - Floor arrow and air arc for the same lob: two graphics for one pass. The floor keeps a thin dashed shadow.
 - Lines at weight 1.0: thinnest one gone at 360 px. Calm at 0.66 / 0.62: the crowd disappeared, picture felt switched off; 0.6 / 0.55 stays a gym.
-
+- One still camera per idea with half-second moves between them: 15.8 frame heights/s2 at the swings. The solver of `cam/` follows the same list of players with 0.7.
+- The lesson read from the play by default: gev2-spain told two screens and skipped the advantage. Default is now the general chain; a lesson is asked for by name (or `auto`).
