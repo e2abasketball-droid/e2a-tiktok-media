@@ -210,7 +210,7 @@ for f in scripts/test-gev2-cam.mts src/gev2/edit/edit.test.mts src/gev2/vfx/vfx.
 Cada programa escribe el montaje completo en segundos, sin dibujar. Después se sigue desde el paso 8 (`--lint`, hoja, borrador). Llegan con las ramas de la ola 3; probadas juntas en una copia con las ocho ramas (23 de diciembre, 05:57 UTC).
 | Pieza | Para qué | Dura | Orden (desde la raíz) | Rama |
 |---|---|---|---|---|
-| SIGNATURE | el reel de cada día; sirve para cualquier jugada que tenga una decisión antes de un pase | unos 17 s | `python3 tools/gev2/pieces/signature.py gev2-spain --out <carpeta>` | `gev2/w3-sig` |
+| SIGNATURE | el reel de cada día; sirve para cualquier jugada con un final y dos acciones antes (bloqueo, ventaja, ayuda…); cómo usarlo con la próxima jugada: arriba en el propio programa | 17 s, con mate 18 s | `python3 tools/gev2/pieces/signature.py gev2-spain-dunk --out <carpeta>` | `gev2/w3-sig` |
 | CINEMATIC | un duelo contado como una película; con otra jugada sale un primer borrador | 17 s | `python3 tools/gev2/pieces/cinematic.py gev2-iso edit.json` | `gev2/w3-cine` |
 | TACTICAL | una lección; otra jugada = una entrada en `LESSON` (tres marcas y nueve textos cortos) | 19 s | `python3 tools/gev2/pieces/tactical.py gev2-rotation --out edit.json` | `gev2/w3-tac` |
 | SHOWCASE | película interna que enseña lo que sabe hacer el motor | 55 s | `python3 tools/gev2/pieces/showcase.py edit.json` | `gev2/w3-show` |
