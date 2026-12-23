@@ -262,6 +262,11 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
 };
 
 // ---------------------------------------------------------------- one head
+/** is a ball of `r` metres about p (metres in front of the lens: z < 0) in the picture? */
+export const inPicture = (p: THREE.Vector3, cam: THREE.Camera, r: number) => {
+  const e = cam.projectionMatrix.elements, w = -p.z;
+  return w > -r && Math.abs(e[0] * p.x + e[8] * p.z) < w + r * (e[0] + 1) && Math.abs(e[5] * p.y + e[9] * p.z) < w + r * (e[5] + 1);
+};
 export type HairOpts = {cut?: CutLook | null; beard?: BeardName; ink: string; /** colour of his skin: short hair lets it through */ skin?: string; /** morph weights of the face */ morph: Record<string, number>; headband?: boolean; fill: {uFill: {value: number}; uBounce: {value: THREE.Color}}; /** Athlete.look(): breathing, concentration */ mood?: {value: THREE.Vector2}};
 /** adds the shells to the skeleton of `body`; returns the meshes. Nothing happens (and the old volumes stay) when the map was not loaded */
 export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMesh[] => {
@@ -286,6 +291,7 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
       const cm = cam as THREE.PerspectiveCamera;
       X.multiplyMatrices(body.skeleton.bones[bone].matrixWorld, body.skeleton.boneInverses[bone]);
       p.copy(c).applyMatrix4(X).applyMatrix4(cm.matrixWorldInverse);
+      if (!inPicture(p, cm, 0.35)) { g.instanceCount = 0; return; }      // a head behind the lens is "near": it used to get every shell
       const rt = gl.getRenderTarget(), H = rt ? rt.height : gl.domElement.height, px = (long * X.getMaxScaleOnAxis() * cm.projectionMatrix.elements[5] * H) / 2 / Math.max(0.1, -p.z);
       g.instanceCount = Math.max(face ? 1 : 2, Math.min(most, Math.ceil(px / 2.4) + (px < 0.8 ? 0 : 1)));
       U.uShells.value = g.instanceCount;
@@ -311,6 +317,8 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
     const cap = hang(geometryOf(V, T, len, 0.6), new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}));      // only for the shadow map
     cap.name = 'E2A_HairShadow';
     cap.castShadow = true;
+    cap.onBeforeShadow = () => cap.geometry.setDrawRange(0, Infinity);
+    cap.onBeforeRender = () => cap.geometry.setDrawRange(0, 0);      // it writes neither colour nor depth: in the picture itself it would be drawn for nothing
   }
   const B = o.beard ? BEARDS[o.beard] : null, {V, T, tex} = roots(body, o.morph, M, 1, !!B), U = uni(tex);
   if (T.length) {

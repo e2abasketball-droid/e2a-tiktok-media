@@ -79,7 +79,7 @@ export const LIGHTS = {
    *  court is darker than the rest; the boards beside the court and the hall keep two thirds of the light */
   tacticalV21: {body: 1.5, bounce: 0.6, front: 0.28, pure: [0.35, 0.2], env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.95}, hemi: ['#EAF0FF', '#94785A', 0.64],
     lights: [{color: '#FFF8EC', k: 2.8, from: [5, 6, 14], shadow: 0.08}, {color: '#EEF3FF', k: 0.95, from: [-8, 5, 12], shadow: 0.12}, {color: '#FFE2B0', k: 2.0, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 2.0, from: [9, -8, 6]}],
-    pool: {r0: 2.6, r1: 9.6, min: 0.38, follow: 0.85}, crowd: 0.58, crowdRim: ['#8FA8DC', 0.10], haze: {color: '#3A4970', k: 0.005}},
+    pool: {r0: 2.4, r1: 8.6, min: 0.34, follow: 0.85}, crowd: 0.58, crowdRim: ['#8FA8DC', 0.10], haze: {color: '#3A4970', k: 0.005}},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);

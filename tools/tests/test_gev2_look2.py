@@ -15,7 +15,7 @@ import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 const [root, dir] = process.argv.slice(2), {build} = createRequire(`${root}/package.json`)('esbuild');
-await build({nodePaths: [`${root}/node_modules`], stdin: {contents: "export {Arena, ARENAS} from './src/gev2/Arena.tsx'; export {LIGHTS} from './src/gev2/lights.ts'; export {STYLES} from './src/gev2/styles.ts'; export {LATE} from './src/gev2/shader.ts'; export * as BALL from './src/gev2/ball/leather.ts'; export {Court} from './src/gev2/Court.tsx'; export * as THREE from 'three';", resolveDir: root, loader: 'ts'},
+await build({nodePaths: [`${root}/node_modules`], stdin: {contents: "export {Arena, ARENAS} from './src/gev2/Arena.tsx'; export {LIGHTS} from './src/gev2/lights.ts'; export {STYLES} from './src/gev2/styles.ts'; export {LATE} from './src/gev2/shader.ts'; export * as BALL from './src/gev2/ball/leather.ts'; export {Court} from './src/gev2/Court.tsx'; export {inPicture} from './src/gev2/hair.ts'; export * as THREE from 'three';", resolveDir: root, loader: 'ts'},
   bundle: true, format: 'esm', platform: 'node', outfile: `${dir}/f.mjs`, logLevel: 'error', loader: {'.css': 'empty', '.woff2': 'empty'}, banner: {js: "import {createRequire} from 'node:module'; const require = createRequire(import.meta.url);"}});
 const ctx = new Proxy({}, {get: (_, k) => (k === 'measureText' ? () => ({width: 32}) : () => ({addColorStop() {}, data: new Uint8ClampedArray(4 * 64 * 64)})), set: () => true});
 const canvas = () => ({width: 64, height: 64, style: {}, addEventListener() {}, removeEventListener() {}, getContext: () => ctx});
@@ -28,6 +28,9 @@ let mirrored = 0; a.group.traverse((q) => { if (q.isInstancedMesh && q.geometry.
 out.quiet = Object.fromEntries(['teachingHall', 'gameHall', 'homeCourt', 'proArena'].map((n) => [n, H.ARENAS[n].quiet ?? null]));
 out.pool = Object.fromEntries(['socialV21', 'tacticalV21', 'signatureV2', 'tacticalPro'].map((n) => [n, H.LIGHTS[n].pool]));
 out.ball = {shared: new H.Court(H.STYLES.tacticalV21.court, {...H.LIGHTS.tacticalV21.pool, c: [0, 5.2]}).u.uBallP === H.BALL.BALL_AT};
+{ const c = new T.PerspectiveCamera(38, 9 / 16, 0.05, 200), f = new T.Frustum().setFromProjectionMatrix(c.projectionMatrix), h = (n) => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); }; let lost = 0, seen = 0, kept = 0;
+  for (let i = 0; i < 4000; i++) { const p = new T.Vector3((h(i) - 0.5) * 24, (h(i + 0.3) - 0.5) * 16, (h(i + 0.7) - 0.7) * 24), a = f.intersectsSphere(new T.Sphere(p, 0.2)), b = H.inPicture(p, c, 0.35); seen += a; kept += b; lost += a && !b; }
+  out.cull = {lost, seen, kept, behind: H.inPicture(new T.Vector3(0, 0, 3), c, 0.35)}; }
 fs.writeFileSync(`${dir}/out.json`, JSON.stringify(out));
 """
 
@@ -54,6 +57,9 @@ class Hall(unittest.TestCase):
     def test_light_pool_follows_the_play_only_in_the_new_looks(self):
         p = self.o['pool']; self.assertGreater(p['tacticalV21']['follow'], 0.5); self.assertGreater(p['socialV21']['follow'], 0.5); self.assertNotIn('follow', p['signatureV2']); self.assertNotIn('follow', p['tacticalPro'])
         self.assertGreaterEqual(p['tacticalV21']['min'], 0.33)              # empty floor falls off, it does not disappear
+
+    def test_hair_of_heads_out_of_the_picture_is_not_drawn_and_no_visible_head_loses_it(self):
+        c = self.o['cull']; self.assertFalse(c['behind']); self.assertEqual(c['lost'], 0); self.assertGreater(c['seen'], 200); self.assertLess(c['kept'], 1.6 * c['seen'])
 
     def test_floor_and_skin_read_the_same_ball(self):
         self.assertTrue(self.o['ball']['shared'])
