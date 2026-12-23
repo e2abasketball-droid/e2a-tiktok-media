@@ -195,6 +195,7 @@ All from the real engine (tier `PRODUCTION`, `engine_shots.py`), in `docs/graphi
 - `03_finishes.jpg`: production player, `stylised`, `semi`, `realistic`; tactical distance and close
 - `04_kits_grey_deuteranopia.jpg`: white, navy, black, gold, lab from the front and the back; as seen, in greyscale, simulated deuteranopia
 - `05_details.jpg`: shoe, sole, headband, thigh high, waist, arm holes, neck
+- `06_phone_360px.jpg`: tactical camera at 360 px width, and the same pixels enlarged four times
 
 ## Known limits
 - Heads are made for a height of 60 to 250 px. Closer than that the hair volumes show facets at their edge and light tones have no real pores.
