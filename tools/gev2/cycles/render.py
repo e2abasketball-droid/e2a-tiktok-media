@@ -74,7 +74,7 @@ if __name__ == '__main__':
     from a4pose import AN  # noqa: F401
     from PIL import Image
     from exr import read_exr
-    from grading import finish
+    from grading import CRISP, finish
     look = {k: float(v) for k, v in (x.split('=') for x in a.set)}
     sc = Scene(a.folder, blur=not a.no_blur, look=look, lens=not a.no_lens)
     S = sc.S
@@ -105,14 +105,14 @@ if __name__ == '__main__':
             t4, c4 = time.time(), time.process_time()
         E = read_exr(exr, ('Combined.R', 'Combined.G', 'Combined.B', 'Depth.Z', 'Object Index.X'))
         ch = lambda n: next(v for k, v in E.items() if k.endswith(n))
-        C, Z = np.stack([ch(f'Combined.{c}') for c in 'RGB'], -1), ch('Depth.Z')
+        C, Z, K = np.stack([ch(f'Combined.{c}') for c in 'RGB'], -1) * sc.look['gain'], ch('Depth.Z'), ch('Object Index.X')
         if a.over != 1:
             size = round(S['width'] * a.scale), round(S['height'] * a.scale)
             fit = lambda x, how: np.asarray(Image.fromarray(x.astype('float32')).resize(size, how))
             C, Z = np.stack([fit(np.minimum(C[..., k], 60), Image.BOX if a.over >= 2 else Image.HAMMING) for k in range(3)], -1), fit(Z, Image.NEAREST)
         if a.plate:
-            np.savez(os.path.splitext(out)[0] + '.npz', c=np.minimum(C, 60).astype(np.float16), z=np.minimum(Z, 60).astype(np.float16), k=np.rint(ch('Object Index.X')).astype(np.uint8))
-        img = finish(C, S['grade'], S['light'].get('haze'), Z, f['frame'])
+            np.savez(os.path.splitext(out)[0] + '.npz', c=np.minimum(C, 60).astype(np.float16), z=np.minimum(Z, 60).astype(np.float16), k=np.rint(K).astype(np.uint8))
+        img = finish(C, S['grade'], S['light'].get('haze'), Z, f['frame'], CRISP)
         im = Image.fromarray((img * 255 + 0.5).astype('uint8'))
         if a.crop:
             w, h = im.size

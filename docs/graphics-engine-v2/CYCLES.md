@@ -7,7 +7,7 @@ Status: bounded experiment, opt-in, nothing in the production path uses it. The 
 ## 1. Commands
 ```bash
 # 1. the world of the spec as data: 1-2 s, no WebGL, no render lock
-node tools/gev2/cycles/export.mjs tools/gev2/cycles/shots/iso.json /tmp/x --frames 5 --shutter 0.12          # still: 1/200 s
+node tools/gev2/cycles/export.mjs tools/gev2/cycles/shots/iso.json /tmp/x --frames 5 --shutter 0.04          # still: 1/600 s
 node tools/gev2/cycles/export.mjs tools/gev2/cycles/shots/iso.json /tmp/x --frames 0-35 --shutter 0.5        # clip: 180 degree shutter
 # 2. picture (takes the render lock by itself, one frame at a time; the scene is built before)
 /opt/venv-bpy/bin/python tools/gev2/cycles/render.py /tmp/x still.jpg --samples 16 --time log.json

@@ -2,10 +2,11 @@
 tactical point, hero second, cover in motion): the camera moves a little through the frozen picture, with true parallax from the depth of every pixel.
 
   render.py /tmp/x still.jpg --plate                                        writes still.npz (linear picture, depth, player index)
-  hold.py /tmp/x still.npz hold.mp4 [--seconds 1.5] [--fps 24] [--dolly 0.35] [--slide 0.05]      metres; numpy only, no render lock
+  hold.py /tmp/x still.npz hold.mp4 [--seconds 1.5] [--fps 24] [--dolly 0.28] [--slide 0.03]      metres; numpy only, no render lock
+      --start gl.jpg --mix 0.25        dissolve from the last three.js frame of the moving play before the camera leaves (the two pictures match to a pixel)
 
 Every player and the ball is a layer of its own over a filled background, so silhouettes stay clean. Keep the move small: what a player hid is
-not in the picture, the fill behind him is soft (2-20 px become visible at these defaults).
+not in the picture, the fill behind him is soft (up to 15 px of it become visible at these defaults).
 """
 import argparse
 import json
@@ -17,7 +18,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from grading import _blur, _down, _up, finish  # noqa: E402
+from grading import CRISP, _blur, _down, _up, finish  # noqa: E402
 
 F = np.float32
 
@@ -42,6 +43,16 @@ def fill(C, m, levels=7):
     return q
 
 
+def relief(Z, m, levels=5):
+    """depth of one body without its fine steps (an arm in front of the chest): the body turns as one soft relief and nothing tears"""
+    base = float(np.median(Z[m > 0]))
+    P = np.stack([(Z - base) * m, m], -1).astype(F)
+    while levels and min(P.shape[:2]) > 4:
+        P, levels = _down(_blur(P)), levels - 1
+    P = _blur(P)
+    return base + _up(P[..., :1] / np.maximum(P[..., 1:], 0.05), Z.shape)[..., 0]
+
+
 def warp(Z, u, v, f, d, s, c, rounds=4):
     """pixel of the still that a camera moved by d forward and s to the right sees at (u, v); Z is smooth inside a layer, so the fixed point converges"""
     h, w = Z.shape
@@ -63,6 +74,7 @@ class Plate:
         """C (h, w, 3) linear, Z (h, w) depth in metres, K index of the body at the same size or larger"""
         from PIL import Image
         h, w = self.shape = Z.shape
+        self.still = C, Z
         self.f, self.c = h / 2 / math.tan(math.radians(fov) / 2), ((w - 1) / 2, (h - 1) / 2)
         fit = lambda m: np.clip(np.asarray(Image.fromarray(m.astype(F)).resize((w, h), Image.HAMMING if K.shape != Z.shape else Image.NEAREST), F), 0, 1)
         A = {k: fit(K == k) for k in np.unique(K) if k}
@@ -72,21 +84,25 @@ class Plate:
         self.layers = []
         for k, a in A.items():
             y, x = np.nonzero(a > 0.02)
-            r = 40                                                                          # room for the move
+            r = h // 14                                                                     # room for the move
             b = max(y.min() - r, 0), min(y.max() + r, h), max(x.min() - r, 0), min(x.max() + r, w)
             q = slice(b[0], b[1]), slice(b[2], b[3])
             solid = (box(a[q], 1, np.minimum) > 0.9).astype(F)
             if solid.sum() < 40:
                 continue
-            if K.shape == Z.shape:
-                a = _blur(a[..., None])[..., 0]                                       # a soft edge of one pixel
-            self.layers.append((float(np.median(Z[q][solid > 0])), q, fill(C[q], solid, 5), fill(Z[q][..., None], solid, 5)[..., 0], a[q][..., None].copy()))
+            soft = a[q][..., None]
+            for _ in range(3):
+                soft = _blur(soft)
+            soft = np.clip((soft - 0.5) * 1.8 + 0.5, 0, 1)                                  # one index per pixel is a staircase: round it off to a soft edge
+            self.layers.append((float(np.median(Z[q][solid > 0])), q, fill(C[q], solid, 5), relief(Z[q], solid), soft))
         self.layers.sort(key=lambda e: -e[0])
         y, x = np.mgrid[0:h, 0:w].astype(F)
         self.u, self.v = x - self.c[0], y - self.c[1]
 
     def __call__(self, d, s):
         """(picture, depth) after the camera went d metres forward and s metres to the right"""
+        if not (d or s):
+            return self.still
         x, y, z = warp(self.zb, self.u, self.v, self.f, d, s, self.c)
         C, Z = sample(self.back, x, y), z - d
         for _, q, c, zk, a in self.layers:
@@ -107,18 +123,26 @@ def move(t, dolly, slide):
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('folder'); p.add_argument('plate'); p.add_argument('out')
-    for k, v in (('--seconds', 1.5), ('--fps', 24), ('--dolly', 0.35), ('--slide', 0.05), ('--frame', 0)):
+    for k, v in (('--seconds', 1.5), ('--fps', 24), ('--dolly', 0.28), ('--slide', 0.03), ('--frame', 0)):
         p.add_argument(k, type=float, default=v)
+    p.add_argument('--start'); p.add_argument('--mix', type=float, default=0.25)
     a = p.parse_args()
     S = json.load(open(os.path.join(a.folder, 'scene.json')))
     with np.load(a.plate) as z:
         P = Plate(z['c'].astype(F), np.clip(z['z'].astype(F), 0.5, 60), z['k'], S['frames'][int(a.frame)]['cam']['fov'])
-    (h, w), n = P.shape, round(a.seconds * a.fps)
+    (h, w), n, m, first = P.shape, round(a.seconds * a.fps), 0, None
+    if a.start:
+        from PIL import Image
+        first, m = np.asarray(Image.open(a.start).convert('RGB').resize((w, h), Image.LANCZOS), F) / 255, round(a.mix * a.fps)
     enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(a.fps), '-i', '-', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-threads', '2',
                             '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', a.out], stdin=subprocess.PIPE)
     for i in range(n):
-        C, Z = P(*move(i / max(n - 1, 1), a.dolly, a.slide))
-        enc.stdin.write((finish(C, S['grade'], S['light'].get('haze'), Z, i) * 255 + 0.5).astype('uint8').tobytes())
+        C, Z = P(*move(max(0, i - m) / max(n - 1 - m, 1), a.dolly, a.slide))
+        out = finish(C, S['grade'], S['light'].get('haze'), Z, i, CRISP)
+        if i < m:
+            k = i / m
+            out = first * (1 - k * k * (3 - 2 * k)) + out * (k * k * (3 - 2 * k))
+        enc.stdin.write((out * 255 + 0.5).astype('uint8').tobytes())
     enc.stdin.close()
     if enc.wait():
         raise SystemExit('ffmpeg failed')

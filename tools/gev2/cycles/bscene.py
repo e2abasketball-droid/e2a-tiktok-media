@@ -22,9 +22,10 @@ from cspace import camera_matrix, floor_region, from3, lens_mm, lin, linear_to_s
 TEX = os.path.join(PUB, 'gev2/athletes/tex')
 F = np.float32
 #: quality of the light transport and the few looks that three.js cannot give; every value can be overridden with --set key=value
-LOOK = {'lens': 0.36,          # share of the spec aperture that the physical lens uses (three.js keeps `range` metres sharp, a lens does not)
+LOOK = {'lens': 0.42,          # share of the spec aperture that the physical lens uses at 5 m (three.js keeps `range` metres sharp, a lens does not)
         'key_radius': 0.75,    # radius of the key lights in metres (soft shadow edge that starts hard at the shoe)
-        'key': 1.0, 'rim': 1.0, 'env': 1.0, 'fill': 0.4, 'skin_sss': 0.5, 'skin_rough': 0.95, 'sweat': 0.08, 'varnish': 1.0, 'varnish_rough': 0.085, 'floor_rough': 0.85, 'crowd': 1.0, 'led': 1.0}
+        'gain': 1.1,           # all lights together: same mean brightness as three.js (compare.py light)
+        'key': 1.0, 'rim': 1.0, 'env': 1.0, 'fill': 0.4, 'skin_sss': 0.5, 'skin_rough': 0.95, 'sweat': 0.08, 'varnish': 1.0, 'varnish_ior': 1.9, 'varnish_rough': 0.06, 'floor_rough': 0.85, 'crowd': 1.0, 'led': 1.0}
 
 
 # ------------------------------------------------------------------------------------------------ meshes and node helpers
@@ -157,7 +158,7 @@ def athlete_material(part, body, folder, look):
     nmap = {'E2A_skin': 'skin_normal.jpg', 'E2A_jersey': 'jersey_normal.jpg', 'E2A_shorts': 'shorts_normal.jpg', 'E2A_shoe': 'shoe_normal.jpg', 'E2A_hair': 'curl_normal.jpg', 'E2A_sock': 'rib_normal.jpg', 'E2A_trim': 'rib_normal.jpg', 'E2A_trim_waist': 'rib_normal.jpg', 'E2A_accessory': 'rib_normal.jpg'}.get(n)
     if nmap:
         nm = m.node('NormalMap')
-        nm.inputs[0].default_value = {'E2A_skin': 1.0, 'E2A_jersey': 1.15, 'E2A_shorts': 1.15}.get(n, 0.7)
+        nm.inputs[0].default_value = {'E2A_skin': 1.25, 'E2A_jersey': 1.7, 'E2A_shorts': 1.6}.get(n, 0.7)          # soft light needs more relief than the hard key of three.js
         m.link(m.tex(T(nmap), True).outputs[0], nm.inputs[1])
         m.link(nm.outputs[0], 'Normal')
     if n == 'E2A_skin':
@@ -259,9 +260,9 @@ def ball_object(coll):
     seam = 1 - x * x * (3 - 2 * x)
     r = np.random.RandomState(7)
     lo = np.asarray(court_maps.Image.fromarray((r.rand(24, 48) * 255).astype('uint8')).resize((W, H), 3), F) / 255
-    C = lin('#C65A1E') * (0.88 + 0.22 * lo)[..., None]
+    C = lin('#C0521A') * (0.88 + 0.22 * lo)[..., None]
     C = C + (np.array([0.012, 0.010, 0.010]) - C) * seam[..., None]
-    m = Mat('ball', rough=0.55)
+    m = Mat('ball', rough=0.6, spec=0.3)
     m.link(m.tex(array_image('ball', C)).outputs[0], 'Base Color')
     h = m.tex(array_image('ballseam', seam)).outputs[0]
     vor = m.node('TexVoronoi', feature='F1')
@@ -273,7 +274,7 @@ def ball_object(coll):
     bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = 0.55, 0.0012
     m.link(m.math('SUBTRACT', m.math('MULTIPLY', peb, 0.5), h), bp.inputs['Height'])
     m.link(bp.outputs[0], 'Normal')
-    m.set('Coat Weight', 0.08).set('Coat Roughness', 0.4)
+    m.set('Coat Weight', 0.04).set('Coat Roughness', 0.4)
     uv = np.stack([u, 1 - v], -1).reshape(-1, 2)
     o = mesh_object('ball', V, T, m.m, uv[T.ravel()], coll=coll)
     o.rotation_mode = 'QUATERNION'
@@ -496,7 +497,7 @@ class Scene:
         bump.inputs['Strength'].default_value, bump.inputs['Distance'].default_value = 0.5, 0.001
         m.link(m.math('ADD', srf.outputs[1], m.math('MULTIPLY', n1.outputs[0], 1.6)), bump.inputs['Height'])   # boards never lie perfectly flat: the mirror breaks a little
         m.link(bump.outputs[0], 'Normal')
-        m.set('Coat Weight', self.look['varnish']).set('Coat Roughness', self.look['varnish_rough']).set('Coat IOR', 1.6)
+        m.set('Coat Weight', self.look['varnish']).set('Coat Roughness', self.look['varnish_rough']).set('Coat IOR', self.look['varnish_ior'])
         if light is not None:
             e = m.tex(array_image('court.light', light), uv=near, ext='CLIP')
             self.floor_nodes['light'] = e
@@ -537,6 +538,7 @@ class Scene:
                 keep = None
             vp = from3(v)
             P = (np.einsum('nij,vj->nvi', M[:, :3, :3], vp) + M[:, None, :3, 3]).reshape(-1, 3)
+            P[:, 1] += (k % 8) * 2e-4                                                       # bars of the glass board overlap in one plane: a path tracer would paint that black
             Tk = (t[None] + np.arange(len(M))[:, None, None] * len(v)).reshape(-1, 3)
             if e['key'] in ('crowd', 'seat'):
                 if 'part' in e:
@@ -597,7 +599,7 @@ class Scene:
         sub = f['sub']
         c, W = self.cd, self.S['width'] / self.S['height']
         c.lens = lens_mm(f['cam']['fov'])
-        a = (f.get('focus') or {}).get('aperture', 0) * self.look['lens']
+        a = (f.get('focus') or {}).get('aperture', 0) * self.look['lens'] * f['focus']['dist'] / 5 if f.get('focus') else 0   # the blur of the stands does not depend on the distance of the subject
         c.dof.use_dof = bool(a) and self.lens
         if c.dof.use_dof:
             c.dof.focus_distance, c.dof.aperture_fstop = f['focus']['dist'], c.lens / 1000 / a

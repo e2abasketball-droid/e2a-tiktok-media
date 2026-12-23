@@ -1,6 +1,6 @@
 // E2A Graphics Engine V2 / Cycles: Gev2Spec -> folder with everything Blender needs (scene.json, arena.bin, painted canvases).
 //   node tools/gev2/cycles/export.mjs <spec.json> <out dir> [--frames 0 | 0-35 | 0,12,24] [--shutter 0.5]        1-2 s, no WebGL
-// --shutter: share of the frame time; 0.5 = film look for clips, 0.12 at 24 fps = 1/200 s for a still
+// --shutter: share of the frame time; 0.5 = film look for clips, 0.04 at 24 fps = 1/600 s for a still
 // "play" in the spec may be the id of a play in template/tactical/plays. Animations: $GEV2_ANIM (/tmp/gev2/anim), then public/gev2/anim.
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';

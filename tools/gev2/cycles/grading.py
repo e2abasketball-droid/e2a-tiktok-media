@@ -6,6 +6,7 @@ import numpy as np
 from cspace import lin, linear_to_srgb
 
 F = np.float32
+CRISP = 0.6          # the denoiser is softer than a rasteriser: path-traced pictures get this instead of the 0.25 of the grade
 
 
 def _down(c):
