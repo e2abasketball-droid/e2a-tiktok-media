@@ -121,7 +121,7 @@ class Film(unittest.TestCase):
         lab = P[M.LAB] = copy.copy(P[M.LAB])
         lab.J = {w: {k: v.copy() for k, v in J.items()} for w, J in lab.J.items()}
         a = lab.i(lab.marks['shot.release'])
-        for k in ('toeL', 'toeR', 'heelL', 'heelR'):
+        for k in lab.J['O1']:                                       # the whole man 20 cm higher: the jump is the rise of the body, not of the feet
             lab.J['O1'][k][a - 10:a + 14, 2] += 0.2
         fig = lambda S: int(re.search(r'\d+', next(q for q in S if q['name'] == 'drive')['figure'])[0])  # noqa: E731
         self.assertAlmostEqual(fig(M.plan(P)) - fig(self.S), 20, delta=1)

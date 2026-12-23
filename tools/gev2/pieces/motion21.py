@@ -42,7 +42,7 @@ BODIES = '/tmp/gev2/w5/anim'                                 # default folder of
 sys.path[:0] = [str(R / 'tools/gev2'), str(R / 'tools')]
 import numpy as np  # noqa: E402
 
-from anim import Anim  # noqa: E402
+from anim import Anim, Rig  # noqa: E402
 from gev2.ball.common import R as BALL  # noqa: E402   radius of the ball (m)
 from gev2.ball.common import hands  # noqa: E402
 from gev2.ball.states import expand  # noqa: E402
@@ -136,10 +136,9 @@ class Bodies:
         return x, d[x]
 
     def jump(self, who, a, b):
-        """metres between the floor and the LOWER foot at the highest moment, over what the same sole shows while it stands"""
-        J = self.J[who]
-        low = np.min([J[k + h][:, 2] for h in 'LR' for k in ('toe', 'heel')], axis=0)
-        return float(low[self.span(a, b)].max() - np.percentile(low[self.span(a - 1.0, a)], 10))
+        """metres the body rises: pelvis at its highest moment over the pelvis of the same man standing (the feet clear a few cm more, the knees bend)"""
+        p = self.A.players[who]
+        return float(self.J[who]['pelvis'][self.span(a, b), 2].max() - Rig.get(p.rig).head[0][2] * p.sc)
 
     def contact(self, p, q, a, b, near=0.02):
         """seconds in which the drawn bodies touch: skin to skin of trunk, upper arm and thigh (capsules) under `near` metres"""
