@@ -340,10 +340,12 @@ def s08(P):
 STYLES = (('signatureV2', 'Signature', 'El de diario: sirve para casi todos los reels', 1), ('cinematic3d', 'Cinematic', 'Ganchos, portadas y finales de jugada', 1), ('tacticalPro', 'Tactical Pro', 'Explicar una jugada con gráficos', 1),
           ('hybridBroadcast', 'Hybrid Broadcast', 'Situaciones de partido, con marcador', 0), ('darkElite', 'Dark Elite', 'Perfil de un jugador y scouting', 0), ('whiteLab', 'White Lab', 'Técnica paso a paso', 0),
           ('nightGlass', 'Night Glass', 'Espacios y datos', 0), ('goldenHour', 'Golden Hour', 'Cierres e historias: no para explicar', 0),
-          ('signature', 'Signature 2.0', 'Primera versión del de diario', 0), ('cinematic', 'Theatre', 'Primera versión del de cine', 0), ('tacticalStudio', 'Tactical Studio', 'Primera versión del de explicar', 0))
+          ('signature', 'Signature 2.0', 'Primera versión del de diario', 0), ('cinematic', 'Theatre', 'Primera versión del de cine', 0), ('tacticalStudio', 'Tactical Studio', 'Primera versión del de explicar', 0),
+          ('socialV21', 'Social V2.1', 'Reels con caras legibles', 0), ('tacticalV21', 'Tactical V2.1', 'Explicar con la sala visible', 0))
 LIGHTS = (('signatureV2', 'Signature', 'La de casa: equilibrada', 1), ('cinematic3d', 'Cinematic', 'Un foco fuerte, sombras largas', 1), ('tacticalPro', 'Tactical Pro', 'Pareja, sombras cortas', 1), ('arenaBroadcast', 'Televisión', 'La más clara', 0), ('eliteCool', 'Élite', 'Blanco neutro, grada oscura', 0),
           ('theatre', 'Teatro', 'Cálida, grada a oscuras', 0), ('goldenHour', 'Hora dorada', 'Todo naranja: para cierres', 0), ('daylight', 'Luz de día', 'Sombras que cruzan la pista', 0), ('studioSoft', 'Estudio', 'Suave, poco carácter', 0), ('noirRim', 'Contraluz', 'Siluetas: solo un gancho', 0),
-          ('corporate', 'Corporativa', 'Suave, para presentaciones', 0), ('fourPoint', 'Cuatro focos', 'Pabellón pequeño', 0), ('whiteLab', 'Laboratorio', 'Para el suelo blanco', 0), ('signature', 'Signature 1', 'Primera versión', 0))
+          ('corporate', 'Corporativa', 'Suave, para presentaciones', 0), ('fourPoint', 'Cuatro focos', 'Pabellón pequeño', 0), ('whiteLab', 'Laboratorio', 'Para el suelo blanco', 0), ('signature', 'Signature 1', 'Primera versión', 0),
+          ('socialV21', 'Social V2.1', 'Reels con caras legibles', 0), ('tacticalV21', 'Tactical V2.1', 'Explicar con la sala visible', 0))
 LIMIT = {'O': 18, 'X': 18, 'ball': 25}      # legibility.py, LIMITS: our own working values for a phone
 
 

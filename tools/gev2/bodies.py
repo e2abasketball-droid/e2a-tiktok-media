@@ -2,11 +2,12 @@
 """E2A Graphics Engine V2: from a play to the final bodies and ball, in one command.
 
   python3 tools/gev2/bodies.py gev2-spain gev2-hammer            ids of template/tactical/plays (or paths of play files)
-  python3 tools/gev2/bodies.py --all                             the five GEV2 scenarios and the five plays of the benchmark
+  python3 tools/gev2/bodies.py --all                             the ten GEV2 scenarios and the five plays of the benchmark (the lab play of the ball: ball/lab.py play)
   options: --out DIR (default $GEV2_ANIM or /tmp/gev2/anim)  --jobs 3  --keep-v33 (reuse an existing V3.3 bake)
 
 play JSON -> V3.3 bake (whole-body shots and layups, hand intentions) -> M2 bodies (captured motion, planted feet) -> physical ball
-fitted to the hands -> life in wrists, fingers and shoulders -> hands and shoes out of other bodies -> hand shapes -> hands out of the own clothes -> judges. Writes <id>.v33.anim.json, <id>.m2.anim.json, <id>.anim.json (final, the one to render) and
+fitted to the hands -> one-hand shot with a guide hand -> life in wrists, fingers and shoulders -> hands and shoes out of other bodies -> hand shapes -> hands out of the own clothes
+-> cloth that swings (last: Anim.save drops its key) -> judges. Writes <id>.v33.anim.json, <id>.m2.anim.json, <id>.anim.json (final, the one to render) and
 <id>.bodies.json (figures of the slide detector and the ball validator for all three stages, basketball judge of the final one). Exit code
 1 = a stage failed or the final file has ball errors. The judges find errors, they do not approve a video.
 """
@@ -21,7 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 PLAYS = os.path.join(REPO, 'template', 'tactical', 'plays')
-SCENARIOS = ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation']
+SCENARIOS = ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation', 'gev2-spain-dunk', 'gev2-under', 'gev2-spain-dunk-b', 'gev2-rotation-b', 'gev2-iso-b']
 CLASSIC = ['spain-a-roll-ss', 'hammer-a-skip-ss', 'zo-main', 'e2al9-iso', 'lab-lm-right-v4']
 BAKE = 'scripts/gev2-bake-v33.mts'
 
@@ -87,6 +88,7 @@ def one(ref, a):
         with open(play) as f:
             if any(e.get('dunk') and e.get('hands') == 2 for e in json.load(f)['ball']):      # a two-hand dunk replaces the solved layup
                 run([sys.executable, 'tools/gev2/motion/dunk.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.dunk.report.json')])
+        run([sys.executable, 'tools/gev2/motion/shotform.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.shot.report.json')])      # one shooting hand, a guide hand
         run([sys.executable, 'tools/gev2/motion/life.py', '--play', play, '--anim', o('.anim.json')])
         run([sys.executable, 'tools/gev2/motion/contacts.py', '--play', play, '--anim', o('.anim.json'), '--report', o('.contacts.report.json')])
         run([sys.executable, 'tools/gev2/motion/handpose.py', '--play', play, '--anim', o('.anim.json')])

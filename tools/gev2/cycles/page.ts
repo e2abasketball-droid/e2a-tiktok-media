@@ -13,7 +13,7 @@ import {jerseyTexture, kitOf, shortsTexture} from '../../../template/src/gev2/ki
 import {lightOf} from '../../../template/src/gev2/lights';
 import {GRADES, TIERS} from '../../../template/src/gev2/post';
 import {styleOf} from '../../../template/src/gev2/styles';
-import {applyCam, camAt, defaultNum, housed, houseAt, timeAt, World} from '../../../template/src/gev2/World';
+import {applyCam, camAt, clockAt, defaultNum, housed, houseAt, timeAt, World} from '../../../template/src/gev2/World';
 import type {Gev2Spec, V3} from '../../../template/src/gev2/World';
 
 const post = (name: string, body: BodyInit) => fetch(`/out/${name}`, {method: 'POST', body});
@@ -92,7 +92,7 @@ const main = async () => {
   const arena = new Arena(ac, {crowdLight: light.crowd, crowdRim: light.crowdRim, beams: 0, beamColor: '#FFFFFF', density: style.crowd ?? 1, focus: pool.c});
   arena.setNet(first.t, first.ball, ev);
   arena.update({t: first.t, clip: first.clip + (spec.boards ?? 0), cam: new THREE.Vector3(first.cam.pos[0], first.cam.pos[2], -first.cam.pos[1]), make: mk});
-  arena.setClock(spec.shotClock !== undefined ? String(Math.max(0, Math.ceil(spec.shotClock - first.t))) : '24');
+  arena.setClock(clockAt(spec.shotClock ?? (spec.play as any)?.gev2?.shotClock ?? (spec.play as any)?.shotClock, first.t, mk));
   const net = (arena as any).net as THREE.Object3D; // the cords are built in Blender from the knots of every frame
   net.removeFromParent();
   const meshes = await dumpArena(arena.group);
