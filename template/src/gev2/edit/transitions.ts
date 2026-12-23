@@ -118,10 +118,10 @@ export const TRANSITIONS: Record<string, Transition> = {
       float s = exp(pow(c01((p - 0.22) / 0.78), 2.1) * 4.6), h = u0.w; vec2 size = vec2(h * u0.z / asp, h), c0 = 0.5 + (u0.xy - 0.5) * size;
       vec2 t = u0.xy + (u - mix(c0, vec2(0.5), smoothstep(0.3, 1.0, p))) / size / s; vec3 m = t.x > 0.0 && t.x < 1.0 && t.y > 0.0 && t.y < 1.0 ? texture2D(T, t).rgb : vec3(0.0);
       float rise = smoothstep(0.0, 0.02, eo(p / 0.24) * 1.04 - t.y); vec3 c = a(u) * (1.0 - 0.62 * smoothstep(0.0, 0.25, p));
-      c = mix(c, goldL, smoothstep(0.35, 0.65, m.g) * rise);
+      c = mix(c, goldL, smoothstep(0.35, 0.65, m.g) * rise * (1.0 - smoothstep(0.38, 0.60, p)));   // the outline is a line, never a wall
       return mix(c, b((u - 0.5) * (1.0 + 0.10 * (1.0 - eo(p))) + 0.5), smoothstep(0.4, 0.6, m.r) * rise);
     }`},
-  typeWipe: {frames: 14, shutter: 10, why: 'a headline turns the page (args.text, one or two words)', set: (c, a) => { const t = c.text(String(a.text ?? 'READ').toUpperCase()); return {T: t.tex, u0: [t.asp, a.width ?? 0.84, 0, 0]}; }, glsl: /* glsl */ `
+  typeWipe: {frames: 14, shutter: 10, open: 0.34, why: 'a headline turns the page (args.text, one or two words)', set: (c, a) => { const t = c.text(String(a.text ?? 'READ').toUpperCase()); return {T: t.tex, u0: [t.asp, a.width ?? 0.84, 0, 0]}; }, glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
       float w = u0.y, h = w * asp / u0.x; if (h > 0.24) { w *= 0.24 / h; h = 0.24; }
       float e = mix(-h - 0.03, 1.02, p + 0.105 * sin(2.0 * PI * p)), d = u.y - e;       // slow in the middle, where it is read
@@ -140,10 +140,10 @@ export const TRANSITIONS: Record<string, Transition> = {
     }`},
   woodGrain: {frames: 14, shutter: 1, why: 'time passes on the same floor: board by board (practice, next possession, before and after)', set: (c) => ({N: c.wood()}), glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
-      vec2 q = vec2(u.x * 0.62 + 0.13, u.y / asp * 0.31); vec3 n = texture2D(N, q).rgb; float board = floor(u.x * 15.0), row = floor(u.y / asp * 1.5 + h1(board) * 1.7);
-      float th = 0.06 + 0.88 * (0.52 * h1(board * 3.1 + row * 17.3 + 2.0) + 0.24 * (n.g * 1.4 - 0.2) + 0.24 * (1.0 - u.y)), d = p * 1.12 - 0.05 - th, k = smoothstep(-0.03, 0.03, d);
-      float seam = smoothstep(0.012, 0.0, abs(fract(u.x * 15.0) - 0.5) - 0.488);
-      vec3 c = mix(a(u), b(u), k); c += goldL * 0.85 * exp(-d * d / 0.0011) * (0.35 + 0.65 * n.g); return c * (1.0 - 0.35 * (1.0 - seam) * exp(-d * d / 0.02));
+      vec2 q = vec2(u.x * 0.62 + 0.13, u.y / asp * 0.31); vec3 n = texture2D(N, q).rgb; float board = floor(u.x * 11.0), row = floor(u.y / asp * 1.1 + h1(board) * 1.7);
+      float th = 0.05 + 0.90 * (0.36 * h1(board * 3.1 + row * 17.3 + 2.0) + 0.06 * (n.g * 1.4 - 0.2) + 0.58 * u.y), d = p * 1.12 - 0.05 - th, k = smoothstep(-0.012, 0.012, d);   // laid from the near side of the floor to the far one
+      float seam = smoothstep(0.012, 0.0, abs(fract(u.x * 11.0) - 0.5) - 0.488);
+      vec3 c = mix(a(u), b(u), k); c += goldL * 0.55 * exp(-d * d / 0.0007) * (0.55 + 0.45 * n.g); return c * (1.0 - 0.35 * (1.0 - seam) * exp(-d * d / 0.02));
     }`},
   perspective: {frames: 10, shutter: 18, why: 'cut on action: the camera jumps to the other side while the same movement goes on (dir)', set: (c, a) => ({u0: [...point(c.a, a.at ?? 'ball'), a.dir ?? 1, 0], u1: [...point(c.b, a.to ?? 'ball'), 0, 0]}), glsl: /* glsl */ `
     vec2 turn(vec2 u, vec2 c, float g, float z){ vec2 q = wide(u - c) / z; float d = 1.25, x = q.x * d / max(0.22, d * cos(g) - q.x * sin(g)), s = (d + x * sin(g)) / d; return c + vec2(x, q.y * s) * vec2(1.0, asp); }
