@@ -108,7 +108,7 @@ def ctrap():
     p.move('O5', r3(t + 0.15), [(2.85, 2.4)], 'jog', tag='short corner')
     p.move('O2', r3(t + 0.3), [(5.5, 7.75)], 'jog', tag='lift')
     tr = dict(Z('R_CORNER_TRAP'))
-    tr['X3'] = (3.4, 2.05)                     # fronts the post (between the corner and O5)
+    tr['X3'] = (3.4, 1.9)                      # fronts the post (between the corner and O5); gev2 remake: 15 cm lower, off O5's body
     p.zone(t, {k: v for k, v in tr.items() if k != 'X3'}, catch=c, onball='X5', kinds={'X4': 'run'}, only={'X1', 'X2', 'X4', 'X5'})
     p.move('X3', r3(t + 0.12), [(3.6, 3.25), tr['X3']], 'run', vmax=3.8, tag='front the post')       # around the post, not through him
     p.mark('trap', r3(max(p.m['X4'].t, p.m['X5'].t)))
@@ -346,7 +346,9 @@ def reb(mode):
         p.move('O5', r3(rel + 0.3), [(-2.1, 1.7)], 'jog', tag='crash')
     p.move('O4', r3(rel + 0.3), [(4.6, 1.9)], 'jog', tag='crash')
     p.move('O3', r3(rel + 0.4), [(-4.3, 4.6)], 'jog', tag='crash')
-    p.move('O2', r3(rel + 0.4), [(3.6, 5.2)], 'jog', tag='crash')
+    # gev2 remake (23 Dec): in the no-box-out version X4 stays at (3.3, 5.75); O2 stopped 0.63 m from him and the new
+    # bodies went through each other (65 frames). O2 crashes a step deeper, beside X4, not into him.
+    p.move('O2', r3(rel + 0.4), [(3.6, 5.2) if good else (3.75, 4.6)], 'jog', tag='crash')
     if good:
         bo = r3(rel + 0.25)
         p.boxout('X5', 'O5', bo, r3(rim + 1.0))

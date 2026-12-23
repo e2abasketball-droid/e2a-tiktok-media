@@ -85,3 +85,8 @@ skipclate 4.82 · reb 10.53 · rebbad 9.02 (rebound jump at apex, kick-out; neve
   trapsoft CRASH compile.py:178 (StopIteration: O5 layup t0 4.884 outside its full_windows window). TRAVEL "pivot foot relanded 0.25–0.38 m" on waiting receivers in 7 plays.
   Overlapping bodies: ctrap 13 fr, rebbad 65 fr. rebbad: O1 second shot enters at 27° (HOOP) + ball 7.7 cm into O1 arm; ctrap: ball 15 cm into X4 head on the picked-off lob.
   Reported to the E2AL-001 bridge thread. Fix in the engine (shared) or in the 013 plays without changing the teaching.
+- 24 Dec 00:05Z: engine fix compile.py (layup window) on claude/e2al013-gev2-engine-179807002631862 9ec2df86, absorbed by the bridge (76rupw dd456010).
+  Plays (space only, times/marks identical, so the edit is unchanged): rebbad O2 crashes to (3.75, 4.6) beside X4 instead of into him
+  (overlap 65 → 0 fr); ctrap X3 fronts the post at (3.4, 1.9) (13 → 3 fr, trap contact). validate 150/150, rules 79/79, 3-s PASS.
+  props patched with the two plays (same as _gen output). Still open: TRAVEL of waiting holders (002 thread fixes M2), rebbad O1 second
+  shot entry 27°, trapsoft O5 layup apex 3.09 m.
