@@ -5,7 +5,7 @@ steps is not longer than that of a runner. Works on the contact flags before the
 import numpy as np
 
 from engine import IX, Foot, fk, leg_ik, runs
-from mx import gauss, qconj, qmul, qrot, rotvec, smooth01
+from mx import gauss, qconj, qmul, qrot, rotvec, smooth01, yaw_of
 
 WALK = 1.8                   # m/s: slower than this he walks
 BOTH, SWING = 4, 11          # frames in which both feet are down in a walk; the shortest step
@@ -66,8 +66,9 @@ def swing_of(sup, i, a, b):
     return e, s
 
 
-def bridges(sup, feet, a, b, room):
-    """[[(foot, from, to, on)]]: the small changes of the two swings around the gap [a, b) that leave at most `room` frames without a foot (0 = BOTH frames with both)"""
+def bridges(sup, feet, a, b, room, left=None):
+    """[[(foot, from, to, on)]]: the small changes of the two swings around the gap [a, b) that leave at most `room` frames without a foot (0 = BOTH frames with both;
+    not in a step across the other foot: the shins would meet). left (n, 2): to the left of the pelvis"""
     n = len(sup)
     E, S = zip(*(swing_of(sup, i, a, b) for i in (0, 1)))
     way = [np.linalg.norm(feet[S[i], i, :2] - feet[E[i] - 1, i, :2]) if E[i] > 0 and S[i] < n else 9.0 for i in (0, 1)]
@@ -75,14 +76,16 @@ def bridges(sup, feet, a, b, room):
     j = int(np.argmax(E))                                                  # the foot he stood on last
     k = 1 - j
     lap = BOTH if room == 0 else -room
+    if room == 0 and left is not None and E[j] > 0 and S[k] < n and (feet[E[j] - 1, j, :2] - feet[S[k], k, :2]) @ left[a] * (1 if j == 0 else -1) < -0.03:
+        lap = 0
     if S[k] <= S[j]:                                                       # a step: the front foot comes down earlier, the back foot leaves later, or one of the two
         t1 = int(np.clip(round(0.5 * (a + b) - 0.5 * lap), min(E[k] + SWING, b), b))
         t2 = int(np.clip(t1 + lap, a, max(a, S[j] - SWING)))
         out.append([(k, t1, S[k], True), (j, E[j], t2, True)])
-        if S[j] - SWING >= b + min(lap, 0):
-            out.append([(j, E[j], b + min(lap, 0), True)])
-        if E[k] + SWING <= a - min(lap, 0):
-            out.append([(k, a - min(lap, 0), S[k], True)])
+        if S[j] - SWING >= b + lap:
+            out.append([(j, E[j], b + lap, True)])
+        if E[k] + SWING <= a - lap:
+            out.append([(k, a - lap, S[k], True)])
         return out
     t = a - BOTH                                                           # a quick step inside a slow one: the slow foot is down before
     if t - E[k] >= SWING and S[k] - t <= 24:
@@ -111,6 +114,8 @@ def ground(rig, qc, hips, con, sc, speed, lock, soft, planned=()):
     for a, b in planned:
         free[max(0, a):max(0, b)] = True
     log, tried, low = [], set(), hips[:, 2] - SINK
+    y = yaw_of(qc[:, 0])
+    left = np.stack([-np.sin(y), np.cos(y)], 1)
     for it in range(ROUNDS):
         feet = lock(qc, hips, con)[2]
         sup = feet[:, :, 3] > 0.5
@@ -135,7 +140,7 @@ def ground(rig, qc, hips, con, sc, speed, lock, soft, planned=()):
                 log.append((round(a / 60, 2), round(b / 60, 2), round(v, 1), 'step', 'LR'[i], x, y))
             else:
                 plans = []
-                for plan in bridges(sup, feet, a, b, room):
+                for plan in bridges(sup, feet, a, b, room, left):
                     need = 0.0
                     for i, x, y, on in plan:
                         if on and y > x:

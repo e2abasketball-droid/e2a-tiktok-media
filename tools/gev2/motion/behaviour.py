@@ -21,7 +21,10 @@ closeouts   first = seconds from the release until he runs at the receiver, flig
 defence     per defender until the last shot: hips, trunk, share of the time with both hands more than 0.40 m under the shoulders (runs do not count), share of
             frames that come from somebody who dribbled, head to ball or man (degrees, the nearer one)
 waiting     per attacker without the ball who stands: way of the pelvis (m/s), knee (degrees), highest hand under its shoulder (m), steps per second
-alerts      what a coach would stop the video for: upright, low hands, back to the ball, late, slows down, ball clip, statue
+air         stretches of every man with no foot on the floor (more than 2 cm up): seconds (without the time he hangs on the ring), height of the lower foot, the longest
+            time that gravity allows for this height (1.15 x 2 sqrt(2h/g)), speed. floats = longer than that; hops = in the air below 1.8 m/s without a jump (under
+            0.10 m): who stands, dribbles on the spot or walks always has a foot on the floor
+alerts      what a coach would stop the video for: upright, low hands, back to the ball, late, slows down, ball clip, statue, floats, hops
 """
 import argparse
 import json
@@ -59,6 +62,28 @@ def planted(J, s, thr=0.035):
     z = np.minimum(J['heel' + s][:, 2], J['toe' + s][:, 2])
     v = np.linalg.norm(np.gradient(gauss(J['toe' + s], 1), axis=0), axis=1) * FPS
     return (z < thr) & (v < 0.8)
+
+
+AIR, SLACK, JUMP, WALK, HOP = 0.02, 1.15, 0.10, 1.8, 5     # m, share of the time of a free fall, m, m/s, frames
+
+
+def airs(J, hang=()):
+    """[dict] of every stretch in which the lower foot is off the floor. J = joints of one man; hang: [(from s, to s)] on the ring"""
+    lo = np.min([J[k + s][:, 2] for s in 'LR' for k in ('toe', 'heel')], axis=0)
+    lo = lo - np.percentile(lo, 8)
+    v = np.linalg.norm(np.gradient(gauss(J['pelvis'][:, :2], 4), axis=0), axis=1) * FPS
+    d = np.diff(np.concatenate([[0], (lo > AIR).astype(int), [0]]))
+    out = []
+    for a, b in zip(np.where(d == 1)[0], np.where(d == -1)[0]):
+        if b - a < 3:
+            continue
+        s = (b - a) / FPS - sum(max(0.0, min(b / FPS, y) - max(a / FPS, x)) for x, y in hang)
+        h = float(lo[a:b].max())
+        most = SLACK * 2 * np.sqrt(2 * h / 9.81)
+        speed = float(v[a:b].mean())
+        bad = 'floats' if s > most + 1 / FPS else 'hops' if speed < WALK and h < JUMP and b - a >= HOP else ''
+        out.append(dict(t=[round(a / FPS, 2), round(b / FPS, 2)], seconds=round(s, 2), height=round(h, 2), most=round(float(most), 2), speed=round(speed, 1), bad=bad))
+    return out
 
 
 def contact_at(A, a, b, c, n):
@@ -243,6 +268,11 @@ def judge(A, play):
     out['overlap_frames'] = int(sum(o['frames'] for o in out['overlap']))
     if any(p.get('guards') for p in play['players']):
         out.update(guards(A, play, J, H))
+    ring = [x for x in ((A.extra or {}).get('ball') or {}).get('events', []) if x['k'] == 'hang']
+    dunker = {e['player'] for e in play['ball'] if e.get('dunk')}
+    out['air'] = [dict(who=k, **x) for k in ids for x in airs(J[k], [(x['t'], x['t1']) for x in ring] if k in dunker else ())]
+    out['alerts'] = out.get('alerts', []) + [f'{x["bad"]}: {x["who"]} {x["t"][0]} to {x["t"][1]} s ({x["seconds"]} s in the air, {100 * x["height"]:.0f} cm up, gravity allows {x["most"]} s)' if x['bad'] == 'floats'
+                                             else f'hops: {x["who"]} {x["t"][0]} to {x["t"][1]} s at {x["speed"]} m/s' for x in out['air'] if x['bad']]
     return out
 
 
@@ -262,6 +292,7 @@ def main():
         for k in ('contests', 'finish', 'stance', 'screens', 'overlap', 'closeouts', 'helpers', 'defence', 'waiting'):
             for x in r.get(k, ()):
                 print('  %-9s' % k, ' '.join(f'{a}={b}' for a, b in x.items()))
+        print('  air       %d stretches without a foot on the floor, longest %.2f s' % (len(r['air']), max([x['seconds'] for x in r['air']] + [0])))
         for x in r.get('alerts', ()):
             print('  ALERT    ', x)
     if a.json:
