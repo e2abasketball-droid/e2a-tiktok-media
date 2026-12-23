@@ -67,7 +67,8 @@ mark, `"roll.start+0.2"`): the graphic moves with the play, slow motion included
 
 ## 3. How it is drawn
 - One brush (`beam`): dark bed, soft halo, thin core, hot centre. `WEIGHT` (1.3) is the one knob for all lines: at 1.0 the thinnest did not survive 360 px.
-- Halos are 11 strokes whose sum falls off smoothly (`falloff`): five strokes with fixed alpha left visible steps around every line on the dark key.
+- Halos are 26 strokes whose sum falls off smoothly (`falloff`), and the court shader takes the mean of the neighbours where they differ little (`SMOOTH` in `calm.ts`; edges of lines
+  stay sharp). Five strokes with fixed alpha left steps around every line, eleven still left thin contour lines on the dark key.
 - Areas (`wash`) are almost clear in the middle and bright along the edges. A flat gold area on navy looks brown.
 - Light floors (`court.proj.ink`): the same calls draw paint instead of light: no bed, no hot centre, air effects with normal blending.
 - Gold = attack and advantage, ice / white = defence, space, information, red = defensive error only.
@@ -83,7 +84,7 @@ Every effect says which floor keeps its light (`light` in the catalogue: the lan
 
 ## 5. Words
 `px` = cap height on screen for a 1080 px wide frame, never under 34 (default 48). Above a player with a thin stem, or on the floor turned to the camera. The place is the
-cheapest of a ring of candidates over seven moments of its life: never over a face or the ball, inside x 56-1024, y 250-1500 of 1080 x 1920, away from other words. If no
+cheapest of a ring of candidates over seven moments of its life: never over a face or the ball, rather not on the shirt of somebody else (it looks like his name), inside x 56-1024, y 250-1500 of 1080 x 1920, away from other words. If no
 place is free the browser prints `gev2 label "X": n overlaps ...` (look for it in the render log).
 
 ## 6. The director's rules (all tested)
@@ -113,8 +114,8 @@ place is free the browser prints `gev2 label "X": n overlaps ...` (look for it i
 
 ## 9. What the other parts need to know
 - `World.ts` creates `VfxLayer` (calm and words) and updates it after the camera; `shader.ts` has a list `LATE` of hooks that run after a material's own changes.
-- `calm.ts` replaces the text `outgoingLight += proj.rgb` in the court shader: calm goes in before it, and the light of the graphics is divided by alpha^0.8 (the canvas is
-  premultiplied sRGB: decoded, a soft edge gave only alpha^2.2 of the light and took 0.7 alpha of the wood away, so halos looked dirty). If that line of `Court.tsx`
+- `calm.ts` replaces two texts in the court shader, `proj = texture2D(uProj, qp);` (smoothing) and `outgoingLight += proj.rgb`: calm goes in before it, and the light of the graphics is divided by alpha^0.8 (the canvas is
+  premultiplied sRGB: decoded, a soft edge gave only alpha^2.2 of the light and took 0.7 alpha of the wood away, so halos looked dirty). If one of those lines of `Court.tsx`
   changes, `rep()` stops with an error instead of losing the effect silently.
 - Several worlds can live at the same time (transitions): uniforms are written in `update`, right before the picture is drawn.
 
