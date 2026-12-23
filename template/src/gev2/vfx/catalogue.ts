@@ -22,6 +22,8 @@ export type Effect = {
 const F = (painter: string, args: any, clip: [number, number], o: Partial<FloorItem> = {}): FloorItem => ({painter, args, clip, in: 0.1, out: TIMING.fade, ...o});
 const X = (fx: string, args: any, clip: [number, number], o: Partial<FxItem> = {}): FxItem => ({fx, args, clip, in: 0.1, out: TIMING.fade, ...o});
 const W = (o: Build, text: string, on: string | number[], role: LabelItem['role'] = 'attack', more: Partial<LabelItem> = {}): LabelItem[] => (o.words === false ? [] : [{text, on, role, clip: [o.clip[0] + 0.12, o.clip[1]], in: 0.24, ...more}]);
+/** one word per step of a breakdown */
+const STEP: Record<string, string> = {screen_impact: 'SCREEN', advantage: 'BEATEN', help_commit: 'HELP', switch: 'SWITCH', rotation: 'ROTATE', closeout: 'LATE', open_shooter: 'OPEN', double_team: 'TWO', superiority: 'NUMBERS', open_lane: 'LANE', decision: 'READ', mismatch: 'MISMATCH'};
 const late = (c: [number, number], s: number): [number, number] => [c[0] + s, c[1]];
 const all = (e: IntelEvent) => e.players;
 
@@ -50,6 +52,13 @@ export const optionsOf = (e: IntelEvent, at: (id: string) => V2 | null, max = 3)
   return {options: out, taken: out.length - 1};
 };
 const posAt = (o: Build, t: number) => (id: string): V2 | null => { const k = ((o.play as any).tracks?.[id] ?? []) as any[]; if (!k.length) return null; let i = 0; const T = (q: any) => (Array.isArray(q) ? q[0] : q.t), P = (q: any): V2 => (Array.isArray(q) ? [q[1], q[2]] : [q.x ?? q.p?.[0], q.y ?? q.p?.[1]]); while (i < k.length - 1 && T(k[i + 1]) <= t) i++; return P(k[i]); };
+/** quiet side of a player for a number on the floor: 0 = toward the camera, 90 / -90 = right / left of the picture (yaw 0), farthest from everybody else */
+export const quietSide = (o: Build, id: string, t0: number, t1: number): number => {
+  const T = [t0, (t0 + t1) / 2, t1], all = Object.keys((o.play as any).tracks).filter((k) => k !== id);
+  let best = 0, m = -1;
+  for (const [deg, x, y] of [[0, 0, 1.2], [90, -1.25, 0.25], [-90, 1.25, 0.25]]) { const d = Math.min(...T.map((t) => { const p = posAt(o, t)(id)!; return Math.min(...all.map((k) => { const q = posAt(o, t)(k)!; return Math.hypot(q[0] - p[0] - x, q[1] - p[1] - y); })); })) + (deg ? 0 : 0.15); if (d > m) { m = d; best = deg; } }
+  return best;
+};
 /** where an event of the breakdown happened */
 export const placeOf = (e: IntelEvent): V2 | null => { const g = e.geometry; return g.point ?? (e.type === 'help_commit' || e.type === 'rotation' || e.type === 'closeout' ? g.to : null) ?? g.defender ?? g.ball ?? g.at ?? (g.attackers ? (Object.values(g.attackers)[0] as V2) : null); };
 /** defenders on the move around an event, in the order they leave */
@@ -93,7 +102,7 @@ export const EFFECTS: Effect[] = [
   {name: 'advantagePulse', purpose: 'the first defender is beaten: the wedge between him and the line to the rim', when: 'the moment he is past the hip', params: 'a, d', role: 'attack', from: ['advantage'], draw: 0.36, min: 0.7, cast: all,
     build: (e, o) => ({floor: [F('advantagePulse', {a: e.players[0], d: e.players[1]}, o.clip)], labels: W(o, 'BEATEN', e.players[1], 'defence')})},
   {name: 'openShooter', purpose: 'he is open, and for how long', when: 'at the catch', params: 'id', role: 'attack', from: ['open_shooter', 'contested_catch'], draw: 0.36, min: 0.7, cast: (e) => [e.players[0]],
-    build: (e, o) => ({floor: [F('contestClock', {id: e.players[0]}, o.clip)], fx: [X('column', {on: e.players[0]}, o.clip)], labels: W(o, e.state === 'tight' ? 'NOW' : 'OPEN', e.players[0])})},
+    build: (e, o) => ({floor: [F('contestClock', {id: e.players[0], side: quietSide(o, e.players[0], e.t0, e.t0 + 0.5)}, o.clip)], fx: [X('column', {on: e.players[0]}, o.clip)], labels: W(o, e.state === 'tight' ? 'NOW' : 'OPEN', e.players[0])})},
   {name: 'freeSpace', purpose: 'floor an attacker reaches before any defender', when: 'after a help, on the weak side', params: 'id, frames', role: 'space', from: ['free_space'], draw: 0.45, min: 0.9, cast: (e) => [e.players[0]],
     build: (e, o) => ({floor: [F('freeSpace', {id: e.players[0], frames: e.geometry.frames}, o.clip)], labels: W(o, 'SPACE', e.players[0], 'space')})},
   {name: 'superiority', purpose: 'more attackers than defenders: who is nobody\'s man', when: '2 v 1 at the rim, overload of a zone, 3 v 2 behind the help', params: 'att, def', role: 'attack', from: ['superiority', 'weak_side_focus'], draw: 0.45, min: 0.9, cast: all,
@@ -105,10 +114,10 @@ export const EFFECTS: Effect[] = [
   {name: 'ballTrail', purpose: 'the eye finds the ball', when: 'every fast pass', params: 'seconds, width', role: 'attack', from: [], draw: 0, min: 0.3, cast: () => [],
     build: (e, o) => ({fx: [X('trail', {seconds: 0.5}, o.clip)]})},
   {name: 'breakdownChain', purpose: 'cause and consequence, step by step', when: 'replay, frozen at the finish', params: 'steps', role: 'attack', from: ['breakdown'], draw: 0.36, min: 2.2, frozen: true, cast: () => [],
-    build: (e, o) => { const S: {at: V2; t: number; type: string}[] = []; for (const s of e.geometry.chain as {t: number; type: string; text: string}[]) { const q = o.intel.events.find((v) => v.type === s.type && Math.abs(v.t0 - s.t) < 0.02 && v.text === s.text) ?? o.intel.events.find((v) => v.type === s.type && Math.abs(v.t0 - s.t) < 0.02), p = q && placeOf(q); if (p && !S.some((z) => Math.hypot(z.at[0] - p[0], z.at[1] - p[1]) < 0.75)) S.push({at: p, t: s.t, type: s.type}); } return {floor: [F('breakdownChain', {steps: S.slice(0, 5)}, o.clip)]}; }},
+    build: (e, o) => { const S: {at: V2; t: number; word: string}[] = []; for (const s of e.geometry.chain as {t: number; type: string; text: string}[]) { const q = o.intel.events.find((v) => v.type === s.type && Math.abs(v.t0 - s.t) < 0.02 && v.text === s.text) ?? o.intel.events.find((v) => v.type === s.type && Math.abs(v.t0 - s.t) < 0.02), p = q && placeOf(q); if (p && !S.some((z) => Math.hypot(z.at[0] - p[0], z.at[1] - p[1]) < 0.75)) S.push({at: p, t: s.t, word: o.words === false ? '' : STEP[s.type] ?? ''}); } return {floor: [F('breakdownChain', {steps: S.length > 4 ? [...S.slice(0, 3), S[S.length - 1]] : S}, o.clip)]}; }},
   {name: 'decisionTree', purpose: 'what the player with the ball really has, and what he takes', when: 'frozen at the decision', params: 'from, options, taken, step, lock', role: 'attack', from: ['decision'], draw: 0.36, min: 2.0, frozen: true, cast: (e) => [e.players[0], ...(e.geometry.options as {option: string}[]).filter((x) => x.option.startsWith('pass ')).map((x) => x.option.slice(5))],
     build: (e, o) => { const now = posAt(o, e.t0), {options, taken} = optionsOf(e, (id) => { const p = ((o.play as any).ball as any[]).find((b) => b.type === 'pass' && b.from === e.players[0] && b.to === id && b.t0 >= e.t0 - 0.1 && e.geometry.taken === `pass ${id}`); return p ? posAt(o, p.t1)(id) : now(id); }), step = TIMING.step, lock = options.length * step + 0.35, [a, b] = o.clip;
-      return {floor: [F('decisionTree', {from: e.players[0], options: options.map(({to, value, kind}) => ({to, value, kind})), taken, step, lock}, o.clip)],
+      return {floor: [F('decisionTree', {from: e.players[0], options: options.map(({to, value, kind, over}) => ({to, value, kind, over})), taken, step, lock}, o.clip)],
         fx: options.filter((q) => q.over).map((q) => X('passArc', {from: e.players[0], to: q.to, taken: options.indexOf(q) === taken, delay: 0.12 + options.indexOf(q) * step, lock}, o.clip)),
         labels: o.words === false ? [] : options.map((q, i) => ({text: q.name, on: q.to === 'rim' ? [HOOP[0], HOOP[1] + 0.2] : q.to, role: i === taken ? 'attack' as const : 'space' as const, px: 38, clip: [a + 0.3 + i * step, i === taken ? b : a + lock + 0.3] as [number, number], ...(q.to === 'rim' ? {at: 'feet' as const} : {})}))}; }},
 ];

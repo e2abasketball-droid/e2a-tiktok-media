@@ -77,17 +77,21 @@ export const pool = (g: G, x: number, y: number, r: number, color: string, a: nu
   g.arc(x, y, r, 0, 7);
   g.fill();
 };
-/** filled area with a gradient from a (alpha lo) to b (alpha hi), on a slightly darker bed */
+/** area of light, from a (alpha lo) to b (alpha hi): almost clear in the middle, brighter along its edges, like light through a template. A flat
+ *  gold fill on navy looks brown; on light floors (ink) it is a plain tint */
 export const wash = (g: G, p: Path2D, color: string, a: V2, b: V2, lo: number, hi: number, ink = 0) => {
-  const bed = g.createLinearGradient(a[0], a[1], b[0], b[1]), gr = g.createLinearGradient(a[0], a[1], b[0], b[1]);
-  bed.addColorStop(0, tint('#000000', lo * 0.9 * (1 - ink)));
-  bed.addColorStop(1, tint('#000000', hi * 0.9 * (1 - ink)));
-  g.fillStyle = bed;
+  const c = ink < 0.5 ? blend(color, '#FFFFFF', 0.28) : color;
+  const gr = (h: string, k: number) => { const q = g.createLinearGradient(a[0], a[1], b[0], b[1]); q.addColorStop(0, tint(h, lo * k)); q.addColorStop(1, tint(h, hi * k)); return q; };
+  if (ink < 1) { g.fillStyle = gr('#000000', 0.5 * (1 - ink)); g.fill(p); }
+  g.fillStyle = gr(c, ink < 0.5 ? 0.36 : 1);
   g.fill(p);
-  gr.addColorStop(0, tint(color, lo));
-  gr.addColorStop(1, tint(color, hi));
-  g.fillStyle = gr;
-  g.fill(p);
+  if (ink > 0.5) return;
+  g.save();
+  g.clip(p);
+  g.lineJoin = 'round';
+  g.setLineDash([]);
+  for (const [w, k] of [[1.3, 0.12], [0.86, 0.16], [0.52, 0.22], [0.26, 0.3]]) { g.lineWidth = w; g.strokeStyle = gr(c, k); g.stroke(p); }
+  g.restore();
 };
 /** open arrow head of light at the end of a direction */
 export const head = (g: G, at: V2, dir: number, size: number, s: Beam, ink = 0) => {

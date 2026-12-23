@@ -124,7 +124,7 @@ registerPainter('laneReveal', (g, c, a) => {
 registerPainter('screenImpact', (g, c, a) => {
   const t = c.mark(a.t), s = c.foot(a.screener), d = c.foot(a.defender), live = smooth(-0.15, 0.1, c.t - t) * (1 - smooth(0.1, 0.5, dist(s, d) - 0.95));
   const m = a.at && live < 0.02 ? (a.at as V2) : lerp2(s, d, 0.5), th = ang(s, d), color = col(c, a, 'attack'), age = a.clock === 'clip' ? c.since - (a.delay ?? 0) : c.t - t;
-  const hit = age >= 0 ? easeLock(age / 0.22) : 0, wall = 0.68 * hit, nx = -Math.sin(th), ny = Math.cos(th), bend = 0.1;
+  const hit = age >= 0 ? easeLock(age / 0.22) : 0, wall = 0.86 * hit, nx = -Math.sin(th), ny = Math.cos(th), bend = 0.1;
   if (age < 0) return;
   const hold = a.held ? 1 - 0.8 * smooth(a.held, a.held + 0.3, age) : 1, A = g.globalAlpha;
   pool(g, m[0], m[1], 1.05, color, 0.5 * Math.exp(-age * 1.6) + 0.16);
@@ -219,10 +219,10 @@ registerPainter('spacingGrid', (g, c, a) => {
   const ids = (a.ids ?? Object.keys(c.anim.players).filter((i) => team(i) === 'O')) as string[], P = ids.map((i) => c.foot(i)), H = hull(P), m = centre(H), on = easeOut(c.since / 0.5), color = col(c, a, 'space');
   if (H.length < 3) return;
   wash(g, edges(H), color, m, H[0], 0.05, 0.12, c.ink);
-  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const hi = H.indexOf(P[i]), hj = H.indexOf(P[j]), edge = hi >= 0 && hj >= 0 && (Math.abs(hi - hj) === 1 || Math.abs(hi - hj) === H.length - 1); if (!edge) beam(g, edges([P[i], lerp2(P[i], P[j], on)], false), {color, w: 0.018, a: 0.35, glow: 0.4, under: 0.3}, c.ink); }
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const hi = H.indexOf(P[i]), hj = H.indexOf(P[j]), edge = hi >= 0 && hj >= 0 && (Math.abs(hi - hj) === 1 || Math.abs(hi - hj) === H.length - 1); if (!edge) beam(g, edges([P[i], lerp2(P[i], P[j], on)], false), {color, w: 0.014, a: 0.3, glow: 0.3, under: 0.3, dash: [0.1, 0.14]}, c.ink); }
   H.forEach((p, i) => {
     const q = H[(i + 1) % H.length], L = dist(p, q);
-    beam(g, edges([lerp2(p, q, 0.55 / L), lerp2(p, q, mix(0.55 / L, 1 - 0.55 / L, on))], false), {color, w: 0.042}, c.ink);
+    beam(g, edges([lerp2(p, q, 0.55 / L), lerp2(p, q, mix(0.55 / L, 1 - 0.55 / L, on))], false), {color, w: 0.028, a: 0.9}, c.ink);
     if (a.numbers !== false && c.since > 0.3 && L > 1.5) { const h = lerp2(p, q, 0.5), o = toLine(m, p, q), k = 0.42 / (o.d || 1); floorText(g, L.toFixed(1), clamp(h[0] + (o.at[0] - m[0]) * k, -7.1, 7.1), h[1] + (o.at[1] - m[1]) * k, a.size ?? 0.34, c.pal.ink, c.yaw, c.ink); }
   });
   ids.forEach((id) => mark(g, c, id, 'attacker', on));
@@ -259,13 +259,13 @@ registerPainter('advantagePulse', (g, c, a) => {
   mark(g, c, a.d, 'beaten', on);
   mark(g, c, a.a, 'handler', on);
 });
-/** {id, size?}: ring that empties with the time until the nearest defender can contest (live), and the seconds */
+/** {id, side?, size?}: ring that empties with the time until the nearest defender can contest (live), and the seconds */
 registerPainter('contestClock', (g, c, a) => {
   const p = c.foot(a.id), q = contest(p, others(c, 'X')), s = Math.min(a.max ?? 1.2, q.s), color = col(c, a, 'attack'), on = easeOut(c.since / D), r = 0.66, a0 = Math.PI / 2 + ((c.yaw * Math.PI) / 180), f = s / (a.max ?? 1.2);
   pool(g, p[0], p[1], 1.35, color, 0.45);
   beam(g, arc(p[0], p[1], r), {color: c.pal.space, w: 0.02, a: 0.5, glow: 0.4}, c.ink);
   if (f > 0.02) beam(g, arc(p[0], p[1], r, a0, a0 + Math.PI * 2 * f * on), {color, w: 0.1}, c.ink);
-  if (a.number !== false && c.since > 0.15) { const m = add(p, down(c), 1.12); floorText(g, `${s.toFixed(1)} S`, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink); }
+  if (a.number !== false && c.since > 0.15) { const z = ((a.side ?? 0) * Math.PI) / 180, m = add(add(p, down(c), 1.12 * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))), right(c), 1.3 * Math.sin(z)); floorText(g, `${s.toFixed(1)} S`, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink); }
 });
 /** {att: [ids], def: [ids]}: who can take whom; the attacker nobody can take lights up */
 registerPainter('superiority', (g, c, a) => {
@@ -279,22 +279,23 @@ registerPainter('superiority', (g, c, a) => {
 });
 
 // ---------------------------------------------------------------- cause and consequence, decisions
-/** {steps: [{at, t?}], step?}: numbered nodes joined by a line, in the order things happened; nodes are where they happened */
+/** {steps: [{at, word?}], step?}: numbered nodes joined by a line, in the order things happened; nodes are where they happened */
 registerPainter('breakdownChain', (g, c, a) => {
-  const S = a.steps as {at: V2}[], st = a.step ?? TIMING.step, gold = c.pal.attack;
+  const S = a.steps as {at: V2; word?: string}[], st = a.step ?? TIMING.step, gold = c.pal.attack;
   S.forEach((s, i) => {
     const u = clamp((c.since - i * st) / D);
     if (u <= 0) return;
     if (i) { const p = S[i - 1].at, L = dist(p, s.at); if (L > 0.75) run(g, c, cut(bow(p, s.at, 0.1), 0.34, L - 0.3), easeOut(u), {color: gold, w: 0.045, lo: 0.4}); }
     const last = i === S.length - 1, k = easeLock(clamp((c.since - i * st - (i ? 0.16 : 0)) / 0.3));
     if (k > 0.01) badge(g, String(i + 1), s.at[0], s.at[1], (last ? 0.36 : 0.29) * k, last ? gold : c.pal.space, c.yaw, c.ink);
+    if (k > 0.5 && s.word) { const m = add(add(s.at, right(c), 0.5), down(c), 0.02); floorText(g, s.word, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink, 'left'); }
     if (last && u >= 1) { const v = ((c.since - i * st) % 1.2) / 1.2; beam(g, arc(s.at[0], s.at[1], 0.4 + 0.6 * easeOut(v)), {color: gold, w: 0.03, a: (1 - v) ** 1.5}, c.ink); }
   });
 });
-/** {from, options: [{to, value, kind}], taken, step?, lock?}: the real options one after the other with a ring filled to their value; at `lock` the
+/** {from, options: [{to, value, kind, over?}], taken, step?, lock?}: the real options one after the other with a ring filled to their value; at `lock` the
  *  chosen one turns gold and the others step back */
 registerPainter('decisionTree', (g, c, a) => {
-  const p = pt(c, a.from), O = a.options as {to: any; value: number; kind?: string}[], st = a.step ?? 0.5, lock = a.lock ?? O.length * st + 0.3, L = smooth(lock, lock + 0.3, c.since), gold = c.pal.attack, ice = c.pal.space;
+  const p = pt(c, a.from), O = a.options as {to: any; value: number; kind?: string; over?: boolean}[], st = a.step ?? 0.5, lock = a.lock ?? O.length * st + 0.3, L = smooth(lock, lock + 0.3, c.since), gold = c.pal.attack, ice = c.pal.space;
   mark(g, c, a.from, 'handler', clamp(c.since / 0.35));
   const order = O.map((_, i) => i).sort((i, j) => (i === a.taken ? 1 : 0) - (j === a.taken ? 1 : 0));
   for (const i of order) {
@@ -303,7 +304,9 @@ registerPainter('decisionTree', (g, c, a) => {
     const q = pt(c, o.to), W = dist(p, q) || 1, rim = o.to === 'rim', r = 0.5, bend = rim ? 0 : (q[0] - p[0]) * (HOOP[1] - p[1]) - (q[1] - p[1]) * (HOOP[0] - p[0]) > 0 ? 0.1 : -0.1;
     const b = bow(p, q, bend), color = take ? blend(ice, gold, L) : ice, pts = cut(b, 0.68, Math.max(0.9, lengthOf(b) - (rim ? 0.55 : r + 0.12)));
     g.globalAlpha = A * (take ? 1 : mix(1, 0.24, L));
-    if (W > 1.3) run(g, c, pts, easeOut(u), {color, w: take ? mix(0.05, 0.085, L) : 0.05, lo: 0.4, dash: o.kind === 'shot' ? [0.05, 0.16] : undefined});
+    // over the top: the arc is in the air (fx passArc), the floor only shows where it passes
+    if (W > 1.3 && o.over) run(g, c, pts, easeOut(u), {color, w: 0.024, a: 0.5, lo: 0.5, dash: [0.12, 0.16], arrow: false, glow: 0.3});
+    else if (W > 1.3) run(g, c, pts, easeOut(u), {color, w: take ? mix(0.05, 0.085, L) : 0.05, lo: 0.4, dash: o.kind === 'shot' ? [0.05, 0.16] : undefined});
     const v = easeOut((c.since - 0.12 - i * st - 0.2) / 0.4);
     if (v > 0) {
       pool(g, q[0], q[1], r * 1.6, color, take ? mix(0.25, 0.6, L) : 0.25);

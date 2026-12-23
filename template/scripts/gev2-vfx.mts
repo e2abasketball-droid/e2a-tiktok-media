@@ -1,40 +1,85 @@
 // E2A Graphics Engine V2, tactical effects from the command line (run from template/):
-//   node --experimental-strip-types --no-warnings scripts/gev2-vfx.mts atlas <play> <out.json> [--names a,b] [--style signature] [--tier DEVELOPMENT] [--words 0]
-//   node --experimental-strip-types --no-warnings scripts/gev2-vfx.mts direct <play> <out.json> [--lesson "..."] [--from 1.2] [--to 6] [--style s] [--tier t] [--no-freeze]
-//   node --experimental-strip-types --no-warnings scripts/gev2-vfx.mts list
-// The JSON is a Gev2Spec for scripts/gev2-clip.mjs. Atlas = one frame per effect in ONE browser session: 4 s slots, render it with --every 40 --range 26-...
+//   R="node --experimental-strip-types --no-warnings scripts/gev2-vfx.mts"
+//   $R list                                    the effects and what they explain
+//   $R direct <play> <out.json> [--lesson "..."] [--from 1.2] [--to 6] [--beats id,id] [--ideas 3] [--no-freeze] [--words 0]    the director's choice as a Gev2Spec
+//   $R atlas  <play> <out.json> [--names a,b] [--words 0]    one frame per effect that the events of this play can drive
+//   $R book   <out.json> [--names a,b]                       one frame of EVERY effect, each in the play where its event is clearest
+// Common: [--style signature] [--tier DEVELOPMENT] [--cam '<camera keys>'] [--spec '<json merged into the spec>'] [--dist --pitch --yaw]
+// Render: scripts/gev2-clip.mjs out.json <dir or mp4>. Atlas and book use 4 s slots at 10 fps: one browser, --every 40 --range 26-<last> (printed).
 import fs from 'node:fs';
 import {effect, EFFECTS, effectFor, join, own} from '../src/gev2/vfx/catalogue.ts';
 import type {Items} from '../src/gev2/vfx/catalogue.ts';
 import {direct} from '../src/gev2/vfx/director.ts';
 
-const [cmd, id, out, ...rest] = process.argv.slice(2);
-const opt = (n: string, d?: string) => { const i = rest.indexOf(`--${n}`); return i < 0 ? d : rest[i + 1]; };
-if (cmd === 'list') { for (const e of EFFECTS) console.log(`${e.name.padEnd(17)} ${e.role.padEnd(8)} ${e.purpose}`); process.exit(0); }
-const read = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8')), dir = 'tactical/plays/';
-const play = read(`${dir}${id}.json`), intel = read(`${dir}${id}.intel.json`);
-const base = {anim: `gev2/anim/${id}.anim.json`, play, style: opt('style', 'signature'), tier: opt('tier', 'DEVELOPMENT'), cast: 'a4',
-  camera: [{at: 0, rig: {type: 'orbit', target: [0, 5.0, 1.0], dist: 13.5, pitch: 58, yaw: 14, fov: 42}}], ...(opt('cam') ? {camera: JSON.parse(opt('cam')!)} : {}), ...(opt('spec') ? JSON.parse(opt('spec')!) : {})};
+const argv = process.argv.slice(2), cmd = argv[0], [id, out] = cmd === 'book' ? ['', argv[1]] : [argv[1], argv[2]];
+const opt = (n: string, d?: string) => { const i = argv.indexOf(`--${n}`); return i < 0 ? d : argv[i + 1]; };
+const read = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const load = (p: string) => ({play: read(`tactical/plays/${p}.json`), intel: read(`tactical/plays/${p}.intel.json`)});
+const base = (p: string, play: any) => ({anim: `gev2/anim/${p}.anim.json`, play, style: opt('style', 'signature'), tier: opt('tier', 'DEVELOPMENT'), cast: 'a4', ...(opt('cam') ? {camera: JSON.parse(opt('cam')!)} : {}), ...(opt('spec') ? JSON.parse(opt('spec')!) : {})});
+const where = (play: any) => (p: string, t: number) => { const k = play.tracks[p] as number[][], q = k.filter((v) => v[0] <= t).pop() ?? k[0]; return [q[1], q[2]]; };
 
-if (cmd === 'atlas') {
-  const AGE: Record<string, number> = {screenImpact: 0.34, decisionTree: 2.75, breakdownChain: 2.5, playerRing: 1.1, ballTrail: 1, shotArc: 1}, marks = play.marks as Record<string, number>;
-  const names = opt('names')?.split(',') ?? EFFECTS.map((e) => e.name), best = (n: string) => intel.events.filter((e: any) => effectFor(e)?.name === n).sort((a: any, b: any) => b.score - a.score)[0];
-  const hero = (Object.entries(marks).find(([k]) => k === 'roll.start') ?? ['x', 1])[1], O = ['O1', 'O2', 'O3', 'O4', 'O5'];
-  const hand: Record<string, any> = {playerRing: own(['O1'], 0.6, 1.6, {state: 'handler'}), spot: own(['O1', 'O5'], 2.0, 3, {}), route: own([opt('hero', 'O5')!], hero, hero + 1.4), ghostRoute: own([opt('hero', 'O5')!], hero, hero + 1.7), spacingGrid: own(O, 0.4, 1.4), shotArc: own([], 0, 9), ballTrail: own([], 0, 9), rotationChain: best('rotationChain') ?? own(['X3'], 0, 9), mismatch: best('mismatch') ?? null};
-  const ball = play.ball.find((b: any) => b.type === 'pass'), shot = play.ball.find((b: any) => b.type === 'shot' || b.type === 'layup');
-  const when: Record<string, (e: any) => number> = {route: (e) => e.t1 - 0.35, shotArc: () => shot.t1 - 0.12, ballTrail: () => (ball.t0 + ball.t1) / 2 + 0.1, screenImpact: (e) => e.t0 + 0.3, helpCommit: (e) => Math.min(e.t1, e.t0 + 0.6), closeoutDistance: (e) => e.t0 + 0.35, passWindow: (e) => (e.t0 + e.t1) / 2, laneReveal: (e) => e.t0 + 0.3, advantagePulse: (e) => e.t0 + 0.35, superiority: (e) => e.t0 + 0.1, weakSide: (e) => e.t0 + 0.1};
-  const L = names.map((n) => ({n, e: hand[n] !== undefined ? hand[n] : best(n)})).filter((q) => q.e).map((q) => ({...q, t: when[q.n]?.(q.e) ?? q.e.t0 + 0.1})).sort((a, b) => a.t - b.t);
-  const time: number[][] = [];
+/** seconds the graphic is old when the frame is taken */
+const AGE: Record<string, number> = {screenImpact: 0.34, decisionTree: 2.75, breakdownChain: 2.5, playerRing: 1.1, ballTrail: 1, shotArc: 1};
+const WIDE = ['spacingGrid', 'weakSide', 'ballSide', 'breakdownChain', 'rotationChain', 'superiority', 'decisionTree'];
+/** play where the event behind an effect is clearest */
+const HOME: Record<string, string> = {weakSide: 'gev2-hammer', emptyCorner: 'gev2-hammer', closeoutDistance: 'gev2-hammer', superiority: 'gev2-zone23', breakdownChain: 'gev2-hammer', rotationChain: 'gev2-rotation', openShooter: 'gev2-rotation', passWindow: 'gev2-hammer', route: 'gev2-hammer'};
+
+const atlas = (p: string, names?: string[]) => {
+  const {play, intel} = load(p), at = where(play), marks = play.marks as Record<string, number>, first = play.ball.find((b: any) => b.type === 'pass'), shot = play.ball.find((b: any) => b.type === 'shot' || b.type === 'layup');
+  const best = (n: string) => { const E = effect(n); return intel.events.filter((e: any) => E.from.includes(e.type) && (n !== 'passWindow' || e.actual)).sort((a: any, b: any) => E.from.indexOf(a.type) - E.from.indexOf(b.type) || b.score - a.score)[0]; };
+  // no mismatch event in the play: the longest moment when a guard has a big in front of him (nearest defender, closer than 2.4 m)
+  const sizes = () => {
+    let b: any = null;
+    for (const o of ['O1', 'O2', 'O5']) {
+      let s: any = null;
+      for (let t = 0; t < play.duration; t += 0.05) {
+        const q = at(o, t), [d, x] = Object.keys(play.tracks).filter((k) => k[0] === 'X').map((k) => { const v = at(k, t); return [Math.hypot(v[0] - q[0], v[1] - q[1]), k] as [number, string]; }).sort((u, v) => u[0] - v[0])[0], n = Number(x[1]);
+        if (!(d < 2.4 && (o === 'O5' ? n <= 2 : n >= 4)) || s?.x !== x) s = d < 2.4 && (o === 'O5' ? n <= 2 : n >= 4) ? {x, t0: t} : null;
+        if (s && (!b || t - s.t0 > b.t1 - b.t0)) b = own([o, x], s.t0, t);
+      }
+    }
+    return b;
+  };
+  const roll = (Object.entries(marks).find(([k]) => k === 'roll.start') ?? ['', 1])[1], hero = opt('hero') ?? (p === 'gev2-hammer' ? 'O4' : 'O5'), cut = p === 'gev2-hammer' ? (marks['hammer.set'] ?? roll) : roll;
+  const hand: Record<string, () => any> = {playerRing: () => own(['O1'], 0.6, 1.6, {state: 'handler'}), spot: () => own(['O1', 'O5'], 2.0, 3), route: () => own([hero], cut, cut + 1.4), ghostRoute: () => own([hero], cut, cut + 1.7), spacingGrid: () => own(['O1', 'O2', 'O3', 'O4', 'O5'], 0.4, 1.4),
+    shotArc: () => own([], 0, 9), ballTrail: () => (first ? own([], 0, 9) : null), rotationChain: () => best('rotationChain') ?? own(['X3'], 0, 9), mismatch: () => best('mismatch') ?? sizes()};
+  const when: Record<string, (e: any) => number> = {route: (e) => e.t1 - 0.35, shotArc: () => shot.t1 - 0.12, ballTrail: () => (first.t0 + first.t1) / 2 + 0.1, screenImpact: (e) => e.t0 + 0.3, helpCommit: (e) => Math.min(e.t1, e.t0 + 0.6), closeoutDistance: (e) => e.t0 + 0.35, passWindow: (e) => (e.t0 + e.t1) / 2, laneReveal: (e) => e.t0 + 0.3,
+    advantagePulse: (e) => e.t0 + 0.35, superiority: (e) => e.t0 + 0.1, weakSide: (e) => e.t0 + 0.1, rotationChain: (e) => (e.type === 'rotation' ? e.t1 : 4), breakdownChain: () => shot.t0 + 0.2, mismatch: (e) => (e.t0 + e.t1) / 2};
+  const want = names ?? EFFECTS.map((e) => e.name), L = want.map((n) => ({n, e: (hand[n] ?? (() => best(n)))()})).filter((q) => q.e).map((q) => ({...q, t: when[q.n]?.(q.e) ?? q.e.t0 + 0.1})).sort((a, b) => a.t - b.t);
+  const time: number[][] = [], camera: any[] = [];
   const S = L.map((q, i) => {
-    const s = i * 4 + 2.6, age = AGE[q.n] ?? 1.3, clip: [number, number] = [s - age, i * 4 + 3.9];
+    const s = i * 4 + 2.6, clip: [number, number] = [s - (AGE[q.n] ?? 1.3), i * 4 + 3.9], g = q.e.geometry, sx = q.n === 'emptyCorner' ? Math.sign(g.at[0]) : q.n === 'ballSide' ? g.x_sign : q.n === 'weakSide' ? Math.sign((Object.values(g.attackers ?? {}) as number[][]).reduce((u, v) => u + v[0], 0)) || 1 : 0;
     time.push([i * 4, q.t], [i * 4 + 3.9, q.t]);
+    // same angle, height and lens for all; only the point the camera looks at follows the idea
+    const P: number[][] = q.n === 'emptyCorner' ? [[4.4 * sx, 3]] : sx ? [[2.2 * sx, 4.8]] : q.n === 'shotArc' ? [at(shot.player, q.t), [0, 1.6]] : q.n === 'ballTrail' ? [at(first.from, q.t), at(first.to, q.t)] : (q.e.players.length ? q.e.players : ['O1']).map((k: string) => at(k, q.t)), c = [0, 1].map((k) => P.reduce((m, v) => m + v[k], 0) / P.length);
+    camera.push({at: i * 4, ease: 'hold', rig: {type: 'orbit', target: [c[0] * 0.9, c[1] - 0.2, 0.9], dist: WIDE.includes(q.n) ? 16 : Number(opt('dist', '11.5')), pitch: Number(opt('pitch', '56')), yaw: Number(opt('yaw', '14')), fov: 42}});
     return effect(q.n).build(q.e, {clip, play, intel, frozen: true, words: opt('words') !== '0'});
   });
-  const items: Items = join(...S);
-  fs.writeFileSync(out, JSON.stringify({...base, ...items, fps: 10, duration: L.length * 4, time}));
-  console.log(JSON.stringify({names: L.map((q) => q.n), every: 40, range: `26-${L.length * 40 - 1}`, missing: names.filter((n) => !L.some((q) => q.n === n))}));
+  const items: Items = join(...S), names2 = L.map((q) => q.n);
+  return {names: names2, missing: want.filter((n) => !names2.includes(n)), spec: {...base(p, play), ...(opt('cam') ? {} : {camera}), ...items, duration: L.length * 4, time}};
+};
+
+if (cmd === 'list') for (const e of EFFECTS) console.log(`${e.name.padEnd(17)} ${e.role.padEnd(8)} ${e.purpose}`);
+else if (cmd === 'atlas') {
+  const a = atlas(id, opt('names')?.split(','));
+  fs.writeFileSync(out, JSON.stringify({...a.spec, fps: 10}));
+  console.log(JSON.stringify({names: a.names, every: 40, range: `26-${a.names.length * 40 - 1}`, missing: a.missing}));
+} else if (cmd === 'book') {
+  const want = opt('names')?.split(',') ?? EFFECTS.map((e) => e.name), by: Record<string, string[]> = {};
+  for (const n of want) (by[HOME[n] ?? 'gev2-spain'] ??= []).push(n);
+  const A = Object.entries(by).map(([p, n]) => atlas(p, n)), names = A.flatMap((a) => a.names);
+  fs.writeFileSync(out, JSON.stringify({fps: 10, tier: opt('tier', 'DEVELOPMENT'), shots: A.map((a) => a.spec)}));
+  console.log(JSON.stringify({names, every: 40, range: `26-${names.length * 40 - 1}`, missing: want.filter((n) => !names.includes(n))}));
 } else if (cmd === 'direct') {
-  const d = direct(play, intel, {lesson: opt('lesson'), from: opt('from') ? Number(opt('from')) : undefined, to: opt('to') ? Number(opt('to')) : undefined, freeze: !rest.includes('--no-freeze'), max: 2});
-  fs.writeFileSync(out, JSON.stringify({...base, fps: 30, ...d}));
+  const {play, intel} = load(id), pos = where(play), num = (n: string) => (opt(n) ? Number(opt(n)) : undefined);
+  const d = direct(play, intel, {lesson: opt('lesson'), from: num('from'), to: num('to'), ideas: num('ideas'), beats: opt('beats')?.split(','), words: opt('words') !== '0', freeze: !argv.includes('--no-freeze'), max: 2}), cam: any[] = [];
+  // simple camera for proofs: still while an idea is shown, moves between them (the real one comes from cam/)
+  d.beats.forEach((b, i) => {
+    const e = b.event && intel.events.find((q: any) => q.id === b.event), ids = b.kind === 'setup' ? ['O1', d.beats[1]?.players[0] ?? 'O1'] : b.kind === 'payoff' ? [...b.players, 'rim'] : e ? effectFor(e)!.cast(e).filter(Boolean).slice(0, 3) : b.players;
+    const P = ids.map((p) => (p === 'rim' ? [0, 1.9] : pos(p, b.t[0] + (b.kind === 'payoff' ? 0.5 : 0.15)))), lo = [0, 1].map((k) => Math.min(...P.map((q) => q[k]))), hi = [0, 1].map((k) => Math.max(...P.map((q) => q[k])));
+    const dist = Math.max(10.5, Math.min(16.5, 6.5 + (hi[0] - lo[0]) * 1.9 + (hi[1] - lo[1]) * 0.35)), target = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2 - 0.3, 1.0], yaw = 10 + i * 4;
+    cam.push({at: b.clip[0] + (i ? 0.3 : 0), ease: 'inOut', rig: {type: 'orbit', target, dist, pitch: 57, yaw, fov: 42}}, {at: b.clip[1] - 0.25, ease: 'linear', rig: {type: 'orbit', target, dist: dist * 0.95, pitch: 57.5, yaw: yaw + 1.5, fov: 42}});
+  });
+  fs.writeFileSync(out, JSON.stringify({...base(id, play), ...(opt('cam') ? {} : {camera: cam}), fps: 30, ...d}));
   console.log(JSON.stringify({duration: d.duration, time: d.time, beats: d.beats}, null, 1));
-} else throw new Error('commands: atlas, direct, list');
+} else throw new Error('commands: list, direct, atlas, book');

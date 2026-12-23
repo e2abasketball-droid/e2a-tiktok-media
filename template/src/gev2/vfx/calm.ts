@@ -15,6 +15,9 @@ export const CALM = {
   world: {value: 0},
   /** how much light and how much colour is taken away at full strength */
   look: {value: new THREE.Vector2(0.6, 0.55)},
+  /** the floor layer is a premultiplied sRGB canvas: decoded, a soft edge of alpha a gives only a^2.2 of the light while it takes 0.7 a of the wood
+   *  away, so halos and areas look dirty. Dividing by a^soft gives the light back (1.2 = exactly proportional to alpha) */
+  soft: {value: 0.8},
   p: {value: Array.from({length: N}, () => new THREE.Vector4())}, r: {value: Array.from({length: N}, () => new THREE.Vector2(1, 0))},
 };
 const GLSL = /* glsl */ `
@@ -32,8 +35,8 @@ LATE.push((m: THREE.Material, key: string, sh: Shader) => {
   sh.uniforms.uCalmK = CALM.look;
   if (key === 'court') {
     // before the projection layer is added: the graphics keep their light
-    Object.assign(sh.uniforms, {uCalmP: CALM.p, uCalmR: CALM.r});
-    sh.fragmentShader = GLSL + POOLS + rep(sh.fragmentShader, 'outgoingLight += proj.rgb', '{ float e2aS = e2aPools(P); outgoingLight = e2aCalm(outgoingLight, uCalm * (1.0 - e2aS)) * (1.0 + 0.22 * uCalm * e2aS); }\n  outgoingLight += proj.rgb');
+    Object.assign(sh.uniforms, {uCalmP: CALM.p, uCalmR: CALM.r, uLightSoft: CALM.soft});
+    sh.fragmentShader = `uniform float uLightSoft;\n${GLSL}${POOLS}` + rep(sh.fragmentShader, 'outgoingLight += proj.rgb', '{ float e2aS = e2aPools(P); outgoingLight = e2aCalm(outgoingLight, uCalm * (1.0 - e2aS)) * (1.0 + 0.22 * uCalm * e2aS); }\n  outgoingLight += proj.rgb / max(0.02, pow(max(proj.a, 1e-4), uLightSoft))');
   } else if (sh.fragmentShader.includes('#include <opaque_fragment>')) sh.fragmentShader = GLSL + rep(sh.fragmentShader, '#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor.rgb = e2aCalm(gl_FragColor.rgb, uCalm);');
 });
 const each = (o: THREE.Object3D, f: (m: THREE.Material) => void) => o.traverse((q) => { const m = (q as THREE.Mesh).material; if (m) (Array.isArray(m) ? m : [m]).forEach(f); });
