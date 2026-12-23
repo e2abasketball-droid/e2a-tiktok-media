@@ -94,8 +94,8 @@ export const autoShots = (play: Play, intel: Intel, o: AutoOpts): {shots: AutoSh
     // never faster than real life, never slower than a third of it
     const span = q.t1 - q.t0, seconds = Math.round(clamp((q.share / total) * S, Math.max(q.preset === 'intro' ? 2.8 : 1.5, span / 1.05), Math.max(q.preset === 'intro' ? 2.8 : 1.6, span / 0.3)) * fps) / fps, time = ramp(q.t0, q.t1, seconds, q.slow);
     const names = Array.isArray(q.preset) ? q.preset : [q.preset], main = q.beat === 'payoff' ? y.who : undefined;
-    const build = (n: PresetName, own: boolean, least?: number) => {
-      const p = {...(q.p ?? {}), ...(n !== 'behindAttacker' && (names.length > 1 || !own) ? {ids: undefined} : {}), ...(own ? {} : {pitch: undefined, like: undefined, goal: undefined})};
+    const build = (n: PresetName, own: boolean, least?: number, more: PresetParams = {}) => {
+      const p = {...(q.p ?? {}), ...(n !== 'behindAttacker' && (names.length > 1 || !own) ? {ids: undefined} : {}), ...(own ? {} : {pitch: undefined, like: undefined, goal: undefined}), ...more};
       const m = make(n, s, {seconds, time, fps, aspect: o.aspect, after: after && {...after, min: least}, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined))}), role = PRESETS[n].role, [aperture, range] = FOCUS[role];
       const shot: AutoShot = {anim: o.animPath ?? `gev2/anim/${play.id}.anim.json`, play, style: o.look ?? (style === 'tactical' ? 'tacticalStudio' : style), ...(o.tier ? {tier: o.tier} : {}), fps, duration: seconds, time, camera: m.keys,
         focus: [{at: 0, on: main ?? 'target', aperture, range}], cam: {beat: q.beat, role, preset: n, why: own || q.beat === 'detail' ? q.why : PRESETS[n].about, essential: essentialOf(m.framing, (c) => timeAt(time, c)), ...(q.allow ? {allow: q.allow} : {})}};
@@ -105,8 +105,10 @@ export const autoShots = (play: Play, intel: Intel, o: AutoOpts): {shots: AutoSh
     };
     let best = names.map((n, i) => ({...build(n, true), bias: -0.25 * i})).reduce((x, z) => (z.m.framing.score + z.bias - z.cost > x.m.framing.score + x.bias - x.cost ? z : x)), note = '';
     if (best.why === 'jump-cut') { const x = {...build(best.n, true, 44), bias: 0}; if (x.cost < best.cost) best = x; }
+    // too small: once more with fewer players, so that those who stay are larger
+    if (best.why === 'too-small') { const x = {...build(best.n, true, undefined, {min: 0.22}), bias: 0}; if (x.cost < best.cost) { note = '  (fewer players, larger)'; best = x; } }
     // another preset only when it is really better: players of a wide view are small
-    if (best.cost) for (const n of FALL[q.beat]) if (!names.includes(n)) { const x = {...build(n, false), bias: 0}; if (x.cost + (x.m.framing.mean < 0.1 ? 5 : 0) < best.cost) { note = `  (instead of ${best.n}: ${best.why})`; best = x; } if (!best.cost) break; }
+    if (best.cost) for (const n of FALL[q.beat]) if (!names.includes(n)) { const x = {...build(n, false), bias: 0}; if (x.cost + (x.m.framing.mean < 0.1 ? 5 : 0) + (best.why === 'too-small' && x.m.framing.mean < best.m.framing.mean ? 20 : 0) < best.cost) { note = `  (instead of ${best.n}: ${best.why})`; best = x; } if (!best.cost) break; }
     const {m, n, shot} = best, last = m.path(seconds), first = m.path(0);
     shots.push(shot);
     log.push(`${q.beat.padEnd(7)} ${n.padEnd(14)} ${seconds.toFixed(1)} s  play ${q.t0.toFixed(2)}-${q.t1.toFixed(2)}  yaw ${first.yaw.toFixed(0)}..${last.yaw.toFixed(0)} pitch ${last.pitch.toFixed(0)} fov ${last.fov}  players ${Math.round(100 * m.framing.mean)} % of the frame  | ${shot.cam.why}${note}`);
