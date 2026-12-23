@@ -1,0 +1,28 @@
+{
+ "id": "gev2-spain", "title": "Spain pick and roll: screen the drop big", "concept": "spain-pick-and-roll",
+ "teaches": "The big drops to protect the rim. Do not beat him: screen him. The back screen on the drop big opens the roll before the low man can arrive.",
+ "target": "Screen the big in the drop", "duration": 7.4, "ball": "O1", "live": true,
+ "offence": {
+  "O1": {"at": [0.3, 9.3], "role": "Ball handler"}, "O5": {"at": [2.7, 5.9], "role": "Ball screener / roller"},
+  "O2": {"at": [1.5, 3.4], "role": "Back screener (shooter)"}, "O3": {"at": [6.85, 1.35], "role": "Weak-side corner"}, "O4": {"at": [-6.85, 1.35], "role": "Ball-side corner"}},
+ "defence": {
+  "X1": {"guards": "O1", "role": "On the ball"}, "X5": {"guards": "O5", "role": "Drop big"}, "X2": {"guards": "O2", "role": "Guards the back screener"},
+  "X3": {"guards": "O3", "role": "Low man, one step to his shooter"}, "X4": {"guards": "O4", "role": "Stays with the ball-side corner"}},
+ "coverage": {"scheme": "man", "ball_screen": "drop", "on_ball": "over", "hug": {"X3": 0.45, "X4": 0.6}, "tag": "auto"},
+ "actions": [
+  {"id": "pnr", "who": "O5", "do": "screen", "kind": "ball", "on": "X1", "for": "O1", "near": [-0.6, 8.0], "via": [[1.2, 7.3]], "start": 0.45, "exit": "roll", "toward": [-2.9, 6.6], "leave": "use.shoulder+0.3"},
+  {"id": "use", "who": "O1", "do": "use", "screen": "pnr", "start": "pnr.set+0.22", "path": [[-2.3, 7.3, 3.4], [-2.95, 6.0], [-2.9, 5.6]], "pace": 4.4},
+  {"id": "back", "who": "O2", "do": "screen", "kind": "back", "on": "X5", "for": "O5", "near": [-0.6, 4.0], "start": "pnr.set-0.25", "ref": "roll.start+0.35", "use": "roll.start", "want": [0.2, 2.6], "leave": "roll.start+1.1", "exit": "pop"},
+  {"id": "roll", "who": "O5", "do": "roll", "start": "use.shoulder+0.3", "path": [[0.5, 6.0], [0.75, 3.9, null, "catch"], [0.55, 2.55, 2.6, "finish"], [0.35, 2.2]], "pace": 5.2},
+  {"id": "pop", "who": "O2", "do": "pop", "start": "back.end+0.05", "path": [[-0.2, 7.4], [0.0, 8.6]]},
+  {"id": "pocket", "do": "pass", "from": "O1", "to": "O5", "style": "bounce", "catch": "roll.catch"},
+  {"id": "finish", "who": "O5", "do": "layup", "start": "roll.finish"}],
+ "expect": [
+  {"order": ["pnr.set", "use.start", "back.set", "contact.back", "pocket.release", "pocket.catch", "finish.release"], "says": "ball screen, use, back screen hits the big, pass, finish"},
+  {"screen": "O5", "says": "the ball screen is legal and it hits"},
+  {"screen": "O2", "says": "the back screen on the drop big is legal and it hits"},
+  {"who": "X3", "does": "tags", "says": "the low man reacts to the free roller"}],
+ "key_moments": {"BALL_SCREEN": "pnr.set", "ADVANTAGE": "beat", "BACK_SCREEN": "contact.back", "PASS": "pocket.release", "CATCH": "pocket.catch", "TAG": "tag", "FINISH": "finish.release"},
+ "camera": {"shot": "3/4 from half court, basket up, both screens in frame", "focus": "X5"},
+ "mistakes": ["Back screen too early: the big sees it", "Roller stops to watch"]
+}
