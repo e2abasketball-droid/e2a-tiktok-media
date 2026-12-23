@@ -8,6 +8,8 @@ import re
 import sys
 import unittest
 
+import numpy as np
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'gev2', 'pieces'))
 import tactical as T  # noqa: E402
@@ -179,6 +181,17 @@ class Tactical21(unittest.TestCase):
                 for i in s.J:
                     p0, q0, p1, q1 = T.bounds(r, s.body(i, t))
                     self.assertLess(max(0, min(x1, p1) - max(x0, p0)) * max(0, min(y1, q1) - max(y0, q0)) / ((x1 - x0) * (y1 - y0)), 0.25, (it['painter'], i, round(c, 2)))
+
+    def test_nothing_of_the_near_side_in_the_picture(self):
+        """the lowest line of sight passes over the boards beside the floor (x = -10.15, 1.05 m high): their dark back filled up to a fifth of the picture before"""
+        for shot in (self.a, self.b):
+            for k in shot['camera'][::5]:
+                r = k['rig']
+                (f, u, right), h = T.axes(r['yaw'], r['pitch']), math.tan(math.radians(r['fov']) / 2)
+                eye = np.array(r['target']) - f * r['dist']
+                for side in (-1, 0, 1):
+                    ray = f - u * h + right * side * h * 9 / 16
+                    self.assertGreater(eye[2] + ray[2] * (-10.15 - eye[0]) / ray[0], 1.05, f"boards in the picture at {k['at']} s")
 
     def test_camera_is_calm_and_on_one_side(self):
         for shot in (self.a, self.b):
