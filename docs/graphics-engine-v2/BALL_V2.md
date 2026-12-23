@@ -123,14 +123,14 @@ The remaining error of e2al9-iso is a travel of the baked feet: pick-up 2.75 s, 
 
 The 25 cm of zo-main are at 2.27 s, where the baked arm itself jumps (24 m/s in one frame); 18 % of its contact frames are above 8 cm.
 
-With the improved body motion `m2` as input (files of 23 Dec, 01:51-01:52 UTC, still being changed by the motion engine): 10/4 -> 0/1,
-8/3 -> 0/0, 20/12 -> 0/1, 11/4 -> 1/1, 7/5 -> 0/0. The one error is a travel that the feet of `m2` already have in e2al9-iso.
+With the improved body motion `m2` as input (files of 23 Dec, 01:56 UTC, still being changed by the motion engine): 10/4 -> 0/1,
+8/3 -> 0/0, 20/12 -> 0/1, 11/4 -> 1/1, 6/6 -> 0/0. The one error is a travel that the feet of `m2` already have in e2al9-iso.
 
 Fifteen more plays, not tuned one by one (V3.3 bake, errors / warnings):
-chicago-a-take 18/3 -> 0/1, chicago-v3-trail-drive-ss 14/8 -> 0/2, gortat2-b-kick 29/2 -> 0/2, horns-rp-a-help-gf-ss 17/10 -> 0/2, e2al12-g1 2/3 -> 0/2,
+chicago-a-take 18/3 -> 0/1, chicago-v3-trail-drive-ss 14/8 -> 0/2, gortat2-b-kick 29/2 -> 0/3, horns-rp-a-help-gf-ss 17/10 -> 0/2, e2al12-g1 2/3 -> 0/2,
 reb2-ready 2/0 -> 0/0, bhbs 7/6 -> 1/2, bsts-v3 6/8 -> 1/1, e2al12-c9-reb 10/6 -> 1/2, e2al2-reb 4/2 -> 1/1, e2al20-m-nohelp 16/4 -> 1/1,
-e2al12-c6-shot 4/3 -> 2/1, e2al2-m-nobox 5/2 -> 2/2, e2al41-dho 13/9 -> 2/0, pistol-a-under-ss 23/2 -> 3/2. In total 170 -> 14 errors; 8 of the
-14 are travels of the baked feet.
+e2al12-c6-shot 4/3 -> 2/1, e2al2-m-nobox 5/2 -> 2/2, e2al41-dho 13/9 -> 2/0, pistol-a-under-ss 23/2 -> 1/3. In total 170 -> 12 errors; 8 of the
+12 are travels of the baked feet, the other 4 are ball penetrations (bhbs, e2al12-c6-shot, e2al2-m-nobox, pistol-a-under-ss).
 
 ## 8. Impossible or doubtful events of the five plays
 | play | time | event | why | used |
@@ -159,9 +159,12 @@ the authored `t1`: use `extra.ball.retimed` for cuts that wait for the ball to g
 - zo-main O3, 6.03 s and spain O5, 3.10 s: one frame each with a hand turn of 30 and 26 deg.
 - Fingers follow the ball only with a simple curl; the dribbling hand looks a little like a claw in the close-ups.
 - Dunks are not modelled: a `dunk` is solved as a layup off the glass (bhbs, 8.29 s: ball 6.8 cm into the ring, 0.3 s later than authored).
-- A shot straight out of a live dribble whose baked arms fall before the release leaves the hand badly (pistol-a-under-ss, 3.73 s).
+- A shot straight out of a live dribble whose baked arms fall before the release leaves the hands 5 to 10 cm off the ball in its last frame
+  (pistol-a-under-ss, 3.73 s).
 - A rebounder who waits exactly under the ring makes the ball cross the iron (e2al12-c6-shot, 5.45 s: 5.9 cm, reported).
 - Passes through a body are reported, not bent (e2al12-c9-reb, 5.71 s: 3 cm through the head of O3).
+- Players who overlap in the bake keep the ball inside the other body (e2al2-m-nobox, 3.72 s: 14.8 cm into the thigh of X3, 15.0 before);
+  a dribble beside a defender's hand can touch it (pistol-a-under-ss, 0.65 s: 5.2 cm).
 - The judge measures the body with capsules, not with the skinned mesh. No air in the flights (see section 4).
 - Strips and numbers were reviewed; no 3D render of the refitted files has been reviewed yet.
 
