@@ -8,12 +8,12 @@ Si una pregunta se queda sin respuesta, se aplica la columna "mientras tanto": n
 | # | Pregunta | Recomendación | Mientras tanto |
 |---|---|---|---|
 | 1 | ¿Qué aspecto será el de E2A? | Tres con un trabajo cada uno, todos en la misma pista: `signatureV2` para el reel diario, `tacticalPro` para explicar, `cinematic3d` para el gancho y la portada | los reels siguen con el aspecto actual |
-| 2 | ¿Quién puntúa a ciegas? | Dos personas que no hayan construido nada (por ejemplo usted y un entrenador), con la escala de `BENCHMARK_RESULTS.md`, 15 imágenes sin nombre de motor | no se dice "es mejor" en ningún sitio, solo cifras |
+| 2 | ¿Quién puntúa a ciegas? | Dos personas que no hayan construido nada (por ejemplo, el propietario y un entrenador), con la escala de `BENCHMARK_RESULTS.md`, 15 imágenes sin nombre de motor | no se dice "es mejor" en ningún sitio, solo cifras |
 | 3 | ¿Hacemos un reel piloto? ¿Con qué jugada? | Sí: uno, completo, con voz y subtítulos, **sin publicar**, puesto al lado del mismo reel hecho con el motor actual | el motor nuevo queda en su rama |
 | 4 | ¿Cuándo se fusiona? | Después del piloto aprobado, y como opción que se pide por su nombre, no como sustituto automático | nada en `main` |
 | 5 | Seis dudas de baloncesto (abajo) | que conteste un entrenador antes del piloto | las jugadas se usan solo para pruebas |
 | 6 | ¿Se conecta el PC con tarjeta gráfica? | Útil, no urgente. Lo primero sería usar la tarjeta para las portadas y los congelados con luz de fotografía, no Unreal | portadas en la nube, unos dos minutos cada una |
-| 7 | ¿Qué imágenes de prueba guardamos? | Las 46 de la carpeta de pruebas (12 MB), en la carpeta del proyecto, no en el repositorio | se pierden cuando se apague esta máquina |
+| 7 | ¿Qué imágenes de prueba guardamos? | Las de la carpeta de pruebas (unas 50, 12 MB), en la carpeta del proyecto, no en el repositorio | se pierden cuando se apague esta máquina |
 
 **Las seis dudas de baloncesto** (`TACTICS_V2.md` §8)
 1. Uno contra uno (`gev2-iso`): el tiro tras bote sale con un defensor a 0,8 m; el pase a la esquina de X4 vale más. ¿Qué lectura enseña el vídeo?
@@ -48,7 +48,7 @@ Ninguna casilla está marcada: ese es el estado real.
 ## 4. Unreal Engine
 **Estado: pendiente. No se ha probado nada**, porque el PC del propietario no está conectado. Lo que sí se sabe (`CYCLES.md` §6, todo medido al volver a abrir los archivos en Blender):
 
-| Formato | Tamaño por clip | Error al volver a abrirlo | Valoración |
+| Formato | Tamaño (10 jugadores, 7 s) | Error al volver a abrirlo | Valoración |
 |---|---|---|---|
 | USD | 18 MB | 0,016 mm | el más pequeño |
 | FBX | 30 MB | 0,018 mm | el camino más antiguo y seguro hacia Unreal |
@@ -83,7 +83,7 @@ python3 ../tools/gev2/edit_frames.py /tmp/receta.json /tmp/hoja.jpg --every 15 -
 | Cuerpos calculados | `/tmp/gev2/anim` (77 MB) | sí, `python3 tools/gev2/bodies.py --all` |
 | Cuerpos del motor antiguo para comparar | `/tmp/gev2/anim-oldprod` (11 MB) | sí, con las opciones que describe `COMPARISON.md` <!-- OLA3: confirmar --> |
 | Proyecto empaquetado | `/tmp/gev2/bundle` | sí, `scripts/gev2-bundle.sh` |
-| Imágenes de prueba del registro | `/tmp/gev2/out/bench/proof` (12 MB, 46 archivos) | en parte; conviene copiarlas a la carpeta del proyecto |
+| Imágenes de prueba del registro | `/tmp/gev2/out/bench/proof` (unas 50 imágenes, 12 MB) | en parte; conviene copiarlas a la carpeta del proyecto |
 | Captura de movimiento original | `/tmp/gev2/mocap` (536 MB) | descarga pública; solo hace falta para rehacer `motion/library.npz`, que sí está en el repositorio |
 | Mallas originales de MakeHuman | `/tmp/gev2/mh` (143 MB) | descarga pública; solo para cambiar los cuerpos |
 

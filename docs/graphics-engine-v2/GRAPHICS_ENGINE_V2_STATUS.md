@@ -1,7 +1,7 @@
 # Estado del Graphics Engine V2
 
-Fecha: 23 de diciembre de 2026, 05:10 UTC. Base: commit `5c0d912` más la rama `gev2/w3-bench`. Las marcas `OLA3` esperan los resultados de los equipos que todavía trabajan;
-las rellena quien dirige la noche.
+Fecha: 23 de diciembre de 2026, 05:10 UTC. Base: commit `5c0d912` más la rama `gev2/w3-bench`. Las marcas `OLA3` esperan los resultados de los equipos
+que todavía trabajan; las rellena quien dirige la noche.
 
 ## 1. En cinco frases
 1. Hay un motor gráfico nuevo que funciona de principio a fin: de una jugada escrita en 23 líneas a un vídeo con cuerpos, balón, cámaras, efectos y rótulos.
@@ -71,7 +71,7 @@ laboratorio no podían correr juntas; la jugada de ejemplo tenía tres cuerpos q
 - Una prueba con espectadores, ni siquiera de una sola imagen.
 - Un entrenador mirando las cinco jugadas.
 - Probar otra máquina, una tarjeta gráfica o Unreal Engine.
-- Comprobar una jugada de más de unos 15 segundos.
+- Montar una jugada larga. Los cuerpos se han calculado y medido hasta 25 s (`z23-main`); los montajes de esta noche usan jugadas de 6 a 10 s.
 
 ## 6. Dónde está cada cosa
 | Qué | Dónde |

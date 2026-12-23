@@ -286,6 +286,7 @@ class Hands(unittest.TestCase):
                 h, f = A.players[c['who']].hands, int(round(c['t'] * FPS))
                 self.assertGreater(max(h['open.L'][f], h['open.R'][f]), 0.8, f'{p} {c}')
 
+    @unittest.skipUnless(FILES, 'needs finished files')
     def test_round_trip_and_files_without_hands(self):
         A = Anim.load(os.path.join(ANIM, FILES[0] + '.anim.json'))
         a = next(iter(A.players.values()))
