@@ -323,19 +323,27 @@ def bundle_key(serve):
     return f.stat().st_size if f.exists() else 0
 
 
-# ---------------------------------------------------------------- old automatic framing (the "Tactical Master Camera" of the last reels) against the smart camera
-def old_auto(pid, time, seconds, ids, yaw=0, pitch=37, fov=39, safe=(0.03, 0.03, 0.17, 0.16), step=0.2):
-    """camera keys of the old automatic framing: tmc() of the reels (lm2_lib.py) on template/scripts/tactical_framing.py, given the players that matter"""
+# ---------------------------------------------------------------- old automatic framing (template/scripts/tactical_framing.py) against the smart camera
+RIM = (0.0, 1.575, 3.05)
+OLD_RULES = {   # the two ways the last reels use it: cam() of Zone Overload V002 (one still frame around the players that matter and the rim), tmc() of The Point Guard V3 (goes along, nearest)
+    'zone overload': {'fix': True, 'extra': [RIM], 'pitch': 42, 'fov': 40, 'safe': (0.05, 0.05, 0.16, 0.2), 'dmin': 7.0},
+    'point guard': {'pitch': 50, 'fov': 40, 'safe': (0.05, 0.05, 0.15, 0.2), 'dmin': 7.0, 'move': {'max_speed': 3.0, 'max_zoom': 0.2, 'widen_only': False}}}
+
+
+def old_auto(pid, time, seconds, ids, rule='zone overload', yaw=0, step=0.2):
+    """camera keys of the old automatic framing for a shot, given the players that matter"""
     sys.path.insert(0, str(T / 'scripts'))
     from tactical_framing import body_pts, fit_orbit, master_keys
-    A, out, n = play(pid), [], round(seconds / step)
+    A, out, all_, n, q = play(pid), [], [], round(seconds / step), OLD_RULES[rule]
     at = lambda q, t: next(([a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u] for a, b in zip(q, q[1:]) for u in [(t - a[0]) / max(1e-9, b[0] - a[0])] if a[0] <= t <= b[0]), q[-1][1:3] if t > q[0][0] else q[0][1:3])      # noqa: E731
+    fit = lambda P: fit_orbit(P, yaw, q['pitch'], q['fov'], 1080 / 1920, safe=q['safe'], dmin=q['dmin'], dmax=60.0)      # noqa: E731
     for i in range(n + 1):
         lt = i * seconds / n
         t = next((a[1] + (b[1] - a[1]) * (lt - a[0]) / max(1e-9, b[0] - a[0]) for a, b in zip(time, time[1:]) if a[0] <= lt <= b[0] + 1e-9), time[-1][1])
-        P = [q for la in (0.0, 0.3) for i_ in ids for q in body_pts(at(A['tracks'][i_], min(A['duration'], t + la)))]
-        out.append((r3(lt), fit_orbit(P, yaw, pitch, fov, 1080 / 1920, safe=safe, dmin=4.5)))
-    return master_keys(out, max_speed=1.2, max_zoom=0.1, widen_only=True)
+        P = [z for la in (0.0, 0.3) for i_ in ids for z in body_pts(at(A['tracks'][i_], min(A['duration'], t + la)))] + q.get('extra', [])
+        all_ += P
+        out.append((r3(lt), fit(P)))
+    return [{'at': 0, 'rig': {'type': 'orbit', **fit(all_)}}] if q.get('fix') else master_keys(out, **q['move'])
 
 
 def cam_tool(*a):
@@ -346,7 +354,7 @@ def cam_tool(*a):
 
 
 def camera_moments(pid, beats=('action', 'detail', 'payoff')):
-    """three moments of a play as the smart camera films them (the plan of `gev2-cam.mts auto`), and the old automatic framing at the same play second with the same players"""
+    """three moments of a play as the smart camera films them (the plan of `gev2-cam.mts auto`), and the old automatic framing of the same shot with the same players"""
     f, g = OUT / f'auto-{pid}.json', OUT / f'moments-{pid}.json'
     OUT.mkdir(parents=True, exist_ok=True)
     cam_tool('auto', pid, f, '--style', 'signature', '--seconds', 14)
@@ -358,10 +366,9 @@ def camera_moments(pid, beats=('action', 'detail', 'payoff')):
     for i, s in enumerate(E['shots']):
         t = G['time'][i][1]
         ids = sorted({q for e in s['cam']['essential'] for q in e['ids'] if e['t0'] - 0.05 <= t <= e['t1'] + 0.05} or {q for e in s['cam']['essential'] for q in e['ids']})
-        k = old_auto(pid, s['time'], s['duration'], ids)
-        near = min(k, key=lambda q: abs(q['at'] - s['duration'] / 2))
-        out.append({'play': pid, 't': t, 'beat': s['cam']['beat'], 'ids': ids, 'smart': G['camera'][i]['rig'], 'old': near['rig'], 'spec': s,
-                    'old_keys': old_auto(pid, s['time'], s['duration'], sorted({q for e in s['cam']['essential'] for q in e['ids']}))})      # a whole shot: everybody who matters in it
+        everybody = sorted({q for e in s['cam']['essential'] for q in e['ids']})
+        k = {rule: old_auto(pid, s['time'], s['duration'], everybody, rule) for rule in OLD_RULES}
+        out.append({'play': pid, 't': t, 'beat': s['cam']['beat'], 'ids': ids, 'smart': G['camera'][i]['rig'], 'old': k['zone overload'][0]['rig'], 'spec': s, 'old_keys': k})
     return out
 
 
@@ -512,7 +519,7 @@ def sheet_camera(serve, plays_=('gev2-spain', 'gev2-hammer', 'gev2-rotation')):
     P = new_cells(serve, list(D), D, size=(720, 1280))
     word = {'action': 'the action', 'detail': 'the detail', 'payoff': 'the finish'}
     rows = [[(f"{w}, {word[m['beat']]}", picture(P[f'{pid}-{i}-{k}'], 'new')) for w, k in (('Old', 'old'), ('Smart', 'smart')) for i, m in enumerate(L)] for pid, L in M.items()]
-    board('Camera: automatic framing, old rule and smart camera', rows, OUT / 'sheet_camera.jpg', 'All pictures come from the new engine, so only the camera differs. Same second, same essential players.')
+    board('Camera: automatic framing, old rule and smart camera', rows, OUT / 'sheet_camera.jpg', 'All pictures come from the new engine, so only the camera differs. Old: rule of the last zone reel, everybody who matters and the rim in one frame.')
 
 
 def plates(names, every=0):

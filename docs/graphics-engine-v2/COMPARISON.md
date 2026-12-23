@@ -45,12 +45,12 @@ Limits, so that nobody reads more into the numbers than they say:
 | largest jerk of a wrist (thousand m/s3) | 148 | 236 | **old** | same |
 | **Ball** | | | | |
 | errors / warnings (gravity, bounce, hands, travel, rim) | 62 / 29 | 0 / 5 | new | `N bodies` (`ball/validate.py`) |
-| **Framing**, 15 shots: old automatic framing against the smart camera, same essential players | | | | |
-| height of a player who matters, mean | 13.8 % of the frame | 26.5 % | new | `N framing` (`gev2-cam.mts check`) |
-| the smallest of them, mean of the shots | 12.8 % | 22.4 % | new | same |
-| whole body in the frame | 90 % of the time | 100 % | new | same |
-| ball in the frame | 78 % | 90 % | new, except the detail shots (hammer 16 %, Spain 48 %) | same |
-| hidden behind others | 0.4 % | 0.9 % | **old**, small | same |
+| **Framing**, 15 shots, the same players who matter. Old automatic framing with its two rules: last zone reel (Zone Overload V002, one still frame, rim included) / nearest rule (The Point Guard V3, goes along) | | | | |
+| height of a player who matters, mean | 10.0 % / 18.3 % of the frame | 26.5 % | new | `N framing` (`gev2-cam.mts check`) |
+| the smallest of them, mean of the shots | 9.2 % / 16.5 % | 22.4 % | new | same |
+| whole body in the frame, share of the time | 100 % / 95 % | 100 % | same / new | same |
+| ball in the frame | 98 % / 79 % | 90 % | **old zone rule** / new | same |
+| hidden behind others | 0.4 % / 1.7 % | 0.9 % | **old zone rule**, small / new | same |
 | **Picture**, medians of finished pictures of both engines. Contrast = colour distance (CIE Lab) of the shirt or the ball to what lies directly beside it | | | | |
 | two tactical pictures: attack / defence / ball | 29 / 46 / 29 | 41 / 45 / 32 | new, defence the same | `N pictures light-wide who` |
 | seven near pictures: attack / defence / ball | 49 / 55 / 62 | 28 / 40 / 51 | **old** | `N pictures light-close dribble crossover screen closeout shot finish` |
@@ -75,7 +75,8 @@ Limits, so that nobody reads more into the numbers than they say:
   movement, catch). LOOK.md says no sharp close-ups of the crowd; a corner catch asks for a camera that has the floor or distant stands behind the player.
 - **More things can get into the picture**: shot clock, banners, scoreboard, heads of the front row. Two cameras of these sheets had to move for that reason.
   The old hall had nothing that could.
-- **The smart camera** hides an essential player a little more often (0.4 to 0.9 % of the time), and its detail shots leave the ball outside (hammer 84 %, Spain 52 % of the shot).
+- **The smart camera pays for its size.** The rule of the last zone reel keeps the ball in the frame 98 % of the time, the smart camera 90 %: its detail shots look at a
+  screen and leave the ball outside (hammer 84 %, Spain 52 % of the shot). The shot before and after must say where the ball is.
 - **Preparation.** The old engine works out the bodies while it renders: one play file is enough. The new one needs the baked motion first (`tools/gev2/bodies.py`,
   2.0 to 2.4 MB per play) and a fresh bundle when anything in `public` changes. A play that is edited and not baked again shows the old movement.
 - **More to look after**: 31 MB in `template/public/gev2`, a motion library made from the CMU database, bodies made from MakeHuman, Blender to build the athletes
@@ -85,6 +86,8 @@ Limits, so that nobody reads more into the numbers than they say:
 
 - **Every published or approved video stays in the old engine.** Nothing of it was changed, a correction there needs no baking and no new look.
 - **White attack against dark defence** in low cameras: easier to find than the navy attack (section 3).
+- **One still frame with everybody and the rim** for the first look at a set. The players are small (10 % of the frame), but nothing is missing. The new engine can film it
+  too (preset `halfCourt`); a piece should not lose it.
 - **An empty background.** Nothing competes with the play. For explanations the new engine has the same quality only in `tacticalPro`, not in the full hall.
 - **Flat labels.** A white plate with navy letters is read at once on any ground. The new labels stand in the scene without a plate and need the darker floor or the
   dimmed picture around them.

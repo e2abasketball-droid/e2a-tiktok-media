@@ -2,7 +2,7 @@
 """Numbers of both engines on the same five plays, for docs/graphics-engine-v2/COMPARISON.md. No render, no lock (the picture part reads finished cells), except `cost`.
 
   python3 tools/gev2/compare_numbers.py bodies [--old DIR] [--new DIR]     feet, bodies, ball: slide.py, behaviour.py, ball/validate.py on the baked motion of both engines
-  python3 tools/gev2/compare_numbers.py framing                            old automatic framing against the smart camera in 15 shots (gev2-cam.mts check)
+  python3 tools/gev2/compare_numbers.py framing                            old automatic framing (its two rules) against the smart camera in 15 shots (gev2-cam.mts check)
   python3 tools/gev2/compare_numbers.py pictures [cell ...]                contrast of the teams and the ball against the floor, crushed and blown pixels, lines and digits at 360 px
   python3 tools/gev2/compare_numbers.py cost                               seconds per frame of the same moving picture, both engines in one hold of the render lock
   options: --json out.json
@@ -58,7 +58,7 @@ def framing(plays=K.FIVE, beats=('action', 'detail', 'payoff')):
     for pid in plays:
         for m in K.camera_moments(pid, beats):
             r = {'play': pid, 'beat': m['beat'], 'ids': m['ids']}
-            for w, cam in (('smart', m['spec']['camera']), ('old', m['old_keys'])):
+            for w, cam in (('smart', m['spec']['camera']), *(('old, ' + k, v) for k, v in m['old_keys'].items())):
                 f, g = tempfile.mktemp(suffix='.json'), tempfile.mktemp(suffix='.json')
                 pathlib.Path(f).write_text(json.dumps(dict(m['spec'], camera=cam)))
                 K.cam_tool('check', f, '--json', g)
@@ -222,7 +222,7 @@ def main():
         R, S = framing(), {}
         for r in R:
             say = f"{r['play'][5:]:9s}{r['beat']:8s}"
-            for e in ('old', 'smart'):
+            for e in (*('old, ' + k for k in K.OLD_RULES), 'smart'):
                 q = r[e]['players']
                 v = {'height': 100 * np.mean([z['height'] for z in q]), 'smallest': 100 * min(z['height'] for z in q), 'inside': 100 * np.mean([z['inside'] for z in q]), 'hidden': 100 * np.mean([z['hidden'] for z in q]), 'ball': 100 * r[e]['ball']['inside']}
                 S.setdefault(e, []).append(v)
