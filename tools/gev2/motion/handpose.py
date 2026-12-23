@@ -139,6 +139,46 @@ def hand_weights(A, play):
     return out
 
 
+CHIN_UP = 0.13          # m: centre of the ball over the base of the skull = the ball at the forehead, elbows out
+
+
+def keep_high(A, play):
+    """a big man who catches high near the ring does not bring the ball down between the defenders: from the catch of a lob to his finish the ball stays at the height of his
+    forehead, in front of it; both hands go with it. Returns {player: [lowest ball over the base of the skull before, after]} in metres"""
+    from gev2.ball.common import arm_ik, chest_frame, hands, refresh_arm_morphs
+    n, X, out = A.n, A.ball.pos, {}
+    owner = expand(A.ball.holder_rle, n)
+    ev = play['ball']
+    for i, e in enumerate(ev):
+        fin = next((q for q in ev[i + 1:] if q['type'] != 'hold'), None)
+        if e['type'] != 'pass' or not e.get('lob') or not fin or fin['type'] not in ('layup', 'shot') or fin['player'] != e['to'] or fin['t0'] - e['t1'] > 1.5:
+            continue
+        pid, k = e['to'], np.arange(n)
+        m = (owner == pid) & (k >= e['t1'] * FPS - 1) & (k <= fin['t0'] * FPS + 1)
+        if not m.any():
+            continue
+        J = A.joints(pid)
+        head, fw = gauss(J['head'], 2), chest_frame(A, pid)[0]
+        need = np.where(m, np.maximum(0, head[:, 2] + CHIN_UP - X[:, 2]), 0.0)
+        if need.max() < 0.02:
+            continue
+        lift = need
+        for _ in range(4):                                      # smooth in time and never less than what is needed
+            lift = np.maximum(gauss(lift[:, None], 3.0)[:, 0], need)
+        lift = gauss(lift[:, None], 1.5)[:, 0] * smooth01((k - e['t1'] * FPS) / 5) * smooth01((fin['t0'] * FPS - k) / 6)
+        room = np.maximum(0, 0.32 - ((X - head) * fw).sum(1)) * smooth01(lift / 0.08)        # not in his face
+        move = lift[:, None] * np.array([0, 0, 1.0]) + room[:, None] * fw
+        on = np.abs(move).max(1) > 1e-4
+        for s in 'LR':
+            h = hands(A, pid)[s]
+            arm_ik(A, pid, s, h.palm + move, h.n, on.astype(float), cw=np.zeros(n))
+        low = float((X[:, 2] - head[:, 2])[m].min())
+        A.ball.pos = X = X + move
+        refresh_arm_morphs(A, pid)
+        out[pid] = [round(low, 2), round(float((X[:, 2] - head[:, 2])[m].min()), 2)]
+    return out
+
+
 def palms_back(A):
     """the stages between the ball and this one (life in the trunk, bodies that make room) move an arm a few centimetres: palms that hold or touch the ball go back onto
     its surface. The hand keeps its angle, the correction fades out while the ball is away. Returns the largest move in metres"""
@@ -184,11 +224,12 @@ def main():
     A = Anim.load(a.anim)
     with open(a.play) as f:
         play = json.load(f)
+    high = keep_high(A, play)
     back = palms_back(A)
     for pid, w in hand_weights(A, play).items():
         A.players[pid].hands = w
     A.save(a.out or a.anim)
-    print('hands', A.play, '%d players' % len(A.players), 'palms back on the ball %.1f cm' % (100 * back), '->', a.out or a.anim)
+    print('hands', A.play, '%d players' % len(A.players), 'palms back on the ball %.1f cm' % (100 * back), *(['ball kept high', high] if high else []), '->', a.out or a.anim)
 
 
 if __name__ == '__main__':

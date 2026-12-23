@@ -2,6 +2,7 @@
 """The laboratory of hands and ball.
 
   python3 tools/gev2/ball/lab.py play [gev2-lab-ball]                        scenario -> template/tactical/plays/<id>.json (one handler, eight tests, their time marks)
+  python3 tools/gev2/ball/lab.py strip a.anim.json [b.anim.json] --who O1 --times 1,1.1 --views 40,130 --out s.jpg      the real mesh, a camera that goes with him
   python3 tools/gev2/ball/lab.py table a.anim.json [b.anim.json] [--play P]  figures per state of the ball: palm to surface, slide on the hand, floor contact, height, period,
                                                                             spin, wrist angle. They know the state: a ball between two bounces is free, not lost
 
@@ -161,12 +162,44 @@ def show(res):
             print(f'| floor | {k} | ' + ' | '.join(str(f.get('bounces', {}).get(k, '-')) for f in F) + ' |')
 
 
+def strip(files, who, times, out, views, size=(230, 330), dist=2.6, z=0.8, labels=None):
+    """real light mesh without a browser, one row per file and camera; the camera goes with the player and is given against his chest: 0 = from the front, 90 = from his right"""
+    sys.path[:0] = [os.path.join(ROOT, 'tools', 'gev2', 'motion'), os.path.join(ROOT, 'tools', 'gev2')]
+    import meshstrip as M
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+    from gev2.ball.common import chest_frame
+    An, (W, H) = [M.Anim.load(x) for x in files], size
+    im = Image.new('RGB', (W * len(times), H * len(An) * len(views)))
+    D, font = ImageDraw.Draw(im), ImageFont.load_default(15)
+    for r, (v, k) in enumerate((v, k) for v in views for k in range(len(An))):
+        A = An[k]
+        fwd = chest_frame(A, who)[0]
+        for c, t in enumerate(times):
+            f = min(A.n - 1, int(round(t * M.FPS)))
+            y = np.mean(fwd[max(0, f - 9):f + 10], 0)
+            yaw = np.degrees(np.arctan2(y[1], y[0])) - v                        # where the camera stands, seen from him
+            m = 0.5 * (A.players[who].hips[f] + A.ball.pos[f])
+            cam = M.Cam([m[0], m[1], z], dist, 83, yaw - 90, 40, W * M.SS, H * M.SS)
+            ids = [q for q, p in A.players.items() if q == who or 0.4 < float((np.append(p.hips[f, :2], 1.0) - cam.pos) @ cam.fwd) - dist < 5]
+            im.paste(M.cell(A, f, ids, cam).resize((W, H), Image.LANCZOS), (c * W, r * H))
+            D.text((c * W + 6, r * H + 5), f'{(labels or [""] * len(An))[k]} {t:.2f}', font=font, fill=(255, 220, 120), stroke_width=2, stroke_fill=(0, 0, 0))
+    im.save(out, quality=86)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=['play', 'table'])
+    ap.add_argument('cmd', choices=['play', 'table', 'strip'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--play')
     ap.add_argument('--json')
+    ap.add_argument('--who', default='O1')
+    ap.add_argument('--times')
+    ap.add_argument('--views', default='40')
+    ap.add_argument('--labels')
+    ap.add_argument('--out')
+    ap.add_argument('--dist', type=float, default=2.6)
+    ap.add_argument('--z', type=float, default=0.8)
     a = ap.parse_args()
     if a.cmd == 'play':
         for i in a.args or ['gev2-lab-ball']:
@@ -176,6 +209,9 @@ def main():
             with open(out, 'w') as f:
                 json.dump(p, f, separators=(',', ':'))
             print('lab', i, '%.1f s' % p['duration'], ' '.join('%s %.2f-%.2f' % tuple(x) for x in p['gev2']['tests']), '->', out)
+    elif a.cmd == 'strip':
+        strip(a.args, a.who, [float(x) for x in a.times.split(',')], a.out, [float(x) for x in a.views.split(',')], dist=a.dist, z=a.z, labels=a.labels.split(',') if a.labels else None)
+        print(a.out)
     else:
         res = table(a.args)
         show(res)

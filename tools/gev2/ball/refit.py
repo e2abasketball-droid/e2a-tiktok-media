@@ -693,10 +693,11 @@ class Refit:
         n, t = self.n, self.T
         hip = self.A.players[pid].hips
         vb = np.gradient(gsm(hip, 0.08 * self.fps), axis=0) * self.fps * [1, 1, 0]
-        out = {'w': np.zeros(n), 'path': {s: np.zeros((n, 3)) for s in 'LR'}, 'fly': {s: np.zeros(n, bool) for s in 'LR'}}
+        out = {'w': np.zeros(n), 'pole': np.zeros(n), 'path': {s: np.zeros((n, 3)) for s in 'LR'}, 'fly': {s: np.zeros(n, bool) for s in 'LR'}}
         for d in self.live[pid]:
             a, z = d.bounces[0].tp, d.bounces[-1].tc
             out['w'] = np.maximum(out['w'], smooth((t - a + 0.25) / 0.15) * smooth((z + 0.30 - t) / 0.20))
+            out['pole'] = np.maximum(out['pole'], smooth((t - a + 0.25) / 0.15) * smooth((z + 0.05 - t) / 0.20))      # the elbow is back where the gather of the file wants it when the ball comes up for the last time
             for b in d.bounces:
                 if b.s0 != b.s1:
                     continue
@@ -833,7 +834,7 @@ class Refit:
                 po = {}
                 if led is not None:
                     rt, busy = self.frame(pid)[1], (on & (w[:, 0] > 0.3)) | led['fly'][s]
-                    po = dict(pole_to=-fwd * ELBOW[0] - UP * ELBOW[1] + rt * (ELBOW[2] * (1 if s == 'R' else -1)), pole_w=smooth(1 - distance(busy) / (0.25 * self.fps)) * led['w'] if busy.any() else np.zeros(n))
+                    po = dict(pole_to=-fwd * ELBOW[0] - UP * ELBOW[1] + rt * (ELBOW[2] * (1 if s == 'R' else -1)), pole_w=smooth(1 - distance(busy) / (0.25 * self.fps)) * led['pole'] if busy.any() else np.zeros(n))
                 r = arm_ik(A, pid, s, h[s].palm + d, n_to, (np.abs(d).sum(1) > 1e-5).astype(float), cw=cw, **po)
                 stat['wrist_move_max'] = max(stat['wrist_move_max'], float(r['disp'].max()))
                 far = on & (r['gap'] > 0.02)                     # the arm is already straight: the body has to come down / closer
