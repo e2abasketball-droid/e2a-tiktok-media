@@ -80,6 +80,14 @@ def say(e):
     return SAY.get((e['type'], e.get('kind'))) or SAY[(e['type'], None)]
 
 
+def over_heads(word):
+    """metres above the floor at which the word behind the baseline stands in the cover camera, so that the two players in front hide its lower third and no more: a long word has lower letters,
+    so it stands higher"""
+    F, s = json.loads((R / 'template/src/gev2/edit/anton-outlines.json').read_text()), word.upper()
+    wide = (sum(F['g'].get(c, [500])[0] for c in s) + sum(F['k'].get(s[i:i + 2], 0) for i in range(len(s) - 1)) + 0.012 * F['em'] * (len(s) - 1)) / F['cap']      # width in cap heights
+    return round(1.87 - 4.6 / wide / 3, 2)
+
+
 def tree(p, d, options, ps):
     """arguments of the decision tree for the option he takes: its ring lies where the ball is caught, its arc is the way the ball really flies. Same order as `optionsOf` in vfx/catalogue.ts: the
     one he takes comes last"""
@@ -139,10 +147,10 @@ def build(pid):
     ring = {'effect': 'playerRing', 'players': [p.holder(a['t0'])], 'geometry': {'state': 'handler'}}
     near = {'pitch': [72, 77], 'like': {'pitch': 75}, 'fov': [32, 38], 'goal': 0.34, 'max': 0.5}        # tactical, but from the first rows: the basket stands right over the players, who fill the width
 
-    # 1 hook, the cover of the reel: the name of the play stands on the boards behind the baseline, over the heads of the ball handler and his man; everything is there in the first frame
+    # 1 hook, the cover of the reel: the name of the play stands behind the baseline, over the boards and over the heads of the ball handler and his man (they hide its lower third); everything is there in the first frame
     who = p.holder(max(0.3, a0 - 0.5)) or ball
     shot('hook', 2.0, keys((0, max(0.05, a0 - 1.5)), (2.0, a0)), 'cover', {'ids': [who], 'key': a0 - 0.7, 'moves': [{'move': 'pushIn', 'k': 0.06}]}, 'the play begins',
-         fx=[{'fx': 'worldType', 'args': {'lines': [row['word']], 'at': [0, -2.78], 'z': 1.0, 'fit': 0.9, 'maxH': 3.0, 'look': 'signature', 'from': -0.9, 'fitAt': 1.0}}], focus=[{'at': 0, 'on': who, 'aperture': 0.03, 'range': 14}])
+         fx=[{'fx': 'worldType', 'args': {'lines': [row['word']], 'at': [0, -2.78], 'z': over_heads(row['word']), 'fit': 0.97, 'maxH': 3.0, 'look': 'signature', 'from': -0.9, 'fitAt': 1.0}}], focus=[{'at': 0, 'on': who, 'aperture': 0.03, 'range': 14}])
     # 2 first cause, near real time, contact on the beat
     shot('cause1', 2.0, keys((0, a0), (1.0, a['t0'] + 0.02), (2.0, a1)), 'elevated', {'ids': p.close([p.holder(a['t0']), *pair(a), pair(b)[0]], a['t0']), 'rim': True, 'yaw': [-60, 60], **near, 'safe': LOW, **writes_at(a)}, a['text'],
          [{**ring, 'clip': [0.1, 0.98]}, mark(a, [0.98, 2.0])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.05, 'range': 9}])
