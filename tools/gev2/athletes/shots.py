@@ -12,7 +12,7 @@ OLD = dict(old=True, glb=R + '/template/public/players3d/e2a_player_off_v32.glb'
 SC = {'base': 1.88 / 2.1, 'escolta': 1.96 / 2.1, 'alero': 2.02 / 2.1, 'ala-pivot': 2.07 / 2.1, 'pivot': 2.13 / 2.1}
 POSE = {  # stress poses from the baked V3.3 animations
     'stance': ('zo-main', 'X1', 426), 'lowstance': ('lab-lm-right-v4', 'X4', 72), 'sprint': ('hammer-a-skip-ss', 'O4', 68), 'layup': ('e2al9-iso', 'O2', 239), 'overhead': ('spain-a-roll-ss', 'O5', 202),
-    'shot': ('hammer-a-skip-ss', 'O2', 192), 'screen': ('lab-lm-right-v4', 'O5', 150), 'dribble': ('spain-a-roll-ss', 'O1', 60), 'rest': None}
+    'shot': ('hammer-a-skip-ss', 'O2', 192), 'screen': ('hammer-a-skip-ss', 'O4', 144), 'dribble': ('spain-a-roll-ss', 'O1', 60), 'rest': None}
 
 
 def ath(prof, pose='rest', at=(0, 0), yaw=0, kit='white', num='23', **k):

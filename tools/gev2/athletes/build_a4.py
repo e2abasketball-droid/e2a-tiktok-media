@@ -490,7 +490,7 @@ def build_profile(prof, t, ref, lods=('0', '1')):
         # ---- skin
         B = t.body if lod == '0' else t.body1
         S = B['S']
-        Vs = S @ (V - Nb * t.shrink[:, None] * (1.0 if lod == '0' else 1.9))
+        Vs = S @ (V - Nb * t.shrink[:, None] * (1.0 if lod == '0' else 2.6))
         p = Part('E2A_Body', 'E2A_skin', Vs, B['T'], B['UV'], S @ W, weld=B['weld'])
         N0 = S @ Nb; p.N = N0 / np.linalg.norm(N0, axis=1, keepdims=True)
         p.morphN = {}

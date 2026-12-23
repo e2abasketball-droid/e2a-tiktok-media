@@ -639,6 +639,44 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
 
 
 # ------------------------------------------------------------------------------------------------ optional meshes
+def clip_tris(T, n, s):
+    """cut a triangle list along s = 0, keep s > 0; returns the new triangles and the interpolation matrix rows (i, j, t)"""
+    rows, cut, out = [(i, i, 0.0) for i in range(n)], {}, []
+
+    def mid(i, j):
+        k = (min(i, j), max(i, j))
+        if k not in cut:
+            cut[k] = len(rows); rows.append((k[0], k[1], s[k[0]] / (s[k[0]] - s[k[1]])))
+        return cut[k]
+    for t in T.tolist():
+        poly = []
+        for q in range(3):
+            i, j = t[q], t[(q + 1) % 3]
+            if s[i] > 0: poly.append(i)
+            if (s[i] > 0) != (s[j] > 0): poly.append(mid(i, j))
+        out += [[poly[0], poly[q], poly[q + 1]] for q in range(1, len(poly) - 1)]
+    r = np.array(rows); m = len(r); ix = np.arange(m)
+    S = sp.csr_matrix((np.r_[1 - r[:, 2], r[:, 2]], (np.r_[ix, ix], np.r_[r[:, 0], r[:, 1]].astype(int))), (m, n))
+    return np.array(out), S
+
+
+def skin_layer(name, b, V, Nb, W, corr, mask, cuts, off):
+    """compression sleeve: the skin itself, a few mm out, same weights and correctives, so it fits in every pose;
+    `cuts` = scalar fields, the piece ends in a clean line where one of them is 0"""
+    F = b.F[mask[b.F].all(1)]
+    used = np.unique(F); mp = -np.ones(NBODY, int); mp[used] = np.arange(len(used)); T = tris_of(mp[F])
+    S = sp.identity(len(used), format='csr')
+    for c in cuts:
+        T, S1 = clip_tris(T, S.shape[0], S @ c[used]); S = S1 @ S
+    keep = np.unique(T); mp = -np.ones(S.shape[0], int); mp[keep] = np.arange(len(keep)); T = mp[T]; S = S[keep]
+    o = np.full(len(keep), off)
+    for lp in boundary_loops(T, len(keep)):
+        o[lp] = 0.0006                                         # the edge closes on the skin
+    P = S @ V[used] + (S @ Nb[used]) * o[:, None]
+    C = {k: S @ d[used] for k, d in corr.items()}
+    return Part(name, 'E2A_accessory', P, T, np.tile([0.5 / 14, 0.0], (len(P), 1)), S @ W[used], {k: d for k, d in C.items() if np.abs(d).max() > 2e-4}, optional=True)
+
+
 def extras(prof, b, ref, t, V, Nb, W, corr, faces):
     J = b.J; out = []
     dz = b.J['head____head'] - ref.J['head____head']
@@ -651,12 +689,13 @@ def extras(prof, b, ref, t, V, Nb, W, corr, faces):
         ids = region_ids(b, [5, 6, 4], s_)
         out.append(limb_part(f'E2A_Wristband_{s_}', 'E2A_accessory', limb_tube(V, b.F, ids, w + d * 0.028, w + d * 0.098, 5, 16, 0.0050, W), True))
     w, e, sh = J['wrist.R____head'], J['lowerarm01.R____head'], J['upperarm01.R____head']
-    ids = region_ids(b, [4, 5, 6], 'R')
-    top = e + (sh - e) * 0.42
-    out.append(limb_part('E2A_ArmSleeve_R', 'E2A_accessory', limb_tube(V, b.F, ids, w + (e - w) * 0.10, top, 24, 16, 0.0022, W, corr), True))
+    fr = lambda a, c: ((V - a) @ (c - a)) / ((c - a) @ (c - a))
+    r = b.reg[:NBODY]; right = V[:, 0] < 0
+    out.append(skin_layer('E2A_ArmSleeve_R', b, V, Nb, W, corr, right & np.isin(r, [4, 5, 255]) & (V[:, 2] > 0.9) & (fr(w, e) > -0.15) & (fr(e, sh) < 0.70),
+                          [fr(w, e) - 0.10, 0.46 - fr(e, sh)], 0.0030))
     k, hp, an = J['lowerleg01.L____head'], J['upperleg01.L____head'], J['foot.L____head']
-    ids = region_ids(b, [7, 8, 255], 'L')
-    out.append(limb_part('E2A_KneeSleeve_L', 'E2A_accessory', limb_tube(V, b.F, ids, k + (an - k) * 0.24, k + (hp - k) * 0.24, 13, 20, 0.0026, W, corr), True))
+    out.append(skin_layer('E2A_KneeSleeve_L', b, V, Nb, W, corr, ~right & np.isin(r, [7, 8, 255]) & (V[:, 2] < 0.9) & (fr(k, an) < 0.45) & (fr(k, hp) < 0.45),
+                          [0.24 - fr(k, an), 0.24 - fr(k, hp)], 0.0034))
     for st in ('twists', 'curls', 'afro'):
         if st != DEFAULT[prof]['hair']:
             p = hair(st, b, ref, t, V, Nb, faces, '0')[0]
