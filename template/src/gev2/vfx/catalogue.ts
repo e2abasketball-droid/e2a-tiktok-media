@@ -65,7 +65,7 @@ const posAt = (o: Build, t: number) => (id: string): V2 | null => {
 export const quietSide = (o: Build, id: string, t0: number, t1: number): number => {
   const T = [t0, (t0 + t1) / 2, t1], all = Object.keys((o.play as any).tracks).filter((k) => k !== id);
   let best = 0, m = -1;
-  for (const [deg, x, y] of [[0, 0, 1.2], [90, -1.25, 0.25], [-90, 1.25, 0.25]]) { const d = Math.min(...T.map((t) => { const p = posAt(o, t)(id)!; return Math.min(...all.map((k) => { const q = posAt(o, t)(k)!; return Math.hypot(q[0] - p[0] - x, q[1] - p[1] - y); })); })) + (deg ? 0 : 0.15) - (Math.abs(posAt(o, t0)(id)![0] + x) > 7 ? 3 : 0); if (d > m) { m = d; best = deg; } }
+  for (const [deg, x, y] of [[0, 0, 1.2], [90, -1.25, 0.25], [-90, 1.25, 0.25]]) { const d = Math.min(...T.map((t) => { const p = posAt(o, t)(id)!; return Math.min(...all.map((k) => { const q = posAt(o, t)(k)!; return Math.hypot(q[0] - p[0] - x, q[1] - p[1] - y); })); })) + (deg ? 0 : 0.6) - (Math.abs(posAt(o, t0)(id)![0] + x) > 7 ? 3 : 0); if (d > m) { m = d; best = deg; } }
   return best;
 };
 /** what a set screen in the way adds to the time of the nearest defender (the intelligence counts it, the live measure of the painter does not) */

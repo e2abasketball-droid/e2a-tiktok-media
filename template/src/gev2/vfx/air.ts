@@ -84,8 +84,8 @@ registerFx('column', (a, pal, ink) => {
   g.translate(0, H / 2, 0);
   const u = {c: {value: new THREE.Color(a.color ?? pal.attack)}, k: {value: 1}, H: {value: H}, s: {value: 0}, on: {value: 1}};
   const m = light('varying vec3 n, v; varying float h; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); h = position.y; gl_Position = projectionMatrix * mv; }',
-    `varying vec3 n, v; varying float h; uniform vec3 c; uniform float k, H, s, on; void main(){ float f = abs(dot(normalize(n), normalize(v))); float e = pow(clamp(1.0 - f, 0.0, 1.0), 1.4) * smoothstep(0.0, 0.2, f); float y = clamp(h / H, 0.0, 1.0);
-      float rise = pow(0.5 + 0.5 * cos(6.2831853 * (y * 2.2 - s)), 14.0); float l = (0.10 + 0.95 * e + 0.22 * rise) * pow(1.0 - y, 1.9) * smoothstep(on + 0.02, on - 0.12, y) * k; gl_FragColor = ${ink > 0.5 ? 'vec4(c, clamp(l * 0.7, 0.0, 1.0))' : 'vec4(c * l, 1.0)'}; }`, u, ink);
+    `varying vec3 n, v; varying float h; uniform vec3 c; uniform float k, H, s, on; void main(){ float f = abs(dot(normalize(n), normalize(v))); float e = pow(clamp(1.0 - f, 0.0, 1.0), 1.2) * smoothstep(0.0, 0.42, f); float y = clamp(h / H, 0.0, 1.0);
+      float rise = pow(0.5 + 0.5 * cos(6.2831853 * (y * 2.2 - s)), 14.0); float l = (0.06 + 1.0 * e + 0.16 * rise) * pow(1.0 - y, 2.3) * smoothstep(on + 0.02, on - 0.12, y) * k; gl_FragColor = ${ink > 0.5 ? 'vec4(c, clamp(l * 0.7, 0.0, 1.0))' : 'vec4(c * l, 1.0)'}; }`, u, ink);
   const o = new THREE.Mesh(g, m);
   return {object: o, update: (c: FxCtx) => {
     const p = typeof a.on === 'string' ? c.foot(a.on) : a.on;

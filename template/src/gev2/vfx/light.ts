@@ -11,8 +11,13 @@ export const tint = (h: string, a: number) => { const c = rgb(h); return `rgba($
 export const blend = (p: string, q: string, u: number) => { const a = rgb(p), b = rgb(q); return `#${a.map((x, i) => Math.round(x + (b[i] - x) * clamp(u)).toString(16).padStart(2, '0')).join('')}`; };
 /** one knob for the weight of all lines: the thinnest must survive a phone, 360 px wide */
 export const WEIGHT = 1.3;
-/** width factor, extra metres, alpha */
-const BED = [[7.5, 0.06, 0.09], [4.6, 0.04, 0.13], [2.8, 0.02, 0.2], [1.7, 0.01, 0.34]], HALO = [[9.5, 0.03, 0.035], [6.6, 0.02, 0.05], [4.4, 0.01, 0.08], [2.9, 0, 0.13], [1.8, 0, 0.24]];
+/** soft edge out of n strokes, widest first: [width factor, alpha]. The alphas are chosen so that the SUM falls off smoothly from `top` at the core to 0 at k1:
+ *  few strokes with a fixed alpha leave visible steps around every line on the dark key */
+const falloff = (k1: number, k0: number, n: number, top: number, pow: number): [number, number][] => {
+  let done = 0;
+  return Array.from({length: n}, (_, i) => { const u = (i + 1) / n, T = top * u ** pow, q = 1 - (1 - T) / (1 - done); done = T; return [k1 + (k0 - k1) * (i / (n - 1)), q]; });
+};
+const BED = falloff(8, 1.6, 7, 0.52, 1.7), HALO = falloff(11, 1.5, 11, 0.44, 2.3), AREA = falloff(1.6, 0.12, 9, 0.62, 2);
 
 export const beam = (g: G, p: Path2D, s: Beam, ink = 0) => {
   const w = (s.w ?? 0.06) * WEIGHT, A = g.globalAlpha * (s.a ?? 1), gl = s.glow ?? 1, un = (s.under ?? 1) * (1 - ink);
@@ -31,8 +36,8 @@ export const beam = (g: G, p: Path2D, s: Beam, ink = 0) => {
   g.lineJoin = 'round';
   g.setLineDash(s.dash ?? []);
   g.lineDashOffset = s.off ?? 0;
-  if (un > 0) for (const [k, m, q] of BED) { g.lineWidth = w * k + m; g.strokeStyle = paint('#000000', q * A * un); g.stroke(p); }
-  if (gl > 0) for (const [k, m, q] of HALO) { g.lineWidth = w * k + m; g.strokeStyle = paint(s.color, q * A * gl * (1 - 0.55 * ink)); g.stroke(p); }
+  if (un > 0) for (const [k, q] of BED) { g.lineWidth = w * k + 0.02; g.strokeStyle = paint('#000000', q * A * un); g.stroke(p); }
+  if (gl > 0) for (const [k, q] of HALO) { g.lineWidth = w * k + 0.02; g.strokeStyle = paint(s.color, q * A * gl * (1 - 0.55 * ink)); g.stroke(p); }
   g.lineWidth = w;
   g.strokeStyle = paint(s.color, A);
   g.stroke(p);
@@ -90,7 +95,7 @@ export const wash = (g: G, p: Path2D, color: string, a: V2, b: V2, lo: number, h
   g.clip(p);
   g.lineJoin = 'round';
   g.setLineDash([]);
-  for (const [w, k] of [[1.3, 0.12], [0.86, 0.16], [0.52, 0.22], [0.26, 0.3]]) { g.lineWidth = w; g.strokeStyle = gr(c, k); g.stroke(p); }
+  for (const [w, k] of AREA) { g.lineWidth = w; g.strokeStyle = gr(c, k * 1.15); g.stroke(p); }
   g.restore();
 };
 /** open arrow head of light at the end of a direction */
@@ -121,7 +126,7 @@ export const floorText = (g: G, text: string, x: number, y: number, size: number
   g.textBaseline = 'middle';
   g.lineJoin = 'round';
   const A = g.globalAlpha;
-  if (ink < 0.5) for (const [w, a] of [[58, 0.1], [36, 0.16], [18, 0.3]]) { g.lineWidth = w; g.globalAlpha = A * a; g.strokeStyle = '#000000'; g.strokeText(text, 0, 4); }
+  if (ink < 0.5) for (const [w, a] of [[70, 0.03], [58, 0.05], [46, 0.07], [34, 0.1], [22, 0.14], [12, 0.2]]) { g.lineWidth = w; g.globalAlpha = A * a; g.strokeStyle = '#000000'; g.strokeText(text, 0, 4); }
   g.globalAlpha = A;
   g.fillStyle = color;
   g.fillText(text, 0, 4);

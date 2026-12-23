@@ -65,7 +65,7 @@ const atlas = (p: string, names?: string[], style = styles[0]) => {
     // same angle, height and lens for all; the camera only goes where the idea is, as near as it fits
     const lit = (E.light?.(q.e, o) ?? []).flatMap((v) => (v.length > 3 ? [v.slice(0, 2), v.slice(2, 4)] : [v.slice(0, 2)])), P: number[][] = [...(q.n === 'shotArc' ? [at(shot.player, q.t), [0, 1.6]] : q.n === 'ballTrail' ? [at(first.from, q.t), at(first.to, q.t)] : E.cast(q.e).filter(Boolean).map((k) => at(k, q.t))), ...lit, ...(g.labels ?? []).filter((l) => Array.isArray(l.on)).map((l) => l.on as number[])];
     const yaw = Number(opt('yaw', '14')), pitch = Number(opt('pitch', '56'));
-    camera.push({at: i * 4, ease: 'hold', rig: {type: 'orbit', ...fit(P.length ? P : [at('O1', q.t)], yaw, pitch, Number(opt('dist', '10.5')), q.n === 'spacingGrid' ? 28 : 20), pitch, yaw, fov: 42}});
+    camera.push({at: i * 4, ease: 'hold', rig: {type: 'orbit', ...fit(P.length ? P : [at('O1', q.t)], yaw, pitch, Number(opt('dist', '10.5')), q.n === 'spacingGrid' ? 28 : 23), pitch, yaw, fov: 42}});
     return join(g, {calm});
   });
   const items: Items = join(...S), names2 = L.map((q) => q.n);
