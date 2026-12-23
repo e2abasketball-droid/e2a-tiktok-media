@@ -102,6 +102,8 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `score` | `{"home": {"name": "NAVY", "score": 71}, "away": {"name": "WHITE", "score": 70}, "period": "Q4", "clock": 18.4, "shot": 14, "ball": "home"}` | game situation. Clocks run with the PLAY: slow motion slows them |
 | `shotClock` | `{"from": 8.4}` | pressure of time; the last five seconds turn gold |
 | `player` | `{"id": "O1", "line": "Attacks the hip of the screener"}` | who to watch: number and role, never a name |
+| `heights` | `{"items": [{"id": "O1", "text": "1.88 m", "z": 2.04}, ...]}` | who is how tall: a gold line at the top of every head, the figure above it, from the left to the right |
+| `lineup`, more | `{"num": false, "stack": true, "px": 74, "y": 0.7, "scrim": false, "items": [{"id": "O2", "role": "White lab", "at": 0, "ink": "navy"}]}` | `at` = the cut to this player: the old words leave with his picture, the new ones rise in the new one. `num: false` no number on the card, `stack` one word per line, `px` size, `y` place, `scrim: false` no shade, `ink: "navy"` on a light picture |
 | `speed` | `{"id": "O5"}` or `{"id": "O5", "peak": true}` | km/h, measured in the baked motion of this play |
 | `distance` | `{"id": "X2", "from": 4.2, "label": "closeout"}` | metres covered since play second `from`, measured |
 | `possession` | `{"label": "Seconds on the ball"}` | who holds the ball and how long, from the ball track |
@@ -116,8 +118,7 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `track` | `{"on": "O5", "seconds": 1.3}` | signature line: the path really travelled |
 | `decision` | `{"event": {"type": "decision", "players": ["O1"]}}` | gold corners close around the moment, then the choice |
 | `mark` | `{}` | small logo in the corner |
-| `lineup` | `{"items": [{"id": "O1", "role": "Point guard", "line": "1.88 m", "at": 0}, ...]}` | one player after the other: number, position, one fact; `at` = second of the layer = the cut to this player: the old words leave with his picture, the new ones rise in the new one. `num: false` no number on the card, `stack: true` one word per line, `px` size, `y` place, `scrim: false` no shade, item `ink: "navy"` on a light picture |
-| `heights` | `{"items": [{"id": "O1", "text": "1.88 m", "z": 2.04}, ...]}` | who is how tall: a gold line at the top of every head, the figure above it, from the left to the right |
+| `lineup` | `{"items": [{"id": "O1", "role": "Point guard", "line": "1.88 m", "at": 0}, ...]}` | one player after the other: number, position, one fact; `at` = second of the layer |
 | `closing` | `{"line": "Read it. Then play it."}` | last card: navy, logo, MORE THAN A GAME. Give it 2.2 s or more and put a `"still": "navy"` shot under it. Over a dark hall: `ground: false`, with `w`, `y` (logo) and `pace` |
 
 ## 5. Transitions
