@@ -366,3 +366,15 @@ def test_whole_command_on_a_video(tmp_path, spec):
     assert not r['broken'], r['measured']
     assert abs(F['black']['t'] - 1.0) < 0.04 and 'flicker' in F and r['measured']['picture']['frames'] == 48
     assert r['verdict'] == 'FAIL' and 'length' not in F
+
+
+@baked
+def test_a_closing_card_is_not_judged_like_a_camera(tmp_path, spec):
+    f = str(tmp_path / 'e.json')
+    json.dump({'fps': 30, 'shots': [spec, {**copy.deepcopy(spec), 'duration': 2, 'still': 'navy', 'camera': []}], 'cuts': [{'after': 0, 'type': 'someTransition'}]}, open(f, 'w'))
+    p = Piece(f)
+    assert p.shots[1].still and abs(p.shots[1].start - 5.0) < 1e-6 and p.cuts[0]['frames'] == 12            # default of the editing layer
+    F, _ = JC.judge(p)
+    assert not [x for x in F if x['level'] == 'FAIL' or x['shot'] == 2], F
+    assert p.seen('gev2-spain', 5.9) is None
+    assert GR.judge(p)[1]['overlays'] == 0

@@ -131,6 +131,15 @@ test('validator: cuts', () => {
   assert.ok(C(A(1.4, 0, 1.4, 48), A(1.5, 1.4, 2.9, -48)).has('line')); assert.ok(!C(A(1.4, 0, 1.4, 48), A(1.5, 1.4, 2.9, -48, 13, {allow: ['line']})).has('line'), 'marked exception');
   assert.ok(!C(A(1.4, 0, 1.4, 5), A(1.5, 1.4, 2.9, 45)).has('line')); assert.equal([...C(A(1.4, 0, 1.4, 0), A(1.4, 1.4, 2.8, 40))].filter((c) => /cut|line/.test(c)).length, 0, 'a clean cut is not reported');
 });
+test('validator: closing card without 3D, exceptions marked at the cut', () => {
+  const keys = good().keys, a = {spec: spec(keys, {duration: 1.8, time: [[0, 0], [1.8, 1.8]]}), stage: S1}, b = {spec: spec([{at: 0, rig: orbit([-0.5, 5, 1], 9, 60, 60)}], {duration: 1, time: [[0, 2.2], [1, 2.9]]}), stage: S1};
+  const card = {spec: {...spec([]), duration: 2, still: 'navy'} as any, stage: S1}, on = (r: cam.CamReport) => r.findings.filter((f) => f.code === 'cut-flight').length;
+  assert.ok(on(cam.checkShots([a, b])) > 0, 'shot 1 ends while the pass is in the air');
+  assert.equal(on(cam.checkShots([a, b], {cuts: [{after: 0, type: 'cut', allow: ['flight']}]})), 0);
+  const r = cam.checkShots([a, card, b]); assert.equal(r.shots.length, 2); assert.equal(r.cuts.length, 0); assert.deepEqual(r.shots.map((x) => x.shot), [1, 3]); assert.equal(on(r), 0);
+  assert.ok(r.findings.filter((f) => f.shot === 3).every((f) => f.clip >= 3.8), 'the card takes its time');
+  assert.ok(cam.geometryOf([card])[0].frames.every((f) => f.ball === null && f.words.length === 0));
+});
 test('geometry for quality control: words on the floor, movement of the camera, overlays on the air', () => {
   const s = S0, rig = {type: 'orbit', target: [0, 5, 1], dist: 14, pitch: 50, yaw: 20, fov: 42} as any, spec: any = {duration: 1, fps: 30, time: [[0, 0], [1, 1]], camera: [{at: 0, rig}],
     floor: [{painter: 'label', args: {text: 'GAP', at: [1, 6], size: 0.6}, t0: 0.2, t1: 0.6}, {painter: 'ring', args: {id: 'O1'}, t0: 0.5}]};

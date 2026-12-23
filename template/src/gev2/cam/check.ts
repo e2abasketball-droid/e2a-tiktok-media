@@ -45,11 +45,13 @@ const essentials = (s: CheckShot, t: number, role: Role): {id: string; part?: Pa
   return whoMatters(s.stage, t, {most: role === 'detail' ? 1 : 2, lead: 0.1, tail: 0.1}).map((id) => ({id}));
 };
 
-export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: number; type?: string; frames?: number}[]; step?: number} = {}): CamReport => {
+export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: number; type?: string; frames?: number; /** exceptions on purpose, like cam.allow */ allow?: string[]}[]; step?: number} = {}): CamReport => {
   const F: Finding[] = [], R: ShotReport[] = [], cuts: CutReport[] = [];
   let at = 0;
-  const ends: {s: CheckShot; role: Role; a: Cam3; b: Cam3; ta: number; tb: number; ha: number; hb: number; at: number; d: number; allow: Set<string>}[] = [];
+  const ends: ({s: CheckShot; role: Role; a: Cam3; b: Cam3; ta: number; tb: number; ha: number; hb: number; at: number; d: number; allow: Set<string>} | null)[] = [];
   shots.forEach((s, k) => {
+    // a picture instead of the 3D render (closing card of an edit) has no camera to judge
+    if ((s.spec as {still?: string}).still) { at += s.spec.duration ?? 5; ends.push(null); return; }
     const d = s.spec.duration ?? 5, fps = o.fps ?? s.spec.fps ?? 30, asp = aspectOf(s.spec), S = s.stage, role = s.spec.cam?.role ?? guess(s, d), allow = new Set(s.spec.cam?.allow ?? []), n = Math.max(2, Math.round(d * fps));
     const play = (c: number) => Math.max(0, Math.min(S.duration, timeAt(s.spec.time, c)));
     const add = (level: Finding['level'], code: string, clip: number, text: string, value?: number) => F.push({level, code, shot: k + 1, clip: +(at + clip).toFixed(2), play: +play(clip).toFixed(2), text, value: value === undefined ? undefined : +value.toFixed(3)});
@@ -131,14 +133,17 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
   });
   // -------------------------------------------------- cuts
   for (let k = 0; k + 1 < ends.length; k++) {
-    const A = ends[k], B = ends[k + 1], T = o.cuts?.find((c) => c.after === k), clip = A.at + A.d, same = A.s.stage.play.id === B.s.stage.play.id, type = T?.type ?? 'cut';
+    const A = ends[k], B = ends[k + 1], T = o.cuts?.find((c) => c.after === k);
+    if (!A || !B) continue;
+    for (const x of T?.allow ?? []) { A.allow.add(x); B.allow.add(x); }
+    const clip = A.at + A.d, same = A.s.stage.play.id === B.s.stage.play.id, type = T?.type ?? 'cut';
     const angle = viewAngle(A.b, B.a), size = Math.max(A.hb, B.ha) / Math.max(1e-3, Math.min(A.hb, B.ha)), f0 = F.length;
     const add = (level: Finding['level'], code: string, text: string, value?: number) => F.push({level, code, shot: k + 2, clip: +clip.toFixed(2), play: +A.tb.toFixed(2), text, value: value === undefined ? undefined : +value.toFixed(2)});
     const out = badCut(A.s.stage, A.tb), into = badCut(B.s.stage, B.ta), ok = (w: string | null, x: Set<string>) => !w || (w.startsWith('contact') ? x.has('contact') : x.has('flight'));
     if (!ok(out, A.allow) && !ok(out, B.allow)) add('FAIL', out!.startsWith('contact') ? 'cut-contact' : 'cut-flight', `shot ${k + 1} ends at play ${A.tb.toFixed(2)} s: ${out}`);
     if (!ok(into, B.allow)) add('FAIL', into!.startsWith('contact') ? 'cut-contact' : 'cut-flight', `shot ${k + 2} starts at play ${B.ta.toFixed(2)} s: ${into}`);
     if (same) {
-      if (!B.allow.has('angle') && !T?.frames && angle < 30 && size < 1.6) add(angle < 12 && size < 1.25 ? 'FAIL' : 'WARN', 'jump-cut', `only ${angle.toFixed(0)} degrees and ${size.toFixed(1)}x size between shots ${k + 1} and ${k + 2} (30 degrees or 1.6x)`, angle);
+      if (!B.allow.has('angle') && !T?.frames && (type === 'cut' || type === 'hard') && angle < 30 && size < 1.6) add(angle < 12 && size < 1.25 ? 'FAIL' : 'WARN', 'jump-cut', `only ${angle.toFixed(0)} degrees and ${size.toFixed(1)}x size between shots ${k + 1} and ${k + 2} (30 degrees or 1.6x)`, angle);
       const yaw = (c: Cam3) => deg(Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]));
       if (!B.allow.has('line') && A.role !== 'aerial' && B.role !== 'aerial' && crossesLine({yaw: yaw(A.b)}, {yaw: yaw(B.a)}, B.s.stage.ball(B.ta))) add('FAIL', 'line', `shot ${k + 2} crosses the line ball-rim: left and right change (mark it with cam.allow: ["line"] if it is wanted)`);
     }

@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 
-from piece import TPL, find, runs
+from piece import EDIT, TPL, find, runs, transition_frames
 
 SAFE = dict(top=0.12, bottom=0.20, side=0.05, right_low=0.12)
 MAX_AT_ONCE, TOGETHER = 2, 0.25          # overlays; s, shorter than that is one graphic handing over to the next
@@ -164,13 +164,13 @@ def collisions(X, piece):
     return out
 
 
-def edit_rules(piece, lint=None):
+def edit_rules(piece):
     """rules of the editing layer (zones, hooks, subtitles), when it is installed"""
-    lint = lint or os.environ.get('GEV2_EDIT_LINT') or os.path.join(TPL, 'src', 'gev2', 'edit', 'lint.ts')
+    lint = os.path.join(EDIT, 'lint.ts')
     if not piece.layers or not os.path.exists(lint):
         return []
     f = tempfile.NamedTemporaryFile(suffix='.mts', delete=False, mode='w')
-    f.write(f"import fs from 'node:fs';\nimport {{lintEdit}} from {json.dumps('file://' + lint)};\nconsole.log(JSON.stringify(lintEdit(JSON.parse(fs.readFileSync({json.dumps(piece.path)}, 'utf8')))));\n")
+    f.write(f"import fs from 'node:fs';\nimport {{lintEdit}} from {json.dumps('file://' + lint)};\nconsole.log(JSON.stringify(lintEdit(JSON.parse(fs.readFileSync({json.dumps(piece.path)}, 'utf8')), {json.dumps(transition_frames())})));\n")
     f.close()
     try:
         r = subprocess.run(['node', '--experimental-strip-types', '--no-warnings', f.name], capture_output=True, text=True, cwd=TPL)

@@ -5,6 +5,7 @@ seen(play id, play second) -> the first (shot, clip second) that shows that mome
 bodies, floor words, when overlays are on)."""
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -14,6 +15,7 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 TPL = os.path.join(REPO, 'template')
 GEV2 = os.path.join(REPO, 'tools', 'gev2')
 ANIM = os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')
+EDIT = os.environ.get('GEV2_EDIT', os.path.join(TPL, 'src', 'gev2', 'edit'))       # editing layer: length of its transitions, its own rules
 for d in ('tactics', 'motion', 'ball', ''):
     p = os.path.join(GEV2, d) if d else GEV2
     if p not in sys.path:
@@ -52,9 +54,15 @@ def runs(mask):
     return out
 
 
+def transition_frames():
+    """frames of every transition of the editing layer when the cut does not say it"""
+    f = os.path.join(EDIT, 'transitions.ts')
+    return {k: int(v) for k, v in re.findall(r'^\s*(\w+): \{frames: (\d+)', open(f).read(), re.M)} if os.path.exists(f) else {}
+
+
 class Shot:
     def __init__(self, i, spec, start):
-        self.i, self.spec, self.start = i, spec, start
+        self.i, self.spec, self.start, self.still = i, spec, start, bool(spec.get('still'))       # still = a picture instead of the 3D render
         self.seconds = float(spec.get('duration') or 5)
         p = spec.get('play')
         if isinstance(p, str):
@@ -75,13 +83,17 @@ class Piece:
         specs = d.get('shots') or [d.get('spec') or d]
         self.fps = float(d.get('fps') or specs[0].get('fps') or 30)
         self.cuts, self.layers, self.edit = d.get('cuts') or [], d.get('layers') or [], 'shots' in d
-        over = {c['after']: float(c.get('frames') or 0) / self.fps for c in self.cuts}
-        self.shots, at = [], 0.0
+        # as edit/timeline.ts layout(): whole frames, a transition lets the next shot start before the end of this one
+        std = transition_frames() if self.cuts else {}
+        over = {c['after']: 0 if c.get('type', 'cut') in ('cut', 'hard') else int(c.get('frames') or std.get(c['type'], 12)) for c in self.cuts}
+        for c in self.cuts:
+            c['frames'] = over[c['after']]
+        self.shots, at = [], 0
         for i, s in enumerate(specs):
-            sh = Shot(i, s, at)
+            sh = Shot(i, s, at / self.fps)
             self.shots.append(sh)
-            at += sh.seconds - over.get(i, 0.0)
-        self.seconds = at
+            at += max(1, round(sh.seconds * self.fps)) - (over.get(i, 0) if i + 1 < len(specs) else 0)
+        self.seconds = at / self.fps
         self._anim, self._geo = {}, None
 
     def anim(self, sh):
@@ -95,7 +107,8 @@ class Piece:
         """one shot per play / animation"""
         out = {}
         for s in self.shots:
-            out.setdefault((s.id, s.anim_path), s)
+            if not s.still:
+                out.setdefault((s.id, s.anim_path), s)
         return list(out.values())
 
     @property
@@ -120,7 +133,7 @@ class Piece:
         """first (shot, clip) that shows play second a..b of that play, or None"""
         b = a if b is None else b
         for g, s in zip(self.geo, self.shots):
-            if s.id != play_id:
+            if s.id != play_id or s.still:
                 continue
             for f in g['frames']:
                 if a - 0.02 <= f['t'] <= b + 0.02:

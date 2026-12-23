@@ -96,7 +96,7 @@ def judge_stats(S, fps, cuts=(), holds=(), fades=(), red_ok=()):
             out.append(find('picture', 'FAIL', 'repeated', f'the picture stands still for {b - a} frames ({(b - a) / fps:.2f} s)', t=a / fps, t1=b / fps, value=b - a))
     m = S[:, 0]
     for k in range(1, n - 1):
-        if abs(m[k - 1] - m[k + 1]) < 2.0 and abs(m[k] - (m[k - 1] + m[k + 1]) / 2) > 4.0 and m[k] >= BLACK and S[k, 1] >= FLAT:
+        if abs(m[k - 1] - m[k + 1]) < 2.0 and abs(m[k] - (m[k - 1] + m[k + 1]) / 2) > 4.0 and m[k] >= BLACK and S[k, 1] >= FLAT and not into(k / fps, fades):
             out.append(find('picture', 'FAIL', 'flash', f'one frame is {abs(m[k] - m[k - 1]):.0f} levels {"brighter" if m[k] > m[k - 1] else "darker"} than its neighbours', t=k / fps, value=m[k] - m[k - 1]))
     step = np.abs(np.diff(m))
     for k in np.where(step > 12)[0]:
@@ -154,18 +154,19 @@ def judge(piece, video):
     fades = [(piece.shots[c['after'] + 1].start - 0.05, piece.shots[c['after'] + 1].start + float(c.get('frames') or 8) / piece.fps + 0.05) for c in piece.cuts if c.get('type') not in (None, 'cut', 'hard') and c['after'] + 1 < len(piece.shots)]
     fades += [q for x in items if x['kind'] == 'layer' and x['name'] in ('logo', 'closing', 'goldReveal') for q in x['runs']]
     # what the shots say about every frame of the video
-    row, holds, still = [], [], []
+    holds, still = [], []
     for s, g in zip(piece.shots, piece.geo):
         F = g['frames']
-        for k, f in enumerate(F):
-            row.append((s.start + f['c'], f))
+        if s.still:
+            holds.append((s.start, s.start + s.seconds))
+            continue
         quiet = [f['move'] < STILL for f in F]
         for a, b in runs(quiet):
             if b - a >= 12:
                 still.append((s.start + F[max(a, 1)]['c'], s.start + F[b - 1]['c']))
         for a, b in runs([k > 0 and abs(f['t'] - F[k - 1]['t']) < 1e-4 and quiet[k] for k, f in enumerate(F)]):
             holds.append((s.start + F[a]['c'] - 1 / fps, s.start + F[b - 1]['c']))
-    D, seq, asp = [], [], piece.geo[0]['aspect']
+    D, asp = [], piece.geo[0]['aspect']
 
     def tap():
         for k, im in enumerate(frames(video)):

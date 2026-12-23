@@ -21,6 +21,7 @@ export const geometryOf = (shots: ShotLite[], fps = 30) => shots.map((x) => {
     clips.forEach((c, i) => { if (!on(it, c, plays[i])) return; const r = runs[runs.length - 1]; if (r && r[2] === i - 1) { r[1] = c + 1 / fps; r[2] = i; } else runs.push([c, c + 1 / fps, i]); });
     return {runs: runs.map((r) => [r[0], r[1]]), missing: [it.t0, it.t1].filter((m) => typeof m === 'string' && marks[m] === undefined)};
   })]));
+  if (any.still) return {play: (s.play as any).id, seconds: secs, fps, aspect: asp, marks, still: true, air: Object.fromEntries(Object.entries(lists).map(([k, l]) => [k, l.map(() => ({runs: [] as number[][], missing: [] as unknown[]}))])), frames: clips.map((c, i) => ({c: +c.toFixed(4), t: plays[i], move: 0, ball: null, players: {}, words: [] as number[][]}))};
   let last: ReturnType<ReturnType<typeof viewOf>>[] | undefined;
   const frames = clips.map((c, i) => {
     const t = plays[i], k = camOf(x, c), v = viewOf(k, asp), foc = 0.5 / Math.tan((k.fov * Math.PI) / 360);
