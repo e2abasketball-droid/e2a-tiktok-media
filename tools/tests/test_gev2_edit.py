@@ -164,5 +164,29 @@ class Sheets(unittest.TestCase):
         return subprocess.run(['node', 'scripts/gev2-export.mjs', f'{d}/demo.json', f'{d}/x.mp4', *a], cwd=R / 'template', capture_output=True, text=True)
 
 
+class Motion(unittest.TestCase):
+    """the moving sketch (edit_motion.py): which shot a frame of the film shows, and the house lights"""
+    def setUp(self):
+        import edit_motion
+        self.M = edit_motion
+        self.TL = {'slots': [{'i': 0, 'from': 0, 'n': 30}, {'i': 1, 'from': 20, 'n': 30}, {'i': 2, 'from': 40, 'n': 30}],
+                   'trans': [{'i': 0, 'from': 20, 'n': 10, 'type': 'whip'}, {'i': 1, 'from': 40, 'n': 10, 'type': 'goldSweep'}], 'total': 70}
+
+    def test_whip_shows_one_shot_and_changes_in_the_middle(self):
+        p = self.M.picks(self.TL, [19, 20, 24, 25, 29, 30], 30)
+        self.assertEqual([[k for k, _ in on] for on, _ in p], [[0], [0], [0], [1], [1], [1]])
+        self.assertAlmostEqual(p[3][0][0][1], 5 / 30)         # seconds of the clip, not of the film
+
+    def test_sweep_needs_both_pictures(self):
+        p = self.M.picks(self.TL, [39, 40, 49, 50], 30)
+        self.assertEqual([[k for k, _ in on] for on, _ in p], [[1], [1, 2], [1, 2], [2]])
+        self.assertTrue(0 < p[1][1] < p[2][1] < 1)
+
+    def test_house_lights(self):
+        s = {'house': [{'at': 0, 'key': 0.0}, {'at': 1, 'key': 0.0}, {'at': 1.5, 'key': 1.0}]}
+        self.assertEqual([round(self.M.key(s, c), 2) for c in (0, 1, 1.25, 1.5, 9)], [0, 0, 0.5, 1, 1])
+        self.assertEqual(self.M.key({}, 3), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

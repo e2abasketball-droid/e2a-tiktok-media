@@ -140,6 +140,9 @@ Each one is a small GLSL function over the two pictures in linear light, evaluat
 
 ## 6. Export
 Quick look at a cut, real frames with titles, effects and transitions: `python3 tools/gev2/edit_frames.py edit.json sheet.jpg --every 15 --serve <bundle>` (0.3 s per frame).
+The whole piece as movement, without a render and without the lock: `python3 tools/gev2/edit_motion.py edit.json sketch.mp4 --step 1` (simple figures, exact cameras, time maps, cuts,
+house lights, words, old plates and the finished sound; 55 s of film in about 60 s) and `... sketch.jpg --beats 126 --cols 20` (one picture per beat in 2 s). Do this first: rhythm, camera and
+reading time are right or wrong here already. Materials, light, blur, arcs and floor graphics need real frames.
 ```bash
 cd template
 scripts/gev2-bundle.sh /tmp/gev2/bundle/mine

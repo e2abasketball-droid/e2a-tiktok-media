@@ -119,9 +119,9 @@ def screens():
     F.shot('hammer', 48, 54, play='gev2-hammer', time=[(48, 'drive.start+0.15'), (54, 'skip.release-0.08')], cam=Look(['O1:core', 'O4:core', 'X2:core', 'O2:core', 'ball'], yaw=(64, 72), pitch=(56, 49), fov=42, tall=0.74, wide=0.90, at=(0.5, 0.54), calm=1.0), style='signatureV2',
            effects=[{'effect': 'helpCommit', 'event': 'help_commit-5', 'beats': [2.0, 5.0]}],
            judge=note('tactical', 'drive, help comes, the weak side moves', 'O1 O4 X2 O2'))
-    F.shot('contact', 54, 58, play='gev2-hammer', time=[(54, 'skip.release-0.05'), (56, 'contact.ham'), (58, 'contact.ham+0.28')], cam=Look(['O4:core', 'X2:core'], yaw=(16, 0), pitch=82, fov=46, tall=0.52, wide=0.62, at=(0.5, 0.56)), style='signatureV2',
+    F.shot('contact', 54, 58, play='gev2-hammer', time=[(54, 'contact.ham-0.14'), (58, 'skip.catch-0.07')], cam=Look(['O4:core', 'X2:core', 'O2:core'], yaw=(96, 87), pitch=85, fov=34, tall=0.56, wide=0.88, at=(0.5, 0.55)), style='signatureV2',
            effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [1.15, 3.95]}],
-           judge=note('detail', 'the screen holds the defender while the pass is in the air', 'O4 X2', 'flight', 'contact'))
+           judge=note('detail', 'he has to go around the screener while the pass is in the air to the corner', 'O4 X2 O2', 'flight', 'contact'))
     F.shot('corner', 58, 64, play='gev2-hammer', time=[(58, 'skip.catch-0.12'), (60, 'shot.release-0.03'), (63, 'shot.make'), (64, 'shot.make+0.4')], cam=Look(['O2', 'rim', 'ball'], yaw=(-66, -70), pitch=90, fov=62, tall=0.82, wide=0.80, at=(0.5, 0.48), low=0.4, calm=0.9, hold=0.6), style='signatureV2',
            effects=[{'effect': 'openShooter', 'event': 'open_shooter-17', 'beats': [0.1, 2.4], 'drop': ['contestClock']}],
            judge=note('action', 'catch and shot over his shoulder', 'O2', 'flight', 'line'))
