@@ -29,13 +29,17 @@ export type CutName = keyof typeof CUTS;
 /** length in metres and share of hairs; shape = which part of the full beard is left */
 export const BEARDS = {
   none: null,
-  stubble: {len: 0.0012, k: 0.40, shape: 0}, short: {len: 0.0030, k: 0.76, shape: 0}, full: {len: 0.0062, k: 0.88, shape: 0},
-  goatee: {len: 0.0036, k: 0.80, shape: 1}, chinstrap: {len: 0.0026, k: 0.74, shape: 2}, moustache: {len: 0.0028, k: 0.80, shape: 3},
+  stubble: {len: 0.0012, k: 0.40, shape: 0}, short: {len: 0.0030, k: 0.72, shape: 0}, full: {len: 0.0062, k: 0.84, shape: 0},
+  goatee: {len: 0.0034, k: 0.72, shape: 1}, chinstrap: {len: 0.0026, k: 0.70, shape: 2}, moustache: {len: 0.0028, k: 0.74, shape: 3},
 } satisfies Record<string, {len: number; k: number; shape: number} | null>;
 export type BeardName = keyof typeof BEARDS;
 const BROW = 0.0012;
 /** how much of the skin is in the colour of short hair: beard and brows, hair laid on the skin. Black hair 3 mm long over brown skin is never as black as a head full of it */
-const LIFT = {beard: 0.13, under: 0.05};
+const LIFT = {beard: 0.21, under: 0.06, hair: 0.030};
+/** the lift of a full head of hair is grey, not skin: black hair stays black and does not turn brown */
+const liftOf = (skin: string, grey: number) => { const c = new THREE.Color(skin), l = 0.30 * c.r + 0.59 * c.g + 0.11 * c.b; return c.lerp(new THREE.Color(l * 1.04, l, l * 0.97), grey); };
+/** highlight of hair that lies (combed, braids); curls and coils scatter it: with 0.55 they looked like wet pebbles */
+const SHINE = {coil: 0.16, curl: 0.18, wave: 0.34, stub: 0.18, row: 0.30} satisfies Record<Field, number>;
 /** uv of the line between the lips, in the middle (same layout on every body) */
 export const LIPS = [0.9031, 0.5168];
 
@@ -195,7 +199,7 @@ type HairU = {uMask: {value: THREE.Texture}; uShells: {value: number}; uSize: {v
 /** face = beard and brows (green and blue of the map) instead of the scalp */
 const material = (field: Field, face: boolean, ink: string, U: HairU, under = false, skin?: string) => {
   const soft = face || under;                                   // laid over the skin with real transparency (short hair, edges), or cut out of the shells (volume)
-  const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(ink).lerp(new THREE.Color(skin ?? ink), face ? LIFT.beard : under ? LIFT.under : 0), roughness: face ? 0.88 : 0.86, metalness: 0, specularIntensity: soft ? 0.18 : 0.20, alphaToCoverage: !soft, transparent: soft, depthWrite: !soft, polygonOffset: soft, polygonOffsetFactor: -1, polygonOffsetUnits: -2});
+  const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(ink).lerp(liftOf(skin ?? ink, soft ? 0.25 : 0.9), face ? LIFT.beard : under ? LIFT.under : LIFT.hair), roughness: face ? 0.88 : field === 'wave' || field === 'row' ? 0.72 : 0.86, metalness: 0, specularIntensity: soft ? 0.18 : SHINE[field], alphaToCoverage: !soft, transparent: soft, depthWrite: !soft, polygonOffset: soft, polygonOffsetFactor: -1, polygonOffsetUnits: -2});
   m.name = 'E2A_hairshell';
   return patch(m, `hairShell|${field}|${face ? 1 : under ? 2 : 0}`, (sh: Shader) => {
     Object.assign(sh.uniforms, U);
@@ -302,7 +306,7 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
     });
     U.uSize.value = C.size ?? 1;
     U.uK.value.set(C.thin, crown - C.fade[1] - 0.012, crown - C.fade[0], C.box ? 1 : 0);      // w = cut to one height
-    shells(V, T, len, material(C.field, false, o.ink, U), U, C.layers, false, edge);
+    shells(V, T, len, material(C.field, false, o.ink, U, false, o.skin), U, C.layers, false, edge);
     hang(geometryOf(V, T, len, 0, false, edge), material('stub', false, o.ink, U, true, o.skin)).name = 'E2A_HairUnder';                              // the hair on the skin: soft hairline, fades and nape
     const cap = hang(geometryOf(V, T, len, 0.6), new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}));      // only for the shadow map
     cap.name = 'E2A_HairShadow';

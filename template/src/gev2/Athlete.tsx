@@ -137,7 +137,7 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
   m.envMapIntensity = 1;
   const F = skinLook(finish, look);
   if (src) { own(m, src); m.normalScale.multiplyScalar(F.normal); m.roughness = F.rough; m.specularIntensity = F.spec; m.clearcoat = F.coat; m.clearcoatRoughness = 0.45; }
-  const k = src ? 0.35 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0};      // the old player (v32) keeps its skin
+  const k = src ? 0.62 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0};      // the old player (v32) keeps its skin
   return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish + (look ? JSON.stringify(look) : '') : 0}`, (sh) => {
     vert(sh, o);
     Object.assign(sh.uniforms, BODY);
@@ -147,7 +147,7 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
     f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       { float n1 = e2aN3(vBind * 9.0); float n2 = e2aN3(vBind * 42.0);
         diffuseColor.rgb *= mix(1.0, 0.90 + 0.16 * n1 + 0.05 * n2, ${k.toFixed(2)});
-        diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)});${src ? '\n        diffuseColor.rgb *= 0.56 + 0.44 * smoothstep(0.286, 0.306, vBind.y);   // the sock lies on the calf\n        if (vBind.y < 1.1 && abs(vBind.x) < 0.32) diffuseColor.rgb *= 1.0 - 0.52 * smoothstep(0.655, 0.715, vBind.y);   // the thigh goes into the shade of the shorts\n     ' : ''} }
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)});${src ? '\n        float n3 = (e2aN3(vBind * 140.0) - 0.5) * (1.0 - smoothstep(0.30, 0.62, length(fwidth(vBind)) * 140.0)); diffuseColor.rgb *= 1.0 + 0.13 * n3 * vec3(0.55, 1.0, 1.15);      // blood under the skin: 7 mm patches, a little redder or paler\n        diffuseColor.rgb *= 0.56 + 0.44 * smoothstep(0.286, 0.306, vBind.y);   // the sock lies on the calf\n        if (vBind.y < 1.1 && abs(vBind.x) < 0.32) diffuseColor.rgb *= 1.0 - 0.52 * smoothstep(0.655, 0.715, vBind.y);   // the thigh goes into the shade of the shorts\n     ' : ''} }
       ${src ? `float e2aL = dot(diffuseColor.rgb, vec3(0.30, 0.59, 0.11)); float e2aHair = 1.0 - smoothstep(0.006, 0.016, e2aL);   // painted hair is matte
       diffuseColor.rgb = mix(vec3(e2aL) * vec3(1.05, 1.0, 0.95), diffuseColor.rgb, ${f2(F.sat)});
       ${F.detail < 0.8 ? `{ vec3 flat_ = textureLod(map, vMapUv, 6.0).rgb; diffuseColor.rgb = mix(mix(flat_, diffuseColor.rgb, ${f2(F.detail)}), diffuseColor.rgb, e2aHair); }` : ''}` : 'const float e2aHair = 0.0;'}`);
