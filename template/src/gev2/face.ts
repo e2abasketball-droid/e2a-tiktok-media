@@ -79,6 +79,17 @@ export const eyeMaterial = (U: EyeU) => {
   });
 };
 
+// ---------------------------------------------------------------- the nose (V3, E06)
+/** each character's own nose over the shared head: [width (share, + = wider), projection of the tip (mm), drop of the tip (mm)]. 0 0 0 = the head as built */
+export type Nose = [number, number, number];
+/** vertex shader of the skin, after the morphs: the nose of uNose, inside a ball of 3.4 cm round the middle of the nose, under the eyes and the glasses (bind metres) */
+export const NOSE_GAIN = 1.8;
+export const NOSE_VERT = /* glsl */ `
+  #define NOSE_GAIN ${NOSE_GAIN.toFixed(3)}
+  { vec3 b = vec3(abs(position.x), position.yz);
+    float w = (1.0 - smoothstep(0.012, 0.034, distance(b, vec3(0.0, 1.928, 0.178)))) * smoothstep(0.135, 0.160, b.z) * smoothstep(1.962, 1.945, b.y), tip = w * smoothstep(0.160, 0.190, b.z);
+    transformed.x *= 1.0 + NOSE_GAIN * uNose.x * w; transformed.z += 0.001 * NOSE_GAIN * uNose.y * tip; transformed.y -= 0.001 * NOSE_GAIN * uNose.z * tip; }`;
+
 // ---------------------------------------------------------------- the inside of the mouth
 /** the heads are hollow: what shows between the lips when he breathes through the mouth is this small arch, dark with the edge of the upper teeth */
 export const growMouth = (body: THREE.SkinnedMesh, morph: Record<string, number>) => {

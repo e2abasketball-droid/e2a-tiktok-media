@@ -8,8 +8,9 @@ import type {Pose2, RigDesc} from './anim';
 import {P3, RIGS} from './anim';
 import type {Kit} from './kits';
 import type {Character, Finish} from './cast';
-import {beardOf, castTexture, cutOf, extrasOf, hairOf, irisOf, lookMorphs, ownFace, ownHair, toneOf} from './cast';
-import {eyeMaterial, eyeU, lookAt, growMouth} from './face';
+import {beardOf, noseOf, castTexture, cutOf, extrasOf, hairOf, irisOf, lookMorphs, ownFace, ownHair, toneOf} from './cast';
+import {eyeMaterial, eyeU, lookAt, growMouth, NOSE_VERT} from './face';
+import type {Nose} from './face';
 import type {EyeU, FaceNow} from './face';
 import {growHair} from './hair';
 import {HAIRS, jerseyTexture, shortsTexture, SKINS} from './kits';
@@ -132,14 +133,15 @@ export const DEFAULT_FINISH: Finish = 'semi';
 const f2 = (x: number) => x.toFixed(3);
 
 /** skin: soft terminator (cheap subsurface look), fine relief from close, damp patches, tone variation glued to the body (skin.ts); look = changes of one character */
-export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture | null, src?: THREE.MeshPhysicalMaterial, finish: Finish = DEFAULT_FINISH, look?: Partial<SkinLook>, tone = 1) => {
+export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture | null, src?: THREE.MeshPhysicalMaterial, finish: Finish = DEFAULT_FINISH, look?: Partial<SkinLook>, tone = 1, nose?: Nose) => {
   const m = new THREE.MeshPhysicalMaterial({color: map ? new THREE.Color('#ffffff') : new THREE.Color(hex), roughness: 0.52, metalness: 0, clearcoat: 0.22, clearcoatRoughness: 0.36, map: map ?? null});
   m.envMapIntensity = 1;
   const F = skinLook(finish, look);
   if (src) { own(m, src); m.normalScale.multiplyScalar(F.normal); m.roughness = F.rough; m.specularIntensity = F.spec; m.clearcoat = F.coat; m.clearcoatRoughness = 0.45; }
   const k = src ? 0.62 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0, fold: 0};      // the old player (v32) keeps its skin
-  return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish + (look ? JSON.stringify(look) : '') : 0}`, (sh) => {
+  return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish + (look ? JSON.stringify(look) : '') : 0}${src && nose ? '|nose' : ''}`, (sh) => {
     vert(sh, o);
+    if (src && nose) { sh.uniforms.uNose = {value: new THREE.Vector3(...nose)}; sh.vertexShader = rep('uniform vec3 uNose;\n' + sh.vertexShader, '#include <morphtarget_vertex>', '#include <morphtarget_vertex>' + NOSE_VERT); }
     Object.assign(sh.uniforms, BODY);
     let f = 'varying vec3 vBind;\nuniform float uRimK; uniform float uDeep; uniform float uLight; uniform float uFill; uniform vec3 uBounce;\n' + NOISE + SKIN_PARS + fill(sh.fragmentShader);
     sh.uniforms.uRimK = {value: src ? F.rim : 0.55};
@@ -406,7 +408,7 @@ export class Athlete {
         let r: THREE.Material;
         const src = old as THREE.MeshPhysicalMaterial;
         if (A4) {
-          if (n === 'E2A_skin') r = skinMaterial('#ffffff', {}, (ch && castTexture(`skin_${ch.skin}`)) || old.map, src, finish, (ch as {look?: Partial<SkinLook>} | undefined)?.look, ch?.tone);
+          if (n === 'E2A_skin') r = skinMaterial('#ffffff', {}, (ch && castTexture(`skin_${ch.skin}`)) || old.map, src, finish, (ch as {look?: Partial<SkinLook>} | undefined)?.look, ch?.tone, ch ? noseOf(ch) : undefined);
           else if (n === 'E2A_jersey') r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU, 'a4'), src, double: true, cloth, tube, trunk, panel: 0.15, knit: [300, 200], finish});
           else if (n === 'E2A_shorts') r = fabricMaterial({map: shortsTexture(kit), src, double: true, leg: true, cloth, tube, knit: [330, 150], finish});
           else if (n === 'E2A_trim') r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {src, cloth, tube, trunk, panel: 0.15} : {src, cloth, tube});
