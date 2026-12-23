@@ -68,6 +68,19 @@ class Sheets(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr[-800:])
             self.assertIn(' 0 findings', r.stdout)
 
+    def test_segments_cover_the_piece_once(self):
+        """the exporter splits a piece without a gap or an overlap and goes on where it stopped"""
+        with tempfile.TemporaryDirectory() as d:
+            spec = subprocess.run([sys.executable, str(R / 'tools/gev2/edit_sheets.py'), 'spec', 'demo'], capture_output=True, text=True, check=True).stdout
+            Path(f'{d}/demo.json').write_text(spec)
+            plan = lambda: [json.loads(Path(x).read_text()) for x in subprocess.run(['node', 'scripts/gev2-export.mjs', f'{d}/demo.json', f'{d}/x.mp4', '--plan', '--segment', '50'], cwd=R / 'template', capture_output=True, text=True, check=True).stdout.split() if x.endswith('.json')]
+            a = plan()
+            self.assertEqual([f for j in a for f in range(j['from'], j['to'] + 1)], list(range(a[-1]['to'] + 1)))
+            for f in range(0, 70):
+                Path(f'{d}/x.mp4.frames/f{f:05d}.jpg').write_bytes(b'x')
+            b = plan()
+            self.assertEqual((b[0]['from'], b[-1]['to']), (70, a[-1]['to']))
+
 
 if __name__ == '__main__':
     unittest.main()

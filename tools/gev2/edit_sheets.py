@@ -7,6 +7,7 @@
   python3 tools/gev2/edit_sheets.py formats                 the text layouts in 16:9 and 4:5, with the safe area drawn
   python3 tools/gev2/edit_sheets.py world [name ...]        World Type in the scene (real 3D renders; TIER, PX)
   python3 tools/gev2/edit_sheets.py spec demo > demo.json   the demo edit as JSON (render it with template/scripts/gev2-export.mjs)
+  python3 tools/gev2/edit_sheets.py spec cuts > cuts.json   all transitions one after the other over the plates, with their names
 Environment: SERVE (bundle, default /tmp/gev2/bundle/edit), OUT (default /tmp/gev2/out/edit), SCALE. Renders go through tools/gev2/lock.sh.
 MODE=jobs only writes the job files (for gev2-stills.mjs, when the queue is managed by hand), MODE=sheet only puts pictures that exist on the sheet.
 The grounds are A4 athletes on the baked plays gev2-spain and gev2-hammer ($GEV2_ANIM when the bundle is made).
@@ -213,6 +214,28 @@ def demo():
             'audio': {'src': 'music/cinematic/cine-03.mp3', 'from': 4.03, 'fadeIn': 0.05, 'fadeOut': 0.9}}   # its drop (7.65 s) falls on the pulse
 
 
+
+def reel():
+    """every transition in motion, named; made of finished pictures, so it costs almost nothing. For the eye and for flash.py, not a model of an edit"""
+    names = list(CUTS)
+    frames = dict(goldSweep=12, navyCurtain=14, courtLine=13, ballMatch=14, whip=10, depthPush=12, focusShift=14, freezeFlash=12, jersey=14, typeWipe=14, playerMask=14, woodGrain=14, perspective=10, speedRamp=8)
+    pics, order = list(PLATES), ['tac']
+    for n in names:                                       # B of a cut is A of the next one: keep the plates of the table where that is possible
+        want = CUTS[n][2]
+        order.append(want if want != order[-1] else next(q for q in pics if q != order[-1]))
+    n_in = [0] + [frames[n] for n in names]
+    n_out = [frames[n] for n in names] + [0]
+    shots = [plate(p, round((16 + a + b) / 30, 4)) for p, a, b in zip(order, n_in, n_out)]
+    layers_, at = [], 0
+    for i, s in enumerate(shots):
+        k = round(s['duration'] * 30)
+        if i < len(names):
+            t = (at + k - frames[names[i]]) / 30
+            layers_.append({'type': 'lower', 't0': round(max(0, t - 0.36), 3), 't1': round(t + frames[names[i]] / 30 + 0.12, 3), 'args': {'title': ''.join(' ' + c if c.isupper() else c for c in names[i]), 'y': 0.74}})
+            at += k - frames[names[i]]
+    return {'format': 'reel', 'fps': 30, 'px': 0.5, 'shots': shots, 'cuts': [{'after': i, 'type': n, 'args': CUTS[n][0]} for i, n in enumerate(names)], 'layers': layers_}
+
+
 if __name__ == '__main__':
     cmd, rest = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
-    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest), 'formats': formats, 'world': lambda: world(rest), 'spec': lambda: print(json.dumps(demo()))}.get(cmd, lambda: sys.exit(__doc__))()
+    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest), 'formats': formats, 'world': lambda: world(rest), 'spec': lambda: print(json.dumps(reel() if rest[:1] == ['cuts'] else demo()))}.get(cmd, lambda: sys.exit(__doc__))()
