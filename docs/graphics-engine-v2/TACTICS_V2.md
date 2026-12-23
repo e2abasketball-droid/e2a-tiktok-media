@@ -54,7 +54,8 @@ Metres, hoop at (0, 1.575), y grows toward half court. Seen by the coach (basket
 - **You write the offence and the coverage. You never write the path of a defender** (only an optional start spot). If the defence does not do
   what you want, change the attack or the coverage: that is the point of the tool.
 - `do`: `dribble drive cut roll pop relocate move jab` (paths `[x, y, speed cap, name]`), `screen`, `use` (run off a screen), `pass`
-  (`chest bounce overhead`, by `start` or by `catch`), `handoff`, `shoot pullup layup`.
+  (`chest bounce overhead`, by `start` or by `catch`; `"lob": true` with `arc` and `speed` = high over the defence, caught in the jump, see `BALL_V2.md`),
+  `handoff`, `shoot pullup layup`.
 - Times are numbers or expressions on marks: `"max(help+0.95, drive.end-0.06)"`. Marks: `<id>.start .end .<name>`, `.release .catch`,
   `.set .use .shoulder .end` (screens), and what the DEFENCE does: `beat`, `help`, `help.X4`, `tag`, `contact.<screen id>`. So the kick-out
   waits for the real help. `guess` gives a value for the first iteration.
@@ -118,7 +119,7 @@ it also works on old plays.
 | `screen_impact` | first contact with a set screener, point, seconds held, separation won |
 | `ball_side`, `empty_corner`, `weak_side_focus` | sides and corners seen by the coach |
 | `free_space` | polygon every 0.1 s: floor the attacker reaches before any defender |
-| `decision` | options of the ball holder with value 0..1 and reason, and the one he takes |
+| `decision` | options of the ball holder with value 0..1 and reason, and the one he takes. Opened by a catch or by a helper; the man who throws the last pass has one in any case, from the moment his defender is beaten and the window opens. A lob is valued where it is caught |
 | `breakdown` | the chain of the events above, from the first advantage to the finish |
 
 `verify(play, intel)` measures every event again at 50 Hz with simple distances; an event that contradicts the picture is removed and listed
@@ -134,7 +135,7 @@ in `rejected`. The five benchmark plays have none.
 
 | play | teaches | key moments (s) |
 |---|---|---|
-| `gev2-spain` 7.4 s | the drop big is not beaten, he is screened; the shooter's man cannot leave the pop | ball screen set 1.74, contact 2.32; X1 beaten 2.84; back screen set 2.74, hits X5 3.06; tag starts 3.55; lob 3.92, catch 4.51; finish 5.13 |
+| `gev2-spain` 7.4 s | the drop big is not beaten, he is screened; the shooter's man cannot leave the pop | ball screen set 1.74, contact 2.32; X1 beaten 2.84; back screen set 2.74, hits X5 3.06; lob 3.48, tag starts 3.55, catch 4.51; finish 5.13 |
 | `gev2-hammer` 7.4 s | the baseline drive pulls the low man; his own man screens the last defender; skip to the corner | drive 1.11; beaten 2.00; X4 helps 2.20; screen set 3.10, contact 3.90; skip 3.66, catch 4.46; three 5.08 |
 | `gev2-zone23` 8.4 s | three attackers on one side pull wing, corner and gap defenders out; the middle is empty; the last man must guard two | wing 1.64; corner 2.84; gap 3.85; cut 3.51, feed 4.33, catch 4.91; dump-off 5.41; finish 6.38 |
 | `gev2-iso` 7.0 s | attack the top foot, crossover, past the hip; the low man decides the finish | crossover 2.29; beaten 3.06; X4 helps 3.26; decision 3.46; pull-up 4.38 |
@@ -155,7 +156,7 @@ Generic play gate `test-play.mts`: 82/82 checks for the five plays together. All
 | spacing warnings | two in the lane 4.0 | ball 0.02 m inside X4's reach at the release | dump-off 0.07 m inside X3's reach; two in the lane 5.7; O1-O4 1.9 m at 6.0-6.3 | none | none |
 | advantage (intel) | 2.84 | 1.96 | overload 2.80 | 3.02 | 2.10 |
 | defender at the catch / at the release of the shot (m) | 1.7 / 0.7 | 4.0 / 2.15 | 1.8 / 1.0 | - / 0.8 | 3.0 / 1.3 |
-| intel events / rejected | 17 / 0 | 20 / 0 | 37 / 0 | 10 / 0 | 23 / 0 |
+| intel events / rejected | 15 / 0 | 20 / 0 | 37 / 0 | 10 / 0 | 23 / 0 |
 
 `tools/lab/qc/qc2.py --play ... --no-skeleton`: 0 ERROR on the five plays; alerts for a person: 13-18 short accelerations per play over its
 8.0 m/s2 (8.0-9.2; defenders are capped at 8.2), 3-6 fast body turns, O2 popping backwards in `gev2-spain`, a few pass-orientation notes. Foot skate and motion look: not checked.

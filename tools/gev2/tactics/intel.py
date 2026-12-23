@@ -581,6 +581,11 @@ class I:
                 times.append((min(k0 + 8, self.end), h, f'{d} leaves {m}'))
         for e in self.passes:
             times.append((min(S.k(e['t1']) + 5, self.end), e['to'], f"catch from {e['from']}"))
+        for e in self.passes[-1:]:                                                     # who throws the last pass has read something: he may throw it before a helper gets to him
+            a = next((x for x in self.ev if x['type'] == 'advantage' and x['players'][0] == e['from'] and x['t0'] < e['t0'] <= x['t1'] + 0.03), None)
+            w = next((x for x in self.ev if x['type'] == 'passing_window' and x['players'] == [e['from'], e['to']] and x['t0'] < e['t0'] <= x['t1'] + 0.03), None)
+            if a and w and not any(h == e['from'] and k < S.k(e['t0']) for k, h, _ in times):
+                times.append((max(S.k(a['t0']) + 8, S.k(w['t0'])), e['from'], f"{a['players'][1]} is beaten and the window to {e['to']} opens"))
         used = []
         for k, h, why in sorted(times):
             if S.holder[k] != h or any(abs(k - x) < 20 for x in used):
@@ -622,6 +627,9 @@ class I:
                 o = self.pass_options(end, h, r)
                 ar, x, ds = self.arrival(end, r)
                 opt[took] = (clamp(0.25 + (REACT + ar - (o[5] if o else 0.8)) / 0.9, 0.05, 1) * 0.9, f'{x} {ds:.1f} m from him at the release', end)
+            if nxt and nxt.get('lob') and took == f"pass {nxt['to']}":                 # a lob goes where he will be: valued where he catches it, over the top of everybody
+                ar, x, ds = self.arrival(S.k(nxt['t1']), nxt['to'])
+                opt[took] = (clamp(0.20 + ar, 0, 1), f"overhead pass clear by {max(0.0, SP.flight_clearance(S, nxt)[0]):.1f} m, {x} {ds:.1f} m from him at the catch", end)
             if took in ('shot', 'finish') and took not in opt:
                 arr, nd, dist = self.arrival(end, h)
                 opt[took] = (0.3, f'contested by {nd}, {dist:.1f} m', end)

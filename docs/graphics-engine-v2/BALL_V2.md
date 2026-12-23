@@ -155,6 +155,18 @@ Proposal for new plays: layups from in front of the ring 0.50-0.55 s, from besid
 - `motion/handpose.py` runs after the refit and reads `ball.state`: `grip` on the ball, `open` for a receiver, a contest and after a pass,
   `flick` after a shot, `fist` for a screener and a sprint (`CONTRACTS.md` 1b).
 
+### The lob (wave 4)
+A pass event with `"lob": true` (scenario: `"lob": true, "arc": 3.5, "speed": 4.45`) is thrown from above the head, about 2.0 m, over the defender in between, and caught in the air: `behave.lob_release` (the ball goes
+where the palms are), `behave.tall` (the receiver pushes off for 9 frames, flies like a thrown body, lands on the foot his next move needs). The play gate checks the time of flight (0.8 to 1.1 s) instead of the speed.
+
+| `gev2-spain` / `gev2-spain-dunk` | before | now |
+|---|---|---|
+| in the air (s), highest point (m) | 0.58, 2.07 | 1.03, 3.54 |
+| height where it passes X5 (m), his hand there (m) | at his hands | 2.97 / 2.91, about 2.0 |
+| caught at (m) | the chest | 2.48 / 2.47, in the jump |
+
+Rejected: 0.95 s of flight (too low over X5), a smooth hop instead of a real jump, the hands lifted by the full offset (the ball was 10 cm off the palms).
+
 ## 9. Using it in the renderer
 Position, spin and net are read per frame, in any order:
 `const ev = anim.extra.ball.events; const r = netResponse(t, ballPosAt(t), ev); const p = netPoint(row, strand, t, r);` (play space, metres;
@@ -162,6 +174,7 @@ three.js = x, z, -y). `r.rim` moves the ring. `ball.spin` is a world quaternion 
 the authored `t1`: use `extra.ball.retimed` for cuts that wait for the ball to go in.
 
 ## 10. Known defects
+- The lob leaves the hands of O1 with 8 cm between palm and ball (WARN). X5 has his hand all the way up 0.1 s after the ball has passed.
 - After wave 2 (bodies of `MOTION_V2.md` section 6, `python3 tools/gev2/bodies.py --all`) the ten benchmark plays have 1 ERROR, the travel of
   e2al9 O2 at 0.0 s, against 3 before (gone: spain and zone23). See the table there for the twelve plays that were not used while building.
 - The wrist correction is above the 8 cm guide where a dribble had to leave the legs or where the baked hands were far from the ball

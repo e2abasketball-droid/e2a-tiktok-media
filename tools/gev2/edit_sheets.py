@@ -243,11 +243,11 @@ def world(only=()):
 def demo():
     """the proof: two plays, three shots, World Type, one sports graphic at a time, subtitles, closing card. 10.4 s"""
     orbit = lambda at, target, dist, pitch, yaw, fov=42: {'at': at, 'rig': {'type': 'orbit', 'target': target, 'dist': dist, 'pitch': pitch, 'yaw': yaw, 'fov': fov}, 'ease': 'inOut'}
-    a = shot('gev2-spain', 0, 1, [orbit(0, [-0.05, 5.4, 1.45], 10.4, 81, 1), orbit(2.9, [-0.55, 5.4, 1.45], 9.0, 80.5, 5)], 2.9,
+    a = shot('gev2-spain', 0, 1, [orbit(0, [-0.05, 5.4, 1.45], 10.4, 81, 1), orbit(2.9, [-0.95, 5.4, 1.45], 9.0, 80.5, 5)], 2.9,
              fx=[{'fx': 'worldType', 'args': {'lines': ['Spain'], 'from': 0.1, 'fit': 0.96, 'fitAt': 1.5, 'at': [0, -1.1], 'yaw': 3}}], focus=[{'at': 0, 'on': [0, 3.0, 1.2], 'aperture': 0.07, 'range': 8}])
     a['time'] = [[0, 1.0], [1.6, 2.3], [2.9, 3.02]]
     b = shot('gev2-spain', 0, 1, [orbit(0, [-1.25, 5.6, 1.0], 14.2, 57, 4), orbit(3.8, [-1.3, 4.8, 1.0], 13.0, 60, 6)], 3.8)
-    b['time'] = [[0, 2.95], [0.85, 3.62], [2.75, 3.92], [3.8, 4.62]]                       # nearly still while he decides
+    b['time'] = [[0, 2.95], [0.85, 3.25], [2.75, 3.46], [3.8, 4.62]]                       # nearly still while he decides (the lob leaves at 3.48)
     c = shot('gev2-hammer', 0, 1, [orbit(0, [5.07, 1.35, 2.2], 5.0, 85.4, -69.5, 54), orbit(2.5, [4.9, 1.4, 2.35], 4.8, 86, -71, 53)], 2.5)   # over the shoulder of the shooter
     c['time'] = [[0, 4.3], [0.7, 4.95], [1.85, 6.15], [2.5, 6.75]]
     end = dict(shot('gev2-hammer', 6.4, 6.4, dict(target=[0, 4, 1], dist=12, pitch=60, yaw=0, fov=42), 2.1), still='navy')
