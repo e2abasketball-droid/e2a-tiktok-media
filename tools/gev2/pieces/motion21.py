@@ -189,7 +189,7 @@ def plan(P):
     shot('open', ROT, (48, 54), k4, 'socialShoulder', {'ids': ['O3'], 'yaw': [-18, -6], 'pitch': [78, 79], 'goal': 0.36}, 'Late close-out', f'{w:.1f} m of space', focus='O3', why='extra pass, catch, shot, net')
     shot('screen', DUNK, (54, 58.5), s0, 'screenDetail', {'ids': ['O5', 'X1', 'O1'], 'key': d['contact.pnr'], 'yaw': [84, 104]}, 'Screen', f"contact {dunk.contact('O5', 'X1', d['BALL_SCREEN'], d['BACK_SCREEN']):.1f} s", focus='O5', why='he runs, stops and stands; the defender hits him', after=False)
     shot('dunk', DUNK, (58.5, 66), s0 + run(4.5), 'socialRim', {'ids': ['O5'], 'key': slam, 'yaw': [-52, -48], 'drift': -6, 'pitch': [91, 92]}, 'Dunk', f"jump {100 * dunk.jump('O5', d['finish.takeoff'], d['finish.hang']):.0f} cm", focus='O5', why='roll, catch in the air, take-off, dunk, landing')
-    shot('ring', DUNK, (66, 71), slam - 0.24, 'under', {'ids': ['O5'], 'key': slam, 'yaw': [104, 116], 'pitch': [92, 97], 'goal': 0.52}, '', speed=SLOW, focus='O5', why='hands, ring, net, he lets go', replay=True)
+    shot('ring', DUNK, (66, 71), slam - 0.24, 'under', {'ids': ['O5'], 'key': slam, 'yaw': [104, 116], 'pitch': [92, 97], 'goal': 0.48, 'safe': {'t': 0.12, 'b': 0.12, 'l': 0.3, 'r': 0.02}}, '', speed=SLOW, focus='O5', why='hands, ring, net, he lets go', replay=True)
     return S
 
 
