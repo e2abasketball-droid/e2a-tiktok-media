@@ -149,8 +149,8 @@ def screens():
     F.shot('hammer', 48, 54, play='gev2-hammer', time=[(48, 'drive.start+0.15'), (54, 'skip.release-0.08')], cam=Look(['O1:core', 'O4:core', 'X2:core', 'O2:core', 'ball'], yaw=(64, 72), pitch=(56, 49), fov=42, tall=0.74, wide=0.90, at=(0.5, 0.54), calm=1.0), style='signatureV2',
            effects=[{'effect': 'helpCommit', 'event': 'help_commit-5', 'beats': [2.0, 5.0]}],
            judge=note('tactical', 'drive, help comes, the weak side moves', 'O1 O4 X2 O2'))
-    F.shot('contact', 54, 57, play='gev2-hammer', time=[(54, 'contact.ham-0.30'), (55, 'contact.ham'), (57, 'contact.ham+0.22')], cam=Look(['O4:core', 'X2:core'], yaw=(-38, -27), pitch=87, fov=42, tall=0.84, wide=0.92, at=(0.5, 0.54), calm=0.8), style='signatureV2',      # exact side view, 3 m: chest against chest, nobody in front of the other
-           effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [0.4, 2.95]}],
+    F.shot('contact', 54, 57, play='gev2-hammer', time=[(54, 'contact.ham-0.27'), (55, 'contact.ham-0.02'), (57, 'contact.ham+0.20')], cam=Look(['O4:core', 'X2:core'], yaw=(-38, -27), pitch=87, fov=42, tall=0.84, wide=0.92, at=(0.5, 0.54), calm=0.8, push=(1.06, 0.99)), style='signatureV2',      # exact side view, 3 m: chest against chest, nobody in front of the other
+           effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [0.25, 2.95]}],
            judge=note('detail', 'the screener stands, the defender runs into him', 'O4 X2', 'flight', 'contact'))
     F.shot('corner', 57, 64, play='gev2-hammer', time=[(57, 'skip.catch-0.48'), (58.4, 'skip.catch'), (60, 'shot.release-0.03'), (63, 'shot.make'), (64, 'shot.make+0.4')], cam=Look(['O2', 'rim', 'ball'], yaw=(-66, -70), pitch=90, fov=62, tall=0.82, wide=0.80, at=(0.5, 0.48), low=0.4, calm=0.9, hold=0.6), style='signatureV2',
            effects=[{'effect': 'openShooter', 'event': 'open_shooter-17', 'beats': [1.1, 3.4], 'drop': ['contestClock']}],
