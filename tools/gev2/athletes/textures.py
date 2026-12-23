@@ -197,6 +197,10 @@ def skin():
         # warm centre of the face, lips
         fa_ = np.where(head, np.exp(-((x / 0.045) ** 2 + ((z - 1.945) / 0.05) ** 2)) * (y < -0.11), 0)[..., None]
         col *= 1 + fa_ * np.array([0.035, -0.015, -0.02])
+        if tone <= 2:                                          # light faces: the nose keeps its shading but takes the hue of the cheeks (it looked frozen)
+            ch_ = np.where(head, np.exp(-(((np.abs(x) - 0.045) / 0.016) ** 2 + ((z - 1.945) / 0.016) ** 2)) * (y < -0.10), 0) > 0.5; Y_ = lambda c: c @ np.array([0.30, 0.59, 0.11])
+            no = 0.70 * np.where(head, np.exp(-((np.abs(x) / 0.024) ** 4 + ((z - 1.948) / 0.036) ** 4)) * (y < -0.12), 0); no = gf(no, 6)[..., None]; cr = col[ch_].mean(0)
+            col = col * (1 - no) + no * cr * (Y_(col) / Y_(cr))[..., None]
         lipc = np.clip(h2(hx) * np.array([0.98, 0.74, 0.76]) + np.array([0.05, 0.012, 0.02]), 0, 1)
         col = col * (1 - 0.62 * lips[..., None]) + 0.62 * lips[..., None] * lipc * np.clip(r, 0.8, 1.2)
         base[tone] = np.clip(col, 0.02, 0.97)
