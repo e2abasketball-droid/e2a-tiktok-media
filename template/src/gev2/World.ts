@@ -123,6 +123,7 @@ const ballMesh = () => {
       diffuseColor.rgb *= 1.0 + 0.35 * peb;
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012, 0.010, 0.010), seam);`);
     f = rep(f, '#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor + 0.25 * peb, 0.5, seam);');
+    f = rep(f, '#include <emissivemap_fragment>', 'totalEmissiveRadiance *= diffuseColor.rgb * (0.4 + 0.6 * saturate(dot(normal, normalize(vViewPosition))));');   // `ball` of the house lights
     sh.fragmentShader = f;
   });
   const b = new THREE.Mesh(new THREE.SphereGeometry(0.121, 48, 32), m);
@@ -274,11 +275,7 @@ export class World {
     this.keyNow = k.key;
     this.bodyNow = mix(a.body ?? 1, b.body ?? 1);
     this.evNow = mix(a.ev ?? 0, b.ev ?? 0);
-    if (a.ball !== undefined || b.ball !== undefined) {
-      const m = this.ball.material as THREE.MeshPhysicalMaterial;
-      if (!m.emissiveMap) { m.emissiveMap = m.map; m.needsUpdate = true; }
-      m.emissive.setScalar(mix(a.ball ?? 0, b.ball ?? 0));
-    }
+    this.ball.material.emissive.setScalar(mix(a.ball ?? 0, b.ball ?? 0));
   }
 
   render(clip: number, frame: number) {

@@ -418,7 +418,7 @@ def story_duel(S, r):
         help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.18), (28, r['help'] + 0.66)], dr.stand, text=[(25.4, 28.0, 'Now the help comes.')]),
         jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, D=(4.75, 4.5), tilt=0.45, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
         net(S, me, r['make'], rel, (32, 33.5)),
-        picture(S, me, rel, (33.5, 36), sound=[('shutter_a', 33.5, -12)]),                                                             # a photograph is taken
+        picture(S, me, rel, (33.5, 35.7), sound=[('shutter_a', 33.5, -12)]),                                                             # a photograph is taken
     ]
 
 
@@ -460,7 +460,7 @@ def story_pass(S, r):
     out += [
         jumper(S, sh, rel, (28, 32), [(28, ps['t1'] + 0.02), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 3.7), fov=44, aim=0.35 * k, tilt=0.36, text=[(28.8, 31.6, 'The corner is open.')]),
         net(S, sh, r['make'], rel, (32, 33.5)),
-        picture(S, sh, rel, (33.5, 36), off=48 * k, look=0.2, sound=[('shutter_a', 33.5, -12)]),
+        picture(S, sh, rel, (33.5, 35.7), off=48 * k, look=0.2, sound=[('shutter_a', 33.5, -12)]),
     ]
     return out
 
@@ -493,7 +493,7 @@ def piece(S, style='cinematic3d', story=None):
     a = frame(shots[-1].b)
     specs.append({'anim': f'gev2/anim/{S.id}.anim.json', 'duration': (min(frame(end), 510) - a) / FPS, 'camera': [{'at': 0, 'rig': specs[-1]['camera'][0]['rig']}], 'still': 'navy'})
     cues = [{'t0': round(b0 * BEAT, 3), 't1': round(b1 * BEAT, 3), 'text': t} for s in shots for b0, b1, t in s.text]
-    layers = [{'type': 'subtitles', 'args': {'cues': cues}}, {'type': 'closing', 't0': round(a / FPS + 0.05, 3), 'args': {'line': 'Read it. Then play it.'}}]
+    layers = [{'type': 'subtitles', 'args': {'cues': cues}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.'}}]
     return {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': specs, 'cuts': cuts, 'layers': layers, 'audio': [MUSIC, *sounds(shots)]}, shots
 
 
