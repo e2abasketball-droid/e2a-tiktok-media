@@ -42,16 +42,16 @@ MUSIC = {'src': 'music/cinematic/cine-01.mp3', 'beat': 0.48, 'climax': 19.2, 'ba
 LESSON = {
     'gev2-rotation': {
         'open': 'start', 'act': 'jab.end', 'freeze': 'KICK',
-        'kicker': 'Drive and kick', 'question': ['Who is', 'open?'],
+        'kicker': 'Drive & kick', 'question': ['Who is', 'open?'],
         'act_line': 'The low man has to help.', 'freeze_line': 'His man is alone.',
-        'pass_line': 'First rotation: he gets there.', 'extra_line': 'Second rotation: he is late.', 'end_line': 'Open three.',
+        'pass_line': 'First rotation: he gets there.', 'extra_line': 'Second rotation: he is late.', 'end_line': 'Shoot on the catch.',
         'recap_line': 'One help. Two rotations.', 'rule': ['Two passes', 'beat one help.']},
     'gev2-zone23': {
         'open': 'start', 'act': 'corner.release', 'freeze': 'FEED',
-        'kicker': 'Against the 2-3 zone', 'question': ['Where is', 'the gap?'],
+        'kicker': '2-3 zone', 'question': ['Where is', 'the gap?'],
         'act_line': 'Overload: three on one side.', 'freeze_line': 'Ball in the gap. Who cuts?',
-        'pass_line': 'The cutter pulls the big.', 'extra_line': 'Nobody is left for the dump-off.', 'end_line': 'Layup.',
-        'recap_line': 'Overload. Gap. Dump-off.', 'rule': ['Pull the zone.', 'Then hit the gap.']},
+        'pass_line': 'The cutter draws the last man.', 'extra_line': 'One more: the dump-off.', 'end_line': 'Finish strong.',
+        'recap_line': 'Overload. Gap. Dump-off.', 'rule': ['Pull the zone.', 'Hit the gap.']},
 }
 HOOP = (0.0, 1.575, 3.05)
 RIM = [[0.23, 1.575, 3.05], [-0.23, 1.575, 3.05]]
@@ -178,6 +178,21 @@ def bounds(r, P):
     return float(x.min()), float(y.min()), float(x.max()), float(y.max())
 
 
+def figure(s, r, t, d, o, size, side, u):
+    """box on the screen of the metres that the painter `chase` writes beside the way of d to o (same formula as in vfx/painters.ts); None = he is there"""
+    y, rt = math.radians(r['yaw']), axes(r['yaw'], r['pitch'])[2]
+    dn, right = np.array([-math.sin(y), math.cos(y)]), rt[:2] / np.linalg.norm(rt[:2])
+    P, Q = s.at(o, t), s.at(d, t)
+    L = float(np.linalg.norm(Q - P))
+    if L < 1.6:
+        return None
+    way = (Q - P) / L
+    n = np.array([-way[1], way[0]])
+    n = n if (n @ right >= 0) == (side > 0) else -n
+    m = P + way * (0.66 + u * max(0, L - 0.62 - 0.66)) + n * (size * 0.62 + 0.2 + size * 0.85 * abs(n @ right))
+    return bounds(r, [[*(m + right * size * 1.3 * a + dn * size * 0.6 * z), 0] for a in (-1, 1) for z in (-1, 1)])
+
+
 def play_at(time, c):
     return float(np.interp(c, [k[0] for k in time], [k[1] for k in time]))
 
@@ -188,17 +203,20 @@ def ease(u):
 
 
 def moves(first, legs, length, push=0.006):
-    """a camera on heavy rails: every leg (t0, t1, pose) adds its change with a quintic ease, legs may overlap; push = share of the distance
-    it comes nearer per second while nothing else happens. One key per frame: the path has no corner"""
+    """a camera on heavy rails: every leg (t0, t1, pose, lift) adds its change with a quintic ease, legs may overlap; lift = degrees it looks more from above half way
+    (a crane over the heads); push = share of the distance it comes nearer per second while nothing else happens. One key per frame: the path has no corner"""
     K, base = [], vec(first)
-    n = int(round(length * FPS))
-    for i in range(n + 1):
+    for i in range(int(round(length * FPS)) + 1):
         t = i / FPS
         v, prev = base.copy(), base
-        for t0, t1, pose in legs:
-            q = vec(pose)
-            v = v + (q - prev) * ease((t - t0) / max(1e-6, t1 - t0))
+        for t0, t1, pose, *lift in legs:
+            q, u = vec(pose), min(1.0, max(0.0, (t - t0) / max(1e-6, t1 - t0)))
+            v = v + (q - prev) * ease(u)
             prev = q
+            if lift:
+                up = math.sin(math.pi * u) ** 2
+                v[4] -= lift[0] * up
+                v[3] += lift[0] / 80 * up
         v[3] -= push * (t - length / 2)
         K.append({'at': round(t, 4), 'rig': rig(v), 'ease': 'linear'})
     return K
@@ -245,11 +263,12 @@ class Piece:
         ta, tf = s.t_act + 0.15, s.t_freeze
         p1, p2 = s.first, s.last
         # chosen by the size of the players that matter (search over yaw, pitch, lens): a long lens from far away keeps the far group large as well
-        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * yaw[0], 67, 42, (0.07, 0.07, 0.09, 0.30))
-        b = fit(run([s.handler, s.near_ball, s.helper], tf) + R, k * yaw[1], 67, 42, (0.07, 0.07, 0.09, 0.30))
-        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + R, k * yaw[2], 62, 36, (0.06, 0.06, 0.08, 0.28))
-        d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + RIM, k * yaw[3], 63, 38, (0.06, 0.08, 0.10, 0.28))
-        e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + R, k * yaw[4], 70, 40, (0.07, 0.10, 0.09, 0.29))
+        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * yaw[0], 67, 42, (0.07, 0.07, 0.09, 0.28))
+        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.35, tf) + R, k * yaw[1], 67, 42, (0.07, 0.07, 0.09, 0.28))
+        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + R, k * yaw[2], 62, 36, (0.06, 0.06, 0.08, 0.27))
+        d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + RIM, k * yaw[3], 63, 38, (0.06, 0.08, 0.10, 0.27))
+        e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + R, k * yaw[4], 70, 40, (0.07, 0.10, 0.09, 0.28))
+        e['dist'] = max(e['dist'], 10.0)                               # room for the floor and its figures, also when the shot is a layup
         return a, b, c, d, e
 
     def take(self):
@@ -264,9 +283,9 @@ class Piece:
         time = [[0, s.t_act], [fz - 0.42, s.t_freeze - 0.2], [fz, s.t_freeze], [ps - 0.3, s.t_freeze + 0.004], [ps, p1['t0']], [ps + 5 * b * (p1['t1'] - p1['t0']) / (p2['t0'] - p1['t0']), p1['t1']],
                 [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
         a, bb, c, dd, e = self.poses()
-        legs = [(0, fz, bb), (fz - 0.35, fz + 3 * b, c), (ps, ps + 4 * b, dd), (ex + 0.3 * b, ex + 3.2 * b, e)]
+        legs = [(0, fz, bb), (fz - 0.4, fz + 3 * b, c, 16), (ps, ps + 4 * b, dd), (ex + 0.3 * b, ex + 3.2 * b, e)]
         cam = moves(a, legs, d)
-        return self.spec(d, time, cam, {'role': 'tactical', 'why': 'the camera goes where the ball goes: behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()}, **self.graphics(at, cam, time))
+        return self.spec(d, time, cam, {'role': 'tactical', 'why': 'the camera goes where the ball goes: behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()}, **self.graphics(at, cam, time, go))
 
     def essential(self):
         """who has to be in the picture, by play time (read by scripts/gev2-cam.mts check)"""
@@ -283,19 +302,10 @@ class Piece:
                 for k in range(9):
                     c = clip[0] + 0.2 + (clip[1] - clip[0] - 0.3) * k / 8
                     r, t = cam[min(len(cam) - 1, int(round(c * FPS)))]['rig'], play_at(time, c)
-                    f, up, rt = axes(r['yaw'], r['pitch'])
-                    y = math.radians(r['yaw'])
-                    dn, right = np.array([-math.sin(y), math.cos(y)]), rt[:2] / np.linalg.norm(rt[:2])
-                    P, Q = s.at(o, t), s.at(d, t)
-                    L = float(np.linalg.norm(Q - P))
-                    if L < 1.6:
+                    q = figure(s, r, t, d, o, size, side, u)
+                    if not q:
                         continue
-                    dir_ = (Q - P) / L
-                    n = np.array([-dir_[1], dir_[0]])
-                    n = n if (n @ right >= 0) == (side > 0) else -n
-                    m = P + dir_ * (0.66 + u * max(0, L - 0.62 - 0.66)) + n * (size * 0.62 + 0.2 + size * 0.85 * abs(n @ right))
-                    box = [m + right * size * 1.3 * a + dn * size * 0.6 * z for a in (-1, 1) for z in (-1, 1)]
-                    x0, y0, x1, y1 = bounds(r, [[*q, 0] for q in box])
+                    x0, y0, x1, y1 = q
                     cost += 6 * (max(0, 0.04 - x0) + max(0, x1 - 0.95) + max(0, y1 - 0.715))
                     for i in s.J:
                         a0, b0, a1, b1 = bounds(r, s.body(i, t))
@@ -305,7 +315,7 @@ class Piece:
                     best = (cost, side, u)
         floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, 'size': size, 'side': best[1], 'u': best[2], **args}, 'clip': [round(q, 3) for q in clip], 'in': 0.1, 'out': 0.1})
 
-    def graphics(self, at, cam, time):
+    def graphics(self, at, cam, time, go):
         s, b = self.s, self.b
         fz, ps, ex = at('freeze'), at('pass'), at('extra')
         floor, fx = [], []
@@ -320,14 +330,16 @@ class Piece:
         c1, c2 = ps + 5 * b * (s.first['t1'] - s.first['t0']) / (s.last['t0'] - s.first['t0']), ex + 2 * b     # the two catches
         # never more than two graphics: the numbers carry the ring and the floor of the receiver themselves (still = it is there already)
         near = s.nearest(s.t_freeze, s.at(s.open_man, s.t_freeze), 'X')
+        n = 2 if s.help else 1                                         # the help is number 1
+        tick = ex + 2.55 * b                                           # half a beat after the catch the metres become seconds
         floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near}, 'clip': [g, ps], 'in': 0.1, 'out': 0.1})
         floor.append({'painter': 'playerRing', 'args': {'ids': [s.open_man], 'state': 'open'}, 'clip': [g, g + b + 0.1], 'in': 0.1, 'out': 0.1})
-        self.number(floor, cam, time, s.helper, s.open_man, [g + b, ps], size=0.74, open='still')
+        self.number(floor, cam, time, s.helper if s.help else near, s.open_man, [g + b, ps], size=0.74, open='still')
         fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
         same = ch1['o'] == s.open_man
-        self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.1, ex - 0.1], size=0.66, n=2, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
-        self.number(floor, cam, time, ch2['d'], ch2['o'], [ex + 0.02, c2 + 1.2 * b], size=0.66, n=3, room=True, **{'from': s.t_freeze})
-        floor.append({'painter': 'contestClock', 'args': {'id': s.shooter, 'size': 0.62}, 'clip': [c2 + 1.2 * b, ex + 5 * b], 'in': 0.1, 'out': 0.2})
+        self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.1, ex - 0.1], size=0.66, n=n, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
+        self.number(floor, cam, time, ch2['d'], ch2['o'], [ex + 0.02, tick + 0.05], size=0.66, n=n + 1, room=True, **{'from': s.t_freeze})
+        floor.append({'painter': 'contestClock', 'args': {'id': s.shooter, 'size': 0.62}, 'clip': [tick - 0.05, go + 0.05], 'in': 0.1, 'out': 0.15})
         # light: the hall goes down when time stops, the graphics carry the picture; it comes back with the shot
         house = [{'at': 0}, {'at': fz - 0.1}, {'at': fz + 1.6 * b, 'key': 0.45, 'rim': 0.8, 'hall': 0.5}, {'at': ex + 4.8 * b, 'key': 0.45, 'rim': 0.8, 'hall': 0.5}, {'at': ex + 6.8 * b}]
         return {'floor': floor, 'fx': fx, 'house': house}
@@ -336,7 +348,7 @@ class Piece:
         s, T = self.s, self.T['recap']
         d, b = T[1] - T[0], self.b
         t = s.shot['t0'] - 0.02
-        links = [{'id': s.helper, 'from': s.help['t0'] if s.help else s.t_act, 'to': s.t_freeze}] + [{'id': c['d'], 'from': c['t0'], 'to': c['t1']} for c in s.chasers[:1] + s.chasers[-1:]]
+        links = ([{'id': s.helper, 'from': s.help['t0'], 'to': s.t_freeze}] if s.help else []) + [{'id': c['d'], 'from': c['t0'], 'to': c['t1']} for c in s.chasers[:1] + s.chasers[-1:]]
         return self.spec(d, [[0, t], [d, t + 0.01]], moves(self.board(36), [(-0.2, d, self.board(28))], d, 0), {'role': 'aerial', 'why': 'the same board as in the question: now with the answer'},
                          house=[{'at': 0, 'key': 0.5, 'hall': 0.55}],
                          floor=[{'painter': 'rotationChain', 'args': {'links': links, 'steps': True, 'step': b, 'ends': True, 'size': 0.46, 'passes': [[p['from'], p['to']] for p in s.passes]}, 'clip': [0, d], 'in': 0.1, 'out': 0.2}])
@@ -345,7 +357,7 @@ class Piece:
         """three quiet events of the E2A library, each one tells the ear what the eye sees; nothing that could be taken for a ball or a shoe"""
         T, b = self.T, self.b
         lib = {x['id']: x for x in json.load(open(f'{ROOT}/template/public/sfx/e2a/library.json'))['sounds']}
-        E = [('shutter_a', T['freeze'][0], -22, 'time stops'), ('reveal_air', T['freeze'][0] + 4 * b, -25, 'the free floor opens'), ('click_double_select', T['extra'][0] + 3.2 * b, -27, 'the seconds stand')]
+        E = [('shutter_a', T['freeze'][0], -22, 'time stops'), ('reveal_air', T['freeze'][0] + 4 * b, -25, 'the free floor opens'), ('click_double_select', T['extra'][0] + 2.55 * b, -27, 'the seconds stand')]
         return [{'src': 'sfx/e2a/' + lib[i]['file'], 'at': round(t, 3), 'gainDb': round(level - lib[i]['measured']['k_loud_db'], 1), 'fadeIn': 0.0, 'fadeOut': 0.05, 'why': why} for i, t, level, why in E]
 
     # ---- everything together
@@ -354,10 +366,10 @@ class Piece:
         left = round(math.dist(s.at(s.helper, s.t_freeze), s.at(s.open_man, s.t_freeze)), 1)
         say = lambda k: L[k].format(left=left)
         cues = [(T['act'][0] + 0.25, T['act'][1] + 0.1, say('act_line')), (T['freeze'][0] + 4 * self.b, T['freeze'][1] + 0.3, say('freeze_line')),
-                (T['pass'][0] + 0.45, T['pass'][1], say('pass_line')), (T['extra'][0] + 0.2, T['extra'][0] + 4 * self.b, say('extra_line')),
-                (T['extra'][0] + 5 * self.b, T['extra'][1], say('end_line')), (T['recap'][0] + 0.15, T['recap'][0] + 3 * self.b, say('recap_line'))]
-        layers = [{'type': 'hook', 't0': 0.1, 't1': T['question'][1], 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1}},
-                  {'type': 'subtitles', 'args': {'cues': [{'t0': round(a, 3), 't1': round(z, 3), 'text': x} for a, z, x in cues]}},
+                (T['pass'][0] + 0.45, T['pass'][1], say('pass_line')), (T['extra'][0] + 0.2, T['extra'][0] + 4.3 * self.b, say('extra_line')),
+                (T['extra'][0] + 4.7 * self.b, T['extra'][1], say('end_line')), (T['recap'][0] + 0.15, T['recap'][0] + 3 * self.b, say('recap_line'))]
+        layers = [{'type': 'hook', 't0': 0.04, 't1': T['question'][1], 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1}},
+                  {'type': 'subtitles', 'args': {'y': 0.768, 'cues': [{'t0': round(a, 3), 't1': round(z, 3), 'text': x} for a, z, x in cues]}},
                   {'type': 'hook', 't0': round(T['recap'][0] + 3 * self.b, 3), 't1': T['recap'][1], 'args': {'lines': L['rule'], 'accent': 1}},
                   {'type': 'closing', 't0': T['closing'][0]}]
         dc = T['closing'][1] - T['closing'][0]

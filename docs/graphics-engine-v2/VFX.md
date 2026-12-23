@@ -5,7 +5,7 @@ the exact moment. Every number on screen is measured on the drawn bodies or read
 
 | file | what it does |
 |---|---|
-| `vfx/catalogue.ts` | the 24 effects as data (purpose, moment, event, colour role, timing) and how an event becomes items |
+| `vfx/catalogue.ts` | the 26 effects as data (purpose, moment, event, colour role, timing) and how an event becomes items |
 | `vfx/painters.ts` | the effects on the floor (canvas in court metres, part of the wood: players hide them, the floor mirrors them) |
 | `vfx/air.ts` | ball trail, shot arc, passing arc, column of light |
 | `vfx/calm.ts` | Freeze & Explain / spot: everything that does not matter gets darker and less colourful (one uniform per material, no render pass) |
@@ -46,7 +46,8 @@ camera for proofs (gev2-spain, judged by `gev2-cam.mts check`: 15.8 frame height
 | `weakSide` | the side the defence has left | before a skip pass, after a help | `weak_side_focus` | sign, ids | space | 0.45 / 0.9 s |
 | `emptyCorner` | nobody in the corner: room for a drive or a cut | side pick and roll, baseline drive | `empty_corner` | at, corner | space | 0.36 / 0.9 s |
 | `closeoutDistance` | how many metres the defender has to run, live | at the catch | `closeout` | d, o, number | defence | 0.36 / 0.9 s |
-| `chase` | one rotation the way a coach counts it: order number on the defender, the way he has run, the metres that are still missing (live) | every pass after a help, slow motion | `closeout` | d, o, from, n, size, tail, open | defence | 0.36 / 0.9 s |
+| `chase` | one rotation the way a coach counts it: order number on the defender, the way he has run, the metres that are still missing (live); `room` adds the disc below | every pass after a help, slow motion | `closeout` | d, o, from, n, size, side, u, room, tail, open | defence | 0.36 / 0.9 s |
+| `room` | how much floor he has: nobody of the defence is inside the disc, it shrinks while they arrive | after a help, at the catch | `open_shooter` | id, by | attack | 0.6 / 0.9 s |
 | `spacingGrid` | distances between the five attackers | first picture of a play, frozen (frozen) | by hand | ids, numbers | space | 0.5 / 1.2 s |
 | `advantagePulse` | the first defender is beaten: the wedge between him and the line to the rim | the moment he is past the hip | `advantage` | a, d | attack | 0.36 / 0.7 s |
 | `openShooter` | he is open, and for how long | at the catch | `open_shooter`, `contested_catch` | id | attack | 0.36 / 0.7 s |

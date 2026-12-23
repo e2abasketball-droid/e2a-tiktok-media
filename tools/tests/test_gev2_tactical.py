@@ -45,8 +45,23 @@ class Tactical(unittest.TestCase):
         intel = s.help['geometry'].get('left_m')
         left = math.dist(s.at(s.helper, s.t_freeze), s.at(s.open_man, s.t_freeze))
         self.assertLess(abs(left - intel), 0.15, 'distance to his man: drawn bodies against the intelligence')
-        self.assertIn(f'{left:.1f} m', json.dumps(self.E['gev2-rotation']['layers']))
         self.assertEqual([(c['d'], c['o']) for c in s.chasers], [('X3', 'O4'), ('X4', 'O3')])
+        # the metres on the floor are measured live by the painter between the drawn bodies: helper to his man, first and second rotation
+        run = [(f['args']['d'], f['args']['o']) for f in self.E['gev2-rotation']['shots'][1]['floor'] if f['painter'] == 'chase']
+        self.assertEqual(run, [('X4', 'O4'), ('X3', 'O4'), ('X4', 'O3')])
+        for c in s.chasers:
+            self.assertLess(abs(math.dist(s.at(c['d'], c['t0']), s.at(c['o'], c['t0'])) - c['m']), 0.3, c['d'])   # feet of a running man against his hips
+
+    def test_numbers_stand_beside_bodies_and_inside_the_picture(self):
+        for p, e in self.E.items():
+            s, x = self.S[p], e['shots'][1]
+            for f in x['floor']:
+                if f['painter'] != 'chase':
+                    continue
+                clip = f['clip'][0] + 0.4                                        # the moment the eye arrives
+                r, t = x['camera'][int(round(clip * 30))]['rig'], T.play_at(x['time'], clip)
+                x0, y0, x1, y1 = T.figure(s, r, t, f['args']['d'], f['args']['o'], f['args']['size'], f['args']['side'], f['args']['u'])
+                self.assertTrue(x0 > 0 and x1 < 1 and y1 < 0.8, f'{p}: {f["args"]["d"]} figure at {x0:.2f}..{x1:.2f}, {y1:.2f}')
 
     def test_at_most_two_ideas(self):
         for p, e in self.E.items():

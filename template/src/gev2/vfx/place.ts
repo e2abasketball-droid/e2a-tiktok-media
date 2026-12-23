@@ -46,9 +46,9 @@ export const quietSpot = (p: P2, r: number, bodies: P2[], lines: P2[][] = [], ta
 };
 export type Spot = {at: P2; align: CanvasTextAlign; box: number[]};
 /** one place per word beside its numbered node (cap height `size`, metres): right, left, below, above, the first that touches no node, no other word and few lines.
- *  rt / dn = right and lower edge of the picture on the floor. Boxes: [x0, y0, x1, y1] along rt and dn */
-export const wordSpots = (nodes: P2[], words: (string | undefined)[], size: number, rt: P2, dn: P2, r = 0.36): (Spot | null)[] => {
-  const U = nodes.map((p): P2 => [p[0] * rt[0] + p[1] * rt[1], p[0] * dn[0] + p[1] * dn[1]]), done: number[][] = [], h = size * 1.25, g = r + 0.14;
+ *  rt / dn = right and lower edge of the picture on the floor. bodies: who stands there hides about two metres of floor behind him. Boxes: [x0, y0, x1, y1] along rt and dn */
+export const wordSpots = (nodes: P2[], words: (string | undefined)[], size: number, rt: P2, dn: P2, r = 0.36, bodies: P2[] = []): (Spot | null)[] => {
+  const on = (p: P2): P2 => [p[0] * rt[0] + p[1] * rt[1], p[0] * dn[0] + p[1] * dn[1]], U = nodes.map(on), shade = bodies.map(on).map(([x, y]) => [x - 0.35, y - 2.2, x + 0.35, y + 0.15]), done: number[][] = [], h = size * 1.25, g = r + 0.14;
   const over = (a: number[], b: number[]) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
   return U.map((p, i) => {
     const t = words[i];
@@ -59,6 +59,7 @@ export const wordSpots = (nodes: P2[], words: (string | undefined)[], size: numb
       const a = p[0] + x, x0 = align === 'left' ? a : align === 'right' ? a - w : a - w / 2, box = [x0, p[1] + y - h / 2, x0 + w, p[1] + y + h / 2];
       let c = 0.015 * k;
       for (const b of done) c += 10 * over(box, b);
+      for (const b of shade) c += 1.6 * over(box, b);
       U.forEach((q) => { c += 12 * over(box, [q[0] - r, q[1] - r, q[0] + r, q[1] + r]); });
       for (let j = 1; j < U.length; j++) for (let s = 1; s < 12; s++) { const l = [U[j - 1][0] + ((U[j][0] - U[j - 1][0]) * s) / 12, U[j - 1][1] + ((U[j][1] - U[j - 1][1]) * s) / 12]; if (l[0] > box[0] && l[0] < box[2] && l[1] > box[1] && l[1] < box[3]) c += 0.12; }
       if (c < low - 1e-9) { low = c; const m: P2 = [rt[0] * a + dn[0] * (p[1] + y), rt[1] * a + dn[1] * (p[1] + y)]; best = {at: m, align, box}; }
