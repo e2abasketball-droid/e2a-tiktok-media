@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from common import BOARD_Y, E_BOARD, E_FLOOR, E_RIM, G, NET_L, R, RIM, RING_IN, UP, board_gap, lerp_at, norm, ring_gap
+from gev2.ball.common import BOARD_Y, E_BOARD, E_FLOOR, E_RIM, G, NET_L, R, RIM, RING_IN, UP, board_gap, lerp_at, norm, ring_gap
 
 ANGLE = {'shot': (47.0, 56.0), 'floater': (56.0, 66.0), 'hook': (50.0, 62.0)}
 SPIN_HZ = {'shot': -2.1, 'floater': -1.6, 'hook': -1.4, 'layup': -0.8, 'glass': -1.0}

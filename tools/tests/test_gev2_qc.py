@@ -15,13 +15,13 @@ import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path[:0] = [os.path.join(REPO, 'tools', 'gev2', 'qc'), HERE]
+sys.path[:0] = [os.path.join(REPO, 'tools', 'gev2', 'qc'), os.path.join(REPO, 'tools'), HERE]
 import judge_bodies as JB  # noqa: E402
 import judge_camera as JC  # noqa: E402
 import judge_game as JG  # noqa: E402
 import judge_graphics as GR  # noqa: E402
 import judge_picture as JP  # noqa: E402
-import run as RUN  # noqa: E402
+from gev2.qc import run as RUN  # noqa: E402  (full name: tools/lab/pipeline has a `run` too)
 from piece import TPL, Piece  # noqa: E402
 import test_gev2_motion as TM  # noqa: E402  (synthetic bodies: standing, turn)
 from anim import Anim, BallAnim, PlayerAnim  # noqa: E402

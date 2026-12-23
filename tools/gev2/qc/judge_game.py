@@ -4,7 +4,7 @@ from piece import find                # first: it puts the folders of the other 
 
 import intel as IN
 import scenario as SC
-import validate as BV
+from gev2.ball import validate as BV
 
 BALL = {'ERROR': 'FAIL', 'WARN': 'WARN'}
 

@@ -11,13 +11,13 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import dribble as D  # noqa: E402
-import passes as PS  # noqa: E402
-import shot as S  # noqa: E402
-from common import HOLD, RIM, UP, Anim, Rig, arm_ik, chest_frame, norm, qmul, qnorm, rle, smooth  # noqa: E402
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))      # tools/: these modules are the package gev2.ball (tools/lab has its own `common` and `states`)
+from gev2.ball import dribble as D  # noqa: E402
+from gev2.ball import passes as PS  # noqa: E402
+from gev2.ball import shot as S  # noqa: E402
+from gev2.ball.common import HOLD, RIM, UP, Anim, Rig, arm_ik, chest_frame, norm, qmul, qnorm, rle, smooth  # noqa: E402
 import anim as AN  # noqa: E402
-from refit import Refit  # noqa: E402
+from gev2.ball.refit import Refit  # noqa: E402
 
 FPS = 60
 
@@ -313,7 +313,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True); ap.add_argument('--strip', action='store_true'); ap.add_argument('--only')
     a = ap.parse_args()
-    import validate as V
+    from gev2.ball import validate as V
     os.makedirs(a.out, exist_ok=True)
     for k in SCENES:
         if a.only and k not in a.only.split(','):
@@ -324,5 +324,5 @@ if __name__ == '__main__':
         r = V.validate(A, play)
         print(f"{k:11s} {r['verdict']:5s} errors {r['errors']} warnings {r['warnings']} " + ' | '.join(f"{e['level']} {e['t']} {e['code']} {e['info']}" for e in r['findings'][:6]))
         if a.strip:
-            import strip as ST2
+            from gev2.ball import strip as ST2
             ST2.strip([os.path.join(a.out, f'{k}.anim.json')], os.path.join(a.out, f'{k}.png'), cells=14)

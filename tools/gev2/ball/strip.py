@@ -12,9 +12,9 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import states as ST  # noqa: E402
-from common import BOARD_Y, BOARD_Z, R, RIM, Anim, Rig, chest_frame, hands  # noqa: E402
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))      # tools/: these modules are the package gev2.ball (tools/lab has its own `common` and `states`)
+from gev2.ball import states as ST  # noqa: E402
+from gev2.ball.common import BOARD_Y, BOARD_Z, R, RIM, Anim, Rig, chest_frame, hands  # noqa: E402
 
 NAVY, GOLD, DEEP, WHITE, GREY, ORANGE = (11, 28, 61), (201, 162, 77), (169, 132, 47), (255, 255, 255), (120, 134, 160), (232, 120, 48)
 COL = {'none': (90, 90, 90), 'controlled': GOLD, 'dribble_down': (70, 130, 220), 'dribble_up': (120, 180, 250), 'pass': (80, 190, 120), 'reception': (240, 210, 120), 'shot': ORANGE, 'rim': (230, 60, 60),
@@ -77,7 +77,7 @@ def cell_view(A, J, H, f, who, size, trail=16, ax=None, scale=150, near=()):
     q = R * scale
     d.ellipse([x - q, y - q, x + q, y + q], outline=ORANGE, width=3)
     if A.ball.spin is not None:       # a seam point shows the spin
-        from common import qrot
+        from gev2.ball.common import qrot
         m = qrot(A.ball.spin[f], np.array([0, 0, R * 0.8]))
         x2, y2 = P(A.ball.pos[f] + m)
         d.ellipse([x2 - 3, y2 - 3, x2 + 3, y2 + 3], fill=ORANGE)

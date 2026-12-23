@@ -5,7 +5,7 @@ import numpy as np
 from piece import find, runs          # first: it puts the folders of the other judges on the path
 
 import slide
-from common import capsules
+from gev2.ball.common import capsules
 
 SLIDE_WARN, SLIDE_FAIL = 0.02, 0.04      # m, drift of a planted foot
 SINK = 0.012                             # m, sole under the floor

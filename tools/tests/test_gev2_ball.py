@@ -11,15 +11,15 @@ import numpy as np
 import pytest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'gev2', 'ball'))
-import dribble as D  # noqa: E402
-import net as N  # noqa: E402
-import passes as PS  # noqa: E402
-import puppet as P  # noqa: E402
-import shot as S  # noqa: E402
-import states as ST  # noqa: E402
-import validate as V  # noqa: E402
-from common import G, HOLD, NET_L, R, RIM, Anim, Rig, arm_ik, capsules, depop, from_rotvec, hands, qconj, qmul, ring_gap, rle, rotvec, seg_dist  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from gev2.ball import dribble as D  # noqa: E402
+from gev2.ball import net as N  # noqa: E402
+from gev2.ball import passes as PS  # noqa: E402
+from gev2.ball import puppet as P  # noqa: E402
+from gev2.ball import shot as S  # noqa: E402
+from gev2.ball import states as ST  # noqa: E402
+from gev2.ball import validate as V  # noqa: E402
+from gev2.ball.common import G, HOLD, NET_L, R, RIM, Anim, Rig, arm_ik, capsules, depop, from_rotvec, hands, qconj, qmul, ring_gap, rle, rotvec, seg_dist  # noqa: E402
 
 FPS = 60
 _cache = {}
@@ -429,7 +429,7 @@ def test_dribble_moved_off_the_legs_stays_in_reach():
 
 
 def test_one_hand_change_per_bounce():
-    from refit import Refit
+    from gev2.ball.refit import Refit
     A, play = clip('standing')
     pid = next(e['player'] for e in play['ball'] if e['type'] == 'hold')
     play = {**play, 'ball': [{'type': 'hold', 'player': pid, 'from': 0.0, 'to': 3.0, 'dribble': True, 'hand': -1, 'cross': [1.62]}]}
@@ -479,7 +479,7 @@ def test_refit_of_the_bakes(pid):
     src = f'/tmp/gev2/anim/{pid}.v33.anim.json'
     if not os.path.exists(src):
         pytest.skip('no V3.3 bake in /tmp/gev2/anim')
-    from refit import Refit
+    from gev2.ball.refit import Refit
     play = json.load(open(os.path.join(ROOT, 'template', 'tactical', 'plays', f'{pid}.json')))
     before = V.validate(Anim.load(src), play)
     A = Refit(Anim.load(src), play).run()

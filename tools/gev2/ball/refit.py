@@ -18,12 +18,12 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import dribble as D  # noqa: E402
-import passes as PS  # noqa: E402
-import shot as S  # noqa: E402
-import states as ST  # noqa: E402
-from common import (HOLD, R, RIM, RING_IN, UP, Anim, qrot, roll_hand, arm_ik, capsules, chest_frame, curl_fingers, depop, dot, fill, from_rotvec, hands, hermite,  # noqa: E402
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))      # tools/: these modules are the package gev2.ball (tools/lab has its own `common` and `states`)
+from gev2.ball import dribble as D  # noqa: E402
+from gev2.ball import passes as PS  # noqa: E402
+from gev2.ball import shot as S  # noqa: E402
+from gev2.ball import states as ST  # noqa: E402
+from gev2.ball.common import (HOLD, R, RIM, RING_IN, UP, Anim, qrot, roll_hand, arm_ik, capsules, chest_frame, curl_fingers, depop, dot, fill, from_rotvec, hands, hermite,  # noqa: E402
                     lerp_at, norm, qmul, qnorm, refresh_arm_morphs, rle, seg_dist, smooth, smooth_run)
 
 ALPHA = 0.09       # share of V*T by which release / catch points move along the ball's way (balances the wind-up)
@@ -848,7 +848,7 @@ def _debounce(x, k):
 def refit(anim, play, **kw):
     """refit of a clip; a pick-up at the authored end of a dribble that turns out to be a travel (solved feet) is tried again with
     the pick-up of the baked motion. anim: path or Anim (copied by the caller). Returns the Refit (r.A, r.rep)"""
-    import validate as V
+    from gev2.ball import validate as V
     r = Refit(Anim.load(anim), play, rhythm=kw.pop('rhythm', 'authored'), **kw)
     r.run()
     if r.rhythm_mode != 'authored':

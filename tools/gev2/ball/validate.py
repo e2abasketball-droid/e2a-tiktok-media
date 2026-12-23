@@ -23,10 +23,10 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import states as ST  # noqa: E402
-from common import G, NET_L, R, RIM, ROOT, Anim, board_gap, capsules, hands, qconj, qmul, ring_gap, rotvec, seg_dist  # noqa: E402
-from dribble import detect_floors  # noqa: E402
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))      # tools/: these modules are the package gev2.ball (tools/lab has its own `common` and `states`)
+from gev2.ball import states as ST  # noqa: E402
+from gev2.ball.common import G, NET_L, R, RIM, ROOT, Anim, board_gap, capsules, hands, qconj, qmul, ring_gap, rotvec, seg_dist  # noqa: E402
+from gev2.ball.dribble import detect_floors  # noqa: E402
 
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'lab', 'ball'))
 import fiba_travel as FT  # noqa: E402

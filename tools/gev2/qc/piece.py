@@ -16,8 +16,7 @@ TPL = os.path.join(REPO, 'template')
 GEV2 = os.path.join(REPO, 'tools', 'gev2')
 ANIM = os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')
 EDIT = os.environ.get('GEV2_EDIT', os.path.join(TPL, 'src', 'gev2', 'edit'))       # editing layer: length of its transitions, its own rules
-for d in ('tactics', 'motion', 'ball', ''):
-    p = os.path.join(GEV2, d) if d else GEV2
+for p in (os.path.join(GEV2, 'tactics'), os.path.join(GEV2, 'motion'), GEV2, os.path.dirname(GEV2)):       # the last one: package gev2.ball
     if p not in sys.path:
         sys.path.append(p)
 from anim import Anim  # noqa: E402

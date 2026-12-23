@@ -9,8 +9,8 @@
 """
 import numpy as np
 
-from common import G, R, RIM, board_gap, hands, ring_gap, rle
-from dribble import detect_floors
+from gev2.ball.common import G, R, RIM, board_gap, hands, ring_gap, rle
+from gev2.ball.dribble import detect_floors
 
 STATES = ('none', 'controlled', 'dribble_down', 'dribble_up', 'pass', 'reception', 'shot', 'rim', 'board', 'rebound', 'dead')
 OWNED = ('controlled', 'dribble_down', 'dribble_up', 'reception')

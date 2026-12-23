@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from common import G, R, UP, clearance, norm
+from gev2.ball.common import G, R, UP, clearance, norm
 
 # plausible mean horizontal speed of the ball (m/s): limp below lo, not throwable above hi, nominal used for the proposal
 SPEED = {'chest': (6.5, 16.0, 10.0), 'bounce': (5.0, 12.0, 8.0), 'lateral': (6.0, 14.0, 9.0), 'overhead': (7.0, 17.0, 11.0), 'skip': (8.0, 17.0, 12.0),

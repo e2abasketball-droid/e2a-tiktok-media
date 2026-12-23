@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from common import E_FLOOR, G, HOLD, R, UP, hermite, lerp_at, norm, seg_dist
+from gev2.ball.common import E_FLOOR, G, HOLD, R, UP, hermite, lerp_at, norm, seg_dist
 
 E_OK = (0.76, 0.82)
 FRACTION = (0.30, 0.45)      # hand-contact share of the cycle
