@@ -20,7 +20,7 @@ beats  picture                                                   play           
 32-44  the reel play: two screens, the free man, the lay-up      z212-cut            the reel cut, shots 1, 3, 2
 44-54  ten men, the zone moves                                   z212-cut            the reel cut, shot 4 (tactical look, no floor graphics)
 54-63  the three; the screener takes the paint                   z212-three, -inside the reel cut, shots 8, 11
-63-74  catch, closeout, three; the screens of the Spain set      rotation, spain     benchmark `shot`, `spain`
+63-74  catch, closeout, three; the screens of the Spain set      rotation, spain     behind the shooter (solved); benchmark `spain`
 74-80  REPLAY of the dunk at 0.3x from under the basket          spain-dunk          from the floor (solved)
 80-    closing card (logo)
 """
@@ -60,6 +60,11 @@ def bench(name, b0, b1, style, skip=0.0):
     return trim({**s, 'style': style}, skip, skip + F.s(b1 - b0)) | {'cam': s['cam']}
 
 
+def real(b0, b1, mark):
+    """time map at real speed from a mark on beat b0"""
+    return [(b0, mark), (b1, f'{mark}+{F.s(b1 - b0):.4f}' if '-' not in mark[1:] else f"{mark.split('-')[0]}+{F.s(b1 - b0) - float(mark.split('-')[1]):.4f}")]
+
+
 def build(style):
     social = {'style': style, 'look': 'social', 'shotClock': 14}
     reel = json.loads(pathlib.Path(REEL).read_text())['shots']
@@ -88,7 +93,8 @@ def build(style):
     frozen('three', 54, 59, trim(reel[7], 0.4, 0.4 + F.s(5)) | {'cam': reel[7].get('cam')}, again='another answer of the same play')
     frozen('inside', 59, 63, trim(reel[10], 0.4, 0.4 + F.s(4)) | {'cam': reel[10].get('cam')}, again='another answer of the same play')
     # 63-74 shot and screens of the benchmark
-    frozen('shot', 63, 68, bench('shot', 63, 68, style), again='the shot after the catch')
+    F.shot('shot', 63, 68, play='gev2-rotation', time=real(63, 68, 'extra.catch-0.3'), again='the shot after the catch',
+           cam=Look(['O3', 'rim', 'ball'], yaw=(-34, -40), pitch=88, fov=48, tall=0.74, wide=0.82, at=(0.5, 0.45), calm=0.9, hold=0.5, low=0.4), judge=note('action', 'catch, closeout, shot, net: over his shoulder', 'O3', 'flight', 'line', 'angle'), **social)
     frozen('spain', 68, 74, bench('spain', 68, 74, style))
     # 74-80 replay of the dunk
     F.shot('replay', 74, 80, play='gev2-spain-dunk', time=[(74, 'finish.make-0.46'), (77, 'finish.make'), (80, 'finish.make+0.306')], again='the dunk again, slow, from under the basket',
@@ -105,7 +111,11 @@ def main():
     a = a.parse_args()
     print('bodies:', os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'))
     build(a.style)
-    F.write(a.out)
+    E = F.write(a.out)
+    for s in E['shots']:            # the closing card draws nothing in 3D, but it names a body file: one that is in every bundle of these films
+        if s.get('still') == 'navy':
+            s['anim'] = 'gev2/anim/gev2-spain-dunk.anim.json'
+    pathlib.Path(a.out).write_text(json.dumps(E))
 
 
 if __name__ == '__main__':

@@ -164,7 +164,7 @@ def movement(a):
     """three strips from the comparison film's source edit: the frames are drawn here only where a strip needs them (every 0.2 s), into their own folders"""
     cmp_dir = pathlib.Path(a.compare)
     scenes = {s['title']: s for s in json.loads((cmp_dir / 'scenes.json').read_text())}
-    strips = [('Feet', 'O2', 'the stop: does the planted foot stay?'), ('Hands', 'O3', 'the catch: hands meet the ball?'), ('Still open', 'O1+X1', 'O1 round the screen, thigh touch')]
+    strips = [('Feet', 'O2', 'the stop: does the planted foot stay?', '1.5'), ('Hands', 'O3', 'the catch: hands meet the ball?', '0.95'), ('Still open', 'O1+X1', 'O1 round the screen, thigh touch', '1.35')]      # metres shown around the middle of the body
     tag = '_draft' if a.draft else ''
     from v3_compare import BUNDLE, TEMPLATE
     for side in ('v21', 'v3'):
@@ -175,11 +175,11 @@ def movement(a):
             print(' '.join(cmd), flush=True)
             if subprocess.run(cmd, cwd=TEMPLATE[side] if side == 'v21' else str(R / 'template'), capture_output=True).returncode:
                 sys.exit(f'movement {side} {title}: export failed')
-    for title, who, why in strips:
+    for title, who, why, reach in strips:
         f0, f1 = scenes[title]['range']
         out = a.out / f'sheet_movement_{title.lower().replace(" ", "_")}{tag}.jpg'
         cmd = ['python3', str(R / 'tools/gev2/follow.py'), str(cmp_dir / 'src.json'), str(cmp_dir / f'move_v21{tag}.frames'), str(out), who, f'{f0 / FPS:.4f}', f'{(f0 + (f1 - f0 - 1) // 6 * 6) / FPS:.4f}',
-               '--step', '0.2', '--vs', str(cmp_dir / 'src.json'), str(cmp_dir / f'move_v3{tag}.frames'), '--high', '420']
+               '--step', '0.2', '--reach', reach, '--vs', str(cmp_dir / 'src.json'), str(cmp_dir / f'move_v3{tag}.frames'), '--high', '420']
         r = subprocess.run(cmd, env={**os.environ, 'GEV2_ANIM': a.v21_bodies}, capture_output=True, text=True)
         print(r.stdout.strip() or r.stderr[-800:], f'(upper row V2.1, lower row V3.0: {why})')
 

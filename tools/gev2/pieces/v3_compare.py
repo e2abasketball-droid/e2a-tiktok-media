@@ -183,21 +183,23 @@ def film(out, draft, table, music, sheet=None):
             im.paste(S['logo'], (W - 40 - S['logo'].width, 44), S['logo'])
             d.text((56, 52), f'{i + 1} / {len(scenes)}', font=CF.font('inter', 34, 700), fill=CF.GOLD)
             d.text((54, 92), s['title'].upper(), font=CF.font('anton', 118), fill=CF.WHITE)
-            f = CF.font('inter', 38, 500)
-            words, line, y = s['sub'].split(), '', 256
-            for w in words:                                  # one or two lines, never over the margin
+            g = CF.font('inter', 30, 800)
+            y = TOP + PH + 30 + 24
+            d.text((W - 24 - d.textlength(s['speed'], font=g), y), s['speed'], font=g, fill=CF.WHITE)
+            d.text((56, y + 70), 'LOOK AT', font=g, fill=CF.GOLD)
+            f = CF.font('inter', 46, 600)
+            words, line, y = s['sub'].split(), '', y + 120
+            for w in words:                                  # the line of the scene under the pictures, never over the margin
                 if d.textlength(f'{line} {w}'.strip(), font=f) > W - 112:
-                    d.text((56, y), line, font=f, fill=CF.SOFT)
-                    line, y = w, y + 50
+                    d.text((56, y), line, font=f, fill=CF.WHITE)
+                    line, y = w, y + 62
                 else:
                     line = f'{line} {w}'.strip()
-            d.text((56, y), line, font=f, fill=CF.SOFT)
+            d.text((56, y), line, font=f, fill=CF.WHITE)
             right = 'V3.0 · style F' if s.get('right') == 'light' else 'V3.0'
             for x, name, c in ((XL, 'V2.1', CF.QUIET), (XR, right, CF.GOLD)):
                 d.text((x + 6, TOP - 60 + 30), name, font=CF.font('inter', 42, 800), fill=c)
                 d.rectangle([x, TOP - 8 + 30, x + PW - 1, TOP - 4 + 30], fill=c)
-            g = CF.font('inter', 30, 800)
-            d.text((W - 24 - d.textlength(s['speed'], font=g), TOP + PH + 30 + 24), s['speed'], font=g, fill=CF.WHITE)
             CF.foot(d, S)
             plates[i] = im
         return plates[i]
