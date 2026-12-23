@@ -337,7 +337,7 @@ export class Court {
       Object.assign(sh.uniforms, this.u);
       sh.vertexShader = rep('varying vec3 vWP; varying float vLogo; varying vec2 vPool; uniform vec4 uLogoK, uPool, uBody[10]; uniform float uFollow;\n' + sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
         vWP = (modelMatrix * vec4(position, 1.0)).xyz;
-        { vec3 m = vec3(0.0); for (int i = 0; i < 10; i++) if (uBody[i].z > 0.01) m += vec3(clamp(uBody[i].xy, vec2(-7.5, 0.0), vec2(7.5, 14.0)), 1.0);      // mean place of the players
+        { vec3 m = vec3(0.0); for (int i = 0; i < 10; i++) if (uBody[i].z > 0.01) m += vec3(clamp(uBody[i].xy, vec2(-7.5, 0.0), vec2(7.5, 28.0))  /* whole court: a press in the far half keeps its pool */, 1.0);      // mean place of the players
           vPool = m.z > 3.5 ? mix(uPool.xy, m.xy / m.z, uFollow) : uPool.xy; }
         vLogo = 1.0;                                              // a centre logo cut by the edge of the picture goes quiet; it comes back as soon as all of it is in
         for (int i = 0; i < 4 && uLogoK.x > 0.0; i++) {
