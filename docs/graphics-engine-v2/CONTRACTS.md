@@ -44,6 +44,9 @@ absent = 0. All weights 0 = the relaxed rest hand of the mesh. The names are als
 | `flick` | fingers together pointing down with the wrist: follow-through of a shot |
 | `fist` | closed hand: screener, sprint |
 
+Two weights of one hand may be above 0 at the same time (they add up). The hand that dribbles goes through four of them between two touches:
+`flick` 0.62 at the end of the push, a loose hand (`grip` 0.20), then `open` 0.42 with `grip` 0.30 while it waits, `grip` 0.75 on the ball.
+
 Writer: `tools/gev2/motion/handpose.py` (runs inside `bodies.py`, works on any `e2a.anim/v1` file with ball states). Reader in Python:
 `Anim.load(f).players[id].hands` -> `{"grip.L": float array[n], ...}`; files without the channel give `None`.
 

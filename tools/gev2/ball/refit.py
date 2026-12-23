@@ -100,9 +100,9 @@ def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(
 
 
 class Refit:
-    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, arms=True, rhythm='natural', hold_elbow=None):
+    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, arms=True, rhythm='natural', hold_elbow=0.0):
         self.rhythm_mode = rhythm
-        self.hold_elbow = (0.0 if rhythm == 'authored' else 1.0) if hold_elbow is None else float(hold_elbow)
+        self.hold_elbow = float(hold_elbow)
         self.A, self.play, self.fps, self.n = A, play, A.fps, A.n
         self.wrist, self.dw, self.arms = wrist, dribble_wrist, arms
         self.wide = {}                            # player -> larger palm limit where a dribble had to move off the legs
@@ -1064,7 +1064,7 @@ def main():
     ap.add_argument('--play', required=True); ap.add_argument('--anim', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--report'); ap.add_argument('--wrist', type=float, default=0.08); ap.add_argument('--dribble-wrist', type=float, default=0.14)
     ap.add_argument('--rhythm', choices=['file', 'authored', 'natural'], default='natural'); ap.add_argument('--keep-arms', action='store_true')
-    ap.add_argument('--hold-elbow', type=float, help='0..1: the elbows of a held ball swing to where the wrist bends least (default 1, 0 with --rhythm authored)')
+    ap.add_argument('--hold-elbow', type=float, default=0.0, help='0..1, experimental: the elbows of a held ball swing to where the wrist bends least. Off: motion/clearance.py still pushes such arms off the trunk and the palms off the ball')
     a = ap.parse_args()
     play = json.load(open(a.play))
     r = refit(a.anim, play, wrist=a.wrist, dribble_wrist=a.dribble_wrist, arms=not a.keep_arms, rhythm=a.rhythm, hold_elbow=a.hold_elbow)
