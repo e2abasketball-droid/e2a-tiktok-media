@@ -495,6 +495,17 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
             if a1 < n:
                 we = np.minimum.accumulate(w[pk:][::-1])[::-1]
                 nb[a0 + pk:a1, :2] += (nb[a1, :2] - nb[a0 + pk:a1, :2]) * we[:, None]
+        # an even swing: the corrections above must not make the foot stutter in the air
+        for a0, a1 in runs(~on):
+            if a1 - a0 < 12 or a0 == 0 or a1 == n:
+                continue
+            x = nb[a0 - 1:a1 + 1, :2]
+            u = np.linspace(0, 1, len(x))[:, None]
+            line = x[0] * (1 - u) + x[-1] * u
+            r = x - line
+            j = np.arange(len(x))
+            w = smooth01((np.minimum(j, j[::-1]) - 3) / 5.0)[:, None]
+            nb[a0 - 1:a1 + 1, :2] = line + r * (1 - w) + gauss(np.concatenate([-r[5:0:-1], r, -r[-2:-7:-1]]), 1.6)[5:-5] * w
         ank = nb - qrot(nq, np.broadcast_to(F.ball, (n, 3)))
         # toes: flat on the floor in toe-off, raw relation otherwise
         rel = qmul(qconj(qf), qc[:, ti])
