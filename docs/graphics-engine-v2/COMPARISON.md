@@ -86,6 +86,8 @@ Limits, so that nobody reads more into the numbers than they say:
 - **More things can get into the picture**: shot clock, banners, scoreboard, heads of the front row. Two cameras of these sheets had to move for that reason.
   The old hall had nothing that could. The score cube hid the whole play from the old wide framing (camera high behind the centre circle); since this comparison it is not
   drawn for such a camera (`Arena.tsx`).
+- **The letters of the hall compete with words.** Boards, baseline and emblem carry text exactly where titles and labels stand in 9:16 (sheet type, chapter and player; the third chapter of the
+  before/after video). Put the word in front of the crowd or of quiet wood, or lay a `shade` under it (EDIT.md). The old hall had no letters at all.
 - **The smart camera pays for its size.** The rule of the last zone reel keeps the ball in the frame 98 % of the time, the smart camera 90 %: its detail shots look at a
   screen and leave the ball outside (hammer 84 %, Spain 52 % of the shot). The shot before and after must say where the ball is.
 - **Its plan is a draft.** In the finish of the Spain play the scorer is half behind a defender and two players stand large in front of him (sheet camera, first row). The
