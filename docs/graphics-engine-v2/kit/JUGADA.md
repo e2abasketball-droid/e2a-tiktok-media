@@ -14,6 +14,7 @@ python3 tools/gev2/play21.py docs/graphics-engine-v2/kit/jugada.json --out /tmp/
 | `--draft` (por defecto) / `--final` | Borrador a media medida o película entera |
 | `--force` | Calcular todo otra vez |
 | `--bundle CARPETA` | Usar un paquete ya hecho que lleve los cuerpos de esta jugada |
+| `--export "--range 0-89"` | Opciones para el exportador. Con un trozo no se pasan los jueces de la imagen: necesitan la película entera |
 
 Se para en el primer fallo de verdad y lo dice en una frase («El bloqueo de O5 a X1 es falta: tiene que estar quieto antes del contacto»). Guarda cada paso: si solo cambias un texto,
 no vuelve a calcular los cuerpos. En la carpeta quedan `informe.md` (pasos, segundos, fallos y avisos), `jugada.txt` (medidas), `edit.json` y la película.
