@@ -84,17 +84,36 @@ class Story(T.Story):
 
 # ------------------------------------------------------------------------------------------------ time
 def clock(p0, parts, soft=0.12):
-    """[[clip second, play second]]: ('run', play second, speed) or ('hold', seconds). The renderer draws a smooth curve through the keys: a long run at real speed gets a key near both of its ends,
-    so that only the last `soft` seconds bend into the next speed and the rest is exactly 1.0x"""
+    """[[clip second, play second]]: ('run', play second, speed) or ('hold', seconds). The renderer draws a smooth curve through the keys: where a run at real speed meets another speed it gets a
+    short piece of its own (`soft` seconds, mean speed half way), so that the speed only falls or only rises there and the rest is exactly 1.0x"""
+    V = [v[0] if kind == 'run' else 0.0 for kind, _, *v in parts]
+
+    def mean(w):
+        m = 0.5
+        for _ in range(30):
+            u = (1 + m) / 2
+            m = 2 * u * w / max(1e-9, u + w)
+        return (1 + m) / 2
+
     K, c, p = [[0.0, p0]], 0.0, p0
-    for kind, x, *v in parts:
-        if kind == 'run':
-            z, q = c + (x - p) / v[0], x
-            if v[0] == 1.0 and z - c > 3 * soft:
-                K += [[c + soft, p + soft], [z - soft, x - soft]]
-            c, p = z, q
-        else:
+    for i, (kind, x, *v) in enumerate(parts):
+        if kind == 'hold':
             c += x
+        elif v[0] != 1.0:
+            c, p = c + (x - p) / v[0], x
+        else:
+            u0, u1 = (mean(V[i - 1]) if i and V[i - 1] != 1.0 else 1.0), (mean(V[i + 1]) if i + 1 < len(V) and V[i + 1] != 1.0 else 1.0)
+            if u0 < 1:
+                c, p = c + soft, p + soft * u0
+                K += [[c, p], [c + soft, p + soft]]                    # the second key keeps the bend out of the rest of the run
+                c, p = K[-1]
+            if u1 < 1:
+                q = x - soft * u1
+                c, p = c + (q - p), q
+                K += [[c - soft, p - soft], [c, p]]
+                c, p = c + soft, x
+            else:
+                c, p = c + (x - p), x
         K.append([c, p])
     return [[round(a, 4), round(b, 4)] for a, b in K]
 
@@ -263,9 +282,17 @@ class Film:
         q0 -= d1 - clock(q0, parts)[-1][0]                              # the run-up at real speed takes what is left
         # the shot: slow only while the ball leaves the hand, so slow that the ball falls into the net on the beat
         r0, r1 = s.release - 0.22, s.release + 0.12
-        self.slow = (r1 - r0) / (5.5 * BEAT - (r0 - got) - (s.make - r1))
-        tail = d - d1 - 5.5 * BEAT
-        K = clock(round(q0, 4), [*parts, ('run', round(r0, 4), 1.0), ('run', round(r1, 4), self.slow), ('run', round(s.make, 4), 1.0), ('run', round(s.make + tail, 4), 1.0)])
+        q0 = round(q0, 4)
+
+        def take(v):
+            K = clock(q0, [*parts, ('run', round(r0, 4), 1.0), ('run', round(r1, 4), v), ('run', round(s.make, 4), 1.0)])
+            return K, K[-1][0] - d1 - 5.5 * BEAT                        # seconds the net comes after its beat
+        lo, hi = 0.1, 0.9
+        for _ in range(40):
+            v = (lo + hi) / 2
+            lo, hi = (v, hi) if take(v)[1] > 0 else (lo, v)
+        self.slow, K = hi, take(hi)[0]
+        K.append([round(d, 4), round(s.make + d - K[-1][0], 4)])
         self.K = K
         c = lambda t: clip_at(K, t)
         #: middle of every stop in clip seconds

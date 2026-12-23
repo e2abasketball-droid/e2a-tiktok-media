@@ -47,6 +47,7 @@ class Tactical21(unittest.TestCase):
         self.assertGreaterEqual(p['real'], 0.60)
         self.assertLessEqual(p['still'], 0.12)
         self.assertTrue(all(abs(v - 1) < 1e-3 for v in self.speeds(self.a)), 'the possession is shown once as it is')
+        self.assertLess(max(self.speeds(self.b)), 1.08, 'the curve of the time must not run ahead before it slows down')
 
     def test_stops_are_short_and_apart(self):
         run, stops = 0, []
