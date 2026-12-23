@@ -173,9 +173,9 @@ def free_ball(P, v, t0, t1, bodies=None, fps=60, net=None, hz=480, omega=None):
             if depth > NET_L * 1.02:
                 in_net = False
             else:
-                # the cords slow the ball and centre it: 0.45 m of net take a swish from ~5.5 m/s to ~3.5 m/s
+                # the cords slow the ball and centre it (critically damped: no kick back): 0.45 m of net take a swish from ~5.5 m/s to ~3.5 m/s
                 brake = 3.4 * max(0.0, -v[2] - 2.0) * (1.0 if depth > 0.05 else 0.3)
-                v = v + (-d * 900 - v * [1, 1, 0] * 34.0) * dt * min(1.0, max(0.0, depth + 0.06) / 0.12) + UP * (brake - G) * dt
+                v = v + (-d * 900 - v * [1, 1, 0] * 66.0) * dt * min(1.0, max(0.0, depth + 0.06) / 0.12) + UP * (brake - G) * dt
                 p = p + v * dt
                 continue
         if rest:

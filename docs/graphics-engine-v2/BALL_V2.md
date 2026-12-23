@@ -69,7 +69,8 @@ Exactly one state per frame. Owner only in the states marked with *.
 3. A dribble that would cross a leg or a foot moves sideways (up to 14 cm, up to 26 cm only while it would still be inside a leg).
 4. An authored flight that is not possible (a 0.40 s layup that never gets over the ring) takes the shortest time that is. Never silent.
 5. Arms: two-bone IK of the arms that touch the ball. The palm turns to the ball by forearm rotation inside the human range (-20 to
-   200 deg from supine) and a wrist swing; one-frame arm jumps of the baked motion are spread; hands stay out of the own head and trunk.
+   200 deg from supine) and a wrist swing; one-frame arm jumps of the baked motion are spread; hands stay out of the own head and trunk
+   (fingers that would cross the face turn about the palm normal). At a catch ball and hands go on with half of the closing speed.
 6. Writes `ball.pos`, `.spin`, `.holder`, `.flight`, `.state` and `extra.ball`:
    `events` [{k: bounce release catch make board rim floor body, t, who, p, v}], `touch` (which hand), `retimed`, `net` {t, v}.
 
@@ -106,24 +107,28 @@ receiver and late pass, ball into the glass. CARRY has no injected test (it fire
 | restitution | 0.83-0.90 -> 0.77-0.79 | 0.80-0.88 -> 0.77-0.79 | 0.80-0.90 -> 0.76-0.81 | 0.80-0.90 -> 0.76-0.79 | 0.87-0.91 -> 0.76-0.77 |
 | hand on the ball, share of the cycle | 0.34-0.42 -> 0.36-0.42 | 0.29-0.44 -> 0.33-0.40 | 0.30-0.71 -> 0.27-0.38 | 0.10-0.29 -> 0.30-0.33 | 0.26-0.38 -> 0.31-0.36 |
 | release distance (cm) | 1.2-2.7 -> 1.2-1.8 | 2.2-2.8 -> 1.2 | 2.8 -> 1.2-1.4 | 2.7 -> 3.4 | 1.2 -> 1.2 |
-| catch distance (cm) | 1.2 -> 0.7 | 1.2 -> 1.2 | 1.2 -> 1.2 | no catch | 1.2 -> 1.2 |
+| catch distance (cm) | 1.2 -> 1.2 | 1.2 -> 1.2 | 1.2 -> 1.2 | no catch | 1.2 -> 1.2 |
 | largest speed jump at a release (m/s in a frame) | 6.0 -> 2.2 | 8.1 -> 3.5 | 12.5 -> 2.9 | 0.5 -> 1.8 | 5.2 -> 3.2 |
 | ball into the ring (cm) | 9.8 -> 0 | 0 -> 0 | 6.6 -> 0 | 9.9 -> 0 | 0 -> 0 |
 | ball into a body (cm) | 0.3 -> 0 | 0.9 -> 0 | 9.2 -> 1.1 | 0 -> 0 | 0 -> 0 |
-| fastest ball (m/s) | 8.4 -> 8.8 | 10.8 -> 10.6 | **31.9** -> 10.3 | 8.0 -> 9.5 | 10.4 -> 10.2 |
-| arm joints, speed jumps above 4 m/s per frame | 34 -> 11 | 46 -> 21 | 31 -> 17 | 18 -> 8 | 34 -> 6 |
-| hand turns above 25 deg per frame (largest) | 8 (52) -> 0 (22) | 15 (54) -> 0 (22) | 10 (107) -> 1 (30) | 8 (150) -> 0 (19) | 9 (170) -> 0 (23) |
-| largest wrist correction (cm) | 10.4 | 15.8 | 21.8 | 13.5 | 14.3 |
+| fastest ball (m/s) | 8.4 -> 8.8 | 10.8 -> 10.6 | **31.9** -> 10.4 | 8.0 -> 9.5 | 10.4 -> 10.2 |
+| arm joints, speed jumps above 4 m/s per frame | 34 -> 10 | 46 -> 19 | 31 -> 17 | 18 -> 8 | 34 -> 6 |
+| hand turns above 25 deg per frame (largest) | 8 (52) -> 1 (26) | 15 (54) -> 0 (22) | 10 (107) -> 1 (30) | 8 (150) -> 0 (19) | 9 (170) -> 0 (23) |
+| back of the hand to the ball, frames of contact | 9 of 105 -> 0 | 15 of 108 -> 0 | 21 of 238 -> 0 | 69 of 249 -> 0 | 31 of 435 -> 0 |
+| own hand or forearm deeper than 2 cm in the own head / trunk, frames | 1 -> 1 | 0 -> 0 | 5 -> 0 | 0 -> 0 | 4 -> 0 |
+| wrist correction while on the ball, median / 95 % / max (cm) | 3.9 / 7.7 / 8.7 | 4.3 / 7.8 / 9.2 | 4.8 / 11.7 / 25.1 | 3.4 / 8.0 / 9.7 | 4.3 / 7.2 / 10.8 |
 
 The zeros of the free flight are by construction (flights are solved, not filtered); the hands, bodies and jumps are measured results.
 The remaining error of e2al9-iso is a travel of the baked feet: pick-up 2.75 s, the pivot foot lands again 0.4 m away at 3.20 s.
 
-With the improved body motion `m2` as input (files of 23 Dec 01:34-01:38 UTC): 10/4 -> 0/1, 9/3 -> 0/0, 20/12 -> 0/1, 10/4 -> 0/1, 8/4 -> 1/0.
-The one error is the travel that the feet of `m2` already have in lab-lm-right-v4 (pivot foot lands again 0.36 m away at 2.70 s).
+The 25 cm of zo-main are at 2.27 s, where the baked arm itself jumps (24 m/s in one frame); 18 % of its contact frames are above 8 cm.
+
+With the improved body motion `m2` as input (files of 23 Dec, 01:51-01:52 UTC, still being changed by the motion engine): 10/4 -> 0/1,
+8/3 -> 0/0, 20/12 -> 0/1, 11/4 -> 1/1, 7/5 -> 0/0. The one error is a travel that the feet of `m2` already have in e2al9-iso.
 
 Fifteen more plays, not tuned one by one (V3.3 bake, errors / warnings):
 chicago-a-take 18/3 -> 0/1, chicago-v3-trail-drive-ss 14/8 -> 0/2, gortat2-b-kick 29/2 -> 0/2, horns-rp-a-help-gf-ss 17/10 -> 0/2, e2al12-g1 2/3 -> 0/2,
-reb2-ready 2/0 -> 0/0, bhbs 7/6 -> 1/2, bsts-v3 6/8 -> 1/1, e2al12-c9-reb 10/6 -> 1/1, e2al2-reb 4/2 -> 1/1, e2al20-m-nohelp 16/4 -> 1/1,
+reb2-ready 2/0 -> 0/0, bhbs 7/6 -> 1/2, bsts-v3 6/8 -> 1/1, e2al12-c9-reb 10/6 -> 1/2, e2al2-reb 4/2 -> 1/1, e2al20-m-nohelp 16/4 -> 1/1,
 e2al12-c6-shot 4/3 -> 2/1, e2al2-m-nobox 5/2 -> 2/2, e2al41-dho 13/9 -> 2/0, pistol-a-under-ss 23/2 -> 3/2. In total 170 -> 14 errors; 8 of the
 14 are travels of the baked feet.
 
@@ -148,13 +153,14 @@ the authored `t1`: use `extra.ball.retimed` for cuts that wait for the ball to g
 
 ## 10. Known defects
 - The wrist correction is above the 8 cm guide where a dribble had to leave the legs or where the baked hands were far from the ball
-  (up to 21.8 cm in zo-main). It is smooth, but the elbow can look high for 2 or 3 frames.
-- Shot lifts: the right hand still enters the head capsule by 6.5 cm for 3 frames (spain O5, 3.17 s) and 3.8 cm (hammer O2, 2.93 s); the
-  baked lift goes through the face.
+  (table above; up to 31 cm in three of the extra plays). It is smooth, but the elbow can look high for 2 or 3 frames.
+- The shooting hand stops in one frame after the release (hammer O2, 3.10 s: from 5.4 to 0.3 m/s), as in the baked motion: the arm is already
+  straight there, so there is no follow-through.
+- zo-main O3, 6.03 s and spain O5, 3.10 s: one frame each with a hand turn of 30 and 26 deg.
 - Fingers follow the ball only with a simple curl; the dribbling hand looks a little like a claw in the close-ups.
 - Dunks are not modelled: a `dunk` is solved as a layup off the glass (bhbs, 8.29 s: ball 6.8 cm into the ring, 0.3 s later than authored).
 - A shot straight out of a live dribble whose baked arms fall before the release leaves the hand badly (pistol-a-under-ss, 3.73 s).
-- A rebounder who waits exactly under the ring makes the ball cross the iron (e2al12-c6-shot, 5.47 s: 5.5 cm, reported).
+- A rebounder who waits exactly under the ring makes the ball cross the iron (e2al12-c6-shot, 5.45 s: 5.9 cm, reported).
 - Passes through a body are reported, not bent (e2al12-c9-reb, 5.71 s: 3 cm through the head of O3).
 - The judge measures the body with capsules, not with the skinned mesh. No air in the flights (see section 4).
 - Strips and numbers were reviewed; no 3D render of the refitted files has been reviewed yet.
