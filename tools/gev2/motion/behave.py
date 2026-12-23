@@ -12,7 +12,7 @@ import impact
 
 from anim import BONES, Rig
 from engine import IX, Foot, athletic, fk, foot_quat, leg_ik
-from layers import arm_ik, mixc, splice
+from layers import arm_ik, between, mixc, splice
 from layers import palm as palm_of
 from mx import align, axang, gauss, qmul, qrot, qz, segdist, smooth01, unit, wrap, yaw_of
 from plan import FPS, HOLD, LA, TO, bump, dilate
@@ -125,6 +125,17 @@ def open_hand(rig, s, qh, curl=0.10):
             'thumb': qmul(qh, np.broadcast_to(axang(ta, np.array(0.05)), qh.shape))}
 
 
+def elbow_side(S, E, H, d, pole, w):
+    """(n, 3) where the elbow points: from its own side (S, E, H = shoulder, elbow, hand now; d = where the hand goes) to `pole` with weight w. A blend of directions: a
+    blend of angles takes an elbow that starts on the far side over the shoulder, and it stays there as long as the weight is not 1"""
+    d0 = unit(H - S)
+    e = E - S
+    e = e - (e * d0).sum(-1, keepdims=True) * d0
+    e = qrot(between(d0, d), e / np.maximum(np.linalg.norm(e, axis=1, keepdims=True), 0.08))          # a straight arm has no side of its own
+    p = unit(pole - (pole * d).sum(-1, keepdims=True) * d)
+    return unit(gauss(e * (1 - w[:, None]) + p * w[:, None], 3) + 1e-9)
+
+
 def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None, via=(1.0, 0.35), elbow=(0.9, 0.25, 0.25)):
     """arm of side s along `way` (n, 3) from its shoulder, `share` of its length, fingers along the arm (or `fingers`), palm towards `palm`.
     via = (forward, outward): side on which a hand passes the shoulder on its way; elbow = (outward, down, back): where the elbow points"""
@@ -155,7 +166,7 @@ def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None, vi
     fg = open_hand(rig, s, qhb, curl)
     keep = {b: qmul(qhb, qmul(_inv(qc[:, IX[f'hand.{s}']]), qc[:, IX[f'{b}.{s}']])) for b in fg}
     fg = {b: mixc(keep[b], fg[b], w) for b in fg}
-    return arm_ik(rig, qc, hips, sc, s, tgt, qhb, on, fg, pole, 0.8 * w)[0]
+    return arm_ik(rig, qc, hips, sc, s, tgt, qhb, on, fg, elbow_side(P[:, ua], P[:, fo], P[:, ha], d, pole, 0.8 * w), (on > 0).astype(float))[0]
 
 
 def contest_arms(rig, qc, hips, sc, r, ball, shooter):
