@@ -76,7 +76,7 @@ def build(music=True, full=False, only=()):
             layers.append({'type': 'score', 't0': round(a + 0.06, 3), 't1': stop, 'args': {'home': {'name': 'NAVY', 'score': 71}, 'away': {'name': 'WHITE', 'score': 70}, 'period': 'Q4', 'clock': 18.4 + time[0][1], 'shot': round(SHOT + time[0][1], 3), 'ball': 'home', 'beat': 'broadcast'}})
             # player tags stand in the scene (a stem goes to the head): on the dark stands, above the letters of the boards, away from the basket; who throws, then who catches
             s['labels'] = [{'text': f'{shirt(who)} {role}', 'on': who, 'role': 'attack', 'at': 'head', 'dx': dx, 'dy': dy, 'px': 40, 'beat': 'broadcast', 'clip': clip}
-                           for who, role, dx, dy, clip in (('O1', 'GUARD', -70, -390, [0.1, 1.5]), ('O5', 'CENTER', -90, -350, [1.56, s['duration']]))]
+                           for who, role, dx, dy, clip in (('O1', 'GUARD', -70, -390, [0.1, 1.5]), ('O5', 'CENTER', 30, -350, [1.56, s['duration']]))]
         shots.append(s)
     E = {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': [], 'layers': layers}
     if not full:
