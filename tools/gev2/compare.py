@@ -535,13 +535,33 @@ def sheet_camera(serve, plays_=('gev2-spain', 'gev2-hammer', 'gev2-rotation')):
     board('Camera: automatic framing, old rule and smart camera', rows, OUT / 'sheet_camera.jpg', 'All pictures come from the new engine, so only the camera differs. Old: rule of the last zone reel, everybody who matters and the rim in one frame.')
 
 
+def old_part(name):
+    """the part of a path that the old engine draws"""
+    p = dict(path(name), seconds=PLATES[name]['seconds'])
+    if 'on' in PLATES[name]:
+        p.update(time=PLATES[name]['time'], camera=PLATES[name]['camera'])
+    return p
+
+
+def stale(name):
+    """True when the old pictures show another version of the play, another time or camera than now (new.json beside them says what they were made from)"""
+    f = SEQ / f'old-{name}' / 'new.json'
+    if not f.exists():
+        return False
+    full = lambda d: {k: v for k, v in d.items() if v is not None}      # noqa: E731
+    was, now = json.loads(f.read_text()), json.loads(json.dumps(new_spec(old_part(name))))
+    return full(was['play']) != full(now['play']) or any(was.get(k) != now.get(k) for k in ('time', 'camera'))
+
+
 def plates(names, every=0):
     """pictures of the old engine, all plates as shots of one episode, going on where it stopped; every = first only each n-th frame (enough for a contact sheet)"""
     names, shots, at, files, P = names or list(PLATES), [], 0, {}, {}
     for name in names:
-        p, d = dict(path(name), seconds=PLATES[name]['seconds']), SEQ / f'old-{name}'
-        if 'on' in PLATES[name]:
-            p.update(time=PLATES[name]['time'], camera=PLATES[name]['camera'])
+        p, d = old_part(name), SEQ / f'old-{name}'
+        if stale(name):
+            print(f'{name}: the play, its time or the camera has changed: all old pictures again', flush=True)
+            for x in d.glob('*.jpg'):
+                x.unlink()
         d.mkdir(parents=True, exist_ok=True)
         n = round(p['seconds'] * 30)
         shots.append({**{k: p[k] for k in ('play', 'time', 'camera')}, 'empty': p.get('empty'), 'seconds': (n + 3) / 30, 'ov3': p.get('old', []), 'screen': p.get('old_screen', [])})

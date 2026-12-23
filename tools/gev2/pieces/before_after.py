@@ -120,6 +120,9 @@ def main():
     E, missing, n = build(not a.no_music)
     pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(a.out).write_text(json.dumps(E))
+    other = [c for c, *_ in CHAPTERS if K.stale(c)]
+    if other:
+        print(f"old pictures of another version of the play: {', '.join(other)}: python3 tools/gev2/compare.py plates {' '.join(other)}")
     print(f"{a.out}: {len(E['shots'])} shots, {n} frames, {n / 30:.1f} s; old pictures missing: {len(missing)}" + (f" ({missing[0]} ... {missing[-1]}): python3 tools/gev2/compare.py plates" if missing else ''))
 
 

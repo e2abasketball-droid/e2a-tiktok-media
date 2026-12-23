@@ -1,7 +1,7 @@
 """BEFORE / NOW is only a comparison while both engines show the same second from the same place: this checks it without a render.
 
   python3 -m pytest -q tools/tests/test_gev2_before_after.py     (needs the baked plays in /tmp/gev2/anim or $GEV2_ANIM)"""
-import pathlib, sys
+import json, pathlib, sys
 
 import pytest
 
@@ -72,3 +72,17 @@ def test_music_has_no_hole_and_its_climax_is_the_camera():
     turn = (c * B.BAR2 + B.START + B.SWEEP // 2) / 30
     assert abs(b['from'] + turn - b['at'] - 17.73) < 0.03, 'the strongest beat falls on the change'
 
+
+def test_old_pictures_of_another_version_of_the_play_are_noticed(tmp_path, monkeypatch):
+    """pictures of a play that has moved since would show another moment than the new engine beside them"""
+    monkeypatch.setattr(K, 'SEQ', tmp_path)
+    assert not K.stale('spain-wide'), 'no pictures yet: nothing to throw away'
+    (tmp_path / 'old-spain-wide').mkdir()
+    spec = json.loads(json.dumps(K.new_spec(K.old_part('spain-wide'))))
+    keep = lambda d: (tmp_path / 'old-spain-wide/new.json').write_text(json.dumps(d))      # noqa: E731
+    keep({**spec, 'play': {**spec['play'], 'room': None}})
+    assert not K.stale('spain-wide'), 'an empty field changes no picture'
+    keep({**spec, 'time': [[0, 2.0], [2, 3.7]]})
+    assert K.stale('spain-wide')
+    keep({**spec, 'play': {**spec['play'], 'duration': 9.9}})
+    assert K.stale('spain-wide')
