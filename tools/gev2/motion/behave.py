@@ -176,7 +176,7 @@ def contest_arms(rig, qc, hips, sc, r, ball, shooter):
         s, o = ('L', 'R') if lead > 0 else ('R', 'L')
         sg = lead
         qc = reach(rig, qc, hips, sc, s, 0.80 * zz + 0.42 * fw + 0.30 * sg * lf, 0.86, palm, w)
-        return reach(rig, qc, hips, sc, o, -0.12 * zz + 0.55 * fw - 0.75 * sg * lf, 0.84, unit(palm + 0.5 * zz), 0.7 * w)
+        return reach(rig, qc, hips, sc, o, -0.30 * zz + 0.80 * fw - 0.36 * sg * lf, 0.76, unit(palm + 0.5 * zz), 0.7 * w, curl=0.2, elbow=(0.35, 0.95, 0.15))      # open beside him, elbow bent: no wing
     if r['kind'] == 'jump':
         w = bump(n, f0 - 5, f0 + LA - 2, 17, 24)
     else:
@@ -631,6 +631,9 @@ def soft_stop(hips, lim=40.0):
     return hips
 
 
+SIDE_ON = (0.0, 0.5)          # cosine of the angle between his chest and the screener: below the first one he does not turn, above the second one fully
+
+
 def screen_trunk(qc, hips, sc, root, scr, c):
     """the screened defender at the contact (frame c): the hit stops his chest, he stays low, turns side-on and goes over the screen with the near shoulder first.
     Before the foot lock"""
@@ -640,7 +643,8 @@ def screen_trunk(qc, hips, sc, root, scr, c):
     cy = np.unwrap(yaw_of(qc[:, IX['chest']]))
     now = wrap(cy - yaw_of(qc[:, 0]))                       # chest against pelvis: never past 46 degrees
     turn = np.clip(wrap(np.arctan2(away[:, 1], away[:, 0]) - cy), np.minimum(0, np.radians(-46) - now), np.maximum(0, np.radians(46) - now))
-    turn = gauss(np.clip(turn, -np.radians(30), np.radians(30))[:, None], 6)[:, 0] * w
+    front = float((-away[c:c + HOLD] * np.stack([np.cos(cy[c:c + HOLD]), np.sin(cy[c:c + HOLD])], -1)).sum(-1).mean())
+    turn = gauss(np.clip(turn, -np.radians(30), np.radians(30))[:, None], 6)[:, 0] * w * float(smooth01((front - SIDE_ON[0]) / (SIDE_ON[1] - SIDE_ON[0])))      # who has him beside or behind him is side-on already: no back to the screener
     f = np.arange(n)
     jolt = np.where(f >= c, (f - c) / 4.0 * np.exp(1 - np.maximum(f - c, 0) / 4.0), 0)               # hit within 0.07 s, gone after 0.4 s
     jolt = gauss(jolt[:, None], 1.5)[:, 0]
