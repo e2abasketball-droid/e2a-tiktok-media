@@ -35,8 +35,8 @@ FPS = 30
 PLAYS = os.path.join(ROOT, 'template', 'tactical', 'plays')
 #: one floor for both looks (the lighter blue of the teaching court: navy shirts stay visible on it)
 FLOOR = {'key': '#1B466F', 'apron': '#17406A', 'circle': '#1B466F'}
-#: the teaching view: marks are paint more than light (a red ring stays red on maple and on blue), no logo in the centre circle, where the subtitle stands
-BOARD = {'proj': {'gain': 1.3, 'under': 0.8, 'ink': 0.6}, 'logo': {'center': 0.02, 'apron': 1.5}}
+#: the teaching view: marks are paint more than light (a red ring stays red on maple and on blue)
+BOARD = {'proj': {'gain': 1.3, 'under': 0.8, 'ink': 0.6}, 'logo': {'center': 3.0, 'apron': 1.5}}
 #: the high camera: degrees round the floor (0 = from half court, more = towards the side to which the ball goes), degrees from straight above, lens
 HIGH = {'wide': (10, 52, 30), 'screens': (16, 54, 29), 'read': (27, 55, 28)}
 #: free part of the picture (left, right, top, bottom): counter and title above, subtitle below
