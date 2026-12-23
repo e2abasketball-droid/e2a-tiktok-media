@@ -70,6 +70,13 @@ class Recipe(unittest.TestCase):
             left = sum(s['duration'] for s in E['shots']) - SWEEP / FPS - card['t0'] - 1.2 / card['args']['pace']
             self.assertGreaterEqual(left, 0.45 + 0.055 * len(card['args']['line']), card)
 
+    def test_replay_and_floor_words(self):
+        """a play named after a screen shows that screen again; without one a shot from outside is seen from the front, a finish at the ring from behind the basket; a word written on the floor stays in the picture"""
+        S = {pid: E['shots'] for pid, E, p in self.each()}
+        self.assertEqual({k: S[k][5]['preset'] for k in S}, {**{k: S[k][5]['preset'] for k in S}, 'gev2-spain': 'screenDetail', 'gev2-hammer': 'screenDetail', 'gev2-rotation': 'sideline', 'gev2-iso': 'baseline'})
+        self.assertIn('points', S['gev2-zone23'][2]['params'])
+        self.assertNotIn('points', S['gev2-spain'][1]['params'])
+
     def test_sounds(self):
         for pid, E, p in self.each():
             fx = E['audio'][1:]

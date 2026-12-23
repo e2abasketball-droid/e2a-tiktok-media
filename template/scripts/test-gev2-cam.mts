@@ -134,6 +134,13 @@ test('validator: a head close to the lens is reported even when the rest of him 
   const at = (y: number) => judge([{at: 0, rig: orbit([0.3, 5, 1], 7, 74, 0)}], {}, scene({O1: [[0, 0, 5], [4, 0, 5]], X1: [[0, 0.9, 4.6], [4, 0.9, 4.6]], O5: [[0, 0.3, y], [4, 0.3, y]]}, [hold('O1', 0, 4)]));
   assert.ok(codes(at(10)).has('foreground'), JSON.stringify(at(10).findings)); assert.ok(!codes(at(2)).has('foreground'));
 });
+test('validator: a subtitle over a face and a word that leaves the picture', () => {
+  const S = (target: V3, o: any = {}) => ({spec: spec([{at: 0, rig: orbit(target, 8, 86, 0)}], {time: [[0, 0], [4, 0.01]], cam: {role: 'action', essential: [{ids: ['O1']}]}, ...o}), stage: S0}), h = S0.body('O1', 0).head;
+  const cues = [{t0: 1, t1: 3, text: 'He is free.'}], low: V3 = [h[0], h[1], h[2] + 1.45], codesOf = (x: any, c = cues) => codes(cam.checkShots([x], {fps: FPS, cues: c}));
+  assert.ok(codesOf(S(low)).has('text-face')); assert.ok(!codesOf(S(low), [{t0: 5, t1: 6, text: 'later'}]).has('text-face')); assert.ok(!codesOf(S([h[0], h[1], h[2]])).has('text-face'));
+  const word = (x: number) => S([h[0], h[1], h[2]], {labels: [{text: 'OVERLOAD', on: [x, 8.8], kind: 'floor', clip: [0.5, 3.5]}]});
+  assert.ok(codesOf(word(h[0] - 2.2)).has('text-cut')); assert.ok(!codesOf(word(h[0])).has('text-cut'));
+});
 test('validator: cuts', () => {
   const f = good(), A = (d: number, t0: number, t1: number, yaw: number, dist = 13, o: any = {}) => ({spec: {camera: [{at: 0, rig: orbit([-0.6, 6.4, 1], dist, 60, yaw)}], duration: d, fps: FPS, time: [[0, t0], [d, t1]] as [number, number][], cam: {role: 'tactical', essential: [{ids: ['O1']}], ...o}}, stage: S1});
   const C = (a: any, b: any) => codes(cam.checkShots([a, b], {fps: FPS}));

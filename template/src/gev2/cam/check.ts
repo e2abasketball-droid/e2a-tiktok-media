@@ -7,6 +7,7 @@ import type {Cam3, V3} from './math.ts';
 import {deg, dist, timeAt, viewOf} from './math.ts';
 import type {ShotLite} from './previs.ts';
 import {aspectOf, camOf} from './previs.ts';
+import {cueAt, facesUnder, overOf} from './over.ts';
 import type {Role} from './presets.ts';
 import {badCut, crossesLine, obstacle, references, SAFE, viewAngle} from './rules.ts';
 import type {Part, Stage} from './stage.ts';
@@ -47,9 +48,9 @@ const essentials = (s: CheckShot, t: number, role: Role): {id: string; part?: Pa
   return whoMatters(s.stage, t, {most: role === 'detail' ? 1 : 2, lead: 0.1, tail: 0.1}).map((id) => ({id}));
 };
 
-export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: number; type?: string; frames?: number; /** exceptions on purpose, like cam.allow */ allow?: string[]}[]; step?: number} = {}): CamReport => {
+export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: number; type?: string; frames?: number; /** exceptions on purpose, like cam.allow */ allow?: string[]}[]; step?: number; /** subtitles of the edit, seconds of the piece */ cues?: {t0: number; t1: number; text: string}[]} = {}): CamReport => {
   const F: Finding[] = [], R: ShotReport[] = [], cuts: CutReport[] = [];
-  let at = 0;
+  let at = 0, lap = 0;                                   // lap: seconds that transitions have taken out of the piece so far
   const ends: ({s: CheckShot; role: Role; a: Cam3; b: Cam3; ta: number; tb: number; ha: number; hb: number; at: number; d: number; allow: Set<string>} | null)[] = [];
   shots.forEach((s, k) => {
     // a picture instead of the 3D render (closing card of an edit) has no camera to judge
@@ -111,6 +112,17 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
     if (needBall && bh > 0.5) add('WARN', 'ball-hidden', 0, `ball hidden behind bodies for ${Math.round(100 * bh)} %`, bh);
     if (TACTICAL.includes(role) && !allow.has('refs') && refs / used < 0.85) add(refs / used < 0.5 ? 'FAIL' : 'WARN', 'references', 0, `rim, three-point line and paint: fewer than two visible for ${Math.round(100 * (1 - refs / used))} %`, refs / used);
     if (near / used > 0.15) add('WARN', 'foreground', nearAt, `somebody who does not matter covers a large part of the picture for ${Math.round((100 * near) / used)} %`, near / used);
+    // ------------------------------------------------ words: a subtitle over a face, a word of an effect that leaves the picture
+    if (!allow.has('words')) {
+      const over = overOf(s), hit = new Map<string, number[]>(), out = new Map<string, number[]>(), put = (M: Map<string, number[]>, id: string, c: number) => M.set(id, [...(M.get(id) ?? []), c]);
+      for (let i = 0; i <= m; i++) {
+        const c = Math.min(d - 1e-3, (i / m) * d), text = cueAt(o.cues ?? [], at - lap + c);
+        if (text) for (const id of facesUnder(s, c, text)) put(hit, id, c);
+        for (const q of over(c).words) if (q.x - q.w / 2 < 0.02 || q.x + q.w / 2 > 0.98 || q.y < 0 || q.y > 1) put(out, q.text, c);
+      }
+      for (const [id, L] of hit) if (L.length * step > 0.25) add('WARN', 'text-face', L[0], `the subtitle stands over the face of ${id} for ${(L.length * step).toFixed(1)} s`, L.length * step);
+      for (const [w, L] of out) if (L.length * step > 0.25) add('WARN', 'text-cut', L[0], `the word "${w}" leaves the picture for ${(L.length * step).toFixed(1)} s`, L.length * step);
+    }
     // ------------------------------------------------ movement
     const cams = Array.from({length: n}, (_, i) => camOf(s, i / fps)), sp: number[] = [], fl: V3[] = [], ac: number[] = [], turn: number[] = [];
     for (let i = 1; i < n; i++) {
@@ -133,6 +145,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
     R.push({shot: k + 1, role, preset: s.spec.cam?.preset, seconds: d, players, ball: {inside: bi, hidden: bh}, refs: refs / used, speed: top(sp), accel: top(ac), flow: top(fm), turn: top(turn), keys: s.spec.camera.length, centre: sit.c / Math.max(1, sit.n), below: sit.b / Math.max(1, sit.n), above: sit.a / Math.max(1, sit.n)});
     ends.push({s, role, a: cams[0], b: camOf(s, d - 1 / fps), ta: play(0), tb: play(d - 1 / fps), ha: H[0], hb: H[H.length - 1], at, d, allow});
     at += d;
+    { const cut = (o.cuts ?? []).find((x) => x.after === k); lap += cut && cut.type !== 'cut' ? (cut.frames ?? 0) / fps : 0; }
   });
   // -------------------------------------------------- cuts
   for (let k = 0; k + 1 < ends.length; k++) {

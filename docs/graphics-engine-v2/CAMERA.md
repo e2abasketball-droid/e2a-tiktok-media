@@ -86,7 +86,8 @@ cross-court pass): such a play needs a cut, and the auto director makes one.
 ## Rules (`rules.ts`) and validator (`check.ts`)
 FAIL: camera inside a body, the board, the floor or the stands (`place`); essential player not whole for more than 12 % of the shot (`cut-off`; WARN from 3 %); ball outside
 (`ball-out`); cut while a pass is in the air or a contact is being explained (`cut-flight`, `cut-contact`); essential player far too small. WARN: `safe-area`,
-`occluded`, `ball-hidden`, fewer than two of rim / three-point line / paint in tactical shots (`references`), `foreground` (somebody who does not matter close to the lens, also when only his head stands in the lower edge), `too-fast`, `jerk`, `jump-cut` (under 30 degrees and under
+`occluded`, `ball-hidden`, fewer than two of rim / three-point line / paint in tactical shots (`references`), `foreground` (somebody who does not matter close to the lens, also when only his head stands in the lower edge), `text-face` (a subtitle over a face), `text-cut` (a word of an effect
+leaves the picture), `too-fast`, `jerk`, `jump-cut` (under 30 degrees and under
 1.6 x size), `line` (the attack changes direction on the screen). Movement is measured in frame heights per second: that is what the eye sees.
 A spec can say what a shot is for; the renderer ignores it:
 

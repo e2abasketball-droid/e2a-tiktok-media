@@ -49,3 +49,10 @@ export const overOf = (x: ShotLite): ((clip: number) => Over) => {
   };
 };
 export const cueAt = (cues: Cue[], t: number) => cues.find((q) => t >= q.t0 && t <= q.t1)?.text;
+/** box of a subtitle in shares of the frame (edit/subtitles: Inter 46 px, line 62 px, centre at 73.75 % of the height) */
+export const cueBox = (text: string) => { const L = text.split('\n'); return {x: 0.5, y: 0.7375, w: 0.0224 * Math.max(...L.map((l) => l.length)), h: 0.032 * L.length}; };
+/** players whose face is under a subtitle at a clip second */
+export const facesUnder = (x: ShotLite, clip: number, text: string): string[] => {
+  const cam = camOf(x, clip), asp = aspectOf(x.spec), v = viewOf(cam, asp), f = Math.tan((cam.fov * Math.PI) / 360), t = clamp(timeAt(x.spec.time, clip), 0, x.stage.duration), B = cueBox(text);
+  return x.stage.ids.filter((id) => { const h = x.stage.body(id, t).head, q = v([h[0], h[1], h[2] + FACE]), r = 0.12 / (2 * f * Math.max(0.3, q.d)); return q.d > 0.3 && Math.abs(q.x - B.x) < B.w / 2 + (0.5 * r) / asp && Math.abs(q.y - B.y) < B.h / 2 + 0.5 * r; });
+};

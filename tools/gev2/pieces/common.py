@@ -117,6 +117,15 @@ class Play:
         return sorted(out, key=lambda e: e['t0'])
 
 
+def writes_at(e):
+    """camera parameter for effects that write a word on the floor: that place has to stay in the picture ({} for all others)"""
+    if e['type'] != 'superiority':
+        return {}
+    p = list(e['geometry']['attackers'].values())
+    x, y = sum(q[0] for q in p) / len(p), min(11, max(q[1] for q in p) + 1.3)
+    return {'points': [[round(x - 1.1, 2), round(y, 2), 0], [round(x + 1.1, 2), round(y, 2), 0]]}
+
+
 def keys(*p):
     """time map through (clip second, play second) pairs; the renderer runs a smooth monotone curve through them"""
     return [[round(c, 3), round(t, 3)] for c, t in p]

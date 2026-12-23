@@ -24,7 +24,7 @@ import math
 import pathlib
 import subprocess
 
-from common import R, Play, keys, node, sound, write
+from common import R, Play, keys, node, sound, write, writes_at
 
 BEAT = 0.5
 FPS = 30
@@ -100,11 +100,11 @@ def build(pid):
     shot('hook', 2.0, keys((0, max(0.05, a0 - 1.5)), (2.0, a0)), 'behindAttacker', {'ids': [who], 'key': a0 - 0.5, 'pitch': [76, 80], 'fov': 40, 'safe': {'b': 0.3}, 'moves': [{'move': 'orbit', 'by': -8}, {'move': 'pushIn', 'k': 0.1}]}, 'the play begins',
          fx=[{'fx': 'worldType', 'args': {'lines': [row['word']], **place, 'fit': 0.8, 'look': 'signature', 'from': -0.45, 'fitAt': 1.0}}], focus=[{'at': 0, 'on': who, 'aperture': 0.05, 'range': 9}])
     # 2 first cause, near real time, contact on the beat
-    shot('cause1', 2.0, keys((0, a0), (1.0, a['t0'] + 0.02), (2.0, a1)), 'elevated', {'ids': p.close([p.holder(a['t0']), *pair(a), pair(b)[0]], a['t0']), 'rim': True, 'yaw': [-60, 60], 'pitch': [56, 66], 'fov': [36, 42], 'safe': LOW}, a['text'],
+    shot('cause1', 2.0, keys((0, a0), (1.0, a['t0'] + 0.02), (2.0, a1)), 'elevated', {'ids': p.close([p.holder(a['t0']), *pair(a), pair(b)[0]], a['t0']), 'rim': True, 'yaw': [-60, 60], 'pitch': [56, 66], 'fov': [36, 42], 'safe': LOW, **writes_at(a)}, a['text'],
          [{**ring, 'clip': [0.1, 0.98]}, mark(a, [0.95, 2.0])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.05, 'range': 9}])
     # 3 second cause: who hits whom
     hit = b['type'] == 'screen_impact'
-    near = ('screenDetail', {'ids': pair(b), 'key': b['t0'], 'safe': {**LOW, 't': 0.19}}) if hit else ('elevated', {'ids': p.close([p.holder(b['t0']), *pair(b)], b['t0'] + 0.3), 'rim': True, 'yaw': [-60, 60], 'pitch': [60, 70], 'fov': [34, 40], 'safe': LOW})
+    near = ('screenDetail', {'ids': pair(b), 'key': b['t0'], 'safe': {**LOW, 't': 0.19}}) if hit else ('elevated', {'ids': p.close([p.holder(b['t0']), *pair(b)], b['t0'] + 0.3), 'rim': True, 'yaw': [-60, 60], 'pitch': [60, 70], 'fov': [34, 40], 'safe': LOW, **writes_at(b)})
     shot('cause2', 2.0, slow_b, *near, b['text'], [mark(b, [0.5, 2.0])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.08 if hit else 0.05, 'range': 3 if hit else 9}])
     # 4 the read: time stands still, his real options, one locks
     shot('read', hold, keys((0, r0), (run, freeze), (hold - 0.36, freeze), (hold, ps['t0'] - 0.012)), 'elevated', {'ids': [ball, *receivers], 'rim': True, 'yaw': [-75, 75], 'pitch': [58, 68], 'fov': [36, 42], 'safe': {'b': 0.3}}, d['text'],
@@ -117,6 +117,8 @@ def build(pid):
     if key:
         shot('replay', 2.0, keys((0, key['t0'] - 0.22), (0.7, key['t0'] + 0.03), (2.0, key['t0'] + 0.36)), 'screenDetail', {'ids': pair(key), 'key': key['t0'], 'yaw': [100, 170], **back}, 'the screen again from the other side',
              focus=[{'at': 0, 'on': 'target', 'aperture': 0.09, 'range': 2.6}])
+    elif math.dist(p.at(hero, end['t0']), (0, 1.575)) > 5:       # a shot from outside: the shooter from the front
+        shot('replay', 2.0, keys((0, end['t0'] - 0.45), (1.0, end['t0'] + 0.02), (2.0, end['t0'] + 0.4)), 'sideline', {'ids': [hero], 'yaw': [110, 250], 'like': {'yaw': 180, 'k': 0}, 'pitch': [76, 82], **back}, 'the shot again, from the front', focus=[{'at': 0, 'on': hero, 'aperture': 0.08, 'range': 4}])
     else:
         shot('replay', 2.0, keys((0, end['t0'] - 0.3), (0.7, end['t0'] + 0.02), (2.0, make + 0.12)), 'baseline', {'ids': [hero], 'key': end['t0'], **back}, 'the finish again from behind the basket', focus=[{'at': 0, 'on': hero, 'aperture': 0.07, 'range': 4}])
     # 7 closing card: as long as its line needs, on a beat

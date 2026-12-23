@@ -49,7 +49,7 @@ if (cmd === 'presets') {
   fs.writeFileSync(out, JSON.stringify({fps: 30, shots: r.shots}));
   for (const l of r.log) console.log(l);
 } else if (cmd === 'check') {
-  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], rep = cam.checkShots(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), {fps: spec.fps, cuts: spec.cuts});
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], rep = cam.checkShots(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), {fps: spec.fps, cuts: spec.cuts, cues: (spec.layers ?? []).filter((q: any) => q.type === 'subtitles').flatMap((q: any) => q.args?.cues ?? [])});
   if (opt('json')) fs.writeFileSync(opt('json')!, JSON.stringify(rep, null, 1));
   console.log(cam.reportText(rep));
   process.exitCode = rep.verdict === 'FAIL' ? 1 : 0;
