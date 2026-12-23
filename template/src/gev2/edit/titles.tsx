@@ -116,6 +116,8 @@ type Box = {x: number; y: number; w: number; h: number};
 const over = (p: Box, q: Box) => Math.max(0, Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x)) * Math.max(0, Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y));
 /** offsets tried when the author gives none: beside, above, below, near first */
 const SPOTS = [[0.12, -0.075], [-0.12, -0.075], [0.15, -0.12], [-0.15, -0.12], [0.13, 0.0], [-0.13, 0.0], [0.10, -0.17], [-0.10, -0.17], [0.13, 0.085], [-0.13, 0.085], [0.2, -0.05], [-0.2, -0.05]];
+/** corners of the word on the apron behind the baseline (Court.tsx) */
+const WORD: [number, number, number][] = [[-3.3, -0.4, 0], [3.3, -0.4, 0], [3.3, -1.65, 0], [-3.3, -1.65, 0]];
 /** the offset that hides least: bodies, ball and rim during the whole life of the layer; decided once, so the text never jumps */
 const spot = (c: LayerCtx, on: On, z: number, w: number, h: number): [number, number] => {
   const s = c.shot, dur = s.spec.duration ?? 5, c0 = Math.max(0, s.clip - c.since), c1 = Math.min(dur, s.clip + c.left), N = 5, things: {at: Px; boxes: Box[]}[] = [];
@@ -124,6 +126,9 @@ const spot = (c: LayerCtx, on: On, z: number, w: number, h: number): [number, nu
     for (const id of Object.keys(s.anim.players)) { const p = s.at(id, 0, t), foot = s.px([p[0], p[1], 0], cl), head = s.px([p[0], p[1], 2.05], cl), hh = Math.abs(foot.y - head.y), ww = Math.max(hh * 0.42, 60 * c.u); if (foot.visible) boxes.push({x: head.x - ww / 2, y: Math.min(head.y, foot.y) - 8, w: ww, h: hh + ww * 0.3}); }
     const b = s.px(s.at('ball', 0, t), cl), r = s.px([0, 1.575, 3.05], cl);
     boxes.push({x: b.x - 60 * c.u, y: b.y - 60 * c.u, w: 120 * c.u, h: 120 * c.u}, {x: r.x - 60 * c.u, y: r.y - 60 * c.u, w: 120 * c.u, h: 120 * c.u});
+    // letters on letters cannot be read: the word painted behind the baseline is an obstacle as well
+    const q = WORD.map((k) => s.px(k, cl)), xs = q.map((k) => k.x), ys = q.map((k) => k.y);
+    if (q.every((k) => k.visible)) boxes.push({x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys)});
     things.push({at: s.px(s.at(on, z, t), cl), boxes});
   }
   let best = Infinity, out = SPOTS[0];
