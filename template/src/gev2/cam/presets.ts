@@ -40,7 +40,7 @@ const both = (a: number, b: number): [number, number][] => [[a, b], [-b, -a]];
 
 export const PRESETS = {
   elevated: {role: 'tactical', about: 'main teaching view: basket up, follows who matters with a dead zone, two court references, players 15-26 % of the frame',
-    opts: (s) => ({need: live(s, 5), yaw: [-60, 60], pitch: [50, 65], like: {yaw: 0, pitch: 57, k: 0.7}, refs: 2, goal: 0.2, max: 0.26, min: 0.15, calm: [0.7, 1, 1.4, 1.9], roam: 12})},
+    opts: (s) => ({need: (t) => ({ids: whoMatters(s, t, {most: 5, lead: 0.3, tail: 0.12}), ball: true, rim: rimMatters(s, t, 0.35, 0.5)}), yaw: [-60, 60], pitch: [50, 65], like: {yaw: 0, pitch: 57, k: 0.7}, refs: 2, goal: 0.2, max: 0.26, min: 0.17, calm: [0.7, 1, 1.4], roam: 12})},
   halfCourt: {role: 'wide', about: 'where are we: ten players, both corners, one still camera with a slow push',
     opts: (s, p, t) => { const S = p.seconds ?? 4, T = [0, 0.33, 0.66, 1].map((u) => t(u * S)); void T; return {need: () => ({ids: s.ids, ball: true, rim: true, fixed: true}), yaw: [-66, 66], pitch: [46, 62], fov: [36, 44], like: {yaw: 0, pitch: 54, k: 0.35}, refs: 3, goal: 0.12, max: 0.24, calm: S, safe: {l: 0.03, r: 0.03}, push: 0.05}; }},
   aerial: {role: 'aerial', about: 'spacing and paths from above, almost a coach board, slow turn',
