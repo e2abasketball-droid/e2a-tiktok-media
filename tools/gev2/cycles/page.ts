@@ -13,7 +13,7 @@ import {jerseyTexture, kitOf, shortsTexture} from '../../../template/src/gev2/ki
 import {lightOf} from '../../../template/src/gev2/lights';
 import {GRADES, TIERS} from '../../../template/src/gev2/post';
 import {styleOf} from '../../../template/src/gev2/styles';
-import {applyCam, camAt, defaultNum, timeAt, World} from '../../../template/src/gev2/World';
+import {applyCam, camAt, defaultNum, housed, houseAt, timeAt, World} from '../../../template/src/gev2/World';
 import type {Gev2Spec, V3} from '../../../template/src/gev2/World';
 
 const post = (name: string, body: BodyInit) => fetch(`/out/${name}`, {method: 'POST', body});
@@ -70,7 +70,8 @@ const main = async () => {
   for (const [f, u] of [['Anton', 'anton.woff2'], ['Inter', 'inter.woff2']]) document.fonts.add(await new FontFace(f, `url(/pub/${u})`).load());
   await loadArenaTextures();
   const anim = await loadAnim(spec.anim), play: any = typeof spec.play === 'string' ? await (await fetch(`/pub/${spec.play}`)).json() : spec.play;
-  const style = styleOf(spec.style ?? 'signatureV2', spec.overrides), light = lightOf(style.light), grade = typeof style.grade === 'string' ? GRADES[style.grade] : style.grade;
+  const style = styleOf(spec.style ?? 'signatureV2', spec.overrides), clip0 = req.frames[0] / fps, light = housed(lightOf(style.light), spec.house, clip0), grade0 = typeof style.grade === 'string' ? GRADES[style.grade] : style.grade;
+  const grade = spec.house?.length ? {...grade0, exposure: grade0.exposure * 2 ** houseAt(spec.house, clip0).ev} : grade0;      // house lights and iris of the first frame
   // World without a renderer: the ball orientation, the events and the focus come from its own methods
   const w: any = Object.create(World.prototype);
   Object.assign(w, {spec, anim, play, style, camera: new THREE.PerspectiveCamera(), ball: new THREE.Object3D()});

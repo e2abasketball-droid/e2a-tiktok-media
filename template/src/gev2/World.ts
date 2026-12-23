@@ -68,6 +68,31 @@ export type Gev2Spec = VfxSpec & {
 };
 export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel; extras?: THREE.Group}>};
 
+/** the house lights at one moment, between two keys: shares, exposure, and the direction of a lamp that is carried (unit vector, undefined = it stays) */
+export const houseAt = (h: HouseKey[], clip: number) => {
+  let i = 0;
+  while (i < h.length - 1 && h[i + 1].at <= clip) i++;
+  const a = h[i], b = h[Math.min(h.length - 1, i + 1)], u = a === b ? 0 : smooth(a.at, b.at, clip), mix = (f: (q: HouseKey) => number) => f(a) * (1 - u) + f(b) * u;
+  const unit = (p: V3): V3 => { const L = Math.hypot(...p) || 1; return [p[0] / L, p[1] / L, p[2] / L]; };
+  const way = (f: (q: HouseKey) => V3 | null | undefined, own: V3): V3 | undefined => {
+    if (!f(a) && !f(b)) return undefined;
+    const x = unit(f(a) ?? own), y = unit(f(b) ?? own);
+    return unit([0, 1, 2].map((j) => x[j] * (1 - u) + y[j] * u) as V3);
+  };
+  return {key: mix((q) => q.key ?? 1), hall: mix((q) => q.hall ?? 1), body: mix((q) => q.body ?? 1), ball: mix((q) => q.ball ?? 0), ev: mix((q) => q.ev ?? 0),
+    rim: (n: number) => mix((q) => (Array.isArray(q.rim) ? q.rim[n] ?? 1 : q.rim ?? 1)), from: (group: string, n: number, own: V3) => way((q) => (group === 'key' ? (n ? undefined : q.keyFrom) : q.rimFrom?.[n]), own)};
+};
+/** a light preset as it stands at one moment of the house lights, for a renderer that takes one preset per picture (tools/gev2/cycles) */
+export const housed = (L: LightPreset, h: HouseKey[] | undefined, clip: number): LightPreset => {
+  if (!h?.length) return L;
+  const H = houseAt(h, clip), count = {key: 0, rim: 0};
+  return {...L, body: (L.body ?? 1) * H.body, crowd: L.crowd * H.hall, env: {...L.env, k: L.env.k * H.hall}, hemi: [L.hemi[0], L.hemi[1], L.hemi[2] * H.hall],
+    lights: L.lights.map((l) => {
+      const g = l.shadow ? 'key' : 'rim', n = count[g]++, d = H.from(g, n, l.from), r = Math.hypot(...l.from);
+      return {...l, k: l.k * (g === 'key' ? H.key : H.rim(n)), from: d ? (d.map((x) => x * r) as V3) : l.from};
+    })};
+};
+
 /** monotone cubic through the time keys: speed ramps without a jerk, never backwards */
 export const timeAt = (keys: [number, number][] | undefined, c: number): number => {
   if (!keys || !keys.length) return c;
@@ -252,30 +277,22 @@ export class World {
 
   /** house lights of this moment; nothing is touched without `house` */
   private power(clip: number) {
-    const h = this.spec.house;
-    if (!h?.length) return;
-    let i = 0;
-    while (i < h.length - 1 && h[i + 1].at <= clip) i++;
-    const a = h[i], b = h[Math.min(h.length - 1, i + 1)], u = a === b ? 0 : smooth(a.at, b.at, clip), mix = (x: number, y: number) => x * (1 - u) + y * u;
-    const rim = (q: HouseKey, n: number) => (Array.isArray(q.rim) ? q.rim[n] ?? 1 : q.rim ?? 1), k = {key: mix(a.key ?? 1, b.key ?? 1), hall: mix(a.hall ?? 1, b.hall ?? 1)};
+    if (!this.spec.house?.length) return;
+    const H = houseAt(this.spec.house, clip);
     let rims = 0;
     for (const l of this.lamps) {
-      const share = l.group === 'rim' ? mix(rim(a, l.n), rim(b, l.n)) : k[l.group];
+      const share = l.group === 'rim' ? H.rim(l.n) : H[l.group], dir = l.from && l.group !== 'hall' ? H.from(l.group, l.n, l.from) : undefined;
       l.light.intensity = l.k * share;
       if (l.group === 'rim') rims = Math.max(rims, share);
-      const place = (q: HouseKey) => (l.group === 'key' && !l.n ? q.keyFrom : l.group === 'rim' ? q.rimFrom?.[l.n] : undefined) ?? undefined, fa = place(a), fb = place(b);
-      if (l.from && (fa || fb)) {
-        const d = l.light as THREE.DirectionalLight, dir = new THREE.Vector3(...P3(fa ?? l.from)).normalize().lerp(new THREE.Vector3(...P3(fb ?? l.from)).normalize(), u).normalize();
-        d.position.copy(d.target.position).addScaledVector(dir, 26);
-      }
+      if (dir) { const d = l.light as THREE.DirectionalLight; d.position.copy(d.target.position).addScaledVector(new THREE.Vector3(...P3(dir)), 26); }
     }
-    this.scene.environmentIntensity = this.light.env.k * k.hall;
-    this.court.power(k.hall);
-    this.arena.power(k.key, rims, k.hall);
-    this.keyNow = k.key;
-    this.bodyNow = mix(a.body ?? 1, b.body ?? 1);
-    this.evNow = mix(a.ev ?? 0, b.ev ?? 0);
-    this.ball.material.emissive.setScalar(mix(a.ball ?? 0, b.ball ?? 0));
+    this.scene.environmentIntensity = this.light.env.k * H.hall;
+    this.court.power(H.hall);
+    this.arena.power(H.key, rims, H.hall);
+    this.keyNow = H.key;
+    this.bodyNow = H.body;
+    this.evNow = H.ev;
+    this.ball.material.emissive.setScalar(H.ball);
   }
 
   render(clip: number, frame: number) {
