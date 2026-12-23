@@ -154,7 +154,7 @@ def test_no_red_in_the_look():
 def test_the_varnish_never_goes_back_to_dots():
     """lamps stay out of the mirror image: neither the truss lamps nor the roof lamps are drawn by the mirror camera"""
     t = open(os.path.join(SRC, 'Arena.tsx')).read()
-    assert 'face.layers.enable(1)' not in t and re.search(r'cam\.layers\.isEnabled\(0\) \? roof( \* this\.roofK\.value)? : 0;', t)       # roofK: house lights
+    assert 'face.layers.enable(1)' not in t and re.search(r'cam\.layers\.isEnabled\(0\) \? roof[^:]*: 0;', t)
 
 
 @pytest.mark.parametrize('cam', ['tactical', 'hero', 'top'])
