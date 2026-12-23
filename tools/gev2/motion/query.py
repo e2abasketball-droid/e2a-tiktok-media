@@ -98,6 +98,13 @@ def build_queries(play, base):
         q.over = T > end + 0.5 if end > 0 else np.zeros(n, bool)
         # ---- facing target
         if team == 'X':
+            # a defender off the ball opens his chest between his man and the ball (he sees both); he does not stand with his back to it
+            bd = ball[:, :2] - q.root
+            db = np.unwrap(wrap(np.arctan2(bd[:, 1], bd[:, 0]) - q.look))
+            db = db - 2 * np.pi * np.round(np.median(db) / (2 * np.pi))
+            opn = np.sign(db) * np.clip(0.5 * (np.abs(db) - np.radians(24)), 0, np.radians(72))
+            opn = np.where(np.linalg.norm(bd, axis=1) < 1.6, 0, opn) * (1 - smooth01((q.speed - 1.6) / 1.6))
+            q.look = q.look + gauss(np.where(q.contest | q.over, 0, opn)[:, None], 14)[:, 0]
             sp = q.speed
             lim = np.radians(np.interp(sp, [0, 1.2, 2.6, 3.6, 4.6], [180, 180, 100, 45, 18]))
             y = np.zeros(n)
