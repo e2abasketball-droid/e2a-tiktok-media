@@ -152,6 +152,16 @@ test('geometry for quality control: words on the floor, movement of the camera, 
   assert.ok(Math.abs(a[0][0] - 0.2) < 0.04 && Math.abs(a[0][1] - 0.63) < 0.05 && Math.abs(b[0][1] - 1) < 0.02);
   const moving = cam.geometryOf([{spec: {...spec, camera: [{at: 0, rig}, {at: 1, ease: 'linear', rig: {...rig, yaw: 30}}]}, stage: s}])[0]; assert.ok(moving.frames.slice(1).every((q) => q.move > 1e-3));
 });
+test('figures for a quick look: every frame of a clip, court cut at the lens', () => {
+  const s = {spec: {camera: [{at: 0, rig: {type: 'orbit', target: [0, 4, 1.2], dist: 6, pitch: 84, yaw: 70, fov: 40}}], duration: 1, fps: 30, cam: {essential: [{ids: ['O1'], t0: 0, t1: 1}]}} as any, stage: S0};
+  const F = cam.previs([s], 12, 30), G = cam.previs([s], 4);
+  assert.equal(F.length, 30); assert.equal(G.length, 4); assert.ok(Math.abs(F[29].clip - 29 / 30) < 1e-9);
+  for (const f of F) {
+    const flat = JSON.stringify([f.floor, f.lines.map((l: any[]) => l.filter(Boolean)), f.bodies.map((b: any) => [b.caps, b.shadow])]);
+    assert.ok(!/null|NaN/.test(flat)); assert.ok(f.floor[0][1].length >= 3); assert.equal(f.bodies.filter((b: any) => b.need).length, 1);
+    for (let i = 1; i < f.bodies.length; i++) assert.ok(f.bodies[i - 1].d >= f.bodies[i].d, 'far to near');
+  }
+});
 test('time ramps are gentle and monotone', () => {
   const K = cam.ramp(0.5, 3.8, 6.2, {at: 3.1, width: 0.8, slow: 0.45});
   let last = -1, lo = 9, hi = 0; for (let c = 0; c < 6.2; c += 0.05) { const t = cam.timeAt(K, c); assert.ok(t >= last); if (last >= 0) { lo = Math.min(lo, (t - last) / 0.05); hi = Math.max(hi, (t - last) / 0.05); } last = t; }

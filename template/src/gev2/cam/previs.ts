@@ -1,4 +1,5 @@
-// E2A Graphics Engine V2, cameras: wire frames of a shot list for quick looks and for the report of the validator (no render needed).
+// E2A Graphics Engine V2, cameras: a shot list as simple figures on the court, for quick looks at a camera (no render, no browser). Drawn by
+// tools/gev2/qc/previs.py.
 import {FIBA} from '../../tactical/geometry.ts';
 import type {Play} from '../../tactical/play.ts';
 import type {V3} from './math.ts';
@@ -6,7 +7,6 @@ import {timeAt, viewOf} from './math.ts';
 import {camera3At, fromPosTarget} from '../../t3d/camera3d.ts';
 import type {Cam3, Orbit} from '../../t3d/camera3d.ts';
 import type {CamKey3} from './math.ts';
-import {HOOP} from './stage.ts';
 import type {Stage} from './stage.ts';
 import {PORTRAIT} from './rules.ts';
 
@@ -21,19 +21,30 @@ export const camOf = (x: ShotLite, clip: number) => camera3At(x.stage.play as Pl
 
 export const fromCam = (c: Cam3): Orbit => fromPosTarget(c.pos, c.target, c.fov, c.roll ?? 0);
 
-/** n frames spread over the piece, or every frame of it when fps is given (wire-frame clip) */
+type P2 = [number, number];
+const ring = (c: V3, r: number, n = 14): V3[] => Array.from({length: n}, (_, i) => { const q = (i / n) * 2 * Math.PI; return [c[0] + r * Math.cos(q), c[1] + r * Math.sin(q), 0]; });
+/** what is painted on the floor, in this order */
+const PAINT: [string, V3[]][] = [['apron', [[-W - 3, -2.5, 0], [W + 3, -2.5, 0], [W + 3, 17, 0], [-W - 3, 17, 0]]], ['wood', LINES[0].slice(0, 4)], ['paint', LINES[1]]];
+const BOARD: V3[] = LINES[5].slice(0, 4), POST: V3[] = [[0, 1.0, 3.3], [0, -0.6, 3.0], [0, -1.3, 0.2]];
+
+/** n frames spread over the piece, or every frame of it when fps is given (clip) */
 export const previs = (shots: ShotLite[], n: number, fps?: number) => {
   const total = shots.reduce((a, s) => a + (s.spec.duration ?? 5), 0), frames: any[] = [];
   let at = 0;
   for (const [k, x] of shots.entries()) {
     const d = x.spec.duration ?? 5, m = Math.max(1, Math.round(fps ? d * fps : (n * d) / total));
     for (let i = 0; i < m; i++) {
-      const c = fps ? i / fps : (m === 1 ? 0.5 : i / (m - 1)) * (d - 1e-3), t = Math.min(x.stage.duration, timeAt(x.spec.time, c)), v = viewOf(camOf(x, c), aspectOf(x.spec));
-      // clip lines at the near plane by dropping points behind the camera
-      const L = (P: V3[]) => { const f: V3[] = []; P.forEach((p, i2) => { if (i2) { const q = P[i2 - 1], m2 = Math.max(1, Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 0.6)); for (let j = 1; j <= m2; j++) f.push([q[0] + ((p[0] - q[0]) * j) / m2, q[1] + ((p[1] - q[1]) * j) / m2, q[2] + ((p[2] - q[2]) * j) / m2]); } else f.push(p); }); return f.map(v).map((q) => (q.d > 0.3 ? [+q.x.toFixed(4), +q.y.toFixed(4)] : null)); };
-      const caps = x.stage.ids.flatMap((id) => x.stage.capsules(id, t).map(([a, b, r]) => { const p = v(a), q = v(b); return {id, d: (p.d + q.d) / 2, a: [p.x, p.y], b: [q.x, q.y], r: r / Math.max(0.2, (p.d + q.d) / 2)}; })).filter((q) => q.d > 0.25).sort((a, b) => b.d - a.d);
-      const b = v(x.stage.ball(t)), fov = camOf(x, c).fov;
-      frames.push({shot: k + 1, clip: at + c, t, lines: LINES.map(L), hoop: HOOP.map(v).map((q) => [q.x, q.y]), caps, ball: [b.x, b.y, 0.121 / Math.max(0.2, b.d), b.d], k: 0.5 / Math.tan((fov * Math.PI) / 360), aspect: aspectOf(x.spec)});
+      const c = fps ? i / fps : (m === 1 ? 0.5 : i / (m - 1)) * (d - 1e-3), t = Math.min(x.stage.duration, timeAt(x.spec.time, c)), cam = camOf(x, c), v = viewOf(cam, aspectOf(x.spec));
+      const xy = (p: V3): P2 => { const q = v(p); return [+q.x.toFixed(4), +q.y.toFixed(4)]; };
+      // everything is cut at a plane 0.25 m in front of the lens
+      const cut = (a: V3, b: V3): V3 => { const p = v(a).d, q = v(b).d, u = (0.25 - p) / (q - p); return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; };
+      const area = (P: V3[]) => { const o: V3[] = []; P.forEach((p, j) => { const q = P[(j + 1) % P.length], a = v(p).d > 0.25, b = v(q).d > 0.25; if (a) o.push(p); if (a !== b) o.push(cut(p, q)); }); return o.map(xy); };
+      const line = (P: V3[]) => { const o: (P2 | null)[] = []; P.forEach((p, j) => { if (!j) return; const q = P[j - 1], a = v(q).d > 0.25, b = v(p).d > 0.25; if (!a && !b) return void o.push(null); if (!o.length || o[o.length - 1] === null || !a) o.push(null, xy(a ? q : cut(q, p))); o.push(xy(b ? p : cut(p, q))); }); return o; };
+      const capsOf = (id: string) => x.stage.capsules(id, t).map(([a, b, r]) => { const p = v(a), q = v(b), z = (p.d + q.d) / 2; return {d: z, a: [p.x, p.y], b: [q.x, q.y], r: r / Math.max(0.2, z)}; }).filter((q) => q.d > 0.25);
+      const need = new Set((((x.spec as any).cam?.essential ?? []) as {ids: string[]; t0: number; t1: number}[]).filter((e) => t >= e.t0 - 0.05 && t <= e.t1 + 0.05).flatMap((e) => e.ids));
+      const bodies = x.stage.ids.map((id) => { const b = x.stage.body(id, t), caps = capsOf(id), top = v(b.top); return {id, d: v(b.chest).d, need: need.has(id), caps, top: [top.x, top.y], shadow: area(ring(b.hips, 0.42))}; }).filter((b) => b.caps.length === 10).sort((a, b) => b.d - a.d);
+      const B = x.stage.ball(t), b = v(B);
+      frames.push({shot: k + 1, clip: at + c, t, need: need.size > 0, floor: PAINT.map(([c2, P]) => [c2, area(P)]), lines: LINES.slice(0, 4).map(line), rim: line(LINES[4]), board: area(BOARD), post: line(POST), hoopD: v([0, 1.4, 3.2]).d, bodies, ball: [b.x, b.y, 0.121 / Math.max(0.2, b.d), b.d], ballShadow: area(ring(B, 0.14)), k: 0.5 / Math.tan((cam.fov * Math.PI) / 360), aspect: aspectOf(x.spec)});
     }
     at += d;
   }

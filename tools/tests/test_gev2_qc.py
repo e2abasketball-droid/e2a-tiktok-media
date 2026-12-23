@@ -312,6 +312,23 @@ def test_ball_against_its_background():
 
 # ================================================================== the whole command
 @baked
+def test_figures_of_the_quick_look():
+    """previs.py: attack white, defence blue, the ball where it is and marked also behind a body"""
+    import previs
+    caps = [{'d': 5.0, 'a': [0.3, 0.5 - 0.02 * k], 'b': [0.3, 0.6 - 0.02 * k], 'r': 0.03} for k in range(10)]
+    man = lambda i, x, d, need: {'id': i, 'd': d, 'need': need, 'caps': [{**c, 'a': [x, c['a'][1]], 'b': [x, c['b'][1]], 'd': d} for c in caps], 'top': [x, 0.3], 'shadow': []}      # noqa: E731
+    f = {'shot': 1, 'clip': 0.0, 't': 0.0, 'need': True, 'floor': [['apron', []], ['wood', [[0, 0.4], [1, 0.4], [1, 1], [0, 1]]], ['paint', []]], 'lines': [[None, [0.1, 0.9], [0.9, 0.9]]], 'rim': [], 'board': [], 'post': [], 'hoopD': 9.0,
+         'bodies': [man('O1', 0.3, 5.0, True), man('X1', 0.7, 4.0, True)], 'ball': [0.5, 0.7, 0.03, 4.5], 'ballShadow': [], 'k': 1.0, 'aspect': 0.5625}
+    im = np.asarray(previs.draw(f, 270, 480), float)
+    ball = im[int(0.7 * 480), 135]
+    assert ball[0] > 200 and ball[2] < 90                       # orange where the ball is
+    assert im[int(0.95 * 480), 20, 0] > 170                      # wood on the floor
+    f['ball'] = [0.7, 0.5, 0.03, 9.0]                            # behind X1: only a ring
+    im2 = np.asarray(previs.draw(f, 270, 480), float)
+    c = im2[int(0.5 * 480), int(0.7 * 270)]
+    assert not (c[0] > 200 and c[2] < 90)
+
+
 def test_report_says_that_a_pass_is_no_approval(tmp_path, spec, capsys):
     f = str(tmp_path / 'a.json')
     json.dump(spec, open(f, 'w'))

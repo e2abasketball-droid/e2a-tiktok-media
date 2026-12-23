@@ -6,8 +6,8 @@
 //     check <spec.json | edit.json> [--json report.json]    camera validator, exit code 1 when something FAILs (a PASS is not an approval)
 //     sample <spec.json> <out.json> [frames=12]     the same frames as ONE quick spec: scripts/gev2-clip.mjs out.json folder/ renders the contact sheet of an edit
 //     geo <spec.json | edit.json> <out.json>        per frame: ball, bodies, floor words on the screen, movement; when overlays are on (for tools/gev2/qc)
-//     previs <spec.json> <out.jpg> [frames=12] [columns=6]  wire-frame contact sheet in a second, no render (safe area drawn)
-//     previs <spec.json> <out.mp4>                 the camera moving, as a wire-frame clip in a few seconds, no render lock needed
+//     previs <spec.json> <out.jpg> [frames=12] [columns=6]  contact sheet with simple figures in a second, no render (safe area drawn)
+//     previs <spec.json> <out.mp4>                 the camera moving, simple figures, a few seconds, no render lock needed
 // Baked bodies: $GEV2_ANIM or /tmp/gev2/anim/<play>.anim.json.
 import fs from 'node:fs';
 import path from 'node:path';
