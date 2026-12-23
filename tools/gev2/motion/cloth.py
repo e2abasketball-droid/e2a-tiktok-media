@@ -41,7 +41,7 @@ LIMIT = 0.127                    # metres: what +-127 means
 REACH = 0.10                     # metres: nothing moves further than this from the skinned cloth
 AIR = (0.70, 0.006, 0.60)        # the cloth may come as near to the skin as: room * .70 - 6 mm, and more where it slid round the leg (squared, over .6 m)
 # ---- cloth
-P = dict(trunk=1.7, slack=1.03, belly=0.6, sub=8, g=9.81, spring=(5.0, 1.15), damp=1.6, stretch=1.0, squash=(0.030, 0.0015), shear=0.10, bend=(0.05, 0.0020), wind=1.5, lee=0.6, skin=0.55, bell=(1.20, 1.00), shut=0.12, keep=0.85, bounce=0.0, gain=1.0)
+P = dict(trunk=1.7, slack=1.03, belly=0.6, sub=8, g=9.81, spring=(5.0, 1.15), damp=1.6, stretch=1.0, squash=(0.030, 0.0015), shear=0.10, bend=(0.05, 0.0020), wind=1.5, lee=0.6, skin=0.55, bell=(1.20, 1.00), shut=0.12, keep=0.85, gain=1.0)
 
 
 def glb(path):

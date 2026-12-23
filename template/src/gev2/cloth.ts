@@ -105,8 +105,9 @@ export const tubeDepth = (cloth: TubeU, trunk = false) => {
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, cloth);
     const v = sh.vertexShader.replace('#ifdef USE_DISPLACEMENTMAP', '#if 1');
+    // the declarations end with a new line: three.js resolves an #include only at the start of a line
     if (v === sh.vertexShader || !v.includes('#include <skinning_vertex>')) throw new Error('gev2: depth shader changed');
-    sh.vertexShader = 'attribute float _e2a_ease;\n' + (trunk ? TRUNK_DECL : TUBE_DECL) + v.replace('#include <skinning_vertex>', `#include <skinning_vertex>${TUBE_VERT(false, trunk)}`);
+    sh.vertexShader = 'attribute float _e2a_ease;\n' + (trunk ? TRUNK_DECL : TUBE_DECL) + '\n' + v.replace('#include <skinning_vertex>', `#include <skinning_vertex>${TUBE_VERT(false, trunk)}`);
   };
   m.customProgramCacheKey = () => `gev2|tubeDepth|${trunk ? 1 : 0}`;
   return m;

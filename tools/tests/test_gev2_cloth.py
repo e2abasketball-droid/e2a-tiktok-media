@@ -5,6 +5,7 @@ the shader uses the same numbers as the simulation. No browser, about 10 s."""
 import json
 import os
 import re
+import subprocess
 import sys
 import unittest
 
@@ -81,6 +82,21 @@ class Cloth(unittest.TestCase):
         self.assertEqual((num('TERMS'), num('V0'), num('T0'), num('T1')), (C.TERMS, C.V0, C.T0, C.T1))
         self.assertIn('%.2f * ease - %.3f' % C.AIR[:2], s)
         self.assertIn('side / %.2f' % C.AIR[2], s)
+
+    def test_the_shadow_shader_keeps_its_includes_at_the_start_of_a_line(self):
+        """three.js resolves an #include only there; what is left over does not compile and the clothes throw no shadow (no other check sees the depth material)"""
+        js = """const {build} = require('esbuild'), T = require('three'); (async () => {
+          const r = await build({entryPoints: ['src/gev2/cloth.ts'], bundle: true, format: 'cjs', platform: 'node', write: false, external: ['three'], logLevel: 'error'}), m = {exports: {}};
+          new Function('require', 'module', 'exports', r.outputFiles[0].text)(require, m, m.exports);
+          const out = [false, true].map((trunk) => { const sh = {uniforms: {}, vertexShader: T.ShaderLib.depth.vertexShader}; m.exports.tubeDepth(m.exports.tubeU(), trunk).onBeforeCompile(sh); const v = sh.vertexShader;
+            return [v.split('#include').length - 1, (v.match(/^[ \\t]*#include +<([\\w\\d./]+)>/gm) || []).length, v.includes('e2aSeries')]; });
+          console.log(JSON.stringify(out)); })();"""
+        r = subprocess.run(['node', '-e', js], cwd=os.path.join(ROOT, 'template'), capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-400:])
+        for all_, resolved, series in json.loads(r.stdout):
+            self.assertGreater(all_, 3)
+            self.assertEqual(all_, resolved)
+            self.assertTrue(series)
 
 
 if __name__ == '__main__':
