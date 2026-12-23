@@ -71,7 +71,7 @@ if (cmd === 'presets') {
     }
     // effects by the id of their event (or by hand with players and play seconds): words, dimming and geometry come from the catalogue
     const items = V.join(...vfx.map((v: any) => {
-      const e = v.event ? st.intel!.events.find((x) => x.id === v.event) : V.own(v.players ?? [], v.t?.[0] ?? 0, v.t?.[1] ?? 99, v.geometry ?? {});
+      const e0 = v.event ? st.intel!.events.find((x) => x.id === v.event) : undefined, e = v.event ? e0 && {...e0, geometry: {...e0.geometry, ...(v.geometry ?? {})}} : V.own(v.players ?? [], v.t?.[0] ?? 0, v.t?.[1] ?? 99, v.geometry ?? {});
       if (!e) throw new Error(`no event "${v.event}" in ${st.play.id}`);
       const F = V.effect(v.effect), o = {clip: v.clip as [number, number], play: st.play, intel: st.intel!, words: v.words !== false, frozen: v.frozen}, b = V.join(F.build(e, o), {calm: v.calm === false ? [] : V.calmFor(F, e, o, v.calm)}), beat = v.beat ?? `${i}-${v.effect}`;
       if (v.args) for (const x of [...b.floor, ...b.fx]) if (!v.on || v.on.includes((x as any).painter ?? (x as any).fx)) (x as any).args = {...(x as any).args, ...v.args};

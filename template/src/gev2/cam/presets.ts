@@ -83,6 +83,9 @@ export const make = (name: PresetName, s: Stage, p: PresetParams = {}): Made => 
   void key;
   const full: FrameOpts = {...o, ...(clean(over) as Partial<FrameOpts>), like: {...(o.like ?? {}), ...(p.like ?? {})}, seconds, time};
   if (ids && !['behindAttacker', 'alongPass', 'screenDetail', 'feetDetail', 'ballDetail'].includes(name)) { const n0 = o.need!; full.need = (t) => ({...n0(t), ids, fixed: true}); }
+  // `rim`, `ball` and `points` said by hand are essential (or not) for the whole shot, whatever the preset thinks
+  const by = clean({rim: p.rim, ball: p.ball, points: p.points}) as Partial<Need>;
+  if (Object.keys(by).length && full.need) { const n1 = full.need; full.need = (t) => ({...n1(t), ...by}); }
   // side views exist on both sides of the court: take the better one (an explicit yaw decides)
   const sides: [number, number][] = p.yaw === undefined && (name === 'sideline' || name === 'baseline') ? both(...(o.yaw as [number, number])) : [];
   const f = sides.length ? sides.map((y) => frameFor(s, {...full, yaw: y, like: {...full.like, yaw: (y[0] + y[1]) / 2}})).reduce((a, b) => (b.score > a.score ? b : a)) : frameFor(s, full);
