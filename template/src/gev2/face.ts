@@ -142,15 +142,30 @@ const targetAt = (a: Anim, id: string, t: number): V3 | null => {
     if (man.id && man.d < 2.6 && r < 0.45) return eyesOf(a, man.id, t);
     return r < 0.75 || !mate.length ? [RIM[0], RIM[1], 2.4] : eyesOf(a, mate[k % mate.length], t);                                                            // head up: the rim, a mate; never the dribble
   }
-  if (flight || !holder) return ball;                           // the ball is in the air: everybody follows it
+  if (flight || !holder) {                                      // the ball is in the air
+    if (!GAZE.spread) return ball;                              // V2.1: everybody follows it
+    // V3: the ball is followed by whoever it concerns (passer, the man it goes to and their defenders, anyone near it); the others look where it will land
+    // or keep their man: ten heads never turn as one
+    const out = marksOf(a).out.filter((m) => m[0] <= t + 1e-3).pop(), to = out?.[2] ?? null, from = out?.[1] ?? null, me = hipsAt(a, id, t);
+    if (!to || id === to || id === from || Math.hypot(ball[0] - me[0], ball[1] - me[1]) < GAZE.near || (to && near(a, id, t, true).id === to) || (from && near(a, id, t, true).id === from)) return ball;
+    const man = near(a, id, t, true);
+    if (a.players[id].team !== a.players[to].team) return man.id && r < 0.6 ? eyesOf(a, man.id, t) : r < 0.8 ? eyesOf(a, to, t) : ball;          // a defender far away: his man, or where it goes
+    return r < 0.35 ? eyesOf(a, to, t) : r < 0.6 ? ball : man.id && r < 0.8 ? eyesOf(a, man.id, t) : [RIM[0], RIM[1], 2.6];                      // a mate far away: rarely all on the ball
+  }
+  const sp = GAZE.spread;
   if (a.players[holder].team !== mine) {                        // defence: my man and the ball in turn, the man on the ball watches the ball handler
     const man = near(a, id, t, true);
     if (man.id === holder) return r < 0.7 ? [ball[0], ball[1], Math.max(ball[2], 0.75)] : eyesOf(a, holder, t);
-    return man.id && r < 0.42 ? eyesOf(a, man.id, t) : [ball[0], ball[1], Math.max(ball[2], 0.9)];
+    return man.id && r < 0.42 + 0.13 * sp ? eyesOf(a, man.id, t) : [ball[0], ball[1], Math.max(ball[2], 0.9)];
   }
   const man = near(a, id, t, true);
-  return r < 0.68 ? eyesOf(a, holder, t) : r < 0.86 && man.id ? eyesOf(a, man.id, t) : [RIM[0], RIM[1], 2.6];
+  return r < 0.68 - 0.16 * sp ? eyesOf(a, holder, t) : r < 0.86 - 0.06 * sp && man.id ? eyesOf(a, man.id, t) : [RIM[0], RIM[1], 2.6];
 };
+/** V3 gaze (owner, section 13: "avoid that all look in the same direction at the same time"). spread 0 = V2.1; lag = the slowest reaction of a player to the ball (s),
+ *  each player has his own between 0.25 and 1 of it; near = within this distance of the ball in flight everybody follows it (m) */
+export const GAZE = {spread: 1, lag: 0.24, near: 4.5};
+/** this player's own reaction time: his eyes reach a new target late by this much */
+const lagOf = (id: string) => (GAZE.spread ? GAZE.lag * (0.25 + 0.75 * rnd(hash(id) ^ 0x7a11, 11)) : 0);
 const blinkAt = (a: Anim, id: string, t: number) => {
   const seed = hash(`${id}|${a.play}`), out = marksOf(a).out.filter((m) => m[1] === id || m[2] === id).map((m) => m[0]);
   let b = -2.2 + 3.4 * rnd(seed, 0), i = 1, v = 0;
@@ -166,7 +181,8 @@ const blinkAt = (a: Anim, id: string, t: number) => {
 /** the face of one player at a play second */
 export const faceAt = (a: Anim, id: string, t: number): FaceNow => {
   const s: V3 = [0, 0, 0]; let n = 0;
-  for (let i = 0; i < 5; i++) { const q = targetAt(a, id, Math.max(0, t - i * 0.016)); if (q) { s[0] += q[0]; s[1] += q[1]; s[2] += q[2]; n++; } }                                          // a jump of the eyes takes about 60 ms
+  const lag0 = holderAt(a, t) === id ? 0 : lagOf(id), lag = flightAt(a, t) || flightAt(a, Math.max(0, t - lag0)) ? 0 : lag0;      // a ball in the air is tracked at once; the lag is in picking up a new man or a catch
+  for (let i = 0; i < 5; i++) { const q = targetAt(a, id, Math.max(0, t - lag - i * 0.016)); if (q) { s[0] += q[0]; s[1] += q[1]; s[2] += q[2]; n++; } }                                          // a jump of the eyes takes about 60 ms
   const h = holderAt(a, t), busy = h === id || (!!h && near(a, id, t, true).id === h && a.players[h].team !== a.players[id].team);
   if (!n) return {to: null, blink: blinkAt(a, id, t), narrow: 0.15, breathe: 0, focus: 0};
   // work of the last 1.6 s (path of the hips) opens the mouth, one breath takes 1.5 s; the brows come together when he has something to do. Small on purpose: no theatre
