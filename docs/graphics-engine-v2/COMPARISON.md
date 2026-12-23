@@ -149,7 +149,7 @@ python3 tools/gev2/compare_final.py all --serve /tmp/gev2/bundle/final          
 The figures on the sheets are measured while the sheet is built, never typed: contrast of 03 and 11 from the picture itself (`compare_numbers.py`, the same measure for both engines), 05 and 06 from
 `compare_numbers.py bodies` and `framing`, 10 from the light laboratory. A sentence such as "the only look that passes" is printed only when it is true for the pictures on the sheet.
 
-Bodies on the sheets of 07:30 UTC: 05 to 08 and the film with the last ones (contact in the screens, the higher lob), 01 to 04 and 09 to 11 with those of 05:51 UTC (same players, shoes and looks).
+Bodies on the sheets of 07:30 UTC: 05, 07, 08 and the film with the last ones (contact in the screens, the higher lob), the others with those of 05:51 UTC (same players, shoes and looks).
 The commands above, run once with the final bundle, bring the rest up to date: some 60 new pictures, about 7 minutes of rendering in holds of under a minute (estimated from 4.5 s per picture).
 With `GEV2_COMPARE` on the folder of the last run its pictures of the old engine are used again; an empty folder adds about 50 of them.
 
