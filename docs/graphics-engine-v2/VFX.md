@@ -130,3 +130,12 @@ Numbers and words painted on the wood (`4.5 M`, `0.4 S`, the chain) have their s
 - Lines at weight 1.0: thinnest one gone at 360 px. Calm at 0.66 / 0.62: the crowd disappeared, picture felt switched off; 0.6 / 0.55 stays a gym.
 - One still camera per idea with half-second moves between them: 15.8 frame heights/s2 at the swings. The solver of `cam/` follows the same list of players with 0.7.
 - The lesson read from the play by default: gev2-spain told two screens and skipped the advantage. Default is now the general chain; a lesson is asked for by name (or `auto`).
+
+## 11. Known weak points
+- `breakdownChain`: from a far camera the words grow to 34 px; two steps closer than about 2.5 m then write over each other and a step near the edge loses its last letters. Next step: a place for
+  each word with `place.ts`, or numbers on the floor and the words in the title. The director does not choose this effect.
+- Decisions from corner to corner do not fit 9:16 (gev2-iso, gev2-rotation: one option outside the picture, the chosen one inside); in gev2-zone23 the players get small.
+- No finished play has a `mismatch` event yet: the book shows the longest moment in which a guard has a big in front of him.
+- A word keeps one place for its whole life; what cannot be avoided is only logged. The thin line to its player looks loose when the word stands far to the side.
+- White floors: the chosen option, the arc and the numbers have less contrast than on wood and dark floors.
+- Not measured: cost per frame of the layer, legibility with real viewers (dims, weights and speeds were judged by eye).
