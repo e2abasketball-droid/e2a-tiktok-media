@@ -13,7 +13,8 @@ Si una pregunta se queda sin respuesta, se aplica la columna "mientras tanto": n
 | 4 | ¿Cuándo se fusiona? | Después del piloto aprobado, y como opción que se pide por su nombre, no como sustituto automático | nada en `main` |
 | 5 | Seis dudas de baloncesto (abajo) | que conteste un entrenador antes del piloto | las jugadas se usan solo para pruebas |
 | 6 | ¿Se conecta el PC con tarjeta gráfica? | Útil, no urgente. Lo primero sería usar la tarjeta para las portadas y los congelados con luz de fotografía, no Unreal | portadas en la nube, unos dos minutos cada una |
-| 7 | ¿Qué imágenes de prueba guardamos? | Las de la carpeta de pruebas (unas 50, 12 MB), en la carpeta del proyecto, no en el repositorio | se pierden cuando se apague esta máquina |
+| 7 | ¿El ataque va de azul o de blanco? | De blanco, como en los reels publicados, cuando la jugada acaba en la zona o hay planos cercanos: dentro de la zona el blanco se separa del suelo 58 y el azul 22 (en la madera es al revés: 35 y 63). Se cambia con una línea | azul contra blanco en `signatureV2`, como está |
+| 8 | ¿Qué imágenes de prueba guardamos? | Las de la carpeta de pruebas (unas 50, 12 MB), en la carpeta del proyecto, no en el repositorio | se pierden cuando se apague esta máquina |
 
 **Las seis dudas de baloncesto** (`TACTICS_V2.md` §8)
 1. Uno contra uno (`gev2-iso`): el tiro tras bote sale con un defensor a 0,8 m; el pase a la esquina de X4 vale más. ¿Qué lectura enseña el vídeo?

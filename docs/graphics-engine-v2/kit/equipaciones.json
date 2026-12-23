@@ -5,6 +5,7 @@
     "O": {"jersey": "#0E5A4A", "side": "#F3EFE4", "trim": "#F3EFE4", "number": "#FFFFFF", "outline": "#083B30", "shorts": "#0E5A4A", "stripe": "#F3EFE4", "sock": "#F3F1EC", "shoe": "#F5F4F0", "shoeAccent": "#0E5A4A", "sole": "#E9E4D8", "word": "ALBOR"},
     "X": {"jersey": "#F3EFE4", "side": "#0E5A4A", "trim": "#0E5A4A", "number": "#0E5A4A", "outline": "#F3EFE4", "shorts": "#F3EFE4", "stripe": "#0E5A4A", "sock": "#F3F1EC", "shoe": "#17231F", "shoeAccent": "#0E5A4A", "sole": "#F0EEE8", "word": "ALBOR"}},
    "court": {"key": "#0F5245", "circle": "#0F5245", "apron": "#0A3A31", "word": "ALBOR BASKET", "wordColor": "#F3EFE4"}}}},
+ "e2a-blanco": {"para": "Ataque de blanco y defensa de azul marino, como en los reels publicados: para jugadas que acaban en la zona y para planos cercanos.", "shot": {"overrides": {"kits": {"O": "white", "X": "navy"}}}},
  "e2a-oro": {"para": "E2A en oro contra negro mate: para piezas sobre suelos claros.", "shot": {"overrides": {"kits": {"O": "gold", "X": "black"}}}},
  "e2a-pizarra": {"para": "Cuerpos gris claro sin color de equipo contra azul marino: solo explicar.", "shot": {"overrides": {"kits": {"O": "navy", "X": "lab"}}}}
 }

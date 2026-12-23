@@ -15,19 +15,19 @@
 ## Cuántas pruebas hay, contadas sin adornos
 | Grupo | Objetivo del propietario | Filas aquí | Variantes distintas vistas en imagen | Aprobado para continuar | Prometedor | Necesita mejoras | Descartado | Bloqueado |
 |---|---|---|---|---|---|---|---|---|
-| ART · direcciones de arte | 8 | 14 | 11 estilos completos (el resto son textos) | 5 | 3 | 2 | 4 | 0 |
+| ART · direcciones de arte | 8 | 15 | 11 estilos completos (el resto son textos) | 5 | 3 | 3 | 4 | 0 |
 | PLY · personajes | 12 | 25 | 12 personajes y 5 cuerpos | 17 | 2 | 1 | 5 | 0 |
 | LGT · luces | 12 | 15 | 14 luces, 5 con números | 3 | 4 | 2 | 6 | 0 |
 | MAT · materiales | 10 | 17 | 10 maderas (7 en la misma hoja) | 5 | 4 | 2 | 6 | 0 |
 | ENV · pistas y pabellones | 8 | 13 | 9 salas | 3 | 1 | 3 | 6 | 0 |
-| CAM · cámaras | 12 | 18 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 4 | 6 | 2 | 5 | 1 |
+| CAM · cámaras | 12 | 19 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 5 | 6 | 2 | 5 | 1 |
 | FX · efectos tácticos | 20 | 31 | 24 efectos en un momento real | 16 | 5 | 3 | 7 | 0 |
-| MOV · movimiento corporal | 15 | 27 | ver filas | 12 | 1 | 2 | 11 | 1 |
+| MOV · movimiento corporal | 15 | 28 | ver filas | 12 | 1 | 3 | 11 | 1 |
 | BAL · física del balón | 15 | 17 | ver filas | 13 | 0 | 1 | 2 | 1 |
 | TRN · transiciones | 12 | 15 | 14 transiciones | 5 | 8 | 1 | 1 | 0 |
 | QC · control y herramientas | - | 12 | ver filas | 12 | 0 | 0 | 0 | 0 |
 | CYC · Cycles y Unreal | - | 11 | ver filas | 4 | 2 | 1 | 2 | 2 |
-| **Total** | **124** | **215** | | **99** | **36** | **20** | **55** | **5** |
+| **Total** | **124** | **218** | | **100** | **36** | **22** | **55** | **5** |
 
 Los diez grupos del propietario tienen al menos tantas filas como pedía. Honestidad sobre lo que falta:
 - **Nueve luces y siete estilos no tienen números**, solo una opinión a ojo. Los acabados de color (10) y los primeros planos de materiales no se llegaron a mirar: **no cuentan** como experimento.
@@ -54,6 +54,7 @@ Misma jugada, mismo instante, misma cámara; cambia todo el estilo (suelo, sala,
 | ART-12 | palabras apoyadas en la pista | World Type | el texto parece pintado en el suelo o colgado del techo | revisor: ángulo, tamaño y tiempo de lectura | al cruzar el tablero no se leía: ahora queda debajo del cristal | Aprobado para continuar | `edit2/sheet_world.jpg`, `ed7561a` |
 | ART-13 | subtítulo blanco sin caja sobre madera clara | sombra más suave y más densa | se lee sin caja, como pide el estándar | contraste junto a la letra de 3,3 a 4,3 | la primera sombra era dura y se veía sucia | Aprobado para continuar | `8987e50` |
 | ART-14 | misma frase en la valla y en el suelo | MORE THAN A GAME dos veces | parece un error | - | valla MORE THAN A GAME, suelo E2A BASKETBALL | Descartado | `LOOK.md` §9 |
+| ART-15 | el estilo nuevo se lee mejor que el del motor actual | `signatureV2` contra el motor antiguo, mismas jugadas, segundos y cámaras: dos planos tácticos y siete cercanos | mejor sala, cuerpos y ropa; en la bandeja, el atacante azul se pierde contra la valla azul | desde lejos, ataque 41 (antes 29), balón 32 (29); de cerca, ataque / defensa / balón 28 / 40 / 51 (antes 49 / 55 / 62) | lo nuevo no gana en todo: con zona, valla y grada azules, el ataque de azul sobra. Probar el ataque de blanco (`e2a-blanco` en el kit) | Necesita mejoras | `compare/sheet_light.jpg`, `compare/sheet_movement.jpg` |
 
 ## PLY · Jugadores
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
@@ -166,6 +167,7 @@ Todas vistas en la misma jugada (`gev2-under`; `alongPass` en `gev2-hammer`). El
 | CAM-16 | si no caben, alejarse | plano más abierto | jugadores demasiado pequeños | - | mejor mostrar menos jugadores que alejarse | Descartado (resuelto) | `bf1c004` |
 | CAM-17 | pase de lado a lado en vertical | `gev2-hammer`, `gev2-rotation` | jugadores al 9 a 14 % mientras vuela el balón | - | no hay cámara que lo arregle en 9:16: usar `alongPass` o cortar antes del pase | Bloqueado (límite del formato) | `CAMERA.md` |
 | CAM-18 | cortar justo en el contacto del bloqueo | primera versión de la pieza del kit | no se entiende quién choca | el revisor da FAIL `cut-contact` | cortar 0,2 s antes: la pieza pasó a 0 fallos | Descartado (resuelto) | `kit/receta.json` |
+| CAM-19 | el director automático enseña más grande a quien importa | 15 planos de cinco jugadas contra las dos reglas de encuadre de los últimos reels | - | altura media de los jugadores que importan 26,5 % (antes 10,0 % / 18,3 %); cuerpo entero dentro 100 %; balón en pantalla 90 % (antes 98 % / 79 %) | en los planos de detalle el balón queda fuera: el plano de antes y el de después tienen que decir dónde está | Aprobado para continuar | `COMPARISON.md` §2 |
 
 ## FX · Efectos tácticos
 Cada uno en un momento real de una jugada y con la intensidad normal. Todos en `vfx/proof/1_effects_24.jpg`; en el móvil, `vfx/proof/4_phone_360px.jpg`.
@@ -236,6 +238,7 @@ Pruebas de FX-25 a FX-31: `VFX.md` §10.
 | MOV-25 | "el tiro tras bote queda libre" contra defensa en `drop` | primer escenario del kit | parecía libre | defensor a 0,87 m; con cinco caminos distintos, 1,34 a 1,62 (hace falta 1,8) | la frase era falsa: se cambió la jugada, no el control | Descartado | `kit/escenario.json` |
 | MOV-26 | pasar por debajo del bloqueo deja el triple | `gev2-under` | se ve por qué está libre | 2,09 m; 13 de 13 comprobaciones; 0,6 s | la primera versión (2,15 m) tenía tres cuerpos que se atravesaban, hasta 16 cm: ver MOV-27 | Aprobado para continuar | `tactics/gev2-under.jpg` |
 | MOV-27 | que nadie atraviese a nadie en un bloqueo, moviendo solo el escenario | 19 variantes del camino, el sitio, el segundo y la continuación del bloqueador | la limpia se ve igual que las demás | 1 de 19 sin FAIL; queda un aviso de 10 cm durante 0,05 s | el otro camino de llegada quita un fallo; los otros dos dependen de centímetros, porque el defensor bloqueado gira con el brazo abierto. A mano no se puede repetir en cada jugada: hay que arreglar el brazo en `behave.py` | Necesita mejoras | `kit/escenario.json` |
+| MOV-28 | captura real y manos nuevas = cuerpos más naturales | las cinco jugadas, motor antiguo contra nuevo | manos arriba al puntear, donde antes colgaban | mano al puntear +51 a +54 cm (antes -14 a -24); palma dentro del balón 3 fotogramas (antes 121). Más brusco: muñecas 1,4 a 3,3 veces, cadera más fuerte en cuatro de cinco jugadas (37 a 52 m/s², antes 27 a 53) | un brazo que colgaba quieto daba un número bonito: el número solo no dice si se ve peor. Falta mirarlo a velocidad real con alguien de fuera | Necesita mejoras | `compare/sheet_movement.jpg`, `COMPARISON.md` §2 |
 
 ## BAL · Física del balón
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |

@@ -1,6 +1,6 @@
 # Estado del Graphics Engine V2
 
-Fecha: 23 de diciembre de 2026, 05:10 UTC. Base: commit `5c0d912` más la rama `gev2/w3-bench`. Las marcas `OLA3` esperan los resultados de los equipos
+Fecha: 23 de diciembre de 2026, 05:30 UTC. Base: commit `5c0d912` más la rama `gev2/w3-bench`. Las marcas `OLA3` esperan los resultados de los equipos
 que todavía trabajan; las rellena quien dirige la noche.
 
 ## 1. En cinco frases
@@ -31,8 +31,8 @@ que todavía trabajan; las rellena quien dirige la noche.
 | Edición | montaje en un archivo de datos, 14 transiciones, letras dentro de la sala, exportador | sí | 0,8 s por fotograma de plano, 2,7 en transición (tamaño final con píxel a la mitad) | sí | ninguna pieza larga exportada a tamaño final | `EDIT.md` |
 | Cycles | fotografía de la misma escena (portadas, congelados) | sí | 118 a 120 s por imagen de 1080x1920; clip 44 s por fotograma a 720x1280 | sí | demasiado lento para clips sin tarjeta gráfica | `CYCLES.md` |
 | Control de calidad | seis jueces en un comando | sí | unos 3 s sin vídeo | sí | no juzga si algo parece natural; no aprueba nada | `CAMERA.md` |
-| Kit y guía | 3 estilos, 14 luces, 14 cámaras, 3 clubes, 7 formatos, un montaje completo | sí | 14 archivos y hojas probados | sí | probado con dos jugadas; falta que lo use quien no lo ha construido | `GUIA_DE_USO.md` |
-| Comparación con el motor antiguo | hojas y vídeo antes / ahora | en marcha | en marcha | en marcha | <!-- OLA3: compare --> | `COMPARISON.md` |
+| Kit y guía | 3 estilos, 14 luces, 14 cámaras, 4 equipaciones (una de un club inventado), 7 formatos, un montaje completo | sí | 14 archivos y hojas probados | sí | probado con dos jugadas; falta que lo use quien no lo ha construido | `GUIA_DE_USO.md` |
+| Comparación con el motor antiguo | mismas jugadas, segundos y cámaras en los dos motores: ocho hojas y un vídeo antes / ahora | sí | sí; cuerpos, balón, encuadre y contraste repetidos por otra persona, iguales | <!-- OLA3: compare --> en marcha | que la mire alguien de fuera | `COMPARISON.md` |
 | Piezas de muestra | SIGNATURE, CINEMATIC, TACTICAL, SHOWCASE | en marcha | en marcha | en marcha | <!-- OLA3: sig, cine, tac, show --> | carpeta `tools/gev2/pieces/` |
 
 **Pruebas automáticas** (05:05 UTC): Python 281 pasan, 1 se salta (`python3 -m pytest tools/tests -q -k gev2`, 128 s con la máquina ocupada); JavaScript 49 pasan (cámara 17, edición 15,
@@ -44,7 +44,7 @@ Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C
 
 | # | Dónde | Defecto | Grav. | Quién |
 |---|---|---|---|---|
-| D01 | todas las zapatillas | tres líneas paralelas en el lateral: parecen una marca real | A | fix <!-- OLA3: la rama tiene ya una zapatilla propia (c278579); confirmar que está fusionada y mirada --> |
+| D01 | todas las zapatillas | tres líneas paralelas en el lateral: parecen una marca real | A | fix <!-- OLA3: la rama `gev2/w3-fix` tiene ya una zapatilla propia y las hojas de la guía rehechas; confirmar que está fusionada --> |
 | D02 | `gev2-spain` 2,37 s | mano de X1 dentro del tronco de O1 | A | bodies <!-- OLA3 --> |
 | D03 | `gev2-spain` 5,98 s | mano de X3 dentro de O5 en la finalización | A | bodies <!-- OLA3 --> |
 | D04 | `gev2-spain` 1,95 s | dos zapatillas se tocan | C | bodies <!-- OLA3 --> |
@@ -61,6 +61,10 @@ Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C
 | D15 | cancha `rules: "nba"` | cambia solo las líneas, no el tamaño | C | nadie |
 | D16 | exportador | `--plan` deja una carpeta `.frames`; la siguiente exportación con ese nombre se para con el código 4 | C | show; en la guía está el remedio |
 | D17 | `gev2-vfx.mts direct` | no lee `GEV2_ANIM`; hay que pasar `--anims` | C | tac; en la guía está el remedio |
+| D18 | planos cercanos en `signatureV2` | camisetas y balón destacan menos que en el motor antiguo (28 / 40 / 51 frente a 49 / 55 / 62; bandeja delante de la valla: ataque 8). El azul del ataque se acerca al azul de la zona, la valla y la grada | B | nadie; remedio de hoy: ataque de blanco (guía §3) |
+| D19 | muñecas y cadera | más bruscas que en el motor antiguo: muñecas 1,4 a 3,3 veces según la jugada; el golpe más fuerte de la cadera sube en cuatro de cinco (`motion/slide.py`: `wrist_jerk`, `pelvis_acc_max`). Parte es normal, antes los brazos colgaban quietos; falta mirarlo a velocidad real | B | nadie |
+| D20 | empaquetador | si existe `/tmp/gev2/athletes`, sustituye sin avisar a los jugadores del repositorio | C | nadie; en la guía está el remedio |
+| D21 | Cycles, zapatilla nueva | el adorno sale siempre dorado; en el motor toma el color de la equipación (`shoeAccent`) | C | nadie; solo se nota en equipaciones de club |
 
 Arreglado durante este trabajo: las imágenes de Cycles se paraban con los 12 personajes actuales, y después salían sin pelo y con gafas negras; las pruebas del motor nuevo y las del
 laboratorio no podían correr juntas; dos jugadas antiguas salían distintas al rehacer los cuerpos desde cero; la jugada de ejemplo tenía tres cuerpos que se atravesaban.
@@ -82,6 +86,6 @@ laboratorio no podían correr juntas; dos jugadas antiguas salían distintas al 
 | Archivos listos para usar | `docs/graphics-engine-v2/kit/` |
 | Cómo se hace un reel | `GUIA_DE_USO.md` |
 | De dónde venimos | `BENCHMARK_RESULTS.md` |
-| Qué se probó y qué falló | `EXPERIMENT_LOG.md` (215 pruebas) |
+| Qué se probó y qué falló | `EXPERIMENT_LOG.md` (218 pruebas) |
 | Qué toca ahora | `ACTIVE_TASK_QUEUE.md` y `NEXT_ACTIONS.md` |
 | Cuerpos calculados | **fuera del repositorio**, `$GEV2_ANIM/<jugada>.anim.json`; se rehacen con `tools/gev2/bodies.py` en unos 8 s por jugada; las diez de referencia salen idénticas byte a byte (comprobado, 71 s) |

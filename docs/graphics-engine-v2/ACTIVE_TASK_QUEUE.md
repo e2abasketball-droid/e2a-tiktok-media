@@ -23,7 +23,7 @@ si probó algo que otra persona podría volver a probar.
 |---|---|---|---|
 | Q01 | Unir las ramas de la ola 3 y repetir pruebas, compilación y hojas | ocho ramas tocan el mismo motor | `pytest -k gev2` y `tsc` en verde en la rama unida; una hoja nueva de cada pieza mirada |
 | Q02 | Jurado a ciegas con la escala de `BENCHMARK_RESULTS.md` | hoy la única nota es la del motor antiguo | dos personas que no construyeron nada han puntuado los 16 criterios; la media está escrita |
-| Q03 | Quitar las tres rayas de todas las imágenes que se ven (D01) | parece la marca de otro | ninguna imagen de la guía ni de las piezas las lleva |
+| Q03 | Quitar las tres rayas de todas las imágenes que se ven (D01) | parece la marca de otro | ninguna imagen de la guía, de las piezas ni de las hojas de `COMPARISON.md` las lleva (las hojas de las 05:13 todavía sí) |
 | Q04 | Cuerpos que se atraviesan en las cinco jugadas (D02 a D05) y el brazo del defensor bloqueado cuando gira (D06) | se ve en un plano corto | `tools/gev2/qc/run.py` sin FAIL de cuerpos en cada pieza |
 | Q05 | Una exportación completa a 1080x1920 | nunca se ha hecho; el tiempo real es una estimación | vídeo final con `out.mp4.report.json`, minutos apuntados en la guía, `flash.py` y `qc/run.py --video` en PASS |
 | Q06 | Parpadeo de los tres estilos definitivos | es lo que más barato parece; solo está medido en dos estilos anteriores y con la cámara quieta | `tools/gev2/flick.sh signatureV2`, `cinematic3d` y `tacticalPro` en PASS; con la cámara en movimiento no hay medidor: un clip de cada uno mirado a tamaño final |
@@ -39,6 +39,8 @@ si probó algo que otra persona podría volver a probar.
 | Q12 | Grada menos repetida (D08) | delata el 3D en planos bajos | plano a nivel de pista sin filas iguales, sin coste apreciable |
 | Q13 | Efectos flojos (D10): `breakdownChain`, árbol de esquina a esquina, `spacingGrid` | son los que más enseñan | sin palabras encimadas ni opciones fuera de pantalla en las cinco jugadas |
 | Q14 | Biblioteca de escenarios: cambio (con desajuste), salida dura y continuación corta, bloqueo indirecto con sus lecturas | solo hay cinco jugadas más el ejemplo | cada una: 13/13, `expect` en PASS, cuerpos sin error, hoja mirada |
+| Q27 | Camisetas y balón que destaquen en planos cercanos (D18) | es peor que en el motor actual, medido | `python3 tools/gev2/compare_numbers.py pictures light-close dribble crossover screen closeout shot finish` iguala 49 / 55 / 62, o el jurado no nota diferencia |
+| Q28 | Muñecas y cadera menos bruscas (D19) | en los números es peor que antes | un clip a velocidad real mirado por alguien de fuera; si se nota, bajan `wrist_jerk` y `pelvis_acc_max` en las cinco jugadas sin perder la mano arriba al puntear |
 
 ## P2. Mejora clara
 | # | Tarea | Terminado cuando |

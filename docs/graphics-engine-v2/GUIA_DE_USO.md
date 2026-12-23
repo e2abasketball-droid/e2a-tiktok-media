@@ -55,6 +55,8 @@ el camino de llegada quitó un fallo y mover el bloqueo 9 cm quitó los otros do
 scripts/gev2-bundle.sh $B
 ```
 Con una jugada o unos cuerpos nuevos hay que volver a empaquetar. Si alguien está dibujando con ese paquete, usa otra carpeta.
+Cuidado: si en la máquina existe `/tmp/gev2/athletes` (el taller donde se construyen los jugadores), el paquete coge **esos** jugadores y no los del repositorio, sin avisar.
+Para usar solo lo que está en el repositorio: `GEV2_ATHLETES=/nada GEV2_SEQ=/nada scripts/gev2-bundle.sh $B`.
 
 ### Paso 6. Corte automático (7 s)
 ```bash
@@ -129,6 +131,9 @@ python3 ../tools/gev2/kit.py sheet equipaciones ropa.jpg --serve $B --cols 3
 ```
 4. En la receta: `"kits": "albor"`.
 
+**¿Ataque de azul o de blanco?** Medido desde la cámara táctica (`LOOK.md`, distancia de color al suelo, más es mejor): sobre la madera, azul 63 y blanco 35; dentro de la zona pintada, azul 22 y blanco 58.
+Si la jugada acaba en la zona o hay muchos planos cercanos, viste el ataque de blanco: `"kits": "e2a-blanco"` en la receta.
+
 Regla de oro: un equipo claro contra uno oscuro. No juntar `white` con `lab` ni `navy` con `black`. Si la camiseta se pierde sobre la zona, aclara **la zona**, no la camiseta.
 La valla y la base de la canasta siguen llevando E2A. El escudo o el nombre de un club real solo con su permiso; el rojo queda reservado para errores defensivos.
 
@@ -194,4 +199,5 @@ for f in scripts/test-gev2-cam.mts src/gev2/edit/edit.test.mts src/gev2/vfx/vfx.
 | `reading: ... stands 2.15 s, needs 2.27 s` | el texto está poco tiempo | alarga el texto o quita palabras |
 | `JOIN FAILED` (salida 5) | dos trozos de versiones distintas | borra la carpeta de fotogramas |
 | `through each other` | dos cuerpos se atraviesan | separa los caminos en el escenario o cambia el plano |
+| salen otras zapatillas u otras caras que en la guía | el paquete cogió los jugadores de `/tmp/gev2/athletes` | paso 5, con `GEV2_ATHLETES=/nada` |
 | el programa no hace nada durante minutos | espera su turno de dibujo | normal; mira quién lo tiene con `ps aux` |
