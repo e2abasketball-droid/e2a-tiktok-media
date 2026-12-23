@@ -89,7 +89,7 @@ const Lineup: React.FC<LayerProps> = ({a, c}) => {
         <div style={{paddingBottom: S * 0.04}}>
           {roll(R1 * 1.04, rw + 12 * c.u, (x) => <div style={anton(R1)}>{role(x)}</div>)}
           <Thread k={go(c.since, 0.1, 0.5, 'io')} out={out} w={rw} h={LINE.hair * c.u} style={{margin: `${12 * c.u}px 0 ${10 * c.u}px`}} />
-          {roll(R2 * 1.04, rw + 12 * c.u, (x) => <div style={{...anton(R2), color: INK.goldLight}}>{(x.line ?? '').toUpperCase()}</div>)}
+          {roll(R2 * 1.04, rw + 12 * c.u, (x) => <div style={{...anton(R2), color: INK.goldLight}}>{x.line ?? ''}</div>)}
         </div>
       </div>
     </>

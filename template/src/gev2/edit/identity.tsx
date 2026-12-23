@@ -45,7 +45,7 @@ const Closing: React.FC<LayerProps> = ({a, c}) => {
   const s = c.since * (a.pace ?? 1), open = go(s, 0, a.cover ?? 0.34, 'io');
   return (
     <div style={{position: 'absolute', inset: 0, opacity: c.left < 0.02 ? 0 : 1}}>
-      {over ? <div style={{position: 'absolute', inset: 0, opacity: go(s, 0, 0.5), background: `radial-gradient(82% 40% at 50% ${((cy + 0.06 * c.H) / c.H) * 100}%, rgba(3,8,20,.80), rgba(3,8,20,.55) 52%, rgba(3,8,20,0))`}} /> : <>
+      {over ? <div style={{position: 'absolute', inset: 0, opacity: go(s, 0, 0.5), background: `radial-gradient(82% 40% at 50% ${((cy + 0.06 * c.H) / c.H) * 100}%, rgba(3,8,20,.93), rgba(3,8,20,.74) 52%, rgba(3,8,20,0))`}} /> : <>
         <div style={{position: 'absolute', inset: 0, clipPath: `inset(${(1 - open) * 100}% 0 0 0)`}}><NavyGround u={c.u} W={c.W} H={c.H} k={go(s, 0.2, 1.4, 'io')} /></div>
         <div style={{position: 'absolute', left: 0, right: 0, top: (1 - open) * c.H, height: LINE.bold * c.u, background: INK.goldLight, opacity: 1 - go(s, (a.cover ?? 0.34) - 0.06, 0.12)}} /></>}
       <LogoReveal s={s - 0.22} w={w} style={{position: 'absolute', left: (c.W - w) / 2, top: cy - h / 2, opacity: s < 0.22 ? 0 : 1}} />
