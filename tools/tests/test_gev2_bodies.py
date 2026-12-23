@@ -118,7 +118,9 @@ class Decisions(unittest.TestCase):
         self.assertTrue(sets['O5'] and sets['O5'][0][0] < 150)
         self.assertEqual([h[:2] for h in hits], [('O5', 'X1')])
         self.assertEqual([h[:2] for h in contacts(play, tr, n)], [('O5', 'X1')])
-        self.assertGreater(np.linalg.norm(out['X1'] - out['O5'], axis=1)[155:235].min(), 0.60)       # round the screener, not through him
+        d = np.linalg.norm(out['X1'] - out['O5'], axis=1)[155:235]
+        self.assertTrue(0.43 < d.min() < 0.56)                       # into the screener (the skins decide the last centimetres), then round him, not through him
+        self.assertGreater(d[60:].min(), 0.60)
 
     def test_same_input_same_output(self):
         n = 300

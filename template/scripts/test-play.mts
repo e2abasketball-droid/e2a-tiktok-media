@@ -134,6 +134,9 @@ for (const f of files) {
         for (let t = e.t0; t <= e.t1 + 1e-9; t += DT) far = Math.max(far, d2(posAt(p.tracks[e.from], t), posAt(p.tracks[e.to], t)));
         check(p.id, `hand-off ${e.from}→${e.to}: bodies within reach (≤ 1.0 m) through the exchange`, far <= 1.0, `${far.toFixed(2)} m`);
         check(p.id, `hand-off ${e.from}→${e.to}: 0.15–0.35 s, ball ≤ 5 m/s`, e.t1 - e.t0 >= 0.15 && e.t1 - e.t0 <= 0.35 && sp <= 5, `${(e.t1 - e.t0).toFixed(2)} s, ${sp.toFixed(1)} m/s`);
+      } else if ((e as {lob?: boolean}).lob) {
+        // 2026-12-23 GEV2 (opt-in): a lob (e.lob) is slow along the floor and long in the air
+        check(p.id, `lob ${e.from}→${e.to}: 0.8–1.1 s in the air`, e.t1 - e.t0 >= 0.8 && e.t1 - e.t0 <= 1.1, `${(e.t1 - e.t0).toFixed(2)} s over ${len.toFixed(1)} m`);
       } else check(p.id, `pass ${e.from}→${e.to}: speed 6–14 m/s`, sp >= 6 && sp <= 14, `${sp.toFixed(1)} m/s over ${len.toFixed(1)} m`);
       const rv = Math.hypot(...(sample(p, e.t1).players[e.to].vel as [number, number]));
       // a lead pass (e.lead) is caught in stride by a cutter: up to 5.5 m/s, still decelerating into the gather
