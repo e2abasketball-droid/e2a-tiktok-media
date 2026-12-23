@@ -115,7 +115,7 @@ const own = (m: THREE.MeshPhysicalMaterial, src: THREE.MeshPhysicalMaterial) => 
 type FinishLook = {skin: {normal: number; rough: number; spec: number; coat: number; detail: number; wrap: number; sweat: number}; cloth: {normal: number; sheen: number; rough: number; knit: number}; hair: {normal: number; rough: number}; shoe: {rough: number; coat: number}};
 export const FINISH: Record<Finish, FinishLook> = {
   stylised: {skin: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0}, cloth: {normal: 0.75, sheen: 0.35, rough: 1, knit: 0}, hair: {normal: 0.5, rough: 0.92}, shoe: {rough: 0.6, coat: 0}},
-  semi: {skin: {normal: 1, rough: 1.18, spec: 0.62, coat: 0, detail: 0.85, wrap: 1, sweat: 0.34}, cloth: {normal: 1, sheen: 0.45, rough: 0.98, knit: 0.55}, hair: {normal: 1, rough: 0.82}, shoe: {rough: 0.46, coat: 0.3}},
+  semi: {skin: {normal: 1, rough: 1.24, spec: 0.56, coat: 0, detail: 0.85, wrap: 1, sweat: 0.34}, cloth: {normal: 1, sheen: 0.45, rough: 0.98, knit: 0.55}, hair: {normal: 1, rough: 0.82}, shoe: {rough: 0.46, coat: 0.3}},
   realistic: {skin: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5}, cloth: {normal: 1.25, sheen: 0.6, rough: 0.9, knit: 1}, hair: {normal: 1.3, rough: 0.74}, shoe: {rough: 0.38, coat: 0.45}},
 };
 export const DEFAULT_FINISH: Finish = 'semi';

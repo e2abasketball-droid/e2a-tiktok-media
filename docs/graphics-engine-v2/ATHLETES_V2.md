@@ -82,7 +82,7 @@ Same meshes and textures, other material parameters:
 | | `stylised` | `semi` | `realistic` |
 |---|---|---|---|
 | Skin relief (pores) | 0.25 | 1 | 1.45 |
-| Skin gloss: roughness factor, specular, second coat | 1.35, 0.45, none | 1.18, 0.62, none | 1.0, 0.8, 0.1 |
+| Skin gloss: roughness factor, specular, second coat | 1.35, 0.45, none | 1.24, 0.56, none | 1.0, 0.8, 0.1 |
 | Painted detail kept | 40 % | 85 % | 100 % |
 | Damp patches (never one even film) | none | 0.34 | 0.5 |
 | Soft terminator (cheap subsurface look) | wide | normal | narrow |
