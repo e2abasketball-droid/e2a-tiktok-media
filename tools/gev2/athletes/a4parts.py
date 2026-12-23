@@ -32,7 +32,7 @@ def boundary_loops(T, n):
     return loops
 
 
-def ribbon(loop, V, N, inn, prof, closed=True):
+def ribbon(loop, V, N, inn, prof, closed=True, F=None):
     """sweep a cross-section along a loop. prof: [(along the fabric (inn), along the normal)] metres. Returns V (m*k,3), T, u, k-index"""
     P = V[loop]; Nl = N[loop]; I = inn
     for _ in range(3):
@@ -42,7 +42,26 @@ def ribbon(loop, V, N, inn, prof, closed=True):
     I = I - (I * t).sum(1, keepdims=True) * t; I /= np.linalg.norm(I, axis=1, keepdims=True)
     Nl = Nl - (Nl * t).sum(1, keepdims=True) * t - (Nl * I).sum(1, keepdims=True) * I; Nl /= np.linalg.norm(Nl, axis=1, keepdims=True)
     m, k = len(P), len(prof)
-    Q = np.concatenate([P + I * a + Nl * b for a, b in prof])  # k blocks of m
+    Q, S = [], []
+    on = sp.csr_matrix((np.ones(m), (np.arange(m), np.asarray(loop))), shape=(m, len(V)))
+    bt = BVHTree.FromPolygons([Vector(p) for p in V.tolist()], F.tolist()) if F is not None else None
+    for a, b in prof:                                          # points inside the edge lie ON the garment surface and move with it
+        q = P + I * a
+        if bt is None or a < 0.004:
+            Q.append(q + Nl * b); S.append(on); continue
+        ri, ci, va = [], [], []
+        for i in range(m):
+            loc, nn, fi, _ = bt.find_nearest(Vector(q[i]))
+            q[i] = loc; t = F[fi]
+            v0, v1, v2_ = V[t[1]] - V[t[0]], V[t[2]] - V[t[0]], q[i] - V[t[0]]
+            d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2_ @ v0, v2_ @ v1; den = max(d00 * d11 - d01 * d01, 1e-18)
+            w1, w2 = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
+            w = np.clip([1 - w1 - w2, w1, w2], 0, 1); w /= w.sum()
+            ri += [i] * 3; ci += list(t); va += list(w)
+            n_ = w @ N[t]; Nk = n_ / np.linalg.norm(n_)
+            q[i] = q[i] + Nk * b
+        Q.append(q); S.append(sp.csr_matrix((va, (ri, ci)), shape=(m, len(V))))
+    Q = np.concatenate(Q); S = sp.vstack(S).tocsr()             # k blocks of m
     l = np.r_[0, np.cumsum(np.linalg.norm(np.roll(P, -1, 0) - P, axis=1))]
     T = []
     flip = np.einsum('ij,ij->i', np.cross(t, I), Nl).mean() > 0
@@ -59,7 +78,7 @@ def ribbon(loop, V, N, inn, prof, closed=True):
         T = T[:, ::-1]
     pl = np.r_[0, np.cumsum([math.hypot(prof[i + 1][0] - prof[i][0], prof[i + 1][1] - prof[i][1]) for i in range(k - 1)])]
     UV = np.stack([np.tile(l[:-1], k), np.repeat(pl, m)], 1) / 0.05   # 1 uv unit = 5 cm of rib
-    return Q, np.array(T), UV, np.tile(np.asarray(loop), k)
+    return Q, np.array(T), UV, S
 
 
 def interior_dir(loop, T, V):
@@ -87,7 +106,7 @@ def every(loop, k):
 
 def follow(name, mat, p, w_rep, Q, T, UV, src):
     """part whose vertices ride on the vertices src (welded ids) of the garment part p"""
-    return Part(name, mat, Q, T, UV, p.W[w_rep[src]], {k: v[w_rep[src]] for k, v in p.morph.items()}, {k: v[w_rep[src]] for k, v in p.attr.items()}, weld=np.arange(len(Q)))
+    return Part(name, mat, Q, T, UV, src @ p.W[w_rep], {k: src @ v[w_rep] for k, v in p.morph.items()}, {k: src @ v[w_rep] for k, v in p.attr.items()}, weld=np.arange(len(Q)))
 
 
 def merge(name, mat, parts):
@@ -115,11 +134,14 @@ def jersey_trims(p, G, lod):
         neck = abs(V[lp][:, 0].mean()) < 0.05
         # smooth the edge itself
         wd = 0.017 if neck else 0.0125
-        prof = [(wd, 0.0010), (wd - 0.001, 0.0030), (0.0010, 0.0032), (-0.0013, 0.0006), (0.0008, -0.0022)]
+        prof = [(wd, 0.0008), (wd - 0.0010, 0.0034), (wd * 0.5, 0.0040), (0.0010, 0.0036), (-0.0014, 0.0006), (0.0008, -0.0022)]
         if lod == '1':
             lp = every(lp, 2); prof = [(wd, 0.0008), (0.0, 0.0028), (0.0005, -0.002)]
         I = interior_dir(lp, T, V)
-        Q, Tq, UV, src = ribbon(lp, V, N, I, prof)
+        for _ in range(5 if lod == '0' else 1):
+            I = 0.5 * I + 0.25 * (np.roll(I, 1, 0) + np.roll(I, -1, 0))
+        I /= np.linalg.norm(I, axis=1, keepdims=True)
+        Q, Tq, UV, src = ribbon(lp, V, N, I, prof, F=T)
         out.append(follow('x', 'E2A_trim', p, rep, Q, Tq, UV, src))
     return [merge('E2A_JerseyTrim', 'E2A_trim', out)] if out else []
 
@@ -149,10 +171,10 @@ def shorts_trims(p, H, b, lod):
             band.append(x)
         else:
             wd = 0.020
-            pr = [(wd, 0.0012), (wd - 0.0012, 0.0036), (0.001, 0.0034), (-0.0014, 0.0004), (0.0005, -0.0022), (wd, -0.0030)]
+            pr = [(wd, 0.0010), (wd - 0.0012, 0.0034), (wd * 0.5, 0.0040), (0.001, 0.0036), (-0.0014, 0.0004), (0.0005, -0.0022), (wd, -0.0030)]
             if lod == '1':
                 pr = [(wd, 0.0008), (0.0, 0.0026), (0.001, -0.002)]
-            Q, Tq, UV, src = ribbon(lp, V, N, I, pr)
+            Q, Tq, UV, src = ribbon(lp, V, N, I, pr, F=T)
             out.append(follow('x', 'E2A_trim', p, rep, Q, Tq, UV, src))
     r = []
     if out:
@@ -245,7 +267,7 @@ def socks(b, t, V, Nb, W, corr, lod):
         d = (k - an) / (k - an)[2]
         p0, p1 = an + d * (0.092 - an[2]), an + d * (0.292 - an[2])
         ids = region_ids(b, [8, 9, 255, 7], s_, 0.05, 0.40)
-        res = limb_tube(V, b.F, ids, p0, p1, 9 if lod == '0' else 4, 20 if lod == '0' else 9, 0.0042, W)
+        res = limb_tube(V, b.F, ids, p0, p1, 7 if lod == '0' else 4, 18 if lod == '0' else 9, 0.0042, W)
         out.append(limb_part('E2A_Sock.' + s_, 'E2A_sock', res))
     return [merge('E2A_Socks', 'E2A_sock', out)]
 
@@ -299,7 +321,7 @@ def ray_out(c, d, it=60, rmax=30):
 
 def shoe_local(lod):
     """one left shoe in cm: list of (kind, V, T, UV)"""
-    nr1, nr2, ns = (11, 13, 28) if lod == '0' else (5, 6, 12)
+    nr1, nr2, ns = (10, 12, 24) if lod == '0' else (5, 6, 12)
     S = np.linspace(33.0, 15.5, nr1) if lod == '1' else 33.05 - 17.5 * (np.linspace(0, 1, nr1) ** 0.8)
     rings = []
     for s in S:
@@ -342,7 +364,7 @@ def shoe_local(lod):
     out = [('E2A_shoe', V, T, UV)]
     # padded collar: outward roll, then down into the shoe (lining)
     cc = top[:ns].mean(0); rad = top - cc; rad[:, 2] = 0; rad /= np.linalg.norm(rad, axis=1, keepdims=True)
-    lv = [(0.0, 0.0), (0.45, 0.35), (0.25, 0.85), (-0.35, 0.95), (-0.75, 0.3), (-0.85, -1.6)] if lod == '0' else [(0, 0), (0.1, 0.8), (-0.8, -0.8)]
+    lv = [(0.0, 0.0), (0.45, 0.40), (0.15, 0.95), (-0.60, 0.65), (-0.85, -1.6)] if lod == '0' else [(0, 0), (0.1, 0.8), (-0.8, -0.8)]
     Vc = np.concatenate([top + rad * a + [0, 0, z] for a, z in lv]); Tc = []
     for i in range(len(lv) - 1):
         for j in range(ns):
@@ -394,7 +416,7 @@ def shoe_local(lod):
             Ul.append(np.stack([np.tile(np.linspace(0, 1, 6), 4), np.repeat(np.linspace(0, 0.2, 4), 6)], 1))
         out.append(('E2A_shoe_lace', np.concatenate(Vl), np.array(Tl), np.concatenate(Ul)))
     # sole: outline of the upper at the wall height, midsole wall with a sculpted line, outsole
-    na = 46 if lod == '0' else 18
+    na = 40 if lod == '0' else 18
     an = np.linspace(0, 2 * np.pi, na, endpoint=False)
     d = np.stack([np.cos(an), 0.30 * np.sin(an), np.zeros(na)], 1); d /= np.linalg.norm(d, axis=1, keepdims=True)
     c = np.tile([16.6, 0.0, 3.4], (na, 1))
@@ -482,6 +504,12 @@ def fit_proxy(name, V):
     return r
 
 
+def lid_shade(z):
+    """upper lid shadow on the eyeball (vertex colour): a wide white eye stares"""
+    c = 0.5 * (z.min() + z.max()); r = 0.5 * (z.max() - z.min())
+    return 0.40 + 0.60 * smo((c + 0.34 * r - z) / (0.42 * r))
+
+
 def eyes(b, V_all, faces, lod):
     r = fit_proxy('eyes_low-poly', V_all)
     q = [(v, u) for fv, fu in zip(r['faces'], r['fuv']) for v, u in zip(fv, fu)]
@@ -496,7 +524,7 @@ def eyes(b, V_all, faces, lod):
 
 
 # ------------------------------------------------------------------------------------------------ hair
-HAIR = {'buzz': None, 'fade': None, 'curls': dict(T=0.021, amp=0.60, z0=2.012, z1=0.010, e=0.016), 'afro': dict(T=0.036, amp=0.35, z0=1.985, z1=-0.012, e=0.030), 'twists': dict(T=0.0, n=120)}
+HAIR = {'buzz': None, 'fade': None, 'curls': dict(T=0.010, d=0.0165, z0=2.010, z1=0.008, e=0.024, p=0.8), 'afro': dict(T=0.031, d=0.0190, z0=1.990, z1=-0.018, e=0.055, p=0.75), 'twists': dict(T=0.0, n=120)}
 
 
 def hair(style, b, ref, t, V, Nb, faces, lod):
@@ -507,42 +535,60 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
     sd = hair_sd(R); sd[b.reg[:NBODY] != 0] = -1
     W1 = lambda n: np.eye(27)[np.full(n, BI['head'])]
     if style != 'twists':
+        # a smooth low shell (never seen as an edge: it sinks into the painted scalp) + rounded curls on top of it: irregular silhouette
         F = b.F
-        # the shell covers the top and the upper sides (above the fade)
         lo_ = h['z0'] + h['z1'] * smo((R[:, 1] + 0.05) / 0.10)
-        k = np.minimum(sd, (R[:, 2] - lo_) * 0.9)
+        k = np.minimum(sd - h.get('in', 0.004), (R[:, 2] - lo_) * 0.9)
         fk = F[(k[F] > -0.004).all(1) & (b.reg[F] == 0).all(1)]
         used = np.unique(fk); rm = -np.ones(NBODY, int); rm[used] = np.arange(len(used))
-        T = tris_of(rm[fk]); P = V[used]; N = Nb[used]
-        # one midpoint subdivision: enough points for a soft, irregular silhouette
-        src = [(i, i) for i in range(len(used))]
-        if lod == '0':
-            e = {}
-            T2 = []
-            for a, c, d in T:
-                m_ = []
-                for x, y in ((a, c), (c, d), (d, a)):
-                    key = (min(x, y), max(x, y))
-                    if key not in e:
-                        e[key] = len(src); src.append(key)
-                    m_.append(e[key])
-                T2 += [(a, m_[0], m_[2]), (c, m_[1], m_[0]), (d, m_[2], m_[1]), (m_[0], m_[1], m_[2])]
-            T = np.array(T2)
-        src = np.array(src)
-        mean = lambda X: 0.5 * (X[used][src[:, 0]] + X[used][src[:, 1]])
-        P, N, K, RR = mean(V), mean(Nb), mean(k), mean(R)
-        A = adjacency(T, len(P))
-        P = smooth(A, P, 3, 0.5); N = smooth(A, N, 6, 0.5); N /= np.linalg.norm(N, axis=1, keepdims=True)
-        edge = smo((K + 0.003) / h['e']) ** 0.75
-        bump = noise3(RR + 5, 1, 62) * 0.6 + noise3(RR + 5, 2, 120) * 0.4
-        th = h['T'] * (0.72 + h['amp'] * (bump - 0.5)) * edge
-        up = N * 0.90 + np.array([0, 0.03, 0.16]); up /= np.linalg.norm(up, axis=1, keepdims=True)
-        P = P + up * th[:, None] - N * (0.0035 * (1 - edge))[:, None]
-        mo = {nm: mean(d) for nm, d in faces.items()}
-        c0 = RR - ref.J['head____head'] - [0, 0.02, 0.05]
-        UV = np.stack([np.arctan2(c0[:, 0], -c0[:, 1]) * 0.10 / 0.05, (c0[:, 2]) / 0.05], 1)
-        UV = np.stack([RR[:, 0] + 0.6 * RR[:, 1], RR[:, 2] + 0.8 * RR[:, 1]], 1) / 0.055
-        return [Part('E2A_Hair', 'E2A_hair', P, T, UV, W1(len(P)), mo)]
+        T = tris_of(rm[fk]); A = adjacency(T, len(used))
+        P = smooth(A, V[used], 3, 0.5); N = smooth(A, Nb[used], 8, 0.5); N /= np.linalg.norm(N, axis=1, keepdims=True)
+        K, RR = k[used], R[used]
+        prof_ = lambda q: np.clip((q + 0.001) / h['e'], 0, 1) ** h['p']                                    # rises from the scalp: no visor
+        th = h['T'] * prof_(K)
+        shell = P + N * (th - 0.0045 * (1 - smo(K / 0.010)))[:, None]
+        mo = {nm: d[used] for nm, d in faces.items()}
+        uvf = lambda q: np.stack([q[:, 0] + 0.6 * q[:, 1], q[:, 2] + 0.8 * q[:, 1]], 1) / 0.055
+        PV, TV, NV, UVV = [shell], [T], [vnormals(shell, T)], [uvf(RR)]
+        mo2 = {nm: [d] for nm, d in mo.items()}
+        # curls: half ellipsoids (5 or 4 sides, 2 rings + tip) on a poisson set of the shell
+        rng = np.random.default_rng(5)
+        ar = np.linalg.norm(np.cross(shell[T[:, 1]] - shell[T[:, 0]], shell[T[:, 2]] - shell[T[:, 0]]), axis=1)
+        pick = rng.choice(len(T), 9000, p=ar / ar.sum()); bc = rng.dirichlet([1, 1, 1], 9000)
+        Q = np.einsum('nk,nkj->nj', bc, shell[T[pick]]); KQ = np.einsum('nk,nk->n', bc, K[T[pick]])
+        dmin = h['d'] if lod == '0' else h['d'] * 1.7
+        ch = []
+        for i in range(len(Q)):
+            if KQ[i] > 0.001 and all(((Q[i] - Q[j]) ** 2).sum() > dmin ** 2 for j in ch):
+                ch.append(i)
+        ns = 5 if lod == '0' else 4
+        o = len(shell)
+        Ns = vnormals(shell, T)
+        for i in ch:
+            f, w = T[pick[i]], bc[i]
+            n = w @ Ns[f] + rng.normal(0, 0.16, 3); n /= np.linalg.norm(n)
+            g = smo(KQ[i] / (h['e'] * 0.8))
+            r = dmin * (0.70 + 0.22 * rng.random()) * (0.55 + 0.45 * g); hgt = r * (0.75 + 0.55 * rng.random()) * (0.35 + 0.65 * g)
+            x = np.cross(n, [0.3, 0.9, 0.1]); x /= np.linalg.norm(x); y = np.cross(n, x); a0 = rng.random() * 6.28
+            pts, nn = [], []
+            for rr, hh, cz in ((1.0, -0.25, 0.0), (0.72, 0.68, 0.7)):
+                for j in range(ns):
+                    a = a0 + 2 * math.pi * j / ns + (math.pi / ns if hh > 0 else 0)
+                    d_ = math.cos(a) * x + math.sin(a) * y
+                    pts.append(Q[i] + d_ * r * rr + n * hgt * hh); q_ = d_ * (1 - cz * 0.55) + n * (0.35 + cz); nn.append(q_ / np.linalg.norm(q_))
+            pts.append(Q[i] + n * hgt); nn.append(n)
+            t_ = []
+            for j in range(ns):
+                j2 = (j + 1) % ns
+                t_ += [(o + j, o + j2, o + ns + j), (o + j2, o + ns + j2, o + ns + j), (o + ns + j, o + ns + j2, o + 2 * ns)]
+            pts = np.array(pts)
+            PV.append(pts); NV.append(np.array(nn)); TV.append(np.array(t_)); UVV.append(uvf(pts - (Q[i] - w @ RR[f])) + rng.random(2)); o += len(pts)
+            for nm, d in mo.items():
+                mo2[nm].append(np.repeat((w @ d[f])[None], len(pts), 0))
+        P, T, UV = np.concatenate(PV), np.concatenate(TV), np.concatenate(UVV)
+        part = Part('E2A_Hair', 'E2A_hair', P, T, UV, W1(len(P)), {nm: np.concatenate(v) for nm, v in mo2.items()})
+        part.N = np.concatenate(NV)
+        return [part]
     # ---- short twists: tapered, slightly drooping locks on a jittered grid of roots
     ids = np.where((sd > 0.006) & (R[:, 2] > 2.030 + 0.02 * smo((R[:, 1] + 0.05) / 0.1)))[0]
     rng = np.random.default_rng(11)
@@ -552,7 +598,7 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
     pick = rng.choice(len(F), 6000, p=ar / ar.sum()); bc = rng.dirichlet([1, 1, 1], 6000)
     Q = np.einsum('nk,nkj->nj', bc, R[F[pick]])
     chosen = []
-    dmin = 0.0134 if lod == '0' else 0.022
+    dmin = 0.0148 if lod == '0' else 0.022
     for i in range(len(Q)):
         if all(np.linalg.norm(Q[i] - Q[j]) > dmin for j in chosen):
             chosen.append(i)
@@ -590,6 +636,34 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
     if n_ @ (P[T[0]].mean(0) - np.mean(P[:ns], 0)) < 0:
         T = T[:, ::-1]
     return [Part('E2A_Hair', 'E2A_hair', P, T, np.array(UVV), W1(len(P)), mo)]
+
+
+# ------------------------------------------------------------------------------------------------ optional meshes
+def extras(prof, b, ref, t, V, Nb, W, corr, faces):
+    J = b.J; out = []
+    dz = b.J['head____head'] - ref.J['head____head']
+    n = np.array([0, 0.13, 1.0]); n /= np.linalg.norm(n); c = np.array([0, -0.035, 2.0225]) + dz
+    ids = region_ids(b, [0])
+    H = np.zeros_like(W); H[:, BI['head']] = 1
+    out.append(limb_part('E2A_Headband', 'E2A_accessory', limb_tube(V, b.F, ids, c - n * 0.019, c + n * 0.019, 5, 28, 0.0050, H, faces), True))
+    for s_ in 'LR':
+        w, e = J[f'wrist.{s_}____head'], J[f'lowerarm01.{s_}____head']; d = (e - w) / np.linalg.norm(e - w)
+        ids = region_ids(b, [5, 6, 4], s_)
+        out.append(limb_part(f'E2A_Wristband_{s_}', 'E2A_accessory', limb_tube(V, b.F, ids, w + d * 0.028, w + d * 0.098, 5, 16, 0.0050, W), True))
+    w, e, sh = J['wrist.R____head'], J['lowerarm01.R____head'], J['upperarm01.R____head']
+    ids = region_ids(b, [4, 5, 6], 'R')
+    top = e + (sh - e) * 0.42
+    out.append(limb_part('E2A_ArmSleeve_R', 'E2A_accessory', limb_tube(V, b.F, ids, w + (e - w) * 0.10, top, 24, 16, 0.0022, W, corr), True))
+    k, hp, an = J['lowerleg01.L____head'], J['upperleg01.L____head'], J['foot.L____head']
+    ids = region_ids(b, [7, 8, 255], 'L')
+    out.append(limb_part('E2A_KneeSleeve_L', 'E2A_accessory', limb_tube(V, b.F, ids, k + (an - k) * 0.24, k + (hp - k) * 0.24, 13, 20, 0.0026, W, corr), True))
+    for st in ('twists', 'curls', 'afro'):
+        if st != DEFAULT[prof]['hair']:
+            p = hair(st, b, ref, t, V, Nb, faces, '0')[0]
+            p.name = 'E2A_HairAlt_' + st; p.optional = True; out.append(p)
+    for p in out:
+        p.color = np.ones(len(p.V))
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ glTF materials (default look; materials.json is the full spec)

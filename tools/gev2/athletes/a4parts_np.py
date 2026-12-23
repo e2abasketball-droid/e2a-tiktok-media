@@ -34,7 +34,9 @@ def poly_sd(P, Q):
 
 def hair_sd(P):
     """signed distance (m) inside the hairline; P = positions on the reference head (alero, neutral face)"""
-    return poly_sd(np.stack([P[:, 1], P[:, 2]], 1), HL)
+    d = poly_sd(np.stack([P[:, 1], P[:, 2]], 1), HL)
+    ear = (np.abs(P[:, 0]) > 0.0825) & (P[:, 2] < 2.018) & (P[:, 1] > -0.075) & (P[:, 1] < 0.025)      # the ears are not scalp
+    return np.where(ear, -0.02, d)
 
 
 def noise3(P, seed=0, f=1.0):

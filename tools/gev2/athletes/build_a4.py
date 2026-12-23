@@ -272,6 +272,16 @@ def build_topology(ref):
             tt, bb = tri_lookup(D['J_pat'][:, :2], Tf, pat[m, :2])
             P[m] = np.einsum('nk,nkj->nj', bb, fine_pos[tt])
         P = P[weld]
+        # even curves at the neck and the arm holes (the piping shows every wobble)
+        wl = np.unique(weld, return_inverse=True)[1]; rp = np.zeros(wl.max() + 1, int); rp[wl] = np.arange(len(wl)); Pw_ = P[rp]
+        for lp in AP.boundary_loops(wl[tri], len(Pw_)):
+            if Pw_[lp][:, 2].max() > 1.33:
+                q_ = Pw_[lp].copy()
+                for it_ in range(10 if lod == '0' else 1):
+                    q_ = q_ + (0.5 if it_ % 2 == 0 else -0.52) * (0.5 * (np.roll(q_, 1, 0) + np.roll(q_, -1, 0)) - q_)
+                    q_ = q_ + 0.25 * (0.5 * (np.roll(q_, 1, 0) + np.roll(q_, -1, 0)) - q_)
+                Pw_[lp] = q_
+        P = Pw_[wl]
         u = np.where(pat[:, 2] == 0, 0.25 + pat[:, 0] / CJ, 0.75 - pat[:, 0] / CJ)
         uv = np.stack([u, 1 - pat[:, 1] / YT], 1)
         t.jerseys[lod] = dict(P=P, T=tri, UV=uv, weld=np.unique(weld, return_inverse=True)[1], tag=tag, pat=pat)
@@ -283,7 +293,7 @@ def build_topology(ref):
     SP = smooth(adjacency(np.concatenate([D['S_weld'][D['S_quad']][:, [0, 1, 2]], D['S_weld'][D['S_quad']][:, [0, 2, 3]]]), len(SP)), SP, 2, 0.5)[D['S_weld']]
     t.shorts = {}
     kc = int(D['kc'])
-    for lod, (rs, cs) in (('0', (2, 2)), ('1', (5, 6))):
+    for lod, (rs, cs) in (('0', (3, 2)), ('1', (5, 6))):
         rows = sorted(set(range(0, nr + 1, rs)) | {kc, nr}); cols = list(range(0, nc + 1, cs))
         rows = [r for r in rows if not (r != kc and abs(r - kc) < rs * 0.5 and r not in (0, nr))]
         idx = np.array([r * (nc + 1) + c for r in rows for c in cols]); idx = np.r_[idx, idx + n1]
@@ -355,7 +365,7 @@ def build_topology(ref):
     T2, UV2, S, v2 = decimate(P, T, uv, weld, target / n0, vw)
     P1 = S @ P; r1 = np.round(S @ (np.isin(r, [4, 5, 7, 8, 255]) | (np.isin(r, [1, 2, 3]))).astype(float))
     lm = (r1 > 0.5) & (P1[:, 2] < 1.80); nl = int(lm[T2].all(1).sum())
-    T2, UV2, S_, v2 = decimate(P1, T2, UV2, v2, 1 - 0.27 * nl / len(T2), lm.astype(float))
+    T2, UV2, S_, v2 = decimate(P1, T2, UV2, v2, 1 - 0.36 * nl / len(T2), lm.astype(float))
     S = S_ @ S
     t.body = dict(T=T2, UV=UV2, S=S @ sp.csr_matrix((np.ones(len(src)), (np.arange(len(src)), src)), shape=(len(src), NBODY)), weld=v2)
     log('body tris', n0, '->', len(T2), 'verts', len(UV2))
@@ -550,6 +560,8 @@ def vertex_ao(parts, rays=40, dist=0.22, lo=0.5):
     r, th = np.sqrt(u1), 2 * np.pi * u2
     H = np.stack([r * np.cos(th), r * np.sin(th), np.sqrt(1 - u1)], 1)
     for p in parts:
+        if p.name == 'E2A_Eyes':
+            p.color = AP.lid_shade(p.V[:, 2]); continue
         N = p.N if p.N is not None else p.normals()
         nw = p.weld.max() + 1; rep = np.zeros(nw, int); rep[p.weld] = np.arange(len(p.V))
         ao = np.ones(nw)
@@ -591,8 +603,16 @@ def main():
         for lod, pp in parts.items():
             if not a.no_ao and lod == '0':
                 vertex_ao(pp)
+            for p in pp:
+                if p.name == 'E2A_Eyes':
+                    p.color = AP.lid_shade(p.V[:, 2])
             fn = os.path.join(OUTDIR, f'a4_{prof}.glb' if lod == '0' else f'a4_{prof}_lod1.glb')
             sz = write_glb(fn, pp, b.rest, *AP.gltf_materials(prof), extras={'profile': prof, 'height_m': PROFILES[prof]['height_m'], 'face': AP.DEFAULT[prof]['face'], 'licence': 'CC0-1.0 (MakeHuman base) + E2A own work'})
+            if lod == '0':
+                V, V_all, Nb, W, corr_, faces, dF, base_face = info
+                ex = AP.extras(prof, b, ref, t, V, Nb, W, {**corr_, **faces}, faces)
+                ez = write_glb(os.path.join(OUTDIR, f'a4_{prof}_extras.glb'), ex, b.rest, *AP.gltf_materials(prof), extras={'profile': prof, 'note': 'optional meshes on the skeleton of a4_' + prof})
+                log('  extras', {p.name: len(p.T) for p in ex}, '%.2f MB' % (ez / 1e6))
             tr = {p.name: len(p.T) for p in pp}
             stats[os.path.basename(fn)] = {'bytes': sz, 'tris': sum(tr.values()), 'verts': sum(len(p.V) for p in pp), 'parts': tr}
             log(os.path.basename(fn), 'tris', sum(tr.values()), 'verts', stats[os.path.basename(fn)]['verts'], '%.2f MB' % (sz / 1e6), tr)

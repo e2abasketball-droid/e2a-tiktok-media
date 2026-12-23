@@ -141,11 +141,13 @@ def skin():
     lowf = smo((z - 1.965) / 0.05)
     strands = np.clip(0.5 + 0.55 * (gf(rng.normal(0, 1, (H, W)), 1.0) * 2.2), 0, 1)
     dens = {'fade': crisp * (0.06 + 0.94 * top), 'buzz': crisp * (0.35 + 0.65 * lowf) * 0.86, 'curls': crisp * (0.10 + 0.90 * top), 'afro': crisp * (0.25 + 0.75 * lowf), 'twists': crisp * (0.05 + 0.95 * top)}
+    nape = np.where(head, 1 - smo((y + 0.030) / 0.030) * (1 - smo((z - 1.900) / 0.065)), 1.0)      # the neck line fades out, no stencil
+    dens = {k_: v_ * nape for k_, v_ in dens.items()}
     # lips / lids
     isl_edge = _lid_margin(b)
     kd = cKDTree(V[isl_edge]); lid = np.zeros((H, W)); fm = head & (y < -0.09)
     dl, il = kd.query(P[fm]); up = P[fm][:, 2] > V[isl_edge][il][:, 2] - 0.0002
-    lid[fm] = np.exp(-(dl / np.where(up, 0.0021, 0.0011)) ** 2) * np.where(up, 0.86, 0.45)
+    lid[fm] = np.exp(-(dl / np.where(up, 0.0021, 0.0011)) ** 2) * np.where(up, 0.78, 0.26)
     a_ca = ca[..., 0] - 0.5 * (ca[..., 1] + ca[..., 2])
     mz = 1.905                                                                    # mouth height on the reference head (measured below)
     mouth = head & (y < -0.135) & (np.abs(x) < 0.034) & (np.abs(z - _mouth_z(b)) < 0.017)
@@ -171,7 +173,7 @@ def skin():
         wh = np.where(head, 1.0, 0.0); wh = gf(wh, 14)[..., None]
         ref_ = mean_b * (1 - wh) + (0.45 * mean_b + 0.55 * mean_f) * wh
         ratio = src / ref_
-        flat = np.clip(np.maximum(hidden.astype(float), np.where(head, smo((hsd + 0.012) / 0.010), 0)), 0, 1)     # scalp and covered skin
+        flat = np.clip(np.maximum(hidden.astype(float), np.where(head, np.maximum(smo((hsd + 0.012) / 0.010), smo((y + 0.045) / 0.06) * smo((z - 1.80) / 0.05)), np.where(reg == 1, smo((y + 0.045) / 0.06), 0))), 0, 1)     # scalp (wider at the nape: the source has long hair painted there) and covered skin
         flat = gf(flat, 5)[..., None]
         ratio = ratio * (1 - flat) + flat
         g = 0.80 if tone >= 4 else 0.92
@@ -252,18 +254,23 @@ def _brow_layer(b, P, head, W, H, name='eyebrow006'):
     m = tid >= 0
     out[m] = map_coordinates(im, [(1 - q[m][:, 1]) * im.shape[0] - 0.5, q[m][:, 0] * im.shape[1] - 0.5], order=1, mode='nearest')
     print('brow texels', int(m.sum()), 'max alpha', out.max().round(2), 'card distance', d.max().round(4))
-    return np.clip(gf(out, 0.8) * 1.7, 0, 1)
+    from scipy.ndimage import maximum_filter
+    rng = np.random.default_rng(3); hairs = gf(rng.normal(0, 1, (H, W)), (0.7, 1.6)); hairs /= hairs.std()
+    full = gf(maximum_filter(out, size=(6, 6)), 1.8)                              # fuller, soft-edged male brow
+    return np.clip(np.maximum(full * 1.10, gf(out, 0.8) * 1.5) * (0.86 + 0.16 * hairs), 0, 1)
 
 
 def _beard(P, b, head):
-    x, y, z = np.abs(P[..., 0]), P[..., 1], P[..., 2]
+    rng = np.random.default_rng(9); j = gf(rng.normal(0, 1, P.shape[:2]), 2.4); j /= j.std(); j2 = gf(rng.normal(0, 1, P.shape[:2]), 9); j2 /= j2.std()
+    wob = 0.0007 * j + 0.0011 * j2                                                # irregular edge: hair, not a stencil
+    x, y, z = np.abs(P[..., 0]) + wob, P[..., 1], P[..., 2] + wob
     mz = _mouth_z(b)
     print('mouth z', mz)
     chinz = b.V[:NBODY][(b.reg[:NBODY] == 0)][:, 2].min()
     # upper edge: from the sideburn down the cheek to the mouth corner; lower edge: 1.5 cm under the jaw line
-    side = smo((mz + 0.020 + 0.055 * smo((y + 0.135) / 0.075) - z) / 0.008)
+    side = smo((mz + 0.024 + 0.055 * smo((y + 0.135) / 0.075) - z) / 0.015)
     front = smo((y + 0.05 * 0 - (-0.2)) / 0.01)
-    jaw = smo((z - (chinz - 0.004 + 0.052 * smo((y + 0.12) / 0.09))) / 0.012)
+    jaw = smo((z - (chinz - 0.008 + 0.052 * smo((y + 0.12) / 0.09))) / 0.020)
     back = 1 - smo((y + 0.075) / 0.008)
     lipz = np.exp(-(((z - mz + 0.001) / 0.0085) ** 4 + (x / 0.027) ** 4)) * (y < -0.13)
     full = np.where(head, side * jaw * back, 0) * (1 - lipz)
@@ -271,7 +278,7 @@ def _beard(P, b, head):
     chin = np.where(head & (y < -0.10), smo((mz - 0.013 - z) / 0.006) * jaw * (1 - smo((x - 0.021) / 0.008)), 0)
     link = np.where(head & (y < -0.11), np.exp(-(((x - 0.031) / 0.0055) ** 4)) * smo((mz + 0.014 - z) / 0.006) * jaw, 0) * (1 - lipz)
     full = np.maximum(full, must)
-    return {'stubble': 0.38 * full, 'short': 0.90 * full, 'goatee': 0.88 * np.clip(np.maximum(np.maximum(must, chin), link), 0, 1), 'none': 0.10 * full}
+    return {'stubble': 0.30 * full, 'short': 0.90 * full, 'goatee': 0.84 * np.clip(np.maximum(np.maximum(must, chin), link), 0, 1), 'none': 0.10 * full}
 
 
 def _hidden_mask(P, reg):
@@ -478,7 +485,7 @@ def small():
     a = np.asarray(im, float) / 255; bg = np.array([0.80, 0.775, 0.75])
     c = a[..., :3] * a[..., 3:] + bg * (1 - a[..., 3:])
     # sclera a little darker and warmer than white (eyes must not glow), iris kept dark
-    l = c.mean(-1, keepdims=True); c = np.where(l > 0.5, c * [0.86, 0.82, 0.79], c * 0.9)
+    l = c.mean(-1, keepdims=True); c = np.where(l > 0.5, c * [0.86, 0.82, 0.79], c * 1.25)
     Image.fromarray((np.clip(c, 0, 1) * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS).save(os.path.join(TEX, 'eye.jpg'), quality=90)
     # rib knit: 1 uv = 5 cm, 14 ribs
     n = 256; x = np.arange(n) / n

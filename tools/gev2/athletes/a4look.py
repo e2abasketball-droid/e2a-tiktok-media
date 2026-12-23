@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from a4lib import OUTDIR, np
 
-TONES = {1: '#E2B08E', 2: '#CF9A72', 3: '#A9714A', 4: '#84523A', 5: '#64402D', 6: '#462C20'}   # mean albedo (sRGB), light -> deep
+TONES = {1: '#DBA683', 2: '#CF9A72', 3: '#A9714A', 4: '#84523A', 5: '#64402D', 6: '#462C20'}   # mean albedo (sRGB), light -> deep
 HAIRCOL = {1: '#2A1C13', 2: '#15100D', 3: '#120D0B', 4: '#0F0B09', 5: '#0D0A09', 6: '#0B0908'}
 KITS = {
     'white': dict(jersey='#F3F2EE', shorts='#F3F2EE', trim='#C9A24D', number='#C9A24D', outline='#0B1C3D', panel='#C9A24D', panel2='#0B1C3D', sock='#F4F4F2', shoe='#F2F2EF', accent='#C9A24D', mid='#FAFAF8', sole='#C9A24D', lace='#F7F7F5', lining='#1B1D22'),
@@ -23,11 +23,11 @@ FINISH = {
         'shoe': dict(roughness=0.55, normalScale=0.6, clearcoat=0.0, specularIntensity=0.5), 'hair': dict(roughness=0.9, normalScale=0.6), 'eye': dict(roughness=0.45, clearcoat=0.12, clearcoatRoughness=0.08, specularIntensity=0.25)},
     'semi': {
         'E2A_skin': dict(roughness=1.0, roughnessMap=True, normalScale=0.8, sheen=0.18, sheenRoughness=0.45, sheenColor='#8a5238', specularIntensity=0.5, albedoDetail=0.85),
-        'cloth': dict(roughness=0.86, normalScale=1.0, sheen=0.5, sheenRoughness=0.6, specularIntensity=0.35, aoMapIntensity=1.0, fabricScale=0.35),
+        'cloth': dict(roughness=0.86, normalScale=1.0, sheen=0.28, sheenRoughness=0.7, specularIntensity=0.22, aoMapIntensity=1.0, fabricScale=0.35),
         'shoe': dict(roughness=0.46, normalScale=1.0, clearcoat=0.15, clearcoatRoughness=0.35, specularIntensity=0.6), 'hair': dict(roughness=0.82, normalScale=1.0), 'eye': dict(roughness=0.38, clearcoat=0.25, clearcoatRoughness=0.06, specularIntensity=0.30)},
     'realistic': {
         'E2A_skin': dict(roughness=0.86, roughnessMap=True, normalScale=1.15, sheen=0.12, sheenRoughness=0.4, sheenColor='#9a5a3c', specularIntensity=0.65, albedoDetail=1.0, clearcoat=0.08, clearcoatRoughness=0.45, subsurface=0.12),
-        'cloth': dict(roughness=0.78, normalScale=1.15, sheen=0.7, sheenRoughness=0.45, specularIntensity=0.45, aoMapIntensity=1.0, fabricScale=0.7),
+        'cloth': dict(roughness=0.78, normalScale=1.25, sheen=0.45, sheenRoughness=0.55, specularIntensity=0.35, aoMapIntensity=1.0, fabricScale=0.7),
         'shoe': dict(roughness=0.38, normalScale=1.2, clearcoat=0.35, clearcoatRoughness=0.25, specularIntensity=0.7), 'hair': dict(roughness=0.74, normalScale=1.3), 'eye': dict(roughness=0.30, clearcoat=0.45, clearcoatRoughness=0.03, specularIntensity=0.35)},
 }
 CLOTH = ('E2A_jersey', 'E2A_shorts', 'E2A_trim', 'E2A_trim_waist', 'E2A_sock', 'E2A_accessory', 'E2A_shoe_lace', 'E2A_shoe_tongue', 'E2A_shoe_lining')

@@ -136,9 +136,18 @@ def posed(a):
     piv = np.array([hips[0], hips[1], 0.0])
     zmin = 0.0
     if a.get('ground', True):  # studio floor under the lowest shoe point (jumps are shown standing on it)
-        zz = [P[:, 2].min() for pr, P, N in out]
-        zmin = min(zz)
+        ref_ = out if 'ground_glb' not in a else pose_glb(read_cached(a['ground_glb']), rig, q, hips, sc, morph)
+        zmin = min(P[:, 2].min() for pr, P, N in ref_)
     return [(pr, (P - piv - [0, 0, zmin]) @ Rz.T + at, N @ Rz.T) for pr, P, N in out]
+
+
+_glb = {}
+
+
+def read_cached(fn):
+    if fn not in _glb:
+        _glb[fn] = read_glb(fn)
+    return _glb[fn]
 
 
 def render(spec):

@@ -23,6 +23,11 @@ def ath(prof, pose='rest', at=(0, 0), yaw=0, kit='white', num='23', **k):
     return d
 
 
+def extra(a, *names):
+    """the same athlete, optional meshes only (extras GLB)"""
+    return dict(a, glb=a['glb'].replace('.glb', '_extras.glb'), only=list(names), ground_glb=a['glb'])
+
+
 def old(pose='rest', at=(0, 0), yaw=0, sc=2.02 / 2.1):
     d = dict(OLD, at=list(at), yaw=yaw, sc=sc)
     p = POSE[pose] if isinstance(pose, str) else pose
