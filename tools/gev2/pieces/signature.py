@@ -43,10 +43,10 @@ PIECE = {
         'word': 'Spain', 'hook': 'Two screens. One lob.',
         'cause1': 'Screen one: on the ball.', 'cause2': 'Screen two: on the big.',
         'read': 'The big is stuck.\nThe roller is free.', 'replay': 'The big never sees it.', 'closing': 'Screen the big, too.',
-        # what the big gives him: he can shoot over him or throw it over him. The corner is also free for a moment, but it makes everybody small (14 % of the picture instead of 23 %)
-        'options': ['shot', 'pass O5'],
+        # the read of this play is one pass. The corner has a chance too (0.29 against 0.43), but with him in the picture everybody is small (14 % of the height instead of 22 %)
+        'options': ['pass O5'],
         # the basket stays over the play, the ball goes to the right and comes back to the rim; the second angle and the replay look from the other side
-        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -65}, 'read': {'yaw': -5}, 'payoff': {'yaw': -30}, 'second': {'yaw': 155}, 'replay': {'yaw': 120}},
+        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -65}, 'read': {'yaw': -5}, 'payoff': {'yaw': [-60, -30]}, 'second': {'yaw': 155}, 'replay': {'yaw': 120}},
     },
 }
 # default lines: what a coach says about this kind of event
@@ -111,6 +111,7 @@ def build(pid):
     # ---------------------------------------------------------------- seconds of the reel -> seconds of the play
     a0 = max(0.6, a['t0'] - 0.78)
     b0 = b['t0'] - 0.34 if screen(b) else b['t0'] + 0.1
+    b0 = max(b0, a['t0'] + 0.47) if screen(a) and b['t0'] - a['t0'] > 0.6 else b0      # the first contact is over when the second one begins
     a1 = min(a['t0'] + 0.60, b0 + 0.14)
     b1 = p.grounded(max(b['t0'] + 0.34, min(freeze - 0.36, b['t0'] + (0.42 if screen(b) else 1.2))))
     slow_b = keys((0, b0), (1.0, b['t0'] + 0.02), (1.4, b['t0'] + 0.12), (2.0, b1)) if screen(b) else keys((0, b0), (2.0, b1))    # the hit in the middle of the shot, a third of real speed around it
@@ -139,32 +140,35 @@ def build(pid):
     shot('cause1', 2.0, keys((0, a0), (1.0, a['t0'] + 0.02), (2.0, a1)), 'elevated', {'ids': p.close([p.holder(a['t0']), *pair(a), pair(b)[0]], a['t0']), 'rim': True, 'yaw': [-60, 60], **near, 'safe': LOW, **writes_at(a)}, a['text'],
          [{**ring, 'clip': [0.1, 0.98]}, mark(a, [0.98, 2.0])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.05, 'range': 9}])
     # 3 second cause: who hits whom. The hit is the middle of the shot, the light on the floor starts with it
-    how = ('screenDetail', {'ids': pair(b), 'key': b['t0'], 'pitch': [79, 82], 'fov': [46, 50], 'goal': 0.64, 'max': 0.74, 'min': 0.5, 'push': 0.04, 'safe': {**LOW, 't': 0.13}}) if screen(b) else ('elevated', {'ids': p.close([p.holder(b['t0']), *pair(b)], b['t0'] + 0.3), 'rim': True, 'yaw': [-60, 60], **near, 'safe': LOW, **writes_at(b)})
+    how = ('screenDetail', {'ids': pair(b), 'key': b['t0'], 'pitch': [79, 82], 'fov': [46, 50], 'goal': 0.64, 'max': 0.74, 'min': 0.5, 'push': 0.04, 'safe': {**LOW, 't': 0.13}, 'allow': ['contact']}) if screen(b) else ('elevated', {'ids': p.close([p.holder(b['t0']), *pair(b)], b['t0'] + 0.3), 'rim': True, 'yaw': [-60, 60], **near, 'safe': LOW, **writes_at(b)})
     shot('cause2', 2.0, slow_b, *how, b['text'], [mark(b, [1.0 if screen(b) else 0.5, 2.0])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.07 if screen(b) else 0.05, 'range': 3 if screen(b) else 9}])
     # 4 the read: time stands still, his real options, one locks. The arc is the way the ball really flies, its ring lies where it is caught
     real = ps is not end and d['geometry']['taken'] == f"pass {ps['to']}"
     catch = p.at(ps['to'], ps['t1']) if real else None
+    arc = p.real_arc(ps) if real else {}
+    seen = list(dict.fromkeys([ball, *receivers, *(x for x in (pair(b) if screen(b) else []) if math.dist(p.at(x, freeze), p.at(ball, freeze)) < 5)]))      # and the two of the screen that opened it
     runs = real and math.dist(catch, p.at(ps['to'], freeze)) > 0.9
-    shot('read', hold, keys((0, r0), (run, freeze), (hold - 0.36, freeze), (hold, ps['t0'] - 0.012)), 'elevated', {'ids': p.close([ball, *receivers, *(pair(b) if screen(b) else [])], freeze), 'rim': True, 'yaw': [-75, 75], **near, 'pitch': [70, 75], 'like': {'pitch': 72}, 'safe': {'b': 0.31}, **({'points': [[*catch, 2.6]]} if real else {}), 'moves': [{'move': 'pushIn', 'k': 0.05, 't0': run}]}, d['text'],
-         [{'effect': 'decisionTree', 'event': d['id'], 'geometry': {'options': options}, 'clip': [run, hold - 0.12], 'frozen': True, 'calm': 0.72, 'beat': 'read', 'set': {'decisionTree': {'options': tree(p, d, options, ps if real else None), 'lock': 2.0 - run}, 'passArc': {'lock': 2.0 - run, **(p.real_arc(ps) if real else {})}}, 'light': pair(b) if screen(b) else pair(b)[:1]},
+    shot('read', hold, keys((0, r0), (run, freeze), (hold - 0.36, freeze), (hold, ps['t0'] - 0.012)), 'elevated', {'ids': seen, 'rim': True, 'yaw': [-75, 75], **near, 'pitch': [70, 75], 'like': {'pitch': 72}, 'safe': {'b': 0.31}, **({'points': [[*catch, 0.1], arc['to']] if arc else [[*catch, 0.1]]} if real else {}), 'moves': [{'move': 'pushIn', 'k': 0.05, 't0': run}], **({'allow': ['contact']} if screen(b) else {})}, d['text'],
+         [{'effect': 'decisionTree', 'event': d['id'], 'geometry': {'options': options}, 'clip': [run, hold - 0.12], 'frozen': True, 'calm': 0.72, 'beat': 'read', 'set': {'decisionTree': {'options': tree(p, d, options, ps if real else None), 'lock': 2.0 - run}, 'passArc': {'lock': 2.0 - run, **arc}}, 'light': pair(b) if screen(b) else pair(b)[:1]},
           *([{'effect': 'ghostRoute', 'players': [ps['to']], 't': [freeze, ps['t1']], 'clip': [run + 0.55, hold - 0.12], 'calm': False, 'beat': 'read'}] if runs else [])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.04, 'range': 12}])
     # 5 the payoff: pass and finish, only the ball draws. The longest and the largest picture
-    shot('payoff', after, keys((0, ps['t0'] - 0.05), *([(half + (ps['t1'] - ps['t0']) / (make - ps['t0']) * pay, ps['t1'])] if ps is not end else []), (half + pay, make), (after, make + 0.24)), 'sideline', {'ids': [hero], 'yaw': [-75, 75], 'like': {'yaw': 0, 'pitch': 84, 'k': 0}, 'pitch': [82, 85], 'fov': [38, 42], 'goal': 0.52, 'max': 0.64, 'safe': {'t': 0.07, 'b': 0.17}, 'calm': 0.9}, f'{hero} finishes',
+    rim, dunk = math.dist(p.at(hero, end['t0']), (0, 1.575)) < 2.6, bool(end.get('dunk'))
+    low = {'like': {'yaw': 0, 'pitch': 84, 'k': 0}, 'pitch': [81, 85], 'fov': [38, 42], 'goal': 0.52, 'max': 0.64, 'safe': {'t': 0.07, 'b': 0.17}} if rim else {'like': {'yaw': 0, 'k': 0}, 'pitch': [76, 82]}
+    shot('payoff', after, keys((0, ps['t0'] - 0.05), *([(half + (ps['t1'] - ps['t0']) / (make - ps['t0']) * pay, ps['t1'])] if ps is not end else []), (half + pay, make), (after, make + 0.24)), 'sideline', {'ids': [hero], 'yaw': [-75, 75], 'calm': 0.9, **low}, f'{hero} finishes',
          [{'effect': 'ballTrail', 'players': [], 'clip': [0, half + pay], 'calm': False, 'set': {'trail': {'seconds': 0.2}}}], focus=[{'at': 0, 'on': hero, 'aperture': 0.06, 'range': 5}])
-    # 5b a finish at the rim once more from the floor behind the basket: his face, his hands, the net; the ball goes through on the beat
+    # 5b a dunk once more from the floor behind the basket: his face, his hands, the net; the ball goes through on the beat
     other = {'after': False, 'allow': ['line', 'flight', 'contact', 'angle']}
-    rim = math.dist(p.at(hero, end['t0']), (0, 1.575)) < 2.6
-    if rim:
+    if dunk:
         shot('second', 1.0, keys((0, make - 0.30), (0.5, make), (1.0, make + 0.22)), 'under', {'ids': [hero], 'key': make, **other}, 'the finish from under the basket', focus=[{'at': 0, 'on': hero, 'aperture': 0.05, 'range': 4}])
     # 6 again from the other side: the screen that made it, or the finish when the play has no screen
-    back = {**other, 'allow': ['line', 'flight'], 'safe': {**LOW, 't': 0.1}}
+    back = {**other, 'safe': {**LOW, 't': 0.1}}
     if key:
         shot('replay', 2.5, keys((0, key['t0'] - 0.30), (1.0, key['t0'] + 0.02), (1.5, key['t0'] + 0.12), (2.5, key['t0'] + 0.36)), 'screenDetail', {'ids': pair(key), 'key': key['t0'], 'yaw': [95, 170], 'pitch': [76, 82], 'fov': [42, 48], 'goal': 0.6, 'max': 0.74, 'min': 0.46, **back}, 'the screen again from the other side',
              [mark(key, [1.0, 2.5], words=False)], focus=[{'at': 0, 'on': 'target', 'aperture': 0.08, 'range': 2.6}])
-    elif not rim:                                            # a shot from outside: the shooter from the front
+    elif math.dist(p.at(hero, end['t0']), (0, 1.575)) > 5:       # a shot from outside: the shooter from the front
         shot('replay', 2.5, keys((0, end['t0'] - 0.45), (1.0, end['t0'] + 0.02), (2.5, end['t0'] + 0.5)), 'sideline', {'ids': [hero], 'yaw': [110, 250], 'like': {'yaw': 180, 'k': 0}, 'pitch': [76, 82], **back}, 'the shot again, from the front', focus=[{'at': 0, 'on': hero, 'aperture': 0.08, 'range': 4}])
     else:
-        shot('replay', 2.5, keys((0, b['t0'] - 0.1), (2.5, b1)), 'elevated', {'ids': p.close([p.holder(b['t0']), *pair(b)], b['t0'] + 0.3), 'yaw': [100, 170], **near, **back}, 'what opened it, from the other side', focus=[{'at': 0, 'on': 'target', 'aperture': 0.06, 'range': 6}])
+        shot('replay', 2.5, keys((0, end['t0'] - 0.3), (1.0, end['t0'] + 0.02), (2.5, make + 0.2)), 'baseline', {'ids': [hero], 'key': end['t0'], **back}, 'the finish again from behind the basket', focus=[{'at': 0, 'on': hero, 'aperture': 0.07, 'range': 4}])
     # 7 closing card: as long as its line needs, on a beat
     card = max(2.0, math.ceil(((1.2 + 0.42) / PACE - COVER + 0.45 + 0.055 * len(row['closing'])) / BEAT) * BEAT)
     S.append({'anim': p.anim, 'duration': card, 'still': 'navy', 'camera': [{'at': 0, 'rig': {'type': 'orbit', 'target': [0, 5, 1], 'dist': 12, 'pitch': 60, 'yaw': 0, 'fov': 40}}]})
@@ -182,7 +186,7 @@ def build(pid):
         'layers': [{'type': 'subtitles', 'args': {'cues': [cue(i, u, v, row[k]) for i, u, v, k in lines if row[k]]}}, {'type': 'closing', 't0': round(start[-1] - COVER, 3), 'args': {'line': row['closing'], 'pace': PACE, 'cover': COVER * PACE}}],
         # quiet weight under the picture: a screen lands (only when it is one), time starts again after the read, the finish from below
         'audio': [{'src': 'music/cinematic/cine-02.mp3', 'from': round(16.0 - t_make, 3), 'fadeIn': 0.03, 'fadeOut': 0.7},
-                  *[sound('impact_soft_screen', start[i] + 1.0) for i, e in ((1, a), (2, b)) if screen(e)], sound('whoosh_deep_a', start[4] + half, -7.0), *([sound('impact_hook_sub_b', start[5] + 0.5, -7.0)] if rim else [])],
+                  *[sound('impact_soft_screen', start[i] + 1.0) for i, e in ((1, a), (2, b)) if screen(e)], sound('whoosh_deep_a', start[4] + half, -7.0), *([sound('impact_hook_sub_b', start[5] + 0.5, -7.0)] if dunk else [])],
     }, p
 
 
