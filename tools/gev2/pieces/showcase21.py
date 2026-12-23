@@ -190,9 +190,11 @@ def one_possession():
 
 def labels():
     """one quiet system: one or two words on the left, one for every shot between the title and the possession: at the bottom, at the top only where feet would stand behind them"""
-    L = [(FACES[0][0], 8, 'Face'), (FACES[1][0], 11, 'Skin'), ('O1', 14, 'Eyes up'), ('O1', 17, 'Jersey'), ('O1', 20, 'Shorts'), ('O1', 23, 'Shoes'), ('O1', 26, 'Leather'), ('O1', 29, 'Low dribble'), ('O2', 33, 'Crossover'), ('O1', 37, 'Shield'),
+    L = [(FACES[0][0], 8, 'Face'), (FACES[1][0], 11, 'Skin'), ('O1', 14, 'Eyes up'), ('O1', 17, 'Jersey'), ('O1', 20, 'Shorts'), ('O1', 23, 'Shoes'), ('O1', 26, 'Leather'), ('O2', 33, 'Crossover'), ('O1', 37, 'Shield'),
          ('X1', 40, 'Slide'), ('O5', 43, 'Screen'), ('O2', 47, 'Skip pass')]
-    F.layer('lineup', 8.1, 48.95, num=False, px=66, y=0.73, scrim=False, items=[{'id': i, 'role': w, 'at': round(max(0.0, F.s(b - 8.1)), 4)} for i, b, w in L])
+    for a, z in ((8.1, 28.95), (33.1, 48.95)):
+        F.layer('lineup', a, z, num=False, px=66, y=0.73, scrim=False, items=[{'id': i, 'role': w, 'at': round(max(0.0, F.s(b - a)), 4)} for i, b, w in L if a - 1 < b < z])
+    F.layer('lineup', 29.1, 32.95, num=False, px=66, y=0.765, scrim=False, items=[{'id': 'O1', 'role': 'Low dribble', 'at': 0}])          # under the foot of the defender
     F.layer('lineup', 49.1, 52.9, num=False, px=66, y=0.135, scrim=False, items=[{'id': 'O2', 'role': 'Corner three', 'at': 0}])          # at the top where feet stand at the bottom left
     F.layer('lineup', 58.2, 62.8, num=False, px=66, y=0.762, scrim=False, items=[{'id': 'O1', 'role': 'From above', 'at': 0}])
     F.layer('lineup', 63.2, 69.0, num=False, px=66, y=0.135, scrim=False, items=[{'id': 'O2', 'role': 'Cinematic social', 'at': 0}, {'id': 'O2', 'role': 'Tactical professional', 'at': round(F.s(67 - 63.2), 4)}])
