@@ -84,6 +84,13 @@ fading with speed, brake 6.5, turn 7, total 8.2 m/s2; slides 3.6, runs 4.6, spri
 | zone 2-3 | five slide with the ball (E2A Learn table + one extra spot for the ball in the gap); ball in the lane = the nearest one steps up; a cut behind his eyes is not seen |
 | last guarantee | bodies are solid: centres never closer than 0.50 m to another body |
 
+**Zones.** `scheme: "zone23"` and `"zone212"` (two up, one in the middle, two low). In `zone212` the mark `free` is the instant at which the ball comes off the screens with nobody on it, and `out: "X3"` names the one man who steps out to it
+(mark `out`, `out.set`); nobody named = everybody stays at home. `pin: {"X2": 2.9}` = seconds a screened man stays behind his screen, `rim: [0.65, 1.9]` = how late the others come to the finisher and how far away they stop, `delay` counts from `free` on, so
+that the reads of one play are one and the same play until the decision (`test_gev2_zone_offense.py`).
+
+**One play, several reads.** `"base": "base/gev2-z212.json"` in a scenario takes that file (players, start, screens, drive) and adds its own `coverage`, `actions` and `expect`; an action with the `id` of a common one changes only the fields it names.
+Example: `gev2-z212-cut`, `-three`, `-inside`.
+
 `coverage` keys: `scheme one_pass ball_screen on_ball off_screen help hug delay shade closeout reaction stunt tag` (all explained in the header of
 `defense.py`). `closeout` = metres from the shooter where a man who is LATE stops (default 1.1): in `gev2-rotation` X4 ends 1.6 m away, with a hand up, and the shooter has room to land.
 

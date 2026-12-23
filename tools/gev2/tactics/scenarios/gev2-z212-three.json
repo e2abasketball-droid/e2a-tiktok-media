@@ -1,0 +1,8 @@
+{
+ "base": "base/gev2-z212.json", "id": "gev2-z212-three", "coverage": {"pin": {"X1": 1.3, "X2": 3.5}},
+ "actions": [
+  {"id": "s2", "leave": "free+2.35"},
+  {"id": "shot", "who": "O1", "do": "shoot", "start": "free+1.3"}],
+ "expect": [{"open": "O1", "at": "shot.release", "min": 2.0, "says": "nobody within two metres when the ball leaves the hand"}],
+ "key_moments": {"SHOT": "shot.release", "MAKE": "shot.make"}
+}

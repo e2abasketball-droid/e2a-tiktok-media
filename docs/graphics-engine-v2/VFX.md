@@ -77,7 +77,7 @@ A help shows the threat first: `helpCommit` and `helpStep` ring the man with the
 | `advantagePulse` | the first defender is beaten: the wedge between him and the line to the rim | the moment he is past the hip | `advantage` | a, d | attack | 0.36 / 0.7 s |
 | `openShooter` | he is open, and for how long | at the catch | `open_shooter`, `contested_catch` | id | attack | 0.36 / 0.7 s |
 | `freeSpace` | floor an attacker reaches before any defender | after a help, on the weak side | `free_space` | id, frames | space | 0.45 / 0.9 s |
-| `room` | how much floor he has: nobody of the defence is inside the disc, it shrinks while they arrive | after a help, at the catch | `open_shooter` | id, by | attack | 0.6 / 0.9 s |
+| `room` | how much floor he has: nobody of the defence is inside the disc, it shrinks while they arrive | after a help, at the catch | `open_shooter` | id, by; `at: [x, y]` = the floor a defender has just left instead of a man; `max` = largest radius in metres | attack | 0.6 / 0.9 s |
 | `superiority` | more attackers than defenders: who is nobody's man; with equal numbers the one defender who has two men | 2 v 1 at the rim, overload of a zone, 3 v 2 behind the help | `superiority`, `weak_side_focus` | att, def | attack | 0.45 / 0.9 s |
 | `ballSide` | which side the ball is on | orientation at the start, side changes | `ball_side` | sign | attack | 0.45 / 0.9 s |
 | `shotArc` | the way of the shot, thin, gone with the net | finish | by hand | from, to, ghost | attack | 0 / 0.6 s |

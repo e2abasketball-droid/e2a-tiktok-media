@@ -110,6 +110,9 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `distance` | `{"id": "X2", "from": 4.2, "label": "closeout"}` | metres covered since play second `from`, measured |
 | `possession` | `{"label": "Seconds on the ball"}` | who holds the ball and how long, from the ball track |
 | `advantage` | `{"event": "advantage"}` | five against the defenders still in the play, with the measured metres |
+| `statement` | `{"lines": ["Two *screens.*", "*Three ways* to score."], "at": [0, 1.04], "size": 190, "y": 0.182, "rule": true}` | the sentence of the reel in heavy condensed type at the top, white with the `*key words*` in gold, one line after the other with the voice (`at` = seconds inside the layer). A line that is too wide gets smaller: real letter widths, never over the margin |
+| `tracker` | `{"items": [{"word": "Cut", "at": 16.19, "from": 12.6}, ...]}` | how many answers there are and which one we are at: number blocks at the top, "?" until `at`, the word after it; `from` = the block that is being explained lights up. Counts as furniture (like subtitles), not as a graphic |
+| `cta` | `{"lines": ["Videos like ours", "for your *club?*"], "action": "DM 'CONTENT'"}` | last card on navy with the official 2026 logo: question, what to do, logo. Without `action`: one sentence and the logo |
 | `options` | `{"event": {"type": "decision", "players": ["O1"]}}` | two options with the openness the engine measured (0 to 1); the one he takes locks in gold. `pick: [i, j]` chooses others |
 | `stats` | `{"title": "The hammer in numbers", "rows": [{"label": "Closeout of 10", "value": 4.7, "max": 5, "text": "4.7 m"}], "source": "Measured in this play"}` | up to four thin bars |
 | `replay` | `{}` | we see it again: REPLAY in capitals of 56 px and the sign that turns back; the speed is read from the time map of the shot. Needed whenever play seconds come back (`lintEdit`: rule `replay`) |

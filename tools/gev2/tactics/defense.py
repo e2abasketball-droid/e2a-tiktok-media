@@ -7,14 +7,16 @@ with speed, braking <= 7, turning <= 7.5, slides <= 3.6 m/s, sprints <= 6.3 m/s)
 "Beaten", "late help", "hit by the screen" are therefore results of the physics, not of the script.
 
 Coverage dictionary (scenario spec, key "coverage"):
-  scheme        'man' (default) | 'zone23'
+  scheme        'man' (default) | 'zone23' | 'zone212'
+  out           'X3' | 'X5'   (zone212) who of the second line leaves his area when the ball comes off the screens free (default: nobody, they stay home)
+  pin           {'X2': 0.9}   seconds a well set screen holds this defender once his chest is on it (default: 0.45 s of slow fighting through)
   one_pass      'gap' (default) | 'deny'              defenders one pass away
   ball_screen   'drop' | 'switch' | 'hedge' | 'show' | 'blitz' | 'ice'       (what the screener's defender does)
   on_ball       'over' (default) | 'under' | 'ice'    (how the ball defender takes the screen)
   off_screen    'trail' (default) | 'under' | 'switch'
   help          'auto' (default) | 'X4' | 'none'      who helps when the first line is beaten
   hug           {'X3': 0.4}   0 = full help position, 1 = attached to his shooter (scouting report)
-  delay         {'X3': 0.1}   extra reaction seconds of one defender (attention on the shooter, blind side)
+  delay         {'X3': 0.1}   extra reaction seconds of one defender (attention on the shooter, blind side); in zone212 they count from the decision on
   shade         {'X2': 0.25}  metres the ball defender shades (+ = toward the middle, - = toward the sideline)
   closeout      {'X4': 1.9}   metres from the shooter where this defender ends his close-out (default 1.1). A man who is LATE stops
                               short with a hand up: he never runs into the space where the shooter has to land
@@ -140,16 +142,33 @@ _Z = {'TOP': ((0.0, 8.75), {'X1': (1.65, 7.05), 'X2': (-1.65, 7.05), 'X3': (3.25
       'GAP': ((-3.6, 3.2), {'X1': (-0.9, 5.35), 'X2': (-3.3, 5.0), 'X3': (0.95, 2.3), 'X4': (-5.1, 2.3), 'X5': (-2.6, 2.75)}),   # ball in the mid-post gap: engine addition
       'HIGH': ((0.0, 5.25), {'X1': (0.9, 6.45), 'X2': (-0.9, 6.45), 'X3': (2.6, 2.5), 'X4': (-2.6, 2.5), 'X5': (0.0, 3.05)})}
 _MIR = {'X1': 'X2', 'X2': 'X1', 'X3': 'X4', 'X4': 'X3', 'X5': 'X5'}
-ZONE_KEYS = []
-for _k, (_b, _s) in _Z.items():
-    ZONE_KEYS.append((complex(*_b), {i: complex(*p) for i, p in _s.items()}))
-    if abs(_b[0]) > 0.1:
-        ZONE_KEYS.append((complex(-_b[0], _b[1]), {_MIR[i]: complex(-p[0], p[1]) for i, p in _s.items()}))
 
 
-def zone_spot(d, B):
-    """2-3 zone: the five slide as one unit with the ball (inverse-distance blend of the settled spots)"""
-    w = [(1 / (0.04 + abs(B - b) ** 3), s[d]) for b, s in ZONE_KEYS]
+def _mirrored(table):
+    out = []
+    for b, s in table.values():
+        out.append((complex(*b), {i: complex(*p) for i, p in s.items()}))
+        if abs(b[0]) > 0.1:
+            out.append((complex(-b[0], b[1]), {_MIR[i]: complex(-p[0], p[1]) for i, p in s.items()}))
+    return out
+
+
+ZONE_KEYS = _mirrored(_Z)
+
+
+# settled 2-1-2 spots: two on top (X1 right half of the engine floor, X2 left), X5 in the middle, two low. Small slides: the zone keeps its shape and
+# sinks to the rim when the ball gets there
+_Z212 = {'SLOT': ((4.2, 9.4), {'X1': (2.50, 7.00), 'X2': (-1.55, 6.65), 'X3': (-3.60, 2.30), 'X4': (3.50, 2.30), 'X5': (0.0, 4.20)}),
+         'TOP': ((0.0, 9.0), {'X1': (1.75, 7.0), 'X2': (-1.75, 7.0), 'X3': (-3.55, 2.35), 'X4': (3.55, 2.35), 'X5': (0.0, 4.35)}),
+         'WING': ((-4.6, 7.2), {'X1': (0.30, 6.60), 'X2': (-3.70, 6.15), 'X3': (-3.95, 2.60), 'X4': (2.25, 2.45), 'X5': (-0.60, 4.20)}),
+         'RIM': ((-1.6, 2.0), {'X1': (0.90, 4.90), 'X2': (-1.60, 5.10), 'X3': (-2.70, 3.10), 'X4': (0.95, 2.35), 'X5': (-0.55, 2.95)}),
+         'FRONT': ((0.0, 3.0), {'X1': (1.50, 5.20), 'X2': (-1.50, 5.20), 'X3': (-1.70, 2.45), 'X4': (1.70, 2.45), 'X5': (-0.10, 4.00)})}
+KEYS_212 = _mirrored(_Z212)
+
+
+def zone_spot(d, B, keys=ZONE_KEYS):
+    """zone: the five slide as one unit with the ball (inverse-distance blend of the settled spots)"""
+    w = [(1 / (0.04 + abs(B - b) ** 3), s[d]) for b, s in keys]
     tot = sum(a for a, _ in w)
     return sum(a * p for a, p in w) / tot
 
@@ -237,8 +256,10 @@ class Defence:
         self.home = dict(self.man)
         base = float(cov.get('reaction', 0.18))
         extra = cov.get('delay', {})
-        self.react = {d: clamp(base + 0.01 * ((i * 3) % 5 - 2), 0.12, 0.25) + extra.get(d, 0.0) for i, d in enumerate(self.ids)}
+        after = cov.get('scheme') == 'zone212'          # in this scheme the extra seconds count from the decision on: until then every read of the play is the same play
+        self.react = {d: clamp(base + 0.01 * ((i * 3) % 5 - 2), 0.12, 0.25) + (0.0 if after else extra.get(d, 0.0)) for i, d in enumerate(self.ids)}
         self.rk = {d: int(round(v / DT)) for d, v in self.react.items()}
+        self.late = {d: v for d, v in extra.items() if after and d in self.react}
         self.marks, self.log = {}, []                   # log: reaction events {who, what, stim, t, delay}
         self.helper = self.tagger = None
         self.help_k = self.tag_k = None
@@ -251,6 +272,9 @@ class Defence:
         self.start = start or {}
         self.contact, self.stopping = {}, {}
         self.stand = {}
+        self.zonal = cov.get('scheme') in ('zone23', 'zone212')
+        self.free_k = self.from_ = None                 # zone212: step at which the ball came off the screens with nobody on it; spot the man who steps out left
+        self.rim_k = None                               # zone212: step at which the ball gets to the rim
         self.meet, self.lost_k = None, {}               # spot of a helper who stops the drive; defender -> step at which a blind screen hit him
 
     # ---- perception
@@ -270,8 +294,8 @@ class Defence:
         for d in self.ids:
             if d in self.start:
                 self.pos[d] = complex(*self.start[d])
-            elif self.cov.get('scheme') == 'zone23':
-                self.pos[d] = zone_spot(d, B0)
+            elif self.zonal:
+                self.pos[d] = zone_spot(d, B0, KEYS_212 if self.cov['scheme'] == 'zone212' else ZONE_KEYS)
             elif self.man[d] == self.c.owner[0]:
                 self.pos[d] = guard_spot(B0, shade=self.cov.get('shade', {}).get(d, 0.0))
             else:
@@ -298,7 +322,21 @@ class Defence:
             return
         H, VH = c.P[own][k], c.V[own][k]
         b = self.on_ball(k, own)
-        if b and self.beat_k is None and self.cov.get('scheme') != 'zone23':
+        if self.free_k is not None:                     # what he sees stands still while he is late: the lag grows one step per step, never at once
+            for x in self.late:
+                self.rk[x] = min(self.rk[x] + 1, int(round(self.react[x] / DT)))
+        if self.free_k is None and self.cov.get('scheme') == 'zone212':
+            s = max((s for s in c.screens if s['for'] == own), key=lambda s: s['use'], default=None)
+            if s and k >= c.k(s['use']) and min(abs(self.pos[d] - H) for d in self.ids) > 1.35:
+                self.free_k = k
+                self.marks['free'] = c.t[k]
+                for x, v in self.late.items():
+                    self.react[x] += v
+                d = self.cov.get('out')
+                if d:
+                    self.marks['out'] = c.t[k] + self.react[d]
+                    self.log.append({'who': d, 'what': 'steps out to ' + own, 'stimulus': 'ball comes off the screens free', 'stim': round(c.t[k], 2), 'delay': round(self.react[d], 2)})
+        if b and self.beat_k is None and not self.zonal:
             u = unit(HOOP - H)
             rel = self.pos[b] - H
             front, lat = dot(rel, u), abs(cross(rel, u))
@@ -315,7 +353,7 @@ class Defence:
         if self.beat_k is not None and self.helper is None and not (self.tagger and own == self.tag_on) and b and self.big_on(k) is None and self.cov.get('help') != 'none' and abs(H - HOOP) < 7.5:
             self.pick_helper(k, own, b)
         # a roller / cutter free behind the defence: the low man tags him
-        if self.tagger is None and self.cov.get('scheme') != 'zone23' and self.cov.get('tag', 'auto') != 'none':
+        if self.tagger is None and not self.zonal and self.cov.get('tag', 'auto') != 'none':
             for s in c.screens:
                 r = s['who']
                 if s.get('exit') not in ('roll', 'slip') or k < c.k(s['end']) or own == r:
@@ -411,7 +449,7 @@ class Defence:
         """on the flight of a pass: if somebody has left his man, the five solve the match-ups again (shortest arrival first, the
         ball first) = closeout, X-out or rotation come out of the distances"""
         c = self.c
-        if self.cov.get('scheme') == 'zone23':
+        if self.zonal:
             return
         rcv, C = e['to'], c.P[e['to']][c.k(e['t1'])]
         self.marks['pass.' + rcv] = e['t0']
@@ -493,6 +531,8 @@ class Defence:
         man = self.man[d]
         if cov.get('scheme') == 'zone23':
             return self.zone(d, k, own, B, VB, fl)
+        if cov.get('scheme') == 'zone212':
+            return self.zone212(d, k, own, B, VB, fl)
         M, VM = self.see(man, k, d)
         if d in self.lost_k and (fl is not None or man == own or k >= self.lost_k[d] + int(round(0.45 / DT))):
             return self.trail(d, k, M, VM)
@@ -702,6 +742,30 @@ class Defence:
             T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40
         return T, VB * 0.25, V_RUN + 0.6, 4.8, 'zone', 0.28
 
+    def zone212(self, d, k, own, B, VB, fl):
+        """2-1-2: every man slides a little with the ball, the top man of its side takes it. Both top men get screened, so the ball is free on the wing: `out`
+        says who of the second line goes to it, on his shortest way, under control. Nobody else leaves his area before the ball does"""
+        cov, P = self.cov, self.pos[d]
+        T = zone_spot(d, B, KEYS_212)
+        if abs(B - HOOP) < 3.7:                                       # the ball is at the rim: the inside men come from where they stand, late, and stop a metre from him
+            late, gap = cov.get('rim', (0.0, 1.2))                    # (seconds until they have turned to the ball behind them, metres they stay away)
+            self.rim_k = k if self.rim_k is None else self.rim_k
+            if abs(P - B) < 4.6 and d not in ('X1', 'X2') and k >= self.rim_k + round(late / DT):
+                return B + unit(P - B) * gap, 0j, V_SPRINT, 4.2, 'help', 0.08
+            return (P if late and d not in ('X1', 'X2') else T), 0j, V_RUN, 4.2, 'zone', 0.25
+        if d == cov.get('out') and self.free_k is not None and k >= self.free_k + self.rk[d]:
+            gap, w = cov.get('closeout', {}).get(d, 1.25), cov.get('straight', 0.6)
+            if self.from_ is None:
+                self.from_ = P                                        # he runs straight at the ball from where he stood
+            T = B + unit(unit(HOOP - B) * (1 - w) + unit(self.from_ - B) * w) * gap
+            if abs(P - T) < 0.35 and 'out.set' not in self.marks:
+                self.marks['out.set'] = self.c.t[k]
+            return T, VB * 0.35, V_SPRINT, cov.get('braking', {}).get('help', 4.2), 'help' if abs(P - B) > 2.4 else 'closeout', 0.06
+        if d in ('X1', 'X2') and cov.get('out') and self.free_k is not None and k >= self.free_k + self.rk[d]:     # another man has the ball: they sink behind him
+            s = -1 if B.real < 0 else 1
+            T = complex(s * 1.55, 5.35) if (d == 'X2') == (s < 0) else complex(-s * 0.55, 6.0)
+        return T, VB * 0.12, V_RUN if d in ('X1', 'X2') else 2.6, 4.2, 'zone', 0.22
+
     def trail(self, d, k, M, VM):
         """hit by a screen he did not see: he was watching the ball, so he looks for his man late and stays behind him"""
         P, far = self.pos[d], self.cov['trail'][d]
@@ -716,6 +780,9 @@ class Defence:
         man = self.man[d]
         M = c.P[man][min(c.n - 1, k)] if man else c.P[c.shooter][k]
         P = self.pos[d]
+        if self.cov.get('scheme') == 'zone212' and abs(P - c.P[c.shooter][k]) > 2.6 and abs(P - HOOP) < 4.2:       # the three inside men make the rebound triangle
+            T = HOOP + unit(P - HOOP) * 1.9 if d != 'X5' else HOOP + complex(0.1 * P.real, 2.3)
+            return (T if abs(T - P) < 1.5 else P + unit(T - P) * 1.5), 0j, 2.8, 4.0, 'boxout', 0.30
         if man == c.shooter or abs(P - c.P[c.shooter][k]) < 1.6:
             return P, 0j, 1.5, 4.0, 'contest', 0.3
         T = M + unit(HOOP - M) * 0.95                                  # find a body, then the rebound
@@ -789,6 +856,8 @@ class Defence:
                                     self.lost_k[d] = k
                             if hit[d] * DT < 0.45:
                                 vcap = min(vcap, 1.7)
+                        if s['id'] in self.contact and c.t[k] < self.contact[s['id']] + self.cov.get('pin', {}).get(d, 0.0):
+                            vcap = min(vcap, 0.45)                    # a big man has him on his chest: he pushes and gets nowhere
                 left = (c.n - 1 - k) * DT
                 if left < 0.55:                                       # every run is over before the clip ends
                     self.stopping[d] = True

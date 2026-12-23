@@ -3,9 +3,10 @@
 import type React from 'react';
 import {GRAPHICS} from './graphics';
 import {IDENTITY} from './identity';
+import {REEL} from './reel';
 import type {LayerProps} from './titles';
 import {TITLES} from './titles';
 
 export type {LayerProps} from './titles';
-export const LAYERS: Record<string, React.FC<LayerProps>> = {...TITLES, ...GRAPHICS, ...IDENTITY};
+export const LAYERS: Record<string, React.FC<LayerProps>> = {...TITLES, ...GRAPHICS, ...IDENTITY, ...REEL};
 export const registerLayer = (name: string, f: React.FC<LayerProps>) => { LAYERS[name] = f; };
