@@ -110,7 +110,8 @@ class Tactical(unittest.TestCase):
                 for k in range(12):
                     c = it['clip'][0] + 0.12 + (it['clip'][1] - it['clip'][0] - 0.2) * k / 11
                     r, t = self.rig(take, c), T.play_at(take['time'], c)
-                    x0, y0, x1, y1 = T.word(r, a['at'], a['size'])
+                    # the painter puts the figure on its rule since V2.1 (vfx/lines.ts figureAt), the generator no longer names a place
+                    x0, y0, x1, y1 = T.word(r, a.get('at') or T.figure_at(r, s.at(a['d'], t), s.at(a['o'], t), a.get('size', 0.5)), a.get('size', 0.5))
                     self.assertTrue(x0 > 0.03 and x1 < 0.92 and y1 < 0.76, (p, a, c, x0, x1, y1))
                     for i in s.J:
                         p0, q0, p1, q1 = T.bounds(r, s.body(i, t))

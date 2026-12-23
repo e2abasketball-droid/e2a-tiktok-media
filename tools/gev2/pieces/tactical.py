@@ -202,6 +202,32 @@ def word(r, m, size, unit='m'):
     return bounds(r, [[*(m + right * size * FIGURE[unit] / 2 * a + dn * size * 0.55 * z), 0] for a in (-1, 1) for z in (-1, 1)])
 
 
+#: radius of the ring under a man (vfx/lines.ts LIMIT.ring)
+RING = 0.62
+
+
+def figure_at(r, a, b, size):
+    """middle on the floor of the figure of a distance a - b under this camera: the rule of the painter (vfx/lines.ts figureAt with the slide of `rule` in painters.ts), so that a test
+    can say whether somebody stands before a number"""
+    dn, rt = edges(r)
+    a, b = np.array(a, float), np.array(b, float)
+    L = max(1e-6, float(np.linalg.norm(b - a)))
+    u = (b - a) / L
+    n = np.array([-u[1], u[0]])
+    side = -1 if (u @ rt) * (u @ dn) > 0 else 1
+    way_out = dn * 0.8 + rt * 0.6 * side
+    sg = 1 if n @ way_out >= 0 else -1
+    near = min(1.0, max(0.0, (2.5 - L) / 0.6))
+    near = near * near * (3 - 2 * near)
+    a, b = a + n * near * 0.8 * sg, b + n * near * 0.8 * sg
+    hw, hh, on = size * 1.06, size * 0.5, lambda v, w: abs(float(v @ w))
+    gap = min(hw / max(1e-6, on(u, rt)), hh / max(1e-6, on(u, dn))) + 0.14
+    if L / 2 - RING - gap > 0.45:
+        k = min(L - RING - gap, max(L / 2, (hw + 0.42) / max(1e-3, on(u, rt))))
+        return a + u * (L - k if u @ dn > 0 else k)
+    return (a + b) / 2 + n * (hw * on(n, rt) + hh * on(n, dn) + 0.3) * sg
+
+
 def play_at(time, c):
     return float(np.interp(c, [k[0] for k in time], [k[1] for k in time]))
 
@@ -353,7 +379,21 @@ class Piece:
     def number(self, floor, cam, time, d, o, clip, size, at=None, soft=0.1, **args):
         """metres between two players, live: the bars and the ring move, the figure stands still; soft = 0: it takes over what is there from one frame to the next"""
         # V2.1: the figure belongs to its rule (vfx/lines.ts); the painter finds its place on the rule or beside it
+        # and the number comes when nobody stands before it (at most 0.6 s later)
+        clip = [clip[0] + next((k * 0.05 for k in range(12) if self.free(cam, time, d, o, clip[0] + 0.12 + k * 0.05, args.get('size', 0.5))), 0.6), clip[1]]
         floor.append({'painter': 'chase', 'args': {'d': d, 'o': o, **args}, 'clip': [round(q, 4) for q in clip], 'in': soft, 'out': 0.1})
+
+    def free(self, cam, time, d, o, c, size, most=0.18, ahead=0.4):
+        """no body covers more than this share of the figure of the distance d - o, now and in the next moments"""
+        s = self.s
+        for q in np.arange(c, c + ahead, 0.05):
+            r, t = cam[min(len(cam) - 1, int(round(q * FPS)))]['rig'], play_at(time, q)
+            x0, y0, x1, y1 = word(r, figure_at(r, s.at(d, t), s.at(o, t), size), size)
+            for i in s.J:
+                p0, q0, p1, q1 = bounds(r, s.body(i, t))
+                if max(0, min(x1, p1) - max(x0, p0)) * max(0, min(y1, q1) - max(y0, q0)) > most * (x1 - x0) * (y1 - y0):
+                    return False
+        return True
 
     def graphics(self, cam, time, go):
         s, b, T = self.s, self.b, self.T
