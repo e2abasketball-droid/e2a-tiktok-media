@@ -1,0 +1,9 @@
+{
+  "reel": {"format": "reel", "for": "Instagram Reels", "crf": 17, "maxrate": "16M", "bufsize": "32M", "x264": "slow", "audio": "192k", "lufs": -14, "tp": -1, "frames": "jpeg"},
+  "tiktok": {"format": "reel", "for": "TikTok", "crf": 18, "maxrate": "12M", "bufsize": "24M", "x264": "slow", "audio": "192k", "lufs": -14, "tp": -1, "frames": "jpeg"},
+  "shorts": {"format": "reel", "for": "YouTube Shorts", "crf": 16, "maxrate": "20M", "bufsize": "40M", "x264": "slow", "audio": "256k", "lufs": -14, "tp": -1, "frames": "jpeg"},
+  "learn": {"format": "learn", "for": "course platform and YouTube, 16:9", "crf": 17, "maxrate": "18M", "bufsize": "36M", "x264": "slow", "audio": "256k", "lufs": -14, "tp": -1, "frames": "jpeg"},
+  "square": {"format": "square", "for": "Instagram feed, 4:5", "crf": 17, "maxrate": "14M", "bufsize": "28M", "x264": "slow", "audio": "192k", "lufs": -14, "tp": -1, "frames": "jpeg"},
+  "draft": {"format": null, "for": "checks on this machine", "crf": 21, "maxrate": "8M", "bufsize": "16M", "x264": "veryfast", "audio": "160k", "lufs": -14, "tp": -1, "frames": "jpeg", "tier": "DEVELOPMENT", "scale": 0.5},
+  "master": {"format": null, "for": "archive master (.mov): ProRes 422 HQ from PNG frames, 24-bit audio", "prores": 3, "audio": "pcm", "lufs": -14, "tp": -1, "frames": "png"}
+}

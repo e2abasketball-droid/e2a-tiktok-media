@@ -2,6 +2,8 @@
 //   scripts/gev2-bundle.sh /tmp/gev2/bundle/v2 ; node scripts/gev2-stills.mjs jobs.json
 import React from 'react';
 import {Composition, registerRoot, Sequence} from 'remotion';
+import type {EditSpec} from './edit/Edit';
+import {Gev2Edit, sizeOf, timelineOf} from './edit/Edit';
 import {Gev2Scene} from './Gev2Scene';
 import type {Gev2Spec} from './World';
 
@@ -27,6 +29,8 @@ const Root: React.FC = () => (
       calculateMetadata={({props}) => { const s = (props as unknown as P).spec; return {fps: s.fps ?? 30, width: s.width ?? 1080, height: s.height ?? 1920, durationInFrames: Math.max(1, Math.round((s.duration ?? 5) * (s.fps ?? 30)))}; }} />
     <Composition id="Gev2Clip" component={Clip as React.FC<any>} width={1080} height={1920} fps={30} durationInFrames={150} defaultProps={{shots: [D]}}
       calculateMetadata={({props}) => { const c = props as unknown as C, f = c.fps ?? 30; return {fps: f, width: c.width ?? 1080, height: c.height ?? 1920, durationInFrames: Math.max(1, c.shots.reduce((n, s) => n + Math.round((s.duration ?? 5) * f), 0))}; }} />
+    <Composition id="Gev2Edit" component={Gev2Edit as React.FC<any>} width={1080} height={1920} fps={30} durationInFrames={150} defaultProps={{shots: [D]}}
+      calculateMetadata={({props}) => { const c = props as unknown as EditSpec; return {fps: c.fps ?? 30, ...sizeOf(c), durationInFrames: Math.max(1, timelineOf(c).total)}; }} />
   </>
 );
 registerRoot(Root);
