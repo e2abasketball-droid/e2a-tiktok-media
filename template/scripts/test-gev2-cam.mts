@@ -231,7 +231,8 @@ test('continuity: time runs back only with a sign the viewer sees', () => {
   assert.deepEqual(lies([A, cut(S0, wide, {time: [[0, 0.8], [2, 2.8]], cam: {role: 'action', essential: [], allow: ['replay']}})]), [], 'marked by hand');
   assert.deepEqual(lies([{...A, spec: {...A.spec, style: 'a'}}, {...back, spec: {...back.spec, style: 'b'}}]), [], 'two looks of one moment are a comparison');
   const one = (id: string, t: number) => { const p = S0.body(id, t).hips; return still(orbit([p[0], p[1], 1.5], 2.2, 80, 0, 24)); };
-  assert.ok(!lies([cut(S0, one('O3', 2)), cut(S0, one('X5', 1), {time: [[0, 0.8], [0.2, 1]], duration: 0.2})]).includes('time-back'), 'nothing is seen twice');
+  assert.ok(!lies([cut(S0, one('O3', 2)), cut(S0, one('X5', 1.5), {time: [[0, 1.5], [0.2, 1.7]], duration: 0.2})]).includes('time-back'), 'half a second back and nothing is seen twice');
+  assert.ok(lies([cut(S0, one('O3', 2)), cut(S0, one('X5', 0.5), {time: [[0, 0.5], [0.2, 0.7]], duration: 0.2})]).includes('time-back'), 'more than a second back is always told');
 });
 test('continuity: the attack keeps its direction on the screen', () => {
   const left = cut(S0, still(orbit([-0.5, 5, 1.2], 15, 64, 78, 44))), right = cut(S0, still(orbit([-0.5, 5, 1.2], 15, 64, -78, 44)), {time: [[0, 2], [2, 4]]}), same = cut(S0, still(orbit([-0.5, 5, 1.2], 15, 64, 50, 44)), {time: [[0, 2], [2, 4]]});

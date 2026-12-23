@@ -129,7 +129,7 @@ verdicts of the V2 pieces did not change.
 
 | code | finds | limit | exception |
 |---|---|---|---|
-| `time-back` | time runs back at a cut without a sign (transition, or REPLAY / AGAIN / REWIND on the screen) and something is seen twice | 0.2 s | `allow: ["replay"]` |
+| `time-back` | time runs back at a cut without a sign (transition, or REPLAY / AGAIN / REWIND on the screen) and something is seen twice (from 1 s on: always) | 0.2 s | `allow: ["replay"]` |
 | `direction`, `basket-side` | the attack changes its direction, the basket jumps to the other side | 45 degrees | `line` |
 | `stacked` | three bodies in one column, two of them from the lesson | 30 % of the shot | |
 | `basket-hidden` | ring and net behind bodies, the frame of the board or outside while the ball goes in | 40 % | |
@@ -141,7 +141,7 @@ verdicts of the V2 pieces did not change.
 | `whip` | turn without motion blur | 35 degrees/s | `whip`, `--blur` |
 | `stranger` | nobody from the two shots before and no ball in the first picture | | |
 
-On the six V2 films (26 findings): the two with an audit had 14, of which 13 are defects of that audit and one is new; the eleven styles had none. The showcase has 4 `time-back` that are meant
+On the six V2 films (27 findings): the two with an audit had 14, of which 13 are defects of that audit and one is new; the eleven styles had none. The showcase has 4 `time-back` that are meant
 (five men of a line-up shown one after the other): mark such a row with `replay`. **No finding is not an approval.**
 
 ## Benchmark
