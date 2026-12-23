@@ -1,0 +1,61 @@
+{
+ "_": "Bloqueo directo central contra dos al balón (blitz): el pívot para en el tiro libre, cuatro contra tres, triple en la esquina de quien ayuda.",
+ "name": "Dos al balón: cuatro contra tres",
+ "id": "gev2-jugada-blitz-a",
+ "idea": "pick-and-roll",
+ "teaches": "Dos al balón: cuatro contra tres. Busca al que sale a ayudar.",
+ "mistakes": ["Pasar tarde, cuando los dos ya tapan el balón", "El pívot sigue hasta el aro y pierde el sitio para ver a la ayuda", "El pívot bota al recibir en vez de parar y mirar a la esquina"],
+ "seconds": 7.8,
+ "possession": {"ball": "O1", "shotClock": 14, "hands": {"O1": "R"}},
+ "players": {
+  "O1": {"at": [0.7, 9.5], "role": "Ball handler"},
+  "O2": {"at": [-6.3, 5.4], "role": "Ball-side wing"},
+  "O3": {"at": [-7.0, 1.3], "role": "Ball-side corner"},
+  "O4": {"at": [7.0, 1.2], "role": "Weak-side corner, shoots"},
+  "O5": {"at": [-0.7, 5.8], "role": "Screener, short roll"},
+  "X1": {"guards": "O1", "role": "On the ball"},
+  "X2": {"guards": "O2"},
+  "X3": {"guards": "O3"},
+  "X4": {"guards": "O4", "role": "Low man, helps from the corner"},
+  "X5": {"guards": "O5", "at": [-1.4, 6.7], "role": "Blitz big"}
+ },
+ "defence": {"ball_screen": "blitz", "on_ball": "over", "help": "X4", "braking": {"help": 5.6, "closeout": 4.6}, "closeout": {"X4": 2.1}, "hug": {"X3": 1.0, "X2": 0.9, "X4": 0.75}, "shade": {"X1": -0.4}},
+ "actions": [
+  {"id": "setup", "who": "O1", "do": "dribble", "path": [[1.2, 9.2]], "pace": 2.6},
+  {"id": "pnr", "who": "O5", "do": "screen", "on": "X1", "for": "O1", "near": [-0.3, 8.1], "via": [[0.6, 7.0]], "leave": "use.shoulder+0.7", "toward": [-3.0, 9.0], "exit": "roll"},
+  {"id": "use", "who": "O1", "do": "use", "screen": "pnr", "path": [[-1.5, 9.4]], "pace": 4.1, "clear": 0.85},
+  {"id": "roll", "who": "O5", "do": "roll", "path": [[1.4, 6.7], [1.5, 5.9], [0.5, 5.7]], "pace": 3.0},
+  {"id": "lift2", "who": "O2", "do": "lift", "path": [[-5.9, 6.9]], "pace": 3.0},
+  {"id": "lift3", "who": "O3", "do": "lift", "path": [[-7.0, 2.6]], "pace": 2.4},
+  {"id": "drift", "who": "O4", "do": "lift", "path": [[7.05, 2.5]], "pace": 2.4, "guess": 3.6},
+  {"id": "pocket", "do": "pass", "from": "O1", "to": "O5", "style": "overhead", "arc": 2.9, "speed": 6.3},
+  {"id": "relo", "who": "O1", "do": "relocate", "path": [[0.4, 9.7]], "pace": 2.6},
+  {"id": "space2", "who": "O2", "do": "space", "path": [[-6.5, 5.7]], "pace": 2.8},
+  {"id": "kick", "do": "pass", "from": "O5", "to": "O4", "style": "overhead", "arc": 3.0, "speed": 12.0, "guess": 4.6},
+  {"id": "shot", "who": "O4", "do": "shoot", "flight": 1.15}
+ ],
+ "timing": {"start": {"setup": 0.2, "pnr": 0.0, "use": "pnr.set+0.22", "roll": "use.shoulder+0.7", "lift2": "use.start+0.3", "lift3": "use.shoulder", "drift": "tag+0.15", "pocket": "use.end+0.3", "kick": "max(pocket.catch+0.55, tag+1.1)", "shot": "kick.catch+0.55", "relo": "pocket.release+0.35", "space2": "pocket.catch+0.1"}},
+ "moments": {"SCREEN": "pnr.set", "BLITZ": "pocket.release", "SHORT ROLL": "pocket.catch", "HELP": "tag", "KICK": "kick.release", "SHOT": "shot.release"},
+ "checks": [
+  {"screen": "O5", "says": "el bloqueo es legal y toca al defensor"},
+  {"near": ["X1", "O1"], "at": "pocket.release", "max": 1.3, "says": "X1 llega al balón"},
+  {"near": ["X5", "O1"], "at": "pocket.release", "max": 1.2, "says": "X5 también llega: dos al balón"},
+  {"who": "X4", "does": "tags", "says": "ayuda el defensor de la esquina"},
+  {"order": ["pocket.release", "pocket.catch", "roll.end", "kick.release", "kick.catch", "shot.release"], "says": "pase al pívot en marcha, se para, pase a la esquina, tiro"},
+  {"near": ["X4", "O5"], "at": "kick.release", "max": 2.4, "says": "la ayuda ya ha llegado al pívot cuando pasa"},
+  {"moves": ["O2", "O3", "O4"], "from": "use.start", "to": "kick.release", "min": 1.0, "says": "los atacantes sin balón se mueven"},
+  {"open": "O4", "at": "shot.release", "min": 2.0, "says": "el tirador de la esquina está solo"}
+ ],
+ "look": {"style": "tacticalV21", "kits": "e2a-blanco"},
+ "camera": {"profile": "tactical", "seconds": 11},
+ "effects": [{"effect": "doubleTeam", "event": "double_team-9", "t": [2.7, 3.7]}, {"effect": "openShooter", "event": "open_shooter-20", "t": [5.54, 6.34]}],
+ "texts": {
+  "hook": ["Two on", "the ball"],
+  "lines": [
+   {"at": "use.shoulder", "text": "Two jump the ball."},
+   {"at": "pocket.release+0.1", "text": "Short roll: four against three."},
+   {"at": "kick.release-0.1", "text": "Who left to help? Pass there."}
+  ],
+  "closing": "Two on the ball: 4 on 3. Find the helper."
+ }
+}
