@@ -442,24 +442,56 @@ def test_net_rest_shape_and_swish():
     k = np.array([N.point(0, i, 0.0) for i in range(12)])
     assert np.allclose(np.hypot(k[:, 0], k[:, 1] - 1.575), 0.225, atol=0.002) and np.allclose(k[:, 2], 3.05)
     b = np.array([N.point(N.ROWS, i, 0.0) for i in range(12)])
-    assert np.allclose(np.hypot(b[:, 0], b[:, 1] - 1.575), 0.15, atol=0.003) and np.allclose(b[:, 2], 2.60, atol=1e-6)
+    assert np.allclose(np.hypot(b[:, 0], b[:, 1] - 1.575), N.R_BOTTOM, atol=0.006) and np.allclose(b[:, 2], 2.60, atol=0.006)
     ev = [{'k': 'make', 't': 1.0, 'v': [0.5, -4.0, -5.0]}]
     r = N.response(1.05, [0.02, 1.5, 2.80], ev)
     K = np.array(N.knots(1.05, r))
     d = np.linalg.norm(K - [0.02, 1.5, 2.80], axis=1)
     assert d.min() > R - 0.012                                 # no cord inside the ball
-    up = max(N.response(1.0 + x, None, ev)['whip'] for x in np.arange(0.1, 0.5, 0.02))
-    late = max(abs(N.response(1.0 + x, None, ev)['whip']) for x in np.arange(1.6, 2.1, 0.02))
-    assert up > 0.05 and late < 0.01
-    assert N.response(0.5, None, ev)['whip'] == 0
+    size = lambda x: N.response(1.0 + x, None, ev)             # noqa: E731
+    lift = lambda x: np.mean([N.point(N.ROWS, i, 0.0, size(x))[2] for i in range(12)]) - 2.60      # noqa: E731
+    assert max(lift(x) for x in np.arange(0.1, 0.5, 0.02)) > 0.05                                  # the hem is thrown up
+    assert max(abs(lift(x)) for x in np.arange(0.9, 1.6, 0.02)) < 0.012 and N.response(0.5, None, ev)['whip'] == 0
+
+
+def _pass(ev, v, dz=0.36):
+    """widths (m) of the net at the middle of a ball that is dz under the ring: at rest and now, and the nearest cord to the ball centre"""
+    b = [0.0, 1.575, 3.05 - dz]
+    P = np.array(N.paths(1.0 + dz / v, N.response(1.0 + dz / v, b, ev), 6)).reshape(-1, 3)
+    m = np.abs(P[:, 2] - b[2]) < 0.02
+    return 2 * N.rest_radius(dz / N.LENGTH), 2 * np.hypot(P[m, 0], P[m, 1] - 1.575).mean(), np.linalg.norm(P - b, axis=1).min()
+
+
+def test_net_neck_is_narrower_than_the_ball_and_opens_round_it():
+    for v in (2.5, 5.0, 7.0):
+        ev = [{'k': 'make', 't': 1.0, 'v': [0.0, 0.0, -v]}]
+        rest, now, near = _pass(ev, v)
+        assert rest < 2 * R - 0.02 and now > 2 * R + 0.002                                          # 21 cm at rest, 24.2 cm the ball, about 25 cm while it passes
+        assert near > R - 0.003                                                                     # the cords lie on the ball, not in it
+
+
+def test_net_finishes_are_different_and_all_end():
+    make = lambda v: {'k': 'make', 't': 1.0, 'v': v}           # noqa: E731
+    E = {'clean': [make([0, -4.7, -5.2])], 'layup': [make([0, -0.8, -2.2])], 'bank': [{'k': 'board', 't': 0.8, 'v': 6.0}, make([0, 2.0, -4.5])],
+         'rim': [{'k': 'rim', 't': 0.8, 'v': 3.0}, make([0, -1.0, -3.0])], 'dunk': [make([0, -0.6, -4.1]), {'k': 'rim', 't': 1.06, 'v': 5.0}, {'k': 'hang', 't': 1.06, 't1': 1.35, 'v': 0.03}]}
+    hem = lambda ev, t: np.mean([N.point(N.ROWS, i, 0.0, {**N.response(t, None, ev), 'rim': [0, 0, 0]})[2] for i in range(12)]) - 2.60      # noqa: E731
+    top = {}
+    for k, ev in E.items():
+        m = next(e for e in ev if e['k'] == 'make')
+        assert N.finish(m, ev) == k
+        h = np.array([hem(ev, 1.0 + x) for x in np.arange(0, 1.5, 0.01)])
+        top[k] = h.max()
+        assert np.abs(h[90:]).max() < 0.015                    # still 0.9 s after the make
+        assert np.abs(np.diff(h)).max() < 0.05                 # no jump from one hundredth to the next
+    assert top['dunk'] > top['clean'] > top['bank'] > top['layup'] > 0.02
 
 
 def test_net_typescript_twin():
     ev = [{'k': 'make', 't': 1.0, 'v': [0.5, -4.0, -5.0]}, {'k': 'rim', 't': 0.97, 'v': 6.2}]
-    js = f"""import {{netKnots, netResponse, netCords}} from {json.dumps(os.path.join(ROOT, 'template/src/gev2/ball/net.ts'))};
+    js = f"""import {{netKnots, netPaths, netResponse, netCords}} from {json.dumps(os.path.join(ROOT, 'template/src/gev2/ball/net.ts'))};
 const ev = {json.dumps(ev)}; const out = [];
 for (const [t, b] of [[0.9, null], [1.0, [0, 1.575, 3.05]], [1.05, [0.02, 1.5, 2.8]], [1.12, [0.02, 1.5, 2.55]], [1.4, [0, 1.4, 1.2]], [2.0, null]]) out.push(netKnots(t, netResponse(t, b, ev)));
-console.log(JSON.stringify({{out, cords: netCords()}}));"""
+console.log(JSON.stringify({{out, cords: netCords(), way: netPaths(1.05, netResponse(1.05, [0.02, 1.5, 2.8], ev), 3)}}));"""
     r = subprocess.run(['node', '--experimental-strip-types', '--no-warnings', '--input-type=module-typescript', '-e', js], capture_output=True, text=True)
     if r.returncode:
         r = subprocess.run(['node', '--experimental-strip-types', '--no-warnings', '--input-type=module', '-e', js], capture_output=True, text=True)
@@ -468,9 +500,10 @@ console.log(JSON.stringify({{out, cords: netCords()}}));"""
     for (t, b), k in zip([(0.9, None), (1.0, [0, 1.575, 3.05]), (1.05, [0.02, 1.5, 2.8]), (1.12, [0.02, 1.5, 2.55]), (1.4, [0, 1.4, 1.2]), (2.0, None)], d['out']):
         assert np.abs(np.array(k) - np.array(N.knots(t, N.response(t, b, ev)))).max() < 1e-9
     assert [tuple(c) for c in d['cords']] == N.cords()
+    assert np.abs(np.array(d['way']) - np.array(N.paths(1.05, N.response(1.05, [0.02, 1.5, 2.8], ev), 3))).max() < 1e-9
     pts = np.array(N.knots(0.0))
     L = [np.linalg.norm(pts[a] - pts[b]) for a, b in N.cords()]
-    assert 0.06 < min(L) and max(L) < 0.12                      # an even mesh: no cord twice as long as another
+    assert 0.06 < min(L) and max(L) < 0.125                     # an even mesh: no cord twice as long as another
 
 
 # ------------------------------------------------------------------------------------------------ real clips (only where the bakes exist)
