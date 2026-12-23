@@ -4,8 +4,8 @@
 /** white of the subtitles standard; red exists only for a defensive error */
 export const INK = {navy: '#0B1C3D', night: '#050D1F', gold: '#C9A24D', goldLight: '#EBCB83', goldDeep: '#A9842F', white: '#FAFAF7', red: '#E5383B'};
 
-/** cap heights that still read on a phone 360 px wide: nothing under 32 px (10.7 px there) */
-export const TYPE = {hook: 176, word: 236, number: 268, card: 300, chapter: 74, value: 92, callout: 56, sub: 50, label: 36, small: 32, track: 0.16};
+/** cap heights that still read on a phone 360 px wide: nothing under 34 px (11.3 px there) */
+export const TYPE = {hook: 176, word: 236, number: 268, card: 300, chapter: 74, value: 92, callout: 56, sub: 50, label: 37, small: 34, track: 0.16};
 export const LINE = {hair: 3, bold: 5};
 export const GRID = {margin: 72, col: 78, gap: 12, base: 8};
 

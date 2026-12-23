@@ -71,8 +71,8 @@ const Player: React.FC<LayerProps> = ({a, c}) => {
   );
 };
 /** a figure tied to a player: value, unit, small line, leader */
-const Tied: React.FC<{c: LayerCtx; id: string; value: string; unit: string; label: string; dx: number; dy: number; bar?: number; children?: React.ReactNode}> = ({c, id, value, unit, label, dx, dy, bar, children}) => {
-  const S = TYPE.value * c.u, w = Math.max(value.length * S * 0.46 + unit.length * S * 0.24 + 20 * c.u, label.length * TYPE.small * c.u * 0.62), h = S * 1.75, p = c.shot.px(c.shot.at(id, 1.3)), f = floatAt(c, id, 1.3, dx, dy, w, h), right = f.x > p.x, out = leave(c);
+const Tied: React.FC<{c: LayerCtx; id: string; value: string; unit: string; label: string; dx?: number; dy?: number; bar?: number; children?: React.ReactNode}> = ({c, id, value, unit, label, dx, dy, bar, children}) => {
+  const S = TYPE.value * c.u, w = Math.max(value.length * S * 0.46 + unit.length * S * 0.24 + 20 * c.u, label.length * TYPE.small * c.u * 0.62), h = S * 1.75, p = c.shot.px(c.shot.at(id, 2.0)), f = floatAt(c, id, 2.0, dx, dy, w, h), right = f.x + w / 2 > p.x, out = leave(c);
   if (!p.visible) return null;
   return (
     <>
@@ -88,12 +88,12 @@ const Tied: React.FC<{c: LayerCtx; id: string; value: string; unit: string; labe
 /** SPEED {id, max?: km/h of the full bar, peak?: true shows the highest value of the shot so far} : live, from the baked motion */
 const Speed: React.FC<LayerProps> = ({a, c}) => {
   const id = a.id ?? 'O1', s = c.shot, v = a.peak ? peakOf(s.anim, id, Math.max(0, a.from ?? 0), s.pt).v : speedOf(s.anim, id, s.pt);
-  return <Tied c={c} id={id} value={v.toFixed(1)} unit="KM/H" label={(a.label ?? (a.peak ? 'TOP SPEED' : 'SPEED')).toUpperCase()} dx={a.dx ?? 0.13} dy={a.dy ?? -0.08} bar={v / (a.max ?? 28)} />;
+  return <Tied c={c} id={id} value={v.toFixed(1)} unit="KM/H" label={(a.label ?? (a.peak ? 'TOP SPEED' : 'SPEED')).toUpperCase()} dx={a.dx} dy={a.dy} bar={v / (a.max ?? 28)} />;
 };
 /** DISTANCE {id, from?: play second} : metres covered since then, from the baked motion */
 const Distance: React.FC<LayerProps> = ({a, c}) => {
   const id = a.id ?? 'O1', s = c.shot, v = distanceOf(s.anim, id, a.from ?? 0, Math.min(s.pt, a.to ?? 1e9));
-  return <Tied c={c} id={id} value={v.toFixed(1)} unit="M" label={(a.label ?? 'COVERED').toUpperCase()} dx={a.dx ?? 0.13} dy={a.dy ?? -0.08} />;
+  return <Tied c={c} id={id} value={v.toFixed(1)} unit="M" label={(a.label ?? 'COVERED').toUpperCase()} dx={a.dx} dy={a.dy} />;
 };
 /** POSSESSION {max?} : the chain of the ball, one dot per spell with its seconds, from the ball track of the baked file */
 const Possession: React.FC<LayerProps> = ({a, c}) => {
@@ -159,6 +159,7 @@ const Options: React.FC<LayerProps> = ({a, c}) => {
             );
           })}
         </div>
+        {a.note === false ? null : <Rise k={go(c.since, 0.5, DUR.in)} out={out} size={TYPE.small * c.u} font={BODY} weight={500} track={0} style={{marginTop: 6 * c.u}}>{a.note ?? 'How open it is, from 0 to 1'}</Rise>}
       </div>
     </>
   );
@@ -187,12 +188,12 @@ const Stats: React.FC<LayerProps> = ({a, c}) => {
 };
 /** REPLAY {label?, y?} : says that we see it again, and at which speed (read from the time map of the shot, not typed) */
 const Replay: React.FC<LayerProps> = ({a, c}) => {
-  const v = c.shot.speed(), txt = Math.abs(v - 1) < 0.04 ? '' : `×${v.toFixed(v < 1 ? 2 : 1).replace(/0$/, '')}`, R = 24 * c.u, k = go(c.since, 0, 0.4), out = leave(c), y = a.y !== undefined ? a.y * c.H : c.safe.y0 + 8 * c.u, P = 2 * Math.PI * R, th = c.since * 2.4;
+  const v = c.shot.speed(), txt = Math.abs(v - 1) < 0.04 ? '' : v.toFixed(v < 1 ? 2 : 1).replace(/0$/, ''), R = 24 * c.u, k = go(c.since, 0, 0.4), out = leave(c), y = a.y !== undefined ? a.y * c.H : c.safe.y0 + 8 * c.u, P = 2 * Math.PI * R, th = c.since * 2.4;
   return (
     <div style={abs(c.safe.x0, y, {display: 'flex', alignItems: 'center', gap: 20 * c.u, opacity: 1 - out})}>
       <svg width={2 * R + 8 * c.u} height={2 * R + 8 * c.u} style={{overflow: 'visible', filter: 'drop-shadow(0 2px 6px rgba(3,8,20,.7))'}}><g transform={`translate(${R + 4 * c.u} ${R + 4 * c.u}) rotate(${(-th * 180) / Math.PI})`}><circle r={R} fill="none" stroke={INK.goldLight} strokeWidth={4.5 * c.u} strokeDasharray={`${P * 0.78 * k} ${P}`} strokeLinecap="round" /><path d={`M ${R - 11 * c.u} ${-1 * c.u} L ${R} ${-14 * c.u} L ${R + 11 * c.u} ${-1 * c.u} Z`} fill={INK.goldLight} opacity={k} /></g></svg>
       <Rise k={k} size={TYPE.callout * c.u}>{(a.label ?? 'REPLAY').toUpperCase()}</Rise>
-      {txt ? <Rise k={go(c.since, 0.12, 0.4)} size={TYPE.callout * c.u} color={INK.goldLight}>{txt}</Rise> : null}
+      {txt ? <Rise k={go(c.since, 0.12, 0.4)} size={TYPE.callout * c.u} color={INK.goldLight}><span style={{fontFamily: BODY, fontWeight: 700, fontSize: '.8em', marginRight: '.06em'}}>×</span>{txt}</Rise> : null}
     </div>
   );
 };

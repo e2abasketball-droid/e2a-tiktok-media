@@ -56,8 +56,8 @@ test('World Type letters: under the floor before, standing, under the floor afte
   for (let i = 0; i < n; i++) { assert.equal(riseOf(0.4, i, n, a), 0); assert.ok(riseOf(1.9, i, n, a) > 0.995); assert.ok(riseOf(3.05, i, n, a) < 0.01, `${riseOf(3.05, i, n, a)}`); }
   assert.ok(riseOf(0.7, 0, n, a) > riseOf(0.7, 4, n, a));
 });
-test('sizes: nothing below 32 px, the reel frame keeps the margins of all three apps free', () => {
-  for (const [k, v] of Object.entries(TYPE)) if (k !== 'track') assert.ok(v >= 32, k);
+test('sizes: nothing below 34 px, the reel frame keeps the margins of all three apps free', () => {
+  for (const [k, v] of Object.entries(TYPE)) if (k !== 'track') assert.ok(v >= 34, k);
   const f = FORMATS.reel;
   for (const p of Object.values(PLATFORMS)) { assert.ok(f.safe.top * f.h >= p.top); assert.ok(f.safe.bottom * f.h >= p.bottom); assert.ok(f.safe.rightLow * f.w >= p.right); }
 });

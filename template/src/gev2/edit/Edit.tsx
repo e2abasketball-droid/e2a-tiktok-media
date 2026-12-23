@@ -17,7 +17,7 @@ import {Compositor} from './compositor';
 import type {EditShot, LayerCtx, ShotData} from './ctx';
 import {makeShot, safeRect} from './ctx';
 import type {FormatName} from './design';
-import {DUR, FORMATS, go} from './design';
+import {DUR, FORMATS, go, INK} from './design';
 import {fitShot} from './fit';
 import {LAYERS} from './layers';
 import type {Cut, Timeline, Trans} from './timeline';
@@ -26,14 +26,17 @@ import type {Side} from './transitions';
 import {FRAMES, TRANSITIONS} from './transitions';
 import './worldType';
 
-export type EditLayer = {type: string; t0?: number; t1?: number; args?: any};
+export type EditLayer = {type: string; t0?: number; t1?: number; /** index of the shot it talks about; default: the shot that is seen */ shot?: number; args?: any};
 export type EditAudio = {src: string; from?: number; gainDb?: number; fadeIn?: number; fadeOut?: number};
 export type EditSpec = {format?: FormatName; fps?: number; /** tier of all shots that do not name one */ tier?: EditShot['tier']; shots: EditShot[]; cuts?: Cut[]; layers?: EditLayer[]; audio?: EditAudio | EditAudio[];
+  /** size factor of the whole piece, layout unchanged: 0.5 = quick check at 540 x 960, about three times faster than full size */ px?: number;
   /** draw the safe area (check only) */ guides?: boolean};
 
 const url = (s: string) => (/^(https?:|data:)/.test(s) ? s : staticFile(s));
 const json = <T,>(v: T | string | undefined): Promise<T | undefined> => (typeof v === 'string' ? fetch(url(v)).then((r) => { if (!r.ok) throw new Error(`gev2 edit: ${v} -> HTTP ${r.status}`); return r.json() as Promise<T>; }) : Promise.resolve(v));
 
+/** pixels of the piece */
+export const sizeOf = (e: EditSpec) => { const f = FORMATS[e.format ?? 'reel'], k = e.px ?? 1; return {width: Math.round((f.w * k) / 2) * 2, height: Math.round((f.h * k) / 2) * 2}; };
 export const timelineOf = (e: EditSpec): Timeline => layout(e.shots, e.cuts, e.fps ?? 30, FRAMES);
 /** shots as they are rendered: common tier and fps, speed ramps of the cuts written into the time maps */
 export const shotsOf = (e: EditSpec): EditShot[] => {
@@ -120,6 +123,19 @@ const Mixer: React.FC<{bus: Bus; tl: Timeline; data: ShotData[]; tr?: Trans}> = 
   return <div ref={host} style={{position: 'absolute', inset: 0, visibility: tr ? 'visible' : 'hidden'}} />;
 };
 
+/** still: 'navy' = the ground of the brand as a picture (under a closing card nothing is rendered in 3D) */
+const Ground: React.FC<{onFrame: (pic: HTMLCanvasElement, frame: number) => void}> = ({onFrame}) => {
+  const frame = useCurrentFrame(), {width: W, height: H} = useVideoConfig(), ref = React.useRef<HTMLCanvasElement>(null);
+  React.useEffect(() => {
+    const g = ref.current?.getContext('2d');
+    if (!g) return;
+    const r = g.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, H * 0.7);
+    r.addColorStop(0, '#15305F'); r.addColorStop(0.46, INK.navy); r.addColorStop(1, INK.night);
+    g.fillStyle = r; g.fillRect(0, 0, W, H);
+    onFrame(ref.current!, frame);
+  }, [frame, W, H, onFrame]);
+  return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />;
+};
 /** a finished picture instead of the 3D render: design work, covers, tests */
 const Still: React.FC<{src: string; onFrame: (pic: HTMLImageElement, frame: number) => void}> = ({src, onFrame}) => {
   const frame = useCurrentFrame(), ref = React.useRef<HTMLImageElement>(null), [ready, setReady] = React.useState(false);
@@ -132,7 +148,7 @@ const Layer: React.FC<{l: EditLayer; tl: Timeline; data: ShotData[]; safe: Layer
   if (t < t0 - 1e-6 || t >= t1 - 1e-6) return null;
   const C = LAYERS[l.type];
   if (!C) throw new Error(`gev2 edit: unknown layer "${l.type}" (known: ${Object.keys(LAYERS).join(', ')})`);
-  const i = l.args?.shot ?? shotAt(tl, frame), clip = (frame - tl.slots[i].from) / fps;
+  const i = l.shot ?? shotAt(tl, frame), clip = (frame - tl.slots[i].from) / fps;
   const c: LayerCtx = {t, since: t - t0, left: t1 - t, dur: t1 - t0, k: l.t1 === undefined ? 1 : 1 - go(t, t1 - DUR.out, DUR.out - 1 / fps, 'in'), W, H, u: Math.min(W, H) / 1080, safe, shot: makeShot(data[i], i, clip, W, H), fps};
   return <C a={l.args ?? {}} c={c} />;
 };
@@ -160,7 +176,7 @@ export const Gev2Edit: React.FC<EditSpec> = (e) => {
     <AbsoluteFill style={{backgroundColor: '#04070F', overflow: 'hidden'}}>
       {tl.slots.map((s) => { const z = tl.trans.find((t) => t.i === s.i && TRANSITIONS[t.type]?.freeze), at = z ? z.from - s.from : 0; return (
         <Sequence key={s.i} from={s.from} durationInFrames={s.n} layout="none">
-          <Freeze frame={at} active={(f) => !!z && f >= at}><AbsoluteFill>{data[s.i].spec.still ? <Still src={data[s.i].spec.still!} onFrame={hand[s.i]} /> : <Gev2Scene spec={data[s.i].spec} onFrame={hand[s.i]} />}</AbsoluteFill></Freeze>
+          <Freeze frame={at} active={(f) => !!z && f >= at}><AbsoluteFill>{data[s.i].spec.still === 'navy' ? <Ground onFrame={hand[s.i]} /> : data[s.i].spec.still ? <Still src={data[s.i].spec.still!} onFrame={hand[s.i]} /> : <Gev2Scene spec={data[s.i].spec} onFrame={hand[s.i]} />}</AbsoluteFill></Freeze>
         </Sequence>
       ); })}
       <Mixer bus={bus} tl={tl} data={data} tr={tr} />

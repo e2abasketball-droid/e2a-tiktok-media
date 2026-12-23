@@ -35,7 +35,7 @@ export const NavyGround: React.FC<{u: number; W: number; H: number; k?: number}>
 /** LOGO {w?, y?, ground?: true = on navy} : 1.8 s, then it stands */
 const Logo: React.FC<LayerProps> = ({a, c}) => {
   const w = (a.w ?? 0.62) * Math.min(c.W, c.H * 0.9), h = w / LOGO_ASPECT;
-  return <div style={{position: 'absolute', inset: 0, opacity: c.k}}>{a.ground ? <NavyGround u={c.u} W={c.W} H={c.H} k={go(c.since, 0, 1.4, 'io')} /> : <div style={{position: 'absolute', inset: 0, background: `radial-gradient(60% 40% at 50% ${(a.y ?? 0.42) * 100}%, rgba(5,13,31,.8), rgba(5,13,31,.35) 60%, rgba(5,13,31,0))`, opacity: go(c.since, 0, 0.5)}} />}
+  return <div style={{position: 'absolute', inset: 0, opacity: c.k}}>{a.ground ? <NavyGround u={c.u} W={c.W} H={c.H} k={go(c.since, 0, 1.4, 'io')} /> : <div style={{position: 'absolute', inset: 0, background: `radial-gradient(74% 46% at 50% ${(a.y ?? 0.42) * 100}%, rgba(5,13,31,.88), rgba(5,13,31,.62) 55%, rgba(5,13,31,.18))`, opacity: go(c.since, 0, 0.5)}} />}
     <LogoReveal s={c.since} w={w} style={{position: 'absolute', left: (c.W - w) / 2, top: (a.y ?? 0.42) * c.H - h / 2}} /></div>;
 };
 /** CLOSING {line?, sub?, motto?} : last card. Navy, logo, gold thread, MORE THAN A GAME */
@@ -71,22 +71,22 @@ const Pulse: React.FC<LayerProps> = ({a, c}) => {
   const q = c.since / DUR.pulse;
   if (q >= 1) return null;
   const p = a.on ? c.shot.px(c.shot.at(a.on, a.z ?? 1.0)) : {x: c.W / 2, y: c.H * 0.45}, e = go(q, 0, 1), v = q < 0.25 ? q / 0.25 : 1 - go(q, 0.25, 0.75, 'io');
-  const ring = (d: number, R: number, w: number) => { const g = clamp((q - d) / (1 - d)), x = go(g, 0, 1); return g <= 0 ? null : <circle cx={p.x} cy={p.y} r={mix(34, R, x) * c.u} fill="none" stroke={INK.goldLight} strokeWidth={mix(w, 1.2, x) * c.u} opacity={(1 - g) ** 0.8} />; };
+  const ring = (d: number, R: number, w: number) => { const g = clamp((q - d) / (1 - d)), x = go(g, 0, 1); return g <= 0 ? null : <circle cx={p.x} cy={p.y} r={mix(34, R, x) * c.u} fill="none" stroke={INK.goldLight} strokeWidth={mix(w, 2.4, x) * c.u} opacity={(1 - g) ** 0.6} />; };
   return (
     <>
       <div style={{position: 'absolute', inset: 0, opacity: v, background: `radial-gradient(circle at ${p.x}px ${p.y}px, rgba(5,13,31,0) ${c.W * 0.20}px, rgba(5,13,31,.30) ${c.W * 0.55}px, rgba(5,13,31,.72) ${c.H * 0.62}px)`}} />
-      <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%', filter: `drop-shadow(0 0 ${9 * c.u}px rgba(235,203,131,.65))`}}>{ring(0, a.r ?? 330, 11)}{ring(0.16, (a.r ?? 330) * 0.72, 5)}</svg>
+      <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%', filter: `drop-shadow(0 0 ${9 * c.u}px rgba(235,203,131,.65))`}}>{ring(0, a.r ?? 330, 16)}{ring(0.16, (a.r ?? 330) * 0.72, 8)}</svg>
       {void e}
     </>
   );
 };
 /** TRACK {on: 'ball' | player, seconds?, z?} : the signature tracking line. The path really travelled, fading to nothing, tied to the floor and the air of the scene */
 const Track: React.FC<LayerProps> = ({a, c}) => {
-  const s = c.shot, on = a.on ?? 'ball', sec = a.seconds ?? 0.8, N = 34, pts = Array.from({length: N + 1}, (_, i) => { const t = Math.max(0, s.pt - (sec * i) / N); return s.px(s.at(on, a.z ?? 0.04, t)); }), k = go(c.since, 0, 0.25) * c.k, w = (a.w ?? 8) * c.u;
+  const s = c.shot, on = a.on ?? 'ball', sec = a.seconds ?? 0.8, N = 34, pts = Array.from({length: N + 1}, (_, i) => { const t = Math.max(0, s.pt - (sec * i) / N); return s.px(s.at(on, a.z ?? 0.04, t)); }), k = go(c.since, 0, 0.25) * c.k, w = (a.w ?? 12) * c.u;
   return (
     <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%', filter: `drop-shadow(0 0 ${7 * c.u}px rgba(235,203,131,.45))`}}>
-      {pts.slice(0, -1).map((p, i) => { const q = pts[i + 1], f = 1 - i / N; return p.visible && q.visible ? <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={INK.goldLight} strokeWidth={Math.max(0.6, w * f ** 0.8)} strokeLinecap="round" opacity={k * f ** 1.3} /> : null; })}
-      {on === 'ball' ? null : <circle cx={pts[0].x} cy={pts[0].y} r={9 * c.u} fill={INK.goldLight} opacity={k} />}
+      {pts.slice(0, -1).map((p, i) => { const q = pts[i + 1], f = 1 - i / N; return p.visible && q.visible ? <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={INK.goldLight} strokeWidth={Math.max(0.6, w * f ** 0.8)} strokeLinecap="round" opacity={k * f ** 0.9} /> : null; })}
+      {on === 'ball' ? null : <circle cx={pts[0].x} cy={pts[0].y} r={11 * c.u} fill={INK.goldLight} opacity={k} />}
     </svg>
   );
 };

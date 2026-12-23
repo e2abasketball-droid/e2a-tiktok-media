@@ -1,6 +1,7 @@
 // E2A Graphics Engine V2 · editing layer: titles and text. Anton for what is shouted, Inter for what is explained, one thin gold line
 // that leads the eye. Text comes out of a mask (it never pops), stands still while it is read, and leaves faster than it came.
 import React from 'react';
+import {timeAt} from '../World';
 import type {LayerCtx, On, Px} from './ctx';
 import {DUR, go, INK, LINE, mix, TYPE} from './design';
 
@@ -73,7 +74,7 @@ const Word: React.FC<LayerProps> = ({a, c}) => {
   const text = String(a.text ?? '').toUpperCase(), out = leave(c), size = fitSize([text], (a.size ?? TYPE.word) * c.u, (c.safe.x1 - c.safe.x0) * 0.92), y = (a.y ?? 0.56) * c.H, x = a.align === 'left' ? c.safe.x0 : c.W / 2;
   return (
     <div style={abs(x, y, {transform: a.align === 'left' ? undefined : 'translateX(-50%)', textAlign: a.align === 'left' ? 'left' : 'center'})}>
-      <div style={{display: 'flex', overflow: 'hidden', height: size, padding: `0 ${size * 0.06}px`, margin: `0 ${-size * 0.06}px`}}>
+      <div style={{display: 'flex', justifyContent: a.align === 'left' ? 'flex-start' : 'center', overflow: 'hidden', height: size, padding: `0 ${size * 0.06}px`, margin: `0 ${-size * 0.06}px`}}>
         {[...text].map((ch, i) => <span key={i} style={{fontFamily: DISPLAY, fontSize: size, lineHeight: 1, whiteSpace: 'pre', color: a.gold ? INK.goldLight : INK.white, textShadow: SHADE, transform: `translateY(${((1 - go(c.since, i * DUR.letter, 0.5)) - out) * 104}%)`}}>{ch}</span>)}
       </div>
       <Thread k={go(c.since, 0.18, 0.5, 'io')} out={out} from={a.align === 'left' ? 'left' : 'center'} w={size * (a.align === 'left' ? 1 : 1.1)} h={LINE.bold * c.u} style={{margin: a.align === 'left' ? `${size * 0.07}px 0` : `${size * 0.07}px auto`}} />
@@ -111,15 +112,43 @@ const Subtitles: React.FC<LayerProps> = ({a, c}) => {
 };
 
 // ---------------------------------------------------------------- callout: text tied to a player or a place
-/** where the text of a callout may stand: the anchor averaged over a second (it floats after the player, never shakes), kept inside the safe area */
-export const floatAt = (c: LayerCtx, on: On, z: number | undefined, dx: number, dy: number, w: number, h: number) => {
+type Box = {x: number; y: number; w: number; h: number};
+const over = (p: Box, q: Box) => Math.max(0, Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x)) * Math.max(0, Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y));
+/** offsets tried when the author gives none: beside, above, below, near first */
+const SPOTS = [[0.12, -0.075], [-0.12, -0.075], [0.15, -0.12], [-0.15, -0.12], [0.13, 0.0], [-0.13, 0.0], [0.10, -0.17], [-0.10, -0.17], [0.13, 0.085], [-0.13, 0.085], [0.2, -0.05], [-0.2, -0.05]];
+/** the offset that hides least: bodies, ball and rim during the whole life of the layer; decided once, so the text never jumps */
+const spot = (c: LayerCtx, on: On, z: number, w: number, h: number): [number, number] => {
+  const s = c.shot, dur = s.spec.duration ?? 5, c0 = Math.max(0, s.clip - c.since), c1 = Math.min(dur, s.clip + c.left), N = 5, things: {at: Px; boxes: Box[]}[] = [];
+  for (let i = 0; i < N; i++) {
+    const cl = c0 + ((c1 - c0) * i) / (N - 1), t = Math.max(0, Math.min(s.anim.duration, timeAt(s.spec.time, cl))), boxes: Box[] = [];
+    for (const id of Object.keys(s.anim.players)) { const p = s.at(id, 0, t), foot = s.px([p[0], p[1], 0], cl), head = s.px([p[0], p[1], 2.05], cl), hh = Math.abs(foot.y - head.y), ww = Math.max(hh * 0.42, 60 * c.u); if (foot.visible) boxes.push({x: head.x - ww / 2, y: Math.min(head.y, foot.y) - 8, w: ww, h: hh + ww * 0.3}); }
+    const b = s.px(s.at('ball', 0, t), cl), r = s.px([0, 1.575, 3.05], cl);
+    boxes.push({x: b.x - 60 * c.u, y: b.y - 60 * c.u, w: 120 * c.u, h: 120 * c.u}, {x: r.x - 60 * c.u, y: r.y - 60 * c.u, w: 120 * c.u, h: 120 * c.u});
+    things.push({at: s.px(s.at(on, z, t), cl), boxes});
+  }
+  let best = Infinity, out = SPOTS[0];
+  SPOTS.forEach((q, i) => {
+    let cost = i * 0.02 * w * h;
+    for (const k of things) {
+      const box = {x: k.at.x + q[0] * c.W - (q[0] < 0 ? w : 0), y: k.at.y + q[1] * c.H - h / 2, w, h};
+      for (const o of k.boxes) cost += over(box, o) / N;
+      const lim = box.y + h > c.H / 2 ? c.safe.xLow : c.safe.x1;
+      cost += (Math.max(0, c.safe.x0 - box.x) + Math.max(0, box.x + w - lim)) * h * 1.5 / N + (Math.max(0, c.safe.y0 - box.y) + Math.max(0, box.y + h - c.safe.y1)) * w * 1.5 / N;
+    }
+    if (cost < best) { best = cost; out = q; }
+  });
+  return [out[0], out[1]];
+};
+/** where the text of a callout stands: its anchor averaged over a second (it floats after the player, never shakes), inside the safe area.
+ *  Without dx / dy the quietest place is found */
+export const floatAt = (c: LayerCtx, on: On, z: number, dx: number | undefined, dy: number | undefined, w: number, h: number) => {
+  const [DX, DY] = dx === undefined && dy === undefined ? spot(c, on, z, w, h) : [dx ?? 0.13, dy ?? -0.08];
   let x = 0, y = 0;
   const n = 11, s = c.shot, dur = s.spec.duration ?? 5;
-  for (let i = 0; i < n; i++) { const cl = Math.max(0, Math.min(dur, s.clip - 0.55 + (1.1 * i) / (n - 1))), p = s.px(s.at(on, z, timeOf(c, cl)), cl); x += p.x / n; y += p.y / n; }
-  const x0 = c.safe.x0, X = Math.max(x0, x + dx * c.W - (dx < 0 ? w : 0)), Y = Math.max(c.safe.y0, Math.min(c.safe.y1 - h, y + dy * c.H - h / 2)), lim = Y + h > c.H / 2 ? c.safe.xLow : c.safe.x1;
-  return {x: Math.min(X, lim - w), y: Y};
+  for (let i = 0; i < n; i++) { const cl = Math.max(0, Math.min(dur, s.clip - 0.55 + (1.1 * i) / (n - 1))), p = s.px(s.at(on, z, Math.max(0, Math.min(s.anim.duration, timeAt(s.spec.time, cl)))), cl); x += p.x / n; y += p.y / n; }
+  const Y = Math.max(c.safe.y0, Math.min(c.safe.y1 - h, y + DY * c.H - h / 2)), lim = Y + h > c.H / 2 ? c.safe.xLow : c.safe.x1, X = Math.max(c.safe.x0, x + DX * c.W - (DX < 0 ? w : 0));
+  return {x: Math.min(X, lim - w), y: Y, right: DX >= 0};
 };
-const timeOf = (c: LayerCtx, clip: number) => { const s = c.shot, k = s.spec.time; if (!k || !k.length) return clip; return Math.max(0, Math.min(s.anim.duration, s.pt + (clip - s.clip) * s.speed())); };
 /** thin line from a point to a text, with a small ring at the point; k = drawn share */
 export const Leader: React.FC<{p: Px; q: {x: number; y: number}; k: number; out: number; u: number; color?: string}> = ({p, q, k, out, u, color = INK.goldLight}) => {
   const r = 13 * u, dx = q.x - p.x, elbow = {x: p.x + Math.sign(dx) * Math.min(Math.abs(dx) * 0.55, Math.abs(q.y - p.y) * 0.8), y: q.y}, a = Math.atan2(elbow.y - p.y, elbow.x - p.x), s = {x: p.x + Math.cos(a) * r, y: p.y + Math.sin(a) * r};
@@ -138,7 +167,7 @@ export const Leader: React.FC<{p: Px; q: {x: number; y: number}; k: number; out:
 /** CALLOUT {on: 'O5' | 'ball' | [x, y] | [x, y, z], text, sub?, z?, dx?, dy?} : names what is happening to this player, here */
 const Callout: React.FC<LayerProps> = ({a, c}) => {
   const S = (a.size ?? TYPE.callout) * c.u, text = String(a.text ?? '').toUpperCase(), sub = a.sub ? String(a.sub) : '', w = Math.max(antonWidth(text) * S * 1.02, sub.length * TYPE.small * c.u * 0.545), h = S * 1.08 + (sub ? TYPE.small * c.u * 1.4 : 0);
-  const z = a.z ?? 1.35, p = c.shot.px(c.shot.at(a.on ?? 'ball', z)), f = floatAt(c, a.on ?? 'ball', z, a.dx ?? 0.14, a.dy ?? -0.1, w, h), out = leave(c), right = f.x > p.x, k = go(c.since, 0, 0.42, 'io');
+  const on: On = a.on ?? 'ball', z = a.z ?? (typeof on === 'string' && on !== 'ball' ? 2.0 : 0), p = c.shot.px(c.shot.at(on, z)), f = floatAt(c, on, z, a.dx, a.dy, w, h), out = leave(c), right = f.x + w / 2 > p.x, k = go(c.since, 0, 0.42, 'io');
   if (!p.visible) return null;
   return (
     <>
