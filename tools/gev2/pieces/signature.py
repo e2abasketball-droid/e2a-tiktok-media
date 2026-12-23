@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """E2A SIGNATURE V2: the daily teaching reel, 9:16, 17 s, one play, no voice. One command for any play with an intelligence file.
 
-  python3 tools/gev2/pieces/signature.py gev2-spain [--out dir] [--figures 36] [--sheet] [--serve bundle]
+  python3 tools/gev2/pieces/signature.py gev2-spain [--out dir] [--figures 36] [--clip] [--sheet [--every 15] --serve bundle]
+writes the plan and the finished edit (cameras, effects, words, sound) and prints what the camera validator thinks of it. Look at a draft in this order:
+--figures = sheet of simple figures with every word in its place (1 s), --clip = the same as a moving clip with the finished sound (20 s), both without the
+render lock; --sheet = real frames (one hold of the lock). Then `gev2-export.mjs` makes the film.
 
 | shot      | seconds | what the viewer gets                         | why                                                      | camera                                  | text                         |
 |-----------|---------|----------------------------------------------|----------------------------------------------------------|-----------------------------------------|------------------------------|
@@ -144,12 +147,14 @@ def build(pid):
 
 if __name__ == '__main__':
     q = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    q.add_argument('play'), q.add_argument('--out', default='/tmp/gev2/out/sig'), q.add_argument('--serve', default='/tmp/gev2/bundle/sig'), q.add_argument('--sheet', action='store_true'), q.add_argument('--figures', type=int, default=0), q.add_argument('--every', type=int, default=15)
+    q.add_argument('play'), q.add_argument('--out', default='/tmp/gev2/out/sig'), q.add_argument('--serve', default='/tmp/gev2/bundle/v2'), q.add_argument('--sheet', action='store_true'), q.add_argument('--clip', action='store_true'), q.add_argument('--figures', type=int, default=0), q.add_argument('--every', type=int, default=15)
     o = q.parse_args()
     piece, play = build(o.play)
     out = write(piece, pathlib.Path(o.out) / f'signature-{o.play}.json')
     print(node('check', out).rstrip())
     if o.figures:
         print(node('previs', out, out.with_suffix('.fig.jpg'), o.figures, 9))
+    if o.clip:
+        print(node('previs', out, out.with_suffix('.fig.mp4')))
     if o.sheet:
         subprocess.run(['python3', str(R / 'tools/gev2/edit_frames.py'), str(out), str(out.with_suffix('.jpg')), '--every', str(o.every), '--serve', o.serve], check=True)
