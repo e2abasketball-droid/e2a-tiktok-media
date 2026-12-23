@@ -5,7 +5,7 @@ from anim import Rig
 from library import BALL, DEF, FREE, GAME, HANDL, HANDR, HOLD, IDLE, JUMP, LAYUP, SHOOT
 from mx import gauss, qconj, qmul, smooth01, wrap, yaw_of
 from track import sample_track
-from plan import HOLD, bump, plan_paths
+from plan import HOLD as SCREENED, bump, plan_paths        # HOLD of the library is a label of clips
 import guard as GD
 
 RIM = np.array([0.0, 1.575])
@@ -143,7 +143,7 @@ def over_the_top(y, q, tr, n):
     """the man who defends the ball sees the screen coming beside him: he opens the hips towards it, near knee past the screener, and goes over the top. With the
     screener square at his side or half behind him thigh meets thigh and the two trunks never touch"""
     for s, c in q.hits:
-        k = slice(c - 6, c + HOLD)
+        k = slice(c - 6, c + SCREENED)
         if q.guard.team != 'X' or q.guard.on[k].mean() < 0.5:
             continue
         d = tr[s] - q.root
@@ -152,7 +152,7 @@ def over_the_top(y, q, tr, n):
         if m > BLIND:
             continue
         sg = np.sign(np.median(a[k]))
-        more = np.clip(sg * a - np.radians(SIDE), 0, np.radians(75)) * bump(n, c - 8, c + HOLD + 10, 24, 30)
+        more = np.clip(sg * a - np.radians(SIDE), 0, np.radians(75)) * bump(n, c - 8, c + SCREENED + 10, 24, 30)
         y = y + sg * gauss(more[:, None], 6)[:, 0]
     return y
 
