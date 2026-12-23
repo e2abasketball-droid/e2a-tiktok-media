@@ -17,6 +17,7 @@ from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
 import behave as BH  # noqa: E402
 import ground as GR  # noqa: E402
 import guard as GD  # noqa: E402
+import plant as PL  # noqa: E402
 import screening as SC  # noqa: E402
 from dunk import T as DUNK  # noqa: E402
 from impact import plant_hit  # noqa: E402
@@ -29,6 +30,7 @@ from query import build_queries, changes  # noqa: E402
 from track import load_play  # noqa: E402
 
 FPS = 60
+PLANT = os.environ.get('GEV2_PLANT', '1') != '0'      # V3 default; GEV2_PLANT=0 = the legs of V2.1
 
 
 def ramp(n, a, b, w=12):
@@ -412,6 +414,11 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for a, b, _ in m['W']:
             fullw = np.maximum(fullw, ramp(n, a, b, 10))
         qc = look_at(qc, hips, P, tgt, w=0.85 * gauss((w * (1 - 0.6 * fullw))[:, None], 5)[:, 0])
+        if PLANT:                                   # V3: planted feet that do not travel, no hop at walking speed (motion/plant.py, legs only)
+            skip = np.zeros(n, bool)
+            for a, b in [tuple(r['window']) for r in q.react if r.get('window')]:          # a jump to contest; shots and layups are kept: a real jump is higher than a hop
+                skip[max(0, a - 6):b + 6] = True
+            qc, m['plant'] = PL.run(rig, qc, hips, q.sc, skip=skip, feet=m['feet'])
         m['qc'] = qc
         names = base.players[pid].morph_names
         yaw = yaw_of(qc[:, 0])
@@ -422,7 +429,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         err = np.linalg.norm(gauss(hips[:, :2], 10) - gauss(q.root, 10), axis=1)
         moved = np.linalg.norm(q.root - q.root0, axis=1)
         rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'met': getattr(q, 'met', []), 'steps': getattr(q, 'steps', []), 'eased': getattr(q, 'eased', []), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
-                               'leg_over_max': round(float(m['over'].max()), 3), 'arm_over_max': round(float(getattr(q, 'arm_over', np.zeros(1)).max()), 3),
+                               'leg_over_max': round(float(m['over'].max()), 3), 'plant': m.get('plant'), 'arm_over_max': round(float(getattr(q, 'arm_over', np.zeros(1)).max()), 3),
                                'v33_windows': [[round(a / FPS, 2), round(b / FPS, 2), k] for a, b, k in m['W']], 'cost': round(m['cost'], 1), 'segments': segments(lib, m), 'tags': m['tags'] and rle(m['tags'])}
     order = [p for p in base.players if p in out_players]
     A = Anim(base.play, base.fps, base.duration, {p: out_players[p] for p in order}, BallAnim(ball, base.ball.holder_rle, base.ball.flight_rle, base.ball.state_rle, base.ball.spin), 'm2', base.bones)
