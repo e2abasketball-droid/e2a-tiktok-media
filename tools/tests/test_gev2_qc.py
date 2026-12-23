@@ -344,3 +344,25 @@ def test_times_of_an_edit_are_seconds_of_the_piece(tmp_path, spec):
     F, _ = JC.judge(p)
     t = [x['t'] for x in F if x['level'] == 'FAIL' and x['shot'] == 2 and 't' in x]
     assert t and 4.85 <= min(t) and max(t) <= p.seconds
+
+
+@baked
+@pytest.mark.skipif(not shutil.which('ffmpeg'), reason='needs ffmpeg')
+def test_whole_command_on_a_video(tmp_path, spec):
+    """a file, not arrays: a still camera, a black frame and a blinking patch"""
+    import subprocess
+    s = {**copy.deepcopy(spec), 'duration': 1.6, 'time': [[0, 0.2], [1.6, 1.8]], 'camera': [{'at': 0, 'rig': {'type': 'orbit', 'target': [0, 6, 1], 'dist': 14, 'pitch': 55, 'yaw': 10, 'fov': 42}}]}
+    M = movie(48, True)
+    for i, im in enumerate(M):
+        if i % 2:
+            im[500:560, 40:240] = np.clip(im[500:560, 40:240].astype(int) + 25, 0, 255)
+    M[30] = np.zeros_like(M[0])
+    v, f = str(tmp_path / 'v.mp4'), str(tmp_path / 's.json')
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{JP.W}x{JP.H}', '-r', '30', '-i', '-', '-vf', 'scale=720:1280', '-crf', '12', '-pix_fmt', 'yuv420p', v], stdin=subprocess.PIPE)
+    p.communicate(b''.join(im.tobytes() for im in M))
+    json.dump(s, open(f, 'w'))
+    r = RUN.run(f, v, ['picture'])
+    F = {x['code']: x for x in r['findings'] if x['level'] == 'FAIL'}
+    assert not r['broken'], r['measured']
+    assert abs(F['black']['t'] - 1.0) < 0.04 and 'flicker' in F and r['measured']['picture']['frames'] == 48
+    assert r['verdict'] == 'FAIL' and 'length' not in F

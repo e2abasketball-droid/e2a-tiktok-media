@@ -36,17 +36,22 @@ def feet(A):
             a, b = max(runs(z > 0.05), key=lambda r: r[1] - r[0])
             out.append(find('bodies', 'FAIL', 'floats', f'{pid}: both feet off the floor for {(b - a) / A.fps:.2f} s', play_t=a / A.fps, value=(b - a) / A.fps))
         if m['limit_frames'] > 2:
-            out.append(find('bodies', 'WARN', 'joint limit', f"{pid}: {', '.join(f'{k} {v}' for k, v in m['limits'].items())} frames beyond the joint limit", play_t=0, value=m['limit_frames']))
-        if m['pops']:
-            for t in pop_times(A, pid)[:3]:
-                out.append(find('bodies', 'WARN', 'pop', f'{pid}: the body jumps', play_t=t))
+            out.append(find('bodies', 'WARN', 'joint limit', f"{pid}: {', '.join(f'{k} {v}' for k, v in m['limits'].items())} frames beyond the joint limit", value=m['limit_frames']))
+        for t in pop_times(A, pid)[:3]:
+            out.append(find('bodies', 'WARN', 'pop', f'{pid}: the body jumps', play_t=t))
+        # a joint that snaps: slide.py lists every frame over 1700 degrees/s; hands may (release, tap of a dribble), the rest may not
+        snap = {}
+        for t, bone in m['pop_list']:
+            if bone.split('.')[0] in ('hips', 'spine', 'chest', 'neck', 'head', 'thigh', 'shin', 'upperarm'):
+                snap.setdefault(bone, t)
+        for bone, t in list(snap.items())[:3]:
+            out.append(find('bodies', 'WARN', 'snap', f'{pid}: {bone} turns faster than 1700 degrees/s', play_t=t))
     return out, M
 
 
 def pop_times(A, pid):
-    """seconds at which the pelvis changes speed like no body can (more than 60 m/s2 in one frame)"""
-    h = A.players[pid].hips
-    acc = np.linalg.norm(h[2:] - 2 * h[1:-1] + h[:-2], axis=1) * A.fps ** 2
+    """seconds at which the pelvis changes speed like no body can (more than 60 m/s2, the "pops" of slide.py)"""
+    acc = np.linalg.norm(np.diff(slide.gauss(A.players[pid].hips, 0.7), 2, axis=0), axis=1) * A.fps ** 2
     return [(a + 1) / A.fps for a, b in runs(acc > 60)]
 
 

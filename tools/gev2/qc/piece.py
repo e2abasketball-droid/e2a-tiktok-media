@@ -129,6 +129,8 @@ class Piece:
 
     def on_screen(self, r, play_id, b=None):
         """put a finding about a play second on the clock of the piece; what no shot shows cannot fail the piece"""
+        if 'play_t' not in r:
+            return r
         w = self.seen(play_id, r['play_t'], b)
         if w:
             r['shot'], r['t'] = w[0].i + 1, round(w[0].start + w[1], 3)
