@@ -5,6 +5,7 @@
 //     auto <play id> <out.json> [--style signature|cinematic|tactical] [--seconds 24]     shot list of a reel
 //     check <spec.json | edit.json> [--json report.json]    camera validator, exit code 1 when something FAILs (a PASS is not an approval)
 //     sample <spec.json> <out.json> [frames=12]     the same frames as ONE quick spec: scripts/gev2-clip.mjs out.json folder/ renders the contact sheet of an edit
+//     geo <spec.json | edit.json> <out.json>        per frame: ball, bodies, floor words on the screen, movement; when overlays are on (for tools/gev2/qc)
 //     previs <spec.json> <out.jpg> [frames=12] [columns=6]  wire-frame contact sheet in a second, no render (safe area drawn)
 // Baked bodies: $GEV2_ANIM or /tmp/gev2/anim/<play>.anim.json.
 import fs from 'node:fs';
@@ -66,6 +67,9 @@ if (cmd === 'presets') {
   void _c; void _f;
   fs.writeFileSync(a[1], JSON.stringify({...first, tier: 'DEVELOPMENT', fps: 1, duration: labels.length, time, camera, labels}));
   console.log(a[1], labels.length, 'frames');
+} else if (cmd === 'geo') {
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec];
+  fs.writeFileSync(a[1], JSON.stringify(cam.geometryOf(shots.map((s: any) => ({spec: s, stage: stageOfSpec(s)})), spec.fps ?? shots[0].fps ?? 30)));
 } else if (cmd === 'previs') {
   const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], n = Number(a[2] ?? 12);
   const tmp = `/tmp/gev2-previs-${process.pid}.json`;
@@ -73,4 +77,4 @@ if (cmd === 'presets') {
   const r = spawnSync('python3', [path.resolve(here, '../tools/gev2/qc/previs.py'), tmp, a[1], a[3] ?? '6'], {encoding: 'utf8'});
   fs.rmSync(tmp);
   console.log(r.stdout, r.stderr);
-} else console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 10).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+} else console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 11).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
