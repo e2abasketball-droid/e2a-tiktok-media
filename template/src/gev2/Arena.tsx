@@ -13,7 +13,9 @@ export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg
   /** far roof lamps of the bowls: 0 = black roof, 1 = arena with the house lights on */
   roof?: number; roofColor?: string;
   /** what makes a bowl a real house: tunnels beside the basket, table side with benches, photographers, TV cameras, cube, banners */
-  house?: boolean};
+  house?: boolean;
+  /** studio: distance of the side walls (default 13.4): farther out for a camera that looks from the sideline across the whole floor */
+  side?: number};
 export const ARENAS = {
   proArena: {kind: 'bowl', bg: '#070C1A', crowd: 0.86, seat: '#14264D', step: '#1A2238', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.6, boards: true, truss: true, house: true},
   darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05, roof: 0.35, roofColor: '#BFD2FF', house: true},
@@ -648,13 +650,13 @@ export class Arena {
     const wall = std('swall', {color: c.wall, roughness: 0.85});
     // vertical fins with a light line between them, behind the basket and on both sides
     const fin = new THREE.BoxGeometry(0.5, 7.5, 0.35), n = 26;
-    const im = new THREE.InstancedMesh(fin, wall, n * 3), m = new THREE.Matrix4(), lines: THREE.Matrix4[] = [];
+    const im = new THREE.InstancedMesh(fin, wall, n * 3), m = new THREE.Matrix4(), lines: THREE.Matrix4[] = [], X = c.side ?? 13.4;
     let k = 0;
     const put = (x: number, y: number, r: number) => { im.setMatrixAt(k++, m.makeRotationY(r).setPosition(W(x, y, 3.75))); };
     for (let i = 0; i < n; i++) {
       const u = (i - (n - 1) / 2) * 1.02;
-      put(u, -7.2, 0); put(-13.4, u + 6.5, Math.PI / 2); put(13.4, u + 6.5, Math.PI / 2);
-      if (i % 5 === 2) { lines.push(new THREE.Matrix4().setPosition(W(u + 0.51, -7.1, 3.75)), new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(W(-13.3, u + 7.01, 3.75)), new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(W(13.3, u + 7.01, 3.75))); }
+      put(u, -7.2, 0); put(-X, u + 6.5, Math.PI / 2); put(X, u + 6.5, Math.PI / 2);
+      if (i % 5 === 2) { lines.push(new THREE.Matrix4().setPosition(W(u + 0.51, -7.1, 3.75)), new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(W(0.1 - X, u + 7.01, 3.75)), new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(W(X - 0.1, u + 7.01, 3.75))); }
     }
     im.layers.enable(1);
     im.frustumCulled = false;

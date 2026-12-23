@@ -228,14 +228,14 @@ registerPainter('closeoutDistance', (g, c, a) => {
   const rt = right(c), s = n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1, m = add(P(mix(r1, r0, 0.5)), n, s * (0.42 + 0.35 * Math.abs(n[0] * rt[0] + n[1] * rt[1])));
   if (a.number !== false && c.since > 0.15) floorWord(g, c, `${L.toFixed(1)} M`, m[0], m[1], a.size ?? 0.38, c.pal.ink, c.yaw, c.ink);
 });
-/** {d, o, from, n?, size?, tail?, number?}: ONE rotation as a coach counts it. The order number runs with the defender, behind him lies the way he has run, in front of him
+/** {d, o, from, n?, size?, tail?, number?, open?: false = the ring of the receiver is drawn by somebody else}: ONE rotation as a coach counts it. The order number runs with the defender, behind him lies the way he has run, in front of him
  *  one bar per metre that is still missing, and the metres, live. The bars lie still on the wood (a ruler from the receiver): he eats them up. {d, o} without n = a plain
  *  distance with strong bars */
 registerPainter('chase', (g, c, a) => {
   const d = c.foot(a.d), o = c.foot(a.o), L = dist(d, o), th = ang(d, o), on = easeOut(c.since / D), ice = col(c, a, 'defence'), n: V2 = [-Math.sin(th), Math.cos(th)], rt = right(c), dn = down(c);
   const P = (r: number): V2 => [o[0] - Math.cos(th) * r, o[1] - Math.sin(th) * r], r0 = 0.66, r1 = L - 0.62, w = a.w ?? 0.1;
   if (a.from !== undefined) { const p = groundPath(c.anim, a.d, Math.max(c.mark(a.from), c.t - (a.tail ?? 1.4)), Math.max(c.mark(a.from) + 0.02, c.t)); if (lengthOf(p) > 0.5) beam(g, poly(p), {color: ice, w: 0.045, a: 0.5 * on, fade: {a: p[0], b: p[p.length - 1], lo: 0.05}}, c.ink); }
-  mark(g, c, a.o, 'open', on);
+  if (a.open !== false) mark(g, c, a.o, 'open', on);
   mark(g, c, a.d, 'helper', on);
   const near = smooth(1.35, 1.75, L), A = g.globalAlpha, s = n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1, wide = Math.abs(n[0] * rt[0] + n[1] * rt[1]);
   g.globalAlpha = A * near;

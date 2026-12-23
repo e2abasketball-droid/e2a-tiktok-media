@@ -35,27 +35,30 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'gev2'))
 from anim import Anim  # noqa: E402
 
 BEATS = {'question': 4, 'act': 5, 'freeze': 7, 'pass': 5, 'extra': 8, 'recap': 7, 'closing': 4}
-#: 125 bpm; the climax of the track (19.2) falls on the first pass, its last hit on the rule
-MUSIC = {'src': 'music/cinematic/cine-01.mp3', 'beat': 0.48, 'climax': 19.2}
+#: 125 bpm. The quiet part of the track (15.8-18.7) is the frozen picture, its climax (19.2) the first pass, the next phrase (23.04) the ball in the net,
+#: its last hit (26.88) the closing card; one bar (21.12-23.04) is played twice so that everything falls into place
+MUSIC = {'src': 'music/cinematic/cine-01.mp3', 'beat': 0.48, 'climax': 19.2, 'bar': (21.12, 23.04), 'last': 26.88}
 #: what only a person can write: three marks of the play and the words
 LESSON = {
     'gev2-rotation': {
         'open': 'start', 'act': 'jab.end', 'freeze': 'KICK',
-        'question': ['Who is', 'open?'], 'kicker': 'One drive, one help',
+        'kicker': 'Drive and kick', 'question': ['Who is', 'open?'],
         'act_line': 'The low man has to help.', 'freeze_line': 'His man is {left:.1f} m away.',
-        'pass_line': 'First rotation.', 'extra_line': 'Second rotation: the longest way.',
-        'rule': ['Two passes', 'beat one help.'], 'chain': ['help', 'rotate', 'rotate']},
+        'pass_line': 'First rotation: he gets there.', 'extra_line': 'Second rotation: he is late.', 'end_line': 'Open three.',
+        'recap_line': 'One help. Two rotations.', 'rule': ['Two passes', 'beat one help.']},
     'gev2-zone23': {
         'open': 'start', 'act': 'corner.release', 'freeze': 'FEED',
-        'question': ['Where is', 'the gap?'], 'kicker': 'Attacking the 2-3 zone',
-        'act_line': 'Three on one side pull the zone over.', 'freeze_line': 'Ball in the gap: the zone looks at it.',
-        'pass_line': 'The cutter gets it behind them.', 'extra_line': 'One more: the dump-off.',
-        'rule': ['Overload. Gap.', 'Dump it off.'], 'chain': ['closeout', 'gap', 'help']},
+        'kicker': 'Against the 2-3 zone', 'question': ['Where is', 'the gap?'],
+        'act_line': 'Overload: three on one side.', 'freeze_line': 'Ball in the gap. Who cuts?',
+        'pass_line': 'The cutter pulls the big.', 'extra_line': 'Nobody is left for the dump-off.', 'end_line': 'Layup.',
+        'recap_line': 'Overload. Gap. Dump-off.', 'rule': ['Pull the zone.', 'Then hit the gap.']},
 }
 HOOP = (0.0, 1.575, 3.05)
 RIM = [[0.23, 1.575, 3.05], [-0.23, 1.575, 3.05]]
 BOARD = [[0.9, 1.2, 3.95], [-0.9, 1.2, 3.95], [0.9, 1.2, 2.9], [-0.9, 1.2, 2.9]]
 FPS = 30
+#: the drawing room of the style with its side walls farther out: the camera looks across the whole floor from the weak side
+ROOM = {'kind': 'studio', 'bg': '#0C1426', 'bgTop': '#070C18', 'wall': '#15223F', 'accent': '#8F7534', 'side': 21}
 
 
 # ------------------------------------------------------------------------------------------------ the play
@@ -77,6 +80,8 @@ class Story:
         self.shot = next(b for b in B if b['type'] in ('shot', 'layup'))
         self.make = next((v for k, v in M.items() if k.endswith('make')), self.shot['t1'])
         self.handler = next(b['player'] for b in B if b['type'] == 'hold' and b['to'] >= self.t_key - 0.02)
+        #: everybody who has the ball between the start of the action and the frozen moment
+        self.touch = list(dict.fromkeys(b['player'] for b in B if b['type'] == 'hold' and b['to'] > self.t_act and b['from'] < self.t_key))
         self.first, self.last = self.passes[0], self.passes[-1]
         self.open_man, self.shooter = self.first['to'], self.last['to']
         # the stop of the picture: a breath before the release (hands still on the ball)
@@ -84,6 +89,7 @@ class Story:
         self.beaten = self.ev('advantage', t1=self.t_key, last=True)
         self.help = self.ev('help_commit', t1=self.t_key, last=True)
         self.helper = self.help['players'][0] if self.help else self.nearest(self.t_freeze, self.ball(self.t_freeze)[:2], 'X')
+        self.near_ball = self.beaten['players'][1] if self.beaten else self.nearest(self.t_act, self.at(self.touch[0], self.t_act), 'X')
         # who guards the first receiver when the picture stops, and who runs to every catch
         self.chasers = [self.chaser(p) for p in self.passes]
         self.space = self.ev('free_space', who=self.open_man, t0=self.t_act, near=self.t_freeze)
@@ -197,13 +203,13 @@ class Piece:
     def spec(self, dur, time, camera, cam, **more):
         n = self.s.name
         return {'anim': f'gev2/anim/{n}.anim.json', 'play': self.s.play, 'style': 'tacticalPro', 'tier': self.tier, 'fps': FPS, 'duration': round(dur, 4),
-                'time': [[round(a, 4), round(p, 4)] for a, p in time], 'camera': camera, 'cam': cam, **more}
+                'time': [[round(a, 4), round(p, 4)] for a, p in time], 'camera': camera, 'cam': cam, 'overrides': {'arena': ROOM}, **more}
 
-    def board(self, safe=(0.05, 0.05, 0.27, 0.2)):
+    def board(self, pitch=14, safe=(0.02, 0.02, 0.30, 0.2)):
         """the coach's board: the whole half court from above, basket up"""
         yaw = {'ball': 90, 'weak': -90}.get(self.view, 0) * self.s.side
         P = [[x, y, 0] for x in (-7.5, 7.5) for y in (0, 10.2 if yaw == 0 else 9.4)]
-        return fit(P, yaw, 14, 30, safe if yaw == 0 else (0.03, 0.03, 0.14, 0.14), rest=0.5)
+        return fit(P, yaw, pitch, 30, safe if yaw == 0 else (0.03, 0.03, 0.14, 0.14), rest=0.35)
 
     def question(self):
         s, T = self.s, self.T['question']
@@ -211,7 +217,8 @@ class Piece:
         o = self.board()
         A = [i for i in s.J if i[0] == 'O']
         return self.spec(d, [[0, s.t_open], [d, s.t_act]], moves(o, [], d, 0.012), {'role': 'aerial', 'why': 'the board every coach knows: five and five, one question'},
-                         floor=[{'painter': 'spacingGrid', 'args': {'ids': A, 'numbers': False}, 'clip': [0.12, d], 'in': 0.1, 'out': 0.2}])
+                         house=[{'at': 0, 'key': 0.72, 'hall': 0.75}],
+                         floor=[{'painter': 'spacingGrid', 'args': {'ids': A, 'numbers': False, 'role': 'attack'}, 'clip': [0.12, d], 'in': 0.1, 'out': 0.2}])
 
     def poses(self):
         """camera places of the one take: behind the attacker, then the weak side, then behind the shooter"""
@@ -220,11 +227,10 @@ class Piece:
         run = lambda ids, *ts: [p for i in ids for t in ts for p in B(i, t)]
         mark = [e['d'] for e in s.chasers]
         yaw = {'take': (42, 38, -72, -66, -58), 'classic': (0, 0, 0, 0, 0), 'ball': (42, 38, 75, 75, 70), 'weak': (-90, -85, -72, -66, -58)}[self.view]
-        beaten = s.beaten['players'][1] if s.beaten else s.nearest(s.t_act, s.at(s.handler, s.t_act), 'X')
         ta, tf = s.t_act + 0.15, s.t_freeze
         p1, p2 = s.first, s.last
-        a = fit(run([s.handler, beaten], ta) + run([s.helper], ta) + R, k * yaw[0], 62, 38, (0.07, 0.07, 0.12, 0.24))
-        b = fit(run([s.handler, beaten, s.helper], tf) + R, k * yaw[1], 64, 38, (0.07, 0.07, 0.12, 0.24))
+        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * yaw[0], 62, 38, (0.07, 0.07, 0.12, 0.24))
+        b = fit(run([s.handler, s.near_ball, s.helper], tf) + R, k * yaw[1], 64, 38, (0.07, 0.07, 0.12, 0.24))
         c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + R, k * yaw[2], 58, 50, (0.06, 0.06, 0.12, 0.24))
         d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + RIM, k * yaw[3], 60, 46, (0.06, 0.08, 0.12, 0.24))
         e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + R, k * yaw[4], 68, 40, (0.07, 0.10, 0.12, 0.24))
@@ -237,12 +243,19 @@ class Piece:
         fz, ps, ex = at('freeze'), at('pass'), at('extra')
         p1, p2, sh = s.first, s.last, s.shot
         # ---- time: full speed, still, slow while the defence runs, still again on the catch, full speed for the shot
-        aim = 5.4 * b                                                  # release of the shot after the start of 'extra'
+        fly = s.make - sh['t0']                                        # the shot runs at its real speed and falls on the phrase of the music
+        go = ex + 7 * b - fly
         time = [[0, s.t_act], [fz - 0.42, s.t_freeze - 0.2], [fz, s.t_freeze], [ps - 0.3, s.t_freeze + 0.004], [ps, p1['t0']], [ps + 5 * b * (p1['t1'] - p1['t0']) / (p2['t0'] - p1['t0']), p1['t1']],
-                [ex, p2['t0']], [ex + 2 * b, p2['t1']], [ex + 4 * b, p2['t1'] + 0.07], [ex + aim, sh['t0']], [ex + aim + min(1.05, s.make - sh['t0']), s.make], [d, s.make + d - ex - aim - min(1.05, s.make - sh['t0'])]]
+                [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
         a, bb, c, dd, e = self.poses()
         legs = [(0, fz, bb), (fz - 0.35, fz + 3 * b, c), (ps, ps + 4 * b, dd), (ex + 0.3 * b, ex + 3.2 * b, e)]
-        return self.spec(d, time, moves(a, legs, d), {'role': 'tactical', 'why': 'the camera goes where the ball goes: behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed']}, **self.graphics(at))
+        return self.spec(d, time, moves(a, legs, d), {'role': 'tactical', 'why': 'the camera goes where the ball goes: behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()}, **self.graphics(at))
+
+    def essential(self):
+        """who has to be in the picture, by play time (read by scripts/gev2-cam.mts check)"""
+        s = self.s
+        return [{'ids': [s.handler, s.near_ball, s.helper], 't0': s.t_act, 't1': s.t_freeze - 0.01}, {'ids': [s.helper, s.open_man, s.shooter, s.chasers[0]['d']], 't0': s.t_freeze + 0.0015, 't1': s.last['t0']},
+                {'ids': [s.shooter, s.chasers[-1]['d']], 't0': s.last['t0'], 't1': s.make}]
 
     def graphics(self, at):
         s, b = self.s, self.b
@@ -256,15 +269,19 @@ class Piece:
         if s.help:
             floor.append({'painter': 'helpCommit', 'args': {'d': s.helper, 'man': s.open_man, 't0': s.help['t0'], 't1': s.help['t1']}, 'clip': [clip(s.help['t0']), fz + 0.1], 'in': 0.1, 'out': 0.25})
         g = fz + 4 * b                                                 # three beats of camera, one beat of nothing: the viewer looks first
+        c1, c2 = ps + 5 * b * (s.first['t1'] - s.first['t0']) / (s.last['t0'] - s.first['t0']), ex + 2 * b     # the two catches
+        ring = lambda i, t0, t1: {'painter': 'playerRing', 'args': {'ids': [i], 'state': 'open'}, 'clip': [t0, t1], 'in': 0.1, 'out': 0.25}
         if s.space:
             floor.append({'painter': 'freeSpace', 'args': {'id': s.open_man, 'frames': s.space['geometry']['frames']}, 'clip': [g, ps + 0.1], 'in': 0.1, 'out': 0.25})
-        floor.append({'painter': 'playerRing', 'args': {'ids': [s.open_man], 'state': 'open'}, 'clip': [g, ps + 0.6], 'in': 0.1, 'out': 0.25})
-        floor.append({'painter': 'closeoutDistance', 'args': {'d': s.helper, 'o': s.open_man, 'number': True, 'size': 0.62}, 'clip': [g + b, ps], 'in': 0.1, 'out': 0.2})
-        fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, ex + 2.6 * b]})
-        floor.append({'painter': 'closeoutDistance', 'args': {'d': ch1['d'], 'o': ch1['o'], 'number': True, 'size': 0.5}, 'clip': [ps + 0.1, ex - 0.1], 'in': 0.1, 'out': 0.2})
-        floor.append({'painter': 'closeoutDistance', 'args': {'d': ch2['d'], 'o': ch2['o'], 'number': True, 'size': 0.5}, 'clip': [ex, ex + 3 * b], 'in': 0.1, 'out': 0.2})
-        floor.append({'painter': 'contestClock', 'args': {'id': s.shooter}, 'clip': [ex + 3 * b, ex + 5.2 * b], 'in': 0.1, 'out': 0.2})
-        return {'floor': floor, 'fx': fx}
+        floor += [ring(s.open_man, g, ex + 0.1), ring(s.shooter, ex - 0.1, ex + 6 * b)]
+        floor.append({'painter': 'chase', 'args': {'d': s.helper, 'o': s.open_man, 'size': 0.7, 'open': False}, 'clip': [g + b, ps], 'in': 0.1, 'out': 0.2})
+        fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
+        floor.append({'painter': 'chase', 'args': {'d': ch1['d'], 'o': ch1['o'], 'from': ch1['t0'], 'n': 2, 'size': 0.62, 'open': False}, 'clip': [ps + 0.05, ex - 0.1], 'in': 0.1, 'out': 0.2})
+        floor.append({'painter': 'chase', 'args': {'d': ch2['d'], 'o': ch2['o'], 'from': s.t_freeze, 'n': 3, 'size': 0.62, 'open': False}, 'clip': [ex + 0.02, c2 + 1.2 * b], 'in': 0.1, 'out': 0.2})
+        floor.append({'painter': 'contestClock', 'args': {'id': s.shooter, 'size': 0.62}, 'clip': [c2 + 1.2 * b, ex + 5 * b], 'in': 0.1, 'out': 0.2})
+        # light: the hall goes down when time stops, the graphics carry the picture; it comes back with the shot
+        house = [{'at': 0}, {'at': fz - 0.1}, {'at': fz + 1.6 * b, 'key': 0.45, 'rim': 0.8, 'hall': 0.5}, {'at': ex + 4.8 * b, 'key': 0.45, 'rim': 0.8, 'hall': 0.5}, {'at': ex + 6.8 * b}]
+        return {'floor': floor, 'fx': fx, 'house': house}
 
     def recap(self):
         s, T = self.s, self.T['recap']
@@ -272,15 +289,24 @@ class Piece:
         t = s.shot['t0'] - 0.02
         links = [{'id': s.helper, 'from': s.help['t0'] if s.help else s.t_act, 'to': s.t_freeze}] + [{'id': c['d'], 'from': c['t0'], 'to': c['t1']} for c in s.chasers[:1] + s.chasers[-1:]]
         return self.spec(d, [[0, t], [d, t + 0.01]], moves(self.board(), [], d, 0.008), {'role': 'aerial', 'why': 'the same board as in the question: now with the answer'},
-                         floor=[{'painter': 'rotationChain', 'args': {'links': links, 'steps': True, 'step': b}, 'clip': [0, d], 'in': 0.1, 'out': 0.2}])
+                         house=[{'at': 0, 'key': 0.5, 'hall': 0.55}],
+                         floor=[{'painter': 'rotationChain', 'args': {'links': links, 'steps': True, 'step': b, 'ends': True, 'size': 0.46, 'passes': [[p['from'], p['to']] for p in s.passes]}, 'clip': [0, d], 'in': 0.1, 'out': 0.2}])
+
+    def sounds(self):
+        """three quiet events of the E2A library, each one tells the ear what the eye sees; nothing that could be taken for a ball or a shoe"""
+        T, b = self.T, self.b
+        lib = {x['id']: x for x in json.load(open(f'{ROOT}/template/public/sfx/e2a/library.json'))['sounds']}
+        E = [('shutter_a', T['freeze'][0], -22, 'time stops'), ('reveal_air', T['freeze'][0] + 4 * b, -25, 'the free floor opens'), ('click_double_select', T['extra'][0] + 3.2 * b, -27, 'the seconds stand')]
+        return [{'src': 'sfx/e2a/' + lib[i]['file'], 'at': round(t, 3), 'gainDb': round(level - lib[i]['measured']['k_loud_db'], 1), 'fadeIn': 0.0, 'fadeOut': 0.05, 'why': why} for i, t, level, why in E]
 
     # ---- everything together
     def edit(self):
         s, T, L = self.s, self.T, self.s.L
         left = round(math.dist(s.at(s.helper, s.t_freeze), s.at(s.open_man, s.t_freeze)), 1)
         say = lambda k: L[k].format(left=left)
-        cues = [(T['act'][0] + 0.25, T['act'][1] + 0.1, say('act_line')), (T['freeze'][0] + 5 * self.b, T['freeze'][1], say('freeze_line')),
-                (T['pass'][0] + 0.2, T['pass'][1] - 0.05, say('pass_line')), (T['extra'][0] + 0.2, T['extra'][0] + 5 * self.b, say('extra_line'))]
+        cues = [(T['act'][0] + 0.25, T['act'][1] + 0.1, say('act_line')), (T['freeze'][0] + 4 * self.b, T['freeze'][1] + 0.3, say('freeze_line')),
+                (T['pass'][0] + 0.45, T['pass'][1], say('pass_line')), (T['extra'][0] + 0.2, T['extra'][0] + 4 * self.b, say('extra_line')),
+                (T['extra'][0] + 5 * self.b, T['extra'][1], say('end_line')), (T['recap'][0] + 0.15, T['recap'][0] + 3 * self.b, say('recap_line'))]
         layers = [{'type': 'hook', 't0': 0.1, 't1': T['question'][1], 'args': {'kicker': L['kicker'], 'lines': L['question'], 'accent': 1}},
                   {'type': 'subtitles', 'args': {'cues': [{'t0': round(a, 3), 't1': round(z, 3), 'text': x} for a, z, x in cues]}},
                   {'type': 'hook', 't0': round(T['recap'][0] + 3 * self.b, 3), 't1': T['recap'][1], 'args': {'lines': L['rule'], 'accent': 1}},
@@ -288,9 +314,12 @@ class Piece:
         dc = T['closing'][1] - T['closing'][0]
         end = self.spec(dc, [[0, s.shot['t0']], [dc, s.shot['t0'] + 0.01]], moves(self.board(), [], 0.1), {'role': 'aerial'}, still='navy')
         shots = [self.question(), self.take(), self.recap(), end]
+        m0, m1 = MUSIC['bar']
         start = round(MUSIC['climax'] - T['pass'][0], 3)
-        return {'format': 'reel', 'fps': FPS, 'id': f'{s.name}-tactical-pro', 'shots': shots, 'cuts': [], 'layers': layers,
-                'audio': [{'src': MUSIC['src'], 'from': start, 'at': 0, 'gainDb': 0, 'fadeIn': 0.05, 'fadeOut': 1.4}]}
+        again = round(m1 - start, 3)
+        assert abs(again + MUSIC['last'] - m0 - T['closing'][0]) < 0.02, 'the last hit of the track misses the closing card'
+        music = [{'src': MUSIC['src'], 'from': start, 'at': 0, 'dur': again + 0.02, 'gainDb': 0, 'fadeIn': 0.05, 'fadeOut': 0.02}, {'src': MUSIC['src'], 'from': m0, 'at': again, 'gainDb': 0, 'fadeIn': 0.02, 'fadeOut': 0.6}] + self.sounds()
+        return {'format': 'reel', 'fps': FPS, 'id': f'{s.name}-tactical-pro', 'shots': shots, 'cuts': [], 'layers': layers, 'audio': music}
 
 
 def main():

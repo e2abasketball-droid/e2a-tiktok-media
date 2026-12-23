@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Tests of the generator of the tactical piece (tools/gev2/pieces/tactical.py). Need the baked animations (GEV2_ANIM, default /tmp/gev2/anim); without them
+they are skipped.   python3 tools/tests/test_gev2_tactical.py"""
+import json
+import math
+import os
+import sys
+import unittest
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'gev2', 'pieces'))
+import tactical as T  # noqa: E402
+
+ANIM = os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')
+PLAYS = [p for p in T.LESSON if os.path.exists(f'{ANIM}/{p}.anim.json')]
+
+
+def clip_of(take, play):
+    """second of the shot in which the play reaches this moment"""
+    K = take['time']
+    for (a, p), (b, q) in zip(K, K[1:]):
+        if p <= play <= q:
+            return a + (b - a) * (play - p) / max(1e-9, q - p)
+    raise AssertionError(play)
+
+
+@unittest.skipUnless(PLAYS, 'no baked animation')
+class Tactical(unittest.TestCase):
+    def setUp(self):
+        self.S = {p: T.Story(p, ANIM) for p in PLAYS}
+        self.E = {p: T.Piece(s).edit() for p, s in self.S.items()}
+
+    def test_length_beats_and_music(self):
+        for p, e in self.E.items():
+            self.assertTrue(17 <= sum(x['duration'] for x in e['shots']) <= 20, p)
+            s, take, t0 = self.S[p], e['shots'][1], e['shots'][0]['duration']
+            for name, play in (('first pass', s.first['t0']), ('last pass', s.last['t0']), ('basket', s.make)):
+                beat = (t0 + clip_of(take, play)) / T.MUSIC['beat']
+                self.assertLess(abs(beat - round(beat)), 0.02, f'{p}: {name} on beat {beat:.2f}')
+
+    def test_words_are_measured(self):
+        s = self.S.get('gev2-rotation')
+        if not s:
+            self.skipTest('no rotation play')
+        intel = s.help['geometry'].get('left_m')
+        left = math.dist(s.at(s.helper, s.t_freeze), s.at(s.open_man, s.t_freeze))
+        self.assertLess(abs(left - intel), 0.15, 'distance to his man: drawn bodies against the intelligence')
+        self.assertIn(f'{left:.1f} m', json.dumps(self.E['gev2-rotation']['layers']))
+        self.assertEqual([(c['d'], c['o']) for c in s.chasers], [('X3', 'O4'), ('X4', 'O3')])
+
+    def test_at_most_two_ideas(self):
+        for p, e in self.E.items():
+            for x in e['shots']:
+                I = [f for f in x.get('floor', []) if f['painter'] != 'playerRing']
+                for k in range(int(x['duration'] * 30)):
+                    on = [f['painter'] for f in I if f['clip'][0] + 0.1 <= k / 30 <= f['clip'][1] - 0.1]
+                    self.assertLessEqual(len(on), 2, f'{p}: {on}')
+
+    def test_nobody_is_covered_by_time(self):
+        for p, e in self.E.items():
+            for x in e['shots']:
+                K = x['time']
+                self.assertTrue(all(b[0] > a[0] and b[1] >= a[1] for a, b in zip(K, K[1:])), f'{p}: time runs backwards')
+
+    def test_deterministic(self):
+        for p, s in self.S.items():
+            self.assertEqual(json.dumps(T.Piece(T.Story(p, ANIM)).edit()), json.dumps(self.E[p]))
+
+
+if __name__ == '__main__':
+    unittest.main()
