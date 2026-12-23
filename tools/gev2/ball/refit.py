@@ -100,8 +100,9 @@ def push_out(b, caps, parts=('trunk', 'head', 'thigh'), margin=0.012, idx=slice(
 
 
 class Refit:
-    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, arms=True, rhythm='natural'):
+    def __init__(self, A, play, wrist=0.08, dribble_wrist=0.14, arms=True, rhythm='natural', hold_elbow=None):
         self.rhythm_mode = rhythm
+        self.hold_elbow = (0.0 if rhythm == 'authored' else 1.0) if hold_elbow is None else float(hold_elbow)
         self.A, self.play, self.fps, self.n = A, play, A.fps, A.n
         self.wrist, self.dw, self.arms = wrist, dribble_wrist, arms
         self.wide = {}                            # player -> larger palm limit where a dribble had to move off the legs
@@ -744,6 +745,33 @@ class Refit:
             amp = np.maximum(gsm(dilate(need, 3)[:, None], 1.5)[:, 0], need) * ~held
             arm_ik(A, pid, s, h.palm + gsm(way, 1.5) * amp[:, None], h.n, (amp > 1e-4).astype(float), cw=np.zeros(n))
 
+    def settle(self, pid, s, on, n_to):
+        """a ball that is held: the elbow swings about the line shoulder - wrist to where the forearm lies in the plane of the palm (least bend of the
+        wrist), outside of the own trunk and under the shoulder. Palm and ball do not move."""
+        if not on.any():
+            return
+        A, n = self.A, self.n
+        h, ang = hands(A, pid)[s], np.radians(np.arange(-70, 71, 10))
+        nt, line, caps = norm(n_to), norm(h.wr - h.sh), [c for c in self.caps(pid) if c[0] in ('trunk', 'head')]
+        out, up = self.frame(pid)[1] * (1 if s == 'R' else -1), self.X[:, 2] - h.sh[:, 2]
+        rad, cost, el = next(c[3] for c in self.caps(pid) if c[0] == 'forearm' + s), np.zeros((n, len(ang))), []
+        for j, a in enumerate(ang):
+            e = h.sh + qrot(from_rotvec(line * a), h.el - h.sh)
+            bend = np.degrees(np.arcsin(np.clip(dot(norm(h.wr - e), nt), -1, 1))) + 14.0        # the hand of the rig leans 14 deg away from its palm
+            cost[:, j] = (bend / 25.0)**2 + 0.25 * a * a + 30 * np.maximum(0, e[:, 2] - h.sh[:, 2] + 0.06)**2 + (np.maximum(0, -0.09 - dot(e - h.sh, out)) / 0.05)**2
+            for part, c0, c1, r in caps:
+                for u in ((0.0, 0.5) if part == 'trunk' else (0.0,)):
+                    cost[:, j] += (np.maximum(0, r + rad + 0.01 - seg_dist(e + (h.wr - e) * u, c0, c1)[0]) / 0.02)**2
+            el.append(e)
+        k = np.exp(-2.0 * (cost - cost.min(1, keepdims=True)))
+        turn = (k * ang).sum(1) / k.sum(1)
+        i, t = np.where(on)[0], np.arange(n)
+        j = np.clip(np.searchsorted(i, t), 0, len(i) - 1)
+        a = gsm(turn[np.where(np.abs(t - i[j]) <= np.abs(t - i[np.maximum(j - 1, 0)]), i[j], i[np.maximum(j - 1, 0)])][:, None], 5.0)[:, 0]
+        e = h.sh + qrot(from_rotvec(line * a[:, None]), h.el - h.sh)
+        way = smooth(1 - distance(on) / (0.30 * self.fps)) * gsm(1 - smooth((up - 0.25) / 0.20)[:, None], 3.0)[:, 0] * self.hold_elbow      # over the head a bent wrist is right
+        arm_ik(A, pid, s, h.palm, n_to, way, cw=way, pole_to=norm(e - h.sh), pole_w=way, ease=EASE)
+
     def clear_fingers(self, pid, s, held):
         """fingers of a hand on the ball that would go through the own face or chest turn about the palm normal (palm and ball do not
         move): smallest turn that clears them, one direction per spell, smooth in time"""
@@ -838,6 +866,8 @@ class Refit:
                     rt, busy = self.frame(pid)[1], (on & (w[:, 0] > 0.3)) | led['fly'][s]
                     po = dict(pole_to=-fwd * ELBOW[0] - UP * ELBOW[1] + rt * (ELBOW[2] * (1 if s == 'R' else -1)), pole_w=smooth(1 - distance(busy) / (0.25 * self.fps)) * led['pole'] if busy.any() else np.zeros(n))
                 r = arm_ik(A, pid, s, h[s].palm + d, n_to, (np.abs(d).sum(1) > 1e-5).astype(float), cw=cw, ease=0.0 if self.rhythm_mode == 'authored' else EASE, **po)
+                if self.hold_elbow:
+                    self.settle(pid, s, on & (w[:, 0] < 0.3), n_to)
                 stat['wrist_move_max'] = max(stat['wrist_move_max'], float(r['disp'].max()))
                 far = on & (r['gap'] > 0.02)                     # the arm is already straight: the body has to come down / closer
                 stat['out_of_reach_frames'] += int(far.sum())
@@ -1034,9 +1064,10 @@ def main():
     ap.add_argument('--play', required=True); ap.add_argument('--anim', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--report'); ap.add_argument('--wrist', type=float, default=0.08); ap.add_argument('--dribble-wrist', type=float, default=0.14)
     ap.add_argument('--rhythm', choices=['file', 'authored', 'natural'], default='natural'); ap.add_argument('--keep-arms', action='store_true')
+    ap.add_argument('--hold-elbow', type=float, help='0..1: the elbows of a held ball swing to where the wrist bends least (default 1, 0 with --rhythm authored)')
     a = ap.parse_args()
     play = json.load(open(a.play))
-    r = refit(a.anim, play, wrist=a.wrist, dribble_wrist=a.dribble_wrist, arms=not a.keep_arms, rhythm=a.rhythm)
+    r = refit(a.anim, play, wrist=a.wrist, dribble_wrist=a.dribble_wrist, arms=not a.keep_arms, rhythm=a.rhythm, hold_elbow=a.hold_elbow)
     A = r.A
     A.save(a.out)
     if a.report:

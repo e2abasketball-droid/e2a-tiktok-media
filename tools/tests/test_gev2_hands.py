@@ -134,3 +134,17 @@ console.log(JSON.stringify({at: ballAt(a, tf)[2] - R, low: low - R, lowPlain: lo
     assert abs(o['at']) < 1e-5 and o['low'] > -1e-4 and o['off'] < 4e-4
     assert o['lowPlain'] > 0.02                          # without the event the ball turned round in the air
     assert 0.02 <= o['flat'] <= 0.045 and o['round'] == 0 and o['none'] == 0
+
+
+def test_elbows_of_a_caught_ball_take_the_bend_out_of_the_wrists():
+    """hold_elbow: the elbows swing to where the wrists of the catch bend less; the palms stay on the ball and the ball on its way"""
+    out = []
+    for k in (0.0, 1.0):
+        A, play, _ = P.build('skip')
+        r = RF.Refit(A, play, hold_elbow=k)
+        r.run()
+        out.append((L.figures(r.A)['reception'], np.array(r.A.ball.pos)))
+    (a, X0), (b, X1) = out
+    assert b['wrist'][0] <= a['wrist'][0] - 4 and b['wrist'][2] <= a['wrist'][2] - 4, (a['wrist'], b['wrist'])
+    assert b['palm'][1] < a['palm'][1] + 0.3 and b['through'] < 0.5
+    assert np.abs(X0 - X1).max() < 0.005
