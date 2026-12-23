@@ -478,10 +478,10 @@ class Run:
     def make_film(self):
         b = Path(self.a.bundle) if self.a.bundle else self.out / 'bundle'
         if not self.a.bundle:
-            self.sh(['bash', 'scripts/gev2-bundle.sh', b], long=True)
+            self.sh(['bash', 'scripts/gev2-bundle.sh', b], long=True, env={'GEV2_SEQ': '/none', **self.env})
         elif not (b / f'public/gev2/anim/{self.id}.anim.json').exists():
             raise Fault(f'El paquete {b} no lleva los cuerpos de {self.id}: quita --bundle y se prepara uno.')
-        self.sh(['node', 'scripts/gev2-export.mjs', self.edit, self.film, '--preset', 'reel' if self.a.final else 'draft', '--serve', b])
+        self.sh(['node', 'scripts/gev2-export.mjs', self.edit, self.film, '--preset', 'reel' if self.a.final else 'draft', '--serve', b, '--budget', '50'])            # short turns at the lock: others wait too
         if not self.film.exists():
             raise Fault('La exportación ha terminado sin película; mira log.txt.')
         q = self.judges('qc-film', self.film)

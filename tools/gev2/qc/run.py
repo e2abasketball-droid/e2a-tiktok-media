@@ -6,6 +6,7 @@
 bodies    feet that slide, sink or float, joint limits, jumps, bodies through each other
 ball      physics, hands, travel, dribble (tools/gev2/ball/validate.py)
 tactics   movement, legal screens, spacing, events that are true (tools/gev2/tactics)
+basketball  the game: possession, ball carried, lines of the court, foot on the three-point line, impossible passes, helpers and close-outs, rings that shake
 camera    essential players, ball, references, cuts, movement (src/gev2/cam/check.ts)
 graphics  two overlays at most, reading time, safe area, words on each other, red only for an error
 picture   needs --video: black, blank, repeated frames, flashes, flicker, clipped, crushed, ball contrast, size on a phone
@@ -21,6 +22,7 @@ import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import evidence  # noqa: E402
+import judge_basketball21  # noqa: E402
 import judge_bodies  # noqa: E402
 import judge_camera  # noqa: E402
 import judge_game  # noqa: E402
@@ -29,7 +31,7 @@ import judge_picture  # noqa: E402
 from piece import Piece, find  # noqa: E402
 
 NOTE = 'A PASS here is NOT an approval for publishing. It only says that no judge found a fault it knows; people look at the picture and the owner decides.'
-JUDGES = {'bodies': judge_bodies.judge, 'ball': judge_game.ball, 'tactics': judge_game.tactics, 'camera': judge_camera.judge, 'graphics': judge_graphics.judge}
+JUDGES = {'bodies': judge_bodies.judge, 'ball': judge_game.ball, 'tactics': judge_game.tactics, 'basketball': judge_basketball21.judge, 'camera': judge_camera.judge, 'graphics': judge_graphics.judge}
 ORDER = {'FAIL': 0, 'WARN': 1, 'INFO': 2}
 
 
@@ -57,7 +59,7 @@ def run(spec, video=None, only=None, piece=None):
     F.sort(key=lambda f: (ORDER[f['level']], f.get('t', 1e9), f['cat']))
     return {'schema': 'e2a.gev2.qc/v1', 'note': NOTE, 'spec': os.path.abspath(spec), 'video': video and os.path.abspath(video), 'seconds': round(p.seconds, 3), 'shots': len(p.shots), 'plays': sorted({s.id for s in p.shots}),
             'verdict': verdict(F), 'judges': {k: {'verdict': verdict([f for f in F if f['cat'] == k]), **{lv: sum(f['cat'] == k and f['level'] == lv for f in F) for lv in ORDER}, 'seconds': secs[k]} for k in secs},
-            'not_run': [k for k in ('bodies', 'ball', 'tactics', 'camera', 'graphics', 'picture') if k not in secs], 'broken': broken, 'findings': F, 'measured': info}
+            'not_run': [k for k in ('bodies', 'ball', 'tactics', 'basketball', 'camera', 'graphics', 'picture') if k not in secs], 'broken': broken, 'findings': F, 'measured': info}
 
 
 def table(r, most=30):
