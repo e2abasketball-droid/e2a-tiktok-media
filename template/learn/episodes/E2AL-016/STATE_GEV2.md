@@ -13,3 +13,15 @@ same voice take, same tactics and corrections (V2); new picture. Do not publish.
   `python3 tools/gev2/learn/bridge.py <props.json> --mix <mix.wav> --out <dir>`. Waiting for its working commit.
 - Next: bridge test on 2–3 shots (stance close-up, controlled closeout, long rotation) → compare with V2 stills → full render
   in the cloud (on V3 if frozen and better) → QC → e2a-learn-masters own branch + PR (do not delete current masters).
+
+## Timings (from e2al016.meta.json, s)
+Intro 0 · Why closeouts matter 12.09 · Stance 33.89 · Footwork 59.15 · Controlled closeout 87.98 · Vs shooter 117.17 ·
+Vs driver 136.93 · Influencing direction 168.31 · Recovering after helping 190.77 · Long rotation 209.55 ·
+Common mistakes 234.45 · Key takeaways 281.69 · Summary 305.76 · Outro 320.34 · end 327.12 (9,814 frames @30).
+46 shots over 17 plays (pos, ctrl, m-overrun, late, help, stance, m-upright, footwork, influence, shooter, nonshooter,
+driver, triple, long, m-nobal, m-straight, m-angle).
+
+## Bridge test shots (compare against V2 stills at the same frame)
+1. 33.89–51.9 `stance` side close-up (pitch 60, yaw -75, fov 30): bodies, knees, hands — hardest realism case.
+2. 93.9–105.68 `ctrl` controlled closeout sprint→chop→arrive: footwork and planted-foot drift (known V2.1 weakness 2.5 cm).
+3. 209.55–219.5 `long` long rotation (help + recover, 2 defenders moving): wide camera, readability.
