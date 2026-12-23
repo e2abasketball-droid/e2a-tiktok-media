@@ -476,7 +476,7 @@ def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39
 def net(S, me, make, rel, beats, **k):
     """the answer: under the board with a long lens, on the side of the shooter; the gold light of the board burns with the make"""
     d = unit(S.at(me, 'pelvis', rel)[:2] - RIM[:2])
-    x = -2.34 * d[1] + 0.2 if abs(d[1]) > 0.35 else math.copysign(2.1, d[0])
+    x = -2.34 * d[1] + 0.1 if abs(d[1]) > 0.35 else math.copysign(2.1, d[0])
 
     def cam(p, t):
         return np.array([RIM[0] + x, RIM[1] + 3.1, 1.25]) + hand(p, 0.6, 7), np.array([0.0, 1.62, 2.93]), 20.5 - 0.8 * p
