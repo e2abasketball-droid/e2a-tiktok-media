@@ -42,6 +42,7 @@ CHAPTERS = [('players', 'Players', 'signatureV2', [(['O2'], 'start')]),
             ('read', 'Explanation', 'signatureV2', [(['O1', 'O4', 'O5'], 'start'), (['O5'], 'LOB')])]
 
 BOARDS = ('spain-wide', 'court', 'materials')      # chapters where the new picture has letters or skin behind the word: a shade under it
+OLD_KITS = {'O': 'whiteGold', 'X': 'navy'}         # the colours of the old pictures: the white player before the sweep is the white player after it
 CORNER = ('court', 'camera')                       # chapters whose old picture has the basket in the corner of the logo: the logo comes with the new picture
 
 
@@ -73,8 +74,9 @@ def new_shot(name, style, cam):
             shot[k] = p[k]
     if (K.PLAYS / f"{p['play']}.intel.json").exists():
         shot['intel'] = K.intel(p['play'])
+    shot['overrides'] = {**shot.get('overrides', {}), 'kits': OLD_KITS}
     if name == 'materials':
-        shot['overrides'] = {**shot.get('overrides', {}), 'dof': {'aperture': 0.12, 'range': 0.4}}          # so close a lens has no sharp stands
+        shot['overrides']['dof'] = {'aperture': 0.12, 'range': 0.4}          # so close a lens has no sharp stands
     if p.get('empty'):
         shot['players'] = {k: {'hide': True} for k in shot['play']['tracks']}      # nobody on the court
     shot['cam'] = cam
