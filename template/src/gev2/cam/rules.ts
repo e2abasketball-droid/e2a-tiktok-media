@@ -68,10 +68,11 @@ export const badCut = (s: Stage, t: number, hold = 0.45): string | null => {
   for (const e of s.events('screen_impact')) if (t > e.t0 - 0.12 && t < e.t0 + hold) return `contact ${e.players[0]}-${e.players[1]}`;
   return null;
 };
-/** nearest play time where a cut is allowed (inside [a, b]) */
+/** nearest play time where a cut is allowed (inside [a, b]); the last picture of the shot before is one frame earlier: it has to be fine too */
 export const goodCut = (s: Stage, t: number, a = 0, b = s.duration): number => {
-  if (!badCut(s, t)) return t;
-  for (let d = 0.02; d < b - a; d += 0.02) for (const k of [-1, 1]) { const x = t + k * d; if (x >= a && x <= b && !badCut(s, x)) return Math.round(x * 100) / 100; }
+  const bad = (x: number) => badCut(s, x) ?? badCut(s, x - 0.04);
+  if (!bad(t)) return t;
+  for (let d = 0.02; d < b - a; d += 0.02) for (const k of [-1, 1]) { const x = t + k * d; if (x >= a && x <= b && !bad(x)) return Math.round(x * 100) / 100; }
   return t;
 };
 export type {Orbit};
