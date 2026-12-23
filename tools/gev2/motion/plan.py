@@ -24,6 +24,7 @@ def bump(n, a, b, up, down):
 
 
 DUNK_ROOM = 2.3              # m: a defender this close to a dunk either challenges it or is beaten
+LATE = 5                     # frames: the challenger of a dunk leaves the floor after the finisher
 CLEAR = 1.45                 # m: how far a beaten defender stays from the man who dunks
 
 
@@ -70,7 +71,8 @@ def roles(play, tr, n):
                 near += 1
                 rim = np.linalg.norm(tr[k][f0] - RIM)
                 r['kind'] = 'jump' if d[k] < 1.0 or v[k] < RUNNING and d[k] < 1.9 else 'closeout'
-                r['both'] = bool(e['type'] == 'layup' and near == 1 and rim < 2.6)       # rim protector: straight up, both arms
+                r['both'] = bool(e['type'] == 'layup' and near == 1 and rim < 2.6 and k != up)       # rim protector: straight up, both arms
+                r['late'] = k == up                                                         # a dunk is challenged late, with one hand, from the side
             elif d[k] < 4.8:
                 r['kind'], r['both'] = 'active', False
             else:
@@ -81,6 +83,9 @@ def roles(play, tr, n):
 
 def second_later(react, lag=8):
     """two men who jump at the same shot do not jump like one: the one who is farther away leaves the floor 0.13 s later"""
+    for r in (r for rs in react.values() for r in rs):
+        if r.pop('late', False):
+            r['f0'] += LATE
     for f0 in {r['f0'] for rs in react.values() for r in rs}:
         for r in sorted((r for rs in react.values() for r in rs if r['kind'] == 'jump' and r['f0'] == f0), key=lambda r: r['dist'])[1:]:
             r['f0'] += lag

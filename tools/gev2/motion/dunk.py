@@ -20,6 +20,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', 'ball'))]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))      # tools/: `common` and `states` by their full names, the Lab has them too
+import impact  # noqa: E402
 from anim import Anim, Rig, qconj, qmul, qrot, rle  # noqa: E402
 from engine import Foot, decay, fk, foot_angles, foot_quat, leg_ik  # noqa: E402
 from layers import IX, REST, arm_ik, cloth, morphs, splice  # noqa: E402
@@ -34,7 +35,7 @@ T = dict(splice=-0.81, push=-0.655, plant=-0.615, low=-0.545, takeoff=-0.385, gr
 EARLY = 7                           # frames before that landing at which the dunk takes over: it chooses where the foot comes down
 PELVIS = 1.925                      # height of the pelvis at the make: the lowest one from which both palms still push the ball through the plane of the ring
 SEAT = (0.104, 0.016)               # where a tube of 19 mm lies in the closed hand of the athlete (m from the wrist: along the fingers, in front of the palm), measured on the mesh
-SCALE = 0.9594                      # ... for a man of 2.015 m (sc of the rig); others: `reach`
+SCALE = 0.9594                      # PELVIS and LOW are for a man of 2.015 m (sc of the rig); a smaller one has to jump higher: 1.17 m of trunk and arm per unit of sc
 R_MAKE = 0.485                      # pelvis to the axis of the ring at the make: the forearms pass in front of the iron
 STEP, AHEAD = (0.55, 0.95), 0.40    # length of the last step (m), and how far in front of the pelvis the last foot comes down
 ONE = 0.07                          # the left hand leaves the ring first (s)
@@ -187,9 +188,10 @@ def dunk(A, play, e):
         plantL = at(rL, 0.055)
         anchorR = at(r1, float(np.clip(lat(ballA['R'][a1]), -0.13, -0.06)))
         # ---- pelvis: stance by curves, flight and hang from the centre of mass
+        top = PELVIS + 1.17 * round(SCALE - sc, 3)
         hb = ha.copy() if out is None else out['h'].copy()
         if out is None:
-            hb[a1:] = at(np.interp(t[a1:], [K['splice'], K['takeoff'], tm, n / FPS], [2.0, rt, R_MAKE, 0.3]), 0 * t[a1:], np.interp(t[a1:], [K['splice'], K['takeoff'], tm, tl, n / FPS], [0.98, 1.20, PELVIS, 1.1, 1.1]))
+            hb[a1:] = at(np.interp(t[a1:], [K['splice'], K['takeoff'], tm, n / FPS], [2.0, rt, R_MAKE, 0.3]), 0 * t[a1:], np.interp(t[a1:], [K['splice'], K['takeoff'], tm, tl, n / FPS], [0.98, 1.20, top, 1.1, 1.1]))
         arms(rig, qb, hb, sc, t, tm, tl, K, F, S, e_, A, pid, X0, Pa, qa, final=False)
         P = fk(rig, qb, hb, sc)
         c = com(rig, qb, P, sc) - hb
@@ -202,7 +204,7 @@ def dunk(A, play, e):
         hipL = P[i0, IX['thigh.L']] - hb[i0]
         dxy = np.linalg.norm((at(rt, 0.0) + hipL - ank)[:2])
         zt = ank[2] + np.sqrt((0.985 * (l1 + l2))**2 - dxy**2) - hipL[2]
-        p0, p1 = at(rt, 0.0, zt) + c[i0], at(R_MAKE, 0.0, PELVIS) + c[i1]
+        p0, p1 = at(rt, 0.0, zt) + c[i0], at(R_MAKE, 0.0, top) + c[i1]
         dt = (i1 - i0) / FPS
         v0 = (p1 - p0) / dt + 0.5 * G * dt * UP
         tt = np.arange(0, ig - i0 + 1) / FPS
@@ -279,7 +281,7 @@ def dunk(A, play, e):
             """the foot in the air from frame a (position, speed) to where it stands at frame b, turned in on the way"""
             m = f[a:b]
             tgt[a:b] = herm(t[a:b], t[a], p0, v0, t[b], tgt[b], v1) + UP * (lift * np.sin(np.pi * (m - a) / (b - a))**2)[:, None]
-            q0 = (qa if a == a0 else qf)[max(0, a - (a != a0)), ft]  if a == a0 else qf[a - 1]
+            q0 = qa[a, ft] if a == a0 else qf[a - 1]
             rel = rotvec(qmul(qf[b:b + 1], qconj(q0[None])))[0]
             qf[a:b] = qmul(expmap(smooth01((m - a) / (b - a))[:, None] * rel), np.broadcast_to(q0, (len(m), 4)))
             qt[a:b] = qf[a:b]
@@ -382,13 +384,39 @@ def dunk(A, play, e):
         if i < a0:
             tags.append([i, v])
     p.tags = tags + [[a0, 'dunk'], [fl, 'land'], [b, 'idle']]
+    react = under_the_dunk(A, play, pid, tm)
     # ---- the ball after the hands
     ir = int(np.ceil(tm * FPS - 1e-6)) + 1            # first frame out of the hands: the one after the ring plane
     vr = (X[ir - 1] - X[ir - 2]) * FPS
     ball_after(A, pid, X, ir, vr, F, S, K, tm, palm)
-    return {'player': pid, 'make': round(tm, 3), 'takeoff': round(K['takeoff'], 3), 'grab': round(K['grab'], 3), 'letgo': round(K['letgo'], 3), 'land': round(tl, 3), 'v_up': round(float(out['v0'][2]), 2),
+    return {'player': pid, 'ducks': react, 'make': round(tm, 3), 'takeoff': round(K['takeoff'], 3), 'grab': round(K['grab'], 3), 'letgo': round(K['letgo'], 3), 'land': round(tl, 3), 'v_up': round(float(out['v0'][2]), 2),
             'v_forward': round(float(-(out['v0'] @ e_)), 2), 'pelvis_make': round(float(hh[int(round(tm * FPS)), 2]), 3), 'pelvis_top': round(float(hh[:, 2].max()), 3), 'pelvis_stand': round(float(np.median(hh[-20:, 2])), 3),
             'landing_speed': round(float(-out['vh'][2]), 2), 'flight_s': round(tl - K['takeoff'], 2), 'path': [[round(i / FPS, 3), *np.round(hh[i, :2], 3).tolist()] for i in range(a0, n, 3)]}
+
+
+def under_the_dunk(A, play, pid, tm, reach=2.3):
+    """the defenders beside a dunk react: whoever stands turns away and ducks when the ball goes through, whoever jumped at it does so after his landing"""
+    team = {x['id']: x['team'] for x in play['players']}
+    m, out = int(round(tm * FPS)), []
+    for k, p in A.players.items():
+        v = p.hips[m, :2] - A.players[pid].hips[m, :2]
+        if team[k] == team[pid] or np.linalg.norm(v) > reach:
+            continue
+        down = p.feet[:, :, 3].max(1) > 0.5
+        air = next((f for f in range(m - 10, m + 12) if not down[f]), None)                    # a man in the air finishes his jump first
+        f0 = m - 2 if air is None else next((f for f in range(max(air, m), A.n) if down[f]), A.n) + 5
+        if f0 > A.n - 40:
+            continue
+        rig = Rig.get(p.rig)
+        qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
+        y = float(yaw_of(qc[f0:f0 + 1, IX['chest']])[0])
+        near = 'L' if (-v @ np.array([-np.sin(y), np.cos(y)])) > 0 else 'R'
+        jumped = f0 > m
+        qc, p.hips = impact.duck(rig, qc, p.hips, p.sc, f0, v, near, **(dict(deg=14.0, sink=0.03, turn=40.0) if jumped else {}))
+        p.q = qmul(qc, np.broadcast_to(rig.R, qc.shape))
+        p.morph = morphs(rig, qc, p.morph_names)
+        out.append([k, round(f0 / FPS, 2), 'after his jump' if jumped else 'standing'])
+    return out
 
 
 def arms(rig, q, h, sc, t, tm, tl, K, F, S, e_, A, pid, X0, Pa, qa, final):
