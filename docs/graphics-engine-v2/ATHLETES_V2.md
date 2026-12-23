@@ -250,4 +250,9 @@ shoe; `edit_sheets.py world` renders it again.)
 - Closest shots: calves and forearms are smooth (form, no veins or fine muscle lines), on light forearms faint facets show when an arm fills the frame, the
   opening of the shorts has 30 corners per leg, the toe box of the shoe is a little flat and its pull tab shows a slit from the side.
 - An arm stretched far back (O2 in `gev2-iso`, 2.4 s) still leaves a small dent in the strap.
-- LOD1 looks like LOD0 up to about 350 px body height (compared as shaded drawings without textures); strap edges have small nicks when closer.
+- The end of the jersey shows as a thin sliver under the elastic of the shorts in 27 of 300 waist views (9 %; five plays, five bodies, more than 25 mm2, worst
+  272 mm2: O2 in `gev2-iso`, 2.4 s). It has the colour of the jersey, so it reads as a small fold. Repair for the next build: lift the hem in `tuck_in`
+  (`build_a4.py`) to 8 mm above the lower edge of the elastic; today it ends 5 mm below it.
+- LOD1 looks like LOD0 up to about 350 px body height (compared as shaded drawings without textures). Tier `DEVELOPMENT`, so every `--preset draft`, uses it at
+  any size: a draft close-up shows a dark notch in the skin beside the collar, a grey patch under the waist (the elastic sinks into the shorts) and nicked
+  strap edges. The full body at the same camera and moment (O2 in `gev2-iso`, 1.15 s) has no notch and a whole elastic. Judge close-ups in `PRODUCTION`.
