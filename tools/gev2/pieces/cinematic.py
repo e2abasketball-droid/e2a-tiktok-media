@@ -5,23 +5,28 @@
   python3 tools/gev2/pieces/cinematic.py gev2-iso edit.json --sheet s.jpg    # + contact sheet of the shots in ONE world: PRODUCTION look, half size, 1 s per frame
   python3 tools/gev2/pieces/cinematic.py gev2-hammer edit.json               # first draft for another play (a pass and a corner three)
 
-Shots of gev2-iso. Beat = 0.4286 s; beat 0 = second 3.40 of the music: hits on beats 0, 8, 16, 24, 32, the drop on 6, silence from 26 to 30, impact on 30.5.
- #  beats      what we see                      why                              camera, lens                                     text
- 1  0 - 8      dark hall, two outlines,         who against whom; the hall goes  a hand above the floor, square to the two,       -
-               lights on at beat 6              on with the drop                 slow push, gold light behind attack, cold behind defence
- 2  8 - 12     ball, then the defender's feet   where the answer is              behind the ball, 30 degrees, focus pull          Read his feet.
- 3  12 - 14    face of the attacker             he has seen it                   over the defender's shoulder                     -
- 4  14 - 16    face of the defender, eyes down  he watches the ball              over the attacker's shoulder                     -
- 5  16 - 24    change of direction, 0.3 x       the weight goes the wrong way    low, beside the defender, goes with the ball     Show him the middle. / Go when he leans.
- 6  24 - 26    the drive, 0.75 x                speed                            beside him at hip height                         -
- 7  26 - 28    the helper steps in              the second defender decides      over the helper's shoulder                       Now the help comes.
- 8  28 - 32    pull-up; silence until release   rise before he arrives           low behind the shooter, rim in the picture       Rise before he arrives.
- 9  32 - 33.5  net                              the answer                       under the board, long lens                       -
- 10 33.5 - 36  highest point, the picture       remember this                    in front of him, both hands in his face, motto   -
- 11 36 - 40    closing on navy                  signature                        -                                                Read it. Then play it.
+Shots of gev2-iso. Beat = 0.4286 s; beat 0 = second 3.40 of the music: hits on beats 0, 8, 16, 24, 32, 36, the drop on 6, silence from 26 to 30, impact on 30.5.
+ #  beats        what we see                      why                              camera, lens                                       text
+ 1  0 - 8        dark hall, two outlines,         who against whom; the hall goes  a hand above the floor, square to the two, slow    -
+                 lights on at beat 6              on with the drop                 push; gold edge behind attack, cold behind defence
+ 2  8 - 12       ball, then the defender's feet   where the answer is              push into the ball (depthPush), behind the ball,   Read his feet.
+                                                                                   30 degrees, focus pull from the ball to the shoe
+ 3  12 - 14      face of the attacker             he has seen it                   over the defender's shoulder                       -
+ 4  14 - 16      face of the defender, eyes down  he watches the ball              over the attacker's arm                            -
+ 5  16 - 24      change of direction, 0.39 x      the weight goes the wrong way    knee height beside the defender, goes with the     Show him the middle. / Go when he leans.
+                                                                                   ball, whole bodies
+ 6  24 - 26      the drive, 0.77 x                speed                            beside him at hip height, room in front of him      -
+ 7  26 - 28      the helper steps in, 0.55 x      the second defender decides      over the helper's shoulder, he stays soft            Now the help comes.
+ 8  28 - 32      pull-up; silence until release   rise before he arrives           low behind the shooter, rim in the picture; the     Rise before he arrives.
+                                                                                   focus leaves with the ball
+ 9  32 - 33.5    net, match cut on the ball       the answer                       under the board, 20 degrees                         -
+ 10 33.5 - 35.7  highest point, nearly still      remember this picture            low in front of him, both hands in his face, motto  -
+ 11 35.7 - 39.7  closing on navy                  signature                        -                                                  Read it. Then play it.
+Sounds (E2A library, under the music): lamps on (6), push into the ball (8), riser that ends with the release (30.5), shutter of the picture (33.5).
 
-Everything is computed: who (intelligence of the play), when (marks and ball events), where (bodies of the baked animation). For another play change
-`roles()` or write another `story_*()` from the same shots; no coordinates of players anywhere. Lamps move with the camera of the shot (`film()`), as on a set.
+Everything is computed: who (intelligence of the play), when (marks and ball events), where (bodies of the baked animation). For another play: copy a `story_*()`, put other
+people and other seconds into the set-ups (`dark_hall`, `ball_and_feet`, `face`, `turn`, `drive`, `help_in`, `clash`, `jumper`, `net`, `picture`), run the camera validator and the
+sheet. No coordinates of players anywhere. Lamps move with the camera of the shot (`film()`), as on a set.
 """
 import argparse
 import json
@@ -371,7 +376,9 @@ def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39
         return np.array([*(o[:2] - f * d), 0.32 + 0.10 * q]) + hand(p, 0.6, 6) + kick(p, (hit - beats[0]) * BEAT, 0.5), np.array([*(o[:2] + f * 0.5 + n * aim), z + tilt * up]), fov
     c = cam(1.0, rel)
     F = lambda **q: film(c, gold=-1, az=105, el=36, **q)   # noqa: E731
-    return Shot('jump shot', *beats, time, cam, on_body(S, me, 0.4, 0.2, 0.10, 0.8),
+    body = on_body(S, me, 0.4, 0.2, 0.10, 0.8)
+    lens = lambda p, t: (mix(body(p, t)[0], S.at('ball', '', t), ease((t - rel - 0.06) / 0.30)), 0.10, 0.8)   # noqa: E731   (the focus leaves with the ball)
+    return Shot('jump shot', *beats, time, cam, lens,
                 [(beats[0], F(rim=[1.5, 1.7], hall=0.42)), (hit - 0.1, F(rim=[1.6, 1.8], hall=0.42)), (hit + 0.1, F(rim=[2.2, 2.2], hall=0.6, ev=0.25)), (hit + 1.1, F(rim=[1.6, 1.8], hall=0.5))],
                 'up before the second hand is there', [me], role='hero', allow=['angle', 'line', 'flight'], **k)
 
@@ -397,7 +404,8 @@ def picture(S, me, rel, beats, off=34, D=4.9, look=0.32, boards=0.0, **k):
         w, d = math.radians(w0 + 2.0 * ease(p / 1.2)), D - 0.18 * p
         return np.array([*(o[:2] + np.array([math.sin(w), math.cos(w)]) * d + r * look), 0.30]) + hand(p, 0.3, 8), np.array([*(o[:2] + r * look), 1.68]), 35
     c = cam(0.5, rel)
-    return Shot('the picture', *beats, [(beats[0], rel - 0.034), (beats[1], rel - 0.002)], cam, on_body(S, me, 0.5, 0.1, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=80, el=34, rim=[1.8, 1.8], hall=0.5))],
+    F = lambda **q: film(c, gold=-1, az=80, el=34, rim=[1.8, 1.8], hall=0.5, **q)   # noqa: E731   (one soft flash with the shutter)
+    return Shot('the picture', *beats, [(beats[0], rel - 0.034), (beats[1], rel - 0.002)], cam, on_body(S, me, 0.5, 0.1, 0.11, 0.45), [(beats[0], F(ev=0.45)), (beats[0] + 0.9, F())],
                 'remember this picture', [me], role='hero', allow=['angle', 'line'], boards=boards, **k)
 
 
