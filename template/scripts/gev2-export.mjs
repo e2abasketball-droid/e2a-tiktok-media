@@ -1,6 +1,6 @@
 // E2A Graphics Engine V2: finished file from an edit (Gev2Edit JSON, docs/graphics-engine-v2/EDIT.md).
 //   node scripts/gev2-export.mjs edit.json out.mp4 [--preset reel|tiktok|shorts|learn|square|draft|master] [--serve <bundle>] [--scale 1]
-//        [--segment 45] [--range 0-89] [--step 1] [--tier PRODUCTION] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force] [--keep]
+//        [--segment 45] [--range 0-89] [--step 1] [--tier PRODUCTION] [--px 1.5] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force] [--keep]
 // The piece is rendered in segments (one short hold of tools/gev2/lock.sh each) as single FRAMES and encoded once at the end: there is no
 // join in the video stream. Every frame is a pure function of its number; the first frame of a segment repeats the last one of the segment
 // before and both are compared (`joins` in the report). Start again after a stop: frames that exist are not rendered twice. After a change of the
@@ -12,6 +12,8 @@
 // --ask 3 = three segments wait for the lock at the same time (still one renders); --plan = only write the segment jobs (<frames>/seg_*.json,
 // run each with `tools/gev2/lock.sh node scripts/gev2-export.mjs --worker <job>`) and leave.
 // The rules of EDIT.md that a machine can check are checked first: a FAIL stops the export (--force goes on), --lint only prints them.
+// --px 1.5 = the pictures are drawn 1.5 times larger and reduced when the film is encoded (Lanczos): smoother net, fingers, numbers and soft
+// shadows, about twice the time of the same tier (1080x1920, 4 cores: PRODUCTION 1.6-1.8 s per frame, 2.9-4.0 with --px 1.5).
 // Audio (optional, `audio` of the edit): stems are placed and faded, then ONE fixed gain to -14 LUFS and a true-peak limiter
 // (tools/gev2/audio_finish.py on top of the repository's own loudness meter). No music or voice is ever generated here.
 import {spawn, spawnSync} from 'node:child_process';
@@ -65,6 +67,7 @@ const run = (cmd, a, o = {}) => { const r = spawnSync(cmd, a, {encoding: 'utf8',
 const props = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 if (P.format) props.format = P.format;
 props.tier = opt('tier', P.tier ?? props.tier ?? 'PRODUCTION');
+if (opt('px')) props.px = Number(opt('px'));
 const tracks = [].concat(props.audio ?? []);
 delete props.audio; // the sound is finished here, not in the browser
 const scale = Number(opt('scale', P.scale ?? 1)), seg = Number(opt('segment', 45)), serveUrl = path.resolve(opt('serve', '/tmp/gev2/bundle/v2')), ext = P.frames === 'png' ? 'png' : 'jpg';
@@ -119,8 +122,9 @@ if (sound) {
   fs.writeFileSync(path.join(dir, 'audio.json'), JSON.stringify({duration: n / M.fps, start: first / M.fps, total: M.total / M.fps, lufs: P.lufs, tp: P.tp, tracks: tracks.map((t) => ({...t, src: [t.src, path.join(R, t.src), path.join(T, 'public', t.src)].find((q) => fs.existsSync(q)) ?? t.src}))}));
   loud = JSON.parse(run('python3', [path.join(R, 'tools/gev2/audio_finish.py'), path.join(dir, 'audio.json'), sound]).stdout.trim().split('\n').at(-1));
 }
-const vf = P.prores !== undefined ? ['-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'prores_ks', '-profile:v', String(P.prores), '-pix_fmt', 'yuv422p10le', '-vendor', 'apl0']
-  : ['-vf', `scale=${ext === 'jpg' ? 'in_range=full:in_color_matrix=bt601:' : ''}out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format=yuv420p`, '-c:v', 'libx264', '-preset', P.x264, '-crf', String(P.crf), '-maxrate', P.maxrate, '-bufsize', P.bufsize, '-profile:v', 'high', '-g', String(M.fps * 2), '-movflags', '+faststart'];
+const small = props.px > 1 ? [M.width, M.height].map((x) => 2 * Math.round(x / props.px / 2)).join(':') + ':' : '';      // drawn larger: back to the size of the format
+const vf = P.prores !== undefined ? ['-vf', `scale=${small}out_color_matrix=bt709:out_range=tv${small ? ':flags=lanczos' : ''}`, '-c:v', 'prores_ks', '-profile:v', String(P.prores), '-pix_fmt', 'yuv422p10le', '-vendor', 'apl0']
+  : ['-vf', `scale=${small}${ext === 'jpg' ? 'in_range=full:in_color_matrix=bt601:' : ''}out_range=tv:out_color_matrix=bt709:flags=${small ? 'lanczos+' : ''}accurate_rnd+full_chroma_int,format=yuv420p`, '-c:v', 'libx264', '-preset', P.x264, '-crf', String(P.crf), '-maxrate', P.maxrate, '-bufsize', P.bufsize, '-profile:v', 'high', '-g', String(M.fps * 2), '-movflags', '+faststart'];
 const au = sound ? ['-i', sound] : [], ac = sound ? (P.audio === 'pcm' ? ['-c:a', 'pcm_s24le'] : ['-c:a', 'aac', '-b:a', P.audio, '-ar', '48000']) : ['-an'];
 fs.mkdirSync(path.dirname(path.resolve(out)), {recursive: true});
 const row = path.join(dir, 'step'); // every n-th picture: a row of links without gaps, for ffmpeg
