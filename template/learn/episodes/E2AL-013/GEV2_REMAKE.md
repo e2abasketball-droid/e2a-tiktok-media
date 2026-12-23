@@ -81,3 +81,7 @@ skipclate 4.82 · reb 10.53 · rebbad 9.02 (rebound jump at apex, kick-out; neve
 
 ## Log
 - 23 Dec 23:50Z: plays exported, gev2 bodies bake of all 13 plays started (cloud, tools/gev2/bodies.py), waiting for the bridge commit.
+- 23 Dec 23:55Z: bake of the 13 plays as they are (bodies.py, ea4muq 15b62b8c, ~4 min, --jobs 3). Ball errors (final): skipw/skipcgood/skipclate 0; hpgood/hpin/reb/static 1; hpbad/rot/wtrap/rebbad 2; ctrap 3.
+  trapsoft CRASH compile.py:178 (StopIteration: O5 layup t0 4.884 outside its full_windows window). TRAVEL "pivot foot relanded 0.25–0.38 m" on waiting receivers in 7 plays.
+  Overlapping bodies: ctrap 13 fr, rebbad 65 fr. rebbad: O1 second shot enters at 27° (HOOP) + ball 7.7 cm into O1 arm; ctrap: ball 15 cm into X4 head on the picked-off lob.
+  Reported to the E2AL-001 bridge thread. Fix in the engine (shared) or in the 013 plays without changing the teaching.
