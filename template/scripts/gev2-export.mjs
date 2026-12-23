@@ -110,7 +110,8 @@ const M = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')), n = 
 if (M.total !== total) throw new Error(`the composition has ${M.total} frames, the exporter counted ${total}`);
 if (missing.length) throw new Error(`frames missing: ${missing.slice(0, 10).join(', ')}`);
 // the repeated frame of every join must be the same picture
-const joins = step > 1 ? [] : fs.readdirSync(dir).filter((f) => f.startsWith('joinf') && f.endsWith(ext)).map((f) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-i', path.join(dir, f), '-i', path.join(dir, f.slice(4)), '-lavfi', 'psnr', '-f', 'null', '-'], {encoding: 'utf8'}); const p = /average:(\S+)/.exec(r.stderr)?.[1] ?? '?'; return {frame: Number(f.slice(5, 10)), psnr: p === 'inf' ? 'identical' : Number(p)}; });
+const made2 = (f) => fs.statSync(path.join(dir, f)).mtimeMs; // a repeated picture that is older than its frame belongs to an export from before that frame was deleted and drawn again
+const joins = step > 1 ? [] : fs.readdirSync(dir).filter((f) => f.startsWith('joinf') && f.endsWith(ext) && made2(f) >= made2(f.slice(4))).map((f) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-i', path.join(dir, f), '-i', path.join(dir, f.slice(4)), '-lavfi', 'psnr', '-f', 'null', '-'], {encoding: 'utf8'}); const p = /average:(\S+)/.exec(r.stderr)?.[1] ?? '?'; return {frame: Number(f.slice(5, 10)), psnr: p === 'inf' ? 'identical' : Number(p)}; });
 const bad = joins.filter((j) => j.psnr !== 'identical' && !(j.psnr > 50)); // below 50 dB the two parts are not the same edit (measured: 70 dB and more when they are, 31 dB where the motion file had been baked again between two runs)
 const sound = tracks.length ? path.join(dir, 'audio.wav') : null;
 let loud = null;
