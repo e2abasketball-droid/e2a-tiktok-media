@@ -83,7 +83,7 @@ def old_episode(shots, env='game', look=LOOK2, **more):
     return {'episode': ep}
 
 
-def render(serve, comp, props, pick, scale=1.0, budget=75, tag='job'):
+def render(serve, comp, props, pick, scale=1.0, budget=45, tag='job'):
     """frames {number: file} of one composition; short holds of the render lock until all are there"""
     pick = {int(f): str(x) for f, x in pick.items()}
     left = [f for f, x in pick.items() if not os.path.exists(x)]
@@ -279,18 +279,18 @@ def cached(engine, name, what):
     return d / f"{engine}-{name}-{hashlib.sha1(json.dumps(what, sort_keys=True).encode()).hexdigest()[:10]}.jpg"
 
 
-def old_cells(names, D=None):
-    """all cells of the old engine as shots of ONE episode: time stands still, the frame is taken when its graphics have finished drawing"""
+def old_cells(names, D=None, scale=1.0):
+    """all cells of the old engine as shots of ONE episode: time stands still, the frame is taken when its graphics have finished drawing. scale 0.5 = half size, for strips"""
     D, shots, pick, out, at = D or cells(), [], {}, {}, 0.0
     for n in names:
         x = D[n]
         ov, sc = x.get('old', []), x.get('old_screen', [])
         s = {'play': x['play'], 'seconds': 2.0 if ov or sc else 0.2, 'time': [[0, x['t']], [2.0 if ov or sc else 0.2, x['t']]], 'camera': [{'at': 0, 'rig': x['cam']}], 'ov3': ov, 'screen': sc}
         shots.append(s)
-        out[n] = cached('old', n, [s, LOOK2, 'game'])
+        out[n] = cached('old', n, [s, LOOK2, 'game'] + ([scale] if scale != 1 else []))
         pick[round((at + (min(x.get('age', 1.4), 1.6) if ov or sc else 0.1)) * 30)] = out[n]
         at += s['seconds']
-    render(OLD, 'Tactical3D', old_episode(shots), pick, tag='old cells')
+    render(OLD, 'Tactical3D', old_episode(shots), pick, scale, tag='old cells')
     return out
 
 
