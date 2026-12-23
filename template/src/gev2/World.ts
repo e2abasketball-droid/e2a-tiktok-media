@@ -58,6 +58,8 @@ export type Gev2Spec = VfxSpec & {
   players?: Record<string, Partial<{character: Character; num: string; skin: number | string; hair: number | string; kit: any; model: AthleteModel; hide: boolean}>>;
   shotClock?: number;
   house?: HouseKey[];
+  /** seconds added to the clock of the LED boards: which words stand behind the players of this shot (the text runs 0.022 of its loop per second) */
+  boards?: number;
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
   profile?: boolean;
   /** 'mask' = flat colours per team, ball and floor instead of the picture (tools/gev2/legibility.py) */
@@ -289,7 +291,7 @@ export class World {
     this.court.commit(n);
     const tF = performance.now();
     const mk = this.events.find((e) => e.k === 'make')?.t;
-    this.arena.update({t, clip, cam: this.camera.position, make: mk});
+    this.arena.update({t, clip: clip + (spec.boards ?? 0), cam: this.camera.position, make: mk});
     if (spec.shotClock !== undefined) this.arena.setClock(String(Math.max(0, Math.ceil(spec.shotClock - t)))); else this.arena.setClock('24');
     const focus = this.focusAt(clip, t, k);
     const tier = this.pipe.tier;

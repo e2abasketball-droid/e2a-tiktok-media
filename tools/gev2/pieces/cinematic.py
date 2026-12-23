@@ -37,7 +37,7 @@ sys.path.insert(0, str(R / 'tools/gev2'))
 from anim import Anim  # noqa: E402
 
 FPS, BEAT = 30, 60 / 140
-MUSIC = {'src': 'music/cinematic/cine-08.mp3', 'from': 3.40, 'fadeIn': 0.02, 'fadeOut': 0.9}
+MUSIC, MUSIC_LUFS = {'src': 'music/cinematic/cine-08.mp3', 'from': 3.40, 'fadeIn': 0.02, 'fadeOut': 0.9}, -13.3     # ebur128 of these 17 s
 RIM = np.array([0, 1.575, 3.05])
 frame = lambda beat: round(beat * BEAT * FPS)   # noqa: E731
 
@@ -188,10 +188,11 @@ def fit(S, keys, ts, who, m=(0.07, 0.07, 0.10, 0.10), ball=True, calm=0.45, far=
 # ------------------------------------------------------------------------------------------------ one shot on the clock of the piece
 class Shot:
     """times are BEATS of the piece. time: [(beat, play second)], cam(p, t) -> (position, look, fov[, roll]) with p = seconds since the cut and t = play second,
-    focus(p, t) -> (point, aperture, range), house: [(beat, {...})]"""
+    focus(p, t) -> (point, aperture, range), house: [(beat, {...})], into: (transition, frames, args) from the shot before,
+    sound: [(id in the E2A library, beat, dB against the music)]"""
 
-    def __init__(s, name, a, b, time, cam, focus, house, why, who, part=None, role='hero', allow=(), text=(), fit=None, **spec):
-        s.name, s.a, s.b, s.time, s.cam, s.focus, s.house, s.why, s.who, s.part, s.role, s.allow, s.text, s.fit, s.spec = name, a, b, time, cam, focus, house, why, who, part, role, list(allow), list(text), fit, spec
+    def __init__(s, name, a, b, time, cam, focus, house, why, who, part=None, role='hero', allow=(), text=(), fit=None, into=None, sound=(), **spec):
+        s.name, s.a, s.b, s.time, s.cam, s.focus, s.house, s.why, s.who, s.part, s.role, s.allow, s.text, s.fit, s.into, s.sound, s.spec = name, a, b, time, cam, focus, house, why, who, part, role, list(allow), list(text), fit, into, list(sound), spec
         s.pre = s.post = 0   # frames that a transition borrows before and after
 
     def build(s, S, style):
@@ -247,12 +248,12 @@ def side_of(S, a, b, t, toward):
     return u, n * (1 if np.dot(np.asarray(toward[:2]) - S.avg(a, 'pelvis', t)[:2], n) >= 0 else -1)
 
 
-def duel(S, a, b, t0, side, d=(5.25, 4.65), h=0.2, z=0.78, fov=34, slide=0.12):
+def duel(S, a, b, t0, side, d=(5.25, 4.65), h=0.2, z=0.78, fov=34, slide=0.12, push=3.6):
     """square to the line between two players, a hand above the floor; both faces in profile"""
     u, n = side_of(S, a, b, t0, side)
 
     def cam(p, t):
-        q = ease(p / 3.6)
+        q = ease(p / push)
         m = (S.avg(a, 'pelvis', t, 1.0) + S.avg(b, 'pelvis', t, 1.0))[:2] / 2
         D = d[0] + (d[1] - d[0]) * q
         pos = np.array([*(m + n * D + u * slide * (1 - 2 * q)), h]) + hand(p, 0.35)
@@ -260,132 +261,231 @@ def duel(S, a, b, t0, side, d=(5.25, 4.65), h=0.2, z=0.78, fov=34, slide=0.12):
     return cam
 
 
-def story_duel(S, r):
-    """gev2-iso: one against one, change of direction, help, pull-up"""
-    me, man, hp = r['me'], r['man'], r['helper']
-    P = lambda who, j='pelvis': (lambda t, w=0.5: S.avg(who, j, t, w))   # noqa: E731
-    O, X, H = P(me), P(man), P(hp)
-    ball_side = S.avg('ball', '', 0.3, 0.6)          # the camera stays on the side of the ball hand: ball in front of the body, attack from left to right
-    b0 = S.bounce(0.6)                               # second bounce: the ball of shot 2
-    shots = []
+def on_body(S, who, up=0.35, w=0.2, aperture=0.11, rng=0.5):
+    """focus on a player as a whole"""
+    return lambda p, t: (S.avg(who, 'pelvis', t, w) + [0, 0, up], aperture, rng)
 
-    # 1 dark hall
-    c1 = duel(S, me, man, 0.3, ball_side)
-    L = lambda **k: film(c1(1.5, 0.4), gold=-1, back=146, rel=26, **k)   # noqa: E731
-    shots.append(Shot('dark hall', 0, 8, [(0, 0.03), (8, b0 - 0.03)], c1, lambda p, t: ((O(t) + [0, 0, 0.4]), 0.10, 0.7),
-                      [(0, L(key=0, rim=[0.5, 0], hall=0.03)), (1.1, L(key=0, rim=[3.4, 0.0], hall=0.03)), (2.9, L(key=0, rim=[3.4, 0.2], hall=0.03)), (4.1, L(key=0, rim=[3.4, 3.2], hall=0.03)),
-                       (5.92, L(key=0, rim=[3.4, 3.2], hall=0.04)), (6.08, L(key=1, rim=[1.8, 1.8], hall=0.5, ev=0.85)), (7.9, L(key=1, rim=[1.5, 1.5], hall=0.65, ev=0))],
-                      'two players, one ball: who against whom', [me, man], role='intro', fit={'m': (0.045, 0.045, 0.12, 0.16)}))
 
-    # 2 ball, then the feet of the defender: the camera pans with the focus
-    def c2(p, t):
-        b, f, u = S.avg('ball', '', t, 0.5), S.avg(man, 'feet', t, 0.5), ease((p - 0.62) / 0.6)
+def on_eyes(S, who, aperture=0.13, rng=0.10):
+    return lambda p, t: (S.at(who, 'head', t) + HEAD, aperture, rng)
+
+
+def pull(a, b, at, dur=0.42, aperture=0.13, rng=(0.08, 0.18)):
+    """focus pull from one point to another: a, b = functions of the play second, at = seconds after the cut"""
+    def f(p, t):
+        u = ease((p - at) / dur)
+        return mix(a(t), b(t), u), aperture, rng[0] + (rng[1] - rng[0]) * u
+    return f
+
+
+def dark_hall(S, a, b, beats, time, side, on=6, **k):
+    """two outlines in front of the LED boards; the hall goes on with the drop, the iris is still open for a moment"""
+    c, b0 = duel(S, a, b, time[0][1] + 0.27, side), beats[0]
+    L = lambda back=132, **q: film(c(1.5, time[0][1] + 0.37), gold=-1, back=back, rel=26, **q)   # noqa: E731
+    house = [(b0, L(key=0, rim=[0.4, 0], hall=0.03)), (b0 + 1.1, L(key=0, rim=[3.0, 0.0], hall=0.03)), (b0 + 2.9, L(key=0, rim=[3.0, 0.2], hall=0.03)), (b0 + 4.1, L(key=0, rim=[3.0, 3.4], hall=0.03)),
+             (b0 + on - 0.08, L(key=0, rim=[3.0, 3.4], hall=0.04)), (b0 + on + 0.08, L(key=1, rim=[1.8, 1.8], hall=0.5, ev=0.9)), (b0 + on + 1.9, L(key=1, rim=[1.5, 1.5], hall=0.65, ev=0))]
+    return Shot('dark hall', *beats, time, c, on_body(S, a, 0.4, 0.5, 0.10, 0.7), house, 'two players, one ball: who against whom', [a, b], role='intro', allow=['size'], fit={'m': (0.03, 0.03, 0.12, 0.16)}, **k)
+
+
+def ball_and_feet(S, man, beats, time, at=0.70, **k):
+    """detail from behind the ball; the focus goes from the ball to the feet of the defender and the camera goes with it"""
+    def cam(p, t):
+        b, f, u = S.avg('ball', '', t, 0.5), S.avg(man, 'feet', t, 0.5), ease((p - at + 0.08) / 0.6)
         v = unit((f - b)[:2])
         n = np.array([v[1], -v[0]])
         pos = np.array([*(b[:2] - v * (1.55 - 0.10 * ease(p / 1.7)) - n * 0.25), 0.50])
         return pos + hand(p, 0.5, 1), np.array([*(b[:2] + v * 0.6 + n * (0.06 + 0.17 * u)), 0.46 - 0.07 * u]), 31
-    k2 = c2(0.8, b0 + 0.2)
+    c = cam(0.8, time[0][1] + 0.22)
+    return Shot('ball and feet', *beats, time, cam, pull(lambda t: S.at('ball', '', t), lambda t: S.at(man, 'feet', t), at), [(beats[0], film(c, gold=-1, az=105, hall=0.5, rim=[1.5, 1.6]))],
+                'the answer is on the floor: his feet', [man], part='feet', role='detail', allow=['angle', 'size'], **k)
 
-    def f2(p, t):
-        u = ease((p - 0.70) / 0.42)
-        return mix(S.at('ball', '', t), S.at(man, 'feet', t), u), 0.13, 0.08 + 0.10 * u
-    shots.append(Shot('ball and feet', 8, 12, [(8, b0 - 0.02), (12, b0 + 0.40)], c2, f2, [(8, film(k2, gold=-1, az=105, hall=0.5, rim=[1.5, 1.6]))],
-                      'the answer is on the floor: his feet', [man], part='legs', role='detail', allow=['angle'], text=[(9.6, 12.0, 'Read his feet.')]))
 
-    # 3, 4 two faces, over the shoulders
-    def face(of, over, back, off, fov, look_dx=0.08, z=1.5, drop=0.24, push=0.10):
-        def cam(p, t):
-            h, d = S.avg(of, 'head', t, 0.4) + HEAD, S.avg(over, 'head', t, 0.4) + HEAD
-            a = unit((d - h)[:2])
-            n = side_of(S, me, man, t, ball_side)[1]
-            q = ease(p / 0.95) * push
-            pos = np.array([*(d[:2] + a * (back - q) + n * off), z]) + hand(p, 0.45, 2)
-            return pos, np.array([*(h[:2] + a * 0.1 + n * look_dx), h[2] - drop]), fov
-        return cam
-    eyes = lambda who: lambda p, t: (S.at(who, 'head', t) + HEAD, 0.13, 0.10)   # noqa: E731
-    c3, c4 = face(me, man, 0.95, 0.62, 30), face(man, me, 1.0, 0.54, 31, look_dx=0.03)
-    shots.append(Shot('attacker', 12, 14, [(12, b0 + 0.24), (14, b0 + 0.47)], c3, eyes(me), [(12, film(c3(0.4, b0 + 0.4), gold=-1, az=95, el=34, hall=0.5, body=0.9))], 'he has seen it', [me], part='upper', role='detail', allow=['angle', 'line']))
-    shots.append(Shot('defender', 14, 16, [(14, b0 + 0.48), (16, b0 + 0.72)], c4, eyes(man), [(14, film(c4(0.4, b0 + 0.6), gold=-1, az=80, el=36, hall=0.5, body=1.25))], 'he watches the ball', [man], part='upper', role='detail', allow=['angle', 'line']))
+def face(S, of, over, side, beats, time, name, why, back=0.95, off=0.62, fov=30, look_dx=0.08, z=1.5, drop=0.24, push=0.10, az=95, body=0.9, **k):
+    """a face over the shoulder of the other one. side = a point on the side of the line where the camera stays"""
+    def cam(p, t):
+        h, d = S.avg(of, 'head', t, 0.4) + HEAD, S.avg(over, 'head', t, 0.4) + HEAD
+        a, n = unit((d - h)[:2]), side_of(S, of, over, t, side)[1]
+        pos = np.array([*(d[:2] + a * (back - ease(p / 0.95) * push) + n * off), z]) + hand(p, 0.45, 2)
+        return pos, np.array([*(h[:2] + a * 0.1 + n * look_dx), h[2] - drop]), fov
+    return Shot(name, *beats, time, cam, on_eyes(S, of), [(beats[0], film(cam(0.4, time[0][1] + 0.1), gold=-1, az=az, el=35, hall=0.5, body=body))], why, [], role='detail', allow=['angle', 'line'], **k)      # no `essential`: the validator knows no part smaller than the upper body
 
-    # 5 the change of direction: beside the defender, then with the ball
-    t5 = [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.36), (24, r['beat'] + 0.04)]
 
-    def c5(p, t):
-        q = ease((t - r['turn'] - 0.02) / 0.75)
-        m = mix(O(t, 0.7), X(t, 0.7), 0.5)[:2]
-        w, D = math.radians(136 - 24 * q), 4.3 + 0.5 * q
-        return np.array([m[0] - math.sin(w) * D, m[1] + math.cos(w) * D, 0.42]) + hand(p, 0.7, 3), np.array([*m, 0.90]), 36
-    k5 = c5(1.7, r['turn'] + 0.25)
-    shots.append(Shot('change of direction', 16, 24, t5, c5, lambda p, t: (O(t) + [0, 0, 0.35], 0.11, 0.75), [(16, film(k5, gold=-1, az=100, el=38, rim=[1.5, 1.7], body=1.15))],
-                      'he leans to the middle, the ball goes the other way', [me, man], role='action', allow=['line'], fit={'m': (0.05, 0.05, 0.14, 0.16)}, text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]))
+def turn(S, me, man, at, beats, time, yaw=(117, 101), D=(4.3, 4.8), **k):
+    """change of direction, whole bodies, camera beside the defender at knee height; it goes with the ball. at = play second of the turn"""
+    def cam(p, t):
+        q = ease((t - at + 0.10) / 0.80)
+        m = mix(S.avg(me, 'pelvis', t, 0.7), S.avg(man, 'pelvis', t, 0.7), 0.5)[:2]
+        w, d = math.radians(yaw[0] + (yaw[1] - yaw[0]) * q), D[0] + (D[1] - D[0]) * q
+        return np.array([m[0] - math.sin(w) * d, m[1] + math.cos(w) * d, 0.42]) + hand(p, 0.7, 3), np.array([*m, 0.90]), 36
+    c = cam(1.7, at + 0.25)
+    return Shot('change of direction', *beats, time, cam, on_body(S, me, 0.35, 0.5, 0.11, 0.75), [(beats[0], film(c, gold=-1, az=100, el=38, rim=[1.5, 1.7], body=1.15))],
+                'he leans to the middle, the ball goes the other way', [me, man], role='action', allow=['line'], fit={'m': (0.05, 0.05, 0.14, 0.16)}, **k)
 
-    # 6 the drive: beside him at hip height, room in front of him
-    def c6(p, t):
-        o = O(t, 0.6)
-        return np.array([o[0] - 4.15 + 0.3 * p, o[1] + 0.80, 0.86]) + hand(p, 1.5, 4), np.array([o[0] + 0.7, o[1] - 0.62, 0.92]), 37
-    k6 = c6(0.4, r['help'])
-    shots.append(Shot('drive', 24, 26, [(24, r['beat'] + 0.0), (26, r['help'] + 0.32)], c6, lambda p, t: (O(t, 0.2) + [0, 0, 0.3], 0.11, 0.45), [(24, film(k6, gold=-1, az=100, rim=[1.6, 1.6]))],
-                      'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.05, 0.12, 0.14, 0.14)}))
 
-    # 7 behind the helper: he steps into the picture and closes the lane
-    def c7(p, t):
-        x, o = H(t, 1.1), O(t, 0.6)
+def drive(S, me, beats, time, out, along=0.80, **k):
+    """beside him at hip height, room in front of him, the hall flies past. out = unit vector from him to the camera (floor)"""
+    out, v = np.asarray(out, float), unit((S.avg(me, 'pelvis', time[-1][1], 0.4) - S.avg(me, 'pelvis', time[0][1], 0.4))[:2])
+    v = unit(v - out * np.dot(v, out))
+
+    def cam(p, t):
+        o = S.avg(me, 'pelvis', t, 0.6)
+        return np.array([*(o[:2] + out * (4.15 - 0.3 * p) - v * along), 0.86]) + hand(p, 1.5, 4), np.array([*(o[:2] - out * 0.7 + v * 0.62), 0.92]), 37
+    c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
+    s = Shot('drive', *beats, time, cam, on_body(S, me, 0.3, 0.2, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=100, rim=[1.6, 1.6]))],
+             'one hard dribble past his hip', [me], role='action', allow=['angle', 'speed', 'line'], fit={'m': (0.05, 0.12, 0.14, 0.14)}, **k)
+    s.stand = c[0]
+    return s
+
+
+def help_in(S, helper, me, beats, time, near, back=2.35, off=0.98, **k):
+    """behind the helper: he steps into the picture and closes the lane; the attacker stays free and sharp. near = a point on the side of the line where the camera stays"""
+    def cam(p, t):
+        x, o = S.avg(helper, 'pelvis', t, 1.1), S.avg(me, 'pelvis', t, 0.6)
         a = unit((x - o)[:2])
         n = np.array([a[1], -a[0]])
-        n = n * (1 if np.dot(n, np.asarray(k6[0][:2]) - o[:2]) > 0 else -1)          # same side of the line as the drive: attacker left, helper right
-        return np.array([*(x[:2] + a * 2.05 + n * 0.62), 1.32]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.70 + x[:2] * 0.30 + n * 0.02), 1.12]), 35
-    k7 = c7(0.4, r['help'] + 0.4)
-    shots.append(Shot('help', 26, 28, [(26, r['help'] + 0.18), (28, r['help'] + 0.66)], c7, lambda p, t: (O(t, 0.2) + [0, 0, 0.35], 0.13, 0.35), [(26, film(k7, gold=-1, az=100, rim=[1.6, 2.0], hall=0.45, body=1.2))],
-                      'the low man leaves his player: the second defender decides', [me], role='hero', allow=['angle', 'line'], text=[(25.4, 28.0, 'Now the help comes.')]))
+        n = n * (1 if np.dot(n, np.asarray(near[:2]) - o[:2]) > 0 else -1)
+        return np.array([*(x[:2] + a * back + n * off), 1.30]) + hand(p, 1.0, 5), np.array([*(o[:2] * 0.70 + x[:2] * 0.30 + n * 0.20), 1.10]), 35
+    c = cam(0.4, (time[0][1] + time[-1][1]) / 2)
+    return Shot('help', *beats, time, cam, on_body(S, me, 0.35, 0.2, 0.13, 0.35), [(beats[0], film(c, gold=-1, az=100, rim=[1.6, 2.0], hall=0.45, body=1.2))],
+                'the low man leaves his player: the second defender decides', [me], role='hero', allow=['angle', 'line'], **k)
 
-    # 8 pull-up in the silence, released on the impact
-    rel = r['release']
-    o8 = S.at(me, 'pelvis', rel)
-    g = math.atan2(*(RIM[:2] - o8[:2]))              # direction to the rim, clockwise from +y
 
-    def c8(p, t):
+def jumper(S, me, rel, beats, time, hit, swing=(-14, -9), D=(4.75, 4.30), fov=39, z=1.20, aim=-0.10, **k):
+    """low behind the shooter, rim in the picture; the light opens with the release. hit = beat of the release"""
+    o = S.at(me, 'pelvis', rel)
+    g = math.atan2(*(RIM[:2] - o[:2]))              # direction to the rim, clockwise from +y
+
+    def cam(p, t):
         q, up = ease(p / 1.9), ease((t - rel + 0.40) / 0.42)
-        w, D = g + math.radians(-14 + 5 * q), 4.75 - 0.45 * q
+        w, d = g + math.radians(swing[0] + (swing[1] - swing[0]) * q), D[0] + (D[1] - D[0]) * q
         f, n = np.array([math.sin(w), math.cos(w)]), np.array([math.cos(w), -math.sin(w)])
-        return np.array([*(o8[:2] - f * D), 0.32 + 0.10 * q]) + hand(p, 0.6, 6) + kick(p, 2.5 * BEAT, 0.6), np.array([*(o8[:2] + f * 0.5 - n * 0.10), 1.20 + 0.62 * up]), 39
-    k8 = c8(1.0, rel)
-    F8 = lambda **k: film(k8, gold=-1, az=105, el=36, **k)   # noqa: E731
-    shots.append(Shot('pull-up', 28, 32, [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], c8, lambda p, t: (O(t, 0.2) + [0, 0, 0.4], 0.10, 0.8),
-                      [(28, F8(rim=[1.5, 1.7], hall=0.42)), (30.4, F8(rim=[1.6, 1.8], hall=0.42)), (30.6, F8(rim=[2.2, 2.2], hall=0.6, ev=0.25)), (31.6, F8(rim=[1.6, 1.8], hall=0.5))],
-                      'up before the second hand is there', [me], role='hero', allow=['angle', 'line'], text=[(28.4, 31.4, 'Rise before he arrives.')]))
-
-    # 9 the net
-    def c9(p, t):
-        d = unit(o8[:2] - RIM[:2])
-        return np.array([RIM[0] - 2.6 * d[1] * 0.9 + 0.2, RIM[1] + 3.1, 1.25]) + hand(p, 0.6, 7) + kick(p, 0.0, 0.5), np.array([0.0, 1.62, 2.93]), 20.5 - 0.8 * p
-    k9 = c9(0.3, r['make'])
-    shots.append(Shot('net', 32, 33.5, [(32, r['make'] - 0.07), (33.5, r['make'] + 0.26)], c9, lambda p, t: (RIM - [0, 0, 0.2], 0.10, 0.3), [(32, film(k9, gold=1, az=100, rim=[1.6, 1.6]))],
-                      'the answer', [], role='detail', allow=['angle', 'line']))
-
-    # 10 the picture that stays
-    def c10(p, t):
-        w = math.radians(-148 + 3.0 * ease(p / 1.2))
-        D = 5.0 - 0.18 * p
-        return np.array([o8[0] + 0.3 - math.sin(w) * D, o8[1] - 0.05 + math.cos(w) * D, 0.34]) + hand(p, 0.3, 8), np.array([o8[0] + 0.32, o8[1], 1.66]), 35
-    k10 = c10(0.5, rel)
-    shots.append(Shot('the picture', 33.5, 36, [(33.5, rel - 0.055), (36, rel - 0.012)], c10, lambda p, t: (O(t, 0.1) + [0, 0, 0.5], 0.11, 0.45), [(33.5, film(k10, gold=1, az=70, el=34, rim=[1.8, 1.8], hall=0.5))],
-                      'remember this picture', [me], role='hero', allow=['angle', 'line']))
-    return shots
+        return np.array([*(o[:2] - f * d), 0.32 + 0.10 * q]) + hand(p, 0.6, 6) + kick(p, (hit - beats[0]) * BEAT, 0.5), np.array([*(o[:2] + f * 0.5 + n * aim), z + 0.54 * up]), fov
+    c = cam(1.0, rel)
+    F = lambda **q: film(c, gold=-1, az=105, el=36, **q)   # noqa: E731
+    return Shot('jump shot', *beats, time, cam, on_body(S, me, 0.4, 0.2, 0.10, 0.8),
+                [(beats[0], F(rim=[1.5, 1.7], hall=0.42)), (hit - 0.1, F(rim=[1.6, 1.8], hall=0.42)), (hit + 0.1, F(rim=[2.2, 2.2], hall=0.6, ev=0.25)), (hit + 1.1, F(rim=[1.6, 1.8], hall=0.5))],
+                'up before the second hand is there', [me], role='hero', allow=['angle', 'line', 'flight'], **k)
 
 
-STORIES = {'gev2-iso': story_duel}
+def net(S, me, make, rel, beats, **k):
+    """the answer: under the board with a long lens, on the side of the shooter; the gold light of the board burns with the make"""
+    d = unit(S.at(me, 'pelvis', rel)[:2] - RIM[:2])
+    x = -2.34 * d[1] + 0.2 if abs(d[1]) > 0.35 else math.copysign(2.1, d[0])
+
+    def cam(p, t):
+        return np.array([RIM[0] + x, RIM[1] + 3.1, 1.25]) + hand(p, 0.6, 7), np.array([0.0, 1.62, 2.93]), 20.5 - 0.8 * p
+    return Shot('net', *beats, [(beats[0], make - 0.07), (beats[1], make + 0.26)], cam, lambda p, t: (RIM - [0, 0, 0.2], 0.10, 0.3), [(beats[0], film(cam(0.3, make), gold=1, az=100, rim=[1.6, 1.6]))],
+                'the answer', [], role='detail', allow=['angle', 'line', 'flight'], **k)
+
+
+def picture(S, me, rel, beats, off=34, D=4.9, look=0.32, boards=0.0, **k):
+    """the highest point of the jump, seen from the rim side, nearly standing still while the camera breathes in"""
+    o = S.at(me, 'pelvis', rel)
+    w0 = math.degrees(math.atan2(*(RIM[:2] - o[:2]))) + off
+    r = np.array([-math.cos(math.radians(w0)), math.sin(math.radians(w0))])         # to the right in the picture
+
+    def cam(p, t):
+        w, d = math.radians(w0 + 2.0 * ease(p / 1.2)), D - 0.18 * p
+        return np.array([*(o[:2] + np.array([math.sin(w), math.cos(w)]) * d + r * look), 0.30]) + hand(p, 0.3, 8), np.array([*(o[:2] + r * look), 1.68]), 35
+    c = cam(0.5, rel)
+    return Shot('the picture', *beats, [(beats[0], rel - 0.034), (beats[1], rel - 0.002)], cam, on_body(S, me, 0.5, 0.1, 0.11, 0.45), [(beats[0], film(c, gold=-1, az=80, el=34, rim=[1.8, 1.8], hall=0.5))],
+                'remember this picture', [me], role='hero', allow=['angle', 'line'], boards=boards, **k)
+
+
+# ------------------------------------------------------------------------------------------------ the stories
+def story_duel(S, r):
+    """gev2-iso: one against one, change of direction, help, pull-up"""
+    me, man, hp, rel = r['me'], r['man'], r['helper'], r['release']
+    side = S.avg('ball', '', 0.3, 0.6)               # the camera stays on the side of the ball hand: ball in front of the body, attack from left to right
+    b0 = S.bounce(0.6)                               # second bounce: the ball of shot 2
+    dr = drive(S, me, (24, 26), [(24, r['beat']), (26, r['help'] + 0.32)], (-1, 0))
+    return [
+        dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
+        ball_and_feet(S, man, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
+        face(S, me, man, side, (12, 14), [(12, b0 + 0.24), (14, b0 + 0.47)], 'attacker', 'he has seen it'),
+        face(S, man, me, side, (14, 16), [(14, b0 + 0.48), (16, b0 + 0.72)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, az=80, body=1.25),
+        turn(S, me, man, r['turn'], (16, 24), [(16, r['turn'] - 0.56), (18.2, r['turn'] - 0.10), (22, r['turn'] + 0.36), (24, r['beat'] + 0.04)], text=[(16.6, 19.4, 'Show him the middle.'), (20.6, 23.8, 'Go when he leans.')]),
+        dr,
+        help_in(S, hp, me, (26, 28), [(26, r['help'] + 0.18), (28, r['help'] + 0.66)], dr.stand, text=[(25.4, 28.0, 'Now the help comes.')]),
+        jumper(S, me, rel, (28, 32), [(28, rel - 0.42), (29.3, rel - 0.14), (30.5, rel), (32, rel + 0.62)], 30.5, sound=[('riser_2s', 30.5, -14)], text=[(28.4, 31.4, 'Rise before he arrives.')]),
+        net(S, me, r['make'], rel, (32, 33.5)),
+        picture(S, me, rel, (33.5, 36), sound=[('shutter_a', 33.5, -12)]),                                                             # a photograph is taken
+    ]
+
+
+def clash(S, a, b, at, beats, time, side, name, why, D=4.3, fov=37, **k):
+    """contact between two bodies (a screen, a box-out), square to them at knee height; the camera shakes once at the contact"""
+    u, n = side_of(S, a, b, at, side)
+
+    def cam(p, t):
+        m = mix(S.avg(a, 'pelvis', t, 0.8), S.avg(b, 'pelvis', t, 0.8), 0.5)[:2]
+        return np.array([*(m + n * (D - 0.25 * p) - u * 0.5), 0.45]) + hand(p, 0.8, 9) + kick(p, hit, 0.6), np.array([*m, 1.05]), fov
+    q = [(b_, t_) for b_, t_ in time]
+    hit = (q[0][0] + (q[-1][0] - q[0][0]) * (at - q[0][1]) / (q[-1][1] - q[0][1]) - beats[0]) * BEAT
+    return Shot(name, *beats, time, cam, on_body(S, b, 0.35, 0.3, 0.11, 0.8), [(beats[0], film(cam(0.4, at), gold=-1, az=100, rim=[1.6, 1.9], hall=0.5, body=1.15))], why, [a, b], role='action', allow=['angle', 'line', 'flight', 'contact'],
+                fit={'m': (0.05, 0.05, 0.12, 0.14), 'ball': False}, **k)
+
+
+def story_pass(S, r):
+    """a drive that opens a shot for somebody else (gev2-hammer: hammer screen, corner three). First draft: same beats, same set-ups, other people"""
+    me, man, hp, sh, rel = r['me'], r['man'], r['helper'], r['shooter'], r['release']
+    side, b0 = S.avg('ball', '', 0.3, 0.6), S.bounce(0.6)
+    ps = next(b for b in reversed(S.play['ball']) if b['type'] == 'pass' and b['to'] == sh)
+    scr = S.event('screen_impact')
+    v = unit((S.avg(me, 'pelvis', r['help'] + 0.4, 0.4) - S.avg(me, 'pelvis', r['beat'], 0.4))[:2])
+    dr = drive(S, me, (21, 24), [(21, r['beat'] + 0.10), (24, r['help'] + 0.62)], (v[1], -v[0]))     # attack from left to right
+    out = [
+        dark_hall(S, me, man, (0, 8), [(0, 0.03), (8, b0 - 0.03)], side, sound=[('impact_hook_sub_b', 6, -8)]),                      # the lamps go on
+        ball_and_feet(S, man, (8, 12), [(8, b0 - 0.02), (12, b0 + 0.40)], into=('depthPush', 12, {'at': 'ball', 'to': 'ball'}), sound=[('whoosh_deep_a', 8, -12)], text=[(9.6, 12.0, 'Read his feet.')]),
+        face(S, me, man, side, (12, 14), [(12, b0 + 0.02), (14, b0 + 0.25)], 'attacker', 'he has seen it'),
+        face(S, man, me, side, (14, 16), [(14, b0 + 0.26), (16, b0 + 0.50)], 'defender', 'he watches the ball', back=0.95, off=0.88, fov=31, look_dx=0.03, z=1.60, az=80, body=1.25),
+        turn(S, me, man, r['go'] + 0.3, (16, 21), [(16, r['go'] - 0.10), (18, r['go'] + 0.25), (21, r['beat'] + 0.12)], text=[(17, 20.8, 'Beat the first man.')]),
+        dr,
+        help_in(S, hp, me, (24, 26), [(24, r['help'] + 0.55), (26, r['help'] + 1.05)], dr.stand, text=[(23.6, 26.0, 'Now the help comes.')]),
+    ]
+    if scr:
+        a, b, at = scr['players'][0], scr['players'][1], scr['t0']
+        base = S.avg(b, 'pelvis', at) - [0, 3, 0]    # from the baseline: the pass flies from left to right
+        out.append(clash(S, a, b, at, (26, 28), [(26, at - 0.22), (28, at + 0.24)], base, 'screen', 'the shooter\'s man runs into the screen while the pass is in the air', text=[(26.2, 28.4, 'Screen his man.')]))
+    k = 1 if S.at(sh, 'pelvis', rel)[0] > 0 else -1  # corner on the right or on the left
+    out += [
+        jumper(S, sh, rel, (28, 32), [(28, ps['t1'] + 0.02), (30.5, rel), (32, rel + 0.50)], 30.5, sound=[('riser_2s', 30.5, -14)], swing=(-52 * k, -48 * k), D=(4.0, 3.7), fov=44, aim=0.35 * k, text=[(28.8, 31.6, 'The corner is open.')]),
+        net(S, sh, r['make'], rel, (32, 33.5)),
+        picture(S, sh, rel, (33.5, 36), off=48 * k, look=0.2, sound=[('shutter_a', 33.5, -12)]),
+    ]
+    return out
+
+
+def sounds(shots):
+    """stems of the E2A sound library on the beat they belong to (onset, peak or end of the sound), level against the loudness of the music"""
+    L, out = json.load(open(R / 'template/public/sfx/e2a/library.json')), []
+    L = {x['id']: x for x in (L.get('sounds') or L.get('assets') or [y for v in L.values() if isinstance(v, list) for y in v]) if isinstance(x, dict) and 'id' in x}
+    for name, beat, db in [e for s in shots for e in s.sound]:
+        x = L[name]
+        off = {'onset': 0.0, 'peak': x['measured']['peak_at_s'], 'end': x['duration_s']}[x['default_anchor']]
+        out.append({'src': f'sfx/e2a/{x["file"]}', 'at': round(beat * BEAT - off, 3), 'gainDb': round(MUSIC_LUFS + db - x['measured']['k_loud_db'], 1), 'fadeIn': 0.002, 'fadeOut': 0.02})
+    return out
+
+
+STORIES = {'gev2-iso': story_duel, 'gev2-hammer': story_pass}
 
 
 def piece(S, style='cinematic3d', story=None):
     r = roles(S)
-    shots = (story or STORIES.get(S.id, story_duel))(S, r)
+    shots = (story or STORIES.get(S.id, story_duel if r['shooter'] == r['me'] else story_pass))(S, r)
     end = 40
+    cuts = []
+    for i, s in enumerate(shots):
+        if s.into:                                   # (type, frames, args): both shots give half of the frames, so the beat of the cut stays where it is
+            typ, n, args = s.into
+            shots[i - 1].post, s.pre = n // 2, n - n // 2
+            cuts.append({'after': i - 1, 'type': typ, 'frames': n, 'args': args})
     specs = [s.build(S, style) for s in shots]
     a = frame(shots[-1].b)
     specs.append({'anim': f'gev2/anim/{S.id}.anim.json', 'duration': (min(frame(end), 510) - a) / FPS, 'camera': [{'at': 0, 'rig': specs[-1]['camera'][0]['rig']}], 'still': 'navy'})
     cues = [{'t0': round(b0 * BEAT, 3), 't1': round(b1 * BEAT, 3), 'text': t} for s in shots for b0, b1, t in s.text]
     layers = [{'type': 'subtitles', 'args': {'cues': cues}}, {'type': 'closing', 't0': round(a / FPS + 0.05, 3), 'args': {'line': 'Read it. Then play it.'}}]
-    return {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': specs, 'cuts': [], 'layers': layers, 'audio': MUSIC}, shots
+    return {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': specs, 'cuts': cuts, 'layers': layers, 'audio': [MUSIC, *sounds(shots)]}, shots
 
 
 # ------------------------------------------------------------------------------------------------ contact sheet: all shots in one world
@@ -457,7 +557,7 @@ def main():
     pathlib.Path(a.out).write_text(json.dumps(E))
     for i, s in enumerate(shots):
         print(f'{i + 1:2d} {s.name:22s} {s.f0 / FPS:6.2f} - {(s.f0 + s.n) / FPS:6.2f} s  play {s.K[0][1]:.2f} - {s.K[-1][1]:.2f}  {(s.K[-1][1] - s.K[0][1]) / (s.n / FPS):.2f} x  {" / ".join(t for *_, t in s.text)}')
-    print(f'{a.out}: {sum(round(q["duration"] * FPS) for q in E["shots"]) / FPS:.2f} s')
+    print(f'{a.out}: {(sum(round(q["duration"] * FPS) for q in E["shots"]) - sum(c["frames"] for c in E["cuts"])) / FPS:.2f} s')
     if a.sheet:
         sheet(S, E, shots, a.sheet, a.serve, a.per, a.cols, [int(x) for x in a.only.split(',')] if a.only else None, a.width, at=[float(x) for x in a.at.split(',')] if a.at else None)
 
