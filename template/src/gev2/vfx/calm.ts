@@ -8,9 +8,10 @@ import {LATE, patch, rep} from '../shader';
 import type {Shader} from '../shader';
 import {clamp, groundAt, smooth} from './geom';
 
-/** clip = life in clip seconds (or t0 / t1 in play seconds). players keep their light; at: more pools [x, y] or [x, y, x2, y2]; k = strength 0..1 */
+/** clip = life in clip seconds (or t0 / t1 in play seconds). players keep their light; at: more floor that keeps it, [x, y], [x, y, r], [x, y, x2, y2] or
+ *  [x, y, x2, y2, r]; k = strength 0..1 */
 export type CalmItem = {beat?: string; clip?: [number, number]; t0?: number; t1?: number; players?: string[]; at?: number[][]; r?: number; k?: number; in?: number; out?: number};
-const N = 6;
+const N = 8;
 export const CALM = {
   world: {value: 0},
   /** how much light and how much colour is taken away at full strength */
@@ -78,7 +79,7 @@ export class Calm {
       for (const id of Object.keys(this.own)) if (!it.players?.includes(id)) own[id] = (own[id] ?? 0) + e;
       const k = e / (it.k ?? 1);
       for (const id of it.players ?? []) { const q = groundAt(this.anim, id, t); pools.push({p: [q[0], q[1], q[0], q[1]], r: it.r ?? 1.25, k}); }
-      for (const q of it.at ?? []) pools.push({p: q.length > 2 ? q : [q[0], q[1], q[0], q[1]], r: it.r ?? 1.25, k});
+      for (const q of it.at ?? []) pools.push({p: q.length > 3 ? q : [q[0], q[1], q[0], q[1]], r: q.length === 3 ? q[2] : q[4] ?? it.r ?? 1.25, k});
     }
     CALM.world.value = clamp(w);
     // a white floor turns grey and tired long before a wooden one: take less light, more colour (set here: several worlds can live at the same time)

@@ -6,7 +6,7 @@
 import type {Play} from '../../tactical/play.ts';
 import type {Intel, IntelEvent, IntelType} from '../intel';
 import type {Items} from './catalogue.ts';
-import {effect, effectFor, join, optionsOf, own, shotOf} from './catalogue.ts';
+import {calmFor, effect, effectFor, join, optionsOf, own, shotOf} from './catalogue.ts';
 import {TIMING} from './geom.ts';
 import type {Key} from './time.ts';
 import {clipAt, playAt, round, Timeline} from './time.ts';
@@ -91,8 +91,8 @@ export const direct = (play: Play, intel: Intel, o: DirectOpt = {}): Directed =>
       T.run(at + Math.min(P, need * v), v);
       b = Math.max(T.c, a + 0.3);
     }
-    const id = `${i + 1}-${E.name}`, clip: [number, number] = [round(a), round(b)], cast = [...new Set(E.cast(e).filter(Boolean))];
-    items = join(items, tag(E.build(e, {clip, play, intel, words, frozen: E.frozen && frozen}), id), tag({calm: [{clip: [clip[0] - 0.12, clip[1] + 0.12], players: cast, r: 1.35, k: E.frozen ? 1 : 0.42}]}, id));
+    const id = `${i + 1}-${E.name}`, clip: [number, number] = [round(a), round(b)];
+    items = join(items, tag(E.build(e, {clip, play, intel, words, frozen: E.frozen && frozen}), id), tag({calm: calmFor(E, e, {clip, play, intel})}, id));
     beats.push({id, clip, t: [round(at), round(T.t)], kind: e.type, players: e.players, text: labelOf(items, id) ?? e.short, detail: e.text, frozen, effect: E.name, event: e.id});
   });
   T.run(end);

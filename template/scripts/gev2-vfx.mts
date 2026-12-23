@@ -8,7 +8,7 @@
 // Common: [--style signature (book: several, a,b)] [--tier DEVELOPMENT] [--cam '<camera keys>'] [--spec '<json merged into the spec>'] [--dist --pitch --yaw]
 // Render: scripts/gev2-clip.mjs out.json <dir or mp4>. Atlas and book use 4 s slots at 10 fps: one browser, --every 40 --range 26-<last> (printed).
 import fs from 'node:fs';
-import {effect, EFFECTS, effectFor, join, own} from '../src/gev2/vfx/catalogue.ts';
+import {calmFor, effect, EFFECTS, effectFor, join, own} from '../src/gev2/vfx/catalogue.ts';
 import type {Items} from '../src/gev2/vfx/catalogue.ts';
 import {direct} from '../src/gev2/vfx/director.ts';
 import {groundAt} from '../src/gev2/vfx/geom.ts';
@@ -21,11 +21,17 @@ const styles = opt('style', 'signature')!.split(',');
 const base = (p: string, play: any, style = styles[0]) => ({anim: `gev2/anim/${p}.anim.json`, play, style, tier: opt('tier', 'DEVELOPMENT'), cast: 'a4', ...(opt('cam') ? {camera: JSON.parse(opt('cam')!)} : {}), ...(opt('spec') ? JSON.parse(opt('spec')!) : {})});
 const where = (play: any) => (p: string, t: number) => { const k = play.tracks[p] as number[][], q = k.filter((v) => v[0] <= t).pop() ?? k[0]; return [q[1], q[2]]; };
 
+/** orbit camera of a 9:16 picture (lens 42 degrees) from which all points of the floor are in the picture, m metres from its edge */
+const fit = (P: number[][], yaw: number, pitch = 57, lo = 10.5, hi = 24, m = 1) => {
+  const r = (yaw * Math.PI) / 180, s = Math.sin((pitch * Math.PI) / 180), U = P.map((q) => -Math.cos(r) * q[0] - Math.sin(r) * q[1]), W = P.map((q) => -Math.sin(r) * q[0] + Math.cos(r) * q[1]);
+  const mid = (v: number[]) => (Math.min(...v) + Math.max(...v)) / 2, u = mid(U), w = mid(W) - 0.25;
+  const dist = Math.min(hi, Math.max(lo, ...U.map((x, i) => (Math.abs(x - u) + m) / 0.214 + (W[i] - w) * s), ...W.map((x) => (Math.abs(x - w) * Math.cos((pitch * Math.PI) / 180) + 2) / 0.3 + (x - w) * s)));
+  return {target: [-Math.cos(r) * u - Math.sin(r) * w, -Math.sin(r) * u + Math.cos(r) * w, 1.0].map((x) => Math.round(x * 100) / 100), dist: Math.round(dist * 10) / 10};
+};
 /** seconds the graphic is old when the frame is taken */
 const AGE: Record<string, number> = {screenImpact: 0.34, decisionTree: 2.75, breakdownChain: 2.5, playerRing: 1.1, ballTrail: 1, shotArc: 1};
-const WIDE = ['spacingGrid', 'weakSide', 'ballSide', 'breakdownChain', 'rotationChain', 'superiority', 'decisionTree'];
 /** play where the event behind an effect is clearest */
-const HOME: Record<string, string> = {weakSide: 'gev2-hammer', emptyCorner: 'gev2-hammer', closeoutDistance: 'gev2-hammer', superiority: 'gev2-zone23', breakdownChain: 'gev2-hammer', rotationChain: 'gev2-rotation', openShooter: 'gev2-rotation', passWindow: 'gev2-hammer', route: 'gev2-hammer'};
+const HOME: Record<string, string> = {weakSide: 'gev2-hammer', emptyCorner: 'gev2-hammer', closeoutDistance: 'gev2-hammer', superiority: 'gev2-zone23', breakdownChain: 'gev2-hammer', rotationChain: 'gev2-rotation', openShooter: 'gev2-rotation', passWindow: 'gev2-hammer', route: 'gev2-hammer', shotArc: 'gev2-hammer'};
 
 const atlas = (p: string, names?: string[], style = styles[0]) => {
   const {play, intel} = load(p), at = where(play), marks = play.marks as Record<string, number>, first = play.ball.find((b: any) => b.type === 'pass'), shot = play.ball.find((b: any) => b.type === 'shot' || b.type === 'layup');
@@ -33,13 +39,16 @@ const atlas = (p: string, names?: string[], style = styles[0]) => {
   // no mismatch event in the play: the longest moment when a guard has a big in front of him (nearest defender, closer than 2.4 m)
   const sizes = () => {
     let b: any = null;
-    for (const o of ['O1', 'O2', 'O5']) {
-      let s: any = null;
-      for (let t = 0; t < play.duration; t += 0.05) {
-        const q = at(o, t), [d, x] = Object.keys(play.tracks).filter((k) => k[0] === 'X').map((k) => { const v = at(k, t); return [Math.hypot(v[0] - q[0], v[1] - q[1]), k] as [number, string]; }).sort((u, v) => u[0] - v[0])[0], n = Number(x[1]);
-        if (!(d < 2.4 && (o === 'O5' ? n <= 2 : n >= 4)) || s?.x !== x) s = d < 2.4 && (o === 'O5' ? n <= 2 : n >= 4) ? {x, t0: t} : null;
-        if (s && (!b || t - s.t0 > b.t1 - b.t0)) b = own([o, x], s.t0, t);
+    for (const small of [['O1', 'O2'], ['O5']]) {
+      for (const o of small) {
+        let s: any = null;
+        for (let t = 0; t < play.duration; t += 0.05) {
+          const q = at(o, t), [d, x] = Object.keys(play.tracks).filter((k) => k[0] === 'X').map((k) => { const v = at(k, t); return [Math.hypot(v[0] - q[0], v[1] - q[1]), k] as [number, string]; }).sort((u, v) => u[0] - v[0])[0], n = Number(x[1]), ok = d < 2.4 && (o === 'O5' ? n <= 2 : n >= 4);
+          if (!ok || s?.x !== x) s = ok ? {x, t0: t} : null;
+          if (s && t - s.t0 > 0.25 && (!b || t - s.t0 > b.t1 - b.t0)) b = own([o, x], s.t0, t);
+        }
       }
+      if (b) break;
     }
     return b;
   };
@@ -51,12 +60,13 @@ const atlas = (p: string, names?: string[], style = styles[0]) => {
   const want = names ?? EFFECTS.map((e) => e.name), L = want.map((n) => ({n, e: (hand[n] ?? (() => best(n)))()})).filter((q) => q.e).map((q) => ({...q, t: when[q.n]?.(q.e) ?? q.e.t0 + 0.1})).sort((a, b) => a.t - b.t);
   const time: number[][] = [], camera: any[] = [];
   const S = L.map((q, i) => {
-    const s = i * 4 + 2.6, clip: [number, number] = [s - (AGE[q.n] ?? 1.3), i * 4 + 3.9], g = q.e.geometry, sx = q.n === 'emptyCorner' ? Math.sign(g.at[0]) : q.n === 'ballSide' ? g.x_sign : q.n === 'weakSide' ? Math.sign((Object.values(g.attackers ?? {}) as number[][]).reduce((u, v) => u + v[0], 0)) || 1 : 0;
+    const s = i * 4 + 2.6, clip: [number, number] = [s - (AGE[q.n] ?? 1.3), i * 4 + 3.9], E = effect(q.n), o = {clip, play, intel, frozen: true, words: opt('words') !== '0'}, g = E.build(q.e, o), calm = calmFor(E, q.e, o);
     time.push([i * 4, q.t], [i * 4 + 3.9, q.t]);
-    // same angle, height and lens for all; only the point the camera looks at follows the idea
-    const P: number[][] = q.n === 'emptyCorner' ? [[4.4 * sx, 3]] : sx ? [[2.2 * sx, 4.8]] : q.n === 'shotArc' ? [at(shot.player, q.t), [0, 1.6]] : q.n === 'ballTrail' ? [at(first.from, q.t), at(first.to, q.t)] : (q.e.players.length ? q.e.players : ['O1']).map((k: string) => at(k, q.t)), c = [0, 1].map((k) => P.reduce((m, v) => m + v[k], 0) / P.length);
-    camera.push({at: i * 4, ease: 'hold', rig: {type: 'orbit', target: [c[0] * 0.9, c[1] - 0.2, 0.9], dist: WIDE.includes(q.n) ? 16 : Number(opt('dist', '11.5')), pitch: Number(opt('pitch', '56')), yaw: Number(opt('yaw', '14')), fov: 42}});
-    return effect(q.n).build(q.e, {clip, play, intel, frozen: true, words: opt('words') !== '0'});
+    // same angle, height and lens for all; the camera only goes where the idea is, as near as it fits
+    const lit = (E.light?.(q.e, o) ?? []).flatMap((v) => (v.length > 3 ? [v.slice(0, 2), v.slice(2, 4)] : [v.slice(0, 2)])), P: number[][] = [...(q.n === 'shotArc' ? [at(shot.player, q.t), [0, 1.6]] : q.n === 'ballTrail' ? [at(first.from, q.t), at(first.to, q.t)] : E.cast(q.e).filter(Boolean).map((k) => at(k, q.t))), ...lit, ...(g.labels ?? []).filter((l) => Array.isArray(l.on)).map((l) => l.on as number[])];
+    const yaw = Number(opt('yaw', '14')), pitch = Number(opt('pitch', '56'));
+    camera.push({at: i * 4, ease: 'hold', rig: {type: 'orbit', ...fit(P.length ? P : [at('O1', q.t)], yaw, pitch, Number(opt('dist', '10.5')), q.n === 'spacingGrid' ? 28 : 20), pitch, yaw, fov: 42}});
+    return join(g, {calm});
   });
   const items: Items = join(...S), names2 = L.map((q) => q.n);
   return {names: names2, missing: want.filter((n) => !names2.includes(n)), spec: {...base(p, play, style), ...(opt('cam') ? {} : {camera}), ...items, duration: L.length * 4, time}};
@@ -94,11 +104,10 @@ else if (cmd === 'atlas') {
   let yaw = 8;
   d.beats.forEach((b, i) => {
     const e = b.event && intel.events.find((q: any) => q.id === b.event), ids = b.kind === 'setup' ? ['O1', ...(d.beats[1]?.players ?? [])] : b.kind === 'payoff' ? [...b.players, 'rim'] : e ? [...effectFor(e)!.cast(e).filter(Boolean), ...(b.kind === 'decision' ? ['rim'] : [])] : b.players;
-    const P = ids.flatMap((p) => (p === 'rim' ? [[0, 1.6]] : [b.t[0], (b.t[0] + b.t[1]) / 2].map((t) => pos(p, t)))), span = (deg: number, k: 0 | 1) => { const r = (deg * Math.PI) / 180, v = P.map((q) => (k ? -Math.sin(r) * q[0] + Math.cos(r) * q[1] : -Math.cos(r) * q[0] - Math.sin(r) * q[1])); return [Math.min(...v), Math.max(...v)]; };
-    const need = (deg: number) => { const [u0, u1] = span(deg, 0), [v0, v1] = span(deg, 1); return Math.max(11, ((u1 - u0) / 2 + 1) / 0.216, ((v1 - v0) * 0.55 + 3.4) / 0.6); };
+    const P = ids.flatMap((p) => (p === 'rim' ? [[0, 1.6]] : [b.t[0], (b.t[0] + b.t[1]) / 2].map((t) => pos(p, t))));
     let best = 1e9, y = yaw;
-    for (let k = -28; k <= 28; k += 4) { const c = need(k) + 0.06 * Math.abs(k - yaw); if (c < best) { best = c; y = k; } }
-    const [u0, u1] = span(y, 0), [v0, v1] = span(y, 1), r = (y * Math.PI) / 180, u = (u0 + u1) / 2, v = (v0 + v1) / 2 - 0.25, target = [-Math.cos(r) * u - Math.sin(r) * v, -Math.sin(r) * u + Math.cos(r) * v, 1.0].map((x) => Math.round(x * 100) / 100), dist = Math.min(18, need(y));
+    for (let k = -28; k <= 28; k += 4) { const c = fit(P, k, 57, 11, 18).dist + 0.06 * Math.abs(k - yaw); if (c < best) { best = c; y = k; } }
+    const {target, dist} = fit(P, y, 57, 11, 18);
     yaw = y;
     cam.push({at: b.clip[0] + (i ? 0.3 : 0), ease: 'inOut', rig: {type: 'orbit', target, dist, pitch: 57, yaw, fov: 42}}, {at: b.clip[1] - 0.25, ease: 'linear', rig: {type: 'orbit', target, dist: dist * 0.95, pitch: 57.5, yaw: yaw + 1.5, fov: 42}});
   });
