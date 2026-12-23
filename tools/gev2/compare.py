@@ -9,7 +9,7 @@
 Old engine at its best: the settings of the last reels (THE LAST MAN V002, ZONE OVERLOAD, 20-21 Dec 2026): `look2` with sport2 lights, premium athletes, ambient
 occlusion, 1.5x supersampling, ACES at 0.97, fog 44-120; V3.3 bodies with every fix the plays ask for (`v33legs` too); its own vignette and the 1.02 contrast of
 its edit. The pictures are rendered with the same orbit keys (`src/t3d/camera3d.ts` is shared by both engines). Every picture is cached by its description."""
-import argparse, hashlib, json, os, pathlib, subprocess, sys
+import argparse, hashlib, json, math, os, pathlib, subprocess, sys
 
 R = pathlib.Path(__file__).resolve().parents[2]
 T = R / 'template'
@@ -77,12 +77,53 @@ def pair(ids, z=0.98, window=0.9):
     return {'follow': ids, 'z': z, 'window': window}
 
 
-PLATES = {
+PLATES = {      # 'seconds' of the old engine; keys after that belong to the new shot that goes on (tools/gev2/pieces/before_after.py)
     'spain-wide': {'play': 'gev2-spain', 'seconds': 2.0, 'time': [[0, 1.95], [2, 3.7]], 'what': 'the two screens (contacts at 2.34 and 3.08), elevated camera, basket up',
-                   'camera': [{'at': 0, 'rig': orbit([-0.45, 6.6, 0.9], 13.4, 57, 18, 36)}, {'at': 2, 'rig': orbit([-1.55, 6.1, 0.9], 12.9, 57, 12, 36), 'ease': 'inOut'}]},
+                   'camera': [{'at': 0, 'rig': orbit([-0.45, 6.6, 0.9], 13.4, 57, 18, 36)}, {'at': 2, 'rig': orbit([-1.55, 6.1, 0.9], 12.9, 57, 12, 36), 'ease': 'inOut'}],
+                   'on': {'time': [[2.667, 4.283], [3.934, 5.6]], 'camera': [{'at': 3.934, 'rig': orbit([-0.75, 3.9, 1.2], 12.4, 60, 8, 36), 'ease': 'inOut'}]}},
     'iso-close': {'play': 'gev2-iso', 'seconds': 2.0, 'time': [[0, 1.35], [2, 3.25]], 'what': 'attack, crossover (2.29) and first defender beaten (3.06), medium camera from the side',
-                  'camera': [{'at': 0, 'rig': orbit(pair(['O2', 'X2']), 7.0, 75, 118, 36)}, {'at': 2, 'rig': orbit(pair(['O2', 'X2']), 6.7, 75, 110, 36), 'ease': 'inOut'}]},
+                  'camera': [{'at': 0, 'rig': orbit(pair(['O2', 'X2']), 7.0, 75, 118, 36)}, {'at': 2, 'rig': orbit(pair(['O2', 'X2']), 6.7, 75, 110, 36), 'ease': 'inOut'}],
+                  'on': {'time': [[2.667, 3.883], [3.934, 5.0]], 'camera': [{'at': 3.934, 'rig': orbit(pair(['O2', 'X2', 'X4'], 1.25), 7.4, 79, 84, 36), 'ease': 'inOut'}]}},
+    'players': {'play': 'gev2-hammer', 'seconds': 50 / 30, 'time': [[0, 4.05], [2, 4.89], [3.934, 5.72]], 'what': 'catch in the corner (4.46) and shot (5.08), whole body, slow motion',
+                'camera': [{'at': 0, 'rig': orbit(pair(['O2'], 1.02, 0.6), 5.2, 81, 126, 32)}, {'at': 2.45, 'rig': orbit(pair(['O2'], 1.38, 0.6), 6.0, 83, 138, 32), 'ease': 'inOut'}, {'at': 3.934, 'rig': orbit(pair(['O2'], 1.2, 0.6), 5.5, 83, 146, 32), 'ease': 'inOut'}]},
+    'light': {'play': 'gev2-rotation', 'seconds': 50 / 30, 'time': [[0, 4.95], [2, 6.19], [3.934, 7.39]], 'what': 'open three from the wing (release 5.56, make 6.61), low camera behind the shooter',
+              'camera': [{'at': 0, 'rig': orbit([4.15, 4.3, 1.6], 7.9, 82, -45, 44)}, {'at': 3.934, 'rig': orbit([3.6, 4.0, 1.75], 8.3, 82, -39, 44), 'ease': 'inOut'}]},
+    'camera': {'play': 'gev2-zone23', 'seconds': 50 / 30, 'time': [[0, 4.75], [2, 5.95], [3.934, 7.1]], 'what': 'pass inside (5.41) and finish (6.38), old automatic framing of the players who matter', 'auto': ['O1', 'O4', 'X3'], 'preset_new': 'behindAttacker'},
+    'read': {'play': 'gev2-spain', 'seconds': 50 / 30, 'time': [[0, 3.9], [3.05, 3.9], [3.934, 4.55]], 'what': 'time stands still on the read of the ball handler: lob or corner', 'cell': 'read',
+             'camera': [{'at': 0, 'rig': orbit([-3.1, 3.3, 0.9], 15.0, 60, -57, 36)}, {'at': 3.05, 'rig': orbit([-2.9, 3.4, 0.9], 14.2, 60, -48, 36), 'ease': 'inOut'}, {'at': 3.934, 'rig': orbit([-1.5, 3.3, 1.2], 14.2, 60, -45, 36), 'ease': 'inOut'}]},
 }
+
+
+def smart(pid, preset, time, seconds):
+    """camera keys of one preset of the smart camera for a time map (kept in a file: the search takes two seconds)"""
+    P = json.dumps({'seconds': r3(seconds), 'time': time})
+    f = OUT / 'cams' / f"{pid}-{preset}-{hashlib.sha1((P + str((ANIM / f'{pid}.anim.json').stat().st_mtime)).encode()).hexdigest()[:10]}.json"
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        print(cam_tool('preset', pid, preset, f, P).strip())
+    return json.loads(f.read_text())['camera']
+
+
+def path(name, total=118 / 30, start=38 / 30):
+    """the whole path of a plate: old part and what comes after it, with the graphics of both engines"""
+    p = dict(PLATES[name])
+    more = p.pop('on', {})
+    p['time'] = p['time'] + more.get('time', [])
+    if 'preset' in p:
+        p['camera'] = smart(p['play'], p['preset'], p['time'], total)
+    if 'auto' in p:
+        p['camera'] = old_auto(p['play'], p['time'], total, p['auto'])
+        cut = lambda t: next(a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]) for a, b in zip(p['time'], p['time'][1:]) if t <= b[0])      # noqa: E731
+        p['camera_new'] = smart(p['play'], p['preset_new'], [[0, r3(cut(start))], [r3(2 - start), r3(cut(2))], [r3(total - start), r3(cut(total))]], total - start)
+    p['camera'] = p['camera'] + more.get('camera', [])
+    if 'cell' in p:
+        c = cells()[p['cell']]
+        p['old'], p['old_screen'] = c['old'], c['old_screen']
+        lit = [0.2, 1.8]
+        for k in ('floor', 'fx', 'labels', 'calm'):
+            p[k] = [dict(json.loads(json.dumps(q).replace('"lock": 1.6', '"lock": 1.05').replace('"delay": 0.54', '"delay": 0.42').replace('"step": 0.42', '"step": 0.3')), clip=lit, **({} if k == 'calm' else {'in': 0.12, 'out': 0.2})) for q in c.get(k, [])]
+        p['fx'] = p['fx'] + [{'fx': 'trail', 'args': {'seconds': 0.5}, 'clip': [1.7, 9], 'in': 0.1, 'out': 0.1}]
+    return p
 
 
 def new_spec(p, style='signatureV2', **more):
@@ -151,13 +192,13 @@ def cells():
     D['p4'], D['p5'] = C(S, 1.0, stand(S, 1.0, 'O4', -52)), C(H, 0.6, stand(H, 0.6, 'O5', 20, z=1.02, dist=4.8))
     # movement
     D['dribble'], D['crossover'] = [C(I, t, orbit(pair(['O2', 'X2']), 6.2, 76, 112, 34)) for t in (0.75, 2.31)]
-    D['screen'], D['closeout'] = C(S, 2.46, orbit(pair(['O5', 'X1', 'O1']), 6.4, 74, -150, 34)), C(H, 4.98, orbit(pair(['O2', 'X2'], 1.1), 7.6, 78, -66, 34))
+    D['screen'], D['closeout'] = C(S, 2.46, orbit(pair(['O5', 'X1', 'O1']), 6.4, 74, -150, 34)), C(H, 4.98, orbit(pair(['O2', 'X2'], 1.1), 7.2, 72, -62, 34))
     D['catch'] = C(H, 4.47, stand(H, 4.47, 'O2', 128, dist=5.0, fov=34))
     D['shot'], D['landing'] = [C(I, t, orbit(pair(['O2', 'X4'], z), 6.6, 80, 75, 34)) for t, z in ((4.38, 1.35), (4.8, 1.05))]
     D['finish'] = C(S, 5.1, stand(S, 5.1, 'O5', -30, z=1.85, dist=6.4, pitch=82, fov=36))
     # court and materials
-    D['wide'], D['floor'] = C(S, 1.0, orbit([0.9, 6.6, 0], 18.5, 56, 20, 40)), C(S, 1.0, orbit([2.2, 5.4, 0.05], 3.4, 68, 32, 34))
-    D['basket'], D['centre'] = C(S, 1.0, orbit([-0.35, 1.2, 3.0], 6.4, 94, 28, 34)), C(S, 1.0, orbit([0, 13.8, 0.2], 10.5, 52, 0, 40))
+    D['wide'], D['floor'] = C(S, 1.0, orbit([0.9, 5.9, 0], 15.8, 50, 24, 46)), C(S, 1.0, orbit([2.2, 5.4, 0.05], 3.4, 68, 32, 34))
+    D['basket'], D['hall'] = C(S, 1.0, orbit([-0.35, 1.2, 3.0], 6.4, 94, 28, 34)), C(S, 1.0, orbit([-0.6, 3.6, 2.2], 13.0, 84, 34, 50))
     # light
     D['light-close'], D['light-wide'] = C(I, 3.3, orbit(pair(['O2', 'X2'], 1.0), 6.6, 77, 60, 34)), C(S, 2.5, orbit([-0.95, 6.4, 0.9], 13.2, 57, 16, 36))
     # tactical graphics: the same idea
@@ -178,6 +219,15 @@ def cells():
                     floor=[F('screenImpact', screener='O5', defender='X1', at=hit['geometry']['point'], t=hit['t0'], held=hit['geometry']['held_s'])])
     D['free'] = C(K, 4.3, orbit([5.7, 2.9, 0.9], 10.5, 60, -14, 36), old=[O('glow', player='O4', r=0.95, color=GOLD, strength=0.55), pulse('O4')], fx=[X('column', on='O4')], floor=[F('playerRing', ids=['O4'], state='open')])
     D['calm'] = C(I, 3.7, orbit([-1.4, 3.9, 0.9], 10.5, 60, 20, 36), old_screen=[O('focus', player='O2', r=430, strength=0.45)], calm=[{'players': ['O2', 'X4'], 'at': [], 'r': 1.35, 'k': 1}])
+    # typography: the same picture, the same words
+    free = event(K, 'open_shooter', players=['O4', 'X3'])
+    D['type-hook'] = C(S, 1.0, orbit([0.55, 4.3, 1.4], 14.2, 71, 10, 40), title={'lines': ['SPAIN'], 'accent': [], 'size': 150, 'kicker': 'PICK AND ROLL'}, fx=[X('worldType', lines=['Spain'], at=[0, -1.1], yaw=10, fit=0.96)])
+    D['type-chapter'] = C(S, 3.1, orbit([-1.2, 5.7, 0.9], 11.6, 60, 14, 36), title={'lines': ['THE BACK SCREEN'], 'accent': [], 'size': 104, 'kicker': 'PART TWO'},
+                          layer={'type': 'chapter', 'args': {'n': '02', 'title': 'The back screen', 'sub': 'The big is never alone'}})
+    d = round(math.dist(joint(K, 4.3, 'O4', 'pelvis')[:2], joint(K, 4.3, 'X3', 'pelvis')[:2]), 1)
+    D['type-label'] = C(K, 4.3, D['free']['cam'], old=[pulse('O4')], old_screen=[pin('O4', 'FREE')], layer={'type': 'callout', 'args': {'on': 'O4', 'text': 'Free', 'sub': f'{d} m from his defender'}})
+    assert free['t0'] <= 4.3 <= free['t1']
+    D['type-floor'] = C(S, 3.9, orbit([-0.6, 7.6, 0.4], 12.0, 54, 0, 40), old=[O('floorText', text='THE READ', at=[0, 10.6], yaw=0, size=1.25)], floor=[F('worldTypeFloor', text='The read', at=[0, 10.6], fit=0.96)])
     return D
 
 
@@ -206,19 +256,20 @@ def old_cells(names, D=None):
 def new_cells(serve, names, D=None, style='signatureV2', tier='PRODUCTION', size=(1080, 1920)):
     """cells of the new engine: one world per play, camera and time jump from cell to cell (4 s apart, 1 frame per second), so 20 pictures cost little more than one"""
     D, groups, shots, pick, out, at = D or cells(), {}, [], {}, {}, 0
-    for n in names:
-        groups.setdefault((D[n]['play'], D[n].get('style', style)), []).append(n)
+    for n in names:      # 'cell' or 'cell@look'
+        c, _, st = n.partition('@')
+        groups.setdefault((D[c]['play'], st or style), []).append(n)
     for (pid, st), L in groups.items():
         spec = {'anim': f'gev2/anim/{pid}.anim.json', 'play': play(pid), 'style': st, 'tier': tier, 'time': [], 'camera': [], 'duration': 4 * len(L), 'floor': [], 'fx': [], 'calm': [], 'labels': []}
         mt = (ANIM / f'{pid}.anim.json').stat().st_mtime
         for i, n in enumerate(L):
-            x, a = D[n], 4 * i
+            x, a = D[n.partition('@')[0]], 4 * i
             spec['time'] += [[a, x['t']], [a + 3.6, x['t']]]
             spec['camera'] += [{'at': a, 'rig': x['cam']}, {'at': a + 3.6, 'rig': x['cam']}]
             clip = [r3(a + 3 - x.get('age', 1.4)), a + 3.5]
             for k in ('floor', 'fx', 'calm', 'labels'):
                 spec[k] += [dict(it, clip=clip, **({} if k == 'calm' else {'in': 0.1, 'out': 0.1})) for it in x.get(k, [])]
-            out[n] = cached('new', n, [{k: v for k, v in x.items() if not k.startswith('old')}, st, tier, size, mt, bundle_key(serve)])
+            out[n] = cached('new', n.replace('@', '-'), [{k: v for k, v in x.items() if not k.startswith('old')}, st, tier, size, mt, bundle_key(serve)])
             pick[at + a + 3] = out[n]
         at += spec['duration']
         shots.append(spec)
@@ -329,8 +380,8 @@ SHEETS = {
     'movement': ('Movement: eight moments of the same plays', [
         [(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0.1, 1, 0.86)) for c, t in L] for L in ((('dribble', 'dribble'), ('crossover', 'crossover'), ('screen', 'screen contact'), ('closeout', 'closeout')), (('shot', 'shot'), ('landing', 'landing'), ('catch', 'catch'), ('finish', 'finish')))
         for e in ('old', 'new')]),
-    'court': ('Court and materials', [[(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0, 1, 1)) for c, t in (('wide', 'half court'), ('floor', 'floor close'), ('basket', 'basket'), ('centre', 'centre circle'))] for e in ('old', 'new')]),
-    'light': ('Light: the same picture', [[('old', c, 'Old', (0, 0, 1, 1)), ('new', c, 'New, Signature', (0, 0, 1, 1)), ('new:cinematic3d', c, 'New, Cinematic', (0, 0, 1, 1)), ('new:tacticalPro', c, 'New, Tactical', (0, 0, 1, 1))] for c in ('light-close', 'light-wide')]),
+    'court': ('Court and materials', [[(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0, 1, 1)) for c, t in (('wide', 'half court'), ('floor', 'floor close'), ('basket', 'basket'), ('hall', 'the hall'))] for e in ('old', 'new')]),
+    'light': ('Light: the same picture', [[('old', c, 'Old', (0, 0, 1, 1)), ('new', c, 'New, Signature', (0, 0, 1, 1)), ('new', c + '@cinematic3d', 'New, Cinematic', (0, 0, 1, 1)), ('new', c + '@tacticalPro', 'New, Tactical', (0, 0, 1, 1))] for c in ('light-close', 'light-wide')]),
     'graphics': ('Tactical graphics: the same idea', [[(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0, 1, 1)) for c, t in (('who', 'ball and defender'), ('route', 'roll to the rim'), ('help', 'help'), ('read', 'the read'))] for e in ('old', 'new')]),
     'effects': ('Effects: the same moment', [[(e, c, f'{"Old" if e == "old" else "New"}, {t}', (0, 0, 1, 1)) for c, t in (('trail', 'ball in the air'), ('impact', 'screen contact'), ('free', 'free player'), ('calm', 'attention'))] for e in ('old', 'new')]),
 }
@@ -349,14 +400,54 @@ def sheet(names, serve):
     names = list(SHEETS) + ['camera', 'type'] if not names or names == ['all'] else names
     D, have = cells(), {}
     for e, L in need([r for n in names if n in SHEETS for r in SHEETS[n][1]]).items():
-        got = old_cells(L, D) if e == 'old' else new_cells(serve, L, D, style=e.partition(':')[2] or 'signatureV2')
+        got = old_cells(L, D) if e == 'old' else new_cells(serve, L, D)
         have.update({(e, k): v for k, v in got.items()})
     for n in names:
         if n in SHEETS:
             title, rows = SHEETS[n]
-            board(title, [[(label, picture(have[e, c], e[:3], box)) for e, c, label, box in r] for r in rows], OUT / f'sheet_{n}.jpg')
+            board(title, [[(label, picture(have[e, c], e, box)) for e, c, label, box in r] for r in rows], OUT / f'sheet_{n}.jpg')
         elif n == 'camera':
             sheet_camera(serve)
+        elif n == 'type':
+            sheet_type(serve)
+
+
+def old_titles(pics):
+    """titles of the old edit (E2ACinematic, theme and sizes of the last reels) over pictures of the old engine: {cell: (picture, title)}"""
+    segs, titles, pick, out = [], [], {}, {}
+    for i, (n, (pic, ti)) in enumerate(pics.items()):
+        src = pathlib.Path(OLD) / 'public/cmp' / f'{pic.stem}.mp4'
+        src.parent.mkdir(exist_ok=True)
+        if not src.exists():
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', str(pic), '-t', '1', '-r', '30', '-vf', 'scale=in_range=full:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-crf', '8', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', str(src)], check=True)
+        segs.append({'type': 'plate', 'from': 2 * i, 'to': 2 * i + 2, 'src': f'cmp/{src.name}', 'srcFrom': 0, 'freeze': True, 'grade': 0.02})
+        titles.append({'from': 2 * i, 'to': 2 * i + 2, 'y': 120, **ti})
+        out[n] = cached('oldtitle', n, [ti, pic.name])
+        pick[60 * i + 36] = out[n]
+    P = {'fps': 30, 'duration': 2 * len(pics), 'segs': segs, 'titles': titles, 'subsV4': [], 'chips': [], 'trails': [], 'marks': [], 'previewAll': True, 'subY': 1450, 'typo': 'B',
+         'theme': {'accent': GOLD, 'bg0': '#12264D', 'bg1': NAVY, 'bg2': '#060E20', 'stroke': '201,162,77', 'rule': GOLD}}
+    render(OLD, 'E2ACinematic', P, pick, tag='old titles')
+    return out
+
+
+def sheet_type(serve):
+    D, L = cells(), (('type-hook', 'the promise'), ('type-chapter', 'chapter'), ('type-label', 'a player'), ('type-floor', 'the floor'))
+    old = old_cells([c for c, _ in L], D)
+    old.update(old_titles({c: (old[c], D[c]['title']) for c, _ in L if 'title' in D[c]}))
+    shots, layers, pick, new = [], [], {}, {}
+    for i, (c, _) in enumerate(L):
+        x = D[c]
+        sp = new_spec({'play': x['play'], 'seconds': 2.5, 'time': [[0, x['t']], [2.5, x['t']]], 'camera': [{'at': 0, 'rig': x['cam']}]}, intel=intel(x['play']))
+        for k in ('floor', 'fx'):
+            if x.get(k):
+                sp[k] = [dict(q, args=dict(q['args'], **{'from': 0.1, 'to': 9})) for q in x[k]]
+        shots.append(sp)
+        if 'layer' in x:
+            layers.append(dict(x['layer'], t0=2.5 * i + 0.1, t1=2.5 * i + 2.45))
+        new[c] = cached('new', c, [{k: v for k, v in x.items() if not k.startswith('old') and k != 'title'}, bundle_key(serve), 'edit'])
+        pick[75 * i + 60] = new[c]
+    render(serve, 'Gev2Edit', {'format': 'reel', 'fps': 30, 'tier': 'PRODUCTION', 'shots': shots, 'layers': layers}, pick, tag='new titles')
+    board('Typography: the same words', [[(f'{w}, {t}', picture(P[c], e, contrast=1 if 'title' in D[c] else 1.02)) for c, t in L] for w, e, P in (('Old', 'old', old), ('New', 'new', new))], OUT / 'sheet_type.jpg')
 
 
 def sheet_camera(serve, plays_=('gev2-spain', 'gev2-hammer', 'gev2-rotation')):
@@ -369,12 +460,15 @@ def sheet_camera(serve, plays_=('gev2-spain', 'gev2-hammer', 'gev2-rotation')):
     board('Camera: automatic framing, old rule and smart camera', rows, OUT / 'sheet_camera.jpg', 'All pictures come from the new engine, so only the camera differs. Same second, same essential players.')
 
 
-def plates(names):
+def plates(names, pick=None):
+    """pick = only these frames (for a contact sheet); without it all, going on where it stopped"""
     for name in names or PLATES:
-        p, d = PLATES[name], SEQ / f'old-{name}'
+        p, d = dict(path(name), seconds=PLATES[name]['seconds']), SEQ / f'old-{name}'
+        if 'on' in PLATES[name]:
+            p.update(time=PLATES[name]['time'], camera=PLATES[name]['camera'])
         d.mkdir(parents=True, exist_ok=True)
         n = round(p['seconds'] * 30)
-        log = render(OLD, 'Tactical3D', old_episode([dict(p, seconds=p['seconds'] + 0.1)]), {f: d / f'{f:04d}.jpg' for f in range(n)}, tag=f'old-{name}')
+        log = render(OLD, 'Tactical3D', old_episode([{**{k: p[k] for k in ('play', 'time', 'camera')}, 'seconds': p['seconds'] + 0.1, 'ov3': p.get('old', []), 'screen': p.get('old_screen', [])}]), {f: d / f'{f:04d}.jpg' for f in (pick or range(n)) if f < n}, tag=f'old-{name}')
         s = [float(l.split(': ')[1].split(' s/frame')[0]) for l in log if 's/frame' in l]
         spec = new_spec(p)
         (d / 'new.json').write_text(json.dumps(spec, indent=1))
