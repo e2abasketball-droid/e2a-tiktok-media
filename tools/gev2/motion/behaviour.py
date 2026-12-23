@@ -10,7 +10,9 @@ finish      every shooter: knee = higher knee against the hip at the release (m,
             (degrees) in the half second after that
 stance      the handler while he dribbles slower than 1.2 m/s: hip height as a share of standing, ankle distance, ball to pelvis (horizontal, m)
 screen      authored screens: seconds from the authored start to the last foot down (negative = earlier), the same to the contact with the defender,
-            ankle distance, hip height (share of standing) and largest foot movement (m) between the two
+            ankle distance, hip height (share of standing) and largest foot movement (m) between the two. Contact = distance of the two SKINS (touch.py):
+            trunk_gap = smallest one between the trunks (with shoulders) from 0.1 s before to 0.45 s after the contact, touch_s = seconds in which it
+            is between -2 and +3 cm, body_gap and body_s = the same for the whole bodies (a man who goes under a screen meets it with hip and thigh)
 overlap     frames in which two bodies are more than 3 cm inside each other (trunk, head, thighs, shins)
 """
 import argparse
@@ -25,9 +27,11 @@ sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..'))]
 from anim import ROOT, Anim, Rig  # noqa: E402
 from mx import gauss, segdist  # noqa: E402
 from plan import contacts  # noqa: E402
+from touch import BODY as SKIN, TRUNK, pair_gap  # noqa: E402
 from track import sample_track  # noqa: E402
 
 FPS = 60
+TOUCH = (-0.02, 0.03)        # m between the skins that count as a contact: less is one body inside the other, more is air
 BODY = (('trunk', 'pelvis', 'neck', 0.135), ('head', 'neck', 'head', 0.10), ('thighL', 'hipL', 'knL', 0.075), ('thighR', 'hipR', 'knR', 0.075),
         ('shinL', 'knL', 'anL', 0.05), ('shinR', 'knR', 'anR', 0.05))
 ARMS = (('armL', 'shL', 'elL', 0.045), ('armR', 'shR', 'elR', 0.045), ('foreL', 'elL', 'wrL', 0.038), ('foreR', 'elR', 'wrR', 0.038), ('handL', 'wrL', 'palmL', 0.035), ('handR', 'wrR', 'palmR', 0.035))
@@ -47,6 +51,18 @@ def planted(J, s, thr=0.035):
     z = np.minimum(J['heel' + s][:, 2], J['toe' + s][:, 2])
     v = np.linalg.norm(np.gradient(gauss(J['toe' + s], 1), axis=0), axis=1) * FPS
     return (z < thr) & (v < 0.8)
+
+
+def contact_at(A, a, b, c, n):
+    """the trunk gap of screener a and defender b at the contact c (frame), measured on their skins"""
+    f = np.arange(max(0, c - 18), min(n, c + 50), 2)
+    m = (f >= c - 6) & (f <= c + 27)
+    out = {}
+    for name, sec, parts in (('trunk_gap', 'touch_s', TRUNK), ('body_gap', 'body_s', SKIN + ('shin',))):
+        g = pair_gap(A, a, b, f, parts, parts)[0]
+        out[name] = round(float(g[m].min()), 3)
+        out[sec] = round(float(((g >= TOUCH[0]) & (g <= TOUCH[1])).sum()) * 2 / FPS, 2)
+    return out
 
 
 def judge(A, play):
@@ -121,6 +137,8 @@ def judge(A, play):
             w = slice(i, max(i + 1, e))
             out['screens'].append(dict(who=k, on=foe, t=a['from'], set=round(i / FPS - a['from'], 2), contact=None if c is None else round(c / FPS - a['from'], 2),
                                        ankles=round(float(np.median(np.linalg.norm((J[k]['anL'] - J[k]['anR'])[w, :2], axis=1))), 2), hip=round(float(np.median(J[k]['pelvis'][w, 2])) / H[k], 3), feet_moved=round(mv, 3), gap=round(float(gap(J[k], J[foe], sc[k], sc[foe], w=slice(f0, f1)).min()), 3)))
+            if c is not None:
+                out['screens'][-1].update(contact_at(A, k, foe, c, n))
     ids = list(A.players)
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
