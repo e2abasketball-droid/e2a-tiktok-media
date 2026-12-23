@@ -109,11 +109,11 @@
   ],
   [
    "tag:calm, clear",
-   "If it gets in, X1 pressures, the lows stay home, the wings sink."
+   "If it gets in, X1 pressures and protects the rim. The wings are ready to help."
   ],
   [
    "tag:calm, clear",
-   "Jump shot? Contest. Baseline pass? The low closes out. Drive? Wall up. Reversal? Close out."
+   "Jump shot? Contest. Baseline pass? The low closes out. Drive? The wing helps. Ex-out. Reversal? Close out."
   ],
   [
    "tag:slower, teaching",
@@ -251,5 +251,6 @@
    "tag:punchy",
    "E2A Learn. More than a game."
   ]
- ]
+ ],
+ "v4_note": "20 Dec 2026 owner review: lines 26/27 patched (patch-v4.mp3, one 69 cr generation, _v4_voice.py); line 61 = E2A LEARN standard outro (E2AL-001 audio)"
 }
