@@ -2,6 +2,10 @@
 
 Same play, same second, same camera. Measured on 23 December 2026. Where the old engine is better it says so.
 
+**In short.** The new engine is better at feet, contact of bodies, hands of defenders, ball flight, size of the players who matter, court and light. The old engine is better at contrast of shirts
+and ball in near pictures, render time, preparation and an empty background. The hardest jolts of the body are the same in both. Faces in close-up and the nearest spectators of the new
+engine still look like a game.
+
 ## 1. What was compared
 
 | | old | new |
@@ -60,7 +64,11 @@ Limits, so that nobody reads more into the numbers than they say:
 | crushed pixels | 0.0 % | 0.5 %, at most 1.9 % | **old**, small | same |
 | blown pixels | 0.0 % | 0.0 % | same | same |
 | **Cost** | | | | |
-<!-- COST -->
+| rendering, 1080x1920, the same ten moving pictures, one engine after the other | <!-- C1 --> | <!-- C2 --> | <!-- C3 --> | `N cost` |
+| rendering, 31 still pictures of the sheets out of five plays, start included | 52 s | 82 s | **old** | `compare.py old-cells` / `new-cells` with an empty `cells/` folder |
+| work before the first picture, one play | none | 10 s for bodies and ball, 3 to 8 s for the bundle | **old** | `time python3 tools/gev2/bodies.py gev2-spain --out DIR --jobs 1`, `scripts/gev2-bundle.sh` |
+| files in `public` | 22 MB | 31 MB, and 2.0 to 2.4 MB per play | **old** | `du -sh template/public/players3d template/public/gev2` |
+| lines of code: engine / tools of the engine | 17 740 / not counted | 7 750 / 21 200 | - | `wc -l` over `src/t3d`; `src/gev2`, `tools/gev2` |
 
 ## 3. What got worse, and what did not change
 
@@ -84,7 +92,8 @@ Limits, so that nobody reads more into the numbers than they say:
 
 ## 4. What the old engine does better: keep it
 
-- **Every published or approved video stays in the old engine.** Nothing of it was changed, a correction there needs no baking and no new look.
+- **Every published or approved video stays in the old engine.** Nothing of it was changed: `git diff --name-status 1ce938d~1 HEAD` shows new files only. A correction there needs
+  no baking and no new look.
 - **White attack against dark defence** in low cameras: easier to find than the navy attack (section 3).
 - **One still frame with everybody and the rim** for the first look at a set. The players are small (10 % of the frame), but nothing is missing. The new engine can film it
   too (preset `halfCourt`); a piece should not lose it.
