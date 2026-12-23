@@ -175,6 +175,18 @@ class FootLock(unittest.TestCase):
         self.assertEqual(after['limit_frames'], 0)
         self.assertTrue((feet[:, :, 3] >= 0).all() and (feet[:, :, 3] <= 1).all())
 
+    def test_stances_the_body_runs_away_from(self):
+        # contacts marked far too long under a moving body: they are shortened step by step (this once failed after the fifth pass)
+        n = 120
+        for seed in range(40):
+            rng = np.random.default_rng(seed)
+            q, h = standing(n)
+            h[:, 1] -= np.cumsum(np.repeat(rng.uniform(0, 0.10, n // 12), 12))
+            h[:, 0] += np.cumsum(np.repeat(rng.uniform(-0.03, 0.03, n // 12), 12))
+            q2, h2, feet = footlock(RIG, q, h, np.ones((n, 2, 2), bool), 1.0)
+            self.assertTrue(np.isfinite(q2).all() and np.isfinite(h2).all())
+            self.assertLess((h - h2)[:, 2].max(), 0.10, seed)
+
 
 @unittest.skipUnless(os.path.exists(PATH), 'motion library not built')
 class Library(unittest.TestCase):

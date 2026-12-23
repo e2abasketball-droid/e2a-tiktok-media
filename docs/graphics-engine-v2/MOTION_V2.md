@@ -63,13 +63,14 @@ waiting team-mates hold the same pose; *in_step* = highest leg-phase correlation
 palm to ball centre; *palm_in_ball* frames; *arm_phase* = arm swing against the opposite leg (1 = perfect metronome); *bob* m of
 vertical pelvis movement; *wrist_jerk*, *cadence* (steps/s) = descriptive, no good or bad side.
 
-Tactical path (low-pass, M2 against the play): median per player 0.013 to 0.050 m, worst moment 0.129 (spain X1) m. At every pass and catch the
+Tactical path (low-pass, M2 against the play): median per player 0.013 to 0.050 m; worst moment 0.129 m (spain X1). At every pass and catch the
 pelvis is where V3.3 had it (0.000 m; 0.003 to 0.005 m for the two catches inside a V3.3 window).
 
-**Five plays the engine had never seen** (the demo plays `gev2-spain`, `gev2-hammer`, `gev2-iso`, `gev2-rotation`, `gev2-zone23`, version of
-02:04 UTC, 23 Dec): compiled without touching a setting. Median path error at most 0.044 m,
-worst moment 0.193 m (gev2-iso X1). The first run showed a crash in the stance planner, a trunk bent flat and feet-together waiting poses; all
-three were fixed in the engine, none in the plays.
+**Five plays that were not used to build the engine** (demo plays `gev2-spain`, `gev2-hammer`, `gev2-iso`, `gev2-rotation`, `gev2-zone23`).
+Blind first run: 0 slides, 0 pelvis pops, 13 joint-limit frames, 9 frames with a forearm in the trunk. They also exposed a crash in the
+stance planner, a runner with a trunk bent flat (a low-dribble clip) and waiting players with their feet together. All of it was fixed in
+the engine, with no setting per play, so the table below (plays of 02:04 UTC, 23 Dec) is no longer a blind test. Median path error at most
+0.044 m, worst moment 0.193 m (gev2-iso X1).
 
 | metric | gev2-spain | gev2-hammer | gev2-iso | gev2-rotation | gev2-zone23 |
 |---|---|---|---|---|---|
