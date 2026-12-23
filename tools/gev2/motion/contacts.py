@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hands and shoes stay outside of the other players: last look at all pairs of bodies, after the ball is fitted to the hands.
 
-    python3 tools/gev2/motion/contacts.py --anim x.anim.json [--out y.anim.json] [--report r.json]      (default: writes into the same file)
+    python3 tools/gev2/motion/contacts.py --anim x.anim.json [--play P.json] [--out y.anim.json] [--report r.json]      (default: writes into the same file)
 
 Arms  a forearm or a hand that is inside another body moves out of it, back towards the own ribs, over about a quarter of a second (elbow by two-bone
       IK, the hand keeps its direction). What is left is a legal light contact: LIGHT metres. Hands on the ball never move.
@@ -35,6 +35,7 @@ LIGHT = {'trunk': 0.012, 'head': 0.0, 'thigh': 0.02, 'shin': 0.03, 'upperarm': 0
 WIDTH, SIGMA = 8, 4.0         # frames: a push is held this long to both sides, then smoothed
 ROUNDS = 8
 SHOE = 0.052                  # m: half the width of a shoe (the capsules of the judge are 0.045)
+PRESSED = 0.05               # m: as far as the arms of a set screener give way
 MAXPUSH = 0.55               # m, and never past the place where the hand is at rest in front of the own ribs
 
 
@@ -83,7 +84,8 @@ def on_ball(A, pid, n, pad=10):
     return out
 
 
-def arms(A):
+def arms(A, screens=()):
+    """screens = [(player, first frame, last frame)]: a man who sets a screen keeps his fists on his own body when somebody runs into him"""
     n = A.n
     S = {}
     for pid, p in A.players.items():
@@ -167,6 +169,10 @@ def arms(A):
                 L = np.linalg.norm(st['push'][k], axis=1, keepdims=True)
                 if k not in st['max']:                       # not only in the first round: an arm that makes room can touch the next man
                     st['max'][k] = np.clip(gauss(np.linalg.norm(home, axis=1, keepdims=True), 4) + 0.06, 0.10, MAXPUSH)
+                    for who, f0, f1 in screens:
+                        if who == i:
+                            w = smooth01((np.arange(n) - f0 + 8) / 8) * smooth01((f1 + 8 - np.arange(n)) / 8)
+                            st['max'][k] = np.minimum(st['max'][k], (PRESSED + (1 - w) * MAXPUSH)[:, None])
                 st['push'][k] *= np.minimum(1, st['max'][k] / np.maximum(L, 1e-6))
                 st['hit'].add(s)
             if st['hit'] and it < ROUNDS:
@@ -457,11 +463,16 @@ def wrists(A, limit=105.0, share=0.62):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--anim', required=True)
+    ap.add_argument('--play', help='play file: who sets a screen, and when')
     ap.add_argument('--out')
     ap.add_argument('--report')
     a = ap.parse_args()
     A = Anim.load(a.anim)
-    rep = {'play': A.play, 'dodge': dodge(A), 'feet': feet(A), 'arms': arms(A), 'toe_frames': toes(A), 'twisted_wrist_frames': wrists(A)}
+    screens = []
+    if a.play:
+        with open(a.play) as f:
+            screens = [(k, int(x['from'] * FPS), int(x['to'] * FPS)) for k, v in (json.load(f).get('actions') or {}).items() for x in v if x['type'] == 'screen']
+    rep = {'play': A.play, 'dodge': dodge(A), 'feet': feet(A), 'arms': arms(A, screens), 'toe_frames': toes(A), 'twisted_wrist_frames': wrists(A)}
     A.save(a.out or a.anim)
     if a.report:
         with open(a.report, 'w') as f:
