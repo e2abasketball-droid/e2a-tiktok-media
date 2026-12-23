@@ -18,6 +18,7 @@ import behave as BH  # noqa: E402
 import guard as GD  # noqa: E402
 import screening as SC  # noqa: E402
 from dunk import T as DUNK  # noqa: E402
+from impact import plant_hit  # noqa: E402
 from engine import IX, alive, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
 from layers import arm_ik, arms_screen, calm_elbows, cloth, copy_arm, despike, fold, look_at, morphs, palm, smooth_arms, soften_arms, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
@@ -159,7 +160,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for kind, t0, _, _ in q.events:
             at_ball = np.maximum(at_ball, BH.bump(n, t0 * FPS - 34, t0 * FPS + 14, 18, 22))
         qc, hips, waits = GD.wait_body(rig, qc, hips, q, np.maximum(np.maximum(sm(scr0), at_ball), hands_off))
-        qc = GD.lean_into(rig, qc, hips, q, np.maximum(hands_off, at_ball))
+        qc, hips = GD.lean_into(rig, qc, hips, q, np.maximum(hands_off, at_ball))
         gate = np.ones(n)
         for kind, t0, _, _ in q.events:
             gate = gate * smooth01((np.abs(np.arange(n) - t0 * FPS) - 6) / 30)
@@ -215,6 +216,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for kind, t0, _, style in q.events:
             if kind == 'pass' and style != 'handoff' and not any(a <= t0 * FPS < b for a, b, _ in W):
                 to = Q[q.passes[round(t0, 3)]]
+                sink = 0.075 * smooth01((float(q.speed[max(0, min(n - 1, int(round(t0 * FPS)) - 8))]) - 1.4) / 1.0) * BH.bump(n, t0 * FPS - 8, t0 * FPS + 4, 16, 18)
+                qc, hips = athletic(rig, qc, hips, q.sc, sink, 0.8 * sink)               # he sits into the stop: only a bent leg reaches the floor before and behind him
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
         still = [(a + 9, max([b - 6] + [c + SC.HOLD for _, c in struck if a <= c <= b + 6])) for a, b in q.sets]
@@ -231,6 +234,10 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for scr, c in q.hits:
             if scr in M2:
                 qc = SC.step_round(rig, qc, hips, q.sc, feet, M2[scr], c)
+        for kind, t0, _, style in q.events:           # nobody lets a pass go while he hangs in the air
+            f0 = int(round(t0 * FPS))
+            if kind == 'pass' and style != 'handoff' and 8 < f0 < n - 24 and not any(a <= f0 < b for a, b, _ in W):
+                qc = plant_hit(rig, qc, hips, q.sc, feet, f0 - 6, 12, longest=1)
         # ---- arms
         full = np.zeros(n)
         for a, b, _ in W:
