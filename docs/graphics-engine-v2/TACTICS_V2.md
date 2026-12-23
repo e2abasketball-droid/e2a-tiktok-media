@@ -86,7 +86,7 @@ fading with speed, brake 6.5, turn 7, total 8.2 m/s2; slides 3.6, runs 4.6, spri
 
 **Zones.** `scheme: "zone23"` and `"zone212"` (two up, one in the middle, two low). In `zone212` the mark `free` is the instant at which the ball comes off the screens with nobody on it, and `out: "X3"` names the one man who steps out to it
 (mark `out`, `out.set`); nobody named = everybody stays at home. `pin: {"X2": 2.9}` = seconds a screened man stays behind his screen, `rim: [0.65, 1.9]` = how late the others come to the finisher and how far away they stop, `delay` counts from `free` on, so
-that the reads of one play are one and the same play until the decision (`test_gev2_zone_offense.py`).
+that the reads of one play are one and the same play until the decision (`tools/tests/test_gev2_zone_offense.py`). The reel format for such a play is `kit/LECTURAS.md`.
 
 **One play, several reads.** `"base": "base/gev2-z212.json"` in a scenario takes that file (players, start, screens, drive) and adds its own `coverage`, `actions` and `expect`; an action with the `id` of a common one changes only the fields it names.
 Example: `gev2-z212-cut`, `-three`, `-inside`.
