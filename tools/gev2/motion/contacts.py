@@ -86,13 +86,32 @@ def arms(A):
     S = {}
     for pid, p in A.players.items():
         rig = Rig.get(p.rig)
-        S[pid] = dict(rig=rig, qc=qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape)), push=np.zeros((2, n, 3)), ball=on_ball(A, pid, n), hit=set())
+        S[pid] = dict(rig=rig, qc=qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape)), push=np.zeros((2, n, 3)), ball=on_ball(A, pid, n), hit=set(),
+                      best=[(1e9, np.zeros((n, 3))), (1e9, np.zeros((n, 3)))])
         y = gauss(np.unwrap(yaw_of(S[pid]['qc'][:, IX['chest']]))[:, None], 6)[:, 0]
         S[pid]['fwd'], S[pid]['left'] = np.stack([np.cos(y), np.sin(y), 0 * y], 1), np.stack([-np.sin(y), np.cos(y), 0 * y], 1)
     q0 = {k: v['qc'].copy() for k, v in S.items()}
     ids = list(A.players)
     near = {(i, j): np.linalg.norm(A.players[i].hips[:, :2] - A.players[j].hips[:, :2], axis=1) < 1.7 for i in ids for j in ids if i != j}
-    for it in range(ROUNDS):
+
+    def pose(i):
+        p, st = A.players[i], S[i]
+        qc = q0[i].copy()
+        for k, s in enumerate('LR'):
+            if s not in st['hit']:
+                continue
+            pu = st['push'][k]
+            w = smooth01(np.linalg.norm(pu, axis=1) / 0.01)
+            pts, _, P = arm_points(st['rig'], q0[i], p.hips, p.sc, s)
+            pole = unit(pts[:, 0] + 0.7 * pu - 0.5 * (P[:, IX[f'upperarm.{s}']] + pts[:, 3] + pu) + 1e-9)
+            qc = arm_ik(st['rig'], qc, p.hips, p.sc, s, palm_at(st['rig'], q0[i], P, p.sc, s) + pu, q0[i][:, IX[f'hand.{s}']], w, None, pole, w)[0]
+            for b in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):       # untouched frames stay bit for bit
+                z = IX[f'{b}.{s}']
+                qc[w <= 0, z] = q0[i][w <= 0, z]
+        st['qc'] = qc
+        p.q = qmul(qc, np.broadcast_to(st['rig'].R, qc.shape))
+
+    for it in range(ROUNDS + 1):
         C = {k: capsules(A, k) for k in ids}
         moved = 0.0
         for i in ids:
@@ -127,7 +146,8 @@ def arms(A):
                 for m, vv, ax, R, dm in cand:
                     nrm[m] += unit(vv) * dm[:, None]
                 home = sh + (0.26 * st['fwd'] + 0.05 * (1 if s == 'L' else -1) * st['left']) * p.sc - [0, 0, 0.30 * p.sc] - pts[:, 3]
-                U = unit(gauss(unit(home) + 0.6 * unit(gauss(nrm, 5) + 1e-9), 3) + 1e-9)
+                far = smooth01(np.linalg.norm(home, axis=1, keepdims=True) / 0.15)       # a hand that is home already leaves along the normal
+                U = unit(gauss(unit(home) * far + (1.6 - far) * unit(gauss(nrm, 5) + 1e-9), 3) + 1e-9)
                 if cand:
                     for m, vv, ax, R, dm in cand:
                         w = U[m] - ax * (U[m] * ax).sum(1, keepdims=True)          # what moves it away from the axis of the capsule
@@ -135,7 +155,10 @@ def arms(A):
                         w = w / c[:, None]
                         z = (vv * w).sum(1)
                         lam[m] = np.maximum(lam[m], (-z + np.sqrt(np.maximum(z * z + R * R - (vv * vv).sum(1), 0))) / c)
-                if bm.max() < 0.003:
+                left = float(np.maximum(bm - 0.003, 0).sum())
+                if left < st['best'][k][0] - 1e-6:
+                    st['best'][k] = (left, st['push'][k].copy())
+                if bm.max() < 0.003 or it == ROUNDS:
                     continue
                 moved = max(moved, float(bm.max()))
                 st['push'][k] += U * envelope(np.minimum(lam, 0.15)) * (1 - st['ball'][:, k:k + 1])
@@ -145,27 +168,17 @@ def arms(A):
                     st['max'][k] = np.clip(gauss(np.linalg.norm(home, axis=1, keepdims=True), 4) + 0.06, 0.10, MAXPUSH)
                 st['push'][k] *= np.minimum(1, st['max'].get(k, 0.3) / np.maximum(L, 1e-6))
                 st['hit'].add(s)
-            if st['hit']:
-                qc = q0[i].copy()
-                for k, s in enumerate('LR'):
-                    if s not in st['hit']:
-                        continue
-                    pu = st['push'][k]
-                    w = smooth01(np.linalg.norm(pu, axis=1) / 0.01)
-                    pts, _, P = arm_points(st['rig'], q0[i], p.hips, p.sc, s)
-                    pole = unit(pts[:, 0] + 0.7 * pu - 0.5 * (P[:, IX[f'upperarm.{s}']] + pts[:, 3] + pu) + 1e-9)
-                    qc = arm_ik(st['rig'], qc, p.hips, p.sc, s, palm_at(st['rig'], q0[i], P, p.sc, s) + pu, q0[i][:, IX[f'hand.{s}']], w, None, pole, w)[0]
-                    for b in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):       # untouched frames stay bit for bit
-                        z = IX[f'{b}.{s}']
-                        qc[w <= 0, z] = q0[i][w <= 0, z]
-                st['qc'] = qc
-                p.q = qmul(qc, np.broadcast_to(st['rig'].R, qc.shape))
+            if st['hit'] and it < ROUNDS:
+                pose(i)
         if moved < 0.004:
             break
     rep = []
     for i in ids:
         if S[i]['hit']:
             p, st = A.players[i], S[i]
+            for k in (0, 1):                                                          # the round that left the least, not the last one
+                st['push'][k] = st['best'][k][1]
+            pose(i)
             hit = np.max([np.linalg.norm(st['push'][k], axis=1) for k in (0, 1)], 0) > 0        # an arm that has to hurry takes its time
             soft = soften_arms(st['qc'], np.maximum(st['ball'], 1.0 - gauss(hit.astype(float)[:, None], 6).clip(0, 1)))
             ch = np.abs(soft - st['qc']).reshape(n, -1).max(1) > 1e-7

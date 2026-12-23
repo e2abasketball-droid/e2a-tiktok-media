@@ -18,6 +18,8 @@ sequence of REAL movement for every player and adapts it to the authored tactics
 | Compiler | `compile.py` | command line, tags per frame (`slide:L`, `run`, `dribble`, `v33:shot`...), JSON report per player: path error, clips used, V3.3 windows |
 | Plan | `plan.py` | before the search: who reacts to a shot, landing space, screeners 0.2 s earlier, distance at a screen (section 6) |
 | Behaviour | `behave.py` | contests, dribble stance, screens, pass, catch, follow-through, layup knee, eyes, on top of the captured bodies (section 6) |
+| Dunk, life, contacts | `dunk.py`, `life.py`, `contacts.py` | two-hand dunk, waiting bodies that are alive from close, hands and shoes outside of the other players (section 6b) |
+| Line-up | `lineup.py` | ten standing players for an opening picture, `row` or `wedge` (section 6b) |
 | Hands | `handpose.py` | the `grip / open / flick / fist` channel of `CONTRACTS.md` 1b, from the ball states |
 | Pictures | `meshstrip.py` | before / after sheets of the skinned A4 mesh with numpy and PIL: poses and contacts, not the look of the engine |
 | Basketball judge | `behaviour.py` | contests, finish, stance, screens, overlaps for ANY `e2a.anim/v1` file |
@@ -34,6 +36,8 @@ python3 tools/gev2/motion/compile.py --play template/tactical/plays/X.json --bas
 python3 tools/gev2/motion/slide.py X.v33.anim.json X.m2.anim.json [--per-player] [--pops] [--json out.json]
 python3 -m pytest -q tools/tests/test_gev2_motion.py                  # 23 tests; the compiler tests need a V3.3 bake (GEV2_ANIM=<file>)
 GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 20 tests of section 6 on the finished files of the ten plays
+GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_closeup.py  # 18 tests of section 6b
+python3 tools/gev2/motion/lineup.py --help                                # the line-up: row or wedge, seconds, who holds the ball
 ```
 Needs numpy and scipy. Same input, same bytes (tested). Compile time on the shared 4-core machine: 4 to 10 s (up to 33 s while other jobs ran) per play.
 
@@ -226,9 +230,40 @@ stkr-roll) ran without a crash: every contest +0.53 m or more, no slide over 2 c
   his leg passes: the first of the two is gone, the second is still there.
 - 1.04 m of room for a shooter: one 2.9 cm slide (gev2-iso X4). 0.98 m is the most the ten plays allow.
 
+## 6b. Finishes, contacts and life from close (wave 3: `dunk.py`, `contacts.py`, `life.py`, `lineup.py`)
+Order inside `bodies.py`: V3.3 bake, `compile.py`, `ball/refit.py`, `dunk.py` (only a layup event with `"dunk": true, "hands": 2`), `life.py`,
+`contacts.py`, `handpose.py`, judges. The marks of the play (pelvis paths, events, ball flights) are not touched by `life` and `contacts`.
+
+| situation | what the bodies do now |
+|---|---|
+| Layup | the OUTSIDE hand finishes (left of the ring for the attack = left hand): `gev2-bake-v33.mts --outside-hand`, on for every play except the five classic ones. The palm is above and behind the ball (0.74 to 0.87 of the way over it), the fingers point at the ring, after the release the wrist rolls over in 0.15 s and hangs loose. A `hand` in the event wins |
+| Two-hand dunk | one-foot take-off after two legal steps, trunk to the ring, eyes up, both palms on the ball (gap 1.2 cm) until it is through, 0.29 s on the ring (it gives 3 cm, `extra.ball.events` k `hang`), legs that trail, both feet down with bent knees. `gev2-spain-dunk`: O5 is 2.06 m; pelvis 1.13 m standing, 2.05 m at the top = 0.91 m of rise (about 36 inches), 4.05 m/s up at the take-off, ball centre 3.20 m at its highest, 3.98 m/s at the landing, 1.19 s off the floor with the hang. `dunk.report.json` has these numbers for any dunk: read them before you use one for a smaller player |
+| Hand or forearm in another body | goes back towards the own ribs over a quarter of a second, as far as needed: a light contact of 1 to 3 cm stays. Eight rounds, the best one is kept. A hand on the ball never moves. The elbow follows by IK |
+| Two shoes in one place | the swinging foot passes beside the planted one, or the whole stance of one of them moves (3 to 13 cm in the six plays, chosen by trying who, where and how far). Nothing slides |
+| Head in the way of a pass | the defender leans out of it with his trunk |
+| Wrists | 62 % of a roll sits in the forearm; more than 105 degrees of roll or 85 of bend is not an arm and is replaced by the way between the nearest possible poses (free hands only). Before: 289 frames over 70 degrees between hand and forearm in gev2-spain, now 0 |
+| Waiting | breath, trunk 2 degrees, upper arms 3, elbows 5, wrists 5 to 8, fingers 9 to 14, head 3, each man in his own slow time, seeds from his name. Never on a hand that has the ball, waits for a pass, shoots or contests; pelvis and legs are left alone |
+| Line-up | `gev2-lineup` (row, 0.95 m) and `gev2-lineup-wedge` (captain in front), 9 s: real standing takes of five people, another take, moment, speed or side for everybody, one arm pose each, the captain with the ball under his arm, heads that turn to the camera side one after the other. Camera of the wedge about 7.3 m away at chest height |
+
+Play flag `"room": 0.78` (scenario `flags`, default 0.66): smallest distance between two defenders when the planner moves them. zone23 needs it, its low men met in the paint.
+
+@@TABLE@@
+
+### Tried and rejected (wave 3)
+- Dunk from the V3.3 one-hand body: the second arm goes through the head. Two-foot gather: needs 0.25 s that the play does not have. Ball dropped in the middle of the net: falls
+  on the head of the dunker, it leaves in front of him. Palms behind the ball: pushes it over the ring.
+- Layup from under the ball: with the hand of the rig the forearm is turned 175 degrees. The overhand finish needs 0 to 105.
+- Hand out of a body along the surface normal: ends behind the other man. One constant direction for the whole contact: 9 to 16 cm stay inside. Without "the best round is kept" a last tiny contact
+  pushed a hand 14 cm back into the trunk (iso, 2.33 s).
+- Clamping the wrist roll at a limit: jumps at 180 degrees (17 fast bones in one play).
+- Life at half of these amplitudes: not visible from 2.5 m. Life on the dribbling hand: the judge finds the palm off the ball.
+- 0.86 m of room between defenders: 27 frames of overlap somewhere else.
+- Line-up from takes with a lean or a step, and as a bowling-pin triangle: the last row is hidden.
+
 ## 7. Known defects of M2
-- No dunk: it is solved as a layup (body and ball). The hand of a layup is the one of V3.3, not chosen as the hand away from the defender: among
-  the layups with a defender within 1.2 m it is on his side in one (zb212-inside), away from him or in line in the other three.
+- One kind of dunk only: two hands, one-foot take-off, from in front of the ring. A `dunk` without `"hands": 2` is still solved as a layup. The finishing hand is the outside
+  hand of the floor side, not the hand away from the defender.
+- The hand mesh has one curl for all four fingers: from less than 2 m a relaxed hand still looks simple.
 - A screen set late by the play itself: zo O4 lands his last foot 0.18 s after the authored start (0.48 s before the contact), because his track still
   moves; spain-a O5 moves 0.39 m while he "stands".
 - The screened defender is held up, but no force passes between the bodies: the smallest gap to the screener is -2 to 35 cm in the seven screens
@@ -241,7 +276,7 @@ stkr-roll) ran without a crash: every contest +0.53 m or more, no slide over 2 c
 - Fast arms that remain come from V3.3 hands on the ball: about 2000 deg/s in overhead passes, 2509 in zo-main (dribble).
 
 ## 8. Next
-1. Real jump shots and layups from 124_05, 124_06, 06_14, 06_15, warped to the authored release point; a two-hand dunk with its own ball path.
+1. Real jump shots and layups from 124_05, 124_06, 06_14, 06_15, warped to the authored release point; a one-hand dunk and an alley-oop.
 2. More capture of screens, box-outs and close-outs (the CMU set has almost none).
-3. Layup hand from the position of the nearest defender (ball path, arms and footwork together).
+3. Layup hand from the position of the nearest defender (today: outside hand of the floor side); an underhand finish with a real forearm.
 4. Play generator: screeners who are still 0.3 s before the contact, layups of 0.50 s or more.

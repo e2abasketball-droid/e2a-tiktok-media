@@ -124,7 +124,9 @@ def hand_weights(A, play):
         for s in 'LR':
             u, z = (0.5 + 0.5 * np.clip(drift(r, n, f), -1, 1) for f in (0.40, 0.33))
             o = W[f'open.{s}']
-            W[f'open.{s}'] = o * (1 - 0.32 * u * (1 - smooth01((o - 0.82) / 0.12)))
+            job = smooth01((o - 0.80) / 0.10)
+            job = np.max([job] + [np.concatenate([np.full(d, job[0]), job[:-d]]) for d in range(1, 13)] + [np.concatenate([job[d:], np.full(d, job[-1])]) for d in range(1, 13)], 0)
+            W[f'open.{s}'] = o * (1 - 0.32 * u * (1 - np.clip(gauss(job[:, None], 6)[:, 0], 0, 1)))
             W[f'grip.{s}'] = W[f'grip.{s}'] + 0.20 * z * np.clip(1 - sum(W[f'{k}.{s}'] for k in KINDS), 0, 1)
         out[pid] = W
     return out
