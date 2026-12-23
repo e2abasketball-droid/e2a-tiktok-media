@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Basketball judge of the bodies, for ANY e2a.anim/v1 file: contests, landing space, dribble stance, screens, overlaps. Measures, does not approve.
 
-    python3 tools/gev2/motion/behaviour.py x.anim.json [y.anim.json ...] [--json out.json]        (plays are read from template/tactical/plays)
+    python3 tools/gev2/motion/behaviour.py x.anim.json [y.anim.json ...] [--json out.json] [--play P.json]     (default: template/tactical/plays)
 
 contest     every shot: defenders with the pelvis within 2 m of the shooter at the release. hand = highest wrist over its shoulder (m), gap = smallest
             distance between the two bodies (capsules, m) from 0.2 s before the release to 0.6 s after it, both = lands on both feet within 0.08 s
@@ -124,12 +124,13 @@ def judge(A, play):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('files', nargs='+')
+    ap.add_argument('--play', help='play file, when it is not in template/tactical/plays')
     ap.add_argument('--json')
     a = ap.parse_args()
     R = []
     for f in a.files:
         A = Anim.load(f)
-        with open(os.path.join(ROOT, 'template', 'tactical', 'plays', A.play + '.json')) as fh:
+        with open(a.play or os.path.join(ROOT, 'template', 'tactical', 'plays', A.play + '.json')) as fh:
             r = judge(A, json.load(fh))
         R.append(r)
         print('==', r['play'], os.path.dirname(f))

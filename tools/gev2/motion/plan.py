@@ -150,7 +150,7 @@ def plan_paths(play, tr, n):
     # ---- the screened defender is held up for a moment and goes round the screener, not through him
     for s, k, f0, f1, c in hits:
         out[k] = gauss(warp(out[k], -5.5 * bump(n, c + 6, c + 12, 14, 34)), 2)
-        push(k, s, 0.64 * bump(n, min(f0, c - 10), f1, 24, 24))
+        push(k, s, (0.80 + 0.21 * (1 - smooth01((f - c + 32) / 24))) * bump(n, min(f0, c - 10), f1, 24, 24))        # both stand wide: no thigh touches before the contact
     for e in play['ball']:
         if e['type'] not in ('shot', 'layup'):
             continue

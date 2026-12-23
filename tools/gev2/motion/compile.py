@@ -102,6 +102,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
         probe = sm(q.dribble * (1 - smooth01((q.speed - 1.2) / 1.7)))            # the handler waits, probes or walks the ball
         if probe.max() > 0.05:
             qc, hips = BH.dribble_stance(rig, qc, hips, q.sc, probe, base.ball.pos[:, 2])
+        if scr0.max() > 0:                          # a set screener sits: knees bent, ready for the hit
+            ws = sm(scr0)
+            qc, hips = athletic(rig, qc, hips, 1.0, np.maximum(0, hips[:, 2] - 0.872 * rig.head[0][2] * q.sc) * ws, np.radians(5) * ws)
         qc = straighten(qc, np.radians(27) + np.radians(14) * smooth01((q.speed - 1.0) / 2.5) + np.radians(6) * q.dribble)
         gate = np.ones(n)
         for kind, t0, _, _ in q.events:
