@@ -53,7 +53,7 @@ PIECE = {
         # the read of this play is one pass. The corner has a chance too (0.29 against 0.43), but with him in the picture everybody is small (14 % of the height instead of 22 %)
         'options': ['pass O5'],
         # the basket stays over the play, the ball goes to the right and comes back to the rim; the second angle and the replay look from the other side
-        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -80}, 'read': {'yaw': -8}, 'payoff': {'yaw': -30}, 'second': {'yaw': 155}, 'replay': {'yaw': 112}},
+        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -80}, 'read': {'yaw': -8}, 'payoff': {'yaw': -30}, 'second': {'yaw': 155}, 'replay': {'yaw': 84}},
     },
 }
 # default lines: what a coach says about this kind of event
@@ -178,7 +178,7 @@ def build(pid):
     # 6 again from the other side: the screen that made it, or the finish when the play has no screen
     back = {**other, 'safe': {**LOW, 't': 0.1}}
     if key:
-        shot('replay', 2.5, keys((0, key['t0'] - 0.30), (1.0, key['t0'] + 0.02), (1.5, key['t0'] + 0.12), (2.5, key['t0'] + 0.36)), 'screenDetail', {'ids': pair(key), 'key': key['t0'], 'yaw': [95, 170], 'pitch': [76, 82], 'fov': [42, 48], 'goal': 0.6, 'max': 0.74, 'min': 0.46, **back}, 'the screen again from the other side',
+        shot('replay', 2.5, keys((0, key['t0'] - 0.30), (1.0, key['t0'] + 0.02), (1.5, key['t0'] + 0.12), (2.5, key['t0'] + 0.30)), 'screenDetail', {'ids': pair(key), 'key': key['t0'], 'yaw': [95, 170], 'pitch': [76, 82], 'fov': [42, 48], 'goal': 0.6, 'max': 0.74, 'min': 0.46, **back}, 'the screen again from the other side',
              [mark(key, [1.0, 2.5], words=False)], focus=[{'at': 0, 'on': 'target', 'aperture': 0.08, 'range': 2.6}])
     elif math.dist(p.at(hero, end['t0']), (0, 1.575)) > 5:       # a shot from outside: the shooter from the front
         shot('replay', 2.5, keys((0, end['t0'] - 0.45), (1.0, end['t0'] + 0.02), (2.5, end['t0'] + 0.5)), 'sideline', {'ids': [hero], 'yaw': [110, 250], 'like': {'yaw': 180, 'k': 0}, 'pitch': [76, 82], **back}, 'the shot again, from the front', focus=[{'at': 0, 'on': hero, 'aperture': 0.08, 'range': 4}])
