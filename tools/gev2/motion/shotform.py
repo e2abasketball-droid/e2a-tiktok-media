@@ -40,7 +40,7 @@ ARMS = ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thum
 # set: ball centre from the shooting shoulder (towards the ring, up; metres at scale 1), push: frames of the extension, stop: frames the ball rests at the
 # set point, back: how far the hand is bent back there (degrees from upright), leave: guide hand off, hold: follow-through, turn: heading of the chest
 STYLES = {
-    'pocket': dict(set=(0.20, 0.38), push=9, stop=0, back=60, leave=3, hold=28, turn=18, out=0.02),
+    'pocket': dict(set=(0.20, 0.38), push=9, stop=0, back=60, leave=3, hold=38, turn=18, out=0.02),
     'corner': dict(set=(0.18, 0.43), push=10, stop=2, back=64, leave=4, hold=36, turn=22, out=0.03),
     'high': dict(set=(0.13, 0.51), push=8, stop=6, back=68, leave=4, hold=32, turn=14, out=0.04),
 }
@@ -183,7 +183,11 @@ def shape(A, play, e, style=None):
     for s, tgt, q, o, pole, c in ((side, hand, qh, on, 0.90 * d + 0.10 * lat - 0.42 * UP, curl), (off, guide, qg, ong, 0.80 * d - 0.42 * lat - 0.42 * UP, keys(k, [-40, -5, 4, 30], [0.28, 0.24, 0.12, 0.25]))):
         fing = {b: np.where((o > 0)[:, None], x, qc[:, IX[f'{b}.{s}']]) for b, x in fingers(rig, s, q, c).items()}
         qc = arm_ik(rig, qc, hips, sc, s, tgt, q, o, fing, np.broadcast_to(pole, (n, 3)), o * np.where(f < fr, inb, 1.0))[0]
-    p.q = qmul(qc, np.broadcast_to(rig.R, qc.shape))
+    b1 = min(n, fr + max(S['hold'] + 23, 41))                                                  # legs, hips and every other frame stay as they were, to the bit
+    up = [IX[b] for b in ('spine', 'chest', 'neck')] + [IX[f'{b}.{s}'] for b in ARMS for s in 'LR']
+    q = np.array(p.q)
+    q[a:b1, up] = qmul(qc, np.broadcast_to(rig.R, qc.shape))[a:b1, up]
+    p.q = q
     A.ball.pos = X
     # who touches the ball: only the shooting hand once the guide hand is off
     touch = _expand(A.extra['ball']['touch'], n)
