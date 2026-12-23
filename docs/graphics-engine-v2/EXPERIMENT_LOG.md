@@ -18,20 +18,21 @@
 |---|---|---|---|---|---|---|---|---|
 | ART · direcciones de arte | 8 | 19 | 11 estilos completos (el resto son textos) | 7 | 3 | 3 | 6 | 0 |
 | PLY · personajes | 12 | 30 | 12 personajes y 5 cuerpos | 19 | 2 | 1 | 8 | 0 |
-| LGT · luces | 12 | 19 | 14 luces, todas con números | 5 | 4 | 2 | 8 | 0 |
+| LGT · luces | 12 | 20 | 15 luces, 14 con números | 6 | 4 | 2 | 8 | 0 |
 | MAT · materiales | 10 | 18 | 10 maderas y 10 tratamientos de color, con números | 6 | 4 | 2 | 6 | 0 |
 | ENV · pistas y pabellones | 8 | 16 | 9 salas | 3 | 3 | 3 | 7 | 0 |
-| CAM · cámaras | 12 | 28 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 11 | 6 | 2 | 8 | 1 |
+| CAM · cámaras | 12 | 30 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 13 | 6 | 2 | 8 | 1 |
 | FX · efectos tácticos | 20 | 42 | 24 efectos en un momento real | 17 | 9 | 3 | 13 | 0 |
 | MOV · movimiento corporal | 15 | 45 | ver filas | 17 | 5 | 3 | 19 | 1 |
 | BAL · física del balón | 15 | 19 | ver filas | 14 | 0 | 1 | 3 | 1 |
 | TRN · transiciones | 12 | 16 | 14 transiciones | 6 | 8 | 1 | 1 | 0 |
 | QC · control y herramientas | - | 15 | ver filas | 15 | 0 | 0 | 0 | 0 |
 | CYC · Cycles y Unreal | - | 12 | ver filas | 4 | 3 | 1 | 2 | 2 |
-| **Total** | **124** | **279** | | **124** | **47** | **22** | **81** | **5** |
+| **Total** | **124** | **282** | | **127** | **47** | **22** | **81** | **5** |
 
 Los diez grupos del propietario tienen al menos tantas filas como pedía. Honestidad sobre lo que falta:
-- **Las 14 luces, los 11 estilos, las 10 maderas y los 10 tratamientos de color tienen números** (rama `gev2/w3-fix`). Los primeros planos de materiales no se han dibujado nunca: **no cuentan** como experimento.
+- **Las 14 luces, los 11 estilos, las 10 maderas y los 10 tratamientos de color tienen números.** Luces y estilos se midieron dos veces: la segunda, con la ropa definitiva (`LOOK.md` §6 y §8). Las filas de abajo guardan los primeros números.
+- **Los primeros planos de materiales** se han dibujado en la hoja 04 (camiseta, piel, zapatilla, balón, red y suelo). Las maderas y pinturas sueltas, una por una, no: no cuentan como experimento.
 - **Un número alto no es un estilo bueno**: mide si la camiseta y el balón se separan del suelo. Lo demás es opinión de quien miró.
 - **Los personajes se han visto de pie y a media distancia**, no uno por uno en juego.
 - **Las transiciones se han visto en tres fotogramas cada una**; en movimiento solo se ha visto la pieza de demostración.
@@ -99,8 +100,8 @@ límites de trabajo 18 y 25. Los 11 estilos salen de una sola pasada con las man
 
 ## LGT · Luces
 Mismo fotograma de `gev2-spain` con el estilo `signatureV2`; solo cambia la luz. Números = distancia de color al suelo, atacante / defensor / balón (más es mejor; límite de trabajo 18, balón 25).
-Las 14 luces salen de una sola pasada con las manos, las zapatillas y la grada nuevas (`LOOK.md` §6 en la rama `gev2/w3-fix`, `c2fdf9f`). Ninguna quema el blanco; en todas, el azul delante de una sala oscura
-es la pareja débil a ras de pista (13 a 26).
+Las 14 luces salen de una sola pasada con las manos, las zapatillas y la grada nuevas (`c2fdf9f`). Ninguna quema el blanco; en todas, el azul delante de una sala oscura
+es la pareja débil a ras de pista (13 a 26). Medidas otra vez con la ropa definitiva a las 08:01 UTC (LGT-20): los números al día están en `LOOK.md` §6.
 
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
 |---|---|---|---|---|---|---|---|
@@ -123,6 +124,7 @@ es la pareja débil a ras de pista (13 a 26).
 | LGT-17 | retratos con la luz del estudio táctico | `tacticalPro`, cortina azul | caras que desaparecen, aspecto de maniquí | - | la luz que explica no es la luz que presenta | Descartado | fotogramas de la dirección, 06:23 |
 | LGT-18 | empezar en negro crea expectación | primer segundo casi negro en Cinematic y en el showcase | en un móvil es una pantalla vacía | - | ahora el fotograma 0 enseña dos siluetas encendidas y el suelo brillante | Descartado | `w4cine/final.jpg`, `1097217` |
 | LGT-19 | el hombro del primer plano no debe ser una mancha clara | bandera de sombra (`flag`) en la luz de la sala | cara del defensor limpia | brillo de la esquina 107 -> 2,5 (de 255) | mover la luz principal oscurecía la cara y el hombro seguía claro | Aprobado para continuar | `w4cine/shoulder.jpg` |
+| LGT-20 | ¿la ropa definitiva cambia la elección de la luz? | las 14 luces y los 11 estilos otra vez, mismo fotograma, con la ropa final | ninguna decisión cambia | `signatureV2` 47/51/28, `cinematic3d` 54/24/29, `tacticalPro` 59/51/39; las que más bajan en ataque: `theatre` 51 → 40 y `noirRim` 33 → 24 | `eliteCool` pierde su ventaja (contorno 29 → 19). Medir otra vez siempre que cambie la ropa | Aprobado para continuar | `legibility.py`, 07:54 a 08:01 |
 
 ## MAT · Materiales
 Cifras de las diez maderas: atacante / defensor / balón, mismo fotograma, solo cambia el suelo, a media medida (`LOOK.md` §7 en la rama `gev2/w3-fix`): se comparan entre ellas, no con las otras tablas.
@@ -201,6 +203,8 @@ Todas vistas en la misma jugada (`gev2-under`; `alongPass` en `gev2-hammer`). El
 | CAM-26 | abrir Tactical Pro desde el techo | diez jugadores vistos de arriba con la pregunta WHO IS OPEN? | nadie puede responder: son diez puntos | - | la portada es ahora la decisión congelada, de cerca | Descartado | `w4tac/p2_cover.jpg`, `7ea36a4` |
 | CAM-27 | penetración desde justo detrás | eje del atacante | la espalda tapa el balón | balón tapado el 89 % del tiempo; con un paso al lado, visible del 11 al 57 % | - | Descartado | `w4tac/p3_drive.jpg` |
 | CAM-28 | bloqueo Hammer desde la línea de fondo | 3,3 m en el momento del golpe | las dos caras visibles | - | desde el medio campo: espaldas y una cara negra | Aprobado para continuar | `w4show/proof_3_play.jpg` |
+| CAM-29 | el marcador de 24 entra entero o no entra | plano táctico de Signature: lente más larga de 1 en 1 % hasta sacarlo del cuadro (`clock_whole`) | el borde ya no corta un número brillante; jugadores más grandes | marcador cortado: de 60 fotogramas a 0; base de 25 a 28 % de la altura, bloqueador de 29 a 32 % | subir la cámara enseñaba el marcador, pero alejaba la acción | Aprobado para continuar | `test_the_edge_never_cuts_the_shot_clock` |
+| CAM-30 | lo mismo cuando solo se corta un rato | plano largo de Tactical Pro: la cámara mira hacia arriba lo que falta, con medio segundo de entrada y de salida (`clock_lift`) | el marcador se ve entero, el movimiento no se nota | 0,16 m como máximo, entre 2,2 y 5,3 s; cortado: de 45 fotogramas a 0 | con la lente se cambiaba el tamaño de todos por un detalle | Aprobado para continuar | `65596c4` |
 
 ## FX · Efectos tácticos
 Cada uno en un momento real de una jugada y con la intensidad normal. Todos en `vfx/proof/1_effects_24.jpg`; en el móvil, `vfx/proof/4_phone_360px.jpg`.

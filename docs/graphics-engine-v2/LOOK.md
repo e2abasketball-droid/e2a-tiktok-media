@@ -86,47 +86,47 @@ Numbers are CIELAB distances (dE) between the cloth and what lies directly aroun
 
 ## 6. Light matrix: 14 set-ups, same frame, same camera
 Style `signatureV2` (floor, arena, kits, grade), only `light` changes. t = 2.45 s of `gev2-spain`, tier PRODUCTION, tactical camera and court level (`hero`).
-O = navy attack, X = white defence. All rows come from one run and one bundle (23 December), with the present hands, shoes and stands; * = court level from the first run (older shoes, stands and hands).
+O = navy attack, X = white defence. Tactical columns: one run and one bundle with the final clothes, hands, shoes and stands (23 December, 07:57 to 08:01 UTC). Court level (`hero`): earlier runs, older clothes.
 
 | light | tactical O / X (worst) | ball | 45 % O / X | blown / crushed % | L | hero O / X | ball |
 |---|---|---|---|---|---|---|---|
-| `signatureV2` | 48 / 55 (18 / 27) | 28 | 36 / 42 | 0 / 0.44 | 37 | 24 / 45* | 28* |
-| `cinematic3d` | 49 / 50 (18 / 27) | 23 | 38 / 39 | 0 / 0.49 | 32 | 19 / 48* | 24* |
-| `tacticalPro` | 53 / 56 (18 / 28) | 30 | 40 / 42 | 0 / 5.74 | 38 | 23 / 47* | 33* |
-| `signature` | 50 / 53 (19 / 28) | 27 | 38 / 40 | 0 / 0.69 | 37 | 22 / 41* | 26* |
-| `arenaBroadcast` | 56 / 50 (21 / 26) | 33 | 43 / 39 | 0 / 0.33 | 45 | 26 / 39* | 37* |
-| `theatre` | 51 / 54 (18 / 26) | 23 | 38 / 41 | 0 / 2.6 | 34 | 23 / 40 | 21 |
-| `eliteCool` | 41 / 55 (29 / 27) | 31 | 32 / 42 | 0 / 1.54 | 38 | 23 / 46 | 27 |
-| `goldenHour` | 50 / 55 (14 / 22) | 25 | 38 / 42 | 0 / 7.22 | 30 | 15 / 42 | 34 |
-| `studioSoft` | 54 / 55 (18 / 29) | 30 | 41 / 42 | 0 / 5.61 | 38 | 19 / 42 | 35 |
-| `whiteLab` | 50 / 52 (18 / 30) | 30 | 38 / 39 | 0 / 0.01 | 39 | 17 / 38 | 39 |
-| `noirRim` | 33 / 35 (15 / 19) | 14 | 23 / 26 | 0 / 11.44 | 20 | 13 / 21 | 9 |
-| `daylight` | 50 / 54 (18 / 28) | 34 | 37 / 41 | 0 / 0.01 | 37 | 20 / 42 | 45 |
-| `fourPoint` | 50 / 50 (21 / 29) | 28 | 38 / 39 | 0 / 1.41 | 37 | 18 / 39 | 30 |
-| `corporate` | 51 / 54 (20 / 30) | 29 | 38 / 41 | 0 / 0.1 | 37 | 23 / 39 | 31 |
+| `signatureV2` | 47 / 51 (16 / 27) | 28 | 36 / 39 | 0 / 0.54 | 37 | 24 / 45 | 28 |
+| `cinematic3d` | 46 / 46 (16 / 25) | 23 | 35 / 35 | 0 / 0.54 | 32 | 19 / 48 | 24 |
+| `tacticalPro` | 55 / 55 (18 / 28) | 30 | 42 / 42 | 0 / 6.48 | 38 | 23 / 47 | 33 |
+| `signature` | 47 / 45 (18 / 26) | 27 | 35 / 35 | 0 / 0.83 | 37 | 22 / 41 | 26 |
+| `arenaBroadcast` | 59 / 51 (21 / 25) | 34 | 45 / 39 | 0 / 0.49 | 45 | 26 / 39 | 37 |
+| `theatre` | 40 / 49 (16 / 26) | 24 | 30 / 38 | 0 / 2.7 | 34 | 23 / 40 | 21 |
+| `eliteCool` | 44 / 52 (19 / 27) | 33 | 33 / 40 | 0 / 1.71 | 38 | 23 / 46 | 27 |
+| `goldenHour` | 49 / 54 (14 / 23) | 25 | 37 / 41 | 0 / 7.85 | 30 | 15 / 42 | 34 |
+| `studioSoft` | 57 / 55 (18 / 28) | 31 | 44 / 42 | 0 / 6.4 | 38 | 19 / 42 | 35 |
+| `whiteLab` | 53 / 51 (17 / 29) | 29 | 41 / 39 | 0 / 0.01 | 39 | 17 / 38 | 39 |
+| `noirRim` | 24 / 35 (13 / 21) | 17 | 17 / 25 | 0 / 11.74 | 20 | 13 / 21 | 9 |
+| `daylight` | 51 / 53 (18 / 29) | 34 | 38 / 40 | 0 / 0.01 | 36 | 20 / 42 | 45 |
+| `fourPoint` | 52 / 51 (18 / 28) | 28 | 38 / 39 | 0 / 1.7 | 37 | 18 / 39 | 30 |
+| `corporate` | 54 / 52 (19 / 28) | 29 | 42 / 40 | 0 / 0.12 | 37 | 23 / 39 | 31 |
 
-Nothing is blown in any of them. In the tactical camera every set-up keeps both teams over the limit of 18 (even `noirRim`, 33 / 35); the ball falls under its limit of 25 in
-`cinematic3d` (23.3), `theatre` (23.0), `goldenHour` (24.8) and `noirRim` (13.6). At court level navy in front of a dark house is the weak pair in all of them.
+Nothing is blown in any of them. In the tactical camera every set-up keeps both teams over the limit of 18 (even `noirRim`, 24 / 35); the ball falls under its limit of 25 in
+`cinematic3d` (23.0), `theatre` (23.6), `goldenHour` (24.9) and `noirRim` (16.7). At court level navy in front of a dark house is the weak pair in all of them.
 
 **The three in use, and why they stay**
-1. `signatureV2`: no weak number in the tactical camera, the ball at 28, 0.4 % crushed. The key from the left front models the bodies, the gold rim left and the
+1. `signatureV2`: no weak number in the tactical camera, the ball at 28, 0.5 % crushed. The key from the left front models the bodies, the gold rim left and the
    cool rim right carry the colours of the brand. It is the light that needs no second thought.
 2. `cinematic3d`: the long shadows of its single key draw movement on the floor, and the rims lift bodies out of a dark house. On this maple the ball is
-   too close to the floor (23): the direction brings its own dark floor, leather sheen and kits, and there the ball is back at 28 (section 8).
-3. `tacticalPro`: even light, short soft shadows that never cover a route or a line, the same light in the corner as in the paint; navy 53 and white 56, ball 30.
-   In a full arena it leaves the stands black (5.7 % of the picture crushed): keep it in its quiet room.
+   too close to the floor (23): the direction brings its own dark floor, leather sheen and kits, and there the ball is back at 29 (section 8).
+3. `tacticalPro`: even light, short soft shadows that never cover a route or a line, the same light in the corner as in the paint; navy 55 and white 55, ball 30.
+   In a full arena it leaves the stands black (6.5 % of the picture crushed): keep it in its quiet room.
 
 **The other eleven, seen and measured**
-- `arenaBroadcast`: the brightest, the best navy (56) and a strong ball (33), less mood. First choice when a reel needs the look of a television game.
-- `eliteCool`: neutral white, dark house, short shadows right under the bodies. Navy lower on average (41), but the outline that gets lost first is the best of all (29).
+- `arenaBroadcast`: the brightest, the best navy (59) and the strongest ball (34), less mood. First choice when a reel needs the look of a television game.
+- `eliteCool`: neutral white, dark house, short shadows right under the bodies. Navy lower on average (44); its better outline of the first runs is gone with the final clothes (19, `arenaBroadcast` 21).
   The spare for `signatureV2` when a reel should look cooler.
-- `studioSoft`: nearly the numbers of `tacticalPro`, softer still, and the stands go black too (5.6 % crushed). `corporate`: soft, no weak number, little character.
-- `signature`: the older main light: two points more on navy, two less on white, a little more of the picture in black (0.7 %).
-- `theatre`: warm key in a dark house, the nearest relative of `cinematic3d` without its long shadows; ball 23, so not on light maple.
-- `daylight`: the best ball of all (34 and 45), but its low sun throws body shadows of three metres across the floor; they compete with routes, lines and graphics.
+- `studioSoft`: nearly the numbers of `tacticalPro`, softer still, and the stands go black too (6.4 % crushed). `corporate`: soft, no weak number, little character.
+- `signature`: the older main light: the same navy, six points less on white, a little more of the picture in black (0.8 %).
+- `theatre`: warm key in a dark house, the nearest relative of `cinematic3d` without its long shadows; ball 24, so not on light maple.
+- `daylight`: a strong ball (34, and 45 at court level, the best there), but its low sun throws body shadows of three metres across the floor; they compete with routes, lines and graphics.
 - `fourPoint`: honest arena light, four faint shadows per player that cross each other. `whiteLab`: lifted blacks, flat, navy 17 at court level; for its own white floor.
-- `goldenHour`: everything turns orange, also what surrounds the ball (24.8), navy 15 at court level, 7 % crushed. For an ending, not for explanations.
-- `noirRim`: faces, numbers, even the backboard sink into the shadow (33 / 35, ball 14, 11 % crushed). For the first second of a hook, never for a play.
+- `goldenHour`: everything turns orange, also what surrounds the ball (24.9), navy 15 at court level, 8 % crushed. For an ending, not for explanations.
+- `noirRim`: faces, numbers, even the backboard sink into the shadow (24 / 35, ball 17, 12 % crushed). For the first second of a hook, never for a play.
 
 **A fifteenth for portraits, not in the table: `mediaDay`.** One warm key from the left front at 45 degrees, a gold rim and a cool rim from behind, a wide soft panel for the eyes, a pool of light on a
 dark floor, no stands. Use it with an empty set (`arena: {kind: 'minimal', basket: false}`, court `navyGlass` without lines) and players who stand near (0, 6.4), camera on the half-court side:
@@ -172,32 +172,33 @@ Floors, same frame, only `court.wood` changes. Rendered at half size: compare th
 - On `whiteLab` the white defence loses parts of its outline (worst 9): that floor wants navy against gold.
 - `honeyMaple` keeps both kits two to five points better than `clearMaple`, but no floor hides the ball more (27 against 29).
 
-There are ten floors, not eleven. The square close-ups of the materials (`sheets.py materials`: woods, paint, glass, leather, cloth, skin) have not been rendered; the axis is ready.
+There are ten floors, not eleven. Close-ups of cloth, skin, shoe, ball, net and floor next to the previous engine: sheet 04 of `tools/gev2/compare_final.py`. The older axis `sheets.py materials` (every wood, paint and glass on its own) has never been rendered.
 
 ## 8. Legibility of every style
-Tactical camera, same frame, one run. Limits: team dE 18 (its worst part 8), ball dE 25 (12.5 when dimmed or grey), digits 9 px and ball 7 px at 360 px width, blown 1 %.
+Tactical camera, same frame, one run with the final clothes (23 December, 07:54 to 07:56 UTC). Limits: team dE 18 (its worst part 8), ball dE 25 (12.5 when dimmed or grey), digits 9 px and ball 7 px at 360 px width, blown 1 %.
 
 | style | O / X (worst) | 45 % | grey | deuteranopia | ball: normal / grey / deut. | blown / crushed % | under a limit |
 |---|---|---|---|---|---|---|---|
-| `signatureV2` | 48 / 55 (18 / 27) | 36 / 42 | 28 / 41 | 49 / 56 | 28 / 10 / 16 | 0 / 0.44 | grey: ball dE 9.5; deut.: ball dE 15.5 |
-| `cinematic3d` | 55 / 29 (31 / 8) | 42 / 22 | 52 / 19 | 53 / 29 | 28 / 6 / 20 | 0 / 0.1 | grey: ball dE 6.1; deut.: ball dE 20.1 |
-| `tacticalPro` | 57 / 54 (20 / 25) | 43 / 41 | 38 / 40 | 59 / 56 | 37 / 14 / 26 | 0.01 / 0.03 | none |
-| `signature` | 55 / 57 (16 / 35) | 42 / 43 | 33 / 43 | 56 / 58 | 24 / 8 / 12 | 0 / 2.11 | ball dE 24.3; grey: ball dE 7.8; deut.: ball dE 12.4 |
-| `cinematic` | 32 / 16 (18 / 10) | 24 / 12 | 27 / 10 | 31 / 16 | 25 / 7 / 14 | 0 / 0.63 | team X dE 15.8; dim45: team X dE 12.1; grey: team X dE 9.8; grey: ball dE 6.7; deut.: team X dE 16.1; deut.: ball dE 13.5; cloth X: crushed 4.02 % |
-| `tacticalStudio` | 51 / 58 (11 / 21) | 39 / 45 | 35 / 51 | 53 / 60 | 38 / 13 / 28 | 0 / 0.01 | none |
-| `darkElite` | 51 / 49 (24 / 11) | 38 / 37 | 30 / 49 | 52 / 49 | 38 / 5 / 33 | 0 / 1.06 | grey: ball dE 5.4 |
-| `whiteLab` | 51 / 61 (34 / 50) | 39 / 47 | 46 / 22 | 51 / 62 | 48 / 10 / 41 | 0 / 0.03 | grey: ball dE 10.1 |
-| `hybridBroadcast` | 60 / 52 (21 / 36) | 46 / 40 | 36 / 38 | 61 / 54 | 33 / 18 / 20 | 0 / 0.46 | deut.: ball dE 20.1 |
-| `nightGlass` | 60 / 50 (26 / 23) | 45 / 38 | 35 / 45 | 62 / 50 | 39 / 2 / 36 | 0 / 0.19 | grey: ball dE 1.6 |
-| `goldenHour` | 34 / 14 (16 / 9) | 26 / 9 | 30 / 11 | 32 / 14 | 24 / 9 / 10 | 0 / 0.06 | team X dE 14.5; ball dE 23.5; dim45: team X dE 9.0; grey: team X dE 10.8; grey: ball dE 9.3; deut.: team X dE 14.3; deut.: ball dE 9.7; cloth X: crushed 1.29 % |
+| `signatureV2` | 47 / 51 (16 / 27) | 36 / 39 | 28 / 38 | 49 / 53 | 28 / 9 / 15 | 0 / 0.54 | grey: ball dE 9.3; deut.: ball dE 15.1 |
+| `cinematic3d` | 54 / 24 (22 / 8) | 40 / 18 | 50 / 17 | 51 / 22 | 29 / 8 / 22 | 0 / 0.09 | grey: team X dE 16.9; grey: ball dE 7.8; deut.: ball dE 21.5 |
+| `tacticalPro` | 59 / 51 (19 / 24) | 45 / 39 | 38 / 42 | 61 / 53 | 39 / 17 / 27 | 0.01 / 0.03 | none |
+| `signature` | 52 / 50 (12 / 33) | 38 / 38 | 29 / 41 | 52 / 51 | 24 / 8 / 12 | 0 / 2.34 | ball dE 23.9; grey: ball dE 8.3; deut.: ball dE 11.6 |
+| `cinematic` | 36 / 15 (11 / 10) | 27 / 12 | 34 / 8 | 35 / 15 | 26 / 6 / 13 | 0 / 0.62 | team X dE 15.4; dim45: team X dE 11.5; grey: team X dE 8.3; grey: ball dE 6.3; deut.: team X dE 15.4; deut.: ball dE 13.3; cloth X: crushed 2.48 % |
+| `tacticalStudio` | 51 / 57 (10 / 23) | 39 / 44 | 33 / 49 | 52 / 59 | 41 / 15 / 29 | 0 / 0.01 | none |
+| `darkElite` | 59 / 49 (28 / 19) | 44 / 36 | 36 / 46 | 61 / 49 | 42 / 4 / 37 | 0 / 1.16 | grey: ball dE 4.2 |
+| `whiteLab` | 51 / 62 (38 / 51) | 39 / 47 | 49 / 22 | 51 / 62 | 54 / 14 / 46 | 0 / 0.03 | none |
+| `hybridBroadcast` | 63 / 53 (16 / 34) | 48 / 40 | 38 / 38 | 65 / 55 | 34 / 22 / 22 | 0 / 0.66 | deut.: ball dE 21.9 |
+| `nightGlass` | 70 / 48 (38 / 24) | 53 / 37 | 39 / 43 | 72 / 48 | 44 / 5 / 42 | 0 / 0.19 | grey: ball dE 5.3 |
+| `goldenHour` | 35 / 15 (13 / 10) | 27 / 9 | 32 / 13 | 33 / 14 | 24 / 10 / 10 | 0 / 0.05 | team X dE 14.6; ball dE 24.0; dim45: team X dE 9.1; grey: team X dE 13.2; grey: ball dE 9.9; deut.: team X dE 14.5; deut.: ball dE 9.8 |
 
-- `tacticalPro` and its forerunner `tacticalStudio` break no limit; `tacticalPro` is the better one, the worst part of its navy outline is 20 against 11.
+- `tacticalPro` and its forerunner `tacticalStudio` break no limit; `tacticalPro` is the better one, the worst part of its navy outline is 19 against 10.
 - `signatureV2` and `hybridBroadcast` are the arena looks that are safe for a play; both only miss the ball for colour-blind viewers, `signatureV2` also in grey.
-  The older `signature` misses the ball limit in normal colours too (24) and presses 2.1 % of the picture into black.
-- `cinematic` and `goldenHour` dress the defence in midnight and navy on dark paint: 16 and 14, under the limit in every version. Good for a mood, not for a play;
+  The older `signature` misses the ball limit in normal colours too (24) and presses 2.3 % of the picture into black.
+- `cinematic3d`: the light attack is very clear (54); the royal defence on dark paint is over the limit in colour (24) and under it in grey (17). A look for hooks and endings.
+- `cinematic` and `goldenHour` dress the defence in midnight and navy on dark paint: 15 and 15, under the limit in every version. Good for a mood, not for a play;
   they need a light defence kit before they may explain anything.
-- `darkElite` and `nightGlass` separate the teams well (gold against ice on dark); there the ball lives from its colour only (5 and 2 in grey).
-- `whiteLab` has the best ball of all (48) and the best outlines (worst part 34 / 50). Its defence wears gold: keep gold graphics away from the shirts.
+- `darkElite` and `nightGlass` separate the teams well (gold against ice on dark); there the ball lives from its colour only (4 and 5 in grey).
+- `whiteLab` has the best ball of all (54) and the best outlines (worst part 38 / 51). Its defence wears gold: keep gold graphics away from the shirts.
 - Court-level numbers of `signatureV2` (24 / 45, ball 28) come from the first run.
 
 Phone size in this camera: ball 20 px, tallest digits 17 px at 360 px width; at court level 34 px and 24 px.
