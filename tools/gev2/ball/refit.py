@@ -125,6 +125,15 @@ class Refit:
         """where the ball centre is when the dribbling hand s is on top of it"""
         return self.hand(pid)[s].palm - D.palm_dir(self.frame(pid)[0], s) * HOLD
 
+    def arm(self, pid):
+        """{'L': (shoulder track, length shoulder to palm), 'R': ...}"""
+        return {s: (h.sh, float(np.median(np.linalg.norm(h.el - h.sh, axis=1) + np.linalg.norm(h.wr - h.el, axis=1) + np.linalg.norm(h.palm - h.wr, axis=1)))) for s, h in self.hand(pid).items()}
+
+    def reachable(self, pid, t, X):
+        """ball centre X at time t, pulled back to where the nearer arm, almost straight, still has its palm on the ball"""
+        d, over = min(((X - lerp_at(S, t * self.fps), ln) for S, ln in self.arm(pid).values()), key=lambda q: np.linalg.norm(q[0]) - q[1])
+        return X - norm(d) * max(0.0, float(np.linalg.norm(d)) - over - 0.7 * HOLD)
+
     def held(self, pid, side):
         """ball-centre track while `pid` controls the ball: the file's own ball when it is in his hands, otherwise his hands"""
         key = (pid, side)
@@ -136,8 +145,11 @@ class Refit:
         span = np.linalg.norm(h['L'].palm - h['R'].palm, axis=1)
         two = (span > 0.16) & (span < 0.40)
         alt = np.where(two[:, None], mid, self.track(pid, side) if side else h['R'].hold())
-        w = smooth((0.075 - np.minimum(gap['L'], gap['R'])) / 0.03)[:, None]
-        b = gsm(self.b0 * w + alt * (1 - w), 0.6)
+        g = np.minimum(gap['L'], gap['R'])
+        w = smooth((0.075 - g) / 0.03)[:, None]
+        near = np.where((gap['L'] < gap['R'])[:, None], h['L'].palm, h['R'].palm)
+        own = self.b0 - norm(self.b0 - near) * np.clip(g - 0.012, 0, 0.075)[:, None]      # the file's ball, never ahead of the hand
+        b = gsm(own * w + alt * (1 - w), 0.6)
         b = push_out(b, self.caps(pid))    # never inside the holder's own trunk, head or thighs
         for _ in range(3):                 # ... nor through the iron
             d = b - RIM
@@ -199,8 +211,17 @@ class Refit:
         if self.rhythm_mode == 'authored' and len(fl) > 1:
             # the last catch of the dribble falls on the authored end of the dribble (or 0.25 s before the pass / shot): no long
             # carry after an early pick-up, which is what turns into a travel on a drive
-            rel = next((e['t0'] for e in self.play['ball'] if e['type'] != 'hold' and e['t0'] >= t1 - 1e-6), 1e9)
-            last = min(t1, rel - 0.25) - 0.19
+            ev = next((e for e in self.play['ball'] if e['type'] != 'hold' and e['t0'] >= t1 - 1e-6), None)
+            rel, room = ev['t0'] if ev else 1e9, 0.25
+            if ev and ev['type'] in ('shot', 'layup') and ev['player'] == pid and rel - t1 < 0.25:
+                # shot straight out of the dribble: the last catch is the gather of the baked body (both hands on the file's ball),
+                # so that the hands lift the ball and not the air
+                far = np.max([np.linalg.norm(h.palm - self.b0, axis=1) - R for h in self.hand(pid).values()], axis=0)
+                i = int(np.ceil(rel * f)) - 2
+                while i > 0 and far[i] < 0.08:
+                    i -= 1
+                room = float(np.clip(rel - (i + 1) / f, 0.25, 0.55))
+            last = min(t1, rel - room) - 0.19
             if last > fl[-1] + 0.05:
                 k = max(1, int(round((last - fl[0]) / float(np.median(np.diff(fl))))))
                 if (last - fl[0]) / k < 0.40 and k > 1:
@@ -225,7 +246,11 @@ class Refit:
             if abs(g['L'] - g['R']) < 0.06:
                 return 'R' if dot(self.b0[i] - hip[i], rt[i]) > 0 else 'L'
             return min(g, key=g.get)
-        return [(near(max(w[0], t - 0.20)), near(min(w[1], t + 0.22))) for t in floors]
+        out = [(near(max(w[0], t - 0.20)), near(min(w[1], t + 0.22))) for t in floors]
+        for k in range(len(out) - 1):        # the hand that catches is the one that pushes next: a change of hands is a bounce
+            if out[k][1] != out[k + 1][0]:
+                out[k] = (out[k][0], out[k + 1][0])
+        return out
 
     # ------------------------------------------------------------------ solve
     def base_at(self, base, t):
@@ -255,7 +280,7 @@ class Refit:
                 near = [k for k in self.team if k == pid or np.linalg.norm((self.A.players[k].hips - hip)[i0:i1, :2], axis=1).min() < 1.4]
                 legs = [c for k in near for c in self.caps(k) if c[0][:4] in ('thig', 'shin', 'foot')]
                 mid = int(0.5 * (w[0] + w[1]) * fps)
-                d = D.Dribble(tr, fps, w[0], w[1], floors, sides, legs, limit=0.08, leg_limit=self.dw, out={'R': rt[mid], 'L': -rt[mid]})
+                d = D.Dribble(tr, fps, w[0], w[1], floors, sides, legs, limit=0.08, leg_limit=self.dw, out={'R': rt[mid], 'L': -rt[mid]}, arm=self.arm(pid))
                 p['bounces'] += d.bounces
                 p['win'] = w
                 self.rep['dribbles'].append({'player': pid, 'window': [round(x, 3) for x in w], 'rhythm': src, 'bounces': d.report(), 'notes': d.notes})
@@ -306,6 +331,7 @@ class Refit:
             f = PS.solve(style, P0 + d0, P1 + d1, t0, t1)
             q['T0'], d0 = self.stroke(a, t0, f.vel(t0), 1, 0.15)
             q['T1'], d1 = self.stroke(b, t1, f.vel(t1), -1, 0.13)
+            d0, d1 = self.reachable(e['from'], t0, P0 + d0) - P0, self.reachable(e['to'], t1, P1 + d1) - P1
         q.update(flight=f, pos=f.pos, base0=a, base1=b)
         kind = style if style != 'overhead' or f.speed * (t1 - t0) < 6.5 else 'skip'
         msgs, prop = PS.check(f, kind)
@@ -353,6 +379,7 @@ class Refit:
                 side = 1 if (e.get('side') or e.get('hitLat') or 1) > 0 else -1
                 s = S.miss(P0 + d0, t0, t1, 'back', side)
             q['T0'], d0 = self.stroke(a, t0, s.vel(t0), 1, 0.18)
+            d0 = self.reachable(e['player'], t0, P0 + d0) - P0
         end = (self.n - 1) / self.fps
         q.update(flight=s, pos=s.pos, base0=a, make=make)
         retime = s.t1 - t1

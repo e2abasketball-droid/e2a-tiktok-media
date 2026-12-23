@@ -136,10 +136,12 @@ def detect_floors(z, fps, i0, i1, zmax=0.34):
 class Dribble:
     """one dribble window [t0, t1] of one player.
     tracks: {'L': (n,3), 'R': (n,3)} ball-centre track of each hand; floors: floor contact times; sides: list of (push hand,
-    receiving hand) per bounce; legs: capsules of legs and feet"""
+    receiving hand) per bounce; legs: capsules of legs and feet; arm: {'L': (shoulder track, arm length), 'R': ...} keeps a dribble
+    that is moved off the legs where the hand can still reach it"""
 
-    def __init__(self, tracks, fps, t0, t1, floors, sides, legs=(), limit=0.08, kappa=KAPPA, out=None, e_goal=E_FLOOR, kinds=None, leg_limit=None):
+    def __init__(self, tracks, fps, t0, t1, floors, sides, legs=(), limit=0.08, kappa=KAPPA, out=None, e_goal=E_FLOOR, kinds=None, leg_limit=None, arm=None):
         leg_limit = leg_limit or limit
+        self.arm = arm
         self.fps, self.t0, self.t1 = fps, t0, t1
         self.tracks = tracks
         self.bounces, self.notes = [], []
@@ -169,6 +171,7 @@ class Dribble:
         near = [(lerp_at(a, t * fps), lerp_at(c, t * fps), rad) for _, a, c, rad in legs]
         P0 = b.pos(t)
         near = [q for q in near if (seg_dist(P0, q[0], q[1])[0] - q[2] - R).min() < limit + want]
+        ends = [(X + UP * HOLD - lerp_at(self.arm[s][0], tx * fps), self.arm[s][1]) for s, tx, X in ((b.s0, b.tp, b.P), (b.s1, b.tc, b.C))] if self.arm else []
         best = (-9.0, 9.0, np.zeros(3))
         for r in np.arange(0.0, max(limit, FAR) + 1e-6, 0.02):
             if r > limit + 1e-6 and best[0] >= 0:    # beyond the usual correction only while the ball would still be inside a leg
@@ -176,8 +179,9 @@ class Dribble:
             for th in np.arange(0, 2 * np.pi, np.pi / 8) if r > 0 else (0.0,):
                 sh = np.array([np.cos(th), np.sin(th), 0.0]) * r
                 g = min(float((seg_dist(P0 + sh, x, y)[0] - rad - R).min()) for x, y, rad in near)
-                if min(g, want) > best[0] + 1e-4:
-                    best = (min(g, want), r, sh)
+                g = min(g, want) - max([0.0] + [float(np.linalg.norm(d + sh)) - ln - 0.01 for d, ln in ends])
+                if g > best[0] + 1e-4:
+                    best = (g, r, sh)
             if best[0] >= want - 1e-6:
                 break
         b = make_bounce(*args[:3], args[3], args[4], args[5], args[6], args[7], best[2], kd)
