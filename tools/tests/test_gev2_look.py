@@ -2,6 +2,7 @@
   python3 -m pytest -q tools/tests/test_gev2_look.py"""
 import importlib.util
 import os
+import re
 
 import numpy as np
 import pytest
@@ -198,3 +199,20 @@ def test_owner_pages_show_every_preset_and_name_what_is_missing(tmp_path):
         assert abs(grey / (len(L.AXES[ax]) * w * w * (y1 - y0) * 16 / 9) - 1) < 0.02
     os.remove(tmp_path / 'styles_nightGlass_tactical.jpg')
     assert P.page('styles', str(tmp_path), str(tmp_path / 'out'))[1] == ['nightGlass']
+
+
+def test_every_name_of_the_sheets_exists_in_the_engine():
+    src = {k: open(os.path.join(ROOT, 'template/src/gev2', f)).read() for k, f in {'styles': 'styles.ts', 'lights': 'lights.ts', 'grades': 'post.ts', 'floors': 'Court.tsx'}.items()}
+    for axis, text in src.items():
+        for n in LG.AXES[axis]:
+            assert re.search(rf'^\s*{n}: \{{', text, re.M), f'{axis}: {n}'
+
+
+def test_look_lab_keeps_the_film_and_makes_one_frame_per_take():
+    sp = importlib.util.spec_from_file_location('gev2_look_lab', os.path.join(ROOT, 'tools', 'gev2', 'look_lab.py'))
+    lab = importlib.util.module_from_spec(sp); sp.loader.exec_module(lab)
+    film = {'shots': [{'style': 'tacticalPro', 'duration': 9, 'cut': 1, 'fx': [1], 'overrides': {'arena': {'side': 25}}}]}
+    s = lab.spec(film, 0, 60, [['a', {'light': 'tacticalV21'}], ['b', {}], ['c', {'court': {'wood': 'courtMatt'}}]], bare=True)
+    assert s['duration'] == pytest.approx(3 / 30) and s['takes']['at'] == 2 and len(s['takes']['list']) == 3
+    assert 'cut' not in s and 'fx' not in s and s['overrides'] == {'arena': {'side': 25}}
+    assert 'fx' in lab.spec(film, 0, 60, [['a', {}]]) and film['shots'][0]['cut'] == 1

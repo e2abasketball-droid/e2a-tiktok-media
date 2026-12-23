@@ -70,7 +70,7 @@ export type Gev2Spec = VfxSpec & {
   house?: HouseKey[];
   /** seconds added to the clock of the LED boards: which words stand behind the players of this shot (the text runs 0.022 of its loop per second) */
   boards?: number;
-  /** controlled comparison: frame n shows clip second `at` under take n, same bodies, same camera, one browser page (tools/gev2/look_lab.py). A take overrides the style */
+  /** controlled comparison: frame n shows clip second `at` under take n, same bodies, same camera, one browser page (tools/gev2/look_lab.py). A take goes on top of the style of the shot */
   takes?: {at: number; list: {light?: unknown; grade?: unknown; court?: unknown}[]};
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
   profile?: boolean;

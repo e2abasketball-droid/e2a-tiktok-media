@@ -193,10 +193,10 @@ def sheet(rows, out, cell=300):
 
 # ------------------------------------------------------------------------------------------------ render a whole axis
 AXES = {
-    'styles': ['signatureV2', 'cinematic3d', 'tacticalPro', 'signature', 'cinematic', 'tacticalStudio', 'darkElite', 'whiteLab', 'hybridBroadcast', 'nightGlass', 'goldenHour'],
-    'lights': ['signatureV2', 'cinematic3d', 'tacticalPro', 'signature', 'arenaBroadcast', 'theatre', 'eliteCool', 'goldenHour', 'studioSoft', 'whiteLab', 'noirRim', 'daylight', 'fourPoint', 'corporate'],
-    'grades': ['signature', 'cinematic', 'studio', 'darkElite', 'whiteLab', 'broadcast', 'heritage', 'signatureV2', 'cinematic3d', 'tacticalPro'],
-    'floors': ['honeyMaple', 'clearMaple', 'naturalOak', 'smokedOak', 'darkWalnut', 'ash', 'mattMaple', 'whiteLab', 'charcoal', 'navyGlass'],
+    'styles': ['signatureV2', 'cinematic3d', 'tacticalPro', 'signature', 'cinematic', 'tacticalStudio', 'darkElite', 'whiteLab', 'hybridBroadcast', 'nightGlass', 'goldenHour', 'socialV21', 'tacticalV21'],
+    'lights': ['signatureV2', 'cinematic3d', 'tacticalPro', 'signature', 'arenaBroadcast', 'theatre', 'eliteCool', 'goldenHour', 'studioSoft', 'whiteLab', 'noirRim', 'daylight', 'fourPoint', 'corporate', 'socialV21', 'tacticalV21'],
+    'grades': ['signature', 'cinematic', 'studio', 'darkElite', 'whiteLab', 'broadcast', 'heritage', 'signatureV2', 'cinematic3d', 'tacticalPro', 'socialV21', 'tacticalV21'],
+    'floors': ['honeyMaple', 'clearMaple', 'naturalOak', 'smokedOak', 'darkWalnut', 'ash', 'mattMaple', 'whiteLab', 'charcoal', 'navyGlass', 'courtMaple', 'courtMatt'],
     'kits': ['navy', 'white', 'whiteGold', 'gold', 'ice', 'charcoal', 'midnight', 'cobalt'],
 }
 OVER = {'lights': lambda n: {'light': n}, 'grades': lambda n: {'grade': n}, 'floors': lambda n: {'court': {'wood': n}}, 'kits': lambda n: {'kits': {'O': n, 'X': n}}, 'styles': lambda n: {}}
