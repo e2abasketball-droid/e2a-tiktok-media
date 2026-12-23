@@ -192,6 +192,7 @@ The last line was taken with both bundles in turn (now, first, now) while seven 
 
 ## Proof images
 All from the real engine (tier `PRODUCTION`, `engine_shots.py`), in `docs/graphics-engine-v2/athletes/`:
+<!--STATE-->
 - `01_hands_before_now.jpg`: relaxed, dribble, hold, follow-through, defence; first build above, now below, same frames and cameras
 - `02_characters.jpg`: c1 to c12, whole body and portrait, front three-quarter
 - `03_finishes.jpg`: production player, `stylised`, `semi`, `realistic`; tactical distance and close

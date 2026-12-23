@@ -387,7 +387,7 @@ export class Athlete {
           }
           else if (n === 'E2A_frame') r = simple('frameA4', {color: '#15171C', roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.2}, {src});
           else if (n === 'E2A_lens') r = simple('lensA4', {color: '#E8EEF6', roughness: 0.08, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide, specularIntensity: 1});
-          else if (n === 'E2A_eye') r = simple('eyeA4', {map: old.map, color: new THREE.Color(1.55, 1.55, 1.55), roughness: 0.34, clearcoat: 0.3, clearcoatRoughness: 0.06, specularIntensity: 0.35}, {src});
+          else if (n === 'E2A_eye') r = simple('eyeA4', {map: old.map, color: new THREE.Color(1.25, 1.25, 1.25), roughness: 0.34, clearcoat: 0.3, clearcoatRoughness: 0.06, specularIntensity: 0.35}, {src});
           else r = patch(old.clone(), `other|${n}`);
         } else if (n.startsWith('E2A_skin')) r = skinMaterial(skin, {}, old.map && !old.map.name.startsWith('jersey') ? old.map : null);
         else if (n.startsWith('E2A_jersey')) r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU), relief: relief.jersey, folds: 1.7, mesh: 150, double: true, cloth, panel: 0.15, bias: bias * 0.012, strap: bias * 0.03});
