@@ -68,17 +68,6 @@ def slerp(a, b, u):
     return AN.qnorm(np.where(near, a * (1 - u) + b * u, (a * np.sin((1 - u) * th) + b * np.sin(u * th)) / s))
 
 
-def character_morphs(c):
-    """morph weights of a character: face recipe and hair pressed by the headband. Same rule as `lookMorphs` in template/src/gev2/cast.ts; `face` is a
-    name ('f3') or a mix ({'f4': 0.6, 'f2': 0.4}); f1 is baked into the body and has no target of its own"""
-    c = c or {}
-    f = c.get('face') or {}
-    o = {(k if k.startswith('face.') else 'face.' + k): float(w) for k, w in ({f: 1.0} if isinstance(f, str) else f).items()}
-    if 'Headband' in (c.get('wear') or []):
-        o['band'] = 1.0
-    return o
-
-
 class Body:
     """one player: parts = [{name, node, material, tris, uv, color}], pose(t) -> [(P, N)] in the same order"""
 
@@ -93,7 +82,7 @@ class Body:
             self.sets.append({**X, 'prims': [p for p in X['prims'] if p['node'] in pl['extras'] or p['name'] in pl['extras']]})
         self.rig = AN.Rig(path(pl['rig']))
         self.hem = hem_attributes(path(pl['glb']))
-        self.look = character_morphs(pl.get('character'))
+        self.face = (pl.get('character') or {}).get('face')
         self.parts = [p for s in self.sets for p in s['prims']]
 
     def state(self, t):
@@ -103,7 +92,8 @@ class Body:
         u = f - i
         mix = lambda x: x[i] * (1 - u) + x[i + 1] * u
         morph = {k: float(mix(a.morph[j])) for j, k in enumerate(a.morph_names)}
-        morph.update(self.look)
+        if self.face:
+            morph[self.face] = 1.0
         return slerp(a.q[i], a.q[i + 1], u), mix(a.hips), morph, mix(a.cloth)
 
     def pose(self, t):
