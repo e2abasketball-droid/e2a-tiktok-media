@@ -43,8 +43,8 @@
   {"near": ["X4", "O5"], "at": "kick.release", "max": 2.0, "says": "el que ayuda ha llegado al pívot"},
   {"open": "O4", "at": "shot.release", "min": 2.0, "says": "el tirador de la esquina está solo"}
  ],
- "look": {"style": "tacticalPro", "kits": "e2a-blanco", "court": {"wood": "clearMaple"}},
- "camera": {"profile": "tactical", "seconds": 11},
+ "look": {"style": "tacticalV21", "kits": "e2a-blanco", "court": {"wood": "clearMaple"}},
+ "camera": {"profile": "tactical", "seconds": 11, "view": "elevated"},
  "effects": "auto",
  "texts": {
   "kicker": "Short roll",

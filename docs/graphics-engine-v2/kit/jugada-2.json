@@ -36,8 +36,8 @@
   {"who": "X4", "does": "helps", "says": "ayuda el defensor de la esquina"},
   {"open": "O4", "at": "shot.release", "min": 2.0, "says": "el tirador de la esquina está solo"}
  ],
- "look": {"style": "tacticalPro", "kits": "albor", "court": {"wood": "naturalOak"}},
- "camera": {"profile": "tactical", "seconds": 13},
+ "look": {"style": "tacticalV21", "kits": "albor", "court": {"wood": "naturalOak"}},
+ "camera": {"profile": "tactical", "seconds": 11},
  "effects": "auto",
  "texts": {
   "kicker": "Drive & kick",
