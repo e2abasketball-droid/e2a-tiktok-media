@@ -310,6 +310,23 @@ def lob_catch(rig, qc, hips, sc, ball, f1):
     return qc, ball, w
 
 
+def lob_release(rig, qc, hips, sc, ball, f0, up=0.22, back=0.07):
+    """a lob leaves the hands above the head: arms and ball go up during the last quarter of a second before the release. Returns (qc, ball)"""
+    n = len(qc)
+    f = np.arange(n)
+    w = smooth01((f - f0 + 17) / 15) * smooth01((f0 + 16 - f) / 14)
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
+    fw = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
+    off = sc * w[:, None] * (np.array([0, 0, up]) - back * fw)
+    P = fk(rig, qc, hips, sc)
+    old = {s: palm_of(rig, qc, P, sc, s) for s in 'LR'}
+    for s in 'LR':
+        qc = arm_ik(rig, qc, hips, sc, s, old[s] + off, qc[:, IX[f'hand.{s}']], smooth01(w * 6), None, None, None)[0]
+    P = fk(rig, qc, hips, sc)
+    got = np.mean([palm_of(rig, qc, P, sc, s) - old[s] for s in 'LR'], 0)                       # as far as the arms can: the ball stays in the hands
+    return qc, np.where((f <= f0)[:, None], ball + got, ball)
+
+
 def wave(rig, qc, hips, sc, ball, a, b):
     """a defender under a lob: one hand goes up at the ball while it passes him (frames a to b), too late or too short"""
     n = len(qc)
@@ -560,7 +577,7 @@ def hold_screen(rig, sc, q, h, con, root, a, b, touched=(), width=0.56, aim=None
         off = np.where(np.abs(dev[c:b]) > np.radians(20))[0]
         if len(off) and c + off[0] - a > 24:
             b = c + int(off[0])
-        N = max(14, int(abs(wrap(dev[min(b, n - 1)] - turn)) / np.radians(200) * FPS))
+        N = max(14, int(abs(wrap(dev[min(b, n - 1)] - turn)) / np.radians(200 if aim is None else 135) * FPS))
         w = np.where(f >= b, 1 - smooth01((f - b) / N), 0.0)
     else:
         w = np.zeros(n)

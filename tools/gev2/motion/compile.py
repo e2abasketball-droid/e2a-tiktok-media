@@ -353,6 +353,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for f1 in lobs:
             qc, ball, wl = BH.lob_catch(rig, qc, hips, q.sc, ball, f1)
             WI = [np.maximum(x, wl) for x in WI]
+        for e in play['ball']:                      # the passer of a lob
+            if e['type'] == 'pass' and e.get('lob') and e['from'] == pid:
+                qc, ball = BH.lob_release(rig, qc, hips, q.sc, ball, int(round(e['t0'] * FPS)))
         for e in play['ball']:                      # a defender whom a lob passes in its first half sends a hand up
             if e['type'] == 'pass' and e.get('lob') and q.team == 'X' and pid in under_lob(e, Q, base, n):
                 a = under_lob(e, Q, base, n)[pid]
