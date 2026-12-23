@@ -311,7 +311,10 @@ class Refit:
         if q['kind'] == 'pass':
             return b
         b, i = b.copy(), int(q['t0'] * self.fps + 1e-6)   # last frame in the hand: how the baked arm drops after a shot does not count
-        if i < 1 or i + 1 >= self.n or b[i + 1, 2] > b[i, 2] - 0.03:
+        if i < 1 or i + 1 >= self.n:
+            return b
+        palm = min((h.palm for h in self.hand(pid).values()), key=lambda x: np.linalg.norm(x[i] - self.b0[i]))
+        if b[i + 1, 2] > b[i, 2] - 0.03 or palm[i + 1, 2] > palm[i, 2] - 0.02:
             return b
         for k in range(1, min(4, self.n - i)):
             b[i + k] = b[i] + 0.5 * (b[i] - b[i - 1]) * k
