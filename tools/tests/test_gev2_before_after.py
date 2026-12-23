@@ -80,8 +80,8 @@ def test_old_pictures_of_another_version_of_the_play_are_noticed(tmp_path, monke
     (tmp_path / 'old-spain-wide').mkdir()
     spec = json.loads(json.dumps(K.new_spec(K.old_part('spain-wide'))))
     keep = lambda d: (tmp_path / 'old-spain-wide/new.json').write_text(json.dumps(d))      # noqa: E731
-    keep({**spec, 'play': {**spec['play'], 'room': None}})
-    assert not K.stale('spain-wide'), 'an empty field changes no picture'
+    keep({**spec, 'play': {**spec['play'], 'room': 'x'}})
+    assert not K.stale('spain-wide'), 'a flag for the new bodies changes no old picture'
     keep({**spec, 'time': [[0, 2.0], [2, 3.7]]})
     assert K.stale('spain-wide')
     keep({**spec, 'play': {**spec['play'], 'duration': 9.9}})

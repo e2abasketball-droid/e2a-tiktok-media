@@ -548,9 +548,8 @@ def stale(name):
     f = SEQ / f'old-{name}' / 'new.json'
     if not f.exists():
         return False
-    full = lambda d: {k: v for k, v in d.items() if v is not None}      # noqa: E731
     was, now = json.loads(f.read_text()), json.loads(json.dumps(new_spec(old_part(name))))
-    return full(was['play']) != full(now['play']) or any(was.get(k) != now.get(k) for k in ('time', 'camera'))
+    return any(was['play'].get(k) != now['play'].get(k) for k in ('players', 'tracks', 'ball', 'duration')) or any(was.get(k) != now.get(k) for k in ('time', 'camera'))
 
 
 def plates(names, every=0):
