@@ -470,11 +470,11 @@ class Chain(Piece):
             t += n * self.b
         self.end, self.log = round(t, 4), []
 
-    def look(self, ids, times, extra, pitch, fov, safe, near=None):
+    def look(self, ids, times, extra, pitch, fov, safe, near=None, rest=0.9):
         """the direction from which these players are large and nobody stands before them (search over the half circle on the side of the attack), not far from the last one"""
         s, best = self.s, None
         for yaw in range(-88, 89, 4):
-            r = fit([q for i in ids for t in times for q in s.body(i, t)] + extra, yaw, pitch, fov, safe, rest=0.9)
+            r = fit([q for i in ids for t in times for q in s.body(i, t)] + extra, yaw, pitch, fov, safe, rest=rest)
             f = axes(yaw, pitch)[0]
             hid = 0.0
             for t in times:
@@ -502,13 +502,15 @@ class Chain(Piece):
         time = [[0, t0], [lv, t_leave], [lv + 0.8, t_leave + 0.32], [fz - 0.25, tf - 0.14], [fz, tf], [ps - 0.3, tf + 0.004], [ps, p['t0']], [fi, p['t1']], [fi + fly, s.make], [end, s.make + max(0, end - fi - fly)]]
         three, rim = [s.handler, s.helper, s.open_man], RIM + BOARD
         safe = (0.11, 0.03, 0.08, 0.27)                                # room beside the open man for his floor and the figure
-        a = self.look(three, (t0, t_leave, tf), rim, 67, 36, safe)
-        c = self.look(three, (t_leave, tf), rim, 67, 36, safe, near=a['yaw'])
-        e = self.look([s.shooter, s.helper], (p['t1'], sh['t0'], s.make), [list(s.ball(t)) for t in np.linspace(sh['t0'], s.make, 8)] + [x for t in (p['t1'], s.make) for x in s.body(s.handler, t)] + rim, 73, 38, safe, near=c['yaw'])
-        cam = moves(a, [(0.3, fz + 0.5 * b, c), (ps + 0.5 * b, fi + b, e)], end, 0.004)
+        # it starts wide enough to show the man who passes and his ball, then it goes in; so low that the arc does not run through the subtitle
+        passer = min(s.J, key=lambda i: math.dist(s.at(i, t0), s.ball(t0)[:2]))
+        a = self.look(three, (t0, t_leave, tf), rim + s.body(passer, t0) + [list(s.ball(t)) for t in np.linspace(t0, t_leave, 6)], 72, 36, safe, rest=0.5)
+        c = self.look(three, (t_leave, tf), rim, 72, 36, safe, near=a['yaw'])
+        e = self.look([s.shooter, s.helper], (p['t1'], sh['t0'], s.make), [list(s.ball(t)) for t in np.linspace(sh['t0'], s.make, 8)] + [x for t in (p['t1'], s.make) for x in s.body(s.handler, t)] + rim, 74, 38, safe, near=c['yaw'])
+        cam = moves(a, [(0.35, lv + 0.8, c), (ps + 0.5 * b, fi + b, e)], end, 0.004)
         floor, fx = [], [{'fx': 'trail', 'args': {}, 'clip': [ps, fi + 0.3]}]
         floor.append({'painter': 'helpStep', 'args': {'d': s.helper, 'man': s.open_man, 't0': round(t_leave, 3), 't1': round(tf, 3)}, 'clip': [lv, fz + 0.2], 'in': 0.04, 'out': 0.25})
-        self.number(floor, cam, time, s.helper, s.open_man, [fz + b, fi + 0.06], size=0.66, room=True)
+        self.number(floor, cam, time, s.helper, s.open_man, [fz + b, fi + 0.06], size=0.72, room=True)
         play, still = {'key': 0.85, 'rim': 1, 'hall': 0.9}, {'key': 0.5, 'rim': 0.9, 'hall': 0.55}
         house = [{'at': 0, **play}, {'at': fz - 0.1, **play}, {'at': fz + b, **still}, {'at': ps + 2 * b, **still}, {'at': fi + 0.5 * b, 'key': 0.95, 'rim': 1, 'hall': 1}]
         shot = self.spec(end, time, cam, {'role': 'tactical', 'why': 'help, next pass, open man', 'allow': ['speed'], 'essential': [{'ids': [s.handler, s.helper, s.open_man], 't0': t0, 't1': p['t1']}, {'ids': [s.shooter], 't0': p['t1'], 't1': s.make}]},
