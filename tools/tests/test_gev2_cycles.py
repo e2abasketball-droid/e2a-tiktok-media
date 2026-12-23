@@ -136,3 +136,26 @@ def test_exr_reader(tmp_path):
     f.write_bytes(head + b''.join(struct.pack('<Q', t + y * (row + 8)) for y in range(5)) + body)
     E = read_exr(str(f))
     assert np.array_equal(E['A.R'], a[..., 0]) and np.array_equal(E['A.Z'], a[..., 1])
+
+
+def test_hold_moves_every_body_with_its_own_parallax():
+    """a square 4 m away in front of a wall at 10 m, camera 0.1 m to the right: shifts of f s / z, nothing of the square is left on the wall"""
+    from hold import Plate, move
+    h, w, fov = 200, 160, 40
+    x = np.mgrid[0:h, 0:w][1].astype('f4')
+    C, Z, K = np.stack([x / w, np.full_like(x, 0.5), 1 - x / w], -1), np.full((h, w), 10, 'f4'), np.zeros((h, w), 'u1')
+    C[80:120, 60:100], Z[80:120, 60:100], K[80:120, 60:100] = (3, 0, 0), 4, 1
+    P = Plate(C, Z, K, fov)
+    f = h / 2 / np.tan(np.radians(fov) / 2)
+    I, D = P(0.0, 0.1)
+    red = I[100, :, 0] > 1.5
+    assert abs((np.flatnonzero(red).mean() - 79.5) + f * 0.1 / 4) < 0.6                   # to the left by 6.9 px
+    clean = I[100][~(np.convolve(red, np.ones(5), 'same') > 0)]
+    assert clean[:, 0].max() < 1.05                                                      # no red contour
+    wall = I[20, 40:120, 0] * w                                                          # x of the still that is seen there
+    assert abs((wall - np.arange(40, 120)).mean() - f * 0.1 / 10) < 0.3
+    I0, _ = P(0.0, 0.0)
+    far = np.abs(I0 - C).max(-1)
+    far[74:126, 54:106] = 0
+    assert far.max() < 0.02                                                              # at rest the picture is the still
+    assert move(0, 1, 1) == (0, 0) and move(1, 0.3, 0.1) == (0.3, 0.1)

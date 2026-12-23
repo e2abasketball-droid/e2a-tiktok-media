@@ -3,7 +3,7 @@
   node tools/gev2/cycles/export.mjs shot.json /tmp/x --frames 0            the world of the spec as data
   /opt/venv-bpy/bin/python tools/gev2/cycles/render.py /tmp/x out.jpg      out.jpg, or out/0000.jpg ... for several frames
       --frames 0,3-5 (default: all exported)  --scale 0.5  --samples 32  --threads 3  --no-blur  --no-lens  --set key_radius=1.5 (bscene.LOOK)
-      --crop 0.2,0.1,0.8,0.5 (x0,y0,x1,y1 of the frame, y down)  --exr (keep the linear picture)  --no-lock  --time log.json
+      --crop 0.2,0.1,0.8,0.5 (x0,y0,x1,y1 of the frame, y down)  --exr (keep the linear picture)  --plate (picture, depth, player index for hold.py)  --no-lock  --time log.json
       --over 1.5 (render larger and shrink before the grade: the denoiser keeps finer detail for the same number of rays)
       --samples 8,16,32 (several qualities of one scene: out.8.jpg, out.16.jpg ... for compare.py knee)
 
@@ -55,7 +55,8 @@ def settings(s, W, H, a):
     i = r.image_settings
     i.media_type = 'MULTI_LAYER_IMAGE'
     i.file_format, i.color_depth, i.exr_codec = 'OPEN_EXR_MULTILAYER', '32', 'NONE'
-    bpy.context.view_layer.use_pass_z = True
+    v = bpy.context.view_layer
+    v.use_pass_z = v.use_pass_object_index = True
 
 
 if __name__ == '__main__':
@@ -63,7 +64,7 @@ if __name__ == '__main__':
     p.add_argument('folder'); p.add_argument('out')
     p.add_argument('--frames'); p.add_argument('--scale', type=float, default=1.0); p.add_argument('--over', type=float, default=1.0); p.add_argument('--samples', default='16'); p.add_argument('--noise', type=float, default=0.02)
     p.add_argument('--threads', type=int, default=3); p.add_argument('--set', action='append', default=[]); p.add_argument('--time'); p.add_argument('--crop')
-    for k in ('--no-blur', '--no-lens', '--exr', '--no-lock', '--raw'):
+    for k in ('--no-blur', '--no-lens', '--exr', '--plate', '--no-lock', '--raw'):
         p.add_argument(k, action='store_true')
     a = p.parse_args()
     os.nice(10)
@@ -102,13 +103,15 @@ if __name__ == '__main__':
             t3, c3 = time.time(), time.process_time()
             bpy.ops.render.render(write_still=True)
             t4, c4 = time.time(), time.process_time()
-        E = read_exr(exr, ('Combined.R', 'Combined.G', 'Combined.B', 'Depth.Z'))
+        E = read_exr(exr, ('Combined.R', 'Combined.G', 'Combined.B', 'Depth.Z', 'Object Index.X'))
         ch = lambda n: next(v for k, v in E.items() if k.endswith(n))
         C, Z = np.stack([ch(f'Combined.{c}') for c in 'RGB'], -1), ch('Depth.Z')
         if a.over != 1:
             size = round(S['width'] * a.scale), round(S['height'] * a.scale)
             fit = lambda x, how: np.asarray(Image.fromarray(x.astype('float32')).resize(size, how))
             C, Z = np.stack([fit(np.minimum(C[..., k], 60), Image.BOX if a.over >= 2 else Image.HAMMING) for k in range(3)], -1), fit(Z, Image.NEAREST)
+        if a.plate:
+            np.savez(os.path.splitext(out)[0] + '.npz', c=np.minimum(C, 60).astype(np.float16), z=np.minimum(Z, 60).astype(np.float16), k=np.rint(ch('Object Index.X')).astype(np.uint8))
         img = finish(C, S['grade'], S['light'].get('haze'), Z, f['frame'])
         im = Image.fromarray((img * 255 + 0.5).astype('uint8'))
         if a.crop:

@@ -369,6 +369,9 @@ class Scene:
         self.arena()
         self.players = [Athlete(Body(k, p, self.anim), folder, self.look, self.coll['players'], blur) for k, p in self.S['players'].items()]
         self.ball = ball_object(self.coll['players'])
+        for i, obs in enumerate([p.obs for p in self.players] + [[self.ball]]):          # one number per body for the layers of hold.py, the ball is the last
+            for o in obs:
+                o.pass_index = i + 1
         n = self.S['net']
         cord = Mat('net', lin('#F6F5F1'), 0.85)
         self.net = mesh_object('net', net_mesh(self.S['frames'][0]['net'], n['cords'], n['radius']), net_tris(len(n['cords'])), cord.m, coll=self.coll['arena'])

@@ -1,0 +1,125 @@
+"""E2A Graphics Engine V2 / Cycles: a second of film from ONE path-traced frame. For moments where the play stands still anyway (freeze for a
+tactical point, hero second, cover in motion): the camera moves a little through the frozen picture, with true parallax from the depth of every pixel.
+
+  render.py /tmp/x still.jpg --plate                                        writes still.npz (linear picture, depth, player index)
+  hold.py /tmp/x still.npz hold.mp4 [--seconds 1.5] [--fps 24] [--dolly 0.35] [--slide 0.05]      metres; numpy only, no render lock
+
+Every player and the ball is a layer of its own over a filled background, so silhouettes stay clean. Keep the move small: what a player hid is
+not in the picture, the fill behind him is soft (2-20 px become visible at these defaults).
+"""
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from grading import _blur, _down, _up, finish  # noqa: E402
+
+F = np.float32
+
+
+def box(a, r, how):
+    """minimum / maximum within r pixels"""
+    for ax in (0, 1):
+        for _ in range(r):
+            a = how(a, how(np.roll(a, 1, ax), np.roll(a, -1, ax)))
+    return a
+
+
+def fill(C, m, levels=7):
+    """pixels outside the mask get the smooth continuation of the pixels inside (pull-push pyramid)"""
+    P = [np.concatenate([C * m[..., None], m[..., None]], -1).astype(F)]
+    while len(P) < levels and min(P[-1].shape[:2]) > 8:
+        P.append(_down(_blur(P[-1])))
+    q = P[-1][..., :-1] / np.maximum(P[-1][..., -1:], 1e-4)
+    for p in P[-2::-1]:
+        a = np.clip(p[..., -1:] * (1 if p is P[0] else 4), 0, 1)
+        q = p[..., :-1] / np.maximum(p[..., -1:], 1e-4) * a + _up(q, p.shape) * (1 - a)
+    return q
+
+
+def warp(Z, u, v, f, d, s, c, rounds=4):
+    """pixel of the still that a camera moved by d forward and s to the right sees at (u, v); Z is smooth inside a layer, so the fixed point converges"""
+    h, w = Z.shape
+    x, y = u + c[0], v + c[1]
+    for _ in range(rounds):
+        z = np.maximum(Z[np.clip(np.rint(y), 0, h - 1).astype(int), np.clip(np.rint(x), 0, w - 1).astype(int)], d + 0.3)
+        x, y = c[0] + (u * (z - d) + f * s) / z, c[1] + v * (z - d) / z
+    return np.clip(x, 0, w - 1.001), np.clip(y, 0, h - 1.001), z
+
+
+def sample(C, x, y):
+    i, j = x.astype(int), y.astype(int)
+    a, b = (x - i)[..., None], (y - j)[..., None]
+    return (C[j, i] * (1 - a) + C[j, i + 1] * a) * (1 - b) + (C[j + 1, i] * (1 - a) + C[j + 1, i + 1] * a) * b
+
+
+class Plate:
+    def __init__(self, C, Z, K, fov):
+        """C (h, w, 3) linear, Z (h, w) depth in metres, K index of the body at the same size or larger"""
+        from PIL import Image
+        h, w = self.shape = Z.shape
+        self.f, self.c = h / 2 / math.tan(math.radians(fov) / 2), ((w - 1) / 2, (h - 1) / 2)
+        fit = lambda m: np.clip(np.asarray(Image.fromarray(m.astype(F)).resize((w, h), Image.HAMMING if K.shape != Z.shape else Image.NEAREST), F), 0, 1)
+        A = {k: fit(K == k) for k in np.unique(K) if k}
+        A = {k: a for k, a in A.items() if (a > 0.5).sum() > 40}
+        far = (box(sum(A.values(), np.zeros((h, w), F)), 4, np.maximum) < 0.01).astype(F)
+        self.back, self.zb = fill(C, far), fill(Z[..., None], far)[..., 0]
+        self.layers = []
+        for k, a in A.items():
+            y, x = np.nonzero(a > 0.02)
+            r = 40                                                                          # room for the move
+            b = max(y.min() - r, 0), min(y.max() + r, h), max(x.min() - r, 0), min(x.max() + r, w)
+            q = slice(b[0], b[1]), slice(b[2], b[3])
+            solid = (box(a[q], 1, np.minimum) > 0.9).astype(F)
+            if solid.sum() < 40:
+                continue
+            if K.shape == Z.shape:
+                a = _blur(a[..., None])[..., 0]                                       # a soft edge of one pixel
+            self.layers.append((float(np.median(Z[q][solid > 0])), q, fill(C[q], solid, 5), fill(Z[q][..., None], solid, 5)[..., 0], a[q][..., None].copy()))
+        self.layers.sort(key=lambda e: -e[0])
+        y, x = np.mgrid[0:h, 0:w].astype(F)
+        self.u, self.v = x - self.c[0], y - self.c[1]
+
+    def __call__(self, d, s):
+        """(picture, depth) after the camera went d metres forward and s metres to the right"""
+        x, y, z = warp(self.zb, self.u, self.v, self.f, d, s, self.c)
+        C, Z = sample(self.back, x, y), z - d
+        for _, q, c, zk, a in self.layers:
+            o = self.c[0] - q[1].start, self.c[1] - q[0].start
+            x, y, z = warp(zk, self.u[q], self.v[q], self.f, d, s, o)
+            m = sample(a, x, y)
+            C[q] = C[q] * (1 - m) + sample(c, x, y) * m
+            Z[q] = np.where(m[..., 0] > 0.5, z - d, Z[q])
+        return C, Z
+
+
+def move(t, dolly, slide):
+    """0..1 -> (dolly, slide): starts and ends at rest"""
+    e = t * t * (3 - 2 * t)
+    return dolly * e, slide * e
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    p.add_argument('folder'); p.add_argument('plate'); p.add_argument('out')
+    for k, v in (('--seconds', 1.5), ('--fps', 24), ('--dolly', 0.35), ('--slide', 0.05), ('--frame', 0)):
+        p.add_argument(k, type=float, default=v)
+    a = p.parse_args()
+    S = json.load(open(os.path.join(a.folder, 'scene.json')))
+    with np.load(a.plate) as z:
+        P = Plate(z['c'].astype(F), np.clip(z['z'].astype(F), 0.5, 60), z['k'], S['frames'][int(a.frame)]['cam']['fov'])
+    (h, w), n = P.shape, round(a.seconds * a.fps)
+    enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(a.fps), '-i', '-', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-threads', '2',
+                            '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', a.out], stdin=subprocess.PIPE)
+    for i in range(n):
+        C, Z = P(*move(i / max(n - 1, 1), a.dolly, a.slide))
+        enc.stdin.write((finish(C, S['grade'], S['light'].get('haze'), Z, i) * 255 + 0.5).astype('uint8').tobytes())
+    enc.stdin.close()
+    if enc.wait():
+        raise SystemExit('ffmpeg failed')
+    print(a.out, n, 'frames', w, 'x', h, len(P.layers), 'layers')
