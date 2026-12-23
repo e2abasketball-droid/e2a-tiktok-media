@@ -1,6 +1,6 @@
-"""E2A Graphics Engine V2 / athletes: do all shaders of the athletes compile and link? Mesa's GLES compiler, no browser, no render lock (6 s).
+"""E2A Graphics Engine V2: do all shaders of the athletes, the stands and the floor compile and link? Mesa's GLES compiler, no browser, no render lock (6 s).
 
-  python3 glsl_check.py [folder with NAME.vert / NAME.frag]        without a folder: every character in every finish, through glsl_dump.mjs
+  python3 glsl_check.py [folder with NAME.vert / NAME.frag]        without a folder: every character in every finish + a full house, through glsl_dump.mjs
 """
 import ctypes as C
 import glob

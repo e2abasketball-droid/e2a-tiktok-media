@@ -17,13 +17,13 @@ engine side in `template/src/gev2/Athlete.tsx`, `cast.ts` (who plays), `hands.ts
 
 | Profile | Height | Shoulder joints | Arm (shoulder-wrist) | LOD0 triangles / MB | LOD1 triangles / MB |
 |---|---|---|---|---|---|
-| `base` | 1.88 m | 0.44 m | 0.56 m | 26,779 / 1.61 | 6,847 / 0.50 |
-| `escolta` | 1.96 m | 0.47 m | 0.59 m | 25,812 / 1.59 | 6,802 / 0.51 |
-| `alero` | 2.02 m | 0.49 m | 0.61 m | 23,895 / 1.41 | 6,082 / 0.43 |
-| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 23,895 / 1.40 | 6,082 / 0.43 |
-| `pivot` | 2.13 m | 0.55 m | 0.64 m | 26,178 / 1.61 | 7,030 / 0.53 |
+| `base` | 1.88 m | 0.44 m | 0.56 m | 28,123 / 1.65 | 6,899 / 0.50 |
+| `escolta` | 1.96 m | 0.47 m | 0.59 m | 27,156 / 1.63 | 6,854 / 0.51 |
+| `alero` | 2.02 m | 0.49 m | 0.61 m | 25,239 / 1.45 | 6,134 / 0.44 |
+| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 25,239 / 1.45 | 6,134 / 0.44 |
+| `pivot` | 2.13 m | 0.55 m | 0.64 m | 27,522 / 1.66 | 7,082 / 0.53 |
 
-Textures: 6.9 MB in total for twelve characters, six clean tones and four kits. The engine loads only the skins of the players in the shot.
+Textures: 7.8 MB in total for twelve characters, six clean tones and four kits. The engine loads only the skins of the players in the shot.
 
 ## Hands
 The first build bent the fingers sideways and kept 87 triangles per hand (claws). Now the MakeHuman hand is posed joint by joint, with its own
@@ -119,6 +119,30 @@ numbers 6.6 to 11.5 px with 1.6 to 2.8 px (before 5.6 to 9.7 px and 1.2 to 2.0 p
 stay inside the cloth between the arm holes (`LAYOUTS.a4.fit`, scale 0.96). So: the back can be read on every player, the front of the far players
 cannot; use the floor label there.
 
+## The E2A shoe
+Own design (`a4shoe.py` = shape and layout, `textures.py: shoes()` = paint, `a4parts.py` = laces, tongue, collar, sole). One idea: a quarter of a
+basketball in gold, with its seams, grows out of the heel; the rest is one quiet knitted upper. `E2A` stands on the tongue label and on the heel, and nowhere else.
+- **Nothing may repeat along the side.** The first shoe had three parallel lines there; that is the mark of a real sports brand. No stripes, no tick, no letter N,
+  no wave, no star, no jumping figure. `tools/tests/test_gev2_athletes.py` (class `Shoes`) fails as soon as the accent colour turns up between the heel and the toe cap.
+- Painted in centimetres on the shoe itself (2048 x 1024), so the ball is round when the shoe is seen from the side. Laces, bow, tongue, padded collar and
+  pull tab are mesh in LOD0; the laces are also painted for LOD1.
+- The gold part is the overlay of the kit: `kit.shoeAccent` colours it (uniform `uAccent`, in the engine only; the Cycles tier shows the painted colour).
+- The right shoe is the mirror image of the left one with its own lettering, so `E2A` reads correctly on both.
+
+## Close shots
+What was repaired after five players were looked at in full-size close-ups of real plays (`cinematic3d` and `signatureV2`), cheapest first:
+
+| Was | Now | Where |
+|---|---|---|
+| shaved head with a swim-cap edge, hairline cut with a knife | ragged, softer hairline; `shaved` has no edge at all | `textures.py` |
+| dark smudges at the temple and behind the ear (hair of the source skins) | the tone of the skin around it | `textures.py` |
+| arms of the glasses went through the temple | every point is laid on the widest temple of all five faces | `a4parts.py` |
+| sock = painted tube, stood on the calf | folds above the shoe, cuff line, contact shadow on the calf | `Athlete.tsx`: `fabricMaterial(piece: 'sock')`, `skinMaterial` |
+| arm and knee sleeves without an end | stitched hem | `Athlete.tsx`: `fabricMaterial(piece: 'sleeve')` |
+| light edge between light and shadow on skin too red (clay) | less saturated terminator | `Athlete.tsx`: `skinMaterial` |
+
+Cost: skin and jersey shader unchanged within the noise of the measurement (`glsl_cost.py 5c0d912`: skin 72 and 72 ns per pixel, cloth 72 and 72; from close 66 and 66).
+
 ## Loading outside the engine
 1. `GLTFLoader` reads the files as they are. The look inside the GLB is the character of the profile + white kit + finish `semi`.
 2. Scale = `height_m / 2.10` (the rig keeps H = 2.10 m). Hip, knee and ankle heights equal `e2a-off-v32`, so the feet of the existing baked
@@ -145,7 +169,7 @@ python3 a4look.py                         # materials.json
 $B qa_a4.py                               # skin through cloth in 120 animation frames per profile
 python3 engine_shots.py hands|cast|finishes|kits|defects out.jpg --serve <bundle>     # proof sheets in the real engine
 python3 engine_shots.py numbers           # kits that can face each other, size of the numbers at phone width
-python3 glsl_check.py                     # 3 s, no browser: do all shaders of all characters and finishes compile?
+python3 glsl_check.py                     # 5 s, no browser: do all shaders of all characters and finishes, of the stands and of the floor compile?
 python3 glsl_cost.py <git revision>       # 10 s, no browser: processor time per pixel of skin and cloth, that revision against this state
 python3 -m unittest tools.tests.test_gev2_athletes ; (cd template && node --test scripts/test-gev2-athletes.mjs)      # from the root
 publish.sh                                # atomic copy to /tmp/gev2/athletes for the other workers
@@ -160,6 +184,7 @@ Bundles take the athletes from `/tmp/gev2/athletes` when that folder exists; to 
   hips and thighs. Correctives = delta mush in the key pose + push out of the posed body, carried back with a damped inverse. Skin under
   the kit takes the weights and correctives of the cloth above it. Skin that can never be seen is removed; 9.5 cm round neck and arm holes and
   19 cm above the hem stay, because they are seen along the shoulder blade and into the leg opening.
+- **Shoes** (`a4shoe.py`, `a4parts.py`): the upper is a distance field sampled on a grid that is also the texture layout; the sole is a separate part.
 - **Accessories** (`a4parts.py`): sleeves and pads are the skin surface itself moved out 3 mm (same weights and correctives, clean cut edges);
   headband, wristbands and the strap of the glasses are tubes fitted to the body.
 
@@ -187,7 +212,7 @@ Render cost against the first build (limit: +5 %):
 |---|---|---|
 | Skin, processor time per shaded pixel (`glsl_cost.py e3ebf24~1`) | 90 ns | 71 ns (-22 %, no second glossy coat) |
 | Jersey and shorts, per shaded pixel | 71 ns | 71 ns (+1 %; +1.3 and +2.6 % from close in two runs, with the knit) |
-| Triangles per player, LOD0 (`base` to `pivot`) | 22.6 to 25.5 thousand | 23.9 to 26.8 thousand (+5 to 6 %) |
+| Triangles per player, LOD0 (all bodies) | 22.6 to 25.5 thousand | 25.2 to 28.1 thousand (+10 to 12 %; 1,344 of them are the new shoes) |
 | Whole frame, ten players, 1080 x 1920, `PRODUCTION`, tactical view, `"profile": true`, best of 3 frames | 3.2 s | 2.0 and 2.1 s |
 
 The last line was taken with both bundles in turn (now, first, now) while seven jobs shared the machine: read it as "not slower", not as a gain.

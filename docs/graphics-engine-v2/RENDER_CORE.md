@@ -106,7 +106,7 @@ registerPainter('myCut', (g, c, a) => {            // g: 2D canvas in COURT METR
 |---|---|---|
 | `DEVELOPMENT` | motion, cameras, timing | 0.6 of the size, light athlete meshes (5k triangles), no ambient occlusion, no lens blur |
 | `PRODUCTION` | every reel | MSAA 4, 2048 shadow maps with contact hardening, half-size ambient occlusion and mirror, lens blur, bloom |
-| `CINEMATIC_GL` | hero shots, covers | 12 sub-frames per frame: true motion blur of the shutter and sub-pixel antialiasing, 3072 shadow maps; same lens blur |
+| `CINEMATIC_GL` | hero shots, covers | 12 sub-frames per frame: true motion blur of the shutter and sub-pixel antialiasing, 3072 shadow maps; same lens blur. Spec field `shutter` = open part of a frame, 0 to 1 (default: that of the tier); `"shutter": 0` = sharp cover, still antialiased |
 
 ## 6. Measured times (1080x1920, 23 Dec 2026, 4 CPU cores WITHOUT a GPU, Mesa lavapipe, other workers rendering at the same time)
 | What | Time |

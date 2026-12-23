@@ -106,7 +106,7 @@ Not better, or worse:
 - The navy paint of the key is darker (mean of the lower quarter of the spain frame 33 31 44 against 62 52 62): the engine reflects lamps in the roof that Cycles does not have. The
   `PRODUCTION` floor looks richer there.
 - `CINEMATIC_GL` equals `PRODUCTION` in light and material. Its 12 sub-frames smooth the contours, but they also carry the film shutter, which blurs a face in a fast frame: right for
-  slow motion, wrong for a cover. The shutter belongs to the tier (`World.ts`); as a field of the spec it would give sharp covers with smooth contours in about a minute.
+  slow motion, wrong for a cover. The spec field `"shutter": 0` closes it: all sub-frames show the same moment, so contours stay smooth and nothing smears.
 
 ## 5. Hybrid pipeline
 | Shot | Renderer | Why |
