@@ -21,7 +21,7 @@ git worktree add --detach /tmp/gev3/films/v21src b48dbcb && ln -s /home/user/e2a
 (cd template && GEV2_ATHLETES=/none GEV2_ANIM=/tmp/gev3/v3anim GEV2_SEQ=/none scripts/gev2-bundle.sh /tmp/gev3/films/bundle3)      # 15 s each
 ```
 The tools default to `/tmp/gev3/films/{anim21,anim3,bundle21,bundle3,v21src}` (the round-2 test folders). For the final run either rebuild those paths
-(`anim3` = the frozen V3 bodies) or pass the flags (`--v21-bundle`, `--v3-bundle`, `--v21-template` in all three tools; `--v21-bodies`, `--v3-bodies` in v3_stills.py; `GEV2_ANIM` for v3_showcase.py; `--cam-bodies` for the close-up cameras of v3_compare.py).
+(`anim3` = the frozen V3 bodies) or pass the flags (`--v21-bundle`, `--v3-bundle`, `--v21-template` in v3_compare.py and v3_stills.py (the showcase takes `--serve` of the exporter); `--v21-bodies`, `--v3-bodies` in v3_stills.py; `GEV2_ANIM` for v3_showcase.py; `--cam-bodies` for the close-up cameras of v3_compare.py).
 An export folder remembers its bundle: after a new bundle, delete the `*_full.frames` folders of the films (the exporter stops with exit 4 otherwise).
 
 ## 1. Comparison film
