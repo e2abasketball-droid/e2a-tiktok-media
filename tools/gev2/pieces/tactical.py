@@ -412,7 +412,7 @@ class Piece:
         P = [q for i in who for t in (s.t_freeze, p1['t1'], p2['t1']) for q in s.body(i, t)] + s.body(s.handler, t0) + [[*(s.at(i, p2['t1']) + (x, 0)), 0] for i in (s.open_man, s.shooter) for x in (-0.8, 0.8)] + [[*s.at(l['id'], t), 0] for l in steps if 'id' in l for t in np.linspace(l['from'], l['to'], 6)] + RIM
         near = fit(P, 0, 40, 30, (0.05, 0.05, 0.36, 0.2), rest=0.5)
         up = fit(P, 0, 40, 30, (0.05, 0.05, 0.1, 0.3), rest=0.45)      # in the middle while the steps run; it sinks when the sentence needs the room
-        cam = moves(up, [(2.1 * b, 3.5 * b, near)], d, 0.008)
+        cam = moves(up, [(1.7 * b, 3.75 * b, near)], d, 0.008)
         if s.help:                                                     # beside his way, not on a pass
             at = lambda i, t: s.at(i, t)
             lines = lambda t: [(at(p['from'], p['t0']), at(p['to'], p['t1'])) for p in s.passes]
@@ -480,7 +480,7 @@ class Chain(Piece):
                     x0, y0, x1, y1 = box[i]
                     hid += max([0.0] + [max(0, min(x1, q[2]) - max(x0, q[0])) * max(0, min(y1, q[3]) - max(y0, q[1])) / ((x1 - x0) * (y1 - y0)) for j, q in box.items() if j != i and deep[j] < deep[i] - 0.2])
             size = min(bounds(r, s.body(i, times[-1]))[3] - bounds(r, s.body(i, times[-1]))[1] for i in ids)
-            v = size - 0.12 * hid / len(times) - (0.0006 * abs(yaw - near) if near is not None else 0)
+            v = size - 0.3 * hid / len(times) - (0.0006 * abs(yaw - near) if near is not None else 0)
             if best is None or v > best[0]:
                 best = (v, r)
         return best[1]
@@ -497,14 +497,14 @@ class Chain(Piece):
         t0 = t_leave - lv * 0.55
         time = [[0, t0], [lv, t_leave], [lv + 0.8, t_leave + 0.32], [fz - 0.25, tf - 0.14], [fz, tf], [ps - 0.3, tf + 0.004], [ps, p['t0']], [fi, p['t1']], [fi + fly, s.make], [end, s.make + max(0, end - fi - fly)]]
         three, rim = [s.handler, s.helper, s.open_man], RIM + BOARD
-        safe = (0.07, 0.08, 0.08, 0.27)
+        safe = (0.13, 0.08, 0.08, 0.27)                                # room beside the open man for his floor and the figure
         a = self.look(three, (t0, t_leave, tf), rim, 67, 36, safe)
         c = self.look(three, (t_leave, tf), rim, 67, 36, safe, near=a['yaw'])
-        e = self.look([s.shooter, s.helper], (p['t1'], sh['t0'], s.make), [list(s.ball(t)) for t in np.linspace(sh['t0'], s.make, 8)] + rim, 73, 38, safe, near=c['yaw'])
+        e = self.look([s.shooter, s.helper], (p['t1'], sh['t0'], s.make), [list(s.ball(t)) for t in np.linspace(sh['t0'], s.make, 8)] + [x for t in (p['t1'], s.make) for x in s.body(s.handler, t)] + rim, 73, 38, safe, near=c['yaw'])
         cam = moves(a, [(0.3, fz + 0.5 * b, c), (ps + 0.5 * b, fi + b, e)], end, 0.004)
         floor, fx = [], [{'fx': 'trail', 'args': {}, 'clip': [ps, fi + 0.3]}]
         floor.append({'painter': 'helpStep', 'args': {'d': s.helper, 'man': s.open_man, 't0': round(t_leave, 3), 't1': round(tf, 3)}, 'clip': [lv, fz + 0.2], 'in': 0.04, 'out': 0.25})
-        self.number(floor, cam, time, s.helper, s.open_man, [fz + b, fi + 0.06], size=0.72, room=True)
+        self.number(floor, cam, time, s.helper, s.open_man, [fz + b, fi + 0.06], size=0.66, room=True)
         play, still = {'key': 0.85, 'rim': 1, 'hall': 0.9}, {'key': 0.5, 'rim': 0.9, 'hall': 0.55}
         house = [{'at': 0, **play}, {'at': fz - 0.1, **play}, {'at': fz + b, **still}, {'at': ps + 2 * b, **still}, {'at': fi + 0.5 * b, 'key': 0.95, 'rim': 1, 'hall': 1}]
         shot = self.spec(end, time, cam, {'role': 'tactical', 'why': 'help, next pass, open man', 'allow': ['speed'], 'essential': [{'ids': [s.handler, s.helper, s.open_man], 't0': t0, 't1': p['t1']}, {'ids': [s.shooter], 't0': p['t1'], 't1': s.make}]},
