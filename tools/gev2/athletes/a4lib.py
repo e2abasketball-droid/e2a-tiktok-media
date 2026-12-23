@@ -161,7 +161,9 @@ class Body:
             hw = self.W[:, BI['head']].copy()
             _cache['headmask'] = smo((hw - 0.25) / 0.7)
         m = _cache['headmask']
-        # keep the neck joint area still: remove the rigid part (mean displacement at the nape / jaw base is not a face feature)
+        # the macro targets also move the whole head (longer / shorter neck): not a face feature, the head stays on its joint
+        hd = np.where(self.reg[:NBODY] == 0)[0]
+        D = D - np.median(D[hd], 0)
         return D * m[:, None]
 
 

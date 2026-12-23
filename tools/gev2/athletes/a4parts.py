@@ -136,7 +136,7 @@ def jersey_trims(p, G, lod):
         wd = 0.017 if neck else 0.0125
         prof = [(wd, 0.0008), (wd - 0.0010, 0.0034), (wd * 0.5, 0.0040), (0.0010, 0.0036), (-0.0014, 0.0006), (0.0008, -0.0022)]
         if lod == '1':
-            lp = every(lp, 2); prof = [(wd, 0.0008), (0.0, 0.0028), (0.0005, -0.002)]
+            prof = [(wd, 0.0010), (0.0, 0.0044), (0.0005, -0.002)]
         I = interior_dir(lp, T, V)
         for _ in range(5 if lod == '0' else 1):
             I = 0.5 * I + 0.25 * (np.roll(I, 1, 0) + np.roll(I, -1, 0))
@@ -507,7 +507,7 @@ def fit_proxy(name, V):
 def lid_shade(z):
     """upper lid shadow on the eyeball (vertex colour): a wide white eye stares"""
     c = 0.5 * (z.min() + z.max()); r = 0.5 * (z.max() - z.min())
-    return 0.30 + 0.52 * smo((c + 0.32 * r - z) / (0.42 * r))
+    return 0.40 + 0.48 * smo((c + 0.32 * r - z) / (0.42 * r))
 
 
 def eyes(b, V_all, faces, lod):

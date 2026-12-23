@@ -371,11 +371,13 @@ def build_topology(ref):
     S = S_ @ S
     t.body = dict(T=T2, UV=UV2, S=S @ sp.csr_matrix((np.ones(len(src)), (np.arange(len(src)), src)), shape=(len(src), NBODY)), weld=v2)
     log('body tris', n0, '->', len(T2), 'verts', len(UV2))
-    # LOD 1
+    # LOD 1: skin under the kit goes first (never seen at that size), then plain quadric decimation (no vertex group: it wrecks thin limbs)
     P2 = t.body['S'] @ Vb
-    vw1 = np.ones(len(P2)); vw1[(P2[:, 2] > hj[2] - 0.05) & (P2[:, 1] < hj[1] - 0.05)] = 0.75
-    T3, UV3, S3, v3 = decimate(P2, T2, UV2, v2, 0.235, vw1)
-    t.body1 = dict(T=T3, UV=UV3, S=S3 @ t.body['S'], weld=v3)
+    hid = (t.body['S'] @ (cov & (np.where(covJ, d1, 9) > 0.022) & (np.where(covS, d2, 9) > 0.05)).astype(float)) > 0.97
+    T2b = T2[~hid[T2].all(1)]
+    used = np.unique(T2b); mp = -np.ones(len(P2), int); mp[used] = np.arange(len(used))
+    T3, UV3, S3, v3 = decimate(P2[used], mp[T2b], UV2[used], np.unique(v2[used], return_inverse=True)[1], 2500 / len(T2b), None)
+    t.body1 = dict(T=T3, UV=UV3, S=S3 @ t.body['S'][used], weld=v3)
     log('body LOD1 tris', len(T3))
     return t
 
@@ -488,7 +490,7 @@ def build_profile(prof, t, ref, lods=('0', '1')):
         # ---- skin
         B = t.body if lod == '0' else t.body1
         S = B['S']
-        Vs = S @ (V - Nb * t.shrink[:, None])
+        Vs = S @ (V - Nb * t.shrink[:, None] * (1.0 if lod == '0' else 1.9))
         p = Part('E2A_Body', 'E2A_skin', Vs, B['T'], B['UV'], S @ W, weld=B['weld'])
         N0 = S @ Nb; p.N = N0 / np.linalg.norm(N0, axis=1, keepdims=True)
         p.morphN = {}

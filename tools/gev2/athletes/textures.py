@@ -357,12 +357,16 @@ def cloth_maps(name, P, T, UV, weld, cP, cT, cUV, cW, W=2048, H=1024, size_m=(1.
     kn = 0.10 * np.stack([np.sin(2 * np.pi * X / 0.0032) * np.cos(np.pi * Y / 0.0032), np.cos(np.pi * X / 0.0032) * np.sin(2 * np.pi * Y / 0.0032)], -1)
     n[..., :2] = n[..., :2] * 1.15 + 0.42 * np.clip(cre, -0.5, 0.5) + kn * 0.6
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    save(enc(n), f'{name}_normal.jpg', 86)
+    if name == 'jersey':                                      # the shoulder seam folds over: no baked detail on the last centimetres of the straps
+        vv = (np.arange(H) + 0.5) / H; uu = (np.arange(W) + 0.5) / W
+        fd = np.where(uu[None] < 0.5, smo((vv[:, None] - 0.205) / 0.055), smo((vv[:, None] - 0.030) / 0.055))
+        n[..., 0] *= fd; n[..., 1] *= fd; n[..., 2] = np.sqrt(np.clip(1 - n[..., 0] ** 2 - n[..., 1] ** 2, 0.05, 1))
     # cavity: divergence of the fold normals, wide + narrow
     cav = 0
     for s_, w_ in ((4, 0.5), (14, 0.9)):
         g = np.gradient(gf(n[..., 0], s_, mode=('nearest', 'wrap')), axis=1) * s_ * 1.0 - np.gradient(gf(n[..., 1], s_, mode=('nearest', 'wrap')), axis=0) * s_
         cav = cav + w_ * g
+    save(enc(n), f'{name}_normal.jpg', 86)
     ao = np.clip(1.0 + np.clip(cav, -1, 0.0) * 1.9, 0.35, 1)
     R = np.clip(0.86 + 0.05 * gf(rng.normal(0, 1, (H, W)), 1.2) - 0.03 * np.clip(cav, 0, 1), 0.6, 1)
     save(np.stack([ao, R, np.zeros_like(R)], -1)[::1, ::1], f'{name}_orm.jpg', 82)
