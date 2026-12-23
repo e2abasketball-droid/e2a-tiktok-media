@@ -38,8 +38,8 @@ def verdict(F):
     return 'FAIL' if 'FAIL' in L else 'WARN' if 'WARN' in L else 'PASS'
 
 
-def run(spec, video=None, only=None):
-    p, F, info, secs, broken = Piece(spec), [], {}, {}, []
+def run(spec, video=None, only=None, piece=None):
+    p, F, info, secs, broken = piece or Piece(spec), [], {}, {}, []
     J = dict(JUDGES)
     if video:
         J['picture'] = lambda q: judge_picture.judge(q, video)
@@ -84,14 +84,15 @@ def main():
     ap.add_argument('--only', help='judges, separated by commas')
     ap.add_argument('--all', action='store_true', help='print every finding')
     a = ap.parse_args()
-    r = run(a.spec, a.video, a.only.split(',') if a.only else None)
+    p = Piece(a.spec)
+    r = run(a.spec, a.video, a.only.split(',') if a.only else None, p)
     md = table(r, 10 ** 6 if a.all else 30)
     if a.out:
         os.makedirs(a.out, exist_ok=True)
         json.dump(r, open(os.path.join(a.out, 'qc.json'), 'w'), indent=1)
         open(os.path.join(a.out, 'qc.md'), 'w').write(table(r, 10 ** 6))
         try:
-            evidence.sheet(Piece(a.spec), r['findings'], os.path.join(a.out, 'qc.jpg'), a.video)
+            evidence.sheet(p, r['findings'], os.path.join(a.out, 'qc.jpg'), a.video)
         except Exception as e:                                    # the pictures are a help, the verdict stands without them
             print(f'no qc.jpg: {type(e).__name__}: {str(e)[:200]}')
     print(md)
