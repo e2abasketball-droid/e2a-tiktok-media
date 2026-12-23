@@ -38,7 +38,7 @@ export type FrameOpts = {
   /** preferred angle and how much it matters */
   like?: {yaw?: number; pitch?: number; k?: number};
   /** previous shot: stay on its side of the ball-rim line and at least 30 degrees away from it (or change the size clearly) */
-  after?: {yaw: number; pitch: number; side?: boolean; /** height of the players at the end of that shot */ size?: number};
+  after?: {yaw: number; pitch: number; side?: boolean; /** height of the players at the end of that shot */ size?: number; /** degrees between the two views, default 33 */ min?: number};
   /** tactical: at least two court references */
   refs?: number;
   /** where the content sits when there is room: 0 top .. 1 bottom of the safe area */
@@ -167,7 +167,8 @@ export const frameFor = (s: Stage, o: FrameOpts): Framing => {
         if (lk.pitch !== undefined) q -= k * 0.16 * ((S[j].pitch - lk.pitch) / 10) ** 2;
         if (o.after && i === 0) {
           const gap = angleGap(o.after, S[j]), ratio = o.after.size ? Math.max(mean / o.after.size, o.after.size / mean) : 1;
-          if (gap < 33 && ratio < 1.7) q -= 0.3 * cn * (0.4 + (33 - gap) / 10);
+          const least = o.after.min ?? 33;
+          if (gap < least && ratio < 1.7) q -= 0.3 * cn * (0.4 + (least - gap) / 10);
           if (gap > 115) q -= 0.15 * cn * (gap - 115) / 20;
           if (o.after.side !== false && crossesLine(o.after, S[j], s.ball(cs[0]), 0.28)) q -= 1.5 * cn;
         }

@@ -92,9 +92,9 @@ export const autoShots = (play: Play, intel: Intel, o: AutoOpts): {shots: AutoSh
     // never faster than real life, never slower than a third of it
     const span = q.t1 - q.t0, seconds = Math.round(clamp((q.share / total) * S, Math.max(q.preset === 'intro' ? 2.8 : 1.5, span / 1.05), Math.max(q.preset === 'intro' ? 2.8 : 1.6, span / 0.3)) * fps) / fps, time = ramp(q.t0, q.t1, seconds, q.slow);
     const names = Array.isArray(q.preset) ? q.preset : [q.preset], main = q.beat === 'payoff' ? y.who : undefined;
-    const build = (n: PresetName, own: boolean) => {
+    const build = (n: PresetName, own: boolean, least?: number) => {
       const p = {...(q.p ?? {}), ...(n !== 'behindAttacker' && (names.length > 1 || !own) ? {ids: undefined} : {}), ...(own ? {} : {pitch: undefined, like: undefined, goal: undefined})};
-      const m = make(n, s, {seconds, time, fps, aspect: o.aspect, after, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined))}), role = PRESETS[n].role, [aperture, range] = FOCUS[role];
+      const m = make(n, s, {seconds, time, fps, aspect: o.aspect, after: after && {...after, min: least}, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined))}), role = PRESETS[n].role, [aperture, range] = FOCUS[role];
       const shot: AutoShot = {anim: o.animPath ?? `gev2/anim/${play.id}.anim.json`, play, style: o.look ?? (style === 'tactical' ? 'tacticalStudio' : style), ...(o.tier ? {tier: o.tier} : {}), fps, duration: seconds, time, camera: m.keys,
         focus: [{at: 0, on: main ?? 'target', aperture, range}], cam: {beat: q.beat, role, preset: n, why: q.why, essential: essentialOf(m.framing, (c) => timeAt(time, c)), ...(q.allow ? {allow: q.allow} : {})}};
       // the director looks at his own shot with the eyes of the validator, together with the shot before
@@ -102,7 +102,9 @@ export const autoShots = (play: Play, intel: Intel, o: AutoOpts): {shots: AutoSh
       return {n, m, shot, cost: F.reduce((x, f) => x + (f.level === 'FAIL' ? 10 : f.code === 'jump-cut' || f.code === 'line' ? 3 : 0), 0), why: F.find((f) => f.level === 'FAIL' || f.code === 'jump-cut' || f.code === 'line')?.code};
     };
     let best = names.map((n, i) => ({...build(n, true), bias: -0.25 * i})).reduce((x, z) => (z.m.framing.score + z.bias - z.cost > x.m.framing.score + x.bias - x.cost ? z : x)), note = '';
-    if (best.cost) for (const n of FALL[q.beat]) if (!names.includes(n)) { const x = {...build(n, false), bias: 0}; if (x.cost < best.cost) { note = `  (instead of ${best.n}: ${best.why})`; best = x; } if (!best.cost) break; }
+    if (best.why === 'jump-cut') { const x = {...build(best.n, true, 44), bias: 0}; if (x.cost < best.cost) best = x; }
+    // another preset only when it is really better: players of a wide view are small
+    if (best.cost) for (const n of FALL[q.beat]) if (!names.includes(n)) { const x = {...build(n, false), bias: 0}; if (x.cost + (x.m.framing.mean < 0.1 ? 5 : 0) < best.cost) { note = `  (instead of ${best.n}: ${best.why})`; best = x; } if (!best.cost) break; }
     const {m, n, shot} = best, last = m.path(seconds), first = m.path(0);
     shots.push(shot);
     log.push(`${q.beat.padEnd(7)} ${n.padEnd(14)} ${seconds.toFixed(1)} s  play ${q.t0.toFixed(2)}-${q.t1.toFixed(2)}  yaw ${first.yaw.toFixed(0)}..${last.yaw.toFixed(0)} pitch ${last.pitch.toFixed(0)} fov ${last.fov}  players ${Math.round(100 * m.framing.mean)} % of the frame  | ${q.why}${note}`);
