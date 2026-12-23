@@ -16,7 +16,7 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.p
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
 import behave as BH  # noqa: E402
 from engine import IX, alive, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
-from layers import arm_ik, arms_screen, calm_elbows, cloth, copy_arm, despike, fold, look_at, morphs, palm, smooth_arms, splice, v33_contacts  # noqa: E402
+from layers import arm_ik, arms_screen, calm_elbows, cloth, copy_arm, despike, fold, look_at, morphs, palm, smooth_arms, soften_arms, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
 from match import Matcher  # noqa: E402
 from mx import gauss, qconj, qmul, qrot, qz, smooth01, wrap, yaw_of  # noqa: E402
@@ -137,6 +137,10 @@ def compile_play(play, base, lib, only=None, verbose=True):
             wk = wk / np.maximum(wk.sum(1, keepdims=True), 1)
             hips = hips.copy()
             hips[:, :2] += wk @ np.stack([p33.hips[f, :2] - hips[f, :2] for f in ev])
+        for kind, t0, _, style in q.events:
+            if kind == 'pass' and style != 'handoff' and not any(a <= t0 * FPS < b for a, b, _ in W):
+                to = Q[q.passes[round(t0, 3)]]
+                qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
         qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(sm(scr0), probe), held=held, return_dbg=True)
         # ---- arms
@@ -156,15 +160,15 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for k, sgn in ((0, -1), (1, 1)):
             wa[:, k] = np.maximum(wa[:, k], gauss((q.dribble & (q.hand33 == sgn)).astype(float)[:, None], 4)[:, 0])
         wa = np.clip(np.maximum(wa, full[:, None]), 0, 1)
-        for kind, t0, t1, style in q.events:           # hands ready before the pass, long before the V3.3 catch arms take over
+        for k, s in enumerate('LR'):
+            qc = copy_arm(qc, q.v33, s, wa[:, k])
+        for kind, t0, t1, style in q.events:           # hands ready before the pass; the V3.3 catch arms, which start low, take over 0.1 s before the ball
             if kind == 'catch' and style != 'handoff':
                 frm = next((k for k in Q if q.id != k and round(t1, 3) in Q[k].passes), None)
                 if frm and not any(a <= t0 * FPS - 30 < b for a, b, _ in W):
                     free = 1 - gauss(q.has_ball.astype(float)[:, None], 4)[:, 0]
                     if free[max(0, int(t0 * FPS) - 50):max(1, int(t0 * FPS) - 8)].min(initial=1) > 0.95:
                         qc = BH.ready_hands(rig, qc, hips, q.sc, int(round(t0 * FPS)), np.concatenate([Q[frm].root, np.full((n, 1), 1.4)], 1))
-        for k, s in enumerate('LR'):
-            qc = copy_arm(qc, q.v33, s, wa[:, k])
         scr = gauss((q.screen & (q.speed < 1.2) & ~q.has_ball).astype(float)[:, None], 7)[:, 0] * (1 - wa.max(1))
         qc = arms_screen(rig, qc, hips, q.sc, scr)
         for scr, c in q.hits:
@@ -261,6 +265,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
             ball = np.where(hold[:, None], new, ball)
         else:
             qc = despike(calm_elbows(rig, qc, hips, q.sc))
+            WI = [np.zeros(n), np.zeros(n)]
         for kind, t0, t1, style in q.events:
             f0 = int(round(t0 * FPS))
             to = Q.get(q.passes.get(round(t0, 3))) if kind == 'pass' else None
@@ -269,6 +274,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
             if kind in ('shot', 'layup') and f0 < n - 8:
                 side = 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L'
                 qc = BH.follow_through(rig, qc, hips, q.sc, kind, f0 + 1, np.array([0, 1.575, 3.05]), side)
+        qc = soften_arms(qc, np.stack(WI, 1))
         q.wa = wa
         M2[pid] = dict(q=q, qc=qc, hips=hips, feet=feet, over=over, tags=tags, W=W, rig=rig, dbg=dbg, jumps=S[np.where(jumps)[0]], cost=cost, con=con, path=path)
     # ---- head look (needs the final ball), export

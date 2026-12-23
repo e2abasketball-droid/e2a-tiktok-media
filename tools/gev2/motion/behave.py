@@ -246,6 +246,52 @@ def ready_hands(rig, qc, hips, sc, f0, src):
     return qc
 
 
+def pass_body(rig, qc, hips, con, sc, f0, dst):
+    """a standing passer steps into his pass: weight back, the front foot lands towards the receiver (dst, xy) as the ball leaves, the trunk turns to him.
+    The pelvis is where it was at the release itself, so ball and event keep their place. Before the foot lock"""
+    n = len(qc)
+    f = np.arange(n)
+    if f0 < 40 or f0 > n - 30:
+        return qc, hips, con
+    qc, hips, con = qc.copy(), hips.copy(), con.copy()
+    d = unit(np.asarray(dst, float)[:2] - hips[f0, :2])
+    v = np.linalg.norm(np.gradient(gauss(hips[:, :2], 4), axis=0), axis=1)[f0 - 16:f0 + 12].mean() * FPS
+    still = float(1 - smooth01((v - 0.35) / 0.7))
+    # chest to the receiver, up to 42 degrees against the pelvis
+    cy = np.unwrap(yaw_of(qc[:, IX['chest']]))
+    now = wrap(cy - yaw_of(qc[:, 0]))
+    turn = wrap(np.arctan2(d[1], d[0]) - cy)
+    turn = np.sign(turn) * np.clip(np.abs(turn) - np.radians(10), 0, np.radians(38)) * (0.3 + 0.7 * still)
+    turn = np.clip(turn, np.minimum(0, np.radians(-42) - now), np.maximum(0, np.radians(42) - now))
+    turn = gauss(turn[:, None], 6)[:, 0] * bump(n, f0 - 7, f0 + 10, 20, 26)
+    for i, b in enumerate(BONES):
+        r = b.split('.')[0]
+        k = {'spine': 0.45, 'chest': 1.0, 'neck': 0.8, 'head': 0.6}.get(r, 1.0 if r in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb') else 0)
+        if k:
+            qc[:, i] = qmul(qz(turn * k), qc[:, i])
+    if still < 0.1:
+        return qc, hips, con
+    P = fk(rig, qc, hips, sc)
+    toe = [P[f0 - 16, IX[f'foot.{s}'], :2] @ d for s in 'LR']
+    i = int(np.argmax(toe))
+    s = 'LR'[i]
+    if con[f0 - 18:f0 + 14].any(2).all() and toe[i] - toe[1 - i] < 0.42 * sc:                    # both feet down: the front one steps
+        nxt = np.where(~con[f0 + 14:, i].any(1))[0]                                                  # it comes back with its own next step, or after half a second
+        g = f0 + 14 + int(nxt[0]) if len(nxt) else n
+        g = min(g, f0 + 34)
+        up, back = np.clip((f - (f0 - 10)) / 13, 0, 1), np.clip((f - g) / 12, 0, 1)       # lands after the release: legal for the pivot foot too
+        x = 0.20 * sc * still * smooth01(up) * (1 - smooth01(back))
+        z = 0.055 * sc * (np.sin(np.pi * up) + (np.sin(np.pi * back) if g < f0 + 34 or len(nxt) == 0 or nxt[0] > 20 else 0))
+        dv = np.concatenate([d[None] * x[:, None], z[:, None]], 1)
+        T, S, F = IX[f'thigh.{s}'], IX[f'shin.{s}'], IX[f'foot.{s}']
+        l1, l2 = [float(np.linalg.norm(rig.head[a] - rig.head[b])) * sc for a, b in ((T, S), (S, F))]
+        (qc[:, T], qc[:, S]), _, _ = leg_ik(qc[:, T], qc[:, S], P[:, T], P[:, S], P[:, F], P[:, F] + dv, l1, l2)
+        con[f0 - 10:f0 + 3, i] = False
+        con[g:g + 12, i] = False
+    hips[:, :2] += d * (still * sc * (0.12 * bump(n, f0 + 12, f0 + 15, 12, 26) - 0.05 * bump(n, f0 - 13, f0 - 13, 14, 13)))[:, None]
+    return qc, hips, con
+
+
 def pass_follow(rig, qc, hips, sc, f0, dst, high):
     """the passer's arms stay on the line of the pass for a third of a second, thumbs down, palms out"""
     n = len(qc)
