@@ -94,6 +94,11 @@ export const LIGHTS = {
   hybridV3: {body: 1.7, bounce: 0.65, front: 0.24, pure: [0.4, 0.22], env: {top: '#101A30', horizon: '#22314F', floor: '#4A3520', boxes: 6, boxK: 6.5, ribbon: GOLD, ribbonK: 2.2, front: 1.0, k: 0.8}, hemi: ['#D6E0F4', '#7A5634', 0.52],
     lights: [{color: '#FFF1DE', k: 3.1, from: [5.6, 5, 14], shadow: 0.06}, {color: '#EEF3FF', k: 1.25, from: [-7, 5, 14], shadow: 0.08}, {color: GOLD, k: 2.1, from: [-9, -9, 5.5]}, {color: COOL, k: 2.0, from: [10, -8, 6]}],
     pool: {r0: 5, r1: 15, min: 0.5, follow: 0.75}, crowd: 0.66, crowdRim: ['#8FA8DC', 0.12], haze: {color: '#22366A', k: 0.008}, beams: 0.35, beamColor: '#E4E6FF'},
+  /** V3 round 2 · Tactical Professional for a WHITE attack in wide views (players 8-11 % of the picture): the lamps of tacticalV21, a third more of the light that falls on players only
+   *  (body, card beside the lens) and less of the light that falls on everything (hemisphere, environment): the floor steps down, the shirts do not */
+  tacticalV3: {body: 1.9, bounce: 0.6, front: 0.4, pure: [0.35, 0.2], env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.75}, hemi: ['#EAF0FF', '#94785A', 0.45],
+    lights: [{color: '#FFF8EC', k: 2.8, from: [5, 6, 14], shadow: 0.08}, {color: '#EEF3FF', k: 0.95, from: [-8, 5, 12], shadow: 0.12}, {color: '#FFE2B0', k: 2.0, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 2.0, from: [9, -8, 6]}],
+    pool: {r0: 2.4, r1: 8.6, min: 0.34, follow: 0.85}, crowd: 0.58, crowdRim: ['#8FA8DC', 0.10], haze: {color: '#3A4970', k: 0.005}},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);
