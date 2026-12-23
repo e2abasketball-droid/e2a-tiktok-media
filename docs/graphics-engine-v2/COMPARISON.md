@@ -1,0 +1,131 @@
+# COMPARISON: the engine of today's videos and Graphics Engine V2
+
+Same play, same second, same camera. Measured on 23 December 2026. Where the old engine is better it says so.
+
+**In short.** The new engine is better at feet, contact of bodies, hands of defenders, ball flight, size of the players who matter, court and light. The old engine is better at contrast of shirts
+and ball in near pictures, render time, preparation and an empty background. The hardest jolts of the body are the same in both. Faces in close-up and the nearest spectators of the new
+engine still look like a game.
+
+## 1. What was compared
+
+| | old | new |
+|---|---|---|
+| source | newest production branch, `claude/project-thread-cjfmqm` (The Last Man V002/V003, Zone Overload V002, 20-21 Dec) | this branch |
+| picture | `Tactical3D`, V3.3 athletes with every fix the plays ask for (`v33legs` too), `look2` of those reels (sport2 lights, premium athletes, ambient occlusion, 1.5x supersampling, ACES 0.97, fog 44-120), its own vignette, 1.02 contrast of its edit on the sheets | `Gev2Clip` / `Gev2Edit`, tier `PRODUCTION`, look `signatureV2` unless a label says another |
+| graphics, titles | written exactly as the generators of those reels write them (`lm2_lib.py`, `_gen-lm2-plates.py`, `E2ACinematic`) | `vfx/`, `edit/` |
+| plays | `gev2-spain`, `gev2-hammer`, `gev2-zone23`, `gev2-iso`, `gev2-rotation`: files of today's format, both engines read the same file | the same |
+| camera | the same orbit keys: `src/t3d/camera3d.ts` is used by both | the same |
+
+`python3 tools/gev2/compare.py old-bundle` rebuilds the old engine from its branch (46 s; the bodies come out byte for byte the same).
+
+Limits, so that nobody reads more into the numbers than they say:
+
+- The judges of bodies and ball were written while the new engine was built. They use one rule for both files and trust no label in a file, but they look for the faults the new engine set out to remove.
+- Five plays made for this project, not the published videos.
+- State of the engine: numbers of bodies, ball and framing from the motion files of 23 December, 05:51 UTC; the pictures were made with those of 03:55 (centimetres of difference) and the
+  looks of that morning. Whoever changes motion or looks later runs the commands again, the numbers do not follow by themselves.
+- The attack is white in the old engine and navy in the new one. The contrast rows compare what a viewer sees, not one shirt under two lights.
+- The machine was shared by eight workers: seconds per frame are for comparing, not for planning.
+
+## 2. Numbers
+
+`N` = `python3 tools/gev2/compare_numbers.py`. Sums over the five plays, unless it says largest or mean.
+
+| | old | new | better | command |
+|---|---|---|---|---|
+| **Bodies** | | | | |
+| planted foot, largest drift | 25.8 cm | 1.5 cm | new | `N bodies` (`motion/slide.py`) |
+| slides over 2 cm / over 4 cm (785 and 841 stances) | 46 / 21 | 0 / 0 | new | same |
+| speed of the planted foot, largest mean of a play | 6.1 cm/s | 1.5 cm/s | new | same |
+| feet inside each other, frames of all players | 2269 | 25 | new | same |
+| shins crossing, frames | 447 | 3 | new | same |
+| joints past their limit, frames | 37 | 0 | new | same |
+| jumps of the whole body / of single bones | 0 / 148 | 0 / 10 | new | same |
+| players completely still, player-seconds | 42.7 | 0.0 | new | same |
+| two players moving as copies, largest share of time | 53 % | 13 % | new | same |
+| bodies through each other, frames | 52 | 0 | new | `N bodies` (`motion/behaviour.py`) |
+| contest: hand of the defender over his shoulder | 14 to 24 cm **below** | 49 to 54 cm above | new | same |
+| pairs in step, largest share | 87 % | 81 % | hardly | `N bodies` (`motion/slide.py`) |
+| largest acceleration of the pelvis | 52.8 m/s2 | 52.5 m/s2 | **same** | same |
+| palm to ball while a player holds it, 90th percentile | 19.4 cm | 22.8 cm | **old** | same |
+| largest jerk of a wrist (thousand m/s3) | 148 | 235 | **old** | same |
+| **Ball** | | | | |
+| errors / warnings (gravity, bounce, hands, travel, rim) | 62 / 29 | 0 / 4 | new | `N bodies` (`ball/validate.py`) |
+| **Framing**, 15 shots, the same players who matter. Old automatic framing with its two rules: last zone reel (Zone Overload V002, one still frame, rim included) / nearest rule (The Point Guard V3, goes along) | | | | |
+| height of a player who matters, mean | 10.1 % / 18.4 % of the frame | 26.1 % | new | `N framing` (`gev2-cam.mts check`) |
+| the smallest of them, mean of the shots | 9.4 % / 16.5 % | 22.0 % | new | same |
+| whole body in the frame, share of the time | 100 % / 95 % | 100 % | same / new | same |
+| ball in the frame | 98 % / 80 % | 90 % | **old zone rule** / new | same |
+| hidden behind others | 0.4 % / 1.7 % | 1.5 % | **old zone rule**, small / same | same |
+| **Picture**, medians of finished pictures of both engines. Contrast = colour distance (CIE Lab) of the shirt or the ball to what lies directly beside it | | | | |
+| two tactical pictures: attack / defence / ball | 29 / 46 / 29 | 41 / 45 / 32 | new, defence the same | `N pictures light-wide who` |
+| seven near pictures: attack / defence / ball | 49 / 55 / 62 | 28 / 40 / 51 | **old** | `N pictures light-close dribble crossover screen closeout shot finish` |
+| the worst near case | attack 4 (white shirt on pale wood, `screen`) | attack 3 (navy shirt before the stands, `dribble`) | none | same |
+| floor lines at 360 px, tactical / near (lightness steps) | 22 / 16 | 20 / 25 | same / new | same |
+| numbers at 360 px, tactical / near | 70 / 63 | 70 / 74 | same / new | same |
+| crushed pixels | 0.0 % | 0.5 %, at most 1.9 % | **old**, small | same |
+| blown pixels | 0.0 % | 0.0 % | same | same |
+| **Cost** | | | | |
+| rendering, 1080x1920, the same ten moving pictures, one engine after the other | <!-- C1 --> | <!-- C2 --> | <!-- C3 --> | `N cost` |
+| rendering, 31 still pictures of the sheets out of five plays, start included | 52 s | 82 s | **old** | `compare.py old-cells` / `new-cells` with an empty `cells/` folder |
+| work before the first picture, one play | none | 10 s for bodies and ball, 3 to 8 s for the bundle | **old** | `time python3 tools/gev2/bodies.py gev2-spain --out DIR --jobs 1`, `scripts/gev2-bundle.sh` |
+| files in `public` | 22 MB | 31 MB, and 2.0 to 2.4 MB per play | **old** | `du -sh template/public/players3d template/public/gev2` |
+| lines of code: engine / tools of the engine | 17 740 / not counted | 7 750 / 21 200 | - | `wc -l` over `src/t3d`; `src/gev2`, `tools/gev2` |
+
+## 3. What got worse, and what did not change
+
+- **Shirts and ball stand out less in near pictures.** The lane is navy, boards and stands have colour, and the attack wears navy in `signatureV2`. A layup in front of
+  the boards is the worst case (attack 69 to 8, ball 79 to 49). From the tactical camera nothing is lost. Way out: for low cameras under the basket take a look that
+  dresses the attack in white (`cinematic3d` does) or put `kits` the other way round for the whole piece.
+- **Hands are busier** (jerk 148 to 235) and **not nearer to the ball** (90th percentile 19 to 23 cm). Shots and layups are still the whole-body motion of V3.3
+  (MOTION_V2.md, section 4), only hands, ball and landing are new.
+- **The largest jolt of the pelvis is the same** (52.8 and 52.5 m/s2), and two players of the Spain play still move in step for 81 % of the time.
+- **Faces.** The old face has no eyes; the new one is a person, but in a close-up still a person from a game: painted stubble, dark eyes with little life.
+- **Spectators near the sideline.** When the camera looks at a corner from the side the first rows are sharp and look like shop dummies (sheet players, face; sheet
+  movement, catch). LOOK.md says no sharp close-ups of the crowd; a corner catch asks for a camera that has the floor or distant stands behind the player.
+- **More things can get into the picture**: shot clock, banners, scoreboard, heads of the front row. Two cameras of these sheets had to move for that reason.
+  The old hall had nothing that could. The score cube hid the whole play from the old wide framing (camera high behind the centre circle); since this comparison it is not
+  drawn for such a camera (`Arena.tsx`).
+- **The smart camera pays for its size.** The rule of the last zone reel keeps the ball in the frame 98 % of the time, the smart camera 90 %: its detail shots look at a
+  screen and leave the ball outside (hammer 84 %, Spain 52 % of the shot). The shot before and after must say where the ball is.
+- **Its plan is a draft.** In the finish of the Spain play the scorer is half behind a defender and two players stand large in front of him (sheet camera, first row). The
+  check says nothing, because all four count as players who matter. A person has to look at every automatic shot.
+- **Preparation.** The old engine works out the bodies while it renders: one play file is enough. The new one needs the baked motion first (`tools/gev2/bodies.py`,
+  2.0 to 2.4 MB per play) and a fresh bundle when anything in `public` changes. A play that is edited and not baked again shows the old movement.
+- **More to look after**: 31 MB in `template/public/gev2`, a motion library made from the CMU database, bodies made from MakeHuman, Blender to build the athletes
+  again (LICENSES.md; all of it may be used commercially). The old engine has 22 MB of its own players and none of that.
+
+## 4. What the old engine does better: keep it
+
+- **Every published or approved video stays in the old engine.** Nothing of it was changed: `git diff --name-status 1ce938d~1 HEAD` shows new files only. A correction there needs
+  no baking and no new look.
+- **White attack against dark defence** in low cameras: easier to find than the navy attack (section 3).
+- **One still frame with everybody and the rim** for the first look at a set. The players are small (10 % of the frame), but nothing is missing. The new engine can film it
+  too (preset `halfCourt`); a piece should not lose it.
+- **An empty background.** Nothing competes with the play. For explanations the new engine has the same quality only in `tacticalPro`, not in the full hall.
+- **Flat labels.** A white plate with navy letters is read at once on any ground. The new labels stand in the scene without a plate and need the darker floor or the
+  dimmed picture around them.
+- **Dashed lines for a possible pass**, on a dark line, are quiet and clear. Tip for old generators: `pass_arrow()` of `lm2_lib.py` gives the line two points only, and
+  `ribbon()` in `overlays3d.tsx` switches dashes from point to point, so the line comes out whole or not at all, depending on its length. A point every 0.1 m gives the
+  dashes (that is how the old picture on the sheet `graphics` is made).
+
+## 5. The pictures
+
+All of them are built again from one command each, into `/tmp/gev2/out/compare/` (finished pictures are kept, so a second run costs nothing):
+
+| sheet | shows | command |
+|---|---|---|
+| players | whole body, face, hands, five attackers | `python3 tools/gev2/compare.py sheet players` |
+| movement | dribble, crossover, screen contact, closeout, shot, landing, catch, finish | `... sheet movement` |
+| court | half court, floor, basket, hall | `... sheet court` |
+| light | one picture, old and three final looks, near and tactical | `... sheet light` |
+| camera | old automatic framing against the smart camera, three moments of three plays, all in the new engine | `... sheet camera` |
+| graphics | ball and defender, roll, help, the read | `... sheet graphics` |
+| effects | ball in the air, screen contact, free player, attention | `... sheet effects` |
+| type | the promise, chapter, a player, the floor | `... sheet type` |
+
+The moving comparison is `tools/gev2/pieces/before_after.py` (23.6 s, six chapters). Its old half are pictures of the old engine on the same time map and the
+same camera keys (`python3 tools/gev2/compare.py plates`), so the change in the middle of a chapter runs on without a jump.
+`python3 -m pytest -q tools/tests/test_gev2_before_after.py` checks exactly that.
+
+To compare another moment add one line to `cells()` in `tools/gev2/compare.py` (play, second, camera, what each engine draws) and name it in `SHEETS`.

@@ -15,7 +15,7 @@ MAX_AT_ONCE, TOGETHER = 2, 0.25          # overlays; s, shorter than that is one
 CAP_OK, CAP_MIN = 34 / 1920, 24 / 1920   # cap height as a share of the frame height: 11.3 px and 8 px on a phone 360 px wide
 OVERLAP = 0.08                           # share of the smaller word that another word may touch
 # light that belongs to the scene, subtitles and marks are not one of the two graphics the eye follows
-QUIET = {'ballTrail', 'subtitles', 'mark', 'goldReveal', 'logo'}
+QUIET = {'ballTrail', 'subtitles', 'mark', 'goldReveal', 'logo', 'shade'}
 TEXT = ('kicker', 'n', 'title', 'text', 'sub', 'line', 'label')
 # events in which a defender is beaten, late or in the wrong place
 ERRORS = {'advantage', 'help_commit', 'closeout', 'open_shooter', 'contested_catch', 'double_team', 'switch', 'rotation', 'mismatch', 'breakdown'}

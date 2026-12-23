@@ -82,6 +82,8 @@ const Word: React.FC<LayerProps> = ({a, c}) => {
     </div>
   );
 };
+/** SHADE {k?, size?} : navy from the top edge, for a word in front of lettered boards */
+const Shade: React.FC<LayerProps> = ({a, c}) => <Scrim side="top" k={go(c.since, 0, 0.35) * c.k * (a.k ?? 0.8)} size={a.size ?? 0.34} />;
 /** NUMBER {value, decimals?, unit?, label, from?} : one measured figure, counted once */
 const NumberCall: React.FC<LayerProps> = ({a, c}) => {
   const k = go(c.since, 0.1, a.count ?? 0.8), v = mix(a.from ?? 0, a.value ?? 0, k), S = (a.size ?? TYPE.number) * c.u, out = leave(c), y = a.y !== undefined ? a.y * c.H : c.safe.y0 + 8 * c.u;
@@ -184,4 +186,4 @@ const Callout: React.FC<LayerProps> = ({a, c}) => {
     </>
   );
 };
-export const TITLES: Record<string, React.FC<LayerProps>> = {hook: Hook, chapter: Chapter, word: Word, number: NumberCall, subtitles: Subtitles, callout: Callout};
+export const TITLES: Record<string, React.FC<LayerProps>> = {hook: Hook, chapter: Chapter, word: Word, shade: Shade, number: NumberCall, subtitles: Subtitles, callout: Callout};

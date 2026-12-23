@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""BEFORE / NOW, 23.6 s: the engine of today's videos and Graphics Engine V2 on the same path, six chapters.
+
+  python3 tools/gev2/pieces/before_after.py edit.json [--no-music]     writes the edit (Gev2Edit) and says which old pictures are missing
+  python3 tools/gev2/compare.py plates                                 old engine pictures into /tmp/gev2/seq (goes on where it stopped)
+  cd template && scripts/gev2-bundle.sh <bundle>                       after the pictures: the bundle takes them with it
+  python3 tools/gev2/edit_frames.py edit.json sheet.jpg --every 12 --serve <bundle>
+  cd template && node scripts/gev2-export.mjs edit.json before_after.mp4 --preset reel --serve <bundle>
+
+| # | chapter     | play, moment (from its marks)                 | camera, the same keys before and after            | what the eye compares                                     |
+|---|-------------|-----------------------------------------------|---------------------------------------------------|-----------------------------------------------------------|
+| 1 | Players     | hammer: catch in the corner, shot             | whole body from the baseline, slow push           | body, face, hands, cloth                                  |
+| 2 | Movement    | iso: crossover, first defender beaten, shot   | medium, beside the pair                           | weight, feet, ball in the hand                            |
+| 3 | The screen  | Spain: two screens, lob, finish               | elevated, basket up                               | contact of the bodies, who is free                        |
+| 4 | Light       | rotation: corner to wing, three               | low behind the shooter, rim and stands in sight   | one strong key against even light (look `cinematic3d`)    |
+| 5 | Camera      | zone: pass inside, finish                     | before: old automatic framing, now: smart camera  | size of the two who matter. The only chapter where the camera changes: that is its subject |
+| 6 | Explanation | Spain: the read, time stands still, then the lob | high, behind the ball handler, slow turn      | dashed lines and pins against two passes in the air, the right one locks in |
+
+One chapter = 118 frames = two bars of cine-07 (122 bpm): old for three beats, 12 frames of `goldSweep`, new for five beats, hard cut. Time and camera run on through
+the change: the old pictures are frames 0-49 of the path, the new shot starts at frame 38 of the same path. Words: BEFORE / NOW with the name of the chapter, nothing else,
+top left, where no picture has a player.
+Copy it for another play: change CHAPTERS here and PLATES in tools/gev2/compare.py (play, time from its marks, camera), then run the lines above."""
+import argparse, json, pathlib, sys
+
+R = pathlib.Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(R / 'tools/gev2'))
+import compare as K  # noqa: E402
+
+BAR2, OLD_N, SWEEP = 118, 50, 12          # frames of a chapter, of its old part (transition included), of the transition
+START = OLD_N - SWEEP                     # frame of the path where the new shot begins
+s = lambda f: round(f / 30, 4)            # noqa: E731
+#           plate, word, look, who matters: [(players, from this mark on), ...] (tells the checks what the picture is about)
+CHAPTERS = [('players', 'Players', 'signatureV2', [(['O2'], 'start')]),
+            ('iso-close', 'Movement', 'signatureV2', [(['O2', 'X2'], 'start'), (['O2'], 'ADVANTAGE')]),
+            ('spain-wide', 'The screen', 'signatureV2', [(['O1', 'O5', 'X1'], 'start'), (['O1', 'O2', 'O5', 'X5'], 'contact.back'), (['O5', 'X5'], 'lob.catch')]),
+            ('light', 'Light', 'cinematic3d', [(['O3'], 'start')]),
+            ('camera', 'Camera', 'signatureV2', [(['O1', 'O4'], 'start'), (['O4'], 'dump.release')]),
+            ('read', 'Explanation', 'signatureV2', [(['O1', 'O4', 'O5'], 'start'), (['O5'], 'LOB')])]
+
+BOARDS = ('spain-wide', 'read')           # chapters with letters of the hall behind the word: the same shade on both engines
+
+
+def essential(pid, who):
+    """[(players, mark), ...] -> the list of the camera checks, by play second"""
+    M, end = K.play(pid)['marks'], 99
+    t = [M[m] for _, m in who] + [end]
+    return [{'ids': ids, 't0': a, 't1': b} for (ids, _), a, b in zip(who, t, t[1:])]
+
+
+def along(keys, t):
+    """value of a path that is straight between its keys (the time map of the old engine)"""
+    for a, b in zip(keys, keys[1:]):
+        if t <= b[0]:
+            return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0])
+    return keys[-1][1]
+
+
+def new_shot(name, style, cam):
+    """second half of the path: same time map, same camera keys, clock set back by the first 38 frames"""
+    p, t0, sec = K.path(name), s(START), s(BAR2 - START)
+    # straight until the sweep is over (both engines show the same instant), then free
+    time = [[0, along(p['time'], t0)], [s(SWEEP + 4), along(p['time'], t0 + s(SWEEP + 4))]] + [[K.r3(a - t0), b] for a, b in p['time'] if a > t0 + s(SWEEP + 4) + 0.05]
+    shot = K.new_spec(dict(p, seconds=sec, time=[[K.r3(a), K.r3(b)] for a, b in time], camera=p.get('camera_new') or [dict(k, at=K.r3(k['at'] - t0)) for k in p['camera']]), style)
+    for k in ('floor', 'fx', 'labels', 'calm'):
+        if p.get(k):
+            shot[k] = p[k]
+    shot['intel'], shot['cam'] = K.intel(p['play']), cam
+    return shot
+
+
+def build(music=True):
+    shots, cuts, layers, missing, at = [], [], [], [], 0
+    for i, (name, title, style, who) in enumerate(CHAPTERS):
+        d, p = K.SEQ / f'old-{name}', K.path(name)
+        missing += [f'{name}/{f:04d}' for f in range(OLD_N) if not (d / f'{f:04d}.jpg').exists()]
+        cam = {'why': p['what'], 'essential': essential(p['play'], who), 'allow': ['line', 'angle', 'flight', 'contact']}      # every chapter is another play: nothing to match at its cut
+        # an old shot is a moving picture; anim and camera only tell the checks what is in it
+        shots.append(dict(K.new_spec(dict(p, seconds=s(OLD_N))), still=f'gev2/seq/old-{name}/####.jpg', stillN=OLD_N, cam=cam))
+        shots.append(new_shot(name, style, cam))
+        cuts.append({'after': 2 * i, 'type': 'goldSweep', 'frames': SWEEP})
+        mid = at + START + SWEEP // 2
+        word = lambda t, a, b, **k: {'type': 'word', 't0': s(a), 't1': s(b), 'args': {'text': t, 'sub': title, 'size': 92, 'align': 'left', 'y': 0.135, **k}}      # noqa: E731
+        if name in BOARDS:
+            layers.append({'type': 'shade', 't0': s(at), 't1': s(at + BAR2), 'args': {'k': 0.85}})
+        layers += [word('Before', at, mid), word('Now', mid + 3, at + BAR2 - 1, gold=True)]
+        at += BAR2
+    layers.append({'type': 'mark', 't0': s(START), 't1': s(at - BAR2), 'args': {'y': 0.148}})      # not in the last chapter: its place belongs to the label of the corner player
+    E = {'format': 'reel', 'fps': 30, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': cuts, 'layers': layers}
+    if music:       # the climax of the track (17.7 s) falls on the change of chapter 5
+        E['audio'] = {'src': 'music/cinematic/cine-07.mp3', 'from': K.r3(17.7 - s(4 * BAR2 + START + SWEEP // 2)), 'fadeIn': 0.05, 'fadeOut': 1.2}
+    return E, missing, at
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('out'), a.add_argument('--no-music', action='store_true')
+    a = a.parse_args()
+    E, missing, n = build(not a.no_music)
+    pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(a.out).write_text(json.dumps(E))
+    print(f"{a.out}: {len(E['shots'])} shots, {n} frames, {n / 30:.1f} s; old pictures missing: {len(missing)}" + (f" ({missing[0]} ... {missing[-1]}): python3 tools/gev2/compare.py plates" if missing else ''))
+
+
+if __name__ == '__main__':
+    main()
