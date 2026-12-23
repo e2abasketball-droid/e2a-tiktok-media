@@ -15,6 +15,7 @@ import numpy as np
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
 import behave as BH  # noqa: E402
+import ground as GR  # noqa: E402
 import guard as GD  # noqa: E402
 import screening as SC  # noqa: E402
 from dunk import T as DUNK  # noqa: E402
@@ -221,7 +222,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
         still = [(a + 9, max([b - 6] + [c + SC.HOLD for _, c in struck if a <= c <= b + 6])) for a, b in q.sets]
-        lock = lambda x, y: footlock(rig, x, y, con, q.sc, widen=np.maximum(np.maximum(np.maximum(sm(scr0), probe), wide), 0.55 * waits), held=held, return_dbg=True, still=still, stride=GD.stride(q, hands_off))      # noqa: E731
+        soft = np.zeros((n, 2), int)
+        lock = lambda x, y, c=None: footlock(rig, x, y, con if c is None else c, q.sc, widen=np.maximum(np.maximum(np.maximum(sm(scr0), probe), wide), 0.55 * waits), held=held, return_dbg=True, still=still, stride=GD.stride(q, hands_off), soft=soft)      # noqa: E731
         meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet
         for m in meets:
             for _ in range(4):
@@ -229,6 +231,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
             for k in range(3):                      # the feet are planned again on the new way, that moves the legs: look again
                 m.solve(*lock(*m.apply(qc, hips))[:2], gain=0.8)
             qc, hips = m.apply(qc, hips)
+        planned = [(a, b) for a, b, _ in W] + [r['window'] for r in q.react if r['kind'] == 'jump'] + [BH.lob_flight(f1, n, land=(dunk or [None])[0]) for f1 in lobs]
+        con, hips, q.steps = GR.ground(rig, qc, hips, con, q.sc, q.speed, lock, soft, planned)
         qc, hips, feet, over = lock(qc, hips)
         qc = BH.clear_legs(rig, qc, hips, q.sc, feet)
         for scr, c in q.hits:
@@ -238,6 +242,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
             f0 = int(round(t0 * FPS))
             if kind == 'pass' and style != 'handoff' and 8 < f0 < n - 24 and not any(a <= f0 < b for a, b, _ in W):
                 qc = plant_hit(rig, qc, hips, q.sc, feet, f0 - 6, 12, longest=1)
+        qc, q.eased = GR.ease_swings(rig, qc, hips, q.sc, feet, planned)
+        if q.steps or q.eased:
+            qc = BH.clear_legs(rig, qc, hips, q.sc, feet)
         # ---- arms
         full = np.zeros(n)
         for a, b, _ in W:
@@ -414,7 +421,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         out_players[pid] = PlayerAnim(q.team, base.players[pid].rig, q.sc, qw, hips, m['feet'], cloth(hips, yaw, ph), morphs(rig, qc, names), names, 'm2-mocap', rle(m['tags']))
         err = np.linalg.norm(gauss(hips[:, :2], 10) - gauss(q.root, 10), axis=1)
         moved = np.linalg.norm(q.root - q.root0, axis=1)
-        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'met': getattr(q, 'met', []), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
+        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'met': getattr(q, 'met', []), 'steps': getattr(q, 'steps', []), 'eased': getattr(q, 'eased', []), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
                                'leg_over_max': round(float(m['over'].max()), 3), 'arm_over_max': round(float(getattr(q, 'arm_over', np.zeros(1)).max()), 3),
                                'v33_windows': [[round(a / FPS, 2), round(b / FPS, 2), k] for a, b, k in m['W']], 'cost': round(m['cost'], 1), 'segments': segments(lib, m), 'tags': m['tags'] and rle(m['tags'])}
     order = [p for p in base.players if p in out_players]

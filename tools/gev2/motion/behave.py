@@ -260,20 +260,30 @@ def ready_hands(rig, qc, hips, sc, f0, src, end=-14):
     return qc
 
 
+def lob_flight(f1, n, land=None, T=26):
+    """(take-off, landing) of the jump to a lob that is caught in frame f1"""
+    land = min(f1 + T // 2, land or n)
+    return land - T, land
+
+
 def tall(qc, hips, con, sc, f1, land=None, T=26):
     """a lob is caught in the air: he pushes off, flies T frames as a body in free fall does and comes down on the next foot in frame `land` (default:
     top at the catch); 9 frames of push before it, the knee takes the landing. The legs hurry so that this foot is there. Before the foot lock"""
     n = len(hips)
     f = np.arange(n)
     qc, hips, con = qc.copy(), hips.copy(), con.copy()
-    land = min(f1 + T // 2, land or n)
-    to = land - T
+    to, land = lob_flight(f1, n, land, T)
     t, D = (f - to) / FPS, T / FPS
     V = 0.5 * G * D                                                                       # take-off speed; the pelvis has gained some height before
     up = 0.35 * V * 9 / FPS
     z = np.where((f >= to) & (f <= land), up + V * t - 0.5 * G * t * t, 0.0)
-    z = np.where((f < to) & (f >= to - 9), hermite(0, 0, up, V, 9 / FPS, t + 9 / FPS), z)
+    dip = max(0.0, 0.5 * V * 9 / FPS - up)                                                 # so much lower before it that one even push gives this speed
+    z = np.where((f < to) & (f >= to - 9), hermite(-dip, 0, up, V, 9 / FPS, t + 9 / FPS), z)
+    z = np.where(f < to - 9, -dip * smooth01((f - to + 21) / 12), z)
     z = np.where((f > land) & (f <= land + 12), hermite(up, -V, 0, 0, 12 / FPS, t - D), z)
+    if 8 < to and land < n:                                                               # in the air the captured body does not lift the pelvis on its own
+        fly = (f >= to) & (f <= land)
+        hips[fly, 2] = np.interp(f[fly], (to, land), (min(hips[to, 2], hips[to - 8:to, 2].mean()), hips[land, 2]))
     hips[:, 2] += gauss(z[:, None], 1.0)[:, 0]
     late = {i: next((g for g in range(land, min(n, land + 15)) if con[g, i].any()), None) for i in (0, 1)}
     con[max(0, to):land] = False
