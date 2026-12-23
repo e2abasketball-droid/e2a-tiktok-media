@@ -9,10 +9,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import legibility as L
 
 PUB = os.path.join(L.ROOT, 'template', 'public'); NAVY, GOLD, WHITE, QUIET = '#0B1C3D', '#C9A24D', '#FFFFFF', '#9FB0CC'
-TITLE = {'lights': ('14 LUCES', 'El mismo plano, el mismo suelo y el mismo color. Solo cambian las lámparas.', 'LAS TRES ELEGIDAS'),
-         'grades': ('10 ACABADOS DE COLOR', 'El mismo plano y la misma luz. Solo cambia el color de la imagen.', ''),
-         'floors': ('10 SUELOS', 'El mismo plano y la misma luz. Solo cambia la madera.', ''),
-         'styles': ('11 ESTILOS', 'El mismo plano. Suelo, luz, pabellón, equipaciones y color cambian juntos.', 'LOS TRES ELEGIDOS')}
+TITLE = {'lights': ('LUCES', 'El mismo plano, el mismo suelo y el mismo color. Solo cambian las lámparas.', 'LAS TRES ELEGIDAS'),
+         'grades': ('ACABADOS DE COLOR', 'El mismo plano y la misma luz. Solo cambia el color de la imagen.', ''),
+         'floors': ('SUELOS', 'El mismo plano y la misma luz. Solo cambia la madera.', ''),
+         'styles': ('ESTILOS', 'El mismo plano. Suelo, luz, pabellón, equipaciones y color cambian juntos.', 'LOS TRES ELEGIDOS')}
 USE = {'signatureV2': 'principal', 'cinematic3d': 'cine', 'tacticalPro': 'explicar'}
 FLOOR = {'clearMaple': 'principal', 'smokedOak': 'cine', 'mattMaple': 'explicar'}
 BASE = {'lights': 'signatureV2', 'grades': 'signatureV2', 'floors': 'clearMaple'}          # the frame of the style itself stands in for these
@@ -39,7 +39,7 @@ def page(axis, frames, out, W=2000, m=44, g=20, head=190, label=58):
         if os.path.exists(f): pics[n] = Image.open(f).convert('RGB').resize((540, 960), Image.LANCZOS)
     a, b = round(960 * y0), round(960 * y1); h = round(w * (b - a) / 540); rows = -(-len(names) // cols)
     S = Image.new('RGB', (W, head + rows * (h + label + g) + 24), NAVY); d = ImageDraw.Draw(S); title, sub, chosen = TITLE[axis]
-    d.text((m, 28), title, font=anton(84), fill=GOLD); d.text((m, 138), sub, font=inter(28, 500), fill=WHITE)
+    d.text((m, 28), f'{len(names)} {title}', font=anton(84), fill=GOLD); d.text((m, 138), sub, font=inter(28, 500), fill=WHITE)
     logo = Image.open(os.path.join(PUB, 'brand', 'e2a-logo-2026.png')).convert('RGBA'); logo = logo.resize((round(logo.width * 130 / logo.height), 130), Image.LANCZOS)
     S.paste(logo, (W - m - logo.width, 26), logo); at = lambda i: (m + (i % cols) * (w + g), head + (i // cols) * (h + label + g))
     for i, n in enumerate(names):
@@ -53,7 +53,8 @@ def page(axis, frames, out, W=2000, m=44, g=20, head=190, label=58):
             d.text((x, y), n, font=inter(25, 700), fill=GOLD); y += 35
             for t in lines: d.text((x, y), t, font=inter(21, 500), fill=WHITE); y += 29
             y += 17
-    os.makedirs(out, exist_ok=True); f = os.path.join(out, f'{len(names)}_{axis}.jpg'); S.save(f, quality=90); print(f, S.size, 'missing:', [n for n in names if n not in pics] or 'none')
+    os.makedirs(out, exist_ok=True); f = os.path.join(out, f'{len(names)}_{axis}.jpg'); S.save(f, quality=90); miss = [n for n in names if n not in pics]; print(f, S.size, 'missing:', miss or 'none')
+    return S, miss
 
 
 if __name__ == '__main__':
