@@ -40,6 +40,8 @@ def cells():
         D[f'drive{i}'] = C(I, K.r3(t), orbit(pair(['O2'], 0.98, 0.5), 5.6, 78, 100, 32))
     for i, t in enumerate(SLIDE):
         D[f'slide{i}'] = C(Z, K.r3(t), orbit(pair(['X4'], 0.92, 0.5), 5.2, 74, 12, 32))
+    for n, cam in (('route', orbit([-0.95, 4.55, 0.9], 14.4, 57, 8, 36)), ('trail', orbit([-0.95, 4.35, 1.5], 13.2, 64, 12, 38))):      # the roller comes away from the left edge
+        D[n] = dict(D[n], cam=cam)
     # help and read of the hammer (one story: the helper leaves his man, the pass goes to the corner), seen along the pass; who and what the options are worth comes from the events of the play
     ev = lambda kind: next(e for e in K.intel(H)['events'] if e['type'] == kind)      # noqa: E731
     paint, light, word = (lambda p, **a: {'painter': p, 'args': a}), (lambda fx, **a: {'fx': fx, 'args': a}), (lambda text, on, role='attack', **k: dict(text=text, on=on, role=role, **k))
@@ -136,11 +138,11 @@ class Page:
         top = round(60 * u) if tag else 0
         deepest = 0
         for cap, pics in groups:
-            x0 = x
+            x0, old = x, False
             for label, im in pics:
                 w = h * im.width / im.height
                 a, b = round(x), round(x + w)
-                old = label.startswith('ANTES')
+                old = old if label[:1].isdigit() else label.startswith('ANTES')      # a time belongs to the engine named at the head of its row
                 if tag and label:
                     self.text(a, y0, label, 38, 800, QUIET if old else GOLD)
                     self.d.rectangle([a, y0 + top - round(8 * u), b - 1, y0 + top - round(4 * u)], fill='#5B6C8E' if old else GOLD)
@@ -308,7 +310,7 @@ def s06(P):
     p.save('06_camara')
 
 
-FX = (('trail', 'Balón en el aire: se ve su recorrido', (0, 0.1, 1, 0.86)), ('impact', 'Contacto del bloqueo: el suelo lo marca', (0, 0.08, 1, 0.84)), ('free', 'Jugador libre: luz sobre él', (0, 0.14, 1, 0.9)), ('calm', 'Atención: el resto baja de luz', (0, 0.12, 1, 0.88)))
+FX = (('trail', 'Balón en el aire: se ve su recorrido', (0, 0.06, 1, 0.82)), ('impact', 'Contacto del bloqueo: el suelo lo marca', (0, 0.08, 1, 0.84)), ('free', 'Jugador libre: luz sobre él', (0, 0.14, 1, 0.9)), ('calm', 'Atención: el resto baja de luz', (0, 0.12, 1, 0.88)))
 
 
 def s07(P):
@@ -321,7 +323,7 @@ def s07(P):
     p.save('07_efectos')
 
 
-TAC = (('who', 'Quién tiene el balón y quién le defiende', (0, 0.1, 1, 0.9)), ('route', 'La continuación hacia el aro', (0, 0.04, 1, 0.84)), ('help', 'La ayuda: quién sale y a quién deja', (0, 0.15, 1, 0.95)), ('read', 'La lectura: aro o esquina', (0, 0.16, 1, 0.96)))
+TAC = (('who', 'Quién tiene el balón y quién le defiende', (0, 0.1, 1, 0.9)), ('route', 'La continuación hacia el aro', (0, 0.05, 1, 0.85)), ('help', 'La ayuda: quién sale y a quién deja', (0, 0.1, 1, 0.9)), ('read', 'La lectura: aro o esquina', (0, 0.17, 1, 0.97)))
 
 
 def s08(P):
