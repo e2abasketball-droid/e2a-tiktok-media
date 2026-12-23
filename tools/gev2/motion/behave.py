@@ -247,16 +247,16 @@ def ready_hands(rig, qc, hips, sc, f0, src, end=-14):
     return qc
 
 
-def tall(hips, con, sc, f1, up=0.13):
-    """a lob is caught at the top of a long stride: the last foot leaves the floor just before the catch, the pelvis rises. Before the foot lock"""
+def tall(hips, con, sc, f1, up=0.24):
+    """a lob is caught in the air at the top of a long stride: push off the last foot, up over 0.33 s, top just before the catch, down on the next foot.
+    Before the foot lock"""
     n = len(hips)
     f = np.arange(n)
     hips, con = hips.copy(), con.copy()
-    hips[:, 2] += up * sc * smooth01((f - f1 + 17) / 16) * smooth01((f1 + 15 - f) / 14)
-    g = f1 - 2
-    while g < n and con[g].any() and g < f1 + 12:
-        con[g] = False
-        g += 1
+    z = up * smooth01((f - f1 + 22) / 20) * smooth01((f1 + 19 - f) / 20)
+    hips[:, 2] += z * sc
+    air = (z > 0.4 * up) & (f > f1 - 14)
+    con[air] = False
     return hips, con
 
 

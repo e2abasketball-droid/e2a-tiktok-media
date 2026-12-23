@@ -110,11 +110,11 @@ class Meet:
         y = yaw_of(qc[c:c + HOLD, IX['chest']])
         behind = float((self.u[c:c + HOLD] * np.stack([np.cos(y), np.sin(y)], -1)).sum(-1).mean()) < -0.55
         self.lean_max = np.radians(6 if behind else 17)
-        self.s, self.th = np.zeros(len(self.fr)), np.zeros(len(self.fr))
+        self.s, self.th, self.sh = np.zeros(len(self.fr)), np.zeros(len(self.fr)), np.zeros(n)
 
     def apply(self, qc, hips):
         allow = np.interp(self.f, self.fr, self.s)                             # further in he would be inside the other man
-        sh = gauss(np.where(self.core, allow, np.minimum(np.where(allow > 0, allow * self.on, allow), allow))[:, None], 2.5)[:, 0]
+        sh = gauss(np.where(self.core, allow, np.minimum(np.where(allow > 0, allow * self.on, allow), allow))[:, None], 4)[:, 0]
         self.sh = sh
         hips = hips.copy()
         hips[:, :2] += self.u * sh[:, None]
@@ -128,7 +128,7 @@ class Meet:
         """qc, hips = the body as it is now, with the last shift and lean in it"""
         up, low = self.gaps(qc, hips)
         d = np.minimum(up, low) - REST
-        self.s = np.clip(self.s + gain * d, -0.25, 0.34)
+        self.s = np.clip(np.where(self.core[self.fr], self.s, self.sh[self.fr]) + gain * d, -0.25, 0.34)       # outside the contact nothing may add up
         P = fk(self.rig, qc, hips, self.sc)
         v = P[:, IX['neck']] - P[:, IX['hips']]
         now = np.arctan2((v[:, :2] * self.u).sum(-1), v[:, 2])[self.fr]           # lean of his trunk towards the screener
