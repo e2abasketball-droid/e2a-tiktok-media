@@ -115,7 +115,7 @@ def jersey_trims(p, G, lod):
         neck = abs(V[lp][:, 0].mean()) < 0.05
         # smooth the edge itself
         wd = 0.017 if neck else 0.0125
-        prof = [(wd, 0.0006), (wd - 0.001, 0.0022), (0.0015, 0.0027), (-0.0012, 0.0008), (0.0005, -0.0020), (wd * 0.75, -0.0024)]
+        prof = [(wd, 0.0010), (wd - 0.001, 0.0030), (0.0010, 0.0032), (-0.0013, 0.0006), (0.0008, -0.0022)]
         if lod == '1':
             lp = every(lp, 2); prof = [(wd, 0.0008), (0.0, 0.0028), (0.0005, -0.002)]
         I = interior_dir(lp, T, V)
@@ -139,7 +139,7 @@ def shorts_trims(p, H, b, lod):
                 q = 0.5 * q + 0.25 * (np.roll(q, 1, 0) + np.roll(q, -1, 0))
             V2 = V.copy(); V2[lp] = q
             down = np.tile([0, 0, -1.0], (len(lp), 1)); NR = N.copy(); NR[lp] = R
-            pr = [(-0.002, -0.004), (-0.0045, 0.004), (-0.003, 0.0095), (0.004, 0.0118), (0.021, 0.0128), (0.036, 0.0122), (0.0405, 0.0100), (0.0415, 0.0030)]
+            pr = [(-0.002, -0.004), (-0.0040, 0.0055), (0.0010, 0.0098), (0.0200, 0.0104), (0.0385, 0.0098), (0.0415, 0.0030)]
             if lod == '1':
                 pr = [(-0.004, 0.002), (0.0, 0.011), (0.040, 0.011), (0.0415, 0.003)]
             Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr)
@@ -149,7 +149,7 @@ def shorts_trims(p, H, b, lod):
             band.append(x)
         else:
             wd = 0.020
-            pr = [(wd, 0.0006), (wd - 0.0012, 0.0020), (0.001, 0.0024), (-0.0012, 0.0004), (0.0005, -0.0022), (wd, -0.0026)]
+            pr = [(wd, 0.0012), (wd - 0.0012, 0.0036), (0.001, 0.0034), (-0.0014, 0.0004), (0.0005, -0.0022), (wd, -0.0030)]
             if lod == '1':
                 pr = [(wd, 0.0008), (0.0, 0.0026), (0.001, -0.002)]
             Q, Tq, UV, src = ribbon(lp, V, N, I, pr)
@@ -496,7 +496,7 @@ def eyes(b, V_all, faces, lod):
 
 
 # ------------------------------------------------------------------------------------------------ hair
-HAIR = {'buzz': None, 'fade': None, 'curls': dict(T=0.017, amp=0.55), 'afro': dict(T=0.034, amp=0.35), 'twists': dict(T=0.0, n=120)}
+HAIR = {'buzz': None, 'fade': None, 'curls': dict(T=0.021, amp=0.60, z0=2.012, z1=0.010, e=0.016), 'afro': dict(T=0.036, amp=0.35, z0=1.985, z1=-0.012, e=0.030), 'twists': dict(T=0.0, n=120)}
 
 
 def hair(style, b, ref, t, V, Nb, faces, lod):
@@ -509,7 +509,8 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
     if style != 'twists':
         F = b.F
         # the shell covers the top and the upper sides (above the fade)
-        k = np.minimum(sd, (R[:, 2] - (2.022 + 0.018 * smo((R[:, 1] + 0.05) / 0.10))) * 0.9)
+        lo_ = h['z0'] + h['z1'] * smo((R[:, 1] + 0.05) / 0.10)
+        k = np.minimum(sd, (R[:, 2] - lo_) * 0.9)
         fk = F[(k[F] > -0.004).all(1) & (b.reg[F] == 0).all(1)]
         used = np.unique(fk); rm = -np.ones(NBODY, int); rm[used] = np.arange(len(used))
         T = tris_of(rm[fk]); P = V[used]; N = Nb[used]
@@ -532,10 +533,10 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
         P, N, K, RR = mean(V), mean(Nb), mean(k), mean(R)
         A = adjacency(T, len(P))
         P = smooth(A, P, 3, 0.5); N = smooth(A, N, 6, 0.5); N /= np.linalg.norm(N, axis=1, keepdims=True)
-        edge = smo((K + 0.002) / (0.016 if style == 'curls' else 0.026)) ** 0.8
+        edge = smo((K + 0.003) / h['e']) ** 0.75
         bump = noise3(RR + 5, 1, 62) * 0.6 + noise3(RR + 5, 2, 120) * 0.4
         th = h['T'] * (0.72 + h['amp'] * (bump - 0.5)) * edge
-        up = N * 0.85 + np.array([0, 0.05, 0.28]); up /= np.linalg.norm(up, axis=1, keepdims=True)
+        up = N * 0.90 + np.array([0, 0.03, 0.16]); up /= np.linalg.norm(up, axis=1, keepdims=True)
         P = P + up * th[:, None] - N * (0.0035 * (1 - edge))[:, None]
         mo = {nm: mean(d) for nm, d in faces.items()}
         c0 = RR - ref.J['head____head'] - [0, 0.02, 0.05]
@@ -551,13 +552,13 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
     pick = rng.choice(len(F), 6000, p=ar / ar.sum()); bc = rng.dirichlet([1, 1, 1], 6000)
     Q = np.einsum('nk,nkj->nj', bc, R[F[pick]])
     chosen = []
-    dmin = 0.0128 if lod == '0' else 0.022
+    dmin = 0.0134 if lod == '0' else 0.022
     for i in range(len(Q)):
         if all(np.linalg.norm(Q[i] - Q[j]) > dmin for j in chosen):
             chosen.append(i)
     PV, TV, UVV, SF = [], [], [], []
-    ns = 5 if lod == '0' else 3
-    nl = 4 if lod == '0' else 2
+    ns = 4 if lod == '0' else 3
+    nl = 3 if lod == '0' else 2
     cen = ref.J['head____head'] + np.array([0, 0.018, 0.075])
     for c in chosen:
         f, w = F[pick[c]], bc[c]
@@ -568,7 +569,7 @@ def hair(style, b, ref, t, V, Nb, faces, lod):
         pts = [p - n * 0.003]; q = p.copy(); dd = d.copy()
         for k in range(nl):
             q = q + dd * ln / nl; pts.append(q.copy()); dd = dd + out_ * 0.22 + np.array([0, 0, -0.30]) * (0.5 + 0.5 * k / nl); dd /= np.linalg.norm(dd)
-        rad = [0.0050, 0.0056, 0.0052, 0.0044, 0.0022] if lod == '0' else [0.008, 0.008, 0.004]
+        rad = [0.0058, 0.0064, 0.0058, 0.0034] if lod == '0' else [0.008, 0.008, 0.004]
         o = len(PV)
         for k, (q, r) in enumerate(zip(pts, rad)):
             t_ = pts[min(k + 1, nl)] - pts[max(k - 1, 0)]; t_ /= np.linalg.norm(t_)

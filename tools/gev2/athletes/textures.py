@@ -98,7 +98,7 @@ def skin():
     P[m] = np.einsum('nk,nkj->nj', bc[m], V[T[tid[m]]])
     N0 = vnormals(V, T)
     NN = np.zeros((H, W, 3)); NN[m] = np.einsum('nk,nkj->nj', bc[m], N0[T[tid[m]]])
-    regf = b.reg[F[:, 0]]; reg = np.full((H, W), -1); reg[m] = np.repeat(regf, 1)[np.tile(np.arange(len(F)), 2)[_quad_index(F)][tid[m]]]
+    regf = b.reg[F[:, 0]]; reg = np.full((H, W), -1); reg[m] = b.reg[T[tid[m], 0]]
     import a4parts_np as AP
     # ---------------- normal map: muscle relief = unsharp mask of the body itself + a max-muscle displacement, plus pores
     A = adjacency(T, NBODY)
@@ -151,7 +151,6 @@ def skin():
     mouth = head & (y < -0.135) & (np.abs(x) < 0.034) & (np.abs(z - _mouth_z(b)) < 0.017)
     fa = a_ca[head & (y < -0.12)]
     lips = np.where(mouth, smo((gf(a_ca, 1.5) - np.percentile(fa, 72)) / 0.10), 0.0)
-    save((np.stack([dens['fade'], lips, lid], -1)).astype(float), 'layer_fade_lips_lids.png') if False else None
     brow = _brow_layer(b, P, head, W, H)
     beard_z = _beard(P, b, head)
     hidden = _hidden_mask(P, reg)                                                # under the kit: flat tone, no body detail
@@ -192,8 +191,7 @@ def skin():
     for tone in base:
         c = _face_ink(base[tone], brow, lid, None, None, tone, strands)
         save(dilate(c, m), f'skin_tone{tone}.jpg', 82)
-    import a4parts_np
-    for ch in a4parts_np.CHARS:
+    for ch in AP.CHARS:
         c = _face_ink(base[ch['tone']], brow, lid, dens[ch['hair']], beard_z.get(ch['beard']), ch['tone'], strands)
         save(dilate(c, m), f'skin_{ch["char"]}.jpg', 86)
     # separate layers for other combinations (engine canvas): R = hair density, G = beard short, B = brows
@@ -210,11 +208,6 @@ def skin():
     R += np.where(head, 0.22 * crisp * top, 0) + 0.012 * blot2 + 0.02 * np.clip(pores, -1.5, 1.5)
     R = np.clip(gf(dilate(R, m), 1.0), 0.32, 0.9)
     save(np.stack([np.ones_like(R), R, np.zeros_like(R)], -1)[::2, ::2], 'skin_orm.jpg', 86)
-
-
-def _quad_index(F):
-    n = len(F)
-    return np.arange(2 * n)
 
 
 def _lid_margin(b):
@@ -382,6 +375,10 @@ def anton(size):
         return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', size)
 
 
+# centre below the top of the pattern (v = y / YT) and height, metres on the cloth
+WORDMARK, FRONT_NUM, BACK_NUM = (0.322, 0.040), (0.438, 0.160), (0.335, 0.265)
+
+
 def jersey_canvas(kit, num='23', W=2048, H=1024, name='E2A'):
     """the same recipe the engine paints on a canvas; every size in metres on the cloth, converted with px/m in u and v"""
     t = np.load(os.path.join(WORK, 'topo.npz')); CJ, YT = float(t['CJ']), float(t['YT'])
@@ -411,9 +408,9 @@ def jersey_canvas(kit, num='23', W=2048, H=1024, name='E2A'):
         for a, c in ((im3, line), (im2, fill)):
             q = a.resize((w_px, h_px), Image.LANCZOS)
             im.paste(Image.new('RGB', q.size, c), (int(u * W - w_px / 2), int(yc_m * ky - h_px / 2)), q)
-    text(num, 0.25, 0.335, 0.205, 0.0075, K['number'], K['outline'])
-    text(name, 0.25, 0.185, 0.050, 0.0, K['number'], K['number'])
-    text(num, 0.75, 0.330, 0.270, 0.009, K['number'], K['outline'])
+    text(num, 0.25, FRONT_NUM[0], FRONT_NUM[1], 0.0070, K['number'], K['outline'])
+    text(name, 0.25, WORDMARK[0], WORDMARK[1], 0.0, K['number'], K['number'])
+    text(num, 0.75, BACK_NUM[0], BACK_NUM[1], 0.0085, K['number'], K['outline'])
     return im
 
 

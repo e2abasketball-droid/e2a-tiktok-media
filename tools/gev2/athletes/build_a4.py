@@ -110,6 +110,15 @@ def lbs(V, W, moves):
     return np.einsum('nij,nj->ni', X[:, :3, :3], V) + X[:, :3, 3], X[:, :3, :3]
 
 
+def unskin(L, c, lam=0.06, cap=0.045):
+    """posed-space correction c back through the blended skinning matrix L; damped, because L is nearly singular where two bones share a
+    vertex at a large angle (an exact inverse explodes in every other pose)"""
+    Lt = np.transpose(L, (0, 2, 1))
+    d = np.linalg.solve(Lt @ L + lam * np.eye(3), (Lt @ c[..., None]))[..., 0]
+    n = np.linalg.norm(d, axis=1, keepdims=True)
+    return d * np.minimum(1, cap / np.maximum(n, 1e-9))
+
+
 def dmush(V, Pp, L, A, mask, iters):
     """delta mush: smooth the posed surface, add the rest detail back (rotated by the skinning matrix)"""
     dm = lambda P: smooth(A, P, iters, 0.5, mask)
@@ -185,7 +194,7 @@ def body_correctives(b, V, W, A, poses):
             mask *= 0.0
         P2 = dmush(V, Pp, L, A, mask, 22)
         c = P2 - Pp
-        out[nm] = np.linalg.solve(L, c[..., None])[..., 0] * (mask > 0)[:, None]
+        out[nm] = smooth(A, unskin(L, c), 2, 0.5) * (mask > 0)[:, None]
         posed[nm] = (P2, mv)
     return out, posed
 
@@ -210,7 +219,7 @@ def garment_correctives(b, G, Vb, Fb, posed, poses, use, eps, radk=1.25, iters=1
         P3 = pushout(P2, PB, NB, eps * 0.7)
         m = (mask > 0)[:, None] if nm not in ('trunk',) else 1.0
         c = (P3 - Pp) * m
-        out[nm] = np.linalg.solve(L, c[..., None])[..., 0]
+        out[nm] = unskin(L, c)
     return out
 
 
@@ -285,8 +294,15 @@ def build_topology(ref):
                 a0, b0, c0, d0 = i * k + j, i * k + j + 1, (i + 1) * k + j + 1, (i + 1) * k + j
                 q += [(a0, d0, c0), (a0, c0, b0)]
                 q += [(a0 + m * k, c0 + m * k, d0 + m * k), (a0 + m * k, b0 + m * k, c0 + m * k)]
-        w = D['S_weld'][idx]
-        t.shorts[lod] = dict(P=SP[idx], T=np.array(q), UV=D['S_pat'][idx], weld=np.unique(w, return_inverse=True)[1], rows=m, cols=k, kc=rows.index(kc))
+        w = D['S_weld'][idx]; q = np.array(q); uv = D['S_pat'][idx].copy()
+        # the back half of his right leg lives at u .75 .. 1 (canvases clamp): the outer side column exists twice
+        neg = uv[q][:, :, 0].min(1) < -1e-6
+        used = np.unique(q[neg]); mp = np.arange(len(idx)); mp[used] = len(idx) + np.arange(len(used))
+        q[neg] = mp[q[neg]]; idx = np.r_[idx, idx[used]]; w = np.r_[w, w[used]]
+        uv = np.concatenate([uv, uv[used] + [1.0, 0.0]])
+        on = np.zeros(len(idx), bool); on[np.unique(q)] = True; mp = np.cumsum(on) - 1
+        idx, w, uv, q = idx[on], w[on], uv[on], mp[q]
+        t.shorts[lod] = dict(P=SP[idx], T=q, UV=uv, weld=np.unique(w, return_inverse=True)[1], rows=m, cols=k, kc=rows.index(kc))
     q = D['S_quad']
     t.fineS = dict(P=SP, T=np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]), UV=D['S_pat'], weld=D['S_weld'])
     # ---------------- body: what stays visible
@@ -297,7 +313,7 @@ def build_topology(ref):
     for i in np.where(zone)[0]:
         n, p = Vector(Nb[i]), Vector(Vb[i] + Nb[i] * 0.001)
         h1, h2 = fj.ray_cast(p, n, 0.16), fs.ray_cast(p, n, 0.16)
-        covJ[i], covS[i] = h1[0] is not None, h2[0] is not None
+        covJ[i], covS[i] = h1[0] is not None and (reg[i] != 4 or h1[3] < 0.035), h2[0] is not None
     cov = covJ | covS
     t.covJ, t.covS = covJ, covS
     tag = D['J_tag']
@@ -334,9 +350,13 @@ def build_topology(ref):
     vw[scalp] = 0.92; vw[ear] = 0.8
     weld = np.unique(src, return_inverse=True)[1]
     n0 = len(T)
-    n_fix = int((~(vw[T].min(1) > 0)).sum())
-    target = n_fix + 0.25 * (n0 - n_fix)
+    n_fix = int((~(vw[T].min(1) > 0.5)).sum())
+    target = n_fix + 0.235 * (n0 - n_fix)
     T2, UV2, S, v2 = decimate(P, T, uv, weld, target / n0, vw)
+    P1 = S @ P; r1 = np.round(S @ (np.isin(r, [4, 5, 7, 8, 255]) | (np.isin(r, [1, 2, 3]))).astype(float))
+    lm = (r1 > 0.5) & (P1[:, 2] < 1.80); nl = int(lm[T2].all(1).sum())
+    T2, UV2, S_, v2 = decimate(P1, T2, UV2, v2, 1 - 0.27 * nl / len(T2), lm.astype(float))
+    S = S_ @ S
     t.body = dict(T=T2, UV=UV2, S=S @ sp.csr_matrix((np.ones(len(src)), (np.arange(len(src)), src)), shape=(len(src), NBODY)), weld=v2)
     log('body tris', n0, '->', len(T2), 'verts', len(UV2))
     # LOD 1
@@ -420,8 +440,8 @@ def build_profile(prof, t, ref, lods=('0', '1')):
     # the skin that is covered by the kit moves WITH the kit (same weights, blended in over the first 2.5 cm from the edge): it can never
     # come through the cloth, whatever the pose
     J0, S0 = jersey_base('0'), shorts_base('0')
-    kj = np.where(t.covJ, smo((t.dJ + 0.002) / 0.026), 0.0); ks = np.where(t.covS & ~t.covJ, smo((t.dS - 0.004) / 0.05), 0.0)
-    bj, bs = knn_bind(ref.V[:NBODY], J0[1][J0[2]], np.arange(len(J0[2])), 5, 0.012), knn_bind(ref.V[:NBODY], S0[4], np.arange(len(S0[2])), 5, 0.012)
+    sj = np.where(t.covJ, t.dJ, -t.dJ); kj = np.where(np.isin(reg, [0, 5, 6]), 0.0, smo((sj + 0.030) / 0.040)); kj[t.covS & ~t.covJ] = 0; kj = kj * (1 - smo((W0[:, BI['upperarm.L']] + W0[:, BI['upperarm.R']] - 0.45) / 0.35)); ks = np.where(t.covS & ~t.covJ, smo((t.dS - 0.004) / 0.05), 0.0)
+    bj, bs = knn_bind(ref.V[:NBODY], J0[1][J0[2]], np.arange(len(J0[2])), 6, 0.016), knn_bind(ref.V[:NBODY], S0[4], np.arange(len(S0[2])), 5, 0.012)
     W = W0 * (1 - kj - ks)[:, None] + kj[:, None] * (bj @ J0[5]) + ks[:, None] * (bs @ S0[6])
     W /= W.sum(1, keepdims=True)
     corr, posed = body_correctives(b, V, W, t.Ab, poses)
@@ -544,7 +564,10 @@ def vertex_ao(parts, rays=40, dist=0.22, lo=0.5):
                 if hit[0] is not None:
                     occ += 1 - hit[3] / dist
             ao[k] = 1 - occ / rays
-        p.color = (lo + (1 - lo) * np.clip(ao * 1.12, 0, 1))[p.weld]
+        ao = np.clip(ao * 1.12, 0, 1)
+        if p.name in ('E2A_Waistband', 'E2A_JerseyTrim', 'E2A_ShortsTrim'):
+            ao = 0.72 + 0.28 * ao                              # they lie on the cloth: the near field is contact, not shade
+        p.color = (lo + (1 - lo) * ao)[p.weld]
 
 
 def main():
