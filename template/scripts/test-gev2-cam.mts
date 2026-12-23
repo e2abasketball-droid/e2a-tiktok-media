@@ -260,8 +260,8 @@ test('continuity: a hand far behind the ball does not lie on it', () => {
   const S = scene({O1: [[0, 0, 7], [4, 0, 7]], X1: [[0, 0.9, 5.4], [4, 0.9, 5.4]]}, [hold('O1', 0, 4)]), b = S.ball(1), h = S.body('X1', 1).hand[0], d = Math.hypot(h[0] - b[0], h[1] - b[1], h[2] - b[2]), f = [0, 1, 2].map((i) => (h[i] - b[i]) / d);
   assert.ok(d > 1, `${d}`);
   const pitch = (Math.acos(-f[2]) * 180) / Math.PI, yaw = (Math.atan2(f[0], -f[1]) * 180) / Math.PI;
-  assert.ok(lies([cut(S, still(orbit(b as V3, 7, pitch, yaw, 34)))]).includes('false-touch'));
-  assert.ok(!lies([cut(S, still(orbit(b as V3, 7, pitch, yaw + 40, 34)))]).includes('false-touch'));
+  assert.ok(lies([cut(S, still(orbit(b as V3, 12, pitch, yaw, 34)))]).includes('false-touch'), JSON.stringify({d, pitch, yaw}));
+  assert.ok(!lies([cut(S, still(orbit(b as V3, 12, pitch, yaw + 40, 34)))]).includes('false-touch'));
 });
 const FREE = scene({O1: [[0, -3, 7], [4, -3, 7]], X1: [[0, -2.6, 6], [4, -2.6, 6]], O3: [[0, 6.6, 1.6], [4, 6.6, 1.6]], X4: [[0, 5, 2.4], [2, 0.4, 4], [4, 4.2, 2.6]]}, [hold('O1', 0, 2), {type: 'pass', from: 'O1', to: 'O3', t0: 2, t1: 2.8}, hold('O3', 2.8, 4)], 4, [{id: 'h', type: 'help_commit', t0: 1.6, t1: 2.2, players: ['X4', 'O1', 'O3'], geometry: {}, score: 1, text: '', short: '', how: ''}]);
 test('the man who becomes free is essential 0.8 s before it happens, and the continuity rule wants him in the picture', () => {
