@@ -262,8 +262,12 @@ def quiet(E, S, P):
             free.append((k, e - 1))
             k = e + 1
         good = next((q for q in free if (q[1] - q[0]) / FPS >= need), max(free, key=lambda q: q[1] - q[0]))
-        if good != (a, b):
-            what = sorted({bad[k] for k in bad if a <= k <= b})
+        what = sorted({bad[k] for k in bad if a <= k <= b})
+        if (good[1] - good[0]) / FPS < 0.6:                                             # never free long enough to be seen: no label is better than one on a face; a replay always keeps its mark
+            said.append(f"label {s['name']}: {'its corner is COVERED' if L['type'] == 'replay' else 'LEFT OUT, its corner is never free'} ({', '.join(what)})")
+            if L['type'] != 'replay':
+                E['layers'].remove(L)
+        elif good != (a, b):
             L['t0'], L['t1'] = round(clip + good[0] / FPS + (0.0 if good[0] == a else 0.1), 3), round(clip + good[1] / FPS - (0.0 if good[1] == b else 0.1), 3)
             said.append(f"label {s['name']}: {L['t1'] - L['t0']:.2f} s instead of {(b - a) / FPS:.2f} s ({', '.join(what)} comes to its corner){'' if L['t1'] - L['t0'] >= need else f', SHORT, needs {need:.2f} s'}")
         clip += E['shots'][i]['duration']

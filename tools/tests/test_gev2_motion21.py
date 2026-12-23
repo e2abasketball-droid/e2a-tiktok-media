@@ -52,6 +52,11 @@ class Labels(unittest.TestCase):
         E, S, P = scene(lambda t: (0, 8, 1) if t < 0.8 else (1.0, 8, 3.9))
         self.assertIn('SHORT', M.quiet(E, S, P)[0])
 
+    def test_a_label_whose_corner_is_never_free_is_left_out(self):
+        E, S, P = scene(lambda t: (1.0, 8, 3.9))
+        self.assertIn('LEFT OUT', M.quiet(E, S, P)[0])
+        self.assertEqual(E['layers'], [])
+
 
 @unittest.skipUnless(HAVE, 'needs the baked bodies (GEV2_ANIM)')
 class Film(unittest.TestCase):
