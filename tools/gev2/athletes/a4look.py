@@ -10,10 +10,10 @@ from a4lib import OUTDIR, np
 TONES = {1: '#DBA683', 2: '#CF9A72', 3: '#A9714A', 4: '#84523A', 5: '#64402D', 6: '#462C20'}   # mean albedo (sRGB), light -> deep
 HAIRCOL = {1: '#2A1C13', 2: '#15100D', 3: '#120D0B', 4: '#0F0B09', 5: '#0D0A09', 6: '#0B0908'}
 KITS = {
-    'white': dict(jersey='#F3F2EE', shorts='#F3F2EE', trim='#C9A24D', number='#C9A24D', outline='#0B1C3D', panel='#C9A24D', panel2='#0B1C3D', sock='#F4F4F2', shoe='#F2F2EF', accent='#C9A24D', mid='#FAFAF8', sole='#C9A24D', lace='#F7F7F5', lining='#1B1D22'),
-    'navy': dict(jersey='#0B1C3D', shorts='#0B1C3D', trim='#FFFFFF', number='#FFFFFF', outline='#C9A24D', panel='#FFFFFF', panel2='#C9A24D', sock='#0B1C3D', shoe='#101B33', accent='#FFFFFF', mid='#F4F4F2', sole='#12161F', lace='#F4F4F2', lining='#0A0F1C'),
-    'black': dict(jersey='#17181B', shorts='#17181B', trim='#C9A24D', number='#C9A24D', outline='#FFFFFF', panel='#C9A24D', panel2='#A9842F', sock='#17181B', shoe='#1B1C20', accent='#C9A24D', mid='#1F2024', sole='#C9A24D', lace='#17181B', lining='#C9A24D'),
-    'lab': dict(jersey='#F0F0EE', shorts='#F0F0EE', trim='#D5D7DA', number='#7E8690', outline='#F0F0EE', panel='#DDDFE2', panel2='#C9CDD2', sock='#EFEFED', shoe='#EDEDEB', accent='#D2D5D9', mid='#F4F4F2', sole='#DADCDF', lace='#F2F2F0', lining='#B9BEC5'),
+    'white': dict(jersey='#F3F2EE', shorts='#F3F2EE', trim='#C9A24D', number='#C9A24D', outline='#0B1C3D', panel='#C9A24D', panel2='#0B1C3D', sock='#F4F4F2', shoe='#F2F2EF', overlay='#E6E6E2', ink='#0B1C3D', accent='#C9A24D', mid='#FAFAF8', sole='#C9A24D', lace='#F7F7F5', lining='#1B1D22'),
+    'navy': dict(jersey='#0B1C3D', shorts='#0B1C3D', trim='#FFFFFF', number='#FFFFFF', outline='#C9A24D', panel='#FFFFFF', panel2='#C9A24D', sock='#0B1C3D', shoe='#101B33', overlay='#172543', ink='#0B1C3D', accent='#C9A24D', mid='#F4F4F2', sole='#12161F', lace='#F4F4F2', lining='#0A0F1C'),
+    'black': dict(jersey='#17181B', shorts='#17181B', trim='#C9A24D', number='#C9A24D', outline='#FFFFFF', panel='#C9A24D', panel2='#A9842F', sock='#17181B', shoe='#1B1C20', overlay='#26272C', ink='#17181B', accent='#C9A24D', mid='#1F2024', sole='#C9A24D', lace='#17181B', lining='#C9A24D'),
+    'lab': dict(jersey='#F0F0EE', shorts='#F0F0EE', trim='#D5D7DA', number='#7E8690', outline='#F0F0EE', panel='#DDDFE2', panel2='#C9CDD2', sock='#EFEFED', shoe='#EDEDEB', overlay='#E2E3E3', ink='#8A929C', accent='#D2D5D9', mid='#F4F4F2', sole='#DADCDF', lace='#F2F2F0', lining='#B9BEC5'),
 }
 # finishes: improved stylised / semi-realistic (recommended) / realistic. All numbers are three.js MeshPhysicalMaterial parameters.
 FINISH = {

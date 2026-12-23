@@ -274,205 +274,14 @@ def socks(b, t, V, Nb, W, corr, lod):
     return [merge('E2A_Socks', 'E2A_sock', out)]
 
 
-# ------------------------------------------------------------------------------------------------ basketball shoe (mid-top, own design)
-def _ell(p, c, r):
-    q = (p - np.array(c)) / np.array(r); k = np.linalg.norm(q, axis=-1); g = np.linalg.norm(q / np.array(r), axis=-1)
-    return k * (k - 1) / np.maximum(g, 1e-6)
-
-
-def _cone(p, a, b, ra, rb, sw=1.0):
-    a, b = np.array(a, float), np.array(b, float)
-    p = p * [1, sw, 1]; a = a * [1, sw, 1]; b = b * [1, sw, 1]
-    t = np.clip(((p - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
-    return np.linalg.norm(p - (a + t[..., None] * (b - a)), axis=-1) - (ra + (rb - ra) * t)
-
-
-def _smin(a, b, k):
-    h = np.clip(0.5 + 0.5 * (b - a) / k, 0, 1)
-    return b + (a - b) * h - k * h * (1 - h)
-
-
-def shoe_sdf(p):
-    """upper of the left shoe, cm: s forward from the heel, w lateral, h up"""
-    d = _ell(p, (27.6, -0.7, 3.6), (5.9, 4.7, 2.9))                                   # toe box
-    d = _smin(d, _ell(p, (22.0, 0.0, 3.9), (7.4, 5.5, 3.9)), 1.6)                     # ball of the foot
-    d = _smin(d, _cone(p, (20.0, -0.2, 5.0), (12.6, -0.1, 9.4), 2.9, 3.9), 2.2)       # instep / eyestay
-    d = _smin(d, _ell(p, (14.5, 0.2, 3.6), (9.0, 4.5, 4.6)), 1.8)                     # midfoot
-    d = _smin(d, _ell(p, (6.1, 0.0, 4.4), (5.7, 4.25, 6.2)), 1.8)                     # heel
-    q = (p - np.array([8.4, 0.0, 0.0])) / np.array([6.35, 4.55, 1.0])                  # shaft round the ankle
-    r = np.linalg.norm(q[..., :2], axis=-1)
-    shaft = np.maximum((r - 1) * 4.9, np.maximum(6.0 - p[..., 2], p[..., 2] - 22.0))
-    return _smin(d, shaft, 2.4)
-
-
-def hm(s):      # top of the midsole wall
-    return 3.0 - 0.75 * smo((s - 6) / 13) + 0.85 * smo((s - 27.5) / 5.5)
-
-
-def hb(s):      # bottom of the outsole: toe spring, rolled heel
-    return 1.7 * smo((s - 24.5) / 9.2) ** 1.3 + 0.7 * smo((2.6 - s) / 2.6)
-
-
-def ray_out(c, d, it=60, rmax=30):
-    r = np.zeros(len(c)) + 0.2
-    for _ in range(it):
-        v = shoe_sdf(c + d * r[:, None])
-        r = np.minimum(r + np.clip(-v, -1, 3) * 0.7, rmax)
-    return r
-
-
-def shoe_local(lod):
-    """one left shoe in cm: list of (kind, V, T, UV)"""
-    nr1, nr2, ns = (10, 12, 24) if lod == '0' else (5, 6, 12)
-    S = np.linspace(33.0, 15.5, nr1) if lod == '1' else 33.05 - 17.5 * (np.linspace(0, 1, nr1) ** 0.8)
-    rings = []
-    for s in S:
-        rings.append((np.array([s, -0.5 * smo((s - 20) / 9), 4.3 + 0.9 * smo((24 - s) / 9)]), np.array([0, 0, 1.0])))
-    for f in np.linspace(0, 1, nr2 + 1)[1:]:
-        a = math.radians(90) * f
-        c0, c1 = np.array([15.5, 0, 5.2]), np.array([8.4, 0, 14.6])
-        c = np.array([c0[0] + (c1[0] - c0[0]) * math.sin(a), 0, c0[2] + (c1[2] - c0[2]) * (1 - math.cos(a))])
-        rings.append((c, np.array([math.sin(a), 0, math.cos(a)])))
-    psi = np.linspace(0, 2 * np.pi, ns + 1)
-    P = []
-    for c, e in rings:
-        d = np.cos(psi)[:, None] * e + np.sin(psi)[:, None] * np.array([0, 1.0, 0])
-        r = ray_out(np.tile(c, (ns + 1, 1)), d)
-        P.append(c + d * r[:, None])
-    P = np.array(P)
-    # collar line: heel tab high, dips under the ankle bones, up to the tongue
-    top = P[-1]
-    k = np.cos(psi)
-    top[:, 2] = 14.3 + 1.3 * np.clip(-k, 0, 1) ** 2 + 0.7 * np.clip(k, 0, 1) - 1.0 * np.sin(psi) ** 2
-    P[-1] = top
-    P[-2, :, 2] = np.minimum(P[-2, :, 2], top[:, 2] - 0.8)
-    P[..., 2] = np.maximum(P[..., 2], hm(P[..., 0]) - 0.35)
-    n = P.shape[0]; m = ns + 1
-    l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, ns // 4], axis=0), axis=1))]
-    UV = np.stack([np.repeat(l / l[-1], m), np.tile(psi / (2 * np.pi), n)], 1)
-    T = []
-    for i in range(n - 1):
-        for j in range(ns):
-            a, b, c, d = i * m + j, i * m + j + 1, (i + 1) * m + j, (i + 1) * m + j + 1
-            T += [(a, b, d), (a, d, c)]
-    V = P.reshape(-1, 3)
-    cap = len(V)
-    V = np.vstack([V, P[0].mean(0) + [0.35, 0, 0]]); UV = np.vstack([UV, [0, 0.5]])
-    T += [(j + 1, j, cap) for j in range(ns)]
-    T = np.array(T)
-    # drop what is inside the midsole (flat bottom)
-    c = V[T].mean(1)
-    T = T[c[:, 2] > hm(c[:, 0]) - 0.30]
-    out = [('E2A_shoe', V, T, UV)]
-    # padded collar: outward roll, then down into the shoe (lining)
-    cc = top[:ns].mean(0); rad = top - cc; rad[:, 2] = 0; rad /= np.linalg.norm(rad, axis=1, keepdims=True)
-    lv = [(0.0, 0.0), (0.45, 0.40), (0.15, 0.95), (-0.60, 0.65), (-0.85, -1.6)] if lod == '0' else [(0, 0), (0.1, 0.8), (-0.8, -0.8)]
-    Vc = np.concatenate([top + rad * a + [0, 0, z] for a, z in lv]); Tc = []
-    for i in range(len(lv) - 1):
-        for j in range(ns):
-            a, b, c, d = i * m + j, i * m + j + 1, (i + 1) * m + j, (i + 1) * m + j + 1
-            Tc += [(a, b, d), (a, d, c)]
-    UVc = np.stack([np.tile(psi * 6 / 5, len(lv)), np.repeat(np.arange(len(lv)) * 0.12, m)], 1)
-    out.append(('E2A_shoe_lining', Vc, np.array(Tc), UVc))
-    # tongue: padded plate over the instep, above the collar at the front
-    if lod == '0':
-        rows = []
-        idx = list(range(nr1 + 1, n))
-        for q, i in enumerate(idx):
-            c, e = rings[i]
-            a = np.radians(np.linspace(-34, 34, 7))
-            d = np.cos(a)[:, None] * e + np.sin(a)[:, None] * np.array([0, 1.0, 0])
-            r = ray_out(np.tile(c, (7, 1)), d)
-            lift = 0.10 + 0.30 * smo((q - 1) / 4)
-            rows.append(c + d * (r + lift - 0.42 * np.abs(np.linspace(-1, 1, 7)) ** 3)[:, None])
-        last = rows[-1]
-        for up, back in ((1.2, 0.1), (2.3, 0.35), (2.7, 0.0)):
-            rows.append(last + np.array([back * 0.6 + 0.25, 0, up]) * 1.0 - np.array([0, 0, 0.35]) * (np.abs(np.linspace(-1, 1, 7)) ** 2)[:, None])
-        rows.append(rows[-1] + [-0.9, 0, -0.1]); rows.append(rows[-1] + [-0.4, 0, -3.4])
-        R = np.array(rows); k_ = R.shape[1]
-        Tt = []
-        for i in range(len(R) - 1):
-            for j in range(k_ - 1):
-                a, b, c, d = i * k_ + j, i * k_ + j + 1, (i + 1) * k_ + j, (i + 1) * k_ + j + 1
-                Tt += [(a, b, d), (a, d, c)]
-        out.append(('E2A_shoe_tongue', R.reshape(-1, 3), np.array(Tt), np.stack([np.tile(np.linspace(0, 1, k_), len(R)), np.repeat(np.linspace(0, 2, len(R)), k_)], 1)))
-        # laces: flat bars across the tongue
-        Vl, Tl, Ul = [], [], []
-        for q, f in enumerate(np.linspace(0.10, 0.86, 7)):
-            x = nr1 - 1 + f * nr2
-            i0 = int(x); t = x - i0
-            c = rings[i0][0] * (1 - t) + rings[min(i0 + 1, n - 1)][0] * t; e = rings[i0][1] * (1 - t) + rings[min(i0 + 1, n - 1)][1] * t; e /= np.linalg.norm(e)
-            fwd = np.array([e[2], 0, -e[0]])
-            a = np.radians(np.linspace(-31, 31, 6)) + 0
-            sl = np.linspace(-0.35, 0.35, 6) * (1 if q % 2 else -1)
-            d = np.cos(a)[:, None] * e + np.sin(a)[:, None] * np.array([0, 1.0, 0])
-            r = ray_out(np.tile(c, (6, 1)), d)
-            mid = c + d * (r + 0.55 - 0.25 * np.abs(np.linspace(-1, 1, 6)) ** 4)[:, None] + fwd * sl[:, None]
-            o = sum(len(v) for v in Vl)
-            sec = [(-0.42, -0.25), (-0.36, 0.10), (0.36, 0.10), (0.42, -0.25)]
-            Vl.append(np.concatenate([mid + fwd * a_ + d * b_ for a_, b_ in sec]))
-            for i in range(3):
-                for j in range(5):
-                    a_, b_, c_, d_ = o + i * 6 + j, o + i * 6 + j + 1, o + (i + 1) * 6 + j, o + (i + 1) * 6 + j + 1
-                    Tl += [(a_, c_, b_), (b_, c_, d_)]
-            Ul.append(np.stack([np.tile(np.linspace(0, 1, 6), 4), np.repeat(np.linspace(0, 0.2, 4), 6)], 1))
-        out.append(('E2A_shoe_lace', np.concatenate(Vl), np.array(Tl), np.concatenate(Ul)))
-    # sole: outline of the upper at the wall height, midsole wall with a sculpted line, outsole
-    na = 40 if lod == '0' else 18
-    an = np.linspace(0, 2 * np.pi, na, endpoint=False)
-    d = np.stack([np.cos(an), 0.30 * np.sin(an), np.zeros(na)], 1); d /= np.linalg.norm(d, axis=1, keepdims=True)
-    c = np.tile([16.6, 0.0, 3.4], (na, 1))
-    O = c + d * ray_out(c, d)[:, None]
-    for _ in range(2):
-        O = 0.5 * O + 0.25 * (np.roll(O, 1, 0) + np.roll(O, -1, 0))
-    tg = np.roll(O, -1, 0) - np.roll(O, 1, 0); nn = np.stack([tg[:, 1], -tg[:, 0], np.zeros(na)], 1); nn /= np.linalg.norm(nn, axis=1, keepdims=True)
-    if ((O - c) * nn).sum() < 0:
-        nn = -nn
-    s = O[:, 0]; zb, zt = hb(s), hm(s)
-    kick = 0.35 * smo((5 - s) / 5) + 0.15 * smo((s - 27) / 5)
-    mid = zt - zb
-    lv = [(zb + 0.62, 0.42), (zb + 0.62 + 0.18 * mid, 0.62 + kick), (zb + 0.62 + 0.42 * (mid - 0.62), 0.50 + kick * 0.6), (zt - 0.30, 0.52), (zt + 0.18, 0.34), (zt + 0.20, 0.0)]
-    if lod == '1':
-        lv = [(zb + 0.5, 0.45), (zt + 0.18, 0.4), (zt + 0.2, 0.0)]
-
-    def wall(levels, bottom):
-        V = np.concatenate([np.c_[(O + nn * np.broadcast_to(o, (na,))[:, None])[:, :2], np.broadcast_to(z, (na,))] for z, o in levels]); T = []
-        for i in range(len(levels) - 1):
-            for j in range(na):
-                a, b, c_, d_ = i * na + j, i * na + (j + 1) % na, (i + 1) * na + j, (i + 1) * na + (j + 1) % na
-                T += [(a, b, d_), (a, d_, c_)]
-        seg = np.linalg.norm(np.roll(O, -1, 0) - O, axis=1); l_ = np.r_[0, np.cumsum(seg)][:-1]
-        UV = np.stack([np.tile(l_ / 5, len(levels)), np.repeat(np.arange(len(levels)) * 0.2, na)], 1)
-        if bottom:
-            # flat bottom: strip of ribs between mirrored outline points
-            q = np.argsort(O[:, 0]); lat = [i for i in range(na) if nn[i, 1] >= 0]; med = [i for i in range(na) if nn[i, 1] < 0]
-            cen = len(V); ss = np.linspace(O[:, 0].min() + 0.6, O[:, 0].max() - 0.6, 9)
-            V = np.vstack([V, np.c_[ss, np.zeros(9), hb(ss)]]); UV = np.vstack([UV, np.c_[ss / 5, np.zeros(9)]])
-            near = np.abs(O[:, 0][:, None] - ss[None]).argmin(1)
-            for j in range(na):
-                b = (j + 1) % na
-                T.append((b, j, cen + near[j]))
-                if near[j] != near[b]:
-                    T.append((b, cen + near[j], cen + near[b]))
-        return V, np.array(T), UV
-    V, T, UV = wall(lv, False); out.append(('E2A_sole_mid', V, T, UV))
-    V, T, UV = wall([(zb, 0.10), (zb + 0.10, 0.36), (zb + 0.55, 0.50), (zb + 0.68, 0.40)] if lod == '0' else [(zb, 0.2), (zb + 0.55, 0.45)], True); out.append(('E2A_sole', V, T, UV))
-    fix = []
-    for nm, V, T, UV in out:                                  # outward winding (checked against the shoe axis)
-        n_ = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); c = V[T].mean(1)
-        ax = np.stack([np.clip(c[:, 0], 6, 28), np.zeros(len(c)), np.where(c[:, 0] < 14, np.clip(c[:, 2], 3, 13), 3.6)], 1)
-        if nm in ('E2A_shoe', 'E2A_sole_mid', 'E2A_sole', 'E2A_shoe_tongue', 'E2A_shoe_lace') and ((c - ax) * n_).sum() < 0:
-            T = T[:, ::-1]
-        fix.append((nm, V, T, UV))
-    return fix
-
-
+# ------------------------------------------------------------------------------------------------ basketball shoe: geometry and design in a4shoe.py
 _shoe = {}
 
 
 def shoes(b, V, lod):
+    import a4shoe
     if lod not in _shoe:
-        _shoe[lod] = shoe_local(lod)
+        _shoe[lod] = a4shoe.local(lod)
     out = []
     r = b.reg[:NBODY]
     by = {}
@@ -483,7 +292,8 @@ def shoes(b, V, lod):
         k = L / 0.337
         xc = an[0]
         yb = b.J[f'toe3-1.{s_}____head'][1]
-        for nm, P, T, UV in _shoe[lod]:
+        for mat, nm, P, T, UV in _shoe[lod]:
+            UV = UV if sg > 0 or mat != 'E2A_shoe' else np.stack([UV[:, 0], 1 - UV[:, 1]], 1)      # the mirrored shoe reads the picture from the other side: lettering stays readable
             Q = np.stack([xc + sg * P[:, 1] / 100 * k, yh - P[:, 0] / 100 * k, P[:, 2] / 100 * (0.5 + 0.5 * k)], 1)
             T = T if sg > 0 else T[:, ::-1]
             # local frame (s forward = -y, w lateral = +x for L, h up) keeps the orientation for the left shoe
@@ -491,10 +301,9 @@ def shoes(b, V, lod):
             toe = smo((yb + 0.022 - Q[:, 1]) / 0.045)
             sh = 0.55 * smo((Q[:, 2] - 0.095) / 0.06)
             W[:, BI['toe.' + s_]] = toe * (1 - sh); W[:, BI['foot.' + s_]] = (1 - toe) * (1 - sh); W[:, BI['shin.' + s_]] = sh
-            by.setdefault(nm, []).append(Part('x', nm, Q, T, UV, W))
-    names = {'E2A_shoe': 'E2A_Shoes', 'E2A_shoe_lining': 'E2A_ShoeLining', 'E2A_shoe_tongue': 'E2A_ShoeTongue', 'E2A_shoe_lace': 'E2A_ShoeLaces', 'E2A_sole_mid': 'E2A_Midsole', 'E2A_sole': 'E2A_Outsole'}
-    for nm, pp in by.items():
-        out.append(merge(names[nm], nm, pp))
+            by.setdefault((nm, mat), []).append(Part('x', mat, Q, T, UV, W))
+    for (nm, mat), pp in by.items():
+        out.append(merge(nm, mat, pp))
     return out
 
 

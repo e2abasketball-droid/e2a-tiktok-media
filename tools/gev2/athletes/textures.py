@@ -466,42 +466,72 @@ def kits():
 
 # ================================================================================================ shoes (u = toe 0 -> collar 1, v = 0 top centre, .25 lateral, .5 sole / heel, .75 medial)
 def shoes():
-    W, H = 1024, 512
-    S = 2
-    u, v = np.meshgrid((np.arange(W * S) + 0.5) / (W * S), (np.arange(H * S) + 0.5) / (H * S))
-    a = np.abs(((v + 0.5) % 1) - 0.5)                         # angular distance to the top centre line, 0 .. 0.5
-    ss = lambda x, w: smo(x / w + 0.5)
-    lace = ss(0.082 - a, 0.004) * ss(u - 0.375, 0.01) * ss(0.985 - u, 0.01)              # tongue window (dark mesh below the tongue)
-    stay = ss(0.128 - a - 0.012 * np.sin(u * 40) * 0, 0.004) * ss(u - 0.335, 0.012) * (1 - lace)  # eyestay
-    toe = ss(0.150 + 0.02 * np.cos(a * 12) - u, 0.006)                                   # toe cap
-    wave = 0.205 + 0.13 * np.sin((u - 0.30) * 5.2)                                       # flowing side panel (own shape)
-    side = ss(a - wave, 0.006) * ss(u - 0.17, 0.02) * ss(0.86 - u + (a - 0.3) * 0.5, 0.02)
-    strp = np.zeros_like(u)
-    for k in range(3):                                        # three speed lines cut in the side panel
-        c0 = 0.36 + 0.075 * k; strp = np.maximum(strp, ss(0.011 - np.abs(u + (a - 0.3) * 0.55 - c0), 0.006) * ss(a - 0.17, 0.01) * ss(0.40 - a, 0.01))
-    heel = ss(a - 0.335 + 0.25 * np.abs(u - 0.80), 0.006) * ss(u - 0.66, 0.01)           # heel counter
-    pull = ss(a - 0.465, 0.004) * ss(u - 0.80, 0.01)
-    X, Y = u * 34, v * 30
-    knit = 0.5 + 0.25 * np.sin(2 * np.pi * X / 0.42) * np.sin(2 * np.pi * Y / 0.42) + 0.25 * np.sin(2 * np.pi * (X + Y) / 0.21) * 0.6
-    perf = (np.hypot((X % 0.8) - 0.4, (Y % 0.8) - 0.4) < 0.13) * ss(0.33 - np.abs(u - 0.20) * 3, 0.05) * ss(0.13 - a, 0.02) * (1 - toe)
-    edges = 0
-    for m in (stay, toe, side, heel):
-        g = np.hypot(*np.gradient(gf(m, 1.2))); edges = np.maximum(edges, g / max(g.max(), 1e-6))
-    hgt = 0.0009 * stay + 0.0008 * toe + 0.0011 * side + 0.0012 * heel + 0.0010 * strp + 0.00016 * knit * (1 - np.maximum.reduce([stay, toe, side, heel])) - 0.0009 * perf - 0.0008 * lace
-    n = height_normal(gf(hgt, 1.0), np.full_like(u, 0.34), np.full_like(u, 0.30), W * S, H * S, 1.0)
-    save(enc(n)[::S, ::S], 'shoe_normal.jpg', 86)
-    for k, K in LK.KITS.items():
-        c = lambda n_: h2(K[n_])
-        base = np.ones(u.shape + (3,)) * c('shoe')
-        base *= (0.93 + 0.09 * knit)[..., None]
+    """the E2A shoe (a4shoe.py): painted in centimetres on the shoe itself, so a circle is a circle when you look at the shoe from the side. Gold
+    quarter ball on the heel, quiet knit, gold eyelets, E2A on the heel and on the tongue label. NOTHING may repeat along the side (no stripes)"""
+    import a4shoe as SH
+    W, H = 2048, 1024
+    P, UV, deg, _ = SH.grid('0'); F = SH.upper_tris(*P.shape[:2]); tid, bc = raster(F, UV.reshape(-1, 2), W, H)
+    X = interp(P.reshape(-1, 3), F, tid, bc); X = dilate(X, tid >= 0, 0); s, w, h = X[..., 0], X[..., 1], X[..., 2]
+    u, v = np.meshgrid((np.arange(W) + 0.5) / W, (np.arange(H) + 0.5) / H); a = np.minimum(v, 1 - v) * 360                    # a = angle from the middle of the instep
+    e = 0.05; ss = lambda x, k=e: smo(x / k + 0.5); Y = np.radians(a) * 4.6
+    mu, mv = (gf(np.linalg.norm(np.gradient(X, axis=ax), axis=-1), 4) * n / 100 for ax, n in ((1, W), (0, H)))
+    # ---- overlays (1 = there)
+    cx, cy, R0 = 1.6, 4.4, 10.3; dx, dy = s - cx, h - cy; rr = np.hypot(dx, dy); ball = ss(R0 - rr)
+    fi = np.radians(66); al, ac = dx * np.cos(fi) + dy * np.sin(fi), -dx * np.sin(fi) + dy * np.cos(fi)                       # along and across the middle seam of the ball
+    seam = np.maximum(ss(0.14 - np.abs(ac)), ss(0.14 - np.abs(np.hypot(al, ac + 1.28 * R0) - 0.92 * R0))) * ball
+    back = ss(2.5 - np.abs(w)) * (s < 4.2) * (h > 6.8); seam = seam * (1 - back)
+    toe = ss(s - (30.5 - 0.12 * w ** 2)); mud = ss(3.9 + 0.012 * (s - 19) ** 2 - h) * (1 - ball)
+    lim = lambda deg_, s1: deg_ * np.sqrt(np.clip(1 - (np.maximum(s - 23.0, 0) / (s1 - 23.0)) ** 2, 0, 1))
+    da = np.radians(1.0) * np.maximum(np.hypot(h - 4.6, w), 2.5)                                                              # centimetres per degree
+    thr = ss((lim(SH.THROAT, 24.5) - a) * da); stay = ss((lim(48.0, 26.3) - a) * da) * (1 - thr)
+    rim = np.interp(v * 360, deg, P[-1, :, 2]); collar = ss(h - (rim - 1.55)) * (1 - thr); ball, seam = ball * (1 - collar), seam * (1 - collar)
+    # ---- small things: eyelets, painted laces (seen on the distant player), stitches, holes of the knit
+    eye_ = np.full(s.shape, 9.0); lace = np.zeros(s.shape)
+    for i, l in enumerate(SH.ROWS):
+        lean = 0.32 * (1 if i % 2 else -1)
+        for g in (-1, 1):
+            q = SH.over(l + lean * g, g * (SH.EYE + 1.5)); eye_ = np.minimum(eye_, np.linalg.norm(X - q, axis=-1))
+        L = SH.over(l + lean * np.linspace(-1, 1, 15), np.linspace(-1, 1, 15) * SH.EYE)
+        for p, q in zip(L[:-1], L[1:]):
+            t = np.clip(((X - p) @ (q - p)) / ((q - p) @ (q - p)), 0, 1); lace = np.maximum(lace, ss(0.40 - np.linalg.norm(X - p - t[..., None] * (q - p), axis=-1)))
+    hole, ring_ = ss(0.17 - eye_), ss(0.36 - eye_) * ss(eye_ - 0.17)
+    dash = lambda q, on: ss(0.045 - np.abs(on), 0.05) * ss(0.13 - np.abs((q / 0.42) % 1 - 0.5) * 0.42, 0.04)
+    st = np.maximum.reduce([dash(np.arctan2(dy, dx) * R0, R0 - rr - 0.28) * ball, dash(s, 3.9 + 0.012 * (s - 19) ** 2 - h - 0.24) * (1 - ball) * (1 - toe), dash(s - h, (lim(48.0, 26.3) - a) * da - 0.26) * (1 - thr), dash(v * 34, h - rim + 1.25) * (1 - thr)]) * (1 - back)
+    quiet = np.maximum.reduce([ball, toe, mud, stay, thr, collar])
+    gx, gy = s / 0.62, Y / 0.50; row = np.floor(gy); fx, fy = (gx + 0.5 * (row % 2)) % 1 - 0.5, gy % 1 - 0.5
+    k = np.clip(1 - np.abs(s - 26.4) / 4.2, 0, 1) * np.clip(1 - np.abs(a - 20) / 62, 0, 1); k2 = np.clip(1 - np.hypot((s - 14.6) / 4.6, (h - 7.0) / 2.9), 0, 1); size = 0.24 * np.sqrt(np.maximum(k, k2 * 0.8))
+    perf = ss(size - np.hypot(fx * 0.62, fy * 0.95), 0.05) * (size > 0.05) * (1 - quiet)
+    knit = np.sin(2 * np.pi * s / 0.17 + 1.6 * np.sin(2 * np.pi * Y / 0.34)) * (1 - quiet); ribs = np.sin(2 * np.pi * h / 0.42) * toe
+    # ---- lettering, sampled in centimetres
+    def word(t, size, x, y):
+        """mask of a word with capitals `size` cm high, centred at (0, 0) of the plane x (reading direction), y (up)"""
+        q = 60; f = anton(int(size * q / 0.73)); b = f.getbbox(t); im = Image.new('L', (b[2] - b[0] + 20, b[3] - b[1] + 20)); ImageDraw.Draw(im).text((10 - b[0], 10 - b[1]), t, font=f, fill=255)
+        m = np.asarray(im, float) / 255; return map_coordinates(m, [m.shape[0] / 2 - y * q, m.shape[1] / 2 + x * q], order=1, cval=0)
+    heel = word('E2A', 2.2, -w, h - 9.1) * (s < 4.2) * ss(3.0 - np.abs(w))
+    # ---- the free part of the picture: tongue, collar, pull tab
+    B = {k_: ((u > b[0] - 0.012) & (u < b[1] + 0.012) & (v > b[2] - 0.02) & (v < b[3] + 0.02), (u - b[0]) / (b[1] - b[0]), (v - b[2]) / (b[3] - b[2]) * 2 - 1) for k_, b in SH.BOX.items()}
+    mt, lt, qt = B['tongue']; lt = lt * (SH.TOP + 1.6) - 0.2; wt = qt * 1.95; label = ss(1.42 - np.abs(wt)) * ss(0.95 - np.abs(lt - 13.75)) * mt; tw = word('E2A', 1.12, wt, lt - 13.75) * mt
+    mesh = np.hypot((lt / 0.30 + 0.5 * (np.floor(wt / 0.26) % 2)) % 1 - 0.5, (wt / 0.26) % 1 - 0.5) < 0.24
+    mc, lc, qc = B['collar']; mb, lb, qb = B['tab']; free = mt | mc | mb
+    # ---- height in metres -> normals
+    hgt = 0.0009 * ball - 0.0009 * seam + 0.0009 * toe + 0.0005 * mud + 0.0010 * stay + 0.0007 * collar + 0.0004 * heel + 0.00022 * st - 0.0009 * perf - 0.0012 * hole + 0.0006 * ring_ + 0.00010 * knit + 0.00022 * ribs + 0.0014 * lace * thr - 0.0012 * thr
+    hgt = np.where(free, 0, hgt); hgt = np.where(mt, 0.0006 * label + 0.0003 * tw - 0.0004 * mesh * (1 - label), hgt); hgt = np.where(mc, 0.0002 * np.sin(qc * np.pi * 60), hgt); hgt = np.where(mb, 0.0003 * np.sin(qb * 30) + 0.0004 * (np.abs(qb) > 0.78), hgt)
+    mu = np.where(free, 0.42, np.clip(mu, 0.12, 0.9)); mv = np.where(free, 0.19, np.clip(mv, 0.10, 0.6))
+    save(enc(height_normal(gf(hgt, 0.8), mu, mv, W, H, 1.0)), 'shoe_normal.jpg', 82)
+    edge = 0
+    for m in (ball, toe, mud, stay, collar, thr):
+        g = np.hypot(*np.gradient(gf(m, 1.6))); edge = np.maximum(edge, g / max(np.percentile(g[g > 0], 99.5), 1e-6))
+    for kit, K in LK.KITS.items():
+        c = lambda n_: h2(K[n_]); base, acc, ink, over_ = c('shoe'), c('accent'), c('ink'), c('overlay'); q = np.ones(s.shape + (3,)) * base * (0.985 + 0.03 * knit)[..., None]
 
-        def lay(a_, col):
-            nonlocal base
-            base = base * (1 - a_[..., None]) + a_[..., None] * col
-        lay(side, c('shoe') * 0.95 + 0.0); lay(toe, c('shoe') * 0.97); lay(stay, c('accent') if k != 'lab' else c('accent')); lay(heel, c('accent')); lay(strp, c('accent')); lay(pull, c('mid'))
-        lay(lace, c('lining') * 0.9 + 0.02); lay(perf * 0.75, c('shoe') * 0.35)
-        base *= (1 - 0.34 * np.clip(edges, 0, 1))[..., None]
-        save(np.clip(base, 0, 1)[::S, ::S], f'shoe_{k}.jpg', 86)
+        def lay(m, col, k_=1.0):
+            nonlocal q
+            m = (m * k_)[..., None]; q = q * (1 - m) + m * np.asarray(col)
+        lay(perf, base * 0.42); lay(mud, over_); lay(toe, over_ * (0.98 + 0.02 * ribs[..., None])); lay(collar, over_); lay(ball, acc); lay(stay, over_); lay(seam, ink); lay(heel, ink)
+        lay(np.clip(edge, 0, 1) * (1 - ball * 0.4), q * 0.62, 0.8); lay(st, base * 0.72 + 0.10, 0.75); lay(thr, base * 0.88); lay(thr * ss(a - 21, 9), base * 0.30); lay(lace * thr, c('lace')); lay(lace * (1 - thr) * stay * ss(0.30 - np.abs(eye_), 0.2), c('lace')); lay(ring_, acc); lay(hole, ink * 0.5)
+        t_ = np.ones(s.shape + (3,)) * over_ * (1 - 0.30 * mesh)[..., None]; t_ = t_ * (1 - label[..., None]) + acc * label[..., None]; t_ = t_ * (1 - tw[..., None]) + ink * tw[..., None]; t_ = t_ * (1 - 0.55 * ss(3.0 - lt, 3.0))[..., None]
+        q = np.where(mt[..., None], t_, q); q = np.where(mc[..., None], over_, q); q = np.where(mb[..., None], np.where((np.abs(qb) > 0.74)[..., None], ink, acc), q)
+        save(np.clip(q, 0, 1), f'shoe_{kit}.jpg', 86)
 
 
 # ================================================================================================ small shared maps

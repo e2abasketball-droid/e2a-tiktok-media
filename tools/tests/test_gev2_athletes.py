@@ -39,7 +39,7 @@ def rig(prof):
 class Files(unittest.TestCase):
     def test_sizes_and_triangles(self):
         for prof in PROFILES:
-            for kind, mb, tris in (('', 1.75, 27500), ('_lod1', 0.60, 7500), ('_extras', 1.45, 18500)):
+            for kind, mb, tris in (('', 1.75, 28500), ('_lod1', 0.60, 7500), ('_extras', 1.45, 18500)):
                 size = os.path.getsize(os.path.join(OUTDIR, f'a4_{prof}{kind}.glb')) / 1e6
                 self.assertLess(size, mb, f'{prof}{kind}')
                 self.assertLess(sum(len(p['tris']) for p in glb(prof, kind)['prims']), tris, f'{prof}{kind}')
@@ -99,6 +99,28 @@ class Hands(unittest.TestCase):
                     mv = np.linalg.norm(b['morph'][f'{m}.{s}'][0], axis=1) > 5e-4
                     self.assertGreater(int(mv.sum()), 200)
                     self.assertLess(np.linalg.norm(P[mv] - w, axis=1).max(), 0.27, f'{prof} {m}.{s}')
+
+
+class Shoes(unittest.TestCase):
+    def test_nothing_on_the_side_that_could_be_a_brand_mark(self):
+        """between the heel and the toe cap the side of the shoe has no accent colour at all: no stripe, no tick, no letter can come back"""
+        from PIL import Image
+        for k in ('white', 'navy', 'black'):
+            a = np.asarray(Image.open(os.path.join(OUTDIR, 'tex', f'shoe_{k}.jpg')).convert('RGB'), float); H, W = a.shape[:2]; gold = (a[..., 0] - a[..., 2]) > 45
+            for v0, v1 in ((0.17, 0.33), (0.67, 0.83)):
+                side = gold[int(v0 * H):int(v1 * H), int(0.02 * W):int(0.60 * W)]
+                self.assertEqual(int(side.sum()), 0, f'{k}: accent colour on the side')
+            self.assertGreater(gold[int(0.3 * H):int(0.7 * H), int(0.8 * W):int(0.95 * W)].mean(), 0.6, f'{k}: the ball on the heel is missing')
+
+    def test_lettering_reads_on_both_shoes(self):
+        """the picture is not mirrored on the right shoe: the direction u x v, seen from outside, is the same on both"""
+        for prof in PROFILES:
+            for kind in ('', '_lod1'):
+                p = prim(glb(prof, kind), 'E2A_Shoes'); P, T, U = from3(p['pos']), p['tris'], p['uv']
+                n = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); a, b = U[T[:, 1]] - U[T[:, 0]], U[T[:, 2]] - U[T[:, 0]]; w = a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]
+                left = P[T].mean(1)[:, 0] > 0; ok = np.linalg.norm(n, axis=1) > 1e-7
+                for s in (left, ~left):
+                    self.assertGreater((w[s & ok] < 0).mean(), 0.97, f'{prof}{kind}')
 
 
 class Headband(unittest.TestCase):

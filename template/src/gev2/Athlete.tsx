@@ -209,11 +209,11 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
     sh.fragmentShader = f;
   });
 };
-const simple = (key: string, p: THREE.MeshPhysicalMaterialParameters, o: VertOpts & {src?: THREE.MeshPhysicalMaterial} = {}, frag?: string) => patch((() => { const m = new THREE.MeshPhysicalMaterial(p); if (o.src) own(m, o.src); return m; })(), `${key}|${o.bias ?? 0}|${o.strap ?? 0}|${o.cloth ? 1 : 0}|${o.panel ?? 0}`, (sh) => {
+const simple = (key: string, p: THREE.MeshPhysicalMaterialParameters, o: VertOpts & {src?: THREE.MeshPhysicalMaterial; /** own uniforms and their declarations */ uni?: Record<string, {value: unknown}>; decl?: string} = {}, frag?: string) => patch((() => { const m = new THREE.MeshPhysicalMaterial(p); if (o.src) own(m, o.src); return m; })(), `${key}|${o.bias ?? 0}|${o.strap ?? 0}|${o.cloth ? 1 : 0}|${o.panel ?? 0}`, (sh) => {
   vert(sh, o);
-  Object.assign(sh.uniforms, BODY);
+  Object.assign(sh.uniforms, BODY, o.uni);
   sh.fragmentShader = fill(sh.fragmentShader);
-  sh.fragmentShader = 'varying vec3 vBind;\nuniform float uFill; uniform vec3 uBounce;\n' + NOISE + (frag ? rep(sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>\n${frag}`) : sh.fragmentShader);
+  sh.fragmentShader = `varying vec3 vBind;\nuniform float uFill; uniform vec3 uBounce;\n${o.decl ?? ''}` + NOISE + (frag ? rep(sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>\n${frag}`) : sh.fragmentShader);
 });
 
 // ---------------------------------------------------------------- mesh helpers for the v32 garments
@@ -344,7 +344,7 @@ export class Athlete {
     const A4 = model.kind === 'a4', ch = look.character, finish = ch?.finish ?? DEFAULT_FINISH, F = FINISH[finish];
     if (A4) this.fixed = lookMorphs(ch);
     const lum = (h: string) => { const c = new THREE.Color(h); return 0.21 * c.r + 0.72 * c.g + 0.07 * c.b; };
-    const lightShoe = lum(kit.shoe) > 0.35;
+    const shoeC = new THREE.Color(kit.shoe), shoeTex = lum(kit.shoe) > 0.35 ? 'shoe_white' : shoeC.b - shoeC.r < 0.01 ? 'shoe_black' : 'shoe_navy';
     const bias = model.bias ? 1 : 0;
     for (const m of meshes) {
       m.castShadow = true;
@@ -371,8 +371,9 @@ export class Athlete {
           else if (n === 'E2A_trim_waist') r = simple('elasticA4', {color: kit.shorts, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, {src, cloth}, `
             { float a = atan(vBind.z, vBind.x) * 40.0, k = 1.0 - smoothstep(0.25, 0.7, fwidth(a)); diffuseColor.rgb *= 0.94 - 0.16 * k * smoothstep(0.22, 0.45, abs(fract(a) - 0.5)); }   // ribs of the elastic`);
           else if (n === 'E2A_sock' || n === 'E2A_accessory') r = fabricMaterial({color: n === 'E2A_sock' ? kit.sock : kit.trim, src});
-          else if (n === 'E2A_shoe') r = simple(`shoeA4${finish}`, {map: castTexture(lightShoe ? 'shoe_white' : 'shoe_navy') ?? old.map, roughness: F.shoe.rough, clearcoat: F.shoe.coat, clearcoatRoughness: 0.3}, {src});
-          else if (n === 'E2A_shoe_tongue') r = simple('shoeS', {color: kit.shoe, roughness: 0.75}, {src});
+          else if (n === 'E2A_shoe') r = simple(`shoeA4${finish}`, {map: castTexture(shoeTex) ?? old.map, roughness: F.shoe.rough, clearcoat: F.shoe.coat, clearcoatRoughness: 0.3}, {src, uni: {uAccent: {value: new THREE.Color(kit.shoeAccent)}}, decl: 'uniform vec3 uAccent;\n'}, `
+            { vec3 gold = vec3(0.5841, 0.3613, 0.0742); float a = saturate((diffuseColor.r - diffuseColor.b) / (gold.r - gold.b));                 // the painted accent is gold; it takes the accent of the kit
+              diffuseColor.rgb = max(diffuseColor.rgb + a * (uAccent - gold), 0.0); }`);
           else if (n === 'E2A_shoe_lace') r = simple('shoeS', {color: '#F4F3EE', roughness: 0.8}, {src});
           else if (n === 'E2A_shoe_lining') r = simple('shoeS', {color: '#1B1D22', roughness: 0.9}, {src});
           else if (n === 'E2A_sole_mid') r = simple('shoeS', {color: '#F6F5F1', roughness: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.35}, {src});
@@ -396,9 +397,9 @@ export class Athlete {
         else if (n.startsWith('E2A_sock')) r = fabricMaterial({color: kit.sock});
         else if (n.startsWith('E2A_shoe')) r = simple('shoe', {color: kit.shoe, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.25}, {}, `
           { vec3 acc = vec3(${new THREE.Color(kit.shoeAccent).toArray().map((x) => x.toFixed(4)).join(',')});
-            float swoosh = smoothstep(0.012, 0.009, abs(vBind.y - 0.062 - 0.22 * (vBind.z - 0.06))) * step(-0.03, vBind.z) * step(vBind.z, 0.15);
+            float band = smoothstep(0.012, 0.009, abs(vBind.y - 0.062 - 0.22 * (vBind.z - 0.06))) * step(-0.03, vBind.z) * step(vBind.z, 0.15);
             float heel = smoothstep(-0.052, -0.058, vBind.z);
-            diffuseColor.rgb = mix(diffuseColor.rgb, acc, max(swoosh, heel)); }`);
+            diffuseColor.rgb = mix(diffuseColor.rgb, acc, max(band, heel)); }`);
         else if (n.startsWith('E2A_sole')) r = simple('sole', {color: kit.sole, roughness: 0.6});
         else if (n.startsWith('E2A_hair') || n.startsWith('E2A_brow')) r = simple('hair', {color: hair, roughness: 0.72, sheen: 0.35, sheenRoughness: 0.4, sheenColor: new THREE.Color('#8A7A6A')}, {}, 'diffuseColor.rgb *= 0.55 + 0.9 * e2aN3(vBind * vec3(420.0, 260.0, 420.0));');
         else if (n.startsWith('E2A_eye')) { const e = old.clone(); (e as THREE.MeshStandardMaterial).roughness = 0.12; (e as THREE.MeshStandardMaterial).envMapIntensity = 1.2; r = patch(e, 'eye'); }
