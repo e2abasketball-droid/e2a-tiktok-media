@@ -1,6 +1,6 @@
 # Estado del Graphics Engine V2
 
-Fecha: 23 de diciembre de 2026, 05:30 UTC. Base: commit `5c0d912` más la rama `gev2/w3-bench`. Las marcas `OLA3` esperan los resultados de los equipos
+Fecha: 23 de diciembre de 2026, 05:55 UTC. Base: commit `5c0d912` más la rama `gev2/w3-bench`; lo que viene de otra rama de la ola 3 la nombra (`gev2/w3-...`) y vale cuando se fusione. Las marcas `OLA3` esperan los resultados de los equipos
 que todavía trabajan; las rellena quien dirige la noche.
 
 ## 1. En cinco frases
@@ -20,40 +20,42 @@ que todavía trabajan; las rellena quien dirige la noche.
 ## 3. Módulo por módulo
 | Módulo | Qué hay | Construido | Medido | Mirado | Lo más importante que falta | Guía |
 |---|---|---|---|---|---|---|
-| Núcleo de render | escena, sombras, reflejo, enfoque, color; vista previa, producción y cine | sí | 1,08 s por fotograma con la máquina tranquila, 2,38 ocupada; vista previa 0,37; parpadeo PASS en dos estilos con cámara quieta | sí | medir el parpadeo con la cámara en movimiento; tarjeta gráfica | `RENDER_CORE.md` |
-| Look | 11 estilos (3 definitivos), 14 luces, 10 maderas, 10 tratamientos de color | sí | los 3 definitivos en legibilidad; 5 de 14 luces | sí, las 14 luces y los 3 estilos (también para el kit) | números de 9 luces y 7 estilos, clips de parpadeo de los 3 estilos | `LOOK.md` |
-| Jugadores | 5 cuerpos, 12 personajes, 10 equipaciones, 3 acabados | sí | triángulos, coste, piel fuera de la tela (mediana 0,2 a 0,3 %), pares de camisetas | sí | zapatillas con tres rayas; solo hombres adultos; ropa sin simular | `ATHLETES_V2.md` |
-| Movimiento | captura de movimiento real adaptada a cada jugada, pies fijos, manos, defensa que puntea | sí | 10 jugadas y 21 más que no se usaron para construir | sí | sin mate; en 5 de 12 jugadas nuevas algo sale peor que antes | `MOTION_V2.md` |
-| Balón | bote, pase, tiro, aro y red con física; juez | sí | 1 error en las 10 jugadas de referencia | sí | mate, tapón y robo; pases a través de un cuerpo se avisan pero no se corrigen | `BALL_V2.md` |
+| Núcleo de render | escena, sombras, reflejo, enfoque, color; vista previa, producción y cine | sí | 1,08 s por fotograma con la máquina tranquila, 2,38 ocupada; vista previa 0,37; parpadeo PASS en los tres estilos definitivos con cámara quieta (`gev2/w3-fix`) | sí | medir el parpadeo con la cámara en movimiento; tarjeta gráfica | `RENDER_CORE.md` |
+| Look | 11 estilos (3 definitivos), 14 luces, 10 maderas, 10 tratamientos de color | sí | todos: estilos, luces, maderas y color (`gev2/w3-fix`) | sí, las 14 luces y los 3 estilos (también para el kit) | primeros planos de los materiales, nunca dibujados; `cinematic` y `goldenHour` no separan a la defensa del suelo | `LOOK.md` |
+| Jugadores | 5 cuerpos, 12 personajes, 10 equipaciones, 3 acabados | sí | triángulos, coste, piel fuera de la tela (mediana 0,2 a 0,3 %), pares de camisetas | sí | solo hombres adultos; ropa sin simular; dedos (D12). La zapatilla propia y la grada en grupos están en `gev2/w3-fix` | `ATHLETES_V2.md` |
+| Movimiento | captura de movimiento real adaptada a cada jugada, pies fijos, manos, defensa que puntea | sí | 10 jugadas y 21 más que no se usaron para construir | sí | mate solo a dos manos (`gev2/w3-bodies`); en 5 de 12 jugadas nuevas algo sale peor que antes; muñecas y cadera (D19) | `MOTION_V2.md` |
+| Balón | bote, pase, tiro, aro y red con física; juez | sí | 1 error en las 10 jugadas de referencia | sí | mate a una mano, tapón y robo; pases a través de un cuerpo se avisan; `gev2/w3-bodies` aparta al defensor | `BALL_V2.md` |
 | Táctica | escenarios cortos, defensa que reacciona, bloqueos legales, lista de hechos por jugada | sí | 82 de 82 comprobaciones, 0 hechos rechazados | solo desde arriba y en el motor | seis preguntas para el entrenador; reglamento FIBA sin contrastar en directo | `TACTICS_V2.md` |
-| Cámara | 12 encuadres que buscan solos el sitio, director automático, revisor | sí | balón y cuerpos en pantalla 100 % en el plano táctico | sí | la acción queda en la mitad de arriba con madera vacía debajo; pases de lado a lado, jugadores al 9 a 14 % de la altura | `CAMERA.md` |
-| Efectos | 24 efectos y un director que elige | sí | error de metros y segundos dibujados: 0,006 m y 0,005 s | sí | 3 efectos necesitan otra vuelta; coste por fotograma y prueba con espectadores sin medir | `VFX.md` |
+| Cámara | 12 encuadres que buscan solos el sitio, director automático, revisor | sí | balón y cuerpos en pantalla 100 % en el plano táctico | sí | un tercio de la imagen sigue siendo madera vacía bajo los pies (menos con `gev2/w3-sig`); pases de lado a lado, jugadores al 9 a 14 % de la altura | `CAMERA.md` |
+| Efectos | 24 efectos (26 con `gev2/w3-tac`) y un director que elige | sí | error de metros y segundos dibujados: 0,006 m y 0,005 s | sí | `spacingGrid` y la decisión de esquina a esquina (D10); coste por fotograma y prueba con espectadores sin medir | `VFX.md` |
 | Edición | montaje en un archivo de datos, 14 transiciones, letras dentro de la sala, exportador | sí | 0,8 s por fotograma de plano, 2,7 en transición (tamaño final con píxel a la mitad) | sí | ninguna pieza larga exportada a tamaño final | `EDIT.md` |
 | Cycles | fotografía de la misma escena (portadas, congelados) | sí | 118 a 120 s por imagen de 1080x1920; clip 44 s por fotograma a 720x1280 | sí | demasiado lento para clips sin tarjeta gráfica | `CYCLES.md` |
 | Control de calidad | seis jueces en un comando | sí | unos 3 s sin vídeo | sí | no juzga si algo parece natural; no aprueba nada | `CAMERA.md` |
-| Kit y guía | 3 estilos, 14 luces, 14 cámaras, 4 equipaciones (una de un club inventado), 7 formatos, un montaje completo | sí | 14 archivos y hojas probados | sí | probado con dos jugadas; falta que lo use quien no lo ha construido | `GUIA_DE_USO.md` |
+| Kit y guía | 3 estilos, 14 luces, 14 cámaras, 4 equipaciones (una de un club inventado), 7 formatos, un montaje completo | sí | receta sin hallazgos en los controles; solo un aviso de cuerpos (D06) | sí: hojas, las dos portadas y la receta entera en borrador (9 s) | probado con dos jugadas; falta que lo use quien no lo ha construido | `GUIA_DE_USO.md` |
 | Comparación con el motor antiguo | mismas jugadas, segundos y cámaras en los dos motores: ocho hojas y un vídeo antes / ahora | sí | sí; cuerpos, balón, encuadre y contraste repetidos por otra persona, iguales | <!-- OLA3: compare --> en marcha | que la mire alguien de fuera | `COMPARISON.md` |
 | Piezas de muestra | SIGNATURE, CINEMATIC, TACTICAL, SHOWCASE | en marcha | en marcha | en marcha | <!-- OLA3: sig, cine, tac, show --> | carpeta `tools/gev2/pieces/` |
 
-**Pruebas automáticas** (05:29 UTC): Python 284 pasan, 1 se salta (`python3 -m pytest tools/tests -q -k gev2`, 95 s con la máquina ocupada); JavaScript 49 pasan (cámara 17, edición 15,
+**Pruebas automáticas** de esta rama (05:29 UTC): Python 284 pasan, 1 se salta (`python3 -m pytest tools/tests -q -k gev2`, 95 s con la máquina ocupada); JavaScript 49 pasan (cámara 17, edición 15,
 efectos 11, jugadores 6; comandos en `GUIA_DE_USO.md` §5). `npx tsc --noEmit -p .` en `template/`: 0 errores. La colección completa del repositorio tiene un fallo **anterior** a este trabajo:
 `test_narrator.py::test_params_one_take_and_tags_only_on_change` (archivos sin tocar desde el 11 de diciembre).
+Con **las ocho ramas de la ola 3 unidas** en una copia de prueba (05:46 UTC): `tsc` 0 errores; Python 338 pasan, 6 se saltan, 3 fallan, las tres en `test_gev2_closeup.py`. Una leía cuerpos calculados con el
+código anterior y pasa al rehacerlos. Las otras dos fallan de verdad: en `gev2-lineup` y `gev2-lineup-wedge` la cadera de O2 recorre 18 cm y la prueba admite 12. <!-- OLA3: repetir en la rama unida definitiva; el equipo bodies puede haberlo corregido después -->
 
 ## 4. Defectos abiertos, con nombre
 Gravedad: **A** no se puede publicar así · **B** lo nota quien entiende · **C** se puede vivir con ello. La columna "quién" dice qué equipo de la ola 3 lo tenía asignado.
 
 | # | Dónde | Defecto | Grav. | Quién |
 |---|---|---|---|---|
-| D01 | todas las zapatillas | tres líneas paralelas en el lateral: parecen una marca real | A | fix <!-- OLA3: la rama `gev2/w3-fix` tiene ya una zapatilla propia y las hojas de la guía rehechas; confirmar que está fusionada --> |
+| D01 | todas las zapatillas | tres líneas paralelas en el lateral: parecen una marca real | A | arreglado en `gev2/w3-fix`: zapatilla propia y hojas de la guía rehechas <!-- OLA3: borrar la fila al fusionar --> |
 | D02 | `gev2-spain` 2,37 s | mano de X1 dentro del tronco de O1 | A | bodies: arreglado en `gev2/w3-bodies` (`d9df7ed`) <!-- OLA3: probado a las 05:32 unido a esta rama, sin FAIL en las cinco jugadas; borrar la fila al fusionar --> |
 | D03 | `gev2-spain` 5,98 s | mano de X3 dentro de O5 en la finalización | A | bodies: arreglado en `gev2/w3-bodies` (`d9df7ed`) <!-- OLA3: probado a las 05:32 unido a esta rama, sin FAIL en las cinco jugadas; borrar la fila al fusionar --> |
-| D04 | `gev2-spain` 1,95 s | dos zapatillas se tocan | C | bodies <!-- OLA3 --> |
+| D04 | `gev2-spain` 1,95 s | dos zapatillas se tocan | C | arreglado en `gev2/w3-bodies` (`608bd39`) <!-- OLA3: borrar la fila al fusionar --> |
 | D05 | `gev2-zone23` 5,38 s | mano de X3 dentro de O1 durante 0,28 s | A | bodies: arreglado en `gev2/w3-bodies` (`d9df7ed`) <!-- OLA3: probado a las 05:32 unido a esta rama, sin FAIL en las cinco jugadas; borrar la fila al fusionar --> |
 | D06 | defensor que choca con un bloqueo | al girar, su mano o su antebrazo cruza el tronco del bloqueador unos 0,1 s (hasta 17 cm). En el ejemplo del kit se evitó moviendo el sitio del bloqueo; queda un aviso: 10 cm, 0,05 s, a los 2,47 s | B | bodies: su rama ya aparta manos y pies, no los muslos <!-- OLA3: la primera versión del ejemplo pasa de 3 FAIL a 1 (muslo, 11 cm, 0,08 s); la del kit sigue sin FAIL --> |
-| D07 | plano táctico | jugadores en el 55 % superior, madera vacía abajo | B | sig <!-- OLA3 --> |
-| D08 | grada | filas de muñecos iguales en cuanto no están desenfocadas | B | fix <!-- OLA3 --> |
-| D09 | finalizaciones | la bandeja usa la mano del motor antiguo, no la mano lejos del defensor; no hay mate | B | bodies <!-- OLA3 --> |
-| D10 | `breakdownChain`, árbol de decisión de esquina a esquina, `spacingGrid` | palabras que chocan, opciones fuera de la pantalla, cuadrícula que no lee | B | tac <!-- OLA3 --> |
+| D07 | plano táctico | madera vacía bajo el último pie: 34 a 42 % de la imagen | B | sig: mejor, no resuelto, 29 a 36 % en `gev2/w3-sig`; el centro de la acción baja del 46 al 51 % <!-- OLA3: quitar las cifras viejas al fusionar --> |
+| D08 | grada | filas de muñecos iguales en cuanto no están desenfocadas | B | fix: en `gev2/w3-fix` van en grupos, con nueve posturas; muy de cerca siguen siendo muñecos <!-- OLA3: bajar a C al fusionar --> |
+| D09 | finalizaciones | la bandeja usa la mano del motor antiguo, no la mano lejos del defensor; no hay mate | B | bodies: en `gev2/w3-bodies`, mano de fuera según el lado del campo (no según el defensor) y mate a dos manos; a una mano sigue sin haber <!-- OLA3 --> |
+| D10 | `breakdownChain`, árbol de decisión de esquina a esquina, `spacingGrid` | palabras que chocan, opciones fuera de la pantalla, cuadrícula que no lee | B | tac: en `gev2/w3-tac` las palabras buscan sitio y la decisión lejana se cuenta viajando con el tiempo parado; `spacingGrid` sigue igual <!-- OLA3 --> |
 | D11 | `tri3-help`, `v4-horns-twist` | mano en la cabeza del que puntea; balón 10 cm dentro del propio muslo | B | nadie |
 | D12 | dedos | al botar, la mano parece una garra de cerca; uñas pintadas | C | nadie |
 | D13 | balón sobre madera | contraste flojo en gris (7,5 y 5,4) y para daltónicos en `signatureV2` y `cinematic3d` | C | nadie |
@@ -86,6 +88,6 @@ laboratorio no podían correr juntas; dos jugadas antiguas salían distintas al 
 | Archivos listos para usar | `docs/graphics-engine-v2/kit/` |
 | Cómo se hace un reel | `GUIA_DE_USO.md` |
 | De dónde venimos | `BENCHMARK_RESULTS.md` |
-| Qué se probó y qué falló | `EXPERIMENT_LOG.md` (218 pruebas) |
+| Qué se probó y qué falló | `EXPERIMENT_LOG.md` (236 pruebas) |
 | Qué toca ahora | `ACTIVE_TASK_QUEUE.md` y `NEXT_ACTIONS.md` |
 | Cuerpos calculados | **fuera del repositorio**, `$GEV2_ANIM/<jugada>.anim.json`; se rehacen con `tools/gev2/bodies.py` en unos 8 s por jugada; con el mismo código salen idénticas byte a byte (comprobado en las diez de referencia, 71 s) |

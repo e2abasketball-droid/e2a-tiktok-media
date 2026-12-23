@@ -69,7 +69,7 @@ Es un **borrador**: enseña qué planos funcionan. El montaje final lo decide un
 ### Paso 7. Efectos tácticos (0,4 s)
 ```bash
 $FX direct gev2-under fx.json --anims $GEV2_ANIM                   # propone una idea por momento; nunca más de dos gráficos a la vez
-$FX list                                                           # los 24 efectos
+$FX list                                                           # los 24 efectos (26 con la rama gev2/w3-tac)
 ```
 Ojo: este comando no lee `$GEV2_ANIM`. Sin `--anims` avisa "simple camera" y usa una cámara peor.
 
@@ -87,6 +87,8 @@ python3 ../tools/gev2/edit_frames.py edit.json hoja.jpg --every 15 --cols 7 --se
 (quién tiene que verse); y los textos. Los segundos salen de `<jugada>.intel.json`. Probado con `gev2-hammer`: plano 1 de 1,5 a 3,0 s (la ayuda sale), plano 2 de 3,4 a 4,5 (bloqueo en 3,95),
 plano 3 de 4,5 a 6,4 (triple). El primer intento cortaba con el pase en el aire y el control lo dijo; bastó cortar 0,1 s más tarde.
 
+**Si un subtítulo cae sobre las piernas**, se le pide a la cámara más sitio abajo: `"safe": {"b": 0.29}` dentro de `view` (así está el tercer plano del kit). En planos muy cercanos no: los jugadores salen pequeños y `$CAM check` avisa.
+
 Textos en inglés, cortos y de entrenador. Una sola idea a la vez. No cortar durante el contacto de un bloqueo ni con el balón en el aire: el control lo marca como FAIL.
 
 ### Paso 9. Borrador y control de calidad
@@ -95,7 +97,8 @@ node scripts/gev2-export.mjs edit.json borrador.mp4 --preset draft --serve $B
 python3 ../tools/gev2/flash.py borrador.mp4                                                      # destellos
 python3 ../tools/gev2/qc/run.py --spec edit.json --video borrador.mp4 --out qc                   # seis jueces: cuerpos, balón, táctica, cámara, gráficos, imagen
 ```
-Abre `qc/qc.jpg` y **mira el borrador entero en un móvil**. PASS significa "ningún juez encontró un fallo que conoce", no "aprobado".
+Abre `qc/qc.jpg` y **mira el borrador entero en un móvil**. Con la receta del kit todos los controles estaban en verde y al mirarla (9 s, a media medida) salieron tres cosas que ningún control dice: un subtítulo
+encima de las piernas del tirador (corregido con `safe`), el antetítulo rozando la cabeza del defensor del fondo y mucha madera vacía debajo en el plano táctico (D07). PASS significa "ningún juez encontró un fallo que conoce", no "aprobado".
 
 ### Paso 10. Exportar
 ```bash
@@ -114,7 +117,7 @@ La voz sigue el proceso de siempre (Nathaniel, una sola toma, controles de narra
 | explicar con gráficos | `tacticalPro` | sala tranquila sin público, arce mate | poco ambiente para el primer segundo |
 
 Los tres son la misma pista: se puede enseñar en uno y rematar en otro dentro del mismo vídeo. Se cambian en la receta con `"look"`.
-Para tocar solo una cosa: `"light"` (nombres de `kit/luces.json`; las que dicen `"medida": true` tienen números de lectura) o `overrides`. Otras ocho direcciones existen (`darkElite`, `nightGlass`,
+Para tocar solo una cosa: `"light"` (nombres de `kit/luces.json`; `medida` dice cuánto se separan del suelo atacante / defensor / balón, más es mejor, con 18 / 18 / 25 como mínimo) o `overrides`. Otras ocho direcciones existen (`darkElite`, `nightGlass`,
 `whiteLab`...) y están valoradas en `EXPERIMENT_LOG.md`, grupo ART. Hojas para comparar, una imagen real por nombre:
 ```bash
 python3 ../tools/gev2/kit.py sheet looks looks.jpg --serve $B --cols 3        # también: luces, camaras, equipaciones

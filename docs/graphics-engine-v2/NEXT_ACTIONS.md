@@ -31,7 +31,7 @@ Ninguna casilla está marcada: ese es el estado real.
 - [ ] Propietario: aspecto elegido y piloto aprobado, por escrito en la conversación.
 - [ ] Una exportación completa a 1080x1920 con su tiempo real y sin fallos de imagen.
 - [ ] Cero FAIL de cuerpos, balón y táctica en la pieza que se vaya a usar.
-- [ ] Ninguna zapatilla, camiseta ni valla que parezca de otra marca.
+- [ ] Ninguna zapatilla, camiseta ni valla que parezca de otra marca (la zapatilla propia está en `gev2/w3-fix`; falta mirar las piezas terminadas).
 - [ ] Cadena completa unida: voz de Nathaniel en una toma, subtítulos blancos sincronizados, sonido de la biblioteca de E2A, -14 LUFS, versión modificada de prueba, portada.
 - [ ] Licencias leídas por una persona (`LICENSES.md`): captura de movimiento de Carnegie Mellon (pide reconocimiento), cuerpos MakeHuman CC0.
 - [ ] Vuelta atrás probada: el mismo reel se puede sacar con el motor actual sin tocar nada.
