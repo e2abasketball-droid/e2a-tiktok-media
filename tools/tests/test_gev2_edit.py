@@ -63,6 +63,19 @@ class Audio(unittest.TestCase):
             self.assertLess(np.abs(pcm[:47000]).max(), 1e-4)      # silence before `at`
             self.assertGreater(np.abs(pcm[60000:96000]).max(), 0.05)
 
+    def test_repeated_bars_join_without_overlap(self):
+        """two parts of one file (`dur`) one after the other: the first stops where the second begins"""
+        sys.path.insert(0, str(R / 'tools/gev2'))
+        import audio_finish
+        with tempfile.TemporaryDirectory() as d:
+            src, out = f'{d}/two.wav', f'{d}/out.wav'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=f=300:d=4:r=48000', '-f', 'lavfi', '-i', 'sine=f=1200:d=4:r=48000', '-filter_complex', '[0][1]concat=n=2:v=0:a=1', src], check=True)
+            audio_finish.place({'duration': 4, 'tracks': [{'src': src, 'from': 5, 'at': 0, 'dur': 2, 'fadeIn': 0.006, 'fadeOut': 0.01}, {'src': src, 'from': 1, 'at': 2, 'fadeIn': 0.006, 'fadeOut': 0.1}]}, out)
+            pcm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', out, '-ac', '1', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
+            high = lambda a, b: (lambda q, f: q[np.abs(f - 1200) < 30].max() / q[np.abs(f - 300) < 30].max())(np.abs(np.fft.rfft(pcm[int(a * 48000):int(b * 48000)])), np.fft.rfftfreq(int(b * 48000) - int(a * 48000), 1 / 48000))
+            self.assertGreater(high(0.5, 1.9), 50)       # only the second half of the file
+            self.assertLess(high(2.1, 3.5), 0.02)        # only the first half
+
 
 @unittest.skipUnless((Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')) / 'gev2-spain.anim.json').exists() and (R / 'template/node_modules').exists(), 'needs the baked plays and node_modules')
 class Sheets(unittest.TestCase):

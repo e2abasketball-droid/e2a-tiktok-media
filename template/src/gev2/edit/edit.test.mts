@@ -55,6 +55,9 @@ test('World Type letters: under the floor before, standing, under the floor afte
   const a = {from: 0.5, to: 3}, n = 5;
   for (let i = 0; i < n; i++) { assert.equal(riseOf(0.4, i, n, a), 0); assert.ok(riseOf(1.9, i, n, a) > 0.995); assert.ok(riseOf(3.05, i, n, a) < 0.01, `${riseOf(3.05, i, n, a)}`); }
   assert.ok(riseOf(0.7, 0, n, a) > riseOf(0.7, 4, n, a));
+  // one letter per beat: exact, however long the word is, and all of them go out in the same frame
+  const b = {from: 0.5, to: 4, in: 0.02, out: 0.01, every: 0.476};
+  for (let i = 0; i < 3; i++) { assert.equal(riseOf(0.5 + i * 0.476 - 0.001, i, 3, b), 0); assert.equal(riseOf(0.5 + i * 0.476 + 0.03, i, 3, b), 1); assert.equal(riseOf(3.98, i, 3, b), 1); assert.ok(riseOf(4.001, i, 3, b) < 1e-6); }
 });
 test('sizes: nothing below 34 px, the reel frame keeps the margins of all three apps free', () => {
   for (const [k, v] of Object.entries(TYPE)) if (k !== 'track') assert.ok(v >= 34, k);

@@ -10,7 +10,7 @@ type E = {format?: string; fps?: number; shots: {duration?: number; fx?: Word[];
 export type Finding = {level: 'FAIL' | 'WARN'; t: number; rule: string; text: string};
 /** part of the frame a layer needs; two titles never share one */
 export const ZONE: Record<string, 'top' | 'middle' | 'bottom' | 'full' | 'free'> = {hook: 'top', chapter: 'top', number: 'top', score: 'top', possession: 'top', advantage: 'top', options: 'top', stats: 'top', replay: 'top', decision: 'top',
-  word: 'middle', player: 'bottom', lower: 'bottom', subtitles: 'bottom', logo: 'full', closing: 'full', goldReveal: 'full', callout: 'free', speed: 'free', distance: 'free', shotClock: 'free', mark: 'free', pulse: 'free', track: 'free'};
+  word: 'middle', player: 'bottom', lineup: 'bottom', lower: 'bottom', subtitles: 'bottom', logo: 'full', closing: 'full', goldReveal: 'full', callout: 'free', speed: 'free', distance: 'free', shotClock: 'free', mark: 'free', pulse: 'free', track: 'free'};
 /** layers that do not count as one of the two graphics the eye can follow */
 const QUIET = new Set(['subtitles', 'mark', 'pulse', 'goldReveal']);
 const words = (l: L): string => { const a = l.args ?? {}; return [a.kicker, ...(a.lines ?? []), a.n, a.title, a.text, a.sub, a.line, a.label, ...(a.rows ?? []).map((r: any) => r.label)].filter((x) => typeof x === 'string').join(' '); };

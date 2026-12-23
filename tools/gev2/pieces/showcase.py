@@ -39,14 +39,15 @@ F = Film(bpm=126, music=('music/cinematic/cine-10.mp3', FORM), tail=1.3)
 def opening():
     dark = {'key': 0.0, 'hall': 0.03}
     # until the lights: the two outlines; afterwards the camera goes with the ball handler, who uses the screen
-    a = Look(['O1:core', 'X1:core'], yaw=[(0, 58), (0.7, 42), (1, 32)], pitch=87, fov=38, tall=0.44, wide=0.72, at=(0.5, 0.66), calm=0.9, push=(1.12, 0.95), low=0.16)
-    b = Look(['O1:core', 'O5:core'], yaw=[(0, 58), (0.7, 42), (1, 32)], pitch=87, fov=38, tall=0.46, wide=0.78, at=(0.5, 0.60), calm=0.9, low=0.16)
-    follow = blend(a, b, 7.6, 10.4)
+    turn = [(0, 57), (0.727, 54), (1, 31)]
+    a = Look(['O1:core', 'X1:core'], yaw=turn, pitch=87, fov=38, tall=0.46, wide=0.74, at=(0.5, 0.66), calm=0.9, push=(1.2, 0.94), low=0.16)
+    b = Look(['O1:core', 'O5:core'], yaw=turn, pitch=87, fov=38, tall=0.52, wide=0.80, at=(0.5, 0.58), calm=0.9, low=0.16)
+    follow = blend(a, b, 7.8, 10.2)
     F.shot('dark', 0, 11, play='gev2-spain', time=[(0, 0.62), (7, 1.42), (8, 1.66), (11, 3.05)],
            cam=follow,
            style='signatureV2',
            house=[{'at': 0, 'rim': 0.55, **dark}, {'at': 1.5, 'rim': 1.0, **dark}, {'at': 7.86, 'rim': 1.0, **dark}, {'at': 8.0, 'rim': 1.0, 'key': 1.0, 'hall': 1.0}],
-           fx=[{'fx': 'worldType', 'beats': [0, 11], 'args': {'lines': ['E2A'], 'fit': 0.8, 'at': [0, -0.6], 'look': 'light', 'fromBeat': 1, 'everyBeat': 1, 'in': 0.12, 'gleamBeat': 7.6}}])
+           fx=[{'fx': 'worldType', 'beats': [0, 11], 'args': {'lines': ['E2A'], 'fit': 0.68, 'fitAt': 1.9, 'at': [0, -0.6], 'z': 2.1, 'look': 'light', 'fromBeat': 1, 'everyBeat': 1, 'toBeat': 8, 'in': 0.02, 'out': 0.01, 'gleam': 0}}])
     F.shot('lob', 11, 16, play='gev2-spain', cut='whip', time=[(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.04'), (16, 'finish.make+0.14')],
            cam=Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(124, 150), pitch=92, fov=46, tall=0.76, wide=0.74, at=(0.5, 0.51), calm=0.6), style='signatureV2')
 
@@ -77,12 +78,12 @@ def players():
         return o
     F.shot('five', 18, 28, play=row, time=[(18, 1.7), (28, 5.6)], cam=along, style='cinematic3d')
     F.shot('cloth', 28, 29, play=row, time=[(28, 2.0), (29, 2.3)], cam=Look(['O2:chest', 'O2:hips'], yaw=(26, 18), pitch=86, fov=26, tall=0.44, wide=0.95, at=(0.5, 0.52), calm=0.1), style='cinematic3d')
-    F.shot('hand', 29, 30, play=row, time=[(29, 2.0), (30, 2.3)], cam=Look(['ball'], yaw=(-72, -80), pitch=84, fov=28, tall=0.34, wide=0.6, at=(0.5, 0.52), calm=0.1), style='cinematic3d')
+    F.shot('hand', 29, 30, play=row, time=[(29, 2.0), (30, 2.3)], cam=Look(['ball'], yaw=(-70, -76), pitch=84, fov=28, tall=0.44, wide=0.66, at=(0.46, 0.50), calm=0.1), style='cinematic3d')
     F.shot('shoe', 30, 31, play=row, time=[(30, 2.0), (31, 2.3)], cam=Look(['O1:feet'], yaw=(-62, -70), pitch=83, fov=28, tall=0.3, wide=0.6, at=(0.5, 0.6), calm=0.1, low=0.08), style='cinematic3d')
     F.shot('face', 31, 32, play=row, time=[(31, 'look.O4+0.4'), (32, 'look.O4+0.7')], cam=Look(['O4:face'], yaw=(14, 8), pitch=88, fov=26, tall=0.42, wide=0.8, at=(0.5, 0.46), calm=0.1), style='cinematic3d')
     for i in range(5):
         pass
-    F.layer('lineup', 18, 28, items=[{'id': f'O{i + 1}', 'role': ROLE[f'O{i + 1}'], 'line': f"{HEIGHT[f'O{i + 1}']} m", 'at': round(F.s(2 * i), 4)} for i in range(5)])
+    F.layer('lineup', 18, 28, y=0.105, size=150, items=[{'id': f'O{i + 1}', 'role': ROLE[f'O{i + 1}'], 'line': f"{HEIGHT[f'O{i + 1}']} m", 'at': round(F.s(2 * i), 4)} for i in range(5)])
     void = S
     del void
 
@@ -99,15 +100,15 @@ def players_without_lineup():
 
 
 def movement():
-    F.shot('dribble', 32, 35, play='gev2-iso', time=[(32, 0.55), (35, 1.35)], cam=Look(['O2:core', 'O2:handR', [-3.4, 8.8, 0.1]], yaw=(98, 86), pitch=85, fov=30, tall=0.66, wide=0.8, at=(0.5, 0.53), calm=0.6), style='signatureV2')
-    F.shot('crossover', 35, 40, play='gev2-iso', time=[(35, 1.86), (36, 2.02), (39, 2.5), (40, 2.9)], cam=Look(['O2:core', 'X2:core', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.56, wide=0.88, at=(0.5, 0.55), calm=0.6), style='signatureV2')
-    F.shot('feet', 40, 42, play='gev2-hammer', time=[(40, 'jab.start+0.05'), (42, 'jab.end+0.05')], cam=Look(['O1:legs'], yaw=(16, 4), pitch=85, fov=28, tall=0.42, wide=0.8, at=(0.5, 0.60), calm=0.35, low=0.08), style='signatureV2')
+    F.shot('dribble', 32, 35, play='gev2-iso', time=[(32, 0.55), (35, 1.35)], cam=Look(['O2:handR', 'O2:knL', 'O2:knR', 'O2:toeL', 'O2:toeR'], yaw=(98, 86), pitch=84, fov=30, tall=0.60, wide=0.84, at=(0.5, 0.55), calm=0.6), style='signatureV2')
+    F.shot('crossover', 35, 40, play='gev2-iso', time=[(35, 1.86), (36, 2.02), (39, 2.5), (40, 2.9)], cam=Look(['O2:core', 'X2:core', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.90, at=(0.5, 0.55), calm=0.6), style='signatureV2')
+    F.shot('feet', 40, 42, play='gev2-hammer', time=[(40, 'jab.start+0.05'), (42, 'jab.end+0.05')], cam=Look(['O1:toeR', 'O1:heelR', 'O1:anR'], yaw=(52, 40), pitch=84, fov=28, tall=0.9, wide=0.40, at=(0.52, 0.64), calm=0.35, low=0.08), style='signatureV2')
     F.shot('pullup', 42, 46, play='gev2-iso', time=[(42, 3.35), (44.6, 'shot.release-0.06'), (46, 'shot.release+0.22')], cam=Look(['O2:core', 'X2:core', 'ball'], yaw=(84, 62), pitch=88, fov=36, tall=0.64, wide=0.82, at=(0.5, 0.54), calm=0.6), style='signatureV2')
-    F.shot('net', 46, 48, play='gev2-iso', cut='ballMatch', time=[(46, 'shot.make-0.12'), (48, 'shot.make+0.34')], cam=Look(['rim', [0, 1.575, 2.5]], yaw=(20, 12), pitch=103, fov=34, tall=0.30, wide=0.5, at=(0.5, 0.46)), style='signatureV2')
+    F.shot('net', 46, 48, play='gev2-iso', cut='ballMatch', time=[(46, 'shot.make-0.12'), (48, 'shot.make+0.34')], cam=Look(['rim', [0, 1.575, 2.5]], yaw=(20, 12), pitch=103, fov=34, tall=0.40, wide=0.62, at=(0.5, 0.48)), style='signatureV2')
 
 
 def screens():
-    F.shot('hammer', 48, 54, play='gev2-hammer', time=[(48, 'drive.start+0.15'), (54, 'skip.release-0.08')], cam=Look(['O1:core', 'O4:core', 'X2:core', 'O2:core', 'ball'], yaw=(84, 117), pitch=(75, 76), fov=42, tall=0.66, wide=0.88, at=(0.5, 0.54), calm=1.0), style='signatureV2',
+    F.shot('hammer', 48, 54, play='gev2-hammer', time=[(48, 'drive.start+0.15'), (54, 'skip.release-0.08')], cam=Look(['O1:core', 'O4:core', 'X2:core', 'O2:core', 'ball'], yaw=(64, 72), pitch=(70, 67), fov=42, tall=0.68, wide=0.90, at=(0.5, 0.54), calm=1.0), style='signatureV2',
            effects=[{'effect': 'helpCommit', 'event': 'help_commit-5', 'beats': [2.0, 5.0]}])
     F.shot('contact', 54, 58, play='gev2-hammer', time=[(54, 'skip.release-0.05'), (56, 'contact.ham'), (58, 'contact.ham+0.18')], cam=Look(['O4:core', 'X2:core', 'O2:core'], yaw=(92, 82), pitch=85, fov=34, tall=0.56, wide=0.88, at=(0.5, 0.55)), style='signatureV2',
            effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [1.6, 3.9]}])
@@ -149,12 +150,15 @@ def before_now():
 
 
 def ending():
-    F.shot('end', 108, 112, still='navy', cut='navyCurtain')
-    F.layer('closing', 108.2, None, line='Graphics Engine V2')
+    """the ten players in the lit hall; on the last stroke the lights go out and the name stays"""
+    wedge, lit, dark = 'gev2-lineup-wedge', {'key': 1.0, 'hall': 1.0, 'rim': 1.0}, {'key': 0.0, 'hall': 0.03, 'rim': 1.0}
+    F.shot('end', 108, 112, play=wedge, time=[(108, 3.4), (112, 5.4)], cam=Look(['O1:core', 'O2:core', 'X1:core'], yaw=(5, -3), pitch=88, fov=44, tall=0.44, wide=0.80, at=(0.5, 0.72), push=(0.98, 1.10), low=0.16), style='signatureV2',
+           house=[{'at': 0, **lit}, {'at': 3.88, **lit}, {'at': 4.0, **dark}])
+    F.layer('closing', 109, None, line='Graphics Engine V2', ground=False, w=0.5, y=0.25, pace=1.25)
 
 
 def words():
-    C = [(16.3, 18.0, '01', 'Players'), (32.2, 35, '02', 'Movement'), (48.2, 51, '03', 'Screens'), (64.2, 67, '04', 'Space'), (80.2, 84, '05', 'One play, eight worlds')]
+    C = [(16.3, 18.0, '01', 'Players'), (32.2, 35, '02', 'Movement'), (48.2, 51, '03', 'Screens'), (64.2, 67, '04', 'Space'), (80.2, 84, '05', 'One play, eight worlds'), (96.1, 98.4, '06', 'Before'), (98.9, 101.8, '06', 'Now'), (102.1, 104.4, '06', 'Before'), (104.9, 107.8, '06', 'Now')]
     for a, b, n, t in C:
         F.layer('chapter', a, b, n=n, title=t)
 

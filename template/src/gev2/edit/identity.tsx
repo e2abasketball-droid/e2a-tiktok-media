@@ -38,19 +38,22 @@ const Logo: React.FC<LayerProps> = ({a, c}) => {
   return <div style={{position: 'absolute', inset: 0, opacity: c.k}}>{a.ground ? <NavyGround u={c.u} W={c.W} H={c.H} k={go(c.since, 0, 1.4, 'io')} /> : <div style={{position: 'absolute', inset: 0, background: `radial-gradient(74% 46% at 50% ${(a.y ?? 0.42) * 100}%, rgba(5,13,31,.88), rgba(5,13,31,.62) 55%, rgba(5,13,31,.18))`, opacity: go(c.since, 0, 0.5)}} />}
     <LogoReveal s={c.since} w={w} style={{position: 'absolute', left: (c.W - w) / 2, top: (a.y ?? 0.42) * c.H - h / 2}} /></div>;
 };
-/** CLOSING {line?, sub?, motto?} : last card. Navy, logo, gold thread, MORE THAN A GAME */
+/** CLOSING {line?, sub?, motto?, ground?, w?, y?, pace?} : last card. Navy, logo, gold thread, MORE THAN A GAME. ground: false = over the running picture (a dark hall),
+ *  w = width of the logo (share of the frame), y = its middle, pace = seconds are divided by it */
 const Closing: React.FC<LayerProps> = ({a, c}) => {
-  const w = 0.60 * Math.min(c.W, c.H * 0.92), h = w / LOGO_ASPECT, wide = c.W > c.H, cy = c.H * (wide ? 0.36 : 0.40), motto = String(a.motto ?? 'MORE THAN A GAME'), S = 40 * c.u, y = cy + h / 2 + (wide ? 34 : 70) * c.u, open = go(c.since, 0, a.cover ?? 0.34, 'io');
+  const over = a.ground === false, w = (a.w ?? 0.60) * Math.min(c.W, c.H * 0.92), h = w / LOGO_ASPECT, wide = c.W > c.H, cy = c.H * (a.y ?? (wide ? 0.36 : 0.40)), motto = String(a.motto ?? 'MORE THAN A GAME'), S = 40 * c.u, y = cy + h / 2 + (wide ? 34 : over ? 40 : 70) * c.u;
+  const s = c.since * (a.pace ?? 1), open = go(s, 0, a.cover ?? 0.34, 'io');
   return (
     <div style={{position: 'absolute', inset: 0, opacity: c.left < 0.02 ? 0 : 1}}>
-      <div style={{position: 'absolute', inset: 0, clipPath: `inset(${(1 - open) * 100}% 0 0 0)`}}><NavyGround u={c.u} W={c.W} H={c.H} k={go(c.since, 0.2, 1.4, 'io')} /></div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: (1 - open) * c.H, height: LINE.bold * c.u, background: INK.goldLight, opacity: 1 - go(c.since, (a.cover ?? 0.34) - 0.06, 0.12)}} />
-      <LogoReveal s={c.since - 0.22} w={w} style={{position: 'absolute', left: (c.W - w) / 2, top: cy - h / 2, opacity: c.since < 0.22 ? 0 : 1}} />
+      {over ? <div style={{position: 'absolute', inset: 0, opacity: go(s, 0, 0.5), background: `radial-gradient(82% 40% at 50% ${((cy + 0.06 * c.H) / c.H) * 100}%, rgba(3,8,20,.80), rgba(3,8,20,.55) 52%, rgba(3,8,20,0))`}} /> : <>
+        <div style={{position: 'absolute', inset: 0, clipPath: `inset(${(1 - open) * 100}% 0 0 0)`}}><NavyGround u={c.u} W={c.W} H={c.H} k={go(s, 0.2, 1.4, 'io')} /></div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: (1 - open) * c.H, height: LINE.bold * c.u, background: INK.goldLight, opacity: 1 - go(s, (a.cover ?? 0.34) - 0.06, 0.12)}} /></>}
+      <LogoReveal s={s - 0.22} w={w} style={{position: 'absolute', left: (c.W - w) / 2, top: cy - h / 2, opacity: s < 0.22 ? 0 : 1}} />
       <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <Thread k={go(c.since, 0.9, 0.6, 'io')} from="center" w={300 * c.u} h={LINE.hair * c.u} />
-        <Rise k={go(c.since, 1.05, DUR.in)} size={S} font={BODY} weight={700} track={0.24} style={{marginTop: 30 * c.u}}><span style={{marginRight: '-.24em'}}>{motto.toUpperCase()}</span></Rise>
-        {a.line ? <Rise k={go(c.since, 1.2, DUR.in)} size={TYPE.callout * c.u} color={INK.goldLight} style={{marginTop: 44 * c.u}}>{String(a.line).toUpperCase()}</Rise> : null}
-        {a.sub ? <Rise k={go(c.since, 1.3, DUR.in)} size={TYPE.label * c.u} font={BODY} weight={600} track={0} style={{marginTop: 14 * c.u}}>{a.sub}</Rise> : null}
+        <Thread k={go(s, 0.9, 0.6, 'io')} from="center" w={300 * c.u} h={LINE.hair * c.u} />
+        <Rise k={go(s, 1.05, DUR.in)} size={S} font={BODY} weight={700} track={0.24} style={{marginTop: 30 * c.u}}><span style={{marginRight: '-.24em'}}>{motto.toUpperCase()}</span></Rise>
+        {a.line ? <Rise k={go(s, 1.2, DUR.in)} size={TYPE.callout * (over ? 1.25 : 1) * c.u} color={INK.goldLight} style={{marginTop: (over ? 26 : 44) * c.u}}>{String(a.line).toUpperCase()}</Rise> : null}
+        {a.sub ? <Rise k={go(s, 1.3, DUR.in)} size={TYPE.label * c.u} font={BODY} weight={600} track={0} style={{marginTop: 14 * c.u}}>{a.sub}</Rise> : null}
       </div>
     </div>
   );

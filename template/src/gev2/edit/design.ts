@@ -51,5 +51,6 @@ export {clamp};
 export const riseOf = (clip: number, i: number, n: number, a: {from?: number; to?: number; in?: number; out?: number; stagger?: number; every?: number}) => {
   const from = a.from ?? 0, st = a.every ?? Math.min(a.stagger ?? 0.055, 0.5 / Math.max(1, n)),   // every: exact seconds between two letters (one per beat)
     u = go(clip, from + i * st, a.in ?? 0.7, 'out');
-  return a.to === undefined ? u : u * (1 - go(clip, a.to - (a.out ?? 0.4) - st * n * 0.4 + i * st * 0.4, a.out ?? 0.4, 'in'));
+  const so = a.every === undefined ? st * 0.4 : 0;               // letters that came one by one with `every` go out together
+  return a.to === undefined ? u : u * (1 - go(clip, a.to - (a.out ?? 0.4) - so * n + i * so, a.out ?? 0.4, 'in'));
 };
