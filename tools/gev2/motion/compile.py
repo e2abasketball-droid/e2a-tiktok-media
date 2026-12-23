@@ -30,6 +30,7 @@ from query import build_queries, changes  # noqa: E402
 from track import load_play  # noqa: E402
 
 FPS = 60
+CHASE = os.environ.get('GEV2_CHASE', '0') == '1'      # V3 option, off by default (not shown to be better): a beaten defender loads and leans into his sprint (guard.chase_start)
 PLANT = os.environ.get('GEV2_PLANT', '1') != '0'      # V3 default; GEV2_PLANT=0 = the legs of V2.1
 
 
@@ -164,6 +165,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
             at_ball = np.maximum(at_ball, BH.bump(n, t0 * FPS - 34, t0 * FPS + 14, 18, 22))
         qc, hips, waits = GD.wait_body(rig, qc, hips, q, np.maximum(np.maximum(sm(scr0), at_ball), hands_off))
         qc, hips = GD.lean_into(rig, qc, hips, q, np.maximum(hands_off, at_ball))
+        if CHASE:
+            qc, hips = GD.chase_start(rig, qc, hips, q, np.maximum(hands_off, at_ball))
         gate = np.ones(n)
         for kind, t0, _, _ in q.events:
             gate = gate * smooth01((np.abs(np.arange(n) - t0 * FPS) - 6) / 30)
