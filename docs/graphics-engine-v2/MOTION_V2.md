@@ -279,12 +279,28 @@ The arms are solved without the garments, so a relaxed hand or a forearm lay ins
 `clearance.py in.anim.json out.anim.json [--report r.json]` is the last stage on a finished file; `apply(anim) -> anim` does the same in Python, `clearance.py --check x.anim.json ...`
 only measures. It poses the real garments of the A4 athletes (skinning, correctives and sway like the engine) and asks for 14 mm of air between them and 96 points of skin per arm. The whole
 arm turns about the shoulder, never the wrist alone, at most 24 degrees; the turn is spread over 9 frames on each side and smoothed, zero where nothing is wrong.
-Hands on the ball, the hands of the line-up that lie on the own body and any turn that would touch another player are left alone. Frames that are not touched stay the same bit for bit.
+Hands on the ball and the hands of the line-up that lie on the own body are left alone; a turn that would touch another player is shortened or dropped. The crossed arms of a screener
+(wrists less than 10 to 18 cm apart, without the ball) stay crossed: both go together, 8 degrees at most, and the fists may press the cloth by 12 mm. Without this rule one arm of
+the screener came out straight along the back of the defender, which reads as an illegal screen. Frames that are not touched stay the same bit for bit.
 
-@@TABLE@@
+| Play | Player frames with skin of a hand or forearm more than 5 mm inside the clothes, before / after | more than 20 mm | Deepest, mm | Largest turn | Largest added speed |
+|---|---|---|---|---|---|
+| gev2-spain | 30.38 / 3.37 % | 23.98 / 2.92 % | 109 / 69 (O5 2.77 s) | 23.7° | 127 °/s |
+| gev2-spain-dunk | 30.25 / 3.26 % | 23.75 / 2.83 % | 110 / 65 (O5 2.77 s) | 23.7° | 127 °/s |
+| gev2-hammer | 30.31 / 2.83 % | 24.58 / 1.46 % | 78 / 67 (O4 3.82 s) | 19.8° | 117 °/s |
+| gev2-under | 32.19 / 2.55 % | 27.12 / 2.47 % | 93 / 69 (O5 2.75 s) | 23.9° | 120 °/s |
+| gev2-zone23 | 31.27 / 0.0 % | 25.64 / 0.0 % | 84 / 2 | 19.2° | 90 °/s |
+| gev2-iso | 28.38 / 0.0 % | 19.1 / 0.0 % | 82 / 0 | 18.5° | 81 °/s |
+| gev2-rotation | 30.91 / 0.02 % | 23.41 / 0.0 % | 86 / 16 (X1 3.90 s) | 23.6° | 109 °/s |
+| gev2-lineup | 4.99 / 0.0 % | 3.36 / 0.0 % | 41 / 0 | 4.0° | 6 °/s |
+| gev2-lineup-wedge | 4.99 / 0.0 % | 3.36 / 0.0 % | 41 / 0 | 4.0° | 6 °/s |
+| gev2-lineup-five | 0.0 / 0.0 % | 0.0 / 0.0 % | 0 / 0 | 0.0° | 0 °/s |
+
+Measured on the bodies of wave 4 (contacts of the screens included) with all vertices of hands and forearms.
 
 Slides, foot drift, pelvis, joint limits, frozen frames, ball errors, contests and bodies through each other are the same before and after (`slide.py`, `validate.py`, `behaviour.py`).
-What is left: arms that hold the ball against the belly (O5 in `gev2-spain`, 6.10 s), left by rule. About 28 s per play.
+What is left is the fists of the screeners while they touch the other man (`gev2-spain` O5 2.1 to 2.9 s, O2 2.9 to 3.3 s; `gev2-hammer` O4 3.8 to 4.2 s): there is no room to bring them out.
+About 35 s per play.
 
 ## 7. Known defects of M2
 - One kind of dunk only: two hands, one-foot take-off, from in front of the ring. A `dunk` without `"hands": 2` is still solved as a layup. The finishing hand is the outside

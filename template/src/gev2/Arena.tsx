@@ -139,7 +139,7 @@ const cubeTexture = () => canvasTexture(1024, 604, (g) => {
 });
 
 // ---------------------------------------------------------------- seated person (one merged geometry per LOD and pose)
-/** p = colour slot, arm = -1 / 1 for the forearm and hand of each side (they clap and wave), 10 + depth of its centre for the head
+/** p = colour slot, arm = -1 / 1 for the hand of each side (they clap and wave; the forearm goes from 0 to that), 10 + depth of its centre for the head
  *  (it turns), 0 for the rest */
 const part = (g: THREE.BufferGeometry, p: number, arm = 0) => {
   const q = g.index ? g.toNonIndexed() : g, n = q.attributes.position.count;
@@ -160,6 +160,12 @@ const limb = (a: number[], b: number[], r0: number, r1: number, seg: number, ope
 const hand = (E: number[], H: number[]) => {
   const d = new THREE.Vector3(H[0] - E[0], H[1] - E[1], H[2] - E[2]).normalize(), g = new THREE.SphereGeometry(0.043, 7, 5).scale(0.95, 1.65, 0.62);
   return g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d)).translate(H[0] + d.x * 0.035, H[1] + d.y * 0.035, H[2] + d.z * 0.035);
+};
+/** the forearm swings about its elbow: `arm` grows from 0 at the elbow to 1 at the wrist, so it never comes off the upper arm */
+const swing = (g: THREE.BufferGeometry, E: number[], H: number[]) => {
+  const p = g.attributes.position, a = g.attributes.arm as THREE.BufferAttribute, d = [H[0] - E[0], H[1] - E[1], H[2] - E[2]], n = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+  for (let i = 0; i < p.count; i++) a.setX(i, a.getX(i) * Math.min(1, Math.max(0, ((p.getX(i) - E[0]) * d[0] + (p.getY(i) - E[1]) * d[1] + (p.getZ(i) - E[2]) * d[2]) / n)));
+  return g;
 };
 /** a capsule has round shoulders: broader at the top, narrower at the waist (h = half height of the straight part and cap) */
 const shoulders = (g: THREE.BufferGeometry, h: number) => {
@@ -217,7 +223,7 @@ const personGeometry = (pose: number, lod: number) => {
     const arm = pose === 3 || pose === 2 || (pose === 4 && k > 0) ? k : 0;
     if (lod) L.push(part(limb(S, E, 0.055, 0.045, s), 1));
     else { const M = S.map((v, i) => v + 0.6 * (E[i] - v)); L.push(part(limb(S, M, 0.057, 0.055, s), 1), part(limb(M, E, 0.043, 0.041, s, true), 0.25)); }      // a short sleeve ends above the elbow
-    L.push(part(limb(E, H, lod ? 0.04 : 0.043, 0.032, s, !lod), 0.25, arm));
+    L.push(swing(part(limb(E, H, lod ? 0.04 : 0.043, 0.032, s, !lod), 0.25, arm), E, H));
     if (!lod) L.push(part(hand(E, H), 0, arm));
   }
   const g = mergeGeometries(L, false)!;
@@ -237,7 +243,7 @@ const standingGeometry = (arms = 0, lod = 0) => {
     L.push(part(limb([0.09 * k, 0.98, 0], [0.11 * k, 0.52, 0.02], 0.09, 0.066, s), 2), part(limb([0.11 * k, 0.53, 0.02], [0.12 * k, 0.09, -0.01], 0.062, 0.045, s), 2));
     if (!lod) { const f = new THREE.BoxGeometry(0.09, 0.07, 0.26); f.translate(0.12 * k, 0.045, 0.05); L.push(part(f, 4)); }
     const [E, H] = arms === 1 ? [[0.25 * k, 1.2, 0.14], [0.04 * k, 1.36, 0.33]] : arms === 2 ? [[0.3 * k, 1.66, 0.06], [0.22 * k, 1.95, 0.1]] : [[0.25 * k, 1.15, 0.08], [-0.05 * k, 1.2 + 0.03 * k, 0.19]];
-    L.push(part(limb([0.168 * k, 1.43, 0], E, 0.058, 0.046, s), 1), part(limb(E, H, 0.042, 0.034, s), arms ? 0.25 : 1, arms ? k : 0));
+    L.push(part(limb([0.168 * k, 1.43, 0], E, 0.058, 0.046, s), 1), swing(part(limb(E, H, 0.042, 0.034, s), arms ? 0.25 : 1, arms ? k : 0), E, H));
   }
   return mergeGeometries(L, false)!;
 };
