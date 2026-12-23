@@ -12,7 +12,7 @@ import {routeOf} from '../tactical/play.ts';
 import type {Anim} from './anim';
 import {ballAt, hipsAt} from './anim';
 import {clamp01, smooth} from './shader';
-import {groundAt} from './vfx/geom';
+import {groundAt, markOf} from './vfx/geom';
 
 export type V2 = [number, number];
 export const C = {gold: '#F2C14E', goldDeep: '#C9A24D', ice: '#BFE0FF', white: '#FFFFFF', navy: '#0B1C3D', red: '#FF3B3B'};
@@ -276,5 +276,5 @@ export const makeCtx = ({ink = 0, ...o}: {t: number; clip: number; play?: Play; 
   foot: (id, dt = 0) => groundAt(o.anim, id, o.t + dt),
   player: (id, dt = 0) => { const h = hipsAt(o.anim, id, o.t + dt); return [h[0], h[1]]; },
   ball: () => ballAt(o.anim, o.t),
-  mark: (m) => { if (typeof m === 'number') return m; const v = (o.play as any)?.marks?.[m]; if (v === undefined) throw new Error(`gev2: mark "${m}" not in the play`); return v; },
+  mark: (m) => markOf((o.play as any)?.marks, m),
 });

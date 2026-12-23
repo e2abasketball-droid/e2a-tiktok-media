@@ -130,3 +130,10 @@ export const pairs = (att: {id: string; p: V2}[], def: {id: string; p: V2}[]) =>
   for (const q of pool) if (!out[q.d] && !used.has(q.o)) { out[q.d] = q.o; used.add(q.o); }
   return {of: out, free: att.filter((o) => !used.has(o.id)).map((o) => o.id)};
 };
+/** play second of a number, a mark ("roll.start") or a mark with an offset ("roll.start+0.2") */
+export const markOf = (marks: Record<string, number> | undefined, m: number | string): number => {
+  if (typeof m === 'number') return m;
+  const q = /^(.+?)\s*([+-]\s*\d*\.?\d+)?$/.exec(m), v = marks?.[m] ?? marks?.[q?.[1] ?? ''];
+  if (v === undefined) throw new Error(`gev2: mark "${m}" not in the play`);
+  return marks?.[m] !== undefined ? v : v + (q![2] ? Number(q![2].replace(/\s/g, '')) : 0);
+};

@@ -10,7 +10,7 @@ import type {Anim} from '../anim';
 import type {Intel} from '../intel';
 import {effect, EFFECTS, effectFor, optionName, optionsOf, own, rotationLinks} from './catalogue.ts';
 import {choose, countAt, direct, keysOf, LESSONS, lessonOf} from './director.ts';
-import {arm, contest, cut, groundAt, hull, lengthOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
+import {arm, contest, cut, groundAt, hull, lengthOf, markOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
 import type {V2} from './geom.ts';
 import {placeLabel, SAFE} from './place.ts';
 import {clipAt, freezeMap, playAt} from './time.ts';
@@ -163,6 +163,8 @@ test('measures: reach, time, free man, lines', () => {
   assert.ok(Math.abs(toLine([1, 1], [0, 0], [2, 0]).d - 1) < 1e-9);
   assert.equal(hull([[0, 0], [2, 0], [2, 2], [0, 2], [1, 1]]).length, 4);
   assert.ok(Math.abs(lengthOf(cut([[0, 0], [4, 0], [4, 4]], 1, 6)) - 5) < 1e-9);
+  assert.deepEqual([markOf({'roll.start': 2, 'X-OUT': 3}, 'roll.start+0.25'), markOf({'X-OUT': 3}, 'X-OUT'), markOf({'X-OUT': 3}, 'X-OUT-1'), markOf(undefined, 4)], [2.25, 3, 2, 4]);
+  assert.throws(() => markOf({}, 'nothing'), /not in the play/);
   const {intel} = load('gev2-rotation'), L = rotationLinks(intel);
   assert.ok(L.length >= 2 && L.every((l, i) => !i || l.from >= L[i - 1].from), 'in the order they leave');
 });

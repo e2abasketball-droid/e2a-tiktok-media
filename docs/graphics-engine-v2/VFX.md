@@ -61,7 +61,7 @@ own: `floorWord` and `glow`. States of `playerRing`: handler, attacker, defender
 defensive error, never chosen by the director). The painters of wave 1 (`ring pulse route pass corridor zone screen label`, fx `ballTrail beacon`) still work.
 
 **`clip` or `t0 / t1`.** `clip: [a, b]` = seconds of the clip: use it for everything that is shown while time stands still. `t0 / t1` = seconds of the play (or a
-mark, `"screen.set+0.2"`): the graphic moves with the play, slow motion included.
+mark, `"roll.start+0.2"`): the graphic moves with the play, slow motion included.
 
 ## 3. How it is drawn
 - One brush (`beam`): dark bed, soft halo, thin core, hot centre. `WEIGHT` (1.3) is the one knob for all lines: at 1.0 the thinnest did not survive 360 px.

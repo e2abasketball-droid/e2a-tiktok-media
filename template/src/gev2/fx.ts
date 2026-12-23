@@ -8,7 +8,7 @@ import type {Anim} from './anim';
 import {ballAt, flightAt, hipsAt, P3} from './anim';
 import type {Palette, V2} from './floorLayer';
 import {clamp01} from './shader';
-import {groundAt} from './vfx/geom';
+import {groundAt, markOf} from './vfx/geom';
 
 export type FxItem = {fx: string; args?: any; /** name of the idea it belongs to (director) */ beat?: string; t0?: number | string; t1?: number | string; in?: number; out?: number; /** life in CLIP seconds instead of play seconds */ clip?: [number, number]};
 export type FxCtx = {t: number; clip: number; k: number; since: number; cam: THREE.PerspectiveCamera; pal: Palette; anim: Anim;
@@ -32,12 +32,7 @@ export class FxLayer {
       return {it, fx};
     });
   }
-  private mark = (m: number | string) => {
-    if (typeof m === 'number') return m;
-    const v = (this.play as any)?.marks?.[m];
-    if (v === undefined) throw new Error(`gev2: mark "${m}" not in the play`);
-    return v as number;
-  };
+  private mark = (m: number | string) => markOf((this.play as any)?.marks, m);
   update(t: number, clip: number, cam: THREE.PerspectiveCamera) {
     const cl = (x: number) => Math.max(0, Math.min(this.anim.duration, x));
     for (const {it, fx} of this.items) {
