@@ -156,6 +156,8 @@ Known weaknesses:
 - The matrix is one frame of one play from two cameras: enough to compare presets with each other, no promise for every play. Run `legibility.py frame` on
   the key frame of a new reel.
 - Ball against wood for red-green colour-blind viewers and in greyscale stays the weakest number of `signatureV2` and `cinematic3d` (section 8).
+- `cinematic3d` is no teaching look: the cobalt defence keeps dE 29 on average, but the weakest 10 % of its outline fall to 7 on the dark floor. Explain the play in
+  `tacticalPro`.
 - Shirt numbers do not identify players in the tactical camera on a phone: of five visible numbers one is taller than 9 px at 360 px width (at court
   level all five). Explanations need labels from the graphics layer.
 - The lettering in the paint and on the apron reads from behind half court; from behind the baseline it stands on its head, as on a real court.
