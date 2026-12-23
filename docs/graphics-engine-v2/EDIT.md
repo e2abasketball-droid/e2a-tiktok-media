@@ -93,6 +93,7 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `hook` | `{"kicker": "Euro actions", "lines": ["Spain", "pick & roll"], "accent": 1}` | the promise, first two seconds (when no World Type says it) |
 | `chapter` | `{"n": "02", "title": "The back screen", "sub": "The big is never alone"}` | where we are in the lesson |
 | `word` | `{"text": "Late", "sub": "The tag starts from the corner", "y": 0.62}` | one word at the moment it is true |
+| `shade` | `{"k": 0.85, "size": 0.34}` | navy from the top edge, behind a `word` that stands in front of lettered boards |
 | `number` | `{"value": 2.7, "decimals": 1, "unit": "M", "label": "from the help to his man"}` | one measured figure, counted once |
 | `subtitles` | `{"cues": [{"t0": 0.4, "t1": 1.6, "text": "The help is late,\nso the lob is open."}]}` | the voice. White only, no plate, one or two lines (`produccion/E2A_SUBTITLE_STANDARD.md`) |
 | `callout` | `{"on": "O5", "text": "Free", "sub": "2.7 m from his defender"}` | names what happens to this player, with a line to him. Place found automatically where it hides least; `dx`, `dy` (shares of the frame) fix it |

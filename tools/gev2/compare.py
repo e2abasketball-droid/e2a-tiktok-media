@@ -407,14 +407,20 @@ def board(title, rows, out, note='', width=2000, gap=10):
             lay.append((x, y, label, im.resize((w, round(k)), Image.LANCZOS)))
             x += w + gap
         y += round(k) + L + gap
-    S = Image.new('RGB', (width, y + (60 if note else 6)), NAVY)
+    lines, f32 = [], font(32, 'Regular')
+    for w in note.split():
+        if lines and f32.getlength(f'{lines[-1]} {w}') < width - 4 * gap:
+            lines[-1] += f' {w}'
+        else:
+            lines.append(w)
+    S = Image.new('RGB', (width, y + (44 * len(lines) + 16 if note else 6)), NAVY)
     D = ImageDraw.Draw(S)
     D.text((gap + 6, 24), title, font=big, fill='#FFFFFF')
     for x, y0, label, im in lay:
         D.text((x + 6, y0 + 8), label, font=small, fill=INK)
         S.paste(im, (x, y0 + L))
-    if note:
-        D.text((gap + 6, y + 8), note, font=font(32, 'Regular'), fill='#AEB8CC')
+    for i, l in enumerate(lines):
+        D.text((gap + 6, y + 8 + 44 * i), l, font=f32, fill='#AEB8CC')
     pathlib.Path(out).parent.mkdir(parents=True, exist_ok=True)
     S.save(out, quality=92)
     print(out, S.size)

@@ -46,7 +46,7 @@ The graphics layer lies above all of it; the contrast of motto and stain stays u
 
 ## 4. The house (`house: true` in an arena)
 Two tunnels beside the basket, photographers and TV cameras on the baseline, table side (x > 0) with benches, staff, coaches and a scorer's table
-with a light front, banners under the roof behind both baskets, a cube over the centre circle (not drawn when the camera is under or beside
+with a light front, banners under the roof behind both baskets, a cube over the centre circle (not drawn when the camera is under, beside or high behind
 it), roof steel that catches the lamps. Fans behind the basket wear navy, gold and white: an ordered background instead of confetti. Idle
 motion of all people is a pure function of the clip time (sway, nod, claps, waves); after a made basket they get up for about three seconds.
 Everything is E2A lettering or the logo: no sponsor, club or league marks.

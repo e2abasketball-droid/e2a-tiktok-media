@@ -759,7 +759,7 @@ export class Arena {
     const a = c.make === undefined ? -1 : c.t - c.make;
     const e = Math.max(0, Math.min(1, (a - 0.12) / 0.4)) * Math.max(0, Math.min(1, (4 - a) / 1.5));
     this.cheer.value = e * e * (3 - 2 * e);
-    if (this.cube) this.cube.visible = Math.hypot(c.cam.x, c.cam.z + 14) > 7.5 || c.cam.y < 4;
+    if (this.cube) this.cube.visible = (Math.hypot(c.cam.x, c.cam.z + 14) > 7.5 || c.cam.y < 4) && !(c.cam.y > 8 && c.cam.z < -14);   // nor from high behind it: it would hide the play
     this.boardGlow?.color.set('#F2C14E').multiplyScalar(a >= 0 && a < 1.6 ? 7 * (1 - a / 1.6) : 0.02);
   }
 }
