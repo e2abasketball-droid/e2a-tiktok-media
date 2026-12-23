@@ -42,6 +42,8 @@ type Mask = {n: number; px: Uint8ClampedArray; tex: THREE.DataTexture | null};
 let mask: Mask | null = null;
 /** the same map from numbers (tests without a browser) */
 export const setHairMap = (n: number, px: Uint8ClampedArray) => { mask = {n, px, tex: null}; };
+/** without the map there are no shells: cast.ts then keeps the volumes of the GLB, nobody is bald by accident */
+export const hairReady = () => mask !== null;
 export const loadHairMap = async () => {
   if (mask) return;
   const im = new Image();

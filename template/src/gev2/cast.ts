@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {staticFile} from 'remotion';
 import type {AthleteModel} from './Athlete';
 import type {IrisName} from './face';
-import {CUTS, loadHairMap} from './hair';
+import {CUTS, hairReady, loadHairMap} from './hair';
 import type {BeardName, CutLook, CutName} from './hair';
 
 export type CastName = 'a4' | 'v32';
@@ -44,7 +44,7 @@ export const ownFace = (glb: string) => OWN[profileOf(glb)].face;
 /** haircut, beard and eyes of a character: his own words, else those of his skin in the CAST */
 const base = (c: Character) => (CAST as Record<string, Character>)[c.skin];
 export const cutOf = (c?: Character): CutLook | null | undefined => {
-  if (!c || c.cut === false) return undefined;
+  if (!c || c.cut === false || !hairReady()) return undefined;
   const n = c.cut ?? (typeof c.hair === 'string' ? c.hair : base(c)?.cut);
   return typeof n === 'object' ? n : n ? CUTS[n] : undefined;
 };

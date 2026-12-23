@@ -57,7 +57,7 @@ export const eyeMaterial = (U: EyeU) => {
       vec3 eyeC = mix(iris, white, smoothstep(0.93 - ar, 1.05 + ar, r));
       eyeC *= mix(0.22, 1.0, smoothstep(-0.2, 3.0, under)) * mix(0.62, 1.0, smoothstep(0.0, 1.3, e.y - low)) * (1.0 - 0.45 * smoothstep(5.5, 12.0, abs(xo)));              // shade of the lids and of the corners: a ball in a socket, no sticker
       float lid = smoothstep(-0.5 * aa - 0.05, 0.5 * aa + 0.05, -under);
-      float lash = smoothstep(1.0, 0.15, under) * (0.30 + 0.70 * smoothstep(0.35, 0.75, e2aN2(vec2(e.x * 3.6, 2.0)))) * 0.85 + exp(-under * under * 9.0);                   // root line of the lashes and the lashes themselves
+      float lash = smoothstep(1.0, 0.15, under) * smoothstep(-0.55, -0.10, under) * (0.30 + 0.70 * smoothstep(0.35, 0.75, e2aN2(vec2(e.x * 3.6, 2.0)))) * 0.85 + exp(-under * under * 9.0);                   // root line of the lashes and the lashes themselves
       vec3 skinL = textureLod(uSkinMap, vec2(${LID_UV}), 3.0).rgb * mix(0.62, 0.95, smoothstep(0.0, 2.5, -under));
       diffuseColor.rgb = mix(mix(eyeC, skinL, lid), vec3(0.010, 0.007, 0.006), clamp(lash, 0.0, 0.92));
       float wet = (1.0 - lid) * (1.0 - clamp(lash, 0.0, 1.0)), dome = wet * (1.0 - smoothstep(0.95, 1.18, r));`);
