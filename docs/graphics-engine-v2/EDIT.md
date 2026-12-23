@@ -181,7 +181,7 @@ first list that has missing pictures (most important first), with `until` = mill
 
 **Passes for another editor.** `python3 tools/gev2/passes.py edit.json out_dir` writes the same edit three more times, with the same shots, cameras and seconds: `team` (attack in the red channel, defence in green, ball in blue),
 `id` (one flat colour per player, `PLAYER_ID` in `post.ts`, ball white) and `depth` (white at the lens, black at 40 m). Export them like a film; frame n of a pass is frame n of the film. The bundle must be newer than 23 Dec, 09:36 UTC.
-A pass costs less than the film: one drawing of the scene, no shadows, mirror, ambient occlusion or lens blur.
+A pass costs less than the film: one drawing of the scene, no shadows, mirror, ambient occlusion or lens blur. Measured on 30 frames of Tactical Pro V002 at 1080 x 1920: film 1.00 s a frame, `team` 0.21, `id` 0.30, `depth` 0.17.
 Good for a word behind a player, another grade for one team or blur by distance in a program that cannot run this engine. What we decided not to separate, and why:
 - *Tactical graphics*: they are painted in the hall. The wood darkens under them, players cover them and the floor mirrors them; as a layer of their own they would lose all three.
 - *Shadows and light* (emission): the finished picture is not a sum of layers here (lens blur, bloom and tone curve come last), so adding a shadow layer back does not give the same image. To change the light, change `light` in the edit.

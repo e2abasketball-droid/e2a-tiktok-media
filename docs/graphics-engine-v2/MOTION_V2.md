@@ -28,7 +28,7 @@ sequence of REAL movement for every player and adapts it to the authored tactics
 
 ## 2. Commands
 ```
-python3 tools/gev2/bodies.py <play ids> | --all [--out DIR] [--jobs 3]   # everything: bake, bodies, ball, hands, judges (about 40 s for the ten plays)
+python3 tools/gev2/bodies.py <play ids> | --all [--out DIR] [--jobs 3]   # everything: bake, bodies, ball, hands, judges (about 39 s per play)
 python3 tools/gev2/motion/behaviour.py x.anim.json [--play P.json] [--json out.json]     # basketball judge
 python3 tools/gev2/motion/meshstrip.py before.anim.json after.anim.json --who O2,X2 --times 4.05,4.25,4.40 --labels BEFORE,AFTER --out s.jpg
                                                                       # the real athlete mesh WITHOUT a browser or the render lock, 0.2 s per cell
@@ -311,6 +311,7 @@ arm turns about the shoulder, never the wrist alone, at most 24 degrees; the tur
 Hands on the ball and the hands of the line-up that lie on the own body are left alone; a turn that would touch another player is shortened or dropped. The crossed arms of a screener
 (wrists less than 10 to 18 cm apart, without the ball) stay crossed: both go together, 8 degrees at most, and the fists may press the cloth by 12 mm. Without this rule one arm of
 the screener came out straight along the back of the defender, which reads as an illegal screen. Frames that are not touched stay the same bit for bit.
+It is the slowest stage of the chain: about half of the 39 s that a play of 7.4 s takes, because every hand is compared with the posed garments in every frame.
 
 | Play | Player frames with skin of a hand or forearm more than 5 mm inside the clothes, before / after | more than 20 mm | Deepest, mm | Largest turn | Largest added speed |
 |---|---|---|---|---|---|

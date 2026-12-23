@@ -42,12 +42,12 @@ python3 ../tools/gev2/tactics/intel.py gev2-under          # escribe <id>.intel.
 ```
 Los gráficos leen este archivo: así ningún rótulo dice algo que no pasa en la jugada.
 
-### Paso 4. Calcular los cuerpos y el balón (8 a 10 s)
+### Paso 4. Calcular los cuerpos y el balón (unos 39 s)
 ```bash
 mkdir -p $GEV2_ANIM && python3 ../tools/gev2/bodies.py gev2-under --out $GEV2_ANIM
 ```
 Al final escribe un resumen. Tiene que decir `final ball errors 0` y `0 frames of overlapping bodies`. El control de calidad del paso 9 mira además manos y pies y dice quién, dónde y cuándo.
-Si dos cuerpos se atraviesan, cambia en el escenario el camino (`via`), el sitio (`spot`) o el segundo del bloqueador y repite los pasos 1 a 4 (10 s). En el ejemplo hicieron falta 19 variantes:
+Si dos cuerpos se atraviesan, cambia en el escenario el camino (`via`), el sitio (`spot`) o el segundo del bloqueador y repite los pasos 1 a 4 (unos 39 s). En el ejemplo hicieron falta 19 variantes:
 el camino de llegada quitó un fallo y mover el bloqueo 9 cm quitó los otros dos.
 
 ### Paso 5. Empaquetar (3 a 20 s, cada vez que cambian el código o los cuerpos)
@@ -166,7 +166,7 @@ Un gesto claro, un balón visible, una frase de dos a cuatro palabras. El títul
 |---|---|---|
 | Jugadas y su inteligencia | `template/tactical/plays/gev2-*.json`, `*.intel.json` | `TACTICS_V2.md` |
 | Escenarios | `tools/gev2/tactics/scenarios/`, `docs/graphics-engine-v2/kit/escenario.json` | `TACTICS_V2.md` |
-| Cuerpos y balón calculados | `$GEV2_ANIM` (no están en el repositorio: se recalculan en 10 s) | `MOTION_V2.md`, `BALL_V2.md` |
+| Cuerpos y balón calculados | `$GEV2_ANIM` (no están en el repositorio: se recalculan en unos 39 s por jugada) | `MOTION_V2.md`, `BALL_V2.md` |
 | Jugadores, ropa, pista, salas, luces, estilos | `template/src/gev2/` | `ATHLETES_V2.md`, `LOOK.md`, `RENDER_CORE.md` |
 | Cámaras | `template/src/gev2/cam/` | `CAMERA.md` |
 | Efectos tácticos | `template/src/gev2/vfx/` | `VFX.md` |

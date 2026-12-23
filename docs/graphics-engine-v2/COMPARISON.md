@@ -37,20 +37,20 @@ Limits, so that nobody reads more into the numbers than they say:
 |---|---|---|---|---|
 | **Bodies** | | | | |
 | planted foot, largest drift | 25.8 cm | 1.5 cm | new | `N bodies` (`motion/slide.py`) |
-| slides over 2 cm / over 4 cm (785 and 833 stances) | 46 / 21 | 0 / 0 | new | same |
+| slides over 2 cm / over 4 cm (785 and 827 stances) | 46 / 21 | 0 / 0 | new | same |
 | speed of the planted foot, largest mean of a play | 6.1 cm/s | 1.5 cm/s | new | same |
 | feet inside each other, frames of all players | 2269 | 30 | new | same |
 | shins crossing, frames | 447 | 9 | new | same |
 | joints past their limit, frames | 37 | 0 | new | same |
-| jumps of the whole body / of single bones | 0 / 148 | 0 / 11 | new | same |
+| jumps of the whole body / of single bones | 0 / 148 | 0 / 14 | new | same |
 | players completely still, player-seconds | 42.7 | 0.0 | new | same |
 | two players moving as copies, largest share of time | 53 % | 13 % | new | same |
 | bodies through each other, frames | 52 | 0 | new | `N bodies` (`motion/behaviour.py`) |
-| contest: hand of the defender over his shoulder | 14 to 24 cm **below** | 49 to 54 cm above | new | same |
+| contest: hand of the defender over his shoulder | 14 to 24 cm **below** | 47 to 54 cm above | new | same |
 | pairs in step, largest share | 87 % | 76 % | new, a little | `N bodies` (`motion/slide.py`) |
-| largest acceleration of the pelvis | 52.8 m/s2 | 52.5 m/s2 | **same** | same |
+| largest acceleration of the pelvis | 52.8 m/s2 | 65.0 m/s2 (one jolt of X5 at 7.5 s of `gev2-rotation`, in no film; 52.5 without it) | **old** | same |
 | palm to ball while a player holds it, 90th percentile | 19.4 cm | 22.8 cm | **old** | same |
-| largest jerk of a wrist (thousand m/s3) | 148 | 235 | **old** | same |
+| largest jerk of a wrist (thousand m/s3) | 148 | 232 | **old** | same |
 | **Ball** | | | | |
 | errors / warnings (gravity, bounce, hands, travel, rim) | 62 / 29 | 0 / 6 | new | `N bodies` (`ball/validate.py`) |
 | **Framing**, 15 shots, the same players who matter. Old automatic framing with its two rules: last zone reel (Zone Overload V002, one still frame, rim included) / nearest rule (The Point Guard V3, goes along) | | | | |
@@ -70,7 +70,7 @@ Limits, so that nobody reads more into the numbers than they say:
 | **Cost** | | | | |
 | rendering, the same 14 moving pictures 1080x1920, one job directly after the other (load 3 to 4) | 1.13 s/frame, 20 s with the start | 1.25 s/frame, 25 s with the start | **old**, a little | `N cost` |
 | rendering, 31 still pictures of the sheets out of five plays, start included | 52 s | 82 s | **old** | `compare.py old-cells` / `new-cells` with an empty `cells/` folder |
-| work before the first picture, one play | none | 10 s for bodies and ball, 3 to 8 s for the bundle | **old** | `time python3 tools/gev2/bodies.py gev2-spain --out DIR --jobs 1`, `scripts/gev2-bundle.sh` |
+| work before the first picture, one play | none | 39 s for bodies and ball, 3 to 8 s for the bundle | **old** | `time python3 tools/gev2/bodies.py gev2-spain --out DIR --jobs 1`, `scripts/gev2-bundle.sh` |
 | files in `public` | 22 MB | 32 MB, and 2.0 to 2.4 MB per play | **old** | `du -sh template/public/players3d template/public/gev2` |
 | lines of code: engine / tools of the engine | 17 740 / not counted | 7 910 / 26 900 | - | `wc -l` over `src/t3d`; `src/gev2`, `tools/gev2` |
 
@@ -82,9 +82,9 @@ Limits, so that nobody reads more into the numbers than they say:
 - **On a phone only `tacticalPro` passes everything** (sheet 11, the tactical picture at 360 px; our own limits: 18 for shirts, 25 for the ball): attack 43, defence 44, ball 32; in grey the teams still pass (28 and 26), the ball does not (20).
   `signatureV2` keeps the teams apart (37 and 48) but the ball stays at 20 (old engine 15): mark it when it matters. In `cinematic3d` the navy defence disappears on the navy lane (15): hooks and
   finishes only. At 40 % brightness no look reaches 25 for the ball.
-- **Hands are busier** (jerk 148 to 235) and **not nearer to the ball** (90th percentile 19 to 23 cm). Shots and layups are still the whole-body motion of V3.3
+- **Hands are busier** (jerk 148 to 232) and **not nearer to the ball** (90th percentile 19 to 23 cm). Shots and layups are still the whole-body motion of V3.3
   (MOTION_V2.md, section 4), only hands, ball and landing are new.
-- **The largest jolt of the pelvis is the same** (52.8 and 52.5 m/s2), and two players still move in step for 76 % of the time (87 % before).
+- **The largest jolt of the pelvis is not smaller** (52.8 and 52.5 m/s2, and one of 65.0 in `gev2-rotation` that no film shows), and two players still move in step for 76 % of the time (87 % before).
 - **Faces.** The old face has no eyes; the new one is a person, but in a close-up still a person from a game: painted stubble, dark eyes with little life.
 - **Spectators near the sideline.** When the camera looks at a corner from the side the first rows are sharp and look like shop dummies (sheet players, face; sheet
   movement, catch). LOOK.md says no sharp close-ups of the crowd; a corner catch asks for a camera that has the floor or distant stands behind the player.

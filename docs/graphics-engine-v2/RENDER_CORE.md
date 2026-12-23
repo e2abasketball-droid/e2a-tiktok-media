@@ -120,7 +120,7 @@ registerPainter('myCut', (g, c, a) => {            // g: 2D canvas in COURT METR
 | `PRODUCTION`, V3.x meshes | 0.77 s/frame without lens blur, 1.1-1.45 with it; 150-frame moving clip: 1.74 s/frame everything included (load 5-7) |
 | `PRODUCTION`, A4 athletes | 180-frame moving clip (tactical view to layup), everything included: 1.08 s/frame with the machine almost free (load 3), 2.38 at load 9-12 |
 | `DEVELOPMENT`, A4 athletes (light meshes) | 0.37 s/frame, 0.65 with start and first frame (30 frames, load 3) |
-| `CINEMATIC_GL` | 7.2-7.8 s/frame (V3.x meshes); one A4 still 27-77 s including loading and compilation (load 9-12) |
+| `CINEMATIC_GL` | 7.2-7.8 s/frame (V3.x meshes), 15.1 (A4 athletes, 4 moving frames, load 3); one A4 still 27-77 s including loading and compilation (load 9-12) |
 
 One A4 frame splits roughly into shadows and mirror 350-450 ms, beauty pass 400-500, ambient occlusion 140, lens and finishing 300. The machine was
 shared, so read these as upper bounds, not as a benchmark.
