@@ -39,6 +39,23 @@ class Missing(Exception):
     pass
 
 
+def load(path):
+    """a scenario file; {"base": "base/x.json"} = one play with several reads: the branch adds its actions, checks and settings to the common part; an action with the id of a common one changes
+    only what it names (the screener of one read stays longer)"""
+    spec = json.load(open(path))
+    if 'base' not in spec:
+        return spec
+    base = load(os.path.join(os.path.dirname(os.path.abspath(path)), spec.pop('base')))
+    for k, v in spec.items():
+        old = base.get(k)
+        if k == 'actions' and isinstance(old, list):
+            mine = {a.get('id'): a for a in v}
+            old = [{**a, **mine.pop(a.get('id'), {})} for a in old]
+            v = [a for a in v if a.get('id') in mine]
+        base[k] = old + v if isinstance(old, list) and isinstance(v, list) else {**old, **v} if isinstance(old, dict) and isinstance(v, dict) else v
+    return base
+
+
 def ev(x, marks, guess=None):
     """number or expression on marks: "help+0.25", "max(pnr.set+0.2, 1.4)" """
     if isinstance(x, (int, float)):
@@ -83,7 +100,7 @@ class Mover:
 def offence(spec, marks, spots, notes):
     """the attackers' tracks, ball events and screens for the current marks (defensive marks come from the last simulation)"""
     M = {o: Mover(o, v['at']) for o, v in spec['offence'].items()}
-    mk = {k: v for k, v in marks.items() if k.split('.')[0] in ('beat', 'help', 'tag', 'contact', 'pass') or re.match(r'X\d', k)}
+    mk = {k: v for k, v in marks.items() if k.split('.')[0] in ('beat', 'help', 'tag', 'contact', 'pass', 'free', 'out') or re.match(r'X\d', k)}
     screens, passes, finish, ballmoves, hands = [], [], None, [], []
     acts = spec['actions']
     for i, a in enumerate(acts):
@@ -265,7 +282,7 @@ def ball_events(spec, passes, finish, ballmoves, dur, cross=()):
 
 def simulate(spec, verbose=False, iters=10):
     """offence <-> defence fixed point"""
-    marks, spots, notes = {}, {}, []
+    marks, spots, notes = dict(spec.get('guess', {})), {}, []         # first guess of the moments the defence decides
     players = [{'id': o, 'team': 'O', 'role': v.get('role', 'Attacker')} for o, v in spec['offence'].items()] + \
               [{'id': x, 'team': 'X', 'role': v.get('role', 'Defender'), 'guards': v['guards']} for x, v in spec['defence'].items()]
     dur, info = float(spec['duration']), []
@@ -465,6 +482,8 @@ def build(spec, verbose=False):
         play['shotClock'] = spec['shotClock']
     if spec.get('coverage', {}).get('scheme') == 'zone23':
         play['zone'] = {'type': '2-3', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low left', 'X4': 'low right', 'X5': 'middle'}}
+    if spec.get('coverage', {}).get('scheme') == 'zone212':
+        play['zone'] = {'type': '2-1-2', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low right', 'X4': 'low left', 'X5': 'middle'}}
     return play, R
 
 
@@ -586,7 +605,7 @@ def main():
     files = a.spec or [os.path.join(SCEN, f) for f in sorted(os.listdir(SCEN)) if f.endswith('.json')]
     bad = 0
     for f in files:
-        spec = json.load(open(f if os.path.exists(f) else os.path.join(SCEN, f + '.json')))
+        spec = load(f if os.path.exists(f) else os.path.join(SCEN, f + '.json'))
         play, R = build(spec, a.v)
         rep = validate(play, spec)
         rep['iterations'] = R['iterations']

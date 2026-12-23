@@ -328,11 +328,12 @@ const disc = (g: G, c: FloorCtx, o: V2, r: number, color: string, on: number) =>
   beam(g, arc(o[0], o[1], R), {color, w: 0.03, a: 0.9, glow: 0.4}, c.ink);
   g.restore();
 };
-/** {id, by?, ring?: true = his ring as well}: how much floor he has: nobody of the defence (or not the named defender) is inside the disc; live */
+/** {id | at: [x, y], by?, max?, ring?: true = his ring as well}: how much floor he has: nobody of the defence (or not the named defender) is inside the disc; live. `at` = the floor of a place, for
+ *  instance the one a defender has just left (no man, no ring); max = metres a disc never grows beyond */
 registerPainter('room', (g, c, a) => {
-  const o = c.foot(a.id), L = a.by ? dist(c.foot(a.by), o) : Math.min(...others(c, 'X').map((q) => dist(q.p, o)));
-  disc(g, c, o, L - 0.5, col(c, a, 'attack'), c.since / (a.draw ?? 0.6));
-  if (a.ring) mark(g, c, a.id, 'open', easeOut(c.since / D));
+  const o: V2 = a.at ?? c.foot(a.id), L = a.by ? dist(c.foot(a.by), o) : Math.min(...others(c, 'X').map((q) => dist(q.p, o)));
+  disc(g, c, o, Math.min(L - 0.5, a.max ?? 99), col(c, a, 'attack'), c.since / (a.draw ?? 0.6));
+  if (a.ring && !a.at) mark(g, c, a.id, 'open', easeOut(c.since / D));
 });
 /** {d, o, from?, n?, size?, tail?: metres, number?, room?, side?: 1 | -1 = the figure rather right or left of the rule as the camera sees it, open?: false = no ring at the receiver, 'still' = it is
  *  there already, pair?: the two shirt numbers, at?}: ONE rotation as a coach counts it: behind the defender the way he has run (whole line), in front of him the metres that are still missing: one rule from
