@@ -143,8 +143,8 @@ const Still: React.FC<{src: string; onFrame: (pic: HTMLImageElement, frame: numb
   return <Img ref={ref} src={url(src)} onLoad={() => setReady(true)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} />;
 };
 
-const Layer: React.FC<{l: EditLayer; tl: Timeline; data: ShotData[]; safe: LayerCtx['safe']}> = ({l, tl, data, safe}) => {
-  const frame = useCurrentFrame(), {width: W, height: H, fps} = useVideoConfig(), t = frame / fps, t0 = l.t0 ?? 0, t1 = l.t1 ?? tl.total / fps;
+const Layer: React.FC<{l: EditLayer; tl: Timeline; data: ShotData[]; safe: LayerCtx['safe']; W: number; H: number}> = ({l, tl, data, safe, W, H}) => {
+  const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps, t0 = l.t0 ?? 0, t1 = l.t1 ?? tl.total / fps;
   if (t < t0 - 1e-6 || t >= t1 - 1e-6) return null;
   const C = LAYERS[l.type];
   if (!C) throw new Error(`gev2 edit: unknown layer "${l.type}" (known: ${Object.keys(LAYERS).join(', ')})`);
@@ -170,7 +170,7 @@ export const Gev2Edit: React.FC<EditSpec> = (e) => {
   React.useEffect(() => { let on = true; loadAll(e, shots, bus, W, H).then((d) => { if (on) setData(d); }, (x) => { throw x; }); return () => { on = false; }; }, [shots, bus]);
   React.useEffect(() => { if (data) continueRender(h); }, [data, h]);
   const hand = React.useMemo(() => tl.slots.map((s) => (pic: HTMLCanvasElement | HTMLImageElement, f: number) => bus.put(s.i, s.from + f, pic)), [tl, bus]);
-  const F = FORMATS[e.format ?? 'reel'], safe = safeRect(W, H, F.safe), tr = transAt(tl, frame);
+  const F = FORMATS[e.format ?? 'reel'], safe = safeRect(F.w, F.h, F.safe), tr = transAt(tl, frame);
   if (!data) return <AbsoluteFill style={{backgroundColor: '#04070F'}} />;
   return (
     <AbsoluteFill style={{backgroundColor: '#04070F', overflow: 'hidden'}}>
@@ -180,12 +180,15 @@ export const Gev2Edit: React.FC<EditSpec> = (e) => {
         </Sequence>
       ); })}
       <Mixer bus={bus} tl={tl} data={data} tr={tr} />
-      {(e.layers ?? []).map((l, i) => <Layer key={i} l={l} tl={tl} data={data} safe={safe} />)}
+      {/* titles are always laid out at the full size of the format; a smaller piece (px) is the same picture, scaled */}
+      <div style={{position: 'absolute', left: 0, top: 0, width: F.w, height: F.h, transform: W === F.w ? undefined : `scale(${W / F.w})`, transformOrigin: '0 0'}}>
+        {(e.layers ?? []).map((l, i) => <Layer key={i} l={l} tl={tl} data={data} safe={safe} W={F.w} H={F.h} />)}
+        {e.guides ? <div style={{position: 'absolute', left: safe.x0, top: safe.y0, width: safe.x1 - safe.x0, height: safe.y1 - safe.y0, outline: '3px dashed rgba(255,255,255,.7)'}} /> : null}
+      </div>
       {([] as EditAudio[]).concat(e.audio ?? []).map((a, i) => {
         const g = 10 ** ((a.gainDb ?? 0) / 20), fi = (a.fadeIn ?? 0.05) * fps, fo = (a.fadeOut ?? 0.4) * fps;
         return <Audio key={i} src={url(a.src)} trimBefore={Math.round((a.from ?? 0) * fps)} volume={(f) => g * Math.min(interpolate(f, [0, Math.max(1, fi)], [0, 1], {extrapolateRight: 'clamp'}), interpolate(f, [durationInFrames - Math.max(1, fo), durationInFrames], [1, 0], {extrapolateLeft: 'clamp'}))} />;
       })}
-      {e.guides ? <div style={{position: 'absolute', left: safe.x0, top: safe.y0, width: safe.x1 - safe.x0, height: safe.y1 - safe.y0, outline: '3px dashed rgba(255,255,255,.7)'}} /> : null}
     </AbsoluteFill>
   );
 };
