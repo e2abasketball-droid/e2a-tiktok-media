@@ -99,7 +99,7 @@ export class Labels {
     (mask.material as THREE.Material).transparent = true;
     g.add(face, mask);
     const one: One = {it, g, face, mask, T, place, px, m};
-    if (it.kind !== 'floor' && place.at === 'head' && Math.abs(place.dx) < 1 && place.dy < -40) {
+    if (it.kind !== 'floor' && place.at === 'head' && place.dy < -40) {
       one.sm = new THREE.MeshBasicMaterial({color: pal[it.role ?? 'attack'], transparent: true, depthWrite: false, depthFunc: THREE.AlwaysDepth, toneMapped: false});
       one.stem = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), one.sm);
       one.stem.renderOrder = 59;
@@ -140,10 +140,11 @@ export class Labels {
       o.g.quaternion.setFromRotationMatrix(cam.matrixWorld);
       o.g.scale.setScalar(o.px * wpp);
       if (o.stem && o.sm) {
-        const y1 = -o.place.dy - rise - o.px * 0.5 - 26, y0 = 8, L = Math.max(0, y1 - y0) * k;
-        o.stem.visible = L > 6;
-        o.stem.position.copy(base).addScaledVector(U, (y1 - L / 2) * wpp);
-        o.stem.quaternion.copy(o.g.quaternion);
+        // thin line from the word to the head, also when the word had to step aside; it grows out of the word
+        const x = o.place.dx, y = -o.place.dy - rise - o.px * 0.5 - 34, n = Math.hypot(x, y) || 1, L = Math.max(0, n) * k, m = 8 + (y * (n - L / 2)) / n;
+        o.stem.visible = L > 6 && y > 6;
+        o.stem.position.copy(base).addScaledVector(R, ((x * (n - L / 2)) / n) * wpp).addScaledVector(U, m * wpp);
+        o.stem.quaternion.copy(o.g.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.atan2(-x, y)));
         o.stem.scale.set(3.2 * wpp, L * wpp, 1);
         o.sm.opacity = 0.9 * k;
       }
