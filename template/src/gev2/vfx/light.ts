@@ -17,7 +17,7 @@ const falloff = (k1: number, k0: number, n: number, top: number, pow: number): [
   let done = 0;
   return Array.from({length: n}, (_, i) => { const u = (i + 1) / n, T = top * u ** pow, q = 1 - (1 - T) / (1 - done); done = T; return [k1 + (k0 - k1) * (i / (n - 1)), q]; });
 };
-const BED = falloff(8, 1.6, 7, 0.52, 1.7), HALO = falloff(11, 1.5, 11, 0.44, 2.3), AREA = falloff(1.6, 0.12, 9, 0.62, 2);
+const BED = falloff(8, 1.6, 16, 0.52, 1.7), HALO = falloff(11, 1.5, 26, 0.44, 2.3), AREA = falloff(1.6, 0.12, 20, 0.62, 2);
 
 export const beam = (g: G, p: Path2D, s: Beam, ink = 0) => {
   const w = (s.w ?? 0.06) * WEIGHT, A = g.globalAlpha * (s.a ?? 1), gl = s.glow ?? 1, un = (s.under ?? 1) * (1 - ink);

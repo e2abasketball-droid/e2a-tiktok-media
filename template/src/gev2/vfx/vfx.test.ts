@@ -207,6 +207,10 @@ test('words: never over a face or the ball, inside the safe area', () => {
   const edge = placeLabel([{x: 60, y: 800, fx: 60, fy: 1100, avoid: []}], 220, 70);
   assert.ok(60 + edge.dx - 110 >= SAFE.x0 - 1, `dx ${edge.dx}`);
   // two words at the same time do not lie on each other
+  // somebody else's body above the head: the word steps aside, but rather over a shirt than over a face
+  const body = {x: 540, y: 720, r: 60}, aside = placeLabel([{x: 540, y: 800, fx: 540, fy: 1100, avoid: [], soft: [body]}], 200, 70), all = [-3, -2, -1, 0, 1, 2, 3].flatMap((i) => [-1, 0, 1, 2, 3, 4, 5].map((j) => ({x: 540 + i * 110, y: 560 + j * 110, r: 80})));
+  assert.ok(Math.abs(aside.dx) > 60 || aside.dy < -120, `word over a body: ${JSON.stringify(aside)}`);
+  assert.equal(placeLabel([{x: 540, y: 800, fx: 540, fy: 1100, avoid: [face(540, 850)], soft: all}], 200, 70).hits, 0);
   const two = placeLabel([{x: 540, y: 800, fx: 540, fy: 1100, avoid: [], taken: [[400, 690, 680, 780]]}], 200, 70);
   const y = 800 + two.dy, x = 540 + two.dx;
   assert.ok(two.at === 'feet' || x + 100 < 400 || x - 100 > 680 || y + 35 < 690 || y - 35 > 780);

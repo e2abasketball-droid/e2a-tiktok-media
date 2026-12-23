@@ -3,7 +3,7 @@
 // place comes from place.ts. They write depth, so the lens blur leaves them sharp.
 import * as THREE from 'three';
 import type {Anim, RigDesc} from '../anim';
-import {ballAt, headsOf, P3, poseOf} from '../anim';
+import {ballAt, headsOf, hipsAt, P3, poseOf} from '../anim';
 import type {Palette} from '../floorLayer';
 import {clamp, easeOut, groundAt, smooth} from './geom';
 import type {V2} from './geom';
@@ -79,13 +79,14 @@ export class Labels {
     const [a, b] = this.life(it), S: Sample[] = [], ids = Object.keys(anim.players), scale = this.e.H / this.e.W;
     it.clip = [a, b];
     if (it.kind !== 'floor') for (let i = 0; i < 7; i++) {
-      const cs = a + ((b - a) * (i + 0.5)) / 7, t = clamp(this.e.time(cs), 0, anim.duration), cam = this.e.cam(cs), avoid = [];
+      const cs = a + ((b - a) * (i + 0.5)) / 7, t = clamp(this.e.time(cs), 0, anim.duration), cam = this.e.cam(cs), avoid = [], soft: Sample['avoid'] = [];
       for (const id of ids) { const h = new THREE.Vector3(...P3(this.head(id, t))), q = this.px(cam, h), d = cam.position.distanceTo(h), r = (0.15 / (d * Math.tan((cam.fov * Math.PI) / 360))) * 540 * scale; if (h.clone().applyMatrix4(cam.matrixWorldInverse).z < 0) avoid.push({x: q.x, y: q.y, r: r + 6}); }
+      for (const id of ids) if (id !== it.on) { const A = this.head(id, t), B = hipsAt(anim, id, t); for (const u of [0.35, 0.8, 1.25]) { const p = new THREE.Vector3(...P3([A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, A[2] + (B[2] - A[2]) * u])), q = this.px(cam, p); soft.push({x: q.x, y: q.y, r: (0.24 / (cam.position.distanceTo(p) * Math.tan((cam.fov * Math.PI) / 360))) * 540 * scale}); } }
       const bl = new THREE.Vector3(...P3(ballAt(anim, t))), bq = this.px(cam, bl);
       avoid.push({x: bq.x, y: bq.y, r: (0.125 / (cam.position.distanceTo(bl) * Math.tan((cam.fov * Math.PI) / 360))) * 540 * scale + 6});
       const f = this.foot(it.on, t), F = this.px(cam, new THREE.Vector3(...P3([f[0], f[1], 0]))), top = typeof it.on === 'string' && it.on !== 'ball' ? this.px(cam, this.top(it.on, t)) : this.px(cam, new THREE.Vector3(...P3([f[0], f[1], 0.4])));
       const taken = this.L.filter((o) => o.it.kind !== 'floor' && o.it.clip![0] < b && o.it.clip![1] > a && cs >= o.it.clip![0] && cs <= o.it.clip![1]).map((o) => { const A = o.place.at, q = typeof o.it.on === 'string' && A === 'head' ? this.px(cam, this.top(o.it.on, t)) : this.px(cam, new THREE.Vector3(...P3([...this.foot(o.it.on, t), 0]))), w = o.T.tw * o.px + 24, h = o.px + 30; return [q.x + o.place.dx - w / 2, q.y + o.place.dy - h / 2, q.x + o.place.dx + w / 2, q.y + o.place.dy + h / 2]; });
-      S.push({x: top.x, y: top.y, fx: F.x, fy: F.y, avoid, taken});
+      S.push({x: top.x, y: top.y, fx: F.x, fy: F.y, avoid, soft, taken});
     }
     const place: Place = it.dx !== undefined || it.dy !== undefined || !S.length ? {dx: it.dx ?? 0, dy: it.dy ?? 0, at: it.at ?? 'head', cost: 0, hits: 0, out: 0} : placeLabel(S, T.tw * px + 10, px + 26, {...SAFE, y1: SAFE.y1 * (scale / (16 / 9)), y0: SAFE.y0 * (scale / (16 / 9))});
     if (place.hits || place.out > 4) console.log(`gev2 label "${it.text}": ${place.hits} overlaps with a face or the ball, ${place.out.toFixed(0)} px outside the safe area`);
