@@ -146,6 +146,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
         qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(sm(scr0), probe), held=held, return_dbg=True)
+        qc = BH.clear_legs(rig, qc, hips, q.sc, feet)
         # ---- arms
         full = np.zeros(n)
         for a, b, _ in W:

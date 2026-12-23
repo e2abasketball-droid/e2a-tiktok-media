@@ -11,8 +11,8 @@ import numpy as np
 from anim import BONES
 from engine import IX, Foot, athletic, fk, foot_quat, leg_ik
 from layers import arm_ik, mixc, splice
-from mx import align, axang, gauss, qmul, qrot, qz, smooth01, unit, wrap, yaw_of
-from plan import FPS, LA, TO, bump
+from mx import align, axang, gauss, qmul, qrot, qz, segdist, smooth01, unit, wrap, yaw_of
+from plan import FPS, LA, TO, bump, dilate
 from retarget import REST
 
 G = 9.81
@@ -243,6 +243,34 @@ def ready_hands(rig, qc, hips, sc, f0, src):
     lf = np.stack([-d[:, 1], d[:, 0], np.zeros(n)], -1)
     for s, sg in (('L', 1), ('R', -1)):
         qc = reach(rig, qc, hips, sc, s, 0.86 * d - 0.24 * zz + 0.02 * sg * lf, 0.66, d + 0.2 * zz, 0.9 * w, curl=0.18, fingers=0.75 * zz + 0.35 * d + 0.25 * sg * lf)
+    return qc
+
+
+def clear_legs(rig, qc, hips, sc, feet, gap=0.115):
+    """a swinging leg passes beside the standing leg, not through it: the foot in the air makes a small arc to its own side. After the foot lock"""
+    qc = qc.copy()
+    n = len(qc)
+    y = yaw_of(qc[:, 0])
+    left = np.stack([-np.sin(y), np.cos(y), np.zeros(n)], -1)
+    down = feet[:, :, 3] >= 0.5
+    f = np.arange(n)
+    for _ in range(3):
+        P = fk(rig, qc, hips, sc)
+        d = segdist(P[:, IX['shin.L']], P[:, IX['foot.L']], P[:, IX['shin.R']], P[:, IX['foot.R']])
+        need = np.clip(gap * sc - d, 0, None)
+        if need.max() < 0.02:
+            break
+        for i, (s, sg) in enumerate((('L', 1), ('R', -1))):
+            c = np.where(down[:, i])[0]
+            far = np.min(np.abs(f[:, None] - c[None]), 1) if len(c) else np.full(n, 99)             # frames to the nearest contact of this foot
+            w = gauss(dilate(need * ~down[:, i] * np.where(down[:, 1 - i], 1.0, 0.5), 5)[:, None], 3)[:, 0] * smooth01(far / 4)
+            if w.max() < 0.005:
+                continue
+            T, S, F = IX[f'thigh.{s}'], IX[f'shin.{s}'], IX[f'foot.{s}']
+            l1, l2 = [float(np.linalg.norm(rig.head[a] - rig.head[b])) * sc for a, b in ((T, S), (S, F))]
+            (qt, qs), _, _ = leg_ik(qc[:, T], qc[:, S], P[:, T], P[:, S], P[:, F], P[:, F] + left * (1.6 * sg * w)[:, None], l1, l2)
+            on = w > 1e-4
+            qc[on, T], qc[on, S] = qt[on], qs[on]
     return qc
 
 
