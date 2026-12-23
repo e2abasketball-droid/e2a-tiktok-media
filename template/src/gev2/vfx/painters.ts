@@ -17,6 +17,8 @@ const ang = (a: V2, b: V2) => Math.atan2(b[1] - a[1], b[0] - a[0]);
 /** toward the lower edge of the picture on the floor (yaw 0 = camera behind half court) */
 const down = (c: FloorCtx): V2 => { const r = (c.yaw * Math.PI) / 180; return [-Math.sin(r), Math.cos(r)]; };
 const right = (c: FloorCtx): V2 => { const d = down(c); return [-d[1], d[0]]; };
+/** a word or a number on the wood, size = cap height in metres, on screen never under 34 px */
+const floorWord = (g: CanvasRenderingContext2D, c: FloorCtx, text: string, x: number, y: number, size: number, color: string, yaw: number, ink: number, align?: CanvasTextAlign) => floorText(g, text, x, y, Math.max(size, c.cap([x, y])), color, yaw, ink, align);
 const add = (p: V2, d: V2, k: number): V2 => [p[0] + d[0] * k, p[1] + d[1] * k];
 /** line with an arrow at the moving end; returns the end */
 const run = (g: G, c: FloorCtx, pts: V2[], p: number, o: {color: string; w: number; a?: number; lo?: number; dash?: number[]; arrow?: boolean; off?: number; glow?: number; from?: number}) => {
@@ -214,7 +216,7 @@ registerPainter('closeoutDistance', (g, c, a) => {
   beam(g, edges([P(r1), P(mix(r1, r0, on))], false), {color: ice, w: 0.045, fade: {a: P(r1), b: P(r0), lo: 0.5}}, c.ink);
   for (let r = 1; r < L - 0.6; r++) beam(g, edges([add(P(r), n, 0.14 * on), add(P(r), n, -0.14 * on)], false), {color: ice, w: 0.032, under: 0.6}, c.ink);
   const rt = right(c), s = n[0] * rt[0] + n[1] * rt[1] >= 0 ? 1 : -1, m = add(P(mix(r1, r0, 0.5)), n, s * (0.42 + 0.35 * Math.abs(n[0] * rt[0] + n[1] * rt[1])));
-  if (a.number !== false && c.since > 0.15) floorText(g, `${L.toFixed(1)} M`, m[0], m[1], a.size ?? 0.38, c.pal.ink, c.yaw, c.ink);
+  if (a.number !== false && c.since > 0.15) floorWord(g, c, `${L.toFixed(1)} M`, m[0], m[1], a.size ?? 0.38, c.pal.ink, c.yaw, c.ink);
 });
 /** {ids?, numbers?}: hull and distances of the attackers */
 registerPainter('spacingGrid', (g, c, a) => {
@@ -225,7 +227,7 @@ registerPainter('spacingGrid', (g, c, a) => {
   H.forEach((p, i) => {
     const q = H[(i + 1) % H.length], L = dist(p, q);
     beam(g, edges([lerp2(p, q, 0.55 / L), lerp2(p, q, mix(0.55 / L, 1 - 0.55 / L, on))], false), {color, w: 0.028, a: 0.9}, c.ink);
-    if (a.numbers !== false && c.since > 0.3 && L > 1.5) { const h = lerp2(p, q, 0.5), o = toLine(m, p, q), k = 0.42 / (o.d || 1); floorText(g, L.toFixed(1), clamp(h[0] + (o.at[0] - m[0]) * k, -7.1, 7.1), h[1] + (o.at[1] - m[1]) * k, a.size ?? 0.34, c.pal.ink, c.yaw, c.ink); }
+    if (a.numbers !== false && c.since > 0.3 && L > 1.5) { const h = lerp2(p, q, 0.5), o = toLine(m, p, q), k = 0.42 / (o.d || 1); floorWord(g, c, L.toFixed(1), clamp(h[0] + (o.at[0] - m[0]) * k, -7.1, 7.1), h[1] + (o.at[1] - m[1]) * k, a.size ?? 0.34, c.pal.ink, c.yaw, c.ink); }
   });
   ids.forEach((id) => mark(g, c, id, 'attacker', on));
 });
@@ -268,7 +270,7 @@ registerPainter('contestClock', (g, c, a) => {
   pool(g, p[0], p[1], 1.35, color, 0.45);
   beam(g, arc(p[0], p[1], r), {color: c.pal.space, w: 0.02, a: 0.5, glow: 0.4}, c.ink);
   if (f > 0.02) beam(g, arc(p[0], p[1], r, a0, a0 + Math.PI * 2 * f * on), {color, w: 0.1}, c.ink);
-  if (a.number !== false && c.since > 0.15) { const z = ((a.side ?? 0) * Math.PI) / 180, m = add(add(p, down(c), 1.12 * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))), right(c), 1.3 * Math.sin(z)); floorText(g, `${s.toFixed(1)} S`, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink); }
+  if (a.number !== false && c.since > 0.15) { const z = ((a.side ?? 0) * Math.PI) / 180, m = add(add(p, down(c), 1.12 * Math.cos(z) + 0.12 * Math.abs(Math.sin(z))), right(c), 1.3 * Math.sin(z)); floorWord(g, c, `${s.toFixed(1)} S`, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink); }
 });
 /** {att: [ids], def: [ids]}: who can take whom; the attacker nobody can take lights up */
 registerPainter('superiority', (g, c, a) => {
@@ -291,7 +293,7 @@ registerPainter('breakdownChain', (g, c, a) => {
     if (i) { const p = S[i - 1].at, L = dist(p, s.at); if (L > 0.75) run(g, c, cut(bow(p, s.at, 0.1), 0.34, L - 0.3), easeOut(u), {color: gold, w: 0.045, lo: 0.4}); }
     const last = i === S.length - 1, k = easeLock(clamp((c.since - i * st - (i ? 0.16 : 0)) / 0.3));
     if (k > 0.01) badge(g, String(i + 1), s.at[0], s.at[1], (last ? 0.36 : 0.29) * k, last ? gold : c.pal.space, c.yaw, c.ink);
-    if (k > 0.5 && s.word) { const m = add(add(s.at, right(c), 0.5), down(c), 0.02); floorText(g, s.word, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink, 'left'); }
+    if (k > 0.5 && s.word) { const m = add(add(s.at, right(c), 0.5), down(c), 0.02); floorWord(g, c, s.word, m[0], m[1], a.size ?? 0.4, c.pal.ink, c.yaw, c.ink, 'left'); }
     if (last && u >= 1) { const v = ((c.since - i * st) % 1.2) / 1.2; beam(g, arc(s.at[0], s.at[1], 0.4 + 0.6 * easeOut(v)), {color: gold, w: 0.03, a: (1 - v) ** 1.5}, c.ink); }
   });
 });
@@ -322,6 +324,6 @@ registerPainter('decisionTree', (g, c, a) => {
   }
 });
 /** {at, text, size?, dx?, dy?}: word or number on the floor (words that need a quiet place: spec.labels, vfx/labels.ts) */
-registerPainter('floorWord', (g, c, a) => { const p = pt(c, a.at); floorText(g, a.text, p[0] + (a.dx ?? 0), p[1] + (a.dy ?? 0), a.size ?? 0.42, a.color ?? c.pal[(a.role ?? 'ink') as Role], a.yaw ?? c.yaw, c.ink); });
+registerPainter('floorWord', (g, c, a) => { const p = pt(c, a.at); floorWord(g, c, a.text, p[0] + (a.dx ?? 0), p[1] + (a.dy ?? 0), a.size ?? 0.42, a.color ?? c.pal[(a.role ?? 'ink') as Role], a.yaw ?? c.yaw, c.ink); });
 /** soft light pool or shade around points: {at: [..], r?, role?} */
 registerPainter('glow', (g, c, a) => { for (const q of (a.at ?? [a.id]) as any[]) { const p = pt(c, q); pool(g, p[0], p[1], a.r ?? 1.4, col(c, a, 'space'), a.a ?? 0.35); } });
