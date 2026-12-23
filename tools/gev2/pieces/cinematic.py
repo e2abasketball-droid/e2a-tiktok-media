@@ -680,7 +680,7 @@ def piece(S, style='cinematic3d', story=None):
     a = frame(shots[-1].b)
     specs.append({'anim': f'gev2/anim/{S.id}.anim.json', 'duration': (min(frame(end), 510) - a) / FPS, 'camera': [{'at': 0, 'rig': specs[-1]['camera'][0]['rig']}], 'still': 'navy'})
     cues = [{'t0': round(frame(b0) / FPS, 3), 't1': round(frame(b1) / FPS, 3), 'text': t} for s in shots for b0, b1, t in s.text]     # whole frames: a text is gone when its shot is cut
-    layers = [{'type': 'subtitles', 'args': {'cues': cues, 'y': TEXT}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.', 'cover': 0.22, 'pace': 1.5}}]
+    layers = [{'type': 'subtitles', 'args': {'cues': cues, 'y': TEXT}}, {'type': 'closing', 't0': round(a / FPS, 3), 'args': {'line': 'Read it. Then play it.', 'cover': 0.22, 'pace': 1.5, 'logoAt': -0.2}}]
     return {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': specs, 'cuts': cuts, 'layers': layers, 'audio': [MUSIC, *sounds(shots)]}, shots
 
 
