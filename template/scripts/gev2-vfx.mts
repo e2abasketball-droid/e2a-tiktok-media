@@ -3,6 +3,7 @@
 //   $R list [--md]                             the effects and what they explain (--md: the table of docs/graphics-engine-v2/VFX.md)
 //   $R direct <play> <out.json> [--lesson "..."] [--from 1.2] [--to 6] [--beats id,id] [--ideas 3] [--no-freeze] [--words 0]    the director's choice as a Gev2Spec
 //   $R atlas  <play> <out.json> [--names a,b] [--words 0]    one frame per effect that the events of this play can drive
+//   $R check  [play ...] [--anims /tmp/gev2/anim]            the ring anchor measured on the finished bodies: distance to the planted feet, jitter
 //   $R book   <out.json> [--names a,b]                       one frame of EVERY effect, each in the play where its event is clearest
 // Common: [--style signature (book: several, a,b)] [--tier DEVELOPMENT] [--cam '<camera keys>'] [--spec '<json merged into the spec>'] [--dist --pitch --yaw]
 // Render: scripts/gev2-clip.mjs out.json <dir or mp4>. Atlas and book use 4 s slots at 10 fps: one browser, --every 40 --range 26-<last> (printed).
@@ -10,6 +11,7 @@ import fs from 'node:fs';
 import {effect, EFFECTS, effectFor, join, own} from '../src/gev2/vfx/catalogue.ts';
 import type {Items} from '../src/gev2/vfx/catalogue.ts';
 import {direct} from '../src/gev2/vfx/director.ts';
+import {groundAt} from '../src/gev2/vfx/geom.ts';
 
 const argv = process.argv.slice(2), cmd = argv[0], [id, out] = cmd === 'book' ? ['', argv[1]] : [argv[1], argv[2]];
 const opt = (n: string, d?: string) => { const i = argv.indexOf(`--${n}`); return i < 0 ? d : argv[i + 1]; };
@@ -41,7 +43,7 @@ const atlas = (p: string, names?: string[], style = styles[0]) => {
     }
     return b;
   };
-  const roll = (Object.entries(marks).find(([k]) => k === 'roll.start') ?? ['', 1])[1], hero = opt('hero') ?? (p === 'gev2-hammer' ? 'O4' : 'O5'), cut = p === 'gev2-hammer' ? (marks['hammer.set'] ?? roll) : roll;
+  const roll = (Object.entries(marks).find(([k]) => k === 'roll.start') ?? ['', 1])[1], hero = opt('hero') ?? (marks['drift.start'] ? 'O2' : 'O5'), cut = marks['drift.start'] ? marks['drift.start'] + 0.15 : roll;
   const hand: Record<string, () => any> = {playerRing: () => own(['O1'], 0.6, 1.6, {state: 'handler'}), spot: () => own(['O1', 'O5'], 2.0, 3), route: () => own([hero], cut, cut + 1.4), ghostRoute: () => own([hero], cut, cut + 1.7), spacingGrid: () => own(['O1', 'O2', 'O3', 'O4', 'O5'], 0.4, 1.4),
     shotArc: () => own([], 0, 9), ballTrail: () => (first ? own([], 0, 9) : null), rotationChain: () => best('rotationChain') ?? own(['X3'], 0, 9), mismatch: () => best('mismatch') ?? sizes()};
   const when: Record<string, (e: any) => number> = {route: (e) => e.t1 - 0.35, shotArc: () => shot.t1 - 0.12, ballTrail: () => (first.t0 + first.t1) / 2 + 0.1, screenImpact: (e) => e.t0 + 0.3, helpCommit: (e) => Math.min(e.t1, e.t0 + 0.6), closeoutDistance: (e) => e.t0 + 0.35, passWindow: (e) => (e.t0 + e.t1) / 2, laneReveal: (e) => e.t0 + 0.3,
@@ -72,6 +74,18 @@ else if (cmd === 'atlas') {
   const A = styles.flatMap((st) => Object.entries(by).map(([p, n]) => atlas(p, n, st))), names = A.flatMap((a) => (styles.length > 1 ? a.names.map((n) => `${n} · ${a.spec.style}`) : a.names));
   fs.writeFileSync(out, JSON.stringify({fps: 10, tier: opt('tier', 'DEVELOPMENT'), shots: A.map((a) => a.spec)}));
   console.log(JSON.stringify({names, every: 40, range: `26-${names.length * 40 - 1}`, missing: want.filter((n) => !names.some((q) => q.split(' ')[0] === n))}));
+} else if (cmd === 'check') {
+  const ids = argv.slice(1).filter((a, i, l) => !a.startsWith('--') && !(l[i - 1] ?? '').startsWith('--')), f32 = (q: string) => { const b = Buffer.from(q, 'base64'); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
+  const pc = (v: number[], u: number) => v.sort((a, b) => a - b)[Math.floor(u * (v.length - 1))], cm = (x: number) => `${(x * 100).toFixed(1)} cm`;
+  for (const p of ids.length ? ids : ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation']) {
+    const d = read(`${opt('anims', '/tmp/gev2/anim')}/${p}.anim.json`), anim = {...d, players: Object.fromEntries(Object.entries(d.players as Record<string, any>).map(([k, q]) => [k, {...q, hips: f32(q.hips), feet: f32(q.feet)}]))} as any, off: number[] = [], ja: number[] = [], jh: number[] = [];
+    for (const [k, q] of Object.entries(anim.players as Record<string, any>)) {
+      const N = d.n as number, A = Array.from({length: N}, (_, i) => groundAt(anim, k, i / d.fps)), H = Array.from({length: N}, (_, i) => [q.hips[i * 3], q.hips[i * 3 + 1]]), two = (i: number) => q.feet[i * 8 + 3] > 0.5 && q.feet[i * 8 + 7] > 0.5, F = Array.from({length: N}, (_, i) => [(q.feet[i * 8] + q.feet[i * 8 + 4]) / 2, (q.feet[i * 8 + 1] + q.feet[i * 8 + 5]) / 2]);
+      const acc = (P: number[][], i: number) => Math.hypot(P[i + 1][0] - 2 * P[i][0] + P[i - 1][0], P[i + 1][1] - 2 * P[i][1] + P[i - 1][1]) * d.fps * d.fps;
+      for (let i = 1; i < N - 1; i++) { if (two(i)) off.push(Math.hypot(A[i][0] - F[i][0], A[i][1] - F[i][1])); ja.push(acc(A, i)); jh.push(acc(H, i)); }
+    }
+    console.log(`${p.padEnd(14)} ring to the middle of the planted feet: median ${cm(pc(off, 0.5))}, 95 % ${cm(pc(off, 0.95))} (${off.length} frames) | acceleration, 95 %: ring ${pc(ja, 0.95).toFixed(1)}, hips ${pc(jh, 0.95).toFixed(1)} m/s2`);
+  }
 } else if (cmd === 'direct') {
   const {play, intel} = load(id), pos = where(play), num = (n: string) => (opt(n) ? Number(opt(n)) : undefined);
   const d = direct(play, intel, {lesson: opt('lesson'), from: num('from'), to: num('to'), ideas: num('ideas'), beats: opt('beats')?.split(','), words: opt('words') !== '0', freeze: !argv.includes('--no-freeze'), max: 2}), cam: any[] = [];
@@ -84,4 +98,4 @@ else if (cmd === 'atlas') {
   });
   fs.writeFileSync(out, JSON.stringify({...base(id, play), ...(opt('cam') ? {} : {camera: cam}), fps: 30, ...d}));
   console.log(JSON.stringify({duration: d.duration, time: d.time, beats: d.beats}, null, 1));
-} else throw new Error('commands: list, direct, atlas, book');
+} else throw new Error('commands: list, direct, atlas, book, check');
