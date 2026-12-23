@@ -5,7 +5,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {staticFile} from 'remotion';
 import {LOGO, LOGO_ASPECT} from '../brand.ts';
-import {NET, netCords, netKnots, netResponse} from './ball/net';
+import {Basket} from './ball/basket';
 import type {BallEvent} from './ball/net';
 import {patch, rep} from './shader';
 
@@ -312,13 +312,9 @@ export class Arena {
   private roofK = {value: 1};
   private beamK?: {u: {value: number}; k: number};
   private led: THREE.Texture[] = [];
-  private boardGlow?: THREE.MeshBasicMaterial;
   /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
   private ceiling: THREE.Object3D[] = [];
-  private net!: THREE.InstancedMesh;
-  private cords = netCords();
-  private iron!: THREE.Group;
-  private clock?: {tex: THREE.CanvasTexture; g: CanvasRenderingContext2D; last: string};
+  private hoop!: Basket;
   constructor(cfg: ArenaCfg, o: {crowdLight: number; crowdRim?: [string, number]; beams: number; beamColor: string; density: number; focus: [number, number]}) {
     this.dim.value = o.crowdLight;
     if (o.crowdRim) this.rim.value.set(o.crowdRim[0]).multiplyScalar(o.crowdRim[1]);
@@ -377,95 +373,13 @@ export class Arena {
   }
 
   // -------------------------------------------------------------- basket
+  /** stanchion, board, ring, net and shot clock: ball/basket.ts */
   private basket(c: ArenaCfg) {
-    const lab = c.kind === 'lab';
-    const steel = std('steel', {color: lab ? '#C9CED6' : '#2A3245', roughness: 0.38, metalness: 0.75});
-    const pad = std('pad', {color: '#0F2450', roughness: 0.62});
-    const white = std('bwhite', {color: '#F4F5F7', roughness: 0.4});
-    const g = this.group;
-    const box = (w: number, h: number, d: number, r: number, m: THREE.Material, p: THREE.Vector3, rx = 0) => { const x = this.add(new RoundedBoxGeometry(w, h, d, 3, r), m, p, {reflect: true, shadow: true}); x.rotation.x = rx; return x; };
-    // base, post and arm (behind the baseline)
-    box(1.15, 0.95, 1.7, 0.09, pad, W(0, -3.3, 0.49));
-    box(0.5, 1.75, 0.42, 0.06, pad, W(0, -2.62, 1.55), -0.32);
-    // the logo on the pad of the stanchion: in the picture whenever the basket is
-    if (logoTex) { const p = this.add(new THREE.PlaneGeometry(0.98, 0.98 / LOGO_ASPECT), new THREE.MeshBasicMaterial({map: logoTex, transparent: true, depthWrite: false}), W(0, -2.435, 0.5), {reflect: true}); p.rotation.y = Math.PI; p.renderOrder = 2; (p.material as THREE.MeshBasicMaterial).color.setScalar(0.42 + 0.3 * this.dim.value); }
-    const beam = (a: THREE.Vector3, b: THREE.Vector3, w: number, h: number) => {
-      const x = this.add(new THREE.BoxGeometry(w, h, a.distanceTo(b)), steel, a.clone().lerp(b, 0.5), {reflect: true, shadow: true});
-      x.lookAt(b);
-      return x;
-    };
-    beam(W(0, -2.9, 1.0), W(0, 0.55, 3.42), 0.17, 0.2);
-    beam(W(0, -3.4, 0.9), W(0, 0.2, 2.95), 0.09, 0.1);
-    beam(W(0, 0.5, 3.42), W(0, 1.12, 3.42), 0.16, 0.16);
-    for (const s of [-1, 1]) { beam(W(0.05 * s, 0.4, 3.38), W(0.72 * s, 1.13, 3.78), 0.045, 0.045); beam(W(0.05 * s, 0.4, 3.38), W(0.72 * s, 1.13, 3.05), 0.045, 0.045); }
-    // glass board: 1.80 x 1.05 m, front face at y = 1.2
-    const glass = new THREE.MeshPhysicalMaterial({color: '#BFD2EA', roughness: 0.04, metalness: 0, transparent: true, opacity: lab ? 0.2 : 0.13, envMapIntensity: 2.2, depthWrite: false, side: THREE.DoubleSide});
-    const gl = this.add(new THREE.BoxGeometry(1.8, 1.05, 0.03), glass, W(0, 1.18, 3.425), {reflect: true});
-    gl.renderOrder = 5;
-    const bar = (w: number, h: number, x: number, z: number, m: THREE.Material = white, d = 0.008, y = 1.2) => this.add(new THREE.BoxGeometry(w, h, d), m, W(x, y + 0.002, z), {reflect: true, shadow: true});
-    bar(1.8, 0.05, 0, 3.925); bar(1.8, 0.05, 0, 2.925); bar(0.05, 1.05, -0.875, 3.425); bar(0.05, 1.05, 0.875, 3.425);
-    bar(0.59, 0.05, 0, 3.475); bar(0.59, 0.05, 0, 3.075); bar(0.05, 0.45, -0.27, 3.275); bar(0.05, 0.45, 0.27, 3.275);
-    // padding on the lower edge + light strip (E2A gold when the basket counts)
-    box(1.88, 0.09, 0.1, 0.04, pad, W(0, 1.18, 2.885));
-    for (const s of [-1, 1]) box(0.09, 0.4, 0.1, 0.04, pad, W(0.915 * s, 1.18, 3.07));
-    this.boardGlow = glow('#F2C14E', 0.02);
-    for (const [w, h, x, z] of [[1.86, 0.018, 0, 3.962], [0.018, 0.86, -0.915, 3.53], [0.018, 0.86, 0.915, 3.53]] as const) this.add(new THREE.BoxGeometry(w, h, 0.02), this.boardGlow, W(x, 1.19, z), {reflect: true});
-    // ring and net
-    const rim = std('rim', {color: '#E2571E', roughness: 0.34, metalness: 0.35});
-    // the iron hangs from a hinge at the board (y = 1.2), so a hit can drop its front edge
-    this.iron = new THREE.Group();
-    this.iron.position.copy(W(0, 1.2, 3.05));
-    const iron = (g: THREE.BufferGeometry, y: number, z: number) => { const x = new THREE.Mesh(g, rim); x.position.copy(W(0, y - 1.2, z - 3.05)); x.layers.enable(1); x.castShadow = true; this.iron.add(x); return x; };
-    iron(new THREE.TorusGeometry(0.234, 0.0095, 10, 48), 1.575, 3.05).rotation.x = Math.PI / 2;
-    iron(new THREE.BoxGeometry(0.16, 0.012, 0.16), 1.27, 3.046);
-    iron(new THREE.BoxGeometry(0.18, 0.13, 0.02), 1.21, 3.0);
-    this.group.add(this.iron);
-    this.net = new THREE.InstancedMesh(new THREE.CylinderGeometry(NET.cord * 0.62, NET.cord * 0.62, 1, 5, 1, true), std('net', {color: '#F6F5F1', roughness: 0.85}), this.cords.length);
-    this.net.frustumCulled = false;
-    this.net.castShadow = true;
-    this.net.layers.enable(1);
-    this.group.add(this.net);
-    this.setNet(0, null, []);
-    // shot clock
-    const cv = document.createElement('canvas');
-    cv.width = 256;
-    cv.height = 192;
-    const t = new THREE.CanvasTexture(cv);
-    t.colorSpace = THREE.SRGBColorSpace;
-    this.clock = {tex: t, g: cv.getContext('2d')!, last: ''};
-    box(0.66, 0.5, 0.12, 0.03, std('clock', {color: '#0A0D14', roughness: 0.5}), W(0, 0.9, 4.42));
-    const face = this.add(new THREE.PlaneGeometry(0.6, 0.45), (() => { const m = new THREE.MeshBasicMaterial({map: t}); m.color.setScalar(2.2); return m; })(), W(0, 0.965, 4.42), {reflect: true});
-    face.rotation.y = Math.PI;   // towards the court
-    beam(W(0, 0.88, 3.45), W(0, 0.88, 4.2), 0.05, 0.05);
-    void g;
+    this.hoop = new Basket(this.group, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value});
   }
   /** net and iron at play time t, driven by the ball and its events (src/gev2/ball/net.ts) */
-  setNet(t: number, ball: [number, number, number] | null, events: BallEvent[]) {
-    const r = netResponse(t, ball, events), K = netKnots(t, r).map((k) => W(...k)), up = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3(), q = new THREE.Quaternion(), m = new THREE.Matrix4();
-    this.cords.forEach(([a, b], i) => {
-      d.copy(K[b]).sub(K[a]);
-      const L = d.length();
-      q.setFromUnitVectors(up, d.multiplyScalar(1 / Math.max(1e-6, L)));
-      this.net.setMatrixAt(i, m.compose(K[a].clone().add(K[b]).multiplyScalar(0.5), q, new THREE.Vector3(1, L * 1.03, 1)));
-    });
-    this.net.instanceMatrix.needsUpdate = true;
-    this.iron.position.copy(W(r.rim[0], 1.2 + r.rim[1], 3.05));
-    this.iron.rotation.x = r.rim[2] / 0.6;
-    this.iron.updateMatrix();
-  }
-  setClock(s: string) {
-    const c = this.clock;
-    if (!c || c.last === s) return;
-    c.last = s;
-    c.g.fillStyle = '#05070C';
-    c.g.fillRect(0, 0, 256, 192);
-    c.g.fillStyle = '#FFB53A';
-    c.g.textAlign = 'center';
-    c.g.textBaseline = 'middle';
-    c.g.font = '400 168px Anton, Impact, sans-serif';
-    c.g.fillText(s, 128, 104);
-    c.tex.needsUpdate = true;
-  }
+  setNet(t: number, ball: [number, number, number] | null, events: BallEvent[]) { this.hoop.setNet(t, ball, events); }
+  setClock(s: string) { this.hoop.setClock(s); }
 
   // -------------------------------------------------------------- bowl with a seated crowd
   private bowl(c: ArenaCfg, density: number) {
@@ -840,6 +754,5 @@ export class Arena {
     const e = Math.max(0, Math.min(1, (a - 0.12) / 0.4)) * Math.max(0, Math.min(1, (4 - a) / 1.5));
     this.cheer.value = e * e * (3 - 2 * e);
     if (this.cube) this.cube.visible = (Math.hypot(c.cam.x, c.cam.z + 14) > 7.5 || c.cam.y < 4) && !(c.cam.y > 8 && c.cam.z < -14);   // nor from high behind it: it would hide the play
-    this.boardGlow?.color.set('#F2C14E').multiplyScalar(a >= 0 && a < 1.6 ? 7 * (1 - a / 1.6) : 0.02);
   }
 }
