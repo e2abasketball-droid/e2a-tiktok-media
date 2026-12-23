@@ -139,6 +139,7 @@ def hand_weights(A, play):
     return out
 
 
+KEEP_SMOOTH = float(os.environ.get('GEV2_KEEP_SMOOTH', 3.0))   # frames (sigma) over which the ball of a high catch comes forward, 0 = round 1
 CHIN_UP = 0.13          # m: centre of the ball over the base of the skull = the ball at the forehead, elbows out
 
 
@@ -167,6 +168,8 @@ def keep_high(A, play):
             lift = np.maximum(gauss(lift[:, None], 3.0)[:, 0], need)
         lift = gauss(lift[:, None], 1.5)[:, 0] * smooth01((k - e['t1'] * FPS) / 5) * smooth01((fin['t0'] * FPS - k) / 6)
         room = np.maximum(0, 0.32 - ((X - head) * fw).sum(1)) * smooth01(lift / 0.08)        # not in his face
+        if KEEP_SMOOTH > 0:                                     # the step forward is as smooth as the lift (round 1: it came in within 2 frames, the ball jerked 6 -> 9 -> 5 m/s)
+            room = gauss(room[:, None], KEEP_SMOOTH)[:, 0] * smooth01((k - e['t1'] * FPS + 1) / 4)       # never before the catch
         move = lift[:, None] * np.array([0, 0, 1.0]) + room[:, None] * fw
         on = np.abs(move).max(1) > 1e-4
         for s in 'LR':
@@ -217,6 +220,9 @@ def palms_back(A):
 
 GO_WITH = 0.6          # share of the speed of the arriving ball that the palms have at the meeting (they give; V2.1: none)
 GIVE = 10              # frames before a catch in which the palms take the speed the ball will have in them (V2.1: 0, the hand met the ball with 4 to 6 m/s between them)
+RIDE = int(os.environ.get('GEV2_RIDE', 6))
+# a palm that the ball would reach before the catch whatever curve it takes: in the last RIDE (x1, 1.5, 2, 3) frames it goes to its place on the ball, straight or
+# round the ball in the frame of the ball, the way with the smallest change of speed, never inside it (GEV2_RIDE=0 = round 1 / V2.1: it stayed and the ball went through it)
 
 
 def catch_give(A, frames=GIVE):
@@ -247,9 +253,37 @@ def catch_give(A, frames=GIVE):
                 L = np.linalg.norm(path - X[q], axis=1)
                 if not (L[:-1] < HOLD - 0.002).any():
                     break
-            else:                                                     # the ball would reach this palm before the catch whatever it does: the hand stays as it was
-                out[f'{pid}.{s}@{c}'] = 'kept'
-                continue
+            else:                                                     # the ball would reach this palm before the catch whatever it does
+                if RIDE <= 1:                                         # V2.1 / round 1: the hand stays as it was (the ball goes through it)
+                    out[f'{pid}.{s}@{c}'] = 'kept'
+                    continue
+                best = None                                           # the palm takes its place on the ball early and goes back with it (gives): in the frame of the
+                for fr in (RIDE, int(1.5 * RIDE), 2 * RIDE, 3 * RIDE):  # ball, from where it is with its speed against the ball to its place, still against it; of a few
+                    k0 = c - fr                                       # lengths the one whose palm changes its speed least from one frame to the next
+                    if k0 < 2:
+                        continue
+                    qq = np.arange(k0, c + 1)
+                    r0, r1 = h.palm[k0] - X[k0], h.palm[c] - X[c]
+                    u0 = (h.palm[k0] - h.palm[k0 - 1]) - (X[k0] - X[k0 - 1])
+                    tau = (qq - k0).astype(float)
+                    rel = hermite(r0, u0, r1, np.zeros(3), float(fr), tau)
+                    a0, a1 = np.linalg.norm(r0), np.linalg.norm(r1)       # or round the ball: the direction turns, the distance closes
+                    om = np.arccos(np.clip(r0 @ r1 / max(a0 * a1, 1e-9), -1, 1))
+                    uu = smooth01(tau / fr)[:, None]
+                    dirs = (np.sin((1 - uu) * om) * r0 / a0 + np.sin(uu * om) * r1 / a1) / max(np.sin(om), 1e-6) if om > 1e-3 else np.broadcast_to(r1 / a1, (len(qq), 3))
+                    rad = hermite(np.array([a0, 0, 0]), np.array([u0 @ r0 / a0, 0, 0]), np.array([a1, 0, 0]), np.zeros(3), float(fr), tau)[:, :1]
+                    for rr in (rel, dirs * rad):
+                        pp = X[qq] + rr
+                        dd = pp - X[qq]
+                        LL = np.linalg.norm(dd, axis=1)
+                        pp = np.where((LL < HOLD)[:, None], X[qq] + dd / np.maximum(LL, 1e-9)[:, None] * HOLD, pp)
+                        jerk = float(np.linalg.norm(np.diff(np.concatenate([h.palm[k0 - 2:k0], pp, h.palm[c + 1:c + 3]]), 2, axis=0), axis=1).max()) * f
+                        if best is None or jerk < best[0]:
+                            best = (jerk, qq, pp)
+                if best is None:
+                    out[f'{pid}.{s}@{c}'] = 'kept'
+                    continue
+                _, q, path = best
             d = path - X[q]
             L = np.linalg.norm(d, axis=1)
             path = np.where((L < HOLD)[:, None], X[q] + d / np.maximum(L, 1e-9)[:, None] * HOLD, path)       # never into the ball
