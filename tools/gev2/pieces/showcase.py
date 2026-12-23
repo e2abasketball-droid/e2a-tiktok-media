@@ -28,6 +28,8 @@ import os
 import pathlib
 import sys
 
+import numpy as np
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from beatfilm import ANIM, Film, Look, Stage, blend, ride  # noqa: E402
 
@@ -176,8 +178,10 @@ def space():
 
 def worlds():
     # the same step eight times: same frames of the play, same camera, one beat each; only the world is another one
+    a, b = (Stage.get('gev2-rotation').t(f'drive.start+{q}') for q in (0.34, 0.46))
+    one = Look(['O2', 'ball'], yaw=(-112, -116), pitch=86, fov=34, tall=0.56, wide=0.8, at=(0.5, 0.54), calm=3, hold=1, push=(1.03, 0.99)).solve(Stage.get('gev2-rotation'), np.arange(17) / 30, lambda q: a + (b - a) * np.asarray(q, float) * F.bpm / 60)
     for i, (w, name) in enumerate(WORLDS):
-        F.shot(f'world{i + 1}', 80 + i, 81 + i, play='gev2-rotation', time=[(80 + i, 'drive.start+0.34'), (81 + i, 'drive.start+0.46')], cam=Look(['O2', 'ball'], yaw=(-112, -116), pitch=86, fov=34, tall=0.56, wide=0.8, at=(0.5, 0.54), calm=3, hold=1, push=(1.03, 0.99)), style=w,
+        F.shot(f'world{i + 1}', 80 + i, 81 + i, play='gev2-rotation', time=[(80 + i, a), (81 + i, b)], cam=lambda S, sec, t_of: one[:len(sec)], style=w,          # solved once: not even the size may jump
                overrides={'kits': {'O': 'navy', 'X': 'white'}}, judge=note('detail', 'the same step in eight worlds: the jump IS the idea', 'O2', 'angle', 'flight', 'line'))
     F.shot('withball', 88, 90, play='gev2-rotation', time=[(88, 'kick.release+0.07'), (90, 'kick.catch-0.13')], cam=ride('O4', back=2.2, side=0.62, up=0.3, fov=50), style='signatureV2',
            judge=note('detail', 'the camera flies with the pass', '', 'line', 'flight', 'speed'))

@@ -81,7 +81,7 @@ def test_eight_worlds_show_the_same_step(film):
         assert abs(s['time'][0][1] - W[0]['time'][0][1]) < 0.01 and abs(s['time'][-1][1] - W[0]['time'][-1][1]) < 0.01, 'the same instants of the play'
         for a, b in ((0, 0), (-1, -1)):
             p, q = s['camera'][a]['rig'], W[0]['camera'][b]['rig']
-            assert np.linalg.norm(np.subtract(p['target'], q['target'])) < 0.05 and abs(p['dist'] - q['dist']) < 0.05 and abs(p['yaw'] - q['yaw']) < 0.5, 'the same camera'
+            assert np.linalg.norm(np.subtract(p['target'], q['target'])) < 0.01 and abs(p['dist'] - q['dist']) < 0.02 and abs(p['yaw'] - q['yaw']) < 0.5, 'the same camera, not even the size may jump'
 
 
 def test_the_name_stays_at_the_end(film):
