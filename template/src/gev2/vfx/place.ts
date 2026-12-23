@@ -29,3 +29,41 @@ export const placeLabel = (S: Sample[], w: number, h: number, safe: Safe = SAFE)
   }
   return best!;
 };
+
+// ---------------------------------------------------------------- the same question on the floor, in metres (frozen pictures: bodies and nodes stand still)
+type P2 = [number, number];
+const off = (p: P2, l: P2[]) => { let m = Infinity; for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i], x = b[0] - a[0], y = b[1] - a[1], u = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1e-9))); m = Math.min(m, Math.hypot(p[0] - a[0] - x * u, p[1] - a[1] - y * u)); } return m; };
+/** quiet spot for a number of radius r beside p: the direction with the most room to bodies, lines and other numbers, near before far, inside the half court */
+export const quietSpot = (p: P2, r: number, bodies: P2[], lines: P2[][] = [], taken: P2[] = [], near = 0.8): P2 => {
+  let best: P2 = p, top = -Infinity;
+  for (const d of [near, near + 0.3, near + 0.6]) for (let i = 0; i < 16; i++) {
+    const q: P2 = [p[0] + d * Math.cos((i * Math.PI) / 8), p[1] + d * Math.sin((i * Math.PI) / 8)];
+    const room = Math.min(...bodies.map((b) => Math.hypot(b[0] - q[0], b[1] - q[1]) - 0.42 - r), ...taken.map((b) => Math.hypot(b[0] - q[0], b[1] - q[1]) - 2.2 * r), ...lines.map((l) => off(q, l) - r - 0.06), 0.3);
+    const v = room - 0.1 * d - 4 * (Math.max(0, Math.abs(q[0]) - 7.3) + Math.max(0, 0.3 - q[1]));
+    if (v > top + 1e-9) { top = v; best = q; }
+  }
+  return best;
+};
+export type Spot = {at: P2; align: CanvasTextAlign; box: number[]};
+/** one place per word beside its numbered node (cap height `size`, metres): right, left, below, above, the first that touches no node, no other word and few lines.
+ *  rt / dn = right and lower edge of the picture on the floor. Boxes: [x0, y0, x1, y1] along rt and dn */
+export const wordSpots = (nodes: P2[], words: (string | undefined)[], size: number, rt: P2, dn: P2, r = 0.36): (Spot | null)[] => {
+  const U = nodes.map((p): P2 => [p[0] * rt[0] + p[1] * rt[1], p[0] * dn[0] + p[1] * dn[1]]), done: number[][] = [], h = size * 1.25, g = r + 0.14;
+  const over = (a: number[], b: number[]) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  return U.map((p, i) => {
+    const t = words[i];
+    if (!t) return null;
+    const w = size * (0.56 * t.length + 0.1), v = h / 2 + r * 0.95 + 0.06, C: [number, number, CanvasTextAlign][] = [[g, 0, 'left'], [-g, 0, 'right'], [0, v, 'center'], [0, -v, 'center'], [r * 0.8, v * 0.86, 'left'], [-r * 0.8, v * 0.86, 'right'], [r * 0.8, -v * 0.86, 'left'], [-r * 0.8, -v * 0.86, 'right'], [g + 0.5, 0, 'left'], [-g - 0.5, 0, 'right'], [0, v + 0.55, 'center'], [0, -v - 0.55, 'center']];
+    let best: Spot | null = null, low = Infinity;
+    C.forEach(([x, y, align], k) => {
+      const a = p[0] + x, x0 = align === 'left' ? a : align === 'right' ? a - w : a - w / 2, box = [x0, p[1] + y - h / 2, x0 + w, p[1] + y + h / 2];
+      let c = 0.015 * k;
+      for (const b of done) c += 10 * over(box, b);
+      U.forEach((q) => { c += 12 * over(box, [q[0] - r, q[1] - r, q[0] + r, q[1] + r]); });
+      for (let j = 1; j < U.length; j++) for (let s = 1; s < 12; s++) { const l = [U[j - 1][0] + ((U[j][0] - U[j - 1][0]) * s) / 12, U[j - 1][1] + ((U[j][1] - U[j - 1][1]) * s) / 12]; if (l[0] > box[0] && l[0] < box[2] && l[1] > box[1] && l[1] < box[3]) c += 0.12; }
+      if (c < low - 1e-9) { low = c; const m: P2 = [rt[0] * a + dn[0] * (p[1] + y), rt[1] * a + dn[1] * (p[1] + y)]; best = {at: m, align, box}; }
+    });
+    done.push(best!.box);
+    return best;
+  });
+};
