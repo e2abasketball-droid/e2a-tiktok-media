@@ -42,7 +42,7 @@ if (argv[0] === '--worker') {
   const repeat = !pick && a > J.first ? a - 1 : -1, {makeCancelSignal, openBrowser, renderFrames, selectComposition} = await import('@remotion/renderer');
   const HS = process.env.GEV2_BROWSER ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', chromiumOptions = {gl: process.env.GEV2_GL ?? 'swangle'}, t0 = Date.now();
   const browser = await openBrowser('chrome', {browserExecutable: HS, chromiumOptions});
-  const common = {serveUrl: J.serveUrl, inputProps: J.props, puppeteerInstance: browser, browserExecutable: HS, chromiumOptions, timeoutInMilliseconds: 280000, logLevel: 'error'};
+  const common = {serveUrl: J.serveUrl, inputProps: J.props, puppeteerInstance: browser, browserExecutable: HS, chromiumOptions, timeoutInMilliseconds: 280000, logLevel: process.env.GEV2_LOG ?? 'error'};
   const composition = await selectComposition({id: J.comp ?? 'Gev2Edit', ...common}), {cancelSignal, cancel} = makeCancelSignal();
   if (!pick) fs.writeFileSync(path.join(J.dir, 'meta.json'), JSON.stringify({total: composition.durationInFrames, fps: composition.fps, width: composition.width, height: composition.height}));
   let n = 0, late = false, end = a - 1, t1 = Date.now();
@@ -55,7 +55,7 @@ if (argv[0] === '--worker') {
       if (!n++) t1 = Date.now(); else end = f;
       if (f < b && (Date.now() - t0) / 1000 > (J.budget ?? 85)) { late = true; cancel(); }
     },
-    onBrowserLog: (l) => { if (l.type === 'error') console.log('[browser]', l.text.slice(0, 500)); }, ...common}).catch((e) => { if (!late) throw e; });
+    onBrowserLog: (l) => { if (l.type === 'error' || l.text.startsWith('gev2 adapt') || l.text.startsWith('gev2 frame')) console.log('[browser]', l.text.slice(0, 500)); }, ...common}).catch((e) => { if (!late) throw e; });
   await browser.close({silent: true}).catch(() => {});
   console.log(`${pick ? `${n} of ${pick.length} pictures` : `frames ${a}-${end}`}: ${((Date.now() - t1) / 1000 / Math.max(1, n - 1)).toFixed(2)} s/frame, hold ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   process.exit(0);
