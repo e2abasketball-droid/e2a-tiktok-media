@@ -27,6 +27,10 @@ export const LIES = {/** play seconds the clock may step back at a cut */ back: 
 /** a sign that the viewer sees: a transition that is not a cut, or a word */
 const SIGN = /\b(replay|again|once more|rewind|back|one more time)\b/i;
 
+/** the words of an edit with their seconds: subtitles, titles, closing line (a sign like AGAIN or REPLAY is looked for in them) */
+export const wordsOf = (e: {layers?: {type?: string; t0?: number; t1?: number; args?: {cues?: {t0: number; t1: number; text: string}[]; text?: string; line?: string; lines?: string[]}}[]}): {t0: number; t1: number; text: string}[] =>
+  (e.layers ?? []).flatMap((l) => (l.type === 'subtitles' ? l.args?.cues ?? [] : [l.args?.text, ...(l.args?.lines ?? []), l.args?.line].some(Boolean) ? [{t0: l.t0 ?? 0, t1: l.t1 ?? 1e9, text: [l.args?.text, ...(l.args?.lines ?? []), l.args?.line].filter(Boolean).join(' ')}] : []));
+
 export const checkContinuity = (shots: (Shot | null)[], o: EditLite = {}): Lie[] => {
   const F: Lie[] = [], fps = o.fps ?? 30;
   let at = 0;
@@ -84,7 +88,9 @@ export const checkContinuity = (shots: (Shot | null)[], o: EditLite = {}): Lie[]
     const s = B.x.stage, allow = new Set([...B.allow, ...(T?.allow ?? [])]), say = (level: Lie['level'], code: Lie['code'], value: number, text: string) => F.push({level, code, shot: k + 2, clip: +B.at.toFixed(2), play: +B.ta.toFixed(2), text, value: +value.toFixed(2)});
     const words = [...(o.words ?? []), ...(B.x.spec.labels ?? []).map((l) => ({text: l.text, t0: B.at + (l.clip?.[0] ?? 0), t1: B.at + (l.clip?.[1] ?? 9)}))].filter((w) => w.t0 < B.at + 0.7 && w.t1 > B.at + 0.2).map((w) => w.text).join(' ');
     const sign = (!!T?.type && T.type !== 'cut' && T.type !== 'hard') || SIGN.test(words), back = A.tb - B.ta, again = back > LIES.back;
-    if (again && !sign && !allow.has('replay') && look(A.x) === look(B.x)) say(back > 0.25 ? 'FAIL' : 'WARN', 'time-back', back, `time runs ${back.toFixed(2)} s back at this cut and nothing tells the viewer that it is a replay (a transition or the word REPLAY, slower than the first time)`);
+    // time can only run back for the eye when something of the picture before is seen again: a row of close views of five different men is no replay
+    const vA = viewOf(A.b, aspectOf(A.x.spec)), vB = viewOf(B.a, aspectOf(B.x.spec)), twice = s.ids.some((id) => inside(vA, [s.body(id, A.tb).chest]) && inside(vB, [s.body(id, B.ta).chest])) || (inside(vA, [s.ball(A.tb)]) && inside(vB, [s.ball(B.ta)]));
+    if (again && twice && !sign && !allow.has('replay') && look(A.x) === look(B.x)) say(back > 0.25 ? 'FAIL' : 'WARN', 'time-back', back, `time runs ${back.toFixed(2)} s back at this cut and nothing tells the viewer that it is a replay (a transition or the word REPLAY, slower than the first time)`);
     // where the attack goes in the picture: from the ball to the basket, the same ball for both cameras
     const ball = s.ball(B.ta), P = (c: Cam3) => { const v = viewOf(c, aspectOf(B.x.spec)); return RIM_LINE(c, ball, v); }, p = P(A.b), q = P(B.a), swing = Math.abs(deg(Math.atan2(p.dir[0] * q.dir[1] - p.dir[1] * q.dir[0], p.dir[0] * q.dir[0] + p.dir[1] * q.dir[1])));
     const quiet = sign && again;                                      // a marked replay may show the other side

@@ -108,8 +108,8 @@ export const PRESETS = {
     sides: () => [[35, 75], [-75, -35]],
     opts: (s) => ({need: near(s, true), pitch: [86, 92], fov: [32, 40], goal: 0.44, max: 0.56, min: 0.3, calm: [0.6, 0.9, 1.3], accel: 1.6, low: 0.45, high: 1.5, aim: 0.53, safe: {t: 0.08, b: 0.14}, read: 1.2}), moves: [{move: 'handheld', amount: 0.5}]},
   socialTrack: {role: 'action', about: 'V2.1: runs with one player like a dolly beside the court, from the side: his whole body, his steps, the floor going by',
-    sides: () => [[62, 100], [-100, -62]],
-    opts: (s, p, t) => { const id = hero(s, p, t); return {need: () => ({ids: [id], ball: s.holder(mid(p, t)) === id, fixed: true}), pitch: [82, 88], fov: [30, 38], goal: 0.5, max: 0.62, min: 0.35, calm: [0.5, 0.8, 1.1], accel: 2, low: 0.7, high: 2.2, aim: 0.53, safe: {t: 0.08, b: 0.14, l: 0.12, r: 0.12}, read: 1}; }, moves: [{move: 'handheld', amount: 0.5}]},
+    sides: () => [[45, 100], [-100, -45]],
+    opts: (s, p, t) => { const id = hero(s, p, t); return {need: (x) => ({ids: [id], ball: s.holder(x) === id, fixed: true}), pitch: [78, 88], fov: [30, 38], goal: 0.5, max: 0.62, min: 0.35, calm: [0.5, 0.8, 1.1], accel: 2, low: 0.7, high: 2.2, aim: 0.53, safe: {t: 0.08, b: 0.14, l: 0.12, r: 0.12}, read: 1}; }, moves: [{move: 'handheld', amount: 0.5}]},
   socialShoulder: {role: 'hero', about: 'V2.1: over the shoulder of the man with the ball, 20 to 40 degrees beside his back (straight behind him his body hides the ball): what he sees, his man, the basket',
     sides: (s, p, t) => { const k = mid(p, t), y = behindYaw(s, hero(s, p, t), k); return [[y + 20, y + 40], [y - 40, y - 20]]; },
     opts: (s, p, t) => { const id = hero(s, p, t); return {need: (x) => ({ids: [id, guard(s, id, x, 4)].filter((q): q is string => !!q), ball: true, rim: true, fixed: true}), pitch: [76, 84], fov: [38, 46], goal: 0.4, max: 0.6, min: 0.24, calm: [0.7, 1.1, 1.6], accel: 1.4, low: 1, high: 3, aim: 0.55, safe: {t: 0.07, b: 0.13}, read: 1.2}; }, moves: [{move: 'handheld', amount: 0.5}]},
@@ -142,7 +142,7 @@ export const make = (name: PresetName, s: Stage, p: PresetParams = {}): Made => 
   let f = solve(full), hint = '';
   // V2.1, players at least `min` tall where the geometry allows it: whoever is smaller than that in the solved picture and may be left out is left out, then the camera comes nearer (twice at most)
   if (/^tactical[MWL]/.test(name) && full.need && !ids) {
-    const gone = new Set<string>(), floor = full.min ?? 0.14;
+    const gone = new Set<string>(), floor = full.min ?? 0.14, all = f;
     for (let turn = 0; turn < 2; turn++) {
       const H = new Map<string, {h: number; n: number; stay: boolean}>(), n = Math.max(6, Math.round(seconds / 0.15));
       for (let i = 0; i <= n; i++) { const c = (i / n) * seconds, t = at(c), q = f.need(c), v = viewOf(toCam(f.path(c)), full.aspect ?? PORTRAIT); q.ids.forEach((id, k) => { const Y = s.points(id, t).map((x) => v(x).y), w = H.get(id) ?? {h: 0, n: 0, stay: false}; w.h += Math.max(...Y) - Math.min(...Y); w.n++; w.stay ||= k < (q.keep ?? 1); H.set(id, w); }); }
@@ -153,6 +153,7 @@ export const make = (name: PresetName, s: Stage, p: PresetParams = {}): Made => 
       small.forEach((id) => gone.add(id));
       f = g;
     }
+    if (gone.size && f.mean < floor) { f = all; gone.clear(); }  // still too small without them: then nobody is left out
     if (gone.size) hint = `${[...gone].join(', ')} would be under ${Math.round(100 * floor)} % of the height: not kept in the picture on purpose`;
     if (f.mean < floor) hint += `${hint ? '; ' : ''}the players are ${Math.round(100 * f.mean)} % tall: this view is too narrow for a play of this width, try tacticalWing (bestTactical chooses)`;
   }
