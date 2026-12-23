@@ -1,9 +1,10 @@
 // E2A Graphics Engine V2: finished file from an edit (Gev2Edit JSON, docs/graphics-engine-v2/EDIT.md).
 //   node scripts/gev2-export.mjs edit.json out.mp4 [--preset reel|tiktok|shorts|learn|square|draft|master] [--serve <bundle>] [--scale 1]
-//        [--segment 45] [--range 0-89] [--tier PRODUCTION] [--frames <dir>] [--ask 1] [--plan] [--lint] [--force]
+//        [--segment 45] [--range 0-89] [--tier PRODUCTION] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force]
 // The piece is rendered in segments (one short hold of tools/gev2/lock.sh each) as single FRAMES and encoded once at the end: there is no
 // join in the video stream. Every frame is a pure function of its number; the first frame of a segment repeats the last one of the segment
 // before and both are compared (`joins` in the report). Start again after a stop: frames that exist are not rendered twice.
+// --budget 85 = a hold of the lock ends after 85 s at the latest; what is left of the segment queues again.
 // --ask 3 = three segments wait for the lock at the same time (still one renders); --plan = only write the segment jobs (<frames>/seg_*.json,
 // run each with `tools/gev2/lock.sh node scripts/gev2-export.mjs --worker <job>`) and leave.
 // The rules of EDIT.md that a machine can check are checked first: a FAIL stops the export (--force goes on), --lint only prints them.
@@ -19,19 +20,30 @@ const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf(`--
 const name = (f, ext) => `f${String(f).padStart(5, '0')}.${ext}`;
 
 if (argv[0] === '--worker') {
-  // one segment, inside the lock
-  const J = JSON.parse(fs.readFileSync(argv[1], 'utf8')), {openBrowser, renderFrames, selectComposition} = await import('@remotion/renderer');
-  const HS = process.env.GEV2_BROWSER ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', chromiumOptions = {gl: process.env.GEV2_GL ?? 'swangle'};
+  // one hold of the lock: goes on with the first missing frame of its segment, stops when the time is over
+  const J = JSON.parse(fs.readFileSync(argv[1], 'utf8')), has = (f) => fs.existsSync(path.join(J.dir, name(f, J.ext)));
+  let a = J.from, b;
+  while (a <= J.to && has(a)) a++;
+  if (a > J.to) { console.log(`frames ${J.from}-${J.to}: there already`); process.exit(0); }
+  for (b = a; b < J.to && !has(b + 1);) b++;
+  const repeat = a > J.first ? a - 1 : -1, {makeCancelSignal, openBrowser, renderFrames, selectComposition} = await import('@remotion/renderer');
+  const HS = process.env.GEV2_BROWSER ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', chromiumOptions = {gl: process.env.GEV2_GL ?? 'swangle'}, t0 = Date.now();
   const browser = await openBrowser('chrome', {browserExecutable: HS, chromiumOptions});
   const common = {serveUrl: J.serveUrl, inputProps: J.props, puppeteerInstance: browser, browserExecutable: HS, chromiumOptions, timeoutInMilliseconds: 280000, logLevel: 'error'};
-  const composition = await selectComposition({id: 'Gev2Edit', ...common}), last = Math.min(J.to, composition.durationInFrames - 1), t0 = Date.now();
+  const composition = await selectComposition({id: 'Gev2Edit', ...common}), {cancelSignal, cancel} = makeCancelSignal();
   fs.writeFileSync(path.join(J.dir, 'meta.json'), JSON.stringify({total: composition.durationInFrames, fps: composition.fps, width: composition.width, height: composition.height}));
-  let n = 0;
-  if (J.from <= last) await renderFrames({composition, outputDir: null, imageFormat: J.frames, ...(J.frames === 'jpeg' ? {jpegQuality: 96} : {}), concurrency: 1, scale: J.scale, frameRange: [J.from, last], onStart: () => {}, onFrameUpdate: () => {},
-    onFrameBuffer: (b, f) => { n++; const o = path.join(J.dir, f === J.repeat ? `join${name(f, J.ext)}` : name(f, J.ext)); fs.writeFileSync(`${o}.tmp`, b); fs.renameSync(`${o}.tmp`, o); },
-    onBrowserLog: (l) => { if (l.type === 'error') console.log('[browser]', l.text.slice(0, 500)); }, ...common});
-  await browser.close({silent: true});
-  console.log(`frames ${J.from}-${last}: ${((Date.now() - t0) / 1000 / Math.max(1, n)).toFixed(2)} s/frame`);
+  let n = 0, late = false, end = a - 1, t1 = Date.now();
+  await renderFrames({composition, outputDir: null, imageFormat: J.frames, ...(J.frames === 'jpeg' ? {jpegQuality: 96} : {}), concurrency: 1, scale: J.scale, frameRange: [repeat < 0 ? a : repeat, Math.min(b, composition.durationInFrames - 1)], onStart: () => {}, onFrameUpdate: () => {}, cancelSignal,
+    onFrameBuffer: (pic, f) => {
+      if (late) return;
+      const o = path.join(J.dir, f === repeat ? `join${name(f, J.ext)}` : name(f, J.ext));
+      fs.writeFileSync(`${o}.tmp`, pic); fs.renameSync(`${o}.tmp`, o);
+      if (!n++) t1 = Date.now(); else end = f;
+      if (f < b && (Date.now() - t0) / 1000 > (J.budget ?? 85)) { late = true; cancel(); }
+    },
+    onBrowserLog: (l) => { if (l.type === 'error') console.log('[browser]', l.text.slice(0, 500)); }, ...common}).catch((e) => { if (!late) throw e; });
+  await browser.close({silent: true}).catch(() => {});
+  console.log(`frames ${a}-${end}: ${((Date.now() - t1) / 1000 / Math.max(1, n - 1)).toFixed(2)} s/frame, hold ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   process.exit(0);
 }
 
@@ -58,14 +70,16 @@ for (let a = first; a <= end; ) {
   if (have(a)) { a++; continue; }
   let b = Math.min(end, a + seg - 1);
   while (b > a && have(b)) b--;
-  const repeat = a > first ? a - 1 : -1, j = path.join(dir, `seg_${name(a, 'json')}`);
-  fs.writeFileSync(j, JSON.stringify({serveUrl, props, dir, from: repeat < 0 ? a : repeat, to: b, repeat, scale, frames: P.frames, ext}));
-  jobs.push(j);
+  const j = path.join(dir, `seg_${name(a, 'json')}`);
+  fs.writeFileSync(j, JSON.stringify({serveUrl, props, dir, first, from: a, to: b, scale, frames: P.frames, ext, budget: Number(opt('budget', 85))}));
+  jobs.push([j, a, b]);
   a = b + 1;
 }
-if (argv.includes('--plan')) { console.log(jobs.join('\n')); process.exit(0); }
-const work = (j) => new Promise((ok, no) => { const c = spawn(path.join(R, 'tools/gev2/lock.sh'), ['node', 'scripts/gev2-export.mjs', '--worker', j], {cwd: T}); let o = ''; c.stdout.on('data', (d) => { o += d; }); c.stderr.on('data', (d) => { o += d; });
+if (argv.includes('--plan')) { console.log(jobs.map((j) => j[0]).join('\n')); process.exit(0); }
+const hold = (j) => new Promise((ok, no) => { const c = spawn(path.join(R, 'tools/gev2/lock.sh'), ['node', 'scripts/gev2-export.mjs', '--worker', j], {cwd: T}); let o = ''; c.stdout.on('data', (d) => { o += d; }); c.stderr.on('data', (d) => { o += d; });
   c.on('close', (code) => { const l = o.trim(); console.log(l); log.push(l.split('\n').at(-1)); if (code) no(new Error(`${j}: ${l.slice(-2500)}`)); else ok(); }); });
+const left = (a, b) => { let k = 0; for (let f = a; f <= b; f++) if (!have(f)) k++; return k; };
+const work = async ([j, a, b]) => { for (let k = left(a, b); k; ) { await hold(j); const q = left(a, b); if (q === k) throw new Error(`${j}: a whole hold of the lock without a new frame`); k = q; } };
 const line = [...jobs];
 await Promise.all(Array.from({length: Number(opt('ask', 1))}, async () => { while (line.length) await work(line.shift()); }));
 const M = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')), n = end - first + 1, missing = Array.from({length: n}, (_, i) => first + i).filter((f) => !have(f));

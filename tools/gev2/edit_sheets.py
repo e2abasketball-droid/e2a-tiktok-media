@@ -8,6 +8,7 @@
   python3 tools/gev2/edit_sheets.py world [name ...]        World Type in the scene (real 3D renders; TIER, PX)
   python3 tools/gev2/edit_sheets.py spec demo > demo.json   the demo edit as JSON (render it with template/scripts/gev2-export.mjs)
 Environment: SERVE (bundle, default /tmp/gev2/bundle/edit), OUT (default /tmp/gev2/out/edit), SCALE. Renders go through tools/gev2/lock.sh.
+MODE=jobs only writes the job files (for gev2-stills.mjs, when the queue is managed by hand), MODE=sheet only puts pictures that exist on the sheet.
 The grounds are A4 athletes on the baked plays gev2-spain and gev2-hammer ($GEV2_ANIM when the bundle is made).
 """
 import json, os, shutil, subprocess, sys
@@ -37,7 +38,13 @@ PLATES = {  # name: play, play second, camera
 def run(jobs, scale, name):
     f = OUT / f'_{name}.json'
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps({'serveUrl': SERVE, 'comp': 'Gev2Edit', 'scale': scale, 'jobs': jobs}))
+    mode = os.environ.get('MODE')
+    if mode != 'sheet':
+        f.write_text(json.dumps({'serveUrl': SERVE, 'comp': 'Gev2Edit', 'scale': scale, 'jobs': jobs}))
+    if mode == 'jobs':
+        print(f, file=sys.stderr)
+    if mode:
+        return [j['out'] for j in jobs if mode == 'sheet' and os.path.exists(j['out'])]
     r = subprocess.run([str(R / 'tools/gev2/lock.sh'), 'node', 'scripts/gev2-stills.mjs', str(f)], cwd=R / 'template', capture_output=True, text=True)
     bad = [l for l in r.stdout.splitlines() if not l.startswith('ok')]
     print('\n'.join(l[:900] for l in bad) or f'{name}: {len(jobs)} stills', file=sys.stderr)
@@ -101,6 +108,8 @@ CUTS = {  # args, plate of A, plate of B
 
 def sheet(files, names, cols, cell, out, label=34):
     from PIL import Image, ImageDraw, ImageFont
+    if not files:
+        return
     font = ImageFont.truetype(str(next(Path('/usr/share/fonts').rglob('Inter-SemiBold.otf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')), 20)
     w, h = cell
     rows = (len(files) + cols - 1) // cols
@@ -139,6 +148,7 @@ def transitions(only=()):
     ok = []
     for i in range(0, len(jobs), 21):  # two short holds of the lock instead of a long one
         ok += run(jobs[i:i + 21], float(os.environ.get('SCALE', 0.34)), f'cuts{i}')
+    names = [n for n, j in zip(names, jobs) if j['out'] in ok]
     sheet(ok, names, 6 if len(ok) > 6 else max(3, len(ok)), (330, 587), OUT / ('sheet_transitions.jpg' if not only else 'sheet_transitions_part.jpg'))
 
 
@@ -184,7 +194,7 @@ def demo():
     """the proof: two plays, three shots, World Type, one sports graphic at a time, subtitles, closing card. 11 s"""
     orbit = lambda at, target, dist, pitch, yaw, fov=42: {'at': at, 'rig': {'type': 'orbit', 'target': target, 'dist': dist, 'pitch': pitch, 'yaw': yaw, 'fov': fov}, 'ease': 'inOut'}
     a = shot('gev2-spain', 0, 1, [orbit(0, [-0.05, 5.4, 1.45], 10.4, 81, 1), orbit(2.9, [-0.55, 5.4, 1.45], 9.0, 80.5, 5)], 2.9,
-             fx=[{'fx': 'worldType', 'args': {'lines': ['Spain'], 'from': 0.1, 'fit': 0.96, 'fitAt': 1.5, 'at': [0, -1.1], 'yaw': 3}}])
+             fx=[{'fx': 'worldType', 'args': {'lines': ['Spain'], 'from': 0.1, 'fit': 0.96, 'fitAt': 1.5, 'at': [0, -1.1], 'yaw': 3}}], focus=[{'at': 0, 'on': [0, 3.0, 1.2], 'aperture': 0.07, 'range': 8}])
     a['time'] = [[0, 1.0], [1.6, 2.3], [2.9, 3.02]]
     b = shot('gev2-spain', 0, 1, [orbit(0, [-1.25, 5.6, 1.0], 14.2, 57, 4), orbit(4.2, [-1.55, 4.8, 1.0], 12.6, 60, 9)], 4.2)
     b['time'] = [[0, 2.95], [0.85, 3.62], [3.2, 3.93], [4.2, 4.7]]                       # nearly still while he decides
