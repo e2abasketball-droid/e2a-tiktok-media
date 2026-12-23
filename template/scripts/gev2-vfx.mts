@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import {calmFor, effect, EFFECTS, effectFor, join, own} from '../src/gev2/vfx/catalogue.ts';
 import type {Items} from '../src/gev2/vfx/catalogue.ts';
-import {direct} from '../src/gev2/vfx/director.ts';
+import {direct, holders} from '../src/gev2/vfx/director.ts';
 import {groundAt} from '../src/gev2/vfx/geom.ts';
 
 const argv = process.argv.slice(2), cmd = argv[0], [id, out] = cmd === 'book' ? ['', argv[1]] : [argv[1], argv[2]];
@@ -104,10 +104,10 @@ else if (cmd === 'atlas') {
   let yaw = 8;
   d.beats.forEach((b, i) => {
     const e = b.event && intel.events.find((q: any) => q.id === b.event), ids = b.kind === 'setup' ? ['O1', ...(d.beats[1]?.players ?? [])] : b.kind === 'payoff' ? [...b.players, 'rim'] : e ? [...effectFor(e)!.cast(e).filter(Boolean), ...(b.kind === 'decision' ? ['rim'] : [])] : b.players;
-    const P = ids.flatMap((p) => (p === 'rim' ? [[0, 1.6]] : [b.t[0], (b.t[0] + b.t[1]) / 2].map((t) => pos(p, t))));
+    const ball = holders(play).find((h) => h.from <= b.t[0] + 0.01 && h.to > b.t[0]), P = [...new Set([...ids, ...(ball ? [ball.player] : [])])].flatMap((p) => (p === 'rim' ? [[0, 1.6]] : [b.t[0], (b.t[0] + b.t[1]) / 2].map((t) => pos(p, t))));
     let best = 1e9, y = yaw;
-    for (let k = -28; k <= 28; k += 4) { const c = fit(P, k, 57, 11, 18).dist + 0.06 * Math.abs(k - yaw); if (c < best) { best = c; y = k; } }
-    const {target, dist} = fit(P, y, 57, 11, 18);
+    for (let k = -28; k <= 28; k += 4) { const c = fit(P, k, 57, 11, 60).dist + 0.05 * Math.abs(k - yaw); if (c < best) { best = c; y = k; } }
+    const {target, dist} = fit(P, y, 57, 11, 21);
     yaw = y;
     cam.push({at: b.clip[0] + (i ? 0.3 : 0), ease: 'inOut', rig: {type: 'orbit', target, dist, pitch: 57, yaw, fov: 42}}, {at: b.clip[1] - 0.25, ease: 'linear', rig: {type: 'orbit', target, dist: dist * 0.95, pitch: 57.5, yaw: yaw + 1.5, fov: 42}});
   });
