@@ -138,7 +138,8 @@ def space():
            judge=note('tactical', 'three attackers on one side pull three of the zone over', 'O3 O5 X4 X5'))
     F.shot('read', 72, 78, play='gev2-zone23', time=[(72, 'DECISION-0.32'), (72.7, 'DECISION'), (77.0, 'DECISION+0.004'), (78, 'dump.release+0.10')],
            cam=Look(['O1:core', 'O3:core', 'O4:core', 'rim'], yaw=(-64, -94), pitch=(64, 58), fov=40, tall=0.74, wide=0.84, at=(0.5, 0.56), calm=0.9), style='darkElite',
-           effects=[{'effect': 'decisionTree', 'event': 'decision-28', 'beats': [0.75, 5.0], 'frozen': True}],
+           effects=[{'effect': 'decisionTree', 'event': 'decision-28', 'beats': [0.75, 5.0], 'frozen': True,
+                     'place': {'SHOT': {'dx': 0, 'dy': 104, 'at': 'feet'}}}],          # under the ring: the arc of the lob crosses the place above it
            judge=note('tactical', 'the ball stands still, the three options appear: all of them in the picture', 'O1 O3 O4', 'flight'))
     F.shot('paid', 78, 80, play='gev2-zone23', time=[(78, 'dump.catch-0.12'), (80, 'finish.make-0.1')], cam=Look(['O4', 'ball', 'rim'], yaw=(-162, -148), pitch=87, fov=64, tall=0.74, wide=0.80, at=(0.5, 0.52), calm=0.7), style='darkElite',
            judge=note('action', 'the option that was open', 'O4', 'flight', 'line', 'size'))

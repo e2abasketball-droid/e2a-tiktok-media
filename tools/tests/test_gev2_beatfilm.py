@@ -83,6 +83,22 @@ class BeatFilm(unittest.TestCase):
         u, v = e['shots'][1]['camera'][-1]['rig'], e['shots'][2]['camera'][0]['rig']
         self.assertLess(np.linalg.norm(np.subtract(u['target'], v['target'])), 0.05)     # one move through both worlds
 
+    def test_a_word_of_an_effect_can_be_placed_by_hand(self):
+        e = next(q for q in Stage.get('gev2-iso').intel['events'] if q['id'].startswith('decision'))
+
+        def words(**more):
+            F = Film(bpm=126, tail=0.5)
+            F.shot('a', 0, 8, play='gev2-iso', time=[(0, e['t0']), (8, e['t0'] + 0.1)], cam=Look(['O2:core'], yaw=20, calm=0.1), style='signatureV2',
+                   effects=[{'effect': 'decisionTree', 'event': e['id'], 'beats': [0.5, 7.5], 'frozen': True, **more}])
+            with tempfile.TemporaryDirectory() as d:
+                F.write(str(pathlib.Path(d) / 'a.json'))
+                return json.loads((pathlib.Path(d) / 'a.json').read_text())['shots'][0]['labels']
+        free = words()
+        name = free[0]['text']
+        put = words(place={name: {'dx': 10, 'dy': 90, 'at': 'feet'}})
+        self.assertEqual({k: put[0][k] for k in ('dx', 'dy', 'at')}, {'dx': 10, 'dy': 90, 'at': 'feet'})
+        self.assertEqual(put[1:], free[1:])                                              # the other words keep their own place
+
 
 if __name__ == '__main__':
     unittest.main()

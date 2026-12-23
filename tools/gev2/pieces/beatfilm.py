@@ -376,7 +376,7 @@ class Film:
             for e in g['effects']:
                 b = e['beats']
                 self.fx_requests.append({'shot': len(shots), 'play': g['play'], 'effect': e['effect'], 'event': e.get('event'), 'clip': [max(0.0, conv(g['b0'] + b[0])), conv(g['b0'] + b[1])], 'frozen': bool(e.get('frozen')), 'words': e.get('words', True),
-                                         **{q: e[q] for q in ('args', 'calm', 'drop') if q in e}})
+                                         **{q: e[q] for q in ('args', 'calm', 'drop', 'place') if q in e}})
             spec['id'] = g['name'] + (f'-{st}' if st else '')
             if cut and cut != 'cut' and i:
                 c = {'type': cut} if isinstance(cut, str) else dict(cut)
