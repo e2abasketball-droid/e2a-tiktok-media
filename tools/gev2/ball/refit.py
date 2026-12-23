@@ -404,7 +404,8 @@ class Refit:
                 near = [k for k in self.team if k == pid or np.linalg.norm((self.A.players[k].hips - hip)[i0:i1, :2], axis=1).min() < 1.4]
                 legs = [c for k in near for c in self.caps(k) if c[0][:4] in ('thig', 'shin', 'foot')]
                 mid = int(0.5 * (w[0] + w[1]) * fps)
-                d = D.Dribble(tr, fps, w[0], w[1], floors, sides, legs, limit=0.08, leg_limit=self.dw, out={'R': rt[mid], 'L': -rt[mid]}, arm=self.arm(pid), kinds=kinds)
+                d = D.Dribble(tr, fps, w[0], w[1], floors, sides, legs, limit=0.08, leg_limit=self.dw, out={'R': rt[mid], 'L': -rt[mid]}, arm=self.arm(pid), kinds=kinds,
+                              feet={c[0][4:5]: (c[1], c[2]) for c in self.caps(pid) if c[0][:4] == 'foot'}, frame=self.frame(pid))
                 if nat:
                     self.live.setdefault(pid, []).append(d)
                     r = np.random.default_rng(7 + sum(ord(c) for c in pid) + int(100 * w[0]))

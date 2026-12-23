@@ -321,10 +321,11 @@ def straighten(qc, lim, k=0.65):
     return qc
 
 
-def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, iters=2, return_dbg=False, still=(), stride=None):
+def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, iters=2, return_dbg=False, still=(), stride=None, soft=None):
     """returns corrected qc, hips and the feet track (n, 2, 4). held: [(gather, release)] of a player who ends a dribble or catches on the run;
     still: [(from, to)] frames of a screen he sets: no step; stride (n,): a foot farther than this from its hip joint (m, horizontal) is released: a low
-    body would else make lunges out of the captured steps"""
+    body would else make lunges out of the captured steps; soft (n, 2): 1 = added frames of a stance (ground.py), they do not
+    move the spot on which the foot stands, 2 = an added step; both may be farther from the hip"""
     n = len(qc)
     qc, hips = qc.copy(), hips.copy()
     P = fk(rig, qc, hips, sc)
@@ -388,6 +389,8 @@ def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, i
             tc = con[b:e, i, 1]
             w = np.hanning(len(k) + 2)[1:-1] + 0.05
             w = w * np.where(tc, 1.0, 0.25)
+            if soft is not None and not (soft[b:e, i] == 1).all():
+                w = w * np.where(soft[b:e, i] == 1, 1e-4, 1.0)
             A = (ball[k, :2] * w[:, None]).sum(0) / w.sum()
             if widen is not None and widen[k].max() > 0:       # a screener stands wide: anchor moved sideways, away from the other foot
                 o = (balls[1 - i][k, :2]).mean(0)
@@ -424,13 +427,13 @@ def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, i
             r = leg * reach
             nd = v[:, 2] - np.sqrt(np.maximum(r * r - np.minimum(np.linalg.norm(v[:, :2], axis=1), r * 0.995) ** 2, 1e-6))
             if stride is not None:
-                nd = np.maximum(nd, np.where(np.linalg.norm(v[:, :2], axis=1) > stride[k], 1.0, 0.0))
+                nd = np.maximum(nd, np.where((np.linalg.norm(v[:, :2], axis=1) > stride[k]) & (soft is None or soft[b:e, i] == 0), 1.0, 0.0))
             return A, yy, pp, Q, bpt, nd
 
         for (b, e) in rs:
             for _ in range(5):                # a foot the body has left behind (or that lands too far ahead) is released, the pelvis is not pulled down to it
                 A, yy, pp, Q, bpt, nd = lock(b, e)
-                bad = nd > 0.055 * sc
+                bad = nd > (0.055 if soft is None else 0.055 + 0.05 * (soft[b:e, i] > 0)) * sc
                 if not bad.any() or e - b <= 5:
                     break
                 g = np.where(~bad)[0]

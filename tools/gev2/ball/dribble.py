@@ -91,6 +91,7 @@ def make_bounce(h0, h1, fps, tf, sol, s0, s1, kappa=KAPPA, shift=None, kind='dri
 
 
 FAR = 0.26         # m: largest sideways move of a dribble whose hand track goes over the legs (reported)
+ROUND = 0.40       # m: the same for a dribble that would hit the floor between his feet
 
 
 def leg_shift(b, legs, fps, margin=0.03, out=None):
@@ -107,6 +108,21 @@ def leg_shift(b, legs, fps, margin=0.03, out=None):
             v = (P[i] - q[i]) * [1, 1, 0]
             push = norm(v if out is None else v + np.asarray(out) * 0.15) * max(0.0, margin - g[i])
     return push, worst
+
+
+def between(b, feet, frame, fps):
+    """m: how far the floor contact of a dribble of one hand lies under the body, inside the foot of that hand (0 = beside the foot of that hand or in front of both). Without a plan nobody
+    dribbles through his own legs. feet = {'L': (point a, point b), 'R': ...} tracks (n, 3), frame = (forward, right) (n, 3)"""
+    if b.kind != 'dribble' or b.s0 != b.s1:
+        return 0.0
+    fw, out = (norm(lerp_at(x, b.tf * fps)) for x in frame)
+    out = out * (1 if b.s0 == 'R' else -1)
+    P = {s: np.stack([lerp_at(x, b.tf * fps) for x in feet[s]]) for s in 'LR'}
+    own, oth = P[b.s0], P['L' if b.s0 == 'R' else 'R']
+    side = float((own @ out).max() + 0.03 - b.F @ out)                          # to come out beside the foot of the hand
+    front = float(max((own @ fw).max(), (oth @ fw).max()) + 0.06 - b.F @ fw)    # to come out in front of both
+    back = float(b.F @ fw - min((own @ fw).min(), (oth @ fw).min()))
+    return max(0.0, min(side, front)) if back > 0 else 0.0
 
 
 def plan_rhythm(t0, t1, per, first=0.16, last=0.24):
@@ -176,9 +192,9 @@ class Dribble:
     receiving hand) per bounce; legs: capsules of legs and feet; arm: {'L': (shoulder track, arm length), 'R': ...} keeps a dribble
     that is moved off the legs where the hand can still reach it"""
 
-    def __init__(self, tracks, fps, t0, t1, floors, sides, legs=(), limit=0.08, kappa=KAPPA, out=None, e_goal=E_FLOOR, kinds=None, leg_limit=None, arm=None):
+    def __init__(self, tracks, fps, t0, t1, floors, sides, legs=(), limit=0.08, kappa=KAPPA, out=None, e_goal=E_FLOOR, kinds=None, leg_limit=None, arm=None, feet=None, frame=None):
         leg_limit = leg_limit or limit
-        self.arm = arm
+        self.arm, self.feet, self.frame = arm, feet, frame
         self.fps, self.t0, self.t1 = fps, t0, t1
         self.tracks = tracks
         self.bounces, self.notes = [], []
@@ -191,7 +207,7 @@ class Dribble:
             kd = kinds[k] if kinds else ('dribble' if s0 == s1 else 'crossover')
             b = make_bounce(tracks[s0], tracks[s1], fps, tf, sol, s0, s1, kappa, kind=kd)
             b.leg_gap = leg_shift(b, legs, fps)[1] if legs else None
-            if legs and b.leg_gap < 0.02:
+            if legs and (b.leg_gap < 0.02 or feet and between(b, feet, frame, fps) > 0):
                 b = self.clear_legs(b, (tracks[s0], tracks[s1], fps, tf, sol, s0, s1, kappa), kd, legs, leg_limit)
             far = float(np.linalg.norm(b.shift))
             if far > leg_limit + 1e-6:
@@ -210,17 +226,26 @@ class Dribble:
         near = [q for q in near if (seg_dist(P0, q[0], q[1])[0] - q[2] - R).min() < limit + want]
         ends = [(X + UP * HOLD - lerp_at(self.arm[s][0], tx * fps), self.arm[s][1]) for s, tx, X in ((b.s0, b.tp, b.P), (b.s1, b.tc, b.C))] if self.arm else []
         best = (-9.0, 9.0, np.zeros(3))
-        for r in np.arange(0.0, max(limit, FAR) + 1e-6, 0.02):
-            if r > limit + 1e-6 and best[0] >= 0:    # beyond the usual correction only while the ball would still be inside a leg
+        through = lambda sh: between(make_bounce(*args[:7], args[7], sh, kd), self.feet, self.frame, fps) if self.feet else 0.0      # noqa: E731
+        wide = through(np.zeros(3)) > 0
+        out = norm(lerp_at(self.frame[1], b.tf * fps)) * (1 if b.s0 == 'R' else -1) if wide else np.zeros(3)
+        ways = []
+        for r in np.arange(0.0, max(limit, ROUND if wide else FAR) + 1e-6, 0.02):
+            if r > limit + 1e-6 and best[0] >= 0 and not wide:    # beyond the usual correction only while the ball would still be inside a leg
                 break
             for th in np.arange(0, 2 * np.pi, np.pi / 8) if r > 0 else (0.0,):
                 sh = np.array([np.cos(th), np.sin(th), 0.0]) * r
                 g = min(float((seg_dist(P0 + sh, x, y)[0] - rad - R).min()) for x, y, rad in near)
                 g = min(g, want) - max([0.0] + [float(np.linalg.norm(d + sh)) - ln - 0.01 for d, ln in ends])
+                g -= through(sh) if wide and g > min(best[0], want - 1e-6) else 0.0
                 if g > best[0] + 1e-4:
                     best = (g, r, sh)
-            if best[0] >= want - 1e-6:
+                if wide and g >= want - 1e-6:
+                    ways.append((r - 0.7 * float(sh @ out), r, sh))
+            if best[0] >= want - 1e-6 and not wide:
                 break
+        if ways:                                     # out of the feet: rather outside than far ahead
+            best = (want, *min(ways, key=lambda x: x[0])[1:])
         b = make_bounce(*args[:3], args[3], args[4], args[5], args[6], args[7], best[2], kd)
         b.leg_gap = leg_shift(b, legs, fps)[1]
         return b
