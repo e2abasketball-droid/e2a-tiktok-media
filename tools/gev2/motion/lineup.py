@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Ten players standing like a team photo that breathes: `gev2-lineup` (shoulder to shoulder) and `gev2-lineup-wedge` (captain in front).
+"""Ten players standing like a team photo that breathes: `gev2-lineup` (shoulder to shoulder) and `gev2-lineup-wedge` (captain in front); and media day:
+`gev2-lineup-five`, one team from the shortest to the tallest, close together. There everybody looks into the camera of the group picture first (marks group, group.end);
+from the mark `portrait` on everybody looks past HIS OWN camera (MEDIA: yaw, metres) and turns his head into it at `look.<player>`: one bake, a group picture and five portraits.
 
-    python3 tools/gev2/motion/lineup.py [--formation row|wedge|both] [--out /tmp/gev2/anim] [--seconds 9] [--step 0.95]      bake (6 s), writes the plays too
+    python3 tools/gev2/motion/lineup.py [--formation row|wedge|five|all] [--out /tmp/gev2/anim] [--seconds 9] [--step 0.95]      bake (8 s), writes the plays too
     python3 tools/gev2/motion/lineup.py extract <folder with the BVH takes>       once, offline: standing.npz (the BVH never enters the repository)
 
 Trunk, pelvis, neck and free arms are real people who stand and wait (CMU motion capture, five persons, every player another take, moment, speed or side).
@@ -46,6 +48,9 @@ CAST = {
     'X2': ('137_41', 3.4, 0.92, True, 'hip', -0.8, 7.4, 0.165, 13, -5, 1.3, -26),
     'X1': ('77_02', 0.4, 0.78, True, 'hang', 0.4, 3.9, 0.155, 11, -7, 2.4, 32),
 }
+# media day: place (x, + = left in the picture; y in front of 6.4), body turned, first look at (s) of the group picture, yaw of his own camera (deg), where he looks before (deg, + = his left)
+MEDIA = {'O1': (1.08, 0.0, 12, 0.45, 22, -34), 'O2': (0.53, -0.30, 5, 0.85, -20, 36), 'O3': (0.04, 0.06, 0, 0.65, 16, -36), 'O4': (-0.45, -0.30, -4, 1.10, -22, 30), 'O5': (-1.13, 0.02, -10, 0.95, 18, -32)}
+MEDIA_CAM, MEDIA_GROUP, MEDIA_T = (4.9, 1.30), (0.0, 6.6, 1.25), (3.0, 4.4)            # portrait camera: metres, height; group camera: x, metres, height; end of the group picture, heads turn to the own camera
 ROLES = {'1': 'Point guard', '2': 'Shooting guard', '3': 'Small forward', '4': 'Power forward', '5': 'Center'}
 FRONT = 6.4            # y of the front man: the basket stands behind the group
 
@@ -55,6 +60,8 @@ def formation(kind, step=0.95):
     ids = ['O1', 'O2', 'O3', 'O4', 'O5', 'X5', 'X4', 'X3', 'X2', 'X1']
     if kind == 'row':
         return {k: (step * (4.5 - i), FRONT) for i, k in enumerate(ids)}
+    if kind == 'five':
+        return {k: (m[0], FRONT + m[1]) for k, m in MEDIA.items()}
     # wedge: the captain in front, his team on one wing, the other team on the other one, every man half a shoulder behind and beside the man before him
     w, d = np.cumsum(0.46 + 0.03 * np.arange(5)), 0.72                    # wider steps at the back: perspective takes them away again
     out = {'O1': (0.29, FRONT + 0.5)}
@@ -263,6 +270,32 @@ def ball_arm(rig, sc, q, hips, s):
     return q, ball, q[:, 0].copy()
 
 
+def player(pid, sc, rig, q, hips, feet, hands):
+    names = ['knee.L', 'elbow.L', 'knee.R', 'elbow.R', 'hip.L', 'hip.R', 'trunk', 'shoulder.L', 'shoulder.R']
+    return PlayerAnim(pid[0], 'e2a-off-v32' if pid[0] == 'O' else 'e2a-def-v32', sc, qmul(q, np.broadcast_to(rig.R, q.shape)), hips, feet, cloth(hips, yaw_of(q[:, 0]), np.full(len(q), 0.25)), morphs(rig, q, names), names,
+                      'standing-mocap', [[0, 'idle']], hands)
+
+
+def media_look(pid, t, face, hips, head):
+    """media day: vectors from the head to what he looks at: away, camera of the group, away, his own camera (half a second for a turn: it lands on the beat)"""
+    _, _, _, first, yaw, before = MEDIA[pid]
+    x, y = hips[:, 0].mean(), hips[:, 1].mean()
+    end, turn = MEDIA_T
+    own = np.array([x - MEDIA_CAM[0] * np.sin(np.radians(yaw)), y + MEDIA_CAM[0] * np.cos(np.radians(yaw)), MEDIA_CAM[1]])
+    group = np.array([MEDIA_GROUP[0], FRONT + MEDIA_GROUP[1], MEDIA_GROUP[2]])
+    away = face + np.radians(CAST[pid][11] * 0.8)                              # first direction
+    own_yaw = np.arctan2(own[1] - y, own[0] - x)
+    away2 = own_yaw + np.radians(before)
+    part = smooth01((t - end) / 0.7)
+    base = away + wrap(away2 - away) * part
+    g, o = group - head, own - head
+    w1, w2 = smooth01((t - first) / 0.6) * (1 - part), smooth01((t - turn) / 0.5)
+    a = base + wrap(np.arctan2(g[:, 1], g[:, 0]) - base) * w1 + wrap(np.arctan2(o[:, 1], o[:, 0]) - base) * w2
+    low = lambda d: d[:, 2] / np.linalg.norm(d[:, :2], axis=1)                 # noqa: E731
+    z = 0.02 * (1 - w1 - w2) + low(g) * w1 + low(o) * w2
+    return 6 * np.stack([np.cos(a), np.sin(a), z], 1)
+
+
 def bake(kind, seconds=9.0, step=0.95):
     n = int(round(seconds * FPS)) + 1
     t = np.arange(n) / FPS
@@ -270,6 +303,10 @@ def bake(kind, seconds=9.0, step=0.95):
     A, ball, spin = {}, None, None
     cx, cy = np.mean([p[0] for p in spots.values()]), max(p[1] for p in spots.values())
     for i, (pid, (clip, t0, rate, mir, pose, shift, change, half, out, turned, look, before)) in enumerate(CAST.items()):
+        if pid not in spots:
+            continue
+        if kind == 'five':
+            turned = MEDIA[pid][2]
         sc = HEIGHT[pid[1]] / 2.10
         rig = Rig.get('e2a-off-v32' if pid[0] == 'O' else 'e2a-def-v32')
         q, h = take(clip, t0, rate, mir, n)
@@ -298,29 +335,32 @@ def bake(kind, seconds=9.0, step=0.95):
         a = face + np.radians(before)
         far = hips + np.stack([6 * np.cos(np.full(n, a)), 6 * np.sin(np.full(n, a)), np.full(n, 0.25)], 1)
         cam = np.array([0.7 * hips[:, 0].mean() + 0.3 * cx, cy + 6.5, 1.58])
+        if kind == 'five':
+            q = level_head(look_at(q, hips, P, P[:, IX['head']] + media_look(pid, t, face, hips, P[:, IX['head']]), w=0.98 * np.ones(n)))
+            A[pid] = player(pid, sc, rig, q, hips, feet, hands)
+            continue
         d1, d2 = far - P[:, IX['head']], cam - P[:, IX['head']]
         y1, y2 = np.arctan2(d1[:, 1], d1[:, 0]), np.arctan2(d2[:, 1], d2[:, 0])
         yy = y1 + wrap(y2 - y1) * w
         tgt = P[:, IX['head']] + np.stack([6 * np.cos(yy), 6 * np.sin(yy), (-0.45 * (1 - w) + 0.02 * w) * 1.0], 1)
         q = level_head(look_at(q, hips, P, tgt, w=0.88 * np.ones(n)))
-        yaw = yaw_of(q[:, 0])
-        names = ['knee.L', 'elbow.L', 'knee.R', 'elbow.R', 'hip.L', 'hip.R', 'trunk', 'shoulder.L', 'shoulder.R']
-        A[pid] = PlayerAnim(pid[0], 'e2a-off-v32' if pid[0] == 'O' else 'e2a-def-v32', sc, qmul(q, np.broadcast_to(rig.R, q.shape)), hips, feet, cloth(hips, yaw, np.full(n, 0.25)), morphs(rig, q, names), names,
-                            'standing-mocap', [[0, 'idle']], hands)
+        A[pid] = player(pid, sc, rig, q, hips, feet, hands)
     pid = f'gev2-lineup{"" if kind == "row" else "-" + kind}'
     an = Anim(pid, FPS, seconds, A, BallAnim(ball, [[0, 'O1']], [[0, None]], [[0, 'controlled']], spin), 'm2+lineup', extra={'ball': {'version': 2, 'touch': [[0, 'R']], 'events': [], 'retimed': [], 'net': {'t': [], 'v': []}}})
     return an, play(pid, kind, seconds, spots)
 
 
 def play(pid, kind, seconds, spots):
-    ids = ['O1', 'O2', 'O3', 'O4', 'O5', 'X1', 'X2', 'X3', 'X4', 'X5']
+    ids = [k for k in ('O1', 'O2', 'O3', 'O4', 'O5', 'X1', 'X2', 'X3', 'X4', 'X5') if k in spots]
     marks = {'start': 0.0, **{f'look.{k}': CAST[k][10] for k in ids}, 'all.look': round(max(c[10] for c in CAST.values()) + 1.15, 2), 'end': seconds}
-    return {'id': pid, 'title': 'Line-up: ten players, ' + ('shoulder to shoulder' if kind == 'row' else 'captain in front'), 'duration': seconds, 'concept': 'line-up',
+    if kind == 'five':
+        marks = {'start': 0.0, 'group': round(max(m[3] for m in MEDIA.values()) + 0.6, 2), 'group.end': MEDIA_T[0], 'portrait': round(MEDIA_T[1] - 0.1, 2), **{f'look.{k}': MEDIA_T[1] for k in ids}, 'end': seconds}
+    return {'id': pid, 'title': 'Line-up: ' + {'row': 'ten players, shoulder to shoulder', 'wedge': 'ten players, captain in front', 'five': 'media day, five players by height'}[kind], 'duration': seconds, 'concept': 'line-up',
             'source': 'E2A Graphics Engine V2, tools/gev2/motion/lineup.py; standing motion capture, no tactics.', 'courtLook': {'matte': 1.0, 'logoFlip': True, 'paint': 'rgba(11,28,61,0.45)'},
             'players': [{'id': k, 'team': k[0], 'role': ROLES[k[1]] + (', captain' if k == 'O1' else '')} for k in ids],
             'tracks': {k: [[0.0, round(spots[k][0], 3), round(spots[k][1], 3)]] for k in ids}, 'ball': [{'type': 'hold', 'player': 'O1', 'from': 0.0, 'to': seconds}],
             'actions': {}, 'claims': [], 'screens': [], 'marks': marks, 'coords': {'coach_to_engine': 'x = -sx, y = y', 'basket': [0, 1.575]},
-            'gev2': {'scenario': 'lineup', 'formation': kind, 'camera': {'shot': 'from the front, chest height, basket behind them', 'focus': 'O1'}, 'heights_m': {k: HEIGHT[k[1]] for k in ids}, 'poses': {k: CAST[k][4] for k in ids}},
+            'gev2': {'scenario': 'lineup', 'formation': kind, 'camera': {'shot': 'from the front, chest height, basket behind them', 'focus': 'O1'}, 'heights_m': {k: HEIGHT[k[1]] for k in ids}, 'poses': {k: CAST[k][4] for k in ids}, **({'media': {'yaw': {k: MEDIA[k][4] for k in ids}, 'dist': MEDIA_CAM[0], 'height': MEDIA_CAM[1], 'group': MEDIA_GROUP}} if kind == 'five' else {})},
             'notes': ['Generated by tools/gev2/motion/lineup.py. Nobody moves from his spot; marks look.<player> = his head starts to turn to the camera.']}
 
 
@@ -328,14 +368,14 @@ def main():
     if sys.argv[1:2] == ['extract']:
         return extract(sys.argv[2])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--formation', choices=['row', 'wedge', 'both'], default='both')
+    ap.add_argument('--formation', choices=['row', 'wedge', 'five', 'both', 'all'], default='all')
     ap.add_argument('--out', default=os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'))
     ap.add_argument('--plays', default=PLAYS)
     ap.add_argument('--seconds', type=float, default=9.0)
     ap.add_argument('--step', type=float, default=0.95, help='metres between two players of the row')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    for kind in ('row', 'wedge') if a.formation == 'both' else (a.formation,):
+    for kind in {'both': ('row', 'wedge'), 'all': ('row', 'wedge', 'five')}.get(a.formation, (a.formation,)):
         an, pl = bake(kind, a.seconds, a.step)
         f = os.path.join(a.out, pl['id'] + '.anim.json')
         an.save(f + '.tmp')

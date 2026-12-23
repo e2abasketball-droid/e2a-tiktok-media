@@ -128,6 +128,10 @@ Nothing is blown in any of them. In the tactical camera every set-up keeps both 
 - `goldenHour`: everything turns orange, also what surrounds the ball (24.8), navy 15 at court level, 7 % crushed. For an ending, not for explanations.
 - `noirRim`: faces, numbers, even the backboard sink into the shadow (33 / 35, ball 14, 11 % crushed). For the first second of a hook, never for a play.
 
+**A fifteenth for portraits, not in the table: `mediaDay`.** One warm key from the left front at 45 degrees, a gold rim and a cool rim from behind, a wide soft panel for the eyes, a pool of light on a
+dark floor, no stands. Use it with an empty set (`arena: {kind: 'minimal', basket: false}`, court `navyGlass` without lines) and players who stand near (0, 6.4), camera on the half-court side:
+`SET` in `tools/gev2/pieces/showcase.py`. Open the light for dark skin and close it for light skin with `house` (`OPEN` in the same file). Never for a play: nothing outside the pool is lit.
+
 ## 7. Grades and floors
 Same frame, style `signatureV2`, only `grade` changes:
 

@@ -25,7 +25,7 @@ R = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(R / 'tools/gev2'))
 from anim import Anim  # noqa: E402
 
-ANIM = pathlib.Path('/tmp/gev2/anim')
+ANIM = pathlib.Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'))
 RIM = np.array([0, 1.575, 3.05])
 BODY = ('head', 'top', 'toeL', 'toeR', 'heelL', 'heelR', 'wrL', 'wrR', 'elL', 'elR', 'shL', 'shR', 'knL', 'knR')
 PARTS = {'body': BODY, 'core': ('top', 'toeL', 'toeR', 'heelL', 'heelR', 'shL', 'shR', 'knL', 'knR'), 'upper': ('top', 'shL', 'shR', 'elL', 'elR', 'pelvis'), 'bust': ('top', 'shL', 'shR', 'chest'), 'face': ('top', 'neck'),

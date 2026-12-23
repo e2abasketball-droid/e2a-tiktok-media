@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 export type LightDef = {color: string; k: number; from: [number, number, number]; shadow?: number};
-export type EnvRig = {top: string; horizon: string; floor: string; boxes: number; boxK: number; boxColor?: string; ribbon?: string; ribbonK?: number; front?: number; k: number};
+export type EnvRig = {top: string; horizon: string; floor: string; boxes: number; boxK: number; boxColor?: string; ribbon?: string; ribbonK?: number; front?: number; /** soft panel on the half-court side, at eye height: fill and eye light for players who look there (portraits) */ eye?: number; k: number};
 export type LightPreset = {env: EnvRig; hemi: [string, string, number]; lights: LightDef[]; pool: {r0: number; r1: number; min: number; c?: [number, number]}; crowd: number; /** light of the LED ribbon on hair and shoulders: keeps the people of a dark arena as silhouettes */ crowdRim?: [string, number]; /** ambient multiplier for the players only */ body?: number; /** share of the floor light that reaches the bodies from below (default 0.5) */ bounce?: number; haze?: {color: string; k: number}; beams?: number; beamColor?: string; /** sheen of the ball's leather 0..1: lifts the ball from a DARK floor; on light boards it costs contrast (LOOK.md) */ ball?: number};
 
 const GOLD = '#FFC766', COOL = '#A9C8FF', WARM = '#FFF1DC', NEUT = '#FFFFFF';
@@ -59,6 +59,11 @@ export const LIGHTS = {
   tacticalPro: {body: 1.5, bounce: 0.6, env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.95}, hemi: ['#F2F6FF', '#94785A', 0.8],
     lights: [{color: '#FFFBF4', k: 2.0, from: [4, 6, 15], shadow: 0.12}, {color: '#FFFFFF', k: 0.8, from: [-7, 5, 13], shadow: 0.16}, {color: '#FFE2B0', k: 1.7, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 1.7, from: [9, -8, 6]}],
     pool: {r0: 11, r1: 21, min: 0.42}, crowd: 0.3, haze: {color: '#323C58', k: 0.004}},
+  /** MEDIA DAY: portraits in a dark set, players look to half court (tools/gev2/motion/lineup.py). Warm key from the left of the picture at 45 degrees, gold rim behind it, cool rim behind the
+   *  shadow side, a soft panel beside the camera for the eyes; the light on the floor is a small pool that dies into the dark */
+  mediaDay: {body: 1.9, bounce: 0.35, env: {top: '#050A16', horizon: '#0C1730', floor: '#0A1830', boxes: 2, boxK: 6, boxColor: '#FFEBD0', eye: 7, k: 0.62}, hemi: ['#9DB2E0', '#16223C', 0.3],
+    lights: [{color: '#FFE4C0', k: 5.2, from: [7, 8, 7], shadow: 0.07}, {color: GOLD, k: 7.5, from: [9, -4.5, 5]}, {color: '#8FB6FF', k: 8.5, from: [-9, -4, 5]}],
+    pool: {r0: 1.6, r1: 5.2, min: 0.03, c: [0, 6.6]}, crowd: 0, haze: {color: '#122650', k: 0.022}, beams: 2.4, beamColor: '#FFE3B8'},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);
@@ -77,6 +82,7 @@ export const buildEnv = (gl: THREE.WebGLRenderer, e: EnvRig) => {
   }
   if (e.ribbon) for (let i = 0; i < 4; i++) add(new THREE.PlaneGeometry(22, 0.8), basic(e.ribbon, e.ribbonK ?? 2), [0, 20, 0, -20][i], 3.2, [20, 0, -20, 0][i]);
   if (e.front) add(new THREE.PlaneGeometry(12, 7), basic('#F2F4FF', e.front), 0, 5, 18);
+  if (e.eye) add(new THREE.PlaneGeometry(7, 7), basic('#FFF4E4', e.eye), 0, 4, -18);
   const p = new THREE.PMREMGenerator(gl);
   const rt = p.fromScene(s, 0.035, 0.1, 100);
   p.dispose();

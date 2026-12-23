@@ -57,6 +57,7 @@ runs it first: a FAIL stops the export. A clean list is not an approval.
   `still` = a picture instead of the 3D render (design work, covers) or `"navy"` = the ground of the brand (under a closing card nothing 3D is rendered).
   A path with `####` is a moving picture made elsewhere (old engine, path-traced hold), one file per frame: `"still": "gev2/seq/old-spain/####.jpg", "stillFrom": 0, "stillStep": 1,
   "stillN": 120`. Put the files in `/tmp/gev2/seq/<name>/` (or `$GEV2_SEQ`) before the bundle is built. Transitions work with it like with any shot.
+  Old pictures belong to one version of a play: when its tracks, time or camera change, `showcase.py` and `before_after.py` say so and `compare.py plates <name>` draws them again.
 - `cuts`: `after` = index of the shot before the cut, `type` (§5), `frames` 8-14 (each type has its own default), `args`. The two shots overlap by these frames, so the
   piece gets shorter by them. No entry = hard cut.
 - `layers`: `t0`, `t1` in seconds of the piece; `args` as in §4. A layer speaks about the shot that is seen; `shot` (index) fixes another one.
@@ -81,6 +82,7 @@ the players in front, mirrored in the varnish; they rise out of the floor one af
 | `look` | `signature` ivory face, gold sides · `gold` · `navy` for white halls · `light` letters of light for dark halls (the strongest one: it shines on the floor); or `colors`. `gold` needs a bright hall: in the wood hall the side away from the light turns dark bronze |
 | `from`, `to`, `in`, `out`, `stagger`, `gleam`, `dim` | seconds of the SHOT; `gleam: 0` switches the running light off |
 | `every`, `z` | exact seconds from letter to letter (one letter per beat); height of the word when it floats |
+| `top` | with `fit`: the upper edge of the word hangs at this height (m) whatever its size. A two-digit number behind a player shows beside his head, not beside his knees |
 | floor only | `outline`, `color`, `rule: false` (thin gold line under the word), `yaw` (default: reads from the camera) |
 
 Rules: one word in the world per shot, at most eight letters in a 9:16 frame; it is the headline, so no 2D title beside it; not in front of players, never across the
@@ -92,7 +94,7 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | type | example `args` | use it for |
 |---|---|---|
 | `hook` | `{"kicker": "Euro actions", "lines": ["Spain", "pick & roll"], "accent": 1}` | the promise, first two seconds (when no World Type says it) |
-| `chapter` | `{"n": "02", "title": "The back screen", "sub": "The big is never alone"}` | where we are in the lesson |
+| `chapter` | `{"n": "02", "title": "The back screen", "sub": "The big is never alone"}` | where we are in the lesson. `scrim: 0.25` = less navy behind it, when a head stands there (a head in the shade looks transparent) |
 | `word` | `{"text": "Late", "sub": "The tag starts from the corner", "y": 0.62}` | one word at the moment it is true |
 | `shade` | `{"k": 0.85, "size": 0.34}` | navy from the top edge, behind a `word` that stands in front of lettered boards |
 | `number` | `{"value": 2.7, "decimals": 1, "unit": "m", "label": "from the help to his man"}` | one measured figure, counted once |
@@ -101,6 +103,8 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `score` | `{"home": {"name": "NAVY", "score": 71}, "away": {"name": "WHITE", "score": 70}, "period": "Q4", "clock": 18.4, "shot": 14, "ball": "home"}` | game situation. Clocks run with the PLAY: slow motion slows them |
 | `shotClock` | `{"from": 8.4}` | pressure of time; the last five seconds turn gold |
 | `player` | `{"id": "O1", "line": "Attacks the hip of the screener"}` | who to watch: number and role, never a name |
+| `heights` | `{"items": [{"id": "O1", "text": "1.88 m", "z": 2.04}, ...]}` | who is how tall: a gold line at the top of every head, the figure above it, from the left to the right |
+| `lineup`, more | `{"num": false, "stack": true, "px": 74, "y": 0.7, "scrim": false, "items": [{"id": "O2", "role": "White lab", "at": 0, "ink": "navy"}]}` | `at` = the cut to this player: the old words leave with his picture, the new ones rise in the new one. `num: false` no number on the card, `stack` one word per line, `px` size, `y` place, `scrim: false` no shade, `ink: "navy"` on a light picture |
 | `speed` | `{"id": "O5"}` or `{"id": "O5", "peak": true}` | km/h, measured in the baked motion of this play |
 | `distance` | `{"id": "X2", "from": 4.2, "label": "closeout"}` | metres covered since play second `from`, measured |
 | `possession` | `{"label": "Seconds on the ball"}` | who holds the ball and how long, from the ball track |

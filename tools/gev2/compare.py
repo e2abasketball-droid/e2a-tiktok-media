@@ -74,8 +74,10 @@ def old_episode(shots, env='game', look=LOOK2, **more):
     at, out, plays = 0.0, [], {}      # 'at' is cut, not rounded: rounded up, the first frame would still belong to the shot before
     for i, s in enumerate(shots):
         plays[s['play']] = dict(play(s['play']), look2=look)
+        if s.get('empty'):      # nobody on the court: the ten players are hidden and stand, with the ball, behind the far stands
+            plays[s['play']]['tracks'] = {k: [[0, 0, 60]] for k in plays[s['play']]['tracks']}
         out.append({'id': f's{i}', 'at': math.floor(at * 1e4) / 1e4, 'name': f's{i}', 'play': s['play'], 'remap': [[r3(a), r3(b)] for a, b in s['time']], 'camera': s['camera'],
-                    'ov3': s.get('ov3', []), 'screen': s.get('screen', []), 'sfx': []})
+                    'ov3': s.get('ov3', []), 'screen': s.get('screen', []), 'sfx': [], **({'hide': list(plays[s['play']]['tracks'])} if s.get('empty') else {})})
         at += s['seconds']
     ep = {'id': 'compare', 'title': 'compare', 'fps': 30, 'voice': 'lm/silence.mp3', 'tail': 0.0, 'autoSfx': False, 'pinV2': True, 'env': env, 'athleteRenderer': 'v33',
           'subtitleStyle': 'white', 'noSubtitles': True, 'words': [{'text': '', 'start': 0.0, 'end': r3(at)}], 'subtitleGroups': [1], 'subtitleHide': [[0.0, r3(at)]],
@@ -124,6 +126,10 @@ PLATES = {      # 'seconds' of the old engine; keys after that belong to the new
                   'on': {'time': [[2.667, 3.883], [3.934, 4.74]], 'camera': [{'at': 3.934, 'rig': orbit(pair(['O2', 'X2', 'X4'], 1.5), 8.0, 79, 84, 36), 'ease': 'inOut'}]}},
     'players': {'play': 'gev2-hammer', 'seconds': 50 / 30, 'time': [[0, 4.05], [2, 4.89], [3.934, 5.72]], 'what': 'catch in the corner (4.46) and shot (5.08), whole body, slow motion',
                 'camera': [{'at': 0, 'rig': orbit(pair(['O2'], 1.02, 0.6), 5.2, 81, 126, 32)}, {'at': 2.45, 'rig': orbit(pair(['O2'], 1.38, 0.6), 6.0, 83, 138, 32), 'ease': 'inOut'}, {'at': 3.934, 'rig': orbit(pair(['O2'], 1.0, 0.6), 5.5, 83, 146, 32), 'ease': 'inOut'}]},
+    'court': {'play': 'gev2-lineup', 'seconds': 50 / 30, 'time': [[0, 0.5], [3.934, 2.5]], 'what': 'the empty court: wood, lines, paint, basket and hall, camera rises from the floor', 'empty': True,
+              'camera': [{'at': 0, 'rig': orbit([-0.25, 3.9, 1.2], 7.4, 81, 19, 48)}, {'at': 3.934, 'rig': orbit([0, 3.2, 1.75], 11.6, 71, 4, 46), 'ease': 'inOut'}]},
+    'materials': {'play': 'gev2-hammer', 'seconds': 50 / 30, 'time': [[0, 4.5], [3.934, 4.58]], 'what': 'ball in the hands (catch 4.46): leather, skin, cloth, number; time almost stands still',
+                  'camera': [{'at': 0, 'rig': orbit([6.6, 1.42, 1.19], 1.42, 82, 110, 28)}, {'at': 3.934, 'rig': orbit([6.585, 1.43, 1.13], 1.32, 84, 127, 28), 'ease': 'inOut'}]},
     'light': {'play': 'gev2-rotation', 'seconds': 50 / 30, 'time': [[0, 4.95], [2, 6.19], [3.934, 7.39]], 'what': 'open three from the wing (release 5.56, make 6.61), low camera behind the shooter',
               'camera': [{'at': 0, 'rig': orbit([3.95, 4.3, 1.25], 7.9, 81, -45, 44)}, {'at': 3.934, 'rig': orbit([3.75, 4.0, 1.3], 8.2, 82, -39, 44), 'ease': 'inOut'}]},
     'camera': {'play': 'gev2-zone23', 'seconds': 50 / 30, 'time': [[0, 4.75], [2, 5.95], [3.934, 7.1]], 'what': 'pass inside (5.41) and finish (6.38), old automatic framing of the players who matter', 'auto': ['O1', 'O4', 'X3'], 'preset_new': 'behindAttacker'},
@@ -529,16 +535,35 @@ def sheet_camera(serve, plays_=('gev2-spain', 'gev2-hammer', 'gev2-rotation')):
     board('Camera: automatic framing, old rule and smart camera', rows, OUT / 'sheet_camera.jpg', 'All pictures come from the new engine, so only the camera differs. Old: rule of the last zone reel, everybody who matters and the rim in one frame.')
 
 
+def old_part(name):
+    """the part of a path that the old engine draws"""
+    p = dict(path(name), seconds=PLATES[name]['seconds'])
+    if 'on' in PLATES[name]:
+        p.update(time=PLATES[name]['time'], camera=PLATES[name]['camera'])
+    return p
+
+
+def stale(name):
+    """True when the old pictures show another version of the play, another time or camera than now (new.json beside them says what they were made from)"""
+    f = SEQ / f'old-{name}' / 'new.json'
+    if not f.exists():
+        return False
+    was, now = json.loads(f.read_text()), json.loads(json.dumps(new_spec(old_part(name))))
+    return any(was['play'].get(k) != now['play'].get(k) for k in ('players', 'tracks', 'ball', 'duration')) or any(was.get(k) != now.get(k) for k in ('time', 'camera'))
+
+
 def plates(names, every=0):
     """pictures of the old engine, all plates as shots of one episode, going on where it stopped; every = first only each n-th frame (enough for a contact sheet)"""
     names, shots, at, files, P = names or list(PLATES), [], 0, {}, {}
     for name in names:
-        p, d = dict(path(name), seconds=PLATES[name]['seconds']), SEQ / f'old-{name}'
-        if 'on' in PLATES[name]:
-            p.update(time=PLATES[name]['time'], camera=PLATES[name]['camera'])
+        p, d = old_part(name), SEQ / f'old-{name}'
+        if stale(name):
+            print(f'{name}: the play, its time or the camera has changed: all old pictures again', flush=True)
+            for x in d.glob('*.jpg'):
+                x.unlink()
         d.mkdir(parents=True, exist_ok=True)
         n = round(p['seconds'] * 30)
-        shots.append({**{k: p[k] for k in ('play', 'time', 'camera')}, 'seconds': (n + 3) / 30, 'ov3': p.get('old', []), 'screen': p.get('old_screen', [])})
+        shots.append({**{k: p[k] for k in ('play', 'time', 'camera')}, 'empty': p.get('empty'), 'seconds': (n + 3) / 30, 'ov3': p.get('old', []), 'screen': p.get('old_screen', [])})
         files.update({at + f: d / f'{f:04d}.jpg' for f in range(n)})
         P[name] = (p, d, n)
         at += n + 3
