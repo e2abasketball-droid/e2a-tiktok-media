@@ -27,6 +27,7 @@ from common import (HOLD, R, RIM, RING_IN, UP, Anim, qrot, roll_hand, arm_ik, ca
                     lerp_at, norm, qmul, qnorm, refresh_arm_morphs, rle, seg_dist, smooth, smooth_run)
 
 ALPHA = 0.09       # share of V*T by which release / catch points move along the ball's way (balances the wind-up)
+SOFT = 0.5         # share of the closing speed left in the frame after a catch: 0.62 kg of ball against the hands and part of the forearms
 
 
 def gsm(x, s):
@@ -315,6 +316,11 @@ class Refit:
         T = float(np.clip(0.080 / max(1e-6, 0.09 * V), 0.05, tmax))
         return T, dv * T * ALPHA * sign
 
+    def soft(self, base, t, v):
+        """speed of ball and hands together right after a catch of a ball that arrives with v"""
+        w = self.vel_at(base, t)
+        return w + SOFT * (v - w)
+
     def solve_pass(self, q, prev, nxt):
         e = q['ev']
         a, b = self.release_base(prev, q), self.held(e['to'], self.end_side(nxt, True) if nxt and nxt['player'] == e['to'] else None)
@@ -331,9 +337,9 @@ class Refit:
         for _ in range(5):
             f = PS.solve(style, P0 + d0, P1 + d1, t0, t1)
             q['T0'], d0 = self.stroke(a, t0, f.vel(t0), 1, 0.15)
-            q['T1'], d1 = self.stroke(b, t1, f.vel(t1), -1, 0.13)
+            q['T1'], d1 = self.stroke(b, t1, self.soft(b, t1, f.vel(t1)), -1, 0.13)
             d0, d1 = self.reachable(e['from'], t0, P0 + d0) - P0, self.reachable(e['to'], t1, P1 + d1) - P1
-        q.update(flight=f, pos=f.pos, base0=a, base1=b)
+        q.update(flight=f, pos=f.pos, base0=a, base1=b, v1=self.soft(b, t1, f.vel(t1)))
         kind = style if style != 'overhead' or f.speed * (t1 - t0) < 6.5 else 'skip'
         msgs, prop = PS.check(f, kind)
         opp = {k: self.caps(k) for k in self.team if self.team[k] != self.team[e['from']]}
@@ -374,7 +380,8 @@ class Refit:
                 H1 = self.base_at(b, re['t1']) + rb.get('d1', 0)
                 s, C, vo, er, fr, cost = S.rim_rebound(P0 + d0, t0, t1, H1, re['t1'])
                 f = PS.ballistic(C, H1, s.t1, re['t1'], 'reb')
-                rb['T1'], rb['d1'] = self.stroke(b, re['t1'], f.vel(re['t1']), -1, 0.13)
+                rb['v1'] = self.soft(b, re['t1'], f.vel(re['t1']))
+                rb['T1'], rb['d1'] = self.stroke(b, re['t1'], rb['v1'], -1, 0.13)
                 rb.update(flight=f, pos=f.pos, base1=b, t0=s.t1, rim=(s.t1, float(np.linalg.norm(s.vel(s.t1)))), impact={'restitution': round(er, 2), 'friction': round(fr, 2)})
             else:
                 side = 1 if (e.get('side') or e.get('hitLat') or 1) > 0 else -1
@@ -413,7 +420,8 @@ class Refit:
         d1 = np.zeros(3)
         for _ in range(4):
             f = PS.ballistic(P0, self.base_at(b, e['t1']) + d1, e['t0'], e['t1'], 'reb')
-            q['T1'], d1 = self.stroke(b, e['t1'], f.vel(e['t1']), -1, 0.13)
+            q['v1'] = self.soft(b, e['t1'], f.vel(e['t1']))
+            q['T1'], d1 = self.stroke(b, e['t1'], q['v1'], -1, 0.13)
         q.update(flight=f, pos=f.pos, base1=b, sh=sh)
 
     # ------------------------------------------------------------------ assemble the ball path
@@ -454,7 +462,7 @@ class Refit:
                 a = None
                 if prv is not None and prv.get('flight') is not None and prv['kind'] in ('pass', 'reb'):
                     f = prv['flight']
-                    a = (f.t1, f.P1, f.vel(f.t1), prv['T1'])
+                    a = (f.t1, f.P1, prv['v1'], prv['T1'])
                 end = None
                 if nxt is not None and nxt.get('flight') is not None and nxt['player'] == pid and nxt['kind'] != 'reb':
                     f = nxt['flight']
@@ -667,6 +675,10 @@ class Refit:
                 for a, z in spells(on):          # the grip does not skid around the ball from frame to frame
                     if z - a > 4:
                         u[a:z] = norm(smooth_run(u[a:z], 3.0))
+                for a, z in spells(on):          # a catch starts with the palm beside or ahead of the arriving ball, not well behind it
+                    if a and self.owner[a - 1] is None:
+                        way, k = norm(X[a] - X[a - 1]), np.arange(a, min(z, a + 12))
+                        u[k] = norm(u[k] + way * (np.maximum(0, -0.3 - dot(u[k], way)) * smooth(1 - (k - a) / 12))[:, None])
                 u = self.off_body(pid, u, on)
                 tgt = X + u * HOLD
                 d = np.where(on[:, None], tgt - h[s].palm, 0)
