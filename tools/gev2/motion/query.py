@@ -86,7 +86,10 @@ def build_queries(play, base):
         F = lambda t: int(round(t * fps))
         q.dribble = np.zeros(n, bool); q.holdb = np.zeros(n, bool)
         q.events, q.passes, q.guards = [], {round(e['t0'], 3): e['to'] for e in ev if e['type'] == 'pass'}, p.get('guards')
-        for e in ev:
+        q.held = []
+        for i, e in enumerate(ev):
+            if e['type'] == 'hold' and e['player'] == pid and not e.get('dribble') and i + 1 < len(ev) and ev[i + 1]['type'] != 'hold':
+                q.held.append((e['from'], ev[i + 1]['t0']))
             if e['type'] == 'hold' and e['player'] == pid:
                 (q.dribble if e.get('dribble') else q.holdb)[F(e['from']):F(e['to']) + 1] = True
             elif e['type'] == 'pass' and e['from'] == pid:

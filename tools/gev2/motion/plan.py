@@ -156,9 +156,12 @@ def plan_paths(play, tr, n):
             continue
         s, f0 = e['player'], int(round(e['t0'] * FPS))
         foes = [k for k in tr if any(r['f0'] == f0 for r in react[k])]
-        room = 0.98 if e['type'] == 'shot' else 0.84
         for k in foes:
-            push(k, s, room * bump(n, f0 - 14, f0 + 48, 30, 60) + 0.72 * smooth01((f - f0 - 48) / 60))
+            # a finisher carries the ball half a metre in front of him: whoever stands between him and the rim needs more room than a man beside him
+            a, b = out[k][f0 - 14] - out[s][f0 - 14], RIM - out[s][f0 - 14]
+            front = float(np.clip((unit(a) @ unit(b) - 0.2) / 0.5, 0, 1))
+            room = 0.98 if e['type'] == 'shot' else 0.84 + 0.30 * front
+            push(k, s, room * bump(n, f0 - 22, f0 + 48, 30, 60) + 0.72 * smooth01((f - f0 - 48) / 60))
         for i, a in enumerate(foes):
             for b in foes[i + 1:]:
                 push(a, b, 0.80 * smooth01((f - f0 + 40) / 30), 0.5)

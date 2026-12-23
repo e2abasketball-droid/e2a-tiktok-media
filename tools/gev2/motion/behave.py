@@ -48,7 +48,7 @@ def jump_body(rig, sc, qa, ha, ca, root, face, f0):
     z = np.where(f >= la + 11, hermite(zl, 0, ha[min(b, n - 1), 2], 0, max(b - la - 11, 1) / FPS, t - (la + 11) / FPS), z)
     hb = np.concatenate([root, z[:, None]], 1)
     # trunk: forward in the crouch and in the landing, upright in the air
-    lean = np.radians(26 * bump(n, cr - 2, cr + 2, 18, 8) + 15 * bump(n, la + 8, la + 14, 9, 22) + 2)
+    lean = np.radians(19 * bump(n, cr - 2, cr + 2, 18, 8) + 15 * bump(n, la + 8, la + 14, 9, 22) + 2)
     left = np.concatenate([lf, np.zeros((n, 1))], 1)
     yawq = qz(y + np.pi / 2)
     qb = qa.copy()

@@ -137,7 +137,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
             wk = wk / np.maximum(wk.sum(1, keepdims=True), 1)
             hips = hips.copy()
             hips[:, :2] += wk @ np.stack([p33.hips[f, :2] - hips[f, :2] for f in ev])
-        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(sm(scr0), probe), return_dbg=True)
+        held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
+        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=np.maximum(sm(scr0), probe), held=held, return_dbg=True)
         # ---- arms
         full = np.zeros(n)
         for a, b, _ in W:

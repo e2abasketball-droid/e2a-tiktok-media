@@ -316,8 +316,8 @@ def straighten(qc, lim, k=0.65):
     return qc
 
 
-def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, return_dbg=False):
-    """returns corrected qc, hips and the feet track (n, 2, 4)"""
+def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, iters=2, return_dbg=False):
+    """returns corrected qc, hips and the feet track (n, 2, 4). held: [(gather, release)] of a player who ends a dribble or catches on the run"""
     n = len(qc)
     qc, hips = qc.copy(), hips.copy()
     P = fk(rig, qc, hips, sc)
@@ -328,6 +328,12 @@ def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, r
     balls = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.ball, (n, 3))) for F in FS]
     heels = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.heel, (n, 3))) for F in FS]
     plan = stance_plan(con, balls, [np.minimum(b[:, 2], h[:, 2]) for b, h in zip(balls, heels)], n)
+    for g, r in held:                         # two steps after the gather: a third foot that would land just before the ball is gone lands after it
+        late = sorted((b, i, j) for i in range(2) for j, (b, e) in enumerate(plan[i]) if g < b <= r)[2:]
+        for b, i, j in late[::-1]:
+            e = plan[i][j][1]
+            if r + 2 - b <= 14 and e > r + 6:
+                plan[i][j] = (r + 2, e)
     for i, s in enumerate('LR'):
         F = FS[i]
         fi, ti = IX[f'foot.{s}'], IX[f'toe.{s}']
