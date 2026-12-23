@@ -90,6 +90,32 @@ class Play:
         top = max(q[int(f['t0'] * fps):int(f['t1'] * fps) + 1])
         return {'peak': round(max(0.2, 2 * (top - 1.65)), 2)}      # the curve of passArc (hands at 1.5 and 1.7 m) tops out at 1.65 m + peak / 2
 
+    @functools.cached_property
+    def ball(self):
+        """(frames per second, x y z of the ball per frame) of the baked animation; None without an animation file"""
+        f = pathlib.Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')) / f'{self.id}.anim.json'
+        if not f.exists():
+            return None
+        d = json.loads(f.read_text())
+        return d['fps'], array.array('f', base64.b64decode(d['ball']['pos']))
+
+    def ball_at(self, t):
+        """where the ball really is at play second t (m), None without an animation file"""
+        if not self.ball:
+            return None
+        fps, q = self.ball
+        x = max(0.0, min(len(q) / 3 - 1.001, t * fps))
+        i, u = int(x), x - int(x)
+        return [round(q[3 * i + k] + (q[3 * i + 3 + k] - q[3 * i + k]) * u, 3) for k in range(3)]
+
+    def real_arc(self, f):
+        """`from`, `to` and `peak` for the pass arc of vfx, so that the curve IS the way of the ball in the baked animation: point of release, point of the catch, height half way
+        (a thrown ball flies a parabola, and so does the curve). {} without an animation file"""
+        if not f or not self.ball:
+            return {}
+        a, m, b = (self.ball_at(t) for t in (f['t0'] + 0.02, (f['t0'] + f['t1']) / 2, f['t1'] - 0.02))
+        return {'from': a, 'to': b, 'peak': round(2 * m[2] - (a[2] + b[2]) / 2 - max(a[2], b[2]), 3)}
+
     @property
     def last_pass(self):
         f = self.finish
@@ -102,6 +128,15 @@ class Play:
         end = p['t0'] if p else f['t0']
         d = [e for e in self.events if e['type'] == 'decision' and e['players'][0] == who and e['t0'] < end + 0.05]
         return d[-1] if d else None
+
+    def read(self):
+        """`decision()`; when the intelligence names no decision of the passer (he throws before a second option is there), the pass itself: one option, the one he takes"""
+        d, f = self.decision(), self.last_pass
+        if d or not f:
+            return d
+        take = f"pass {f['to']}"
+        return {'id': None, 'type': 'decision', 't0': round(f['t0'] - 0.1, 3), 't1': f['t0'], 'players': [f['from']], 'text': f"{f['from']} reads: {take}",
+                'geometry': {'at': [round(v, 2) for v in self.at(f['from'], f['t0'])], 'taken': take, 'options': [{'option': take, 'value': 0.6, 'why': 'overhead pass' if f.get('style') == 'overhead' else 'pass'}]}}
 
     def option_name(self, d):
         """what the option he takes is called on the floor: the rule of `optionName` in vfx/catalogue.ts (where the pass is caught, never a guess)"""

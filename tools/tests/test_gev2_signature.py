@@ -2,6 +2,7 @@
 """The signature recipe (tools/gev2/pieces/signature.py) on every GEV2 play that has an intelligence file: structure, beats, words. No render, no camera solver.
   python3 -m unittest tools/tests/test_gev2_signature.py"""
 import json
+import math
 import pathlib
 import re
 import subprocess
@@ -11,9 +12,9 @@ import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'gev2/pieces'))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))      # tools/: `common` and `states` by their full names, the Lab has them too
 from gev2.pieces.common import PLAYS, Play, R  # noqa: E402
-from signature import BEAT, FPS, PIECE, SWEEP, build, row_of  # noqa: E402
+from signature import BEAT, FPS, PIECE, SWEEP, build, row_of, word_behind  # noqa: E402
 
-IDS = [i for i in sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json')) if Play(i).decision()]      # the recipe needs a read before a pass
+IDS = [i for i in sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json')) if Play(i).read()]      # the recipe needs a read
 
 
 def play_at(time, clip):
@@ -31,33 +32,78 @@ class Recipe(unittest.TestCase):
     def test_structure_and_beats(self):
         for pid, E, p in self.each():
             S = E['shots']
-            self.assertEqual([s.get('cam', {}).get('beat', 'closing') for s in S], ['hook', 'cause1', 'cause2', 'read', 'payoff', 'replay', 'closing'])
+            dunk = ['second'] if p.finish.get('dunk') else []                      # a dunk is shown twice
+            self.assertEqual([s.get('cam', {}).get('beat', 'closing') for s in S], ['hook', 'cause1', 'cause2', 'read', 'payoff', *dunk, 'replay', 'closing'])
             at, start = 0.0, []
             for i, s in enumerate(S):
                 start.append(at)
                 at += s['duration'] - (SWEEP / FPS if i == 3 else 0)
             self.assertTrue(15 <= at <= 18.5, f'{pid}: {at} s')
-            for i in (1, 2, 3, 5, 6):                                              # hard cuts on a beat
+            for i in (1, 2, 3, *range(5, len(S))):                                            # hard cuts on a beat
                 self.assertAlmostEqual(start[i] / BEAT, round(start[i] / BEAT), 5, f'cut {i} at {start[i]}')
             clip = next(c for c, t in S[4]['time'] if abs(t - p.made) < 0.002)
             self.assertAlmostEqual(start[4] + clip + E['audio'][0]['from'], 16.0, 2, 'the make falls on the climax of the music')
-            for s in S[:6]:                                                        # time never runs backwards inside a shot
+            for s in S[:-1]:                                                        # time never runs backwards inside a shot
                 self.assertTrue(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(s['time'], s['time'][1:])), (pid, s['time']))
 
     def test_the_contact_is_seen_on_its_beat(self):
         E, p = build('gev2-spain')
         one, two = [e for e in p.events if e['type'] == 'screen_impact']
         self.assertAlmostEqual(play_at(E['shots'][1]['time'], 1.0), one['t0'] + 0.02, 3)
-        self.assertAlmostEqual(play_at(E['shots'][2]['time'], 0.5), two['t0'] + 0.02, 3)
-        self.assertLess(play_at(E['shots'][2]['time'], 1.5) - play_at(E['shots'][2]['time'], 0.5), 0.45, 'slow after the contact')
+        self.assertAlmostEqual(play_at(E['shots'][2]['time'], 1.0), two['t0'] + 0.02, 3)
+        self.assertLess(play_at(E['shots'][2]['time'], 1.4) - play_at(E['shots'][2]['time'], 1.0), 0.14, 'slow around the contact')
+        self.assertEqual(E['shots'][2]['vfx'][0]['clip'][0], 1.0, 'the light on the floor starts with the hit, not before')
+        self.assertGreaterEqual(E['shots'][2]['time'][0][1], one['t0'] + 0.45, 'the first contact is over')
 
     def test_options_are_real(self):
         for pid, E, p in self.each():
-            d = p.decision()
-            out, who = p.options(d)
-            self.assertEqual(out[0]['option'], d['geometry']['taken'])
+            d = p.read()
+            v = E['shots'][3]['vfx'][0]
+            out, tree = v['geometry']['options'], v['set']['decisionTree']['options']
             self.assertTrue(1 <= len(out) <= 3 and all(o in d['geometry']['options'] for o in out))
+            self.assertIn(d['geometry']['taken'], [o['option'] for o in out])
+            self.assertEqual([o['value'] for o in tree][-1], next(o['value'] for o in out if o['option'] == d['geometry']['taken']), 'the one he takes locks last')
+            who = [o['option'][5:] for o in out if o['option'].startswith('pass ')]
             self.assertTrue(set(who) <= set(E['shots'][3]['params']['ids']), 'every receiver with a name is in the picture')
+
+    def test_a_pass_without_a_decision_event_is_still_a_read(self):
+        """a lob thrown before anybody has to choose leaves no decision in the intelligence file: the pass itself is the one option"""
+        p = Play('gev2-spain')
+        p.events = [e for e in p.events if e['type'] != 'decision']
+        d = p.read()
+        self.assertIsNone(d['id'])
+        self.assertEqual((d['players'], d['geometry']['taken'], d['t1'], p.option_name(d)), (['O1'], 'pass O5', p.last_pass['t0'], 'LOB'))
+
+    def test_the_lob_on_the_screen_is_the_lob_of_the_play(self):
+        """ring where the ball is caught, arc = parabola through the release, the middle and the catch of the baked ball"""
+        p = Play('gev2-spain')
+        f, fps = p.last_pass, 60
+        way = lambda t: (-3 + 6 * (t - 3), 5 - 2 * (t - 3), 1.9 + 5 * (t - f['t0']) - 4.9 * (t - f['t0']) ** 2)
+        p.ball = fps, [v for i in range(600) for v in way(i / fps)]
+        a = p.real_arc(f)
+        q = lambda u: [a['from'][k] * (1 - u) ** 2 + 2 * u * (1 - u) * m[k] + a['to'][k] * u * u for k in range(3)]
+        m = [(a['from'][0] + a['to'][0]) / 2, (a['from'][1] + a['to'][1]) / 2, max(a['from'][2], a['to'][2]) + a['peak']]      # control point of the curve of passArc
+        for u in (0.1, 0.25, 0.5, 0.75, 0.9):
+            t = f['t0'] + 0.02 + u * (f['t1'] - f['t0'] - 0.04)
+            for got, real in zip(q(u), way(t)):
+                self.assertAlmostEqual(got, real, 2)
+        p.ball = None
+        self.assertEqual(p.real_arc(f), {})
+
+    def test_nobody_stands_inside_a_letter(self):
+        """the word faces the cover camera: seen from the side its end reaches the corner, so it moves behind the man who waits there; seen from the front it stays behind the baseline"""
+        p = Play('gev2-spain')
+        cut = lambda yaw: {'shots': [{'time': [[0, 0.05], [2, 1.54]], 'fx': [{'fx': 'worldType', 'args': {'at': [0, -2.78], 'fitAt': 1.0}}],
+                                      'camera': [{'at': t, 'rig': {'target': [0.17, 8.86, 0.52], 'dist': d, 'pitch': 80, 'yaw': yaw, 'fov': 38}} for t, d in ((0, 5.14), (2, 4.82))]}]}
+        E = cut(31)
+        self.assertAlmostEqual(word_behind(E, p), 1.0, delta=0.01)
+        at = E['shots'][0]['fx'][0]['args']['at']
+        self.assertGreater(-2.78 - at[1], 0.5)
+        self.assertAlmostEqual(word_behind(E, p), 1.0, delta=0.02)                       # once more changes nothing
+        self.assertLess(math.dist(at, E['shots'][0]['fx'][0]['args']['at']), 0.03)
+        front = cut(0)
+        self.assertGreater(word_behind(front, p), 1.0)
+        self.assertEqual(front['shots'][0]['fx'][0]['args']['at'], [0, -2.78])
 
     def test_words(self):
         for pid, E, p in self.each():
@@ -70,13 +116,13 @@ class Recipe(unittest.TestCase):
                 self.assertFalse(re.search(r'insane|unstoppable|crazy|!', c['text'], re.I))
             self.assertTrue(all(a['t1'] <= b['t0'] for a, b in zip(cues, cues[1:])))
             self.assertLessEqual(cues[-1]['t1'], card['t0'] + 1e-6, 'the navy card never covers a line')
-            left = sum(s['duration'] for s in E['shots']) - SWEEP / FPS - card['t0'] - 1.2 / card['args']['pace']
+            left = sum(s['duration'] for s in E['shots']) - SWEEP / FPS - card['t0'] - (1.2 + 0.42) / card['args']['pace']
             self.assertGreaterEqual(left, 0.45 + 0.055 * len(card['args']['line']), card)
 
     def test_replay_and_floor_words(self):
         """a play named after a screen shows that screen again; without one a shot from outside is seen from the front, a finish at the ring from behind the basket; a word written on the floor stays in the picture"""
         S = {pid: E['shots'] for pid, E, p in self.each()}
-        self.assertEqual({k: S[k][5]['preset'] for k in S}, {**{k: S[k][5]['preset'] for k in S}, 'gev2-spain': 'screenDetail', 'gev2-hammer': 'screenDetail', 'gev2-rotation': 'sideline', 'gev2-iso': 'baseline'})
+        self.assertEqual({k: S[k][-2]['preset'] for k in S}, {**{k: S[k][-2]['preset'] for k in S}, 'gev2-spain': 'screenDetail', 'gev2-hammer': 'screenDetail', 'gev2-rotation': 'sideline', 'gev2-iso': 'baseline'})
         self.assertIn('points', S['gev2-zone23'][2]['params'])
         self.assertNotIn('points', S['gev2-spain'][1]['params'])
 

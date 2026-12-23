@@ -11,7 +11,7 @@ import type {CamKey3} from './math.ts';
 import {clamp, timeAt} from './math.ts';
 import type {PresetName, PresetParams} from './presets.ts';
 import {make, PRESETS} from './presets.ts';
-import {goodCut} from './rules.ts';
+import {badCut, goodCut} from './rules.ts';
 import type {AnimLite, Flight, Stage} from './stage.ts';
 import {stageOf} from './stage.ts';
 
@@ -53,7 +53,9 @@ type Plan = {beat: Beat; preset: PresetName | PresetName[]; share: number; t0: n
 const plan = (s: Stage, y: Story, style: DirectorStyle): Plan[] => {
   const E = s.duration - 0.05, k = y.key, f = y.finish, p = y.pass;
   // the detail: from just before the contact until its consequence shows
-  const kt = y.keyEvent?.type, d0 = goodCut(s, k - (kt === 'screen_impact' ? 0.5 : 0.6), Math.max(0, k - 1.1), k - 0.2), d1 = goodCut(s, k + 0.75, k + 0.5, k + 1.4);
+  // the end of the detail shot; a pass that leaves early (a lob right after the screen) covers the whole usual window: then the shot ends just before the release
+  const endOf = (a: number, b: number): number => { const t = goodCut(s, k + 0.75, k + a, k + b); return badCut(s, t) ? goodCut(s, k + 0.75, k + 0.2, k + b + 0.4) : t; };
+  const kt = y.keyEvent?.type, d0 = goodCut(s, k - (kt === 'screen_impact' ? 0.5 : 0.6), Math.max(0, k - 1.1), k - 0.2), d1 = endOf(0.5, 1.4);
   const beaten = kt === 'advantage', D0 = beaten ? goodCut(s, k - 0.85, Math.max(0, k - 1.4), k - 0.3) : d0, D1 = beaten ? goodCut(s, k + 0.3, k + 0.15, k + 0.9) : d1;
   const detail: PresetName = kt === 'screen_impact' ? 'screenDetail' : kt === 'advantage' ? 'feetDetail' : 'sideline';
   // the action ends after the key moment, before the decisive pass leaves

@@ -95,6 +95,20 @@ test('rim, ball and points said by hand are essential for the whole shot', () =>
   const m = cam.make('elevated', S0, {seconds: 3, time: [[0, 0], [3, 3]], ids: ['O1', 'X1'], rim: true, yaw: [-30, 30]}), plain = cam.make('elevated', S0, {seconds: 3, time: [[0, 0], [3, 3]], ids: ['O1', 'X1'], ball: false, yaw: [-30, 30]});
   for (const c of [0, 1.5, 3]) { const v = cam.viewOf(camera3At(S0.play, m.keys, c, c), 9 / 16)([0, 1.575, 3.05]); assert.ok(v.x > 0.02 && v.x < 0.98 && v.y > 0.05 && v.y < 0.8, `rim at ${v.x.toFixed(2)} ${v.y.toFixed(2)}`); assert.equal(m.framing.need(c).rim, true); assert.equal(plain.framing.need(c).ball, false); }
 });
+test('cover: ball handler and his man in the lower two thirds, free hall over their heads, never straight behind him', () => {
+  const m = cam.make('cover', S0, {seconds: 2, time: [[0, 0], [2, 1.2]], ids: ['O1'], key: 0.6}), y = cam.behindYaw(S0, 'O1', 0.6), a = Math.abs(((m.framing.yaw[0] - y + 540) % 360) - 180);
+  assert.ok(a >= 22.9 && a <= 33.1, `${a} degrees from behind`);
+  for (const c of [0, 1, 2]) { const v = cam.viewOf(camera3At(S0.play, m.keys, c, c * 0.6), 9 / 16); for (const id of ['O1', 'X1']) for (const q of S0.points(id, c * 0.6).map(v)) assert.ok(q.x > 0.05 && q.x < 0.95 && q.y > 0.165 && q.y < 0.74, `${id} at ${c}: ${q.x.toFixed(2)} ${q.y.toFixed(2)}`); }
+});
+test('cover: a ball handler on the wing is seen from the side of half court, so the boards behind the baseline carry the word', () => {
+  for (const x of [-6, 6]) { const s = scene({O1: [[0, x, 5], [2, x, 5]], X1: [[0, x * 0.85, 4.4], [2, x * 0.85, 4.4]]} as any, [hold('O1', 0, 2)], 2), m = cam.make('cover', s, {seconds: 2, time: [[0, 0], [2, 1.5]], ids: ['O1']}); assert.ok(m.framing.yaw.every((y) => Math.abs(y) <= 50), `x ${x}: yaw ${m.framing.yaw}`); }
+});
+test('under: from the floor beside the basket support, ring and the man who finishes in the picture, never inside board or floor', () => {
+  const s = scene({O1: [[0, 0.1, 2.6], [1, 0.1, 2.3]], X1: [[0, 1.1, 2.4], [1, 1.1, 2.4]]} as any, [hold('O1', 0, 1)], 1), m = cam.make('under', s, {seconds: 1, time: [[0, 0], [1, 1]], ids: ['O1']});
+  assert.ok(m.framing.yaw.every((y) => Math.abs(y) >= 146 && Math.abs(y) <= 162), `yaw ${m.framing.yaw}`);
+  for (const c of [0, 0.5, 1]) { const k = camera3At(s.play, m.keys, c, c), v = cam.viewOf(k, 9 / 16), r = v([0, 1.575, 3.05]), p = k.pos as V3; assert.ok(p[2] >= 0.3 && p[2] <= 1.85 && p[1] < 1.2, `camera at ${p.map((x) => x.toFixed(2))}`); assert.equal(cam.obstacle(p, s, c), null);
+    for (const q of [r, ...s.points('O1', c).map(v)]) assert.ok(q.x > 0 && q.x < 1 && q.y > 0.02 && q.y < 0.98, `${q.x.toFixed(2)} ${q.y.toFixed(2)}`); }
+});
 test('a corner far away does not make everybody small: the least important player is left out', () => {
   const F = cam.frameFor(S0, {need: () => ({ids: ['O1', 'X1', 'O3'], ball: true}), window: [0, 4], yaw: 0, pitch: 57, min: 0.17});
   assert.deepEqual(F.need(1).ids, ['O1', 'X1']);

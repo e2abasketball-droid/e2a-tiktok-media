@@ -31,6 +31,8 @@ In code: `make(name, stage, params) -> {path, keys, framing}` or `preset(name, p
 | `sideline` | action | court level from the side, runs with the play |
 | `baseline` | action | from behind the baseline: reverse angle, mark it (`cam.allow: ["line"]`) |
 | `behindAttacker` | hero | over the shoulder: his defender and the rim |
+| `cover` | hero | first picture of a reel: ball handler and his man in the lower two thirds, free hall over their heads for a word on the boards (World Type `z: 1`, `at: [0, -2.78]`); 23 to 33 degrees from the side, so that the basket does not hang in the word |
+| `under` | hero | from the floor beside the basket support: face, hands and net of the man who finishes; a second angle, mark it (`cam.allow: ["line", "flight"]`). For a finish above the ring: after a layup the player stands between board and lens |
 | `alongPass` | hero | from behind the passer along the ball: a long pass fits into a portrait frame |
 | `screenDetail` | detail | screener and the defender he hits, half a frame tall |
 | `feetDetail` | detail | set feet, top foot, first step |
@@ -40,6 +42,7 @@ In code: `make(name, stage, params) -> {path, keys, framing}` or `preset(name, p
 
 Parameters every preset takes: `seconds`, `time` (the time map of the shot, needed for slow motion), `ids`, `key` (play second of the idea),
 `pitch`, `yaw`, `fov`, `goal` (wanted size), `aim` (height of the action), `safe`, `rim` / `ball` / `points` (essential for the whole shot, whatever the preset thinks: `"rim": true` keeps the basket in a tactical picture), `after` (angle of the shot before: keeps 30 degrees and the side of the line), `moves`.
+In a plan, an entry of `vfx` takes `args` (every painter it makes) and `set` (`{"passArc": {...}}`: by the name of the painter). `Play.real_arc(flight)` in `tools/gev2/pieces/common.py` gives `from`, `to` and `peak` of the pass arc from the baked ball, so the drawn curve is the way the ball flies.
 **Moves** stack on any preset: `moves: [{"move": "pushIn", "k": 0.08}, {"move": "handheld"}]`: `dolly`, `truck`, `rise`, `crane`, `orbit`,
 `pushIn`, `pullBack`, `tracking`, `handheld` (hundredths of a degree), `whip` (transition only). All start and end with zero speed and zero
 acceleration and never overshoot.
