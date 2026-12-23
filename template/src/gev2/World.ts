@@ -10,6 +10,7 @@ import {Athlete, BODY} from './Athlete';
 import type {AthleteLook, AthleteModel} from './Athlete';
 import {Arena, ARENAS} from './Arena';
 import type {ArenaCfg} from './Arena';
+import type {BallEvent} from './ball/net';
 import {Court} from './Court';
 import {makeCtx, paintFloor} from './floorLayer';
 import type {FloorItem} from './floorLayer';
@@ -78,6 +79,15 @@ export const projector = (s: Gev2Spec, play: Play | undefined, clip: number, W: 
   return (p: V3) => { v.set(...P3(p)).project(c); return {x: (v.x * 0.5 + 0.5) * W, y: (0.5 - v.y * 0.5) * H, visible: v.z > -1 && v.z < 1}; };
 };
 
+const ballEvents = (a: Anim, play?: Play): BallEvent[] => {
+  const ev = (a.extra as any)?.ball?.events as BallEvent[] | undefined;
+  if (ev?.length) return ev;
+  const t = (play as any)?.marks?.make as number | undefined;
+  if (t === undefined) return [];
+  const p = ballAt(a, t - 0.02), q = ballAt(a, t + 0.02);
+  return [{k: 'make', t, v: [(q[0] - p[0]) / 0.04, (q[1] - p[1]) / 0.04, Math.min(-3, (q[2] - p[2]) / 0.04)]}];
+};
+
 const ballMesh = () => {
   const m = patch(new THREE.MeshPhysicalMaterial({color: '#C65A1E', roughness: 0.62, clearcoat: 0.12, clearcoatRoughness: 0.5}), 'ball', (sh) => {
     sh.vertexShader = rep('varying vec3 vB;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n vB = position;');
@@ -111,12 +121,15 @@ export class World {
   private play?: Play;
   private anim: Anim;
   private light: LightPreset;
+  /** bounces, releases, makes ... of the ball (extra.ball.events of the baked file; the make of the play when it has none) */
+  readonly events: BallEvent[];
   constructor(private gl: THREE.WebGLRenderer, readonly spec: Gev2Spec, a: Loaded, private W: number, private H: number) {
     const tier = TIERS[spec.tier ?? 'PRODUCTION'];
     SHADOW.blocker = tier.blocker;
     SHADOW.taps = tier.taps;
     this.play = a.play;
     this.anim = a.anim;
+    this.events = ballEvents(a.anim, a.play);
     this.style = styleOf(spec.style ?? 'signature', spec.overrides);
     this.grade = typeof this.style.grade === 'string' ? GRADES[this.style.grade] : this.style.grade;
     this.light = lightOf(this.style.light);
@@ -165,6 +178,7 @@ export class World {
     const b = ballAt(this.anim, t);
     this.ball.position.set(...P3(b));
     this.spin(t, b);
+    this.arena.setNet(t, b, this.events);
     const k = camAt(this.spec, this.play, clip);
     applyCam(this.camera, k, this.W / this.H);
     this.ball.updateMatrixWorld(true);
@@ -196,7 +210,7 @@ export class World {
     const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw}));
     this.court.commit(n);
     const tF = performance.now();
-    const mk = (this.play as any)?.marks?.make as number | undefined;
+    const mk = this.events.find((e) => e.k === 'make')?.t;
     this.arena.update({t, clip, cam: this.camera.position, make: mk});
     if (spec.shotClock !== undefined) this.arena.setClock(String(Math.max(0, Math.ceil(spec.shotClock - t)))); else this.arena.setClock('24');
     const focus = this.focusAt(clip, t, k);

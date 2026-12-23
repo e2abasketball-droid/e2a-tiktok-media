@@ -5,12 +5,16 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {staticFile} from 'remotion';
 import {LOGO, LOGO_ASPECT} from '../brand.ts';
+import {NET, netCords, netKnots, netResponse} from './ball/net';
+import type {BallEvent} from './ball/net';
 import {patch, rep} from './shader';
 
-export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg: string; bgTop?: string; crowd?: number; seat?: string; step?: string; led?: string; ledText?: string; ledBg?: string; ledK?: number; boards?: boolean; truss?: boolean; wall?: string; accent?: string; phones?: number};
+export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg: string; bgTop?: string; crowd?: number; seat?: string; step?: string; led?: string; ledText?: string; ledBg?: string; ledK?: number; boards?: boolean; truss?: boolean; wall?: string; accent?: string; phones?: number;
+  /** far roof lamps of the bowls: 0 = black roof, 1 = arena with the house lights on */
+  roof?: number; roofColor?: string};
 export const ARENAS = {
   proArena: {kind: 'bowl', bg: '#070C1A', crowd: 0.86, seat: '#14264D', step: '#1A2238', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.6, boards: true, truss: true},
-  darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05},
+  darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05, roof: 0.22, roofColor: '#BFD2FF'},
   tacticalStudio: {kind: 'studio', bg: '#0A1120', bgTop: '#050912', wall: '#111C34', accent: '#F2C14E'},
   minimal: {kind: 'minimal', bg: '#0C1730', bgTop: '#050A16'},
   whiteLab: {kind: 'lab', bg: '#C3CBD6', bgTop: '#D8DEE7', wall: '#C9D0DA', accent: '#C9A24D'},
@@ -161,7 +165,9 @@ export class Arena {
   private boardGlow?: THREE.MeshBasicMaterial;
   /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
   private ceiling: THREE.Object3D[] = [];
-  net!: THREE.Mesh;
+  private net!: THREE.InstancedMesh;
+  private cords = netCords();
+  private iron!: THREE.Group;
   private clock?: {tex: THREE.CanvasTexture; g: CanvasRenderingContext2D; last: string};
   constructor(cfg: ArenaCfg, o: {crowdLight: number; beams: number; beamColor: string; density: number; focus: [number, number]}) {
     this.dim.value = o.crowdLight;
@@ -185,10 +191,25 @@ export class Arena {
     return x;
   }
 
+  /** background sphere; in the bowls it carries a far roof: rows of lamps with a soft halo and faint beams (large, never aliasing) */
   private sky(c: ArenaCfg) {
-    const m = new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, uniforms: {a: {value: new THREE.Color(c.bg)}, b: {value: new THREE.Color(c.bgTop ?? c.bg)}},
-      vertexShader: 'varying vec3 v; void main(){ v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: 'varying vec3 v; uniform vec3 a,b; void main(){ float h = smoothstep(-0.05, 0.75, v.y); gl_FragColor = vec4(mix(a,b,h),1.0); }'});
+    const roof = c.kind === 'bowl' ? c.roof ?? 1 : 0;
+    const m = new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, uniforms: {a: {value: new THREE.Color(c.bg)}, b: {value: new THREE.Color(c.bgTop ?? c.bg)}, k: {value: roof}, lc: {value: new THREE.Color(c.roofColor ?? '#FFE9C8')}},
+      vertexShader: 'varying vec3 v; void main(){ v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: `varying vec3 v; uniform vec3 a, b, lc; uniform float k;
+        void main(){
+          vec3 d = normalize(v); float h = smoothstep(-0.05, 0.75, d.y); vec3 col = mix(a, b, h);
+          if (k > 0.0 && d.y > 0.1) {
+            const float H = 15.0; vec2 p = d.xz / d.y * H; vec2 cell = vec2(4.2, 7.5);
+            vec2 q = floor(p / cell + 0.5) * cell; q = clamp(q, vec2(-25.2, -45.0), vec2(25.2, 45.0));
+            vec3 dc = normalize(vec3(q.x, H, q.y)); float r = length(d - dc), dist = length(vec3(q.x, H, q.y));
+            float s = max(0.0032, 0.24 / dist);
+            float lamp = exp(-r * r / (s * s)), halo = exp(-r / (s * 5.0));
+            float inside = smoothstep(29.0, 25.0, abs(p.x)) * smoothstep(50.0, 46.0, abs(p.y));
+            float rib = smoothstep(0.5, 0.0, abs(p.y / cell.y - floor(p.y / cell.y + 0.5)) * cell.y - 0.1);
+            col += lc * k * (5.5 * lamp + 0.05 * halo + 0.006 * inside * (0.6 + rib));
+          }
+          gl_FragColor = vec4(col, 1.0); }`});
     const s = this.add(new THREE.SphereGeometry(75, 24, 16), m, W(0, 14, 0));
     s.renderOrder = -10;
     s.frustumCulled = false;
@@ -229,11 +250,20 @@ export class Arena {
     for (const [w, h, x, z] of [[1.86, 0.018, 0, 3.962], [0.018, 0.86, -0.915, 3.53], [0.018, 0.86, 0.915, 3.53]] as const) this.add(new THREE.BoxGeometry(w, h, 0.02), this.boardGlow, W(x, 1.19, z), {reflect: true});
     // ring and net
     const rim = std('rim', {color: '#E2571E', roughness: 0.34, metalness: 0.35});
-    const ring = this.add(new THREE.TorusGeometry(0.234, 0.0095, 10, 48), rim, W(0, 1.575, 3.05), {reflect: true, shadow: true});
-    ring.rotation.x = Math.PI / 2;
-    this.add(new THREE.BoxGeometry(0.16, 0.012, 0.16), rim, W(0, 1.27, 3.046), {reflect: true, shadow: true});
-    this.add(new THREE.BoxGeometry(0.18, 0.13, 0.02), rim, W(0, 1.21, 3.0), {reflect: true, shadow: true});
-    this.net = this.add(netGeometry(restNet()), std('net', {color: '#F6F5F1', roughness: 0.85}), undefined, {reflect: true, shadow: true});
+    // the iron hangs from a hinge at the board (y = 1.2), so a hit can drop its front edge
+    this.iron = new THREE.Group();
+    this.iron.position.copy(W(0, 1.2, 3.05));
+    const iron = (g: THREE.BufferGeometry, y: number, z: number) => { const x = new THREE.Mesh(g, rim); x.position.copy(W(0, y - 1.2, z - 3.05)); x.layers.enable(1); x.castShadow = true; this.iron.add(x); return x; };
+    iron(new THREE.TorusGeometry(0.234, 0.0095, 10, 48), 1.575, 3.05).rotation.x = Math.PI / 2;
+    iron(new THREE.BoxGeometry(0.16, 0.012, 0.16), 1.27, 3.046);
+    iron(new THREE.BoxGeometry(0.18, 0.13, 0.02), 1.21, 3.0);
+    this.group.add(this.iron);
+    this.net = new THREE.InstancedMesh(new THREE.CylinderGeometry(NET.cord * 0.62, NET.cord * 0.62, 1, 5, 1, true), std('net', {color: '#F6F5F1', roughness: 0.85}), this.cords.length);
+    this.net.frustumCulled = false;
+    this.net.castShadow = true;
+    this.net.layers.enable(1);
+    this.group.add(this.net);
+    this.setNet(0, null, []);
     // shot clock
     const cv = document.createElement('canvas');
     cv.width = 256;
@@ -246,6 +276,20 @@ export class Arena {
     void face;
     beam(W(0, 0.88, 3.45), W(0, 0.88, 4.2), 0.05, 0.05);
     void g;
+  }
+  /** net and iron at play time t, driven by the ball and its events (src/gev2/ball/net.ts) */
+  setNet(t: number, ball: [number, number, number] | null, events: BallEvent[]) {
+    const r = netResponse(t, ball, events), K = netKnots(t, r).map((k) => W(...k)), up = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3(), q = new THREE.Quaternion(), m = new THREE.Matrix4();
+    this.cords.forEach(([a, b], i) => {
+      d.copy(K[b]).sub(K[a]);
+      const L = d.length();
+      q.setFromUnitVectors(up, d.multiplyScalar(1 / Math.max(1e-6, L)));
+      this.net.setMatrixAt(i, m.compose(K[a].clone().add(K[b]).multiplyScalar(0.5), q, new THREE.Vector3(1, L * 1.03, 1)));
+    });
+    this.net.instanceMatrix.needsUpdate = true;
+    this.iron.position.copy(W(r.rim[0], 1.2 + r.rim[1], 3.05));
+    this.iron.rotation.x = r.rim[2] / 0.6;
+    this.iron.updateMatrix();
   }
   setClock(s: string) {
     const c = this.clock;
@@ -504,30 +548,3 @@ export class Arena {
     this.boardGlow?.color.set('#F2C14E').multiplyScalar(a >= 0 && a < 1.6 ? 7 * (1 - a / 1.6) : 0.02);
   }
 }
-
-// ---------------------------------------------------------------- net: 12 loops, diamond mesh; nodes[row][i] in play metres
-export type NetNodes = [number, number, number][][];
-export const NET = {loops: 12, rows: 7, len: 0.42};
-export const restNet = (): NetNodes => {
-  const N = NET.loops * 2;
-  return Array.from({length: NET.rows + 1}, (_, j) => {
-    const u = j / NET.rows, r = 0.228 - 0.088 * Math.sin((u * Math.PI) / 1.7) ** 1.15;
-    return Array.from({length: N}, (_, i) => { const a = (i / N) * Math.PI * 2; return [r * Math.cos(a), 1.575 + r * Math.sin(a), 3.045 - u * NET.len] as [number, number, number]; });
-  });
-};
-/** thin tubes along the diagonals of the node grid (node (j, i) exists where i + j is even) */
-export const netGeometry = (n: NetNodes, r = 0.0036) => {
-  const N = n[0].length, seg: THREE.BufferGeometry[] = [];
-  const up = new THREE.Vector3(0, 1, 0);
-  for (let j = 0; j < n.length - 1; j++) for (let i = 0; i < N; i++) {
-    if ((i + j) % 2) continue;
-    for (const s of [-1, 1]) {
-      const a = W(...n[j][i]), b = W(...n[j + 1][(i + s + N) % N]);
-      const g = new THREE.CylinderGeometry(r, r, a.distanceTo(b) * 1.04, 5, 1, true);
-      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, b.clone().sub(a).normalize()));
-      g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
-      seg.push(g);
-    }
-  }
-  return mergeGeometries(seg, false)!;
-};
