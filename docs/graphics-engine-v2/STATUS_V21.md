@@ -101,12 +101,12 @@ Medido en esta máquina (4 procesadores, sin tarjeta gráfica).
 | Distancia del defensor al tirador | 5,59 m | 3,62 m |
 | Pase más justo: hueco hasta un defensor | 0,57 m | 0,30 m |
 | Tiempo | 38,2 min | 37,3 min |
-| Consumo que declara la herramienta | 174.762 fichas | 282.195 fichas |
+| Consumo que declara la herramienta | 174.762 tokens | 282.195 tokens |
 | Versiones de la jugada probadas | unas 500 | unas 190 |
 | Fotogramas reales mirados | 0 | 10 |
 
-Los dos llegaron a una jugada válida y los dos se atascaron en el mismo fallo del kit, ya corregido. Conclusión: con el archivo de jugada y los jueces, **el esfuerzo bajo basta para producir**; el máximo compensa para cambiar el motor. Una
-sola prueba por lado: es un indicio, no una ley.
+Los dos llegaron a una jugada válida y los dos se atascaron en el mismo fallo del kit, ya corregido. El esfuerzo bajo alcanza la misma nota, con un pase más justo y el tirador menos libre, pero **no consumió menos**: gastó un 61 % más de
+tokens, en parte porque miró diez fotogramas reales. Conclusión: bajar el esfuerzo no ha demostrado ahorrar. Lo que ahorra es el archivo de jugada con sus jueces, que evita tocar el motor. Una sola prueba por lado: es un indicio, no una ley.
 
 ## 6. Lo que no se ha hecho nunca (para no suponerlo)
 - Verla una persona en movimiento y escuchar el sonido. Una IA mira fotogramas, también seguidos.

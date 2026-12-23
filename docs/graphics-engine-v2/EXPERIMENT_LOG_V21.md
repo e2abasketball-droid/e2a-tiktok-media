@@ -1,4 +1,4 @@
-# Registro de experimentos de V2.1 · 23 de diciembre de 2026, 11:14 a 15:00 UTC
+# Registro de experimentos de V2.1 · 23 de diciembre de 2026, de 11:14 a 13:50 UTC
 
 Sigue a `EXPERIMENT_LOG.md` (V2, 293 filas). Cada fila es **una hipótesis que cambió algo**; los controles (el estado de antes, dibujado para comparar) van aparte y no se cuentan.
 No se cuentan tampoco los dibujos repetidos del mismo estado. Léelo antes de volver a probar algo: las filas «Descartado» ahorran esa prueba.

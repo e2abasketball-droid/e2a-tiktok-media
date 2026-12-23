@@ -108,5 +108,5 @@ Orden de trabajo recomendado: primero lo que se nota en cada vídeo. Los código
 | P2 | `edit_block.py` no tiene en cuenta la altura de una palabra colgada; `cueBox` (`cam/over.ts`) no lee la altura del subtítulo | avisos falsos o que faltan | un caso de prueba para cada uno |
 | P3 | Un juez de "naturalidad" entrenado con las notas de personas | los de hoy cuentan fallos conocidos | acierta el orden que dan las personas en 8 de 10 parejas |
 
-**Para no repetir trabajo:** el esfuerzo máximo solo compensa para tocar el motor. Una jugada nueva con `play21.py` se hace igual de bien con esfuerzo bajo (`STATUS_V21.md` §5). La música `cine-02` tiene sus golpes en 8,0 y 16,0 s, no en 7,5 y 15,5 como dice
+**Para no repetir trabajo:** una jugada nueva se hace con `play21.py`, sin tocar el motor. En la única prueba hecha, el esfuerzo bajo llegó a la misma nota que el máximo pero no gastó menos tokens (`STATUS_V21.md` §5): elige el esfuerzo por la dificultad, no por el ahorro. La música `cine-02` tiene sus golpes en 8,0 y 16,0 s, no en 7,5 y 15,5 como dice
 `music/cinematic/library.json`; no se ha cambiado porque ese archivo lo usan los reels de siempre.
