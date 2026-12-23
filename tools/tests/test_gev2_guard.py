@@ -132,7 +132,13 @@ def test_two_defenders_do_not_stand_on_each_others_feet():
     out = {k: v.copy() for k, v in tr.items()}
     GD.keep_room(play, out, team, (), n)
     assert np.linalg.norm(out['X2'] - out['X3'], axis=1)[20:150].min() > 0.86
-    assert np.array_equal(out['X2'], tr['X2']) and np.linalg.norm(out['X3'] - tr['X3'], axis=1).max() <= 0.19
+    m2, m3 = (np.linalg.norm(out[k] - tr[k], axis=1)[20:150].max() for k in ('X2', 'X3'))
+    assert m2 <= 0.19 and m3 <= 0.19
+    tr['X2'] = way(n, (0.5, -2.0, 3.2), (2.5, 5.0, 3.2))                                  # one runs past the other: the one who stands gives way
+    out = {k: v.copy() for k, v in tr.items()}
+    GD.keep_room(play, out, team, (), n)
+    m2, m3 = (np.linalg.norm(out[k] - tr[k], axis=1)[40:140].max() for k in ('X2', 'X3'))
+    assert m3 > 4 * m2 and 0.03 < m3 <= 0.19
 
 
 def test_a_hand_is_near_the_ball_and_never_in_it():
