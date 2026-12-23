@@ -49,7 +49,7 @@ def window(P):
 def camera(time):
     """one path for all looks, solved from who matters (no typed coordinates): low enough to see the hall, basket in the picture, free wood at the lower left for the words"""
     with tempfile.NamedTemporaryFile(suffix='.json') as f:
-        Q.node('preset', PLAY, 'elevated', f.name, json.dumps({'seconds': round(SEC, 3), 'time': time, 'ids': WHO, 'rim': True, 'pitch': 72, 'fov': 34}))
+        Q.node('preset', PLAY, 'elevated', f.name, json.dumps({'seconds': round(SEC, 3), 'time': time, 'ids': WHO, 'rim': True, 'yaw': -10, 'pitch': 72, 'fov': 34, 'safe': {'t': 0.2, 'b': 0.29}}))
         return json.loads(pathlib.Path(f.name).read_text())['camera']
 
 
@@ -64,8 +64,8 @@ def build(music=True, full=False):
              'cam': {'role': 'tactical', 'why': f'the look {name}', 'essential': [{'ids': WHO, 't0': time[0][1], 't1': time[1][1]}], 'allow': ['line', 'angle', 'contact']}}
         layers.append({'type': 'lower', 't0': round(a + 0.06, 3), 't1': round(b, 3), 'args': {'title': name, 'sub': use}})
         if style == 'hybridBroadcast':
-            layers.append({'type': 'score', 't0': round(a + 0.06, 3), 't1': round(b, 3), 'args': {'home': {'name': 'NAVY', 'score': 71}, 'away': {'name': 'WHITE', 'score': 70}, 'period': 'Q4', 'clock': 18.4 + time[0][1], 'shot': 14 + time[0][1], 'ball': 'home'}})
-            s['labels'] = [{'text': 'BALL HANDLER', 'on': 'O1', 'role': 'attack'}, {'text': 'SCREENER', 'on': 'O5', 'role': 'attack'}]
+            layers.append({'type': 'score', 't0': round(a + 0.06, 3), 't1': round(b, 3), 'args': {'home': {'name': 'NAVY', 'score': 71}, 'away': {'name': 'WHITE', 'score': 70}, 'period': 'Q4', 'clock': 18.4 + time[0][1], 'shot': 14 + time[0][1], 'ball': 'home', 'beat': 'broadcast'}})
+            s['labels'] = [{'text': w, 'on': who, 'role': 'attack', 'at': 'head', 'dx': 0, 'dy': -66, 'px': 34, 'beat': 'broadcast', 'clip': [0.2, s['duration']]} for who, w in (('O1', 'GUARD'), ('O5', 'BIG'))]      # one package with the score bug
         shots.append(s)
     E = {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': [], 'layers': layers}
     if not full:

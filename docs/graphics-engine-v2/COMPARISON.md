@@ -115,6 +115,37 @@ Limits, so that nobody reads more into the numbers than they say:
 
 ## 5. The pictures
 
+### 5.1 Sheets of the final report (for the owner, in Spanish)
+
+`tools/gev2/compare_final.py` builds them in the E2A palette with Anton and Inter: 2,160 px wide, under 1.5 MB, ANTES in quiet blue, AHORA in gold, and at the foot of every
+before / now sheet what is better and where the old engine wins.
+
+```bash
+cd template && scripts/gev2-bundle.sh /tmp/gev2/bundle/final && cd ..
+export GEV2_LEG=/tmp/gev2/out/final/leg GEV2_FINAL=/tmp/gev2/out/final GEV2_COMPARE=/tmp/gev2/out/final/cmp
+python3 tools/gev2/legibility.py styles --serve /tmp/gev2/bundle/final --out $GEV2_LEG      # frames for 09, the same with `lights` for 10
+python3 tools/gev2/compare_final.py all --serve /tmp/gev2/bundle/final                      # or: 04 05 ...; finished pictures are kept
+```
+
+| sheet | shows |
+|---|---|
+| `01_jugadores` | whole body, face, dribbling hand, the five attackers |
+| `02_pistas` | half court, basket, floor, hall; the court in the three final looks |
+| `03_iluminacion` | one near and one tactical picture: old light, Signature, Cinematic, Tactical Pro |
+| `04_materiales` | jersey, skin, shoe, ball, net, floor from 1.4 to 2.5 m: the same crops |
+| `05_movimiento` | eight poses in a row of a crossover drive (iso, O2, every 0.16 s) and of a defensive slide (zone, X4, every 0.12 s) |
+| `06_camara` | four moments with the automatic framing of each engine; the only sheet with two cameras |
+| `07_efectos` | ball in the air, screen contact, free player, attention |
+| `08_representacion_tactica` | who has the ball, roll, help, the read: the same idea drawn by both |
+| `09_estilos` | the eleven styles, same frame, what each is for |
+| `10_luces` | the fourteen light set-ups on one scene with their contrast figures (`legibility.py lights`) |
+| `11_movil` | the tactical picture at 360 px, at 40 % brightness and in grey, old engine and the three final looks, with the figures of the same measure |
+
+**The film of the styles** `tools/gev2/pieces/styles_film.py`: the on-ball screen of the Spain play up to the catch of the lob in all eleven styles, the same three seconds, camera and bodies, one
+look every six beats of cine-09, 33.6 s, 720 x 1280. The same time map for all on purpose: the eye compares looks only when nothing else changes.
+
+### 5.2 Working sheets (English, more moments)
+
 All of them are built again from one command each, into `/tmp/gev2/out/compare/` (finished pictures are kept, so a second run costs nothing):
 
 | sheet | shows | command |

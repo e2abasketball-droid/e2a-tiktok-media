@@ -8,7 +8,7 @@
 
 ANTES = Tactical3D with the settings of the last reels (compare.py: V3.3 with every fix, look2, its own grade), AHORA = Gev2Clip at tier PRODUCTION: the same play file, second and camera
 keys. Only 06 has two cameras (that is its subject). Figures: compare_numbers.py (bodies, framing, pictures, cost) and legibility.py; whoever changes bodies or looks runs them again."""
-import argparse, json, os, pathlib, sys
+import argparse, hashlib, json, os, pathlib, subprocess, sys
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -40,6 +40,23 @@ def cells():
     for i, t in enumerate(SLIDE):
         D[f'slide{i}'] = C(Z, K.r3(t), orbit(pair(['X4'], 0.92, 0.5), 5.2, 74, 12, 32))
     return D
+
+
+# ---------------------------------------------------------------- figures that stand in the captions: measured on the bodies of today, never typed
+def measured(kind):
+    """compare_numbers.py bodies | framing, kept until a motion file changes (bodies 25 s, framing 50 s, no render)"""
+    key = hashlib.sha1(json.dumps([(K.ANIM / f'{p}.anim.json').stat().st_mtime for p in K.FIVE]).encode()).hexdigest()[:10]
+    f = K.OUT / f'numbers-{kind}-{key}.json'
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        print(f'measuring {kind} ...', flush=True)
+        subprocess.run([sys.executable, str(K.R / 'tools/gev2/compare_numbers.py'), kind, '--json', str(f)], check=True, stdout=subprocess.DEVNULL)
+    return json.loads(f.read_text())
+
+
+def es(v, unit='', digits=0):
+    """a figure as it is written in Spanish"""
+    return f'{v:.{digits}f}'.replace('.', ',') + (f'\u00a0{unit}' if unit else '')
 
 
 # ---------------------------------------------------------------- page
@@ -79,16 +96,16 @@ class Page:
         h = round(190 * u)
         logo = logo.resize((round(logo.width * h / logo.height), h), Image.LANCZOS)
         self.S.paste(logo, (W - m - logo.width, round(36 * u)), logo)
-        y, f = 232 * u, font('inter', round(40 * u), 500)
+        y, f = 232 * u, font('inter', round(44 * u), 500)
         for line in wrap(sub, f, W - 2 * m - logo.width - 40 * u):
             self.d.text((m, y), line, font=f, fill=SOFT)
-            y += 54 * u
+            y += 58 * u
         self.y = round(y + 26 * u)
 
     def text(self, x, y, s, px, weight, fill):
         self.d.text((x, y), s, font=font('inter', round(px * self.u), weight), fill=fill)
 
-    def row(self, groups, gap=8, between=40, tag=True, caption=40, limit=None):
+    def row(self, groups, gap=8, between=40, tag=True, caption=46, limit=None):
         """groups = [(caption, [(tag, picture), ...]), ...]: all pictures of a row get the same height and fill the width; ANTES is quiet, everything else gold"""
         u, W, m = self.u, self.W, self.m
         gap, between = round(gap * u), round(between * u)
@@ -98,7 +115,7 @@ class Page:
         if limit and h > limit * u:
             h = limit * u
         x, y0 = float(m), self.y
-        top = round(54 * u) if tag else 0
+        top = round(60 * u) if tag else 0
         deepest = 0
         for cap, pics in groups:
             x0 = x
@@ -107,7 +124,7 @@ class Page:
                 a, b = round(x), round(x + w)
                 old = label.startswith('ANTES')
                 if tag and label:
-                    self.text(a, y0, label, 34, 800, QUIET if old else GOLD)
+                    self.text(a, y0, label, 38, 800, QUIET if old else GOLD)
                     self.d.rectangle([a, y0 + top - round(8 * u), b - 1, y0 + top - round(4 * u)], fill='#5B6C8E' if old else GOLD)
                 self.S.paste(im.resize((b - a, round(h)), Image.LANCZOS), (a, y0 + top))
                 x = x + w + gap
@@ -129,12 +146,12 @@ class Page:
         end = y0
         for i, (head, text) in enumerate(blocks):
             x, y = m + i * (w + g), y0
-            self.text(x, y, head, 38, 800, GOLD if i == 0 else SOFT)
-            y += 56 * u
-            f = font('inter', round(36 * u), 500)
+            self.text(x, y, head, 42, 800, GOLD if i == 0 else SOFT)
+            y += 62 * u
+            f = font('inter', round(40 * u), 500)
             for line in wrap(text, f, w):
                 self.d.text((x, y), line, font=f, fill=WHITE if i == 0 else SOFT)
-                y += 49 * u
+                y += 54 * u
             end = max(end, y)
         self.y = round(end + 26 * u)
 
@@ -193,7 +210,7 @@ def s02(P):
     p = Page('02', 'Pistas', 'Pista, canasta y pabellón. La misma cámara en los dos motores.')
     p.row([('Media pista', P.pair('wide', (0, 0.02, 1, 0.92))), ('Canasta', P.pair('basket', (0, 0.1, 1, 1)))])
     p.row([('El suelo de cerca', P.pair('floor', (0, 0.06, 1, 0.8))), ('El pabellón', P.pair('hall', (0, 0.26, 1, 1)))])
-    low = (0, 0.06, 1, 0.56)
+    low = (0, 0.1, 1, 0.7)
     p.row([('', [('AHORA · Signature', P('new', 'wide', low)), ('AHORA · Cinematic', P('new', 'wide@cinematic3d', low)), ('AHORA · Tactical Pro', P('new', 'wide@tacticalPro', low))])])
     p.notes(('LO QUE MEJORA', 'Una pista que se reconoce como E2A: zona azul, línea dorada, logo, lema, barniz con reflejo y público. Tres acabados de la misma pista: diario, cine y explicación.'),
             ('DÓNDE GANA EL ANTIGUO', 'Su pabellón vacío no compite con la jugada: esa calma ahora solo la da Tactical Pro. Las letras del pabellón obligan a colocar los títulos con cuidado.'))
@@ -214,8 +231,8 @@ def s03(P):
     p.save('03_iluminacion')
 
 
-MATERIALS = (('m-jersey', 'Camiseta: tejido, dorsal cosido y ribete', (0, 0.18, 1, 0.8)), ('m-skin', 'Piel: tono, brillo y músculo', (0, 0.18, 1, 0.8)), ('m-shoe', 'Zapatilla: suela, cordones y calcetín', (0, 0.2, 1, 0.82)),
-             ('m-ball', 'Balón: cuero, costuras y sombra de los dedos', (0, 0.3, 1, 0.92)), ('m-net', 'Aro y red: cuerda con grosor y nudos', (0, 0.2, 1, 0.82)), ('m-floor', 'Suelo: tablas, barniz y pintura', (0, 0.2, 1, 0.82)))
+MATERIALS = (('m-jersey', 'Camiseta: malla, dorsal y ribete', (0.12, 0.27, 0.88, 0.74)), ('m-skin', 'Piel: tono, brillo y músculo', (0, 0.2, 1, 0.82)), ('m-shoe', 'Zapatilla: suela, cordones y calcetín', (0.02, 0.24, 0.98, 0.835)),
+             ('m-ball', 'Balón: cuero, costuras y dedos', (0, 0.3, 1, 0.92)), ('m-net', 'Aro y red: cuerda con grosor', (0.06, 0.22, 0.94, 0.766)), ('m-floor', 'Suelo: tablas, barniz y pintura', (0, 0.2, 1, 0.82)))
 
 
 def s04(P):
@@ -233,14 +250,17 @@ def s05(P):
     P.get(a + b, a + b, 0.5)
     p = Page('05', 'Movimiento', 'Ocho posturas seguidas de la misma acción. La cámara acompaña al jugador.')
     word = lambda e, t: ('ANTES' if e == 'old' else 'AHORA') + f' · {t:.2f} s'.replace('.', ',')      # noqa: E731
-    for names, times, cap, box in ((a, DRIVE, 'Cambio de mano y salida al aro: una postura cada 0,16 s', (0.2, 0.2, 0.8, 0.86)), (b, SLIDE, 'Desplazamiento defensivo lateral: una postura cada 0,12 s', (0.2, 0.22, 0.8, 0.86))):
+    for names, times, cap, box in ((a, DRIVE, 'Cambio de mano y salida al aro: una postura cada 0,16 s', (0.16, 0.2, 0.98, 0.85)), (b, SLIDE, 'Desplazamiento defensivo lateral: una postura cada 0,12 s', (0.09, 0.22, 0.91, 0.87))):
         for e in ('old', 'new'):
             p.row([(cap if e == 'new' else '', [('ANTES' if e == 'old' else 'AHORA', P(e, n, box)) if i == 0 else (f'{times[i] - times[0]:.2f} s'.replace('.', ','), P(e, n, box)) for i, n in enumerate(names)])])
-    p.notes(('LO QUE MEJORA', 'Movimiento capturado de personas reales. El pie apoyado se queda en su sitio y los brazos trabajan: el defensor abre las manos.'), ('DÓNDE GANA EL ANTIGUO', 'Las muñecas nuevas son más nerviosas y el balón no va más pegado a la mano que antes.'))
+    N = measured('bodies')
+    a, b = N['old'], N['new']
+    p.notes(('LO QUE MEJORA', f"Movimiento capturado de personas reales. El pie apoyado se queda en su sitio: en cinco jugadas resbala {es(100 * b['drift_max'], 'cm', 1)} como mucho; antes, {es(100 * a['drift_max'], 'cm')}. Y el defensor trabaja con las manos."),
+            ('DÓNDE GANA EL ANTIGUO', f"Sus muñecas son más tranquilas y su palma queda algo más cerca del balón: a {es(100 * a['palm_ball_p90'], 'cm')}, frente a {es(100 * b['palm_ball_p90'], 'cm')}." if a['palm_ball_p90'] < b['palm_ball_p90'] else 'Sus muñecas son más tranquilas: las nuevas se mueven con más nervio.'))
     p.save('05_movimiento')
 
 
-MOMENTS = ((S, 'action', 'La acción: los dos bloqueos'), (H, 'detail', 'El detalle: la ayuda contra el que penetra'), (Q, 'payoff', 'El final: tiro liberado'), (I, 'action', 'El uno contra uno'))
+MOMENTS = ((S, 'action', 'La acción: los dos bloqueos'), (H, 'detail', 'El detalle: un bloqueo libera al tirador'), (Q, 'payoff', 'El tiro: quién lanza y quién llega'), (S, 'payoff', 'El final: anotar entre dos defensores'))
 
 
 def s06(P):
@@ -255,8 +275,13 @@ def s06(P):
     box = (0, 0.06, 1, 0.9)
     for i in (0, 2):
         p.row([(cap, [('ANTES', P('old', f'cam-{n}-old', box)), ('AHORA', P('new', f'cam-{n}-now', box))]) for cap, n in L[i:i + 2]])
-    p.notes(('LO QUE MEJORA', 'La cámara sabe quién importa en cada momento: sus jugadores ocupan de media el 26\u00a0% de la altura; antes, el 10\u00a0%.'),
-            ('DÓNDE GANA EL ANTIGUO', 'Quieta y abierta, casi nunca pierde el balón: está en cuadro el 98\u00a0% del tiempo, frente al 90\u00a0% de la nueva. Para presentar un sistema entero sigue siendo la buena.'))
+    R = measured('framing')
+    mean = lambda v: 100 * sum(v) / len(v)      # noqa: E731
+    tall = lambda w: mean([sum(q['height'] for q in r[w]['players']) / len(r[w]['players']) for r in R])      # noqa: E731
+    ball = lambda w: mean([r[w]['ball']['inside'] for r in R])      # noqa: E731
+    z = 'old, zone overload'
+    p.notes(('LO QUE MEJORA', f"La cámara sabe quién importa en cada momento: sus jugadores ocupan de media el {es(tall('smart'), '%')} de la altura; antes, el {es(tall(z), '%')} ({len(R)} planos de cinco jugadas)."),
+            ('DÓNDE GANA EL ANTIGUO', f"Quieta y abierta, casi nunca pierde el balón: está en cuadro el {es(ball(z), '%')} del tiempo, frente al {es(ball('smart'), '%')} de la nueva. Para presentar un sistema entero sigue siendo la buena."))
     p.save('06_camara')
 
 
