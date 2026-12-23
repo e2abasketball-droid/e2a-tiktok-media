@@ -1,0 +1,70 @@
+{
+ "limit": 3.0,
+ "target": 2.8,
+ "plays": {
+  "e2al28-behind": [],
+  "e2al28-bmove": [],
+  "e2al28-dbl-base": [],
+  "e2al28-dbl-perim": [],
+  "e2al28-deep": [
+   {
+    "player": "O5",
+    "dwell": 2.32,
+    "from": 0.0,
+    "to": 2.32
+   }
+  ],
+  "e2al28-dig": [
+   {
+    "player": "O5",
+    "dwell": 1.68,
+    "from": 2.24,
+    "to": 3.92
+   }
+  ],
+  "e2al28-front": [],
+  "e2al28-m-contact": [
+   {
+    "player": "O5",
+    "dwell": 1.11,
+    "from": 3.889,
+    "to": 5.003
+   }
+  ],
+  "e2al28-m-deep": [
+   {
+    "player": "O5",
+    "dwell": 1.15,
+    "from": 3.743,
+    "to": 4.894
+   }
+  ],
+  "e2al28-m-early": [],
+  "e2al28-m-front": [
+   {
+    "player": "O5",
+    "dwell": 1.79,
+    "from": 1.892,
+    "to": 3.684
+   }
+  ],
+  "e2al28-m-open3": [
+   {
+    "player": "O5",
+    "dwell": 2.16,
+    "from": 2.24,
+    "to": 4.4
+   }
+  ],
+  "e2al28-m-rot": [
+   {
+    "player": "O4",
+    "dwell": 2.1,
+    "from": 3.4703,
+    "to": 5.573
+   }
+  ],
+  "e2al28-steal": [],
+  "e2al28-threeq": []
+ }
+}
