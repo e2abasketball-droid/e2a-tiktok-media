@@ -124,3 +124,25 @@ test('lint: World Type is one short word per shot and the headline', () => {
   assert.deepEqual(rules([w({lines: ['Spain']})], [{type: 'hook', t0: 0, t1: 2.5, args: {lines: ['Spain']}}]), ['world']);
   assert.deepEqual(rules([w({lines: ['Spain'], to: 1})], [{type: 'hook', t0: 1.2, t1: 3, args: {lines: ['Spain']}}]), []);
 });
+test('lint: a replay carries its mark and is slow; the way it runs forward is no replay', () => {
+  const play = {id: 'p', tracks: {O1: [[0, 0, 0], [9, 1, 1]]}, ball: []}, shot = (...time: [number, number][]) => ({duration: time[time.length - 1][0], play, time});
+  const rules = (shots: any[], layers: any[] = []) => lintEdit({shots, layers}).map((f) => `${f.level} ${f.rule}`), one = shot([0, 1], [3, 4]), slow = shot([0, 2.5], [2, 3.3]), fast = shot([0, 2], [1.5, 3.5]);
+  assert.deepEqual(rules([one, shot([0, 3.95], [2, 6])]), []);
+  assert.deepEqual(rules([one, slow]), ['FAIL replay']);
+  assert.deepEqual(rules([one, slow], [{type: 'replay', t0: 3.02, t1: 4.9}]), []);
+  assert.deepEqual(rules([one, fast], [{type: 'replay', t0: 3.02, t1: 4.4}]), ['WARN replay']);
+  assert.deepEqual(rules([one, slow], [{type: 'replay', t0: 0, t1: 1}]), ['FAIL replay']);
+  // a list of cameras on the same moment names its reason: it stays on the list, as a warning
+  assert.deepEqual(rules([one, {...slow, again: 'camera sheet'}]), ['WARN replay']);
+  // a frozen picture and another play are no replay
+  assert.deepEqual(rules([one, shot([0, 4], [2, 4.01])]), []);
+  assert.deepEqual(rules([one, {...slow, play: {...play, id: 'q'}}]), []);
+});
+test('lint: no sweep over the moment the ball leaves the hand', () => {
+  const play = {id: 'p', tracks: {}, ball: [{type: 'hold', player: 'O1', from: 0, to: 3.1}, {type: 'pass', from: 'O1', to: 'O5', t0: 3.1, t1: 4}]}, S2 = [{duration: 3, play, time: [[0, 0], [3, 3]]}, {duration: 3, play, time: [[0, 3], [3, 6]]}] as any[];
+  const rules = (cuts: any[]) => lintEdit({shots: S2, cuts, layers: []}).map((f) => `${f.level} ${f.rule}`);
+  assert.deepEqual(rules([{after: 0, type: 'goldSweep', frames: 12}]), ['FAIL release']);
+  assert.deepEqual(rules([]), []);
+  const late = [S2[0], {duration: 3, play: {...play, ball: [{type: 'pass', from: 'O1', to: 'O5', t0: 4, t1: 5}]}, time: [[0, 3], [3, 6]]}];
+  assert.deepEqual(lintEdit({shots: late as any[], cuts: [{after: 0, type: 'goldSweep', frames: 12}], layers: []}), []);
+});

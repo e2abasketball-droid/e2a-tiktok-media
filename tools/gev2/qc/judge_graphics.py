@@ -12,7 +12,7 @@ from piece import EDIT, TPL, find, runs, transition_frames
 
 SAFE = dict(top=0.12, bottom=0.20, side=0.05, right_low=0.12)
 MAX_AT_ONCE, TOGETHER = 2, 0.25          # overlays; s, shorter than that is one graphic handing over to the next
-CAP_OK, CAP_MIN = 34 / 1920, 24 / 1920   # cap height as a share of the frame height: 11.3 px and 8 px on a phone 360 px wide
+CAP_OK, CAP_MIN = 54 / 1920, 24 / 1920   # cap height as a share of the frame height: 18 px (LIMIT.px of vfx/lines.ts, less a little for the slope of the floor) and 8 px on a phone 360 px wide
 OVERLAP = 0.08                           # share of the smaller word that another word may touch
 # light that belongs to the scene, subtitles and marks are not one of the two graphics the eye follows
 QUIET = {'ballTrail', 'subtitles', 'mark', 'goldReveal', 'logo', 'shade'}
@@ -143,7 +143,7 @@ def place(x, sh):
         out.append(find('graphics', 'FAIL' if len(out_) > 0.6 * len(W) else 'WARN', 'safe area', f"\"{x['text']}\" is outside the safe area for {100 * len(out_) / len(W):.0f} % of its time", t=out_[0][0], shot=sh))
     h = sorted(w[1][4] for w in W)[len(W) // 2]
     if h < CAP_OK:
-        out.append(find('graphics', 'FAIL' if h < CAP_MIN else 'WARN', 'small text', f"\"{x['text']}\" is {h * 640:.0f} px high on a phone 360 px wide (11 px at least)", t=W[0][0], shot=sh, value=h * 640))
+        out.append(find('graphics', 'FAIL' if h < CAP_MIN else 'WARN', 'small text', f"\"{x['text']}\" is {h * 640:.0f} px high on a phone 360 px wide (18 px at least)", t=W[0][0], shot=sh, value=h * 640))
     return out
 
 

@@ -8,9 +8,10 @@ the exact moment. Every number on screen is measured on the drawn bodies or read
 | `vfx/catalogue.ts` | the 26 effects as data (purpose, moment, event, colour role, timing) and how an event becomes items |
 | `vfx/painters.ts` | the effects on the floor (canvas in court metres, part of the wood: players hide them, the floor mirrors them) |
 | `vfx/air.ts` | ball trail, shot arc, passing arc, column of light |
-| `vfx/calm.ts` | Freeze & Explain / spot: everything that does not matter gets darker and less colourful (one uniform per material, no render pass) |
+| `vfx/calm.ts` | Freeze & Explain / spot: everything that does not matter gets a third darker, same colour; skin, eyes and hair are never touched (one uniform per material, no render pass) |
 | `vfx/labels.ts`, `place.ts` | short words above a player or on the floor, with a search for a quiet place |
 | `vfx/director.ts`, `time.ts` | which ideas, in which order, when, how long; the time map (slow-down, stand still, ramp back) |
+| `vfx/lines.ts` | V2.1: the line code, the limits, the profiles `social` and `tactical`, `lintLines()` (§1b) |
 | `vfx/geom.ts`, `light.ts` | measures (steady anchor, free corridor, time to contest, pairs), one brush for all lines |
 | `vfx/vfx.test.ts` | rules of the director and of the measures |
 
@@ -29,34 +30,57 @@ is the structure that camera, titles and voice follow; `see: {players, rim}` = w
 Camera: when `cam/` is there and node runs with `--import ../tools/lab/ball/json_hook.mjs`, `direct` gives `see` to its framing solver (`frameFor`); otherwise it says so and writes a simple
 camera for proofs (gev2-spain, judged by `gev2-cam.mts check`: 15.8 frame heights/s2 of acceleration against 0.7 with the solver, limit 1.4).
 
+## 1b. The line code (V2.1, `vfx/lines.ts`)
+One table says what a line means. The painters read it, `lintLines()` checks the data of a piece, `vfx.test.ts` checks that no painter invents a dash.
+
+| line | means | looks like | rule that a machine checks |
+|---|---|---|---|
+| distance | how far two players are from each other now | thin rule (0.034 m) from ring to ring with a cap at each end; the figure on its middle (it slides along the rule until the body nearer to the camera does not hide it) or, under about 2.5 m, beside it | `distance`: a figure more than 0.6 m from its rule (typed `at`), or a disc measured to another defender than the figure = FAIL |
+| pass | the ball goes from hands to hands | the ONLY dashed line, gold (white while it is an option), starts at the ball that is drawn, ends in the hands, thin drop line to the floor | `pass`: a dash on anything else = FAIL |
+| run | what a body has already run | whole line, at most the length of a shoe (0.35 m) ahead of the hips | `future`: a whole line ahead of the body = FAIL |
+| future | the way he is going to run | hollow outline, no light; it fills while he runs it | same rule |
+| screen | here the body stops him | one short bar (1.1 m) at the contact, no waves | |
+| shot | the way of a shot | thin whole gold arc, gone 0.25 s after the net | |
+
+Also checked: more than two ideas at once (`amount`; one in the profile `social` = WARN), letters under 56 px (`words`), a word of the recap beside somebody who does not do it (`words`),
+an overload that marks as many defenders as attackers (`numbers`), light that changes in less than half a second (`light`).
+
+**Profiles** (`look: "social" | "tactical"` in the spec or in a shot; without it the style decides: tacticalPro, tacticalStudio, hybridBroadcast and whiteLab are tactical, the others social)
+
+| | lines | light round a line | pool under a ring | smallest letters | ideas at once |
+|---|---|---|---|---|---|
+| social | x 1.12 | 0.5 | 0.75 | 64 px (21 px on a phone 360 px wide) | 1 |
+| tactical | x 1 | 0.3 | 0.5 | 56 px (18.7 px) | 2 |
+
+Rings: attack = closed ring, defence = two arcs, in front of and behind the feet (open to the left and right of the picture). They do not turn and do not pulse; the heavier the ring, the more he matters.
+A help shows the threat first: `helpCommit` and `helpStep` ring the man with the ball by themselves (`ball: false` switches it off, `ball: "O2"` names him).
+
 ## 2. The effects
 | effect | explains | when to use it | event | parameters | colour | draw-on / shortest life |
 |---|---|---|---|---|---|---|
 | `playerRing` | who matters now: ball handler, attacker, defender, helper, beaten, open | one or two players at a time; the hero of the play all the way | by hand | ids, state, r | attack | 0.4 / 0.6 s |
 | `spot` | the picture calms down except one to three players | before an idea, instead of a second graphic | by hand | players, r, k | info | 0.3 / 0.6 s |
 | `route` | where a body really goes, written by the body | a cut, a roll, a drive that decides the play | by hand | id, from, to, lead, tail | attack | 0 / 0.6 s |
-| `ghostRoute` | what comes next | frozen picture, one player (frozen) | by hand | id, from, to | attack | 0.5 / 0.9 s |
+| `ghostRoute` | what comes next: a hollow way that fills while he runs it | frozen picture, one player (frozen) | by hand | id, from, to | attack | 0.5 / 0.9 s |
 | `passWindow` | a pass is on: the corridor is as wide as the measured clearance, it opens and closes with the defenders | just before the pass | `passing_window` | a, b, style, step, actual | attack | 0.36 / 0.6 s |
 | `laneReveal` | nobody between a player and the rim | drive, roll, cut | `open_lane` | id, to | attack | 0.36 / 0.6 s |
-| `screenImpact` | the screen hits: wall of light at the contact and how long he is held | at the contact, never before | `screen_impact` | screener, defender, at, t, held | attack | 0.22 / 0.7 s |
-| `helpCommit` | a defender leaves his man for the ball: his man lights up | the first step of the helper | `help_commit`, `switch` | d, man, t0, t1 | defence | 0.36 / 0.9 s |
-| `helpStep` | the moment a defender leaves his man, LOUD: his whole way as one wide arrow, two waves out of his ring, the thread to his man breaks | once per lesson, with slow motion, `calm` and the word HELP | by hand | d, man, t0, t1 | defence | 0.42 / 0.9 s |
-| `rotationChain` | who rotates, in which order | after the first help, frozen or in slow motion | `rotation` | links, steps, ends, size, passes | defence | 0.36 / 1.2 s |
-| `lessonSteps` | the lesson once more on the coach's board, one step per beat: help, pass, rotation, pass. Player = whole line, pass = dashed; the newest step is loud, a rotation steps back, the passes keep their gold and their number | recap from above, before the sentence | by hand | steps, step, draw | both | 0.34 / 0.5 s per step |
+| `screenImpact` | the screen hits: one short bar at the contact, as long as he is held | at the contact, never before | `screen_impact` | screener, defender, at, t, held | attack | 0.22 / 0.7 s |
+| `helpCommit` | first the threat (ring under the ball), then the defender who leaves his man for it, last the man he leaves | the first step of the helper; the ball has to be in the picture | `help_commit`, `switch` | d, man, t0, t1, ball | defence | 0.36 / 0.9 s |
+| `rotationChain` | who rotates, in which order | after the first help, frozen or in slow motion | `rotation` | links, steps | defence | 0.36 / 1.2 s |
 | `doubleTeam` | two on the ball, and who is free behind them | trap, two at the rim | `double_team` | id, d, open | defence | 0.36 / 0.9 s |
 | `mismatch` | big on small (or small on big) after a switch | post up, isolation after a switch | `mismatch` | small, big | attack | 0.36 / 0.9 s |
 | `weakSide` | the side the defence has left | before a skip pass, after a help | `weak_side_focus` | sign, ids | space | 0.45 / 0.9 s |
 | `emptyCorner` | nobody in the corner: room for a drive or a cut | side pick and roll, baseline drive | `empty_corner` | at, corner | space | 0.36 / 0.9 s |
-| `closeoutDistance` | how many metres the defender has to run, live | at the catch | `closeout` | d, o, number | defence | 0.36 / 0.9 s |
-| `chase` | one rotation the way a coach counts it: order number on the defender, the way he has run, the metres that are still missing (live); `room` adds the disc below | every pass after a help, slow motion | `closeout` | d, o, from, n, size, at (the figure stands still there), side, u, room, tail, open | defence | 0.36 / 0.9 s |
-| `room` | how much floor he has: nobody of the defence is inside the disc, it shrinks while they arrive | after a help, at the catch | `open_shooter` | id, by, ring (his ring as well) | attack | 0.6 / 0.9 s |
+| `closeoutDistance` | how many metres the defender has to run, live: a rule from ring to ring, the figure in it | at the catch | `closeout` | d, o, number | defence | 0.36 / 0.9 s |
+| `chase` | one rotation the way a coach counts it: order number on the defender, the way he has run, the metres that are still missing (live) | every pass after a help, slow motion | `closeout` | d, o, from, n, size, tail, room, side, u, open | defence | 0.36 / 0.9 s |
 | `spacingGrid` | distances between the five attackers | first picture of a play, frozen (frozen) | by hand | ids, numbers | space | 0.5 / 1.2 s |
 | `advantagePulse` | the first defender is beaten: the wedge between him and the line to the rim | the moment he is past the hip | `advantage` | a, d | attack | 0.36 / 0.7 s |
 | `openShooter` | he is open, and for how long | at the catch | `open_shooter`, `contested_catch` | id | attack | 0.36 / 0.7 s |
 | `freeSpace` | floor an attacker reaches before any defender | after a help, on the weak side | `free_space` | id, frames | space | 0.45 / 0.9 s |
-| `superiority` | more attackers than defenders: who is nobody's man | 2 v 1 at the rim, overload of a zone, 3 v 2 behind the help | `superiority`, `weak_side_focus` | att, def | attack | 0.45 / 0.9 s |
+| `room` | how much floor he has: nobody of the defence is inside the disc, it shrinks while they arrive | after a help, at the catch | `open_shooter` | id, by | attack | 0.6 / 0.9 s |
+| `superiority` | more attackers than defenders: who is nobody's man; with equal numbers the one defender who has two men | 2 v 1 at the rim, overload of a zone, 3 v 2 behind the help | `superiority`, `weak_side_focus` | att, def | attack | 0.45 / 0.9 s |
 | `ballSide` | which side the ball is on | orientation at the start, side changes | `ball_side` | sign | attack | 0.45 / 0.9 s |
-| `shotArc` | the way of the shot, it stays in the air | finish | by hand | from, to, ghost | attack | 0 / 0.6 s |
+| `shotArc` | the way of the shot, thin, gone with the net | finish | by hand | from, to, ghost | attack | 0 / 0.6 s |
 | `ballTrail` | the eye finds the ball | every fast pass | by hand | seconds, width | attack | 0 / 0.3 s |
 | `breakdownChain` | cause and consequence, step by step | replay, frozen at the finish (frozen) | `breakdown` | steps | attack | 0.36 / 2.2 s |
 | `decisionTree` | what the player with the ball really has, and what he takes | frozen at the decision (frozen) | `decision` | from, options, taken, step, lock | attack | 0.36 / 2 s |
@@ -80,19 +104,19 @@ mark, `"roll.start+0.2"`): the graphic moves with the play, slow motion included
 
 ## 4. Freeze & Explain, decision tree
 The time map slows down for 0.16 s of play, stands still, and ramps back. During that time `calm` takes light and colour from everybody who does not
-matter; the players of the idea keep theirs, the floor keeps soft pools around them, and the graphics are added afterwards, so they stand out.
+matter (V2.1: 35 % and 10 % at full strength, on white floors 24 % and 30 %, never in less than 0.5 s; ideas that follow each other hand over without the light coming back, `spread()` in `time.ts`; skin keeps everything); the players of the idea keep theirs, the floor keeps soft pools around them, and the graphics are added afterwards, so they stand out.
 A decision always stands still: ring under the ball, then the two or three best real options of the event one after the other (0.42 s apart), each with a ring
 filled to its measured value; after the last one the chosen option turns gold and the others step back; then the play shows it. An option thrown over the top is an arc in
-the air, the floor only shows where it passes. By hand: `time: freezeMap(1.6, 5.8, [{at: 3.86, hold: 2.8}])` (`vfx/time.ts`) and `clipAt(time, t)` for the clip second.
+the air (V2.1: from the ball that is drawn; the chosen one is the real flight; seen from a camera where it would run over the ring like a shot it flies lower until it passes 90 px beside it, `clearOfRing`; nothing on the floor but the ring he runs to). By hand: `time: freezeMap(1.6, 5.8, [{at: 3.86, hold: 2.8}])` (`vfx/time.ts`) and `clipAt(time, t)` for the clip second.
 Every effect says which floor keeps its light (`light` in the catalogue: the lane, the corner, the side) and how far the rest steps back (`calm`, 0.45 while the play moves, 1 frozen).
 
 ## 5. Words
-`px` = cap height on screen for a 1080 px wide frame, never under 34 (default 48). Above a player with a thin stem, or on the floor turned to the camera. The place is the
+`px` = cap height on screen for a 1080 px wide frame, never under 56 (V2.1; 64 in the profile `social`). Above a player with a thin stem, or on the floor turned to the camera. The place is the
 cheapest of a ring of candidates over seven moments of its life: never over a face or the ball, rather not on the shirt of somebody else (it looks like his name), inside x 56-1024, y 250-1500 of 1080 x 1920, away from other words. If no
 place is free the browser prints `gev2 label "X": n overlaps ...` (look for it in the render log).
-Numbers and words painted on the wood (`4.5 m`, `0.4 s`: units in lower case, figures in cells of equal width, `floorFigure` in `light.ts`; the chain) have their size in metres and grow with the distance of the camera: also never under 34 px (`cap` in `floorLayer.ts`).
+Numbers and words painted on the wood (`4.5 m`, `0.4 s`: units in lower case, figures in cells of equal width, `floorFigure` in `light.ts`; the chain) have their size in metres and grow with the distance of the camera: also never under the px of the profile, at most 1.1 m.
 A painter also knows how far a floor point is from the side of the picture (`c.across(p)`, -1 to 1): the words of the chain turn inwards at the edge. The seconds of `contestClock` stand below the ring or `side`
-degrees round it, clear of the ring at every size. A figure the viewer has to read for more than a second does not travel with the players: give `chase` a place (`at`), and look for
+degrees round it, clear of the ring at every size. V2.1: the figure of a distance belongs to its rule (§1b); `at` is only taken within 0.6 m of it. For other figures look for
 that place with the real camera over the whole life of the figure (`Piece.place` in `tools/gev2/pieces/tactical.py`: no body in front, no foot, way or ring under it, not on the side line, inside the
 picture, right limit 88 % in the lower half because of the app buttons; the worst moment counts, not only the mean).
 A graphic that goes on where another one stops (the disc of `room`, then `chase` with `room: "still"`) takes over between two frames: `out: 0` on the first, `in: 0` on the second, the same
@@ -140,6 +164,10 @@ second half a frame off the grid. A fade out next to a fade in is a blink; two `
 - Lines at weight 1.0: thinnest one gone at 360 px. Calm at 0.66 / 0.62: the crowd disappeared, picture felt switched off; 0.6 / 0.55 stays a gym.
 - One still camera per idea with half-second moves between them: 15.8 frame heights/s2 at the swings. The solver of `cam/` follows the same list of players with 0.7.
 - The lesson read from the play by default: gev2-spain told two screens and skipped the advantage. Default is now the general chain; a lesson is asked for by name (or `auto`).
+- V2.1. Pass drawn on the floor with two verticals (Spain freeze): the bodies of the screen hide all of it but two dashes, nobody sees a pass (`mode: "floor"` stays for high cameras).
+- V2.1. Column of light with bright sides (V2) and with sides faded over 0.42 or 0.62 of the angle: on a near camera the fall happens in 20 px and stays an edge. Now only its far half, brightest in the middle, behind the player.
+- V2.1. Word of the recap placed with the bodies of the moment: it jumped from #9 to #7 and back. Now one place for its whole life, computed at fixed play seconds.
+- V2.1. Rule of a distance that ends when the two are near (V2: gone under 2 m): it moves beside the two bodies instead.
 
 ## 11. Known weak points
 - `breakdownChain`: words now look for their own place beside the number (`wordSpots` in `place.ts`: no number, no other word, no body in front, few lines under them, inside

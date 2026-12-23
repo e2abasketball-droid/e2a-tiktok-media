@@ -27,6 +27,8 @@ const W = (o: Build, text: string, on: string | number[], role: LabelItem['role'
 /** one word per step of a breakdown */
 const STEP: Record<string, string> = {screen_impact: 'SCREEN', advantage: 'BEATEN', help_commit: 'HELP', switch: 'SWITCH', rotation: 'ROTATE', closeout: 'LATE', open_shooter: 'OPEN', double_team: 'TWO', superiority: 'NUMBERS', open_lane: 'LANE', decision: 'READ', mismatch: 'MISMATCH'};
 const all = (e: IntelEvent) => e.players;
+/** who has the ball at a play second */
+export const ballOf = (play: Play, t: number): string | undefined => ((play as any).ball as any[]).find((b) => (b.type === 'hold' || b.type === 'dribble') && b.from <= t + 0.02 && b.to >= t - 0.02)?.player;
 
 /** the play's shot (release and make) from the ball events and marks */
 export const shotOf = (play: Play): {id: string; t0: number; t1: number} | null => {
@@ -95,7 +97,7 @@ const stepsOf = (e: IntelEvent, o: Build) => {
   return S.length > 4 ? [...S.slice(0, 3), S[S.length - 1]] : S;
 };
 /** everything that does not belong to the idea steps back */
-export const calmFor = (E: Effect, e: IntelEvent, o: Build, k = E.calm ?? (E.frozen ? 1 : 0.45)): CalmItem[] => (k ? [{clip: [Math.max(0, o.clip[0] - 0.12), o.clip[1] + 0.12], players: [...new Set(E.cast(e).filter(Boolean))], at: E.light?.(e, o) ?? [], r: 1.35, k}] : []);
+export const calmFor = (E: Effect, e: IntelEvent, o: Build, k = E.calm ?? (E.frozen ? 1 : 0.45)): CalmItem[] => (k ? [{clip: [Math.max(0, o.clip[0] - 0.25), o.clip[1] + 0.25], players: [...new Set(E.cast(e).filter(Boolean))], at: E.light?.(e, o) ?? [], r: 1.35, k}] : []);
 
 export const EFFECTS: Effect[] = [
   {name: 'playerRing', purpose: 'who matters now: ball handler, attacker, defender, helper, beaten, open', when: 'one or two players at a time; the hero of the play all the way', params: 'ids, state, r', role: 'attack', from: [], draw: 0.4, min: 0.6, cast: all, calm: 0,
@@ -104,16 +106,16 @@ export const EFFECTS: Effect[] = [
     build: (e, o) => ({calm: [{clip: o.clip, players: e.players, r: 1.5}]})},
   {name: 'route', purpose: 'where a body really goes, written by the body', when: 'a cut, a roll, a drive that decides the play', params: 'id, from, to, lead, tail', role: 'attack', from: [], draw: 0, min: 0.6, cast: all, calm: 0,
     build: (e, o) => ({floor: [F('bodyRoute', {id: e.players[0], from: e.t0, to: e.t1}, o.clip)]})},
-  {name: 'ghostRoute', purpose: 'what comes next', when: 'frozen picture, one player', params: 'id, from, to', role: 'attack', from: [], draw: 0.5, min: 0.9, frozen: true, cast: all,
+  {name: 'ghostRoute', purpose: 'what comes next: a hollow way that fills while he runs it', when: 'frozen picture, one player', params: 'id, from, to', role: 'attack', from: [], draw: 0.5, min: 0.9, frozen: true, cast: all,
     build: (e, o) => ({floor: [F('ghostRoute', {id: e.players[0], from: e.t0, to: e.t1}, o.clip)]})},
   {name: 'passWindow', purpose: 'a pass is on: the corridor is as wide as the measured clearance, it opens and closes with the defenders', when: 'just before the pass', params: 'a, b, style, step, actual', role: 'attack', from: ['passing_window'], draw: 0.36, min: 0.6, cast: all, light: (e, o) => { const p = posAt(o, e.t0)(e.players[0]), q = posAt(o, e.t0)(e.players[1]); return p && q ? [[...p, ...q, 1.1]] : []; },
     build: (e, o) => ({floor: [F('passWindow', {a: e.players[0], b: e.players[1], style: e.geometry.style, step: e.geometry.step, actual: e.actual}, o.clip)], labels: W(o, 'WINDOW', e.players[1])})},
   {name: 'laneReveal', purpose: 'nobody between a player and the rim', when: 'drive, roll, cut', params: 'id, to', role: 'attack', from: ['open_lane'], draw: 0.36, min: 0.6, cast: (e) => [e.players[0]], light: (e, o) => { const p = posAt(o, e.t0)(e.players[0]); return p ? [[...p, ...HOOP, 1.1]] : []; },
     build: (e, o) => ({floor: [F('laneReveal', {id: e.players[0]}, o.clip)], labels: W(o, 'LANE OPEN', e.players[0])})},
-  {name: 'screenImpact', purpose: 'the screen hits: wall of light at the contact and how long he is held', when: 'at the contact, never before', params: 'screener, defender, at, t, held', role: 'attack', from: ['screen_impact'], draw: 0.22, min: 0.7, cast: all,
+  {name: 'screenImpact', purpose: 'the screen hits: one short bar at the contact, as long as he is held', when: 'at the contact, never before', params: 'screener, defender, at, t, held', role: 'attack', from: ['screen_impact'], draw: 0.22, min: 0.7, cast: all,
     build: (e, o) => ({floor: [F('screenImpact', {screener: e.players[0], defender: e.players[1], at: e.geometry.point, t: e.t0, held: Math.min(1.2, e.geometry.held_s ?? 0.7), clock: o.frozen ? 'clip' : undefined}, o.clip, {in: 0.05})], labels: W(o, ({back: 'BACK SCREEN', hammer: 'HAMMER SCREEN', flare: 'FLARE SCREEN', down: 'DOWN SCREEN', pin: 'PIN DOWN'} as Record<string, string>)[e.kind ?? ''] ?? 'SCREEN', e.players[0])})},
-  {name: 'helpCommit', purpose: 'a defender leaves his man for the ball: his man lights up', when: 'the first step of the helper', params: 'd, man, t0, t1', role: 'defence', from: ['help_commit', 'switch'], draw: 0.36, min: 0.9, cast: all,
-    build: (e, o) => ({floor: [F('helpCommit', {d: e.players[0], man: e.players[2], t0: e.t0, t1: e.t1}, o.clip)], labels: W(o, e.kind === 'tag' ? 'TAG' : 'HELP', e.players[0], 'defence')})},
+  {name: 'helpCommit', purpose: 'first the threat (ring under the ball), then the defender who leaves his man for it, last the man he leaves', when: 'the first step of the helper; the ball has to be in the picture', params: 'd, man, t0, t1, ball', role: 'defence', from: ['help_commit', 'switch'], draw: 0.36, min: 0.9, cast: all,
+    build: (e, o) => ({floor: [F('helpCommit', {d: e.players[0], man: e.players[2], t0: e.t0, t1: e.t1, ball: ballOf(o.play, e.t0)}, o.clip)], labels: W(o, e.kind === 'tag' ? 'TAG' : 'HELP', e.players[0], 'defence')})},
   {name: 'rotationChain', purpose: 'who rotates, in which order', when: 'after the first help, frozen or in slow motion', params: 'links, steps', role: 'defence', from: ['rotation'], draw: 0.36, min: 1.2, cast: (e) => e.players.slice(0, 1), light: (e, o) => (e.geometry.links ?? rotationLinks(o.intel)).map((l: any) => { const p = posAt(o, l.from)(l.id)!, q = posAt(o, l.to)(l.id)!; return [...p, ...q, 0.9]; }), calm: 0.7,
     build: (e, o) => ({floor: [F('rotationChain', {links: e.geometry.links ?? rotationLinks(o.intel), steps: o.frozen}, o.clip)]})},
   {name: 'doubleTeam', purpose: 'two on the ball, and who is free behind them', when: 'trap, two at the rim', params: 'id, d, open', role: 'defence', from: ['double_team'], draw: 0.36, min: 0.9, cast: (e) => [...e.players, e.geometry.most_open],
@@ -124,7 +126,7 @@ export const EFFECTS: Effect[] = [
     build: (e, o) => { const s = weakSign(e); return {floor: [F('weakSide', {sign: s, ids: Object.keys(e.geometry.attackers ?? {}).slice(0, 2)}, o.clip)], labels: W(o, 'WEAK SIDE', [3.9 * s, 8.6], 'space', {kind: 'floor', px: 46})}; }},
   {name: 'emptyCorner', purpose: 'nobody in the corner: room for a drive or a cut', when: 'side pick and roll, baseline drive', params: 'at, corner', role: 'space', from: ['empty_corner'], draw: 0.36, min: 0.9, cast: () => [], light: (e) => [[6.3 * Math.sign(e.geometry.at[0]), 1.5, 2.1]], calm: 0.6,
     build: (e, o) => ({floor: [F('emptyCorner', {at: e.geometry.at, corner: e.geometry.corner}, o.clip)], labels: W(o, 'EMPTY', [5.9 * Math.sign(e.geometry.at[0]), 3.7], 'space', {kind: 'floor', px: 42})})},
-  {name: 'closeoutDistance', purpose: 'how many metres the defender has to run, live', when: 'at the catch', params: 'd, o, number', role: 'defence', from: ['closeout'], draw: 0.36, min: 0.9, cast: all, light: (e, o) => { const p = posAt(o, e.t0)(e.players[0]), q = posAt(o, e.t0)(e.players[1]); return p && q ? [[...p, ...q, 1.1]] : []; },
+  {name: 'closeoutDistance', purpose: 'how many metres the defender has to run, live: a rule from ring to ring, the figure in it', when: 'at the catch', params: 'd, o, number', role: 'defence', from: ['closeout'], draw: 0.36, min: 0.9, cast: all, light: (e, o) => { const p = posAt(o, e.t0)(e.players[0]), q = posAt(o, e.t0)(e.players[1]); return p && q ? [[...p, ...q, 1.1]] : []; },
     build: (e, o) => ({floor: [F('closeoutDistance', {d: e.players[0], o: e.players[1]}, o.clip)]})},
   {name: 'chase', purpose: 'one rotation the way a coach counts it: order number on the defender, the way he has run, the metres that are still missing (live)', when: 'every pass after a help, slow motion', params: 'd, o, from, n, size, tail, room, side, u, open', role: 'defence', from: ['closeout'], draw: 0.36, min: 0.9, cast: all, light: (e, o) => { const p = posAt(o, e.t0)(e.players[0]), q = posAt(o, e.t0)(e.players[1]); return p && q ? [[...p, ...q, 1.1]] : []; },
     build: (e, o) => ({floor: [F('chase', {d: e.players[0], o: e.players[1], from: e.t0, n: 1 + rotationLinks(o.intel, 0, e.t0 - 0.01).filter((l) => l.id !== e.players[0]).length}, o.clip)]})},
@@ -138,11 +140,11 @@ export const EFFECTS: Effect[] = [
     build: (e, o) => ({floor: [F('freeSpace', {id: e.players[0], frames: e.geometry.frames}, o.clip)], labels: W(o, 'SPACE', e.players[0], 'space')})},
   {name: 'room', purpose: 'how much floor he has: nobody of the defence is inside the disc, it shrinks while they arrive', when: 'after a help, at the catch', params: 'id, by', role: 'attack', from: ['open_shooter'], draw: 0.6, min: 0.9, cast: (e) => [e.players[0]], light: (e, o) => { const p = posAt(o, e.t0)(e.players[0]); return p ? [[...p, 2.4]] : []; },
     build: (e, o) => ({floor: [F('room', {id: e.players[0]}, o.clip), F('playerRing', {ids: [e.players[0]], state: 'open'}, o.clip)]})},
-  {name: 'superiority', purpose: 'more attackers than defenders: who is nobody\'s man', when: '2 v 1 at the rim, overload of a zone, 3 v 2 behind the help', params: 'att, def', role: 'attack', from: ['superiority', 'weak_side_focus'], draw: 0.45, min: 0.9, cast: all, calm: 0.55,
+  {name: 'superiority', purpose: 'more attackers than defenders: who is nobody\'s man; with equal numbers the one defender who has two men', when: '2 v 1 at the rim, overload of a zone, 3 v 2 behind the help', params: 'att, def', role: 'attack', from: ['superiority', 'weak_side_focus'], draw: 0.45, min: 0.9, cast: all, calm: 0.55,
     build: (e, o) => { const n = e.geometry.numbers as number[], P = Object.values(e.geometry.attackers) as V2[], x = P.reduce((s, p) => s + p[0], 0) / P.length, y = Math.max(...P.map((p) => p[1])); return {floor: [F('superiority', {att: Object.keys(e.geometry.attackers), def: Object.keys(e.geometry.defenders)}, o.clip)], labels: n[0] > n[1] || e.kind === 'overload' ? W(o, e.kind === 'overload' ? 'OVERLOAD' : `${n[0]} V ${n[1]}`, [x, Math.min(11, y + 1.3)], 'attack', {kind: 'floor', px: 58}) : []}; }},
   {name: 'ballSide', purpose: 'which side the ball is on', when: 'orientation at the start, side changes', params: 'sign', role: 'attack', from: ['ball_side'], draw: 0.45, min: 0.9, cast: () => [], light: (e) => [side(e.geometry.x_sign)], calm: 0.7,
     build: (e, o) => ({floor: [F('ballSide', {sign: e.geometry.x_sign}, o.clip)], labels: W(o, 'BALL SIDE', [3.9 * e.geometry.x_sign, 8.9], 'attack', {kind: 'floor', px: 46})})},
-  {name: 'shotArc', purpose: 'the way of the shot, it stays in the air', when: 'finish', params: 'from, to, ghost', role: 'attack', from: [], draw: 0, min: 0.6, cast: all, calm: 0,
+  {name: 'shotArc', purpose: 'the way of the shot, thin, gone with the net', when: 'finish', params: 'from, to, ghost', role: 'attack', from: [], draw: 0, min: 0.6, cast: all, calm: 0,
     build: (e, o) => { const s = shotOf(o.play); return s ? {fx: [X('shotArc', {from: s.t0, to: s.t1}, o.clip, {in: 0.05, out: 0.4})]} : {}; }},
   {name: 'ballTrail', purpose: 'the eye finds the ball', when: 'every fast pass', params: 'seconds, width', role: 'attack', from: [], draw: 0, min: 0.3, cast: () => [], calm: 0,
     build: (e, o) => ({fx: [X('trail', {seconds: 0.5}, o.clip)]})},

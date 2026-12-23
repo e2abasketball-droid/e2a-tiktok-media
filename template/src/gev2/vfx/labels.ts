@@ -9,10 +9,11 @@ import {clamp, easeOut, groundAt, smooth} from './geom';
 import type {V2} from './geom';
 import type {Place, Sample} from './place';
 import {placeLabel, SAFE} from './place';
+import {LIMIT, NOW} from './lines';
 
-/** on = player, point of the floor or 'ball'; kind stand (above a player) or floor; px = cap height for a 1080 wide frame */
+/** on = player, point of the floor or 'ball'; kind stand (above a player) or floor; px = cap height for a 1080 wide frame, never under the px of the profile (lines.ts: 56 tactical, 64 social) */
 export type LabelItem = {text: string; beat?: string; on: string | number[]; kind?: 'stand' | 'floor'; clip?: [number, number]; t0?: number; t1?: number; role?: keyof Palette; px?: number; in?: number; out?: number; at?: 'head' | 'feet'; dx?: number; dy?: number};
-export const MIN_PX = 34;
+export const MIN_PX = LIMIT.px;
 const CAP = 0.86, FS = 150, PAD = 60;
 /** glyphs in white on a soft dark halo (light floors: navy on a light halo) and the small rule under them */
 const texture = (text: string, color: string, rule: string, ink: number) => {
@@ -75,7 +76,7 @@ export class Labels {
   }
   private px(cam: THREE.PerspectiveCamera, p: THREE.Vector3) { const v = p.clone().project(cam); return {x: (v.x * 0.5 + 0.5) * 1080, y: (0.5 - v.y * 0.5) * 1080 * (this.e.H / this.e.W)}; }
   private build(it: LabelItem): One {
-    const {pal, ink, anim} = this.e, T = texture(it.text, ink > 0.5 ? pal.ink : '#FFFFFF', pal[it.role ?? 'attack'], ink), px = Math.max(MIN_PX, it.px ?? 48);
+    const {pal, ink, anim} = this.e, T = texture(it.text, ink > 0.5 ? pal.ink : '#FFFFFF', pal[it.role ?? 'attack'], ink), px = Math.max(MIN_PX, NOW.p.px, it.px ?? 60);
     const [a, b] = this.life(it), S: Sample[] = [], ids = Object.keys(anim.players), scale = this.e.H / this.e.W;
     it.clip = [a, b];
     if (it.kind !== 'floor') for (let i = 0; i < 7; i++) {
@@ -84,12 +85,14 @@ export class Labels {
       for (const id of ids) if (id !== it.on) { const A = this.head(id, t), B = hipsAt(anim, id, t); for (const u of [0.35, 0.8, 1.25]) { const p = new THREE.Vector3(...P3([A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, A[2] + (B[2] - A[2]) * u])), q = this.px(cam, p); soft.push({x: q.x, y: q.y, r: (0.24 / (cam.position.distanceTo(p) * Math.tan((cam.fov * Math.PI) / 360))) * 540 * scale}); } }
       const bl = new THREE.Vector3(...P3(ballAt(anim, t))), bq = this.px(cam, bl);
       avoid.push({x: bq.x, y: bq.y, r: (0.125 / (cam.position.distanceTo(bl) * Math.tan((cam.fov * Math.PI) / 360))) * 540 * scale + 6});
+      // ring, net and board: letters on them read as part of the picture and hide what the ball does there
+      for (const [z, r, hard] of [[2.85, 0.34, 1], [3.4, 0.62, 0]]) { const p = new THREE.Vector3(...P3([0, hard ? 1.575 : 1.2, z])); if (p.clone().applyMatrix4(cam.matrixWorldInverse).z > 0) continue; const q = this.px(cam, p); (hard ? avoid : soft).push({x: q.x, y: q.y, r: (r / (cam.position.distanceTo(p) * Math.tan((cam.fov * Math.PI) / 360))) * 540 * scale}); }
       const f = this.foot(it.on, t), F = this.px(cam, new THREE.Vector3(...P3([f[0], f[1], 0]))), top = typeof it.on === 'string' && it.on !== 'ball' ? this.px(cam, this.top(it.on, t)) : this.px(cam, new THREE.Vector3(...P3([f[0], f[1], 0.4])));
       const taken = this.L.filter((o) => o.it.kind !== 'floor' && o.it.clip![0] < b && o.it.clip![1] > a && cs >= o.it.clip![0] && cs <= o.it.clip![1]).map((o) => { const A = o.place.at, q = typeof o.it.on === 'string' && A === 'head' ? this.px(cam, this.top(o.it.on, t)) : this.px(cam, new THREE.Vector3(...P3([...this.foot(o.it.on, t), 0]))), w = o.T.tw * o.px + 24, h = o.px + 30; return [q.x + o.place.dx - w / 2, q.y + o.place.dy - h / 2, q.x + o.place.dx + w / 2, q.y + o.place.dy + h / 2]; });
       S.push({x: top.x, y: top.y, fx: F.x, fy: F.y, avoid, soft, taken});
     }
     const place: Place = it.dx !== undefined || it.dy !== undefined || !S.length ? {dx: it.dx ?? 0, dy: it.dy ?? 0, at: it.at ?? 'head', cost: 0, hits: 0, out: 0} : placeLabel(S, T.tw * px + 10, px + 26, {...SAFE, y1: SAFE.y1 * (scale / (16 / 9)), y0: SAFE.y0 * (scale / (16 / 9))});
-    if (place.hits || place.out > 4) console.log(`gev2 label "${it.text}": ${place.hits} overlaps with a face or the ball, ${place.out.toFixed(0)} px outside the safe area`);
+    if (place.hits || place.out > 4) console.log(`gev2 label "${it.text}": ${place.hits} overlaps with a face, the ball or the net, ${place.out.toFixed(0)} px outside the safe area`);
     const m = new THREE.MeshBasicMaterial({map: T.t, transparent: true, depthWrite: false, toneMapped: false, depthFunc: it.kind === 'floor' ? THREE.LessEqualDepth : THREE.AlwaysDepth, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8});
     m.color.setScalar(ink > 0.5 ? 1 : 1.7);
     const geo = new THREE.PlaneGeometry(T.w, T.h);

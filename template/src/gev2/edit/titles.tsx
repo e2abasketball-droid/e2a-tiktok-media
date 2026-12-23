@@ -103,13 +103,15 @@ const NumberCall: React.FC<LayerProps> = ({a, c}) => {
     </>
   );
 };
+/** shade of the subtitles: no plate (E2A_SUBTITLE_STANDARD), but a tight navy edge and a dense soft dark behind the letters, so that white reads on lit maple and over the lines of the court */
+export const SUB_SHADE = `${[[2, 0], [-2, 0], [0, 2], [0, -2], [1.5, 1.5], [-1.5, 1.5], [1.5, -1.5], [-1.5, -1.5]].map(([x, y]) => `${x}px ${y}px 1.5px rgba(3,8,20,.62)`).join(', ')}, 0 0 9px rgba(3,8,20,.85), 0 0 18px rgba(3,8,20,.8), 0 1px 30px rgba(3,8,20,.75), 0 2px 46px rgba(3,8,20,.7)`;
 /** SUBTITLES {cues: [{t0, t1, text}], y?} : E2A_SUBTITLE_STANDARD: white, no plate, one or two lines, 0.1 s fades. Times = seconds of the piece */
 const Subtitles: React.FC<LayerProps> = ({a, c}) => {
   const q = (a.cues as {t0: number; t1: number; text: string}[] | undefined)?.find((x) => c.t >= x.t0 && c.t < x.t1);
   if (!q) return null;
   const k = Math.min(1, (c.t - q.t0) / 0.1, (q.t1 - c.t) / 0.1), y = a.y !== undefined ? a.y * c.H : c.H > c.W ? c.safe.y1 - 120 * c.u : c.safe.y1 - 60 * c.u;
   return (
-    <div style={{position: 'absolute', left: c.safe.x0, width: c.safe.xLow - c.safe.x0, top: y, transform: 'translateY(-50%)', opacity: Math.max(0, k), textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: TYPE.sub * c.u, lineHeight: 1.24, color: INK.white, textShadow: '0 0 4px rgba(3,8,20,.7), 0 2px 12px rgba(3,8,20,.7), 0 4px 28px rgba(3,8,20,.6)', whiteSpace: 'pre-line', textWrap: 'balance'} as React.CSSProperties}>{q.text}</div>
+    <div style={{position: 'absolute', left: c.safe.x0, width: c.safe.xLow - c.safe.x0, top: y, transform: 'translateY(-50%)', opacity: Math.max(0, k), textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: TYPE.sub * c.u, lineHeight: 1.24, color: INK.white, textShadow: SUB_SHADE, whiteSpace: 'pre-line', textWrap: 'balance'} as React.CSSProperties}>{q.text}</div>
   );
 };
 

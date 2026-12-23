@@ -1,12 +1,17 @@
 // E2A Graphics Engine V2 · editing layer: rules of an edit that a machine can check (docs/graphics-engine-v2/EDIT.md §1). Pure function.
 // A clean list is not an approval: the eye and the owner decide.
+import {LIMIT, lintLines, whereOf} from '../vfx/lines.ts';
+import type {Key} from '../vfx/time.ts';
+import {playAt} from '../vfx/time.ts';
 import {read} from './design.ts';
 import type {Cut} from './timeline.ts';
 import {layout} from './timeline.ts';
 
 type L = {type: string; t0?: number; t1?: number; args?: any};
 type Word = {fx?: string; painter?: string; args?: any};
-type E = {format?: string; fps?: number; shots: {duration?: number; fx?: Word[]; floor?: Word[]}[]; cuts?: Cut[]; layers?: L[]};
+type Seg = {type: string; t0?: number; t1?: number; from?: any; player?: string};
+type Shot = {duration?: number; fx?: Word[]; floor?: Word[]; time?: Key[]; anim?: string; play?: {id?: string; tracks?: Record<string, number[][]>; marks?: Record<string, number>; ball?: Seg[]} | null; [k: string]: any};
+type E = {format?: string; fps?: number; shots: Shot[]; cuts?: Cut[]; layers?: L[]};
 export type Finding = {level: 'FAIL' | 'WARN'; t: number; rule: string; text: string};
 /** part of the frame a layer needs; two titles never share one */
 export const ZONE: Record<string, 'top' | 'middle' | 'bottom' | 'full' | 'free'> = {hook: 'top', chapter: 'top', number: 'top', score: 'top', possession: 'top', advantage: 'top', options: 'top', stats: 'top', replay: 'top', decision: 'top',
@@ -46,6 +51,33 @@ export const lintEdit = (e: E, defaults: Record<string, number> = {}): Finding[]
       for (const line of a.lines ?? [a.text ?? '']) if (String(line).length > most) add('WARN', from, 'world', `"${line}" has ${String(line).length} letters, at most ${most} stay large in this format`);
       const l = ls.find((k) => ['hook', 'chapter', 'word', 'number'].includes(k.type) && k.a < to && k.b > from);
       if (l) add('WARN', Math.max(from, l.a), 'world', `${l.type} beside World Type: the word in the hall is the headline`);
+    }
+  });
+  // the line code (vfx/lines.ts) in every shot: what a dash, a whole line, a figure and a word may say
+  const clock = (q: Shot) => (c: number) => (q.time?.length ? playAt(q.time, c) : c);
+  e.shots.forEach((q, i) => { for (const f of lintLines(q as any, {where: q.play?.tracks ? whereOf(q.play.tracks) : undefined, time: clock(q), marks: q.play?.marks})) add(f.level, tl.slots[i].from / fps + f.t, `line: ${f.rule}`, `shot ${i}: ${f.text}`); });
+  // what was seen comes again: it says so (REPLAY and the sign that turns back) and it is clearly slower, or a viewer takes it for a second attack
+  const seen: Record<string, [number, number][]> = {};
+  e.shots.forEach((q, i) => {
+    const id = q.play?.id ?? q.anim, d = tl.slots[i].n / fps, t0 = tl.slots[i].from / fps, P = clock(q);
+    if (!id) return;
+    const z = Array.from({length: 41}, (_, k) => P((d * k) / 40)), a = Math.min(...z), b = Math.max(...z), step = d / 40;
+    // clip seconds of this shot that show play seconds of an earlier shot, and seconds in which the play runs backwards on screen
+    const again = z.filter((t) => (seen[id] ?? []).some(([x, y]) => t > x + 0.12 && t < y - 0.12)).length * step, run = z.slice(1).map((t, k) => (t - z[k]) / step), fast = z.slice(1).filter((t, k) => run[k] > LIMIT.replay + 0.06 && (seen[id] ?? []).some(([x, y]) => t > x + 0.12 && t < y - 0.12)).length * step;
+    if (again > 0.45 && b - a > 0.05) {
+      if (!ls.some((l) => l.type === 'replay' && Math.min(l.b, t0 + d) - Math.max(l.a, t0) > 0.4)) add(q.again ? 'WARN' : 'FAIL', t0, 'replay', `shot ${i} shows ${again.toFixed(1)} s of the play again without a mark: ${q.again ? `the edit says why: ${q.again}` : 'add a replay layer (or say why in shot.again, when it is a list of cameras and no story)'}`);
+      if (fast > 0.3) add('WARN', t0, 'replay', `shot ${i}: ${fast.toFixed(1)} s of the replay run faster than half speed`);
+    }
+    (seen[id] ??= []).push([a, b]);
+  });
+  // a sweep, a flash or a whip never hides the moment a pass or a shot leaves the hand
+  tl.trans.forEach((t) => {
+    for (const i of [t.i, t.i + 1]) {
+      const q = e.shots[i], s = tl.slots[i];
+      if (!q?.play?.ball || !s) continue;
+      for (const b of q.play.ball) { if (!['pass', 'shot', 'layup'].includes(b.type) || b.t0 === undefined) continue;
+        const P = clock(q), hit = Array.from({length: t.n}, (_, k) => t.from + k).find((f) => f >= s.from && f < s.from + s.n && P((f - s.from) / fps) <= b.t0! && P((f + 1 - s.from) / fps) > b.t0!);
+        if (hit !== undefined) { add('FAIL', hit / fps, 'release', `${t.type} covers the release of the ${b.type} (play ${b.t0} s): cut hard here`); return; } }
     }
   });
   const fl = tl.trans.filter((t) => t.type === 'freezeFlash');

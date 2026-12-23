@@ -12,8 +12,10 @@ import {effect, EFFECTS, effectFor, optionName, optionsOf, rotationLinks} from '
 import {choose, countAt, direct, holders, keysOf, lessonOf, LESSONS} from './director.ts';
 import {acrossOf, arm, contest, cut, groundAt, hull, lengthOf, markOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
 import type {V2} from './geom.ts';
+import type {Kind} from './lines.ts';
+import {figureAt, freeSide, LIMIT, LINES, lintLines, NOW, profileOf, PROFILES, twoMen, whereOf} from './lines.ts';
 import {placeLabel, quietSpot, SAFE, wordSpots} from './place.ts';
-import {clipAt, freezeMap, playAt} from './time.ts';
+import {clipAt, freezeMap, playAt, RAMP, spread} from './time.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), plays = path.resolve(here, '../../../tactical/plays');
 const IDS = ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation'];
@@ -249,4 +251,68 @@ test('time: freeze holds, slow-down before, ramp back; same curve as World.ts', 
   for (let c = 0; c < 6; c += 0.01) assert.ok(playAt(K, c + 0.01) >= playAt(K, c) - 1e-9);
   const body = (s: string, n: string) => { const m = s.match(new RegExp(`export const ${n} = [^\\n]*\\n([\\s\\S]*?)\\n};`)); assert.ok(m, n); return m![1].replace(/\s+/g, ''); };
   assert.equal(body(fs.readFileSync(path.join(here, 'time.ts'), 'utf8'), 'playAt'), body(fs.readFileSync(path.join(here, '../World.ts'), 'utf8'), 'timeAt'));
+});
+
+// ---------------------------------------------------------------- V2.1: the line code
+const code = (f: string) => fs.readFileSync(path.join(here, f), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\/?\*)/.test(l)).join('\n');
+test('line code: a pass is the only dashed line, a run is whole, a future is hollow', () => {
+  for (const k of Object.keys(LINES) as Kind[]) assert.equal(!!LINES[k].dash, k === 'pass', `${k} dash`);
+  assert.ok(LINES.future.w < LINES.run.w / 2 && LINES.future.glow === 0, 'a future is a faint outline');
+  assert.ok(LINES.distance.w < LINES.run.w / 2 && LINES.distance.end === 'caps' && LINES.run.end === 'arrow');
+  // no painter types a dash of its own: it comes from the table or from the data (which lintLines checks)
+  assert.deepEqual([...code('painters.ts').matchAll(/dash: *\[[^\]]*\]/g)].map((m) => m[0]), []);
+  assert.ok(/LINES\.pass/.test(code('air.ts')) && !/dash: *\[/.test(code('air.ts')));
+});
+test('distance: the figure stands on its rule or beside it, never behind the body that is nearer to the camera', () => {
+  const rt: V2 = [1, 0], dn: V2 = [0, 1];
+  for (let L = 0.6; L < 9; L += 0.3) for (let w = 0; w < 6.28; w += 0.2) {
+    const a: V2 = [0, 0], b: V2 = [L * Math.cos(w), L * Math.sin(w)], q = figureAt(a, b, 0.53, 0.25, rt, dn);
+    assert.ok(q.off <= LIMIT.figure, `${L.toFixed(1)} m, ${w.toFixed(1)}: ${q.off}`);
+    if (q.inside) assert.ok(toLine(q.at, a, b).d < 1e-6 && Math.min(Math.hypot(...q.at), Math.hypot(q.at[0] - b[0], q.at[1] - b[1])) > LIMIT.ring + q.gap - 1e-6, 'on the rule, clear of both rings');
+    else { const near = b[1] > 0 ? b : a, m: V2 = [b[0] / 2, b[1] / 2]; if (Math.abs(b[0]) > 0.4 && Math.abs(b[1]) > 0.4) assert.ok((q.at[0] - m[0]) * (near[0] - m[0]) < 0 || q.at[1] > Math.max(a[1], b[1]), `behind the nearer body at ${w.toFixed(1)}`); }
+  }
+  assert.equal(freeSide([0, 0], [2, 2], rt, dn), -1);
+  assert.equal(freeSide([0, 0], [-2, 2], rt, dn), 1);
+});
+test('light: ideas that follow each other hand over, no ramp under half a second, at most 35 % darker, skin is left alone', () => {
+  const S = [{a: 1, b: 3, in: 0.14, out: 0.14}, {a: 3.1, b: 5}, {a: 5.2, b: 7}], sum = (t: number) => spread(S, t, 0).reduce((x, y) => x + y, 0);
+  for (let t = 1.5; t < 6.5; t += 0.02) assert.ok(sum(t) > 0.985 && sum(t) < 1.015, `the light comes back at ${t.toFixed(2)}: ${sum(t).toFixed(2)}`);
+  for (let t = 0.9; t < 7.2; t += 1 / 30) assert.ok(Math.abs(sum(t + 1 / 30) - sum(t)) < (1.5 / RAMP) * (1 / 30) + 1e-6, `pumps at ${t.toFixed(2)}`);
+  assert.ok(sum(0.99) === 0 && sum(7.01) === 0 && RAMP >= LIMIT.ramp);
+  // two ideas far apart: the light may come back between them
+  assert.ok(spread([{a: 0, b: 2}, {a: 4, b: 6}], 3, 0).every((x) => x === 0));
+  const src = fs.readFileSync(path.join(here, 'calm.ts'), 'utf8'), look = src.match(/look: \{value: new THREE\.Vector2\(([\d.]+), ([\d.]+)\)/)!, body = new RegExp(src.match(/const BODY = \/(.*)\/i;/)![1], 'i');
+  assert.ok(Number(look[1]) <= LIMIT.calm && Number(look[2]) <= 0.15, `${look[1]} ${look[2]}`);
+  for (const k of ['skin', 'skin|2', 'eyes', 'hair', 'other|hair', 'brows']) assert.ok(body.test(k), k);
+  for (const k of ['court', 'kit', 'jersey', 'ball', 'shoe', 'arena', 'other|shoe']) assert.ok(!body.test(k), k);
+});
+test('profiles: social has less and bigger, tactical has more and finer; the engine starts with one of them', () => {
+  const {social: s, tactical: t} = PROFILES;
+  assert.ok(s.px > t.px && s.max < t.max && s.weight > t.weight && t.px >= LIMIT.px);
+  assert.equal(profileOf({style: 'signatureV2'} as any), 'social');
+  assert.equal(profileOf({style: 'tacticalPro'} as any), 'tactical');
+  assert.equal(profileOf({style: 'signatureV2', look: 'tactical'} as any), 'tactical');
+  assert.ok(NOW.p.px >= LIMIT.px);
+});
+test('overload: the one defender with two men', () => {
+  const O = (id: string, x: number, y: number) => ({id, p: [x, y] as V2});
+  assert.deepEqual(twoMen([O('O1', 0, 0), O('O2', 3, 0), O('O3', 9, 0)], [O('X1', 1.4, 0.4), O('X2', 9, 1)])?.d, 'X1');
+  assert.equal(twoMen([O('O1', 0, 0), O('O2', 9, 0)], [O('X1', 0, 1), O('X2', 9, 1)]), null);
+});
+test('lint of the lines: accepts the code, finds every way to break it', () => {
+  const where = whereOf({O2: [[0, 0, 0], [9, 0, 0]], O4: [[0, 6, 4], [9, 6, 4]], X3: [[0, 3, 5], [9, 3, 5]], X4: [[0, 1, 1], [9, 1, 1]], X1: [[0, -2, 5], [9, -2, 5]]}), F = (painter: string, args: any, clip: [number, number] = [0, 2], beat?: string) => ({painter, args, clip, beat});
+  const lint = (shot: any) => lintLines({duration: 4, style: 'tacticalPro', ...shot}, {where}).map((f) => `${f.level} ${f.rule}`), ok = (shot: any) => assert.deepEqual(lint(shot), []), bad = (shot: any, r: string) => assert.ok(lint(shot).includes(r), `${r} not in ${lint(shot).join(', ')}`);
+  ok({floor: [F('chase', {d: 'X4', o: 'O4', room: true})], labels: [{text: 'HELP', px: 60}], calm: [{k: 1, in: 0.5, out: 0.5}]});
+  bad({floor: [F('chase', {d: 'X4', o: 'O4', at: [-1, 7]})]}, 'FAIL distance');
+  ok({floor: [F('chase', {d: 'X4', o: 'O4', at: [3.4, 2.7]})]});
+  bad({floor: [F('chase', {d: 'X4', o: 'O4'}, [0, 2], 'a'), F('room', {id: 'O4', by: 'X3'}, [0, 2], 'a')]}, 'FAIL distance');
+  bad({floor: [F('bodyRoute', {id: 'X4', dash: [0.3, 0.2]})]}, 'FAIL pass');
+  bad({floor: [F('bodyRoute', {id: 'X4', lead: 0.6})]}, 'FAIL future');
+  bad({floor: ['a', 'b', 'c'].map((b) => F('chase', {d: 'X4', o: 'O4'}, [0, 2], b))}, 'FAIL amount');
+  bad({floor: [F('superiority', {all: true, att: ['O1', 'O2', 'O4'], def: ['X1', 'X3', 'X4']})]}, 'FAIL numbers');
+  ok({floor: [F('superiority', {all: true, att: ['O1', 'O2', 'O4'], def: ['X1', 'X3']})]});
+  bad({labels: [{text: 'LOB', px: 38}]}, 'WARN words');
+  bad({calm: [{k: 1, in: 0.14}]}, 'WARN light');
+  bad({floor: [F('lessonSteps', {steps: [{kind: 'help', id: 'X4', from: 0, to: 2, word: 'HELP', at: [-2, 4.6]}]})]}, 'FAIL words');
+  ok({floor: [F('lessonSteps', {steps: [{kind: 'help', id: 'X4', from: 0, to: 2, word: 'HELP'}]})]});
 });

@@ -2,6 +2,7 @@
 // a thin core and a hot centre. On light floors (court.proj.ink = 1) the same call draws paint: no bed, no hot centre.
 import type {V2} from './geom';
 import {clamp} from './geom';
+import {NOW} from './lines';
 
 type G = CanvasRenderingContext2D;
 export type Beam = {color: string; /** core width in metres */ w?: number; a?: number; glow?: number; under?: number; dash?: number[]; off?: number;
@@ -21,7 +22,7 @@ const falloff = (k1: number, k0: number, n: number, top: number, pow: number): [
 const BED = falloff(8, 1.6, 16, 0.52, 1.7), HALO = falloff(11, 1.5, 26, 0.44, 2.3), AREA = falloff(1.6, 0.12, 20, 0.62, 2);
 
 export const beam = (g: G, p: Path2D, s: Beam, ink = 0) => {
-  const w = (s.w ?? 0.06) * WEIGHT, A = g.globalAlpha * (s.a ?? 1), gl = s.glow ?? 1, un = (s.under ?? 1) * (1 - ink);
+  const w = (s.w ?? 0.06) * WEIGHT * NOW.p.weight, A = g.globalAlpha * (s.a ?? 1), gl = (s.glow ?? 1) * NOW.p.glow, un = (s.under ?? 1) * (1 - ink);
   if (A < 0.004) return;
   const paint = (c: string, a: number) => {
     if (!s.fade) return tint(c, a);

@@ -230,14 +230,14 @@ const Stats: React.FC<LayerProps> = ({a, c}) => {
     </>
   );
 };
-/** REPLAY {label?, y?} : says that we see it again, and at which speed (read from the time map of the shot, not typed) */
+/** REPLAY {label?, y?} : says that we see it again (capitals of 56 px and the sign that turns back), and at which speed (read from the time map of the shot, not typed). lint.ts asks for it */
 const Replay: React.FC<LayerProps> = ({a, c}) => {
-  const v = c.shot.speed(), txt = Math.abs(v - 1) < 0.04 ? '' : v.toFixed(v < 1 ? 2 : 1).replace(/0$/, ''), R = 24 * c.u, k = go(c.since, 0, 0.4), out = leave(c), y = a.y !== undefined ? a.y * c.H : c.safe.y0 + 8 * c.u, P = 2 * Math.PI * R, th = c.since * 2.4;
+  const v = c.shot.speed(), txt = Math.abs(v - 1) < 0.04 ? '' : v.toFixed(v < 1 && Math.abs(v * 10 - Math.round(v * 10)) > 0.4 ? 2 : 1), S = 66 * c.u, R = 27 * c.u, k = go(c.since, 0, 0.3), out = leave(c), y = a.y !== undefined ? a.y * c.H : c.safe.y0 + 8 * c.u, P = 2 * Math.PI * R, th = c.since * 2.4;
   return (
     <div style={abs(c.safe.x0, y, {display: 'flex', alignItems: 'center', gap: 20 * c.u, opacity: 1 - out})}>
       <svg width={2 * R + 8 * c.u} height={2 * R + 8 * c.u} style={{overflow: 'visible', filter: 'drop-shadow(0 2px 6px rgba(3,8,20,.7))'}}><g transform={`translate(${R + 4 * c.u} ${R + 4 * c.u}) rotate(${(-th * 180) / Math.PI})`}><circle r={R} fill="none" stroke={INK.goldLight} strokeWidth={4.5 * c.u} strokeDasharray={`${P * 0.78 * k} ${P}`} strokeLinecap="round" /><path d={`M ${R - 11 * c.u} ${-1 * c.u} L ${R} ${-14 * c.u} L ${R + 11 * c.u} ${-1 * c.u} Z`} fill={INK.goldLight} opacity={k} /></g></svg>
-      <Rise k={k} size={TYPE.callout * c.u}>{(a.label ?? 'REPLAY').toUpperCase()}</Rise>
-      {txt ? <Rise k={go(c.since, 0.12, 0.4)} size={TYPE.callout * c.u} color={INK.goldLight}><span style={{fontFamily: BODY, fontWeight: 700, fontSize: '.8em', marginRight: '.06em'}}>×</span>{txt}</Rise> : null}
+      <Rise k={k} size={S}>{(a.label ?? 'REPLAY').toUpperCase()}</Rise>
+      {txt ? <Rise k={go(c.since, 0.08, 0.3)} size={S} color={INK.goldLight}><span style={{fontFamily: BODY, fontWeight: 700, fontSize: '.8em', marginRight: '.06em'}}>×</span>{txt}</Rise> : null}
     </div>
   );
 };
