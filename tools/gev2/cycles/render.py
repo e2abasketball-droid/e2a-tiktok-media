@@ -1,0 +1,105 @@
+"""E2A Graphics Engine V2: tier CINEMATIC, path tracing with Blender Cycles on the CPU.
+
+  node tools/gev2/cycles/export.mjs shot.json /tmp/x --frames 0            the world of the spec as data
+  /opt/venv-bpy/bin/python tools/gev2/cycles/render.py /tmp/x out.jpg      out.jpg, or out/0000.jpg ... for several frames
+      --frames 0,3-5 (default: all exported)  --scale 0.5  --samples 32  --threads 3  --no-blur  --no-lens  --set key_radius=1.5 (scene.LOOK)
+      --exr (keep the linear picture)  --no-lock  --time log.json
+
+The scene is built outside the render lock; every frame takes the lock of tools/gev2/lock.sh for itself, so other workers get their turn.
+"""
+import argparse
+import fcntl
+import json
+import os
+import resource
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
+def frames_of(s, n):
+    if not s:
+        return list(range(n))
+    out = []
+    for p in s.split(','):
+        a, _, b = p.partition('-')
+        out += range(int(a), int(b or a) + 1)
+    return out
+
+
+def settings(s, W, H, a):
+    r, c = s.render, s.cycles
+    r.engine = 'CYCLES'
+    c.device, c.samples = 'CPU', a.samples
+    c.use_adaptive_sampling, c.adaptive_threshold, c.adaptive_min_samples = True, a.noise, max(4, a.samples // 4)
+    c.use_denoising, c.denoiser = not a.raw, 'OPENIMAGEDENOISE'
+    c.denoising_input_passes, c.denoising_prefilter = 'RGB_ALBEDO_NORMAL', 'ACCURATE'
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 4, 2, 2, 0, 6
+    c.caustics_reflective = c.caustics_refractive = False
+    c.sample_clamp_direct, c.sample_clamp_indirect, c.blur_glossy = 0, 4, 0.6
+    c.use_light_tree = True
+    c.filter_width = 1.4
+    r.use_persistent_data = True
+    r.threads_mode, r.threads = 'FIXED', a.threads
+    r.resolution_x, r.resolution_y, r.resolution_percentage = round(W * a.scale), round(H * a.scale), 100
+    r.use_motion_blur = not a.no_blur
+    r.film_transparent = False
+    i = r.image_settings
+    i.media_type = 'MULTI_LAYER_IMAGE'
+    i.file_format, i.color_depth, i.exr_codec = 'OPEN_EXR_MULTILAYER', '32', 'NONE'
+    bpy.context.view_layer.use_pass_z = True
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    p.add_argument('folder'); p.add_argument('out')
+    p.add_argument('--frames'); p.add_argument('--scale', type=float, default=1.0); p.add_argument('--samples', type=int, default=32); p.add_argument('--noise', type=float, default=0.02)
+    p.add_argument('--threads', type=int, default=3); p.add_argument('--set', action='append', default=[]); p.add_argument('--time')
+    for k in ('--no-blur', '--no-lens', '--exr', '--no-lock', '--raw'):
+        p.add_argument(k, action='store_true')
+    a = p.parse_args()
+    os.nice(10)
+    t0 = time.time()
+    from scene import Scene, bpy
+    import numpy as np
+    from bodies import AN  # noqa: F401
+    from PIL import Image
+    from exr import read_exr
+    from finish import finish
+    look = {k: float(v) for k, v in (x.split('=') for x in a.set)}
+    sc = Scene(a.folder, blur=not a.no_blur, look=look, lens=not a.no_lens)
+    S = sc.S
+    todo = frames_of(a.frames, len(S['frames']))
+    settings(sc.s, S['width'], S['height'], a)
+    many = len(todo) > 1 or not os.path.splitext(a.out)[1]
+    os.makedirs(a.out if many else os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    log = {'build': time.time() - t0, 'frames': [], 'samples': a.samples, 'size': [sc.s.render.resolution_x, sc.s.render.resolution_y], 'threads': a.threads}
+    print('scene built in %.1f s' % log['build'], flush=True)
+    for i in todo:
+        t1 = time.time()
+        f = sc.frame(i)
+        sc.s.cycles.seed = f['frame']
+        out = os.path.join(a.out, '%04d.jpg' % f['frame']) if many else a.out
+        exr = os.path.splitext(out)[0] + '.exr'
+        sc.s.render.filepath = os.path.abspath(exr)
+        t2 = time.time()
+        with open('/tmp/gev2/render.lock', 'w') as lk:
+            if not a.no_lock:
+                fcntl.flock(lk, fcntl.LOCK_EX)
+            t3 = time.time()
+            bpy.ops.render.render(write_still=True)
+            t4 = time.time()
+        E = read_exr(exr, ('Combined.R', 'Combined.G', 'Combined.B', 'Depth.Z'))
+        ch = lambda q: next(v for k, v in E.items() if k.endswith(q))
+        C = np.stack([ch(f'Combined.{c}') for c in 'RGB'], -1)
+        img = finish(C, S['grade'], S['light'].get('haze'), next((v for k, v in E.items() if k.endswith('Depth.Z')), None), f['frame'])
+        im = Image.fromarray((img * 255 + 0.5).astype('uint8'))
+        im.save(out, **({} if out.endswith('.png') else {'quality': 93, 'subsampling': 0}))
+        if not a.exr:
+            os.remove(exr)
+        r = {'frame': f['frame'], 'pose': t2 - t1, 'wait': t3 - t2, 'render': t4 - t3, 'finish': time.time() - t4, 'rss_mb': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024}
+        log['frames'].append(r)
+        print(out, ' '.join(f'{k} {v:.1f}' if isinstance(v, float) else f'{k} {v}' for k, v in r.items()), flush=True)
+    if a.time:
+        json.dump(log, open(a.time, 'w'), indent=1)
