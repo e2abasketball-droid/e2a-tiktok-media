@@ -156,7 +156,7 @@ in every frame: a wrong name or a missing event is found before the machine rend
 
 The exporter renders frames in segments, each under its own short hold of the render lock (`--budget` seconds at most, the rest queues again), and encodes once at the end: there is no join in the stream. The first frame of
 a segment repeats the last one of the segment before; both are compared and the PSNR is written to `out.mp4.report.json` with frames, size, bit rate and loudness.
-It can be started again after a stop (frames that exist are kept: delete `out.mp4.frames` after a change of the edit). Sound: stems placed and faded, one fixed gain to -14 LUFS, true-peak limiter at -1 dBTP
+It can be started again after a stop (frames that exist are kept); after a change of the edit or of the bundle it refuses to mix old and new pictures: delete `out.mp4.frames`, or `--keep`. Sound: stems placed and faded, one fixed gain to -14 LUFS, true-peak limiter at -1 dBTP
 (`tools/gev2/audio_finish.py`, meter of `tools/audio/e2a_sound_events.py`).
 
 ## 7. Files and how to add something

@@ -124,6 +124,11 @@ class Sheets(unittest.TestCase):
                 Path(f'{d}/x.mp4.frames/f{f:05d}.jpg').write_bytes(b'x')
             b = plan()
             self.assertEqual((b[0]['from'], b[-1]['to']), (70, a[-1]['to']))
+            e = json.loads(spec)                                    # a changed edit does not continue in the pictures of the old one
+            e['layers'][0]['args']['cues'][0]['text'] = 'Another text.'
+            Path(f'{d}/demo.json').write_text(json.dumps(e))
+            r = subprocess.run(['node', 'scripts/gev2-export.mjs', f'{d}/demo.json', f'{d}/x.mp4', '--plan'], cwd=R / 'template', capture_output=True, text=True)
+            self.assertEqual(r.returncode, 4, r.stdout + r.stderr[-500:])
 
 
 if __name__ == '__main__':

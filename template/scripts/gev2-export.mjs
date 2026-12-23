@@ -1,9 +1,10 @@
 // E2A Graphics Engine V2: finished file from an edit (Gev2Edit JSON, docs/graphics-engine-v2/EDIT.md).
 //   node scripts/gev2-export.mjs edit.json out.mp4 [--preset reel|tiktok|shorts|learn|square|draft|master] [--serve <bundle>] [--scale 1]
-//        [--segment 45] [--range 0-89] [--tier PRODUCTION] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force]
+//        [--segment 45] [--range 0-89] [--tier PRODUCTION] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force] [--keep]
 // The piece is rendered in segments (one short hold of tools/gev2/lock.sh each) as single FRAMES and encoded once at the end: there is no
 // join in the video stream. Every frame is a pure function of its number; the first frame of a segment repeats the last one of the segment
-// before and both are compared (`joins` in the report). Start again after a stop: frames that exist are not rendered twice.
+// before and both are compared (`joins` in the report). Start again after a stop: frames that exist are not rendered twice. When the edit or the
+// bundle has changed since then, the exporter stops (delete the frames, or --keep when they are still right).
 // --budget 85 = a hold of the lock ends after 85 s at the latest; what is left of the segment queues again.
 // --ask 3 = three segments wait for the lock at the same time (still one renders); --plan = only write the segment jobs (<frames>/seg_*.json,
 // run each with `tools/gev2/lock.sh node scripts/gev2-export.mjs --worker <job>`) and leave.
@@ -11,6 +12,7 @@
 // Audio (optional, `audio` of the edit): stems are placed and faded, then ONE fixed gain to -14 LUFS and a true-peak limiter
 // (tools/gev2/audio_finish.py on top of the repository's own loudness meter). No music or voice is ever generated here.
 import {spawn, spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -67,6 +69,10 @@ const found = lintEdit(props, defaults);
 for (const f of found) console.log(`${f.level} ${f.t.toFixed(2)} s  ${f.rule}: ${f.text}`);
 if (argv.includes('--lint')) { console.log(`${total} frames, ${(total / (props.fps ?? 30)).toFixed(2)} s, ${found.length} findings`); process.exit(found.some((f) => f.level === 'FAIL') ? 1 : 0); }
 if (found.some((f) => f.level === 'FAIL') && !argv.includes('--force')) process.exit(3);
+// pictures of another version of the edit or of the engine must not end up in the same film
+const made = path.join(serveUrl, 'bundle.js'), key = createHash('sha1').update(JSON.stringify([props, scale, ext, fs.existsSync(made) ? fs.statSync(made).mtimeMs : 0])).digest('hex'), keyFile = path.join(dir, 'edit.sha1');
+if (fs.existsSync(keyFile) && fs.readFileSync(keyFile, 'utf8') !== key && !argv.includes('--keep')) { console.error(`${dir} holds pictures of another version of this edit or of the engine. Delete it, or --keep if the pictures in it are still right.`); process.exit(4); }
+fs.writeFileSync(keyFile, key);
 const first = range ? range[0] : 0, end = Math.min(total - 1, range ? range[1] : 1e9), have = (f) => fs.existsSync(path.join(dir, name(f, ext))), jobs = [];
 for (let a = first; a <= end; ) {
   if (have(a)) { a++; continue; }
