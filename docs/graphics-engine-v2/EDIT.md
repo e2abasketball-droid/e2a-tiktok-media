@@ -12,8 +12,8 @@ exact timing. If a picture is clear without a graphic, there is no graphic.
 |---|---|
 | **One idea** | One visual idea at a time, at most two graphics on screen (subtitles, corner logo and pulse do not count). Two texts never share a part of the frame (top, middle, bottom) |
 | **Colour** | navy `#0B1C3D`, gold `#C9A24D` / light gold `#EBCB83` (thin lines, small words), white `#FAFAF7` (everything that must be read). Red `#E5383B` only for a defensive error: `error: true` plus `why` with its name |
-| **Type** | Anton in capitals for one to three words; Inter 600-700 for the rest. Nothing below 34 px at 1080 px width (11.3 px on a phone 360 px wide); subtitles 50 px, headline 176, key word 236, number 268 |
-| **Boxes** | None. White text carries a soft shadow; a title zone may have soft navy air behind it (no edges). No plate under subtitles, no coloured or running words, no split screen, no picture in picture |
+| **Type** | Anton in capitals for one to three words; Inter 600-700 for the rest. Nothing below 34 px at 1080 px width, words in the scene (labels, figures, replay) not below 56 px (11.3 px on a phone 360 px wide); subtitles 50 px, headline 176, key word 236, number 268 |
+| **Boxes** | None. White text carries a soft shadow, subtitles a tight navy edge and a soft dark breath behind the letters (V2.1, for light wood); a title zone may have soft navy air behind it (no edges). No plate under subtitles, no coloured or running words, no split screen, no picture in picture |
 | **Lines** | 3 px (hair) or 5 px (bold), gold. A line grows from the left and leaves to the right |
 | **Grid** | margin 72, column 78, gap 12, vertical step 8 (px at 1080 width). Everything scales with the short side of the frame |
 | **Time** | text arrives in 0.42 s, leaves in 0.24 s, neighbours start 0.07 s apart. It stands at least `0.45 s + 0.055 s per letter`, never less than 0.9 s |
@@ -31,7 +31,8 @@ transitions in a row because both are nice, add a sound for every line (never ba
 `learn` 1920 x 1080 7 / 9 / 5 %; `square` 1080 x 1350 6 / 8 / 6.7 %. `PLATFORMS` lists what each app covers (working values: check them on a phone when an app
 changes its buttons). `"guides": true` draws the area.
 
-`lintEdit()` (`lint.ts`) checks what a machine can check (reading time, two at a time, zones, subtitle lines, red without a reason, flashes, too many transitions, World Type) and the exporter
+`lintEdit()` (`lint.ts`) checks what a machine can check (reading time, two at a time, zones, subtitle lines, red without a reason, flashes, too many transitions, World Type; V2.1: the line code of every shot, `line: ...`, VFX.md §1b;
+`replay`: play seconds that were already seen need a `replay` layer and at most half speed, a list of cameras says why in `shot.again` and gets a warning; `release`: no transition over the moment a pass or a shot leaves the hand) and the exporter
 runs it first: a FAIL stops the export. A clean list is not an approval.
 
 ## 2. One piece = one JSON
@@ -111,7 +112,7 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `advantage` | `{"event": "advantage"}` | five against the defenders still in the play, with the measured metres |
 | `options` | `{"event": {"type": "decision", "players": ["O1"]}}` | two options with the openness the engine measured (0 to 1); the one he takes locks in gold. `pick: [i, j]` chooses others |
 | `stats` | `{"title": "The hammer in numbers", "rows": [{"label": "Closeout of 10", "value": 4.7, "max": 5, "text": "4.7 m"}], "source": "Measured in this play"}` | up to four thin bars |
-| `replay` | `{}` | we see it again; the speed is read from the time map of the shot |
+| `replay` | `{}` | we see it again: REPLAY in capitals of 56 px and the sign that turns back; the speed is read from the time map of the shot. Needed whenever play seconds come back (`lintEdit`: rule `replay`) |
 | `lower` | `{"title": "Weak side hammer", "sub": "Drive, back screen, corner three"}` | lower third for a person, a team, a source |
 | `logo` | `{"ground": true}` | reveal of the 2026 logo, 1.8 s (the PNG is uncovered, never redrawn) |
 | `goldReveal` | `{}` | a gold line opens the first picture, 0.95 s |

@@ -65,7 +65,7 @@ export const lintEdit = (e: E, defaults: Record<string, number> = {}): Finding[]
     // clip seconds of this shot that show play seconds of an earlier shot, and seconds in which the play runs backwards on screen
     const again = z.filter((t) => (seen[id] ?? []).some(([x, y]) => t > x + 0.12 && t < y - 0.12)).length * step, run = z.slice(1).map((t, k) => (t - z[k]) / step), fast = z.slice(1).filter((t, k) => run[k] > LIMIT.replay + 0.06 && (seen[id] ?? []).some(([x, y]) => t > x + 0.12 && t < y - 0.12)).length * step;
     if (again > 0.45 && b - a > 0.05) {
-      if (!ls.some((l) => l.type === 'replay' && Math.min(l.b, t0 + d) - Math.max(l.a, t0) > 0.4)) add('FAIL', t0, 'replay', `shot ${i} shows ${again.toFixed(1)} s of the play again without a mark: add a replay layer`);
+      if (!ls.some((l) => l.type === 'replay' && Math.min(l.b, t0 + d) - Math.max(l.a, t0) > 0.4)) add(q.again ? 'WARN' : 'FAIL', t0, 'replay', `shot ${i} shows ${again.toFixed(1)} s of the play again without a mark: ${q.again ? `the edit says why: ${q.again}` : 'add a replay layer (or say why in shot.again, when it is a list of cameras and no story)'}`);
       if (fast > 0.3) add('WARN', t0, 'replay', `shot ${i}: ${fast.toFixed(1)} s of the replay run faster than half speed`);
     }
     (seen[id] ??= []).push([a, b]);

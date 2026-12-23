@@ -132,6 +132,8 @@ test('lint: a replay carries its mark and is slow; the way it runs forward is no
   assert.deepEqual(rules([one, slow], [{type: 'replay', t0: 3.02, t1: 4.9}]), []);
   assert.deepEqual(rules([one, fast], [{type: 'replay', t0: 3.02, t1: 4.4}]), ['WARN replay']);
   assert.deepEqual(rules([one, slow], [{type: 'replay', t0: 0, t1: 1}]), ['FAIL replay']);
+  // a list of cameras on the same moment names its reason: it stays on the list, as a warning
+  assert.deepEqual(rules([one, {...slow, again: 'camera sheet'}]), ['WARN replay']);
   // a frozen picture and another play are no replay
   assert.deepEqual(rules([one, shot([0, 4], [2, 4.01])]), []);
   assert.deepEqual(rules([one, {...slow, play: {...play, id: 'q'}}]), []);
