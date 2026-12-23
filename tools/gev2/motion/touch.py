@@ -27,7 +27,7 @@ LEGS = ('thigh', 'shin', 'foot', 'toe')
 
 
 class Skin:
-    """vertices of one athlete that belong to the given bones (by the heaviest weight), ready to be posed"""
+    """vertices of one athlete that belong to the given bones (by the heaviest weight), ready to be posed; a rim of the next part closes the patch"""
     cache = {}
 
     def __init__(self, pid, bones):
@@ -38,7 +38,11 @@ class Skin:
             near = np.linalg.norm(M.v - M.rig.head[M.rig.index[f'upperarm.{s}']], axis=1) < 0.10
             name[(name == 'upperarm') & near] = 'shoulder'
         m = np.array([x in bones for x in name])
-        self.v, self.n, self.j, self.w, self.rig, self.part = M.v[m], M.nor[m], M.j[m], M.w[m], M.rig, name[m]
+        cap = ~m & (cKDTree(M.v[m]).query(M.v)[0] < 0.10)                    # where the patch ends the body goes on: these vertices have no normal and
+        name[cap] = 'cap'                                                   # answer only "that is not the trunk any more" (an armpit is not an inside)
+        nor = np.where(cap[:, None], 0.0, M.nor)
+        m |= cap
+        self.v, self.n, self.j, self.w, self.rig, self.part = M.v[m], nor[m], M.j[m], M.w[m], M.rig, name[m]
         self.side = np.array([b.split('.')[1] if '.' in b else '' for b in top])[self.j[np.arange(len(self.j)), self.w.argmax(1)]]
 
     @classmethod
@@ -70,6 +74,7 @@ def signed(va, na, vb, nb):
     ins = ((r * nb[i]).sum(-1) < 0).sum(1) >= 2                         # behind the skin of most of its neighbours = inside
     ins &= d[:, 0] < 0.12
     s = np.where(ins, -np.abs((r * nb[i]).sum(-1)).min(1), d[:, 0])
+    s[~na.any(1) | ~nb[i[:, 0]].any(1)] = 9.0                            # one of the two is beyond the edge of the patch
     k = int(s.argmin())
     return float(s[k]), va[k], vb[i[k, 0]]
 

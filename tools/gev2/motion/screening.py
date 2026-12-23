@@ -12,7 +12,7 @@ from anim import BONES
 from behave import _inv, reach
 from engine import IX, Foot, fk, foot_quat, leg_ik
 from mx import axang, gauss, qmul, qz, smooth01, unit, wrap, yaw_of
-from plan import FPS, HOLD, bump
+from plan import FPS, HOLD, bump, dilate
 from touch import TRUNK, Skin, signed
 
 REST = 0.004                  # m between the skins while they touch
@@ -128,13 +128,21 @@ class Meet:
         """qc, hips = the body as it is now, with the last shift and lean in it"""
         up, low = self.gaps(qc, hips)
         d = np.minimum(up, low) - REST
-        self.s = np.clip(np.where(self.core[self.fr], self.s, self.sh[self.fr]) + gain * d, -0.25, 0.34)       # outside the contact nothing may add up
+        d = np.where(d < 0, 1.8, 0.7) * d                                       # the shift is smoothed: a little air is better than one body inside the other
+        self.s = np.clip(np.where(self.core[self.fr], self.s, self.sh[self.fr]) + gain * d, -0.34, 0.34)       # outside the contact nothing may add up
         P = fk(self.rig, qc, hips, self.sc)
         v = P[:, IX['neck']] - P[:, IX['hips']]
         now = np.arctan2((v[:, :2] * self.u).sum(-1), v[:, 2])[self.fr]           # lean of his trunk towards the screener
         want = np.arctan((up - d * gain - REST) / 0.46) * gain
         self.th = np.clip(self.th + np.minimum(want, self.lean_max - now), -np.radians(8), np.radians(60))
         return up, low
+
+    def ease(self, qc, hips, rounds=3):
+        """after the arms: a raised arm lifts the shoulder with it. What went into the other man goes back by leaning away, pelvis and feet stay"""
+        for _ in range(rounds):
+            a = np.clip((REST - _gap(self.rig, qc, hips, self.sc, self.pid, self.S, self.fr, SOLID, SOLID)) / 0.46, 0, np.radians(8))
+            qc = tilt(qc, self.ax, -gauss(dilate(np.interp(self.f, self.fr, a), 2)[:, None], 3)[:, 0])
+        return qc
 
     def report(self, qc, hips):
         up, low = self.gaps(qc, hips)
@@ -164,10 +172,9 @@ def bar_arm(rig, qc, hips, sc, root, scr, c):
     for s, sg in (('L', 1), ('R', -1)):
         P = fk(rig, qc, hips, sc)
         sh = P[:, IX[f'upperarm.{s}']]
-        if s == near and not behind:                              # his hand on the shoulder on the side he wants to get out on, elbow down
-            lf2 = np.stack([-fw2[:, 1], fw2[:, 0], np.zeros(n)], -1)
-            s2_ = 'L' if float((lf2 * fw)[c:c + HOLD].sum(-1).mean()) > 0 else 'R'
-            tgt = P2[:, IX[f'upperarm.{s2_}']] + fw2 * 0.10 * s2 - zz * 0.05 * s2 + fw * 0.05
+        if s == near and not behind:                              # his hand in front of the nearer shoulder of the screener, elbow down
+            s2_ = min('LR', key=lambda x: np.linalg.norm((P2[:, IX[f'upperarm.{x}']] - sh)[c:c + HOLD, :2], axis=1).mean())
+            tgt = P2[:, IX[f'upperarm.{s2_}']] + fw2 * 0.15 * s2 - zz * 0.04 * s2 - to * 0.03
             d = tgt - sh
             L = np.linalg.norm(d, axis=1)
             full = (np.linalg.norm(rig.head[IX[f'forearm.{s}']] - rig.head[IX[f'upperarm.{s}']]) + np.linalg.norm(rig.head[IX[f'hand.{s}']] - rig.head[IX[f'forearm.{s}']])) * sc

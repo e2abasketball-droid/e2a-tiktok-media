@@ -16,6 +16,7 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.p
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
 import behave as BH  # noqa: E402
 import screening as SC  # noqa: E402
+from dunk import T as DUNK  # noqa: E402
 from engine import IX, alive, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
 from layers import arm_ik, arms_screen, calm_elbows, cloth, copy_arm, despike, fold, look_at, morphs, palm, smooth_arms, soften_arms, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
@@ -172,7 +173,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 qc = BH.drive_knee(rig, qc, hips, con, q.sc, knee, f0)
         lobs = [int(round(e['t1'] * FPS)) for e in play['ball'] if e['type'] == 'pass' and e.get('lob') and e['to'] == pid]
         for f1 in lobs:
-            hips, con = BH.tall(hips, con, q.sc, f1)
+            dunk = [int(round((e['t1'] + (e.get('plan') or {}).get('splice', DUNK['splice'])) * FPS)) for e in play['ball'] if e.get('dunk') and e.get('hands') == 2 and e['player'] == pid]
+            qc, hips, con = BH.tall(qc, hips, con, q.sc, f1, land=dunk[0] if dunk else None)                       # the dunk starts from the foot he lands on
             qc = straighten(qc, np.radians(80) - np.radians(76) * BH.bump(n, f1 - 4, f1 + 2, 16, 14), 0.8)
         # ---- reactions to a shot: vertical jumps (whole body), a tall trunk for the high hand of a close-out
         for r in q.react:
@@ -213,7 +215,6 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 m.solve(*lock(*m.apply(qc, hips))[:2], gain=0.8)
             qc, hips = m.apply(qc, hips)
         qc, hips, feet, over = lock(qc, hips)
-        q.met = [m.report(qc, hips) for m in meets]
         qc = BH.clear_legs(rig, qc, hips, q.sc, feet)
         # ---- arms
         full = np.zeros(n)
@@ -246,6 +247,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
         qc = arms_screen(rig, qc, hips, q.sc, scr, tight=bool(struck))
         for scr, c in q.hits:
             qc = SC.bar_arm(rig, qc, hips, q.sc, q.root, M2[scr], c) if scr in M2 else BH.screen_arms(rig, qc, hips, q.sc, q.root, c)
+        for m in meets:
+            qc = m.ease(qc, hips)
+        q.met = [m.report(qc, hips) for m in meets]
         for r in q.react:
             qc = BH.contest_arms(rig, qc, hips, q.sc, r, base.ball.pos, Q[r['shooter']].root)
         if q.dribble.any():

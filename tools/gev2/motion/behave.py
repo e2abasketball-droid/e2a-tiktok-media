@@ -247,17 +247,35 @@ def ready_hands(rig, qc, hips, sc, f0, src, end=-14):
     return qc
 
 
-def tall(hips, con, sc, f1, up=0.24):
-    """a lob is caught in the air at the top of a long stride: push off the last foot, up over 0.33 s, top just before the catch, down on the next foot.
-    Before the foot lock"""
+def tall(qc, hips, con, sc, f1, land=None, T=26):
+    """a lob is caught in the air: he pushes off, flies T frames as a body in free fall does and comes down on the next foot in frame `land` (default:
+    top at the catch); 9 frames of push before it, the knee takes the landing. The legs hurry so that this foot is there. Before the foot lock"""
     n = len(hips)
     f = np.arange(n)
-    hips, con = hips.copy(), con.copy()
-    z = up * smooth01((f - f1 + 22) / 20) * smooth01((f1 + 19 - f) / 20)
-    hips[:, 2] += z * sc
-    air = (z > 0.4 * up) & (f > f1 - 14)
-    con[air] = False
-    return hips, con
+    qc, hips, con = qc.copy(), hips.copy(), con.copy()
+    land = min(f1 + T // 2, land or n)
+    to = land - T
+    t, D = (f - to) / FPS, T / FPS
+    V = 0.5 * G * D                                                                       # take-off speed; the pelvis has gained some height before
+    up = 0.35 * V * 9 / FPS
+    z = np.where((f >= to) & (f <= land), up + V * t - 0.5 * G * t * t, 0.0)
+    z = np.where((f < to) & (f >= to - 9), hermite(0, 0, up, V, 9 / FPS, t + 9 / FPS), z)
+    z = np.where((f > land) & (f <= land + 12), hermite(up, -V, 0, 0, 12 / FPS, t - D), z)
+    hips[:, 2] += gauss(z[:, None], 1.0)[:, 0]
+    late = {i: next((g for g in range(land, min(n, land + 15)) if con[g, i].any()), None) for i in (0, 1)}
+    con[max(0, to):land] = False
+    late = {i: g for i, g in late.items() if g is not None}
+    if late and min(late.values()) > land:
+        i = min(late, key=late.get)
+        d = late[i] - land
+        x = np.clip(f + d * smooth01((f - to) / (T - 3)) * smooth01((land + 2 * d + 10 - f) / (2 * d + 6)), 0, n - 1)
+        lo = np.minimum(x.astype(int), n - 2)
+        for b in ('thigh', 'shin', 'foot', 'toe'):
+            for s in 'LR':
+                k = IX[f'{b}.{s}']
+                qc[:, k] = mixc(qc[lo, k], qc[lo + 1, k], x - lo)
+        con[land:late[i], i] = con[late[i], i]
+    return qc, hips, con
 
 
 def lob_catch(rig, qc, hips, sc, ball, f1):
