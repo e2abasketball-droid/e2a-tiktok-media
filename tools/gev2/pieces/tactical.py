@@ -269,8 +269,8 @@ class Piece:
         # chosen by the size of the players that matter (search over yaw, pitch, lens): a long lens from far away keeps the far group large as well
         # the answer is in the picture, far away; the beaten man stands beside the ball, not before it; the camera is on its way round already while the question is asked
         q0, q = (fit(run([s.handler, s.helper, s.open_man, s.shooter, mark[0]], tf), k * y, 72, 38, (0.09, 0.025, 0.38, 0.14), rest=0.4) for y in (73, 67))      # no half board at the edge
-        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * 42, 67, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)
-        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 38, 67, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him
+        a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * 36, 70, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)
+        b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 27, 71, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him, a step to the side: from straight behind his back hides the ball
         m = [fit(run([s.handler, s.near_ball, s.helper, mark[0]], tf) + RIM, k * y, 61, 40, (0.07, 0.07, 0.10, 0.24)) for y in (-12, -48)]      # on the way round ball, help and the next defender stay in the picture
         ring = lambda i, t, r=0.85: [[*(s.at(i, t) + (x, y)), 0] for x in (-r, r) for y in (-r, r)]                          # nothing on the floor is cut by the edge
         c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + ring(s.open_man, tf) + R, k * -84, 62, 36, (0.05, 0.05, 0.08, 0.27))
@@ -294,7 +294,7 @@ class Piece:
         time += [[fz - 0.3, tf - 0.2], [fz, tf], [ps - 0.3, tf + 0.004], [ps, p1['t0']], [ps + 5 * b * (p1['t1'] - p1['t0']) / (p2['t0'] - p1['t0']), p1['t1']],
                  [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
         q0, q, a, bb, m, c, dd, e = self.poses()
-        legs = [(-0.9, ac - 0.4, q), (ac - 0.7, ac + 0.18, a), (ac + 0.6, fz, bb), (fz - 0.35, fz + 1.7 * b, m[0]), (fz + 0.1 * b, fz + 2.9 * b, m[1]), (fz + 1.2 * b, fz + 3.9 * b, c), (ps, ps + 4 * b, dd), (ex + 1.5 * b, go + 0.1, e)]
+        legs = [(-0.9, ac - 0.4, q), (ac - 0.7, ac + 0.18, a), (ac + 0.2, lv + 0.6, bb), (fz - 0.35, fz + 1.7 * b, m[0]), (fz + 0.1 * b, fz + 2.9 * b, m[1]), (fz + 1.2 * b, fz + 3.9 * b, c), (ps, ps + 4 * b, dd), (ex + 1.5 * b, go + 0.1, e)]
         cam = moves(q0, legs, d, 0.004)
         return self.spec(d, time, cam, {'role': 'tactical', 'why': 'one take: what he sees, back to the start, behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()},
                          **self.graphics(cam, time, go))
@@ -366,17 +366,18 @@ class Piece:
         # never more than two graphics: the figure carries the ring and the floor of the receiver itself (still = it is there already)
         near = s.nearest(s.t_freeze, s.at(s.open_man, s.t_freeze), 'X')
         floor.append({'painter': 'room', 'args': {'id': s.open_man, 'by': near}, 'clip': [g, ps], 'in': 0.1, 'out': 0.1})
-        floor.append({'painter': 'playerRing', 'args': {'ids': [s.open_man], 'state': 'open'}, 'clip': [g, g + b + 0.1], 'in': 0.1, 'out': 0.1})
+        floor.append({'painter': 'playerRing', 'args': {'ids': [s.open_man], 'state': 'open'}, 'clip': [g, ps + 0.08], 'in': 0.1, 'out': 0.1})
         d0, same = s.helper if s.help else near, ch1['o'] == s.open_man
         # one place beside the open man for both: first how far his own man is, then how far the next one still has to run
-        at = self.still(cam, time, [g + b, ex - 0.2], 1.05, lambda t: (d0 if t < s.t_freeze + 0.006 else ch1['d'], s.open_man)) if same else None
-        self.number(floor, cam, time, d0, s.open_man, [g + b, ps], size=1.05, at=at, open='still')
+        at = self.still(cam, time, [g + 0.6 * b, ex - 0.2], 1.05, lambda t: (d0 if t < s.t_freeze + 0.006 else ch1['d'], s.open_man)) if same else None
+        # a breath between the two: another defender is measured, the number does not jump
+        self.number(floor, cam, time, d0, s.open_man, [g + 0.6 * b, ps - 0.2], size=1.05, at=at, open=False)
         fx.append({'fx': 'trail', 'args': {}, 'clip': [ps, c2 + 0.3]})
-        self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.1, ex - 0.2], size=1.05, at=at, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
+        self.number(floor, cam, time, ch1['d'], ch1['o'], [ps - 0.02, ex - 0.2], size=1.05, at=at, room='still' if same and near == ch1['d'] else True, open='still' if same else True, **{'from': ch1['t0']})
         # there a moment before the ball leaves: the whole way can be read, then it runs, it stands while he catches (that is the room he has) and leaves before the camera goes down
         self.number(floor, cam, time, ch2['d'], ch2['o'], [ex - 0.22, min(go, c2 + 0.84)], size=1.05, room=True, **{'from': s.t_freeze})
         # the two the figure speaks about and the man with the ball keep their light
-        for a, z, who in ((g + b - 0.1, ps - 0.05, [d0, s.open_man, s.handler]), (ps - 0.1, ex - 0.25, [ch1['d'], ch1['o'], s.handler]), (ex - 0.3, go - 0.1, [ch2['d'], ch2['o'], s.last['from']])):
+        for a, z, who in ((g + 0.6 * b - 0.1, ps - 0.05, [d0, s.open_man, s.handler]), (ps - 0.1, ex - 0.25, [ch1['d'], ch1['o'], s.handler]), (ex - 0.3, go - 0.1, [ch2['d'], ch2['o'], s.last['from']])):
             calm.append({'clip': [round(a, 3), round(z, 3)], 'players': who, 'k': 0.55, 'in': 0.3, 'out': 0.3})
         fx.append({'fx': 'shotArc', 'args': {'from': s.shot['t0'], 'to': round(s.make, 3)}, 'clip': [go, T['extra'][1]], 'in': 0.05, 'out': 0.05})
         # light: full for the question, a little under full so that white words read on the pale floor; the hall goes down when time stops, the graphics carry the picture; full light comes with the shot
