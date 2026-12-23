@@ -168,18 +168,18 @@ const HEIGHT = /* glsl */ `
 const FIELDS: Record<Field, string> = {
   coil: `
     float n1 = (e2aN3(q * 72.0 * uSize) - 0.5) * e2aSee(72.0 * uSize), n2 = (e2aN3(q * 205.0 * uSize + 3.1) - 0.5) * e2aSee(205.0 * uSize), n3 = (e2aN3(q * 610.0 + 7.7) - 0.5) * e2aSee(610.0);
-    tip = 0.70 + 0.55 * n1 + 0.62 * n2 + 0.55 * n3; tone = 1.0 + 0.5 * n3;`,
+    tip = mix(0.70 + 0.55 * n1 + 0.62 * n2, 0.93 + 0.10 * n2, uK.w) + (0.55 - 0.42 * uK.w) * n3; tone = 1.0 + 0.5 * n3;`,
   curl: `
     vec3 w = q * 74.0 * uSize + 1.6 * vec3(e2aN3(q * 52.0), e2aN3(q * 52.0 + 11.3), e2aN3(q * 52.0 + 23.7));
     float v = e2aN3(w), r = 1.0 - abs(2.0 * v - 1.0), s1 = e2aSee(150.0 * uSize), s3 = e2aSee(520.0), n1 = (e2aN3(q * 40.0 + 1.7) - 0.5);      // r = 1 on the middle line of a lock, the strands run along it
     float hair = sin(v * 74.0 + 5.0 * e2aN3(q * 120.0)) * s3, n3 = (e2aN3(q * 560.0 + 7.7) - 0.5) * s3;
     tip = mix(0.70, 0.42 + 0.56 * smoothstep(0.22, 0.98, r), s1) + 0.42 * n1 + 0.10 * hair + 0.40 * n3; tone = 1.0 + 0.24 * hair + 0.5 * n3;`,
   wave: `
-    vec3 o = vRoot - vec3(0.0, uCrown - 0.098, 0.030);                                                       // combed from the forehead over the crown to the nape; the poles of the pattern lie over the ears, where the hair is short
-    float a = asin(clamp(o.x / 0.086, -0.96, 0.96)) * 0.084, z = atan(o.y + 0.02, o.z) * 0.100 - 0.9 * h * vLen;
-    a += 0.16 * z + 0.0021 * sin(z * 118.0 + 7.0 * e2aN2(vec2(a * 46.0, 3.0)));
-    float lock = (e2aN2(vec2(a * 125.0 * uSize, z * 21.0)) - 0.5) * e2aSee(125.0), sub = (e2aN2(vec2(a * 360.0 + 9.0, z * 36.0)) - 0.5) * e2aSee(360.0), hair = (e2aN2(vec2(a * 1100.0, z * 80.0)) - 0.5) * e2aSee(1100.0);
-    tip = 0.70 + 0.52 * lock + 0.46 * sub + 0.42 * hair; tone = 1.0 + 0.55 * hair + 0.35 * sub;`,
+    vec3 o = vRoot - vec3(0.0, uCrown - 0.098, 0.030); float side = smoothstep(0.046, 0.070, abs(o.x));      // on top combed from the forehead over the crown to the nape, on the sides back and down behind the ear
+    vec2 w = vec2(0.0);
+    if (side < 1.0) w += (1.0 - side) * e2aComb(asin(clamp(o.x / 0.086, -0.96, 0.96)) * 0.084, atan(o.y + 0.02, o.z) * 0.100 - 0.9 * h * vLen);
+    if (side > 0.0) w += side * e2aComb(0.82 * o.y - 0.57 * o.z, 0.82 * o.z + 0.57 * o.y - 0.9 * h * vLen);
+    tip = 0.70 + w.x; tone = 1.0 + w.y;`,
   stub: `
     float n3 = grain, n2 = (e2aN3(vRoot * 230.0 + 3.1) - 0.5) * e2aSee(230.0);
     tip = 0.70 + 0.80 * n3 + 0.36 * n2; tone = 1.0 + 0.95 * n3 + 0.45 * n2;`,
@@ -211,6 +211,11 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
         share = clamp(share * (1.0 + 0.55 * (e2aN3(p * 430.0) - 0.5) * e2aSee(430.0)), 0.0, 1.0);
         float g = clamp((e2aN3(p * 1150.0 + 5.3) - 0.5) * 1.75 + 0.5, 0.0, 1.0);
         return mix(share, smoothstep(g - 0.2, g + 0.2, share), 0.8 * e2aSee(1150.0)); }
+      // hair that lies: a = across the strands, z = along them (metres) -> relief, tone
+      vec2 e2aComb(float a, float z) {
+        a += 0.16 * z + 0.0021 * sin(z * 118.0 + 7.0 * e2aN2(vec2(a * 46.0, 3.0)));
+        float lock = (e2aN2(vec2(a * 125.0 * uSize, z * 21.0)) - 0.5) * e2aSee(125.0), sub = (e2aN2(vec2(a * 360.0 + 9.0, z * 36.0)) - 0.5) * e2aSee(360.0), hair = (e2aN2(vec2(a * 1100.0, z * 80.0)) - 0.5) * e2aSee(1100.0);
+        return vec2(0.52 * lock + 0.46 * sub + 0.42 * hair, 0.55 * hair + 0.35 * sub); }
     ` + HEIGHT + sh.fragmentShader;
     f = rep(f, '#include <map_fragment>', `
       e2aFw = max(length(dFdx(vRoot)), length(dFdy(vRoot)));
@@ -218,7 +223,7 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
       { vec3 q = vRoot + vNb * (h * vLen);
         vec3 M = texture2D(uMask, vUvH).rgb; float grain = (e2aN3(vRoot * 640.0) - 0.5) * e2aSee(640.0), edge = (e2aN3(vRoot * 260.0) - 0.5) * e2aSee(260.0), on;
         ${face ? `
-        float x = abs(vRoot.x), low = smoothstep(0.004, -0.004, vRoot.y - uMouth - 0.055), g = M.g;
+        float x = abs(vRoot.x), low = smoothstep(0.004, -0.004, vRoot.y - uMouth - 0.055), g = M.g * smoothstep(0.068, 0.092, vRoot.z + 0.012 * edge);      // the map ends in a straight line under the ear
         float oval = smoothstep(1.10, 0.90, length(vec2(x / 0.036, (vRoot.y - uMouth + 0.013) / 0.041)) + 0.10 * edge) * smoothstep(0.080, 0.105, vRoot.z);
         if (uShape > 2.5) g *= max(smoothstep(-0.003, 0.003, vRoot.y - uMouth - 0.20 * (0.018 - x)) * smoothstep(0.036, 0.029, x), 0.7 * smoothstep(0.014, 0.009, x)) * smoothstep(0.080, 0.105, vRoot.z);          // moustache and a tuft under the lip
         else if (uShape > 1.5) g *= max(smoothstep(0.004, -0.004, vRoot.y - (uMouth - 0.030 + 0.050 * smoothstep(0.120, 0.030, vRoot.z)) + 0.005 * edge), 0.9 * oval * smoothstep(0.004, -0.002, vRoot.y - uMouth));      // chin strap
@@ -287,12 +292,12 @@ export const growHair = (body: THREE.SkinnedMesh, o: HairOpts): THREE.SkinnedMes
       for (const q of out) d = Math.min(d, q.distanceToSquared(v.p));
       d = Math.sqrt(d);
       let L = (C.side + (C.top - C.side) * ss(crown - C.fade[1], crown - C.fade[0], v.p.y)) * (0.12 + 0.88 * ss(-0.002, C.rise, d));
-      if (C.box) L = Math.min(L, Math.max(0.0012, (crown + C.box[0] - v.p.y) / Math.max(0.05, v.n.y)), Math.max(0.0012, (C.box[1] - Math.hypot(v.p.x, v.p.z - 0.03)) / Math.max(0.05, Math.hypot(v.n.x, v.n.z))));
+      if (C.box) L = Math.min(L, Math.max(0.0012, (crown + C.box[0] - v.p.y) / Math.max(0.05, v.n.y)), Math.max(0.0012, (C.box[1] - Math.hypot(v.p.x, (v.p.z - 0.028) * 0.8)) / Math.max(0.05, Math.hypot(v.n.x, v.n.z))));
       if (o.headband) L = Math.min(L, 0.0015 + 0.10 * Math.max(0, v.p.clone().sub(bc).dot(bn) - 0.021));             // the band holds the hair down, above it the volume comes back
       return Math.max(0.0009, L);
     });
     U.uSize.value = C.size ?? 1;
-    U.uK.value.set(C.thin, crown - C.fade[1] - 0.012, crown - C.fade[0], 0);
+    U.uK.value.set(C.thin, crown - C.fade[1] - 0.012, crown - C.fade[0], C.box ? 1 : 0);      // w = cut to one height
     shells(V, T, len, material(C.field, false, o.ink, U), U, C.layers);
     hang(geometryOf(V, T, len, 0), material('stub', false, o.ink, U, true)).name = 'E2A_HairUnder';                              // the hair on the skin: soft hairline, fades and nape
     const cap = hang(geometryOf(V, T, len, 0.6), new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}));      // only for the shadow map
