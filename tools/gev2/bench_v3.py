@@ -15,7 +15,7 @@ PY = [sys.executable, '-W', 'ignore']
 DEFAULT = ['gev2-iso', 'gev2-spain-dunk', 'gev2-rotation']
 ROWS = ['drift_max_cm', 'plant_speed', 'palm_ball_p90', 'slides2', 'slides4', 'pops', 'bone_pops', 'frozen_s', 'feet_cross', 'shins_cross',
         'limit_frames', 'pen_frames', 'float_frames', 'hops', 'air_max_s', 'alerts', 'overlap_frames', 'ball_errors', 'ball_warnings', 'wrist_jerk',
-        'clone_share', 'in_step', 'contest_hand_min']
+        'clone_share', 'in_step', 'contest_hand_min', 'skims', 'whips']
 
 
 def judge(tool, f, *more):
@@ -35,6 +35,7 @@ def one(f, pid):
     h = h[0] if isinstance(h, list) else h
     play = PLAYS / f'{pid}.json'
     b = judge('ball/validate.py', f, *(['--play', str(play)] if play.exists() else []))
+    swing = [e['kind'] for e in next(iter(judge('motion/swing.py', f).values()))]
     air = h.get('air', [])
     return {'drift_max_cm': round(100 * s['drift_max'], 2), 'plant_speed': round(s['plant_speed'], 4), 'palm_ball_p90': round(s['palm_ball_p90'], 3),
             **{k: s[k] for k in ('slides2', 'slides4', 'pops', 'bone_pops', 'frozen_s', 'feet_cross', 'shins_cross', 'limit_frames', 'pen_frames', 'float_frames')},
@@ -42,7 +43,7 @@ def one(f, pid):
             'alerts': len(h.get('alerts', [])), 'overlap_frames': h.get('overlap_frames', 0), 'ball_errors': b['errors'], 'ball_warnings': b['warnings'],
             'wrist_jerk': round(s['wrist_jerk'], 1), 'clone_share': round(s['clone_share'], 3), 'in_step': round(s['in_step'], 3),
             'contest_hand_min': min([c['hand'] for c in h.get('contests', [])] or [None], key=lambda x: 9 if x is None else x),
-            'alert_text': h.get('alerts', [])}
+            'skims': swing.count('skim'), 'whips': swing.count('whip'), 'alert_text': h.get('alerts', [])}
 
 
 def folder(d, plays):
