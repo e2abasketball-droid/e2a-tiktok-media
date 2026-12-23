@@ -314,7 +314,7 @@ class Film:
         ring = self.ball_ring(q0, play_at(K, a[0] - 0.12), c)
         calm = [{'clip': [round(x - 0.35, 3), round(y + 0.35, 3)], 'players': who, 'k': 0.7, 'in': 0.5, 'out': 0.5} for (x, y), who in ((a, [s.handler, s.guard]), (h, [s.handler, s.helper, s.open_man]), (r, [s.late, s.shooter, s.open_man]))]
         ess = [{'ids': one, 't0': s.help['t0'] - 0.8, 't1': s.t1 + 0.1}, {'ids': two, 't0': s.t1 + 0.1, 't1': s.t_key}, {'ids': three, 't0': s.t_key, 't1': got}, {'ids': [s.shooter, s.late], 't0': got, 't1': s.release + 0.2}, {'ids': [s.shooter], 't0': s.release + 0.2, 't1': s.make}]
-        self.life = [(a[0] - 0.42, a[1] + 0.42), (h[0] - 0.3, h[1] + 0.12), (r[0] - 0.7, r[1] + 0.2)]
+        self.life = [(a[0] - 0.42, a[1] + 0.5), (h[0] - 0.3, h[1] + 0.12), (r[0] - 0.7, r[1] + 0.2)]
         return self.spec(d, K, cam, 'tactical', 'the same seconds again in one take, time stops three times: who is beaten, who helps and whom he leaves, how far the last man has to run; then the shot', ess, floor=[*ring, *floor], calm=calm, fx=self.trail((h[1] + 0.12, r[0] - 0.05), (self.life[2][1] + 0.05, d)))
 
     def words(self):
@@ -322,8 +322,10 @@ class Film:
         n = lambda i: f'#{NUM[i]}'
         m1, m2, m3 = s.off(s.t1)[0], s.gap(s.helper, s.open_man, s.t2), s.gap(s.late, s.shooter, s.t3)
         self.metres = {'advantage': round(m1, 2), 'help': round(m2, 2), 'rotation': round(m3, 2), 'release': round(s.gap(s.late, s.shooter, s.release), 2)}
+        # titles are capitals, a unit never is (1.0 M): the word is written out
+        length = '1 metre' if round(m1, 1) == 1 else f'{m1:.1f} metres'
         # the sentence is the big line (74 px), the word of the coach the small one (37 px): seen on the real frames, the other way round nobody reads who leaves whom
-        L = [('1', f'{n(s.guard)} beaten by {m1:.1f} m', 'Advantage'), ('2', f'{n(s.helper)} leaves {n(s.open_man)}', 'Help'), ('3', f'{n(s.late)} is late to {n(s.shooter)}', 'Rotation')]
+        L = [('1', f'{n(s.guard)} beaten by {length}', 'Advantage'), ('2', f'{n(s.helper)} leaves {n(s.open_man)}', 'Help'), ('3', f'{n(s.late)} is late to {n(s.shooter)}', 'Rotation')]
         out = [{'type': 'hook', 't0': -0.75, 't1': HOOK, 'args': {'kicker': 'Drive & kick', 'lines': ['Who is open?'], 'size': T.title(['Who is open?'], 0.845, 176), 'scrim': 0.7}},
                {'type': 'replay', 't0': round(b + 0.03, 3), 't1': round(b + self.life[0][0] - 0.03, 3), 'args': {'text': 'Replay'}}]
         out += [{'type': 'chapter', 't0': round(b + x, 3), 't1': round(b + y, 3), 'args': {'n': k, 'title': t, 'sub': u, 'scrim': 0.75}} for (x, y), (k, t, u) in zip(self.life, L)]

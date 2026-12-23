@@ -86,7 +86,7 @@ class Tactical21(unittest.TestCase):
         self.assertEqual([t for t, _ in say], ['Advantage', 'Help', 'Rotation'])
         n = lambda i: f'#{M.NUM[i]}'
         self.assertEqual(say[0][1].split()[0], n(s.guard))
-        self.assertAlmostEqual(float(re.search(r'([\d.]+) m', say[0][1])[1]), s.off(s.t1)[0], delta=0.06)
+        self.assertAlmostEqual(float(re.search(r'by ([\d.]+) metre', say[0][1])[1]), s.off(s.t1)[0], delta=0.06)
         self.assertGreater(s.off(s.t1)[1], 0, 'the beaten man is beside him, not behind the ball yet')
         self.assertEqual(re.findall(r'#\d+', say[1][1]), [n(s.helper), n(s.open_man)])
         self.assertGreater(s.gap(s.helper, s.open_man, s.t2), 5)
