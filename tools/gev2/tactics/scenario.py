@@ -9,6 +9,7 @@ which COVERAGE the defence plays. The defence itself is simulated (defense.py): 
 help commits") and the two are iterated until nothing changes any more. See docs/graphics-engine-v2/TACTICS_V2.md for the format.
 """
 import argparse
+import importlib.util
 import json
 import math
 import os
@@ -413,10 +414,21 @@ def build(spec, verbose=False):
 
 
 # ---------------------------------------------------------------- validation
+def _lab(name):
+    """A module of tools/lab/motion, loaded by path: tools/gev2/ball has its own `states`."""
+    d = os.path.join(HERE, '..', '..', 'lab', 'motion')
+    if d not in sys.path:
+        sys.path.append(d)
+    key = 'lab_motion_' + name
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, os.path.join(d, name + '.py'))
+        sys.modules[key] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[key])
+    return sys.modules[key]
+
+
 def validate(play, spec=None):
-    sys.path.insert(0, os.path.join(HERE, '..', '..', 'lab', 'motion'))
-    import lint_play as LP
-    import states as ST
+    LP, ST = _lab('lint_play'), _lab('states')
     lint = LP.lint_dict(play)
     K, C = ST.classify(play)
     stf = ST.check(play, K, C)
