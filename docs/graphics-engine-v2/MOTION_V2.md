@@ -332,6 +332,11 @@ Slides, foot drift, pelvis, joint limits, frozen frames, ball errors, contests a
 What is left is the fists of the screeners while they touch the other man (`gev2-spain` O5 2.1 to 2.9 s, O2 2.9 to 3.3 s; `gev2-hammer` O4 3.8 to 4.2 s): there is no room to bring them out.
 About 35 s per play.
 
+**Two corrections after the blind jury** (23 December, `test_gev2_closeup.py`)
+- *Toes in the air* (`contacts.py swing_toes`, last step of the contacts). The motion library keeps the bend of the push-off, up to 82 degrees, until the next step: in the close shot of the feet the sole bent up like rubber.
+  The bend goes as far as the floor allows; a foot that pushes off or lands on its ball keeps what it needs. Frames in the air with more than 20 degrees: `gev2-iso` 909 -> 82, `gev2-spain-dunk` 1,188 -> 80, `gev2-rotation` 1,413 -> 87.
+- *Two men who jump at one shot* (`plan.py second_later`): the one who is farther away leaves the floor 0.13 s later. Before, X3 and X5 were a mirror image of each other beside the dunk.
+
 ## 7. Known defects of M2
 - `gev2-under`: only hip and thigh touch (0.23 s), the trunks stay 8.5 cm apart. Back screen: the trunks touch 0.2 s, then hip and thigh. The upper arm of the hammer defender presses 1 to 5 cm into the screener.
 - One kind of dunk only: two hands, one-foot take-off, from in front of the ring. A `dunk` without `"hands": 2` is still solved as a layup. The finishing hand is the outside

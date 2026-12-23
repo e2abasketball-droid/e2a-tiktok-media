@@ -84,8 +84,8 @@ fading with speed, brake 6.5, turn 7, total 8.2 m/s2; slides 3.6, runs 4.6, spri
 | zone 2-3 | five slide with the ball (E2A Learn table + one extra spot for the ball in the gap); ball in the lane = the nearest one steps up; a cut behind his eyes is not seen |
 | last guarantee | bodies are solid: centres never closer than 0.50 m to another body |
 
-`coverage` keys: `scheme one_pass ball_screen on_ball off_screen help hug delay shade reaction stunt tag` (all explained in the header of
-`defense.py`).
+`coverage` keys: `scheme one_pass ball_screen on_ball off_screen help hug delay shade closeout reaction stunt tag` (all explained in the header of
+`defense.py`). `closeout` = metres from the shooter where a man who is LATE stops (default 1.1): in `gev2-rotation` X4 ends 1.6 m away, with a hand up, and the shooter has room to land.
 
 ## 4. Screens
 Kinds: `ball down back flare hammer stagger elevator handoff`. The spot is computed from the defender (0.92 m from him, 0.96 m when he cannot
@@ -139,7 +139,7 @@ in `rejected`. The five benchmark plays have none.
 | `gev2-hammer` 7.4 s | the baseline drive pulls the low man; his own man screens the last defender; skip to the corner | drive 1.11; beaten 2.00; X4 helps 2.20; screen set 3.10, contact 3.90; skip 3.66, catch 4.46; three 5.08 |
 | `gev2-zone23` 8.4 s | three attackers on one side pull wing, corner and gap defenders out; the middle is empty; the last man must guard two | wing 1.64; corner 2.84; gap 3.85; cut 3.51, feed 4.33, catch 4.91; dump-off 5.41; finish 6.38 |
 | `gev2-iso` 7.0 s | attack the top foot, crossover, past the hip; the low man decides the finish | crossover 2.29; beaten 3.06; X4 helps 3.26; decision 3.46; pull-up 4.38 |
-| `gev2-rotation` 8.0 s | the low man helps, the next one splits, X-out; one more pass arrives before the last closeout | drive 1.24; beaten 2.14; X4 helps 2.39; kick 3.44, catch 4.14; extra pass 4.54, catch 4.94; three 5.56 |
+| `gev2-rotation` 8.0 s | the low man helps, the next one splits, X-out; one more pass arrives before the last closeout | drive 1.24; beaten 2.14; X4 helps 2.39; kick 3.44, catch 4.14; extra pass 4.48, catch 4.88 (X4 is 3.3 m away); three 5.44 (1.9 m) |
 
 ### Quality (scripts: `scenario.py`, `scripts/test-play.mts`, `intel.py`)
 Generic play gate `test-play.mts`: 82/82 checks for the five plays together. All five compile in the V3.3 engine (`gev2-bake-v33.mts`, 60 fps).

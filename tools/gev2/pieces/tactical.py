@@ -256,7 +256,7 @@ class Piece:
     # ---- shots
     def spec(self, dur, time, camera, cam, court=None, **more):
         n = self.s.name
-        return {'anim': f'gev2/anim/{n}.anim.json', 'play': self.s.play, 'style': 'tacticalPro', 'fps': FPS, 'duration': round(dur, 4),
+        return {'anim': f'gev2/anim/{n}.anim.json', 'play': self.s.play, 'style': 'tacticalPro', 'fps': FPS, 'shotClock': 18, 'duration': round(dur, 4),
                 'time': [[round(a, 4), round(p, 4)] for a, p in time], 'camera': camera, 'cam': cam, 'overrides': {'arena': ROOM, 'court': {'wordSides': False, **(court or {})}}, **more}
 
     def poses(self):

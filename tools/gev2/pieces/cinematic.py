@@ -7,14 +7,14 @@
 
 Shots of gev2-iso. Beat = 0.4286 s; beat 0 = second 3.40 of the music: hits on beats 0, 8, 16, 24, 32, 36, the drop on 6, silence from 26 to 30, impact on 30.5.
  #  beats        what we see                      why                              camera, lens, light                                 text
- 1  0 - 8        two burning outlines, shining    who against whom; frame 0 is a   a hand above the floor, walks round the two and     -
+ 1  0 - 8        two burning outlines, shining    who against whom; frame 0 is a   a hand above the floor, walks round the two and     Your defender tells you where to go.
                  floor; the hall goes on (6)      picture already, then it opens   comes closer; gold edge attack, cold edge defence
  2  8 - 12       ball, then the defender's feet   where the answer is              push into the ball (depthPush), then a calm pan     Read his feet.
                                                                                    with a focus pull to both feet: the front one drops
  3  12 - 14      face of the attacker             he has seen it                   past the ear of the defender, point in the eyes      -
  4  14 - 16      face of the defender, eyes down  he watches the ball              past the dark shoulder of the attacker (`flag`)     -
- 5  16 - 24      change of direction, 0.30 x      the weight goes the wrong way,   low BEHIND the ball, on the line to the rim: chest   Show him the middle. / Go when he leans.
-                                                  the gap opens with the rim in it and feet of the defender open, leaves with the ball
+ 5  16 - 24      change of direction, 0.30 x      the weight goes the wrong way,   low BESIDE them, 80 degrees off the line to the rim:  Show him the middle. / Go when he leans.
+                                                  the gap opens                    both bodies free all the time, leaves with the ball
  6  24 - 26      the first step past the hip,     speed becomes advantage          low beside his path on the free side: lean, stride   -
                  0.47 x                                                            and the defender left behind the hip
  7  26 - 32      the helper comes out of the      the second defender decides;     low behind the shooter, 35 degrees beside the line   Now the help comes. / Rise before he arrives.

@@ -160,7 +160,7 @@ def build(pid):
     S = []
 
     def shot(beat, seconds, time, preset, params, why, vfx=(), **more):
-        S.append({'anim': p.anim, 'play': f'{R}/template/tactical/plays/{pid}.json', 'style': 'signatureV2', 'duration': round(seconds, 4), 'time': time, 'preset': preset,
+        S.append({'anim': p.anim, 'play': f'{R}/template/tactical/plays/{pid}.json', 'style': 'signatureV2', 'duration': round(seconds, 4), 'time': time, 'shotClock': 18, 'preset': preset,
                   'params': {**params, **row['cam'].get(beat, {})}, 'cam': {'beat': beat, 'why': why}, 'vfx': list(vfx), **more})
     def mark(e, clip, **more):
         word = {'label': {'clip': [0.93, clip[1]], **({'text': 'BALL SCREEN'} if e.get('kind') == 'ball' else {})}} if screen(e) else {}      # the name comes with the hit and stays long enough to be read

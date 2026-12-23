@@ -12,6 +12,7 @@
 - Un cambio de un número que nadie miró **no** es un experimento y no se cuenta.
 - *Ola 3*: las filas que nombran una rama `gev2/w3-...` salen de la guía de esa rama tal como estaba a las 05:46 UTC del 23 de diciembre, no de una prueba repetida aquí, salvo donde se dice.
 - *Ola 4* (06:26 a 07:40 UTC): filas de los informes finales de sus siete líneas; las imágenes están en `/tmp/gev2/out/w4<línea>/`. Las filas cuya prueba es "informe de la línea" son cosas que alguien probó, vio fallar y no guardó en imagen.
+- *Después del jurado* (09:07 a 09:22 UTC): MOV-48 a MOV-50, CAM-31, TRN-17, TRN-18, QC-16 y QC-17. Son las correcciones de las versiones V002.
 
 ## Cuántas pruebas hay, contadas sin adornos
 | Grupo | Objetivo del propietario | Filas aquí | Variantes distintas vistas en imagen | Aprobado para continuar | Prometedor | Necesita mejoras | Descartado | Bloqueado |
@@ -21,14 +22,14 @@
 | LGT · luces | 12 | 20 | 15 luces, 14 con números | 6 | 4 | 2 | 8 | 0 |
 | MAT · materiales | 10 | 18 | 10 maderas y 10 tratamientos de color, con números | 6 | 4 | 2 | 6 | 0 |
 | ENV · pistas y pabellones | 8 | 16 | 9 salas | 3 | 3 | 3 | 7 | 0 |
-| CAM · cámaras | 12 | 30 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 13 | 6 | 2 | 8 | 1 |
+| CAM · cámaras | 12 | 31 | 12 planos y 2 cámaras a mano (`bench/kit_camaras.jpg`) | 14 | 6 | 2 | 8 | 1 |
 | FX · efectos tácticos | 20 | 42 | 24 efectos en un momento real | 17 | 9 | 3 | 13 | 0 |
-| MOV · movimiento corporal | 15 | 47 | ver filas | 18 | 5 | 3 | 20 | 1 |
+| MOV · movimiento corporal | 15 | 50 | ver filas | @@MA@@ | @@MP@@ | 3 | 20 | 1 |
 | BAL · física del balón | 15 | 19 | ver filas | 14 | 0 | 1 | 3 | 1 |
-| TRN · transiciones | 12 | 16 | 14 transiciones | 6 | 8 | 1 | 1 | 0 |
-| QC · control y herramientas | - | 15 | ver filas | 15 | 0 | 0 | 0 | 0 |
+| TRN · transiciones | 12 | 18 | 14 transiciones | 8 | 8 | 1 | 1 | 0 |
+| QC · control y herramientas | - | 17 | ver filas | 17 | 0 | 0 | 0 | 0 |
 | CYC · Cycles y Unreal | - | 12 | ver filas | 4 | 3 | 1 | 2 | 2 |
-| **Total** | **124** | **284** | | **128** | **47** | **22** | **82** | **5** |
+| **Total** | **124** | **292** | | **@@TA@@** | **@@TP@@** | **22** | **82** | **5** |
 
 Los diez grupos del propietario tienen al menos tantas filas como pedía. Honestidad sobre lo que falta:
 - **Las 14 luces, los 11 estilos, las 10 maderas y los 10 tratamientos de color tienen números.** Luces y estilos se midieron dos veces: la segunda, con la ropa definitiva (`LOOK.md` §6 y §8). Las filas de abajo guardan los primeros números.
@@ -205,6 +206,7 @@ Todas vistas en la misma jugada (`gev2-under`; `alongPass` en `gev2-hammer`). El
 | CAM-28 | bloqueo Hammer desde la línea de fondo | 3,3 m en el momento del golpe | las dos caras visibles | - | desde el medio campo: espaldas y una cara negra | Aprobado para continuar | `w4show/proof_3_play.jpg` |
 | CAM-29 | el marcador de 24 entra entero o no entra | plano táctico de Signature: lente más larga de 1 en 1 % hasta sacarlo del cuadro (`clock_whole`) | el borde ya no corta un número brillante; jugadores más grandes | marcador cortado: de 60 fotogramas a 0; base de 25 a 28 % de la altura, bloqueador de 29 a 32 % | subir la cámara enseñaba el marcador, pero alejaba la acción | Aprobado para continuar | `test_the_edge_never_cuts_the_shot_clock` |
 | CAM-30 | lo mismo cuando solo se corta un rato | plano largo de Tactical Pro: la cámara mira hacia arriba lo que falta, con medio segundo de entrada y de salida (`clock_lift`) | el marcador se ve entero, el movimiento no se nota | 0,16 m como máximo, entre 2,2 y 5,3 s; cortado: de 45 fotogramas a 0 | con la lente se cambiaba el tamaño de todos por un detalle | Aprobado para continuar | `65596c4` |
+| CAM-31 | que se vea al defensor mientras el atacante le cruza por delante (lo señalaron los tres jurados) | `read(off=…)` en `cinematic.py`: de -70 a +110 grados al lado de la línea al aro | desde detrás, la espalda del atacante lo tapa; de lado se ven los dos cuerpos y cómo se inclina | parte del defensor a la vista, media y mínimo: 0 grados 0,74 y 0,28; 40 grados 0,71 y 0,31; 80 grados **0,99 y 0,89** | el aro sale del plano | Aprobado para continuar | `a341fda` |
 
 ## FX · Efectos tácticos
 Cada uno en un momento real de una jugada y con la intensidad normal. Todos en `vfx/proof/1_effects_24.jpg`; en el móvil, `vfx/proof/4_phone_360px.jpg`.
@@ -306,6 +308,9 @@ Pruebas de FX-25 a FX-31: `VFX.md` §10.
 | MOV-45 | sacar del todo los brazos cruzados del que bloquea | giro libre | un brazo recto a lo largo del defensor: parece bloqueo ilegal | - | límite de 8 grados; con 13 no se gana nada | Descartado | informe de la línea details |
 | MOV-46 | empujar más lejos la mano atrapada en una espalda | hasta 30 cm, en la dirección "lejos de su columna" | arreglada en una jugada, igual de mal en la otra | mano 14 cm dentro del tronco en `gev2-spain-dunk`, 2,55 s | la mano cruza de un lado a otro de la columna: los dos empujones se anulan | Descartado | sin imagen; lo encontró el control del vídeo final de Signature |
 | MOV-47 | buscar la salida más corta para esa mano | `contacts.py`: 26 direcciones y 6 longitudes durante todo el contacto; gana la que tiene sitio con menos recorrido | la mano pasa por delante o por encima, no por dentro | fallos del control 1 -> 0 en `gev2-spain` y `gev2-spain-dunk`; en otras cuatro jugadas no cambia ni un fotograma | solo mueve brazos sin balón; prueba automática `test_a_man_who_walks_right_through_a_hand_does_not_keep_it_inside` | Aprobado para continuar | fotogramas 77 a 150 de Signature V2 |
+| MOV-48 | que la zapatilla no se doble como goma en el aire (jurado, primer plano de los pies) | `contacts.py swing_toes`: la curva que deja el empuje se quita hasta donde permite el suelo | la suela queda recta; al empujar y al caer sigue doblada | fotogramas en el aire con más de 20 grados: `gev2-iso` 909 -> 82, `gev2-spain-dunk` 1.188 -> 80, `gev2-rotation` 1.413 -> 87; ninguna punta baja del suelo | el primer intento (margen de altura y mínimo de los fotogramas vecinos) solo llegaba a 570 y 713 | Aprobado para continuar | `a341fda` |
+| MOV-49 | que dos defensores no salten como uno solo (jurado, mate) | `plan.py second_later`: el que está más lejos despega 0,13 s después | dejan de ser el espejo uno del otro | prueba automática `test_two_men_do_not_jump_like_one` | siguen siendo dos punteos parecidos | @@MOV49@@ | `a341fda` |
+| MOV-50 | que el defensor que llega tarde llegue tarde (jurado, el error más grave) | `coverage.closeout`: metros a los que se queda; 1,7 para X4 en `gev2-rotation`, y pase y tiro 0,06 s antes | el tirador tiene sitio para caer y el texto "The second one is late." es verdad | distancia al tirador: al recibir 3,0 -> 3,3 m; al soltar 1,3 -> 1,9; después 0,9 -> 1,6 | darle más tiempo de reacción (0,25 s) cambiaba la ayuda y acababa otra vez a 0,9 m | Aprobado para continuar | `a341fda` |
 
 ## BAL · Física del balón
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |
@@ -351,6 +356,8 @@ Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s 
 | TRN-14 | `speedRamp` | tiempo muerto | acelera, salta, aterriza | - | Prometedor |
 | TRN-15 | primeras versiones de `whip`, `ballMatch` y `depthPush` | - | costuras y dobles imágenes | se calcula 10 a 28 veces dentro de cada fotograma | Descartado (resuelto), `8d7d9b4` |
 | TRN-16 | el logotipo viene impreso en el azul que sube (`logoAt`) | ningún fotograma vacío antes del logotipo (ola 4) | continuo; de 0,5 s de azul vacío a menos de 0,2 s | prueba: `d4833e6` | Aprobado para continuar |
+| TRN-17 | el reloj no vuelve atrás en un corte | el plano de la lectura empieza donde acaba el del bloqueo (`signature.py`); solo repiten el mate y la repetición | el pasador ya no salta dos veces; de 0,28 s repetidos a 0 | prueba automática `test_the_clock_never_runs_back_at_a_cut` | Aprobado para continuar |
+| TRN-18 | la primera frase del Cinematic, sobre las cabezas | altura 0,782 (sobre las zapatillas) contra 0,215 (sobre lo oscuro) | abajo se mezcla con las piernas; arriba se lee desde el primer medio segundo | `a341fda` | Aprobado para continuar |
 
 ## QC · Control de calidad y herramientas
 | Id | Hipótesis | Configuración | Resultado | Problema o lección | Decisión | Prueba |
@@ -370,6 +377,8 @@ Tres momentos de cada una en `edit2/sheet_transitions.jpg`. Coste medido: 2,7 s 
 | QC-13 | al corregir un montaje no hace falta dibujarlo todo otra vez | el exportador compara montajes y repite solo los fotogramas afectados; `--step 14` da una hoja, `--step 2` medio borrador | cada pasada aprovecha las imágenes de la anterior | con otro empaquetado se niega a mezclar imágenes viejas y nuevas | Aprobado para continuar | ola 3, `gev2/w3-show`, `EDIT.md` |
 | QC-14 | medir el hueco de cada bloqueo | el juez de baloncesto da la distancia entre troncos y cuánto tiempo se tocan | - | prueba positiva y negativa en `test_gev2_screens.py` | - | Aprobado para continuar | `9e02db6` |
 | QC-15 | avisar cuando una comparación usa imágenes viejas | `compare.py` compara la jugada guardada con la actual (`stale`) | - | detectó 110 imágenes del motor antiguo de la jugada anterior | - | Aprobado para continuar | `a3c3bbf` |
+| QC-16 | jurado a ciegas | `jury.py`: tres agentes de IA, cuatro vídeos sin nombre y 42 parejas de imágenes | encontró siete errores que ningún control automático ve: contradicciones entre texto e imagen, espejos, saltos repetidos | notas 6,65 / 6,07 / 6,23 frente a 4,88; en las 42 parejas ganó lo nuevo | miran fotogramas, no movimiento; unos 794.000 tokens | Aprobado para continuar | `0971d51` |
+| QC-17 | saber qué fotogramas hay que repetir cuando se recalcula una jugada | `redraw.py` mira los dos cuerpos con la cámara de cada fotograma | - | 0,4 s por película; 258 de 510 en Cinematic y 257 de 540 en Signature | el exportador solo ve cambios en el montaje | Aprobado para continuar | `a341fda` |
 
 ## CYC · Cycles (render de fotografía) y Unreal
 | Id | Hipótesis | Configuración | Se ve | Se midió / coste | Problema o lección | Decisión | Prueba |

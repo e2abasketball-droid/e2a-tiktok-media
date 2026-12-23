@@ -118,7 +118,7 @@ class Pieces(unittest.TestCase):
 
     def test_words_can_be_read(self):
         for p, (E, _) in self.P.items():
-            cues = next(x for x in E['layers'] if x['type'] == 'subtitles')['args']['cues']
+            cues = sorted((q for x in E['layers'] if x['type'] == 'subtitles' for q in x['args']['cues']), key=lambda q: q['t0'])
             for q in cues:
                 self.assertGreater(q['t1'] - q['t0'], max(0.85, 0.24 * len(q['text'].split())), q)
             for a, b in zip(cues, cues[1:]):
@@ -126,8 +126,14 @@ class Pieces(unittest.TestCase):
 
     def test_no_shoe_of_a_leading_player_under_the_words(self):
         for p, (E, shots) in self.P.items():
-            S, sub = self.S[p], next(x for x in E['layers'] if x['type'] == 'subtitles')['args']
+            S, (sub, *high) = self.S[p], sorted((x['args'] for x in E['layers'] if x['type'] == 'subtitles'), key=lambda x: -x['y'])
             self.assertEqual(sub['y'], c.TEXT)                                                         # one height during the whole film
+            for x in high:                                                                             # but for the opening of the duel: whole bodies down to the shoes, the words stand over the heads
+                self.assertTrue(x['y'] < 0.26 and max(q['t1'] for q in x['cues']) <= shots[0].b * c.BEAT, (p, x))
+                for q in x['cues']:
+                    for i in range(round(q['t0'] * 30), round(q['t1'] * 30)):
+                        k, t = shots[0].keys[i], c.time_at(shots[0].K, i / 30)
+                        self.assertGreater(screen(k, [S.at(w, 'head', t) + [0, 0, 0.3] for w in shots[0].who])[1].min(), x['y'] + 0.02, (p, i))
             for s in (s for s in shots if s.who and s.name != 'ball and feet'):
                 hit = 0
                 for i in range(s.n):
