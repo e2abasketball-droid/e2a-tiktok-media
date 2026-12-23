@@ -7,7 +7,7 @@
 - *Coste*: solo si un archivo lo dice.
 - *Decisión*: **Aprobado para continuar**, **Prometedor**, **Necesita mejoras**, **Descartado** o **Bloqueado**.
   "Aprobado para continuar" quiere decir que el equipo sigue por ahí. **No es la aprobación del propietario** ni permiso para publicar.
-- *Prueba*: una letra y siete cifras (`5aa7f79`) es un cambio guardado en el repositorio (`git show 5aa7f79`). Una ruta es una imagen dentro de `/tmp/gev2/out/`; hay una copia
+- *Prueba*: siete letras y cifras (`5aa7f79`) son un cambio guardado en el repositorio (`git show 5aa7f79`). Una ruta es una imagen dentro de `/tmp/gev2/out/`; hay una copia
   reducida de todas en `/tmp/gev2/out/bench/proof/`. Esa carpeta desaparece con la máquina: ver `NEXT_ACTIONS.md`.
 - Un cambio de un número que nadie miró **no** es un experimento y no se cuenta.
 <!-- OLA3: la dirección añade al final los experimentos de sig, cine, tac, show, bodies, fix y compare -->
@@ -141,7 +141,7 @@ Mismo fotograma de `gev2-spain` con el estilo `signatureV2`; solo cambia la luz.
 | ENV-10 | marco dorado grueso en el túnel | muy brillante | el ojo va al túnel y no al balón | - | fino y oscuro | Descartado (resuelto) | `LOOK.md` §9 |
 | ENV-11 | muchos móviles encendidos en la grada | puntos de luz | parecen ruido | - | pocos y tenues | Descartado (resuelto) | `LOOK.md` §9 |
 | ENV-12 | costuras de balón gigantes alrededor del logo central | radio 7 m y 5,2 m | se confunden con líneas de la jugada; a 5,2 m, una mancha | - | solo como opción para planos cenitales | Descartado | `LOOK.md` §9 |
-| ENV-13 | público de cuerpos sencillos | muñecos iguales sentados | de lejos vale; en primer plano son muñecos repetidos | - | se mejora en la ola 3 | Necesita mejoras | `look/crowd.jpg` |
+| ENV-13 | público de cuerpos sencillos | muñecos iguales sentados | de lejos vale; en primer plano son muñecos repetidos | - | se mejora en la ola 3 | Necesita mejoras | `w3/s_spain.jpg`, `look/crowd.jpg` |
 
 ## CAM · Cámaras
 Todas vistas en la misma jugada (`gev2-under`; `alongPass` en `gev2-hammer`). El programa elige ángulo, distancia y lente; la persona elige el plano.

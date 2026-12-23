@@ -3,8 +3,10 @@
 
   python3 tools/gev2/kit.py list                                     what the kit has and what it is for
   python3 tools/gev2/kit.py expand recipe.json edit.json             recipe -> complete edit (Gev2Edit) for the linter, the sheets and the exporter
+                                                                     (--shot 1: only that shot as a Gev2Spec, for gev2-clip.mjs and for Cycles)
   python3 tools/gev2/kit.py sheet luces out.jpg --serve <bundle>     one quick real picture of every entry: looks | luces | camaras | equipaciones
                                                                      (--style tacticalPro, --play gev2-iso, --t 2.4: other look, play or second)
+  python3 tools/gev2/kit.py colours '#0E5A4A' '#F3EFE4'              can two jerseys be told apart without colour (sun, colour-blind viewer)?
 A shot of a recipe is a shot of an edit (EDIT.md) in which these keys are short:
   "play": "gev2-spain"      play, tactical events and baked bodies of template/tactical/plays and $GEV2_ANIM
   "look" "light" "kits"     a name of looks.json, luces.json, equipaciones.json
@@ -86,6 +88,20 @@ def expand(recipe):
     return E
 
 
+def lightness(h):
+    """L* of a colour, 0 black to 100 white"""
+    c = [int(h.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    y = sum(w * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for w, v in zip((.2126, .7152, .0722), c))
+    return 116 * y ** (1 / 3) - 16 if y > .008856 else 903.3 * y
+
+
+def colours(a, b):
+    """difference in lightness; 25 and more is clearly apart (ATHLETES_V2.md, Kits)"""
+    d = abs(lightness(a) - lightness(b))
+    print(f'{a} L {lightness(a):.0f}, {b} L {lightness(b):.0f}: difference {d:.0f}  {"OK" if d >= 25 else "TOO CLOSE: change one jersey (25 or more)"}')
+    return d
+
+
 def sheet(name, out, a):
     """every entry once, as a shot of 0.2 s of one edit: DEVELOPMENT tier at half size, one start of the browser"""
     from PIL import Image, ImageDraw, ImageFont
@@ -130,7 +146,7 @@ def sheet(name, out, a):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('cmd', choices=['list', 'expand', 'sheet'])
+    p.add_argument('cmd', choices=['list', 'expand', 'sheet', 'colours'])
     p.add_argument('src', nargs='?')
     p.add_argument('out', nargs='?')
     p.add_argument('--serve', default='/tmp/gev2/bundle/v2')
@@ -138,6 +154,7 @@ def main():
     p.add_argument('--play', default='gev2-under')
     p.add_argument('--t', type=float, default=2.45)
     p.add_argument('--cols', type=int, default=7)
+    p.add_argument('--shot', type=int, help='expand: only this shot (1 = first) as a spec')
     a = p.parse_args()
     if a.cmd == 'list':
         for n in ('looks', 'luces', 'camaras', 'equipaciones', 'exportar'):
@@ -146,9 +163,15 @@ def main():
                 print(f'  {k:16s} {e["para"]}')
     elif a.cmd == 'expand':
         E = expand(json.loads(Path(a.src).read_text()))
+        n, sec = len(E['shots']), sum(s['duration'] for s in E['shots'])
+        if a.shot:
+            s = E['shots'][a.shot - 1]
+            E, n, sec = {'id': Path(a.out).stem, 'fps': E.get('fps', 30), 'tier': E.get('tier', 'PRODUCTION'), **s}, 1, s['duration']
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(E))
-        print(f'{a.out}: {len(E["shots"])} shots, {sum(s["duration"] for s in E["shots"]):.1f} s, {os.path.getsize(a.out) // 1024} KB')
+        print(f'{a.out}: {n} shots, {sec:.1f} s, {os.path.getsize(a.out) // 1024} KB')
+    elif a.cmd == 'colours':
+        sys.exit(colours(a.src, a.out) < 25)
     else:
         sheet(a.src, a.out, a)
 
