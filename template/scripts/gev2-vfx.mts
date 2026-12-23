@@ -30,6 +30,8 @@ const fit = (P: number[][], yaw: number, pitch = 57, lo = 10.5, hi = 24, m = 1) 
 };
 /** seconds the graphic is old when the frame is taken */
 const AGE: Record<string, number> = {screenImpact: 0.34, decisionTree: 2.75, breakdownChain: 2.5, playerRing: 1.1, ballTrail: 1, shotArc: 1};
+/** metres around the points that have to be in the picture (default 1): words that stand beside them, the far man of a pass */
+const WIDE: Record<string, number> = {breakdownChain: 2.2, passWindow: 1.6, decisionTree: 1.6};
 /** play where the event behind an effect is clearest */
 const HOME: Record<string, string> = {weakSide: 'gev2-hammer', emptyCorner: 'gev2-hammer', closeoutDistance: 'gev2-hammer', superiority: 'gev2-zone23', breakdownChain: 'gev2-hammer', rotationChain: 'gev2-rotation', openShooter: 'gev2-rotation', passWindow: 'gev2-hammer', route: 'gev2-hammer', shotArc: 'gev2-hammer'};
 
@@ -65,7 +67,7 @@ const atlas = (p: string, names?: string[], style = styles[0]) => {
     // same angle, height and lens for all; the camera only goes where the idea is, as near as it fits
     const lit = (E.light?.(q.e, o) ?? []).flatMap((v) => (v.length > 3 ? [v.slice(0, 2), v.slice(2, 4)] : [v.slice(0, 2)])), P: number[][] = [...(q.n === 'shotArc' ? [at(shot.player, q.t), [0, 1.6]] : q.n === 'ballTrail' ? [at(first.from, q.t), at(first.to, q.t)] : E.cast(q.e).filter(Boolean).map((k) => at(k, q.t))), ...lit, ...(g.labels ?? []).filter((l) => Array.isArray(l.on)).map((l) => l.on as number[])];
     const yaw = Number(opt('yaw', '14')), pitch = Number(opt('pitch', '56'));
-    camera.push({at: i * 4, ease: 'hold', rig: {type: 'orbit', ...fit(P.length ? P : [at('O1', q.t)], yaw, pitch, Number(opt('dist', '10.5')), q.n === 'spacingGrid' ? 28 : 23), pitch, yaw, fov: 42}});
+    camera.push({at: i * 4, ease: 'hold', rig: {type: 'orbit', ...fit(P.length ? P : [at('O1', q.t)], yaw, pitch, Number(opt('dist', '10.5')), q.n === 'spacingGrid' ? 28 : 23, WIDE[q.n]), pitch, yaw, fov: 42}});
     return join(g, {calm});
   });
   const items: Items = join(...S), names2 = L.map((q) => q.n);

@@ -31,13 +31,17 @@ const POOLS = /* glsl */ `
     for (int i = 0; i < ${N}; i++) if (uCalmR[i].y > 0.001) { vec2 a = uCalmP[i].xy, d = uCalmP[i].zw - a, q = p - a; float l = length(q - d * clamp(dot(q, d) / max(dot(d, d), 1e-6), 0.0, 1.0)); s = max(s, uCalmR[i].y * (1.0 - smoothstep(uCalmR[i].x * 0.4, uCalmR[i].x * 1.45, l))); }
     return s; }
 `;
+/** halos are strokes on an 8-bit canvas: they come in steps that show as contour lines on the dark key. Where the neighbours differ little take their mean; edges of lines stay sharp */
+const SMOOTH = /* glsl */ `{ proj = texture2D(uProj, qp); vec4 e2aB = proj; vec2 e2aT = 2.6 / vec2(textureSize(uProj, 0));
+    for (int i = 0; i < 8; i++) { float w = 0.7853982 * float(i); e2aB += texture2D(uProj, qp + vec2(cos(w), sin(w)) * e2aT); }
+    e2aB /= 9.0; proj = mix(e2aB, proj, smoothstep(0.04, 0.12, abs(e2aB.a - proj.a))); }`;
 LATE.push((m: THREE.Material, key: string, sh: Shader) => {
   sh.uniforms.uCalm = m.userData.calm ?? CALM.world;
   sh.uniforms.uCalmK = CALM.look;
   if (key === 'court') {
     // before the projection layer is added: the graphics keep their light
     Object.assign(sh.uniforms, {uCalmP: CALM.p, uCalmR: CALM.r, uLightSoft: CALM.soft});
-    sh.fragmentShader = `uniform float uLightSoft;\n${GLSL}${POOLS}` + rep(sh.fragmentShader, 'outgoingLight += proj.rgb', '{ float e2aS = e2aPools(P); outgoingLight = e2aCalm(outgoingLight, uCalm * (1.0 - e2aS)) * (1.0 + 0.22 * uCalm * e2aS); }\n  outgoingLight += proj.rgb / max(0.02, pow(max(proj.a, 1e-4), uLightSoft))');
+    sh.fragmentShader = `uniform float uLightSoft;\n${GLSL}${POOLS}` + rep(rep(sh.fragmentShader, 'proj = texture2D(uProj, qp);', SMOOTH), 'outgoingLight += proj.rgb', '{ float e2aS = e2aPools(P); outgoingLight = e2aCalm(outgoingLight, uCalm * (1.0 - e2aS)) * (1.0 + 0.22 * uCalm * e2aS); }\n  outgoingLight += proj.rgb / max(0.02, pow(max(proj.a, 1e-4), uLightSoft))');
   } else if (sh.fragmentShader.includes('#include <opaque_fragment>')) sh.fragmentShader = GLSL + rep(sh.fragmentShader, '#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor.rgb = e2aCalm(gl_FragColor.rgb, uCalm);');
 });
 const each = (o: THREE.Object3D, f: (m: THREE.Material) => void) => o.traverse((q) => { const m = (q as THREE.Mesh).material; if (m) (Array.isArray(m) ? m : [m]).forEach(f); });
