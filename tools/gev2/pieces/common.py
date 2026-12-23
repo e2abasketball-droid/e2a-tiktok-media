@@ -62,17 +62,33 @@ class Play:
         return next((f for f in reversed(self.flights) if f['type'] != 'pass'), None)
 
     @functools.cached_property
+    def path(self):
+        """(frames per second, height of the ball per frame) of the baked animation; None without an animation file"""
+        f = pathlib.Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')) / f'{self.id}.anim.json'
+        if not f.exists():
+            return None
+        d = json.loads(f.read_text())
+        return d['fps'], array.array('f', base64.b64decode(d['ball']['pos']))[2::3]
+
+    @functools.cached_property
     def made(self):
         """play second at which the last shot really falls through the ring in the baked animation (the ball work times a flight by its physics, up to 0.15 s off the mark of the
         play file); without an animation file: the mark"""
         m = self.marks.get('finish.make', self.marks.get('shot.make', self.finish['t1']))
-        f = pathlib.Path(os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')) / f'{self.id}.anim.json'
-        if not f.exists():
+        if not self.path:
             return m
-        d = json.loads(f.read_text())
-        q = array.array('f', base64.b64decode(d['ball']['pos']))[2::3]
-        down = [i + (q[i] - 3.05) / (q[i] - q[i + 1]) for i in range(int((m - 0.3) * d['fps']), min(len(q) - 1, int((m + 0.4) * d['fps']))) if q[i] >= 3.05 > q[i + 1]]
-        return round(down[0] / d['fps'], 3) if down else m
+        fps, q = self.path
+        down = [i + (q[i] - 3.05) / (q[i] - q[i + 1]) for i in range(int((m - 0.3) * fps), min(len(q) - 1, int((m + 0.4) * fps))) if q[i] >= 3.05 > q[i + 1]]
+        return round(down[0] / fps, 3) if down else m
+
+    def arc(self, f):
+        """`peak` for the pass arc of vfx, so that a flat pass is not drawn like a lob: the curve tops out where the ball really does. A pass the play itself calls overhead keeps the
+        high arc of the effect ({}), as does a pass without an animation file"""
+        if not f or f.get('style') == 'overhead' or not self.path:
+            return {}
+        fps, q = self.path
+        top = max(q[int(f['t0'] * fps):int(f['t1'] * fps) + 1])
+        return {'peak': round(max(0.2, 2 * (top - 1.65)), 2)}      # the curve of passArc (hands at 1.5 and 1.7 m) tops out at 1.65 m + peak / 2
 
     @property
     def last_pass(self):
