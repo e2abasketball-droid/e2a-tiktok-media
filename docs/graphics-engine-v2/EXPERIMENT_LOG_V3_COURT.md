@@ -23,13 +23,16 @@ Reel used: `e2a-zone-offense-remaster` (frames 352, 430 = tactical view; 530, 69
 | C16 | Cap as a hard ceiling (steps C4 to C15) seen from above in the hook | A flat grey tile on the blue paint | no |
 | C17 | Soft knee towards the cap, blur 0.06 to 0.08 | No tile, but the lights are gone | no |
 | C18 | Soft knee, blur 0.045, strength 48 close and 36 wide | Lights with a core and a soft edge, on wood and on paint | yes |
+| C19 | Stand of a professional basket (`ball/stand.ts`): tapered arm with lettering, two lower arms, gas spring, plates, bolts, aluminium frame, piping on the pads; navy #16305F | The black beam across the finishes is gone, but under the warm lamps this navy turns grey-black and the rails behind the glass cross the small square | changed |
+| C20 | Same, arm #1C4A9C, cooler aluminium, no rail behind the small square | Reads as painted steel of the house from all four cameras; the chrome rod ends in one white pixel spot | changed |
+| C21 | Same, rod goes into the arm, rougher chrome | No spot; same picture at 690, 868, 925, 960 and in the wide view; no measurable cost | yes |
 
 **Values** (options of `CourtCfg`, off by default: a style that does not name them draws exactly as before)
 
 - wide: `wood courtMaple, panels {tone .05, seam .3}, varnish {cap .42, fade 1.1, mirror 1, paint .8}, banks {k 36, blur .045, cap .42, hx .4, hy 1.1, field [16, 34]}`
 - close: `panels {tone .05, seam .3}, varnish {cap .6, fade 1.6, mirror 1.2, paint .9}, banks {k 48, blur .045, cap .55, hx .4, hy 1.1, field [16, 34]}`
 
-They are in `tools/gev2/pieces/looks.json`; `tools/gev2/pieces/upgrade.py edit.json new.json --look v3` puts them on any finished edit.
+Both also take `arena {hoop: 'pro'}` (C21). They are in `tools/gev2/pieces/looks.json`; `tools/gev2/pieces/upgrade.py edit.json new.json --look v3` puts them on any finished edit.
 
 Players hide the banks behind them (`uBody`, dark streaks from the feet towards the eye). The banks follow the house light (`power()`).
 Open: the reflected banks are a regular grid, not the lamps of the truss that the camera can see in the roof.

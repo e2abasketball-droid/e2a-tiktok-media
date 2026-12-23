@@ -23,7 +23,9 @@ export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg
   /** the first rows also in the mirror of the boards (always so in arenas without `quiet`) */
   mirrorCrowd?: boolean;
   /** false = a set without a basket (portraits) */
-  basket?: boolean};
+  basket?: boolean;
+  /** V3: `pro` = the stand of a professional portable basket: lettering, plates, bolts, gas spring, lamps in the glass (ball/stand.ts) */
+  hoop?: 'pro'};
 export const ARENAS = {
   proArena: {kind: 'bowl', bg: '#070C1A', crowd: 0.86, seat: '#14264D', step: '#1A2238', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.6, boards: true, truss: true, house: true},
   darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05, roof: 0.35, roofColor: '#BFD2FF', house: true},
@@ -411,7 +413,7 @@ export class Arena {
   // -------------------------------------------------------------- basket
   /** stanchion, board, ring, net and shot clock: ball/basket.ts */
   private basket(c: ArenaCfg) {
-    this.hoop = new Basket(this.group, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value});
+    this.hoop = new Basket(this.group, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value, pro: c.hoop === 'pro'});
   }
   /** net and iron at play time t, driven by the ball and its events (src/gev2/ball/net.ts) */
   setNet(t: number, ball: [number, number, number] | null, events: BallEvent[]) { this.hoop.setNet(t, ball, events); }
