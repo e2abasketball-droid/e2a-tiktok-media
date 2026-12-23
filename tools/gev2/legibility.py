@@ -18,7 +18,7 @@ What the numbers are (Lab = CIELAB of the display values, distance dE = euclidea
   clip       share of pixels at 254+ (blown) or under 4 (crushed) in all channels, %
   L          mean lightness of the picture, 0..100
 The limits in LIMITS are our own working values for a phone held at 30 cm (judgement, not a norm)."""
-import argparse, json, os, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
@@ -220,12 +220,14 @@ def axis(a):
     if not a.sheet_only:
         jobs = [{'frame': 0, 'out': f'{a.out}/mask_{c}.png', 'props': {'spec': spec(a, names[0], c, True)}} for c in cams]
         jobs += [{'frame': 0, 'out': f'{a.out}/{a.axis}_{n}_{c}.jpg', 'props': {'spec': spec(a, n, c)}} for n in names for c in cams]
-        for i in range(0, len(jobs), 10):     # one hold of the render lock stays around 90 s
+        step = 10 if len(jobs) > 12 else 12     # one hold of the render lock stays around 90 s
+        for i in range(0, len(jobs), step):
             jf = f'{a.out}/{a.axis}.{os.getpid()}.jobs.json'
-            json.dump({'serveUrl': a.serve, 'comp': 'Gev2Still', 'jobs': jobs[i:i + 10]}, open(jf, 'w'))
+            json.dump({'serveUrl': a.serve, 'comp': 'Gev2Still', 'jobs': jobs[i:i + step]}, open(jf, 'w'))
             subprocess.run([f'{ROOT}/tools/gev2/lock.sh', 'node', 'scripts/gev2-stills.mjs', jf], cwd=f'{ROOT}/template', check=True)
             os.remove(jf)
-    table = {}; sec = times(a, names, cams[0]) if a.time else {}
+    table = {}; kept = f'{a.out}/times_{a.axis}.json'
+    sec = times(a, names, cams[0]) if a.time else json.load(open(kept)) if os.path.exists(kept) else {}
     for c in cams:
         mask = np.asarray(Image.open(f'{a.out}/mask_{c}.png').convert('RGB')); rows = []
         for n in names:
@@ -237,17 +239,31 @@ def axis(a):
     print(md)
 
 
+def frame_times(log, count):
+    """render log of a clip with `count` shots -> best finished frame per shot in ms; frame 0 (it may be printed twice) builds shaders and does not count"""
+    shots, prev = [], None
+    for l in log.splitlines():
+        m = re.search(r'gev2 frame (\d+): (\d+) ms', l)
+        if not m: continue
+        f, ms = int(m[1]), int(m[2])
+        if f == 0 and prev != 0: shots.append([])
+        if f and shots: shots[-1].append(ms)
+        prev = f
+    return [min(s) for s in shots] if len(shots) == count and all(shots) else None
+
+
 def times(a, names, cam):
-    """milliseconds of one finished frame per preset, from the render log of a clip with three frames each: {name: s}. The machine is shared: compare
-    presets of one run with each other, not runs"""
+    """seconds of one finished frame per preset (three frames each), kept in times_<axis>.json. The machine is shared: compare presets of one run
+    with each other, not runs"""
     res = {}
-    for i in range(0, len(names), 5):
-        part = names[i:i + 5]; shots = [{**spec(a, n, cam), 'fps': 30, 'duration': 0.1, 'profile': True} for n in part]
+    for i in range(0, len(names), 7):
+        part = names[i:i + 7]; shots = [{**spec(a, n, cam), 'fps': 30, 'duration': 0.1, 'profile': True} for n in part]
         jf = f'{a.out}/{a.axis}.{os.getpid()}.time.json'; json.dump({'fps': 30, 'shots': shots}, open(jf, 'w'))
         r = subprocess.run([f'{ROOT}/tools/gev2/lock.sh', 'node', 'scripts/gev2-clip.mjs', jf, f'{a.out}/time', '--serve', a.serve], cwd=f'{ROOT}/template', capture_output=True, text=True)
-        os.remove(jf); ms = [int(l.split(': ')[1].split(' ms')[0]) for l in r.stdout.splitlines() if 'gev2 frame' in l]
-        if len(ms) != 3 * len(part): print('times: unexpected log', len(ms), r.stdout[-300:], r.stderr[-300:], file=sys.stderr); continue
-        res.update({n: round(min(ms[3 * k + 1:3 * k + 3]) / 1000, 2) for k, n in enumerate(part)})
+        os.remove(jf); ms = frame_times(r.stdout, len(part))
+        if not ms: print('times: unexpected log', r.stdout[-600:], r.stderr[-300:], file=sys.stderr); continue
+        res.update({n: round(m / 1000, 2) for n, m in zip(part, ms)})
+    json.dump(res, open(f'{a.out}/times_{a.axis}.json', 'w'), indent=1); print('seconds per frame', res, flush=True)
     return res
 
 

@@ -319,7 +319,8 @@ export class Court {
     float pk = max(R.r, max(R.g, R.b));
     R *= 1.0 / (1.0 + max(0.0, pk - mix(0.35, 0.8, graze)) * mix(2.6, 0.7, graze));
     float gloss = (1.0 - 0.75 * outside) * mix(1.0, wd.b, 0.5) * (1.12 - 0.5 * woodRough);
-    float k = uReflK * uVarnish.z * gloss;
+    // the painted apron lies right under the boards: from above their text would be readable in it
+    float k = uReflK * uVarnish.z * gloss * mix(1.0, mix(0.3, 1.0, graze), inApron);
     // sheen of the lamps: one lobe per lamp group in slope space; a grazing view stretches it along the view by itself, as on real varnish
     float sh = 0.0, a2 = uVarnish.x * uVarnish.x * (0.7 + 1.2 * woodRough);
     for (int i = 0; i < LAMPS; i++) {

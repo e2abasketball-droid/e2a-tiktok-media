@@ -63,8 +63,8 @@ def materials(a, names, play):
         if n == 'leather': rig = {**rig, 'target': ball}
         jobs.append({'frame': 0, 'out': f'{a.out}/material_{n.replace(" ", "-")}.jpg', 'props': {'spec': {**base, 'camera': [{'at': 0, 'rig': {'type': 'orbit', **rig}}], 'overrides': over}}})
     if not a.sheet_only:
-        for i in range(0, len(jobs), 10):
-            jf = f'{a.out}/materials.jobs.json'; json.dump({'serveUrl': a.serve, 'comp': 'Gev2Still', 'scale': 1, 'jobs': jobs[i:i + 10]}, open(jf, 'w'))
+        for i in range(0, len(jobs), 20):     # square and small: twenty in one hold of the lock
+            jf = f'{a.out}/materials.jobs.json'; json.dump({'serveUrl': a.serve, 'comp': 'Gev2Still', 'scale': 1, 'jobs': jobs[i:i + 20]}, open(jf, 'w'))
             subprocess.run([f'{ROOT}/tools/gev2/lock.sh', 'node', 'scripts/gev2-stills.mjs', jf], cwd=f'{ROOT}/template', check=True); os.remove(jf)
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 20); w, cols = 480, 4

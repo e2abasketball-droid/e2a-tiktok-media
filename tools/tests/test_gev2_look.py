@@ -82,6 +82,12 @@ def test_phone_version_is_360_wide():
     assert LG.version(scene()[0], 'phone').shape == (640, 360, 3)
 
 
+def test_frame_times_ignore_the_first_frame_and_need_every_shot():
+    log = '\n'.join(f'[browser] gev2 frame {f}: {ms} ms | pose 1 | calls 9 tris 9' for f, ms in ((0, 9000), (0, 2000), (1, 1300), (2, 1200), (0, 8000), (1, 1500), (2, 1600)))
+    assert LG.frame_times(log, 2) == [1200, 1500]
+    assert LG.frame_times(log, 3) is None and LG.frame_times('', 1) is None
+
+
 def test_every_axis_has_an_override():
     assert set(LG.OVER) == set(LG.AXES)
     src = open(os.path.join(ROOT, 'template', 'src', 'gev2', 'lights.ts')).read()
