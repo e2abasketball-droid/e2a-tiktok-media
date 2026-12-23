@@ -331,3 +331,16 @@ def test_a_judge_that_breaks_is_not_a_pass(tmp_path, monkeypatch):
     monkeypatch.setattr(RUN, 'JUDGES', {'camera': lambda p: 1 / 0})
     r = RUN.run(f)
     assert r['verdict'] == 'WARN' and r['broken'] == ['camera']
+
+
+@baked
+def test_times_of_an_edit_are_seconds_of_the_piece(tmp_path, spec):
+    """a transition of 15 frames lets the second shot start half a second earlier; its finding has to follow"""
+    bad = {**copy.deepcopy(spec), 'camera': [{'at': 0, 'rig': {'type': 'orbit', 'target': [5, 2, 1], 'dist': 5, 'pitch': 70, 'yaw': 14, 'fov': 40}}]}
+    f = str(tmp_path / 'e.json')
+    json.dump({'fps': 30, 'shots': [spec, bad], 'cuts': [{'after': 0, 'type': 'whip', 'frames': 15}]}, open(f, 'w'))
+    p = Piece(f)
+    assert abs(p.shots[1].start - 4.9) < 1e-6 and abs(p.seconds - 10.3) < 1e-6 and p.shot_at(5.0)[0].i == 1
+    F, _ = JC.judge(p)
+    t = [x['t'] for x in F if x['level'] == 'FAIL' and x['shot'] == 2 and 't' in x]
+    assert t and 4.85 <= min(t) and max(t) <= p.seconds

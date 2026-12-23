@@ -131,6 +131,18 @@ test('validator: cuts', () => {
   assert.ok(C(A(1.4, 0, 1.4, 48), A(1.5, 1.4, 2.9, -48)).has('line')); assert.ok(!C(A(1.4, 0, 1.4, 48), A(1.5, 1.4, 2.9, -48, 13, {allow: ['line']})).has('line'), 'marked exception');
   assert.ok(!C(A(1.4, 0, 1.4, 5), A(1.5, 1.4, 2.9, 45)).has('line')); assert.equal([...C(A(1.4, 0, 1.4, 0), A(1.4, 1.4, 2.8, 40))].filter((c) => /cut|line/.test(c)).length, 0, 'a clean cut is not reported');
 });
+test('geometry for quality control: words on the floor, movement of the camera, overlays on the air', () => {
+  const s = S0, rig = {type: 'orbit', target: [0, 5, 1], dist: 14, pitch: 50, yaw: 20, fov: 42} as any, spec: any = {duration: 1, fps: 30, time: [[0, 0], [1, 1]], camera: [{at: 0, rig}],
+    floor: [{painter: 'label', args: {text: 'GAP', at: [1, 6], size: 0.6}, t0: 0.2, t1: 0.6}, {painter: 'ring', args: {id: 'O1'}, t0: 0.5}]};
+  const g = cam.geometryOf([{spec, stage: s}])[0], f = g.frames[10], w = f.words[0], v = cam.viewOf(cam.camOf({spec, stage: s}, 1 / 3), cam.PORTRAIT)([1, 6, 0]);
+  assert.equal(g.frames.length, 30); assert.ok(g.frames.every((q) => q.move === 0));
+  assert.ok(Math.abs((w[1] + w[3]) / 2 - v.x) < 0.01 && Math.abs((w[2] + w[4]) / 2 - v.y) < 0.01, 'the box lies around the point');
+  // turned to the camera: wider than high, and as wide as three letters are
+  assert.ok((w[3] - w[1]) * cam.PORTRAIT > 1.2 * (w[4] - w[2]));
+  const [a, b] = g.air.floor.map((q) => q.runs);
+  assert.ok(Math.abs(a[0][0] - 0.2) < 0.04 && Math.abs(a[0][1] - 0.63) < 0.05 && Math.abs(b[0][1] - 1) < 0.02);
+  const moving = cam.geometryOf([{spec: {...spec, camera: [{at: 0, rig}, {at: 1, ease: 'linear', rig: {...rig, yaw: 30}}]}, stage: s}])[0]; assert.ok(moving.frames.slice(1).every((q) => q.move > 1e-3));
+});
 test('time ramps are gentle and monotone', () => {
   const K = cam.ramp(0.5, 3.8, 6.2, {at: 3.1, width: 0.8, slow: 0.45});
   let last = -1, lo = 9, hi = 0; for (let c = 0; c < 6.2; c += 0.05) { const t = cam.timeAt(K, c); assert.ok(t >= last); if (last >= 0) { lo = Math.min(lo, (t - last) / 0.05); hi = Math.max(hi, (t - last) / 0.05); } last = t; }
@@ -140,11 +152,12 @@ test('time ramps are gentle and monotone', () => {
 // ---------------------------------------------------------------- real plays (when their bodies are baked on this machine)
 const DIR = process.env.GEV2_ANIM ?? '/tmp/gev2/anim', IDS = ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation'].filter((id) => fs.existsSync(`${DIR}/${id}.anim.json`));
 test('automatic direction of the GEV2 plays obeys the rules of the cut', {skip: !IDS.length}, () => {
-  for (const id of IDS) {
+  const all: [string, cam.DirectorStyle][] = [...IDS.map((i) => [i, 'signature'] as [string, cam.DirectorStyle]), ...(IDS.length === 5 ? [['gev2-hammer', 'cinematic'], ['gev2-zone23', 'cinematic'], ['gev2-spain', 'tactical']] as [string, cam.DirectorStyle][] : [])];
+  for (const [id, style] of all) {
     const rd = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8')), s = cam.stageOf(rd(`tactical/plays/${id}.json`), cam.parseLite(rd(`${DIR}/${id}.anim.json`)), rd(`tactical/plays/${id}.intel.json`));
-    const r = cam.autoShots(s.play, s.intel!, {anim: s.anim, seconds: 22}), rep = cam.checkShots(r.shots.map((x) => ({spec: x as any, stage: s})));
+    const r = cam.autoShots(s.play, s.intel!, {anim: s.anim, style, seconds: 22}), rep = cam.checkShots(r.shots.map((x) => ({spec: x as any, stage: s})));
     assert.deepEqual(r.shots.map((x) => x.cam.beat), ['where', 'action', 'detail', 'payoff', 'replay']);
-    const bad = rep.findings.filter((f) => f.level === 'FAIL' && /cut-|line|place|jump|ball-out/.test(f.code)); assert.deepEqual(bad, [], id);
+    assert.deepEqual(rep.findings.filter((f) => f.level === 'FAIL'), [], `${id} ${style}`);
     const total = r.shots.reduce((a, x) => a + x.duration, 0); assert.ok(total > 17 && total < 28, `${id}: ${total} s`);
   }
 });

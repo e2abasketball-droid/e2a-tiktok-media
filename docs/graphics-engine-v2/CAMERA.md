@@ -60,7 +60,7 @@ Whole play, 1:1 time, `$CAM check`, fixed tactical camera (target 0/5/1, 13.5 m,
 | rotation | 29 -> 100 % | 17 -> 100 % | 14.7 -> 12.2 % |
 
 ## Rules (`rules.ts`) and validator (`check.ts`)
-FAIL: camera inside a body, the board, the floor or the stands (`place`); essential player not whole for more than 12 % of his time (`cut-off`; WARN from 3 %); ball outside
+FAIL: camera inside a body, the board, the floor or the stands (`place`); essential player not whole for more than 12 % of the shot (`cut-off`; WARN from 3 %); ball outside
 (`ball-out`); cut while a pass is in the air or a contact is being explained (`cut-flight`, `cut-contact`); essential player far too small. WARN: `safe-area`,
 `occluded`, `ball-hidden`, fewer than two of rim / three-point line / paint in tactical shots (`references`), `foreground`, `too-fast`, `jerk`, `jump-cut` (under 30 degrees and under
 1.6 x size), `line` (the attack changes direction on the screen). Movement is measured in frame heights per second: that is what the eye sees.

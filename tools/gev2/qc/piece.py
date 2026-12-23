@@ -1,7 +1,7 @@
 """E2A Graphics Engine V2 / QC: a spec or an edit, read once for all judges (tools/gev2/qc/run.py).
 
-Piece.shots[i]: spec, play (dict), intel, anim (Anim), start (second of the piece), seconds; at(i, clip) -> second of the piece;
-seen(play id, play second) -> [(shot, clip second)] where that moment is on the screen; geo = scripts/gev2-cam.mts geo (camera, ball,
+Piece.shots[i]: spec, play (dict), intel, anim (Anim), start (second of the piece), seconds;
+seen(play id, play second) -> the first (shot, clip second) that shows that moment, or None; geo = scripts/gev2-cam.mts geo (camera, ball,
 bodies, floor words, when overlays are on)."""
 import json
 import os
@@ -108,9 +108,6 @@ class Piece:
             finally:
                 os.unlink(f)
         return self._geo
-
-    def at(self, i, clip):
-        return self.shots[i].start + clip
 
     def shot_at(self, t):
         """(shot, clip second) that is on the screen at second t of the piece"""
