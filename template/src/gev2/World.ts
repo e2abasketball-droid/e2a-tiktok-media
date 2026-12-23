@@ -137,7 +137,7 @@ const EYE = {uEye: {value: 0}}, FLAG = {uFlag: {value: 0}};
 LATE.push((_m, key, sh) => {
   if (/^(skin|fabric|trim|elastic|hair|shoe|sole|eye|frame|other)/.test(key)) {
     Object.assign(sh.uniforms, FLAG);
-    sh.fragmentShader = 'uniform float uFlag;\n' + rep(sh.fragmentShader, '#include <opaque_fragment>', 'if (uFlag > 0.0) outgoingLight *= mix(0.05, 1.0, smoothstep(uFlag - 0.3, uFlag, vViewPosition.z));\n#include <opaque_fragment>');
+    sh.fragmentShader = 'uniform float uFlag;\n' + rep(sh.fragmentShader, '#include <opaque_fragment>', 'if (uFlag > 0.0) outgoingLight *= mix(0.05, 1.0, smoothstep(uFlag - 0.12, uFlag, vViewPosition.z));\n#include <opaque_fragment>');
   }
   if (!key.startsWith('eyeA4')) return;
   Object.assign(sh.uniforms, EYE);

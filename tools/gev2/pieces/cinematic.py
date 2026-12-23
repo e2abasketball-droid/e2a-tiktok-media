@@ -366,13 +366,23 @@ def ball_and_feet(S, man, side, beats, time, at=0.38, dur=1.0, fov=(37, 45), **k
     return s
 
 
-def face(S, of, over, side, beats, time, name, why, back=0.90, off=0.62, fov=24, look_dx=0.05, z=1.5, drop=0.13, push=0.10, az=-50, el=28, body=0.8, rim=(1.4, 1.4), flag=1.5, **k):
-    """a face over the shoulder of the other one. side = a point on the side of the line where the camera stays. flag = metres from the lens inside which the players are dark: the shoulder frames the face"""
+def face(S, of, over, side, beats, time, name, why, back=0.90, off=0.62, fov=24, look_dx=0.05, z=1.5, drop=0.13, push=0.10, az=-50, el=28, body=0.8, rim=(1.4, 1.4), **k):
+    """a face over the shoulder of the other one. side = a point on the side of the line where the camera stays.
+    The shoulder in the foreground is dark (`flag`): everything nearer than it, never the face"""
     def cam(p, t):
         h, d = S.avg(of, 'head', t, 0.4) + HEAD, S.avg(over, 'head', t, 0.4) + HEAD
         a, n = unit((d - h)[:2]), side_of(S, of, over, t, side)[1]
         pos = np.array([*(d[:2] + a * (back - ease(p / 0.95) * push) + n * off), z]) + hand(p, 0.45, 2)
         return pos, np.array([*(h[:2] + a * 0.1 + n * look_dx), h[2] - drop]), fov
+    face_, near = [], []
+    for u in np.linspace(0, 1, 5):                   # metres from the lens along the view: the face, and what of the other one is in the picture
+        t = time[0][1] + (time[-1][1] - time[0][1]) * u
+        pos, look, _ = cam(u * (beats[1] - beats[0]) * BEAT, t)
+        f = unit(look - pos)
+        r_ = unit(np.cross(f, [0, 0, 1]))
+        face_.append((S.at(of, 'head', t) + HEAD - pos) @ f)
+        near += [v @ f for v in (S.at(over, j, t) - pos for j in ('head', 'shL', 'shR')) if abs(v @ r_) < 0.45 * max(0.1, v @ f)]
+    flag = round(float(min(min(face_) - 0.12, max([min(face_) - 0.30, *(q + 0.15 for q in near)]))), 3)
     return Shot(name, *beats, time, cam, on_eyes(S, of), [(beats[0], film(cam(0.4, time[0][1] + 0.1), gold=-1, az=az, el=el, hall=0.6, body=body, rim=list(rim), eyes=1, flag=flag))], why, [], role='detail', allow=['angle', 'line'], **k)      # no `essential`: the validator knows no part smaller than the upper body
 
 
