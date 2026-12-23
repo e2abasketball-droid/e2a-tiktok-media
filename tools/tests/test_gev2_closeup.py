@@ -4,6 +4,7 @@ human, nobody is a statue, the two-hand dunk is possible for the man who does it
     python3 -m pytest -q tools/tests/test_gev2_closeup.py
 
 The play tests read finished files (GEV2_ANIM, default /tmp/gev2/anim, made by tools/gev2/bodies.py); they are skipped without them."""
+import pathlib
 import copy
 import json
 import os
@@ -17,10 +18,11 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path[:0] = [os.path.join(REPO, 'tools', 'gev2', 'motion'), os.path.join(REPO, 'tools', 'gev2'), os.path.join(REPO, 'tools', 'gev2', 'ball')]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))      # tools/: `common` and `states` by their full names, the Lab has them too
 import contacts as CT  # noqa: E402
 import life as LF  # noqa: E402
 from anim import Anim, Rig, qconj, qmul, qrot  # noqa: E402
-from common import capsules  # noqa: E402
+from gev2.ball.common import capsules  # noqa: E402
 from engine import IX  # noqa: E402
 from layers import REST  # noqa: E402
 from mx import axang, rotvec, unit  # noqa: E402

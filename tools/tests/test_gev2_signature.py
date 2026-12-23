@@ -9,10 +9,11 @@ import sys
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'gev2/pieces'))
-from common import PLAYS, Play, R  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))      # tools/: `common` and `states` by their full names, the Lab has them too
+from gev2.pieces.common import PLAYS, Play, R  # noqa: E402
 from signature import BEAT, FPS, PIECE, SWEEP, build, row_of  # noqa: E402
 
-IDS = sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json'))
+IDS = [i for i in sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json')) if Play(i).decision()]      # the recipe needs a read before a pass
 
 
 def play_at(time, clip):

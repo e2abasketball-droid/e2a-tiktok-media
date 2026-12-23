@@ -12,6 +12,7 @@ Small, slow, never in step: every joint of every player has its own drifting rhy
   head       3 degrees round and down on top of the look at the ball
 A hand on the ball, a catch, a pass, a shot, a contest and hands on the ring are left alone. Pelvis, legs and feet are never touched.
 """
+import pathlib
 import argparse
 import json
 import os
@@ -21,8 +22,9 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', 'ball'))]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))      # tools/: `common` and `states` by their full names, the Lab has them too
 from anim import Anim, Rig, qconj, qmul, qrot  # noqa: E402
-from common import refresh_arm_morphs  # noqa: E402
+from gev2.ball.common import refresh_arm_morphs  # noqa: E402
 from contacts import on_ball  # noqa: E402
 from engine import IX  # noqa: E402
 from mx import axang, gauss, rotvec, smooth01, unit, yaw_of  # noqa: E402

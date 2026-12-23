@@ -12,6 +12,7 @@ Wrists hand and forearm turn together: no wrist twisted beyond what an arm can d
 Toes  that snap flat in one frame at a landing take 0.1 s.
 Pelvis, trunk, ball and every mark of the play stay where they are.
 """
+import pathlib
 import argparse
 import json
 import os
@@ -21,9 +22,10 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', 'ball'))]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))      # tools/: `common` and `states` by their full names, the Lab has them too
 from anim import Anim, Rig, qconj, qmul, qnorm, qrot  # noqa: E402
 from behave import arm_ik, leg_ik  # noqa: E402
-from common import capsules, refresh_arm_morphs  # noqa: E402
+from gev2.ball.common import capsules, refresh_arm_morphs  # noqa: E402
 from engine import IX, fk  # noqa: E402
 from layers import REST, soften_arms  # noqa: E402
 from mx import axang, gauss, rotvec, smooth01, unit, yaw_of  # noqa: E402

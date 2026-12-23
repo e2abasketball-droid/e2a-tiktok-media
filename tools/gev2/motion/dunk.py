@@ -9,6 +9,7 @@ other knee up, ball from the chest over the head, pushed down through the ring w
 Physics, not drawing: in the air the CENTRE OF MASS of the posed body (de Leva masses) flies on a parabola and the pelvis follows from it;
 while he hangs, the centre of mass swings on the arms (a rope that only pulls), and it falls from there. The ball is in both hands until its
 centre is through the ring, then it falls through the net (ball/shot.py). Times are offsets from the make (event t1)."""
+import pathlib
 import argparse
 import json
 import os
@@ -18,6 +19,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..')), os.path.abspath(os.path.join(HERE, '..', 'ball'))]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))      # tools/: `common` and `states` by their full names, the Lab has them too
 from anim import Anim, Rig, qconj, qmul, qrot, rle  # noqa: E402
 from engine import Foot, decay, fk, foot_angles, foot_quat, leg_ik  # noqa: E402
 from layers import IX, REST, arm_ik, cloth, morphs, splice  # noqa: E402
@@ -473,9 +475,9 @@ def rim_events(K):
 
 def ball_after(A, pid, X, ir, vr, F, S, K, tm, palm):
     """the ball falls through the net and bounces away; states, owner, touch and events of the file"""
-    import shot
-    import states as ST
-    from common import capsules
+    from gev2.ball import shot
+    from gev2.ball import states as ST
+    from gev2.ball.common import capsules
     n, b, end = A.n, A.ball, (A.n - 1) / FPS
     bodies = [(f'{k} {c[0]}', c[1], c[2], c[3]) for k in A.players for c in capsules(A, k) if not (k == pid and c[0][:4] in ('hand', 'fore'))]
     ta, xa, va, ev = shot.free_ball(X[ir - 1], vr, (ir - 1) / FPS, end + 0.02, bodies, FPS, 'make', centre=0.06)

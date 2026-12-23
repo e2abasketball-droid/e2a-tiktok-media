@@ -21,13 +21,15 @@ What a person decides: one row of PIECE below (lines and, when the draft asks fo
 Music cine-02, 120 beats per minute: one beat = 0.5 s; every cut, contact, lock and make sits on a beat. The piece starts at second 4.0 of the track, so its drop (8.0) is
 the cut to the second contact, its next hit (12.0) locks the read and its climax (16.0) is the ball in the net.
 """
+import sys
 import argparse
 import json
 import math
 import pathlib
 import subprocess
 
-from common import R, Play, keys, node, sound, write, writes_at
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))      # tools/: `common` and `states` by their full names, the Lab has them too
+from gev2.pieces.common import R, Play, keys, node, sound, write, writes_at  # noqa: E402
 
 BEAT = 0.5
 FPS = 30

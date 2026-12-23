@@ -3,10 +3,13 @@
   python3 -m pytest -q tools/tests/test_gev2_before_after.py     (needs the baked plays in /tmp/gev2/anim or $GEV2_ANIM)"""
 import pathlib, sys
 
+import pytest
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'gev2/pieces'))
 import before_after as B  # noqa: E402
 
 K = B.K
+pytestmark = pytest.mark.skipif(not all((K.ANIM / f'{p}.anim.json').exists() for p in K.FIVE), reason='no baked bodies: python3 tools/gev2/bodies.py --all')
 
 
 def line(keys, t, key):
