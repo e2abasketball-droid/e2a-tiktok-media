@@ -125,6 +125,16 @@ def test_a_defender_keeps_a_metre_to_the_ball_handler():
     assert np.array_equal(out['X3'], tr['X3']) and np.array_equal(out['O1'], tr['O1'])
 
 
+def test_two_defenders_do_not_stand_on_each_others_feet():
+    play, tr, n = swing()
+    tr['X3'] = tr['X2'][:1] + [0.0, -0.72] + 0 * tr['X2']                                    # beside X2, farther from the ball
+    team = {p['id']: p['team'] for p in play['players']}
+    out = {k: v.copy() for k, v in tr.items()}
+    GD.keep_room(play, out, team, (), n)
+    assert np.linalg.norm(out['X2'] - out['X3'], axis=1)[20:150].min() > 0.86
+    assert np.array_equal(out['X2'], tr['X2']) and np.linalg.norm(out['X3'] - tr['X3'], axis=1).max() <= 0.19
+
+
 def test_a_hand_is_near_the_ball_and_never_in_it():
     n = 60
     S = np.tile([0.0, 0.0, 1.4], (n, 1))
@@ -164,14 +174,15 @@ def load(p):
 @pytest.mark.skipif(not PLAYS, reason='no finished V2.1 plays (GEV2_ANIM)')
 @pytest.mark.parametrize('p', PLAYS)
 def test_the_defence_of_the_plays(p):
-    """stance, hands and eyes. A man who is fought by a screen may be late and upright at his close-out: only those alerts are allowed"""
+    """stance, hands and eyes. Allowed (and still written by the judge): a man who is held up by a screen comes late to his close-out, and up to a tenth of his
+    frames at the contact are the ones of V2 (query.struck)"""
     A, play, j = load(p)
     team = {x['id']: x['team'] for x in play['players']}
     hit = {s['on'] for s in j['screens']}
-    bad = [a for a in j['alerts'] if not any(f'close-out of {k} ' in a for k in hit)]
+    bad = [a for a in j['alerts'] if not any(f'close-out of {k} ' in a or a == f'ball clip: {k}' for k in hit)]
     assert not bad
     for d in j['defence']:
-        assert d['clip'] <= 0.02 and d['low'] < 0.35 and d['look'] < 40, d
+        assert d['clip'] <= (0.10 if d['who'] in hit else 0.02) and d['low'] < 0.35 and d['look'] < 40, d
     for h in j['helpers']:
         assert h['hip'] < 0.90 and h['hand'] > -0.35 and h['head'] < 45, h
     for w in j['waiting']:

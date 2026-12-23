@@ -313,6 +313,22 @@ def keep_room(play, out, team, hits, n, dmin=1.04, most=0.12):
             need = np.clip(dmin - np.linalg.norm(v, axis=1), 0, most) * w
             if need.max() > 0.004:
                 out[k] = out[k] + unit(gauss(unit(v), 7)) * gauss(dilate(need, 6)[:, None], 7)
+    # two defenders who stand side by side do not stand on each other's feet: the one farther from the ball gives way
+    own = owner(play, n)
+    foes = sorted(k for k in out if team[k] == 'X')
+    slow = {k: 1 - smooth01((track_speed(out[k]) - 1.2) / 1.0) for k in foes}
+    at = np.array([out[o][f] if o in out else (0.0, 0.0) for f, o in enumerate(own)])
+    for i, a in enumerate(foes):
+        for b in foes[i + 1:]:
+            w = slow[a] * slow[b]
+            for _, h, _, _, c in hits:
+                if h in (a, b):
+                    w = w * (1 - bump(n, c - 34, c + 44, 20, 24))
+            need = np.clip(0.94 - np.linalg.norm(out[a] - out[b], axis=1), 0, 0.18) * w
+            if need.max() > 0.01:
+                t = need > 0.01
+                k, o = (a, b) if np.linalg.norm((out[a] - at)[t], axis=1).mean() > np.linalg.norm((out[b] - at)[t], axis=1).mean() else (b, a)
+                out[k] = out[k] + unit(gauss(unit(out[k] - out[o]), 7)) * gauss(dilate(need, 6)[:, None], 8)
 
 
 # ------------------------------------------------------------------------------------------------ hips and trunk, before the foot lock
