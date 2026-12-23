@@ -1,0 +1,11 @@
+{
+  "v3": {
+    "about": "the V3 floor and basket on the two V2.1 lights: maple in plates, the light banks of the roof in the varnish, a better mirror image, the stand of a professional basket (EXPERIMENT_LOG_V3_COURT.md)",
+    "styles": {
+      "tacticalV21": {"court": {"wood": "courtMaple", "panels": {"tone": 0.05, "seam": 0.3}, "varnish": {"cap": 0.42, "fade": 1.1, "mirror": 1.0, "paint": 0.8},
+        "banks": {"k": 36, "blur": 0.045, "cap": 0.42, "hx": 0.4, "hy": 1.1, "field": [16, 34]}}, "arena": {"hoop": "pro"}},
+      "socialV21": {"court": {"panels": {"tone": 0.05, "seam": 0.3}, "varnish": {"cap": 0.6, "fade": 1.6, "mirror": 1.2, "paint": 0.9},
+        "banks": {"k": 48, "blur": 0.045, "cap": 0.55, "hx": 0.4, "hy": 1.1, "field": [16, 34]}}, "arena": {"hoop": "pro"}}
+    }
+  }
+}
