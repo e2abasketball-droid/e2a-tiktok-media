@@ -266,6 +266,10 @@ class Lib:
         self.J = {k: J[k] for k in ('pelvis', 'anL', 'anR', 'toeL', 'toeR', 'heelL', 'heelR', 'wrL', 'wrR', 'head')}
         # flight: no foot in contact
         self.air = ~self.contact.any((1, 2))
+        kn = np.stack([np.linalg.norm(J['hip' + s_] - J['an' + s_], axis=1) for s_ in 'LR'], 1).min(1)
+        l1, l2 = np.linalg.norm(RIG.head[IX['shin.L']] - RIG.head[IX['thigh.L']]), np.linalg.norm(RIG.head[IX['foot.L']] - RIG.head[IX['shin.L']])
+        self.kflex = np.degrees(np.pi - np.arccos(np.clip((l1 * l1 + l2 * l2 - kn * kn) / (2 * l1 * l2), -1, 1)))   # most bent knee
+        self.width = np.linalg.norm((J['anL'] - J['anR'])[:, :2], axis=1)
         self.low = np.min([J[k][:, 2] for k in ('heelL', 'heelR', 'toeL', 'toeR')], 0)
         self.spread = np.linalg.norm((J['wrL'] - J['wrR'])[:, :2], axis=1)
         self.handz = np.minimum(J['wrL'][:, 2], J['wrR'][:, 2])

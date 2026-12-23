@@ -70,7 +70,7 @@ def copy_arm(qc, v33, s, w):
     return qc
 
 
-def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None):
+def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None, pole=None, wpole=None):
     """put the palm on `target` with hand rotation `qhand` (world change), blended with weight w; clavicle helps when out of reach"""
     n = len(qc)
     if w.max() <= 0:
@@ -99,7 +99,7 @@ def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None):
         qc[:, k] = qmul(dq, qc[:, k])
     P = fk(rig, qc, hips, sc)
     hinge = REST[f'upperarm.{s}'][1]
-    (q1, q2), A, over = limb_ik(qc[:, ua], qc[:, fo], P[:, ua], P[:, fo], P[:, ha], wrist, l1, l2, hinge, 0.995)
+    (q1, q2), A, over = limb_ik(qc[:, ua], qc[:, fo], P[:, ua], P[:, fo], P[:, ha], wrist, l1, l2, hinge, 0.995, pole, wpole)
     old_f = qc[:, fo].copy()
     qc[:, ua], qc[:, fo] = q1, q2
     # share the hand twist with the forearm
@@ -122,7 +122,7 @@ def arm_ik(rig, qc, hips, sc, s, target, qhand, w, fing=None):
     return qc, over * w
 
 
-def limb_ik(q1, q2, A, B, C, target, l1, l2, hinge_rest, reach):
+def limb_ik(q1, q2, A, B, C, target, l1, l2, hinge_rest, reach, pole=None, wpole=None):
     n = len(q1)
     d0 = unit(C - A)
     x = qrot(q1, np.broadcast_to(hinge_rest, (n, 3)))
@@ -140,6 +140,10 @@ def limb_ik(q1, q2, A, B, C, target, l1, l2, hinge_rest, reach):
     d1 = unit(d1)
     e1 = qrot(between(d0, d1), e0)
     e1 = unit(e1 - (e1 * d1).sum(-1, keepdims=True) * d1)
+    if pole is not None:      # swivel: the elbow is turned towards a wanted side (rotation about the shoulder-wrist line)
+        p = unit(pole - (pole * d1).sum(-1, keepdims=True) * d1)
+        ang = np.arctan2((np.cross(e1, p) * d1).sum(-1), (e1 * p).sum(-1))
+        e1 = qrot(axang(d1, ang * wpole), e1)
     a = (l1 * l1 - l2 * l2 + D * D) / (2 * D)
     h = np.sqrt(np.maximum(l1 * l1 - a * a, 0))
     K = A + d1 * a[:, None] + e1 * h[:, None]

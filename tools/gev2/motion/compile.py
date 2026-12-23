@@ -14,7 +14,7 @@ import numpy as np
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
-from engine import IX, fk, footlock, playback, rot2, synth  # noqa: E402
+from engine import IX, athletic, fk, footlock, playback, rot2, synth  # noqa: E402
 from layers import arm_ik, cloth, copy_arm, look_at, morphs, palm, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
 from match import Matcher  # noqa: E402
@@ -85,6 +85,14 @@ def compile_play(play, base, lib, only=None, verbose=True):
             continue
         qc, hips, con, dbg = synth(lib, q, S, path, jumps, n)
         tags = [tagname(lib, int(round(x)), q, f) for f, x in enumerate(dbg['idx'])]
+        # ---- athletic posture: handlers low, screeners wide and low, shot-ready spacers slightly bent
+        slow = 1 - smooth01((q.speed - 0.6) / 1.4)
+        scr0 = (q.screen & (q.speed < 1.0)).astype(float)
+        free0 = (~q.over & ~q.has_ball & (q.team == 'O')).astype(float)
+        sm = lambda x: gauss(np.asarray(x, float)[:, None], 11)[:, 0]
+        drop = sm(q.dribble * slow * 0.085 + q.holdb * slow * 0.04 + np.where(q.dribble | q.holdb, 0, np.maximum(scr0 * 0.075, free0 * slow * 0.03)))
+        lean = sm(q.dribble * slow * 0.16 + q.holdb * slow * 0.06 + np.where(q.dribble | q.holdb, 0, np.maximum(scr0 * 0.05, free0 * slow * 0.05)))
+        qc, hips = athletic(rig, qc, hips, q.sc, drop, lean)
         # ---- whole-body V3.3 windows
         p33 = base.players[pid]
         c33 = v33_contacts(rig, q.v33, p33.hips, p33.sc, p33.feet)
@@ -92,7 +100,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for a, b, kind in W:
             qc, hips, con = splice(qc, hips, con, q.v33, p33.hips, c33, a, b)
             tags[a:b] = [f'v33:{kind}'] * (b - a)
-        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, return_dbg=True)
+        qc, hips, feet, over = footlock(rig, qc, hips, con, q.sc, widen=sm(scr0), return_dbg=True)
         # ---- arms
         full = np.zeros(n)
         for a, b, _ in W:
@@ -133,6 +141,10 @@ def compile_play(play, base, lib, only=None, verbose=True):
             rel = ball - r33
             nb = np.concatenate([r33[:, :2] + wb[:, None] * (r2 - r33)[:, :2] + rot2(th, rel[:, :2]), ball[:, 2:3]], 1)
             nb[:, 2] += gauss((wb * (~q.dribble) * (c2 - c33_)[:, 2])[:, None], 4)[:, 0]
+            # a lower body dribbles lower (the floor contact stays): scale the height over the ball radius
+            kz = np.clip(1 + 0.9 * (r2[:, 2] - r33[:, 2]) / np.maximum(r33[:, 2] - 0.1, 0.4), 0.62, 1.12)
+            wz = gauss((wb * q.dribble)[:, None], 5)[:, 0]
+            nb[:, 2] = 0.121 + (nb[:, 2] - 0.121) * (1 + (kz - 1) * wz)
             new = np.where(hold[:, None], nb, ball)
             pal = np.stack([new + _rz(th, q.palm33[:, k] - base.ball.pos) for k in range(2)], 1)
             for k, s in enumerate('LR'):
@@ -146,7 +158,13 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 wi = np.where((q.dist33[:, k] < 0.19) & hold, 1.0, wi)
                 qh = qmul(qz(th), q.v33[:, IX[f'hand.{s}']])
                 fing = {b: qmul(qz(th), q.v33[:, IX[f'{b}.{s}']]) for b in ('fingers1', 'fingers2', 'thumb')}
-                qc, ov = arm_ik(rig, qc, hips, q.sc, s, pal[:, k], qh, wi, fing)
+                # dribbling elbow: behind and slightly outside the shoulder-wrist line, never a raised wing
+                cyw = yaw_of(qc[:, 2])
+                fw = np.stack([np.cos(cyw), np.sin(cyw), np.zeros(n)], -1)
+                outw = np.stack([-np.sin(cyw), np.cos(cyw), np.zeros(n)], -1) * (1 if k == 0 else -1)
+                pole = -0.85 * fw + 0.42 * outw + np.array([0, 0, -0.35])
+                wp = 0.8 * gauss((q.dribble & (q.hand33 == sgn)).astype(float)[:, None], 6)[:, 0]
+                qc, ov = arm_ik(rig, qc, hips, q.sc, s, pal[:, k], qh, wi, fing, pole, wp)
                 # unreachable: the ball follows the hand
                 q.arm_over = np.maximum(getattr(q, 'arm_over', np.zeros(n)), ov)
             ball = np.where(hold[:, None], new, ball)
@@ -178,10 +196,21 @@ def compile_play(play, base, lib, only=None, verbose=True):
         err = np.linalg.norm(gauss(hips[:, :2], 10) - gauss(q.root, 10), axis=1)
         rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
                                'leg_over_max': round(float(m['over'].max()), 3), 'arm_over_max': round(float(getattr(q, 'arm_over', np.zeros(1)).max()), 3),
-                               'v33_windows': [[round(a / FPS, 2), round(b / FPS, 2), k] for a, b, k in m['W']], 'cost': round(m['cost'], 1), 'tags': m['tags'] and rle(m['tags'])}
+                               'v33_windows': [[round(a / FPS, 2), round(b / FPS, 2), k] for a, b, k in m['W']], 'cost': round(m['cost'], 1), 'segments': segments(lib, m), 'tags': m['tags'] and rle(m['tags'])}
     order = [p for p in base.players if p in out_players]
     A = Anim(base.play, base.fps, base.duration, {p: out_players[p] for p in order}, BallAnim(ball, base.ball.holder_rle, base.ball.flight_rle, base.ball.state_rle, base.ball.spin), 'm2', base.bones)
     return A, rep
+
+
+def segments(L, m):
+    """[start s, clip, clip frame in, clip frame out] of every contiguous piece of mocap"""
+    idx, seg = m['dbg']['idx'], m['dbg']['seg']
+    out = []
+    for k in np.unique(seg):
+        f = np.where(seg == k)[0]
+        a, b = int(round(idx[f[0]])), int(round(idx[f[-1]]))
+        out.append([round(float(f[0]) / FPS, 2), L.names[L.clip[a]], int(a - L.first[a]), int(b - L.first[a])])
+    return out
 
 
 def _rz(th, v):

@@ -93,8 +93,18 @@ def synth(L, q, S, path, jumps, n, fps=60, half=0.10, syaw=12, sroot=16):
         t2 = min(t + 1, n - 1)
         dy[t] = Y[t2] - Y[t] if t2 > t and seg[t2] == seg[t] else 0
         dr[t] = rot2(-Y[t], R[t2] - R[t]) if t2 > t and seg[t2] == seg[t] else 0
-    # inertialised blends, sequentially (offsets of earlier jumps are part of the outgoing pose)
+    # the root and heading velocities do not jump either: the old velocity fades into the new one
     dtm = 1 / fps
+    for t in j:
+        if t < 2:
+            continue
+        m = np.arange(t, min(n, t + 40))
+        x = (m - t + 1) * dtm * (2 * np.log(2) / 0.075) * 1.2
+        w = (1 + x) * np.exp(-x)
+        e1, e2 = dr[t - 1] - dr[t], dy[t - 1] - dy[t]
+        dr[m] += e1 * w[:, None]
+        dy[m] += e2 * w
+    # inertialised blends, sequentially (offsets of earlier jumps are part of the outgoing pose)
     out, offo = Ql.copy(), off.copy()
     for t in j:
         if t < 2:
@@ -234,7 +244,20 @@ def stance_plan(con, balls, lows, n, fps=60, split=0.13):
     return [runs(close_runs(c, 1, 2)) for c in C]
 
 
-def footlock(rig, qc, hips, con, sc, pin=None, fps=60, reach=0.996, iters=2, return_dbg=False):
+def athletic(rig, qc, hips, sc, drop, lean):
+    """athletic posture layer before the foot lock: lower the pelvis (the leg IK bends the knees) and lean the trunk forward"""
+    hips = hips.copy(); qc = qc.copy()
+    hips[:, 2] -= drop * sc
+    n = len(qc)
+    y = yaw_of(qc[:, 0])
+    left = np.stack([-np.sin(y), np.cos(y), np.zeros(n)], -1)
+    q = axang(left, lean)                      # about the left axis: the chest goes forward
+    up = [i for i, b in enumerate(BONES) if b.split('.')[0] in ('spine', 'chest', 'neck', 'head', 'clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')]
+    qc[:, up] = qmul(q[:, None], qc[:, up])
+    return qc, hips
+
+
+def footlock(rig, qc, hips, con, sc, widen=None, fps=60, reach=0.996, iters=2, return_dbg=False):
     """returns corrected qc, hips and the feet track (n, 2, 4)"""
     n = len(qc)
     qc, hips = qc.copy(), hips.copy()
@@ -264,6 +287,10 @@ def footlock(rig, qc, hips, con, sc, pin=None, fps=60, reach=0.996, iters=2, ret
             w = np.hanning(len(k) + 2)[1:-1] + 0.05
             w = w * np.where(tc, 1.0, 0.25)
             A = (ball[k, :2] * w[:, None]).sum(0) / w.sum()
+            if widen is not None and widen[k].max() > 0:       # a screener stands wide: anchor moved sideways, away from the other foot
+                o = (balls[1 - i][k, :2]).mean(0)
+                dv = A - o
+                A = A + dv / max(np.linalg.norm(dv), 1e-3) * float(np.clip(0.56 * sc - np.linalg.norm(dv), 0, 0.10)) * float(widen[k].mean())
             y0 = (yaw[k] * w).sum() / w.sum()
             yy = y0 + shrink(yaw[k] - y0, np.radians(14))
             pp = shrink(pit[k], np.radians(4))
@@ -271,11 +298,16 @@ def footlock(rig, qc, hips, con, sc, pin=None, fps=60, reach=0.996, iters=2, ret
             both = gauss(both[:, None], 1.2)[:, 0] if len(k) > 3 else both
             pp = pp * (1 - np.clip(both, 0, 1))
             pp = np.where(pp < 0, np.maximum(pp, np.radians(-28)), np.minimum(pp, np.radians(62)))
+            fl = np.where(both > 0.5)[0]
+            if len(fl):                       # heel strike: the foot lands with the yaw it will stand on
+                yy = np.where(np.arange(len(k)) < fl[0], yy[fl[0]], yy)
+            if len(yy) > 5:
+                yy = gauss(yy[:, None], 1.5)[:, 0]
             rr = np.clip(0.35 * rol[k], np.radians(-7), np.radians(7))
             Q, _ = foot_quat(F, yy, pp, rr)
             d = np.stack([np.cos(yy), np.sin(yy), np.zeros_like(yy)], -1)
             # flat foot: heel = anchor - L d. toe-up: the heel stays, the ball rises; heel-up: the ball stays
-            heel = np.array([A[0], A[1], 0.0]) - F.L * np.stack([np.cos(np.full(len(k), y0)), np.sin(np.full(len(k), y0)), np.zeros(len(k))], -1)
+            heel = np.array([A[0], A[1], 0.0]) - F.L * d
             bpt = np.where((pp >= 0)[:, None], np.array([A[0], A[1], 0.0]), heel + qrot(Q, np.broadcast_to(F.ball - F.heel, (len(k), 3))))
             lockP[k], lockQ[k], S_[k], pitL[k] = bpt, Q, 1.0, pp
             feet[k, i, :2] = A; feet[k, i, 3] = 1.0
@@ -302,11 +334,19 @@ def footlock(rig, qc, hips, con, sc, pin=None, fps=60, reach=0.996, iters=2, ret
         low = np.minimum(nb[:, 2], heelp[:, 2])
         want = np.full(n, 0.004)
         for a0, a1 in runs(~on):
-            if a0 == 0 or a1 == n:
+            u = (np.arange(a0, a1) - a0 + 1) / (a1 - a0 + 1)
+            if a0 == 0 and a1 == n:
+                continue
+            if a0 == 0 or a1 == n:         # the clip starts or ends in mid-swing
+                e = nb[a1] if a0 == 0 else nb[a0 - 1]
+                o = nb[a0] if a0 == 0 else nb[a1 - 1]
+                d = np.linalg.norm(e[:2] - o[:2])
+                w = np.cos(0.5 * np.pi * u) if a0 == 0 else np.sin(0.5 * np.pi * u)
+                if d > 0.03:
+                    want[a0:a1] = np.clip(0.045 + 0.09 * d, 0.05, 0.10) * np.maximum(w, 0) ** 0.6
                 continue
             d = np.linalg.norm(nb[a1, :2] - nb[a0 - 1, :2])
             hmin = np.clip(0.045 + 0.09 * d, 0.05, 0.10)
-            u = (np.arange(a0, a1) - a0 + 1) / (a1 - a0 + 1)
             want[a0:a1] = hmin * np.sin(np.pi * u) ** 0.6
         lift = np.maximum(0, want - low) * (~on)
         nb[:, 2] += lift

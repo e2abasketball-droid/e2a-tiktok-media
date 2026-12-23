@@ -32,6 +32,9 @@ class Matcher:
         # defensive holds: active hands (wide or high) are preferred over hands hanging between the knees
         lazy = np.clip((0.95 - L.spread) / 0.35, 0, 1) * ((L.tag & DEF) > 0)
         self.lazy = (1.3 * lazy).astype(np.float32)
+        still = L.speed < 0.5
+        self.upright = (2.2 * still * np.clip((24 - L.kflex) / 14, 0, 1)).astype(np.float32)      # locked knees: only when the play is over
+        self.narrow = (2.6 * np.clip((0.46 - L.width) / 0.22, 0, 1)).astype(np.float32)            # a screener stands wide
         self.handR = ((L.tag & HANDR) > 0)
         self.handL = ((L.tag & HANDL) > 0)
         idx = np.arange(L.n)
@@ -90,6 +93,10 @@ class Matcher:
             if stat[i]:      # a hold: quasi-static frames may be used whatever their own small sway does
                 loc[qs] = np.minimum(loc[qs], 0.25) + qnoise[i // 6][blk[qs]]
             loc = loc + base + wtag * self.tab[prof[S[i]]]
+            if prof[S[i]] in ('ready', 'screen', 'hold', 'drib'):
+                loc += self.upright
+            if prof[S[i]] == 'screen':
+                loc += self.narrow
             if hand is not None and hand[S[i]] != 0:
                 loc = loc + 0.9 * (self.handL if hand[S[i]] > 0 else self.handR)
             for (f0, f1, w) in self.used.get(i, ()):
