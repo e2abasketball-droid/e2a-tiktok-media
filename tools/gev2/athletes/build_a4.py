@@ -333,7 +333,7 @@ def build_topology(ref):
     hemi = np.where(np.abs(t.fineS['UV'][:, 1] - 1) < 1e-6)[0]
     d1 = cKDTree(open_).query(Vb)[0]; d2 = cKDTree(t.fineS['P'][hemi]).query(Vb)[0]
     t.cov = cov; t.dJ, t.dS = d1, d2
-    deep = cov & (d1 > 0.055) & (d2 > 0.19)                   # 19 cm above the hem the thigh stays: it is seen when the knee is high
+    deep = cov & (d1 > 0.095) & (d2 > 0.19)                   # what can be seen along the shoulder blade into the arm hole, or into the leg opening when the knee is high, stays
     # the crotch looks down between the legs, its rays miss the shorts: always hidden
     deep |= (np.abs(Vb[:, 0]) < 0.075) & (Vb[:, 2] > float(D["Z_HEM"]) + 0.23) & (Vb[:, 2] < float(D['Z_W'])) & ~np.isin(reg[:NBODY], [4, 5, 6])
     sj = np.where(covJ, d1, -d1); ss_ = np.where(covS & ~covJ, d2, -1.0)

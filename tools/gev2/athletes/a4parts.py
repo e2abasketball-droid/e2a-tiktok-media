@@ -268,6 +268,8 @@ def socks(b, t, V, Nb, W, corr, lod):
         p0, p1 = an + d * (0.092 - an[2]), an + d * (0.292 - an[2])
         ids = region_ids(b, [8, 9, 255, 7], s_, 0.05, 0.40)
         res = limb_tube(V, b.F, ids, p0, p1, 7 if lod == '0' else 4, 18 if lod == '0' else 9, 0.0042, W)
+        P = res[0]; c = an + np.outer(P[:, 2] - an[2], d); k_ = 0.66 + 0.34 * smo((P[:, 2] - 0.112) / 0.034)      # below the collar it goes INTO the shoe, it does not bulge through the upper
+        P[:] = c + (P - c) * k_[:, None]
         out.append(limb_part('E2A_Sock.' + s_, 'E2A_sock', res))
     return [merge('E2A_Socks', 'E2A_sock', out)]
 

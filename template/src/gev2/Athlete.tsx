@@ -375,7 +375,9 @@ export class Athlete {
           else if (n === 'E2A_shoe_lace') r = simple('shoeS', {color: '#F4F3EE', roughness: 0.8}, {src});
           else if (n === 'E2A_shoe_lining') r = simple('shoeS', {color: '#1B1D22', roughness: 0.9}, {src});
           else if (n === 'E2A_sole_mid') r = simple('shoeS', {color: '#F6F5F1', roughness: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.35}, {src});
-          else if (n === 'E2A_sole') r = simple('shoeS', {color: kit.shoeAccent, roughness: 0.62}, {src});
+          else if (n === 'E2A_sole') r = simple('soleA4', {color: kit.shoeAccent, roughness: 0.62}, {src}, `
+            { float zz = vBind.z * 110.0 + abs(fract(vBind.x * 28.0) - 0.5) * 3.0, k = 1.0 - smoothstep(0.25, 0.7, fwidth(zz));   // herringbone tread, 9 mm, fades out before it can alias
+              diffuseColor.rgb *= 1.0 - 0.34 * k * smoothstep(0.30, 0.42, abs(fract(zz) - 0.5)); }`);
           else if (n === 'E2A_hair') r = simple(`hairA4${finish}`, {color: ch ? hairOf(ch) : hair, roughness: F.hair.rough, side: THREE.DoubleSide, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#8A7A6A')}, {src});
           else if (n === 'E2A_frame') r = simple('frameA4', {color: '#15171C', roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.2}, {src});
           else if (n === 'E2A_lens') r = simple('lensA4', {color: '#E8EEF6', roughness: 0.08, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide, specularIntensity: 1});
