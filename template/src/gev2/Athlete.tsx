@@ -8,7 +8,7 @@ import type {Pose2, RigDesc} from './anim';
 import {P3, RIGS} from './anim';
 import type {Kit} from './kits';
 import type {Character, Finish} from './cast';
-import {beardOf, castTexture, cutOf, extrasOf, hairOf, irisOf, lookMorphs, ownFace, ownHair} from './cast';
+import {beardOf, castTexture, cutOf, extrasOf, hairOf, irisOf, lookMorphs, ownFace, ownHair, toneOf} from './cast';
 import {eyeMaterial, eyeU, lookAt, growMouth} from './face';
 import type {EyeU, FaceNow} from './face';
 import {growHair} from './hair';
@@ -450,7 +450,7 @@ export class Athlete {
       m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material);
     }
     const body = meshes.find((m) => m.name === 'E2A_Body') as THREE.SkinnedMesh | undefined, cut = cutOf(ch);
-    if (A4 && ch && body && cut !== undefined) growHair(body, {cut, beard: beardOf(ch), ink: hairOf(ch), morph: this.fixed, headband: !!ch.wear?.includes('Headband'), fill: BODY, mood: this.mood});
+    if (A4 && ch && body && cut !== undefined) growHair(body, {cut, beard: beardOf(ch), ink: hairOf(ch), skin: toneOf(ch), morph: this.fixed, headband: !!ch.wear?.includes('Headband'), fill: BODY, mood: this.mood});
     if (A4 && ch && body?.morphTargetDictionary?.['face.breathe'] !== undefined) growMouth(body, this.fixed);
   }
 
