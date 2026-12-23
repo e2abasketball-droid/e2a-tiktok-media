@@ -28,6 +28,7 @@ export const obstacle = (p: V3, s?: Stage, t?: number, clear = 0.32): string | n
   if (z < 1.05 && Math.abs(Math.abs(x) - 10.15) < 0.35) return 'LED board';
   const d = deckAt(x, y);
   if (d > 0 && z < d + 1.35) return 'stands';
+  if (d > 5.95 && z < d + 3.6) return 'behind the LED ring';      // ring of Arena.tsx bowl(): 11.07 m behind the wall of the stand (deck 6.08 m), 6.76 to 7.71 m high, the upper stand above it: from there the back of the screen fills the picture
   if (s && t !== undefined) for (const id of s.ids) for (const [a, b, r] of s.capsules(id, t)) if (segSeg(p, p, a, b)[0] < r + clear) return `inside ${id}`;
   return null;
 };

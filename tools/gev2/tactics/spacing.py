@@ -144,7 +144,7 @@ def report(play, step=0.1, scr=()):
         paint = [o for o in S.off if in_paint(S.P[o][k]) and o != h]
         if len(paint) >= 2:
             flag('PAINT_FULL', ','.join(sorted(paint)), t, f"{' and '.join(sorted(paint))} are both in the lane", round(-len(paint), 1))
-        near = [min(abs(S.P[o][k] - S.P[q][k]) for q in S.off if q != o) for o in S.off]
+        near = [min((abs(S.P[o][k] - S.P[q][k]) for q in S.off if q != o), default=99.0) for o in S.off]          # one attacker alone (the ball laboratory) is never too close to anybody
         rows.append({'t': round(t, 2), 'min': round(min(near), 2), 'mean_nearest': round(sum(near) / len(near), 2),
                      'left': sum(S.P[o][k].real > 1 for o in S.off), 'right': sum(S.P[o][k].real < -1 for o in S.off),
                      'paint': len(paint), 'three': sum(is_three(S.P[o][k]) for o in S.off)})
