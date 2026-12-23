@@ -7,6 +7,7 @@ Arms  a forearm or a hand that is inside another body moves out of it, the short
       IK, the hand keeps its direction). What is left is a legal light contact: LIGHT metres. Hands on the ball never move.
 Feet  two shoes in the same place: the foot that swings passes beside the planted one; of two planted feet the one that arrives later stands
       a little further out, for its whole stance, so nothing slides.
+Heads a pass that would go through a head: the defender leans out of its way.
 Toes  that snap flat in one frame at a landing take 0.1 s.
 Pelvis, trunk, ball and every mark of the play stay where they are.
 """
@@ -24,7 +25,7 @@ from behave import arm_ik, leg_ik  # noqa: E402
 from common import capsules, refresh_arm_morphs  # noqa: E402
 from engine import IX, fk  # noqa: E402
 from layers import soften_arms  # noqa: E402
-from mx import gauss, rotvec, smooth01, unit, yaw_of  # noqa: E402
+from mx import axang, gauss, rotvec, smooth01, unit, yaw_of  # noqa: E402
 
 FPS = 60
 LIGHT = {'trunk': 0.012, 'head': 0.0, 'thigh': 0.02, 'shin': 0.03, 'upperarm': 0.03, 'forearm': 0.03, 'hand': 0.03}   # m a hand may be inside
@@ -64,15 +65,15 @@ def arm_points(rig, qc, hips, sc, s):
     return np.stack([e, e + (w - e) / 3, e + (w - e) * 2 / 3, w, at(fr['palm']), at(fr['T'])], 1), np.array([0.045, 0.04, 0.038, 0.035, 0.03, 0.022]) * sc, P
 
 
-def on_ball(A, pid, n):
-    """(n, 2) weights 1 = this hand is on the ball (with some frames to both sides)"""
+def on_ball(A, pid, n, pad=10):
+    """(n, 2) weights 1 = this hand is on the ball (with `pad` frames to both sides)"""
     X = A.ball.pos
     J = A.joints(pid)
     out = np.zeros((n, 2))
     for k, s in enumerate('LR'):
         c = np.linalg.norm(J['palm' + s] - X, axis=1) < 0.19
         e = c.astype(float)
-        for d in range(1, 10):
+        for d in range(1, pad):
             e[d:] = np.maximum(e[d:], c[:-d])
             e[:-d] = np.maximum(e[:-d], c[d:])
         out[:, k] = np.clip(gauss(e[:, None], 2.5)[:, 0], 0, 1)
@@ -347,6 +348,44 @@ def toes(A, lim=1300.0):
     return c
 
 
+def dodge(A, room=0.02):
+    """a pass that would go through the head of a defender: he sees it and leans out of its way (trunk and neck, a quarter of a second)"""
+    rep, n = [], A.n
+    state = np.empty(n, object)
+    rle = A.ball.state_rle or [[0, '']]
+    for k, (i, v) in enumerate(rle):
+        state[i:rle[k + 1][0] if k + 1 < len(rle) else n] = v
+    fly = state == 'pass'
+    X = A.ball.pos
+    for pid, p in A.players.items():
+        rig = Rig.get(p.rig)
+        cap = next(c for c in capsules(A, pid) if c[0] == 'head')
+        d, v = seg(X, cap[1], cap[2])
+        g = np.where(fly, d - cap[3] - 0.121 - room, 1.0)
+        for f0, f1 in stances((g < 0).astype(float)):
+            m = f0 + int(g[f0:f1].argmin())
+            hd = 0.5 * (cap[1][m] + cap[2][m])
+            path = unit((X[min(n - 1, m + 3)] - X[max(0, m - 3)])[None])[0]
+            out = -v[m] - path * (-v[m] @ path)                                       # away from the ball, across its path
+            out = unit((out * [1, 1, 0.35])[None] + 1e-9)[0]
+            amp = float(-g[m]) + 0.01
+            w = smooth01(1 - np.abs(np.arange(n) - m) / 26.0) * 1.0
+            q = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
+            pel = A.joints(pid)['pelvis'][m]
+            nk = A.joints(pid)['neck'][m]
+            for lever, bones, share in ((hd - pel, ('spine', 'chest', 'neck', 'head', 'clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'), 0.7), (hd - nk, ('neck', 'head'), 0.3)):
+                ax = np.cross(lever, out)
+                a = min(amp * share / max(np.linalg.norm(lever), 0.1) / max(float(np.linalg.norm(np.cross(unit(lever[None])[0], out))), 0.3), np.radians(16))
+                r = axang(np.broadcast_to(unit(ax[None])[0], (n, 3)), a * w)
+                for i, b in enumerate(A.bones):
+                    if b.split('.')[0] in bones:
+                        q[:, i] = qmul(r, q[:, i])
+            ch = w > 0
+            p.q = np.where(ch[:, None, None], qmul(q, np.broadcast_to(rig.R, q.shape)), p.q)
+            rep.append({'who': pid, 't': round(m / FPS, 2), 'inside': round(float(-(g[m] + room)), 3)})
+    return rep
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--anim', required=True)
@@ -354,13 +393,13 @@ def main():
     ap.add_argument('--report')
     a = ap.parse_args()
     A = Anim.load(a.anim)
-    rep = {'play': A.play, 'feet': feet(A), 'arms': arms(A), 'toe_frames': toes(A)}
+    rep = {'play': A.play, 'dodge': dodge(A), 'feet': feet(A), 'arms': arms(A), 'toe_frames': toes(A)}
     A.save(a.out or a.anim)
     if a.report:
         with open(a.report, 'w') as f:
             json.dump(rep, f, indent=1)
     print('contacts', A.play, f"{len(rep['arms'])} arm moves, {len(rep['feet'])} foot moves")
-    for k in ('feet', 'arms'):
+    for k in ('dodge', 'feet', 'arms'):
         for x in rep[k]:
             print('  ', k, json.dumps(x))
 

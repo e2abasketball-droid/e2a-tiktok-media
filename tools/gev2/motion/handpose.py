@@ -7,7 +7,7 @@ grip   fingers round the ball: hold, gather and catch 1.0; dribbling hand 0.75 o
 open   flat hand: contest 1, defence 0.8, hands ready for a pass, guard arm and guide hand 0.6, both hands after a pass
 flick  shooting hand after the release, half a second
 fist   screener 0.8, sprint up to 0.7, hands on the ring after a two-hand dunk 0.75
-Weights of one hand add up to 1 at most and change over about 0.1 s.
+Weights of one hand add up to 1 at most and change over about 0.1 s. A hand without a job is never still: open 0.55 to 0.8, grip 0 to 0.2, slowly.
 """
 import argparse
 import json
@@ -19,6 +19,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..'))]
 from anim import Anim  # noqa: E402
+from life import drift  # noqa: E402
 from mx import gauss, smooth01  # noqa: E402
 from plan import FPS, bump, contacts, plan_paths  # noqa: E402
 from track import sample_track  # noqa: E402
@@ -118,6 +119,13 @@ def hand_weights(A, play):
             t = np.maximum(sum(W[f'{k}.{s}'] for k in KINDS), 1.0)
             for k in KINDS:
                 W[f'{k}.{s}'] = W[f'{k}.{s}'] / t
+        # no hand keeps one shape: a waiting one closes and opens a little, slowly, each in its own time (a contest and the ball are left alone)
+        r = np.random.default_rng(5200 + sorted(A.players).index(pid))
+        for s in 'LR':
+            u, z = (0.5 + 0.5 * np.clip(drift(r, n, f), -1, 1) for f in (0.40, 0.33))
+            o = W[f'open.{s}']
+            W[f'open.{s}'] = o * (1 - 0.32 * u * (1 - smooth01((o - 0.82) / 0.12)))
+            W[f'grip.{s}'] = W[f'grip.{s}'] + 0.20 * z * np.clip(1 - sum(W[f'{k}.{s}'] for k in KINDS), 0, 1)
         out[pid] = W
     return out
 
