@@ -1,0 +1,24 @@
+{
+ "id": "gev2-lab-ball", "title": "Motion and ball test: eight dribbles", "concept": "lab",
+ "teaches": "Laboratory of hands and ball, not a tactic: static dribble, walk, run, ball protected with the body, crossovers, drive with a defender, gather and shot off the dribble, one after the other.",
+ "target": "Hand and ball, state by state", "duration": 15.6, "ball": "O1", "live": true,
+ "offence": {"O1": {"at": [-4.6, 10.6], "role": "Ball handler"}},
+ "defence": {"X1": {"guards": "O1", "role": "On the ball"}},
+ "coverage": {"scheme": "man", "one_pass": "gap", "help": "none"},
+ "actions": [
+  {"id": "walk", "who": "O1", "do": "dribble", "path": [[-2.2, 11.3]], "start": 2.5, "pace": 1.3},
+  {"id": "run", "who": "O1", "do": "drive", "start": 4.8, "path": [[1.0, 11.3], [4.5, 10.3]]},
+  {"id": "shield", "who": "O1", "do": "dribble", "path": [[4.3, 9.5]], "start": 7.2, "pace": 0.5},
+  {"id": "change", "who": "O1", "do": "dribble", "path": [[4.15, 9.2]], "start": 9.5, "pace": 0.7},
+  {"id": "drive", "who": "O1", "do": "drive", "start": 11.3, "path": [[4.95, 7.7], [4.0, 5.5], [3.3, 4.6]]},
+  {"id": "shot", "who": "O1", "do": "pullup", "start": "drive.end+0.3", "contested": true}],
+ "lab": {
+  "hand": 1, "cross": ["change.start+0.6", "change.start+1.05", "drive.start-0.05"],
+  "face": [{"from": "run.end+0.25", "to": "change.start+0.05", "shield": "X1"}],
+  "tests": {"STATIC": 0.0, "WALK": "walk.start", "RUN": "run.start", "SHIELD": "run.end+0.3", "CROSSOVER": "change.start+0.3", "DRIVE": "drive.start", "GATHER": "shot.release-0.5", "SHOT": "shot.release-0.12"}},
+ "expect": [],
+ "options": [],
+ "key_moments": {"WALK": "walk.start", "RUN": "run.start", "SHIELD": "run.end+0.3", "CROSSOVER": "change.start+0.3", "DRIVE": "drive.start", "SHOT": "shot.release"},
+ "camera": {"shot": "follow the ball side, low, close", "focus": "O1"},
+ "mistakes": []
+}

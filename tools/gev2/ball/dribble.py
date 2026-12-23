@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from gev2.ball.common import E_FLOOR, G, HOLD, R, UP, hermite, lerp_at, norm, seg_dist
+from gev2.ball.common import E_FLOOR, G, HOLD, R, UP, hermite, lerp_at, norm, seg_dist, smooth
 
 E_OK = (0.76, 0.82)
 FRACTION = (0.30, 0.45)      # hand-contact share of the cycle
@@ -116,6 +116,43 @@ def plan_rhythm(t0, t1, per, first=0.16, last=0.24):
         return [0.5 * (t0 + t1)]
     k = max(1, int(round((b - a) / per)))
     return list(np.linspace(a, b, k + 1))
+
+
+# ------------------------------------------------------------------------------------------------ the rhythm of a person (V2.1)
+CONTROL, CHANGE, LONG = 0.56, 0.36, 0.60      # s between floor contacts: standing or walking, around a change of hands, a push ahead on the run
+TILT = (0.18, 0.30, 0.30)                       # palm over the front of the ball (standing), behind it (running), outside
+SPIN_PUSH = (0.55, 1.05)                       # turns per second of backspin that the hand leaves on the ball at a push (200 to 380 deg/s)
+
+
+def tempo(v):
+    """seconds between two floor contacts at a body speed v (m/s): control, a little quicker when he starts to run, long when he pushes the ball ahead"""
+    return CONTROL - 0.05 * smooth((v - 1.6) / 1.4) + (LONG - CONTROL + 0.05) * smooth((v - 3.2) / 1.6)
+
+
+def plan_natural(first, last, speed, cross, seed):
+    """floor contacts between the first and the last one: every interval has the length of its situation (tempo of the body speed, quick around a change
+    of hands) and its own small deviation (+-7 %, fixed by the seed). A change of hands stays on its second. Returns (floors, indices of the changes)"""
+    r = np.random.default_rng(seed)
+    pts = [first] + sorted(c for c in cross if first + 0.25 < c < last - 0.25) + [last]
+    out, idx = [first], []
+    for j, (a, b) in enumerate(zip(pts, pts[1:])):
+        def want(t):
+            q = float(tempo(speed(t)))
+            for c in pts[1:-1]:
+                q = q + (CHANGE + 0.03 - q) * float(smooth(1 - (abs(t - c) - 0.20) / 0.25))
+            return q
+        g, t = [], a
+        while t < b + 1.0:
+            g.append(want(min(t + 0.2, b)) * (1 + r.uniform(-0.07, 0.07)))
+            t += g[-1]
+        m = min(range(1, len(g) + 1), key=lambda q: abs(np.log((b - a) / sum(g[:q]))) + (9.0 if q > 1 and (b - a) / q < 0.335 else 0.0))      # as many as fit best
+        g = g[:m]
+        k = (b - a) / sum(g)
+        out += list(a + np.cumsum(np.array(g) * k))
+        out[-1] = b
+        if j < len(pts) - 2:
+            idx.append(len(out) - 1)
+    return [float(x) for x in out], idx
 
 
 def detect_floors(z, fps, i0, i1, zmax=0.34):
@@ -279,10 +316,12 @@ def switch_tracks(tracks, pelvis, fwd, fps, floors, sides, moves, sc=1.0):
     return out
 
 
-def palm_dir(fwd, side):
-    """unit vector ball centre -> palm for the dribbling hand: on top, slightly behind and outside"""
+def palm_dir(fwd, side, run=None):
+    """unit vector ball centre -> palm for the dribbling hand: on top, slightly behind and outside. run (n,) 0..1 = natural dribble: standing, the hand lies over the
+    top of the ball (a wrist that is bent back 40 degrees instead of 66), on the run it is behind it and pushes it ahead"""
     rt = np.stack([fwd[:, 1], -fwd[:, 0], np.zeros(len(fwd))], -1)
-    return norm(UP * 0.88 - fwd * 0.28 + rt * (0.36 if side == 'R' else -0.36))
+    back = 0.28 if run is None else (-TILT[0] + (TILT[1] + TILT[0]) * np.asarray(run))[:, None]
+    return norm(UP * 0.88 - fwd * back + rt * ((0.36 if run is None else TILT[2]) * (1 if side == 'R' else -1)))
 
 
-__all__ = ['Bounce', 'Dribble', 'solve_bounce', 'make_bounce', 'plan_rhythm', 'detect_floors', 'body_tracks', 'switch_tracks', 'palm_dir', 'STYLE', 'HOLD']
+__all__ = ['Bounce', 'Dribble', 'solve_bounce', 'make_bounce', 'plan_rhythm', 'detect_floors', 'body_tracks', 'switch_tracks', 'palm_dir', 'STYLE', 'HOLD', 'plan_natural', 'tempo']
