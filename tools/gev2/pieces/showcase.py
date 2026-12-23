@@ -4,8 +4,8 @@
   python3 tools/gev2/pieces/showcase.py /tmp/gev2/out/show/edit.json          then (cd template) scripts/gev2-bundle.sh, tools/gev2/edit_frames.py, scripts/gev2-export.mjs
 
 beats    picture                                                        play, time                       camera                                            words
-0-11     dark hall, two outlines, letters of light; lights on at 8      spain, before the first screen   above the floor, creeping; then with the ball     E2A (World Type)
-11-16    lob over the defence and the finish                            spain, lob.catch                 low, from the baseline, rim in the picture        -
+0-11     dark hall, two outlines, letters of light; lights on at 8      spain-dunk, until the screen     above the floor, creeping; then with the ball     E2A (World Type)
+11-16    lob over the defence, two-hand dunk, he hangs on the ring      spain-dunk, lob.catch            low, from the baseline, rim in the picture        -
 16-18    ten players, the captain in front                              line-up, wedge                   chest height, moving in                           01 PLAYERS
 18-28    five bodies, one after the other (2 beats each)                line-up, row                     same height and distance for all: size is real    number, position, height
 28-32    cloth, hand, shoe, face (1 beat each)                          line-up                          close                                             -
