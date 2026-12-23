@@ -1,0 +1,50 @@
+# E2A Graphics Engine V2 · contracts between modules
+
+Status: experimental, opt-in. Nothing here changes an existing composition, play file, default or published master.
+Code: `template/src/gev2/` (render), `tools/gev2/` (offline tools). Docs: `docs/graphics-engine-v2/`.
+
+```
+play JSON (tactics: tracks, ball events, screens)          unchanged, validated, the only source of basketball truth
+   |  tools/gev2/motion  (body engine V2)  or  scripts/gev2-bake-v33.mts (current engine)
+   |  tools/gev2/ball    (ball physics, possession state machine)
+   v
+baked animation  *.anim.json  (e2a.anim/v1)                deterministic, one file per play
+   |-> tools/gev2/qc            measures and validates it (same numbers for old and new engines)
+   |-> template/src/gev2        renders it with three.js / Remotion  (tiers DEVELOPMENT and PRODUCTION)
+   `-> tools/gev2/cycles        renders it with Blender Cycles        (tier CINEMATIC)
+```
+
+## 1. Baked animation `e2a.anim/v1`
+JSON; arrays are base64 of little-endian typed arrays, frame-major. Reader, writer and forward kinematics: `tools/gev2/anim.py`
+(numpy), `template/src/gev2/anim.ts` (render).
+
+| field | meaning |
+|---|---|
+| `play`, `engine`, `fps`, `n`, `duration`, `bones[27]` | `n = round(duration*fps)+1` frames; bone order as in the V3.2 rig JSON |
+| `players[id].team`, `.rig`, `.sc` | `O`/`X`; rig name (`e2a-off-v32`, `e2a-def-v32`, or a path to a rig JSON); uniform scale (rig height is 2.10 m) |
+| `.q` int16 `[n,27,4]`/32767 | WORLD rotation of every bone in play space, xyzw. Rest pose = identity change (`q = R_rest`) |
+| `.hips` f32 `[n,3]` | world position of the hips bone head |
+| `.feet` f32 `[n,2,4]` | L, R foot: ground anchor x, y, z and support 0..1 (1 = planted) |
+| `.morphNames`, `.morph` f32 `[m,n]` | corrective morph weights 0..1: `knee.L elbow.L hip.L shoulder.L trunk` ... |
+| `.cloth` f32 `[n,2,6]` | jersey, shorts: sway x y z (m), twist (rad), flutter, phase |
+| `.tags` | optional run-length list `[[frame, "run"], ...]` with the locomotion state |
+| `ball.pos` f32 `[n,3]`, `.holder`, `.flight`, `.state`, `.spin` | centre; run-length lists; optional state machine labels; optional orientation xyzw |
+
+Play space: metres, x across, y from the baseline to half court, z up, hoop at (0, 1.575, 3.05), backboard plane y = 1.2.
+three.js position = (x, z, -y); quaternion = (qx, qz, -qy, qw). A rest pose faces -y, left side at +x.
+
+## 2. Athlete meshes
+Skinned GLB with the 27 bones above (same names, hierarchy and rest frames as `e2a-off-v32.rig.json`; a profile with other
+proportions ships its own rig JSON next to the GLB). Mesh and material names are API: `E2A_skin E2A_jersey E2A_shorts E2A_trim
+E2A_sock E2A_shoe E2A_sole E2A_hair E2A_brow E2A_eye E2A_accessory`. Jersey UV: cylinder, front number centred at u = 0.25,
+back number at u = 0.75, v grows downwards. New assets live in `template/public/gev2/`.
+
+## 3. Rules for everybody
+- PUBLIC repository: no secrets, personal data, third-party footage or frames, real player likeness. Third-party data only with a
+  licence that allows commercial use, written down in `docs/graphics-engine-v2/LICENSES.md`.
+- Opt-in only. Do not edit existing plays, engine defaults, brand assets or anything under `media/`.
+- Brand: navy `#0B1C3D`, gold `#C9A24D`, deep gold `#A9842F`, white; red only for defensive errors; Anton + Inter; logo
+  `template/public/brand/e2a-logo-2026.png` only. On-screen text in English. No ball-bounce sound, ever.
+- Basketball first: attackers and defenders keep the authored tactics; a defender reacts to the ball and the attacker, never drifts
+  to a preset spot; screens are legal (set, feet on the floor, no moving, no interpenetration).
+- Measure before claiming: numbers come from a script in this repo; anything judged by eye says so.
