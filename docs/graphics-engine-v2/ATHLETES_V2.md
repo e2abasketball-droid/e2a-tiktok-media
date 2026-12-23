@@ -16,11 +16,11 @@ pipeline are untouched. Files in `template/public/gev2/athletes/`, code in `tool
 
 | Profile | Height | Shoulder joints | Arm (shoulder-wrist) | LOD0 triangles / MB | LOD1 triangles / MB |
 |---|---|---|---|---|---|
-| `base` | 1.88 m | 0.44 m | 0.56 m | 25,581 / 1.46 | 5,948 / 0.38 |
-| `escolta` | 1.96 m | 0.47 m | 0.59 m | 24,614 / 1.44 | 5,903 / 0.39 |
-| `alero` | 2.02 m | 0.49 m | 0.61 m | 22,697 / 1.27 | 5,183 / 0.33 |
-| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 22,697 / 1.26 | 5,183 / 0.32 |
-| `pivot` | 2.13 m | 0.55 m | 0.64 m | 24,980 / 1.45 | 6,131 / 0.41 |
+| `base` | 1.88 m | 0.44 m | 0.56 m | 25,517 / 1.46 | 5,949 / 0.38 |
+| `escolta` | 1.96 m | 0.47 m | 0.59 m | 24,550 / 1.43 | 5,904 / 0.39 |
+| `alero` | 2.02 m | 0.49 m | 0.61 m | 22,633 / 1.26 | 5,184 / 0.32 |
+| `ala-pivot` | 2.07 m | 0.52 m | 0.62 m | 22,633 / 1.25 | 5,184 / 0.32 |
+| `pivot` | 2.13 m | 0.55 m | 0.64 m | 24,916 / 1.44 | 6,132 / 0.40 |
 
 Textures: 5.5 MB in total for six characters, six clean tones and four kits.
 
@@ -55,7 +55,7 @@ $B build_a4.py --lod 0,1                  # 30-50 s: five profiles, LOD1, extras
 python3 textures.py                       # 60-90 s: skin, cloth normals / AO, kits, shoes, small maps (`guide` = UV guide)
 $B build_a4.py --lod 0,1                  # only the first time: GLBs reference the textures that exist
 python3 a4look.py                         # materials.json
-$B qa_a4.py                               # skin through cloth in 100 animation frames per profile
+$B qa_a4.py                               # skin through cloth in 120 animation frames per profile
 python3 shots.py pose /tmp/p.json && $B view.py /tmp/p.json      # proof renders (view.py = pose viewer); sheets.py joins them
 python3 three_check.py out.png semi [lod1] [close]               # the same poses in real three.js (headless Chrome, local server)
 ```
@@ -66,6 +66,8 @@ python3 three_check.py out.png semi [lod1] [close]               # the same pose
 - **Skinning** (`build_a4.py`): MakeHuman weights on 27 bones, spread round the joints; jersey hangs from chest and clavicles, shorts from
   hips and thighs. Correctives = delta mush in the key pose + push out of the posed body, carried back with a damped inverse. Skin under
   the kit takes the weights and correctives of the cloth above it. Skin that can never be seen is removed.
+- **Accessories**: arm and knee sleeve are the skin surface itself moved out 3 mm (same weights and correctives, clean cut edges); headband
+  and wristbands are tubes fitted to the body.
 - **Hair**: buzz and fade are painted; twists, curls and afro add low-poly volumes over the painted scalp, so there is no cap edge.
 
 ## Body parameters
@@ -73,28 +75,31 @@ Macro and local targets with their weights are in `a4lib.py` (`PROFILES`): muscl
 (0.72 + 0.16 average-muscle / max-weight), torso width from 0.15 to 0.95, forearm length up to +0.28, head size down with height.
 
 ## Measured
-Skin that comes through the kit (`qa_a4.py`, 100 frames of five baked plays per profile; about 510 skin vertices lie under the cloth):
+Skin that comes through the kit (`qa_a4.py`, 120 frames of the baked plays per profile; about 460 skin vertices lie under the cloth):
 
 | Profile | median of vertices > 2 mm outside | 95th percentile | typical worst vertex |
 |---|---|---|---|
-| `base` | 0.38 % | 4.17 % | 4.5 mm |
-| `escolta` | 0.38 % | 3.82 % | 5.0 mm |
-| `alero` | 0.39 % | 3.72 % | 5.8 mm |
-| `ala-pivot` | 0.58 % | 3.9 % | 7.8 mm |
-| `pivot` | 0.59 % | 3.57 % | 7.1 mm |
+| `base` | 0.00 % | 1.08 % | 1.4 mm |
+| `escolta` | 0.11 % | 1.29 % | 1.9 mm |
+| `alero` | 0.00 % | 1.09 % | 1.7 mm |
+| `ala-pivot` | 0.00 % | 1.09 % | 0.0 mm |
+| `pivot` | 0.00 % | 0.88 % | 0.1 mm |
 
-The three worst frames were rendered and looked at: no skin comes through. The count comes from crossed legs (the thigh of one leg is
-measured against the shorts of the other), so the real number is lower.
+The worst frame of all profiles is `spain-a-roll-ss` X2 f44 (3.4-3.9 % of the vertices, 29-42 mm): the legs cross and the thigh of one leg
+goes through the shorts of the other, which is in the animation. Six of the worst frames were rendered and looked at; an earlier build
+showed skin at the crotch in a wide stance (X2 f192), that skin is now removed and the frame is clean.
 
 ## Proof images
 `docs/graphics-engine-v2/athletes/*.jpg`: old against new, profiles, heads, kits, finishes, stress poses, accessories and LOD, real three.js.
-The old player in 01 and 02 is the same GLB in the same viewer with simple materials, not a production frame.
+The old player in 01 and 02 is `e2a_player_off_v32_fbcv.glb` (the variant with straps) in the same viewer with simple materials, not a
+production frame.
 
 ## Known limits
 - Heads are good at 60-250 px; closer than that the hair volumes show facets and the skin has no real pores on the light tones.
 - The hands keep the rest curl of the 27-bone rig (three finger bones), nails are not modelled.
 - With the thigh above horizontal the leg opening shows the inside of the shorts (dark, no hole). The cloth does not react to motion by
   itself: use the existing hem spring with `_e2a_hem`.
+- LOD1 is for players below about 250 px: from close its strap edges have small nicks and the neck line is angular.
 - Jersey over the back of the waistband: the blouse covers part of the elastic; in some poses the visible part looks like a small block.
 - The proof renders are Cycles (soft studio light), not the engine. `09_three_js.jpg` and `10_three_js_close.jpg` are plain three.js with a
   room environment, not the E2A court lighting. The production components (`SkinnedAthlete.tsx`) were not changed or run with these files.
