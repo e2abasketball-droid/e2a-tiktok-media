@@ -9,6 +9,7 @@
   python3 tools/gev2/edit_sheets.py spec demo > demo.json   the demo edit as JSON (render it with template/scripts/gev2-export.mjs)
   python3 tools/gev2/edit_sheets.py spec cuts > cuts.json   all transitions one after the other over the plates, with their names
   python3 tools/gev2/edit_sheets.py contact clip.mp4 out.jpg [0.4,1.5,2.7]   frames of a finished clip, 360 px wide like a phone
+  python3 tools/gev2/edit_sheets.py contrast frame.jpg [x0,y0,x1,y1]         white text against what lies beside it (WCAG ratio; box in shares of the frame, default the subtitles)
 Environment: SERVE (bundle, default /tmp/gev2/bundle/edit), OUT (default /tmp/gev2/out/edit), SCALE. Renders go through tools/gev2/lock.sh.
 A sheet is ONE edit of which only the needed frames are rendered (gev2-export.mjs --worker, job with `pick`): the page, the fonts and the athletes
 are loaded once. MODE=jobs only writes the job files (when the queue is managed by hand), MODE=sheet only puts pictures that exist on the sheet.
@@ -280,6 +281,21 @@ def contact(clip, out, seconds=''):
     sheet(files, [f'{f / fps:.2f} s' for f in at], min(6, len(files)), (360, round(360 * h / w)), out)
 
 
+def contrast(file, box='.24,.695,.68,.77'):
+    """median luminance of the letters against the median of the ring 1 to 4 px around them, at 540 px width"""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    im, q = Image.open(file).convert('RGB'), [float(x) for x in box.split(',')]
+    W, H = im.size
+    im = im.crop((int(q[0] * W), int(q[1] * H), int(q[2] * W), int(q[3] * H)))
+    v = np.asarray(im.resize((round(im.width * 540 / W), round(im.height * 540 / W)), Image.LANCZOS), np.float32) / 255
+    L = np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4) @ np.array([.2126, .7152, .0722])
+    text = Image.fromarray(((L > .72) * 255).astype(np.uint8))
+    near, core = (np.asarray(text.filter(ImageFilter.MaxFilter(k))) > 0 for k in (9, 3))
+    a, b = float(np.median(L[L > .72])), float(np.median(L[near & ~core]))
+    print(f'{Path(file).name}: letters {a:.2f}, beside {b:.3f}, contrast {(a + .05) / (b + .05):.1f}:1')
+
+
 def eval_rate(clip):
     a, b = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', clip], capture_output=True, text=True, check=True).stdout.strip().strip(',').split('/')
     return int(a) / int(b)
@@ -307,4 +323,4 @@ def reel():
 
 if __name__ == '__main__':
     cmd, rest = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
-    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest), 'formats': formats, 'world': lambda: world(rest), 'contact': lambda: contact(*rest), 'spec': lambda: print(json.dumps(reel() if rest[:1] == ['cuts'] else demo()))}.get(cmd, lambda: sys.exit(__doc__))()
+    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest), 'formats': formats, 'world': lambda: world(rest), 'contact': lambda: contact(*rest), 'contrast': lambda: contrast(*rest), 'spec': lambda: print(json.dumps(reel() if rest[:1] == ['cuts'] else demo()))}.get(cmd, lambda: sys.exit(__doc__))()
