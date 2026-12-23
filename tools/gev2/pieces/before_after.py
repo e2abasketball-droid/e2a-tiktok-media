@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BEFORE / NOW, 23.6 s: the engine of today's videos and Graphics Engine V2 on the same path, six chapters.
+"""BEFORE / NOW, 31.5 s: the engine of today's videos and Graphics Engine V2 on the same path, eight chapters.
 
   python3 tools/gev2/pieces/before_after.py edit.json [--no-music]     writes the edit (Gev2Edit) and says which old pictures are missing
   python3 tools/gev2/compare.py plates                                 old engine pictures into /tmp/gev2/seq (goes on where it stopped)
@@ -12,9 +12,11 @@
 | 1 | Players     | hammer: catch in the corner, shot             | whole body from the baseline, slow push           | body, face, hands, cloth                                  |
 | 2 | Movement    | iso: crossover, first defender beaten, shot   | medium, beside the pair                           | weight, feet, ball in the hand                            |
 | 3 | The screen  | Spain: two screens, lob, finish               | elevated, basket up                               | contact of the bodies, who is free                        |
-| 4 | Light       | rotation: corner to wing, three               | low behind the shooter, rim and stands in sight   | one strong key against even light (look `cinematic3d`)    |
-| 5 | Camera      | zone: pass inside, finish                     | before: old automatic framing, now: smart camera  | size of the two who matter. The only chapter where the camera changes: that is its subject |
-| 6 | Explanation | Spain: the read, time stands still, then the lob | high, behind the ball handler, slow turn      | dashed lines and pins against two passes in the air, the right one locks in |
+| 4 | Court       | nobody on the floor                           | from the floor up to the whole paint              | wood, lines, paint, varnish, basket, hall                 |
+| 5 | Materials   | hammer: ball in the hands, almost still       | close, slow walk round the ball                   | leather, skin, cloth, number                              |
+| 6 | Light       | rotation: corner to wing, three               | low behind the shooter, rim and stands in sight   | one strong key against even light (look `cinematic3d`)    |
+| 7 | Camera      | zone: pass inside, finish                     | before: old automatic framing, now: smart camera  | size of the two who matter. The only chapter where the camera changes: that is its subject |
+| 8 | Explanation | Spain: the read, time stands still, then the lob | high, behind the ball handler, slow turn      | dashed lines and pins against two passes in the air, the right one locks in |
 
 One chapter = 118 frames = two bars of cine-07 (122 bpm): old for three beats, 12 frames of `goldSweep`, new for five beats, hard cut. Time and camera run on through
 the change: the old pictures are frames 0-49 of the path, the new shot starts at frame 38 of the same path. Words: BEFORE / NOW with the name of the chapter, nothing else,
@@ -33,15 +35,19 @@ s = lambda f: round(f / 30, 4)            # noqa: E731
 CHAPTERS = [('players', 'Players', 'signatureV2', [(['O2'], 'start')]),
             ('iso-close', 'Movement', 'signatureV2', [(['O2', 'X2'], 'start'), (['O2'], 'ADVANTAGE')]),
             ('spain-wide', 'The screen', 'signatureV2', [(['O1', 'O5', 'X1'], 'start'), (['O1', 'O2', 'O5', 'X5'], 'contact.back'), (['O5', 'X5'], 'lob.catch')]),
+            ('court', 'Court', 'signatureV2', []),
+            ('materials', 'Materials', 'signatureV2', [(['O2'], 'start')]),
             ('light', 'Light', 'cinematic3d', [(['O3'], 'start')]),
             ('camera', 'Camera', 'signatureV2', [(['O1', 'O4'], 'start'), (['O4'], 'dump.release')]),
             ('read', 'Explanation', 'signatureV2', [(['O1', 'O4', 'O5'], 'start'), (['O5'], 'LOB')])]
 
-BOARDS = ('spain-wide',)                   # chapters where the new hall has letters behind the word: a shade under it (the old hall has none)
+BOARDS = ('spain-wide', 'court')                   # chapters where the new hall has letters behind the word: a shade under it (the old hall has none)
 
 
 def essential(pid, who):
     """[(players, mark), ...] -> the list of the camera checks, by play second"""
+    if not who:
+        return []
     M, end = K.play(pid)['marks'], 99
     t = [M[m] for _, m in who] + [end]
     return [{'ids': ids, 't0': a, 't1': b} for (ids, _), a, b in zip(who, t, t[1:])]
@@ -64,7 +70,11 @@ def new_shot(name, style, cam):
     for k in ('floor', 'fx', 'labels', 'calm'):
         if p.get(k):
             shot[k] = p[k]
-    shot['intel'], shot['cam'] = K.intel(p['play']), cam
+    if (K.PLAYS / f"{p['play']}.intel.json").exists():
+        shot['intel'] = K.intel(p['play'])
+    if p.get('empty'):
+        shot['players'] = {k: {'hide': True} for k in shot['play']['tracks']}      # nobody on the court
+    shot['cam'] = cam
     return shot
 
 
@@ -73,7 +83,7 @@ def build(music=True):
     for i, (name, title, style, who) in enumerate(CHAPTERS):
         d, p = K.SEQ / f'old-{name}', K.path(name)
         missing += [f'{name}/{f:04d}' for f in range(OLD_N) if not (d / f'{f:04d}.jpg').exists()]
-        cam = {'why': p['what'], 'essential': essential(p['play'], who), 'allow': ['line', 'angle', 'flight', 'contact']}      # every chapter is another play: nothing to match at its cut
+        cam = {'why': p['what'], 'essential': essential(p['play'], who), 'allow': ['line', 'angle', 'flight', 'contact'], **({'role': 'detail'} if name in ('court', 'materials') else {})}      # every chapter is another play: nothing to match at its cut
         # an old shot is a moving picture; anim and camera only tell the checks what is in it
         shots.append(dict(K.new_spec(dict(p, seconds=s(OLD_N))), still=f'gev2/seq/old-{name}/####.jpg', stillN=OLD_N, cam=cam))
         shots.append(new_shot(name, style, cam))
@@ -84,11 +94,15 @@ def build(music=True):
             layers.append({'type': 'shade', 't0': s(mid), 't1': s(at + BAR2), 'args': {'k': 0.85}})
         layers += [word('Before', at, mid), word('Now', mid + 3, at + BAR2 - 1, gold=True)]
         at += BAR2
-    # logo: not over the basket of the old picture in chapter 5, and not in the last chapter, where its place belongs to the label of the corner player
-    layers += [{'type': 'mark', 't0': s(a), 't1': s(b), 'args': {'y': 0.148}} for a, b in ((START, 4 * BAR2), (4 * BAR2 + START + SWEEP // 2, 5 * BAR2))]
+    # logo: not over the basket of the old picture in `camera`, and not in the last chapter, where its place belongs to the label of the corner player
+    c = [n for n, *_ in CHAPTERS].index('camera')
+    layers += [{'type': 'mark', 't0': s(a), 't1': s(b), 'args': {'y': 0.148}} for a, b in ((START, c * BAR2), (c * BAR2 + START + SWEEP // 2, (c + 1) * BAR2))]
     E = {'format': 'reel', 'fps': 30, 'tier': 'PRODUCTION', 'shots': shots, 'cuts': cuts, 'layers': layers}
-    if music:       # the climax of the track (17.7 s) falls on the change of chapter 5
-        E['audio'] = {'src': 'music/cinematic/cine-07.mp3', 'from': K.r3(17.7 - s(4 * BAR2 + START + SWEEP // 2)), 'fadeIn': 0.05, 'fadeOut': 1.2}
+    if music:       # 122 bpm, a chapter = 8 beats. Beats 9 to 24 are played twice, so the climax of the track (beat 36, 17.73 s) falls on the change of the chapter `camera`
+        beat = lambda n: 0.03 + n * 60 / 122      # noqa: E731
+        a, z, src = 17.73 - s((c - 2) * BAR2 + START + SWEEP // 2), beat(25), 'music/cinematic/cine-07.mp3'
+        E['audio'] = [{'src': src, 'from': K.r3(a), 'at': 0.0, 'dur': K.r3(z - a + 0.004), 'fadeIn': 0.05, 'fadeOut': 0.01},
+                      {'src': src, 'from': K.r3(beat(9) - 0.008), 'at': K.r3(z - a - 0.008), 'fadeIn': 0.006, 'fadeOut': 1.2}]
     return E, missing, at
 
 

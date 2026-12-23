@@ -15,7 +15,9 @@ export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg
   /** what makes a bowl a real house: tunnels beside the basket, table side with benches, photographers, TV cameras, cube, banners */
   house?: boolean;
   /** studio: distance of the side walls (default 13.4): farther out for a camera that looks from the sideline across the whole floor */
-  side?: number};
+  side?: number;
+  /** false = a set without a basket (portraits) */
+  basket?: boolean};
 export const ARENAS = {
   proArena: {kind: 'bowl', bg: '#070C1A', crowd: 0.86, seat: '#14264D', step: '#1A2238', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.6, boards: true, truss: true, house: true},
   darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05, roof: 0.35, roofColor: '#BFD2FF', house: true},
@@ -302,7 +304,9 @@ export class Arena {
     if (o.crowdRim) this.rim.value.set(o.crowdRim[0]).multiplyScalar(o.crowdRim[1]);
     this.base = {dim: o.crowdLight, rim: this.rim.value.clone()};
     this.sky(cfg);
+    const first = this.group.children.length;
     this.basket(cfg);
+    if (cfg.basket === false) this.group.children.slice(first).forEach((o) => { o.visible = false; });
     if (cfg.kind === 'bowl') this.bowl(cfg, o.density);
     if (cfg.house) this.house(cfg);
     if (cfg.boards) this.boards(cfg);

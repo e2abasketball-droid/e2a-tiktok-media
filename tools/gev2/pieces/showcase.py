@@ -22,6 +22,7 @@ Music: cinematic/cine-10. Its bars are played in the order 2-5, 8-15, 8-19, 18-2
 worlds), 104 and 112 (last stroke). To make the film for other plays: change the play ids and the marks in the table of shots below; cameras find their players themselves.
 """
 import json
+import math
 import pathlib
 import sys
 
@@ -30,7 +31,7 @@ from beatfilm import ANIM, Film, Look, Stage, blend, ride  # noqa: E402
 
 SEQ = pathlib.Path('/tmp/gev2/seq')
 FORM = [(8, 24), (32, 64), (32, 80), (72, 88)]
-WORLDS = ['signatureV2', 'nightGlass', 'goldenHour', 'darkElite', 'whiteLab', 'cinematic3d', 'tacticalPro', 'hybridBroadcast']
+WORLDS = [('signatureV2', 'Signature'), ('nightGlass', 'Night glass'), ('goldenHour', 'Golden hour'), ('darkElite', 'Dark elite'), ('whiteLab', 'White lab'), ('cinematic3d', 'Cinematic'), ('tacticalPro', 'Tactical'), ('hybridBroadcast', 'Broadcast')]
 HEIGHT = {'O1': '1.88', 'O2': '1.96', 'O3': '2.02', 'O4': '2.07', 'O5': '2.13'}          # metres, ATHLETES_V2.md
 LIGHT = 'tacticalPro'             # style of the portraits and close-ups: a calm wall, every skin tone reads
 
@@ -59,37 +60,59 @@ def opening():
     F.shot('dark', 0, 11, play=spain, time=[(0, 'pnr.set-1.12'), (7, 'pnr.set-0.32'), (8, 'pnr.set-0.08'), (11, 'pnr.end+0.03')],          # the lights go on when the screen stands
            cam=follow,
            style='signatureV2',
-           house=[{'at': 0, 'rim': 0.55, **dark}, {'at': 1.5, 'rim': 1.0, **dark}, {'at': 7.86, 'rim': 1.0, **dark}, {'at': 8.0, 'rim': 1.0, 'key': 1.0, 'hall': 1.0}],
+           house=[{'at': 0, 'rim': 1.7, 'key': 0.0, 'hall': 0.12}, {'at': 2, 'rim': 1.35, 'key': 0.0, 'hall': 0.06}, {'at': 7.86, 'rim': 1.2, **dark}, {'at': 8.0, 'rim': 1.0, 'key': 1.0, 'hall': 1.0}],      # the first frame is a picture: two lit edges and the lamps in the varnish
            fx=[{'fx': 'worldType', 'beats': [0, 11], 'args': {'lines': ['E2A'], 'fit': 0.68, 'fitAt': 1.9, 'at': [0, -0.6], 'z': 1.86, 'look': 'light', 'fromBeat': 1, 'everyBeat': 1, 'toBeat': 8, 'in': 0.02, 'out': 0.01, 'gleam': 0}}],
            judge=note('action', 'the ball handler in the dark, then with him to the screen', 'O1', 'contact', 'flight'))
     F.shot('lob', 11, 16, play=spain, cut='whip',
            time=[(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.14'), (14, 'finish.make'), (14.8, 'finish.make+0.10'), (16, 'finish.letgo+0.02')] if dunk else [(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.04'), (16, 'finish.make+0.14')],
-           cam=Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(128, 150), pitch=93, fov=46, tall=0.78, wide=0.74, at=(0.5, 0.51), calm=0.6), style='signatureV2',
+           cam=blend(Look(['O5', 'ball'], yaw=(136, 150), pitch=92, fov=46, tall=0.60, wide=0.72, at=(0.5, 0.56), calm=0.5), Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(136, 150), pitch=93, fov=46, tall=0.80, wide=0.76, at=(0.5, 0.51), calm=0.5), 11.4, 13.6),      # large at the catch, then up with him
+           style='signatureV2',
            judge=note('action', 'the whip goes with the lob to the rim', 'O5', 'contact', 'flight', 'line'))
 
 
-def players():
-    row, wedge = 'gev2-lineup', 'gev2-lineup-wedge'
-    if not (ANIM / f'{row}.anim.json').exists():
-        return players_without_lineup()
-    F.shot('team', 16, 18, play=wedge if (ANIM / f'{wedge}.anim.json').exists() else row, time=[(16, 0.9), (18, 1.7)],
-           cam=Look(['O1:core'], yaw=(-7, 2), pitch=88, fov=52, tall=0.60, wide=0.96, at=(0.5, 0.56), push=(1.16, 1.0), low=0.3), style='cinematic3d',
-           judge=note('intro', 'ten different bodies', 'O1'))
-    S = Stage.get(row)
-    for i in range(1, 6):               # the same height, distance and lens for everybody: who is taller stands higher in the picture
-        b, x = 16 + 2 * i, float(S.points([f'O{i}:chest'], [2.0])[0].mean(0)[0])
-        y = float(S.points([f'O{i}:chest'], [2.0])[0].mean(0)[1])
-        side = 1 if i % 2 else -1
+SET = {         # media day: a dark set without a basket, navy glass under the feet, one warm key, gold and cool rim (light preset `mediaDay`)
+    'arena': {'kind': 'minimal', 'bg': '#0A1733', 'bgTop': '#02050C', 'basket': False}, 'light': 'mediaDay', 'grade': 'signatureV2', 'dof': {'aperture': 0.12, 'range': 0.5},
+    'court': {'wood': 'navyGlass', 'line': '#0E2A4B', 'key': '', 'apron': '', 'circle': '', 'surround': '#0C2240', 'logo': {'center': 0, 'apron': 0, 'key': 0}, 'word': '', 'identity': {'inlay': '', 'motto': 0, 'stain': 0}, 'halo': 0,
+              'varnish': {'lobe': 0.06, 'sheen': 0.5, 'mirror': 1.2}}}
+NUM = {'O1': '4', 'O2': '11', 'O3': '23', 'O4': '8', 'O5': '15'}
 
-        def portrait(S, sec, t_of, x=x, y=y, side=side):
+
+def players():
+    """media day: the five together (who is how tall), then one after the other in front of his number, then what he is made of"""
+    five = 'gev2-lineup-five'
+    if not (ANIM / f'{five}.anim.json').exists():
+        return players_without_lineup()
+    S = Stage.get(five)
+    media = S.play['gev2']['media']
+    look = dict(style='signatureV2', overrides=SET)
+    F.shot('team', 16, 19, play=five, time=[(16, 1.1), (19, 2.55)], cam=Look(['O1:core', 'O2:core', 'O3:core', 'O4:core', 'O5:core'], yaw=(-5, 3), pitch=90, fov=28, tall=0.62, wide=0.90, at=(0.5, 0.50), push=(1.05, 1.0), low=0.3), **look,
+           house=[{'at': 0, 'key': 0.0, 'rim': 1.5, 'hall': 0.25}, {'at': 0.8, 'key': 0.0, 'rim': 1.5, 'hall': 0.25}, {'at': 1.0, 'key': 1.0, 'rim': 1.0, 'hall': 1.0}],      # five outlines, then the light
+           judge=note('intro', 'five different bodies, the same light, real heights', 'O1 O2 O3 O4 O5', 'size'))
+    for i in range(1, 6):               # the same height, distance and lens for everybody: who is taller stands higher in the picture
+        b, me = 17 + 2 * i, f'O{i}'
+        x, y = (float(v) for v in S.points([f'{me}:pelvis'], [4.8])[0].mean(0)[:2])
+        yaw, dist, h = media['yaw'][me], media['dist'], media['height']
+
+        def portrait(S, sec, t_of, x=x, y=y, yaw=yaw):
             n = len(sec)
-            return [{'type': 'orbit', 'target': [round(x, 4), round(y, 4), 1.50], 'dist': round(3.28 - 0.2 * k / n, 4), 'pitch': 88, 'yaw': round(side * (9 - 4 * k / n), 3), 'fov': 32} for k in range(n)]
-        F.shot(f'five{i}', b, b + 2, play=row, time=[(b, f'look.O{i}+0.25'), (b + 2, f'look.O{i}+1.2')], cam=portrait, style=LIGHT, judge=note('detail', 'one body, his number, position and height', '', 'angle'))
-    F.shot('cloth', 28, 29, play=row, time=[(28, 2.0), (29, 2.3)], cam=Look(['O2:shL', 'O2:shR'], yaw=(34, 24), pitch=85, fov=26, tall=0.9, wide=1.12, at=(0.52, 0.20), calm=0.1), style=LIGHT, judge=CLOSE)
-    F.shot('hand', 29, 30, play=row, time=[(29, 2.0), (30, 2.3)], cam=Look(['ball'], yaw=(-70, -76), pitch=84, fov=28, tall=0.40, wide=0.56, at=(0.47, 0.50), calm=0.1), style=LIGHT, judge=CLOSE)
-    F.shot('shoe', 30, 31, play=row, time=[(30, 2.0), (31, 2.3)], cam=Look(['O1:feet'], yaw=(-62, -70), pitch=83, fov=28, tall=0.3, wide=0.6, at=(0.5, 0.6), calm=0.1, low=0.08), style=LIGHT, judge=CLOSE)
-    F.shot('face', 31, 32, play=row, time=[(31, 'look.O4+0.4'), (32, 'look.O4+0.7')], cam=Look(['O4:face'], yaw=(14, 8), pitch=88, fov=26, tall=0.42, wide=0.8, at=(0.5, 0.46), calm=0.1), style=LIGHT, judge=CLOSE)
-    F.layer('lineup', 18, 28, items=[{'id': f'O{i + 1}', 'role': ROLE[f'O{i + 1}'], 'line': f"{HEIGHT[f'O{i + 1}']} m", 'at': round(F.s(2 * i), 4)} for i in range(5)])
+            return [{'type': 'orbit', 'target': [round(x, 4), round(y, 4), 1.24], 'dist': round(dist + 0.12 - 0.24 * k / n, 4), 'pitch': 91.0, 'yaw': round(yaw + (1.6 if yaw < 0 else -1.6) * (2 * k / n - 1), 3), 'fov': 26} for k in range(n)]
+        back = [round(x + 2.7 * math.sin(math.radians(yaw)), 3), round(y - 2.7 * math.cos(math.radians(yaw)), 3)]
+        F.shot(f'five{i}', b, b + 2, play=five, time=[(b, 'portrait'), (b + 2, 'portrait+0.9524')], cam=portrait, **look, players={q: {'hide': True} for q in ROLE if q != me},
+               fx=[{'fx': 'worldType', 'args': {'lines': [NUM[me]], 'at': back, 'fit': 0.98, 'maxH': 2.75, 'colors': {'front': '#0A1D3F', 'side': '#D9A642', 'rough': 0.55, 'glow': 0.06, 'sideGlow': 0.55}, 'from': -0.1, 'in': 0.05, 'stagger': 0, 'gleam': 0}}],
+               judge=note('detail', 'one body, his number, position and height', '', 'angle', 'line'))
+    solo = lambda who: dict(look, players={q: {'hide': True} for q in ROLE if q != who})      # noqa: E731
+    def close(what, yaw, dist, pitch=89, fov=26, dx=0.0, dz=0.0, t=5.5):
+        """a close-up at a fixed distance: the lens walks a little round the thing (metres to the right and up from it)"""
+        def cam(S, sec, t_of):
+            p, n = S.points([what], [t])[0].mean(0), len(sec)
+            r = [-math.cos(math.radians(yaw[0])), -math.sin(math.radians(yaw[0]))]
+            return [{'type': 'orbit', 'target': [round(float(p[0]) + dx * r[0], 4), round(float(p[1]) + dx * r[1], 4), round(float(p[2]) + dz, 4)], 'dist': round(dist * (1 - 0.04 * k / n), 4), 'pitch': pitch, 'yaw': round(yaw[0] + (yaw[1] - yaw[0]) * k / n, 3), 'fov': fov} for k in range(n)]
+        return cam
+    F.shot('cloth', 29, 30, play=five, time=[(29, 5.4), (30, 5.7)], cam=close('O2:chest', (-30, -24), 1.75, dz=-0.02), **solo('O2'), judge=CLOSE)
+    F.shot('hand', 30, 31, play=five, time=[(30, 5.4), (31, 5.7)], cam=close('ball', (-34, -26), 1.45, pitch=86), **solo('O1'), judge=CLOSE)
+    F.shot('face', 31, 32, play=five, time=[(31, 5.2), (32, 5.5)], cam=Look(['O5:face'], yaw=(20, 15), pitch=89, fov=26, tall=0.40, wide=0.8, at=(0.5, 0.46), calm=0.1), **solo('O5'), judge=CLOSE)
+    F.layer('heights', 17.05, 18.9, items=[{'id': f'O{i}', 'text': HEIGHT[f'O{i}'], 'z': round(float(HEIGHT[f'O{i}']) + (0.16 if i in (1, 5) else 0.10), 2)} for i in range(1, 6)])
+    F.layer('lineup', 19, 29, num=False, items=[{'id': f'O{i + 1}', 'role': ROLE[f'O{i + 1}'], 'line': f"{HEIGHT[f'O{i + 1}']} m", 'at': round(F.s(2 * i), 4)} for i in range(5)])
 
 
 def players_without_lineup():
@@ -106,7 +129,7 @@ def players_without_lineup():
 def movement():
     F.shot('dribble', 32, 35, play='gev2-iso', time=[(32, 'probe.start+0.15'), (35, 'drive.start-0.07')], cam=Look(['O2:handR', 'O2:knL', 'O2:knR', 'O2:toeL', 'O2:toeR'], yaw=(98, 88), pitch=84, fov=30, tall=0.60, wide=0.84, at=(0.5, 0.55), calm=0.9, hold=0.7, low=0.24), style='signatureV2',
            judge=CLOSE)
-    F.shot('crossover', 35, 40, play='gev2-iso', time=[(35, 'drive.cross-0.43'), (36, 'drive.cross-0.27'), (39, 'drive.cross+0.21'), (40, 'drive.cross+0.61')], cam=Look(['O2', 'X2:core', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.5, 0.55), calm=1.1), style='signatureV2',
+    F.shot('crossover', 35, 40, play='gev2-iso', time=[(35, 'drive.cross-0.43'), (36, 'drive.cross-0.27'), (39, 'drive.cross+0.21'), (40, 'drive.cross+0.61')], cam=blend(Look(['O2', 'X2:core', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.5, 0.55), calm=0.9), Look(['O2', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.52, 0.55), calm=0.6), 37.6, 39.6), style='signatureV2',
            judge=note('detail', 'the ball changes the hand, the defender loses his balance', 'O2 X2', 'angle'))
     F.shot('feet', 40, 42, play='gev2-hammer', time=[(40, 'jab.start+0.05'), (42, 'jab.end-0.04')], cam=Look(['O1:toeR', 'O1:heelR', 'O1:anR'], yaw=(50, 42), pitch=82, fov=28, tall=0.9, wide=0.18, at=(0.54, 0.66), calm=0.4, hold=1, low=0.24), style='signatureV2',
            judge=CLOSE)
@@ -120,11 +143,11 @@ def screens():
     F.shot('hammer', 48, 54, play='gev2-hammer', time=[(48, 'drive.start+0.15'), (54, 'skip.release-0.08')], cam=Look(['O1:core', 'O4:core', 'X2:core', 'O2:core', 'ball'], yaw=(64, 72), pitch=(56, 49), fov=42, tall=0.74, wide=0.90, at=(0.5, 0.54), calm=1.0), style='signatureV2',
            effects=[{'effect': 'helpCommit', 'event': 'help_commit-5', 'beats': [2.0, 5.0]}],
            judge=note('tactical', 'drive, help comes, the weak side moves', 'O1 O4 X2 O2'))
-    F.shot('contact', 54, 58, play='gev2-hammer', time=[(54, 'contact.ham-0.14'), (58, 'skip.catch-0.07')], cam=Look(['O4:core', 'X2:core', 'O2:core'], yaw=(96, 87), pitch=85, fov=34, tall=0.56, wide=0.88, at=(0.5, 0.55)), style='signatureV2',
-           effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [1.15, 3.95]}],
-           judge=note('detail', 'he has to go around the screener while the pass is in the air to the corner', 'O4 X2 O2', 'flight', 'contact'))
-    F.shot('corner', 58, 64, play='gev2-hammer', time=[(58, 'skip.catch-0.12'), (60, 'shot.release-0.03'), (63, 'shot.make'), (64, 'shot.make+0.4')], cam=Look(['O2', 'rim', 'ball'], yaw=(-66, -70), pitch=90, fov=62, tall=0.82, wide=0.80, at=(0.5, 0.48), low=0.4, calm=0.9, hold=0.6), style='signatureV2',
-           effects=[{'effect': 'openShooter', 'event': 'open_shooter-17', 'beats': [0.1, 2.4], 'drop': ['contestClock']}],
+    F.shot('contact', 54, 57, play='gev2-hammer', time=[(54, 'contact.ham-0.30'), (55, 'contact.ham'), (57, 'contact.ham+0.22')], cam=Look(['O4:core', 'X2:core'], yaw=(14, 24), pitch=86, fov=42, tall=0.80, wide=0.92, at=(0.5, 0.54), calm=0.5), style='signatureV2',      # from the side, 3 m: two bodies and the hit
+           effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [1.0, 2.95]}],
+           judge=note('detail', 'the screener stands, the defender runs into him', 'O4 X2', 'flight', 'contact'))
+    F.shot('corner', 57, 64, play='gev2-hammer', time=[(57, 'skip.catch-0.48'), (58.4, 'skip.catch'), (60, 'shot.release-0.03'), (63, 'shot.make'), (64, 'shot.make+0.4')], cam=Look(['O2', 'rim', 'ball'], yaw=(-66, -70), pitch=90, fov=62, tall=0.82, wide=0.80, at=(0.5, 0.48), low=0.4, calm=0.9, hold=0.6), style='signatureV2',
+           effects=[{'effect': 'openShooter', 'event': 'open_shooter-17', 'beats': [1.1, 3.4], 'drop': ['contestClock']}],
            judge=note('action', 'catch and shot over his shoulder', 'O2', 'flight', 'line'))
 
 
@@ -146,9 +169,11 @@ def space():
 
 
 def worlds():
-    F.shot('worlds', 80, 88, play='gev2-rotation', time=[(80, 'drive.start+0.3'), (88, 'kick.release-0.42')], cam=Look(['O2:core', 'ball'], yaw=(-108, -144), pitch=85, fov=36, tall=0.54, wide=0.8, at=(0.5, 0.56), calm=0.9),
-           worlds=[(w, i) for i, w in enumerate(WORLDS)], overrides={'kits': {'O': 'navy', 'X': 'white'}},
-           judge=note('detail', 'one move through eight worlds: the jump IS the idea', 'O2', 'angle', 'flight', 'line'))
+    # the same step eight times: same frames of the play, same camera, one beat each; only the world is another one
+    for i, (w, name) in enumerate(WORLDS):
+        F.shot(f'world{i + 1}', 80 + i, 81 + i, play='gev2-rotation', time=[(80 + i, 'drive.start+0.34'), (81 + i, 'drive.start+0.46')], cam=Look(['O2', 'ball'], yaw=(-112, -116), pitch=86, fov=34, tall=0.60, wide=0.8, at=(0.5, 0.54), calm=0.2, push=(1.03, 0.98)), style=w,
+               overrides={'kits': {'O': 'navy', 'X': 'white'}}, judge=note('detail', 'the same step in eight worlds: the jump IS the idea', 'O2', 'angle', 'flight', 'line'))
+    F.layer('lineup', 80, 88, num=False, px=50, y=0.735, scrim=False, items=[{'id': 'O2', 'role': name, 'at': round(F.s(i), 4), **({'ink': 'navy'} if w == 'whiteLab' else {})} for i, (w, name) in enumerate(WORLDS)])
     F.shot('withball', 88, 90, play='gev2-rotation', time=[(88, 'kick.release+0.07'), (90, 'kick.catch-0.13')], cam=ride('O4', back=2.2, side=0.62, up=0.3, fov=50), style='signatureV2',
            judge=note('detail', 'the camera flies with the pass', '', 'line', 'flight', 'speed'))
     F.shot('above', 90, 92, play='gev2-rotation', time=[(90, 'extra.release-0.05'), (92, 'extra.catch+0.1')], cam=Look(['ball', 'O4', 'O3'], yaw=(20, 8), pitch=14, fov=40, tall=0.62, wide=0.7, calm=0.9), style='signatureV2',
@@ -183,7 +208,7 @@ def ending():
 
 
 def words():
-    C = [(16.0, 18.2, '01', 'Players'), (32.2, 35, '02', 'Movement'), (48.1, 50.4, '03', 'Screens'), (64.1, 66.3, '04', 'Space'), (80.1, 84.2, '05', 'One play, eight worlds'), (96.1, 98.4, '06', 'Before'), (98.9, 101.8, '06', 'Now'), (102.1, 104.4, '06', 'Before'), (104.9, 107.8, '06', 'Now')]
+    C = [(16.2, 18.7, '01', 'Players'), (32.2, 35, '02', 'Movement'), (48.1, 50.4, '03', 'Screens'), (64.1, 66.3, '04', 'Space'), (80.1, 83.95, '05', 'One play, eight worlds'), (96.1, 98.4, '06', 'Before'), (98.9, 101.8, '06', 'Now'), (102.1, 104.4, '06', 'Before'), (104.9, 107.8, '06', 'Now')]
     for a, b, n, t in C:
         F.layer('chapter', a, b, n=n, title=t)
 
