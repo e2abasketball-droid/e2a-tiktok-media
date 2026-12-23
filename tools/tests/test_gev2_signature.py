@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""The signature recipe (tools/gev2/pieces/signature.py) on every GEV2 play that has an intelligence file: structure, beats, words. No render, no camera solver.
+  python3 -m unittest tools/tests/test_gev2_signature.py"""
+import pathlib
+import re
+import sys
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'gev2/pieces'))
+from common import PLAYS  # noqa: E402
+from signature import BEAT, COVER, FPS, SWEEP, build  # noqa: E402
+
+IDS = sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json'))
+
+
+def play_at(time, clip):
+    """straight reading of a time map: enough to say which moment a key shows"""
+    for (c0, t0), (c1, t1) in zip(time, time[1:]):
+        if clip <= c1:
+            return t0 + (t1 - t0) * (clip - c0) / (c1 - c0)
+    return time[-1][1]
+
+
+class Recipe(unittest.TestCase):
+    def each(self):
+        return [(pid, *build(pid)) for pid in IDS]
+
+    def test_structure_and_beats(self):
+        for pid, E, p in self.each():
+            S = E['shots']
+            self.assertEqual([s.get('cam', {}).get('beat', 'closing') for s in S], ['hook', 'cause1', 'cause2', 'read', 'payoff', 'replay', 'closing'])
+            at, start = 0.0, []
+            for i, s in enumerate(S):
+                start.append(at)
+                at += s['duration'] - (SWEEP / FPS if i == 3 else 0)
+            self.assertTrue(15 <= at <= 18.5, f'{pid}: {at} s')
+            for i in (1, 2, 3, 5, 6):                                              # hard cuts on a beat
+                self.assertAlmostEqual(start[i] / BEAT, round(start[i] / BEAT), 5, f'cut {i} at {start[i]}')
+            make = p.marks.get('finish.make', p.marks.get('shot.make', p.finish['t1']))
+            clip = next(c for c, t in S[4]['time'] if abs(t - make) < 0.002)
+            self.assertAlmostEqual(start[4] + clip + E['audio'][0]['from'], 16.0, 2, 'the make falls on the climax of the music')
+            for s in S[:6]:                                                        # time never runs backwards inside a shot
+                self.assertTrue(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(s['time'], s['time'][1:])), (pid, s['time']))
+
+    def test_the_contact_is_seen_on_its_beat(self):
+        E, p = build('gev2-spain')
+        one, two = [e for e in p.events if e['type'] == 'screen_impact']
+        self.assertAlmostEqual(play_at(E['shots'][1]['time'], 1.0), one['t0'] + 0.02, 3)
+        self.assertAlmostEqual(play_at(E['shots'][2]['time'], 0.5), two['t0'] + 0.02, 3)
+        self.assertLess(play_at(E['shots'][2]['time'], 1.5) - play_at(E['shots'][2]['time'], 0.5), 0.45, 'slow after the contact')
+
+    def test_options_are_real(self):
+        for pid, E, p in self.each():
+            d = p.decision()
+            out, who = p.options(d)
+            self.assertEqual(out[0]['option'], d['geometry']['taken'])
+            self.assertTrue(1 <= len(out) <= 3 and all(o in d['geometry']['options'] for o in out))
+            self.assertTrue(set(who) <= set(E['shots'][3]['params']['ids']), 'every receiver with a name is in the picture')
+
+    def test_words(self):
+        for pid, E, p in self.each():
+            cues = E['layers'][0]['args']['cues']
+            card = E['layers'][1]
+            for c in cues:
+                n = len(c['text'].replace('\n', ' '))
+                self.assertLessEqual(c['text'].count('\n'), 1)
+                self.assertGreaterEqual(c['t1'] - c['t0'] + 0.02, 0.45 + 0.055 * n, (pid, c))
+                self.assertFalse(re.search(r'insane|unstoppable|crazy|!', c['text'], re.I))
+            self.assertTrue(all(a['t1'] <= b['t0'] for a, b in zip(cues, cues[1:])))
+            self.assertLessEqual(cues[-1]['t1'], card['t0'] + 1e-6, 'the navy card never covers a line')
+            left = sum(s['duration'] for s in E['shots']) - SWEEP / FPS - card['t0'] - card['args']['lineAt']
+            self.assertGreaterEqual(left, 0.45 + 0.055 * len(card['args']['line']), card)
+            self.assertAlmostEqual(COVER, 0.35)
+
+    def test_sounds(self):
+        for pid, E, p in self.each():
+            fx = E['audio'][1:]
+            self.assertLessEqual(len(fx), 5)
+            self.assertTrue(all('/sfx/e2a/' in x['src'] and x['gainDb'] <= -10 for x in fx))
+
+
+if __name__ == '__main__':
+    unittest.main()

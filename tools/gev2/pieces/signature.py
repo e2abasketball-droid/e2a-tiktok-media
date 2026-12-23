@@ -42,12 +42,18 @@ PIECE = {
     },
 }
 # default lines: what a coach says about this kind of event
-SAY = {('screen_impact', 'ball'): 'First, a ball screen.', ('screen_impact', 'back'): 'Then a back screen.', ('screen_impact', 'hammer'): 'The screen on the far side.', ('screen_impact', None): 'A screen frees him.',
-       ('advantage', None): 'He beats his man.', ('help_commit', None): 'The help has to come.', ('superiority', None): 'Two attackers, one defender.', ('closeout', None): 'A long way to close out.', ('double_team', None): 'Two on the ball.'}
+SAY = {('screen_impact', 'ball'): 'First, a ball screen.', ('screen_impact', 'back'): 'Then a back screen.', ('screen_impact', 'hammer'): 'The weak side screen.', ('screen_impact', None): 'A screen frees him.',
+       ('advantage', None): 'He beats his man.', ('help_commit', None): 'The help has to come.', ('closeout', None): 'A long way to close out.', ('double_team', None): 'Two on the ball.'}
 EFFECT = {'screen_impact': 'screenImpact', 'advantage': 'advantagePulse', 'help_commit': 'helpCommit', 'superiority': 'superiority', 'closeout': 'closeoutDistance', 'double_team': 'doubleTeam'}
 
 
+NUMBER = ['none', 'one', 'two', 'three', 'four', 'five']
+
+
 def say(e):
+    if e['type'] == 'superiority':
+        n = e['geometry']['numbers']
+        return f'{NUMBER[n[0]].title()} against {NUMBER[n[1]]}.'
     return SAY.get((e['type'], e.get('kind'))) or SAY[(e['type'], None)]
 
 
@@ -60,7 +66,7 @@ def build(pid):
     key = p.special()                                        # the contact the play is named after, if there is one
     make = p.marks.get('finish.make', p.marks.get('shot.make', end['t1']))
     ball, hero = d['players'][0], end['from']                # who reads, who finishes
-    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': None, 'cause1': say(a), 'cause2': say(b), 'read': 'He sees it\nand takes what is open.', 'replay': say(key) if key else 'Again: watch the help.', 'closing': p.gev2.get('target', 'Read it. Then play it.'), 'cam': {}, **PIECE.get(pid, {})}
+    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': None, 'cause1': say(a), 'cause2': say(b), 'read': 'He sees it\nand takes what is open.', 'replay': say(key) if key else 'Again: the finish.', 'closing': p.gev2.get('target', 'Read it. Then play it.'), 'cam': {}, **PIECE.get(pid, {})}
     pair = lambda e: [e['players'][1], e['players'][0]] if e['type'] == 'screen_impact' else [e['players'][0], e['players'][1]]
     options, receivers = p.options(d)                        # what he can really do, and who has to be in the picture for it
     LOW = {'b': 0.27}                                        # room for a line under the feet
@@ -103,7 +109,7 @@ def build(pid):
     shot('read', hold, keys((0, r0), (run, freeze), (hold - 0.36, freeze), (hold, ps['t0'] - 0.012)), 'elevated', {'ids': [ball, *receivers], 'rim': True, 'yaw': [-75, 75], 'pitch': [58, 68], 'fov': [36, 42], 'safe': {'b': 0.3}}, d['text'],
          [{'effect': 'decisionTree', 'event': d['id'], 'geometry': {'options': options}, 'clip': [run, hold - 0.12], 'frozen': True, 'on': ['decisionTree', 'passArc'], 'args': {'lock': 2.0 - run}}], focus=[{'at': 0, 'on': 'target', 'aperture': 0.04, 'range': 12}])
     # 5 the payoff: pass and finish, only the ball draws
-    shot('payoff', after, keys((0, ps['t0'] - 0.05), (half + (ps['t1'] - ps['t0']) / (make - ps['t0']) * pay, ps['t1']), (half + pay, make), (after, make + 0.32)), 'sideline', {'ids': [hero], 'yaw': [-75, 75], 'like': {'yaw': 0, 'k': 0}, 'pitch': [76, 82], 'calm': 0.9}, f'{hero} finishes',
+    shot('payoff', after, keys((0, ps['t0'] - 0.05), *([(half + (ps['t1'] - ps['t0']) / (make - ps['t0']) * pay, ps['t1'])] if ps is not end else []), (half + pay, make), (after, make + 0.32)), 'sideline', {'ids': [hero], 'yaw': [-75, 75], 'like': {'yaw': 0, 'k': 0}, 'pitch': [76, 82], 'calm': 0.9}, f'{hero} finishes',
          [{'effect': 'ballTrail', 'players': [], 'clip': [0, half + pay], 'calm': False}], focus=[{'at': 0, 'on': hero, 'aperture': 0.07, 'range': 5}])
     # 6 again from the other side: the screen that made it, or the finish when the play has no screen
     back = {'after': False, 'allow': ['line', 'flight'], 'safe': LOW}
