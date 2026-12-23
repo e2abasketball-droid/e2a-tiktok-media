@@ -5,27 +5,29 @@
   GEV2_ANIM=<bodies> GEV2_SEQ=<folder> scripts/gev2-bundle.sh <bundle>        (in template/) the bundle takes the pictures of the comparison with it
   python3 tools/gev2/edit_frames.py <edit.json> sheet.jpg --every 15 --serve <bundle>
 
-First it has to look real, then it has to teach. V2 had 38 shots of 1.4 s and people who stood still for half of the film; here 25 shots, everybody moves, and 85 % of the game runs at real speed.
+First it has to look real, then it has to teach. V2 had 38 shots of 1.4 s and people who stood still for half of the film; here 25 shots and a card, and four fifths of the game run at
+real speed (tests: at least 60 %). Slow: the shoe that plants, the hit of the screen, the replay. One stop, under a second, on the help.
 
 beats   picture                                                          play, moment                          camera
-0-6     lob, two-hand dunk, landing: one take, real speed                spain-dunk-b, the dunk on beat 4      low, from the baseline, he runs into the picture
-6-10    five men of one team; the title                                  lineup-five                           chest height, travels past them
-10-19   three faces: two look into the lens, one plays                   lineup-five; lab-ball                 close, long lens
-19-31   jersey, shorts in a run, shoes that brake, leather               iso-b; lab-ball                       close, runs with the thing; shoes and ball on the floor at 0.3x
-31-42   ball: low dribble, crossover, shield                             lab-ball; iso-b                       knee height and lower
-42-51   bodies: a defender slides and hits the screen (0.35x), skip pass  spain-dunk-b; hammer                  court level, beside the contact; with the ball
-51-55   closeout and corner three, the net on beat 54                    hammer                                behind the shooter
-55-59   REPLAY of the dunk at 0.33x                                      spain-dunk-b                          from the floor under the basket
-59-64   ten men move with the pass                                       zone23                                from above
-64-68   one possession, profile Cinematic Social                         rotation-b, the drive                 low, beside him
-68-76   the same second goes on as Tactical Professional: beaten, help,  rotation-b                            elevated from the wing, one camera
-        one short stop, two passes against the rotation
-76-80   the open shot, the net one beat before the climax                rotation-b                            behind the shooter
-80-96   V2 above, V2.1 below: same camera, same second, four pairs       pictures of the benchmark (bench21)   the cameras of the benchmark
+0-4     lob over his shoulder, dunk, landing: one take                   spain-dunk-b, the dunk on beat 2      from the court, he is alone in the picture
+4-8     five men of one team; the title                                  lineup-five                           chest height, travels to the tallest
+8-17    three faces: two turn and look into the lens, one dribbles       lineup-five; lab-ball                 close, long lens
+17-29   jersey, shorts in a run, a shoe that plants (0.35x), leather     iso-b; lab-ball; lineup-five          close; the shoe from 30 cm above the floor
+29-40   ball: low dribble, crossover, shield                             lab-ball; iso-b                       knee height and lower
+40-49   bodies: slide, screen (0.35x at the hit, beat 44), skip pass     spain-dunk-b; hammer                  court level; over the defence with the ball
+49-53   closeout and corner three                                        hammer                                behind the shooter
+53-58   REPLAY of the dunk at 0.3x, through the ring on beat 56          spain-dunk-b                          from the floor under the basket: now his face
+58-63   ten men move with the pass                                       zone23                                from above, the length of the court along the picture
+63-67   one possession, profile Cinematic Social                         rotation-b, the drive                 low, beside him
+67-75   the same second goes on as Tactical Professional: beaten, help,  rotation-b                            elevated, the basket in the picture; turns with
+        the free man, the closeout, the extra pass                                                             the ball
+75-80   the open shot, the net on beat 78                                rotation-b                            behind the shooter
+80-96   V2 and V2.1: same camera, same second, four pairs                pictures of the benchmark (bench21)   the cameras of the benchmark
 96-end  card on the last stroke, 1.5 s                                   -                                     -
 
-Everything hangs on marks and events of the plays and on the drawn bodies ($GEV2_ANIM): when bodies are rebuilt, run the command again. Nothing is typed in metres or seconds of a play.
-Music: cinematic/cine-09, its bars in the order 1-8, 3-16, 19-21, so that the climax of the track falls on beat 80 (the comparison) and its last stroke on beat 96 (the card)."""
+Everything hangs on marks and events of the plays and on the drawn bodies ($GEV2_ANIM): when bodies are rebuilt, run the command again. Only the still poses of lineup-five and the
+first dribble of lab-ball are found by a mark plus a time, because nothing happens there that has a name.
+Music: cinematic/cine-09, its bars in the order 1-8, 3-16, 19-20, so that the climax of the track falls on beat 80 (the comparison) and its last stroke on beat 96 (the card)."""
 import argparse
 import json
 import math
@@ -45,9 +47,9 @@ SOCIAL = {'style': 'socialV21', 'look': 'social', 'shotClock': 14}
 TACTICAL = {'style': 'tacticalV21', 'look': 'tactical', 'shotClock': 14}
 B = 60 / BPM                     # seconds of a beat
 #: the portraits: who, first beat
-FACES = [('O4', 8), ('O2', 11)]
-#: the comparison: scene of the benchmark, beats, first frame inside of the scene, who must be in the picture (the window follows them), form of the split
-PAIRS = [('iso', 80, 84, 1, ['O2', 'X2:core'], 'rows'), ('spain', 84, 88, 12, ['O1:core', 'O5:core', 'X1:core'], 'rows'), ('shot', 88, 92, 10, ['O3', 'X4:core'], 'rows'), ('dunk', 92, 96, 14, ['O5:core', 'ball'], 'columns')]
+FACES = [('O4', 8), ('O3', 11)]
+#: the comparison: scene of the benchmark, beats, first frame inside of the scene, who must be in the picture (the window follows them), form of the split (the words stand on the left; right where players stand on the left)
+PAIRS = [('iso', 80, 84, 1, ['O2', 'X2:core'], 'rows'), ('spain', 84, 88, 12, ['O1:core', 'O5:core', 'X1:core'], 'rows, words right'), ('shot', 88, 92, 10, ['O3', 'X4:core'], 'rows'), ('dunk', 92, 96, 14, ['O5:core', 'ball'], 'columns')]
 
 F = Film(bpm=BPM, music=('music/cinematic/cine-09.mp3', FORM), tail=CARD)
 
@@ -115,7 +117,7 @@ def opening():
 
 def players():
     five = 'gev2-lineup-five'
-    F.shot('five', 4, 8, play=five, time=[(4, 'group-0.6'), (8, 'group+1.434')], cam=Look(['O1:core', 'O1:elR', 'O2:core', 'O3:core', 'O4:core', 'O5:core', 'O5:elL', 'O5:elR', 'ball'], yaw=(16, 35), pitch=88, fov=30, tall=0.62, wide=0.90, at=(0.5, 0.49), low=0.5), **SOCIAL,
+    F.shot('five', 4, 8, play=five, time=[(4, 'group-0.6'), (8, 'group+1.434')], cam=Look(['O1:core', 'O1:elR', 'O2:core', 'O3:core', 'O4:core', 'O5:core', 'O5:elL', 'O5:elR', 'ball'], yaw=(16, 35), pitch=88, fov=30, tall=0.62, wide=0.90, at=(0.5, 0.475), low=0.5), **SOCIAL,
            judge=note('intro', 'five different bodies of one team; the camera travels to the tallest', 'O1 O2 O3 O4 O5', 'size', 'line', 'angle'))
     F.layer('chapter', 4.4, 7.8, n='V2.1', title='Realism showcase')
     media = Stage.get(five).play['gev2']['media']['yaw']
@@ -132,14 +134,17 @@ def materials():
     lab = 'gev2-lab-ball'
     F.shot('jersey', 17, 20, play='gev2-iso-b', time=real(17, 20, 'size.start'), cam=Look(['O2:chest', 'O2:neck', 'O2:pelvis', 'X2:top'], yaw=(42, 54), pitch=85, fov=32, tall=0.42, wide=0.66, at=(0.5, 0.45), calm=1.0, hold=0.35), **SOCIAL, judge=close('number and cloth of the man with the ball, the face of the man in front of him'))
     F.shot('shorts', 20, 23, play=lab, time=real(20, 23, 'run.start+0.18'), cam=Look(['O1:hips', 'O1:knL', 'O1:knR', 'O1:anL', 'O1:anR'], yaw=(-14, 0), pitch=87, fov=30, tall=0.52, wide=0.76, at=(0.5, 0.43), calm=0.6, low=0.3), **SOCIAL, judge=close('the hem stays behind the thigh, swings and falls', 'speed'))
-    F.shot('shoes', 23, 26, play=lab, time=[(23, 'run.end-0.44'), (26, 'run.end+0.09')], cam=Look(['O1:feet'], yaw=(-44, -36), pitch=85, fov=28, tall=0.42, wide=0.80, at=(0.5, 0.52), calm=1.4, hold=0.75, low=0.14), **SOCIAL, judge=close('he brakes, 0.35x: soles, bend of the toes, contact with the floor'))
-    F.shot('leather', 26, 29, play=lab, time=[(26, 1.78), (29, 2.24)], cam=Look(['ball', 'O1:handR'], yaw=(114, 124), pitch=84, fov=24, tall=0.50, wide=0.60, at=(0.5, 0.45), calm=0.8, hold=0.85, low=0.12), **SOCIAL, judge=close('one bounce at 0.3x: hand, leather, floor'))
+    S = Stage.get(lab)
+    foot = [q.tolist() for q in S.points(['O1:anR', 'O1:toeR', 'O1:heelR'], [S.t('run.end-0.3')])[0]]            # the place on the floor where the right foot stands; the foot flies into the picture
+    F.shot('shoes', 23, 26, play=lab, time=[(23, 'run.end-0.56'), (26, 'run.end-0.026')], cam=Look(foot, yaw=(-46, -34), pitch=83, fov=26, tall=0.42, wide=0.46, at=(0.56, 0.54), low=0.14, push=(1.06, 0.97)), **SOCIAL, judge=close('he brakes, 0.35x: one shoe plants, the other one lands beside it'))
+    F.shot('leather', 26, 29, play='gev2-lineup-five', time=[(26, 'portrait+1.9'), (29, 'portrait+3.4254')], cam=Look(['ball'], yaw=(32, 48), pitch=84, fov=22, tall=0.34, wide=0.60, at=(0.54, 0.43), calm=0.6, push=(1.05, 0.98)), players={q: {'hide': True} for q in ('O2', 'O3', 'O4', 'O5')}, **SOCIAL,
+           judge=close('a hand on the ball: fingers, seams, leather'))
 
 
 def ball():
     lab = 'gev2-lab-ball'
     F.shot('low', 29, 33, play=lab, time=real(29, 33, 'walk.start+0.02'), cam=Look(['O1', 'ball'], yaw=(-84, -74), pitch=93, fov=36, tall=0.62, wide=0.78, at=(0.5, 0.41), calm=0.8, low=0.16), **SOCIAL, judge=note('detail', 'he walks the ball up, the lens stands on the floor', 'O1', 'line', 'angle'))
-    F.shot('cross', 33, 37, play='gev2-iso-b', time=real(33, 37, 'CROSSOVER', 34.4), cam=Look(['O2', 'X2:core', 'ball'], yaw=(122, 104), pitch=86, fov=44, tall=0.62, wide=0.72, at=(0.5, 0.42), calm=0.75, hold=0.2, low=0.3), **SOCIAL,
+    F.shot('cross', 33, 37, play='gev2-iso-b', time=real(33, 37, 'CROSSOVER', 34.4), cam=Look(['O2', 'X2:core', 'ball'], yaw=(122, 104), pitch=86, fov=44, tall=0.62, wide=0.76, at=(0.5, 0.42), calm=0.7, low=0.3), **SOCIAL,
            judge=note('action', 'the ball changes the hand, the defender is beaten', 'O2', 'line', 'angle'))
     F.shot('shield', 37, 40, play=lab, time=real(37, 40, 'SHIELD+0.55'), cam=Look(['O1', 'X1:core', 'ball'], yaw=(74, 90), pitch=86, fov=34, tall=0.62, wide=0.82, at=(0.5, 0.42), calm=0.8, low=0.3), **SOCIAL, judge=note('action', 'ball, body, defender: the body stands between them', 'O1 X1', 'line', 'angle'))
 
@@ -187,9 +192,9 @@ def labels():
     """one quiet system: one or two words at the bottom left, always in the same place, one for every shot between the title and the possession"""
     L = [(FACES[0][0], 8, 'Face'), (FACES[1][0], 11, 'Skin'), ('O1', 14, 'Eyes up'), ('O1', 17, 'Jersey'), ('O1', 20, 'Shorts'), ('O1', 23, 'Shoes'), ('O1', 26, 'Leather'), ('O1', 29, 'Low dribble'), ('O2', 33, 'Crossover'), ('O1', 37, 'Shield'),
          ('X1', 40, 'Slide'), ('O5', 43, 'Screen'), ('O2', 47, 'Skip pass'), ('O2', 49, 'Corner three')]
-    F.layer('lineup', 8.1, 52.9, num=False, px=58, y=0.735, scrim=False, items=[{'id': i, 'role': w, 'at': round(max(0.0, F.s(b - 8.1)), 4)} for i, b, w in L])
-    F.layer('lineup', 58.2, 62.8, num=False, px=58, y=0.735, scrim=False, items=[{'id': 'O1', 'role': 'From above', 'at': 0}])
-    F.layer('lineup', 63.2, 69.0, num=False, px=58, y=0.735, scrim=False, items=[{'id': 'O2', 'role': 'Cinematic social', 'at': 0}, {'id': 'O2', 'role': 'Tactical professional', 'at': round(F.s(67 - 63.2), 4)}])
+    F.layer('lineup', 8.1, 52.9, num=False, px=66, y=0.73, scrim=False, items=[{'id': i, 'role': w, 'at': round(max(0.0, F.s(b - 8.1)), 4)} for i, b, w in L])
+    F.layer('lineup', 58.2, 62.8, num=False, px=66, y=0.762, scrim=False, items=[{'id': 'O1', 'role': 'From above', 'at': 0}])
+    F.layer('lineup', 63.2, 69.0, num=False, px=66, y=0.135, scrim=False, items=[{'id': 'O2', 'role': 'Cinematic social', 'at': 0}, {'id': 'O2', 'role': 'Tactical professional', 'at': round(F.s(67 - 63.2), 4)}])
 
 
 # ------------------------------------------------------------------------------------------------------------------ V2 above, V2.1 below
@@ -224,7 +229,8 @@ def letters(text, h, scale=4):
 
 def comparison(bench, seq, draw=True):
     """pictures of the comparison: the same frame of the benchmark with V2 and with V2.1, the same window in both. Returns what is missing.
-    'rows' = V2 above, V2.1 below; 'columns' = V2 left, V2.1 right, for a jump: from the floor to the ring no half of a picture is high enough"""
+    draw: True, False, or the numbers of the pictures wanted.
+    rows = V2 above, V2.1 below; columns = V2 left, V2.1 right, for a jump: from the floor to the ring no half of a picture is high enough"""
     from PIL import Image, ImageDraw, ImageFilter
     SIDE = ('before', 'after')
     edit = {q: json.loads((bench / f'{q}.json').read_text()) for q in SIDE}
@@ -250,10 +256,11 @@ def comparison(bench, seq, draw=True):
         w = np.hanning(25) / np.hanning(25).sum()
         mid = np.mean(mid, 0)
         mid = np.stack([np.convolve(mid[:, k], w, 'valid') for k in (0, 1)], 1)
-        size = (W, 957) if form == 'rows' else (537, H)
+        rows, right = form.startswith('rows'), form.endswith('right')
+        size = (W, 957) if rows else (537, H)
         x0, y0 = (np.clip(mid[:, k] - size[k] / 2, 0, (W, H)[k] - size[k]) for k in (0, 1))
-        place = [(0, 0), (0, H - 957)] if form == 'rows' else [(0, 0), (W - 537, 0)]
-        spot = [(72, 846), (72, 992)] if form == 'rows' else [(537 - 40 - words[0].size[0], 300), (543 + 40, 300)]          # both beside the gold line, where the eye goes from one half to the other
+        place = [(0, 0), (0, H - 957)] if rows else [(0, 0), (W - 537, 0)]
+        spot = [(W - 130 - m.size[0] if right else 72, y) for m, y in zip(words, (846, 992))] if rows else [(537 - 40 - words[0].size[0], 300), (543 + 40, 300)]          # both beside the gold line, where the eye goes from one half to the other
         shade = Image.new('L', (W, H), 0)
         for m, xy in zip(words, spot):
             shade.paste(210, xy, m)
@@ -264,7 +271,7 @@ def comparison(bench, seq, draw=True):
             files = [bench / f'{q}.mp4.frames' / f"f{table[q][name][1]['frames'][0] + skip + k:05d}.jpg" for q in SIDE]
             missing += [f'{f.parent.name}/{f.name}' for f in files if not f.exists()]
             to = out / f'{k:04d}.jpg'
-            if not draw or (to.exists() and all(f.exists() and f.stat().st_mtime < to.stat().st_mtime for f in files) and pathlib.Path(__file__).stat().st_mtime < to.stat().st_mtime):
+            if not draw or (draw is not True and k not in draw) or (to.exists() and all(f.exists() and f.stat().st_mtime < to.stat().st_mtime for f in files) and pathlib.Path(__file__).stat().st_mtime < to.stat().st_mtime):
                 continue
             C = Image.new('RGB', (W, H), '#0B1C3D')
             for f, xy in zip(files, place):
@@ -272,7 +279,7 @@ def comparison(bench, seq, draw=True):
                     im = Image.open(f).convert('RGB')
                     im = im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS)
                     C.paste(im.transform(size, Image.EXTENT, (x0[k], y0[k], x0[k] + size[0], y0[k] + size[1]), Image.BICUBIC), xy)
-            ImageDraw.Draw(C).rectangle((0, 957, W, 962) if form == 'rows' else (537, 0, 542, H), fill='#C9A24D')
+            ImageDraw.Draw(C).rectangle((0, 957, W, 962) if rows else (537, 0, 542, H), fill='#C9A24D')
             C.paste('#040A18', (0, 0), shade)
             for m, xy, c in zip(words, spot, ink):
                 C.paste(c, xy, m)
@@ -305,10 +312,11 @@ def main():
     a.add_argument('--seq', default=os.environ.get('GEV2_SEQ', '/tmp/gev2/w5/show21/seq'), help='folder for the pictures of the comparison (give it to gev2-bundle.sh as GEV2_SEQ)')
     a.add_argument('--bench', default='/tmp/gev2/w5/bench', help='before.json, after.json, their .scenes.json and the drawn frames before.mp4.frames, after.mp4.frames')
     a.add_argument('--no-pictures', action='store_true', help='only the edit: the pictures of the comparison stay as they are')
+    a.add_argument('--only', help='only these pictures of every pair, for a quick look: 0,30,60')
     a = a.parse_args()
     for part in (opening, players, materials, ball, bodies, replay, one_possession, labels, sound):
         part()
-    missing = comparison(pathlib.Path(a.bench), pathlib.Path(a.seq), not a.no_pictures)
+    missing = comparison(pathlib.Path(a.bench), pathlib.Path(a.seq), {int(k) for k in a.only.split(',')} if a.only else not a.no_pictures)
     card()
     F.write(a.out)
     if missing:
