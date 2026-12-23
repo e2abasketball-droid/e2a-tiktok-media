@@ -3,7 +3,8 @@ import {FIBA} from '../../tactical/geometry.ts';
 import type {Play} from '../../tactical/play.ts';
 import type {V3} from './math.ts';
 import {timeAt, viewOf} from './math.ts';
-import {camera3At} from '../../t3d/camera3d.ts';
+import {camera3At, fromPosTarget} from '../../t3d/camera3d.ts';
+import type {Cam3, Orbit} from '../../t3d/camera3d.ts';
 import type {CamKey3} from './math.ts';
 import {HOOP} from './stage.ts';
 import type {Stage} from './stage.ts';
@@ -17,6 +18,8 @@ export type ShotLite = {spec: {camera: CamKey3[]; time?: [number, number][]; dur
 export const aspectOf = (s: ShotLite['spec']) => (s.width && s.height ? s.width / s.height : PORTRAIT);
 /** camera of the renderer at a clip second (World.ts camAt) */
 export const camOf = (x: ShotLite, clip: number) => camera3At(x.stage.play as Play, x.spec.camera, clip, timeAt(x.spec.time, clip));
+
+export const fromCam = (c: Cam3): Orbit => fromPosTarget(c.pos, c.target, c.fov, c.roll ?? 0);
 
 export const previs = (shots: ShotLite[], n: number) => {
   const total = shots.reduce((a, s) => a + (s.spec.duration ?? 5), 0), frames: any[] = [];

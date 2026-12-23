@@ -15,8 +15,8 @@ import type {Part, Stage} from './stage.ts';
 import {BALL_R, HOOP, RIM} from './stage.ts';
 
 /** what must be visible at one play second */
-/** `fixed` = never drop anybody to keep the bodies large */
-export type Need = {ids: string[]; part?: Part; ball?: boolean; rim?: boolean; points?: V3[]; fixed?: boolean};
+/** `fixed` = never drop anybody to keep the bodies large; `keep` = so many of the first ones always stay (default 2) */
+export type Need = {ids: string[]; part?: Part; ball?: boolean; rim?: boolean; points?: V3[]; fixed?: boolean; keep?: number};
 export type FrameOpts = {
   /** essential players: fixed list, or a function of play time (then the framing changes with the action) */
   ids?: string[]; need?: (t: number) => Need; part?: Part; ball?: boolean; rim?: boolean; points?: V3[];
@@ -37,8 +37,8 @@ export type FrameOpts = {
   drift?: number; push?: number;
   /** preferred angle and how much it matters */
   like?: {yaw?: number; pitch?: number; k?: number};
-  /** previous shot: stay on its side of the ball-rim line and at least 30 degrees away from it */
-  after?: {yaw: number; pitch: number; side?: boolean};
+  /** previous shot: stay on its side of the ball-rim line and at least 30 degrees away from it (or change the size clearly) */
+  after?: {yaw: number; pitch: number; side?: boolean; /** height of the players at the end of that shot */ size?: number};
   /** tactical: at least two court references */
   refs?: number;
   /** where the content sits when there is room: 0 top .. 1 bottom of the safe area */
@@ -50,8 +50,12 @@ export type Framing = {path: Path; keys: CamKey3[]; seconds: number; /** first a
   /** measured on the path: smallest and mean height of the essential players, hidden share of their bodies, share of time the ball is hidden */
   smallest: number; mean: number; hidden: number; ballHidden: number; score: number; /** peak acceleration of the camera, frame heights / s2 */ accel: number; tried: number;
   /** who is essential at a clip second (after leaving out those who would make everybody small) */
-  need: (clip: number) => Need};
+  need: (clip: number) => Need;
+  /** mean height of the essential players at the first and the last frame */
+  ends: [number, number]};
 
+/** share of the look-ahead that is guaranteed by the closed form; the rest is allowed to use the margin of the safe area and is repaired afterwards */
+const SOFT = 0.6;
 type Row = {A: number; B: number; C: number; E: number; F: number; near: number};
 /** half-space bounds of one sample for one orientation */
 const row = (s: Stage, n: Need, t: number, ax: ReturnType<typeof axes>, T: number, asp: number, safe: Safe, max: number): Row => {
@@ -123,12 +127,12 @@ export const frameFor = (s: Stage, o: FrameOpts): Framing => {
     const up = (L: number[]) => (L.every((v) => v === L[0]) ? new Array(n).fill(L[0]) as number[] : smoothRow(Array.from({length: n}, (_, i) => { const x = clamp(i / fps / dt, 0, cn - 1), a = Math.min(cn - 2, Math.floor(x)); return [mix(L[a], L[a + 1], x - a)]; }), slow).map((q) => q[0]));
     const Y = up(yaw).map((y, i) => y + drift * (cruise(i / (n - 1), 0.35) - 0.5)), X = up(pitch), ax = Y.map((y, i) => axes(y, X[i]));
     const need = trimmer(s, base, {T, asp, safe, floor, yaws, pitch: pitch[0]}), N = ts.map(need), rows = ts.map((t, i) => row(s, N[i], t, ax[i], T, asp, safe, max));
-    let P = smoothRow(tightest(rows, k, ax, T, asp, safe, rest), W);
+    let P = smoothRow(tightest(rows, Math.ceil(k * SOFT), ax, T, asp, safe, rest), W);
     // an orbit bends the half-spaces a little: step back, smoothly, until everything is inside again
     const sR = (1 - 2 * safe.r) * T * asp, sL = (2 * safe.l - 1) * T * asp, sT = (1 - 2 * safe.t) * T, sB = (2 * safe.b - 1) * T;
     for (let g = 0; g < 8; g++) {
       const out = P.map((p, i) => { const a = ax[i], q = rows[i], cr = dot(p, a.r), cu = dot(p, a.u), cf = dot(p, a.f); return Math.max(0, (q.A + sR * cf - cr) / sR, (cr - q.B - sL * cf) / -sL, (q.C + sT * cf - cu) / sT, (cu - q.E - sB * cf) / -sB); });
-      if (Math.max(...out) < 0.03) break;
+      if (Math.max(...out) < 0.05) break;
       const wide = out.map((_, i) => { let m = 0; for (let j = Math.max(0, i - k); j <= Math.min(n - 1, i + k); j++) m = Math.max(m, out[j]); return [m]; }), soft = smoothRow(wide, W);
       P = P.map((p, i) => add(p, ax[i].f, -soft[i][0] * 1.03));
     }
@@ -148,7 +152,7 @@ export const frameFor = (s: Stage, o: FrameOpts): Framing => {
     const S = yaws.flatMap((yaw) => pitches.map((pitch) => ({yaw, pitch, ax: axes(yaw, pitch)}))), rows = S.map((c) => cs.map((t, i) => row(s, needs[i], t, c.ax, T, asp, safe, max)));
     const hide = new Map<string, number>();
     for (const calm of calms) {
-      const ck = Math.max(1, Math.round(calm / dt));
+      const ck = Math.max(1, Math.round((calm * SOFT) / dt));
       tried += S.length;
       const P = rows.map((R, j) => tightest(R, ck, [S[j].ax], T, asp, safe, rest));
       const lk = o.like ?? {}, k = lk.k ?? 1;
@@ -158,11 +162,13 @@ export const frameFor = (s: Stage, o: FrameOpts): Framing => {
         let q = 1.1 * Math.min(0.4, Math.log(mean / goal)) + 0.7 * Math.min(0.2, Math.log(small / goal));
         if (obstacle(p, s, cs[i]) || p[2] < (o.low ?? 0.25) || p[2] > (o.high ?? 17) || deckHit(p)) q -= 6;
         if (o.refs) q -= 0.8 * Math.max(0, o.refs - references(v).length);
+        q -= 1.2 * clutter(s, v, cs[i], needs[i].ids, fov);
         if (lk.yaw !== undefined) q -= k * 0.16 * (yawGap(S[j].yaw, lk.yaw) / 30) ** 2;
         if (lk.pitch !== undefined) q -= k * 0.16 * ((S[j].pitch - lk.pitch) / 10) ** 2;
         if (o.after && i === 0) {
-          const gap = angleGap(o.after, S[j]);
-          if (gap < 32) q -= 0.08 * cn * (32 - gap) / 10;
+          const gap = angleGap(o.after, S[j]), ratio = o.after.size ? Math.max(mean / o.after.size, o.after.size / mean) : 1;
+          if (gap < 33 && ratio < 1.7) q -= 0.3 * cn * (0.4 + (33 - gap) / 10);
+          if (gap > 115) q -= 0.15 * cn * (gap - 115) / 20;
           if (o.after.side !== false && crossesLine(o.after, S[j], s.ball(cs[0]), 0.28)) q -= 1.5 * cn;
         }
         return q;
@@ -212,19 +218,28 @@ export const frameFor = (s: Stage, o: FrameOpts): Framing => {
   const orbit = P.map((p, i): Orbit => { const d = Math.max(0.6, D[i][0] - dot(p, ax[i].f)); return {target: add(p, ax[i].f, d), dist: d, pitch: X[i], yaw: Y[i], fov}; });
   const path: Path = (c) => { const x = clamp(c * fps, 0, n - 1), i = Math.min(n - 2, Math.floor(x)); return lerpOrbit(orbit[i], orbit[i + 1], x - i); };
   let smallest = 1, mean = 0, m = 0;
+  const mean1 = (i: number) => { const v = viewOf(toCam(orbit[i]), asp), L = N[i].ids.map((id) => tall(v, s.points(id, ts[i], N[i].part))); return L.length ? L.reduce((a, b) => a + b, 0) / L.length : goal; };
   orbit.forEach((q, i) => { if (i % 3) return; const v = viewOf(toCam(q), asp); for (const id of N[i].ids) { const h = tall(v, s.points(id, ts[i], N[i].part)); smallest = Math.min(smallest, h); mean += h; m++; } });
-  return {path, keys: bake(path, seconds, fps), seconds, yaw: [Y[0], Y[n - 1]], pitch: [X[0], X[n - 1]], fov, calm, smallest, mean: mean / Math.max(1, m), hidden: best!.h, ballHidden: best!.hb, score: best!.q, accel: best!.accel, tried, need: (c) => N[clamp(Math.round(c * fps), 0, n - 1)]};
+  return {path, keys: bake(path, seconds, fps), seconds, yaw: [Y[0], Y[n - 1]], pitch: [X[0], X[n - 1]], fov, calm, smallest, mean: mean / Math.max(1, m), hidden: best!.h, ballHidden: best!.hb, score: best!.q, accel: best!.accel, tried, ends: [mean1(0), mean1(n - 1)], need: (c) => N[clamp(Math.round(c * fps), 0, n - 1)]};
 };
 /** Portrait frames are narrow: from the list of players that matter (strongest first) keep those who fit side by side, seen from ONE of the allowed angles, without
- *  making the bodies smaller than `floor`. The first two always stay. */
+ *  making the bodies smaller than `floor`. The first `keep` always stay. */
 const trimmer = (s: Stage, need: (t: number) => Need, o: {T: number; asp: number; safe: Safe; floor: number; yaws: number[]; pitch: number}) => (t: number): Need => {
-  const n = need(t);
-  if (n.ids.length < 3 || n.fixed) return n;
+  const n = need(t), m = n.keep ?? 2;
+  if (n.ids.length <= m || n.fixed) return n;
   const H = 1.75 * Math.sin(rad(o.pitch)) + 0.35 * Math.cos(rad(o.pitch)), wide = (H / o.floor) * o.asp * (1 - o.safe.l - o.safe.r) - 0.55;
-  const at = (id: string) => s.body(id, t).hips, base: V3[] = [...n.ids.slice(0, 2).map(at), ...(n.ball ? [s.ball(t)] : []), ...(n.rim ? [RIM] : [])], keep = n.ids.slice(0, 2);
+  const at = (id: string) => s.body(id, t).hips, base: V3[] = [...n.ids.slice(0, m).map(at), ...(n.ball ? [s.ball(t)] : []), ...(n.rim ? [RIM] : [])], keep = n.ids.slice(0, m);
   const width = (L: V3[]) => Math.min(...o.yaws.map((y) => { const c = Math.cos(rad(y)), d = Math.sin(rad(y)), v = L.map((p) => p[0] * c + p[1] * d); return Math.max(...v) - Math.min(...v); }));
-  for (const id of n.ids.slice(2)) if (width([...base, at(id)]) <= wide) { base.push(at(id)); keep.push(id); }
+  for (const id of n.ids.slice(m)) if (width([...base, at(id)]) <= wide) { base.push(at(id)); keep.push(id); }
   return {...n, ids: keep};
+};
+/** share of the picture that somebody who does not matter covers from close by (0 = nobody) */
+export const clutter = (s: Stage, v: (p: V3) => {x: number; y: number; d: number}, t: number, ids: string[], fov: number) => {
+  if (!ids.length) return 0;
+  const deep = Math.min(...ids.map((id) => v(s.body(id, t).hips).d));
+  let c = 0;
+  for (const id of s.ids) { if (ids.includes(id)) continue; const b = s.body(id, t), q = v(b.chest), h = v(b.hips), e = q.d > 0.2 ? q : h; if (e.d < 0.2 || e.d > 0.62 * deep || e.x < -0.12 || e.x > 1.12 || Math.min(q.y, h.y) > 1) continue; c += Math.min(1, 0.5 / (e.d * Math.tan(rad(fov) / 2) * 1.1)); }
+  return c;
 };
 const deckHit = (p: V3) => p[2] > 10.6 && p[2] < 12.1 && (Math.abs(p[1] - 5.5) < 0.6 || Math.abs(p[1] - 14) < 0.6 || Math.abs(Math.abs(p[0]) - 9) < 0.6); // trusses
 export const angleGap = (a: {yaw: number; pitch: number}, b: {yaw: number; pitch: number}) => { const d = dot(axes(a.yaw, a.pitch).f, axes(b.yaw, b.pitch).f); return (Math.acos(clamp(d, -1, 1)) * 180) / Math.PI; };

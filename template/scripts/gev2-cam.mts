@@ -4,6 +4,7 @@
 //     preset <play id> <preset> <out.json> ['{"seconds":4,"time":[[0,1],[4,5]]}']      one shot with that camera
 //     auto <play id> <out.json> [--style signature|cinematic|tactical] [--seconds 24]     shot list of a reel
 //     check <spec.json | edit.json> [--json report.json]    camera validator, exit code 1 when something FAILs (a PASS is not an approval)
+//     sample <spec.json> <out.json> [frames=12]     the same frames as ONE quick spec: scripts/gev2-clip.mjs out.json folder/ renders the contact sheet of an edit
 //     previs <spec.json> <out.jpg> [frames=12] [columns=6]  wire-frame contact sheet in a second, no render (safe area drawn)
 // Baked bodies: $GEV2_ANIM or /tmp/gev2/anim/<play>.anim.json.
 import fs from 'node:fs';
@@ -48,6 +49,23 @@ if (cmd === 'presets') {
   if (opt('json')) fs.writeFileSync(opt('json')!, JSON.stringify(rep, null, 1));
   console.log(cam.reportText(rep));
   process.exitCode = rep.verdict === 'FAIL' ? 1 : 0;
+} else if (cmd === 'sample') {
+  // one play, one world: time and camera jump from key to key, so n frames of a whole edit cost one short render
+  const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], n = Number(a[2] ?? 12), total = shots.reduce((q: number, s: any) => q + s.duration, 0), time: number[][] = [], camera: any[] = [], labels: string[] = [];
+  let at = 0;
+  for (const s of shots) {
+    const st = stageOfSpec(s), m = shots.length === 1 ? n : Math.max(1, Math.round((n * s.duration) / total));
+    for (let i = 0; i < m; i++) {
+      const c = (m === 1 ? 0.5 : i / (m - 1)) * (s.duration - 1e-3), k = cam.camOf({spec: s, stage: st}, c), t = cam.timeAt(s.time, c), q = cam.fromCam(k);
+      labels.push(`${s.cam?.preset ?? ''} ${(at + c).toFixed(1)}s (${t.toFixed(2)})`);
+      time.push([labels.length - 1, t]); camera.push({at: labels.length - 1, ease: 'linear', rig: {type: 'orbit', ...q}});
+    }
+    at += s.duration;
+  }
+  const {cam: _c, focus: _f, ...first} = shots[0];
+  void _c; void _f;
+  fs.writeFileSync(a[1], JSON.stringify({...first, tier: 'DEVELOPMENT', fps: 1, duration: labels.length, time, camera, labels}));
+  console.log(a[1], labels.length, 'frames');
 } else if (cmd === 'previs') {
   const spec = read(a[0]), shots = spec.shots ?? [spec.spec ?? spec], n = Number(a[2] ?? 12);
   const tmp = `/tmp/gev2-previs-${process.pid}.json`;
@@ -55,4 +73,4 @@ if (cmd === 'presets') {
   const r = spawnSync('python3', [path.resolve(here, '../tools/gev2/qc/previs.py'), tmp, a[1], a[3] ?? '6'], {encoding: 'utf8'});
   fs.rmSync(tmp);
   console.log(r.stdout, r.stderr);
-} else console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 9).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+} else console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 10).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));

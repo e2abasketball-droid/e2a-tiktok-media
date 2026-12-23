@@ -2,7 +2,7 @@
 // who is hidden, who is too small, the ball, the court references, the movement of the picture, impossible places, and every cut.
 // A PASS means "no camera error found". It is not an approval of the video.
 import type {Framing} from './frame.ts';
-import {rimMatters, whoMatters} from './frame.ts';
+import {clutter, rimMatters, whoMatters} from './frame.ts';
 import type {Cam3, V3} from './math.ts';
 import {deg, dist, timeAt, viewOf} from './math.ts';
 import type {ShotLite} from './previs.ts';
@@ -28,6 +28,8 @@ export const SIZE: Record<Role, {warn: number; fail: number}> = {tactical: {warn
 /** movement as the viewer feels it: speed of the picture (frame heights per second of the floor under the target) and acceleration of the camera
  *  in frame heights per second squared (metres divided by the height of the picture at the target) */
 export const MOTION: Record<Role, {flow: number; accel: number}> = {tactical: {flow: 0.75, accel: 1.4}, wide: {flow: 0.4, accel: 0.8}, aerial: {flow: 0.5, accel: 1}, action: {flow: 1.7, accel: 4}, hero: {flow: 1.5, accel: 3}, detail: {flow: 1.4, accel: 2}, intro: {flow: 1.1, accel: 1.8}, replay: {flow: 1.2, accel: 1.8}};
+/** half a body (legs, hands) needs less height than a whole one */
+const PART = 0.6;
 const TACTICAL: Role[] = ['tactical', 'wide'];
 
 const guess = (s: CheckShot, d: number): Role => {
@@ -53,7 +55,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
     const add = (level: Finding['level'], code: string, clip: number, text: string, value?: number) => F.push({level, code, shot: k + 1, clip: +(at + clip).toFixed(2), play: +play(clip).toFixed(2), text, value: value === undefined ? undefined : +value.toFixed(3)});
     // ------------------------------------------------ bodies, ball, references, places
     const step = o.step ?? 0.1, m = Math.max(3, Math.round(d / step)), who = new Map<string, {n: number; in: number; safe: number; hid: number; small: number; h: number; first: Record<string, number>}>();
-    let ballIn = 0, ballHid = 0, refs = 0, stops = 0;
+    let ballIn = 0, ballHid = 0, refs = 0, stops = 0, near = 0, nearAt = -1;
     const H: number[] = [];
     let ballOut = -1;
     const from = role === 'intro' ? 0.7 * d : 0; // the opening move is judged where it lands
@@ -71,7 +73,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
       for (const e of E) {
         const w = who.get(e.id) ?? {n: 0, in: 0, safe: 0, hid: 0, small: 0, h: 0, first: {}}, P = S.points(e.id, t, e.part).map(v), ys = P.map((p) => p.y), h = Math.max(...ys) - Math.min(...ys);
         const ins = P.every((p) => p.d > 0.15 && p.x > -0.005 && p.x < 1.005 && p.y > -0.005 && p.y < 1.005), sf = ins && P.every((p) => p.x > 0.015 && p.x < 0.985 && p.y > SAFE.t - 0.03 && p.y < 1 - SAFE.b + 0.04);
-        const hid = S.hidden(e.id, t, cam.pos) > 0.55, sm = h < SIZE[role].warn * (e.part && e.part !== 'body' ? 0.75 : 1);
+        const hid = S.hidden(e.id, t, cam.pos) > 0.55, sm = h < SIZE[role].warn * (e.part && e.part !== 'body' ? PART : 1);
         w.n++; w.h += h;
         if (ins) w.in++; else w.first.out ??= c;
         if (sf) w.safe++; else w.first.unsafe ??= c;
@@ -83,6 +85,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
       if (b.d > 0.15 && b.x > 0 && b.x < 1 && b.y > 0 && b.y < 1) ballIn++; else if (ballOut < 0) ballOut = c;
       if (S.ballHidden(t, cam.pos)) ballHid++;
       refs += references(v).length >= 2 ? 1 : 0;
+      if (clutter(S, v, t, E.map((e) => e.id), cam.fov) > 0.45) { near++; if (nearAt < 0) nearAt = c; }
     }
     const players: Seen[] = [...who].map(([id, w]) => ({id, inside: w.in / w.n, safe: w.safe / w.n, hidden: w.hid / w.n, small: w.small / w.n, height: w.h / w.n}));
     for (const p of players) {
@@ -93,7 +96,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
       else if ((1 - p.safe) * share > 0.25 && role !== 'aerial') add('WARN', 'safe-area', w.first.unsafe, `${p.id} is under the app buttons or the caption for ${pct(1 - p.safe)}`, 1 - p.safe);
       if (p.hidden * share > 0.45) add('FAIL', 'occluded', w.first.hid, `${p.id} is hidden behind other bodies for ${pct(p.hidden)}`, p.hidden);
       else if (p.hidden * share > 0.2) add('WARN', 'occluded', w.first.hid, `${p.id} is hidden behind other bodies for ${pct(p.hidden)}`, p.hidden);
-      if (!allow.has('size') && p.height < SIZE[role].fail) add('FAIL', 'too-small', w.first.small ?? 0, `${p.id} is ${pct(p.height)} of the frame height (${role}: at least ${pct(SIZE[role].warn)})`, p.height);
+      if (!allow.has('size') && share > 0.2 && p.height < SIZE[role].fail * (s.spec.cam?.essential?.some((e) => e.part && e.part !== 'body' && e.ids.includes(p.id)) ? PART : 1)) add('FAIL', 'too-small', w.first.small ?? 0, `${p.id} is ${pct(p.height)} of the frame height (${role}: at least ${pct(SIZE[role].warn)})`, p.height);
       else if (!allow.has('size') && p.small * share > 0.3) add('WARN', 'too-small', w.first.small, `${p.id} is small (${pct(p.height)} of the frame height on average)`, p.height);
     }
     const needBall = role !== 'detail' && role !== 'aerial' || (s.spec.cam?.essential ?? []).some((e) => e.part === 'upper' || e.part === 'hands');
@@ -102,6 +105,7 @@ export const checkShots = (shots: CheckShot[], o: {fps?: number; cuts?: {after: 
     else if (needBall && bi < 0.96) add('WARN', 'ball-out', Math.max(0, ballOut), `ball leaves the picture (${Math.round(100 * (1 - bi))} %)`, 1 - bi);
     if (needBall && bh > 0.5) add('WARN', 'ball-hidden', 0, `ball hidden behind bodies for ${Math.round(100 * bh)} %`, bh);
     if (TACTICAL.includes(role) && !allow.has('refs') && refs / used < 0.85) add(refs / used < 0.5 ? 'FAIL' : 'WARN', 'references', 0, `rim, three-point line and paint: fewer than two visible for ${Math.round(100 * (1 - refs / used))} %`, refs / used);
+    if (near / used > 0.15) add('WARN', 'foreground', nearAt, `somebody who does not matter covers a large part of the picture for ${Math.round((100 * near) / used)} %`, near / used);
     // ------------------------------------------------ movement
     const cams = Array.from({length: n}, (_, i) => camOf(s, i / fps)), sp: number[] = [], fl: V3[] = [], ac: number[] = [], turn: number[] = [];
     for (let i = 1; i < n; i++) {
