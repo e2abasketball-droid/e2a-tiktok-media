@@ -163,6 +163,17 @@ class Plays(unittest.TestCase):
             return True
         self.every('contests', check, 7)
 
+    def test_the_shooter_finishes_his_shot(self):
+        def check(p, A, play, r):
+            self.assertGreater(r['follow'], 0.35)                          # half a second later the hand is still up
+            if r['shot'] == 'layup':
+                self.assertGreater(r['knee'], -0.22)                       # one knee drives up
+            if 'land' in r:
+                self.assertLess(r['hip'], 0.86)                            # the landing is soft
+                self.assertTrue(45 < r['flex'] < 100)
+            return True
+        self.every('finish', check, 9)
+
     def test_the_handler_probes_low(self):
         def check(p, A, play, s):
             if s['seconds'] < 0.5:
@@ -179,6 +190,7 @@ class Plays(unittest.TestCase):
                 return False
             self.assertLess(s['set'], s['contact'] - 0.2)
             self.assertGreater(s['ankles'], 0.40)
+            self.assertTrue(0.82 <= s['hip'] <= 0.90)                      # he sits in the screen
             f = np.arange(int((s['t'] + s['set']) * FPS), int((s['t'] + s['contact']) * FPS))
             own = sample_track(play['tracks'][s['who']], f / FPS)
             if np.linalg.norm(np.ptp(own, axis=0)) < 0.15:                 # a screener whom the play itself moves has to move his feet

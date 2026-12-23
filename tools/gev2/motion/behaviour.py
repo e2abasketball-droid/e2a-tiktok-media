@@ -5,9 +5,12 @@
 
 contest     every shot: defenders with the pelvis within 2 m of the shooter at the release. hand = highest wrist over its shoulder (m), gap = smallest
             distance between the two bodies (capsules, m) from 0.2 s before the release to 0.6 s after it, both = lands on both feet within 0.08 s
+finish      every shooter: knee = higher knee against the hip at the release (m, layups), follow = higher wrist over its shoulder 0.45 s after the
+            release (m), land = seconds from the release to the last foot down, hip and flex = lowest hips (share of standing) and deepest knee
+            (degrees) in the half second after that
 stance      the handler while he dribbles slower than 1.2 m/s: hip height as a share of standing, ankle distance, ball to pelvis (horizontal, m)
 screen      authored screens: seconds from the authored start to the last foot down (negative = earlier), the same to the contact with the defender,
-            ankle distance and largest foot movement (m) between the two
+            ankle distance, hip height (share of standing) and largest foot movement (m) between the two
 overlap     frames in which two bodies are more than 3 cm inside each other (trunk, head, thighs, shins)
 """
 import argparse
@@ -52,13 +55,24 @@ def judge(A, play):
     team = {k: p.team for k, p in A.players.items()}
     sc = {k: p.sc for k, p in A.players.items()}
     H = {k: float(Rig.get(p.rig).head[0][2] * p.sc) for k, p in A.players.items()}
-    out = {'play': A.play, 'contests': [], 'stance': [], 'screens': [], 'overlap': []}
+    out = {'play': A.play, 'contests': [], 'finish': [], 'stance': [], 'screens': [], 'overlap': []}
     for e in play['ball']:
         if e['type'] not in ('shot', 'layup'):
             continue
         s, f0 = e['player'], int(round(e['t0'] * FPS))
         if f0 >= n - 2:
             continue
+        foot = np.stack([np.minimum(J[s]['heel' + x][:, 2], J[s]['toe' + x][:, 2]) for x in 'LR'], 1)[f0:min(n, f0 + 90)]
+        down = [np.where((foot[:, i] < 0.04) & (np.maximum.accumulate(foot[:, i]) > 0.08))[0] for i in (0, 1)]
+        r = dict(who=s, shot=e['type'], t=e['t0'], knee=round(max(float(J[s]['kn' + x][f0, 2] - J[s]['hip' + x][f0, 2]) for x in 'LR'), 2),
+                 follow=round(max(float(J[s]['wr' + x][min(n - 1, f0 + 27), 2] - J[s]['sh' + x][min(n - 1, f0 + 27), 2]) for x in 'LR'), 2))
+        if len(down[0]) and len(down[1]) and f0 + max(down[0][0], down[1][0]) + 20 < n:
+            i = f0 + int(max(down[0][0], down[1][0]))
+            w = slice(i, min(n, i + 30))
+            leg = [(J[s]['kn' + x][w] - J[s]['hip' + x][w], J[s]['an' + x][w] - J[s]['kn' + x][w]) for x in 'LR']
+            bend = [np.degrees(np.arccos(np.clip((u * v).sum(-1) / np.linalg.norm(u, axis=-1) / np.linalg.norm(v, axis=-1), -1, 1))).max() for u, v in leg]
+            r.update(land=round((i - f0) / FPS, 2), hip=round(float(J[s]['pelvis'][w, 2].min()) / H[s], 2), flex=int(max(bend)))
+        out['finish'].append(r)
         for k in A.players:
             if team[k] == team[s]:
                 continue
@@ -106,7 +120,7 @@ def judge(A, play):
             mv = max(float(np.linalg.norm(np.ptp(J[k]['toe' + x][i:e, :2], axis=0))) if e > i + 2 else 0.0 for x in 'LR')
             w = slice(i, max(i + 1, e))
             out['screens'].append(dict(who=k, on=foe, t=a['from'], set=round(i / FPS - a['from'], 2), contact=None if c is None else round(c / FPS - a['from'], 2),
-                                       ankles=round(float(np.median(np.linalg.norm((J[k]['anL'] - J[k]['anR'])[w, :2], axis=1))), 2), feet_moved=round(mv, 3), gap=round(float(gap(J[k], J[foe], sc[k], sc[foe], w=slice(f0, f1)).min()), 3)))
+                                       ankles=round(float(np.median(np.linalg.norm((J[k]['anL'] - J[k]['anR'])[w, :2], axis=1))), 2), hip=round(float(np.median(J[k]['pelvis'][w, 2])) / H[k], 3), feet_moved=round(mv, 3), gap=round(float(gap(J[k], J[foe], sc[k], sc[foe], w=slice(f0, f1)).min()), 3)))
     ids = list(A.players)
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
@@ -134,7 +148,7 @@ def main():
             r = judge(A, json.load(fh))
         R.append(r)
         print('==', r['play'], os.path.dirname(f))
-        for k in ('contests', 'stance', 'screens', 'overlap'):
+        for k in ('contests', 'finish', 'stance', 'screens', 'overlap'):
             for x in r[k]:
                 print('  %-8s' % k, ' '.join(f'{a}={b}' for a, b in x.items()))
     if a.json:

@@ -19,7 +19,7 @@ sequence of REAL movement for every player and adapts it to the authored tactics
 | Plan | `plan.py` | before the search: who reacts to a shot, landing space, screeners 0.2 s earlier, distance at a screen (section 6) |
 | Behaviour | `behave.py` | contests, dribble stance, screens, pass, catch, follow-through, layup knee, eyes, on top of the captured bodies (section 6) |
 | Hands | `handpose.py` | the `grip / open / flick / fist` channel of `CONTRACTS.md` 1b, from the ball states |
-| Basketball judge | `behaviour.py` | contests, stance, screens, overlaps for ANY `e2a.anim/v1` file |
+| Basketball judge | `behaviour.py` | contests, finish, stance, screens, overlaps for ANY `e2a.anim/v1` file |
 | Detector | `slide.py` | foot sliding, floor penetration, pops, joint limits, intersections, naturalness, for ANY `e2a.anim/v1` file. Labels in the file are not trusted |
 
 ## 2. Commands
@@ -30,7 +30,7 @@ python3 tools/gev2/motion/library.py build <cmu-mocap/data>          # once, off
 python3 tools/gev2/motion/compile.py --play template/tactical/plays/X.json --base X.v33.anim.json --out X.m2.anim.json --report X.m2.report.json
 python3 tools/gev2/motion/slide.py X.v33.anim.json X.m2.anim.json [--per-player] [--pops] [--json out.json]
 python3 -m pytest -q tools/tests/test_gev2_motion.py                  # 23 tests; the compiler tests need a V3.3 bake (GEV2_ANIM=<file>)
-GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 18 tests of section 6 on the finished files of the ten plays
+GEV2_ANIM=<folder> python3 -m pytest -q tools/tests/test_gev2_bodies.py   # 19 tests of section 6 on the finished files of the ten plays
 ```
 Needs numpy and scipy. Same input, same bytes (tested). Compile time on the shared 4-core machine: 4 to 10 s (up to 33 s while other jobs ran) per play.
 
@@ -182,7 +182,9 @@ from the authored one. The largest one, 1.07 m, is spain X3 in the second after 
 | his ankles apart | 0.24 to 0.77 m | 0.40 to 0.77 m |
 | last foot of a screener down, against the authored start (9 screens) | -0.18 to +0.18 s | -0.29 to +0.18 s; before the contact by 0.41 s or more in all seven with a contact |
 | hips of a set screener, share of standing | 0.89 to 0.95 | 0.87 |
-| ball-side knee below the hip at the release of a layup | 0.24 to 0.45 m | 0.09 to 0.15 m |
+| knee below the hip at the release of a layup (5 layups) | 0.26 to 0.45 m | 0.09 to 0.17 m |
+| wrist of the shooter over his shoulder 0.45 s after the release (9 shots) | -0.01 to +0.32 m | +0.46 to +0.54 m |
+| landing of the shooter: lowest hips, deepest knee | 0.81 of standing, 75 to 80 deg | the same (it was soft already) |
 
 ### Twelve plays that were not used while building (same command, new code against the code before wave 2)
 | old / new | slides | frozen (player-s) | fast bones | fastest (deg/s) | pelvis pops | limits + arm in trunk | crossing feet + shins | ball errors | bodies inside (frames) | lowest contest hand (m) | handler hips |
