@@ -105,11 +105,13 @@ else if (cmd === 'atlas') {
   d.beats.forEach((b, i) => {
     const e = b.event && intel.events.find((q: any) => q.id === b.event), ids = b.kind === 'setup' ? ['O1', ...(d.beats[1]?.players ?? [])] : b.kind === 'payoff' ? [...b.players, 'rim'] : e ? [...effectFor(e)!.cast(e).filter(Boolean), ...(b.kind === 'decision' ? ['rim'] : [])] : b.players;
     const ball = holders(play).find((h) => h.from <= b.t[0] + 0.01 && h.to > b.t[0]), P = [...new Set([...ids, ...(ball ? [ball.player] : [])])].flatMap((p) => (p === 'rim' ? [[0, 1.6]] : [b.t[0], (b.t[0] + b.t[1]) / 2].map((t) => pos(p, t))));
+    // a decision may look across the floor: the options lie from corner to corner, 9:16 is narrow
+    const wide = b.kind === 'decision' ? 44 : 28;
     let best = 1e9, y = yaw;
-    for (let k = -28; k <= 28; k += 4) { const c = fit(P, k, 57, 11, 60).dist + 0.05 * Math.abs(k - yaw); if (c < best) { best = c; y = k; } }
-    const {target, dist} = fit(P, y, 57, 11, 21);
+    for (let k = -wide; k <= wide; k += 4) { const c = fit(P, k, 57, 11, 60).dist + 0.05 * Math.abs(k - yaw); if (c < best) { best = c; y = k; } }
+    const {target, dist} = fit(P, y, 57, 11, b.kind === 'decision' ? 25 : 21);
     yaw = y;
-    cam.push({at: b.clip[0] + (i ? 0.3 : 0), ease: 'inOut', rig: {type: 'orbit', target, dist, pitch: 57, yaw, fov: 42}}, {at: b.clip[1] - 0.25, ease: 'linear', rig: {type: 'orbit', target, dist: dist * 0.95, pitch: 57.5, yaw: yaw + 1.5, fov: 42}});
+    cam.push({at: b.clip[0] + (i ? 0.3 : 0), ease: 'inOut', rig: {type: 'orbit', target, dist, pitch: 57, yaw, fov: 42}}, {at: b.clip[1] - 0.25, ease: 'linear', rig: {type: 'orbit', target, dist: dist * (b.kind === 'decision' ? 0.98 : 0.95), pitch: 57.5, yaw: yaw + 1.5, fov: 42}});
   });
   fs.writeFileSync(out, JSON.stringify({...base(id, play), ...(opt('cam') ? {} : {camera: cam}), fps: 30, ...d}));
   console.log(JSON.stringify({duration: d.duration, time: d.time, beats: d.beats}, null, 1));
