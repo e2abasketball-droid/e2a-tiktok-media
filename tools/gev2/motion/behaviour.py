@@ -69,8 +69,8 @@ def judge(A, play):
             land = {}
             for x in 'LR':
                 z = np.minimum(J[k]['heel' + x][:, 2], J[k]['toe' + x][:, 2])[f0:min(n, f0 + 60)]
-                fl = np.where(z > 0.06)[0]
-                land[x] = (f0 + int(fl[-1]) + 1) if len(fl) and z[0:1].max() > 0.06 else None
+                fl = np.where(z[6:] < 0.05)[0]               # first touch after the highest point of the jump
+                land[x] = int(fl[0]) if len(fl) and z[:7].min() > 0.06 else None
             both = None if None in land.values() else abs(land['L'] - land['R']) <= 5
             out['contests'].append(dict(t=e['t0'], shot=e['type'], shooter=s, who=k, dist=round(float(d[f0]), 2), hand=round(max(up.values()), 2), jump=round(float(J[k]['pelvis'][f0:f0 + 14, 2].max() / H[k]), 2),
                                         gap=round(float(body.min()), 3), arm_gap=round(float(arms.min()), 3), both=both))

@@ -8,6 +8,7 @@ follow-through shooting arm up, wrist down, for half a second after the release
 """
 import numpy as np
 
+from anim import BONES
 from engine import IX, Foot, athletic, fk, foot_quat, leg_ik
 from layers import arm_ik, splice
 from mx import align, axang, gauss, qmul, qrot, qz, smooth01, unit, wrap, yaw_of
@@ -227,6 +228,79 @@ def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
     snap = axang(turn, np.radians(40 if kind == 'layup' else 75) * smooth01((f - f0) / 7))
     fing, palm = qrot(snap, way), qrot(snap, d)
     return reach(rig, qc, hips, sc, side, way, 0.975, palm, np.where(f >= f0, w, 0), curl=0.22, fingers=fing)
+
+
+# ------------------------------------------------------------------------------------------------ screens
+
+def hold_screen(rig, sc, q, h, con, root, a, b, width=0.56):
+    """the screener from frame a (his track stands) to b: one captured moment with both feet down is held, so nobody steps while the screen is set.
+    The last step lands within 0.15 s; breathing and weight shift come from alive()"""
+    n = len(q)
+    P = fk(rig, q, h, sc)
+    lo, hi = min(a + 6, n - 1), max(a + 7, min(b - 4, n - 1))
+    both = con[lo:hi].any(2).all(1)
+    foot = [P[:, IX[f'foot.{s}'], :2] for s in 'LR']
+    wide = np.linalg.norm(foot[0] - foot[1], axis=1)[lo:hi]
+    score = np.abs(wide - width * sc) + 0.5 * ~both + 0.3 * np.linalg.norm(h[lo:hi, :2] - root[lo:hi], axis=1) + 0.002 * np.arange(hi - lo)
+    r = lo + int(np.argmin(score))
+    qb, hb, cb = q.copy(), h.copy(), con.copy()
+    m = np.arange(a, b)
+    low = [i for i, x in enumerate(BONES) if x.split('.')[0] in ('hips', 'thigh', 'shin', 'foot', 'toe')]
+    up = [i for i in range(len(BONES)) if i not in low]
+    qb[a:b][:, low] = q[r, low]
+    d = qmul(q[r, 0], _inv(q[m, 0]))
+    qb[np.ix_(m, up)] = qmul(d[:, None], q[np.ix_(m, up)])
+    hb[a:b] = h[r] + np.concatenate([root[m] - root[r], np.zeros((b - a, 1))], 1)
+    cb[a:b] = True
+    far = [float(np.linalg.norm(foot[i][max(0, a - 1)] - (foot[i][r] + root[a] - root[r]))) for i in range(2)]
+    down = con[max(0, a - 1)].any(1)
+    last = int(np.argmax([far[i] + (0 if down[i] else 1) for i in range(2)]))
+    if far[last] > 0.06 or not down[last]:
+        cb[a:a + 9, last] = False
+        if far[1 - last] > 0.10:                      # the other foot comes first
+            cb[max(0, a - 10):a, 1 - last] = False
+    qo, ho, co = splice(q, h, con, qb, hb, cb, a, b, half=0.06)
+    co[max(0, a - 10):a] = cb[max(0, a - 10):a]
+    return qo, ho, co
+
+
+def screen_trunk(qc, hips, sc, root, scr, c):
+    """the screened defender at the contact (frame c): his trunk turns side-on, back to the screener, and gives a little. Before the foot lock"""
+    n = len(qc)
+    w = bump(n, c + 1, c + 20, 14, 22)
+    away = unit(gauss(root - scr, 4))
+    cy = np.unwrap(yaw_of(qc[:, IX['chest']]))
+    turn = gauss((np.clip(wrap(np.arctan2(away[:, 1], away[:, 0]) - cy), -np.radians(36), np.radians(36)))[:, None], 6)[:, 0] * w
+    f = np.arange(n)
+    jolt = np.where(f >= c, (f - c) / 4.0 * np.exp(1 - np.maximum(f - c, 0) / 4.0), 0)               # hit within 0.07 s, gone after 0.4 s
+    tilt = axang(np.stack([-away[:, 1], away[:, 0], np.zeros(n)], -1), np.radians(7) * gauss(jolt[:, None], 1.5)[:, 0])
+    qc, hips = qc.copy(), hips.copy()
+    for i, b in enumerate(BONES):
+        r = b.split('.')[0]
+        k = {'spine': 0.45, 'chest': 1.0, 'neck': 0.8, 'head': 0.5}.get(r, 1.0 if r in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb') else 0)
+        if k:
+            qc[:, i] = qmul(tilt, qmul(qz(turn * k), qc[:, i]))
+    hips[:, :2] += away * (0.03 * sc * gauss(jolt[:, None], 1.5)[:, 0])[:, None]
+    return qc, hips
+
+
+def screen_arms(rig, qc, hips, sc, root, c):
+    """arms of the screened defender: the one in front reaches round the screener along his way, the other one is tucked in"""
+    n = len(qc)
+    w = bump(n, c - 1, c + 22, 14, 20)
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
+    fw = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
+    lf = np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1)
+    v = root[min(n - 1, c + 30)] - root[c]
+    v = np.append(unit(v), 0.0) if np.linalg.norm(v) > 0.15 else fw[c]
+    front = 'L' if v @ lf[c] > 0 else 'R'
+    zz = np.array([0, 0, 1.0])
+    for s, sg in (('L', 1), ('R', -1)):
+        if s == front:
+            qc = reach(rig, qc, hips, sc, s, np.broadcast_to(0.85 * v - 0.12 * zz, (n, 3)) + 0.25 * fw, 0.90, 0.6 * fw - 0.6 * sg * lf, 0.9 * w)
+        else:                                          # tucked in front of the ribs: he makes himself thin
+            qc = reach(rig, qc, hips, sc, s, 0.62 * fw - 0.62 * zz + 0.22 * sg * lf, 0.66, -0.7 * sg * lf - 0.4 * zz, 0.85 * w, curl=0.3, fingers=0.7 * fw + 0.25 * zz - 0.35 * sg * lf)
+    return qc
 
 
 # ------------------------------------------------------------------------------------------------ eyes

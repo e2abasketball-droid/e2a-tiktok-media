@@ -51,12 +51,71 @@ def roles(play, tr, n):
     return out
 
 
+def contacts(play, tr, n):
+    """[(screener, defender, first frame, last frame, frame of the contact)] of every authored screen that a defender runs into"""
+    acts, out = play.get('actions') or {}, []
+    for s, aa in acts.items():
+        for a in aa:
+            if a['type'] != 'screen' or a.get('face') not in tr or s not in tr:
+                continue
+            k, f0, f1 = a['face'], int(a['from'] * FPS), min(n - 1, int(a['to'] * FPS) + 18)
+            if f1 - f0 < 12:
+                continue
+            hit = [b['from'] for b in acts.get(k, []) if b['type'] == 'bump' and a['from'] - 0.4 <= b['from'] <= a['to'] + 0.3]
+            d = np.linalg.norm(tr[k] - tr[s], axis=1)[f0:f1]
+            if not hit and d.min() > 0.95:
+                continue
+            out.append((s, k, f0, f1, int(round(hit[0] * FPS)) if hit else f0 + int(np.argmin(d))))
+    return out
+
+
+def warp(x, shift):
+    """a track read `shift` frames later (positive = the player is ahead of the authored time)"""
+    f = np.clip(np.arange(len(x)) + shift, 0, len(x) - 1)
+    return np.stack([np.interp(f, np.arange(len(x)), x[:, c]) for c in range(x.shape[1])], 1)
+
+
 def plan_paths(play, tr, n):
-    """authored tracks -> (tracks with landing space and vertical jumps, reactions). The change is smooth and as small as it can be"""
+    """authored tracks -> (tracks with landing space, vertical jumps and screeners who are set in time, reactions to shots, screen contacts).
+    The change is smooth and as small as it can be"""
     team = {p['id']: p['team'] for p in play['players']}
     react = roles(play, tr, n)
     out = {k: v.copy() for k, v in tr.items()}
     f = np.arange(n)
+    # ---- the screener comes 0.2 s earlier: set, wide and still before anybody touches him
+    for s, aa in (play.get('actions') or {}).items():
+        for a in aa:
+            if a['type'] != 'screen' or s not in out:
+                continue
+            f0, f1 = int(a['from'] * FPS), min(n - 1, int(a['to'] * FPS))
+            v = np.linalg.norm(np.gradient(gauss(out[s], 2), axis=0), axis=1) * FPS
+            still = np.where(v[max(0, f0 - 36):f1] < 0.25)[0]
+            if not len(still):
+                continue
+            st = max(0, f0 - 36) + int(still[0])
+            if st < 50 or v[max(0, st - 60):st].max() < 0.8:
+                continue
+            out[s] = gauss(warp(out[s], 12 * smooth01((f - (st - 62)) / 44) * (1 - smooth01((f - st) / 30))), 2)
+    # ---- frames in which every screener stands: from his arrival to the end of the screen, or until his own track leaves
+    sets = {k: [] for k in tr}
+    for s, aa in (play.get('actions') or {}).items():
+        for a in aa:
+            if a['type'] != 'screen' or s not in out:
+                continue
+            f0, f1 = int(a['from'] * FPS), min(n - 1, int(a['to'] * FPS))
+            v = np.linalg.norm(np.gradient(gauss(out[s], 2), axis=0), axis=1) * FPS
+            go = v > 0.35
+            st = f0
+            while st > max(2, f0 - 45) and not go[st - 1] and not go[st]:
+                st -= 1
+            while st < f1 and go[st]:
+                st += 1
+            en = st
+            while en < f1 and not go[en]:
+                en += 1
+            if en - st > 24:
+                sets[s].append((st, en))
+    hits = contacts(play, out, n)
 
     def push(a, b, dmin, share=1.0):
         """moves a away from b (and b from a by 1 - share) until they are dmin apart"""
@@ -70,6 +129,10 @@ def plan_paths(play, tr, n):
             amp = gauss(dilate(need, 7)[:, None], 7)
             out[a] = out[a] + u * amp * share
             out[b] = out[b] - u * amp * (1 - share)
+    # ---- the screened defender is held up for a moment and goes round the screener, not through him
+    for s, k, f0, f1, c in hits:
+        out[k] = gauss(warp(out[k], -5.5 * bump(n, c + 6, c + 12, 14, 34)), 2)
+        push(k, s, 0.60 * bump(n, min(f0, c - 10), f1, 24, 24))
     for e in play['ball']:
         if e['type'] not in ('shot', 'layup'):
             continue
@@ -96,4 +159,4 @@ def plan_paths(play, tr, n):
             jump = p[a] + v * (f - a)[:, None]
             w = smooth01((f - (a - 16)) / 16) * smooth01((b + 48 - f) / 48)
             out[k] = gauss(out[k] * (1 - w[:, None]) + np.where((f <= b)[:, None], jump, jump[b]) * w[:, None], 3)
-    return out, react
+    return out, react, hits, sets

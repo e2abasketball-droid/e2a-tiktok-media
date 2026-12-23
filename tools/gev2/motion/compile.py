@@ -81,13 +81,16 @@ def compile_play(play, base, lib, only=None, verbose=True):
         ball_context(q, base, rig)
         q.v33 = smooth_arms(q.v33)
         hand = np.where(q.dribble, q.hand33, 0)
-        lead = 0 if q.has_ball.any() else 1 if np.median(q.root[:, 0]) < 0 else -1
+        slow_d = q.dribble & (q.speed < 0.8)
+        lead = int(np.sign(q.hand33[slow_d].sum())) if slow_d.any() else 0 if q.has_ball.any() else 1 if np.median(q.root[:, 0]) < 0 else -1
         S, path, jumps, cost = M.solve(q, n, hand=hand, seed=i, lead=lead, team=q.team)
         M.claim(S, path, q.team)
         if only and pid not in only:
             continue
         qc, hips, con, dbg = synth(lib, q, S, path, jumps, n)
         tags = [tagname(lib, int(round(x)), q, f) for f, x in enumerate(dbg['idx'])]
+        for a, b in q.sets:
+            qc, hips, con = BH.hold_screen(rig, q.sc, qc, hips, con, q.root, a, b)
         # ---- athletic posture: handlers low, screeners wide and low, shot-ready spacers slightly bent
         slow = 1 - smooth01((q.speed - 0.6) / 1.4)
         scr0 = (q.screen & (q.speed < 1.0)).astype(float)
@@ -124,6 +127,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 w = BH.bump(n, r['f0'] - 8, r['f0'] + 20, 22, 30)
                 qc = straighten(qc, np.radians(80) - np.radians(74) * w, 0.9)
                 hips[:, 2] += w * 0.8 * np.maximum(0, 1.10 * q.sc - hips[:, 2])
+        for scr, c in q.hits:
+            qc, hips = BH.screen_trunk(qc, hips, q.sc, q.root, Q[scr].root, c)
         # ---- the pelvis is exactly where the authored event needs it at every pass and catch
         ev = [int(round(t0 * FPS)) for kind, t0, _, _ in q.events if kind in ('pass', 'catch') and 0 <= round(t0 * FPS) < n]
         ev = sorted({f for f in ev if not any(a <= f < b for a, b, _ in W)})
@@ -154,6 +159,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
             qc = copy_arm(qc, q.v33, s, wa[:, k])
         scr = gauss((q.screen & (q.speed < 1.2) & ~q.has_ball).astype(float)[:, None], 7)[:, 0] * (1 - wa.max(1))
         qc = arms_screen(rig, qc, hips, q.sc, scr)
+        for scr, c in q.hits:
+            qc = BH.screen_arms(rig, qc, hips, q.sc, q.root, c)
         for r in q.react:
             qc = BH.contest_arms(rig, qc, hips, q.sc, r, base.ball.pos, Q[r['shooter']].root)
         if q.dribble.any():

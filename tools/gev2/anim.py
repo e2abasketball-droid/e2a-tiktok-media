@@ -7,6 +7,7 @@ Blender) and from measuring (QC): everything downstream reads the same file. num
     A = Anim.load('x.anim.json')
     J = A.joints('O5')            # dict name -> (n, 3) play-space positions (pelvis, chest, head, shL, elL, wrL, palmL, hipL, knL, anL, heelL, toeL...)
     A.players['O5'].q             # (n, 27, 4) world rotations, play space, xyzw
+    A.players['O5'].hands         # None or {'grip.L': (n,), 'open.L', 'flick.L', 'fist.L', 'grip.R', ...} weights 0..1 (CONTRACTS.md 1b)
     A.ball.pos, A.ball.holder(f)  # ball centre, holder id at frame f
 
 Play space: metres, x across, y from the baseline to half court, z up, hoop at (0, 1.575, 3.05).
@@ -107,8 +108,12 @@ def _enc(a, dt):
     return base64.b64encode(np.ascontiguousarray(np.asarray(a, dt)).tobytes()).decode()
 
 
+HAND_KINDS = ('grip', 'open', 'flick', 'fist')
+HAND_NAMES = [f'{k}.{s}' for s in 'LR' for k in HAND_KINDS]
+
+
 class PlayerAnim:
-    def __init__(self, team, rig, sc, q, hips, feet=None, cloth=None, morph=None, morph_names=None, source='', tags=None):
+    def __init__(self, team, rig, sc, q, hips, feet=None, cloth=None, morph=None, morph_names=None, source='', tags=None, hands=None):
         self.team, self.rig, self.sc, self.source = team, rig, float(sc), source
         self.q, self.hips = q, hips
         n = len(q)
@@ -116,6 +121,7 @@ class PlayerAnim:
         self.cloth = cloth if cloth is not None else np.zeros((n, 2, 6))
         self.morph_names = list(morph_names or [])
         self.morph = morph if morph is not None else np.zeros((len(self.morph_names), n))
+        self.hands = hands  # optional hand shapes: name -> (n,) weights 0..1
         self.tags = tags  # optional RLE [[frame, "run"], ...]: locomotion state for QC / debugging
 
 
@@ -170,7 +176,8 @@ class Anim:
             P[k] = PlayerAnim(p['team'], p['rig'], p['sc'], qnorm(_dec(p['q'], '<i2', (n, B, 4)).astype(float) / 32767), _dec(p['hips'], '<f4', (n, 3)).astype(float),
                               _dec(p['feet'], '<f4', (n, 2, 4)).astype(float) if p.get('feet') else None,
                               _dec(p['cloth'], '<f4', (n, 2, 6)).astype(float) if p.get('cloth') else None,
-                              _dec(p['morph'], '<f4', (len(mn), n)).astype(float) if mn else None, mn, p.get('source', ''), p.get('tags'))
+                              _dec(p['morph'], '<f4', (len(mn), n)).astype(float) if mn else None, mn, p.get('source', ''), p.get('tags'),
+                              {k: _dec(v, 'u1', (n,)).astype(float) / 255 for k, v in p['hands'].items()} if p.get('hands') else None)
         b = d['ball']
         ball = BallAnim(_dec(b['pos'], '<f4', (n, 3)).astype(float), b['holder'], b['flight'], b.get('state'), _dec(b['spin'], '<f4', (n, 4)).astype(float) if b.get('spin') else None)
         return cls(d['play'], d['fps'], d['duration'], P, ball, d.get('engine', ''), d['bones'], d.get('extra'))
@@ -184,7 +191,8 @@ class Anim:
                 s = np.sign((q[f] * q[f - 1]).sum(-1, keepdims=True))
                 q[f] *= np.where(s == 0, 1, s)
             P[k] = {'team': p.team, 'rig': p.rig, 'sc': p.sc, 'source': p.source, 'q': _enc(np.round(q * 32767), '<i2'), 'hips': _enc(p.hips, '<f4'), 'feet': _enc(p.feet, '<f4'),
-                    'morphNames': p.morph_names, 'morph': _enc(p.morph, '<f4'), 'cloth': _enc(p.cloth, '<f4'), **({'tags': p.tags} if p.tags else {})}
+                    'morphNames': p.morph_names, 'morph': _enc(p.morph, '<f4'), 'cloth': _enc(p.cloth, '<f4'), **({'tags': p.tags} if p.tags else {}),
+                    **({'hands': {h: _enc(np.round(np.clip(w, 0, 1) * 255), 'u1') for h, w in p.hands.items()}} if p.hands else {})}
         b = {'pos': _enc(self.ball.pos, '<f4'), 'holder': self.ball.holder_rle, 'flight': self.ball.flight_rle}
         if self.ball.state_rle:
             b['state'] = self.ball.state_rle

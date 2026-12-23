@@ -34,7 +34,7 @@ def build_queries(play, base):
     T = np.minimum(np.arange(n) / fps, play['duration'])
     tr = {p['id']: sample_track(play['tracks'][p['id']], T) for p in play['players']}
     tr0 = tr
-    tr, react = plan_paths(play, tr, n)          # landing space, vertical jumps: small, smooth changes of the authored tracks
+    tr, react, hits, sets = plan_paths(play, tr, n)          # landing space, vertical jumps: small, smooth changes of the authored tracks
     ball = base.ball.pos
     holder = rle_expand(base.ball.holder_rle, n)
     acts = play.get('actions') or {}
@@ -46,6 +46,8 @@ def build_queries(play, base):
         q = Query()
         q.id, q.team, q.sc = pid, team, base.players[pid].sc
         q.root, q.root0, q.react = tr[pid], tr0[pid], react[pid]
+        q.hits = [(s, c) for s, k, _, _, c in hits if k == pid]
+        q.sets = sets[pid]
         v = np.gradient(gauss(q.root, 4), axis=0) * fps
         q.vel, q.speed = v, np.linalg.norm(v, axis=1)
         qc = changes(base.players[pid])
