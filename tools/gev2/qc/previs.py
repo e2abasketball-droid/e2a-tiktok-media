@@ -4,6 +4,7 @@ previs.py frames.json out.jpg [columns]   contact sheet
 previs.py frames.json out.mp4 [fps]       clip: the camera moving
 White = attack, blue = defence; players the shot is not about are paler. Thin lines: safe area (top 12 %, bottom 20 %)."""
 import json
+import pathlib
 import subprocess
 import sys
 import textwrap
@@ -11,13 +12,21 @@ import textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-BOLD = FONT
+_P = pathlib.Path(__file__).resolve().parents[3] / 'template/public'
+BOLD, WORD = (str(_P / n) if (_P / n).exists() else FONT for n in ('inter.woff2', 'anton.woff2'))      # the fonts of the film when they are there
 RULE = {'attack': (255, 206, 92), 'space': (190, 214, 255), 'defence': (190, 214, 255)}
 FLOOR = {'apron': (20, 34, 66), 'wood': (196, 154, 104), 'paint': (30, 50, 92)}
 SKIN = (196, 142, 106)
 KIT = {'O': ((240, 240, 236), (214, 216, 220)), 'X': ((40, 72, 138), (30, 54, 108))}     # trunk, legs
 #      trunk head thighs shins upper arms forearms (order of Stage.capsules)
 PARTS = ['kit', 'skin', 'legs', 'legs', 'skin', 'skin', 'skin', 'skin', 'skin', 'skin']
+
+
+def font(face, size):
+    g = ImageFont.truetype(face, size)
+    if face.endswith('inter.woff2'):
+        g.set_variation_by_axes([650 if b'eight' in q['name'] else q['default'] for q in g.get_variation_axes()])      # subtitles of the film: semi bold
+    return g
 
 
 def mix(a, b, k):
@@ -40,7 +49,7 @@ def draw(f, W, H, ss=2, label=True):
         d.rectangle([0, 0, W, H], fill=(11, 28, 61))
         L = textwrap.wrap(f['card'], 20)
         for i, t in enumerate(L):
-            d.text((W / 2, H * 0.58 + i * 30 * u), t, font=ImageFont.truetype(BOLD, round(21 * u)), fill=(255, 255, 255), anchor='mm')
+            d.text((W / 2, H * 0.58 + i * 30 * u), t, font=font(BOLD, round(23 * u)), fill=(255, 255, 255), anchor='mm')
         return im.resize((w, h), Image.LANCZOS)
     P = lambda p: (p[0] * W, p[1] * H)      # noqa: E731
 
@@ -109,9 +118,9 @@ def draw(f, W, H, ss=2, label=True):
         path(q['p'], mix((14, 24, 48), (255, 206, 92) if q['taken'] else (214, 232, 255), q['k']), 3.4 if q['taken'] else 2.2)
 
     def word(text, x, y, wide, rule=None):
-        size = 40
-        size = max(6, round(size * wide * W / max(1, ImageFont.truetype(BOLD, size).getlength(text))))
-        g = ImageFont.truetype(BOLD, size)
+        size, face = 40, WORD if rule else BOLD
+        size = max(6, round(size * wide * W / max(1, font(face, size).getlength(text))))
+        g = font(face, size)
         d.text((x * W, y * H), text, font=g, fill=(255, 255, 255), stroke_width=max(1, round(0.9 * u)), stroke_fill=(12, 18, 36), anchor='mm')
         if rule:
             d.line([(x * W - 14 * u, y * H + 0.72 * size), (x * W + 14 * u, y * H + 0.72 * size)], fill=rule, width=max(1, round(2 * u)))
