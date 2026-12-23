@@ -11,6 +11,8 @@ export const KITS = {
   ice: {jersey: '#C6D2E4', side: '#0B1C3D', trim: '#0B1C3D', number: '#0B1C3D', outline: '#EEF3FA', shorts: '#C6D2E4', stripe: '#0B1C3D', sock: '#0B1C3D', shoe: '#0F1D3C', shoeAccent: '#DCE6F5', sole: '#E6ECF5', word: 'E2A'},
   charcoal: {jersey: '#2B3140', side: '#8E99AE', trim: '#8E99AE', number: '#F2F4F8', outline: '#161A24', shorts: '#2B3140', stripe: '#8E99AE', sock: '#20242F', shoe: '#ECEEF2', shoeAccent: '#8E99AE', sole: '#C9CED8', word: 'E2A'},
   midnight: {jersey: '#0C1530', side: '#1B2C57', trim: '#DDE6F5', number: '#DDE6F5', outline: '#050A18', shorts: '#0C1530', stripe: '#DDE6F5', sock: '#0C1530', shoe: '#E9EDF4', shoeAccent: '#1B2C57', sole: '#AFBBD0', word: 'E2A'},
+  black: {jersey: '#17181B', side: '#C9A24D', trim: '#C9A24D', number: '#F6F2E6', outline: '#17181B', shorts: '#17181B', stripe: '#C9A24D', sock: '#17181B', shoe: '#1B1C20', shoeAccent: '#C9A24D', sole: '#C9A24D', word: 'E2A'},
+  lab: {jersey: '#E9EAEC', side: '#C3C8CF', trim: '#C3C8CF', number: '#4A525E', outline: '#E9EAEC', shorts: '#E9EAEC', stripe: '#C3C8CF', sock: '#EFEFED', shoe: '#EDEDEB', shoeAccent: '#C3C8CF', sole: '#DADCDF', word: 'E2A'},
 } satisfies Record<string, Kit>;
 export type KitName = keyof typeof KITS;
 export const kitOf = (k: KitName | Kit): Kit => (typeof k === 'string' ? KITS[k] : k);
@@ -33,7 +35,7 @@ const W = 2048, H = 1024;
 export type JerseyLayout = {m: number; sx: number; sy: number; front: [number, number]; back: [number, number]; word: [number, number]};
 export const LAYOUTS = {
   v32: {m: 0.734, sx: 1.04, sy: 0.86, front: [0.215, 0.555], back: [0.29, 0.5], word: [0.054, 0.325]},
-  a4: {m: 0.7661, sx: 1, sy: 0.756, front: [0.158, 0.603], back: [0.258, 0.455], word: [0.036, 0.425]},
+  a4: {m: 0.7661, sx: 1, sy: 0.756, front: [0.186, 0.598], back: [0.29, 0.462], word: [0.034, 0.424]},
 } satisfies Record<string, JerseyLayout>;
 /** jersey: UV cylinder, u around (frontU = centre of the chest), v down */
 export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: keyof typeof LAYOUTS = 'v32') => {

@@ -7,8 +7,8 @@ import {staticFile} from 'remotion';
 import type {Pose2, RigDesc} from './anim';
 import {P3, RIGS} from './anim';
 import type {Kit} from './kits';
-import type {Character} from './cast';
-import {castTexture, extrasOf, hairOf} from './cast';
+import type {Character, Finish} from './cast';
+import {castTexture, extrasOf, hairOf, lookMorphs, ownHair} from './cast';
 import {HAIRS, jerseyTexture, shortsTexture, SKINS} from './kits';
 import {armChain, armOffsets} from './hands';
 import {NOISE, patch, rep} from './shader';
@@ -109,13 +109,26 @@ const own = (m: THREE.MeshPhysicalMaterial, src: THREE.MeshPhysicalMaterial) => 
   m.vertexColors = src.vertexColors;
 };
 
+/** the three finishes of the A4 athletes (character.finish; compared in docs/graphics-engine-v2/ATHLETES_V2.md). skin: strength of the pores
+ *  (normal), roughness factor over the painted map, specular (1 = plastic, skin is about 0.7), second glossy coat, how much of the painted
+ *  detail stays, width of the soft terminator, damp patches; cloth: folds, sheen, knit; hair and shoes */
+type FinishLook = {skin: {normal: number; rough: number; spec: number; coat: number; detail: number; wrap: number; sweat: number}; cloth: {normal: number; sheen: number; rough: number; knit: number}; hair: {normal: number; rough: number}; shoe: {rough: number; coat: number}};
+export const FINISH: Record<Finish, FinishLook> = {
+  stylised: {skin: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0}, cloth: {normal: 0.75, sheen: 0.35, rough: 1, knit: 0}, hair: {normal: 0.5, rough: 0.92}, shoe: {rough: 0.6, coat: 0}},
+  semi: {skin: {normal: 1, rough: 1.18, spec: 0.62, coat: 0, detail: 0.85, wrap: 1, sweat: 0.34}, cloth: {normal: 1, sheen: 0.45, rough: 0.98, knit: 0.55}, hair: {normal: 1, rough: 0.82}, shoe: {rough: 0.46, coat: 0.3}},
+  realistic: {skin: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5}, cloth: {normal: 1.25, sheen: 0.6, rough: 0.9, knit: 1}, hair: {normal: 1.3, rough: 0.74}, shoe: {rough: 0.38, coat: 0.45}},
+};
+export const DEFAULT_FINISH: Finish = 'semi';
+const f2 = (x: number) => x.toFixed(3);
+
 /** skin: soft terminator (cheap subsurface look), redder shadows, sweat sheen, tone variation glued to the body */
-export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture | null, src?: THREE.MeshPhysicalMaterial) => {
+export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture | null, src?: THREE.MeshPhysicalMaterial, finish: Finish = DEFAULT_FINISH) => {
   const m = new THREE.MeshPhysicalMaterial({color: map ? new THREE.Color('#ffffff') : new THREE.Color(hex), roughness: 0.52, metalness: 0, clearcoat: 0.22, clearcoatRoughness: 0.36, map: map ?? null});
   m.envMapIntensity = 1;
-  if (src) { own(m, src); m.roughness = 0.94; m.clearcoat = 0.16; m.clearcoatRoughness = 0.4; }
-  const k = src ? 0.35 : 1;
-  return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? 1 : 0}`, (sh) => {
+  const F = FINISH[finish].skin;
+  if (src) { own(m, src); m.normalScale.multiplyScalar(F.normal); m.roughness = F.rough; m.specularIntensity = F.spec; m.clearcoat = F.coat; m.clearcoatRoughness = 0.45; }
+  const k = src ? 0.35 : 1, wr = src ? F.wrap : 1;
+  return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish : 0}`, (sh) => {
     vert(sh, o);
     Object.assign(sh.uniforms, BODY);
     let f = 'varying vec3 vBind;\nuniform float uRimK; uniform float uFill; uniform vec3 uBounce;\n' + NOISE + fill(sh.fragmentShader);
@@ -125,13 +138,16 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
         diffuseColor.rgb *= mix(1.0, 0.90 + 0.16 * n1 + 0.05 * n2, ${k.toFixed(2)});
         diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * ${(0.6 * k).toFixed(2)}); }
       ${src ? `float e2aL = dot(diffuseColor.rgb, vec3(0.30, 0.59, 0.11)); float e2aHair = 1.0 - smoothstep(0.006, 0.016, e2aL);   // painted hair is matte
-      diffuseColor.rgb = mix(vec3(e2aL) * vec3(1.05, 1.0, 0.95), diffuseColor.rgb, 0.80);` : 'const float e2aHair = 0.0;'}`);
+      diffuseColor.rgb = mix(vec3(e2aL) * vec3(1.05, 1.0, 0.95), diffuseColor.rgb, 0.80);
+      ${F.detail < 0.8 ? `{ vec3 flat_ = textureLod(map, vMapUv, 6.0).rgb; diffuseColor.rgb = mix(mix(flat_, diffuseColor.rgb, ${f2(F.detail)}), diffuseColor.rgb, e2aHair); }` : ''}` : 'const float e2aHair = 0.0;'}`);
     f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.clearcoat *= 1.0 - e2aHair;');
     f = rep(f, '#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-      roughnessFactor *= 0.86 + 0.28 * e2aN3(vBind * 26.0); roughnessFactor = mix(roughnessFactor, 0.95, e2aHair);`);
+      ${src ? `{ float a_ = e2aN3(vBind * 13.0);                          // broken highlight: damp patches, never one even glossy film
+        roughnessFactor *= 0.94 + 0.12 * a_ - ${f2(F.sweat)} * smoothstep(0.58, 0.88, a_); }
+      roughnessFactor = clamp(roughnessFactor, 0.30, 1.0);` : 'roughnessFactor *= 0.86 + 0.28 * e2aN3(vBind * 26.0);'} roughnessFactor = mix(roughnessFactor, 0.95, e2aHair);`);
     f = rep(f, '#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', `
       { float raw = dot(geometryNormal, directLight.direction);
-        vec3 w = vec3(0.40, 0.20, 0.13);
+        vec3 w = vec3(${f2(0.40 * wr)}, ${f2(0.20 * wr)}, ${f2(0.13 * wr)});
         vec3 e = saturate((vec3(raw) + w) / (1.0 + w));
         reflectedLight.directDiffuse += e * mix(vec3(1.0), e, 0.35) * directLight.color * BRDF_Lambert(material.diffuseColor); }`));
     f = rep(f, '#include <opaque_fragment>', RIM);
@@ -154,11 +170,12 @@ export const loadRelief = async () => {
 };
 
 /** knitted sports fabric: fold relief (normal + cavity), hexagonal mesh that fades out before it can alias, sheen, dark inside */
-export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; relief?: THREE.Texture; folds?: number; mesh?: number; double?: boolean; src?: THREE.MeshPhysicalMaterial} & VertOpts) => {
+export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; relief?: THREE.Texture; folds?: number; mesh?: number; double?: boolean; src?: THREE.MeshPhysicalMaterial; /** a4: cells of the knit round and along the garment */ knit?: [number, number]; finish?: Finish} & VertOpts) => {
   const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(o.color ?? '#ffffff'), map: o.map ?? null, roughness: 0.86, metalness: 0, sheen: 0.55, sheenRoughness: 0.5, sheenColor: new THREE.Color('#BFC9DD'), side: o.double ? THREE.DoubleSide : THREE.FrontSide});
-  if (o.src) { own(m, o.src); m.roughness = o.src.roughnessMap ? 0.98 : 0.86; m.sheen = 0.45; }
+  const F = FINISH[o.finish ?? DEFAULT_FINISH].cloth, knit = o.src && o.knit && F.knit > 0 ? F.knit : 0;
+  if (o.src) { own(m, o.src); m.normalScale.multiplyScalar(F.normal); m.roughness = o.src.roughnessMap ? F.rough : 0.86; m.sheen = F.sheen; }
   const uvOn = !!o.map;
-  return patch(m, `fabric|${uvOn ? 1 : 0}|${o.relief ? 1 : 0}|${o.bias ?? 0}|${o.strap ?? 0}|${o.panel ?? 0}|${o.cloth ? 1 : 0}|${o.mesh ?? 0}|${o.src ? 1 : 0}`, (sh) => {
+  return patch(m, `fabric|${uvOn ? 1 : 0}|${o.relief ? 1 : 0}|${o.bias ?? 0}|${o.strap ?? 0}|${o.panel ?? 0}|${o.cloth ? 1 : 0}|${o.mesh ?? 0}|${o.src ? 1 : 0}|${knit ? `${knit}x${o.knit}` : 0}|${o.double ? 1 : 0}`, (sh) => {
     vert(sh, o);
     sh.uniforms.uRelief = {value: o.relief ?? null};
     sh.uniforms.uFolds = {value: o.folds ?? 1};
@@ -182,9 +199,12 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
         if (det > 0.0) normal = normalize(normal + (T * s.x + B * s.y) * inversesqrt(det) * faceDirection); }`);
     } else {
       f = rep(f, '#include <map_fragment>', `#include <map_fragment>
-      diffuseColor.rgb *= 0.92 + 0.12 * e2aN3(vBind * 60.0);`);
+      diffuseColor.rgb *= 0.92 + 0.12 * e2aN3(vBind * 60.0);
+      ${knit && uvOn ? `{ vec2 q = vMapUv * vec2(${o.knit![0].toFixed(1)}, ${o.knit![1].toFixed(1)}); float fw = max(fwidth(q.x), fwidth(q.y)), k = 1.0 - smoothstep(0.20, 0.46, fw);   // gone before a cell is 2 pixels: no moire
+        if (k > 0.0) { q.x += 0.5 * mod(floor(q.y), 2.0); vec2 c = fract(q) - 0.5; diffuseColor.rgb *= 1.0 - ${f2(0.5 * knit)} * k * (1.0 - smoothstep(0.06, 0.34, length(c * vec2(1.0, 0.8)))); } }` : ''}`);
     }
-    if (o.double) f = rep(f, '#include <alphamap_fragment>', '#include <alphamap_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= 0.35;');
+    // inside of the garment: a little darker than outside (it is lit through the cloth), never a black hole
+    if (o.double) f = rep(f, '#include <alphamap_fragment>', `#include <alphamap_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= ${o.src ? '0.62' : '0.35'};`);
     f = rep(f, '#include <opaque_fragment>', RIM);
     sh.fragmentShader = f;
   });
@@ -252,7 +272,7 @@ export class Athlete {
   }
   private order: {name: string; bone: THREE.Bone; parent: number; rest: THREE.Quaternion; idx: number}[] = [];
   private morphs: THREE.Mesh[] = [];
-  /** morphs that never change during a shot (the face) */
+  /** morphs that never change during a shot (the face, hair under the headband) */
   private fixed: Record<string, number> = {};
   private uj = clothU();
   private us = clothU();
@@ -262,7 +282,7 @@ export class Athlete {
   /** src = rig of the animation: when it is another body, the arms are fitted so that the hands (and the ball in them) stay where it put them */
   constructor(template: THREE.Object3D, rig: RigDesc, boneOrder: string[], model: AthleteModel, look: AthleteLook, extras?: THREE.Object3D, src?: RigDesc) {
     this.obj = SkeletonUtils.clone(template);
-    for (const n of extras ? extrasOf(look.character) : []) {
+    for (const n of extras ? extrasOf(look.character, model.glb) : []) {
       // hang the accessory on the bones of this athlete
       const src = extras!.getObjectByName(n) as THREE.SkinnedMesh | undefined;
       if (!src?.isSkinnedMesh) continue;
@@ -321,8 +341,8 @@ export class Athlete {
     const nameOf = (m: THREE.Mesh) => (Array.isArray(m.material) ? m.material[0] : m.material).name;
     const jersey = meshes.find((m) => nameOf(m).startsWith('E2A_jersey')), shorts = meshes.find((m) => nameOf(m).startsWith('E2A_shorts'));
     const frontU = model.frontU ?? frontUOf(jersey?.geometry);
-    const A4 = model.kind === 'a4', ch = look.character;
-    if (ch?.face) this.fixed[ch.face] = 1;
+    const A4 = model.kind === 'a4', ch = look.character, finish = ch?.finish ?? DEFAULT_FINISH, F = FINISH[finish];
+    if (A4) this.fixed = lookMorphs(ch);
     const lum = (h: string) => { const c = new THREE.Color(h); return 0.21 * c.r + 0.72 * c.g + 0.07 * c.b; };
     const lightShoe = lum(kit.shoe) > 0.35;
     const bias = model.bias ? 1 : 0;
@@ -331,7 +351,8 @@ export class Athlete {
       m.receiveShadow = true;
       m.frustumCulled = false;
       m.layers.enable(1);
-      if (ch && ch.hair !== undefined && ch.hair !== true && m.name === 'E2A_Hair') m.visible = false;
+      if (m.name === 'E2A_Hair' && !ownHair(ch, model.glb)) m.visible = false;
+      if (nameOf(m) === 'E2A_lens') { m.castShadow = false; m.renderOrder = 2; }
       if (m.morphTargetDictionary && m.morphTargetInfluences) this.morphs.push(m);
       const isJ = m === jersey || (m.name.includes('Jersey') && m !== shorts), isS = m === shorts || m.name.includes('Shorts') || m.name.includes('Waistband');
       const src = isJ ? jersey?.geometry : isS ? shorts?.geometry : undefined;
@@ -343,19 +364,21 @@ export class Athlete {
         let r: THREE.Material;
         const src = old as THREE.MeshPhysicalMaterial;
         if (A4) {
-          if (n === 'E2A_skin') r = skinMaterial('#ffffff', {}, (ch && castTexture(`skin_${ch.skin}`)) || old.map, src);
-          else if (n === 'E2A_jersey') r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU, 'a4'), src, double: true, cloth, panel: 0.15});
-          else if (n === 'E2A_shorts') r = fabricMaterial({map: shortsTexture(kit), src, double: true, cloth});
+          if (n === 'E2A_skin') r = skinMaterial('#ffffff', {}, (ch && castTexture(`skin_${ch.skin}`)) || old.map, src, finish);
+          else if (n === 'E2A_jersey') r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU, 'a4'), src, double: true, cloth, panel: 0.15, knit: [300, 200], finish});
+          else if (n === 'E2A_shorts') r = fabricMaterial({map: shortsTexture(kit), src, double: true, cloth, knit: [330, 150], finish});
           else if (n === 'E2A_trim') r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {src, cloth, panel: 0.15} : {src, cloth});
           else if (n === 'E2A_trim_waist') r = simple('trim', {color: kit.shorts, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, {src, cloth});
           else if (n === 'E2A_sock' || n === 'E2A_accessory') r = fabricMaterial({color: n === 'E2A_sock' ? kit.sock : kit.trim, src});
-          else if (n === 'E2A_shoe') r = simple('shoeA4', {map: castTexture(lightShoe ? 'shoe_white' : 'shoe_navy') ?? old.map, roughness: 0.44, clearcoat: 0.4, clearcoatRoughness: 0.28}, {src});
+          else if (n === 'E2A_shoe') r = simple(`shoeA4${finish}`, {map: castTexture(lightShoe ? 'shoe_white' : 'shoe_navy') ?? old.map, roughness: F.shoe.rough, clearcoat: F.shoe.coat, clearcoatRoughness: 0.3}, {src});
           else if (n === 'E2A_shoe_tongue') r = simple('shoeS', {color: kit.shoe, roughness: 0.75}, {src});
           else if (n === 'E2A_shoe_lace') r = simple('shoeS', {color: '#F4F3EE', roughness: 0.8}, {src});
           else if (n === 'E2A_shoe_lining') r = simple('shoeS', {color: '#1B1D22', roughness: 0.9}, {src});
           else if (n === 'E2A_sole_mid') r = simple('shoeS', {color: '#F6F5F1', roughness: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.35}, {src});
           else if (n === 'E2A_sole') r = simple('shoeS', {color: kit.shoeAccent, roughness: 0.62}, {src});
-          else if (n === 'E2A_hair') r = simple('hairA4', {color: ch ? hairOf(ch) : hair, roughness: 0.82, side: THREE.DoubleSide, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#8A7A6A')}, {src});
+          else if (n === 'E2A_hair') r = simple(`hairA4${finish}`, {color: ch ? hairOf(ch) : hair, roughness: F.hair.rough, side: THREE.DoubleSide, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#8A7A6A')}, {src});
+          else if (n === 'E2A_frame') r = simple('frameA4', {color: '#15171C', roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.2}, {src});
+          else if (n === 'E2A_lens') r = simple('lensA4', {color: '#E8EEF6', roughness: 0.08, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide, specularIntensity: 1});
           else if (n === 'E2A_eye') r = simple('eyeA4', {map: old.map, roughness: 0.34, clearcoat: 0.3, clearcoatRoughness: 0.06, specularIntensity: 0.35}, {src});
           else r = patch(old.clone(), `other|${n}`);
         } else if (n.startsWith('E2A_skin')) r = skinMaterial(skin, {}, old.map && !old.map.name.startsWith('jersey') ? old.map : null);

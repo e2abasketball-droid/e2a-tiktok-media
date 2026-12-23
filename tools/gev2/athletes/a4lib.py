@@ -430,7 +430,8 @@ def write_glb(path, parts, rest, materials, images=(), extras=None):
 
 
 def read_glb(path):
-    b = open(path, 'rb').read()
+    with open(path, 'rb') as f_:
+        b = f_.read()
     assert b[:4] == b'glTF', path
     off, js, bin_ = 12, None, b''
     while off < len(b):

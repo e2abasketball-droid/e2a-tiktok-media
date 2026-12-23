@@ -1,7 +1,7 @@
 """E2A Graphics Engine V2 / athletes "A4": proof pictures in the REAL engine (three.js, court lights), as one labelled sheet.
 
   python3 engine_shots.py hands  out.jpg --serve /tmp/gev2/bundle/athletes [--before /tmp/gev2/bundle/old]    five hand situations from close
-  python3 engine_shots.py cast | finishes | kits | defects  out.jpg --serve ...
+  python3 engine_shots.py cast | finishes | kits | defects  out.jpg --serve ...    twelve characters | production player and three finishes | five kits + greyscale + deuteranopia | the spots that used to fail
 Run from anywhere; every browser start goes through tools/gev2/lock.sh. Animations: /tmp/gev2/anim (or $GEV2_ANIM).
 """
 import argparse
@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'gev2'))
-from anim import Anim, Rig, qconj, qrot  # noqa: E402
+from anim import Anim, BallAnim, PlayerAnim, Rig, qconj, qmul, qrot  # noqa: E402
 
 ANIM = os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
@@ -50,15 +50,23 @@ def spec(play, t, camera, w=720, h=720, tier='PRODUCTION', style='signature', **
             'width': w, 'height': h, 'time': [[0, t], [0.1, t + 1e-4]], 'focus': False, 'camera': camera, **kw}
 
 
+MODE = {'prepare': None, 'collect': None}    # --prepare DIR writes the jobs without a browser (many sheets, one lock), --collect DIR joins the pictures
+
+
 def run(jobs, serve, scale=1):
     """jobs: [(name, spec)] -> {name: image}; one browser per call"""
-    d = tempfile.mkdtemp(prefix='gev2-ath-'); J = {'serveUrl': serve, 'comp': 'Gev2Still', 'scale': scale, 'jobs': [{'props': {'spec': s}, 'frame': 0, 'out': f'{d}/{i}.png'} for i, (n, s) in enumerate(jobs)]}
-    json.dump(J, open(f'{d}/jobs.json', 'w'))
-    r = subprocess.run([f'{ROOT}/tools/gev2/lock.sh', 'node', 'scripts/gev2-stills.mjs', f'{d}/jobs.json'], cwd=f'{ROOT}/template', capture_output=True, text=True)
-    bad = [x for x in (r.stdout + r.stderr).splitlines() if not x.startswith('ok')]
-    if bad:
-        print('\n'.join(bad)[:3000])
-    return {n: Image.open(f'{d}/{i}.png').convert('RGB') for i, (n, s) in enumerate(jobs) if os.path.exists(f'{d}/{i}.png')}
+    d = MODE['prepare'] or MODE['collect'] or tempfile.mkdtemp(prefix='gev2-ath-'); d = os.path.join(d, os.path.basename(serve.rstrip('/'))) if MODE['prepare'] or MODE['collect'] else d
+    if not MODE['collect']:
+        os.makedirs(d, exist_ok=True); J = {'serveUrl': serve, 'comp': 'Gev2Still', 'scale': scale, 'jobs': [{'props': {'spec': s}, 'frame': 0, 'out': f'{d}/{n.replace(" ", "_")}.png'} for n, s in jobs]}
+        json.dump(J, open(f'{d}/jobs.json', 'w'))
+        if MODE['prepare']:
+            print('prepared', f'{d}/jobs.json', len(jobs)); return {}
+        r = subprocess.run([f'{ROOT}/tools/gev2/lock.sh', 'node', 'scripts/gev2-stills.mjs', f'{d}/jobs.json'], cwd=f'{ROOT}/template', capture_output=True, text=True)
+        bad = [x for x in (r.stdout + r.stderr).splitlines() if not x.startswith('ok')]
+        if bad:
+            print('\n'.join(bad)[:3000])
+    f = {n: f'{d}/{n.replace(" ", "_")}.png' for n, _ in jobs}
+    return {n: Image.open(x).convert('RGB') for n, x in f.items() if os.path.exists(x)}
 
 
 def sheet(rows, out, w=480, title=None):
@@ -80,7 +88,7 @@ def sheet(rows, out, w=480, title=None):
 # ------------------------------------------------------------------------------------------------ what to show
 # (name, play, player, hand, play second, camera: weights of side of the hand, back of the hand, along the fingers, up; distance)
 HAND_SHOTS = [('relaxed', 'gev2-spain', 'O2', 'R', 6.9, (0.8, 0.5, 0.0, 0.25), 1.55), ('dribble', 'gev2-spain', 'O1', None, None, (0.75, 0.45, -0.2, 0.3), 1.6), ('hold', 'gev2-spain', 'O5', 'R', 4.85, (0.5, 0.75, 0.1, 0.2), 1.7),
-              ('follow-through', 'gev2-spain', 'O5', None, 5.3, (0.9, 0.3, 0.0, 0.1), 1.6), ('defence', 'gev2-spain', 'X1', 'L', 0.6, (0.35, -0.7, 0.3, 0.2), 1.6)]
+              ('follow-through', 'gev2-spain', 'O5', None, 5.3, (0.9, 0.3, 0.0, 0.1), 1.6), ('defence', 'gev2-spain', None, None, None, (0.35, -0.7, 0.3, 0.2), 1.6)]
 
 
 def touch_frame(play, pid, t0, t1):
@@ -94,6 +102,38 @@ def touch_frame(play, pid, t0, t1):
     return best
 
 
+def clear(play, pid, t, eye, at):
+    """distance (m) between the line of sight and the nearest joint of anybody else, or the ball"""
+    A = anim(play); f = int(round(t * A.fps)); q = [A.ball.pos[f] - 0.1]; d = eye - at; L = np.linalg.norm(d); d = d / L
+    for k in A.players:
+        if k != pid:
+            H = A.heads(k)[f]; q += [H, H + [0, 0, 0.12]]
+    q = np.vstack(q); u = np.clip((q - at) @ d, 0, L)
+    return float(np.linalg.norm(q - at - u[:, None] * d, axis=1).min())
+
+
+def defence_frame(play, w, dist):
+    """player, hand, second: a defender with a wide or high arm, palm visible, nobody in between"""
+    A = anim(play); best = None
+    for pid in [k for k, p in A.players.items() if p.team == 'X']:
+        H = A.heads(pid); I = Rig.get(A.players[pid].rig).index
+        for f in range(20, A.n - 60, 6):
+            for s in 'LR':
+                sh, wr = H[f, I[f'upperarm.{s}']], H[f, I[f'hand.{s}']]
+                if max(wr[2] - sh[2], np.hypot(*(wr - sh)[:2]) - 0.42) < 0.02:
+                    continue
+                e, at, up = hand_view(play, pid, s, f / A.fps, w); c = clear(play, pid, f / A.fps, at + e * dist, at) - (0.3 if at[2] + e[2] * dist < 0.6 else 0)
+                if best is None or c > best[0]:
+                    best = (c, pid, s, f / A.fps)
+    return best
+
+
+def hand_view(play, pid, s, t, w):
+    a, b, c, u = w; wr, palm, n, f, hip = hand_frame(play, pid, s, t); side = unit(np.cross(f, n)); side = side * (1 if side @ (wr - hip) * 1.0 + 0.2 * side[1] > 0 else -1)
+    e = unit(a * side - b * n + c * f + u * np.array([0, 0, 1.0])); e[2] = max(e[2], 0.05)
+    return unit(e), palm + 0.04 * f, u
+
+
 def hands_jobs(tier='PRODUCTION'):
     out = []
     for nm, play, pid, s, t, (a, b, c, u), dist in HAND_SHOTS:
@@ -101,10 +141,10 @@ def hands_jobs(tier='PRODUCTION'):
             _, s, t = touch_frame(play, pid, 0.5, 1.6)
         if nm == 'follow-through':
             s = max('LR', key=lambda q: hand_frame(play, pid, q, t)[0][2])
-        w, palm, n, f, hip = hand_frame(play, pid, s, t)
-        side = unit(np.cross(f, n)); side = side * (1 if side @ (w - hip) * 1.0 + 0.2 * side[1] > 0 else -1)
-        e = unit(a * side - b * n + c * f + u * np.array([0, 0, 1.0])); e[2] = max(e[2], 0.05)
-        out.append((nm, spec(play, t, cam(e, palm + 0.04 * f, dist, 22), tier=tier)))
+        if nm == 'defence':
+            _, pid, s, t = defence_frame(play, (a, b, c, u), dist)
+        e, at, _ = hand_view(play, pid, s, t, (a, b, c, u))
+        out.append((nm, spec(play, t, cam(e, at, dist, 22), tier=tier)))
     return out
 
 
@@ -128,16 +168,129 @@ def defect_jobs(tier='PRODUCTION'):
     return out
 
 
+# ------------------------------------------------------------------------------------------------ line-ups: any players side by side in a calm pose
+CALM = ('gev2-spain', 'O2', 7.35)
+PROFILE = {'base': 0.855, 'escolta': 0.90, 'alero': 0.914, 'ala-pivot': 0.937, 'pivot': 0.959}       # scale of the rig in the game
+CAST = {'c1': 'base', 'c2': 'escolta', 'c3': 'alero', 'c4': 'ala-pivot', 'c5': 'pivot', 'c6': 'escolta', 'c7': 'pivot', 'c8': 'ala-pivot', 'c9': 'escolta', 'c10': 'base', 'c11': 'alero', 'c12': 'base'}   # cast.ts
+
+
+def model(prof, lod=''):
+    d = 'gev2/athletes/'
+    return {'glb': f'{d}a4_{prof}{lod}.glb', 'rig': f'{d}a4-{prof}.rig.json', 'extras': f'{d}a4_{prof}_extras.glb', 'kind': 'a4', 'frontU': 0.25}
+
+
+def lineup(name, who, serve, eye=(0.0, 1.0), at=(0.0, 9.0), level=None):
+    """writes an animation of 0.1 s into the bundle. who: [dict(id, x (m along the picture, left to right), sc, turn (degrees away from the camera), pose, team)];
+    eye = horizontal direction from the players to the camera; level = put every head at this height (portraits)"""
+    e = unit(np.array([eye[0], eye[1], 0.0])); right = np.array([-e[1], e[0], 0]); P = {}; n = 7
+    for w in who:
+        play, pid, t = w.get('pose', CALM); A = anim(play); p = A.players[pid]; f = min(A.n - 1, int(round(t * A.fps))); r = Rig.get(p.rig)
+        fw = qrot(p.q[f, r.index['chest']], qrot(qconj(r.R[r.index['chest']]), np.array([0, -1.0, 0])))
+        want = math.atan2(e[1], e[0]) + math.radians(w.get('turn', 0)); h = (want - math.atan2(fw[1], fw[0])) / 2
+        z = np.array([0, 0, math.sin(h), math.cos(h)]); q = qmul(np.tile(z, (p.q.shape[1], 1)), p.q[f])
+        H = r.fk(q[None], np.zeros((1, 3)), w['sc'])[0]
+        low = min(r.point(q[None], H[None], w['sc'], f'foot.{s}', r.restJoints[f'{k}{s}'])[0][2] for s in 'LR' for k in ('heel', 'ball'))
+        hips = np.array([at[0], at[1], 0]) - right * w['x'] * -1.0 - np.array([0, 0, low]); hips[:2] -= (H[r.index['chest']] * [1, 1, 0])[:2] * 0.8
+        if level is not None:
+            hips[2] = level - H[r.index['head']][2]
+        P[w['id']] = PlayerAnim(w.get('team', 'O'), p.rig, w['sc'], np.repeat(q[None], n, 0), np.repeat(hips[None], n, 0), tags=[[0, 'idle']])
+    d = f'{serve}/public/gev2/anim'; os.makedirs(d, exist_ok=True)
+    Anim(name, 60, 0.1, P, BallAnim(np.tile([0.0, -4, -3], (n, 1)), [[0, None]], [[0, None]]), engine='line-up').save(f'{d}/{name}.anim.json')
+
+
+def line_spec(name, width, height, wpx, hpx, eye=(0.0, 1.0), at=(0.0, 9.0), zc=1.05, up=0.05, tier='PRODUCTION', style='signature', fov=14, **kw):
+    """camera square to the line that frames `width` x `height` metres"""
+    asp = wpx / hpx; hh = max(height, width / asp)
+    s = {'anim': f'gev2/anim/{name}.anim.json', 'style': style, 'tier': tier, 'cast': 'a4', 'fps': 30, 'duration': 0.1, 'width': wpx, 'height': hpx, 'focus': False,
+         'camera': cam((eye[0], eye[1], up), (at[0], at[1], zc), hh / 2 / math.tan(math.radians(fov / 2)), fov)}
+    return {**s, **kw}
+
+
+def cast_jobs(serve, tier, style='tacticalStudio', lod=''):
+    """all twelve, front three-quarter: whole body and portrait"""
+    J, C = [], list(CAST.items())
+    for k in (0, 6):
+        g = C[k:k + 6]
+        pl = {f'P{i}': {'model': model(pr, lod), 'character': {'$cast': c}, 'num': str(int(c[1:]) + 3), 'kit': 'navy' if k == 0 else 'white'} for i, (c, pr) in enumerate(g)}
+        lineup(f'cast{k}', [dict(id=f'P{i}', x=(i - 2.5) * 0.98, sc=PROFILE[pr], turn=32, team='O') for i, (c, pr) in enumerate(g)], serve)
+        lineup(f'heads{k}', [dict(id=f'P{i}', x=(i - 2.5) * 0.60, sc=PROFILE[pr], turn=32, team='O') for i, (c, pr) in enumerate(g)], serve, level=1.60)
+        J.append((f'body{k}', line_spec(f'cast{k}', 5.9, 2.22, 2160, 820, zc=1.0, tier=tier, style=style, players=pl)))
+        J.append((f'head{k}', line_spec(f'heads{k}', 3.6, 0.6, 2160, 480, zc=1.64, tier=tier, style=style, players=pl)))
+    return J
+
+
+def finish_jobs(serve, tier, who='c1'):
+    """the production player (engine V3.x) and the three finishes: same pose, camera, light, kit"""
+    pr = CAST[who]; L = [('v32', None), ('stylised', 'stylised'), ('semi', 'semi'), ('realistic', 'realistic')]
+    pl = {}
+    for i, (n, f) in enumerate(L):
+        pl[f'F{i}'] = {'model': {'glb': 'players3d/e2a_player_off_v32_straps.glb', 'bias': True}, 'num': '4', 'skin': '#6A4532', 'hair': '#15100D'} if f is None else {'model': model(pr), 'character': {'$cast': who, 'finish': f}, 'num': '4'}
+    lineup('finish', [dict(id=f'F{i}', x=(i - 1.5) * 1.0, sc=PROFILE[pr], turn=28, team='O') for i in range(4)], serve)
+    lineup('finishx', [dict(id=f'F{i}', x=(i - 1.5) * 0.72, sc=PROFILE[pr], turn=28, team='O') for i in range(4)], serve)
+    far = line_spec('finish', 11.4, 3.0, 1080, 400, zc=0.95, up=0.55, tier=tier, players=pl, fov=22)
+    near = line_spec('finishx', 2.9, 0.98, 1920, 650, zc=1.42, up=0.03, tier=tier, players=pl)
+    return [('far', far), ('close', near)]
+
+
+def kit_jobs(serve, tier):
+    """five kits, front and back"""
+    K = ['white', 'navy', 'black', 'gold', 'lab']; pl = {}; who = []
+    for i, k in enumerate(K):
+        for j, turn in enumerate((14, 180 + 14)):
+            pl[f'K{i}{j}'] = {'model': model('alero'), 'character': {'$cast': 'c3'}, 'kit': k, 'num': str((23, 8, 14, 5, 30)[i])}; who.append(dict(id=f'K{i}{j}', x=(i * 2 + j - 4.5) * 0.86, sc=0.914, turn=turn, team='O'))
+    lineup('kits', who, serve)
+    return [('kits', line_spec('kits', 8.7, 2.2, 2400, 640, zc=1.0, tier=tier, players=pl))]
+
+
+def resolve(jobs):
+    """{'$cast': 'c1'} -> the character of cast.ts (one source of truth: read through node)"""
+    src = open(f'{ROOT}/template/src/gev2/cast.ts').read(); a = src.index('export const CAST = {') + len('export const CAST = '); b = src.index('\n} satisfies', a) + 2
+    C = json.loads(subprocess.run(['node', '-e', f'console.log(JSON.stringify({src[a:b]}))'], capture_output=True, text=True, check=True).stdout)
+    for _, s in jobs:
+        for p in s.get('players', {}).values():
+            c = p.get('character')
+            if c and '$cast' in c:
+                k = c.pop('$cast'); p['character'] = {**{x: y for x, y in C[k].items() if x != 'profile'}, **c}
+    return jobs
+
+
+# ------------------------------------------------------------------------------------------------ colour vision
+def deuteranopia(im):
+    """dichromat simulation (Vienot, Brettel, Mollon 1999) in linear light"""
+    x = np.asarray(im.convert('RGB'), float) / 255; l = np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
+    M = np.array([[17.8824, 43.5161, 4.11935], [3.45565, 27.1554, 3.86714], [0.0299566, 0.184309, 1.46709]]); D = np.array([[1, 0, 0], [0.494207, 0, 1.24827], [0, 0, 1.0]])
+    l = np.clip(l @ (np.linalg.inv(M) @ D @ M).T, 0, 1); x = np.where(l <= 0.0031308, l * 12.92, 1.055 * l ** (1 / 2.4) - 0.055)
+    return Image.fromarray((x * 255 + 0.5).astype(np.uint8))
+
+
+grey = lambda im: im.convert('L').convert('RGB')
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('what'); ap.add_argument('out'); ap.add_argument('--serve', default='/tmp/gev2/bundle/athletes'); ap.add_argument('--before'); ap.add_argument('--tier', default='PRODUCTION'); ap.add_argument('--w', type=int, default=480)
-    a = ap.parse_args()
+    ap.add_argument('what'); ap.add_argument('out'); ap.add_argument('--serve', default='/tmp/gev2/bundle/athletes'); ap.add_argument('--before'); ap.add_argument('--tier', default='PRODUCTION'); ap.add_argument('--w', type=int, default=480); ap.add_argument('--prepare'); ap.add_argument('--collect')
+    a = ap.parse_args(); MODE.update(prepare=a.prepare, collect=a.collect)
     if a.what in ('hands', 'defects'):
         J = hands_jobs(a.tier) if a.what == 'hands' else defect_jobs(a.tier); rows = []
         for lab, sv in (('before', a.before), ('now' if a.before else '', a.serve)):
             if sv:
                 R = run(J, sv); rows.append((lab, [(n, R[n]) for n, _ in J if n in R]))
-        sheet(rows, a.out, a.w)
+        return sheet(rows, a.out, a.w) if rows and any(r for _, r in rows) else None
+    J = resolve({'cast': cast_jobs, 'finishes': finish_jobs, 'kits': kit_jobs}[a.what](a.serve, a.tier)); R = run(J, a.serve); w = a.w if a.w != 480 else 1920
+    if not R:
+        return
+    if a.what == 'cast':
+        rows = [('', [('', R[k])]) for k in ('body0', 'head0', 'body6', 'head6') if k in R]
+        lab = {k: [f'{c}  {pr}' for c, pr in list(CAST.items())[int(k[4:]):int(k[4:]) + 6]] for k in R}
+        for (_, r), k in zip(rows, [k for k in ('body0', 'head0', 'body6', 'head6') if k in R]):
+            D = ImageDraw.Draw(r[0][1]); ft = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 24)
+            for i, t in enumerate(lab[k]):
+                D.text((i * 360 + 14, r[0][1].height - 36), t, font=ft, fill=(255, 226, 140), stroke_width=3, stroke_fill=(0, 0, 0))
+        sheet(rows, a.out, w)
+    elif a.what == 'finishes':
+        sheet([('far (tactical distance)', [('production V3.x, stylised, semi (default), realistic', R['far'])]), ('close', [('production V3.x, stylised, semi (default), realistic', R['close'])])], a.out, w)
+    else:
+        im = R['kits']; sheet([('white, navy, black, gold, lab: front and back', [('', im)]), ('greyscale', [('', grey(im))]), ('deuteranopia (simulated)', [('', deuteranopia(im))])], a.out, w)
 
 
 if __name__ == '__main__':

@@ -20,12 +20,12 @@ const load = async (s: Gev2Spec): Promise<Loaded> => {
   const [anim, play] = await Promise.all([loadAnim(s.anim), typeof s.play === 'string' ? fetch(urlOf(s.play)).then((r) => r.json() as Promise<Play>) : Promise.resolve(s.play), loadRelief(), loadCourtTextures(), loadArenaTextures(),
     document.fonts.load('400 100px Anton', 'E2A 0123456789'), document.fonts.load('700 40px Inter', 'E2A')]);
   const models: Loaded['models'] = {}, a4 = (s.cast ?? 'a4') === 'a4';
-  if (a4) await loadCastTextures();
+  if (a4) await loadCastTextures(Object.keys(anim.players).map((id) => (s.players?.[id]?.character ?? CHARACTERS[id])?.skin));
   await Promise.all(Object.values(anim.players).map(async (p) => {
     const base = p.rig.replace(/\.rig\.json$/, '');
     const model = s.players?.[p.id]?.model ?? (a4 ? a4Of(p.id, s.tier === 'DEVELOPMENT') : MODELS[p.rig]) ?? {glb: `${base}.glb`, rig: `${base}.rig.json`};
     const ch = model.kind === 'a4' ? s.players?.[p.id]?.character ?? CHARACTERS[p.id] : undefined;
-    const [scene, rig, extras] = await Promise.all([loadGlb(model.glb), loadRig(p.rig, model.rig), model.extras && extrasOf(ch).length ? loadGlb(model.extras) : undefined]);
+    const [scene, rig, extras] = await Promise.all([loadGlb(model.glb), loadRig(p.rig, model.rig), model.extras && extrasOf(ch, model.glb).length ? loadGlb(model.extras) : undefined]);
     models[p.id] = {scene, rig, model, extras};
   }));
   return {anim, play, models};

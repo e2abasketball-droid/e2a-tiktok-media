@@ -154,17 +154,17 @@ def shorts_trims(p, H, b, lod):
     for lp in boundary_loops(T, len(V)):
         z = V[lp][:, 2].mean()
         I = interior_dir(lp, T, V)
-        if z > 1.2:                                          # elastic waistband: 4.4 cm, 9 mm proud, closes over the jersey tuck
+        if z > 1.2:                                          # elastic waistband: 4.4 cm, 6 mm proud, closes over the jersey tuck
             c = V[lp].mean(0); R = V[lp] - c; R[:, 2] = 0; R /= np.linalg.norm(R, axis=1, keepdims=True)
             q = V[lp].copy()
             for _ in range(4):
                 q = 0.5 * q + 0.25 * (np.roll(q, 1, 0) + np.roll(q, -1, 0))
             V2 = V.copy(); V2[lp] = q
             down = np.tile([0, 0, -1.0], (len(lp), 1)); NR = N.copy(); NR[lp] = R
-            pr = [(-0.002, -0.004), (-0.0042, 0.0060), (0.0006, 0.0112), (0.0200, 0.0116), (0.0388, 0.0108), (0.0415, 0.0030)]
+            pr = [(-0.002, -0.004), (-0.0036, 0.0034), (0.0006, 0.0064), (0.0200, 0.0068), (0.0380, 0.0058), (0.0415, 0.0012)]
             if lod == '1':
-                pr = [(-0.004, 0.002), (0.0, 0.011), (0.040, 0.011), (0.0415, 0.003)]
-            Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr)
+                pr = [(-0.004, 0.001), (0.0, 0.0066), (0.038, 0.0062), (0.0415, 0.0012)]
+            Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr, F=T)
             x = follow('x', 'E2A_trim_waist', p, rep, Q, Tq, UV, src)
             W = np.zeros_like(x.W); W[:, BI['hips']] = 1; x.W = W
             x.morph = {k: v * 0 for k, v in x.morph.items()}
@@ -717,13 +717,17 @@ def under_band(p, b, ref, V, faces):
     hb, n, c = headband(b, ref, V, faces)
     x = np.array([1.0, 0, 0]); y = np.cross(n, x)
     pol = lambda P: ((P - c) @ n, np.arctan2((P - c) @ y, (P - c) @ x), np.hypot((P - c) @ y, (P - c) @ x))
-    _, a, r = pol(hb.V); k = np.round((a + np.pi) / (2 * np.pi) * 28).astype(int) % 28
-    R = np.array([r[k == i].max() for i in range(28)]); R = np.minimum(R, 0.5 * (np.roll(R, 1) + np.roll(R, -1)) + 0.002)
-    h, a, r = pol(p.V); q = (a + np.pi) / (2 * np.pi) * 28; i = np.floor(q).astype(int); u = q - i
-    lim = R[i % 28] * (1 - u) + R[(i + 1) % 28] * u - 0.0068
-    w = 1 - smo((h - BAND['half'] - 0.004) / 0.012)            # in and below the band everything lies flat, above it the volume comes back
+    h, a, r = pol(p.V); d_ = np.cos(a)[:, None] * x + np.sin(a)[:, None] * y
+    bt = BVHTree.FromPolygons([Vector(q) for q in hb.V.tolist()], hb.T.tolist()); E = BAND['half'] - 0.003
+    lim = np.full(len(r), 1.0)                                 # radius of the band itself at this height and angle (never a mean: the temple is not round)
+    for i in np.where(h < BAND['half'] + 0.020)[0]:
+        for hh in (np.clip(h[i], -E, E), np.clip(h[i] - 0.004, -E, E), np.clip(h[i] + 0.004, -E, E)):
+            q = bt.ray_cast(Vector(c + n * hh), Vector(d_[i]), 0.2)
+            if q[0] is not None:
+                lim[i] = min(lim[i], q[3] - 0.0065)
+    w = 1 - smo((h - BAND['half'] - 0.005) / 0.014)            # in and below the band everything lies flat, above it the volume comes back
     d = np.minimum(0, lim - r) * w
-    p.morph['band'] = (np.cos(a)[:, None] * x + np.sin(a)[:, None] * y) * d[:, None]
+    p.morph['band'] = d_ * d[:, None]
     return p
 
 
