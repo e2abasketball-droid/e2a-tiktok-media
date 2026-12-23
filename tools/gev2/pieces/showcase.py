@@ -11,7 +11,7 @@ beats    picture                                                        play, ti
 28-32    cloth, hand, shoe, face (1 beat each)                          line-up                          close                                             -
 32-48    hand and ball, crossover, foot that stands, pull-up, net       iso (foot: hammer)               close, 0.3 to 0.9 of real time                    02 MOVEMENT
 48-64    drive and help, the screen, corner three                       hammer                           high three-quarter, low, over the shooter         03 SCREENS
-64-72    superiority against the zone, distance of the closeout         zone23, rotation                 tactical, from the baseline                       04 SPACE
+64-72    distance of the closeout; one side of the zone is flooded      rotation, zone23                 from the baseline, tactical                       04 SPACE
 72-80    the ball stands still, three options, the one he takes         zone23, DECISION                 slow walk around the play, low under the rim      SHOT, CORNER, LOB
 80-88    one play, eight worlds: a new world on every beat              rotation, drive                  ONE move that never stops                          05 ONE PLAY, EIGHT WORLDS
 88-96    four cameras (2 beats each)                                    rotation, kick-out to three      with the pass, from above, over the shoulder, rim  -
@@ -128,12 +128,13 @@ def screens():
 
 
 def space():
-    F.shot('overload', 64, 69, play='gev2-zone23', time=[(64, 'superiority-12.t0+0.05'), (69, 'superiority-12.t1-0.2')], cam=Look(['O2', 'O3', 'O5', 'X2', 'X4', 'X5'], yaw=(26, 6), pitch=(58, 62), fov=36, tall=0.6, wide=0.88, at=(0.5, 0.54), calm=1.0), style='tacticalPro',
-           effects=[{'effect': 'superiority', 'event': 'superiority-12', 'beats': [1.0, 4.9]}],
-           judge=note('tactical', 'more attackers than defenders on one side', 'O3 O5 X4 X5'))
-    F.shot('closeout', 69, 72, play='gev2-rotation', time=[(69, 'closeout-19.t0+0.06'), (72, 'closeout-19.t1-0.14')], cam=Look(['X4:core', 'O3:core'], yaw=(170, 150), pitch=66, fov=36, tall=0.52, wide=0.84, at=(0.5, 0.54)), style='signatureV2',
+    """distance is time; then one possession: one side is flooded, the ball stands still, the lob on the other side is open, the finish (the same kits all through)"""
+    F.shot('closeout', 64, 67, play='gev2-rotation', time=[(64, 'closeout-19.t0+0.06'), (67, 'closeout-19.t1-0.14')], cam=Look(['X4:core', 'O3:core'], yaw=(170, 150), pitch=66, fov=36, tall=0.52, wide=0.84, at=(0.5, 0.54)), style='signatureV2',
            effects=[{'effect': 'closeoutDistance', 'event': 'closeout-19', 'beats': [0.1, 2.9]}],
            judge=note('detail', 'two bodies and the distance the defender still has to run', 'O3 X4', 'flight', 'line', 'size'))
+    F.shot('overload', 67, 72, play='gev2-zone23', time=[(67, 'superiority-12.t0+0.05'), (72, 'superiority-12.t1-0.2')], cam=Look(['O2', 'O3', 'O5', 'X2', 'X4', 'X5'], yaw=(26, 6), pitch=(58, 62), fov=36, tall=0.6, wide=0.88, at=(0.5, 0.54), calm=1.0), style='tacticalPro', overrides={'kits': {'O': 'gold', 'X': 'ice'}},
+           effects=[{'effect': 'superiority', 'event': 'superiority-12', 'beats': [0.35, 4.8]}],
+           judge=note('tactical', 'three attackers on one side pull three of the zone over', 'O3 O5 X4 X5'))
     F.shot('read', 72, 78, play='gev2-zone23', time=[(72, 'DECISION-0.32'), (72.7, 'DECISION'), (77.0, 'DECISION+0.004'), (78, 'dump.release+0.10')],
            cam=Look(['O1:core', 'O3:core', 'O4:core', 'rim'], yaw=(-64, -94), pitch=(64, 58), fov=40, tall=0.74, wide=0.84, at=(0.5, 0.56), calm=0.9), style='darkElite',
            effects=[{'effect': 'decisionTree', 'event': 'decision-28', 'beats': [0.75, 5.0], 'frozen': True}],
