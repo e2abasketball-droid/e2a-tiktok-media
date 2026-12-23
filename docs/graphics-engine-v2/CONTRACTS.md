@@ -50,6 +50,16 @@ Writer: `tools/gev2/motion/handpose.py` (runs inside `bodies.py`, works on any `
 ### 1c. One command
 `python3 tools/gev2/bodies.py <play ids>`: play -> V3.3 bake -> M2 bodies -> physical ball -> judges. `<id>.anim.json` is the file to render.
 
+### 1d. Cloth (optional, additive)
+`players[id].drape` = `{"v": 1, "step": 2, "limit": 0.127, "terms": 14, "tubes": base64 int8[ceil(n / 2)][3][14][3]}`: how far the clothes are from where the
+skeleton alone puts them, every second frame (linear in between), value / 127 * limit = metres of the rest body, play axes (x, y, z up). Three tubes: left leg,
+right leg, trunk (jersey between arm holes and elastic). 14 vectors per tube: `1, cos a, sin a, cos 2a, sin 2a, cos 3a, sin 3a` (a = 2 pi x, x = place round the
+tube: leg 0 = inner seam in front, 0.5 = side seam; trunk = u) times `s * s`, then the same seven times `6.75 s s (1 - s)`; s = (v - 0.36) / 0.64 down the pattern of the
+shorts. Trunk: `sin(pi s)^2` and `1.5 sin(pi s)^2 cos(pi s)`, s = (v - 0.47) / 0.45. Then the reader keeps the cloth out of the leg and adds the folds of loose
+cloth: `cloth.py: offset(), toffset()` = `template/src/gev2/cloth.ts` (a test compares the numbers).
+63 bytes per player and frame (+17 % of the file). Writer: `tools/gev2/motion/cloth.py in out`, the LAST stage, because every stage that saves with
+`Anim.save` drops keys it does not know. When a player has `drape`, the hem spring of `cloth` is not used for him; without it everything looks as before.
+
 ## 2. Athlete meshes
 Skinned GLB with the 27 bones above (same names, hierarchy and rest frames as `e2a-off-v32.rig.json`; a profile with other
 proportions ships its own rig JSON next to the GLB). Mesh and material names are API: `E2A_skin E2A_jersey E2A_shorts E2A_trim

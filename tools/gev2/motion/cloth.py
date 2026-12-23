@@ -6,7 +6,7 @@
 Every leg of the shorts is a tube of ROWS x COLS points in the pattern of the garment, the free part of the jersey is a third tube between chest and
 waist. The tubes hang on the skinned cloth of the real athlete (LOD0, correctives included): gravity, the acceleration of the body, air drag, cloth that
 does not stretch but folds, the thigh inside. What the simulation adds to the skinned cloth is written as a low cosine series round the tube (world
-axes, metres of the rest body), one byte per number, every second frame: key `drape` of a player (CONTRACTS.md 1c). Files without it look as before.
+axes, metres of the rest body), one byte per number, every second frame: key `drape` of a player (CONTRACTS.md 1d). Files without it look as before.
 The shader (template/src/gev2/cloth.ts) adds the series to the skinned vertices and turns the normals with it. Deterministic: no random numbers.
 """
 import argparse
@@ -20,7 +20,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..'))]
-from anim import ROOT, Anim, Rig, qconj, qmul  # noqa: E402
+from anim import ROOT, Anim, Rig, qconj, qmul, qrot  # noqa: E402
 from mx import gauss, matrices, unit  # noqa: E402
 
 DIR = os.path.join(ROOT, 'template', 'public', 'gev2', 'athletes')
@@ -31,6 +31,9 @@ SIZE = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 COLS = 20
 ROWS = (0.30, 0.42, 0.54, 0.66, 0.78, 0.90, 1.0)
 V0 = 0.36                        # above this line the shader adds nothing
+# ---- the tube of the trunk: the jersey between the arm holes and the elastic, fast at both ends
+TROWS = (0.50, 0.57, 0.64, 0.71, 0.78, 0.85, 0.91)
+T0, T1 = 0.47, 0.92
 MODES = 3                        # cosine series round the tube: 1, cos, sin, cos 2, sin 2, cos 3, sin 3
 TERMS = (2 * MODES + 1) * 2      # times two profiles down the tube (s = 0 at V0, 1 at the hem)
 STEP = 2                         # stored every second frame (30 per second)
@@ -38,7 +41,7 @@ LIMIT = 0.127                    # metres: what +-127 means
 REACH = 0.10                     # metres: nothing moves further than this from the skinned cloth
 AIR = (0.70, 0.006, 0.60)        # the cloth may come as near to the skin as: room * .70 - 6 mm, and more where it slid round the leg (squared, over .6 m)
 # ---- cloth
-P = dict(sub=8, g=9.81, spring=(5.0, 1.15), damp=1.6, stretch=1.0, squash=0.035, shear=0.10, bend=0.05, wind=1.5, lee=0.6, skin=0.55, keep=0.85, bounce=0.0, gain=1.0)
+P = dict(trunk=1.7, slack=1.03, belly=0.6, sub=8, g=9.81, spring=(5.0, 1.15), damp=1.6, stretch=1.0, squash=(0.030, 0.0015), shear=0.10, bend=(0.05, 0.0020), wind=1.5, lee=0.6, skin=0.55, bell=(1.20, 1.00), shut=0.12, keep=0.85, bounce=0.0, gain=1.0)
 
 
 def glb(path):
@@ -122,6 +125,11 @@ class Suit:
         self.at = np.stack([[np.argmin((side != s) * 9 + np.abs(x - a) + 3 * np.abs(v - b)) for a, b in zip(c.ravel(), r.ravel())] for s in (0, 1)])
         self.rest = self.shorts.v[self.at].reshape(2, len(ROWS), COLS, 3)
         self.ease = self.shorts.ease[self.at].reshape(2, len(ROWS), COLS)
+        J = self.jersey = Part(j, acc, self.rig, 'E2A_Jersey')
+        c, r = np.meshgrid(np.arange(COLS) / COLS, TROWS)
+        self.tat = np.array([np.argmin(np.minimum(np.abs(J.uv[:, 0] - a), 1 - np.abs(J.uv[:, 0] - a)) + np.abs(J.uv[:, 1] - b)) for a, b in zip(c.ravel(), r.ravel())])
+        self.rest = np.concatenate([self.rest, J.v[self.tat].reshape(1, len(TROWS), COLS, 3)])
+        self.ease = np.concatenate([self.ease, J.ease[self.tat].reshape(1, len(TROWS), COLS)])
 
     @classmethod
     def of(cls, pid, folder=DIR):
@@ -135,8 +143,18 @@ class Suit:
 def basis(x, v):
     """(points, TERMS): cosine series round the tube times two profiles down the tube: the hem (s * s) and the middle of the leg"""
     a, s = 2 * np.pi * np.asarray(x, float), np.clip((np.asarray(v, float) - V0) / (1 - V0), 0, 1)
-    ring = np.stack([np.ones_like(a)] + [f(m * a) for m in range(1, MODES + 1) for f in (np.cos, np.sin)], -1)
-    return np.concatenate([ring * (s * s)[..., None], ring * (6.75 * s * s * (1 - s))[..., None]], -1)
+    return np.concatenate([ring(a) * (s * s)[..., None], ring(a) * (6.75 * s * s * (1 - s))[..., None]], -1)
+
+
+def ring(a):
+    return np.stack([np.ones_like(a)] + [f(m * a) for m in range(1, MODES + 1) for f in (np.cos, np.sin)], -1)
+
+
+def tbasis(x, v):
+    """the same for the trunk: zero at both ends"""
+    a, s = 2 * np.pi * np.asarray(x, float), np.pi * np.clip((np.asarray(v, float) - T0) / (T1 - T0), 0, 1)
+    w = np.sin(s) ** 2
+    return np.concatenate([ring(a) * w[..., None], ring(a) * (1.5 * w * np.cos(s))[..., None]], -1)
 
 
 def away(p, root, down):
@@ -159,6 +177,15 @@ def offset(K, side, x, v, p, root, down, ease):
     return (d + n * (fold + np.maximum(0, -dn - np.maximum(0, AIR[0] * ease - AIR[1]) - slide / AIR[2]))[:, None]) * (v > V0)[:, None]
 
 
+def toffset(K, twist, x, v, p, root, down, ease):
+    """the same for the jersey: K (TERMS, 3); twist = shoulders against hips, radians: the cloth pulls diagonal folds"""
+    n, s = away(p, root, down), np.clip((v - T0) / (T1 - T0), 0, 1)
+    d = tbasis(x, v) @ K
+    fold = np.clip(0.020 * twist, -0.0075, 0.0075) * np.sin(2 * np.pi * (5 * x + np.sign(twist) * 1.4 * s)) * np.sin(np.pi * s) ** 2
+    dn = (d * n).sum(1) + fold
+    return d + n * (fold + np.maximum(0, -dn - np.maximum(0, AIR[0] * ease - AIR[1])))[:, None]
+
+
 # ------------------------------------------------------------------------------------------------ the simulation
 def simulate(X, N, axis, rest, ease, sc, p=P, warm=45):                 # noqa: C901
     """X, N (n, L, R, C, 3): skinned cloth at 60 per second (L tubes at once) and the way out of the leg; axis (n, L, 1, 1, 3) down the leg; rest (L, R, C, 3) lengths; ease (L, R, C) room to the skin, metres.
@@ -167,6 +194,11 @@ def simulate(X, N, axis, rest, ease, sc, p=P, warm=45):                 # noqa: 
     S = p['sub']
     h = 1 / (60 * S)
     sc = np.asarray(sc, float)[:, None, None]
+    trunk = np.arange(L) % 3 == 2                                       # every player: left leg, right leg, trunk
+    legs = np.where(trunk, 0.0, 1.0)[:, None, None, None]
+    free = np.ones((L, R, 1, 1))
+    free[:, 0] = 0
+    free[trunk, -1] = 0
     pairs = []                                                          # (r0, c0, r1, c1, stretch, squash)
 
     def add(r0, dc, dr, stretch, squash, par):
@@ -178,22 +210,22 @@ def simulate(X, N, axis, rest, ease, sc, p=P, warm=45):                 # noqa: 
             a, b = np.repeat(rr, len(cc)), np.tile(cc, len(rr))
             a1, b1 = a + dr, (b + dc) % C
             d = np.linalg.norm(rest[:, a, b] - rest[:, a1, b1], axis=-1) * sc[:, 0]
-            w0, w1 = (a > 0) * 1.0, (a1 > 0) * 1.0
-            pairs.append((a, b, a1, b1, d, stretch, squash, w0 / np.maximum(w0 + w1, 1), w1 / np.maximum(w0 + w1, 1)))
+            w0, w1 = free[:, a, 0, 0], free[:, a1, 0, 0]
+            pairs.append((a, b, a1, b1, d * (np.where(trunk, p['slack'], 1)[:, None] if dr else 1), stretch, squash, (w0 / np.maximum(w0 + w1, 1))[..., None], (w1 / np.maximum(w0 + w1, 1))[..., None]))
     rows = np.arange(R)
-    add(rows[1:], 1, 0, p['stretch'], p['squash'], 'c')
-    add(rows[:-1], 0, 1, p['stretch'], p['squash'], 'r')
-    add(rows[:-1], 1, 1, p['shear'], p['shear'] * 0.3, 'r')
-    add(rows[:-1], -1, 1, p['shear'], p['shear'] * 0.3, 'r')
-    add(rows[:-2], 0, 2, 0.0, p['bend'], 'r')
+    add(rows[1:], 1, 0, p['stretch'], p['squash'][0], 'c')
+    add(rows[:-1], 0, 1, p['stretch'], p['squash'][1], 'r')              # down the leg cloth buckles under nothing
+    add(rows[:-1], 1, 1, p['shear'], p['squash'][1], 'r')
+    add(rows[:-1], -1, 1, p['shear'], p['squash'][1], 'r')
+    add(rows[:-2], 0, 2, 0.0, p['bend'][1], 'r')
     for k in range(2):                                                  # opposite of a fold: columns two apart keep their distance a little
         cc = np.array([c for c in range(C) if c // 2 % 2 == k])
         a, b = np.repeat(rows[1:], len(cc)), np.tile(cc, R - 1)
         d = np.linalg.norm(rest[:, a, b] - rest[:, a, (b + 2) % C], axis=-1) * sc[:, 0]
-        pairs.append((a, b, a, (b + 2) % C, d, 0.0, p['bend'], np.full(len(a), .5), np.full(len(a), .5)))
+        pairs.append((a, b, a, (b + 2) % C, d, 0.0, p['bend'][0], 0.5 * free[:, a, 0], 0.5 * free[:, a, 0]))
+    reach = np.cumsum(np.concatenate([np.zeros((L, 1, C)), np.linalg.norm(np.diff(rest, axis=1), axis=-1)], 1), 1)[..., None] * sc[..., None]
     t = (np.arange(R) / (R - 1.0))[None, :, None, None]
-    om = 2 * np.pi * (p['spring'][0] * (1 - t) + p['spring'][1] * t)
-    free = (np.arange(R) > 0)[None, :, None, None] * 1.0
+    om = 2 * np.pi * np.where(trunk[:, None, None, None], p['trunk'], p['spring'][0] * (1 - t) + p['spring'][1] * t)
     room = (p['keep'] * ease * sc)[..., None]
     x, v = X[0].copy(), np.zeros_like(X[0])
     out = np.empty_like(X)
@@ -207,18 +239,24 @@ def simulate(X, N, axis, rest, ease, sc, p=P, warm=45):                 # noqa: 
             vn = (v * Na).sum(-1, keepdims=True)
             # air: a panel that moves against it is pushed back (square of the speed), the side behind the leg less; skin friction along the cloth
             acc = G - om * om * (x - tgt) - np.where(vn > 0, p['wind'], p['lee']) * vn * np.abs(vn) * Na - p['skin'] * v - p['damp'] * (v - v0)
+            # a leg of the shorts is a bell: when it moves towards its opening the air goes in, lifts the hem and opens it; the other way round it closes
+            va = (v * axis[max(f, 0)]).sum(-1, keepdims=True) * legs
+            acc = acc + np.where(va > 0, p['bell'][1] * Na - p['bell'][0] * axis[max(f, 0)], p['shut'] * (axis[max(f, 0)] - Na)) * va * va * t
             v = v + h * acc * free
             old = x
             x = x + h * v
-            x[:, 0] = tgt[:, 0]
+            x = np.where(free > 0, x, tgt)
+            # no point gets further from the fixed row than the cloth between them is long: a landing stops the hem, it does not bounce like rubber
+            e = x - x[:, :1]
+            x = x[:, :1] + e * np.where(trunk[:, None, None, None], 1, np.minimum(1, reach / np.maximum(np.linalg.norm(e, axis=-1, keepdims=True), 1e-6)))
             for r0, c0, r1, c1, d, st, sq, w0, w1 in pairs:
                 A, B = x[:, r0, c0], x[:, r1, c1]
                 e = B - A
                 l = np.sqrt((e * e).sum(-1))
                 g = (l - d) / np.maximum(l, 1e-6)
                 g = np.where(g > 0, st * g, sq * g)[..., None] * e
-                x[:, r0, c0] = A + g * w0[None, :, None]
-                x[:, r1, c1] = B - g * w1[None, :, None]
+                x[:, r0, c0] = A + g * w0
+                x[:, r1, c1] = B - g * w1
             # the thigh: round, so a panel that slides sideways gets more room
             e = x - tgt
             dn = (e * Na).sum(-1, keepdims=True)
@@ -232,19 +270,20 @@ def simulate(X, N, axis, rest, ease, sc, p=P, warm=45):                 # noqa: 
 
 
 def tubes(A, folder=DIR):
-    """the skinned legs of all players: X, N (n, 2 players, R, C, 3), axis, rest lengths, room, scales, thigh rotations (n, L, 3, 3)"""
+    """the skinned legs and trunks of all players: X, N (n, 3 players, R, C, 3), axis, rest lengths, room, scales, thigh rotations (n, L, 3, 3)"""
     X, N, axis, rest, ease, sc, rot = [], [], [], [], [], [], []
     for pid, p in A.players.items():
         S = Suit.of(pid, folder)
         w = {k: p.morph[i] for i, k in enumerate(p.morph_names)}
         x = S.shorts.pose(p.q, p.hips, p.sc, w, S.at.ravel())[0].reshape(-1, 2, len(ROWS), COLS, 3)
         J, I = S.rig.fk(p.q, p.hips, p.sc), S.rig.index
-        root = np.stack([J[:, I[f'thigh.{s}']] for s in 'LR'], 1)[:, :, None, None]
-        axis.append(unit(np.stack([J[:, I[f'shin.{s}']] for s in 'LR'], 1)[:, :, None, None] - root))
+        x = np.concatenate([x, S.jersey.pose(p.q, p.hips, p.sc, w, S.tat)[0].reshape(-1, 1, len(TROWS), COLS, 3)], 1)
+        root = np.stack([J[:, I[b]] for b in ('thigh.L', 'thigh.R', 'chest')], 1)[:, :, None, None]
+        axis.append(unit(np.stack([J[:, I[b]] for b in ('shin.L', 'shin.R', 'hips')], 1)[:, :, None, None] - root))
         X.append(x); N.append(away(x, root, axis[-1]))
-        rest.append(S.rest); ease.append(S.ease); sc += [p.sc] * 2
-        for s in 'LR':
-            i = S.rig.index[f'thigh.{s}']
+        rest.append(S.rest); ease.append(S.ease); sc += [p.sc] * 3
+        for b in ('thigh.L', 'thigh.R', 'spine'):
+            i = S.rig.index[b]
             rot.append(matrices(qmul(p.q[:, i], np.broadcast_to(qconj(S.rig.R[i]), p.q[:, i].shape))))
     return np.concatenate(X, 1), np.concatenate(N, 1), np.concatenate(axis, 1), np.concatenate(rest), np.concatenate(ease), np.array(sc), np.stack(rot, 1)
 
@@ -257,18 +296,27 @@ def standing(rest, ease, sc, folder=DIR, p=P):
     return (simulate(X, n, axis, rest, ease, sc, p, warm=150)[-1] - X[-1])
 
 
+def twist(rig, q):
+    """shoulders against hips round the spine, radians (cloth.ts: setTubes)"""
+    f = [qrot(qmul(q[:, rig.index[b]], np.broadcast_to(qconj(rig.R[rig.index[b]]), (len(q), 4))), np.broadcast_to([0, -1.0, 0], (len(q), 3))) for b in ('hips', 'chest')]
+    return np.arctan2(f[0][:, 0] * f[1][:, 1] - f[0][:, 1] * f[1][:, 0], (f[0][:, :2] * f[1][:, :2]).sum(1))
+
+
 def drape(A, folder=DIR, p=P):
-    """coefficients of every leg and frame: (n, L, TERMS, 3), metres in the size of the rest body, world axes"""
+    """coefficients of every tube and frame: (n, 3 players, TERMS, 3), metres in the size of the rest body, world axes"""
     X, N, axis, rest, ease, sc, rot = tubes(A, folder)
     D = simulate(X, N, axis, rest, ease, sc, p) - X
     D = D - np.einsum('nlij,lrcj->nlrci', rot, standing(rest, ease, sc, folder, p))
     m = np.linalg.norm(D, axis=-1, keepdims=True)
     D = D * np.tanh(m / REACH) * REACH / np.maximum(m, 1e-9)               # a leg of the shorts is not a skirt: the hem never leaves its place by more than this
-    c, r = np.meshgrid(np.arange(COLS) / COLS, ROWS)
-    B = basis(c.ravel(), r.ravel())
-    W = np.repeat(np.clip((np.array(ROWS) - V0) / (1 - V0), 0, 1) ** 0.5, COLS)[:, None]      # the hem counts most
-    inv = np.linalg.solve((B * W).T @ (B * W) + 0.02 * np.eye(TERMS), (B * W).T * W[:, 0])
-    K = np.einsum('kp,nlpi->nlki', inv, D.reshape(*D.shape[:2], -1, 3)) / sc[None, :, None, None] * p['gain']
+    D = D.reshape(*D.shape[:2], -1, 3) / sc[None, :, None, None]
+    K = np.zeros((*D.shape[:2], TERMS, 3))
+    for part, rows, f in ((np.arange(len(sc)) % 3 < 2, ROWS, basis), (np.arange(len(sc)) % 3 == 2, TROWS, tbasis)):
+        c, r = np.meshgrid(np.arange(COLS) / COLS, rows)
+        B = f(c.ravel(), r.ravel())
+        W = np.repeat(np.clip((np.array(rows) - rows[0]) / (rows[-1] - rows[0]), 0, 1) ** 0.5, COLS)[:, None]      # the hem counts most
+        inv = np.linalg.solve((B * W).T @ (B * W) + 0.02 * np.eye(TERMS), (B * W).T * W[:, 0])
+        K[:, part] = np.einsum('kp,nlpi->nlki', inv, D[:, part]) * (p['gain'] if f is basis else p['belly'])       # a jersey that hangs as far as it could looks like a belly
     n = len(K)
     return gauss(K.reshape(n, -1), 1.0).reshape(K.shape), X, N, rest, ease, sc
 
@@ -276,14 +324,14 @@ def drape(A, folder=DIR, p=P):
 def store(d, A, K):
     """write the coefficients into the JSON of the animation (only the key `drape` of the players)"""
     for i, pid in enumerate(A.players):
-        k = np.clip(np.round(K[::STEP, 2 * i:2 * i + 2] / LIMIT * 127), -127, 127).astype('i1')
-        d['players'][pid]['drape'] = {'v': 1, 'step': STEP, 'limit': LIMIT, 'terms': TERMS, 'legs': base64.b64encode(np.ascontiguousarray(k).tobytes()).decode()}
+        k = np.clip(np.round(K[::STEP, 3 * i:3 * i + 3] / LIMIT * 127), -127, 127).astype('i1')
+        d['players'][pid]['drape'] = {'v': 1, 'step': STEP, 'limit': LIMIT, 'terms': TERMS, 'tubes': base64.b64encode(np.ascontiguousarray(k).tobytes()).decode()}
 
 
 def load(d, pid):
-    """(frames, 2 legs, TERMS, 3) metres of the rest body, or None"""
+    """(frames, left leg / right leg / trunk, TERMS, 3) metres of the rest body, or None"""
     k = d['players'][pid].get('drape')
-    return None if not k else np.frombuffer(base64.b64decode(k['legs']), 'i1').reshape(-1, 2, k['terms'], 3) / 127 * k['limit']
+    return None if not k else np.frombuffer(base64.b64decode(k['tubes']), 'i1').reshape(-1, 3, k['terms'], 3) / 127 * k['limit']
 
 
 def main():
@@ -301,11 +349,11 @@ def main():
     with open(a.out, 'w') as f:
         json.dump(d, f, separators=(',', ':'))
     h = np.linalg.norm(K[:, :, 0], axis=-1)
-    r = {pid: {'hem_mean_cm': round(100 * h[:, 2 * i:2 * i + 2].mean(), 2), 'hem_max_cm': round(100 * h[:, 2 * i:2 * i + 2].max(), 2)} for i, pid in enumerate(A.players)}
+    r = {pid: {'hem_mean_cm': round(100 * h[:, 3 * i:3 * i + 2].mean(), 2), 'hem_max_cm': round(100 * h[:, 3 * i:3 * i + 2].max(), 2), 'jersey_max_cm': round(100 * h[:, 3 * i + 2].max(), 2)} for i, pid in enumerate(A.players)}
     if a.report:
         with open(a.report, 'w') as f:
             json.dump(r, f, indent=1)
-    print(a.out, 'bytes per player and frame %.0f' % (2 * TERMS * 3 / STEP), json.dumps(r))
+    print(a.out, 'bytes per player and frame %.0f' % (3 * TERMS * 3 / STEP), json.dumps(r))
 
 
 if __name__ == '__main__':
