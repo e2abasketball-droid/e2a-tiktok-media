@@ -76,6 +76,20 @@ class Pieces(unittest.TestCase):
             for s in shots:
                 self.assertGreater(min(k[0][2] for k in s.keys), 0.22, (p, s.name))
 
+    def test_camera_never_jumps_inside_a_shot(self):
+        for p, (E, shots) in self.P.items():
+            for s in shots:
+                q = np.array([[*k[0], *k[1]] for k in s.keys])
+                self.assertLess(np.abs(np.diff(q, axis=0)).max(), 0.25, (p, s.name))    # metres per frame = 7.5 m/s
+
+    def test_net_answers_where_the_ball_left(self):
+        if 'gev2-iso' in self.P:                     # match cut: the ball stands at the same place of the picture in the last frame of the shot and the first of the net
+            S, shots = self.S['gev2-iso'], self.P['gev2-iso'][1]
+            a, b = [s for s in shots if s.name in ('jump shot', 'net')]
+            x0, y0, _ = screen(a.keys[a.n - 1], [S.at('ball', '', c.time_at(a.K, (a.n - 1) / 30))])
+            x1, y1, _ = screen(b.keys[0], [S.at('ball', '', c.time_at(b.K, 0))])
+            self.assertLess(math.hypot(x1[0] - x0[0], y1[0] - y0[0]), 0.06)
+
     def test_whole_bodies_where_the_shot_promises_them(self):
         E, shots = self.P[PLAYS[0]]
         for s in (s for s in shots if s.fit):
