@@ -205,6 +205,9 @@ Experimental, off (`refit.py --hold-elbow 1`): the elbows of a held ball swing t
 from 67 to 41 deg (gev2-rotation) and the player holds the ball at his chest like a person, but `motion/clearance.py` then pushes the tucked arms off the
 trunk and the palms off the ball (up to 8 cm, one ERROR). It needs the clearance stage to keep the palms, or `palms_back` after it.
 
+The ball touches the floor in the file and in the picture (measured in a still: 190 px high, 200 px wide, lowest row on the boards), but the shadow map leaves a lit
+crescent under it, so it can still look as if it floated. `Court.tsx` darkens the floor under the shoes and the bodies, not under the ball: that term is missing.
+
 Not solved: the wrists of the two-hand hold and of the catch (last line); the hand of a crossover is up to 4.6 cm short of the ball for some frames because the trunk
 stays upright; the second hand arrives at the gather in one frame too fast (about 7 m/s). Tests: `tools/tests/test_gev2_hands.py`.
 
