@@ -26,6 +26,8 @@ Shots of gev2-iso. Beat = 0.4286 s; beat 0 = second 3.40 of the music: hits on b
 Sounds (E2A library, under the music): lamps on (6), push into the ball (8), riser that ends with the release (30.5), shutter of the picture (33.5).
 What he does is what the words say (gev2-iso): his front foot is the one on the middle side, the first step goes there, the defender drops and leans that way, the ball changes to the outside,
 the helper is the low man of the weak side (X4), and he is 1.5 m away when the ball leaves the hand.
+Kept by the generator and the tests: every subtitle at one height (`TEXT`) with the shoes above it, the words of the LED ribbon whole at the key moment of each shot (`lettering`), the shoulder of a
+close-up dark (`flag`), one ball place across the cut to the net.
 
 RECIPE for another play (about ten minutes)
  1. python3 tools/gev2/pieces/cinematic.py <play> /tmp/x.json        a duel with a pull-up takes `story_duel`, a drive that ends with a pass and a shot takes `story_pass`:
