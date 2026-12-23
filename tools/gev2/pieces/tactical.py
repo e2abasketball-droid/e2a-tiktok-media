@@ -525,6 +525,8 @@ def main():
     ap.add_argument('--chain', action='store_true', help='only the idea, about 7 seconds: help -> next pass -> open man (plays with a `chain` entry)')
     ap.add_argument('--tier', choices=['DEVELOPMENT', 'PRODUCTION', 'CINEMATIC_GL'], help='default: the preset of the exporter decides')
     a = ap.parse_args()
+    if a.chain and 'chain' not in LESSON[a.play]:
+        ap.error(f"{a.play} has no `chain` entry in LESSON (the mark of the pass after the help and four short texts)")
     s = Story(a.play, a.anim, a.chain)
     p = (Chain if a.chain else Piece)(s, a.tier)
     e = p.edit()
