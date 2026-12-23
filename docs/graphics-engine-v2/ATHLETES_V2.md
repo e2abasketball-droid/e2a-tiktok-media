@@ -80,7 +80,22 @@ heads); c6 and c12 are on the bench. All invented; no real person was used as a 
 FINISH_TEXT
 
 ## Kits
-KITS_TEXT
+`kits.ts`; new: `black` (black, gold, off-white numbers) and `lab` (light grey body for explanations, no team colour). Two teams must differ in lightness,
+not only in hue: phones in sunlight and colour-blind viewers lose the hue. `engine_shots.py numbers` measures it (difference of L* of the two
+jerseys in greyscale, 25 and more is clearly apart; colour difference dE for a simulated deuteranope):
+
+| | navy | black | gold | lab |
+|---|---|---|---|---|
+| **white** | 79.8 / 87 | 86.2 / 87 | 29.3 / 61 | **1.7 / 5: do not pair** |
+| **navy** | | **6.4 / 31: do not pair** | 50.4 / 104 | 78.0 / 83 |
+| **black** | | | 56.9 / 85 | 84.4 / 84 |
+| **gold** | | | | 27.6 / 64 |
+
+Numbers: lightness of the digits against the jersey 79.8 (white), 85.3 (navy), 87.2 (black), 55.3 (gold), 58.2 (lab). They are bigger than in the first
+build and the two lines round them thinner (`LAYOUTS.a4.ring`), because at 9 px the old double line closed the gaps of an 8. At 360 px width, from
+the tactical camera (14 m, 42 degrees), back numbers are 10.3 to 17.9 px high with a stroke of 2.2 to 3.8 px (before 9.1 to 15.9 px), front
+numbers 6.6 to 11.5 px with 1.4 to 2.4 px (before 5.6 to 9.7 px). So: the back can be read on every player, the front of the far players cannot;
+use the floor label there.
 
 ## Loading outside the engine
 1. `GLTFLoader` reads the files as they are. The look inside the GLB is the character of the profile + white kit + finish `semi`.
@@ -106,6 +121,7 @@ python3 a4look.py                         # materials.json
 $B qa_a4.py                               # skin through cloth in 120 animation frames per profile
 python3 engine_shots.py hands|cast|finishes|kits|defects out.jpg --serve <bundle>     # proof sheets in the real engine
 python3 engine_shots.py numbers           # kits that can face each other, size of the numbers at phone width
+python3 glsl_check.py                     # 3 s, no browser: do all shaders of all characters and finishes compile?
 python3 -m unittest tools.tests.test_gev2_athletes ; (cd template && node --test scripts/test-gev2-athletes.mjs)      # from the root
 publish.sh                                # atomic copy to /tmp/gev2/athletes for the other workers
 ```

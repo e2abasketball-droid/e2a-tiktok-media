@@ -118,5 +118,19 @@ class Headband(unittest.TestCase):
                 self.assertEqual(int(out.sum()), 0, f'{prof} {p["name"]}')
 
 
+class Shaders(unittest.TestCase):
+    def test_every_character_and_finish_compiles(self):
+        import tempfile
+        import glsl_check
+        r = glsl_check.athletes()
+        if r is None:
+            self.skipTest('no surfaceless GLES on this machine')
+        self.assertEqual(r[0], []); self.assertGreater(r[1], 20)
+        with tempfile.TemporaryDirectory() as d:                       # the check itself notices a mistake
+            open(f'{d}/a.vert', 'w').write('#version 300 es\nvoid main() { gl_Position = vec4(0.0); }')
+            open(f'{d}/a.frag', 'w').write('#version 300 es\nprecision highp float; out vec4 c;\nvoid main() { c = vec4(nope); }')
+            self.assertEqual(len(glsl_check.check(d, glsl_check.context())[0]), 1)
+
+
 if __name__ == '__main__':
     unittest.main()
