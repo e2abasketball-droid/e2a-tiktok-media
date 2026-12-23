@@ -245,9 +245,14 @@ class Film:
     def layer(self, type_, b0, b1=None, shot=None, **args):
         self.layers.append((type_, b0, b1, shot, args))
 
-    def sound(self, src, beat, gain, anchor=0.0, **k):
-        """anchor = second of the file that falls on the beat"""
-        self.stems.append({'src': src, 'at': round(max(0.0, self.s(beat) - anchor), 4), 'gainDb': gain, 'fadeIn': 0.0, 'fadeOut': 0.02, 'loop': False, **k})
+    def sound(self, src, beat, gain, anchor='peak', **k):
+        """effect of the library (template/public/sfx/e2a): its loudest moment falls on the beat ('peak'), or second `anchor` of the file, or its end ('end')"""
+        f = R / 'template/public/sfx/e2a' / src
+        if isinstance(anchor, str):
+            x = np.abs(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-ac', '1', '-ar', '8000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32))
+            e = np.convolve(x, np.ones(80) / 80, 'same')
+            anchor = float(np.argmax(e)) / 8000 if anchor == 'peak' else len(x) / 8000
+        self.stems.append({'src': str(f.relative_to(R)), 'at': round(max(0.0, self.s(beat) - anchor), 4), 'from': round(max(0.0, anchor - self.s(beat)), 4), 'gainDb': gain, 'fadeIn': 0.0, 'fadeOut': 0.02, 'loop': False, **k})
 
     def _time(self, S, seg):
         keys = [(self.s(b), S.t(t)) for b, t in seg['time']]
@@ -308,6 +313,8 @@ class Film:
                 spec.update(anim='gev2/anim/gev2-spain.anim.json', camera=[{'at': 0, 'rig': {'type': 'orbit', 'target': [0, 5, 1], 'dist': 14, 'pitch': 60, 'yaw': 0, 'fov': 40}}])
                 info.append((g, f0, f1, None, None))
             add = json.loads(json.dumps(g['spec']))
+            if 'judge' in add:                      # what the camera checker has to know about this shot (cam/check.ts: role, why, essential, allow)
+                add['cam'] = add.pop('judge')
             over = add.pop('per_world', {}).get(st) if st else None
             spec.update(add)
             if st:
