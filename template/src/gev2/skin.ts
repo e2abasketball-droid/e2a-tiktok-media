@@ -24,11 +24,13 @@ export type SkinLook = {
   /** brightest that lit skin gets in scene light (film shoulder that starts at 45 % of it, hue stays); 0 = no limit */ limit: number;
   /** how much of the painted relief goes away on the front of the shoulder: with the arm forward its triangles are squeezed and the relief turned over there
    *  (facets and black specks under a side light, seen on the close-up of a face) */ fold: number;
+  /** V3: muscle and tendon relief of arms and legs (calf, vastus medialis, knee, hamstring tendons, deltoid, biceps, triceps, forearm), glued to the bones
+   *  (table MUSCLES, times RELIEF.k), stronger on a bent, loaded leg. 0 = V2.1 (smooth tubes) */ muscle: number;
 };
 export const SKIN: Record<'stylised' | 'semi' | 'realistic', SkinLook> = {
-  stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, pigment: 1, zones: 0, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
-  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, zones: 1, warm: 1, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3, fold: 1},
-  realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, pigment: 1, zones: 0, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0},
+  stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, pigment: 1, zones: 0, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0, muscle: 0},
+  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, zones: 1, warm: 1, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3, fold: 1, muscle: 1},
+  realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, pigment: 1, zones: 0, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0, muscle: 0},
 };
 /** the look of one player: the finish, changed by character.look of the spec (portraits, tests) */
 export const skinLook = (finish: keyof typeof SKIN, look?: Partial<SkinLook>): SkinLook => (look ? {...SKIN[finish], ...look} : SKIN[finish]);
@@ -77,10 +79,62 @@ export const SKIN_PARS = /* glsl */ `
     return vec4(a + k1 * u.x + k2 * u.y + k3 * u.z + k4 * u.x * u.y + k5 * u.y * u.z + k6 * u.z * u.x + k7 * u.x * u.y * u.z,
       du * vec3(k1 + k4 * u.y + k6 * u.z + k7 * u.y * u.z, k2 + k5 * u.z + k4 * u.x + k7 * u.z * u.x, k3 + k6 * u.x + k5 * u.y + k7 * u.x * u.y)); }
 `;
+/** V3 muscle relief: k = height scale over the table (0 = V2.1, no code at all), tone = belly/rim tint (0 = light only), halo = how much of a
+ *  muscle twice as wide is taken off for the tint (0.6: the tint is zero on average, players do not get lighter), rest / bent = gain of a leg muscle on a
+ *  straight / a bent leg (knee flexion of this frame, uniform uLoad of Athlete.tsx: x, y = knee L, R; z, w = elbow L, R, 0 straight .. 1 = 90 degrees) */
+export const RELIEF = {k: 6, tone: 0.2, rest: 0.75, bent: 1.3, halo: 0.6};
+/** muscles of the LEFT side (the right one is its mirror) in bind space (metres; A4 base body, the other four profiles are within 2.5 cm): centre a little under
+ *  the skin, long axis (the bone), half-length, half-width, height in mm, group (0 = leg, gain by the knee; 1 = arm, gain by the elbow). Placed by
+ *  /tmp tools of round 3 on the skin vertices of a4_base.glb (median radius of the limb in that direction) */
+export const MUSCLES: [number, number, number, number, number, number, number, number, number, number][] = [
+  [0.1156, 0.7113, 0.0562, 0.0952, -0.9932, 0.0666, 0.070, 0.040, 5.0, 0],  // vastus medialis (drop above the knee, inside)
+  [0.1877, 0.7505, 0.0374, 0.0952, -0.9932, 0.0666, 0.100, 0.045, 3.5, 0],  // vastus lateralis, low end
+  [0.1646, 0.6337, 0.0809, 0.1076, -0.9928, -0.0523, 0.032, 0.030, 3.5, 0], // knee cap
+  [0.1282, 0.6853, -0.0160, 0.0952, -0.9932, 0.0666, 0.090, 0.016, 3.0, 0], // hamstring tendons, inner
+  [0.1835, 0.6913, -0.0059, 0.0952, -0.9932, 0.0666, 0.090, 0.016, 3.0, 0], // hamstring tendon, outer (biceps femoris)
+  [0.1642, 0.6382, -0.0206, 0.0952, -0.9932, 0.0666, 0.040, 0.025, -3.0, 0], // hollow of the knee
+  [0.1373, 0.4910, -0.0258, 0.1076, -0.9928, -0.0523, 0.095, 0.040, 7.0, 0], // calf, inner head (lower)
+  [0.2199, 0.5219, -0.0351, 0.1076, -0.9928, -0.0523, 0.080, 0.034, 5.5, 0], // calf, outer head
+  [0.1570, 0.3673, 0.0120, 0.1076, -0.9928, -0.0523, 0.080, 0.025, 2.5, 0],  // soleus, inner
+  [0.2535, 0.3890, 0.0024, 0.1076, -0.9928, -0.0523, 0.080, 0.025, 2.5, 0],  // soleus, outer
+  [0.1797, 0.4215, 0.0507, 0.1076, -0.9928, -0.0523, 0.180, 0.014, 1.8, 0],  // edge of the shin bone
+  [0.3090, 1.7117, 0.0230, 0.6576, -0.7530, 0.0211, 0.085, 0.055, 6.0, 1],   // deltoid
+  [0.2921, 1.6897, 0.0649, 0.6576, -0.7530, 0.0211, 0.075, 0.035, 3.5, 1],   // deltoid, front
+  [0.2960, 1.6906, -0.0262, 0.6576, -0.7530, 0.0211, 0.075, 0.035, 3.5, 1],  // deltoid, rear
+  [0.3606, 1.5817, 0.0672, 0.6576, -0.7530, 0.0211, 0.095, 0.032, 5.0, 1],   // biceps
+  [0.3523, 1.6310, -0.0125, 0.6576, -0.7530, 0.0211, 0.090, 0.030, 4.5, 1],  // triceps, outer head
+  [0.3296, 1.5774, -0.0199, 0.6576, -0.7530, 0.0211, 0.110, 0.032, 4.5, 1],  // triceps, long head
+  [0.4156, 1.5186, -0.0054, 0.6576, -0.7530, 0.0211, 0.050, 0.030, -2.0, 1], // flat tendon of the triceps above the elbow
+  [0.5068, 1.4697, 0.0826, 0.4962, -0.4815, 0.7224, 0.090, 0.030, 4.0, 1],   // brachioradialis
+  [0.4618, 1.4148, 0.0900, 0.4962, -0.4815, 0.7224, 0.085, 0.032, 3.5, 1],   // forearm flexors
+  [0.5207, 1.4243, 0.0775, 0.4962, -0.4815, 0.7224, 0.090, 0.026, 3.0, 1],   // forearm extensors
+];
+/** declarations of the muscle relief (after SKIN_PARS): one gaussian ellipsoid, its height and exact gradient (no dFdx of a height: no 2 x 2 steps, no shimmer) */
+export const MUSCLE_PARS = (o: SkinLook) => (o.muscle > 0 && RELIEF.k > 0 ? /* glsl */ `
+  uniform vec4 uLoad;
+  float e2aHalo = 0.0;      // the same muscles, twice as wide: belly minus halo = a lighter belly in a darker rim, zero on average (tone)
+  void e2aMus(vec3 d, vec3 a, float ra, float rb, float amp, inout float h, inout vec3 g) {
+    float s = dot(d, a); vec3 q = d - s * a, x = vec3(s * s / (ra * ra), dot(q, q) / (rb * rb), 0.0); float e = amp * exp(-x.x - x.y);
+    h += e; g -= 2.0 * e * (s * a / (ra * ra) + q / (rb * rb)); e2aHalo += amp * exp(-0.5 * (x.x + x.y)); }
+` : '');
+const MUSCLE_GLSL = (o: SkinLook) => { const f = (x: number) => x.toFixed(4); return /* glsl */ `
+  { vec3 p = vec3(abs(vBind.x), vBind.yz); bool left = vBind.x > 0.0; float h = 0.0; vec3 g = vec3(0.0);
+    vec2 ld = left ? uLoad.xz : uLoad.yw; float lg = mix(${f(RELIEF.rest)}, ${f(RELIEF.bent)}, smoothstep(0.05, 0.65, ld.x)), ga = 1.0 + 0.15 * smoothstep(0.1, 0.8, ld.y);
+    if (p.y < 0.86 && p.x < 0.33) {
+${MUSCLES.filter((m) => m[9] === 0).map((m) => `      e2aMus(p - vec3(${f(m[0])}, ${f(m[1])}, ${f(m[2])}), vec3(${f(m[3])}, ${f(m[4])}, ${f(m[5])}), ${f(m[6])}, ${f(m[7])}, ${f(m[8] * 1e-3 * RELIEF.k * o.muscle)} * lg, h, g);`).join('\n')}
+    } else if (p.x > 0.2 && p.y > 1.3) {
+${MUSCLES.filter((m) => m[9] === 1).map((m) => `      e2aMus(p - vec3(${f(m[0])}, ${f(m[1])}, ${f(m[2])}), vec3(${f(m[3])}, ${f(m[4])}, ${f(m[5])}), ${f(m[6])}, ${f(m[7])}, ${f(m[8] * 1e-3 * RELIEF.k * o.muscle)} * ga, h, g);`).join('\n')}
+    }
+    if (h != 0.0) {
+      if (!left) g.x = -g.x;
+      vec3 bx = dFdx(vBind), by = dFdy(vBind), sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float d = dot(sx, r1);
+      normal = normalize(abs(d) * normal - sign(d) * (dot(g, bx) * r1 + dot(g, by) * r2));${RELIEF.tone > 0 ? `
+      diffuseColor.rgb *= 1.0 + ${f(RELIEF.tone)} * clamp((h - ${f(RELIEF.halo)} * e2aHalo) / ${f(5e-3 * RELIEF.k * o.muscle)}, -1.0, 1.0);` : ''}
+    } }`; };
 /** after the normal map: the fine relief. Plateaus with narrow grooves; the grooves are a little darker and matte, so a highlight breaks up */
 export const SKIN_RELIEF = (o: SkinLook) => /* glsl */ `${o.fold > 0 ? `
   float e2aFold = ${n3(o.fold)} * (1.0 - smoothstep(0.11, 0.18, distance(vec3(abs(vBind.x), vBind.yz), vec3(0.235, 1.66, 0.07))));
-  normal = normalize(mix(normal, nonPerturbedNormal, e2aFold));` : ''}
+  normal = normalize(mix(normal, nonPerturbedNormal, e2aFold));` : ''}${o.muscle > 0 && RELIEF.k > 0 ? MUSCLE_GLSL(o) : ''}
   e2aForm = normal;${o.pores > 0 ? `
   { vec3 bx = dFdx(vBind), by = dFdy(vBind); float px = max(length(bx), length(by)), k1 = 1.0 - smoothstep(0.30, 0.62, px * 380.0), k2 = 1.0 - smoothstep(0.30, 0.62, px * 800.0);
     k1 *= 1.0 - 0.8 * e2aHair;${o.fold > 0 ? ' k1 *= 1.0 - e2aFold; k2 *= 1.0 - e2aFold;' : ''}
