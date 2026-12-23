@@ -112,7 +112,8 @@ def arms(A, screens=()):
             w = smooth01(np.linalg.norm(pu, axis=1) / 0.01)
             pts, _, P = arm_points(st['rig'], q0[i], p.hips, p.sc, s)
             pole = unit(pts[:, 0] + 0.7 * pu - 0.5 * (P[:, IX[f'upperarm.{s}']] + pts[:, 3] + pu) + 1e-9)
-            qc = arm_ik(st['rig'], qc, p.hips, p.sc, s, palm_at(st['rig'], q0[i], P, p.sc, s) + pu, q0[i][:, IX[f'hand.{s}']], w, None, pole, w)[0]
+            on = (w > 0).astype(float)             # without a push the pole is the elbow's own side: no blend, which could take the elbow once round the arm in two frames
+            qc = arm_ik(st['rig'], qc, p.hips, p.sc, s, palm_at(st['rig'], q0[i], P, p.sc, s) + pu, q0[i][:, IX[f'hand.{s}']], w, None, pole, on)[0]
             for b in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):       # untouched frames stay bit for bit
                 z = IX[f'{b}.{s}']
                 qc[w <= 0, z] = q0[i][w <= 0, z]

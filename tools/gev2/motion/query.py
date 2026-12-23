@@ -5,7 +5,7 @@ from anim import Rig
 from library import BALL, DEF, FREE, GAME, HANDL, HANDR, HOLD, IDLE, JUMP, LAYUP, SHOOT
 from mx import gauss, qconj, qmul, smooth01, wrap, yaw_of
 from track import sample_track
-from plan import plan_paths
+from plan import HOLD as SCREENED, bump, plan_paths        # HOLD of the library is a label of clips
 import guard as GD
 
 RIM = np.array([0.0, 1.575])
@@ -127,12 +127,34 @@ def build_queries(play, base):
                 y[f] = path[f] + np.clip(off, -lim[f], lim[f]) if sp[f] > 0.35 else q.look[f]
             y = np.unwrap(y)
             y = gauss(y[:, None], 9)[:, 0]
+            y = over_the_top(y, q, tr, n)
         else:
             y = q.v33yaw.copy()
             y = gauss(y[:, None], 6)[:, 0]
         q.yaw = y
         out[pid] = q
     return out, T, tr
+
+
+SIDE, BLIND = 62.0, 140.0          # degrees between his pelvis and the screener: he opens to the first one; beyond the second one he is hit from behind and cannot
+
+
+def over_the_top(y, q, tr, n):
+    """the man who defends the ball sees the screen coming beside him: he opens the hips towards it, near knee past the screener, and goes over the top. With the
+    screener square at his side or half behind him thigh meets thigh and the two trunks never touch"""
+    for s, c in q.hits:
+        k = slice(c - 6, c + SCREENED)
+        if q.guard.team != 'X' or q.guard.on[k].mean() < 0.5:
+            continue
+        d = tr[s] - q.root
+        a = wrap(np.arctan2(d[:, 1], d[:, 0]) - y)
+        m = float(np.median(np.degrees(np.abs(a[k]))))
+        if m > BLIND:
+            continue
+        sg = np.sign(np.median(a[k]))
+        more = np.clip(sg * a - np.radians(SIDE), 0, np.radians(75)) * bump(n, c - 8, c + SCREENED + 10, 24, 30)
+        y = y + sg * gauss(more[:, None], 6)[:, 0]
+    return y
 
 
 def struck(q, n):

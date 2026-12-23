@@ -19,7 +19,7 @@ FPS = 60
 STAND = 1.187                                  # pelvis of the rig on straight legs (m, sc = 1)
 # posture of the screened defender: a man who meets the screener with his front or side, and one who is hit from behind
 FRONT = dict(low=0.83, high=0.88, lean=20.0, late=0, dip=7.0, lead=15.0, max=24.0)
-BEHIND = dict(low=0.88, high=0.88, lean=26.0, late=20, dip=12.0, lead=30.0, max=20.0)
+BEHIND = dict(low=0.88, high=0.88, lean=26.0, late=20, dip=12.0, lead=30.0, max=8.0)
 TRUNK = {'spine': 0.45, 'chest': 1.0, 'neck': 0.8, 'head': 0.5}
 ARMS = ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')
 

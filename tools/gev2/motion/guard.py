@@ -99,6 +99,7 @@ def read(play, tr, ball, n):
     for i, k in enumerate(sorted(tr)):
         g = Guard()
         g.i, g.team, g.speed = i, team[k], track_speed(tr[k])
+        g.habit = Habit(k, team[k])
         g.run = smooth01((g.speed - 3.0) / 1.2)
         g.over = over
         g.close, g.high, g.arrive = np.zeros(n), np.zeros(n), []
@@ -372,7 +373,7 @@ def posture(rig, qc, hips, q, busy):
     H = rig.head[IX['hips']][2] * sc
     w = np.clip((1 - busy) * (1 - 0.85 * g.over), 0, 1)
     far = (1 - g.near) * g.off
-    tz = (_mix(g, HIP) + 0.05 * far + 0.012 * np.sin(2.4 * g.i)) * H
+    tz = (_mix(g, HIP) + 0.05 * far + g.habit.hip) * H
     z = hips[:, 2]
     slow = gauss(z[:, None], 12)[:, 0]
     drop = gauss(np.maximum(0, z - (tz + 0.45 * (z - slow)))[:, None], 4)[:, 0] * w
@@ -381,7 +382,7 @@ def posture(rig, qc, hips, q, busy):
     fw = np.stack([np.cos(y), np.sin(y)], -1)
     up = P[:, IX['neck']] - P[:, 0]
     now = np.arctan2((up[:, :2] * fw).sum(-1), up[:, 2])
-    tl = np.radians(_mix(g, LEAN) - 7 * far + 2.0 * np.sin(1.7 * g.i + 1))
+    tl = np.radians(_mix(g, LEAN) - 7 * far + g.habit.lean)
     add = gauss(np.clip(tl - now, np.radians(-9), np.radians(20))[:, None], 7)[:, 0] * w
     qc, hips = athletic(rig, qc, hips, 1.0, drop, add)
     hips[:, :2] -= fw * (0.10 * sc * np.sin(np.clip(add, 0, 1)))[:, None]                 # the hips go back: the weight stays over the feet
@@ -389,6 +390,28 @@ def posture(rig, qc, hips, q, busy):
 
 
 # ------------------------------------------------------------------------------------------------ hands
+
+#         hand of the ball: height, share;   other hand: height, outward, share;   fingers curl    -> how somebody holds his arms, off the ball and on it
+HABITS = ((0.10, 0.02, -0.12, 0.00, 0.00, 0.20),                                # one hand up at the ball, the other one low in the lane
+          (-0.06, -0.04, 0.08, 0.06, -0.02, 0.26),                              # both at the height of the belly, loose
+          (0.04, 0.05, -0.02, -0.05, -0.05, 0.18),                              # hands together in front of the chest
+          (-0.14, 0.03, 0.12, 0.03, 0.03, 0.30),                                # low hand at the ball, the other one up
+          (0.14, 0.00, 0.10, 0.09, 0.03, 0.16))                                 # a big man: both hands high and a little wider
+
+
+class Habit:
+    """how a player does what everybody does, from his number and his team: 1 = the small quick guard .. 5 = the big man"""
+
+    def __init__(self, k, team):
+        num = max(1, min(5, int(''.join(c for c in k if c.isdigit()) or 3)))
+        r = np.random.default_rng(700 + 10 * num + (team == 'X'))
+        self.big = (num - 1) / 4.0                                              # 0 guard .. 1 centre
+        self.hip = 0.040 * (self.big - 0.45) + float(r.uniform(-0.008, 0.008))   # share of standing: guards sit lower
+        self.lean = 4.0 * (0.5 - self.big) + float(r.uniform(-2, 2))             # degrees: a guard is over his knees, a big man more upright
+        self.wide = 0.035 * (self.big - 0.35) + float(r.uniform(-0.01, 0.01))    # m, half of the base
+        self.step = int(round(8.6 + 2.6 * self.big + r.uniform(-0.3, 0.3)))      # frames between two short steps
+        self.hands = np.array(HABITS[num - 1])
+
 
 def drift(r, n, f):
     """slow signal without a period, about -1..1"""
@@ -444,6 +467,16 @@ def arms(rig, qc, hips, q, ball, busy):
     calm = 1 - smooth01((g.speed - 2.4) / 1.2)
     act = np.clip(g.on + g.help + g.off * (0.45 + 0.55 * g.near), 0, 1)
     man = flat(g.man)
+    hb, far = g.habit.hands, c((1 - g.near) * g.off)
+
+    def in_front(x, lim=0.68):
+        """a direction (n, 3) that stays in front of the chest: elbows close to the ribs, no wings"""
+        x = unit(x)
+        s_ = (x * lf).sum(1)
+        a_ = np.arctan2(s_, np.maximum((x * fw).sum(1), 0.05))
+        turn = np.clip(a_, -lim, lim)
+        m = np.hypot(s_, (x * fw).sum(1))
+        return c(m * np.cos(turn)) * fw + c(m * np.sin(turn)) * lf + x[:, 2:3] * zz
     for s, sg in (('L', 1), ('R', -1)):
         a = smooth01(0.5 + 0.5 * side * sg)                                                # 1 = this is the hand of the ball
         S = P[:, IX[f'upperarm.{s}']]
@@ -457,19 +490,19 @@ def arms(rig, qc, hips, q, ball, busy):
         o1, o2, o3 = drift(r, n, 0.55), drift(r, n, 0.45), drift(r, n, 0.7)
         # on the ball: one hand low at the ball, the other one in the passing lane
         mirror = own(unit(0.85 * d + 0.30 * fw - 0.20 * zz))
-        lane = unit(0.62 * fw + 0.70 * out + (0.02 + 0.10 * c(o2)) * zz)
-        # off the ball: pointing at ball and man, elbows bent
-        point = own(unit(0.62 * flat(g.dir) + 0.45 * fw + 0.22 * out - 0.34 * zz))
-        see = own(unit(0.62 * man + 0.38 * fw + 0.42 * out - 0.40 * zz))
-        # a helper shows himself: one hand up at the ball, the other wide
-        wall = own(unit(0.62 * d * [1, 1, 0.4] + 0.35 * fw + 0.52 * zz))
-        wide = unit(0.50 * fw + 0.86 * out - 0.16 * zz)
+        lane = own(unit(0.80 * fw + 0.40 * out + (0.5 * hb[2] - 0.06 + 0.10 * c(o2)) * zz))
+        # off the ball: pointing at ball and man, elbows bent and under the hands; the farther the ball, the lower and the looser they are
+        point = in_front(own(unit(0.62 * flat(g.dir) + 0.50 * fw + (hb[0] - 0.16 - 0.34 * far) * zz)))
+        see = in_front(own(unit(0.55 * man + 0.55 * fw + hb[3] * out + (hb[2] - 0.40 - 0.24 * far) * zz)))
+        # a helper shows himself: one hand up at the ball, the other one open beside it
+        wall = in_front(own(unit(0.62 * d * [1, 1, 0.4] + 0.45 * fw + (0.42 + hb[0]) * zz)))
+        wide = in_front(own(unit(0.74 * fw + (0.42 + hb[3]) * out + (hb[2] - 0.14) * zz)))
         W_on, W_help = c(g.on), c(g.help)
         W_off = 1 - W_on - W_help
         way = c(a) * (W_on * mirror + W_help * wall + W_off * point) + c(1 - a) * (W_on * lane + W_help * wide + W_off * see)
         way = way + 0.10 * c(o1) * zz + 0.09 * c(o3) * out
         near = np.clip((L - 0.30) / 0.60, 0.45, 0.86)                                      # not into the ball or its owner
-        share = a * (g.on * near + g.help * 0.80 + g.off * 0.64) + (1 - a) * (g.on * 0.72 + g.help * 0.80 + g.off * 0.62)
+        share = a * (g.on * near + g.help * 0.72 + g.off * 0.70 + hb[1]) + (1 - a) * (g.on * 0.70 + g.help * 0.68 + g.off * 0.68 + hb[4])
         way = gauss(way, 5)
         flat_way = unit(way * [1, 1, 0.35])
         # fingers up and open with the palm at the ball (a stop sign), palm up under a low ball, pointing hands half turned inwards
@@ -479,14 +512,16 @@ def arms(rig, qc, hips, q, ball, busy):
         fing = unit(gauss(fing, 4))
         w = 0.86 * free * calm * act * (1 - g.high)
         way, share = off_ball(S, way, gauss(c(share), 5)[:, 0], arm, ball)
-        qc = reach(rig, qc, hips, sc, s, way, share, gauss(up, 4), gauss(c(w), 5)[:, 0], curl=0.16, fingers=fing, via=(0.8, 0.8), elbow=(0.55, 0.85, 0.25))
+        qc = reach(rig, qc, hips, sc, s, way, share, gauss(up, 4), gauss(c(w), 5)[:, 0], curl=float(hb[5]), fingers=fing, via=(0.8, 0.8), elbow=(0.30, 1.0, 0.12))
         # the end of a close-out: the hand on the side of the ball goes high, the other one stays low and wide
         if g.high.max() > 0:
             hw = g.high * free
-            wh = c(a) * unit(0.78 * zz + 0.50 * unit(d * [1, 1, 0.3]) + 0.08 * out) + c(1 - a) * unit(0.42 * fw + 0.80 * out - 0.34 * zz)
-            wh, hs = off_ball(S, gauss(wh, 4), 0.93 * a + 0.76 * (1 - a), arm, ball)
+            wh = c(a) * unit(0.78 * zz + 0.50 * unit(d * [1, 1, 0.3]) + 0.08 * out) + c(1 - a) * unit(0.72 * fw + 0.44 * out - 0.30 * zz)
+            wh, hs = off_ball(S, gauss(wh, 4), 0.93 * a + 0.72 * (1 - a), arm, ball)
+            up_ = float((a * hw).sum() / max(hw.sum(), 1e-6))                              # share of the time in which this is the high hand: the low one keeps its elbow at the ribs
             qc = reach(rig, qc, hips, sc, s, wh, hs, c(a) * unit(d * [1, 1, 0.2]) + c(1 - a) * (0.7 * fw + 0.3 * zz), 0.92 * hw, curl=0.12,
-                       fingers=unit(c(a) * (zz + 0.25 * d) + c(1 - a) * (0.6 * out + 0.5 * fw + 0.2 * zz)), via=UP_SIDE)
+                       fingers=unit(c(a) * (zz + 0.25 * d) + c(1 - a) * (0.3 * out + 0.7 * fw + 0.45 * zz)), via=UP_SIDE,
+                       elbow=tuple(x * up_ + y * (1 - up_) for x, y in zip((0.9, 0.25, 0.25), (0.35, 0.95, 0.15))))
     return qc
 
 
@@ -540,13 +575,15 @@ def step_spans(q, n):
     return out
 
 
-def chop_steps(rig, qc, hips, con, q, step=10, stance=12):
+def chop_steps(rig, qc, hips, con, q):
     """short quick steps on the balls of the feet, wide base, the pelvis low behind them. Only the legs change. The captured library has no close-out and no help step:
     it would arrive with the long strides of a run and stand up. Before the foot lock"""
     from engine import IX, Foot, fk, foot_quat, leg_ik
     from layers import splice
     from mx import axang, qz
     sc, n = q.sc, len(qc)
+    step = q.guard.habit.step                                                              # frames per step: a guard is quicker than a big man
+    stance = step + 2
     q.chop = step_spans(q, n)
     for a, b, stands in q.chop:
         tail = 14 if stands else 2
@@ -567,7 +604,7 @@ def chop_steps(rig, qc, hips, con, q, step=10, stance=12):
             prev, since = np.array([start[0], start[1], max(0.0, start[2])]), a - 1
             for j, t in enumerate(lands):
                 m = min(n - 1, t + 5)
-                wide = 0.205 + 0.025 * min(j, 2) + (0.015 if stands else 0)
+                wide = 0.205 + q.guard.habit.wide + 0.025 * min(j, 2) + (0.015 if stands else 0)
                 spot = np.append(hips[m, :2] + sg * wide * sc * lf[m] + 0.05 * sc * fw[m], 0.0)
                 off = max(since + 1, t - (2 * step - stance))                       # the foot leaves the floor
                 for k in range(since + 1, min(t, b + tail - 2, n)):
@@ -636,14 +673,22 @@ def open_up(rig, qc, hips, q, ball, off):
 
 # ------------------------------------------------------------------------------------------------ runs, starts and waiting: attackers and defenders
 
-def lean_into(rig, qc, hips, q, off, k=0.30, lim=9.0):
-    """the trunk goes into a start, a stop and a change of direction: a part of the angle that balances the acceleration of the body"""
+CUT = 0.055             # m, how much lower the hips are in a hard cut
+STAND = 1.187           # m, pelvis of the rig on straight legs (sc = 1)
+
+
+def lean_into(rig, qc, hips, q, off, k=0.42, lim=13.0):
+    """the trunk goes into a start, a stop and a change of direction: a part of the angle that balances the acceleration of the body. The hips sink just before it
+    (up to CUT m): the leg that pushes needs a bent knee"""
     from anim import BONES
     from mx import axang
     n = len(qc)
     acc = np.gradient(np.gradient(gauss(q.root, 7), axis=0), axis=0) * FPS ** 2
     acc = np.concatenate([acc[3:], np.repeat(acc[-1:], 3, 0)])                    # the body goes first
     a = np.linalg.norm(acc, axis=1)
+    low = gauss(dilate(CUT * q.sc * smooth01((a - 2.5) / 4.0) * (1 - off), 5)[:, None], 6)[:, 0]
+    hips = hips.copy()
+    hips[:, 2] -= np.concatenate([low[4:], np.repeat(low[-1:], 4)]) * (1 - 0.6 * smooth01((0.80 * STAND * q.sc + 0.06 - hips[:, 2]) / 0.06))        # who is low already stays where he is
     ang = np.radians(lim) * np.tanh(k * np.degrees(np.arctan(a / 9.81)) / lim) * (1 - off)
     ax = unit(np.stack([-acc[:, 1], acc[:, 0], np.zeros(n)], -1) + 1e-9)            # to the side of the acceleration
     tilt = ax * ang[:, None]
@@ -655,7 +700,7 @@ def lean_into(rig, qc, hips, q, off, k=0.30, lim=9.0):
         w = {'spine': 0.5, 'chest': 1.0, 'neck': 0.7, 'head': 0.35}.get(b.split('.')[0], 1.0 if b.split('.')[0] in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb') else 0)
         if w:
             qc[:, i] = qmul(t if w == 1 else axang(tilt / np.maximum(m, 1e-9)[:, None], m * w), qc[:, i])
-    return qc
+    return qc, hips
 
 
 def run_arms(rig, qc, hips, q, off):
@@ -702,7 +747,7 @@ def wait_body(rig, qc, hips, q, off):
     y = yaw_of(qc[:, 0])
     fw, lf = np.stack([np.cos(y), np.sin(y)], -1), np.stack([-np.sin(y), np.cos(y)], -1)
     side = np.tanh(2.2 * drift(r, n, 0.24))                                       # which leg carries him: holds, then changes
-    tz = (0.878 + 0.018 * np.sin(2.1 * g.i) + 0.03 * (1 - ready)) * H
+    tz = (0.878 + 1.1 * g.habit.hip + 0.03 * (1 - ready)) * H
     drop = gauss(np.maximum(0, hips[:, 2] - tz)[:, None], 6)[:, 0] * w * ready
     P = fk(rig, qc, hips, sc)
     up = P[:, IX['neck']] - P[:, 0]
@@ -724,6 +769,12 @@ STYLES = (((0.62, 0.05, -0.60, 0.68), (0.62, 0.05, -0.60, 0.68)),               
           ((0.66, 0.02, -0.42, 0.62), (0.58, 0.16, -0.68, 0.74)))               # hands at different heights
 
 
+READY = (((0.74, 0.03, -0.26, 0.64), (0.72, 0.05, -0.34, 0.66)),                # the ball is on its way: both hands in front of the chest
+         ((0.62, 0.14, 0.12, 0.72), (0.66, 0.08, -0.50, 0.66)),                 # one hand up as a target
+         ((0.66, 0.18, -0.40, 0.72), (0.64, 0.16, -0.52, 0.70)),                # low and open
+         ((0.78, 0.00, -0.12, 0.60), (0.56, 0.20, -0.46, 0.72)))                # one in the pocket of the shot, one open
+
+
 def wait_arms(rig, qc, hips, q, ball, w):
     """hands of somebody who waits: elbows bent, ready to catch, every player in his own way and never quite still. w from wait_body, 0 where another layer works"""
     from behave import reach
@@ -740,9 +791,12 @@ def wait_arms(rig, qc, hips, q, ball, w):
     A, B = STYLES[g.i % 4], STYLES[(g.i + 1 + g.i // 4) % 4]
     x = smooth01(0.5 + 0.9 * drift(r, n, 0.16))[:, None]                          # he changes between two ways of standing
     flip = (g.i // 2) % 2
+    v = gauss(np.gradient(gauss(ball[:, :2], 5), axis=0), 6) * FPS                # the ball is driven or passed: now a pass can come, the hands go up
+    go = gauss(dilate(smooth01((np.linalg.norm(v, axis=1) - 1.4) / 1.4), 14)[:, None], 9)
     for k, (s, sg) in enumerate((('L', 1), ('R', -1))):
         a, b = np.array(A[(k + flip) % 2]), np.array(B[(k + flip) % 2])
         m = a * (1 - x) + b * x
+        m = m + go * (np.array(READY[g.i % 4][(k + flip) % 2]) - m) * 0.8
         way = m[:, :1] * unit(fw + 0.35 * d) + m[:, 1:2] * sg * lf + m[:, 2:3] * zz + 0.09 * drift(r, n, 0.4)[:, None] * zz + 0.07 * drift(r, n, 0.33)[:, None] * sg * lf
         high = smooth01((m[:, 2:3] + 0.6) / 0.35)
         fing = unit(0.8 * way + (0.25 + 0.75 * high) * zz)

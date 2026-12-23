@@ -421,17 +421,21 @@ def under_the_dunk(A, play, pid, tm, reach=2.3):
     return out
 
 
+# (seconds to the make, (distance to the axis of the ring, height of the centre of the ball))
+OVER = ((-0.21, (0.64, 2.98)), (-0.13, (0.49, 3.12)), (-0.09, (0.365, 3.177)), (-0.062, (0.24, 3.195)), (-0.036, (0.135, 3.178)), (-0.018, (0.080, 3.122)), (0.0, (0.060, 3.045)),
+        (0.02, (0.045, 2.95)), (0.04, (0.02, 2.85)))
+
+
 def arms(rig, q, h, sc, t, tm, tl, K, F, S, e_, A, pid, X0, Pa, qa, final):
     """ball path and both hands: on the ball, over the ring, on the iron, down for the landing. Writes into q; returns the ball and the palm targets"""
     n = len(t)
     a0 = int(round(K['start'] * FPS))
     k = lambda *g: keys(t, [(tm + a, b) for a, b in g])                         # noqa: E731
-    # the ball in front of the body, then over the ring
+    # the ball in front of the body, then over the ring (above the iron until the event `t0`, 0.055 s before the make, on whatever frame that falls)
     rel = k((-0.86, (0.46, -0.02, 1.02)), (-0.765, (0.66, -0.03, 0.84)), (-0.63, (0.72, -0.02, 0.63)), (-0.54, (0.69, -0.01, 0.66)), (-0.46, (0.55, 0.0, 0.78)), (-0.385, (0.40, 0.0, 0.92)),
             (-0.30, (0.22, 0.0, 1.07)), (-0.21, (0.06, 0.0, 1.17)), (-0.13, (0.02, 0.0, 1.20)), (-0.05, (0.10, 0.0, 1.20)))
     body = h + rel[:, :1] * F + rel[:, 1:2] * S + rel[:, 2:3] * UP
-    rg = k((-0.21, (0.64, 2.98)), (-0.13, (0.49, 3.12)), (-0.09, (0.365, 3.177)), (-0.062, (0.24, 3.192)), (-0.038, (0.135, 3.165)), (-0.018, (0.080, 3.112)), (0.0, (0.060, 3.045)), (0.02, (0.045, 2.95)),
-           (0.04, (0.02, 2.85)))
+    rg = k(*OVER)
     ring = RIM * [1, 1, 0] + rg[:, :1] * e_ + rg[:, 1:2] * UP
     w = smooth01((t - (tm - 0.20)) / 0.12)[:, None]
     X = body * (1 - w) + ring * w
