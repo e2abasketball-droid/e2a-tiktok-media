@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 import type {Anim} from '../anim';
 import type {Intel} from '../intel';
 import {effect, EFFECTS, effectFor, optionName, optionsOf, rotationLinks} from './catalogue.ts';
-import {choose, countAt, direct, keysOf, LESSONS, lessonOf} from './director.ts';
+import {choose, countAt, direct, holders, keysOf, lessonOf, LESSONS} from './director.ts';
 import {arm, contest, cut, groundAt, hull, lengthOf, markOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
 import type {V2} from './geom.ts';
 import {placeLabel, SAFE} from './place.ts';
@@ -72,6 +72,8 @@ test('director: rules hold on five plays and every lesson', () => {
     // the ring of the man with the ball does not blink
     const R = d.floor.filter((f) => f.painter === 'playerRing').sort((a, b) => a.clip![0] - b.clip![0]);
     R.forEach((r, i) => { if (i && R[i - 1].args.id === r.args.id) assert.ok(r.clip![0] - R[i - 1].clip![1] > 0.3, `${tag}: ring of ${r.args.id} blinks at ${r.clip![0]}`); assert.ok(r.clip![1] - r.clip![0] > 0.45, `${tag}: ring for ${(r.clip![1] - r.clip![0]).toFixed(2)} s`); });
+    // the camera is told who has to be in the picture: real players, the ball holder among them
+    for (const b of S) { assert.ok(b.see.players.every((p) => play.tracks[p]), `${tag}: ${b.id} sees ${b.see.players}`); const h = holders(play).find((q) => q.from <= b.t[0] && q.to > b.t[0]); assert.ok(!h || b.see.players.includes(h.player), `${tag}: ${b.id} without the ball`); }
     for (const b of S.filter((q) => q.event)) {
       const e = intel.events.find((q) => q.id === b.event)!, a = playAt(d.time, b.clip[0]), z = playAt(d.time, b.clip[1]);
       assert.ok(a >= e.t0 - 0.01, `${tag}: ${b.id} shown ${(e.t0 - a).toFixed(2)} s before it is true`);

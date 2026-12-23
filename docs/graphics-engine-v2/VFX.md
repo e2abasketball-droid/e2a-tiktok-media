@@ -24,8 +24,8 @@ $R list                                                   # names and purposes
 ../tools/gev2/lock.sh node scripts/gev2-clip.mjs book.json frames/ --serve <bundle> --scale 0.5 --every 40 --range 26-959
 node --experimental-strip-types --no-warnings --test src/gev2/vfx/vfx.test.ts
 ```
-In code: `const d = direct(play, intel, {lesson: 'spain', max: 2})`, then `{...spec, ...d}`. `d.beats` (`id, clip, t, kind, players, text, detail, frozen, event`)
-is the structure that camera, titles and voice follow.
+In code: `const d = direct(play, intel, {lesson: 'spain', max: 2})`, then `{...spec, ...d}`. `d.beats` (`id, clip, t, kind, players, text, detail, frozen, event, see`)
+is the structure that camera, titles and voice follow; `see: {players, rim}` = who has to be in the picture, for `cam/`. The camera that `direct` writes is a simple one for proofs.
 
 ## 2. The effects
 | effect | explains | when to use it | event | parameters | colour | draw-on / shortest life |

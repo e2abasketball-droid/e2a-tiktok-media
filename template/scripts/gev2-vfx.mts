@@ -8,9 +8,9 @@
 // Common: [--style signature (book: several, a,b)] [--tier DEVELOPMENT] [--cam '<camera keys>'] [--spec '<json merged into the spec>'] [--dist --pitch --yaw]
 // Render: scripts/gev2-clip.mjs out.json <dir or mp4>. Atlas and book use 4 s slots at 10 fps: one browser, --every 40 --range 26-<last> (printed).
 import fs from 'node:fs';
-import {calmFor, effect, EFFECTS, effectFor, join, own} from '../src/gev2/vfx/catalogue.ts';
+import {calmFor, effect, EFFECTS, join, own} from '../src/gev2/vfx/catalogue.ts';
 import type {Items} from '../src/gev2/vfx/catalogue.ts';
-import {direct, holders} from '../src/gev2/vfx/director.ts';
+import {direct} from '../src/gev2/vfx/director.ts';
 import {groundAt} from '../src/gev2/vfx/geom.ts';
 
 const argv = process.argv.slice(2), cmd = argv[0], [id, out] = cmd === 'book' ? ['', argv[1]] : [argv[1], argv[2]];
@@ -103,8 +103,7 @@ else if (cmd === 'atlas') {
   // of the idea fits with the shortest distance, basket up (yaw within 28 degrees), not far from the side before
   let yaw = 8;
   d.beats.forEach((b, i) => {
-    const e = b.event && intel.events.find((q: any) => q.id === b.event), ids = b.kind === 'setup' ? ['O1', ...(d.beats[1]?.players ?? [])] : b.kind === 'payoff' ? [...b.players, 'rim'] : e ? [...effectFor(e)!.cast(e).filter(Boolean), ...(b.kind === 'decision' ? ['rim'] : [])] : b.players;
-    const ball = holders(play).find((h) => h.from <= b.t[0] + 0.01 && h.to > b.t[0]), P = [...new Set([...ids, ...(ball ? [ball.player] : [])])].flatMap((p) => (p === 'rim' ? [[0, 1.6]] : [b.t[0], (b.t[0] + b.t[1]) / 2].map((t) => pos(p, t))));
+    const P = b.see.players.flatMap((p) => [b.t[0], (b.t[0] + b.t[1]) / 2].map((t) => pos(p, t))).concat(b.see.rim ? [[0, 1.6]] : []);
     // a decision may look across the floor: the options lie from corner to corner, 9:16 is narrow
     const wide = b.kind === 'decision' ? 44 : 28;
     let best = 1e9, y = yaw;
