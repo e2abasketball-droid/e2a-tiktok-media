@@ -247,6 +247,64 @@ def ready_hands(rig, qc, hips, sc, f0, src, end=-14):
     return qc
 
 
+def tall(hips, con, sc, f1, up=0.13):
+    """a lob is caught at the top of a long stride: the last foot leaves the floor just before the catch, the pelvis rises. Before the foot lock"""
+    n = len(hips)
+    f = np.arange(n)
+    hips, con = hips.copy(), con.copy()
+    hips[:, 2] += up * sc * smooth01((f - f1 + 17) / 16) * smooth01((f1 + 15 - f) / 14)
+    g = f1 - 2
+    while g < n and con[g].any() and g < f1 + 12:
+        con[g] = False
+        g += 1
+    return hips, con
+
+
+def lob_catch(rig, qc, hips, sc, ball, f1):
+    """both hands go up early, meet the ball above the head with long arms and bring it down to the chin; then the arms of the finish take over.
+    Returns (qc, ball, weight per frame)"""
+    n = len(qc)
+    f = np.arange(n)
+    P = fk(rig, qc, hips, sc)
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 5)[:, 0]
+    fw, lf = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1), np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1)
+    zz = np.array([0, 0, 1.0])
+    sh = gauss(0.5 * (P[:, IX['upperarm.L']] + P[:, IX['upperarm.R']]), 1.5)
+    fr = rig.fingers['L']
+    arm = (np.linalg.norm(rig.head[IX['forearm.L']] - rig.head[IX['upperarm.L']]) + np.linalg.norm(rig.head[IX['hand.L']] - rig.head[IX['forearm.L']]) + 0.8 * np.linalg.norm(np.array(fr['palm']) - np.array(fr['W']))) * sc
+    ahead = 0.20 * sc
+    high = sh + ahead * fw + (np.sqrt((0.985 * arm) ** 2 - ahead ** 2) + 0.03) * zz
+    chin = sh + 0.31 * sc * fw - 0.02 * sc * zz
+    u, v = smooth01((f - f1) / 15)[:, None], smooth01((f - f1 - 12) / 16)[:, None]
+    own = high * (1 - u) + chin * u
+    new = np.where((f >= f1)[:, None], own * (1 - v) + ball * v, own)
+    w = smooth01((f - f1 + 32) / 22) * (1 - v[:, 0])
+    ball = np.where((f >= f1 - 1)[:, None], new, ball)
+    for s, sg in (('L', 1), ('R', -1)):
+        to = unit(-0.45 * fw + 0.82 * sg * lf - 0.30 * zz)                       # hands behind and beside the ball
+        pn = -to
+        fing = unit(0.95 * zz + 0.25 * fw - 0.10 * sg * lf)
+        fing = unit(fing - (fing * pn).sum(-1, keepdims=True) * pn)
+        r0 = REST[f'hand.{s}']
+        qh = align(np.broadcast_to(r0[0], (n, 3)), np.broadcast_to(r0[1], (n, 3)), fing, pn)
+        gap = 0.133 + 0.05 * smooth01((f1 - f) / 8)                              # a little open until the ball is there
+        qc = arm_ik(rig, qc, hips, sc, s, new + to * gap[:, None], qh, w, open_hand(rig, s, qh, 0.14), 0.55 * sg * lf + 0.35 * fw - 0.5 * zz, 0.7 * w)[0]
+    return qc, ball, w
+
+
+def wave(rig, qc, hips, sc, ball, a, b):
+    """a defender under a lob: one hand goes up at the ball while it passes him (frames a to b), too late or too short"""
+    n = len(qc)
+    P = fk(rig, qc, hips, sc)
+    m = (a + b) // 2
+    cy = yaw_of(qc[m:m + 1, IX['chest']])[0]
+    side = np.array([-np.sin(cy), np.cos(cy), 0])
+    s = 'L' if (ball[m] - P[m, IX['chest']]) @ side > 0 else 'R'
+    d = unit(ball - P[:, IX[f'upperarm.{s}']])
+    zz = np.array([0, 0, 1.0])
+    return reach(rig, qc, hips, sc, s, 0.85 * zz + 0.45 * d, 0.97, unit(d * [1, 1, 0.2]), bump(n, a, b, 14, 18), via=UP_SIDE)
+
+
 def clear_legs(rig, qc, hips, sc, feet, gap=0.115):
     """a swinging leg passes beside the standing leg, not through it: the foot in the air makes a small arc to its own side. After the foot lock"""
     qc = qc.copy()

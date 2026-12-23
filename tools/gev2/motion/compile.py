@@ -89,6 +89,17 @@ def lift_catch(play, base, q, ball, high=1.30):
     return out
 
 
+def under_lob(e, Q, base, n):
+    """{defender: frame in which the ball is over him} for a lob: the nearest one to its way in the first 60 % of the flight, closer than 1.1 m"""
+    f0, f1 = int(round(e['t0'] * FPS)), min(n - 1, int(round(e['t1'] * FPS)))
+    a, b = Q[e['from']].root[f0], Q[e['to']].root[f1]
+    k = np.arange(f0 + 4, f0 + int(0.6 * (f1 - f0)))
+    way = a + (b - a) * ((k - f0) / (f1 - f0))[:, None]
+    d = {i: np.linalg.norm(q.root[k] - way, axis=1) for i, q in Q.items() if q.team == 'X'}
+    i = min(d, key=lambda x: d[x].min())
+    return {i: int(k[d[i].argmin()])} if d[i].min() < 1.1 else {}
+
+
 def compile_play(play, base, lib, only=None, verbose=True):
     n = base.n
     M = Matcher(lib)
@@ -159,6 +170,10 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 knee = 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L'
                 con = BH.takeoff_foot(rig, qc, hips, con, q.sc, 'L' if knee == 'R' else 'R', f0)
                 qc = BH.drive_knee(rig, qc, hips, con, q.sc, knee, f0)
+        lobs = [int(round(e['t1'] * FPS)) for e in play['ball'] if e['type'] == 'pass' and e.get('lob') and e['to'] == pid]
+        for f1 in lobs:
+            hips, con = BH.tall(hips, con, q.sc, f1)
+            qc = straighten(qc, np.radians(80) - np.radians(76) * BH.bump(n, f1 - 4, f1 + 2, 16, 14), 0.8)
         # ---- reactions to a shot: vertical jumps (whole body), a tall trunk for the high hand of a close-out
         for r in q.react:
             if r['kind'] == 'jump':
@@ -327,6 +342,13 @@ def compile_play(play, base, lib, only=None, verbose=True):
         else:
             qc = despike(calm_elbows(rig, qc, hips, q.sc))
             WI = [np.zeros(n), np.zeros(n)]
+        for f1 in lobs:
+            qc, ball, wl = BH.lob_catch(rig, qc, hips, q.sc, ball, f1)
+            WI = [np.maximum(x, wl) for x in WI]
+        for e in play['ball']:                      # a defender whom a lob passes in its first half sends a hand up
+            if e['type'] == 'pass' and e.get('lob') and q.team == 'X' and pid in under_lob(e, Q, base, n):
+                a = under_lob(e, Q, base, n)[pid]
+                qc = BH.wave(rig, qc, hips, q.sc, base.ball.pos, a - 5, a + 7)
         for kind, t0, t1, style in q.events:
             f0 = int(round(t0 * FPS))
             to = Q.get(q.passes.get(round(t0, 3))) if kind == 'pass' else None

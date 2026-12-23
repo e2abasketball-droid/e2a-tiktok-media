@@ -110,6 +110,8 @@ def offence(spec, marks, spots, notes):
                 e['ballistic'] = True
             if style == 'overhead':
                 e['arc'] = a.get('arc', 3.0)
+            if a.get('lob'):
+                e['lob'] = True                                      # high arc, caught above the head (motion/behave.py lob_catch)
             v = abs(rb(t1 + 0.03) - rb(t1 - 0.03)) / 0.06
             if v > 1.5:
                 e['lead'] = True

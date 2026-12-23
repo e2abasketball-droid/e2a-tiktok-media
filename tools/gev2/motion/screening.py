@@ -164,12 +164,14 @@ def bar_arm(rig, qc, hips, sc, root, scr, c):
     for s, sg in (('L', 1), ('R', -1)):
         P = fk(rig, qc, hips, sc)
         sh = P[:, IX[f'upperarm.{s}']]
-        if s == near and not behind:
-            tgt = P2[:, IX['chest']] + fw2 * 0.16 * s2 + zz * 0.13 * s2 + fw * 0.10
+        if s == near and not behind:                              # his hand on the shoulder on the side he wants to get out on, elbow down
+            lf2 = np.stack([-fw2[:, 1], fw2[:, 0], np.zeros(n)], -1)
+            s2_ = 'L' if float((lf2 * fw)[c:c + HOLD].sum(-1).mean()) > 0 else 'R'
+            tgt = P2[:, IX[f'upperarm.{s2_}']] + fw2 * 0.10 * s2 - zz * 0.05 * s2 + fw * 0.05
             d = tgt - sh
             L = np.linalg.norm(d, axis=1)
             full = (np.linalg.norm(rig.head[IX[f'forearm.{s}']] - rig.head[IX[f'upperarm.{s}']]) + np.linalg.norm(rig.head[IX[f'hand.{s}']] - rig.head[IX[f'forearm.{s}']])) * sc
-            qc = reach(rig, qc, hips, sc, s, d, np.clip(gauss((L / full)[:, None], 3)[:, 0], 0.42, 0.85), to, 0.9 * w, curl=0.18, fingers=0.75 * zz + 0.35 * to + 0.2 * fw, elbow=(0.55, 0.75, 0.0))
+            qc = reach(rig, qc, hips, sc, s, d, np.clip(gauss((L / full)[:, None], 3)[:, 0], 0.50, 0.85), to, 0.9 * w, curl=0.18, fingers=0.60 * zz + 0.45 * fw + 0.25 * to, elbow=(0.30, 0.95, 0.0))
         elif s == near:
             qc = reach(rig, qc, hips, sc, s, 0.34 * fw - 0.80 * zz + 0.46 * sg * lf, 0.74, -fw - 0.2 * zz, 0.85 * w, curl=0.25, fingers=0.5 * fw - 0.6 * zz + 0.3 * sg * lf, elbow=(0.6, 0.45, 0.65))
         else:

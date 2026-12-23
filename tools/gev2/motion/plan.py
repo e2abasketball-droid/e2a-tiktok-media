@@ -153,7 +153,7 @@ def plan_paths(play, tr, n):
     # 0.64 m), stays on him for HOLD, then goes round him. The last centimetres come from the skins (behave.meet)
     for s, k, f0, f1, c in hits:
         out[k] = gauss(warp(out[k], -5.5 * bump(n, c + 6, c + 12, 14, 34)), 2)
-        push(k, s, 0.80 * bump(n, min(f0, c - 26), c - 20, 24, 16) + 0.60 * bump(n, c + HOLD + 12, f1, 20, 24))    # no thigh touches before and after it
+        push(k, s, 0.80 * bump(n, min(f0, c - 26), c - 20, 24, 16) + 0.80 * bump(n, c + HOLD + 24, max(f1, c + HOLD + 24), 24, 24))    # no thigh touches before and after it
         v = out[s] - out[k]
         L = np.linalg.norm(v, axis=1)
         w = bump(n, c + 1, c + HOLD, IN, OUT)
