@@ -273,9 +273,9 @@ class Piece:
         b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 27, 77, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him, a step to the side: from straight behind his back hides the ball; so low that the arc does not run through the subtitle
         m = [fit(run([s.handler, s.near_ball, s.helper, mark[0]], tf) + RIM, k * y, 61, 40, (0.07, 0.07, 0.10, 0.24)) for y in (-12, -48)]      # on the way round ball, help and the next defender stay in the picture
         ring = lambda i, t, r=0.85: [[*(s.at(i, t) + (x, y)), 0] for x in (-r, r) for y in (-r, r)]                          # nothing on the floor is cut by the edge
-        # high in the picture: the gold edge of the floor passes over the words, not through them
-        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + ring(s.open_man, tf) + R, k * -84, 62, 36, (0.05, 0.05, 0.08, 0.27), rest=0.9)
-        d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + ring(s.open_man, p1['t1']) + ring(s.shooter, p2['t1']) + RIM, k * -78, 62, 38, (0.05, 0.05, 0.10, 0.27))
+        # both high in the picture: the gold lines round the floor (9.47 and 9.97 m from the middle) pass over the words, not through them
+        c = fit(run([s.helper, s.handler, s.open_man, s.shooter, *mark], tf) + ring(s.open_man, tf) + R, k * -84, 62, 36, (0.05, 0.05, 0.08, 0.27), rest=1)
+        d = fit(run([s.open_man, s.shooter, *mark], p1['t0'], p1['t1'], p2['t0']) + ring(s.open_man, p1['t1']) + ring(s.shooter, p2['t1']) + RIM, k * -78, 62, 38, (0.05, 0.05, 0.10, 0.27), rest=0.6)
         # release, the whole arc and the rim in one picture: from low behind him, his defender between him and the rim
         arc = [list(s.ball(t)) for t in np.linspace(s.shot['t0'], s.make, 12)]
         e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + arc + R, k * -74, 77, 40, (0.05, 0.08, 0.065, 0.25), rest=0.6)

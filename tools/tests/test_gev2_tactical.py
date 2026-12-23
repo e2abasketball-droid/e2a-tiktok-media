@@ -171,11 +171,11 @@ class Tactical(unittest.TestCase):
                         self.assertLess(max(T.bounds(self.rig(take, c), s.body(i, t))[3] for i in q['ids']), 0.775, f'{p}: feet in the subtitle at {c:.2f} s')
 
     def test_no_line_of_the_floor_runs_through_the_words(self):
-        """apron edge (9.47 and 9.62 m), sidelines, arc and free-throw circle against the box of every subtitle, seen with the real camera"""
+        """the two gold lines round the floor (9.47 and 9.92-10.02 m), sidelines, arc and free-throw circle against the box of every subtitle, seen with the real camera"""
         import numpy as np
         way = lambda p, q: np.array([[p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, 0] for u in np.linspace(0, 1, 240)])
         turn = lambda r, y, a: np.array([[r * math.cos(x), y + r * math.sin(x), 0] for x in np.linspace(a, math.pi - a, 240)])
-        lines = [way((x, -2), (x, 28)) for x in (-9.62, -9.47, -7.5, 7.5, 9.47, 9.62)] + [turn(6.75, 1.575, 0.212), turn(1.8, 5.8, 0)]
+        lines = [way((x, -2), (x, 28)) for x in (-10.02, -9.92, -9.47, -7.5, 7.5, 9.47, 9.92, 10.02)] + [turn(6.75, 1.575, 0.212), turn(1.8, 5.8, 0)]
         films = [self.E[MAIN]] if MAIN in self.E else []
         films += [T.Chain(T.Story(ZONE, ANIM, True)).edit()] if ZONE in PLAYS else []
         for e in films:
