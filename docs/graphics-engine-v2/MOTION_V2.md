@@ -324,7 +324,8 @@ the screener came out straight along the back of the defender, which reads as an
 | gev2-lineup-wedge | 4.99 / 0.0 % | 3.36 / 0.0 % | 41 / 0 | 4.0° | 6 °/s |
 | gev2-lineup-five | 0.0 / 0.0 % | 0.0 / 0.0 % | 0 / 0 | 0.0° | 0 °/s |
 
-Measured on the bodies of wave 4 (contacts of the screens included) with all vertices of hands and forearms.
+Measured on the bodies of wave 4 (contacts of the screens included) with all vertices of hands and forearms. The fists of a screener that press his own cloth count as inside.
+A second run on a finished file changes nothing (0 arm moves).
 
 Slides, foot drift, pelvis, joint limits, frozen frames, ball errors, contests and bodies through each other are the same before and after (`slide.py`, `validate.py`, `behaviour.py`).
 What is left is the fists of the screeners while they touch the other man (`gev2-spain` O5 2.1 to 2.9 s, O2 2.9 to 3.3 s; `gev2-hammer` O4 3.8 to 4.2 s): there is no room to bring them out.
