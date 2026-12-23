@@ -381,8 +381,8 @@ export class Athlete {
               diffuseColor.rgb *= 1.0 - 0.34 * k * smoothstep(0.30, 0.42, abs(fract(zz) - 0.5)); }`);
           else if (n === 'E2A_hair') {
             r = simple(`hairA4${finish}`, {color: ch ? hairOf(ch) : hair, roughness: F.hair.rough, side: THREE.DoubleSide, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#8A7A6A')}, {src}, `
-            { float n = e2aN3(vBind * 95.0), k = 1.0 - smoothstep(0.3, 1.0, fwidth(vBind.y) * 330.0);     // strands: darker and lighter locks, so a curl is not a smooth bead
-              diffuseColor.rgb *= 0.70 + 0.44 * n + 0.75 * k * (e2aN3(vBind * vec3(420.0, 230.0, 420.0)) - 0.5); }`);
+            { vec3 w = fwidth(vBind); float fw = max(w.x, max(w.y, w.z)), k1 = 1.0 - smoothstep(0.3, 0.8, fw * 95.0), k2 = 1.0 - smoothstep(0.3, 0.8, fw * 420.0);
+              diffuseColor.rgb *= 0.92 + 0.44 * k1 * (e2aN3(vBind * 95.0) - 0.5) + 0.75 * k2 * (e2aN3(vBind * vec3(420.0, 230.0, 420.0)) - 0.5); }     // locks and strands, so a curl is not a smooth bead; both fade out before they can flicker`);
             (r as THREE.MeshPhysicalMaterial).normalScale.multiplyScalar(F.hair.normal);
           }
           else if (n === 'E2A_frame') r = simple('frameA4', {color: '#15171C', roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.2}, {src});
