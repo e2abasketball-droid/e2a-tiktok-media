@@ -35,6 +35,8 @@ from mx import align, gauss, qz, smooth01, unit, wrap, yaw_of  # noqa: E402
 from retarget import REST  # noqa: E402
 
 FPS, G = 60, 9.81
+GUIDE_OUT = 0.15         # how far the elbow of the guide hand goes out to its side (pole of the arm; V2.1: 0.42, the forearm came in across the palm)
+GUIDE_EASE = 0.7         # share by which the fingers of the guide hand turn (in the plane of its palm) towards its forearm (V2.1: 0, fingers fixed up and ahead)
 UP = np.array([0.0, 0.0, 1.0])
 ARMS = ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')
 # set: ball centre from the shooting shoulder (towards the ring, up; metres at scale 1), push: frames of the extension, stop: frames the ball rests at the
@@ -196,9 +198,19 @@ def shape(A, play, e, style=None):
     qg = mixc(qc[:, IX[f'hand.{off}']], qg1, inb)
     ong = np.where(f < a, 0, np.where(f < fr + 10, 1.0, smooth01((fr + 40 - f) / 30)))
     # ---- arms: elbows in front of the shoulders, the one of the shooting hand under the ball, the other one a little out
-    for s, tgt, q, o, pole, c in ((side, hand, qh, on, 0.90 * d + float(np.clip(0.10 + 2.2 * (xl + 0.06), -0.40, 0.10)) * lat - 0.42 * UP, curl), (off, guide, qg, ong, 0.80 * d - 0.42 * lat - 0.42 * UP, keys(k, [-40, -5, 4, 30], [0.28, 0.24, 0.12, 0.25]))):
-        fing = {b: np.where((o > 0)[:, None], x, qc[:, IX[f'{b}.{s}']]) for b, x in fingers(rig, s, q, c).items()}
-        qc = arm_ik(rig, qc, hips, sc, s, tgt, q, o, fing, np.broadcast_to(pole, (n, 3)), o * np.where(f < fr, inb, 1.0))[0]
+    q_in = qc
+    for s, tgt, q, o, pole, c in ((side, hand, qh, on, 0.90 * d + float(np.clip(0.10 + 2.2 * (xl + 0.06), -0.40, 0.10)) * lat - 0.42 * UP, curl), (off, guide, qg, ong, 0.80 * d - GUIDE_OUT * lat - 0.42 * UP, keys(k, [-40, -5, 4, 30], [0.28, 0.24, 0.12, 0.25]))):
+        for turn in range(1 + (3 if s == off and GUIDE_EASE > 0 else 0)):
+            if turn:                                   # guide wrist straight: the palm stays on the side of the ball, the fingers follow the forearm of the last pass
+                Pg = fk(rig, qc, hips, sc)
+                fa = unit(Pg[:, IX[f'hand.{off}']] - Pg[:, IX[f'forearm.{off}']])
+                fa = unit(fa - (fa @ g1)[:, None] * g1)
+                tip = unit(np.broadcast_to(0.93 * UP + 0.22 * d, (n, 3)) * (1 - GUIDE_EASE) + fa * GUIDE_EASE)
+                q = mixc(q_in[:, IX[f'hand.{off}']], align(np.broadcast_to(r0[1], (n, 3)), np.broadcast_to(r0[0], (n, 3)), np.broadcast_to(-g1, (n, 3)), tip), inb)
+                qc = qc_side
+            qc_side = qc
+            fing = {b: np.where((o > 0)[:, None], x, qc[:, IX[f'{b}.{s}']]) for b, x in fingers(rig, s, q, c).items()}
+            qc = arm_ik(rig, qc, hips, sc, s, tgt, q, o, fing, np.broadcast_to(pole, (n, 3)), o * np.where(f < fr, inb, 1.0))[0]
     b1 = min(n, fr + max(S['hold'] + 23, 41))                                                  # legs, hips and every other frame stay as they were, to the bit
     up = [IX[b] for b in ('spine', 'chest', 'neck', 'head')] + [IX[f'{b}.{s}'] for b in ARMS for s in 'LR']
     q = np.array(p.q)

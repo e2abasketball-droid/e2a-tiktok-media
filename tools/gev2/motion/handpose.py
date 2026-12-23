@@ -215,21 +215,125 @@ def palms_back(A):
     return worst
 
 
+GO_WITH = 0.6          # share of the speed of the arriving ball that the palms have at the meeting (they give; V2.1: none)
+GIVE = 10              # frames before a catch in which the palms take the speed the ball will have in them (V2.1: 0, the hand met the ball with 4 to 6 m/s between them)
+
+
+def catch_give(A, frames=GIVE):
+    """a ball that is caught does not appear in the hands: over the last `frames` frames before the catch each palm that will touch it goes on a curve that
+    ends where it meets the ball, moving with GO_WITH of the ball's speed (the hands give with it); a hand that the ball would reach
+    earlier on that curve keeps its way.
+    The palm never enters the ball on the way.
+    Returns {'pid@frame': largest move in cm}"""
+    from gev2.ball.common import HOLD, arm_ik, hands, hermite, refresh_arm_morphs
+    n, X, f, out = A.n, A.ball.pos, A.fps, {}
+    if frames <= 1:
+        return out
+    st, owner = expand(A.ball.state_rle, n), expand(A.ball.holder_rle, n)
+    touch = expand(((A.extra or {}).get('ball') or {}).get('touch') or [[0, '']], n)
+    for c in range(frames + 2, n - 2):
+        if st[c] != 'reception' or st[c - 1] == 'reception' or owner[c] is None:
+            continue
+        pid, moved = owner[c], False
+        for s in 'LR':
+            if s not in (touch[c] or ''):
+                continue
+            h = hands(A, pid)[s]
+            for go, fr in ((GO_WITH, frames), (0.8, frames), (1.0, frames), (1.0, int(1.6 * frames))):     # a palm that faces the coming ball goes back with it faster and longer
+                k0 = c - fr
+                q = np.arange(k0, c + 1)
+                v0, v1 = h.palm[k0] - h.palm[k0 - 1], (X[c] - X[c - 1]) * go
+                path = hermite(h.palm[k0], v0, h.palm[c], v1, float(fr), (q - k0).astype(float))      # the palm arrives going with the ball
+                L = np.linalg.norm(path - X[q], axis=1)
+                if not (L[:-1] < HOLD - 0.002).any():
+                    break
+            else:                                                     # the ball would reach this palm before the catch whatever it does: the hand stays as it was
+                out[f'{pid}.{s}@{c}'] = 'kept'
+                continue
+            d = path - X[q]
+            L = np.linalg.norm(d, axis=1)
+            path = np.where((L < HOLD)[:, None], X[q] + d / np.maximum(L, 1e-9)[:, None] * HOLD, path)       # never into the ball
+            tgt = np.full((n, 3), np.nan)
+            tgt[q] = path
+            w = np.zeros(n)
+            w[q] = 1.0
+            arm_ik(A, pid, s, tgt, h.n, w, cw=np.zeros(n))
+            out[f'{pid}.{s}@{c}'] = round(100 * float(np.linalg.norm(path - h.palm[q], axis=1).max()), 1)
+            moved = True
+        if moved:
+            refresh_arm_morphs(A, pid)
+    return out
+
+
+ROLL_MAX = 10.0        # rad/s, the fastest turn the hands give a held ball (570 deg/s)
+ROLL = 0.0             # share of the slide of the palms on a held ball that the ball takes up by turning with the hands; option (--roll 1): the slide goes down, but the ball
+                       # visibly turns in the hands during a gather (up to ROLL_MAX); default off as in V2.1
+
+
+def roll_with_hands(A, share=ROLL):
+    """a held ball turns with the hands that hold it: in every frame of a hold (states controlled, reception) the ball gets the turn that takes up, in the least-squares
+    sense, the tangential slide of the touching palms over its surface (ball speed + turn x contact = palm speed). The world spin of every other frame is kept;
+    after a hold the orientation goes on from where the hands left it. Returns {'held_frames': n, 'slide_p95_before', 'slide_p95_after'} in m/s"""
+    from gev2.ball.common import R, from_rotvec, hands, norm, qconj, qmul, rotvec
+    n, X, f = A.n, A.ball.pos, A.fps
+    if share <= 0:
+        return {}
+    st, owner = expand(A.ball.state_rle, n), expand(A.ball.holder_rle, n)
+    touch = expand(((A.extra or {}).get('ball') or {}).get('touch') or [[0, '']], n)
+    q_old = np.array(A.ball.spin, float)
+    om_old = np.zeros((n, 3))
+    om_old[1:] = rotvec(qmul(q_old[1:], qconj(q_old[:-1])))
+    H = {}
+    q_new = q_old.copy()
+    before, after, held = [], [], 0
+    for k in range(1, n):
+        o = owner[k]
+        on = [h for h in 'LR' if o is not None and st[k] in ('controlled', 'reception') and owner[k - 1] == o and h in (touch[k] or '') and h in (touch[k - 1] or '')]
+        if not on:
+            q_new[k] = qmul(from_rotvec(om_old[k][None])[0], q_new[k - 1])      # same world turn as before
+            continue
+        if o not in H:
+            H[o] = hands(A, o)
+        M, b, rows = 1e-4 * np.eye(3), np.zeros(3), []
+        for h in on:
+            P = H[o][h].palm
+            c = norm(P[k] - X[k]) * R
+            w = (P[k] - P[k - 1]) - (X[k] - X[k - 1])                   # what the surface under the palm must do in this frame (per frame)
+            C = np.array([[0, -c[2], c[1]], [c[2], 0, -c[0]], [-c[1], c[0], 0]])       # C v = c x v; turn x c = -C turn
+            M += C.T @ C
+            b += -C.T @ w
+            rows.append((c, w))
+        tw = np.linalg.solve(M, b) * share
+        tw = tw * min(1.0, ROLL_MAX / f / max(float(np.linalg.norm(tw)), 1e-12))     # a ball does not whirl in the hands: what is left slides
+        for c, w in rows:
+            before.append(np.linalg.norm(w - np.cross(om_old[k], c)) * f)
+            after.append(np.linalg.norm(w - np.cross(tw, c)) * f)
+        q_new[k] = qmul(from_rotvec(tw[None])[0], q_new[k - 1])
+        held += 1
+    if not held:
+        return {}
+    A.ball.spin = q_new / np.linalg.norm(q_new, axis=1, keepdims=True)
+    return {'held_frames': held, 'slide_p95_before': round(float(np.percentile(before, 95)), 2), 'slide_p95_after': round(float(np.percentile(after, 95)), 2)}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--play', required=True)
     ap.add_argument('--anim', required=True)
     ap.add_argument('--out')
+    ap.add_argument('--roll', type=float, default=ROLL, help='share of the slide of the palms that a held ball takes up by turning with the hands (default %(default)s)')
     a = ap.parse_args()
     A = Anim.load(a.anim)
     with open(a.play) as f:
         play = json.load(f)
     high = keep_high(A, play)
     back = palms_back(A)
+    give = catch_give(A)
+    roll = roll_with_hands(A, a.roll)
     for pid, w in hand_weights(A, play).items():
         A.players[pid].hands = w
     A.save(a.out or a.anim)
-    print('hands', A.play, '%d players' % len(A.players), 'palms back on the ball %.1f cm' % (100 * back), *(['ball kept high', high] if high else []), '->', a.out or a.anim)
+    print('hands', A.play, '%d players' % len(A.players), 'palms back on the ball %.1f cm' % (100 * back), 'catch give %s' % give, 'roll %s' % roll, *(['ball kept high', high] if high else []), '->', a.out or a.anim)
 
 
 if __name__ == '__main__':
