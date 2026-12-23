@@ -95,7 +95,7 @@ if (M.total !== total) throw new Error(`the composition has ${M.total} frames, t
 if (missing.length) throw new Error(`frames missing: ${missing.slice(0, 10).join(', ')}`);
 // the repeated frame of every join must be the same picture
 const joins = fs.readdirSync(dir).filter((f) => f.startsWith('joinf') && f.endsWith(ext)).map((f) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-i', path.join(dir, f), '-i', path.join(dir, f.slice(4)), '-lavfi', 'psnr', '-f', 'null', '-'], {encoding: 'utf8'}); const p = /average:(\S+)/.exec(r.stderr)?.[1] ?? '?'; return {frame: Number(f.slice(5, 10)), psnr: p === 'inf' ? 'identical' : Number(p)}; });
-const bad = joins.filter((j) => j.psnr !== 'identical' && !(j.psnr > 50)); // below 50 dB the two parts are not the same edit (measured: 70 dB and more when they are, 31 dB after a change of 0.016 s in a time map)
+const bad = joins.filter((j) => j.psnr !== 'identical' && !(j.psnr > 50)); // below 50 dB the two parts are not the same edit (measured: 70 dB and more when they are, 31 dB where the motion file had been baked again between two runs)
 const sound = tracks.length ? path.join(dir, 'audio.wav') : null;
 let loud = null;
 if (sound) {
