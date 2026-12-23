@@ -73,8 +73,8 @@ export const jerseyTexture = (kit: Kit, num: string, frontU: number) => {
     g.restore();
   };
   const back = (frontU + 0.5) % 1;
-  digits(frontU, 0.2, 0.55);
-  digits(back, 0.265, 0.5);
+  digits(frontU, 0.215, 0.555);
+  digits(back, 0.29, 0.5);
   if (kit.word) {
     g.save();
     g.translate(frontU * W, 0.325 * H);

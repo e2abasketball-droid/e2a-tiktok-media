@@ -6,7 +6,7 @@ import {camera3At} from '../t3d/camera3d.ts';
 import type {Cam3, CamKey3} from '../t3d/camera3d.ts';
 import type {Anim, RigDesc} from './anim';
 import {ballAt, flightAt, hipsAt, P3, poseOf} from './anim';
-import {Athlete} from './Athlete';
+import {Athlete, BODY} from './Athlete';
 import type {AthleteLook, AthleteModel} from './Athlete';
 import {Arena, ARENAS} from './Arena';
 import type {ArenaCfg} from './Arena';
@@ -15,6 +15,7 @@ import {makeCtx, paintFloor} from './floorLayer';
 import type {FloorItem} from './floorLayer';
 import {kitOf} from './kits';
 import {buildEnv, buildLights, lightOf} from './lights';
+import type {LightPreset} from './lights';
 import {GRADES, Pipeline, TIERS} from './post';
 import type {Grade} from './post';
 import {NOISE, patch, rep, SHADOW, smooth} from './shader';
@@ -22,7 +23,8 @@ import type {Style, StyleName} from './styles';
 import {styleOf} from './styles';
 
 export type V3 = [number, number, number];
-export type FocusKey = {at: number; on: 'target' | 'ball' | string | V3; aperture: number};
+/** aperture in metres (0 = everything sharp); range = metres around the focus that stay sharp (tactics first) */
+export type FocusKey = {at: number; on: 'target' | 'ball' | string | V3; aperture: number; range?: number};
 export type Gev2Spec = {
   id?: string; fps?: number; duration?: number; width?: number; height?: number;
   /** baked animation (public path or URL) and its play (object, or public path / URL of the JSON) */
@@ -108,7 +110,7 @@ export class World {
   pipe: Pipeline;
   private play?: Play;
   private anim: Anim;
-  private light;
+  private light: LightPreset;
   constructor(private gl: THREE.WebGLRenderer, readonly spec: Gev2Spec, a: Loaded, private W: number, private H: number) {
     const tier = TIERS[spec.tier ?? 'PRODUCTION'];
     SHADOW.blocker = tier.blocker;
@@ -152,7 +154,14 @@ export class World {
   /** everything that moves, at a clip second */
   pose(clip: number) {
     const t = Math.max(0, Math.min(this.anim.duration, timeAt(this.spec.time, clip)));
-    for (const [id, at] of Object.entries(this.athletes)) at.pose(poseOf(this.anim, id, t), this.anim.players[id].sc);
+    const U = this.court.u;
+    Object.entries(this.athletes).forEach(([id, at], i) => {
+      at.pose(poseOf(this.anim, id, t), this.anim.players[id].sc);
+      if (i > 9) return;
+      const c = at.contacts();
+      c.feet.forEach((f, j) => { U.uFoot.value[i * 2 + j].set(f[0], f[1], f[2], f[3]); U.uFootK.value[i * 2 + j] = f[4]; });
+      U.uBody.value[i].set(c.body[0], c.body[1], 0.34 * Math.max(0.15, 1 - Math.max(0, c.body[2] - 0.8) / 1.2), 0.42);
+    });
     const b = ballAt(this.anim, t);
     this.ball.position.set(...P3(b));
     this.spin(t, b);
@@ -179,6 +188,7 @@ export class World {
     const {spec} = this;
     const T0 = performance.now();
     if (spec.profile) this.pipe.prof = {};
+    BODY.uFill.value = this.light.body ?? 1;
     const {t, k} = this.pose(clip);
     const tP = performance.now();
     // floor projection layer
@@ -197,8 +207,9 @@ export class World {
     if (spec.profile) console.log(`gev2 frame ${frame}: ${(performance.now() - T0).toFixed(0)} ms | ${Object.entries({pose: tP - T0, floor: tF - tP, ...this.pipe.prof!}).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' | ')} | calls ${this.gl.info.render.calls} tris ${this.gl.info.render.triangles}`);
   }
   private focusAt(clip: number, t: number, k: Cam3) {
-    const F = this.spec.focus;
-    if (F === false || !F || !F.length) return undefined;
+    const d = this.style.dof;
+    const F = this.spec.focus ?? (d ? [{at: 0, on: 'target', aperture: d.aperture, range: d.range}] as FocusKey[] : false);
+    if (F === false || !F.length) return undefined;
     const dist = (on: FocusKey['on']) => {
       const p: V3 = on === 'target' ? (k.target as V3) : on === 'ball' ? ballAt(this.anim, t) : typeof on === 'string' ? ((h) => [h[0], h[1], h[2] + 0.35] as V3)(hipsAt(this.anim, on, t)) : on;
       const f = new THREE.Vector3(0, 0, -1).transformDirection(this.camera.matrixWorld);
@@ -207,7 +218,7 @@ export class World {
     let i = 0;
     while (i < F.length - 1 && F[i + 1].at <= clip) i++;
     const a = F[i], b = F[Math.min(F.length - 1, i + 1)], u = b === a ? 0 : smooth(a.at, b.at, clip);
-    return {dist: dist(a.on) * (1 - u) + dist(b.on) * u, aperture: a.aperture * (1 - u) + b.aperture * u};
+    return {dist: dist(a.on) * (1 - u) + dist(b.on) * u, aperture: a.aperture * (1 - u) + b.aperture * u, range: (a.range ?? 0) * (1 - u) + (b.range ?? 0) * u};
   }
   dispose() {
     this.pipe.dispose();

@@ -25,10 +25,10 @@ export type Grade = {exposure: number; tone: 'filmic' | 'neutral' | 'agx'; contr
 /** seven looks as data */
 export const GRADES = {
   signature: {exposure: 1.0, tone: 'filmic', contrast: 1.06, sat: 1.06, lift: [0, 0.002, 0.008], gamma: [1, 1, 1.01], gain: [1.02, 1.0, 0.98], shadowTint: '#16294F', highTint: '#FFE3AE', split: 0.16, vignette: 0.34, grain: 0.022, bloom: 0.55, bloomThr: 1.05},
-  cinematic: {exposure: 0.98, tone: 'filmic', contrast: 1.14, sat: 0.98, lift: [-0.004, 0.002, 0.012], gamma: [0.99, 1, 1.03], gain: [1.05, 1.0, 0.94], shadowTint: '#0E2F4A', highTint: '#FFD08A', split: 0.3, vignette: 0.52, grain: 0.034, bloom: 0.85, bloomThr: 0.9},
+  cinematic: {exposure: 1.04, tone: 'filmic', contrast: 1.09, sat: 1.0, lift: [0.0, 0.004, 0.014], gamma: [1.0, 1.0, 1.03], gain: [1.05, 1.0, 0.94], shadowTint: '#0E2F4A', highTint: '#FFD08A', split: 0.3, vignette: 0.52, grain: 0.034, bloom: 0.85, bloomThr: 0.9},
   studio: {exposure: 1.04, tone: 'neutral', contrast: 1.0, sat: 1.04, lift: [0, 0, 0.002], gamma: [1.02, 1.02, 1.03], gain: [1, 1, 1], shadowTint: '#24304A', highTint: '#FFF1D8', split: 0.08, vignette: 0.18, grain: 0.012, bloom: 0.35, bloomThr: 1.2},
-  darkElite: {exposure: 1.0, tone: 'filmic', contrast: 1.18, sat: 0.94, lift: [-0.006, -0.003, 0.006], gamma: [0.97, 0.98, 1.02], gain: [1.02, 1.0, 1.0], shadowTint: '#0A1C45', highTint: '#E9EEFF', split: 0.24, vignette: 0.6, grain: 0.03, bloom: 0.8, bloomThr: 0.95},
-  whiteLab: {exposure: 0.92, tone: 'neutral', contrast: 1.06, sat: 1.02, lift: [0, 0, 0.002], gamma: [0.98, 0.98, 0.99], gain: [1, 1, 1.01], shadowTint: '#5B6C8C', highTint: '#FFFFFF', split: 0.08, vignette: 0.1, grain: 0.008, bloom: 0.22, bloomThr: 1.5},
+  darkElite: {exposure: 1.05, tone: 'filmic', contrast: 1.08, sat: 0.98, lift: [0.002, 0.004, 0.012], gamma: [1.0, 1.0, 1.03], gain: [1.02, 1.0, 1.0], shadowTint: '#0A1C45', highTint: '#E9EEFF', split: 0.24, vignette: 0.6, grain: 0.03, bloom: 0.8, bloomThr: 0.95},
+  whiteLab: {exposure: 0.86, tone: 'neutral', contrast: 1.06, sat: 1.02, lift: [0, 0, 0.002], gamma: [0.98, 0.98, 0.99], gain: [1, 1, 1.01], shadowTint: '#5B6C8C', highTint: '#FFFFFF', split: 0.08, vignette: 0.1, grain: 0.008, bloom: 0.2, bloomThr: 2.2},
   broadcast: {exposure: 1.04, tone: 'filmic', contrast: 1.03, sat: 1.14, lift: [0.002, 0.002, 0.004], gamma: [1.02, 1.02, 1.02], gain: [1.0, 1.0, 1.0], shadowTint: '#1F2C44', highTint: '#FFF6E6', split: 0.06, vignette: 0.16, grain: 0.012, bloom: 0.4, bloomThr: 1.15},
   heritage: {exposure: 1.02, tone: 'filmic', contrast: 1.02, sat: 0.9, lift: [0.010, 0.007, 0.004], gamma: [1.02, 1, 0.97], gain: [1.05, 1.0, 0.91], shadowTint: '#3A2B22', highTint: '#FFD9A0', split: 0.28, vignette: 0.42, grain: 0.045, bloom: 0.6, bloomThr: 1.0},
 } satisfies Record<string, Grade>;
@@ -38,7 +38,7 @@ const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position
 const mat = (fs: string, uniforms: Record<string, {value: unknown}>, extra: Partial<THREE.ShaderMaterialParameters> = {}) => new THREE.ShaderMaterial({vertexShader: VS, fragmentShader: `varying vec2 vUv;\n${fs}`, uniforms, depthTest: false, depthWrite: false, toneMapped: false, ...extra});
 const HF = {type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false} as const;
 
-export type Focus = {dist: number; aperture: number};
+export type Focus = {dist: number; aperture: number; range?: number};
 export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; court: {u: Record<string, {value: any}>}; grade: Grade; focus?: Focus; seed: number; reflect: boolean;
   /** called for each sub-frame with the time offset in -0.5..0.5 of the shutter; CINEMATIC_GL only */
   sub?: (offset: number) => void};
@@ -101,9 +101,9 @@ export class Pipeline {
       void main(){ vec3 c = texture2D(t, vUv).rgb * 4.0; c += (texture2D(t, vUv + vec2(px.x, 0.0)).rgb + texture2D(t, vUv - vec2(px.x, 0.0)).rgb + texture2D(t, vUv + vec2(0.0, px.y)).rgb + texture2D(t, vUv - vec2(0.0, px.y)).rgb) * 2.0;
         c += texture2D(t, vUv + px).rgb + texture2D(t, vUv - px).rgb + texture2D(t, vUv + vec2(px.x, -px.y)).rgb + texture2D(t, vUv + vec2(-px.x, px.y)).rgb; gl_FragColor = vec4(texture2D(s, vUv).rgb + c / 16.0 * k, 1.0); }`,
     {t: {value: null}, s: {value: null}, px: {value: new THREE.Vector2()}, k: {value: 1}});
-    this.mDof = mat(`uniform sampler2D t, d; uniform float near, far, focus, ap, aspect, maxR; uniform vec2 res;
+    this.mDof = mat(`uniform sampler2D t, d; uniform float near, far, focus, ap, aspect, maxR, range; uniform vec2 res;
       float lin(float z){ float n = z * 2.0 - 1.0; return 2.0 * near * far / (far + near - n * (far - near)); }
-      float coc(float z){ return clamp(ap * (z - focus) / z, -maxR, maxR); }
+      float coc(float z){ float q = z - focus; q = sign(q) * max(0.0, abs(q) - range); return clamp(ap * q / z, -maxR, maxR); }
       void main(){ float z0 = lin(texture2D(d, vUv).x); float c0 = coc(z0); float r0 = abs(c0);
         vec3 c = texture2D(t, vUv).rgb; float w = 1.0; float phi = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
         float R = maxR;
@@ -111,7 +111,7 @@ export class Pipeline {
         for (int i = 0; i < 28; i++) { float f = sqrt((float(i) + 0.5) / 28.0); float th = float(i) * 2.39996323 + phi; vec2 o = vec2(cos(th), sin(th)) * f * R; vec2 u = vUv + vec2(o.x, o.y * aspect);
           float z = lin(texture2D(d, u).x); float cz = abs(coc(z)); if (z > z0) cz = min(cz, r0 * 2.0); float k = smoothstep(f * R - 0.0012, f * R + 0.0012, cz);
           vec3 s = texture2D(t, u).rgb; k *= 1.0 + 0.35 * min(4.0, max(0.0, max(s.r, max(s.g, s.b)) - 1.0)); c += s * k; w += k; }
-        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, focus: {value: 10}, ap: {value: 0}, aspect: {value: w / h}, maxR: {value: 0.012}, res: {value: new THREE.Vector2(W, H)}});
+        gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, focus: {value: 10}, ap: {value: 0}, aspect: {value: w / h}, maxR: {value: 0.011}, range: {value: 0}, res: {value: new THREE.Vector2(W, H)}});
     this.mAcc = mat('uniform sampler2D t; uniform float k; void main(){ gl_FragColor = vec4(min(texture2D(t, vUv).rgb, vec3(30.0)) * k, 1.0); }', {t: {value: null}, k: {value: 1}}, {blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true});
     this.mOut = mat(`uniform sampler2D t, bl, d; uniform vec2 px; uniform float ex, contrast, sat, split, vig, grain, bk, seed, aspect, near, far, sharp, hazeK; uniform vec3 lift, gam, gain, sT, hT, hazeC; uniform int tone;
       float h1(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -260,6 +260,7 @@ export class Pipeline {
       d.near.value = o.camera.near;
       d.far.value = o.camera.far;
       d.focus.value = o.focus.dist;
+      d.range.value = o.focus.range ?? 0;
       // circle of confusion in screen widths: A * f' / z * |z - zf| / z, f' = 1 / (2 tan(hfov / 2))
       d.ap.value = (2 * o.focus.aperture) / (o.focus.dist * 2 * Math.tan((o.camera.fov * Math.PI) / 360) * o.camera.aspect) / 2;
       this.pass(this.mDof, this.b);

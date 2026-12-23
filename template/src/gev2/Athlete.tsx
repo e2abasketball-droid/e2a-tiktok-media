@@ -66,6 +66,7 @@ const BIAS_VERT = (bias: number, strap: number) => /* glsl */ `
   { vec4 mvB = mvPosition; mvB.z += ${bias.toFixed(4)}${strap ? ` + ${strap.toFixed(4)} * e2aStrap` : ''};
     vec4 pB = projectionMatrix * mvB; gl_Position.z = pB.z / pB.w * gl_Position.w; }`;
 
+const fill = (f: string) => rep(f, '#include <aomap_fragment>', '#include <aomap_fragment>\n reflectedLight.indirectDiffuse *= uFill;');
 type VertOpts = {cloth?: ClothU; panel?: number; bias?: number; strap?: number};
 /** bind-space position for procedural detail that is glued to the body + cloth motion + depth bias */
 const vert = (sh: Shader, o: VertOpts) => {
@@ -80,6 +81,8 @@ const vert = (sh: Shader, o: VertOpts) => {
   if (o.bias) v = rep(v, '#include <project_vertex>', `#include <project_vertex>${BIAS_VERT(o.bias, o.strap ?? 0)}`);
   sh.vertexShader = v;
 };
+/** character light: ambient multiplier for bodies only (light preset `body`), so players read on dark floors without lifting the floor */
+export const BODY = {uFill: {value: 1}};
 const RIM = /* glsl */ `
   { float e2aF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.2);
     outgoingLight += uRimK * e2aF * (reflectedLight.indirectDiffuse * 2.2 + reflectedLight.directDiffuse * 0.6); }
@@ -91,7 +94,8 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
   m.envMapIntensity = 1;
   return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}`, (sh) => {
     vert(sh, o);
-    let f = 'varying vec3 vBind;\nuniform float uRimK;\n' + NOISE + sh.fragmentShader;
+    sh.uniforms.uFill = BODY.uFill;
+    let f = 'varying vec3 vBind;\nuniform float uRimK; uniform float uFill;\n' + NOISE + fill(sh.fragmentShader);
     sh.uniforms.uRimK = {value: 0.55};
     f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       { float n1 = e2aN3(vBind * 9.0); float n2 = e2aN3(vBind * 42.0);
@@ -132,9 +136,10 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
     sh.uniforms.uRelief = {value: o.relief ?? null};
     sh.uniforms.uFolds = {value: o.folds ?? 1};
     sh.uniforms.uRimK = {value: 0.7};
-    let f = 'varying vec3 vBind;\nuniform sampler2D uRelief; uniform float uFolds; uniform float uRimK;\n' + NOISE + `
+    sh.uniforms.uFill = BODY.uFill;
+    let f = 'varying vec3 vBind;\nuniform sampler2D uRelief; uniform float uFolds; uniform float uRimK; uniform float uFill;\n' + NOISE + `
       float e2aHex(vec2 p) { p.x *= 1.1547; p.y += mod(floor(p.x), 2.0) * 0.5; p = abs(fract(p) - 0.5); return abs(max(p.x * 1.5 + p.y, p.y * 2.0) - 1.0); }
-    ` + sh.fragmentShader;
+    ` + fill(sh.fragmentShader);
     if (uvOn && o.relief) {
       f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       vec4 e2aR = texture2D(uRelief, vMapUv);
@@ -159,7 +164,9 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
 };
 const simple = (key: string, p: THREE.MeshPhysicalMaterialParameters, o: VertOpts = {}, frag?: string) => patch(new THREE.MeshPhysicalMaterial(p), `${key}|${o.bias ?? 0}|${o.strap ?? 0}|${o.cloth ? 1 : 0}|${o.panel ?? 0}`, (sh) => {
   vert(sh, o);
-  sh.fragmentShader = 'varying vec3 vBind;\n' + NOISE + (frag ? rep(sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>\n${frag}`) : sh.fragmentShader);
+  sh.uniforms.uFill = BODY.uFill;
+  sh.fragmentShader = fill(sh.fragmentShader);
+  sh.fragmentShader = 'varying vec3 vBind;\nuniform float uFill;\n' + NOISE + (frag ? rep(sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>\n${frag}`) : sh.fragmentShader);
 });
 
 // ---------------------------------------------------------------- mesh helpers for the v32 garments
@@ -205,6 +212,17 @@ const frontUOf = (g?: THREE.BufferGeometry) => {
 const qInv = new THREE.Quaternion(), qW = new THREE.Quaternion(), vW = new THREE.Vector3();
 export class Athlete {
   obj: THREE.Object3D;
+  /** after pose(): [ankle x, y, toe x, y, contact 0..1] of the L and R shoe and [x, y, height] of the pelvis, play metres */
+  contacts(): {feet: number[][]; body: number[]} {
+    const at = (n: string) => { const o = this.order.find((q) => q.name === n)!; return vW.setFromMatrixPosition(o.bone.matrixWorld).toArray(); };
+    const feet = ['L', 'R'].map((s) => {
+      const f = at(`foot.${s}`), t = at(`toe.${s}`), dx = t[0] - f[0], dz = t[2] - f[2], L = Math.hypot(dx, dz) || 1;
+      const h = Math.max(0, Math.min(f[1] - 0.09, t[1] - 0.03));
+      return [f[0] - (dx / L) * 0.03, -(f[2] - (dz / L) * 0.03), t[0] + (dx / L) * 0.05, -(t[2] + (dz / L) * 0.05), Math.exp(-h / 0.07)];
+    });
+    const b = at('hips');
+    return {feet, body: [b[0], -b[2], b[1]]};
+  }
   private order: {name: string; bone: THREE.Bone; parent: number; rest: THREE.Quaternion; idx: number}[] = [];
   private morphs: THREE.Mesh[] = [];
   private uj = clothU();
@@ -252,8 +270,8 @@ export class Athlete {
         const old = mt as THREE.MeshStandardMaterial, n = mt.name;
         let r: THREE.Material;
         if (n.startsWith('E2A_skin')) r = skinMaterial(skin, {}, old.map && !old.map.name.startsWith('jersey') ? old.map : null);
-        else if (n.startsWith('E2A_jersey')) r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU), relief: relief.jersey, folds: 1, mesh: 150, double: true, cloth, panel: 0.15, bias: bias * 0.012, strap: bias * 0.03});
-        else if (n.startsWith('E2A_shorts')) r = fabricMaterial({map: shortsTexture(kit), relief: relief.shorts, folds: 1, mesh: 120, cloth, bias: bias * 0.05});
+        else if (n.startsWith('E2A_jersey')) r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU), relief: relief.jersey, folds: 1.7, mesh: 150, double: true, cloth, panel: 0.15, bias: bias * 0.012, strap: bias * 0.03});
+        else if (n.startsWith('E2A_shorts')) r = fabricMaterial({map: shortsTexture(kit), relief: relief.shorts, folds: 1.5, mesh: 120, cloth, bias: bias * 0.05});
         else if (n.startsWith('E2A_trim')) r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.7, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {cloth, panel: 0.15, bias: bias * 0.016, strap: bias * 0.03} : {cloth, bias: bias * 0.036});
         else if (n.startsWith('E2A_sock')) r = fabricMaterial({color: kit.sock});
         else if (n.startsWith('E2A_shoe')) r = simple('shoe', {color: kit.shoe, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.25}, {}, `

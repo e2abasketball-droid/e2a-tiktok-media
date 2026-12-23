@@ -13,7 +13,7 @@ export const ARENAS = {
   darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05},
   tacticalStudio: {kind: 'studio', bg: '#0A1120', bgTop: '#050912', wall: '#111C34', accent: '#F2C14E'},
   minimal: {kind: 'minimal', bg: '#0C1730', bgTop: '#050A16'},
-  whiteLab: {kind: 'lab', bg: '#E7ECF3', bgTop: '#F6F8FB', wall: '#EEF1F6', accent: '#C9A24D'},
+  whiteLab: {kind: 'lab', bg: '#C3CBD6', bgTop: '#D8DEE7', wall: '#C9D0DA', accent: '#C9A24D'},
   corporate: {kind: 'hall', bg: '#0B1530', bgTop: '#070D1C', wall: '#14264B', accent: '#F2C14E', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.3, boards: true},
 } satisfies Record<string, ArenaCfg>;
 export type ArenaName = keyof typeof ARENAS;
@@ -31,9 +31,9 @@ export const loadArenaTextures = async () => {
   }
 };
 
-const ledTexture = (text: string, fg: string, bg: string) => {
+const ledTexture = (text: string, fg: string, bg: string, aspect?: number) => {
   const c = document.createElement('canvas');
-  c.width = 4096;
+  c.width = aspect ? Math.round(160 * aspect) : 4096;
   c.height = 160;
   const g = c.getContext('2d')!;
   g.fillStyle = bg;
@@ -46,6 +46,7 @@ const ledTexture = (text: string, fg: string, bg: string) => {
     g.letterSpacing = '7px';
     g.fillStyle = i % 2 ? '#FFFFFF' : fg;
     g.fillText(s, ((i + 0.5) / items.length) * c.width, 86);
+    if (items.length < 2) return;
     g.fillStyle = fg;
     g.fillRect((i / items.length) * c.width - 3, 50, 6, 60);
   });
@@ -158,6 +159,8 @@ export class Arena {
   private dim = {value: 1};
   private led: THREE.Texture[] = [];
   private boardGlow?: THREE.MeshBasicMaterial;
+  /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
+  private ceiling: THREE.Object3D[] = [];
   net!: THREE.Mesh;
   private clock?: {tex: THREE.CanvasTexture; g: CanvasRenderingContext2D; last: string};
   constructor(cfg: ArenaCfg, o: {crowdLight: number; beams: number; beamColor: string; density: number; focus: [number, number]}) {
@@ -275,6 +278,9 @@ export class Arena {
     });
     this.add(sweep(step), stepM, undefined, {reflect: true});
     this.add(sweep(upper), stepM);
+    // E2A gold line on the front wall of the lower deck
+    this.add(sweep([[-0.36, H0 + 0.36], [-0.36, H0 + 0.40]]), glow('#F2C14E', 1.7, {side: THREE.DoubleSide}), undefined, {reflect: true});
+    this.add(sweep([[-0.32, 0], [-0.32, H0 + 0.44], [-0.24, H0 + 0.44], [-0.24, 0]]), stepM, undefined, {reflect: true});
     // LED ribbon between the decks
     if (c.led) {
       const t = ledTexture(c.ledText ?? 'E2A SPORTS|MORE THAN A GAME|E2A BASKETBALL|MORE THAN A GAME', c.led, c.ledBg ?? '#0B1C3D');
@@ -364,14 +370,17 @@ export class Arena {
 
   // -------------------------------------------------------------- courtside LED boards
   private boards(c: ArenaCfg) {
-    const t = ledTexture(c.ledText ?? 'E2A BASKETBALL|MORE THAN A GAME|E2A SPORTS|MORE THAN A GAME', c.led ?? '#F2C14E', c.ledBg ?? '#0B1C3D');
-    this.led.push(t);
+    const fg = c.led ?? '#F2C14E', bg = c.ledBg ?? '#0B1C3D';
+    const t = ledTexture(c.ledText ?? 'E2A BASKETBALL|MORE THAN A GAME|E2A SPORTS|MORE THAN A GAME', fg, bg);
     const back = std('boardback', {color: '#0A0F1C', roughness: 0.7});
-    const board = (a: [number, number], b: [number, number]) => {
-      const L = Math.hypot(b[0] - a[0], b[1] - a[1]), tx = t.clone();
-      tx.needsUpdate = true;
-      tx.repeat.set(L / 20, 1);
-      this.led.push(tx);
+    // word given: one phrase, still, fitted to the board; otherwise the running text
+    const board = (a: [number, number], b: [number, number], word?: string) => {
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]), tx = word ? ledTexture(word, fg, bg, L / 0.78) : t.clone();
+      if (!word) {
+        tx.needsUpdate = true;
+        tx.repeat.set(L / 20, 1);
+        this.led.push(tx);
+      }
       const m = new THREE.MeshBasicMaterial({map: tx});
       m.color.setScalar(c.ledK ?? 1.4);
       const face = this.add(new THREE.PlaneGeometry(L, 0.78), m, W((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.45), {reflect: true});
@@ -380,8 +389,8 @@ export class Arena {
       const bk = this.add(new THREE.BoxGeometry(L + 0.04, 0.88, 0.1), back, W((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.44).add(new THREE.Vector3(-Math.sin(yaw) * 0.06, 0, -Math.cos(yaw) * 0.06)), {reflect: true, shadow: false});
       bk.rotation.y = yaw;
     };
-    board([-1.35, -2.75], [-7.6, -2.75]);
-    board([7.6, -2.75], [1.35, -2.75]);
+    board([-1.35, -2.75], [-7.6, -2.75], c.kind === 'hall' ? 'E2A SPORTS' : 'MORE THAN A GAME');
+    board([7.6, -2.75], [1.35, -2.75], 'E2A BASKETBALL');
     board([-10.15, -0.6], [-10.15, 28.5]);
     board([10.15, 28.5], [10.15, -0.6]);
   }
@@ -418,9 +427,9 @@ export class Arena {
   private softboxes(hex: string, k: number) {
     const m = glow(hex, k), fr = std('sbframe', {color: '#11151F', roughness: 0.6});
     for (const x of [-4.2, 4.2]) for (const y of [1.5, 8, 14.5]) {
-      const p = this.add(new THREE.PlaneGeometry(3.2, 1.3), m, W(x, y, 9.6), {reflect: true});
+      const p = this.add(new THREE.PlaneGeometry(3.2, 1.3), m, W(x, y, 9.6));
       p.rotation.x = Math.PI / 2;
-      this.add(new THREE.BoxGeometry(3.4, 0.22, 1.5), fr, W(x, y, 9.74));
+      this.ceiling.push(p, this.add(new THREE.BoxGeometry(3.4, 0.22, 1.5), fr, W(x, y, 9.74)));
     }
   }
   private hall(c: ArenaCfg) {
@@ -461,14 +470,15 @@ export class Arena {
       for (let i = 0; i < n; i++) { bar(at(i, -1, 0), at(i + 1, 0, S), 0.018); bar(at(i, 0, S), at(i + 1, 1, 0), 0.018); }
     };
     truss([-9, -3], [9, -3]); truss([-9, 14], [9, 14]); truss([-9, -3], [-9, 30]); truss([9, -3], [9, 30]); truss([-9, 5.5], [9, 5.5]);
-    this.add(mergeGeometries(bars, false)!, metal);
-    const lamp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.17, 0.12, 0.3, 12), std('lamp', {color: '#0D111B', roughness: 0.5}), 40), face = new THREE.InstancedMesh(new THREE.CircleGeometry(0.15, 16), glow('#FFF4DF', 16), 40), m = new THREE.Matrix4();
+    this.ceiling.push(this.add(mergeGeometries(bars, false)!, metal));
+    const lamp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.17, 0.12, 0.3, 12), std('lamp', {color: '#0D111B', roughness: 0.5}), 40), face = new THREE.InstancedMesh(new THREE.CircleGeometry(0.15, 16), glow('#FFF4DF', 9), 40), m = new THREE.Matrix4();
     let k = 0;
     for (const y of [-3, 5.5, 14]) for (let i = 0; i < 9; i++) { const p = W(-8 + 2 * i, y, Z - 0.28); lamp.setMatrixAt(k, m.makeTranslation(p)); face.setMatrixAt(k, m.makeRotationX(Math.PI / 2).setPosition(p.clone().add(new THREE.Vector3(0, -0.16, 0)))); k++; }
     lamp.count = face.count = k;
     lamp.frustumCulled = face.frustumCulled = false;
     face.layers.enable(1);
     this.group.add(lamp, face);
+    this.ceiling.push(lamp, face);
   }
   private beams(k: number, hex: string, focus: [number, number]) {
     const H = 11, g = new THREE.CylinderGeometry(0.16, 1.75, H, 28, 1, true);
@@ -488,6 +498,7 @@ export class Arena {
   update(c: ArenaCtx) {
     this.time.value = c.clip;
     this.camU.value.copy(c.cam);
+    for (const o of this.ceiling) if (c.cam.y > 8.6) o.layers.disable(0); else o.layers.enable(0);
     for (const t of this.led) t.offset.x = (c.clip * 0.022) % 1;
     const a = c.make === undefined ? -1 : c.t - c.make;
     this.boardGlow?.color.set('#F2C14E').multiplyScalar(a >= 0 && a < 1.6 ? 7 * (1 - a / 1.6) : 0.02);

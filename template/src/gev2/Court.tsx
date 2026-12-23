@@ -12,10 +12,10 @@ export const WOODS = {
   honeyMaple: {light: '#DDAE74', dark: '#BC8347', tone: 0.62, grain: 0.42, gap: 0.42, rough: 0.34, reflect: 1.0},
   naturalOak: {light: '#D3B48A', dark: '#A98558', tone: 0.75, grain: 0.75, gap: 0.5, rough: 0.42, reflect: 0.8},
   darkWalnut: {light: '#6E4A32', dark: '#3F281A', tone: 0.8, grain: 0.7, gap: 0.6, rough: 0.3, reflect: 1.35},
-  ash: {light: '#DCD3C4', dark: '#B9AD9A', tone: 0.6, grain: 0.7, gap: 0.45, rough: 0.4, reflect: 0.85},
-  whiteLab: {light: '#E6E8EB', dark: '#D2D6DC', tone: 0.35, grain: 0.12, gap: 0.3, rough: 0.28, reflect: 1.0},
-  charcoal: {light: '#3A3E47', dark: '#24272E', tone: 0.7, grain: 0.5, gap: 0.6, rough: 0.3, reflect: 1.5},
-  navyGlass: {light: '#10264F', dark: '#0A1A3A', tone: 0.12, grain: 0.0, gap: 0.0, rough: 0.12, reflect: 2.2},
+  ash: {light: '#C3B193', dark: '#9C8867', tone: 0.55, grain: 0.7, gap: 0.45, rough: 0.4, reflect: 0.85},
+  whiteLab: {light: '#D3D7DD', dark: '#B4BBC6', tone: 0.45, grain: 0.22, gap: 0.45, rough: 0.28, reflect: 1.0},
+  charcoal: {light: '#6B7180', dark: '#434956', tone: 0.75, grain: 0.7, gap: 0.6, rough: 0.3, reflect: 1.15},
+  navyGlass: {light: '#113156', dark: '#0C2645', tone: 0.1, grain: 0.0, gap: 0.0, rough: 0.12, reflect: 2.4},
 } satisfies Record<string, Wood>;
 export type WoodName = keyof typeof WOODS;
 
@@ -32,8 +32,8 @@ export type CourtCfg = {
   /** projection gain: emitted light and how much the floor darkens under the graphics */
   proj?: {gain?: number; under?: number};
   reflect?: number;
-  /** lines glow (emissive), for the dark glass floors */
-  lineGlow?: number;
+  /** lines glow (emissive), for the dark glass floors; grid = luminous 1 m measuring grid */
+  lineGlow?: number; grid?: number;
 };
 
 const V = (h: string) => new THREE.Color(h);
@@ -77,9 +77,12 @@ const FRAG_PARS = /* glsl */ `
   uniform vec4 uProjR;      // x0, y0, w, h of the projected canvas
   uniform vec2 uProjK;      // gain, under
   uniform vec4 uPool;       // light pool: centre x, y, r0, r1
-  uniform float uPoolMin, uApronW, uReflK, uLineGlow, uWordOn;
+  uniform float uPoolMin, uApronW, uReflK, uLineGlow, uWordOn, uGrid;
   uniform mat4 uReflM;
   uniform vec2 uRules;      // corner three x, three radius
+  uniform vec4 uFoot[20];   // contact shadows: ankle x, y, toe x, y of every shoe
+  uniform float uFootK[20]; // 1 = on the floor, 0 = in the air
+  uniform vec4 uBody[10];   // pelvis x, y, strength, radius
   float e2aAA(vec2 g) { return abs(dot(g, dFdx(vec2(vWP.x, -vWP.z)))) + abs(dot(g, dFdy(vec2(vWP.x, -vWP.z)))) + 1e-5; }
   // band of half width h around distance 0 with pixel footprint a (keeps its energy when thinner than a pixel)
   float e2aBand(float d, float h, float a) { return clamp((h - abs(d)) / a + 0.5, 0.0, 1.0) * min(1.0, 2.0 * h / a + 0.15); }
@@ -164,6 +167,13 @@ const FRAG_COLOR = /* glsl */ `
   vec4 proj = vec4(0.0);
   if (qp.x > 0.0 && qp.x < 1.0 && qp.y > 0.0 && qp.y < 1.0) proj = texture2D(uProj, qp);
   C *= 1.0 - uProjK.y * proj.a;
+  // ---- analytic contact shadows (stable: no screen-space noise): under each shoe and a wide one under the body
+  float contact = 1.0;
+  for (int i = 0; i < 20; i++) if (uFootK[i] > 0.01) {
+    float d = e2aSeg(P, uFoot[i].xy, uFoot[i].zw);
+    contact *= 1.0 - uFootK[i] * (0.62 * exp(-d * d / 0.0045) + 0.30 * exp(-d * d / 0.032));
+  }
+  for (int i = 0; i < 10; i++) if (uBody[i].z > 0.01) { vec2 q = P - uBody[i].xy; contact *= 1.0 - uBody[i].z * exp(-dot(q, q) / (uBody[i].w * uBody[i].w)); }
   diffuseColor.rgb = C;
   float poolD = length((P - uPool.xy) * vec2(1.0, 0.82));
   float pool = mix(uPoolMin, 1.0, 1.0 - smoothstep(uPool.z, uPool.w, poolD));
@@ -199,7 +209,8 @@ export class Court {
       uProjR: {value: new THREE.Vector4(FLOOR.x0, FLOOR.y0, FLOOR.x1 - FLOOR.x0, FLOOR.y1 - FLOOR.y0)},
       uProjK: {value: new THREE.Vector2(cfg.proj?.gain ?? 1.5, cfg.proj?.under ?? 0.72)},
       uPool: {value: new THREE.Vector4(pool.c[0], pool.c[1], pool.r0, pool.r1)}, uPoolMin: {value: pool.min}, uApronW: {value: cfg.apronW ?? 2.1},
-      uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uWordOn: {value: cfg.word ? 0.9 : 0}, uReflM: {value: new THREE.Matrix4()},
+      uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? 0.9 : 0}, uReflM: {value: new THREE.Matrix4()},
+      uFoot: {value: Array.from({length: 20}, () => new THREE.Vector4(99, 99, 99, 99))}, uFootK: {value: new Array(20).fill(0)}, uBody: {value: Array.from({length: 10}, () => new THREE.Vector4(99, 99, 0, 1))},
       uRules: {value: nba ? new THREE.Vector2(6.7056, 7.239) : new THREE.Vector2(6.6, 6.75)},
     };
     const m = patch(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.4, metalness: 0}), 'court', (sh) => {
@@ -211,7 +222,7 @@ export class Court {
       // the rims are there for the bodies: on the floor only the shadowed keys count, or the shadows wash out
       f = rep(f, '#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/(vDirectionalShadowCoord\[ i \] \) : 1\.0;\s*)#endif/, '$1#else\n\t\tdirectLight.color *= 0.16;\n\t\t#endif'));
       f = rep(f, '#include <opaque_fragment>', /* glsl */ `
-  outgoingLight = totalDiffuse + reflectedLight.directSpecular * 0.6;
+  outgoingLight = totalDiffuse * contact + reflectedLight.directSpecular * 0.6 * contact;
   { // planar reflection: the board normals break the mirror a little, Fresnel from the varnish
     vec4 rp = uReflM * vec4(vWP, 1.0);
     vec2 ruv = rp.xy / rp.w;
@@ -224,6 +235,7 @@ export class Court {
     outgoingLight = outgoingLight * (1.0 - min(0.6, F * k)) + R * min(1.0, F * 2.4 + 0.02) * k;
   }
   outgoingLight *= pool;
+  if (uGrid > 0.0) { vec2 gq = abs(fract(P + 0.5) - 0.5); float gl = max(e2aBand(gq.x, 0.007, aX), e2aBand(gq.y, 0.007, aY)); outgoingLight += uLineC * gl * uGrid * (1.0 - outside) * (1.0 - L) * pool; }
   outgoingLight += proj.rgb * uProjK.x + uLineC * L * uLineGlow * (1.0 - outside);
   #include <opaque_fragment>`);
       sh.fragmentShader = f;
