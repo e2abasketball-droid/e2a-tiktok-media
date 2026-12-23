@@ -140,7 +140,7 @@ no body in front, right limit 88 % in the lower half because of the app buttons)
 - `breakdownChain`: words now look for their own place beside the number (`wordSpots` in `place.ts`: no number, no other word, no body in front, few lines under them, inside
   the picture; tested with four causes two metres apart in three camera directions and with a step at the edge). A step whose number itself is outside the picture stays lost: the camera has to hold it. The
   director does not choose this effect.
-- Decisions from corner to corner do not fit 9:16 from half court (players 8.6 % of the picture in gev2-rotation). What works: stop the time, travel round to the weak side while nothing
+- Decisions from corner to corner do not fit 9:16 from half court (gev2-rotation: the four players that matter 9-11 % of the picture height, from the weak side 16-20 %). What works: stop the time, travel round to the weak side while nothing
   moves, and look back along the pass: the open man stands large in front, the rim stays in the picture (`tools/gev2/pieces/tactical.py`).
 - No finished play has a `mismatch` event yet: the book shows the longest moment in which a guard has a big in front of him.
 - A word keeps one place for its whole life; what cannot be avoided is only logged. The thin line to its player looks loose when the word stands far to the side.

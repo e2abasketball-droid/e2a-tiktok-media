@@ -3,16 +3,17 @@
 
     python3 tools/gev2/pieces/tactical.py gev2-rotation --out /tmp/gev2/out/tac/rotation.json
     python3 tools/gev2/pieces/tactical.py gev2-zone23   --out /tmp/gev2/out/tac/zone23.json
+    cd template && node scripts/gev2-export.mjs /tmp/gev2/out/tac/rotation.json /tmp/gev2/out/tac/rotation.mp4 --preset reel --serve <bundle>
 
 Idea of the piece: the camera goes where the ball goes. It starts on the coach's board, stands behind the attacker, and when the picture
 freezes it travels round to the weak side: the viewer finds the open man himself, half a second before the graphic does.
 Every number on the screen is measured in the play (feet of the drawn bodies, <play>.intel.json). Nothing here is typed in metres or seconds
-when a mark, an event or a beat exists. Another play = one entry in LESSON (three marks and seven short lines).
+when a mark, an event or a beat exists. Another play = one entry in LESSON (three marks and nine short texts).
 
 SHOT TABLE (beats of 0.48 s)
  #  name      beats  what the viewer gets                             why                                camera                              words
  1  question    4    the half court as on a board, spacing once       five and five, one question        aerial, basket up                   the question
- 2  act         5    the ball attacks, one defender has to leave      the cause of everything            behind the attacker, rim ahead      who has to help
+ 2  act         5    the ball attacks, one defender has to leave      the cause of everything            behind the attacker, drives with him who has to help
  3  freeze      7    time stands still, the camera goes round,        he finds the open man himself,     weak side, open man in front,       the distance
                      then the free floor and the distance             then the picture proves it         rim behind them
  4  pass        5    first pass, first rotation, metres run live      the order of the defence           same place, follows the ball         first rotation
