@@ -343,7 +343,7 @@ registerPainter('superiority', (g, c, a) => {
 registerPainter('breakdownChain', (g, c, a) => {
   const S = a.steps as {at: V2; word?: string}[], st = a.step ?? TIMING.step, gold = c.pal.attack;
   // words as large as they are drawn (never under 34 px on the screen), every one beside its number and away from the other words and lines
-  const size = Math.max(a.size ?? 0.4, ...S.map((q) => c.cap(q.at))), W = wordSpots(S.map((q) => q.at), S.map((q) => q.word), size, right(c), down(c), 0.36, Object.keys(c.anim.players).map((i) => c.foot(i)));
+  const size = Math.max(a.size ?? 0.4, ...S.map((q) => c.cap(q.at))), W = wordSpots(S.map((q) => q.at), S.map((q) => q.word), size, right(c), down(c), 0.36, Object.keys(c.anim.players).map((i) => c.foot(i)), c.across);
   S.forEach((s, i) => {
     const u = clamp((c.since - i * st) / D);
     if (u <= 0) return;

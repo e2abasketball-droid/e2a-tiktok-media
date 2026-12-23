@@ -10,7 +10,7 @@ import type {Anim} from '../anim';
 import type {Intel} from '../intel';
 import {effect, EFFECTS, effectFor, optionName, optionsOf, rotationLinks} from './catalogue.ts';
 import {choose, countAt, direct, holders, keysOf, lessonOf, LESSONS} from './director.ts';
-import {arm, contest, cut, groundAt, hull, lengthOf, markOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
+import {acrossOf, arm, contest, cut, groundAt, hull, lengthOf, markOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
 import type {V2} from './geom.ts';
 import {placeLabel, quietSpot, SAFE, wordSpots} from './place.ts';
 import {clipAt, freezeMap, playAt} from './time.ts';
@@ -226,6 +226,15 @@ test('floor: number and words find a free place: no node, no other word, no body
       U.forEach((q, j) => assert.ok(q[0] + 0.3 <= a.box[0] || q[0] - 0.3 >= a.box[2] || q[1] + 0.3 <= a.box[1] || q[1] - 0.3 >= a.box[3], `yaw ${yaw}: ${W[i]} lies on number ${j + 1}`));
       assert.ok(Math.hypot((a.box[0] + a.box[2]) / 2 - U[i][0], (a.box[1] + a.box[3]) / 2 - U[i][1]) < 2.1, 'word beside its own number');
     });
+  }
+  // a camera so near that the last step stands at the edge of the picture: its word turns inwards, no letter is lost
+  const across = acrossOf([0, 11, 5], [0, 2.6, 1], 34);
+  assert.ok(across([-1, 2.6]) > 0.2 && across([1, 2.6]) < -0.2 && Math.abs(across([0, 2.6])) < 1e-9, 'x < 0 is on the right, seen from half court');
+  for (const edge of [-1, 1]) {
+    const S = wordSpots([[0, 3.2], [edge * 1.45, 2.6]], ['HELP', 'ROTATE'], 0.3, [-1, 0], [0, 1], 0.36, [], across).map((q) => q!), at = (q: number, y: number) => Math.abs(across([-q, y]));
+    for (const w of S) assert.ok(at(w.box[0], (w.box[1] + w.box[3]) / 2) < 0.97 && at(w.box[2], (w.box[1] + w.box[3]) / 2) < 0.97, `word leaves the picture at ${edge}`);
+    const wild = wordSpots([[0, 3.2], [edge * 1.45, 2.6]], ['HELP', 'ROTATE'], 0.3, [-1, 0], [0, 1], 0.36, [])[1]!;
+    if (edge < 0) assert.ok(at(wild.box[2], 2.6) > 0.97, 'the case is a real one');
   }
   const B: V2[] = [[4.7, 4.8], [5.75, 5.6], [5.8, 1.8], [6.85, 1.35]], line: V2[][] = [[[-0.5, 2.4], [4.7, 4.8]]], q = quietSpot(B[0], 0.4, B, line);
   assert.ok(Math.min(...B.map((b) => Math.hypot(b[0] - q[0], b[1] - q[1]))) > 0.75, 'number on a body');

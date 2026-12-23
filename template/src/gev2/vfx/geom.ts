@@ -137,3 +137,8 @@ export const markOf = (marks: Record<string, number> | undefined, m: number | st
   if (v === undefined) throw new Error(`gev2: mark "${m}" not in the play`);
   return marks?.[m] !== undefined ? v : v + (q![2] ? Number(q![2].replace(/\s/g, '')) : 0);
 };
+/** where a floor point stands in a 1080 x 1920 picture, sideways: -1 = left edge, 0 = middle, 1 = right edge */
+export const acrossOf = (pos: number[], target: number[], fov: number) => {
+  const f = [target[0] - pos[0], target[1] - pos[1], target[2] - pos[2]], L = Math.hypot(f[0], f[1], f[2]), h = Math.hypot(f[0], f[1]) || 1, T = Math.tan((fov * Math.PI) / 360) * 0.5625;
+  return (p: V2) => { const x = p[0] - pos[0], y = p[1] - pos[1]; return (x * f[1] - y * f[0]) / h / (Math.max(0.1, (x * f[0] + y * f[1] - pos[2] * f[2]) / L) * T); };
+};
