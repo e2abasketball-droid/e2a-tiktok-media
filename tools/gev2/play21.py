@@ -6,6 +6,7 @@
   --until play|bodies|edit|film    stop after that step          --final      film in full quality (default --draft: half size, quick look)
   --option NAME                    a second option of the file   --force      calculate again although nothing has changed
   --bundle DIR                     finished bundle to render from; it must hold the bodies of this play (default: made in <out>/bundle)
+  --export "--range 0-89"          more options for the exporter (scripts/gev2-export.mjs), for example only the first three seconds
 
 play     the file is read and checked, scenario engine (offence as written, defence simulated), rules of the game, gate of the engine, events of the play
 bodies   whole bodies, hands and ball (tools/gev2/bodies.py)
@@ -255,7 +256,9 @@ class Run:
         r = subprocess.run([*pre, *[str(c) for c in cmd]], cwd=cwd, capture_output=True, text=True, env=env or self.env)
         (self.out / 'log.txt').open('a').write(f'$ {" ".join(str(c) for c in cmd)[:400]}\n{r.stdout[-6000:]}\n{r.stderr[-3000:]}\n')
         if ok is not None and r.returncode not in ok:
-            raise RuntimeError((r.stderr or r.stdout).strip()[-900:])
+            tool = next((Path(str(c)).name for c in cmd if str(c).endswith(('.py', '.mts', '.mjs', '.sh'))), str(cmd[0]))
+            last = [q.strip() for q in (r.stderr or r.stdout).splitlines() if re.search(r'Error|error|FAIL', q)] or [(r.stderr or r.stdout).strip()[-200:]]
+            raise Fault(f'La herramienta {tool} ha fallado: {last[0][:300]} (todo en {self.out / "log.txt"}).')
         return r
 
     def step(self, name, parts, code, makes, work):
@@ -487,7 +490,7 @@ class Run:
             self.sh(['bash', 'scripts/gev2-bundle.sh', b], long=True, env={'GEV2_SEQ': '/none', **self.env})
         elif not (b / f'public/gev2/anim/{self.id}.anim.json').exists():
             raise Fault(f'El paquete {b} no lleva los cuerpos de {self.id}: quita --bundle y se prepara uno.')
-        self.sh(['node', 'scripts/gev2-export.mjs', self.edit, self.film, '--preset', 'reel' if self.a.final else 'draft', '--serve', b, '--budget', '50'])            # short turns at the lock: others wait too
+        self.sh(['node', 'scripts/gev2-export.mjs', self.edit, self.film, '--preset', 'reel' if self.a.final else 'draft', '--serve', b, '--budget', '50', *shlex.split(self.a.export)])            # short turns at the lock: others wait too
         if not self.film.exists():
             raise Fault('La exportación ha terminado sin película; mira log.txt.')
         q = self.judges('qc-film', self.film)
@@ -505,9 +508,9 @@ class Run:
         until, d = STEPS.index(self.a.until), self.d
         T, S = G / 'tactics', TPL / 'src/gev2'
         todo = [('play', {k: d.get(k) for k in ('id', 'name', 'seconds', 'possession', 'players', 'defence', 'actions', 'timing', 'checks', 'moments')}, [T], [self.play, self.intel], self.make_play),
-                ('bodies', {}, [G / 'bodies.py', G / 'motion', G / 'ball'], [self.anim / f'{self.id}.anim.json'], self.make_bodies),
+                ('bodies', {}, [G / 'bodies.py', G / 'anim.py', G / 'motion', G / 'ball', TPL / 'scripts/gev2-bake-v33.mts'], [self.anim / f'{self.id}.anim.json'], self.make_bodies),
                 ('edit', {k: d.get(k) for k in ('look', 'camera', 'effects', 'texts')}, [S / 'cam', S / 'vfx', S / 'edit', G / 'qc', G / 'kit.py', Path(__file__)], [self.edit], self.make_edit),
-                ('film', {'final': self.a.final, 'bundle': self.a.bundle}, [S, TPL / 'scripts/gev2-export.mjs'], [self.film], self.make_film)]
+                ('film', {'final': self.a.final, 'bundle': self.a.bundle, 'export': self.a.export}, [S, TPL / 'scripts/gev2-export.mjs'], [self.film], self.make_film)]
         for x in todo[:until + 1]:
             self.step(*x)
 
@@ -523,6 +526,7 @@ def main():
     p.add_argument('--check', action='store_true')
     p.add_argument('--force', action='store_true')
     p.add_argument('--bundle')
+    p.add_argument('--export', default='')
     p.set_defaults(final=False)
     a = p.parse_args()
     run = None

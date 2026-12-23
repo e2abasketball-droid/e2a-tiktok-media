@@ -40,6 +40,25 @@ Medidas en metros. La canasta está en (0, 1.575); `y` crece hacia el medio camp
 | `effects` | `auto` (los elige de lo que pasa en la jugada, uno por plano), `none`, o una lista |
 | `texts` | `kicker`, `hook` (una o dos líneas), `lines` (frases que salen en una señal de la jugada: `{"at": "use.end-0.2", "text": "..."}`), `closing` |
 
+## Claves nuevas de la V2.1
+
+Valen en este archivo y en los escenarios de `tools/gev2/tactics/scenarios/`. Sin ellas todo sale como en la V2.
+
+| Dónde | Clave | Qué hace |
+|---|---|---|
+| jugada | `shotClock` | Reloj de posesión al empezar. La escena enseña `ceil(shotClock - t)` |
+| jugada | `hands` | Mano con la que bota cada uno al empezar |
+| `dribble`, `drive`, `use` | `cross` | Cambio de mano: un momento o una lista (`"drive.start+0.02"`) |
+| `screen` | `angle` | Grados por detrás del hombro del defensor: de 30 a 45 es un bloqueo en ángulo |
+| `dunk` | `make` | Momento en que el balón pasa por el aro; el salto y la carrera salen solos |
+| defensa | `meet` | La ayuda elige un sitio en la línea de la entrada y llega estos segundos antes que el balón |
+| defensa | `braking` | Frenada en m/s² (`help`, `closeout`): más alta, corre hasta el último metro |
+| defensa | `rotate: "x-out"` | Tras el pase, el siguiente sale al balón y el que ayudó va al otro tirador |
+| defensa | `recover` | Tiempo que el que ha ayudado tarda en darse la vuelta |
+| defensa | `trail` | El defensor bloqueado por la espalda queda a estos metros del que corta |
+| defensa | `hip`, `tag_gap` | Sitio del defensor superado cuando ya hay ayuda; distancia de quien toca al pívot que continúa |
+| `checks` | `moves` | Los que no llevan el balón se mueven: `{"moves": ["O1", "O3"], "from": "drive.start", "to": "kick.catch", "min": 1.0}` |
+
 Ejemplos: `jugada.json` (bloqueo directo; segunda opción `te-persigue`) y `jugada-2.json` (entrar y sacar a la esquina; cámara táctica, otra equipación, otra pista).
 
 En ordenadores compartidos, `GEV2_CPU="<orden>"` pone los cálculos largos en la cola de esa orden. Las imágenes esperan siempre a `tools/gev2/lock.sh`.
