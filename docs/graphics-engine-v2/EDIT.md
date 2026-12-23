@@ -178,3 +178,4 @@ It can be started again after a stop (frames that exist are kept); after a chang
 Proof sheets: `python3 tools/gev2/edit_sheets.py plates`, then `layers | transitions | world | formats` (renders through the lock); `spec demo` and `spec cuts` print the demo edit and
 the reel of all transitions. A sheet is one long edit of which only the needed frames are rendered (`gev2-export.mjs --worker` with `pick`), so the page, the fonts and the athletes
 load once: use the same way for covers and for checking single moments of an edit.
+Pictures: `edit/demo.jpg` (demo edit), `edit/layers.jpg` (every title and graphic), `edit/transitions.jpg` (three frames of every transition).
