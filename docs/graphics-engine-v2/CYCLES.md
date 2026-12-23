@@ -94,7 +94,8 @@ Same frame, same camera, same grade, side by side (`compare.py sheet`); judged b
 
 Better than `PRODUCTION`:
 - **Contours.** Hair, fingers, ball seams, jersey edges against the crowd are truly antialiased; three.js shows steps there at full size.
-- **Dark skin.** The face of the defender in the iso frame can be read: light from the wood and the boards fills it. In `PRODUCTION` it is almost a silhouette.
+- **Dark skin.** The face of the defender in the iso frame can be read, in `PRODUCTION` it is almost a silhouette. Part of it is light that bounces from the wood, part is a weak
+  lamp beside the camera that only the players receive (`fill` in `bscene.LOOK`). It stands for the value `body` of the engine's light presets, which lifts the ambient light evenly.
 - **Contact.** One coherent shadow per lamp, hard at the sole and soft further away, so it can be read which shoe is on the floor.
 - **Varnish.** Socks, shoes and boards are reflected where they should be, sharper near the contact. The engine paints lamp glints on the wood instead.
 - **Skin and cloth in close shots**: less plastic, light wraps around the arm; folds have shading instead of a texture.
@@ -103,7 +104,8 @@ Not better, or worse:
 - At phone size the two pictures of the same frame are close. In a moving shot of 2-3 s nobody would see the difference (opinion, not tested with viewers).
 - The navy paint of the key is darker (mean of the lower quarter of the spain frame 33 31 44 against 62 52 62): the engine reflects lamps in the roof that Cycles does not have. The
   `PRODUCTION` floor looks richer there.
-- `CINEMATIC_GL` equals `PRODUCTION` in light and material. It adds the film shutter, which blurs a face in a fast frame: right for slow motion, wrong for a cover.
+- `CINEMATIC_GL` equals `PRODUCTION` in light and material. Its 12 sub-frames smooth the contours, but they also carry the film shutter, which blurs a face in a fast frame: right for
+  slow motion, wrong for a cover. The shutter belongs to the tier (`World.ts`); as a field of the spec it would give sharp covers with smooth contours in about a minute.
 
 ## 5. Hybrid pipeline
 | Shot | Renderer | Why |
@@ -124,8 +126,11 @@ path-traced one while the camera is at rest: the frames match to a pixel, so onl
 `projector()` stick to the players. `hold.matte.mp4` is white where a body or the ball is: a floor graphic goes between the floor and the players with it (picture:
 last three frames; arrow and text were added by a test script to check the fit, the graphics of the engine are better). Commands: section 1, number 4.
 
-Next steps, in this order: (1) a plate as background in `Gev2Scene`, so floor graphics and overlays are drawn on a freeze in one render (owner of the render core);
-(2) static light of floor and stands baked once with Cycles and used as a light map by `PRODUCTION`: every reel gains, no cost per frame; (3) a graphics card for this tier.
+Next steps, in this order (all in files of the render core):
+1. A plate as background in `Gev2Scene`, so floor graphics and overlays are drawn on a freeze in one render.
+2. The shutter as a field of the spec, so `CINEMATIC_GL` can make sharp stills: the cheap second choice for covers.
+3. Static light of floor and stands baked once with Cycles and used as a light map by `PRODUCTION`: no cost per frame.
+4. A graphics card for this tier.
 
 ## 6. Unreal Engine: analysis only
 The owner's PC is not connected, so nothing here was tried in Unreal. What is known:
