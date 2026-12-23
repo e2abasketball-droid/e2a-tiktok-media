@@ -5,6 +5,7 @@ from anim import Rig
 from library import BALL, DEF, FREE, GAME, HANDL, HANDR, HOLD, IDLE, JUMP, LAYUP, SHOOT
 from mx import gauss, qconj, qmul, smooth01, wrap, yaw_of
 from track import sample_track
+from plan import plan_paths
 
 RIM = np.array([0.0, 1.575])
 
@@ -32,6 +33,8 @@ def build_queries(play, base):
     n, fps = base.n, base.fps
     T = np.minimum(np.arange(n) / fps, play['duration'])
     tr = {p['id']: sample_track(play['tracks'][p['id']], T) for p in play['players']}
+    tr0 = tr
+    tr, react = plan_paths(play, tr, n)          # landing space, vertical jumps: small, smooth changes of the authored tracks
     ball = base.ball.pos
     holder = rle_expand(base.ball.holder_rle, n)
     acts = play.get('actions') or {}
@@ -42,7 +45,7 @@ def build_queries(play, base):
         pid, team = p['id'], p['team']
         q = Query()
         q.id, q.team, q.sc = pid, team, base.players[pid].sc
-        q.root = tr[pid]
+        q.root, q.root0, q.react = tr[pid], tr0[pid], react[pid]
         v = np.gradient(gauss(q.root, 4), axis=0) * fps
         q.vel, q.speed = v, np.linalg.norm(v, axis=1)
         qc = changes(base.players[pid])
@@ -95,6 +98,8 @@ def build_queries(play, base):
         q.screen = np.array([q.act('screen', t) or q.act('screen', t + 0.45) for t in T])      # he arrives wide, he does not widen afterwards
         q.stance = np.array([q.act('stance', t) for t in T])
         q.contest = np.array([q.act('contest', t) for t in T])
+        for r in q.react:                       # the reaction to a shot is planned (behave.py): no V3.3 contest arms there
+            q.contest[max(0, r['f0'] - 60):r['f0'] + 60] = False
         q.over = T > end + 0.5 if end > 0 else np.zeros(n, bool)
         # ---- facing target
         if team == 'X':

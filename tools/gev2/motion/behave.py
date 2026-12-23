@@ -1,0 +1,196 @@
+"""Basketball behaviour on top of the captured bodies. Everything is decided from the play (distances, times, events), never per play:
+
+contests       the closest defenders react to a shot: vertical jump with one or two arms up, or a close-out with a high hand; helpers show a hand
+landing space  a defender gives the shooter room to come down; two defenders do not end in the same place
+dribble        a probing handler sits low and wide, the ball stays by his hip, the free arm guards it
+screens        the screened defender feels the screener: he slows down, turns his shoulder into the gap, reaches round, then chases
+follow-through shooting arm up, wrist down, for half a second after the release
+"""
+import numpy as np
+
+from engine import IX, Foot, fk, foot_quat, leg_ik
+from layers import arm_ik, splice
+from mx import align, axang, gauss, qmul, qrot, qz, smooth01, unit, wrap, yaw_of
+from plan import FPS, LA, TO, bump
+from retarget import REST
+
+G = 9.81
+
+
+def hermite(p0, v0, p1, v1, T, t):
+    u = np.clip(t / T, 0, 1)
+    return (2 * u**3 - 3 * u**2 + 1) * p0 + (u**3 - 2 * u**2 + u) * T * v0 + (-2 * u**3 + 3 * u**2) * p1 + (u**3 - u**2) * T * v1
+
+
+# ------------------------------------------------------------------------------------------------ the jump
+
+def jump_body(rig, sc, qa, ha, ca, root, face, f0):
+    """whole body of a vertical contest: gather, both feet push, stretched in the air, both feet land under him, knees give. Spliced into body A"""
+    n = len(qa)
+    a, b = f0 - 32, min(n, f0 + 46)
+    to, la, cr = f0 + TO, f0 + LA, f0 + TO - 10
+    if a < 3 or la + 6 >= n:
+        return qa, ha, ca, None
+    f = np.arange(n)
+    ya = np.unwrap(yaw_of(qa[:, 0]))
+    y = ya + wrap(gauss(np.unwrap(face)[:, None], 6)[:, 0] - ya) * smooth01((f - a) / 18)
+    y = gauss(np.unwrap(y)[:, None], 3)[:, 0]
+    fw, lf = np.stack([np.cos(y), np.sin(y)], -1), np.stack([-np.sin(y), np.cos(y)], -1)
+    # pelvis height: standing height, crouch, ballistic flight, absorption
+    H = rig.head[IX['hips']][2] * sc
+    V, t = G * (LA - TO) / FPS / 2, f / FPS
+    zc, zt, zl = 0.845 * H, 0.985 * H + 0.075 * sc, 0.865 * H
+    z = np.where(f < cr, hermite(ha[a, 2], 0, zc, 0, (cr - a) / FPS, t - a / FPS), 0.0)
+    z = np.where((f >= cr) & (f < to), hermite(zc, 0, zt, V, (to - cr) / FPS, t - cr / FPS), z)
+    z = np.where((f >= to) & (f < la), zt + V * (t - to / FPS) - 0.5 * G * (t - to / FPS) ** 2, z)
+    z = np.where((f >= la) & (f < la + 11), hermite(zt, -V, zl, 0, 11 / FPS, t - la / FPS), z)
+    z = np.where(f >= la + 11, hermite(zl, 0, ha[min(b, n - 1), 2], 0, max(b - la - 11, 1) / FPS, t - (la + 11) / FPS), z)
+    hb = np.concatenate([root, z[:, None]], 1)
+    # trunk: forward in the crouch and in the landing, upright in the air
+    lean = np.radians(26 * bump(n, cr - 2, cr + 2, 18, 8) + 15 * bump(n, la + 8, la + 14, 9, 22) + 2)
+    left = np.concatenate([lf, np.zeros((n, 1))], 1)
+    yawq = qz(y + np.pi / 2)
+    qb = qa.copy()
+    base = qmul(axang(left, lean * 0.45), yawq)
+    up = qmul(axang(left, lean), yawq)
+    qb[:, IX['hips']] = base
+    qb[:, IX['spine']] = qmul(axang(left, lean * 0.8), yawq)
+    for bone in ('chest', 'neck', 'head'):
+        qb[:, IX[bone]] = up
+    d = qmul(up, _inv(qa[:, IX['chest']]))
+    for s in 'LR':
+        for bone in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb'):
+            qb[:, IX[f'{bone}.{s}']] = qmul(d, qa[:, IX[f'{bone}.{s}']])
+    # feet: hip width under the body, off the toes, hanging in the air, toes first at the landing
+    Pa = fk(rig, qa, ha, sc)
+    cb = ca.copy()
+    pitch = np.radians(np.where(f < to, 50 * smooth01((f - to + 7) / 7), np.where(f < la, 50 - 32 * smooth01((f - to) / (la - to)), 18 * smooth01((la + 5 - f) / 5))))
+    for i, (s, sg) in enumerate((('L', 1), ('R', -1))):
+        F = Foot(rig, s, sc)
+        fi = IX[f'foot.{s}']
+        an = root[cr] + sg * 0.205 * sc * lf[cr] + 0.05 * fw[cr]
+        old = (Pa[a, fi] + qrot(qa[a:a + 1, fi], F.ball[None])[0])[:2]
+        if ca[a, i].any() and np.linalg.norm(old - an) < 0.13:
+            an = old
+            swing = None
+        else:                                  # gather step, one foot after the other
+            swing = (a + 1, a + 11) if i == 0 else (a + 10, a + 20)
+        Q, _ = foot_quat(F, y + sg * np.radians(9), pitch, np.zeros(n))
+        move = root[np.clip(f, to, la)] - root[to]
+        ball = np.concatenate([an + move, np.zeros((n, 1))], 1)
+        ank = ball - qrot(Q, np.broadcast_to(F.ball, (n, 3)))
+        air = (f > to) & (f < la)
+        u = np.clip((f - to) / (la - to), 0, 1)
+        hang0, hang1 = z[to] - ank[to, 2], z[la] - ank[la, 2]
+        hang = hang0 * (1 - u) + hang1 * u - 0.055 * sc * np.sin(np.pi * u) ** 0.8           # knees a little bent at the top
+        ank[:, 2] = np.where(air, z - hang, ank[:, 2])
+        ank[:, :2] -= np.where(air, 0.07 * sc * np.sin(np.pi * u), 0)[:, None] * fw
+        lq = qz(y + np.pi / 2 + sg * np.radians(8))
+        side = np.concatenate([lf, np.zeros((n, 1))], 1)
+        th, sh = IX[f'thigh.{s}'], IX[f'shin.{s}']
+        qb[:, th] = qmul(axang(side, np.full(n, -np.radians(30))), lq)
+        qb[:, sh] = qmul(axang(side, np.full(n, np.radians(30))), lq)
+        P = fk(rig, qb, hb, sc)
+        l1 = np.linalg.norm(rig.head[rig.index[f'shin.{s}']] - rig.head[rig.index[f'thigh.{s}']]) * sc
+        l2 = np.linalg.norm(rig.head[rig.index[f'foot.{s}']] - rig.head[rig.index[f'shin.{s}']]) * sc
+        (qb[:, th], qb[:, sh]), _, _ = leg_ik(qb[:, th], qb[:, sh], P[:, th], P[:, sh], P[:, fi], ank, l1, l2, 0.995)
+        qb[:, fi] = Q
+        qb[:, IX[f'toe.{s}']] = Q
+        cb[a:b, i] = True
+        cb[to - 6:la + 3, i, 0] = False
+        cb[to + 1:la, i, 1] = False
+        if swing:
+            cb[swing[0]:swing[1], i] = False
+    q, h, c = splice(qa, ha, ca, qb, hb, cb, a, b, half=0.075)
+    c[to + 1:la] = False
+    return q, h, c, (a, b)
+
+
+def _inv(q):
+    return q * np.array([-1, -1, -1, 1.0])
+
+
+# ------------------------------------------------------------------------------------------------ arms
+
+def open_hand(rig, s, qh, curl=0.10):
+    """long fingers, a little spread: rotations of the finger bones for the hand rotation qh"""
+    fg = rig.fingers[s]
+    ax, ta = np.array(fg['axis']), np.array(fg['thumbAxis'])
+    return {'fingers1': qmul(qh, np.broadcast_to(axang(ax, np.array(curl)), qh.shape)), 'fingers2': qmul(qh, np.broadcast_to(axang(ax, np.array(curl * 1.6)), qh.shape)),
+            'thumb': qmul(qh, np.broadcast_to(axang(ta, np.array(0.05)), qh.shape))}
+
+
+def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None):
+    """arm of side s along `way` (n, 3) from its shoulder, `share` of its length, fingers along the arm (or `fingers`), palm towards `palm`"""
+    n = len(qc)
+    P = fk(rig, qc, hips, sc)
+    ua, fo, ha = (rig.index[f'{b}.{s}'] for b in ('upperarm', 'forearm', 'hand'))
+    fr = rig.fingers[s]
+    hand = np.linalg.norm(np.array(fr['palm']) - np.array(fr['W'])) * sc
+    L = (np.linalg.norm(rig.head[fo] - rig.head[ua]) + np.linalg.norm(rig.head[ha] - rig.head[fo])) * sc
+    way = unit(way)
+    fing = way if fingers is None else unit(fingers)
+    pn = unit(palm - (palm * fing).sum(-1, keepdims=True) * fing)
+    qh = align(np.broadcast_to(REST[f'hand.{s}'][0], (n, 3)), np.broadcast_to(REST[f'hand.{s}'][1], (n, 3)), fing, pn)
+    share = np.broadcast_to(np.asarray(share, float), (n,))
+    tgt = P[:, IX[f'upperarm.{s}']] + way * (L * share)[:, None] + fing * hand
+    cy = yaw_of(qc[:, IX['chest']])
+    out = np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1) * (1 if s == 'L' else -1)
+    pole = 0.9 * out + np.array([0, 0, -0.25]) - 0.25 * np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
+    return arm_ik(rig, qc, hips, sc, s, tgt, qh, w, open_hand(rig, s, qh, curl), pole, 0.8 * w)[0]
+
+
+def contest_arms(rig, qc, hips, sc, r, ball, shooter):
+    """arms of one reaction. ball (n, 3), shooter root (n, 2)"""
+    n = len(qc)
+    f0 = r['f0']
+    P = fk(rig, qc, hips, sc)
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
+    fw = np.stack([np.cos(cy), np.sin(cy), np.zeros(n)], -1)
+    lf = np.stack([-np.sin(cy), np.cos(cy), np.zeros(n)], -1)
+    zz = np.array([0, 0, 1.0])
+    b0 = ball[f0] - hips[f0]
+    lead = 1 if (b0 @ lf[f0]) > 0 else -1                              # the hand on the side of the ball goes up
+    away = np.concatenate([shooter - hips[:, :2], np.zeros((n, 1))], 1)
+    palm = unit(0.8 * unit(away) + 0.2 * fw)
+    if r['kind'] == 'active':
+        w = bump(n, f0 - 14, f0 + 26, 22, 30) * 0.9
+        s, o = ('L', 'R') if lead > 0 else ('R', 'L')
+        sg = lead
+        qc = reach(rig, qc, hips, sc, s, 0.80 * zz + 0.42 * fw + 0.30 * sg * lf, 0.86, palm, w)
+        return reach(rig, qc, hips, sc, o, -0.12 * zz + 0.55 * fw - 0.75 * sg * lf, 0.84, unit(palm + 0.5 * zz), 0.7 * w)
+    if r['kind'] == 'jump':
+        w = bump(n, f0 - 5, f0 + LA - 2, 17, 24)
+    else:
+        w = bump(n, f0 - 8, f0 + 20, 22, 30)
+    for s, sg in (('L', 1), ('R', -1)):
+        P = fk(rig, qc, hips, sc)
+        if r['both']:
+            way = 1.0 * zz + 0.13 * fw + 0.10 * sg * lf
+            qc = reach(rig, qc, hips, sc, s, np.broadcast_to(way, (n, 3)), 0.985, palm, w)
+        elif sg == lead:
+            d = unit((ball[f0] + 0.10 * zz) - P[:, IX[f'upperarm.{s}']])
+            way = 0.80 * zz + 0.36 * d + 0.06 * fw                    # up first, then towards the ball: no swipe at the shooter
+            qc = reach(rig, qc, hips, sc, s, way, 0.985, palm, w)
+        else:
+            way = 0.30 * zz + 0.36 * fw + 0.80 * sg * lf
+            qc = reach(rig, qc, hips, sc, s, way, 0.86, palm, 0.85 * w)
+    return qc
+
+
+def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
+    """after the release: arm up towards the rim, wrist broken down; the guide hand stays beside the head and comes down first"""
+    n = len(qc)
+    f = np.arange(n)
+    P = fk(rig, qc, hips, sc)
+    sh = P[:, IX[f'upperarm.{side}']]
+    d = np.concatenate([target[:2] - sh[:, :2], np.zeros((n, 1))], 1)
+    d = unit(gauss(unit(d), 4))
+    zz = np.array([0, 0, 1.0])
+    w = smooth01((f - f0) / 5) * smooth01((f0 + hold + 16 - f) / 16)
+    turn = np.cross(zz, d)                               # about this axis an arm goes from straight up towards the rim
+    way = np.broadcast_to(unit(0.93 * zz + 0.30 * d if kind == 'layup' else 0.86 * zz + 0.50 * d), (n, 3))
+    # the wrist breaks within 0.12 s of the release: 75 degrees after a jump shot, 40 after a layup (soft fingers under the ball)
+    snap = axang(turn, np.radians(40 if kind == 'layup' else 75) * smooth01((f - f0) / 7))
+    fing, palm = qrot(snap, way), qrot(snap, d)
+    return reach(rig, qc, hips, sc, side, way, 0.975, palm, np.where(f >= f0, w, 0), curl=0.22, fingers=fing)

@@ -14,6 +14,7 @@ import numpy as np
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
+import behave as BH  # noqa: E402
 from engine import IX, alive, athletic, fk, footlock, rot2, straighten, synth  # noqa: E402
 from layers import arm_ik, arms_screen, calm_elbows, cloth, copy_arm, despike, fold, look_at, morphs, palm, smooth_arms, splice, v33_contacts  # noqa: E402
 from library import BALL, DEF, FREE, HOLD, IDLE, LAYUP, SHOOT, Lib  # noqa: E402
@@ -107,6 +108,19 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for a, b, kind in W:
             qc, hips, con = splice(qc, hips, con, q.v33, p33.hips, c33, a, b)
             tags[a:b] = [f'v33:{kind}'] * (b - a)
+        # ---- reactions to a shot: vertical jumps (whole body), a tall trunk for the high hand of a close-out
+        for r in q.react:
+            if r['kind'] == 'jump':
+                d = Q[r['shooter']].root - q.root
+                qc, hips, con, r['window'] = BH.jump_body(rig, q.sc, qc, hips, con, q.root, np.arctan2(d[:, 1], d[:, 0]), r['f0'])
+                if r['window']:
+                    tags[r['window'][0]:r['window'][1]] = ['contest:jump'] * (r['window'][1] - r['window'][0])
+                else:
+                    r['kind'] = 'closeout'
+            if r['kind'] == 'closeout':
+                w = BH.bump(n, r['f0'] - 8, r['f0'] + 20, 22, 30)
+                qc = straighten(qc, np.radians(80) - np.radians(74) * w, 0.9)
+                hips[:, 2] += w * 0.8 * np.maximum(0, 1.10 * q.sc - hips[:, 2])
         # ---- the pelvis is exactly where the authored event needs it at every pass and catch
         ev = [int(round(t0 * FPS)) for kind, t0, _, _ in q.events if kind in ('pass', 'catch') and 0 <= round(t0 * FPS) < n]
         ev = sorted({f for f in ev if not any(a <= f < b for a, b, _ in W)})
@@ -137,6 +151,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
             qc = copy_arm(qc, q.v33, s, wa[:, k])
         scr = gauss((q.screen & (q.speed < 1.2) & ~q.has_ball).astype(float)[:, None], 7)[:, 0] * (1 - wa.max(1))
         qc = arms_screen(rig, qc, hips, q.sc, scr)
+        for r in q.react:
+            qc = BH.contest_arms(rig, qc, hips, q.sc, r, base.ball.pos, Q[r['shooter']].root)
         # ---- ball moves with the body in the middle of a possession, exact at the events
         hold = q.has_ball
         if hold.any():
@@ -217,6 +233,11 @@ def compile_play(play, base, lib, only=None, verbose=True):
             ball = np.where(hold[:, None], new, ball)
         else:
             qc = despike(calm_elbows(rig, qc, hips, q.sc))
+        for kind, t0, t1, style in q.events:
+            f0 = int(round(t0 * FPS))
+            if kind in ('shot', 'layup') and f0 < n - 8:
+                side = 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L'
+                qc = BH.follow_through(rig, qc, hips, q.sc, kind, f0 + 1, np.array([0, 1.575, 3.05]), side)
         q.wa = wa
         M2[pid] = dict(q=q, qc=qc, hips=hips, feet=feet, over=over, tags=tags, W=W, rig=rig, dbg=dbg, jumps=S[np.where(jumps)[0]], cost=cost, con=con, path=path)
     # ---- head look (needs the final ball), export
@@ -243,7 +264,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
         qw = qmul(qc, np.broadcast_to(rig.R, qc.shape))
         out_players[pid] = PlayerAnim(q.team, base.players[pid].rig, q.sc, qw, hips, m['feet'], cloth(hips, yaw, ph), morphs(rig, qc, names), names, 'm2-mocap', rle(m['tags']))
         err = np.linalg.norm(gauss(hips[:, :2], 10) - gauss(q.root, 10), axis=1)
-        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
+        moved = np.linalg.norm(q.root - q.root0, axis=1)
+        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
                                'leg_over_max': round(float(m['over'].max()), 3), 'arm_over_max': round(float(getattr(q, 'arm_over', np.zeros(1)).max()), 3),
                                'v33_windows': [[round(a / FPS, 2), round(b / FPS, 2), k] for a, b, k in m['W']], 'cost': round(m['cost'], 1), 'segments': segments(lib, m), 'tags': m['tags'] and rle(m['tags'])}
     order = [p for p in base.players if p in out_players]
@@ -304,7 +326,7 @@ def main():
     A.save(a.out)
     rep['seconds'] = round(time.time() - t0, 1)
     if a.report:
-        json.dump(rep, open(a.report, 'w'), indent=1)
+        json.dump(rep, open(a.report, 'w'), indent=1, default=lambda x: x.item() if hasattr(x, 'item') else str(x))
     print(f"m2 {A.play}: {A.n} frames, {len(A.players)} players, {rep['seconds']} s -> {a.out} ({os.path.getsize(a.out) / 1e6:.1f} MB)")
     for k, r in rep['players'].items():
         print('  ', k, {x: r[x] for x in ('path_err_med', 'path_err_max', 'leg_over_max', 'arm_over_max', 'cost')}, 'jumps', len(r['jumps']), 'v33', r['v33_windows'])
