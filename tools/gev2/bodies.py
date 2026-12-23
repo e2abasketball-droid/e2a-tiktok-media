@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""E2A Graphics Engine V2: from a play to the final bodies and ball, in one command.
+
+  python3 tools/gev2/bodies.py gev2-spain gev2-hammer            ids of template/tactical/plays (or paths of play files)
+  python3 tools/gev2/bodies.py --all                             the five GEV2 scenarios and the five plays of the benchmark
+  options: --out DIR (default $GEV2_ANIM or /tmp/gev2/anim)  --jobs 3  --keep-v33 (reuse an existing V3.3 bake)
+
+play JSON -> V3.3 bake (whole-body shots and layups, hand intentions) -> M2 bodies (captured motion, planted feet) -> physical ball
+fitted to the hands -> judges. Writes <id>.v33.anim.json, <id>.m2.anim.json, <id>.anim.json (final, the one to render) and
+<id>.bodies.json (figures of the slide detector and the ball validator for all three stages). Exit code 1 = a stage failed or the final
+file has ball errors. The judges find errors, they do not approve a video.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+PLAYS = os.path.join(REPO, 'template', 'tactical', 'plays')
+SCENARIOS = ['gev2-spain', 'gev2-hammer', 'gev2-zone23', 'gev2-iso', 'gev2-rotation']
+CLASSIC = ['spain-a-roll-ss', 'hammer-a-skip-ss', 'zo-main', 'e2al9-iso', 'lab-lm-right-v4']
+
+
+def run(cmd, cwd=REPO, ok=(0,)):
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if p.returncode not in ok:
+        raise RuntimeError('%s\n%s' % (' '.join(cmd), (p.stdout + p.stderr)[-1500:]))
+    return p
+
+
+def judge(anim, play, tmp):
+    """Figures of both detectors for one animation file."""
+    out = {}
+    s, v = tmp + '.slide.json', tmp + '.ball.json'
+    run([sys.executable, 'tools/gev2/motion/slide.py', '--json', s, anim], ok=(0, 1))
+    run([sys.executable, 'tools/gev2/ball/validate.py', anim, '--play', play, '--json', v], ok=(0, 1))
+    with open(s) as f:
+        out['slide'] = json.load(f)
+    with open(v) as f:
+        out['ball'] = json.load(f)
+    os.remove(s)
+    os.remove(v)
+    return out
+
+
+def one(ref, a):
+    play = ref if ref.endswith('.json') else os.path.join(PLAYS, ref + '.json')
+    pid = os.path.basename(play)[:-5]
+    o = lambda ext: os.path.join(a.out, pid + ext)      # noqa: E731
+    t0 = time.time()
+    rep = {'play': pid, 'seconds': {}}
+    try:
+        if not (a.keep_v33 and os.path.exists(o('.v33.anim.json'))):
+            run(['node', '--experimental-strip-types', '--no-warnings', '--import', '../tools/lab/ball/json_hook.mjs', 'scripts/gev2-bake-v33.mts',
+                 os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60'], cwd=os.path.join(REPO, 'template'))
+        rep['seconds']['v33'] = round(time.time() - t0, 1)
+        t = time.time()
+        run([sys.executable, 'tools/gev2/motion/compile.py', '--play', play, '--base', o('.v33.anim.json'), '--out', o('.m2.anim.json'),
+             '--report', o('.m2.report.json')])
+        rep['seconds']['m2'] = round(time.time() - t, 1)
+        t = time.time()
+        run([sys.executable, 'tools/gev2/ball/refit.py', '--play', play, '--anim', o('.m2.anim.json'), '--out', o('.anim.json'),
+             '--report', o('.ball.report.json')])
+        rep['seconds']['ball'] = round(time.time() - t, 1)
+        t = time.time()
+        for stage, ext in (('v33', '.v33.anim.json'), ('m2', '.m2.anim.json'), ('final', '.anim.json')):
+            rep[stage] = judge(o(ext), play, o('.' + stage + '.tmp'))
+        rep['seconds']['judges'] = round(time.time() - t, 1)
+    except RuntimeError as e:
+        rep['failed'] = str(e)
+    with open(o('.bodies.json'), 'w') as f:
+        json.dump(rep, f, indent=1)
+    return rep
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('plays', nargs='*')
+    ap.add_argument('--all', action='store_true')
+    ap.add_argument('--out', default=os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'))
+    ap.add_argument('--jobs', type=int, default=3)
+    ap.add_argument('--keep-v33', action='store_true')
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    refs = a.plays or (SCENARIOS + CLASSIC if a.all else [])
+    if not refs:
+        ap.error('no plays')
+    bad = 0
+    with ThreadPoolExecutor(a.jobs) as ex:
+        for r in ex.map(lambda x: one(x, a), refs):
+            bad += summary(r)
+    sys.exit(1 if bad else 0)
+
+
+def summary(r):
+    if 'failed' in r:
+        print('%-20s FAILED %s' % (r['play'], r['failed']))
+        return 1
+    print('%-20s %s' % (r['play'], json.dumps(r['seconds'])))
+    err = 0
+    for st in ('v33', 'm2', 'final'):
+        b = r[st]['ball']
+        n = b.get('errors', b.get('n_errors'))
+        n = len(n) if isinstance(n, list) else n
+        print('   %-6s ball errors %s' % (st, n))
+        err = n
+    return 1 if err else 0
+
+
+if __name__ == '__main__':
+    main()

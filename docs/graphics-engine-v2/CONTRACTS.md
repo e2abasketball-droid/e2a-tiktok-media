@@ -33,13 +33,44 @@ JSON; arrays are base64 of little-endian typed arrays, frame-major. Reader, writ
 Play space: metres, x across, y from the baseline to half court, z up, hoop at (0, 1.575, 3.05), backboard plane y = 1.2.
 three.js position = (x, z, -y); quaternion = (qx, qz, -qy, qw). A rest pose faces -y, left side at +x.
 
+### 1b. Hands (optional, additive)
+`players[id].hands` = `{"grip.L": base64 uint8[n], "open.L": ..., "flick.L": ..., "fist.L": ..., "grip.R": ...}`, value / 255 = weight 0..1,
+absent = 0. All weights 0 = the relaxed rest hand of the mesh. The names are also the morph target names of the athlete GLB
+(`E2A_skin`), so a renderer copies the weights by name and ignores a name it does not know.
+| name | hand |
+|---|---|
+| `grip` | fingers spread and bent as on a ball of 24.2 cm: holding, dribbling, catching, gathering |
+| `open` | flat palm, fingers long and a little spread: defence, contest, asking for the ball, passing follow-through |
+| `flick` | fingers together pointing down with the wrist: follow-through of a shot |
+| `fist` | closed hand: screener, sprint |
+
+### 1c. One command
+`python3 tools/gev2/bodies.py <play ids>`: play -> V3.3 bake -> M2 bodies -> physical ball -> judges. `<id>.anim.json` is the file to render.
+
 ## 2. Athlete meshes
 Skinned GLB with the 27 bones above (same names, hierarchy and rest frames as `e2a-off-v32.rig.json`; a profile with other
 proportions ships its own rig JSON next to the GLB). Mesh and material names are API: `E2A_skin E2A_jersey E2A_shorts E2A_trim
 E2A_sock E2A_shoe E2A_sole E2A_hair E2A_brow E2A_eye E2A_accessory`. Jersey UV: cylinder, front number centred at u = 0.25,
 back number at u = 0.75, v grows downwards. New assets live in `template/public/gev2/`.
 
-## 3. Rules for everybody
+## 3. Tactical intelligence
+`<play>.intel.json` (`tools/gev2/tactics/intel.py`), types in `template/src/gev2/intel.ts`. Effects, cameras, titles and QC read these
+events (play seconds, metres). A graphic never states something that is not in the play or in this file.
+
+## 4. Who owns which code
+| part | files |
+|---|---|
+| world of a shot | `World.ts`, `Gev2Scene.tsx`, `anim.ts` |
+| look: floor, light, arena, grade | `Court.tsx` `lights.ts` `Arena.tsx` `post.ts` `styles.ts` `kits.ts` `shader.ts` |
+| athletes | `Athlete.tsx` `cast.ts`, `tools/gev2/athletes/`, `public/gev2/athletes/` |
+| tactical effects | `floorLayer.ts` `fx.ts` `vfx/` |
+| editing: titles, transitions, sports graphics, identity, export | `edit/`, `entry.tsx` |
+| cameras | `cam/` |
+| bodies and ball | `tools/gev2/motion/` `tools/gev2/ball/` `tools/gev2/bodies.py` `tools/gev2/anim.py` |
+| quality control | `tools/gev2/qc/` |
+| Cycles | `tools/gev2/cycles/` |
+
+## 5. Rules for everybody
 - PUBLIC repository: no secrets, personal data, third-party footage or frames, real player likeness. Third-party data only with a
   licence that allows commercial use, written down in `docs/graphics-engine-v2/LICENSES.md`.
 - Opt-in only. Do not edit existing plays, engine defaults, brand assets or anything under `media/`.

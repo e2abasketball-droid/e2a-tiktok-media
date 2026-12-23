@@ -124,7 +124,7 @@ def detect_floors(z, fps, i0, i1, zmax=0.34):
     for i in range(max(i0, 1), min(i1, len(z) - 2) + 1):
         if z[i] < zmax and z[i] <= z[i - 1] and z[i] < z[i + 1]:
             vd = (z[i - 2] - z[i - 1]) * fps + G * 1.5 / fps if i >= 2 else 4.0
-            vu = (z[i + 2] - z[i + 1]) * fps + G * 1.5 / fps
+            vu = (z[i + 2] - z[i + 1]) * fps + G * 1.5 / fps if i + 2 < len(z) else 4.0
             if vd > 0.8 and vu > 0.8:   # intersection of the falling line from i-1 and the rising line to i+1 (relative to i)
                 x = ((z[i - 1] - z[i + 1]) - vd * 1 / fps + vu * 1 / fps) / (vd + vu)
                 out.append((i + float(np.clip(x * fps, -0.9, 0.9))) / fps)
