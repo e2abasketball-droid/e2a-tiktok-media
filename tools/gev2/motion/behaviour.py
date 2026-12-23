@@ -6,7 +6,8 @@
 contest     every shot: defenders with the pelvis within 2 m of the shooter at the release. hand = highest wrist over its shoulder (m), gap = smallest
             distance between the two bodies (capsules, m) from 0.2 s before the release to 0.6 s after it, both = lands on both feet within 0.08 s
 stance      the handler while he dribbles slower than 1.2 m/s: hip height as a share of standing, ankle distance, ball to pelvis (horizontal, m)
-screen      authored screens: seconds from the authored start to the last foot down (negative = earlier), ankle distance, feet moved while it is set
+screen      authored screens: seconds from the authored start to the last foot down (negative = earlier), the same to the contact with the defender,
+            ankle distance and largest foot movement (m) between the two
 overlap     frames in which two bodies are more than 3 cm inside each other (trunk, head, thighs, shins)
 """
 import argparse
@@ -20,6 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..'))]
 from anim import ROOT, Anim, Rig  # noqa: E402
 from mx import gauss, segdist  # noqa: E402
+from plan import contacts  # noqa: E402
+from track import sample_track  # noqa: E402
 
 FPS = 60
 BODY = (('trunk', 'pelvis', 'neck', 0.135), ('head', 'neck', 'head', 0.10), ('thighL', 'hipL', 'knL', 0.075), ('thighR', 'hipR', 'knR', 0.075),
@@ -85,22 +88,25 @@ def judge(A, play):
                 continue
             out['stance'].append(dict(who=k, seconds=round(float(m.sum()) / FPS, 2), hip=round(float(np.median(J[k]['pelvis'][m, 2])) / H[k], 3), ankles=round(float(np.median(np.linalg.norm((J[k]['anL'] - J[k]['anR'])[m, :2], axis=1))), 2),
                                       ball=round(float(np.median(np.linalg.norm((A.ball.pos - J[k]['pelvis'])[m, :2], axis=1))), 2)))
+    tr = {p['id']: sample_track(play['tracks'][p['id']], np.minimum(np.arange(n) / FPS, play['duration'])) for p in play['players']}
+    hit = {(s, k, f0): c for s, k, f0, _, c in contacts(play, tr, n)}
     for k, acts in (play.get('actions') or {}).items():
         for a in acts:
-            if a['type'] != 'screen' or k not in J:
+            if a['type'] != 'screen' or k not in J or a.get('face') not in J:
                 continue
-            f0, f1 = int(a['from'] * FPS), min(n - 1, int(a['to'] * FPS))
+            foe, f0, f1 = a['face'], int(a['from'] * FPS), min(n - 1, int(a['to'] * FPS))
+            c = hit.get((k, foe, f0))
             pl = planted(J[k], 'L') & planted(J[k], 'R')
             i = f0
             while i > 0 and pl[i - 1] and pl[i]:
                 i -= 1
             while i < f1 and not pl[i]:
                 i += 1
-            mv = max(float(np.linalg.norm(np.ptp(J[k]['toe' + x][max(i, f0):f1 - 6, :2], axis=0))) if f1 - 6 > max(i, f0) else 0.0 for x in 'LR')
-            foe = a.get('face') if a.get('face') in J else None
-            g = float(gap(J[k], J[foe], sc[k], sc[foe], w=slice(f0, f1)).min()) if foe else None
-            out['screens'].append(dict(who=k, on=foe, t=a['from'], set=round(i / FPS - a['from'], 2), ankles=round(float(np.median(np.linalg.norm((J[k]['anL'] - J[k]['anR'])[f0:f1, :2], axis=1))), 2), feet_moved=round(mv, 3),
-                                       gap=None if g is None else round(g, 3)))
+            e = min(f1, c if c is not None else f1 - 6)
+            mv = max(float(np.linalg.norm(np.ptp(J[k]['toe' + x][i:e, :2], axis=0))) if e > i + 2 else 0.0 for x in 'LR')
+            w = slice(i, max(i + 1, e))
+            out['screens'].append(dict(who=k, on=foe, t=a['from'], set=round(i / FPS - a['from'], 2), contact=None if c is None else round(c / FPS - a['from'], 2),
+                                       ankles=round(float(np.median(np.linalg.norm((J[k]['anL'] - J[k]['anR'])[w, :2], axis=1))), 2), feet_moved=round(mv, 3), gap=round(float(gap(J[k], J[foe], sc[k], sc[foe], w=slice(f0, f1)).min()), 3)))
     ids = list(A.players)
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:

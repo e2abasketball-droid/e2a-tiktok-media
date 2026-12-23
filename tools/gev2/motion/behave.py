@@ -16,6 +16,7 @@ from plan import FPS, LA, TO, bump
 from retarget import REST
 
 G = 9.81
+UP_SIDE = (0.25, 0.9)        # a contesting hand rises beside the own body, not through the shooter
 
 
 def hermite(p0, v0, p1, v1, T, t):
@@ -121,8 +122,9 @@ def open_hand(rig, s, qh, curl=0.10):
             'thumb': qmul(qh, np.broadcast_to(axang(ta, np.array(0.05)), qh.shape))}
 
 
-def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None):
-    """arm of side s along `way` (n, 3) from its shoulder, `share` of its length, fingers along the arm (or `fingers`), palm towards `palm`"""
+def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None, via=(1.0, 0.35)):
+    """arm of side s along `way` (n, 3) from its shoulder, `share` of its length, fingers along the arm (or `fingers`), palm towards `palm`.
+    via = (forward, outward): side on which a hand passes the shoulder on its way"""
     n = len(qc)
     P = fk(rig, qc, hips, sc)
     ua, fo, ha = (rig.index[f'{b}.{s}'] for b in ('upperarm', 'forearm', 'hand'))
@@ -141,7 +143,7 @@ def reach(rig, qc, hips, sc, s, way, share, palm, w, curl=0.10, fingers=None):
     cl = np.linalg.norm(c, axis=1, keepdims=True)
     w = np.asarray(w, float)
     u = w[:, None]
-    d = unit(c / np.maximum(cl, 1e-6) * (1 - u) + way * u + (fwd + 0.35 * out) * 1.6 * u * (1 - u) * (1 - (c / np.maximum(cl, 1e-6) * way).sum(-1, keepdims=True)) / 2)
+    d = unit(c / np.maximum(cl, 1e-6) * (1 - u) + way * u + (via[0] * fwd + via[1] * out) * 1.6 * u * (1 - u) * (1 - (c / np.maximum(cl, 1e-6) * way).sum(-1, keepdims=True)) / 2)
     qhb = mixc(qc[:, IX[f'hand.{s}']], qh, w)
     fr_ = np.broadcast_to((np.array(fr['palm']) - np.array(fr['W'])) * sc, (n, 3))
     tgt = P[:, IX[f'upperarm.{s}']] + d * (cl * (1 - u) + (L * share)[:, None] * u) + qrot(qhb, fr_)
@@ -180,11 +182,11 @@ def contest_arms(rig, qc, hips, sc, r, ball, shooter):
         P = fk(rig, qc, hips, sc)
         if r['both']:
             way = 1.0 * zz + 0.13 * fw + 0.10 * sg * lf
-            qc = reach(rig, qc, hips, sc, s, np.broadcast_to(way, (n, 3)), 0.985, palm, w)
+            qc = reach(rig, qc, hips, sc, s, np.broadcast_to(way, (n, 3)), 0.985, palm, w, via=UP_SIDE)
         elif sg == lead:
             d = unit((ball[f0] + 0.10 * zz) - P[:, IX[f'upperarm.{s}']])
             way = 0.80 * zz + 0.36 * d + 0.06 * fw                    # up first, then towards the ball: no swipe at the shooter
-            qc = reach(rig, qc, hips, sc, s, way, 0.985, palm, w)
+            qc = reach(rig, qc, hips, sc, s, way, 0.985, palm, w, via=UP_SIDE)
         else:                                  # the other arm stays beside the own body, away from the shooter: balance, no foul
             way = -0.72 * zz + 0.10 * fw + 0.55 * sg * lf
             qc = reach(rig, qc, hips, sc, s, way, 0.80, 0.4 * fw - 0.7 * sg * lf - 0.3 * zz, 0.9 * w, fingers=-0.55 * zz + 0.55 * fw + 0.35 * sg * lf)
@@ -221,6 +223,39 @@ def guard_arm(rig, qc, hips, sc, w):
     for k, (s, sg) in enumerate((('L', 1), ('R', -1))):
         if w[:, k].max() > 0.01:
             qc = reach(rig, qc, hips, sc, s, 0.80 * fw - 0.62 * zz + 0.30 * sg * lf, 0.70, 0.75 * fw - 0.55 * zz, w[:, k], curl=0.25, fingers=0.62 * fw - 0.42 * sg * lf + 0.28 * zz)
+    return qc
+
+
+def in_front(qc, d, lim):
+    """horizontal direction d (n, 3) turned into the arc of +-lim radians in front of the chest: an arm does not reach through the own body"""
+    cy = gauss(np.unwrap(yaw_of(qc[:, IX['chest']]))[:, None], 4)[:, 0]
+    a = cy + np.clip(wrap(np.arctan2(d[:, 1], d[:, 0]) - cy), -lim, lim)
+    return np.stack([np.cos(a), np.sin(a), np.zeros(len(a))], -1)
+
+
+def ready_hands(rig, qc, hips, sc, f0, src):
+    """the receiver shows his hands before the pass leaves: both palms to the passer (src, n x 3), chest high, elbows bent"""
+    n = len(qc)
+    w = bump(n, f0 - 38, f0 - 14, 14, 8)
+    zz = np.array([0, 0, 1.0])
+    P = fk(rig, qc, hips, sc)
+    d = in_front(qc, gauss(unit((src - P[:, IX['chest']]) * [1, 1, 0]), 5), np.radians(55))
+    lf = np.stack([-d[:, 1], d[:, 0], np.zeros(n)], -1)
+    for s, sg in (('L', 1), ('R', -1)):
+        qc = reach(rig, qc, hips, sc, s, 0.86 * d - 0.24 * zz + 0.02 * sg * lf, 0.66, d + 0.2 * zz, 0.9 * w, curl=0.18, fingers=0.75 * zz + 0.35 * d + 0.25 * sg * lf)
+    return qc
+
+
+def pass_follow(rig, qc, hips, sc, f0, dst, high):
+    """the passer's arms stay on the line of the pass for a third of a second, thumbs down, palms out"""
+    n = len(qc)
+    w = bump(n, f0 + 5, f0 + 18, 4, 18) * (np.arange(n) >= f0 + 1)
+    zz = np.array([0, 0, 1.0])
+    P = fk(rig, qc, hips, sc)
+    d = in_front(qc, gauss(unit((dst - P[:, IX['chest']]) * [1, 1, 0]), 5), np.radians(65))
+    lf = np.stack([-d[:, 1], d[:, 0], np.zeros(n)], -1)
+    for s, sg in (('L', 1), ('R', -1)):
+        qc = reach(rig, qc, hips, sc, s, d + (0.62 if high else 0.02) * zz + 0.05 * sg * lf, 0.96, 0.75 * sg * lf - 0.5 * zz + 0.2 * d, 0.92 * w, fingers=d + (0.25 if high else -0.1) * zz + 0.08 * sg * lf)
     return qc
 
 

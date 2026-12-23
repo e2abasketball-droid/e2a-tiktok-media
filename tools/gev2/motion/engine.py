@@ -380,7 +380,7 @@ def footlock(rig, qc, hips, con, sc, widen=None, held=(), fps=60, reach=0.996, i
             if widen is not None and widen[k].max() > 0:       # a screener stands wide: anchor moved sideways, away from the other foot
                 o = (balls[1 - i][k, :2]).mean(0)
                 dv = A - o
-                A = A + dv / max(np.linalg.norm(dv), 1e-3) * float(np.clip(0.62 * sc - np.linalg.norm(dv), 0, 0.15)) * float(widen[k].mean())
+                A = A + dv / max(np.linalg.norm(dv), 1e-3) * float(np.clip(0.62 * sc - np.linalg.norm(dv), 0, 0.15)) * float(np.percentile(widen[k], 80))
             A = A + np.broadcast_to(shift, 3)[:2]
             y0 = (yaw[k] * w).sum() / w.sum()
             yy = y0 + shrink(yaw[k] - y0, np.radians(14))

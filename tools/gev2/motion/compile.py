@@ -156,6 +156,13 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for k, sgn in ((0, -1), (1, 1)):
             wa[:, k] = np.maximum(wa[:, k], gauss((q.dribble & (q.hand33 == sgn)).astype(float)[:, None], 4)[:, 0])
         wa = np.clip(np.maximum(wa, full[:, None]), 0, 1)
+        for kind, t0, t1, style in q.events:           # hands ready before the pass, long before the V3.3 catch arms take over
+            if kind == 'catch' and style != 'handoff':
+                frm = next((k for k in Q if q.id != k and round(t1, 3) in Q[k].passes), None)
+                if frm and not any(a <= t0 * FPS - 30 < b for a, b, _ in W):
+                    free = 1 - gauss(q.has_ball.astype(float)[:, None], 4)[:, 0]
+                    if free[max(0, int(t0 * FPS) - 50):max(1, int(t0 * FPS) - 8)].min(initial=1) > 0.95:
+                        qc = BH.ready_hands(rig, qc, hips, q.sc, int(round(t0 * FPS)), np.concatenate([Q[frm].root, np.full((n, 1), 1.4)], 1))
         for k, s in enumerate('LR'):
             qc = copy_arm(qc, q.v33, s, wa[:, k])
         scr = gauss((q.screen & (q.speed < 1.2) & ~q.has_ball).astype(float)[:, None], 7)[:, 0] * (1 - wa.max(1))
@@ -256,6 +263,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
             qc = despike(calm_elbows(rig, qc, hips, q.sc))
         for kind, t0, t1, style in q.events:
             f0 = int(round(t0 * FPS))
+            to = Q.get(q.passes.get(round(t0, 3))) if kind == 'pass' else None
+            if to is not None and style != 'handoff' and f0 < n - 12:
+                qc = BH.pass_follow(rig, qc, hips, q.sc, f0, np.concatenate([to.root, np.full((n, 1), 1.4)], 1), style in ('overhead', 'lob', 'skip'))
             if kind in ('shot', 'layup') and f0 < n - 8:
                 side = 'R' if q.dist33[f0 - 1, 1] <= q.dist33[f0 - 1, 0] + 0.03 else 'L'
                 qc = BH.follow_through(rig, qc, hips, q.sc, kind, f0 + 1, np.array([0, 1.575, 3.05]), side)
