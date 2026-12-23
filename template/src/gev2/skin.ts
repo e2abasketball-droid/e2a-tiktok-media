@@ -70,5 +70,5 @@ export const SKIN_LIMIT = (o: SkinLook) => (o.limit > 0 ? `
 export const NO_SPECKS: [string, string][] = [
   ['if (nb < 0.5) return 1.0;', `{ float d = unpackRGBAToDepth(texture2D(shadowMap, shadowCoord.xy)); if (d < shadowCoord.z - 0.0002) { zb += 3.0 * d; nb += 3.0; } }
     if (nb < 0.5) return 1.0;`],
-  ['shadowIntensity);', 'shadowIntensity * mix(1.0, min(1.0, nb / 3.0), smoothstep(3.0 * px, search, (shadowCoord.z - zb) * shadowRadius)));'],
+  ['shadowIntensity);', 'shadowIntensity * mix(1.0, min(1.0, nb / 3.0), smoothstep(min(3.0 * px, 0.5 * search), search, (shadowCoord.z - zb) * shadowRadius)));'],
 ];
