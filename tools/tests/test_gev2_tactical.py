@@ -4,6 +4,7 @@ they are skipped.   python3 tools/tests/test_gev2_tactical.py"""
 import json
 import math
 import os
+import re
 import sys
 import unittest
 
@@ -113,6 +114,14 @@ class Tactical(unittest.TestCase):
             for x in e['shots']:
                 K = x['time']
                 self.assertTrue(all(b[0] > a[0] and b[1] >= a[1] for a, b in zip(K, K[1:])), f'{p}: time runs backwards')
+
+    def test_the_exporter_decides_the_quality(self):
+        """a tier the engine does not know stops the browser, a tier in a shot beats the preset"""
+        names = re.search(r"TIERS: Record<([^,]+), Tier>", open(f'{ROOT}/template/src/gev2/post.ts').read())[1]
+        for p, e in self.E.items():
+            self.assertNotIn('tier', e)
+            self.assertFalse([x for x in e['shots'] if 'tier' in x], p)
+            self.assertIn(f"'{T.Piece(self.S[p], tier='PRODUCTION').edit()['tier']}'", names)
 
     def test_deterministic(self):
         for p, s in self.S.items():

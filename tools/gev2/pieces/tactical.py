@@ -246,7 +246,7 @@ def title(lines, width=0.845, top=176):
 
 # ------------------------------------------------------------------------------------------------ the piece
 class Piece:
-    def __init__(self, story, view='take', tier='FINAL_REEL'):
+    def __init__(self, story, view='take', tier=None):
         self.s, self.view, self.tier, b = story, view, tier, MUSIC['beat']
         self.T, t = {}, 0.0
         for k, n in BEATS.items():
@@ -261,7 +261,7 @@ class Piece:
     # ---- shots
     def spec(self, dur, time, camera, cam, **more):
         n = self.s.name
-        return {'anim': f'gev2/anim/{n}.anim.json', 'play': self.s.play, 'style': 'tacticalPro', 'tier': self.tier, 'fps': FPS, 'duration': round(dur, 4),
+        return {'anim': f'gev2/anim/{n}.anim.json', 'play': self.s.play, 'style': 'tacticalPro', 'fps': FPS, 'duration': round(dur, 4),
                 'time': [[round(a, 4), round(p, 4)] for a, p in time], 'camera': camera, 'cam': cam, 'overrides': {'arena': ROOM, 'court': {'wordSides': False}}, **more}
 
     def board(self, pitch=30, safe=(0.02, 0.02, 0.34, 0.2)):
@@ -414,7 +414,8 @@ class Piece:
         again = round(m1 - start, 3)
         assert abs(again + MUSIC['last'] - m0 - T['closing'][0]) < 0.02, 'the last hit of the track misses the closing card'
         music = [{'src': MUSIC['src'], 'from': start, 'at': 0, 'dur': again + 0.02, 'gainDb': 0, 'fadeIn': 0.05, 'fadeOut': 0.02}, {'src': MUSIC['src'], 'from': m0, 'at': again, 'gainDb': 0, 'fadeIn': 0.02, 'fadeOut': 0.6}] + self.sounds()
-        return {'format': 'reel', 'fps': FPS, 'id': f'{s.name}-tactical-pro', 'shots': shots, 'cuts': [], 'layers': layers, 'audio': music}
+        # quality is not a matter of the lesson: the exporter decides (preset, --tier); a shot with a tier of its own would ignore it
+        return {'format': 'reel', 'fps': FPS, 'id': f'{s.name}-tactical-pro', **({'tier': self.tier} if self.tier else {}), 'shots': shots, 'cuts': [], 'layers': layers, 'audio': music}
 
 
 def main():
@@ -423,7 +424,7 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--anim', default='/tmp/gev2/anim', help='folder with <play>.anim.json (read only)')
     ap.add_argument('--view', default='take', choices=['take', 'classic', 'ball', 'weak'], help='the camera solutions that were compared')
-    ap.add_argument('--tier', default='FINAL_REEL')
+    ap.add_argument('--tier', choices=['DEVELOPMENT', 'PRODUCTION', 'CINEMATIC_GL'], help='default: the preset of the exporter decides')
     a = ap.parse_args()
     s = Story(a.play, a.anim)
     e = Piece(s, a.view, a.tier).edit()
