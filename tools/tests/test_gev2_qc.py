@@ -79,6 +79,22 @@ def test_sole_under_the_floor_is_found():
     assert f['level'] == 'FAIL' and abs(f['play_t'] - 20 / 60) < 0.02
 
 
+def flight(sec, hang=0.0):
+    """one jump; `hang` = seconds of it in which he holds the ring"""
+    q, h = TM.standing(120)
+    t = np.arange(120) / TM.FPS - 0.3
+    h[:, 2] += np.where((t > 0) & (t < sec), 0.3, 0)
+    A = synth((q, h, 'O'))
+    A.extra = {'ball': {'events': [{'k': 'release', 't': 0.6, 'who': 'O0', 'what': 'dunk'}, {'k': 'hang', 't': 0.7, 't1': 0.7 + hang}]}} if hang else None
+    return [f for f in JB.feet(A)[0] if f['code'] == 'floats']
+
+
+def test_a_long_flight_is_found_and_a_hang_on_the_ring_is_not_flight():
+    assert not flight(0.7) and flight(0.88)[0]['level'] == 'WARN' and flight(1.17)[0]['level'] == 'FAIL'
+    f, = flight(1.17, 0.29)
+    assert f['level'] == 'WARN' and abs(f['value'] - 0.88) < 0.04 and 'on the ring' in f['text']
+
+
 def two(gap):
     (q, h), (r, k) = TM.standing(60), TM.standing(60)
     k = k + [0, gap, 0]                                                            # one behind the other: the arms of the rest pose stand out to the sides

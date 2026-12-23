@@ -13,12 +13,23 @@ SINK = 0.012                             # m, sole under the floor
 DEEP = {'core': (0.05, 0.09), 'limb': (0.07, 0.11)}
 CORE = ('trunk', 'head', 'thighL', 'thighR', 'shinL', 'shinR')
 HOLD = 0.05                              # s, shorter than that nobody sees it
+AIR_WARN, AIR_FAIL = 0.80, 0.95          # s without a foot on the floor: a jump of 0.78 m (very good) and of 1.11 m (the best there are)
 SIZE = {'trun': 9, 'head': 7, 'thig': 6, 'shin': 5, 'uppe': 4, 'fore': 3, 'foot': 2, 'hand': 1}
 
 
 def part(n):
     side = {'L': 'left ', 'R': 'right '}.get(n[-1], '')
     return side + (n[:-1] if side else n).replace('upperarm', 'upper arm')
+
+
+def hanging(A, pid):
+    """[(from, to)] seconds in which a player hangs on the ring after a dunk (events of motion/dunk.py): held up, not flying"""
+    who, out = None, []
+    for e in ((A.extra or {}).get('ball') or {}).get('events') or []:
+        who = e.get('who', who)
+        if e['k'] == 'hang' and who == pid:
+            out.append((e['t'], e['t1']))
+    return out
 
 
 def feet(A):
@@ -33,8 +44,14 @@ def feet(A):
         for a, b in runs(z < -SINK):
             out.append(find('bodies', 'FAIL' if z[a:b].min() < -0.03 or b - a > 0.2 * A.fps else 'WARN', 'sinks', f'{pid}: sole {-z[a:b].min() * 100:.1f} cm under the floor for {(b - a) / A.fps:.2f} s', play_t=a / A.fps, value=-z[a:b].min()))
         if m['float_frames']:
-            a, b = max(runs(z > 0.05), key=lambda r: r[1] - r[0])
-            out.append(find('bodies', 'FAIL', 'floats', f'{pid}: both feet off the floor for {(b - a) / A.fps:.2f} s', play_t=a / A.fps, value=(b - a) / A.fps))
+            held = hanging(A, pid)
+            on_ring = lambda r: sum(max(0.0, min(t1, r[1] / A.fps) - max(t0, r[0] / A.fps)) for t0, t1 in held)      # noqa: E731
+            r = max(runs(z > 0.05), key=lambda r: (r[1] - r[0]) / A.fps - on_ring(r))
+            ring = on_ring(r)
+            air = (r[1] - r[0]) / A.fps - ring
+            if air > AIR_WARN:
+                out.append(find('bodies', 'FAIL' if air > AIR_FAIL else 'WARN', 'floats',
+                                f'{pid}: in the air for {air:.2f} s' + (f', plus {ring:.2f} s on the ring' if ring else ''), play_t=r[0] / A.fps, value=air))
         if m['limit_frames'] > 2:
             out.append(find('bodies', 'WARN', 'joint limit', f"{pid}: {', '.join(f'{k} {v}' for k, v in m['limits'].items())} frames beyond the joint limit", value=m['limit_frames']))
         for t in pop_times(A, pid)[:3]:
