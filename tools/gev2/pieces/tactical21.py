@@ -42,8 +42,19 @@ OPEN = 0.85
 HOOK = 1.95
 #: beats of the track that are played (first, last): a strong bar, the phrase before the quiet part, the quiet part under the stops, the climax on the shot, its end under the last hit
 SCORE = {'src': 'music/cinematic/cine-01.mp3', 'parts': [(8, 12), (16, 44), (52, 60)]}
+#: the camera stands on the strong side, high, and goes with the ball to the weak side: degrees round the floor (0 = from half court, 90 = straight across), from straight above, lens
+YAW = {'open': 47, 'help': 72, 'shot': 86, 'net': 101}
+PITCH = {'open': 72, 'help': 64, 'shot': 58, 'net': 62}
+LENS = {'open': 23, 'shot': 26}
+#: where the group sits when the picture is higher than it needs (0 = low: more of the hall above, 1 = high: more floor below)
+REST = {'catch': 0.6, 'shot': 0.6, 'net': 0.35}
+#: seconds the camera looks ahead and back, softness of its way: the possession, the replay
+SMOOTH = [(0.25, 0.5), (0.15, 0.55)]
 NUM = {'O1': 4, 'O2': 11, 'O3': 23, 'O4': 8, 'O5': 15, 'X1': 7, 'X2': 10, 'X3': 21, 'X4': 9, 'X5': 14}
 RIM = T.RIM
+#: bones and the thickness of the flesh round them, metres: what hides a ball
+FLESH = [('hipL', 'knL', 0.1), ('hipR', 'knR', 0.1), ('knL', 'anL', 0.065), ('knR', 'anR', 0.065), ('shL', 'elL', 0.055), ('shR', 'elR', 0.055), ('elL', 'wrL', 0.045), ('elR', 'wrR', 0.045),
+         ('pelvis', 'chest', 0.18), ('chest', 'neck', 0.17), ('neck', 'head', 0.11)]
 
 
 class Story(T.Story):
@@ -55,11 +66,12 @@ class Story(T.Story):
         self.guard = self.near_ball                                   # the beaten man
         self.rotator, self.late = self.chasers[0]['d'], self.chasers[-1]['d']      # who takes the free man, who has to run back
         a = self.beaten
-        # advantage: the last moment in which the way to the rim is still as wide open as it gets (within 8 %) and he is not behind the ball yet
+        # advantage: the last moment in which the way to the rim is still as wide open as it gets (within 8 %), he is not behind the ball yet and the camera sees the ball (from the strong side
+        # it is behind the body of the dribbler for half of every bounce: a duel without a ball says nothing)
         ts = np.arange(a['t0'], min(a['t1'], a['t0'] + 0.8), 0.02)
         off = [self.off(t) for t in ts]
         best = max(o for o, u in off if u > 0.02)
-        self.t1 = round(float(max(t for t, (o, u) in zip(ts, off) if u > 0.02 and o >= 0.92 * best)), 3)
+        self.t1 = round(float(max(t for t, (o, u) in zip(ts, off) if u > 0.02 and o >= 0.92 * best and self.seen(t, YAW['open'] + 4, PITCH['open']) > 0.9)), 3)
         self.t2 = round(min(self.M.get('help.set', self.t_key - 0.2) + 0.12, self.t_key - 0.09), 3)
         self.t3 = round(self.last['t0'] - 0.015, 3)
         self.release = self.shot['t0']
@@ -73,6 +85,18 @@ class Story(T.Story):
 
     def gap(self, a, b, t):
         return float(math.dist(self.ground(a, t), self.ground(b, t)))
+
+    def seen(self, t, yaw, pitch, rad=0.085):
+        """share of the ball that no body hides from a camera with this view: nine rays against the bones with their flesh"""
+        (f, u, r), q, k = T.axes(yaw, pitch), self.ball(t), self.frame(t)
+        A, B, w = (np.array(x) for x in zip(*((J[a][k], J[b][k], g) for J in self.J.values() for a, b, g in FLESH)))
+        P = A[:, None] + (B - A)[:, None] * np.linspace(0, 1, 9)[None, :, None]                            # points on the bones
+        free = 0
+        for a in range(9):
+            v = P - (q if a == 8 else q + rad * (r * math.cos(a * math.pi / 4) + u * math.sin(a * math.pi / 4)))
+            z = v @ f                                                                                      # < 0: nearer to the camera than the ball
+            free += not ((np.linalg.norm(v - z[..., None] * f, axis=-1) < w[:, None]) & (z < -0.05)).any()
+        return free / 9
 
     def off(self, t):
         """the beaten man: metres beside the straight way ball handler - rim, share of that way at which he stands"""
@@ -194,7 +218,8 @@ def follow(s, K, length, need, yaw, pitch, fov, look=0.5, calm=0.42):
             r = T.fit(L, y, p, v, q(i / FPS)['safe'], rest=q(i / FPS).get('rest', 0.2))
             pos.append(np.array(r['target']) - T.axes(y, p)[0] * r['dist'])
             D.append(r['dist'])
-        P, E = sm(np.array(pos)), sm(np.array(D)[:, None])[:, 0]
+        # the angles get the same softness as the place: otherwise the lens turns before the camera has moved and whoever stands at the edge is lost
+        P, E, ang = sm(np.array(pos)), sm(np.array(D)[:, None])[:, 0], sm(np.array(ang, float))
         if any(bowl(x, y) > LED_RING for x, y, z in P):
             wide += 1
         elif any(z < deck(x, y) + 1.5 for x, y, z in P):
@@ -245,10 +270,12 @@ class Film:
         self.A = K
         c = lambda t: t - p0
         wide = [s.handler, s.guard, s.helper, s.open_man]
-        top, low, go = (0.05, 0.05, 0.27, 0.13), (0.045, 0.045, 0.14, 0.13), (0.05, 0.12, 0.13, 0.15)
-        need = [(0, {'ids': [s.handler, s.guard], 'safe': (0.13, 0.13, 0.27, 0.36)}), (OPEN, {'ids': wide, 'safe': top}), (1.6, {'ids': wide, 'safe': low}), (c(s.t_key - 0.6), {'ids': [s.handler, s.helper, s.open_man, s.rotator, s.shooter], 'safe': go}),
-                (c(s.first['t1'] - 0.1), {'ids': [s.open_man, s.shooter, s.rotator, s.late], 'safe': go}), (c(s.last['t1']), {'ids': [s.shooter, s.late], 'rim': True, 'safe': go, 'extra': self.arc()})]
-        cam = follow(s, K, d, need, [(0, -106), (c(s.t_key), -104), (c(s.release + 0.3), -86)], [(0, 71)], [(0, 27)], calm=0.5)
+        net = (0.04, 0.08, 0.16, 0.14)
+        top, low, go = (0.05, 0.05, 0.27, 0.09), (0.045, 0.045, 0.14, 0.10), (0.06, 0.09, 0.12, 0.14)
+        need = [(0, {'ids': [s.handler, s.guard], 'safe': (0.1, 0.1, 0.38, 0.2)}), (OPEN, {'ids': wide, 'safe': top}), (1.6, {'ids': wide, 'safe': low}), (c(s.t_key - 0.35), {'ids': [s.handler, s.helper, s.open_man, s.rotator], 'rim': True, 'safe': go}),
+                (c(s.t_key), {'ids': [s.open_man, s.shooter, s.rotator, s.late], 'safe': go, 'rest': REST['catch']}), (c(s.last['t1']), {'ids': [s.shooter, s.late], 'safe': (0.17, 0.09, 0.12, 0.14), 'rest': REST['shot']}), (c(s.release + 0.2), {'ids': [s.shooter], 'rim': True, 'safe': net, 'rest': REST['net'], 'extra': self.arc()})]
+        turn, high = [(0, YAW['open']), (c(s.t1 - 0.25), YAW['open'] + 5), (c(s.first['t1'] + 0.1), YAW['shot']), (c(s.release), YAW['shot']), (c(s.make) + 0.2, YAW['net'])], [(0, PITCH['open']), (c(s.t1 - 0.25), PITCH['open']), (c(s.first['t1'] + 0.1), PITCH['shot']), (c(s.release), PITCH['shot']), (c(s.make), PITCH['net'])]
+        cam = follow(s, K, d, need, turn, high, [(c(s.t1), LENS['open']), (c(s.first['t1']), LENS['shot'])], *SMOOTH[0])
         ess = [{'ids': wide, 't0': p0, 't1': s.t_key}, {'ids': [s.open_man, s.rotator, s.shooter, s.late], 't0': s.t_key, 't1': s.last['t1']}, {'ids': [s.shooter, s.late], 't0': s.last['t1'], 't1': s.make + 0.3}]
         return self.spec(d, K, cam, 'tactical', 'the whole possession once at real speed, seen along the pass: nobody who matters is hidden', ess, floor=self.ball_ring(p0, s.release, c), fx=self.trail((HOOK, d - 2 * self.half)))
 
@@ -261,6 +288,36 @@ class Film:
             if all(max(0, min(x1, b[2]) - max(x0, b[0])) * max(0, min(y1, b[3]) - max(y0, b[1])) < most * (x1 - x0) * (y1 - y0) for b in (T.bounds(r, s.body(i, t)) for i in s.J)):
                 return k * 0.05
         return 0.5
+
+    def spot(self, cam, K, d, o, clip, size=0.6, most=0.12):
+        """the quiet place on the floor for the figure of the distance d - o during the whole clip: beside its rule and never farther from it than the painter allows, nobody before it, nothing
+        under it, as near to the middle as possible (the camera then takes it into the picture). None when there is no such place: then the painter puts the figure into the rule"""
+        s, best = self.s, (1e9, None)
+        look = []
+        for c in np.arange(clip[0] + 0.1, clip[1], 0.1):
+            r, t = cam[min(len(cam) - 1, int(round(c * FPS)))]['rig'], play_at(K, c)
+            look.append((r, s.ground(d, t), s.ground(o, t), [T.bounds(r, s.body(i, t)) for i in s.J]))
+        a, b = look[0][1], look[0][2]
+        L = float(np.linalg.norm(b - a))
+        u = (b - a) / L
+        n = np.array([-u[1], u[0]])
+        for k in np.arange(0.3, 1.0, 0.05):
+            for off in np.arange(-0.85, 0.86, 0.1):
+                m, hide, cost = a + u * L * k + n * off, 0.0, abs(k - 0.5)
+                for r, p, q, B in look:
+                    dn, rt = T.edges(r)
+                    v = (q - p) / np.linalg.norm(q - p)
+                    w = np.array([-v[1], v[0]])
+                    far = abs(float((m - p) @ w))
+                    if far > 0.6 + size / 2 - 0.05:
+                        cost = 1e9
+                        break
+                    cost += max(0.0, size * 1.06 * abs(float(w @ rt)) + size * 0.5 * abs(float(w @ dn)) + 0.04 - far)      # the rule does not run through the figure
+                    x0, y0, x1, y1 = T.word(r, m, size)
+                    hide = max([hide] + [max(0, min(x1, g[2]) - max(x0, g[0])) * max(0, min(y1, g[3]) - max(y0, g[1])) / ((x1 - x0) * (y1 - y0)) for g in B])
+                if cost < 1e8 and hide <= most and cost < best[0]:
+                    best = (cost, [round(float(x), 2) for x in m])
+        return best[1]
 
     @staticmethod
     def trail(*clips):
@@ -299,18 +356,26 @@ class Film:
         S = self.stops = [round(c(t - 0.002) + HOLD / 2, 3) for t in (s.t1, s.t2, s.t3)]
         one, two = [s.handler, s.guard, s.helper, s.open_man], [s.handler, s.helper, s.open_man, s.rotator]
         three = [s.open_man, s.shooter, s.rotator, s.late]
-        first, safe, near, low = (0.0, 0.17, 0.205, 0.125), (0.045, 0.045, 0.205, 0.13), (0.08, 0.1, 0.17, 0.22), (0.05, 0.11, 0.13, 0.2)
+        first, safe, near, low = (0.045, 0.045, 0.2, 0.115), (0.045, 0.045, 0.205, 0.10), (0.08, 0.1, 0.17, 0.20), (0.04, 0.08, 0.17, 0.14)
         end = c(s.release)
-        # the figure between the helper and his man lies near the left edge: its whole width has to be in the picture as well
-        side = T.edges({'yaw': -107, 'pitch': 71})[1]
-        room = [[*(T.figure_at({'yaw': -107, 'pitch': 71}, s.ground(s.helper, s.t2), s.ground(s.open_man, s.t2), 0.75) - side * 1.15), 0]]
-        need = [(0, {'ids': one[:3], 'safe': first}), (c(s.help['t0'] - 0.8) + 0.35, {'ids': one, 'safe': first}), (S[0] + 0.75, {'ids': two, 'safe': safe, 'extra': room}), (S[1] + 0.85, {'ids': [*three, s.handler], 'safe': safe}), (S[1] + 1.35, {'ids': three, 'safe': (0.03, 0.03, 0.205, 0.13)}),
-                (S[2] + HOLD / 2 + 0.5, {'ids': [s.shooter, s.late], 'safe': near}), (end + 0.3, {'ids': [s.shooter], 'rim': True, 'safe': low, 'extra': self.arc()})]
-        cam = follow(s, K, d, need, [(0, -92), (S[0] - 0.3, -107), (S[2], -107), (end, -101), (c(s.make), -91)], [(0, 71)], [(0, 27)], calm=0.55)
+        need = [(0, {'ids': one[:3], 'safe': first}), (c(s.help['t0'] - 0.8) - 0.1, {'ids': one, 'safe': first}), (S[0] + 0.75, {'ids': [*two, s.guard], 'rim': True, 'safe': (0.045, 0.06, 0.2, 0.1)}), (S[1] + 0.85, {'ids': three, 'safe': (0.045, 0.075, 0.205, 0.10), 'rest': REST['catch']}),
+                (S[2] + HOLD / 2 + 0.5, {'ids': [s.shooter, s.late], 'safe': near, 'rest': REST['shot']}), (end + 0.35, {'ids': [s.shooter], 'rim': True, 'safe': low, 'rest': REST['net'], 'extra': self.arc()})]
+        turn, high = [(0, YAW['open']), (S[1], YAW['help']), (S[2], YAW['shot']), (end, YAW['shot']), (c(s.make), YAW['net'])], [(0, PITCH['open']), (S[1], PITCH['help']), (S[2], PITCH['shot']), (end, PITCH['shot']), (c(s.make), PITCH['net'])]
+        shoot = lambda: follow(s, K, d, need, turn, high, [(S[0], LENS['open']), (S[1], LENS['shot'])], *SMOOTH[1])
+        # the figure of the third stop has its own place on the free floor, one until the catch and one beside the shooter while he shoots: the camera keeps both in the picture
+        cam, dn, rt, on = shoot(), *T.edges({'yaw': YAW['shot'], 'pitch': PITCH['shot']}), round(c(s.last['t1']), 3)
+        late = [[round(S[2] - HOLD / 2 - INTO, 3), on], [round(on + 0.04, 3), round(end + 0.08, 3)]]
+        spots = self.spots = [self.spot(cam, K, s.late, s.shooter, x) for x in late]
+        for q in need:
+            k = 0 if S[1] + 0.8 < q[0] < S[2] else 1 if S[2] < q[0] < end else None
+            if k is not None and spots[k]:
+                q[1]['extra'] = [[*(np.array(spots[k]) + rt * 0.66 * x + dn * 0.33 * y), 0] for x in (-1, 1) for y in (-1, 1)]
+        cam = shoot()
         a, h, r = [(round(x - HOLD / 2 - INTO, 3), round(x + HOLD / 2 + OUT, 3)) for x in S]
         floor = [{'painter': 'advantagePulse', 'args': {'a': s.handler, 'd': s.guard}, 'clip': [a[0], a[1]], 'in': 0.1, 'out': 0.24},
                  {'painter': 'helpCommit', 'args': {'d': s.helper, 'man': s.open_man, 't0': round(s.help['t0'], 3), 't1': round(s.t2, 3), 'number': True}, 'clip': [round(h[0] + self.wait(cam, K, s.helper, s.open_man, h[0]), 3), h[1]], 'in': 0.1, 'out': 0.24},
-                 {'painter': 'chase', 'args': {'d': s.late, 'o': s.shooter, 'from': round(s.chasers[-1]['t0'] - 0.5, 3), 'size': 0.6}, 'clip': [r[0], round(c(s.release + 0.08), 3)], 'in': 0.1, 'out': 0.2}]
+                 *({'painter': 'chase', 'args': {'d': s.late, 'o': s.shooter, 'from': round(s.chasers[-1]['t0'] - 0.5, 3), 'size': 0.6, **({'at': p} if p else {}), **({'open': 'still'} if k else {})}, 'clip': x, 'in': 0.02 if k else 0.1, 'out': 0.2 if k else 0.02}
+                   for k, (x, p) in enumerate(zip(late, spots)))]
         ring = self.ball_ring(q0, play_at(K, a[0] - 0.12), c)
         calm = [{'clip': [round(x - 0.35, 3), round(y + 0.35, 3)], 'players': who, 'k': 0.7, 'in': 0.5, 'out': 0.5} for (x, y), who in ((a, [s.handler, s.guard]), (h, [s.handler, s.helper, s.open_man]), (r, [s.late, s.shooter, s.open_man]))]
         ess = [{'ids': one, 't0': s.help['t0'] - 0.8, 't1': s.t1 + 0.1}, {'ids': two, 't0': s.t1 + 0.1, 't1': s.t_key}, {'ids': three, 't0': s.t_key, 't1': got}, {'ids': [s.shooter, s.late], 't0': got, 't1': s.release + 0.2}, {'ids': [s.shooter], 't0': s.release + 0.2, 't1': s.make}]
