@@ -166,3 +166,14 @@ def test_the_flicker_test_has_a_still_camera(tmp_path, cam):
         s = json.load(open(tmp_path / f'flick_{style}_{cam}.json'))
         assert s['style'] == style and s['tier'] == 'PRODUCTION' and s['duration'] * s['fps'] == 30 and s['time'] == [[0, 2.0], [1, 3.0]]
         assert len(s['camera']) == 1 and all(isinstance(v, (int, float)) for v in s['camera'][0]['rig']['target'])
+
+
+def test_varnish_check_finds_a_dot_and_its_disappearance():
+    spec = importlib.util.spec_from_file_location('varnish_check', os.path.join(ROOT, 'tools/gev2/varnish_check.py'))
+    V = importlib.util.module_from_spec(spec); spec.loader.exec_module(V)
+    y, x = np.mgrid[0:240, 0:240]
+    floor = np.full((240, 240), 60.0)
+    dot = floor + 25 * np.exp(-((x - 120) ** 2 + (y - 120) ** 2) / (2 * 14 ** 2))
+    n, before, after = V.dots(dot, floor)
+    assert n == 1 and before > 8 and abs(after) < 0.01
+    assert V.dots(floor, floor)[0] == 0 and V.text_range(floor) == 0

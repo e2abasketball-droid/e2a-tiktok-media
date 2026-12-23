@@ -31,6 +31,9 @@ Now (`Court.tsx`, `post.ts`):
 4. **Peaks are compressed**, from above more than at court level, and the gain follows Fresnel (before: 2.4 times Fresnel at every angle). LED boards
    leave a glow in the varnish that cannot win against a graphic; on the painted apron right under them only 30 % of it is left from above.
 
+Measured on the same poses (`tools/gev2/varnish_check.py`): the 12 strongest old lamp dots at court level fall from +11.2 to +0.6 L against the floor around
+them, the lightness range of the mirrored board text on the apron (tactical camera) from 40.5 to 13.1 L.
+
 Data: `court.varnish` = `{lobe, sheen, mirror}`: lobe 0.05 gloss, 0.075 satin (default), 0.12 to 0.2 matt; `sheen` = lamp streaks; `mirror` = strength of the
 mirror image. `light.pool.lamps` = other lamp groups for a light set-up.
 
