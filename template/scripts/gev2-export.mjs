@@ -75,11 +75,12 @@ if (found.some((f) => f.level === 'FAIL') && !argv.includes('--force')) process.
 // pictures of another version of the edit or of the engine must not end up in the same film
 const made = path.join(serveUrl, 'bundle.js'), sha = (x) => createHash('sha1').update(x).digest('hex'), key = sha(JSON.stringify([scale, ext, fs.existsSync(made) ? fs.statSync(made).mtimeMs : 0])), keyFile = path.join(dir, 'edit.sha1'), sigFile = path.join(dir, 'frames.sha1.json');
 const sigs = signatures(props, defaults).map((x) => sha(x).slice(0, 12)), was = fs.existsSync(sigFile) ? JSON.parse(fs.readFileSync(sigFile, 'utf8')) : null;
-if (fs.existsSync(keyFile) && !argv.includes('--keep')) {
-  if (fs.readFileSync(keyFile, 'utf8') !== key || !was) { console.error(`${dir} holds pictures of another version of the engine (or of another size). Delete it, or --keep if the pictures in it are still right.`); process.exit(4); }
-  let gone = 0, there = 0;
-  for (const q of fs.readdirSync(dir)) { const m = /^(join)?f(\d{5})\.\w+$/.exec(q); if (!m) continue; const f = Number(m[2]); there++; if (was[f] !== sigs[f]) { fs.unlinkSync(path.join(dir, q)); gone++; } }
-  if (gone) console.log(`the edit has changed: ${gone} of ${there} pictures are rendered again`);
+const pics = fs.readdirSync(dir).map((q) => /^(join)?f(\d{5})\.\w+$/.exec(q)).filter(Boolean);
+if (pics.length && fs.existsSync(keyFile)) {
+  if ((fs.readFileSync(keyFile, 'utf8') !== key || !was) && !argv.includes('--keep')) { console.error(`${dir} holds pictures of another version of the engine (or of another size). Delete it, or --keep if the pictures in it are still right.`); process.exit(4); }
+  const gone = was ? pics.filter((m) => was[Number(m[2])] !== sigs[Number(m[2])]) : [];
+  for (const m of gone) fs.unlinkSync(path.join(dir, m[0]));
+  if (gone.length) console.log(`the edit has changed: ${gone.length} of ${pics.length} pictures are rendered again`);
 }
 fs.writeFileSync(sigFile, JSON.stringify(sigs)); fs.writeFileSync(keyFile, key);
 const first = range ? range[0] : 0, end = Math.min(total - 1, range ? range[1] : 1e9), have = (f) => fs.existsSync(path.join(dir, name(f, ext))), jobs = [];

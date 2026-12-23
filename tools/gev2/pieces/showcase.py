@@ -60,8 +60,10 @@ def opening():
            house=[{'at': 0, 'rim': 0.55, **dark}, {'at': 1.5, 'rim': 1.0, **dark}, {'at': 7.86, 'rim': 1.0, **dark}, {'at': 8.0, 'rim': 1.0, 'key': 1.0, 'hall': 1.0}],
            fx=[{'fx': 'worldType', 'beats': [0, 11], 'args': {'lines': ['E2A'], 'fit': 0.68, 'fitAt': 1.9, 'at': [0, -0.6], 'z': 2.1, 'look': 'light', 'fromBeat': 1, 'everyBeat': 1, 'toBeat': 8, 'in': 0.02, 'out': 0.01, 'gleam': 0}}],
            judge=note('action', 'the ball handler in the dark, then with him to the screen', 'O1', 'contact', 'flight'))
-    F.shot('lob', 11, 16, play='gev2-spain', cut='whip', time=[(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.04'), (16, 'finish.make+0.14')],
-           cam=Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(124, 150), pitch=92, fov=46, tall=0.76, wide=0.74, at=(0.5, 0.51), calm=0.6), style='signatureV2',
+    dunk = (ANIM / 'gev2-spain-dunk.anim.json').exists()         # the same play with a two-hand dunk (tools/gev2/motion/dunk.py)
+    F.shot('lob', 11, 16, play='gev2-spain-dunk' if dunk else 'gev2-spain', cut='whip',
+           time=[(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.14'), (14, 'finish.make'), (14.8, 'finish.make+0.10'), (16, 'finish.letgo+0.02')] if dunk else [(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.04'), (16, 'finish.make+0.14')],
+           cam=Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(128, 150), pitch=93, fov=46, tall=0.78, wide=0.74, at=(0.5, 0.51), calm=0.6), style='signatureV2',
            judge=note('action', 'the whip goes with the lob to the rim', 'O5', 'contact', 'flight', 'line'))
 
 
