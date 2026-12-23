@@ -1,15 +1,16 @@
 # Punto de partida y comparación: motor actual frente a motor nuevo
 
-Fecha: 23 de diciembre de 2026. Escrito durante la noche de construcción (04:45 a 06:00 UTC).
+Fecha: 23 de diciembre de 2026. Empezado durante la noche de construcción (04:45 UTC) y cerrado a las 11:04 UTC, con las películas terminadas y las notas del jurado.
 
 **Qué es esto.** Antes de decir que algo es mejor hay que apuntar de dónde se parte. Este documento puntúa el motor que hace los reels publicados
-(versión V3.3) en los 16 criterios del propietario y deja preparada la misma tabla para el motor nuevo (Graphics Engine V2).
+(versión V3.3) en los 16 criterios del propietario, hace lo mismo con el motor nuevo (Graphics Engine V2) y termina con la matriz de evaluación (apartado 2b).
 
 **Tres reglas de lectura**
 1. *A ojo* y *medido* van en columnas distintas. Un número medido lleva el comando o la guía de donde sale.
 2. La nota a ojo del motor antiguo la ha puesto **una sola persona** (Claude, encargado de documentación, que no ha construido ninguno de los dos motores)
    mirando los vídeos publicados y las pruebas de abajo. No es la opinión del propietario.
-3. La nota a ojo del motor nuevo está **vacía a propósito**: la pone un jurado que no sepa qué imagen es de quién. Hasta entonces nadie puede decir "hemos pasado de X a Y".
+3. Las notas a ojo del motor nuevo **no las ha puesto quien lo construyó**: son la media de tres jurados que recibieron los vídeos sin nombre y en distinto orden. Los jurados son agentes de IA, no personas.
+   Miran fotogramas, no el vídeo en movimiento. Sirven para comparar sistemas entre sí y para encontrar errores; no son la opinión del público ni la de un entrenador.
 
 La comparación con la misma jugada, el mismo instante y la misma cámara en los dos motores está en `COMPARISON.md` (otro equipo de esta noche, en inglés, con hojas de imágenes).
 Sus cifras de cuerpos, balón, encuadre y contraste se han repetido para este documento (05:23 UTC) y salen iguales.
@@ -66,28 +67,106 @@ Mirado: másteres de cuatro reels publicados (`lastman`, `twirl` y las partes 3D
 **Lo que el motor antiguo hace bien y no se puede perder:** se entiende el concepto, los equipos se separan sin esfuerzo (blanco contra azul marino), los subtítulos se leen, no hay parpadeos
 (`python3 tools/gev2/flash.py`: PASS en `lastman` y `twirl`) y cuesta alrededor de un segundo por fotograma en una máquina sin tarjeta gráfica.
 
-## 3. Motor nuevo (Graphics Engine V2): solo cifras
-Nota a ojo: **pendiente: jurado a ciegas**. Las cifras son de las cinco jugadas `gev2-*` si no se dice otra cosa. "Antes" = motor antiguo con el mismo medidor;
+## 2b. El jurado a ciegas y la matriz de evaluación
+**Cómo se hizo.** `tools/gev2/jury.py` copia los cuatro vídeos sin sonido, sin nombre y con los mismos ajustes, y los reparte a cada jurado con letras en distinto orden. La clave queda fuera de su carpeta. Las instrucciones
+(`kit/jurado.md`) son las mismas para los cuatro: 24 fotogramas repartidos, cinco a tamaño completo, tres tiras de momentos seguidos y dos a tamaño de móvil. El sistema original es *The Last Man* (V003, 20 de diciembre), el reel
+que el propietario dio por casi terminado el 20 de diciembre. Los otros tres son los prototipos. Cuentan jugadas distintas: se juzga el sistema, no la jugada.
+
+| Criterio | Peso | Sistema original (V3.3) | Signature V2 | Cinematic 3D | Tactical Pro |
+|---|---|---|---|---|---|
+| Calidad visual | 20 % | 3,7 (4 · 4 · 3) | 7,2 (7,5 · 7 · 7) | **7,7** (8 · 7,5 · 7,5) | 5,8 (6 · 5,5 · 6) |
+| Naturalidad del movimiento | 20 % | 3,8 (4 · 3,5 · 4) | 6,0 (5,5 · 6 · 6,5) | **6,3** (6,5 · 6,5 · 6) | 5,2 (5 · 5 · 5,5) |
+| Claridad táctica | 20 % | 7,0 (6,5 · 8 · 6,5) | 6,5 (6 · 7 · 6,5) | 4,0 (4 · 4,5 · 3,5) | **8,0** (8 · 8 · 8) |
+| Correctitud física y reglamentaria | 15 % | 4,7 (4,5 · 4,5 · 5) | **6,3** (6 · 6,5 · 6,5) | 5,8 (6 · 5,5 · 6) | 4,8 (5 · 4,5 · 5) |
+| Identidad E2A | 10 % | 4,8 (4,5 · 5,5 · 4,5) | **8,2** (8 · 8,5 · 8) | 7,2 (7 · 7,5 · 7) | 7,3 (7 · 7,5 · 7,5) |
+| Rendimiento | 10 % | **6,0** | 5,5 | 5,5 | **6,0** |
+| Reutilización | 5 % | 4,0 | **8,0** | 6,5 | 7,5 |
+| **Total sobre 10** | 100 % | **4,88** | **6,65** | **6,07** | **6,23** |
+
+Con una imagen de cada vídeo al lado de cada nota: lámina `13_matriz.jpg` de la carpeta del proyecto (`tools/gev2/matrix_sheet.py`).
+
+**Por qué esas notas.** Lo que escribieron los tres jurados; los segundos son los de las versiones V001, que son las que vieron.
+- **Calidad visual.** Cinematic 3D gana por la piel, la tela, la luz y las caras en plano corto. Signature V2 va detrás por un pabellón y un parqué que se creen. A Tactical Pro le restan los jugadores pequeños y el tercio de
+  abajo vacío entre 6,3 y 12,4 s. Al original, maniquíes sin cara y jugadores del 6 % de la altura de la imagen.
+- **Naturalidad del movimiento.** Los tres nuevos van por delante (5,2 a 6,3 frente a 3,8) por los apoyos, las manos y el balón. Lo que más les resta: en Signature, dos defensores con los brazos arriba como si uno fuera el
+  espejo del otro durante el mate (11,0 a 13,4 s) y una zancada casi abierta (3,6 a 3,8 s); en Cinematic, la punta de la zapatilla que se dobla en el aire como goma (4,3 a 4,9 s).
+- **Claridad táctica.** Tactical Pro es el mejor (8,0): metros escritos en el suelo y un resumen numerado. **El original (7,0) gana a Signature (6,5) y a Cinematic (4,0)**: cuenta la lección entera, con los cinco atacantes y
+  toda la rotación en pantalla. En la única explicación de Cinematic (7,2 a 8,3 s) la espalda del atacante tapaba al defensor.
+- **Correctitud física y reglamentaria.** Signature es el mejor (6,3) por el contacto de los bloqueos. **Tactical Pro casi empata con el original** (4,8 y 4,7): decía "el segundo llega tarde" y ese defensor acababa dentro del espacio
+  donde cae el tirador (12,7 a 13,3 s). Es el error más grave que encontró el jurado.
+- **Identidad E2A.** Signature 8,2: la marca vive en el pabellón, la palabra está detrás de los jugadores y todo comparte paleta. El original, 4,8: se reconoce por el logotipo y poco más.
+- **Rendimiento.** No es una opinión: sale de los segundos medidos por fotograma con la escala del criterio 15, menos medio punto por la preparación que ahora necesita cada jugada. Tactical Pro se queda en 6 porque está en el
+  límite entre dos tramos (0,99 s).
+- **Reutilización.** La escala del criterio 16: el original es un programa por vídeo; Signature, una receta que ya funciona con seis jugadas; Tactical Pro, textos y marcas; Cinematic pide más mano en cada plano.
+
+**Dónde gana el motor antiguo, según el jurado:** defensa natural (6,7 frente a 5,0, 5,0 y 6,0) y, contra Signature y Cinematic, comprensión táctica (7,7 frente a 6,3 y 3,7).
+
+**Orden de preferencia, igual en los tres.** Para publicar todos los días: Tactical Pro, Signature V2, el original y Cinematic 3D. Para promoción: Cinematic 3D, Signature V2, Tactical Pro y el original.
+
+**Lo que esta matriz no dice.** Tres agentes de IA mirando fotogramas pueden compartir manías. No oyen la música, no ven el movimiento a velocidad real y no son ni tu público ni un entrenador. La diferencia entre Signature V2 (6,65) y
+Tactical Pro (6,23) es pequeña: cambia si das más peso a la claridad. La diferencia con el original (4,88) aguanta con cualquier reparto de pesos salvo que la claridad valga más de la mitad.
+
+**Después del jurado.** Los errores que contradecían el texto o el baloncesto se han corregido en las versiones V002 (`EXPERIMENT_LOG.md`, filas MOV-48 a MOV-50, CAM-31, TRN-17 y TRN-18; además, el marcador de posesión de Signature V2 ya corre). **Las notas no se han tocado**: son de las V001 y nadie ha vuelto a puntuar.
+
+### Los catorce criterios que se pueden juzgar mirando (misma escala del apartado 1)
+| # | Criterio | Original | Signature V2 | Cinematic 3D | Tactical Pro |
+|---|---|---|---|---|---|
+| 1 | Anatomía | 3,7 | 7,3 | 8,0 | 6,7 |
+| 2 | Materiales | 3,7 | 7,0 | 8,0 | 5,7 |
+| 3 | Luz | 4,0 | 7,3 | 8,0 | 5,7 |
+| 4 | Pista | 4,0 | 8,0 | 7,0 | 5,0 |
+| 5 | Movimiento | 4,0 | 6,3 | 6,7 | 5,3 |
+| 6 | Balón | 4,3 | 6,7 | 7,0 | 5,0 |
+| 7 | Bloqueos | - | 7,0 | - | - |
+| 8 | Defensa | 6,7 | 5,0 | 5,0 | 6,0 |
+| 9 | Comprensión táctica | 7,7 | 6,3 | 3,7 | 8,0 |
+| 10 | Composición | 3,3 | 6,7 | 7,7 | 5,3 |
+| 11 | Tipografía | 5,0 | 7,7 | 5,3 | 7,3 |
+| 12 | Efectos | 6,0 | 6,7 | 3,7 | 8,7 |
+| 13 | Cámara | 4,7 | 7,0 | 7,7 | 7,0 |
+| 14 | Coherencia | 6,0 | 8,3 | 7,3 | 7,7 |
+
+### La misma escena en los dos motores, sin decir cuál es cuál
+| Escena | Mejor el nuevo | Mejor el antiguo | Igual |
+|---|---|---|---|
+| Jugadores | 3 | 0 | 0 |
+| Cara | 3 | 0 | 0 |
+| Dedos y balón | 3 | 0 | 0 |
+| Choque en el bloqueo | 3 | 0 | 0 |
+| Luz de cerca | 3 | 0 | 0 |
+| Luz de lejos | 3 | 0 | 0 |
+| Pabellón | 3 | 0 | 0 |
+| Suelo | 3 | 0 | 0 |
+| Camiseta | 3 | 0 | 0 |
+| Zapatilla | 3 | 0 | 0 |
+| Penetración | 3 | 0 | 0 |
+| Defensa del balón | 3 | 0 | 0 |
+| Tiro | 3 | 0 | 0 |
+| Pista desde arriba | 3 | 0 | 0 |
+| **Total** | **42** | **0** | **0** |
+
+## 3. Motor nuevo (Graphics Engine V2)
+Nota a ojo: media del jurado a ciegas para **Signature V2 / Cinematic 3D / Tactical Pro** (apartado 2b). Las cifras son de las cinco jugadas `gev2-*` si no se dice otra cosa. "Antes" = motor antiguo con el mismo medidor;
 "primera versión" = el motor nuevo unas horas antes.
 
 | # | Criterio | Nota a ojo | Medido | Fuente |
 |---|---|---|---|---|
-| 1 | Anatomía | *pendiente* | 5 cuerpos y 12 personajes de 1,88 a 2,13 m; 23.895 a 26.779 triángulos (menos que antes) y otra versión ligera de 6.082 a 7.030 para los lejanos; unos 1.100 triángulos por mano (primera versión: 87) | `bench.py models`, `ATHLETES_V2.md` |
-| 2 | Materiales | *pendiente* | 14 mapas por jugador (antes 2), 6,9 MB de texturas en total; 3 acabados de piel y tela; 10 maderas | `bench.py models`, `ATHLETES_V2.md`, `LOOK.md` |
-| 3 | Luz | *pendiente* | 15 luces, 10 tratamientos de color, 10 maderas y 11 estilos, todos con números. Distancia de color al suelo: atacante / defensor / balón 47/51/28 en `signatureV2`, 54/24/29 en `cinematic3d`, 59/51/39 en `tacticalPro`. **Peor que antes:** fondo más negro, 14 a 27 % de la imagen casi negra (luz por debajo de 2 sobre 100) en los dos primeros estilos (antes 0 a 0,4 %), 1 % en `tacticalPro`. Negro cerrado del todo: 0,7 %, máximo 3,1 % (antes 0) | `LOOK.md` §8; `bench.py video` sobre `f1_*.jpg`; `COMPARISON.md` |
-| 4 | Pista | *pendiente* | frente a la primera versión: manchas de los focos en el suelo de +11,2 a +0,6 puntos de luz y texto de la valla reflejado de 40,5 a 13,1; parpadeo 0,315 % (PASS); en los tres estilos definitivos, con la cámara quieta, 0,27 a 0,35 % (PASS). Motor antiguo: sin dato | `LOOK.md` §2 y §10 |
-| 5 | Movimiento | *pendiente* | patinazos de más de 2 cm: 0 (antes 6 a 14); pie apoyado, máximo 1,0 a 1,5 cm (antes 13 a 26); pies cruzados 2 a 9 fotogramas (antes 150 a 886); congelado 0,0 s (antes 5 a 12). **Más brusco que antes:** muñecas entre 1,4 y 3,3 veces según la jugada, y el golpe más fuerte de la cadera sube en cuatro de las cinco (37 a 52 m/s², antes 27 a 53). Parte es normal: antes los brazos colgaban quietos | 3b, `MOTION_V2.md`, `COMPARISON.md` |
-| 6 | Balón | *pendiente* | errores del juez: 0 en las cinco (antes 11 a 14 por jugada); en 15 jugadas antiguas no usadas para construir, de 170 a 12 en total. La palma ya no se mete en el balón (3 fotogramas, antes 121); a cambio queda algo más lejos de su centro en los peores momentos: 20 a 23 cm, antes 18 a 19 (el radio es 12) | 3b, `BALL_V2.md` §7, `COMPARISON.md` |
-| 7 | Bloqueos | *pendiente* | el defensor choca con el tronco del bloqueador: hueco entre las dos pieles de -0,9 a +1,5 cm (antes 11 a 34 cm de aire), contacto de los cuerpos 0,3 a 0,6 s, después lo rodea; bloqueador quieto desde 0,27 a 0,29 s antes; cuerpos uno dentro de otro: 0 fotogramas (antes 1 a 21) | `MOTION_V2.md` §8, 3b |
-| 8 | Defensa | *pendiente* | 5 de 5 defensores se mueven en cuatro jugadas (`gev2-iso`: 4); reaccionan 0,17 a 0,27 s después del estímulo; mano al puntear 51 a 54 cm **por encima** del hombro (antes 14 a 24 por debajo) | `TACTICS_V2.md` §7, 3b |
-| 9 | Comprensión táctica | *pendiente* | 10 a 37 hechos tácticos detectados por jugada, 0 rechazados; 82 de 82 comprobaciones de la jugada | `TACTICS_V2.md` §7. Espectadores: sin dato |
-| 10 | Composición | *pendiente* | balón y cuerpos enteros en pantalla 100 % en el plano `elevated`; con el director automático, en 15 planos, los jugadores que importan ocupan el 26,2 % de la altura (antes 11,0 % / 20,3 %) y el balón está en pantalla el 90 % del tiempo (antes 98 % / 79 %). En el plano táctico general solo 12 a 18 %, sin mejora. Defecto conocido: ahí la acción queda alta, con madera vacía abajo: 32 a 33 % de la imagen bajo el último pie en el prototipo Signature | `CAMERA.md`, `COMPARISON.md` |
-| 11 | Tipografía | *pendiente* | nada por debajo de 34 px a 1080 (11 px en un móvil de 360 px); el revisor automático comprueba tiempo de lectura, zonas seguras y líneas | `EDIT.md` |
-| 12 | Efectos | *pendiente* | 26 efectos; error de los que enseñan metros o segundos: 0,006 m y 0,005 s; pasillo libre 0,007 m; nunca más de dos a la vez (regla con prueba) | `VFX.md` |
-| 13 | Cámara | *pendiente* | aceleración de la imagen 0,7 alturas/s² (límite 1,4; una versión con cámaras sueltas daba 15,8); corte automático de `gev2-under`: 5 planos en 13,6 s | `VFX.md` §1; `gev2-cam.mts auto` |
-| 14 | Coherencia | *pendiente* | un estilo con nombre fija pista, sala, luz, ropa y color; 3 estilos finales; con visión normal, ningún límite de lectura roto en los tres. Sin color, el balón queda corto en dos (`signatureV2` 9,3 y `cinematic3d` 7,8; hace falta 12,5) | `LOOK.md` §8 |
-| 15 | Coste | *pendiente* | 1,08 s por fotograma con la máquina tranquila, 2,38 con la máquina ocupada; vista previa 0,37; portada 7,2 a 7,8; portada con Cycles (render de fotografía) 118 a 120 s. **No es más barato que antes** | `RENDER_CORE.md` §6, `CYCLES.md` §3 |
-| 16 | Reutilización | *pendiente* | receta de un montaje de 9 s: 18 líneas; jugada nueva: 23 líneas; de escenario a cuerpos 10 s de cálculo (sin render) | `bench.py code`, `GUIA_DE_USO.md` |
+| 1 | Anatomía | **7,3** / **8,0** / **6,7** | 5 cuerpos y 12 personajes de 1,88 a 2,13 m; 23.895 a 26.779 triángulos (menos que antes) y otra versión ligera de 6.082 a 7.030 para los lejanos; unos 1.100 triángulos por mano (primera versión: 87) | `bench.py models`, `ATHLETES_V2.md` |
+| 2 | Materiales | **7,0** / **8,0** / **5,7** | 14 mapas por jugador (antes 2), 6,9 MB de texturas en total; 3 acabados de piel y tela; 10 maderas | `bench.py models`, `ATHLETES_V2.md`, `LOOK.md` |
+| 3 | Luz | **7,3** / **8,0** / **5,7** | 15 luces, 10 tratamientos de color, 10 maderas y 11 estilos, todos con números. Distancia de color al suelo: atacante / defensor / balón 47/51/28 en `signatureV2`, 54/24/29 en `cinematic3d`, 59/51/39 en `tacticalPro`. **Peor que antes:** fondo más negro, 14 a 27 % de la imagen casi negra (luz por debajo de 2 sobre 100) en los dos primeros estilos (antes 0 a 0,4 %), 1 % en `tacticalPro`. Negro cerrado del todo: 0,7 %, máximo 3,1 % (antes 0) | `LOOK.md` §8; `bench.py video` sobre `f1_*.jpg`; `COMPARISON.md` |
+| 4 | Pista | **8,0** / **7,0** / **5,0** | frente a la primera versión: manchas de los focos en el suelo de +11,2 a +0,6 puntos de luz y texto de la valla reflejado de 40,5 a 13,1; parpadeo 0,315 % (PASS); en los tres estilos definitivos, con la cámara quieta, 0,27 a 0,35 % (PASS). Motor antiguo: sin dato | `LOOK.md` §2 y §10 |
+| 5 | Movimiento | **6,3** / **6,7** / **5,3** | patinazos de más de 2 cm: 0 (antes 6 a 14); pie apoyado, máximo 1,0 a 1,5 cm (antes 13 a 26); pies cruzados 2 a 11 fotogramas (antes 150 a 886); congelado 0,0 s (antes 5 a 12). **Más brusco que antes:** muñecas entre 1,4 y 2,9 veces según la jugada, y el golpe más fuerte de la cadera sube en cuatro de las cinco (44 a 65 m/s², antes 27 a 53). Parte es normal: antes los brazos colgaban quietos | 3b, `MOTION_V2.md`, `COMPARISON.md` |
+| 6 | Balón | **6,7** / **7,0** / **5,0** | errores del juez: 0 en las cinco (antes 11 a 14 por jugada); en 15 jugadas antiguas no usadas para construir, de 170 a 12 en total. La palma ya no se mete en el balón (3 fotogramas, antes 121); a cambio queda algo más lejos de su centro en los peores momentos: 20 a 23 cm, antes 18 a 19 (el radio es 12) | 3b, `BALL_V2.md` §7, `COMPARISON.md` |
+| 7 | Bloqueos | **7,0** / - / - | el defensor choca con el tronco del bloqueador: hueco entre las dos pieles de -0,9 a +1,5 cm (antes 11 a 34 cm de aire), contacto de los cuerpos 0,3 a 0,6 s, después lo rodea; bloqueador quieto desde 0,27 a 0,29 s antes; cuerpos uno dentro de otro: 0 fotogramas (antes 1 a 21) | `MOTION_V2.md` §8, 3b |
+| 8 | Defensa | **5,0** / **5,0** / **6,0** | 5 de 5 defensores se mueven en cuatro jugadas (`gev2-iso`: 4); reaccionan 0,17 a 0,27 s después del estímulo; mano al puntear 47 a 54 cm **por encima** del hombro (antes 14 a 24 por debajo) | `TACTICS_V2.md` §7, 3b |
+| 9 | Comprensión táctica | **6,3** / **3,7** / **8,0** | 10 a 37 hechos tácticos detectados por jugada, 0 rechazados; 82 de 82 comprobaciones de la jugada | `TACTICS_V2.md` §7. Espectadores: sin dato |
+| 10 | Composición | **6,7** / **7,7** / **5,3** | balón y cuerpos enteros en pantalla 100 % en el plano `elevated`; con el director automático, en 15 planos, los jugadores que importan ocupan el 26,2 % de la altura (antes 11,0 % / 20,3 %) y el balón está en pantalla el 90 % del tiempo (antes 98 % / 79 %). En el plano táctico general solo 12 a 18 %, sin mejora. Defecto conocido: ahí la acción queda alta, con madera vacía abajo: 32 a 33 % de la imagen bajo el último pie en el prototipo Signature | `CAMERA.md`, `COMPARISON.md` |
+| 11 | Tipografía | **7,7** / **5,3** / **7,3** | nada por debajo de 34 px a 1080 (11 px en un móvil de 360 px); el revisor automático comprueba tiempo de lectura, zonas seguras y líneas | `EDIT.md` |
+| 12 | Efectos | **6,7** / **3,7** / **8,7** | 26 efectos; error de los que enseñan metros o segundos: 0,006 m y 0,005 s; pasillo libre 0,007 m; nunca más de dos a la vez (regla con prueba) | `VFX.md` |
+| 13 | Cámara | **7,0** / **7,7** / **7,0** | aceleración de la imagen 0,7 alturas/s² (límite 1,4; una versión con cámaras sueltas daba 15,8); corte automático de `gev2-under`: 5 planos en 13,6 s | `VFX.md` §1; `gev2-cam.mts auto` |
+| 14 | Coherencia | **8,3** / **7,3** / **7,7** | un estilo con nombre fija pista, sala, luz, ropa y color; 3 estilos finales; con visión normal, ningún límite de lectura roto en los tres. Sin color, el balón queda corto en dos (`signatureV2` 9,3 y `cinematic3d` 7,8; hace falta 12,5) | `LOOK.md` §8 |
+| 15 | Coste | **5,5** / **5,5** / **6,0** (medido, no opinado) | 1,0 a 1,4 s por fotograma en las películas; en la misma escena 1,41 frente a 1,16 del motor actual; vista previa 0,38; portada 15,1; portada con Cycles (render de fotografía) 118 a 120 s. **No es más barato que antes** | §4 de este documento, `CYCLES.md` §3 |
+| 16 | Reutilización | **8,0** / **6,5** / **7,5** (escala del apartado 1) | receta de un montaje de 9 s: 18 líneas; jugada nueva: 23 líneas; de escenario a cuerpos 39 s de cálculo (sin render) | `bench.py code`, `GUIA_DE_USO.md` |
 
 ### 3b. Cinco jugadas, los mismos jueces: motor antiguo con sus opciones de producción / motor nuevo
 Cada casilla: antiguo (medido el 23 dic a las 04:49 UTC) / nuevo (08:09 UTC).
@@ -113,8 +192,8 @@ Cifras nuevas: cuerpos definitivos, los de las películas (23 dic, 08:09 UTC, `t
 0 errores de balón. Muñecas y cadera siguen igual de bruscas (criterio 5).
 
 ## 4. Lo que empeora o no cambia (honesto)
-- **No es más rápido.** Con la máquina tranquila cuesta lo mismo que el motor antiguo; un fotograma dentro de una transición cuesta unas tres veces más (se dibujan dos escenas).
-- **Más preparación:** cada jugada necesita sus cuerpos calculados (unos 10 s) y un paquete del proyecto (18 s) antes de la primera imagen.
+- **No es más rápido.** En la misma escena, el nivel PRODUCTION tarda 1,41 s por fotograma y el motor actual 1,16 (un 22 % más); con el mismo encuadre repetido en los dos motores la diferencia fue menor, 1,25 frente a 1,13 (un 11 % más). Un fotograma dentro de una transición cuesta unas tres veces más (se dibujan dos escenas).
+- **Más preparación:** cada jugada necesita sus cuerpos calculados (39 s) y un paquete del proyecto (18 s) antes de la primera imagen.
 - **Más piezas que mantener:** captura de movimiento, texturas y modelos generados; las licencias están en `LICENSES.md`.
 - **Fondos más oscuros** en dos de los tres estilos (cifra en el criterio 3).
 - **En planos cercanos la ropa y el balón destacan menos que antes**: distancia de color al fondo 27 / 38 / 57 (ataque, defensa, balón) frente a 49 / 55 / 62, mediana de siete imágenes en `signatureV2`.
@@ -124,9 +203,42 @@ Cifras nuevas: cuerpos definitivos, los de las películas (23 dic, 08:09 UTC, `t
 - **Primeros planos:** mejores que antes, pero siguen sin ser fotografía. Dedos con forma de garra al botar, uñas pintadas, público repetido.
 - **Tamaño de los jugadores en el plano táctico general:** sin mejora clara. En los planos cercanos sí (criterio 10).
 
+### 4b. Rendimiento medido
+**Las seis películas, exportadas enteras** (4 núcleos, 15 GB de memoria, sin tarjeta gráfica; había otras tareas ligeras en marcha):
+
+| Película | Dura | Fotogramas | Dibujo por fotograma | Dibujo en total | Tamaño | Sonido |
+|---|---|---|---|---|---|---|
+| Signature V2 | 18,0 s | 540 | 1,21 s (0,07 a 1,77) | 12,9 min | 32,5 MB, 15,2 Mb/s | -14,0 LUFS, pico -1,5 |
+| Cinematic 3D | 17,0 s | 510 | 1,27 s (0,07 a 2,23) | 12,6 min | 30,8 MB, 15,2 Mb/s | -14,0 LUFS, pico -1,5 |
+| Tactical Pro | 20,2 s | 605 | 0,99 s (0,07 a 1,34) | 11,8 min | 27,6 MB, 11,5 Mb/s | -14,0 LUFS, pico -2,8 |
+| Showcase | 54,6 s | 1639 | 1,42 s (0,53 a 3,21) | 45,2 min | 98,0 MB, 15,1 Mb/s | -14,0 LUFS, pico -1,5 |
+| Antes / ahora | 31,5 s | 944 | 0,98 s (0,37 a 2,24) | 17,5 min | 55,9 MB, 14,9 Mb/s | -14,0 LUFS, pico -2,2 |
+| Estilos (720x1280) | 33,6 s | 1007 | 0,79 s (0,54 a 1,19) | 16,1 min | 38,9 MB, 9,7 Mb/s | -14,0 LUFS, pico -1,5 |
+
+Las cifras de los prototipos son las de sus versiones V001, dibujadas de principio a fin. Las V002 solo repitieron los fotogramas que cambian (328 de 510 en Cinematic 3D, 361 de 605 en Tactical Pro y 383 de 540 en Signature V2), por turnos con otras exportaciones, así que no dan un tiempo limpio. Donde se juntan fotogramas de las dos versiones, la unión queda entre 44 y 48 dB: es la punta de una zapatilla que cambia menos de 3 píxeles.
+
+Memoria del navegador y de los procesos de exportación juntos, medida cada 3 segundos durante más de dos horas de exportaciones: 3,4 GB de mediana y 5,9 GB en el momento más alto, de los 15 que tiene la máquina.
+
+**El mismo instante en cada nivel**, uno detrás de otro y sin otro render a la vez (`tools/gev2/compare_numbers.py tiers`):
+
+| Nivel | Tamaño | Segundos por fotograma | Arranque hasta la primera imagen | Memoria máxima | Archivo por segundo de vídeo |
+|---|---|---|---|---|---|
+| Motor actual | 1080x1920 | 1,16 | 6,9 s | 1,7 GB | 1,1 MB |
+| DEVELOPMENT, vista previa | 540x960 | 0,38 | 7,1 s | 2,8 GB | 0,6 MB |
+| PRODUCTION, el reel de cada día | 1080x1920 | 1,41 | 8,7 s | 3,3 GB | 2,1 MB |
+| CINEMATIC, portadas y congelados | 1080x1920 | 15,14 | 40,6 s | 3,5 GB | 2,2 MB |
+
+| Nivel | Para qué | Lo que cambia |
+|---|---|---|
+| DEVELOPMENT | mirar movimiento, cámaras y ritmo; borradores | 0,6 del tamaño, jugadores ligeros, sin sombra de contacto ni desenfoque |
+| PRODUCTION | el reel de cada día | tamaño completo, sombras que se abren con la distancia, reflejo, desenfoque y brillo |
+| CINEMATIC (`CINEMATIC_GL`) | portadas, congelados, planos clave | cada imagen es la media de 12: movimiento borroso de verdad y bordes más finos |
+
+Tarjeta gráfica: no hay en esta máquina, así que no hay cifra de este motor. Como referencia, el 20 de diciembre un PC de E2A con tarjeta dibujó un tramo de Learn a 7,57 fotogramas por segundo y la nube a 1,19 (6,4 veces más despacio); es el motor de los reels, no este. Otra máquina: sin probar. Complejidad: 125 generadores de una mediana de 153 líneas en el motor actual; una receta de 18 líneas en el nuevo, a cambio de más piezas
+que mantener (`tools/gev2/` y `template/src/gev2/`). Cambiar una jugada: 23 líneas y 39 s de cálculo; cambiar un texto o un plano: solo se repiten los fotogramas afectados.
+
 ## 5. Pruebas y cómo repetirlas
 ```bash
-cd /home/user/wt/bench                                   # o la carpeta del repositorio
 python3 tools/gev2/bench.py models                       # triángulos y mapas de los jugadores
 python3 tools/gev2/bench.py code                         # líneas por vídeo
 python3 tools/gev2/bench.py video máster.mp4             # planos, zonas casi negras y quemadas
@@ -136,6 +248,9 @@ python3 tools/gev2/compare_numbers.py bodies             # antiguo y nuevo en la
 Imágenes miradas del motor antiguo (carpeta de pruebas de la noche, `/tmp/gev2/out/bench/proof/`; no están en el repositorio): `BASE-01` cuerpos de cerca, `BASE-02` cuerpos en movimiento,
 `BASE-03` seis momentos de `gev2-spain`, `BASE-04` cabeza y torso, antiguo y nuevo. Los másteres publicados no se copian: dos de ellos (`spain`, `veer`) llevan imágenes de televisión de terceros.
 
-**Para el jurado a ciegas:** misma jugada, mismo instante, misma cámara, sin rótulos ni nombre de motor, orden al azar; al menos dos personas que no hayan construido nada; primero esta escala, después las imágenes;
-una nota por criterio y una frase. **Todavía no existe esa hoja sin nombres**: las de `tools/gev2/compare.py` (rama
-`gev2/w3-compare`) ponen lo viejo encima de lo nuevo y siempre en ese orden. Falta una opción que las mezcle y guarde la clave aparte (Q02).
+**Repetir el jurado** (con personas, por ejemplo). La clave no se abre hasta tener todas las notas:
+```bash
+python3 tools/gev2/jury.py deal  --out jurado --key clave.json --clip original=reel_actual.mp4 --clip signature=signature.mp4 --clip cinematic=cinematic.mp4 --clip tactical=tactical.mp4 --pairs /tmp/gev2/out/final/cmp/cells
+python3 tools/gev2/jury.py score --out jurado --key clave.json --order original,signature,cinematic,tactical --also "performance:10=original:6,..." --also "reuse:5=original:4,..."
+python3 tools/gev2/matrix_sheet.py lamina.json --name 13_matriz      # la lámina 13: una nota y una imagen por criterio y vídeo
+```

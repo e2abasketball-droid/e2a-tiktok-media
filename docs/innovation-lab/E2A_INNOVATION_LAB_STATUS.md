@@ -182,3 +182,12 @@ Próxima acción y decisiones: §6–§7 del informe final y `NEXT_ACTION.md` en
 - Informe: `docs/innovation-lab/SESSION_2026-12-21_INFORME_FINAL.md`. Galería privada S2: https://claude.ai/artifact/Bj5vVgqwzFn6NjwGTZXWcA. Vista previa: `/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/`.
 - Recursos: 429 créditos ElevenLabs (5 tomas de estilo, flujo 72ytn3rSRBJYRzJEe5zS, nunca regenerar), 0 €.
 - Nada publicado, nada fusionado a producción, ningún contacto. Decisiones pendientes: §14 del informe.
+
+
+## 12. Operación Graphics Engine V2 (23 dic 2026, 00:23Z → 11:08Z)
+- Brief del propietario "OPERATION GRAPHICS ENGINE V2". Motor gráfico nuevo en `template/src/gev2/` y `tools/gev2/`, rama `claude/project-thread-ea4muq` (sale de 317e0681). Todo es código añadido: el motor de los reels no cambia y nada es opción por defecto.
+- Punto de entrada: `docs/graphics-engine-v2/GRAPHICS_ENGINE_V2_STATUS.md`; para usarlo, `GUIA_DE_USO.md` y `kit/`; para seguir, `ACTIVE_TASK_QUEUE.md` y `NEXT_ACTIONS.md`.
+- Evidencia: 293 experimentos en `EXPERIMENT_LOG.md`, 434 pruebas de Python del motor en verde, `tsc` 0 errores. Antes / ahora con cifras en `COMPARISON.md`; notas y matriz en `BENCHMARK_RESULTS.md`.
+- Vídeos, láminas e informe: `/mnt/project-files/E2A_INNOVATION_LAB/GRAPHICS_ENGINE_V2/`. Son internos: el propietario no los ha aprobado y nada está publicado.
+- Recursos: 0 créditos de ElevenLabs, 0 €. Unreal Engine sin probar (PC no conectado).
+- Decisiones pendientes: `NEXT_ACTIONS.md` §1 (aspectos, piloto, ataque azul o blanco, entrenador).

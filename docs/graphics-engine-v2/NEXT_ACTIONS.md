@@ -7,14 +7,13 @@ Si una pregunta se queda sin respuesta, se aplica la columna "mientras tanto": n
 
 | # | Pregunta | Recomendación | Mientras tanto |
 |---|---|---|---|
-| 1 | ¿Qué aspecto será el de E2A? | Tres con un trabajo cada uno, todos en la misma pista: `signatureV2` para el reel diario, `tacticalPro` para explicar, `cinematic3d` para el gancho y la portada | los reels siguen con el aspecto actual |
-| 2 | ¿Quién puntúa a ciegas? | Dos personas que no hayan construido nada (por ejemplo, el propietario y un entrenador), con la escala de `BENCHMARK_RESULTS.md`, 15 imágenes sin nombre de motor | no se dice "es mejor" en ningún sitio, solo cifras |
-| 3 | ¿Hacemos un reel piloto? ¿Con qué jugada? | Sí: uno, completo, con voz y subtítulos, **sin publicar**, puesto al lado del mismo reel hecho con el motor actual | el motor nuevo queda en su rama |
+| 1 | ¿Qué aspecto será el de E2A? | Tres con un trabajo cada uno, todos en la misma pista: `signatureV2` para el reel diario, `tacticalPro` para explicar, `cinematic3d` para el gancho y la portada. El jurado, para publicar a diario, pondría antes `tacticalPro`: explica mejor | los reels siguen con el aspecto actual |
+| 2 | ¿Hay un jurado de personas? | Dos que no hayan construido nada (por ejemplo, el propietario y un entrenador), con la escala de `BENCHMARK_RESULTS.md` y los vídeos sin nombre. El de esta noche eran tres agentes de IA | valen las notas de `BENCHMARK_RESULTS.md` §2b, dichas siempre como lo que son |
+| 3 | ¿Hacemos un reel piloto? ¿Con qué jugada? | Sí: Spain, completo, con voz y subtítulos, **sin publicar**, al lado del reel de Spain que ya está publicado. Guion, plan y coste en `PILOT_SPAIN.md` | el motor nuevo queda en su rama |
 | 4 | ¿Cuándo se fusiona? | Después del piloto aprobado, y como opción que se pide por su nombre, no como sustituto automático | nada en `main` |
 | 5 | Seis dudas de baloncesto (abajo) | que conteste un entrenador antes del piloto | las jugadas se usan solo para pruebas |
-| 6 | ¿Se conecta el PC con tarjeta gráfica? | Útil, no urgente. Lo primero sería usar la tarjeta para las portadas y los congelados con luz de fotografía, no Unreal | portadas en la nube, unos dos minutos cada una |
-| 7 | ¿El ataque va de azul o de blanco? | De blanco, como en los reels publicados, cuando la jugada acaba en la zona o hay planos cercanos: dentro de la zona el blanco se separa del suelo 58 y el azul 22 (en la madera es al revés: 35 y 63). Se cambia con una línea | azul contra blanco en `signatureV2`, como está |
-| 8 | ¿Qué imágenes de prueba guardamos? | Las de la carpeta de pruebas (unas 50, 12 MB), en la carpeta del proyecto, no en el repositorio | se pierden cuando se apague esta máquina |
+| 6 | ¿Se conecta el PC con tarjeta gráfica? | Útil. El 20 de diciembre un PC de E2A con tarjeta gráfica dibujó los Learn 6,4 veces más rápido que la nube (7,57 frente a 1,19 fotogramas por segundo). Con este motor no está probado: sería lo primero; después, las portadas con luz de fotografía; Unreal, no | portadas en la nube, unos dos minutos cada una |
+| 7 | ¿El ataque va de azul o de blanco? | De blanco, como en los reels publicados, cuando la jugada acaba en la zona o hay planos cercanos: dentro de la zona el blanco se separa del suelo 58 y el azul 22 (en la madera es al revés: 32 y 59). Se cambia con una línea | azul contra blanco en `signatureV2`, como está |
 
 **Las seis dudas de baloncesto** (`TACTICS_V2.md` §8)
 1. Uno contra uno (`gev2-iso`): el tiro tras bote sale con un defensor a 0,8 m; el pase a la esquina de X4 vale más. ¿Qué lectura enseña el vídeo?
@@ -25,13 +24,13 @@ Si una pregunta se queda sin respuesta, se aplica la columna "mientras tanto": n
 6. La redacción FIBA sobre bloqueos no se ha podido contrastar en directo. ¿Quién la confirma?
 
 ## 2. Qué falta para usarlo en producción
-Ninguna casilla está marcada: ese es el estado real.
-- [ ] Ramas de la ola 3 unidas, con todas las pruebas en verde. <!-- OLA3 -->
-- [ ] Jurado a ciegas hecho y mejor que el motor actual en lo que importa: comprensión, jugadores, movimiento, composición.
+Las casillas marcadas tienen su prueba escrita; las demás faltan de verdad.
+- [x] Ramas unidas, con todas las pruebas del motor en verde (23 de diciembre).
+- [ ] Jurado de personas. El de agentes de IA está hecho: `BENCHMARK_RESULTS.md` §2b.
 - [ ] Propietario: aspecto elegido y piloto aprobado, por escrito en la conversación.
-- [ ] Una exportación completa a 1080x1920 con su tiempo real y sin fallos de imagen.
-- [ ] Cero FAIL de cuerpos, balón y táctica en la pieza que se vaya a usar.
-- [ ] Ninguna zapatilla, camiseta ni valla que parezca de otra marca (la zapatilla propia está en `gev2/w3-fix`; falta mirar las piezas terminadas).
+- [x] Una exportación completa a 1080x1920 con su tiempo real y sin fallos de imagen (seis películas, `BENCHMARK_RESULTS.md` §4).
+- [ ] Cero FAIL de cuerpos, balón y táctica en la pieza que se vaya a usar (los prototipos de esta sesión: `BENCHMARK_RESULTS.md` §4).
+- [x] Ninguna zapatilla, camiseta ni valla que parezca de otra marca (mirado en las piezas terminadas).
 - [ ] Cadena completa unida: voz de Nathaniel en una toma, subtítulos blancos sincronizados, sonido de la biblioteca de E2A, -14 LUFS, versión modificada de prueba, portada.
 - [ ] Licencias leídas por una persona (`LICENSES.md`): captura de movimiento de Carnegie Mellon (pide reconocimiento), cuerpos MakeHuman CC0.
 - [ ] Vuelta atrás probada: el mismo reel se puede sacar con el motor actual sin tocar nada.
@@ -39,12 +38,11 @@ Ninguna casilla está marcada: ese es el estado real.
 - [ ] El fallo antiguo de `test_narrator.py` reparado, para que una prueba en rojo vuelva a significar algo.
 
 ## 3. Orden propuesto
-1. Unir la ola 3 y rellenar las marcas `OLA3` de estos documentos (`grep -rn OLA3 docs/graphics-engine-v2`).
-2. Enseñar al propietario las cuatro piezas y las hojas antes / ahora; pedirle las decisiones 1 a 3.
-3. Jurado a ciegas. Escribir las notas en `BENCHMARK_RESULTS.md`, también las malas.
-4. Corregir solo lo que el jurado y el entrenador señalen (P0 y P1 de la cola).
-5. Reel piloto completo. Comparar tiempo, coste y resultado con el actual.
-6. Decidir la fusión.
+1. El propietario mira las seis películas y las hojas antes / ahora en su móvil y contesta a las decisiones 1 a 3.
+2. Un entrenador contesta a las seis dudas.
+3. Corregir solo lo que ellos y el jurado señalen (P0 y P1 de la cola).
+4. Reel piloto completo, con voz y subtítulos, sin publicar (`PILOT_SPAIN.md`). Comparar tiempo, coste y resultado con el actual.
+5. Decidir la fusión.
 
 ## 4. Unreal Engine
 **Estado: pendiente. No se ha probado nada**, porque el PC del propietario no está conectado. Lo que sí se sabe (`CYCLES.md` §6, todo medido al volver a abrir los archivos en Blender):
@@ -67,7 +65,7 @@ Ninguna casilla está marcada: ese es el estado real.
 ```bash
 export OMP_NUM_THREADS=1 GEV2_ANIM=/tmp/gev2/anim; mkdir -p $GEV2_ANIM
 python3 -m pytest tools/tests -q -k gev2                                        # verde
-python3 tools/gev2/bodies.py gev2-under --out $GEV2_ANIM                        # cuerpos nuevos en unos 8 s; "final ball errors 0"
+python3 tools/gev2/bodies.py gev2-under --out $GEV2_ANIM                        # cuerpos nuevos en 39 s; "final ball errors 0"
 python3 tools/gev2/kit.py expand docs/graphics-engine-v2/kit/receta.json /tmp/receta.json
 cd template && npx tsc --noEmit -p . && node scripts/gev2-export.mjs /tmp/receta.json /tmp/x.mp4 --lint
 ```
@@ -81,10 +79,10 @@ python3 ../tools/gev2/edit_frames.py /tmp/receta.json /tmp/hoja.jpg --every 15 -
 **Lo que no está en el repositorio y desaparece con la máquina**
 | Qué | Dónde | ¿Se puede rehacer? |
 |---|---|---|
-| Cuerpos calculados | `/tmp/gev2/anim` (77 MB) | sí: `python3 tools/gev2/bodies.py --all` (71 s); con el código de `5c0d912` salen idénticos, comprobado <!-- OLA3: la rama de cuerpos cambia el código. En `/tmp/gev2/anim`, las cinco jugadas `gev2-*` y el mate ya son nuevas (05:51, idénticas a las que calcula la copia unida); las cinco antiguas son de las 03:55: `bodies.py --all` después de fusionar, y empaquetar otra vez. Añadir a la lista `gev2-lineup`, `gev2-lineup-wedge` y `gev2-spain-dunk` --> |
+| Cuerpos calculados | `/tmp/gev2/anim` (77 MB) | sí: `python3 tools/gev2/bodies.py --all` y las alineaciones y el mate (`gev2-lineup`, `gev2-lineup-five`, `gev2-lineup-wedge`, `gev2-spain-dunk`); con el mismo código salen idénticos |
 | Cuerpos del motor antiguo para comparar | `/tmp/gev2/anim-oldprod` (11 MB) | sí: `python3 tools/gev2/compare.py old-bundle` (46 s; según `COMPARISON.md`, salen idénticos byte a byte) |
 | Proyecto empaquetado | `/tmp/gev2/bundle` | sí, `scripts/gev2-bundle.sh` |
-| Imágenes de prueba del registro | `/tmp/gev2/out/bench/proof` (unas 50 imágenes, 12 MB) | en parte; conviene copiarlas a la carpeta del proyecto |
+| Imágenes de prueba del registro | `/tmp/gev2/out/bench/proof` (54 imágenes, 12 MB) | no hace falta: están copiadas en la carpeta del proyecto, `GRAPHICS_ENGINE_V2/pruebas/` |
 | Captura de movimiento original | `/tmp/gev2/mocap` (536 MB) | descarga pública; solo hace falta para rehacer `motion/library.npz`, que sí está en el repositorio |
 | Mallas originales de MakeHuman | `/tmp/gev2/mh` (143 MB) | descarga pública; solo para cambiar los cuerpos |
 
