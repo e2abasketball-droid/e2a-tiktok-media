@@ -4,7 +4,8 @@ tactical point, hero second, cover in motion): the camera moves a little through
   render.py /tmp/x still.jpg --plate                                        writes still.npz (linear picture, depth, player index)
   hold.py /tmp/x still.npz hold.mp4 [--seconds 1.5] [--fps 24] [--dolly 0.28] [--slide 0.03]      metres; numpy only, no render lock
       --start gl.jpg --mix 0.25        dissolve from the last three.js frame of the moving play before the camera leaves (the two pictures match to a pixel)
-Writes hold.camera.json too: the same move as two camera keys of a Gev2Spec, so projector() of the engine places overlays on this film.
+Writes hold.camera.json too: the same move as two camera keys of a Gev2Spec, so projector() of the engine places overlays on this film; and
+hold.matte.mp4, white where a body or the ball is: a floor graphic goes between the floor and the players.
 
 Every player and the ball is a layer of its own over a filled background, so silhouettes stay clean. Keep the move small: what a player hid is
 not in the picture, the fill behind him is soft (up to 15 px of it become visible at these defaults).
@@ -130,8 +131,11 @@ class Plate:
         self.u, self.v = x - self.c[0], y - self.c[1]
 
     def __call__(self, d, s):
-        """(picture, depth) after the camera went d metres forward and s metres to the right"""
+        """(picture, depth) after the camera went d metres forward and s metres to the right; self.matte = cover of bodies and ball"""
+        A = self.matte = np.zeros(self.shape, F)
         if not (d or s):
+            for _, q, _, _, a in self.layers:
+                A[q] = np.maximum(A[q], a[..., 0])
             return self.still
         x, y, z = warp(self.zb, self.u, self.v, self.f, d, s, self.c)
         C, Z = sample(self.back, x, y), z - d
@@ -140,7 +144,7 @@ class Plate:
             x, y, z = warp(zk, self.u[q], self.v[q], self.f, d, s, o)
             m = sample(a, x, y)
             C[q] = C[q] * (1 - m) + sample(c, x, y) * m
-            Z[q] = np.where(m[..., 0] > 0.5, z - d, Z[q])
+            Z[q], A[q] = np.where(m[..., 0] > 0.5, z - d, Z[q]), np.maximum(A[q], m[..., 0])
         return C, Z
 
 
@@ -174,17 +178,23 @@ if __name__ == '__main__':
     if a.start:
         from PIL import Image
         first, m = np.asarray(Image.open(a.start).convert('RGB').resize((w, h), Image.LANCZOS), F) / 255, round(a.mix * a.fps)
-    json.dump(keys(cam, m / a.fps, (n - 1) / a.fps, a.dolly, a.slide), open(os.path.splitext(a.out)[0] + '.camera.json', 'w'), indent=1)
-    enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(a.fps), '-i', '-', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-threads', '2',
-                            '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', a.out], stdin=subprocess.PIPE)
+    name = os.path.splitext(a.out)[0]
+    json.dump(keys(cam, m / a.fps, (n - 1) / a.fps, a.dolly, a.slide), open(name + '.camera.json', 'w'), indent=1)
+
+    def film(path, fmt, crf):
+        return subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', fmt, '-s', f'{w}x{h}', '-r', str(a.fps), '-i', '-', '-c:v', 'libx264', '-crf', str(crf), '-preset', 'medium', '-threads', '2',
+                                 '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', path], stdin=subprocess.PIPE)
+    enc, mat = film(a.out, 'rgb24', 16), film(name + '.matte.mp4', 'gray', 20)
     for i in range(n):
         C, Z = P(*move(max(0, i - m) / max(n - 1 - m, 1), a.dolly, a.slide))
         out = finish(C, S['grade'], S['light'].get('haze'), Z, i, CRISP)
         if i < m:
             k = i / m
             out = first * (1 - k * k * (3 - 2 * k)) + out * (k * k * (3 - 2 * k))
-        enc.stdin.write((out * 255 + 0.5).astype('uint8').tobytes())
-    enc.stdin.close()
-    if enc.wait():
-        raise SystemExit('ffmpeg failed')
+        for e, x in ((enc, out), (mat, P.matte)):
+            e.stdin.write((x * 255 + 0.5).astype('uint8').tobytes())
+    for e in (enc, mat):
+        e.stdin.close()
+        if e.wait():
+            raise SystemExit('ffmpeg failed')
     print(a.out, n, 'frames', w, 'x', h, len(P.layers), 'layers')

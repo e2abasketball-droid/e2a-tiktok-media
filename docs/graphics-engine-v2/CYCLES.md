@@ -55,6 +55,8 @@ Machine of this test: 4 shared CPU cores, 3 threads for Cycles, no GPU, other wo
 | 1080x1920, 12 samples, no shutter blur, spain | 118 s | 130 | 2.9 GB | 15 |
 | Region of 324x231 at 1080x1920, 16 samples (for look tests) | 6 s | 11 | 2.4 GB | 9 |
 
+- Settings (`render.settings()`): at most 4 bounces (2 diffuse, 2 glossy), no caustics, light tree, indirect light clamped, adaptive sampling (the sample count is a maximum), denoiser with
+  albedo and normal guides, scene data kept between frames, 3 threads, `nice` 10.
 - Outside the lock: export 1-2 s (36 frames: 1.2 s, 8 MB), scene 6-10 s (12-23 s the first time a style is used: court maps), pose 0.2-0.4 s, grade 0.4-2 s.
 - Three free cores should need about CPU seconds / 3: 45 s at 1080x1920. That is an estimate, the machine was never free during the test.
 - The same frames in three.js: `PRODUCTION` 8-10 s for a single still with browser start (1.1-2.4 s per frame inside a clip, RENDER_CORE.md), `CINEMATIC_GL` 37-73 s.
@@ -113,11 +115,14 @@ Not better, or worse:
 | Hero second with real movement | Cycles at 720x1280, up to 24 frames | 24 x 44 s = 18 minutes; only when the machine is free and the edit is approved |
 | Never | - | wide tactical views, animated floor graphics, long clips, anything that is still being edited |
 
+![Freeze: engine frame, path-traced frame, camera move with an arrow under the player](cycles/hold.jpg)
+
 **The freeze** is where path tracing pays in a teaching reel, because the play stands still anyway. `render.py --plate` keeps the linear picture, the depth and the player index;
 `hold.py` moves a camera through it (0.28 m forward by default), each body with its own parallax, the basket as one rigid plane. It starts as the engine frame and dissolves into the
 path-traced one while the camera is at rest: the frames match to a pixel, so only the light changes.
 `hold.camera.json` contains the move as two camera keys of a `Gev2Spec`; the engine's own camera code gives the same positions (difference 2e-15 m), so overlays placed with
-`projector()` stick to the players. Commands: section 1, number 4.
+`projector()` stick to the players. `hold.matte.mp4` is white where a body or the ball is: a floor graphic goes between the floor and the players with it (picture:
+last three frames; arrow and text were added by a test script to check the fit, the graphics of the engine are better). Commands: section 1, number 4.
 
 Next steps, in this order: (1) a plate as background in `Gev2Scene`, so floor graphics and overlays are drawn on a freeze in one render (owner of the render core);
 (2) static light of floor and stands baked once with Cycles and used as a light map by `PRODUCTION`: every reel gains, no cost per frame; (3) a graphics card for this tier.

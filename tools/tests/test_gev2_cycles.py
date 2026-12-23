@@ -149,6 +149,7 @@ def test_hold_moves_every_body_with_its_own_parallax():
     f = h / 2 / np.tan(np.radians(fov) / 2)
     I, D = P(0.0, 0.1)
     red = I[100, :, 0] > 1.5
+    assert abs(P.matte[100].sum() - 40) < 1.5 and P.matte[100][red].min() > 0.4 and P.matte[20].max() == 0      # the cut-out follows the square
     assert abs((np.flatnonzero(red).mean() - 79.5) + f * 0.1 / 4) < 0.6                   # to the left by 6.9 px
     clean = I[100][~(np.convolve(red, np.ones(5), 'same') > 0)]
     assert clean[:, 0].max() < 1.05                                                      # no red contour
