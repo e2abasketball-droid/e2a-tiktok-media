@@ -131,16 +131,18 @@ La valla y la base de la canasta siguen llevando E2A. El escudo o el nombre de u
 ## 4. Portada
 ```bash
 python3 ../tools/gev2/kit.py expand ../docs/graphics-engine-v2/kit/portada.json portada.json
-python3 ../tools/gev2/edit_frames.py portada.json portada.jpg --frames 6 --cols 1 --serve $B            # prueba a media medida
-python3 ../tools/gev2/edit_frames.py portada.json portada.jpg --frames 6 --cols 1 --serve $B --full     # medida final
+python3 ../tools/gev2/edit_frames.py portada.json prueba.jpg --frames 6 --cols 1 --serve $B                      # prueba a media medida, con una franja de datos arriba
+python3 ../tools/gev2/edit_frames.py portada.json prueba.jpg --frames 6 --cols 1 --serve $B --full --keep portada # la imagen limpia de 1080x1920 es portada/f00006.jpg
 ```
-Con luz de fotografía (Cycles, unos dos minutos por imagen a tamaño completo; necesita `/opt/venv-bpy`):
+Con luz de fotografía (Cycles; necesita `/opt/venv-bpy`). Una prueba de 540x960 cuesta unos 11 s de dibujo; a tamaño completo, unos dos minutos:
 ```bash
 python3 ../tools/gev2/kit.py expand ../docs/graphics-engine-v2/kit/portada.json plano.json --shot 1     # solo el plano, sin títulos
 node ../tools/gev2/cycles/export.mjs plano.json /tmp/portada --frames 6 --shutter 0.04
-/opt/venv-bpy/bin/python ../tools/gev2/cycles/render.py /tmp/portada portada_cycles.jpg --samples 16 --no-blur      # prueba rápida: --scale 0.5 --samples 8
+/opt/venv-bpy/bin/python ../tools/gev2/cycles/render.py /tmp/portada foto.jpg --samples 16 --no-blur                # prueba rápida: --scale 0.5 --samples 8
+python3 ../tools/gev2/kit.py expand ../docs/graphics-engine-v2/kit/portada.json portada_foto.json --photo foto.jpg # la misma receta: la foto debajo y los mismos títulos encima
+python3 ../tools/gev2/edit_frames.py portada_foto.json prueba.jpg --frames 6 --cols 1 --serve $B --full --keep portada_foto
 ```
-El título se pone encima: usa la imagen como plano fijo del montaje (`"still": "ruta/imagen.jpg"`) con la capa `hook`. Un gesto claro, un balón visible, una frase de dos a cuatro palabras.
+Un gesto claro, un balón visible, una frase de dos a cuatro palabras. El título no tapa caras ni balón.
 
 ## 5. Dónde vive cada cosa
 | Qué | Carpeta | Guía |

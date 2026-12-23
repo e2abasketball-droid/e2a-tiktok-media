@@ -47,6 +47,12 @@ def judge(anim, play, tmp):
     return out
 
 
+def mode(play):
+    """older plays do not say which V3.3 they want; every measurement of MOTION_V2.md and BALL_V2.md was made with the compiled one"""
+    with open(play) as f:
+        return [] if json.load(f).get('v33') else ['--set', 'v33=compile']
+
+
 def one(ref, a):
     play = ref if ref.endswith('.json') else os.path.join(PLAYS, ref + '.json')
     pid = os.path.basename(play)[:-5]
@@ -56,7 +62,7 @@ def one(ref, a):
     try:
         if not (a.keep_v33 and os.path.exists(o('.v33.anim.json'))):
             run(['node', '--experimental-strip-types', '--no-warnings', '--import', '../tools/lab/ball/json_hook.mjs', 'scripts/gev2-bake-v33.mts',
-                 os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60'], cwd=os.path.join(REPO, 'template'))
+                 os.path.relpath(play, os.path.join(REPO, 'template')), o('.v33.anim.json'), '60', *mode(play)], cwd=os.path.join(REPO, 'template'))
         rep['seconds']['v33'] = round(time.time() - t0, 1)
         t = time.time()
         run([sys.executable, 'tools/gev2/motion/compile.py', '--play', play, '--base', o('.v33.anim.json'), '--out', o('.m2.anim.json'),
