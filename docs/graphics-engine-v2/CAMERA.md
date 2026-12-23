@@ -12,7 +12,7 @@ $CAM preset gev2-spain elevated out.json '{"seconds":4,"time":[[0,1],[4,5]]}'   
 $CAM auto gev2-spain edit.json --style signature --seconds 22     # shot list of a reel: signature | cinematic | tactical
 $CAM check edit.json --json report.json                          # camera validator, exit code 1 when something FAILs
 $CAM previs edit.json sheet.jpg 20 10                            # contact sheet with simple figures in a second: no render, no lock; words, pass arcs and subtitles of the edit stand in it
-$CAM previs edit.json move.mp4                                   # the same as a clip: look at the movement of a camera before you render it
+$CAM previs edit.json move.mp4                                   # the same as a clip of exactly the length of the piece, with its finished sound: story, timing, cameras and words before a render (20 s)
 $CAM balance gev2-spain --style signature                         # where the action sits in the frame: whole play in one shot and the shots of the auto director
 $CAM fill plan.json edit.json                                    # a shot list with preset names and event ids becomes an edit with cameras and effects (tools/gev2/pieces)
 python3 ../tools/gev2/qc/sheet.py edit.json sheet.jpg --frames 12 --serve <bundle>   # rendered sheet of an edit with ONE short render

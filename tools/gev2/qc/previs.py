@@ -6,6 +6,7 @@ White = attack, blue = defence; players the shot is not about are paler. Thin li
 import json
 import subprocess
 import sys
+import textwrap
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -35,6 +36,12 @@ def draw(f, W, H, ss=2, label=True):
     u = W / 360
     im = Image.new('RGB', (W, H), (11, 20, 42))
     d = ImageDraw.Draw(im)
+    if 'card' in f:                         # closing card: the line only, the logo stands in the finished picture
+        d.rectangle([0, 0, W, H], fill=(11, 28, 61))
+        L = textwrap.wrap(f['card'], 20)
+        for i, t in enumerate(L):
+            d.text((W / 2, H * 0.58 + i * 30 * u), t, font=ImageFont.truetype(BOLD, round(21 * u)), fill=(255, 255, 255), anchor='mm')
+        return im.resize((w, h), Image.LANCZOS)
     P = lambda p: (p[0] * W, p[1] * H)      # noqa: E731
 
     def path(L, col, width):

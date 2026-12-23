@@ -185,7 +185,9 @@ test('figures carry the words, the pass arcs and the subtitles of an edit', () =
   assert.equal(one(0.6).arcs.length, 0); assert.equal(one(1).arcs[0].taken, false); assert.equal(one(2).arcs[0].taken, true);
   const arc = one(2).arcs[0].p, hips = (id: string) => { const q = cam.viewOf(cam.camOf(s, 2), cam.PORTRAIT)(S0.body(id, 0).chest); return [q.x, q.y]; }, [a, b] = [hips('O1'), hips('O5')];
   assert.ok(Math.hypot(arc[0][0] - a[0], arc[0][1] - a[1]) < 0.06 && Math.hypot(arc[24][0] - b[0], arc[24][1] - b[1]) < 0.06, JSON.stringify([arc[0], a, arc[24], b]));
-  assert.equal(F[41].over.cue, 'The roller is free.'); assert.equal(F[30].over.cue, undefined); assert.equal(F[41].clip, 3.6);  // second shot starts at 3.5 s of the piece, its tenth of a second later the line is there
+  // the second shot starts half a second before the first one ends: the clip is as long as the piece and cuts in the middle of the transition
+  assert.equal(F.length, 75); assert.ok(F.every((q, i) => Math.abs(q.clip - i / 10) < 1e-6)); assert.equal(F.findIndex((q) => q.shot === 2), 38);
+  assert.equal(F[41].over.cue, 'The roller is free.'); assert.equal(F[30].over.cue, undefined);
 });
 test('time ramps are gentle and monotone', () => {
   const K = cam.ramp(0.5, 3.8, 6.2, {at: 3.1, width: 0.8, slow: 0.45});

@@ -9,7 +9,7 @@
 //     sample <spec.json> <out.json> [frames=12]     the same frames as ONE quick spec: scripts/gev2-clip.mjs out.json folder/ renders the contact sheet of an edit
 //     geo <spec.json | edit.json> <out.json>        per frame: ball, bodies, floor words on the screen, movement; when overlays are on (for tools/gev2/qc)
 //     previs <spec.json> <out.jpg> [frames=12] [columns=6]  contact sheet with simple figures in a second, no render (safe area drawn)
-//     previs <spec.json> <out.mp4>                 the camera moving, simple figures, a few seconds, no render lock needed
+//     previs <spec.json> <out.mp4>                 the piece as a moving clip with simple figures, words and its finished sound, exact length, no render lock needed
 // Baked bodies: $GEV2_ANIM or /tmp/gev2/anim/<play>.anim.json.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -123,9 +123,19 @@ if (cmd === 'presets') {
     // words, arcs and subtitles of an edit stand in the picture, at the seconds of the finished piece
     const {layout} = await import('../src/gev2/edit/timeline.ts'), long = Object.fromEntries([...fs.readFileSync(`${here}/src/gev2/edit/transitions.ts`, 'utf8').matchAll(/^  (\w+): \{frames: (\d+)/gm)].map((m) => [m[1], Number(m[2])]));
     const starts = layout(shots, spec.cuts ?? [], fps, long).slots.map((q) => q.from / fps), cues = (spec.layers ?? []).filter((q: any) => q.type === 'subtitles').flatMap((q: any) => q.args?.cues ?? []);
-    fs.writeFileSync(tmp, JSON.stringify(cam.previs(L, n, mp4 ? fps : undefined, {starts, cues})));
+    fs.writeFileSync(tmp, JSON.stringify(cam.previs(L, n, mp4 ? fps : undefined, {starts, cues, line: (spec.layers ?? []).find((q: any) => q.type === 'closing')?.args?.line})));
     const r = spawnSync('python3', [path.resolve(here, '../tools/gev2/qc/previs.py'), tmp, a[1], mp4 ? String(fps) : a[3] ?? '6'], {encoding: 'utf8'});
     fs.rmSync(tmp);
+    // a clip of an edit gets its finished sound (audio_finish.py: same mix as the export), so that cuts and hits can be judged in time
+    if (mp4 && spec.audio?.length) {
+      const root = path.resolve(here, '..'), wav = `/tmp/gev2-previs-${process.pid}.wav`, job = `${wav}.json`, total = layout(shots, spec.cuts ?? [], fps, long).total / fps, quiet = `${wav}.mp4`;
+      fs.writeFileSync(job, JSON.stringify({duration: total, start: 0, total, lufs: -14, tp: -1, tracks: spec.audio.map((q: any) => ({...q, src: [q.src, path.join(root, q.src), path.join(here, 'public', q.src)].find((f: string) => fs.existsSync(f)) ?? q.src}))}));
+      const s1 = spawnSync('python3', [path.join(root, 'tools/gev2/audio_finish.py'), job, wav], {encoding: 'utf8'});
+      fs.renameSync(a[1], quiet);
+      const s2 = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', quiet, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', a[1]], {encoding: 'utf8'});
+      if (s1.status || s2.status) { fs.copyFileSync(quiet, a[1]); console.log('no sound:', s1.stderr, s2.stderr); } else console.log(s1.stdout.trim().split('\n').at(-1));
+      for (const q of [wav, job, quiet]) fs.rmSync(q, {force: true});
+    }
     console.log(r.stdout, r.stderr);
   }
 } else console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 12).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
