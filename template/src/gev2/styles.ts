@@ -15,7 +15,9 @@ export type Style = {name: string; court: CourtCfg; arena: ArenaName | ArenaCfg;
   /** default lens when the spec has no focus keys: background falls off, players within `range` metres stay sharp */
   dof?: {aperture: number; range: number};
   /** softness of everything outside the court (radius in screen widths); default 0.0045 in arenas with stands, 0 elsewhere */
-  stands?: number};
+  stands?: number;
+  /** V3, 0..1 (default 0): the softness of the stands grows when they are nearer than 10 m to the lens (post.ts STANDS; E07, near crowd that reads as dolls) */
+  standsNear?: number};
 // paint is lit by a warm key: the pigment is bluer and lighter than the brand navy so that it READS as #0B1C3D on screen
 const NAVY = '#07355F', DEEP = '#052A4C', GOLD = '#C9A24D';
 /** the E2A court, the same design in every final direction: gold inlay, motto tone on tone in the paint, darker boards behind the arc, logos */

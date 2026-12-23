@@ -58,10 +58,12 @@ const HF = {type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter:
 
 export type Focus = {dist: number; aperture: number; range?: number};
 /** blur of everything outside the court (stands, boards, walls), whatever the focus: the eye stays on the play. World position from depth */
-const STANDS = `uniform vec3 uC, uF, uR, uU; uniform float stands;
-      float outside(vec2 u, float z){ vec3 w = uC + z * (uF + uR * (u.x * 2.0 - 1.0) + uU * (u.y * 2.0 - 1.0)); return stands * smoothstep(1.6, 5.0, max(abs(w.x) - 7.5, max(w.z, -w.z - 28.0))); }\n`;
-const standsU = () => ({uC: {value: new THREE.Vector3()}, uF: {value: new THREE.Vector3()}, uR: {value: new THREE.Vector3()}, uU: {value: new THREE.Vector3()}, stands: {value: 0}});
-export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; court: {u: Record<string, {value: any}>}; grade: Grade; focus?: Focus; /** blur radius outside the court, in screen widths */ stands?: number; seed: number; reflect: boolean;
+/** V3 (opt-in `standsNear`, 0 = V2.1): the blur grows as the stands come closer than 10 m to the lens (x 10 / z, at most 4x), as a real lens blurs what is near: a court-level camera
+ *  beside the first rows no longer shows them as sharp dolls (E07) */
+const STANDS = `uniform vec3 uC, uF, uR, uU; uniform float stands, standsNear;
+      float outside(vec2 u, float z){ vec3 w = uC + z * (uF + uR * (u.x * 2.0 - 1.0) + uU * (u.y * 2.0 - 1.0)); return stands * mix(1.0, clamp(10.0 / max(z, 0.1), 1.0, 4.0), standsNear) * smoothstep(1.6, 5.0, max(abs(w.x) - 7.5, max(w.z, -w.z - 28.0))); }\n`;
+const standsU = () => ({uC: {value: new THREE.Vector3()}, uF: {value: new THREE.Vector3()}, uR: {value: new THREE.Vector3()}, uU: {value: new THREE.Vector3()}, stands: {value: 0}, standsNear: {value: 0}});
+export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; court: {u: Record<string, {value: any}>}; grade: Grade; focus?: Focus; /** blur radius outside the court, in screen widths */ stands?: number; /** 0..1, V3: more of it where the stands are near the lens (STANDS) */ standsNear?: number; seed: number; reflect: boolean;
   /** called for each sub-frame with the time offset in -0.5..0.5 of the shutter; CINEMATIC_GL only */
   sub?: (offset: number) => void};
 
@@ -372,7 +374,7 @@ export class Pipeline {
       const ap = lens ? lens.aperture / (lens.dist * 2 * th * cam.aspect) : 0;
       const set = (m: THREE.ShaderMaterial, t: THREE.WebGLRenderTarget) => {
         const d = m.uniforms as any;
-        d.t.value = t.texture; d.near.value = cam.near; d.far.value = cam.far; d.focus.value = lens?.dist ?? 10; d.range.value = lens?.range ?? 0; d.ap.value = ap; d.stands.value = stands;
+        d.t.value = t.texture; d.near.value = cam.near; d.far.value = cam.far; d.focus.value = lens?.dist ?? 10; d.range.value = lens?.range ?? 0; d.ap.value = ap; d.stands.value = stands; d.standsNear.value = o.standsNear ?? 0;
         d.uC.value.setFromMatrixPosition(cam.matrixWorld); d.uF.value.set(-e[8], -e[9], -e[10]); d.uR.value.set(e[0], e[1], e[2]).multiplyScalar(th * cam.aspect); d.uU.value.set(e[4], e[5], e[6]).multiplyScalar(th);
       };
       set(this.mDof, src);
