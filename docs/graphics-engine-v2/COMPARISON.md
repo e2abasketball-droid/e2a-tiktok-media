@@ -131,7 +131,7 @@ python3 tools/gev2/compare_final.py all --serve /tmp/gev2/bundle/final          
 |---|---|
 | `01_jugadores` | whole body, face, dribbling hand, the five attackers |
 | `02_pistas` | half court, basket, floor, hall; the court in the three final looks |
-| `03_iluminacion` | one near and one tactical picture: old light, Signature, Cinematic, Tactical Pro |
+| `03_iluminacion` | one near and one tactical picture: old light, Signature, Cinematic, Tactical Pro, with the contrast of attack, defence and ball |
 | `04_materiales` | jersey, skin, shoe, ball, net, floor from 1.4 to 2.5 m: the same crops |
 | `05_movimiento` | eight poses in a row of a crossover drive (iso, O2, every 0.16 s) and of a defensive slide (zone, X4, every 0.12 s) |
 | `06_camara` | four moments with the automatic framing of each engine; the only sheet with two cameras |
@@ -141,8 +141,24 @@ python3 tools/gev2/compare_final.py all --serve /tmp/gev2/bundle/final          
 | `10_luces` | the fourteen light set-ups on one scene with their contrast figures (`legibility.py lights`) |
 | `11_movil` | the tactical picture at 360 px, at 40 % brightness and in grey, old engine and the three final looks, with the figures of the same measure |
 
+The figures on the sheets are measured while the sheet is built, never typed: contrast of 03 and 11 from the picture itself (`compare_numbers.py`, the same measure for both engines), 05 and 06 from
+`compare_numbers.py bodies` and `framing`, 10 from the light laboratory. A sentence such as "the only look that passes" is printed only when it is true for the pictures on the sheet.
+
+One picture alone: `python3 tools/gev2/compare_final.py cells m-shoe [--old] [--dev]` (`--dev`: half size, cheap, to judge a camera). New bodies or looks: point `GEV2_ANIM` to them, make a
+new bundle, run the sheets again; old pictures of the old engine stay valid.
+
 **The film of the styles** `tools/gev2/pieces/styles_film.py`: the on-ball screen of the Spain play up to the catch of the lob in all eleven styles, the same three seconds, camera and bodies, one
-look every six beats of cine-09, 33.6 s, 720 x 1280. The same time map for all on purpose: the eye compares looks only when nothing else changes.
+look every six beats of cine-09, 33.6 s, 720 x 1280. The same time map for all on purpose: the eye compares looks only when nothing else changes. `--only signatureV2,hybridBroadcast` makes a part
+of it, to look at a change without the whole film.
+
+What did not work, so that nobody tries it again:
+
+- a camera with typed coordinates for the film: it cut the ball handler; the solved camera (`gev2-cam.mts preset ... elevated` with a fixed direction) keeps everybody inside. Without a fixed
+  direction the solver swings at 4 m/s;
+- player tags as words over the heads (they fall on the letters of the boards) or at the feet (too dim on the wood): a `callout` with a line reads, one player after the other;
+- a score bug over the backboard: the camera of the film leaves the basket below it (safe top 0.24);
+- the defensive slide of the iso (the attacker stands in front): the wing of the zone has nobody before him;
+- all poses of a move in one picture: eight tiles with a camera that goes along can be compared, a pile of bodies cannot.
 
 ### 5.2 Working sheets (English, more moments)
 

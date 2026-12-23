@@ -8,7 +8,7 @@
 
 ANTES = Tactical3D with the settings of the last reels (compare.py: V3.3 with every fix, look2, its own grade), AHORA = Gev2Clip at tier PRODUCTION: the same play file, second and camera
 keys. Only 06 has two cameras (that is its subject). Figures: compare_numbers.py (bodies, framing, pictures, cost) and legibility.py; whoever changes bodies or looks runs them again."""
-import argparse, hashlib, json, os, pathlib, subprocess, sys
+import argparse, hashlib, json, math, os, pathlib, subprocess, sys
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -30,7 +30,8 @@ def cells():
     D['m-jersey'] = C(S, 1.0, orbit(joint(S, 1.0, 'O3', 'chest'), 1.9, 84, 30, 28))
     mid = lambda pid, t, w, a, b: [(p + q) / 2 for p, q in zip(joint(pid, t, w, a), joint(pid, t, w, b))]      # noqa: E731
     D['m-skin'] = C(Z, 0.6, orbit(mid(Z, 0.6, 'O1', 'shR', 'elR'), 1.6, 82, 150, 28))
-    D['fingers'] = C(Z, 0.6, orbit(joint(Z, 0.6, 'O1', 'palmR', -0.05), 1.5, 80, 150, 26))
+    hand = joint(Z, 0.6, 'O1', 'palmR', -0.05)
+    D['fingers'] = C(Z, 0.6, orbit([hand[0] + 0.08, hand[1] - 0.045, hand[2]], 1.5, 80, 150, 26))       # 9 cm beside the palm: hand and whole ball in both engines
     D['m-shoe'] = C(S, 1.0, orbit(foot(S, 1.0, 'O3', 'R'), 1.35, 78, 80, 28))
     D['m-ball'] = C(H, 4.6, orbit(joint(H, 4.6, 'O2', 'palmR', -0.02), 1.45, 78, 118, 26))
     D['m-net'] = C(S, 1.0, orbit([0, 1.575, 2.86], 2.5, 97, 28, 30))
@@ -39,6 +40,7 @@ def cells():
         D[f'drive{i}'] = C(I, K.r3(t), orbit(pair(['O2'], 0.98, 0.5), 5.6, 78, 100, 32))
     for i, t in enumerate(SLIDE):
         D[f'slide{i}'] = C(Z, K.r3(t), orbit(pair(['X4'], 0.92, 0.5), 5.2, 74, 12, 32))
+    D['read'] = dict(D['read'], cam=orbit([-2.4, 4.8, 0.9], 14.5, 60, -50, 36))       # a sheet shows all three (ball, lob, corner) from head to foot; the moving plate keeps its own camera
     return D
 
 
@@ -52,6 +54,10 @@ def measured(kind):
         print(f'measuring {kind} ...', flush=True)
         subprocess.run([sys.executable, str(K.R / 'tools/gev2/compare_numbers.py'), kind, '--json', str(f)], check=True, stdout=subprocess.DEVNULL)
     return json.loads(f.read_text())
+
+
+def megabytes(folder):
+    return math.ceil(sum(f.stat().st_size for f in (K.T / 'public' / folder).rglob('*') if f.is_file()) / 2 ** 20)      # as `du -sm` counts
 
 
 def es(v, unit='', digits=0):
@@ -210,7 +216,7 @@ def s02(P):
     p = Page('02', 'Pistas', 'Pista, canasta y pabellón. La misma cámara en los dos motores.')
     p.row([('Media pista', P.pair('wide', (0, 0.02, 1, 0.92))), ('Canasta', P.pair('basket', (0, 0.1, 1, 1)))])
     p.row([('El suelo de cerca', P.pair('floor', (0, 0.06, 1, 0.8))), ('El pabellón', P.pair('hall', (0, 0.26, 1, 1)))])
-    low = (0, 0.1, 1, 0.7)
+    low = (0, 0.12, 1, 0.74)
     p.row([('', [('AHORA · Signature', P('new', 'wide', low)), ('AHORA · Cinematic', P('new', 'wide@cinematic3d', low)), ('AHORA · Tactical Pro', P('new', 'wide@tacticalPro', low))])])
     p.notes(('LO QUE MEJORA', 'Una pista que se reconoce como E2A: zona azul, línea dorada, logo, lema, barniz con reflejo y público. Tres acabados de la misma pista: diario, cine y explicación.'),
             ('DÓNDE GANA EL ANTIGUO', 'Su pabellón vacío no compite con la jugada: esa calma ahora solo la da Tactical Pro. Las letras del pabellón obligan a colocar los títulos con cuidado.'))
@@ -223,11 +229,16 @@ LOOKS = (('Signature', ''), ('Cinematic', '@cinematic3d'), ('Tactical Pro', '@ta
 def s03(P):
     two = ['light-close', 'light-wide']
     P.get(two, [c + k for c in two for _, k in LOOKS])
-    p = Page('03', 'Iluminación', 'Una sola imagen con cuatro luces: la de hoy y los tres acabados nuevos.')
-    p.row([('', [('ANTES', P('old', 'light-close'))] + [(f'AHORA · {n}', P('new', 'light-close' + k)) for n, k in LOOKS])], between=8)
-    p.row([('', [('ANTES', P('old', 'light-wide'))] + [(f'AHORA · {n}', P('new', 'light-wide' + k)) for n, k in LOOKS])], between=8)
-    p.notes(('LO QUE MEJORA', 'Una luz principal que da volumen, bordes dorados y azules, sombras que pegan los pies al suelo. En la cámara táctica el ataque se separa más del suelo.'),
-            ('DÓNDE GANA EL ANTIGUO', 'Su luz plana no esconde nada, y de cerca el ataque blanco se ve antes que el azul marino. Para cámaras bajas: Cinematic, que viste al ataque de blanco.'))
+    p = Page('03', 'Iluminación', 'De cerca y desde la cámara táctica, con cuatro luces: la de antes y los tres acabados nuevos. Las cifras dicen cuánto se separa cada color de lo que tiene al lado: más es mejor.')
+    seen = {}
+    for c in two:
+        L = [('ANTES', 'old', c)] + [(f'AHORA · {n}', 'new', c + k) for n, k in LOOKS]
+        q = seen[c] = [contrast(e, P.D[c], P(e, x)) for _, e, x in L]
+        p.row([(f"ataque {v['O']:.0f} · defensa {v['X']:.0f}\nbalón {v['ball']:.0f}", [(n, P(e, x, (0, 0.08, 1, 0.92)))]) for v, (n, e, x) in zip(q, L)], between=8, caption=38)
+    a, b, c = seen['light-close'], seen['light-wide'], 'O'
+    p.notes(('LO QUE MEJORA', 'Una luz principal que da volumen, bordes dorados y azules, sombras que pegan los pies al suelo. En la cámara táctica, el ataque y el balón se separan más del fondo.' if min(v[c] for v in b[1:]) > b[0][c] and min(v['ball'] for v in b[1:]) > b[0]['ball']
+             else 'Una luz principal que da volumen, bordes dorados y azules, sombras que pegan los pies al suelo.'),
+            ('DÓNDE GANA EL ANTIGUO', f"Su luz plana no esconde nada y, de cerca, su ataque blanco destaca más ({a[0][c]:.0f}) que el azul ({a[1][c]:.0f}). En Cinematic la defensa se pierde sobre la zona azul: solo para ganchos y finales."))
     p.save('03_iluminacion')
 
 
@@ -241,7 +252,7 @@ def s04(P):
     for i in (0, 2, 4):
         p.row([(cap, P.pair(n, box)) for n, cap, box in MATERIALS[i:i + 2]])
     p.notes(('LO QUE MEJORA', 'Cada material responde a la luz a su manera: la tela tiene trama y pliegues, la piel no es de plástico y el barniz refleja lo que tiene encima.'),
-            ('DÓNDE GANA EL ANTIGUO', 'Su balón, más claro, se encuentra antes en los planos cercanos. Sus materiales planos también pesan menos: 22\u00a0MB de archivos frente a 31.'))
+            ('DÓNDE GANA EL ANTIGUO', f"Su balón, más claro, se encuentra antes en los planos cercanos. Sus materiales planos también pesan menos: {megabytes('players3d')}\u00a0MB de archivos frente a {megabytes('gev2')}."))
     p.save('04_materiales')
 
 
@@ -285,7 +296,7 @@ def s06(P):
     p.save('06_camara')
 
 
-FX = (('trail', 'Balón en el aire: se ve su recorrido', (0, 0.06, 1, 0.8)), ('impact', 'Contacto del bloqueo: el suelo lo marca', (0, 0.1, 1, 0.84)), ('free', 'Jugador libre: luz sobre él', (0, 0.12, 1, 0.86)), ('calm', 'Atención: el resto baja de luz', (0, 0.12, 1, 0.86)))
+FX = (('trail', 'Balón en el aire: se ve su recorrido', (0, 0.1, 1, 0.86)), ('impact', 'Contacto del bloqueo: el suelo lo marca', (0, 0.08, 1, 0.84)), ('free', 'Jugador libre: luz sobre él', (0, 0.14, 1, 0.9)), ('calm', 'Atención: el resto baja de luz', (0, 0.12, 1, 0.88)))
 
 
 def s07(P):
@@ -314,7 +325,7 @@ def s08(P):
 # ---------------------------------------------------------------- the look laboratory (frames and figures of legibility.py)
 STYLES = (('signatureV2', 'Signature', 'El de diario: sirve para casi todos los reels', 1), ('cinematic3d', 'Cinematic', 'Ganchos, portadas y finales de jugada', 1), ('tacticalPro', 'Tactical Pro', 'Explicar una jugada con gráficos', 1),
           ('hybridBroadcast', 'Hybrid Broadcast', 'Situaciones de partido, con marcador', 0), ('darkElite', 'Dark Elite', 'Perfil de un jugador y scouting', 0), ('whiteLab', 'White Lab', 'Técnica paso a paso', 0),
-          ('nightGlass', 'Night Glass', 'Espacios y datos', 0), ('goldenHour', 'Golden Hour', 'Cierres e historias', 0),
+          ('nightGlass', 'Night Glass', 'Espacios y datos', 0), ('goldenHour', 'Golden Hour', 'Cierres e historias: no para explicar', 0),
           ('signature', 'Signature 2.0', 'Primera versión del de diario', 0), ('cinematic', 'Theatre', 'Primera versión del de cine', 0), ('tacticalStudio', 'Tactical Studio', 'Primera versión del de explicar', 0))
 LIGHTS = (('signatureV2', 'Signature', 'La de casa: equilibrada', 1), ('cinematic3d', 'Cinematic', 'Un foco fuerte, sombras largas', 1), ('tacticalPro', 'Tactical Pro', 'Pareja, sombras cortas', 1), ('arenaBroadcast', 'Televisión', 'La más clara', 0), ('eliteCool', 'Élite', 'Blanco neutro, grada oscura', 0),
           ('theatre', 'Teatro', 'Cálida, grada a oscuras', 0), ('goldenHour', 'Hora dorada', 'Todo naranja: para cierres', 0), ('daylight', 'Luz de día', 'Sombras que cruzan la pista', 0), ('studioSoft', 'Estudio', 'Suave, poco carácter', 0), ('noirRim', 'Contraluz', 'Siluetas: solo un gancho', 0),
@@ -346,7 +357,7 @@ def gallery(p, axis, names, cols, box, figures=None):
             f, xx, yy = font('inter', round(27 * u), 700), x, y + h + 92 * u
             for word, key in (('at', 'O'), ('def', 'X'), ('bal', 'ball')):
                 low = q[key] < LIMIT[key]
-                s = f'{word} {q[key]:.0f}' + (' bajo' if low else '')
+                s = f'{word} {int(q[key]) if low else round(q[key])}' + (' bajo' if low else '')      # 24,8 is not 25
                 p.d.text((xx, yy), s, font=f, fill=QUIET if low else WHITE)
                 xx += p.d.textlength(s, font=f) + 18 * u
     n = len(names)
@@ -404,22 +415,33 @@ def s11(P):
     P.get(['light-wide'], ['light-wide' + k for _, k in LOOKS])
     cols = [('ANTES', 'old', 'light-wide')] + [(n.upper(), 'new', 'light-wide' + k) for n, k in LOOKS]
     p = Page('11', 'En el móvil', 'La cámara táctica a tamaño real de teléfono: 360 puntos de ancho.', W=4 * 360 + 3 * 22 + 2 * 42, m=42)
+    good = {}
     for view, cap in (('normal', 'Pantalla normal'), ('dim', 'Pantalla al 40 % de brillo, en la calle'), ('grey', 'En grises: lo que queda sin el color')):
         pics, said = [], []
         for name, e, c in cols:
             im = dim(P(e, c), view)
             q = contrast(e, P.D[c.partition('@')[0]], im)
             pics.append((name, im.resize((360, 640), Image.LANCZOS).crop((0, 40, 360, 560))))
-            said.append(f"ataque {q['O360']:.0f} · defensa {q['X360']:.0f} · balón {q['ball360']:.0f}")
+            said.append([(word, q[key + '360'], LIMIT[key]) for word, key in (('ataque', 'O'), ('defensa', 'X'), ('balón', 'ball'))])
+            good[view, name] = all(v >= limit for _, v, limit in said[-1])
             print(view, name, {k: round(v, 1) for k, v in q.items() if v is not None and k in ('O', 'X', 'ball', 'O360', 'X360', 'ball360', 'Omin360', 'Xmin360')})
         p.text(p.m, p.y, cap, 44, 700, WHITE)
         p.y = round(p.y + 66 * p.u)
-        y0 = p.y
         p.row([('', pics)], gap=22 / p.u)
-        for i, s in enumerate(said):
-            p.text(p.m + i * 382, p.y - 6 * p.u, s, 28, 600, SOFT)
+        f = font('inter', round(28 * p.u), 600)
+        for i, figures in enumerate(said):
+            x = p.m + i * 382
+            for j, (word, v, limit) in enumerate(figures):
+                s = f'{word} {int(v) if v < limit else round(v)}'
+                p.d.text((x, p.y - 6 * p.u), s, font=f, fill=WHITE if v >= limit else '#7387AB')
+                x += p.d.textlength(s, font=f)
+                if j < 2:
+                    p.d.text((x, p.y - 6 * p.u), ' · ', font=f, fill='#7387AB')
+                    x += p.d.textlength(' · ', font=f)
         p.y = round(p.y + 62 * p.u)
-    p.notes(('LAS CIFRAS', 'Cuánto se separa cada color del suelo que tiene al lado. Más es mejor; por debajo de 18 (equipos) o 25 (balón), cuesta verlo.'), ('QUÉ USAR', 'Para explicar, Tactical Pro. Con poca luz o en grises, el ataque azul de los looks nuevos se apoya en la forma y el dorsal: los nombres los ponen los gráficos.'))
+    only = [n for n, *_ in cols if good['normal', n] and good['grey', n]] == ['TACTICAL PRO']      # said only when it is measured
+    p.notes(('LAS CIFRAS', 'Cuánto se separa cada color de lo que tiene al lado. Más es mejor. En gris azulado, las que se quedan cortas: menos de 18 en los equipos o de 25 en el balón.'),
+            ('QUÉ USAR', 'Para explicar, Tactical Pro' + (': el único que cumple en pantalla normal y en grises' if only else '') + '. En Signature el balón queda justo: si importa, se marca. En Cinematic se pierde la defensa: solo para ganchos y finales.'))
     p.save('11_movil')
 
 
