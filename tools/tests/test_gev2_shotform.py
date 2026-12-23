@@ -98,6 +98,15 @@ class Form(unittest.TestCase):
             self.assertGreater(ang[fr + 6:fr + 16].min(), 145, p + ': the arm stays long')
             self.assertLess(ang[fr - 8], 95, p + ': the set point is bent')
 
+    def test_eyes_on_the_ring(self):
+        for p in PLAYS:
+            A, B, play, rep = load(p)
+            who, fr = rep[0]['who'], flight(A, rep[0]['t'])
+            rig, qc, P, sc = body(B, who)
+            g = S.RIM - P[:, IX['head']]
+            off = np.degrees(np.abs(S.wrap(S.yaw_of(qc[:, IX['head']]) - np.arctan2(g[:, 1], g[:, 0]))))
+            self.assertLess(off[fr - 7:fr + 8].max(), 6, p)
+
     def test_same_result_twice(self):
         p = PLAYS[0]
         A, B, play, rep = load(p)

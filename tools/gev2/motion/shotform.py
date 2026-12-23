@@ -122,6 +122,12 @@ def shape(A, play, e, style=None):
         for b in ARMS:
             qc[:, IX[f'{b}.{s}']] = qmul(qz(ang), qc[:, IX[f'{b}.{s}']])
     P = fk(rig, qc, hips, sc)
+    # ---- eyes on the ring from the catch on: the head goes first, the neck takes half of it
+    look = RIM - P[:, IX['head']]
+    turn = np.clip(wrap(np.arctan2(look[:, 1], look[:, 0]) - yaw_of(qc[:, IX['head']])), -0.6, 0.6) * smooth01((f - a) / max(10, T - push - 10)) * smooth01((fr + 24 - f) / 18)
+    for b, k in (('neck', 0.5), ('head', 1.0)):
+        qc[:, IX[b]] = qmul(qz(k * turn), qc[:, IX[b]])
+    P = fk(rig, qc, hips, sc)
     sh, so = P[:, IX[f'upperarm.{side}']], P[:, IX[f'upperarm.{off}']]
     # ---- the ball in the hands: file -> set point over the shoulder -> extension that ends with the place and the speed of the flight
     sh_ = gauss(sh, 1.5)
@@ -192,7 +198,7 @@ def shape(A, play, e, style=None):
         fing = {b: np.where((o > 0)[:, None], x, qc[:, IX[f'{b}.{s}']]) for b, x in fingers(rig, s, q, c).items()}
         qc = arm_ik(rig, qc, hips, sc, s, tgt, q, o, fing, np.broadcast_to(pole, (n, 3)), o * np.where(f < fr, inb, 1.0))[0]
     b1 = min(n, fr + max(S['hold'] + 23, 41))                                                  # legs, hips and every other frame stay as they were, to the bit
-    up = [IX[b] for b in ('spine', 'chest', 'neck')] + [IX[f'{b}.{s}'] for b in ARMS for s in 'LR']
+    up = [IX[b] for b in ('spine', 'chest', 'neck', 'head')] + [IX[f'{b}.{s}'] for b in ARMS for s in 'LR']
     q = np.array(p.q)
     q[a:b1, up] = qmul(qc, np.broadcast_to(rig.R, qc.shape))[a:b1, up]
     p.q = q
