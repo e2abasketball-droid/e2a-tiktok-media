@@ -9,7 +9,7 @@ export type P2 = [number, number];
 export type Side = {/** play point in metres -> picture coordinates (0..1, y up) */ uv: (p: [number, number, number]) => P2; ball?: {uv: P2; /** radius in frame widths */ r: number}; player: (id: string, z?: number) => P2 | undefined; rim: P2; tilt: number};
 export type TCtx = {W: number; H: number; a: Side; b: Side; p: number; /** big letters: R = fill, G = outline */ text: (s: string) => {tex: THREE.Texture; asp: number; solid: P2}; mask: (id: string) => THREE.Texture | null; logo: () => {tex: THREE.Texture; asp: number} | null; wood: () => THREE.Texture | null};
 export type U = {T?: THREE.Texture | null; N?: THREE.Texture | null; u0?: number[]; u1?: number[]; u2?: number[]};
-export type Transition = {frames: number; why: string; /** samples inside the shutter */ shutter?: number; /** picture A stops at the first frame of the transition */ freeze?: boolean; glsl: string; set?: (c: TCtx, a: any) => U};
+export type Transition = {frames: number; why: string; /** samples inside the shutter */ shutter?: number; /** part of the frame time the shutter is open */ open?: number; /** picture A stops at the first frame of the transition */ freeze?: boolean; glsl: string; set?: (c: TCtx, a: any) => U};
 
 export const GLSL = /* glsl */ `
   varying vec2 vUv;
@@ -29,10 +29,10 @@ export const GLSL = /* glsl */ `
   vec2 wide(vec2 d){ return d * vec2(1.0, 1.0 / asp); }            // to frame widths
   float line(float d, float w){ return 1.0 - smoothstep(w * 0.5, w * 0.5 + 0.0016, abs(d)); }
 `;
-export const MAIN = (shutter: number) => /* glsl */ `
+export const MAIN = (shutter: number, open = 0.6) => /* glsl */ `
   void main(){
     vec3 c = vec3(0.0); float j = ign(gl_FragCoord.xy + seed);
-    for (int i = 0; i < ${shutter}; i++) c += tr(vUv, c01(P + ((float(i) + j) / ${shutter}.0 - 0.5) * ${shutter > 1 ? '0.6' : '0.0'} * dp));
+    for (int i = 0; i < ${shutter}; i++) c += tr(vUv, c01(P + ((float(i) + j) / ${shutter}.0 - 0.5) * ${(shutter > 1 ? open : 0).toFixed(2)} * dp));
     c = dsp(c / ${shutter}.0);
     gl_FragColor = vec4(c + (ign(gl_FragCoord.yx + seed) - 0.5) / 255.0, 1.0);
   }`;
@@ -41,7 +41,7 @@ const ballOf = (s: Side) => (s.ball ? [...s.ball.uv, Math.max(0.012, s.ball.r), 
 const point = (s: Side, on: any, z = 1.1): P2 => (Array.isArray(on) ? (on.length === 2 ? [on[0], on[1]] : s.uv(on as [number, number, number])) : on === 'ball' ? s.ball?.uv ?? [0.5, 0.5] : on === 'rim' ? s.rim : typeof on === 'string' ? s.player(on, z) ?? [0.5, 0.5] : [0.5, 0.5]);
 
 export const TRANSITIONS: Record<string, Transition> = {
-  goldSweep: {frames: 12, shutter: 8, why: 'the good news: the same action, one step further (advantage found, answer shown)', glsl: /* glsl */ `
+  goldSweep: {frames: 12, shutter: 14, why: 'the good news: the same action, one step further (advantage found, answer shown)', glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
       float w = u.x + (u.y - 0.5) * 0.30, e = mix(-0.42, 1.42, mix(p, io(p), 0.55)), d = w - e;
       float lens = exp(-d * d / 0.010) * 0.022;                       // the pictures bend under the light
@@ -50,7 +50,7 @@ export const TRANSITIONS: Record<string, Transition> = {
       c = c * (1.0 + 0.5 * halo) + goldL * (1.9 * core + 0.34 * halo + 0.10 * tail);
       return c + goldL * 0.5 * line(d - 0.085, 0.003) + goldL * 0.22 * line(d - 0.115, 0.0016);
     }`},
-  navyCurtain: {frames: 14, shutter: 8, why: 'new chapter: the subject changes, the eye rests on navy for two frames (args.logo: identity version)', set: (c, a) => { const l = a.logo ? c.logo() : null; return {T: l?.tex, u0: [l ? 1 : 0, l?.asp ?? 1, 0.46, 0]}; }, glsl: /* glsl */ `
+  navyCurtain: {frames: 14, shutter: 16, why: 'new chapter: the subject changes, the eye rests on navy for two frames (args.logo: identity version)', set: (c, a) => { const l = a.logo ? c.logo() : null; return {T: l?.tex, u0: [l ? 1 : 0, l?.asp ?? 1, 0.46, 0]}; }, glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
       float w = u.x + (u.y - 0.5) * 0.24, L = mix(-0.18, 1.22, io(p / 0.62)), R = mix(-0.18, 1.22, io((p - 0.38) / 0.62));
       vec3 A1 = a(u - vec2(0.10 * io(p / 0.62), 0.0)) * (1.0 - 0.55 * exp(-max(0.0, w - L) / 0.06)), B1 = b(u + vec2(0.10 * (1.0 - io((p - 0.38) / 0.62)), 0.0)) * (1.0 - 0.55 * exp(-max(0.0, R - w) / 0.06));
@@ -61,7 +61,7 @@ export const TRANSITIONS: Record<string, Transition> = {
       c = mix(c, goldL, line(w - L, 0.007) + line(w - R, 0.007));
       return mix(c, gold, 0.75 * (line(w - L + 0.022, 0.0022) + line(w - R - 0.022, 0.0022)));
     }`},
-  courtLine: {frames: 13, shutter: 8, why: 'the action moves to another area of the floor: the three-point line itself opens the next picture', set: (c, a) => { const m = point(c.a, a.at ?? 'rim', 0); return {u0: [m[0], Math.max(-0.1, Math.min(1.1, m[1])), c.a.tilt, 0]}; }, glsl: /* glsl */ `
+  courtLine: {frames: 13, shutter: 14, open: 0.32, why: 'the action moves to another area of the floor: the three-point line itself opens the next picture', set: (c, a) => { const m = point(c.a, a.at ?? 'rim', 0); return {u0: [m[0], Math.max(-0.1, Math.min(1.1, m[1])), c.a.tilt, 0]}; }, glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
       float q = mix(p, io(p), 0.6), sq = mix(u0.z, 1.0, smoothstep(0.35, 1.0, q)), R = 0.02 + 2.35 * q * q * mix(1.0, 1.1, q);
       vec2 d = wide(u - u0.xy); d.y /= sq; float r = length(d) - R, th = 0.016 + 0.02 * q;
@@ -69,26 +69,33 @@ export const TRANSITIONS: Record<string, Transition> = {
       c = mix(c, white * 0.92, 1.0 - smoothstep(th * 0.5, th * 0.5 + 0.0025, abs(r + th * 0.5)));
       return mix(c, goldL, line(r + th * 2.1, 0.0045));
     }`},
-  ballMatch: {frames: 14, shutter: 12, why: 'the ball connects both shots: same ball, other angle or other play', set: (c, a) => ({u0: ballOf(c.a), u1: ballOf(c.b), u2: [a.zoom ?? 1.7, 0, 0, 0]}), glsl: /* glsl */ `
+  ballMatch: {frames: 14, shutter: 18, why: 'the ball connects both shots: same ball, other angle or other play', set: (c, a) => ({u0: ballOf(c.a), u1: ballOf(c.b), u2: [a.zoom ?? 1.7, 0, 0, 0]}), glsl: /* glsl */ `
+    // a picture with zoom z >= 1 still covers the frame when the ball stands at m: the path bends as far as that needs
+    vec2 cover(vec2 m, vec2 ball, float z){ return clamp(m, 1.0 - z * (1.0 - ball), z * ball); }
     vec3 tr(vec2 u, float p){
-      float q = io(p); vec2 m = mix(u0.xy, u1.xy, q); float r = exp(mix(log(u0.z), log(u1.z), q)) * (1.0 + u2.x * pow(sin(PI * p), 1.5));
-      vec2 d = u - m; float k = length(wide(d)), open = ei((p - 0.24) / 0.76);
-      float R = r * 1.02 * smoothstep(0.20, 0.34, p) + 2.4 * open * open;
-      vec3 ca = a(u0.xy + d * (u0.z / r)), cb = b(u1.xy + d * (u1.z / r));
+      float q = io(p), r = exp(mix(log(u0.z), log(u1.z), q)) * (1.0 + u2.x * pow(sin(PI * p), 1.5)), za = max(1.0, r / u0.z), zb = max(1.0, r / u1.z);
+      vec2 way = mix(u0.xy, u1.xy, q), ma = cover(way, u0.xy, za), m = mix(ma, cover(way, u1.xy, zb), smoothstep(0.22, 0.50, p));
+      float k = length(wide(u - m)), open = ei((p - 0.24) / 0.76), R = r * 1.02 * smoothstep(0.20, 0.34, p) + 2.4 * open * open;
+      vec3 ca = a(u0.xy + (u - ma) / za), cb = b(u1.xy + (u - m) / zb);
       vec3 c = mix(cb, ca * (1.0 - 0.35 * smoothstep(0.1, 0.5, p)), smoothstep(-0.0016, 0.0016, k - R));
       float w = 0.004 + 0.008 * open; return mix(c, goldL, line(k - R, w) * smoothstep(0.18, 0.30, p) * (1.0 - smoothstep(0.8, 1.0, p)));
     }`},
-  whip: {frames: 10, shutter: 28, why: 'same moment, other place: the head turns to the weak side (dir 1 = to the right, -1 = to the left)', set: (_c, a) => ({u0: [a.dir ?? 1, a.strip ?? 2, 0, 0]}), glsl: /* glsl */ `
+  whip: {frames: 10, shutter: 28, why: 'same moment, other place: the head turns to the weak side (dir 1 = to the right, -1 = to the left)', set: (_c, a) => ({u0: [a.dir ?? 1, a.strip ?? 2.1, 0, 0]}), glsl: /* glsl */ `
+    // a strip: picture A, streaks of its edge that become the edge of B, picture B. Nothing is mirrored, no body appears twice
+    vec2 on(float k, float y){ return vec2(u0.x > 0.0 ? k : 1.0 - k, y); }
     vec3 tr(vec2 u, float p){
-      float D = u0.y, x = u.x + u0.x * D * io(p), k = u0.x > 0.0 ? x : 1.0 - x, y = u.y + 0.010 * sin(PI * p);
-      return mix(a(vec2(x, y)), b(vec2(x - u0.x * D, y)), smoothstep(1.0, D, k));
+      float D = u0.y, X = D * io(p) + (u0.x > 0.0 ? u.x : 1.0 - u.x), y = u.y + 0.010 * sin(PI * p), g = 0.42 * fract(p * 173.31);
+      if (X < 1.0) return a(on(X, y));
+      if (X > D) return b(on(X - D, y));
+      return mix(a(on(1.0 - g, y)), b(on(g, y)), smoothstep(1.0, D, X));
     }`},
   depthPush: {frames: 12, shutter: 16, why: 'from the whole to the detail: we go in', set: (c, a) => ({u0: [...point(c.a, a.at, 1.1), 0, 0], u1: [...point(c.b, a.to), 0, 0]}), glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
-      float q = io(p), par = mix(1.35, 0.75, u.y);                    // the floor (near) passes faster than the stands (far)
-      vec2 ca = u0.xy, cb = u1.xy; float za = 1.0 / (1.0 + 2.4 * q * par), zb = 1.0 + 0.85 * (1.0 - q) * par;
-      float k = smoothstep(0.36, 0.64, p + (0.35 - length(wide(u - ca))) * 0.22);
-      return mix(a(ca + (u - ca) * za), b(cb + (u - cb) * zb), k);
+      float q = io(p), par = mix(1.30, 0.80, u.y);                    // the floor (near) passes faster than the stands (far)
+      vec2 ca = u0.xy, cb = u1.xy; float za = 1.0 / (1.0 + 2.6 * q * par), zb = 1.0 + 0.55 * (1.0 - q) * par;
+      // the next picture opens where we are heading, the first one flies past at the sides
+      float R = mix(-0.30, 2.1, pow(c01((p - 0.26) / 0.52), 1.4)), k = 1.0 - smoothstep(R - 0.05 - 0.22 * p, R + 0.05, length(wide(u - ca)));
+      return mix(a(ca + (u - ca) * za) * (1.0 - 0.3 * smoothstep(0.2, 0.6, p)), b(cb + (u - cb) * zb), k);
     }`},
   focusShift: {frames: 14, shutter: 1, why: 'the thought changes, not the place: one idea goes out of focus, the next one arrives sharp', glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
@@ -114,7 +121,7 @@ export const TRANSITIONS: Record<string, Transition> = {
       c = mix(c, goldL, smoothstep(0.35, 0.65, m.g) * rise);
       return mix(c, b((u - 0.5) * (1.0 + 0.10 * (1.0 - eo(p))) + 0.5), smoothstep(0.4, 0.6, m.r) * rise);
     }`},
-  typeWipe: {frames: 14, shutter: 6, why: 'a headline turns the page (args.text, one or two words)', set: (c, a) => { const t = c.text(String(a.text ?? 'READ')); return {T: t.tex, u0: [t.asp, a.width ?? 0.84, 0, 0]}; }, glsl: /* glsl */ `
+  typeWipe: {frames: 14, shutter: 10, why: 'a headline turns the page (args.text, one or two words)', set: (c, a) => { const t = c.text(String(a.text ?? 'READ')); return {T: t.tex, u0: [t.asp, a.width ?? 0.84, 0, 0]}; }, glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
       float w = u0.y, h = w * asp / u0.x; if (h > 0.24) { w *= 0.24 / h; h = 0.24; }
       float e = mix(-h - 0.03, 1.02, p + 0.105 * sin(2.0 * PI * p)), d = u.y - e;       // slow in the middle, where it is read
@@ -123,7 +130,7 @@ export const TRANSITIONS: Record<string, Transition> = {
       if (t.x > 0.0 && t.x < 1.0 && t.y > 0.0 && t.y < 1.0) c = mix(c, white, smoothstep(0.4, 0.6, texture2D(T, t).r));
       return mix(c, goldL, line(d, 0.0032));
     }`},
-  playerMask: {frames: 14, shutter: 8, why: 'the next picture is what this player sees or causes: his silhouette opens it (args.id)', set: (c, a) => ({T: c.mask(a.id ?? 'O1'), u0: [...(c.a.player(a.id ?? 'O1', a.z ?? 1.18) ?? [0.5, 0.5]), a.scale ?? 26, 0]}), glsl: /* glsl */ `
+  playerMask: {frames: 14, shutter: 12, why: 'the next picture is what this player sees or causes: his silhouette opens it (args.id)', set: (c, a) => ({T: c.mask(a.id ?? 'O1'), u0: [...(c.a.player(a.id ?? 'O1', a.z ?? 1.18) ?? [0.5, 0.5]), a.scale ?? 26, 0]}), glsl: /* glsl */ `
     float M(vec2 u){ return u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0 ? texture2D(T, u).r : 0.0; }
     vec3 tr(vec2 u, float p){
       float q = pow(c01((p - 0.16) / 0.84), 1.9), s = exp(q * log(u0.z)); vec2 c0 = mix(u0.xy, vec2(0.5), smoothstep(0.3, 1.0, p) * 0.9), t = u0.xy + (u - c0) / s;

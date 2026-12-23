@@ -140,6 +140,52 @@ def transitions(only=()):
     sheet(ok, names, 6 if len(ok) > 6 else max(3, len(ok)), (330, 587), OUT / ('sheet_transitions.jpg' if not only else 'sheet_transitions_part.jpg'))
 
 
+# World Type: name, second of the shot shown, shot
+def worlds():
+    std = lambda lines, **k: [{'fx': 'worldType', 'args': {'lines': lines, 'from': 0, 'fit': 0.94, 'fitAt': 1.0, **k}}]
+    flo = lambda text, **k: [{'painter': 'worldTypeFloor', 'args': {'text': text, 'from': 0, 'fit': 0.96, 'fitAt': 1.0, **k}}]
+    return {
+        'signature': (1.0, shot('gev2-spain', 1.45, 3.45, dict(target=[-0.3, 5.2, 1.45], dist=9.2, pitch=81, yaw=10, fov=42), fx=std(['Spain']))),
+        'light': (1.0, shot('gev2-hammer', 3.6, 5.6, dict(target=[2.0, 3.6, 1.6], dist=8.6, pitch=80, yaw=-20, fov=42), style='cinematic', fx=std(['Hammer'], look='light', at=[1.2, -1.0], yaw=-20))),
+        'navy': (1.0, shot('gev2-iso', 1.6, 3.6, dict(target=[0.0, 4.4, 1.5], dist=9.4, pitch=80, yaw=-8, fov=42), style='whiteLab', fx=std(['One on', 'one'], look='navy', at=[0, -1.4], yaw=-8, fit=0.8))),
+        'gold': (1.0, shot('gev2-rotation', 2.0, 4.0, dict(target=[0.0, 4.6, 1.4], dist=9.4, pitch=80, yaw=24, fov=42), style='goldenHour', fx=std(['Rotate'], look='gold', at=[0, -1.2], yaw=24))),
+        'floor': (1.0, shot('gev2-spain', 2.4, 4.4, dict(target=[-0.2, 6.0, 0.8], dist=13.4, pitch=57, yaw=10, fov=42), floor=flo('The read', at=[0, 10.6]))),
+        'rising': (0.42, shot('gev2-spain', 1.45, 3.45, dict(target=[-0.3, 5.2, 1.45], dist=9.2, pitch=81, yaw=10, fov=42), fx=std(['Spain']))),
+    }
+
+
+def world(only=()):
+    """TIER and PX (size factor of the composition) come from the environment: DEVELOPMENT 0.5 to try, PRODUCTION for the proof"""
+    tier, px, W = os.environ.get('TIER', 'PRODUCTION'), float(os.environ.get('PX', 0.6)), worlds()
+    names = [n for n in W if not only or n in only]
+    jobs = [{'props': {'tier': tier, 'px': px, 'shots': [W[n][1]]}, 'frame': round(W[n][0] * 30), 'out': str(OUT / f'world/{n}.jpg')} for n in names]
+    ok = run(jobs, 1, 'world')
+    sheet(ok, [Path(f).stem for f in ok], min(3, len(ok)), (540, 960), OUT / ('sheet_world.jpg' if not only else 'sheet_world_part.jpg'))
+
+
+def demo():
+    """the proof: two plays, three shots, World Type, one sports graphic at a time, subtitles, closing card. 11 s"""
+    orbit = lambda at, target, dist, pitch, yaw, fov=42: {'at': at, 'rig': {'type': 'orbit', 'target': target, 'dist': dist, 'pitch': pitch, 'yaw': yaw, 'fov': fov}, 'ease': 'inOut'}
+    a = shot('gev2-spain', 0, 1, [orbit(0, [-0.05, 5.4, 1.45], 10.4, 81, 1), orbit(2.9, [-0.55, 5.4, 1.45], 9.0, 80.5, 5)], 2.9,
+             fx=[{'fx': 'worldType', 'args': {'lines': ['Spain'], 'from': 0.1, 'fit': 0.96, 'fitAt': 1.5, 'at': [0, -1.1], 'yaw': 3}}])
+    a['time'] = [[0, 1.0], [1.6, 2.3], [2.9, 3.02]]
+    b = shot('gev2-spain', 0, 1, [orbit(0, [-1.25, 5.6, 1.0], 14.2, 57, 4), orbit(4.2, [-1.55, 4.8, 1.0], 12.6, 60, 9)], 4.2)
+    b['time'] = [[0, 2.95], [0.85, 3.62], [3.2, 3.93], [4.2, 4.7]]                       # nearly still while he decides
+    c = shot('gev2-hammer', 0, 1, [orbit(0, [5.07, 1.35, 2.2], 5.0, 85.4, -69.5, 54), orbit(2.9, [4.9, 1.4, 2.35], 4.8, 86, -71, 53)], 2.9)   # over the shoulder of the shooter
+    c['time'] = [[0, 4.3], [0.8, 5.0], [2.1, 6.2], [2.9, 6.9]]
+    end = dict(shot('gev2-hammer', 6.4, 6.4, dict(target=[0, 4, 1], dist=12, pitch=60, yaw=0, fov=42), 2.3), still='navy')
+    cue = lambda t0, t1, text: {'t0': t0, 't1': t1, 'text': text}
+    return {'format': 'reel', 'fps': 30, 'tier': 'PRODUCTION', 'px': 0.5, 'shots': [a, b, c, end],
+            'cuts': [{'after': 0, 'type': 'ballMatch'}, {'after': 1, 'type': 'typeWipe', 'args': {'text': 'Hammer'}}],
+            'layers': [
+                {'type': 'subtitles', 'args': {'cues': [cue(0.45, 1.45, 'Spain pick and roll.'), cue(1.55, 2.55, 'The roller gets\na screen too.'), cue(4.0, 5.9, 'The big steps up.\nThe roller is free.'), cue(6.9, 8.5, 'Drive, back screen,\ncorner three.')]}},
+                {'type': 'pulse', 't0': 3.62, 't1': 4.2, 'args': {'on': 'O5'}},
+                {'type': 'options', 't0': 3.8, 't1': 6.0, 'args': {'event': {'type': 'decision', 'players': ['O1']}}},
+                {'type': 'distance', 't0': 6.9, 't1': 8.5, 'args': {'id': 'X2', 'from': 4.2, 'label': 'closeout'}},
+                {'type': 'closing', 't0': 8.68, 'args': {}}],
+            'audio': {'src': 'music/cinematic/cine-03.mp3', 'from': 4.03, 'fadeIn': 0.05, 'fadeOut': 0.9}}   # its drop (7.65 s) falls on the pulse
+
+
 if __name__ == '__main__':
     cmd, rest = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
-    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest)}.get(cmd, lambda: sys.exit(__doc__))()
+    {'plates': plates, 'layers': lambda: layers(rest), 'transitions': lambda: transitions(rest), 'world': lambda: world(rest), 'spec': lambda: print(json.dumps(demo()))}.get(cmd, lambda: sys.exit(__doc__))()

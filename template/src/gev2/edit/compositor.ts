@@ -57,7 +57,7 @@ export class Compositor {
       const t = TRANSITIONS[type];
       if (!t) throw new Error(`gev2 edit: unknown transition "${type}" (known: cut, ${Object.keys(TRANSITIONS).join(', ')})`);
       const v4 = () => ({value: new THREE.Vector4()}), c = (h: string) => ({value: new THREE.Color(h)});
-      m = new THREE.ShaderMaterial({depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: GLSL + t.glsl + MAIN(t.shutter ?? 1),
+      m = new THREE.ShaderMaterial({depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: GLSL + t.glsl + MAIN(t.shutter ?? 1, t.open),
         uniforms: {A: {value: null}, B: {value: null}, T: {value: null}, N: {value: null}, P: {value: 0}, dp: {value: 0.1}, asp: {value: this.W / this.H}, seed: {value: 0}, u0: v4(), u1: v4(), u2: v4(), navy: c(COLOURS.navy), gold: c(COLOURS.gold), goldL: c(COLOURS.goldL), white: c(COLOURS.white)}});
       this.mats.set(type, m);
     }

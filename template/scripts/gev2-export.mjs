@@ -1,12 +1,15 @@
 // E2A Graphics Engine V2: finished file from an edit (Gev2Edit JSON, docs/graphics-engine-v2/EDIT.md).
 //   node scripts/gev2-export.mjs edit.json out.mp4 [--preset reel|tiktok|shorts|learn|square|draft|master] [--serve <bundle>] [--scale 1]
-//        [--segment 45] [--range 0-89] [--tier PRODUCTION] [--frames <dir>]
+//        [--segment 45] [--range 0-89] [--tier PRODUCTION] [--frames <dir>] [--ask 1] [--plan] [--lint] [--force]
 // The piece is rendered in segments (one short hold of tools/gev2/lock.sh each) as single FRAMES and encoded once at the end: there is no
 // join in the video stream. Every frame is a pure function of its number; the first frame of a segment repeats the last one of the segment
 // before and both are compared (`joins` in the report). Start again after a stop: frames that exist are not rendered twice.
+// --ask 3 = three segments wait for the lock at the same time (still one renders); --plan = only write the segment jobs (<frames>/seg_*.json,
+// run each with `tools/gev2/lock.sh node scripts/gev2-export.mjs --worker <job>`) and leave.
+// The rules of EDIT.md that a machine can check are checked first: a FAIL stops the export (--force goes on), --lint only prints them.
 // Audio (optional, `audio` of the edit): stems are placed and faded, then ONE fixed gain to -14 LUFS and a true-peak limiter
 // (tools/gev2/audio_finish.py on top of the repository's own loudness meter). No music or voice is ever generated here.
-import {spawnSync} from 'node:child_process';
+import {spawn, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -43,20 +46,30 @@ delete props.audio; // the sound is finished here, not in the browser
 const scale = Number(opt('scale', P.scale ?? 1)), seg = Number(opt('segment', 45)), serveUrl = path.resolve(opt('serve', '/tmp/gev2/bundle/v2')), ext = P.frames === 'png' ? 'png' : 'jpg';
 const range = opt('range') ? opt('range').split('-').map(Number) : null, dir = path.resolve(opt('frames', `${out}.frames`)), T0 = Date.now(), log = [];
 fs.mkdirSync(dir, {recursive: true});
-const job = path.join(dir, 'job.json');
-const worker = (from, to, repeat) => { fs.writeFileSync(job, JSON.stringify({serveUrl, props, dir, from, to, repeat, scale, frames: P.frames, ext})); const r = run(path.join(R, 'tools/gev2/lock.sh'), ['node', 'scripts/gev2-export.mjs', '--worker', job], {cwd: T}); const l = r.stdout.trim(); log.push(l.split('\n').at(-1)); console.log(l); };
-let a = range ? range[0] : 0, end = range ? range[1] : 1e9;
-const first = a, have = (f) => fs.existsSync(path.join(dir, name(f, ext))), meta = () => JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
-if (fs.existsSync(path.join(dir, 'meta.json'))) end = Math.min(end, meta().total - 1);
-for (; a <= end; ) {
+// length of the piece from the same rules as the composition
+const defaults = Object.fromEntries([...fs.readFileSync(path.join(T, 'src/gev2/edit/transitions.ts'), 'utf8').matchAll(/^  (\w+): \{frames: (\d+)/gm)].map((m) => [m[1], Number(m[2])]));
+const {layout} = await import('../src/gev2/edit/timeline.ts'), {lintEdit} = await import('../src/gev2/edit/lint.ts'), total = layout(props.shots, props.cuts, props.fps ?? 30, defaults).total;
+const found = lintEdit(props, defaults);
+for (const f of found) console.log(`${f.level} ${f.t.toFixed(2)} s  ${f.rule}: ${f.text}`);
+if (argv.includes('--lint')) { console.log(`${total} frames, ${(total / (props.fps ?? 30)).toFixed(2)} s, ${found.length} findings`); process.exit(found.some((f) => f.level === 'FAIL') ? 1 : 0); }
+if (found.some((f) => f.level === 'FAIL') && !argv.includes('--force')) process.exit(3);
+const first = range ? range[0] : 0, end = Math.min(total - 1, range ? range[1] : 1e9), have = (f) => fs.existsSync(path.join(dir, name(f, ext))), jobs = [];
+for (let a = first; a <= end; ) {
   if (have(a)) { a++; continue; }
   let b = Math.min(end, a + seg - 1);
   while (b > a && have(b)) b--;
-  worker(a > first ? a - 1 : a, b, a > first ? a - 1 : -1);
-  end = Math.min(end, meta().total - 1);
+  const repeat = a > first ? a - 1 : -1, j = path.join(dir, `seg_${name(a, 'json')}`);
+  fs.writeFileSync(j, JSON.stringify({serveUrl, props, dir, from: repeat < 0 ? a : repeat, to: b, repeat, scale, frames: P.frames, ext}));
+  jobs.push(j);
   a = b + 1;
 }
-const M = meta(), n = end - first + 1, missing = Array.from({length: n}, (_, i) => first + i).filter((f) => !have(f));
+if (argv.includes('--plan')) { console.log(jobs.join('\n')); process.exit(0); }
+const work = (j) => new Promise((ok, no) => { const c = spawn(path.join(R, 'tools/gev2/lock.sh'), ['node', 'scripts/gev2-export.mjs', '--worker', j], {cwd: T}); let o = ''; c.stdout.on('data', (d) => { o += d; }); c.stderr.on('data', (d) => { o += d; });
+  c.on('close', (code) => { const l = o.trim(); console.log(l); log.push(l.split('\n').at(-1)); if (code) no(new Error(`${j}: ${l.slice(-2500)}`)); else ok(); }); });
+const line = [...jobs];
+await Promise.all(Array.from({length: Number(opt('ask', 1))}, async () => { while (line.length) await work(line.shift()); }));
+const M = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')), n = end - first + 1, missing = Array.from({length: n}, (_, i) => first + i).filter((f) => !have(f));
+if (M.total !== total) throw new Error(`the composition has ${M.total} frames, the exporter counted ${total}`);
 if (missing.length) throw new Error(`frames missing: ${missing.slice(0, 10).join(', ')}`);
 // the repeated frame of every join must be the same picture
 const joins = fs.readdirSync(dir).filter((f) => f.startsWith('joinf') && f.endsWith(ext)).map((f) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-i', path.join(dir, f), '-i', path.join(dir, f.slice(4)), '-lavfi', 'psnr', '-f', 'null', '-'], {encoding: 'utf8'}); const p = /average:(\S+)/.exec(r.stderr)?.[1] ?? '?'; return {frame: Number(f.slice(5, 10)), psnr: p === 'inf' ? 'identical' : Number(p)}; });
@@ -72,7 +85,7 @@ const au = sound ? ['-i', sound] : [], ac = sound ? (P.audio === 'pcm' ? ['-c:a'
 fs.mkdirSync(path.dirname(path.resolve(out)), {recursive: true});
 run('ffmpeg', ['-y', '-v', 'error', '-framerate', String(M.fps), '-start_number', String(first), '-i', path.join(dir, `f%05d.${ext}`), ...au, '-frames:v', String(n), ...vf, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', ...ac, ...(sound ? ['-shortest'] : []), out]);
 const info = JSON.parse(run('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,codec_name,width,height,nb_read_frames,pix_fmt,color_space:format=duration,size,bit_rate', '-of', 'json', out]).stdout), v = info.streams.find((s) => s.codec_type === 'video');
-const report = {file: path.resolve(out), preset: pn, frames: n, encoded: Number(v.nb_read_frames), size: `${v.width}x${v.height}`, fps: M.fps, seconds: Number(info.format.duration), mbps: Number((info.format.bit_rate / 1e6).toFixed(2)), mb: Number((info.format.size / 1048576).toFixed(2)), color: v.color_space, joins, audio: loud, segments: log, minutes: Number(((Date.now() - T0) / 60000).toFixed(1))};
+const report = {file: path.resolve(out), preset: pn, frames: n, encoded: Number(v.nb_read_frames), size: `${v.width}x${v.height}`, fps: M.fps, seconds: Number(info.format.duration), mbps: Number((info.format.bit_rate / 1e6).toFixed(2)), mb: Number((info.format.size / 1048576).toFixed(2)), color: v.color_space, lint: found, joins, audio: loud, segments: log, minutes: Number(((Date.now() - T0) / 60000).toFixed(1))};
 if (report.encoded !== n) throw new Error(`encoded ${report.encoded} frames, expected ${n}`);
 fs.writeFileSync(`${out}.report.json`, JSON.stringify(report, null, 1));
 console.log(JSON.stringify(report));

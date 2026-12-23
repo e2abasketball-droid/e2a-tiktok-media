@@ -47,3 +47,5 @@ Floor boards, wood grain, fabric weave, crowd, arena and basket are E2A own work
 
 ## 4. Brand and fonts
 E2A logo: property of E2A (`template/public/brand/e2a-logo-2026.png`). Anton and Inter: SIL Open Font License 1.1.
+`template/src/gev2/edit/anton-outlines.json` holds the outlines of 62 Anton glyphs as data for the 3D letters (made by `tools/gev2/type_outlines.mjs`); it stays
+under the SIL Open Font License 1.1 and is not sold on its own.
