@@ -56,6 +56,13 @@ export type CourtCfg = {
   varnish?: {lobe?: number; sheen?: number; mirror?: number; cap?: number; fade?: number; paint?: number};
   /** boards: width factor (1 = 60 mm, 0.95 = 57 mm maple strips), colour variation from board to board 0..1, across = laid from sideline to sideline instead of along the court */
   boards?: {width?: number; hue?: number; across?: boolean};
+  /** V3: the plates of a portable floor. w, l = size in metres (1.22 x 2.44 = 4 x 8 feet), tone = difference in colour from plate to plate (0.03 to 0.08), seam = how dark the joint is 0..1 */
+  panels?: {w?: number; l?: number; tone?: number; seam?: number};
+  /** V3: the light banks of the roof as the varnish shows them: soft rectangles that travel with the camera, broken by the boards and hidden where a player stands in the way.
+   *  sx, sy = distance between banks across / along the court, hx, hy = half size of a bank, h = height, k = strength (0 = off), blur = metres of blur per metre of way (0.05 gloss, 0.1 satin),
+   *  wear = how uneven the coat is 0..1, cap = the sheen never adds more light than this,
+   *  field = half size of the field of banks round the centre of the court (default 10 x 18 m; 16 x 32 also puts them over the stands: the key shines too) */
+  banks?: {sx?: number; sy?: number; hx?: number; hy?: number; h?: number; k?: number; blur?: number; wear?: number; cap?: number; field?: [number, number]};
   /** lines glow (emissive), for the dark glass floors; grid = luminous 1 m measuring grid */
   lineGlow?: number; grid?: number;
 };
@@ -127,6 +134,8 @@ const FRAG_PARS = /* glsl */ `
   uniform float uHalo;
   uniform vec4 uMirror;     // cap, fade height, share on paint, colour variation of the boards
   uniform vec2 uBoard;      // board size factor across, along
+  uniform vec4 uPanel;      // V3 plates: 1 / width, 1 / length, tone, seam
+  uniform vec4 uBankG, uBankK; uniform float uBankC; uniform vec2 uBankW;  // V3 light banks: spacing x, y, half size x, y | height, strength, blur per metre, wear | cap | half size of the field of banks
   uniform vec4 uBallP;      // ball: x, y, height of its centre, radius
   uniform vec3 uLight, uDark, uLineC, uKeyC, uApronC, uCircleC, uThreeC, uSurround, uWordC;
   uniform vec4 uPaint;      // opacity of key, apron, circle, three
@@ -146,6 +155,8 @@ const FRAG_PARS = /* glsl */ `
   // band of half width h around distance 0 with pixel footprint a (keeps its energy when thinner than a pixel)
   float e2aBand(float d, float h, float a) { return clamp((h - abs(d)) / a + 0.5, 0.0, 1.0) * min(1.0, 2.0 * h / a + 0.15); }
   float e2aIn(float d, float a) { return clamp(0.5 - d / a, 0.0, 1.0); }
+  float e2aBox(float d, float h, float s) { return 0.5 * (tanh(1.2 * (h - d) / s) + tanh(1.2 * (h + d) / s)); }   // a slab of half width h, blurred by s
+  float e2aRow(float q, float cell, float h, float s) { float d = (fract(q / cell + 0.5) - 0.5) * cell; return e2aBox(d, h, s) + e2aBox(d - cell, h, s) + e2aBox(d + cell, h, s); }
   float e2aSeg(vec2 p, vec2 a, vec2 b) { vec2 q = p - a, d = b - a; return length(q - d * clamp(dot(q, d) / dot(d, d), 0.0, 1.0)); }
 `;
 const FRAG_COLOR = /* glsl */ `
@@ -160,6 +171,12 @@ const FRAG_COLOR = /* glsl */ `
   wood *= 1.0 + (wd.g - 0.5) * 1.5 * uWoodK.y;
   wood *= mix(1.0, wd.b, uWoodK.z);
   if (uMirror.w > 0.0) { float hq = fract(wd.r * 7.31); wood *= mix(vec3(1.0), hq < 0.5 ? vec3(1.06, 0.985, 0.90) : vec3(0.97, 1.0, 1.05), uMirror.w * abs(2.0 * hq - 1.0)); }   // some boards are redder, some paler
+  if (uPanel.z > 0.0) {   // the plates of a portable floor, laid like bricks: every plate comes from another pack of maple
+    vec2 pq = P.yx * uPanel.yx; pq.x += 0.5 * mod(floor(pq.y), 2.0); vec2 pc = floor(pq), pf = 0.5 - abs(fract(pq) - 0.5);
+    float ph = fract(sin(dot(pc, vec2(12.9898, 78.233))) * 43758.5453), pw = fract(ph * 57.31);
+    wood *= (1.0 + uPanel.z * (2.0 * ph - 1.0)) * mix(vec3(1.0), pw < 0.5 ? vec3(1.05, 0.99, 0.91) : vec3(0.97, 1.0, 1.06), uPanel.z * 6.0 * abs(2.0 * pw - 1.0));
+    wood *= 1.0 - uPanel.w * max(e2aBand(pf.x / uPanel.y, 0.0016, aY), e2aBand(pf.y / uPanel.x, 0.0016, aX));
+  }
   float rH = length(P - vec2(0.0, 14.0));
   if (uIdent.z > 0.0) {   // a giant ball round the centre logo, like a darker stain of the boards
     // radius 5.2 m: it stays between the two three-point lines, so no seam can be read as a line of the play
@@ -294,7 +311,7 @@ export class Court {
     this.tProj.anisotropy = 4;
     this.tProj.premultiplyAlpha = true;
     const paint = cfg.paint ?? 0.94;
-    const nba = cfg.rules === 'nba', id = cfg.identity ?? {}, vn = cfg.varnish ?? {}, lamps = pool.lamps ?? LAMP_GROUPS;
+    const nba = cfg.rules === 'nba', id = cfg.identity ?? {}, vn = cfg.varnish ?? {}, lamps = pool.lamps ?? LAMP_GROUPS, pn = cfg.panels, bk = cfg.banks;
     this.u = {
       uWood: {value: tex.wood}, uLogo: {value: tex.logo}, uWord: {value: cfg.word ? wordTexture(cfg.word) : null}, uProj: {value: this.tProj}, uRefl: {value: null},
       uLight: {value: V(w.light)}, uDark: {value: V(w.dark)}, uLineC: {value: V(cfg.line)}, uKeyC: {value: V(cfg.key || '#000000')}, uApronC: {value: V(cfg.apron || '#000000')},
@@ -311,6 +328,8 @@ export class Court {
       uLamp: {value: Array.from({length: LAMPS}, (_, i) => new THREE.Vector4(...(lamps.at[i] ?? [0, 0, 10, 0])))}, uLampC: {value: V(lamps.color ?? '#FFF1DC')},
       uVarnish: {value: new THREE.Vector4(vn.lobe ?? 0.075, (vn.sheen ?? 1) * (lamps.k ?? 1), vn.mirror ?? 1, cfg.logo?.apron ?? 0)},
       uNba: {value: nba ? 1 : 0},
+      uPanel: {value: new THREE.Vector4(1 / (pn?.w ?? 1.22), 1 / (pn?.l ?? 2.44), pn ? pn.tone ?? 0.05 : 0, pn?.seam ?? 0.25)},
+      uBankG: {value: new THREE.Vector4(bk?.sx ?? 4.2, bk?.sy ?? 5.2, bk?.hx ?? 0.45, bk?.hy ?? 1.1)}, uBankK: {value: new THREE.Vector4(bk?.h ?? 12, bk?.k ?? 0, bk?.blur ?? 0.075, bk?.wear ?? 0.5)}, uBankC: {value: bk?.cap ?? 0.5}, uBankW: {value: new THREE.Vector2(...(bk?.field ?? [10, 18]))},
       uMirror: {value: new THREE.Vector4(vn.cap ?? 0.32, vn.fade ?? 0.9, vn.paint ?? 0.5, cfg.boards?.hue ?? 0)}, uBoard: {value: new THREE.Vector2(cfg.boards?.width ?? 1, cfg.boards?.across ? -1 : 1)}, uBallP: BALL_AT,
       uRules: {value: nba ? new THREE.Vector2(6.7056, 7.239) : new THREE.Vector2(6.6, 6.75)},
     };
@@ -354,9 +373,26 @@ export class Court {
       vec2 sl = Hv.xz / Hv.y + tilt * 0.11; float g = 1.0 + dot(sl, sl) / a2;
       sh += uLamp[i].w / (g * g);
     }
+    float bank = 0.0;
+    if (uBankK.y > 0.0) {   // V3: follow the mirrored ray up to the roof; the banks there are rectangles, blurred by the coat and by the length of the way
+      float fine = 1.0 / (1.0 + aE * aE / 0.0002);                                             // boards of a few pixels must not glitter when the camera moves
+      vec2 tb = tilt * mix(0.045, 0.008, painted * (1.0 - outside)) * fine;                    // bare boards break the image, paint and its thicker coat keep it whole
+      vec3 Rb = reflect(-Vn, normalize(vec3(tb.x, 1.0, tb.y)));
+      vec2 dir = vec2(Rb.x, -Rb.z) / max(0.08, Rb.y), Q = P + dir * uBankK.x;
+      float way = uBankK.x * length(vec3(dir, 1.0));
+      float gl = way * uBankK.z * (0.55 + 0.9 * woodRough + uBankK.w * (e2aN2(P * vec2(0.8, 0.3) + 7.0) - 0.5 + 0.6 * (e2aN2(P * vec2(3.1, 0.9)) - 0.5)));
+      vec2 vd = normalize(dir + 1e-4), as = mix(vec2(gl), vec2(gl * length(vec3(dir, 1.0))), abs(vd));   // a slanting ray smears the bank along the view
+      // two lobes, as on a real coat: the clear top (sharp) over the satin one (four times wider)
+      vec2 a1 = as * 0.45, a2b = as * 1.8;
+      bank = 0.62 * e2aRow(Q.x, uBankG.x, uBankG.z, a1.x) * e2aRow(Q.y - 14.0, uBankG.y, uBankG.w, a1.y) + 0.38 * e2aRow(Q.x, uBankG.x, uBankG.z, a2b.x) * e2aRow(Q.y - 14.0, uBankG.y, uBankG.w, a2b.y);
+      bank *= e2aBox(Q.x, uBankW.x, as.x + 1.5) * e2aBox(Q.y - 14.0, uBankW.y, as.y + 1.5);
+      float bl = 1.0;                                                                          // players stand in the way of the light: dark streaks from the feet towards the eye
+      for (int i = 0; i < 10; i++) if (uBody[i].z > 0.01) { float d = e2aSeg(uBody[i].xy, P, P + dir * 1.75); bl *= 1.0 - 0.85 * exp(-d * d / 0.05); }
+      bank = min(uBankC, bank * uBankK.y * F * gloss * bl) * contact;
+    }
     float mir = min(uMirror.x, min(0.9, F * mix(1.0, 2.5, graze) + 0.012) * k);      // V2.1: never brighter than a third of the thing itself, and nothing shines out of a contact shadow
     outgoingLight = outgoingLight * (1.0 - min(0.55, F * k) * min(1.0, uMirror.x / 0.55)) + R * mir * contact
-      + uLampC * sh * uVarnish.y * uReflK * gloss * (0.14 + 1.5 * graze) * min(1.0, F * 2.0);
+      + uLampC * bank + uLampC * sh * uVarnish.y * uReflK * gloss * (0.14 + 1.5 * graze) * min(1.0, F * 2.0);
   }
   outgoingLight *= pool;
   if (uGrid > 0.0) { vec2 gq = abs(fract(P + 0.5) - 0.5); float gl = max(e2aBand(gq.x, 0.007, aX), e2aBand(gq.y, 0.007, aY)); outgoingLight += uLineC * gl * uGrid * (1.0 - outside) * (1.0 - L) * pool; }
