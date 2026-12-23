@@ -4,8 +4,8 @@
 import type {FloorCtx, Palette} from '../floorLayer';
 import {registerPainter} from '../floorLayer';
 import type {V2} from './geom';
-import {area, bow, centre, clamp, contest, cut, dist, easeLock, easeOut, groundAt, groundPath, HOOP, hull, lengthOf, lerp2, mix, pairs, passWindow, smooth, speedAt, team, TIMING, toLine} from './geom';
-import {arc, badge, beam, blend, blob, broken, edges, floorText, head, poly, pool, tint, wash} from './light';
+import {area, bow, centre, clamp, contest, cut, dist, easeLock, easeOut, groundPath, HOOP, hull, lengthOf, lerp2, mix, pairs, passWindow, smooth, speedAt, team, TIMING, toLine} from './geom';
+import {arc, badge, beam, blend, blob, broken, edges, floorText, head, poly, pool, wash} from './light';
 
 type G = CanvasRenderingContext2D;
 export type Role = keyof Palette;
@@ -323,4 +323,3 @@ registerPainter('decisionTree', (g, c, a) => {
 registerPainter('floorWord', (g, c, a) => { const p = pt(c, a.at); floorText(g, a.text, p[0] + (a.dx ?? 0), p[1] + (a.dy ?? 0), a.size ?? 0.42, a.color ?? c.pal[(a.role ?? 'ink') as Role], a.yaw ?? c.yaw, c.ink); });
 /** soft light pool or shade around points: {at: [..], r?, role?} */
 registerPainter('glow', (g, c, a) => { for (const q of (a.at ?? [a.id]) as any[]) { const p = pt(c, q); pool(g, p[0], p[1], a.r ?? 1.4, col(c, a, 'space'), a.a ?? 0.35); } });
-void groundAt; void tint;

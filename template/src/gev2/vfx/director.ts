@@ -9,7 +9,7 @@ import type {Items} from './catalogue.ts';
 import {calmFor, effect, effectFor, join, optionsOf, own, shotOf} from './catalogue.ts';
 import {TIMING} from './geom.ts';
 import type {Key} from './time.ts';
-import {clipAt, playAt, round, Timeline} from './time.ts';
+import {clipAt, round, Timeline} from './time.ts';
 
 export type Beat = {id: string; /** clip seconds */ clip: [number, number]; /** play seconds */ t: [number, number]; kind: 'setup' | 'payoff' | IntelType; players: string[]; /** short word for a title */ text: string;
   /** full measured sentence, for the script */ detail: string; frozen: boolean; effect?: string; event?: string};
@@ -124,4 +124,3 @@ export const holders = (play: Play) => ((play as any).ball as any[]).filter((q) 
 const playerTravel = (play: Play, id: string, t0: number, t1: number) => { const k = ((play as any).tracks[id] as number[][]).filter((q) => q[0] >= t0 && q[0] <= t1); return k.reduce((s, q, i) => (i ? s + Math.hypot(q[1] - k[i - 1][1], q[2] - k[i - 1][2]) : 0), 0); };
 /** overlays at a clip second: everything of one beat is one idea; calm and words belong to their idea */
 export const countAt = (q: Items, c: number, edge = 0.27) => new Set([...q.floor, ...q.fx].filter((i) => i.clip && c > i.clip[0] + 0.02 && c < i.clip[1] - edge).map((i) => ((i as any).beat === undefined ? JSON.stringify(i) : `${(i as any).beat}${(i as any).beat.includes('payoff') ? ((i as any).painter ?? (i as any).fx) : ''}`))).size;
-void playAt;

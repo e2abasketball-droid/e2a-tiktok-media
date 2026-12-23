@@ -8,7 +8,7 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import type {Anim} from '../anim';
 import type {Intel} from '../intel';
-import {effect, EFFECTS, effectFor, optionName, optionsOf, own, rotationLinks} from './catalogue.ts';
+import {effect, EFFECTS, effectFor, optionName, optionsOf, rotationLinks} from './catalogue.ts';
 import {choose, countAt, direct, keysOf, LESSONS, lessonOf} from './director.ts';
 import {arm, contest, cut, groundAt, hull, lengthOf, markOf, pairs, passWindow, timeFor, toLine} from './geom.ts';
 import type {V2} from './geom.ts';
@@ -211,4 +211,3 @@ test('time: freeze holds, slow-down before, ramp back; same curve as World.ts', 
   const body = (s: string, n: string) => { const m = s.match(new RegExp(`export const ${n} = [^\\n]*\\n([\\s\\S]*?)\\n};`)); assert.ok(m, n); return m![1].replace(/\s+/g, ''); };
   assert.equal(body(fs.readFileSync(path.join(here, 'time.ts'), 'utf8'), 'playAt'), body(fs.readFileSync(path.join(here, '../World.ts'), 'utf8'), 'timeAt'));
 });
-void own;

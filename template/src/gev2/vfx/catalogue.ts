@@ -26,7 +26,6 @@ const X = (fx: string, args: any, clip: [number, number], o: Partial<FxItem> = {
 const W = (o: Build, text: string, on: string | number[], role: LabelItem['role'] = 'attack', more: Partial<LabelItem> = {}): LabelItem[] => (o.words === false ? [] : [{text, on, role, clip: [o.clip[0] + 0.12, o.clip[1]], in: 0.24, ...more}]);
 /** one word per step of a breakdown */
 const STEP: Record<string, string> = {screen_impact: 'SCREEN', advantage: 'BEATEN', help_commit: 'HELP', switch: 'SWITCH', rotation: 'ROTATE', closeout: 'LATE', open_shooter: 'OPEN', double_team: 'TWO', superiority: 'NUMBERS', open_lane: 'LANE', decision: 'READ', mismatch: 'MISMATCH'};
-const late = (c: [number, number], s: number): [number, number] => [c[0] + s, c[1]];
 const all = (e: IntelEvent) => e.players;
 
 /** the play's shot (release and make) from the ball events and marks */
@@ -158,4 +157,3 @@ export const effectFor = (e: IntelEvent): Effect | undefined => (e.type === 'wea
 export const own = (players: string[], t0: number, t1: number, geometry: any = {}): IntelEvent => ({id: `own-${players.join('-')}-${t0}`, type: 'advantage', t0, t1, players, geometry, score: 1, text: '', short: '', how: 'by hand'});
 export const none = (): Items => ({floor: [], fx: [], labels: [], calm: []});
 export const join = (...l: Partial<Items>[]): Items => l.reduce<Items>((s, q) => ({floor: [...s.floor, ...(q.floor ?? [])], fx: [...s.fx, ...(q.fx ?? [])], labels: [...s.labels, ...(q.labels ?? [])], calm: [...s.calm, ...(q.calm ?? [])]}), none());
-void late;

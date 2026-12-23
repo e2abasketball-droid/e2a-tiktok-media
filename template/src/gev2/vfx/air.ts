@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {flightAt, P3} from '../anim';
 import type {FxCtx} from '../fx';
 import {registerFx} from '../fx';
-import {clamp, easeOut, HOOP, smooth} from './geom';
+import {easeOut, HOOP, smooth} from './geom';
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(...P3([x, y, z]));
 const light = (vs: string, fs: string, u: Record<string, THREE.IUniform>, ink: number) => new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: u, vertexShader: vs, fragmentShader: fs,
@@ -95,4 +95,3 @@ registerFx('column', (a, pal, ink) => {
     u.on.value = 1.1 * easeOut(c.since / 0.5);
   }};
 });
-void clamp;
