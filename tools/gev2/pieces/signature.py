@@ -120,7 +120,7 @@ def build(pid):
     b0 = b['t0'] - 0.34 if screen(b) else b['t0'] + 0.1
     b0 = max(b0, a['t0'] + 0.47) if screen(a) and b['t0'] - a['t0'] > 0.6 else b0      # the first contact is over when the second one begins
     a1 = min(a['t0'] + 0.60, b0 + 0.14)
-    b1 = p.grounded(max(b['t0'] + 0.34, min(freeze - 0.36, b['t0'] + (0.42 if screen(b) else 1.2))))
+    b1 = p.grounded(max(b['t0'] + 0.34, min(freeze - 0.36, b['t0'] + (0.36 if screen(b) else 1.2))))
     slow_b = keys((0, b0), (1.0, b['t0'] + 0.02), (1.4, b['t0'] + 0.12), (2.0, b1)) if screen(b) else keys((0, b0), (2.0, b1))    # the hit in the middle of the shot, a third of real speed around it
     r0 = p.grounded(min(b1, freeze - 0.3))
     run = 0.5 if freeze - r0 < 0.75 else 1.0                 # clip seconds until time stands still
@@ -147,7 +147,7 @@ def build(pid):
     shot('cause1', 2.0, keys((0, a0), (1.0, a['t0'] + 0.02), (2.0, a1)), 'elevated', {'ids': p.close([p.holder(a['t0']), *pair(a), pair(b)[0]], a['t0']), 'rim': True, 'yaw': [-60, 60], **near, 'safe': LOW, **writes_at(a)}, a['text'],
          [{**ring, 'clip': [0.1, 0.98]}, mark(a, [0.98, 2.0])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.05, 'range': 9}])
     # 3 second cause: who hits whom. The hit is the middle of the shot, the light on the floor starts with it
-    how = ('screenDetail', {'ids': pair(b), 'key': b['t0'], 'pitch': [79, 82], 'fov': [46, 50], 'goal': 0.64, 'max': 0.74, 'min': 0.5, 'push': 0.04, 'safe': {**LOW, 't': 0.13}, 'allow': ['contact']}) if screen(b) else ('elevated', {'ids': p.close([p.holder(b['t0']), *pair(b)], b['t0'] + 0.3), 'rim': True, 'yaw': [-60, 60], **near, 'safe': LOW, **writes_at(b)})
+    how = ('screenDetail', {'ids': pair(b), 'key': b['t0'], 'pitch': [79, 82], 'fov': [46, 50], 'goal': 0.64, 'max': 0.74, 'min': 0.5, 'push': 0.04, 'safe': {**LOW, 't': 0.185}, 'allow': ['contact']}) if screen(b) else ('elevated', {'ids': p.close([p.holder(b['t0']), *pair(b)], b['t0'] + 0.3), 'rim': True, 'yaw': [-60, 60], **near, 'safe': LOW, **writes_at(b)})
     shot('cause2', 2.0, slow_b, *how, b['text'], [mark(b, [1.0 if screen(b) else 0.5, 2.0])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.07 if screen(b) else 0.05, 'range': 3 if screen(b) else 9}])
     # 4 the read: time stands still, his real options, one locks. The arc is the way the ball really flies, its ring lies where it is caught
     real = ps is not end and d['geometry']['taken'] == f"pass {ps['to']}"
@@ -190,7 +190,7 @@ def build(pid):
     lines = [(0, 0.1, 1.95, 'hook'), (1, 0.1, 1.95, 'cause1'), (2, 0.1, 1.95, 'cause2'), (3, 0.7, 3.3, 'read'), (last, 0.05, 2.5 - COVER, 'replay')]
     return {
         'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'id': f'signature-{pid}', 'shots': S, 'cuts': [{'after': 3, 'type': 'goldSweep', 'frames': SWEEP}],
-        'layers': [{'type': 'subtitles', 'args': {'cues': [cue(i, u, v, row[k]) for i, u, v, k in lines if row[k]]}}, {'type': 'closing', 't0': round(start[-1] - COVER, 3), 'args': {'line': row['closing'], 'pace': PACE, 'cover': COVER * PACE}}],
+        'layers': [{'type': 'subtitles', 'args': {'cues': [cue(i, u, v, row[k]) for i, u, v, k in lines if row[k]]}}, {'type': 'closing', 't0': round(start[-1] - COVER, 3), 'args': {'line': row['closing'], 'pace': PACE, 'cover': COVER * PACE, 'logoAt': -0.7}}],
         # quiet weight under the picture: a screen lands (only when it is one), time starts again after the read, the finish from below
         'audio': [{'src': 'music/cinematic/cine-02.mp3', 'from': round(16.0 - t_make, 3), 'fadeIn': 0.03, 'fadeOut': 0.7},
                   *[sound('impact_soft_screen', start[i] + 1.0) for i, e in ((1, a), (2, b)) if screen(e)], sound('whoosh_deep_a', start[4] + half, -7.0), *([sound('impact_hook_sub_b', start[5] + 0.5, -7.0)] if dunk else [])],
