@@ -43,6 +43,8 @@ export type FrameOpts = {
   refs?: number;
   /** where the content sits when there is room: 0 top .. 1 bottom of the safe area */
   rest?: number;
+  /** height of the middle of the essential bodies in the frame (0 top .. 1 bottom) when there is room; the safe area wins. Without it `rest` decides */
+  aim?: number;
   /** camera height limits (m) */
   low?: number; high?: number;
 };
@@ -56,11 +58,11 @@ export type Framing = {path: Path; keys: CamKey3[]; seconds: number; /** first a
 
 /** share of the look-ahead that is guaranteed by the closed form; the rest is allowed to use the margin of the safe area and is repaired afterwards */
 const SOFT = 0.6;
-type Row = {A: number; B: number; C: number; E: number; F: number; near: number};
+type Row = {A: number; B: number; C: number; E: number; F: number; near: number; /** camera height that puts the middle of the bodies on `aim` (plus slope x forward position) */ G: number};
 /** half-space bounds of one sample for one orientation */
-const row = (s: Stage, n: Need, t: number, ax: ReturnType<typeof axes>, T: number, asp: number, safe: Safe, max: number): Row => {
+const row = (s: Stage, n: Need, t: number, ax: ReturnType<typeof axes>, T: number, asp: number, safe: Safe, max: number, aim = 0.46): Row => {
   const sR = (1 - 2 * safe.r) * T * asp, sL = (2 * safe.l - 1) * T * asp, sT = (1 - 2 * safe.t) * T, sB = (2 * safe.b - 1) * T;
-  const w = [Math.hypot(1, sR), Math.hypot(1, sL), Math.hypot(1, sT), Math.hypot(1, sB)], R: Row = {A: -1e9, B: 1e9, C: -1e9, E: 1e9, F: 1e9, near: 1e9};
+  const w = [Math.hypot(1, sR), Math.hypot(1, sL), Math.hypot(1, sT), Math.hypot(1, sB)], R: Row = {A: -1e9, B: 1e9, C: -1e9, E: 1e9, F: 1e9, near: 1e9, G: 0}, sA = (1 - 2 * aim) * T;
   const put = (p: V3, rad_: number) => {
     const a = dot(p, ax.r), b = dot(p, ax.u), d = dot(p, ax.f);
     R.A = Math.max(R.A, a - sR * d + rad_ * w[0]); R.B = Math.min(R.B, a - sL * d - rad_ * w[1]);
@@ -72,7 +74,9 @@ const row = (s: Stage, n: Need, t: number, ax: ReturnType<typeof axes>, T: numbe
     for (const p of s.points(id, t, n.part)) { put(p, 0.06); const u = dot(p, ax.u); lo = Math.min(lo, u); hi = Math.max(hi, u); }
     d = dot(s.body(id, t).hips, ax.f);
     R.F = Math.min(R.F, d - (hi - lo) / (2 * T * max));
+    R.G += ((lo + hi) / 2 - sA * d) / n.ids.length;
   }
+  if (!n.ids.length) R.G = dot(s.ball(t), ax.u) - sA * dot(s.ball(t), ax.f);
   if (n.ball) put(s.ball(t), BALL_R);
   if (n.rim) for (const p of HOOP.slice(0, 2)) put(p, 0.05);
   for (const p of n.points ?? []) put(p, 0.05);
@@ -80,15 +84,24 @@ const row = (s: Stage, n: Need, t: number, ax: ReturnType<typeof axes>, T: numbe
   return R;
 };
 /** sliding extremes over +-k samples, then one camera position per sample (coordinates r, u, f) */
-const tightest = (rows: Row[], k: number, ax: ReturnType<typeof axes>[], T: number, asp: number, safe: Safe, rest: number): V3[] => {
+const tightest = (rows: Row[], k: number, ax: ReturnType<typeof axes>[], T: number, asp: number, safe: Safe, rest: number, aim?: number, /** how much of the wish, 0 = middle of the safe area */ much = 1): V3[] => {
   const sR = (1 - 2 * safe.r) * T * asp, sL = (2 * safe.l - 1) * T * asp, sT = (1 - 2 * safe.t) * T, sB = (2 * safe.b - 1) * T, n = rows.length;
-  return rows.map((_, i) => {
+  // the wish for the height changes slower than the look-ahead: the camera does not nod with every step
+  const far = Math.max(3 * k, Math.ceil(n / 3)), wish = aim === undefined ? [] : rows.map((_, i) => { let g = 0, w = 0; for (let j = Math.max(0, i - far); j <= Math.min(n - 1, i + far); j++) { const u = 1 - Math.abs(j - i) / (far + 1); g += u * rows[j].G; w += u; } return g / w; });
+  const cr: number[] = [], cu: number[] = [], cf: number[] = [], lo: number[] = [], hi: number[] = [];
+  rows.forEach((_, i) => {
     let A = -1e9, B = 1e9, C = -1e9, E = 1e9, F = 1e9;
     for (let j = Math.max(0, i - k); j <= Math.min(n - 1, i + k); j++) { const q = rows[j]; A = Math.max(A, q.A); B = Math.min(B, q.B); C = Math.max(C, q.C); E = Math.min(E, q.E); F = Math.min(F, q.F); }
-    const cf = Math.min((B - A) / (sR - sL), (E - C) / (sT - sB), F), cr = (A + sR * cf + B + sL * cf) / 2, lo = C + sT * cf, hi = E + sB * cf;
-    const cu = mix(hi, lo, clamp(rest, 0, 1)), a = ax[Math.min(i, ax.length - 1)]; // content high in the frame = camera low
-    return add(add(add([0, 0, 0], a.r, cr), a.u, cu), a.f, cf);
+    const f = Math.min((B - A) / (sR - sL), (E - C) / (sT - sB), F), a = C + sT * f, b = E + sB * f;
+    cf.push(f); cr.push((A + sR * f + B + sL * f) / 2); lo.push(Math.min(a, b)); hi.push(Math.max(a, b));
+    cu.push(aim === undefined ? mix(b, a, clamp(rest, 0, 1)) : clamp(mix((a + b) / 2, wish[i] + (1 - 2 * aim) * T * f, much), lo[i], hi[i])); // content high in the frame = camera low
   });
+  // the safe area pushes the wish aside now and then: walk there early and slowly instead of at the last moment (average, back inside the bounds, four times)
+  if (aim !== undefined) for (let g = 0; g < 4; g++) {
+    const c = [...cu];
+    for (let i = 0; i < n; i++) { let v = 0, w = 0; for (let j = Math.max(0, i - 2 * k); j <= Math.min(n - 1, i + 2 * k); j++) { const u = 1 - Math.abs(j - i) / (2 * k + 1); v += u * c[j]; w += u; } cu[i] = clamp(v / w, lo[i], hi[i]); }
+  }
+  return rows.map((_, i) => { const a = ax[Math.min(i, ax.length - 1)]; return add(add(add([0, 0, 0], a.r, cr[i]), a.u, cu[i]), a.f, cf[i]); });
 };
 /** weights of three box filters in a row: smooth speed, bounded acceleration, support +-k samples */
 const kernel = (k: number): number[] => {
@@ -126,22 +139,28 @@ export const frameFor = (s: Stage, o: FrameOpts): Framing => {
     const T = Math.tan(rad(fov) / 2), k = Math.max(1, Math.round(calm * fps)), W = kernel(k), slow = kernel(Math.round(Math.min(1.1, seconds / 2) * fps));
     const up = (L: number[]) => (L.every((v) => v === L[0]) ? new Array(n).fill(L[0]) as number[] : smoothRow(Array.from({length: n}, (_, i) => { const x = clamp(i / fps / dt, 0, cn - 1), a = Math.min(cn - 2, Math.floor(x)); return [mix(L[a], L[a + 1], x - a)]; }), slow).map((q) => q[0]));
     const Y = up(yaw).map((y, i) => y + drift * (cruise(i / (n - 1), 0.35) - 0.5)), X = up(pitch), ax = Y.map((y, i) => axes(y, X[i]));
-    const need = trimmer(s, base, {T, asp, safe, floor, yaws, pitch: pitch[0]}), N = ts.map(need), rows = ts.map((t, i) => row(s, N[i], t, ax[i], T, asp, safe, max));
-    let P = smoothRow(tightest(rows, Math.ceil(k * SOFT), ax, T, asp, safe, rest), W);
-    // an orbit bends the half-spaces a little: step back, smoothly, until everything is inside again
+    const need = trimmer(s, base, {T, asp, safe, floor, yaws, pitch: pitch[0]}), N = ts.map(need), rows = ts.map((t, i) => row(s, N[i], t, ax[i], T, asp, safe, max, o.aim));
     const sR = (1 - 2 * safe.r) * T * asp, sL = (2 * safe.l - 1) * T * asp, sT = (1 - 2 * safe.t) * T, sB = (2 * safe.b - 1) * T;
-    for (let g = 0; g < 8; g++) {
-      const out = P.map((p, i) => { const a = ax[i], q = rows[i], cr = dot(p, a.r), cu = dot(p, a.u), cf = dot(p, a.f); return Math.max(0, (q.A + sR * cf - cr) / sR, (cr - q.B - sL * cf) / -sL, (q.C + sT * cf - cu) / sT, (cu - q.E - sB * cf) / -sB); });
-      if (Math.max(...out) < 0.05) break;
-      const wide = out.map((_, i) => { let m = 0; for (let j = Math.max(0, i - k); j <= Math.min(n - 1, i + k); j++) m = Math.max(m, out[j]); return [m]; }), soft = smoothRow(wide, W);
-      P = P.map((p, i) => add(p, ax[i].f, -soft[i][0] * 1.03));
-    }
-    // acceleration as the viewer feels it: frame heights per second squared at the distance of the action
-    let accel = 0;
-    for (let i = 4; i < n; i += 2) {
-      const L = N[i].ids.map((id) => dot(s.body(id, ts[i]).hips, ax[i].f)), d = Math.max(0.8, (L.length ? L.reduce((a, b) => a + b, 0) / L.length : dot(s.ball(ts[i]), ax[i].f)) - dot(P[i], ax[i].f));
-      accel = Math.max(accel, (Math.hypot(...[0, 1, 2].map((c) => P[i][c] - 2 * P[i - 2][c] + P[i - 4][c])) * (fps * fps) / 4) / (2 * T * d));
-    }
+    const walk = (much: number) => {
+      let P = smoothRow(tightest(rows, Math.ceil(k * SOFT), ax, T, asp, safe, rest, o.aim, much), W);
+      // an orbit bends the half-spaces a little: step back, smoothly, until everything is inside again
+      for (let g = 0; g < 8; g++) {
+        const out = P.map((p, i) => { const a = ax[i], q = rows[i], cr = dot(p, a.r), cu = dot(p, a.u), cf = dot(p, a.f); return Math.max(0, (q.A + sR * cf - cr) / sR, (cr - q.B - sL * cf) / -sL, (q.C + sT * cf - cu) / sT, (cu - q.E - sB * cf) / -sB); });
+        if (Math.max(...out) < 0.05) break;
+        const wide = out.map((_, i) => { let m = 0; for (let j = Math.max(0, i - k); j <= Math.min(n - 1, i + k); j++) m = Math.max(m, out[j]); return [m]; }), soft = smoothRow(wide, W);
+        P = P.map((p, i) => add(p, ax[i].f, -soft[i][0] * 1.03));
+      }
+      // acceleration as the viewer feels it: frame heights per second squared at the distance of the action
+      let accel = 0;
+      for (let i = 4; i < n; i += 2) {
+        const L = N[i].ids.map((id) => dot(s.body(id, ts[i]).hips, ax[i].f)), d = Math.max(0.8, (L.length ? L.reduce((a, b) => a + b, 0) / L.length : dot(s.ball(ts[i]), ax[i].f)) - dot(P[i], ax[i].f));
+        accel = Math.max(accel, (Math.hypot(...[0, 1, 2].map((c) => P[i][c] - 2 * P[i - 2][c] + P[i - 4][c])) * (fps * fps) / 4) / (2 * T * d));
+      }
+      return {P, accel};
+    };
+    // the wished height must not cost calm: when the camera would have to hurry for it, it gives up a part of the wish
+    let {P, accel} = walk(1);
+    if (o.aim !== undefined && accel > limit) for (const much of [0.6, 0.3, 0]) { const q = walk(much); if (q.accel < 0.92 * accel || (accel > 1.5 * limit && q.accel <= 1.5 * limit)) ({P, accel} = q); if (accel <= limit) break; }
     return {P, N, ax, Y, X, W, accel};
   };
   let best: (ReturnType<typeof finish> & {fov: number; calm: number; q: number; h: number; hb: number}) | undefined, tried = 0;
@@ -149,12 +168,12 @@ export const frameFor = (s: Stage, o: FrameOpts): Framing => {
   for (const fov of fovs) {
     const T = Math.tan(rad(fov) / 2), need = trimmer(s, base, {T, asp, safe, floor, yaws, pitch: pitches[pitches.length >> 1]}), needs = cs.map(need);
     // everything that does not depend on the window
-    const S = yaws.flatMap((yaw) => pitches.map((pitch) => ({yaw, pitch, ax: axes(yaw, pitch)}))), rows = S.map((c) => cs.map((t, i) => row(s, needs[i], t, c.ax, T, asp, safe, max)));
+    const S = yaws.flatMap((yaw) => pitches.map((pitch) => ({yaw, pitch, ax: axes(yaw, pitch)}))), rows = S.map((c) => cs.map((t, i) => row(s, needs[i], t, c.ax, T, asp, safe, max, o.aim)));
     const hide = new Map<string, number>();
     for (const calm of calms) {
       const ck = Math.max(1, Math.round((calm * SOFT) / dt));
       tried += S.length;
-      const P = rows.map((R, j) => tightest(R, ck, [S[j].ax], T, asp, safe, rest));
+      const P = rows.map((R, j) => tightest(R, ck, [S[j].ax], T, asp, safe, rest, o.aim));
       const lk = o.like ?? {}, k = lk.k ?? 1;
       const pre = P.map((L, j) => L.map((p, i) => {
         const v = viewOf({pos: p, target: add(p, S[j].ax.f, 5), up: S[j].ax.u, fov}, asp), H = needs[i].ids.map((id) => tall(v, s.points(id, cs[i], needs[i].part)));
@@ -234,12 +253,12 @@ const trimmer = (s: Stage, need: (t: number) => Need, o: {T: number; asp: number
   for (const id of n.ids.slice(m)) if (width([...base, at(id)]) <= wide) { base.push(at(id)); keep.push(id); }
   return {...n, ids: keep};
 };
-/** share of the picture that somebody who does not matter covers from close by (0 = nobody) */
-export const clutter = (s: Stage, v: (p: V3) => {x: number; y: number; d: number}, t: number, ids: string[], fov: number) => {
+/** share of the picture that somebody who does not matter covers from close by (0 = nobody); `heads`: also when only his head and shoulders stand in the lower edge (validator) */
+export const clutter = (s: Stage, v: (p: V3) => {x: number; y: number; d: number}, t: number, ids: string[], fov: number, heads = false) => {
   if (!ids.length) return 0;
   const deep = Math.min(...ids.map((id) => v(s.body(id, t).hips).d));
   let c = 0;
-  for (const id of s.ids) { if (ids.includes(id)) continue; const b = s.body(id, t), q = v(b.chest), h = v(b.hips), e = q.d > 0.2 ? q : h; if (e.d < 0.2 || e.d > 0.62 * deep || e.x < -0.12 || e.x > 1.12 || Math.min(q.y, h.y) > 1) continue; c += Math.min(1, 0.5 / (e.d * Math.tan(rad(fov) / 2) * 1.1)); }
+  for (const id of s.ids) { if (ids.includes(id)) continue; const b = s.body(id, t), q = v(b.chest), h = v(b.hips), e = q.d > 0.2 ? q : h; if (e.d < 0.2 || e.d > 0.62 * deep || e.x < -0.12 || e.x > 1.12 || Math.min(q.y, h.y, heads ? v(b.head).y : 9) > 1) continue; c += Math.min(1, 0.5 / (e.d * Math.tan(rad(fov) / 2) * 1.1)); }
   return c;
 };
 const deckHit = (p: V3) => p[2] > 10.6 && p[2] < 12.1 && (Math.abs(p[1] - 5.5) < 0.6 || Math.abs(p[1] - 14) < 0.6 || Math.abs(Math.abs(p[0]) - 9) < 0.6); // trusses

@@ -9,6 +9,7 @@ import type {Cam3, Orbit} from '../../t3d/camera3d.ts';
 import type {CamKey3} from './math.ts';
 import type {Stage} from './stage.ts';
 import {PORTRAIT} from './rules.ts';
+import {cueAt, overOf} from './over.ts';
 
 const arc = (cx: number, cy: number, r: number, a: number, b: number, n = 24): V3[] => Array.from({length: n + 1}, (_, i) => { const q = ((a + ((b - a) * i) / n) * Math.PI) / 180; return [cx + r * Math.cos(q), cy + r * Math.sin(q), 0]; });
 const J = Math.sqrt(FIBA.threeR ** 2 - FIBA.cornerX ** 2), A = (Math.atan2(J, FIBA.cornerX) * 180) / Math.PI, K = FIBA.keyHalfW, W = FIBA.halfW;
@@ -42,13 +43,17 @@ const figure = (x: ShotLite, k: number, c: number, at: number): any => {
   return {shot: k + 1, clip: at + c, t, need: need.size > 0, floor: PAINT.map(([c2, P]) => [c2, area(P)]), lines: LINES.slice(0, 4).map(line), rim: line(LINES[4]), board: area(BOARD), post: line(POST), hoopD: v([0, 1.4, 3.2]).d, bodies, ball: [b.x, b.y, 0.121 / Math.max(0.2, b.d), b.d], ballShadow: area(ring(B, 0.14)), k: 0.5 / Math.tan((cam.fov * Math.PI) / 360), aspect: aspectOf(x.spec)};
 };
 
-/** n pictures spread over the piece, or every frame of it when fps is given (clip) */
-export const previs = (shots: ShotLite[], n: number, fps?: number) => {
+/** n pictures spread over the piece, or every frame of it when fps is given (clip). `piece`: second at which every shot starts, subtitles and closing line of the edit;
+ *  with it a clip has the length of the finished piece (a transition = a hard cut in its middle, a shot without a court = a navy card) */
+export const previs = (shots: ShotLite[], n: number, fps?: number, piece: {starts?: number[]; cues?: {t0: number; t1: number; text: string}[]; line?: string} = {}) => {
   const total = shots.reduce((a, s) => a + (s.spec.duration ?? 5), 0), frames: any[] = [];
   let at = 0;
   for (const [k, x] of shots.entries()) {
-    const d = x.spec.duration ?? 5, m = x.stage ? Math.max(1, Math.round(fps ? d * fps : (n * d) / total)) : 0;      // a closing card has no court
-    for (let i = 0; i < m; i++) frames.push(figure(x, k, fps ? i / fps : (m === 1 ? 0.5 : i / (m - 1)) * (d - 1e-3), at));
+    const d = x.spec.duration ?? 5, m = x.stage ? Math.max(1, Math.round(fps ? d * fps : (n * d) / total)) : 0, over = m ? overOf(x) : null, from = piece.starts?.[k] ?? at;      // a closing card has no court
+    // half of the overlap of a transition belongs to each side
+    const S = piece.starts, over2 = (j: number) => (S && S[j] !== undefined && j > 0 ? S[j] + ((S[j - 1] + (shots[j - 1].spec.duration ?? 5)) - S[j]) / 2 : j ? Infinity : -1), a = fps ? over2(k) - 1e-6 : -1, b = fps ? over2(k + 1) - 1e-6 : Infinity;
+    for (let i = 0; i < m; i++) { const c = fps ? i / fps : (m === 1 ? 0.5 : i / (m - 1)) * (d - 1e-3); if (from + c >= a && from + c < b) frames.push({...figure(x, k, c, from), over: {...over!(c), cue: cueAt(piece.cues ?? [], from + c)}}); }
+    if (!x.stage && fps && S) for (let i = 0; i < Math.round(d * fps); i++) frames.push({shot: k + 1, clip: from + i / fps, t: 0, aspect: aspectOf(x.spec), card: i / fps > 0.4 ? piece.line ?? '' : ''});
     at += d;
   }
   return frames;

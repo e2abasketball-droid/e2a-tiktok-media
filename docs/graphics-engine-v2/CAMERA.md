@@ -11,8 +11,10 @@ $CAM presets                                                     # names and pur
 $CAM preset gev2-spain elevated out.json '{"seconds":4,"time":[[0,1],[4,5]]}'   # one shot (a Gev2Spec)
 $CAM auto gev2-spain edit.json --style signature --seconds 22     # shot list of a reel: signature | cinematic | tactical
 $CAM check edit.json --json report.json                          # camera validator, exit code 1 when something FAILs
-$CAM previs edit.json sheet.jpg 20 10                            # contact sheet with simple figures in a second: no render, no lock
-$CAM previs edit.json move.mp4                                   # the same as a clip: look at the movement of a camera before you render it
+$CAM previs edit.json sheet.jpg 20 10                            # contact sheet with simple figures in a second: no render, no lock; words, pass arcs and subtitles of the edit stand in it
+$CAM previs edit.json move.mp4                                   # the same as a clip of exactly the length of the piece, with its finished sound: story, timing, cameras and words before a render (20 s)
+$CAM balance gev2-spain --style signature                         # where the action sits in the frame: whole play in one shot and the shots of the auto director
+$CAM fill plan.json edit.json                                    # a shot list with preset names and event ids becomes an edit with cameras and effects (tools/gev2/pieces)
 python3 ../tools/gev2/qc/sheet.py edit.json sheet.jpg --frames 12 --serve <bundle>   # rendered sheet of an edit with ONE short render
 python3 ../tools/gev2/qc/run.py --spec edit.json --video x.mp4 --out dir             # the whole quality control (see below)
 ```
@@ -37,7 +39,7 @@ In code: `make(name, stage, params) -> {path, keys, framing}` or `preset(name, p
 | `replay` | replay | three-quarter view that walks around the key moment |
 
 Parameters every preset takes: `seconds`, `time` (the time map of the shot, needed for slow motion), `ids`, `key` (play second of the idea),
-`pitch`, `yaw`, `fov`, `goal` (wanted size), `after` (angle of the shot before: keeps 30 degrees and the side of the line), `moves`.
+`pitch`, `yaw`, `fov`, `goal` (wanted size), `aim` (height of the action), `safe`, `rim` / `ball` / `points` (essential for the whole shot, whatever the preset thinks: `"rim": true` keeps the basket in a tactical picture), `after` (angle of the shot before: keeps 30 degrees and the side of the line), `moves`.
 **Moves** stack on any preset: `moves: [{"move": "pushIn", "k": 0.08}, {"move": "handheld"}]`: `dolly`, `truck`, `rise`, `crane`, `orbit`,
 `pushIn`, `pullBack`, `tracking`, `handheld` (hundredths of a degree), `whip` (transition only). All start and end with zero speed and zero
 acceleration and never overshoot.
@@ -60,13 +62,32 @@ Whole play in ONE shot, 1:1 time, `$CAM check` with the bodies of 23 December 03
 | iso | 47 -> 100 % | 64 -> 100 % | 15.7 -> 18.4 % |
 | rotation | 29 -> 100 % | 17 -> 100 % | 14.7 -> 12.3 % |
 
+**Height of the action (`aim`).** Without a vertical target the solver put the bodies on the middle of the SAFE AREA (46 % of the frame): almost two fifths of a tactical
+picture was empty wood under the lowest foot. `aim` is the height of the middle of the essential bodies (0 top .. 1 bottom): 0.52 in tactical shots, 0.50 in low ones
+(`AIM` in `presets.ts`; `aim: undefined` gives the old picture). It uses only room that is free: the safe area wins, so rim, ball and subtitle line keep their place; the wish
+follows the action three times slower than the framing does, and where the camera would have to hurry for it the wish is given up in steps. `check` prints both numbers for every
+shot ("action at 52% of the height, 34% below the feet"). `$CAM balance --style signature,tactical`, bodies of 23 December, mean of the shots:
+
+| share of the frame height under the lowest essential foot, before -> after | whole play in one `elevated` shot | tactical shots of the auto director | low shots |
+|---|---|---|---|
+| spain | 39 -> 35 % | 39 -> 34 % | 30 -> 27 % |
+| hammer | 47 -> 39 % | 34 -> 29 % | 26 -> 26 % |
+| zone23 | 44 -> 38 % | 42 -> 36 % | 40 -> 31 % |
+| iso | 35 -> 31 % | 37 -> 33 % | - |
+| rotation | 39 -> 35 % | 39 -> 34 % | 33 -> 33 % |
+| middle of the action, all plays | 47 -> 52 % | 46 -> 51 % | 43 -> 47 % |
+
+The players keep their size (16 % tactical, 23 -> 25 % low) and no shot FAILs before or after. Price: zone23 in one shot is a WARN now (camera acceleration 1.5, limit 1.4); jerk
+warnings of all 55 shots 6 -> 8. A shot with a subtitle of two lines still says `safe: {b: 0.27}`: the feet then end above the text.
+
 The validator fails the fixed camera on all five plays. After: PASS on spain, zone23 and iso, WARN on hammer, FAIL on rotation (two players 9 % tall during the
 cross-court pass): such a play needs a cut, and the auto director makes one.
 
 ## Rules (`rules.ts`) and validator (`check.ts`)
 FAIL: camera inside a body, the board, the floor or the stands (`place`); essential player not whole for more than 12 % of the shot (`cut-off`; WARN from 3 %); ball outside
 (`ball-out`); cut while a pass is in the air or a contact is being explained (`cut-flight`, `cut-contact`); essential player far too small. WARN: `safe-area`,
-`occluded`, `ball-hidden`, fewer than two of rim / three-point line / paint in tactical shots (`references`), `foreground`, `too-fast`, `jerk`, `jump-cut` (under 30 degrees and under
+`occluded`, `ball-hidden`, fewer than two of rim / three-point line / paint in tactical shots (`references`), `foreground` (somebody who does not matter close to the lens, also when only his head stands in the lower edge), `text-face` (a subtitle over a face), `text-cut` (a word of an effect
+leaves the picture), `too-fast`, `jerk`, `jump-cut` (under 30 degrees and under
 1.6 x size), `line` (the attack changes direction on the screen). Movement is measured in frame heights per second: that is what the eye sees.
 A spec can say what a shot is for; the renderer ignores it:
 

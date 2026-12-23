@@ -85,6 +85,16 @@ test('smart framing keeps whole bodies and ball inside the safe area, large and 
   assert.ok(F.accel < 1.2, `acceleration ${F.accel}`);
   assert.deepEqual(cam.frameFor(S0, {ids, window: [0, 4], yaw: [-60, 60], pitch: [50, 65], refs: 2, calm: [0.7, 1.2]}).keys, F.keys, 'same input, same camera');
 });
+test('height of the action: the middle of the bodies goes where it is wished, the safe area wins, nobody is lost and the camera stays calm', () => {
+  const look = (aim?: number, b = 0.2) => { const f = cam.frameFor(S0, {seconds: 4, time: [[0, 0], [4, 4]], need: () => ({ids: ['O1', 'X1'], ball: true}), yaw: 0, pitch: 58, fov: 40, safe: {b}, goal: 0.2, max: 0.24, aim}), r = cam.checkShots([{spec: spec(f.keys, {cam: {role: 'tactical', essential: [{ids: ['O1', 'X1'], t0: 0, t1: 4}]}}), stage: S0}], {fps: FPS}); return {...r.shots[0], accel: f.accel, cut: r.findings.filter((x) => ['cut-off', 'safe-area', 'ball-out'].includes(x.code)).length}; };
+  const free = look(), high = look(0.4), mid = look(0.52), low = look(0.99);
+  assert.ok(Math.abs(high.centre - 0.4) < 0.03 && Math.abs(mid.centre - 0.52) < 0.03, `${high.centre.toFixed(2)} ${mid.centre.toFixed(2)}`); assert.ok(mid.below < high.below - 0.08 && mid.above > high.above + 0.08);
+  assert.ok(low.below >= 0.185 && low.cut === 0, `feet stay above the subtitle: ${low.below.toFixed(3)}`); assert.equal(high.cut + mid.cut + free.cut, 0); assert.ok(mid.accel <= Math.max(0.9, 1.15 * free.accel), `${mid.accel} ${free.accel}`);
+});
+test('rim, ball and points said by hand are essential for the whole shot', () => {
+  const m = cam.make('elevated', S0, {seconds: 3, time: [[0, 0], [3, 3]], ids: ['O1', 'X1'], rim: true, yaw: [-30, 30]}), plain = cam.make('elevated', S0, {seconds: 3, time: [[0, 0], [3, 3]], ids: ['O1', 'X1'], ball: false, yaw: [-30, 30]});
+  for (const c of [0, 1.5, 3]) { const v = cam.viewOf(camera3At(S0.play, m.keys, c, c), 9 / 16)([0, 1.575, 3.05]); assert.ok(v.x > 0.02 && v.x < 0.98 && v.y > 0.05 && v.y < 0.8, `rim at ${v.x.toFixed(2)} ${v.y.toFixed(2)}`); assert.equal(m.framing.need(c).rim, true); assert.equal(plain.framing.need(c).ball, false); }
+});
 test('a corner far away does not make everybody small: the least important player is left out', () => {
   const F = cam.frameFor(S0, {need: () => ({ids: ['O1', 'X1', 'O3'], ball: true}), window: [0, 4], yaw: 0, pitch: 57, min: 0.17});
   assert.deepEqual(F.need(1).ids, ['O1', 'X1']);
@@ -119,6 +129,17 @@ test('validator finds what is wrong on purpose', () => {
   for (const [code, keys] of T) { const r = judge(keys); assert.ok(codes(r).has(code), `${code} not found: ${[...codes(r)]}`); }
   const wall = scene({O1: [[0, 0, 5], [4, 0, 5]], X1: [[0, 0, 6.1], [4, 0, 6.1]], X2: [[0, 0.45, 6.2], [4, 0.45, 6.2]], X3: [[0, -0.45, 6.2], [4, -0.45, 6.2]]} as any, [hold('O1', 0, 4)]);
   assert.ok(codes(judge([{at: 0, rig: orbit([0, 5, 1], 6, 84, 0)}], {cam: {role: 'action', essential: [{ids: ['O1']}]}}, wall), 'FAIL').has('occluded'));
+});
+test('validator: a head close to the lens is reported even when the rest of him is below the picture', () => {
+  const at = (y: number) => judge([{at: 0, rig: orbit([0.3, 5, 1], 7, 74, 0)}], {}, scene({O1: [[0, 0, 5], [4, 0, 5]], X1: [[0, 0.9, 4.6], [4, 0.9, 4.6]], O5: [[0, 0.3, y], [4, 0.3, y]]}, [hold('O1', 0, 4)]));
+  assert.ok(codes(at(10)).has('foreground'), JSON.stringify(at(10).findings)); assert.ok(!codes(at(2)).has('foreground'));
+});
+test('validator: a subtitle over a face and a word that leaves the picture', () => {
+  const S = (target: V3, o: any = {}) => ({spec: spec([{at: 0, rig: orbit(target, 8, 86, 0)}], {time: [[0, 0], [4, 0.01]], cam: {role: 'action', essential: [{ids: ['O1']}]}, ...o}), stage: S0}), h = S0.body('O1', 0).head;
+  const cues = [{t0: 1, t1: 3, text: 'He is free.'}], low: V3 = [h[0], h[1], h[2] + 1.45], codesOf = (x: any, c = cues) => codes(cam.checkShots([x], {fps: FPS, cues: c}));
+  assert.ok(codesOf(S(low)).has('text-face')); assert.ok(!codesOf(S(low), [{t0: 5, t1: 6, text: 'later'}]).has('text-face')); assert.ok(!codesOf(S([h[0], h[1], h[2]])).has('text-face'));
+  const word = (x: number) => S([h[0], h[1], h[2]], {labels: [{text: 'OVERLOAD', on: [x, 8.8], kind: 'floor', clip: [0.5, 3.5]}]});
+  assert.ok(codesOf(word(h[0] - 2.2)).has('text-cut')); assert.ok(!codesOf(word(h[0])).has('text-cut'));
 });
 test('validator: cuts', () => {
   const f = good(), A = (d: number, t0: number, t1: number, yaw: number, dist = 13, o: any = {}) => ({spec: {camera: [{at: 0, rig: orbit([-0.6, 6.4, 1], dist, 60, yaw)}], duration: d, fps: FPS, time: [[0, t0], [d, t1]] as [number, number][], cam: {role: 'tactical', essential: [{ids: ['O1']}], ...o}}, stage: S1});
@@ -161,6 +182,19 @@ test('figures for a quick look: every frame of a clip, court cut at the lens', (
     assert.ok(!/null|NaN/.test(flat)); assert.ok(f.floor[0][1].length >= 3); assert.equal(f.bodies.filter((b: any) => b.need).length, 1);
     for (let i = 1; i < f.bodies.length; i++) assert.ok(f.bodies[i - 1].d >= f.bodies[i].d, 'far to near');
   }
+});
+test('figures carry the words, the pass arcs and the subtitles of an edit', () => {
+  const camera = [{at: 0, rig: orbit([0, 6.5, 1], 17, 66, 0)}], at = {from: 'O1', to: 'O5', taken: true, delay: 0.2, lock: 1};
+  const s = {spec: {camera, duration: 4, fps: 30, time: [[0, 0], [4, 0.01]], labels: [{text: 'LOB', on: 'O5', clip: [1, 3]}, {text: 'DRIVE', on: 'O1', clip: [1, 3], px: 38}], fx: [{fx: 'passArc', args: at, clip: [0.5, 3]}]} as any, stage: S0};
+  const F = cam.previs([s, s], 80, 10, {starts: [0, 3.5], cues: [{t0: 3.6, t1: 5, text: 'The roller is free.'}]}), one = (c: number) => F[Math.round(c * 10)].over;
+  assert.equal(one(0.5).words.length, 0); assert.deepEqual(one(2).words.map((q: any) => q.text), ['LOB', 'DRIVE']); assert.equal(one(3.4).words.length, 0);
+  for (const q of one(2).words) assert.ok(q.x - q.w / 2 > 0.04 && q.x + q.w / 2 < 0.96 && q.y > 0.12 && q.y < 0.8, JSON.stringify(q));
+  assert.equal(one(0.6).arcs.length, 0); assert.equal(one(1).arcs[0].taken, false); assert.equal(one(2).arcs[0].taken, true);
+  const arc = one(2).arcs[0].p, hips = (id: string) => { const q = cam.viewOf(cam.camOf(s, 2), cam.PORTRAIT)(S0.body(id, 0).chest); return [q.x, q.y]; }, [a, b] = [hips('O1'), hips('O5')];
+  assert.ok(Math.hypot(arc[0][0] - a[0], arc[0][1] - a[1]) < 0.06 && Math.hypot(arc[24][0] - b[0], arc[24][1] - b[1]) < 0.06, JSON.stringify([arc[0], a, arc[24], b]));
+  // the second shot starts half a second before the first one ends: the clip is as long as the piece and cuts in the middle of the transition
+  assert.equal(F.length, 75); assert.ok(F.every((q, i) => Math.abs(q.clip - i / 10) < 1e-6)); assert.equal(F.findIndex((q) => q.shot === 2), 38);
+  assert.equal(F[41].over.cue, 'The roller is free.'); assert.equal(F[30].over.cue, undefined);
 });
 test('time ramps are gentle and monotone', () => {
   const K = cam.ramp(0.5, 3.8, 6.2, {at: 3.1, width: 0.8, slow: 0.45});

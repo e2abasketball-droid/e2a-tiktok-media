@@ -4,17 +4,29 @@ previs.py frames.json out.jpg [columns]   contact sheet
 previs.py frames.json out.mp4 [fps]       clip: the camera moving
 White = attack, blue = defence; players the shot is not about are paler. Thin lines: safe area (top 12 %, bottom 20 %)."""
 import json
+import pathlib
 import subprocess
 import sys
+import textwrap
 
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+_P = pathlib.Path(__file__).resolve().parents[3] / 'template/public'
+BOLD, WORD = (str(_P / n) if (_P / n).exists() else FONT for n in ('inter.woff2', 'anton.woff2'))      # the fonts of the film when they are there
+RULE = {'attack': (255, 206, 92), 'space': (190, 214, 255), 'defence': (190, 214, 255)}
 FLOOR = {'apron': (20, 34, 66), 'wood': (196, 154, 104), 'paint': (30, 50, 92)}
 SKIN = (196, 142, 106)
 KIT = {'O': ((240, 240, 236), (214, 216, 220)), 'X': ((40, 72, 138), (30, 54, 108))}     # trunk, legs
 #      trunk head thighs shins upper arms forearms (order of Stage.capsules)
 PARTS = ['kit', 'skin', 'legs', 'legs', 'skin', 'skin', 'skin', 'skin', 'skin', 'skin']
+
+
+def font(face, size):
+    g = ImageFont.truetype(face, size)
+    if face.endswith('inter.woff2'):
+        g.set_variation_by_axes([650 if b'eight' in q['name'] else q['default'] for q in g.get_variation_axes()])      # subtitles of the film: semi bold
+    return g
 
 
 def mix(a, b, k):
@@ -33,6 +45,12 @@ def draw(f, W, H, ss=2, label=True):
     u = W / 360
     im = Image.new('RGB', (W, H), (11, 20, 42))
     d = ImageDraw.Draw(im)
+    if 'card' in f:                         # closing card: the line only, the logo stands in the finished picture
+        d.rectangle([0, 0, W, H], fill=(11, 28, 61))
+        L = textwrap.wrap(f['card'], 20)
+        for i, t in enumerate(L):
+            d.text((W / 2, H * 0.58 + i * 30 * u), t, font=font(BOLD, round(23 * u)), fill=(255, 255, 255), anchor='mm')
+        return im.resize((w, h), Image.LANCZOS)
     P = lambda p: (p[0] * W, p[1] * H)      # noqa: E731
 
     def path(L, col, width):
@@ -55,6 +73,9 @@ def draw(f, W, H, ss=2, label=True):
             d.polygon([P(p) for p in b['shadow']], fill=(118, 90, 60))
     if len(f['ballShadow']) > 2:
         d.polygon([P(p) for p in f['ballShadow']], fill=(104, 78, 52))
+
+    for q in (f.get('over') or {}).get('rings', []):
+        path(q['p'], RULE.get(q['role'], (255, 255, 255)), 2.4)
 
     def hoop():
         path(f['post'], (58, 76, 118), 5)
@@ -92,6 +113,22 @@ def draw(f, W, H, ss=2, label=True):
         if b['need'] or not f['need']:
             p = P(b['top'])
             d.text((p[0], p[1] - 5 * u), b['id'], font=ft, fill=(255, 255, 255), stroke_width=round(1.4 * u), stroke_fill=(12, 18, 36), anchor='ms')
+    o = f.get('over') or {}
+    for q in o.get('arcs', []):
+        path(q['p'], mix((14, 24, 48), (255, 206, 92) if q['taken'] else (214, 232, 255), q['k']), 3.4 if q['taken'] else 2.2)
+
+    def word(text, x, y, wide, rule=None):
+        size, face = 40, WORD if rule else BOLD
+        size = max(6, round(size * wide * W / max(1, font(face, size).getlength(text))))
+        g = font(face, size)
+        d.text((x * W, y * H), text, font=g, fill=(255, 255, 255), stroke_width=max(1, round(0.9 * u)), stroke_fill=(12, 18, 36), anchor='mm')
+        if rule:
+            d.line([(x * W - 14 * u, y * H + 0.72 * size), (x * W + 14 * u, y * H + 0.72 * size)], fill=rule, width=max(1, round(2 * u)))
+    for q in o.get('words', []):
+        word(q['text'], q['x'], q['y'], q['w'], RULE.get(q['role'], (255, 255, 255)))
+    lines = (o.get('cue') or '').split('\n')
+    for i, t in enumerate(lines if o.get('cue') else []):
+        word(t, 0.5, 0.7375 + (i - (len(lines) - 1) / 2) * 0.034, 0.0224 * len(t))
     if label:
         d.text((6 * u, 4 * u), 'S%d  clip %.2f  t %.2f' % (f['shot'], f['clip'], f['t']), font=ImageFont.truetype(FONT, round(13 * u)), fill=(255, 220, 120), stroke_width=round(u), stroke_fill=(12, 18, 36))
     return im.resize((w, h), Image.LANCZOS)
