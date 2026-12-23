@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'gev2/pieces'))
 from common import PLAYS  # noqa: E402
-from signature import BEAT, FPS, SWEEP, build  # noqa: E402
+from signature import BEAT, FPS, PIECE, SWEEP, build, row_of  # noqa: E402
 
 IDS = sorted(p.name.split('.')[0] for p in PLAYS.glob('gev2-*.intel.json'))
 
@@ -76,6 +76,10 @@ class Recipe(unittest.TestCase):
         self.assertEqual({k: S[k][5]['preset'] for k in S}, {**{k: S[k][5]['preset'] for k in S}, 'gev2-spain': 'screenDetail', 'gev2-hammer': 'screenDetail', 'gev2-rotation': 'sideline', 'gev2-iso': 'baseline'})
         self.assertIn('points', S['gev2-zone23'][2]['params'])
         self.assertNotIn('points', S['gev2-spain'][1]['params'])
+
+    def test_versions_of_a_play_share_its_row(self):
+        self.assertIs(row_of('gev2-spain-dunk'), PIECE['gev2-spain'])
+        self.assertEqual(row_of('gev2-spainish'), {})
 
     def test_sounds(self):
         for pid, E, p in self.each():

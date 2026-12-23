@@ -54,6 +54,11 @@ EFFECT = {'screen_impact': 'screenImpact', 'advantage': 'advantagePulse', 'help_
 NUMBER = ['none', 'one', 'two', 'three', 'four', 'five']
 
 
+def row_of(pid):
+    """the row of a play; a version of it (gev2-spain-dunk) uses the row of the play it comes from"""
+    return next((PIECE[k] for k in sorted(PIECE, key=len, reverse=True) if pid == k or pid.startswith(k + '-')), {})
+
+
 def say(e):
     if e['type'] == 'superiority' and (e['type'], e.get('kind')) not in SAY:
         n = e['geometry']['numbers']
@@ -70,7 +75,7 @@ def build(pid):
     key = p.special()                                        # the contact the play is named after, if there is one
     make = p.made                                            # the ball in the net, as baked
     ball, hero = d['players'][0], end['from']                # who reads, who finishes
-    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': None, 'cause1': say(a), 'cause2': say(b), 'read': 'He sees it\nand takes what is open.', 'replay': say(key) if key else 'Again: the finish.', 'closing': p.gev2.get('target', 'Read it. Then play it.'), 'cam': {}, **PIECE.get(pid, {})}
+    row = {'word': p.raw['concept'].split('-')[0].title(), 'hook': None, 'cause1': say(a), 'cause2': say(b), 'read': 'He sees it\nand takes what is open.', 'replay': say(key) if key else 'Again: the finish.', 'closing': p.gev2.get('target', 'Read it. Then play it.'), 'cam': {}, **row_of(pid)}
     pair = lambda e: [e['players'][1], e['players'][0]] if e['type'] == 'screen_impact' else [e['players'][0], e['players'][1]]
     options, receivers = p.options(d)                        # what he can really do, and who has to be in the picture for it
     LOW = {'b': 0.27}                                        # room for a line under the feet
