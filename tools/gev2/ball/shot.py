@@ -225,16 +225,88 @@ def free_ball(P, v, t0, t1, bodies=None, fps=60, net=None, hz=480, omega=None):
     return T, X, V, ev
 
 
-def miss(P0, t0, t1, hit='back', side=1, off=0.0):
-    """jump shot that touches the iron: aim point on the ring (ball surface on the tube). hit: back | front | side | board.
-    The rebound comes out of free_ball()"""
-    P0 = np.asarray(P0, float)
+def _miss_shot(P0, t0, t1, hit, side, off):
     f = norm((RIM - P0) * [1, 1, 0])
     lat = np.array([f[1], -f[0], 0.0]) * side
-    aim = {'back': RIM + f * (0.17 + off), 'front': RIM - f * (0.19 + off), 'side': RIM + lat * (0.20 + off), 'board': RIM + f * (0.20 + off) + UP * 0.32}[hit] + UP * (0.10 if hit != 'board' else 0)
+    if hit == 'board':
+        aim = np.array([RIM[0] + side * (0.34 + off), BOARD_Y + R, RIM[2] + 0.30 + 0.5 * off])
+    else:
+        aim = {'back': RIM + f * (0.17 + off), 'front': RIM - f * (0.19 + off), 'side': RIM + lat * (0.20 + off)}[hit] + UP * 0.10
     s = jump_shot(P0, t0, t1, 'shot', aim=aim)
     s.kind = 'miss'
     return s
 
 
-__all__ = ['Shot', 'jump_shot', 'layup', 'glass', 'arc', 'free_ball', 'miss', 'time_for_angle', 'SPIN_HZ', 'ANGLE', 'lerp_at']
+def miss(P0, t0, t1, hit='back', side=1, off=None):
+    """jump shot that touches the iron or the glass first (hit: back | front | side | board) and stays out. The aim is scanned and the
+    most ordinary rebound of free_ball() wins: top about 0.6 m above the ring, dropping to 2.45 m about 1.6 m away from it"""
+    P0 = np.asarray(P0, float)
+    if off is not None:
+        return _miss_shot(P0, t0, t1, hit, side, off)
+    best = None
+    for h in dict.fromkeys((hit, 'back', 'front')):
+        for o in np.arange(-0.045, 0.0751, 0.015):
+            s = _miss_shot(P0, t0, t1, h, side, float(o))
+            if s.vel(s.t1)[2] > -1.0:
+                continue
+            a = s.t1 - 0.06
+            T, X, _, ev = free_ball(s.pos(a), s.vel(a), a, s.t1 + 1.6, hz=240)
+            if not ev or ev[0][1] != ('board' if h == 'board' else 'rim') or ev[0][0] > s.t1 + 0.12:
+                continue
+            z = X[:, 2] - RIM[2]
+            rho = np.hypot(X[:, 0] - RIM[0], X[:, 1] - RIM[1])
+            if ((z[:-1] >= 0) & (z[1:] < 0) & (rho[1:] < 0.24)).any():     # it would go in
+                continue
+            k = int(np.searchsorted(T, ev[0][0]))
+            low = np.where(X[k:, 2] < 2.45)[0]
+            out = rho[k + low[0]] if len(low) else 0.0
+            n_hits = sum(1 for e in ev if e[1] in ('rim', 'board'))
+            J = (2.0 * (z[k:].max() - 0.6)) ** 2 + (out - 1.6) ** 2 + 0.1 * n_hits
+            if best is None or J < best[0]:
+                best = (J, s, h)
+        if best is not None:
+            break
+    if best is None:
+        return _miss_shot(P0, t0, t1, 'back', side, 0.0)
+    if best[2] != hit:
+        best[1].notes.append(f'no {hit} miss exists from there: the shot touches the {best[2]} of the ring')
+    return best[1]
+
+
+def rim_rebound(P0, t0, t1, H1, t2):
+    """a miss whose rebound arrives in the rebounder's hands: the shot leaves P0 at t0, touches the iron at t1 and the ball is at H1 at t2,
+    everything under gravity. The point of the iron is searched so that the change of velocity is a real impact: along the contact
+    normal (friction below 0.35 of it) with a restitution of 0.35-0.75. Returns (Shot, C, v_out, e, friction, cost)"""
+    P0, H1 = np.asarray(P0, float), np.asarray(H1, float)
+    Ta, Tb = t1 - t0, t2 - t1
+    ph, ps = (x.ravel() for x in np.meshgrid(np.radians(np.arange(0, 360, 4.0)), np.radians(np.arange(8, 173, 4.0)), indexing='ij'))
+    r = np.stack([np.cos(ph), np.sin(ph), 0 * ph], 1)
+    n = r * np.cos(ps)[:, None] + UP * np.sin(ps)[:, None]
+    C = RIM + r * (RING_IN + 0.009) + n * (R + 0.0095)
+    vi = (C - P0) / Ta - 0.5 * G * Ta * UP
+    vo = (H1 - C) / Tb + 0.5 * G * Tb * UP
+    a, b = (vi * n).sum(1), (vo * n).sum(1)
+    dv = vo - vi
+    dn = (dv * n).sum(1)
+    fr = np.linalg.norm(dv - dn[:, None] * n, axis=1) / np.maximum(dn, 1e-3)
+    e = b / np.maximum(-a, 1e-3)
+    J = fr / 0.35 + 10 * np.maximum(0, e - 0.70) + 10 * np.maximum(0, 0.40 - e) + 50 * (a > -0.4) + 50 * (b < 0.1) + 50 * (C[:, 1] < BOARD_Y + R + 0.004)
+    best = None
+    u = np.linspace(0, 1, 60)[:, None]
+    for i in np.argsort(J)[:60]:
+        X0 = P0 + (vi[i] + G * Ta * UP) * Ta * u - 0.5 * G * UP * (Ta * u) ** 2
+        X1 = C[i] + vo[i] * Tb * u - 0.5 * G * UP * (Tb * u) ** 2
+        g = min(ring_gap(X0)[u[:, 0] * Ta < Ta - 0.03].min(), ring_gap(X1)[u[:, 0] * Tb > 0.03].min(), board_gap(X0).min(), board_gap(X1).min())
+        z = X1[:, 2] - RIM[2]
+        inn = ((z[:-1] >= 0) & (z[1:] < 0) & (np.hypot(*(X1[1:, :2] - RIM[:2]).T) < 0.23)).any()
+        c = J[i] + 60 * max(0.0, -g) + 20 * inn
+        if best is None or c < best[0]:
+            best = (float(c), i)
+    c, i = best
+    s = Shot(t0, t1, P0, vi[i] + G * Ta * UP, 'miss')
+    if c > 1.6:
+        s.notes.append(f'rebound authored for {Tb:.2f} s does not fit an impact on the iron (needs restitution {e[i]:.2f}, sideways push {fr[i]:.2f} of the impact)')
+    return s, C[i], vo[i], float(e[i]), float(fr[i]), c
+
+
+__all__ = ['Shot', 'jump_shot', 'layup', 'glass', 'arc', 'free_ball', 'miss', 'rim_rebound', 'time_for_angle', 'SPIN_HZ', 'ANGLE', 'lerp_at']

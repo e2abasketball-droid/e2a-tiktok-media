@@ -124,7 +124,7 @@ class Refit:
             if e['type'] == 'hold':
                 if e['to'] - e['from'] < 1e-4:
                     continue
-                if not out or out[-1].get('player') != e['player'] or abs(out[-1]['t1'] - e['from']) > 0.02:
+                if not out or out[-1]['kind'] != 'hold' or out[-1].get('player') != e['player'] or abs(out[-1]['t1'] - e['from']) > 0.02:
                     out.append({'kind': 'hold', 'player': e['player'], 't0': e['from'], 't1': e['to'], 'windows': [], 'events': []})
                 p = out[-1]
                 p['t1'] = e['to']
@@ -232,6 +232,8 @@ class Refit:
                 continue
             prev = next((p for p in reversed(seg[:i]) if p['kind'] == 'hold'), None)
             nxt = seg[i + 1] if i + 1 < len(seg) and seg[i + 1]['kind'] == 'hold' else None
+            if q['kind'] in ('shot', 'layup') and i + 1 < len(seg) and seg[i + 1]['kind'] == 'reb' and q['ev'].get('make') is False:
+                q['reb'] = seg[i + 1]
             getattr(self, 'solve_' + ('pass' if q['kind'] == 'pass' else 'reb' if q['kind'] == 'reb' else 'shot'))(q, prev, nxt)
         self.seg = seg
         return seg
@@ -306,8 +308,16 @@ class Refit:
                 _, best, s = min(cands, key=lambda c: c[0])
             elif make:
                 s = S.jump_shot(P0 + d0, t0, t1)
+            elif q.get('reb'):               # the miss has to come off the iron into the rebounder's hands
+                rb = q['reb']
+                re, b = rb['ev'], self.held(rb['ev']['player'], None)
+                H1 = self.base_at(b, re['t1']) + rb.get('d1', 0)
+                s, C, vo, er, fr, cost = S.rim_rebound(P0 + d0, t0, t1, H1, re['t1'])
+                f = PS.ballistic(C, H1, t1, re['t1'], 'reb')
+                rb['T1'], rb['d1'] = self.stroke(b, re['t1'], f.vel(re['t1']), -1, 0.13)
+                rb.update(flight=f, pos=f.pos, base1=b, rim=(t1, float(np.linalg.norm(s.vel(t1)))), impact={'restitution': round(er, 2), 'friction': round(fr, 2)})
             else:
-                side = 1 if (e.get('side') or 1) > 0 else -1
+                side = 1 if (e.get('side') or e.get('hitLat') or 1) > 0 else -1
                 s = S.miss(P0 + d0, t0, t1, 'back', side)
             q['T0'], d0 = self.stroke(a, t0, s.vel(t0), 1, 0.18)
         end = (self.n - 1) / self.fps
@@ -320,8 +330,8 @@ class Refit:
         q['t1'] = s.t1
         self.rep['shots'].append({'player': e['player'], 'kind': s.kind, 't0': t0, 't1': round(s.t1, 3), 'release_deg': round(s.release_deg, 1), 'entry_deg': round(s.entry_deg, 1), 'apex': round(s.apex, 2),
                                   'release': [round(float(x), 3) for x in s.P0], 'glass': None if s.tg is None else [round(float(x), 3) for x in s.Pg], 'make': make,
-                                  'ring_gap': round(float(S._ok_ring(s)[0]), 3)})
-        if s.t1 < end:
+                                  'ring_gap': round(float(S._ok_ring(s)[0]), 3), **({'rebound': q['reb']['impact'] | {'player': q['reb']['ev']['player'], 't1': q['reb']['ev']['t1']}} if q.get('reb') else {})})
+        if s.t1 < end and not q.get('reb'):
             bodies = [(f'{k} {c[0]}', c[1], c[2], c[3]) for k in self.team for c in self.caps(k)]
             if make:
                 q['after'] = S.free_ball(s.pos(s.t1), s.vel(s.t1), s.t1, end + 0.02, bodies, self.fps, 'make')
@@ -332,8 +342,10 @@ class Refit:
             q['contacts'] = [(round(float(t), 3), k, round(float(v), 2)) for t, k, v in q['after'][3]]
 
     def solve_reb(self, q, prev, nxt):
-        """off the ring into the rebounder's hands: gravity from the last free position to his hands at t1"""
+        """off the ring into the rebounder's hands: solved with its miss; without one, gravity from the last free position to his hands"""
         e = q['ev']
+        if q.get('flight') is not None:
+            return
         b = self.held(e['player'], None)
         sh = next((s for s in reversed(self.possessions()) if s['kind'] == 'shot' and s['t1'] <= e['t0'] + 1e-6), None)
         P0 = self.b0[int(np.clip(round(e['t0'] * self.fps), 0, self.n - 1))]
@@ -455,6 +467,11 @@ class Refit:
                     om[m & (t >= f.tb)] = np.cross(UP, f.vb) / R * 0.85
                     events.append({'k': 'bounce', 't': round(f.tb, 4), 'who': None, 'p': [round(float(x), 3) for x in f.F]})
                 events.append({'k': 'catch', 't': round(p['t1'], 4), 'who': p['ev']['to']})
+            elif p['kind'] == 'reb':
+                om[m] = axis * 2 * np.pi * 1.2         # the backspin of the shot is topspin for a ball that comes back
+                events[-1] = {'k': 'rim', 't': round(t0, 4), 'v': round(p['rim'][1], 2) if p.get('rim') else None}
+                events.append({'k': 'catch', 't': round(p['t1'], 4), 'who': p['ev']['player']})
+                state[(np.abs(t - t0) < 0.75 / self.fps) & m] = 'rim'
             elif p['kind'] != 'reb':
                 om[m] = axis * 2 * np.pi * S.SPIN_HZ['glass' if f.kind == 'glass' else 'layup' if p['kind'] == 'layup' else 'shot']
                 if f.tg is not None:
@@ -490,7 +507,7 @@ class Refit:
     def fit_arms(self):
         n, X = self.n, self.X
         A = self.A
-        stat = {'palm_move_max': 0.0, 'wrist_move_max': 0.0, 'over_limit_frames': 0}
+        stat = {'palm_move_max': 0.0, 'wrist_move_max': 0.0, 'over_limit_frames': 0, 'out_of_reach_frames': 0}
         contact_all = {s: np.zeros(n, bool) for s in 'LR'}
         for pid in sorted({o for o in self.owner if o}):
             own = self.owner == pid
@@ -527,6 +544,10 @@ class Refit:
                 n_to = qrot(from_rotvec(rv), h[s].n)
                 r = arm_ik(A, pid, s, h[s].palm + d, n_to, np.where((np.abs(d).sum(1) > 1e-5) | (np.abs(rv).sum(1) > 1e-4), 1.0, 0.0))
                 stat['wrist_move_max'] = max(stat['wrist_move_max'], float(r['disp'].max()))
+                far = on & (r['gap'] > 0.02)                     # the arm is already straight: the body has to come down / closer
+                stat['out_of_reach_frames'] += int(far.sum())
+                for i in np.where(far)[0]:
+                    self.rep.setdefault('reach', []).append([round(i / self.fps, 3), pid, s, self.state[i], round(float(r['gap'][i]), 3)])
                 wc = gsm(on.astype(float)[:, None], 1.5)[:, 0]
                 curl_fingers(A, pid, s, X, np.where(wc > 0.02, wc, 0))
                 contact_all[s] |= on

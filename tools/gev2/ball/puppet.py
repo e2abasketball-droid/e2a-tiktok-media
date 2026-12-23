@@ -223,7 +223,7 @@ def sc_crossover():
 
 
 def sc_between():
-    return dribble_in_place('low', [(2, 'between')], crouch=0.28)
+    return dribble_in_place('low', [(2, 'between')], crouch=0.34)
 
 
 def sc_behind():
@@ -277,6 +277,15 @@ def sc_miss():
     return sc_shot(False)
 
 
+def sc_rebound():
+    """a miss that comes off the iron into the hands of the player who boxed out"""
+    ev, b, T = sc_shot(False)
+    t1 = ev[-1]['t1']
+    n = _n(T)
+    b['X5'] = body(n, (1.1, 3.1), np.pi / 2, 'X')
+    return [*ev, {'type': 'reb', 'player': 'X5', 't0': t1, 't1': t1 + 0.95}, {'type': 'hold', 'player': 'X5', 'from': t1 + 0.95, 'to': T}], b, T
+
+
 def sc_glass():
     T = 3.0
     n = _n(T)
@@ -292,7 +301,7 @@ def sc_skip():
 
 
 SCENES = {'standing': sc_standing, 'low': sc_low, 'run': sc_run, 'crossover': sc_crossover, 'between': sc_between, 'behind': sc_behind, 'hesitation': sc_hesitation, 'jump_stop': sc_jump_stop, 'pivot': sc_pivot,
-          'handoff': sc_handoff, 'shot': sc_shot, 'miss': sc_miss, 'glass': sc_glass, 'skip': sc_skip}
+          'handoff': sc_handoff, 'shot': sc_shot, 'miss': sc_miss, 'rebound': sc_rebound, 'glass': sc_glass, 'skip': sc_skip}
 
 
 def build(name, *a):

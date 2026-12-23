@@ -182,6 +182,28 @@ class Judge:
         self.m['penetration'] = tot
 
     # ------------------------------------------------------------------ hands
+    def arc_gap(self, k, a, b, end):
+        """palm to ball surface where the flight [a, b) meets the hand of k: the free arc is extended (at most one frame) to the
+        hand, so a ball that jumps from the palm to another line is caught even when the held frames are perfect"""
+        X = self.X
+        idx = np.arange(a, min(b, a + 5)) if end == 'rel' else np.arange(max(a, b - 5), b)
+        if len(idx) < 4 or self.floor[idx].any():
+            idx = idx[:2] if end == 'rel' else idx[-2:]
+        t0 = idx[0] if end == 'rel' else idx[-1]
+        t = (idx - t0) / self.fps
+        g = 0.5 * np.array([0, 0, -G]) * (t ** 2)[:, None]
+        M = np.stack([np.ones(len(t)), t], 1)
+        c, *_ = np.linalg.lstsq(M, X[idx] - g, rcond=None)
+        u = np.linspace(-1, 0, 9) if end == 'rel' else np.linspace(0, 1, 9)
+        f = t0 + u
+        if f[0] < 0 or f[-1] > self.n - 1:
+            return None
+        tt = u / self.fps
+        arc = c[0] + c[1] * tt[:, None] + 0.5 * np.array([0, 0, -G]) * (tt ** 2)[:, None]
+        i = np.floor(f).astype(int).clip(0, self.n - 2)
+        w = (f - i)[:, None]
+        return min(float((np.linalg.norm(self.H(k)[s].palm[i] * (1 - w) + self.H(k)[s].palm[i + 1] * w - arc, axis=1) - R).min()) for s in 'LR')
+
     def hand_contact(self):
         ow, st = self.owners, self.states
         ctl = np.isin(st, ('controlled', 'reception'))
@@ -217,7 +239,7 @@ class Judge:
         for a, b in runs(fl):
             if a > 0 and ow[a - 1]:
                 k = ow[a - 1]
-                g = self.gap[k][max(0, a - 1):a + 1].min()
+                g = max(self.gap[k][max(0, a - 1):a + 1].min(), self.arc_gap(k, a, b, 'rel') or 0)
                 rel.append(g)
                 if g > TOL['rel']:
                     self.add('RELEASE', 'ERROR' if g > TOL['rel_err'] else 'WARN', a, f'{st[a]} leaves {g * 100:.0f} cm away from the palm', who=k, value=g)
@@ -228,7 +250,7 @@ class Judge:
                         self.add('SNAP', 'ERROR' if s > TOL['snap_err'] else 'WARN', a, f'{st[a]}: speed jumps by {s:.1f} m/s in one frame as it leaves the hand', who=k, value=s)
             if b < self.n and ow[b] and st[a] == 'pass':
                 k = ow[b]
-                g = self.gap[k][max(0, b - 1):b + 1].min()
+                g = max(self.gap[k][max(0, b - 1):b + 1].min(), self.arc_gap(k, a, b, 'catch') or 0)
                 cat.append(g)
                 if g > TOL['rel']:
                     self.add('CATCH', 'ERROR' if g > TOL['rel_err'] else 'WARN', b, f'pass ends {g * 100:.0f} cm away from the palm', who=k, value=g)
@@ -321,7 +343,16 @@ class Judge:
         for k in ids:
             feet = A.players[k].feet
             use = feet is not None and np.abs(feet).sum() > 0
-            fi = [(f / fps, [[*feet[f, i, :2].tolist(), int(feet[f, i, 3] >= 0.5), float(feet[f, i, 3])] for i in (0, 1)]) for f in range(self.n)] if use else None
+            fi = None
+            if use:
+                # the anchor of an airborne foot is not defined by every engine: far from the solved toe, the toe counts
+                J = A.joints(k)
+                xy = feet[:, :, :2].astype(float).copy()
+                for i, s in enumerate('LR'):
+                    toe = J['toe' + s][:, :2]
+                    off = np.linalg.norm(xy[:, i] - toe, axis=1) > 0.35
+                    xy[off, i] = toe[off]
+                fi = [(f / fps, [[*xy[f, i].tolist(), int(feet[f, i, 3] >= 0.5), float(feet[f, i, 3])] for i in (0, 1)]) for f in range(self.n)]
             for a, b in runs(held & (ow == k)):
                 if b - a < 4:
                     continue
