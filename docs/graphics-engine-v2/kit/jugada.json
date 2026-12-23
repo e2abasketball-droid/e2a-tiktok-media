@@ -40,6 +40,7 @@
     {"id": "back", "do": "pass", "from": "O1", "to": "O5", "style": "overhead", "speed": 10.5},
     {"id": "shot", "who": "O5", "do": "shoot"}
    ],
+   "seconds": 7.0,
    "timing": {"start": {"pnr": 0.0, "use": "pnr.set+0.22", "pop": "use.shoulder+0.35", "back": "max(use.end-0.1, pop.end-0.2)", "shot": "back.catch+0.6"}},
    "moments": {"SCREEN": "pnr.set", "POP": "back.release", "SHOT": "shot.release"},
    "checks": [
@@ -47,10 +48,10 @@
     {"open": "O5", "at": "shot.release", "min": 1.8, "says": "el pívot que se abre está solo: su defensor se quedó atrás"}
    ],
    "texts": {"kicker": "Ball screen", "hook": ["He chases", "you?"],
-    "lines": [{"at": "use.start", "text": "He chases you over the screen."}, {"at": "back.release-0.4", "text": "Two on the ball. Your big pops."}], "closing": "Read him first. Then decide."}}
+    "lines": [{"at": "use.start", "text": "He chases you over the screen."}, {"at": "back.release-0.4", "text": "Two on the ball. Your big pops."}], "closing": "Read him. Then decide."}}
  ],
- "look": {"style": "signatureV2", "light": "signatureV2", "kits": "e2a-blanco", "court": {"wood": "clearMaple"}},
- "camera": {"profile": "social", "seconds": 11},
+ "look": {"style": "socialV21", "kits": "e2a-blanco", "court": {"wood": "clearMaple"}},
+ "camera": {"profile": "social", "seconds": 10, "replay": "READ"},
  "effects": "auto",
  "texts": {
   "kicker": "Ball screen",
@@ -59,6 +60,6 @@
    {"at": "use.start", "text": "He goes under the screen."},
    {"at": "use.end-0.2", "text": "Stop behind it and shoot."}
   ],
-  "closing": "Read him first. Then decide."
+  "closing": "Read him. Then decide."
  }
 }

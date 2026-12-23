@@ -6,6 +6,7 @@
 //     check <spec.json | edit.json> [--json report.json]    camera validator, exit code 1 when something FAILs (a PASS is not an approval)
 //     continuity <edit.json> [--json out.json] [--blur]     V2.1: what the cuts and the pictures can lie about (time back, side of the court, stacked bodies, hidden basket, flat distance, free man too late, whip); exit code 1 on a FAIL
 //     fill <plan.json> <edit.json>                  an edit whose shots name a preset and effects of events instead of camera keys: solves all of them (docs CAMERA.md "Fill")
+//                                                   V2.1: "preset": "best" = the tactical view in which this play is read best; "cameras": [{"preset": .., "params": ..}, ..] instead of "preset" = the first one without a fault, else the one with the fewest
 //     balance [play ids] [--style signature,tactical]   where the action sits in the frame (automatic direction and one long tactical shot per play)
 //     sample <spec.json> <out.json> [frames=12]     the same frames as ONE quick spec: scripts/gev2-clip.mjs out.json folder/ renders the contact sheet of an edit
 //     geo <spec.json | edit.json> <out.json>        per frame: ball, bodies, floor words on the screen, movement; when overlays are on (for tools/gev2/qc)
@@ -70,18 +71,33 @@ if (cmd === 'presets') {
   // plan = edit JSON; a shot may say {"preset": "elevated", "params": {"goal": 0.2}, "vfx": [{"effect": "screenImpact", "event": "screen_impact-1", "clip": [0.9, 2]}]}. Everything else is passed on.
   const V = await import('../src/gev2/vfx/catalogue.ts'), E = read(a[0]), fps = E.fps ?? 30;
   let after: any;
+  const before: any[] = [], cues = (E.layers ?? []).filter((q: any) => q.type === 'subtitles').flatMap((q: any) => q.args?.cues ?? []);
   E.shots = E.shots.map((q: any, i: number) => {
-    const {preset, params = {}, vfx = [], ...s} = q;
-    if (s.still) { after = undefined; return s; }
+    const {preset, params = {}, vfx = [], cameras, ...s} = q;
+    if (s.still) { after = undefined; before.push(null); return s; }
     const st = stageOfSpec(s), time = s.time ?? [[0, 0], [s.duration, s.duration]], out = {...s, play: st.play, intel: st.intel, time, fps};
-    if (preset) {
-      const {after: back, allow, ...P} = params, m = cam.make(preset as cam.PresetName, st, {seconds: s.duration, time, fps, ...(back === false || !after ? {} : {after: {...after, ...(back ?? {})}}), ...P}), f = m.framing;
-      out.camera = m.keys;
-      out.cam = {role: cam.PRESETS[preset as cam.PresetName].role, preset, essential: cam.essentialOf(f, (c) => cam.timeAt(time, c)), ...(s.cam ?? {}), ...(allow ? {allow} : {})};
-      const last = cam.fromCam(cam.camOf({spec: out, stage: st} as any, s.duration - 1 / fps));
-      after = {yaw: last.yaw, pitch: last.pitch, size: f.ends[1]};
-      console.log(`${String(i).padEnd(2)} ${(s.cam?.beat ?? '').padEnd(8)} ${preset.padEnd(15)} ${s.duration.toFixed(2)} s  play ${time[0][1].toFixed(2)}-${time[time.length - 1][1].toFixed(2)}  yaw ${f.yaw.map((x) => x.toFixed(0)).join('..')} pitch ${f.pitch.map((x) => x.toFixed(0)).join('..')} fov ${f.fov}  players ${(100 * f.mean).toFixed(0)} % (smallest ${(100 * f.smallest).toFixed(0)}), hidden ${(100 * f.hidden).toFixed(0)} %`);
-    }
+    const solve = (preset: string, params: any) => {
+      const {after: back, allow, ...P} = params, p = {seconds: s.duration, time, fps, ...(back === false || !after ? {} : {after: {...after, ...(back ?? {})}}), ...P};
+      const best = preset === 'best' ? cam.bestTactical(st, p) : null, name = best?.name ?? preset, m = best ?? cam.make(name as cam.PresetName, st, p), f = m.framing, o = {...out};
+      o.camera = m.keys;
+      o.cam = {role: cam.PRESETS[name as cam.PresetName].role, preset: name, essential: cam.essentialOf(f, (c) => cam.timeAt(time, c)), ...(s.cam ?? {}), ...(allow ? {allow} : {})};
+      const last = cam.fromCam(cam.camOf({spec: o, stage: st} as any, s.duration - 1 / fps));
+      return {o, mean: f.mean, after: {yaw: last.yaw, pitch: last.pitch, size: f.ends[1]}, log: `${String(i).padEnd(2)} ${(s.cam?.beat ?? '').padEnd(8)} ${name.padEnd(15)} ${s.duration.toFixed(2)} s  play ${time[0][1].toFixed(2)}-${time[time.length - 1][1].toFixed(2)}  yaw ${f.yaw.map((x) => x.toFixed(0)).join('..')} pitch ${f.pitch.map((x) => x.toFixed(0)).join('..')} fov ${f.fov}  players ${(100 * f.mean).toFixed(0)} % (smallest ${(100 * f.smallest).toFixed(0)}), hidden ${(100 * f.hidden).toFixed(0)} %`};
+    };
+    if (cameras) {
+      // every camera is judged on the piece as it is so far (validator and continuity judge); the order of the list decides between equals
+      const tried = [];
+      for (const c of cameras) {
+        const r = solve(c.preset, c.params ?? {}), L = [...before, {spec: r.o, stage: st}];
+        const bad = [...cam.checkShots(L, {fps, cuts: E.cuts, cues}).findings, ...cam.checkContinuity(L, {fps, cuts: E.cuts, words: cam.wordsOf(E)})].filter((f) => f.shot === i + 1), fails = bad.filter((f) => f.level === 'FAIL');
+        tried.push({...r, n: 100 * fails.length + bad.length - fails.length + 25 * Math.max(0, 0.2 - r.mean)});       // four percent of the height are worth a warning
+        console.log(`   ${c.preset}: ${fails.length} FAIL, ${bad.length - fails.length} WARN${bad.length ? ` (${[...new Set(bad.map((f) => f.code))].join(', ')})` : ''}`);
+        if (!bad.length) break;
+      }
+      const r = tried.reduce((a, b) => (b.n < a.n ? b : a));
+      Object.assign(out, r.o); after = r.after; console.log(`${r.log}, ${Math.floor(r.n / 100)} FAIL`);
+    } else if (preset) { const r = solve(preset, params); Object.assign(out, r.o); after = r.after; console.log(r.log); }
+    before.push({spec: out, stage: st});
     // effects by the id of their event (or by hand with players and play seconds): words, dimming and geometry come from the catalogue
     const items = V.join(...vfx.map((v: any) => {
       const e0 = v.event ? st.intel!.events.find((x) => x.id === v.event) : undefined, e = v.event ? e0 && {...e0, geometry: {...e0.geometry, ...(v.geometry ?? {})}} : V.own(v.players ?? [], v.t?.[0] ?? 0, v.t?.[1] ?? 99, v.geometry ?? {});
