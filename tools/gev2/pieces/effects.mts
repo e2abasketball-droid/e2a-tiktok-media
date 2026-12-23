@@ -1,0 +1,17 @@
+// E2A Graphics Engine V2 · pieces: tactical effects of the catalogue for the shots of a film (called by beatfilm.py, JSON in, JSON out).
+//   {plays: {id: {play, intel}}, ask: [{play, effect, event?, clip: [a, b], frozen, words, args?, calm?}]} -> [{floor, fx, labels, calm}, ...]
+// event = id of an event of the intelligence file, or {players, t0, t1, geometry} for effects that are set by hand (rings, routes).
+import fs from 'node:fs';
+import {calmFor, effect, own} from '../../../template/src/gev2/vfx/catalogue.ts';
+
+const J = JSON.parse(fs.readFileSync(0, 'utf8'));
+const out = J.ask.map((q: any) => {
+  const P = J.plays[q.play], E = effect(q.effect);
+  const e = typeof q.event === 'string' ? P.intel.events.find((v: any) => v.id === q.event) : own(q.event?.players ?? [], q.event?.t0 ?? 0, q.event?.t1 ?? 9, q.event?.geometry ?? {});
+  if (!e) throw new Error(`${q.play}: no event ${q.event}`);
+  const o = {clip: q.clip, play: P.play, intel: P.intel, words: q.words !== false, frozen: q.frozen || E.frozen}, I = E.build(e, o as any);
+  for (const f of I.floor ?? []) Object.assign(f.args ??= {}, q.args ?? {});
+  if (typeof q.words === 'string') for (const l of I.labels ?? []) l.text = q.words;
+  return {floor: I.floor ?? [], fx: I.fx ?? [], labels: I.labels ?? [], calm: [...(I.calm ?? []), ...(q.calm === 0 ? [] : calmFor(E, e, o as any, q.calm))]};
+});
+console.log(JSON.stringify(out));
