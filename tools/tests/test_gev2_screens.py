@@ -141,7 +141,7 @@ def test_a_jump_to_the_ball_is_a_free_fall():
     assert 0.25 < z.max() < 0.45 and abs(int(z.argmax()) - (70 - 13)) <= 1                      # about 23 cm of flight on top of the push
     assert np.abs(acc[48:66] + 9.81).max() < 0.3                                              # nothing but gravity in the air
     assert not c[46:69].any() and c[70:].all() and c[:43].all()
-    assert np.abs(z[:34]).max() < 1e-3 and np.abs(z[84:]).max() < 1e-3
+    assert np.abs(z[:22]).max() < 1e-3 and np.abs(z[84:]).max() < 1e-3 and -0.055 < z[:44].min() < -0.03      # he loads the jump: 12 frames down, 9 frames of push
 
 
 @pytest.mark.parametrize('p', ['gev2-spain', 'gev2-spain-dunk'])
