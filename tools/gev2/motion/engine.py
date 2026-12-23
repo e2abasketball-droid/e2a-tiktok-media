@@ -1,0 +1,393 @@
+"""Pose synthesis from a matched database path: playback with time-warp, inertialised blends at jumps, tactical root correction,
+then foot locking (stance anchors, heel / toe roll, pelvis adjustment, two-bone leg IK)."""
+import numpy as np
+
+from anim import BONES, Rig
+from library import close_runs
+from match import STEP
+from mx import align, axang, between, expmap, gauss, qconj, qmul, qnorm, qrot, qz, rotvec, slerp, smooth01, unit, wrap, yaw_of
+
+IX = {b: i for i, b in enumerate(BONES)}
+PAR = {}
+
+
+def fk(rig, qc, hips, sc):
+    """bone heads from rotation CHANGES (rest offsets are world offsets of the rest pose)"""
+    n = len(qc)
+    P = np.zeros((n, len(rig.names), 3))
+    for i in rig.order:
+        p = rig.parent[i]
+        P[:, i] = hips if p < 0 else P[:, p] + qrot(qc[:, p], np.broadcast_to((rig.head[i] - rig.head[p]) * sc, (n, 3)))
+    return P
+
+
+def nlerp(q0, q1, w):
+    s = np.sign((q0 * q1).sum(-1, keepdims=True))
+    s = np.where(s == 0, 1, s)
+    return qnorm(q0 * (1 - w) + q1 * s * w)
+
+
+def rot2(a, v):
+    c, s = np.cos(a), np.sin(a)
+    return np.stack([c * v[..., 0] - s * v[..., 1], s * v[..., 0] + c * v[..., 1]], -1)
+
+
+def playback(L, S, path, jumps, n):
+    """per frame: segment number, fractional database index"""
+    idx = np.zeros(n)
+    seg = np.zeros(n, int)
+    starts = [0] + list(np.where(jumps)[0]) + [len(S)]
+    for k in range(len(starts) - 1):
+        a, b = starts[k], starts[k + 1]            # steps a .. b-1 belong to the segment
+        f0 = S[a]
+        f1 = S[b] if b < len(S) else n
+        steps = np.arange(a, b)
+        x, y = S[steps].astype(float), path[steps].astype(float)
+        t = np.arange(f0, f1)
+        rate = (y[-1] - y[-2]) / max(1.0, x[-1] - x[-2]) if len(steps) > 1 and x[-1] > x[-2] else 1.0
+        x, y = np.append(x, x[-1] + STEP), np.append(y, y[-1] + rate * STEP)
+        v = np.interp(t, x, y)
+        if len(v) > 12:
+            sl = np.abs(np.gradient(v)) < 0.62          # slow holds: soft turnarounds
+            v4 = gauss(v[:, None], 4)[:, 0]
+            if sl.any() and len(v) > 40:
+                w = gauss(sl.astype(float)[:, None], 6)[:, 0]
+                v = v4 * (1 - w) + gauss(v[:, None], 11)[:, 0] * w
+            else:
+                v = v4
+        lo, hi = L.first[path[a]], L.last[path[a]]
+        idx[f0:f1] = np.clip(v, lo, hi)
+        seg[f0:f1] = k
+    return idx, seg
+
+
+def sample(L, idx):
+    i0 = np.floor(idx).astype(int)
+    i1 = np.minimum(i0 + 1, L.last[i0])
+    w = (idx - i0)
+    q = nlerp(L.q[i0], L.q[i1], w[:, None, None])
+    lerp = lambda a: a[i0] * (1 - w.reshape((-1,) + (1,) * (a.ndim - 1))) + a[i1] * w.reshape((-1,) + (1,) * (a.ndim - 1))
+    con = L.contact[np.where(w < .5, i0, i1)]
+    return q, lerp(L.hips), lerp(L.root), lerp(L.yaw), con
+
+
+def decay(o0, v0, t, half):
+    lam = 2 * np.log(2) / half * 1.35
+    t = t.reshape((-1,) + (1,) * o0.ndim)
+    return (o0 + (v0 + lam * o0) * t) * np.exp(-lam * t)
+
+
+def synth(L, q, S, path, jumps, n, fps=60, half=0.10, syaw=12, sroot=16):
+    """returns qc (n,27,4) world changes, hips (n,3) metres, contact flags"""
+    sc = q.sc
+    idx, seg = playback(L, S, path, jumps, n)
+    Q, H, R, Y, con = sample(L, idx)
+    # heading-free pose, root increments
+    Ql = qmul(np.broadcast_to(qz(-Y)[:, None], Q.shape), Q)
+    off = np.concatenate([rot2(-Y, H[:, :2] - R), H[:, 2:3]], 1)
+    dy = np.zeros(n); dr = np.zeros((n, 2))
+    dy[1:] = Y[1:] - Y[:-1]
+    dr[1:] = rot2(-Y[:-1], R[1:] - R[:-1])
+    j = np.where(seg[1:] != seg[:-1])[0] + 1
+    for t in j:      # across a jump use the increment of the incoming segment
+        t2 = min(t + 1, n - 1)
+        dy[t] = Y[t2] - Y[t] if t2 > t and seg[t2] == seg[t] else 0
+        dr[t] = rot2(-Y[t], R[t2] - R[t]) if t2 > t and seg[t2] == seg[t] else 0
+    # inertialised blends, sequentially (offsets of earlier jumps are part of the outgoing pose)
+    dtm = 1 / fps
+    out, offo = Ql.copy(), off.copy()
+    for t in j:
+        if t < 2:
+            continue
+        q1, q2 = out[t - 1], out[t - 2]
+        w_out = rotvec(qmul(q1, qconj(q2)))
+        pred = qmul(expmap(w_out), q1)
+        tn = min(t + 1, n - 1)
+        w_in = rotvec(qmul(Ql[tn], qconj(Ql[t])))
+        o0 = rotvec(qmul(pred, qconj(Ql[t])))
+        v0 = (w_out - w_in) / dtm
+        v0 = np.clip(v0, -8, 8)
+        m = np.arange(t, n)
+        tt = (m - t) * dtm
+        keep = tt < 0.8
+        m, tt = m[keep], tt[keep]
+        out[m] = qmul(expmap(decay(o0, v0, tt, half)), out[m])
+        p1, p2 = offo[t - 1], offo[t - 2]
+        o0 = p1 + (p1 - p2) - off[t]
+        v0 = ((p1 - p2) - (off[tn] - off[t])) / dtm
+        offo[m] = offo[m] + decay(o0, np.clip(v0, -2, 2), tt, half)
+    # heading and root with low-frequency tactical correction
+    ym = np.cumsum(dy)
+    yaw = ym + gauss((q.yaw - ym)[:, None], syaw)[:, 0]
+    rm = np.cumsum(rot2(yaw, dr) * sc, 0)
+    e = q.root - rm
+    slow = gauss((1 - smooth01((q.speed - 0.15) / 0.5))[:, None], 20)
+    root = rm + gauss(e, sroot) * (1 - slow) + gauss(e, 34) * slow      # a standing body may sway more than a running one
+    qc = qmul(np.broadcast_to(qz(yaw)[:, None], out.shape), out)
+    hips = np.concatenate([root + rot2(yaw, offo[:, :2]) * sc, offo[:, 2:3] * sc], 1)
+    return qc, hips, con, dict(yaw=yaw, root=root, idx=idx, seg=seg)
+
+
+# ------------------------------------------------------------------------------------------------ feet
+
+class Foot:
+    def __init__(self, rig, s, sc):
+        J = rig.restJoints
+        self.s = s
+        self.ank0 = rig.head[rig.index[f'foot.{s}']]
+        self.ball = (J[f'ball{s}'] - self.ank0) * sc
+        self.heel = (J[f'heel{s}'] - self.ank0) * sc
+        self.dir = unit((J[f'ball{s}'] - J[f'heel{s}']) * [1, 1, 0])
+        self.lat = unit(np.cross(self.dir, [0, 0, 1.0]))   # points to the right of the foot
+        self.L = np.linalg.norm(self.ball - self.heel)
+
+
+def foot_angles(F, q):
+    """yaw (world), pitch (+ = heel up), roll of a foot rotation change"""
+    n = len(q)
+    d = qrot(q, np.broadcast_to(F.dir, (n, 3)))
+    u = qrot(q, np.broadcast_to([0, 0, 1.0], (n, 3)))
+    yaw = np.arctan2(d[:, 1], d[:, 0])
+    pitch = -np.arcsin(np.clip(d[:, 2], -1, 1))
+    lat = np.stack([np.sin(yaw), -np.cos(yaw), np.zeros(n)], -1)
+    roll = np.arcsin(np.clip((u * lat).sum(-1), -1, 1))
+    return yaw, pitch, roll
+
+
+def foot_quat(F, yaw, pitch, roll):
+    """inverse of foot_angles"""
+    y0 = np.arctan2(F.dir[1], F.dir[0])
+    q = qz(yaw - y0)
+    d = np.stack([np.cos(yaw), np.sin(yaw), np.zeros_like(yaw)], -1)
+    lat = np.stack([np.sin(yaw), -np.cos(yaw), np.zeros_like(yaw)], -1)
+    # heel up = toes down: rotate d towards -z about the axis d x (-z) = ... (right-hand)
+    ax = np.cross(d, [0, 0, -1.0])
+    qp = axang(ax, pitch)
+    dr = qrot(qp, d)
+    qr = axang(dr, -roll)
+    return qmul(qr, qmul(qp, q)), lat
+
+
+def runs(c):
+    out, j, n = [], 0, len(c)
+    while j < n:
+        e = j
+        while e < n and c[e] == c[j]:
+            e += 1
+        if c[j]:
+            out.append((j, e))
+        j = e
+    return out
+
+
+def shrink(x, a):
+    return np.sign(x) * np.maximum(np.abs(x) - a, 0)
+
+
+def stance_plan(con, balls, lows, n, fps=60, split=0.13):
+    """stance runs per foot (list of [from, to)): tiny low hops are merged, long stances in which the body carried the raw foot
+    away are split by a real step (never both feet at the same time)"""
+    C = []
+    for i in range(2):
+        c = close_runs(con[:, i].any(1), 3, 4)
+        b, low = balls[i], lows[i]
+        rs = runs(c)
+        for (a0, a1), (b0, b1) in zip(rs[:-1], rs[1:]):
+            g = b0 - a1
+            d = np.linalg.norm(b[b0 + min(2, b1 - b0 - 1), :2] - b[max(a1 - 3, a0), :2])
+            if (d < 0.035 and low[a1:b0].max() < 0.07) or (g < 5 and d < 0.06):
+                c[a1:b0] = True
+        C.append(c)
+    # split
+    for it in range(4):
+        done = True
+        for i in range(2):
+            b = balls[i]
+            for a0, a1 in runs(C[i]):
+                L = a1 - a0
+                if L < 30:
+                    continue
+                e = min(6, L // 4)
+                p0, p1 = b[a0:a0 + e, :2].mean(0), b[a1 - e:a1, :2].mean(0)
+                k = np.arange(a0 + 6, a1 - 18)
+                if not len(k):
+                    continue
+                # largest travel inside a window of 0.35 s, and the overall travel
+                w = 21
+                q = np.minimum(k + w, n - 1)
+                trav = np.linalg.norm(b[q, :2] - b[k, :2], axis=1)
+                tot = max(np.linalg.norm(p1 - p0), np.linalg.norm(b[a0:a1, :2] - b[a0:a1, :2].mean(0), axis=1).max())
+                if tot < split:
+                    continue
+                other = C[1 - i]
+                # the other foot must stand through the whole step
+                ok = np.array([other[max(0, x - 2):x + 14].all() for x in k])
+                if not ok.any():
+                    continue
+                score = trav - 0.04 * np.abs(k - 0.5 * (a0 + a1)) / max(L, 1)
+                score = np.where(ok, score, -1)
+                x = int(k[np.argmax(score)])
+                C[i][x:x + 12] = False
+                done = False
+        if done:
+            break
+    return [runs(close_runs(c, 1, 2)) for c in C]
+
+
+def footlock(rig, qc, hips, con, sc, pin=None, fps=60, reach=0.996, iters=2, return_dbg=False):
+    """returns corrected qc, hips and the feet track (n, 2, 4)"""
+    n = len(qc)
+    qc, hips = qc.copy(), hips.copy()
+    P = fk(rig, qc, hips, sc)
+    feet = np.zeros((n, 2, 4))
+    TA, TQ, TT, sup = [], [], [], []
+    FS = [Foot(rig, s, sc) for s in 'LR']
+    balls = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.ball, (n, 3))) for F in FS]
+    heels = [P[:, IX[f'foot.{F.s}']] + qrot(qc[:, IX[f'foot.{F.s}']], np.broadcast_to(F.heel, (n, 3))) for F in FS]
+    plan = stance_plan(con, balls, [np.minimum(b[:, 2], h[:, 2]) for b, h in zip(balls, heels)], n)
+    for i, s in enumerate('LR'):
+        F = FS[i]
+        fi, ti = IX[f'foot.{s}'], IX[f'toe.{s}']
+        a = P[:, fi]
+        qf = qc[:, fi]
+        yaw, pit, rol = foot_angles(F, qf)
+        yaw = np.unwrap(yaw)
+        ball = balls[i]
+        rs = plan[i]
+        # long stances in which the raw foot travels: split at the fastest moment (a small step will appear)
+        Bq = qf.copy(); Bp = ball.copy()
+        lockP = np.full((n, 3), np.nan); lockQ = np.zeros((n, 4)); S_ = np.zeros(n)
+        pitL = np.zeros(n)
+        for (b, e) in rs:
+            k = np.arange(b, e)
+            tc = con[b:e, i, 1]
+            w = np.hanning(len(k) + 2)[1:-1] + 0.05
+            w = w * np.where(tc, 1.0, 0.25)
+            A = (ball[k, :2] * w[:, None]).sum(0) / w.sum()
+            y0 = (yaw[k] * w).sum() / w.sum()
+            yy = y0 + shrink(yaw[k] - y0, np.radians(14))
+            pp = shrink(pit[k], np.radians(4))
+            both = con[b:e, i].all(1).astype(float)
+            both = gauss(both[:, None], 1.2)[:, 0] if len(k) > 3 else both
+            pp = pp * (1 - np.clip(both, 0, 1))
+            pp = np.where(pp < 0, np.maximum(pp, np.radians(-28)), np.minimum(pp, np.radians(62)))
+            rr = np.clip(0.35 * rol[k], np.radians(-7), np.radians(7))
+            Q, _ = foot_quat(F, yy, pp, rr)
+            d = np.stack([np.cos(yy), np.sin(yy), np.zeros_like(yy)], -1)
+            # flat foot: heel = anchor - L d. toe-up: the heel stays, the ball rises; heel-up: the ball stays
+            heel = np.array([A[0], A[1], 0.0]) - F.L * np.stack([np.cos(np.full(len(k), y0)), np.sin(np.full(len(k), y0)), np.zeros(len(k))], -1)
+            bpt = np.where((pp >= 0)[:, None], np.array([A[0], A[1], 0.0]), heel + qrot(Q, np.broadcast_to(F.ball - F.heel, (len(k), 3))))
+            lockP[k], lockQ[k], S_[k], pitL[k] = bpt, Q, 1.0, pp
+            feet[k, i, :2] = A; feet[k, i, 3] = 1.0
+        # offsets: exact in stance, interpolated in swing
+        oP = np.zeros((n, 3)); oR = np.zeros((n, 3))
+        on = S_ > 0
+        if on.any():
+            oP[on] = lockP[on] - ball[on]
+            oR[on] = rotvec(qmul(lockQ[on], qconj(qf[on])))
+            ks = np.where(on)[0]
+            oP[:ks[0]], oR[:ks[0]] = oP[ks[0]], oR[ks[0]]
+            oP[ks[-1] + 1:], oR[ks[-1] + 1:] = oP[ks[-1]], oR[ks[-1]]
+            gaps = np.where(np.diff(ks) > 1)[0]
+            for g in gaps:
+                a0, a1 = ks[g], ks[g + 1]
+                m = np.arange(a0 + 1, a1)
+                w = smooth01((m - a0) / (a1 - a0))[:, None]
+                oP[m] = oP[a0] * (1 - w) + oP[a1] * w
+                oR[m] = oR[a0] * (1 - w) + oR[a1] * w
+        nb = ball + oP
+        nq = qmul(expmap(oR), qf)
+        # swing clearance (a foot that travels is lifted, it never skims the floor) / no penetration
+        heelp = nb + qrot(nq, np.broadcast_to(F.heel - F.ball, (n, 3)))
+        low = np.minimum(nb[:, 2], heelp[:, 2])
+        want = np.full(n, 0.004)
+        for a0, a1 in runs(~on):
+            if a0 == 0 or a1 == n:
+                continue
+            d = np.linalg.norm(nb[a1, :2] - nb[a0 - 1, :2])
+            hmin = np.clip(0.045 + 0.09 * d, 0.05, 0.10)
+            u = (np.arange(a0, a1) - a0 + 1) / (a1 - a0 + 1)
+            want[a0:a1] = hmin * np.sin(np.pi * u) ** 0.6
+        lift = np.maximum(0, want - low) * (~on)
+        nb[:, 2] += lift
+        ank = nb - qrot(nq, np.broadcast_to(F.ball, (n, 3)))
+        # toes: flat on the floor in toe-off, raw relation otherwise
+        rel = qmul(qconj(qf), qc[:, ti])
+        nt = qmul(nq, rel)
+        yl, pl, rl = foot_angles(F, nq)
+        flat, _ = foot_quat(F, yl, np.zeros(n), 0 * rl)
+        wt = gauss((on * smooth01((pl - np.radians(4)) / np.radians(14)))[:, None], 2.0)[:, 0]
+        nt = _mix(nt, flat, wt)
+        TA.append(ank); TQ.append(nq); TT.append(nt); sup.append(on)
+    # pelvis: every stance ankle must be reachable
+    L1 = [np.linalg.norm(rig.head[rig.index[f'shin.{s}']] - rig.head[rig.index[f'thigh.{s}']]) * sc for s in 'LR']
+    L2 = [np.linalg.norm(rig.head[rig.index[f'foot.{s}']] - rig.head[rig.index[f'shin.{s}']]) * sc for s in 'LR']
+    for it in range(iters):
+        P = fk(rig, qc, hips, sc)
+        need = np.zeros(n)
+        push = np.zeros((n, 2))
+        for i, s in enumerate('LR'):
+            hp = P[:, IX[f'thigh.{s}']]
+            d = hp - TA[i]
+            r = (L1[i] + L2[i]) * reach
+            dxy = np.linalg.norm(d[:, :2], axis=1)
+            maxz = np.sqrt(np.maximum(r * r - np.minimum(dxy, r * 0.93) ** 2, 1e-6))
+            nd = np.maximum(0, d[:, 2] - maxz)
+            need = np.maximum(need, nd * np.where(sup[i], 1.0, 0.35))
+            ov = np.maximum(0, dxy - r * 0.93) * sup[i]
+            push -= unit(d[:, :2]) * ov[:, None]
+        if need.max() > 1e-4:
+            k = 5
+            mx = np.max(np.stack([np.roll(np.pad(need, (k, k), 'edge'), j)[k:-k] for j in range(-k, k + 1)]), 0)
+            hips[:, 2] -= gauss(mx[:, None], 3.0)[:, 0]
+        if np.abs(push).max() > 1e-4:
+            hips[:, :2] += gauss(push, 4.0) * 0.8
+    P = fk(rig, qc, hips, sc)
+    over = np.zeros((n, 2))
+    for i, s in enumerate('LR'):
+        th, sh, ft, to = (IX[f'{b}.{s}'] for b in ('thigh', 'shin', 'foot', 'toe'))
+        hp = P[:, th]
+        # heel rises when the foot is still out of reach (late push-off), about the ball of the foot
+        q2, a2, ov = leg_ik(qc[:, th], qc[:, sh], hp, P[:, sh], P[:, ft], TA[i], L1[i], L2[i], reach)
+        qc[:, th], qc[:, sh] = q2
+        over[:, i] = ov
+        qc[:, ft] = TQ[i]
+        qc[:, to] = TT[i]
+    if return_dbg:
+        return qc, hips, feet, over
+    return qc, hips, feet
+
+
+def _mix(a, b, w):
+    s = np.sign((a * b).sum(-1, keepdims=True)); s = np.where(s == 0, 1, s)
+    return qnorm(a * (1 - w[:, None]) + b * s * w[:, None])
+
+
+def leg_ik(qt, qs, hip, knee, ankle, target, l1, l2, reach=0.998):
+    """rotate thigh and shin (world changes) so that the ankle reaches the target, keeping the knee plane"""
+    n = len(qt)
+    d0 = unit(ankle - hip)
+    x = qrot(qt, np.broadcast_to([1.0, 0, 0], (n, 3)))
+    hinge = unit(x - (x * d0).sum(-1, keepdims=True) * d0)
+    e_h = np.cross(d0, hinge)
+    kv = knee - hip
+    e_a = kv - (kv * d0).sum(-1, keepdims=True) * d0
+    ea = np.linalg.norm(e_a, axis=1)
+    w = smooth01((ea / l1 - 0.06) / 0.14)[:, None]
+    e0 = unit(w * unit(e_a) + (1 - w) * e_h)
+    # never let the knee point backwards
+    d1 = target - hip
+    D = np.linalg.norm(d1, axis=1)
+    over = np.maximum(0, D - (l1 + l2) * reach)
+    D = np.clip(D, abs(l1 - l2) + 0.02, (l1 + l2) * reach)
+    d1 = unit(d1)
+    e1 = qrot(between(d0, d1), e0)
+    e1 = unit(e1 - (e1 * d1).sum(-1, keepdims=True) * d1)
+    a = (l1 * l1 - l2 * l2 + D * D) / (2 * D)
+    h = np.sqrt(np.maximum(l1 * l1 - a * a, 0))
+    K = hip + d1 * a[:, None] + e1 * h[:, None]
+    A = hip + d1 * D[:, None]
+    h0, h1 = np.cross(e0, d0), np.cross(e1, d1)
+    R1 = align(knee - hip, h0, K - hip, h1)
+    R2 = align(ankle - knee, h0, A - K, h1)
+    return (qnorm(qmul(R1, qt)), qnorm(qmul(R2, qs))), A, over

@@ -1,0 +1,159 @@
+"""What every player has to do: root path, facing target, situation per frame. Built from the play file (tactics) and the V3.3 bake."""
+import numpy as np
+
+from anim import Rig
+from library import BALL, DEF, FREE, GAME, HANDL, HANDR, HOLD, IDLE, JUMP, LAYUP, SHOOT
+from mx import gauss, qconj, qmul, smooth01, wrap, yaw_of
+from track import sample_track
+
+RIM = np.array([0.0, 1.575])
+
+
+def changes(p):
+    r = Rig.get(p.rig)
+    return qmul(p.q, qconj(np.broadcast_to(r.R, p.q.shape)))
+
+
+def rle_expand(r, n):
+    out = [None] * n
+    for k, (i, v) in enumerate(r):
+        e = r[k + 1][0] if k + 1 < len(r) else n
+        for f in range(i, min(e, n)):
+            out[f] = v
+    return out
+
+
+class Query:
+    pass
+
+
+def build_queries(play, base):
+    """per player: root (n,2) tactical path, yaw target, speed, situation flags"""
+    n, fps = base.n, base.fps
+    T = np.minimum(np.arange(n) / fps, play['duration'])
+    tr = {p['id']: sample_track(play['tracks'][p['id']], T) for p in play['players']}
+    ball = base.ball.pos
+    holder = rle_expand(base.ball.holder_rle, n)
+    acts = play.get('actions') or {}
+    ev = play['ball']
+    end = max([e['t1'] for e in ev if e['type'] in ('shot', 'layup')] + [-1.0])
+    out = {}
+    for p in play['players']:
+        pid, team = p['id'], p['team']
+        q = Query()
+        q.id, q.team, q.sc = pid, team, base.players[pid].sc
+        q.root = tr[pid]
+        v = np.gradient(gauss(q.root, 4), axis=0) * fps
+        q.vel, q.speed = v, np.linalg.norm(v, axis=1)
+        qc = changes(base.players[pid])
+        q.v33 = qc
+        q.v33yaw = np.unwrap(yaw_of(qc[:, 0]))
+        q.v33chest = np.unwrap(yaw_of(qc[:, 2]))
+        # look direction of the tactics
+        look = np.zeros((n, 2))
+        face = [None] * n
+        for a in acts.get(pid, []):
+            if a.get('face') is not None:
+                for f in range(int(np.ceil(a['from'] * fps - 1e-6)), min(n, int(a['to'] * fps) + 1)):
+                    face[f] = a['face']
+        for f in range(n):
+            fc = face[f] if face[f] is not None else (p.get('guards') or 'ball' if team == 'X' else 'ball')
+            if isinstance(fc, (int, float)):
+                look[f] = q.root[f] + [np.cos(fc), np.sin(fc)]
+            elif fc in tr:
+                look[f] = tr[fc][f]
+            elif fc == 'rim':
+                look[f] = RIM
+            else:
+                look[f] = ball[f, :2]
+        q.act = lambda kind, t, acts=acts.get(pid, []): any(a['type'] == kind and a['from'] - 1e-6 <= t <= a['to'] + 1e-6 for a in acts)
+        d = look - q.root
+        far = np.linalg.norm(d, axis=1) > 0.5
+        ly = np.arctan2(d[:, 1], d[:, 0])
+        # hold the last good direction when the target is on top of the player
+        for f in range(1, n):
+            if not far[f]:
+                ly[f] = ly[f - 1]
+        q.look = np.unwrap(ly)
+        path = np.arctan2(v[:, 1], v[:, 0])
+        q.has_ball = np.array([h == pid for h in holder])
+        # ---- dribble / hold / pass / shot windows
+        F = lambda t: int(round(t * fps))
+        q.dribble = np.zeros(n, bool); q.holdb = np.zeros(n, bool)
+        q.events = []
+        for e in ev:
+            if e['type'] == 'hold' and e['player'] == pid:
+                (q.dribble if e.get('dribble') else q.holdb)[F(e['from']):F(e['to']) + 1] = True
+            elif e['type'] == 'pass' and e['from'] == pid:
+                q.events.append(('pass', e['t0'], e['t1'], e.get('style', 'chest')))
+            elif e['type'] == 'pass' and e['to'] == pid:
+                q.events.append(('catch', e['t1'], e['t0'], e.get('style', 'chest')))
+            elif e['type'] in ('shot', 'layup') and e['player'] == pid:
+                q.events.append((e['type'], e['t0'], e['t1'], ''))
+            elif e['type'] == 'reb' and e['player'] == pid:
+                q.events.append(('reb', e['t1'], e['t0'], ''))
+        q.screen = np.array([q.act('screen', t) for t in T])
+        q.stance = np.array([q.act('stance', t) for t in T])
+        q.contest = np.array([q.act('contest', t) for t in T])
+        q.over = T > end + 0.5 if end > 0 else np.zeros(n, bool)
+        # ---- facing target
+        if team == 'X':
+            sp = q.speed
+            lim = np.radians(np.interp(sp, [0, 1.2, 2.6, 3.6, 4.6], [180, 180, 100, 45, 18]))
+            y = np.zeros(n)
+            for f in range(n):
+                off = wrap(q.look[f] - path[f])
+                y[f] = path[f] + np.clip(off, -lim[f], lim[f]) if sp[f] > 0.35 else q.look[f]
+            y = np.unwrap(y)
+            y = gauss(y[:, None], 9)[:, 0]
+        else:
+            y = q.v33yaw.copy()
+            y = gauss(y[:, None], 6)[:, 0]
+        q.yaw = y
+        out[pid] = q
+    return out, T, tr
+
+
+def tag_cost(q, n):
+    """(n, 11) cost per tag bit profile -> function(tagarray) giving cost rows; compact: list of (frame mask, dict)"""
+    prof = []
+    for f in range(n):
+        if q.dribble[f] or (q.has_ball[f] and not q.holdb[f]):
+            prof.append('drib')
+        elif q.holdb[f] or q.has_ball[f]:
+            prof.append('hold')
+        elif q.team == 'X':
+            prof.append('defrun' if q.speed[f] > 3.4 else ('relax' if q.over[f] else 'stance' if q.speed[f] < 1.1 else 'def'))
+        elif q.screen[f] and q.speed[f] < 1.0:
+            prof.append('screen')
+        elif q.speed[f] < 0.5:
+            prof.append('relax' if q.over[f] else 'ready')
+        else:
+            prof.append('free')
+    return prof
+
+
+PROFILE = {  # cost added per frame situation and database tag (squared-sigma units, per second)
+    'drib': {FREE: 2.2, BALL: 0.0, HOLD: 1.6, DEF: 6.0, SHOOT: 3.0, LAYUP: 3.0, IDLE: 1.0},
+    'hold': {FREE: 2.0, BALL: 1.6, HOLD: 0.0, DEF: 5.0, SHOOT: 1.5, LAYUP: 3.0, IDLE: 0.6},
+    'def': {FREE: 2.0, BALL: 3.4, HOLD: 4.0, DEF: 0.0, SHOOT: 6.0, LAYUP: 6.0, IDLE: 3.5},
+    'stance': {FREE: 9.0, BALL: 9.0, HOLD: 9.0, DEF: 0.0, SHOOT: 12.0, LAYUP: 12.0, IDLE: 9.0},
+    'defrun': {FREE: 0.0, BALL: 1.6, HOLD: 3.0, DEF: 0.6, SHOOT: 6.0, LAYUP: 6.0, IDLE: 2.0},
+    'screen': {FREE: 0.8, BALL: 3.0, HOLD: 0.2, DEF: 2.4, SHOOT: 5.0, LAYUP: 6.0, IDLE: 0.8},
+    'ready': {FREE: 0.6, BALL: 3.0, HOLD: 0.0, DEF: 3.5, SHOOT: 3.0, LAYUP: 6.0, IDLE: 0.6},
+    'relax': {FREE: 0.2, BALL: 3.0, HOLD: 1.0, DEF: 1.6, SHOOT: 3.0, LAYUP: 6.0, IDLE: 0.0},
+    'free': {FREE: 0.0, BALL: 1.9, HOLD: 2.2, DEF: 2.2, SHOOT: 5.0, LAYUP: 5.0, IDLE: 0.4},
+}
+
+
+def tag_table(tags):
+    """cost of every distinct tag value for every profile"""
+    vals, inv = np.unique(tags, return_inverse=True)
+    tab = {}
+    for k, pr in PROFILE.items():
+        c = np.zeros(len(vals))
+        for i, v in enumerate(vals):
+            cs = [pr[b] for b in pr if v & b]
+            c[i] = min(cs) if cs else 4.0
+        tab[k] = c[inv].astype(np.float32)
+    return tab
