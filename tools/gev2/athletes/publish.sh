@@ -11,8 +11,8 @@ cat > "$D/README.txt.new-$$" <<'T'
 E2A athletes "A4" (Graphics Engine V2). Usable set, refreshed by tools/gev2/athletes/publish.sh. Details: docs/graphics-engine-v2/ATHLETES_V2.md
 
 FILES (profile = base | escolta | alero | ala-pivot | pivot)
-  a4_<profile>.glb        full athlete (25k to 28k triangles, 1100 per hand), textures by relative path tex/...
-  a4_<profile>_lod1.glb   distant player (about 7k triangles, 500 per hand), same materials, bones, UVs, morphs
+  a4_<profile>.glb        full athlete (29k to 32k triangles, 1100 per hand), textures by relative path tex/...
+  a4_<profile>_lod1.glb   distant player (7k to 8k triangles, 500 per hand), same materials, bones, UVs, morphs
   a4_<profile>_extras.glb optional meshes on the same skeleton: Headband, Glasses + GlassesLens, Wristband_L/R, ArmSleeve_L/R, KneeSleeve_L/R,
                           KneePad_L/R, HairAlt_twists | curls | afro | crop | hightop | bun
   a4-<profile>.rig.json   ALWAYS use the rig of the same profile (joint positions differ a little). Same structure as e2a-off-v32.rig.json
