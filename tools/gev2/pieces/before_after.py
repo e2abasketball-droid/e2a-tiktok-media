@@ -36,7 +36,7 @@ CHAPTERS = [('players', 'Players', 'signatureV2', [(['O2'], 'start')]),
             ('iso-close', 'Movement', 'signatureV2', [(['O2', 'X2'], 'start'), (['O2'], 'ADVANTAGE')]),
             ('spain-wide', 'The screen', 'signatureV2', [(['O1', 'O5', 'X1'], 'start'), (['O1', 'O2', 'O5', 'X5'], 'contact.back'), (['O5', 'X5'], 'lob.catch')]),
             ('court', 'Court', 'signatureV2', []),
-            ('materials', 'Materials', 'signatureV2', [(['O2'], 'start')]),
+            ('materials', 'Materials', 'signatureV2', []),
             ('light', 'Light', 'cinematic3d', [(['O3'], 'start')]),
             ('camera', 'Camera', 'signatureV2', [(['O1', 'O4'], 'start'), (['O4'], 'dump.release')]),
             ('read', 'Explanation', 'signatureV2', [(['O1', 'O4', 'O5'], 'start'), (['O5'], 'LOB')])]
@@ -73,6 +73,8 @@ def new_shot(name, style, cam):
             shot[k] = p[k]
     if (K.PLAYS / f"{p['play']}.intel.json").exists():
         shot['intel'] = K.intel(p['play'])
+    if name == 'materials':
+        shot['overrides'] = {**shot.get('overrides', {}), 'dof': {'aperture': 0.12, 'range': 0.4}}          # so close a lens has no sharp stands
     if p.get('empty'):
         shot['players'] = {k: {'hide': True} for k in shot['play']['tracks']}      # nobody on the court
     shot['cam'] = cam

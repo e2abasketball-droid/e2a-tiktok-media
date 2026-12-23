@@ -63,7 +63,7 @@ export const LIGHTS = {
    *  shadow side, a soft panel beside the camera for the eyes; the light on the floor is a small pool that dies into the dark */
   mediaDay: {body: 1.9, bounce: 0.35, env: {top: '#050A16', horizon: '#0C1730', floor: '#0A1830', boxes: 2, boxK: 6, boxColor: '#FFEBD0', eye: 7, k: 0.62}, hemi: ['#9DB2E0', '#16223C', 0.3],
     lights: [{color: '#FFE4C0', k: 5.2, from: [7, 8, 7], shadow: 0.07}, {color: GOLD, k: 7.5, from: [9, -4.5, 5]}, {color: '#8FB6FF', k: 8.5, from: [-9, -4, 5]}],
-    pool: {r0: 1.6, r1: 5.2, min: 0.03, c: [0, 6.6]}, crowd: 0, haze: {color: '#122650', k: 0.022}, beams: 1, beamColor: '#FFE3B8'},
+    pool: {r0: 1.6, r1: 5.2, min: 0.03, c: [0, 6.6]}, crowd: 0, haze: {color: '#122650', k: 0.022}, beams: 2.4, beamColor: '#FFE3B8'},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);

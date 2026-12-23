@@ -24,13 +24,14 @@ worlds), 104 and 112 (last stroke). To make the film for other plays: change the
 """
 import json
 import math
+import os
 import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from beatfilm import ANIM, Film, Look, Stage, blend, ride  # noqa: E402
 
-SEQ = pathlib.Path('/tmp/gev2/seq')
+SEQ = pathlib.Path(os.environ.get('GEV2_SEQ', '/tmp/gev2/seq'))
 FORM = [(8, 24), (32, 64), (32, 80), (72, 88)]
 WORLDS = [('signatureV2', 'Signature'), ('nightGlass', 'Night glass'), ('goldenHour', 'Golden hour'), ('darkElite', 'Dark elite'), ('whiteLab', 'White lab'), ('cinematic3d', 'Cinematic'), ('tacticalPro', 'Tactical'), ('hybridBroadcast', 'Broadcast')]
 HEIGHT = {'O1': '1.88', 'O2': '1.96', 'O3': '2.02', 'O4': '2.07', 'O5': '2.13'}          # metres, ATHLETES_V2.md
@@ -66,7 +67,7 @@ def opening():
            judge=note('action', 'the ball handler in the dark, then with him to the screen', 'O1', 'contact', 'flight'))
     F.shot('lob', 11, 16, play=spain, cut='whip',
            time=[(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.14'), (14, 'finish.make'), (14.8, 'finish.make+0.10'), (16, 'finish.letgo+0.02')] if dunk else [(11, 'lob.catch-0.22'), (12.2, 'lob.catch+0.04'), (16, 'finish.make+0.14')],
-           cam=blend(Look(['O5', 'ball'], yaw=(136, 150), pitch=92, fov=46, tall=0.60, wide=0.72, at=(0.5, 0.56), calm=0.5), Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(136, 150), pitch=93, fov=46, tall=0.80, wide=0.76, at=(0.5, 0.51), calm=0.5), 12.1, 14.0),      # large at the catch, then up with him
+           cam=blend(Look(['O5', 'ball'], yaw=(136, 150), pitch=92, fov=46, tall=0.60, wide=0.72, at=(0.5, 0.56), calm=0.9), Look(['O5', 'rim', [0, 1.4, 3.6]], yaw=(136, 150), pitch=93, fov=46, tall=0.80, wide=0.76, at=(0.5, 0.51), calm=0.9), 11.6, 14.4),      # large at the catch, then up with him
            style='signatureV2',
            judge=note('action', 'the whip goes with the lob to the rim', 'O5', 'contact', 'flight', 'line'))
 
@@ -131,10 +132,11 @@ def players_without_lineup():
 
 
 def movement():
+    lost = round(Stage.get('gev2-iso').t('drive.cross-0.02'), 3)
     F.shot('dribble', 32, 35, play='gev2-iso', time=[(32, 'probe.start+0.15'), (35, 'drive.start-0.07')], cam=Look(['O2:handR', 'ball', 'O2:knR', 'O2:toeR', 'O2:chest'], yaw=(136, 128), pitch=86, fov=30, tall=0.74, wide=0.80, at=(0.5, 0.56), calm=0.9, hold=0.7, low=0.24), style='signatureV2',          # from the side of the ball: hand, ball and number towards us
            judge=CLOSE)
-    F.shot('crossover', 35, 40, play='gev2-iso', time=[(35, 'drive.cross-0.43'), (36, 'drive.cross-0.27'), (39, 'drive.cross+0.21'), (40, 'drive.cross+0.61')], cam=blend(Look(['O2', 'X2:core', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.5, 0.55), calm=0.9), Look(['O2', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.52, 0.55), calm=0.6), 37.6, 39.6), style='signatureV2',
-           judge=note('detail', 'the ball changes the hand, the defender loses his balance', 'O2 X2', 'angle'))
+    F.shot('crossover', 35, 40, play='gev2-iso', time=[(35, 'drive.cross-0.43'), (36, 'drive.cross-0.27'), (39, 'drive.cross+0.21'), (40, 'drive.cross+0.61')], cam=blend(Look(['O2', 'X2:core', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.5, 0.55), calm=0.9), Look(['O2', 'ball'], yaw=(98, 126), pitch=86, fov=34, tall=0.62, wide=0.86, at=(0.52, 0.55), calm=0.9), 36.8, 40.2), style='signatureV2',
+           judge={**note('detail', 'the ball changes the hand, the defender loses his balance', '', 'angle'), 'essential': [{'ids': ['O2', 'X2'], 't0': 0, 't1': lost}, {'ids': ['O2'], 't0': lost, 't1': 99}]})          # he is beaten: he may leave the picture
     F.shot('feet', 40, 42, play='gev2-hammer', time=[(40, 'jab.start+0.05'), (42, 'jab.end-0.04')], cam=Look(['O1:toeR', 'O1:heelR', 'O1:anR'], yaw=(50, 42), pitch=82, fov=28, tall=0.9, wide=0.18, at=(0.54, 0.66), calm=0.4, hold=1, low=0.24), style='signatureV2',
            judge=CLOSE)
     F.shot('pullup', 42, 46, play='gev2-iso', time=[(42, 'beat.O2+0.29'), (44.6, 'shot.release-0.06'), (46, 'shot.release+0.22')], cam=Look(['O2', 'X2:chest', 'ball'], yaw=(84, 62), pitch=88, fov=36, tall=0.66, wide=0.78, at=(0.5, 0.53), calm=0.7, lead=0.08), style='signatureV2',
@@ -148,7 +150,7 @@ def screens():
            effects=[{'effect': 'helpCommit', 'event': 'help_commit-5', 'beats': [2.0, 5.0]}],
            judge=note('tactical', 'drive, help comes, the weak side moves', 'O1 O4 X2 O2'))
     F.shot('contact', 54, 57, play='gev2-hammer', time=[(54, 'contact.ham-0.30'), (55, 'contact.ham'), (57, 'contact.ham+0.22')], cam=Look(['O4:core', 'X2:core'], yaw=(14, 24), pitch=86, fov=42, tall=0.80, wide=0.92, at=(0.5, 0.54), calm=0.5), style='signatureV2',      # from the side, 3 m: two bodies and the hit
-           effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [1.0, 2.95]}],
+           effects=[{'effect': 'screenImpact', 'event': 'screen_impact-15', 'beats': [0.4, 2.95]}],
            judge=note('detail', 'the screener stands, the defender runs into him', 'O4 X2', 'flight', 'contact'))
     F.shot('corner', 57, 64, play='gev2-hammer', time=[(57, 'skip.catch-0.48'), (58.4, 'skip.catch'), (60, 'shot.release-0.03'), (63, 'shot.make'), (64, 'shot.make+0.4')], cam=Look(['O2', 'rim', 'ball'], yaw=(-66, -70), pitch=90, fov=62, tall=0.82, wide=0.80, at=(0.5, 0.48), low=0.4, calm=0.9, hold=0.6), style='signatureV2',
            effects=[{'effect': 'openShooter', 'event': 'open_shooter-17', 'beats': [1.1, 3.4], 'drop': ['contestClock']}],
@@ -175,7 +177,7 @@ def space():
 def worlds():
     # the same step eight times: same frames of the play, same camera, one beat each; only the world is another one
     for i, (w, name) in enumerate(WORLDS):
-        F.shot(f'world{i + 1}', 80 + i, 81 + i, play='gev2-rotation', time=[(80 + i, 'drive.start+0.34'), (81 + i, 'drive.start+0.46')], cam=Look(['O2', 'ball'], yaw=(-112, -116), pitch=86, fov=34, tall=0.60, wide=0.8, at=(0.5, 0.54), calm=0.2, push=(1.03, 0.98)), style=w,
+        F.shot(f'world{i + 1}', 80 + i, 81 + i, play='gev2-rotation', time=[(80 + i, 'drive.start+0.34'), (81 + i, 'drive.start+0.46')], cam=Look(['O2', 'ball'], yaw=(-112, -116), pitch=86, fov=34, tall=0.56, wide=0.8, at=(0.5, 0.54), calm=3, hold=1, push=(1.03, 0.99)), style=w,
                overrides={'kits': {'O': 'navy', 'X': 'white'}}, judge=note('detail', 'the same step in eight worlds: the jump IS the idea', 'O2', 'angle', 'flight', 'line'))
     F.shot('withball', 88, 90, play='gev2-rotation', time=[(88, 'kick.release+0.07'), (90, 'kick.catch-0.13')], cam=ride('O4', back=2.2, side=0.62, up=0.3, fov=50), style='signatureV2',
            judge=note('detail', 'the camera flies with the pass', '', 'line', 'flight', 'speed'))
