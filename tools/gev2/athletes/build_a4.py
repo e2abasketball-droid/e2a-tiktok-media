@@ -293,9 +293,10 @@ def build_topology(ref):
     n1 = (nr + 1) * (nc + 1)
     SP = D['S_pos'][D['S_weld']]
     SP = smooth(adjacency(np.concatenate([D['S_weld'][D['S_quad']][:, [0, 1, 2]], D['S_weld'][D['S_quad']][:, [0, 2, 3]]]), len(SP)), SP, 2, 0.5)[D['S_weld']]
+    SP0 = SP; SP = SP + shorts_folds(SP, D)
     t.shorts = {}
     kc = int(D['kc'])
-    for lod, (rs, cs) in (('0', (3, 2)), ('1', (5, 6))):
+    for lod, (rs, cs, SP_) in (('0', (3, 2, SP)), ('1', (5, 6, SP0)), ('fine', (3, 1, SP))):        # far away the folds are in the normal map only
         rows = sorted(set(range(0, nr + 1, rs)) | {kc, nr}); cols = list(range(0, nc + 1, cs))
         rows = [r for r in rows if not (r != kc and abs(r - kc) < rs * 0.5 and r not in (0, nr))]
         idx = np.array([r * (nc + 1) + c for r in rows for c in cols]); idx = np.r_[idx, idx + n1]
@@ -314,7 +315,10 @@ def build_topology(ref):
         uv = np.concatenate([uv, uv[used] + [1.0, 0.0]])
         on = np.zeros(len(idx), bool); on[np.unique(q)] = True; mp = np.cumsum(on) - 1
         idx, w, uv, q = idx[on], w[on], uv[on], mp[q]
-        t.shorts[lod] = dict(P=SP[idx], T=q, UV=uv, weld=np.unique(w, return_inverse=True)[1], rows=m, cols=k, kc=rows.index(kc))
+        t.shorts[lod] = dict(P=SP_[idx], T=q, UV=uv, weld=np.unique(w, return_inverse=True)[1], rows=m, cols=k, kc=rows.index(kc), idx=idx)
+    # the visible mesh has a column between every two of '0', where it takes the mean of their weights and correctives: same skinning, round folds
+    at = {g: i for i, g in enumerate(t.shorts['0']['idx'])}; ij = [(i, at[h], 0.5 if (g % n1) % (nc + 1) % 2 else 1.0) for i, g in enumerate(t.shorts['fine']['idx']) for h in ((g - 1, g + 1) if (g % n1) % (nc + 1) % 2 else (g,))]
+    i_, j_, x_ = map(np.array, zip(*ij)); t.shorts['fine']['M'] = sp.csr_matrix((x_, (i_, j_)), shape=(len(t.shorts['fine']['idx']), len(t.shorts['0']['idx'])))
     q = D['S_quad']
     t.fineS = dict(P=SP, T=np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]), UV=D['S_pat'], weld=D['S_weld'])
     # ---------------- body: what stays visible
@@ -394,6 +398,21 @@ def build_topology(ref):
     t.body1 = dict(T=T3, UV=UV3, S=S3 @ t.body['S'][used], weld=v3)
     P3 = S3 @ P2[used]; log('body LOD1 tris', len(T3), 'left hand', int((np.linalg.norm(P3 - ref.J['finger3-1.L____head'], axis=1) < 0.10)[T3].all(1).sum()))
     return t
+
+
+def shorts_folds(P, D):
+    """soft vertical folds of a loose leg: five uneven lobes round each leg that begin below the hip, each at its own height, and open towards the
+    hem (about 9 mm there). Nothing at the front, inner and back seam, so the legs never meet and the halves stay joined"""
+    uv, w, q = D['S_pat'], D['S_weld'], D['S_quad']; n = len(uv) // 2; rep = np.zeros(w.max() + 1, int); rep[w] = np.arange(len(w))
+    N = vnormals(P[rep], w[np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])], len(rep))[w]
+    h = np.zeros(len(uv)); v = uv[:, 1]
+    for side, a, b, c in ((np.arange(len(uv)) < n, 0.6, 2.1, 4.0), (np.arange(len(uv)) >= n, 2.9, 0.3, 5.2)):
+        x, y = np.abs(uv[side, 0] - 0.25) / 0.5, v[side]                                    # 0 front centre, 0.5 side seam, 1 back centre
+        k = x + 0.030 * np.sin(2 * math.pi * (1.1 * y + x) + c)                             # the lines are not plumb
+        f = 0.74 * np.sin(2 * math.pi * 5 * k + a) + 0.40 * np.sin(2 * math.pi * 3 * k + b)
+        on = 0.08 + 0.20 * (0.5 + 0.5 * np.sin(2 * math.pi * 2 * x + b))
+        h[side] = f * smo((y - on) / 0.78) * smo(x / 0.15) * smo((1 - x) / 0.15)
+    return N * (0.0085 * h)[:, None]
 
 
 def uv_islands(FU, UV):
@@ -476,8 +495,11 @@ def build_profile(prof, t, ref, lods=('0', '1')):
     ZW = float(t.D['Z_W'])
 
     def tuck_in(J, S_):
-        """the end of the jersey lies inside the shorts all round (5 mm under their surface), so only the elastic shows below the blouse"""
-        PJ, repj, Pw, Pr, repS, Ps = J[1], J[2], J[4], S_[4], S_[2], S_[5]
+        """the end of the jersey lies inside the elastic all round (5 mm under its cloth, 8 mm above its lower edge) and moves with the hips like the
+        elastic: a raised thigh takes the shorts below it away, never the cloth in front of the end"""
+        PJ, repj, Pw, Wj, Pr, repS, Ps = J[1], J[2], J[4], J[5], S_[4], S_[2], S_[5]
+        dn = np.clip((ZW - 0.006 - PJ[repj][:, 2]) / (ZW - 0.006 - float(t.D['Z_TUCK'])), 0, 1)
+        Pw[:, 2] += 0.023 * dn; k = smo(dn / 0.4)[:, None]; Wj *= 1 - k; Wj[:, BI['hips']] += k[:, 0]
         w = 1 - smo((PJ[repj][:, 2] - ZW + 0.006) / 0.016); m = np.where(w > 0)[0]
         Ns = vnormals(Ps, S_[0]['weld'][S_[0]['T']]); top = np.where(Pr[:, 2] > ZW - 0.13)[0]
         d, i = cKDTree(Ps[top]).query(Pw[m], k=4); q = 1 / np.maximum(d, 1e-4); q /= q.sum(1, keepdims=True)
@@ -517,9 +539,13 @@ def build_profile(prof, t, ref, lods=('0', '1')):
         H, PS, rep, A, Pr, Ps, Ws = S1
         GS = dict(V=Ps, W=Ws, A=A, T=H['weld'][H['T']], gate=smo((float(t.D['Z_W']) - 0.045 - Pr[:, 2]) / 0.05))
         cs = garment_correctives(b, GS, V, t.Fb, posed, poses, ('hip.L', 'hip.R'), 0.008)
-        ps_ = Part('E2A_Shorts', 'E2A_shorts', Ps[H['weld']], H['T'], H['UV'], Ws[H['weld']], {k: v[H['weld']] for k, v in cs.items()}, weld=H['weld'])
-        hem = 0.42 * smo((float(t.D['Z_HEM']) + 0.24 - Pr[:, 2]) / 0.24)
-        ps_.attr = {'_E2A_HEM': hem[H['weld']], '_E2A_EASE': np.clip(cKDTree(V).query(Ps)[0], 0, 0.08)[H['weld']]}
+        hem = 0.42 * smo((float(t.D['Z_HEM']) + 0.24 - Pr[:, 2]) / 0.24); U = H['weld']
+        if lod == '0':                               # the finer mesh on the same weights and correctives
+            K = t.shorts['fine']; M = K['M']; r_ = np.zeros(K['weld'].max() + 1, int); r_[K['weld']] = np.arange(len(K['P'])); Pk = pushout((M @ Ps[U] + K['P'] - M @ H['P'])[r_], V, Nb, 0.006)
+        else:
+            K, M, Pk = H, sp.identity(len(U), format='csr'), Ps
+        ps_ = Part('E2A_Shorts', 'E2A_shorts', Pk[K['weld']], K['T'], K['UV'], M @ Ws[U], {k: M @ v[U] for k, v in cs.items()}, weld=K['weld'])
+        ps_.attr = {'_E2A_HEM': M @ hem[U], '_E2A_EASE': np.clip(cKDTree(V).query(Pk)[0], 0, 0.08)[K['weld']]}
         if lod == '0':                               # covered skin also takes the garment correctives
             for nm in corr:
                 corr[nm] = corr[nm] * (1 - kj - ks)[:, None] + kj[:, None] * (bj @ cj[nm]) + ks[:, None] * (bs @ cs[nm])
@@ -632,7 +658,7 @@ def main():
     ref = Body('alero')
     t = build_topology(ref)
     np.savez_compressed(os.path.join(WORK, 'topo.npz'), bT=t.body['T'], bUV=t.body['UV'], jT=t.jerseys['0']['T'], jUV=t.jerseys['0']['UV'], jP=t.jerseys['0']['P'], jW=t.jerseys['0']['weld'],
-                        sT=t.shorts['0']['T'], sUV=t.shorts['0']['UV'], sP=t.shorts['0']['P'], sW=t.shorts['0']['weld'], fjP=t.fineJ['P'], fjT=t.fineJ['T'], fjUV=t.fineJ['UV'], fjW=t.fineJ['weld'],
+                        sT=t.shorts['fine']['T'], sUV=t.shorts['fine']['UV'], sP=t.shorts['fine']['P'], sW=t.shorts['fine']['weld'], fjP=t.fineJ['P'], fjT=t.fineJ['T'], fjUV=t.fineJ['UV'], fjW=t.fineJ['weld'],
                         fsP=t.fineS['P'], fsT=t.fineS['T'], fsUV=t.fineS['UV'], fsW=t.fineS['weld'], CJ=t.CJ, YT=t.YT)
     os.makedirs(OUTDIR, exist_ok=True)
     stats = {}

@@ -199,16 +199,17 @@ def shorts_trims(p, H, b, lod):
     for lp in boundary_loops(T, len(V)):
         z = V[lp][:, 2].mean()
         I = interior_dir(lp, T, V)
-        if z > 1.2:                                          # elastic waistband: 4.4 cm, 4 mm proud and flat with a small round edge (not a tube), closes over the jersey tuck
+        if z > 1.2:                                          # elastic waistband: a flat band of 4.1 cm, 2.6 mm proud of the cloth, with thin edges (extra rows next to them keep the face flat in the light); it closes over the end of the jersey
+            lp = lp[::2] if lod == '0' else lp
             c = V[lp].mean(0); R = V[lp] - c; R[:, 2] = 0; R /= np.linalg.norm(R, axis=1, keepdims=True)
             q = V[lp].copy()
             for _ in range(4):
                 q = 0.5 * q + 0.25 * (np.roll(q, 1, 0) + np.roll(q, -1, 0))
             V2 = V.copy(); V2[lp] = q
             down = np.tile([0, 0, -1.0], (len(lp), 1)); NR = N.copy(); NR[lp] = R
-            pr = [(-0.002, -0.004), (-0.0032, 0.0022), (-0.0016, 0.0038), (0.0014, 0.0042), (0.0376, 0.0040), (0.0402, 0.0033), (0.0414, 0.0008)]
+            pr = [(0.0036, -0.0032), (-0.0012, -0.0004), (0.0004, 0.0021), (0.0036, 0.0026), (0.0374, 0.0026), (0.0402, 0.0019), (0.0414, -0.0004)]
             if lod == '1':
-                pr = [(-0.004, 0.001), (0.0, 0.0042), (0.039, 0.0040), (0.0414, 0.0008)]
+                pr = [(-0.002, 0.000), (0.0010, 0.0028), (0.0385, 0.0028), (0.0414, 0.0004)]
             Q, Tq, UV, src = ribbon(lp, V2, NR, down, pr, F=T)
             x = follow('x', 'E2A_trim_waist', p, rep, Q, Tq, UV, src)
             W = np.zeros_like(x.W); W[:, BI['hips']] = 1; x.W = W

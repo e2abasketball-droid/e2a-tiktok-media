@@ -380,6 +380,8 @@ def cloth_maps(name, P, T, UV, weld, cP, cT, cUV, cW, W=2048, H=1024, size_m=(1.
     X, Y = np.meshgrid(np.arange(W) * px, np.arange(H) * py)
     kn = 0.10 * np.stack([np.sin(2 * np.pi * X / 0.0032) * np.cos(np.pi * Y / 0.0032), np.cos(np.pi * X / 0.0032) * np.sin(2 * np.pi * Y / 0.0032)], -1)
     n[..., :2] = n[..., :2] * 1.15 + 0.42 * np.clip(cre, -0.5, 0.5) + kn * 0.6
+    if name == 'shorts':
+        n[..., :2] += sewing(W, H, size_m, rng, m)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
     if name == 'jersey':                                      # the shoulder seam folds over: no baked detail on the last centimetres of the straps
         vv = (np.arange(H) + 0.5) / H; uu = (np.arange(W) + 0.5) / W
@@ -396,10 +398,37 @@ def cloth_maps(name, P, T, UV, weld, cP, cT, cUV, cW, W=2048, H=1024, size_m=(1.
     save(np.stack([ao, R, np.zeros_like(R)], -1)[::1, ::1], f'{name}_orm.jpg', 82)
 
 
+def sewing(W, H, size_m, rng, m):
+    """how the shorts are made, as slopes (x along u, y up): the cloth gathered under the elastic, the side panels, the seams front, back and inside,
+    creases that run out from the crotch, the stitches of the hem"""
+    x, y = (np.arange(W)[None] + 0.5) / W * size_m[0], (np.arange(H)[:, None] + 0.5) / H * size_m[1]; mode = ('nearest', 'wrap')
+    noise = lambda sy, sx: (lambda q: q / q.std())(gf(rng.normal(0, 1, (H, W)), (sy, sx), mode=mode))
+    h = 0.00055 * noise(46, 3.4) * np.exp(-np.maximum(y - 0.041, 0) / 0.032) + 0.0012 * noise(80, 9.0) * np.exp(-np.maximum(y - 0.041, 0) / 0.075)       # 20 % more cloth than elastic
+    half = (20 + 54 * y / size_m[1]) / 1024 * size_m[0]                                     # the side panel of kits.ts shortsTexture: sewn on, a little proud, one line of stitches
+    for uc in (0.0, 0.5, 1.0):
+        d = np.abs(x - uc * size_m[0]); h = h + 0.0006 * smo((half - d) / 0.0016) - 0.0005 * np.exp(-((d - half + 0.0045) / 0.0011) ** 2)
+    pucker = noise(3.2, 12.0)
+    for uc in (0.25, 0.75):                                 # rise and inner seam; the cloth puckers along it
+        d = x - uc * size_m[0]; h = h - 0.0008 * np.exp(-(d / 0.0014) ** 2) + 0.00013 * pucker * np.exp(-(d / 0.012) ** 2)
+        r, a = np.hypot(d, y - 0.42 * size_m[1]), np.arctan2(0.42 * size_m[1] - y, np.abs(d))
+        h = h + 0.0012 * np.sin(7.0 * a + 1.5 * noise(70, 70) + (1.1 if uc < 0.5 else 2.6)) * smo((r - 0.012) / 0.05) * np.exp(-(r / 0.125) ** 2) * smo((a + 0.45) / 0.35)
+    e = size_m[1] - y                                       # metres above the edge; the coloured hem covers the first 18 mm
+    for q in (0.0225, 0.0275):
+        h = h - 0.0005 * np.exp(-((e - q) / 0.0010) ** 2)
+    h = h + 0.00040 * noise(9, 5.0) * np.exp(-np.maximum(e - 0.018, 0) / 0.014)
+    s = np.stack([-np.gradient(h, axis=1) / (size_m[0] / W), np.gradient(h, axis=0) / (size_m[1] / H)], -1)
+    return np.clip(s, -0.55, 0.55) * m[..., None]
+
+
+def shorts():
+    t = np.load(os.path.join(WORK, 'topo.npz'))
+    cloth_maps('shorts', t['fsP'], t['fsT'], t['fsUV'], t['fsW'], t['sP'], t['sT'], t['sUV'], t['sW'], size_m=(1.42, 0.597))
+
+
 def cloth():
     t = np.load(os.path.join(WORK, 'topo.npz'))
     cloth_maps('jersey', t['fjP'], t['fjT'], t['fjUV'], t['fjW'], t['jP'], t['jT'], t['jUV'], t['jW'], size_m=(float(t['CJ']), float(t['YT'])))
-    cloth_maps('shorts', t['fsP'], t['fsT'], t['fsUV'], t['fsW'], t['sP'], t['sT'], t['sUV'], t['sW'], size_m=(1.42, 0.597))
+    shorts()
 
 
 # ================================================================================================ kits

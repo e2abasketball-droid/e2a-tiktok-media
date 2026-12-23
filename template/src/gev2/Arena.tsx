@@ -155,12 +155,37 @@ const limb = (a: number[], b: number[], r0: number, r1: number, seg: number) => 
   g.translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2);
   return g;
 };
+/** a flat hand in the direction of the forearm */
+const hand = (E: number[], H: number[]) => {
+  const d = new THREE.Vector3(H[0] - E[0], H[1] - E[1], H[2] - E[2]).normalize(), g = new THREE.SphereGeometry(0.043, 7, 5).scale(0.95, 1.65, 0.62);
+  return g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d)).translate(H[0] + d.x * 0.035, H[1] + d.y * 0.035, H[2] + d.z * 0.035);
+};
 /** a capsule has round shoulders: broader at the top, narrower at the waist (h = half height of the straight part and cap) */
 const shoulders = (g: THREE.BufferGeometry, h: number) => {
   const p = g.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) { const k = Math.min(1, Math.max(0, p.getY(i) / h * 0.5 + 0.5)); p.setX(i, p.getX(i) * (0.92 + 0.24 * k)); }
 };
-/** facing +z, seat surface at y = 0.42, metres. parts: 0 skin, 1 shirt, 2 trousers, 3 hair, 4 shoes.
+/** head and hair of a spectator with its centre at height y and depth z. Near ones have a jaw, ears and a nose, and their hair lies outside of the
+ *  skull all round, so the hairline is a line and not the saw of two spheres that cut each other */
+const headParts = (y: number, z: number, lod: number) => {
+  const head = new THREE.SphereGeometry(0.105, lod ? 7 : 14, lod ? 5 : 11), hair = new THREE.SphereGeometry(0.113, lod ? 7 : 14, lod ? 4 : 7, 0, Math.PI * 2, 0, Math.PI * (lod ? 0.52 : 0.56));
+  head.scale(0.86, 1.14, 0.98);
+  hair.scale(lod ? 0.9 : 0.88, 1.08, lod ? 1.0 : 1.03);
+  hair.rotateX(lod ? -0.42 : -0.5);
+  hair.translate(0, 0.015, lod ? -0.017 : -0.004);
+  const L: THREE.BufferGeometry[] = [head];
+  if (!lod) {
+    const p = head.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) {
+      const t = Math.min(1, Math.max(0, -p.getY(i) / 0.12)), f = p.getZ(i) > 0 ? 1 : 0;                       // 0 at the eyes, 1 at the chin
+      p.setXYZ(i, p.getX(i) * (1 - 0.30 * t * t), p.getY(i) * (1 - 0.05 * t), p.getZ(i) * (f ? 0.95 : 1 - 0.34 * t) + 0.013 * t * f);
+    }
+    for (const k of [-1, 1]) L.push(new THREE.SphereGeometry(0.026, 6, 4).scale(0.45, 1.15, 0.8).translate(0.088 * k, -0.012, -0.008));
+    L.push(new THREE.ConeGeometry(0.017, 0.045, 4).rotateX(-0.28).translate(0, -0.022, 0.101));
+  }
+  return [...L.map((g) => part(g.translate(0, y, z), 0, 10 + z)), part(hair.translate(0, y, z), 3, 10 + z)];
+};
+/** facing +z, seat surface at y = 0.42, metres. parts: 0 skin (0.25 forearm: a long sleeve for most people), 1 shirt, 2 trousers, 3 hair, 4 shoes.
  *  poses: 0 hands on the lap, 1 leaning on the knees, 2 arms up, 3 clapping, 4 one fist up, 5 arms crossed, leaning back */
 const personGeometry = (pose: number, lod: number) => {
   const s = lod ? 5 : 8, L: THREE.BufferGeometry[] = [];
@@ -174,15 +199,7 @@ const personGeometry = (pose: number, lod: number) => {
   L.push(part(torso, 1));
   const neck = limb([0, 0.95, lean], [0, 1.08, lean + 0.02], 0.055, 0.05, s);
   if (!lod) L.push(part(neck, 0));
-  const head = new THREE.SphereGeometry(0.105, lod ? 7 : 12, lod ? 5 : 9);
-  head.scale(0.86, 1.14, 0.98);
-  head.translate(0, 1.17, lean + 0.045);
-  L.push(part(head, 0, 10.045 + lean));
-  const hair = new THREE.SphereGeometry(0.113, lod ? 7 : 12, lod ? 4 : 6, 0, Math.PI * 2, 0, Math.PI * 0.52);
-  hair.scale(0.9, 1.08, 1.0);
-  hair.rotateX(-0.42);
-  hair.translate(0, 1.185, lean + 0.028);
-  L.push(part(hair, 3, 10.045 + lean));
+  L.push(...headParts(1.17, lean + 0.045, lod));
   for (const k of [-1, 1]) {
     L.push(part(limb([0.09 * k, 0.5, 0.02], [0.125 * k, 0.5, 0.44], 0.088, 0.062, s), 2));
     L.push(part(limb([0.125 * k, 0.5, 0.43], [0.13 * k, 0.09, 0.42], 0.058, 0.044, s), 2));
@@ -196,8 +213,8 @@ const personGeometry = (pose: number, lod: number) => {
               : [[0.245 * k, 0.7, 0.1], [0.12 * k, 0.58, 0.33]]; // hands on the lap
     const arm = pose === 3 || pose === 2 || (pose === 4 && k > 0) ? k : 0;
     L.push(part(limb(S, E, 0.055, 0.045, s), 1));
-    L.push(part(limb(E, H, 0.04, 0.032, s), 0, arm));
-    if (!lod) { const h = new THREE.SphereGeometry(0.043, 6, 5); h.translate(H[0], H[1], H[2]); L.push(part(h, 0, arm)); }
+    L.push(part(limb(E, H, lod ? 0.04 : 0.043, 0.032, s), 0.25, arm));
+    if (!lod) L.push(part(hand(E, H), 0, arm));
   }
   const g = mergeGeometries(L, false)!;
   return g;
@@ -211,19 +228,12 @@ const standingGeometry = (arms = 0, lod = 0) => {
   torso.translate(0, 1.2, 0);
   L.push(part(torso, 1));
   if (!lod) L.push(part(limb([0, 1.44, 0], [0, 1.58, 0.02], 0.056, 0.05, s), 0));
-  const head = new THREE.SphereGeometry(0.105, lod ? 7 : 12, lod ? 5 : 9);
-  head.scale(0.86, 1.14, 0.98);
-  head.translate(0, 1.67, 0.03);
-  const hair = new THREE.SphereGeometry(0.113, lod ? 7 : 12, lod ? 4 : 6, 0, Math.PI * 2, 0, Math.PI * 0.52);
-  hair.scale(0.9, 1.08, 1.0);
-  hair.rotateX(-0.42);
-  hair.translate(0, 1.685, 0.012);
-  L.push(part(head, 0, 10.03), part(hair, 3, 10.03));
+  L.push(...headParts(1.67, 0.03, lod));
   for (const k of [-1, 1]) {
     L.push(part(limb([0.09 * k, 0.98, 0], [0.11 * k, 0.52, 0.02], 0.09, 0.066, s), 2), part(limb([0.11 * k, 0.53, 0.02], [0.12 * k, 0.09, -0.01], 0.062, 0.045, s), 2));
     if (!lod) { const f = new THREE.BoxGeometry(0.09, 0.07, 0.26); f.translate(0.12 * k, 0.045, 0.05); L.push(part(f, 4)); }
     const [E, H] = arms === 1 ? [[0.25 * k, 1.2, 0.14], [0.04 * k, 1.36, 0.33]] : arms === 2 ? [[0.3 * k, 1.66, 0.06], [0.22 * k, 1.95, 0.1]] : [[0.25 * k, 1.15, 0.08], [-0.05 * k, 1.2 + 0.03 * k, 0.19]];
-    L.push(part(limb([0.168 * k, 1.43, 0], E, 0.058, 0.046, s), 1), part(limb(E, H, 0.042, 0.034, s), arms ? 0 : 1, arms ? k : 0));
+    L.push(part(limb([0.168 * k, 1.43, 0], E, 0.058, 0.046, s), 1), part(limb(E, H, 0.042, 0.034, s), arms ? 0.25 : 1, arms ? k : 0));
   }
   return mergeGeometries(L, false)!;
 };
@@ -504,7 +514,7 @@ export class Arena {
         const m = new THREE.Matrix4().makeRotationY(yaw + see * 0.3 + (R() - 0.5) * 0.5).scale(new THREE.Vector3(w, h, 0.5 * (w + h))).setPosition(pos.clone()
           .add(new THREE.Vector3(nn.y, 0, nn.x).multiplyScalar((R() - 0.5) * 0.2)).add(new THREE.Vector3(-nn.x, 0, nn.y).multiplyScalar(stands ? 0.2 : (R() - 0.35) * 0.12)));
         const cap = R() < 0.1 ? FANS[Math.floor(R() * 5)] : '';
-        ppl.push({m, lod, sec, ph: R(), hd: see * 0.5 + (R() - 0.5) * 0.9, pose, c: [pick(SK), pick(wear), pick(PANTS), cap || pick(HR)].map((v) => new THREE.Color(v))});
+        ppl.push({m, lod, sec, ph: R(), hd: see * 0.5 + (R() - 0.5) * 0.9, pose, c: [pick(SK), pick(wear), pick(PANTS), cap || pick(HR)].map((v) => new THREE.Color(v).multiplyScalar(row < 3 ? 0.62 : 1))});   // the rows next to the light of the court stay behind the players
       }
     };
     for (let i = 0; i < rows; i++) place(i, (i + 0.45) * D, H0 + i * H, i < 5 ? 0 : 1, (c.crowd ?? 0.85) * density);
@@ -552,6 +562,7 @@ export class Arena {
       sh.vertexShader = 'attribute float part; attribute float arm; attribute vec3 i0; attribute vec3 i1; attribute vec3 i2; attribute vec3 i3; attribute float iPh; attribute float iHd; uniform float uTime, uCheer; uniform vec3 uCam; varying vec3 vC; varying vec4 vH;\n' + sh.vertexShader;
       sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
         vC = part < 0.5 ? i0 : part < 1.5 ? i1 : part < 2.5 ? i2 : part < 3.5 ? i3 : vec3(0.05);
+        if (part > 0.1 && part < 0.4 && fract(iPh * 11.7) < 0.62) vC = i1;    // long sleeves
         float up = step(5.0, iHd), isHead = step(5.0, arm), side = arm * (1.0 - isHead), stood = position.y - 0.5 * up;
         vC *= mix(0.46, 1.1, smoothstep(0.25, 1.05, stood));                 // the row in front keeps the light away from laps and legs
         vH = vec4(position.x / 0.09, (stood - 1.17) / 0.12, (position.z - arm + 10.0) / 0.103, isHead * step(part, 0.5) * (1.0 + step(fract(iPh * 9.13), 0.26)));
