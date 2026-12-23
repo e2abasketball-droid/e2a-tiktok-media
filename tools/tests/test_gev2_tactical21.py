@@ -81,7 +81,7 @@ class Tactical21(unittest.TestCase):
     # ---- what is said
     def test_words_say_what_the_bodies_do(self):
         s, f = self.s, self.f
-        say = [(q['args']['title'], q['args']['sub']) for q in self.e['layers'] if q['type'] == 'chapter']
+        say = [(q['args']['sub'], q['args']['title']) for q in self.e['layers'] if q['type'] == 'chapter']
         self.assertEqual([t for t, _ in say], ['Advantage', 'Help', 'Rotation'])
         n = lambda i: f'#{M.NUM[i]}'
         self.assertEqual(say[0][1].split()[0], n(s.guard))
@@ -161,6 +161,7 @@ class Tactical21(unittest.TestCase):
             for r in R:
                 x, y, z = [a - b * r['dist'] for a, b in zip(r['target'], T.axes(r['yaw'], r['pitch'])[0])]
                 self.assertGreater(z, M.deck(x, y) + 1.35, 'in the stands')
+                self.assertLess(M.bowl(x, y), 11.0, 'behind the LED ring: the picture is its back side')
 
     # ---- sound
     def test_music_only_and_on_the_beat(self):

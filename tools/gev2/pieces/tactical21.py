@@ -134,18 +134,27 @@ def way(keys, c):
     return keys[-1][1]
 
 
-def deck(x, y):
-    """height of the stands under a point (cam/rules.ts deckAt)"""
+def bowl(x, y):
+    """metres behind the front wall of the stands (cam/rules.ts deckAt)"""
     hx, hy, r = 11.2, 19.4, 6.0
     qx, qy = abs(x) - (hx - r), abs(y - 14) - (hy - r)
-    d = (math.hypot(qx, qy) if qx > 0 and qy > 0 else max(qx, qy)) - r
-    return 0.55 + d * 0.5 if d > -0.35 else -9.0
+    return (math.hypot(qx, qy) if qx > 0 and qy > 0 else max(qx, qy)) - r
+
+
+def deck(x, y):
+    """height of the lower stands under a point"""
+    d = bowl(x, y)
+    return 0.55 + max(0.0, d) * 0.5 if d > -0.35 else -9.0
+
+
+#: the LED ring hangs 11.07 m behind the front wall, 6.8 to 7.7 m high, the upper deck begins over it (Arena.tsx bowl): a camera farther out sees the back of the ring and nothing else
+LED_RING = 10.6
 
 
 def follow(s, K, length, need, yaw, pitch, fov, look=0.5, calm=0.42):
     """one camera that stands on one side and follows who matters: for every frame the nearest place that keeps their whole bodies (and the ball, and the rim when asked) in the free part of the
-    picture during the next and the last `look` seconds, then a mean over that time. need = [(clip second, {ids, rim, safe, extra})]: valid from this second on. If the way touches the stands the
-    camera looks down one degree more, until it is free"""
+    picture during the next and the last `look` seconds, then a mean over that time. need = [(clip second, {ids, rim, safe, extra})]: valid from this second on. If the way leaves
+    the lower bowl (the back of the LED ring would hide the whole floor) the lens gets wider and the camera comes nearer; if it touches the stands it looks down one degree more"""
     N = int(round(length * FPS)) + 1
     q = lambda c: next(n for t, n in reversed(need) if c >= t - 1e-6)
     pts = []
@@ -157,8 +166,9 @@ def follow(s, K, length, need, yaw, pitch, fov, look=0.5, calm=0.42):
     g /= g.sum()
     m = len(g) // 2
     sm = lambda x: np.array([(g[:, None] * x[np.clip(np.arange(i - m, i + m + 1), 0, N - 1)]).sum(0) for i in range(N)])
-    for down in range(12):
-        ang, pos, D = [(way(yaw, i / FPS), way(pitch, i / FPS) - down, way(fov, i / FPS)) for i in range(N)], [], []
+    down = wide = 0
+    while down < 12 and wide < 24:
+        ang, pos, D = [(way(yaw, i / FPS), way(pitch, i / FPS) - down, way(fov, i / FPS) + wide) for i in range(N)], [], []
         for i in range(N):
             y, p, v = ang[i]
             L = [k for j in range(max(0, i - w), min(N, i + w + 1), 3) for k in pts[j]]
@@ -166,10 +176,13 @@ def follow(s, K, length, need, yaw, pitch, fov, look=0.5, calm=0.42):
             pos.append(np.array(r['target']) - T.axes(y, p)[0] * r['dist'])
             D.append(r['dist'])
         P, E = sm(np.array(pos)), sm(np.array(D)[:, None])[:, 0]
-        if all(z > deck(x, y) + 1.5 for x, y, z in P):
+        if any(bowl(x, y) > LED_RING for x, y, z in P):
+            wide += 1
+        elif any(z < deck(x, y) + 1.5 for x, y, z in P):
+            down += 1
+        else:
             break
-    if down:
-        print(f'camera {down} degrees higher than asked: the stands')
+    print(f'camera: lens {wide} degrees wider, {down} degrees more from above than asked')
     keys = []
     for i in range(N):
         y, p, v = ang[i]
@@ -220,6 +233,16 @@ class Film:
         ess = [{'ids': wide, 't0': p0, 't1': s.t_key}, {'ids': [s.open_man, s.rotator, s.shooter, s.late], 't0': s.t_key, 't1': s.last['t1']}, {'ids': [s.shooter, s.late], 't0': s.last['t1'], 't1': s.make + 0.3}]
         return self.spec(d, K, cam, 'tactical', 'the whole possession once at real speed, seen along the pass: nobody who matters is hidden', ess, floor=self.ball_ring(p0, s.release, c), fx=self.trail((HOOK, d - 2 * self.half)))
 
+    def wait(self, cam, K, d, o, c, size=0.6, most=0.2):
+        """seconds until nobody stands before the figure of the distance d - o (at most 0.5): a number that cannot be read does not come"""
+        s = self.s
+        for k in range(11):
+            r, t = cam[min(len(cam) - 1, int(round((c + 0.1 + k * 0.05) * FPS)))]['rig'], play_at(K, c + 0.1 + k * 0.05)
+            x0, y0, x1, y1 = T.word(r, T.figure_at(r, s.ground(d, t), s.ground(o, t), size), size)
+            if all(max(0, min(x1, b[2]) - max(x0, b[0])) * max(0, min(y1, b[3]) - max(y0, b[1])) < most * (x1 - x0) * (y1 - y0) for b in (T.bounds(r, s.body(i, t)) for i in s.J)):
+                return k * 0.05
+        return 0.5
+
     @staticmethod
     def trail(*clips):
         """the light behind a flying ball, only while less than two other graphics are on"""
@@ -249,14 +272,14 @@ class Film:
         S = self.stops = [round(c(t - 0.002) + HOLD / 2, 3) for t in (s.t1, s.t2, s.t3)]
         one, two = [s.handler, s.guard, s.helper, s.open_man], [s.handler, s.helper, s.open_man, s.rotator]
         three = [s.open_man, s.shooter, s.rotator, s.late]
-        first, safe, near, low = (0.045, 0.045, 0.205, 0.125), (0.045, 0.045, 0.215, 0.155), (0.08, 0.1, 0.17, 0.22), (0.05, 0.11, 0.13, 0.2)
+        first, safe, near, low = (0.045, 0.045, 0.205, 0.125), (0.045, 0.045, 0.205, 0.15), (0.08, 0.1, 0.17, 0.22), (0.05, 0.11, 0.13, 0.2)
         end = c(s.release)
-        need = [(0, {'ids': one[:3], 'safe': first}), (c(s.help['t0'] - 0.8) + 0.35, {'ids': one, 'safe': first}), (S[0] + 0.75, {'ids': two, 'safe': safe}), (S[1] + 0.5, {'ids': [*three, s.handler], 'safe': safe}), (S[1] + 1.1, {'ids': three, 'safe': safe}),
+        need = [(0, {'ids': one[:3], 'safe': first}), (c(s.help['t0'] - 0.8) + 0.35, {'ids': one, 'safe': first}), (S[0] + 0.75, {'ids': two, 'safe': safe}), (S[1] + 0.5, {'ids': [*three, s.handler], 'safe': safe}), (S[1] + 1.1, {'ids': three, 'safe': (0.03, 0.03, 0.205, 0.15)}),
                 (S[2] + HOLD / 2 + 0.5, {'ids': [s.shooter, s.late], 'safe': near}), (end + 0.3, {'ids': [s.shooter], 'rim': True, 'safe': low, 'extra': self.arc()})]
         cam = follow(s, K, d, need, [(0, -92), (S[0] - 0.3, -107), (S[2], -107), (end, -101), (c(s.make), -91)], [(0, 71)], [(0, 27)], calm=0.55)
         a, h, r = [(round(x - HOLD / 2 - INTO, 3), round(x + HOLD / 2 + OUT, 3)) for x in S]
         floor = [{'painter': 'advantagePulse', 'args': {'a': s.handler, 'd': s.guard}, 'clip': [a[0], a[1]], 'in': 0.1, 'out': 0.24},
-                 {'painter': 'helpCommit', 'args': {'d': s.helper, 'man': s.open_man, 't0': round(s.help['t0'], 3), 't1': round(s.t2, 3), 'number': True}, 'clip': [round(h[0] - 0.3, 3), h[1]], 'in': 0.1, 'out': 0.24},
+                 {'painter': 'helpCommit', 'args': {'d': s.helper, 'man': s.open_man, 't0': round(s.help['t0'], 3), 't1': round(s.t2, 3), 'number': True}, 'clip': [round(h[0] + self.wait(cam, K, s.helper, s.open_man, h[0]), 3), h[1]], 'in': 0.1, 'out': 0.24},
                  {'painter': 'chase', 'args': {'d': s.late, 'o': s.shooter, 'from': round(s.chasers[-1]['t0'] - 0.5, 3), 'size': 0.6}, 'clip': [r[0], round(c(s.release + 0.08), 3)], 'in': 0.1, 'out': 0.2}]
         ring = self.ball_ring(q0, play_at(K, a[0] - 0.12), c)
         calm = [{'clip': [round(x - 0.35, 3), round(y + 0.35, 3)], 'players': who, 'k': 0.7, 'in': 0.5, 'out': 0.5} for (x, y), who in ((a, [s.handler, s.guard]), (h, [s.handler, s.helper, s.open_man]), (r, [s.late, s.shooter, s.open_man]))]
@@ -269,10 +292,11 @@ class Film:
         n = lambda i: f'#{NUM[i]}'
         m1, m2, m3 = s.off(s.t1)[0], s.gap(s.helper, s.open_man, s.t2), s.gap(s.late, s.shooter, s.t3)
         self.metres = {'advantage': round(m1, 2), 'help': round(m2, 2), 'rotation': round(m3, 2), 'release': round(s.gap(s.late, s.shooter, s.release), 2)}
-        L = [('1', 'Advantage', f'{n(s.guard)} beaten by {m1:.1f} m'), ('2', 'Help', f'{n(s.helper)} leaves {n(s.open_man)}'), ('3', 'Rotation', f'{n(s.late)} is late to {n(s.shooter)}')]
+        # the sentence is the big line (74 px), the word of the coach the small one (37 px): seen on the real frames, the other way round nobody reads who leaves whom
+        L = [('1', f'{n(s.guard)} beaten by {m1:.1f} m', 'Advantage'), ('2', f'{n(s.helper)} leaves {n(s.open_man)}', 'Help'), ('3', f'{n(s.late)} is late to {n(s.shooter)}', 'Rotation')]
         out = [{'type': 'hook', 't0': -0.75, 't1': HOOK, 'args': {'kicker': 'Drive & kick', 'lines': ['Who is open?'], 'size': T.title(['Who is open?'], 0.845, 176), 'scrim': 0.7}},
                {'type': 'replay', 't0': round(b + 0.03, 3), 't1': round(b + self.life[0][0] - 0.03, 3), 'args': {'text': 'Replay'}}]
-        out += [{'type': 'chapter', 't0': round(b + x, 3), 't1': round(b + y, 3), 'args': {'n': k, 'title': t, 'sub': u, 'scrim': 0.55}} for (x, y), (k, t, u) in zip(self.life, L)]
+        out += [{'type': 'chapter', 't0': round(b + x, 3), 't1': round(b + y, 3), 'args': {'n': k, 'title': t, 'sub': u, 'scrim': 0.75}} for (x, y), (k, t, u) in zip(self.life, L)]
         rel = b + clip_at(self.K, s.release)
         out += [{'type': 'subtitles', 'args': {'y': 0.785, 'cues': [{'t0': round(rel + 0.3, 3), 't1': round(self.T['card'][0] - 0.2, 3), 'text': 'Two passes beat one help.'}]}},
                 {'type': 'closing', 't0': round(self.T['card'][0] - 0.24, 3), 'args': {'pace': 1.9, 'cover': 0.42}}]
