@@ -109,6 +109,9 @@ jerseys in greyscale, 25 and more is clearly apart; colour difference dE for a s
 | **black** | | | 56.9 / 85 | 84.4 / 84 |
 | **gold** | | | | 27.6 / 64 |
 
+In a rendered picture (style `signature`, dark arena, belly of the jersey) the same differences shrink: white to navy 49, white to black 50, black to gold 33,
+navy to gold 32, gold to lab 18, white to gold 17. First choice is therefore a light kit against navy or black; gold against white only in bright styles.
+
 Numbers: lightness of the digits against the jersey 79.8 (white), 85.3 (navy), 87.2 (black), 55.3 (gold), 58.2 (lab). They are bigger than in the first
 build and the two lines round them thinner (`LAYOUTS.a4.ring`), because at 9 px the old double line closed the gaps of an 8. At 360 px width, from
 the tactical camera (14 m, 42 degrees), back numbers are 10.3 to 17.9 px high with a stroke of 2.1 to 3.6 px (before 9.1 to 15.9 px and 1.9 to 3.3 px), front
