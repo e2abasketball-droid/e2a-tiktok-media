@@ -8,7 +8,9 @@ import type {Gev2Spec, V3} from '../World';
 import {defaultNum, projector, timeAt} from '../World';
 import type {Safe} from './design';
 
-export type EditShot = Gev2Spec & {/** <play>.intel.json: object or public path */ intel?: Intel | string; /** picture instead of the 3D render (path, URL or data URI); camera and play still place the graphics */ still?: string};
+export type EditShot = Gev2Spec & {/** <play>.intel.json: object or public path */ intel?: Intel | string; /** picture instead of the 3D render (path, URL or data URI); camera and play still place the graphics. A path with #### is a moving
+  *  picture, one file per frame (another engine, a path-traced hold): first number, files per frame of the piece, number of files (the last one stands) */
+  still?: string; stillFrom?: number; stillStep?: number; stillN?: number};
 export type ShotData = {spec: EditShot; anim: Anim; play?: Play; intel?: Intel};
 export type Px = {x: number; y: number; visible: boolean};
 export type On = string | [number, number] | V3;

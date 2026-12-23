@@ -15,6 +15,7 @@ cp -r public/gev2/. "$PUB/gev2/"
 [ -d "${GEV2_ATHLETES:-/tmp/gev2/athletes}" ] && mkdir -p "$PUB/gev2/athletes" && cp "${GEV2_ATHLETES:-/tmp/gev2/athletes}"/*.{glb,json} "$PUB/gev2/athletes/" 2>/dev/null || true
 [ -d "${GEV2_ATHLETES:-/tmp/gev2/athletes}/tex" ] && cp -r "${GEV2_ATHLETES:-/tmp/gev2/athletes}/tex" "$PUB/gev2/athletes/" || true
 ls "$PUB"/gev2/athletes/a4_*.glb > /dev/null 2>&1 || echo 'gev2: no A4 athletes found (GEV2_ATHLETES or public/gev2/athletes): specs need "cast": "v32"' >&2
+[ -d "${GEV2_SEQ:-/tmp/gev2/seq}" ] && mkdir -p "$PUB/gev2/seq" && cp -rl "${GEV2_SEQ:-/tmp/gev2/seq}/." "$PUB/gev2/seq/" 2>/dev/null || true   # moving pictures of an edit ("still": "gev2/seq/<name>/####.jpg")
 for d in "$@"; do cp -r "public/$d" "$PUB/$d"; done
 node --input-type=module -e "
 import {bundle} from '@remotion/bundler';

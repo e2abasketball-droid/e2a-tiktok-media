@@ -70,7 +70,7 @@ const main = async () => {
   for (const [f, u] of [['Anton', 'anton.woff2'], ['Inter', 'inter.woff2']]) document.fonts.add(await new FontFace(f, `url(/pub/${u})`).load());
   await loadArenaTextures();
   const anim = await loadAnim(spec.anim), play: any = typeof spec.play === 'string' ? await (await fetch(`/pub/${spec.play}`)).json() : spec.play;
-  const style = styleOf(spec.style ?? 'signature', spec.overrides), light = lightOf(style.light), grade = typeof style.grade === 'string' ? GRADES[style.grade] : style.grade;
+  const style = styleOf(spec.style ?? 'signatureV2', spec.overrides), light = lightOf(style.light), grade = typeof style.grade === 'string' ? GRADES[style.grade] : style.grade;
   // World without a renderer: the ball orientation, the events and the focus come from its own methods
   const w: any = Object.create(World.prototype);
   Object.assign(w, {spec, anim, play, style, camera: new THREE.PerspectiveCamera(), ball: new THREE.Object3D()});

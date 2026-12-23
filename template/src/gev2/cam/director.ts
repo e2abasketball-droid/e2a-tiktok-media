@@ -85,6 +85,8 @@ const FALL: Record<Beat, PresetName[]> = {where: ['halfCourt', 'elevated'], acti
 /** warnings that everybody sees: worth another try */
 const UGLY = new Set(['jump-cut', 'line', 'foreground']);
 const FOCUS: Record<string, [number, number]> = {tactical: [0.05, 9], wide: [0.03, 14], aerial: [0.0, 20], action: [0.08, 4], hero: [0.08, 4.5], detail: [0.09, 2.2], intro: [0.06, 8], replay: [0.08, 4]};
+/** final art direction of each kind of piece (styles.ts) */
+const LOOK: Record<DirectorStyle, string> = {signature: 'signatureV2', cinematic: 'cinematic3d', tactical: 'tacticalPro'};
 /** (play, intel, options) -> shot list; `log` explains every decision in one line per shot */
 export const autoShots = (play: Play, intel: Intel, o: AutoOpts): {shots: AutoShot[]; story: Story; log: string[]} => {
   const s = stageOf(play, o.anim, intel), style = o.style ?? 'signature', S = o.seconds ?? 22, fps = o.fps ?? 30, y = story(s, o.key), P = plan(s, y, style), log: string[] = [], shots: AutoShot[] = [];
@@ -97,7 +99,7 @@ export const autoShots = (play: Play, intel: Intel, o: AutoOpts): {shots: AutoSh
     const build = (n: PresetName, own: boolean, least?: number, more: PresetParams = {}) => {
       const p = {...(q.p ?? {}), ...(n !== 'behindAttacker' && (names.length > 1 || !own) ? {ids: undefined} : {}), ...(own ? {} : {pitch: undefined, like: undefined, goal: undefined}), ...more};
       const m = make(n, s, {seconds, time, fps, aspect: o.aspect, after: after && {...after, min: least}, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined))}), role = PRESETS[n].role, [aperture, range] = FOCUS[role];
-      const shot: AutoShot = {anim: o.animPath ?? `gev2/anim/${play.id}.anim.json`, play, style: o.look ?? (style === 'tactical' ? 'tacticalStudio' : style), ...(o.tier ? {tier: o.tier} : {}), fps, duration: seconds, time, camera: m.keys,
+      const shot: AutoShot = {anim: o.animPath ?? `gev2/anim/${play.id}.anim.json`, play, style: o.look ?? LOOK[style], ...(o.tier ? {tier: o.tier} : {}), fps, duration: seconds, time, camera: m.keys,
         focus: [{at: 0, on: main ?? 'target', aperture, range}], cam: {beat: q.beat, role, preset: n, why: own || q.beat === 'detail' ? q.why : PRESETS[n].about, essential: essentialOf(m.framing, (c) => timeAt(time, c)), ...(q.allow ? {allow: q.allow} : {})}};
       // the director looks at his own shot with the eyes of the validator, together with the shot before
       const L = shots.length ? [shots[shots.length - 1], shot] : [shot], F = checkShots(L.map((x) => ({spec: x, stage: s})), {fps}).findings.filter((f) => f.shot === L.length);

@@ -268,6 +268,9 @@ export class Arena {
   /** 0..1 after a made basket: the stands get up */
   private cheer = {value: 0};
   private cube?: THREE.Group;
+  private base = {dim: 1, rim: new THREE.Color(0, 0, 0)};
+  private roofK = {value: 1};
+  private beamK?: {u: {value: number}; k: number};
   private led: THREE.Texture[] = [];
   private boardGlow?: THREE.MeshBasicMaterial;
   /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
@@ -279,6 +282,7 @@ export class Arena {
   constructor(cfg: ArenaCfg, o: {crowdLight: number; crowdRim?: [string, number]; beams: number; beamColor: string; density: number; focus: [number, number]}) {
     this.dim.value = o.crowdLight;
     if (o.crowdRim) this.rim.value.set(o.crowdRim[0]).multiplyScalar(o.crowdRim[1]);
+    this.base = {dim: o.crowdLight, rim: this.rim.value.clone()};
     this.sky(cfg);
     this.basket(cfg);
     if (cfg.kind === 'bowl') this.bowl(cfg, o.density);
@@ -324,7 +328,7 @@ export class Arena {
           }
           gl_FragColor = vec4(col, 1.0); }`});
     const s = this.add(new THREE.SphereGeometry(75, 24, 16), m, W(0, 14, 0));
-    s.onBeforeRender = (_g, _s, cam) => { m.uniforms.k.value = cam.layers.isEnabled(0) ? roof : 0; m.uniformsNeedUpdate = true; };   // no roof lamps in the mirror
+    s.onBeforeRender = (_g, _s, cam) => { m.uniforms.k.value = cam.layers.isEnabled(0) ? roof * this.roofK.value : 0; m.uniformsNeedUpdate = true; };   // no roof lamps in the mirror
     s.renderOrder = -10;
     s.frustumCulled = false;
     s.layers.enable(1);
@@ -729,6 +733,7 @@ export class Arena {
     const m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: {c: {value: new THREE.Color(hex)}, k: {value: 0.16 * k}},
       vertexShader: 'varying vec3 n; varying vec3 v; varying float h; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); h = -position.y / 11.0; gl_Position = projectionMatrix * mv; }',
       fragmentShader: 'varying vec3 n; varying vec3 v; varying float h; uniform vec3 c; uniform float k; void main(){ float e = pow(clamp(abs(dot(normalize(n), normalize(v))), 0.0, 1.0), 2.2); float a = e * k * pow(clamp(1.0 - h, 0.0, 1.0), 1.3) * smoothstep(0.0, 0.04, h); gl_FragColor = vec4(c * a, 1.0); }'});
+    this.beamK = {u: m.uniforms.k as {value: number}, k: 0.16 * k};
     const F = W(focus[0], focus[1], 0);
     for (const [x, y] of [[-8, -3], [-4, -3], [4, -3], [8, -3], [-8, 5.5], [8, 5.5]]) {
       const b = this.add(g, m, W(x, y, 10.8));
@@ -736,6 +741,14 @@ export class Arena {
       b.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
       b.renderOrder = 20;
     }
+  }
+
+  /** house lights (World.ts `house`): the stands, the roof lamps and the beams follow; boards and scoreboard stay on */
+  power(key: number, rim: number, hall: number) {
+    this.dim.value = this.base.dim * hall;
+    this.rim.value.copy(this.base.rim).multiplyScalar(Math.max(rim, hall));
+    this.roofK.value = hall;
+    if (this.beamK) this.beamK.u.value = this.beamK.k * key;
   }
 
   update(c: ArenaCtx) {

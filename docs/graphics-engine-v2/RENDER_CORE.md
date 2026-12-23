@@ -61,6 +61,9 @@ plus `GEV2_LOG=info` prints milliseconds per stage.
 - `camera`: the same keys as `src/t3d/camera3d.ts` (`at` in clip seconds; pitch from straight down: 9 = overhead, 52 = tactical, 80 = court level; yaw 0 = behind half court).
 - `floor[].t0 / t1`: play seconds or the name of a mark of the play; `in` / `out` = fades (0.25 s).
 - `focus`: `on` = `target`, `ball`, a player or a point; `aperture` in metres (0 = all sharp); `range` = metres around the focus that stay sharp. Without keys the style's lens is used; `false` switches it off.
+- `house`: house lights over the shot, `at` in clip seconds: `[{"at": 0, "key": 0, "rim": 0, "hall": 0.05}, {"at": 0.75, "key": 0, "rim": 1.1, "hall": 0.05}, {"at": 1.6, "key": 0, "rim": 1.1, "hall": 0.08},
+  {"at": 1.72, "key": 1, "rim": 1, "hall": 0.3}, {"at": 2.6, "key": 1, "rim": 1, "hall": 1}]`. `key` = lights with shadow, `rim` = edge lights, `hall` = ambient light, stands and roof. The LED boards stay on:
+  first the boards in the black floor, then two outlines, then the hall. Strongest in `cinematic3d` with a camera at court level.
 - `overrides` is merged into the style (any depth).
 - Several shots with hard cuts: `{"fps": 30, "shots": [spec, spec, ...]}` in the same clip script; every spec has its own `duration`,
   camera, style and play. `--range 120-239` renders a part, so long pieces can be made in segments and joined.

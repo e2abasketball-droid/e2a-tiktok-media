@@ -55,6 +55,8 @@ runs it first: a FAIL stops the export. A clean list is not an approval.
 ```
 - `shots`: the specs of `RENDER_CORE.md` §3 with a `duration`; `intel` = `<play>.intel.json` (object or public path), needed by graphics that speak about an event;
   `still` = a picture instead of the 3D render (design work, covers) or `"navy"` = the ground of the brand (under a closing card nothing 3D is rendered).
+  A path with `####` is a moving picture made elsewhere (old engine, path-traced hold), one file per frame: `"still": "gev2/seq/old-spain/####.jpg", "stillFrom": 0, "stillStep": 1,
+  "stillN": 120`. Put the files in `/tmp/gev2/seq/<name>/` (or `$GEV2_SEQ`) before the bundle is built. Transitions work with it like with any shot.
 - `cuts`: `after` = index of the shot before the cut, `type` (§5), `frames` 8-14 (each type has its own default), `args`. The two shots overlap by these frames, so the
   piece gets shorter by them. No entry = hard cut.
 - `layers`: `t0`, `t1` in seconds of the piece; `args` as in §4. A layer speaks about the shot that is seen; `shot` (index) fixes another one.
@@ -135,6 +137,7 @@ Each one is a small GLSL function over the two pictures in linear light, evaluat
 | `speedRamp` | 8 | dead time: play accelerates, jumps, lands. The time maps of both shots are ramped too | `sec`, `gain` |
 
 ## 6. Export
+Quick look at a cut, real frames with titles, effects and transitions: `python3 tools/gev2/edit_frames.py edit.json sheet.jpg --every 15 --serve <bundle>` (0.3 s per frame).
 ```bash
 cd template
 scripts/gev2-bundle.sh /tmp/gev2/bundle/mine

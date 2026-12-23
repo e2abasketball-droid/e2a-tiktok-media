@@ -265,6 +265,7 @@ export class Court {
   private tProj: THREE.CanvasTexture;
   private dirty = true;
   u: Record<string, {value: any}>;
+  private lampC?: THREE.Color;
   constructor(cfg: CourtCfg, pool: {c: [number, number]; r0: number; r1: number; min: number; lamps?: Lamps}) {
     const w: Wood = typeof cfg.wood === 'string' ? WOODS[cfg.wood] : cfg.wood;
     const [cw, ch] = floorSize();
@@ -345,6 +346,11 @@ export class Court {
     this.mesh.name = 'court';
   }
   /** call after painting this.g */
+  /** share of the roof lamps that burn (World.ts `house`): sheen of the varnish */
+  power(hall: number) {
+    this.lampC ??= (this.u.uLampC.value as THREE.Color).clone();
+    (this.u.uLampC.value as THREE.Color).copy(this.lampC).multiplyScalar(hall);
+  }
   commit(painted: number) {
     if (painted || this.dirty) this.tProj.needsUpdate = true;
     this.dirty = painted > 0;

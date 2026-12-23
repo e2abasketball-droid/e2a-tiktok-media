@@ -3,7 +3,7 @@
 // Times of cuts and layers are seconds of the piece. Two shots live at the same time only while a transition lasts.
 import React from 'react';
 import * as THREE from 'three';
-import {AbsoluteFill, Audio, continueRender, delayRender, Freeze, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, cancelRender, continueRender, delayRender, Freeze, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Play} from '../../tactical/play.ts';
 import {LOGO, LOGO_ASPECT} from '../../brand.ts';
 import {ballAt, loadAnim, P3, poseOf} from '../anim';
@@ -143,6 +143,25 @@ const Still: React.FC<{src: string; onFrame: (pic: HTMLImageElement, frame: numb
   return <Img ref={ref} src={url(src)} onLoad={() => setReady(true)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} />;
 };
 
+/** a moving picture made elsewhere: old engine, path-traced hold, plates. One file per frame, so every tab shows the same frame */
+const Frames: React.FC<{spec: EditShot; onFrame: (pic: HTMLCanvasElement, frame: number) => void}> = ({spec, onFrame}) => {
+  const frame = useCurrentFrame(), {width: W, height: H} = useVideoConfig(), ref = React.useRef<HTMLCanvasElement>(null);
+  React.useLayoutEffect(() => {
+    const k = Math.max(0, Math.min((spec.stillN ?? 1e9) - 1, Math.floor(frame * (spec.stillStep ?? 1) + 1e-6))), u = url(spec.still!.replace(/#+/, (m) => String((spec.stillFrom ?? 0) + k).padStart(m.length, '0')));
+    const h = delayRender(`gev2 edit: picture ${u}`, {timeoutInMilliseconds: 60000}), im = new Image();
+    let on = true;
+    im.onload = () => {
+      const g = ref.current?.getContext('2d');
+      if (on && g) { const z = Math.max(W / im.width, H / im.height), w = im.width * z, q = im.height * z; g.imageSmoothingQuality = 'high'; g.drawImage(im, (W - w) / 2, (H - q) / 2, w, q); onFrame(ref.current!, frame); }
+      continueRender(h);
+    };
+    im.onerror = () => cancelRender(new Error(`gev2 edit: picture ${u} not found (stillN = number of files)`));
+    im.src = u;
+    return () => { on = false; continueRender(h); };
+  }, [frame, spec.still, spec.stillFrom, spec.stillStep, spec.stillN, W, H, onFrame]);
+  return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />;
+};
+
 const Layer: React.FC<{l: EditLayer; tl: Timeline; data: ShotData[]; safe: LayerCtx['safe']; W: number; H: number}> = ({l, tl, data, safe, W, H}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps, t0 = l.t0 ?? 0, t1 = l.t1 ?? tl.total / fps;
   if (t < t0 - 1e-6 || t >= t1 - 1e-6) return null;
@@ -176,7 +195,7 @@ export const Gev2Edit: React.FC<EditSpec> = (e) => {
     <AbsoluteFill style={{backgroundColor: '#04070F', overflow: 'hidden'}}>
       {tl.slots.map((s) => { const z = tl.trans.find((t) => t.i === s.i && TRANSITIONS[t.type]?.freeze), at = z ? z.from - s.from : 0; return (
         <Sequence key={s.i} from={s.from} durationInFrames={s.n} layout="none">
-          <Freeze frame={at} active={(f) => !!z && f >= at}><AbsoluteFill>{data[s.i].spec.still === 'navy' ? <Ground onFrame={hand[s.i]} /> : data[s.i].spec.still ? <Still src={data[s.i].spec.still!} onFrame={hand[s.i]} /> : <Gev2Scene spec={data[s.i].spec} onFrame={hand[s.i]} />}</AbsoluteFill></Freeze>
+          <Freeze frame={at} active={(f) => !!z && f >= at}><AbsoluteFill>{data[s.i].spec.still === 'navy' ? <Ground onFrame={hand[s.i]} /> : data[s.i].spec.still?.includes('##') ? <Frames spec={data[s.i].spec} onFrame={hand[s.i]} /> : data[s.i].spec.still ? <Still src={data[s.i].spec.still!} onFrame={hand[s.i]} /> : <Gev2Scene spec={data[s.i].spec} onFrame={hand[s.i]} />}</AbsoluteFill></Freeze>
         </Sequence>
       ); })}
       <Mixer bus={bus} tl={tl} data={data} tr={tr} />
