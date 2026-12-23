@@ -13,7 +13,7 @@ exists. Another play = one entry in LESSON (three marks and eight short texts).
 
 SHOT TABLE (beats of 0.48 s)
  #  name      beats  what the viewer gets                             why                                camera                              words
- 1  question    4    the decision in slow motion, then back to the    a question on a picture that        what he sees: ball near, help in     the question (complete in
+ 1  question    4    the decision stands still, then back to the      a question on a picture that        what he sees: ball near, help in     the question (complete in
                      start (last beat)                                hides the answer                    front of him, the far corner         the first frame: the cover)
  2  act         6    the drive; on beat 3 one defender leaves his     the cause of everything: the        behind the attacker, drives with     who has to help
                      man: slow, all others step back, HELP            loudest second of the film          him
@@ -151,7 +151,7 @@ def axes(yaw, pitch):
 
 def fit(P, yaw, pitch, fov, safe=(0.05, 0.05, 0.12, 0.2), rest=0.5, rad=0.1, asp=9 / 16):
     """nearest camera with this view that keeps all points inside the safe area (left, right, top, bottom); closed form.
-    rest = where the group sits when there is room left: 0 = high in the picture, 1 = low"""
+    rest = where the group sits when there is room left: 0 = low in the picture, 1 = high"""
     f, u, r = axes(yaw, pitch)
     T = math.tan(math.radians(fov) / 2)
     sl, sr, st, sb = safe
@@ -267,7 +267,8 @@ class Piece:
         ta, tf = s.t_act + 0.15, s.t_freeze
         p1, p2 = s.first, s.last
         # chosen by the size of the players that matter (search over yaw, pitch, lens): a long lens from far away keeps the far group large as well
-        q = fit(run([s.handler, s.helper, s.open_man, s.shooter, mark[0]], tf - 0.07, tf), k * 64, 71, 38, (0.05, 0.06, 0.38, 0.14), rest=0.4)   # the answer is in the picture, far away; the beaten man stands beside the ball, not before it
+        # the answer is in the picture, far away; the beaten man stands beside the ball, not before it; the camera is on its way round already while the question is asked
+        q0, q = (fit(run([s.handler, s.helper, s.open_man, s.shooter, mark[0]], tf), k * y, 72, 38, (0.05, 0.06, 0.38, 0.14), rest=0.4) for y in (73, 63))
         a = fit(run([*s.touch, s.near_ball, s.helper], ta) + R, k * 42, 67, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)
         b = fit(run([s.handler, s.near_ball, s.helper], tf - 0.7, tf - 0.2, tf) + R, k * 38, 67, 42, (0.07, 0.07, 0.07, 0.27), rest=0.85)      # it drives with him
         m = [fit(run([s.handler, s.near_ball, s.helper, mark[0]], tf) + RIM, k * y, 61, 40, (0.07, 0.07, 0.10, 0.24)) for y in (-12, -48)]      # on the way round ball, help and the next defender stay in the picture
@@ -278,7 +279,7 @@ class Piece:
         arc = [list(s.ball(t)) for t in np.linspace(s.shot['t0'], s.make, 12)]
         e = fit(run([s.shooter, mark[-1]], p2['t1'], s.shot['t0']) + arc + R, k * -74, 77, 40, (0.05, 0.08, 0.065, 0.25), rest=0.6)
         e['dist'] = max(e['dist'], 9.0)                                # room for the floor, also when the shot is a layup
-        return q, a, b, m, c, d, e
+        return q0, q, a, b, m, c, d, e
 
     def take(self):
         """question, drive, frozen picture, both passes and the shot without a cut"""
@@ -286,15 +287,15 @@ class Piece:
         d, ac, fz, ps, ex, lv = T['extra'][1], T['act'][0], T['freeze'][0], T['pass'][0], T['extra'][0], self.leave
         p1, p2, sh = s.first, s.last, s.shot
         fly, go, tf = s.make - sh['t0'], self.release, s.t_freeze
-        # ---- time: the decision in slow motion, back to the start, full speed, slow while he leaves his man, still, slow while the defence runs, full speed for the shot
-        time = [[0, tf - 0.07], [ac - 0.55, tf], [ac - 0.04, s.t_act]]
+        # ---- time: the decision stands still (the ball is over his head: everybody can see it), back to the start, full speed, slow while he leaves his man, still, slow while the defence runs, full speed for the shot
+        time = [[0, tf - 0.006], [ac - 0.55, tf], [ac - 0.04, s.t_act]]
         if s.help:
             time += [[lv - 0.06, s.help['t0'] - 0.1], [lv + 0.82, s.help['t0'] + 0.32]]
         time += [[fz - 0.3, tf - 0.2], [fz, tf], [ps - 0.3, tf + 0.004], [ps, p1['t0']], [ps + 5 * b * (p1['t1'] - p1['t0']) / (p2['t0'] - p1['t0']), p1['t1']],
                  [ex, p2['t0']], [ex + 2 * b, p2['t1']], [go - (sh['t0'] - p2['t1'] - 0.06) * 0.9, p2['t1'] + 0.06], [go, sh['t0']], [go + fly, s.make], [d, s.make + d - go - fly]]
-        q, a, bb, m, c, dd, e = self.poses()
-        legs = [(ac - 0.6, ac + 0.35, a), (ac + 0.6, fz, bb), (fz - 0.35, fz + 1.7 * b, m[0]), (fz + 0.1 * b, fz + 2.9 * b, m[1]), (fz + 1.2 * b, fz + 3.9 * b, c), (ps, ps + 4 * b, dd), (ex + 1.5 * b, go + 0.1, e)]
-        cam = moves(q, legs, d, 0.004)
+        q0, q, a, bb, m, c, dd, e = self.poses()
+        legs = [(-0.9, ac - 0.4, q), (ac - 0.7, ac + 0.18, a), (ac + 0.6, fz, bb), (fz - 0.35, fz + 1.7 * b, m[0]), (fz + 0.1 * b, fz + 2.9 * b, m[1]), (fz + 1.2 * b, fz + 3.9 * b, c), (ps, ps + 4 * b, dd), (ex + 1.5 * b, go + 0.1, e)]
+        cam = moves(q0, legs, d, 0.004)
         return self.spec(d, time, cam, {'role': 'tactical', 'why': 'one take: what he sees, back to the start, behind the attacker, round to the weak side while time stands still, behind the shooter', 'allow': ['speed'], 'essential': self.essential()},
                          **self.graphics(cam, time, go))
 
@@ -409,8 +410,9 @@ class Piece:
                   {'kind': 'pass', 'from': p2['from'], 'to': p2['to'], 'n': 2, 'bend': self.bend(p2, p2['t1'])}]
         who = list(dict.fromkeys([s.handler, s.helper, c1['d'], c2['d'], *(p['to'] for p in s.passes)]))
         P = [q for i in who for t in (s.t_freeze, p1['t1'], p2['t1']) for q in s.body(i, t)] + s.body(s.handler, t0) + [[*(s.at(i, p2['t1']) + (x, 0)), 0] for i in (s.open_man, s.shooter) for x in (-0.8, 0.8)] + [[*s.at(l['id'], t), 0] for l in steps if 'id' in l for t in np.linspace(l['from'], l['to'], 6)] + RIM
-        near = fit(P, 0, 40, 30, (0.05, 0.05, 0.36, 0.2), rest=0.3)
-        cam = moves(near, [], d, 0.008)
+        near = fit(P, 0, 40, 30, (0.05, 0.05, 0.36, 0.2), rest=0.5)
+        up = fit(P, 0, 40, 30, (0.05, 0.05, 0.1, 0.3), rest=0.45)      # in the middle while the steps run; it sinks when the sentence needs the room
+        cam = moves(up, [(2.1 * b, 3.5 * b, near)], d, 0.008)
         if s.help:                                                     # beside his way, not on a pass
             at = lambda i, t: s.at(i, t)
             lines = lambda t: [(at(p['from'], p['t0']), at(p['to'], p['t1'])) for p in s.passes]
@@ -454,7 +456,7 @@ class Piece:
 
 
 class Chain(Piece):
-    """the idea alone, 15 beats, one camera place that walks half a step: help -> next pass -> open man. For any play in which a pass follows a help"""
+    """the idea alone, 15 beats, one camera that looks for its own best place: help -> next pass -> open man. For any play in which a pass follows a help"""
     PARTS = {'act': 5, 'freeze': 4, 'pass': 3, 'finish': 3}
 
     def __init__(self, story, tier=None):
@@ -464,8 +466,27 @@ class Chain(Piece):
             t += n * self.b
         self.end, self.log = round(t, 4), []
 
+    def look(self, ids, times, extra, pitch, fov, safe, near=None):
+        """the direction from which these players are large and nobody stands before them (search over the half circle on the side of the attack), not far from the last one"""
+        s, best = self.s, None
+        for yaw in range(-88, 89, 4):
+            r = fit([q for i in ids for t in times for q in s.body(i, t)] + extra, yaw, pitch, fov, safe, rest=0.9)
+            f = axes(yaw, pitch)[0]
+            hid = 0.0
+            for t in times:
+                box = {i: bounds(r, s.body(i, t)) for i in s.J}
+                deep = {i: float(np.mean(s.body(i, t), 0) @ f) for i in s.J}
+                for i in ids:
+                    x0, y0, x1, y1 = box[i]
+                    hid += max([0.0] + [max(0, min(x1, q[2]) - max(x0, q[0])) * max(0, min(y1, q[3]) - max(y0, q[1])) / ((x1 - x0) * (y1 - y0)) for j, q in box.items() if j != i and deep[j] < deep[i] - 0.2])
+            size = min(bounds(r, s.body(i, times[-1]))[3] - bounds(r, s.body(i, times[-1]))[1] for i in ids)
+            v = size - 0.12 * hid / len(times) - (0.0006 * abs(yaw - near) if near is not None else 0)
+            if best is None or v > best[0]:
+                best = (v, r)
+        return best[1]
+
     def edit(self):
-        s, T, b, L, k = self.s, self.T, self.b, self.s.L, self.s.side
+        s, T, b, L = self.s, self.T, self.b, self.s.L
         fz, ps, fi, end = T['freeze'][0], T['pass'][0], T['finish'][0], self.end
         p, sh, tf = s.last, s.shot, s.t_freeze
         # the helper leaves when he is nearest to his man for the last time
@@ -475,16 +496,15 @@ class Chain(Piece):
         lv, fly = 2 * b, s.make - p['t1']
         t0 = t_leave - lv * 0.55
         time = [[0, t0], [lv, t_leave], [lv + 0.8, t_leave + 0.32], [fz - 0.25, tf - 0.14], [fz, tf], [ps - 0.3, tf + 0.004], [ps, p['t0']], [fi, p['t1']], [fi + fly, s.make], [end, s.make + max(0, end - fi - fly)]]
-        B, R = s.body, RIM + BOARD
-        run = lambda ids, *q: [x for i in ids for t in q for x in B(i, t)]
-        yaw = L.get('yaw', (-42, -56, -58))
-        a = fit(run([s.handler, s.helper, s.open_man], t0, t_leave, tf) + R, k * yaw[0], 65, 38, (0.07, 0.08, 0.08, 0.27), rest=0.9)
-        c = fit(run([s.handler, s.helper, s.open_man], tf) + R, k * yaw[1], 65, 38, (0.07, 0.08, 0.08, 0.27), rest=0.9)
-        e = fit(run([s.shooter, s.helper], p['t1'], sh['t0']) + [list(s.ball(t)) for t in np.linspace(sh['t0'], s.make, 8)] + R, k * yaw[2], 72, 38, (0.07, 0.1, 0.08, 0.27), rest=0.9)
-        cam = moves(a, [(0.3, fz + 1.5 * b, c), (ps + 0.3 * b, fi + b, e)], end, 0.004)
+        three, rim = [s.handler, s.helper, s.open_man], RIM + BOARD
+        safe = (0.07, 0.08, 0.08, 0.27)
+        a = self.look(three, (t0, t_leave, tf), rim, 67, 36, safe)
+        c = self.look(three, (t_leave, tf), rim, 67, 36, safe, near=a['yaw'])
+        e = self.look([s.shooter, s.helper], (p['t1'], sh['t0'], s.make), [list(s.ball(t)) for t in np.linspace(sh['t0'], s.make, 8)] + rim, 73, 38, safe, near=c['yaw'])
+        cam = moves(a, [(0.3, fz + 0.5 * b, c), (ps + 0.5 * b, fi + b, e)], end, 0.004)
         floor, fx = [], [{'fx': 'trail', 'args': {}, 'clip': [ps, fi + 0.3]}]
         floor.append({'painter': 'helpStep', 'args': {'d': s.helper, 'man': s.open_man, 't0': round(t_leave, 3), 't1': round(tf, 3)}, 'clip': [lv, fz + 0.2], 'in': 0.04, 'out': 0.25})
-        self.number(floor, cam, time, s.helper, s.open_man, [fz + b, fi + 0.35], size=0.62, room=True)
+        self.number(floor, cam, time, s.helper, s.open_man, [fz + b, fi + 0.06], size=0.72, room=True)
         play, still = {'key': 0.85, 'rim': 1, 'hall': 0.9}, {'key': 0.5, 'rim': 0.9, 'hall': 0.55}
         house = [{'at': 0, **play}, {'at': fz - 0.1, **play}, {'at': fz + b, **still}, {'at': ps + 2 * b, **still}, {'at': fi + 0.5 * b, 'key': 0.95, 'rim': 1, 'hall': 1}]
         shot = self.spec(end, time, cam, {'role': 'tactical', 'why': 'help, next pass, open man', 'allow': ['speed'], 'essential': [{'ids': [s.handler, s.helper, s.open_man], 't0': t0, 't1': p['t1']}, {'ids': [s.shooter], 't0': p['t1'], 't1': s.make}]},
