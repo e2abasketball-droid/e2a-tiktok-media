@@ -53,7 +53,7 @@ PIECE = {
         # the read of this play is one pass. The corner has a chance too (0.29 against 0.43), but with him in the picture everybody is small (14 % of the height instead of 22 %)
         'options': ['pass O5'],
         # the basket stays over the play, the ball goes to the right and comes back to the rim; the second angle and the replay look from the other side
-        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -65}, 'read': {'yaw': -5}, 'payoff': {'yaw': [-60, -30]}, 'second': {'yaw': 155}, 'replay': {'yaw': 120}},
+        'cam': {'cause1': {'yaw': [10, 18]}, 'cause2': {'yaw': -80}, 'read': {'yaw': -8}, 'payoff': {'yaw': [-60, -30]}, 'second': {'yaw': 155}, 'replay': {'yaw': 112}},
     },
 }
 # default lines: what a coach says about this kind of event
@@ -149,13 +149,13 @@ def build(pid):
     # 3 second cause: who hits whom. The hit is the middle of the shot, the light on the floor starts with it
     how = ('screenDetail', {'ids': pair(b), 'key': b['t0'], 'pitch': [79, 82], 'fov': [46, 50], 'goal': 0.64, 'max': 0.74, 'min': 0.5, 'push': 0.04, 'safe': {**LOW, 't': 0.185}, 'allow': ['contact']}) if screen(b) else ('elevated', {'ids': p.close([p.holder(b['t0']), *pair(b)], b['t0'] + 0.3), 'rim': True, 'yaw': [-60, 60], **near, 'safe': LOW, **writes_at(b)})
     shot('cause2', 2.0, slow_b, *how, b['text'], [mark(b, [1.0 if screen(b) else 0.5, 2.0])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.07 if screen(b) else 0.05, 'range': 3 if screen(b) else 9}])
-    # 4 the read: time stands still, his real options, one locks. The arc is the way the ball really flies, its ring lies where it is caught
+    # 4 the read: time stands still, his real options, one locks. The arc is the way the ball really flies, its ring lies where it is caught: both ends of it stay in the picture
     real = ps is not end and d['geometry']['taken'] == f"pass {ps['to']}"
     catch = p.at(ps['to'], ps['t1']) if real else None
     arc = p.real_arc(ps) if real else {}
     seen = list(dict.fromkeys([ball, *receivers, *(x for x in (pair(b) if screen(b) else []) if math.dist(p.at(x, freeze), p.at(ball, freeze)) < 5)]))      # and the two of the screen that opened it
     runs = real and math.dist(catch, p.at(ps['to'], freeze)) > 0.9
-    shot('read', hold, keys((0, r0), (run, freeze), (hold - 0.36, freeze), (hold, ps['t0'] - 0.012)), 'elevated', {'ids': seen, 'rim': True, 'yaw': [-75, 75], **near, 'pitch': [70, 75], 'like': {'pitch': 72}, 'safe': {'b': 0.31}, **({'points': [[*catch, 0.1], arc['to']] if arc else [[*catch, 0.1]]} if real else {}), 'moves': [{'move': 'pushIn', 'k': 0.05, 't0': run}], **({'allow': ['contact']} if screen(b) else {})}, d['text'],
+    shot('read', hold, keys((0, r0), (run, freeze), (hold - 0.36, freeze), (hold, ps['t0'] - 0.012)), 'elevated', {'ids': seen, 'rim': True, 'yaw': [-75, 75], **near, 'pitch': [70, 75], 'like': {'pitch': 72}, 'safe': {'b': 0.31}, **({'points': [*([round(catch[0] + 0.5 * i, 2), round(catch[1] + 0.5 * j, 2), 0.05] for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))), *([arc['to']] if arc else [])]} if real else {}), 'moves': [{'move': 'pushIn', 'k': 0.05, 't0': run}], **({'allow': ['contact']} if screen(b) else {})}, d['text'],
          [{'effect': 'decisionTree', **({'event': d['id']} if d['id'] else {'players': d['players'], 't': [d['t0'], d['t1']]}), 'geometry': {'options': options, 'taken': d['geometry']['taken']}, 'clip': [run, hold - 0.12], 'frozen': True, 'calm': 0.72, 'beat': 'read', 'set': {'decisionTree': {'options': tree(p, d, options, ps if real else None), 'lock': 2.0 - run}, 'passArc': {'lock': 2.0 - run, **arc}}, 'light': pair(b) if screen(b) else pair(b)[:1]},
           *([{'effect': 'ghostRoute', 'players': [ps['to']], 't': [freeze, ps['t1']], 'clip': [run + 0.55, hold - 0.12], 'calm': False, 'beat': 'read'}] if runs else [])], focus=[{'at': 0, 'on': 'target', 'aperture': 0.04, 'range': 12}])
     # 5 the payoff: pass and finish, only the ball draws. The longest and the largest picture

@@ -116,7 +116,7 @@ Times in seconds of the piece. `on` = player id, `"ball"`, `"rim"`, `[x, y]` or 
 | `decision` | `{"event": {"type": "decision", "players": ["O1"]}}` | gold corners close around the moment, then the choice |
 | `mark` | `{}` | small logo in the corner |
 | `lineup` | `{"items": [{"id": "O1", "role": "Point guard", "line": "1.88 m", "at": 0}, ...]}` | one player after the other: number, position, one fact; `at` = second of the layer |
-| `closing` | `{"line": "Read it. Then play it."}` | last card: navy, logo, MORE THAN A GAME. Give it 2.2 s or more and put a `"still": "navy"` shot under it. Over a dark hall: `ground: false`, with `w`, `y` (logo) and `pace` |
+| `closing` | `{"line": "Read it. Then play it."}` | last card: navy, logo, MORE THAN A GAME. Give it 2.2 s or more and put a `"still": "navy"` shot under it. Over a dark hall: `ground: false`, with `w`, `y` (logo) and `pace`. No empty frame at the end of a reel: start the layer `cover` / `pace` seconds before the navy still and let the logo draw itself while the navy rises (`"cover": 0.9, "logoAt": -0.7`) |
 
 ## 5. Transitions
 Each one is a small GLSL function over the two pictures in linear light, evaluated 10 to 28 times inside the shutter of every frame: what travels is really blurred (focusShift, freezeFlash and woodGrain do not travel).
