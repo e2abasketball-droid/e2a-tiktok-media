@@ -136,7 +136,7 @@ python3 ../tools/gev2/kit.py sheet equipaciones ropa.jpg --serve $B --cols 3
 ```
 4. En la receta: `"kits": "albor"`.
 
-**¿Ataque de azul o de blanco?** Medido desde la cámara táctica (`LOOK.md`, distancia de color al suelo, más es mejor): sobre la madera, azul 63 y blanco 35; dentro de la zona pintada, azul 22 y blanco 58.
+**¿Ataque de azul o de blanco?** Medido desde la cámara táctica (`LOOK.md`, distancia de color al suelo, más es mejor): sobre la madera, azul 59 y blanco 32; dentro de la zona pintada, azul 22 y blanco 58.
 Si la jugada acaba en la zona o hay muchos planos cercanos, viste el ataque de blanco: `"kits": "e2a-blanco"` en la receta.
 
 Regla de oro: un equipo claro contra uno oscuro. No juntar `white` con `lab` ni `navy` con `black`. Si la camiseta se pierde sobre la zona, aclara **la zona**, no la camiseta.
