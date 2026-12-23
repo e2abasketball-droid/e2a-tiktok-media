@@ -26,11 +26,16 @@ Reel used: `e2a-zone-offense-remaster` (frames 352, 430 = tactical view; 530, 69
 | C19 | Stand of a professional basket (`ball/stand.ts`): tapered arm with lettering, two lower arms, gas spring, plates, bolts, aluminium frame, piping on the pads; navy #16305F | The black beam across the finishes is gone, but under the warm lamps this navy turns grey-black and the rails behind the glass cross the small square | changed |
 | C20 | Same, arm #1C4A9C, cooler aluminium, no rail behind the small square | Reads as painted steel of the house from all four cameras; the chrome rod ends in one white pixel spot | changed |
 | C21 | Same, rod goes into the arm, rougher chrome | No spot; same picture at 690, 868, 925, 960 and in the wide view; no measurable cost | yes |
+| C22 | Lights as in C18, but over the paint seen from above (hook) and at eye level (second finish) next to the brief's own words ("avoid the look of a mirror or of a wet floor") | A haze on the blue paint from above and stripes like water in front of the shooter | changed |
+| C23 | Same, strength 10, cap 0.3, varnish cap 0.45 | From above only a breath of light; at eye level two soft stripes, letters and legs still come back | yes (strength 12 and 14) |
+| C24 | Same, strength 6, cap 0.24 | Clean, but the floor is nearly the one of V2.1 again | no |
+| C25 | Court, board and ring measured on the picture (`tools/gev2/qc/scale.py`, 17 measures of the FIBA rules) | No edge more than 1 cm from the rule; the ring stands 8 mm high (its middle, not its top, is at 3.05) | kept as a test |
+| C26 | Picture drawn at 1.5 and at 2 times the size and reduced (`px`) | Smoother net, hands, numbers and soft shadows without grain; 2 is only a little better than 1.5 | 1.5 for the wide views of a final |
 
 **Values** (options of `CourtCfg`, off by default: a style that does not name them draws exactly as before)
 
-- wide: `wood courtMaple, panels {tone .05, seam .3}, varnish {cap .42, fade 1.1, mirror 1, paint .8}, banks {k 36, blur .045, cap .42, hx .4, hy 1.1, field [16, 34]}`
-- close: `panels {tone .05, seam .3}, varnish {cap .6, fade 1.6, mirror 1.2, paint .9}, banks {k 48, blur .045, cap .55, hx .4, hy 1.1, field [16, 34]}`
+- wide: `wood courtMaple, panels {tone .05, seam .3}, varnish {cap .42, fade 1.1, mirror 1, paint .8}, banks {k 14, blur .04, cap .3, hx .4, hy 1.1, field [16, 34]}`
+- close: `panels {tone .05, seam .3}, varnish {cap .45, fade 1.3, mirror 1.1, paint .8}, banks {k 12, blur .035, cap .32, hx .4, hy 1.1, field [16, 34]}`
 
 Both also take `arena {hoop: 'pro'}` (C21). They are in `tools/gev2/pieces/looks.json`; `tools/gev2/pieces/upgrade.py edit.json new.json --look v3` puts them on any finished edit.
 
