@@ -14,6 +14,14 @@ screen      authored screens: seconds from the authored start to the last foot d
             trunk_gap = smallest one between the trunks (with shoulders) from 0.1 s before to 0.45 s after the contact, touch_s = seconds in which it
             is between -2 and +3 cm, body_gap and body_s = the same for the whole bodies (a man who goes under a screen meets it with hip and thigh)
 overlap     frames in which two bodies are more than 3 cm inside each other (trunk, head, thighs, shins)
+helpers     a defender who comes to the ball of somebody else (guard.py): hips (share of standing), trunk (degrees), highest hand over its shoulder (m),
+            angles of chest and head to the ball (degrees), all medians while he comes, and the largest speed
+closeouts   first = seconds from the release until he runs at the receiver, flight = speed at the catch against the largest one while the ball flew, chest0 and chest1 =
+            angle of his chest to the receiver at release and arrival, hand and hip = at the arrival, steps = feet that land in the last 0.5 s
+defence     per defender until the last shot: hips, trunk, share of the time with both hands more than 0.40 m under the shoulders (runs do not count), share of
+            frames that come from somebody who dribbled, head to ball or man (degrees, the nearer one)
+waiting     per attacker without the ball who stands: way of the pelvis (m/s), knee (degrees), highest hand under its shoulder (m), steps per second
+alerts      what a coach would stop the video for: upright, low hands, back to the ball, late, slows down, ball clip, statue
 """
 import argparse
 import json
@@ -25,7 +33,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..'))]
 from anim import ROOT, Anim, Rig  # noqa: E402
-from mx import gauss, segdist  # noqa: E402
+from mx import gauss, qconj, qmul, segdist, wrap, yaw_of  # noqa: E402
 from plan import contacts  # noqa: E402
 from touch import BODY as SKIN, TRUNK, pair_gap  # noqa: E402
 from track import sample_track  # noqa: E402
@@ -62,6 +70,89 @@ def contact_at(A, a, b, c, n):
         g = pair_gap(A, a, b, f, parts, parts)[0]
         out[name] = round(float(g[m].min()), 3)
         out[sec] = round(float(((g >= TOUCH[0]) & (g <= TOUCH[1])).sum()) * 2 / FPS, 2)
+    return out
+
+
+def _tags(p, n):
+    out = [''] * n
+    r = p.tags or []
+    for i, (a, v) in enumerate(r):
+        out[a:r[i + 1][0] if i + 1 < len(r) else n] = [v] * ((r[i + 1][0] if i + 1 < len(r) else n) - a)
+    return out[:n]
+
+
+def guards(A, play, J, H):
+    """the defence: helpers, close-outs, hands and hips of everybody, attackers who wait"""
+    import guard as GD
+    n = A.n
+    root = {k: J[k]['pelvis'][:, :2] for k in A.players}
+    G = GD.read(play, root, A.ball.pos, n)
+    man = {p['id']: p.get('guards') for p in play['players']}
+    end = min([int(round(e['t0'] * FPS)) for e in play['ball'] if e['type'] in ('shot', 'layup')] + [n])
+    out = {'helpers': [], 'closeouts': [], 'defence': [], 'waiting': [], 'alerts': []}
+    f = np.arange(n)
+    M = {}
+    for k, p in A.players.items():
+        Rg = Rig.get(p.rig)
+        qc = qmul(p.q, np.broadcast_to(qconj(Rg.R), p.q.shape))
+        up = J[k]['neck'] - J[k]['pelvis']
+        fl = []
+        for s in 'LR':
+            u, w = J[k]['hip' + s] - J[k]['kn' + s], J[k]['an' + s] - J[k]['kn' + s]
+            fl.append(180 - np.degrees(np.arccos(np.clip((u * w).sum(1) / np.linalg.norm(u, axis=1) / np.linalg.norm(w, axis=1), -1, 1))))
+        M[k] = dict(hip=J[k]['pelvis'][:, 2] / H[k], lean=np.degrees(np.arccos(np.clip(up[:, 2] / np.linalg.norm(up, axis=1), -1, 1))),
+                    hand=np.maximum(J[k]['wrL'][:, 2] - J[k]['shL'][:, 2], J[k]['wrR'][:, 2] - J[k]['shR'][:, 2]), chest=yaw_of(qc[:, Rg.index['chest']]),
+                    head=yaw_of(qc[:, Rg.index['head']]), v=GD.track_speed(root[k]), knee=np.minimum(*fl), tag=_tags(p, n),
+                    land=np.stack([np.concatenate([[False], ~pl[:-1] & pl[1:]]) for pl in (planted(J[k], s) for s in 'LR')], 1))
+    to = lambda k, x: np.arctan2(*(x - root[k]).T[::-1])                                                     # noqa: E731
+    off = lambda y, a: np.degrees(np.abs(wrap(y - a)))                                                       # noqa: E731
+    r2 = lambda x, d=2: round(float(x), d)                                                                   # noqa: E731
+    ball = A.ball.pos[:, :2]
+    for k, r, f0, f1, arr in GD.closeouts(play, root, n):
+        m = M[k]
+        d = np.linalg.norm(root[r] - root[k], axis=1)
+        closing = -np.gradient(gauss(d[:, None], 3)[:, 0]) * FPS
+        go = np.where(closing[f0:arr + 1] > 0.8)[0]
+        to_r = to(k, root[r])
+        x = dict(who=k, to=r, t=r2(f0 / FPS), first=r2(go[0] / FPS) if len(go) else None, arrive=r2((arr - f1) / FPS), flight=r2(m['v'][f1] / max(m['v'][f0:f1 + 1].max(), 1e-6)),
+                 vmax=r2(m['v'][f0:arr + 1].max(), 1), chest0=int(off(m['chest'], to_r)[f0]), chest1=int(off(m['chest'], to_r)[arr]), hand=r2(m['hand'][max(0, arr - 4):arr + 14].max()),
+                 hip=r2(m['hip'][max(0, arr - 12):arr + 12].min()), steps=int(m['land'][max(0, arr - 26):arr + 5].sum()))
+        out['closeouts'].append(x)
+        for bad, word in ((x['hand'] < 0.10, 'low hands'), (x['hip'] > 0.88, 'upright'), (x['first'] is None or x['first'] > 0.35, 'late'), (x['flight'] < 0.55, 'slows down')):
+            if bad:
+                out['alerts'].append(f'{word}: close-out of {k} to {r} at {x["t"]} s')
+    for k in A.players:
+        m, g = M[k], G[k]
+        if g.team == 'X':
+            c = np.diff(np.concatenate([[0], ((g.help > 0.5) & (m['v'] > 0.7) & (f < end)).astype(int), [0]]))
+            for a, b in zip(np.where(c == 1)[0], np.where(c == -1)[0]):
+                if b - a < 18 or g.dist[min(b, n - 1)] > 2.6 or g.dist[a] - g.dist[a:b].min() < 0.8:
+                    continue
+                w = slice(a, b)
+                x = dict(who=k, t=[r2(a / FPS), r2(b / FPS)], hip=r2(np.median(m['hip'][w])), lean=int(np.median(m['lean'][w])), hand=r2(np.median(m['hand'][w])),
+                         chest=int(np.median(off(m['chest'], to(k, ball))[w])), head=int(np.median(off(m['head'], to(k, ball))[w])), vmax=r2(m['v'][w].max(), 1))
+                out['helpers'].append(x)
+                for bad, word in ((x['hip'] > 0.90 and x['lean'] < 14, 'upright'), (x['hand'] < -0.35, 'low hands'), (x['head'] > 50, 'back to the ball')):
+                    if bad:
+                        out['alerts'].append(f'{word}: help of {k} at {x["t"][0]} s')
+            w = f < end
+            slow = w & (m['v'] < 3.0)
+            look = np.minimum(off(m['head'], to(k, ball)), off(m['head'], to(k, root[man[k]])) if man.get(k) in root else 360)
+            clip = np.array([t.startswith('dribble') for t in m['tag']])
+            x = dict(who=k, hip=r2(np.median(m['hip'][slow])) if slow.any() else None, lean=int(np.median(m['lean'][w])), low=r2((m['hand'][slow] < -0.40).mean()) if slow.any() else 0.0, clip=r2(clip[w].mean()), look=int(np.median(look[w])))
+            out['defence'].append(x)
+            for bad, word in ((x['low'] > 0.5, 'low hands'), (x['clip'] > 0.02, 'ball clip')):
+                if bad:
+                    out['alerts'].append(f'{word}: {k}')
+        else:
+            free = np.array([A.ball.holder(i) != k for i in range(n)])
+            w = free & (m['v'] < 1.4) & (f < end)
+            if w.sum() < 60:
+                continue
+            x = dict(who=k, seconds=r2(w.sum() / FPS, 1), moves=r2(np.median(m['v'][w])), knee=int(np.median(m['knee'][w])), hand=r2(np.median(m['hand'][w])), steps=r2(m['land'][w].sum() / (w.sum() / FPS)))
+            out['waiting'].append(x)
+            if x['moves'] < 0.05 and x['steps'] < 0.2:
+                out['alerts'].append(f'statue: {k}')
     return out
 
 
@@ -150,6 +241,8 @@ def judge(A, play):
             if len(bad):
                 out['overlap'].append(dict(a=a, b=b, frames=len(bad), depth=round(float(-g.min()), 3), t=[round(float(bad[0]) / FPS, 2), round(float(bad[-1]) / FPS, 2)], worst=round(float(g.argmin()) / FPS, 2)))
     out['overlap_frames'] = int(sum(o['frames'] for o in out['overlap']))
+    if any(p.get('guards') for p in play['players']):
+        out.update(guards(A, play, J, H))
     return out
 
 
@@ -166,9 +259,11 @@ def main():
             r = judge(A, json.load(fh))
         R.append(r)
         print('==', r['play'], os.path.dirname(f))
-        for k in ('contests', 'finish', 'stance', 'screens', 'overlap'):
-            for x in r[k]:
-                print('  %-8s' % k, ' '.join(f'{a}={b}' for a, b in x.items()))
+        for k in ('contests', 'finish', 'stance', 'screens', 'overlap', 'closeouts', 'helpers', 'defence', 'waiting'):
+            for x in r.get(k, ()):
+                print('  %-9s' % k, ' '.join(f'{a}={b}' for a, b in x.items()))
+        for x in r.get('alerts', ()):
+            print('  ALERT    ', x)
     if a.json:
         with open(a.json, 'w') as fh:
             json.dump(R, fh, indent=1)

@@ -60,8 +60,9 @@ def closeouts(play, tr, n):
             if best is None or d[w].min() < best[0]:
                 v = track_speed(tr[k])
                 a = f1 + int(np.argmin(d[w]))
-                slow = np.where(v[max(f0 + 8, f1 - 12):a + 1] < 1.0)[0]
-                near = np.where(d[max(f0 + 8, f1 - 12):a + 1] < d[w].min() + 0.25)[0]
+                e_ = slice(max(f0 + 8, f1 - 12), a + 1)
+                slow = np.where((v[e_] < 1.0) & (d[e_] < d[w].min() + 0.9))[0]                  # a pause on the way is not the arrival
+                near = np.where(d[e_] < d[w].min() + 0.25)[0]
                 arr = max(f0 + 8, f1 - 12) + int(min(slow[0] if len(slow) else 999, near[0] if len(near) else 999, a - max(f0 + 8, f1 - 12)))
                 best = (float(d[w].min()), k, arr)
         if best:
@@ -237,7 +238,8 @@ def paths(play, tr, n, hits=(), sets=None, own=None):
     man = {p['id']: p.get('guards') for p in play['players']}
     out = {k: v.copy() for k, v in tr.items()}
     for k, r, f0, f1, arr in closeouts(play, tr, n):
-        out[k] = closeout_path(out[k], f0, f1, arr)
+        if not any(h == k and f0 - 60 < c < arr + 20 for _, h, _, _, c in hits):       # a man who is being screened keeps the way that screening.py knows
+            out[k] = closeout_path(out[k], f0, f1, arr)
     for e in play['ball']:
         if e['type'] == 'pass' and e.get('style') != 'handoff' and e['from'] in out:
             out[e['from']] = plant_pass(out[e['from']], int(round(e['t0'] * FPS)))
@@ -272,16 +274,45 @@ def paths(play, tr, n, hits=(), sets=None, own=None):
                     key = [(t, lat, min(fwd, 0.26 * room)) for t, lat, fwd in key]              # no jab into a man who stands near
                     for who, lag, share in [(k, 0, 1.0)] + [(x, REACT + 2, 0.85) for x in foe]:
                         o = spline(n, u, v + (lag if who != k else 0), key, lag, 15 if who == k else 17)
-                        if who != k and np.linalg.norm(tr[who][v] - tr[who][u]) > 0.05:
+                        if who != k and np.linalg.norm(tr[who][min(v, n - 1)] - tr[who][u]) > 0.05:
                             o *= smooth01((v - np.arange(n)) / 20)[:, None]
                         lf = np.array([-fw[1], fw[0]])
                         out[who] = out[who] + share * (o[:, :1] * lf + o[:, 1:] * fw * (1.0 if who == k else 1.1))
                 elif team[k] == 'O' and not drib[k][u:v].any():           # he waits: small steps, everybody in his own time
+                    first = int(74 * (0.618 * i % 1)) + int(r.integers(0, 8))
                     fw = unit(np.array([0, 4.5]) - tr[k][u])
                     lf = np.array([-fw[1], fw[0]])
-                    o = spline(n, u, v, beats(r, u, v, int(r.integers(-16, 40) if u == 0 else r.integers(4, 40)), 74, WAIT, 0.8), 0, 22)
+                    o = spline(n, u, v, beats(r, u, v, first + (-16 if u == 0 else 4), 74, WAIT, 0.8), 0, 22)
                     out[k] = out[k] + o[:, :1] * lf + o[:, 1:] * fw
+    keep_room(play, out, team, hits, n)
     return out
+
+
+def keep_room(play, out, team, hits, n, dmin=1.04, most=0.12):
+    """a low wide stance needs more floor than a standing man: a defender keeps about a metre to the man with the ball (moved `most` m at the utmost; changes `out`).
+    Not at screens and not in the last 0.8 s before a shot (plan.py has its own distances there)"""
+    f = np.arange(n)
+    shots = [int(round(e['t0'] * FPS)) for e in play['ball'] if e['type'] in ('shot', 'layup')]
+    late = np.zeros(n)
+    for t in shots:
+        late = np.maximum(late, smooth01((f - t + 66) / 20))
+    for o in [k for k in out if team[k] != 'X']:
+        has = np.zeros(n)
+        for e in play['ball']:
+            if e['type'] == 'hold' and e['player'] == o:
+                has[int(e['from'] * FPS):int(e['to'] * FPS) + 1] = 1
+        if not has.any():
+            continue
+        has = np.clip(gauss(dilate(has, 6)[:, None], 6)[:, 0], 0, 1) * (1 - late)
+        for k in [x for x in out if team[x] == 'X']:
+            w = has.copy()
+            for _, h, _, _, c in hits:
+                if h == k:
+                    w = w * (1 - bump(n, c - 34, c + 44, 20, 24))
+            v = out[k] - out[o]
+            need = np.clip(dmin - np.linalg.norm(v, axis=1), 0, most) * w
+            if need.max() > 0.004:
+                out[k] = out[k] + unit(gauss(unit(v), 7)) * gauss(dilate(need, 6)[:, None], 7)
 
 
 # ------------------------------------------------------------------------------------------------ hips and trunk, before the foot lock
@@ -334,6 +365,22 @@ def drift(r, n, f):
     return s / 1.9
 
 
+def off_ball(S, way, share, L, ball, gap=0.32):
+    """(way, share) of an arm whose palm stays `gap` (m) away from the centre of the ball: a hand near it, never in it"""
+    T = S + unit(way) * (share * L + 0.09)[:, None]
+    v = T - ball
+    d = np.linalg.norm(v, axis=1)
+    push = gauss(dilate(np.maximum(0, gap - d), 4)[:, None], 3)
+    if push.max() < 1e-3:
+        return way, share
+    b = unit(ball - S)
+    side = v - (v * b).sum(1)[:, None] * b                                       # to the side on which the palm is, and back towards the shoulder: never through the ball
+    T = T + unit(0.5 * side / np.maximum(np.linalg.norm(side, axis=1), 0.05)[:, None] - 0.8 * b) * push * 1.25
+    u = T - S
+    m = np.linalg.norm(u, axis=1)
+    return u / np.maximum(m, 1e-6)[:, None], np.clip((m - 0.09) / L, 0.40, 0.96)
+
+
 def arms(rig, qc, hips, q, ball, busy):
     """hands of a defender. busy (n,) 1 = another layer has them (screens, contests, V3.3 arms)"""
     from behave import UP_SIDE, reach
@@ -366,6 +413,7 @@ def arms(rig, qc, hips, q, ball, busy):
     for s, sg in (('L', 1), ('R', -1)):
         a = smooth01(0.5 + 0.5 * side * sg)                                                # 1 = this is the hand of the ball
         S = P[:, IX[f'upperarm.{s}']]
+        arm = (np.linalg.norm(rig.head[IX[f'forearm.{s}']] - rig.head[IX[f'upperarm.{s}']]) + np.linalg.norm(rig.head[IX[f'hand.{s}']] - rig.head[IX[f'forearm.{s}']])) * sc
         d = gauss(ball, 1.5) - S
         L = np.linalg.norm(d, axis=1)
         d = d / c(np.maximum(L, 1e-6))
@@ -396,12 +444,14 @@ def arms(rig, qc, hips, q, ball, busy):
         up = c(a) * ((W_on * (1 - low) + W_help) * flat_way + low * (0.9 * zz + 0.35 * d) + W_off * (0.75 * flat_way - 0.55 * out)) + c(1 - a) * (0.90 * fw - 0.20 * out)
         fing = unit(gauss(fing, 4))
         w = 0.86 * free * calm * act * (1 - g.high)
-        qc = reach(rig, qc, hips, sc, s, way, gauss(c(share), 5)[:, 0], gauss(up, 4), gauss(c(w), 5)[:, 0], curl=0.16, fingers=fing, via=(0.8, 0.8), elbow=(0.55, 0.85, 0.25))
+        way, share = off_ball(S, way, gauss(c(share), 5)[:, 0], arm, ball)
+        qc = reach(rig, qc, hips, sc, s, way, share, gauss(up, 4), gauss(c(w), 5)[:, 0], curl=0.16, fingers=fing, via=(0.8, 0.8), elbow=(0.55, 0.85, 0.25))
         # the end of a close-out: the hand on the side of the ball goes high, the other one stays low and wide
         if g.high.max() > 0:
             hw = g.high * free
             wh = c(a) * unit(0.78 * zz + 0.50 * unit(d * [1, 1, 0.3]) + 0.08 * out) + c(1 - a) * unit(0.42 * fw + 0.80 * out - 0.34 * zz)
-            qc = reach(rig, qc, hips, sc, s, gauss(wh, 4), 0.93 * a + 0.76 * (1 - a), c(a) * unit(d * [1, 1, 0.2]) + c(1 - a) * (0.7 * fw + 0.3 * zz), 0.92 * hw, curl=0.12,
+            wh, hs = off_ball(S, gauss(wh, 4), 0.93 * a + 0.76 * (1 - a), arm, ball)
+            qc = reach(rig, qc, hips, sc, s, wh, hs, c(a) * unit(d * [1, 1, 0.2]) + c(1 - a) * (0.7 * fw + 0.3 * zz), 0.92 * hw, curl=0.12,
                        fingers=unit(c(a) * (zz + 0.25 * d) + c(1 - a) * (0.6 * out + 0.5 * fw + 0.2 * zz)), via=UP_SIDE)
     return qc
 
@@ -410,7 +460,7 @@ def busy(q, n):
     """(n,) 1 while a screen or a jump at a shot has the body and the hands of this player"""
     b = np.zeros(n)
     for _, c in q.hits:
-        b = np.maximum(b, bump(n, c - 10, c + 40, 24, 26))
+        b = np.maximum(b, bump(n, c - 32, c + 40, 22, 26))              # screening.Meet solves the contact from 28 frames before it
     for r in q.react:
         if r['kind'] == 'jump':
             b = np.maximum(b, bump(n, r['f0'] - 26, r['f0'] + 34, 16, 26))
@@ -430,16 +480,11 @@ def stride(q, off):
 
 # ------------------------------------------------------------------------------------------------ short steps at the end of a close-out
 
-def chop_steps(rig, qc, hips, con, q, step=10, stance=12):
-    """the last half second of a close-out: three or four short quick steps on the balls of the feet, wide base, the pelvis low behind them. Only the legs change.
-    The captured library has no close-out: it would arrive with the long strides of a run and stand up. Before the foot lock"""
-    from engine import IX, Foot, fk, foot_quat, leg_ik
-    from layers import splice
-    from mx import axang, qz
-    g, sc, n = q.guard, q.sc, len(qc)
-    f = np.arange(n)
+def step_spans(q, n):
+    """[(from, to, the end stands)] frames in which a defender takes short quick steps: the brake of a close-out, the way of a helper to the ball"""
+    g, out = q.guard, []
+    v = track_speed(q.root)
     for f0, f1, arr, r in g.arrive:
-        v = track_speed(q.root)
         lo, hi = max(6, f0 + 14), min(n - 20, arr + 16)
         if hi - lo < 30:
             continue
@@ -447,8 +492,30 @@ def chop_steps(rig, qc, hips, con, q, step=10, stance=12):
         slow = np.where(v[pk:hi] < 0.9)[0]
         b = pk + int(slow[0]) + 4 if len(slow) else hi
         a = max(pk - 4, b - 38)
-        if v[pk] < 1.8 or b - a < 22:
-            continue
+        if v[pk] >= 1.8 and b - a >= 22:
+            out.append((a, b, True))
+    # a helper comes with short steps, forward or sideways; backwards he uses the captured ones
+    d = np.gradient(gauss(q.root, 4), axis=0)
+    ahead = np.cos(np.arctan2(d[:, 1], d[:, 0]) - q.yaw)
+    ok = (g.help > 0.55) & (v > 0.9) & (v < 3.1) & (ahead > -0.4)
+    c = np.diff(np.concatenate([[0], ok.astype(int), [0]]))
+    for a, b in zip(np.where(c == 1)[0], np.where(c == -1)[0]):
+        a, b = max(6, int(a)), min(n - 24, int(b))
+        if b - a >= 26 and not any(a < y + 14 and b > x - 14 for x, y, _ in out) and not any(abs(h - 0.5 * (a + b)) < 0.5 * (b - a) + 40 for _, h in q.hits):
+            out.append((a, b, v[b] < 1.0))
+    return out
+
+
+def chop_steps(rig, qc, hips, con, q, step=10, stance=12):
+    """short quick steps on the balls of the feet, wide base, the pelvis low behind them. Only the legs change. The captured library has no close-out and no help step:
+    it would arrive with the long strides of a run and stand up. Before the foot lock"""
+    from engine import IX, Foot, fk, foot_quat, leg_ik
+    from layers import splice
+    from mx import axang, qz
+    sc, n = q.sc, len(qc)
+    q.chop = step_spans(q, n)
+    for a, b, stands in q.chop:
+        tail = 14 if stands else 2
         y = np.unwrap(yaw_of(qc[:, 0]))
         y = gauss(y[:, None], 5)[:, 0]
         fw, lf = np.stack([np.cos(y), np.sin(y)], -1), np.stack([-np.sin(y), np.cos(y)], -1)
@@ -459,25 +526,25 @@ def chop_steps(rig, qc, hips, con, q, step=10, stance=12):
         for i, (s, sg) in enumerate((('L', 1), ('R', -1))):
             F = Foot(rig, s, sc)
             th, sh, fo, to = (IX[f'{x}.{s}'] for x in ('thigh', 'shin', 'foot', 'toe'))
-            lands = [a + (4 if i == first else 4 + step) + 2 * step * j for j in range(8)]
-            lands = [t for t in lands if t <= b + step]
+            lands = [a + (4 if i == first else 4 + step) + 2 * step * j for j in range(16)]
+            lands = [t for t in lands if t <= b + (step if stands else 0)]
             pos, pitch, down = np.zeros((n, 3)), np.zeros(n), np.zeros(n, bool)
             start = P[a, fo] + _rot(qc[a, fo], F.ball)
             prev, since = np.array([start[0], start[1], max(0.0, start[2])]), a - 1
             for j, t in enumerate(lands):
                 m = min(n - 1, t + 5)
-                wide = 0.215 + 0.03 * min(j, 2)
+                wide = 0.205 + 0.025 * min(j, 2) + (0.015 if stands else 0)
                 spot = np.append(hips[m, :2] + sg * wide * sc * lf[m] + 0.05 * sc * fw[m], 0.0)
                 off = max(since + 1, t - (2 * step - stance))                       # the foot leaves the floor
-                for k in range(since + 1, min(t, b + 12, n)):
+                for k in range(since + 1, min(t, b + tail - 2, n)):
                     u = np.clip((k - off) / max(1, t - off), 0, 1)
                     pos[k] = prev * (1 - smooth01(u)) + spot * smooth01(u) + [0, 0, 0.055 * sc * np.sin(np.pi * u)]
                     pitch[k] = np.radians(14 + 14 * np.sin(np.pi * u))
                     down[k] = k < off and j > 0
                 prev, since = spot, t - 1
-            for k in range(since + 1, min(n, b + 14)):
+            for k in range(since + 1, min(n, b + tail)):
                 pos[k], down[k], pitch[k] = prev, True, np.radians(14) * (1 - smooth01((k - since) / 6))
-            k = np.arange(a, min(n, b + 14))
+            k = np.arange(a, min(n, b + tail))
             Q, _ = foot_quat(F, y + sg * np.radians(11), pitch, np.zeros(n))
             ank = pos - _rotv(Q, F.ball)
             lq = qz(y + np.pi / 2 + sg * np.radians(11))
@@ -491,8 +558,7 @@ def chop_steps(rig, qc, hips, con, q, step=10, stance=12):
             qb[k, th], qb[k, sh], qb[k, fo], qb[k, to] = qt[k], qs[k], Q[k], Q[k]
             cb[k, i, 1] = down[k]
             cb[k, i, 0] = down[k] & (pitch[k] < np.radians(6))
-        qc, _, con = splice(qc, hips, con, qb, hips, cb, a, min(n - 2, b + 10), half=0.06)
-        q.chop = (a, b)
+        qc, _, con = splice(qc, hips, con, qb, hips, cb, a, min(n - 2, b + (10 if stands else 0)), half=0.06)
     return qc, hips, con
 
 

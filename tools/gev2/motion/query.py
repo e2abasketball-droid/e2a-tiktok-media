@@ -120,7 +120,7 @@ def build_queries(play, base):
             opn = np.where(np.linalg.norm(bd, axis=1) < 1.6, 0, opn) * (1 - smooth01((q.speed - 1.6) / 1.6))
             q.look = q.look + gauss(np.where(q.contest | q.over, 0, opn)[:, None], 14)[:, 0]
             sp = q.speed
-            lim = np.radians(np.interp(sp, [0, 1.2, 2.6, 3.6, 4.6], TURN))
+            lim = np.radians(np.where(struck(q, n), np.interp(sp, [0, 1.2, 2.6, 3.6, 4.6], TURN_HIT), np.interp(sp, [0, 1.2, 2.6, 3.6, 4.6], TURN)))
             y = np.zeros(n)
             for f in range(n):
                 off = wrap(q.look[f] - path[f])
@@ -135,11 +135,22 @@ def build_queries(play, base):
     return out, T, tr
 
 
+def struck(q, n):
+    """(n,) a defender runs into a screen: screening.py was built and judged on the choice of frames and the turns of V2, they stay there"""
+    x = np.zeros(n, bool)
+    for _, c in q.hits:
+        x[max(0, c - 40):c + 40] = True
+    return x
+
+
 def tag_cost(q, n):
     """(n, 11) cost per tag bit profile -> function(tagarray) giving cost rows; compact: list of (frame mask, dict)"""
     prof = []
+    hit = struck(q, n)
     for f in range(n):
-        if q.dribble[f] or (q.has_ball[f] and not q.holdb[f]):
+        if hit[f] and not q.over[f]:
+            prof.append('hitrun' if q.speed[f] > 3.4 else 'hitset' if q.speed[f] < 1.1 else 'hit')
+        elif q.dribble[f] or (q.has_ball[f] and not q.holdb[f]):
             prof.append('drib')
         elif q.holdb[f] or q.has_ball[f]:
             prof.append('hold')
@@ -155,6 +166,7 @@ def tag_cost(q, n):
 
 
 TURN = (180, 180, 105, 60, 26)     # degrees between the way of a defender and his pelvis at 0, 1.2, 2.6, 3.6 and 4.6 m/s
+TURN_HIT = (180, 180, 100, 45, 18)  # the same while he runs into a screen
 NOBALL = 40.0      # nobody without the ball moves with frames captured from somebody who dribbles: hands low, eyes down (audit T06 to T08)
 PROFILE = {  # cost added per frame situation and database tag (squared-sigma units, per second)
     'drib': {FREE: 2.2, BALL: 0.0, HOLD: 1.6, DEF: 6.0, SHOOT: 3.0, LAYUP: 3.0, IDLE: 1.0},
@@ -169,6 +181,9 @@ PROFILE = {  # cost added per frame situation and database tag (squared-sigma un
 }
 
 
+PROFILE['hit'], PROFILE['hitrun'], PROFILE['hitset'] = PROFILE['def'], PROFILE['defrun'], PROFILE['stance']
+
+
 def tag_table(tags):
     """cost of every distinct tag value for every profile"""
     vals, inv = np.unique(tags, return_inverse=True)
@@ -178,7 +193,7 @@ def tag_table(tags):
         for i, v in enumerate(vals):
             cs = [pr[b] for b in pr if v & b]
             c[i] = min(cs) if cs else 4.0
-            if v & BALL and k not in ('drib', 'hold'):
+            if v & BALL and k not in ('drib', 'hold', 'hit', 'hitrun', 'hitset'):
                 c[i] = max(c[i], NOBALL)
         tab[k] = c[inv].astype(np.float32)
     return tab
