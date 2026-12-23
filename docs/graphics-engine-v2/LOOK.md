@@ -88,15 +88,23 @@ Style `signatureV2` (floor, arena, kits, grade), only `light` changes. t = 2.45 
 
 Not rendered in this run (render queue): `theatre`, `eliteCool`, `goldenHour`, `studioSoft`, `whiteLab`, `noirRim`, `daylight`, `fourPoint`, `corporate`.
 
-**The best three, and why**
+**The best three of the measured ones, and why**
 1. `signatureV2`: no weak number: navy and white both above 50 in the tactical camera, the ball at 28, nothing blown. The key from the left front models the
    bodies, the gold rim left and the cool rim right carry the colours of the brand. It is the light that needs no second thought.
 2. `cinematic3d`: the long shadows of its single key draw movement on the floor, and the rims lift bodies out of a dark house. Navy gets weak in it (19 at court
    level), which is why this direction brings its own kits, white-gold against cobalt.
 3. `tacticalPro`: the most even light: the best values of the matrix at 45 % brightness, short soft shadows that never cover a route or a line, the same light in
-   the corner as in the paint. With its own floor no limit is broken in either camera.
+   the corner as in the paint. With its own floor no limit is broken in either camera. In a full arena it leaves the stands
+   black (5.4 % of the picture crushed): keep it in its quiet room.
 `arenaBroadcast` is worth keeping in mind: the best ball of the measured lights (32 and 37) and the best navy at court level (26), at the price of
 less mood and of white kits that stand out less (48 and 39).
+
+**The other nine, judged by eye only**, from the sheet of wave 1 (older floor, court level; `sheets.py lights --cam hero`). They still need their numbers:
+- `noirRim`: faces and shirt numbers sink into the shadow. For the first second of a hook, never for a play.
+- `theatre`, `eliteCool`: dark stands, players readable; warm against neutral white. The nearest relatives of `cinematic3d` without its long shadows.
+- `goldenHour`: everything turns orange, also the ball's surroundings. For an ending, not for explanations.
+- `daylight`: window shadows across the floor compete with lines and graphics. `fourPoint`: several faint shadows per player cross each other.
+- `studioSoft`, `corporate`: soft and even, little character; `tacticalPro` does the same job better lit. `whiteLab`: lifted blacks, the flattest of all; for its own white floor.
 
 ## 7. Grades and materials
 Same frame, style `signatureV2`, only `grade` changes:
