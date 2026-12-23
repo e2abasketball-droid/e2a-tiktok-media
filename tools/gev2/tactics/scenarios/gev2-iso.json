@@ -1,6 +1,6 @@
 {
  "id": "gev2-iso", "title": "Iso: beat the first defender, read the second", "concept": "iso",
- "teaches": "Attack his top foot, crossover, one hard dribble past his hip. The first defender is beaten; the low man decides the finish: he comes, so stop and shoot.",
+ "teaches": "Attack his top foot, crossover, one hard dribble past his hip. The first defender is beaten; the low man decides the finish: he steps up, so stop short and shoot, or kick to the corner he left.",
  "target": "Beat one, read two", "duration": 7.0, "ball": "O2", "live": true,
  "offence": {
   "O2": {"at": [-3.5, 9.0], "role": "Ball handler"}, "O1": {"at": [3.4, 8.7], "role": "Weak-side slot"},
