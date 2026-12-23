@@ -1,0 +1,68 @@
+// E2A Graphics Engine V2: React entry of one shot. Loads everything the spec needs, holds the frame, then mounts one canvas whose
+// frame is rendered by World (own pipeline). React overlays can be drawn on top with projector() (World.ts).
+import React from 'react';
+import * as THREE from 'three';
+import {ThreeCanvas} from '@remotion/three';
+import {useFrame, useThree} from '@react-three/fiber';
+import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {Play} from '../tactical/play.ts';
+import '../theme';
+import {loadAnim} from './anim';
+import {loadGlb, loadRelief, loadRig, MODELS} from './Athlete';
+import {loadArenaTextures} from './Arena';
+import {loadCourtTextures} from './Court';
+import type {Gev2Spec, Loaded} from './World';
+import {World} from './World';
+
+const urlOf = (s: string) => (s.startsWith('http') ? s : staticFile(s));
+const load = async (s: Gev2Spec): Promise<Loaded> => {
+  const [anim, play] = await Promise.all([loadAnim(s.anim), typeof s.play === 'string' ? fetch(urlOf(s.play)).then((r) => r.json() as Promise<Play>) : Promise.resolve(s.play), loadRelief(), loadCourtTextures(), loadArenaTextures(),
+    document.fonts.load('400 100px Anton', 'E2A 0123456789'), document.fonts.load('700 40px Inter', 'E2A')]);
+  const models: Loaded['models'] = {};
+  await Promise.all(Object.values(anim.players).map(async (p) => {
+    const base = p.rig.replace(/\.rig\.json$/, '');
+    const model = s.players?.[p.id]?.model ?? MODELS[p.rig] ?? {glb: `${base}.glb`, rig: `${base}.rig.json`};
+    const [scene, rig] = await Promise.all([loadGlb(model.glb), loadRig(p.rig, model.rig)]);
+    models[p.id] = {scene, rig, model};
+  }));
+  return {anim, play, models};
+};
+
+const Stage: React.FC<{spec: Gev2Spec; data: Loaded; W: number; H: number; onWorld?: (w: World) => void}> = ({spec, data, W, H}) => {
+  const gl = useThree((s) => s.gl);
+  const frame = useCurrentFrame(), {fps} = useVideoConfig();
+  const world = React.useMemo(() => new World(gl, {...spec, fps}, data, W, H), [gl, spec, data, W, H, fps]);
+  React.useEffect(() => () => world.dispose(), [world]);
+  const now = React.useRef({frame, fps});
+  now.current = {frame, fps};
+  useFrame(() => {
+    const t0 = performance.now();
+    world.render(now.current.frame / now.current.fps, now.current.frame);
+    if ((globalThis as any).__gev2log) console.log(`gev2 frame ${now.current.frame} cpu ${(performance.now() - t0).toFixed(0)} ms calls ${gl.info.render.calls} tris ${gl.info.render.triangles}`);
+  }, 1);
+  return null;
+};
+
+export const Gev2Scene: React.FC<{spec: Gev2Spec; children?: React.ReactNode}> = ({spec, children}) => {
+  const {width: W, height: H} = useVideoConfig();
+  const [data, setData] = React.useState<Loaded | null>(null);
+  const [h] = React.useState(() => delayRender('gev2 assets', {timeoutInMilliseconds: 180000}));
+  React.useEffect(() => {
+    let on = true;
+    load(spec).then((d) => { if (on) setData(d); }, (e) => { throw e; });
+    return () => { on = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spec.anim, typeof spec.play === 'string' ? spec.play : spec.play?.id]);
+  React.useEffect(() => { if (data) continueRender(h); }, [data, h]);
+  return (
+    <AbsoluteFill style={{backgroundColor: '#04070F'}}>
+      {data ? (
+        <ThreeCanvas width={W} height={H} dpr={1} flat linear gl={{antialias: false, alpha: false, stencil: false, depth: false, powerPreference: 'high-performance'}}>
+          <Stage spec={spec} data={data} W={W} H={H} />
+        </ThreeCanvas>
+      ) : null}
+      {children}
+    </AbsoluteFill>
+  );
+};
+void THREE;

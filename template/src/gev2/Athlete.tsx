@@ -1,0 +1,305 @@
+// E2A Graphics Engine V2: athlete = skinned GLB + materials + kit, posed from the baked animation (anim.ts). One instance per
+// player. The mesh is swappable by data (MODELS or spec.athletes): material names are the API (docs/graphics-engine-v2/CONTRACTS.md).
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
+import {staticFile} from 'remotion';
+import type {Pose2, RigDesc} from './anim';
+import {P3, RIGS} from './anim';
+import type {Kit} from './kits';
+import {HAIRS, jerseyTexture, shortsTexture, SKINS} from './kits';
+import {NOISE, patch, rep} from './shader';
+import type {Shader} from './shader';
+
+/** glb / rig: path under public/ or a URL; bias: view-space depth bias for meshes whose skin pokes through the cloth (v32) */
+export type AthleteModel = {glb: string; rig?: string; bias?: boolean; frontU?: number};
+export const MODELS: Record<string, AthleteModel> = {
+  'e2a-off-v32': {glb: 'players3d/e2a_player_off_v32_straps.glb', bias: true},
+  'e2a-def-v32': {glb: 'players3d/e2a_player_def_v32_straps.glb', bias: true},
+};
+export type AthleteLook = {kit: Kit; num: string; skin: number | string; hair: number | string};
+
+const urlOf = (s: string) => (s.startsWith('http') ? s : staticFile(s));
+const glbCache = new Map<string, Promise<THREE.Group>>();
+export const loadGlb = (src: string) => {
+  let p = glbCache.get(src);
+  if (!p) {
+    p = new GLTFLoader().loadAsync(urlOf(src)).then((r) => r.scene as unknown as THREE.Group);
+    glbCache.set(src, p);
+  }
+  return p;
+};
+const rigCache = new Map<string, Promise<RigDesc>>();
+export const loadRig = (name: string, src?: string): Promise<RigDesc> => {
+  if (!src && RIGS[name]) return Promise.resolve(RIGS[name]);
+  const k = src ?? name;
+  let p = rigCache.get(k);
+  if (!p) {
+    p = fetch(urlOf(k)).then((r) => { if (!r.ok) throw new Error(`gev2: rig ${k} -> HTTP ${r.status}`); return r.json(); });
+    rigCache.set(k, p);
+  }
+  return p;
+};
+
+// ---------------------------------------------------------------- materials
+type ClothU = {uSway: {value: THREE.Vector3}; uTwist: {value: number}; uFlutter: {value: number}; uPhase: {value: number}; uPelvis: {value: THREE.Vector3}; uMaxDisp: {value: number}};
+const clothU = (): ClothU => ({uSway: {value: new THREE.Vector3()}, uTwist: {value: 0}, uFlutter: {value: 0}, uPhase: {value: 0}, uPelvis: {value: new THREE.Vector3()}, uMaxDisp: {value: 0.06}});
+
+const CLOTH_VERT = (panel: number) => /* glsl */ `
+  { float hem = _e2a_hem;
+    if (hem > 0.0) {
+      vec3 n = normalize(objectNormal);
+      vec2 r = transformed.xz - uPelvis.xz;
+      float a = uTwist * hem; float ca = cos(a); float sa = sin(a);
+      vec2 rr = vec2(r.x * ca + r.y * sa, -r.x * sa + r.y * ca);
+      vec3 d = vec3(rr.x - r.x, 0.0, rr.y - r.y) + uSway * hem;
+      { vec2 s2 = uSway.xz; float sl = length(s2); float rl = length(r);
+        if (sl > 1e-5 && rl > 1e-5) d.xz += s2 * hem * ${panel.toFixed(3)} * dot(r / rl, s2 / sl) * min(1.0, sl / 0.03); }
+      float ang = atan(-r.y, r.x);
+      d += n * (uFlutter * hem * sin(6.0 * ang + 6.2831853 * uPhase));
+      { float dl = length(d); float lim = uMaxDisp * hem; if (dl > lim && dl > 1e-6) d *= lim / dl; }
+      vec2 nh = n.xz; float nl = length(nh);
+      if (nl > 1e-5) { nh /= nl; float inward = -dot(d.xz, nh); float lim = 0.85 * _e2a_ease; if (inward > lim) d.xz += nh * (inward - lim); }
+      transformed += d;
+    } }`;
+const BIAS_VERT = (bias: number, strap: number) => /* glsl */ `
+  { vec4 mvB = mvPosition; mvB.z += ${bias.toFixed(4)}${strap ? ` + ${strap.toFixed(4)} * e2aStrap` : ''};
+    vec4 pB = projectionMatrix * mvB; gl_Position.z = pB.z / pB.w * gl_Position.w; }`;
+
+type VertOpts = {cloth?: ClothU; panel?: number; bias?: number; strap?: number};
+/** bind-space position for procedural detail that is glued to the body + cloth motion + depth bias */
+const vert = (sh: Shader, o: VertOpts) => {
+  let v = 'varying vec3 vBind;\n' + sh.vertexShader;
+  if (o.cloth) {
+    Object.assign(sh.uniforms, o.cloth);
+    v = 'uniform vec3 uSway; uniform float uTwist; uniform float uFlutter; uniform float uPhase; uniform vec3 uPelvis; uniform float uMaxDisp;\nattribute float _e2a_hem; attribute float _e2a_ease;\n' + v;
+  }
+  if (o.strap) v = 'attribute float e2aStrap;\n' + v;
+  v = rep(v, '#include <begin_vertex>', '#include <begin_vertex>\n  vBind = position;');
+  if (o.cloth) v = rep(v, '#include <skinning_vertex>', `#include <skinning_vertex>${CLOTH_VERT(o.panel ?? 0)}`);
+  if (o.bias) v = rep(v, '#include <project_vertex>', `#include <project_vertex>${BIAS_VERT(o.bias, o.strap ?? 0)}`);
+  sh.vertexShader = v;
+};
+const RIM = /* glsl */ `
+  { float e2aF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.2);
+    outgoingLight += uRimK * e2aF * (reflectedLight.indirectDiffuse * 2.2 + reflectedLight.directDiffuse * 0.6); }
+  #include <opaque_fragment>`;
+
+/** skin: soft terminator (cheap subsurface look), redder shadows, sweat sheen, tone variation glued to the body */
+export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture | null) => {
+  const m = new THREE.MeshPhysicalMaterial({color: map ? new THREE.Color('#ffffff') : new THREE.Color(hex), roughness: 0.52, metalness: 0, clearcoat: 0.22, clearcoatRoughness: 0.36, map: map ?? null});
+  m.envMapIntensity = 1;
+  return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}`, (sh) => {
+    vert(sh, o);
+    let f = 'varying vec3 vBind;\nuniform float uRimK;\n' + NOISE + sh.fragmentShader;
+    sh.uniforms.uRimK = {value: 0.55};
+    f = rep(f, '#include <map_fragment>', `#include <map_fragment>
+      { float n1 = e2aN3(vBind * 9.0); float n2 = e2aN3(vBind * 42.0);
+        diffuseColor.rgb *= 0.90 + 0.16 * n1 + 0.05 * n2;
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(1.10, 0.95, 0.90), smoothstep(0.45, 0.8, n1) * 0.6); }`);
+    f = rep(f, '#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      roughnessFactor *= 0.86 + 0.28 * e2aN3(vBind * 26.0);`);
+    f = rep(f, '#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', `
+      { float raw = dot(geometryNormal, directLight.direction);
+        vec3 w = vec3(0.40, 0.20, 0.13);
+        vec3 e = saturate((vec3(raw) + w) / (1.0 + w));
+        reflectedLight.directDiffuse += e * mix(vec3(1.0), e, 0.35) * directLight.color * BRDF_Lambert(material.diffuseColor); }`));
+    f = rep(f, '#include <opaque_fragment>', RIM);
+    sh.fragmentShader = f;
+  });
+};
+
+let relief: Record<string, THREE.Texture> = {};
+export const loadRelief = async () => {
+  if (relief.jersey) return relief;
+  const L = new THREE.TextureLoader();
+  const [jersey, shorts] = await Promise.all(['gev2/athletes/jersey-relief.jpg', 'gev2/athletes/shorts-relief.jpg'].map((s) => L.loadAsync(staticFile(s))));
+  for (const t of [jersey, shorts]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.flipY = false;
+    t.anisotropy = 4;
+  }
+  relief = {jersey, shorts};
+  return relief;
+};
+
+/** knitted sports fabric: fold relief (normal + cavity), hexagonal mesh that fades out before it can alias, sheen, dark inside */
+export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; relief?: THREE.Texture; folds?: number; mesh?: number; double?: boolean} & VertOpts) => {
+  const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(o.color ?? '#ffffff'), map: o.map ?? null, roughness: 0.86, metalness: 0, sheen: 0.55, sheenRoughness: 0.5, sheenColor: new THREE.Color('#BFC9DD'), side: o.double ? THREE.DoubleSide : THREE.FrontSide});
+  const uvOn = !!o.map;
+  return patch(m, `fabric|${uvOn ? 1 : 0}|${o.relief ? 1 : 0}|${o.bias ?? 0}|${o.strap ?? 0}|${o.panel ?? 0}|${o.cloth ? 1 : 0}|${o.mesh ?? 0}`, (sh) => {
+    vert(sh, o);
+    sh.uniforms.uRelief = {value: o.relief ?? null};
+    sh.uniforms.uFolds = {value: o.folds ?? 1};
+    sh.uniforms.uRimK = {value: 0.7};
+    let f = 'varying vec3 vBind;\nuniform sampler2D uRelief; uniform float uFolds; uniform float uRimK;\n' + NOISE + `
+      float e2aHex(vec2 p) { p.x *= 1.1547; p.y += mod(floor(p.x), 2.0) * 0.5; p = abs(fract(p) - 0.5); return abs(max(p.x * 1.5 + p.y, p.y * 2.0) - 1.0); }
+    ` + sh.fragmentShader;
+    if (uvOn && o.relief) {
+      f = rep(f, '#include <map_fragment>', `#include <map_fragment>
+      vec4 e2aR = texture2D(uRelief, vMapUv);
+      diffuseColor.rgb *= mix(1.0, e2aR.b, 0.55 * uFolds);
+      ${o.mesh ? `{ vec2 q = vMapUv * vec2(${(o.mesh * 1.7).toFixed(1)}, ${o.mesh.toFixed(1)}); float fw = max(fwidth(q.x), fwidth(q.y)); float k = 1.0 - smoothstep(0.18, 0.55, fw);
+        if (k > 0.0) diffuseColor.rgb *= 1.0 - 0.34 * k * (1.0 - smoothstep(0.0, 0.34, e2aHex(q))); }` : ''}`);
+      f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { vec2 s = (e2aR.rg * 2.0 - 1.0) * uFolds;
+        vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition); vec2 st0 = dFdx(vMapUv), st1 = dFdy(vMapUv);
+        vec3 q1p = cross(q1, normal), q0p = cross(normal, q0);
+        vec3 T = q1p * st0.x + q0p * st1.x, B = q1p * st0.y + q0p * st1.y;
+        float det = max(dot(T, T), dot(B, B));
+        if (det > 0.0) normal = normalize(normal + (T * s.x + B * s.y) * inversesqrt(det) * faceDirection); }`);
+    } else {
+      f = rep(f, '#include <map_fragment>', `#include <map_fragment>
+      diffuseColor.rgb *= 0.92 + 0.12 * e2aN3(vBind * 60.0);`);
+    }
+    if (o.double) f = rep(f, '#include <color_fragment>', '#include <color_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= 0.35;');
+    f = rep(f, '#include <opaque_fragment>', RIM);
+    sh.fragmentShader = f;
+  });
+};
+const simple = (key: string, p: THREE.MeshPhysicalMaterialParameters, o: VertOpts = {}, frag?: string) => patch(new THREE.MeshPhysicalMaterial(p), `${key}|${o.bias ?? 0}|${o.strap ?? 0}|${o.cloth ? 1 : 0}|${o.panel ?? 0}`, (sh) => {
+  vert(sh, o);
+  sh.fragmentShader = 'varying vec3 vBind;\n' + NOISE + (frag ? rep(sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>\n${frag}`) : sh.fragmentShader);
+});
+
+// ---------------------------------------------------------------- mesh helpers for the v32 garments
+const strapWeights = (g: THREE.BufferGeometry) => {
+  if (g.getAttribute('e2aStrap')) return;
+  const P = g.attributes.position;
+  let top = -1e9;
+  for (let i = 0; i < P.count; i++) top = Math.max(top, P.getY(i));
+  const w = new Float32Array(P.count);
+  for (let i = 0; i < P.count; i++) { const dy = top - P.getY(i); w[i] = dy <= 0.12 ? 1 : Math.max(0, 1 - (dy - 0.12) / 0.08); }
+  g.setAttribute('e2aStrap', new THREE.BufferAttribute(w, 1));
+};
+const copyAttrs = (src: THREE.BufferGeometry, dst: THREE.BufferGeometry) => {
+  const S = src.attributes.position, H = src.getAttribute('_e2a_hem'), E = src.getAttribute('_e2a_ease');
+  if (!H || !E || dst.getAttribute('_e2a_hem')) return;
+  const D = dst.attributes.position;
+  const h = new Float32Array(D.count), e = new Float32Array(D.count);
+  for (let i = 0; i < D.count; i++) {
+    let best = 1e9, k = 0;
+    for (let j = 0; j < S.count; j++) {
+      const d = (S.getX(j) - D.getX(i)) ** 2 + (S.getY(j) - D.getY(i)) ** 2 + (S.getZ(j) - D.getZ(i)) ** 2;
+      if (d < best) { best = d; k = j; }
+    }
+    h[i] = H.getX(k);
+    e[i] = E.getX(k);
+  }
+  dst.setAttribute('_e2a_hem', new THREE.BufferAttribute(h, 1));
+  dst.setAttribute('_e2a_ease', new THREE.BufferAttribute(e, 1));
+};
+/** which u is the chest: the bind pose faces +z in three.js space */
+const frontUOf = (g?: THREE.BufferGeometry) => {
+  const U = g?.getAttribute('uv'), P = g?.attributes.position;
+  if (!U || !P) return 0.25;
+  let a = 0, na = 0, b = 0, nb = 0;
+  for (let i = 0; i < U.count; i++) {
+    const u = ((U.getX(i) % 1) + 1) % 1;
+    if (Math.abs(u - 0.25) < 0.05) { a += P.getZ(i); na++; }
+    if (Math.abs(u - 0.75) < 0.05) { b += P.getZ(i); nb++; }
+  }
+  return a / Math.max(1, na) >= b / Math.max(1, nb) ? 0.25 : 0.75;
+};
+
+const qInv = new THREE.Quaternion(), qW = new THREE.Quaternion(), vW = new THREE.Vector3();
+export class Athlete {
+  obj: THREE.Object3D;
+  private order: {name: string; bone: THREE.Bone; parent: number; rest: THREE.Quaternion; idx: number}[] = [];
+  private morphs: THREE.Mesh[] = [];
+  private uj = clothU();
+  private us = clothU();
+  private rootQ = new THREE.Quaternion();
+  constructor(template: THREE.Object3D, rig: RigDesc, boneOrder: string[], model: AthleteModel, look: AthleteLook) {
+    this.obj = SkeletonUtils.clone(template);
+    this.obj.updateMatrixWorld(true);
+    const at = new Map<string, number>();
+    for (const b of rig.bones) {
+      const bone = (this.obj.getObjectByName(b.name) ?? this.obj.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(b.name))) as THREE.Bone | undefined;
+      if (!bone) throw new Error(`gev2: bone ${b.name} missing in ${model.glb}`);
+      const R = new THREE.Quaternion(b.R[0], b.R[2], -b.R[1], b.R[3]).normalize();
+      // rest = R^-1 * rest world orientation of the glb bone: world = q * rest
+      const rest = R.invert().multiply(bone.getWorldQuaternion(new THREE.Quaternion()));
+      at.set(b.name, this.order.length);
+      this.order.push({name: b.name, bone, parent: b.parent ? at.get(b.parent)! : -1, rest, idx: boneOrder.indexOf(b.name)});
+    }
+    this.order[0].bone.parent!.getWorldQuaternion(this.rootQ);
+    this.dress(model, look);
+  }
+
+  private dress(model: AthleteModel, look: AthleteLook) {
+    const kit = look.kit;
+    const skin = typeof look.skin === 'number' ? SKINS[look.skin % SKINS.length] : look.skin;
+    const hair = typeof look.hair === 'number' ? HAIRS[look.hair % HAIRS.length] : look.hair;
+    const meshes: THREE.Mesh[] = [];
+    this.obj.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) meshes.push(m); });
+    const nameOf = (m: THREE.Mesh) => (Array.isArray(m.material) ? m.material[0] : m.material).name;
+    const jersey = meshes.find((m) => nameOf(m).startsWith('E2A_jersey')), shorts = meshes.find((m) => nameOf(m).startsWith('E2A_shorts'));
+    const frontU = model.frontU ?? frontUOf(jersey?.geometry);
+    const bias = model.bias ? 1 : 0;
+    for (const m of meshes) {
+      m.castShadow = true;
+      m.receiveShadow = true;
+      m.frustumCulled = false;
+      m.layers.enable(1);
+      if (m.morphTargetDictionary && m.morphTargetInfluences) this.morphs.push(m);
+      const isJ = m === jersey || (m.name.includes('Jersey') && m !== shorts), isS = m === shorts || m.name.includes('Shorts');
+      const src = isJ ? jersey?.geometry : isS ? shorts?.geometry : undefined;
+      if (src && m.geometry !== src) copyAttrs(src, m.geometry);
+      const cloth = src && m.geometry.getAttribute('_e2a_hem') ? (isJ ? this.uj : this.us) : undefined;
+      if (isJ && bias) strapWeights(m.geometry);
+      const one = (mt: THREE.Material): THREE.Material => {
+        const old = mt as THREE.MeshStandardMaterial, n = mt.name;
+        let r: THREE.Material;
+        if (n.startsWith('E2A_skin')) r = skinMaterial(skin, {}, old.map && !old.map.name.startsWith('jersey') ? old.map : null);
+        else if (n.startsWith('E2A_jersey')) r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU), relief: relief.jersey, folds: 1, mesh: 150, double: true, cloth, panel: 0.15, bias: bias * 0.012, strap: bias * 0.03});
+        else if (n.startsWith('E2A_shorts')) r = fabricMaterial({map: shortsTexture(kit), relief: relief.shorts, folds: 1, mesh: 120, cloth, bias: bias * 0.05});
+        else if (n.startsWith('E2A_trim')) r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.7, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {cloth, panel: 0.15, bias: bias * 0.016, strap: bias * 0.03} : {cloth, bias: bias * 0.036});
+        else if (n.startsWith('E2A_sock')) r = fabricMaterial({color: kit.sock});
+        else if (n.startsWith('E2A_shoe')) r = simple('shoe', {color: kit.shoe, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.25}, {}, `
+          { vec3 acc = vec3(${new THREE.Color(kit.shoeAccent).toArray().map((x) => x.toFixed(4)).join(',')});
+            float swoosh = smoothstep(0.012, 0.009, abs(vBind.y - 0.062 - 0.22 * (vBind.z - 0.06))) * step(-0.03, vBind.z) * step(vBind.z, 0.15);
+            float heel = smoothstep(-0.052, -0.058, vBind.z);
+            diffuseColor.rgb = mix(diffuseColor.rgb, acc, max(swoosh, heel)); }`);
+        else if (n.startsWith('E2A_sole')) r = simple('sole', {color: kit.sole, roughness: 0.6});
+        else if (n.startsWith('E2A_hair') || n.startsWith('E2A_brow')) r = simple('hair', {color: hair, roughness: 0.72, sheen: 0.35, sheenRoughness: 0.4, sheenColor: new THREE.Color('#8A7A6A')}, {}, 'diffuseColor.rgb *= 0.55 + 0.9 * e2aN3(vBind * vec3(420.0, 260.0, 420.0));');
+        else if (n.startsWith('E2A_eye')) { const e = old.clone(); (e as THREE.MeshStandardMaterial).roughness = 0.12; (e as THREE.MeshStandardMaterial).envMapIntensity = 1.2; r = patch(e, 'eye'); }
+        else r = patch(old.clone(), `other|${n}`);
+        r.name = n;
+        return r;
+      };
+      m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material);
+    }
+  }
+
+  pose(p: Pose2, sc: number) {
+    const {obj, order} = this;
+    obj.scale.setScalar(sc);
+    const h = P3(p.hips);
+    for (let i = 0; i < order.length; i++) {
+      const o = order[i];
+      qW.copy(p.quats[o.idx]).multiply(o.rest);
+      // parent world orientation (orthonormal: the instance has no rotation of its own)
+      if (o.parent < 0) qInv.copy(this.rootQ).invert();
+      else { const q = order[o.parent]; qInv.copy(p.quats[q.idx]).multiply(q.rest).invert(); }
+      o.bone.quaternion.copy(qInv.multiply(qW));
+    }
+    obj.updateMatrixWorld(true);
+    const root = order[0].bone;
+    root.parent!.worldToLocal(vW.set(h[0], h[1], h[2]));
+    root.position.copy(vW);
+    obj.updateMatrixWorld(true);
+    for (const m of this.morphs) for (const [k, i] of Object.entries(m.morphTargetDictionary!)) m.morphTargetInfluences![i] = p.morph[k] ?? 0;
+    const setU = (u: ClothU, o: number) => {
+      const s = P3(p.cloth, o);
+      u.uSway.value.set(s[0] / sc, s[1] / sc, s[2] / sc);
+      u.uTwist.value = p.cloth[o + 3];
+      u.uFlutter.value = p.cloth[o + 4] / sc;
+      u.uPhase.value = p.cloth[o + 5] % 1;
+      u.uPelvis.value.set(h[0] / sc, h[1] / sc, h[2] / sc);
+      u.uMaxDisp.value = 0.06 / sc;
+    };
+    setU(this.uj, 0);
+    setU(this.us, 6);
+  }
+}

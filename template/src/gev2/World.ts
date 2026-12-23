@@ -1,0 +1,219 @@
+// E2A Graphics Engine V2: the world of one shot. Built once from the spec, then update(clip second) + render: a pure function of
+// the frame (same image when played, seeked or rendered in another tab).
+import * as THREE from 'three';
+import type {Play} from '../tactical/play.ts';
+import {camera3At} from '../t3d/camera3d.ts';
+import type {Cam3, CamKey3} from '../t3d/camera3d.ts';
+import type {Anim, RigDesc} from './anim';
+import {ballAt, flightAt, hipsAt, P3, poseOf} from './anim';
+import {Athlete} from './Athlete';
+import type {AthleteLook, AthleteModel} from './Athlete';
+import {Arena, ARENAS} from './Arena';
+import type {ArenaCfg} from './Arena';
+import {Court} from './Court';
+import {makeCtx, paintFloor} from './floorLayer';
+import type {FloorItem} from './floorLayer';
+import {kitOf} from './kits';
+import {buildEnv, buildLights, lightOf} from './lights';
+import {GRADES, Pipeline, TIERS} from './post';
+import type {Grade} from './post';
+import {NOISE, patch, rep, SHADOW, smooth} from './shader';
+import type {Style, StyleName} from './styles';
+import {styleOf} from './styles';
+
+export type V3 = [number, number, number];
+export type FocusKey = {at: number; on: 'target' | 'ball' | string | V3; aperture: number};
+export type Gev2Spec = {
+  id?: string; fps?: number; duration?: number; width?: number; height?: number;
+  /** baked animation (public path or URL) and its play (object, or public path / URL of the JSON) */
+  anim: string; play?: Play | string;
+  style?: StyleName | Style; overrides?: unknown; tier?: keyof typeof TIERS;
+  /** clip seconds -> play seconds, smooth between keys: [[0, 1.2], [2, 3.0], [3, 3.2]] ; default: 1:1 */
+  time?: [number, number][];
+  /** camera3d.ts keys (at = clip seconds) */
+  camera: CamKey3[];
+  focus?: FocusKey[] | false;
+  floor?: FloorItem[];
+  /** per player: number, skin / hair (index or colour), kit override, other mesh */
+  players?: Record<string, Partial<{num: string; skin: number | string; hair: number | string; kit: any; model: AthleteModel; hide: boolean}>>;
+  shotClock?: number;
+  /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
+  profile?: boolean;
+};
+export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel}>};
+
+/** monotone cubic through the time keys: speed ramps without a jerk, never backwards */
+export const timeAt = (keys: [number, number][] | undefined, c: number): number => {
+  if (!keys || !keys.length) return c;
+  if (keys.length === 1) return keys[0][1] + (c - keys[0][0]);
+  const n = keys.length, d = keys.slice(1).map((k, i) => (k[1] - keys[i][1]) / Math.max(1e-6, k[0] - keys[i][0]));
+  if (c <= keys[0][0]) return keys[0][1];
+  if (c >= keys[n - 1][0]) return keys[n - 1][1];
+  const m = keys.map((_, i) => (i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
+  let i = 0;
+  while (c > keys[i + 1][0]) i++;
+  const h = keys[i + 1][0] - keys[i][0], u = (c - keys[i][0]) / h, u2 = u * u, u3 = u2 * u;
+  return keys[i][1] * (2 * u3 - 3 * u2 + 1) + m[i] * h * (u3 - 2 * u2 + u) + keys[i + 1][1] * (3 * u2 - 2 * u3) + m[i + 1] * h * (u3 - u2);
+};
+export const camAt = (s: Gev2Spec, play: Play | undefined, clip: number): Cam3 => camera3At((play ?? {tracks: {}, duration: 0}) as Play, s.camera, clip, timeAt(s.time, clip));
+export const applyCam = (c: THREE.PerspectiveCamera, k: Cam3, aspect: number) => {
+  c.fov = k.fov;
+  c.aspect = aspect;
+  c.near = 0.12;
+  c.far = 130;
+  c.position.set(...P3(k.pos));
+  c.up.set(...P3(k.up));
+  c.lookAt(...P3(k.target));
+  if (k.roll) c.rotateZ((k.roll * Math.PI) / 180);
+  c.updateProjectionMatrix();
+  c.updateMatrixWorld(true);
+};
+/** screen position (px) of a point in play metres, for React overlays that must stick to the 3D scene */
+export const projector = (s: Gev2Spec, play: Play | undefined, clip: number, W: number, H: number) => {
+  const c = new THREE.PerspectiveCamera();
+  applyCam(c, camAt(s, play, clip), W / H);
+  const v = new THREE.Vector3();
+  return (p: V3) => { v.set(...P3(p)).project(c); return {x: (v.x * 0.5 + 0.5) * W, y: (0.5 - v.y * 0.5) * H, visible: v.z > -1 && v.z < 1}; };
+};
+
+const ballMesh = () => {
+  const m = patch(new THREE.MeshPhysicalMaterial({color: '#C65A1E', roughness: 0.62, clearcoat: 0.12, clearcoatRoughness: 0.5}), 'ball', (sh) => {
+    sh.vertexShader = rep('varying vec3 vB;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n vB = position;');
+    let f = 'varying vec3 vB;\n' + NOISE + sh.fragmentShader;
+    f = rep(f, '#include <map_fragment>', `#include <map_fragment>
+      vec3 q = normalize(vB); float s = min(min(abs(q.x), abs(q.y)), abs(abs(q.x) - (0.46 + 0.5 * q.y * q.y)) * 0.8);
+      float aa = fwidth(s) + 1e-4; float seam = 1.0 - smoothstep(0.018, 0.018 + aa * 1.2, s);
+      diffuseColor.rgb *= 0.88 + 0.22 * e2aN3(q * 7.0);
+      float fw = length(fwidth(vB)); float peb = (1.0 - smoothstep(0.0006, 0.0022, fw)) * (e2aN3(vB * 900.0) - 0.5);
+      diffuseColor.rgb *= 1.0 + 0.35 * peb;
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012, 0.010, 0.010), seam);`);
+    f = rep(f, '#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor + 0.25 * peb, 0.5, seam);');
+    sh.fragmentShader = f;
+  });
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.121, 48, 32), m);
+  b.castShadow = b.receiveShadow = true;
+  b.layers.enable(1);
+  return b;
+};
+
+export class World {
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera();
+  style: Style;
+  grade: Grade;
+  court: Court;
+  arena: Arena;
+  athletes: Record<string, Athlete> = {};
+  ball = ballMesh();
+  pipe: Pipeline;
+  private play?: Play;
+  private anim: Anim;
+  private light;
+  constructor(private gl: THREE.WebGLRenderer, readonly spec: Gev2Spec, a: Loaded, private W: number, private H: number) {
+    const tier = TIERS[spec.tier ?? 'PRODUCTION'];
+    SHADOW.blocker = tier.blocker;
+    SHADOW.taps = tier.taps;
+    this.play = a.play;
+    this.anim = a.anim;
+    this.style = styleOf(spec.style ?? 'signature', spec.overrides);
+    this.grade = typeof this.style.grade === 'string' ? GRADES[this.style.grade] : this.style.grade;
+    this.light = lightOf(this.style.light);
+    const s = this.scene, L = this.light, T0 = performance.now(), lap: string[] = [];
+    const tick = (n: string) => { if (spec.profile) lap.push(`${n} ${(performance.now() - T0).toFixed(0)}`); };
+    const c0 = L.pool.c ?? [0, 5.2];
+    gl.shadowMap.enabled = tier.shadowMap > 0;
+    gl.shadowMap.type = THREE.PCFShadowMap;
+    s.environment = buildEnv(gl, L.env);
+    s.environmentIntensity = L.env.k;
+    s.add(buildLights(L, [0, 5.4], {map: tier.shadowMap, half: 10.5}));
+    this.court = new Court(this.style.court, {...L.pool, c: c0});
+    s.add(this.court.mesh);
+    tick('env+court');
+    const ac: ArenaCfg = typeof this.style.arena === 'string' ? ARENAS[this.style.arena] : this.style.arena;
+    this.arena = new Arena(ac, {crowdLight: L.crowd, beams: L.beams ?? 0, beamColor: L.beamColor ?? '#FFFFFF', density: tier.crowd * (this.style.crowd ?? 1), focus: c0});
+    s.add(this.arena.group);
+    tick('arena');
+    const ids = Object.keys(this.anim.players);
+    ids.forEach((id, i) => {
+      const p = this.anim.players[id], o = spec.players?.[id] ?? {};
+      if (o.hide) return;
+      const m = a.models[id];
+      const look: AthleteLook = {kit: kitOf(o.kit ?? this.style.kits[p.team]), num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10};
+      const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look);
+      this.athletes[id] = at;
+      s.add(at.obj);
+    });
+    s.add(this.ball);
+    this.pipe = new Pipeline(gl, W, H, tier);
+    tick('athletes+pipeline');
+    if (spec.profile) console.log(`gev2 build (ms since start): ${lap.join(' | ')}`);
+  }
+
+  /** everything that moves, at a clip second */
+  pose(clip: number) {
+    const t = Math.max(0, Math.min(this.anim.duration, timeAt(this.spec.time, clip)));
+    for (const [id, at] of Object.entries(this.athletes)) at.pose(poseOf(this.anim, id, t), this.anim.players[id].sc);
+    const b = ballAt(this.anim, t);
+    this.ball.position.set(...P3(b));
+    this.spin(t, b);
+    const k = camAt(this.spec, this.play, clip);
+    applyCam(this.camera, k, this.W / this.H);
+    this.ball.updateMatrixWorld(true);
+    return {t, k};
+  }
+  private spin(t: number, b: V3) {
+    const a = this.anim, sp = a.ball.spin;
+    if (sp) {
+      const f = Math.max(0, Math.min(a.n - 1, t * a.fps)), i = Math.min(a.n - 2, Math.floor(f)), o = i * 4;
+      const q = new THREE.Quaternion(sp[o], sp[o + 2], -sp[o + 1], sp[o + 3]), r = new THREE.Quaternion(sp[o + 4], sp[o + 6], -sp[o + 5], sp[o + 7]);
+      this.ball.quaternion.copy(q.slerp(r, f - i));
+      return;
+    }
+    // no baked orientation: backspin in flight about the horizontal axis square to the path, slow roll otherwise
+    const n = ballAt(a, Math.min(a.duration, t + 0.02)), dx = n[0] - b[0], dy = n[1] - b[1], L = Math.hypot(dx, dy) || 1;
+    const fl = flightAt(a, t);
+    this.ball.quaternion.setFromAxisAngle(new THREE.Vector3(-dy / L, 0, -dx / L), fl ? t * 14 : 0.6);
+  }
+
+  render(clip: number, frame: number) {
+    const {spec} = this;
+    const T0 = performance.now();
+    if (spec.profile) this.pipe.prof = {};
+    const {t, k} = this.pose(clip);
+    const tP = performance.now();
+    // floor projection layer
+    const yaw = (Math.atan2(k.target[0] - k.pos[0], k.pos[1] - k.target[1]) * 180) / Math.PI;
+    const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw}));
+    this.court.commit(n);
+    const tF = performance.now();
+    const mk = (this.play as any)?.marks?.make as number | undefined;
+    this.arena.update({t, clip, cam: this.camera.position, make: mk});
+    if (spec.shotClock !== undefined) this.arena.setClock(String(Math.max(0, Math.ceil(spec.shotClock - t)))); else this.arena.setClock('24');
+    const focus = this.focusAt(clip, t, k);
+    const tier = this.pipe.tier;
+    const span = tier.sub > 1 ? tier.shutter / (spec.fps ?? 30) : 0;
+    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
+      sub: tier.sub > 1 ? (o) => { this.pose(clip + o * span); } : undefined}, this.light.haze);
+    if (spec.profile) console.log(`gev2 frame ${frame}: ${(performance.now() - T0).toFixed(0)} ms | ${Object.entries({pose: tP - T0, floor: tF - tP, ...this.pipe.prof!}).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' | ')} | calls ${this.gl.info.render.calls} tris ${this.gl.info.render.triangles}`);
+  }
+  private focusAt(clip: number, t: number, k: Cam3) {
+    const F = this.spec.focus;
+    if (F === false || !F || !F.length) return undefined;
+    const dist = (on: FocusKey['on']) => {
+      const p: V3 = on === 'target' ? (k.target as V3) : on === 'ball' ? ballAt(this.anim, t) : typeof on === 'string' ? ((h) => [h[0], h[1], h[2] + 0.35] as V3)(hipsAt(this.anim, on, t)) : on;
+      const f = new THREE.Vector3(0, 0, -1).transformDirection(this.camera.matrixWorld);
+      return Math.max(0.5, new THREE.Vector3(...P3(p)).sub(this.camera.position).dot(f));
+    };
+    let i = 0;
+    while (i < F.length - 1 && F[i + 1].at <= clip) i++;
+    const a = F[i], b = F[Math.min(F.length - 1, i + 1)], u = b === a ? 0 : smooth(a.at, b.at, clip);
+    return {dist: dist(a.on) * (1 - u) + dist(b.on) * u, aperture: a.aperture * (1 - u) + b.aperture * u};
+  }
+  dispose() {
+    this.pipe.dispose();
+    this.scene.environment?.dispose();
+  }
+}
+/** believable, readable jersey numbers that do not repeat across a team */
+const NUMS: Record<string, string> = {O1: '4', O2: '11', O3: '23', O4: '8', O5: '15', X1: '7', X2: '10', X3: '21', X4: '9', X5: '14'};
+export const defaultNum = (id: string) => NUMS[id] ?? id.replace(/\D/g, '') ?? '0';
