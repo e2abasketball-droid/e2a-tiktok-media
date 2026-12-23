@@ -279,8 +279,9 @@ def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
 
 # ------------------------------------------------------------------------------------------------ screens
 
-def hold_screen(rig, sc, q, h, con, root, a, b, width=0.56):
+def hold_screen(rig, sc, q, h, con, root, a, b, touched=(), width=0.56):
     """the screener from frame a (his track stands) to b: one captured moment with both feet down is held, so nobody steps while the screen is set.
+    He turns into it during his last steps and leaves it when the captured man turns away (never before the contact), so the pelvis does not snap.
     The last step lands within 0.15 s; breathing and weight shift come from alive()"""
     n = len(q)
     P = fk(rig, q, h, sc)
@@ -290,6 +291,23 @@ def hold_screen(rig, sc, q, h, con, root, a, b, width=0.56):
     wide = np.linalg.norm(foot[0] - foot[1], axis=1)[lo:hi]
     score = np.abs(wide - width * sc) + 0.5 * ~both + 0.3 * np.linalg.norm(h[lo:hi, :2] - root[lo:hi], axis=1) + 0.002 * np.arange(hi - lo)
     r = lo + int(np.argmin(score))
+    dev = np.unwrap(yaw_of(q[:, 0]))
+    dev = dev - dev[r]                                # how far the captured man has turned against the held moment
+    f = np.arange(n)
+    if b <= n - 25:
+        c = max([r + 6] + [t + 10 for t in touched if a <= t <= b])
+        off = np.where(np.abs(dev[c:b]) > np.radians(20))[0]
+        if len(off) and c + off[0] - a > 24:
+            b = c + int(off[0])
+        N = max(14, int(abs(wrap(dev[min(b, n - 1)])) / np.radians(200) * FPS))
+        w = np.where(f >= b, 1 - smooth01((f - b) / N), 0.0)
+    else:
+        w = np.zeros(n)
+    N = int(np.clip(abs(wrap(dev[a])) / np.radians(200) * FPS, 14, 34))
+    w = np.where(f < a, smooth01((f - a + N) / N), w)
+    q = qmul(qz(-dev * w)[:, None], q)
+    P = fk(rig, q, h, sc)
+    foot = [P[:, IX[f'foot.{s}'], :2] for s in 'LR']
     qb, hb, cb = q.copy(), h.copy(), con.copy()
     m = np.arange(a, b)
     low = [i for i, x in enumerate(BONES) if x.split('.')[0] in ('hips', 'thigh', 'shin', 'foot', 'toe')]
@@ -311,7 +329,7 @@ def hold_screen(rig, sc, q, h, con, root, a, b, width=0.56):
         cb[a:a + 9, last] = False
         if far[1 - last] > 0.10:                      # the other foot comes first
             cb[max(0, a - 10):a, 1 - last] = False
-    qo, ho, co = splice(q, h, con, qb, hb, cb, a, b, half=0.06)
+    qo, ho, co = splice(q, h, con, qb, hb, cb, a, b, half=0.07)
     co[max(0, a - 10):a] = cb[max(0, a - 10):a]
     return qo, ho, co
 

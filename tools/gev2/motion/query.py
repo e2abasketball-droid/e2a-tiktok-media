@@ -48,6 +48,7 @@ def build_queries(play, base):
         q.root, q.root0, q.react = tr[pid], tr0[pid], react[pid]
         q.hits = [(s, c) for s, k, _, _, c in hits if k == pid]
         q.sets = sets[pid]
+        q.touched = [c for s, _, _, _, c in hits if s == pid]
         v = np.gradient(gauss(q.root, 4), axis=0) * fps
         q.vel, q.speed = v, np.linalg.norm(v, axis=1)
         qc = changes(base.players[pid])

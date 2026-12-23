@@ -304,6 +304,11 @@ def look_at(qc, hips, P, target, w=0.8, lim=np.radians(62), pitch=True):
     hy = np.unwrap(yaw_of(qc[:, hd]))
     cur = wrap(hy - cy)
     dl = gauss(((rel - cur) * w)[:, None], 5)[:, 0]
+    # a glance takes its time: where the face would turn faster than about 400 degrees a second (trunk and neck in the same direction) it is spread out
+    y2 = hy + dl
+    v = np.degrees(np.abs(np.gradient(gauss(y2[:, None], 1.5)[:, 0]))) * 60
+    k = gauss(np.max(np.stack([np.roll(np.pad(np.clip((v - 330) / 200, 0, 1), 9), i)[9:-9] for i in range(-9, 10)]), 0)[:, None], 6)[:, 0]
+    dl = dl + (gauss(y2[:, None], 11)[:, 0] - y2) * k
     qc[:, nk] = qmul(qz(dl * 0.45), qc[:, nk])
     qc[:, hd] = qmul(qz(dl), qc[:, hd])
     if pitch:

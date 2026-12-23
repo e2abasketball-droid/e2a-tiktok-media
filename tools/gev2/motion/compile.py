@@ -90,7 +90,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         qc, hips, con, dbg = synth(lib, q, S, path, jumps, n)
         tags = [tagname(lib, int(round(x)), q, f) for f, x in enumerate(dbg['idx'])]
         for a, b in q.sets:
-            qc, hips, con = BH.hold_screen(rig, q.sc, qc, hips, con, q.root, a, b)
+            qc, hips, con = BH.hold_screen(rig, q.sc, qc, hips, con, q.root, a, b, q.touched)
         # ---- athletic posture: handlers low, screeners wide and low, shot-ready spacers slightly bent
         slow = 1 - smooth01((q.speed - 0.6) / 1.4)
         scr0 = (q.screen & (q.speed < 1.0)).astype(float)

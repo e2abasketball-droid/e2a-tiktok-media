@@ -141,7 +141,7 @@ def plan_paths(play, tr, n):
                 if team[k] != 'X' or team[s] == 'X' or np.linalg.norm(out[k] - out[s], axis=1).min() > 1.0:
                     continue
                 v = np.linalg.norm(np.gradient(gauss(out[s], 4), axis=0), axis=1) * FPS
-                push(k, s, 0.54 + gauss((has[s] * (0.18 + 0.20 * (1 - smooth01((v - 1.4) / 1.4))))[:, None], 9)[:, 0])
+                push(k, s, 0.60 + gauss((has[s] * (0.12 + 0.20 * (1 - smooth01((v - 1.4) / 1.4))))[:, None], 9)[:, 0])
         ids = [k for k in tr if team[k] == 'X']
         for i, a in enumerate(ids):
             for b in ids[i + 1:]:
@@ -150,7 +150,7 @@ def plan_paths(play, tr, n):
     # ---- the screened defender is held up for a moment and goes round the screener, not through him
     for s, k, f0, f1, c in hits:
         out[k] = gauss(warp(out[k], -5.5 * bump(n, c + 6, c + 12, 14, 34)), 2)
-        push(k, s, 0.60 * bump(n, min(f0, c - 10), f1, 24, 24))
+        push(k, s, 0.64 * bump(n, min(f0, c - 10), f1, 24, 24))
     for e in play['ball']:
         if e['type'] not in ('shot', 'layup'):
             continue
@@ -164,7 +164,7 @@ def plan_paths(play, tr, n):
             push(k, s, room * bump(n, f0 - 22, f0 + 48, 30, 60) + 0.72 * smooth01((f - f0 - 48) / 60))
         for i, a in enumerate(foes):
             for b in foes[i + 1:]:
-                push(a, b, 0.80 * smooth01((f - f0 + 40) / 30), 0.5)
+                push(a, b, 0.96 * smooth01((f - f0 + 40) / 30), 0.5)
         for k in foes:
             r = next(r for r in react[k] if r['f0'] == f0)
             if r['kind'] != 'jump':
