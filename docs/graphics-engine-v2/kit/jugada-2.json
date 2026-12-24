@@ -1,0 +1,52 @@
+{
+ "_": "Segundo ejemplo, otra jugada con otro color, otra pista y cámara táctica: entrar, atraer la ayuda y sacar el balón a la esquina.",
+ "name": "Entra, atrae la ayuda y saca el balón a la esquina",
+ "id": "gev2-jugada-esquina",
+ "idea": "drive-and-kick",
+ "teaches": "Entra para que alguien tenga que ayudar. Su jugador se queda solo: el balón va allí.",
+ "seconds": 7.0,
+ "possession": {"ball": "O2", "shotClock": 9, "hands": {"O2": "R"}},
+ "players": {
+  "O1": {"at": [-2.0, 8.9], "role": "Weak-side slot"},
+  "O2": {"at": [5.35, 6.6], "role": "Driver"},
+  "O3": {"at": [-6.35, 5.3], "role": "Weak-side wing"},
+  "O4": {"at": [-7.1, 1.2], "role": "Weak-side corner, shoots"},
+  "O5": {"at": [7.05, 1.2], "role": "Strong corner"},
+  "X1": {"guards": "O1"},
+  "X2": {"guards": "O2", "role": "On the ball"},
+  "X3": {"guards": "O3"},
+  "X4": {"guards": "O4", "role": "Low man"},
+  "X5": {"guards": "O5"}
+ },
+ "defence": {"help": "X4", "meet": 0.2, "braking": {"help": 5.8, "closeout": 4.6}, "closeout": {"X4": 1.5}, "recover": {"X4": 0.3}, "hug": {"X3": 1.0}},
+ "actions": [
+  {"id": "jab", "who": "O2", "do": "dribble", "path": [[5.85, 6.0]], "pace": 2.6},
+  {"id": "drive", "who": "O2", "do": "drive", "path": [[4.6, 6.9], [3.4, 6.35], [2.4, 5.15], [1.55, 3.8]]},
+  {"id": "rise", "who": "O4", "do": "lift", "path": [[-7.06, 2.45]], "pace": 3.4, "guess": 2.5},
+  {"id": "lift5", "who": "O5", "do": "lift", "path": [[7.02, 2.6]], "pace": 2.4},
+  {"id": "fill", "who": "O1", "do": "fill", "path": [[1.2, 9.0]], "pace": 3.4},
+  {"id": "lift", "who": "O3", "do": "lift", "path": [[-5.5, 6.5]], "pace": 3.0},
+  {"id": "kick", "do": "pass", "from": "O2", "to": "O4", "style": "overhead", "arc": 3.0, "speed": 12.4, "guess": 3.3},
+  {"id": "shot", "who": "O4", "do": "shoot", "flight": 1.15}
+ ],
+ "timing": {"start": {"jab": 0.5, "drive": "jab.end+0.06", "rise": "help+0.15", "lift5": "drive.start+0.45", "fill": "drive.start+0.35", "lift": "drive.start+0.6", "kick": "max(help+0.95, drive.end-0.06)", "shot": "kick.catch+0.55"}},
+ "moments": {"DRIVE": "drive.start", "HELP": "help", "KICK": "kick.release", "SHOT": "shot.release"},
+ "checks": [
+  {"order": ["beat", "help", "kick.release", "kick.catch", "shot.release"], "says": "pasa a su defensor, llega la ayuda, pase, tiro"},
+  {"who": "X4", "does": "helps", "says": "ayuda el defensor de la esquina"},
+  {"open": "O4", "at": "shot.release", "min": 2.0, "says": "el tirador de la esquina está solo"}
+ ],
+ "look": {"style": "tacticalV21", "kits": "albor", "court": {"wood": "naturalOak"}},
+ "camera": {"profile": "tactical", "seconds": 11},
+ "effects": "auto",
+ "texts": {
+  "kicker": "Drive & kick",
+  "hook": ["Who is", "open?"],
+  "lines": [
+   {"at": "drive.start+0.3", "text": "Drive to make somebody help."},
+   {"at": "help+0.2", "text": "The corner man has to come."},
+   {"at": "kick.release", "text": "His player is alone. Shoot."}
+  ],
+  "closing": "Drive. Draw. Kick."
+ }
+}

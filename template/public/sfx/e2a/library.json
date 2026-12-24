@@ -14,7 +14,8 @@
   "07_reveals": "REVEALS",
   "08_subtle_transitions": "SUBTLE TRANSITIONS",
   "09_decision_accents": "TACTICAL DECISION ACCENTS",
-  "10_musical_resolutions": "MUSICAL RESOLUTIONS"
+  "10_musical_resolutions": "MUSICAL RESOLUTIONS",
+  "11_court": "COURT"
  },
  "licence": "Synthesised in this repository with numpy (no samples, no third-party audio, no AI service). Owned by E2A; commercial use OK; matches config/asset_licences.json \"sfx/*\".",
  "banned": [
@@ -1020,6 +1021,70 @@
    "variants": [
     "resolve_hit_a",
     "resolve_hit_d"
+   ]
+  },
+  {
+   "id": "net_swish_a",
+   "category": "11_court",
+   "category_name": "COURT",
+   "file": "11_court/net_swish_a.flac",
+   "duration_s": 0.42,
+   "intensity": 2,
+   "character": "Ball through the net: soft noise falling from 6 to 2.6 kHz, one whip of the net after 0.18 s; 0.4 s.",
+   "use": "The frame in which the drawn ball falls through the ring. Under the voice.",
+   "avoid": "Baskets that are not on the screen; together with a resolve hit at full level.",
+   "licence": "E2A-owned, synthesised (tools/audio/e2a_sfx_library.py)",
+   "default_anchor": "onset",
+   "default_rel_db_vs_voice": -17.0,
+   "default_voice_mode": "under",
+   "release_s": 0.08,
+   "measured": {
+    "duration_s": 0.42,
+    "peak_db": -1.0,
+    "k_loud_db": -7.29,
+    "attack_ms": 2.0,
+    "peak_at_s": 0.017,
+    "tail_to_m40_ms": 252.0,
+    "end_level_db": -128.4,
+    "starts_at_zero": true,
+    "ends_at_zero": true,
+    "dc_offset": 3e-05,
+    "max_step": 1.1974
+   },
+   "variants": [
+    "net_swish_b"
+   ]
+  },
+  {
+   "id": "net_swish_b",
+   "category": "11_court",
+   "category_name": "COURT",
+   "file": "11_court/net_swish_b.flac",
+   "duration_s": 0.36,
+   "intensity": 1,
+   "character": "Shorter and lighter net (0.36 s).",
+   "use": "Second and third basket of a montage.",
+   "avoid": "Same as A.",
+   "licence": "E2A-owned, synthesised (tools/audio/e2a_sfx_library.py)",
+   "default_anchor": "onset",
+   "default_rel_db_vs_voice": -19.0,
+   "default_voice_mode": "under",
+   "release_s": 0.07,
+   "measured": {
+    "duration_s": 0.36,
+    "peak_db": -1.0,
+    "k_loud_db": -6.58,
+    "attack_ms": 1.0,
+    "peak_at_s": 0.017,
+    "tail_to_m40_ms": 227.0,
+    "end_level_db": -132.0,
+    "starts_at_zero": true,
+    "ends_at_zero": true,
+    "dc_offset": 0.0,
+    "max_step": 1.4537
+   },
+   "variants": [
+    "net_swish_a"
    ]
   }
  ]

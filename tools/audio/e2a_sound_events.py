@@ -61,9 +61,10 @@ TYPES = {  # event type -> default sound (editor may override per event)
     'THREAT_TAG': 'click_tag_on',
     'GRAPHIC_MOVE': 'whoosh_quick_a',
     'MUSICAL_RESOLUTION': 'resolve_hit_a',
+    'NET': 'net_swish_a',
 }
 BUS = {'01': 'impacts', '03': 'whooshes', '04': 'whooshes', '02': 'clicks_fx', '06': 'clicks_fx', '09': 'clicks_fx',
-       '05': 'risers_transitions', '07': 'risers_transitions', '08': 'risers_transitions', '10': 'risers_transitions'}
+       '05': 'risers_transitions', '07': 'risers_transitions', '08': 'risers_transitions', '10': 'risers_transitions', '11': 'clicks_fx'}
 BUSES = ['impacts', 'whooshes', 'clicks_fx', 'risers_transitions']
 
 

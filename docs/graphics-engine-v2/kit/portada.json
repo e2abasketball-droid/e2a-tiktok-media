@@ -1,0 +1,9 @@
+{
+ "_": "Portada: un solo plano de 0,4 s; se saca el fotograma 6. Convertir con: python3 tools/gev2/kit.py expand docs/graphics-engine-v2/kit/portada.json /tmp/gev2/portada.json",
+ "format": "reel", "fps": 30, "tier": "PRODUCTION",
+ "shots": [
+  {"play": "gev2-under", "look": "cinematic3d", "duration": 0.4, "time": [[0, 2.48], [0.4, 2.52]],
+   "camera": [{"at": 0, "rig": {"type": "orbit", "target": {"follow": ["O1", "X1"], "z": 1.45}, "dist": 5.4, "pitch": 80, "yaw": 24, "fov": 40}}]}
+ ],
+ "layers": [{"type": "hook", "t0": -3, "args": {"kicker": "Read your defender", "lines": ["He goes", "under?"], "accent": 1}}]
+}

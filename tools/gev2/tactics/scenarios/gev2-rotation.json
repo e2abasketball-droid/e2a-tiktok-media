@@ -1,0 +1,28 @@
+{
+ "id": "gev2-rotation", "title": "Rotation: the low man helps, X-out, one more pass", "concept": "help-rotation",
+ "teaches": "Middle drive: the low man steps up, the next defender guards two. Kick to the corner, the defence X-es out, and one more pass arrives before the last closeout.",
+ "target": "One more pass beats the rotation", "duration": 8.0, "ball": "O2", "live": true,
+ "offence": {
+  "O2": {"at": [-5.35, 6.6], "role": "Driver"}, "O1": {"at": [1.7, 8.9], "role": "Weak-side slot"}, "O3": {"at": [5.75, 5.6], "role": "Weak-side wing"},
+  "O4": {"at": [6.85, 1.35], "role": "Weak-side corner"}, "O5": {"at": [-6.85, 1.3], "role": "Strong corner: stays"}},
+ "defence": {
+  "X2": {"guards": "O2", "role": "On the ball"}, "X1": {"guards": "O1", "role": "One pass away"}, "X3": {"guards": "O3", "role": "Guards two"},
+  "X4": {"guards": "O4", "role": "Low man"}, "X5": {"guards": "O5", "role": "Stays with the strong corner"}},
+ "coverage": {"scheme": "man", "help": "auto", "delay": {"X4": 0.05}, "closeout": {"X4": 1.7}},
+ "actions": [
+  {"id": "jab", "who": "O2", "do": "dribble", "path": [[-5.85, 6.0]], "start": 0.5, "pace": 2.6},
+  {"id": "drive", "who": "O2", "do": "drive", "start": "jab.end+0.06", "path": [[-4.6, 6.9], [-3.4, 6.35], [-2.4, 5.15], [-1.45, 3.75]]},
+  {"id": "kick", "do": "pass", "from": "O2", "to": "O4", "style": "overhead", "arc": 3.0, "speed": 12.4, "start": "max(help+0.95, drive.end-0.06)", "guess": 3.3},
+  {"id": "extra", "do": "pass", "from": "O4", "to": "O3", "style": "chest", "speed": 11, "start": "kick.catch+0.34", "guess": 4.5},
+  {"id": "shot", "who": "O3", "do": "shoot", "start": "extra.catch+0.56", "contested": true}],
+ "expect": [
+  {"order": ["beat", "help", "kick.release", "kick.catch", "extra.release", "extra.catch", "shot.release"], "says": "beaten, help, kick, extra pass, shot"},
+  {"who": "X4", "does": "helps", "says": "the low man stops the ball"},
+  {"who": "X3", "does": "closes out to O4", "says": "the split defender takes the corner"},
+  {"who": "X4", "does": "O3", "says": "the low man runs out to the wing: X-out"},
+  {"open": "O3", "at": "extra.catch", "min": 1.8, "says": "the wing is open at the catch"},
+  {"open": "O3", "at": "shot.release", "min": 1.6, "says": "the last close-out is late: he stops short of the landing space"}],
+ "key_moments": {"DRIVE": "drive.start", "ADVANTAGE": "beat", "HELP": "help", "KICK": "kick.release", "X_OUT": "kick.release+0.2", "EXTRA": "extra.release", "SHOT": "shot.release"},
+ "camera": {"shot": "high 3/4 from the ball side so both weak-side shooters stay in frame", "focus": "weak side"},
+ "mistakes": ["Holding the first catch", "Strong-corner defender leaves his shooter"]
+}
