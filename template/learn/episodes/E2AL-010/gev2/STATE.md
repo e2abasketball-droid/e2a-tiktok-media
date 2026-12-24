@@ -32,6 +32,10 @@ Same lesson, same voice take, same tactics and corrections; new picture only. **
 ## Test sheets (23-24 Dec)
 - 0-48 s and 103-135 s: both baskets, markers in both halves, Learn layer (chapters, captions, tables) OK. 2.0-2.6 s/frame at 1920x1080 -> full film ~11,247 frames ~ 6-8 h on 4 cores.
 
+## V3 (24 Dec)
+- Branch reset onto the FINAL bridge 76rupw (cadee60c + 900e1c7c; V3 engine frozen 00:30Z, learnPins, pivot lock, kits whiteGold/navy). My earlier engine fixes (4e3a4560, 27c85aac, 3aa6c6bc) are superseded by equivalents in the bridge.
+- Bake: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-010/e2al010.props.json --out /tmp/e010v3 --mix mix.v7.wav` (65/65 shots, all ov3 types mapped, 11,246 frames) then `bash /tmp/e010v3/run.sh` (resumable). Render started ~01:15Z.
+
 ## Status
 - [x] V7 located, props/plays/timings inventoried (23 Dec 23:55Z)
 - [x] bridge commit from thread 001 (dd456010) · [x] full-court check on GEV2 · [x] test stills · [ ] full render (V3 if frozen and better) · [ ] QC · [ ] masters PR
