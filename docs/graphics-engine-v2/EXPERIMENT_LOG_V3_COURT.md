@@ -34,7 +34,7 @@ Reel used: `e2a-zone-offense-remaster` (frames 352, 430 = tactical view; 530, 69
 | C27 | Three viewers who did not know which picture was which (30 answers, frames of the finished reel) read the lights of C23 on the blue paint and on the wood seen from above as fog, stains or a dirty lens, in 5 of 10 frames | The most repeated complaint about V3 | changed |
 | C28 | No lights at all (`k: 0`) | Clean from above; at court level the wood loses its shine, which the same viewers praised | no |
 | C29 | Lights on the wood only (`banks.paint: 0`) | The key is clean; from the high camera two pale patches stay on the wood behind the arc | changed |
-| C30 | Wood only, and only as the camera goes down (`banks.paint: 0, banks.high: 0`; 52 to 60 degrees from above: none, 73 degrees: most of them, court level: all) | Clean floor in the tactical views and in the hook, shine of the wood in the low views. Looked at in frames 20, 60, 84, 160, 300, 390, 505 beside C23 | yes |
+| C30 | Wood only, and only as the camera goes down (`banks.paint: 0, banks.high: 0`; 52 to 60 degrees from above: none, 73 degrees: most of them, court level: all) | Clean floor in the tactical views and in the hook, shine of the wood in the low views. Looked at in frames 20, 60, 84, 160, 300, 390, 505 beside C23. A style that does not name the two keys draws the same bytes as before (frame 505) | yes |
 
 **Values** (options of `CourtCfg`, off by default: a style that does not name them draws exactly as before)
 
