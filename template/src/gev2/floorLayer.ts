@@ -30,6 +30,12 @@ export const painterNames = () => [...reg.keys()];
 
 /** court window covered by the canvas and its density */
 export const FLOOR = {x0: -8.6, x1: 8.6, y0: -1.6, y1: 15.6, ppm: 150};
+const HALF_FLOOR = {...FLOOR};
+/** full court (opt-in, with arena.farBasket): the canvas covers both halves and the strip behind the far endline where the inbounder
+ *  stands (y up to 30.4); density 110 px/m keeps the canvas at 1.9 x 3.5 k (a wide 16:9 full-court view shows about 70 px per metre) */
+export const FULL_FLOOR = {x0: -8.6, x1: 8.6, y0: -1.6, y1: 30.4, ppm: 110};
+/** pick the canvas window before a Court is built (the Court reads FLOOR in its constructor) */
+export const setFloorWindow = (full: boolean) => { Object.assign(FLOOR, full ? FULL_FLOOR : HALF_FLOOR); };
 export const floorSize = () => [Math.round((FLOOR.x1 - FLOOR.x0) * FLOOR.ppm), Math.round((FLOOR.y1 - FLOOR.y0) * FLOOR.ppm)] as const;
 
 export const paintFloor = (g: CanvasRenderingContext2D, items: FloorItem[], base: Omit<FloorCtx, 'k' | 'since' | 'left'>) => {
