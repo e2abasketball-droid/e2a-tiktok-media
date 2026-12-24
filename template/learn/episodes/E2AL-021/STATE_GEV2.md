@@ -9,4 +9,5 @@ Branch claude/project-thread-pzi0jd = final shared bridge of the Learn 001 threa
 - Render: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-021/e2al021.props.json --out /tmp/e021 --mix <mix.final.wav>`
   then `/tmp/e021/run.sh --step 30` (sheet, checked 24 Dec 01:15Z) and `/tmp/e021/run.sh` (full, started 01:16Z; resumable:
   existing frames are not redrawn). Colours = series default (attack white/gold, defence navy); narration names no team colour.
-- Next: QC (loudness, frames, end STT) -> masters repo branch claude/project-thread-pzi0jd, e2al-021/ + PR, verify sha after push.
+- DONE 24 Dec 06:53Z: master 10,079 frames, −14.4 LUFS, TP −1.8, sha256 3f26b539…f372ed. e2a-learn-masters branch
+  claude/project-thread-pzi0jd, e2al-021/…_master_V3.mp4, PR #4 (fresh-clone sha verified). Unpublished, awaiting the owner.
