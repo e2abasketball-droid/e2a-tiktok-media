@@ -1,0 +1,13 @@
+# E2AL-024 on Graphics Engine V2.1/V3 (thread "Rehacer Learn 024: defensa zona matchup", 23-24 Dec 2026)
+
+Goal: same lesson, same Nathaniel take, same tactics and V2 corrections; new picture (Graphics Engine). Do not publish.
+
+- Source = V2 (branch claude/project-thread-g1yf3v, 905e6ba0 + 696b6b89). This branch: claude/project-thread-pm6iks.
+- Input for the shared bridge (Learn 001 thread, branch claude/project-thread-76rupw, tools/gev2/learn/bridge.py):
+  props `learn/episodes/E2AL-024/e2al024.props.json` (19 plays, 41 shots, 91 learn items, 13 chapters) +
+  mix `public/e2al024/mix.final.wav` (rebuild: `bash learn/episodes/E2AL-024/_v2_audio.sh` from template/;
+  362.612 s, -14.3 LUFS, sha256 2c32322e7dc296dd…; same take, 0 credits).
+- Chapters (s): 1 Intro 11.9 · 2 What is 32.4 · 3 Formation 56.4 · 4 Matching 79.1 · 5 Responsibilities 112.9 ·
+  6 Cuts 139.8 · 7 Passing 160.9 · 8 Screens 189.4 · 9 High post 217.6 · 10 Reversals 243.2 · 11 Rebounding 263.0 ·
+  12 Mistakes 282.2 · 13 Takeaways 338.3. 10,878 frames at 30 fps.
+- Status: [ ] bridge commit  [ ] test chunk  [ ] full render  [ ] QC  [ ] masters PR
