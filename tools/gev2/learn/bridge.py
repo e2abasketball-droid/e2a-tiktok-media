@@ -27,6 +27,9 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OV3_TS = os.path.join(REPO, 'template', 'src', 'gev2', 'learn', 'ov3.ts')
 
 
+# E2ALearn pin tone -> gev2 palette role
+PIN_ROLE = {'gold': 'attack', 'tag': 'attack', 'white': 'space', 'red': 'error', 'tagRed': 'error'}
+
 def supported():
     src = open(OV3_TS).read()
     m = re.search(r'SUPPORTED = \[(.*?)\];', src, re.S)
@@ -124,7 +127,7 @@ def main():
 
     # ---- shots
     ok = supported()
-    skipped, screen_skipped, counted = {}, {}, {}
+    skipped, screen_skipped, counted, counted_screen = {}, {}, {}, {}
     over = json.loads(a.overrides)
     eshots = []
     for i in sel:
@@ -139,10 +142,21 @@ def main():
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
+        labels = []
         for it in s.get('screen', []) or []:
+            if it.get('type') == 'pin' and it.get('player') in (pl.get('tracks') or {}):
+                # pin (E2ALearn: word above a player, shot seconds) -> gev2 word in the scene above the drawn head (vfx/labels.ts)
+                t0, t1 = max(0.0, float(it.get('from', 0))), min(dur, float(it.get('to', dur)))
+                if t1 - t0 > 0.05:
+                    labels.append({'text': it['text'], 'on': it['player'], 'kind': 'stand', 'clip': [round(t0, 4), round(t1, 4)],
+                                   'role': PIN_ROLE.get(it.get('tone', 'gold'), 'attack')})
+                counted_screen['pin'] = counted_screen.get('pin', 0) + 1
+                continue
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+        if labels:
+            spec['labels'] = labels
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
@@ -189,13 +203,15 @@ def main():
            '| ov3 type | items | mapped |', '|---|---|---|']
     rep += ['| %s | %d | %s |' % (k, n, 'no (skipped)' if k in skipped else 'yes') for k, n in sorted(counted.items(), key=lambda kv: -kv[1])]
     rep += ['', 'Learn 2D items: %d (layer `learn`, same components as E2ALearn).' % len(items)]
+    if counted_screen:
+        rep += ['', 'shot.screen items mapped: ' + ', '.join('%s %d (words in the scene, vfx/labels.ts)' % kv for kv in counted_screen.items())]
     if screen_skipped:
         rep += ['', 'shot.screen items NOT mapped yet: ' + ', '.join('%s %d' % kv for kv in screen_skipped.items())]
     if skipped:
         rep += ['', 'ov3 types NOT mapped (add a `case` in template/src/gev2/learn/ov3.ts and its name in SUPPORTED): ' + ', '.join(sorted(skipped))]
     fc = [pid[k] for k in used if full_court(plays[k])]
     if fc:
-        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + '. The floor canvas of floorLayer.ts covers y -1.6..15.6 only: floor graphics beyond half court are cut.']
+        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + ' (floorLayer.floorWindow: the floor canvas reaches the far endline).']
     open(os.path.join(out, 'bridge.md'), 'w').write('\n'.join(rep) + '\n')
 
     mix = os.path.abspath(a.mix) if a.mix else ''
