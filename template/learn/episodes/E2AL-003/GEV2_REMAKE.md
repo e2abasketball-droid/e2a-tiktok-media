@@ -108,3 +108,7 @@ Overlays learn[]: 106 (intro 1, point 4, chapter 8, caption 47, badge 17, verdic
 - Bake (V3 + pivot lock), 20 plays: final ball errors 0 except m-norelocate, m-rollstop, m-static = 1 TRAVEL each, all after the play time the edit shows (remap ends 3.2-3.6 s, relanding 3.78-4.55 s). m-predetermine now clean. Overlapping bodies: 16 plays 0, max 3 frames.
 - Spot frames 180/600/1440/5100/7830 compared with V4: same moments, captions and chapters; corners filled. Court has no dashed half of the free-throw circle (current FIBA court; engine look, not changed).
 - Full render: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-003/e2al003.props.json --out /tmp/e003f --mix <V4 audio as wav> --frames 10452 --jobs 4` then `bash /tmp/e003f/run.sh` (resumes). Final mux: video + V4 AAC by stream copy.
+
+## Delivered (24 Dec ~05:35 UTC)
+- V5 master: 10,452 frames, 348.4 s, V4 AAC stream copy, −14.8 LUFS / TP −1.5, 0 damaged frames, 0 black. sha256 6454cb56…4b21 (verified from GitHub LFS after the push).
+- e2a-learn-masters PR #1 (claude/project-thread-qmmkr5 -> claude/project-thread-gjv0re). V4 kept; remove V4 when the owner approves V5. Not published.
