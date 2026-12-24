@@ -49,7 +49,7 @@ shots = []
 for s in W['shots']:
     i, pk = s['id'], s['play']; cam = s['camera']
     if i in CAM: cam = CAM[i]
-    shots.append(dict(id=i, anim=f'gev2/anim/{NAME[pk]}{A.tag}.anim.json', play=P[pk], style=A.style, overrides={'kits': {'O': 'white', 'X': 'navy'}, 'court': {'wordSides': False, 'word': ''}, 'arena': HALL},
+    shots.append(dict(id=i, anim=f'gev2/anim/{NAME[pk]}{A.tag}.anim.json', play=P[pk], style=A.style, overrides={'kits': {'O': 'white', 'X': 'navy'}, 'court': {'wordSides': False, 'word': '', 'logo': {'center': 3.0, 'apron': 0, 'opacity': .4}}, 'arena': HALL},
                       players=WHO[pk], time=s['remap'], camera=cam, duration=s['remap'][-1][0], tier='PRODUCTION', **E[i]))
     json.dump(shots[-1], open(f'{A.out}/{i}.json', 'w'))
 json.dump({'shots': shots}, open(f'{A.out}/clip.json', 'w'))

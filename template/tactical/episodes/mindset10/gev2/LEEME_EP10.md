@@ -1,4 +1,4 @@
-# EP10 con el motor nuevo: listo para dibujar
+# EP10 con el motor nuevo: TERMINADO (24-12-2026, dibujado en la nube)
 
 Base: V1 (59,2 s; no V2 FAST). 10 planos, 1374 imágenes (unos 13 minutos a 0,55 s por imagen, más unos 44 s de arranque por plano).
 Motor en `3b3cfd80`. Gestos: `gestos_mindset_v3.zip` (guía `GUIA_OTROS_VIDEOS_v3.md`). Los `.anim.json` de `anim_ep10/` ya llevan los gestos de la v3.
@@ -33,4 +33,12 @@ Si se cambian: editar `mkplays.py`, ejecutarlo sobre las jugadas originales de `
 - Balón con gestos: `ep10-fail-g` 0 errores, `xout2-g` 0, `ep10-listen-g` 1 (segundo 1,6; ese tramo no sale en el vídeo). Cuerpos superpuestos: 0.
 - 10 imágenes de s4 y s6 y 5 de los demás planos con los gestos y dorsales finales.
 - El control de cámara sigue dando FAIL: jugadores pequeños (8–10 % de alto, como en la V1), "cámara en la grada" en s4 y s6 (no tapa nada) y algún jugador secundario cortado.
-- Sin ver aún en movimiento: la negación con la cabeza es de espaldas y en las imágenes fijas apenas se nota; mirarla en el plano 4 ya dibujado.
+- Sin ver aún en movimiento: la negación con la cabeza es de espaldas y en las imágenes fijas apenas se nota; vista en el plano 4 dibujado: se lee.
+
+## Cómo se dibujó (en la nube, sin el ordenador)
+- `nube/draw.py`: dos procesos con `CHROMIUM_WEBGL_RENDERER=lavapipe-patched` y `CHROMIUM_LAVAPIPE_THREADS=2`, trozos de 60 imágenes, reanudable. Unos 1,2 s por imagen.
+- `nube/finish.py`: planos, composición original de la V1 (rama `claude/project-thread-xycu53`) y montaje. Máximo dos procesos de montaje a la vez (tres agotan la memoria).
+- Fotos (41,34-54,74 s): sacadas del máster V1. La V1 usó copias oscurecidas que no se guardaron; con las originales el tramo no queda igual.
+- Audio: copiado de la V1 sin recodificar (mismo MD5).
+- Logos del suelo: sin los de las esquinas y el central al 40 % (`court.logo`), porque tapaban OPEN, WIDE OPEN, CONTESTED y un subtítulo.
+- `../planos_dibujados/`: las imágenes de cada plano.
