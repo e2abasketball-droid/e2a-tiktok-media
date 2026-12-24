@@ -1,5 +1,46 @@
 # Graphics Engine V3.0 — state
 
+## FINAL NUMBERS (04:30 UTC 24 Dec) — for the report
+
+V3.0 is a **candidate, not approved**. V2.1 (`b48dbcb`) stays the stable version. Nothing merged into other branches, nothing published, 0 EUR, no voice credits.
+
+**Rubric of 100 (V3_RUBRIC.md, subjective, by this thread):** V2.1 62.5 → V3 68.5. The reel thread's draft says 65 → 74. Its blind test (3 reviewers, 10 shuffled
+pairs of reel frames, no labels) picked V3 27 of 30 times. Both opinions and their mean go in the report.
+
+**Measured (bench_v3 + ball/lab.py, bench plays + three reel plays):** planted foot drift 2.52 → 0.40 cm; hops with no foot down 13 → 4; bodies overlapping 21 → 2 frames;
+skims 0 → 0; ball errors 0 → 0; hand jump at the lob catch 8.4 → 2.9 m/s; thumb/finger inside the ball 118–138 → 0–1 frames; wrist before the dunk 53 → 22°;
+layup speed kept in the air 0 → 2.4 m/s. **Worse:** feet very close 5 → 24 frames (inside play, new v3 timing). **Unchanged:** defence behaviour.
+Tests: 245 passed, 5 failed (all among the 13 documented reds of STATUS_V21 §3).
+
+**Films (this cloud machine, 4 cores, no GPU, 1080x1920, PRODUCTION tier, measured from the exporter reports):**
+
+| film | frames | minutes | s/frame | size |
+|---|---|---|---|---|
+| comparison, V2.1 side | 1240 | 46.8 | 2.26 | 74 MB side, final film 37 MB |
+| comparison, V3 side (first drawing) | 1240 | 50.4 | 2.44 | 76 MB side |
+| comparison, V3 side redrawn on the look v3 of 1203f6e (`--keep`: only the 11 shots the look changed) | 786 | 36.7 | 2.8 incl. waits | final film 36.9 MB |
+| comparison, face shot again with muscle 0 | 60 | 4.2 | | |
+| showcase V3 (look v3 of 1203f6e) | 1182 | 45.6 | 2.31 (1.4–2.9) | 72.9 MB, -14.1 LUFS, TP -1.5 |
+| showcase: portraits muscle 0 + matte cloth on navy close shots (`--keep`, only those shots) | ≈500 | 21.1 | ≈2.5 incl. waits | final 72.7 MB, -14.1 LUFS, TP -1.5 |
+| 12 stills + 6 V3 portraits (one frame each) | 18 | ≈5 | | |
+
+Cost of a 40 s film (1200 frames) on this machine: PRODUCTION ≈ 45–50 min (here; 1.6–1.8 s/frame on a quiet machine = 32–36 min);
+ULTRA (`--profile ULTRA`, px 1.5 + motion blur on hero shots) ≈ 2–2.6× PRODUCTION (2.9–4.0 s/frame px 1.5; 3.2–4.0 s/frame ULTRA tier) ≈ 65–110 min;
+PREVIEW (half size, DEVELOPMENT tier) ≈ 10 min (the reel thread's figure for its reel; not timed by this thread).
+Machine use: one render at a time through the lock, 4 cores busy (load 3.4–4.4) for the whole drawing.
+
+**What is reusable:** bench_v3.py (one tool, all judges); legroom/swingfold/plant chain in bodies.py; catch ride and fingers out of the ball; dunk/guide wrists;
+faces (teeth, lips, gaze, beards, noses); lighting A–F as styles; render profiles PREVIEW/PRODUCTION/ULTRA in one word; `upgrade.py --look v3` (any edit to V3);
+v3_compare.py / v3_showcase.py / v3_stills.py (films from any two body folders and bundles).
+
+**What is still bad (open):** defence (closeouts, beaten man, idle men) is unchanged; feet very close on the v3 inside play; O1's long first step round the
+screen; shader detail (folds, muscle, motion blur) does not read at phone size when players are small. Nobody has watched V3 in motion on a phone, and no coach has.
+Matte cloth for dark kits (reel thread, fa5a54b) is in the showcase close shots and the stills, not in the comparison.
+Fault of V3 found and fixed tonight: the muscle relief broke the front of the shoulder into lit facets in portraits. The delivered face shots are drawn with `muscle 0`; the engine fix is ARMPIT in skin.ts (reel thread, 2e059c6).
+
+**Delivery copies:** the project storage adds a `uuid` manifest box to every MP4/JPG, so the raw sha256 never matches. Every copy was checked on decoded video and
+audio (md5 of the frames) or on pixels, after 10 s.
+
 ## FROZEN V3 (00:30 UTC 24 Dec, commit 3c45fd8) — candidate, not yet stable
 After this only fixes. Contains rounds 1–3 of the four lines + films tools + the reel thread up to d37e5f6 (floor, pro basket, sleeves,
 --px 1.5, plant.py rewrite with skims/whips judges, finishes with mass: flight.py, layup in stride, v3 plays template/tactical/plays/v3).
