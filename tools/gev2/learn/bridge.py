@@ -127,6 +127,7 @@ def main():
     skipped, screen_skipped, counted = {}, {}, {}
     over = json.loads(a.overrides)
     eshots = []
+    pins = []
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -140,7 +141,10 @@ def main():
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
         for it in s.get('screen', []) or []:
-            screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
+            if it.get('type') == 'pin':
+                pins.append((len(eshots), start[i] / fps + it.get('from', 0), start[i] / fps + min(it.get('to', dur), dur), it))
+            else:
+                screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
         if full_court(pl):
@@ -174,7 +178,10 @@ def main():
         items.append(x)
     diagram_plays = {k: lite(v) for k, v in plays.items()} if any(it['type'] == 'diagram' for it in items) else {}
     edit = {'format': 'learn', 'fps': fps, 'tier': 'PRODUCTION', 'shots': eshots,
-            'layers': [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
+            'layers': [{'type': 'learnPins', 'shot': k, 't0': round(min(q[1] for q in g) - off, 4), 't1': round(max(q[2] for q in g) - off, 4),
+                        'args': {'items': [dict({x: it[x] for x in ('player', 'text', 'tone', 'size', 'dy', 'z') if x in it}, t0=round(a0 - off, 4), t1=round(a1 - off, 4)) for _, a0, a1, it in g]}}
+                       for k, g in ((k, [q for q in pins if q[0] == k]) for k in sorted({q[0] for q in pins}))] +
+                      [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
             'learn': {'source': os.path.relpath(os.path.abspath(a.props), REPO) if os.path.abspath(a.props).startswith(REPO) else os.path.abspath(a.props),
                       'id': ep.get('id'), 'offset': off, 'frames': ends[sel[-1]] - start[sel[0]], 'firstFrame': start[sel[0]]}}
     if a.px != 1:
