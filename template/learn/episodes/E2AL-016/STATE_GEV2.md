@@ -45,3 +45,10 @@ driver, triple, long, m-nobal, m-straight, m-angle).
   pin camera (pos x 6.45 = side view) but the rendered picture is the frontal view of V2. High cameras are fine (ch4 checked).
   Fix later → re-render only that shot's frames (exporter re-renders touched frames).
 - Delivery: master → own branch of e2a-learn-masters + PR (never /mnt/project-files); check sha256 after push.
+
+## 24 Dec 06:35Z — DELIVERED (unpublished)
+- Master V3 (GEV3): 5:27.12, 1920x1080 30 fps, 9,814 frames, lint 0 FAIL, joins 226 OK, -14.4 LUFS, TP -1.2, no black/freeze.
+  sha256 78d0f10a4330a8b482a6c573b6b34784eb38ec9fe5e252b4b161a590fd0c9129 (verified on fresh clone after push).
+- e2a-learn-masters branch claude/project-thread-kyxl9g, PR #2 into claude/project-thread-gjv0re (adds e2al-016/…_master_V3.mp4 +
+  SHA256SUMS line; deletes nothing). Render took 4.3 h in the cloud (background runs die when the turn ends: keep a foreground
+  sleep loop while it renders; the exporter resumes).
