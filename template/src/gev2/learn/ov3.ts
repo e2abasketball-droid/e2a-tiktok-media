@@ -410,6 +410,8 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
         const d = at(c, o.defender), v = sub(d, s), dd = len(v);
         if (dd > R + 0.1) seg(g, [s[0] + (v[0] * R) / dd, s[1] + (v[1] * R) / dd], d, 0.04, clamp01((2.2 - dd) / 1.2) > 0.5 ? RED : GOLD, 0.8, 0.3);
       }
+      return;
+    }
     case 'zoneGrid': {
       // src/t3d/zone3d.tsx ZoneGridMorph as floor light: one chamfered area per zone defender (cream edge + navy veil), the SELECTED areas
       // get a live gold edge, warm fill, a fine grid and a soft pulse; areas follow their defender by `follow`, `compress` pulls them to the rim
