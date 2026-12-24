@@ -34,3 +34,10 @@ Do not publish. Do not replace the current master: new master on branch claude/p
 - Whole-video sheet (--step 30, 432 pictures) rendered OK: all 12 chapters, pins, mistakes, takeaways, outro card.
   Sheets: /mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/GEV21/. 1.65-2.9 s/frame -> full film 6-10 h.
 - Full render waits for engine V3 freeze (~05:00Z, coordinator) so nothing is rendered twice.
+
+## 24 Dec 10:00Z · DELIVERED (unpublished)
+- Merged bridge final cadee60c (engine V3 frozen 00:30Z), re-baked 19 plays, full film 01:00-09:45Z (resumable run.sh, 4 relaunches).
+- Master 431.2 s, 12,936 fr, 454,658,714 B, sha256 586e6d051a81a80fc24d6ecd067cbc38caa0d939444042a7f101f9198a6b3ad0,
+  -14.4 LUFS, peak -1.8 dBFS, flash PASS, joins OK, no black/freeze.
+- e2a-learn-masters branch claude/project-thread-tdwqr8, e2al-015/E2AL-015_The_Art_of_Off-Ball_Movement_V4_GEV3.mp4 (+ SRT),
+  PR #22 into claude/project-thread-gjv0re; fresh-download sha verified. V3 kept (owner decides removal at merge).
