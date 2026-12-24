@@ -220,6 +220,25 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       return;
     }
     case 'closeout': {
+      if (o.id && o.t0 !== undefined && o.t1 !== undefined) {
+        // coverage3d form {id, t0, t1, late?, label?}: the defender's REAL route t0 -> t1, travelled part gold, the rest faint,
+        // destination ring (coral once the ball leaves before he arrives, `late`), distance label at the middle
+        const pts = routeOf(c, o.id, o.t0, o.t1);
+        if (pts.length < 2) return;
+        const u = clamp01((t - o.t0) / (o.t1 - o.t0)), d = eo(age / 0.3), k = Math.max(1, Math.round(u * (pts.length - 1)));
+        const a0 = g.globalAlpha;
+        g.globalAlpha = a0 * 0.55 * d; path(g, pts, 1, {color: WHITE, width: 0.05}); g.globalAlpha = a0;
+        if (u > 0) path(g, pts.slice(0, k + 1), 1, {color: GOLD, width: 0.09});
+        const dst = pts[pts.length - 1], late = o.late !== undefined && t >= o.late;
+        ring(g, dst[0], dst[1], 0.42, {color: late ? RED : GOLD, width: 0.05, glow: 0.6});
+        if (o.label !== false) {
+          let L = 0;
+          for (let i = 1; i < pts.length; i++) L += len(sub(pts[i], pts[i - 1]));
+          const mid = pts[Math.floor(pts.length / 2)];
+          g.globalAlpha = a0 * d; label(g, `${L.toFixed(1)} m`, mid[0], mid[1] + 0.75, 0.42, {color: WHITE, yaw: c.yaw}); g.globalAlpha = a0;
+        }
+        return;
+      }
       const p = at(c, o.defender ?? o.player), q = at(c, o.shooter ?? o.target ?? o.to);
       if (p && q) path(g, [p, q], eo(age / 0.4), {color: col(o.color, WHITE), width: 0.08, ribbon: true});
       return;
