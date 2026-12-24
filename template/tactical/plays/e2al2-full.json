@@ -8114,14 +8114,14 @@
    "type": "hold",
    "player": "O2",
    "from": 12.761,
-   "to": 13.723,
+   "to": 13.803,
    "dribble": true,
    "hand": -1
   },
   {
    "type": "hold",
    "player": "O2",
-   "from": 13.723,
+   "from": 13.803,
    "to": 14.223
   },
   {

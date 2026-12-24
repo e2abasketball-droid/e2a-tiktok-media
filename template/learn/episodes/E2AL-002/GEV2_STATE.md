@@ -12,8 +12,10 @@ Objetivo: misma lección, misma toma de voz (V6, 0 créditos), mismas jugadas/co
 
 ## Pasos
 - [x] Entradas V6 en la rama
-- [ ] Cuerpos gev2 (tools/gev2/bodies.py) de las 15 jugadas: errores de balón 0, solapes 0
-- [ ] Puente 001 integrado; borrador + hoja de fotogramas
+- [x] Cuerpos gev2 de las 15 jugadas con PIVOT LOCK (commit 2975cfde, GEV2_PIVOT_LOCK=1): errores de balón 15 -> 1 (queda c5-bad: balón 3,5 cm en el tablero 2 fotogramas)
+- [x] e2al2-full: fin del bote de O2 13,723 -> 13,803 s (archivo de jugada Y props; plays.py NO actualizado: si se regenera, repetir) = sin TRAVEL de 3 pasos en el tiro del cap. 8
+- [x] Puente 001 (dd456010) integrado: rama rebasada encima. Uso: GEV2_PIVOT_LOCK=1 python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-002/e2al002.props.json --out /tmp/e002 --mix template/public/e2al002/mix.final.wav; luego poner shot.again en los 47 planos de /tmp/e002/edit.json (lint replay) si el puente aún no lo hace; /tmp/e002/run.sh --step 30
+- [ ] Hoja de borrador revisada
 - [ ] Render completo learn 1920x1080 (V3 del motor si está congelado y mejor)
 - [ ] QC: -14 LUFS ±1, TP <= -1, subtítulos blancos, sin bote, 1 pantalla
 - [ ] e2a-learn-masters: rama claude/project-thread-9muv3u, PR (no sustituir el máster actual)
