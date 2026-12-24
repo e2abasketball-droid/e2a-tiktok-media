@@ -98,3 +98,6 @@ Thread Learn 001: `python3 tools/gev2/learn/bridge.py <props.json> --mix <mix.wa
 - 24 Dec ~01:00Z: full sheet (--step 30, 359 pictures, ~3 s/frame) DONE, all 48 shots render; looked at it: chapters, captions, legend, outro OK, closeout 3.5 m shown.
   Missing: pin labels (19 ov3 + 58 shot.screen) -> 001 thread. Full render waits for pins (and V3 engine freeze ~05:00Z).
   Commands: bridge -> /tmp/e28full; ./run.sh (film) -> master.mp4 = film + mix wav (re-encode AAC 320k; better: remux the AAC copy).
+- 24 Dec 01:20Z merged final bridge (e5d77fc7, engine V3 frozen + pins), re-baked; full film 01:20-08:15Z (~356 min of render, resumed once with --keep).
+- 24 Dec 08:20Z DELIVERED: master V4 = video + AAC copied from V3 (md5 b406bb5c), 10,769 frames, -14.5 LUFS, TP -1.1, sha256 430d69a6…d170, 357 MB.
+  e2a-learn-masters branch claude/project-thread-5q1ozu, PR #10 (removes V3 MP4 on merge), sha re-checked after download. UNPUBLISHED, owner review pending.
