@@ -30,10 +30,13 @@ export const painterNames = () => [...reg.keys()];
 
 /** court window covered by the canvas and its density */
 export const FLOOR = {x0: -8.6, x1: 8.6, y0: -1.6, y1: 15.6, ppm: 150};
-export const floorSize = () => [Math.round((FLOOR.x1 - FLOOR.x0) * FLOOR.ppm), Math.round((FLOOR.y1 - FLOOR.y0) * FLOOR.ppm)] as const;
+export type FloorWindow = typeof FLOOR;
+/** the same window as far as `reach` metres from the baseline (court.reach, full-court drills: 29.6), with about the same number of pixels */
+export const floorWindow = (reach?: number): FloorWindow => (reach && reach > FLOOR.y1 ? {...FLOOR, y1: reach, ppm: Math.round(FLOOR.ppm * Math.sqrt((FLOOR.y1 - FLOOR.y0) / (reach - FLOOR.y0)))} : FLOOR);
+export const floorSize = (F: FloorWindow = FLOOR) => [Math.round((F.x1 - F.x0) * F.ppm), Math.round((F.y1 - F.y0) * F.ppm)] as const;
 
-export const paintFloor = (g: CanvasRenderingContext2D, items: FloorItem[], base: Omit<FloorCtx, 'k' | 'since' | 'left'>) => {
-  const [w, h] = floorSize();
+export const paintFloor = (g: CanvasRenderingContext2D, items: FloorItem[], base: Omit<FloorCtx, 'k' | 'since' | 'left'>, F: FloorWindow = FLOOR) => {
+  const [w, h] = floorSize(F);
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 1;
   g.globalCompositeOperation = 'source-over';
@@ -48,7 +51,7 @@ export const paintFloor = (g: CanvasRenderingContext2D, items: FloorItem[], base
     if (k <= 0.001) continue;
     n++;
     g.save();
-    g.setTransform(FLOOR.ppm, 0, 0, -FLOOR.ppm, -FLOOR.x0 * FLOOR.ppm, FLOOR.y1 * FLOOR.ppm);
+    g.setTransform(F.ppm, 0, 0, -F.ppm, -F.x0 * F.ppm, F.y1 * F.ppm);
     g.globalAlpha = k;
     g.lineCap = 'round';
     g.lineJoin = 'round';

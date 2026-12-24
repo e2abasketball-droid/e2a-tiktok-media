@@ -23,6 +23,7 @@ V001 used the older engine (Tactical3D, "v33" athletes).
 | Running lanes (`lanes`) | `floorLayer.ts` | three lanes as one graphic |
 | Words over players (`roles`) | `edit/reel.tsx` | OPEN, TOP, RIM, #4 ATTACKS, #1 ALONE: drawn on the finished picture, so they stay sharp. The older in-scene labels were blurred by the lens effect and were replaced |
 | Shade that holds between two titles (`join`) | `edit/reel.tsx` | removes a flash of brightness that the draft showed at 19.0 s |
+| Floor graphics over the whole court (`court.reach`) and a solid route (`ghostRoute` with `solid`) | `floorLayer.ts`, `Court.tsx`, `vfx/painters.ts` | the graphics layer ended just past half court: the attack routes of the transition were cut and the ring under #4 was missing. Found in the final render, fixed there |
 | Coaching Lab format | `tools/gev2/pieces/coaching_lab.py` | the reusable template |
 
 ## Left out, and why

@@ -414,7 +414,7 @@ export class World {
     const tP = performance.now();
     // floor projection layer
     const yaw = (Math.atan2(k.target[0] - k.pos[0], k.pos[1] - k.target[1]) * 180) / Math.PI;
-    const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw, ink: this.style.court.proj?.ink, cam: k}));
+    const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw, ink: this.style.court.proj?.ink, cam: k}), this.court.window);
     this.court.commit(n);
     const tF = performance.now();
     this.arena.update({t, clip: clip + (spec.boards ?? 0), cam: this.camera.position, make: this.make});

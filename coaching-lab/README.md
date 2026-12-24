@@ -69,4 +69,4 @@ Code: `template/tactical/episodes/coachinglab/cl00N/`. Deliverables: `media/manu
 | ID | Drill | Status |
 |---|---|---|
 | E2A-CL-001 | Continuous 3v2 (3v2 → 2v1) | V001 delivered 21 Dec 2026, unpublished |
-| E2A-CL-001 V002 | Continuous 3v2 (3v2 → 2v1), rebuilt | in production 24 Dec 2026, unpublished |
+| E2A-CL-001 V002 | Continuous 3v2 (3v2 → 2v1), rebuilt | delivered 24 Dec 2026, unpublished, awaiting owner and coach review |

@@ -20,4 +20,9 @@ Given by Claude after looking at the finished frames. Claude cannot watch at nor
 
 | | V001 (your mark) | V002 | What still holds it back |
 |---|---|---|---|
-SCORES
+| Visual identity | 7 | 9 | one light mood for the whole film; the stands stay dark |
+| Clarity | 5 | 9 | the second half shows five different numbers; a coach who has never seen a continuous drill may need the guide |
+| Graphics | 5 | 8.5 | in the wide pictures (15.6–17.3, 19.7–20.7) players are still small, because there the position is the subject |
+| Editing | 6 | 9 | pace checked on frames and cut times only, never watched at normal speed by Claude |
+| Usefulness for a coach | 4 | 9 | not yet reviewed by a coach |
+| Structure | 7 | 9 | the takeaway is short (5.8 s with the final card) |

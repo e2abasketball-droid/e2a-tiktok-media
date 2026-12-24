@@ -77,7 +77,7 @@
  "video": {
   "master": "E2A_Coaching_Lab_001_V002_MASTER.mp4",
   "format": "1080x1920, 30 fps",
-  "duration_s": 51.0,
+  "duration_s": 49.8,
   "repo_path": "media/manual/2026-12-24-coaching-lab-001-v002/",
   "project_files": "tactical-studio/E2A_COACHING_LAB_001/V002/",
   "published": false
@@ -113,5 +113,5 @@
   "In the 2v1, what is the lone defender trying to do and how do you beat it?",
   "Where do the wings go after the 3v2, and why through the corners?"
  ],
- "status": "V001 delivered for owner review, unpublished"
+ "status": "V002 delivered for owner review 24 Dec 2026, unpublished"
 }

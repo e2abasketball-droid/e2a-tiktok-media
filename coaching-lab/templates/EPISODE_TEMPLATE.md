@@ -26,3 +26,4 @@ Copy `template/tactical/episodes/coachinglab/cl001/` to `cl00N/` and adapt, in t
 7. `_make-cl-audio-spec.py` → `tools/audio/e2a_voice_first_mixer.py` (pick B) → `e2a_sound_events.py render|mix` → `e2a_audio_gate.py`.
 8. `final-cl00N.sh` (cinematic render + mux) → QC (`scripts/qc-video.py`, `qc-floor-flicker.py`, loudness, STT of the last 10 s, contact sheet) → V002 fixes → MASTER.
 9. Docs: SCRIPT, DRILL_GUIDE, QC, `E2A-CL-00N.drill.json` (copy `drill.template.json`).
+- Full-court pictures: `whole=True` in `L.shot` (light and floor graphics reach the other baseline). Start the picture close and pull out; never open on a full-court view with tiny players.

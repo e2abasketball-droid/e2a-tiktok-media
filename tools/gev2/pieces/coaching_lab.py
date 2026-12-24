@@ -106,7 +106,7 @@ class Lab:
             cam = follow(b, K, d, r['need'], r['yaw'], r['pitch'], r['fov'], look=r.get('look', 0.3), calm=r.get('calm', 0.35))
         else:
             cam = T.moves(s['cam'], list(s['legs']), d, push=s['push'])
-        over = {'kits': {'O': 'white', 'X': 'navy'}, 'court': FLOOR if s['style'] == 'social' else BOARD, 'arena': HALL, **(WHOLE if s['whole'] else {})}
+        over = {'kits': {'O': 'white', 'X': 'navy'}, 'court': {**(FLOOR if s['style'] == 'social' else BOARD), **({'reach': 29.6} if s['whole'] else {})}, 'arena': HALL, **(WHOLE if s['whole'] else {})}
         c = lambda g: {**g, 'clip': [round(max(0.0, g['clip'][0] - s['t']), 3), round(min(d, g['clip'][1] - s['t']), 3)]}          # graphics are written in film seconds
         out = {'anim': f'gev2/anim/{b.name}.anim.json', 'play': b.play, 'intel': b.intel, 'style': STYLE[s['style']], 'overrides': over, 'players': self.dress(b.play, s['people']), 'fps': FPS,
                'duration': round(d, 4), 'time': K, 'camera': cam, 'look': s['style'],

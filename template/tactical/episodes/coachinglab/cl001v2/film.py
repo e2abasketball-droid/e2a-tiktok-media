@@ -55,7 +55,9 @@ def build(anim, tier=None):
     court = L.see(R, ['O1', 'O2', 'O3', 'X2', 'X5'], [0.2], 0, 13, 36, 'full', extra=[(-7.5, 0, 0), (7.5, 0, 0), (-7.5, 28, 0), (7.5, 28, 0)])
     line = L.see(R, ['O1', 'O2', 'O3'], [0.5, 2.0], 0, 47, 32, 'title', extra=[(0, 8.2, 0)])
     line2 = L.see(R, ['O1', 'O2', 'O3'], [0.5, 2.0], 0, 52, 32, 'title', extra=[(0, 9.0, 0)])
-    L.shot('court', 4.42, R, 0.25, [('run', 5.0, 1.0)], court, 'tactical', 'the whole floor first, then down to the line where the drill starts', role='aerial', whole=True, push=0.05)
+    down = L.see(R, ['O1', 'O2', 'O3'], [0.3, 1.4], 0, 28, 33, 'title', extra=[(0, 9.5, 0)])
+    L.shot('court', 4.42, R, 0.25, [('run', 5.0, 1.0)], court, 'tactical', 'the whole floor first, then down to the line where the drill starts', role='aerial', whole=True, push=0.0,
+           legs=[(0.1, 1.2, down)], floor=[ring(['O1', 'O2', 'O3'], 'attacker', 4.75, 5.62)])
     row = L.see(R, ['O1', 'O2', 'O3'], [1.5, 2.6], -66, 79, 34, 'title')
     row2 = L.see(R, ['O1', 'O2', 'O3'], [1.5, 2.6], -52, 76, 34, 'title')
     L.shot('three', 5.62, R, 1.45, [('run', 5.0, 1.0)], row2, 'social', 'the three attackers on the half-court line, ball in the middle', legs=[(0, 1.2, row)], floor=[ring(['O1', 'O2', 'O3'], 'attacker', 5.75, 6.62)], allow=['angle', 'line'])
@@ -130,10 +132,10 @@ def build(anim, tier=None):
     s = m['start']
     L.shot('grab', 31.4, C, 0.05, [('run', 3.0, 1.0)], None, 'social', 'the two defenders have the ball: they are the attack now', whole=True, run={'need': [(0, {'ids': ['O2'], 'ball': True, 'safe': (0.2, 0.2, 0.36, 0.27), 'rest': 0.2})], 'yaw': [(0, 150), (1.3, 168)], 'pitch': [(0, 76)], 'fov': [(0, 38)]}, floor=[ring(['O2'], 'attacker', 31.6, 32.7)], allow=['line', 'angle'])
     L.title(31.42, 33.66, ['Make it', '*continuous*'], size=178, join='out')
-    bird = L.see(C, ['O2', 'O5', 'X1'], [1.0, 3.4], 0, 13, 36, 'full', extra=[(-7.5, 0, 0), (7.5, 0, 0), (-7.5, 28, 0), (7.5, 28, 0)])
+    bird = L.see(C, ['O2', 'O5', 'X1'], [1.1], 2, 30, 32, 'title', extra=[(0, 15, 0)])
     bird2 = L.see(C, ['O2', 'O5', 'X1'], [1.3], 8, 50, 32, 'title', extra=[(0, 9.5, 0)])
-    way = lambda i, a, z: {'painter': 'ghostRoute', 'args': {'id': i, 'from': s, 'to': m['BH_STOP'] - 0.4, 'k': 1.9}, 'clip': [a, z], 'in': 0.2, 'out': 0.2}
-    L.shot('flip', 32.7, C, 1.1, [('run', 1.3, 1.0), ('hold', 2.05), ('run', 6.0, 1.0)], bird, 'tactical', 'the whole floor: who attacks, where they go, who is alone in front of them', role='aerial', legs=[(0.55, 1.7, bird2)], whole=True, push=0.0, people={'O1': None, 'X4': None, 'X5': None},
+    way = lambda i, a, z: {'painter': 'ghostRoute', 'args': {'id': i, 'from': s, 'to': m['BH_STOP'] - 0.4, 'k': 2.4, 'solid': True}, 'clip': [a, z], 'in': 0.2, 'out': 0.2}
+    L.shot('flip', 32.7, C, 1.1, [('run', 1.3, 1.0), ('hold', 2.05), ('run', 6.0, 1.0)], bird, 'tactical', 'the whole floor: who attacks, where they go, who is alone in front of them', role='aerial', legs=[(0.0, 1.25, bird2)], whole=True, push=0.0, people={'O1': None, 'X4': None, 'X5': None},
            floor=[way('O2', 33.6, 35.7), way('O5', 33.75, 35.7)], again='the same second from above', allow=['replay', 'angle', 'line'])
     L.title(33.66, 35.8, ['Defenders *attack*'], size=168, join='in')
     who('flip', 34.0, 35.75, ('#4 attacks', 'O2', 34.0), ('#5 attacks', 'O5', 34.2), ('#1 alone', 'X1', 34.75))

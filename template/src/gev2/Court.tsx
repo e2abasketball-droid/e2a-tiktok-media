@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {staticFile} from 'remotion';
 import {LOGO, LOGO_ASPECT} from '../brand.ts';
 import {BALL_AT} from './ball/leather';
-import {FLOOR, floorSize} from './floorLayer';
+import {floorSize, floorWindow, type FloorWindow} from './floorLayer';
 import {NOISE, patch, rep} from './shader';
 
 export type Wood = {light: string; dark: string; tone: number; grain: number; gap: number; rough: number; reflect: number; sat?: number};
@@ -45,6 +45,8 @@ export type CourtCfg = {
   identity?: {inlay?: string; motto?: number; text?: string; seams?: number; stain?: number};
   /** follow light: how much the dark paint is lifted round every player (navy kit on navy paint) */
   halo?: number;
+  /** floor graphics as far as this many metres from the baseline (default 15.6 = half court; 29.6 = the whole court) */
+  reach?: number;
   /** 'nba' = three-point line at 7.24 / 6.71 m and dashed free-throw circle; the court stays 28 x 15 m so FIBA plays fit */
   rules?: 'fiba' | 'nba';
   /** projection gain: emitted light and how much the floor darkens under the graphics */
@@ -295,13 +297,15 @@ export class Court {
   mesh: THREE.Mesh;
   canvas: HTMLCanvasElement;
   g: CanvasRenderingContext2D;
+  /** part of the floor that graphics can be drawn on */
+  window: FloorWindow;
   private tProj: THREE.CanvasTexture;
   private dirty = true;
   u: Record<string, {value: any}>;
   private lampC?: THREE.Color;
   constructor(cfg: CourtCfg, pool: {c: [number, number]; r0: number; r1: number; min: number; lamps?: Lamps; follow?: number}) {
     const w: Wood = typeof cfg.wood === 'string' ? WOODS[cfg.wood] : cfg.wood;
-    const [cw, ch] = floorSize();
+    const F = (this.window = floorWindow(cfg.reach)), [cw, ch] = floorSize(F);
     this.canvas = document.createElement('canvas');
     this.canvas.width = cw;
     this.canvas.height = ch;
@@ -319,7 +323,7 @@ export class Court {
       uPaint: {value: new THREE.Vector4(cfg.key ? paint : 0, cfg.apron ? paint : 0, cfg.circle ? paint : 0, cfg.three ? 0.55 : 0)},
       uWoodK: {value: new THREE.Vector4(w.tone, w.grain, w.gap, w.rough)},
       uLogoK: {value: new THREE.Vector4(cfg.logo?.center ?? 0, cfg.logo?.key ?? 0, cfg.logo ? cfg.logo.opacity ?? 0.95 : 0, LOGO_ASPECT)},
-      uProjR: {value: new THREE.Vector4(FLOOR.x0, FLOOR.y0, FLOOR.x1 - FLOOR.x0, FLOOR.y1 - FLOOR.y0)},
+      uProjR: {value: new THREE.Vector4(F.x0, F.y0, F.x1 - F.x0, F.y1 - F.y0)},
       uProjK: {value: new THREE.Vector3(cfg.proj?.gain ?? 1.5, cfg.proj?.under ?? 0.72, cfg.proj?.ink ?? 0)},
       uPool: {value: new THREE.Vector4(pool.c[0], pool.c[1], pool.r0, pool.r1)}, uPoolMin: {value: pool.min}, uFollow: {value: pool.follow ?? 0}, uApronW: {value: cfg.apronW ?? 2.1},
       uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uLineAuto: {value: lum(V(w.light)) > 0.6 && lum(V(cfg.line)) > 0.5 ? 1 : 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? (cfg.wordSides === false ? 0.88 : 0.9) : 0}, uReflM: {value: new THREE.Matrix4()},
