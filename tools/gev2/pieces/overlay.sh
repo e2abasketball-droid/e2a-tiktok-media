@@ -18,7 +18,7 @@ n=$(ls "$plate" | grep -c '^f[0-9]*\.jpg$'); m=$(ls "$ov" | grep -c '^f[0-9]*\.p
 [ "$n" = "$m" ] || { echo "plate has $n frames, titles $m: not the same edit" >&2; exit 3; }
 if [ -n "$snd" ]; then au=(-i "$snd" -map 2:a -c:a copy); [[ "$snd" == *.wav ]] && au=(-i "$snd" -map 2:a -c:a aac -b:a 192k -ar 48000); else au=(-an); fi
 ffmpeg -y -v error -framerate 30 -i "$plate/f%05d.jpg" -framerate 30 -i "$ov/f%05d.png" "${au[@]}" -filter_complex \
-  "[0:v]scale=in_range=full:in_color_matrix=bt601:out_range=full:out_color_matrix=bt601,format=rgba[p];[p][1:v]overlay=format=auto,scale=out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format=yuv420p[v]" \
+  "[0:v]scale=1080:1920:flags=lanczos+accurate_rnd+full_chroma_int:in_range=full:in_color_matrix=bt601:out_range=full:out_color_matrix=bt601,format=rgba[p];[p][1:v]overlay=format=auto,scale=out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format=yuv420p[v]" \
   -map '[v]' -frames:v "$n" -c:v libx264 -preset slow -crf 17 -maxrate 16M -bufsize 32M -profile:v high -g 60 -movflags +faststart \
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv "$out"
 rm -f "$out.titles.mov"
