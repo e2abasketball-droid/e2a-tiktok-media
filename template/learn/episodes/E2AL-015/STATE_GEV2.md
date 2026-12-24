@@ -28,3 +28,9 @@ Do not publish. Do not replace the current master: new master on branch claude/p
 1. Merge bridge commit + this episode -> draft render of key shots -> compare with V3.
 2. Full render in background (resumable), QC (−14 LUFS, white subtitles, no bounce, flash, one screen one focus).
 3. Push master to e2a-learn-masters branch claude/project-thread-tdwqr8 (e2al-015/), PR, do not merge.
+
+## 24 Dec 01:15Z
+- Merged bridge 76rupw b96a1322 (pins, shot.again, PIVOT LOCK): ball errors 0 on 11/19 plays (rest 1-3).
+- Whole-video sheet (--step 30, 432 pictures) rendered OK: all 12 chapters, pins, mistakes, takeaways, outro card.
+  Sheets: /mnt/project-files/E2A_LEARN/E2AL-015_OFF_BALL_MOVEMENT/GEV21/. 1.65-2.9 s/frame -> full film 6-10 h.
+- Full render waits for engine V3 freeze (~05:00Z, coordinator) so nothing is rendered twice.
