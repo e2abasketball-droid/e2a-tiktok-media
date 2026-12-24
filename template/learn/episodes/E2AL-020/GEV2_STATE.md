@@ -20,3 +20,8 @@ Lectura aplicada: misma lección, misma toma de voz, misma táctica y correccion
 ## Pendiente
 1. Terminar render, mux con `-c:a copy` del AAC del V4, QC (9955 fotogramas, −14.4 LUFS, sincronía), hoja V4 vs V5.
 2. Máster V5 en rama propia de e2a-learn-masters + PR. No sustituir ni borrar el V4. No publicar.
+
+## Entrega (24 dic ~07:50Z)
+- Máster V5: 9.955 fr, 331,83 s, audio V4 bit a bit, −14,4 LUFS, TP −1,9, flash PASS.
+- sha256 2e2d61442776c301538394d66bd35e144045e4b8bb30984c1003243b1c30daff (verificado tras descargar de GitHub).
+- e2a-learn-masters rama claude/project-thread-gyww65, PR #9 → claude/project-thread-gjv0re. La V4 se queda hasta que el dueño apruebe. No publicado.
