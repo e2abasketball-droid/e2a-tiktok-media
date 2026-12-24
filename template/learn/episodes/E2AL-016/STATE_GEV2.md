@@ -34,3 +34,14 @@ driver, triple, long, m-nobal, m-straight, m-angle).
 - Commands: python3 tools/gev2/learn/bridge.py <props> --out /tmp/e016full --mix public/e2al016/mix.final.wav;
   python3 .../gev2/mark_again.py /tmp/e016full/edit.json; /tmp/e016full/run.sh --step 30 (sheet) / run.sh (film).
 - Picture note: stance close-up defender looks more upright, feet narrower than V2 (key point of ch2).
+
+## 24 Dec 01:25Z — full render on V3
+- Bridge final cadee60c (76rupw) = Graphics Engine V3 frozen (b1vo7c e1632b5a). Local worktree /home/user/br branch gev2-016 =
+  cadee60c + gev2/gev2-016-stance-and-ov3.patch (motion part only: guard.py + compile.py).
+- props: python3 gev2/stance_optin.py e2al016.props.json /tmp/e016v3.props.json (gev2Stance X1 hip -0.08 lean 8 base 0.34).
+- bridge → /tmp/e016v3f ; `setsid nohup ./run.sh` (resumable). 1.54 s/frame → ~4.2 h for 9,814 frames.
+- Kits: series default whiteGold attack / navy defence (bridge default, do not change).
+- OPEN: pin on the ch2 side close-up (33.9–51.9 s, orbit yaw -75 pitch 60 fov 30) is drawn ~200 px off X1: camera3At gives the
+  pin camera (pos x 6.45 = side view) but the rendered picture is the frontal view of V2. High cameras are fine (ch4 checked).
+  Fix later → re-render only that shot's frames (exporter re-renders touched frames).
+- Delivery: master → own branch of e2a-learn-masters + PR (never /mnt/project-files); check sha256 after push.
