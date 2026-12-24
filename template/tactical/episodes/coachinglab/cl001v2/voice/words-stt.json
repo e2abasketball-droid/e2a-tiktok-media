@@ -1,0 +1,872 @@
+[
+{
+"start": 0.1,
+"end": 0.5,
+"word": "Coaches,",
+"text": "Coaches,"
+},
+{
+"start": 0.74,
+"end": 0.84,
+"word": "your",
+"text": "your"
+},
+{
+"start": 0.94,
+"end": 1.1,
+"word": "team",
+"text": "team"
+},
+{
+"start": 1.18,
+"end": 1.38,
+"word": "keeps",
+"text": "keeps"
+},
+{
+"start": 1.46,
+"end": 1.82,
+"word": "wasting",
+"text": "wasting"
+},
+{
+"start": 1.88,
+"end": 2.4,
+"word": "three-on-two",
+"text": "three-on-two"
+},
+{
+"start": 2.46,
+"end": 3.08,
+"word": "advantages?",
+"text": "advantages?"
+},
+{
+"start": 3.44,
+"end": 3.6,
+"word": "Run",
+"text": "Run"
+},
+{
+"start": 3.66,
+"end": 3.82,
+"word": "this",
+"text": "this"
+},
+{
+"start": 3.88,
+"end": 4.16,
+"word": "drill.",
+"text": "drill."
+},
+{
+"start": 4.48,
+"end": 4.68,
+"word": "Start",
+"text": "Start"
+},
+{
+"start": 4.72,
+"end": 4.8,
+"word": "at",
+"text": "at"
+},
+{
+"start": 4.84,
+"end": 5.06,
+"word": "half",
+"text": "half"
+},
+{
+"start": 5.14,
+"end": 5.42,
+"word": "court.",
+"text": "court."
+},
+{
+"start": 5.68,
+"end": 5.86,
+"word": "Three",
+"text": "Three"
+},
+{
+"start": 5.9,
+"end": 6.38,
+"word": "attackers",
+"text": "attackers"
+},
+{
+"start": 6.64,
+"end": 6.86,
+"word": "spread",
+"text": "spread"
+},
+{
+"start": 6.92,
+"end": 7.12,
+"word": "wide",
+"text": "wide"
+},
+{
+"start": 7.16,
+"end": 7.48,
+"word": "across",
+"text": "across"
+},
+{
+"start": 7.54,
+"end": 7.74,
+"word": "three",
+"text": "three"
+},
+{
+"start": 7.84,
+"end": 8.18,
+"word": "lanes.",
+"text": "lanes."
+},
+{
+"start": 8.42,
+"end": 8.52,
+"word": "Two",
+"text": "Two"
+},
+{
+"start": 8.58,
+"end": 9.06,
+"word": "defenders,",
+"text": "defenders,"
+},
+{
+"start": 9.32,
+"end": 9.42,
+"word": "one",
+"text": "one"
+},
+{
+"start": 9.46,
+"end": 9.54,
+"word": "up",
+"text": "up"
+},
+{
+"start": 9.6,
+"end": 9.8,
+"word": "top,",
+"text": "top,"
+},
+{
+"start": 10.08,
+"end": 10.18,
+"word": "one",
+"text": "one"
+},
+{
+"start": 10.2,
+"end": 10.28,
+"word": "at",
+"text": "at"
+},
+{
+"start": 10.32,
+"end": 10.38,
+"word": "the",
+"text": "the"
+},
+{
+"start": 10.44,
+"end": 10.66,
+"word": "rim.",
+"text": "rim."
+},
+{
+"start": 10.96,
+"end": 11.08,
+"word": "Let",
+"text": "Let"
+},
+{
+"start": 11.12,
+"end": 11.2,
+"word": "them",
+"text": "them"
+},
+{
+"start": 11.26,
+"end": 11.68,
+"word": "attack",
+"text": "attack"
+},
+{
+"start": 11.94,
+"end": 12.3,
+"word": "live,",
+"text": "live,"
+},
+{
+"start": 12.52,
+"end": 12.64,
+"word": "but",
+"text": "but"
+},
+{
+"start": 12.68,
+"end": 12.86,
+"word": "don't",
+"text": "don't"
+},
+{
+"start": 12.9,
+"end": 13.08,
+"word": "just",
+"text": "just"
+},
+{
+"start": 13.16,
+"end": 13.38,
+"word": "watch",
+"text": "watch"
+},
+{
+"start": 13.44,
+"end": 13.52,
+"word": "the",
+"text": "the"
+},
+{
+"start": 13.58,
+"end": 13.82,
+"word": "shot;",
+"text": "shot;"
+},
+{
+"start": 14.1,
+"end": 14.3,
+"word": "watch",
+"text": "watch"
+},
+{
+"start": 14.36,
+"end": 14.48,
+"word": "how",
+"text": "how"
+},
+{
+"start": 14.52,
+"end": 14.64,
+"word": "they",
+"text": "they"
+},
+{
+"start": 14.72,
+"end": 15.12,
+"word": "create",
+"text": "create"
+},
+{
+"start": 15.2,
+"end": 15.34,
+"word": "it.",
+"text": "it."
+},
+{
+"start": 15.66,
+"end": 15.98,
+"word": "First,",
+"text": "First,"
+},
+{
+"start": 16.18,
+"end": 16.36,
+"word": "check",
+"text": "check"
+},
+{
+"start": 16.4,
+"end": 16.48,
+"word": "the",
+"text": "the"
+},
+{
+"start": 16.58,
+"end": 17.02,
+"word": "spacing.",
+"text": "spacing."
+},
+{
+"start": 17.34,
+"end": 17.42,
+"word": "If",
+"text": "If"
+},
+{
+"start": 17.46,
+"end": 17.52,
+"word": "a",
+"text": "a"
+},
+{
+"start": 17.58,
+"end": 17.74,
+"word": "wing",
+"text": "wing"
+},
+{
+"start": 17.8,
+"end": 18.04,
+"word": "drifts",
+"text": "drifts"
+},
+{
+"start": 18.1,
+"end": 18.42,
+"word": "toward",
+"text": "toward"
+},
+{
+"start": 18.44,
+"end": 18.54,
+"word": "the",
+"text": "the"
+},
+{
+"start": 18.58,
+"end": 18.78,
+"word": "ball,",
+"text": "ball,"
+},
+{
+"start": 19.06,
+"end": 19.32,
+"word": "stop",
+"text": "stop"
+},
+{
+"start": 19.48,
+"end": 19.6,
+"word": "and",
+"text": "and"
+},
+{
+"start": 19.68,
+"end": 20.04,
+"word": "reset",
+"text": "reset"
+},
+{
+"start": 20.06,
+"end": 20.14,
+"word": "the",
+"text": "the"
+},
+{
+"start": 20.2,
+"end": 20.42,
+"word": "rep.",
+"text": "rep."
+},
+{
+"start": 20.78,
+"end": 21.08,
+"word": "Next,",
+"text": "Next,"
+},
+{
+"start": 21.32,
+"end": 21.52,
+"word": "watch",
+"text": "watch"
+},
+{
+"start": 21.56,
+"end": 21.66,
+"word": "the",
+"text": "the"
+},
+{
+"start": 21.74,
+"end": 22.12,
+"word": "pass.",
+"text": "pass."
+},
+{
+"start": 22.4,
+"end": 22.54,
+"word": "Too",
+"text": "Too"
+},
+{
+"start": 22.6,
+"end": 22.84,
+"word": "early?",
+"text": "early?"
+},
+{
+"start": 23.1,
+"end": 23.26,
+"word": "You've",
+"text": "You've"
+},
+{
+"start": 23.32,
+"end": 23.5,
+"word": "just",
+"text": "just"
+},
+{
+"start": 23.54,
+"end": 23.7,
+"word": "given",
+"text": "given"
+},
+{
+"start": 23.72,
+"end": 23.78,
+"word": "the",
+"text": "the"
+},
+{
+"start": 23.82,
+"end": 24.2,
+"word": "defense",
+"text": "defense"
+},
+{
+"start": 24.3,
+"end": 24.5,
+"word": "time",
+"text": "time"
+},
+{
+"start": 24.54,
+"end": 24.6,
+"word": "to",
+"text": "to"
+},
+{
+"start": 24.64,
+"end": 25.06,
+"word": "recover.",
+"text": "recover."
+},
+{
+"start": 25.4,
+"end": 25.56,
+"word": "Make",
+"text": "Make"
+},
+{
+"start": 25.6,
+"end": 25.7,
+"word": "your",
+"text": "your"
+},
+{
+"start": 25.78,
+"end": 25.94,
+"word": "ball",
+"text": "ball"
+},
+{
+"start": 26.0,
+"end": 26.3,
+"word": "handler",
+"text": "handler"
+},
+{
+"start": 26.38,
+"end": 26.78,
+"word": "attack",
+"text": "attack"
+},
+{
+"start": 26.82,
+"end": 27.04,
+"word": "until",
+"text": "until"
+},
+{
+"start": 27.08,
+"end": 27.12,
+"word": "a",
+"text": "a"
+},
+{
+"start": 27.16,
+"end": 27.54,
+"word": "defender",
+"text": "defender"
+},
+{
+"start": 27.62,
+"end": 28.0,
+"word": "commits,",
+"text": "commits,"
+},
+{
+"start": 28.34,
+"end": 28.52,
+"word": "then",
+"text": "then"
+},
+{
+"start": 28.64,
+"end": 29.0,
+"word": "pass.",
+"text": "pass."
+},
+{
+"start": 29.26,
+"end": 29.44,
+"word": "Find",
+"text": "Find"
+},
+{
+"start": 29.48,
+"end": 29.54,
+"word": "the",
+"text": "the"
+},
+{
+"start": 29.6,
+"end": 29.8,
+"word": "open",
+"text": "open"
+},
+{
+"start": 29.88,
+"end": 30.12,
+"word": "man",
+"text": "man"
+},
+{
+"start": 30.28,
+"end": 30.38,
+"word": "and",
+"text": "and"
+},
+{
+"start": 30.56,
+"end": 30.94,
+"word": "finish.",
+"text": "finish."
+},
+{
+"start": 31.38,
+"end": 31.56,
+"word": "Now",
+"text": "Now"
+},
+{
+"start": 31.62,
+"end": 31.76,
+"word": "make",
+"text": "make"
+},
+{
+"start": 31.8,
+"end": 31.86,
+"word": "it",
+"text": "it"
+},
+{
+"start": 31.92,
+"end": 32.6,
+"word": "continuous.",
+"text": "continuous."
+},
+{
+"start": 32.9,
+"end": 32.98,
+"word": "The",
+"text": "The"
+},
+{
+"start": 33.02,
+"end": 33.14,
+"word": "two",
+"text": "two"
+},
+{
+"start": 33.2,
+"end": 33.62,
+"word": "defenders",
+"text": "defenders"
+},
+{
+"start": 33.72,
+"end": 33.94,
+"word": "grab",
+"text": "grab"
+},
+{
+"start": 33.98,
+"end": 34.08,
+"word": "the",
+"text": "the"
+},
+{
+"start": 34.12,
+"end": 34.34,
+"word": "ball",
+"text": "ball"
+},
+{
+"start": 34.38,
+"end": 34.46,
+"word": "and",
+"text": "and"
+},
+{
+"start": 34.52,
+"end": 34.84,
+"word": "attack",
+"text": "attack"
+},
+{
+"start": 34.88,
+"end": 34.96,
+"word": "the",
+"text": "the"
+},
+{
+"start": 35.0,
+"end": 35.14,
+"word": "other",
+"text": "other"
+},
+{
+"start": 35.22,
+"end": 35.68,
+"word": "basket.",
+"text": "basket."
+},
+{
+"start": 35.9,
+"end": 36.02,
+"word": "Your",
+"text": "Your"
+},
+{
+"start": 36.08,
+"end": 36.4,
+"word": "passer",
+"text": "passer"
+},
+{
+"start": 36.52,
+"end": 36.84,
+"word": "sprints",
+"text": "sprints"
+},
+{
+"start": 36.94,
+"end": 37.2,
+"word": "back",
+"text": "back"
+},
+{
+"start": 37.42,
+"end": 37.82,
+"word": "alone.",
+"text": "alone."
+},
+{
+"start": 38.08,
+"end": 38.22,
+"word": "Two",
+"text": "Two"
+},
+{
+"start": 38.28,
+"end": 38.42,
+"word": "on",
+"text": "on"
+},
+{
+"start": 38.48,
+"end": 38.68,
+"word": "one.",
+"text": "one."
+},
+{
+"start": 39.02,
+"end": 39.24,
+"word": "Same",
+"text": "Same"
+},
+{
+"start": 39.3,
+"end": 39.5,
+"word": "rule:",
+"text": "rule:"
+},
+{
+"start": 39.74,
+"end": 40.0,
+"word": "commit",
+"text": "commit"
+},
+{
+"start": 40.04,
+"end": 40.1,
+"word": "the",
+"text": "the"
+},
+{
+"start": 40.14,
+"end": 40.58,
+"word": "defender,",
+"text": "defender,"
+},
+{
+"start": 40.88,
+"end": 41.04,
+"word": "then",
+"text": "then"
+},
+{
+"start": 41.16,
+"end": 41.52,
+"word": "pass.",
+"text": "pass."
+},
+{
+"start": 41.78,
+"end": 41.9,
+"word": "Your",
+"text": "Your"
+},
+{
+"start": 41.96,
+"end": 42.18,
+"word": "wings",
+"text": "wings"
+},
+{
+"start": 42.28,
+"end": 42.54,
+"word": "stay",
+"text": "stay"
+},
+{
+"start": 42.68,
+"end": 42.76,
+"word": "and",
+"text": "and"
+},
+{
+"start": 42.8,
+"end": 43.14,
+"word": "defend",
+"text": "defend"
+},
+{
+"start": 43.18,
+"end": 43.24,
+"word": "the",
+"text": "the"
+},
+{
+"start": 43.3,
+"end": 43.52,
+"word": "next",
+"text": "next"
+},
+{
+"start": 43.58,
+"end": 43.82,
+"word": "three.",
+"text": "three."
+},
+{
+"start": 44.1,
+"end": 44.26,
+"word": "Don't",
+"text": "Don't"
+},
+{
+"start": 44.32,
+"end": 44.46,
+"word": "just",
+"text": "just"
+},
+{
+"start": 44.52,
+"end": 44.72,
+"word": "count",
+"text": "count"
+},
+{
+"start": 44.8,
+"end": 45.3,
+"word": "baskets;",
+"text": "baskets;"
+},
+{
+"start": 45.54,
+"end": 45.98,
+"word": "reward",
+"text": "reward"
+},
+{
+"start": 46.02,
+"end": 46.12,
+"word": "the",
+"text": "the"
+},
+{
+"start": 46.2,
+"end": 46.38,
+"word": "right",
+"text": "right"
+},
+{
+"start": 46.42,
+"end": 47.02,
+"word": "decisions.",
+"text": "decisions."
+},
+{
+"start": 47.34,
+"end": 47.54,
+"word": "Save",
+"text": "Save"
+},
+{
+"start": 47.58,
+"end": 47.72,
+"word": "this",
+"text": "this"
+},
+{
+"start": 47.76,
+"end": 47.98,
+"word": "drill",
+"text": "drill"
+},
+{
+"start": 48.02,
+"end": 48.08,
+"word": "for",
+"text": "for"
+},
+{
+"start": 48.12,
+"end": 48.22,
+"word": "your",
+"text": "your"
+},
+{
+"start": 48.28,
+"end": 48.48,
+"word": "next",
+"text": "next"
+},
+{
+"start": 48.52,
+"end": 49.0,
+"word": "practice.",
+"text": "practice."
+}
+]

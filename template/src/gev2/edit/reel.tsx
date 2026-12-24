@@ -82,4 +82,21 @@ const Cta: React.FC<LayerProps> = ({a, c}) => {
     </div>
   );
 };
-export const REEL: Record<string, React.FC<LayerProps>> = {statement: Statement, tracker: Tracker, cta: Cta};
+/** ROLES {items: [{on: 'O2', text: '#4 attacks', from?: seconds after the layer}], size?, z?, step?} : who is who, one graphic: a short word over the head of each player, one after the other. It follows the player with
+ *  the camera of this very frame (his place averaged over 0.4 s of play, so his run does not shake it) and is drawn on the finished picture: sharp at any distance. Put it after the titles, their shade would lie on it */
+const Roles: React.FC<LayerProps> = ({a, c}) => {
+  const S = (a.size ?? 64) * c.u, s = c.shot, dur = s.anim.duration, out = leave(c);
+  return <>{(a.items ?? []).map((it: {on: string; text: string; from?: number}, i: number) => {
+    const at = [0, 0, 0], text = it.text.toUpperCase(), k = go(c.since, it.from ?? i * (a.step ?? 0.2), DUR.in), n = 9;
+    if (k <= 0) return null;
+    for (let j = 0; j < n; j++) { const q = s.at(it.on, a.z ?? 2.12, Math.max(0, Math.min(dur, s.pt + (j - 4) * 0.05))); for (let m = 0; m < 3; m++) at[m] += q[m] / n; }
+    const p = s.px(at as [number, number, number]), w = real(text) * S, x = Math.max(c.safe.x0, Math.min(c.safe.x1 - w, p.x - w / 2));
+    return p.visible ? (
+      <div key={i} style={{position: 'absolute', left: 0, top: 0, transform: `translate(${x}px, ${p.y - S * 1.25}px)`, width: w, opacity: 1 - out}}>
+        <Rise k={k} size={S} color={INK.white}>{text}</Rise>
+        <Thread k={k} from="center" w={w} h={LINE.bold * c.u} color={INK.goldLight} />
+      </div>
+    ) : null;
+  })}</>;
+};
+export const REEL: Record<string, React.FC<LayerProps>> = {statement: Statement, tracker: Tracker, cta: Cta, roles: Roles};

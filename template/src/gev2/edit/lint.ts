@@ -15,11 +15,11 @@ type E = {format?: string; fps?: number; shots: Shot[]; cuts?: Cut[]; layers?: L
 export type Finding = {level: 'FAIL' | 'WARN'; t: number; rule: string; text: string};
 /** part of the frame a layer needs; two titles never share one */
 export const ZONE: Record<string, 'top' | 'middle' | 'bottom' | 'full' | 'free'> = {hook: 'top', chapter: 'top', number: 'top', score: 'top', possession: 'top', advantage: 'top', options: 'top', stats: 'top', replay: 'top', decision: 'top',
-  statement: 'top', tracker: 'free', cta: 'full',
+  statement: 'top', tracker: 'free', roles: 'free', cta: 'full',
   word: 'middle', player: 'bottom', lineup: 'bottom', heights: 'free', lower: 'bottom', subtitles: 'bottom', logo: 'full', closing: 'full', goldReveal: 'full', callout: 'free', speed: 'free', distance: 'free', shotClock: 'free', mark: 'free', pulse: 'free', track: 'free'};
 /** layers that do not count as one of the two graphics the eye can follow */
 const QUIET = new Set(['subtitles', 'mark', 'pulse', 'goldReveal', 'shade', 'tracker']);
-const words = (l: L): string => { const a = l.args ?? {}; return [a.kicker, ...(a.lines ?? []), a.n, a.title, a.text, a.sub, a.line, a.label, ...(a.rows ?? []).map((r: any) => r.label)].filter((x) => typeof x === 'string').join(' '); };
+const words = (l: L): string => { const a = l.args ?? {}; return [a.kicker, ...(a.lines ?? []), a.n, a.title, a.text, a.sub, a.line, a.label, ...(a.rows ?? []).map((r: any) => r.label), ...(l.type === 'roles' ? a.items ?? [] : []).map((r: any) => r.text)].filter((x) => typeof x === 'string').join(' '); };
 
 export const lintEdit = (e: E, defaults: Record<string, number> = {}): Finding[] => {
   const out: Finding[] = [], fps = e.fps ?? 30, tl = layout(e.shots, e.cuts, fps, defaults), end = tl.total / fps, ls = (e.layers ?? []).map((l) => ({...l, a: l.t0 ?? 0, b: Math.min(end, l.t1 ?? end)}));

@@ -24,6 +24,8 @@ export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg
   mirrorCrowd?: boolean;
   /** false = a set without a basket (portraits) */
   basket?: boolean;
+  /** true = a second basket at the other end (full-court drills). Its net does not move; default off: every older film looks the same */
+  basket2?: boolean;
   /** V3: `pro` = the stand of a professional portable basket: lettering, plates, bolts, gas spring, lamps in the glass (ball/stand.ts) */
   hoop?: 'pro'};
 export const ARENAS = {
@@ -414,6 +416,16 @@ export class Arena {
   /** stanchion, board, ring, net and shot clock: ball/basket.ts */
   private basket(c: ArenaCfg) {
     this.hoop = new Basket(this.group, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value, pro: c.hoop === 'pro'});
+    if (c.basket2) {
+      // the same basket, turned half a turn round the centre of the court (0, 14)
+      const far = new THREE.Group(), own = this.group;
+      far.position.copy(W(0, 28, 0));
+      far.rotation.y = Math.PI;
+      own.add(far);
+      this.group = far;
+      new Basket(far, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value, pro: c.hoop === 'pro'});
+      this.group = own;
+    }
   }
   /** net and iron at play time t, driven by the ball and its events (src/gev2/ball/net.ts) */
   setNet(t: number, ball: [number, number, number] | null, events: BallEvent[]) { this.hoop.setNet(t, ball, events); }

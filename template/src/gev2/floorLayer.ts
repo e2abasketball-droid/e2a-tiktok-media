@@ -253,6 +253,8 @@ registerPainter('pass', (g, c, a) => {
 });
 /** lane: {a, b, w0, w1} */
 registerPainter('corridor', (g, c, a) => corridor(g, arg(c, a.a), arg(c, a.b), a.w0 ?? 0.5, a.w1 ?? 1.4, {color: a.color ?? c.pal.attack, fill: a.fill}));
+/** {xs: [x, ...], y0, y1, w?, stagger?}: running lanes of a drill, one idea: each one grows from y0 to y1 a moment after the one before */
+registerPainter('lanes', (g, c, a) => { (a.xs as number[]).forEach((x, i) => { const u = 1 - (1 - clamp01((c.since - i * (a.stagger ?? 0.28)) / 0.45)) ** 3; if (u > 0.01) corridor(g, [x, a.y0], [x, a.y0 + (a.y1 - a.y0) * u], a.w ?? 1.7, a.w ?? 1.7, {color: a.color ?? c.pal.attack, fill: a.fill ?? 0.5}); }); });
 /** polygon zone: {poly, color?, hatch?} ; circle zone: {at, r} */
 registerPainter('zone', (g, c, a) => {
   if (a.poly) zone(g, a.poly, {color: a.color ?? c.pal.space, fill: a.fill ?? 0.2, hatch: a.hatch, width: a.width});
