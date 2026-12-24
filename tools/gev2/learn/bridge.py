@@ -142,7 +142,8 @@ def main():
         for it in s.get('screen', []) or []:
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
-                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'],
+                'again': 'E2A Learn teaching re-run: the narration explains the same play again (approved Learn edit, captions say what changes)'}
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
