@@ -18,12 +18,12 @@ After this only fixes. Contains rounds 1–3 of the four lines + films tools + t
 
 Hands (round 2, default on): catch hand jump cut 6.84 → 3.98, inside lob 8.41 → 2.88, spain-dunk 6.06 → 4.04; thumbs/fingertips > 1 cm
 inside the ball 118–138 frames → 0–1; layup free-hand wrist 68–74° → 20–21°; dunk wrist 52.8° → 22.1°.
-Faces (default on in ): teeth, lips, eye glint, gaze (O1 looks at his man 25 % → 60 % of the hook), beards in shade, warmer light skins, noses.
+Faces (default on in `semi`): teeth, lips, eye glint, gaze (O1 looks at his man 25 % → 60 % of the hook), beards in shade, warmer light skins, noses.
 
 Round 3 (all built and measured, all FAILED the owner's test "a stranger picks V3 in two seconds at 360 px wide", so all are OFF by default):
--  kit (folds 2.5× deeper, shade in valleys; whiter-grey albedo 0.78 discarded: white-vs-floor greyscale contrast fell 2–3.4)
--  in skin.ts: 21 muscle/tendon shapes on arms and legs, load-driven; right at 1080 px, invisible at 360 px (a calf is 3–5 px)
-- : 4–8 sub-frames and shutter from measured screen motion (no copies on fast camera turns); 2.6–5.2 s/frame
+- `whiteFolds` kit (folds 2.5× deeper, shade in valleys; whiter-grey albedo 0.78 discarded: white-vs-floor greyscale contrast fell 2–3.4)
+- `RELIEF.k = 6` in skin.ts: 21 muscle/tendon shapes on arms and legs, load-driven; right at 1080 px, invisible at 360 px (a calf is 3–5 px)
+- `--tier ULTRA_ADAPT`: 4–8 sub-frames and shutter from measured screen motion (no copies on fast camera turns); 2.6–5.2 s/frame
 - : arms swing against legs (arm_phase reel 0.38–0.51 → 0.67–0.68), head level; shows in motion strips, not in stills
 
 Tests (17 files of the engine, frozen bodies): 245 passed, 5 failed — all five are among the 13 documented reds of STATUS_V21 §3; none new, none edited.
