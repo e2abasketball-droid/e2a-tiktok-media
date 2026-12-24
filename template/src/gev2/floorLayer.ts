@@ -30,6 +30,9 @@ export const painterNames = () => [...reg.keys()];
 
 /** court window covered by the canvas and its density */
 export const FLOOR = {x0: -8.6, x1: 8.6, y0: -1.6, y1: 15.6, ppm: 150};
+/** full court (arena.farBasket): the canvas covers both halves up to the far inbounder (y 29.8) at a lower density, so the picture keeps
+ *  about the same number of pixels; half-court worlds get the default window back. Set once per World, before its Court is made. */
+export const setFloorWindow = (full: boolean) => { if (full) Object.assign(FLOOR, {y1: 29.8, ppm: 110}); else Object.assign(FLOOR, {y1: 15.6, ppm: 150}); };
 export const floorSize = () => [Math.round((FLOOR.x1 - FLOOR.x0) * FLOOR.ppm), Math.round((FLOOR.y1 - FLOOR.y0) * FLOOR.ppm)] as const;
 
 export const paintFloor = (g: CanvasRenderingContext2D, items: FloorItem[], base: Omit<FloorCtx, 'k' | 'since' | 'left'>) => {

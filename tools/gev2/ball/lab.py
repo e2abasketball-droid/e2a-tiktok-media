@@ -5,6 +5,8 @@
   python3 tools/gev2/ball/lab.py strip a.anim.json [b.anim.json] --who O1 --times 1,1.1 --views 40,130 --out s.jpg      the real mesh, a camera that goes with him
   python3 tools/gev2/ball/lab.py table a.anim.json [b.anim.json] [--play P]  figures per state of the ball: palm to surface, slide on the hand, floor contact, height, period,
                                                                             spin, wrist angle. They know the state: a ball between two bounces is free, not lost
+  python3 tools/gev2/ball/lab.py phases a.anim.json [b.anim.json ...]       wrist by phase (median over the touching hands in the 0.25 s before a pass / shot / dunk and after a
+                                                                            catch, the window that reproduces BENCHMARK_RESULTS §6), slide after a catch, one-frame hand jump at a catch
 
 The scenario engine writes tracks, defender and events; the `lab` block of the scenario adds what only a laboratory needs: the hand of the dribble, the seconds of the
 crossovers, a body turned between ball and defender ("shield") and the marks of the tests (play.gev2.tests = [[name, from, to], ...]).
@@ -147,6 +149,49 @@ def table(files, play=None):
     return res
 
 
+def phases(A, W=15):
+    """per phase, in order of the play: wrist angle (median, degrees) of the touching hands in the W frames before a pass ('prepass'), a jump shot ('preshot'), a dunk or a
+    finish that ends the hold ('predunk') and after a catch ('catch_wrist'); slide of the palms on the ball in those catch frames (95 %, m/s); the largest one-frame change of
+    palm speed of the catcher from 6 frames before to 8 after the catch ('catch_jump', m/s per frame). W = 15 reproduces the V2 / V2.1 table of BENCHMARK_RESULTS.md section 6"""
+    import numpy as np
+    from gev2.ball import states as ST
+    from gev2.ball.common import R, dot, hands, norm, qconj, qmul, rotvec
+    n, f = A.n, A.fps
+    X, st, ow = A.ball.pos, ST.expand(A.ball.state_rle, n), ST.expand(A.ball.holder_rle, n)
+    touch = ST.expand(((A.extra or {}).get('ball') or {}).get('touch') or [[0, '']], n)
+    om = np.zeros((n, 3))
+    om[1:] = rotvec(qmul(A.ball.spin[1:], qconj(A.ball.spin[:-1]))) * f
+    H = {k: hands(A, k) for k in A.players}
+    wr = lambda h, i: float(np.degrees(np.arccos(np.clip(dot(h.ax[i], norm(h.wr[i] - h.el[i])), -1, 1))))  # noqa: E731
+    out = {}
+    for i in range(1, n):
+        if st[i] == st[i - 1]:
+            continue
+        if st[i] in ('pass', 'shot') or (st[i] == 'dead' and st[i - 1] == 'controlled'):
+            o = ow[i - 1]
+            v = [wr(H[o][h], k) for k in range(max(0, i - W), i) for h in 'LR' if h in (touch[k] or '')]
+            out.setdefault({'pass': 'prepass', 'shot': 'preshot', 'dead': 'predunk'}[st[i]], []).append(round(float(np.median(v)), 1) if v else None)
+        if st[i] == 'reception' and ow[i] is not None:
+            o, v, sl, jp = ow[i], [], [], []
+            for k in range(i, min(n, i + W)):
+                if st[k] not in ('reception', 'controlled'):
+                    break
+                for h in 'LR':
+                    if h in (touch[k] or ''):
+                        v.append(wr(H[o][h], k))
+                        if h in (touch[k - 1] or '') and ow[k - 1] == o:
+                            c = norm(H[o][h].palm[k] - X[k]) * R
+                            vb = (X[k] - X[k - 1]) * f + np.cross(om[k], c)
+                            sl.append(float(np.linalg.norm(vb - (H[o][h].palm[k] - H[o][h].palm[k - 1]) * f)))
+            for h in 'LR':
+                V = np.diff(H[o][h].palm[max(0, i - 6):i + 8], axis=0) * f
+                jp.append(float(np.linalg.norm(np.diff(V, axis=0), axis=1).max()))
+            out.setdefault('catch_wrist', []).append(round(float(np.median(v)), 1) if v else None)
+            out.setdefault('catch_slide95', []).append(round(float(np.percentile(sl, 95)), 2) if sl else None)
+            out.setdefault('catch_jump', []).append(round(max(jp), 2))
+    return out
+
+
 def show(res):
     names = [os.path.basename(p).replace('.anim.json', '') for p in res]
     F = list(res.values())
@@ -189,7 +234,7 @@ def strip(files, who, times, out, views, size=(230, 330), dist=2.6, z=0.8, label
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=['play', 'table', 'strip'])
+    ap.add_argument('cmd', choices=['play', 'table', 'strip', 'phases'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--play')
     ap.add_argument('--json')
@@ -212,6 +257,14 @@ def main():
     elif a.cmd == 'strip':
         strip(a.args, a.who, [float(x) for x in a.times.split(',')], a.out, [float(x) for x in a.views.split(',')], dist=a.dist, z=a.z, labels=a.labels.split(',') if a.labels else None)
         print(a.out)
+    elif a.cmd == 'phases':
+        from gev2.ball.common import Anim
+        res = {p: phases(Anim.load(p)) for p in a.args}
+        for p, r in res.items():
+            print(os.path.basename(p).replace('.anim.json', ''), json.dumps(r))
+        if a.json:
+            with open(a.json, 'w') as f:
+                json.dump(res, f, indent=1)
     else:
         res = table(a.args)
         show(res)
