@@ -98,9 +98,9 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
     const red = o.vulnerable?.includes(id), color = red ? RED : o.mode === 'active' && w > 0.5 ? GOLD : C.ice;
     const op = o.mode === 'active' ? dim + (1 - dim) * w : 1, fill = o.mode === 'active' ? 0.10 + 0.08 * w : 0.13;
     const k0 = g.globalAlpha; g.globalAlpha = k0 * op;
-    zone(g, P, {color, fill: fill * 1.6, width: 0});
+    zone(g, P, {color, fill: fill * 1.25, width: 0});
     g.beginPath(); P.forEach((q, j) => (j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath();
-    strokeGlow(g, {color, width: 0.055, glow: 0.4});
+    g.globalAlpha = k0 * op * 0.7; strokeGlow(g, {color, width: 0.045, glow: 0.25});
     g.globalAlpha = k0;
   });
 };

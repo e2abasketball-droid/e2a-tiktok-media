@@ -35,3 +35,6 @@ Not published. The current master (V5) is not replaced or deleted.
 
 ## Log
 - 23 Dec 23:55Z: source identified, episode folder copied, V5 mix extracted (/home/user/e2al012/e2al012_V5_mix.wav), bridge requested.
+- 24 Dec 00:00Z: merged bridge 76rupw dd456010. Full edit written: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-012/e2al012.props.json --out /tmp/e2al12/full --mix <V5 wav> --anim /tmp/e2al12/anim2 --jobs 3` (bodies 30 plays, ~7 min; 21 plays have 1-3 frames of ball errors).
+- 24 Dec 00:20Z: added ov3 `coverage` to ov3.ts (was not mapped; 14 uses). Sheet 0-42 s OK vs V5. Speed 2.24 s/frame → full film ≈ 8.7 h on 4 cores.
+- Open: 82 `pin` screen items (role labels) not drawn by the bridge yet (asked thread 001 who does them). Kits follow the engine default (attack navy, defence white; V5 had defence navy).
