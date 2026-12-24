@@ -137,6 +137,9 @@ def main():
         floor_items = []
         for o in s.get('ov3', []):
             counted[o['type']] = counted.get(o['type'], 0) + 1
+            if o['type'] == 'pin' and o.get('player') and o.get('text'):   # same label as shot.screen pin
+                pins.append((len(eshots), start[i] / fps + o.get('from', 0), start[i] / fps + min(o.get('to', dur), dur), o))
+                continue
             if o['type'] not in ok:
                 skipped[o['type']] = skipped.get(o['type'], 0) + 1
                 continue
@@ -148,7 +151,9 @@ def main():
             else:
                 screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
-                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'],
+                # Learn re-explains the same play from other cameras on purpose (approved lesson): say so for the replay rule of the lint
+                'again': 'learn: same play re-explained (approved lesson)'}
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
@@ -168,7 +173,8 @@ def main():
         x['from'] = round(x['from'] - off, 4)
         x['to'] = round(x['to'] - off, 4)
         for key in ('items', 'cols', 'rows'):
-            for y in x.get(key, []) or []:
+            v = x.get(key)
+            for y in (v if isinstance(v, list) else []):            # E2AL-004 diagram: cols is a number
                 if isinstance(y, dict) and 'at' in y:
                     y['at'] = round(y['at'] - off, 4)
         if 'marks' in x:

@@ -14,8 +14,8 @@ const Pin: React.FC<{a: any; c: any; since: number; left: number}> = ({a, c, sin
   if (!c.shot.anim.players[id]) return null;
   const q = c.shot.px(c.shot.at(id, a.z ?? 2.25));
   if (!q.visible || q.x < 0 || q.x > c.W || q.y < 0 || q.y > c.H) return null;
-  const size = (a.size ?? 32) * c.u, age = since, k = Math.min(eo(age / 0.25), eo(left / 0.2));
-  const tone = a.tone ?? 'gold', bg = tone === 'red' ? '#E5483A' : tone === 'white' ? 'rgba(255,255,255,0.95)' : '#C9A24D', fg = tone === 'red' ? '#FFFFFF' : '#0B1C3D';
+  const size = (a.size ?? 40) * c.u, age = since, k = Math.min(eo(age / 0.25), eo(left / 0.2));
+  const tone = a.tone === 'tagRed' ? 'red' : a.tone === 'tag' ? 'white' : a.tone ?? 'gold', bg = tone === 'red' ? '#E5483A' : tone === 'white' ? 'rgba(255,255,255,0.95)' : '#C9A24D', fg = tone === 'red' ? '#FFFFFF' : '#0B1C3D';
   const ty = Math.max(c.safe.y0 + size * 1.5, q.y + (a.dy ?? -64) * c.u), lead = Math.abs(q.y - ty);
   return (
     <>
