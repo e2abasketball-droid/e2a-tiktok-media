@@ -122,8 +122,10 @@ def main():
     ap.add_argument('--voice', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--anim', default=os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'))
+    ap.add_argument('--plays', help='as in reads.py: folder whose plays win over the ones of the repository')
     ap.add_argument('--offset', type=float, help='second of the track at which the film begins (else: the best of all)')
     a = ap.parse_args()
+    R.FIRST = a.plays
     os.makedirs(a.out, exist_ok=True)
     story, words = R.load(a.story)
     snd, end = story['sound'], story['cut']['end'] / R.FPS

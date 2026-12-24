@@ -98,7 +98,7 @@ def bridges(sup, feet, a, b, room, left=None):
 def reach(R, i, x, y, spot):
     """(m, per frame) how much the pelvis has to come down so that this foot stands on `spot` in [x, y)"""
     r = R[i]
-    m = np.arange(x, min(y, len(r['ank'])))      # a bridge planned past the last frame (b + BOTH > n) stops at the end of the clip
+    m = np.arange(max(0, x), min(y, len(r['ank'])))                         # a bridge may end past the last frame
     if not len(m):
         return np.zeros(1)
     ank = np.append(spot, 0.0) + r['ank'][m] + [0, 0, 0.0]
