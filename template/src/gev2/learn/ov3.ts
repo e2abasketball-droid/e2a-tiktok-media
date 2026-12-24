@@ -106,7 +106,7 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
 };
 
 export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -241,6 +241,43 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
         path(g, [[A[0] + u[0] * 0.42, A[1] + u[1] * 0.42], [A[0] + u[0] * (L - 0.26), A[1] + u[1] * (L - 0.26)]], 1, {color, width: 0.06, glow: 0});
         g.globalAlpha = a0;
       }
+      return;
+    }
+    case 'screenTag': {
+      // telestration3d.tsx screenTag as floor light: drawn where the screen WAS set (plantAt, play seconds), bar + pad + arrow to the
+      // defender, one pulse ring at the plant, numbered disc beside the screener, optional label (E2AL-027 port)
+      const since = t - o.plantAt;
+      if (since < -1e-6) return;
+      const pop = eo(Math.max(since / 0.3, Math.min(1, age / 0.35)));
+      const me = at(c, o.player, o.plantAt), vs = at(c, o.vs, o.plantAt), L = len(sub(vs, me)) || 1;
+      const n: V2 = [(vs[0] - me[0]) / L, (vs[1] - me[1]) / L], sd: V2 = [-n[1], n[0]];
+      const cb: V2 = [me[0] + n[0] * 0.18, me[1] + n[1] * 0.18], hw = 0.62 * pop;
+      disc(g, me, 0.55 * pop, GOLD, 0.16);
+      seg(g, [cb[0] - sd[0] * hw, cb[1] - sd[1] * hw], [cb[0] + sd[0] * hw, cb[1] + sd[1] * hw], 0.14, GOLD, 0.95, 1.0);
+      const q = (a: number, b: number): V2 => [cb[0] + n[0] * a + sd[0] * b, cb[1] + n[1] * a + sd[1] * b];
+      const k = g.globalAlpha; g.globalAlpha = k * 0.95; g.fillStyle = GOLD; g.beginPath();
+      const p0 = q(0.14, -0.2 * pop), p1 = q(0.14, 0.2 * pop), p2 = q(0.14 + 0.48 * pop, 0);
+      g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.closePath(); g.fill(); g.globalAlpha = k;
+      const pu = clamp01(since / 0.5);
+      if (pu < 1) ring(g, me[0], me[1], 0.4 + 1.1 * eo(pu), {color: GOLD, width: 0.06, glow: 0.6});
+      const nc: V2 = [me[0] - sd[0] * 0.95, me[1] - sd[1] * 0.95];
+      disc(g, nc, 0.27 * pop, GOLD, 0.97);
+      label(g, String(o.n), nc[0], nc[1] - 0.15 * pop, 0.3 * pop, {color: C.navy, yaw: c.yaw, align: 'center'});
+      if (o.label) {
+        const off: V2 = o.labelOffset ?? [0, 0];
+        label(g, o.label, me[0] + off[0], me[1] + off[1], (o.size ?? 0.42) * pop, {color: GOLD, yaw: o.yaw ?? c.yaw, align: 'center'});
+      }
+      return;
+    }
+    case 'wall': {
+      // overlays3d.tsx Wall3D (a translucent vertical wall along a chain of players) as floor light: a glowing band on the floor
+      // between the drawn feet, drawn along the chain (draw), with a soft fill on both sides; pass/open/shatter holes not ported
+      const pts: V2[] = (o.chain as string[]).map((id) => at(c, id)), color = col(o.color, C.ice);
+      const prog = o.draw ? eo(age / o.draw) : 1, rise = o.rise ? eo(age / o.rise) : 1, op = Math.min(1, (o.opacity ?? 1) * 3.2);
+      const k = g.globalAlpha; g.globalAlpha = k * op * rise;
+      path(g, pts, prog, {color, width: 0.34, head: 0});
+      path(g, pts, prog, {color: WHITE, width: 0.05, head: 0});
+      g.globalAlpha = k;
       return;
     }
     case 'passLane': {
