@@ -1,5 +1,34 @@
 # Graphics Engine V3.0 — state
 
+## FROZEN V3 (00:30 UTC 24 Dec, commit 3c45fd8) — candidate, not yet stable
+After this only fixes. Contains rounds 1–3 of the four lines + films tools + the reel thread up to d37e5f6 (floor, pro basket, sleeves,
+--px 1.5, plant.py rewrite with skims/whips judges, finishes with mass: flight.py, layup in stride, v3 plays template/tactical/plays/v3).
+
+| figure (bench_v3) | V2.1 bench | V3 frozen | V2.1 reel (cut/three/inside) | V3 frozen (v3 plays for cut/inside) |
+|---|---|---|---|---|
+| planted foot drift, worst (cm) | 2.52 | 0.40 | 1.38 | 0.40 |
+| hops without a foot down | 5 | 2 | 8 | 2 |
+| judge alerts | 7 | 4 | 11 | 3 |
+| bodies overlapping (frames) | 5 | 1 | 16 | 1 |
+| feet skimming the floor fast (skims) / whips | 0 / 0 | 0 / 0 | 0 / 2 | 0 / 2 |
+| ball errors (validated against the play file baked) | 0 | 0 | 0 | 0 |
+| bone pops | 12 | 11 | 15 | 11 |
+| feet closer than 1.55 radii (frames) | 10 | 10 | 5 | 24 (X3 11 frames in inside, from the new timing of the v3 play: OPEN) |
+| layup: speed kept in the air (reel thread, flight.py) | 1.3 → 0 m/s | 2.4 m/s, 1.4 m travel | | |
+
+Hands (round 2, default on): catch hand jump cut 6.84 → 3.98, inside lob 8.41 → 2.88, spain-dunk 6.06 → 4.04; thumbs/fingertips > 1 cm
+inside the ball 118–138 frames → 0–1; layup free-hand wrist 68–74° → 20–21°; dunk wrist 52.8° → 22.1°.
+Faces (default on in ): teeth, lips, eye glint, gaze (O1 looks at his man 25 % → 60 % of the hook), beards in shade, warmer light skins, noses.
+
+Round 3 (all built and measured, all FAILED the owner's test "a stranger picks V3 in two seconds at 360 px wide", so all are OFF by default):
+-  kit (folds 2.5× deeper, shade in valleys; whiter-grey albedo 0.78 discarded: white-vs-floor greyscale contrast fell 2–3.4)
+-  in skin.ts: 21 muscle/tendon shapes on arms and legs, load-driven; right at 1080 px, invisible at 360 px (a calf is 3–5 px)
+- : 4–8 sub-frames and shutter from measured screen motion (no copies on fast camera turns); 2.6–5.2 s/frame
+- : arms swing against legs (arm_phase reel 0.38–0.51 → 0.67–0.68), head level; shows in motion strips, not in stills
+
+Tests (17 files of the engine, frozen bodies): 245 passed, 5 failed — all five are among the 13 documented reds of STATUS_V21 §3; none new, none edited.
+
+
 Branch `claude/project-thread-b1vo7c` (media repo). Base = V2.1 `b48dbcb` (tag `gev3-base` locally; V2.1 bodies reproduce byte for byte).
 Also contains the reel thread's branch up to `074839a` (zone212, reads.py, follow.py). Nothing merged into other branches, nothing published.
 
