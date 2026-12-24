@@ -16,8 +16,8 @@ export type Style = {name: string; court: CourtCfg; arena: ArenaName | ArenaCfg;
   dof?: {aperture: number; range: number};
   /** V3 (default none = V2.1): detail of the bodies for shots where a player is a third of the picture or more. wrinkle: folds that the pose pulls into the
    *  jersey and the shorts of both teams (wrinkles.ts, 1 = as photographed); muscle: relief of arms and legs that grows with the load (skin.ts RELIEF, 1);
-   *  hair: black hair keeps the form of the head (hair.ts HAIR_FORM, 1) */
-  body?: {wrinkle?: number; muscle?: number; hair?: number};
+   *  hair: black hair keeps the form of the head (hair.ts HAIR_FORM, 1); matte: 0..1, dry knitted cloth without the satin light on dark kits (Athlete.tsx) */
+  body?: {wrinkle?: number; muscle?: number; hair?: number; matte?: number};
   /** softness of everything outside the court (radius in screen widths); default 0.0045 in arenas with stands, 0 elsewhere */
   stands?: number;
   /** V3, 0..1 (default 0): the softness of the stands grows when they are nearer than 10 m to the lens (post.ts STANDS; E07, near crowd that reads as dolls) */
