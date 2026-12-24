@@ -31,3 +31,10 @@ Thread "Rehacer Learn 017: Read and React". Branch claude/project-thread-6af0yc 
 - Script and captions never name a team colour (checked).
 - Full render started: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-017/e2al017.props.json --out /tmp/e17/v3
   --mix template/public/e2al017/mix.final.wav --jobs 4` then `/tmp/e17/v3/run.sh` (resumable). Output /tmp/e17/v3/master.mp4.
+
+## 24 Dec 10:40Z DELIVERED (unpublished)
+- Render 01:00-10:30Z (573 min, ~2.4 s/frame). master sha256 bfb5ab08d2ff6d3c…, 463.17 s, 422 MB, -14.9 LUFS, peak -1.5.
+- e2a-learn-masters PR #26 (branch claude/project-thread-6af0yc -> gjv0re): adds e2al-017/E2AL-017_read-and-react_V4_GEV3.mp4,
+  removes V3 MP4, SHA256SUMS updated. Stored LFS copy downloaded and sha verified.
+- Judges (reel rules): corner three at 251.6 s foot ~16 cm on the line (exch tracks, as V3), travel x2 on layups (56.6, 66.2),
+  intended steal m-ignore. Camera too-small/jump-cut = wide Learn cameras.
