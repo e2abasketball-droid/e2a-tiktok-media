@@ -115,7 +115,7 @@ def ctrap():
     p.act('X5', {'type': 'closeout', 'face': 'O4', 'from': r3(c - 0.05), 'to': r3(c + 2.4)})
     p.act('X4', {'type': 'closeout', 'face': 'O4', 'from': r3(p.m['X4'].t - 0.2), 'to': r3(c + 2.4)})
     # trapped: pivot to open the angle (<= 0.45 m), then the lob back to the wing
-    p.move('O4', r3(c + 0.9), [(6.7, 1.55)], 'adjust', tag='pivot')
+    p.move('O4', r3(c + 0.9), [(6.75, 1.4)], 'adjust', tag='pivot')     # gev2 remake: pivots less into X4 (the ball overhead went into his head)
     tl = r3(c + 1.9)
     p.mark('lob', tl)
     p.move('X1', r3(tl - 0.25), [(5.3, 6.55)], 'run', tag='jump the lane')
@@ -381,7 +381,7 @@ def reb(mode):
     tk = r3(cr + 0.75)
     c2 = p.pass_('O5', 'O1', tk, mark='p_kick')
     p.claim(type='open', player='O1', at='p_kick_c', min=2.0, says='the chaser watched the rebound: open second shot')
-    s_in = p.shot('O1', r3(c2 + 0.5), three=True, mark='second')
+    s_in = p.shot('O1', r3(c2 + 0.6), three=True, mark='second')     # gev2 remake: 0.1 s more to set the feet (catch into the arm, flat entry)
     return reg(p)
 
 

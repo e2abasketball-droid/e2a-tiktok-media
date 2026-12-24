@@ -169,7 +169,7 @@
  },
  "e2al13-rebbad": {
   "title": "E2AL-013 ch9: rebounding after a trap (no box-out)",
-  "duration": 9.016,
+  "duration": 9.116,
   "marks": {
    "start": 0.0,
    "p_out": 1.0,
@@ -180,9 +180,9 @@
    "reb": 4.65,
    "p_kick": 5.4,
    "p_kick_c": 6.246,
-   "second": 6.746,
-   "second_in": 7.816,
-   "end": 9.016
+   "second": 6.846,
+   "second_in": 7.916,
+   "end": 9.116
   }
  },
  "e2al13-static": {

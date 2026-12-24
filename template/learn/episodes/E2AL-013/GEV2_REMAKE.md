@@ -95,3 +95,10 @@ skipclate 4.82 · reb 10.53 · rebbad 9.02 (rebound jump at apex, kick-out; neve
   Full film estimate 11,614 fr x 1.75 s = ~5.6 h cloud. Plan: V3 engine (branch claude/project-thread-b1vo7c) freezes ~01:15Z: bake + same
   shot on V3, compare, then ONE full render on the better engine. Final mux = stream copy of the V6 AAC track.
   Commands: python3 tools/gev2/learn/bridge.py <props> --out <dir> --mix mix.v6.wav --anim <anim> [--no-bodies]; <dir>/run.sh
+- 24 Dec 01:12Z: final bridge cadee60c (76rupw, includes FROZEN V3 engine b1vo7c e1632b5a, pins, pivot lock, series kits whiteGold/navy).
+  V3 bake of 13 plays: 0 overlapping frames in all plays. Plays fixed (validate 150/150, rules 79/79, 3-s PASS): ctrap O4 pivots to
+  (6.75, 1.4) (ball no longer into X4's head); rebbad O1 second shot 0.1 s later (catch no longer into his arm; rebbad 9.116 s, edit
+  window 2.50-8.02 unchanged, make at 7.916 inside). Known minor: rebbad O1 shot entry 27°, trapsoft O5 layup apex 3.09 m, some
+  holder foot shuffles (TRAVEL 0.25-0.39 m) left to the shared M2 fix. No team colour named in voice or titles.
+  Sheet 1/60 OK (chapters, pins, respMap, trapZone, verdicts, summary, outro). FULL RENDER started 01:12Z, ~1.7 s/fr (+holds), ETA ~07:15Z.
+  Work dir (cloud disk only): /home/user/work013/full (edit.json, anim, bundle, video.mp4.frames).
