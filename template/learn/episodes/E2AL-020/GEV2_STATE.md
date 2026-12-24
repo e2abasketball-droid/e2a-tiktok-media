@@ -8,10 +8,15 @@ Lectura aplicada: misma lección, misma toma de voz, misma táctica y correccion
 - Código de V3: esta rama parte de `claude/project-thread-3q1iiv` d0fcf97. Props del episodio: `e2al020.props.json` (31 planos, 12 jugadas e2al20-*, 9955 fotogramas a 30 fps, 331.83 s).
 - Audio: el del máster V4 sin tocar. Plan: render solo de imagen y `ffmpeg -c:a copy` del AAC del V4 (bit a bit). WAV de referencia para el puente: `mix.v4.wav` sha256 592408fc… (-14.4 LUFS, TP -1.9).
 
-## Puente
-- Hilo de Learn 001: `tools/gev2/learn/bridge.py <props.json> --mix <mix.wav> --out <dir>`, rama `claude/project-thread-76rupw` (base ea4muq 15b62b8). Lee el mismo props (jugadas, remap, cámaras, ov3, learn[]). Esperando el commit que funcione.
+## Puente y motor
+- Puente final del hilo 001: rama `claude/project-thread-76rupw` (cadee60c+, motor V3 congelado b1vo7c e1632b5a). Esta rama = ese puente + los archivos del episodio (merge fbb30513).
+- Aportes del 020 al puente (ya dentro): ov3 shotWindow, ov3 closeout con id/t0/t1/late/label (metros del track), pins.
+
+## Render (24 dic)
+- `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-020/e2al020.props.json --out /tmp/e2al20g/v3 --mix /tmp/e2al20g/mix.v4.wav` (cuerpos ~4 min) y `/tmp/e2al20g/v3/run.sh` (≈30 fotogramas/min en 4 núcleos, reanudable: los fotogramas quedan en video.mp4.frames).
+- Cuerpos V3: 7 jugadas con 0 errores de balón; ex2/ex3/m-noextra/ex5/fake con 1–4 (el motor re-cronometra tiros/bandejas físicamente imposibles); 0–5 fotogramas de cuerpos solapados por jugada.
+- Colores de la serie (decisión del puente): ataque blanco con oro, defensa azul marino.
 
 ## Pendiente
-1. Prueba corta con el puente (un capítulo) y QC visual.
-2. Render completo en la nube (en V3 del motor si se congela y es mejor).
-3. Mux con el audio del V4, QC (loudness, duración 9955 fotogramas, sincronía), máster V5 a rama propia de e2a-learn-masters + PR. No sustituir ni borrar el V4. No publicar.
+1. Terminar render, mux con `-c:a copy` del AAC del V4, QC (9955 fotogramas, −14.4 LUFS, sincronía), hoja V4 vs V5.
+2. Máster V5 en rama propia de e2a-learn-masters + PR. No sustituir ni borrar el V4. No publicar.
