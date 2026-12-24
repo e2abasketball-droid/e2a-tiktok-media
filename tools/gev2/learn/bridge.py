@@ -127,6 +127,7 @@ def main():
     skipped, screen_skipped, counted = {}, {}, {}
     over = json.loads(a.overrides)
     eshots = []
+    pins = {}   # edit shot index -> pin items (ov3 + screen), drawn by the layer `learnPins` (src/gev2/learn/pins.tsx)
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -134,12 +135,18 @@ def main():
         floor_items = []
         for o in s.get('ov3', []):
             counted[o['type']] = counted.get(o['type'], 0) + 1
+            if o['type'] == 'pin':
+                pins.setdefault(len(eshots), []).append(o)
+                continue
             if o['type'] not in ok:
                 skipped[o['type']] = skipped.get(o['type'], 0) + 1
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
         for it in s.get('screen', []) or []:
+            if it.get('type') == 'pin':
+                pins.setdefault(len(eshots), []).append(it)
+                continue
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
@@ -172,9 +179,14 @@ def main():
         if 'gone' in x:
             x['gone'] = round(x['gone'] - off, 4)
         items.append(x)
+    layers_pins = []
+    for j, ps in sorted(pins.items()):
+        i = sel[j]
+        t0, t1 = start[i] / fps - off, ends[i] / fps - off
+        layers_pins.append({'type': 'learnPins', 'shot': j, 't0': round(t0, 6), 't1': round(t1, 6), 'args': {'pins': ps}})
     diagram_plays = {k: lite(v) for k, v in plays.items()} if any(it['type'] == 'diagram' for it in items) else {}
     edit = {'format': 'learn', 'fps': fps, 'tier': 'PRODUCTION', 'shots': eshots,
-            'layers': [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
+            'layers': [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}] + layers_pins,
             'learn': {'source': os.path.relpath(os.path.abspath(a.props), REPO) if os.path.abspath(a.props).startswith(REPO) else os.path.abspath(a.props),
                       'id': ep.get('id'), 'offset': off, 'frames': ends[sel[-1]] - start[sel[0]], 'firstFrame': start[sel[0]]}}
     if a.px != 1:
