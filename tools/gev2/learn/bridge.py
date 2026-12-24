@@ -27,10 +27,6 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OV3_TS = os.path.join(REPO, 'template', 'src', 'gev2', 'learn', 'ov3.ts')
 
 
-
-# E2ALearn pin tone -> gev2 palette role (gold = the idea, red = the error, white = neutral)
-PIN_ROLE = {'gold': 'attack', 'red': 'error', 'white': 'space'}
-
 def supported():
     src = open(OV3_TS).read()
     m = re.search(r'SUPPORTED = \[(.*?)\];', src, re.S)
@@ -68,6 +64,7 @@ def main():
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--no-bodies', action='store_true', help='only write the edit (bodies already in --anim)')
     ap.add_argument('--anim', help='folder of the baked bodies (default <out>/anim)')
+    ap.add_argument('--no-pivot-lock', action='store_true', help='bake without PIVOT LOCK (default on for Learn)')
     ap.add_argument('--px', type=float, default=1.0)
     a = ap.parse_args()
 
@@ -119,6 +116,7 @@ def main():
     if todo and not a.no_bodies:
         print('bridge: bodies for %d plays (about 35 s each on 4 cores)' % len(todo), flush=True)
         env = dict(os.environ, OMP_NUM_THREADS='1')
+        if not a.no_pivot_lock: env['GEV2_PIVOT_LOCK'] = '1'   # 009/002 PIVOT LOCK (MOTION_V2.md 6b): standing holders keep the pivot foot
         r = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'gev2', 'bodies.py'), *todo, '--out', anim_dir, '--jobs', str(a.jobs)], cwd=REPO, env=env)
         if r.returncode not in (0, 1):
             sys.exit('bridge: bodies.py failed (%d)' % r.returncode)
@@ -131,6 +129,7 @@ def main():
     skipped, screen_skipped, counted = {}, {}, {}
     over = json.loads(a.overrides)
     eshots = []
+    pins = []
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -143,20 +142,13 @@ def main():
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
-        labels = []
         for it in s.get('screen', []) or []:
-            if it.get('type') == 'pin' and it.get('player') and it.get('text'):
-                # E2ALearn pin = a word above a player, in clip seconds -> gev2 scene label (vfx/labels.ts), colour by tone
-                labels.append({'text': it['text'], 'on': it['player'], 'kind': 'stand', 'clip': [it['from'], it['to']],
-                               'role': PIN_ROLE.get(it.get('tone'), 'attack'),
-                               # old size = px on a 1080 high frame; gev2 px = cap height in units of a 1080 wide frame (x 1080/1920), x 1.35 for the bolder Anton cap
-                               'px': round(it.get('size', 30) * 1080 / 1920 * 1.35, 1)})
-                continue
-            screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
+            if it.get('type') == 'pin':
+                pins.append((len(eshots), start[i] / fps + it.get('from', 0), start[i] / fps + min(it.get('to', dur), dur), it))
+            else:
+                screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
-        if labels:
-            spec['labels'] = labels
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
@@ -188,7 +180,10 @@ def main():
         items.append(x)
     diagram_plays = {k: lite(v) for k, v in plays.items()} if any(it['type'] == 'diagram' for it in items) else {}
     edit = {'format': 'learn', 'fps': fps, 'tier': 'PRODUCTION', 'shots': eshots,
-            'layers': [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
+            'layers': [{'type': 'learnPins', 'shot': k, 't0': round(min(q[1] for q in g) - off, 4), 't1': round(max(q[2] for q in g) - off, 4),
+                        'args': {'items': [dict({x: it[x] for x in ('player', 'text', 'tone', 'size', 'dy', 'z') if x in it}, t0=round(a0 - off, 4), t1=round(a1 - off, 4)) for _, a0, a1, it in g]}}
+                       for k, g in ((k, [q for q in pins if q[0] == k]) for k in sorted({q[0] for q in pins}))] +
+                      [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
             'learn': {'source': os.path.relpath(os.path.abspath(a.props), REPO) if os.path.abspath(a.props).startswith(REPO) else os.path.abspath(a.props),
                       'id': ep.get('id'), 'offset': off, 'frames': ends[sel[-1]] - start[sel[0]], 'firstFrame': start[sel[0]]}}
     if a.px != 1:
