@@ -19,3 +19,10 @@ Thread "Rehacer Learn 018: Run and Jump" (23 Dec 2026). Nothing published. Curre
 1. Wait for the bridge commit; draft render of a few shots (hook 00, 05-jump, 09-long, 13-end) and compare with V2 stills.
 2. Full render in the cloud (on V3 if frozen and better), QC: white subtitles, -14 LUFS, no ball-bounce sound, outro = 001 standard (already in the mix).
 3. Master to e2a-learn-masters on branch claude/project-thread-acp622 + PR (never touch the current 018 V4 there).
+
+## 24 Dec 00:55Z
+- Bridge head used: claude/project-thread-76rupw ddd9a4f8 (pins, again, full-court floor from 011, pivot lock). My floor commit 6e5994c3 is superseded by 011's setFloorWindow.
+- Bodies of the 12 plays baked with pivot lock: all clean except e2al18-recover (X1/X2 feet touch 9 cm at play t 4.2 s, 4 frames).
+- Whole-episode sheet (1 fps) and a 2:04-2:41 test piece checked against V4: chapters, captions, pins, overlays, second basket OK.
+- Command: python3 tools/gev2/learn/bridge.py <0wirph props> --out /home/user/e018/out2 --mix <mix wav> --jobs 4; out2/run.sh (film) -> master.mp4.
+- Next: full render on V3 if frozen and merged with the bridge, else V2.1.
