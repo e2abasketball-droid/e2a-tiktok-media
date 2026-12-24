@@ -1,6 +1,6 @@
 // E2A Graphics Engine V2: finished file from an edit (Gev2Edit JSON, docs/graphics-engine-v2/EDIT.md).
 //   node scripts/gev2-export.mjs edit.json out.mp4 [--preset reel|tiktok|shorts|learn|square|draft|master] [--serve <bundle>] [--scale 1]
-//        [--segment 45] [--range 0-89] [--step 1] [--tier PRODUCTION] [--px 1.5] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force] [--keep]
+//        [--segment 45] [--range 0-89] [--step 1] [--tier PRODUCTION|ULTRA|ULTRA_ADAPT] [--px 1.5] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force] [--keep]
 // The piece is rendered in segments (one short hold of tools/gev2/lock.sh each) as single FRAMES and encoded once at the end: there is no
 // join in the video stream. Every frame is a pure function of its number; the first frame of a segment repeats the last one of the segment
 // before and both are compared (`joins` in the report). Start again after a stop: frames that exist are not rendered twice. After a change of the
