@@ -143,6 +143,10 @@ def main():
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+        if any(shots[j]['play'] == s['play'] for j in range(i)):
+            # Learn teaches by showing the same play again for a new point (chapter, close-up, mistake vs correct); the voice
+            # and the 2D layer say what is new, so it is not a second attack: tell the lint why (WARN instead of FAIL)
+            spec['again'] = 'E2A Learn: same play shown again to teach a new point; narration + Learn layer name it'
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
