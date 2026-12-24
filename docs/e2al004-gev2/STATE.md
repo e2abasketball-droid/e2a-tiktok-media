@@ -17,5 +17,21 @@ Owner ask (23 Dec 23:38Z): remake E2A Learn 1–30 with the new graphics, latest
 3. Draft + QC, then full render (on V3 if frozen and better), mux V8 audio, loudness, SRT unchanged.
 4. Push master to own branch of e2a-learn-masters (`e2al-004/`) + PR for the owner.
 
+## How to resume (if the machine changed)
+```bash
+pip install scipy; (cd template && npm ci)
+# props = V7 props with the fixed plays of this branch (rebuild): python3 - see "props" below
+python3 tools/gev2/learn/bridge.py /tmp/e2al4/e2al004.props.gev2.json --out /tmp/e2al4/br --mix /tmp/e2al4/mix.v8.wav --jobs 3
+bash /tmp/e2al4/br/run.sh --force      # --force: the lint FAILs only on Learn replays (marked by the 2D badge "REPLAY"); resumes from the frames on disk
+```
+- props: load V7 props from the project folder, replace every `episode.plays[k]` by `template/tactical/plays/e2al4-<k>.json` of this branch.
+- mix: `ffmpeg -i <V8 master> -map 0:a -c copy v8audio.m4a` then decode to wav (24-bit 48 kHz).
+
 ## Log
 - 23 Dec ~23:55Z: started; plays written; bodies running.
+- 24 Dec 00:10Z: engine fix closeout_path (blitz-short crash). New ball judge found visible faults; fixed in plays: scram (pick-up travel ->
+  dribble to the end), hedge-late / hedge-notag / switch-bad (layup released under the ring -> released at y 2.0 m; also removes a 3-step travel).
+  Left as known: ball touches the receiver's trunk ~0.05 s before the catch on the pass behind the hedge (roller catches from behind; 15-25 cm),
+  ball grazes a defender's forearm/thigh/upper arm during a dribble (blitz-split, hedge-good, hedge-over, ice-pop head 12 cm at the pass windup).
+- 24 Dec 00:20Z: bridge (76rupw dd456010) merged; fix numeric diagram cols; new pins layer (learnPins, 53 labels). Test sheets OK.
+- 24 Dec 00:35Z: full render started (tacticalV21, ~2.1-2.6 s/frame, 13,945 frames => 8-10 h).
