@@ -64,6 +64,7 @@ def main():
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--no-bodies', action='store_true', help='only write the edit (bodies already in --anim)')
     ap.add_argument('--anim', help='folder of the baked bodies (default <out>/anim)')
+    ap.add_argument('--kits', default='whiteGold,navy', help='attack,defence kits (kits.ts). Default = the current Learn masters (V7 iq kits): attack white with gold trim, defence navy. Render only: no re-bake')
     ap.add_argument('--no-pivot-lock', action='store_true', help='bake without PIVOT LOCK (default on for Learn)')
     ap.add_argument('--px', type=float, default=1.0)
     a = ap.parse_args()
@@ -130,7 +131,6 @@ def main():
     over = json.loads(a.overrides)
     eshots = []
     pins = []
-    seen_plays = set()
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -138,7 +138,7 @@ def main():
         floor_items = []
         for o in s.get('ov3', []):
             counted[o['type']] = counted.get(o['type'], 0) + 1
-            if o['type'] == 'pin':   # E2AL-024/023 put their call-outs ("YOURS!") in ov3: same item as a shot.screen pin
+            if o['type'] == 'pin' and o.get('player') and o.get('text'):   # same label as shot.screen pin
                 pins.append((len(eshots), start[i] / fps + o.get('from', 0), start[i] / fps + min(o.get('to', dur), dur), o))
                 continue
             if o['type'] not in ok:
@@ -152,12 +152,13 @@ def main():
             else:
                 screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
-                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
-        if pl['id'] in seen_plays:   # a Learn lesson shows the same play again for a new teaching point (lint: replay WARN, not FAIL)
-            spec['again'] = 'E2A Learn: same play again for a new teaching point of the narration, as in the approved Learn master'
-        seen_plays.add(pl['id'])
+                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'],
+                # Learn re-explains the same play from other cameras on purpose (approved lesson): say so for the replay rule of the lint
+                'again': 'learn: same play re-explained (approved lesson)'}
+        # Learn cameras stand on a sideline: the lettering of the near sideline apron would stand on its head (010, Court.tsx wordSides)
+        spec['overrides'] = {'court': {'wordSides': False}, 'kits': dict(zip(('O', 'X'), a.kits.split(',')))}
         if full_court(pl):
-            spec['overrides'] = {'arena': {'farBasket': True}}
+            spec['overrides']['arena'] = {'farBasket': True}
         if over:
             spec.update({k: v for k, v in over.items() if k != 'overrides'})
             if 'overrides' in over:
@@ -175,7 +176,8 @@ def main():
         x['from'] = round(x['from'] - off, 4)
         x['to'] = round(x['to'] - off, 4)
         for key in ('items', 'cols', 'rows'):
-            for y in x.get(key, []) or []:
+            v = x.get(key)
+            for y in (v if isinstance(v, list) else []):            # E2AL-004 diagram: cols is a number
                 if isinstance(y, dict) and 'at' in y:
                     y['at'] = round(y['at'] - off, 4)
         if 'marks' in x:
@@ -211,7 +213,7 @@ def main():
         rep += ['', 'ov3 types NOT mapped (add a `case` in template/src/gev2/learn/ov3.ts and its name in SUPPORTED): ' + ', '.join(sorted(skipped))]
     fc = [pid[k] for k in used if full_court(plays[k])]
     if fc:
-        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + '. The floor canvas of floorLayer.ts covers y -1.6..15.6 only: floor graphics beyond half court are cut.']
+        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + '. The floor canvas covers the whole court (floorLayer setFloorWindow, from 011).']
     open(os.path.join(out, 'bridge.md'), 'w').write('\n'.join(rep) + '\n')
 
     mix = os.path.abspath(a.mix) if a.mix else ''
@@ -220,6 +222,7 @@ def main():
 set -e
 cd "{REPO}/template"
 export OMP_NUM_THREADS=1
+export NODE_OPTIONS="${{NODE_OPTIONS:---max-old-space-size=10240}}"   # 007: a whole Learn edit is MBs of JSON
 B="{out}/bundle"
 [ -d "$B" ] || GEV2_ATHLETES=/none GEV2_SEQ=/none GEV2_ANIM="{anim_dir}" scripts/gev2-bundle.sh "$B"
 node scripts/gev2-export.mjs "{ej}" "{out}/video.mp4" --preset learn --serve "$B" "$@"

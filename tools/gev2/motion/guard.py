@@ -714,6 +714,43 @@ def lean_into(rig, qc, hips, q, off, k=0.42, lim=13.0):
     return qc, hips
 
 
+def chase_start(rig, qc, hips, q, off, lean=16.0, load=0.035, most=24.0):
+    """V3 (E04): a beaten defender who turns to sprint loads and goes: in the first 0.4 s of a chase the hips sink a little (the knee of the push-off leg bends)
+    and the trunk leans INTO the new way (never back), as far as `lean` degrees; the head keeps its turn (the eyes stay on the ball). Trunk and pelvis height only"""
+    from anim import BONES
+    from engine import IX, fk
+    from mx import axang
+    g = q.guard
+    if g.team != 'X' or not hasattr(g, 'chase'):
+        return qc, hips
+    n = len(qc)
+    c = g.chase
+    on = np.where((c[1:] > 0.5) & (c[:-1] <= 0.5))[0] + 1
+    if not len(on):
+        return qc, hips
+    P = fk(rig, qc, hips, q.sc)
+    up = P[:, IX['neck']] - P[:, 0]
+    r = gauss(q.root, 3)
+    qc, hips = qc.copy(), hips.copy()
+    for f in on:
+        if f < 6 or f > n - 30:
+            continue
+        way = r[min(n - 1, f + 18)] - r[max(0, f - 2)]
+        if np.linalg.norm(way) < 0.15:
+            continue
+        way = way / np.linalg.norm(way)
+        w = bump(n, f - 6, f + 20, 8, 14) * (1 - off)
+        now = np.degrees(np.arctan2((up[:, :2] * way).sum(-1), up[:, 2]))
+        add = gauss((np.radians(np.clip(lean - now, 0, most)) * w)[:, None], 3)[:, 0]
+        ax = np.broadcast_to(np.array([-way[1], way[0], 0.0]), (n, 3))          # turns the chest towards `way`
+        for i, b in enumerate(BONES):
+            k = {'spine': 0.5, 'chest': 1.0, 'neck': 0.5}.get(b.split('.')[0], 1.0 if b.split('.')[0] in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb') else 0)
+            if k:
+                qc[:, i] = qmul(axang(ax, add * k), qc[:, i])
+        hips[:, 2] -= load * q.sc * bump(n, f - 8, f + 10, 8, 14) * (1 - off)
+    return qc, hips
+
+
 def run_arms(rig, qc, hips, q, off):
     """a runner whose captured arms hang wide (frames of a slide or of somebody who dribbled) swings them against his legs, elbows bent"""
     from behave import reach
