@@ -48,3 +48,8 @@ Goal: same lesson, same ONE voice take, same plays and V4 corrections; new pictu
 - My engine fixes are superseded by the bridge's own (floor window from 011, learnPins); engine files taken as-is from 76rupw.
 - Bodies re-baked on V3 in /home/user/e6/v3; sheet every 15 s checked (V3, pins as tags, kits whiteGold vs navy; voice and captions never name a team colour).
 - Full render: `cd /home/user/e6/v3 && bash run.sh --segment 450 --budget 1800` (resumable). Then master.mp4 = film + mix.final.wav.
+
+## 24 Dec 07:45Z — DELIVERED (unpublished)
+- Master V5 6:58, 382,238,387 B, sha256 667bd84e…b873; -14.9 LUFS, TP -1.2, 0 black, STT last 12 s = script (Scribe 66 cr).
+- e2a-learn-masters branch claude/project-thread-858v3e, e2al-006/ (+ QC_V5.md, SHA256SUMS line), PR #7 -> claude/project-thread-gjv0re. Fresh-clone sha verified.
+- Contact sheet + QC in /mnt/project-files/E2A_LEARN/E2AL-006_BREAKING_DIAMOND_PRESS/V5_GEV3/.
