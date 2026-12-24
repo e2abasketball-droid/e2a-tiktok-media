@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {staticFile} from 'remotion';
 import type {AthleteModel} from './Athlete';
-import type {IrisName} from './face';
+import type {IrisName, Nose} from './face';
 import {CUTS, hairReady, loadHairMap} from './hair';
 import type {BeardName, CutLook, CutName} from './hair';
 
@@ -19,21 +19,21 @@ export type Finish = 'stylised' | 'semi' | 'realistic';
  *  ({f1: 0.5, f4: 0.5}); hair volume: true / undefined = the one of the profile, false = none (painted only), name = another one; ink = hair
  *  colour when it is not the one of the tone; accessories in the trim colour of the kit. cut, beard, iris (V2.1, hair.ts and face.ts): real strands and living eyes;
  *  without them they follow `hair` and `skin`; cut: false = the old volumes */
-export type Character = {skin: string; tone: number; face?: string | Record<string, number>; hair?: boolean | HairName; ink?: string; wear?: Wear[]; finish?: Finish; cut?: CutName | CutLook | false; beard?: BeardName; iris?: IrisName};
+export type Character = {/** V3: own nose (face.ts NOSE_VERT) */ nose?: Nose; skin: string; tone: number; face?: string | Record<string, number>; hair?: boolean | HairName; ink?: string; wear?: Wear[]; finish?: Finish; cut?: CutName | CutLook | false; beard?: BeardName; iris?: IrisName};
 /** the squad: profile = the body each of them was designed on (any character fits any body) */
 export const CAST = {
-  c1: {profile: 'base', skin: 'c1', tone: 5, face: {f1: 1}, hair: 'twists', wear: ['Headband', 'Wristband_L'], cut: 'twists', beard: 'goatee', iris: 'dark'},
-  c2: {profile: 'escolta', skin: 'c2', tone: 1, face: {f4: 1}, hair: 'curls', wear: ['Wristband_R'], cut: 'curls', beard: 'stubble', iris: 'hazel'},
-  c3: {profile: 'alero', skin: 'c3', tone: 3, face: {f3: 1}, hair: false, wear: ['ArmSleeve_R'], cut: 'buzz', beard: 'none', iris: 'brown'},
-  c4: {profile: 'ala-pivot', skin: 'c4', tone: 6, face: {f2: 1}, hair: false, wear: ['KneePad_L', 'KneePad_R'], cut: 'fade', beard: 'short', iris: 'dark'},
-  c5: {profile: 'pivot', skin: 'c5', tone: 4, face: {f6: 0.75, f3: 0.25}, hair: 'afro', wear: ['Wristband_L', 'Wristband_R'], cut: 'afro', beard: 'goatee', iris: 'brown'},
-  c6: {profile: 'escolta', skin: 'c6', tone: 2, face: {f5: 1}, hair: 'curls', ink: '#1B130E', cut: 'curls', beard: 'none', iris: 'brown'},
-  c7: {profile: 'pivot', skin: 'c7', tone: 2, face: {f7: 1}, hair: 'crop', ink: '#3A281B', wear: ['KneeSleeve_R'], cut: 'crop', beard: 'full', iris: 'green'},
-  c8: {profile: 'ala-pivot', skin: 'c8', tone: 6, face: {f1: 0.5, f7: 0.5}, hair: false, wear: ['ArmSleeve_L'], cut: 'shaved', beard: 'full', iris: 'dark'},
-  c9: {profile: 'escolta', skin: 'c9', tone: 4, face: {f3: 0.5, f6: 0.5}, hair: false, wear: ['Headband', 'KneeSleeve_L'], cut: 'cornrows', beard: 'chinstrap', iris: 'brown'},
-  c10: {profile: 'base', skin: 'c10', tone: 1, face: {f5: 0.6, f4: 0.4}, hair: 'crop', ink: '#8A6238', wear: ['Glasses'], cut: 'crop', beard: 'none', iris: 'blue'},
-  c11: {profile: 'alero', skin: 'c11', tone: 3, face: {f5: 0.6, f1: 0.4}, hair: 'bun', ink: '#17100C', wear: ['Wristband_L'], cut: 'bun', beard: 'moustache', iris: 'dark'},
-  c12: {profile: 'base', skin: 'c12', tone: 5, face: {f6: 1}, hair: 'hightop', wear: ['KneePad_R', 'Wristband_R'], cut: 'hightop', beard: 'stubble', iris: 'brown'},
+  c1: {nose: [0.14, -1.0, 0.5], profile: 'base', skin: 'c1', tone: 5, face: {f1: 1}, hair: 'twists', wear: ['Headband', 'Wristband_L'], cut: 'twists', beard: 'goatee', iris: 'dark'},
+  c2: {nose: [-0.10, 2.0, 0], profile: 'escolta', skin: 'c2', tone: 1, face: {f4: 1}, hair: 'curls', wear: ['Wristband_R'], cut: 'curls', beard: 'stubble', iris: 'hazel'},
+  c3: {nose: [0.04, 0.5, 1.5], profile: 'alero', skin: 'c3', tone: 3, face: {f3: 1}, hair: false, wear: ['ArmSleeve_R'], cut: 'buzz', beard: 'none', iris: 'brown'},
+  c4: {nose: [0.20, -1.5, 0], profile: 'ala-pivot', skin: 'c4', tone: 6, face: {f2: 1}, hair: false, wear: ['KneePad_L', 'KneePad_R'], cut: 'fade', beard: 'short', iris: 'dark'},
+  c5: {nose: [0.08, 1.0, -1.0], profile: 'pivot', skin: 'c5', tone: 4, face: {f6: 0.75, f3: 0.25}, hair: 'afro', wear: ['Wristband_L', 'Wristband_R'], cut: 'afro', beard: 'goatee', iris: 'brown'},
+  c6: {nose: [-0.05, 1.5, 1.0], profile: 'escolta', skin: 'c6', tone: 2, face: {f5: 1}, hair: 'curls', ink: '#1B130E', cut: 'curls', beard: 'none', iris: 'brown'},
+  c7: {nose: [-0.04, 3.0, 1.5], profile: 'pivot', skin: 'c7', tone: 2, face: {f7: 1}, hair: 'crop', ink: '#3A281B', wear: ['KneeSleeve_R'], cut: 'crop', beard: 'full', iris: 'green'},
+  c8: {nose: [0.16, 0, 1.0], profile: 'ala-pivot', skin: 'c8', tone: 6, face: {f1: 0.5, f7: 0.5}, hair: false, wear: ['ArmSleeve_L'], cut: 'shaved', beard: 'full', iris: 'dark'},
+  c9: {nose: [0.06, -0.5, -1.0], profile: 'escolta', skin: 'c9', tone: 4, face: {f3: 0.5, f6: 0.5}, hair: false, wear: ['Headband', 'KneeSleeve_L'], cut: 'cornrows', beard: 'chinstrap', iris: 'brown'},
+  c10: {nose: [-0.12, 1.0, -1.0], profile: 'base', skin: 'c10', tone: 1, face: {f5: 0.6, f4: 0.4}, hair: 'crop', ink: '#8A6238', wear: ['Glasses'], cut: 'crop', beard: 'none', iris: 'blue'},
+  c11: {nose: [0.10, -1.0, 1.0], profile: 'alero', skin: 'c11', tone: 3, face: {f5: 0.6, f1: 0.4}, hair: 'bun', ink: '#17100C', wear: ['Wristband_L'], cut: 'bun', beard: 'moustache', iris: 'dark'},
+  c12: {nose: [0.12, 0.5, 0], profile: 'base', skin: 'c12', tone: 5, face: {f6: 1}, hair: 'hightop', wear: ['KneePad_R', 'Wristband_R'], cut: 'hightop', beard: 'stubble', iris: 'brown'},
 } satisfies Record<string, Character & {profile: Profile}>;
 /** the default ten: O1 .. O5 and X1 .. X5 = base .. pivot */
 export const CHARACTERS: Record<string, Character> = {O1: CAST.c1, O2: CAST.c2, O3: CAST.c3, O4: CAST.c4, O5: CAST.c5, X1: CAST.c10, X2: CAST.c9, X3: CAST.c11, X4: CAST.c8, X5: CAST.c7} as Record<string, Character>;
@@ -49,6 +49,8 @@ export const cutOf = (c?: Character): CutLook | null | undefined => {
   return typeof n === 'object' ? n : n ? CUTS[n] : undefined;
 };
 export const beardOf = (c?: Character): BeardName => c?.beard ?? (c && base(c)?.beard) ?? 'none';
+/** the nose of a character: his own, else the one of his skin in the CAST, else the head as built */
+export const noseOf = (c?: Character): Nose => c?.nose ?? (c && base(c)?.nose) ?? [0, 0, 0];
 export const irisOf = (c?: Character): IrisName => c?.iris ?? (c && base(c)?.iris) ?? 'brown';
 /** the volume mesh of the GLB is drawn only for the cuts that still need it */
 const volume = (c?: Character) => { const k = cutOf(c); return k === undefined || !!k?.mesh; };
