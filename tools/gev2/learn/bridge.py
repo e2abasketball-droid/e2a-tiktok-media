@@ -212,7 +212,7 @@ def main():
         rep += ['', 'ov3 types NOT mapped (add a `case` in template/src/gev2/learn/ov3.ts and its name in SUPPORTED): ' + ', '.join(sorted(skipped))]
     fc = [pid[k] for k in used if full_court(plays[k])]
     if fc:
-        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + '. The floor canvas of floorLayer.ts covers y -1.6..15.6 only: floor graphics beyond half court are cut.']
+        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + '. The floor canvas covers the whole court (floorLayer setFloorWindow, from 011).']
     open(os.path.join(out, 'bridge.md'), 'w').write('\n'.join(rep) + '\n')
 
     mix = os.path.abspath(a.mix) if a.mix else ''
@@ -221,7 +221,7 @@ def main():
 set -e
 cd "{REPO}/template"
 export OMP_NUM_THREADS=1
-export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=10240}"   # 007: a whole Learn edit is MBs of JSON
+export NODE_OPTIONS="${{NODE_OPTIONS:---max-old-space-size=10240}}"   # 007: a whole Learn edit is MBs of JSON
 B="{out}/bundle"
 [ -d "$B" ] || GEV2_ATHLETES=/none GEV2_SEQ=/none GEV2_ANIM="{anim_dir}" scripts/gev2-bundle.sh "$B"
 node scripts/gev2-export.mjs "{ej}" "{out}/video.mp4" --preset learn --serve "$B" "$@"
