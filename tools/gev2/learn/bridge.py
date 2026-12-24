@@ -154,8 +154,10 @@ def main():
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'],
                 # Learn re-explains the same play from other cameras on purpose (approved lesson): say so for the replay rule of the lint
                 'again': 'learn: same play re-explained (approved lesson)'}
+        # Learn cameras stand on a sideline: the lettering of the near sideline apron would stand on its head (010, Court.tsx wordSides)
+        spec['overrides'] = {'court': {'wordSides': False}}
         if full_court(pl):
-            spec['overrides'] = {'arena': {'farBasket': True}}
+            spec['overrides']['arena'] = {'farBasket': True}
         if over:
             spec.update({k: v for k, v in over.items() if k != 'overrides'})
             if 'overrides' in over:
@@ -219,6 +221,7 @@ def main():
 set -e
 cd "{REPO}/template"
 export OMP_NUM_THREADS=1
+export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=10240}"   # 007: a whole Learn edit is MBs of JSON
 B="{out}/bundle"
 [ -d "$B" ] || GEV2_ATHLETES=/none GEV2_SEQ=/none GEV2_ANIM="{anim_dir}" scripts/gev2-bundle.sh "$B"
 node scripts/gev2-export.mjs "{ej}" "{out}/video.mp4" --preset learn --serve "$B" "$@"

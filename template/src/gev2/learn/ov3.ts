@@ -106,7 +106,7 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
 };
 
 export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -277,6 +277,31 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       return;
     }
     case 'closeout': {
+      if (o.id && o.t0 !== undefined && o.t1 !== undefined) {
+        // E2AL-020 (coverage3d.tsx CloseoutOv port): the defender's REAL route t0 -> t1 on the drawn body, travelled part gold, the rest
+        // faint; destination ring, coral + soft disc once the ball is released before he arrives (late); length in metres beside the route
+        const pts = routeOf(c, o.id, o.t0, o.t1), n = pts.length;
+        if (n < 2) return;
+        const u = clamp01((t - o.t0) / Math.max(0.01, o.t1 - o.t0)), drawn = eo(age / 0.3), k0 = g.globalAlpha;
+        const poly = (a: V2[], w: number, color: string, alpha: number) => { if (a.length < 2) return; g.globalAlpha = k0 * alpha; g.beginPath(); a.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); strokeGlow(g, {color, width: w, glow: 0.4}); g.globalAlpha = k0; };
+        const cut = Math.max(1, Math.round(u * (n - 1)));
+        poly(pts.slice(0, Math.max(2, Math.round(drawn * n))), 0.05, '#F4EBDD', 0.55);
+        if (u > 0) poly(pts.slice(0, cut + 1), 0.09, GOLD, 0.95);
+        const dst = pts[n - 1], late = o.late !== undefined && t >= o.late;
+        ring(g, dst[0], dst[1], 0.42, {color: late ? RED : GOLD, width: 0.05, alpha: 0.95 * drawn, glow: 0.5});
+        if (late) disc(g, dst, 0.85 * (1 + 0.2 * Math.sin(Math.PI * clamp01((t - o.late) / 0.4))), RED, 0.3);
+        if (o.label !== false) {
+          // length of the AUTHORED route (play track, as the old engine and the validators measure it): the narration quotes it
+          const tr: number[][] = (c.play as any)?.tracks?.[o.id] ?? [];
+          const pos = (tt: number): V2 => { let j = 0; while (j < tr.length - 2 && tr[j + 1][0] < tt) j++; const A = tr[j], B = tr[Math.min(j + 1, tr.length - 1)], w = B[0] > A[0] ? clamp01((tt - A[0]) / (B[0] - A[0])) : 0; return [A[1] + (B[1] - A[1]) * w, A[2] + (B[2] - A[2]) * w]; };
+          let L = 0;
+          if (tr.length > 1) { let prev = pos(o.t0); for (let tt = o.t0 + 1 / 30; tt <= o.t1 + 1e-6; tt += 1 / 30) { const q = pos(tt); L += len(sub(q, prev)); prev = q; } }
+          else for (let j = 1; j < n; j++) L += len(sub(pts[j], pts[j - 1]));
+          const mid = pts[Math.floor(n / 2)];
+          label(g, `${L.toFixed(1)} m`, mid[0], mid[1] + 0.75, Math.max(0.42, c.cap(mid)), {color: WHITE, yaw: c.yaw});
+        }
+        return;
+      }
       const p = at(c, o.defender ?? o.player), q = at(c, o.shooter ?? o.target ?? o.to);
       if (p && q) path(g, [p, q], eo(age / 0.4), {color: col(o.color, WHITE), width: 0.08, ribbon: true});
       return;
@@ -303,6 +328,88 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
     case 'arrow3d': {
       const s: V2 = o.from && typeof o.from !== 'string' ? o.from : at(c, o.from ?? o.player), e: V2 = typeof o.to === 'string' ? at(c, o.to) : o.to;
       if (e) path(g, [s, e], eo(age / 0.4), {color: col(o.color, GOLD), width: 0.1});
+      return;
+    }
+    // ---- zone-defence teaching overlays of src/t3d/resp3d.tsx (E2AL-013/014 1-3-1, 1-3-1 Explained), ported by the E2AL-013 thread
+    case 'trapZone': {
+      // a padded, smoothed hull of the ball handler + the trappers (moves with them), red rings under the trappers, white under the ball
+      const on = o.on ?? -1e9;
+      if (t < on - 1e-6) return;
+      const k = eo((t - on) / 0.3) * eo(age / 0.25) * (o.fadeAt != null ? 1 - eo((t - o.fadeAt) / 0.35) : 1);
+      if (k <= 0.004) return;
+      const color = col(o.color, RED), B = at(c, o.ball), Ds: V2[] = (o.defenders ?? []).map((id: string) => at(c, id)), pad = o.pad ?? 0.75;
+      const pts: V2[] = [];
+      [B, ...Ds].forEach((p) => { for (let q = 0; q < 16; q++) { const th = (q / 16) * Math.PI * 2; pts.push([p[0] + Math.cos(th) * pad, p[1] + Math.sin(th) * pad]); } });
+      let h = hull(pts);
+      for (let it = 0; it < 2; it++) { const n: V2[] = []; h.forEach((a, i) => { const b = h[(i + 1) % h.length]; n.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); }); h = n; }
+      const a0 = g.globalAlpha; g.globalAlpha = a0 * k;
+      zone(g, h, {color, fill: 0.26, width: 0.08});
+      Ds.forEach((p) => ring(g, p[0], p[1], 0.47, {color, width: 0.1, glow: 0.6}));
+      if (o.marker !== false) ring(g, B[0], B[1], 0.335, {color: WHITE, width: 0.07, alpha: 0.9, glow: 0});
+      g.globalAlpha = a0;
+      return;
+    }
+    case 'laneDeny': {
+      // thin white dashed lanes from the ball handler to possible receivers; a red X marker where a defender contests the lane
+      const s = at(c, o.src), color = col(o.color, WHITE), st = o.stagger ?? 0.18;
+      (o.lanes ?? []).forEach((ln: any, j: number) => {
+        const grow = eo((age - st * j) / 0.4);
+        if (grow <= 0.004) return;
+        const e: V2 = typeof ln.to === 'string' ? at(c, ln.to) : ln.to, d = sub(e, s), L = len(d) || 1, u: V2 = [d[0] / L, d[1] / L];
+        const a0: V2 = [s[0] + u[0] * 0.55, s[1] + u[1] * 0.55], a1: V2 = [e[0] - u[0] * 0.55, e[1] - u[1] * 0.55];
+        dashed(g, a0, [a0[0] + (a1[0] - a0[0]) * grow, a0[1] + (a1[1] - a0[1]) * grow], 0.06, color, 0.55, 0.3, 0.22);
+        if (!ln.by || grow <= 0.9) return;
+        const p = at(c, ln.by), f = Math.max(0.08, Math.min(0.92, ((p[0] - s[0]) * u[0] + (p[1] - s[1]) * u[1]) / L)), q: V2 = [s[0] + d[0] * f, s[1] + d[1] * f];
+        if (len(sub(p, q)) > (ln.reach ?? 1.4)) return;
+        const km = eo((age - st * j - 0.4) / 0.25);
+        disc(g, q, 0.27, RED, 0.9 * km);
+        seg(g, [q[0] - 0.15, q[1] - 0.15], [q[0] + 0.15, q[1] + 0.15], 0.06, WHITE, 0.95 * km, 0);
+        seg(g, [q[0] - 0.15, q[1] + 0.15], [q[0] + 0.15, q[1] - 0.15], 0.06, WHITE, 0.95 * km, 0);
+      });
+      return;
+    }
+    case 'respMap': {
+      // one translucent rounded area per defender (fixed `rect` [cx, cy, w, h] or `follow` the player), popping in one by one, plated label
+      const gdim = o.dimAt != null ? 1 - (1 - (o.dimTo ?? 0.35)) * eo((age - o.dimAt) / 0.4) : 1;
+      (o.zones ?? []).forEach((z: any) => {
+        const k = eo((age - (z.at ?? 0)) / 0.4) * (z.out != null ? 1 - eo((age - z.out) / 0.35) : 1) * gdim * (z.dim ?? 1);
+        if (k <= 0.004) return;
+        const color = col(z.color, '#5FC8F0'), pp: V2 = z.player ? at(c, z.player) : [0, 0];
+        let cx: number, cy: number, w: number, h: number;
+        if (z.rect && !z.follow) [cx, cy, w, h] = z.rect;
+        else { cx = pp[0] + (z.offset?.[0] ?? 0); cy = pp[1] + (z.offset?.[1] ?? 0); w = z.w ?? 3; h = z.h ?? 2.4; }
+        const pop = 0.9 + 0.1 * eo((age - (z.at ?? 0)) / 0.35); w *= pop; h *= pop;
+        const R = Math.min(z.band ? Math.min(w, h) / 2 : z.radius ?? 0.45, w / 2, h / 2), shape: V2[] = [];
+        for (const [x, y, a0] of [[cx + w / 2 - R, cy + h / 2 - R, 0], [cx - w / 2 + R, cy + h / 2 - R, 90], [cx - w / 2 + R, cy - h / 2 + R, 180], [cx + w / 2 - R, cy - h / 2 + R, 270]])
+          for (let q = 0; q <= 6; q++) { const an = ((a0 + 15 * q) * Math.PI) / 180; shape.push([x + Math.cos(an) * R, y + Math.sin(an) * R]); }
+        const ka = g.globalAlpha; g.globalAlpha = ka * k;
+        zone(g, shape, {color, fill: z.opacity ?? 0.2, width: 0.07});
+        for (const m of z.marks ?? []) { disc(g, m, 0.26, color, 0.3); ring(g, m[0], m[1], 0.31, {color, width: 0.1, alpha: 0.95, glow: 0}); }
+        (z.arrows ?? []).forEach((e: V2, q: number) => {
+          const grow = eo((age - (z.at ?? 0) - 0.35 - 0.2 * q) / 0.5);
+          if (grow <= 0) return;
+          const d = sub(e, pp), L = len(d) || 1, s0: V2 = [pp[0] + (d[0] / L) * 0.55, pp[1] + (d[1] / L) * 0.55];
+          path(g, [s0, [s0[0] + (e[0] - s0[0]) * grow, s0[1] + (e[1] - s0[1]) * grow]], 1, {color, width: 0.08, arrow: grow > 0.95, dash: [0.32, 0.2]});
+        });
+        if (z.label) {
+          const lc: V2 = z.labelAt ?? [cx + (z.labelOffset?.[0] ?? 0), cy + (z.labelOffset?.[1] ?? -(h / 2) + 0.05)];
+          g.globalAlpha = ka * Math.min(1, k * 1.2);
+          label(g, z.label, lc[0], lc[1], Math.max(z.labelSize ?? 0.55, c.cap(lc)), {color, yaw: o.yaw ?? c.yaw});
+        }
+        g.globalAlpha = ka;
+      });
+      return;
+    }
+    case 'shotWindow': {
+      // E2AL-020 (coverage3d.tsx port): ring round the shooter fills from the catch (t0) to the release (t1); a line to the closing
+      // defender, gold when he is far, red as he gets within 2.2 m (the "cost" of the late closeout)
+      const s = at(c, o.shooter), u = clamp01((t - o.t0) / Math.max(0.01, o.t1 - o.t0)), R = 0.75;
+      ring(g, s[0], s[1], R, {color: '#F4EBDD', width: 0.06, alpha: 0.35, glow: 0});
+      if (u > 0) ring(g, s[0], s[1], R, {color: GOLD, width: 0.1, glow: 0.6, from: -Math.PI / 2, to: -Math.PI / 2 + u * Math.PI * 2});
+      if (o.defender) {
+        const d = at(c, o.defender), v = sub(d, s), dd = len(v);
+        if (dd > R + 0.1) seg(g, [s[0] + (v[0] * R) / dd, s[1] + (v[1] * R) / dd], d, 0.04, clamp01((2.2 - dd) / 1.2) > 0.5 ? RED : GOLD, 0.8, 0.3);
+      }
       return;
     }
     default:
