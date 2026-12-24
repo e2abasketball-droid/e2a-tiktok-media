@@ -64,6 +64,7 @@ def main():
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--no-bodies', action='store_true', help='only write the edit (bodies already in --anim)')
     ap.add_argument('--anim', help='folder of the baked bodies (default <out>/anim)')
+    ap.add_argument('--kits', default='whiteGold,navy', help='attack,defence kits (kits.ts). Default = the current Learn masters (V7 iq kits): attack white with gold trim, defence navy. Render only: no re-bake')
     ap.add_argument('--no-pivot-lock', action='store_true', help='bake without PIVOT LOCK (default on for Learn)')
     ap.add_argument('--px', type=float, default=1.0)
     a = ap.parse_args()
@@ -155,7 +156,7 @@ def main():
                 # Learn re-explains the same play from other cameras on purpose (approved lesson): say so for the replay rule of the lint
                 'again': 'learn: same play re-explained (approved lesson)'}
         # Learn cameras stand on a sideline: the lettering of the near sideline apron would stand on its head (010, Court.tsx wordSides)
-        spec['overrides'] = {'court': {'wordSides': False}}
+        spec['overrides'] = {'court': {'wordSides': False}, 'kits': dict(zip(('O', 'X'), a.kits.split(',')))}
         if full_court(pl):
             spec['overrides']['arena'] = {'farBasket': True}
         if over:
