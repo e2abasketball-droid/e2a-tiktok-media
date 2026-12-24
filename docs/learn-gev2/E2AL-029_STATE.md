@@ -10,3 +10,6 @@ Owner ask 23 Dec 2026 23:38Z: remake E2A LEARN 1–30 with the new graphics, lat
 - Duration 355.84 s (10,676 frames @30). Chapters: see e2al029.meta.json cuts.
 - Bridge: python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-029/e2al029.props.json --mix template/public/e2al029/mix.final.wav --out /tmp/e2al29g
 - Status: (updated below)
+- 24 Dec 00:15Z: bridge dd456010 OK end to end. Full edit built (52/52 shots, 10,675 frames), bodies for all 15 plays in /tmp/e2al29g/full_anim
+  (rebuild = rerun the bridge command with --anim). Test sheet ch5–6 OK. NOT mapped yet: shot.screen pin x54 (player labels, essential),
+  ov3 respMap x1 → asked the 001 bridge thread. Full render waits for pins (+ V3 freeze ~05:00Z). Measured ~1.6 s/frame film → ~4.7 h.
