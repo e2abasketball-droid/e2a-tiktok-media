@@ -26,3 +26,9 @@ Thread "Rehacer Learn 018: Run and Jump" (23 Dec 2026). Nothing published. Curre
 - Whole-episode sheet (1 fps) and a 2:04-2:41 test piece checked against V4: chapters, captions, pins, overlays, second basket OK.
 - Command: python3 tools/gev2/learn/bridge.py <0wirph props> --out /home/user/e018/out2 --mix <mix wav> --jobs 4; out2/run.sh (film) -> master.mp4.
 - Next: full render on V3 if frozen and merged with the bridge, else V2.1.
+
+## 24 Dec 10:20Z DELIVERED (unpublished, awaiting owner)
+- Full render on bridge cadee60c (V3 frozen), /home/user/e018/out3, 410 min of render across 3 container restarts (resumable frames).
+- Master V5: e2a-learn-masters branch claude/project-thread-acp622, e2al-018/E2AL-018_The-Run-and-Jump-Press_16x9_1080p_master_V5_GEV3.mp4,
+  sha256 1c9b425b593bb802a39b3cb4004e7f397a054dd1cae24048922cf0d713c3767b (fresh-clone verified). PR #25 into gjv0re. V4 kept.
+- QC: -14.8 LUFS / TP -1.2, flash PASS, 0 isolated broken frames, 10056 frames. Mux without -shortest (run.sh's -shortest dropped 3 frames).
