@@ -35,3 +35,11 @@ Goal: same lesson, same ONE voice take, same plays and V4 corrections; new pictu
 1. Bridge commit (001 thread) -> test stills per chapter vs V4 frames.
 2. ONE full render (V3 floor if frozen and better). QC: loudness, 0 black, captions, no bounce SFX, STT last 10 s.
 3. Master + mix to e2a-learn-masters branch claude/project-thread-858v3e, PR for the owner.
+
+## 24 Dec 00:32Z — full render started (tacticalV21, gev2 V2.1)
+- Branch = bridge 76rupw dd456010 merged (tree of the bridge + this episode folder) + engine fixes:
+  7001ed04 floorWindow (full-court floor graphics), 367aefce pins -> labels, 4da622ce label minPx (16:9 pin size).
+- Command: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-006/e2al006.props.json --out /home/user/e6/full --mix <mix.final.wav>`
+  then `bash /home/user/e6/full/run.sh --force` (lint FAIL "replay" is the Learn edit reusing a play in consecutive shots, accepted).
+  Resumable: re-run the same run.sh, finished frames are kept.
+- Sheet reviewed every 5 s (84 frames): all 12 chapters, intro, outro OK; floor graphics full court OK after the fix.
