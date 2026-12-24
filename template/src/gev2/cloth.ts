@@ -21,8 +21,10 @@ export const drapeAt = (d: Drape, f: number, out: number[]) => {
   for (let j = 0; j < N; j++) out.push((d.legs[i * N + j] * (1 - u) + d.legs[b * N + j] * u) * k);
 };
 
-export type TubeU = {uDrape: {value: THREE.Vector3[]}; uAxis: {value: THREE.Vector3[]}; uRoot: {value: THREE.Vector3[]}; /** shoulders against hips, radians */ uTurn: {value: number}; /** how far the left and the right thigh are raised, 0..1 (correctives hip.L, hip.R) */ uFlex: {value: THREE.Vector2}; uDrapeOn: {value: number}};
-export const tubeU = (): TubeU => ({uDrape: {value: Array.from({length: TUBES * TERMS}, () => new THREE.Vector3())}, uAxis: {value: Array.from({length: TUBES}, () => new THREE.Vector3(0, -1, 0))}, uRoot: {value: Array.from({length: TUBES}, () => new THREE.Vector3())}, uTurn: {value: 0}, uFlex: {value: new THREE.Vector2()}, uDrapeOn: {value: 0}});
+export type TubeU = {uDrape: {value: THREE.Vector3[]}; uAxis: {value: THREE.Vector3[]}; uRoot: {value: THREE.Vector3[]}; /** shoulders against hips, radians */ uTurn: {value: number}; /** how far the left and the right thigh are raised, 0..1 (correctives hip.L, hip.R) */ uFlex: {value: THREE.Vector2}; uDrapeOn: {value: number}; /** V3: depth of the pose folds (1 = V2.1) and shade in their valleys (0 = V2.1), from the kit (kits.ts fold) */ uFoldK: {value: number}; uCrease: {value: number}};
+export const tubeU = (): TubeU => ({uDrape: {value: Array.from({length: TUBES * TERMS}, () => new THREE.Vector3())}, uAxis: {value: Array.from({length: TUBES}, () => new THREE.Vector3(0, -1, 0))}, uRoot: {value: Array.from({length: TUBES}, () => new THREE.Vector3())}, uTurn: {value: 0}, uFlex: {value: new THREE.Vector2()}, uDrapeOn: {value: 0}, uFoldK: {value: 1}, uCrease: {value: 0}});
+/** kit fold (kits.ts): 1 or none = V2.1; 2 = folds twice as deep and their valleys shaded (white cloth: shade only inside the folds, the open cloth keeps its colour) */
+export const tubeKit = (u: TubeU, fold = 1) => { u.uFoldK.value = fold; u.uCrease.value = Math.min(0.6, 0.42 * (fold - 1)); };
 const va = new THREE.Vector3(), vb = new THREE.Vector3();
 /** cloth = Pose2.cloth, the series starts at o; bones: thigh and shin (left, right), chest and hips of the posed athlete; sc: his scale; turn: rotation of hips and chest against the rest pose */
 export const setTubes = (u: TubeU, cloth: number[], o: number, bones: [THREE.Object3D, THREE.Object3D][], sc: number, turn: [THREE.Quaternion, THREE.Quaternion]) => {
@@ -61,7 +63,8 @@ export const tubeAttr = (shorts: THREE.BufferGeometry, g: THREE.BufferGeometry, 
 };
 
 export const TUBE_DECL = /* glsl */ `
-  uniform vec3 uDrape[${TUBES * TERMS}]; uniform vec3 uAxis[${TUBES}]; uniform vec3 uRoot[${TUBES}]; uniform float uDrapeOn; uniform float uTurn; attribute vec3 aTube;
+  uniform vec3 uDrape[${TUBES * TERMS}]; uniform vec3 uAxis[${TUBES}]; uniform vec3 uRoot[${TUBES}]; uniform float uDrapeOn; uniform float uTurn; uniform float uFoldK; attribute vec3 aTube;
+  varying float vE2aCrease; float e2aCr = 0.0;
   vec3 e2aSeries(float x, float p, float q, int o) {
     float a = 6.2831853 * x, c1 = cos(a), s1 = sin(a), c2 = c1 * c1 - s1 * s1, s2 = 2.0 * c1 * s1, c3 = c2 * c1 - s2 * s1, s3 = s2 * c1 + c2 * s1;
     return p * (uDrape[o] + uDrape[o + 1] * c1 + uDrape[o + 2] * s1 + uDrape[o + 3] * c2 + uDrape[o + 4] * s2 + uDrape[o + 5] * c3 + uDrape[o + 6] * s3)
@@ -72,8 +75,9 @@ export const TUBE_DECL = /* glsl */ `
     vec3 d = e2aSeries(x, s * s, 6.75 * s * s * (1.0 - s), o);
     float dn = dot(d, n), up = -dot(d, down);                                                  // away from the leg; how far the cloth has slid up
     float side = max(0.0, dot(d, d) - dn * dn - up * up), a = 6.2831853 * x, f = float(o) * 0.13;
-    float buckle = clamp(0.16 * up, 0.0, 0.0075) * sin(6.2831853 * (2.6 * s + 0.30 * sin(2.0 * a + f)) + 3.0 * f) * s;      // cloth that slides up lies in rings
-    float loose = min(0.0080, 0.22 * max(0.0, dn)) * sin(4.0 * a + 1.1 + f + 1.6 * s) * s;                              // cloth that stands off hangs in folds
+    float buckle = uFoldK * clamp(0.16 * up, 0.0, 0.0075) * sin(6.2831853 * (2.6 * s + 0.30 * sin(2.0 * a + f)) + 3.0 * f) * s;      // cloth that slides up lies in rings
+    float loose = uFoldK * min(0.0080, 0.22 * max(0.0, dn)) * sin(4.0 * a + 1.1 + f + 1.6 * s) * s;                              // cloth that stands off hangs in folds
+    e2aCr = clamp(-(buckle + loose) / (0.0075 * uFoldK), 0.0, 1.0);                                                    // V3: how deep in a valley (shade)
     d += n * (buckle + loose);
     dn += buckle + loose;
     return d + n * max(0.0, -dn - max(0.0, 0.70 * ease - 0.006) - side / 0.60);                     // never into the thigh
@@ -83,17 +87,22 @@ export const TRUNK_DECL = TUBE_DECL + /* glsl */ `
   vec3 e2aTrunk(float x, float v, float ease, vec3 n, int o) {
     float s = clamp((v - ${T0.toFixed(2)}) / ${(T1 - T0).toFixed(2)}, 0.0, 1.0), w = sin(3.14159265 * s); w *= w;
     vec3 d = e2aSeries(x, w, 1.5 * w * cos(3.14159265 * s), o);
-    float fold = clamp(0.020 * uTurn, -0.0075, 0.0075) * sin(6.2831853 * (5.0 * x + sign(uTurn) * 1.4 * s)) * w, dn = dot(d, n) + fold;
+    float fold = uFoldK * clamp(0.020 * uTurn, -0.0075, 0.0075) * sin(6.2831853 * (5.0 * x + sign(uTurn) * 1.4 * s)) * w;
+    float up = -dot(d, uAxis[2]), ring = (uFoldK - 1.0) * clamp(0.16 * up, 0.0, 0.0075) * sin(6.2831853 * (3.2 * s + 0.25 * sin(2.0 * 6.2831853 * x))) * w;   // V3: a jersey pulled up lies in rings (0 at uFoldK 1)
+    fold += ring;
+    e2aCr = clamp(-fold / (0.0075 * uFoldK), 0.0, 1.0);
+    float dn = dot(d, n) + fold;
     return d + n * (fold + max(0.0, -dn - max(0.0, 0.70 * ease - 0.006)));
   }`;
 /** after skinning_vertex, instead of the hem spring; needs objectNormal. o_ = the way out of the leg */
 export const TUBE_VERT = (normals: boolean, trunk = false) => {
   const f = (x: string, v: string) => (trunk ? `e2aTrunk(${x}, ${v}, _e2a_ease, o_, o)` : `e2aTube(${x}, ${v}, _e2a_ease, o_, down, o)`), [round, len] = trunk ? [TROUND, TDOWN] : [ROUND, DOWN];
-  return /* glsl */ `
+  return /* glsl */ `${normals ? '\n  vE2aCrease = 0.0;' : ''}
   if (uDrapeOn > 0.5 && aTube.y > ${(trunk ? T0 : V0).toFixed(2)}${trunk ? ` && aTube.y < ${T1.toFixed(2)}` : ''}) {
     int l_ = ${trunk ? '2' : 'aTube.z > 0.5 ? 1 : 0'}, o = l_ * ${TERMS}; vec3 n = normalize(objectNormal), down = uAxis[l_], o_ = transformed - uRoot[l_];
     o_ = normalize(o_ - down * dot(o_, down)); vec3 d = ${f('aTube.x', 'aTube.y')};
     transformed += d;
+    ${normals ? 'vE2aCrease = e2aCr;' : ''}
     ${normals ? `float hand = l_ == 0 ? 1.0 : -1.0; vec3 t2 = normalize(down - n * dot(down, n)), t1 = cross(n, t2) * hand;
     vec3 dx = (${f('aTube.x + 0.012', 'aTube.y')} - d) / ${(0.012 * round).toFixed(6)}, dy = (${f('aTube.x', 'aTube.y - 0.02')} - d) / ${(-0.02 * len).toFixed(6)};
     vNormal = normalize(normalMatrix * mix(n, normalize(cross(t2 + dy, t1 + dx) * hand), 0.92));` : ''}
@@ -112,6 +121,11 @@ export const tubeDepth = (cloth: TubeU, trunk = false) => {
   m.customProgramCacheKey = () => `gev2|tubeDepth|${trunk ? 1 : 0}`;
   return m;
 };
+
+/** V3: shade in the valleys of the pose folds (fabric fragment, after map_fragment); uCrease 0 = V2.1 */
+export const CREASE_DECL = 'uniform float uCrease; varying float vE2aCrease;\n';
+export const CREASE_FRAG = /* glsl */ `
+  diffuseColor.rgb *= 1.0 - uCrease * smoothstep(0.0, 1.0, vE2aCrease);`;
 
 /** creases in the groin when the thigh is raised (a stance, a drive, a jump): two or three narrow lines from the crotch to the hip bone, in the normal only and
  *  only from close. h = height (m) at this pixel; the pattern of the shorts is 1.42 x 0.597 m */
