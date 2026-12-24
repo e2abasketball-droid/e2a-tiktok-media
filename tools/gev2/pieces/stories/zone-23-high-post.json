@@ -1,0 +1,358 @@
+{
+ "id": "E2A_2_3_ZONE_HIGH_POST_REMASTER_V001",
+ "about": "Remaster of the published V6.0 '2-3 Zone Breaker' (29 Nov) with Graphics Engine V3: same take (Nathaniel, hook A, voice-A.wav of zone23v6), same words, new plays and edit. Owner brief 24 Dec 2026.",
+ "words": "zone-23-high-post.words.json",
+ "plays": {
+  "shoot": "gev2-z23hp-shoot",
+  "dump": "gev2-z23hp-dump",
+  "kick": "gev2-z23hp-kick"
+ },
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "cut": {
+  "hook": 0,
+  "zone": 75,
+  "post": 177,
+  "read": 288,
+  "stay": 369,
+  "shoot": 396,
+  "back2": 447,
+  "steps": 457,
+  "dump": 485,
+  "back3": 536,
+  "coll": 546,
+  "kick": 586,
+  "recap": 658,
+  "end": 744,
+  "last": 882
+ },
+ "time": {
+  "hook": [
+   0.3,
+   2.05
+  ],
+  "zone": [
+   [
+    0,
+    2.05
+   ],
+   [
+    1.75,
+    2.3
+   ],
+   [
+    3.4,
+    2.95
+   ]
+  ],
+  "post": [
+   [
+    0,
+    2.95
+   ],
+   [
+    1.2,
+    3.55
+   ],
+   [
+    2.5,
+    4.25
+   ],
+   [
+    3.0,
+    4.5
+   ],
+   [
+    3.7,
+    4.6
+   ]
+  ],
+  "end": [
+   [
+    0,
+    3.75
+   ],
+   [
+    2.2,
+    4.5
+   ],
+   [
+    3.2,
+    4.6
+   ],
+   [
+    4.6,
+    4.7
+   ]
+  ]
+ },
+ "hold": {
+  "stay": null,
+  "steps": 0.1,
+  "coll": 0.6
+ },
+ "cams": {
+  "hook": [
+   [
+    8,
+    55,
+    30
+   ],
+   [
+    4,
+    56,
+    30
+   ]
+  ],
+  "zone": [
+   [
+    0,
+    14,
+    32
+   ],
+   [
+    0,
+    17,
+    32
+   ]
+  ],
+  "post": [
+   [
+    -12,
+    57,
+    30
+   ],
+   [
+    -8,
+    61,
+    29
+   ]
+  ],
+  "read": [
+   10,
+   52,
+   30
+  ],
+  "near": [
+   18,
+   56,
+   29
+  ],
+  "recap": [
+   0,
+   12,
+   32
+  ],
+  "end": {
+   "yaw": [
+    -32,
+    -20
+   ],
+   "pitch": [
+    72,
+    77
+   ],
+   "fov": 36
+  }
+ },
+ "finish": {
+  "shoot": {
+   "yaw": [
+    24,
+    28
+   ],
+   "pitch": [
+    88,
+    89
+   ],
+   "fov": 40,
+   "lead": 0.3
+  },
+  "dump": {
+   "yaw": [
+    40,
+    34
+   ],
+   "pitch": [
+    80,
+    84
+   ],
+   "fov": 38,
+   "slow": 1.0,
+   "slow2": 1.0
+  },
+  "kick": {
+   "yaw": [
+    64,
+    58
+   ],
+   "pitch": [
+    86,
+    88
+   ],
+   "fov": 40,
+   "slow": 1.0,
+   "slow2": 1.0
+  }
+ },
+ "hook": {
+  "lines": [
+   "Stop passing",
+   "*around it!*"
+  ],
+  "say": [
+   "Stop",
+   "around"
+  ]
+ },
+ "zone_lines": [
+  "*2* — up top",
+  "*3* — down low"
+ ],
+ "reads": [
+  {
+   "tab": "Shoot",
+   "say": "SHOOT",
+   "lines": [
+    "01 — stays low",
+    "*Shoot.*"
+   ]
+  },
+  {
+   "tab": "Dump",
+   "say": "DUMP",
+   "lines": [
+    "02 — steps up",
+    "*Dump it down.*"
+   ]
+  },
+  {
+   "tab": "Kick",
+   "say": "KICK",
+   "lines": [
+    "03 — collapses",
+    "*Kick it out.*"
+   ]
+  }
+ ],
+ "recap_at": [
+  22.3,
+  22.95,
+  23.5
+ ],
+ "recap_words": [
+  [
+   "01 SHOOT",
+   [
+    -1.9,
+    3.4
+   ],
+   0,
+   0
+  ],
+  [
+   "02 DUMP",
+   [
+    2.5,
+    2.9
+   ],
+   0,
+   0
+  ],
+  [
+   "03 KICK",
+   [
+    4.7,
+    3.9
+   ],
+   0,
+   0
+  ]
+ ],
+ "recap_lines": [
+  "*One* catch.",
+  "*Three* reads."
+ ],
+ "end": {
+  "lines": [
+   "Make the zone",
+   "*choose.*"
+  ],
+  "mark": 27.95,
+  "mark_args": {
+   "w": 0.2,
+   "y": 0.8,
+   "line": "Follow for more *basketball IQ*"
+  }
+ },
+ "subs": [
+  [
+   "Stop",
+   "zone!",
+   "Stop passing around\nthe two-three zone!"
+  ],
+  [
+   "Two",
+   "low.",
+   "Two up top.\nThree down low."
+  ],
+  [
+   "They",
+   "shift.",
+   "They just shift."
+  ],
+  [
+   "Want",
+   "it?",
+   "Want to beat it?"
+  ],
+  [
+   "Get",
+   "line.",
+   "Get the ball here...\nat the free-throw line."
+  ],
+  [
+   "Now",
+   "choose.",
+   "Now the middle defender\nhas to choose."
+  ],
+  [
+   "If",
+   "IT!",
+   "If he stays low...\nshoot it!"
+  ],
+  [
+   "If",
+   "DOWN!",
+   "If he steps up...\ndump it down!"
+  ],
+  [
+   "And",
+   "collapses...",
+   "And if the corner defender\ncollapses..."
+  ],
+  [
+   "KICK",
+   "OUT!",
+   "Kick it out!"
+  ],
+  [
+   "One",
+   "reads.",
+   "One catch.\nThree reads."
+  ],
+  [
+   "Don't",
+   "ball.",
+   "Don't just move the ball."
+  ],
+  [
+   "Make",
+   "choose.",
+   "Make the zone choose."
+  ]
+ ],
+ "tiers": {}
+}

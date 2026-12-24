@@ -1,0 +1,49 @@
+{
+ "lines": [
+  [
+   "One catch. Three ways to punish a two-three zone.",
+   1.0,
+   "A"
+  ],
+  [
+   "Two up top. Three down low. They just shift.",
+   0.0,
+   "B"
+  ],
+  [
+   "Want to beat it? Get the ball HERE... at the free-throw line.",
+   0.5,
+   "B"
+  ],
+  [
+   "Now the middle defender has to choose.",
+   0.0,
+   "C"
+  ],
+  [
+   "If he stays low... SHOOT IT!",
+   1.0,
+   "D"
+  ],
+  [
+   "If he steps up... DUMP IT DOWN!",
+   1.0,
+   "D"
+  ],
+  [
+   "And if the corner defender collapses... KICK IT OUT!",
+   1.0,
+   "D"
+  ],
+  [
+   "One catch. Three reads.",
+   0.5,
+   "E"
+  ],
+  [
+   "Don't just move the ball. Make the zone choose.",
+   0.5,
+   "E"
+  ]
+ ]
+}

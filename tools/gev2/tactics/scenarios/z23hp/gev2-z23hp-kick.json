@@ -1,0 +1,74 @@
+{
+ "base": "../base/gev2-z23hp.json",
+ "id": "gev2-z23hp-kick",
+ "coverage": {
+  "collapse": {
+   "X3": "O4"
+  },
+  "closeout": {
+   "X3": 1.6
+  }
+ },
+ "actions": [
+  {
+   "id": "slide",
+   "who": "O4",
+   "do": "cut",
+   "start": "entry.catch+0.12",
+   "path": [
+    [
+     2.4,
+     1.3
+    ],
+    [
+     0.95,
+     2.25,
+     3.0
+    ],
+    [
+     0.7,
+     2.35
+    ]
+   ],
+   "pace": 3.6
+  },
+  {
+   "id": "kick",
+   "do": "pass",
+   "from": "O5",
+   "to": "O3",
+   "style": "overhead",
+   "arc": 3.0,
+   "speed": 11.0,
+   "start": "entry.catch+0.7"
+  },
+  {
+   "id": "three",
+   "who": "O3",
+   "do": "shoot",
+   "start": "kick.catch+0.5"
+  }
+ ],
+ "expect": [
+  {
+   "near": [
+    "X3",
+    "O4"
+   ],
+   "at": "kick.release",
+   "max": 1.6,
+   "says": "the corner man collapsed on the short corner"
+  },
+  {
+   "open": "O3",
+   "at": "kick.catch",
+   "min": 2.0,
+   "says": "the corner is open"
+  }
+ ],
+ "key_moments": {
+  "READ": "entry.catch+0.2",
+  "KICK": "kick.release",
+  "SHOT": "three.release"
+ }
+}

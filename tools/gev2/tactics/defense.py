@@ -9,6 +9,11 @@ with speed, braking <= 7, turning <= 7.5, slides <= 3.6 m/s, sprints <= 6.3 m/s)
 Coverage dictionary (scenario spec, key "coverage"):
   scheme        'man' (default) | 'zone23' | 'zone212'
   out           'X3' | 'X5'   (zone212) who of the second line leaves his area when the ball comes off the screens free (default: nobody, they stay home)
+  stay          ['X5']        (zone23) from the catch in the lane on, these men never step up to the ball and hold their spot (high-post read: the middle man stays low)
+  collapse      {'X3': 'O4'}  (zone23) from the catch in the lane on, this man leaves his area for this attacker under the rim (the corner is left open)
+  late          {'X1': 0.3}   (zone23) extra seconds, counted from the catch in the lane, before this man reacts to it
+  highpost      {'step': 'X5', 'shade': -0.6}   (zone23) ball (or pass) at the free-throw line: only `step` steps up (his spot moved `shade` m sideways), the others keep the
+                              HIGH spots instead of shrinking to the rim
   pin           {'X2': 0.9}   seconds a well set screen holds this defender once his chest is on it (default: 0.45 s of slow fighting through)
   one_pass      'gap' (default) | 'deny'              defenders one pass away
   ball_screen   'drop' | 'switch' | 'hedge' | 'show' | 'blitz' | 'ice'       (what the screener's defender does)
@@ -275,6 +280,7 @@ class Defence:
         self.zonal = cov.get('scheme') in ('zone23', 'zone212')
         self.free_k = self.from_ = None                 # zone212: step at which the ball came off the screens with nobody on it; spot the man who steps out left
         self.rim_k = None                               # zone212: step at which the ball gets to the rim
+        self.lane_k = None                              # zone23 high-post reads: step at which the ball is caught in the lane
         self.meet, self.lost_k = None, {}               # spot of a helper who stops the drive; defender -> step at which a blind screen hit him
 
     # ---- perception
@@ -710,6 +716,11 @@ class Defence:
 
     def zone(self, d, k, own, B, VB, fl):
         c = self.c
+        cov = self.cov
+        if self.lane_k is None and fl is None and (cov.get('stay') or cov.get('collapse') or cov.get('late')):
+            o = c.owner[k]                                            # the REAL ball (not the seen one): the moment it is caught in the lane
+            if o and o[0] == 'O' and c.flight[k] is None and abs(c.P[o][k].real) < 2.7 and abs(c.P[o][k] - HOOP) < 4.6:
+                self.lane_k = k
         kd = max(0, k - self.rk[d])
         T = zone_spot(d, B)
         # the ball defender of the zone: the nearest one whose area holds the ball. He closes out, the others slide.
@@ -718,8 +729,24 @@ class Defence:
         goal = lambda x: 1.3 if dot(self.pos[x] - B, unit(HOOP - B)) < 0 else 0.0           # behind the ball = he cannot stop it
         post = abs(B - HOOP) < 5.0 and abs(B.real) < 4.9 and not lane                       # posts and gaps on both sides belong to the middle man
         G = B + unit(HOOP - B)                                        # in the lane: whoever gets first between the ball and the rim steps up
-        ball_x = min(self.ids, key=lambda x: (0.75 * abs(self.pos[x] - G) + goal(x) if lane else 0.0) + (0.25 if lane else 1.0) * abs(spots[x] - B)
+        # high-post reads (opt-in, zone23 only): from the CATCH in the lane on, `stay` men never step up and hold their spot, a `collapse` man takes his attacker
+        # under the rim, a `late` man waits that many seconds more. Before the catch every read of the play is one and the same play
+        caught = lane and fl is None and self.lane_k is not None and k >= self.lane_k
+        stay = set(cov.get('stay', ())) if caught else set()
+        ids = [x for x in self.ids if x not in stay] or self.ids
+        ball_x = min(ids, key=lambda x: (0.75 * abs(self.pos[x] - G) + goal(x) if lane else 0.0) + (0.25 if lane else 1.0) * abs(spots[x] - B)
                      - (2.2 if post and x == 'X5' else 0.0))
+        hp = cov.get('highpost')
+        high = hp and lane and abs(B - HOOP) > 3.2                    # the ball (or the pass) at the free-throw line: one man steps up, the others keep the HIGH spots
+        if high:
+            ball_x = None if hp.get('step', 'X5') in stay else hp.get('step', 'X5')
+        if caught and k < self.lane_k + int(round(cov.get('late', {}).get(d, 0.0) / DT)):
+            return self.pos[d], 0j, V_SLIDE, 5.0, 'zone', 0.28
+        if caught and d in cov.get('collapse', {}):
+            Q, VQ = self.see(cov['collapse'][d], k, d)
+            return Q + unit(HOOP - Q) * 0.75, VQ * 0.6, V_SPRINT, 4.6, 'help', 0.06
+        if d in stay:
+            return T, VB * 0.25, V_RUN, 4.8, 'zone', 0.28
         flash = None
         for o in c.P:                                                 # a man standing inside his area pulls him one step (never out of it)
             if o == own:
@@ -732,11 +759,16 @@ class Defence:
         if d == ball_x:
             gap = 1.05 if abs(B - HOOP) < 7.1 else 1.5
             T2 = B + unit(HOOP - B) * gap
+            if high:
+                T2 += hp.get('shade', 0.0)                            # he comes from his side: the pass by his other hip stays open
             if fl is not None:
                 return T2, 0j, V_SPRINT, 3.6, 'closeout', 0.05
             far = abs(self.pos[d] - T2) > 0.6
             return T2, VB * 0.9, V_SPRINT if far else V_SLIDE, 3.8 if far else 5.0, 'closeout' if far else 'on-ball', 0.15
-        if lane:                                                      # ball in the middle: everybody shrinks to the rim, nobody runs away from it
+        if high:
+            if flash is not None:
+                T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40
+        elif lane:                                                    # ball in the middle: everybody shrinks to the rim, nobody runs away from it
             T = HOOP + unit(self.pos[d] - HOOP) * clamp(abs(self.pos[d] - HOOP) * 0.7, 1.5, 4.2)
         elif flash is not None:
             T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40

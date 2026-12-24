@@ -1,0 +1,31 @@
+{
+  "id": "E2A-FR-ZONE23-V6",
+  "title": "How to beat the 2-3 zone: one catch, three reads",
+  "language": "en",
+  "level": "youth / amateur, intermediate",
+  "duration_s": 28.8,
+  "concept": "Attacking a 2-3 zone from the high post (free-throw line flash)",
+  "learning_objectives": [
+    "Recognise the 2-3 zone shape: two up top, three down low",
+    "Flash a player into the gap between the two top defenders and catch at the free-throw line",
+    "Read the middle defender: stays low = shoot, steps up = dump to the short corner",
+    "Read the corner defender: collapses = kick to the corner three"
+  ],
+  "branches": [
+    {"id": "zone23_read_shoot", "trigger": "X4 stays low", "action": "turn, square and shoot the short jumper"},
+    {"id": "zone23_read_dump", "trigger": "X4 steps up", "action": "bounce pass to O5 sliding behind him, layup"},
+    {"id": "zone23_read_kick", "trigger": "X5 collapses onto O5", "action": "overhead pass to O2 in the corner, three"}
+  ],
+  "coaching_points": [
+    "The flash must arrive as the ball is ready; a parked high post is easy to front",
+    "Catch, pivot and face the rim before reading",
+    "Read X4 first, then X5",
+    "Patience: the read decides the shot, not the clock"
+  ],
+  "common_errors": ["Swinging the ball around the perimeter only", "Catching with the back to the basket", "Forcing the jumper when X4 is up"],
+  "tags": ["2-3 zone", "zone offense", "high post", "short corner", "hi-lo", "kick-out", "decision making"],
+  "narrator": "Nathaniel (E2A standard narrator, eleven_v4)",
+  "validated": "tools/zone23v6_validate.py PASS 90/3/0 (2026-11-28)",
+  "sources": ["Coach's Clipboard, 2-3 zone offense (read 2026-11-28)"],
+  "status": "not published"
+}

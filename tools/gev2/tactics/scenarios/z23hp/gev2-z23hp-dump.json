@@ -1,0 +1,73 @@
+{
+ "base": "../base/gev2-z23hp.json",
+ "id": "gev2-z23hp-dump",
+ "coverage": {
+  "stay": [
+   "X3"
+  ],
+  "late": {
+   "X4": 0.3
+  }
+ },
+ "actions": [
+  {
+   "id": "slide",
+   "who": "O4",
+   "do": "cut",
+   "start": "entry.catch+0.12",
+   "path": [
+    [
+     2.4,
+     1.3
+    ],
+    [
+     0.95,
+     2.25,
+     3.0,
+     "catch"
+    ],
+    [
+     0.7,
+     2.35
+    ]
+   ],
+   "pace": 3.6
+  },
+  {
+   "id": "dump",
+   "do": "pass",
+   "from": "O5",
+   "to": "O4",
+   "style": "bounce",
+   "catch": "slide.catch"
+  },
+  {
+   "id": "finish",
+   "who": "O4",
+   "do": "layup",
+   "start": "dump.catch+0.5"
+  }
+ ],
+ "expect": [
+  {
+   "near": [
+    "X5",
+    "O5"
+   ],
+   "at": "dump.release",
+   "max": 1.8,
+   "says": "the middle man stepped up to the ball"
+  },
+  {
+   "open": "O4",
+   "at": "dump.catch",
+   "min": 1.2,
+   "says": "behind him the short corner is free"
+  }
+ ],
+ "key_moments": {
+  "READ": "entry.catch+0.2",
+  "DUMP": "dump.release",
+  "FINISH": "finish.release"
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "title": "2-3 zone: the ball at the high post, the middle man has to choose",
+ "concept": "zone-high-post",
+ "teaches": "Passing round a 2-3 zone moves nobody. Catch the ball at the free-throw line and the middle defender must choose: stay low (shot), step up (dump-off behind him) or the corner man collapses (kick-out).",
+ "target": "High post: one catch, three reads",
+ "duration": 9.0,
+ "ball": "O1",
+ "live": false,
+ "hands": {
+  "O1": "R"
+ },
+ "flags": {
+  "room": 0.78
+ },
+ "offence": {
+  "O1": {
+   "at": [
+    2.4,
+    8.3
+   ],
+   "role": "Point guard, right slot"
+  },
+  "O2": {
+   "at": [
+    -4.4,
+    7.3
+   ],
+   "role": "Left wing"
+  },
+  "O3": {
+   "at": [
+    6.5,
+    1.25
+   ],
+   "role": "Right corner shooter"
+  },
+  "O4": {
+   "at": [
+    3.45,
+    0.85
+   ],
+   "role": "Short corner, ball side low"
+  },
+  "O5": {
+   "at": [
+    -2.05,
+    1.35
+   ],
+   "role": "Big, flashes to the high post"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "Top of the zone, right"
+  },
+  "X2": {
+   "guards": "O2",
+   "role": "Top of the zone, left"
+  },
+  "X3": {
+   "guards": "O4",
+   "role": "Low, right: the corner side"
+  },
+  "X4": {
+   "guards": "O5",
+   "role": "Low, left"
+  },
+  "X5": {
+   "guards": "O5",
+   "role": "Middle of the zone"
+  }
+ },
+ "coverage": {
+  "scheme": "zone23",
+  "highpost": {
+   "step": "X5",
+   "shade": -0.6
+  },
+  "braking": {
+   "closeout": 5.4
+  }
+ },
+ "actions": [
+  {
+   "id": "swing",
+   "do": "pass",
+   "from": "O1",
+   "to": "O2",
+   "style": "chest",
+   "start": 0.7
+  },
+  {
+   "id": "top",
+   "who": "O1",
+   "do": "space",
+   "start": 0.95,
+   "path": [
+    [
+     1.0,
+     8.75
+    ]
+   ],
+   "pace": 2.2
+  },
+  {
+   "id": "back",
+   "do": "pass",
+   "from": "O2",
+   "to": "O1",
+   "style": "chest",
+   "start": "swing.catch+0.9"
+  },
+  {
+   "id": "read",
+   "who": "O5",
+   "do": "jog",
+   "start": "back.release-0.35",
+   "path": [
+    [
+     -1.85,
+     3.1
+    ]
+   ],
+   "pace": 2.2
+  },
+  {
+   "id": "flash",
+   "who": "O5",
+   "do": "cut",
+   "start": "back.catch+0.05",
+   "path": [
+    [
+     -1.0,
+     4.6,
+     5.0
+    ],
+    [
+     -0.05,
+     5.5,
+     3.0,
+     "catch"
+    ]
+   ],
+   "pace": 5.0
+  },
+  {
+   "id": "entry",
+   "do": "pass",
+   "from": "O1",
+   "to": "O5",
+   "style": "overhead",
+   "speed": 8.5,
+   "catch": "flash.catch",
+   "arc": 2.8
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "swing.release",
+    "swing.catch",
+    "back.release",
+    "back.catch",
+    "entry.release",
+    "entry.catch"
+   ],
+   "says": "two passes round the zone, then the ball to the high post"
+  },
+  {
+   "open": "O5",
+   "at": "entry.catch",
+   "min": 1.0,
+   "says": "the cutter catches the ball at the free-throw line"
+  }
+ ],
+ "key_moments": {
+  "SWING": "swing.catch",
+  "BACK": "back.catch",
+  "FLASH": "flash.start",
+  "CATCH": "entry.catch"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, the five zone defenders in frame",
+  "focus": "X5"
+ },
+ "options": [
+  {
+   "if": "the middle man stays low",
+   "then": "shot at the free-throw line"
+  },
+  {
+   "if": "the middle man steps up",
+   "then": "dump-off to the short corner"
+  },
+  {
+   "if": "the corner man collapses",
+   "then": "kick-out to the corner three"
+  }
+ ],
+ "mistakes": [
+  "Passing round the zone without ever putting the ball in the middle",
+  "The cutter arrives before the ball can be passed"
+ ]
+}
