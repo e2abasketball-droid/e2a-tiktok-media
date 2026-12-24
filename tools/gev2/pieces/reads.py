@@ -33,6 +33,8 @@ from gev2.pieces.tactical21 import clip_at, clock, follow  # noqa: E402
 
 FPS = 30
 PLAYS = os.path.join(ROOT, 'template', 'tactical', 'plays')
+#: a folder whose plays win over the ones of the repository (--plays): the same story with plays that were generated again
+FIRST = None
 #: one floor for both looks (the lighter blue of the teaching court: navy shirts stay visible on it)
 FLOOR = {'key': '#1B466F', 'apron': '#17406A', 'circle': '#1B466F'}
 #: the teaching view: marks are paint more than light (a red ring stays red on maple and on blue)
@@ -45,12 +47,17 @@ ALL = ['O1', 'O2', 'O3', 'O4', 'O5', 'X1', 'X2', 'X3', 'X4', 'X5']
 QUIETLY = ['flight', 'line', 'angle', 'replay', 'contact', 'speed']
 
 
+def play_file(name, ext):
+    f = f'{FIRST}/{name}{ext}' if FIRST else ''
+    return f if os.path.exists(f) else f'{PLAYS}/{name}{ext}'
+
+
 class Branch(T.Story):
     """one of the plays with its drawn bodies (frame, at, body, ball: the ones of Story)"""
 
     def __init__(self, name, anim_dir):
         self.name = name
-        self.play, self.intel = (json.load(open(f'{PLAYS}/{name}{e}')) for e in ('.json', '.intel.json'))
+        self.play, self.intel = (json.load(open(play_file(name, e))) for e in ('.json', '.intel.json'))
         self.anim = Anim.load(f'{anim_dir}/{name}.anim.json')
         self.J = {i: self.anim.joints(i) for i in self.anim.players}
         self.M, B = self.play['marks'], self.play['ball']
@@ -388,6 +395,7 @@ def main():
     ap.add_argument('story')
     ap.add_argument('--out', default='/tmp/gev2/reads.json')
     ap.add_argument('--anim', default=os.environ.get('GEV2_ANIM', '/tmp/gev2/anim'), help='folder with the bodies of the plays (read only)')
+    ap.add_argument('--plays', help='folder whose plays win over the ones of template/tactical/plays (e.g. template/tactical/plays/v3)')
     ap.add_argument('--end', help='which last card of the story (default: the first one)')
     ap.add_argument('--clean', action='store_true')
     ap.add_argument('--tier')
@@ -395,6 +403,8 @@ def main():
     ap.add_argument('--srt', help='writes the subtitles as a file too')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
+    global FIRST
+    FIRST = a.plays
     S, words = load(a.story)
     f = Film(S, a.anim, words, a.end, a.clean, a.tier)
     e = f.edit()
