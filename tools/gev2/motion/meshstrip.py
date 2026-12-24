@@ -3,7 +3,7 @@
 cell, no render lock. For judging poses and contacts; light, cloth, faces and hands of the engine look different.
 
     python3 tools/gev2/motion/meshstrip.py before.anim.json after.anim.json --who O2,X2 --times 4.05,4.25,4.40 --out s.jpg
-            [--labels BEFORE,AFTER] [--yaw deg] [--dist 5] [--z 1.3] [--pitch 82] [--fov 40] [--cell 400x560]
+            [--labels BEFORE,AFTER] [--follow] [--yaw deg] [--dist 5] [--z 1.3] [--pitch 82] [--fov 40] [--cell 400x560]
 
 One row per file, one cell per time, the same camera for all rows (it looks at the pair in the LAST file; no --yaw = from the side). Players between the
 camera and the pair are left out. Camera angles as in the engine's orbit rig: yaw 0 = from the half-court line, pitch 90 = level.
@@ -199,7 +199,7 @@ def side(A, a, b, f):
     return best[1]
 
 
-def sheet(files, who, times, out, labels=None, yaw=None, dist=5.0, z=1.2, pitch=82, fov=40, size=(400, 560)):
+def sheet(files, who, times, out, labels=None, yaw=None, dist=5.0, z=1.2, pitch=82, fov=40, size=(400, 560), follow=False):
     An = [Anim.load(x) for x in files]
     W, H = size
     f = [min(An[-1].n - 1, int(round(t * FPS))) for t in times]
@@ -216,6 +216,8 @@ def sheet(files, who, times, out, labels=None, yaw=None, dist=5.0, z=1.2, pitch=
     for r, A in enumerate(An):
         for c, x in enumerate(f):
             x = min(x, A.n - 1)
+            if follow:                              # the camera goes with the men (same angle, centred on them in every cell)
+                cam = Cam(np.append(np.mean([last[k].hips[min(x, An[-1].n - 1), :2] for k in who], 0), z), dist, pitch, yaw, fov, W * SS, H * SS)
             dep = {k: float((np.append(p.hips[x, :2], 1.0) - cam.pos) @ cam.fwd) for k, p in A.players.items()}
             near = min(dep[k] for k in who)
             ids = [k for k in A.players if k in who or near - 0.25 < dep[k] < near + 6]
@@ -235,8 +237,9 @@ def main():
     ap.add_argument('--cell', default='400x560')
     for k, v in (('yaw', None), ('dist', 5.0), ('z', 1.2), ('pitch', 82.0), ('fov', 40.0)):
         ap.add_argument('--' + k, type=float, default=v)
+    ap.add_argument('--follow', action='store_true', help='centre the camera on the men in every cell (same angle)')
     a = ap.parse_args()
-    y = sheet(a.files, a.who.split(','), [float(x) for x in a.times.split(',')], a.out, a.labels.split(',') if a.labels else None, a.yaw, a.dist, a.z, a.pitch, a.fov, tuple(int(x) for x in a.cell.split('x')))
+    y = sheet(a.files, a.who.split(','), [float(x) for x in a.times.split(',')], a.out, a.labels.split(',') if a.labels else None, a.yaw, a.dist, a.z, a.pitch, a.fov, tuple(int(x) for x in a.cell.split('x')), a.follow)
     print(a.out, 'yaw %.0f' % y)
 
 

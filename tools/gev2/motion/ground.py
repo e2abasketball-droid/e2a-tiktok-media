@@ -98,7 +98,9 @@ def bridges(sup, feet, a, b, room, left=None):
 def reach(R, i, x, y, spot):
     """(m, per frame) how much the pelvis has to come down so that this foot stands on `spot` in [x, y)"""
     r = R[i]
-    m = np.arange(x, y)
+    m = np.arange(max(0, x), min(y, len(r['ank'])))                         # a bridge may end past the last frame
+    if not len(m):
+        return np.zeros(1)
     ank = np.append(spot, 0.0) + r['ank'][m] + [0, 0, 0.0]
     dxy = np.linalg.norm((r['hip'][m] - ank)[:, :2], axis=1)
     top = ank[:, 2] + np.sqrt(np.maximum((0.975 * r['leg'])**2 - np.minimum(dxy, 0.9 * r['leg'])**2, 1e-6))
