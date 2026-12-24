@@ -1,13 +1,13 @@
 # Graphics Engine V3.0 · test table (owner section 25)
 
 All experiments of the night 23→24 Dec 2026, by line, copied from the line logs (`EXPERIMENT_LOG_V3_<LINE>.md`, which hold the commands and pictures).
-Columns as the owner asked: test, what it tries to improve, parameters, compared against, result, cost, problems, decision, picture. Lines COURT and FINISH were done by the reel thread on the same engine.
+Columns as the owner asked: test, what it tries to improve, parameters, compared against, result, cost, problems, decision, picture. Lines COURT, FINISH, CLOSE and PEOPLE were done by the reel thread on the same engine; COURT and FINISH keep the columns of their own logs.
 
 | line | rows |
 |---|---|
-| COURT | 26 |
+| COURT (reel thread) | 30 |
 | FILMS | 12 |
-| FINISH | 22 |
+| FINISH (reel thread) | 22 |
 | HANDS | 28 |
 | LIGHT | 29 |
 | MOTION | 24 |
@@ -15,14 +15,14 @@ Columns as the owner asked: test, what it tries to improve, parameters, compared
 | PLAYERS | 23 |
 | CLOSE (reel thread) | 12 |
 | PEOPLE (reel thread) | 4 |
-| total | 185 |
+| total | 189 |
 
-## COURT (26 rows)
+## COURT (30 rows, reel thread)
 
-Source: `EXPERIMENT_LOG_V3_COURT.md`
+Source: `EXPERIMENT_LOG_V3_COURT.md`. This line keeps its own columns (the reel thread logged it that way); cost, comparison and pictures are in the text of the log.
 
-| id | what it tries to improve | parameters | compared against | result observed | cost | problems | decision | picture |
-|---|---|---|---|---|---|---|---|---|
+| # | Test | Result | Kept |
+|---|---|---|---|
 | C1 | Plates of a portable floor (1.22 x 2.44 m, running bond, tone 0.05, joint 0.3) | Quiet, credible; hardly seen alone | yes |
 | C2 | `courtMaple` instead of `courtMatt` in the tactical look | The biggest step in colour: beige card becomes maple | yes |
 | C3 | Light banks in the varnish, strength 10, blur 0.075 per metre | Not visible | no |
@@ -49,6 +49,10 @@ Source: `EXPERIMENT_LOG_V3_COURT.md`
 | C24 | Same, strength 6, cap 0.24 | Clean, but the floor is nearly the one of V2.1 again | no |
 | C25 | Court, board and ring measured on the picture (`tools/gev2/qc/scale.py`, 17 measures of the FIBA rules) | No edge more than 1 cm from the rule; the ring stands 8 mm high (its middle, not its top, is at 3.05) | kept as a test |
 | C26 | Picture drawn at 1.5 and at 2 times the size and reduced (`px`) | Smoother net, hands, numbers and soft shadows without grain; 2 is only a little better than 1.5 | 1.5 for the wide views of a final |
+| C27 | Three viewers who did not know which picture was which (30 answers, frames of the finished reel) read the lights of C23 on the blue paint and on the wood seen from above as fog, stains or a dirty lens, in 5 of 10 frames | The most repeated complaint about V3 | changed |
+| C28 | No lights at all (`k: 0`) | Clean from above; at court level the wood loses its shine, which the same viewers praised | no |
+| C29 | Lights on the wood only (`banks.paint: 0`) | The key is clean; from the high camera two pale patches stay on the wood behind the arc | changed |
+| C30 | Wood only, and only as the camera goes down (`banks.paint: 0, banks.high: 0`; 52 to 60 degrees from above: none, 73 degrees: most of them, court level: all) | Clean floor in the tactical views and in the hook, shine of the wood in the low views. Looked at in frames 20, 60, 84, 160, 300, 390, 505 beside C23. A style that does not name the two keys draws the same bytes as before (frame 505) | yes |
 
 ## FILMS (12 rows)
 
@@ -69,12 +73,12 @@ Source: `EXPERIMENT_LOG_V3_FILMS.md`
 | F11 | movement strips | follow.py --vs on comparison frames drawn every 6th frame | – | hands strip shows the V3 hand reaching the ball earlier at play 4.68–4.78; feet strip: no visible difference at this size | 62 frames | default reach 1.35 m made the catch strip tiny / the stop strip hit the picture edge | reach 0.95 (hands), 1.5 (feet) | /tmp/gev3/films/try/mv.jpg |
 | F12 | full-size cost | 12 contiguous PRODUCTION frames 1080x1920 | – | V3 close-up 1.49, V3 wide 1.97, V2.1 wide 1.84 s/frame (machine quiet at that moment) | – | a 12-frame hold carries ~9 s of browser start | estimate below | /tmp/gev3/films/timing.log |
 
-## FINISH (22 rows)
+## FINISH (22 rows, reel thread)
 
-Source: `EXPERIMENT_LOG_V3_FINISH.md`
+Source: `EXPERIMENT_LOG_V3_FINISH.md`. This line keeps its own columns (the reel thread logged it that way); cost, comparison and pictures are in the text of the log.
 
-| id | what it tries to improve | parameters | compared against | result observed | cost | problems | decision | picture |
-|---|---|---|---|---|---|---|---|---|
+| # | speed · at · out · bend | In the air | Landing | Ball to body | Kept |
+|---|---|---|---|---|---|
 | F1 | V2.1 (no rise) | 1.3 to 0.0 m/s, 12 cm | 87 cm, he just stands there | 59 cm | no |
 | F2 | 2.2 · 0.80 · 0.55 · 8 (start out+0.48) | constant, 1.4 m | 82 cm | 6 cm: falls on his arm | no |
 | F3 | 2.0 · 0.70 · 0.50 · 8 | constant | 67 cm, 0.23 s under 80 | 2 cm | no |
@@ -88,6 +92,9 @@ Source: `EXPERIMENT_LOG_V3_FINISH.md`
 | F12 | 2.2 · 0.80 · 0.9 · 12 | constant | 80 cm, 0.03 s under | 30 cm | no |
 | F21 | 2.2 · 0.80 · 1.4 · 10, and 18° more in each third of the way out (`curve`) | constant, 1.39 m, rise 44 cm | 80 cm, still 2.7 m/s after 0.3 s: he runs out in an arc and stays visible | 57 cm | **yes, the defaults of `rise`** |
 | F22 | out 1.2 · curve 14 / out 1.5 · bend 11 · curve 10 | constant | 80 and 79 cm | 47 and 58 cm | no (F21 a little better) |
+
+| # | Test | Result | Kept |
+|---|---|---|---|
 | F9 | `GEV2_STRIDE=5`: after a layup in stride the V3.3 landing stays 5 frames instead of 14 (compile.py) | The captured run takes over as soon as he is down. With 14 frames both feet stay pinned while the body goes on: hips 47 cm | yes (0 = as before) |
 | F13 | `GEV2_SETTLE=1`: after a layup the fingers follow the ball for 0.1 s, the arm comes down with the body, is at chest height when he lands, the other arm opens for balance (behave.py) | Wrist +51 cm at the release, +15 at the landing, 0 at +0.07 s, no drop | yes (0 = V2.1) |
 | F14 | The same idea for the jump shot: the arm starts down 0.1 s sooner and takes 0.63 s instead of 0.37 (shotform.py) | 70 cm in 0.6 s instead of in 0.2 s | yes (0 = V2.1) |
