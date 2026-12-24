@@ -5,6 +5,7 @@ import React from 'react';
 import {registerLayer} from '../edit/layers';
 import {LearnLayer} from './LearnLayer';
 import './ov3';
+import './pins';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 registerLayer('learn', ({a}) => <LearnLayer items={a.items ?? []} plays={a.plays ?? {}} />);

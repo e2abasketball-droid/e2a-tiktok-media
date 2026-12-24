@@ -50,7 +50,7 @@ const routeOf = (c: FloorCtx, id: string, t0: number, t1: number, dt = 1 / 15): 
 };
 
 export const SUPPORTED = ['marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'shotWindow'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -220,6 +220,31 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       return;
     }
     case 'closeout': {
+      if (o.id && o.t0 !== undefined && o.t1 !== undefined) {
+        // E2AL-020 (coverage3d.tsx CloseoutOv port): the defender's REAL route t0 -> t1 on the drawn body, travelled part gold, the rest
+        // faint; destination ring, coral + soft disc once the ball is released before he arrives (late); length in metres beside the route
+        const pts = routeOf(c, o.id, o.t0, o.t1), n = pts.length;
+        if (n < 2) return;
+        const u = clamp01((t - o.t0) / Math.max(0.01, o.t1 - o.t0)), drawn = eo(age / 0.3), k0 = g.globalAlpha;
+        const poly = (a: V2[], w: number, color: string, alpha: number) => { if (a.length < 2) return; g.globalAlpha = k0 * alpha; g.beginPath(); a.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); strokeGlow(g, {color, width: w, glow: 0.4}); g.globalAlpha = k0; };
+        const cut = Math.max(1, Math.round(u * (n - 1)));
+        poly(pts.slice(0, Math.max(2, Math.round(drawn * n))), 0.05, '#F4EBDD', 0.55);
+        if (u > 0) poly(pts.slice(0, cut + 1), 0.09, GOLD, 0.95);
+        const dst = pts[n - 1], late = o.late !== undefined && t >= o.late;
+        ring(g, dst[0], dst[1], 0.42, {color: late ? RED : GOLD, width: 0.05, alpha: 0.95 * drawn, glow: 0.5});
+        if (late) disc(g, dst, 0.85 * (1 + 0.2 * Math.sin(Math.PI * clamp01((t - o.late) / 0.4))), RED, 0.3);
+        if (o.label !== false) {
+          // length of the AUTHORED route (play track, as the old engine and the validators measure it): the narration quotes it
+          const tr: number[][] = (c.play as any)?.tracks?.[o.id] ?? [];
+          const pos = (tt: number): V2 => { let j = 0; while (j < tr.length - 2 && tr[j + 1][0] < tt) j++; const A = tr[j], B = tr[Math.min(j + 1, tr.length - 1)], w = B[0] > A[0] ? clamp01((tt - A[0]) / (B[0] - A[0])) : 0; return [A[1] + (B[1] - A[1]) * w, A[2] + (B[2] - A[2]) * w]; };
+          let L = 0;
+          if (tr.length > 1) { let prev = pos(o.t0); for (let tt = o.t0 + 1 / 30; tt <= o.t1 + 1e-6; tt += 1 / 30) { const q = pos(tt); L += len(sub(q, prev)); prev = q; } }
+          else for (let j = 1; j < n; j++) L += len(sub(pts[j], pts[j - 1]));
+          const mid = pts[Math.floor(n / 2)];
+          label(g, `${L.toFixed(1)} m`, mid[0], mid[1] + 0.75, Math.max(0.42, c.cap(mid)), {color: WHITE, yaw: c.yaw});
+        }
+        return;
+      }
       const p = at(c, o.defender ?? o.player), q = at(c, o.shooter ?? o.target ?? o.to);
       if (p && q) path(g, [p, q], eo(age / 0.4), {color: col(o.color, WHITE), width: 0.08, ribbon: true});
       return;
@@ -246,6 +271,18 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
     case 'arrow3d': {
       const s: V2 = o.from && typeof o.from !== 'string' ? o.from : at(c, o.from ?? o.player), e: V2 = typeof o.to === 'string' ? at(c, o.to) : o.to;
       if (e) path(g, [s, e], eo(age / 0.4), {color: col(o.color, GOLD), width: 0.1});
+      return;
+    }
+    case 'shotWindow': {
+      // E2AL-020 (coverage3d.tsx port): ring round the shooter fills from the catch (t0) to the release (t1); a line to the closing
+      // defender, gold when he is far, red as he gets within 2.2 m (the "cost" of the late closeout)
+      const s = at(c, o.shooter), u = clamp01((t - o.t0) / Math.max(0.01, o.t1 - o.t0)), R = 0.75;
+      ring(g, s[0], s[1], R, {color: '#F4EBDD', width: 0.06, alpha: 0.35, glow: 0});
+      if (u > 0) ring(g, s[0], s[1], R, {color: GOLD, width: 0.1, glow: 0.6, from: -Math.PI / 2, to: -Math.PI / 2 + u * Math.PI * 2});
+      if (o.defender) {
+        const d = at(c, o.defender), v = sub(d, s), dd = len(v);
+        if (dd > R + 0.1) seg(g, [s[0] + (v[0] * R) / dd, s[1] + (v[1] * R) / dd], d, 0.04, clamp01((2.2 - dd) / 1.2) > 0.5 ? RED : GOLD, 0.8, 0.3);
+      }
       return;
     }
     default:
