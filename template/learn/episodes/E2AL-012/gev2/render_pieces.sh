@@ -5,7 +5,7 @@
 #   bash template/learn/episodes/E2AL-012/gev2/render_pieces.sh <mix.wav> [anim dir] [work dir]
 set -e
 REPO=$(cd "$(dirname "$0")/../../../../.." && pwd)
-MIX=${1:?mix wav}; ANIM=${2:-/tmp/e2al12/anim3}; W=${3:-/tmp/e2al12/p}; N=${N:-8}
+MIX=${1:?mix wav}; ANIM=${2:-/tmp/e2al12/anim4}; W=${3:-/tmp/e2al12/p}; N=${N:-8}
 P=$REPO/template/learn/episodes/E2AL-012/e2al012.props.json
 mkdir -p "$W"
 mapfile -t IDS < <(python3 -c "import json;[print(s['id']) for s in json.load(open('$P'))['episode']['shots']]")

@@ -43,3 +43,4 @@ Not published. The current master (V5) is not replaced or deleted.
   worst planted-foot drift 3.5 → 0.4 cm, slides 2 → 0, overlapping-body frames 20 → 5, ball errors 31 → 33 (1-3 frames per play). Same look. **Full render on V3.**
 - Full render: `python3 tools/gev2/learn/bridge.py ... --out /tmp/e2al12/fullv3 --anim /tmp/e2al12/anim3 --jobs 3` then `bash /tmp/e2al12/fullv3/run.sh` (resumes; repeat until done).
 - 24 Dec ~01:30Z: one-shot export OOM (node heap 8 GB on 79 shots) → gev2/render_pieces.sh (10 pieces of 8 shots, frame-exact, resumable). Started; 1.65 s/frame → ≈6.4 h.
+- 24 Dec ~01:10Z: merged FINAL bridge cadee60c/900e1c7c (V3 inside, learnPins, kits whiteGold,navy = series). Re-baked bodies /tmp/e2al12/anim4 (0-1 overlap frames per play, 23/30 plays ball errors 0). Render restarted with render_pieces.sh.
