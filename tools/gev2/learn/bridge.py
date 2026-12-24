@@ -28,6 +28,8 @@ OV3_TS = os.path.join(REPO, 'template', 'src', 'gev2', 'learn', 'ov3.ts')
 
 
 # E2ALearn pin tone -> gev2 palette role
+# cap = 0.72 x font size on 1920, scaled to 1080 wide; a little larger than the old pins (the new words carry no plate)
+PIN_PX = lambda size: round(float(size) * 0.72 * 1.25 * 1080 / 1920, 1)
 PIN_ROLE = {'gold': 'attack', 'tag': 'attack', 'white': 'space', 'red': 'error', 'tagRed': 'error'}
 
 def supported():
@@ -149,7 +151,9 @@ def main():
                 t0, t1 = max(0.0, float(it.get('from', 0))), min(dur, float(it.get('to', dur)))
                 if t1 - t0 > 0.05:
                     labels.append({'text': it['text'], 'on': it['player'], 'kind': 'stand', 'clip': [round(t0, 4), round(t1, 4)],
-                                   'role': PIN_ROLE.get(it.get('tone', 'gold'), 'attack')})
+                                   'role': PIN_ROLE.get(it.get('tone', 'gold'), 'attack'),
+                                   # E2ALearn pin font px (1920 wide) -> cap height in px of a 1080 wide picture (labels.ts units)
+                                   'px': PIN_PX(it.get('size', 40)), 'minPx': PIN_PX(it.get('size', 40))})
                 counted_screen['pin'] = counted_screen.get('pin', 0) + 1
                 continue
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
