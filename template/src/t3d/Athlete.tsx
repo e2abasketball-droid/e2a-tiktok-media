@@ -94,7 +94,19 @@ export const KITS_BRAND: Record<string, Record<'O' | 'X', Kit & {full?: string; 
     X: {jersey: '#F1E6D2', trim: '#2B2B2E', number: '#2B2B2E', numOutline: '#B9BDC4', shorts: '#F1E6D2', shoe: '#2B2B2E', sole: '#F2F2F2', sock: '#2B2B2E', full: '1'},
   },
 };
-export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet && KITS_BRAND[play.kitSet] ? KITS_BRAND[play.kitSet] : play?.kitSet === 'veer' ? KITS_VEER : play?.kitSet === 'chi' ? KITS_CHI : play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+const kitBase = (play: {kitSet?: string} | undefined, team: 'O' | 'X'): Kit => (play?.kitSet && KITS_BRAND[play.kitSet] ? KITS_BRAND[play.kitSet] : play?.kitSet === 'veer' ? KITS_VEER : play?.kitSet === 'chi' ? KITS_CHI : play?.kitSet === 'sas' ? KITS_SAS : play?.kitSet === 'fbcv' ? KITS_FBCV : play?.kitSet === 'iqfull' ? KITS_IQF : play?.kitSet === 'iq' ? KITS_IQ : KITS)[team];
+/** 2026-12-18 (Master Your Position EP01 Point Guard, opt-in play.kitSet = '<set>Swap', e.g. 'iqfullSwap'): the same kits with
+ *  the teams swapped, for DEFENSIVE scenes where our team defends: the defenders (X ids) wear the attack kit of <set>, so the
+ *  protagonist keeps his jersey from the offensive scenes. Without the suffix nothing changes. */
+/** 2026-12-21 (Coaching Lab 001, opt-in per player p.kitTeam = 'C'): neutral coach / feeder outfit (graphite training top,
+ *  black shorts, number in the jersey colour = no visible number). Never a team colour, so it never reads as a 3rd team. */
+export const KIT_COACH: Kit & {full?: string} = {jersey: '#3B4049', trim: '#3B4049', number: '#3B4049', shorts: '#16181C', shoe: '#16181C', sole: '#E8E8E8', sock: '#16181C', full: '1'};
+export const kitOf = (play: {kitSet?: string} | undefined, team: 'O' | 'X' | 'C'): Kit => {
+  if (team === 'C') return KIT_COACH;
+  const ks = play?.kitSet;
+  if (ks && ks.endsWith('Swap')) return kitBase({kitSet: ks.slice(0, -4)}, team === 'O' ? 'X' : 'O');
+  return kitBase(play, team);
+};
 
 export const SKINS = ['#6B4630', '#C68E63', '#8D5A3B', '#E0B08A', '#4E3122', '#B57A52', '#9C6847', '#D9A27A', '#5C3B28', '#A87250'];
 

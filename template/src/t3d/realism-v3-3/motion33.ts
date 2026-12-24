@@ -194,6 +194,17 @@ const plantedAt = (clip: Clip32, c: RigC, side: 0 | 1, anchor: {g: V3; yaw: numb
   return {g, yaw};
 };
 
+// E2A Leg Fix (opt-in play.v33legs -> clip.legs): last safety net of the reach guarantee (library33). A planted foot
+// that the step plan still leaves more than LEG_REACH from the hips is dragged along (a short pivot-slide on the ball of
+// the foot) instead of the leg-reach cap pulling the pelvis toward the floor (the "fall" of the owner review).
+const LEG_REACH = 0.62;
+const reachClamp = (clip: Clip32, root: (t: number) => V3, g: V3, t: number): V3 => {
+  if (!(clip as Clip32 & {legs?: boolean}).legs) return g;
+  const r = root(t);
+  const dx = g[0] - r[0], dy = g[1] - r[1], d = Math.hypot(dx, dy);
+  if (d <= LEG_REACH) return g;
+  return [r[0] + (dx / d) * LEG_REACH, r[1] + (dy / d) * LEG_REACH, g[2]];
+};
 const fmemo = new WeakMap<Clip32, Map<string, FootState>>();
 const footAt = (clip: Clip32, c: RigC, root: (t: number) => V3, side: 0 | 1, t: number): FootState => {
   let m = fmemo.get(clip);
@@ -217,6 +228,7 @@ const footAt0 = (clip: Clip32, c: RigC, root: (t: number) => V3, side: 0 | 1, t:
     const tgt = anchorOf(clip, root, st, st.land, side);
     if (t < st.land) {
       prev = plantedAt(clip, c, side, prev, prevLand, st.lift);
+      prev = {g: reachClamp(clip, root, prev.g, st.lift), yaw: prev.yaw};
       const u = (t - st.lift) / (st.land - st.lift);
       const hs = 0.5 - 0.5 * Math.cos(Math.PI * clamp(u * 1.08));
       let z: number;
@@ -268,7 +280,7 @@ const footAt0 = (clip: Clip32, c: RigC, root: (t: number) => V3, side: 0 | 1, t:
   }
   const pl = plantedAt(clip, c, side, prev, prevLand, t);
   const yaw = pl.yaw;
-  const g = pl.g;
+  const g = reachClamp(clip, root, pl.g, t);
   const next = steps.find((s) => s.lift > t);
   let pitch = 0;
   if (prevStep) {
@@ -879,8 +891,11 @@ const dribbleAt = (x: Ctx, d: Drib, t: number, palmHand?: 1 | -1): {ball: V3; pa
     const b = bodyAt(x.clip, x.play, x.id, x.c, clamp(q, 0, x.play.duration));
     const sp = Math.min(5, b.speed);
     const hs = dribbleHandAt(d, q);
-    // a crossover bounce crosses in front of the body (a little further forward mid-way)
-    return add(add(b.root, mul(right(b.chestYaw), hs * (0.4 + 0.015 * sp))), mul(fwd(b.chestYaw), 0.3 + 0.05 * sp + 0.12 * (1 - Math.abs(hs))));
+    // a crossover bounce crosses in front of the body (a little further forward mid-way). 2026-12-19 (Point Guard V002,
+    // opt-in play.v33crossFwd metres): the crossing ball goes that much further forward, clear of the thighs, so the contact
+    // solver no longer pushes the FREE falling ball out of the thigh volume (a 2-3 frame kink in its fall = not gravity)
+    const xf = (x.play as {v33crossFwd?: number}).v33crossFwd ?? 0;
+    return add(add(b.root, mul(right(b.chestYaw), hs * (0.4 + 0.015 * sp))), mul(fwd(b.chestYaw), 0.3 + 0.05 * sp + (0.12 + xf) * (1 - Math.abs(hs))));
   };
   const topZ = (q: number) => {
     const b = bodyAt(x.clip, x.play, x.id, x.c, clamp(q, 0, x.play.duration));

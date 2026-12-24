@@ -162,6 +162,8 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
   const FACEUP = !!FACEUP_RAW;
   // 2026-12-15 (E2AL-004 V5, 0ce72935): v33faceUp may be {maxSpeed} to also cover a fast RETREAT dribble; true = 2.0 m/s
   const FACEUP_MAX = typeof FACEUP_RAW === 'object' && FACEUP_RAW ? FACEUP_RAW.maxSpeed ?? 2.0 : 2.0;
+  const LEGS = !!(play as Play & {v33legs?: boolean}).v33legs;
+  const slowWins: [number, number][] = []; // v33legs: defender footwork windows (shuffle, no plants)
   const RIMXY = [0, 1.575] as const;
   const faceUpMode = (t: number): 'run' | 'shuffle' | 'backpedal' => {
     if (!(holding(t) || dribbling(t))) return 'run';
@@ -170,6 +172,15 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     if (sp >= FACEUP_MAX || sp < 1e-3 || Math.hypot(RIMXY[0] - r[0], RIMXY[1] - r[1]) < 4.5) return 'run';
     const a = Math.abs(wrap(Math.atan2(v[1], v[0]) - Math.atan2(RIMXY[1] - r[1], RIMXY[0] - r[0])));
     return a >= 2.18 ? 'backpedal' : a > 1.22 ? 'shuffle' : 'run';
+  };
+  const tgtOf = (t: number): [number, number] | null => {
+    const f = faceAt(t);
+    if (typeof f === 'string' && play.tracks[f]) { const q = posAt(play.tracks[f], clamp(t, 0, dur)); return [q[0], q[1]]; }
+    if (f === 'ball') {
+      const h = ev.find((e): e is Extract<BallEvent, {type: 'hold'}> => e.type === 'hold' && t >= e.from && t < e.to);
+      if (h && play.tracks[h.player]) { const q = posAt(play.tracks[h.player], clamp(t, 0, dur)); return [q[0], q[1]]; }
+    }
+    return null;
   };
   const modeAt = (t: number): 'run' | 'shuffle' | 'backpedal' => {
     if (!def && FACEUP) { const fu = faceUpMode(t); if (fu !== 'run') return fu; }
@@ -266,6 +277,60 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
       for (let t = pc.a; t <= pc.b; t += 0.025) { const v = vel(t); vmax = Math.max(vmax, Math.hypot(v[0], v[1])); }
       if (vmax > 2.1) pc.m = 'run';
     }
+    // E2A Leg Fix (2026-12-16, E2AL-006 V4, opt-in play.v33legs): a DEFENDER piece that never goes faster than 2.1 m/s
+    // is footwork, not a run: he keeps facing his man / the ball and moves with shuffle steps. Before, the stance
+    // shuffles of the press kit (0.25 m toward / away from the ball every 0.26 s) were merged into one majority 'run'
+    // piece whose heading followed the path: the body turned 180 deg at every reversal and spun continuously
+    // (owner review 006 3:10 / 5:50: "se quedan dando vueltas sobre sí mismos").
+    // Inside a longer run piece (sprint back, then stance shuffles) every window of >= 0.8 s where the speed (max over
+    // +-0.15 s) stays <= 2.1 m/s is split out as a shuffle piece; no cutting 'plant' is placed inside it.
+    if (LEGS && def) {
+      const slowAt = (t: number) => Math.max(speed(t - 0.15), speed(t), speed(t + 0.15)) <= 2.1;
+      for (let i = 0; i < pieces.length; i++) {
+        const pc = pieces[i];
+        if (pc.m !== 'run') continue;
+        const wins: [number, number][] = [];
+        let w0 = -1;
+        for (let t = pc.a; t <= pc.b + 1e-9; t += 0.025) {
+          const sl = slowAt(t);
+          if (sl && w0 < 0) w0 = t;
+          if ((!sl || t + 0.025 > pc.b + 1e-9) && w0 >= 0) {
+            const w1 = sl ? pc.b : t;
+            if (w1 - w0 >= 0.8 || (w0 - pc.a < 1e-6 && w1 - w0 >= pc.b - pc.a - 1e-6)) wins.push([w0, w1]);
+            w0 = -1;
+          }
+        }
+        if (!wins.length) continue;
+        const parts: typeof pieces = [];
+        let cur = pc.a;
+        for (const [x0, x1] of wins) {
+          const a0 = x0 - cur < 0.3 ? cur : x0, b0 = pc.b - x1 < 0.3 ? pc.b : x1;
+          // a slow window that mostly WALKS TOWARD the man / ball stays a run (he faces where he goes anyway); only the
+          // back-and-forth or sideways footwork becomes shuffle steps
+          let cw = 0, ww = 0;
+          for (let t = a0; t <= b0; t += 0.05) {
+            const v = vel(t), sp = Math.hypot(v[0], v[1]);
+            const g = tgtOf(t);
+            if (!g || sp < 0.2) continue;
+            const r = pos(t);
+            cw += sp * Math.cos(Math.atan2(v[1], v[0]) - Math.atan2(g[1] - r[1], g[0] - r[0]));
+            ww += sp;
+          }
+          // ... unless it reverses (a back-and-forth: a 'run' there turns the body 180 deg at every reversal)
+          const dirs: number[] = [];
+          for (let t = a0; t <= b0; t += 0.05) { const v = vel(t); if (Math.hypot(v[0], v[1]) > 0.4) dirs.push(Math.atan2(v[1], v[0])); }
+          const reverses = dirs.some((x) => dirs.some((y) => Math.abs(wrap(x - y)) > 2.2));
+          if (ww > 0 && cw / ww > 0.6 && !reverses) continue;
+          if (a0 > cur + 1e-6) parts.push({a: cur, b: a0, m: 'run'});
+          parts.push({a: a0, b: b0, m: 'shuffle'});
+          slowWins.push([a0, b0]);
+          cur = b0;
+        }
+        if (cur < pc.b - 1e-6) parts.push({a: cur, b: pc.b, m: 'run'});
+        pieces.splice(i, 1, ...parts);
+        i += parts.length - 1;
+      }
+    }
     // V4: a shuffle / backpedal piece is split where a trap or help window starts or ends (the arms change, the feet
     // keep the same footwork), so the trap arms cover exactly the trap
     if (V4 && def) {
@@ -287,6 +352,7 @@ const compilePlayer = (play: Play, id: string): Compiled33 => {
     let lastPlant = -9;
     for (let t = a + 0.35; t < b - 0.3; t += 0.02) {
       if (modeAt(t) !== 'run') continue;
+      if (slowWins.some(([x0, x1]) => t >= x0 - 0.1 && t <= x1 + 0.1)) continue; // v33legs: footwork window, no cut
       const v0 = vel(t - 0.16), v1 = vel(t + 0.16);
       const s0 = Math.hypot(...v0), s1 = Math.hypot(...v1);
       if (s0 < 1.3 || s1 < 1.3) continue;

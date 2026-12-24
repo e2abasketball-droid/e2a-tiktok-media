@@ -10,6 +10,7 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import '../theme';
+import {PositionKit, Phase, Clock, Badge} from './e2aPosition';
 import {TYPO, Typo, SubsV4, SubV4, StillSeg, Still, PanelsSeg, Panels, PosterSeg, Poster, LegacySeg, Legacy, EnterWrap, Enter} from './e2aElite';
 
 const DISPLAY0 = 'Anton, Impact, sans-serif';
@@ -58,7 +59,7 @@ export type Seg =
      isolate?: {cutout: string; x: number; y: number; w: number; h: number; at: number; dim?: number}; credit?: string; tag?: string; enter?: Enter}
 export type Sub = {from: number; to: number; text: string};
 export type Emph = {from: number; to: number; text: string; y?: number; size?: number; tone?: 'white' | 'yellow'; mode?: 'mask' | 'track' | 'split'};
-export type Title = {from: number; to: number; lines: string[]; accent?: number[]; y?: number; size?: number; kicker?: string};
+export type Title = {from: number; to: number; lines: string[]; accent?: number[]; y?: number; size?: number; kicker?: string; /** 2026-12-20 Last Man V002 (opt-in): colour of the accent lines (role colour, e.g. cyan HELP) */ accentColor?: string};
 export type Chip = {from: number; to: number; index?: string; text: string; y?: number; size?: number; plate?: boolean};
 export type Mark =
   | {type: 'ring'; from: number; to: number; seg: number; x: number; y: number; r?: number; color?: string; label?: string; labelDy?: number; labelDx?: number; thin?: boolean}
@@ -78,7 +79,9 @@ export type Iris = {from: number; peak: number; to: number; logo: string};
 export type Cinematic = {fps: number; duration: number; segs: Seg[]; subs?: Sub[]; emph?: Emph[]; titles?: Title[]; chips?: Chip[]; marks?: Mark[]; iris?: Iris[];
   previewTag?: string; subY?: number; theme?: Partial<Theme>; trails?: Trail[]; previewAll?: boolean; subSize?: number;
   /** V2 (opt-in): subtitle weight + gentle rise entrance; white flashes (freeze punch); cinematic letterbox bars */
-  subWeight?: number; subRise?: boolean; typo?: 'A' | 'B' | 'C'; subsV4?: SubV4[]; stamps?: {from: number; to: number; src: string; x: number; y: number; w: number}[]; flashes?: {t: number; dur?: number; o?: number}[]; bars?: {from: number; to: number; h?: number}[]};
+  subWeight?: number; subRise?: boolean; typo?: 'A' | 'B' | 'C'; subsV4?: SubV4[]; stamps?: {from: number; to: number; src: string; x: number; y: number; w: number}[]; flashes?: {t: number; dur?: number; o?: number}[]; bars?: {from: number; to: number; h?: number}[];
+  /** 2026-12-18 (opt-in, Master Your Position kit, ./e2aPosition): SCAN-READ-EXECUTE phases, shot clocks, series badges */
+  phases?: Phase[]; clocks?: Clock[]; badges?: Badge[]};
 
 // ---------------------------------------------------------------- source -> screen mapping for a reframed video segment
 type Map = {s: number; left: number; top: number; framed: boolean};
@@ -374,7 +377,7 @@ const TitleL: React.FC<{ti: Title; t: number}> = ({ti, t}) => {
         const k = interpolate(t, [ti.from + i * 0.1, ti.from + i * 0.1 + 0.32], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
         return (
           <div key={i} style={{overflow: 'hidden', height: (ti.size ?? 110) * 1.1}}>
-            <div style={{fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: ti.size ?? 110, lineHeight: 1.1, color: ti.accent?.includes(i) ? TH.accent : PAL.white, transform: `translateY(${(1 - k) * 120}px)`, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{l}</div>
+            <div style={{fontFamily: DISPLAY, fontWeight: TY ? TY.displayW : undefined, fontSize: ti.size ?? 110, lineHeight: 1.1, color: ti.accent?.includes(i) ? (ti.accentColor ?? TH.accent) : PAL.white, transform: `translateY(${(1 - k) * 120}px)`, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{l}</div>
           </div>
         );
       })}
@@ -565,6 +568,7 @@ export const E2ACinematic: React.FC<Cinematic> = (p) => {
       })}
       <MarksL marks={p.marks ?? []} segs={p.segs} t={t} W={W} H={H} />
       {(p.trails ?? []).map((tr, i) => (t >= tr.from && t < tr.to ? <TrailL key={i} tr={tr} t={t} W={W} H={H} /> : null))}
+      <PositionKit phases={p.phases} clocks={p.clocks} badges={p.badges} t={t} W={W} />
       {(p.chips ?? []).map((c, i) => (t >= c.from && t < c.to ? <ChipL key={i} c={c} t={t} /> : null))}
       {(p.titles ?? []).map((ti, i) => (t >= ti.from && t < ti.to ? <TitleL key={i} ti={ti} t={t} /> : null))}
       {(p.emph ?? []).map((e, i) => (t >= e.from && t < e.to ? <EmphL key={i} e={e} t={t} /> : null))}

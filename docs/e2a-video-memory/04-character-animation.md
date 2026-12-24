@@ -68,3 +68,16 @@ Reusable basketball movement library (extend `motion-library.v1.json` / `library
 crossover, eurostep, closeout, shuffle, box-out, layup L/R, jump shot); mocap-from-phone pipeline at scale; MPFB rig once
 the ZIPs arrive; cloth bake in a real Blender; defensive footwork set (drop/hedge/ICE stances already partial); full-speed
 movement tests against reference video; teaching overlays tied to body parts (see `05` legLoad / pivotArc).
+
+## 7. Defensive movement rule [OWNER] (2026-12-21, Zone Overload V002)
+"Los defensores deben reaccionar a la posición y trayectoria del atacante, no desplazarse artificialmente hacia
+posiciones preestablecidas." (owner). Applies to every tactical video:
+- A help defender starts at his spot, reacts at the moment the ball beats the first line (trigger from the attacker's
+  track, e.g. `o1_crosses()` in `zoverload/plays_zo.py`), and steps FORWARD straight at the ball, between the ball and the
+  basket (slightly diagonal only if needed). Never a lateral slide to the sideline or a run into empty space.
+- Body: chest to the attacker, knees bent, low, active arms, natural defensive steps, progressive deceleration; contain at
+  ~1 m, never through or onto the attacker. Engine: explosive first steps as 'run', then forced 'shuffle' piece
+  (`play.v33pieces`) + `stance` act facing the attacker from ~0.3 s before the stop.
+- The attacker's path drives the help: a vertical, shallow drive that keeps the pass to the cutter (not a drift to the
+  baseline/sideline). Validate: forward >= 0.8 m (dy >= |dx|), contain distance, help closer to the rim than the ball,
+  pass lane past the helper's rim-side hip (`tools/zo_validate.py`).

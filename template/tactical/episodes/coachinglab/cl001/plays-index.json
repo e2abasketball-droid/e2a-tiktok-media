@@ -1,0 +1,65 @@
+{
+ "cl-hook": {
+  "title": "THE MISTAKE: the top defender stops the ball, #1 forces a contested shot, #2 open on the wing",
+  "duration": 7.877,
+  "marks": {
+   "start": 0.0,
+   "DRIVE_END": 5.437,
+   "FORCED": 5.757,
+   "shot": 5.757,
+   "rim": 6.677,
+   "end": 7.877
+  }
+ },
+ "cl-3v2": {
+  "title": "THE REP: fix the top defender, pass; the back defender leaves the rim, extra pass, layup",
+  "duration": 11.38,
+  "marks": {
+   "start": 0.0,
+   "BALL_STOP": 4.616,
+   "X1_COMMIT": 3.666,
+   "X1_SET": 4.042,
+   "pass1": 4.796,
+   "pass1_c": 5.296,
+   "CATCH1": 5.296,
+   "X2_LEAVES": 5.076,
+   "X2_SET": 6.337,
+   "O2_PICK": 6.699,
+   "O3_CUT": 5.626,
+   "pass2": 6.819,
+   "pass2_c": 7.547,
+   "CATCH2": 7.547,
+   "X1_DROP": 5.116,
+   "layup": 8.145,
+   "layup_in": 8.545,
+   "gather": 7.547,
+   "MAKE": 8.545,
+   "O1_BACK": 8.195,
+   "CUT_TO_2V1": 8.845,
+   "end": 11.38
+  }
+ },
+ "cl-2v1": {
+  "title": "THE CONTINUATION: coach feed, #5 + #4 attack the other basket, #1 sprints back alone; he commits -> pass -> layup",
+  "duration": 9.276,
+  "marks": {
+   "start": 0.0,
+   "X1_BACK": 3.021,
+   "feed": 1.425,
+   "feed_c": 1.765,
+   "FEED_C": 1.765,
+   "BH_STOP": 5.523,
+   "O2_RUN": 1.9,
+   "X1_COMMIT": 4.273,
+   "X1_SET": 5.386,
+   "pass": 5.683,
+   "pass_c": 6.195,
+   "CATCH": 6.195,
+   "layup": 7.676,
+   "layup_in": 8.076,
+   "gather": 7.078,
+   "MAKE": 8.076,
+   "end": 9.276
+  }
+ }
+}

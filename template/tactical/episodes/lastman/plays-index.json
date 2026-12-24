@@ -1,0 +1,60 @@
+{
+ "lm-wrong": {
+  "title": "Too early: the split defender guesses the corner, the wing is open",
+  "duration": 6.647,
+  "marks": {
+   "start": 0.0,
+   "DRIVE": 0.66,
+   "LOWMAN_HELP": 0.92,
+   "LOWMAN_SET": 2.285,
+   "SPLIT_START": 0.98,
+   "SPLIT_SET": 2.229,
+   "FORK": 2.402,
+   "GUESS": 2.402,
+   "kick": 2.952,
+   "kick_c": 3.877,
+   "PASS_WING": 2.952,
+   "WING_CATCH": 3.877,
+   "shot": 4.377,
+   "shot_in": 5.447,
+   "end": 6.647
+  },
+  "calls": [
+   {
+    "t": 1.02,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "lm-right": {
+  "title": "Split two: stay between, read the pass, close out; the low man recovers",
+  "duration": 6.547,
+  "marks": {
+   "start": 0.0,
+   "DRIVE": 0.66,
+   "LOWMAN_HELP": 0.92,
+   "LOWMAN_SET": 2.285,
+   "SPLIT_START": 0.98,
+   "SPLIT_SET": 2.229,
+   "FORK": 2.402,
+   "kick": 2.952,
+   "kick_c": 3.877,
+   "PASS_WING": 2.952,
+   "WING_CATCH": 3.877,
+   "CLOSEOUT": 3.072,
+   "CLOSEOUT_SET": 4.552,
+   "LOWMAN_RECOVER": 3.172,
+   "LOWMAN_HOME": 5.647,
+   "COVERED": 5.647,
+   "end": 6.547
+  },
+  "calls": [
+   {
+    "t": 1.02,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ }
+}

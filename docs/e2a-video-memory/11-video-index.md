@@ -64,3 +64,6 @@ Branch = media repo `claude/...` (short id = `project-thread-<id>`). Voice = nar
 Psychological / mindset content so far = Hide in Games (V1–V4) and the older 2D "self-talk" episode (3 Nov). Hammer
 Screen exists as daily-task plays (`hammer-a-skip`, `hammer-b-rim`) published 15 Nov; no stand-alone premium version.
 "Spain Pick & Roll" = Tactical Studio 15 Nov V02 (`spain-pick-and-roll.json`, plays `spain-a-roll/b-pop`) + Spain PnR 2.0.
+
+## E2A Coaching Lab (new series, 21–22 Dec 2026)
+- E2A-CL-001 Continuous 3v2 (3v2 → 2v1): branch `claude/project-thread-c31ou0`, series standard `coaching-lab/README.md`, code `template/tactical/episodes/coachinglab/`. V002 = MASTER 59.8 s delivered UNPUBLISHED (`media/manual/2026-12-21-coaching-lab-001/`, project files `tactical-studio/E2A_COACHING_LAB_001/`). One Nathaniel take (471 cr), never regenerate.
