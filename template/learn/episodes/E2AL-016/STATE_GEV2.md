@@ -25,3 +25,12 @@ driver, triple, long, m-nobal, m-straight, m-angle).
 1. 33.89–51.9 `stance` side close-up (pitch 60, yaw -75, fov 30): bodies, knees, hands — hardest realism case.
 2. 93.9–105.68 `ctrl` controlled closeout sprint→chop→arrive: footwork and planted-foot drift (known V2.1 weakness 2.5 cm).
 3. 209.55–219.5 `long` long rotation (help + recover, 2 defenders moving): wide camera, readability.
+
+## 24 Dec 00:30Z — bridge run
+- Bridge dd456010 (76rupw): bodies 17/17 after a local engine fix (gev2/ground-reach-fix.patch: reach() past the last frame,
+  play e2al16-driver; sent to the Learn 001 thread). 46/46 shots; ov3 mapped except `pin` (14) and screen `pin` (62) = the
+  teaching labels (not drawn yet).
+- Lint: 20 FAIL 'replay' (Learn reuses a play per chapter). gev2/mark_again.py <edit.json> writes shot.again → 0 FAIL.
+- Commands: python3 tools/gev2/learn/bridge.py <props> --out /tmp/e016full --mix public/e2al016/mix.final.wav;
+  python3 .../gev2/mark_again.py /tmp/e016full/edit.json; /tmp/e016full/run.sh --step 30 (sheet) / run.sh (film).
+- Picture note: stance close-up defender looks more upright, feet narrower than V2 (key point of ch2).
