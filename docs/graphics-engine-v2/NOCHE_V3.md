@@ -31,7 +31,8 @@ caída con gravedad (`motion/flight.py`), brazos después del tiro (`GEV2_SETTLE
 
 ## 3. Reel V002 (la V001 con el motor V3)
 Misma voz, mismos textos, tiempos y montaje. Cambian los cuerpos, dos jugadas (`template/tactical/plays/v3/`, bandejas en carrera), la cámara del primer plano (el balón se ve desde la primera imagen), el aspecto (`--look v3`) y la calidad del
-dibujo. La historia es una variante de cinco líneas: `tools/gev2/pieces/stories/zone-212-two-screens-v2.json`.
+dibujo. La historia es una variante de cinco líneas: `tools/gev2/pieces/stories/zone-212-two-screens-v2.json`; con ella sale el mismo montaje (comprobado: las cámaras difieren como mucho en 1 cm). Única diferencia con
+la película entregada: el arranque, el segundo plano, el plano táctico largo y la tarjeta final se dibujaron antes de existir los banquillos nuevos (`"people": 1`) y no los llevan; en esos cuatro planos no se ven.
 ```bash
 A=/tmp/gev2/anim3; P=template/tactical/plays; S=tools/gev2/pieces/stories/zone-212-two-screens-v2.json; mkdir -p $A
 GEV2_ARMSWING=1 python3 tools/gev2/bodies.py $P/v3/gev2-z212-cut.json $P/v3/gev2-z212-inside.json $P/gev2-z212-three.json --out $A --jobs 3        # unos 2 min y medio
@@ -42,17 +43,19 @@ cd template && GEV2_ATHLETES=/none GEV2_ANIM=$A GEV2_SEQ=/none scripts/gev2-bund
 node scripts/gev2-export.mjs /tmp/v002.json /tmp/v002.mp4 --profile ULTRA --serve /tmp/bundle3        # unos 95 min sin tarjeta gráfica; repetir hasta que termine
 cd .. && GEV2_ANIM=$A python3 tools/gev2/qc/run.py --final --spec /tmp/v002.json --video /tmp/v002.mp4 --out /tmp/v002_qc
 ```
-Con `--profile PRODUCTION` tarda unos 35 minutos y con `--profile PREVIEW` unos 10.
+Con `--profile PRODUCTION` tarda unos 35 minutos y con `--profile PREVIEW` unos 10. Los planos nombrados en `tiers` se dibujan siempre con más imágenes intermedias (bandejas, tiro y manos rápidas), también con otro perfil: para una
+prueba rápida, quitar esa línea de la historia.
 
 ## 4. Versión trial (sin publicar)
 Misma toma de voz (gancho B, grabado con ella el 4 de diciembre), jugadas en espejo, equipaciones cambiadas, otro arranque, otras cámaras y otra música (`cine-09`). Historia: `tools/gev2/pieces/stories/zone-212-two-screens-trial.json`;
 órdenes exactas en `kit/LECTURAS.md`, "La versión trial". Voz: `voice-B.flac`, en la misma carpeta privada que `voice-A.flac`.
 
-## 5. Estado a las 01:20 UTC del 24 de diciembre
+## 5. Estado a las 01:45 UTC del 24 de diciembre
 - V001 publicada por orden del propietario a las 01:06 UTC (Instagram y TikTok). La V002 y la trial **no** se publican sin una orden nueva.
-- V002: dibujándose con el perfil ULTRA (de 01:00 a 02:45 UTC aproximadamente). Entrega: `E2A_OVERNIGHT_GRAPHICS_DEVELOPMENT/05 FINAL RE-RENDER/`.
+- V002: dibujándose con el perfil ULTRA (de 01:00 a 03:05 UTC aproximadamente; 311 de 1.122 fotogramas). Fotogramas sueltos en `/tmp/gev2/v3/out/`; si se corta, la misma orden sigue donde estaba. Entrega: `E2A_OVERNIGHT_GRAPHICS_DEVELOPMENT/05 FINAL RE-RENDER/`.
 - Trial: montada y con el sonido hecho; se dibuja después de la V002 con el perfil PRODUCTION (unos 35 minutos).
 - Comparación V2.1 y V3, muestra y láminas: el otro hilo (carpetas `02`, `03` y `04`).
+- Banquillos y primeras filas nuevos (`Arena.tsx`, `"arena": {"people": 1}`, `EXPERIMENT_LOG_V3_PEOPLE.md`), incluidos en el aspecto `v3`.
 
 ## 6. Después
 1. Pasar `qc/run.py --final` a la V002 y a la trial, abrir fotogramas de las películas terminadas y entregarlas con su `LEEME`.
