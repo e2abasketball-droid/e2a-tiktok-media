@@ -106,7 +106,7 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
 };
 
 export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -410,6 +410,52 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
         const d = at(c, o.defender), v = sub(d, s), dd = len(v);
         if (dd > R + 0.1) seg(g, [s[0] + (v[0] * R) / dd, s[1] + (v[1] * R) / dd], d, 0.04, clamp01((2.2 - dd) / 1.2) > 0.5 ? RED : GOLD, 0.8, 0.3);
       }
+    case 'zoneGrid': {
+      // src/t3d/zone3d.tsx ZoneGridMorph as floor light: one chamfered area per zone defender (cream edge + navy veil), the SELECTED areas
+      // get a live gold edge, warm fill, a fine grid and a soft pulse; areas follow their defender by `follow`, `compress` pulls them to the rim
+      const ids = Object.keys(o.areas ?? {}), sel: string[] = o.select ?? [], red = o.tone === 'red';
+      const live = age >= (o.selectAt ?? 0), stag = o.stagger ?? 0, fol = o.follow ?? 0.8, dim = o.dim ?? 1;
+      const cmp = (o.compress ?? 0) * (o.compressIn ? eo(age / o.compressIn) : 1);
+      g.save();
+      g.beginPath(); g.rect(-7.45, 0.03, 14.9, 13.94); g.clip();
+      ids.forEach((id, i) => {
+        const on = live && sel.includes(id);
+        if (o.only && !on) return;
+        const rv = eo((age - i * stag) / 0.35);
+        if (rv <= 0.001) return;
+        let [x0, x1, y0, y1] = o.areas[id] as number[];
+        let dx = 0, dy = 0;
+        if (fol > 0) { const now = at(c, id), b = at(c, id, o.base ?? 0); dx = fol * (now[0] - b[0]); dy = fol * (now[1] - b[1]); }
+        let cx = (x0 + x1) / 2 + dx, cy = (y0 + y1) / 2 + dy;
+        const hw = ((x1 - x0) / 2) * (1 + Math.min(0.15, Math.abs(dx) * 0.04)), hh = ((y1 - y0) / 2) * (1 + Math.min(0.15, Math.abs(dy) * 0.04));
+        cx += (0 - cx) * 0.25 * cmp; cy += (1.575 - cy) * 0.25 * cmp;
+        const ch = Math.min(0.45, hw * 0.3, hh * 0.3), m = 0.08;   // chamfer, inner margin (neighbours share an edge)
+        const a0 = cx - hw + m, a1 = cx + hw - m, b0 = cy - hh + m, b1 = cy + hh - m;
+        const poly: V2[] = [[a0 + ch, b0], [a1 - ch, b0], [a1, b0 + ch], [a1, b1 - ch], [a1 - ch, b1], [a0 + ch, b1], [a0, b1 - ch], [a0, b0 + ch]];
+        const k = g.globalAlpha;
+        g.globalAlpha = k * rv * (on ? 1 : 0.85 * dim);
+        if (on) {
+          const pl = 0.85 + 0.15 * Math.sin(age * 4.2);
+          zone(g, poly, {color: red ? '#FF6A55' : '#FFC447', fill: 0.2 * pl, width: 0.075, glow: 0.8});
+          g.save(); zone(g, poly, {fill: 0, width: 0}); g.clip();
+          g.beginPath();
+          for (let x = a0; x <= a1; x += 0.6) { g.moveTo(x, b0); g.lineTo(x, b1); }
+          for (let y = b0; y <= b1; y += 0.6) { g.moveTo(a0, y); g.lineTo(a1, y); }
+          g.globalAlpha = k * rv * 0.22; g.strokeStyle = red ? '#FF6A55' : '#FFC447'; g.lineWidth = 0.025; g.stroke();
+          g.restore();
+          g.globalAlpha = k * rv;
+        } else {
+          zone(g, poly, {color: red ? RED : '#13284D', fill: 0.3, width: 0});
+          zone(g, poly, {color: red ? RED : '#FFF1D2', fill: 0, width: 0.045, glow: 0.3});
+        }
+        const txt = o.labels?.[id];
+        if (txt && (!o.labelsSelectedOnly || on)) {
+          const pos = o.labelPos?.[id] ?? 'c', ly = pos === 'hi' ? b1 - 0.55 : pos === 'lo' ? b0 + 0.55 : (b0 + b1) / 2;
+          label(g, txt, (a0 + a1) / 2, ly, o.labelSize ?? 0.42, {color: on ? GOLD : WHITE, yaw: o.labelYaw ?? c.yaw});
+        }
+        g.globalAlpha = k;
+      });
+      g.restore();
       return;
     }
     default:
