@@ -9,9 +9,10 @@ export type Place = {dx: number; dy: number; at: 'head' | 'feet'; cost: number; 
 const hit = (x: number, y: number, w: number, h: number, c: Circle) => { const dx = Math.max(0, Math.abs(x - c.x) - w / 2), dy = Math.max(0, Math.abs(y - c.y) - h / 2); return Math.max(0, 1 - Math.hypot(dx, dy) / Math.max(1, c.r)); };
 
 /** w, h = size of the word in px; S = the same moment list for every candidate */
-export const placeLabel = (S: Sample[], w: number, h: number, safe: Safe = SAFE): Place => {
-  const g = h * 0.5 + 34, s = w / 2 + 44, C: [number, number, 'head' | 'feet', number][] = [[0, -g, 'head', 0], [0, -g - 46, 'head', 0.35], [s * 0.62, -g - 8, 'head', 0.5], [-s * 0.62, -g - 8, 'head', 0.5], [0, -g - 110, 'head', 0.8],
-    [s, -g + 26, 'head', 0.8], [-s, -g + 26, 'head', 0.8], [s + 14, 34, 'head', 1.1], [-s - 14, 34, 'head', 1.1], [0, h * 0.5 + 46, 'feet', 1], [s, h * 0.5 + 20, 'feet', 1.3], [-s, h * 0.5 + 20, 'feet', 1.3], [0, h * 0.5 + 110, 'feet', 1.5], [s, -g - 130, 'head', 1.4], [-s, -g - 130, 'head', 1.4], [0, -g - 190, 'head', 1.6], [s + 90, -g - 60, 'head', 1.05], [-s - 90, -g - 60, 'head', 1.05]];
+/** u (opt-in, default 1): scale of the fixed gaps, for small words of a 16:9 lesson (E2A Learn pins) */
+export const placeLabel = (S: Sample[], w: number, h: number, safe: Safe = SAFE, u = 1): Place => {
+  const g = h * 0.5 + 34 * u, s = w / 2 + 44 * u, C: [number, number, 'head' | 'feet', number][] = [[0, -g, 'head', 0], [0, -g - 46 * u, 'head', 0.35], [s * 0.62, -g - 8, 'head', 0.5], [-s * 0.62, -g - 8, 'head', 0.5], [0, -g - 110 * u, 'head', 0.8],
+    [s, -g + 26 * u, 'head', 0.8], [-s, -g + 26 * u, 'head', 0.8], [s + 14 * u, 34 * u, 'head', 1.1], [-s - 14 * u, 34 * u, 'head', 1.1], [0, h * 0.5 + 46 * u, 'feet', 1], [s, h * 0.5 + 20 * u, 'feet', 1.3], [-s, h * 0.5 + 20 * u, 'feet', 1.3], [0, h * 0.5 + 110 * u, 'feet', 1.5], [s, -g - 130 * u, 'head', 1.4], [-s, -g - 130 * u, 'head', 1.4], [0, -g - 190 * u, 'head', 1.6], [s + 90 * u, -g - 60 * u, 'head', 1.05], [-s - 90 * u, -g - 60 * u, 'head', 1.05]];
   let best: Place | null = null;
   for (const [dx, dy, at, base] of C) {
     let c = base, hits = 0, out = 0;

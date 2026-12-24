@@ -27,6 +27,9 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OV3_TS = os.path.join(REPO, 'template', 'src', 'gev2', 'learn', 'ov3.ts')
 
 
+# tone of an E2ALearn pin -> colour role of a gev2 word (floorLayer.ts Palette)
+PIN_ROLE = {'gold': 'attack', 'tag': 'attack', 'white': 'space', 'red': 'error', 'tagRed': 'error'}
+
 def supported():
     src = open(OV3_TS).read()
     m = re.search(r'SUPPORTED = \[(.*?)\];', src, re.S)
@@ -127,6 +130,7 @@ def main():
     skipped, screen_skipped, counted = {}, {}, {}
     over = json.loads(a.overrides)
     eshots = []
+    counted_pins = [0]
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -139,10 +143,22 @@ def main():
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
+        labels = []
         for it in s.get('screen', []) or []:
+            if it.get('type') == 'pin' and it.get('player') in pl.get('tracks', {}):
+                # E2ALearn pin (word over a player, shot-local seconds) -> gev2 word in the scene above the DRAWN body (vfx/labels.ts)
+                labels.append({'text': it['text'], 'on': it['player'], 'kind': 'stand', 'role': PIN_ROLE.get(it.get('tone', 'gold'), 'attack'),
+                               'clip': [round(max(0.0, it['from']), 4), round(min(dur, it['to']), 4)], 'in': 0.2, 'out': 0.2,
+                               # cap height on the 1920 wide picture ~0.93 x the pin font size (28 -> 26 px); px is counted on a 1080 wide frame
+                               'px': round(it.get('size', 28) * 0.93 * 1080 / 1920, 2), 'exact': True})
+                counted_pins[0] += 1
+                continue
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
-                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'], **({'labels': labels} if labels else {}),
+                # a Learn lesson shows the same teaching play again in later chapters on purpose (same remap as E2ALearn): the reel rule
+                # "a replay needs a mark" stays a WARN with this reason instead of failing the export
+                'again': 'E2A Learn: the lesson shows the same teaching play again in a new chapter (as the approved E2ALearn master)'}
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
@@ -189,6 +205,7 @@ def main():
            '| ov3 type | items | mapped |', '|---|---|---|']
     rep += ['| %s | %d | %s |' % (k, n, 'no (skipped)' if k in skipped else 'yes') for k, n in sorted(counted.items(), key=lambda kv: -kv[1])]
     rep += ['', 'Learn 2D items: %d (layer `learn`, same components as E2ALearn).' % len(items)]
+    rep += ['', 'shot.screen pins mapped to scene words (spec.labels): %d' % counted_pins[0]]
     if screen_skipped:
         rep += ['', 'shot.screen items NOT mapped yet: ' + ', '.join('%s %d' % kv for kv in screen_skipped.items())]
     if skipped:

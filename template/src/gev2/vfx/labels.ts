@@ -12,7 +12,7 @@ import {placeLabel, SAFE} from './place';
 import {LIMIT, NOW} from './lines';
 
 /** on = player, point of the floor or 'ball'; kind stand (above a player) or floor; px = cap height for a 1080 wide frame, never under the px of the profile (lines.ts: 56 tactical, 64 social) */
-export type LabelItem = {text: string; beat?: string; on: string | number[]; kind?: 'stand' | 'floor'; clip?: [number, number]; t0?: number; t1?: number; role?: keyof Palette; px?: number; in?: number; out?: number; at?: 'head' | 'feet'; dx?: number; dy?: number};
+export type LabelItem = {text: string; beat?: string; on: string | number[]; kind?: 'stand' | 'floor'; clip?: [number, number]; t0?: number; t1?: number; role?: keyof Palette; px?: number; /** opt-in (E2A Learn 16:9 pins): px is used as given, below the reel minimum; gaps and stem scale with it */ exact?: boolean; in?: number; out?: number; at?: 'head' | 'feet'; dx?: number; dy?: number};
 export const MIN_PX = LIMIT.px;
 const CAP = 0.86, FS = 150, PAD = 60;
 /** glyphs in white on a soft dark halo (light floors: navy on a light halo) and the small rule under them */
@@ -76,7 +76,7 @@ export class Labels {
   }
   private px(cam: THREE.PerspectiveCamera, p: THREE.Vector3) { const v = p.clone().project(cam); return {x: (v.x * 0.5 + 0.5) * 1080, y: (0.5 - v.y * 0.5) * 1080 * (this.e.H / this.e.W)}; }
   private build(it: LabelItem): One {
-    const {pal, ink, anim} = this.e, T = texture(it.text, ink > 0.5 ? pal.ink : '#FFFFFF', pal[it.role ?? 'attack'], ink), px = Math.max(MIN_PX, NOW.p.px, it.px ?? 60);
+    const {pal, ink, anim} = this.e, T = texture(it.text, ink > 0.5 ? pal.ink : '#FFFFFF', pal[it.role ?? 'attack'], ink), px = it.exact && it.px ? it.px : Math.max(MIN_PX, NOW.p.px, it.px ?? 60);
     const [a, b] = this.life(it), S: Sample[] = [], ids = Object.keys(anim.players), scale = this.e.H / this.e.W;
     it.clip = [a, b];
     if (it.kind !== 'floor') for (let i = 0; i < 7; i++) {
@@ -91,7 +91,7 @@ export class Labels {
       const taken = this.L.filter((o) => o.it.kind !== 'floor' && o.it.clip![0] < b && o.it.clip![1] > a && cs >= o.it.clip![0] && cs <= o.it.clip![1]).map((o) => { const A = o.place.at, q = typeof o.it.on === 'string' && A === 'head' ? this.px(cam, this.top(o.it.on, t)) : this.px(cam, new THREE.Vector3(...P3([...this.foot(o.it.on, t), 0]))), w = o.T.tw * o.px + 24, h = o.px + 30; return [q.x + o.place.dx - w / 2, q.y + o.place.dy - h / 2, q.x + o.place.dx + w / 2, q.y + o.place.dy + h / 2]; });
       S.push({x: top.x, y: top.y, fx: F.x, fy: F.y, avoid, soft, taken});
     }
-    const place: Place = it.dx !== undefined || it.dy !== undefined || !S.length ? {dx: it.dx ?? 0, dy: it.dy ?? 0, at: it.at ?? 'head', cost: 0, hits: 0, out: 0} : placeLabel(S, T.tw * px + 10, px + 26, {...SAFE, y1: SAFE.y1 * (scale / (16 / 9)), y0: SAFE.y0 * (scale / (16 / 9))});
+    const place: Place = it.dx !== undefined || it.dy !== undefined || !S.length ? {dx: it.dx ?? 0, dy: it.dy ?? 0, at: it.at ?? 'head', cost: 0, hits: 0, out: 0} : placeLabel(S, T.tw * px + 10, px + 26 * (it.exact ? px / MIN_PX : 1), {...SAFE, y1: SAFE.y1 * (scale / (16 / 9)), y0: SAFE.y0 * (scale / (16 / 9))}, it.exact ? Math.min(1, px / MIN_PX) : 1);
     if (place.hits || place.out > 4) console.log(`gev2 label "${it.text}": ${place.hits} overlaps with a face, the ball or the net, ${place.out.toFixed(0)} px outside the safe area`);
     const m = new THREE.MeshBasicMaterial({map: T.t, transparent: true, depthWrite: false, toneMapped: false, depthFunc: it.kind === 'floor' ? THREE.LessEqualDepth : THREE.AlwaysDepth, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8});
     m.color.setScalar(ink > 0.5 ? 1 : 1.7);
@@ -145,7 +145,7 @@ export class Labels {
       o.g.scale.setScalar(o.px * wpp);
       if (o.stem && o.sm) {
         // thin line from the word to the head, also when the word had to step aside; it grows out of the word
-        const x = o.place.dx, y = -o.place.dy - rise - o.px * 0.5 - 34, n = Math.hypot(x, y) || 1, L = Math.max(0, n) * k, m = 8 + (y * (n - L / 2)) / n;
+        const x = o.place.dx, y = -o.place.dy - rise - o.px * 0.5 - 34 * (o.it.exact ? Math.min(1, o.px / MIN_PX) : 1), n = Math.hypot(x, y) || 1, L = Math.max(0, n) * k, m = 8 + (y * (n - L / 2)) / n;
         o.stem.visible = L > 6 && y > 6;
         o.stem.position.copy(base).addScaledVector(R, ((x * (n - L / 2)) / n) * wpp).addScaledVector(U, m * wpp);
         o.stem.quaternion.copy(o.g.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.atan2(-x, y)));
