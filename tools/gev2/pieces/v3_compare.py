@@ -48,7 +48,7 @@ SCENES = [
     ('bench', 'shot', 'Shot', 'Catch, closeout, shot, net', 'REAL SPEED'),
     ('bench', 'dunk', 'Finish', 'Catch, take-off, wrists before the dunk, landing', 'REAL SPEED'),
     ('reel', (0, 0.0, 2.4), 'Run', 'Reel play: two screens; O1 runs round the first', 'REAL SPEED'),
-    ('close', 'lunge', 'Still open', "O1's long step round the screen, thigh touch at 7.97 s", 'HALF SPEED'),
+    ('close', 'lunge', 'Still open', "O1's first step round the screen is still long (open); the thigh touch at 7.97 s is gone in V3", 'HALF SPEED'),
     ('reel', (7, 0.0, 2.8), 'Three', 'Last dribble, feet, wrist, arc, net', 'REAL SPEED'),
     ('reel', (10, 0.0, 2.3), 'Inside', 'The screener takes the paint and finishes', 'REAL SPEED'),
     ('reel', (3, 2.5, 8.5), 'Full play', 'Ten men, court, crowd: the whole zone moves', 'SAME TIME MAP'),
