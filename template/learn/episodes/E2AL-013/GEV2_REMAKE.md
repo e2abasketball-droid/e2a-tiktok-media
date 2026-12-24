@@ -102,3 +102,8 @@ skipclate 4.82 · reb 10.53 · rebbad 9.02 (rebound jump at apex, kick-out; neve
   holder foot shuffles (TRAVEL 0.25-0.39 m) left to the shared M2 fix. No team colour named in voice or titles.
   Sheet 1/60 OK (chapters, pins, respMap, trapZone, verdicts, summary, outro). FULL RENDER started 01:12Z, ~1.7 s/fr (+holds), ETA ~07:15Z.
   Work dir (cloud disk only): /home/user/work013/full (edit.json, anim, bundle, video.mp4.frames).
+
+## 24 Dec 09:20Z · DONE
+- Full render finished (124.5 min last segment run; one exporter stall at 8,821 resumed with run.sh, no frames lost). 11,614 frames, joinsOk.
+- Final = video.mp4 + V6 AAC stream-copied (-c copy, +faststart): −14.8 LUFS, TP −1.3, LRA 6.0. flash.py PASS (max 2/s).
+- Pushed to e2a-learn-masters branch claude/project-thread-5v9k4z as e2al-013/E2AL-013_the-1-3-1-zone-defense_master_V7.mp4, sha256 30b87a79…3fad8a verified after download. PR #18 into claude/project-thread-gjv0re. V6 kept. Not published.
