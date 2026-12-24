@@ -51,3 +51,5 @@ bash /tmp/e026/run.sh --step 30 --force     # sheet; without --step = film; --fo
 - 24 Dec 00:35Z: full sheet (384 frames, step 30) OK: 13 chapters, cards, captions, mistakes, takeaways, outro all drawn; floor graphics in the far half.
   Bodies: final ball errors 0-5 per play (gev2 judge WARNs on pass speed), 0 overlapping bodies. Missing: 98 shot.screen pins (bridge, 001 thread).
   Render speed 1.3-2.5 s/frame -> full film 11,515 frames about 4-6 h. Waiting for V3 freeze (~05:00Z) and pins before the full render.
+- 24 Dec 00:55Z: merged bridge FINAL cadee60c (V3 engine frozen 00:30Z, pins = learnPins, shot.again so no --force, kits attack white/gold vs navy defence). Re-baked all 22 plays in V3 (final ball errors 0 in 17 of 22, max 3). Sample of 05-swing with pins OK.
+  Voice and captions never name a team colour (checked). FULL RENDER started 01:00Z: bash /tmp/e026/run.sh (resumes from /tmp/e026/video.mp4.frames if cut; if /tmp is lost, rerun bridge then run.sh).
