@@ -13,4 +13,7 @@ Goal: same lesson, same Nathaniel take, same tactics and V2 corrections; new pic
 - Bridge: final cadee60c merged (V3 frozen engine b1vo7c e1632b5a); 024 additions 383e2748 (ov3 pin, zoneGrid, shot.again) absorbed.
 - 24 Dec ~02:10Z: V3 re-bake 19 plays, ball errors final 0 (V2.1 had 4); V3 sheet (363 pictures) reviewed OK, lint 25 WARN replay only.
 - Full render: `python3 tools/gev2/learn/bridge.py <props> --out /tmp/e024v3 --mix <mix>` then `/tmp/e024v3/run.sh` (resumes; ~3 s/frame).
-- Status: [x] bridge  [x] sheet  [ ] full render  [ ] QC  [ ] masters PR
+- 24 Dec 09:45Z DONE: full render 10,878 frames, joins OK (12 stale step-30 sheet pictures 3660-3990 were 0.5 s off: deleted and redrawn).
+  Master 362.6 s, -14.4 LUFS, TP -1.5, sha256 a1f14fef719b57aa…, audio = V2 mix. e2a-learn-masters PR #24 (pm6iks -> gjv0re), fresh-download sha verified.
+- Lesson: never let two exporters run on the same frames dir (a retry loop around run.sh re-ran after JOIN FAILED and clobbered video.mp4).
+- Status: [x] bridge  [x] sheet  [x] full render  [x] QC  [x] masters PR (awaiting owner)
