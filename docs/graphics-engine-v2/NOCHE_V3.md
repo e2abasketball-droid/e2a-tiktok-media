@@ -32,9 +32,9 @@ caída con gravedad (`motion/flight.py`), brazos después del tiro (`GEV2_SETTLE
 ## 3. Reel V002 (la V001 con el motor V3)
 Misma voz, mismos textos, tiempos y montaje. Cambian los cuerpos, dos jugadas (`template/tactical/plays/v3/`, bandejas en carrera), la cámara del primer plano (el balón se ve desde la primera imagen), el aspecto (`--look v3`) y la calidad del
 dibujo. La historia es una variante de cinco líneas: `tools/gev2/pieces/stories/zone-212-two-screens-v2.json`; con ella sale el mismo montaje (comprobado: las cámaras difieren como mucho en 1 cm). Tres diferencias con
-la película entregada: el arranque, el segundo plano, el plano táctico largo y la tarjeta final no llevan los banquillos nuevos (`"people": 1`); y los planos bajos (la promesa, los tres finales, el
-resumen y la tarjeta) se dibujaron con el reflejo de los focos también sobre la pintura. El aspecto `v3` de ahora lo deja solo en la madera y solo con la cámara baja (`banks.paint` y `banks.high` a 0, `EXPERIMENT_LOG_V3_COURT.md`, C27 a C30);
-y la tela oscura mate (`body.matte`, `EXPERIMENT_LOG_V3_CLOSE.md`, CB-13) solo está desde el segundo 16,1, el primer final. Lo mismo con una sola orden, que sigue donde estaba si se corta:
+la película entregada, porque el aspecto `v3` siguió mejorando mientras se dibujaba: el arranque, el segundo plano y el plano táctico largo no llevan los banquillos nuevos (`"people": 1`; en esos planos no se ven); la promesa, los dos
+primeros finales y el resumen conservan el reflejo de los focos también sobre la pintura (con la cámara tan baja no hace manchas; el aspecto de ahora lo deja solo en la madera, `banks.paint` y `banks.high` a 0, `EXPERIMENT_LOG_V3_COURT.md`,
+C27 a C30); y el plano táctico largo no lleva la tela oscura mate (`body.matte`, `EXPERIMENT_LOG_V3_CLOSE.md`, CB-13). Lo mismo con una sola orden, que sigue donde estaba si se corta:
 `python3 tools/gev2/pieces/make_reel.py tools/gev2/pieces/stories/zone-212-two-screens-v2.json --voice voice-A.flac --plays template/tactical/plays/v3 --out /tmp/reel --profile ULTRA`. Por pasos:
 ```bash
 A=/tmp/gev2/anim3; P=template/tactical/plays; S=tools/gev2/pieces/stories/zone-212-two-screens-v2.json; mkdir -p $A
@@ -53,15 +53,16 @@ prueba rápida, quitar esa línea de la historia.
 Misma toma de voz (gancho B, grabado con ella el 4 de diciembre), jugadas en espejo, equipaciones cambiadas, otro arranque, otras cámaras y otra música (`cine-09`). Historia: `tools/gev2/pieces/stories/zone-212-two-screens-trial.json`;
 órdenes exactas en `kit/LECTURAS.md`, "La versión trial". Voz: `voice-B.flac`, en la misma carpeta privada que `voice-A.flac`.
 
-## 5. Estado a las 02:55 UTC del 24 de diciembre
+## 5. Estado al final de la noche
 - V001 publicada por orden del propietario a las 01:06 UTC (Instagram y TikTok). La V002 y la trial **no** se publican sin una orden nueva.
-- V002: dibujándose con el perfil ULTRA; termina hacia las 03:40 UTC. Tras la revisión a ciegas se repitieron los planos vistos desde arriba (niebla sobre la pintura azul) y, desde las 02:49, los finales con la tela oscura mate.
-  Montaje `/tmp/gev2/v3/reel/v002d.json`, paquete `/tmp/gev2/bundle/v002e`, fotogramas en `/tmp/gev2/v3/out/`; si se corta, la misma orden (con `--keep`) sigue donde estaba. Entrega: `E2A_OVERNIGHT_GRAPHICS_DEVELOPMENT/05 FINAL RE-RENDER/`.
-- Trial: montada y con el sonido hecho; se dibuja después de la V002 con el perfil ULTRA (unos 75 minutos; con PRODUCTION, 35). Montaje `/tmp/gev2/v3/trial/trial_d.json`, paquete `/tmp/gev2/bundle/trm`.
-- Comparación a ciegas (tres revisores automáticos, diez parejas de fotogramas): 27 de 30 respuestas para la V3.
-- Comparación V2.1 y V3, muestra y láminas: el otro hilo (carpetas `02`, `03` y `04`).
-- Banquillos y primeras filas nuevos (`Arena.tsx`, `"arena": {"people": 1}`, `EXPERIMENT_LOG_V3_PEOPLE.md`), incluidos en el aspecto `v3`.
+- V002: terminada en ULTRA y comprobada a las 04:24 UTC (1.122 fotogramas, 37,4 s, −14,0 LUFS, pico −2,1 dB; control final sin fallos de imagen, parpadeo, sonido, balón ni baloncesto; dos defectos de cámara que ya tenía la V001). Entrega: `E2A_OVERNIGHT_GRAPHICS_DEVELOPMENT/05 FINAL RE-RENDER/`; el montaje exacto está en su `PROYECTO_EDITABLE/`.
+- Trial: se dibuja en ULTRA con `make_reel.py` desde las 04:23 UTC (1.087 fotogramas, 36,2 s); si la carpeta no tiene la película, repetir la orden del apartado 3 con la historia trial y `--end follow`. Entrega: `05 FINAL RE-RENDER/VERSION_TRIAL/`.
+- Comparación a ciegas (tres revisores automáticos, diez parejas de fotogramas): 27 de 30 respuestas para la V3. Sus dos quejas contra la V3 (niebla de los focos sobre la pintura y pantalón azul con brillo de látex) se corrigieron después.
+- Rúbrica del encargo: V2.1 63,75 y V3.0 71,25 sobre 100 (media de dos valoraciones internas). La V3.0 queda como **candidata**; la estable sigue siendo la V2.1 (`gev2-v2.1`, `b48dbcb`) hasta que el propietario la vea en movimiento.
+- Comparación V2.1 y V3, muestra y láminas: el otro hilo (carpetas `02`, `03` y `04`). Informe: carpeta `06 REPORT`.
 
 ## 6. Después
-1. Pasar `qc/run.py --final` a la V002 y a la trial, abrir fotogramas de las películas terminadas y entregarlas con su `LEEME`.
-2. Puntuar V2.1 y V3 con la rúbrica de 100 puntos del encargo (V2.1 = 65), informe en `06 REPORT` y mensaje final con las once respuestas.
+1. Que el propietario y un entrenador vean la V002, la trial y la muestra en el móvil: nadie ha juzgado todavía el movimiento.
+2. Defensor superado: paso de recuperación, frenada y cierre al tirador. Es lo que más separa el resultado de un partido real.
+3. Agarre del balón, hombro con el brazo arriba y rodilla muy flexionada.
+4. Probar el motor en un ordenador con tarjeta gráfica (`NEXT_ACTIONS.md`, punto 6).
