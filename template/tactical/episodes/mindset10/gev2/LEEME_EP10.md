@@ -1,7 +1,7 @@
 # EP10 con el motor nuevo: listo para dibujar
 
 Base: V1 (59,2 s; no V2 FAST). 10 planos, 1374 imágenes (unos 13 minutos a 0,55 s por imagen, más unos 44 s de arranque por plano).
-Motor en `3b3cfd80`. Gestos: `gestos_mindset_v2.zip` (la primera versión giraba la cabeza al lado contrario).
+Motor en `3b3cfd80`. Gestos: `gestos_mindset_v3.zip` (guía `GUIA_OTROS_VIDEOS_v3.md`). Los `.anim.json` de `anim_ep10/` ya llevan los gestos de la v3.
 
 ## Pasos en el equipo (tras `. ./env.sh`; cada trabajo pesado con `render.lock`)
 1. `plays/*-g.json` a `repo/template/tactical/plays/`; `anim_ep10/*.anim.json` a `$WROOT/anim_ep10` (comprobar `MD5.txt`). Los cuerpos ya llevan los gestos: **no hace falta calcular nada**.
@@ -33,4 +33,4 @@ Si se cambian: editar `mkplays.py`, ejecutarlo sobre las jugadas originales de `
 - Balón con gestos: `ep10-fail-g` 0 errores, `xout2-g` 0, `ep10-listen-g` 1 (segundo 1,6; ese tramo no sale en el vídeo). Cuerpos superpuestos: 0.
 - 10 imágenes de s4 y s6 y 5 de los demás planos con los gestos y dorsales finales.
 - El control de cámara sigue dando FAIL: jugadores pequeños (8–10 % de alto, como en la V1), "cámara en la grada" en s4 y s6 (no tapa nada) y algún jugador secundario cortado.
-- Sin ver aún en movimiento: la negación con la cabeza es de espaldas y puede leerse poco; el antebrazo abre rápido al empezar las palmas.
+- Sin ver aún en movimiento: la negación con la cabeza es de espaldas y en las imágenes fijas apenas se nota; mirarla en el plano 4 ya dibujado.
