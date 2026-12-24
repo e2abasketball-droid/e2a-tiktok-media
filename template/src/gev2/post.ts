@@ -14,9 +14,12 @@ export type Tier = {
    *  and AO once, on the mean of the sub-frames with the depth of the middle one (it goes last) */
   share?: boolean;
   /** with `share`: the shadow maps are drawn for the first sub-frame only */
+  /** V3 round 3 (ULTRA_ADAPT): the number of sub-frames follows the measured screen motion of the frame (World.adapt): about `px` pixels of a 1080 px wide
+   *  frame between two sub-frames, `min`..`max` sub-frames; past `max` the shutter closes instead, so a fast camera turn never shows separate copies */
+  adapt?: {px: number; min: number; max: number};
   shareShadow?: boolean;
 };
-export const TIERS: Record<'DEVELOPMENT' | 'PRODUCTION' | 'CINEMATIC_GL' | 'ULTRA', Tier> = {
+export const TIERS: Record<'DEVELOPMENT' | 'PRODUCTION' | 'CINEMATIC_GL' | 'ULTRA' | 'ULTRA_ADAPT', Tier> = {
   /** motion and camera checks */
   DEVELOPMENT: {id: 'DEVELOPMENT', ss: 0.6, msaa: 4, shadowMap: 1024, blocker: 6, taps: 10, reflect: 0.25, ao: false, bloom: 4, dof: 'off', sub: 1, shutter: 0, crowd: 0.6, anisotropy: 4},
   /** default for finished reels */
@@ -25,6 +28,8 @@ export const TIERS: Record<'DEVELOPMENT' | 'PRODUCTION' | 'CINEMATIC_GL' | 'ULTR
   CINEMATIC_GL: {id: 'CINEMATIC_GL', ss: 1, msaa: 4, shadowMap: 3072, blocker: 12, taps: 24, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'gather', sub: 12, shutter: 0.5, crowd: 1, anisotropy: 8},
   /** V3: real motion blur a night can pay for (opt-in, `--tier ULTRA`): 5 jittered sub-frames over a 126 degree shutter (0.35: at 0.5 a sprinting head shows
    *  copies with only 5 samples) that share shadow maps, floor mirror and AO. No MSAA: the 5 jittered sub-frames are the anti-aliasing (same edges as MSAA 4 by eye) */
+  /** V3 round 3 (opt-in, `--tier ULTRA_ADAPT`): ULTRA whose sub-frame count (4..8) and shutter follow the screen motion, so slow shots cost less and fast ones show no copies */
+  ULTRA_ADAPT: {id: 'ULTRA_ADAPT', ss: 1, msaa: 0, shadowMap: 2048, blocker: 10, taps: 20, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'gather', sub: 5, shutter: 0.35, crowd: 1, anisotropy: 8, share: true, shareShadow: true, adapt: {px: 2, min: 4, max: 8}},
   ULTRA: {id: 'ULTRA', ss: 1, msaa: 0, shadowMap: 2048, blocker: 10, taps: 20, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'gather', sub: 5, shutter: 0.35, crowd: 1, anisotropy: 8, share: true, shareShadow: true},
 };
 
@@ -65,7 +70,9 @@ const STANDS = `uniform vec3 uC, uF, uR, uU; uniform float stands, standsNear;
 const standsU = () => ({uC: {value: new THREE.Vector3()}, uF: {value: new THREE.Vector3()}, uR: {value: new THREE.Vector3()}, uU: {value: new THREE.Vector3()}, stands: {value: 0}, standsNear: {value: 0}});
 export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; court: {u: Record<string, {value: any}>}; grade: Grade; focus?: Focus; /** blur radius outside the court, in screen widths */ stands?: number; /** 0..1, V3: more of it where the stands are near the lens (STANDS) */ standsNear?: number; seed: number; reflect: boolean;
   /** called for each sub-frame with the time offset in -0.5..0.5 of the shutter; CINEMATIC_GL only */
-  sub?: (offset: number) => void};
+  sub?: (offset: number) => void;
+  /** sub-frames of this frame (ULTRA_ADAPT); the tier's `sub` otherwise */
+  n?: number};
 
 /** what a frame shows instead of the picture; 'mask' belongs to legibility.py, the others are for compositing (EDIT.md) */
 export type PassName = 'mask' | 'team' | 'id' | 'depth';
@@ -321,18 +328,18 @@ export class Pipeline {
     if (tier.sub > 1 && o.sub && this.acc && tier.share) {
       // ULTRA: accumulate the HDR beauty of every sub-frame, the middle one last; then write the mean back into the beauty target (its depth = the middle
       // sub-frame stays) and run AO once on it
-      const cam = o.camera, W = this.beauty.width, H = this.beauty.height, mid = tier.sub >> 1, A = this.mAcc.uniforms as any;
+      const N = Math.max(1, Math.round(o.n ?? tier.sub)), cam = o.camera, W = this.beauty.width, H = this.beauty.height, mid = N >> 1, A = this.mAcc.uniforms as any;
       gl.setRenderTarget(this.acc);
       gl.setClearColor(0x000000, 0);
       gl.clear();
-      for (let j = 0; j < tier.sub; j++) {
-        const i = j === tier.sub - 1 ? mid : j >= mid ? j + 1 : j;
-        o.sub((i + 0.5) / tier.sub - 0.5);
+      for (let j = 0; j < N; j++) {
+        const i = j === N - 1 ? mid : j >= mid ? j + 1 : j;
+        o.sub((i + 0.5) / N - 0.5);
         cam.setViewOffset(W, H, ((i * 0.754877666) % 1) - 0.5, ((i * 0.569840296) % 1) - 0.5, W, H);
         this.view(o, null, j === 0, j === 0 || !tier.shareShadow);
         const au: boolean = gl.autoClear;
         gl.autoClear = false;
-        A.t.value = this.beauty.texture; A.k.value = 1 / tier.sub;
+        A.t.value = this.beauty.texture; A.k.value = 1 / N;
         this.pass(this.mAcc, this.acc);
         gl.autoClear = au;
       }
