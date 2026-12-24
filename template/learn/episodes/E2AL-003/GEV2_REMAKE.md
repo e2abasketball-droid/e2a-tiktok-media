@@ -102,3 +102,9 @@ Overlays learn[]: 106 (intro 1, point 4, chapter 8, caption 47, badge 17, verdic
 - Limpias (0 errores de balón, 0 cuerpos solapados): c2-bad, c3-late, c5-drop, c6-help, m-angle, m-moving, r1, r3.
 - Solapes leves: c3-early 2, c5-hedge 2, c5-switch 2 fotogramas. Solapes a revisar: g1 20, r2 16, g2 6, g3 6 (contacto del bloqueo de O2 sobre X5 / cierre de X5).
 - Errores de balón (1 cada una): c5-slip PENETRATION 4,3 cm en el aro a 3,13 s; g3 SNAP pase de O1 a 4,65 s; TRAVEL (pie de pivote que vuelve a apoyar 0,27–0,34 m más lejos) de O1 en m-norelocate 3,4 s, m-rollstop 3,4 s, m-static 3,2 s y de X2 en m-predetermine 3,23 s.
+
+## Final engine (24 Dec ~01:30 UTC)
+- Branch = ea4muq + V4 episode + frozen V3 (3c45fd8) + final Learn bridge cadee60c (learnPins, pivot lock, kits whiteGold/navy). bridge.py is the shared one (own vfx-label pins dropped so the 30 lessons look alike).
+- Bake (V3 + pivot lock), 20 plays: final ball errors 0 except m-norelocate, m-rollstop, m-static = 1 TRAVEL each, all after the play time the edit shows (remap ends 3.2-3.6 s, relanding 3.78-4.55 s). m-predetermine now clean. Overlapping bodies: 16 plays 0, max 3 frames.
+- Spot frames 180/600/1440/5100/7830 compared with V4: same moments, captions and chapters; corners filled. Court has no dashed half of the free-throw circle (current FIBA court; engine look, not changed).
+- Full render: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-003/e2al003.props.json --out /tmp/e003f --mix <V4 audio as wav> --frames 10452 --jobs 4` then `bash /tmp/e003f/run.sh` (resumes). Final mux: video + V4 AAC by stream copy.
