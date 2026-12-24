@@ -343,7 +343,7 @@ class Film:
     def card(self):
         b, d = self.B[-1], self.d('card')
         cam = self.shots[-1]['camera'][-1]
-        self.add('card', b, [[0, b.make + 0.14], [round(d, 4), round(b.make + 0.15, 4)]], [{**cam, 'at': 0}], 'socialV21', 'aerial', 'last card', [], still='navy', judge=False, allow=QUIETLY)
+        self.add('card', b, [[0, b.make + 0.14], [round(d, 4), round(b.make + 0.15, 4)]], [{**cam, 'at': 0}], 'socialV21', 'aerial', 'last card', [], still='navy', judge=False, allow=QUIETLY, tier='DEVELOPMENT')       # the card covers all of the picture: no time for a scene nobody sees
 
     # ---- words
     def layers(self):
