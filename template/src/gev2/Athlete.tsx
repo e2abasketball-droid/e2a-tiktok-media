@@ -17,9 +17,9 @@ import {HAIRS, jerseyTexture, shortsTexture, SKINS} from './kits';
 import {armChain, armOffsets} from './hands';
 import {NOISE, patch, rep} from './shader';
 import type {Shader} from './shader';
-import {GROIN, setTubes, TRUNK_DECL, TUBE_DECL, TUBE_VERT, tubeAttr, tubeDepth, tubeU} from './cloth';
+import {CREASE_DECL, CREASE_FRAG, GROIN, setTubes, tubeKit, TRUNK_DECL, TUBE_DECL, TUBE_VERT, tubeAttr, tubeDepth, tubeU} from './cloth';
 import type {TubeU} from './cloth';
-import {DEEP, LIGHT, NO_SPECKS, SKIN_BLOOD, SKIN_DRY, SKIN_FILL, SKIN_ZONES, SKIN_PAINT, SKIN_LIMIT, SKIN, SKIN_DIFFUSE, SKIN_PARS, SKIN_RELIEF, skinLook} from './skin';
+import {DEEP, LIGHT, MUSCLE_PARS, NO_SPECKS, SKIN_BLOOD, SKIN_DRY, SKIN_FILL, SKIN_ZONES, SKIN_PAINT, SKIN_LIMIT, SKIN, SKIN_DIFFUSE, SKIN_PARS, SKIN_RELIEF, skinLook} from './skin';
 import type {SkinLook} from './skin';
 
 /** glb / rig: path under public/ or a URL; bias: view-space depth bias for meshes whose skin pokes through the cloth (v32) */
@@ -133,17 +133,18 @@ export const DEFAULT_FINISH: Finish = 'semi';
 const f2 = (x: number) => x.toFixed(3);
 
 /** skin: soft terminator (cheap subsurface look), fine relief from close, damp patches, tone variation glued to the body (skin.ts); look = changes of one character */
-export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture | null, src?: THREE.MeshPhysicalMaterial, finish: Finish = DEFAULT_FINISH, look?: Partial<SkinLook>, tone = 1, nose?: Nose) => {
+export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture | null, src?: THREE.MeshPhysicalMaterial, finish: Finish = DEFAULT_FINISH, look?: Partial<SkinLook>, tone = 1, nose?: Nose, load?: {value: THREE.Vector4}) => {
   const m = new THREE.MeshPhysicalMaterial({color: map ? new THREE.Color('#ffffff') : new THREE.Color(hex), roughness: 0.52, metalness: 0, clearcoat: 0.22, clearcoatRoughness: 0.36, map: map ?? null});
   m.envMapIntensity = 1;
   const F = skinLook(finish, look);
   if (src) { own(m, src); m.normalScale.multiplyScalar(F.normal); m.roughness = F.rough; m.specularIntensity = F.spec; m.clearcoat = F.coat; m.clearcoatRoughness = 0.45; }
-  const k = src ? 0.62 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0, fold: 0};      // the old player (v32) keeps its skin
+  const k = src ? 0.62 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0, fold: 0, muscle: 0};      // the old player (v32) keeps its skin
   return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish + (look ? JSON.stringify(look) : '') : 0}${src && nose ? '|nose' : ''}`, (sh) => {
     vert(sh, o);
     if (src && nose) { sh.uniforms.uNose = {value: new THREE.Vector3(...nose)}; sh.vertexShader = rep('uniform vec3 uNose;\n' + sh.vertexShader, '#include <morphtarget_vertex>', '#include <morphtarget_vertex>' + NOSE_VERT); }
     Object.assign(sh.uniforms, BODY);
-    let f = 'varying vec3 vBind;\nuniform float uRimK; uniform float uDeep; uniform float uLight; uniform float uFill; uniform vec3 uBounce;\n' + NOISE + SKIN_PARS + fill(sh.fragmentShader);
+    let f = 'varying vec3 vBind;\nuniform float uRimK; uniform float uDeep; uniform float uLight; uniform float uFill; uniform vec3 uBounce;\n' + NOISE + SKIN_PARS + MUSCLE_PARS(L) + fill(sh.fragmentShader);
+    sh.uniforms.uLoad = load ?? {value: new THREE.Vector4()};      // V3 muscle relief: knee and elbow bend of this frame (pose())
     sh.uniforms.uRimK = {value: src ? F.rim : 0.55};
     sh.uniforms.uDeep = {value: DEEP[tone] ?? 0}; sh.uniforms.uLight = {value: LIGHT[tone] ?? 0};
     if (src) { for (const x of NO_SPECKS) f = rep(f, ...x); f = rep(f, 'reflectedLight.indirectDiffuse *= uFill;', SKIN_FILL(L)); }
@@ -198,6 +199,7 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
       float e2aHex(vec2 p) { p.x *= 1.1547; p.y += mod(floor(p.x), 2.0) * 0.5; p = abs(fract(p) - 0.5); return abs(max(p.x * 1.5 + p.y, p.y * 2.0) - 1.0); }
     ` + (o.piece || o.leg ? HEIGHT : '') + (o.leg && o.tube ? 'uniform vec2 uFlex;\n' : '') + fill(sh.fragmentShader);
     if (o.leg && o.tube) f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>${GROIN}`);
+    if (o.tube) f = CREASE_DECL + rep(f, '#include <alphamap_fragment>', `#include <alphamap_fragment>${CREASE_FRAG}`);      // V3 cloth.ts: shade in the pose folds
     if (uvOn && o.relief) {
       f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       vec4 e2aR = texture2D(uRelief, vMapUv);
@@ -313,6 +315,8 @@ export class Athlete {
   private mood = {value: new THREE.Vector2()};
   /** every skinned piece of him: who is not in the picture (nor in the reach of a lamp) costs no vertices */
   private parts: THREE.SkinnedMesh[] = [];
+  /** V3 muscle relief (skin.ts RELIEF): bend of knee L, R and elbow L, R, 0 straight .. 1 at 90 degrees */
+  private load = {value: new THREE.Vector4()};
   private uj = clothU();
   private us = clothU();
   private legs = tubeU();
@@ -404,13 +408,13 @@ export class Athlete {
       const cloth = src && m.geometry.getAttribute('_e2a_hem') ? (isJ ? this.uj : this.us) : undefined;
       if (isJ && bias) strapWeights(m.geometry);
       const trunk = isJ, tube = A4 && src && !m.name.includes('Waistband') ? this.legs : undefined;
-      if (tube) { tubeAttr(src!, m.geometry, trunk); m.customDepthMaterial = tubeDepth(tube, trunk); }
+      if (tube) { tubeAttr(src!, m.geometry, trunk); m.customDepthMaterial = tubeDepth(tube, trunk); tubeKit(tube, kit.fold); }
       const one = (mt: THREE.Material): THREE.Material => {
         const old = mt as THREE.MeshStandardMaterial, n = mt.name;
         let r: THREE.Material;
         const src = old as THREE.MeshPhysicalMaterial;
         if (A4) {
-          if (n === 'E2A_skin') r = skinMaterial('#ffffff', {}, (ch && castTexture(`skin_${ch.skin}`)) || old.map, src, finish, (ch as {look?: Partial<SkinLook>} | undefined)?.look, ch?.tone, ch ? noseOf(ch) : undefined);
+          if (n === 'E2A_skin') r = skinMaterial('#ffffff', {}, (ch && castTexture(`skin_${ch.skin}`)) || old.map, src, finish, (ch as {look?: Partial<SkinLook>} | undefined)?.look, ch?.tone, ch ? noseOf(ch) : undefined, this.load);
           else if (n === 'E2A_jersey') r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU, 'a4'), src, double: true, cloth, tube, trunk, panel: 0.15, knit: [300, 200], finish});
           else if (n === 'E2A_shorts') r = fabricMaterial({map: shortsTexture(kit), src, double: true, leg: true, cloth, tube, knit: [330, 150], finish});
           else if (n === 'E2A_trim') r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {src, cloth, tube, trunk, panel: 0.15} : {src, cloth, tube});
@@ -454,6 +458,7 @@ export class Athlete {
         else if (n.startsWith('E2A_hair') || n.startsWith('E2A_brow')) r = simple('hair', {color: hair, roughness: 0.72, sheen: 0.35, sheenRoughness: 0.4, sheenColor: new THREE.Color('#8A7A6A')}, {}, 'diffuseColor.rgb *= 0.55 + 0.9 * e2aN3(vBind * vec3(420.0, 260.0, 420.0));');
         else if (n.startsWith('E2A_eye')) { const e = old.clone(); (e as THREE.MeshStandardMaterial).roughness = 0.12; (e as THREE.MeshStandardMaterial).envMapIntensity = 1.2; r = patch(e, 'eye'); }
         else r = patch(old.clone(), `other|${n}`);
+        if (A4 && kit.fold && (n === 'E2A_jersey' || n === 'E2A_shorts')) { const q = r as THREE.MeshPhysicalMaterial; q.aoMapIntensity *= kit.fold; q.normalScale.multiplyScalar(Math.sqrt(kit.fold)); }     // V3 kits.ts fold: the shade of the folds of the model
         r.name = n;
         return r;
       };
@@ -492,6 +497,10 @@ export class Athlete {
     root.parent!.worldToLocal(vW.set(h[0], h[1], h[2]));
     root.position.copy(vW);
     obj.updateMatrixWorld(true);
+    { const bend = (a: string, b: string, c: string) => { const o = order.find((q) => q.name === a), m = order.find((q) => q.name === b), e = order.find((q) => q.name === c); if (!o || !m || !e) return 0;
+        const p0 = new THREE.Vector3().setFromMatrixPosition(o.bone.matrixWorld), p1 = new THREE.Vector3().setFromMatrixPosition(m.bone.matrixWorld), p2 = new THREE.Vector3().setFromMatrixPosition(e.bone.matrixWorld);
+        return Math.min(1, p1.clone().sub(p0).angleTo(p2.sub(p1)) / (Math.PI / 2)); };
+      this.load.value.set(bend('thigh.L', 'shin.L', 'foot.L'), bend('thigh.R', 'shin.R', 'foot.R'), bend('upperarm.L', 'forearm.L', 'hand.L'), bend('upperarm.R', 'forearm.R', 'hand.R')); }
     for (const m of this.parts) { m.boundingSphere!.center.set(h[0], h[1], h[2]).applyMatrix4(mW.copy(m.matrixWorld).invert()); m.boundingSphere!.radius = REACH / m.matrixWorld.getMaxScaleOnAxis(); }
     for (const m of this.morphs) for (const [k, i] of Object.entries(m.morphTargetDictionary!)) m.morphTargetInfluences![i] = this.fixed[k] ?? hands?.[k] ?? p.morph[k] ?? 0;
     const setU = (u: ClothU, o: number) => {
