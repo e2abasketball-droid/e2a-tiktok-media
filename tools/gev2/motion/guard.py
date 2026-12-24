@@ -7,6 +7,8 @@ read(...)      situation of every player per frame: on the ball, helping, closin
 posture(...)   hips and trunk for that situation, before the foot lock (the leg IK bends the knees)
 arms(...)      the hands: one mirrors the ball, one in the passing lane; pointing at ball and man; a high hand at the end of a close-out; ready hands
 """
+import os
+
 import numpy as np
 
 from mx import gauss, qmul, smooth01, unit, wrap, yaw_of
@@ -268,6 +270,11 @@ def paths(play, tr, n, hits=(), sets=None, own=None):
     for e in play['ball']:
         if e['type'] == 'hold':
             drib[e['player']][int(e['from'] * FPS):int(e['to'] * FPS) + 1] = True
+    dribs = {k: np.zeros(n, bool) for k in tr}                     # holds with a dribble (a live ball): the size-up stays there
+    for e in play['ball']:
+        if e['type'] == 'hold' and e.get('dribble'):
+            dribs[e['player']][int(e['from'] * FPS):int(e['to'] * FPS) + 1] = True
+    pivot = bool(play.get('pivotLock')) or os.environ.get('GEV2_PIVOT_LOCK') == '1'
     for i, k in enumerate(sorted(tr)):
         r = np.random.default_rng(5200 + i)
         for a, b in still_spans(tr[k], 54):
@@ -276,6 +283,8 @@ def paths(play, tr, n, hits=(), sets=None, own=None):
                 u, v = max(a, u + (0 if u == a else 34)), min(b, v - (0 if v == b else 40))
                 if v - u < 54:
                     continue
+                if drib[k][u:v].mean() > 0.9 and pivot and not dribs[k][u:v].any():
+                    continue                            # PIVOT LOCK: a standing holder who only looks for the pass keeps his feet (no jab, no answer)
                 if drib[k][u:v].mean() > 0.9:           # he sizes his man up, his man answers
                     foe = [x for x in tr if man.get(x) == k]
                     look = tr[foe[0]][u] - tr[k][u] if foe else RIM - tr[k][u]
@@ -702,6 +711,43 @@ def lean_into(rig, qc, hips, q, off, k=0.42, lim=13.0):
         w = {'spine': 0.5, 'chest': 1.0, 'neck': 0.7, 'head': 0.35}.get(b.split('.')[0], 1.0 if b.split('.')[0] in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb') else 0)
         if w:
             qc[:, i] = qmul(t if w == 1 else axang(tilt / np.maximum(m, 1e-9)[:, None], m * w), qc[:, i])
+    return qc, hips
+
+
+def chase_start(rig, qc, hips, q, off, lean=16.0, load=0.035, most=24.0):
+    """V3 (E04): a beaten defender who turns to sprint loads and goes: in the first 0.4 s of a chase the hips sink a little (the knee of the push-off leg bends)
+    and the trunk leans INTO the new way (never back), as far as `lean` degrees; the head keeps its turn (the eyes stay on the ball). Trunk and pelvis height only"""
+    from anim import BONES
+    from engine import IX, fk
+    from mx import axang
+    g = q.guard
+    if g.team != 'X' or not hasattr(g, 'chase'):
+        return qc, hips
+    n = len(qc)
+    c = g.chase
+    on = np.where((c[1:] > 0.5) & (c[:-1] <= 0.5))[0] + 1
+    if not len(on):
+        return qc, hips
+    P = fk(rig, qc, hips, q.sc)
+    up = P[:, IX['neck']] - P[:, 0]
+    r = gauss(q.root, 3)
+    qc, hips = qc.copy(), hips.copy()
+    for f in on:
+        if f < 6 or f > n - 30:
+            continue
+        way = r[min(n - 1, f + 18)] - r[max(0, f - 2)]
+        if np.linalg.norm(way) < 0.15:
+            continue
+        way = way / np.linalg.norm(way)
+        w = bump(n, f - 6, f + 20, 8, 14) * (1 - off)
+        now = np.degrees(np.arctan2((up[:, :2] * way).sum(-1), up[:, 2]))
+        add = gauss((np.radians(np.clip(lean - now, 0, most)) * w)[:, None], 3)[:, 0]
+        ax = np.broadcast_to(np.array([-way[1], way[0], 0.0]), (n, 3))          # turns the chest towards `way`
+        for i, b in enumerate(BONES):
+            k = {'spine': 0.5, 'chest': 1.0, 'neck': 0.5}.get(b.split('.')[0], 1.0 if b.split('.')[0] in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb') else 0)
+            if k:
+                qc[:, i] = qmul(axang(ax, add * k), qc[:, i])
+        hips[:, 2] -= load * q.sc * bump(n, f - 8, f + 10, 8, 14) * (1 - off)
     return qc, hips
 
 

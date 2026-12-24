@@ -36,6 +36,10 @@ export type BeardName = keyof typeof BEARDS;
 const BROW = 0.0012;
 /** how much of the skin is in the colour of short hair: beard and brows, hair laid on the skin. Black hair 3 mm long over brown skin is never as black as a head full of it */
 const LIFT = {beard: 0.21, under: 0.06, hair: 0.030};
+/** V3: a closed black beard over deep skin went to one black mass in the shade (E06). How deep the skin under a beard is: 0 for tones 1 to 3, 1 for tone 6 (sRGB luminance of the mean skin colour) */
+export const beardDark = (skin?: string) => { if (!skin) return 0; const c = new THREE.Color(skin).convertLinearToSRGB(), l = 0.30 * c.r + 0.59 * c.g + 0.11 * c.b; return Math.min(1, Math.max(0, (0.48 - l) / 0.20)); };
+/** what a dark beard gets at dk = 1: more of the skin through it, lighter roots and less occlusion (the light reaches into 3 to 6 mm of hair), a fibre sheen */
+export const BEARD_DARK = {lift: 0.20, root: 0.85, deep: 0.85, spec: 0.45, rough: 0.30};
 /** the lift of a full head of hair is grey, not skin: black hair stays black and does not turn brown */
 const liftOf = (skin: string, grey: number) => { const c = new THREE.Color(skin), l = 0.30 * c.r + 0.59 * c.g + 0.11 * c.b; return c.lerp(new THREE.Color(l * 1.04, l, l * 0.97), grey); };
 /** highlight of hair that lies (combed, braids); curls and coils scatter it: with 0.55 they looked like wet pebbles */
@@ -199,9 +203,10 @@ type HairU = {uMask: {value: THREE.Texture}; uShells: {value: number}; uSize: {v
 /** face = beard and brows (green and blue of the map) instead of the scalp */
 const material = (field: Field, face: boolean, ink: string, U: HairU, under = false, skin?: string) => {
   const soft = face || under;                                   // laid over the skin with real transparency (short hair, edges), or cut out of the shells (volume)
-  const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(ink).lerp(liftOf(skin ?? ink, soft ? 0.25 : 0.9), face ? LIFT.beard : under ? LIFT.under : LIFT.hair), roughness: face ? 0.88 : field === 'wave' || field === 'row' ? 0.72 : 0.86, metalness: 0, specularIntensity: soft ? 0.18 : SHINE[field], alphaToCoverage: !soft, transparent: soft, depthWrite: !soft, polygonOffset: soft, polygonOffsetFactor: -1, polygonOffsetUnits: -2});
+  const dk = face ? beardDark(skin) : 0, d3 = (a: number, b: number) => (a + (b - a) * dk).toFixed(3);
+  const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(ink).lerp(liftOf(skin ?? ink, soft ? 0.25 : 0.9), face ? LIFT.beard + BEARD_DARK.lift * dk : under ? LIFT.under : LIFT.hair), roughness: face ? 0.88 - BEARD_DARK.rough * dk : field === 'wave' || field === 'row' ? 0.72 : 0.86, metalness: 0, specularIntensity: soft ? 0.18 + BEARD_DARK.spec * dk : SHINE[field], alphaToCoverage: !soft, transparent: soft, depthWrite: !soft, polygonOffset: soft, polygonOffsetFactor: -1, polygonOffsetUnits: -2});
   m.name = 'E2A_hairshell';
-  return patch(m, `hairShell|${field}|${face ? 1 : under ? 2 : 0}`, (sh: Shader) => {
+  return patch(m, `hairShell|${field}|${face ? 1 : under ? 2 : 0}${dk > 0 ? `|dk${dk.toFixed(2)}` : ''}`, (sh: Shader) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = (face ? 'uniform vec2 uMood; attribute vec3 aBreathe; attribute vec3 aFocus; ' : '') + 'uniform float uShells; attribute float aLen; attribute float aEdge; varying float vEdge; varying vec3 vRoot; varying vec3 vNb; varying vec2 vUvH; varying float vH; varying float vLen;\n'
       + rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
@@ -249,14 +254,14 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
         if (low < 0.5) { float s = (strand - 0.5) * e2aSee(2300.0); tip = 0.75 + 0.7 * s; tone = 1.0 + 0.6 * s; }` : ''}
         ${under ? 'diffuseColor.a = on; h = 0.45; diffuseColor.rgb *= tone * 0.62;' : `float soft = max(0.10, 0.9 * fwidth(tip));
         diffuseColor.a = ${face ? '(1.0 - pow(1.0 - 0.995 * on, 1.0 / max(1.0, clamp(tip, 0.3, 1.0) * uShells)))' : 'on'} * smoothstep(-0.5 * soft, 0.5 * soft, tip - h + 0.5 / uShells);
-        diffuseColor.rgb *= tone * mix(${face ? '0.55' : '0.34'}, 1.10, smoothstep(0.05, 1.0, h / max(tip, 0.25))) * mix(${face ? '0.70' : '0.42'}, 1.22, smoothstep(0.30, 1.02, tip));      // the light does not reach the roots nor the gaps between the locks`}
+        diffuseColor.rgb *= tone * mix(${face ? d3(0.55, BEARD_DARK.root) : '0.34'}, 1.10, smoothstep(0.05, 1.0, h / max(tip, 0.25))) * mix(${face ? '0.70' : '0.42'}, 1.22, smoothstep(0.30, 1.02, tip));      // the light does not reach the roots nor the gaps between the locks`}
         if (diffuseColor.a < ${soft ? '0.01' : '0.06'}) discard;
       }`);
     f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       normal = e2aHeight(normal, -vViewPosition, clamp(tip, 0.0, 1.3) * vLen * ${face ? '0.40' : '0.34'});`);
     f = rep(f, '#include <aomap_fragment>', `{ vec3 nW = inverseTransformDirection(normal, viewMatrix); reflectedLight.indirectDiffuse += uBounce * (0.5 - 0.5 * nW.y) * BRDF_Lambert(material.diffuseColor); }
       #include <aomap_fragment>
-      { float deep = mix(0.30, 1.0, smoothstep(0.15, 0.95, h / max(tip, 0.25))); reflectedLight.indirectDiffuse *= uFill * deep; reflectedLight.indirectSpecular *= deep; reflectedLight.directSpecular *= deep; }`);
+      { float deep = mix(${face ? d3(0.30, BEARD_DARK.deep) : '0.30'}, 1.0, smoothstep(0.15, 0.95, h / max(tip, 0.25))); reflectedLight.indirectDiffuse *= uFill * deep; reflectedLight.indirectSpecular *= deep; reflectedLight.directSpecular *= deep; }`);
     sh.fragmentShader = f;
   });
 };
