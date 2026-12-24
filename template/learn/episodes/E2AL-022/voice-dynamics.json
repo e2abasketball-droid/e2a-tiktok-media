@@ -1,0 +1,469 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.01,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 5.3,
+  "TP": -5.6
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 5.2,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Defending off-ball screens. The ball is not in danger. The shooter is.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "Two defenders work together: the shooter's defender, and the screener's defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "Talk early, see the ball and your man, and choose the right route.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.42
+  },
+  {
+   "text": "A pindown. The screener comes down, and the shooter comes up to the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  },
+  {
+   "text": "A horizontal screen, across the floor, here along the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "A back screen. It comes from behind, and the cutter goes to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "A stagger. Two screens in a row, for the same shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "The screener's defender sees it first, so he calls it. Screen left!",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.44
+  },
+  {
+   "text": "Before the screen, the shooter's defender is one step off, between his man and the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "Pistol stance. One hand to the ball, one hand to your man. You see both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "The screener's defender stays close, ready to help and to talk.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "The response depends on three things: who the shooter is, where the screen is, and the team plan.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "Example one. A pindown for a good shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "The defender chases. He stays on the shooter's hip, and follows him over the top of the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "Shoulder to shoulder. Make yourself small.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "The screener's defender shows for one moment, to slow the shooter, and goes back to his man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  },
+  {
+   "text": "The catch is contested. A shooter who is chased never gets a free look.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "Going under means passing behind the screener, between the screener and the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "It is shorter, so you arrive first. Meet him at the catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Use it against a non-shooter, or when the screen is set far inside the arc.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.04
+  },
+  {
+   "text": "Against a great shooter, it is the wrong decision. Watch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "He goes under. The shooter stops behind the screen, and shoots an open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.98
+  },
+  {
+   "text": "Example two. A baseline screen between two players of the same size.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.55
+  },
+  {
+   "text": "The screener's defender calls it early. Switch! He takes the cutter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "The cutter's defender takes the screener. No gap, nobody open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.48
+  },
+  {
+   "text": "Switch similar players, or when the plan says so. A switch is called, never guessed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "Example three. Against a dangerous shooter, the defender can top-lock.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.53
+  },
+  {
+   "text": "He moves to the high side, between the shooter and the screen. Now the shooter cannot use it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "Top-locking has one danger: the backdoor. So the screener's defender stays home, near the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "The shooter cuts backdoor. The help is already there, and the passing lane is closed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.15
+  },
+  {
+   "text": "The top-lock defender turns and recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "Example four. The shooter reads the chase, and curls toward the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.49
+  },
+  {
+   "text": "Stay on his hip, and follow him tight around the screen. The screener's defender bumps the curl, then recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "Now the wrong route. The defender cuts under, and loses the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "The curl is open, and it ends in a layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.45
+  },
+  {
+   "text": "Example five. The defender expects the curl and chases high. So the shooter fades to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.67
+  },
+  {
+   "text": "Do not follow him the long way. The screen is between you and the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
+  },
+  {
+   "text": "Go through the gap, under the screen. It is the shortest way to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "The screener's defender stunts, then recovers. The closeout arrives under control.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "Example six. A stagger. Two screens for the same shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.37
+  },
+  {
+   "text": "The shooter's defender chases through both screens, on the hip, every step.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.33
+  },
+  {
+   "text": "The low screener's defender stays low to stop the curl. The high screener's defender shows at the exit.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.37
+  },
+  {
+   "text": "Two screens, three defenders, and one call for each screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "Example seven. A back screen, and the cutter goes to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "The screener's defender calls it, opens, and steps into the cut. He stops it first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.81
+  },
+  {
+   "text": "The cutter's defender fights over the screen, and gets back to his man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.79
+  },
+  {
+   "text": "Then the helper recovers to the screener, who pops out. Help first, then recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.94
+  },
+  {
+   "text": "Lack of communication. Nobody calls the back screen: layup. Call every screen, early and loud.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Losing sight of the shooter. He watches the ball, and the shooter is gone. Stay in the pistol stance, and see both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "Taking the wrong route. Under the screen against a shooter is an open three. Chase the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "Switching without communication. Both defenders take the cutter, and the screener is free. Call it, and take one man each.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "Overhelping. The screener's defender stays too long, and his man pops open. Show, then recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "Giving up an easy backdoor. A top-lock with no help behind it is a layup. Keep the help home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Two defenders, two jobs. The shooter's defender takes the route. The screener's defender calls it, and helps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.75
+  },
+  {
+   "text": "Talk early. See both. Chase shooters, go under against non-shooters, switch only when it is called. Help, then recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.12
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.68
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 6.0,
+  "TP": -1.5
+ }
+}
