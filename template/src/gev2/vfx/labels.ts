@@ -14,6 +14,9 @@ import {LIMIT, NOW} from './lines';
 /** on = player, point of the floor or 'ball'; kind stand (above a player) or floor; px = cap height for a 1080 wide frame, never under the px of the profile (lines.ts: 56 tactical, 64 social) */
 export type LabelItem = {text: string; beat?: string; on: string | number[]; kind?: 'stand' | 'floor'; clip?: [number, number]; t0?: number; t1?: number; role?: keyof Palette; px?: number; in?: number; out?: number; at?: 'head' | 'feet'; dx?: number; dy?: number};
 export const MIN_PX = LIMIT.px;
+/** landscape (16:9 Learn) pictures: px stay in units of 1080 wide but the frame is 1920 wide and seen on a screen, not a phone, so the phone floor
+ *  (56) would make words 100 real px high; here the floor is 20 (36 real px on 1920 x 1080) */
+export const WIDE_MIN_PX = 20;
 const CAP = 0.86, FS = 150, PAD = 60;
 /** glyphs in white on a soft dark halo (light floors: navy on a light halo) and the small rule under them */
 const texture = (text: string, color: string, rule: string, ink: number) => {
@@ -76,7 +79,7 @@ export class Labels {
   }
   private px(cam: THREE.PerspectiveCamera, p: THREE.Vector3) { const v = p.clone().project(cam); return {x: (v.x * 0.5 + 0.5) * 1080, y: (0.5 - v.y * 0.5) * 1080 * (this.e.H / this.e.W)}; }
   private build(it: LabelItem): One {
-    const {pal, ink, anim} = this.e, T = texture(it.text, ink > 0.5 ? pal.ink : '#FFFFFF', pal[it.role ?? 'attack'], ink), px = Math.max(MIN_PX, NOW.p.px, it.px ?? 60);
+    const {pal, ink, anim} = this.e, T = texture(it.text, ink > 0.5 ? pal.ink : '#FFFFFF', pal[it.role ?? 'attack'], ink), wide = this.e.W > this.e.H, px = wide ? Math.max(WIDE_MIN_PX, it.px ?? 24) : Math.max(MIN_PX, NOW.p.px, it.px ?? 60);
     const [a, b] = this.life(it), S: Sample[] = [], ids = Object.keys(anim.players), scale = this.e.H / this.e.W;
     it.clip = [a, b];
     if (it.kind !== 'floor') for (let i = 0; i < 7; i++) {

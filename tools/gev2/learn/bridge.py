@@ -27,6 +27,10 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OV3_TS = os.path.join(REPO, 'template', 'src', 'gev2', 'learn', 'ov3.ts')
 
 
+
+# E2ALearn pin tone -> gev2 palette role (gold = the idea, red = the error, white = neutral)
+PIN_ROLE = {'gold': 'attack', 'red': 'error', 'white': 'space'}
+
 def supported():
     src = open(OV3_TS).read()
     m = re.search(r'SUPPORTED = \[(.*?)\];', src, re.S)
@@ -139,10 +143,20 @@ def main():
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
+        labels = []
         for it in s.get('screen', []) or []:
+            if it.get('type') == 'pin' and it.get('player') and it.get('text'):
+                # E2ALearn pin = a word above a player, in clip seconds -> gev2 scene label (vfx/labels.ts), colour by tone
+                labels.append({'text': it['text'], 'on': it['player'], 'kind': 'stand', 'clip': [it['from'], it['to']],
+                               'role': PIN_ROLE.get(it.get('tone'), 'attack'),
+                               # old size = px on a 1080 high frame; gev2 px = cap height in units of a 1080 wide frame (x 1080/1920), x 1.35 for the bolder Anton cap
+                               'px': round(it.get('size', 30) * 1080 / 1920 * 1.35, 1)})
+                continue
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+        if labels:
+            spec['labels'] = labels
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
