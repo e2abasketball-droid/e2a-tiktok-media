@@ -74,6 +74,12 @@ def edit_of(items, bodies, style):
     return {'format': 'reel', 'fps': FPS, 'tier': 'PRODUCTION', 'id': 'v3-stills', 'shots': shots}
 
 
+def v3look(edit):
+    """the V3 side carries the V3 look (floor, basket, cloth folds, muscles, hair: pieces/looks.json) and the v3 plays of the finishes"""
+    import upgrade as UP
+    return UP.replay(UP.upgrade(edit, 'v3')[0], R / 'template/tactical/plays/v3')[0]
+
+
 def draw(edit, out, name, bundle, template, draft):
     """renders the first frame of every shot; returns the list of picture paths"""
     p = out / f'{name}.json'
@@ -129,7 +135,7 @@ def stills(a):
         if name == '12_zone_from_above':
             cam, _ = reel_cam(3, 6.4)
         items.append((name, play, t, cam, {**spec, **({'style': 'tacticalV21'} if name.startswith('12') else {})}))
-    pics = draw(edit_of(items, a.v3_bodies, a.style), a.out, 'stills', a.v3_bundle, str(R / 'template'), a.draft)
+    pics = draw(v3look(edit_of(items, a.v3_bodies, a.style)), a.out, 'stills', a.v3_bundle, str(R / 'template'), a.draft)
     final = a.out / ('stills_draft' if a.draft else 'stills')
     final.mkdir(exist_ok=True)
     from PIL import Image
@@ -147,7 +153,7 @@ def characters(a):
     items += [('five', 'gev2-lineup-five', 'group+1.2', Look(['O1:core', 'O2:core', 'O3:core', 'O4:core', 'O5:core'], yaw=25, pitch=88, fov=30, tall=0.62, wide=0.9, at=(0.5, 0.475), low=0.5), {})]
     e = edit_of(items, a.v21_bodies, 'socialV21')            # one edit for both: the cameras are solved once
     p21 = draw(e, a.out, 'characters_v21', a.v21_bundle, a.v21_template, a.draft)
-    p3 = draw(e, a.out, 'characters_v3', a.v3_bundle, str(R / 'template'), a.draft)
+    p3 = draw(v3look(e), a.out, 'characters_v3', a.v3_bundle, str(R / 'template'), a.draft)
     grid([[(p, 'V2.1', n.replace('face_', '')) for (n, *_), p in zip(items, p21)], [(p, 'V3.0', n.replace('face_', '')) for (n, *_), p in zip(items, p3)]], a.out / f'sheet_characters{"_draft" if a.draft else ""}.jpg')
 
 
@@ -170,7 +176,8 @@ def movement(a):
     for side in ('v21', 'v3'):
         for title, *_ in strips:
             f0, f1 = scenes[title]['range']
-            cmd = ['node', 'scripts/gev2-export.mjs', str(cmp_dir / 'src.json'), str(cmp_dir / f'move_{side}.mp4'), '--preset', 'reel', '--serve', getattr(a, f'{side}_bundle'), '--frames', str(cmp_dir / f'move_{side}{tag}.frames'),
+            src = cmp_dir / ('src_v3.json' if side == 'v3' and (cmp_dir / 'src_v3.json').exists() else 'src.json')
+            cmd = ['node', 'scripts/gev2-export.mjs', str(src), str(cmp_dir / f'move_{side}.mp4'), '--preset', 'reel', '--serve', getattr(a, f'{side}_bundle'), '--frames', str(cmp_dir / f'move_{side}{tag}.frames'),
                    '--range', f'{f0}-{f1 - 1}', '--step', '6', '--budget', '85'] + (['--scale', '0.5'] if a.draft else [])
             print(' '.join(cmd), flush=True)
             if subprocess.run(cmd, cwd=TEMPLATE[side] if side == 'v21' else str(R / 'template'), capture_output=True).returncode:
@@ -179,7 +186,7 @@ def movement(a):
         f0, f1 = scenes[title]['range']
         out = a.out / f'sheet_movement_{title.lower().replace(" ", "_")}{tag}.jpg'
         cmd = ['python3', str(R / 'tools/gev2/follow.py'), str(cmp_dir / 'src.json'), str(cmp_dir / f'move_v21{tag}.frames'), str(out), who, f'{f0 / FPS:.4f}', f'{(f0 + (f1 - f0 - 1) // 6 * 6) / FPS:.4f}',
-               '--step', '0.2', '--reach', reach, '--vs', str(cmp_dir / 'src.json'), str(cmp_dir / f'move_v3{tag}.frames'), '--high', '420']
+               '--step', '0.2', '--reach', reach, '--vs', str(cmp_dir / ('src_v3.json' if (cmp_dir / 'src_v3.json').exists() else 'src.json')), str(cmp_dir / f'move_v3{tag}.frames'), '--high', '420']
         r = subprocess.run(cmd, env={**os.environ, 'GEV2_ANIM': a.v21_bodies}, capture_output=True, text=True)
         print(r.stdout.strip() or r.stderr[-800:], f'(upper row V2.1, lower row V3.0: {why})')
 
