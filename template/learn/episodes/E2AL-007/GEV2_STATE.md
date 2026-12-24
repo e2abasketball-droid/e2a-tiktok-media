@@ -15,3 +15,6 @@ Same lesson, same voice take, same plays/corrections; new picture only. NOT publ
 
 ## State
 - 23 Dec 23:55Z: source + mix ready; waiting for bridge commit. V3 engine freeze planned ~01:15-05:00Z.
+- 24 Dec 00:10Z: bridge dd456010 (branch 76rupw) on e2al007.props.json -> /tmp/e007 (66/66 shots, all 11 ov3 types mapped; shot.screen `pin` x4 not drawn yet). Bodies 35 plays: overlaps in crowd 13 fr, m-cutlane 6, mid-extra 15, mid-x5 12.
+- Export needs NODE_OPTIONS=--max-old-space-size=10240 (node heap OOM otherwise) and --force (reel lint FAILs "replay without a mark" x18 = Learn re-shows by design).
+- 00:45Z sheet (step 30, 483 pics, ~3 s/pic) reviewed OK. 00:50Z full film launched on V2.1 (`NODE_OPTIONS=... bash /tmp/e007/run.sh --force`, resumable: re-run the same command; frames in /tmp/e007/video.mp4.frames). V3 frozen 3c45fd8 at 00:30Z = candidate, bridge not on V3.
