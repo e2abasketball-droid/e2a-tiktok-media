@@ -38,3 +38,10 @@ Thread "Rehacer Learn 017: Read and React". Branch claude/project-thread-6af0yc 
   removes V3 MP4, SHA256SUMS updated. Stored LFS copy downloaded and sha verified.
 - Judges (reel rules): corner three at 251.6 s foot ~16 cm on the line (exch tracks, as V3), travel x2 on layups (56.6, 66.2),
   intended steal m-ignore. Camera too-small/jump-cut = wide Learn cameras.
+
+## 24 Dec 11:00Z — fix 4:11 corner three (coordinator request)
+- Engine basketball judge: O2's corner three in the exchange option (shot 07x-exch, 251.6 s) had a foot ~16 cm on the line.
+- plays.py exchange(): O2's corner spot 6.75 -> 6.95 m (path 6.55/6.75 -> 6.6/6.95). Only e2al17-exch.json changes; test-play 18/18, validate_man 15/15.
+- Props regenerated (`_gen-e2al017.py`, run from the 4nm2wq clone because learn/tools/caption_cover.py is not on this lineage): only the exch play + tiny remap/overlay shifts in shots 32-37 (<= 0.04 s). Shot times, voice and captions unchanged.
+- Re-render: only frames 7064-8498 (235.47-283.30 s, the exchange insert; redraw.py says all of them move > 3 px) via `--range` into /tmp/e17/part.mp4, then stream-copy splice at the keyframes 7064 / 8499 (untouched frames are NOT re-encoded).
+- Lesson: after re-baking a play, do NOT run run.sh --keep on the old frames dir: the exporter saw "the edit has changed" and deleted the whole frame folder. Render the range into a new --frames dir and splice.

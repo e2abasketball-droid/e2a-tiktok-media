@@ -309,7 +309,7 @@ def exchange(pid, title):
     # 3. the wing uses the screen: past the OUTSIDE shoulder (>= 0.95 m from the screener), down to the corner
     t_cut = r3(max(p.m['O2'].t + 0.05, ts - 0.3))
     p.mark('cut', t_cut)
-    arr = p.cut('O2', t_cut, [(6.45, 4.6), (6.55, 3.45), (6.75, 2.2), (6.75, 1.35)], 'cut', name='exchange cut', tag='off the screen to the corner')
+    arr = p.cut('O2', t_cut, [(6.45, 4.6), (6.6, 3.45), (6.95, 2.2), (6.95, 1.35)], 'cut', name='exchange cut', tag='off the screen to the corner')
     p.mark('corner', arr)
     # X2 trails on the high / inside hip: the screen stops him for a step (slowed, goes around it, never through it)
     p.route('X2', 0.0, arr + 0.1, [(0.0, ('man', 'O2', 'straight', 0.2)), (t_cut + 0.05, ('hip', 'O2', 0.2, 0.55))],
