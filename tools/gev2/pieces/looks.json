@@ -1,11 +1,11 @@
 {
   "v3": {
-    "about": "the V3 floor and basket on the two V2.1 lights: maple in plates, the light banks of the roof in the varnish (discreet: no haze on the paint from above, no wet floor from below), a better mirror image, the stand of a professional basket (EXPERIMENT_LOG_V3_COURT.md); folds that the pose pulls into the kit, muscles that work, hair with form (EXPERIMENT_LOG_V3_CLOSE.md); benches and first rows with shoulders, warm-up tops and eyes on the ball (EXPERIMENT_LOG_V3_PEOPLE.md)",
+    "about": "the V3 floor and basket on the two V2.1 lights: maple in plates, the light banks of the roof in the varnish of the wood (they come as the camera goes down to court level; none on the paint, none from above: a blind jury read them there as fog), a better mirror image, the stand of a professional basket (EXPERIMENT_LOG_V3_COURT.md); folds that the pose pulls into the kit, muscles that work, hair with form (EXPERIMENT_LOG_V3_CLOSE.md); benches and first rows with shoulders, warm-up tops and eyes on the ball (EXPERIMENT_LOG_V3_PEOPLE.md)",
     "styles": {
       "tacticalV21": {"court": {"wood": "courtMaple", "panels": {"tone": 0.05, "seam": 0.3}, "varnish": {"cap": 0.42, "fade": 1.1, "mirror": 1.0, "paint": 0.8},
-        "banks": {"k": 14, "blur": 0.04, "cap": 0.3, "hx": 0.4, "hy": 1.1, "field": [16, 34]}}, "arena": {"hoop": "pro", "people": 1}, "body": {"wrinkle": 1, "muscle": 1, "hair": 1}},
+        "banks": {"k": 14, "blur": 0.04, "cap": 0.3, "hx": 0.4, "hy": 1.1, "field": [16, 34], "paint": 0, "high": 0}}, "arena": {"hoop": "pro", "people": 1}, "body": {"wrinkle": 1, "muscle": 1, "hair": 1}},
       "socialV21": {"court": {"panels": {"tone": 0.05, "seam": 0.3}, "varnish": {"cap": 0.45, "fade": 1.3, "mirror": 1.1, "paint": 0.8},
-        "banks": {"k": 12, "blur": 0.035, "cap": 0.32, "hx": 0.4, "hy": 1.1, "field": [16, 34]}}, "arena": {"hoop": "pro", "people": 1}, "body": {"wrinkle": 1, "muscle": 1, "hair": 1}}
+        "banks": {"k": 12, "blur": 0.035, "cap": 0.32, "hx": 0.4, "hy": 1.1, "field": [16, 34], "paint": 0, "high": 0}}, "arena": {"hoop": "pro", "people": 1}, "body": {"wrinkle": 1, "muscle": 1, "hair": 1}}
     }
   }
 }
