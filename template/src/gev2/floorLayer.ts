@@ -29,11 +29,16 @@ export const registerPainter = (name: string, p: FloorPainter) => { reg.set(name
 export const painterNames = () => [...reg.keys()];
 
 /** court window covered by the canvas and its density */
-export const FLOOR = {x0: -8.6, x1: 8.6, y0: -1.6, y1: 15.6, ppm: 150};
-export const floorSize = () => [Math.round((FLOOR.x1 - FLOOR.x0) * FLOOR.ppm), Math.round((FLOOR.y1 - FLOOR.y0) * FLOOR.ppm)] as const;
+export type FloorWin = {x0: number; x1: number; y0: number; y1: number; ppm: number};
+export const FLOOR: FloorWin = {x0: -8.6, x1: 8.6, y0: -1.6, y1: 15.6, ppm: 150};
+/** full court opt-in (arena farBasket): the canvas covers both halves and the far out-of-bounds strip (inbounder at y ~ 28.9);
+ *  fewer pixels per metre keep the canvas as large as the half-court one (same paint and upload cost per frame) */
+export const FLOOR_FULL: FloorWin = {x0: -8.6, x1: 8.6, y0: -1.6, y1: 29.8, ppm: 110};
+export const floorWin = (full?: boolean) => (full ? FLOOR_FULL : FLOOR);
+export const floorSize = (W: FloorWin = FLOOR) => [Math.round((W.x1 - W.x0) * W.ppm), Math.round((W.y1 - W.y0) * W.ppm)] as const;
 
-export const paintFloor = (g: CanvasRenderingContext2D, items: FloorItem[], base: Omit<FloorCtx, 'k' | 'since' | 'left'>) => {
-  const [w, h] = floorSize();
+export const paintFloor = (g: CanvasRenderingContext2D, items: FloorItem[], base: Omit<FloorCtx, 'k' | 'since' | 'left'>, W: FloorWin = FLOOR) => {
+  const [w, h] = floorSize(W);
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 1;
   g.globalCompositeOperation = 'source-over';
@@ -48,7 +53,7 @@ export const paintFloor = (g: CanvasRenderingContext2D, items: FloorItem[], base
     if (k <= 0.001) continue;
     n++;
     g.save();
-    g.setTransform(FLOOR.ppm, 0, 0, -FLOOR.ppm, -FLOOR.x0 * FLOOR.ppm, FLOOR.y1 * FLOOR.ppm);
+    g.setTransform(W.ppm, 0, 0, -W.ppm, -W.x0 * W.ppm, W.y1 * W.ppm);
     g.globalAlpha = k;
     g.lineCap = 'round';
     g.lineJoin = 'round';

@@ -263,7 +263,7 @@ export class World {
     gl.shadowMap.enabled = tier.shadowMap > 0;
     gl.shadowMap.type = THREE.PCFShadowMap;
     this.relight(L);
-    this.court = new Court(this.style.court, {...L.pool, c: c0});
+    this.court = new Court(this.style.court, {...L.pool, c: c0}, this.fullCourt());
     s.add(this.court.mesh);
     this.floorLight();
     tick('env+court');
@@ -317,6 +317,8 @@ export class World {
     const grey = 0.3 * this.bounce.r + 0.6 * this.bounce.g + 0.1 * this.bounce.b;
     this.bounce.lerp(new THREE.Color(grey, grey, grey), 0.55).multiplyScalar(E * (L.bounce ?? 0.5));
   }
+  /** full court opt-in: the arena carries the far basket (bridge: plays with farBasket) -> the floor canvas covers both halves */
+  private fullCourt() { const a = this.style.arena as unknown; return typeof a === 'object' && a !== null && !!(a as {farBasket?: boolean}).farBasket; }
   /** `takes`: the next light, grade or floor in the same world */
   private take(o: {light?: unknown; grade?: unknown; court?: unknown}) {
     const st = styleOf({...this.style0, ...(typeof o.light === 'string' ? {light: o.light as LightName} : {}), ...(typeof o.grade === 'string' ? {grade: o.grade as GradeName} : {})}, {...(typeof o.light === 'object' ? {light: o.light} : {}), ...(typeof o.grade === 'object' ? {grade: o.grade} : {}), ...(o.court ? {court: o.court} : {})});
@@ -324,7 +326,7 @@ export class World {
     this.grade = this.film = typeof st.grade === 'string' ? GRADES[st.grade] : st.grade;
     if (o.light) this.relight(lightOf(st.light));
     this.scene.remove(this.court.mesh);
-    this.court = new Court(st.court, {...this.light.pool, c: this.light.pool.c ?? [0, 5.2]});
+    this.court = new Court(st.court, {...this.light.pool, c: this.light.pool.c ?? [0, 5.2]}, this.fullCourt());
     this.scene.add(this.court.mesh);
     this.floorLight();
     if (o.light) this.arena.dress({crowdLight: this.light.crowd, crowdRim: this.light.crowdRim, beams: this.light.beams ?? 0, beamColor: this.light.beamColor ?? '#FFFFFF'});
@@ -414,7 +416,7 @@ export class World {
     const tP = performance.now();
     // floor projection layer
     const yaw = (Math.atan2(k.target[0] - k.pos[0], k.pos[1] - k.target[1]) * 180) / Math.PI;
-    const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw, ink: this.style.court.proj?.ink, cam: k}));
+    const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw, ink: this.style.court.proj?.ink, cam: k}), this.court.win);
     this.court.commit(n);
     const tF = performance.now();
     this.arena.update({t, clip: clip + (spec.boards ?? 0), cam: this.camera.position, make: this.make});
