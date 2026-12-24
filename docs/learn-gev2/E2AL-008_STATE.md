@@ -17,6 +17,7 @@ Nothing published. The current master (V5) is NOT replaced or deleted: the new m
 - Graphics Engine V3 (branch b1vo7c) may freeze ~05:00 UTC 24 Dec: full-length render on V3 only if ready and better.
 
 ## Log
+- 24 Dec 11:10Z: DONE. V6 master (14,092 fr, V5 AAC stream copied bit-identical, sha256 d3b5e017…b8f2) in masters PR #27 (head ecksos -> gjv0re). Contact sheet /mnt/project-files/E2A_LEARN/E2AL-008_ATTACK_3-2_ZONE/V6_GEV3/contact_V6.jpg. Render took 9.5 h at ~2 s/frame (cloud).
 - 24 Dec 00:55Z: merged final bridge cadee60c (engine V3 frozen 00:30Z, learnPins, PIVOT LOCK, replay=WARN). Re-baking 28 plays on V3, then full render (~1.9 s/frame, ~7.5 h). Resume: rerun /tmp/e008/run.sh (frames resume); if /tmp lost, rerun bridge.py (command in this file).
 - 23 Dec 23:55Z: inputs located and verified; waiting for the bridge commit.
 - 24 Dec 00:05Z: V4/V5 episode folder (props, plays.py, words, meta) copied from kqhmp7 into this branch (the engine branch had the OLD V2 props of 008); E2ALearn.tsx SYS-4/SYS-5 caption/diagram fixes (13 Dec) brought over too.
