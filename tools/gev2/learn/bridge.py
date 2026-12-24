@@ -139,10 +139,16 @@ def main():
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
+        labels = []
         for it in s.get('screen', []) or []:
+            if it.get('type') == 'pin' and it.get('player'):                    # role word over a player (pinV2) -> gev2 scene word (vfx/labels.ts)
+                labels.append({'text': it['text'], 'on': it['player'], 'kind': 'stand', 'screenPx': 18,
+                               'clip': [it.get('from', 0), it.get('to', dur)],
+                               'role': {'red': 'error', 'white': 'space', 'ice': 'defence'}.get(it.get('tone'), 'attack')})
+                continue
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
-                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'],
+                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'], 'labels': labels,
                 'again': 'E2A Learn teaching re-run: the narration explains the same play again (approved Learn edit, captions say what changes)'}
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
