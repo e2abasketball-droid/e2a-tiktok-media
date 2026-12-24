@@ -64,6 +64,7 @@ def main():
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--no-bodies', action='store_true', help='only write the edit (bodies already in --anim)')
     ap.add_argument('--anim', help='folder of the baked bodies (default <out>/anim)')
+    ap.add_argument('--kits', default='whiteGold,navy', help='attack,defence kits (kits.ts). Default = the current Learn masters (V7 iq kits): attack white with gold trim, defence navy. Render only: no re-bake')
     ap.add_argument('--no-pivot-lock', action='store_true', help='bake without PIVOT LOCK (default on for Learn)')
     ap.add_argument('--px', type=float, default=1.0)
     a = ap.parse_args()
@@ -154,8 +155,10 @@ def main():
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'],
                 # Learn re-explains the same play from other cameras on purpose (approved lesson): say so for the replay rule of the lint
                 'again': 'learn: same play re-explained (approved lesson)'}
+        # Learn cameras stand on a sideline: the lettering of the near sideline apron would stand on its head (010, Court.tsx wordSides)
+        spec['overrides'] = {'court': {'wordSides': False}, 'kits': dict(zip(('O', 'X'), a.kits.split(',')))}
         if full_court(pl):
-            spec['overrides'] = {'arena': {'farBasket': True}}
+            spec['overrides']['arena'] = {'farBasket': True}
         if over:
             spec.update({k: v for k, v in over.items() if k != 'overrides'})
             if 'overrides' in over:
@@ -210,7 +213,7 @@ def main():
         rep += ['', 'ov3 types NOT mapped (add a `case` in template/src/gev2/learn/ov3.ts and its name in SUPPORTED): ' + ', '.join(sorted(skipped))]
     fc = [pid[k] for k in used if full_court(plays[k])]
     if fc:
-        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + '. The floor canvas of floorLayer.ts covers y -1.6..15.6 only: floor graphics beyond half court are cut.']
+        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + '. The floor canvas covers the whole court (floorLayer setFloorWindow, from 011).']
     open(os.path.join(out, 'bridge.md'), 'w').write('\n'.join(rep) + '\n')
 
     mix = os.path.abspath(a.mix) if a.mix else ''
@@ -219,6 +222,7 @@ def main():
 set -e
 cd "{REPO}/template"
 export OMP_NUM_THREADS=1
+export NODE_OPTIONS="${{NODE_OPTIONS:---max-old-space-size=10240}}"   # 007: a whole Learn edit is MBs of JSON
 B="{out}/bundle"
 [ -d "$B" ] || GEV2_ATHLETES=/none GEV2_SEQ=/none GEV2_ANIM="{anim_dir}" scripts/gev2-bundle.sh "$B"
 node scripts/gev2-export.mjs "{ej}" "{out}/video.mp4" --preset learn --serve "$B" "$@"

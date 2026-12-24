@@ -45,6 +45,8 @@ LEAN = dict(                        # forward lean of the trunk (degrees, offset
     hips=((-0.86, 10), (-0.74, 19), (-0.63, 25), (-0.54, 20), (-0.385, 4), (-0.21, -5), (-0.05, 3), (0.06, 6), (0.20, -20), (0.36, -7)),
     chest=((-0.86, 14), (-0.74, 29), (-0.63, 38), (-0.54, 31), (-0.385, 9), (-0.22, -7), (-0.07, 9), (0.05, 17), (0.20, 1), (0.36, 3)),
     head=((-0.86, 0), (-0.74, 4), (-0.63, 5), (-0.54, -4), (-0.385, -18), (-0.20, -25), (-0.05, 0), (0.06, 12), (0.20, 8), (0.36, 8)))
+TURNS = 3                           # passes of that turn (the forearm moves with the hand)
+EASE = 0.7                          # share by which the fingers of the held ball turn (in the plane of the palm) towards the forearm before the dunk (V2.1: 0)
 PHI = np.radians(35)                # hands on the ring, angle from the line player - ring
 MASS = {'trunk': 0.4346, 'head': 0.0694, 'upperarm': 0.0271, 'forearm': 0.0162, 'hand': 0.0061, 'thigh': 0.1416, 'shin': 0.0433, 'foot': 0.0137}
 
@@ -444,6 +446,17 @@ def arms(rig, q, h, sc, t, tm, tl, K, F, S, e_, A, pid, X0, Pa, qa, final):
     X[:a0] = X0[:a0]
     palms = {}
     for s, g in (('L', 1), ('R', -1)):
+        Q, tgt, ks, mm = None, None, None, None
+        for turn in ((None,) if EASE <= 0 else (None,) + ('ease',) * TURNS):
+            Q, tgt, ks, mm = _side(rig, q, h, sc, t, tm, tl, K, F, S, e_, X, X0, Pa, qa, final, n, a0, k, s, g, Q if turn else None)
+        q[np.ix_(mm, ks)] = Q[np.ix_(mm, ks)]
+        palms[s] = tgt
+    return X, palms
+
+
+def _side(rig, q, h, sc, t, tm, tl, K, F, S, e_, X, X0, Pa, qa, final, n, a0, k, s, g, Q0):
+    """one arm of the dunk; with Q0 (the arm of a first pass) the fingers turn in the plane of the palm towards that forearm while the ball is held (EASE)"""
+    if True:
         fr = rig.fingers[s]
         ha_ = IX[f'hand.{s}']
         dv = lambda K_: np.stack([K_[:, 0], g * K_[:, 1], K_[:, 2]], 1) @ np.stack([F, S, UP])      # noqa: E731   (forward, out, up) -> world
@@ -459,6 +472,16 @@ def arms(rig, q, h, sc, t, tm, tl, K, F, S, e_, A, pid, X0, Pa, qa, final):
         dist = HOLD * w + np.maximum(HOLD, np.where(far < 0.5, far, HOLD)) * (1 - w)
         c, d = unit(ca * (1 - w) + c * w), unit(fd * (1 - w) + d * w)
         dist = dist + k((-0.07, 0.0), (0.0, 0.021), (0.03, 0.021))[:, None]                          # through the ring: pushed by the fingers, the wrists stay over the iron
+        if Q0 is not None:                     # wrist straight under a held ball: the palm stays where it is, the fingers follow the forearm
+            P0 = fk(rig, Q0, h, sc)
+            fa = unit(P0[:, IX[f'hand.{s}']] - P0[:, IX[f'forearm.{s}']])
+            ir_ = int(np.ceil(tm * FPS - 1e-6))
+            ew = EASE * smooth01((t - K['start'] - 0.02) / 0.16) * smooth01((ir_ / FPS + 0.10 - t) / 0.10)
+            c = unit(c - (ew * (c * fa).sum(-1))[:, None] * fa)          # the palm goes round the ball to where the forearm lies along it
+            cn = unit(c)
+            fa = unit(fa - (fa * cn).sum(-1, keepdims=True) * cn)
+            d = unit(d - (d * cn).sum(-1, keepdims=True) * cn)
+            d = unit(d * (1 - ew[:, None]) + fa * ew[:, None])
         tgt, qh = X + c * dist, grip(rig, s, d, -c)
         w = smooth01((t - K['start'] + 1 / FPS) / 0.20)
         qh = blend(qa[:, ha_], qh, w)                             # out of the hand of the catch, no turn in one frame
@@ -511,9 +534,7 @@ def arms(rig, q, h, sc, t, tm, tl, K, F, S, e_, A, pid, X0, Pa, qa, final):
         Q, _ = arm_ik(rig, q, h, sc, s, tgt, qh, ww, None, pole, 0.8 * ww * smooth01((t - K['start']) / 0.16))          # elbows leave the pose of the catch slowly
         ks = [IX[f'{b}.{s}'] for b in ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')]
         mm = np.where(ww > 0)[0]
-        q[np.ix_(mm, ks)] = Q[np.ix_(mm, ks)]
-        palms[s] = tgt
-    return X, palms
+        return Q, tgt, ks, mm
 
 
 def longest(m, a):
