@@ -49,12 +49,69 @@ const routeOf = (c: FloorCtx, id: string, t0: number, t1: number, dt = 1 / 15): 
   return out;
 };
 
-export const SUPPORTED = ['marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
+
+/** coverage3d.tsx on the floor canvas: one area per defender = egg around the DRAWN feet, pushed toward the ball, cut by the Voronoi
+ *  half-planes against the other defenders (thin gap: five separate areas) and by the court; FULL / ACTIVE (+ activeKeys) / only / vulnerable */
+const COV_R: Record<string, Record<string, [number, number]>> = {
+  '3-2': {X1: [1.6, 1.4], X2: [1.75, 1.5], X3: [1.75, 1.5], X4: [1.7, 1.6], X5: [1.7, 1.6]},
+  '2-3': {X1: [1.75, 1.45], X2: [1.75, 1.45], X3: [1.6, 1.75], X4: [1.6, 1.75], X5: [1.55, 1.45]},
+  '1-3-1': {X1: [1.95, 1.3], X2: [1.55, 1.55], X3: [1.55, 1.55], X4: [3.1, 0.85], X5: [1.35, 1.25]},
+};
+const cutHalf = (P: V2[], n: V2, d: number): V2[] => {             // keep n.p <= d (Sutherland-Hodgman, one plane)
+  const out: V2[] = [];
+  for (let i = 0; i < P.length; i++) {
+    const a = P[i], b = P[(i + 1) % P.length], fa = n[0] * a[0] + n[1] * a[1] - d, fb = n[0] * b[0] + n[1] * b[1] - d;
+    if (fa <= 0) out.push(a);
+    if (fa * fb < 0) { const u = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); }
+  }
+  return out;
+};
+const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
+  const R = COV_R[o.scheme ?? '3-2'] ?? COV_R['3-2'], ids = Object.keys(R), gap = 0.16, dim = o.dim ?? 0.55;
+  const F: Record<string, V2> = {}; ids.forEach((id) => { F[id] = at(c, id); });
+  const b = c.ball(), bx = b[0], by = b[1];
+  let act: Set<string> = new Set(o.active ?? []), prev: Set<string> | null = null, mix = 1;
+  if (o.activeKeys?.length) {
+    const ks = o.activeKeys as [number, string[]][], fade = o.activeFade ?? 0.3;
+    let j = -1; ks.forEach(([s0], i) => { if (age >= s0) j = i; });
+    if (j >= 0) { act = new Set(ks[j][1]); if (j > 0) { prev = new Set(ks[j - 1][1]); mix = sm((age - ks[j][0]) / fade); } }
+  }
+  const isAct = (id: string, S: Set<string>) => o.mode !== 'active' || S.has(id);
+  const draw1 = ids.filter((id) => !o.only || o.only.includes(id));
+  draw1.forEach((id, i) => {
+    const kr = o.reveal ? eo((age - i * o.reveal) / 0.35) : 1;
+    if (kr <= 0.003) return;
+    const p = F[id], [rx, ry] = R[id], v: V2 = [bx - p[0], by - p[1]], L = Math.max(len(v), 1e-6), sh = Math.min(0.35, L * 0.12);
+    const ctr: V2 = [p[0] + v[0] / L * sh, p[1] + v[1] / L * sh];
+    let P: V2[] = [];
+    for (let a = 0; a < 28; a++) { const th = (a / 28) * Math.PI * 2; P.push([ctr[0] + Math.cos(th) * rx * kr, ctr[1] + Math.sin(th) * ry * kr]); }
+    for (const q of ids) {
+      if (q === id) continue;
+      const Q = F[q], n = sub(Q, p), dn = len(n);
+      if (dn < 1e-3) continue;
+      const u: V2 = [n[0] / dn, n[1] / dn], m: V2 = [(p[0] + Q[0]) / 2, (p[1] + Q[1]) / 2];
+      P = cutHalf(P, u, u[0] * m[0] + u[1] * m[1] - gap / 2);
+    }
+    P = cutHalf(P, [1, 0], 7.5); P = cutHalf(P, [-1, 0], 7.5); P = cutHalf(P, [0, -1], 0); P = cutHalf(P, [0, 1], 14);
+    if (P.length < 3) return;
+    const a1 = isAct(id, act) ? 1 : 0, a0 = prev ? (isAct(id, prev) ? 1 : 0) : a1, w = a0 + (a1 - a0) * mix;
+    const red = o.vulnerable?.includes(id), color = red ? RED : o.mode === 'active' && w > 0.5 ? GOLD : C.ice;
+    const op = o.mode === 'active' ? dim + (1 - dim) * w : 1, fill = o.mode === 'active' ? 0.10 + 0.08 * w : 0.13;
+    const k0 = g.globalAlpha; g.globalAlpha = k0 * op;
+    zone(g, P, {color, fill: fill * 1.6, width: 0});
+    g.beginPath(); P.forEach((q, j) => (j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath();
+    strokeGlow(g, {color, width: 0.055, glow: 0.4});
+    g.globalAlpha = k0;
+  });
+};
+
+export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
   'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
   switch (o.type) {
+    case 'coverage': coverage(g, c, o, age); return;
     case 'marker': {
       // identity ring: attack = gold solid ring + soft glow, defence = white ring in 10 segments
       const p = at(c, o.player), att = (o.team ?? (isO(o.player) ? 'attack' : 'defense')) === 'attack';
