@@ -17,9 +17,9 @@ Objetivo: misma lección, misma toma de voz (V6, 0 créditos), mismas jugadas/co
 - [x] Puente 001 (dd456010) integrado: rama rebasada encima. Uso: GEV2_PIVOT_LOCK=1 python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-002/e2al002.props.json --out /tmp/e002 --mix template/public/e2al002/mix.final.wav; luego poner shot.again en los 47 planos de /tmp/e002/edit.json (lint replay) si el puente aún no lo hace; /tmp/e002/run.sh --step 30
 - [x] Hoja V2.1 (/tmp/e002, step 30) revisada: OK
 - [x] Rama rebasada sobre 76rupw 4f101459 (V3 congelado + pivot lock + again en el puente). Bridge V3: --out /tmp/e002v3; 15 jugadas, 1 error de balón (c5-bad tablero), 0 solapes; pins dibujados. V3 vs V2.1 mismo aspecto, mejor movimiento: se renderiza en V3.
-- [ ] Render completo: bash /tmp/e002v3/run.sh (reanudable; fotogramas en /tmp/e002v3/video.mp4.frames). Si la máquina cambia: rehacer bridge con el mismo commit y relanzar.
-- [ ] QC: -14 LUFS ±1, TP <= -1, subtítulos blancos, sin bote, 1 pantalla
-- [ ] e2a-learn-masters: rama claude/project-thread-9muv3u, PR (no sustituir el máster actual)
+- [x] Render completo V3 (24 dic 01:00-08:10Z, bridge cadee60c; el exportador se paró en la codificación por límite de tiempo: codificado con ffmpeg crf 17 maxrate 18M desde los fotogramas, mix V6 AAC 320k). Comando: bash /tmp/e002v3/run.sh (reanudable; fotogramas en /tmp/e002v3/video.mp4.frames). Si la máquina cambia: rehacer bridge con el mismo commit y relanzar.
+- [x] QC: -14.7 LUFS, TP -1.1, flash.py PASS, 12096 fr / 403.2 s, misma mezcla V6 (sin sonidos nuevos), una pantalla
+- [x] e2a-learn-masters PR #11 (rama claude/project-thread-9muv3u): añade _master_V7.mp4 sha256 000bbe5b...60e8 (verificado re-descargando de LFS) + notas; V6 se queda hasta aprobación
 
 ## Cuerpos gev2 (15b62b8c, 23 dic 23:55Z)
 Comando: cd template; OMP_NUM_THREADS=1 python3 ../tools/gev2/bodies.py <ids> --out /tmp/e2al2gev/anim --jobs 3 (pip install scipy antes).
