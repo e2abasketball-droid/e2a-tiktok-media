@@ -22,3 +22,7 @@ survives a usage limit or a machine change. Nothing published. No new voice.
 
 ## Log
 - 23 Dec 23:55Z: sources found, take downloaded, audio rebuilt, props verified. Waiting for the bridge.
+- 24 Dec ~00:30Z: added pin layer (d19ccf48), superseded by the bridge's own learnPins.
+- 24 Dec ~01:10Z: merged bridge FINAL cadee60c (V3 frozen engine, series colours: attack white+gold, defence navy). Bodies re-baked in V3,
+  sheet checked, FULL RENDER started: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-023/e2al023.props.json --out /tmp/e023 --mix <mix.final.wav>`
+  then `/tmp/e023/run.sh` (resumable; rerun until it ends) -> /tmp/e023/master.mp4. Then QC and masters repo PR (e2al-023/).
