@@ -93,3 +93,8 @@ Thread Learn 001: `python3 tools/gev2/learn/bridge.py <props.json> --mix <mix.wa
 
 ## Log
 - 23 Dec 23:58Z: branch created, V3 props + mix in git, chapters listed. Waiting for bridge.
+- 24 Dec 00:05Z: rebased branch on bridge 76rupw dd456010 (d095c6f7). Bridge fix 3f3e6735: shots re-using an earlier play get shot.again (replay lint FAIL -> WARN).
+- 24 Dec 00:45Z: ov3 closeout {id,t0,t1,label} form ported (23050cfb; it threw 'no player undefined' at 270 s).
+- 24 Dec ~01:00Z: full sheet (--step 30, 359 pictures, ~3 s/frame) DONE, all 48 shots render; looked at it: chapters, captions, legend, outro OK, closeout 3.5 m shown.
+  Missing: pin labels (19 ov3 + 58 shot.screen) -> 001 thread. Full render waits for pins (and V3 engine freeze ~05:00Z).
+  Commands: bridge -> /tmp/e28full; ./run.sh (film) -> master.mp4 = film + mix wav (re-encode AAC 320k; better: remux the AAC copy).
