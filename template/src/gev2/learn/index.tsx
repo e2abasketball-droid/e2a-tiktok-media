@@ -3,6 +3,7 @@
 // verdict, summary, outro, legend, progress, bug, name, table, diagram...). Opt-in: nothing else in the engine changes.
 import React from 'react';
 import {registerLayer} from '../edit/layers';
+import {calm} from '../edit/ctx';
 import {LearnLayer} from './LearnLayer';
 import './ov3';
 
@@ -12,7 +13,10 @@ const eo = (x: number) => 1 - (1 - Math.max(0, Math.min(1, x))) ** 3;
 const Pin: React.FC<{a: any; c: any; since: number; left: number}> = ({a, c, since, left}) => {
   const id: string = a.player;
   if (!c.shot.anim.players[id]) return null;
-  const q = c.shot.px(c.shot.at(id, a.z ?? 1.95));
+  // head of the DRAWN body: calm hips height + 1.02 x the player's scale (players are scaled ~0.87 and crouch; a fixed 1.95 m floated
+  // ~0.45 m over the head and showed on close cameras: found by the E2AL-016 thread)
+  const z = a.z ?? calm(c.shot.anim, id, c.shot.pt)[2] + 1.02 * c.shot.anim.players[id].sc;
+  const q = c.shot.px(c.shot.at(id, z));
   if (!q.visible || q.x < 0 || q.x > c.W || q.y < 0 || q.y > c.H) return null;
   const size = (a.size ?? 40) * c.u, age = since, k = Math.min(eo(age / 0.25), eo(left / 0.2));
   const tone = a.tone === 'tagRed' ? 'red' : a.tone === 'tag' ? 'white' : a.tone ?? 'gold', bg = tone === 'red' ? '#E5483A' : tone === 'white' ? 'rgba(255,255,255,0.95)' : '#C9A24D', fg = tone === 'red' ? '#FFFFFF' : '#0B1C3D';
