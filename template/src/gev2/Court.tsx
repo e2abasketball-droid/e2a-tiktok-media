@@ -61,8 +61,10 @@ export type CourtCfg = {
   /** V3: the light banks of the roof as the varnish shows them: soft rectangles that travel with the camera, broken by the boards and hidden where a player stands in the way.
    *  sx, sy = distance between banks across / along the court, hx, hy = half size of a bank, h = height, k = strength (0 = off), blur = metres of blur per metre of way (0.05 gloss, 0.1 satin),
    *  wear = how uneven the coat is 0..1, cap = the sheen never adds more light than this,
-   *  field = half size of the field of banks round the centre of the court (default 10 x 18 m; 16 x 32 also puts them over the stands: the key shines too) */
-  banks?: {sx?: number; sy?: number; hx?: number; hy?: number; h?: number; k?: number; blur?: number; wear?: number; cap?: number; field?: [number, number]};
+   *  field = half size of the field of banks round the centre of the court (default 10 x 18 m; 16 x 32 also puts them over the stands: the key shines too),
+   *  paint = share of them on painted floor 0..1 (default 1; on dark paint a soft white light reads as haze),
+   *  high = share of them for a camera that looks down on the floor 0..1 (default 1; 0 = they come only as the camera goes down to court level, as the sheen of a satin coat does) */
+  banks?: {sx?: number; sy?: number; hx?: number; hy?: number; h?: number; k?: number; blur?: number; wear?: number; cap?: number; field?: [number, number]; paint?: number; high?: number};
   /** lines glow (emissive), for the dark glass floors; grid = luminous 1 m measuring grid */
   lineGlow?: number; grid?: number;
 };
@@ -135,7 +137,7 @@ const FRAG_PARS = /* glsl */ `
   uniform vec4 uMirror;     // cap, fade height, share on paint, colour variation of the boards
   uniform vec2 uBoard;      // board size factor across, along
   uniform vec4 uPanel;      // V3 plates: 1 / width, 1 / length, tone, seam
-  uniform vec4 uBankG, uBankK; uniform float uBankC; uniform vec2 uBankW;  // V3 light banks: spacing x, y, half size x, y | height, strength, blur per metre, wear | cap | half size of the field of banks
+  uniform vec4 uBankG, uBankK; uniform float uBankC, uBankP, uBankH; uniform vec2 uBankW;  // V3 light banks: spacing x, y, half size x, y | height, strength, blur per metre, wear | cap | half size of the field of banks | uBankP share on painted floor, uBankH share from above
   uniform vec4 uBallP;      // ball: x, y, height of its centre, radius
   uniform vec3 uLight, uDark, uLineC, uKeyC, uApronC, uCircleC, uThreeC, uSurround, uWordC;
   uniform vec4 uPaint;      // opacity of key, apron, circle, three
@@ -329,7 +331,7 @@ export class Court {
       uVarnish: {value: new THREE.Vector4(vn.lobe ?? 0.075, (vn.sheen ?? 1) * (lamps.k ?? 1), vn.mirror ?? 1, cfg.logo?.apron ?? 0)},
       uNba: {value: nba ? 1 : 0},
       uPanel: {value: new THREE.Vector4(1 / (pn?.w ?? 1.22), 1 / (pn?.l ?? 2.44), pn ? pn.tone ?? 0.05 : 0, pn?.seam ?? 0.25)},
-      uBankG: {value: new THREE.Vector4(bk?.sx ?? 4.2, bk?.sy ?? 5.2, bk?.hx ?? 0.45, bk?.hy ?? 1.1)}, uBankK: {value: new THREE.Vector4(bk?.h ?? 12, bk?.k ?? 0, bk?.blur ?? 0.075, bk?.wear ?? 0.5)}, uBankC: {value: bk?.cap ?? 0.5}, uBankW: {value: new THREE.Vector2(...(bk?.field ?? [10, 18]))},
+      uBankG: {value: new THREE.Vector4(bk?.sx ?? 4.2, bk?.sy ?? 5.2, bk?.hx ?? 0.45, bk?.hy ?? 1.1)}, uBankK: {value: new THREE.Vector4(bk?.h ?? 12, bk?.k ?? 0, bk?.blur ?? 0.075, bk?.wear ?? 0.5)}, uBankC: {value: bk?.cap ?? 0.5}, uBankP: {value: bk?.paint ?? 1}, uBankH: {value: bk?.high ?? 1}, uBankW: {value: new THREE.Vector2(...(bk?.field ?? [10, 18]))},
       uMirror: {value: new THREE.Vector4(vn.cap ?? 0.32, vn.fade ?? 0.9, vn.paint ?? 0.5, cfg.boards?.hue ?? 0)}, uBoard: {value: new THREE.Vector2(cfg.boards?.width ?? 1, cfg.boards?.across ? -1 : 1)}, uBallP: BALL_AT,
       uRules: {value: nba ? new THREE.Vector2(6.7056, 7.239) : new THREE.Vector2(6.6, 6.75)},
     };
@@ -388,7 +390,7 @@ export class Court {
       bank *= e2aBox(Q.x, uBankW.x, as.x + 1.5) * e2aBox(Q.y - 14.0, uBankW.y, as.y + 1.5);
       float bl = 1.0;                                                                          // players stand in the way of the light: dark streaks from the feet towards the eye
       for (int i = 0; i < 10; i++) if (uBody[i].z > 0.01) { float d = e2aSeg(uBody[i].xy, P, P + dir * 1.75); bl *= 1.0 - 0.85 * exp(-d * d / 0.05); }
-      bank *= uBankK.y * F * gloss * bl; bank = bank / (1.0 + bank / uBankC) * contact;          // rounds off towards the cap: a light, never a grey tile
+      bank *= uBankK.y * F * gloss * bl * mix(1.0, uBankP, painted) * mix(uBankH, 1.0, graze); bank = bank / (1.0 + bank / uBankC) * contact;          // rounds off towards the cap: a light, never a grey tile
     }
     float mir = min(uMirror.x, min(0.9, F * mix(1.0, 2.5, graze) + 0.012) * k);      // V2.1: never brighter than a third of the thing itself, and nothing shines out of a contact shadow
     outgoingLight = outgoingLight * (1.0 - min(0.55, F * k) * min(1.0, uMirror.x / 0.55)) + R * mir * contact
