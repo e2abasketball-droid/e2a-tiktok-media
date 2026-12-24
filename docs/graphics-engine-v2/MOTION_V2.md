@@ -360,3 +360,10 @@ About 35 s per play.
 2. More capture of screens, box-outs and close-outs (the CMU set has almost none).
 3. Layup hand from the position of the nearest defender (today: outside hand of the floor side); an underhand finish with a real forearm.
 4. Play generator: screeners who are still 0.3 s before the contact, layups of 0.50 s or more.
+
+## 6b. PIVOT LOCK (opt-in, 24 Dec 2026, E2AL-002 thread)
+- `"pivotLock": true` in the play or `GEV2_PIVOT_LOCK=1` (Learn bridge). A holder who stands (no dribble, authored place moves < 0.25 m, < 0.6 m/s)
+  keeps one foot down from the catch (+0.2 s only when he caught on the run) to the release: `compile.pivot_windows` -> that foot's contacts stay on
+  and the frames go to the foot lock's `still`; `guard.paths` gives him no jab / size-up (and his man no answer). The free foot may still step.
+- Why: the size-up of `guard.paths` (up to 0.26 m) moved standing passers and the captured body replanted the pivot foot 0.25-0.52 m (TRAVEL 25.2.1).
+  15 E2AL-002 plays: final ball errors 15 -> 2 (left: a 3-step pull-up gather in e2al2-full, the ball 3.5 cm into the board in e2al2-c5-bad). Test: tools/tests/test_gev2_pivot_lock.py.
