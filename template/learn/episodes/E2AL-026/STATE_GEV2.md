@@ -53,3 +53,6 @@ bash /tmp/e026/run.sh --step 30 --force     # sheet; without --step = film; --fo
   Render speed 1.3-2.5 s/frame -> full film 11,515 frames about 4-6 h. Waiting for V3 freeze (~05:00Z) and pins before the full render.
 - 24 Dec 00:55Z: merged bridge FINAL cadee60c (V3 engine frozen 00:30Z, pins = learnPins, shot.again so no --force, kits attack white/gold vs navy defence). Re-baked all 22 plays in V3 (final ball errors 0 in 17 of 22, max 3). Sample of 05-swing with pins OK.
   Voice and captions never name a team colour (checked). FULL RENDER started 01:00Z: bash /tmp/e026/run.sh (resumes from /tmp/e026/video.mp4.frames if cut; if /tmp is lost, rerun bridge then run.sh).
+- 24 Dec 07:25Z: FULL RENDER DONE (11,515 fr, 6:23.83). Muxed without -shortest (apad, -t 383.8333): −14.9 LUFS, TP −1.5, 0 black, freezes only intro card + outro logo.
+  DELIVERED: e2a-learn-masters branch claude/project-thread-7cp6w8 (base gjv0re), e2al-026/E2AL-026_Breaking-a-1-2-2-Full-Court-Press_16x9_1080p_master_V3-GEV2.mp4,
+  sha256 e074bf40…fd04 (fresh-clone verified), PR #6 for the owner. UNPUBLISHED.
