@@ -279,7 +279,7 @@ export class World {
       if (o.hide) return;
       const m = a.models[id];
       const kit = kitOf(o.kit ?? this.style.kits[p.team]), B = this.style.body, ch = m.model.kind === 'a4' ? o.character ?? CHARACTERS[id] : undefined;
-      const look: AthleteLook = {kit: B?.wrinkle ? {...kit, wrinkle: B.wrinkle} : kit, num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: ch && B?.muscle ? {...ch, look: {muscle: B.muscle, ...(ch as {look?: object}).look}} as typeof ch : ch};
+      const look: AthleteLook = {kit: B?.wrinkle || B?.matte ? {...kit, wrinkle: B.wrinkle ?? kit.wrinkle, matte: B.matte ?? kit.matte} : kit, num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: ch && B?.muscle ? {...ch, look: {muscle: B.muscle, ...(ch as {look?: object}).look}} as typeof ch : ch};
       const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look, m.extras, RIGS[p.rig]);
       this.athletes[id] = at;
       s.add(at.obj);
