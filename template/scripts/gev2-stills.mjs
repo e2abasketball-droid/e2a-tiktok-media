@@ -1,5 +1,6 @@
 // E2A Graphics Engine V2: render many stills of one bundle with ONE browser, timing each one.
-// node scripts/gev2-stills.mjs <jobs.json> [timings_out.json]      (run from template/; renders are serialised with flock)
+// node scripts/gev2-stills.mjs <jobs.json> [timings_out.json]      (run from template/; renders are serialised with tools/gev2/lock.sh:
+//   started without it, the script starts itself again under it; under lock.sh, as all callers do, it runs at once. GEV2_NOLOCK=1 = no lock)
 // jobs.json = {"serveUrl": "/tmp/gev2/bundle/v2", "comp": "GEV2", "scale": 1,
 //              "jobs": [{"props": "/tmp/p.json" | {...}, "frame": 15, "out": "/tmp/a.jpg", "scale"?, "comp"?}]}
 // Without serveUrl the script bundles src/gev2/entry.tsx first.
@@ -8,6 +9,16 @@ import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+// lock.sh exports CHROMIUM_LAVAPIPE_THREADS (nothing else does): without it this process does not hold the render lock, so it takes it
+// (a nested flock of the same file from a child of lock.sh would wait for ever, hence the test)
+if (!process.env.CHROMIUM_LAVAPIPE_THREADS && process.env.GEV2_NOLOCK !== '1') {
+  const lock = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../tools/gev2/lock.sh');
+  const r = spawnSync(lock, [process.execPath, fileURLToPath(import.meta.url), ...process.argv.slice(2)], {stdio: 'inherit'});
+  process.exit(r.status ?? 1);
+}
 
 const [jobsPath, timingsOut] = process.argv.slice(2);
 const J = JSON.parse(fs.readFileSync(jobsPath, 'utf8'));

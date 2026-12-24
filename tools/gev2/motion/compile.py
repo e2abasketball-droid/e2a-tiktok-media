@@ -15,8 +15,11 @@ import numpy as np
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
 import behave as BH  # noqa: E402
+import flight as FL  # noqa: E402
 import ground as GR  # noqa: E402
 import guard as GD  # noqa: E402
+import plant as PL  # noqa: E402
+import swingfold as SW  # noqa: E402
 import screening as SC  # noqa: E402
 from dunk import T as DUNK  # noqa: E402
 from impact import plant_hit  # noqa: E402
@@ -29,6 +32,10 @@ from query import build_queries, changes  # noqa: E402
 from track import load_play  # noqa: E402
 
 FPS = 60
+CHASE = os.environ.get('GEV2_CHASE', '0') == '1'      # V3 option, off by default (not shown to be better): a beaten defender loads and leans into his sprint (guard.chase_start)
+STRIDE = int(os.environ.get('GEV2_STRIDE', '5'))      # V3: frames of the V3.3 landing that stay after a layup in stride; 0 = 14 frames as after a layup on the spot (both feet stay down, the hips sink)
+PLANT = os.environ.get('GEV2_PLANT', '1') != '0'      # V3 default; GEV2_PLANT=0 = the legs of V2.1
+SWING = os.environ.get('GEV2_SWING', '1') != '0'      # V3 round 2 default; GEV2_SWING=0 = no swing-leg fold (motion/swingfold.py)
 
 
 def ramp(n, a, b, w=12):
@@ -72,7 +79,8 @@ def full_windows(q, base):
                 low = np.where(p.hips[a:f0, 2] < 0.8 * np.median(p.hips[:, 2]))[0]
                 a += int(low[-1]) + 3 if len(low) else 0
                 a = min(a, f0 - 8)           # a run-up that sinks right before the take-off must still keep the take-off in its own window (E2AL-013 trapsoft)
-            out.append([max(0, a), min(n, f + 14), kind])
+            run = kind == 'layup' and STRIDE and q.speed[min(n - 1, f)] > 1.0           # a layup in stride (tactics/scenario.py, `rise`): the captured run takes over as soon as he is down
+            out.append([max(0, a), min(n, f + (STRIDE if run else 14)), kind])
     return out
 
 
@@ -163,6 +171,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
             at_ball = np.maximum(at_ball, BH.bump(n, t0 * FPS - 34, t0 * FPS + 14, 18, 22))
         qc, hips, waits = GD.wait_body(rig, qc, hips, q, np.maximum(np.maximum(sm(scr0), at_ball), hands_off))
         qc, hips = GD.lean_into(rig, qc, hips, q, np.maximum(hands_off, at_ball))
+        if CHASE:
+            qc, hips = GD.chase_start(rig, qc, hips, q, np.maximum(hands_off, at_ball))
         gate = np.ones(n)
         for kind, t0, _, _ in q.events:
             gate = gate * smooth01((np.abs(np.arange(n) - t0 * FPS) - 6) / 30)
@@ -172,8 +182,13 @@ def compile_play(play, base, lib, only=None, verbose=True):
         c33 = v33_contacts(rig, q.v33, p33.hips, p33.sc, p33.feet)
         W = full_windows(q, base)
         wide = np.zeros(n)
+        h33, q.fall = p33.hips, []
+        for kind, t0, _, _ in q.events:              # after the release of a layup he falls with gravity, not in jerks
+            if FL.FALL and kind == 'layup' and not any(e.get('dunk') and e.get('player') == pid for e in play['ball']):
+                h33, was = FL.free_fall(h33, p33.feet, int(round(t0 * FPS)))
+                q.fall += [was] if was else []
         for a, b, kind in W:
-            qc, hips, con = splice(qc, hips, con, q.v33, p33.hips, c33, a, b)
+            qc, hips, con = splice(qc, hips, con, q.v33, h33, c33, a, b)
             tags[a:b] = [f'v33:{kind}'] * (b - a)
             if kind in ('layup', 'shot'):
                 f0 = min(n - 1, int(round(next((t0 for k, t0, _, _ in q.events if k == kind and a <= t0 * FPS < b), (a + b) / 2 / FPS) * FPS)))
@@ -413,6 +428,18 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for a, b, _ in m['W']:
             fullw = np.maximum(fullw, ramp(n, a, b, 10))
         qc = look_at(qc, hips, P, tgt, w=0.85 * gauss((w * (1 - 0.6 * fullw))[:, None], 5)[:, 0])
+        if PLANT:                                   # V3: planted feet that do not travel, no hop at walking speed (motion/plant.py, legs only)
+            skip = np.zeros(n, bool)
+            for a, b in [tuple(r['window']) for r in q.react if r.get('window')]:          # a jump to contest; shots and layups are kept: a real jump is higher than a hop
+                skip[max(0, a - 6):b + 6] = True
+            qc, m['plant'] = PL.run(rig, qc, hips, q.sc, skip=skip, feet=m['feet'])
+            if SWING:                               # V3 round 2: after toe-off the knee folds and the thigh comes through (feet in the air only; motion/swingfold.py)
+                sk = skip.copy()
+                for a, b, _ in m['W']:              # shots, layups, dunks keep their planned legs
+                    sk[max(0, a - 6):b + 6] = True
+                qc, sw = SW.run(rig, qc, hips, q.sc, skip=sk)
+                if sw:
+                    m['plant'] = {**(m['plant'] or {}), 'swing': [[x[0], float(x[1]), float(x[2]), float(x[3]), float(x[4])] for x in sw]}
         m['qc'] = qc
         names = base.players[pid].morph_names
         yaw = yaw_of(qc[:, 0])
@@ -422,8 +449,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
         out_players[pid] = PlayerAnim(q.team, base.players[pid].rig, q.sc, qw, hips, m['feet'], cloth(hips, yaw, ph), morphs(rig, qc, names), names, 'm2-mocap', rle(m['tags']))
         err = np.linalg.norm(gauss(hips[:, :2], 10) - gauss(q.root, 10), axis=1)
         moved = np.linalg.norm(q.root - q.root0, axis=1)
-        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'met': getattr(q, 'met', []), 'steps': getattr(q, 'steps', []), 'eased': getattr(q, 'eased', []), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
-                               'leg_over_max': round(float(m['over'].max()), 3), 'arm_over_max': round(float(getattr(q, 'arm_over', np.zeros(1)).max()), 3),
+        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'met': getattr(q, 'met', []), 'steps': getattr(q, 'steps', []), 'fall': getattr(q, 'fall', []), 'eased': getattr(q, 'eased', []), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
+                               'leg_over_max': round(float(m['over'].max()), 3), 'plant': m.get('plant'), 'arm_over_max': round(float(getattr(q, 'arm_over', np.zeros(1)).max()), 3),
                                'v33_windows': [[round(a / FPS, 2), round(b / FPS, 2), k] for a, b, k in m['W']], 'cost': round(m['cost'], 1), 'segments': segments(lib, m), 'tags': m['tags'] and rle(m['tags'])}
     order = [p for p in base.players if p in out_players]
     A = Anim(base.play, base.fps, base.duration, {p: out_players[p] for p in order}, BallAnim(ball, base.ball.holder_rle, base.ball.flight_rle, base.ball.state_rle, base.ball.spin), 'm2', base.bones)
