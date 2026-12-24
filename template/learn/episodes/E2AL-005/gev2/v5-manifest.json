@@ -1,0 +1,4525 @@
+{
+ "source": "V5 e2al005.props.json @ pey6ua 2c22d79d",
+ "duration": 503.121,
+ "fps": 30,
+ "frames": 15094,
+ "chapters": [
+  {
+   "n": 0,
+   "title": "Intro",
+   "start": 0.0
+  },
+  {
+   "n": 1,
+   "title": "Understanding the press",
+   "start": 11.714
+  },
+  {
+   "n": 2,
+   "title": "Individual responsibilities",
+   "start": 44.877
+  },
+  {
+   "n": 3,
+   "title": "Forcing the first pass",
+   "start": 86.924
+  },
+  {
+   "n": 4,
+   "title": "The first trap",
+   "start": 123.774
+  },
+  {
+   "n": 5,
+   "title": "Trapping areas",
+   "start": 177.982
+  },
+  {
+   "n": 6,
+   "title": "Rotations",
+   "start": 211.086
+  },
+  {
+   "n": 7,
+   "title": "When the press is broken",
+   "start": 289.688
+  },
+  {
+   "n": 8,
+   "title": "Common mistakes",
+   "start": 327.328
+  },
+  {
+   "n": 9,
+   "title": "When to use it",
+   "start": 419.067
+  },
+  {
+   "n": 10,
+   "title": "Game possessions and summary",
+   "start": 442.995
+  }
+ ],
+ "shots": [
+  {
+   "id": "00-intro",
+   "at": 0.0,
+   "end": 11.714,
+   "dur": 11.714,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.964,
+     0.001
+    ],
+    [
+     11.514,
+     4.6
+    ],
+    [
+     11.714,
+     4.6
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 31.747,
+     "pitch": 44,
+     "yaw": 66,
+     "fov": 34
+    },
+    {
+     "at": 5.864,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 11.714,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 34.217,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "route"
+   ]
+  },
+  {
+   "id": "01-diamond",
+   "at": 11.714,
+   "end": 28.214,
+   "dur": 16.5,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     16.5,
+     0.0
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 16.5,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 33.864,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "covLink",
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "01-goals",
+   "at": 28.214,
+   "end": 37.374,
+   "dur": 9.16,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.37,
+     1.9
+    ],
+    [
+     4.39,
+     3.0
+    ],
+    [
+     9.16,
+     5.0
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 9.16,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "openSpace",
+    "passDash",
+    "passLane"
+   ]
+  },
+  {
+   "id": "01-time",
+   "at": 37.374,
+   "end": 44.877,
+   "dur": 7.503,
+   "play": "sideline",
+   "playFile": "sideline",
+   "remap": [
+    [
+     0.0,
+     2.6
+    ],
+    [
+     7.503,
+     7.252
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 7.503,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 34.217,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "route"
+   ]
+  },
+  {
+   "id": "02-d1",
+   "at": 44.877,
+   "end": 56.459,
+   "dur": 11.582,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     11.582,
+     3.0
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 11.582,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "deny",
+    "marker",
+    "openSpace",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "02-d2",
+   "at": 56.459,
+   "end": 65.319,
+   "dur": 8.86,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.2
+    ],
+    [
+     8.86,
+     4.2
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 8.86,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "openSpace",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "02-d4",
+   "at": 65.319,
+   "end": 72.379,
+   "dur": 7.06,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     7.06,
+     4.6
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 7.06,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "openSpace",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "02-d5",
+   "at": 72.379,
+   "end": 81.179,
+   "dur": 8.8,
+   "play": "sideline",
+   "playFile": "sideline",
+   "remap": [
+    [
+     0.0,
+     2.4
+    ],
+    [
+     8.8,
+     6.6
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 8.8,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "glow",
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "02-rules",
+   "at": 81.179,
+   "end": 86.924,
+   "dur": 5.745,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     2.4
+    ],
+    [
+     5.745,
+     5.099
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 5.745,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "03-align",
+   "at": 86.924,
+   "end": 99.673,
+   "dur": 12.749,
+   "play": "deny-good",
+   "playFile": "deny-good",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.619,
+     0.001
+    ],
+    [
+     12.749,
+     0.3
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 12.749,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "deny",
+    "marker",
+    "openSpace",
+    "ring"
+   ]
+  },
+  {
+   "id": "03-deny",
+   "at": 99.673,
+   "end": 105.179,
+   "dur": 5.506,
+   "play": "deny-good",
+   "playFile": "deny-good",
+   "remap": [
+    [
+     0.0,
+     0.3
+    ],
+    [
+     3.91,
+     1.3
+    ],
+    [
+     5.506,
+     2.896
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 5.506,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "floorText",
+    "marker",
+    "openSpace",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "03-wrong",
+   "at": 105.179,
+   "end": 118.339,
+   "dur": 13.16,
+   "play": "deny-bad",
+   "playFile": "deny-bad",
+   "remap": [
+    [
+     0.0,
+     0.2
+    ],
+    [
+     3.75,
+     1.6
+    ],
+    [
+     13.16,
+     4.9
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 13.16,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "openSpace",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "03-why",
+   "at": 118.339,
+   "end": 123.774,
+   "dur": 5.435,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     1.6
+    ],
+    [
+     5.435,
+     3.4
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 5.435,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "openSpace",
+    "passDash",
+    "route"
+   ]
+  },
+  {
+   "id": "04-arrive",
+   "at": 123.774,
+   "end": 137.153,
+   "dur": 13.379,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.3
+    ],
+    [
+     5.709,
+     1.2
+    ],
+    [
+     7.629,
+     1.8
+    ],
+    [
+     13.379,
+     2.5
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 13.379,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "deny",
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "04-feet",
+   "at": 137.153,
+   "end": 147.653,
+   "dur": 10.5,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     2.5
+    ],
+    [
+     0.75,
+     2.9
+    ],
+    [
+     10.5,
+     2.9
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -4.777,
+      26.971,
+      0.6
+     ],
+     "dist": 13.797,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 10.5,
+     "type": "orbit",
+     "target": [
+      -4.777,
+      26.971,
+      0.6
+     ],
+     "dist": 13.245,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "covLink",
+    "marker",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "04-three",
+   "at": 147.653,
+   "end": 156.303,
+   "dur": 8.65,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     2.9
+    ],
+    [
+     8.65,
+     5.0
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 8.65,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "passLane",
+    "ring"
+   ]
+  },
+  {
+   "id": "04-delay",
+   "at": 156.303,
+   "end": 177.982,
+   "dur": 21.679,
+   "play": "delay",
+   "playFile": "delay",
+   "remap": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     4.73,
+     1.849
+    ],
+    [
+     6.87,
+     2.499
+    ],
+    [
+     7.87,
+     2.649
+    ],
+    [
+     11.039,
+     3.449
+    ],
+    [
+     13.313,
+     3.999
+    ],
+    [
+     14.66,
+     4.199
+    ],
+    [
+     16.86,
+     4.799
+    ],
+    [
+     21.679,
+     6.399
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -4.822,
+      22.65,
+      0.6
+     ],
+     "dist": 16.099,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 21.679,
+     "type": "orbit",
+     "target": [
+      -4.822,
+      22.65,
+      0.6
+     ],
+     "dist": 15.455,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "deny",
+    "marker",
+    "openSpace",
+    "passLane",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "05-areas",
+   "at": 177.982,
+   "end": 191.291,
+   "dur": 13.309,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     13.309,
+     0.0
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 13.309,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "floorText",
+    "marker",
+    "openSpace"
+   ]
+  },
+  {
+   "id": "05-fiba",
+   "at": 191.291,
+   "end": 201.229,
+   "dur": 9.938,
+   "play": "sideline",
+   "playFile": "sideline",
+   "remap": [
+    [
+     0.0,
+     4.2
+    ],
+    [
+     0.95,
+     4.9
+    ],
+    [
+     9.938,
+     6.9
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      14.25,
+      0.6
+     ],
+     "dist": 22.122,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 9.938,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      14.25,
+      0.6
+     ],
+     "dist": 22.122,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "floorText",
+    "marker",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "05-read",
+   "at": 201.229,
+   "end": 211.086,
+   "dur": 9.857,
+   "play": "middle",
+   "playFile": "middle",
+   "remap": [
+    [
+     0.0,
+     2.6
+    ],
+    [
+     9.857,
+     7.528
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 9.857,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      16.416,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "06-q",
+   "at": 211.086,
+   "end": 224.269,
+   "dur": 13.183,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     2.9
+    ],
+    [
+     13.183,
+     2.9
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      25.484,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 13.183,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      25.484,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker"
+   ]
+  },
+  {
+   "id": "06-s1",
+   "at": 224.269,
+   "end": 234.001,
+   "dur": 9.732,
+   "play": "back",
+   "playFile": "back",
+   "remap": [
+    [
+     0.0,
+     2.5
+    ],
+    [
+     1.05,
+     3.149
+    ],
+    [
+     8.132,
+     7.4
+    ],
+    [
+     9.732,
+     7.4
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 9.732,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 21.545,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "06-s2",
+   "at": 234.001,
+   "end": 248.602,
+   "dur": 14.601,
+   "play": "sideline",
+   "playFile": "sideline",
+   "remap": [
+    [
+     0.0,
+     2.6
+    ],
+    [
+     1.05,
+     3.149
+    ],
+    [
+     13.001,
+     7.2
+    ],
+    [
+     14.601,
+     7.2
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 1.3,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 3.05,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      14.25,
+      0.6
+     ],
+     "dist": 22.122,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 14.601,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      14.25,
+      0.6
+     ],
+     "dist": 21.458,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "06-s3",
+   "at": 248.602,
+   "end": 269.984,
+   "dur": 21.382,
+   "play": "middle",
+   "playFile": "middle",
+   "remap": [
+    [
+     0.0,
+     2.4
+    ],
+    [
+     1.029,
+     3.149
+    ],
+    [
+     6.55,
+     4.269
+    ],
+    [
+     10.31,
+     4.619
+    ],
+    [
+     12.469,
+     5.134
+    ],
+    [
+     15.19,
+     6.371
+    ],
+    [
+     19.782,
+     8.321
+    ],
+    [
+     21.382,
+     8.321
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 21.382,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 21.545,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "06-s4",
+   "at": 269.984,
+   "end": 279.664,
+   "dur": 9.68,
+   "play": "skip",
+   "playFile": "skip",
+   "remap": [
+    [
+     0.0,
+     2.6
+    ],
+    [
+     1.05,
+     3.149
+    ],
+    [
+     8.08,
+     6.8
+    ],
+    [
+     9.68,
+     6.8
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 9.68,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 21.545,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "06-s5",
+   "at": 279.664,
+   "end": 289.688,
+   "dur": 10.024,
+   "play": "long",
+   "playFile": "long",
+   "remap": [
+    [
+     0.0,
+     2.4
+    ],
+    [
+     1.05,
+     2.999
+    ],
+    [
+     8.424,
+     7.8
+    ],
+    [
+     10.024,
+     7.8
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 10.024,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 34.217,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "07-beat",
+   "at": 289.688,
+   "end": 304.825,
+   "dur": 15.137,
+   "play": "broken-good",
+   "playFile": "broken-good",
+   "remap": [
+    [
+     0.0,
+     1.2
+    ],
+    [
+     11.227,
+     4.021
+    ],
+    [
+     15.137,
+     5.021
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 15.137,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "route"
+   ]
+  },
+  {
+   "id": "07-back",
+   "at": 304.825,
+   "end": 314.225,
+   "dur": 9.4,
+   "play": "broken-good",
+   "playFile": "broken-good",
+   "remap": [
+    [
+     0.0,
+     5.021
+    ],
+    [
+     9.4,
+     6.771
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 9.4,
+     "type": "orbit",
+     "target": [
+      -0.564,
+      12.268,
+      0.6
+     ],
+     "dist": 31.006,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "glow",
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "07-3v2",
+   "at": 314.225,
+   "end": 321.945,
+   "dur": 7.72,
+   "play": "broken-good",
+   "playFile": "broken-good",
+   "remap": [
+    [
+     0.0,
+     5.971
+    ],
+    [
+     7.72,
+     9.974
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      7.85,
+      0.6
+     ],
+     "dist": 22.122,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 7.72,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      7.85,
+      0.6
+     ],
+     "dist": 22.122,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "07-wrong",
+   "at": 321.945,
+   "end": 327.328,
+   "dur": 5.383,
+   "play": "broken-bad",
+   "playFile": "broken-bad",
+   "remap": [
+    [
+     0.0,
+     4.021
+    ],
+    [
+     5.383,
+     9.404
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 5.383,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      7.85,
+      0.6
+     ],
+     "dist": 22.122,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m1-bad",
+   "at": 327.328,
+   "end": 334.757,
+   "dur": 7.429,
+   "play": "deny-bad",
+   "playFile": "deny-bad",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.429,
+     3.7
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 7.429,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "openSpace",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m1-good",
+   "at": 334.757,
+   "end": 339.267,
+   "dur": 4.51,
+   "play": "deny-good",
+   "playFile": "deny-good",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.51,
+     3.5
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 4.51,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m2-bad",
+   "at": 339.267,
+   "end": 342.197,
+   "dur": 2.93,
+   "play": "early-bad",
+   "playFile": "early-bad",
+   "remap": [
+    [
+     0.0,
+     0.97
+    ],
+    [
+     2.93,
+     3.9
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 2.93,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "openSpace",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m2-good",
+   "at": 342.197,
+   "end": 347.747,
+   "dur": 5.55,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.55,
+     2.9
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 5.55,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m3-bad",
+   "at": 347.747,
+   "end": 350.997,
+   "dur": 3.25,
+   "play": "nosupport-bad",
+   "playFile": "nosupport-bad",
+   "remap": [
+    [
+     0.0,
+     3.15
+    ],
+    [
+     3.25,
+     6.4
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 3.25,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "passLane",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m3-good",
+   "at": 350.997,
+   "end": 355.747,
+   "dur": 4.75,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.75,
+     3.8
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 4.75,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m4-bad",
+   "at": 355.747,
+   "end": 358.357,
+   "dur": 2.61,
+   "play": "angle-bad",
+   "playFile": "angle-bad",
+   "remap": [
+    [
+     0.0,
+     2.49
+    ],
+    [
+     2.61,
+     5.1
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 2.61,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m4-good",
+   "at": 358.357,
+   "end": 365.027,
+   "dur": 6.67,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.67,
+     3.0
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 6.67,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m5-bad",
+   "at": 365.027,
+   "end": 367.957,
+   "dur": 2.93,
+   "play": "split-bad",
+   "playFile": "split-bad",
+   "remap": [
+    [
+     0.0,
+     1.97
+    ],
+    [
+     2.93,
+     4.9
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 2.93,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "covLink",
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m5-good",
+   "at": 367.957,
+   "end": 373.267,
+   "dur": 5.31,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.31,
+     3.2
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 5.31,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m6-bad",
+   "at": 373.267,
+   "end": 375.957,
+   "dur": 2.69,
+   "play": "emptymid-bad",
+   "playFile": "emptymid-bad",
+   "remap": [
+    [
+     0.0,
+     2.71
+    ],
+    [
+     2.69,
+     5.4
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 2.69,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "openSpace",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m6-good",
+   "at": 375.957,
+   "end": 380.867,
+   "dur": 4.91,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.91,
+     4.0
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 4.91,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m7-bad",
+   "at": 380.867,
+   "end": 383.957,
+   "dur": 3.09,
+   "play": "gamble-bad",
+   "playFile": "gamble-bad",
+   "remap": [
+    [
+     0.0,
+     3.71
+    ],
+    [
+     3.09,
+     6.8
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 3.09,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m7-good",
+   "at": 383.957,
+   "end": 388.387,
+   "dur": 4.43,
+   "play": "pos1",
+   "playFile": "pos1",
+   "remap": [
+    [
+     0.0,
+     0.37
+    ],
+    [
+     4.43,
+     4.8
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 4.43,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m8-bad",
+   "at": 388.387,
+   "end": 391.477,
+   "dur": 3.09,
+   "play": "safety-bad",
+   "playFile": "safety-bad",
+   "remap": [
+    [
+     0.0,
+     6.71
+    ],
+    [
+     3.09,
+     9.8
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 3.09,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "glow",
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m8-good",
+   "at": 391.477,
+   "end": 396.147,
+   "dur": 4.67,
+   "play": "long",
+   "playFile": "long",
+   "remap": [
+    [
+     0.0,
+     1.73
+    ],
+    [
+     4.67,
+     6.4
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 4.67,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m9-bad",
+   "at": 396.147,
+   "end": 399.237,
+   "dur": 3.09,
+   "play": "silent-bad",
+   "playFile": "silent-bad",
+   "remap": [
+    [
+     0.0,
+     4.36
+    ],
+    [
+     3.09,
+     7.45
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 3.09,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m9-good",
+   "at": 399.237,
+   "end": 404.147,
+   "dur": 4.91,
+   "play": "skip",
+   "playFile": "skip",
+   "remap": [
+    [
+     0.0,
+     1.29
+    ],
+    [
+     4.91,
+     6.2
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 4.91,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m10-bad",
+   "at": 404.147,
+   "end": 407.397,
+   "dur": 3.25,
+   "play": "broken-bad",
+   "playFile": "broken-bad",
+   "remap": [
+    [
+     0.0,
+     6.05
+    ],
+    [
+     3.25,
+     9.3
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 3.25,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m10-good",
+   "at": 407.397,
+   "end": 411.827,
+   "dur": 4.43,
+   "play": "broken-good",
+   "playFile": "broken-good",
+   "remap": [
+    [
+     0.0,
+     3.17
+    ],
+    [
+     4.43,
+     7.6
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 4.43,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m11-bad",
+   "at": 411.827,
+   "end": 414.997,
+   "dur": 3.17,
+   "play": "foul-bad",
+   "playFile": "foul-bad",
+   "remap": [
+    [
+     0.0,
+     1.23
+    ],
+    [
+     3.17,
+     4.4
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 3.17,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-m11-good",
+   "at": 414.997,
+   "end": 419.067,
+   "dur": 4.07,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.07,
+     3.6
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 4.07,
+     "type": "orbit",
+     "target": [
+      -4.235,
+      24.6,
+      0.6
+     ],
+     "dist": 12.517,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "09-use",
+   "at": 419.067,
+   "end": 432.968,
+   "dur": 13.901,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     13.901,
+     5.099
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      25.484,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 13.901,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      25.484,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "09-price",
+   "at": 432.968,
+   "end": 442.995,
+   "dur": 10.027,
+   "play": "broken-good",
+   "playFile": "broken-good",
+   "remap": [
+    [
+     0.0,
+     1.6
+    ],
+    [
+     10.027,
+     7.616
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      25.484,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 3.359,
+     "type": "orbit",
+     "target": [
+      -0.523,
+      25.484,
+      0.6
+     ],
+     "dist": 31.656,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 4.359,
+     "type": "orbit",
+     "target": [
+      -0.379,
+      16.133,
+      0.6
+     ],
+     "dist": 32.169,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 42
+    },
+    {
+     "at": 10.027,
+     "type": "orbit",
+     "target": [
+      -0.379,
+      16.133,
+      0.6
+     ],
+     "dist": 32.169,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 42
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "10-p1-game",
+   "at": 442.995,
+   "end": 454.755,
+   "dur": 11.76,
+   "play": "pos1",
+   "playFile": "pos1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     11.76,
+     6.699
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 11.76,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "10-p1-replay",
+   "at": 454.755,
+   "end": 460.555,
+   "dur": 5.8,
+   "play": "pos1",
+   "playFile": "pos1",
+   "remap": [
+    [
+     0.0,
+     1.4
+    ],
+    [
+     5.8,
+     4.7
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 22.211,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 5.8,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      20.95,
+      0.6
+     ],
+     "dist": 21.1,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "10-p2-game",
+   "at": 460.555,
+   "end": 467.568,
+   "dur": 7.013,
+   "play": "sideline",
+   "playFile": "sideline",
+   "remap": [
+    [
+     0.0,
+     3.941
+    ],
+    [
+     7.013,
+     10.954
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 7.013,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "10-p2-replay",
+   "at": 467.568,
+   "end": 473.062,
+   "dur": 5.494,
+   "play": "sideline",
+   "playFile": "sideline",
+   "remap": [
+    [
+     0.0,
+     4.9
+    ],
+    [
+     5.494,
+     8.4
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      14.25,
+      0.6
+     ],
+     "dist": 22.122,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 5.494,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      14.25,
+      0.6
+     ],
+     "dist": 21.016,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "10-p3-game",
+   "at": 473.062,
+   "end": 479.728,
+   "dur": 6.666,
+   "play": "broken-good",
+   "playFile": "broken-good",
+   "remap": [
+    [
+     0.0,
+     3.258
+    ],
+    [
+     6.666,
+     9.924
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 6.666,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "10-p3-replay",
+   "at": 479.728,
+   "end": 485.475,
+   "dur": 5.747,
+   "play": "broken-good",
+   "playFile": "broken-good",
+   "remap": [
+    [
+     0.0,
+     4.4
+    ],
+    [
+     5.747,
+     8.71
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      7.85,
+      0.6
+     ],
+     "dist": 22.122,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 5.747,
+     "type": "orbit",
+     "target": [
+      -1.248,
+      7.85,
+      0.6
+     ],
+     "dist": 21.016,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "10-principles",
+   "at": 485.475,
+   "end": 495.991,
+   "dur": 10.516,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     10.516,
+     5.0
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      0.649,
+      29.007,
+      0.6
+     ],
+     "dist": 40.352,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 56
+    },
+    {
+     "at": 10.516,
+     "type": "orbit",
+     "target": [
+      0.649,
+      29.007,
+      0.6
+     ],
+     "dist": 39.141,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 56
+    }
+   ],
+   "overlays": [
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "11-end",
+   "at": 495.991,
+   "end": 503.121,
+   "dur": 7.13,
+   "play": "trap1",
+   "playFile": "trap1",
+   "remap": [
+    [
+     0.0,
+     5.0
+    ],
+    [
+     7.13,
+     5.0
+    ]
+   ],
+   "cams": [
+    {
+     "at": 0.0,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    },
+    {
+     "at": 7.13,
+     "type": "orbit",
+     "target": [
+      -0.318,
+      14.35,
+      0.6
+     ],
+     "dist": 35.275,
+     "pitch": 52,
+     "yaw": 90,
+     "fov": 34
+    }
+   ],
+   "overlays": []
+  }
+ ],
+ "learnLayer": [
+  {
+   "type": "intro",
+   "from": 0.0,
+   "to": 6.064,
+   "kicker": "E2A LEARN  \u00b7  DEFENSE  \u00b7  PRESS DEFENSE",
+   "title": [
+    "THE 1-2-1-1",
+    "DIAMOND PRESS"
+   ],
+   "sub": "A full-court coaching masterclass: alignment, traps, rotations and recovery.",
+   "code": "E2AL-005"
+  },
+  {
+   "type": "caption",
+   "from": 6.214,
+   "to": 11.714,
+   "text": "TAKE TIME AND SPACE",
+   "sub": "from the inbound to half court"
+  },
+  {
+   "type": "chapter",
+   "from": 11.714,
+   "to": 16.245,
+   "n": 1,
+   "total": 10,
+   "title": "UNDERSTANDING THE PRESS",
+   "sub": "Formation \u00b7 objectives \u00b7 not only steals"
+  },
+  {
+   "type": "caption",
+   "from": 19.124,
+   "to": 28.214,
+   "text": "1 \u00b7 2 \u00b7 1 \u00b7 1  THE DIAMOND",
+   "sub": "after a made basket"
+  },
+  {
+   "type": "point",
+   "from": 28.264,
+   "to": 37.474,
+   "heading": "The goals",
+   "items": [
+    {
+     "text": "Force the ball to the sideline",
+     "at": 29.484
+    },
+    {
+     "text": "Trap it",
+     "at": 31.084
+    },
+    {
+     "text": "Close passing lanes",
+     "at": 31.804
+    },
+    {
+     "text": "Force hard decisions",
+     "at": 33.244
+    },
+    {
+     "text": "Break the rhythm",
+     "at": 34.804
+    },
+    {
+     "text": "Create turnovers",
+     "at": 35.724
+    }
+   ]
+  },
+  {
+   "type": "caption",
+   "from": 37.424,
+   "to": 39.904,
+   "text": "NOT ONLY ABOUT STEALS",
+   "tone": "white"
+  },
+  {
+   "type": "caption",
+   "from": 40.004,
+   "to": 44.877,
+   "text": "EVERY SECOND IN THE BACKCOURT COUNTS",
+   "sub": "FIBA: 8 seconds to cross half court"
+  },
+  {
+   "type": "chapter",
+   "from": 44.877,
+   "to": 49.322,
+   "n": 2,
+   "total": 10,
+   "title": "INDIVIDUAL RESPONSIBILITIES",
+   "sub": "Five players \u00b7 one rotation system"
+  },
+  {
+   "type": "name",
+   "from": 49.839,
+   "to": 56.359,
+   "text": "D1",
+   "sub": "Inbound defender",
+   "kicker": "ROLE"
+  },
+  {
+   "type": "name",
+   "from": 56.459,
+   "to": 65.219,
+   "text": "D2 \u00b7 D3",
+   "sub": "The wings",
+   "kicker": "ROLE"
+  },
+  {
+   "type": "name",
+   "from": 65.319,
+   "to": 72.279,
+   "text": "D4",
+   "sub": "Middle interceptor",
+   "kicker": "ROLE"
+  },
+  {
+   "type": "name",
+   "from": 72.379,
+   "to": 81.079,
+   "text": "D5",
+   "sub": "The safety",
+   "kicker": "ROLE"
+  },
+  {
+   "type": "caption",
+   "from": 81.329,
+   "to": 86.924,
+   "text": "ROLES VARY BETWEEN SYSTEMS",
+   "sub": "one set of rules for all five",
+   "tone": "white"
+  },
+  {
+   "type": "chapter",
+   "from": 86.924,
+   "to": 91.523,
+   "n": 3,
+   "total": 10,
+   "title": "FORCING THE FIRST PASS",
+   "sub": "Sideline open \u00b7 middle closed"
+  },
+  {
+   "type": "caption",
+   "from": 99.823,
+   "to": 105.179,
+   "text": "SIDELINE OPEN \u00b7 MIDDLE CLOSED"
+  },
+  {
+   "type": "badge",
+   "from": 105.329,
+   "to": 118.339,
+   "text": "INCORRECT",
+   "tone": "red"
+  },
+  {
+   "type": "caption",
+   "from": 105.329,
+   "to": 118.339,
+   "text": "CATCH IN THE MIDDLE",
+   "sub": "the press is in trouble: sprint back below the ball",
+   "tone": "red"
+  },
+  {
+   "type": "caption",
+   "from": 118.489,
+   "to": 123.774,
+   "text": "ON THE SIDELINE, HALF THE COURT DISAPPEARS",
+   "sub": "that is why the middle comes first"
+  },
+  {
+   "type": "chapter",
+   "from": 123.774,
+   "to": 127.7,
+   "n": 4,
+   "total": 10,
+   "title": "THE FIRST TRAP",
+   "sub": "Timing \u00b7 angles \u00b7 footwork"
+  },
+  {
+   "type": "caption",
+   "from": 130.123,
+   "to": 137.153,
+   "text": "ARRIVE WITH THE CATCH"
+  },
+  {
+   "type": "point",
+   "from": 137.203,
+   "to": 147.753,
+   "side": "left",
+   "heading": "The trap",
+   "items": [
+    {
+     "text": "Short steps, low hips",
+     "at": 137.303
+    },
+    {
+     "text": "Knees together: no split",
+     "at": 138.863
+    },
+    {
+     "text": "Hands up, mirror the ball",
+     "at": 141.103
+    },
+    {
+     "text": "Use the sideline",
+     "at": 142.863
+    },
+    {
+     "text": "No reaching: legal contact only",
+     "at": 144.143,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "type": "caption",
+   "from": 147.803,
+   "to": 156.303,
+   "text": "THE OTHER THREE NEVER STAND STILL"
+  },
+  {
+   "type": "caption",
+   "from": 156.453,
+   "to": 177.982,
+   "text": "OPTION 2 \u00b7 THE DELAYED TRAP",
+   "sub": "deny the pass back \u00b7 contain \u00b7 snap on the dead dribble"
+  },
+  {
+   "type": "chapter",
+   "from": 177.982,
+   "to": 181.903,
+   "n": 5,
+   "total": 10,
+   "title": "TRAPPING AREAS",
+   "sub": "Where the court gets small"
+  },
+  {
+   "type": "caption",
+   "from": 182.725,
+   "to": 191.291,
+   "text": "TRAP WHERE THE COURT GETS SMALL"
+  },
+  {
+   "type": "caption",
+   "from": 191.441,
+   "to": 197.861,
+   "text": "FIBA RULES \u00b7 ART. 30",
+   "sub": "from the frontcourt, the offense cannot send it back and touch it first"
+  },
+  {
+   "type": "caption",
+   "from": 197.961,
+   "to": 201.229,
+   "text": "THE HALF-COURT LINE BECOMES A DEFENDER"
+  },
+  {
+   "type": "point",
+   "from": 201.279,
+   "to": 211.186,
+   "heading": "Not an order to trap",
+   "items": [
+    {
+     "text": "Read the ball",
+     "at": 204.606
+    },
+    {
+     "text": "The spacing",
+     "at": 205.086
+    },
+    {
+     "text": "Your support",
+     "at": 206.246
+    },
+    {
+     "text": "The passes",
+     "at": 207.246
+    },
+    {
+     "text": "Easy basket at risk? Contain",
+     "at": 209.899,
+     "tone": "red"
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "from": 211.086,
+   "to": 214.649,
+   "n": 6,
+   "total": 10,
+   "title": "ROTATIONS",
+   "sub": "Five situations \u00b7 five questions"
+  },
+  {
+   "type": "point",
+   "from": 215.359,
+   "to": 224.369,
+   "side": "left",
+   "heading": "Every situation",
+   "items": [
+    {
+     "text": "Who pressures the ball?",
+     "at": 217.059
+    },
+    {
+     "text": "Who protects the middle?",
+     "at": 218.259
+    },
+    {
+     "text": "Who takes the nearest pass?",
+     "at": 219.579
+    },
+    {
+     "text": "Who protects the basket?",
+     "at": 221.139
+    },
+    {
+     "text": "Who recovers?",
+     "at": 222.619
+    }
+   ]
+  },
+  {
+   "type": "badge",
+   "from": 224.319,
+   "to": 234.001,
+   "text": "SITUATION 1 / 5"
+  },
+  {
+   "type": "caption",
+   "from": 224.419,
+   "to": 234.001,
+   "text": "PASS BACK TO THE INBOUNDER",
+   "sub": "ball \u00b7 middle \u00b7 nearest pass \u00b7 basket \u00b7 recovery"
+  },
+  {
+   "type": "badge",
+   "from": 234.051,
+   "to": 248.602,
+   "text": "SITUATION 2 / 5"
+  },
+  {
+   "type": "caption",
+   "from": 234.151,
+   "to": 237.971,
+   "text": "PASS UP THE SIDELINE",
+   "sub": "second trap: angle + middle covered"
+  },
+  {
+   "type": "caption",
+   "from": 238.071,
+   "to": 248.602,
+   "text": "NO ANGLE? CONTAIN",
+   "sub": "D four contains \u00b7 the press drops back",
+   "tone": "white"
+  },
+  {
+   "type": "badge",
+   "from": 248.652,
+   "to": 269.984,
+   "text": "SITUATION 3 / 5"
+  },
+  {
+   "type": "caption",
+   "from": 248.752,
+   "to": 269.984,
+   "text": "PASS TO THE MIDDLE",
+   "sub": "D3 jumps \u00b7 D4 recovers and takes over \u00b7 D3 back"
+  },
+  {
+   "type": "badge",
+   "from": 270.034,
+   "to": 279.664,
+   "text": "SITUATION 4 / 5"
+  },
+  {
+   "type": "caption",
+   "from": 270.134,
+   "to": 279.664,
+   "text": "SKIP PASS",
+   "sub": "ball \u00b7 middle \u00b7 nearest pass \u00b7 basket \u00b7 recovery"
+  },
+  {
+   "type": "badge",
+   "from": 279.714,
+   "to": 289.688,
+   "text": "SITUATION 5 / 5"
+  },
+  {
+   "type": "caption",
+   "from": 279.814,
+   "to": 289.688,
+   "text": "LONG PASS",
+   "sub": "ball \u00b7 middle \u00b7 nearest pass \u00b7 basket \u00b7 recovery"
+  },
+  {
+   "type": "chapter",
+   "from": 289.688,
+   "to": 293.773,
+   "n": 7,
+   "total": 10,
+   "title": "WHEN THE PRESS IS BROKEN",
+   "sub": "Sprint back \u00b7 basket first"
+  },
+  {
+   "type": "caption",
+   "from": 297.075,
+   "to": 300.322,
+   "text": "STOPPED OR GOING BACK?",
+   "sub": "keep pressing",
+   "tone": "white"
+  },
+  {
+   "type": "caption",
+   "from": 300.422,
+   "to": 304.825,
+   "text": "PAST THE TRAP AND MOVING FORWARD",
+   "sub": "the press is over",
+   "tone": "red"
+  },
+  {
+   "type": "point",
+   "from": 304.875,
+   "to": 314.325,
+   "side": "left",
+   "heading": "Sprint back",
+   "items": [
+    {
+     "text": "1 \u00b7 The basket",
+     "at": 306.455
+    },
+    {
+     "text": "2 \u00b7 The ball",
+     "at": 307.695
+    },
+    {
+     "text": "3 \u00b7 The most dangerous player",
+     "at": 308.675
+    },
+    {
+     "text": "Talk \u00b7 match up \u00b7 recover",
+     "at": 310.215,
+     "tone": "white"
+    }
+   ]
+  },
+  {
+   "type": "caption",
+   "from": 314.375,
+   "to": 321.945,
+   "text": "3 v 2: STOP THE BALL \u00b7 PROTECT THE BASKET",
+   "sub": "delay until help arrives"
+  },
+  {
+   "type": "badge",
+   "from": 322.095,
+   "to": 327.328,
+   "text": "INCORRECT",
+   "tone": "red"
+  },
+  {
+   "type": "caption",
+   "from": 322.095,
+   "to": 327.328,
+   "text": "NOBODY IS HOME",
+   "tone": "red"
+  },
+  {
+   "type": "chapter",
+   "from": 327.328,
+   "to": 330.977,
+   "n": 8,
+   "total": 10,
+   "title": "COMMON MISTAKES",
+   "sub": "Incorrect \u2192 correct"
+  },
+  {
+   "type": "verdict",
+   "from": 331.877,
+   "to": 334.757,
+   "kind": "mistake",
+   "label": "MISTAKE #1",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 332.207,
+   "to": 334.757,
+   "text": "A CATCH IN THE MIDDLE",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 334.777,
+   "to": 339.267,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 335.107,
+   "to": 339.267,
+   "text": "DENY THE MIDDLE, GIVE THE SIDELINE"
+  },
+  {
+   "type": "verdict",
+   "from": 339.287,
+   "to": 342.197,
+   "kind": "mistake",
+   "label": "MISTAKE #2",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 339.617,
+   "to": 342.197,
+   "text": "TRAPPING TOO EARLY",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 342.217,
+   "to": 347.747,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 342.547,
+   "to": 347.747,
+   "text": "ARRIVE WITH THE BALL"
+  },
+  {
+   "type": "verdict",
+   "from": 347.767,
+   "to": 350.997,
+   "kind": "mistake",
+   "label": "MISTAKE #3",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 348.097,
+   "to": 350.997,
+   "text": "TRAP WITHOUT SUPPORT",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 351.017,
+   "to": 355.747,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 351.347,
+   "to": 355.747,
+   "text": "TRAP ONLY WITH THE MIDDLE COVERED"
+  },
+  {
+   "type": "verdict",
+   "from": 355.767,
+   "to": 358.357,
+   "kind": "mistake",
+   "label": "MISTAKE #4",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 356.097,
+   "to": 358.357,
+   "text": "BAD ANGLES",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 358.377,
+   "to": 365.027,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 358.707,
+   "to": 365.027,
+   "text": "CUT OFF THE SIDELINE AND THE MIDDLE"
+  },
+  {
+   "type": "verdict",
+   "from": 365.047,
+   "to": 367.957,
+   "kind": "mistake",
+   "label": "MISTAKE #5",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 365.377,
+   "to": 367.957,
+   "text": "A GAP IN THE TRAP",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 367.977,
+   "to": 373.267,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 368.307,
+   "to": 373.267,
+   "text": "KNEE TO KNEE"
+  },
+  {
+   "type": "verdict",
+   "from": 373.287,
+   "to": 375.957,
+   "kind": "mistake",
+   "label": "MISTAKE #6",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 373.617,
+   "to": 375.957,
+   "text": "AN EMPTY MIDDLE",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 375.977,
+   "to": 380.867,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 376.307,
+   "to": 380.867,
+   "text": "SOMEONE ALWAYS OWNS IT"
+  },
+  {
+   "type": "verdict",
+   "from": 380.887,
+   "to": 383.957,
+   "kind": "mistake",
+   "label": "MISTAKE #7",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 381.217,
+   "to": 383.957,
+   "text": "GAMBLING FOR STEALS",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 383.977,
+   "to": 388.387,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 384.307,
+   "to": 388.387,
+   "text": "ONLY WHAT YOU CAN REACH"
+  },
+  {
+   "type": "verdict",
+   "from": 388.407,
+   "to": 391.477,
+   "kind": "mistake",
+   "label": "MISTAKE #8",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 388.737,
+   "to": 391.477,
+   "text": "A SAFETY TOO HIGH",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 391.497,
+   "to": 396.147,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 391.827,
+   "to": 396.147,
+   "text": "DEEPER THAN THE DEEPEST ATTACKER"
+  },
+  {
+   "type": "verdict",
+   "from": 396.167,
+   "to": 399.237,
+   "kind": "mistake",
+   "label": "MISTAKE #9",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 396.497,
+   "to": 399.237,
+   "text": "SILENT ROTATIONS",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 399.257,
+   "to": 404.147,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 399.587,
+   "to": 404.147,
+   "text": "CALL THE TRAP, THE BALL, THE ROTATION"
+  },
+  {
+   "type": "verdict",
+   "from": 404.167,
+   "to": 407.397,
+   "kind": "mistake",
+   "label": "MISTAKE #10",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 404.497,
+   "to": 407.397,
+   "text": "PRESSING A BROKEN PRESS",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 407.417,
+   "to": 411.827,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 407.747,
+   "to": 411.827,
+   "text": "SPRINT BACK"
+  },
+  {
+   "type": "verdict",
+   "from": 411.847,
+   "to": 414.997,
+   "kind": "mistake",
+   "label": "MISTAKE #11",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 412.177,
+   "to": 414.997,
+   "text": "UNNECESSARY FOULS",
+   "tone": "red"
+  },
+  {
+   "type": "verdict",
+   "from": 415.017,
+   "to": 419.067,
+   "kind": "correct",
+   "label": "THE RIGHT WAY",
+   "hold": 1.4
+  },
+  {
+   "type": "caption",
+   "from": 415.347,
+   "to": 419.067,
+   "text": "MOVE YOUR FEET, NO REACHING"
+  },
+  {
+   "type": "chapter",
+   "from": 419.067,
+   "to": 423.217,
+   "n": 9,
+   "total": 10,
+   "title": "WHEN TO USE IT",
+   "sub": "And what it costs"
+  },
+  {
+   "type": "point",
+   "from": 423.898,
+   "to": 433.068,
+   "side": "left",
+   "heading": "Use it",
+   "items": [
+    {
+     "text": "After made baskets and dead balls",
+     "at": 424.718
+    },
+    {
+     "text": "Weak ball handlers, poor spacing",
+     "at": 427.038
+    },
+    {
+     "text": "Raise the tempo",
+     "at": 429.358
+    },
+    {
+     "text": "Break a rhythm",
+     "at": 430.518
+    },
+    {
+     "text": "Come back",
+     "at": 431.518
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "from": 433.018,
+   "to": 443.095,
+   "side": "left",
+   "heading": "The price",
+   "items": [
+    {
+     "text": "Physically demanding",
+     "at": 434.358
+    },
+    {
+     "text": "Risk of easy baskets",
+     "at": 435.958,
+     "tone": "red"
+    },
+    {
+     "text": "Risk of fouls",
+     "at": 436.918,
+     "tone": "red"
+    },
+    {
+     "text": "Quick passing through the middle",
+     "at": 437.718,
+     "tone": "red"
+    },
+    {
+     "text": "A tool, not an answer to every game",
+     "at": 440.118,
+     "tone": "white"
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "from": 442.995,
+   "to": 447.004,
+   "n": 10,
+   "total": 10,
+   "title": "GAME POSSESSIONS AND SUMMARY",
+   "sub": "Game speed \u00b7 slow replay"
+  },
+  {
+   "type": "badge",
+   "from": 443.045,
+   "to": 454.755,
+   "text": "POSSESSION 1 \u00b7 GAME SPEED"
+  },
+  {
+   "type": "caption",
+   "from": 448.145,
+   "to": 454.755,
+   "text": "SIDELINE \u00b7 TRAP \u00b7 INTERCEPTION"
+  },
+  {
+   "type": "badge",
+   "from": 454.805,
+   "to": 460.555,
+   "text": "POSSESSION 1 \u00b7 REPLAY",
+   "tone": "white"
+  },
+  {
+   "type": "badge",
+   "from": 460.605,
+   "to": 467.568,
+   "text": "POSSESSION 2 \u00b7 GAME SPEED"
+  },
+  {
+   "type": "caption",
+   "from": 460.705,
+   "to": 467.568,
+   "text": "ESCAPE \u00b7 SECOND TRAP \u00b7 DEFLECTION"
+  },
+  {
+   "type": "badge",
+   "from": 467.618,
+   "to": 473.062,
+   "text": "POSSESSION 2 \u00b7 REPLAY",
+   "tone": "white"
+  },
+  {
+   "type": "badge",
+   "from": 473.112,
+   "to": 479.728,
+   "text": "POSSESSION 3 \u00b7 GAME SPEED"
+  },
+  {
+   "type": "caption",
+   "from": 473.212,
+   "to": 479.728,
+   "text": "PRESS BROKEN \u00b7 RECOVERY"
+  },
+  {
+   "type": "badge",
+   "from": 479.778,
+   "to": 485.475,
+   "text": "POSSESSION 3 \u00b7 REPLAY",
+   "tone": "white"
+  },
+  {
+   "type": "summary",
+   "from": 485.525,
+   "to": 496.291,
+   "heading": "FIVE PRINCIPLES",
+   "items": [
+    {
+     "text": "PROTECT THE MIDDLE",
+     "at": 487.205
+    },
+    {
+     "text": "INFLUENCE THE BALL TO THE SIDELINE",
+     "at": 488.245
+    },
+    {
+     "text": "TRAP WITH PURPOSE",
+     "at": 490.405
+    },
+    {
+     "text": "ROTATE TOGETHER",
+     "at": 492.005
+    },
+    {
+     "text": "PROTECT THE BASKET",
+     "at": 493.605
+    }
+   ]
+  },
+  {
+   "type": "outro",
+   "from": 495.991,
+   "to": 503.121,
+   "line1": "E2A LEARN",
+   "line2": "MORE THAN A GAME",
+   "line2At": 1.83
+  },
+  {
+   "type": "tag",
+   "from": 17.564,
+   "to": 44.777,
+   "n": 1,
+   "title": "Understanding the press"
+  },
+  {
+   "type": "tag",
+   "from": 50.489,
+   "to": 86.824,
+   "n": 2,
+   "title": "Individual responsibilities"
+  },
+  {
+   "type": "tag",
+   "from": 92.843,
+   "to": 123.674,
+   "n": 3,
+   "title": "Forcing the first pass"
+  },
+  {
+   "type": "tag",
+   "from": 129.023,
+   "to": 177.882,
+   "n": 4,
+   "title": "The first trap"
+  },
+  {
+   "type": "tag",
+   "from": 183.225,
+   "to": 210.986,
+   "n": 5,
+   "title": "Trapping areas"
+  },
+  {
+   "type": "tag",
+   "from": 215.959,
+   "to": 289.588,
+   "n": 6,
+   "title": "Rotations"
+  },
+  {
+   "type": "tag",
+   "from": 295.295,
+   "to": 327.228,
+   "n": 7,
+   "title": "When the press is broken"
+  },
+  {
+   "type": "tag",
+   "from": 332.557,
+   "to": 418.967,
+   "n": 8,
+   "title": "Common mistakes"
+  },
+  {
+   "type": "tag",
+   "from": 424.498,
+   "to": 442.895,
+   "n": 9,
+   "title": "When to use it"
+  },
+  {
+   "type": "tag",
+   "from": 448.645,
+   "to": 495.891,
+   "n": 10,
+   "title": "Game possessions and summary"
+  },
+  {
+   "type": "legend2",
+   "from": 12.014,
+   "to": 442.995,
+   "off": "OFFENSE 1\u20135",
+   "def": "DEFENSE D1\u2013D5 \u00b7 1-2-1-1 DIAMOND PRESS"
+  },
+  {
+   "type": "bug",
+   "from": 6.564,
+   "to": 495.991
+  },
+  {
+   "type": "progress",
+   "from": 6.164,
+   "to": 495.991,
+   "marks": [
+    44.877,
+    86.924,
+    123.774,
+    177.982,
+    211.086,
+    289.688,
+    327.328,
+    419.067,
+    442.995
+   ],
+   "end": 495.991
+  }
+ ],
+ "plays": [
+  "trap1",
+  "deny-good",
+  "delay",
+  "back",
+  "sideline",
+  "middle",
+  "skip",
+  "long",
+  "broken-good",
+  "broken-bad",
+  "deny-bad",
+  "early-bad",
+  "nosupport-bad",
+  "angle-bad",
+  "split-bad",
+  "emptymid-bad",
+  "gamble-bad",
+  "safety-bad",
+  "silent-bad",
+  "foul-bad",
+  "pos1"
+ ]
+}

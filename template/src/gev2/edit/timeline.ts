@@ -49,8 +49,10 @@ export const shotAt = (tl: Timeline, f: number) => {
  *  of that moment (0.6 s margin for fades) and the settings of the whole piece. Two versions of an edit have the same text = the same picture. */
 export const signatures = (e: any, defaults: Record<string, number> = {}): string[] => {
   const {shots, cuts, layers, audio, ...rest} = e, fps = e.fps ?? 30, tl = layout(shots, cuts, fps, defaults), J = JSON.stringify;
-  const S = tl.slots.map((s) => J([s.from, s.n, shots[s.i], tl.trans.filter((t) => t.i === s.i || t.i === s.i - 1)])), L = (layers ?? []).map((l: any) => ({a: (l.t0 ?? 0) - 0.6, b: (l.t1 ?? tl.total / fps) + 0.6, s: J([l, l.t1 === undefined ? tl.total : 0])}));
-  const all = J(rest);
+  // each part is reduced to a 128-bit FNV-1a digest once: a long Learn film (14,000+ frames, big shots) would otherwise build gigabytes of strings
+  const H = (x: string) => { let a = 0x811c9dc5, b = 0x01000193 ^ x.length, c = 0x9e3779b9, d = 0x85ebca6b; for (let i = 0; i < x.length; i++) { const k = x.charCodeAt(i); a = Math.imul(a ^ k, 16777619); b = Math.imul(b ^ k, 2246822519); c = Math.imul(c ^ k, 3266489917); d = Math.imul(d ^ k, 668265263); } return [a, b, c, d].map((v) => (v >>> 0).toString(16).padStart(8, '0')).join(''); };
+  const S = tl.slots.map((s) => H(J([s.from, s.n, shots[s.i], tl.trans.filter((t) => t.i === s.i || t.i === s.i - 1)]))), L = (layers ?? []).map((l: any) => ({a: (l.t0 ?? 0) - 0.6, b: (l.t1 ?? tl.total / fps) + 0.6, s: H(J([l, l.t1 === undefined ? tl.total : 0]))}));
+  const all = H(J(rest));
   return Array.from({length: tl.total}, (_, f) => [all, ...tl.slots.filter((s) => f >= s.from && f < s.from + s.n).map((s) => S[s.i]), ...L.filter((l: any) => f / fps >= l.a && f / fps <= l.b).map((l: any) => l.s)].join('|'));
 };
 

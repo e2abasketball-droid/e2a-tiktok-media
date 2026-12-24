@@ -26,8 +26,34 @@ def reg(p, **meta):
     return p
 
 
-def first_trap(p, cut0=0.5, t_in=1.15, o3=(5.2, 19.2), o2=(0.0, 20.6), o4=(0.9, 26.9), o5=(2.6, 12.4)):
-    """the core action of the lesson: O1 cuts to the right corner, inbound, D1 + D2 trap, the other three rotate"""
+def deny_at(att, ball, d=1.0, inside=0.0):
+    """V5 (owner Error 01, 16 Dec): a deny spot ON the passing lane ball -> attacker, d metres from the attacker (ball
+    side), pushed `inside` metres toward the middle of the floor (sx -> 0). Close enough to touch the catch, still in
+    a stance that sees the ball: the help-and-deny spot of the two non-trapping wings of the diamond (D3 / D4)."""
+    import math
+    ux, uy = ball[0] - att[0], ball[1] - att[1]
+    L = math.hypot(ux, uy) or 1.0
+    x, y = att[0] + d * ux / L, att[1] + d * uy / L
+    return (round(x - math.copysign(inside, att[0]) if abs(att[0]) > inside else x, 3), round(y, 3))
+
+
+def tight_corner(o3, o2, ball=BALL_CORNER):
+    """V5 (Error 01): D4 denies the pass up the line (0.9 m off O3, ball side, a touch inside), D3 denies the middle
+    receiver (1.05 m off O2 on the lane). When nobody is in the middle (O2 spotted up on the weak sideline: the skip),
+    D3 stays in the middle lane but shades to the skip side, under the skip lane."""
+    t = {'X4': deny_at(o3, ball, 0.9, 0.2)}
+    t['X3'] = deny_at(o2, ball, 1.05) if o2[0] > -3.0 else (-2.3, 21.9)
+    return t
+
+
+def mv(p, x, t, pts, kind, **kw):
+    """move that never starts before the player's previous move ended"""
+    return p.move(x, max(t, p.m[x].t + 0.02), pts, kind, **kw)
+
+
+def first_trap(p, cut0=0.5, t_in=1.15, o3=(5.2, 19.2), o2=(0.0, 20.6), o4=(0.9, 26.9), o5=(2.6, 12.4), tight=True, over=None):
+    """the core action of the lesson: O1 cuts to the right corner, inbound, D1 + D2 trap, the other three rotate.
+    V5: D3 / D4 settle on deny spots of their attackers (tight_corner), not on fixed area spots"""
     p.move('O1', cut0, [(4.4, 24.6), BALL_CORNER], 'cut', tag='to the corner')
     p.move('X2', cut0 + 0.12, [press_spots('CORNER')['X2']], 'run', tag='shadow inside / up-court')
     c = p.inbound('O4', 'O1', t_in, style='bounce', step_in=o4)
@@ -35,7 +61,9 @@ def first_trap(p, cut0=0.5, t_in=1.15, o3=(5.2, 19.2), o2=(0.0, 20.6), o4=(0.9, 
     p.move('O2', t_in + 0.25, [o2], 'cut', tag='flash middle')
     if o5:
         p.move('O5', t_in + 0.4, [o5], 'jog', tag='ball side')
-    p.press(t_in, 'CORNER', 1, kinds={'X1': 'run'})
+    ov = tight_corner(o3, o2) if tight else {}
+    ov.update(over or {})
+    p.press(t_in, 'CORNER', 1, kinds={'X1': 'run'}, over=ov or None)
     p.trap(c, 'O1', 'X1', 'X2', until=c + 2.4, settle=0.7)
     p.act('O1', {'type': 'face', 'face': 'rim', 'from': r3(c + 0.1), 'to': r3(c + 2.6)})
     return c
@@ -60,6 +88,38 @@ c = first_trap(p, cut0=1.35, t_in=2.05)
 reg(p, end=r3(c + 3.0))
 
 
+# V5 (owner 16 Dec, chosen after the reference reel): OPTION 2, THE DELAYED TRAP. D1 does not jump the catch: he takes
+# away the pass back to the inbounder, D2 contains the ball up the sideline (stays in front, inside shoulder), and the
+# moment the dribble dies D1 snaps the trap from behind with D2 already there. D3 / D4 deny like in the first trap.
+DL_BALL0, DL_PICK = BALL_CORNER, (6.35, 22.2)
+p = setup('e2al5-delay', 'Option 2: the delayed trap')
+p.move('O1', 0.5, [(4.4, 24.6), DL_BALL0], 'cut', tag='to the corner')
+p.move('X2', 0.62, [(4.75, 23.65)], 'run', tag='contain: in front, inside shoulder')
+c = p.inbound('O4', 'O1', 1.15, style='bounce', step_in=(0.9, 26.9))
+DL_BACK = (2.75, 26.15)                               # on the pass-back lane O1 -> O4, 2 m in front of the inbounder
+p.move('O3', 1.25, [(5.4, 18.3)], 'run', tag='up the line')
+p.move('O2', 1.4, [(0.1, 20.3)], 'cut', tag='flash middle')
+p.move('O5', 1.55, [(2.6, 12.4)], 'jog', tag='ball side')
+p.press(1.15, 'CORNER', 1, kinds={'X1': 'run'}, over={'X1': DL_BACK, 'X2': (4.75, 23.65), **tight_corner((5.4, 18.3), (0.1, 20.3))})
+p.act('O1', {'type': 'face', 'face': 'rim', 'from': r3(c + 0.1), 'to': r3(c + 0.55)})
+d0 = r3(c + 0.6)
+d = p.dribble('O1', d0, r3(d0 + 1.7), [(6.3, 23.9), DL_PICK], 'jog', mark='dribble')
+mv(p, 'X2', d0 + 0.1, [(5.45, 21.05)], 'shuffle', tag='stays in front, turns him to the line')
+mv(p, 'O4', c + 0.5, [(1.5, 25.7)], 'jog', tag='pass-back option')
+mv(p, 'X1', c + 0.55, [(3.05, 25.5)], 'adjust', tag='denies the pass back')
+mv(p, 'O3', d0 + 0.4, [(5.55, 17.6)], 'jog')
+mv(p, 'X4', d0 + 0.5, [deny_at((5.55, 17.6), DL_PICK, 0.95, 0.2)], 'shuffle', tag='denies up the line')
+mv(p, 'X3', d0 + 0.5, [deny_at((0.1, 20.3), DL_PICK, 1.1)], 'shuffle', tag='denies the middle')
+p.mark('dead', d)
+ts = r3(d - 0.15)                                   # D1 leaves as the ball is picked up: the snap
+mv(p, 'X1', ts, [(5.95, 22.95)], 'sprint', tag='SNAP the trap from behind')
+mv(p, 'X2', d + 0.05, [(6.05, 21.45)], 'adjust', tag='closes the gap, knee to knee')
+p.trap(r3(ts + 0.75), 'O1', 'X1', 'X2', until=r3(ts + 3.0), settle=0.55)
+p.act('O1', {'type': 'face', 'face': 'rim', 'from': r3(d + 0.05), 'to': r3(ts + 3.1)})
+p.mark('snap', ts)
+reg(p, end=r3(ts + 3.1))
+
+
 # =========================================================================== CHAPTER 6 SITUATIONS (from the first trap)
 def trapped(pid, title, hold=1.25):
     p = setup(pid, title)
@@ -77,7 +137,13 @@ p.move('O3', t + 0.5, [(3.2, 18.6)], 'jog')
 p.move('O5', t + 0.6, [(-1.8, 12.6)], 'jog')
 t2 = r3(cb + 1.0)
 c2 = p.pass_('O4', 'O2', t2, style='chest')
-p.press(t2, 'CORNER', -1, kinds={'X3': 'run', 'X1': 'run'}, over={'X3': (-4.7, 25.0), 'X1': (-5.35, 24.3)})  # the nearest trapper takes the inside
+# V5 (Error 01): the offense refills the new ball side (O3 up the left line, O1 flashes middle) and the flipped
+# diamond denies them like on the right: D4 on the up-the-line pass, D2 (now the weak wing) on the middle receiver
+FL_O3, FL_O1, FL_BALL = (-5.1, 19.4), (-0.3, 21.0), (-5.7, 25.3)
+mv(p, 'O3', t2 - 0.4, [(-1.0, 18.4), FL_O3], 'run', tag='refills the line')
+mv(p, 'O1', t2 + 0.2, [(1.6, 21.9), FL_O1], 'cut', tag='flash middle')
+p.press(t2, 'CORNER', -1, kinds={'X3': 'run', 'X1': 'run'}, over={'X3': (-4.7, 25.0), 'X1': (-5.35, 24.3),
+        'X4': deny_at(FL_O3, FL_BALL, 0.9, 0.2), 'X2': deny_at(FL_O1, FL_BALL, 1.05)})  # the nearest trapper takes the inside
 p.trap(c2, 'O2', 'X1', 'X3', until=c2 + 2.0, settle=1.05)  # the flip: a longer run to set
 p.act('O2', {'type': 'face', 'face': 'rim', 'from': r3(c2 + 0.1), 'to': r3(c2 + 2.2)})
 p.mark('back', t)
@@ -91,6 +157,7 @@ def sideline(pid, title, steal=True):
     p, c, t = trapped(pid, title)
     p.move('O3', t - 0.35, [(5.9, 16.2)], 'cut', tag='up the line, behind D4')
     cs = p.lob('O1', 'O3', t, arc=4.0, over_trap=['X1', 'X2'])
+    mv(p, 'X3', t + 0.16, [(-0.7, 20.3), press_spots('SIDE')['X3']], 'run', tag='V5: around O2 on the weak side')
     p.press(t, 'SIDE', 1, kinds={'X4': 'run', 'X2': 'sprint', 'X1': 'run', 'X3': 'run', 'X5': 'shuffle'},
             over={'X4': (5.2, 14.55), 'X2': (5.05, 17.6)}, react={'X4': 0.12})
     p.move('O1', t + 0.5, [(4.6, 21.0)], 'jog', tag='follow')
@@ -101,7 +168,8 @@ def sideline(pid, title, steal=True):
     d1 = p.dribble('O3', r3(cs + 0.25), r3(cs + 1.6), [(6.0, 14.6), (5.95, 12.9)], 'jog', mark='cross')
     p.event('cross', r3(cs + 0.95), player='O3')
     p.press(cs + 0.35, 'SIDE_FC', 1, kinds={'X4': 'shuffle', 'X2': 'run', 'X1': 'run', 'X3': 'run', 'X5': 'adjust'},
-            over={'X4': (5.25, 11.95), 'X2': (5.15, 13.6)})
+            over={'X4': (5.25, 11.95), 'X2': (5.15, 13.6), 'X1': deny_at((0.0, 15.4), (5.95, 12.9), 1.0),
+                  'X3': (2.4, 10.6)})   # V5 (Error 01): D1 denies the middle outlet, D3 sits inside the pass ahead (middle lane, 1.5 m off O5)
     p.move('O2', cs + 0.9, [(0.0, 15.4)], 'jog', tag='middle outlet')
     p.move('O1', cs + 1.0, [(3.4, 17.2)], 'jog')
     p.trap(d1, 'O3', 'X2', 'X4', until=d1 + 2.0)
@@ -124,20 +192,37 @@ def sideline(pid, title, steal=True):
 sideline('e2al5-sideline', 'Situation 2: pass up the sideline, second trap after crossing, deflection')
 
 
-# 3 pass to the middle (the dangerous one): D4 stops the ball, everybody sprints back below the ball, D5 basket
-p, c, t = trapped('e2al5-middle', 'Situation 3: pass to the middle')
-p.move('O2', t - 0.6, [(-0.3, 19.6)], 'cut', tag='flash behind D3')
-cm = p.lob('O1', 'O2', t, arc=3.6, over_trap=['X1', 'X2'])
-p.press(t, 'MIDDLE', 1, kinds={'X4': 'run', 'X1': 'sprint', 'X2': 'sprint', 'X5': 'run'}, over={'X4': (0.55, 18.75)}, only=['X1', 'X2', 'X4', 'X5'])
-p.move('X3', t + 0.16, [(-1.6, 21.6), press_spots('MIDDLE')['X3']], 'run', tag='press:MIDDLE around the ball')
-p.act('X4', {'type': 'stance', 'face': 'O2', 'from': r3(cm + 0.2), 'to': r3(cm + 2.6)})
-p.act('O2', {'type': 'face', 'face': 'rim', 'from': r3(cm + 0.1), 'to': r3(cm + 2.6)})
+# 3 pass to the middle (the dangerous one). V5 (owner Errors 02 / 03, 16 Dec): D3 denies the middle receiver, so D3
+# is the one who jumps the catch and stops the ball (D4 keeps the sideline until then). D4 recovers to the middle
+# BELOW the ball; only when D4 is there and takes the ball does D3 release back to his side. The trappers sprint back
+# below the ball, D5 protects the basket. At no moment are the middle and the ball both left open.
+MID_O2 = (-0.3, 19.6)
+p, c, t = trapped('e2al5-middle', 'Situation 3: pass to the middle (D3 jumps, D4 recovers and takes over, D3 back)')
+p.move('O2', t - 0.6, [MID_O2], 'cut', tag='flash behind D3')
+mv(p, 'X3', t - 0.45, [(1.3, 19.65)], 'shuffle', tag='sags below the flash, protects the deep middle')
+cm = p.lob('O1', 'O2', t, arc=3.6, over_trap=['X1', 'X2', 'X3'])
+# 1. D3 jumps the catch: contain between the ball and the basket, a step off (no lunge)
+mv(p, 'X3', t + 0.12, [(0.15, 18.55)], 'run', tag='1 jumps the catch, stops the ball')
+# 2. D4 leaves the sideline only now, recovering to the middle below the ball; then steps up and takes the ball
+x4a = mv(p, 'X4', t + 0.2, [(2.8, 18.4), (1.45, 17.35)], 'run', tag='2 recovers to the middle')
+t_sw = r3(max(x4a + 0.1, cm + 0.75))          # D4 is in the middle, below the ball: the exchange
+p.act('X3', {'type': 'stance', 'face': 'O2', 'from': r3(cm + 0.05), 'to': r3(t_sw - 0.05)})
+# 3. D3 releases back to his side (weak-side lane) as D4 steps up and takes the ball (never both away from the ball)
+mv(p, 'X3', t_sw - 0.05, [(-1.3, 18.25), (-3.1, 17.3)], 'run', tag='3 back to his side')
+x4b = mv(p, 'X4', t_sw + 0.1, [(0.2, 18.5)], 'shuffle', tag='2 takes over the ball')
+p.act('X4', {'type': 'stance', 'face': 'O2', 'from': r3(x4b - 0.1), 'to': r3(x4b + 2.2)})
+# the trappers sprint back below the ball, D5 protects the basket
+p.press(t, 'MIDDLE', 1, kinds={'X1': 'sprint', 'X2': 'sprint', 'X5': 'run'}, only=['X1', 'X2', 'X5'])
+p.act('O2', {'type': 'face', 'face': 'rim', 'from': r3(cm + 0.1), 'to': r3(x4b + 2.2)})
 p.move('O3', t + 0.3, [(5.8, 13.4)], 'run')
 p.move('O1', t + 0.4, [(4.5, 21.5)], 'jog')
 p.move('O5', t + 0.3, [(1.8, 9.2)], 'jog')
 p.mark('middle', t)
 p.mark('middle_c', cm)
-reg(p, end=r3(cm + 2.8))
+p.mark('d4_in', x4a)
+p.mark('d4_ball', x4b)
+p.mark('d3_back', r3(t_sw))
+reg(p, end=r3(x4b + 2.0))
 
 
 # 4 skip to the weak sideline: D3 closes out and contains, D1 sprints across, D4 slides, D2 middle, D5 shades
@@ -178,8 +263,10 @@ def long_pass(pid, title, high=False):
     c = first_trap(p, o5=None)
     t = r3(c + 1.1)
     if high:
-        p.move('O5', t - 1.2, [(0.8, 10.6), (2.2, 6.2), (1.9, 4.8)], 'run', vmax=4.6, tag='long run')
+        p.move('O5', t - 1.2, [(0.8, 10.6), (2.0, 7.2)], 'run', vmax=4.6, tag='long run')  # V4 SYS-2: catch at 7.2 (the 4.0 m cap makes a 20 m lob > 14 m/s)
     else:
+        # V4 (SYS-2): the pass is ~0.75 s faster; O5's run (t - 1.0) still ends ~0.8 s before the catch, so its start
+        # stays (leaving earlier makes O5 pass D5 while D5 is still setting the CORNER rotation: validator safety fail)
         p.move('O5', t - 1.0, [(0.8, 10.6), (2.6, 7.4)], 'run', vmax=4.0, tag='long run')
         p.move('X5', t - 0.95, [(1.5, 7.2)], 'sprint', tag='stay deeper than 5')
     cl = p.lob('O1', 'O5', t, arc=4.8, over_trap=['X1', 'X2'], lead=True)
@@ -197,7 +284,7 @@ def long_pass(pid, title, high=False):
     p.act('X5', {'type': 'stance', 'face': 'O5', 'from': r3(cl + 0.4), 'to': r3(cl + 3.6)})
     p.act('O5', {'type': 'face', 'face': 'rim', 'from': r3(cl + 0.1), 'to': r3(cl + 3.6)})
     p.move('O3', t + 0.3, [(6.2, 15.4)], 'run')
-    p.move('O2', t + 0.3, [(1.6, 17.5)], 'run')
+    p.move('O2', t + 0.75, [(1.6, 17.5)], 'run')  # V5: leaves after D3 (who denied him) has gone
     return reg(p, end=r3(cl + 3.8))
 
 
@@ -311,7 +398,7 @@ p.flags['mistake'] = 'bad angle'
 p.move('O1', 0.5, [(4.4, 24.6), BALL_CORNER], 'cut')
 p.move('X2', 0.62, [(3.9, 24.9)], 'run', tag='flat, inside')
 c = p.inbound('O4', 'O1', 1.15, style='bounce', step_in=(0.9, 26.9))
-p.press(1.15, 'CORNER', 1, only=['X1', 'X3', 'X4', 'X5'], kinds={'X1': 'run'}, over={'X1': (4.9, 26.25)})
+p.press(1.15, 'CORNER', 1, only=['X1', 'X3', 'X4', 'X5'], kinds={'X1': 'run'}, over={'X1': (4.9, 26.25), **tight_corner((5.2, 19.2), (0.8, 21.6))})
 p.move('X2', c + 0.1, [(4.95, 25.0)], 'adjust', tag='straight at the ball')
 p.move('O3', 1.3, [(5.2, 19.2)], 'run')
 p.move('O2', 1.4, [(0.8, 21.6)], 'cut')
@@ -324,7 +411,7 @@ p.flags['mistake'] = 'split'
 p.move('O1', 0.5, [(4.4, 24.6), BALL_CORNER], 'cut')
 p.move('X2', 0.62, [(5.6, 23.9)], 'run')
 c = p.inbound('O4', 'O1', 1.15, style='bounce', step_in=(0.9, 26.9))
-p.press(1.15, 'CORNER', 1, kinds={'X1': 'run'}, over={'X1': (4.6, 26.15)})
+p.press(1.15, 'CORNER', 1, kinds={'X1': 'run'}, over={'X1': (4.6, 26.15), **tight_corner((5.2, 19.2), (0.8, 21.6))})
 p.move('O3', 1.3, [(5.2, 19.2)], 'run')
 p.move('O2', 1.4, [(0.8, 21.6)], 'cut')
 d = p.dribble('O1', r3(c + 0.9), r3(c + 2.2), [(4.65, 25.0), (3.2, 22.9)], 'run', mark='split')
@@ -333,8 +420,7 @@ reg(p, end=r3(d + 0.7))
 # 6 empty middle: D3 does not rotate -> O2 flashes into the middle and catches
 p = setup('e2al5-emptymid-bad', 'MISTAKE: an empty middle')
 p.flags['mistake'] = 'empty middle'
-c = first_trap(p, o2=(0.6, 21.0))
-p.move('X3', c + 0.1, [(-3.6, 22.6)], 'adjust', tag='stays wide')  # overrides nothing: press already sent X3; see below
+c = first_trap(p, o2=(0.6, 21.0), over={'X3': (-3.6, 22.6)})   # V5: the MISTAKE is D3 staying wide (now really wide during the trap)
 cm = p.lob('O1', 'O2', r3(c + 1.15), arc=3.6, over_trap=['X1', 'X2'], mark='middle')
 p.act('O2', {'type': 'face', 'face': 'rim', 'from': r3(cm + 0.1), 'to': r3(cm + 1.4)})
 reg(p, end=r3(cm + 1.6))
