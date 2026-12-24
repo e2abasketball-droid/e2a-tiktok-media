@@ -1,0 +1,14 @@
+{
+ "base": "../base/gev2-z212.json", "id": "gev2-z212-inside", "coverage": {"out": "X5", "straight": 0.3, "braking": {"help": 3.4}, "rim": [0.55, 1.8], "delay": {"X4": 0.22, "X3": 0.24}},
+ "guess": {"out": 8.75},
+ "actions": [
+  {"id": "s2", "leave": "free+0.52"},
+  {"id": "dive", "who": "O5", "do": "roll", "start": "out+0.40", "path": [[-1.6, 5.4, 4.4], [-0.55, 3.8, 4.8], [-0.05, 2.95, 4.0, "catch"], [0.2, 2.35]], "pace": 5.0},
+  {"id": "feed", "do": "pass", "from": "O1", "to": "O5", "style": "overhead", "arc": 3.5, "lob": true, "catch": "dive.catch"},
+  {"id": "finish", "who": "O5", "do": "layup", "start": "feed.catch+0.65"}],
+ "expect": [
+  {"who": "X5", "does": "steps out", "says": "the middle defender steps out to the free ball"},
+  {"order": ["free", "out", "dive.start", "feed.release", "feed.catch", "finish.release"], "says": "free ball, defender commits, dive, pass, catch, finish"},
+  {"open": "O5", "at": "feed.catch", "min": 1.1, "says": "the screener catches alone in the paint"}],
+ "key_moments": {"COMMIT": "out", "DIVE": "dive.start", "PASS": "feed.release", "FINISH": "finish.release"}
+}
