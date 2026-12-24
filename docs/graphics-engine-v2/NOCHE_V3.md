@@ -66,3 +66,15 @@ Misma toma de voz (gancho B, grabado con ella el 4 de diciembre), jugadas en esp
 2. Defensor superado: paso de recuperación, frenada y cierre al tirador. Es lo que más separa el resultado de un partido real.
 3. Agarre del balón, hombro con el brazo arriba y rodilla muy flexionada.
 4. Probar el motor en un ordenador con tarjeta gráfica (`NEXT_ACTIONS.md`, punto 6).
+
+## 7. E2A Learn con el aspecto V3 (sin decidir: lo elige el propietario)
+Los 30 vídeos "Rehacer Learn" se dibujan con el puente de `claude/project-thread-76rupw`, que lleva la V3 congelada a las 00:30 UTC: tienen los cuerpos V3 (pies, manos, caras), pero no el aspecto `v3`, que es opcional (parquet por
+placas, canasta profesional, banquillos con chaqueta, pliegues y tela oscura mate). No es un fallo. Probado el 24 de diciembre a las 04:43 UTC con dos planos del Learn 001: funciona, el cambio es discreto en esas cámaras (se nota sobre todo
+la madera) y los dos fotogramas de la prueba tardaron un 8 % más. Lámina: `E2A_OVERNIGHT_GRAPHICS_DEVELOPMENT/04 EXPERIMENTS/E2A_LEARN_ASPECTO_V3.jpg`. Si el propietario lo quiere, hay que volver a dibujar la serie entera, para no mezclar dos pistas.
+En la rama de cada vídeo, sin volver a calcular los cuerpos ni tocar baloncesto, tiempos o sonido:
+```bash
+git fetch origin claude/project-thread-ea4muq && git merge 35b898a        # un conflicto en template/src/gev2/Arena.tsx: se dejan las dos claves, farBasket y people
+python3 tools/gev2/pieces/upgrade.py <salida>/edit.json <salida>/edit.json --look v3
+rm -rf <salida>/bundle && bash <salida>/run.sh        # borrar también los fotogramas ya dibujados, si los hay
+```
+No sirve el aspecto `v3` del commit del puente: es anterior y deja la niebla de los focos sobre la pintura azul vista desde arriba.
