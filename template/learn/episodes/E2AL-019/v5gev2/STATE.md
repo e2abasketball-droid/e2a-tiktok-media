@@ -40,3 +40,10 @@ Thread: "Rehacer Learn 019: romper presión individual". Branch claude/project-t
 ## Log
 - 23 Dec 23:58Z: inputs located, full court confirmed, state file written. Waiting for bridge commit.
 - 24 Dec 00:55Z: branch rebuilt on the FINAL bridge cadee60c (76rupw; engine V3 frozen e1632b5a, pins, full-court floor, shot.again, kits whiteGold/navy). My own fixes 5913eb3/78ed457 are superseded by the bridge's. Full render started: bridge.py → /tmp/e019/v3 → run.sh.
+
+## 24 Dec 15:40Z — DELIVERED (awaiting owner)
+- Full render on engine V3 finished: /tmp/e019/v3/master.mp4 (not durable), 390.10 s, 11,703 frames, 388 MB.
+- QC: −14.8 LUFS, TP −2.5 dBTP; audio = V4 mix (corr 0.99999); 10 frames compared with V4; lint 0 FAIL.
+- Masters: e2a-learn-masters branch claude/project-thread-jncoxj, PR #30, file e2al-019/..._master_V5.mp4,
+  sha256 b5f6e7fdf6f3a34991f0819d5f20003ae29c584d866c7fca3dcb2a8b09c792be (verified on fresh LFS pull). V4 kept until owner OK.
+- Minor: "5" of "5 SECONDS" floor text hidden by a player ~1:35; "BASELINE" partly hidden in ch. 4.
