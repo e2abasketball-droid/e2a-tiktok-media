@@ -50,8 +50,11 @@ export const shotAt = (tl: Timeline, f: number) => {
 export const signatures = (e: any, defaults: Record<string, number> = {}): string[] => {
   const {shots, cuts, layers, audio, ...rest} = e, fps = e.fps ?? 30, tl = layout(shots, cuts, fps, defaults), J = JSON.stringify;
   const S = tl.slots.map((s) => J([s.from, s.n, shots[s.i], tl.trans.filter((t) => t.i === s.i || t.i === s.i - 1)])), L = (layers ?? []).map((l: any) => ({a: (l.t0 ?? 0) - 0.6, b: (l.t1 ?? tl.total / fps) + 0.6, s: J([l, l.t1 === undefined ? tl.total : 0])}));
-  const all = J(rest);
-  return Array.from({length: tl.total}, (_, f) => [all, ...tl.slots.filter((s) => f >= s.from && f < s.from + s.n).map((s) => S[s.i]), ...L.filter((l: any) => f / fps >= l.a && f / fps <= l.b).map((l: any) => l.s)].join('|'));
+  // each part is hashed once: a 16:9 Learn edit (1.8 MB, 14k frames) ran the exporter out of heap when every frame joined the full JSON
+  const h = (x: string) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < x.length; i++) { const c = x.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return `${(b >>> 0).toString(36)}${(a >>> 0).toString(36)}:${x.length}`; };
+  const all = h(J(rest)), SH = S.map(h);
+  L.forEach((l: any) => { l.s = h(l.s); });
+  return Array.from({length: tl.total}, (_, f) => [all, ...tl.slots.filter((s) => f >= s.from && f < s.from + s.n).map((s) => SH[s.i]), ...L.filter((l: any) => f / fps >= l.a && f / fps <= l.b).map((l: any) => l.s)].join('|'));
 };
 
 type Time = [number, number][];
