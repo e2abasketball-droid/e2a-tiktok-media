@@ -238,6 +238,12 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
         still = [(a + 9, max([b - 6] + [c + SC.HOLD for _, c in struck if a <= c <= b + 6])) for a, b in q.sets]
+        if pivot_on(play):                           # a standing holder keeps his pivot foot down from the catch to the pass (opt-in, PIVOT_LOCK)
+            piv = pivot_windows(q, con, n)
+            for a, b, i in piv:
+                con[a:b, i] = True
+            still = still + [(a, b) for a, b, _ in piv]
+            rep.setdefault('pivot_lock', {})[pid] = [[round(a / FPS, 2), round(b / FPS, 2), 'LR'[i]] for a, b, i in piv]
         soft = np.zeros((n, 2), int)
         lock = lambda x, y, c=None: footlock(rig, x, y, con if c is None else c, q.sc, widen=np.maximum(np.maximum(np.maximum(sm(scr0), probe), wide), 0.55 * waits), held=held, return_dbg=True, still=still, stride=GD.stride(q, hands_off), soft=soft)      # noqa: E731
         meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet
@@ -455,6 +461,41 @@ def compile_play(play, base, lib, only=None, verbose=True):
     order = [p for p in base.players if p in out_players]
     A = Anim(base.play, base.fps, base.duration, {p: out_players[p] for p in order}, BallAnim(ball, base.ball.holder_rle, base.ball.flight_rle, base.ball.state_rle, base.ball.spin), 'm2', base.bones)
     return A, rep
+
+
+def pivot_on(play):
+    """PIVOT LOCK opt-in: the play says "pivotLock": true, or GEV2_PIVOT_LOCK=1 (the Learn bridge sets it for its plays)"""
+    return bool(play.get('pivotLock')) or os.environ.get('GEV2_PIVOT_LOCK') == '1'
+
+
+def pivot_windows(q, con, n, settle=0.20, before=0.0, drift=0.25, slow=0.6):
+    """[(from, to, foot)] frames in which a holder who stands (no dribble, his authored path moves less than `drift` m and slower than
+    `slow` m/s) keeps one foot down: from `settle` s after the hold starts (two steps of a catch on the run are legal) to `before` s
+    before it ends (the passer's step lands after the release, behave.pass_body). The pivot foot is the one already down there that stays
+    down longest in the captured motion (the other foot may still step: that is legal)."""
+    out = []
+    hb = np.asarray(q.holdb, bool)[:n] & ~np.asarray(q.dribble, bool)[:n]
+    d = np.diff(np.concatenate([[0], hb.astype(int), [0]]))
+    for a0, b0 in zip(np.where(d == 1)[0], np.where(d == -1)[0]):
+        run = float(q.speed[min(a0, n - 1)]) > slow             # caught on the run: the gather steps come first
+        a, b = int(a0 + (round(settle * FPS) if run else 0)), int(b0 - round(before * FPS))
+        if b - a < 12:
+            continue
+        r = q.root0[a:b, :2]                         # the authored place: guard.paths may add life on top
+        if np.linalg.norm(r.max(0) - r.min(0)) > drift or float(np.median(q.speed[a:b])) > slow:
+            if os.environ.get('GEV2_PIVOT_DEBUG'):
+                print('pivot skip', q.pid if hasattr(q, 'pid') else '', a, b, np.linalg.norm(r.max(0) - r.min(0)), float(np.median(q.speed[a:b])))
+            continue
+        down = con[a:b].any(2)                       # (len, 2)
+        if os.environ.get('GEV2_PIVOT_DEBUG'):
+            print('pivot win', a, b, down[:3].tolist(), down.mean(0))
+        keep = []
+        for i in range(2):
+            k = np.where(~down[:, i])[0]
+            keep.append((down[0, i], len(down) if not len(k) else int(k[0])))
+        i = max((0, 1), key=lambda j: keep[j])
+        out.append((a, b, i))
+    return out
 
 
 def segments(L, m):

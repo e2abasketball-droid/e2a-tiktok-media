@@ -27,9 +27,6 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OV3_TS = os.path.join(REPO, 'template', 'src', 'gev2', 'learn', 'ov3.ts')
 
 
-# tone of an E2ALearn pin -> colour role of a gev2 word (floorLayer.ts Palette)
-PIN_ROLE = {'gold': 'attack', 'tag': 'attack', 'white': 'space', 'red': 'error', 'tagRed': 'error'}
-
 def supported():
     src = open(OV3_TS).read()
     m = re.search(r'SUPPORTED = \[(.*?)\];', src, re.S)
@@ -67,6 +64,8 @@ def main():
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--no-bodies', action='store_true', help='only write the edit (bodies already in --anim)')
     ap.add_argument('--anim', help='folder of the baked bodies (default <out>/anim)')
+    ap.add_argument('--kits', default='whiteGold,navy', help='attack,defence kits (kits.ts). Default = the current Learn masters (V7 iq kits): attack white with gold trim, defence navy. Render only: no re-bake')
+    ap.add_argument('--no-pivot-lock', action='store_true', help='bake without PIVOT LOCK (default on for Learn)')
     ap.add_argument('--px', type=float, default=1.0)
     a = ap.parse_args()
 
@@ -118,6 +117,7 @@ def main():
     if todo and not a.no_bodies:
         print('bridge: bodies for %d plays (about 35 s each on 4 cores)' % len(todo), flush=True)
         env = dict(os.environ, OMP_NUM_THREADS='1')
+        if not a.no_pivot_lock: env['GEV2_PIVOT_LOCK'] = '1'   # 009/002 PIVOT LOCK (MOTION_V2.md 6b): standing holders keep the pivot foot
         r = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'gev2', 'bodies.py'), *todo, '--out', anim_dir, '--jobs', str(a.jobs)], cwd=REPO, env=env)
         if r.returncode not in (0, 1):
             sys.exit('bridge: bodies.py failed (%d)' % r.returncode)
@@ -130,7 +130,7 @@ def main():
     skipped, screen_skipped, counted = {}, {}, {}
     over = json.loads(a.overrides)
     eshots = []
-    counted_pins = [0]
+    pins = []
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -138,29 +138,27 @@ def main():
         floor_items = []
         for o in s.get('ov3', []):
             counted[o['type']] = counted.get(o['type'], 0) + 1
+            if o['type'] == 'pin' and o.get('player') and o.get('text'):   # same label as shot.screen pin
+                pins.append((len(eshots), start[i] / fps + o.get('from', 0), start[i] / fps + min(o.get('to', dur), dur), o))
+                continue
             if o['type'] not in ok:
                 skipped[o['type']] = skipped.get(o['type'], 0) + 1
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
-        labels = []
         for it in s.get('screen', []) or []:
-            if it.get('type') == 'pin' and it.get('player') in pl.get('tracks', {}):
-                # E2ALearn pin (word over a player, shot-local seconds) -> gev2 word in the scene above the DRAWN body (vfx/labels.ts)
-                labels.append({'text': it['text'], 'on': it['player'], 'kind': 'stand', 'role': PIN_ROLE.get(it.get('tone', 'gold'), 'attack'),
-                               'clip': [round(max(0.0, it['from']), 4), round(min(dur, it['to']), 4)], 'in': 0.2, 'out': 0.2,
-                               # cap height on the 1920 wide picture ~0.93 x the pin font size (28 -> 26 px); px is counted on a 1080 wide frame
-                               'px': round(it.get('size', 28) * 0.93 * 1080 / 1920, 2), 'exact': True})
-                counted_pins[0] += 1
-                continue
-            screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
+            if it.get('type') == 'pin':
+                pins.append((len(eshots), start[i] / fps + it.get('from', 0), start[i] / fps + min(it.get('to', dur), dur), it))
+            else:
+                screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
-                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'], **({'labels': labels} if labels else {}),
-                # a Learn lesson shows the same teaching play again in later chapters on purpose (same remap as E2ALearn): the reel rule
-                # "a replay needs a mark" stays a WARN with this reason instead of failing the export
-                'again': 'E2A Learn: the lesson shows the same teaching play again in a new chapter (as the approved E2ALearn master)'}
+                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'],
+                # Learn re-explains the same play from other cameras on purpose (approved lesson): say so for the replay rule of the lint
+                'again': 'learn: same play re-explained (approved lesson)'}
+        # Learn cameras stand on a sideline: the lettering of the near sideline apron would stand on its head (010, Court.tsx wordSides)
+        spec['overrides'] = {'court': {'wordSides': False}, 'kits': dict(zip(('O', 'X'), a.kits.split(',')))}
         if full_court(pl):
-            spec['overrides'] = {'arena': {'farBasket': True}}
+            spec['overrides']['arena'] = {'farBasket': True}
         if over:
             spec.update({k: v for k, v in over.items() if k != 'overrides'})
             if 'overrides' in over:
@@ -178,7 +176,8 @@ def main():
         x['from'] = round(x['from'] - off, 4)
         x['to'] = round(x['to'] - off, 4)
         for key in ('items', 'cols', 'rows'):
-            for y in x.get(key, []) or []:
+            v = x.get(key)
+            for y in (v if isinstance(v, list) else []):            # E2AL-004 diagram: cols is a number
                 if isinstance(y, dict) and 'at' in y:
                     y['at'] = round(y['at'] - off, 4)
         if 'marks' in x:
@@ -190,7 +189,10 @@ def main():
         items.append(x)
     diagram_plays = {k: lite(v) for k, v in plays.items()} if any(it['type'] == 'diagram' for it in items) else {}
     edit = {'format': 'learn', 'fps': fps, 'tier': 'PRODUCTION', 'shots': eshots,
-            'layers': [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
+            'layers': [{'type': 'learnPins', 'shot': k, 't0': round(min(q[1] for q in g) - off, 4), 't1': round(max(q[2] for q in g) - off, 4),
+                        'args': {'items': [dict({x: it[x] for x in ('player', 'text', 'tone', 'size', 'dy', 'z') if x in it}, t0=round(a0 - off, 4), t1=round(a1 - off, 4)) for _, a0, a1, it in g]}}
+                       for k, g in ((k, [q for q in pins if q[0] == k]) for k in sorted({q[0] for q in pins}))] +
+                      [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
             'learn': {'source': os.path.relpath(os.path.abspath(a.props), REPO) if os.path.abspath(a.props).startswith(REPO) else os.path.abspath(a.props),
                       'id': ep.get('id'), 'offset': off, 'frames': ends[sel[-1]] - start[sel[0]], 'firstFrame': start[sel[0]]}}
     if a.px != 1:
@@ -205,14 +207,13 @@ def main():
            '| ov3 type | items | mapped |', '|---|---|---|']
     rep += ['| %s | %d | %s |' % (k, n, 'no (skipped)' if k in skipped else 'yes') for k, n in sorted(counted.items(), key=lambda kv: -kv[1])]
     rep += ['', 'Learn 2D items: %d (layer `learn`, same components as E2ALearn).' % len(items)]
-    rep += ['', 'shot.screen pins mapped to scene words (spec.labels): %d' % counted_pins[0]]
     if screen_skipped:
         rep += ['', 'shot.screen items NOT mapped yet: ' + ', '.join('%s %d' % kv for kv in screen_skipped.items())]
     if skipped:
         rep += ['', 'ov3 types NOT mapped (add a `case` in template/src/gev2/learn/ov3.ts and its name in SUPPORTED): ' + ', '.join(sorted(skipped))]
     fc = [pid[k] for k in used if full_court(plays[k])]
     if fc:
-        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + '. The floor canvas of floorLayer.ts covers y -1.6..15.6 only: floor graphics beyond half court are cut.']
+        rep += ['', 'full court plays (arena farBasket on): ' + ', '.join(fc) + '. The floor canvas covers the whole court (floorLayer setFloorWindow, from 011).']
     open(os.path.join(out, 'bridge.md'), 'w').write('\n'.join(rep) + '\n')
 
     mix = os.path.abspath(a.mix) if a.mix else ''
@@ -221,6 +222,7 @@ def main():
 set -e
 cd "{REPO}/template"
 export OMP_NUM_THREADS=1
+export NODE_OPTIONS="${{NODE_OPTIONS:---max-old-space-size=10240}}"   # 007: a whole Learn edit is MBs of JSON
 B="{out}/bundle"
 [ -d "$B" ] || GEV2_ATHLETES=/none GEV2_SEQ=/none GEV2_ANIM="{anim_dir}" scripts/gev2-bundle.sh "$B"
 node scripts/gev2-export.mjs "{ej}" "{out}/video.mp4" --preset learn --serve "$B" "$@"

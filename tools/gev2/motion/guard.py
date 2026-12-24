@@ -7,6 +7,8 @@ read(...)      situation of every player per frame: on the ball, helping, closin
 posture(...)   hips and trunk for that situation, before the foot lock (the leg IK bends the knees)
 arms(...)      the hands: one mirrors the ball, one in the passing lane; pointing at ball and man; a high hand at the end of a close-out; ready hands
 """
+import os
+
 import numpy as np
 
 from mx import gauss, qmul, smooth01, unit, wrap, yaw_of
@@ -268,6 +270,11 @@ def paths(play, tr, n, hits=(), sets=None, own=None):
     for e in play['ball']:
         if e['type'] == 'hold':
             drib[e['player']][int(e['from'] * FPS):int(e['to'] * FPS) + 1] = True
+    dribs = {k: np.zeros(n, bool) for k in tr}                     # holds with a dribble (a live ball): the size-up stays there
+    for e in play['ball']:
+        if e['type'] == 'hold' and e.get('dribble'):
+            dribs[e['player']][int(e['from'] * FPS):int(e['to'] * FPS) + 1] = True
+    pivot = bool(play.get('pivotLock')) or os.environ.get('GEV2_PIVOT_LOCK') == '1'
     for i, k in enumerate(sorted(tr)):
         r = np.random.default_rng(5200 + i)
         for a, b in still_spans(tr[k], 54):
@@ -276,6 +283,8 @@ def paths(play, tr, n, hits=(), sets=None, own=None):
                 u, v = max(a, u + (0 if u == a else 34)), min(b, v - (0 if v == b else 40))
                 if v - u < 54:
                     continue
+                if drib[k][u:v].mean() > 0.9 and pivot and not dribs[k][u:v].any():
+                    continue                            # PIVOT LOCK: a standing holder who only looks for the pass keeps his feet (no jab, no answer)
                 if drib[k][u:v].mean() > 0.9:           # he sizes his man up, his man answers
                     foe = [x for x in tr if man.get(x) == k]
                     look = tr[foe[0]][u] - tr[k][u] if foe else RIM - tr[k][u]
