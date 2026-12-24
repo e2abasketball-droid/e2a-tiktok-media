@@ -40,7 +40,23 @@ export const geometryOf = (shots: ShotLite[], fps = 30) => shots.map((x) => {
       const q = [P(-w, -size / 2), P(w, -size / 2), P(w, size / 2), P(-w, size / 2)], lo = P(0, -size / 2), hi = P(0, size / 2);
       if (q.every((p) => p.d > 0.2)) words.push([j, Math.min(...q.map((p) => p.x)), Math.min(...q.map((p) => p.y)), Math.max(...q.map((p) => p.x)), Math.max(...q.map((p) => p.y)), Math.hypot((hi.x - lo.x) * asp, hi.y - lo.y)].map((e, z) => (z ? +e.toFixed(4) : e)));
     });
-    return {c: +c.toFixed(4), t: +t.toFixed(4), move: +move.toExponential(2), ball: b.d > 0.2 ? [+b.x.toFixed(4), +b.y.toFixed(4), +r.toFixed(5), s.ballHidden(t, k.pos) ? 1 : 0] : null, players, words};
+    // V3 title placement (tools/gev2/pieces/placement.py): the basket (board, ring, net and the shot clock over it) and every floor painter on the air, as boxes on the screen
+    const box = (ps: V3[]) => { const q = ps.map(v).filter((p) => p.d > 0.2); return q.length ? [Math.min(...q.map((p) => p.x)), Math.min(...q.map((p) => p.y)), Math.max(...q.map((p) => p.x)), Math.max(...q.map((p) => p.y))].map((e) => +e.toFixed(4)) : null; };
+    const rim = box([[-0.9, 1.2, 2.9], [0.9, 1.2, 2.9], [0.9, 1.2, 3.95], [-0.9, 1.2, 3.95], [-0.25, 1.575, 3.05], [0.25, 1.575, 3.05], [0, 1.83, 3.05], [0, 1.32, 3.05], [0, 1.575, 2.6], [-0.45, 1.0, 4.75], [0.45, 1.0, 4.75]]);   // + the shot clock over the board
+    const spot = (w: any, tt = t): number[] | null => (typeof w === 'string' ? (s.ids.includes(w) ? s.body(w, tt).hips.slice(0, 2) : w === 'ball' ? bp.slice(0, 2) : null) : Array.isArray(w) && typeof w[0] === 'number' ? w : null);
+    const ring = (p: number[] | null, r: number): V3[] => (p ? Array.from({length: 8}, (_, z) => [p[0] + r * Math.cos((z * Math.PI) / 4), p[1] + r * Math.sin((z * Math.PI) / 4), 0] as V3) : []);
+    const paint: any[] = [];
+    lists.floor.forEach((it: any, j) => {
+      if (!on(it, c, t)) return;
+      const a = it.args ?? {}, r = a.r ?? 0.55, pts: V3[] = [];
+      for (const id of [].concat(a.ids ?? [])) pts.push(...ring(spot(id), 0.6));
+      for (const key of ['a', 'b', 'd', 'o', 'id', 'on']) pts.push(...ring(spot(a[key]), r));
+      if (Array.isArray(a.at)) for (const q of typeof a.at[0] === 'number' ? [a.at] : a.at) pts.push(...ring(q, it.painter === 'floorWord' ? (String(a.text ?? '').length * GLYPH * (a.size ?? 0.5)) / 2 + 0.2 : r));
+      if (it.painter === 'ghostRoute' && typeof a.id === 'string') for (let z = 0; z <= 8; z++) pts.push(...ring(spot(a.id, Math.max(0, Math.min(s.duration, a.from + ((a.to - a.from) * z) / 8))), 0.4));
+      if (it.painter === 'room' && typeof a.id === 'string') pts.push(...ring(spot(a.id), a.max ?? 2));
+      const b = box(pts); if (b) paint.push([j, it.painter, ...b]);
+    });
+    return {c: +c.toFixed(4), t: +t.toFixed(4), move: +move.toExponential(2), rim, paint, ball: b.d > 0.2 ? [+b.x.toFixed(4), +b.y.toFixed(4), +r.toFixed(5), s.ballHidden(t, k.pos) ? 1 : 0] : null, players, words};
   });
   return {play: (s.play as any).id, seconds: secs, fps, aspect: asp, marks, air, frames};
 });

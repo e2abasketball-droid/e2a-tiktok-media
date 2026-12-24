@@ -190,15 +190,18 @@ export const Gev2Edit: React.FC<EditSpec> = (e) => {
   React.useEffect(() => { if (data) continueRender(h); }, [data, h]);
   const hand = React.useMemo(() => tl.slots.map((s) => (pic: HTMLCanvasElement | HTMLImageElement, f: number) => bus.put(s.i, s.from + f, pic)), [tl, bus]);
   const F = FORMATS[e.format ?? 'reel'], safe = safeRect(F.w, F.h, F.safe), tr = transAt(tl, frame);
-  if (!data) return <AbsoluteFill style={{backgroundColor: '#04070F'}} />;
+  // V3 two passes (opt-in): pass 'overlay' = only the layers, on a transparent picture (PNG frames), to lay over a 'plate' render of the same edit without
+  // layers: a new title then costs seconds instead of a new 3D render (tools/gev2/pieces/overlay.sh)
+  const only = (e as any).pass === 'overlay';
+  if (!data) return <AbsoluteFill style={{backgroundColor: only ? 'transparent' : '#04070F'}} />;
   return (
-    <AbsoluteFill style={{backgroundColor: '#04070F', overflow: 'hidden'}}>
-      {tl.slots.map((s) => { const z = tl.trans.find((t) => t.i === s.i && TRANSITIONS[t.type]?.freeze), at = z ? z.from - s.from : 0; return (
+    <AbsoluteFill style={{backgroundColor: only ? 'transparent' : '#04070F', overflow: 'hidden'}}>
+      {only ? null : tl.slots.map((s) => { const z = tl.trans.find((t) => t.i === s.i && TRANSITIONS[t.type]?.freeze), at = z ? z.from - s.from : 0; return (
         <Sequence key={s.i} from={s.from} durationInFrames={s.n} layout="none">
           <Freeze frame={at} active={(f) => !!z && f >= at}><AbsoluteFill>{data[s.i].spec.still === 'navy' ? <Ground onFrame={hand[s.i]} /> : data[s.i].spec.still?.includes('##') ? <Frames spec={data[s.i].spec} onFrame={hand[s.i]} /> : data[s.i].spec.still ? <Still src={data[s.i].spec.still!} onFrame={hand[s.i]} /> : <Gev2Scene spec={data[s.i].spec} onFrame={hand[s.i]} />}</AbsoluteFill></Freeze>
         </Sequence>
       ); })}
-      <Mixer bus={bus} tl={tl} data={data} tr={tr} />
+      {only ? null : <Mixer bus={bus} tl={tl} data={data} tr={tr} />}
       {/* titles are always laid out at the full size of the format; a smaller piece (px) is the same picture, scaled */}
       <div style={{position: 'absolute', left: 0, top: 0, width: F.w, height: F.h, transform: W === F.w ? undefined : `scale(${W / F.w})`, transformOrigin: '0 0'}}>
         {(e.layers ?? []).map((l, i) => <Layer key={i} l={l} tl={tl} data={data} safe={safe} W={F.w} H={F.h} />)}

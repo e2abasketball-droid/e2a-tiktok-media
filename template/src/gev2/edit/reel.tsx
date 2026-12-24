@@ -6,7 +6,7 @@ import {clamp, DUR, go, INK, LINE, mix, TYPE} from './design';
 import {LogoReveal, NavyGround} from './identity';
 import type {LayerProps} from './titles';
 import raw from './anton-outlines.json';
-import {BODY, DISPLAY, leave, Rise, Scrim, Thread} from './titles';
+import {BODY, DISPLAY, leave, Rise, Scrim, SHADE, Thread} from './titles';
 
 /** "TWO *SCREENS.*" -> [{t: 'TWO ', gold: false}, {t: 'SCREENS.', gold: true}] */
 export const parts = (s: string) => s.split('*').map((t, i) => ({t: t.toUpperCase(), gold: i % 2 === 1})).filter((p) => p.t);
@@ -37,14 +37,16 @@ const Statement: React.FC<LayerProps> = ({a, c}) => {
  *  then the question mark. The read that runs has a full gold block and a gold thread that grows until its answer is there; then the question mark turns over and the word stands. The tabs never move, so the
  *  eye reads them without looking; the word is as big as a subtitle (readable on a phone) */
 const Tracker: React.FC<LayerProps> = ({a, c}) => {
-  const items: {word: string; at: number; from?: number}[] = a.items ?? [], n = items.length, gap = 16 * c.u, W = c.safe.x1 - c.safe.x0, w = (W - gap * (n - 1)) / n, h = 92 * c.u, y = (a.y ?? 0.118) * c.H, S = 58 * c.u, N = 78 * c.u, out = leave(c);
+  // V3 compact (opt-in): `scale` shrinks the tabs (0.6 = 60 %), `w` = share of the safe width they take, `align` left | center
+  const z = a.scale ?? 1, items: {word: string; at: number; from?: number}[] = a.items ?? [], n = items.length, gap = 16 * c.u * z, W = (c.safe.x1 - c.safe.x0) * (a.w ?? 1), w = (W - gap * (n - 1)) / n, h = 92 * c.u * z, y = (a.y ?? 0.118) * c.H, S = 58 * c.u * z, N = 78 * c.u * z, out = leave(c);
+  const x0 = a.align === 'center' ? (c.W - W) / 2 : c.safe.x0;
   return (
-    <div style={{position: 'absolute', left: c.safe.x0, top: y, width: W, height: h, display: 'flex', gap}}>
+    <div style={{position: 'absolute', left: x0, top: y, width: W, height: h, display: 'flex', gap}}>
       {items.map((q, i) => {
         const inn = go(c.since, i * 0.09, 0.5), from = q.from ?? q.at, live = go(c.t, from, 0.3) * (1 - go(c.t, q.at + 0.9, 0.4)), run = clamp((c.t - from) / Math.max(0.2, q.at - from)), flip = go(c.t, q.at, 0.45, 'io'), full = Math.max(go(c.t, from, 0.3), flip), flash = flip * (1 - go(c.t, q.at + 0.3, 0.7)),
-          text = String(q.word).toUpperCase(), size = Math.min(S, (w - N - 34 * c.u) / real(text)), mid: React.CSSProperties = {position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: DISPLAY, lineHeight: 1};
+          text = String(q.word).toUpperCase(), size = Math.min(S, (w - N - 34 * c.u * z) / real(text)), mid: React.CSSProperties = {position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: DISPLAY, lineHeight: 1};
         return (
-          <div key={i} style={{width: w, height: h, position: 'relative', overflow: 'hidden', borderRadius: 10 * c.u, opacity: inn * (1 - out), transform: `translateY(${(1 - inn) * -26 * c.u}px)`, background: `rgba(7,17,40,${mix(0.72, 0.9, Math.max(live, full * 0.6))})`}}>
+          <div key={i} style={{width: w, height: h, position: 'relative', overflow: 'hidden', borderRadius: 10 * c.u * z, opacity: inn * (1 - out), transform: `translateY(${(1 - inn) * -26 * c.u}px)`, background: `rgba(7,17,40,${mix(0.72, 0.9, Math.max(live, full * 0.6))})`}}>
             <div style={{position: 'absolute', left: 0, top: 0, width: N, height: h, background: `rgba(201,162,77,${mix(0.2, 1, full)})`}} />
             <div style={{...mid, right: 'auto', width: N, fontSize: S, color: full > 0.5 ? INK.navy : INK.goldLight}}>{i + 1}</div>
             <div style={{position: 'absolute', left: N, right: 0, top: 0, height: h, overflow: 'hidden'}}>
@@ -95,4 +97,44 @@ const Mark: React.FC<LayerProps> = ({a, c}) => {
     </div>
   );
 };
-export const REEL: Record<string, React.FC<LayerProps>> = {statement: Statement, tracker: Tracker, cta: Cta, mark: Mark};
+
+/** the box a HEADLINE takes, in px of the format (tools/gev2/pieces/placement.py computes the same numbers to choose where it goes) */
+export const headlineBox = (lines: string[], size: number, plate = true) => {
+  const pad = plate ? size * 0.3 : 0, padY = plate ? size * 0.2 : 0, w = Math.max(...lines.map((l) => real(plain(l)))) * size + 2 * pad, h = lines.length * size + (lines.length - 1) * size * (plate ? 0.12 : 0.05) + 2 * padY;
+  return {w, h, pad, padY};
+};
+/** HEADLINE {lines: ['02 · *steps up*'], at?: [s of each line], size: px, x: px of the left edge, y: px of the top edge (both from placement.py), plate?: true, align?: 'left' | 'center' | 'right'} :
+ *  V3 broadcast title: one or two compact condensed lines, white and gold, on a discreet navy plate with a thin gold edge; the plate opens from its edge,
+ *  the words rise behind a mask, everything leaves upwards. It never darkens the picture around it (no scrim) and never moves inside its shot */
+const Headline: React.FC<LayerProps> = ({a, c}) => {
+  const lines: string[] = (a.lines ?? []).slice(0, 2), size = (a.size ?? 72) * c.u, plate = a.plate !== false, {w, h, pad, padY} = headlineBox(lines, size, plate), out = leave(c), open = go(c.since, 0, 0.32, 'io');
+  const right = a.align === 'right', x = a.x ?? (a.align === 'center' ? (c.W - w) / 2 : c.safe.x0), y = a.y ?? c.safe.y0;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, opacity: 1 - out}}>
+      {plate ? <div style={{position: 'absolute', inset: 0, background: 'rgba(11,28,61,.72)', borderRadius: 6 * c.u, transform: `scaleX(${open})`, transformOrigin: right ? 'right' : 'left'}} /> : null}
+      {plate ? <div style={{position: 'absolute', top: 0, bottom: 0, [right ? 'right' : 'left']: 0, width: LINE.bold * c.u, background: INK.goldLight, transform: `scaleY(${open})`}} /> : null}
+      <div style={{position: 'absolute', left: pad, right: pad, top: padY, display: 'flex', flexDirection: 'column', alignItems: right ? 'flex-end' : 'flex-start'}}>
+        {lines.map((l, i) => <Rise key={i} k={go(c.since, a.at?.[i] ?? 0.08 + i * 0.12, 0.45)} out={out} size={size} style={{marginBottom: i < lines.length - 1 ? size * (plate ? 0.12 : 0.05) : 0}}>{parts(l).map((p, j) => <span key={j} style={{color: p.gold ? INK.goldLight : INK.white, whiteSpace: 'pre'}}>{p.t}</span>)}</Rise>)}
+      </div>
+    </div>
+  );
+};
+/** the box a CHIPS row takes (placement.py) */
+export const chipsBox = (items: {n: string; word: string}[], size: number) => {
+  const gap = size * 0.35, ws = items.map((q) => real(q.n) * size + size * 0.5 + real(q.word) * size + size * 0.6);
+  return {w: ws.reduce((x, y) => x + y, 0) + gap * (items.length - 1), h: size * 1.5, ws, gap};
+};
+/** CHIPS {items: [{n: '01', word: 'Shoot', at: s of the layer}], size: px, x, y} : a row of small navy labels (gold number, white word) that come one by one: the answers of a recap */
+const Chips: React.FC<LayerProps> = ({a, c}) => {
+  const items: {n: string; word: string; at?: number}[] = a.items ?? [], size = (a.size ?? 40) * c.u, {w, h, ws, gap} = chipsBox(items, size), out = leave(c), x = a.x ?? (c.W - w) / 2, y = a.y ?? c.safe.y0;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, display: 'flex', gap, opacity: 1 - out}}>
+      {items.map((q, i) => { const k = go(c.since, q.at ?? i * 0.3, 0.35, 'io'); return (
+        <div key={i} style={{width: ws[i], height: h, position: 'relative', opacity: k, transform: `translateY(${(1 - k) * 18 * c.u}px)`, background: 'rgba(11,28,61,.74)', borderRadius: 6 * c.u, borderBottom: `${LINE.bold * c.u}px solid ${INK.goldLight}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', paddingLeft: size * 0.3, fontFamily: DISPLAY, fontSize: size, lineHeight: 1, whiteSpace: 'nowrap', textShadow: SHADE}}>
+          <span style={{color: INK.goldLight, marginRight: size * 0.5}}>{q.n}</span><span style={{color: INK.white}}>{String(q.word).toUpperCase()}</span>
+        </div>
+      ); })}
+    </div>
+  );
+};
+export const REEL: Record<string, React.FC<LayerProps>> = {statement: Statement, tracker: Tracker, cta: Cta, mark: Mark, headline: Headline, chips: Chips};
