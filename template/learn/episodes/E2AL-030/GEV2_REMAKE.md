@@ -73,3 +73,9 @@ See `GEV2_BODIES.md` (written from /tmp/gev2-030/bodies.log).
 ## Rules to keep
 Nathaniel take only; no ball-bounce sound; minimal white subtitles; -14 LUFS / TP <= -1; one screen one focus (no split
 screen); off-ball spacing rules (corners occupied); outro = existing 030 outro (standard 001 outro only if it breaks).
+
+## DELIVERED 24 Dec ~09:55Z (unpublished)
+- Full V3 render 12,546 frames (312 min of render time; the process dies when the session idles: keep the turn alive or resume,
+  frames are kept). `_gev2_final.sh` -> 418.2 s, 450 MB, -14.4 LUFS, peak -2.5, 0 black, freeze only on the end card.
+- sha256 fdb9e23303883a6ee8fa59612f7bf74547a0761763c00d319d74289a73aa4917 (verified on a fresh LFS download).
+- e2a-learn-masters branch claude/project-thread-vof266, PR #21 into claude/project-thread-gjv0re (owner to approve).
