@@ -30,6 +30,9 @@ export const painterNames = () => [...reg.keys()];
 
 /** court window covered by the canvas and its density */
 export const FLOOR = {x0: -8.6, x1: 8.6, y0: -1.6, y1: 15.6, ppm: 150};
+/** full court (opt-in, arena.farBasket): the canvas reaches past the far endline (y 28 + 1.6) so floor graphics of a press or
+ *  a press break are not cut at half court; a little less density keeps the canvas under 4096 px. Call before `new Court`. */
+export const floorWindow = (full: boolean) => { FLOOR.y1 = full ? 29.6 : 15.6; FLOOR.ppm = full ? 120 : 150; };
 export const floorSize = () => [Math.round((FLOOR.x1 - FLOOR.x0) * FLOOR.ppm), Math.round((FLOOR.y1 - FLOOR.y0) * FLOOR.ppm)] as const;
 
 export const paintFloor = (g: CanvasRenderingContext2D, items: FloorItem[], base: Omit<FloorCtx, 'k' | 'since' | 'left'>) => {
