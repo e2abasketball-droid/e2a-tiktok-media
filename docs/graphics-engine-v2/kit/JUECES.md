@@ -3,6 +3,16 @@
 Todos corren con `python3 tools/gev2/qc/run.py --spec <montaje.json> --out <carpeta>`; `play21.py` los llama solo. Una jugada suelta, sin película:
 `python3 tools/gev2/qc/judge_basketball21.py gev2-rotation-b --anims <carpeta de cuerpos>`.
 
+## La última revisión de una película terminada (V3)
+
+    GEV2_ANIM=<cuerpos> python3 tools/gev2/qc/run.py --final --spec <montaje.json> --video <pelicula.mp4> --out <carpeta>
+
+Una sola orden, unos 20 s para un reel de 37 s: todos los jueces a la vez, las reglas entre plano y plano, el parpadeo de toda la pantalla, el sonido (−14 LUFS ±1, pico real ≤ −1 dBTP,
+huecos de más de 0,35 s, duración igual a la imagen) y el balón tapado por un cuerpo (nueve rayos desde la cámara contra los diez cuerpos; avisa si se pierde 0,45 s o más, o si la primera
+imagen de la película enseña menos de un tercio del balón). Escribe `qc.json`, `qc.md` y `qc.jpg` con el momento de cada hallazgo.
+**FAIL** = fallo medido. **WARN** = hay que mirar ese segundo: nada se corrige solo, porque el baloncesto permite más de lo que sabe un juez. Un PASS no autoriza a publicar.
+Lo que no oye: un bote de balón en la música o una palabra equivocada. Eso lo escucha una persona. Pruebas: `tools/tests/test_gev2_final_gate.py`.
+
 | Fallo | Juez | Nivel | Caso inválido probado |
 |---|---|---|---|
 | Balón duplicado (dos jugadores a la vez) | `basketball`: two balls | FAIL | el pasador retiene 0.4 s de más |

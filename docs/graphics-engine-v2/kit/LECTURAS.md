@@ -42,6 +42,10 @@ node scripts/gev2-export.mjs master.json reel.mp4 --preset reel --serve /tmp/bun
 | `sound` | toma de voz (`cut_at` y `gap` abren una pausa si hace falta), pista de música y cuánto queda por debajo de la voz |
 | `cut` | primer fotograma de cada plano. Es la única tabla que se ajusta a mano: cada plano empieza donde lo pide la voz |
 
+**Variantes.** Una historia puede partir de otra que está al lado: `{"base": "zone-212-two-screens.json", "id": "...", "hook": {"yaw": [-46, -44]}}`. Solo se escribe lo que cambia (los objetos
+se mezclan, las listas se sustituyen enteras). `hook.yaw` es el lado desde el que se ve al que lleva el balón: en la primera imagen el balón tiene que estar libre del cuerpo (lo comprueba
+`run.py --final`). `--plays <carpeta>` monta la misma historia sobre jugadas vueltas a generar sin tocar las aprobadas.
+
 ## Lo que se cumple solo
 - La cámara alta está en el mismo sitio en todas las decisiones y no cambia de lado: lo único distinto es la defensa.
 - Nunca más de dos marcas a la vez; dorado para el ataque, rojo solo para el defensor que regala la ventaja, azul claro para los demás.

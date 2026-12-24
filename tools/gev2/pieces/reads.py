@@ -176,8 +176,9 @@ class Film:
         b, d, G, F, s = self.B[0], self.d('hook'), self.G, self.F, self.side
         p0 = round(G - 0.3, 3)
         K = [[0, p0], [round(d, 4), round(p0 + d, 4)]]
-        near = T.fit(b.crowd([self.man], [G - 0.3, G - 0.1, G + 0.1], ball=True), s * -62, 73, 31, self.mirror((0.1, 0.1, 0.385, 0.06)), rest=0.2)
-        go = T.fit(b.crowd([self.man], [G + 0.2, G + 0.4, G + 0.5], ball=True), s * -56, 70, 31, self.mirror((0.12, 0.12, 0.385, 0.09)), rest=0.2)
+        turn = self.S['hook'].get('yaw', [-62, -56])   # from which side the ball handler is seen: the ball must be free of his body on the first picture
+        near = T.fit(b.crowd([self.man], [G - 0.3, G - 0.1, G + 0.1], ball=True), s * turn[0], 73, 31, self.mirror((0.1, 0.1, 0.385, 0.06)), rest=0.2)
+        go = T.fit(b.crowd([self.man], [G + 0.2, G + 0.4, G + 0.5], ball=True), s * turn[1], 70, 31, self.mirror((0.12, 0.12, 0.385, 0.09)), rest=0.2)
         high = T.fit(b.crowd([self.man, *self.up, *self.held], [F - 1.14, F - 0.84, F - 0.54, F - 0.24, F - 0.14]) + b.crowd([self.middle], [F - 0.74]), s * -20, 55, 29, self.mirror((0.05, 0.05, 0.385, 0.2)), rest=0.0)
         cam = T.moves(near, [(0.1, 0.95, go), (0.55, 1.6, high)], d, push=0.012)
         tops = {'painter': 'playerRing', 'args': {'ids': self.held, 'state': 'helper'}, 'clip': [1.05, d], 'in': 0.25, 'out': 0.0}
@@ -385,9 +386,18 @@ def srt(cues):
     return '\n'.join(f"{i}\n{at(q['t0'])} --> {at(q['t1'])}\n{q['text']}\n" for i, q in enumerate(cues, 1))
 
 
+def over(a, b):
+    """a with b on top: objects are merged, everything else is replaced whole"""
+    return {**a, **{k: over(a[k], v) if isinstance(v, dict) and isinstance(a.get(k), dict) else v for k, v in b.items()}}
+
+
 def load(path):
+    """(story, words of the voice). A story may be a variant of another one next to it: {"base": "that.json", ...only what changes}"""
+    here = os.path.dirname(os.path.abspath(path))
     s = json.load(open(path))
-    return s, json.load(open(os.path.join(os.path.dirname(os.path.abspath(path)), s['words'])))
+    if 'base' in s:
+        s = over(load(os.path.join(here, s.pop('base')))[0], s)
+    return s, json.load(open(os.path.join(here, s['words'])))
 
 
 def main():
