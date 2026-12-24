@@ -39,3 +39,4 @@ Same lesson, same voice take, same tactics and corrections; new picture only. **
 ## Status
 - [x] V7 located, props/plays/timings inventoried (23 Dec 23:55Z)
 - [x] bridge commit from thread 001 (dd456010) · [x] full-court check on GEV2 · [x] test stills · [ ] full render (V3 if frozen and better) · [ ] QC · [ ] masters PR
+- [x] full render V3 (24 Dec 01:15-08:54Z) · [x] QC · [x] masters PR #16 (sha256 4b0e7cfc…dd7e verified on a fresh clone). V7 kept until owner approves.
