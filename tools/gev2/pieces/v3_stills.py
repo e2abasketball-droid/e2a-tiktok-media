@@ -77,7 +77,11 @@ def edit_of(items, bodies, style):
 def v3look(edit):
     """the V3 side carries the V3 look (floor, basket, cloth folds, muscles, hair: pieces/looks.json) and the v3 plays of the finishes"""
     import upgrade as UP
-    return UP.replay(UP.upgrade(edit, 'v3')[0], R / 'template/tactical/plays/v3')[0]
+    e = UP.replay(UP.upgrade(edit, 'v3')[0], R / 'template/tactical/plays/v3')[0]
+    for s in e['shots']:                 # portraits: the muscle relief (skin.ts RELIEF) breaks the shoulder into lit facets in close-ups (24 Dec, frames 111/180 of the showcase)
+        if 'face' in str(s.get('id', '')) and isinstance((s.get('overrides') or {}).get('body'), dict):
+            s['overrides']['body']['muscle'] = 0
+    return e
 
 
 def draw(edit, out, name, bundle, template, draft):
