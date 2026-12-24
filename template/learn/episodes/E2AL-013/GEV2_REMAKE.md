@@ -90,3 +90,8 @@ skipclate 4.82 · reb 10.53 · rebbad 9.02 (rebound jump at apex, kick-out; neve
   (overlap 65 → 0 fr); ctrap X3 fronts the post at (3.4, 1.9) (13 → 3 fr, trap contact). validate 150/150, rules 79/79, 3-s PASS.
   props patched with the two plays (same as _gen output). Still open: TRAVEL of waiting holders (002 thread fixes M2), rebbad O1 second
   shot entry 27°, trapsoft O5 layup apex 3.09 m.
+- 24 Dec 00:10Z: bridge dd456010 tested on 05-trap (215 fr, 1.75 s/fr, joins OK, look OK). Ported trapZone / laneDeny / respMap to the
+  bridge (ov3.ts, commit ee2ba370 on claude/e2al013-gev2-bridge-179807090516736, sent to the 001 thread). Missing: shot.screen pins (001).
+  Full film estimate 11,614 fr x 1.75 s = ~5.6 h cloud. Plan: V3 engine (branch claude/project-thread-b1vo7c) freezes ~01:15Z: bake + same
+  shot on V3, compare, then ONE full render on the better engine. Final mux = stream copy of the V6 AAC track.
+  Commands: python3 tools/gev2/learn/bridge.py <props> --out <dir> --mix mix.v6.wav --anim <anim> [--no-bodies]; <dir>/run.sh
