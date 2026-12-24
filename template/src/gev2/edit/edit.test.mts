@@ -30,6 +30,15 @@ test('timeline: a change touches only the frames it can change (exporter)', () =
   assert.deepEqual(ends(diff((x) => { x.layers[0].title = 'x'; })), [72, 138]);                                  // 0.6 s before and after
   assert.equal(diff((x) => { x.format = 'square'; }).length, 170);
 });
+test('timeline: another word in a subtitle or an earlier end is not the whole film again (exporter)', () => {
+  const e = () => ({fps: 30, format: 'reel', shots: [{duration: 4}, {duration: 2}], layers: [{type: 'subtitles', t0: 0, t1: 6, args: {y: 0.7, cues: [{t0: 0.5, t1: 1.5, text: 'a'}, {t0: 3, t1: 3.5, text: 'b'}]}}]}) as any;
+  const base = signatures(e()), diff = (f: (x: any) => void) => { const x = e(); f(x); const q = signatures(x); return base.map((v, i) => (q[i] === v ? -1 : i)).filter((i) => i >= 0); }, ends = (a: number[]) => [a[0], a[a.length - 1], a.length];
+  assert.deepEqual(diff(() => {}), []);
+  assert.deepEqual(ends(diff((x) => { x.layers[0].args.cues[1].text = 'c'; })), [72, 123, 52]);                     // the cue, 0.6 s before and after
+  assert.deepEqual(ends(diff((x) => { x.shots[1].duration = 1; x.layers[0].t1 = 5; })), [120, 179, 60]);             // the last shot
+  assert.deepEqual(ends(diff((x) => { x.layers[0].t1 = 5.9; })), [159, 179, 21]);                                    // the subtitles end earlier: where they fade
+  assert.equal(diff((x) => { x.layers[0].args.y = 0.6; }).length, 180);                                              // another place: every frame
+});
 test('timeline: progress is new in every frame, symmetric, never 0 or 1', () => {
   const t = layout(S(2, 2), [{after: 0, type: 'whip', frames: 10}], 30).trans[0], p = Array.from({length: 10}, (_, i) => progress(t, t.from + i));
   p.forEach((x, i) => { assert.ok(x > 0 && x < 1); if (i) assert.ok(x > p[i - 1]); near(x + p[9 - i], 1); });

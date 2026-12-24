@@ -49,7 +49,12 @@ export const shotAt = (tl: Timeline, f: number) => {
  *  of that moment (0.6 s margin for fades) and the settings of the whole piece. Two versions of an edit have the same text = the same picture. */
 export const signatures = (e: any, defaults: Record<string, number> = {}): string[] => {
   const {shots, cuts, layers, audio, ...rest} = e, fps = e.fps ?? 30, tl = layout(shots, cuts, fps, defaults), J = JSON.stringify;
-  const S = tl.slots.map((s) => J([s.from, s.n, shots[s.i], tl.trans.filter((t) => t.i === s.i || t.i === s.i - 1)])), L = (layers ?? []).map((l: any) => ({a: (l.t0 ?? 0) - 0.6, b: (l.t1 ?? tl.total / fps) + 0.6, s: J([l, l.t1 === undefined ? tl.total : 0])}));
+  const S = tl.slots.map((s) => J([s.from, s.n, shots[s.i], tl.trans.filter((t) => t.i === s.i || t.i === s.i - 1)])), L = (layers ?? []).flatMap((l: any) => {
+    const a = (l.t0 ?? 0) - 0.6, b = (l.t1 ?? tl.total / fps) + 0.6;
+    if (l.type !== 'subtitles' || !l.args?.cues) return [{a, b, s: J([l, l.t1 === undefined ? tl.total : 0])}];
+    const {t1, args: {cues, ...args}, ...same} = l;      // one layer as long as the piece: a frame depends on the cue of its moment, and on the end only while it fades
+    return [{a, b, s: J([same, args])}, {a: b - 1.2, b, s: J(t1 ?? tl.total)}, ...cues.map((q: any) => ({a: q.t0 - 0.6, b: q.t1 + 0.6, s: J(q)}))];
+  });
   const all = J(rest);
   return Array.from({length: tl.total}, (_, f) => [all, ...tl.slots.filter((s) => f >= s.from && f < s.from + s.n).map((s) => S[s.i]), ...L.filter((l: any) => f / fps >= l.a && f / fps <= l.b).map((l: any) => l.s)].join('|'));
 };
