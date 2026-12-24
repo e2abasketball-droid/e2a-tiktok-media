@@ -12,7 +12,7 @@ import {Arena, ARENAS} from './Arena';
 import type {ArenaCfg} from './Arena';
 import type {BallEvent} from './ball/net';
 import {Court, floorColor} from './Court';
-import {makeCtx, paintFloor} from './floorLayer';
+import {makeCtx, paintFloor, setFloorWindow} from './floorLayer';
 import type {FloorItem} from './floorLayer';
 import type {FxItem} from './fx';
 import {FxLayer} from './fx';
@@ -263,6 +263,8 @@ export class World {
     gl.shadowMap.enabled = tier.shadowMap > 0;
     gl.shadowMap.type = THREE.PCFShadowMap;
     this.relight(L);
+    const ac0: ArenaCfg = typeof this.style.arena === 'string' ? ARENAS[this.style.arena] : this.style.arena;
+    setFloorWindow(!!ac0.farBasket);
     this.court = new Court(this.style.court, {...L.pool, c: c0});
     s.add(this.court.mesh);
     this.floorLight();
