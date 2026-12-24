@@ -1,0 +1,62 @@
+diff --git a/template/src/gev2/vfx/labels.ts b/template/src/gev2/vfx/labels.ts
+index a4179cb9..5677782f 100644
+--- a/template/src/gev2/vfx/labels.ts
++++ b/template/src/gev2/vfx/labels.ts
+@@ -12,7 +12,7 @@ import {placeLabel, SAFE} from './place';
+ import {LIMIT, NOW} from './lines';
+ 
+ /** on = player, point of the floor or 'ball'; kind stand (above a player) or floor; px = cap height for a 1080 wide frame, never under the px of the profile (lines.ts: 56 tactical, 64 social) */
+-export type LabelItem = {text: string; beat?: string; on: string | number[]; kind?: 'stand' | 'floor'; clip?: [number, number]; t0?: number; t1?: number; role?: keyof Palette; px?: number; in?: number; out?: number; at?: 'head' | 'feet'; dx?: number; dy?: number};
++export type LabelItem = {text: string; beat?: string; on: string | number[]; kind?: 'stand' | 'floor'; clip?: [number, number]; t0?: number; t1?: number; role?: keyof Palette; px?: number; in?: number; out?: number; at?: 'head' | 'feet'; dx?: number; dy?: number; /** 2026-12-24 opt-in (16:9 Learn bridge): smallest cap height allowed for this word, px of 1080 wide; without it the profile minimum (56/64) holds */ minPx?: number};
+ export const MIN_PX = LIMIT.px;
+ const CAP = 0.86, FS = 150, PAD = 60;
+ /** glyphs in white on a soft dark halo (light floors: navy on a light halo) and the small rule under them */
+@@ -76,7 +76,7 @@ export class Labels {
+   }
+   private px(cam: THREE.PerspectiveCamera, p: THREE.Vector3) { const v = p.clone().project(cam); return {x: (v.x * 0.5 + 0.5) * 1080, y: (0.5 - v.y * 0.5) * 1080 * (this.e.H / this.e.W)}; }
+   private build(it: LabelItem): One {
+-    const {pal, ink, anim} = this.e, T = texture(it.text, ink > 0.5 ? pal.ink : '#FFFFFF', pal[it.role ?? 'attack'], ink), px = Math.max(MIN_PX, NOW.p.px, it.px ?? 60);
++    const {pal, ink, anim} = this.e, T = texture(it.text, ink > 0.5 ? pal.ink : '#FFFFFF', pal[it.role ?? 'attack'], ink), px = it.minPx !== undefined ? Math.max(it.minPx, it.px ?? 60) : Math.max(MIN_PX, NOW.p.px, it.px ?? 60);
+     const [a, b] = this.life(it), S: Sample[] = [], ids = Object.keys(anim.players), scale = this.e.H / this.e.W;
+     it.clip = [a, b];
+     if (it.kind !== 'floor') for (let i = 0; i < 7; i++) {
+diff --git a/tools/gev2/learn/bridge.py b/tools/gev2/learn/bridge.py
+index 567ea32a..4abb3fda 100644
+--- a/tools/gev2/learn/bridge.py
++++ b/tools/gev2/learn/bridge.py
+@@ -51,6 +51,10 @@ def full_court(play):
+     return bool(play.get('farBasket')) or play.get('court') == 'full' or any(p[2] > 15.6 for tr in play['tracks'].values() for p in tr)
+ 
+ 
++# cap height of a pin word in px of a 1080 wide frame: 24 = about 43 px on a 1920x1080 picture (old Learn pins: font 28)
++PIN_PX = 24
++
++
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+     ap.add_argument('props')
+@@ -139,10 +143,24 @@ def main():
+                 continue
+             floor_items.append(o)
+         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
++        labels = []
+         for it in s.get('screen', []) or []:
++            if it.get('type') == 'pin' and it.get('player') in pl.get('tracks', {}):
++                # old E2ALearn pin (word above a player, shot-local seconds) -> gev2 scene label (vfx/labels.ts): head of the drawn body,
++                # placed away from faces/ball/net; tone gold -> attack rule, red -> error, white/tag -> space
++                tone = it.get('tone', 'gold')
++                role = 'error' if tone in ('red', 'tagRed') else 'space' if tone in ('white', 'tag') else 'attack'
++                lab = {'text': it['text'], 'on': it['player'], 'kind': 'stand', 'role': role, 'px': PIN_PX, 'minPx': PIN_PX,
++                       'clip': [round(max(0.0, it.get('from', 0.0)), 4), round(min(dur, it.get('to', dur)), 4)]}
++                if lab['clip'][1] - lab['clip'][0] > 0.1:
++                    labels.append(lab)
++                counted['pin'] = counted.get('pin', 0) + 1
++                continue
+             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
+         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
+                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
++        if labels:
++            spec['labels'] = labels
+         if full_court(pl):
+             spec['overrides'] = {'arena': {'farBasket': True}}
+         if over:
