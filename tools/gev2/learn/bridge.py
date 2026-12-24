@@ -123,6 +123,7 @@ def main():
         sys.exit('bridge: no bodies for %s' % ', '.join(missing))
 
     # ---- shots
+    PIN_ROLE = {'gold': 'attack', 'tag': 'attack', 'white': 'space', 'red': 'error', 'tagRed': 'error'}
     ok = supported()
     skipped, screen_skipped, counted = {}, {}, {}
     over = json.loads(a.overrides)
@@ -139,10 +140,19 @@ def main():
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
+        labels = []
         for it in s.get('screen', []) or []:
+            if it.get('type') == 'pin' and it.get('player') in pl.get('tracks', {}):
+                # pin = word above a player (Tactical3D): the gev2 word in the scene (vfx/labels.ts), same clip seconds, rule in the tone
+                a0, b0 = float(it.get('from', 0)), float(it.get('to', dur))
+                labels.append({'text': it['text'], 'on': it['player'], 'kind': 'stand', 'clip': [max(0.0, a0), min(dur, b0)],
+                               'role': PIN_ROLE.get(it.get('tone', 'gold'), 'attack'), 'in': 0.24, 'out': 0.24})
+                continue
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+        if labels:
+            spec['labels'] = labels
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
