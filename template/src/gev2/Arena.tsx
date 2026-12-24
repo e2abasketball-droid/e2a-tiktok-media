@@ -25,7 +25,10 @@ export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg
   /** false = a set without a basket (portraits) */
   basket?: boolean;
   /** V3: `pro` = the stand of a professional portable basket: lettering, plates, bolts, gas spring, lamps in the glass (ball/stand.ts) */
-  hoop?: 'pro'};
+  hoop?: 'pro';
+  /** V3: 1 = shoulders that rise to the neck, a hairline where it belongs and hair that takes light in the first rows; benches of players in warm-up tops who watch
+   *  the ball and sit as they like. Without it a dark bench is a row of heads on sticks (EXPERIMENT_LOG_V3_PEOPLE.md) */
+  people?: number};
 export const ARENAS = {
   proArena: {kind: 'bowl', bg: '#070C1A', crowd: 0.86, seat: '#14264D', step: '#1A2238', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.6, boards: true, truss: true, house: true},
   darkArena: {kind: 'bowl', bg: '#03060D', crowd: 0.9, seat: '#0D1730', step: '#0C1222', led: '#DCE8FF', ledBg: '#050B1A', ledK: 1.25, boards: true, truss: true, phones: 0.05, roof: 0.35, roofColor: '#BFD2FF', house: true},
@@ -188,11 +191,11 @@ const shoulders = (g: THREE.BufferGeometry, h: number) => {
 };
 /** head and hair of a spectator with its centre at height y and depth z. Near ones have a jaw, ears and a nose, and their hair lies outside of the
  *  skull all round, so the hairline is a line and not the saw of two spheres that cut each other */
-const headParts = (y: number, z: number, lod: number) => {
+const headParts = (y: number, z: number, lod: number, v3 = false) => {
   const head = new THREE.SphereGeometry(0.105, lod ? 7 : 12, lod ? 5 : 10), hair = new THREE.SphereGeometry(0.113, lod ? 7 : 12, lod ? 4 : 6, 0, Math.PI * 2, 0, Math.PI * (lod ? 0.52 : 0.55));
   head.scale(0.86, 1.14, 0.98);
-  hair.scale(lod ? 0.9 : 0.88, 1.08, lod ? 1.0 : 1.03);
-  hair.rotateX(lod ? -0.42 : -0.72);
+  hair.scale(lod ? 0.9 : v3 ? 0.91 : 0.88, v3 && !lod ? 1.13 : 1.08, lod ? 1.0 : v3 ? 1.06 : 1.03);
+  hair.rotateX(lod ? -0.42 : v3 ? -0.60 : -0.72);
   hair.translate(0, lod ? 0.015 : 0.012, lod ? -0.017 : -0.006);
   const L: THREE.BufferGeometry[] = [head];
   if (!lod) {
@@ -208,12 +211,16 @@ const headParts = (y: number, z: number, lod: number) => {
   }
   return [...L.map((g) => part(g.translate(0, y, z), 0, 10 + z)), part(hair.translate(0, y, z), 3, 10 + z)];
 };
+/** V3: the shoulders of a person: a bar from joint to joint and the muscle that runs down from the neck, under the shirt. A capsule alone ends in a dome 30 cm wide
+ *  and the neck stands on it like a stick. y = height of the joints */
+const yoke = (y: number, z: number) => mergeGeometries([limb([-0.158, y, z], [0.158, y, z], 0.060, 0.060, 10), new THREE.CylinderGeometry(0.056, 0.128, 0.052, 14, 1, true).scale(1.1, 1, 0.74).translate(0, y + 0.069, z),
+  ...[-1, 1].map((k) => new THREE.SphereGeometry(0.060, 10, 6).translate(0.158 * k, y, z))].map((g) => { const q = g.index ? g.toNonIndexed() : g; q.deleteAttribute('uv'); return q; }), false)!;
 /** a spectator who gets up: his upper body goes this much higher and this much forward */
 const UP = {y: 0.48, z: 0.24};
 /** facing +z, seat surface at y = 0.42, metres. parts: 0 skin (0.25 forearm: a long sleeve for most people), 1 shirt, 2 trousers, 3 hair, 4 shoes.
  *  poses: 0 hands on the lap, 1 leaning on the knees, 2 arms up, 3 clapping, 4 one fist up, 5 arms crossed, leaning back.
  *  up = the same person (same vertices, same order) on his feet in front of the seat, arms up or clapping over the head: where he goes after a basket */
-const personGeometry = (pose: number, lod: number, up = false) => {
+const personGeometry = (pose: number, lod: number, up = false, v3 = false) => {
   const s = lod ? 5 : 8, L: THREE.BufferGeometry[] = [];
   const lean = up ? 0 : [0.06, 0.24, -0.02, 0.1, 0.05, -0.06][pose];
   const sh = [0, 0.98, lean + 0.02], T = (g: THREE.BufferGeometry) => (up ? g.translate(0, UP.y, UP.z) : g);
@@ -225,13 +232,14 @@ const personGeometry = (pose: number, lod: number, up = false) => {
   L.push(part(T(torso), 1));
   const neck = limb([0, 0.95, lean], [0, 1.08, lean + 0.02], 0.055, 0.05, s, true);
   if (!lod) L.push(part(T(neck), 0));
-  L.push(...headParts(1.17, lean + 0.045, lod).map((g) => T(g) as typeof g));
+  if (!lod && v3) L.push(part(T(yoke(0.972, lean + 0.008)), 1));
+  L.push(...headParts(1.17, lean + 0.045, lod, v3).map((g) => T(g) as typeof g));
   for (const k of [-1, 1]) {
     const hip = up ? [0.09 * k, 0.98, UP.z] : [0.09 * k, 0.5, 0.02], kn = up ? [0.115 * k, 0.53, UP.z + 0.09] : [0.125 * k, 0.5, 0.44];
     L.push(part(limb(hip, kn, 0.088, 0.062, s), 2));
     L.push(part(limb(up ? kn : [0.125 * k, 0.5, 0.43], [0.13 * k, 0.09, up ? 0.36 : 0.42], 0.058, 0.044, s, !lod), 2));
     if (!lod) { const f = new THREE.BoxGeometry(0.085, 0.07, 0.25); f.translate(0.13 * k, 0.045, 0.49); L.push(part(f, 4)); }
-    const S = [0.168 * k, sh[1] - 0.035, sh[2]];
+    const S = [0.168 * k, sh[1] - (v3 && !lod ? 0.018 : 0.035), sh[2]];
     const [E, H] = up ? (pose % 2 ? [[0.27 * k, 1.06, 0.2], [0.05 * k, 1.3, 0.26]] : [[0.29 * k, 1.2, 0.1], [0.19 * k, 1.47, 0.13]]) // on his feet: clapping high, or both arms up
       : pose === 1 ? [[0.17 * k, 0.6, 0.36], [0.03 * k, 0.72, 0.5]] // leaning on the knees, hands together
       : pose === 2 ? [[0.29 * k, 1.2, 0.12], [0.2 * k, 1.47, 0.12]] // arms up
@@ -249,7 +257,7 @@ const personGeometry = (pose: number, lod: number, up = false) => {
   return g;
 };
 /** standing, 1.80 m, facing +z. arms: 0 crossed (staff, camera crew, coaches), 1 clapping, 2 both up (people in the stands) */
-const standingGeometry = (arms = 0, lod = 0) => {
+const standingGeometry = (arms = 0, lod = 0, v3 = false) => {
   const L: THREE.BufferGeometry[] = [], s = lod ? 5 : 8;
   const torso = new THREE.CapsuleGeometry(0.16, 0.34, lod ? 2 : 4, lod ? 7 : 12);
   torso.scale(1.16, 1, 0.78);
@@ -257,7 +265,8 @@ const standingGeometry = (arms = 0, lod = 0) => {
   torso.translate(0, 1.2, 0);
   L.push(part(torso, 1));
   if (!lod) L.push(part(limb([0, 1.44, 0], [0, 1.58, 0.02], 0.056, 0.05, s), 0));
-  L.push(...headParts(1.67, 0.03, lod));
+  if (!lod && v3) L.push(part(yoke(1.452, 0), 1));
+  L.push(...headParts(1.67, 0.03, lod, v3));
   for (const k of [-1, 1]) {
     L.push(part(limb([0.09 * k, 0.98, 0], [0.11 * k, 0.52, 0.02], 0.09, 0.066, s), 2), part(limb([0.11 * k, 0.53, 0.02], [0.12 * k, 0.09, -0.01], 0.062, 0.045, s), 2));
     if (!lod) { const f = new THREE.BoxGeometry(0.09, 0.07, 0.26); f.translate(0.12 * k, 0.045, 0.05); L.push(part(f, 4)); }
@@ -491,11 +500,12 @@ export class Arena {
     const fine = c.quiet && c.quiet[1] > 0.3 ? 2 : 5;            // rows with fingers and necks; a calm hall is soft from the third row on
     for (let i = 0; i < rows; i++) place(i, (i + 0.45) * D, H0 + i * H, i < fine ? 0 : 1, (c.crowd ?? 0.85) * density);
     for (let i = 0; i < rowsU; i++) place(rows + i, dTop + 0.2 + (i + 0.45) * 0.8, top + 2.1 + i * 0.55, 1, (c.crowd ?? 0.85) * density * 0.8);
-    const mat = (this.fans.up = this.peopleMaterial(this.dim, true));
-    this.fans.idle = this.peopleMaterial(this.dim, false, this.quiet);
+    const v3 = !!c.people, kind = v3 ? 'v3' : '';
+    const mat = (this.fans.up = this.peopleMaterial(this.dim, true, this.quiet, kind));
+    this.fans.idle = this.peopleMaterial(this.dim, false, this.quiet, kind);
     for (let lod = 0; lod < 2; lod++) for (let pose = 0; pose < 9; pose++) {
-      const geo = pose < 6 ? personGeometry(pose, lod) : standingGeometry(pose - 6, lod);
-      geo.setAttribute('up', cheerOf(geo, pose < 6 ? personGeometry(pose, lod, true) : standingGeometry(2, lod)));
+      const geo = pose < 6 ? personGeometry(pose, lod, false, v3) : standingGeometry(pose - 6, lod, v3);
+      geo.setAttribute('up', cheerOf(geo, pose < 6 ? personGeometry(pose, lod, true, v3) : standingGeometry(2, lod, v3)));
       for (let sec = 0; sec < 24; sec++) {
         const L = ppl.filter((p) => p.lod === lod && p.pose === pose && p.sec === sec);
         if (!L.length) continue;
@@ -546,8 +556,9 @@ export class Arena {
   }
 
   /** one material for everybody who is not playing. Idle motion = pure function of the clip time: sway, nod, claps, waves, the jump after a basket */
-  private peopleMaterial(dim: {value: number}, fans = false, quiet = fans ? this.quiet : this.quietCrew) {
-    return patch(new THREE.MeshLambertMaterial({color: '#ffffff'}), fans ? 'crowd|fans' : 'crowd', (sh) => {
+  private peopleMaterial(dim: {value: number}, fans = false, quiet = fans ? this.quiet : this.quietCrew, kind: '' | 'v3' | 'bench' = '') {
+    const v3 = kind !== '', hairline = v3 ? '0.40, 0.60' : '0.52, 0.74';
+    return patch(new THREE.MeshLambertMaterial({color: '#ffffff'}), (fans ? 'crowd|fans' : 'crowd') + (kind && `|${kind}`), (sh) => {
       Object.assign(sh.uniforms, {uQuiet: quiet, uDim: dim, uRim: this.rim, uTime: this.time, uCam: this.camU, uNear: this.near, uMake: fans ? this.made : {value: -99}});
       sh.vertexShader = `attribute float part; attribute float arm; attribute vec3 i0; attribute vec3 i1; attribute vec3 i2; attribute vec3 i3; attribute float iPh; attribute float iHd;${fans ? ' attribute vec4 up;' : ''} uniform float uTime, uMake; uniform vec3 uCam; uniform float uNear; varying vec3 vC; varying vec4 vH;\n` + sh.vertexShader;
       sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
@@ -555,9 +566,11 @@ export class Arena {
         if (part > 0.1 && part < 0.4 && fract(iPh * 11.7) < 0.62) vC = i1;    // long sleeves
         float onFeet = step(5.0, iHd), isHead = step(5.0, arm), side = arm * (1.0 - isHead), stood = position.y - 0.5 * onFeet;
         vC *= mix(0.46, 1.1, smoothstep(0.25, 1.05, stood));                 // the row in front keeps the light away from laps and legs
+        ${v3 ? 'if (part < 0.1 && isHead < 0.5 && abs(position.x) < 0.07 && stood > 0.93 && stood < 1.11) vC *= 0.5;      // the head keeps the light off the neck' : ''}
         vH = vec4(position.x / 0.09, (stood - 1.17) / 0.12, (position.z - arm + 10.0) / 0.103, isHead * step(part, 0.5) * (1.0 + step(fract(iPh * 9.13), 0.26)));
-        if (isHead > 0.5 && part < 0.5) vC = mix(vC, i3, smoothstep(0.52, 0.74, vH.y - 0.45 * min(vH.z, 0.0)));   // the hair begins on the head: no notch where the cap of hair is thin
+        if (isHead > 0.5 && part < 0.5) vC = mix(vC, i3, smoothstep(${hairline}, vH.y - 0.45 * min(vH.z, 0.0)));   // the hair begins on the head: no notch where the cap of hair is thin
         if (part > 0.5 && part < 1.5 && iHd != 0.0 && iHd != 10.0 && fract(iPh * 3.77) < 0.10) vH = vec4(position.x, stood, position.z, -1.0);   // a scarf of the house (not for the crew)
+        ${kind === 'bench' ? 'if (part > 0.5 && part < 1.5) vH = vec4(position.x, stood, position.z, fract(iPh * 6.71) < 0.24 ? -3.0 : -2.0);      // a warm-up top; one in four with a towel round the neck' : ''}
         // nobody has the same posture: hair length, turn of the head, lean of the upper body
         float longHair = isHead * step(0.5, part) * step(fract(iPh * 5.31), 0.36);
         transformed.y -= longHair * 0.2 * smoothstep(0.02, -0.06, stood - 1.17);
@@ -585,15 +598,22 @@ export class Arena {
         if (vH.w > 0.5) {                                                      // eyes, mouth, a beard for a third
           float front = smoothstep(0.2, 0.6, vH.z) * fine;
           vec2 e = vec2(abs(vH.x) - 0.42, vH.y - 0.08) / vec2(0.26, 0.17), m = vec2(vH.x, vH.y + 0.46) / vec2(0.36, 0.08);
-          float dark = 0.62 * exp(-dot(e, e)) + 0.4 * exp(-dot(m, m)) + (vH.w > 1.5 ? 0.20 * smoothstep(-0.30, -0.62, vH.y) : 0.0);
+          float dark = 0.62 * exp(-dot(e, e)) + 0.4 * exp(-dot(m, m)) + (vH.w > 1.5 ? 0.20 * smoothstep(-0.30, -0.62, vH.y) : 0.0)${v3 ? ' + 0.45 * smoothstep(-0.72, -0.98, vH.y)' : ''};
           diffuseColor.rgb *= 1.0 - front * min(dark, 0.62);
-        } else if (vH.w < -0.5) {
+        }${kind === 'bench' ? ` else if (vH.w < -1.5) {                                            // shoulders and zip in the second colour of the team
+          float h = vH.y + 0.30 * abs(vH.x), yoke = smoothstep(0.965, 0.972, h), pipe = smoothstep(0.011, 0.006, abs(h - 0.965)), zip = step(0.0, vH.z) * smoothstep(0.011, 0.007, abs(vH.x)) * step(0.70, vH.y);
+          diffuseColor.rgb = mix(diffuseColor.rgb, dot(vC, vec3(0.3333)) > 0.16 ? vec3(0.006, 0.020, 0.075) : vec3(0.040, 0.100, 0.330), yoke);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.479, 0.291, 0.060), max(pipe, zip));
+          float neck = smoothstep(0.945, 0.965, vH.y - 0.35 * abs(vH.x)), ends = step(0.0, vH.z) * smoothstep(0.040, 0.030, abs(abs(vH.x) - 0.070)) * step(0.74, vH.y);
+          if (vH.w < -2.5) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.64, 0.68), max(neck, ends));
+        }` : ''} else if (vH.w < -0.5) {
           float neck = smoothstep(0.945, 0.965, vH.y - 0.35 * abs(vH.x)), ends = step(0.0, vH.z) * smoothstep(0.034, 0.024, abs(abs(vH.x) - 0.062)) * step(vH.y, 0.97) * smoothstep(0.70, 0.72, vH.y);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.479, 0.291, 0.060), max(neck, ends));
         }`);
       sh.fragmentShader = rep(sh.fragmentShader, '#include <opaque_fragment>', `outgoingLight = max(outgoingLight, diffuseColor.rgb * 0.30) * uDim;      // light comes back from the boards and from the other stands: no face with a black half
         float upN = max(dot(normal, (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), 0.0);
         outgoingLight += uRim * upN * upN * (0.35 + vC);
+        ${v3 ? 'outgoingLight += dot(uRim, vec3(0.3333)) * upN * (0.16 + 0.9 * vC);           // the roof on hair and shoulders: a dark head keeps its outline' : ''}
         { float l = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722)); outgoingLight = mix(outgoingLight, l * vec3(0.86, 0.97, 1.32), uQuiet.x); outgoingLight = mix(outgoingLight, vec3(0.034, 0.042, 0.066) * (0.4 + uDim), uQuiet.y) * uQuiet.z; }      // towards the blue air of the hall, then towards the mean of the stands
         #include <opaque_fragment>`);
     });
@@ -615,7 +635,7 @@ export class Arena {
     const R = rng(77), pick = (l: string[]) => new THREE.Color(l[Math.floor(R() * l.length)]);
     const lit = {value: Math.min(1, 0.22 + this.dim.value * 0.95)};
     this.lit.push(() => { lit.value = Math.min(1, 0.22 + this.dim.value * 0.95); });
-    const crew = this.peopleMaterial(lit);
+    const crew = this.peopleMaterial(lit, false, this.quietCrew, c.people ? 'v3' : '');
     const dark = std('house', {color: '#101A33', roughness: 0.8}), steel = std('housesteel', {color: '#20283A', roughness: 0.5, metalness: 0.5}), gold = glow('#C9A24D', 0.5 + 0.5 * this.dim.value);
     const at = (x: number, y: number, z: number, dx: number, dy: number, s = 1) => new THREE.Matrix4().makeRotationY(Math.atan2(dx, -dy)).scale(new THREE.Vector3(s, s, s)).setPosition(W(x, y, z));
     const person = (m: THREE.Matrix4, shirt: string[], pants: string[]): Person => ({m, ph: R(), c: [pick(SK), pick(shirt), pick(pants), pick(HR)]});
@@ -648,10 +668,23 @@ export class Arena {
     for (const [g, L] of [[cam, photo], [big, tv]] as const) { const im = new THREE.InstancedMesh(g, steel, L.length); L.forEach((m, i) => im.setMatrixAt(i, m)); im.computeBoundingSphere(); this.group.add(im); }
     // table side (x > 0): benches in both halves, scorer's table with a light front at the centre line
     const chairs: THREE.Matrix4[] = [], X = 9.86;
+    // V3: nobody on a bench sits like his neighbour, all of them watch the play, players are taller than the staff and wear a top with light shoulders
+    const Q = rng(4711), team: Person[][] = [[], [], [], [], [], []], staffs: Person[][] = [[], [], [], [], [], []];
+    const seated = (p: Person, y: number, staff: boolean, dark: boolean) => {
+      const to = Math.atan2(-1 - X, y - 5) + Math.PI / 2, see = Math.max(-0.75, Math.min(0.75, Math.atan2(Math.sin(to), Math.cos(to)))), h = (staff ? 0.97 : 1.03) + 0.09 * Q(), w = (staff ? 1.02 : 0.98) + 0.1 * Q();
+      p.m = new THREE.Matrix4().makeRotationY(-Math.PI / 2 + see * 0.45 + (Q() - 0.5) * 0.5).scale(new THREE.Vector3(w, h, 0.5 * (w + h))).setPosition(W(X + (Q() - 0.6) * 0.14, y + (Q() - 0.5) * 0.12, 0));
+      p.hd = see * 0.55 + (Q() - 0.5) * 0.55 || 0.01;
+      p.c[1].set(staff ? ['#2B3346', '#3A4152', '#23262E'][Math.floor(Q() * 3)] : dark ? ['#1C3A7A', '#17326B'][Math.floor(Q() * 2)] : ['#D3D2CE', '#C4C6CB'][Math.floor(Q() * 2)]);
+      if (!staff) p.c[3].set(HR[Math.floor(Q() * 5)]);                          // no grey heads among the players
+      const r = Q();
+      (staff ? staffs : team)[r < 0.36 ? 1 : r < 0.62 ? 0 : r < 0.84 ? 5 : 3].push(p);
+    };
     for (const [y0, shirt, pants] of [[2.2, ['#12264F', '#0F2450'], ['#12264F']], [19.2, ['#D3D2CE', '#C4C6CB'], ['#C4C6CB']]] as [number, string[], string[]][]) for (let i = 0; i < 11; i++) {
       const y = y0 + i * 0.64, m = at(X, y, 0, -1, 0, 0.98 + 0.1 * R()), staff = i > 7;
       chairs.push(at(X, y, 0, -1, 0));
-      sit[[0, 1, 1, 0, 3][Math.floor(R() * 5)]].push(person(m, staff ? ['#15181F', '#23262E'] : shirt, staff ? ['#15181F'] : pants));
+      const pose = [0, 1, 1, 0, 3][Math.floor(R() * 5)], p = person(m, staff ? ['#15181F', '#23262E'] : shirt, staff ? ['#15181F'] : pants);
+      if (!c.people) sit[pose].push(p);
+      else if (i !== 5) seated(p, y, staff, shirt[0][1] < '5');                 // five are on the court: a free chair is left
     }
     stand.push(person(at(9.3, 9.6, 0, -1, -0.5), ['#15181F'], ['#1C2130']), person(at(9.3, 18.6, 0, -1, -0.6), ['#23262E'], ['#1C2130']));
     for (let i = 0; i < 6; i++) { const y = 11.7 + i * 0.92; chairs.push(at(X + 0.42, y, 0, -1, 0)); sit[i % 3 ? 0 : 1].push(person(at(X + 0.42, y, 0, -1, 0), ['#5D6B86', '#3A4152', '#23262E'], ['#15181F'])); }
@@ -664,8 +697,14 @@ export class Arena {
     chairs.forEach((m, i) => ci.setMatrixAt(i, m));
     ci.computeBoundingSphere();
     this.group.add(ci);
-    sit.forEach((L, pose) => { if (L.length) this.people(personGeometry(pose, 0), crew, L).layers.enable(1); });
-    this.people(standingGeometry(), crew, stand, true).layers.enable(1);
+    const v3 = !!c.people;
+    sit.forEach((L, pose) => { if (L.length) this.people(personGeometry(pose, 0, false, v3), crew, L).layers.enable(1); });
+    if (v3) {
+      const top = this.peopleMaterial(lit, false, this.quietCrew, 'bench');
+      team.forEach((L, pose) => { if (L.length) this.people(personGeometry(pose, 0, false, true), top, L).layers.enable(1); });
+      staffs.forEach((L, pose) => { if (L.length) this.people(personGeometry(pose, 0, false, true), crew, L).layers.enable(1); });
+    }
+    this.people(standingGeometry(0, 0, v3), crew, stand, true).layers.enable(1);
     // banners under the roof behind both baskets
     const cloth = (t: THREE.Texture) => { const m = new THREE.MeshBasicMaterial({map: t, side: THREE.DoubleSide}), f = () => { m.color.setScalar(0.1 + 0.5 * this.dim.value); }; f(); this.lit.push(f); return m; };
     ['E2A|SPORTS', 'MORE|THAN|A GAME', '', 'MORE|THAN|A GAME', 'E2A|SPORTS'].forEach((t, i) => { const m = cloth(bannerTexture(t, i % 2 === 0)); for (const [y, r] of [[-12.6, Math.PI], [40.6, 0]]) this.add(new THREE.PlaneGeometry(1.9, 3.8), m, W((i - 2) * 4.1, y, 11.2)).rotation.y = r; });

@@ -1,0 +1,14 @@
+# Experiment log V3 — benches and first rows (reel thread, 24 Dec 2026, 01:25–01:40 UTC)
+
+Question: in the third shot of the reel (frames 102–183, camera at eye level) the bench of the navy team stands behind the play and reads as a row of heads on sticks: navy tops on a
+dark board, black hair on a black stand, every man on the same mark looking straight ahead. Test frames 112, 140 and 165, enlarged. Opt-in: `"arena": {"people": 1}`; without the key frame
+300 of the reel is the same file, byte for byte. The look `v3` of `pieces/upgrade.py` asks for it.
+
+| id | what it tries to improve | parameters | result observed | decision |
+|---|---|---|---|---|
+| PE-01 | a body under the head: the muscle from neck to shoulder, a top with shoulders in gold and a zip, heads that follow the ball, uneven seats | cone 0.150 to 0.057 m over the chest, gold yoke, hair with the blue light of the roof | bodies at last, but gold shoulders read as bare skin, the cone gives the outline of a bowling pin and the hair turns into a blue cap | changed |
+| PE-02 | real shoulders | a bar from joint to joint (0.158 m each side, radius 0.060) and a low muscle to the neck; yoke in a lighter navy with a thin gold line; roof light on hair without colour; shade under the chin and on the neck; one free chair, because five are on the court | a bench of players in warm-up tops, also at phone size | kept, small changes |
+| PE-03 | neck still a little long, a grey head among the players | joints 1.4 cm higher, hair of the players only from the dark half of the list | natural | **kept, `people: 1`** |
+| PE-04 | the same people in the stands of the finishes (frames 505, 694, 882, 920, 985) | rows with fingers and necks also get shoulders and the lower hairline | photographers and first rows read as people behind the boards; nothing in the stands wins the eye from the ball | kept |
+
+Cost: about 800 more vertices per person in the first five rows and on the benches. Time per frame: {{COST}}

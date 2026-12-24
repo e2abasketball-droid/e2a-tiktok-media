@@ -21,6 +21,14 @@ def test_no_style_asks_for_it_but_the_look_v3_does():
     assert all(v['body'] == {'wrinkle': 1, 'muscle': 1, 'hair': 1} for v in looks.values())
 
 
+def test_only_the_look_v3_gives_the_benches_a_body():
+    s = (R / 'template/src/gev2/Arena.tsx').read_text()
+    block = s[s.index('export const ARENAS'):]
+    assert 'people:' not in block[:block.index('\n};')]                       # the halls of V2.1 stay as they were
+    looks = json.loads((R / 'tools/gev2/pieces/looks.json').read_text())['v3']['styles']
+    assert all(v['arena'].get('people') == 1 for v in looks.values())
+
+
 def test_the_shader_text_joins_what_follows():
     d = ts("import {WRINKLE_DECL, WRINKLE_TRUNK, WRINKLE_LEGS} from './src/gev2/wrinkles.ts'; console.log(JSON.stringify([WRINKLE_DECL, WRINKLE_TRUNK(1), WRINKLE_LEGS(1)]))")
     assert d[0].endswith('\n')                                               # `#define STANDARD` is the next thing in the file: without the new line no shirt is drawn
