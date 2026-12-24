@@ -1,0 +1,4376 @@
+{
+ "episode": "E2AL-017",
+ "source": "V3 (media branch claude/project-thread-4nm2wq e05681a1)",
+ "duration": 463.16,
+ "fps": 30,
+ "audio": "public/e2al017/mix.final.wav (V3 master audio, -14.9 LUFS; take never regenerated)",
+ "chapters": [
+  {
+   "at": 12.262,
+   "title": "INTRODUCTION"
+  },
+  {
+   "at": 34.182,
+   "title": "PRINCIPLES VERSUS SET PLAYS"
+  },
+  {
+   "at": 85.662,
+   "title": "STARTING WITH CORRECT SPACING"
+  },
+  {
+   "at": 113.387,
+   "title": "PASS AND CUT"
+  },
+  {
+   "at": 140.518,
+   "title": "FILLING EMPTY SPACES"
+  },
+  {
+   "at": 171.189,
+   "title": "READING DEFENSIVE DENIAL"
+  },
+  {
+   "at": 199.902,
+   "title": "REACTING TO DRIBBLE PENETRATION"
+  },
+  {
+   "at": 283.293,
+   "title": "DRIVE AND KICK"
+  },
+  {
+   "at": 307.348,
+   "title": "EXTRA PASS"
+  },
+  {
+   "at": 332.358,
+   "title": "COMBINING MULTIPLE OFFENSIVE READS"
+  },
+  {
+   "at": 377.707,
+   "title": "COMMON MISTAKES"
+  },
+  {
+   "at": 439.363,
+   "title": "KEY TAKEAWAYS"
+  }
+ ],
+ "shots": [
+  {
+   "id": "00-intro",
+   "at": 0.0,
+   "end": 12.262,
+   "dur": 12.262,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.6,
+     0.0
+    ],
+    [
+     12.262,
+     8.4
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 17.942,
+     "pitch": 46,
+     "yaw": -24,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 17.942,
+     "pitch": 46,
+     "yaw": -24,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash"
+   ]
+  },
+  {
+   "id": "01-iq",
+   "at": 12.262,
+   "end": 22.272,
+   "dur": 10.01,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     4.292
+    ],
+    [
+     10.01,
+     7.629
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker"
+   ]
+  },
+  {
+   "id": "01-gives",
+   "at": 22.272,
+   "end": 29.432,
+   "dur": 7.16,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     7.629
+    ],
+    [
+     3.69,
+     9.296
+    ],
+    [
+     6.86,
+     11.779
+    ],
+    [
+     7.16,
+     11.779
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "01-plan",
+   "at": 29.432,
+   "end": 34.182,
+   "dur": 4.75,
+   "play": "e2al17-al5",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.75,
+     0.0
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -3.587,
+      5.789,
+      0.6
+     ],
+     "dist": 23.387,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -3.587,
+      5.789,
+      0.6
+     ],
+     "dist": 22.685,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "02-set",
+   "at": 34.182,
+   "end": 44.012,
+   "dur": 9.83,
+   "play": "e2al17-bd",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.74,
+     0.0
+    ],
+    [
+     9.83,
+     1.1
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "blocked",
+    "deny",
+    "marker",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "02-principles",
+   "at": 44.012,
+   "end": 51.192,
+   "dur": 7.18,
+   "play": "e2al17-bd",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.18,
+     0.0
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 18.722,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passLane",
+    "ring"
+   ]
+  },
+  {
+   "id": "02-a",
+   "at": 51.192,
+   "end": 59.472,
+   "dur": 8.28,
+   "play": "e2al17-bd",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.27,
+     0.4
+    ],
+    [
+     3.61,
+     1.2
+    ],
+    [
+     8.08,
+     4.183
+    ],
+    [
+     8.28,
+     4.183
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "deny",
+    "marker",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "02-b",
+   "at": 59.472,
+   "end": 68.752,
+   "dur": 9.28,
+   "play": "e2al17-gng",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.43,
+     1.15
+    ],
+    [
+     3.91,
+     1.691
+    ],
+    [
+     9.08,
+     5.54
+    ],
+    [
+     9.28,
+     5.54
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "02-c",
+   "at": 68.752,
+   "end": 78.732,
+   "dur": 9.98,
+   "play": "e2al17-fill",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.87,
+     0.87
+    ],
+    [
+     2.59,
+     1.691
+    ],
+    [
+     9.78,
+     6.029
+    ],
+    [
+     9.98,
+     6.029
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "02-cmp",
+   "at": 78.732,
+   "end": 85.662,
+   "dur": 6.93,
+   "play": "e2al17-fill",
+   "remap": [
+    [
+     0.0,
+     8.529
+    ],
+    [
+     6.93,
+     8.53
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker"
+   ]
+  },
+  {
+   "id": "03-5out",
+   "at": 85.662,
+   "end": 94.892,
+   "dur": 9.23,
+   "play": "e2al17-al5",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     9.23,
+     0.0
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "defSep",
+    "marker"
+   ]
+  },
+  {
+   "id": "03-spots",
+   "at": 94.892,
+   "end": 102.392,
+   "dur": 7.5,
+   "play": "e2al17-al5",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.5,
+     0.0
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 18.917,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "glow",
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "03-moves",
+   "at": 102.392,
+   "end": 109.392,
+   "dur": 7.0,
+   "play": "e2al17-al5",
+   "remap": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     7.0,
+     6.182
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "passLane"
+   ]
+  },
+  {
+   "id": "03-help",
+   "at": 109.392,
+   "end": 113.387,
+   "dur": 3.995,
+   "play": "e2al17-drv-kick",
+   "remap": [
+    [
+     0.0,
+     0.3
+    ],
+    [
+     3.995,
+     2.501
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "defSep",
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "04-rule",
+   "at": 113.387,
+   "end": 120.872,
+   "dur": 7.485,
+   "play": "e2al17-gng",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.485,
+     0.0
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.1,
+      6.073,
+      0.6
+     ],
+     "dist": 17.466,
+     "pitch": 42,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "04-head",
+   "at": 120.872,
+   "end": 126.732,
+   "dur": 5.86,
+   "play": "e2al17-gng",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.97,
+     1.441
+    ],
+    [
+     5.86,
+     1.471
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.1,
+      6.073,
+      0.6
+     ],
+     "dist": 17.466,
+     "pitch": 42,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.1,
+      6.073,
+      0.6
+     ],
+     "dist": 17.466,
+     "pitch": 42,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "04-cut",
+   "at": 126.732,
+   "end": 134.917,
+   "dur": 8.185,
+   "play": "e2al17-gng",
+   "remap": [
+    [
+     0.0,
+     1.471
+    ],
+    [
+     3.11,
+     2.707
+    ],
+    [
+     7.985,
+     5.64
+    ],
+    [
+     8.185,
+     5.64
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.1,
+      6.073,
+      0.6
+     ],
+     "dist": 17.466,
+     "pitch": 42,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "04-replay",
+   "at": 134.917,
+   "end": 140.518,
+   "dur": 5.601,
+   "play": "e2al17-gng",
+   "remap": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     5.601,
+     3.549
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.1,
+      6.073,
+      0.6
+     ],
+     "dist": 17.466,
+     "pitch": 42,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.1,
+      6.073,
+      0.6
+     ],
+     "dist": 17.466,
+     "pitch": 42,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "05-hole",
+   "at": 140.518,
+   "end": 148.372,
+   "dur": 7.854,
+   "play": "e2al17-fill",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.854,
+     0.0
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker"
+   ]
+  },
+  {
+   "id": "05-cut",
+   "at": 148.372,
+   "end": 156.772,
+   "dur": 8.4,
+   "play": "e2al17-fill",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.39,
+     1.02
+    ],
+    [
+     8.4,
+     3.891
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "openSpace",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "05-fill",
+   "at": 156.772,
+   "end": 164.852,
+   "dur": 8.08,
+   "play": "e2al17-fill",
+   "remap": [
+    [
+     0.0,
+     2.491
+    ],
+    [
+     8.08,
+     4.842
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "05-rev",
+   "at": 164.852,
+   "end": 171.189,
+   "dur": 6.337,
+   "play": "e2al17-fill",
+   "remap": [
+    [
+     0.0,
+     4.842
+    ],
+    [
+     6.337,
+     8.529
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "passLane"
+   ]
+  },
+  {
+   "id": "06-deny",
+   "at": 171.189,
+   "end": 180.032,
+   "dur": 8.843,
+   "play": "e2al17-bd",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.573,
+     0.0
+    ],
+    [
+     8.843,
+     1.0
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "deny",
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "06-cut",
+   "at": 180.032,
+   "end": 186.992,
+   "dur": 6.96,
+   "play": "e2al17-bd",
+   "remap": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     3.237,
+     1.2
+    ],
+    [
+     6.96,
+     1.95
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "route"
+   ]
+  },
+  {
+   "id": "06-pass",
+   "at": 186.992,
+   "end": 193.672,
+   "dur": 6.68,
+   "play": "e2al17-bd",
+   "remap": [
+    [
+     0.0,
+     1.95
+    ],
+    [
+     2.15,
+     2.15
+    ],
+    [
+     6.48,
+     4.183
+    ],
+    [
+     6.68,
+     4.183
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "06-corner",
+   "at": 193.672,
+   "end": 199.902,
+   "dur": 6.23,
+   "play": "e2al17-bd",
+   "remap": [
+    [
+     0.0,
+     1.2
+    ],
+    [
+     6.23,
+     4.283
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "defSep",
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "07-drive",
+   "at": 199.902,
+   "end": 208.312,
+   "dur": 8.41,
+   "play": "e2al17-drv-none",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.54,
+     0.5
+    ],
+    [
+     8.41,
+     0.95
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "route"
+   ]
+  },
+  {
+   "id": "07-slide",
+   "at": 208.312,
+   "end": 213.492,
+   "dur": 5.18,
+   "play": "e2al17-drv-kick",
+   "remap": [
+    [
+     0.0,
+     0.85
+    ],
+    [
+     5.18,
+     2.05
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "07-safety",
+   "at": 213.492,
+   "end": 219.392,
+   "dur": 5.9,
+   "play": "e2al17-drv-none",
+   "remap": [
+    [
+     0.0,
+     0.75
+    ],
+    [
+     5.9,
+     2.55
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passLane",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "07-corners",
+   "at": 219.392,
+   "end": 226.76,
+   "dur": 7.368,
+   "play": "e2al17-drv-none",
+   "remap": [
+    [
+     0.0,
+     1.35
+    ],
+    [
+     7.368,
+     3.263
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "07-finish",
+   "at": 226.76,
+   "end": 235.463,
+   "dur": 8.703,
+   "play": "e2al17-drv-none",
+   "remap": [
+    [
+     0.0,
+     3.263
+    ],
+    [
+     3.142,
+     4.761
+    ],
+    [
+     8.703,
+     5.761
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -3.587,
+      5.789,
+      0.6
+     ],
+     "dist": 23.387,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "glow",
+    "marker"
+   ]
+  },
+  {
+   "id": "07x-option",
+   "at": 235.463,
+   "end": 240.063,
+   "dur": 4.6,
+   "play": "e2al17-exch",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.6,
+     0.0
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "07x-screen",
+   "at": 240.063,
+   "end": 247.983,
+   "dur": 7.92,
+   "play": "e2al17-exch",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.31,
+     0.9
+    ],
+    [
+     7.92,
+     2.353
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring",
+    "route",
+    "screen"
+   ]
+  },
+  {
+   "id": "07x-swap",
+   "at": 247.983,
+   "end": 254.743,
+   "dur": 6.76,
+   "play": "e2al17-exch",
+   "remap": [
+    [
+     0.0,
+     2.353
+    ],
+    [
+     3.27,
+     3.647
+    ],
+    [
+     6.76,
+     5.219
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "07x-spots",
+   "at": 254.743,
+   "end": 260.291,
+   "dur": 5.548,
+   "play": "e2al17-exch",
+   "remap": [
+    [
+     0.0,
+     5.219
+    ],
+    [
+     5.548,
+     5.229
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 17.609,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "07x-replay",
+   "at": 260.291,
+   "end": 268.103,
+   "dur": 7.812,
+   "play": "e2al17-exch",
+   "remap": [
+    [
+     0.0,
+     1.805
+    ],
+    [
+     7.512,
+     3.597
+    ],
+    [
+     7.812,
+     3.597
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 17.242,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 17.242,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "defSep",
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "07x-targets",
+   "at": 268.103,
+   "end": 276.412,
+   "dur": 8.309,
+   "play": "e2al17-exch",
+   "remap": [
+    [
+     0.0,
+     2.686
+    ],
+    [
+     8.309,
+     2.686
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 18.917,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "defSep",
+    "marker",
+    "passLane",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "07x-sum",
+   "at": 276.412,
+   "end": 283.293,
+   "dur": 6.881,
+   "play": "e2al17-exch",
+   "remap": [
+    [
+     0.0,
+     6.257
+    ],
+    [
+     6.881,
+     6.267
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -3.587,
+      5.789,
+      0.6
+     ],
+     "dist": 23.387,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -3.587,
+      5.789,
+      0.6
+     ],
+     "dist": 22.685,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker"
+   ]
+  },
+  {
+   "id": "08-drive",
+   "at": 283.293,
+   "end": 290.919,
+   "dur": 7.626,
+   "play": "e2al17-drv-kick",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.189,
+     0.5
+    ],
+    [
+     7.626,
+     1.45
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "route"
+   ]
+  },
+  {
+   "id": "08-kick",
+   "at": 290.919,
+   "end": 298.232,
+   "dur": 7.313,
+   "play": "e2al17-drv-kick",
+   "remap": [
+    [
+     0.0,
+     1.45
+    ],
+    [
+     3.243,
+     2.401
+    ],
+    [
+     7.313,
+     3.034
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-set",
+   "at": 298.232,
+   "end": 303.539,
+   "dur": 5.307,
+   "play": "e2al17-drv-kick",
+   "remap": [
+    [
+     0.0,
+     3.034
+    ],
+    [
+     5.307,
+     3.284
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 17.426,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "08-shot",
+   "at": 303.539,
+   "end": 307.348,
+   "dur": 3.809,
+   "play": "e2al17-drv-kick",
+   "remap": [
+    [
+     0.0,
+     3.284
+    ],
+    [
+     2.023,
+     3.584
+    ],
+    [
+     3.809,
+     5.37
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "defSep",
+    "marker"
+   ]
+  },
+  {
+   "id": "09-start",
+   "at": 307.348,
+   "end": 314.512,
+   "dur": 7.164,
+   "play": "e2al17-drv-extra",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.164,
+     2.401
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "09-rotate",
+   "at": 314.512,
+   "end": 320.832,
+   "dur": 6.32,
+   "play": "e2al17-drv-extra",
+   "remap": [
+    [
+     0.0,
+     2.401
+    ],
+    [
+     6.32,
+     3.434
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "covLink",
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "09-extra",
+   "at": 320.832,
+   "end": 327.432,
+   "dur": 6.6,
+   "play": "e2al17-drv-extra",
+   "remap": [
+    [
+     0.0,
+     3.434
+    ],
+    [
+     1.77,
+     3.734
+    ],
+    [
+     6.4,
+     6.017
+    ],
+    [
+     6.6,
+     6.017
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "09-point",
+   "at": 327.432,
+   "end": 332.358,
+   "dur": 4.926,
+   "play": "e2al17-drv-extra",
+   "remap": [
+    [
+     0.0,
+     5.817
+    ],
+    [
+     4.926,
+     7.017
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -3.587,
+      5.789,
+      0.6
+     ],
+     "dist": 23.387,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -3.587,
+      5.789,
+      0.6
+     ],
+     "dist": 22.685,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker"
+   ]
+  },
+  {
+   "id": "10-game",
+   "at": 332.358,
+   "end": 348.792,
+   "dur": 16.434,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     16.434,
+     12.979
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.892,
+     "pitch": 30,
+     "yaw": -18,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.096,
+     "pitch": 30,
+     "yaw": -18,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker"
+   ]
+  },
+  {
+   "id": "10-r1",
+   "at": 348.792,
+   "end": 354.985,
+   "dur": 6.193,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     0.3
+    ],
+    [
+     2.07,
+     1.02
+    ],
+    [
+     6.193,
+     3.091
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "10-r2",
+   "at": 354.985,
+   "end": 359.712,
+   "dur": 4.727,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     3.091
+    ],
+    [
+     4.727,
+     5.979
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "route"
+   ]
+  },
+  {
+   "id": "10-r3",
+   "at": 359.712,
+   "end": 365.399,
+   "dur": 5.687,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     5.979
+    ],
+    [
+     1.51,
+     7.489
+    ],
+    [
+     5.687,
+     9.296
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring",
+    "route"
+   ]
+  },
+  {
+   "id": "10-r4",
+   "at": 365.399,
+   "end": 372.172,
+   "dur": 6.773,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     9.296
+    ],
+    [
+     2.223,
+     9.696
+    ],
+    [
+     6.573,
+     11.979
+    ],
+    [
+     6.773,
+     11.979
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      2.9,
+      5.698,
+      0.6
+     ],
+     "dist": 18.343,
+     "pitch": 40,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "10-sum",
+   "at": 372.172,
+   "end": 377.707,
+   "dur": 5.535,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     11.779
+    ],
+    [
+     5.535,
+     12.979
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      -3.587,
+      5.789,
+      0.6
+     ],
+     "dist": 23.387,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      -3.587,
+      5.789,
+      0.6
+     ],
+     "dist": 22.685,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker"
+   ]
+  },
+  {
+   "id": "11-card",
+   "at": 377.707,
+   "end": 382.412,
+   "dur": 4.705,
+   "play": "e2al17-al5",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.705,
+     0.0
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker"
+   ]
+  },
+  {
+   "id": "11-m1",
+   "at": 382.412,
+   "end": 389.672,
+   "dur": 7.26,
+   "play": "e2al17-drv-purpose",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.96,
+     3.251
+    ],
+    [
+     7.26,
+     3.251
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "11-c1",
+   "at": 389.672,
+   "end": 394.892,
+   "dur": 5.22,
+   "play": "e2al17-drv-kick",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.02,
+     4.954
+    ],
+    [
+     5.22,
+     4.954
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 18.917,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "11-m2",
+   "at": 394.892,
+   "end": 402.392,
+   "dur": 7.5,
+   "play": "e2al17-m-occupied",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.2,
+     5.045
+    ],
+    [
+     7.5,
+     5.045
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "11-c2",
+   "at": 402.392,
+   "end": 407.692,
+   "dur": 5.3,
+   "play": "e2al17-fill",
+   "remap": [
+    [
+     0.0,
+     0.729
+    ],
+    [
+     5.1,
+     5.829
+    ],
+    [
+     5.3,
+     5.829
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 18.917,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "11-m3",
+   "at": 407.692,
+   "end": 414.472,
+   "dur": 6.78,
+   "play": "e2al17-m-early",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.48,
+     2.817
+    ],
+    [
+     6.78,
+     2.817
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "11-c3",
+   "at": 414.472,
+   "end": 418.972,
+   "dur": 4.5,
+   "play": "e2al17-bd",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.3,
+     4.283
+    ],
+    [
+     4.5,
+     4.283
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 18.917,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "11-m4",
+   "at": 418.972,
+   "end": 424.312,
+   "dur": 5.34,
+   "play": "e2al17-drv-force",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.04,
+     4.771
+    ],
+    [
+     5.34,
+     4.771
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "ring"
+   ]
+  },
+  {
+   "id": "11-c4",
+   "at": 424.312,
+   "end": 428.812,
+   "dur": 4.5,
+   "play": "e2al17-drv-kick",
+   "remap": [
+    [
+     0.0,
+     0.454
+    ],
+    [
+     4.3,
+     4.754
+    ],
+    [
+     4.5,
+     4.754
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 18.917,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "11-m5",
+   "at": 428.812,
+   "end": 436.832,
+   "dur": 8.02,
+   "play": "e2al17-m-ignore",
+   "remap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.72,
+     3.2
+    ],
+    [
+     8.02,
+     3.2
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "11-c5",
+   "at": 436.832,
+   "end": 439.363,
+   "dur": 2.531,
+   "play": "e2al17-bd",
+   "remap": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     2.331,
+     2.931
+    ],
+    [
+     2.531,
+     2.931
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 18.917,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker",
+    "passDash",
+    "ring"
+   ]
+  },
+  {
+   "id": "12-sum",
+   "at": 439.363,
+   "end": 456.26,
+   "dur": 16.897,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     12.979
+    ],
+    [
+     16.897,
+     12.981
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      8.169,
+      5.37,
+      0.6
+     ],
+     "dist": 31.56,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      8.169,
+      5.37,
+      0.6
+     ],
+     "dist": 30.298,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": [
+    "marker"
+   ]
+  },
+  {
+   "id": "12-end",
+   "at": 456.26,
+   "end": 463.16,
+   "dur": 6.9,
+   "play": "e2al17-game",
+   "remap": [
+    [
+     0.0,
+     12.979
+    ],
+    [
+     6.902,
+     12.98
+    ]
+   ],
+   "cam": [
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    },
+    {
+     "type": "orbit",
+     "target": [
+      0.0,
+      5.973,
+      0.6
+     ],
+     "dist": 19.502,
+     "pitch": 36,
+     "yaw": 0,
+     "fov": 38
+    }
+   ],
+   "ov3": []
+  }
+ ],
+ "overlays": [
+  {
+   "type": "intro",
+   "from": 0.0,
+   "to": 3.932,
+   "kicker": "E2A LEARN  \u00b7  OFFENSE  \u00b7  AGAINST INDIVIDUAL DEFENSE",
+   "title": [
+    "THE READ AND",
+    "REACT OFFENSE"
+   ],
+   "sub": "A coaching masterclass: principles, reads and reactions instead of memorized plays.",
+   "code": "E2AL-017"
+  },
+  {
+   "type": "point",
+   "from": 4.082,
+   "to": 12.462,
+   "heading": "This lesson",
+   "items": [
+    {
+     "text": "No play predicts every defense",
+     "at": 6.192,
+     "tone": "white"
+    },
+    {
+     "text": "Read the defense",
+     "at": 10.432
+    },
+    {
+     "text": "React together",
+     "at": 11.192
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "from": 12.262,
+   "to": 15.962,
+   "n": 1,
+   "total": 12,
+   "title": "INTRODUCTION",
+   "sub": "Basketball IQ is decision making."
+  },
+  {
+   "type": "point",
+   "from": 29.532,
+   "to": 34.382,
+   "heading": "The plan",
+   "items": [
+    {
+     "text": "A simple five-out start",
+     "at": 30.862
+    },
+    {
+     "text": "A system of reads",
+     "at": 32.422,
+     "tone": "white"
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "from": 34.182,
+   "to": 37.802,
+   "n": 2,
+   "total": 12,
+   "title": "PRINCIPLES VERSUS SET PLAYS",
+   "sub": "Same start, different answers."
+  },
+  {
+   "type": "badge",
+   "from": 36.602,
+   "to": 44.012,
+   "text": "SET PLAY",
+   "tone": "white"
+  },
+  {
+   "type": "badge",
+   "from": 44.262,
+   "to": 51.192,
+   "text": "PRINCIPLES"
+  },
+  {
+   "type": "verdict",
+   "from": 51.342,
+   "to": 59.472,
+   "kind": "correct",
+   "label": "ANSWER A",
+   "hold": 1.2
+  },
+  {
+   "type": "verdict",
+   "from": 59.622,
+   "to": 68.752,
+   "kind": "correct",
+   "label": "ANSWER B",
+   "hold": 1.2
+  },
+  {
+   "type": "verdict",
+   "from": 68.902,
+   "to": 78.732,
+   "kind": "correct",
+   "label": "ANSWER C",
+   "hold": 1.2
+  },
+  {
+   "type": "diagram",
+   "from": 78.732,
+   "to": 85.962,
+   "heading": "SAME START \u00b7 THREE DEFENSES \u00b7 THREE ANSWERS",
+   "panels": [
+    {
+     "play": "bd",
+     "t0": 0.3,
+     "t1": 3.983,
+     "label": "A \u00b7 DENIED",
+     "sub": "backdoor cut",
+     "tone": "gold",
+     "ring": [
+      "X2"
+     ]
+    },
+    {
+     "play": "gng",
+     "t0": 0.5,
+     "t1": 5.34,
+     "label": "B \u00b7 RELAXES",
+     "sub": "give and go",
+     "tone": "gold",
+     "ring": [
+      "X1"
+     ]
+    },
+    {
+     "play": "fill",
+     "t0": 0.5,
+     "t1": 5.729,
+     "label": "C \u00b7 JUMPS TO THE BALL",
+     "sub": "cut through and fill",
+     "tone": "gold",
+     "ring": [
+      "X1"
+     ]
+    }
+   ],
+   "note": "Nothing is forced. The defense decides, and we react.",
+   "noteAge": 2.0
+  },
+  {
+   "type": "chapter",
+   "from": 85.662,
+   "to": 89.288,
+   "n": 3,
+   "total": 12,
+   "title": "STARTING WITH CORRECT SPACING",
+   "sub": "Five-out: four to five meters apart."
+  },
+  {
+   "type": "chapter",
+   "from": 113.387,
+   "to": 116.522,
+   "n": 4,
+   "total": 12,
+   "title": "PASS AND CUT",
+   "sub": "After a pass, you move."
+  },
+  {
+   "type": "badge",
+   "from": 135.067,
+   "to": 140.518,
+   "text": "REPLAY \u00b7 TIMING",
+   "tone": "white"
+  },
+  {
+   "type": "chapter",
+   "from": 140.518,
+   "to": 143.662,
+   "n": 5,
+   "total": 12,
+   "title": "FILLING EMPTY SPACES",
+   "sub": "Every cut leaves a hole."
+  },
+  {
+   "type": "chapter",
+   "from": 171.189,
+   "to": 174.302,
+   "n": 6,
+   "total": 12,
+   "title": "READING DEFENSIVE DENIAL",
+   "sub": "Denied? Go backdoor."
+  },
+  {
+   "type": "badge",
+   "from": 193.822,
+   "to": 199.902,
+   "text": "REPLAY",
+   "tone": "white"
+  },
+  {
+   "type": "chapter",
+   "from": 199.902,
+   "to": 203.122,
+   "n": 7,
+   "total": 12,
+   "title": "REACTING TO DRIBBLE PENETRATION",
+   "sub": "The ball goes to the rim: everybody moves."
+  },
+  {
+   "type": "point",
+   "from": 230.002,
+   "to": 235.663,
+   "heading": "Nothing is fixed",
+   "items": [
+    {
+     "text": "Nobody helps \u2192 finish",
+     "at": 230.052
+    },
+    {
+     "text": "The wing helps \u2192 kick-out",
+     "at": 231.292
+    },
+    {
+     "text": "A rotation \u2192 extra pass",
+     "at": 232.172
+    },
+    {
+     "text": "The defense decides",
+     "at": 232.972,
+     "tone": "white"
+    }
+   ]
+  },
+  {
+   "type": "badge",
+   "from": 235.613,
+   "to": 240.063,
+   "text": "OPTION \u00b7 NOT A RULE",
+   "tone": "white"
+  },
+  {
+   "type": "badge",
+   "from": 260.441,
+   "to": 268.103,
+   "text": "REPLAY \u00b7 SLOW MOTION",
+   "tone": "white"
+  },
+  {
+   "type": "point",
+   "from": 276.512,
+   "to": 283.493,
+   "heading": "Ball-side wing: two options",
+   "items": [
+    {
+     "text": "Slide down \u2192 the blind spot",
+     "at": 279.023
+    },
+    {
+     "text": "Exchange \u2192 screen, separation",
+     "at": 280.143
+    },
+    {
+     "text": "Read the defense, and choose",
+     "at": 280.983,
+     "tone": "white"
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "from": 283.293,
+   "to": 286.953,
+   "n": 8,
+   "total": 12,
+   "title": "DRIVE AND KICK",
+   "sub": "Penetration forces help. The help leaves a shooter."
+  },
+  {
+   "type": "badge",
+   "from": 298.382,
+   "to": 303.539,
+   "text": "SLOW MOTION",
+   "tone": "white"
+  },
+  {
+   "type": "chapter",
+   "from": 307.348,
+   "to": 310.522,
+   "n": 9,
+   "total": 12,
+   "title": "EXTRA PASS",
+   "sub": "A good shot becomes a great shot."
+  },
+  {
+   "type": "point",
+   "from": 327.532,
+   "to": 332.558,
+   "heading": "Shot quality",
+   "items": [
+    {
+     "text": "Drive \u2192 help",
+     "at": 327.582
+    },
+    {
+     "text": "Kick \u2192 rotation",
+     "at": 327.882
+    },
+    {
+     "text": "Extra pass \u2192 open shot",
+     "at": 328.182
+    },
+    {
+     "text": "Make the defense run one more time",
+     "at": 329.632,
+     "tone": "white"
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "from": 332.358,
+   "to": 335.819,
+   "n": 10,
+   "total": 12,
+   "title": "COMBINING MULTIPLE OFFENSIVE READS",
+   "sub": "One possession, several decisions."
+  },
+  {
+   "type": "badge",
+   "from": 336.282,
+   "to": 348.792,
+   "text": "ONE POSSESSION \u00b7 GAME SPEED",
+   "tone": "white"
+  },
+  {
+   "type": "badge",
+   "from": 348.942,
+   "to": 354.985,
+   "text": "TACTICAL REPLAY"
+  },
+  {
+   "type": "name",
+   "from": 349.042,
+   "to": 354.985,
+   "text": "READ 1",
+   "sub": "Jumps to the ball \u2192 cut through",
+   "kicker": "THE POSSESSION"
+  },
+  {
+   "type": "name",
+   "from": 355.235,
+   "to": 359.712,
+   "text": "READ 2",
+   "sub": "Fill the empty spots \u2192 reverse",
+   "kicker": "THE POSSESSION"
+  },
+  {
+   "type": "name",
+   "from": 359.962,
+   "to": 365.399,
+   "text": "READ 3",
+   "sub": "Help from the wing \u2192 kick-out",
+   "kicker": "THE POSSESSION"
+  },
+  {
+   "type": "name",
+   "from": 365.649,
+   "to": 372.172,
+   "text": "READ 4",
+   "sub": "Corner defender rotates \u2192 extra pass",
+   "kicker": "THE POSSESSION"
+  },
+  {
+   "type": "point",
+   "from": 372.272,
+   "to": 377.907,
+   "heading": "Nobody called a play",
+   "items": [
+    {
+     "text": "1  Jumps to the ball \u2192 cut through",
+     "at": 372.322
+    },
+    {
+     "text": "2  Empty spots \u2192 fill",
+     "at": 372.622
+    },
+    {
+     "text": "3  Help \u2192 kick-out",
+     "at": 372.922
+    },
+    {
+     "text": "4  Rotation \u2192 extra pass",
+     "at": 373.222
+    },
+    {
+     "text": "Five players, one read",
+     "at": 373.892,
+     "tone": "white"
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "from": 377.707,
+   "to": 381.742,
+   "n": 11,
+   "total": 12,
+   "title": "COMMON MISTAKES",
+   "sub": "The mistake, then the correct execution."
+  },
+  {
+   "type": "verdict",
+   "from": 382.462,
+   "to": 389.672,
+   "kind": "mistake",
+   "label": "MISTAKE #1",
+   "hold": 1.4
+  },
+  {
+   "type": "verdict",
+   "from": 389.672,
+   "to": 394.892,
+   "kind": "correct",
+   "label": "CORRECT EXECUTION",
+   "hold": 1.3
+  },
+  {
+   "type": "verdict",
+   "from": 394.942,
+   "to": 402.392,
+   "kind": "mistake",
+   "label": "MISTAKE #2",
+   "hold": 1.4
+  },
+  {
+   "type": "verdict",
+   "from": 402.392,
+   "to": 407.692,
+   "kind": "correct",
+   "label": "CORRECT EXECUTION",
+   "hold": 1.3
+  },
+  {
+   "type": "verdict",
+   "from": 407.742,
+   "to": 414.472,
+   "kind": "mistake",
+   "label": "MISTAKE #3",
+   "hold": 1.4
+  },
+  {
+   "type": "verdict",
+   "from": 414.472,
+   "to": 418.972,
+   "kind": "correct",
+   "label": "CORRECT EXECUTION",
+   "hold": 1.3
+  },
+  {
+   "type": "verdict",
+   "from": 419.022,
+   "to": 424.312,
+   "kind": "mistake",
+   "label": "MISTAKE #4",
+   "hold": 1.4
+  },
+  {
+   "type": "verdict",
+   "from": 424.312,
+   "to": 428.812,
+   "kind": "correct",
+   "label": "CORRECT EXECUTION",
+   "hold": 1.3
+  },
+  {
+   "type": "verdict",
+   "from": 428.862,
+   "to": 436.832,
+   "kind": "mistake",
+   "label": "MISTAKE #5",
+   "hold": 1.4
+  },
+  {
+   "type": "verdict",
+   "from": 436.832,
+   "to": 439.363,
+   "kind": "correct",
+   "label": "CORRECT EXECUTION",
+   "hold": 1.3
+  },
+  {
+   "type": "badge",
+   "from": 434.762,
+   "to": 436.832,
+   "text": "STOLEN",
+   "tone": "red"
+  },
+  {
+   "type": "chapter",
+   "from": 439.363,
+   "to": 442.822,
+   "n": 12,
+   "total": 12,
+   "title": "KEY TAKEAWAYS",
+   "sub": "Read the defense. Let it decide."
+  },
+  {
+   "type": "summary",
+   "from": 441.622,
+   "to": 456.66,
+   "heading": "READ AND REACT",
+   "items": [
+    {
+     "text": "SPACE THE FLOOR",
+     "at": 441.722
+    },
+    {
+     "text": "PASS AND CUT",
+     "at": 443.002
+    },
+    {
+     "text": "FILL THE EMPTY SPOT",
+     "at": 444.442
+    },
+    {
+     "text": "READ THE DENIAL",
+     "at": 445.962
+    },
+    {
+     "text": "REACT TO EVERY DRIVE",
+     "at": 447.242
+    },
+    {
+     "text": "MAKE THE EXTRA PASS",
+     "at": 449.362
+    },
+    {
+     "text": "LET THE DEFENSE DECIDE",
+     "at": 452.382
+    }
+   ]
+  },
+  {
+   "type": "outro",
+   "from": 456.26,
+   "to": 463.162,
+   "line1": "E2A LEARN",
+   "line2": "MORE THAN A GAME"
+  },
+  {
+   "type": "tag",
+   "from": 15.662,
+   "to": 34.082,
+   "n": 1,
+   "title": "Introduction"
+  },
+  {
+   "type": "tag",
+   "from": 37.302,
+   "to": 85.562,
+   "n": 2,
+   "title": "Principles versus set plays"
+  },
+  {
+   "type": "tag",
+   "from": 88.988,
+   "to": 113.287,
+   "n": 3,
+   "title": "Starting with correct spacing"
+  },
+  {
+   "type": "tag",
+   "from": 116.222,
+   "to": 140.418,
+   "n": 4,
+   "title": "Pass and cut"
+  },
+  {
+   "type": "tag",
+   "from": 143.362,
+   "to": 171.089,
+   "n": 5,
+   "title": "Filling empty spaces"
+  },
+  {
+   "type": "tag",
+   "from": 174.002,
+   "to": 199.802,
+   "n": 6,
+   "title": "Reading defensive denial"
+  },
+  {
+   "type": "tag",
+   "from": 202.822,
+   "to": 283.193,
+   "n": 7,
+   "title": "Reacting to dribble penetration"
+  },
+  {
+   "type": "tag",
+   "from": 286.653,
+   "to": 307.248,
+   "n": 8,
+   "title": "Drive and kick"
+  },
+  {
+   "type": "tag",
+   "from": 310.222,
+   "to": 332.258,
+   "n": 9,
+   "title": "Extra pass"
+  },
+  {
+   "type": "tag",
+   "from": 335.519,
+   "to": 377.607,
+   "n": 10,
+   "title": "Combining multiple offensive reads"
+  },
+  {
+   "type": "tag",
+   "from": 381.442,
+   "to": 439.263,
+   "n": 11,
+   "title": "Common mistakes"
+  },
+  {
+   "type": "tag",
+   "from": 442.522,
+   "to": 456.16,
+   "n": 12,
+   "title": "Key takeaways"
+  },
+  {
+   "type": "legend2",
+   "from": 12.562,
+   "to": 439.363,
+   "off": "OFFENSE 1\u20135",
+   "def": "DEFENSE X1\u2013X5 \u00b7 MAN-TO-MAN"
+  },
+  {
+   "type": "bug",
+   "from": 4.082,
+   "to": 456.26
+  },
+  {
+   "type": "progress",
+   "from": 4.082,
+   "to": 456.26,
+   "marks": [
+    34.182,
+    85.662,
+    113.387,
+    140.518,
+    171.189,
+    199.902,
+    283.293,
+    307.348,
+    332.358,
+    377.707,
+    439.363
+   ],
+   "end": 456.26
+  }
+ ],
+ "captions": [
+  {
+   "from": 14.522,
+   "to": 18.502,
+   "text": "EUROPEAN BASKETBALL: BASKETBALL IQ"
+  },
+  {
+   "from": 18.602,
+   "to": 22.272,
+   "text": "NOT TALENT \u00b7 DECISION MAKING"
+  },
+  {
+   "from": 22.522,
+   "to": 24.782,
+   "text": "THE DEFENSE ALWAYS GIVES SOMETHING"
+  },
+  {
+   "from": 24.882,
+   "to": 29.432,
+   "text": "SEE IT FIRST \u00b7 TAKE IT"
+  },
+  {
+   "from": 37.362,
+   "to": 40.083,
+   "text": "SET PLAY: EVERY PLAYER HAS A ROUTE"
+  },
+  {
+   "from": 40.122,
+   "to": 44.012,
+   "text": "THE DEFENSE TAKES THE FIRST OPTION AWAY"
+  },
+  {
+   "from": 44.262,
+   "to": 47.762,
+   "text": "WHAT TO DO WHEN THE DEFENSE MOVES"
+  },
+  {
+   "from": 47.862,
+   "to": 51.192,
+   "text": "SAME START \u00b7 DIFFERENT ANSWERS"
+  },
+  {
+   "from": 53.562,
+   "to": 59.472,
+   "text": "WING DENIED \u2192 BACKDOOR CUT"
+  },
+  {
+   "from": 61.902,
+   "to": 68.752,
+   "text": "DEFENDER RELAXES \u2192 GIVE AND GO"
+  },
+  {
+   "from": 69.622,
+   "to": 78.732,
+   "text": "DEFENDER JUMPS TO THE BALL \u2192 CUT THROUGH \u00b7 FILL"
+  },
+  {
+   "from": 90.322,
+   "to": 95.142,
+   "text": "FIVE ON THE PERIMETER \u00b7 4\u20135 M APART"
+  },
+  {
+   "from": 95.142,
+   "to": 98.469,
+   "text": "TWO WINGS \u00b7 TWO CORNERS \u00b7 BALL ON TOP"
+  },
+  {
+   "from": 98.502,
+   "to": 102.392,
+   "text": "AN EMPTY PAINT FOR DRIVES AND CUTS"
+  },
+  {
+   "from": 102.642,
+   "to": 105.382,
+   "text": "THE BALL MOVES, THE SPACING FOLLOWS"
+  },
+  {
+   "from": 105.482,
+   "to": 109.392,
+   "text": "KEEP A PASSING LINE"
+  },
+  {
+   "from": 109.642,
+   "to": 113.575,
+   "text": "GOOD SPACING: EVERY HELPER TRAVELS FURTHER"
+  },
+  {
+   "from": 117.362,
+   "to": 120.872,
+   "text": "RULE 1: AFTER A PASS, YOU MOVE"
+  },
+  {
+   "from": 121.122,
+   "to": 126.732,
+   "text": "HIS DEFENDER TURNS HIS HEAD TO THE BALL"
+  },
+  {
+   "from": 126.982,
+   "to": 129.703,
+   "text": "THAT IS THE MOMENT: CUT IN FRONT"
+  },
+  {
+   "from": 129.782,
+   "to": 134.917,
+   "text": "THE RETURN PASS ARRIVES ON TIME"
+  },
+  {
+   "from": 135.167,
+   "to": 137.882,
+   "text": "CUT ON THE PASS, NOT BEFORE"
+  },
+  {
+   "from": 137.982,
+   "to": 140.518,
+   "text": "TIMING CREATES THE ADVANTAGE"
+  },
+  {
+   "from": 144.582,
+   "to": 148.372,
+   "text": "EVERY CUT LEAVES A HOLE \u00b7 A TEAMMATE FILLS IT"
+  },
+  {
+   "from": 149.122,
+   "to": 150.802,
+   "text": "THE DEFENDER JUMPS"
+  },
+  {
+   "from": 150.902,
+   "to": 156.772,
+   "text": "CUT THROUGH \u00b7 CLEAR TO THE WEAK-SIDE CORNER"
+  },
+  {
+   "from": 157.022,
+   "to": 158.642,
+   "text": "CORNER \u2192 WING"
+  },
+  {
+   "from": 158.742,
+   "to": 160.322,
+   "text": "WING \u2192 TOP"
+  },
+  {
+   "from": 160.422,
+   "to": 164.852,
+   "text": "FIVE-OUT AGAIN"
+  },
+  {
+   "from": 165.102,
+   "to": 166.922,
+   "text": "NOW REVERSE THE BALL"
+  },
+  {
+   "from": 167.022,
+   "to": 171.189,
+   "text": "FILL BEHIND THE CUTTER \u00b7 NEVER WHERE HE IS GOING"
+  },
+  {
+   "from": 175.342,
+   "to": 180.032,
+   "text": "HAND IN THE PASSING LANE"
+  },
+  {
+   "from": 180.282,
+   "to": 183.169,
+   "text": "DON'T FIGHT IT \u00b7 ONE STEP UP"
+  },
+  {
+   "from": 183.269,
+   "to": 186.992,
+   "text": "THEN CUT HARD BEHIND HIM"
+  },
+  {
+   "from": 187.242,
+   "to": 188.902,
+   "text": "PASSER READS IT"
+  },
+  {
+   "from": 189.002,
+   "to": 193.672,
+   "text": "BOUNCE PASS AWAY FROM THE DEFENDER"
+  },
+  {
+   "from": 193.922,
+   "to": 197.622,
+   "text": "THE CORNER STAYS DEEP \u00b7 HIS DEFENDER CANNOT HELP"
+  },
+  {
+   "from": 197.722,
+   "to": 199.902,
+   "text": "DENIAL BECOMES A LAYUP"
+  },
+  {
+   "from": 204.442,
+   "to": 208.312,
+   "text": "THE BALL GOES TO THE RIM \u00b7 EVERYBODY MOVES"
+  },
+  {
+   "from": 208.562,
+   "to": 213.492,
+   "text": "BALL-SIDE WING: SLIDE DOWN INTO THE HELPER'S BLIND SPOT"
+  },
+  {
+   "from": 213.742,
+   "to": 219.392,
+   "text": "WEAK-SIDE WING: TO THE TOP \u00b7 SAFETY OUTLET"
+  },
+  {
+   "from": 219.642,
+   "to": 221.942,
+   "text": "CORNERS: WIDE AND DEEP"
+  },
+  {
+   "from": 222.042,
+   "to": 226.76,
+   "text": "THEIR DEFENDERS MUST CHOOSE: HELP OR STAY HOME"
+  },
+  {
+   "from": 227.01,
+   "to": 230.002,
+   "text": "NOBODY HELPS \u2192 THE DRIVER FINISHES"
+  },
+  {
+   "from": 235.713,
+   "to": 240.063,
+   "text": "ANOTHER OPTION: THE WING\u2013CORNER EXCHANGE"
+  },
+  {
+   "from": 240.313,
+   "to": 242.373,
+   "text": "THE WING SLIDES DOWN"
+  },
+  {
+   "from": 242.473,
+   "to": 247.983,
+   "text": "THE CORNER COMES UP: INDIRECT SCREEN ON THE WING'S DEFENDER"
+  },
+  {
+   "from": 248.233,
+   "to": 250.348,
+   "text": "WING: DOWN TO THE CORNER"
+  },
+  {
+   "from": 250.393,
+   "to": 254.743,
+   "text": "THE SCREENER OPENS TO THE WING"
+  },
+  {
+   "from": 254.993,
+   "to": 257.053,
+   "text": "THEY EXCHANGE SPOTS"
+  },
+  {
+   "from": 257.153,
+   "to": 260.291,
+   "text": "CORNER AND WING: STILL FILLED"
+  },
+  {
+   "from": 260.541,
+   "to": 265.013,
+   "text": "HIS DEFENDER MUST FIGHT THROUGH THE SCREEN"
+  },
+  {
+   "from": 265.113,
+   "to": 268.103,
+   "text": "THAT CREATES SEPARATION"
+  },
+  {
+   "from": 268.353,
+   "to": 269.986,
+   "text": "THE SAME SPACING"
+  },
+  {
+   "from": 270.086,
+   "to": 276.412,
+   "text": "NEW TARGETS: THE CUTTER IN THE CORNER \u00b7 THE SCREENER ON THE WING"
+  },
+  {
+   "from": 287.582,
+   "to": 290.919,
+   "text": "THE DRIVE PULLS A DEFENDER OUT OF POSITION"
+  },
+  {
+   "from": 291.169,
+   "to": 292.722,
+   "text": "WING DEFENDER HELPS"
+  },
+  {
+   "from": 292.822,
+   "to": 298.232,
+   "text": "KICK IT OUT BEFORE YOU ARE STOPPED"
+  },
+  {
+   "from": 298.482,
+   "to": 303.539,
+   "text": "THE SHOOTER IS ALREADY SET \u00b7 FEET BEHIND THE LINE"
+  },
+  {
+   "from": 303.789,
+   "to": 307.348,
+   "text": "THE CLOSEOUT IS LATE \u00b7 CATCH AND SHOOT"
+  },
+  {
+   "from": 311.322,
+   "to": 314.512,
+   "text": "A GOOD SHOT CAN BECOME A GREAT SHOT"
+  },
+  {
+   "from": 314.762,
+   "to": 320.832,
+   "text": "THE CORNER DEFENDER CLOSES OUT TO THE WING"
+  },
+  {
+   "from": 321.082,
+   "to": 322.591,
+   "text": "CORNER LEFT OPEN"
+  },
+  {
+   "from": 322.602,
+   "to": 327.432,
+   "text": "ONE MORE PASS \u00b7 OPEN SHOT"
+  },
+  {
+   "from": 382.862,
+   "to": 389.672,
+   "text": "MOVING WITHOUT PURPOSE"
+  },
+  {
+   "from": 389.972,
+   "to": 394.892,
+   "text": "STAY IN YOUR SPACE: THE KICK-OUT IS OPEN"
+  },
+  {
+   "from": 395.342,
+   "to": 402.392,
+   "text": "CUTTING INTO AN OCCUPIED SPACE"
+  },
+  {
+   "from": 402.692,
+   "to": 407.692,
+   "text": "CUT TO THE EMPTY SPACE \u00b7 TEAMMATES FILL"
+  },
+  {
+   "from": 408.142,
+   "to": 414.472,
+   "text": "POOR TIMING: THE CUT COMES TOO EARLY"
+  },
+  {
+   "from": 414.772,
+   "to": 418.972,
+   "text": "CUT WHEN THE PASSER CAN SEE YOU"
+  },
+  {
+   "from": 419.422,
+   "to": 424.312,
+   "text": "FORCING THE FIRST SHOT"
+  },
+  {
+   "from": 424.612,
+   "to": 428.812,
+   "text": "KICK IT OUT: A BETTER SHOT"
+  },
+  {
+   "from": 429.262,
+   "to": 436.832,
+   "text": "IGNORING THE DENIAL"
+  },
+  {
+   "from": 437.132,
+   "to": 439.363,
+   "text": "READ IT: CUT BACKDOOR"
+  }
+ ]
+}

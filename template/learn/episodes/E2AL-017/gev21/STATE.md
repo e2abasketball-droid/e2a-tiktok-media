@@ -1,0 +1,25 @@
+# E2AL-017 Read and React — remake on Graphics Engine V2.1 (state)
+
+Owner ask 23 Dec 23:38Z: remake E2A LEARN 1-30 with the new graphics (Graphics Engine V2.1), latest version. Do not publish.
+Thread "Rehacer Learn 017: Read and React". Branch claude/project-thread-6af0yc (from 4nm2wq e05681a1 = V3 code).
+
+- Source = V3 (463.16 s, 65 shots, 14 plays, 12 chapters). Same voice take (V1 take + V3 insert), same plays, same
+  tactics and corrections. NO voice regeneration.
+- Audio: public/e2al017/mix.final.wav (gitignored) = audio decoded from the V3 master in
+  /mnt/project-files/E2A_LEARN/E2AL-017_READ_AND_REACT/V3/ (48 kHz s24, 463.168 s, sha256 7f6e1518…).
+- manifest.json = chapters, shots (at/end/play/remap/camera), overlays, captions, extracted from e2al017.props.json.
+- Bridge (do not write our own): Learn 001 thread, media branch claude/project-thread-76rupw (base ea4muq 15b62b8c),
+  `python3 tools/gev2/learn/bridge.py <props.json> --mix <mix.wav> --out <dir>`; notes /mnt/project-files/E2A_LEARN/BRIDGE_GEV2.md.
+- 23 Dec: gev2 bodies.py runs directly on the existing e2al17-*.json plays (needs `pip install scipy`).
+- Deliver: new master on own branch of e2a-learn-masters + PR (current 017 V3 master stays). Masters/test renders NOT in
+  the project folder (storage nearly full).
+
+## 24 Dec progress
+- Code branch rebased on the bridge: claude/project-thread-6af0yc = 76rupw dd456010 + ground.reach fix + episode files.
+- Sheet (--step 30, 464 pictures, ~29 min) reviewed: shots, chapters, captions OK. Lint: 29 FAIL `replay` (Learn reuses
+  plays on purpose) -> export with --force.
+- The 3 screen `pin` labels are left out (gev21_props.py writes e2al017.gev21.props.json): as floor text the players cover them;
+  each repeats the caption of the same moment.
+- Full render started 24 Dec ~00:57Z: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-017/e2al017.gev21.props.json
+  --out /tmp/e17/br --mix template/public/e2al017/mix.final.wav` then `/tmp/e17/br/run.sh --force` (resumable; ~2.7 s/frame,
+  13,895 frames -> ~10 h). Output /tmp/e17/br/master.mp4.
