@@ -58,3 +58,8 @@ rules (corners filled), V2 fixes (pass apex cap with kept catch, backdoor arc 3.
 ## 24 Dec 01:10Z
 - Merged bridge final cadee60c (V3 engine frozen e1632b5a). Full bridge: 56/56 shots, all ov3 types mapped, kits default (attack whiteGold, defence navy).
 - Full render: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-027/e2al027.props.json --out /tmp/e027f --mix <mix.final.wav>` then `/tmp/e027f/run.sh` (resumable; ~1.55 s/frame, 11,087 fr ≈ 4.8 h on 4 cores).
+
+## 24 Dec 08:40Z DELIVERED (unpublished)
+- Master V3 rendered on V3 frozen engine: 11,087 fr, 369.57 s, 394 MB, -14.3 LUFS, TP -1.7, 0 black/freeze/silence, joins OK.
+- e2a-learn-masters branch claude/project-thread-zxki8i commit 6a77810, PR #13 into claude/project-thread-gjv0re. sha256 64063e35...0c3 verified by fresh clone + lfs pull.
+- Render was resumed 3 times (2 h background limit); exporter resumes from its frames.
