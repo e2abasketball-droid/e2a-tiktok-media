@@ -43,3 +43,8 @@ Goal: same lesson, same ONE voice take, same plays and V4 corrections; new pictu
   then `bash /home/user/e6/full/run.sh --force` (lint FAIL "replay" is the Learn edit reusing a play in consecutive shots, accepted).
   Resumable: re-run the same run.sh, finished frames are kept.
 - Sheet reviewed every 5 s (84 frames): all 12 chapters, intro, outro OK; floor graphics full court OK after the fix.
+
+## 24 Dec ~01:30Z — restarted on the FINAL bridge (cadee60c) with engine V3 frozen
+- My engine fixes are superseded by the bridge's own (floor window from 011, learnPins); engine files taken as-is from 76rupw.
+- Bodies re-baked on V3 in /home/user/e6/v3; sheet every 15 s checked (V3, pins as tags, kits whiteGold vs navy; voice and captions never name a team colour).
+- Full render: `cd /home/user/e6/v3 && bash run.sh --segment 450 --budget 1800` (resumable). Then master.mp4 = film + mix.final.wav.
