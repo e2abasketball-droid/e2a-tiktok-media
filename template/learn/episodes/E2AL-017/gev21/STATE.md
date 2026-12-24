@@ -23,3 +23,11 @@ Thread "Rehacer Learn 017: Read and React". Branch claude/project-thread-6af0yc 
 - Full render started 24 Dec ~00:57Z: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-017/e2al017.gev21.props.json
   --out /tmp/e17/br --mix template/public/e2al017/mix.final.wav` then `/tmp/e17/br/run.sh --force` (resumable; ~2.7 s/frame,
   13,895 frames -> ~10 h). Output /tmp/e17/br/master.mp4.
+
+## 24 Dec ~01:20Z: switched to the FROZEN V3 engine (coordinator: owner asked for the latest graphics)
+- V2.1 render stopped at 739 frames and deleted. Branch claude/project-thread-6af0yc = 76rupw cadee60c (final bridge with frozen
+  V3 b1vo7c e1632b5a, learnPins, shot.again, series kits attack white/gold, defence navy) + episode files.
+- Original props are used again (bridge draws the 3 pins in learnPins). gev21_props.py / e2al017.gev21.props.json = V2.1 only.
+- Script and captions never name a team colour (checked).
+- Full render started: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-017/e2al017.props.json --out /tmp/e17/v3
+  --mix template/public/e2al017/mix.final.wav --jobs 4` then `/tmp/e17/v3/run.sh` (resumable). Output /tmp/e17/v3/master.mp4.
