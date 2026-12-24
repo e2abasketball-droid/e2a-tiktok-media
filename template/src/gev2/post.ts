@@ -10,14 +10,27 @@ import {N8AOPass} from 'n8ao';
 export type Tier = {
   id: string; ss: number; msaa: number; shadowMap: number; blocker: number; taps: number; reflect: number; ao: false | {samples: number; denoise: number; half: boolean};
   bloom: number; dof: 'off' | 'gather'; sub: number; shutter: number; crowd: number; anisotropy: number;
+  /** V3 ULTRA: the sub-frames share the expensive passes. Each sub-frame draws the HDR beauty only (shadows too unless `shareShadow`); the floor mirror is drawn once (first sub-frame)
+   *  and AO once, on the mean of the sub-frames with the depth of the middle one (it goes last) */
+  share?: boolean;
+  /** with `share`: the shadow maps are drawn for the first sub-frame only */
+  /** V3 round 3 (ULTRA_ADAPT): the number of sub-frames follows the measured screen motion of the frame (World.adapt): about `px` pixels of a 1080 px wide
+   *  frame between two sub-frames, `min`..`max` sub-frames; past `max` the shutter closes instead, so a fast camera turn never shows separate copies */
+  adapt?: {px: number; min: number; max: number};
+  shareShadow?: boolean;
 };
-export const TIERS: Record<'DEVELOPMENT' | 'PRODUCTION' | 'CINEMATIC_GL', Tier> = {
+export const TIERS: Record<'DEVELOPMENT' | 'PRODUCTION' | 'CINEMATIC_GL' | 'ULTRA' | 'ULTRA_ADAPT', Tier> = {
   /** motion and camera checks */
   DEVELOPMENT: {id: 'DEVELOPMENT', ss: 0.6, msaa: 4, shadowMap: 1024, blocker: 6, taps: 10, reflect: 0.25, ao: false, bloom: 4, dof: 'off', sub: 1, shutter: 0, crowd: 0.6, anisotropy: 4},
   /** default for finished reels */
   PRODUCTION: {id: 'PRODUCTION', ss: 1, msaa: 4, shadowMap: 2048, blocker: 10, taps: 20, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'gather', sub: 1, shutter: 0, crowd: 1, anisotropy: 8},
   /** hero shots: 12 sub-frames over a 180 degree shutter, lens blur by sampling the aperture */
   CINEMATIC_GL: {id: 'CINEMATIC_GL', ss: 1, msaa: 4, shadowMap: 3072, blocker: 12, taps: 24, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'gather', sub: 12, shutter: 0.5, crowd: 1, anisotropy: 8},
+  /** V3: real motion blur a night can pay for (opt-in, `--tier ULTRA`): 5 jittered sub-frames over a 126 degree shutter (0.35: at 0.5 a sprinting head shows
+   *  copies with only 5 samples) that share shadow maps, floor mirror and AO. No MSAA: the 5 jittered sub-frames are the anti-aliasing (same edges as MSAA 4 by eye) */
+  /** V3 round 3 (opt-in, `--tier ULTRA_ADAPT`): ULTRA whose sub-frame count (4..8) and shutter follow the screen motion, so slow shots cost less and fast ones show no copies */
+  ULTRA_ADAPT: {id: 'ULTRA_ADAPT', ss: 1, msaa: 0, shadowMap: 2048, blocker: 10, taps: 20, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'gather', sub: 5, shutter: 0.35, crowd: 1, anisotropy: 8, share: true, shareShadow: true, adapt: {px: 2, min: 4, max: 8}},
+  ULTRA: {id: 'ULTRA', ss: 1, msaa: 0, shadowMap: 2048, blocker: 10, taps: 20, reflect: 0.5, ao: {samples: 16, denoise: 8, half: true}, bloom: 6, dof: 'gather', sub: 5, shutter: 0.35, crowd: 1, anisotropy: 8, share: true, shareShadow: true},
 };
 
 export type Grade = {exposure: number; tone: 'filmic' | 'neutral' | 'agx'; contrast: number; sat: number; lift: [number, number, number]; gamma: [number, number, number]; gain: [number, number, number];
@@ -37,6 +50,10 @@ export const GRADES = {
   /** V2.1 */
   socialV21: {exposure: 1.06, tone: 'filmic', contrast: 1.04, sat: 1.02, lift: [0.004, 0.007, 0.016], gamma: [1.02, 1.02, 1.04], gain: [1.01, 1.0, 0.985], shadowTint: '#1A2E56', highTint: '#FFEBC8', split: 0.16, vignette: 0.24, grain: 0.014, bloom: 0.42, bloomThr: 1.1, sharpen: 0.3},
   tacticalV21: {exposure: 1.04, tone: 'neutral', contrast: 1.03, sat: 1.04, lift: [0.004, 0.007, 0.014], gamma: [1.02, 1.02, 1.03], gain: [1, 1, 1], shadowTint: '#22304E', highTint: '#FFF4E0', split: 0.08, vignette: 0.14, grain: 0.006, bloom: 0.24, bloomThr: 1.3, sharpen: 0.4},
+  /** V3 · A, D, F (styles.ts LIGHTING) */
+  broadcastV3: {exposure: 0.84, tone: 'neutral', contrast: 1.02, sat: 1.03, lift: [0.002, 0.003, 0.006], gamma: [1.02, 1.02, 1.02], gain: [1, 1, 1], shadowTint: '#24304A', highTint: '#FFF7EC', split: 0.05, vignette: 0.1, grain: 0.008, bloom: 0.3, bloomThr: 1.25, sharpen: 0.35},
+  hyperrealV3: {exposure: 0.82, tone: 'agx', contrast: 1.08, sat: 1.04, lift: [0.002, 0.003, 0.005], gamma: [1, 1, 1], gain: [1, 1, 1], shadowTint: '#202B44', highTint: '#FFF4E4', split: 0.04, vignette: 0.14, grain: 0.012, bloom: 0.32, bloomThr: 1.2, sharpen: 0.25},
+  hybridV3: {exposure: 1.05, tone: 'filmic', contrast: 1.04, sat: 1.03, lift: [0.003, 0.006, 0.013], gamma: [1.02, 1.02, 1.035], gain: [1.01, 1.0, 0.99], shadowTint: '#1C3058', highTint: '#FFEDCF', split: 0.12, vignette: 0.18, grain: 0.012, bloom: 0.38, bloomThr: 1.15, sharpen: 0.35},
 } satisfies Record<string, Grade>;
 export type GradeName = keyof typeof GRADES;
 
@@ -46,12 +63,16 @@ const HF = {type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter:
 
 export type Focus = {dist: number; aperture: number; range?: number};
 /** blur of everything outside the court (stands, boards, walls), whatever the focus: the eye stays on the play. World position from depth */
-const STANDS = `uniform vec3 uC, uF, uR, uU; uniform float stands;
-      float outside(vec2 u, float z){ vec3 w = uC + z * (uF + uR * (u.x * 2.0 - 1.0) + uU * (u.y * 2.0 - 1.0)); return stands * smoothstep(1.6, 5.0, max(abs(w.x) - 7.5, max(w.z, -w.z - 28.0))); }\n`;
-const standsU = () => ({uC: {value: new THREE.Vector3()}, uF: {value: new THREE.Vector3()}, uR: {value: new THREE.Vector3()}, uU: {value: new THREE.Vector3()}, stands: {value: 0}});
-export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; court: {u: Record<string, {value: any}>}; grade: Grade; focus?: Focus; /** blur radius outside the court, in screen widths */ stands?: number; seed: number; reflect: boolean;
+/** V3 (opt-in `standsNear`, 0 = V2.1): the blur grows as the stands come closer than 10 m to the lens (x 10 / z, at most 4x), as a real lens blurs what is near: a court-level camera
+ *  beside the first rows no longer shows them as sharp dolls (E07) */
+const STANDS = `uniform vec3 uC, uF, uR, uU; uniform float stands, standsNear;
+      float outside(vec2 u, float z){ vec3 w = uC + z * (uF + uR * (u.x * 2.0 - 1.0) + uU * (u.y * 2.0 - 1.0)); return stands * mix(1.0, clamp(10.0 / max(z, 0.1), 1.0, 4.0), standsNear) * smoothstep(1.6, 5.0, max(abs(w.x) - 7.5, max(w.z, -w.z - 28.0))); }\n`;
+const standsU = () => ({uC: {value: new THREE.Vector3()}, uF: {value: new THREE.Vector3()}, uR: {value: new THREE.Vector3()}, uU: {value: new THREE.Vector3()}, stands: {value: 0}, standsNear: {value: 0}});
+export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; court: {u: Record<string, {value: any}>}; grade: Grade; focus?: Focus; /** blur radius outside the court, in screen widths */ stands?: number; /** 0..1, V3: more of it where the stands are near the lens (STANDS) */ standsNear?: number; seed: number; reflect: boolean;
   /** called for each sub-frame with the time offset in -0.5..0.5 of the shutter; CINEMATIC_GL only */
-  sub?: (offset: number) => void};
+  sub?: (offset: number) => void;
+  /** sub-frames of this frame (ULTRA_ADAPT); the tier's `sub` otherwise */
+  n?: number};
 
 /** what a frame shows instead of the picture; 'mask' belongs to legibility.py, the others are for compositing (EDIT.md) */
 export type PassName = 'mask' | 'team' | 'id' | 'depth';
@@ -188,14 +209,15 @@ export class Pipeline {
     this.q.render(this.gl);
   }
 
-  private view(o: FrameArgs, out: THREE.WebGLRenderTarget) {
+  /** `mirror` false = keep the floor mirror of the sub-frame before; `out` null = HDR beauty only (no AO, nothing copied) */
+  private view(o: FrameArgs, out: THREE.WebGLRenderTarget | null, mirror = true, shadow = true) {
     const {gl, tier} = this;
     this.mark('');
     gl.shadowMap.autoUpdate = false;
-    gl.shadowMap.needsUpdate = tier.shadowMap > 0;
+    gl.shadowMap.needsUpdate = tier.shadowMap > 0 && shadow;
     o.scene.updateMatrixWorld();
     o.scene.matrixWorldAutoUpdate = false;
-    if (o.reflect && tier.reflect > 0) {
+    if (o.reflect && tier.reflect > 0 && mirror) {
       const c = o.camera, m = this.mirror;
       m.fov = c.fov; m.aspect = c.aspect; m.near = c.near; m.far = c.far;
       m.projectionMatrix.copy(c.projectionMatrix);
@@ -233,6 +255,11 @@ export class Pipeline {
     o.scene.matrixWorldAutoUpdate = true;
     gl.setRenderTarget(null);
     this.mark('beauty');
+    if (!out) return;
+    this.ao2(o, out);
+  }
+  private ao2(o: FrameArgs, out: THREE.WebGLRenderTarget) {
+    const {gl} = this;
     if (this.ao) {
       this.ao.camera = o.camera;
       this.ao.scene = o.scene;
@@ -298,7 +325,35 @@ export class Pipeline {
     gl.outputColorSpace = THREE.LinearSRGBColorSpace; // the finishing pass writes display values itself
     gl.autoClear = true;
     let src = this.a;
-    if (tier.sub > 1 && o.sub && this.acc) {
+    if (tier.sub > 1 && o.sub && this.acc && tier.share) {
+      // ULTRA: accumulate the HDR beauty of every sub-frame, the middle one last; then write the mean back into the beauty target (its depth = the middle
+      // sub-frame stays) and run AO once on it
+      const N = Math.max(1, Math.round(o.n ?? tier.sub)), cam = o.camera, W = this.beauty.width, H = this.beauty.height, mid = N >> 1, A = this.mAcc.uniforms as any;
+      gl.setRenderTarget(this.acc);
+      gl.setClearColor(0x000000, 0);
+      gl.clear();
+      for (let j = 0; j < N; j++) {
+        const i = j === N - 1 ? mid : j >= mid ? j + 1 : j;
+        o.sub((i + 0.5) / N - 0.5);
+        cam.setViewOffset(W, H, ((i * 0.754877666) % 1) - 0.5, ((i * 0.569840296) % 1) - 0.5, W, H);
+        this.view(o, null, j === 0, j === 0 || !tier.shareShadow);
+        const au: boolean = gl.autoClear;
+        gl.autoClear = false;
+        A.t.value = this.beauty.texture; A.k.value = 1 / N;
+        this.pass(this.mAcc, this.acc);
+        gl.autoClear = au;
+      }
+      cam.clearViewOffset();
+      const au: boolean = gl.autoClear;
+      gl.autoClear = false;
+      this.mAcc.blending = THREE.NoBlending;
+      A.t.value = this.acc.texture; A.k.value = 1;
+      this.pass(this.mAcc, this.beauty);
+      this.mAcc.blending = THREE.CustomBlending;
+      gl.autoClear = au;
+      this.ao2(o, this.a);
+      this.mark('ultra');
+    } else if (tier.sub > 1 && o.sub && this.acc) {
       // sub-frames = motion blur of the shutter + sub-pixel antialiasing. The one in the middle goes last: its depth drives the lens blur
       const cam = o.camera, W = this.beauty.width, H = this.beauty.height, mid = tier.sub >> 1;
       gl.setRenderTarget(this.acc);
@@ -326,7 +381,7 @@ export class Pipeline {
       const ap = lens ? lens.aperture / (lens.dist * 2 * th * cam.aspect) : 0;
       const set = (m: THREE.ShaderMaterial, t: THREE.WebGLRenderTarget) => {
         const d = m.uniforms as any;
-        d.t.value = t.texture; d.near.value = cam.near; d.far.value = cam.far; d.focus.value = lens?.dist ?? 10; d.range.value = lens?.range ?? 0; d.ap.value = ap; d.stands.value = stands;
+        d.t.value = t.texture; d.near.value = cam.near; d.far.value = cam.far; d.focus.value = lens?.dist ?? 10; d.range.value = lens?.range ?? 0; d.ap.value = ap; d.stands.value = stands; d.standsNear.value = o.standsNear ?? 0;
         d.uC.value.setFromMatrixPosition(cam.matrixWorld); d.uF.value.set(-e[8], -e[9], -e[10]); d.uR.value.set(e[0], e[1], e[2]).multiplyScalar(th * cam.aspect); d.uU.value.set(e[4], e[5], e[6]).multiplyScalar(th);
       };
       set(this.mDof, src);
