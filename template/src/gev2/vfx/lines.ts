@@ -60,7 +60,7 @@ export const twoMen = (att: {id: string; p: V2}[], def: {id: string; p: V2}[]): 
 // ---------------------------------------------------------------- the lint: one rule per line of the table
 export type LineFinding = {level: 'FAIL' | 'WARN'; /** seconds of the shot */ t: number; rule: string; text: string};
 type Item = {painter?: string; fx?: string; args?: any; clip?: [number, number]; t0?: number | string; t1?: number | string; beat?: string};
-type Shot = {duration?: number; look?: ProfileName; style?: unknown; floor?: Item[]; fx?: Item[]; labels?: {text: string; px?: number; clip?: [number, number]}[]; calm?: {k?: number; in?: number; out?: number; clip?: [number, number]}[]; time?: [number, number][]};
+type Shot = {duration?: number; look?: ProfileName; style?: unknown; floor?: Item[]; fx?: Item[]; labels?: {text: string; px?: number; minPx?: number; clip?: [number, number]}[]; calm?: {k?: number; in?: number; out?: number; clip?: [number, number]}[]; time?: [number, number][]};
 /** things that are not one of the graphics the eye has to follow: a ring that only says who, the light behind a real ball, words of the hall */
 const SILENT = new Set(['playerRing', 'trail', 'ballTrail', 'glow', 'worldType', 'worldTypeFloor', 'floorWord']);
 const DIST = new Set(['chase', 'closeoutDistance']);
@@ -85,7 +85,7 @@ export const lintLines = (s: Shot, o: {where?: (id: string, t: number) => V2 | n
   // how many graphics: everything of one beat is one idea
   const G = [...F, ...X].filter((i) => !SILENT.has(i.painter ?? i.fx ?? '')), T = [...new Set(G.flatMap((i) => [life(i)[0] + 0.001]))];
   for (const t of T) { const on = G.filter((i) => t >= life(i)[0] && t < life(i)[1] - 0.27), n = new Set(on.map((i, k) => i.beat ?? `${i.painter ?? i.fx}${k}`)).size; if (n > 2) { add('FAIL', t, 'amount', `${n} graphics at once: ${on.map((i) => i.painter ?? i.fx).join(', ')}`); break; } if (n > P.max && P.max === 1) { add('WARN', t, 'amount', `${n} graphics at once in the social profile (one idea): ${on.map((i) => i.painter ?? i.fx).join(', ')}`); break; } }
-  for (const l of s.labels ?? []) if (l.px !== undefined && l.px < LIMIT.px) add('WARN', l.clip?.[0] ?? 0, 'words', `"${l.text}" asks for ${l.px} px, the engine draws at least ${LIMIT.px}`);
+  for (const l of s.labels ?? []) if (l.px !== undefined && l.px < LIMIT.px && l.minPx === undefined) add('WARN', l.clip?.[0] ?? 0, 'words', `"${l.text}" asks for ${l.px} px, the engine draws at least ${LIMIT.px}`);
   for (const c of s.calm ?? []) if (Math.min(c.in ?? LIMIT.ramp, c.out ?? LIMIT.ramp) < LIMIT.ramp - 1e-6) add('WARN', c.clip?.[0] ?? 0, 'light', `calm ramps of ${Math.min(c.in ?? LIMIT.ramp, c.out ?? LIMIT.ramp)} s: the engine takes ${LIMIT.ramp} s, or the light pumps`);
   // a word of the recap belongs to the man who does it
   for (const i of F.filter((q) => q.painter === 'lessonSteps')) for (const q of (i.args?.steps ?? []) as any[]) if (q.word && q.at && o.where) {

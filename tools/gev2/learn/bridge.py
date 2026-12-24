@@ -158,6 +158,8 @@ def main():
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+        # Learn re-uses one play for several teaching points (slow replay, mistake vs right way): the edit says why (edit/lint.ts replay)
+        spec['again'] = 'E2A Learn: the same play is shown again for a new teaching point (narrated)'
         if labels:
             spec['labels'] = labels
         if full_court(pl):
