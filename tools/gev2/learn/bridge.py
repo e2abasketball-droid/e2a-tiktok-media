@@ -64,6 +64,7 @@ def main():
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--no-bodies', action='store_true', help='only write the edit (bodies already in --anim)')
     ap.add_argument('--anim', help='folder of the baked bodies (default <out>/anim)')
+    ap.add_argument('--no-pivot-lock', action='store_true', help='bake without PIVOT LOCK (default on for Learn)')
     ap.add_argument('--px', type=float, default=1.0)
     a = ap.parse_args()
 
@@ -115,6 +116,7 @@ def main():
     if todo and not a.no_bodies:
         print('bridge: bodies for %d plays (about 35 s each on 4 cores)' % len(todo), flush=True)
         env = dict(os.environ, OMP_NUM_THREADS='1')
+        if not a.no_pivot_lock: env['GEV2_PIVOT_LOCK'] = '1'   # 009/002 PIVOT LOCK (MOTION_V2.md 6b): standing holders keep the pivot foot
         r = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'gev2', 'bodies.py'), *todo, '--out', anim_dir, '--jobs', str(a.jobs)], cwd=REPO, env=env)
         if r.returncode not in (0, 1):
             sys.exit('bridge: bodies.py failed (%d)' % r.returncode)
