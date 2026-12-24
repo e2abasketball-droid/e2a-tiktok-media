@@ -38,3 +38,8 @@ bash /tmp/e2al4/br/run.sh --force      # --force: the lint FAILs only on Learn r
 - 24 Dec 00:50Z: V3 frozen (b1vo7c e1632b5a) tested: 21/21 bodies, same 6 known ball touches, nothing new. V2.1 render stopped at ~1,100 frames.
   Merged the final shared bridge 76rupw cadee60c (V3 + shared learnPins: our pins.tsx removed, PIVOT LOCK, kits whiteGold,navy default).
   Bridge re-run (re-bake in V3) -> /tmp/e2al4/br; `bash run.sh` (no --force needed now). Full render on V3 started 00:58Z.
+
+## 24 Dec 08:55 UTC: DELIVERED
+- Full V3 render done (13,945 frames), muxed with the V8 audio. −14.9 LUFS, TP −1.6 dBTP, 464.83 s.
+- Master pushed to e2a-learn-masters branch claude/project-thread-wlxs83 as e2al-004/..._master_V9.mp4, sha256 5b3919e10d07438b26f772a5582af9de77192fbe2751866b1110eb480c2a0108 (downloaded back, matches). PR #15 into claude/project-thread-gjv0re. V8 kept until the owner decides.
+- Render tip: background runs stop at 2 h; the exporter resumes, so 10-min foreground chunks (`timeout 570 bash run.sh`) work. The final encode takes ~15 min.
