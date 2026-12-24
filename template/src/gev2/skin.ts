@@ -83,6 +83,10 @@ export const SKIN_PARS = /* glsl */ `
  *  muscle twice as wide is taken off for the tint (0.6: the tint is zero on average, players do not get lighter), rest / bent = gain of a leg muscle on a
  *  straight / a bent leg (knee flexion of this frame, uniform uLoad of Athlete.tsx: x, y = knee L, R; z, w = elbow L, R, 0 straight .. 1 = 90 degrees) */
 export const RELIEF = {k: 6, tone: 0.2, rest: 0.75, bent: 1.3, halo: 0.6};      // k: 6 = the look of round 3 (EXPERIMENT_LOG_V3_MUSCLE.md M3-04); it is drawn only when the style asks for it (styles.ts body.muscle: 1), else the shader is that of V2.1
+/** front of the shoulder (bind space: centre, no relief up to the first distance, all of it from the second on). An arm that reaches forward folds the skin here and every
+ *  triangle would tilt the relief its own way: broken facets in a portrait (CB-15). By place and not by pose: a test per triangle leaves a patchwork.
+ *  Behind the shoulder (z below 0) the skin does not fold and the muscle stays */
+const ARMPIT = [0.235, 1.66, 0.07, 0.12, 0.2];
 /** muscles of the LEFT side (the right one is its mirror) in bind space (metres; A4 base body, the other four profiles are within 2.5 cm): centre a little under
  *  the skin, long axis (the bone), half-length, half-width, height in mm, group (0 = leg, gain by the knee; 1 = arm, gain by the elbow). Placed by
  *  /tmp tools of round 3 on the skin vertices of a4_base.glb (median radius of the limb in that direction) */
@@ -128,6 +132,7 @@ ${MUSCLES.filter((m) => m[9] === 1).map((m) => `      e2aMus(p - vec3(${f(m[0])}
     if (h != 0.0) {
       if (!left) g.x = -g.x;
       vec3 bx = dFdx(vBind), by = dFdy(vBind), sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float d = dot(sx, r1);
+      if (p.y > 1.3) { float ok = max(smoothstep(${f(ARMPIT[3])}, ${f(ARMPIT[4])}, distance(p, vec3(${f(ARMPIT[0])}, ${f(ARMPIT[1])}, ${f(ARMPIT[2])}))), smoothstep(0.015, -0.025, p.z)); g *= ok; h *= ok; e2aHalo *= ok; }
       normal = normalize(abs(d) * normal - sign(d) * (dot(g, bx) * r1 + dot(g, by) * r2));${RELIEF.tone > 0 ? `
       diffuseColor.rgb *= 1.0 + ${f(RELIEF.tone)} * clamp((h - ${f(RELIEF.halo)} * e2aHalo) / ${f(5e-3 * RELIEF.k * o.muscle)}, -1.0, 1.0);` : ''}
     } }`; };
