@@ -16,7 +16,7 @@ Rehacerlo desde cero en una máquina nueva (unos 5 minutos de cuerpos y 35 de di
 ```bash
 A=/tmp/gev2/anim; mkdir -p $A; for k in cut three inside; do python3 tools/gev2/bodies.py template/tactical/plays/gev2-z212-$k.json --out $A & done; wait
 S=tools/gev2/pieces/stories/zone-212-two-screens.json
-GEV2_ANIM=$A python3 tools/gev2/pieces/reads_audio.py $S --voice voice-A.flac --out /tmp/audio
+GEV2_ANIM=$A python3 tools/gev2/pieces/reads_audio.py $S --plays $P/v3 --voice voice-A.flac --out /tmp/audio
 GEV2_ANIM=$A python3 tools/gev2/pieces/reads.py $S --mix /tmp/audio/mix.wav --out /tmp/master.json --srt /tmp/master.srt        # y otra vez con --end follow, y con --clean sin --mix
 cd template && GEV2_ATHLETES=/none GEV2_ANIM=$A GEV2_SEQ=/none scripts/gev2-bundle.sh /tmp/bundle
 node scripts/gev2-export.mjs /tmp/master.json /tmp/master.mp4 --preset reel --serve /tmp/bundle        # repetir hasta que termine
@@ -30,16 +30,30 @@ De este hilo son: pista y canasta (`pieces/looks.json`, `EXPERIMENT_LOG_V3_COURT
 caída con gravedad (`motion/flight.py`), brazos después del tiro (`GEV2_SETTLE`), pase interior con apoyo de verdad.
 
 ## 3. Reel V002 (la V001 con el motor V3)
-Mismas voces, tiempos, cámaras y textos. Cambian los cuerpos de dos jugadas (`template/tactical/plays/v3/`), el aspecto (`--look v3`) y la calidad del dibujo.
+Misma voz, mismos textos, tiempos y montaje. Cambian los cuerpos, dos jugadas (`template/tactical/plays/v3/`, bandejas en carrera), la cámara del primer plano (el balón se ve desde la primera imagen), el aspecto (`--look v3`) y la calidad del
+dibujo. La historia es una variante de cinco líneas: `tools/gev2/pieces/stories/zone-212-two-screens-v2.json`.
 ```bash
-A=/tmp/gev2/anim3; P=template/tactical/plays; mkdir -p $A
-python3 tools/gev2/bodies.py $P/v3/gev2-z212-cut.json $P/v3/gev2-z212-inside.json $P/gev2-z212-three.json --out $A --jobs 3                     # unos 2 min y medio
-python3 tools/gev2/pieces/upgrade.py master.json v002.json --look v3 --plays $P/v3                                                             # master.json = el montaje de la V001 (01 READY TO PUBLISH/PROYECTO_EDITABLE)
+A=/tmp/gev2/anim3; P=template/tactical/plays; S=tools/gev2/pieces/stories/zone-212-two-screens-v2.json; mkdir -p $A
+GEV2_ARMSWING=1 python3 tools/gev2/bodies.py $P/v3/gev2-z212-cut.json $P/v3/gev2-z212-inside.json $P/gev2-z212-three.json --out $A --jobs 3        # unos 2 min y medio
+GEV2_ANIM=$A python3 tools/gev2/pieces/reads_audio.py $S --plays $P/v3 --voice voice-A.flac --out /tmp/audio
+GEV2_ANIM=$A python3 tools/gev2/pieces/reads.py $S --plays $P/v3 --mix /tmp/audio/mix.wav --out /tmp/story.json --srt /tmp/v002.srt
+python3 tools/gev2/pieces/upgrade.py /tmp/story.json /tmp/v002.json --look v3
 cd template && GEV2_ATHLETES=/none GEV2_ANIM=$A GEV2_SEQ=/none scripts/gev2-bundle.sh /tmp/bundle3
-node scripts/gev2-export.mjs /tmp/v002.json /tmp/v002.mp4 --preset reel --px 1.5 --serve /tmp/bundle3                                           # repetir hasta que termine
+node scripts/gev2-export.mjs /tmp/v002.json /tmp/v002.mp4 --profile ULTRA --serve /tmp/bundle3        # unos 95 min sin tarjeta gráfica; repetir hasta que termine
+cd .. && GEV2_ANIM=$A python3 tools/gev2/qc/run.py --final --spec /tmp/v002.json --video /tmp/v002.mp4 --out /tmp/v002_qc
 ```
+Con `--profile PRODUCTION` tarda unos 35 minutos y con `--profile PREVIEW` unos 10.
 
-## 4. Después
-1. Unir la tercera ronda de la V3, dibujar los mismos fotogramas del reel con las dos versiones y compararlos.
-2. `V002_ULTRA` solo si la V3 es claramente mejor: misma historia, mismo montaje.
-3. Puntuar V2.1 y V3 con la rúbrica de 100 puntos del encargo (V2.1 = 65), informe en `06 REPORT` y mensaje final con las once respuestas.
+## 4. Versión trial (sin publicar)
+Misma toma de voz (gancho B, grabado con ella el 4 de diciembre), jugadas en espejo, equipaciones cambiadas, otro arranque, otras cámaras y otra música (`cine-09`). Historia: `tools/gev2/pieces/stories/zone-212-two-screens-trial.json`;
+órdenes exactas en `kit/LECTURAS.md`, "La versión trial". Voz: `voice-B.flac`, en la misma carpeta privada que `voice-A.flac`.
+
+## 5. Estado a las 01:20 UTC del 24 de diciembre
+- V001 publicada por orden del propietario a las 01:06 UTC (Instagram y TikTok). La V002 y la trial **no** se publican sin una orden nueva.
+- V002: dibujándose con el perfil ULTRA (de 01:00 a 02:45 UTC aproximadamente). Entrega: `E2A_OVERNIGHT_GRAPHICS_DEVELOPMENT/05 FINAL RE-RENDER/`.
+- Trial: montada y con el sonido hecho; se dibuja después de la V002 con el perfil PRODUCTION (unos 35 minutos).
+- Comparación V2.1 y V3, muestra y láminas: el otro hilo (carpetas `02`, `03` y `04`).
+
+## 6. Después
+1. Pasar `qc/run.py --final` a la V002 y a la trial, abrir fotogramas de las películas terminadas y entregarlas con su `LEEME`.
+2. Puntuar V2.1 y V3 con la rúbrica de 100 puntos del encargo (V2.1 = 65), informe en `06 REPORT` y mensaje final con las once respuestas.

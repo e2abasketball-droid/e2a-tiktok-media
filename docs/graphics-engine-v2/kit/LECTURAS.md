@@ -45,6 +45,24 @@ node scripts/gev2-export.mjs master.json reel.mp4 --preset reel --serve /tmp/bun
 **Variantes.** Una historia puede partir de otra que está al lado: `{"base": "zone-212-two-screens.json", "id": "...", "hook": {"yaw": [-46, -44]}}`. Solo se escribe lo que cambia (los objetos
 se mezclan, las listas se sustituyen enteras). `hook.yaw` es el lado desde el que se ve al que lleva el balón: en la primera imagen el balón tiene que estar libre del cuerpo (lo comprueba
 `run.py --final`). `--plays <carpeta>` monta la misma historia sobre jugadas vueltas a generar sin tocar las aprobadas.
+`tiers` da a un plano una calidad de dibujo propia, por ejemplo `{"tiers": {"hook": "ULTRA_ADAPT"}}` (de 4 a 8 subfotogramas en el arranque, donde el jugador llena la imagen); gana sobre la del exportador.
+
+**La versión trial** (norma de E2A: muy distinta, no solo otro color). Ejemplo completo: `stories/zone-212-two-screens-trial.json`, 25 líneas. Cambia el gancho, el arranque, el lado de la jugada, las equipaciones, las cámaras,
+la música y la tarjeta final; la voz es la misma toma (el gancho B se grabó con ella) y el baloncesto es el mismo, así que no hay nada nuevo que validar.
+| Clave | Qué hace |
+|---|---|
+| `flip: true` | usa las jugadas en espejo y gira todas las cámaras. Antes: `python3 tools/gev2/motion/flip.py <jugadas> --anim $GEV2_ANIM --out /tmp/anim_flip` (menos de 20 s por jugada) |
+| `opening: "answers"` | otro arranque: el base sale de los bloqueos hacia la cámara (`within`), la zona entera vista desde arriba (`above`) y un destello de cada canasta (`flash1`, `flash2`…) |
+| `read: {"cut": {...}}` | cambia algo de una sola respuesta (por ejemplo `finish`, `again` o `flash`) sin repetir la lista |
+| `high` | giro, altura y lente de la cámara alta: `wide`, `screens`, `read` |
+| `hook.within` | giro, altura, lente y segundo de partida del primer plano |
+| `cut` | con otro arranque la tabla se escribe entera; la suma de lo que cambia es la diferencia entre las dos voces |
+```bash
+python3 tools/gev2/motion/flip.py gev2-z212-cut gev2-z212-three gev2-z212-inside --anim $GEV2_ANIM --plays template/tactical/plays/v3 --out /tmp/anim_flip
+T=tools/gev2/pieces/stories/zone-212-two-screens-trial.json; export GEV2_ANIM=/tmp/anim_flip
+python3 tools/gev2/pieces/reads_audio.py $T --plays /tmp/anim_flip/plays --voice voice-B.flac --out /tmp/audio_trial
+python3 tools/gev2/pieces/reads.py $T --plays /tmp/anim_flip/plays --end follow --mix /tmp/audio_trial/mix.wav --out /tmp/trial.json --srt /tmp/trial.srt
+```
 
 ## Lo que se cumple solo
 - La cámara alta está en el mismo sitio en todas las decisiones y no cambia de lado: lo único distinto es la defensa.
