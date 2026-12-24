@@ -6,7 +6,17 @@ encuadre, distancias, cámaras, marcas en el suelo) sale de la jugada y de los c
 
 Ejemplo completo: `tools/gev2/pieces/stories/zone-212-two-screens.json` y sus palabras `zone-212-two-screens.words.json`.
 
-## Pasos
+## Todo en una orden
+Con la jugada validada (paso 1) y la historia escrita:
+```bash
+python3 tools/gev2/pieces/make_reel.py historia.json --voice toma.flac --out /tmp/reel                          # vista previa a media resolución, unos 10 minutos de dibujo para 40 s
+python3 tools/gev2/pieces/make_reel.py historia.json --voice toma.flac --out /tmp/reel --profile PRODUCTION     # el archivo para publicar, unos 35 minutos (ULTRA, unos 90)
+```
+Calcula los cuerpos (y los pasa al otro lado si la historia lleva `flip`), hace el sonido y su control, escribe el montaje con el aspecto V3, lo dibuja, pasa el control final y deja `REEL.md` con los tiempos y los avisos. La misma
+orden sigue donde estaba después de un corte o de un cambio en la historia: solo repite lo que ha cambiado. `--until edit` para antes de dibujar, para mirar fotogramas sueltos. `--plays` y `--end` valen igual que abajo, y lo que va
+detrás de `--` pasa al exportador. No genera voz ni publica nada.
+
+## Pasos, uno a uno
 ```bash
 # 1. la jugada: una base común y una ampliación por respuesta (TACTICS_V2.md, "One play, several reads")
 for k in cut three inside; do python3 tools/gev2/tactics/scenario.py tools/gev2/tactics/scenarios/<id>-$k.json --out template/tactical/plays && python3 tools/gev2/tactics/intel.py <id>-$k; done
