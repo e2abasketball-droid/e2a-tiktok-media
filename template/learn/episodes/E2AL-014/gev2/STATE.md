@@ -9,3 +9,7 @@
 - Final bridge = media 76rupw cadee60c (V3 frozen e1632b5a + learnPins + shot.again + series kits whiteGold/navy). My pin patch NOT used (001 did learnPins).
 - Bodies re-baked in V3 (29 plays), edit regenerated, sheet --step 60 checked (pins, captions, chapters, colours OK). Voice/captions name no team colour.
 - Full render started 01:15Z: `python3 tools/gev2/learn/bridge.py <props> --out /home/user/e014work/v3full --mix <V6 wav>` then `run.sh` (resumable). Mux: video + V6 audio.
+
+## 24 Dec ~09:20Z — DELIVERED (unpublished)
+- V7 master: 12,274 fr, 409.13 s, V6 audio stream-copied (md5 713a4654… identical), -14.8 LUFS, TP -1.6, flash PASS. sha256 f7b487ec…87b7, 372 MB.
+- e2a-learn-masters branch claude/project-thread-bxhsv9, PR #17 into claude/project-thread-gjv0re (replaces V6 per one-MP4 rule). Fresh-clone sha verified.
