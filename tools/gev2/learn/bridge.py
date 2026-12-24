@@ -130,6 +130,7 @@ def main():
     over = json.loads(a.overrides)
     eshots = []
     pins = []
+    seen_plays = set()
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -137,6 +138,9 @@ def main():
         floor_items = []
         for o in s.get('ov3', []):
             counted[o['type']] = counted.get(o['type'], 0) + 1
+            if o['type'] == 'pin':   # E2AL-024/023 put their call-outs ("YOURS!") in ov3: same item as a shot.screen pin
+                pins.append((len(eshots), start[i] / fps + o.get('from', 0), start[i] / fps + min(o.get('to', dur), dur), o))
+                continue
             if o['type'] not in ok:
                 skipped[o['type']] = skipped.get(o['type'], 0) + 1
                 continue
@@ -149,6 +153,9 @@ def main():
                 screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+        if pl['id'] in seen_plays:   # a Learn lesson shows the same play again for a new teaching point (lint: replay WARN, not FAIL)
+            spec['again'] = 'E2A Learn: same play again for a new teaching point of the narration, as in the approved Learn master'
+        seen_plays.add(pl['id'])
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
