@@ -268,6 +268,7 @@ export class World {
     s.add(this.court.mesh);
     this.floorLight();
     tick('env+court');
+    const ac: ArenaCfg = typeof this.style.arena === 'string' ? ARENAS[this.style.arena] : this.style.arena;
     this.stands = this.style.stands ?? (ac.kind === 'bowl' ? 0.0045 : 0);
     this.arena = new Arena(ac, {crowdLight: L.crowd, crowdRim: L.crowdRim, beams: L.beams ?? 0, beamColor: L.beamColor ?? '#FFFFFF', density: tier.crowd * (this.style.crowd ?? 1), focus: c0});
     s.add(this.arena.group);

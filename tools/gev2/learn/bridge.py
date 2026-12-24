@@ -27,11 +27,6 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OV3_TS = os.path.join(REPO, 'template', 'src', 'gev2', 'learn', 'ov3.ts')
 
 
-# E2ALearn pin tone -> gev2 palette role
-# cap = 0.72 x font size on 1920, scaled to 1080 wide; a little larger than the old pins (the new words carry no plate)
-PIN_PX = lambda size: round(float(size) * 0.72 * 1.25 * 1080 / 1920, 1)
-PIN_ROLE = {'gold': 'attack', 'tag': 'attack', 'white': 'space', 'red': 'error', 'tagRed': 'error'}
-
 def supported():
     src = open(OV3_TS).read()
     m = re.search(r'SUPPORTED = \[(.*?)\];', src, re.S)
@@ -132,7 +127,7 @@ def main():
 
     # ---- shots
     ok = supported()
-    skipped, screen_skipped, counted, counted_screen = {}, {}, {}, {}
+    skipped, screen_skipped, counted = {}, {}, {}
     over = json.loads(a.overrides)
     eshots = []
     pins = []
@@ -151,7 +146,6 @@ def main():
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
-        labels = []
         for it in s.get('screen', []) or []:
             if it.get('type') == 'pin':
                 pins.append((len(eshots), start[i] / fps + it.get('from', 0), start[i] / fps + min(it.get('to', dur), dur), it))
@@ -213,8 +207,6 @@ def main():
            '| ov3 type | items | mapped |', '|---|---|---|']
     rep += ['| %s | %d | %s |' % (k, n, 'no (skipped)' if k in skipped else 'yes') for k, n in sorted(counted.items(), key=lambda kv: -kv[1])]
     rep += ['', 'Learn 2D items: %d (layer `learn`, same components as E2ALearn).' % len(items)]
-    if counted_screen:
-        rep += ['', 'shot.screen items mapped: ' + ', '.join('%s %d (words in the scene, vfx/labels.ts)' % kv for kv in counted_screen.items())]
     if screen_skipped:
         rep += ['', 'shot.screen items NOT mapped yet: ' + ', '.join('%s %d' % kv for kv in screen_skipped.items())]
     if skipped:
