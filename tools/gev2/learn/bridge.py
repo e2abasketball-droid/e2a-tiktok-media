@@ -64,6 +64,7 @@ def main():
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--no-bodies', action='store_true', help='only write the edit (bodies already in --anim)')
     ap.add_argument('--anim', help='folder of the baked bodies (default <out>/anim)')
+    ap.add_argument('--no-pivot-lock', action='store_true', help='bake without PIVOT LOCK (default on for Learn)')
     ap.add_argument('--px', type=float, default=1.0)
     a = ap.parse_args()
 
@@ -115,6 +116,7 @@ def main():
     if todo and not a.no_bodies:
         print('bridge: bodies for %d plays (about 35 s each on 4 cores)' % len(todo), flush=True)
         env = dict(os.environ, OMP_NUM_THREADS='1')
+        if not a.no_pivot_lock: env['GEV2_PIVOT_LOCK'] = '1'   # 009/002 PIVOT LOCK (MOTION_V2.md 6b): standing holders keep the pivot foot
         r = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'gev2', 'bodies.py'), *todo, '--out', anim_dir, '--jobs', str(a.jobs)], cwd=REPO, env=env)
         if r.returncode not in (0, 1):
             sys.exit('bridge: bodies.py failed (%d)' % r.returncode)
@@ -127,6 +129,7 @@ def main():
     skipped, screen_skipped, counted = {}, {}, {}
     over = json.loads(a.overrides)
     eshots = []
+    pins = []
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -134,15 +137,23 @@ def main():
         floor_items = []
         for o in s.get('ov3', []):
             counted[o['type']] = counted.get(o['type'], 0) + 1
+            if o['type'] == 'pin' and o.get('player') and o.get('text'):   # same label as shot.screen pin
+                pins.append((len(eshots), start[i] / fps + o.get('from', 0), start[i] / fps + min(o.get('to', dur), dur), o))
+                continue
             if o['type'] not in ok:
                 skipped[o['type']] = skipped.get(o['type'], 0) + 1
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
         for it in s.get('screen', []) or []:
-            screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
+            if it.get('type') == 'pin':
+                pins.append((len(eshots), start[i] / fps + it.get('from', 0), start[i] / fps + min(it.get('to', dur), dur), it))
+            else:
+                screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
-                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+                'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'],
+                # Learn re-explains the same play from other cameras on purpose (approved lesson): say so for the replay rule of the lint
+                'again': 'learn: same play re-explained (approved lesson)'}
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
@@ -162,7 +173,8 @@ def main():
         x['from'] = round(x['from'] - off, 4)
         x['to'] = round(x['to'] - off, 4)
         for key in ('items', 'cols', 'rows'):
-            for y in x.get(key, []) or []:
+            v = x.get(key)
+            for y in (v if isinstance(v, list) else []):            # E2AL-004 diagram: cols is a number
                 if isinstance(y, dict) and 'at' in y:
                     y['at'] = round(y['at'] - off, 4)
         if 'marks' in x:
@@ -174,7 +186,10 @@ def main():
         items.append(x)
     diagram_plays = {k: lite(v) for k, v in plays.items()} if any(it['type'] == 'diagram' for it in items) else {}
     edit = {'format': 'learn', 'fps': fps, 'tier': 'PRODUCTION', 'shots': eshots,
-            'layers': [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
+            'layers': [{'type': 'learnPins', 'shot': k, 't0': round(min(q[1] for q in g) - off, 4), 't1': round(max(q[2] for q in g) - off, 4),
+                        'args': {'items': [dict({x: it[x] for x in ('player', 'text', 'tone', 'size', 'dy', 'z') if x in it}, t0=round(a0 - off, 4), t1=round(a1 - off, 4)) for _, a0, a1, it in g]}}
+                       for k, g in ((k, [q for q in pins if q[0] == k]) for k in sorted({q[0] for q in pins}))] +
+                      [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
             'learn': {'source': os.path.relpath(os.path.abspath(a.props), REPO) if os.path.abspath(a.props).startswith(REPO) else os.path.abspath(a.props),
                       'id': ep.get('id'), 'offset': off, 'frames': ends[sel[-1]] - start[sel[0]], 'firstFrame': start[sel[0]]}}
     if a.px != 1:
