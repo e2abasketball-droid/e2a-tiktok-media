@@ -16,7 +16,11 @@ Reading: same lesson, same voice take (V5 mix, never regenerate), same tactics a
   Use: overrides {"arena": {"farBasket": true}}. Test still: bodies.py on e2al5-trap1 works on the old play JSON (31 s, final ball errors 0, 4 overlap frames).
 - Open for full court: DOF of tacticalV21 blurs the far ends of a 35 m camera (Learn needs focus off / wide range); far end has no photographers/tunnels (near end only).
 
-## Status
-- [x] full-court check + far basket (commit on claude/project-thread-uqi4by)
-- [ ] bridge commit from 001
-- [ ] full render (cloud), QC, masters PR
+## Status (24 Dec 00:30Z)
+- [x] full-court check + far basket (8366adfa) + full-court floor canvas (65652c44)
+- [x] bridge 76rupw dd456010 merged; whole-episode sheet (--step 60, 252 frames) OK: cameras/timing/2D layer match V5
+- Bridge run: python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-005/e2al005.props.json --out /tmp/e005 --mix /tmp/e2al5/mix.final.wav
+  --no-bodies --anim /tmp/gev2u/anim --overrides '{"again": "E2A Learn V5 lesson: the same play is shown again on purpose (roles, mistakes, game possessions), each with its own badge"}'
+  (without `again` the reel replay lint FAILs 35 shots and stops the export)
+- Measured 2.5-5 s/frame on this episode (cloud, 4 cores) -> full 15,094 fr ~ 10-15 h.
+- Waiting: pins (79)/freeze/rewind in the bridge (001), V3 decision ~05:00Z. Then full render, QC, mux V5 AAC (stream copy), masters PR.
