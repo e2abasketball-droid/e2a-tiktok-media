@@ -1,0 +1,49 @@
+{
+ "id": "E2AL-015-V3-patch",
+ "note": "E2AL-015 V3 (owner review 20 Dec 2026): new lines only, ONE Nathaniel take (eleven_v4, no voice settings, tag per line). keys = V3 script line index.",
+ "keys": [
+  27,
+  28,
+  35,
+  37,
+  45,
+  46,
+  49,
+  50
+ ],
+ "lines": [
+  [
+   "tag:calm, clear coaching tone",
+   "When the drive goes middle, his defender steps up to stop it."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "That is the moment. Cut along the baseline, behind his back, and the wing drops to fill the corner."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Baseline drive. The corner stays in the corner. If his defender helps, the pass back to the corner is an open three."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "If the help comes from the weak side, the corner never cuts along the baseline, into the driver's path. He rises into the middle, behind the helper, and the wing drops to fill his corner."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The drive goes baseline. The corner stays home, the top slides behind, and the weak-side corner rises into the middle, behind his helper."
+  ],
+  [
+   "tag:slower, confident teaching",
+   "Watch the left wing. When the corner leaves, he drops and fills it. A corner never stays empty."
+  ],
+  [
+   "tag:clear, decisive",
+   "Poor timing. The corner cuts before the helper commits. His defender goes with him, and the corner is left empty."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The right way: wait for the help, cut behind it, and refill the corner."
+  ]
+ ],
+ "flow": "lines"
+}

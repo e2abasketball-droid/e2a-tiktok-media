@@ -226,9 +226,12 @@ def build(words, voice, music=None):
         {'text': 'Timing', 'at': r3(W(1, 'timing') - 0.05)}, {'text': 'Spacing', 'at': r3(W(1, 'spacing') - 0.05)},
         {'text': 'Reading your defender', 'at': r3(W(1, 'reading') - 0.05), 'tone': 'white'}])
     t0, t1 = seg(2)
-    clip('01-hold', t0, t1, 'g2', [(t0, g2['drive'] - 0.3), (t1 - 0.2, g2['layup_in'] + 0.3)], same(CAM_MAIN, t0, t1),
-         markers(t0, t1) + [ring('O3', W(2, 'Sometimes') - 0.1, t1, GOLD, 1.0, True), ring('X3', W(2, 'Sometimes') - 0.1, t1, WHITE, 0.9)],
-         [pin('O3', 'HOLDS HIS SPOT', W(2, 'Sometimes'), t1, 'gold')])
+    # V3 (owner 20 Dec, item 3): the only player who keeps his spot during a drive is the corner, when staying is right
+    mcn = M['pencorner']
+    clip('01-hold', t0, t1, 'pencorner', [(t0, mcn['drive'] - 0.3), (t1 - 0.2, mcn['shot_in'] + 0.3)], same(CAM_MAIN, t0, t1),
+         markers(t0, t1) + [ring('O4', W(2, 'Sometimes') - 0.1, t1, GOLD, 1.0, True), ring('X4', W(2, 'Sometimes') - 0.1, t1, WHITE, 0.9)]
+         + passes('pencorner', 0, 99, t0, t1),
+         [pin('O4', 'STAYS IN THE CORNER', W(2, 'Sometimes'), t1, 'gold')])
     item('caption', S(2), W(2, 'Sometimes') - 0.1, text='MOVING ALL THE TIME ≠ MOVING WELL', tone='white')
     item('caption', W(2, 'Sometimes'), t1, text='SOMETIMES THE BEST MOVE IS TO STAY STILL')
 
@@ -261,7 +264,7 @@ def build(words, voice, music=None):
         {'play': 'bd', 't0': 0.0, 't1': mb['layup'], 'label': 'DENIES', 'sub': 'backdoor', 'tone': 'gold', 'ring': ['O2', 'X2'], 'trail': 1.2},
         {'play': 'vcut', 't0': 0.3, 't1': mv_['p_wing_c'] + 0.3, 'label': 'STRAIGHT UP', 'sub': 'V-cut', 'tone': 'gold', 'ring': ['O2', 'X2'], 'trail': 1.2},
         {'play': 'sag', 't0': 0.0, 't1': ms['shot'], 'label': 'SAGS', 'sub': 'stay wide and catch', 'tone': 'gold', 'ring': ['O2', 'X2'], 'trail': 1.2}],
-        note='Your defender tells you which one.')
+        note='Your defender tells you which one.', labelPx=19)
 
     # =========================================================================================== 03 V-CUT
     chapter(3, 8, 'THE V-CUT', 'Walk him in. Explode out.')
@@ -296,7 +299,7 @@ def build(words, voice, music=None):
     t0, t1 = seg(14)
     clip('04-step', t0, t1, 'bd', [(t0, 0.3), (W(14, 'step'), 0.5), (t1, mb['plant'])], same(CAM_R, t0, t1),
          markers(t0, t1) + [proute('O2', 0.5, mb['plant'], 0.4, mb['plant']), ring('X2', W(14, 'commits') - 0.2, t1, RED, 1.0, True)])
-    item('caption', S(14), W(14, 'Take') - 0.1, text='HE JUMPS INTO THE PASSING LANE', tone='white')
+    item('caption', S(14), W(14, 'Take') - 0.1, text='HE JUMPS INTO THE LANE', tone='white')
     item('caption', W(14, 'Take'), t1, text='A STEP UP · SO HE COMMITS')
     t0, t1 = seg(15)
     clip('04-cut', t0, t1, 'bd', [(t0, mb['plant'] - 0.05), (t1, mb['p_bd'] + 0.25)], [key(t0, push(CAM_R, 0.95)), key(t1, push(CAM_R, 0.92), 'linear')],
@@ -359,17 +362,20 @@ def build(words, voice, music=None):
     mv('blcut', 0.0, 0.3, t0, t1, same(CAM_BL, t0, t1), markers(t0, t1) + [ring('O5', W(26, 'weak-side'), t1, GOLD, 1.0, True)], sid='07-corner')
     item('caption', W(26, 'weak-side'), t1, text='THE WEAK-SIDE CORNER · THE HARDEST PLAYER TO GUARD')
     t0, t1 = seg(27)
-    clip('07-head', t0, t1, 'blcut', [(t0, 0.3), (W(27, 'turns'), mc['headturn']), (t1, mc['cut'] - 0.1)], same(CAM_BL, t0, t1),
-         markers(t0, t1) + [ring('X5', W(27, 'turns') - 0.1, t1, RED, 1.0, True), path([(0.85, 8.3), (1.55, 6.55), (1.4, 4.7)], S(27), t1, GOLD)])
-    item('caption', S(27), t1, text='THE BALL GOES MIDDLE · HIS DEFENDER TURNS HIS HEAD')
+    clip('07-head', t0, t1, 'blcut', [(t0, 0.3), (W(27, 'steps'), mc['headturn']), (t1, mc['cut'] - 0.1)], same(CAM_BL, t0, t1),
+         markers(t0, t1) + [ring('X5', W(27, 'steps') - 0.1, t1, RED, 1.0, True), path([(4.95, 6.9), (4.15, 6.15), (2.75, 5.05), (1.35, 4.05)], S(27), t1, GOLD, 'O2')])
+    item('caption', S(27), t1, text='MIDDLE DRIVE FROM THE 45 · HIS DEFENDER STEPS UP TO STOP IT')
     t0, t1 = seg(28)
-    clip('07-cut', t0, t1, 'blcut', [(t0, mc['cut'] - 0.1), (t1, mc['p_cut'] + 0.1)], [key(t0, CAM_BL), key(t1, push(CAM_BL, 0.93), 'linear')],
-         markers(t0, t1) + [proute('O5', mc['cut'], mc['gather'], mc['cut'] - 0.1, mc['p_cut'] + 0.3)])
-    item('caption', S(28), t1, text='THAT IS THE MOMENT · CUT BEHIND HIS BACK')
+    clip('07-cut', t0, t1, 'blcut', [(t0, mc['cut'] - 0.1), (W(28, 'wing'), mc['fill'] + 0.2), (t1, mc['p_cut'] + 0.1)], [key(t0, CAM_BL), key(t1, push(CAM_BL, 0.96), 'linear')],
+         markers(t0, t1) + [proute('O5', mc['cut'], mc['gather'], mc['cut'] - 0.1, mc['p_cut'] + 0.3),
+                            proute('O3', mc['fill'], mc['p_cut'] + 0.4, mc['fill'], mc['p_cut'] + 0.4, WHITE),
+                            glow(-6.65, 1.5, W(28, 'corner') - 0.3, t1, 1.0)])
+    item('caption', S(28), W(28, 'and') - 0.1, text='THAT IS THE MOMENT · CUT BEHIND HIS BACK')
+    item('caption', W(28, 'and'), t1, text='THE WING DROPS · THE CORNER STAYS FILLED')
     t0, t1 = seg(29)
     clip('07-arrive', t0, t1, 'blcut', [(t0, mc['p_cut'] - 0.1), (t1 - 0.2, DUR['blcut'])], same(CAM_BL, t0, t1),
          markers(t0, t1) + passes('blcut', 0, 99, t0, t1) + [ring('O1', S(29), W(29, 'Too'), GOLD, 0.9)])
-    item('caption', S(29), W(29, 'Too') - 0.1, text='ARRIVE WHEN THE DRIVER CAN SEE YOU')
+    item('caption', S(29), W(29, 'Too') - 0.1, text='ARRIVE IN THE DRIVER\'S VIEW')
     item('caption', W(29, 'Too'), t1, text='TOO EARLY → THE HELP IS STILL THERE', tone='white')
 
     # =========================================================================================== 08 RELOCATION
@@ -398,26 +404,39 @@ def build(words, voice, music=None):
 
     # =========================================================================================== 09 PENETRATION
     chapter(9, 34, 'MOVING DURING PENETRATION', 'The drive changes every spot.')
-    mp, md = M['penbl'], M['drift']
-    BL = [(5.0, 5.4), (4.55, 3.4), (3.3, 1.7)]
+    mp, md, mk = M['penbl'], M['drift'], M['pencorner']
+    BLC = [(5.0, 5.4), (4.6, 3.6), (4.2, 2.75)]
     t0, t1 = seg(34)
-    mv('penbl', 0.0, 0.45, t0, t1, same(CAM_MAIN, t0, t1), markers(t0, t1) + [path([(4.95, 6.9)] + BL, W(34, 'drive'), t1, GOLD, 'O2')], sid='09-intro')
+    mv('pencorner', 0.0, 0.45, t0, t1, same(CAM_MAIN, t0, t1), markers(t0, t1) + [path([(4.95, 6.9)] + BLC, W(34, 'drive'), t1, GOLD, 'O2')], sid='09-intro')
     item('caption', W(34, 'drive'), t1, text='THE DRIVE CHANGES EVERY SPOT')
     t0, t1 = seg(35)
-    clip('09-lift', t0, t1, 'penbl', [(t0, 0.45), (t1, mp['help'] + 0.7)], same(CAM_MAIN, t0, t1),
-         markers(t0, t1) + [proute('O4', mp['lift'], mp['lift'] + 2.0, mp['lift'], mp['help'] + 0.8), ring('O4', W(35, 'corner'), t1, GOLD, 1.0, True)])
-    item('caption', S(35), t1, text='BASELINE DRIVE · THE CORNER LIFTS BEHIND THE BALL')
+    # V3 (owner 20 Dec, item 6): the strong-side corner does NOT lift; his defender helps -> pass back to the corner, open three
+    clip('09-lift', t0, t1, 'pencorner', [(t0, 0.45), (W(35, 'helps'), mk['help'] + 0.15), (t1 - 0.2, mk['shot_in'] + 0.3)], same(CAM_MAIN, t0, t1),
+         markers(t0, t1) + [ring('O4', W(35, 'corner'), t1, GOLD, 1.0, True), ring('X4', W(35, 'helps') - 0.2, W(35, 'pass') + 0.3, RED, 1.0, True)]
+         + passes('pencorner', 0, 99, t0, t1),
+         [pin('O4', 'STAYS IN THE CORNER', W(35, 'corner'), W(35, 'helps') - 0.1, 'gold'), pin('O4', 'OPEN THREE', W(35, 'open'), t1, 'gold')])
+    item('caption', S(35), W(35, 'If') - 0.1, text='BASELINE DRIVE · THE CORNER STAYS IN THE CORNER')
+    item('caption', W(35, 'If'), t1, text='HIS DEFENDER HELPS → PASS BACK TO THE CORNER', sub='open three')
     t0, t1 = seg(36)
-    clip('09-slide', t0, t1, 'penbl', [(t0, 0.45), (t1, mp['help'] + 0.6)], same(CAM_MAIN, t0, t1),
-         markers(t0, t1) + [proute('O1', mp['slide'], mp['slide'] + 1.6, mp['slide'], mp['help'] + 0.7), ring('O1', W(36, 'top'), t1, GOLD, 1.0, True)])
+    clip('09-slide', t0, t1, 'pencorner', [(t0, 0.45), (t1, mk['help'] + 0.6)], same(CAM_MAIN, t0, t1),
+         markers(t0, t1) + [proute('O1', mk['slide'], mk['slide'] + 1.6, mk['slide'], mk['help'] + 0.7), ring('O1', W(36, 'top'), t1, GOLD, 1.0, True)])
     item('badge', S(36) - 0.1, t1, text='REPLAY', tone='white')
     item('caption', S(36), t1, text='THE TOP SLIDES BEHIND THE DRIVE · SAFETY OUTLET')
     t0, t1 = seg(37)
-    clip('09-cut', t0, t1, 'penbl', [(t0, mp['help'] - 0.4), (W(37, 'helps'), mp['help'] + 0.1), (t1 - 0.2, mp['layup_in'] + 0.4)], same(CAM_BL, t0, t1),
-         markers(t0, t1) + [ring('O5', S(37), t1, GOLD, 1.0), ring('X5', W(37, 'helps') - 0.1, W(37, 'cut') + 0.4, RED, 1.0, True),
-                            proute('O5', mp['cut'], mp['gather'], mp['cut'] - 0.1, mp['layup'])] + passes('penbl', 0, 99, t0, t1))
-    item('caption', S(37), W(37, 'helps') - 0.1, text='THE WEAK-SIDE CORNER READS HIS MAN')
-    item('caption', W(37, 'helps'), t1, text='HE HELPS → BASELINE CUT')
+    # V3 (owner 20 Dec, items 3 and 7): weak-side help on a baseline drive -> the corner rises into the middle (between the
+    # restricted-area arc and the free-throw line), never along the baseline into the driver's path; O3 fills the corner
+    clip('09-cut', t0, t1, 'penbl', [(t0, mp['help'] - 0.6), (W(37, 'never'), mp['help'] + 0.05), (W(37, 'rises'), mp['cut'] + 0.1),
+                                     (W(37, 'wing'), mp['fill'] + 0.5), (t1 - 0.2, mp['shot_in'] + 0.3)], same(CAM_BL, t0, t1),
+         markers(t0, t1) + [ring('X5', S(37), W(37, 'rises'), RED, 1.0, True),
+                            {**path([(-6.7, 1.3), (-3.4, 0.85), (0.8, 1.2)], None, None, RED, 'O5'), 'from': W(37, 'never'), 'to': W(37, 'He') - 0.1},
+                            {**blocked(-1.6, 1.0, None, None), 'from': W(37, 'baseline'), 'to': W(37, 'He') - 0.1},
+                            proute('O5', mp['cut'], mp['p_cut_c'], mp['cut'] - 0.1, mp['p_cut'] + 0.3),
+                            space(-1.0, 4.1, W(37, 'middle') - 0.2, W(37, 'wing'), 1.1),
+                            ftext('ARC → FREE-THROW LINE', -1.0, 5.2, W(37, 'middle') - 0.2, W(37, 'wing') + 0.4, 0.42, GOLD),
+                            proute('O3', mp['fill'], mp['p_cut'] + 0.6, mp['fill'], mp['p_cut'] + 0.6, WHITE),
+                            glow(-6.65, 1.45, W(37, 'corner', 1) - 0.4, t1, 1.0)] + passes('penbl', 0, 99, t0, t1))
+    item('caption', S(37), W(37, 'He') - 0.1, text='WEAK-SIDE HELP · NO BASELINE CUT INTO THE DRIVER\'S PATH', tone='red')
+    item('caption', W(37, 'He'), t1, text='RISE INTO THE MIDDLE · BEHIND THE HELPER', sub='the wing drops and fills the corner')
     t0, t1 = seg(38)
     clip('09-drift', t0, t1, 'drift', [(t0, 0.0), (t1 - 0.2, md['shot_in'] + 0.4)], same(CAM_MAIN, t0, t1),
          markers(t0, t1) + [path([(0.0, 9.05), (1.2, 7.8), (1.85, 5.9), (1.9, 4.5)], S(38), W(38, 'drifts'), GOLD),
@@ -459,23 +478,26 @@ def build(words, voice, music=None):
          markers(t0, t1) + passes('g1', 7, 99, t0, t1) + [ring('X1', S(43), W(43, 'corner', 1), RED, 1.0, True), ring('O1', W(43, 'corner', 1), t1, GOLD, 1.0, True)])
     item('caption', S(43), t1, text='THE CORNER DEFENDER HELPS · THE CORNER STAYED DEEP → OPEN')
     t0, t1 = seg(45)
-    clip('10-r2a', t0, t1, 'g2', [(t0, g2['drive'] - 0.2), (W(45, 'weak-side'), g2['cut'] + 0.2), (t1, g2['layup_in'] + 0.3)], same(CAM_MAIN, t0, t1),
-         markers(t0, t1) + passes('g2', 3, 99, t0, t1) + [
-             proute('O4', g2['lift'], g2['lift'] + 2.0, g2['lift'], g2['help'] + 1.0), proute('O1', g2['slide'], g2['slide'] + 1.6, g2['slide'], g2['help'] + 1.0),
-             proute('O5', g2['cut'], g2['gather'], g2['cut'] - 0.1, g2['layup']), ring('X5', W(45, 'helper.') - 0.3, t1, RED, 1.0)])
+    clip('10-r2a', t0, t1, 'g2', [(t0, g2['drive'] - 0.2), (W(45, 'weak-side'), g2['cut'] + 0.2), (t1, g2['shot_in'] + 0.3)], same(CAM_MAIN, t0, t1),
+         markers(t0, t1) + passes('g2', 1, 99, t0, t1) + [
+             ring('O4', W(45, 'stays'), W(45, 'slides') + 0.6, GOLD, 1.0), proute('O1', g2['slide'], g2['slide'] + 1.6, g2['slide'], g2['help'] + 1.0),
+             proute('O5', g2['cut'], g2['p_cut_c'], g2['cut'] - 0.1, g2['p_cut'] + 0.3), ring('X5', W(45, 'helper.') - 0.6, t1, RED, 1.0),
+             space(-1.0, 4.1, W(45, 'middle') - 0.3, t1, 1.1)])
     item('badge', S(45) - 0.1, seg(46)[1] - 0.1, text='TACTICAL REPLAY')
-    item('caption', S(45), t1, text='BASELINE DRIVE · LIFT · SLIDE BEHIND · CUT BEHIND THE HELP')
+    item('caption', S(45), t1, text='BASELINE DRIVE · CORNER STAYS · SLIDE BEHIND · RISE INTO THE MIDDLE')
     t0, t1 = seg(46)
-    clip('10-r2b', t0, t1, 'g2', [(t0, g2['drive'] + 0.2), (t1 - 0.2, DUR['g2'])], same(CAM_MAIN, t0, t1),
-         markers(t0, t1) + [ring('O3', S(46), t1, GOLD, 1.0, True), ring('X3', W(46, 'defender'), t1, WHITE, 0.95), sep('O3', 'X3', W(46, 'defender'), t1)],
-         [pin('O3', 'HOLDS HIS SPOT', W(46, 'holds'), t1, 'gold')])
-    item('caption', S(46), W(46, 'That') - 0.1, text='HIS DEFENDER IS NOT HELPING → HE HOLDS')
-    item('caption', W(46, 'That'), t1, text='HOLDING IS A DECISION TOO')
+    # V3 (owner 20 Dec, item 8): the left wing does NOT hold his spot: he drops into the corner the weak-side corner left
+    clip('10-r2b', t0, t1, 'g2', [(t0, g2['cut'] - 0.3), (W(46, 'drops'), g2['fill'] + 0.3), (t1 - 0.2, DUR['g2'])], same(CAM_MAIN, t0, t1),
+         markers(t0, t1) + [ring('O3', S(46), t1, GOLD, 1.0, True), proute('O3', g2['fill'], DUR['g2'], g2['fill'] - 0.1, DUR['g2']),
+                            glow(-6.65, 1.45, W(46, 'fills') - 0.2, t1, 1.0)],
+         [pin('O3', 'FILLS THE CORNER', W(46, 'fills'), t1, 'gold')])
+    item('caption', S(46), W(46, 'A') - 0.1, text='THE CORNER LEAVES → THE WING DROPS AND FILLS IT')
+    item('caption', W(46, 'A'), t1, text='A CORNER NEVER STAYS EMPTY')
 
     # =========================================================================================== 11 COMMON MISTAKES
     chapter(11, 47, 'COMMON MISTAKES', 'The mistake → the right way.')
     MIST = [(47, 'blind', 'sag', 'CUTTING WITHOUT READING THE DEFENDER', 'HE SAGS → STAY WIDE AND CATCH', ['X2'], ['O2']),
-            (49, 'blearly', 'blcut', 'POOR TIMING: THE CUT ARRIVES TOO EARLY', 'CUT WHEN THE PASSER CAN DELIVER', ['X5'], ['O5']),
+            (49, 'blearly', 'blcut', 'TOO EARLY: NO HELP YET · CORNER LEFT EMPTY', 'WAIT FOR THE HELP · CUT BEHIND IT · REFILL THE CORNER', ['X5', 'O3'], ['O5', 'O3']),
             (51, 'rel-occ', 'rel-thru', 'CUTTING INTO OCCUPIED SPACE', 'FILL THE EMPTY SPACE', ['X4'], ['O1']),
             (53, 'rel-stand', 'rel-gng', 'STANDING STILL AFTER PASSING', 'PASS, THEN CUT OR RELOCATE', ['X1'], ['O1']),
             (55, 'lane', 'drift', "MOVING INTO A TEAMMATE'S DRIVING LANE", 'CLEAR THE LANE · READY FOR THE KICK-OUT', ['X2'], ['O2'])]
@@ -514,7 +536,9 @@ def build(words, voice, music=None):
     chs = [cut['ch%d' % n] for n in range(1, 13)]
     for n in range(1, 13):
         first = FIRST[n - 1]
-        item('tag', S(first) + 1.0, (chs[n] if n < 12 else cut['outro']) - 0.1, n=n, title=CHAPTERS[n - 1])
+        if n == 12:
+            continue    # V2 (C-015-2 S-CONTRAST): the chapter-12 tag sat entirely under the summary card (ghost at 1.06:1)
+        item('tag', S(first) + 1.0, chs[n] - 0.1, n=n, title=CHAPTERS[n - 1])
     item('legend2', S(0) + 0.3, cut['ch12'], off='OFFENSE 1–5', **{'def': 'DEFENSE X1–X5 · MAN-TO-MAN'})
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
@@ -528,6 +552,16 @@ def build(words, voice, music=None):
     chapters = [{'n': 0, 'title': 'Intro', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(2, 13)]
     meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
             'cams': {'MAIN': CAM_MAIN, 'PANEL': CAM_PANEL, 'R': CAM_R, 'BL': CAM_BL, 'SUM': CAM_SUM}}
+    # SYS-7 (V2, 2026-12-13): reading time. A caption / point stays up at least words / 3.3 + 0.6 s: its 'to' is extended
+    # up to the next item of the same type ('from' = voice anchor never moves); anything still short fails the build
+    for typ in ('caption', 'point'):
+        its = sorted([x for x in learn if x['type'] == typ], key=lambda x: x['from'])
+        for i, x in enumerate(its):
+            need = len((x.get('text', '') + ' ' + x.get('sub', '')).split()) / 3.3 + 0.6
+            if x['to'] - x['from'] < need:
+                nxt = its[i + 1]['from'] - 0.05 if i + 1 < len(its) else END
+                x['to'] = r3(min(x['from'] + need, max(x['to'], nxt)))
+            assert x['to'] - x['from'] >= need - 0.02, ('SYS-7 reading time', typ, x['from'], x.get('text'))
     return {'episode': ep, 'learn': learn}, meta
 
 

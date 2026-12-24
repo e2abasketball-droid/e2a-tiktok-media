@@ -172,7 +172,7 @@ def blind(pid, title):
 
 
 # =================================================================================================== L-CUT (ch 5)
-LC_AL = A(FIVE_OUT, O2=(2.4, 1.75))
+LC_AL = A(FIVE_OUT, O2=(2.75, 1.75))     # V2 SYS-1: on the block mark, outside the lane line
 
 
 def lcut(pid, title, deny=False):
@@ -180,9 +180,11 @@ def lcut(pid, title, deny=False):
     back), then cuts sharply out to the wing (90 degrees) -> pass. deny=True: X2 jumps over the top to deny at the
     elbow -> plant, back to the rim, bounce pass, layup."""
     p = P(pid=pid, title=title, al=LC_AL, roles={'O2': 'Cutter (block)'})
-    place(p, 'X2', straight_at((2.4, 1.75), TOP))
+    # V2 (SYS-1): the lane lines belong to the restricted area: O2 starts on the block mark and walks up just OUTSIDE the
+    # lane line (|x| >= 2.75), not on it (V1 was 4.9-5.7 s inside)
+    place(p, 'X2', straight_at((2.75, 1.75), TOP))
     place(p, 'X4', (4.75, 2.45))
-    p.walk('O2', 0.5, [(2.45, 3.4), (2.5, 5.2)], tag='walks up the lane line')
+    p.walk('O2', 0.5, [(2.8, 3.4), (2.85, 5.2)], tag='walks up the lane line')
     p.mark('up', 0.5)
     te = p.m['O2'].t
     p.mark('elbow', te)
@@ -231,40 +233,68 @@ def cut45(pid, title):
 
 
 # =================================================================================================== BASELINE CUT (ch 7)
+# V3 (owner review 20 Dec, items 4 and 9): the weak-side baseline cut is taught on a MIDDLE drive from the 45 (never on a
+# baseline drive, where the same cut would run into the driver's path): O2 drives middle from the right wing, X5 steps up
+# from the left corner to stop the drive, O5 attacks his back along the baseline, O3 drops into the corner O5 left, the
+# driver has a passing line to the cutter. Strong side: O4 stays in the right corner (the corner stays filled), O1 slides
+# from the top to the left slot (fills behind the drive, stays in the driver's vision).
+MID45 = [(4.15, 6.15), (2.75, 5.05), (1.35, 4.05)]
+
+
 def blcut(pid, title, early=False):
-    """five-out: O1 drives the right gap. X5 (left corner) turns his head and steps into help -> O5 cuts along the
-    baseline behind him and arrives when the driver can see him -> bounce pass, layup.
-    early=True (MISTAKE poor timing): O5 cuts before the drive commits: X5 is still home, goes with him, no pass."""
-    p = P(pid=pid, title=title, roles={'O5': 'Weak-side corner (cutter)'})
+    """early=True (MISTAKE #2, poor timing): O5 cuts before X5 has committed to the drive: X5 is still home and goes with
+    him, the help never leaves the paint, O3 stays on the wing (the left corner is left empty), no pass: the drive dies and
+    O2 dribbles back out."""
+    al = dict(FIVE_OUT, ball='O2')
+    p = P(pid=pid, title=title, al=al, roles={'O2': 'Driver (45)', 'O5': 'Weak-side corner (cutter)', 'O3': 'Left wing (fills the corner)'})
     t_go = 0.6
     p.dribble_to(t_go)
-    end = p.drive('O1', t_go, [(0.85, 8.3), (1.55, 6.55), (1.4, 4.7)], t_go + 1.7, 'run')
     p.mark('drive', t_go)
-    p.lmove('X1', t_go + 0.14, [(0.15, 7.55), (0.8, 5.5)], 'run', tag='beaten, chases')
-    p.lmove('X3', t_go + 0.7, [(-2.9, 6.1)], 'shuffle', tag='sinks')
-    p.lmove('X2', t_go + 0.5, [(3.0, 6.0)], 'shuffle', tag='gap')
+    p.lmove('X1', t_go + 0.45, [(0.4, 6.6)], 'shuffle', tag='sinks into the gap')
     if not early:
-        p.help('X5', t_go + 0.6, (-0.95, 3.8), 'run')
-        p.mark('headturn', t_go + 0.6)
-        tcut = t_go + 0.95
-        p.lmove('O5', tcut, [(-5.6, 0.95), (-3.2, 0.75), (-0.95, 1.0)], 'cut', tag='baseline cut, behind his back')
+        end = p.drive('O2', t_go, MID45, t_go + 1.75, 'run')
+        p.follow('X2', 'O2', t_go + 0.1, end + 0.5, stance='trail', lag=0.3)
+        p.lmove('O1', t_go + 0.3, [(-1.4, 8.95), (-2.75, 8.45)], 'jog', tag='slides away to the left slot')
+        p.mark('slide', t_go + 0.3)
+        p.lmove('X4', t_go + 0.5, [(5.75, 2.0)], 'adjust', tag='stays home: the right corner is filled')
+        # X5 leaves the corner and steps up into the driver's path
+        th = t_go + 0.7
+        p.help('X5', th, (-0.35, 3.55), 'run')
+        p.mark('headturn', th)
+        p.mark('help', th)
+        p.lmove('X3', th + 0.1, [(-3.2, 5.7)], 'shuffle', tag='sinks')
+        tcut = th + 0.3
+        p.lmove('O5', tcut, [(-5.7, 0.95), (-3.3, 0.72), (-1.05, 1.0)], 'cut', tag='baseline cut, behind his back')
         p.mark('cut', tcut)
-        tc = max(p.catch_on_run('O5', tcut, (-0.55, 1.4), 2.4), end + 0.75)
-        c = p.lead_pass('O1', 'O5', tc, style='bounce', mark='p_cut')
-        p.lmove('X5', c - 0.2, [(-0.7, 2.35)], 'run', tag='turns back, too late')
+        # O3 drops from the left wing into the corner O5 has just left
+        p.lmove('O3', tcut + 0.25, [(-5.9, 4.6), (-6.65, 1.5)], 'jog', tag='drops into the empty corner')
+        p.mark('fill', tcut + 0.25)
+        p.lmove('X3', tcut + 0.6, [(-4.8, 3.1)], 'shuffle', tag='between the ball and the corner')
+        tc = max(p.catch_on_run('O5', tcut, (-0.55, 1.4), 2.4), end + 0.55)
+        c = p.lead_pass('O2', 'O5', tc, style='bounce', mark='p_cut')
+        p.lmove('X5', c - 0.2, [(-0.75, 2.35)], 'run', tag='turns back, too late')
         p.layup('O5', c, finish=(-0.55, 1.4))
-        p.claim(type='open', player='O5', at='p_cut_c', min=0.9, says='baseline cut behind the helper')
+        p.claim(type='open', player='O5', at='p_cut_c', min=0.9, says='baseline cut behind the helper, the corner refilled')
         return reg(p)
-    # early: the cut starts before the drive, X5 is still home and goes with him
-    p.lmove('O5', 0.25, [(-5.6, 0.95), (-3.2, 0.75), (-1.2, 0.85)], 'cut', tag='cuts too early')
+    # early: O5 cuts while the drive is only starting; X5 is still home and goes with him; O3 stays on the wing
+    end = p.drive('O2', t_go, MID45[:2] + [(1.75, 4.55)], t_go + 1.6, 'run')
+    p.follow('X2', 'O2', t_go + 0.1, end + 0.1, stance='trail', lag=0.3)
+    p.lmove('O1', t_go + 0.3, [(-1.4, 8.95), (-2.75, 8.45)], 'jog', tag='slides away to the left slot')
+    p.lmove('X4', t_go + 0.5, [(5.75, 2.0)], 'adjust', tag='stays home')
+    p.lmove('O5', 0.25, [(-5.7, 0.95), (-3.3, 0.75), (-1.3, 0.9)], 'cut', tag='cuts too early')
     p.mark('cut', 0.25)
-    p.follow('X5', 'O5', 0.0, 3.0, stances=[(0.0, 'straight'), (0.45, 'trail'), (1.45, ('help', (-1.85, 2.15))), (2.3, ('help', (-1.0, 2.65)))], lag=0.25)
+    p.follow('X5', 'O5', 0.0, 3.0, stances=[(0.0, 'straight'), (0.45, 'trail'), (1.45, ('help', (-1.4, 2.4))), (2.3, ('help', (-0.6, 3.1)))], lag=0.25)
     p.mark('early', p.m['O5'].t)
-    p.lmove('O5', p.m['O5'].t + 0.4, [(-2.6, 0.9)], 'jog', tag='stuck under the rim')
-    t = r3(end + 0.05)
-    p.hold_to(t + 1.2)
+    p.lmove('X3', t_go + 0.8, [(-3.4, 5.5)], 'shuffle', tag='sinks: nobody behind him')
+    p.lmove('O3', t_go + 0.9, [(-5.05, 7.05)], 'adjust', tag='stays on the wing: the corner is empty')
+    p.lmove('O5', p.m['O5'].t + 0.25, [(-3.05, 0.95)], 'jog', tag='stuck, back out to the short corner')
     p.mark('stuck', end)
-    return reg(p, end=t + 1.5)
+    t_out = r3(end + 0.15)
+    p.dribble_to(t_out)
+    d_end = p.dribble('O2', t_out, r3(t_out + 0.9), [(3.1, 6.2)], 'jog', mark='o2_out')
+    p.follow('X2', 'O2', r3(t_out + 0.2), r3(d_end + 0.6), stance='straight', lag=0.3)
+    p.hold_to(r3(d_end + 0.8))
+    return reg(p, end=r3(d_end + 1.2))
 
 
 # =================================================================================================== RELOCATION (ch 8)
@@ -329,40 +359,75 @@ def reloc(pid, title, variant):
 
 
 # =================================================================================================== PENETRATION (ch 9)
-def pen_bl(pid, title, entry=False):
-    """five-out, ball on the right wing (O2). Baseline drive: O4 (corner) lifts to the wing behind the ball, O1 (top)
-    slides behind the drive to the right slot as a safety outlet, O5 (weak-side corner) reads X5: he helps -> baseline
-    cut -> pass -> layup. O3 (left wing) holds his spot: X3 is not helping (he stays home on the wing)."""
+BL = [(5.0, 5.4), (4.55, 3.4), (3.4, 1.85)]
+# V3 (owner review 20 Dec, items 3, 6, 7, 8): on a BASELINE drive the corners stay filled. The strong-side corner (O4) stays
+# home: if his defender helps, the pass back to the corner is an open three. The weak-side corner never cuts along the
+# baseline (that is the driver's path): if his defender helps at the rim, he rises into the middle, into the space between
+# the restricted-area arc and the free-throw line, behind the helper, and the left wing (O3) drops into the corner he left.
+RISE = [(-5.75, 1.75), (-3.6, 2.95), (-1.2, 3.95)]
+
+
+def pen_bl(pid, title, entry=False, variant='rise'):
+    """five-out, ball on the right wing (O2), baseline drive.
+      corner  X4 leaves the corner to stop the drive -> O4 stayed deep in the corner -> pass back to the corner, open three.
+              Weak side: X5 stays home, so O5 holds the corner (already correct); O1 slides behind the drive to the right
+              slot, O3 lifts to the top behind him.
+      rise    X5 helps at the rim -> O5 rises into the middle behind him (between the arc and the free-throw line), O3
+              drops into the left corner, O2 passes to O5 -> short jumper. X4 stays home: O4 holds the right corner;
+              O1 slides behind the drive to the right slot."""
     al = FIVE_OUT if entry else dict(FIVE_OUT, ball='O2')
-    p = P(pid=pid, title=title, al=al, roles={'O3': 'Left wing (holds)', 'O5': 'Weak-side corner (cutter)'})
+    roles = {'O4': 'Right corner (stays)', 'O5': 'Weak-side corner', 'O3': 'Left wing'}
+    p = P(pid=pid, title=title, al=al, roles=roles)
     t_go = 0.55
     if entry:
         c0 = p.pass_('O1', 'O2', 0.6, mark='p_entry')
         p.settle(0.6, 'O2', onball='O2')
         t_go = r3(c0 + 0.85)
     p.dribble_to(t_go)
-    BL = [(5.0, 5.4), (4.55, 3.4), (3.3, 1.7)]
-    end = p.drive('O2', t_go, BL, t_go + 2.0, 'run')
+    # corner variant: X4 steps up and meets the drive higher, so the driver stops sooner (no body-through-body)
+    path = BL if variant != 'corner' else [(5.0, 5.4), (4.6, 3.6), (4.2, 2.75)]
+    end = p.drive('O2', t_go, path, t_go + (2.0 if variant != 'corner' else 1.75), 'run')
     p.mark('drive', t_go)
-    p.lmove('X2', t_go + 0.14, [(4.05, 5.75), (3.75, 3.9), (3.35, 2.85)], 'run', tag='beaten baseline, chases')
-    p.lmove('O4', t_go + 0.05, [(6.8, 3.2), (6.55, 5.4), (5.6, 7.1)], 'jog', tag='lift')
-    p.mark('lift', t_go + 0.05)
-    p.lmove('X4', t_go + 0.35, [(5.4, 3.3), (5.1, 4.6)], 'shuffle', tag='stunts, follows the lift late')
+    p.lmove('X2', t_go + 0.14, [(4.05, 5.75), (3.75, 3.9), (3.4, 2.95) if variant != 'corner' else (3.75, 3.35)], 'run', tag='beaten baseline, chases')
     p.lmove('O1', t_go + 0.25, [(1.7, 8.9), (2.6, 8.45)], 'jog', tag='slides behind the drive')
     p.mark('slide', t_go + 0.25)
     p.lmove('X1', t_go + 0.45, [(1.5, 7.3)], 'shuffle', tag='sinks')
-    # X5 (weak-side corner's defender) helps at the rim; O5 baseline cut behind him
-    p.help('X5', t_go + 0.65, (0.4, 2.3), 'run')
-    p.mark('help', t_go + 0.65)
-    p.lmove('X3', t_go + 0.7, [(-3.7, 5.9)], 'adjust', tag='stays home on the left wing')
-    tcut = t_go + 0.9
-    p.lmove('O5', tcut, [(-5.5, 0.95), (-3.0, 0.72), (-0.9, 1.0)], 'cut', tag='baseline cut behind his helper')
+    if variant == 'corner':
+        p.lmove('O4', t_go + 0.3, [(6.85, 1.05)], 'adjust', tag='stays deep in the corner')
+        p.mark('stay', t_go + 0.3)
+        th = r3(t_go + 0.75)
+        p.lmove('X4', th, [(4.9, 1.75), (3.35, 2.05)], 'run', tag='help'); p.ev('help', th, who='X4')
+        p.mark('help', th)
+        p.lmove('O3', t_go + 0.55, [(-3.2, 8.2), (-1.6, 8.85)], 'jog', tag='lifts to the top behind the slide')
+        p.lmove('X3', t_go + 0.7, [(-2.4, 6.6)], 'shuffle', tag='sinks')
+        p.lmove('X5', t_go + 0.7, [(-4.85, 2.2)], 'adjust', tag='sinks, stays near his man')
+        p.lmove('O5', t_go + 0.6, [(-6.8, 1.15)], 'adjust', tag='holds the corner: already the right spot')
+        rel = r3(max(end + 0.02, th + 0.75))
+        c = p.pass_('O2', 'O4', rel, style='chest', mark='p_corner')
+        p.closeout('X4', r3(rel + 0.15), front((6.85, 1.05), 1.6))
+        p.shot('O4', r3(c + 0.5), three=True)
+        p.claim(type='open', player='O4', at='shot', min=1.4, says='the corner stayed home: the helper left an open three')
+        return reg(p)
+    # rise: X4 stays home on the corner, X5 helps at the rim
+    p.lmove('O4', t_go + 0.3, [(6.85, 1.1)], 'adjust', tag='stays in the corner')
+    p.mark('stay', t_go + 0.3)
+    p.lmove('X4', t_go + 0.35, [(5.6, 1.95)], 'adjust', tag='stays home on the corner')
+    th = r3(t_go + 0.65)
+    p.help('X5', th, (1.3, 1.85), 'run')
+    p.mark('help', th)
+    tcut = r3(th + 0.15)
+    p.lmove('O5', tcut, RISE, 'cut', tag='rises into the middle, behind the help')
     p.mark('cut', tcut)
-    tc = max(p.catch_on_run('O5', tcut, (-0.5, 1.4), 2.4), end + 0.6)
-    c = p.lead_pass('O2', 'O5', tc, style='chest', mark='p_cut')
-    p.lmove('X5', c - 0.02, [(0.3, 1.9)], 'run', tag='turns, too late')
-    p.layup('O5', c, finish=(-0.5, 1.4))
-    p.claim(type='open', player='O5', at='p_cut_c', min=0.9, says='weak-side corner cuts behind his helper')
+    # O3 drops into the corner O5 has just left; X3 sinks between the ball and the new corner
+    p.lmove('O3', tcut + 0.2, [(-5.95, 4.6), (-6.65, 1.45)], 'jog', tag='drops into the empty corner')
+    p.mark('fill', tcut + 0.2)
+    p.lmove('X3', tcut + 0.35, [(-3.3, 4.4)], 'shuffle', tag='sinks between the ball and the corner')
+    rel = r3(max(end - 0.05, p.m['O5'].t - 0.55))
+    c = p.pass_('O2', 'O5', rel, style='chest', mark='p_cut')
+    p.lmove('X5', r3(c - 0.1), [(0.05, 3.15)], 'run', tag='turns, recovers late')
+    p.act('O5', {'type': 'shotready', 'face': 'rim', 'from': r3(c), 'to': r3(c + 0.45)})
+    p.shot('O5', r3(c + 0.45), three=False)
+    p.claim(type='open', player='O5', at='p_cut_c', min=0.9, says='the weak-side corner rises into the middle behind his helper')
     return reg(p)
 
 
@@ -386,8 +451,19 @@ def pen_mid(pid, title, variant='drift'):
         p.mark('drift', t_go + 0.45)
         p.lmove('X5', t_go + 0.6, [(-1.6, 2.45)], 'adjust', tag='holds the big')
         p.lmove('X3', t_go + 0.7, [(-2.6, 5.7)], 'shuffle', tag='sinks')
-        c = p.pass_('O1', 'O2', r3(max(end + 0.05, p.m['O2'].t - 0.2)), style='chest', mark='p_kick')
-        p.closeout('X2', c - 0.15, front(p.pos('O2', c), 1.6))
+        # V3 (global audit): the weak-side wing does not stand still: he slides up behind the drive into the slot O1 left
+        p.lmove('O3', t_go + 0.6, [(-4.3, 7.9)], 'jog', tag='slides up behind the drive, keeps the passing line')
+        rel = r3(max(end + 0.05, p.m['O2'].t - 0.2))
+        # V2 (SYS-1): the help has stopped the drive: O1 keeps his dribble and slides back up toward the elbow while he waits
+        # for the kick-out window (passes off a short gather at the same release time as V1), then steps out to the wing
+        p.dribble('O1', r3(end + 0.25), r3(rel - 0.3), [(2.5, 5.8)], 'jog')
+        c = p.pass_('O1', 'O2', rel, style='chest', mark='p_kick')
+        p.closeout('X2', r3(rel + 0.2), front(p.pos('O2', c), 1.6))     # V2: reacts on the release (was c - 0.15)
+        # V2 (C-015-1, three seconds): the passer does not stay in the lane after the kick-out: he steps out on the
+        # release and refills the right wing that O2 emptied (|x| >= 2.6); X1 sinks toward him
+        p.lmove('O1', r3(rel + 0.06), [(2.9, 6.0), (4.45, 6.6)], 'run', tag='steps out, refills the wing')
+        p.mark('o1_out', r3(rel + 0.06))
+        p.lmove('X1', r3(c + 0.05), [(2.15, 5.25)], 'shuffle', tag='sinks into the gap, stays in help')
         p.shot('O2', r3(c + 0.5), three=True)
         p.claim(type='open', player='O2', at='shot', min=1.4, says='drift: in the driver\'s vision, long closeout')
         return reg(p)
@@ -463,16 +539,17 @@ def build():
     lcut('e2al15-lcut', 'E2AL-015 L-cut: up the lane line, out to the wing')
     lcut('e2al15-lcut-bd', 'E2AL-015 L-cut, he jumps over the top: back to the rim', deny=True)
     cut45('e2al15-cut45', 'E2AL-015 45-degree cut in front of the defender')
-    blcut('e2al15-blcut', 'E2AL-015 weak-side baseline cut behind the helper')
-    blcut('e2al15-blearly', 'E2AL-015 mistake: the baseline cut comes too early', early=True)
+    blcut('e2al15-blcut', 'E2AL-015 middle drive from the 45: weak-side baseline cut behind the helper, the wing fills the corner')
+    blcut('e2al15-blearly', 'E2AL-015 mistake: the baseline cut comes before the help, the corner is left empty', early=True)
     for v, t in [('gng', 'give and go'), ('thru', 'cut through, fill the empty corner'),
                  ('occ', 'mistake: cutting into occupied space'), ('stand', 'mistake: standing still after passing')]:
         reloc(f'e2al15-rel-{v}', f'E2AL-015 relocation after a pass: {t}', v)
-    pen_bl('e2al15-penbl', 'E2AL-015 baseline drive: lift, slide behind, weak-side cut')
+    pen_bl('e2al15-penbl', 'E2AL-015 baseline drive: the weak-side corner rises into the middle, the wing fills the corner', variant='rise')
+    pen_bl('e2al15-pencorner', 'E2AL-015 baseline drive: the corner stays home, the helper leaves an open three', variant='corner')
     pen_mid('e2al15-drift', 'E2AL-015 middle drive: the wing drifts away', 'drift')
     pen_mid('e2al15-lane', 'E2AL-015 mistake: moving into the driving lane', 'lane')
     game1('e2al15-g1', 'E2AL-015 possession 1: pass and cut, refill, swing, backdoor, help, kick-out')
-    pen_bl('e2al15-g2', 'E2AL-015 possession 2: entry, baseline drive, lift, slide, weak-side cut', entry=True)
+    pen_bl('e2al15-g2', 'E2AL-015 possession 2: entry, baseline drive, corner stays, rise into the middle, wing fills the corner', entry=True, variant='rise')
     json.dump(ALL, open(os.path.join(HERE, 'plays-index.json'), 'w'), indent=1)
     return ALL
 
