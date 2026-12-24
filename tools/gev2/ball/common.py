@@ -448,6 +448,10 @@ def depop(A, pid, side, free=None, lim=5.0):
     return len(win) + len(np.split(np.array(held), np.where(np.diff(held) > 4)[0] + 1)) * bool(held)
 
 
+THUMB_OPEN = os.environ.get('GEV2_THUMB_OPEN', '1') != '0'     # the thumb may also open away from the ball and is kept out of it (V2.1 / round 1: it only closed, 0..1.1 rad,
+THUMB_GRID = np.linspace(-0.6, 1.1, 35)                         # and a thumb already inside the ball at 0 stayed there: 40 to 140 frames per play with the thumb tip > 1 cm inside)
+
+
 def curl_fingers(A, pid, side, ball, w):
     """fingers of one hand wrapped on the ball where w > 0 (same search as the V3 engine: finger tip, middle joint and thumb
     tip on the surface + 6 mm), blended by w (n,) with the baked fingers"""
@@ -484,8 +488,9 @@ def curl_fingers(A, pid, side, ball, w):
             u = err < best
             best, bt, bt2 = np.where(u, err, best), np.where(u, th, bt), np.where(u, th2, bt2)
     be, tb = np.full(m, np.inf), np.full(m, 0.16)
-    for th in np.linspace(0, 1.1, 24):
-        g = np.abs(np.linalg.norm(TB + qrot(from_rotvec(tax * th), TT - TB) - c, axis=1) - pad) + 0.002 * th
+    for th in (THUMB_GRID if THUMB_OPEN else np.linspace(0, 1.1, 24)):
+        g = np.linalg.norm(TB + qrot(from_rotvec(tax * th), TT - TB) - c, axis=1) - pad
+        g = (np.abs(g) + 4 * np.abs(np.minimum(0, g)) if THUMB_OPEN else np.abs(g)) + 0.002 * abs(th)
         u = g < be
         be, tb = np.where(u, g, be), np.where(u, th, tb)
     # temporal smoothing of the angles (grid steps)

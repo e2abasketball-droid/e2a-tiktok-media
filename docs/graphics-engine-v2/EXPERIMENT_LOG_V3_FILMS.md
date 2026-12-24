@@ -1,0 +1,23 @@
+# E2A Graphics Engine V3 · experiment log, line "films" (comparison film, showcase, stills)
+
+Night 23→24 Dec 2026, round 2. Branch `gev3-films` (base 036dd6d). Tools only: no engine file changed. Bodies: V2.1 = /tmp/gev2/base + /tmp/gev2/reel21 +
+v21anim line-up; V3 = /tmp/gev3/int1 + line-up baked from this branch (15 s). Bundles: V2.1 from a checkout of b48dbcb, V3 from this branch (15 s each).
+All pictures below were rendered and looked at; times are the exporter's `s/frame` (browser start excluded) on the shared machine.
+
+| id | what it tries to improve | parameters | compared against | result observed | cost | problems | decision | picture |
+|---|---|---|---|---|---|---|---|---|
+| F01 | one edit drawn by two bundles = honest A/B | v3_compare `src.json`, 16 scenes, 1240 frames, frozen cameras | bench21 sheet `evidence/ab_int1.jpg` | same instant, framing and light in all 16 scenes; difference visible in faces (beard, nose) and hands, small elsewhere (as V3_STATE says) | draft 89+89 frames: 23 + 24 min under load (4.4–7.8 s/frame) | none | keep | /tmp/gev3/films/compare/ab_draft.jpg, sheet_draft.jpg |
+| F02 | close-up cameras solved on V2.1 bodies, frozen | beatfilm.Look, bpm 60 | cameras re-solved per version (rejected in bench21) | identical framing both sides | 0 s | first aim of the catch (yaw -100) saw his back, the ball hidden; first aim of the stop (yaw 40) had X4 in front of the feet | re-aimed with a previs scan of 4 yaws each: catch 170, stop 180 | /tmp/gev3/films/try/y.jpg (previs) |
+| F03 | catch close-up framing | Look with `ball` in the points | without the ball | with the ball the camera follows the pass and is wide; V2.1 draft frame was empty navy (camera behind the wall) | 0 s | – | discard `ball`, use hands + chest + head | /tmp/gev3/films/try/v21d.jpg (empty frame 3) |
+| F04 | comparison layout | compare_film.py plate: two 522x928 pictures, title, LOOK AT line under the pictures, measured table at the end | text under the title (first version) | first version left 430 px empty under the pictures; the line now sits there at 46 px | – | panels are half width: close-ups carry the detail | keep | /tmp/gev3/films/try/cs.jpg |
+| F05 | light scene | right half = same shot in hybridV3 (F), labelled `V3.0 · style F` | socialV21 both sides | readable, honest label; default light unchanged | 5 frames, 3 s/frame | – | keep | sheet_draft.jpg scene 16 |
+| F06 | showcase on the round-1 bodies | cine-10, 80 beats, 17 shots, frozen bench/reel cameras + solved close-ups | showcase21 (V2.1, 7 extra plays) | 39.4 s, audio -14.0 LUFS / -1.5 dBTP PASS; faces, catch, stop, reel plays read well | draft 85 frames 5.5 min (2.8–3.9 s/frame) | closing card named gev2-spain.anim.json (404 in a lean bundle) | fixed (card names spain-dunk) | /tmp/gev3/films/show/draft_contact.jpg |
+| F07 | showcase shot scene | bench `shot` camera (elevated, tacticalPro keys) in socialV21 | Look behind the shooter (showcase21 payoff) | bench camera showed a dark band at the bottom in socialV21; behind the shooter: catch, closeout, release, net all clear | 5 frames | – | keep Look | /tmp/gev3/films/try/shot.jpg |
+| F08 | 12 stills 1080x1920 | frozen moment shots of 3 frames, --step 3 | – | 12 usable pictures; feet still is a tight detail (legs only) | 12 frames | first feet moment (drive.end-0.25) had the defender over the legs | moment moved to drive.end-0.6 | /tmp/gev3/films/stills/stills_contact_draft.jpg |
+| F09 | character sheet | 5 portraits + group, one edit, two bundles | – | V3 beards keep form in shade (O4), noses differ, skin of O2/O3 a little warmer | 12 frames | – | keep | /tmp/gev3/films/stills/sheet_characters_draft.jpg |
+| F10 | light sheet A–F | reel three, reel camera, 6 styles | – | A brighter/flat, B dark warm floor (own kits), D/F close to C | 6 frames | – | keep | /tmp/gev3/films/stills/sheet_light_draft.jpg |
+| F11 | movement strips | follow.py --vs on comparison frames drawn every 6th frame | – | hands strip shows the V3 hand reaching the ball earlier at play 4.68–4.78; feet strip: no visible difference at this size | 62 frames | default reach 1.35 m made the catch strip tiny / the stop strip hit the picture edge | reach 0.95 (hands), 1.5 (feet) | /tmp/gev3/films/try/mv.jpg |
+| F12 | full-size cost | 12 contiguous PRODUCTION frames 1080x1920 | – | V3 close-up 1.49, V3 wide 1.97, V2.1 wide 1.84 s/frame (machine quiet at that moment) | – | a 12-frame hold carries ~9 s of browser start | estimate below | /tmp/gev3/films/timing.log |
+
+Estimate for the final renders (45-frame segments, ~2.0 s/frame effective on a quiet machine; ×2.5–3 when four workers share the lock):
+comparison 2540 frames ≈ 85 min (+3 min assembly), showcase 1182 frames ≈ 40 min, stills + sheets ≈ 10 min.

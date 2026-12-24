@@ -31,10 +31,13 @@ from behave import open_hand  # noqa: E402
 from engine import IX, fk  # noqa: E402
 from layers import arm_ik, mixc  # noqa: E402
 from layers import palm as palm_of  # noqa: E402
-from mx import align, gauss, qz, smooth01, unit, wrap, yaw_of  # noqa: E402
+from mx import align, between, gauss, qz, smooth01, unit, wrap, yaw_of  # noqa: E402
 from retarget import REST  # noqa: E402
 
 FPS, G = 60, 9.81
+GUIDE_OUT = 0.15         # how far the elbow of the guide hand goes out to its side (pole of the arm; V2.1: 0.42, the forearm came in across the palm)
+GUIDE_EASE = 0.7         # share by which the fingers of the guide hand turn (in the plane of its palm) towards its forearm (V2.1: 0, fingers fixed up and ahead)
+EARLY, DOWN = (6, 38) if os.environ.get('GEV2_SETTLE', '1') != '0' else (0, 22)      # V3: the shooting arm starts down 0.1 s sooner and takes 0.63 s for it (V2.1: 70 cm in 0.2 s, it dropped)
 UP = np.array([0.0, 0.0, 1.0])
 ARMS = ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')
 # set: ball centre from the shooting shoulder (towards the ring, up; metres at scale 1), push: frames of the extension, stop: frames the ball rests at the
@@ -176,7 +179,7 @@ def shape(A, play, e, style=None):
     sink = smooth01((f - fr - 14) / max(8, S['hold'] - 4))[:, None]                            # the arm gives a little while he lands
     long = long * (1 - 0.05 * sink) + (0.05 * d - 0.05 * UP) * sink * L
     hand = np.where((f >= fr)[:, None], sh + long + qrot(qh1, np.broadcast_to(grip, (n, 3))), hand)
-    on = np.where(f < a, 0, np.where(f < fr, 1.0, smooth01((fr + S['hold'] + 22 - f) / 22)))
+    on = np.where(f < a, 0, np.where(f < fr, 1.0, smooth01((fr + S['hold'] - EARLY + DOWN - f) / DOWN)))
     curl = keys(k, [-40, -4, 0, 3, 8, 20], [0.30, 0.30, 0.12, 0.10, 0.30, 0.36])
     # ---- guide hand: on the side of the ball, off it a few frames before the release, stays there while the other arm goes on
     fg = f - (fr - S['leave'])
@@ -196,10 +199,20 @@ def shape(A, play, e, style=None):
     qg = mixc(qc[:, IX[f'hand.{off}']], qg1, inb)
     ong = np.where(f < a, 0, np.where(f < fr + 10, 1.0, smooth01((fr + 40 - f) / 30)))
     # ---- arms: elbows in front of the shoulders, the one of the shooting hand under the ball, the other one a little out
-    for s, tgt, q, o, pole, c in ((side, hand, qh, on, 0.90 * d + float(np.clip(0.10 + 2.2 * (xl + 0.06), -0.40, 0.10)) * lat - 0.42 * UP, curl), (off, guide, qg, ong, 0.80 * d - 0.42 * lat - 0.42 * UP, keys(k, [-40, -5, 4, 30], [0.28, 0.24, 0.12, 0.25]))):
-        fing = {b: np.where((o > 0)[:, None], x, qc[:, IX[f'{b}.{s}']]) for b, x in fingers(rig, s, q, c).items()}
-        qc = arm_ik(rig, qc, hips, sc, s, tgt, q, o, fing, np.broadcast_to(pole, (n, 3)), o * np.where(f < fr, inb, 1.0))[0]
-    b1 = min(n, fr + max(S['hold'] + 23, 41))                                                  # legs, hips and every other frame stay as they were, to the bit
+    q_in = qc
+    for s, tgt, q, o, pole, c in ((side, hand, qh, on, 0.90 * d + float(np.clip(0.10 + 2.2 * (xl + 0.06), -0.40, 0.10)) * lat - 0.42 * UP, curl), (off, guide, qg, ong, 0.80 * d - GUIDE_OUT * lat - 0.42 * UP, keys(k, [-40, -5, 4, 30], [0.28, 0.24, 0.12, 0.25]))):
+        for turn in range(1 + (3 if s == off and GUIDE_EASE > 0 else 0)):
+            if turn:                                   # guide wrist straight: the palm stays on the side of the ball, the fingers follow the forearm of the last pass
+                Pg = fk(rig, qc, hips, sc)
+                fa = unit(Pg[:, IX[f'hand.{off}']] - Pg[:, IX[f'forearm.{off}']])
+                fa = unit(fa - (fa @ g1)[:, None] * g1)
+                tip = unit(np.broadcast_to(0.93 * UP + 0.22 * d, (n, 3)) * (1 - GUIDE_EASE) + fa * GUIDE_EASE)
+                q = mixc(q_in[:, IX[f'hand.{off}']], align(np.broadcast_to(r0[1], (n, 3)), np.broadcast_to(r0[0], (n, 3)), np.broadcast_to(-g1, (n, 3)), tip), inb)
+                qc = qc_side
+            qc_side = qc
+            fing = {b: np.where((o > 0)[:, None], x, qc[:, IX[f'{b}.{s}']]) for b, x in fingers(rig, s, q, c).items()}
+            qc = arm_ik(rig, qc, hips, sc, s, tgt, q, o, fing, np.broadcast_to(pole, (n, 3)), o * np.where(f < fr, inb, 1.0))[0]
+    b1 = min(n, fr + max(S['hold'] - EARLY + DOWN + 1, 41))                                                  # legs, hips and every other frame stay as they were, to the bit
     up = [IX[b] for b in ('spine', 'chest', 'neck', 'head')] + [IX[f'{b}.{s}'] for b in ARMS for s in 'LR']
     q = np.array(p.q)
     q[a:b1, up] = qmul(qc, np.broadcast_to(rig.R, qc.shape))[a:b1, up]
@@ -230,8 +243,106 @@ def _expand(r, n):
     return out
 
 
+LAYUP_RELAX = float(os.environ.get('GEV2_LAYUP_RELAX', 0.7))   # share by which the free hand of a layup (the one that left the ball before the release) straightens its wrist (V2.1 / round 1: 0, the hand
+                       # stood bent back 70 to 80 degrees like a stop sign for half a second)
+
+
+def layup_relax(A, play, e, share=LAYUP_RELAX):
+    """the hand that leaves the ball before a layup (not a dunk) goes up with a loose wrist: the hand turns towards the rotation of its forearm, fingers with it.
+    Only the hand and its fingers change, so the palm moves a few centimetres at most and never while it is near the ball. Returns the figures of the report"""
+    if share <= 0 or e.get('dunk'):
+        return None
+    from gev2.ball.common import hands
+    pid, n, f = e['player'], A.n, np.arange(A.n)
+    fr = next((i for i, s in A.ball.state_rle if s == 'shot' and i >= e['t0'] * FPS - 3), None)
+    if fr is None or fr < 20:
+        return None
+    touch = _expand(A.extra['ball']['touch'], n)
+    side = touch[fr - 1] or ''
+    if len(side) != 1:
+        return None
+    off = 'L' if side == 'R' else 'R'
+    k = fr - 1
+    while k > fr - 60 and off not in (touch[k] or ''):
+        k -= 1
+    if k <= fr - 60:
+        return None
+    leave = k + 1
+    p = A.players[pid]
+    rig = Rig.get(p.rig)
+    H = hands(A, pid)[off]
+    gap = np.linalg.norm(H.palm - A.ball.pos, axis=1) - R
+    w = smooth01((f - leave) / 8.0) * smooth01((fr + 42 - f) / 15.0) * smooth01((gap - 0.03) / 0.08) * share
+    w = np.where((f >= leave) & (f < fr + 42), w, 0.0)
+    if w.max() < 1e-3:
+        return None
+    qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
+    fdir = unit(H.wr - H.el)                                                                   # the forearm
+    ang = lambda: np.degrees(np.arccos(np.clip((H.ax * fdir).sum(1), -1, 1)))  # noqa: E731
+    sel = slice(leave, min(n, fr + 30))
+    before = float(ang()[sel].max())
+    dq = between(H.ax, unit(H.ax * (1 - w[:, None]) + fdir * w[:, None]))                    # a swing only: the fingers turn towards the forearm, no twist
+    for b in ('hand', 'fingers1', 'fingers2', 'thumb'):
+        j = IX[f'{b}.{off}']
+        qc[:, j] = qmul(dq, qc[:, j])
+    H.ax = qrot(dq, H.ax)
+    after = float(ang()[sel].max())
+    q = np.array(p.q)
+    m = w > 1e-4
+    q[m] = qmul(qc, np.broadcast_to(rig.R, qc.shape))[m]
+    p.q = q
+    refresh_arm_morphs(A, pid)
+    return {'who': pid, 'free_hand': off, 'from': round(leave / FPS, 3), 'wrist_max': [round(before, 1), round(after, 1)]}
+
+
+LAYUP_WRIST = float(os.environ.get('GEV2_LAYUP_WRIST', 0))   # degrees: the most the shooting wrist of a layup is bent back in its last 0.4 s; the hand turns its fingers
+                                                             # towards the forearm and the palm goes round the ball with it (0 = off, V2.1 / round 1: 59 to 61)
+
+
+def layup_hand(A, play, e, target=LAYUP_WRIST):
+    """the shooting hand of a layup (not a dunk) carries the ball up with a less bent wrist: per frame the hand turns about (fingers x forearm) by what is over
+    `target`, the palm stays on the ball on the side its new normal says, the arm follows (IK, two passes). Returns the figures of the report"""
+    if target <= 0 or e.get('dunk'):
+        return None
+    from gev2.ball.common import hands
+    from mx import expmap
+    pid, n, f = e['player'], A.n, np.arange(A.n)
+    fr = next((i for i, s in A.ball.state_rle if s == 'shot' and i >= e['t0'] * FPS - 3), None)
+    if fr is None or fr < 30:
+        return None
+    touch = _expand(A.extra['ball']['touch'], n)
+    side = touch[fr - 1] or ''
+    if len(side) != 1:
+        return None
+    p = A.players[pid]
+    rig = Rig.get(p.rig)
+    a0 = fr - 24
+    w = np.where((f >= a0) & (f < fr + 10), smooth01((f - a0) / 10.0) * smooth01((fr + 10 - f) / 10.0), 0.0)      # out within 10 frames after the release
+    ang = lambda H: np.degrees(np.arccos(np.clip((H.ax * unit(H.wr - H.el)).sum(1), -1, 1)))  # noqa: E731
+    before = float(ang(hands(A, pid)[side])[fr - 15:fr].max())
+    X = A.ball.pos
+    for _ in range(2):
+        H = hands(A, pid)[side]
+        fdir = unit(H.wr - H.el)
+        red = np.radians(np.maximum(0, ang(H) - target)) * w
+        k = unit(np.cross(H.ax, fdir))
+        dq = expmap(k * red[:, None])
+        qc = qmul(p.q, np.broadcast_to(qconj(rig.R), p.q.shape))
+        qh = qmul(dq, qc[:, IX[f'hand.{side}']])
+        tgt = np.where((f < fr)[:, None], X - qrot(dq, H.n) * HOLD, H.palm)                    # after the release the palm keeps its way
+        qc = arm_ik(rig, qc, p.hips, p.sc, side, tgt, qh, w)[0]
+        q = np.array(p.q)
+        m = w > 1e-4
+        q[m] = qmul(qc, np.broadcast_to(rig.R, qc.shape))[m]
+        p.q = q
+    after = float(ang(hands(A, pid)[side])[fr - 15:fr].max())
+    refresh_arm_morphs(A, pid)
+    return {'who': pid, 'shooting_hand': side, 'wrist_max_last_quarter_s': [round(before, 1), round(after, 1)]}
+
+
 def shotform(A, play, style=None):
-    return [x for x in (shape(A, play, e, style) for e in play['ball'] if e['type'] == 'shot') if x]
+    out = [x for x in (shape(A, play, e, style) for e in play['ball'] if e['type'] == 'shot') if x]
+    return out + [x for e in play['ball'] if e['type'] == 'layup' for x in (layup_hand(A, play, e), layup_relax(A, play, e)) if x]
 
 
 def main():
