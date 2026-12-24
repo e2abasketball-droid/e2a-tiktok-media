@@ -24,7 +24,7 @@ Round 3 (all built and measured, all FAILED the owner's test "a stranger picks V
 - `whiteFolds` kit (folds 2.5× deeper, shade in valleys; whiter-grey albedo 0.78 discarded: white-vs-floor greyscale contrast fell 2–3.4)
 - `RELIEF.k = 6` in skin.ts: 21 muscle/tendon shapes on arms and legs, load-driven; right at 1080 px, invisible at 360 px (a calf is 3–5 px)
 - `--tier ULTRA_ADAPT`: 4–8 sub-frames and shutter from measured screen motion (no copies on fast camera turns); 2.6–5.2 s/frame
-- : arms swing against legs (arm_phase reel 0.38–0.51 → 0.67–0.68), head level; shows in motion strips, not in stills
+- `GEV2_ARMSWING=1`: arms swing against legs (arm_phase reel 0.38–0.51 → 0.67–0.68), head level; shows in motion strips, not in stills
 
 Tests (17 files of the engine, frozen bodies): 245 passed, 5 failed — all five are among the 13 documented reds of STATUS_V21 §3; none new, none edited.
 
