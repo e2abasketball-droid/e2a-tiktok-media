@@ -29,7 +29,7 @@ export type SkinLook = {
 };
 export const SKIN: Record<'stylised' | 'semi' | 'realistic', SkinLook> = {
   stylised: {normal: 0.25, rough: 1.35, spec: 0.45, coat: 0, detail: 0.4, wrap: 1.5, sweat: 0, pores: 0, sat: 0.8, pigment: 1, zones: 0, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0, muscle: 0},
-  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, zones: 1, warm: 1, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3, fold: 1, muscle: 1},
+  semi: {normal: 1.22, rough: 1.12, spec: 0.66, coat: 0, detail: 0.9, wrap: 1.05, sweat: 0.38, pores: 8, sat: 0.88, pigment: 1.25, zones: 1, warm: 1, bleed: 0.7, through: 0.5, rim: 0.30, open: 0.7, limit: 1.3, fold: 1, muscle: 0},
   realistic: {normal: 1.45, rough: 1, spec: 0.8, coat: 0.1, detail: 1, wrap: 0.75, sweat: 0.5, pores: 0, sat: 0.8, pigment: 1, zones: 0, warm: 0, bleed: 0, through: 0, rim: 0.55, open: 0, limit: 0, fold: 0, muscle: 0},
 };
 /** the look of one player: the finish, changed by character.look of the spec (portraits, tests) */
@@ -82,7 +82,7 @@ export const SKIN_PARS = /* glsl */ `
 /** V3 muscle relief: k = height scale over the table (0 = V2.1, no code at all), tone = belly/rim tint (0 = light only), halo = how much of a
  *  muscle twice as wide is taken off for the tint (0.6: the tint is zero on average, players do not get lighter), rest / bent = gain of a leg muscle on a
  *  straight / a bent leg (knee flexion of this frame, uniform uLoad of Athlete.tsx: x, y = knee L, R; z, w = elbow L, R, 0 straight .. 1 = 90 degrees) */
-export const RELIEF = {k: 0, tone: 0.2, rest: 0.75, bent: 1.3, halo: 0.6};      // k: 6 = the tried look (round 3, EXPERIMENT_LOG_V3_MUSCLE.md M3-04); 0 = V2.1
+export const RELIEF = {k: 6, tone: 0.2, rest: 0.75, bent: 1.3, halo: 0.6};      // k: 6 = the look of round 3 (EXPERIMENT_LOG_V3_MUSCLE.md M3-04); it is drawn only when the style asks for it (styles.ts body.muscle: 1), else the shader is that of V2.1
 /** muscles of the LEFT side (the right one is its mirror) in bind space (metres; A4 base body, the other four profiles are within 2.5 cm): centre a little under
  *  the skin, long axis (the bone), half-length, half-width, height in mm, group (0 = leg, gain by the knee; 1 = arm, gain by the elbow). Placed by
  *  /tmp tools of round 3 on the skin vertices of a4_base.glb (median radius of the limb in that direction) */

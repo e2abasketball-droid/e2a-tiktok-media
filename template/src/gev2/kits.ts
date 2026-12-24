@@ -2,7 +2,7 @@
 // change = no flicker). Generic E2A concept kits: no club, no real player.
 import * as THREE from 'three';
 
-export type Kit = {jersey: string; side: string; trim: string; number: string; outline: string; shorts: string; stripe: string; sock: string; shoe: string; shoeAccent: string; sole: string; word?: string; /** V3: pose folds of shorts and jersey this many times as deep, shade in their valleys, the model's fold relief x sqrt (cloth.ts tubeKit; none or 1 = V2.1): shade inside the folds only, the open cloth keeps its colour */ fold?: number};
+export type Kit = {jersey: string; side: string; trim: string; number: string; outline: string; shorts: string; stripe: string; sock: string; shoe: string; shoeAccent: string; sole: string; word?: string; /** V3: pose folds of shorts and jersey this many times as deep, shade in their valleys, the model's fold relief x sqrt (cloth.ts tubeKit; none or 1 = V2.1): shade inside the folds only, the open cloth keeps its colour */ fold?: number; /** V3: folds that the pose pulls into jersey and shorts, drawn in the shader (wrinkles.ts); 1 = as in a photograph from the baseline; none or 0 = V2.1 */ wrinkle?: number};
 export const KITS = {
   navy: {jersey: '#12264F', side: '#C9A24D', trim: '#C9A24D', number: '#FFFFFF', outline: '#0A1733', shorts: '#12264F', stripe: '#C9A24D', sock: '#F3F1EC', shoe: '#F5F4F0', shoeAccent: '#C9A24D', sole: '#E9E4D8', word: 'E2A'},
   /** V3 (reel, round 2): navy in the brand's own navy #0B1C3D. In the socialV21 reel views it stands further off the blue paint (legibility.py, 3 wide frames:
@@ -27,7 +27,8 @@ export const KITS = {
   maskX: {jersey: '#00FF00', side: '#00FF00', trim: '#00FF00', number: '#00FFFF', outline: '#00FF00', shorts: '#00FF00', stripe: '#00FF00', sock: '#00FF00', shoe: '#00FF00', shoeAccent: '#00FF00', sole: '#00FF00'},
 } satisfies Record<string, Kit>;
 export type KitName = keyof typeof KITS;
-export const kitOf = (k: KitName | Kit): Kit => (typeof k === 'string' ? KITS[k] : k);
+/** a name, a whole kit, or a kit with some keys changed: {base: 'white', wrinkle: 1} */
+export const kitOf = (k: KitName | Kit | (Partial<Kit> & {base: KitName})): Kit => (typeof k === 'string' ? KITS[k] : 'base' in k ? {...KITS[k.base], ...k} : k);
 
 export const SKINS = ['#6E4630', '#C48C62', '#8A5636', '#DCAA84', '#50311F', '#B3784F', '#9A6544', '#D2996F', '#5E3B27', '#A5704D'];
 export const HAIRS = ['#0E0B0A', '#17100C', '#241812', '#0B0909', '#3A2618', '#120D0B', '#1C1410', '#4A3220', '#0D0A09', '#201612'];

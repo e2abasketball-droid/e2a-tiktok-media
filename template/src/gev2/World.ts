@@ -7,6 +7,7 @@ import type {Cam3, CamKey3} from '../t3d/camera3d.ts';
 import type {Anim, RigDesc} from './anim';
 import {ballAt, flightAt, hipsAt, P3, poseOf, RIGS, squashAt} from './anim';
 import {Athlete, BODY} from './Athlete';
+import {HAIR_FORM} from './hair';
 import type {AthleteLook, AthleteModel} from './Athlete';
 import {Arena, ARENAS} from './Arena';
 import type {ArenaCfg} from './Arena';
@@ -277,7 +278,8 @@ export class World {
       const p = this.anim.players[id], o = spec.players?.[id] ?? {};
       if (o.hide) return;
       const m = a.models[id];
-      const look: AthleteLook = {kit: kitOf(o.kit ?? this.style.kits[p.team]), num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: m.model.kind === 'a4' ? o.character ?? CHARACTERS[id] : undefined};
+      const kit = kitOf(o.kit ?? this.style.kits[p.team]), B = this.style.body, ch = m.model.kind === 'a4' ? o.character ?? CHARACTERS[id] : undefined;
+      const look: AthleteLook = {kit: B?.wrinkle ? {...kit, wrinkle: B.wrinkle} : kit, num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: ch && B?.muscle ? {...ch, look: {muscle: B.muscle, ...(ch as {look?: object}).look}} as typeof ch : ch};
       const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look, m.extras, RIGS[p.rig]);
       this.athletes[id] = at;
       s.add(at.obj);
@@ -409,6 +411,7 @@ export class World {
     this.power(clip);
     BODY.uFill.value = (this.light.body ?? 1) * this.bodyNow;
     BODY.uBounce.value.copy(this.bounce).multiplyScalar(this.keyNow);
+    HAIR_FORM.value = (this.style.body?.hair ?? 0) * this.keyNow;
     const {t, k} = this.pose(clip);
     if (spec.debug) return this.pipe.mask(this.scene, this.camera, Object.entries(this.athletes).map(([id, a]) => ({id, obj: a.obj, team: this.anim.players[id].team})), this.ball, this.court.mesh, spec.debug);
     const tP = performance.now();

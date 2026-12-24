@@ -200,6 +200,8 @@ const FIELDS: Record<Field, string> = {
     tip = (0.12 + 0.88 * smoothstep(0.10, 0.62, crest)) * (0.86 + 0.14 * w * e2aSee(240.0)) + 0.25 * n3; tone = 0.92 + 0.16 * w * e2aSee(240.0) + 0.5 * n3;`,
 };
 type HairU = {uMask: {value: THREE.Texture}; uShells: {value: number}; uSize: {value: number}; uCrown: {value: number}; uK: {value: THREE.Vector4}; uShape: {value: number}; uMouth: {value: number}; uFill: {value: number}; uBounce: {value: THREE.Color}; uMood: {value: THREE.Vector2}};
+/** V3 (styles.ts body.hair, 0 = V2.1): black hair keeps the form of the head from far. Soft light from the roof on the upper side, and no white points on the tips */
+export const HAIR_FORM = {value: 0};
 /** face = beard and brows (green and blue of the map) instead of the scalp */
 const material = (field: Field, face: boolean, ink: string, U: HairU, under = false, skin?: string) => {
   const soft = face || under;                                   // laid over the skin with real transparency (short hair, edges), or cut out of the shells (volume)
@@ -207,14 +209,14 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
   const m = new THREE.MeshPhysicalMaterial({color: new THREE.Color(ink).lerp(liftOf(skin ?? ink, soft ? 0.25 : 0.9), face ? LIFT.beard + BEARD_DARK.lift * dk : under ? LIFT.under : LIFT.hair), roughness: face ? 0.88 - BEARD_DARK.rough * dk : field === 'wave' || field === 'row' ? 0.72 : 0.86, metalness: 0, specularIntensity: soft ? 0.18 + BEARD_DARK.spec * dk : SHINE[field], alphaToCoverage: !soft, transparent: soft, depthWrite: !soft, polygonOffset: soft, polygonOffsetFactor: -1, polygonOffsetUnits: -2});
   m.name = 'E2A_hairshell';
   return patch(m, `hairShell|${field}|${face ? 1 : under ? 2 : 0}${dk > 0 ? `|dk${dk.toFixed(2)}` : ''}`, (sh: Shader) => {
-    Object.assign(sh.uniforms, U);
+    Object.assign(sh.uniforms, U, {uForm: HAIR_FORM});
     sh.vertexShader = (face ? 'uniform vec2 uMood; attribute vec3 aBreathe; attribute vec3 aFocus; ' : '') + 'uniform float uShells; attribute float aLen; attribute float aEdge; varying float vEdge; varying vec3 vRoot; varying vec3 vNb; varying vec2 vUvH; varying float vH; varying float vLen;\n'
       + rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>
       vH = ${face ? '(float(gl_InstanceID) + 0.6) / uShells' : '1.0 - float(gl_InstanceID) / uShells'}; vRoot = position; vNb = normal; vUvH = uv; vLen = aLen; vEdge = aEdge;      // volume: the longest hair first, what lies under it fails the depth test; beards are laid on from the skin outwards
       ${face ? 'transformed += aBreathe * uMood.x + aFocus * uMood.y;' : ''}
       transformed += normal * ${under ? '0.0005' : 'aLen * vH'};`);
     let f = `varying float vEdge; varying vec3 vRoot; varying vec3 vNb; varying vec2 vUvH; varying float vH; varying float vLen;
-      uniform sampler2D uMask; uniform float uShells; uniform float uSize; uniform float uCrown; uniform vec4 uK; uniform float uShape; uniform float uMouth; uniform float uFill; uniform vec3 uBounce;
+      uniform sampler2D uMask; uniform float uShells; uniform float uSize; uniform float uCrown; uniform vec4 uK; uniform float uShape; uniform float uMouth; uniform float uFill; uniform vec3 uBounce; uniform float uForm;
       float e2aFw;
       float e2aSee(float freq) { return 1.0 - smoothstep(0.28, 0.80, e2aFw * freq); }      // a detail goes before it is smaller than a pixel: nothing flickers from far
     ` + NOISE + `
@@ -261,7 +263,9 @@ const material = (field: Field, face: boolean, ink: string, U: HairU, under = fa
       normal = e2aHeight(normal, -vViewPosition, clamp(tip, 0.0, 1.3) * vLen * ${face ? '0.40' : '0.34'});`);
     f = rep(f, '#include <aomap_fragment>', `{ vec3 nW = inverseTransformDirection(normal, viewMatrix); reflectedLight.indirectDiffuse += uBounce * (0.5 - 0.5 * nW.y) * BRDF_Lambert(material.diffuseColor); }
       #include <aomap_fragment>
-      { float deep = mix(${face ? d3(0.30, BEARD_DARK.deep) : '0.30'}, 1.0, smoothstep(0.15, 0.95, h / max(tip, 0.25))); reflectedLight.indirectDiffuse *= uFill * deep; reflectedLight.indirectSpecular *= deep; reflectedLight.directSpecular *= deep; }`);
+      { float deep = mix(${face ? d3(0.30, BEARD_DARK.deep) : '0.30'}, 1.0, smoothstep(0.15, 0.95, h / max(tip, 0.25))); reflectedLight.indirectDiffuse *= uFill * deep; reflectedLight.indirectSpecular *= deep; reflectedLight.directSpecular *= deep;
+        if (uForm > 0.0) { float up_ = 0.5 + 0.5 * inverseTransformDirection(nonPerturbedNormal, viewMatrix).y; reflectedLight.indirectDiffuse += uForm * vec3(0.034, 0.031, 0.031) * up_ * up_ * up_ * mix(0.55, 1.0, deep) * mix(0.8, 1.25, clamp(0.5 * tone, 0.0, 1.0));
+          reflectedLight.directSpecular = mix(reflectedLight.directSpecular, min(reflectedLight.directSpecular, vec3(0.045)), min(1.0, uForm)); } }`);
     sh.fragmentShader = f;
   });
 };
