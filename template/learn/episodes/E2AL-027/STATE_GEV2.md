@@ -54,3 +54,7 @@ rules (corners filled), V2 fixes (pass apex cap with kept catch, backdoor arc 3.
 ## Next
 - Wait for bridge commit (76rupw) -> test render 2-3 chapters -> full render on V3 if frozen and better (~05:00Z 24 Dec), else V2.1.
 - Master -> e2a-learn-masters own branch e2al-027/, PR for E2A. Keep masters out of /mnt/project-files.
+
+## 24 Dec 01:10Z
+- Merged bridge final cadee60c (V3 engine frozen e1632b5a). Full bridge: 56/56 shots, all ov3 types mapped, kits default (attack whiteGold, defence navy).
+- Full render: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-027/e2al027.props.json --out /tmp/e027f --mix <mix.final.wav>` then `/tmp/e027f/run.sh` (resumable; ~1.55 s/frame, 11,087 fr ≈ 4.8 h on 4 cores).
