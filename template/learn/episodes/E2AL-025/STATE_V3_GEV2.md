@@ -20,6 +20,9 @@ Misma lección, misma toma de voz, mismas jugadas y correcciones (V2); imagen nu
 - Pista completa: gev2 solo tiene UNA canasta (y=0). La jugada vive en y 14-29 (saque desde detrás de y=28):
   la canasta lejana la añade el hilo 005 (opt-in) y el puente la absorbe. Juez judge_basketball21 marca y>14 como fuera.
 
-## Pendiente
+## Estado 24 dic
+- Render completo V3 hecho (/tmp/e025, 08:41Z); máster sha 8f3d056d…, PR e2a-learn-masters #14 (rama u30fqv -> gjv0re), sin publicar.
+
+## Pendiente (antiguo)
 1. Commit del puente -> render de prueba de 2-3 planos (00-hook, trampa, safety) y comparar con V2.
 2. Render completo (V3 del motor si está congelada y es mejor) -> QC -> e2a-learn-masters rama claude/project-thread-u30fqv -> PR.
