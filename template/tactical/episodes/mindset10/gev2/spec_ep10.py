@@ -42,6 +42,9 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cams
 # #3 makes the mistake and the excuse; the one who listens ("different player") and then rotates well is somebody else
 C12 = dict(skin='c12', tone=5, face={'f6': 1}, hair='hightop', wear=['Wristband_R'], cut='hightop', beard='stubble', iris='brown')
 WHO = {'F': {'X3': {'num': '3'}}, 'L': {'X3': {'num': '12', 'character': C12}}, 'X': {'X3': {'num': '12', 'character': C12}}}
+# shirt numbers of V1 (= the digit of the player id); without this the engine gives everybody its own number
+for w in WHO.values():
+    for i in [t + n for t in 'OX' for n in '12345']: w[i] = {'num': i[1], **w.get(i, {})}
 shots = []
 for s in W['shots']:
     i, pk = s['id'], s['play']; cam = s['camera']
