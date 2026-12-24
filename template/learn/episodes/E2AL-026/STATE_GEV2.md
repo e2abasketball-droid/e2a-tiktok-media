@@ -38,5 +38,16 @@ Same lesson, same Nathaniel take (NEVER regenerate), same tactics and V2 correct
 2. Merge them here, test one play (c5-swing), then draft sheet, then full 16:9 render in the cloud (V3 if frozen and better).
 3. Master → e2a-learn-masters branch claude/project-thread-7cp6w8 (e2al-026/), PR for the owner. Nothing in /mnt/project-files (storage full).
 
+## How to run (branch base: bridge 76rupw dd456010)
+```
+pip install scipy; (cd template && npm ci)
+ffmpeg -i template/public/e2al026/mix.final.m4a -c:a pcm_s24le /tmp/gev2_026/mix.final.wav
+python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-026/e2al026.props.json --out /tmp/e026 --mix /tmp/gev2_026/mix.final.wav
+bash /tmp/e026/run.sh --step 30 --force     # sheet; without --step = film; --force: Learn shots reuse plays (lint 'replay' FAIL x23 is a reel rule)
+```
 ## Log
 - 23 Dec 23:55Z: branch created from gwr4dq 75bea241; inputs checked; waiting for bridge.
+- 24 Dec 00:05Z: my engine fixes: 1f67962d full-court floor canvas (FULL_FLOOR with farBasket), b060dfe7 ground.reach IndexError (p1). Sent to 001.
+- 24 Dec 00:35Z: full sheet (384 frames, step 30) OK: 13 chapters, cards, captions, mistakes, takeaways, outro all drawn; floor graphics in the far half.
+  Bodies: final ball errors 0-5 per play (gev2 judge WARNs on pass speed), 0 overlapping bodies. Missing: 98 shot.screen pins (bridge, 001 thread).
+  Render speed 1.3-2.5 s/frame -> full film 11,515 frames about 4-6 h. Waiting for V3 freeze (~05:00Z) and pins before the full render.
