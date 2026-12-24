@@ -13,7 +13,9 @@ Columns as the owner asked: test, what it tries to improve, parameters, compared
 | MOTION | 24 |
 | MUSCLE | 5 |
 | PLAYERS | 23 |
-| total | 169 |
+| CLOSE (reel thread) | 12 |
+| PEOPLE (reel thread) | 4 |
+| total | 185 |
 
 ## COURT (26 rows)
 
@@ -239,3 +241,34 @@ Source: `EXPERIMENT_LOG_V3_PLAYERS.md`
 | CL3-02 | folds that follow the pose, shade only inside them | cloth.ts uFoldK 2.5 (buckle/loose/turn folds x2.5, new waist rings on the jersey when it is pulled up), uCrease 0.6 (valley shade, fragment), aoMap x2.5, normal x1.58; V2.1 colour | V3 base | from close (full-size crops) shorts show hem rings and crotch folds, numbers bend with them; jersey almost unchanged; grey O 16.8/20.2/14.9/19.3 -> 16.4/19.6/14.4/18.8, colour dE O +0.1..+0.3, X identical | 0 (shader terms only) | at 360 px nobody can tell the pair apart (frames 128/505/650) | Kept as option `whiteFolds` (not default) | /tmp/gev3/cloth3/try3_crops.jpg, pairs_360_v3base_vs_folds.jpg |
 | CL3-03 | CL3-02 + a little lower albedo | #EAECEF + CL3-02 | V3 base | grey O 15.1/18.0/12.9/17.8 (down 1.5..2.2), not more visible than CL3-02 | 0 | same trade as CL3-01 | Discarded | /tmp/gev3/cloth3/try3_crops.jpg (4th column) |
 | CL3-04 | baked folds of the model (armpit, waist, crotch) also shade direct light | diffuse *= 1 - 0.9 uCrease (1 - aoMap) on top of CL3-02 | CL3-02 | no visible difference in the crops: the GLB's occlusion on the garments is nearly flat | 0 | – | Discarded (code removed) | /tmp/gev3/cloth3/tryC_crops.jpg |
+
+
+## CLOSE (12 rows, reel thread)
+
+Source: `EXPERIMENT_LOG_V3_CLOSE.md` (that log has five columns; cost, problems and pictures are in its text).
+
+| id | what it tries to improve | parameters | compared against | result observed | cost | problems | decision | picture |
+|---|---|---|---|---|---|---|---|---|
+| CB-01 | folds that come from the POSE over the whole garment, also above the arm holes where the drape tube does not reach (`wrinkles.ts`) | directions with weights (raised arm, twist, waist, thigh up, hanging) added as double angles; folds = short waves of finite length along the sum; 4 mm deep | reel frames, same bodies and light | hardly visible: white cloth in the key light is close to clipping and hides what the normal does | - | - | raise | see log |
+| CB-02 | the same, visible | 12 mm, 5.2 cm between folds, valleys shaded 0.46 | reel frames, same bodies and light | cloth at last, but small and busy, and steps of 2 x 2 pixels on diagonals (height through dFdx) | - | - | exact slope, larger folds | see log |
+| CB-03 | broad folds with a smaller family in between | 7.4–8.0 cm + 4.0–4.2 cm (45 %), exact gradient, 11.5 mm | reel frames, same bodies and light | natural and smooth, too faint | - | - | deeper | see log |
+| CB-04 | the same, deeper | 22 mm x the sum of the waves (real relief 3–6 mm), valley shade 0.5 cool grey | reel frames, same bodies and light | reads as a jersey pulled by the raised arm; numbers bend and stay readable; also seen at 360 px on the white shorts | - | - | **kept, `wrinkle: 1`** | see log |
+| CB-05 | even deeper | 1.6 x | reel frames, same bodies and light | satin, the navy side panel shines | - | - | discarded | see log |
+| CB-06 | do the folds dance? | 12 consecutive frames of the take-off (488–499), shirt followed and enlarged | reel frames, same bodies and light | folds stay glued to the garment and change slowly with the pose, no jumps | - | - | – | see log |
+| CB-07 | muscle relief of round 3 in the close shots | `RELIEF.k` 6, now per style | reel frames, same bodies and light | calves, hamstrings, shoulder and forearm of #4 and #15 read at full size, on dark and light skin | - | - | **kept, `muscle: 1`** | see log |
+| CB-08 | black hair is a flat hole; white points on the tips of the twists | soft light from the roof on the upper side (0.034 x up³), highlight of the tips limited to 0.045 | reel frames, same bodies and light | the head has a form again, the points are gone | - | - | **kept, `hair: 1`** | see log |
+| CB-09 | the same, double | `hair: 2` | reel frames, same bodies and light | grey hair | - | - | discarded | see log |
+| CB-10 | wide tactical shot with all three | frame 330–331, 1.5 x | reel frames, same bodies and light | folds also show there, white stays white; change from frame to frame 1.551 against 1.544 grey levels: no shimmer added | - | - | kept in all shots | see log |
+| CB-11 | arms that swing against the legs (`GEV2_ARMSWING=1`, round 3 option) | the three reel plays baked again | reel frames, same bodies and light | every row of `bench_v3` equal, wrist_jerk 61.7 → 64.6; the free arm of the dribbler works instead of hanging. A still cannot show this: judged on strips | - | - | **on for the reel V002** | see log |
+| CB-12 | copies in the fast turn of the hook | `ULTRA_ADAPT` against `ULTRA`, frames 38 and 42, 1.5 x | reel frames, same bodies and light | stripes in hair and shirt of #11 gone; 9–10.5 s a frame against 5.7 | - | - | only shot 1 | see log |
+
+## PEOPLE (4 rows, reel thread)
+
+Source: `EXPERIMENT_LOG_V3_PEOPLE.md` (that log has five columns; cost, problems and pictures are in its text).
+
+| id | what it tries to improve | parameters | compared against | result observed | cost | problems | decision | picture |
+|---|---|---|---|---|---|---|---|---|
+| PE-01 | a body under the head: the muscle from neck to shoulder, a top with shoulders in gold and a zip, heads that follow the ball, uneven seats | cone 0.150 to 0.057 m over the chest, gold yoke, hair with the blue light of the roof | reel frames, same bodies and light | bodies at last, but gold shoulders read as bare skin, the cone gives the outline of a bowling pin and the hair turns into a blue cap | - | - | changed | see log |
+| PE-02 | real shoulders | a bar from joint to joint (0.158 m each side, radius 0.060) and a low muscle to the neck; yoke in a lighter navy with a thin gold line; roof light on hair without colour; shade under the chin and on the neck; one free chair, because five are on the court | reel frames, same bodies and light | a bench of players in warm-up tops, also at phone size | - | - | kept, small changes | see log |
+| PE-03 | neck still a little long, a grey head among the players | joints 1.4 cm higher, hair of the players only from the dark half of the list | reel frames, same bodies and light | natural | - | - | **kept, `people: 1`** | see log |
+| PE-04 | the same people in the stands of the finishes (frames 505, 694, 882, 920, 985) | rows with fingers and necks also get shoulders and the lower hairline | reel frames, same bodies and light | photographers and first rows read as people behind the boards; nothing in the stands wins the eye from the ball | - | - | kept | see log |
