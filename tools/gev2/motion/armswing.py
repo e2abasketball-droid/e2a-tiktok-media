@@ -12,7 +12,8 @@ sprint ~36 deg each way). The elbow of a runner faster than 3 m/s is bent toward
 Never moved: an arm of the ball holder, a passer or a catcher (from 0.45 s before to 0.25 s after the ball event), an arm whose palm comes
 closer than 0.7 m to the ball within 0.2 s, a screener during his screen (+-0.3 s), shots / layups / contests / catchReady windows,
 sliding, back-pedalling or defensive-stance frames (the hips must face the way he runs). Legs, trunk, head and the ball are not moved.
-GEV2_ARMSWING=0 = off (file copied unchanged).
+In bodies.py it is an OPTION: GEV2_ARMSWING=1 turns it on (off by default, V2.1/int2 bodies unchanged); GEV2_HEADLEVEL=0 = arms only.
+Run by hand, GEV2_ARMSWING=0 copies the file unchanged. --gain / --elbow-v: stronger swing / bent elbows from a lower speed (tried, see the log).
 """
 import argparse
 import json
@@ -108,7 +109,8 @@ def fade(mask, r=RAMP):
     return w
 
 
-def run(A, play=None, gain=1.0, report=None):
+def run(A, play=None, gain=1.0, report=None, elbow_v=None):
+    elbow_v = ELBOW_V if elbow_v is None else elbow_v
     n, fps = A.n, A.fps
     busy = windows_from_play(play, fps, n)
     ball = A.ball.pos
@@ -198,7 +200,7 @@ def run(A, play=None, gain=1.0, report=None):
             J2 = A.joints(pid)
             ua, fo = J2['el' + s] - J2['sh' + s], J2['wr' + s] - J2['el' + s]
             bend = np.degrees(np.arccos(np.clip((unit(ua) * unit(fo)).sum(-1), -1, 1)))
-            we = w * np.clip((sp - ELBOW_V + 0.5) / 1.0, 0, 1)
+            we = w * np.clip((sp - elbow_v + 0.5) / 1.0, 0, 1)
             add = gauss((np.clip(ELBOW_BEND - bend, 0, 40) * we)[:, None], 1.5)[:, 0]
             me = add > 0.05
             if me.any():
@@ -221,11 +223,12 @@ def main():
     ap.add_argument('dst')
     ap.add_argument('--play')
     ap.add_argument('--gain', type=float, default=1.0)
+    ap.add_argument('--elbow-v', type=float, default=ELBOW_V, help='runners faster than this (m/s) get the bent elbow')
     a = ap.parse_args()
     A = Anim.load(a.src)
     if os.environ.get('GEV2_ARMSWING', '1') != '0':
         play = json.load(open(a.play)) if a.play else None
-        rep = run(A, play, a.gain)
+        rep = run(A, play, a.gain, elbow_v=a.elbow_v)
         if rep:
             print('armswing', rep)
     A.save(a.dst)
