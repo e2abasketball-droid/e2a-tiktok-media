@@ -12,11 +12,11 @@ const eo = (x: number) => 1 - (1 - Math.max(0, Math.min(1, x))) ** 3;
 const Pin: React.FC<{a: any; c: any; since: number; left: number}> = ({a, c, since, left}) => {
   const id: string = a.player;
   if (!c.shot.anim.players[id]) return null;
-  const q = c.shot.px(c.shot.at(id, a.z ?? 2.25));
+  const q = c.shot.px(c.shot.at(id, a.z ?? 1.95));
   if (!q.visible || q.x < 0 || q.x > c.W || q.y < 0 || q.y > c.H) return null;
-  const size = (a.size ?? 32) * c.u, age = since, k = Math.min(eo(age / 0.25), eo(left / 0.2));
-  const tone = a.tone ?? 'gold', bg = tone === 'red' ? '#E5483A' : tone === 'white' ? 'rgba(255,255,255,0.95)' : '#C9A24D', fg = tone === 'red' ? '#FFFFFF' : '#0B1C3D';
-  const ty = Math.max(c.safe.y0 + size * 1.5, q.y + (a.dy ?? -64) * c.u), lead = Math.abs(q.y - ty);
+  const size = (a.size ?? 40) * c.u, age = since, k = Math.min(eo(age / 0.25), eo(left / 0.2));
+  const tone = a.tone === 'tagRed' ? 'red' : a.tone === 'tag' ? 'white' : a.tone ?? 'gold', bg = tone === 'red' ? '#E5483A' : tone === 'white' ? 'rgba(255,255,255,0.95)' : '#C9A24D', fg = tone === 'red' ? '#FFFFFF' : '#0B1C3D';
+  const ty = Math.max(c.safe.y0 + size * 1.5, q.y + (a.dy ?? -30) * c.u), lead = Math.abs(q.y - ty);
   return (
     <>
       <div style={{position: 'absolute', left: q.x - 1.5, top: Math.min(q.y, ty), width: 3 * c.u, height: lead * eo(age / 0.25), background: bg, opacity: k * 0.9}} />
