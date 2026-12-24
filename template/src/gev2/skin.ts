@@ -82,7 +82,7 @@ export const SKIN_PARS = /* glsl */ `
 /** V3 muscle relief: k = height scale over the table (0 = V2.1, no code at all), tone = belly/rim tint (0 = light only), halo = how much of a
  *  muscle twice as wide is taken off for the tint (0.6: the tint is zero on average, players do not get lighter), rest / bent = gain of a leg muscle on a
  *  straight / a bent leg (knee flexion of this frame, uniform uLoad of Athlete.tsx: x, y = knee L, R; z, w = elbow L, R, 0 straight .. 1 = 90 degrees) */
-export const RELIEF = {k: 6, tone: 0.2, rest: 0.75, bent: 1.3, halo: 0.6};
+export const RELIEF = {k: 0, tone: 0.2, rest: 0.75, bent: 1.3, halo: 0.6};      // k: 6 = the tried look (round 3, EXPERIMENT_LOG_V3_MUSCLE.md M3-04); 0 = V2.1
 /** muscles of the LEFT side (the right one is its mirror) in bind space (metres; A4 base body, the other four profiles are within 2.5 cm): centre a little under
  *  the skin, long axis (the bone), half-length, half-width, height in mm, group (0 = leg, gain by the knee; 1 = arm, gain by the elbow). Placed by
  *  /tmp tools of round 3 on the skin vertices of a4_base.glb (median radius of the limb in that direction) */
