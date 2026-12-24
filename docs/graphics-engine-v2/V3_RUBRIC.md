@@ -23,3 +23,11 @@ Verdict (section 31): V3.0 shows real, measured gains in feet, legs, finishes an
 loss of tactical clarity. But it has not been watched in motion by a person, the visible change at phone size is small outside close shots, and
 one figure got worse (feet very close on the new inside play). **V3.0 is delivered as an experimental candidate; V2.1 stays the stable version**
 until the owner has seen the comparison film.
+
+**Fault found and corrected tonight (24 Dec, 03:15–03:35 UTC):** with the muscle relief on (`body.muscle 1`, look v3), close portraits showed the
+front of the shoulder broken into lit facets (showcase 3.7 s and 6.0 s, comparison face scene, character sheet). It was a V3 fault, it was not in V2.1.
+Corrected in the delivered films and stills by drawing the face shots with `muscle 0`. The reel thread corrected it in the engine with ARMPIT in skin.ts
+(commit 2e059c6 on its branch), which makes `muscle 1` smooth there. No mark above changes for it.
+
+**Second opinion (reel thread):** its draft rubric gives V2.1 65 and V3 74. In its blind test (3 reviewers, 10 shuffled pairs of reel frames,
+no labels), V3 won 27 of 30. The report shows both opinions block by block, with their mean (about 64 → 71).
