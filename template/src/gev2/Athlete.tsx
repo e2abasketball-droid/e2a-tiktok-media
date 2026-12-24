@@ -17,7 +17,7 @@ import {HAIRS, jerseyTexture, shortsTexture, SKINS} from './kits';
 import {armChain, armOffsets} from './hands';
 import {NOISE, patch, rep} from './shader';
 import type {Shader} from './shader';
-import {GROIN, setTubes, TRUNK_DECL, TUBE_DECL, TUBE_VERT, tubeAttr, tubeDepth, tubeU} from './cloth';
+import {CREASE_DECL, CREASE_FRAG, GROIN, setTubes, tubeKit, TRUNK_DECL, TUBE_DECL, TUBE_VERT, tubeAttr, tubeDepth, tubeU} from './cloth';
 import type {TubeU} from './cloth';
 import {DEEP, LIGHT, NO_SPECKS, SKIN_BLOOD, SKIN_DRY, SKIN_FILL, SKIN_ZONES, SKIN_PAINT, SKIN_LIMIT, SKIN, SKIN_DIFFUSE, SKIN_PARS, SKIN_RELIEF, skinLook} from './skin';
 import type {SkinLook} from './skin';
@@ -198,6 +198,7 @@ export const fabricMaterial = (o: {map?: THREE.Texture | null; color?: string; r
       float e2aHex(vec2 p) { p.x *= 1.1547; p.y += mod(floor(p.x), 2.0) * 0.5; p = abs(fract(p) - 0.5); return abs(max(p.x * 1.5 + p.y, p.y * 2.0) - 1.0); }
     ` + (o.piece || o.leg ? HEIGHT : '') + (o.leg && o.tube ? 'uniform vec2 uFlex;\n' : '') + fill(sh.fragmentShader);
     if (o.leg && o.tube) f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>${GROIN}`);
+    if (o.tube) f = CREASE_DECL + rep(f, '#include <alphamap_fragment>', `#include <alphamap_fragment>${CREASE_FRAG}`);      // V3 cloth.ts: shade in the pose folds
     if (uvOn && o.relief) {
       f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       vec4 e2aR = texture2D(uRelief, vMapUv);
@@ -404,7 +405,7 @@ export class Athlete {
       const cloth = src && m.geometry.getAttribute('_e2a_hem') ? (isJ ? this.uj : this.us) : undefined;
       if (isJ && bias) strapWeights(m.geometry);
       const trunk = isJ, tube = A4 && src && !m.name.includes('Waistband') ? this.legs : undefined;
-      if (tube) { tubeAttr(src!, m.geometry, trunk); m.customDepthMaterial = tubeDepth(tube, trunk); }
+      if (tube) { tubeAttr(src!, m.geometry, trunk); m.customDepthMaterial = tubeDepth(tube, trunk); tubeKit(tube, kit.fold); }
       const one = (mt: THREE.Material): THREE.Material => {
         const old = mt as THREE.MeshStandardMaterial, n = mt.name;
         let r: THREE.Material;
@@ -454,6 +455,7 @@ export class Athlete {
         else if (n.startsWith('E2A_hair') || n.startsWith('E2A_brow')) r = simple('hair', {color: hair, roughness: 0.72, sheen: 0.35, sheenRoughness: 0.4, sheenColor: new THREE.Color('#8A7A6A')}, {}, 'diffuseColor.rgb *= 0.55 + 0.9 * e2aN3(vBind * vec3(420.0, 260.0, 420.0));');
         else if (n.startsWith('E2A_eye')) { const e = old.clone(); (e as THREE.MeshStandardMaterial).roughness = 0.12; (e as THREE.MeshStandardMaterial).envMapIntensity = 1.2; r = patch(e, 'eye'); }
         else r = patch(old.clone(), `other|${n}`);
+        if (A4 && kit.fold && (n === 'E2A_jersey' || n === 'E2A_shorts')) { const q = r as THREE.MeshPhysicalMaterial; q.aoMapIntensity *= kit.fold; q.normalScale.multiplyScalar(Math.sqrt(kit.fold)); }     // V3 kits.ts fold: the shade of the folds of the model
         r.name = n;
         return r;
       };

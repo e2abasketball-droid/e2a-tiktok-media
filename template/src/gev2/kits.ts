@@ -2,13 +2,16 @@
 // change = no flicker). Generic E2A concept kits: no club, no real player.
 import * as THREE from 'three';
 
-export type Kit = {jersey: string; side: string; trim: string; number: string; outline: string; shorts: string; stripe: string; sock: string; shoe: string; shoeAccent: string; sole: string; word?: string};
+export type Kit = {jersey: string; side: string; trim: string; number: string; outline: string; shorts: string; stripe: string; sock: string; shoe: string; shoeAccent: string; sole: string; word?: string; /** V3: pose folds of shorts and jersey this many times as deep, shade in their valleys, the model's fold relief x sqrt (cloth.ts tubeKit; none or 1 = V2.1): shade inside the folds only, the open cloth keeps its colour */ fold?: number};
 export const KITS = {
   navy: {jersey: '#12264F', side: '#C9A24D', trim: '#C9A24D', number: '#FFFFFF', outline: '#0A1733', shorts: '#12264F', stripe: '#C9A24D', sock: '#F3F1EC', shoe: '#F5F4F0', shoeAccent: '#C9A24D', sole: '#E9E4D8', word: 'E2A'},
   /** V3 (reel, round 2): navy in the brand's own navy #0B1C3D. In the socialV21 reel views it stands further off the blue paint (legibility.py, 3 wide frames:
    *  worst patch dE +1.3 to +4.0, on dark floor +0.5 to +3.3, greyscale on dark +0.9 to +2.6) and nothing is crushed. Not the default: not measured in the other styles */
   navyBrand: {jersey: '#0B1C3D', side: '#C9A24D', trim: '#C9A24D', number: '#FFFFFF', outline: '#0A1733', shorts: '#0B1C3D', stripe: '#C9A24D', sock: '#F3F1EC', shoe: '#F5F4F0', shoeAccent: '#C9A24D', sole: '#E9E4D8', word: 'E2A'},
   white: {jersey: '#F2F3F5', side: '#12264F', trim: '#12264F', number: '#12264F', outline: '#F2F3F5', shorts: '#F2F3F5', stripe: '#12264F', sock: '#F3F1EC', shoe: '#1A2036', shoeAccent: '#C9A24D', sole: '#F0EEE8', word: 'E2A'},
+  /** V3 (round 3, option, not the default): the V2.1 white with pose folds 2.5x as deep, their valleys shaded (cloth.ts tubeKit) and the model's own fold relief x1.6.
+   *  Shows from close (shorts: hem rings, crotch); at reel size (360 px) no one sees it (EXPERIMENT_LOG_V3_PLAYERS CL3-*). A lower albedo was measured and discarded */
+  whiteFolds: {jersey: '#F2F3F5', side: '#12264F', trim: '#12264F', number: '#12264F', outline: '#F2F3F5', shorts: '#F2F3F5', stripe: '#12264F', sock: '#F3F1EC', shoe: '#1A2036', shoeAccent: '#C9A24D', sole: '#F0EEE8', word: 'E2A', fold: 2.5},
   whiteGold: {jersey: '#F4F2EC', side: '#C9A24D', trim: '#C9A24D', number: '#0B1C3D', outline: '#C9A24D', shorts: '#F4F2EC', stripe: '#C9A24D', sock: '#F6F4EF', shoe: '#F7F6F2', shoeAccent: '#C9A24D', sole: '#D8C08A', word: 'E2A'},
   gold: {jersey: '#C99B3B', side: '#0B1C3D', trim: '#0B1C3D', number: '#0B1C3D', outline: '#F4E3B4', shorts: '#C99B3B', stripe: '#0B1C3D', sock: '#0B1C3D', shoe: '#F4F2EC', shoeAccent: '#C9A24D', sole: '#0B1C3D', word: 'E2A'},
   ice: {jersey: '#C6D2E4', side: '#0B1C3D', trim: '#0B1C3D', number: '#0B1C3D', outline: '#EEF3FA', shorts: '#C6D2E4', stripe: '#0B1C3D', sock: '#0B1C3D', shoe: '#0F1D3C', shoeAccent: '#DCE6F5', sole: '#E6ECF5', word: 'E2A'},
