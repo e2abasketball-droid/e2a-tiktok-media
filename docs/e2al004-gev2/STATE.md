@@ -35,3 +35,6 @@ bash /tmp/e2al4/br/run.sh --force      # --force: the lint FAILs only on Learn r
   ball grazes a defender's forearm/thigh/upper arm during a dribble (blitz-split, hedge-good, hedge-over, ice-pop head 12 cm at the pass windup).
 - 24 Dec 00:20Z: bridge (76rupw dd456010) merged; fix numeric diagram cols; new pins layer (learnPins, 53 labels). Test sheets OK.
 - 24 Dec 00:35Z: full render started (tacticalV21, ~2.1-2.6 s/frame, 13,945 frames => 8-10 h).
+- 24 Dec 00:50Z: V3 frozen (b1vo7c e1632b5a) tested: 21/21 bodies, same 6 known ball touches, nothing new. V2.1 render stopped at ~1,100 frames.
+  Merged the final shared bridge 76rupw cadee60c (V3 + shared learnPins: our pins.tsx removed, PIVOT LOCK, kits whiteGold,navy default).
+  Bridge re-run (re-bake in V3) -> /tmp/e2al4/br; `bash run.sh` (no --force needed now). Full render on V3 started 00:58Z.
