@@ -10,7 +10,7 @@ La forma normal de trabajar es el repositorio, rama `claude/project-thread-ea4mu
 | `template/scripts` | exportador de vídeo, fotos, pruebas de imagen |
 | `template/tactical/plays` | jugadas ya escritas (`gev2-…`), con las bandejas en carrera en `v3/` |
 | `tools/gev2` | jugada, cuerpos, balón, sonido, montaje, control de calidad; las pruebas automáticas están en `tools/tests/test_gev2_*.py` |
-| `docs/graphics-engine-v2` | guías (`GUIA_DE_USO.md`, `kit/`), estado, y las tablas de pruebas (`EXPERIMENT_LOG_…`) |
+| `docs/graphics-engine-v2` | guías (`GUIA_DE_USO.md`, `kit/`), estado (`V3_STATE.md`, `NOCHE_V3.md`), nota sobre 100 (`V3_RUBRIC.md`) y las 194 pruebas (`V3_TEST_TABLE.md`, `EXPERIMENT_LOG_V3_…`) |
 | `music` | las dos músicas del reel y de la versión trial |
 
 ## Montarlo en una máquina nueva
