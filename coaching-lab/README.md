@@ -1,4 +1,28 @@
-# E2A Coaching Lab — series standard (v1, from E2A-CL-001, 21 Dec 2026)
+# E2A Coaching Lab — series standard (v2, from E2A-CL-001 V002, 24 Dec 2026)
+
+Short 9:16 English videos (45–60 s) that tell a **coach** how to run, watch and correct one drill. Each episode = a finished MP4 + a drill guide
++ a structured record for the course platform. v2 replaces the way a video is **made and cut**; the v1 text is kept below for the first film.
+
+## v2 in one page
+| Part | Time | What the coach sees |
+|---|---|---|
+| Problem | 0–4 s | the mistake at game speed, frozen; one label; the open player is named. Basketball in the first frame, no logo |
+| Setup | 4–11 s | whole floor, attackers, defenders: who stands where, who has the ball |
+| How to run it | 11–16 s | one live rep without stopping, the camera runs with the ball |
+| What to correct | 16–31 s | two mistakes. Each one: mistake → frozen reason → the same start under the **same camera**, done right. Never a split screen |
+| Progression | 31–44 s | the rotation from above, frozen, with a role over each player (`roles`), then at game speed |
+| Takeaway | 44–51 s | what the coach rewards, one card with the logo |
+
+- **Every sentence is an instruction to the coach.** Read the script alone: if a line does not say what to do, cut it.
+- **Useful change of picture every 1–3 s**; cameras: player level (`social`), elevated (`tactical`), from above (`aerial`), running with the player (`run=`), frozen.
+- **Players large:** give `see()` only the players of the idea; whole-floor views last 1.5 s at most.
+- **Two graphics at a time.** Red = the mistake, gold = attack and solution, pale blue = defence. Words over players are drawn on the finished picture.
+- Engine: `template/src/gev2` (V2.1 bodies and light, V3 floor and basket). Not Unreal.
+- Format code: `tools/gev2/pieces/coaching_lab.py`. Example episode: `template/tactical/episodes/coachinglab/cl001v2/` (plays, film, audio). Steps: `templates/EPISODE_TEMPLATE.md`.
+- Audio: one continuous Nathaniel take, real speech-to-text before cutting, library music 13.5 LU under the voice, 8–10 quiet sounds, no ball bounce, −14 LUFS.
+
+---
+# v1 (film of 21–22 Dec 2026, older engine)
 
 Short 9:16 English videos (50–60 s) that teach **coaches** one reproducible drill. Each episode = a finished MP4 + a drill guide
 + a structured metadata record that the course / learning platform can reuse.
@@ -45,3 +69,4 @@ Code: `template/tactical/episodes/coachinglab/cl00N/`. Deliverables: `media/manu
 | ID | Drill | Status |
 |---|---|---|
 | E2A-CL-001 | Continuous 3v2 (3v2 → 2v1) | V001 delivered 21 Dec 2026, unpublished |
+| E2A-CL-001 V002 | Continuous 3v2 (3v2 → 2v1), rebuilt | in production 24 Dec 2026, unpublished |

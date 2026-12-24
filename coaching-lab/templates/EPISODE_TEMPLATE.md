@@ -1,4 +1,19 @@
-# E2A Coaching Lab 00N — <Drill name> (episode template)
+# E2A Coaching Lab 00N — how to make an episode (v2)
+
+Copy `template/tactical/episodes/coachinglab/cl001v2/` to `cl00N/`. In this order:
+
+1. **Mechanics on paper first** (`DRILL_GUIDE.md`): who starts where, who has the ball, how a rep starts, how it ends, who goes where. A gap here becomes a wrong film.
+2. **Script**: about 145 words for 50 s. Every sentence tells the coach what to do. One take, then real speech-to-text → `voice/words-stt.json`.
+3. **Plays** (`plays.py`): the right rep, one play per mistake **with the same start**, the progression. People keep the digit of their id when they change team. At least 1.5 s of play before the action.
+4. **Validator** (`tools/cl001v2_validate.py` is the example): every claim of the voice becomes a rule on the plays. All PASS before any picture.
+5. **Bodies**: `python3 tools/gev2/bodies.py <plays> --out DIR`, then read the judges. A lay-up needs room: finish about 0.7 m beside and 0.4 m in front of the rim.
+6. **Film** (`film.py`): `L.see()` finds the camera, `L.shot()` writes the shot with its reason, `L.title()`, `L.layer('roles', ...)`, `L.subtitles()`. Lint 0 FAIL.
+7. **Stills** of every shot (`tools/gev2/edit_frames.py`), correct framing, **then** `--step 2` draft, look at consecutive frames, then the full render (it reuses the draft pictures).
+8. **Sound** (`audio.py`), audio gate PASS, last 10 s of the master through speech-to-text.
+9. QC report, comparison with the version before, `drill.json`, delivery. Publishing only on an order of the owner.
+
+---
+# v1 steps (older engine)
 
 Copy `template/tactical/episodes/coachinglab/cl001/` to `cl00N/` and adapt, in this order:
 1. `plays_cl00N.py`: PEOPLE, CAST per phase, one CLPlay per phase (hook mistake, drill rep, progression). Write tracks with

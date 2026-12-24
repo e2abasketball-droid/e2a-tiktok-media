@@ -123,6 +123,20 @@ class Lab:
     def title(self, t0, t1, lines, size=168, y=0.137, at=None, rule=False, **a):
         self.L.append({'type': 'statement', 't0': round(t0, 3), 't1': round(t1, 3), 'args': {'lines': lines, 'size': size, 'y': y, 'rule': rule, **({'at': at} if at else {}), **a}})
 
+    def _settle(self, ts):
+        """a title that begins or ends beside a cut begins or ends ON it and its shade stands from the first frame: otherwise the picture gets darker a moment after every cut"""
+        for q in self.L:
+            if q['type'] == 'statement':
+                (a, b), join = (min(ts, key=lambda f: abs(f / FPS - q[k])) for k in ('t0', 't1')), set(q['args'].pop('join', '').split())
+                if abs(a / FPS - q['t0']) <= 0.16:
+                    q['t0'] = round(a / FPS - 0.004, 4)
+                    join.add('in')
+                if abs(b / FPS - q['t1']) <= 0.27:
+                    q['t1'] = round(b / FPS - 0.004, 4)
+                    join.add('out')
+                if join:
+                    q['args']['join'] = ' '.join(sorted(join))
+
     def layer(self, type, t0, t1, shot=None, **args):
         self.L.append({'type': type, 't0': round(t0, 3), 't1': round(t1, 3), 'args': args, **({'shot': self.at[shot]} if shot else {})})
 
@@ -157,6 +171,7 @@ class Lab:
         assert ts == sorted(ts) and ts[0] == 0, ts
         out = [self._shot(s, (b - a) / FPS) for s, a, b in zip(self.shots, ts, ts[1:])]
         layers = []
+        self._settle(ts)
         if not clean:
             last = self.shots[-1]
             out.append({**{k: out[-1][k] for k in ('anim', 'play', 'intel', 'style', 'overrides', 'players', 'fps')}, 'duration': round(end - ts[-1] / FPS, 4), 'time': [[0, last['K'][-1][1]], [end - card, last['K'][-1][1] + 0.01]],

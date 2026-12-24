@@ -15,13 +15,14 @@ const ANTON = raw as unknown as {em: number; g: Record<string, [number, ...unkno
 /** width of a word in Anton, in font sizes: real letters with their kerning (titles.tsx estimates them, a long line then runs 7 % wide) */
 export const real = (s: string) => { const x = s.toUpperCase(); return [...x].reduce((w, ch, i) => w + (ANTON.g[ch]?.[0] ?? 0.21 * ANTON.em) + (ANTON.k[x.slice(i, i + 2)] ?? 0), 0) / ANTON.em + 0.004 * x.length; };
 
+/** STATEMENT: `join` ('in', 'out' or 'in out') = the shade stays on when one title follows another inside a shot (t1 of the first = t0 of the next); without it the picture gets brighter for a moment between them */
 /** STATEMENT {lines: ['Two *screens.*', '*Three* ways to score.'], at?: [seconds of the layer at which each line comes], size?, y?: share of the height (upper edge), align?: 'left' | 'center', scrim?} :
  *  up to three heavy lines, one after the other, with the voice. Every line is as wide as the frame allows, so the short one is the loud one (cap: `size`) */
 const Statement: React.FC<LayerProps> = ({a, c}) => {
   const lines: string[] = (a.lines ?? []).slice(0, 4), out = leave(c), w = (c.safe.x1 - c.safe.x0) * (a.w ?? 1), cap = (a.size ?? TYPE.word) * c.u, y = a.y !== undefined ? a.y * c.H : c.safe.y0 + 110 * c.u, left = a.align !== 'center';
   return (
     <>
-      <Scrim side="top" k={go(c.since, a.at?.[0] ?? 0, 0.35) * c.k * (a.scrim ?? 1)} size={a.air ?? 0.6} />
+      <Scrim side="top" k={(a.join?.includes('in') ? 1 : go(c.since, a.at?.[0] ?? 0, 0.35)) * (a.join?.includes('out') ? 1 : c.k) * (a.scrim ?? 1)} size={a.air ?? 0.6} />
       <div style={{position: 'absolute', left: c.safe.x0, width: c.safe.x1 - c.safe.x0, top: y, display: 'flex', flexDirection: 'column', alignItems: left ? 'flex-start' : 'center'}}>
         {lines.map((l, i) => {
           const size = Math.min(cap, w / real(plain(l))), t0 = a.at?.[i] ?? i * 0.12;
