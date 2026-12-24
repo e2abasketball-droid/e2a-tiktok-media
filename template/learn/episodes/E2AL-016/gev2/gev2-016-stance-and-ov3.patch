@@ -1,0 +1,62 @@
+diff --git a/template/src/gev2/learn/ov3.ts b/template/src/gev2/learn/ov3.ts
+index 86cb3247..2ee6aea8 100644
+--- a/template/src/gev2/learn/ov3.ts
++++ b/template/src/gev2/learn/ov3.ts
+@@ -410,6 +410,8 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) =>
+         const d = at(c, o.defender), v = sub(d, s), dd = len(v);
+         if (dd > R + 0.1) seg(g, [s[0] + (v[0] * R) / dd, s[1] + (v[1] * R) / dd], d, 0.04, clamp01((2.2 - dd) / 1.2) > 0.5 ? RED : GOLD, 0.8, 0.3);
+       }
++      return;
++    }
+     case 'zoneGrid': {
+       // src/t3d/zone3d.tsx ZoneGridMorph as floor light: one chamfered area per zone defender (cream edge + navy veil), the SELECTED areas
+       // get a live gold edge, warm fill, a fine grid and a soft pulse; areas follow their defender by `follow`, `compress` pulls them to the rim
+diff --git a/tools/gev2/motion/compile.py b/tools/gev2/motion/compile.py
+index 45f43b3e..18faba39 100644
+--- a/tools/gev2/motion/compile.py
++++ b/tools/gev2/motion/compile.py
+@@ -156,6 +156,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
+         hands_off = GD.busy(q, n)                    # screens and jumps have their own posture and hands
+         qc = GD.open_up(rig, qc, hips, q, base.ball.pos, hands_off)
+         qc, hips = GD.posture(rig, qc, hips, q, hands_off)
++        if q.team == 'X' and getattr(q.guard.habit, 'base', 0) > 0:   # opt-in teaching stance (play.gev2Stance): a wide, low base while he stands
++            qc, hips = teach_base(rig, qc, hips, q, sm(((q.speed < 0.6) & (hands_off < 0.5)).astype(float)))
+         if q.team == 'X':
+             qc, hips, con = GD.chop_steps(rig, qc, hips, con, q)
+         at_ball = np.zeros(n)                        # catches, passes and shots have their own arms
+@@ -486,6 +488,20 @@ def _rz(th, v):
+     return np.concatenate([rot2(th, v[:, :2]), v[:, 2:3]], 1)
+ 
+ 
++def teach_base(rig, qc, hips, q, w):
++    """legs of a standing defender blended (w per frame) toward SC.wide_base: feet q.guard.habit.base m from the middle, knees out"""
++    from engine import IX
++    from mx import slerp
++    qc, hips = qc.copy(), hips.copy()
++    legs = [IX[f'{b}.{s}'] for b in ('thigh', 'shin', 'foot', 'toe') for s in 'LR']
++    H = rig.head[IX['hips']][2] * q.sc
++    for t in np.where(w > 0.01)[0]:
++        qw, hw = SC.wide_base(rig, qc[t], hips[t], q.sc, half=q.guard.habit.base, ahead=0.0, toe=16, knee=26, hip=hips[t, 2] / H - 0.075 * q.sc / H)
++        for b in legs:
++            qc[t, b] = slerp(qc[t, b][None], qw[b][None], np.array([w[t]]))[0]
++    return qc, hips
++
++
+ def tagname(L, d, q, f):
+     t = L.tag[d]
+     sp = L.speed[d]
+diff --git a/tools/gev2/motion/guard.py b/tools/gev2/motion/guard.py
+index 8480b9af..91841a29 100644
+--- a/tools/gev2/motion/guard.py
++++ b/tools/gev2/motion/guard.py
+@@ -102,6 +102,10 @@ def read(play, tr, ball, n):
+         g = Guard()
+         g.i, g.team, g.speed = i, team[k], track_speed(tr[k])
+         g.habit = Habit(k, team[k])
++        teach = (play.get('gev2Stance') or {}).get(k)   # opt-in (Learn stance lessons): {"hip": -0.05 share of standing, "lean": +6 deg, "wide": +0.04 m half base}
++        if teach:
++            g.habit.hip += float(teach.get('hip', 0)); g.habit.lean += float(teach.get('lean', 0)); g.habit.wide += float(teach.get('wide', 0))
++            g.habit.base = float(teach.get('base', 0))        # > 0: half width (m) of the standing base when he does not move (wide_base legs)
+         g.run = smooth01((g.speed - 3.0) / 1.2)
+         g.over = over
+         g.close, g.high, g.arrive = np.zeros(n), np.zeros(n), []
