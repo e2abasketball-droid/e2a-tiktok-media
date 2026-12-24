@@ -25,3 +25,8 @@ Aquí hay una copia de `e2al011.props.json` y `e2al011.meta.json` de esa rama (s
 - Puente 76rupw fusionado en esta rama (88d0fa46) + arreglo propio 461b9e40 (lienzo del suelo a pista completa). Bridge completo OK (27 jugadas).
 - Hoja de toda la película (--step 30 --force; el lint de reels marca FAIL "replay" en planos de repetición/errores de Learn: es la convención de Learn, no un fallo) revisada: 69 planos OK.
 - Render: /tmp/e011full/run.sh --force (≈1.6 s/fotograma, 11.094 fotogramas ≈ 5 h). Se espera a la V3 del motor (~05:00Z) para no renderizar dos veces.
+
+## 24 dic ~08:35Z — ENTREGADO (sin publicar)
+- Render completo sobre V3 (rama con puente cadee60c + V3 b1vo7c). Máster V6 en e2a-learn-masters PR #12 (sustituye V5), sha256 47155f9c…a1ef verificado con clon nuevo.
+- Audio: pista AAC de V5 copiada (`ffmpeg -i video.mp4 -i V5.mp4 -map 0:v -map 1:a -c copy`).
+- Unión 3789 con 48.7 dB PSNR (aviso del exportador por cortes de tramos; invisible).
