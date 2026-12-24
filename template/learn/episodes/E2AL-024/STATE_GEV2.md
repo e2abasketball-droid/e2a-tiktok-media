@@ -10,4 +10,7 @@ Goal: same lesson, same Nathaniel take, same tactics and V2 corrections; new pic
 - Chapters (s): 1 Intro 11.9 · 2 What is 32.4 · 3 Formation 56.4 · 4 Matching 79.1 · 5 Responsibilities 112.9 ·
   6 Cuts 139.8 · 7 Passing 160.9 · 8 Screens 189.4 · 9 High post 217.6 · 10 Reversals 243.2 · 11 Rebounding 263.0 ·
   12 Mistakes 282.2 · 13 Takeaways 338.3. 10,878 frames at 30 fps.
-- Status: [ ] bridge commit  [ ] test chunk  [ ] full render  [ ] QC  [ ] masters PR
+- Bridge: final cadee60c merged (V3 frozen engine b1vo7c e1632b5a); 024 additions 383e2748 (ov3 pin, zoneGrid, shot.again) absorbed.
+- 24 Dec ~02:10Z: V3 re-bake 19 plays, ball errors final 0 (V2.1 had 4); V3 sheet (363 pictures) reviewed OK, lint 25 WARN replay only.
+- Full render: `python3 tools/gev2/learn/bridge.py <props> --out /tmp/e024v3 --mix <mix>` then `/tmp/e024v3/run.sh` (resumes; ~3 s/frame).
+- Status: [x] bridge  [x] sheet  [ ] full render  [ ] QC  [ ] masters PR
