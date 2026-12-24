@@ -21,3 +21,5 @@ Owner ask (23 Dec 23:38Z): remake E2A LEARN 001–030 with the new graphics, one
 - 24 Dec 00:55Z: bridge FINAL cadee60c (engine V3 frozen 00:30Z, pins in layer learnPins, shot.again, series kits whiteGold/navy).
   Branch rebuilt on cadee60c + 022 inputs; my labels/minPx pin port dropped (series must look the same). The V2.1 film started at
   00:23Z was stopped at 853 frames (superseded by V3). No colour words in the voice or on screen ('white' is only a tone value).
+- 24 Dec 07:40Z: V3 master DONE (render 01:10-07:35Z, 1.6-1.9 s/frame). run.sh `-shortest` dropped the last video frame: final remux
+  without it (10,675 frames). sha256 b8d6fdd9…7c17, -14.3 LUFS, TP -1.9. Masters PR #8 (branch claude/project-thread-1dnphm), fresh-clone sha OK.
