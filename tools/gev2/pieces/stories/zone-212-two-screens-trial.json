@@ -1,0 +1,19 @@
+{
+ "base": "zone-212-two-screens.json",
+ "id": "E2A_ZONE_OFFENSE_REMASTER_TRIAL_V001",
+ "words": "zone-212-two-screens-b.words.json",
+ "flip": true,
+ "opening": "answers",
+ "kits": {"O": "navy", "X": "white"},
+ "high": {"wide": [24, 54, 31], "screens": [24, 57, 30], "read": [34, 58, 30]},
+ "read": {
+  "cut": {"flash": {"yaw": [-26, -18], "pitch": 72, "fov": 36}, "finish": {"yaw": [134, 126], "pitch": [84, 84]}, "again": {"yaw": [98, 92], "pitch": 92}},
+  "three": {"say": {"who": ["defense", 18]}, "flash": {"yaw": [-52, -46], "pitch": 84, "fov": 40}, "finish": {"yaw": [12, 8], "pitch": [92, 92], "fov": 46}, "again": {"yaw": [128, 122], "pitch": 92}},
+  "inside": {"say": {"room": ["steps", 24]}, "flash": {"yaw": [18, 24], "pitch": 66, "fov": 36}, "finish": {"yaw": [-40, -32], "pitch": [80, 82]}, "again": {"yaw": [-104, -98], "pitch": 93}}
+ },
+ "say": {"free": 11.487, "screeners": ["two", 5.1]},
+ "hook": {"within": {"yaw": [100, 92], "from": -0.7}, "lines": ["*Two screens*", "can destroy", "an entire zone."], "say": ["can", "an"]},
+ "promise": {"lines": ["*Three ways*", "to score."], "say": ["Three", "ways"]},
+ "sound": {"hit": "defense.", "voice": {"cut_at": 31.577, "curve": [["Two screens can destroy an entire zone defense.", 1.0, "A"], ["Three ways to score.", 1.0, "A"], ["Watch the two screeners.", 0.5, "B"], ["They move up to screen both top defenders... opening a gap for the ball-handler.", 0.5, "B"], ["If the low defender steps up...", 0.5, "C"], ["the corner player cuts BEHIND him.", 1.0, "C"], ["That's an easy finish.", 0.5, "C"], ["But what if the defense stays home?", 0.5, "D"], ["The ball-handler has a WIDE-OPEN three.", 1.0, "D"], ["And if the MIDDLE defender steps out?", 0.5, "E"], ["The screener dives into the space he leaves behind.", 1.0, "E"], ["Same play. Three different answers.", 1.0, "F"], ["Follow for more European basketball.", 0.5, "F"]]}, "music": {"track": "music/cinematic/cine-09.mp3"}},
+ "cut": {"within": 0, "above": 44, "flash1": 101, "flash2": 118, "flash3": 134, "setup": 150, "finish1": 447, "back2": 527, "read2": 540, "finish2": 606, "back3": 690, "read3": 702, "finish3": 807, "recap1": 876, "recap2": 904, "recap3": 939, "card": 966, "end": 1087}
+}

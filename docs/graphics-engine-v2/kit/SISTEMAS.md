@@ -15,10 +15,11 @@ Los nombres son los del encargo del 23 de diciembre; la columna "Dónde vive" es
 | **Shooting System** | `motion/shotform.py`, `motion/flight.py`, `"rise": {}` en la jugada | tiro con guía; bandeja en carrera, caída con gravedad, brazos que bajan con el cuerpo | Solo, salvo `rise` | `GEV2_SETTLE=0`, `GEV2_FALL=0` |
 | **Passing System** | `tools/gev2/passes.py`, `ball/refit.py` | pecho, picado, por arriba y globo; velocidad y línea comprobadas | Solo | — |
 | **Lighting Presets** | `src/gev2/styles.ts` (`LIGHTING`), `kit/luces.json` | A a F del encargo: `broadcastV3`, `cinematic3d`, `socialV21`, `hyperrealV3`, `tacticalV21`, `hybridV3` | A mano: `style` del plano | — |
-| **Arena System** | `Arena.tsx`, `ball/stand.ts`, `kit/escenario.json` | versión limpia (`calm`) para explicar y la completa para lucir; canasta profesional `hoop: "pro"` | A mano: `upgrade.py --look v3` | sin `--look` |
+| **Arena System** | `Arena.tsx`, `ball/stand.ts`, `kit/escenario.json` | versión limpia (`calm`) para explicar y la completa para lucir; canasta profesional `hoop: "pro"`; banquillos con chaqueta de calentamiento y primeras filas con hombros, `people: 1` | A mano: `upgrade.py --look v3` | sin `--look` |
 | **Parquet** | `Court.tsx`, `tools/gev2/pieces/looks.json` | arce en placas, focos discretos en el barniz; medidas FIBA comprobadas con `qc/scale.py` | A mano: `upgrade.py --look v3` | sin `--look` |
 | **Tactical Camera** | `src/gev2/cam/`, `tools/gev2/follow.py`, `pieces/reads.py` | encuadre que mantiene dentro a quien importa y deja sitio al texto | Solo dentro de una historia | `kit/camaras.json` |
 | **Cinematic Camera** | `cam/presets.ts`, `cam/director.ts` | `socialLow`, `socialTrack`, `socialRim`; las finalizaciones de una historia | A mano o por la historia | — |
+| **Mirror System** | `tools/gev2/motion/flip.py`, `flip: true` en una historia | cualquier jugada hacia el otro lado, exacta y sin volver a calcular los cuerpos (19 s): versiones trial, lecciones "por los dos lados" | A mano | borrar los archivos `-flip` |
 | **Graphics Overlay System** | `src/gev2/vfx/`, `src/gev2/edit/` | 26 gráficos de pista y los títulos, subtítulos y tarjeta final | Solo dentro de una historia | — |
 | **Render Profiles** | `src/gev2/edit/profiles.json` | `gev2-export.mjs --profile PREVIEW`, `PRODUCTION` o `ULTRA` | A mano | — |
 | **Quality Control** | `tools/gev2/qc/run.py --final` | una orden, unos 20 s por reel (`kit/JUECES.md`) | A mano, siempre antes de entregar | — |

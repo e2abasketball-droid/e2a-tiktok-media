@@ -94,10 +94,11 @@ def exact(p0, parts, d):
     return [k for k in K[:-1] if k[0] < K[-1][0] - 1e-6] + K[-1:]                              # a last run shorter than its own ramp leaves a key behind its end
 
 
-def order(n):
+def order(n, opening='ball'):
     """names of the shots of a film with n answers, in their order"""
+    first = ['hook', 'glimpse', 'promise'] if opening == 'ball' else ['within', 'above', *[f'flash{i}' for i in range(1, n + 1)]]
     more = [x for i in range(2, n + 1) for x in (f'back{i}', f'read{i}', f'finish{i}')]
-    return ['hook', 'glimpse', 'promise', 'setup', 'finish1', *more, *[f'recap{i}' for i in range(1, n + 1)], 'card', 'end']
+    return [*first, 'setup', 'finish1', *more, *[f'recap{i}' for i in range(1, n + 1)], 'card', 'end']
 
 
 class Film:
@@ -106,7 +107,9 @@ class Film:
         self.R = story['reads']
         self.B = [Branch(r['play'], anim_dir) for r in self.R]
         self.cut, self.last = story['cut'], end or next(iter(story['end']))
-        assert list(self.cut) == order(len(self.R)), f"the table `cut` needs these shots in this order: {order(len(self.R))}"
+        self.opening = story.get('opening', 'ball')
+        assert list(self.cut) == order(len(self.R), self.opening), f"the table `cut` needs these shots in this order: {order(len(self.R), self.opening)}"
+        self.high = {**HIGH, **story.get('high', {})}
         c = story['cast']
         self.man, self.up, self.held, self.middle = c['ball'], c['screeners'], c['screened'], c['middle']
         self.side = story.get('side', 1)                                                       # 1 = the ball goes to the right of the picture, -1 = to the left (every angle turns round)
@@ -138,7 +141,7 @@ class Film:
         return r['with'] if b is self.B[0] else [b.finisher, *[i for i in r['with'] if i != b.finisher]]
 
     def fit(self, P, angle, safe, rest):
-        yaw, pitch, fov = HIGH[angle]
+        yaw, pitch, fov = self.high[angle]
         return T.fit(P, self.side * yaw, pitch, fov, self.mirror(SAFE[safe]), rest=rest)
 
     def mirror(self, s):
@@ -167,6 +170,8 @@ class Film:
         over = {**self.look, 'court': FLOOR if style == 'socialV21' else BOARD}
         s = {'anim': f'gev2/anim/{b.name}.anim.json', 'play': b.play, 'intel': b.intel, 'style': style, 'overrides': over, 'fps': FPS, 'shotClock': b.play.get('shotClock', 14), 'duration': round(self.d(k), 4), 'time': K, 'camera': cam,
              'cam': {'role': role, 'beat': k, 'why': why, 'essential': list(essential), **({'allow': more.pop('allow')} if 'allow' in more else {})}, **more}
+        if k in self.S.get('tiers', {}):                       # drawing quality of one shot (tiers.ts); it wins over the one of the export
+            s['tier'] = self.S['tiers'][k]
         self.at[k] = len(self.shots)
         self.shots.append(s)
         return s
@@ -201,6 +206,38 @@ class Film:
         z = T.fit(b.crowd(five, [F - 0.04, F + 0.16]) + b.crowd([self.man], [F + 0.36, F + 0.46]), s * 60, 80, 31, self.mirror((0.05, 0.05, 0.36, 0.14)), rest=0.2)
         cam = T.moves(a, [(0.3, d + 0.3, z)], d, push=0.01)
         self.add('promise', b, K, cam, 'socialV21', 'hero', 'the two screens in one picture and the man who comes out between them', [{'ids': [self.man, *self.up], 't0': p0, 't1': p0 + v * d}], allow=['line', 'angle', 'replay', 'contact'], again='the action of the hook from the side it goes to')
+
+    # ---- the other opening ("opening": "answers"): the man with the ball comes at us between his two screens, the whole zone from straight above, then every answer for half a second
+    def within(self):
+        b, d, F, s = self.B[0], self.d('within'), self.F, self.side
+        q = {'yaw': [128, 118], 'pitch': [84, 82], 'fov': 34, 'from': -0.95, **self.S['hook'].get('within', {})}
+        p0 = round(F + q['from'], 3)
+        K = [[0, p0], [round(d, 4), round(p0 + d, 4)]]
+        who = [self.man, self.up[0], self.held[0]]
+        cam = follow(b, K, d, [(0, {'ids': who, 'safe': (0.06, 0.14, 0.37, 0.1), 'rest': 0.25})], [(0, s * q['yaw'][0]), (d, s * q['yaw'][1])], [(0, q['pitch'][0]), (d, q['pitch'][1])], [(0, q['fov'])], look=0.3, calm=0.35)
+        self.add('within', b, K, cam, 'socialV21', 'hero', 'he comes at us out of his two screens', [{'ids': [self.man], 't0': p0, 't1': p0 + d}], allow=['line', 'angle', 'contact', 'flight'])
+
+    def above(self):
+        b, d, F, s = self.B[0], self.d('above'), self.F, self.side
+        p0 = round(F - 0.3, 3)
+        K = [[0, p0], [round(d, 4), round(p0 + d, 4)]]
+        zone = [i for i in ALL if i[0] == 'X']
+        a = T.fit(b.crowd([self.man, *self.up, *zone], [F - 0.3, F + 0.2, F + 0.7]), s * 6, 12, 32, self.mirror((0.03, 0.03, 0.37, 0.1)), rest=0.1)
+        z = T.fit(b.crowd([self.man, *self.held, self.middle, self.R[0]['who']], [F + 0.7, F + 1.2, F + 1.5]), s * 16, 26, 32, self.mirror((0.06, 0.06, 0.37, 0.12)), rest=0.1)
+        rings = [{'painter': 'playerRing', 'args': {'ids': self.held, 'state': 'error'}, 'clip': [0.0, d], 'in': 0.0, 'out': 0.0},
+                 {'painter': 'playerRing', 'args': {'ids': [i for i in zone if i not in self.held], 'state': 'helper'}, 'clip': [0.0, d], 'in': 0.0, 'out': 0.0}]
+        self.add('above', b, K, T.moves(a, [(0.1, d + 0.2, z)], d, push=0.004), 'tacticalV21', 'aerial', 'the whole zone from straight above: two men are taken out, the ball is through', [{'ids': [self.man], 't0': p0, 't1': p0 + d}],
+                 floor=rings, look='tactical', allow=['line', 'angle', 'replay', 'contact'], again='the same second from above')
+
+    def flashes(self):
+        for i, (r, b) in enumerate(zip(self.R, self.B)):
+            k, face = f'flash{i + 1}', r['kind'] == 'stays'
+            d, a = self.d(k), {'yaw': [-20, -14], 'pitch': 70, 'fov': 36, **r.get('flash', {})}
+            p0 = round(b.shot['t0'] - 0.3 if face else b.make + 0.12 - d, 3)
+            K = [[0, p0], [round(d, 4), round(p0 + d, 4)]]
+            need = {'ids': [b.finisher], 'rim': not face, 'safe': self.mirror((0.1, 0.1, 0.37, 0.09)), 'rest': 0.3}
+            cam = follow(b, K, d, [(0, need)], [(0, self.side * a['yaw'][0]), (d, self.side * a['yaw'][1])], [(0, a['pitch'])], [(0, a['fov'])], look=0.25, calm=0.3)
+            self.add(k, b, K, cam, 'socialV21', 'hero', 'the reward before the explanation', [], judge=False, again='a look ahead, the answer comes later', allow=QUIETLY)
 
     # ---- 4: the set-up and the first read in one take
     def setup(self):
@@ -280,7 +317,8 @@ class Film:
             self.off = round(self.t(k) + c(t), 3)                                             # the ball leaves the hand
             need = [(0, {'ids': [b.finisher], 'rim': True, 'safe': self.mirror((0.1, 0.14, 0.285, 0.265)), 'rest': 0.2}), (c(t) + 0.25, {'ids': [b.finisher], 'rim': True, 'extra': b.arc(t, b.make), 'safe': self.mirror((0.06, 0.1, 0.18, 0.2)), 'rest': 0.2})]
             cam = follow(b, K, d, need, [(0, s * a['yaw'][0]), (c(b.make), s * a['yaw'][1])], [(0, a['pitch'][0]), (c(b.make), a['pitch'][1])], [(0, a.get('fov', 40))], look=0.12, calm=0.35)
-            self.add(k, b, K, cam, 'socialV21', 'hero', 'the whole shot in one look: last dribble, feet, wrist, arc, net', [{'ids': [b.finisher], 't0': p0, 't1': b.make}], allow=['line', 'angle', 'replay'])
+            self.add(k, b, K, cam, 'socialV21', 'hero', 'the whole shot in one look: last dribble, feet, wrist, arc, net', [{'ids': [b.finisher], 't0': p0, 't1': b.make}], allow=['line', 'angle', 'replay'],
+                     **({} if self.opening == 'ball' else {'again': 'the shot of the hook, now with its reason'}))
             return
         p0 = round(b.feed['t1'] + 0.07, 3)
         K = exact(p0, [('run', round(b.make + 0.09, 3), slow)], d)
@@ -289,7 +327,7 @@ class Film:
         need = [(u, {'ids': [b.finisher], 'rim': True, 'safe': self.mirror((0.07, 0.08, 0.285, low)), 'rest': 0.3}) for u, low in ((0, 0.305), (c(up), 0.235))]      # his steps stay clear of the subtitle, then the lens comes in with the jump
         cam = follow(b, K, d, need, [(0, s * a['yaw'][0]), (c(b.make), s * a['yaw'][1])], [(0, a['pitch'][0]), (c(b.make), a['pitch'][1])], [(0, a.get('fov', 38))], look=0.2, calm=0.35)
         self.add(k, b, K, cam, 'socialV21', 'hero', 'the advantage is explained: now it is a basket', [{'ids': [b.finisher], 't0': p0, 't1': b.make + 0.2}], allow=['line', 'angle', 'replay'],
-                 **({'again': 'the lay-up of the hook, now with its reason'} if i == 0 else {}))
+                 **({'again': 'the lay-up of the hook, now with its reason'} if i == 0 or self.opening != 'ball' else {}))
 
     def recap(self):
         """the answers again from places that were not used yet"""
@@ -311,7 +349,7 @@ class Film:
     def layers(self):
         t, s, S, L, n = self.t, self.say, self.S, [], len(self.R)
         tops, V = dict(size=168, y=0.137), S['say']
-        L.append({'type': 'statement', 't0': -0.6, 't1': round(t('promise') - 0.05, 3), 'args': {'lines': S['hook']['lines'], 'at': [0, *[0.6 + s(q) - e for q, e in zip(S['hook']['say'], (0.1, 0.06))]], 'rule': False, **tops}})
+        L.append({'type': 'statement', 't0': -0.6, 't1': round(t('promise' if self.opening == 'ball' else 'flash1') - 0.05, 3), 'args': {'lines': S['hook']['lines'], 'at': [0, *[0.6 + s(q) - e for q, e in zip(S['hook']['say'], (0.1, 0.06))]], 'rule': False, **tops}})
         a, *z = S['promise']['say']
         L.append({'type': 'statement', 't0': round(s(a) - 0.1, 3), 't1': round(t('setup') - 0.04, 3), 'args': {'lines': S['promise']['lines'], 'at': [0, *[round(s(q) - s(a), 3) for q in z]], 'size': 190, 'y': 0.182}})
         reveal = [round(t(f'finish{i}') + 0.12, 3) for i in range(1, n + 1)]
@@ -340,7 +378,11 @@ class Film:
         return L
 
     def edit(self):
-        self.hook(), self.glimpse(), self.promise(), self.setup(), self.finish(0)
+        if self.opening == 'ball':
+            self.hook(), self.glimpse(), self.promise()
+        else:
+            self.within(), self.above(), self.flashes()
+        self.setup(), self.finish(0)
         for i in range(1, len(self.R)):
             self.back(i), self.read(i), self.finish(i)
         self.recap()
@@ -392,11 +434,17 @@ def over(a, b):
 
 
 def load(path):
-    """(story, words of the voice). A story may be a variant of another one next to it: {"base": "that.json", ...only what changes}"""
+    """(story, words of the voice). A story may be a variant of another one next to it: {"base": "that.json", ...only what changes}. Besides the keys of a story a variant can say
+    "flip": true (the plays of tools/gev2/motion/flip.py, to the other side) and "read": {"cut": {...}} (something else for one answer, without repeating the list)"""
     here = os.path.dirname(os.path.abspath(path))
     s = json.load(open(path))
     if 'base' in s:
-        s = over(load(os.path.join(here, s.pop('base')))[0], s)
+        v, s = s, load(os.path.join(here, s['base']))[0]
+        s = over(s, {k: x for k, x in v.items() if k not in ('base', 'flip', 'read', 'cut')})
+        s['cut'] = v.get('cut', s['cut'])                                                      # the table of the shots only makes sense whole
+        s['reads'] = [{**over(r, v.get('read', {}).get(r['key'], {})), 'play': r['play'] + ('-flip' if v.get('flip') else '')} for r in s['reads']]
+        if v.get('flip') and 'side' not in v:
+            s['side'] = -s.get('side', 1)
     return s, json.load(open(os.path.join(here, s['words'])))
 
 
