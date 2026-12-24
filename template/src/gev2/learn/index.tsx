@@ -4,7 +4,9 @@
 import React from 'react';
 import {registerLayer} from '../edit/layers';
 import {LearnLayer} from './LearnLayer';
+import {LearnPins} from './pins';
 import './ov3';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 registerLayer('learn', ({a}) => <LearnLayer items={a.items ?? []} plays={a.plays ?? {}} />);
+registerLayer('learnPins', LearnPins);                                 // `pin` items of shot.screen (labels on players), one layer per shot

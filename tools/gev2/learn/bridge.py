@@ -127,6 +127,7 @@ def main():
     skipped, screen_skipped, counted = {}, {}, {}
     over = json.loads(a.overrides)
     eshots = []
+    pin_layers = []
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -139,8 +140,13 @@ def main():
                 continue
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
+        pins = []
         for it in s.get('screen', []) or []:
+            if it.get('type') == 'pin' and it.get('player') in pl['tracks']:                 # labels on players: layer learnPins (src/gev2/learn/pins.tsx)
+                pins.append({k: it[k] for k in ('player', 'text', 'tone', 'size', 'from', 'to', 'dy', 'z') if k in it})
+                continue
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
+        pin_layers.append((i, pins))
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
         if full_court(pl):
@@ -175,7 +181,9 @@ def main():
         items.append(x)
     diagram_plays = {k: lite(v) for k, v in plays.items()} if any(it['type'] == 'diagram' for it in items) else {}
     edit = {'format': 'learn', 'fps': fps, 'tier': 'PRODUCTION', 'shots': eshots,
-            'layers': [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}],
+            'layers': [{'type': 'learn', 't0': 0, 't1': round(end_t - off, 6), 'args': {'items': items, 'plays': diagram_plays}}]
+                      + [{'type': 'learnPins', 't0': round(start[i] / fps - off, 6), 't1': round(ends[i] / fps - off, 6), 'shot': k, 'args': {'items': pins}}
+                         for k, (i, pins) in enumerate(pin_layers) if pins],
             'learn': {'source': os.path.relpath(os.path.abspath(a.props), REPO) if os.path.abspath(a.props).startswith(REPO) else os.path.abspath(a.props),
                       'id': ep.get('id'), 'offset': off, 'frames': ends[sel[-1]] - start[sel[0]], 'firstFrame': start[sel[0]]}}
     if a.px != 1:
