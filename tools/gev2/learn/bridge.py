@@ -27,6 +27,11 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OV3_TS = os.path.join(REPO, 'template', 'src', 'gev2', 'learn', 'ov3.ts')
 
 
+# tone of an old pin -> palette role of a vfx label (floorLayer.ts Palette)
+# cap height of a pin word in px of a 1080 wide frame (x1.78 on the 1920 Learn frame); the reels floor (56) is for phones
+PIN_PX = 24
+PIN_ROLE = {'gold': 'attack', 'white': 'space', 'red': 'error', 'ice': 'defence', 'navy': 'ink'}
+
 def supported():
     src = open(OV3_TS).read()
     m = re.search(r'SUPPORTED = \[(.*?)\];', src, re.S)
@@ -131,8 +136,16 @@ def main():
         s = shots[i]
         pl = plays[s['play']]
         dur = (ends[i] - start[i]) / fps
-        floor_items = []
-        for o in s.get('ov3', []):
+        floor_items, labels = [], []
+        for o in list(s.get('ov3', [])) + [dict(x, _screen=True) for x in (s.get('screen', []) or []) if x.get('type') == 'pin']:
+            if o['type'] == 'pin':
+                # pin = short word above a player (old engine: screen chip over the head) -> vfx/labels.ts 'stand' label, clip seconds
+                if not o.get('_screen'):
+                    counted['pin'] = counted.get('pin', 0) + 1
+                if o.get('player') and o.get('text'):
+                    labels.append({'text': o['text'], 'on': o['player'], 'kind': 'stand', 'clip': [round(o.get('from', 0), 4), round(o.get('to', dur), 4)],
+                                   'role': PIN_ROLE.get(o.get('tone', 'white'), 'space'), 'px': PIN_PX, 'minPx': PIN_PX})
+                continue
             counted[o['type']] = counted.get(o['type'], 0) + 1
             if o['type'] not in ok:
                 skipped[o['type']] = skipped.get(o['type'], 0) + 1
@@ -140,9 +153,13 @@ def main():
             floor_items.append(o)
         floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
         for it in s.get('screen', []) or []:
+            if it.get('type') == 'pin':
+                continue
             screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id']}
+        if labels:
+            spec['labels'] = labels
         if full_court(pl):
             spec['overrides'] = {'arena': {'farBasket': True}}
         if over:
