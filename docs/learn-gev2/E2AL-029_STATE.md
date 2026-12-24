@@ -16,3 +16,5 @@ Owner ask 23 Dec 2026 23:38Z: remake E2A LEARN 1–30 with the new graphics, lat
 - 24 Dec 01:45Z: merged bridge 9e5b9d58 (includes FINAL cadee60c: V3 engine frozen, pins, respMap). Bodies re-baked in V3 (/tmp/e2al29g/anim3),
   edit rebuilt (all ov3 mapped, 0 skipped), sheet 24 frames OK, no team colour named in voice/labels. FULL RENDER started 01:47Z:
   /tmp/e2al29g/full/run.sh (frames kept in video.mp4.frames; rerun run.sh to resume), ~1.8 s/frame → ~5.4 h.
+- 24 Dec 09:20Z: DONE. Master V3 (gev2) 10,675 fr, 279 MB, −14.4 LUFS, TP −1.6, sha256 e26ad514…1affa, verified by fresh LFS download.
+  e2a-learn-masters PR #20 (claude/project-thread-8r06y1 → gjv0re), e2al-029/..._master_V3.mp4. Unpublished, awaiting owner.
