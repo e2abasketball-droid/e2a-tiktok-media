@@ -62,6 +62,7 @@ never in /mnt/project-files. Master -> e2a-learn-masters branch claude/project-t
 - Sheet `/tmp/e030/run.sh --step 30` (one picture per second, ~2.6 s per picture): reviewed, no regression found. Lint WARNs
   only (replays of the same play = approved lesson; 6 replays faster than half speed, same remap as V2). Caption that starts
   1-3 s before a chapter card ends shows through it (172.6, 220.5, 321.0): same data as V2, not new.
+- 24 Dec 01:05Z: V3 (bridge cadee60c, merged 652f5004), bodies rebaked (overlaps: straight 19->0, ball errors down), full render started (setsid, resumable).
 - NEXT: full film `bash /tmp/e030/run.sh` (no --step; ~1.6 s/frame = ~5.6 h; resumable, pictures kept in
   /tmp/e030/video.mp4.frames) on V3 if frozen and better, else V2.1; then `bash learn/episodes/E2AL-030/_gev2_final.sh
   /tmp/e030/video.mp4 /tmp/e030/E2AL-030_STAGGER_SCREEN_GEV2.mp4` (the mux in run.sh skips the TP limiter: do not use its master.mp4).
