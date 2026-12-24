@@ -54,6 +54,18 @@ Bridge from the Learn 001 thread: `python3 tools/gev2/learn/bridge.py <props.jso
 this branch. Full render in the cloud, one render at a time; on V3 if it is frozen and better. Output and chunks in /tmp,
 never in /mnt/project-files. Master -> e2a-learn-masters branch claude/project-thread-vof266 (`e2al-030/`) + PR.
 
+## State 24 Dec ~01:20Z
+- Bridge b96a1322 merged (7447ad97). `bridge.py e2al030.props.json --out /tmp/e030 --mix public/e2al030/mix.final.wav --jobs 3`
+  = 5 min: 60/60 shots, every ov3 type mapped (marker 590, screen 95, ring 58, passDash 32, route 16, floorText 5, defSep 5,
+  glow 3, blocked 2), 114 learn items. 12,546 frames.
+- Exporter OOM (node 8 GB) on the full edit, fixed in timeline.ts signatures() (cbacde02, told the 001 thread).
+- Sheet `/tmp/e030/run.sh --step 30` (one picture per second, ~2.6 s per picture): reviewed, no regression found. Lint WARNs
+  only (replays of the same play = approved lesson; 6 replays faster than half speed, same remap as V2). Caption that starts
+  1-3 s before a chapter card ends shows through it (172.6, 220.5, 321.0): same data as V2, not new.
+- NEXT: full film `bash /tmp/e030/run.sh` (no --step; ~1.6 s/frame = ~5.6 h; resumable, pictures kept in
+  /tmp/e030/video.mp4.frames) on V3 if frozen and better, else V2.1; then `bash learn/episodes/E2AL-030/_gev2_final.sh
+  /tmp/e030/video.mp4 /tmp/e030/E2AL-030_STAGGER_SCREEN_GEV2.mp4` (the mux in run.sh skips the TP limiter: do not use its master.mp4).
+
 ## Bodies baseline on V2.1 (tools/gev2/bodies.py, about 50 s per play)
 See `GEV2_BODIES.md` (written from /tmp/gev2-030/bodies.log).
 
