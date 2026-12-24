@@ -1,0 +1,5 @@
+{
+  "id": "spain", "anim": "gev2/anim/gev2-spain.anim.json", "play": "gev2-spain", "style": "signature", "tier": "PRODUCTION", "cast": "a4", "fps": 24, "duration": 1,
+  "time": [[0, 5.14], [1, 5.6]],
+  "camera": [{"at": 0, "rig": {"type": "orbit", "target": {"follow": ["O5"], "z": 2.05}, "dist": 6.4, "pitch": 88, "yaw": -34, "fov": 38}}]
+}

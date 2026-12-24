@@ -1,0 +1,1524 @@
+{
+ "schema": "e2a.playbook/v1",
+ "id": "lab-board-high-pnr-corner-lift-read-x3-editor",
+ "name": "High PnR, corner lift: read X3 (editor)",
+ "status": "REVIEW_REQUIRED (coach)",
+ "review_notes": [
+  "Drawn in the E2A Interactive Court; validate with tools/playbook/validate.py before any use."
+ ],
+ "source": {
+  "kind": "interactive-court",
+  "version": 1
+ },
+ "court": {
+  "type": "half",
+  "units": "m",
+  "frame": "engine",
+  "coach_x_sign": 1
+ },
+ "format": "5v5",
+ "defense": "man",
+ "players": [
+  {
+   "id": "O1",
+   "team": "O"
+  },
+  {
+   "id": "O2",
+   "team": "O"
+  },
+  {
+   "id": "O3",
+   "team": "O"
+  },
+  {
+   "id": "O4",
+   "team": "O"
+  },
+  {
+   "id": "O5",
+   "team": "O"
+  },
+  {
+   "id": "X1",
+   "team": "X"
+  },
+  {
+   "id": "X2",
+   "team": "X"
+  },
+  {
+   "id": "X3",
+   "team": "X"
+  },
+  {
+   "id": "X4",
+   "team": "X"
+  },
+  {
+   "id": "X5",
+   "team": "X"
+  }
+ ],
+ "default_branch": "A",
+ "branches": [
+  {
+   "id": "A",
+   "label": "X3 sinks into the lane to tag the roller O5 \u2192 Kick out to O3 on the lifted wing: catch and shoot",
+   "duration": 6.432,
+   "roles": {
+    "X1": "On O1",
+    "X2": "On O2",
+    "X3": "On O3",
+    "X4": "On O4",
+    "X5": "On O5",
+    "O1": "Ball handler",
+    "O2": "Attacker",
+    "O3": "Attacker",
+    "O4": "Attacker",
+    "O5": "Attacker"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     0,
+     8.6
+    ],
+    "O2": [
+     -5.2,
+     6
+    ],
+    "O3": [
+     6.6,
+     1.2
+    ],
+    "O4": [
+     -6.6,
+     1.2
+    ],
+    "O5": [
+     2.4,
+     5.4
+    ],
+    "X1": [
+     0,
+     7.4
+    ],
+    "X2": [
+     -4.3,
+     5.2
+    ],
+    "X3": [
+     5.7,
+     1.9
+    ],
+    "X4": [
+     -5.6,
+     1.5
+    ],
+    "X5": [
+     1.9,
+     4.5
+    ]
+   },
+   "movements": {
+    "O5": [
+     {
+      "kind": "screen_set",
+      "t0": 0,
+      "via": [
+       [
+        1.788,
+        6.275
+       ]
+      ],
+      "to": [
+       0.9,
+       7.5
+      ],
+      "dur": 1.4
+     },
+     {
+      "kind": "cut",
+      "t0": 2,
+      "via": [
+       [
+        0.525,
+        6.312
+       ],
+       [
+        0.2,
+        5.35
+       ],
+       [
+        -0.2,
+        4.35
+       ]
+      ],
+      "to": [
+       -0.474,
+       3.666
+      ],
+      "dur": 1.322
+     },
+     {
+      "kind": "cut",
+      "t0": 3.322,
+      "via": [
+       [
+        -0.5,
+        3.6
+       ]
+      ],
+      "to": [
+       -0.831,
+       2.773
+      ],
+      "dur": 0.86
+     }
+    ],
+    "X5": [
+     {
+      "kind": "defend",
+      "t0": 0,
+      "via": [
+       [
+        1.4,
+        5.5
+       ]
+      ],
+      "to": [
+       0.9,
+       6.4
+      ],
+      "dur": 1.4
+     },
+     {
+      "kind": "defend",
+      "t0": 1.4,
+      "via": [
+       [
+        2.1,
+        6.15
+       ]
+      ],
+      "to": [
+       3.162,
+       5.716
+      ],
+      "dur": 1.922
+     }
+    ],
+    "O1": [
+     {
+      "kind": "dribble",
+      "t0": 1.4,
+      "via": [
+       [
+        1.125,
+        8.3
+       ],
+       [
+        1.987,
+        7.6
+       ]
+      ],
+      "to": [
+       3.3,
+       6.6
+      ],
+      "dur": 1.922
+     }
+    ],
+    "O3": [
+     {
+      "kind": "cut",
+      "t0": 1.4,
+      "via": [
+       [
+        6.8,
+        3.2
+       ]
+      ],
+      "to": [
+       6.1,
+       6.6
+      ],
+      "dur": 1.922
+     }
+    ],
+    "X1": [
+     {
+      "kind": "defend",
+      "t0": 1.4,
+      "via": [
+       [
+        -0.525,
+        6.525
+       ]
+      ],
+      "to": [
+       -0.986,
+       5.045
+      ],
+      "dur": 1.922
+     },
+     {
+      "kind": "defend",
+      "t0": 3.322,
+      "via": [],
+      "to": [
+       -1.248,
+       4.421
+      ],
+      "dur": 0.86
+     }
+    ],
+    "X3": [
+     {
+      "kind": "defend",
+      "t0": 1.4,
+      "via": [
+       [
+        4.4,
+        2.4
+       ]
+      ],
+      "to": [
+       2.272,
+       2.98
+      ],
+      "dur": 1.922
+     },
+     {
+      "kind": "defend",
+      "t0": 3.322,
+      "via": [
+       [
+        2.2,
+        3
+       ]
+      ],
+      "to": [
+       2.798,
+       3.576
+      ],
+      "dur": 0.86
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0,
+     "to": 1.4
+    },
+    {
+     "type": "dribble",
+     "player": "O1",
+     "from": 1.4,
+     "to": 3.322
+    },
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 3.322,
+     "to": 3.871
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O3",
+     "t0": 3.871,
+     "t1": 4.182,
+     "style": "chest"
+    },
+    {
+     "type": "hold",
+     "player": "O3",
+     "from": 4.182,
+     "to": 4.532
+    },
+    {
+     "type": "shot",
+     "player": "O3",
+     "t0": 4.532,
+     "t1": 5.632,
+     "make": true
+    }
+   ],
+   "screens": [
+    {
+     "screener": "O5",
+     "target": "X1",
+     "user": "O1",
+     "from": 1.4,
+     "to": 2,
+     "angle_deg": -173.66,
+     "kind": "other"
+    }
+   ],
+   "cues": {
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6.432,
+      "face": "O1"
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6.432,
+      "face": "O2"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6.432,
+      "face": "O3"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6.432,
+      "face": "O4"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 6.432,
+      "face": "O5"
+     }
+    ]
+   },
+   "phases": [
+    {
+     "id": "s1",
+     "name": "Step 1",
+     "from": 0,
+     "to": 1.4
+    },
+    {
+     "id": "s2",
+     "name": "Step 2",
+     "from": 1.4,
+     "to": 3.322
+    },
+    {
+     "id": "s3",
+     "name": "Step 3",
+     "from": 3.322,
+     "to": 4.182
+    },
+    {
+     "id": "s4",
+     "name": "Step 4",
+     "from": 4.182,
+     "to": 6.432
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "step2": 1.4,
+    "step3": 3.322,
+    "step4": 4.182,
+    "release": 4.532,
+    "finish": 5.632,
+    "end": 6.432
+   },
+   "claims": [],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "flat": true,
+     "from": 1.1,
+     "to": 2.3
+    },
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O3",
+     "t0": 3.871,
+     "t1": 4.182,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 3.371,
+     "to": 4.782
+    }
+   ],
+   "notes": [
+    "Drawn in the E2A Interactive Court (interactive/court). No narration claims: REVIEW_REQUIRED (coach)."
+   ],
+   "engine": {
+    "source": "E2A Interactive Court export",
+    "squareUp": true
+   },
+   "read": {
+    "by": "defense",
+    "cue": "X3 sinks into the lane to tag the roller O5",
+    "answer": "Kick out to O3 on the lifted wing: catch and shoot"
+   },
+   "play_id": "lab-board-high-pnr-corner-lift-read-x3-editor-a"
+  },
+  {
+   "id": "B",
+   "label": "X3 follows O3 up to the wing (no help at the rim) \u2192 Hit O5 on the roll: layup",
+   "duration": 5.952,
+   "roles": {
+    "X1": "On O1",
+    "X2": "On O2",
+    "X3": "On O3",
+    "X4": "On O4",
+    "X5": "On O5",
+    "O1": "Ball handler",
+    "O2": "Attacker",
+    "O3": "Attacker",
+    "O4": "Attacker",
+    "O5": "Attacker"
+   },
+   "guards": {
+    "X1": "O1",
+    "X2": "O2",
+    "X3": "O3",
+    "X4": "O4",
+    "X5": "O5"
+   },
+   "start": {
+    "O1": [
+     0,
+     8.6
+    ],
+    "O2": [
+     -5.2,
+     6
+    ],
+    "O3": [
+     6.6,
+     1.2
+    ],
+    "O4": [
+     -6.6,
+     1.2
+    ],
+    "O5": [
+     2.4,
+     5.4
+    ],
+    "X1": [
+     0,
+     7.4
+    ],
+    "X2": [
+     -4.3,
+     5.2
+    ],
+    "X3": [
+     5.7,
+     1.9
+    ],
+    "X4": [
+     -5.6,
+     1.5
+    ],
+    "X5": [
+     1.9,
+     4.5
+    ]
+   },
+   "movements": {
+    "O5": [
+     {
+      "kind": "screen_set",
+      "t0": 0,
+      "via": [
+       [
+        1.788,
+        6.275
+       ]
+      ],
+      "to": [
+       0.9,
+       7.5
+      ],
+      "dur": 1.4
+     },
+     {
+      "kind": "cut",
+      "t0": 2,
+      "via": [
+       [
+        0.525,
+        6.312
+       ],
+       [
+        0.2,
+        5.35
+       ],
+       [
+        -0.2,
+        4.35
+       ]
+      ],
+      "to": [
+       -0.474,
+       3.666
+      ],
+      "dur": 1.322
+     },
+     {
+      "kind": "cut",
+      "t0": 3.322,
+      "via": [
+       [
+        -0.5,
+        3.6
+       ]
+      ],
+      "to": [
+       -0.9,
+       2.6
+      ],
+      "dur": 1.03
+     }
+    ],
+    "X5": [
+     {
+      "kind": "defend",
+      "t0": 0,
+      "via": [
+       [
+        1.4,
+        5.5
+       ]
+      ],
+      "to": [
+       0.9,
+       6.4
+      ],
+      "dur": 1.4
+     },
+     {
+      "kind": "defend",
+      "t0": 1.4,
+      "via": [
+       [
+        2.1,
+        6.15
+       ]
+      ],
+      "to": [
+       3.162,
+       5.716
+      ],
+      "dur": 1.922
+     }
+    ],
+    "O1": [
+     {
+      "kind": "dribble",
+      "t0": 1.4,
+      "via": [
+       [
+        1.125,
+        8.3
+       ],
+       [
+        1.987,
+        7.6
+       ]
+      ],
+      "to": [
+       2.766,
+       6.642
+      ],
+      "dur": 1.922
+     }
+    ],
+    "O3": [
+     {
+      "kind": "cut",
+      "t0": 1.4,
+      "via": [
+       [
+        6.8,
+        3.2
+       ]
+      ],
+      "to": [
+       6.1,
+       6.6
+      ],
+      "dur": 1.922
+     }
+    ],
+    "X1": [
+     {
+      "kind": "defend",
+      "t0": 1.4,
+      "via": [
+       [
+        -0.525,
+        6.525
+       ]
+      ],
+      "to": [
+       -0.986,
+       5.045
+      ],
+      "dur": 1.922
+     },
+     {
+      "kind": "defend",
+      "t0": 3.322,
+      "via": [],
+      "to": [
+       -1.3,
+       4.3
+      ],
+      "dur": 1.03
+     }
+    ],
+    "X3": [
+     {
+      "kind": "defend",
+      "t0": 1.4,
+      "via": [
+       [
+        6,
+        3.2
+       ]
+      ],
+      "to": [
+       5.3,
+       5.6
+      ],
+      "dur": 1.922
+     }
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 0,
+     "to": 1.4
+    },
+    {
+     "type": "dribble",
+     "player": "O1",
+     "from": 1.4,
+     "to": 3.322
+    },
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 3.322,
+     "to": 3.746
+    },
+    {
+     "type": "pass",
+     "from": "O1",
+     "to": "O5",
+     "t0": 3.746,
+     "t1": 4.352,
+     "style": "chest"
+    },
+    {
+     "type": "hold",
+     "player": "O5",
+     "from": 4.352,
+     "to": 4.702
+    },
+    {
+     "type": "layup",
+     "player": "O5",
+     "t0": 4.702,
+     "t1": 5.152,
+     "make": true
+    }
+   ],
+   "screens": [
+    {
+     "screener": "O5",
+     "target": "X1",
+     "user": "O1",
+     "from": 1.4,
+     "to": 2,
+     "angle_deg": -173.66,
+     "kind": "other"
+    }
+   ],
+   "cues": {
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 5.952,
+      "face": "O1"
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 5.952,
+      "face": "O2"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 5.952,
+      "face": "O3"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 5.952,
+      "face": "O4"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0,
+      "to": 5.952,
+      "face": "O5"
+     }
+    ]
+   },
+   "phases": [
+    {
+     "id": "s1",
+     "name": "Step 1",
+     "from": 0,
+     "to": 1.4
+    },
+    {
+     "id": "s2",
+     "name": "Step 2",
+     "from": 1.4,
+     "to": 3.322
+    },
+    {
+     "id": "s3",
+     "name": "Step 3",
+     "from": 3.322,
+     "to": 4.352
+    },
+    {
+     "id": "s4",
+     "name": "Step 4",
+     "from": 4.352,
+     "to": 5.952
+    }
+   ],
+   "marks": {
+    "start": 0,
+    "step2": 1.4,
+    "step3": 3.322,
+    "step4": 4.352,
+    "release": 4.702,
+    "finish": 5.152,
+    "end": 5.952
+   },
+   "claims": [],
+   "camera": [
+    {
+     "t": 0,
+     "preset": "overview"
+    }
+   ],
+   "annotations": [
+    {
+     "type": "screen",
+     "player": "O5",
+     "n": 1,
+     "flat": true,
+     "from": 1.1,
+     "to": 2.3
+    },
+    {
+     "type": "passDash",
+     "src": "O1",
+     "dst": "O5",
+     "t0": 3.746,
+     "t1": 4.352,
+     "hold": 0.5,
+     "color": "#FFFFFF",
+     "from": 3.246,
+     "to": 4.952
+    }
+   ],
+   "notes": [
+    "Drawn in the E2A Interactive Court (interactive/court). No narration claims: REVIEW_REQUIRED (coach)."
+   ],
+   "engine": {
+    "source": "E2A Interactive Court export",
+    "squareUp": true
+   },
+   "read": {
+    "by": "defense",
+    "cue": "X3 follows O3 up to the wing (no help at the rim)",
+    "answer": "Hit O5 on the roll: layup"
+   },
+   "play_id": "lab-board-high-pnr-corner-lift-read-x3-editor-b"
+  }
+ ],
+ "meta": {
+  "court": {
+   "version": 1,
+   "doc": {
+    "name": "High PnR, corner lift: read X3 (editor)",
+    "cur": "A",
+    "cmp": null,
+    "branches": [
+     {
+      "id": "A",
+      "cue": "X3 sinks into the lane to tag the roller O5",
+      "answer": "Kick out to O3 on the lifted wing: catch and shoot",
+      "fork": null,
+      "steps": [
+       {
+        "dur": 1.4,
+        "pos": {
+         "O1": [
+          0,
+          8.6
+         ],
+         "O2": [
+          -5.2,
+          6
+         ],
+         "O3": [
+          6.6,
+          1.2
+         ],
+         "O4": [
+          -6.6,
+          1.2
+         ],
+         "O5": [
+          2.4,
+          5.4
+         ],
+         "X1": [
+          0,
+          7.4
+         ],
+         "X2": [
+          -4.3,
+          5.2
+         ],
+         "X3": [
+          5.7,
+          1.9
+         ],
+         "X4": [
+          -5.6,
+          1.5
+         ],
+         "X5": [
+          1.9,
+          4.5
+         ]
+        },
+        "moves": {
+         "O5": {
+          "type": "screen",
+          "via": [
+           [
+            1.788,
+            6.275
+           ]
+          ]
+         },
+         "X5": {
+          "type": "defend",
+          "via": [
+           [
+            1.4,
+            5.5
+           ]
+          ]
+         }
+        },
+        "pass": null,
+        "shot": false,
+        "holder": "O1"
+       },
+       {
+        "dur": 1.9,
+        "pos": {
+         "O1": [
+          0,
+          8.6
+         ],
+         "O2": [
+          -5.2,
+          6
+         ],
+         "O3": [
+          6.6,
+          1.2
+         ],
+         "O4": [
+          -6.6,
+          1.2
+         ],
+         "O5": [
+          0.9,
+          7.5
+         ],
+         "X1": [
+          0,
+          7.4
+         ],
+         "X2": [
+          -4.3,
+          5.2
+         ],
+         "X3": [
+          5.7,
+          1.9
+         ],
+         "X4": [
+          -5.6,
+          1.5
+         ],
+         "X5": [
+          0.9,
+          6.4
+         ]
+        },
+        "moves": {
+         "O1": {
+          "type": "dribble",
+          "via": [
+           [
+            1.125,
+            8.3
+           ],
+           [
+            1.987,
+            7.6
+           ]
+          ]
+         },
+         "O3": {
+          "type": "cut",
+          "via": [
+           [
+            6.8,
+            3.2
+           ]
+          ]
+         },
+         "O5": {
+          "type": "cut",
+          "via": [
+           [
+            0.525,
+            6.312
+           ],
+           [
+            0.2,
+            5.35
+           ],
+           [
+            -0.2,
+            4.35
+           ]
+          ]
+         },
+         "X1": {
+          "type": "defend",
+          "via": [
+           [
+            -0.525,
+            6.525
+           ]
+          ]
+         },
+         "X3": {
+          "type": "defend",
+          "via": [
+           [
+            4.4,
+            2.4
+           ]
+          ]
+         },
+         "X5": {
+          "type": "defend",
+          "via": [
+           [
+            2.1,
+            6.15
+           ]
+          ]
+         }
+        },
+        "pass": null,
+        "shot": false
+       },
+       {
+        "dur": 0.86,
+        "pos": {
+         "O1": [
+          3.3,
+          6.6
+         ],
+         "O2": [
+          -5.2,
+          6
+         ],
+         "O3": [
+          6.1,
+          6.6
+         ],
+         "O4": [
+          -6.6,
+          1.2
+         ],
+         "O5": [
+          -0.474,
+          3.666
+         ],
+         "X1": [
+          -0.986,
+          5.045
+         ],
+         "X2": [
+          -4.3,
+          5.2
+         ],
+         "X3": [
+          2.272,
+          2.98
+         ],
+         "X4": [
+          -5.6,
+          1.5
+         ],
+         "X5": [
+          3.162,
+          5.716
+         ]
+        },
+        "moves": {
+         "O5": {
+          "type": "cut",
+          "via": [
+           [
+            -0.5,
+            3.6
+           ]
+          ]
+         },
+         "X1": {
+          "type": "defend",
+          "via": []
+         },
+         "X3": {
+          "type": "defend",
+          "via": [
+           [
+            2.2,
+            3
+           ]
+          ]
+         }
+        },
+        "pass": {
+         "from": "O1",
+         "to": "O3"
+        },
+        "shot": false
+       },
+       {
+        "dur": 1.5,
+        "pos": {
+         "O1": [
+          3.3,
+          6.6
+         ],
+         "O2": [
+          -5.2,
+          6
+         ],
+         "O3": [
+          6.1,
+          6.6
+         ],
+         "O4": [
+          -6.6,
+          1.2
+         ],
+         "O5": [
+          -0.831,
+          2.773
+         ],
+         "X1": [
+          -1.248,
+          4.421
+         ],
+         "X2": [
+          -4.3,
+          5.2
+         ],
+         "X3": [
+          2.798,
+          3.576
+         ],
+         "X4": [
+          -5.6,
+          1.5
+         ],
+         "X5": [
+          3.162,
+          5.716
+         ]
+        },
+        "moves": {},
+        "pass": null,
+        "shot": true
+       }
+      ]
+     },
+     {
+      "id": "B",
+      "cue": "X3 follows O3 up to the wing (no help at the rim)",
+      "answer": "Hit O5 on the roll: layup",
+      "fork": null,
+      "steps": [
+       {
+        "dur": 1.4,
+        "pos": {
+         "O1": [
+          0,
+          8.6
+         ],
+         "O2": [
+          -5.2,
+          6
+         ],
+         "O3": [
+          6.6,
+          1.2
+         ],
+         "O4": [
+          -6.6,
+          1.2
+         ],
+         "O5": [
+          2.4,
+          5.4
+         ],
+         "X1": [
+          0,
+          7.4
+         ],
+         "X2": [
+          -4.3,
+          5.2
+         ],
+         "X3": [
+          5.7,
+          1.9
+         ],
+         "X4": [
+          -5.6,
+          1.5
+         ],
+         "X5": [
+          1.9,
+          4.5
+         ]
+        },
+        "moves": {
+         "O5": {
+          "type": "screen",
+          "via": [
+           [
+            1.788,
+            6.275
+           ]
+          ]
+         },
+         "X5": {
+          "type": "defend",
+          "via": [
+           [
+            1.4,
+            5.5
+           ]
+          ]
+         }
+        },
+        "pass": null,
+        "shot": false,
+        "holder": "O1"
+       },
+       {
+        "dur": 1.9,
+        "pos": {
+         "O1": [
+          0,
+          8.6
+         ],
+         "O2": [
+          -5.2,
+          6
+         ],
+         "O3": [
+          6.6,
+          1.2
+         ],
+         "O4": [
+          -6.6,
+          1.2
+         ],
+         "O5": [
+          0.9,
+          7.5
+         ],
+         "X1": [
+          0,
+          7.4
+         ],
+         "X2": [
+          -4.3,
+          5.2
+         ],
+         "X3": [
+          5.7,
+          1.9
+         ],
+         "X4": [
+          -5.6,
+          1.5
+         ],
+         "X5": [
+          0.9,
+          6.4
+         ]
+        },
+        "moves": {
+         "O1": {
+          "type": "dribble",
+          "via": [
+           [
+            1.125,
+            8.3
+           ],
+           [
+            1.987,
+            7.6
+           ]
+          ]
+         },
+         "O3": {
+          "type": "cut",
+          "via": [
+           [
+            6.8,
+            3.2
+           ]
+          ]
+         },
+         "O5": {
+          "type": "cut",
+          "via": [
+           [
+            0.525,
+            6.312
+           ],
+           [
+            0.2,
+            5.35
+           ],
+           [
+            -0.2,
+            4.35
+           ]
+          ]
+         },
+         "X1": {
+          "type": "defend",
+          "via": [
+           [
+            -0.525,
+            6.525
+           ]
+          ]
+         },
+         "X3": {
+          "type": "defend",
+          "via": [
+           [
+            6,
+            3.2
+           ]
+          ]
+         },
+         "X5": {
+          "type": "defend",
+          "via": [
+           [
+            2.1,
+            6.15
+           ]
+          ]
+         }
+        },
+        "pass": null,
+        "shot": false
+       },
+       {
+        "dur": 1.03,
+        "pos": {
+         "O1": [
+          2.766,
+          6.642
+         ],
+         "O2": [
+          -5.2,
+          6
+         ],
+         "O3": [
+          6.1,
+          6.6
+         ],
+         "O4": [
+          -6.6,
+          1.2
+         ],
+         "O5": [
+          -0.474,
+          3.666
+         ],
+         "X1": [
+          -0.986,
+          5.045
+         ],
+         "X2": [
+          -4.3,
+          5.2
+         ],
+         "X3": [
+          5.3,
+          5.6
+         ],
+         "X4": [
+          -5.6,
+          1.5
+         ],
+         "X5": [
+          3.162,
+          5.716
+         ]
+        },
+        "moves": {
+         "O5": {
+          "type": "cut",
+          "via": [
+           [
+            -0.5,
+            3.6
+           ]
+          ]
+         },
+         "X1": {
+          "type": "defend",
+          "via": []
+         }
+        },
+        "pass": {
+         "from": "O1",
+         "to": "O5"
+        },
+        "shot": false
+       },
+       {
+        "dur": 1.5,
+        "pos": {
+         "O1": [
+          2.766,
+          6.642
+         ],
+         "O2": [
+          -5.2,
+          6
+         ],
+         "O3": [
+          6.1,
+          6.6
+         ],
+         "O4": [
+          -6.6,
+          1.2
+         ],
+         "O5": [
+          -0.9,
+          2.6
+         ],
+         "X1": [
+          -1.3,
+          4.3
+         ],
+         "X2": [
+          -4.3,
+          5.2
+         ],
+         "X3": [
+          5.3,
+          5.6
+         ],
+         "X4": [
+          -5.6,
+          1.5
+         ],
+         "X5": [
+          3.162,
+          5.716
+         ]
+        },
+        "moves": {},
+        "pass": null,
+        "shot": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

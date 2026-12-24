@@ -143,6 +143,65 @@ def mj(L, peak, dur=None):
     return Tm, (lambda t: L * (lambda u: 10 * u ** 3 - 15 * u ** 4 + 6 * u ** 5)(min(1.0, max(0.0, t / Tm)))), 1.875 * L / Tm
 
 
+# ------------------------------------------------------------------------------------------------ opt-in: go_feasible
+# Innovation Lab (Wave E, 2026-12-20, PROPOSAL): with E2A_GO_FEASIBLE=1 (or playkit.GO_FEASIBLE = True) every Mover.go is
+# re-timed with tools/lab/motion/feasible.go_feasible (human start / braking / turn limits) and Play.write() writes the
+# play under the NEW id '<id>-gf'. Default OFF: nothing below runs and the output is byte-identical.
+GO_FEASIBLE = False
+
+
+def go_feasible_on():
+    return GO_FEASIBLE or os.environ.get('E2A_GO_FEASIBLE') == '1'
+
+
+_GF = None
+
+
+def _gf_mod():
+    global _GF
+    if _GF is None:
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(TEMPLATE), 'tools', 'lab', 'motion'))
+        import feasible
+        _GF = feasible
+    return _GF
+
+
+def _go_gf(mv, t0, pts, kind, dur, vmax, tag):
+    """the playkit move (same path, same start) planned with feasible.go_feasible. The playkit profile's own duration Tm
+    is kept when it is feasible under the design LIMITS; else QC_SAFE (least change that clears qc2) on the same times;
+    else the arrival moves later to t0 + t_min (QC_SAFE). The start never moves (a reaction keeps its trigger, rule R2)."""
+    F = _gf_mod()
+    pts = [tuple(p) for p in pts]
+    path = catmull([mv.pos] + pts)
+    L = arclen(path)[-1]
+    if L < 0.03:
+        return t0
+    if kind in BURST and not dur:
+        Tm, _, _ = burst_curve(kind, L, vmax)
+    else:
+        Tm, _, _ = mj(L, MJ_PEAK.get(kind, 3.0), dur)
+    choice = None
+    for lim, name in ((F.LIMITS, 'design'), (F.QC_SAFE, 'qc_safe')):
+        pl = F.plan_move(mv.pos, pts[-1], t0 + Tm, via=pts[:-1], t_start=t0, L=lim)
+        if pl.feasible:
+            choice = (t0 + Tm, lim, name, pl)
+            break
+    if choice is None:
+        pl = F.plan_move(mv.pos, pts[-1], t0 + Tm, via=pts[:-1], t_start=t0, L=F.QC_SAFE)
+        t1 = t0 + pl.t_min + 0.02
+        choice = (t1, F.QC_SAFE, 'late', F.plan_move(mv.pos, pts[-1], t1, via=pts[:-1], t_start=t0, L=F.QC_SAFE))
+    t1, lim, name, pl = choice
+    if t0 > mv.t + 1e-6:          # standing key at the start, exactly like the default branch
+        mv.wp.append([R4(t0), R4(mv.pos[0]), R4(mv.pos[1])])
+        mv.t = t0
+    F.go_feasible(mv, t1, pts, t_start=t0, L=lim)
+    mv.t = t1
+    mv.moves.append({'kind': kind, 't0': r3(t0), 't1': r3(t1), 'L': r3(L), 'peak': round(pl.stats['v_peak'], 2), 'tag': tag,
+                     'gf': name, 'gf_tm': r3(Tm)})
+    return t1
+
+
 class Mover:
     def __init__(self, name, start):
         self.name = name
@@ -154,6 +213,8 @@ class Mover:
     def go(self, t0, pts, kind, dur=None, vmax=None, tag=None):
         assert t0 >= self.t - 1e-6, (self.name, 'move starts before the previous one ended', t0, self.t)
         t0 = max(t0, self.t)
+        if go_feasible_on():
+            return _go_gf(self, t0, pts, kind, dur, vmax, tag)
         if t0 > self.t + 1e-6:
             self.wp.append([R4(t0), R4(self.pos[0]), R4(self.pos[1])])
         path = catmull([self.pos] + [tuple(p) for p in pts])
@@ -591,8 +652,11 @@ class Play:
 
     def write(self, out_dir=PLAYS_DIR):
         d = self.to_dict()
+        if go_feasible_on() and not d['id'].endswith('-gf'):      # opt-in go_feasible output: NEW id only
+            d['id'] = d['id'] + '-gf'
+            d['notes'] = d['notes'] + ['go_feasible (Innovation Lab, PROPOSAL): moves re-timed with tools/lab/motion/feasible.py.']
         ball_rules(d, getattr(self, 'secure_catch', SECURE_CATCH))
-        json.dump(d, open(os.path.join(out_dir, self.pid + '.json'), 'w'), indent=1)
+        json.dump(d, open(os.path.join(out_dir, d['id'] + '.json'), 'w'), indent=1)
         return d
 
 

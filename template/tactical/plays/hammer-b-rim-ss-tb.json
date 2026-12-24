@@ -1,0 +1,734 @@
+{
+ "id": "hammer-b-rim-ss-tb",
+ "title": "Hammer screen \u2014 Case B: the low man stays home, finish at the rim",
+ "duration": 5.5,
+ "notes": [
+  "Same spots at 0 s. X2 stays home on O2 (no help).",
+  "O4 still sets the hammer screen; with no help, the baseline lane is open.",
+  "O1 finishes the layup; the nearest defender (X1) trails.",
+  "bbfix S2 screen_set_fix: screener approach re-timed (set >= 0.15 s before contact; ball events, claims, paths unchanged) from hammer-b-rim",
+  "motionfix turn_budget-1: pivot ramps (face actions, peak <= 540 deg/s) for standing turns (from hammer-b-rim-ss)"
+ ],
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Driver (ball)"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Shooter, weak-side corner"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Spacer, ball-side corner"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Hammer screener"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Trailer, top"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On the ball",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "Low man, weak-side corner",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "Ball-side corner",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On the screener",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On the trailer",
+   "guards": "O5"
+  }
+ ],
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0,
+   "to": 2.35,
+   "dribble": true
+  },
+  {
+   "type": "layup",
+   "player": "O1",
+   "t0": 2.35,
+   "t1": 2.75,
+   "make": true
+  }
+ ],
+ "screens": [],
+ "marks": {
+  "start": 0,
+  "drive": 0.3,
+  "stay": 0.8,
+  "screen": 1.7,
+  "release": 2.35,
+  "make": 2.75,
+  "end": 5.5
+ },
+ "actions": {
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5.5,
+    "face": "O3"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5.5,
+    "face": "O5"
+   }
+  ],
+  "O4": [
+   {
+    "type": "face",
+    "from": 1.3,
+    "to": 1.3158,
+    "face": -1.7311,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3158,
+    "to": 1.3316,
+    "face": -1.7398,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3316,
+    "to": 1.3474,
+    "face": -1.7685,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3474,
+    "to": 1.3632,
+    "face": -1.8239,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3632,
+    "to": 1.379,
+    "face": -1.9075,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.379,
+    "to": 1.3948,
+    "face": -2.0172,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.3948,
+    "to": 1.4106,
+    "face": -2.1477,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4106,
+    "to": 1.4264,
+    "face": -2.2916,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4264,
+    "to": 1.4422,
+    "face": -2.4401,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4422,
+    "to": 1.458,
+    "face": -2.584,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.458,
+    "to": 1.4738,
+    "face": -2.7145,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4738,
+    "to": 1.4896,
+    "face": -2.8242,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.4896,
+    "to": 1.5054,
+    "face": -2.9079,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.5054,
+    "to": 1.5212,
+    "face": -2.9632,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.5212,
+    "to": 1.537,
+    "face": -2.992,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 1.537,
+    "to": 1.5528,
+    "face": -3.0007,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.3,
+    "to": 3.3163,
+    "face": -3.0172,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.3163,
+    "to": 3.3325,
+    "face": -3.015,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.3325,
+    "to": 3.3488,
+    "face": -3.0073,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.3488,
+    "to": 3.3651,
+    "face": -2.9913,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.3651,
+    "to": 3.3813,
+    "face": -2.9646,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.3813,
+    "to": 3.3976,
+    "face": -2.9258,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.3976,
+    "to": 3.4139,
+    "face": -2.8737,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.4139,
+    "to": 3.4301,
+    "face": -2.8078,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.4301,
+    "to": 3.4464,
+    "face": -2.728,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.4464,
+    "to": 3.4627,
+    "face": -2.6346,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.4627,
+    "to": 3.479,
+    "face": -2.5284,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.479,
+    "to": 3.4952,
+    "face": -2.4103,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.4952,
+    "to": 3.5115,
+    "face": -2.2818,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.5115,
+    "to": 3.5278,
+    "face": -2.1444,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.5278,
+    "to": 3.544,
+    "face": -1.9998,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.544,
+    "to": 3.5603,
+    "face": -1.85,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.5603,
+    "to": 3.5766,
+    "face": -1.6971,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.5766,
+    "to": 3.5928,
+    "face": -1.5431,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.5928,
+    "to": 3.6091,
+    "face": -1.3902,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.6091,
+    "to": 3.6254,
+    "face": -1.2404,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.6254,
+    "to": 3.6416,
+    "face": -1.0958,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.6416,
+    "to": 3.6579,
+    "face": -0.9584,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.6579,
+    "to": 3.6742,
+    "face": -0.8299,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.6742,
+    "to": 3.6904,
+    "face": -0.7118,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.6904,
+    "to": 3.7067,
+    "face": -0.6056,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.7067,
+    "to": 3.723,
+    "face": -0.5122,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.723,
+    "to": 3.7392,
+    "face": -0.4324,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.7392,
+    "to": 3.7555,
+    "face": -0.3665,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.7555,
+    "to": 3.7718,
+    "face": -0.3144,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.7718,
+    "to": 3.7881,
+    "face": -0.2756,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.7881,
+    "to": 3.8043,
+    "face": -0.2489,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.8043,
+    "to": 3.8206,
+    "face": -0.2329,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.8206,
+    "to": 3.8369,
+    "face": -0.2252,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "face",
+    "from": 3.8369,
+    "to": 3.8531,
+    "face": -0.2231,
+    "tb": "turn_budget-1"
+   },
+   {
+    "type": "screen",
+    "from": 1.75,
+    "to": 3.4,
+    "face": "X2"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5.5,
+    "face": "O2"
+   }
+  ],
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 0.4,
+    "face": "O1"
+   },
+   {
+    "type": "contest",
+    "from": 2.3,
+    "to": 2.7
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 5.5,
+    "face": "O1"
+   }
+  ],
+  "O1": [
+   {
+    "type": "celebrate",
+    "from": 3,
+    "to": 4
+   }
+  ]
+ },
+ "claims": [
+  {
+   "type": "near",
+   "a": "X2",
+   "b": "O2",
+   "at": "release",
+   "max": 1.6,
+   "says": "the corner defender stays home"
+  },
+  {
+   "type": "near_rim",
+   "player": "O1",
+   "at": "release",
+   "max": 1.5,
+   "says": "the baseline is open: finish at the rim"
+  },
+  {
+   "type": "open",
+   "player": "O1",
+   "at": "release",
+   "min": 1.2,
+   "says": "the baseline is open: finish at the rim"
+  },
+  {
+   "type": "order",
+   "marks": [
+    "drive",
+    "stay",
+    "screen",
+    "release",
+    "make"
+   ],
+   "says": "drive, no help, layup"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0,
+    3.6,
+    7.2
+   ],
+   [
+    0.3,
+    3.6,
+    7.2
+   ],
+   [
+    1.008,
+    4.3,
+    4.7
+   ],
+   [
+    1.682,
+    3,
+    2.6
+   ],
+   [
+    2.269,
+    1,
+    1.8
+   ],
+   [
+    5.5,
+    1,
+    1.8
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    -6.6,
+    1.3
+   ],
+   [
+    5.5,
+    -6.6,
+    1.3
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    6.6,
+    1.3
+   ],
+   [
+    5.5,
+    6.6,
+    1.3
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -3.6,
+    5.6
+   ],
+   [
+    0.506,
+    -3.6,
+    5.6
+   ],
+   [
+    1.53,
+    -4.1,
+    2.5
+   ],
+   [
+    5.5,
+    -4.1,
+    2.5
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    -1,
+    8.6
+   ],
+   [
+    5.5,
+    -1,
+    8.6
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    3,
+    6.6
+   ],
+   [
+    0.4,
+    3,
+    6.6
+   ],
+   [
+    1.528,
+    2.2,
+    3.7
+   ],
+   [
+    5.5,
+    2.2,
+    3.7
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    -5.5,
+    2.1
+   ],
+   [
+    0.8,
+    -5.5,
+    2.1
+   ],
+   [
+    1.083,
+    -5.7,
+    2.3
+   ],
+   [
+    5.5,
+    -5.7,
+    2.3
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    5.6,
+    2.1
+   ],
+   [
+    5.5,
+    5.6,
+    2.1
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -3,
+    4.9
+   ],
+   [
+    0.8,
+    -3,
+    4.9
+   ],
+   [
+    1.441,
+    -2.2,
+    4.6
+   ],
+   [
+    2,
+    -2.2,
+    4.6
+   ],
+   [
+    2.849,
+    -1.2,
+    3.6
+   ],
+   [
+    5.5,
+    -1.2,
+    3.6
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    -0.8,
+    7.6
+   ],
+   [
+    5.5,
+    -0.8,
+    7.6
+   ]
+  ]
+ }
+}

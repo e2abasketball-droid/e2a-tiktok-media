@@ -1,0 +1,468 @@
+{
+ "id": "lab-s2-pnr-hedge-v33c",
+ "title": "1 has the ball at the top. 5 sets a ball screen for 1. \u2014 coverage branches \u2014 hedge: X5 hedges and recovers -> roll",
+ "duration": 9.516,
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Screener"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On O1",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On O2",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "On O3",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On O4",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On O5",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0,
+    0.0,
+    8.6
+   ],
+   [
+    1.352,
+    0.0,
+    8.6
+   ],
+   [
+    2.165,
+    -2.0,
+    8.25
+   ],
+   [
+    2.516,
+    -2.291,
+    7.765
+   ],
+   [
+    9.516,
+    -2.291,
+    7.765
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    -5.4,
+    6.4
+   ],
+   [
+    9.516,
+    -5.4,
+    6.4
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    5.4,
+    6.4
+   ],
+   [
+    9.516,
+    5.4,
+    6.4
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -6.6,
+    1.2
+   ],
+   [
+    9.516,
+    -6.6,
+    1.2
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    -2.45,
+    5.6
+   ],
+   [
+    0.883,
+    -1.685,
+    7.816
+   ],
+   [
+    1.352,
+    -0.8,
+    7.65
+   ],
+   [
+    3.113,
+    -0.8,
+    7.65
+   ],
+   [
+    3.637,
+    -0.25,
+    6.65
+   ],
+   [
+    4.84,
+    0.6,
+    2.7
+   ],
+   [
+    9.516,
+    0.6,
+    2.7
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    0.0,
+    7.5
+   ],
+   [
+    1.702,
+    0.0,
+    7.5
+   ],
+   [
+    2.663,
+    -1.2,
+    8.8
+   ],
+   [
+    3.413,
+    -1.242,
+    7.723
+   ],
+   [
+    5.808,
+    -1.242,
+    7.723
+   ],
+   [
+    6.408,
+    -1.564,
+    7.386
+   ],
+   [
+    9.516,
+    -1.564,
+    7.386
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    -3.888,
+    5.049
+   ],
+   [
+    5.808,
+    -3.888,
+    5.049
+   ],
+   [
+    6.408,
+    -3.696,
+    4.914
+   ],
+   [
+    9.516,
+    -3.696,
+    4.914
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    3.888,
+    5.049
+   ],
+   [
+    1.502,
+    3.888,
+    5.049
+   ],
+   [
+    4.729,
+    2.196,
+    4.305
+   ],
+   [
+    5.808,
+    2.196,
+    4.305
+   ],
+   [
+    6.408,
+    2.411,
+    4.4
+   ],
+   [
+    9.516,
+    2.411,
+    4.4
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -3.02,
+    1.813
+   ],
+   [
+    5.808,
+    -3.02,
+    1.813
+   ],
+   [
+    6.408,
+    -2.973,
+    1.583
+   ],
+   [
+    9.516,
+    -2.973,
+    1.583
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    -1.764,
+    4.473
+   ],
+   [
+    0.15,
+    -1.764,
+    4.473
+   ],
+   [
+    1.352,
+    -0.576,
+    5.949
+   ],
+   [
+    1.502,
+    -0.576,
+    5.949
+   ],
+   [
+    2.618,
+    -2.789,
+    6.84
+   ],
+   [
+    5.808,
+    -2.789,
+    6.84
+   ],
+   [
+    6.408,
+    -2.724,
+    6.607
+   ],
+   [
+    6.558,
+    -2.724,
+    6.607
+   ],
+   [
+    8.616,
+    -0.035,
+    1.509
+   ],
+   [
+    9.516,
+    -0.035,
+    1.509
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0.0,
+   "to": 1.352
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 1.352,
+   "to": 4.84,
+   "dribble": true
+  },
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 4.84,
+   "to": 5.338
+  },
+  {
+   "type": "pass",
+   "from": "O1",
+   "to": "O5",
+   "t0": 5.338,
+   "t1": 5.858,
+   "style": "bounce"
+  },
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 5.858,
+   "to": 8.666
+  },
+  {
+   "type": "layup",
+   "player": "O5",
+   "t0": 8.666,
+   "t1": 9.166,
+   "make": true
+  }
+ ],
+ "actions": {
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O1"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 9.516,
+    "face": "O1"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O2"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 9.516,
+    "face": "O2"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O3"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 9.516,
+    "face": "O3"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O4"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 9.516,
+    "face": "O4"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 1.352,
+    "face": "O5"
+   },
+   {
+    "type": "stance",
+    "from": 1.352,
+    "to": 9.516,
+    "face": "O5"
+   }
+  ]
+ },
+ "claims": [],
+ "marks": {
+  "screen": 1.352,
+  "start": 0,
+  "decision": 1.352,
+  "pass1": 5.338,
+  "release": 8.666,
+  "end": 9.516
+ },
+ "screens": [],
+ "squareUp": true,
+ "shotReady": true,
+ "playbook": {
+  "schema": "e2a.playbook/v1",
+  "id": "lab-s2-pnr",
+  "branch": "HEDGE",
+  "status": "REVIEW_REQUIRED (coach)"
+ },
+ "mirrored_x": true,
+ "source": "E2A Innovation Lab Playbook Board export (interactive/playbook), converted by tools/lab/playbook/board_to_play.py",
+ "notes": [
+  "Board trajectories: v33 locomotion supplies the gait; REVIEW_REQUIRED (coach).",
+  "v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-pnr-hedge with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR."
+ ],
+ "v33": "compile"
+}

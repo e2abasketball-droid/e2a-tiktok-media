@@ -1,0 +1,6 @@
+{
+  "id": "iso", "anim": "gev2/anim/gev2-iso.anim.json", "play": "gev2-iso", "style": "signature", "tier": "PRODUCTION", "cast": "a4", "fps": 24, "duration": 1.5,
+  "time": [[0, 2.3], [1.5, 3.05]],
+  "camera": [{"at": 0, "rig": {"type": "orbit", "target": {"follow": ["O2", "X2"], "z": 1.0}, "dist": 5.0, "pitch": 80, "yaw": 143, "fov": 36}},
+             {"at": 1.5, "ease": "linear", "rig": {"type": "orbit", "target": {"follow": ["O2", "X2"], "z": 1.0}, "dist": 4.6, "pitch": 82, "yaw": 128, "fov": 36}}]
+}

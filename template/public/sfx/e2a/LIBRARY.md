@@ -36,5 +36,7 @@ Levels: `rel dB` = default level of the sound's loudest 100 ms (K-weighted) rela
 | MUSICAL RESOLUTIONS | `resolve_hit_a` | 1.30 | 4 | onset | -8.0 | under | Downbeat sub hit + A power-chord pad decaying (1.3 s). | Payoff (made shot/score) when music is in A or neutral; finish of a read. | Clashing music key (use root parameter / B variant), more than 2 per reel. |
 | MUSICAL RESOLUTIONS | `resolve_hit_d` | 1.30 | 4 | onset | -8.0 | under | Same as A rooted on D. | Payoff over D-based beds. | Same as A. |
 | MUSICAL RESOLUTIONS | `resolve_sting_final` | 1.60 | 4 | onset | -7.0 | under | Swell into resolve hit (1.6 s). | Last reveal or end card only. | Mid-video. |
+| COURT | `net_swish_a` | 0.42 | 2 | onset | -17.0 | under | Ball through the net: soft noise falling from 6 to 2.6 kHz, one whip of the net after 0.18 s; 0.4 s. | The frame in which the drawn ball falls through the ring. Under the voice. | Baskets that are not on the screen; together with a resolve hit at full level. |
+| COURT | `net_swish_b` | 0.36 | 1 | onset | -19.0 | under | Shorter and lighter net (0.36 s). | Second and third basket of a montage. | Same as A. |
 
 Measured envelope (attack to -3 dB of peak, time from peak to -40 dB, start/end at zero) is in `library.json`.

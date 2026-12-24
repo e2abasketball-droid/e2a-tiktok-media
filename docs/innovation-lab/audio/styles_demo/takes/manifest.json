@@ -1,0 +1,31 @@
+{
+ "note": "5 real Nathaniel eleven_v4 takes, same script, one per style (SHOWROOM/S2/D_audio_styles/SOURCE.md). Words = script_align energy estimate (not TTS, not STT).",
+ "emphasis_word": "LOW",
+ "takes": [
+  {
+   "style": "tactical_authority",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/1_tactical_authority.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/tactical_authority.words.json"
+  },
+  {
+   "style": "curiosity_suspense",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/2_curiosity_suspense.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/curiosity_suspense.words.json"
+  },
+  {
+   "style": "documentary_storytelling",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/3_documentary_storytelling.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/documentary_storytelling.words.json"
+  },
+  {
+   "style": "high_energy_social",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/4_high_energy_social.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/high_energy_social.words.json"
+  },
+  {
+   "style": "educational_clarity",
+   "audio": "/mnt/project-files/E2A_INNOVATION_LAB/SHOWROOM/S2/D_audio_styles/5_educational_clarity.mp3",
+   "words": "docs/innovation-lab/audio/styles_demo/takes/educational_clarity.words.json"
+  }
+ ]
+}

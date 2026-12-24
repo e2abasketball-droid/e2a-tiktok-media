@@ -1,0 +1,179 @@
+{
+ "template": "tactical_authority",
+ "label": "Tactical authority (coach on the whiteboard: certain, precise, never hyped)",
+ "narrator": {
+  "voice_name": "Nathaniel - Live Football Commentator",
+  "voice_id": "9rR45HW0vcBmpCbkc4m9",
+  "model_id": "eleven_v4",
+  "generations_count": 1,
+  "voice_settings": "NOT SET (owner rule; connector defaults)",
+  "source": "config/e2a-narrator-default.json + CLAUDE.md rules 1 and 8"
+ },
+ "prompt": "[confident coach, clear and precise] The defense traps the ball, and the big rolls free. Most players miss it. [firm, decisive] Watch the LOW man. He decides everything.",
+ "script_json": {
+  "flow": "continuous",
+  "lines": [
+   [
+    "tag:confident coach, clear and precise",
+    "The defense traps the ball, and the big rolls free."
+   ],
+   [
+    "explanation",
+    "Most players miss it."
+   ],
+   [
+    "tag!firm, decisive",
+    "Watch the LOW man."
+   ],
+   [
+    "close",
+    "He decides everything."
+   ]
+  ]
+ },
+ "sheet": [
+  {
+   "n": 1,
+   "phase": "hook",
+   "intensity": 3.6,
+   "words": 10,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.3,
+     0.45
+    ]
+   },
+   "tag": "confident coach, clear and precise",
+   "text": "The defense traps the ball, and the big rolls free.",
+   "delivery": "firm statement"
+  },
+  {
+   "n": 2,
+   "phase": "explanation",
+   "intensity": 3.0,
+   "words": 4,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.3,
+     0.45
+    ]
+   },
+   "tag": null,
+   "text": "Most players miss it.",
+   "delivery": "measured, precise"
+  },
+  {
+   "n": 3,
+   "phase": "reveal",
+   "intensity": 3.9,
+   "words": 4,
+   "emphasis": "low",
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.3,
+     0.45
+    ]
+   },
+   "tag": "firm, decisive",
+   "text": "Watch the LOW man.",
+   "delivery": "decisive"
+  },
+  {
+   "n": 4,
+   "phase": "close",
+   "intensity": 3.2,
+   "words": 3,
+   "emphasis": null,
+   "pause_after": null,
+   "tag": null,
+   "text": "He decides everything.",
+   "delivery": "certain, falling"
+  }
+ ],
+ "words": 21,
+ "pace_wpm": [
+  160,
+  180
+ ],
+ "estimated_s": [
+  7.6,
+  9.0
+ ],
+ "hook": {
+  "power": 5,
+  "max_words": 12,
+  "devices": [
+   "name the problem the play solves",
+   "one defender / two threats dilemma",
+   "question the viewer must answer"
+  ],
+  "example": "One defender. Two shooters. What's your move?"
+ },
+ "close": {
+  "type": "principle in one line, optionally a rewatch prompt",
+  "example": "That's how five defenders move as one."
+ },
+ "turn_sentence": 3,
+ "checks": {
+  "tags": 2,
+  "tags_ok": true,
+  "tag_words_ok": true,
+  "no_forbidden": true,
+  "caps_ok": true,
+  "narrator_py_match": true,
+  "narrator_check": true,
+  "caps_budget_ok": true,
+  "max_words_ok": true
+ },
+ "warnings": [],
+ "note": "Direction only. Generate ONE take via tools/narrator.py params (owner approval for credits), then e2a_script_integrity.py with real STT and e2a_narration_validator.py. No pauses are inserted afterwards.",
+ "prompt_per_phrase_EXPERIMENT": "[firm statement] The defense traps the ball, and the big rolls free. [measured, precise] Most players miss it. [decisive] Watch the LOW man. [certain, falling] He decides everything.",
+ "experiment_tags": 4,
+ "style": "tactical_authority",
+ "controls": {
+  "intensity": 3,
+  "pace": "steady, slightly faster in the setup, slower on the key read",
+  "emphasis": "the read / the role word, max 2 CAPS per script",
+  "pauses": "full stop between actions (0.3-0.45 s), comma inside a two-step action",
+  "tension": 2,
+  "surprise": 1,
+  "mystery": 1,
+  "energy": 3,
+  "emotional_shifts": "one: measured -> confident payoff at the reveal",
+  "sentence_endings": "statements end with a full stop (falling, certain); at most one question (the dilemma)"
+ },
+ "data_basis": {
+  "takes": [
+   "z23v2",
+   "hidden_layup_v4",
+   "tsz2",
+   "bhbs",
+   "shuffle_v2",
+   "lastman_v2"
+  ],
+  "measured": "WPM 162-178 (median 168); artic. 176-216; full-stop gap median 0.33 s; F0 median 144-199 Hz (median 162); F0 std 4.2-4.5 st; 4.8-8.6 words/sentence"
+ },
+ "rewrite_changes": [
+  "comma splice -> full stop (beat before the payoff): 'Watch the low man, he decides everything.' -> ['Watch the low man.', 'He decides everything.']"
+ ],
+ "source_text": "The defense traps the ball, and the big rolls free. Most players miss it. Watch the low man, he decides everything.\n",
+ "wpm_target": [
+  160,
+  180
+ ],
+ "chars": {
+  "total": 169,
+  "tags": 54,
+  "spoken": 115
+ },
+ "ok": true,
+ "estimated_s_at_target": [
+  7.0,
+  7.9
+ ]
+}

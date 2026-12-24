@@ -1,0 +1,510 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "e2a.lab.factory.production/v1",
+ "title": "E2A Automated Video Factory - production spec (Innovation Lab, Project 08)",
+ "description": "One file = one candidate video. tools/lab/factory/run_production.py runs the existing gates in order and stops on the first FAIL. Audio is OFF in the Lab: no paid generation; 'existing' reuses a take already on disk.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "concept",
+  "content_type",
+  "format",
+  "duration_s",
+  "plays",
+  "render"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{2,60}$",
+   "description": "slug, used for the output folder"
+  },
+  "concept": {
+   "type": "string",
+   "minLength": 3,
+   "description": "one-line concept (what the viewer learns)"
+  },
+  "content_type": {
+   "enum": [
+    "offensive_read",
+    "defensive_iq",
+    "individual_development",
+    "rules",
+    "other"
+   ],
+   "description": "CLAUDE.md rule 6: content type -> framework"
+  },
+  "audience": {
+   "type": "string",
+   "default": "players and coaches 14+, English"
+  },
+  "format": {
+   "enum": [
+    "9:16",
+    "16:9"
+   ]
+  },
+  "duration_s": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "maximum": 90,
+   "description": "length of the finished video (production target)"
+  },
+  "script": {
+   "description": "inline narration lines in tools/narrator.py format, or a path to such a script.json",
+   "oneOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "object",
+     "required": [
+      "lines"
+     ],
+     "properties": {
+      "lines": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "hook": {
+   "type": "string",
+   "description": "opening line (defaults to the first script line)"
+  },
+  "pcd": {
+   "type": "string",
+   "description": "optional PCD sheet path (tools/pcd.py check --stage script)"
+  },
+  "plays": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "template/tactical/plays/<id>.json or a path to a play JSON"
+     },
+     "role": {
+      "enum": [
+       "main",
+       "branch"
+      ],
+      "default": "main"
+     },
+     "label": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "identity": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "e2a",
+      "lab_brand"
+     ],
+     "default": "e2a"
+    },
+    "brand_json": {
+     "type": "string",
+     "description": "template/src/lab/brands/<ID>.json (kind lab_brand)"
+    },
+    "crest": {
+     "type": "string",
+     "description": "staticFile path of the crest, e.g. lab/brands/<ID>_crest.png"
+    }
+   }
+  },
+  "camera": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "mode": {
+     "enum": [
+      "smart",
+      "fixed"
+     ],
+     "default": "smart"
+    },
+    "action": {
+     "enum": [
+      "kickout",
+      "pnr",
+      "drive",
+      "shot",
+      "set"
+     ],
+     "default": "kickout"
+    },
+    "subjects": {
+     "type": "string",
+     "description": "comma list for tools/lab/camera/smart_camera.py (roles or ids)"
+    },
+    "title_until": {
+     "type": "number",
+     "minimum": 0,
+     "description": "seconds the top title band is on screen (-1 = whole clip)"
+    },
+    "keys": {
+     "type": "array",
+     "description": "fixed mode: CamKey3 list in clip time ({at, rig})"
+    },
+    "max_out_of_safe_pct": {
+     "type": "number",
+     "minimum": 0,
+     "default": 0
+    }
+   }
+  },
+  "narrator": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "voice": {
+     "const": "nathaniel",
+     "default": "nathaniel",
+     "description": "owner rule 1 (config/e2a-narrator-default.json)"
+    },
+    "audio": {
+     "enum": [
+      "off",
+      "existing"
+     ],
+     "default": "off",
+     "description": "Lab: never generate. off = silent candidate, existing = reuse a take on disk"
+    },
+    "take": {
+     "type": "string",
+     "description": "audio: existing -> path of the existing take"
+    },
+    "words": {
+     "type": "string",
+     "description": "audio: existing -> Scribe / alignment words JSON of that take ([{text,start,end}] or {words:[...]}); the subtitles gate builds a synced SRT from it"
+    },
+    "words_offset": {
+     "type": "number",
+     "default": 0,
+     "description": "seconds added to every word time (take start inside the finished video)"
+    }
+   }
+  },
+  "music": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "mode": {
+     "enum": [
+      "none",
+      "library"
+     ],
+     "default": "none"
+    },
+    "file": {
+     "type": "string"
+    }
+   }
+  },
+  "overlays": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "vi_layers": {
+     "type": "array",
+     "maxItems": 2,
+     "items": {
+      "enum": [
+       "lanes",
+       "attention",
+       "roles",
+       "advantage",
+       "closeout",
+       "shot",
+       "spacing",
+       "drive"
+      ]
+     },
+     "description": "Visual Intelligence layers (template/src/lab/vi/), max 2 (Visual Standard v1)"
+    },
+    "vi_focus": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "accent": {
+     "type": "boolean",
+     "default": false,
+     "description": "brand accent ring + pass lane (gen_brand3d_props, brand.v2.accent_weight, horns plays)"
+    },
+    "mg": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "motion-graphics components wanted (template/src/lab/mg/). Not composited by the factory yet: listed as a manual step"
+    }
+   }
+  },
+  "render": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "t0",
+    "t1"
+   ],
+   "properties": {
+    "renderer": {
+     "enum": [
+      "auto",
+      "brand3d",
+      "vi3d"
+     ],
+     "default": "auto",
+     "description": "auto: lab_brand -> LabBrand3D (src/index.ts), e2a -> VILab3D (src/lab/vi/entry.tsx)"
+    },
+    "play": {
+     "type": "string",
+     "description": "which play of plays[] is rendered (default: first main)"
+    },
+    "t0": {
+     "type": "number",
+     "minimum": 0,
+     "description": "play time where the candidate starts"
+    },
+    "t1": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "play time where the candidate ends"
+    },
+    "candidate_s": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 9,
+     "description": "candidate length (<= 9 s: a 3D frame costs ~1.5-3 s)"
+    },
+    "title": {
+     "type": "string"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "concurrency": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2,
+     "default": 2
+    },
+    "cover_t": {
+     "type": "number",
+     "minimum": 0
+    },
+    "logo_upright": {
+     "type": "boolean",
+     "default": false,
+     "description": "opt-in: when the camera looks from the half-court side toward the basket (orbit |yaw| < 90), set play.courtLook.logoFlip (existing engine opt-in) so the centre logo reads upright. Default false = unchanged"
+    }
+   }
+  },
+  "validation": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "skeleton": {
+     "type": "boolean",
+     "default": true,
+     "description": "qc2 V3.3 skeleton solve (feet, palms; ~5-10 s per play)"
+    },
+    "test_play": {
+     "type": "boolean",
+     "default": false,
+     "description": "also run scripts/test-play.mts (5v5 generic checks + claims)"
+    },
+    "lint": {
+     "type": "boolean",
+     "default": true,
+     "description": "tools/lab/motion/lint_play.py sub-check of play_validation: ERROR (LINT_ACCEL / LINT_SPIKE) blocks unless waived, WARN reported"
+    },
+    "window_only": {
+     "type": "boolean",
+     "default": true,
+     "description": "motion ERRORs outside [t0,t1] of the rendered play are reported, not blocking"
+    },
+    "max_render_s_per_frame": {
+     "type": "number",
+     "default": 6
+    },
+    "waivers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "check",
+       "reason"
+      ],
+      "properties": {
+       "check": {
+        "type": "string"
+       },
+       "player": {
+        "type": "string"
+       },
+       "play": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string",
+        "minLength": 10
+       }
+      }
+     },
+     "description": "explicit, reasoned acceptance of a known ERROR (kept in the report as WAIVED; a person decides)"
+    },
+    "auto_stable_overlays": {
+     "type": "boolean",
+     "default": true,
+     "description": "if the static overlay key audit finds index-slot hand-overs, set the opt-in episode.stableOverlays fix (Lab overlay stability) and re-audit"
+    }
+   }
+  },
+  "caption": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "hashtags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "cta": {
+     "type": "string"
+    }
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "mg": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "optional MG intro / outro around the candidate (mg gate). Off when absent",
+   "properties": {
+    "intro": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "component"
+     ],
+     "properties": {
+      "component": {
+       "enum": [
+        "IQChallengeIntro",
+        "SeriesOpener",
+        "MistakeVsCorrection",
+        "VisualQuestion",
+        "ConceptReveal",
+        "SurpriseComparison"
+       ],
+       "description": "template/src/lab/mg/intros.tsx component (rendered by template/src/lab/factory/entry.tsx FactoryMG)"
+      },
+      "props": {
+       "type": "object",
+       "description": "props of that component (duration in s defaults to 2.6)"
+      },
+      "plate": {
+       "enum": [
+        "frame",
+        "navy"
+       ],
+       "default": "frame",
+       "description": "frame = dimmed first (intro) / last (outro) frame of the candidate, without its own text seen twice (vi3d: clean VILab3D frame, HUD off; brand3d: blurred frame); navy = brand plate"
+      }
+     }
+    },
+    "outro": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "component"
+     ],
+     "properties": {
+      "component": {
+       "enum": [
+        "IQChallengeIntro",
+        "SeriesOpener",
+        "MistakeVsCorrection",
+        "VisualQuestion",
+        "ConceptReveal",
+        "SurpriseComparison"
+       ],
+       "description": "template/src/lab/mg/intros.tsx component (rendered by template/src/lab/factory/entry.tsx FactoryMG)"
+      },
+      "props": {
+       "type": "object",
+       "description": "props of that component (duration in s defaults to 2.6)"
+      },
+      "plate": {
+       "enum": [
+        "frame",
+        "navy"
+       ],
+       "default": "frame",
+       "description": "frame = dimmed first (intro) / last (outro) frame of the candidate, without its own text seen twice (vi3d: clean VILab3D frame, HUD off; brand3d: blurred frame); navy = brand plate"
+      }
+     }
+    },
+    "join": {
+     "enum": [
+      "concat"
+     ],
+     "default": "concat",
+     "description": "lossless concat (stream copy) when the encodes match, else a re-encode (reported)"
+    }
+   }
+  },
+  "cover": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "package gate cover options",
+   "properties": {
+    "engine": {
+     "enum": [
+      "remotion",
+      "pil"
+     ],
+     "default": "remotion",
+     "description": "remotion = FactoryCover still (Anton, auto-fit, safe areas, clean 3D background); pil = legacy scripts/make-cover.py"
+    },
+    "kicker": {
+     "type": "string",
+     "default": "E2A BASKETBALL IQ"
+    }
+   }
+  }
+ }
+}

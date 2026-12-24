@@ -1,0 +1,199 @@
+{
+ "template": "high_energy_social",
+ "label": "High-energy social reel (first second wins: punchy, fast, credible enthusiasm)",
+ "narrator": {
+  "voice_name": "Nathaniel - Live Football Commentator",
+  "voice_id": "9rR45HW0vcBmpCbkc4m9",
+  "model_id": "eleven_v4",
+  "generations_count": 1,
+  "voice_settings": "NOT SET (owner rule; connector defaults)",
+  "source": "config/e2a-narrator-default.json + CLAUDE.md rules 1 and 8"
+ },
+ "prompt": "[urgent, explosive, confident] The defense traps the ball! The big rolls free. Most players miss it. [rising intensity, energetic payoff] Watch the LOW man. He decides everything.",
+ "script_json": {
+  "flow": "continuous",
+  "lines": [
+   [
+    "tag:urgent, explosive, confident",
+    "The defense traps the ball!"
+   ],
+   [
+    "setup",
+    "The big rolls free."
+   ],
+   [
+    "pre-reveal",
+    "Most players miss it."
+   ],
+   [
+    "tag!rising intensity, energetic payoff",
+    "Watch the LOW man."
+   ],
+   [
+    "close",
+    "He decides everything."
+   ]
+  ]
+ },
+ "sheet": [
+  {
+   "n": 1,
+   "phase": "hook",
+   "intensity": 4.7,
+   "words": 5,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.2,
+     0.35
+    ]
+   },
+   "tag": "urgent, explosive, confident",
+   "text": "The defense traps the ball!",
+   "delivery": "explosive"
+  },
+  {
+   "n": 2,
+   "phase": "setup",
+   "intensity": 4.0,
+   "words": 4,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.2,
+     0.35
+    ]
+   },
+   "tag": null,
+   "text": "The big rolls free.",
+   "delivery": "fast"
+  },
+  {
+   "n": 3,
+   "phase": "pre-reveal",
+   "intensity": 4.0,
+   "words": 4,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.2,
+     0.35
+    ]
+   },
+   "tag": null,
+   "text": "Most players miss it.",
+   "delivery": "rising intensity"
+  },
+  {
+   "n": 4,
+   "phase": "reveal",
+   "intensity": 4.7,
+   "words": 4,
+   "emphasis": "low",
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.2,
+     0.35
+    ]
+   },
+   "tag": "rising intensity, energetic payoff",
+   "text": "Watch the LOW man.",
+   "delivery": "energetic payoff"
+  },
+  {
+   "n": 5,
+   "phase": "close",
+   "intensity": 5.0,
+   "words": 3,
+   "emphasis": null,
+   "pause_after": null,
+   "tag": null,
+   "text": "He decides everything.",
+   "delivery": "punchy"
+  }
+ ],
+ "words": 20,
+ "pace_wpm": [
+  175,
+  205
+ ],
+ "estimated_s": [
+  6.4,
+  8.0
+ ],
+ "hook": {
+  "power": 5,
+  "max_words": 9,
+  "devices": [
+   "second-person truth",
+   "contrast (talent vs work)",
+   "short punch"
+  ],
+  "example": "Nobody sees the reps. Everybody sees the result."
+ },
+ "close": {
+  "type": "mantra line",
+  "example": "More than a game."
+ },
+ "turn_sentence": 4,
+ "checks": {
+  "tags": 2,
+  "tags_ok": true,
+  "tag_words_ok": true,
+  "no_forbidden": true,
+  "caps_ok": true,
+  "narrator_py_match": true,
+  "narrator_check": true,
+  "caps_budget_ok": true,
+  "max_words_ok": true
+ },
+ "warnings": [],
+ "note": "Direction only. Generate ONE take via tools/narrator.py params (owner approval for credits), then e2a_script_integrity.py with real STT and e2a_narration_validator.py. No pauses are inserted afterwards.",
+ "prompt_per_phrase_EXPERIMENT": "[explosive] The defense traps the ball! [fast] The big rolls free. [rising intensity] Most players miss it. [energetic payoff] Watch the LOW man. [punchy] He decides everything.",
+ "experiment_tags": 5,
+ "style": "high_energy_social",
+ "controls": {
+  "intensity": 5,
+  "pace": "fast, phrases of 2-6 words, accelerate into the payoff",
+  "emphasis": "the payoff word, max 3 CAPS (1 per sentence)",
+  "pauses": "short full stops (0.2-0.35 s); no long beats",
+  "tension": 3,
+  "surprise": 5,
+  "mystery": 2,
+  "energy": 5,
+  "emotional_shifts": "hype hook -> quick explanation -> energetic payoff",
+  "sentence_endings": "hook and payoff may end with '!' (max 2 per script); fragments allowed"
+ },
+ "data_basis": {
+  "takes": [
+   "shuffle_v2",
+   "iq02",
+   "iq01v3 (APPROVED REFERENCE)"
+  ],
+  "measured": "WPM 177-204; highest F0 median (167-199 Hz) and F0 range (11.4-12.1 st p10-p90); full-stop gap 0.2-0.32 s; 4.5-5.7 words/sentence; shuffle_v2 hook is the only take with '!' in two lines"
+ },
+ "rewrite_changes": [
+  "split (10 words > 8): 'The defense traps the ball, and the big rolls free.' -> ['The defense traps the ball.', 'The big rolls free.']",
+  "comma splice -> full stop (beat before the payoff): 'Watch the low man, he decides everything.' -> ['Watch the low man.', 'He decides everything.']",
+  "hook statement gets '!' (high-energy hook): 'The defense traps the ball!'"
+ ],
+ "source_text": "The defense traps the ball, and the big rolls free. Most players miss it. Watch the low man, he decides everything.\n",
+ "wpm_target": [
+  175,
+  205
+ ],
+ "chars": {
+  "total": 179,
+  "tags": 68,
+  "spoken": 111
+ },
+ "ok": true,
+ "estimated_s_at_target": [
+  5.9,
+  6.9
+ ]
+}

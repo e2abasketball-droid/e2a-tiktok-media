@@ -1,0 +1,74 @@
+[
+ {
+  "id": "iq01v3",
+  "words": 108,
+  "median_abs_start_ms": 65,
+  "p90_abs_start_ms": 170,
+  "median_abs_end_ms": 60,
+  "within_100ms": 0.7
+ },
+ {
+  "id": "iq02",
+  "words": 67,
+  "median_abs_start_ms": 60,
+  "p90_abs_start_ms": 202,
+  "median_abs_end_ms": 50,
+  "within_100ms": 0.75
+ },
+ {
+  "id": "shuffle_v2",
+  "words": 77,
+  "median_abs_start_ms": 100,
+  "p90_abs_start_ms": 230,
+  "median_abs_end_ms": 100,
+  "within_100ms": 0.56
+ },
+ {
+  "id": "z23v2",
+  "words": 86,
+  "median_abs_start_ms": 60,
+  "p90_abs_start_ms": 220,
+  "median_abs_end_ms": 50,
+  "within_100ms": 0.73
+ },
+ {
+  "id": "hidden_layup_v4",
+  "words": 58,
+  "median_abs_start_ms": 79,
+  "p90_abs_start_ms": 201,
+  "median_abs_end_ms": 119,
+  "within_100ms": 0.6
+ },
+ {
+  "id": "tsz2",
+  "words": 107,
+  "median_abs_start_ms": 60,
+  "p90_abs_start_ms": 260,
+  "median_abs_end_ms": 70,
+  "within_100ms": 0.61
+ },
+ {
+  "id": "bhbs",
+  "words": 97,
+  "median_abs_start_ms": 70,
+  "p90_abs_start_ms": 204,
+  "median_abs_end_ms": 90,
+  "within_100ms": 0.61
+ },
+ {
+  "id": "lastman_v2",
+  "words": 94,
+  "median_abs_start_ms": 50,
+  "p90_abs_start_ms": 170,
+  "median_abs_end_ms": 40,
+  "within_100ms": 0.71
+ },
+ {
+  "id": "pointguard_v2",
+  "words": 73,
+  "median_abs_start_ms": 2070,
+  "p90_abs_start_ms": 5904,
+  "median_abs_end_ms": 2010,
+  "within_100ms": 0.01
+ }
+]

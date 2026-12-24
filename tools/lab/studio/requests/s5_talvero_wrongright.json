@@ -1,0 +1,7 @@
+{"schema": "e2a.lab.client_request/v1", "request_id": "s5-talvero-01",
+ "concept": "Closeout after the low-man rotation: wrong vs right",
+ "note": "FICTIONAL demo request (Talvero Rise Academy does not exist). Nobody was contacted.",
+ "club": {"brand_json": "template/src/lab/brands/DEMO_P10_B_ACADEMY_V2.json"},
+ "input": {"text": "Our X3 helps and never gets back to the shooter. Show the wrong closeout and the right one, same play.",
+           "idea": "play:lab-lm-wrong-v4,lab-lm-right-v4"},
+ "format": "wrongright"}

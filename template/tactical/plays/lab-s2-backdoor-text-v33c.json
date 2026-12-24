@@ -1,0 +1,373 @@
+{
+ "id": "lab-s2-backdoor-text-v33c",
+ "title": "backdoor \u2014 from text",
+ "duration": 8.107,
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On O1",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On O2",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "On O3",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On O4",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On O5",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0,
+    0.0,
+    8.6
+   ],
+   [
+    8.107,
+    0.0,
+    8.6
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    -5.4,
+    6.4
+   ],
+   [
+    1.308,
+    -3.192,
+    5.835
+   ],
+   [
+    3.365,
+    -0.6,
+    2.15
+   ],
+   [
+    8.107,
+    -0.6,
+    2.15
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    5.4,
+    6.4
+   ],
+   [
+    8.107,
+    5.4,
+    6.4
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -6.6,
+    1.2
+   ],
+   [
+    8.107,
+    -6.6,
+    1.2
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    6.6,
+    1.2
+   ],
+   [
+    8.107,
+    6.6,
+    1.2
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    0.0,
+    7.5
+   ],
+   [
+    3.765,
+    0.0,
+    7.5
+   ],
+   [
+    4.43,
+    0.844,
+    7.421
+   ],
+   [
+    4.992,
+    0.844,
+    7.421
+   ],
+   [
+    5.592,
+    0.822,
+    7.187
+   ],
+   [
+    8.107,
+    0.822,
+    7.187
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    -3.888,
+    5.049
+   ],
+   [
+    0.55,
+    -3.888,
+    5.049
+   ],
+   [
+    3.765,
+    -1.424,
+    2.879
+   ],
+   [
+    4.992,
+    -1.424,
+    2.879
+   ],
+   [
+    5.592,
+    -1.06,
+    2.805
+   ],
+   [
+    5.742,
+    -1.06,
+    2.805
+   ],
+   [
+    6.816,
+    0.314,
+    2.927
+   ],
+   [
+    8.057,
+    0.375,
+    1.216
+   ],
+   [
+    8.107,
+    0.375,
+    1.216
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    3.888,
+    5.049
+   ],
+   [
+    4.992,
+    3.888,
+    5.049
+   ],
+   [
+    5.592,
+    3.698,
+    4.911
+   ],
+   [
+    8.107,
+    3.698,
+    4.911
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -3.02,
+    1.813
+   ],
+   [
+    4.992,
+    -3.02,
+    1.813
+   ],
+   [
+    5.592,
+    -3.245,
+    1.747
+   ],
+   [
+    8.107,
+    -3.245,
+    1.747
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    3.02,
+    1.813
+   ],
+   [
+    4.992,
+    3.02,
+    1.813
+   ],
+   [
+    5.592,
+    2.977,
+    1.582
+   ],
+   [
+    8.107,
+    2.977,
+    1.582
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0.0,
+   "to": 4.522
+  },
+  {
+   "type": "pass",
+   "from": "O1",
+   "to": "O2",
+   "t0": 4.522,
+   "t1": 5.042,
+   "style": "chest"
+  },
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 5.042,
+   "to": 6.849
+  },
+  {
+   "type": "layup",
+   "player": "O2",
+   "t0": 6.849,
+   "t1": 7.349,
+   "make": true
+  }
+ ],
+ "actions": {
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.107,
+    "face": "O1"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.107,
+    "face": "O2"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.107,
+    "face": "O3"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.107,
+    "face": "O4"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.107,
+    "face": "O5"
+   }
+  ]
+ },
+ "claims": [],
+ "marks": {
+  "pass1": 4.522,
+  "release": 6.849,
+  "end": 8.107,
+  "start": 0
+ },
+ "screens": [],
+ "squareUp": true,
+ "shotReady": true,
+ "playbook": {
+  "schema": "e2a.playbook/v1",
+  "id": "lab-s2-backdoor-text",
+  "branch": "A",
+  "status": "REVIEW_REQUIRED (coach)"
+ },
+ "mirrored_x": true,
+ "source": "E2A Innovation Lab Playbook Board export (interactive/playbook), converted by tools/lab/playbook/board_to_play.py",
+ "notes": [
+  "Board trajectories: v33 locomotion supplies the gait; REVIEW_REQUIRED (coach).",
+  "v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-backdoor-text with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR."
+ ],
+ "v33": "compile"
+}

@@ -12,6 +12,13 @@ import type {CamKey3} from './camera3d.ts';
 import {camera3At} from './camera3d.ts';
 import type {LiveOv3, Ov3} from './overlays3d';
 import {Overlays3D, projector, setGold3} from './overlays3d';
+import {StableOverlays3D} from '../lab/stable/StableOverlays3D';
+import {VI3D} from '../lab/vi/VI3D';
+import type {VILayer, VI3DProps} from '../lab/vi/VI3D';
+import {VIS3D} from '../lab/vis3/VIS3D';
+import type {Vis3Layer, Vis3Variant} from '../lab/vis3/VIS3D';
+import type {SpotTarget} from '../lab/vis3/layers.ts';
+import {viLiveCount, vis3Allowed, vis3XfadeAt} from '../lab/vis3/budget.ts';
 import type {PlayWithActions} from './rig.ts';
 import {Scene3D} from './Scene';
 import type {AthleteRenderer} from './realism-v3/index.ts';
@@ -112,6 +119,34 @@ export type Shot3 = {
   athleteMesh?: 'v31' | 'v32';
   neutral?: boolean;
   debug32?: boolean;
+  /** 2026-12-20 Lab integration (opt-in): Visual Intelligence world-space layer computed from the play (src/lab/vi/VI3D.tsx,
+   *  docs/innovation-lab/INTEGRATION.md). yaw = floor-label reading direction (default: this frame's camera yaw); labels are
+   *  clamped into the screen safe area. Shots without `vi` render exactly as before. */
+  vi?: {layers: VILayer[]; yaw?: number; scale?: number; focus?: string[]; maxLanes?: number; labels?: boolean;
+    /** Wave D integ2 (opt-in, pass-through to VI3D): screen-space label de-overlap (labelLayout.ts). Absent = off. */
+    deoverlap?: boolean;
+    /** Wave D integ2 (opt-in, pass-through to VI3D): max simultaneous layers by priority (analytics2 budgetTrack) and an
+     *  optional priority override. Absent = every requested layer shows, as before. Layers include the Wave C vi2 set
+     *  ('screen' | 'pnr' | 'corners' | 'rotations'). */
+    budget?: number; budgetPriority?: VI3DProps['budgetPriority'];
+    /** Wave E integ3 (opt-in, pass-through to VI3D): role / shot-window rings cross-fade on a state change. Absent = off. */
+    ringFade?: boolean;
+    /** Wave F (opt-in, pass-through to VI3D, needs deoverlap): player bodies are label de-overlap obstacles. Absent = off. */
+    avoidPlayers?: boolean};
+  /** 2026-12-21 Lab S2 vis3int (opt-in): next-generation vis3 world-space layers (src/lab/vis3/VIS3D.tsx, docs/innovation-lab/
+   *  visual-intelligence/VIS3.md): open space, spotlight, superiority, mismatch, window... look = A/B/C/D treatment per layer
+   *  (phone winners: space D reels / C explainer, spotlight A or D, superiority B). Combined budget with shot.vi: shot.vi keeps
+   *  its live layers, vis3 gets the rest so the total stays <= 2 (src/lab/vis3/budget.ts). Shots without `vis3` render exactly
+   *  as before. */
+  vis3?: {layers: Vis3Layer[]; look?: Partial<Record<Vis3Layer, Vis3Variant>>; budget?: number; yaw?: number; scale?: number;
+    spot?: SpotTarget; pair?: [string, string]; focus?: string[]; labels?: boolean; deoverlap?: boolean; avoidPlayers?: boolean;
+    /** 2026-12-21 Lab S2 wave 3 vis3polish (opt-in, pass-through to VIS3D): superiority min hold (lab/vis3/hold.ts) and
+     *  near-anchor label fallback (lab/vis3/labels.ts deoverlapNear). Absent = off. */
+    supHold?: boolean | {hold?: number; swap?: number}; nearLabels?: boolean;
+    /** vis3polish (opt-in): seconds of cross-fade when shot.vis3 changes at a cut (set on the incoming OR outgoing shot): the
+     *  previous shot's vis3 layers fade out and these fade in (same play only; sequential out -> in when both together would
+     *  exceed the 2-overlay budget). Absent = hard switch, as before. */
+    xfade?: number};
 };
 export type Episode3 = {
   id: string;
@@ -226,12 +261,12 @@ const layout = (ep: Episode3) => {
   return ep.shots.map((shot, i) => ({shot, start: starts[i], end: i + 1 < starts.length ? starts[i + 1] : total}));
 };
 
-const useLogo = () => {
+const useLogo = (src?: string) => {
   const [logo, setLogo] = React.useState<HTMLImageElement | undefined>();
   const [h] = React.useState(() => delayRender('logo + fonts'));
   React.useEffect(() => {
     const img = new Image();
-    img.src = staticFile(BT.courtLogo);
+    img.src = staticFile(src ?? BT.courtLogo);
     Promise.all([new Promise((r) => (img.onload = r)), document.fonts.load('150px Anton'), document.fonts.load('900 40px Inter')]).then(() => {
       setLogo(img);
       continueRender(h);
@@ -274,7 +309,8 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
   setGold3(BT.gold3);
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
-  const logo = useLogo();
+  // 2026-12-17 (Studio V2, opt-in): ep.courtLogoSrc paints another logo (a fictional concept club) on the court
+  const logo = useLogo((ep as {courtLogoSrc?: string}).courtLogoSrc);
   const t = frame / fps;
   const laid = React.useMemo(() => layout(ep), [ep]);
   const T = React.useMemo(() => makeTacticalResolver(ep.words), [ep]);
@@ -343,6 +379,39 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
       })
     : undefined;
   const proj = projector(cam, W, H);
+  // 2026-12-20 Lab Overlay Stability (opt-in): ep.stableOverlays = per-overlay stable React identity (fixes the multi-tab ring
+  // flicker of THE LAST MAN, docs/innovation-lab/overlay-stability). Default: unchanged Overlays3D.
+  const OV = (ep as {stableOverlays?: boolean}).stableOverlays ? StableOverlays3D : Overlays3D;
+  // 2026-12-20 Lab integration (opt-in): shot.vi = Visual Intelligence layer in its own keyed subtree (stable identity per
+  // shot, entities keyed by analytics id inside VI3D, the same principle as StableOverlays3D). No shot.vi = nothing rendered.
+  const viFor = (c: typeof cam, w: number, h: number) => shot.vi ? (
+    <group key={`vi:${shot.id}`}>
+      <VI3D play={play} pt={pt} layers={shot.vi.layers} scale={shot.vi.scale} focus={shot.vi.focus} maxLanes={shot.vi.maxLanes} labels={shot.vi.labels}
+        deoverlap={shot.vi.deoverlap} budget={shot.vi.budget} budgetPriority={shot.vi.budgetPriority} ringFade={shot.vi.ringFade} avoidPlayers={shot.vi.avoidPlayers}
+        yaw={shot.vi.yaw ?? (Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]) * 180) / Math.PI} cam={c} viewW={w} viewH={h} />
+    </group>
+  ) : null;
+  // 2026-12-21 Lab S2 vis3int (opt-in): shot.vis3 = vis3 layers in their own keyed subtree, within the combined budget with
+  // shot.vi (total <= 2). No shot.vis3 = nothing rendered (null child, as before).
+  const vis3Layers = shot.vis3 ? vis3Allowed(shot.vis3.layers, shot.vis3.budget, viLiveCount(play, shot.vi, pt)) : [];
+  // 2026-12-21 Lab S2 wave 3 vis3polish (opt-in): vis3.xfade on this or the previous shot = cross-fade of the vis3 layers at the cut
+  const prevL = laid[laid.indexOf(cur) - 1];
+  const vx = (shot.vis3?.xfade || prevL?.shot.vis3?.xfade) ? vis3XfadeAt(prevL && {id: prevL.shot.id, play: prevL.shot.play, vis3: prevL.shot.vis3},
+    {id: shot.id, play: shot.play, vis3: shot.vis3}, lt, viLiveCount(play, shot.vi, pt)) : null;
+  const vis3One = (v3: NonNullable<Shot3['vis3']>, ls: Vis3Layer[], key: string, c: typeof cam, w: number, h: number, fade?: number) => (
+    <group key={key}>
+      <VIS3D play={play} pt={pt} layers={ls} variant={v3.look} scale={v3.scale} spot={v3.spot} pair={v3.pair}
+        focus={v3.focus} labels={v3.labels} deoverlap={v3.deoverlap} avoidPlayers={v3.avoidPlayers} supHold={v3.supHold} nearLabels={v3.nearLabels} fade={fade}
+        yaw={v3.yaw ?? (Math.atan2(-(c.pos[0] - c.target[0]), c.pos[1] - c.target[1]) * 180) / Math.PI} cam={c} viewW={w} viewH={h} />
+    </group>
+  );
+  const vis3For = (c: typeof cam, w: number, h: number) => vx && prevL ? (
+    <>
+      {vx.prevOnly.length > 0 && vx.outA > 0.001 && vis3One(prevL.shot.vis3!, vx.prevOnly as Vis3Layer[], `vis3:${prevL.shot.id}:out`, c, w, h, vx.outA)}
+      {vx.shared.length > 0 && shot.vis3 && vis3One(shot.vis3, vx.shared as Vis3Layer[], `vis3:${shot.id}:keep`, c, w, h)}
+      {vx.curOnly.length > 0 && shot.vis3 && vx.inA > 0.001 && vis3One(shot.vis3, vx.curOnly as Vis3Layer[], `vis3:${shot.id}`, c, w, h, vx.inA)}
+    </>
+  ) : shot.vis3 && vis3Layers.length ? vis3One(shot.vis3, vis3Layers, `vis3:${shot.id}`, c, w, h) : null;
   const freezeOn = scr.some((s) => s.type === 'freeze' || s.type === 'grade');
   const fx = sceneFx(scr as unknown as {type: string; age: number; dur: number; amount?: number; dir?: number}[]);
   const subHide = (ep.subtitleHide ?? []).map(([a, b]) => [T(a), T(b)] as [number, number]);
@@ -366,19 +435,23 @@ export const Tactical3D: React.FC<{episode: Episode3; qcProbe?: boolean}> = ({ep
         {!qcProbe && !split && !panels && (
           <Scene3D play={play} pt={pt} cam={cam} W={W} H={H} hide={shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}
             athleteMotion={shot.athleteMotion} athleteMesh={shot.athleteMesh} neutral={shot.neutral} debug32={shot.debug32}>
-            <Overlays3D play={play} pt={pt} items={ov} />
+            <OV play={play} pt={pt} items={ov} />
+            {viFor(cam, W, H)}
+            {vis3For(cam, W, H)}
           </Scene3D>
         )}
         {!qcProbe && split && !panels && (
           <>
             <div style={{position: 'absolute', left: 0, top: 0, width: split.w1, height: split.h1, overflow: 'hidden'}}>
               <Scene3D play={play} pt={pt} cam={split.cam1} W={split.w1} H={split.h1} hide={shot.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} athleteRenderer={shot.athleteRenderer ?? ep.athleteRenderer}>
-                <Overlays3D play={play} pt={pt} items={ov} />
+                <OV play={play} pt={pt} items={ov} />
+                {viFor(split.cam1, split.w1, split.h1)}
+                {vis3For(split.cam1, split.w1, split.h1)}
               </Scene3D>
             </div>
             <div style={split.side ? {position: 'absolute', left: split.w1, top: 0, width: W - split.w1, height: H, overflow: 'hidden'} : {position: 'absolute', left: 0, top: split.h1, width: W, height: H - split.h1, overflow: 'hidden'}}>
               <Scene3D play={split.play} pt={split.pt} cam={split.cam} W={split.side ? W - split.w1 : W} H={split.side ? H : H - split.h1} hide={split.hide} logo={courtLogo} env={shot.env ?? ep.env} faces={ep.faces} players3d={shot.players3d ?? ep.players3d} instNs="split:" athleteRenderer={split.renderer ?? shot.athleteRenderer ?? ep.athleteRenderer}>
-                <Overlays3D play={split.play} pt={split.pt} items={split.ov} />
+                <OV play={split.play} pt={split.pt} items={split.ov} />
               </Scene3D>
             </div>
             <div style={split.side ? {position: 'absolute', top: 0, bottom: 0, left: split.w1 - 4, width: 8, background: BT.navy, borderLeft: `2px solid ${BT.gold}`, borderRight: `2px solid ${BT.gold}`, boxShadow: '0 0 18px rgba(0,0,0,0.6)'} : split.seam === 'brand' ? {position: 'absolute', left: 0, right: 0, top: split.h1 - 4, height: 8, background: BT.navy, borderTop: `2px solid ${BT.gold}`, borderBottom: `2px solid ${BT.gold}`, boxShadow: '0 0 18px rgba(0,0,0,0.6)'} : {position: 'absolute', left: 0, right: 0, top: split.h1 - 3, height: 6, background: `linear-gradient(90deg, rgba(229,72,58,0.95), ${BT.amber} 50%, rgba(110,168,255,0.95))`, boxShadow: '0 0 18px rgba(0,0,0,0.6)'}} />

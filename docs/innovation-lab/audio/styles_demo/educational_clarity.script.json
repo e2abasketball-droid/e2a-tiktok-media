@@ -1,0 +1,21 @@
+{
+ "flow": "continuous",
+ "lines": [
+  [
+   "tag:clear teacher, friendly, measured",
+   "The defense traps the ball, and the big rolls free."
+  ],
+  [
+   "setup",
+   "Most players miss it."
+  ],
+  [
+   "tag!slower, confident teaching",
+   "Watch the LOW man."
+  ],
+  [
+   "close",
+   "He decides everything."
+  ]
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "id": "lab-s2-flare-v33c",
+ "title": "flare \u2014 from text",
+ "duration": 8.505,
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Screener"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Offense"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "role": "On O1",
+   "guards": "O1"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "role": "On O2",
+   "guards": "O2"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "role": "On O3",
+   "guards": "O3"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "role": "On O4",
+   "guards": "O4"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "role": "On O5",
+   "guards": "O5"
+  }
+ ],
+ "tracks": {
+  "O1": [
+   [
+    0,
+    2.7,
+    8.1
+   ],
+   [
+    8.505,
+    2.7,
+    8.1
+   ]
+  ],
+  "O2": [
+   [
+    0,
+    -2.7,
+    8.1
+   ],
+   [
+    0.857,
+    -2.7,
+    8.1
+   ],
+   [
+    2.147,
+    -5.4,
+    6.4
+   ],
+   [
+    8.505,
+    -5.4,
+    6.4
+   ]
+  ],
+  "O3": [
+   [
+    0,
+    6.6,
+    1.2
+   ],
+   [
+    8.505,
+    6.6,
+    1.2
+   ]
+  ],
+  "O4": [
+   [
+    0,
+    -2.45,
+    5.8
+   ],
+   [
+    0.857,
+    -1.094,
+    6.173
+   ],
+   [
+    8.505,
+    -1.094,
+    6.173
+   ]
+  ],
+  "O5": [
+   [
+    0,
+    2.25,
+    2.4
+   ],
+   [
+    8.505,
+    2.25,
+    2.4
+   ]
+  ],
+  "X1": [
+   [
+    0,
+    2.279,
+    7.084
+   ],
+   [
+    5.285,
+    2.279,
+    7.084
+   ],
+   [
+    5.885,
+    2.129,
+    6.904
+   ],
+   [
+    8.505,
+    2.129,
+    6.904
+   ]
+  ],
+  "X2": [
+   [
+    0,
+    -1.944,
+    6.273
+   ],
+   [
+    0.685,
+    -2.141,
+    7.151
+   ],
+   [
+    1.007,
+    -2.141,
+    7.151
+   ],
+   [
+    1.747,
+    -1.094,
+    7.073
+   ],
+   [
+    2.819,
+    -2.478,
+    6.751
+   ],
+   [
+    4.217,
+    -2.146,
+    4.659
+   ],
+   [
+    5.285,
+    -2.146,
+    4.659
+   ],
+   [
+    5.885,
+    -2.365,
+    4.744
+   ],
+   [
+    6.035,
+    -2.365,
+    4.744
+   ],
+   [
+    6.905,
+    -3.797,
+    4.967
+   ],
+   [
+    8.505,
+    -3.797,
+    4.967
+   ]
+  ],
+  "X3": [
+   [
+    0,
+    3.344,
+    1.783
+   ],
+   [
+    5.285,
+    3.344,
+    1.783
+   ],
+   [
+    5.885,
+    3.113,
+    1.742
+   ],
+   [
+    8.505,
+    3.113,
+    1.742
+   ]
+  ],
+  "X4": [
+   [
+    0,
+    -1.764,
+    4.617
+   ],
+   [
+    0.15,
+    -1.764,
+    4.617
+   ],
+   [
+    0.857,
+    -0.841,
+    4.871
+   ],
+   [
+    8.505,
+    -0.841,
+    4.871
+   ]
+  ],
+  "X5": [
+   [
+    0,
+    1.311,
+    2.056
+   ],
+   [
+    5.285,
+    1.311,
+    2.056
+   ],
+   [
+    5.885,
+    1.082,
+    2.108
+   ],
+   [
+    8.505,
+    1.082,
+    2.108
+   ]
+  ]
+ },
+ "ball": [
+  {
+   "type": "hold",
+   "player": "O1",
+   "from": 0.0,
+   "to": 4.722
+  },
+  {
+   "type": "pass",
+   "from": "O1",
+   "to": "O2",
+   "t0": 4.722,
+   "t1": 5.335,
+   "style": "chest"
+  },
+  {
+   "type": "hold",
+   "player": "O2",
+   "from": 5.335,
+   "to": 6.955
+  },
+  {
+   "type": "shot",
+   "player": "O2",
+   "t0": 6.955,
+   "t1": 8.155,
+   "make": true,
+   "three": true
+  }
+ ],
+ "actions": {
+  "X1": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.505,
+    "face": "O1"
+   }
+  ],
+  "X2": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.505,
+    "face": "O2"
+   }
+  ],
+  "X3": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.505,
+    "face": "O3"
+   }
+  ],
+  "X4": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.505,
+    "face": "O4"
+   }
+  ],
+  "X5": [
+   {
+    "type": "stance",
+    "from": 0,
+    "to": 8.505,
+    "face": "O5"
+   }
+  ],
+  "O4": [
+   {
+    "type": "screen",
+    "from": 0.877,
+    "to": 1.457,
+    "face": "X2"
+   }
+  ]
+ },
+ "claims": [],
+ "marks": {
+  "screen": 0.857,
+  "decision": 0.857,
+  "pass1": 4.722,
+  "release": 6.955,
+  "end": 8.505,
+  "start": 0
+ },
+ "screens": [],
+ "squareUp": true,
+ "shotReady": true,
+ "playbook": {
+  "schema": "e2a.playbook/v1",
+  "id": "lab-s2-flare",
+  "branch": "A",
+  "status": "REVIEW_REQUIRED (coach)"
+ },
+ "mirrored_x": true,
+ "source": "E2A Innovation Lab Playbook Board export (interactive/playbook), converted by tools/lab/playbook/board_to_play.py",
+ "notes": [
+  "Board trajectories: v33 locomotion supplies the gait; REVIEW_REQUIRED (coach).",
+  "v33guard (Lab S2 w4, 2026-12-21): copy of lab-s2-flare with v33='compile' (tracks/ball unchanged). The original is not V3.3-compiled, so under athleteRenderer v33 every player was legacy-fallback (qc2: BALL_PALM_GAP / floor ERRORs); compiled: qc2 0 ERROR."
+ ],
+ "v33": "compile"
+}

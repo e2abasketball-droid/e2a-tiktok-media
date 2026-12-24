@@ -1,0 +1,1385 @@
+{
+ "rows": [
+  {
+   "play": "spain-a-roll",
+   "runs_changed": 0,
+   "runs_kept": 7,
+   "acc_error": [
+    1,
+    1
+   ],
+   "acc_heuristic": [
+    19,
+    19
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    0,
+    0
+   ],
+   "peak_acc": [
+    19.0,
+    19.0
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0,
+   "max_acc_scale": 2.85,
+   "fallbacks": 1,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 3,
+   "safe_left": []
+  },
+  {
+   "play": "spain-b-pop",
+   "runs_changed": 4,
+   "runs_kept": 5,
+   "acc_error": [
+    4,
+    3
+   ],
+   "acc_heuristic": [
+    28,
+    19
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    5,
+    0
+   ],
+   "peak_acc": [
+    18.8,
+    18.8
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5,
+    "ERROR TRUNK_INTERPENETRATION (skeleton)": 1
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5,
+    "ERROR TRUNK_INTERPENETRATION (skeleton)": 1
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.011,
+   "max_acc_scale": 2.85,
+   "fallbacks": 2,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "spain-d-drop",
+   "runs_changed": 4,
+   "runs_kept": 3,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    14,
+    9
+   ],
+   "yaw_error": [
+    1,
+    0
+   ],
+   "yaw_heuristic": [
+    0,
+    0
+   ],
+   "peak_acc": [
+    13.2,
+    12.6
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0,
+   "max_acc_scale": 2.85,
+   "fallbacks": 1,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "spain-e-switch",
+   "runs_changed": 6,
+   "runs_kept": 4,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    22,
+    17
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    2,
+    0
+   ],
+   "peak_acc": [
+    12.5,
+    12.5
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5,
+    "ERROR TRUNK_INTERPENETRATION (skeleton)": 1
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5,
+    "ERROR TRUNK_INTERPENETRATION (skeleton)": 1
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.182,
+   "max_acc_scale": 2.85,
+   "fallbacks": 3,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "hammer-a-skip",
+   "runs_changed": 5,
+   "runs_kept": 2,
+   "acc_error": [
+    2,
+    0
+   ],
+   "acc_heuristic": [
+    25,
+    16
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    4,
+    0
+   ],
+   "peak_acc": [
+    19.1,
+    15.7
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 4
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 4
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.067,
+   "max_acc_scale": 1.56,
+   "fallbacks": 0,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "hammer-b-rim",
+   "runs_changed": 5,
+   "runs_kept": 1,
+   "acc_error": [
+    2,
+    1
+   ],
+   "acc_heuristic": [
+    17,
+    10
+   ],
+   "yaw_error": [
+    1,
+    0
+   ],
+   "yaw_heuristic": [
+    2,
+    0
+   ],
+   "peak_acc": [
+    18.5,
+    14.8
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 5
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.214,
+   "max_acc_scale": 2.1,
+   "fallbacks": 0,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "elevator-a-chase",
+   "runs_changed": 4,
+   "runs_kept": 8,
+   "acc_error": [
+    3,
+    2
+   ],
+   "acc_heuristic": [
+    29,
+    21
+   ],
+   "yaw_error": [
+    4,
+    4
+   ],
+   "yaw_heuristic": [
+    7,
+    5
+   ],
+   "peak_acc": [
+    18.0,
+    18.0
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 4
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 4
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.244,
+   "max_acc_scale": 2.07,
+   "fallbacks": 2,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "elevator-b-switch",
+   "runs_changed": 1,
+   "runs_kept": 9,
+   "acc_error": [
+    2,
+    1
+   ],
+   "acc_heuristic": [
+    26,
+    27
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    5,
+    0
+   ],
+   "peak_acc": [
+    17.7,
+    17.7
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 3
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 3
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.127,
+   "max_acc_scale": 2.27,
+   "fallbacks": 4,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "horns-rp-a-help",
+   "runs_changed": 8,
+   "runs_kept": 24,
+   "acc_error": [
+    6,
+    4
+   ],
+   "acc_heuristic": [
+    29,
+    16
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    7,
+    0
+   ],
+   "peak_acc": [
+    18.3,
+    18.3
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.169,
+   "max_acc_scale": 2.56,
+   "fallbacks": 2,
+   "slide_skeleton": [
+    5,
+    7
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "horns-rp-b-stay",
+   "runs_changed": 7,
+   "runs_kept": 23,
+   "acc_error": [
+    4,
+    2
+   ],
+   "acc_heuristic": [
+    28,
+    15
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    4,
+    0
+   ],
+   "peak_acc": [
+    17.7,
+    16.5
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.165,
+   "max_acc_scale": 1.99,
+   "fallbacks": 1,
+   "slide_skeleton": [
+    6,
+    7
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "chicago-v3-trail-drive",
+   "runs_changed": 8,
+   "runs_kept": 9,
+   "acc_error": [
+    2,
+    1
+   ],
+   "acc_heuristic": [
+    26,
+    19
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    5,
+    0
+   ],
+   "peak_acc": [
+    17.4,
+    17.4
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.217,
+   "max_acc_scale": 1.91,
+   "fallbacks": 2,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "chicago-v3-under-three",
+   "runs_changed": 4,
+   "runs_kept": 10,
+   "acc_error": [
+    1,
+    0
+   ],
+   "acc_heuristic": [
+    13,
+    11
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    5,
+    0
+   ],
+   "peak_acc": [
+    17.2,
+    14.6
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.166,
+   "max_acc_scale": 1.91,
+   "fallbacks": 2,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "floppy-a-curl",
+   "runs_changed": 0,
+   "runs_kept": 3,
+   "acc_error": [
+    1,
+    1
+   ],
+   "acc_heuristic": [
+    10,
+    10
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    2,
+    0
+   ],
+   "peak_acc": [
+    16.1,
+    16.1
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 1
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 1
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0,
+   "max_acc_scale": 1,
+   "fallbacks": 1,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "floppy-b-fade",
+   "runs_changed": 4,
+   "runs_kept": 0,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    9,
+    2
+   ],
+   "yaw_error": [
+    2,
+    0
+   ],
+   "yaw_heuristic": [
+    2,
+    0
+   ],
+   "peak_acc": [
+    13.8,
+    10.1
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.051,
+   "max_acc_scale": 1.41,
+   "fallbacks": 0,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "pistol-a-under",
+   "runs_changed": 4,
+   "runs_kept": 6,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    19,
+    15
+   ],
+   "yaw_error": [
+    4,
+    0
+   ],
+   "yaw_heuristic": [
+    4,
+    0
+   ],
+   "peak_acc": [
+    13.6,
+    13.6
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.055,
+   "max_acc_scale": 2.01,
+   "fallbacks": 5,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "pistol-b-over",
+   "runs_changed": 6,
+   "runs_kept": 5,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    27,
+    16
+   ],
+   "yaw_error": [
+    4,
+    0
+   ],
+   "yaw_heuristic": [
+    5,
+    0
+   ],
+   "peak_acc": [
+    14.8,
+    13.1
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.204,
+   "max_acc_scale": 2.01,
+   "fallbacks": 4,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "slip-a-dive",
+   "runs_changed": 4,
+   "runs_kept": 2,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    9,
+    11
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    3,
+    0
+   ],
+   "peak_acc": [
+    13.4,
+    12.5
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 4
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 4
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.074,
+   "max_acc_scale": 1.97,
+   "fallbacks": 1,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "slip-b-pullup",
+   "runs_changed": 3,
+   "runs_kept": 3,
+   "acc_error": [
+    1,
+    1
+   ],
+   "acc_heuristic": [
+    15,
+    11
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    3,
+    0
+   ],
+   "peak_acc": [
+    17.4,
+    17.4
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 8,
+    "ERROR TRUNK_INTERPENETRATION (skeleton)": 1
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 8,
+    "ERROR TRUNK_INTERPENETRATION (skeleton)": 1
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.17,
+   "max_acc_scale": 1.43,
+   "fallbacks": 2,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "zone23-a-nail",
+   "runs_changed": 2,
+   "runs_kept": 9,
+   "acc_error": [
+    4,
+    3
+   ],
+   "acc_heuristic": [
+    10,
+    8
+   ],
+   "yaw_error": [
+    1,
+    0
+   ],
+   "yaw_heuristic": [
+    1,
+    0
+   ],
+   "peak_acc": [
+    19.2,
+    18.3
+   ],
+   "other_errors_before": {
+    "ERROR BALL_CONTINUITY": 1
+   },
+   "other_errors_after": {
+    "ERROR BALL_CONTINUITY": 1
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.193,
+   "max_acc_scale": 2.73,
+   "fallbacks": 3,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "zone23-b-skip",
+   "runs_changed": 5,
+   "runs_kept": 9,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    13,
+    7
+   ],
+   "yaw_error": [
+    1,
+    0
+   ],
+   "yaw_heuristic": [
+    3,
+    0
+   ],
+   "peak_acc": [
+    14.0,
+    12.9
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.222,
+   "max_acc_scale": 1.54,
+   "fallbacks": 2,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "zone23-c-slow",
+   "runs_changed": 4,
+   "runs_kept": 8,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    11,
+    4
+   ],
+   "yaw_error": [
+    1,
+    0
+   ],
+   "yaw_heuristic": [
+    2,
+    0
+   ],
+   "peak_acc": [
+    14.0,
+    11.1
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.217,
+   "max_acc_scale": 1.54,
+   "fallbacks": 1,
+   "slide_skeleton": [
+    0,
+    0
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "e2al5-deny-good",
+   "runs_changed": 7,
+   "runs_kept": 6,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    18,
+    9
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    2,
+    0
+   ],
+   "peak_acc": [
+    13.3,
+    13.3
+   ],
+   "other_errors_before": {
+    "ERROR BALL_PALM_GAP (skeleton)": 1
+   },
+   "other_errors_after": {
+    "ERROR BALL_PALM_GAP (skeleton)": 1
+   },
+   "new_errors": [],
+   "event_dev_max_m": 0.091,
+   "max_acc_scale": 1.99,
+   "fallbacks": 2,
+   "slide_skeleton": [
+    2,
+    2
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "e2al5-broken-good",
+   "runs_changed": 10,
+   "runs_kept": 8,
+   "acc_error": [
+    1,
+    1
+   ],
+   "acc_heuristic": [
+    36,
+    17
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    5,
+    0
+   ],
+   "peak_acc": [
+    17.2,
+    17.2
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.259,
+   "max_acc_scale": 1.97,
+   "fallbacks": 5,
+   "slide_skeleton": [
+    5,
+    4
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  },
+  {
+   "play": "lab-lm-right",
+   "runs_changed": 2,
+   "runs_kept": 14,
+   "acc_error": [
+    0,
+    0
+   ],
+   "acc_heuristic": [
+    7,
+    6
+   ],
+   "yaw_error": [
+    0,
+    0
+   ],
+   "yaw_heuristic": [
+    1,
+    0
+   ],
+   "peak_acc": [
+    12.9,
+    12.9
+   ],
+   "other_errors_before": {},
+   "other_errors_after": {},
+   "new_errors": [],
+   "event_dev_max_m": 0.269,
+   "max_acc_scale": 1.24,
+   "fallbacks": 1,
+   "slide_skeleton": [
+    5,
+    4
+   ],
+   "safe_reverted": 0,
+   "safe_left": []
+  }
+ ],
+ "total": {
+  "plays": 24,
+  "runs_changed": 107,
+  "fallbacks": 47,
+  "acc_error": [
+   34,
+   21
+  ],
+  "acc_heuristic": [
+   460,
+   315
+  ],
+  "yaw_error": [
+   19,
+   4
+  ],
+  "yaw_heuristic": [
+   79,
+   5
+  ],
+  "plays_with_new_errors": [],
+  "event_dev_median_m": 0.168,
+  "event_dev_max_m": 0.269,
+  "windows_acc_error": [
+   92,
+   61
+  ]
+ },
+ "transitions": {
+  "T01_stand_to_run": {
+   "desc": "standing still -> running (first steps)",
+   "before": {
+    "n": 117,
+    "acc_median": 11.2,
+    "acc_p90": 16.4,
+    "acc_max": 19.2,
+    "share_acc_error": 0.23,
+    "share_acc_warn": 0.88,
+    "yaw_p90": 1009.0,
+    "jerk_p90": 151.0,
+    "foot_slide_share": 0.52,
+    "foot_slide_p90": 3.51
+   },
+   "after": {
+    "n": 90,
+    "acc_median": 9.7,
+    "acc_p90": 14.6,
+    "acc_max": 18.1,
+    "share_acc_error": 0.17,
+    "share_acc_warn": 0.6,
+    "yaw_p90": 573.0,
+    "jerk_p90": 145.0,
+    "foot_slide_share": 0.48,
+    "foot_slide_p90": 2.67
+   }
+  },
+  "T02_run_to_stop": {
+   "desc": "running -> full stop",
+   "before": {
+    "n": 142,
+    "acc_median": 11.1,
+    "acc_p90": 15.5,
+    "acc_max": 19.2,
+    "share_acc_error": 0.16,
+    "share_acc_warn": 0.87,
+    "yaw_p90": 1066.0,
+    "jerk_p90": 143.0,
+    "foot_slide_share": 0.65,
+    "foot_slide_p90": 3.73
+   },
+   "after": {
+    "n": 124,
+    "acc_median": 9.8,
+    "acc_p90": 14.3,
+    "acc_max": 18.3,
+    "share_acc_error": 0.12,
+    "share_acc_warn": 0.65,
+    "yaw_p90": 573.0,
+    "jerk_p90": 145.0,
+    "foot_slide_share": 0.56,
+    "foot_slide_p90": 3.87
+   }
+  },
+  "T03_run_to_catch": {
+   "desc": "catch on the move (receiver running into the catch)",
+   "before": {
+    "n": 13,
+    "acc_median": 13.5,
+    "acc_p90": 17.0,
+    "acc_max": 18.3,
+    "share_acc_error": 0.38,
+    "share_acc_warn": 1.0,
+    "yaw_p90": 1249.0,
+    "jerk_p90": 142.0,
+    "foot_slide_share": 0.9,
+    "foot_slide_p90": 3.5
+   },
+   "after": {
+    "n": 14,
+    "acc_median": 12.6,
+    "acc_p90": 16.8,
+    "acc_max": 18.3,
+    "share_acc_error": 0.36,
+    "share_acc_warn": 1.0,
+    "yaw_p90": 573.0,
+    "jerk_p90": 142.0,
+    "foot_slide_share": 0.55,
+    "foot_slide_p90": 4.22
+   }
+  },
+  "T04_catch_to_shot": {
+   "desc": "catch -> shot / layup",
+   "before": {
+    "n": 13,
+    "acc_median": 11.4,
+    "acc_p90": 14.2,
+    "acc_max": 15.5,
+    "share_acc_error": 0.23,
+    "share_acc_warn": 0.69,
+    "yaw_p90": 1179.0,
+    "jerk_p90": 138.0,
+    "foot_slide_share": 0.67,
+    "foot_slide_p90": 3.44
+   },
+   "after": {
+    "n": 13,
+    "acc_median": 10.9,
+    "acc_p90": 14.0,
+    "acc_max": 15.5,
+    "share_acc_error": 0.15,
+    "share_acc_warn": 0.69,
+    "yaw_p90": 573.0,
+    "jerk_p90": 142.0,
+    "foot_slide_share": 0.5,
+    "foot_slide_p90": 4.15
+   }
+  },
+  "T05_catch_to_pass": {
+   "desc": "catch -> pass (swing)",
+   "before": {
+    "n": 4,
+    "acc_median": 0.6,
+    "acc_p90": 8.6,
+    "acc_max": 11.7,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.25,
+    "yaw_p90": 959.0,
+    "jerk_p90": 89.0,
+    "foot_slide_share": 0.75,
+    "foot_slide_p90": 2.29
+   },
+   "after": {
+    "n": 4,
+    "acc_median": 2.6,
+    "acc_p90": 9.8,
+    "acc_max": 11.7,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.25,
+    "yaw_p90": 573.0,
+    "jerk_p90": 107.0,
+    "foot_slide_share": 0.25,
+    "foot_slide_p90": 1.86
+   }
+  },
+  "T06_dribble_to_pass": {
+   "desc": "live dribble -> pass",
+   "before": {
+    "n": 6,
+    "acc_median": 11.0,
+    "acc_p90": 14.9,
+    "acc_max": 16.0,
+    "share_acc_error": 0.17,
+    "share_acc_warn": 0.67,
+    "yaw_p90": 862.0,
+    "jerk_p90": 139.0,
+    "foot_slide_share": 0.8,
+    "foot_slide_p90": 3.54
+   },
+   "after": {
+    "n": 6,
+    "acc_median": 7.8,
+    "acc_p90": 12.6,
+    "acc_max": 13.9,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.5,
+    "yaw_p90": 630.0,
+    "jerk_p90": 97.0,
+    "foot_slide_share": 0.8,
+    "foot_slide_p90": 3.32
+   }
+  },
+  "T07_dribble_to_shot": {
+   "desc": "live dribble -> gather -> shot / layup",
+   "before": {
+    "n": 5,
+    "acc_median": 11.9,
+    "acc_p90": 16.0,
+    "acc_max": 18.5,
+    "share_acc_error": 0.2,
+    "share_acc_warn": 0.6,
+    "yaw_p90": 308.0,
+    "jerk_p90": 150.0,
+    "foot_slide_share": 1.0,
+    "foot_slide_p90": 1.64
+   },
+   "after": {
+    "n": 5,
+    "acc_median": 9.1,
+    "acc_p90": 11.1,
+    "acc_max": 12.3,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.6,
+    "yaw_p90": 307.0,
+    "jerk_p90": 121.0,
+    "foot_slide_share": 1.0,
+    "foot_slide_p90": 1.81
+   }
+  },
+  "T08_closeout": {
+   "desc": "defender sprints at a shooter / receiver and breaks down",
+   "before": {
+    "n": 34,
+    "acc_median": 12.1,
+    "acc_p90": 16.2,
+    "acc_max": 19.2,
+    "share_acc_error": 0.18,
+    "share_acc_warn": 0.94,
+    "yaw_p90": 1003.0,
+    "jerk_p90": 124.0,
+    "foot_slide_share": 0.69,
+    "foot_slide_p90": 3.12
+   },
+   "after": {
+    "n": 30,
+    "acc_median": 10.0,
+    "acc_p90": 15.5,
+    "acc_max": 17.4,
+    "share_acc_error": 0.2,
+    "share_acc_warn": 0.8,
+    "yaw_p90": 573.0,
+    "jerk_p90": 135.0,
+    "foot_slide_share": 0.8,
+    "foot_slide_p90": 4.95
+   }
+  },
+  "T09_slide_to_sprint": {
+   "desc": "defensive slide -> turn and sprint",
+   "before": {
+    "n": 3,
+    "acc_median": 8.6,
+    "acc_p90": 8.6,
+    "acc_max": 8.6,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.67,
+    "yaw_p90": 1026.0,
+    "jerk_p90": 26.0,
+    "foot_slide_share": 1.0,
+    "foot_slide_p90": 2.62
+   },
+   "after": {
+    "n": 3,
+    "acc_median": 8.2,
+    "acc_p90": 8.5,
+    "acc_max": 8.6,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.67,
+    "yaw_p90": 156.0,
+    "jerk_p90": 85.0,
+    "foot_slide_share": 0.0,
+    "foot_slide_p90": 0.21
+   }
+  },
+  "T10_run_to_screen": {
+   "desc": "run -> set a screen (stop next to a defender)",
+   "before": {
+    "n": 21,
+    "acc_median": 11.9,
+    "acc_p90": 17.0,
+    "acc_max": 18.7,
+    "share_acc_error": 0.24,
+    "share_acc_warn": 0.95,
+    "yaw_p90": 998.0,
+    "jerk_p90": 159.0,
+    "foot_slide_share": 0.94,
+    "foot_slide_p90": 4.85
+   },
+   "after": {
+    "n": 21,
+    "acc_median": 10.5,
+    "acc_p90": 17.0,
+    "acc_max": 18.7,
+    "share_acc_error": 0.19,
+    "share_acc_warn": 0.76,
+    "yaw_p90": 573.0,
+    "jerk_p90": 159.0,
+    "foot_slide_share": 0.94,
+    "foot_slide_p90": 4.22
+   }
+  },
+  "T11_screen_to_roll_pop": {
+   "desc": "screen -> roll / pop / slip",
+   "before": {
+    "n": 19,
+    "acc_median": 12.0,
+    "acc_p90": 17.2,
+    "acc_max": 19.0,
+    "share_acc_error": 0.32,
+    "share_acc_warn": 1.0,
+    "yaw_p90": 1661.0,
+    "jerk_p90": 156.0,
+    "foot_slide_share": 0.53,
+    "foot_slide_p90": 4.02
+   },
+   "after": {
+    "n": 16,
+    "acc_median": 10.2,
+    "acc_p90": 17.8,
+    "acc_max": 19.0,
+    "share_acc_error": 0.25,
+    "share_acc_warn": 0.56,
+    "yaw_p90": 573.0,
+    "jerk_p90": 165.0,
+    "foot_slide_share": 0.29,
+    "foot_slide_p90": 2.87
+   }
+  },
+  "T12_cut_change_dir": {
+   "desc": "cut: change of direction >= 60 deg at speed",
+   "before": {
+    "n": 22,
+    "acc_median": 14.4,
+    "acc_p90": 17.7,
+    "acc_max": 18.0,
+    "share_acc_error": 0.64,
+    "share_acc_warn": 1.0,
+    "yaw_p90": 720.0,
+    "jerk_p90": 144.0,
+    "foot_slide_share": 0.56,
+    "foot_slide_p90": 3.01
+   },
+   "after": {
+    "n": 21,
+    "acc_median": 13.4,
+    "acc_p90": 17.7,
+    "acc_max": 18.0,
+    "share_acc_error": 0.43,
+    "share_acc_warn": 0.95,
+    "yaw_p90": 573.0,
+    "jerk_p90": 145.0,
+    "foot_slide_share": 0.47,
+    "foot_slide_p90": 2.98
+   }
+  },
+  "T13_help_to_recover": {
+   "desc": "help -> recover (defender reverses direction)",
+   "before": {
+    "n": 1,
+    "acc_median": 17.4,
+    "acc_p90": 17.4,
+    "acc_max": 17.4,
+    "share_acc_error": 1.0,
+    "share_acc_warn": 1.0,
+    "yaw_p90": 680.0,
+    "jerk_p90": 91.0,
+    "foot_slide_share": 1.0,
+    "foot_slide_p90": 3.97
+   },
+   "after": {
+    "n": 1,
+    "acc_median": 17.4,
+    "acc_p90": 17.4,
+    "acc_max": 17.4,
+    "share_acc_error": 1.0,
+    "share_acc_warn": 1.0,
+    "yaw_p90": 573.0,
+    "jerk_p90": 91.0,
+    "foot_slide_share": 1.0,
+    "foot_slide_p90": 3.56
+   }
+  },
+  "T14_pass_to_move": {
+   "desc": "pass -> move (pass and cut / relocate)",
+   "before": {
+    "n": 6,
+    "acc_median": 10.0,
+    "acc_p90": 12.4,
+    "acc_max": 13.9,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.67,
+    "yaw_p90": 1684.0,
+    "jerk_p90": 115.0,
+    "foot_slide_share": 0.33,
+    "foot_slide_p90": 2.33
+   },
+   "after": {
+    "n": 6,
+    "acc_median": 7.9,
+    "acc_p90": 11.1,
+    "acc_max": 13.9,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.33,
+    "yaw_p90": 573.0,
+    "jerk_p90": 103.0,
+    "foot_slide_share": 0.33,
+    "foot_slide_p90": 2.34
+   }
+  },
+  "T15_stance_to_slide": {
+   "desc": "defensive stance -> lateral slide",
+   "before": {
+    "n": 20,
+    "acc_median": 4.9,
+    "acc_p90": 8.2,
+    "acc_max": 12.8,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.1,
+    "yaw_p90": 429.0,
+    "jerk_p90": 67.0,
+    "foot_slide_share": 0.41,
+    "foot_slide_p90": 2.46
+   },
+   "after": {
+    "n": 23,
+    "acc_median": 5.1,
+    "acc_p90": 7.0,
+    "acc_max": 12.8,
+    "share_acc_error": 0.0,
+    "share_acc_warn": 0.04,
+    "yaw_p90": 362.0,
+    "jerk_p90": 72.0,
+    "foot_slide_share": 0.53,
+    "foot_slide_p90": 2.19
+   }
+  }
+ }
+}

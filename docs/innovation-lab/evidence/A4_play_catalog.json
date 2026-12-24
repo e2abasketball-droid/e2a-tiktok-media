@@ -1,0 +1,1030 @@
+{
+ "schema": "e2a.lab.play_catalog/v1",
+ "repo_head": "d72d150b",
+ "concepts": {
+  "spain_pnr": [
+   {
+    "play_id": "spain-a-roll",
+    "title": "Spain pick-and-roll \u2014 Case A: the back screen frees the roller",
+    "file": "template/tactical/plays/spain-a-roll.json",
+    "sha256": "fc8be20c05ec6037",
+    "last_commit": "caf289ea 2026-11-12",
+    "duration_s": 5,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Ball handler",
+     "O2": "Back-screener (shooter)",
+     "O3": "Spacer, right corner",
+     "O4": "Spacer, left corner",
+     "O5": "Ball screener / roller",
+     "X1": "On the ball",
+     "X2": "On the back-screener",
+     "X3": "Right corner",
+     "X4": "Left corner",
+     "X5": "On the roller (drop)"
+    },
+    "ball_events": 4,
+    "passes": 1,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 13,
+     "total": 15,
+     "fail": [
+      "PASS_LOWER_BODY",
+      "PASS_ORIENTATION"
+     ]
+    }
+   },
+   {
+    "play_id": "spain-b-pop",
+    "title": "Spain pick-and-roll \u2014 Case B: X2 switches onto the roller, the back-screener pops",
+    "file": "template/tactical/plays/spain-b-pop.json",
+    "sha256": "b40e413894a701a0",
+    "last_commit": "caf289ea 2026-11-12",
+    "duration_s": 5,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Ball handler",
+     "O2": "Back-screener (shooter)",
+     "O3": "Spacer, right corner",
+     "O4": "Spacer, left corner",
+     "O5": "Ball screener / roller",
+     "X1": "On the ball",
+     "X2": "On the back-screener",
+     "X3": "Right corner",
+     "X4": "Left corner",
+     "X5": "On the roller (drop)"
+    },
+    "ball_events": 4,
+    "passes": 1,
+    "finish": "shot",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 13,
+     "total": 15,
+     "fail": [
+      "PASS_LOWER_BODY",
+      "PASS_ORIENTATION"
+     ]
+    }
+   },
+   {
+    "play_id": "spain-d-drop",
+    "title": "Spain PnR (FBCV) - drop coverage: pull-up off the dribble",
+    "file": "template/tactical/plays/spain-d-drop.json",
+    "sha256": "07397a6e3a475854",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 5.4,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Ball handler",
+     "O2": "Back-screener (shooter)",
+     "O3": "Spacer, right corner",
+     "O4": "Spacer, left corner",
+     "O5": "Ball screener / roller",
+     "X1": "On the ball",
+     "X2": "On the back-screener",
+     "X3": "Right corner",
+     "X4": "Left corner",
+     "X5": "On the roller (drop)"
+    },
+    "ball_events": 2,
+    "passes": 0,
+    "finish": "shot",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   },
+   {
+    "play_id": "spain-e-switch",
+    "title": "Spain PnR (FBCV) - switch everything: the roller seals the small defender",
+    "file": "template/tactical/plays/spain-e-switch.json",
+    "sha256": "26a4d8fe3ea62293",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 5.4,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Ball handler",
+     "O2": "Back-screener (shooter)",
+     "O3": "Spacer, right corner",
+     "O4": "Spacer, left corner",
+     "O5": "Ball screener / roller",
+     "X1": "On the ball",
+     "X2": "On the back-screener",
+     "X3": "Right corner",
+     "X4": "Left corner",
+     "X5": "On the roller (drop)"
+    },
+    "ball_events": 4,
+    "passes": 1,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   }
+  ],
+  "hammer": [
+   {
+    "play_id": "hammer-a-skip",
+    "title": "Hammer screen \u2014 Case A: the low man helps, skip to the corner",
+    "file": "template/tactical/plays/hammer-a-skip.json",
+    "sha256": "bf523d3780b4ffb5",
+    "last_commit": "caf289ea 2026-11-12",
+    "duration_s": 5.5,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Driver (ball)",
+     "O2": "Shooter, weak-side corner",
+     "O3": "Spacer, ball-side corner",
+     "O4": "Hammer screener",
+     "O5": "Trailer, top",
+     "X1": "On the ball",
+     "X2": "Low man, weak-side corner",
+     "X3": "Ball-side corner",
+     "X4": "On the screener",
+     "X5": "On the trailer"
+    },
+    "ball_events": 4,
+    "passes": 1,
+    "finish": "shot",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   },
+   {
+    "play_id": "hammer-b-rim",
+    "title": "Hammer screen \u2014 Case B: the low man stays home, finish at the rim",
+    "file": "template/tactical/plays/hammer-b-rim.json",
+    "sha256": "47a862615899ad8e",
+    "last_commit": "caf289ea 2026-11-12",
+    "duration_s": 5.5,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Driver (ball)",
+     "O2": "Shooter, weak-side corner",
+     "O3": "Spacer, ball-side corner",
+     "O4": "Hammer screener",
+     "O5": "Trailer, top",
+     "X1": "On the ball",
+     "X2": "Low man, weak-side corner",
+     "X3": "Ball-side corner",
+     "X4": "On the screener",
+     "X5": "On the trailer"
+    },
+    "ball_events": 2,
+    "passes": 0,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   }
+  ],
+  "elevator": [
+   {
+    "play_id": "elevator-a-chase",
+    "title": "Elevator screen \u2014 Case A: the defender chases",
+    "file": "template/tactical/plays/elevator-a-chase.json",
+    "sha256": "8e54239f5d28dceb",
+    "last_commit": "8f54d01c 2026-11-11",
+    "duration_s": 4.8,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Passer",
+     "O2": "Shooter",
+     "O3": "Spacer",
+     "O4": "Left screener",
+     "O5": "Right screener",
+     "X1": "On the passer",
+     "X2": "On the shooter",
+     "X3": "On the spacer",
+     "X4": "On the left screener",
+     "X5": "On the right screener"
+    },
+    "ball_events": 4,
+    "passes": 1,
+    "finish": "shot",
+    "screens": 1,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   },
+   {
+    "play_id": "elevator-b-switch",
+    "title": "Elevator screen \u2014 Case B: early switch, screener slips",
+    "file": "template/tactical/plays/elevator-b-switch.json",
+    "sha256": "0a651675a203498d",
+    "last_commit": "8f54d01c 2026-11-11",
+    "duration_s": 3.9,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Passer",
+     "O2": "Shooter",
+     "O3": "Spacer",
+     "O4": "Left screener",
+     "O5": "Right screener",
+     "X1": "On the passer",
+     "X2": "On the shooter",
+     "X3": "On the spacer",
+     "X4": "On the left screener",
+     "X5": "On the right screener"
+    },
+    "ball_events": 5,
+    "passes": 1,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   }
+  ],
+  "horns": [
+   {
+    "play_id": "horns-rp-a-help",
+    "title": "HORNS roll + pop, A: X4 tags the roll, kick-out to the pop, three",
+    "file": "template/tactical/plays/horns-rp-a-help.json",
+    "sha256": "31b1d87a7d13d303",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 10.4,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Point guard at the top: uses O5's screen going right, reads X4",
+     "O2": "Left corner shooter: spacing, ties X2",
+     "O3": "Right corner shooter: spacing, ties X3",
+     "O4": "Left elbow big: NOT the screener, pops behind the arc",
+     "O5": "Right elbow big: sets the ball screen on X1, rolls to the rim",
+     "X1": "On the ball: fights over the screen, trails",
+     "X2": "Left corner: stays home",
+     "X3": "Right corner: stays home",
+     "X4": "THE KEY DEFENDER: guards the popper, must choose help or stay",
+     "X5": "Screener's man: shows and contains the ball, then recovers"
+    },
+    "ball_events": 5,
+    "passes": 1,
+    "finish": "shot",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   },
+   {
+    "play_id": "horns-rp-b-stay",
+    "title": "HORNS roll + pop, B: X4 stays with the pop, pass to the roll",
+    "file": "template/tactical/plays/horns-rp-b-stay.json",
+    "sha256": "f81042e9cff388b4",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 9.9,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Point guard at the top: uses O5's screen going right, reads X4",
+     "O2": "Left corner shooter: spacing, ties X2",
+     "O3": "Right corner shooter: spacing, ties X3",
+     "O4": "Left elbow big: NOT the screener, pops behind the arc",
+     "O5": "Right elbow big: sets the ball screen on X1, rolls to the rim",
+     "X1": "On the ball: fights over the screen, trails",
+     "X2": "Left corner: stays home",
+     "X3": "Right corner: stays home",
+     "X4": "THE KEY DEFENDER: guards the popper, must choose help or stay",
+     "X5": "Screener's man: shows and contains the ball, then recovers"
+    },
+    "ball_events": 5,
+    "passes": 1,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   }
+  ],
+  "chicago": [
+   {
+    "play_id": "chicago-v3-trail-drive",
+    "title": "Chicago action V3 - TRAIL -> DRIVE: X2 trails, O2 turns the corner, two dribbles, layup",
+    "file": "template/tactical/plays/chicago-v3-trail-drive.json",
+    "sha256": "2b78e249a0b99f24",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 6.2667,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Handler at the top: dribbles to the right slot, offers and hands the ball off to O2, his body screens X2",
+     "O2": "Cutter / receiver: low right wing, off the pin-down, takes the hand-off (TRAIL: drive + layup / UNDER: three)",
+     "O3": "Left corner: spacing (lifts a step when the ball turns the corner)",
+     "O4": "Screener: walks down, PLANTS the pin-down on X2 (stationary at contact), then a short roll",
+     "O5": "Left wing high: spacing, keeps X5 honest",
+     "X1": "On the handler: stays with O1, does NOT switch",
+     "X2": "On the cutter: the read - TRAILS (drive) / goes UNDER (three)",
+     "X3": "On the corner: sinks to the help line, recovers",
+     "X4": "On the screener: stays with the short roll, late help contest on the layup (no contact)",
+     "X5": "On the weak wing: sinks, helps the nail, recovers"
+    },
+    "ball_events": 7,
+    "passes": 1,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   },
+   {
+    "play_id": "chicago-v3-under-three",
+    "title": "Chicago action V3 - UNDER -> THREE: X2 goes under, O2 stops behind the arc, three",
+    "file": "template/tactical/plays/chicago-v3-under-three.json",
+    "sha256": "cef97dc2a94f76f0",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 5.0,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Handler at the top: dribbles to the right slot, offers and hands the ball off to O2, his body screens X2",
+     "O2": "Cutter / receiver: low right wing, off the pin-down, takes the hand-off (TRAIL: drive + layup / UNDER: three)",
+     "O3": "Left corner: spacing (lifts a step when the ball turns the corner)",
+     "O4": "Screener: walks down, PLANTS the pin-down on X2 (stationary at contact), then a short roll",
+     "O5": "Left wing high: spacing, keeps X5 honest",
+     "X1": "On the handler: stays with O1, does NOT switch",
+     "X2": "On the cutter: the read - TRAILS (drive) / goes UNDER (three)",
+     "X3": "On the corner: sinks to the help line, recovers",
+     "X4": "On the screener: stays attached to O4 (pin-down, roll)",
+     "X5": "On the weak wing: sinks, helps the nail, recovers"
+    },
+    "ball_events": 5,
+    "passes": 1,
+    "finish": "shot",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   }
+  ],
+  "floppy": [
+   {
+    "play_id": "floppy-a-curl",
+    "title": "Floppy A: he trails, curl to the rim",
+    "file": "template/tactical/plays/floppy-a-curl.json",
+    "sha256": "1e67815492a6ee57",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 5.6,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Passer, top (a step to the right)",
+     "O2": "Shooter: starts under the rim",
+     "O3": "Weak-side wing",
+     "O4": "Screener, left block",
+     "O5": "Screener, right block (the side used)",
+     "X1": "On the passer",
+     "X2": "On the shooter: trails (A) / shortcuts under (B)",
+     "X3": "Weak-side wing",
+     "X4": "On the left screener",
+     "X5": "On the right screener"
+    },
+    "ball_events": 4,
+    "passes": 1,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   },
+   {
+    "play_id": "floppy-b-fade",
+    "title": "Floppy B: he goes under, fade to the corner",
+    "file": "template/tactical/plays/floppy-b-fade.json",
+    "sha256": "52d153fc191cd4d9",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 6,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Passer, top (a step to the right)",
+     "O2": "Shooter: starts under the rim",
+     "O3": "Weak-side wing",
+     "O4": "Screener, left block",
+     "O5": "Screener, right block (the side used)",
+     "X1": "On the passer",
+     "X2": "On the shooter: trails (A) / shortcuts under (B)",
+     "X3": "Weak-side wing",
+     "X4": "On the left screener",
+     "X5": "On the right screener"
+    },
+    "ball_events": 4,
+    "passes": 1,
+    "finish": "shot",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   }
+  ],
+  "pistol": [
+   {
+    "play_id": "pistol-a-under",
+    "title": "Pistol A: he goes under the screen, pull-up three",
+    "file": "template/tactical/plays/pistol-a-under.json",
+    "sha256": "59a9df66fcc70cf8",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 6.8999999999999995,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Point guard: hand-off passer",
+     "O2": "Wing: takes the hand-off and the ball screen",
+     "O3": "Weak-side corner",
+     "O4": "Weak-side wing",
+     "O5": "Big: sprints into the ball screen, rolls",
+     "X1": "On the point guard",
+     "X2": "On the wing: under or over",
+     "X3": "Weak-side corner",
+     "X4": "Weak-side wing",
+     "X5": "On the big"
+    },
+    "ball_events": 5,
+    "passes": 1,
+    "finish": "shot",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   },
+   {
+    "play_id": "pistol-b-over",
+    "title": "Pistol B: he chases over, the big steps up, pocket pass",
+    "file": "template/tactical/plays/pistol-b-over.json",
+    "sha256": "377271b986f9717b",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 6.8999999999999995,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Point guard: hand-off passer",
+     "O2": "Wing: takes the hand-off and the ball screen",
+     "O3": "Weak-side corner",
+     "O4": "Weak-side wing",
+     "O5": "Big: sprints into the ball screen, rolls",
+     "X1": "On the point guard",
+     "X2": "On the wing: under or over",
+     "X3": "Weak-side corner",
+     "X4": "Weak-side wing",
+     "X5": "On the big"
+    },
+    "ball_events": 7,
+    "passes": 2,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   }
+  ],
+  "slip": [
+   {
+    "play_id": "slip-a-dive",
+    "title": "Slip vs hard hedge A: the big's defender shows early, the screener slips, layup",
+    "file": "template/tactical/plays/slip-a-dive.json",
+    "sha256": "f74b610123cb364f",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 5.4,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Ball handler, left slot",
+     "O2": "Right wing, spacing",
+     "O3": "Right corner, spacing",
+     "O4": "Left corner, spacing",
+     "O5": "The screener: slips (A) / sets the screen (B)",
+     "X1": "On the ball",
+     "X2": "On the right wing",
+     "X3": "Weak-side low man: late rotation in A",
+     "X4": "Left corner, stays home",
+     "X5": "The screener's defender: shows early (A) / waits in the drop (B) = THE READ"
+    },
+    "ball_events": 5,
+    "passes": 1,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   },
+   {
+    "play_id": "slip-b-pullup",
+    "title": "Slip vs hard hedge B: the big's defender waits, the screen is set, pull-up",
+    "file": "template/tactical/plays/slip-b-pullup.json",
+    "sha256": "c66056aac02273bf",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 5.6,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Ball handler, left slot",
+     "O2": "Right wing, spacing",
+     "O3": "Right corner, spacing",
+     "O4": "Left corner, spacing",
+     "O5": "The screener: slips (A) / sets the screen (B)",
+     "X1": "On the ball",
+     "X2": "On the right wing",
+     "X3": "Weak-side low man: late rotation in A",
+     "X4": "Left corner, stays home",
+     "X5": "The screener's defender: shows early (A) / waits in the drop (B) = THE READ"
+    },
+    "ball_events": 3,
+    "passes": 0,
+    "finish": "shot",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   }
+  ],
+  "zone_2_3": [
+   {
+    "play_id": "zone23-a-nail",
+    "title": "2-3 zone (A): flash to the nail, X5 steps up, O4 cuts behind X4, high-low layup",
+    "file": "template/tactical/plays/zone23-a-nail.json",
+    "sha256": "c9f0f9570df7184c",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 3.7333,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Point (0, 8.90) with the ball: entry pass to the nail (A) / to the left wing (B, C); stays high (balance)",
+     "O2": "Left wing (-6.25, 5.90): spacing in A; catches and throws the DIRECT skip to O3 in B (late in C)",
+     "O3": "Right wing shooter (6.30, 5.90), 7.64 m from the rim (FIBA 6.75): catch-and-shoot three in B",
+     "O4": "Right short corner (5.45, 1.95), outside the restricted area: baseline cut behind X4 + layup (A); baseline fake that holds X4 (B)",
+     "O5": "Left slot (-3.60, 5.60): curved flash to the nail and catch (A); nail threat that holds X2 (B, C), never receives",
+     "X1": "Zone top-left: pinches the nail (A); closes to O2 during the flight O1 -> O2 (B)",
+     "X2": "Zone top-right: pinches the nail, active hand on O5 (A); sinks to the nail, recovers late to O3 after the skip (B)",
+     "X3": "Zone low-left: compresses to the rim (A); bump to the left wing, then back down (B)",
+     "X4": "Zone low-right = THE DECIDER: short corner (O4) or help; hesitates 0.2 s (A); held by O4's fake, late closeout (B)",
+     "X5": "Zone middle: protects the rim; steps up to the high post only AFTER O5's catch (A); stays home (B)"
+    },
+    "ball_events": 6,
+    "passes": 2,
+    "finish": "layup",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 14,
+     "total": 15,
+     "fail": [
+      "BALL_CONTINUITY"
+     ]
+    }
+   },
+   {
+    "play_id": "zone23-b-skip",
+    "title": "2-3 zone (B): O1 -> O2, DIRECT skip O2 -> O3, X2 and X4 late, three",
+    "file": "template/tactical/plays/zone23-b-skip.json",
+    "sha256": "71dfa5fc17bf6549",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 4.5,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Point (0, 8.90) with the ball: entry pass to the nail (A) / to the left wing (B, C); stays high (balance)",
+     "O2": "Left wing (-6.25, 5.90): spacing in A; catches and throws the DIRECT skip to O3 in B (late in C)",
+     "O3": "Right wing shooter (6.30, 5.90), 7.64 m from the rim (FIBA 6.75): catch-and-shoot three in B",
+     "O4": "Right short corner (5.45, 1.95), outside the restricted area: baseline cut behind X4 + layup (A); baseline fake that holds X4 (B)",
+     "O5": "Left slot (-3.60, 5.60): curved flash to the nail and catch (A); nail threat that holds X2 (B, C), never receives",
+     "X1": "Zone top-left: pinches the nail (A); closes to O2 during the flight O1 -> O2 (B)",
+     "X2": "Zone top-right: pinches the nail, active hand on O5 (A); sinks to the nail, recovers late to O3 after the skip (B)",
+     "X3": "Zone low-left: compresses to the rim (A); bump to the left wing, then back down (B)",
+     "X4": "Zone low-right = THE DECIDER: short corner (O4) or help; hesitates 0.2 s (A); held by O4's fake, late closeout (B)",
+     "X5": "Zone middle: protects the rim; steps up to the high post only AFTER O5's catch (A); stays home (B)"
+    },
+    "ball_events": 6,
+    "passes": 2,
+    "finish": "shot",
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 14,
+     "total": 15,
+     "fail": [
+      "PASS_LOWER_BODY"
+     ]
+    }
+   },
+   {
+    "play_id": "zone23-c-slow",
+    "title": "2-3 zone (C, too slow): same set as B, O2 holds, the zone resets, O3 is contested",
+    "file": "template/tactical/plays/zone23-c-slow.json",
+    "sha256": "424121062a8f9ffa",
+    "last_commit": "cbf38d5e 2026-12-11",
+    "duration_s": 4.0,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Point (0, 8.90) with the ball: entry pass to the nail (A) / to the left wing (B, C); stays high (balance)",
+     "O2": "Left wing (-6.25, 5.90): spacing in A; catches and throws the DIRECT skip to O3 in B (late in C)",
+     "O3": "Right wing shooter (6.30, 5.90), 7.64 m from the rim (FIBA 6.75): catch-and-shoot three in B",
+     "O4": "Right short corner (5.45, 1.95), outside the restricted area: baseline cut behind X4 + layup (A); baseline fake that holds X4 (B)",
+     "O5": "Left slot (-3.60, 5.60): curved flash to the nail and catch (A); nail threat that holds X2 (B, C), never receives",
+     "X1": "Zone top-left: pinches the nail (A); closes to O2 during the flight O1 -> O2 (B)",
+     "X2": "Zone top-right: pinches the nail, active hand on O5 (A); sinks to the nail, recovers late to O3 after the skip (B)",
+     "X3": "Zone low-left: compresses to the rim (A); bump to the left wing, then back down (B)",
+     "X4": "Zone low-right = THE DECIDER: short corner (O4) or help; hesitates 0.2 s (A); held by O4's fake, late closeout (B)",
+     "X5": "Zone middle: protects the rim; steps up to the high post only AFTER O5's catch (A); stays home (B)"
+    },
+    "ball_events": 5,
+    "passes": 2,
+    "finish": null,
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 14,
+     "total": 15,
+     "fail": [
+      "PASS_LOWER_BODY"
+     ]
+    }
+   }
+  ],
+  "diamond_press_1_2_1_1": [
+   {
+    "play_id": "e2al5-deny-good",
+    "title": "Deny the middle, give the sideline",
+    "file": "template/tactical/plays/e2al5-deny-good.json",
+    "sha256": "18bab6d496a6bbbc",
+    "last_commit": "d6eba835 2026-12-09",
+    "duration_s": 5.794,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Point guard",
+     "O2": "Wing",
+     "O3": "Wing",
+     "O4": "Forward",
+     "O5": "Center",
+     "X1": "D1 inbound defender",
+     "X2": "D2 right wing",
+     "X3": "D3 left wing",
+     "X4": "D4 middle interceptor",
+     "X5": "D5 safety"
+    },
+    "ball_events": 3,
+    "passes": 1,
+    "finish": null,
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 15,
+     "total": 15,
+     "fail": []
+    }
+   },
+   {
+    "play_id": "e2al5-broken-good",
+    "title": "Press broken: sprint back, basket first, stop the ball",
+    "file": "template/tactical/plays/e2al5-broken-good.json",
+    "sha256": "cb8ee2616b305dde",
+    "last_commit": "4cda82d3 2026-12-09",
+    "duration_s": 9.974,
+    "players": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "roles": {
+     "O1": "Point guard",
+     "O2": "Wing",
+     "O3": "Wing",
+     "O4": "Forward",
+     "O5": "Center",
+     "X1": "D1 inbound defender",
+     "X2": "D2 right wing",
+     "X3": "D3 left wing",
+     "X4": "D4 middle interceptor",
+     "X5": "D5 safety"
+    },
+    "ball_events": 9,
+    "passes": 3,
+    "finish": null,
+    "screens": 0,
+    "engine": "remotion-three (Tactical3D, template/src/tactical/play.ts)",
+    "status": "EXISTING (approval per episode memory, not by this catalogue)",
+    "a2_suite": {
+     "pass": 13,
+     "total": 15,
+     "fail": [
+      "PASS_LOWER_BODY",
+      "PASS_ORIENTATION"
+     ]
+    }
+   }
+  ]
+ }
+}

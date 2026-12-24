@@ -1,0 +1,32 @@
+{
+ "schema": "e2a.technique/1",
+ "version": 1,
+ "origen": "E2A Innovation Lab B01 (19 Dec 2026), geometría original E2A",
+ "estado": "propuesta",
+ "requiere_codigo": true,
+ "creada": "2026-12-19",
+ "actualizada": "2026-12-19",
+ "componente": "template/src/lab/LabTechniques.tsx (comp LabTechnique, prop technique)",
+ "licencia_recursos": "Solo geometría y tipografías propias/agrupadas (Anton, Inter); jugada propia horns-rp-a-help",
+ "formatos_probados": [
+  "1080x1920"
+ ],
+ "uso_anterior": [],
+ "id": "tec-lab-T04",
+ "nombre": "Highlight anclado al jugador",
+ "categoria": "overlay",
+ "descripcion": "Anillo que entra escalando y queda anclado a la posición muestreada del jugador cada fotograma (mismo sampler que el motor y los validadores); radio 0.75 m para no tapar el balón.",
+ "parametros": {
+  "focus": "id del jugador",
+  "entrada": "0.3-0.7 s"
+ },
+ "restricciones": [
+  "un solo anillo a la vez (máx. 2 overlays)"
+ ],
+ "fallo": [
+  "anillo sobre el defensor equivocado",
+  "anillo que tapa el balón"
+ ],
+ "preview": "B_CREATIVE/previews/T04.mp4",
+ "duracion_s": 3.6
+}

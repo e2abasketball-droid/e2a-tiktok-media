@@ -1,0 +1,198 @@
+{
+ "template": "curiosity_suspense",
+ "label": "Curiosity and suspense (the viewer must answer before the reveal)",
+ "narrator": {
+  "voice_name": "Nathaniel - Live Football Commentator",
+  "voice_id": "9rR45HW0vcBmpCbkc4m9",
+  "model_id": "eleven_v4",
+  "generations_count": 1,
+  "voice_settings": "NOT SET (owner rule; connector defaults)",
+  "source": "config/e2a-narrator-default.json + CLAUDE.md rules 1 and 8"
+ },
+ "prompt": "[intriguing, confident, quick] The defense traps the ball. The big rolls free. Most players miss it. [excited, energetic reveal] Watch the LOW man. He decides everything.",
+ "script_json": {
+  "flow": "continuous",
+  "lines": [
+   [
+    "tag:intriguing, confident, quick",
+    "The defense traps the ball."
+   ],
+   [
+    "setup",
+    "The big rolls free."
+   ],
+   [
+    "reveal",
+    "Most players miss it."
+   ],
+   [
+    "tag!excited, energetic reveal",
+    "Watch the LOW man."
+   ],
+   [
+    "close",
+    "He decides everything."
+   ]
+  ]
+ },
+ "sheet": [
+  {
+   "n": 1,
+   "phase": "hook",
+   "intensity": 4.3,
+   "words": 5,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.3,
+     0.45
+    ]
+   },
+   "tag": "intriguing, confident, quick",
+   "text": "The defense traps the ball.",
+   "delivery": "teasing, intriguing"
+  },
+  {
+   "n": 2,
+   "phase": "setup",
+   "intensity": 3.1,
+   "words": 4,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.3,
+     0.45
+    ]
+   },
+   "tag": null,
+   "text": "The big rolls free.",
+   "delivery": "quick, direct"
+  },
+  {
+   "n": 3,
+   "phase": "reveal",
+   "intensity": 4.5,
+   "words": 4,
+   "emphasis": null,
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.3,
+     0.45
+    ]
+   },
+   "tag": null,
+   "text": "Most players miss it.",
+   "delivery": "excited reveal"
+  },
+  {
+   "n": 4,
+   "phase": "explanation",
+   "intensity": 4.0,
+   "words": 4,
+   "emphasis": "low",
+   "pause_after": {
+    "how": "full_stop",
+    "s": [
+     0.3,
+     0.45
+    ]
+   },
+   "tag": "excited, energetic reveal",
+   "text": "Watch the LOW man.",
+   "delivery": "confident"
+  },
+  {
+   "n": 5,
+   "phase": "close",
+   "intensity": 3.8,
+   "words": 3,
+   "emphasis": null,
+   "pause_after": null,
+   "tag": null,
+   "text": "He decides everything.",
+   "delivery": "punchy"
+  }
+ ],
+ "words": 20,
+ "pace_wpm": [
+  165,
+  205
+ ],
+ "estimated_s": [
+  6.6,
+  8.8
+ ],
+ "hook": {
+  "power": 5,
+  "max_words": 10,
+  "devices": [
+   "direct question",
+   "'most players miss this'",
+   "time pressure"
+  ],
+  "example": "Ninety percent of players miss this pass. Do you?"
+ },
+ "close": {
+  "type": "score yourself / rewatch prompt",
+  "example": "Got it right? Then you read the game."
+ },
+ "turn_sentence": 4,
+ "checks": {
+  "tags": 2,
+  "tags_ok": true,
+  "tag_words_ok": true,
+  "no_forbidden": true,
+  "caps_ok": true,
+  "narrator_py_match": true,
+  "narrator_check": true,
+  "caps_budget_ok": true,
+  "max_words_ok": true
+ },
+ "warnings": [],
+ "note": "Direction only. Generate ONE take via tools/narrator.py params (owner approval for credits), then e2a_script_integrity.py with real STT and e2a_narration_validator.py. No pauses are inserted afterwards.",
+ "prompt_per_phrase_EXPERIMENT": "[teasing, intriguing] The defense traps the ball. [quick, direct] The big rolls free. [excited reveal] Most players miss it. [confident] Watch the LOW man. [punchy] He decides everything.",
+ "experiment_tags": 5,
+ "style": "curiosity_suspense",
+ "controls": {
+  "intensity": 4,
+  "pace": "fast short phrases, a held beat after the question, fast answer",
+  "emphasis": "the cue the viewer should have seen, max 2 CAPS",
+  "pauses": "question mark before the answer (0.35-0.55 s); full stops 0.3-0.45 s",
+  "tension": 4,
+  "surprise": 4,
+  "mystery": 4,
+  "energy": 4,
+  "emotional_shifts": "teasing question -> excited reveal",
+  "sentence_endings": "the hook or setup ends on a question (rising); the reveal ends with a full stop"
+ },
+ "data_basis": {
+  "takes": [
+   "iq01v3 (APPROVED REFERENCE)",
+   "iq02",
+   "lastman_v2 (OWNER-CHOSEN)"
+  ],
+  "measured": "WPM 163-204 (median 177); artic. 206-252 (fastest articulation: short phrases, real gaps); full-stop gap 0.29-0.44 s, question gap 0.32-0.52 s; 4.5-7.2 words/sentence; pause share 0.19-0.24"
+ },
+ "rewrite_changes": [
+  "split (10 words > 9): 'The defense traps the ball, and the big rolls free.' -> ['The defense traps the ball.', 'The big rolls free.']",
+  "comma splice -> full stop (beat before the payoff): 'Watch the low man, he decides everything.' -> ['Watch the low man.', 'He decides everything.']"
+ ],
+ "source_text": "The defense traps the ball, and the big rolls free. Most players miss it. Watch the low man, he decides everything.\n",
+ "wpm_target": [
+  165,
+  205
+ ],
+ "chars": {
+  "total": 170,
+  "tags": 59,
+  "spoken": 111
+ },
+ "ok": true,
+ "estimated_s_at_target": [
+  5.9,
+  7.3
+ ]
+}

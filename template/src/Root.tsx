@@ -21,6 +21,10 @@ import elevatorEdit from '../tactical/episodes/elevator-screen.json';
 import elevatorWords from '../tactical/episodes/elevator-screen.words.json';
 import playA from '../tactical/plays/elevator-a-chase.json';
 import playB from '../tactical/plays/elevator-b-switch.json';
+import {LabTechnique, labTechniqueFrames, TacticalExplainerDemo, TACTICAL_DEMO_FRAMES} from './lab/LabTechniques';
+import {LabBrand3D} from './lab/whitelabel3d';
+import type {LabBrand3DProps} from './lab/whitelabel3d';
+import labBrandDefault from './lab/brands/DEMO_CLUB_01.json';
 
 const elevator = {...elevatorEdit, words: elevatorWords, plays: {A: playA, B: playB}} as unknown as TacticalEpisode;
 
@@ -158,5 +162,18 @@ export const Root: React.FC = () => (
     <Composition id="AnimLabSq" component={AnimLab} durationInFrames={30} fps={30} width={1080} height={1080} defaultProps={{play: euroA as never, t0: 0, t1: 1, rate: 1, cams: []}}
       calculateMetadata={({props}) => ({durationInFrames: animLabFrames(props)})} />
     <Composition id="Probe3D" component={Probe} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{cam: 'broadcast'}} />
+    {/* E2A Innovation Lab (2026-12-19): opt-in compositions only, nothing else changes */}
+    <Composition id="LabTechnique" component={LabTechnique} durationInFrames={120} fps={30} width={1080} height={1920}
+      defaultProps={{technique: 'T04' as const, brandId: 'E2A'}} calculateMetadata={({props}) => ({durationInFrames: labTechniqueFrames(props.technique)})} />
+    <Composition id="LabTacticalDemo" component={TacticalExplainerDemo} durationInFrames={TACTICAL_DEMO_FRAMES} fps={30} width={1080} height={1920}
+      defaultProps={{brandId: 'DEMO_CLUB_01'}} />
+    {/* 2026-12-19 Innovation Lab D02 (opt-in): white-label 3D from ONE brand config; props = tools/lab/gen_brand3d_props.py */}
+    <Composition id="LabBrand3D" component={LabBrand3D as unknown as React.FC<Record<string, unknown>>} durationInFrames={30 * 9} fps={30} width={1080} height={1920}
+      defaultProps={{episode: {id: 'empty', title: '', fps: 30, voice: 'bhbs/silence.wav', tail: 0, words: [{text: '', start: 0, end: 1}], shots: [], plays: {}}, brand: labBrandDefault, crest: 'lab/brands/DEMO_CLUB_01_crest.png', title: '', kicker: ''} as unknown as Record<string, unknown>}
+      calculateMetadata={({props}) => {
+        const ep = (props as unknown as LabBrand3DProps).episode;
+        return {durationInFrames: Math.ceil((ep.words[ep.words.length - 1].end + (ep.tail ?? 0)) * 30)};
+      }}
+    />
   </>
 );

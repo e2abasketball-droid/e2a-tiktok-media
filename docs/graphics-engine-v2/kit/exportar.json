@@ -1,0 +1,9 @@
+{
+ "borrador":      {"para": "Mirar el movimiento. Media medida, calidad de desarrollo.", "args": ["--preset", "draft"]},
+ "reel":          {"para": "Instagram Reels, 1080x1920.", "args": ["--preset", "reel"]},
+ "tiktok":        {"para": "TikTok, 1080x1920.", "args": ["--preset", "tiktok"]},
+ "shorts":        {"para": "YouTube Shorts, 1080x1920.", "args": ["--preset", "shorts"]},
+ "curso-16x9":    {"para": "Plataforma de cursos y YouTube, 1920x1080. Rehacer cámaras y textos: no es un recorte.", "args": ["--preset", "learn"]},
+ "feed-4x5":      {"para": "Publicación de Instagram, 1080x1350.", "args": ["--preset", "square"]},
+ "archivo":       {"para": "Copia maestra ProRes 422 HQ (.mov), sin pérdida visible.", "args": ["--preset", "master"], "ext": "mov"}
+}
