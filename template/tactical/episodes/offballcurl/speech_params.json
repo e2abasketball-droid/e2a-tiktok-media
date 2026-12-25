@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[confident, intriguing, with authority] The most dangerous player on the court isn't always the one with the ball. Watch what happens here. The point guard passes to the power forward. But the real action is happening away from the ball. The small forward cuts along the baseline, using the center's screen to create separation from his defender. [slow suspense beat, then rising energy] And here's the key. Instead of continuing straight, he curls back toward the basket. The defender loses his position, the passing window opens, and the power forward delivers the ball at exactly the right moment. That's how you create an advantage before you even touch the ball. Great offense starts with great movement. Follow E2A to understand the game on another level.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

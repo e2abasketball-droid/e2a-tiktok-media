@@ -1,0 +1,580 @@
+{
+"source": "ElevenLabs alignment of take nVghjrNdx0gOWkNP3gDh (flow 7HFk3Jsol324r79Hx8OT), direction tags removed",
+"words": [
+{
+"word": "The",
+"start": 0.084,
+"end": 0.164
+},
+{
+"word": "most",
+"start": 0.324,
+"end": 0.484
+},
+{
+"word": "dangerous",
+"start": 0.644,
+"end": 0.964
+},
+{
+"word": "player",
+"start": 1.044,
+"end": 1.284
+},
+{
+"word": "on",
+"start": 1.364,
+"end": 1.444
+},
+{
+"word": "the",
+"start": 1.484,
+"end": 1.524
+},
+{
+"word": "court",
+"start": 1.604,
+"end": 1.924
+},
+{
+"word": "isn't",
+"start": 2.164,
+"end": 2.484
+},
+{
+"word": "always",
+"start": 2.644,
+"end": 3.044
+},
+{
+"word": "the",
+"start": 3.124,
+"end": 3.204
+},
+{
+"word": "one",
+"start": 3.284,
+"end": 3.364
+},
+{
+"word": "with",
+"start": 3.444,
+"end": 3.524
+},
+{
+"word": "the",
+"start": 3.604,
+"end": 3.684
+},
+{
+"word": "ball.",
+"start": 3.844,
+"end": 4.284
+},
+{
+"word": "Watch",
+"start": 4.564,
+"end": 4.724
+},
+{
+"word": "what",
+"start": 4.804,
+"end": 4.884
+},
+{
+"word": "happens",
+"start": 4.964,
+"end": 5.284
+},
+{
+"word": "here.",
+"start": 5.404,
+"end": 5.764
+},
+{
+"word": "The",
+"start": 6.004,
+"end": 6.164
+},
+{
+"word": "point",
+"start": 6.284,
+"end": 6.404
+},
+{
+"word": "guard",
+"start": 6.484,
+"end": 6.724
+},
+{
+"word": "passes",
+"start": 6.804,
+"end": 7.204
+},
+{
+"word": "to",
+"start": 7.244,
+"end": 7.284
+},
+{
+"word": "the",
+"start": 7.364,
+"end": 7.444
+},
+{
+"word": "power",
+"start": 7.604,
+"end": 7.764
+},
+{
+"word": "forward.",
+"start": 7.844,
+"end": 8.564
+},
+{
+"word": "But",
+"start": 8.644,
+"end": 8.724
+},
+{
+"word": "the",
+"start": 8.804,
+"end": 8.884
+},
+{
+"word": "real",
+"start": 8.964,
+"end": 9.204
+},
+{
+"word": "action",
+"start": 9.404,
+"end": 9.604
+},
+{
+"word": "is",
+"start": 9.684,
+"end": 9.764
+},
+{
+"word": "happening",
+"start": 9.844,
+"end": 10.244
+},
+{
+"word": "away",
+"start": 10.444,
+"end": 10.644
+},
+{
+"word": "from",
+"start": 10.724,
+"end": 10.884
+},
+{
+"word": "the",
+"start": 10.924,
+"end": 10.964
+},
+{
+"word": "ball.",
+"start": 11.284,
+"end": 11.644
+},
+{
+"word": "The",
+"start": 11.684,
+"end": 11.764
+},
+{
+"word": "small",
+"start": 11.924,
+"end": 12.084
+},
+{
+"word": "forward",
+"start": 12.164,
+"end": 12.484
+},
+{
+"word": "cuts",
+"start": 12.564,
+"end": 12.804
+},
+{
+"word": "along",
+"start": 12.924,
+"end": 13.044
+},
+{
+"word": "the",
+"start": 13.084,
+"end": 13.124
+},
+{
+"word": "baseline,",
+"start": 13.204,
+"end": 13.804
+},
+{
+"word": "using",
+"start": 13.844,
+"end": 14.084
+},
+{
+"word": "the",
+"start": 14.164,
+"end": 14.244
+},
+{
+"word": "center's",
+"start": 14.404,
+"end": 14.644
+},
+{
+"word": "screen",
+"start": 14.844,
+"end": 15.044
+},
+{
+"word": "to",
+"start": 15.124,
+"end": 15.204
+},
+{
+"word": "create",
+"start": 15.404,
+"end": 15.604
+},
+{
+"word": "separation",
+"start": 15.684,
+"end": 16.244
+},
+{
+"word": "from",
+"start": 16.324,
+"end": 16.404
+},
+{
+"word": "his",
+"start": 16.484,
+"end": 16.564
+},
+{
+"word": "defender.",
+"start": 16.644,
+"end": 17.244
+},
+{
+"word": "And",
+"start": 17.671,
+"end": 17.684
+},
+{
+"word": "here's",
+"start": 17.764,
+"end": 18.004
+},
+{
+"word": "the",
+"start": 18.084,
+"end": 18.164
+},
+{
+"word": "key.",
+"start": 18.244,
+"end": 19.017
+},
+{
+"word": "Instead",
+"start": 19.151,
+"end": 19.284
+},
+{
+"word": "of",
+"start": 19.324,
+"end": 19.364
+},
+{
+"word": "continuing",
+"start": 19.444,
+"end": 20.004
+},
+{
+"word": "straight,",
+"start": 20.084,
+"end": 20.644
+},
+{
+"word": "he",
+"start": 20.724,
+"end": 20.884
+},
+{
+"word": "curls",
+"start": 21.004,
+"end": 21.364
+},
+{
+"word": "back",
+"start": 21.444,
+"end": 21.684
+},
+{
+"word": "toward",
+"start": 21.791,
+"end": 22.004
+},
+{
+"word": "the",
+"start": 22.044,
+"end": 22.084
+},
+{
+"word": "basket.",
+"start": 22.524,
+"end": 22.991
+},
+{
+"word": "The",
+"start": 23.017,
+"end": 23.044
+},
+{
+"word": "defender",
+"start": 23.164,
+"end": 23.524
+},
+{
+"word": "loses",
+"start": 23.604,
+"end": 23.924
+},
+{
+"word": "his",
+"start": 24.004,
+"end": 24.084
+},
+{
+"word": "position,",
+"start": 24.164,
+"end": 24.804
+},
+{
+"word": "the",
+"start": 24.884,
+"end": 24.964
+},
+{
+"word": "passing",
+"start": 25.084,
+"end": 25.364
+},
+{
+"word": "window",
+"start": 25.524,
+"end": 25.684
+},
+{
+"word": "opens,",
+"start": 25.764,
+"end": 26.324
+},
+{
+"word": "and",
+"start": 26.404,
+"end": 26.484
+},
+{
+"word": "the",
+"start": 26.524,
+"end": 26.564
+},
+{
+"word": "power",
+"start": 26.644,
+"end": 26.884
+},
+{
+"word": "forward",
+"start": 27.044,
+"end": 27.284
+},
+{
+"word": "delivers",
+"start": 27.404,
+"end": 27.764
+},
+{
+"word": "the",
+"start": 27.804,
+"end": 27.844
+},
+{
+"word": "ball",
+"start": 27.924,
+"end": 28.164
+},
+{
+"word": "at",
+"start": 28.244,
+"end": 28.324
+},
+{
+"word": "exactly",
+"start": 28.484,
+"end": 28.964
+},
+{
+"word": "the",
+"start": 29.044,
+"end": 29.124
+},
+{
+"word": "right",
+"start": 29.204,
+"end": 29.284
+},
+{
+"word": "moment.",
+"start": 29.364,
+"end": 30.084
+},
+{
+"word": "That's",
+"start": 30.164,
+"end": 30.404
+},
+{
+"word": "how",
+"start": 30.484,
+"end": 30.564
+},
+{
+"word": "you",
+"start": 30.644,
+"end": 30.724
+},
+{
+"word": "create",
+"start": 30.804,
+"end": 31.044
+},
+{
+"word": "an",
+"start": 31.084,
+"end": 31.124
+},
+{
+"word": "advantage",
+"start": 31.204,
+"end": 31.844
+},
+{
+"word": "before",
+"start": 32.084,
+"end": 32.324
+},
+{
+"word": "you",
+"start": 32.404,
+"end": 32.484
+},
+{
+"word": "even",
+"start": 32.644,
+"end": 32.804
+},
+{
+"word": "touch",
+"start": 32.964,
+"end": 33.124
+},
+{
+"word": "the",
+"start": 33.164,
+"end": 33.204
+},
+{
+"word": "ball.",
+"start": 33.284,
+"end": 33.924
+},
+{
+"word": "Great",
+"start": 34.084,
+"end": 34.244
+},
+{
+"word": "offense",
+"start": 34.324,
+"end": 34.804
+},
+{
+"word": "starts",
+"start": 34.884,
+"end": 35.204
+},
+{
+"word": "with",
+"start": 35.324,
+"end": 35.444
+},
+{
+"word": "great",
+"start": 35.604,
+"end": 35.764
+},
+{
+"word": "movement.",
+"start": 35.844,
+"end": 36.644
+},
+{
+"word": "Follow",
+"start": 36.724,
+"end": 37.044
+},
+{
+"word": "E2A",
+"start": 37.124,
+"end": 37.684
+},
+{
+"word": "to",
+"start": 37.764,
+"end": 37.844
+},
+{
+"word": "understand",
+"start": 37.924,
+"end": 38.404
+},
+{
+"word": "the",
+"start": 38.444,
+"end": 38.484
+},
+{
+"word": "game",
+"start": 38.564,
+"end": 38.884
+},
+{
+"word": "on",
+"start": 38.964,
+"end": 39.044
+},
+{
+"word": "another",
+"start": 39.124,
+"end": 39.524
+},
+{
+"word": "level.",
+"start": 39.604,
+"end": 40.164
+}
+]
+}
