@@ -106,7 +106,7 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
 };
 
 export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall', 'floorLine'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -201,11 +201,17 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       disc(g, p, 0.32, color, 0.35); disc(g, qq, 0.32 * grow, color, 0.35);
       return;
     }
+    case 'floorLine': {
+      // sideline / baseline / centre-line highlight (E2AL-036 rules3d floorLine): straight line a -> b drawn in `draw` s, soft glow under it
+      const u = o.draw ? eo(age / o.draw) : 1, e: V2 = [o.a[0] + (o.b[0] - o.a[0]) * u, o.a[1] + (o.b[1] - o.a[1]) * u], color = col(o.color, RED);
+      if (u > 0.001) { seg(g, o.a, e, o.glow ?? 0.5, color, 0.22, 0); seg(g, o.a, e, o.width ?? 0.11, color, 0.95, 0.6); }
+      return;
+    }
     case 'floorText': {
       const base: V2 = o.player ? at(c, o.player) : o.at ?? [0, 5];
       const p: V2 = [base[0] + (o.offset?.[0] ?? 0), base[1] + (o.offset?.[1] ?? 0)];
       const k = g.globalAlpha; g.globalAlpha = k * eo(age / 0.35);
-      label(g, o.text, p[0], p[1], (o.size ?? 0.9) * (0.92 + 0.08 * eo(age / 0.3)) * 0.86, {color: col(o.color, GOLD), yaw: o.yaw ?? c.yaw});
+      label(g, o.text, p[0], p[1], (o.size ?? 0.9) * (0.92 + 0.08 * eo(age / 0.3)) * 0.86, {color: col(o.color, GOLD), yaw: o.yaw ?? c.yaw, plate: !!o.plate});
       g.globalAlpha = k;
       return;
     }
