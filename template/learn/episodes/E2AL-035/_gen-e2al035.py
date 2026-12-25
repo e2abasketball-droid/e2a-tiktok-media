@@ -320,8 +320,8 @@ def build(words, voice, music=None):
     t0, t1 = t1, nxt(17)
     gce = W(16, 'centre')
     clip('04-lines', t0, t1, 'strap', [(t0, ms['trap'] + 0.6), (t1, ms['trap'] + 1.2)], drift(C_LINES, t0, t1, 6, 0.96),
-         [trapz('O1', TR, ms['trap'], t0, t1), ftext('CENTER LINE', 4.6, 14.5, S(16), t1, 0.62, RED), ftext('BACKCOURT', 4.6, 15.7, W(16, 'cannot') - 0.2, t1, 0.55, RED),
-          dict(ftext('SIDELINE', 7.0, 16.4, W(16, 'sideline') - 0.2, t1, 0.55, RED), yaw=1.5708)], [], maxv=0.3)
+         [trapz('O1', TR, ms['trap'], t0, t1), ftext('CENTER LINE', 3.6, 14.5, S(16), t1, 0.62, RED), ftext('BACKCOURT', 3.6, 15.7, W(16, 'cannot') - 0.2, t1, 0.55, RED),
+          ftext('SIDELINE', 6.4, 16.3, W(16, 'sideline') - 0.2, t1, 0.5, RED)], [], maxv=0.3)
     item('caption', W(16, 'Once'), gce - 0.1, text='BALL + BOTH FEET OVER: NO WAY BACK', sub='FIBA Art. 28 · 30')   # V2 SYS-7: shorter
     item('caption', gce, t1 + 0.1, text='CENTER LINE = THIRD DEFENDER · SIDELINE = FOURTH')
     t0, t1 = t1, nxt(18)
