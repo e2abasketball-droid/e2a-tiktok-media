@@ -12,3 +12,9 @@ Owner 25 Dec 00:48Z: remake Learn 031-060 on the new engine, fixing errors. Thre
 - Checked, no change needed: no tether/lane/vision/rebArc/freeze/screen items; corners not on the line; both layups (m_depth lob, m_recover)
   rendered at 10 fps: 2 steps after the catch; tactics/captions of all 10 chapters on a 1 fps sheet.
 - Render: bridge run.sh minus the mux (run_range.sh), fresh frames dir; then mux V6 AAC by stream copy, 10788 frames.
+
+## Final render (25 Dec 2026)
+- Cloud render 01:44–09:53Z (resumed once with --keep after a container restart). 10,788 frames, 359.60 s.
+- Mux: V6 AAC stream copy (md5 identical), no -shortest. −15.0 LUFS. 0 black frames.
+- Joins: all identical or ≥ 72 dB except frame 1741 (44.6 dB). It is a shot-change edge: the "REACH" label ends one frame apart between the two segment renders. Accepted.
+- Master V7_GEV3 sha256 a64dc1fd4ecb544c03fc08e257d8fa09e899566d44038ffbbb3504eb4277a4d0 (verified from LFS), e2a-learn-masters PR #48 → claude/project-thread-gjv0re. V6 is kept until the owner approves.
