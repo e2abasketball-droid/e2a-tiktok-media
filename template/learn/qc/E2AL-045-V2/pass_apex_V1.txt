@@ -1,0 +1,9 @@
+ok   [e2al45-behind] O1→O4 chest 8.879-10.054: apex 3.03 m at 9.47s
+ok   [e2al45-broken] O1→O5 overhead 6.979-7.529: apex 1.99 m at 7.19s
+ok   [e2al45-longpick] O1→X5 overhead 4.805-6.155: apex 3.78 m at 5.44s
+FAIL [e2al45-m_early] O1→O5 overhead 2.695-4.824: apex 7.14 m at 3.74s
+ok   [e2al45-m_recover] O1→O5 overhead 6.979-7.529: apex 1.99 m at 7.19s
+FAIL [e2al45-m_safety] O1→O5 overhead 4.805-6.605: apex 5.6 m at 5.68s
+ok   [e2al45-m_support] O1→O5 overhead 6.979-7.529: apex 1.99 m at 7.19s
+ok   [e2al45-trap] O1→X3 overhead 7.529-8.029: apex 1.89 m at 7.67s
+30 passes, max apex 7.14 m, 2 above 4 m
