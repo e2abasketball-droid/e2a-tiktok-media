@@ -29,6 +29,12 @@ PAUSES = {0: 1.2, 1: 0.7, 3: 0.6, 4: 1.2, 5: 0.6, 6: 0.5, 7: 0.5, 8: 1.2, 9: 0.6
           39: 15.0, 40: 0.3, 41: 1.0, 42: 1.2, 43: 1.2, 44: 1.4, 45: 1.4, 46: 0.6}
 # (line, index of the word inside the line) -> extra silence after that word (chapter 7: wrong version, then the fix)
 WORD_PAUSES = {(32, 5): 2.4, (33, 5): 2.4, (34, 3): 2.2, (35, 3): 2.2, (36, 3): 2.2, (37, 3): 2.2, (38, 1): 2.6}
+# V8 (owner 25 Dec 11:34Z): each wrong clip plays to its end before the fix is spoken (longer pauses, silence is fine)
+WORD_PAUSES = {(32, 5): 3.5, (33, 5): 4.8, (34, 3): 3.9, (35, 3): 4.5, (36, 3): 5.0, (37, 3): 4.2, (38, 1): 4.8}
+# V8: the RIGHT clip keeps its V7 length too (the fix used to start inside the old pause): +1.0 s after lines 32-37, +1.5 after 38
+for _k in range(32, 38):
+    PAUSES[_k] += 1.0
+PAUSES[38] += 1.5
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 
 

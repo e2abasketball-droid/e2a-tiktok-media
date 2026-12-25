@@ -221,6 +221,12 @@ def build(words, voice, music=None):
                 out[i][1] = out[i - 1][1] + 0.0001
         return out
 
+    def bad_finish(pid):
+        """V8: end of a mistake clip = last ball action (pass/shot/rebound end, or the start of the final hold) + 1.2 s"""
+        ev = PL[pid]['ball'][-1]
+        last = ev['from'] if ev['type'] == 'hold' else ev['t1']
+        return min(PL[pid]['duration'], last + 1.2)
+
     def play_at(g, p0, p1, rate=1.0):
         """anchors: play time p0 at global g, then p1 reached at the given rate"""
         return [(g, p0), (g + (p1 - p0) / rate, p1)]
@@ -308,7 +314,8 @@ def build(words, voice, music=None):
     cut['c2m'] = r3(S(8) - 0.25)
     t1 = cut['c2m']
     gc = W(7, 'corner') - 0.6
-    gr = W(7, 'On') - 0.1
+    gr = W(7, 'On', 1) - 0.1      # V8 (owner 25 Dec): the SECOND 'on' ('On every reversal'); the first one ('on their side')
+                                   # cut the shot right after 'corner' and hid the corner pass
     pts = [(t0, m['p_wing_c'] + 1.3)] + play_at(gc, m['p_corner'] - 0.3, m['p_corner_c'] + 0.9, 0.9)
     add('02-low', t0, 'rot', RM(t0, gr, pts), [key(t0, CAM_MAIN), key(gr, CAM_MAIN)],
         markers(t0, gr) + [ring('X3', t0, gr, WHITE, 0.95), ring('X4', t0, gr, WHITE, 0.95),
@@ -317,7 +324,12 @@ def build(words, voice, music=None):
         pins([('X4', 'WING & CORNER', W(7, 'cover'), W(7, 'stop') - 0.1, 'gold'), ('X4', 'STOP BASELINE DRIVES', W(7, 'stop'), W(7, 'support') - 0.1, 'gold'),
               ('X3', 'SUPPORT THE MIDDLE', W(7, 'support'), gr - 0.1, 'gold')]))
     pr0 = m['p_rev1'] - 0.2
-    pts = [(gr, pr0), (t1, min(m['p_rev2_c'] + 0.9, pr0 + (t1 - gr) * 1.0))]
+    # V8 (owner 25 Dec): the reversal passes a bit quicker: the whole reversal plays in the window, rate >= 1.0
+    rate_rv = min(1.1, max(1.0, (m['p_rev2_c'] + 0.9 - pr0) / max(0.5, t1 - gr - 0.45)))   # engine cap 1.12
+    rv1 = min(m['p_rev2_c'] + 0.9, pr0 + rate_rv * max(0.5, t1 - gr - 0.45))
+    assert rv1 >= m['p_rev2_c'] + 0.3, ('02-low-rev: the last reversal catch must be seen', rv1)
+    pts = [(gr, pr0)] + play_at(gr + 0.1, pr0, rv1, rate_rv)
+    SPEEDS['02-low-rev'] = round(rate_rv, 3)
     add('02-low-rev', gr, 'rot', RM(gr, t1, pts), [key(gr, push(CAM_MAIN, 0.92)), key(t1, push(CAM_MAIN, 0.92))],
         markers(gr, t1) + [ring('X3', gr, t1, WHITE, 0.95), ring('X4', gr, t1, WHITE, 0.95),
                            route('X3', m['p_rev2'], m['p_rev2_c'] + 0.9, gr + 0.2, t1, WHITE, True),
@@ -594,11 +606,14 @@ def build(words, voice, music=None):
     ]
     for i, (k, wbad, pb, sb, pg, sg, cm, lb, lg, ovb, ovg) in enumerate(MIS):
         a = cut[f'm{i + 1}']
-        split = r3(WE(k, wbad) + 0.9)                     # the right version starts during the pause after the wrong sentence
+        # V8 (owner 25 Dec): the WRONG clip plays to its end (last ball action + 1.2 s) before the right version starts;
+        # _voice.py WORD_PAUSES give the silence for it (owner: a second of silence is fine)
+        fin_b = bad_finish(pb)
+        split = r3(max(WE(k, wbad) + 0.9, a + 0.15 + (fin_b - sb) / 0.85 + 0.4))
         b = r3(S(k + 1) - 0.25) if k < 38 else r3(S(39) - 0.7)
         cut[f'm{i + 2}' if k < 38 else 'ch8'] = b
         rate_b = 0.85
-        ptsb = [(a, sb)] + play_at(a + 0.15, sb, min(PL[pb]['duration'], sb + (split - a - 0.15) * rate_b), rate_b)
+        ptsb = [(a, sb)] + play_at(a + 0.15, sb, min(fin_b, sb + (split - a - 0.15) * rate_b), rate_b)
         add(f'07-m{i + 1}-bad', a, pb, RM(a, split, ptsb), [key(a, cm), key(split, cm)], markers(a, split) + passes(pb, 0, 99, a, split) + ovb(a, split))
         rg = 0.82 if k == 38 else 0.9     # 9 Dec: the box-out clip ends on the secured rebound, before the outlet is in the air
         ptsg = [(split, sg)] + play_at(split + 0.1, sg, min(PL[pg]['duration'], sg + (b - split - 0.1) * rg), rg)
