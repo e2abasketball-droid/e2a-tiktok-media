@@ -18,7 +18,14 @@ Owner 25 Dec 2026 00:48Z: remake E2A Learn 031-060 with the new graphics, fixing
    "BASELINE MOVEMENT" 3:49 over the cutter, "TOO MUCH ATTENTION" 4:10, the three possession titles 4:59 / 5:11 / 5:22 across the whole
    court). LearnLayer `Name`: font shrinks to fit 640 px (min 60 px), wraps inside 660 px, compact spacing under 80 px. Titles up to
    ~9 characters are unchanged (112 px).
+3. Corner spots at sx ±6.85 (0.25 m from the 6.60 m line): the new bodies' feet read ON the line (same as 033/034/051). Props post-pass
+   `gev2/fix_props.py` (copy of E2AL-034-gev2, CORNERS_ONLY) -> `gev2/e2al032.gev3.props.json`: 18 parked corner holds in 14 plays move
+   to ±6.95 with 0.6 s blends; timings, passes, defence unchanged; 14 plays re-baked (0 overlapping bodies; overload corner-three
+   closeout 0.03 -> 0.12 m). Not moved: ballscreen O2/O5 at the screen and g2 O2 after his shot (actions inside the arc, not parked).
+   The bridge input is now `gev2/e2al032.gev3.props.json`.
 ## Checked, no change
-- Corner spots at sx ±6.85 (0.25 m behind the 6.60 m corner line; the 042 issue was ±6.7). Shots: corner three at 6.85, others 0.66+ m
-  behind the arc or clearly inside. Only layup (g3) gather 0.6 s before release, one dribble.
+- Shots: corner three now at 6.95, others 0.66+ m behind the arc or clearly inside. Only layup (g3): gather 0.6 s before release,
+  one dribble.
+- gamble: the back cut ends in a short-corner catch-and-shoot over the low defender (not a layup); kept, the low man protecting the rim
+  is the box rule.
 - Pins (40) drawn; no freeze/rewind/title screen items in this episode.
