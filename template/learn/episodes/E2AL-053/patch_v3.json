@@ -1,0 +1,96 @@
+{
+ "id": "E2AL-053-V3-patch",
+ "note": "E2AL-053 V3 (owner review 20 Dec 2026): replaced and new lines only, ONE Nathaniel take (eleven_v4, no voice settings, tags per line, flow=lines like the 10 Dec take so every line ends in a measured silence). key = 'replaces' (index in the 10 Dec script) or 'after' (inserted after that line).",
+ "lines": [
+  [
+   "tag:calm, clear coaching tone",
+   "A baseline screen. X5 reads the cut early, calls the switch, and beats the runner to the corner. X4 stays home, on the screener."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "High-low. The low post seals. X4 fights to the high side and closes the passing line. X3, on his side, is ready to hit the catch. And X2 stays home: no open three."
+  ],
+  [
+   "tag:clear, decisive",
+   "Losing the high-low. The post seals his defender, nobody is ready to help, and the pass inside is easy."
+  ],
+  [
+   "tag:slower, confident teaching",
+   "In the replay: every cutter is followed while he crosses your area, then handed off with a call. The top defender goes straight back up. The rim is never empty."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The right way: count, call your man, and match inside out. One defender on every player."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "One defender takes the cutter. The other goes back, and picks up the filler."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The fix: X4 closes the passing line, X3 is ready to hit the catch, and X2 stays home on his shooter."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Call it early, and switch by area."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Hand him off at the lane line, then go straight back to your area."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Recover, and match again before the next pass."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Find your own man, and box him out."
+  ]
+ ],
+ "map": [
+  [
+   "replaces",
+   24
+  ],
+  [
+   "replaces",
+   29
+  ],
+  [
+   "replaces",
+   42
+  ],
+  [
+   "replaces",
+   48
+  ],
+  [
+   "after",
+   40
+  ],
+  [
+   "after",
+   41
+  ],
+  [
+   "after",
+   42
+  ],
+  [
+   "after",
+   43
+  ],
+  [
+   "after",
+   44
+  ],
+  [
+   "after",
+   45
+  ],
+  [
+   "after",
+   46
+  ]
+ ]
+}
