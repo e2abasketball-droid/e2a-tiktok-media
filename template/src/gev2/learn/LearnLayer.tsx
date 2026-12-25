@@ -38,6 +38,8 @@ export type LearnItem = Timed &
     | {type: 'outro'; line1: string; line2: string}
     /** labels (2026-12-08 E2AL-003, opt-in): [offense, defense]; default = the E2AL-001 zone labels */
     | {type: 'legend'; labels?: [string, string]}
+    /** freeze stamp (E2AL-059 gev2): gold corner brackets + small gold tag; the motion freeze is in shot.remap */
+    | {type: 'freeze'; label?: string}
     | {type: 'progress'; marks: number[]; end: number}
     | {type: 'bug'}
     /** thumbnail overlay (render one still with only this item) */
@@ -518,12 +520,30 @@ const Diagram: React.FC<{s: Extract<LearnItem, {type: 'diagram'}>; age: number; 
   );
 };
 
+
+/** freeze stamp (E2AL-059 gev2, from t3d/screen3d FreezeFrame landscape mode): thin gold corner brackets + "PAUSE" tag, no flash */
+const Freeze: React.FC<{label?: string; age: number; dur: number}> = ({label = 'FREEZE', age, dur}) => {
+  const k = (x: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+  const a = Math.min(k(age / 0.15), k((dur - age) / 0.15));
+  const L = 70, M = 40, TOP = 50, BOT = 50;
+  const corner = (st: React.CSSProperties) => <div style={{position: 'absolute', width: L, height: L, borderColor: GOLD, borderStyle: 'solid', borderWidth: 0, opacity: a, ...st}} />;
+  return (
+    <>
+      {corner({left: M, top: TOP, borderLeftWidth: 5, borderTopWidth: 5})}
+      {corner({right: M, top: TOP, borderRightWidth: 5, borderTopWidth: 5})}
+      {corner({left: M, bottom: BOT, borderLeftWidth: 5, borderBottomWidth: 5})}
+      {corner({right: M, bottom: BOT, borderRightWidth: 5, borderBottomWidth: 5})}
+      {label ? <div data-qc="freeze" style={{position: 'absolute', left: '50%', top: TOP + 14, transform: 'translateX(-50%)', fontFamily: INTER, fontWeight: 900, fontSize: 26, letterSpacing: 5, color: NAVY, background: GOLD, padding: '4px 14px', borderRadius: 6, opacity: a, whiteSpace: 'nowrap'}}>❚❚ {label}</div> : null}
+    </>
+  );
+};
+
 export const LearnLayer: React.FC<{items: LearnItem[]; plays?: Record<string, PlayLite>}> = ({items, plays = {}}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
   // draw order: in-court graphics first, full-screen cards last
-  const rank: Record<string, number> = {progress: 0, bug: 1, legend: 1, legend2: 1, name: 2, tag: 2, badge: 2, verdict: 3, point: 3, caption: 3, diagram: 4, table: 4, summary: 4, chapter: 5, intro: 6, outro: 7, thumb: 8};
+  const rank: Record<string, number> = {progress: 0, freeze: 1, bug: 1, legend: 1, legend2: 1, name: 2, tag: 2, badge: 2, verdict: 3, point: 3, caption: 3, diagram: 4, table: 4, summary: 4, chapter: 5, intro: 6, outro: 7, thumb: 8};
   const live = items
     .filter((s) => t >= s.from && t < s.to)
     .sort((a, b) => rank[a.type] - rank[b.type]);
@@ -535,6 +555,7 @@ export const LearnLayer: React.FC<{items: LearnItem[]; plays?: Record<string, Pl
           case 'intro': return <Intro key={i} s={s} age={age} dur={dur} />;
           case 'chapter': return <Chapter key={i} s={s} age={age} dur={dur} />;
           case 'tag': return <Tag key={i} s={s} age={age} dur={dur} />;
+          case 'freeze': return <Freeze key={i} label={s.label} age={age} dur={dur} />;
           case 'point': return <Point key={i} s={s} t={t} age={age} dur={dur} />;
           case 'caption': return <Caption key={i} s={s} age={age} dur={dur} />;
           case 'badge': return <Badge key={i} s={s} age={age} dur={dur} />;
