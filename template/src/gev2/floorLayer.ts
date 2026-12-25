@@ -211,7 +211,7 @@ export const pulse = (g: CanvasRenderingContext2D, x: number, y: number, age: nu
   g.globalAlpha = a;
 };
 /** text lying on the floor, readable from a camera at that yaw (degrees, 0 = behind half court) */
-export const label = (g: CanvasRenderingContext2D, text: string, x: number, y: number, size = 0.5, s: {color?: string; yaw?: number; align?: CanvasTextAlign; font?: string; spacing?: number} = {}) => {
+export const label = (g: CanvasRenderingContext2D, text: string, x: number, y: number, size = 0.5, s: {color?: string; yaw?: number; align?: CanvasTextAlign; font?: string; spacing?: number; plate?: boolean} = {}) => {
   g.save();
   g.translate(x, y);
   g.rotate(((s.yaw ?? 0) * Math.PI) / 180 + Math.PI); // the 3D camera looks towards the baseline: its right is -x
@@ -220,6 +220,13 @@ export const label = (g: CanvasRenderingContext2D, text: string, x: number, y: n
   g.letterSpacing = `${(s.spacing ?? 0.03) * 100}px`;
   g.textAlign = s.align ?? 'center';
   g.textBaseline = 'middle';
+  if (s.plate) {   // E2AL-059 gev2: navy plate + thin rim behind the word (old telestration3d floorText plate:true)
+    const fs = 100 / 0.86, w = g.measureText(text).width + fs * 0.7, h = fs * 1.35;
+    const x0 = (s.align ?? 'center') === 'center' ? -w / 2 : (s.align === 'right' || s.align === 'end') ? -w + fs * 0.35 : -fs * 0.35;
+    g.beginPath(); g.roundRect(x0, -h / 2 + 4, w, h, fs * 0.22);
+    g.fillStyle = 'rgba(11,28,61,0.78)'; g.fill();
+    g.strokeStyle = s.color ?? C.white; g.lineWidth = fs * 0.06; g.stroke();
+  }
   g.fillStyle = s.color ?? C.white;
   g.fillText(text, 0, 4);
   g.restore();

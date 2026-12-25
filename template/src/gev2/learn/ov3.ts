@@ -205,7 +205,7 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       const base: V2 = o.player ? at(c, o.player) : o.at ?? [0, 5];
       const p: V2 = [base[0] + (o.offset?.[0] ?? 0), base[1] + (o.offset?.[1] ?? 0)];
       const k = g.globalAlpha; g.globalAlpha = k * eo(age / 0.35);
-      label(g, o.text, p[0], p[1], (o.size ?? 0.9) * (0.92 + 0.08 * eo(age / 0.3)) * 0.86, {color: col(o.color, GOLD), yaw: o.yaw ?? c.yaw});
+      label(g, o.text, p[0], p[1], (o.size ?? 0.9) * (0.92 + 0.08 * eo(age / 0.3)) * 0.86, {color: col(o.color, GOLD), yaw: o.yaw ?? c.yaw, plate: !!o.plate});
       g.globalAlpha = k;
       return;
     }
