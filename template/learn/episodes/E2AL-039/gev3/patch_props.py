@@ -9,6 +9,9 @@ or the series rules found an error:
      Now: catch, one dribble, gather, two steps, finish at r ~0.8 m like p1/o131.
   3. hilo (high-low, 3 shots): O5 moved 0.95 m after the catch (TRAVEL, pivot relanded 0.58 m) and the ball went 8 cm into the
      board. Now: catch on the spot, power layup straight up from r ~1.5 m (no step).
+  5. floor labels (respMap) on the new floor painter: the gold labels of the overload side sat at the top of the key under the
+     players (0:48 FOUR THREATS, 2:52, 3:16, summary) and the long ones ran off the floor canvas ("...DEFENDERS CAN" without
+     GUARD at 0:05, "(ON)E DEFENDER" at 3:19). Gold labels move beyond the arc (y 8.9), long labels move toward the middle.
   4. tight (mistake #2): lobbed top -> wing pass snapped out of the hand (SNAP 9.7 m/s): a normal chest pass.
 
   python3 learn/episodes/E2AL-039/gev3/patch_props.py      (from template/)  -> learn/episodes/E2AL-039/gev3/e2al039.gev3.props.json
@@ -73,6 +76,28 @@ for e in P['tight']['ball']:
         e.pop('lobbed', None)
         e.pop('arc', None)
         e['style'] = 'chest'
+
+# 5. floor labels
+for s in p['episode']['shots']:
+    for o in s['ov3']:
+        if o['type'] != 'respMap':
+            continue
+        for z in o['zones']:
+            la = z.get('labelAt')
+            if not la or abs(la[1] - 7.35) > 1e-6:
+                continue
+            if z.get('color') == '#C9A24D':
+                la[1] = 8.9
+            lim = 7.2 - 0.135 * len(z['label'])
+            if abs(la[0]) > lim:
+                la[0] = round(lim if la[0] > 0 else -lim, 2)
+
+# corner spots in floor graphics follow the players
+for s in p['episode']['shots']:
+    for o in s['ov3']:
+        a = o.get('at')
+        if isinstance(a, list) and len(a) == 2 and abs(abs(a[0]) - 6.85) < 0.005:
+            a[0] = 6.95 if a[0] > 0 else -6.95
 
 json.dump(p, open(OUT, 'w'), separators=(',', ':'))
 print(f'corner points moved {moved}; wrote {OUT}')
