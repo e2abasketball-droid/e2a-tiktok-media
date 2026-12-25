@@ -43,3 +43,8 @@ bash /tmp/e2al4/br/run.sh --force      # --force: the lint FAILs only on Learn r
 - Full V3 render done (13,945 frames), muxed with the V8 audio. −14.9 LUFS, TP −1.6 dBTP, 464.83 s.
 - Master pushed to e2a-learn-masters branch claude/project-thread-wlxs83 as e2al-004/..._master_V9.mp4, sha256 5b3919e10d07438b26f772a5582af9de77192fbe2751866b1110eb480c2a0108 (downloaded back, matches). PR #15 into claude/project-thread-gjv0re. V8 kept until the owner decides.
 - Render tip: background runs stop at 2 h; the exporter resumes, so 10-min foreground chunks (`timeout 570 bash run.sh`) work. The final encode takes ~15 min.
+
+## 25 Dec: V10 (owner corrections)
+- AT THE LEVEL 2:41: play e2al4-level-good, X1 now recovers over the top and ends at (-1.8, 8.15), 1 m in front of O1 on his line to the rim (was behind, y 9.8-9.9). Re-baked (0 ball errors), redraw.py --delete -> 858 frames (4407-5264) redrawn; rest identical to V9.
+- Outro: mix.v10.wav = V8 mix with 457.30-460.95 s replaced by music bed (music.mp3 of cwbw97, lag -191, gain 1.6191, residual -57 dB) + Learn 001 standard outro ref at 457.33 (compressed 2.5:1, active-RMS matched, limiter -2 dB). Details v10_outro_fix.json. STT (Scribe) of last 10 s OK.
+- Master V10 sha256 ad48bca5efefa06258bb596cfd4a0b60cba824a808f8a09728b5713adab0dcf1 -> e2a-learn-masters PR #62 (removes V9). SRT V10 in project folder V10/.
