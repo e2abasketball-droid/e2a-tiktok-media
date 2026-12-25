@@ -1,0 +1,461 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.9,
+ "voice_in": {
+  "I": -24.6,
+  "LRA": 4.9,
+  "TP": -5.8
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 4.5,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Zone overload offense. More threats on one side than the zone can guard.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.73
+  },
+  {
+   "text": "A zone guards areas. Put two real threats in one defender's area, and he has to choose.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.64
+  },
+  {
+   "text": "But more players is not an overload. Three players in one corner is congestion. One defender guards them all.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.57
+  },
+  {
+   "text": "Wing and corner too close is bad spacing. One closeout covers both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "An overload works only when every player is a separate, credible threat. A shooter, a passer, a finisher.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "One strong-side structure. Ball on the wing. A shooter in the corner. A big in the short corner. Support at the high post. And a shooter on the weak side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "Four threats on one side. Each defender in that area now has two jobs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "The low defender: corner, or short corner. The middle: short corner, or high post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.23
+  },
+  {
+   "text": "We do not need to beat him. We need him to choose. Then the pass goes to the job he left.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.58
+  },
+  {
+   "text": "Two-three zone. Ball on the right wing. The top defender closes out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "Read the low defender. If he runs out to the corner, the short corner is open behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "If he stays home, the corner shot is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.66
+  },
+  {
+   "text": "If the middle drops to the short corner, the paint is empty. The high-low pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "If the top defender overplays, the wing has a gap. Penetrate, and make the next defender commit.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "If the whole zone slides to the ball, reverse it. One weak-side defender, a long way to go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.49
+  },
+  {
+   "text": "Five options, one rule. Read who moved, and find the job he left.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "Against a three-two, the weak point is the bottom. Two defenders guard the paint and both corners.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.71
+  },
+  {
+   "text": "Fill the corner and the short corner on the same side. The ball-side low defender cannot guard both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "He goes to the corner, the other low defender slides across, and our high post dives behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Overload the spot where the rotation is longest, not where the defender already is.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "Against a one-three-one, the baseline defender owns both corners. He is the target.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "Wing, corner, and short corner on one side. He takes the corner, and the short corner is behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "But this zone traps. The wing and the chaser close on the ball, near the sideline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.4
+  },
+  {
+   "text": "Do not pick up the dribble. Do not lob it. The safe pass is short: high post, or short corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.21
+  },
+  {
+   "text": "Against a one-three-one, the overload needs a safe outlet before it needs a shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.44
+  },
+  {
+   "text": "The best overloads are created by movement, after the zone has moved.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "A baseline cut. The weak-side player runs under the zone to the ball-side corner. One more threat.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "Relocation. The shooter slides into the gap as his defender helps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "A high-post flash. A ball-side exchange. A screen on the low defender, timed as the zone shifts.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.56
+  },
+  {
+   "text": "The zone sets up for the picture it sees. Change the picture after it settles.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.44
+  },
+  {
+   "text": "An overload can also be a decoy. Load one side, and the zone loads with you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.96
+  },
+  {
+   "text": "Now one defender guards the whole weak side. Skip it over the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "The closeout is long. Attack it, and drive past it, or cut behind it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.21
+  },
+  {
+   "text": "When the zone loads your side, the best shot is often on the other side. Reverse it before the zone recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "Good zones adjust. An overload is not automatic.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.57
+  },
+  {
+   "text": "If the weak-side defender rotates over, the skip is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.19
+  },
+  {
+   "text": "If they match up on the strong side, screen the defender who took the matchup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.21
+  },
+  {
+   "text": "If the interior helps low, the high-low is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.94
+  },
+  {
+   "text": "If they trap the wing, the release is the high post, then the weak side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Every adjustment closes one door, and opens another.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Mistake one. Two players in the same passing lane. One defender takes both. Correct: different angles to the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.74,
+   "gain_db": 0.33,
+   "level_out_rel_db": -1.62
+  },
+  {
+   "text": "Mistake two. Wing and corner too close. One closeout guards both. Correct: keep real distance between them.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.91,
+   "gain_db": 0.5,
+   "level_out_rel_db": -1.41
+  },
+  {
+   "text": "Mistake three. A dead weak side. The zone ignores him. Correct: a ready shooter, or a cutter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.03,
+   "gain_db": 0.63,
+   "level_out_rel_db": -1.57
+  },
+  {
+   "text": "Mistake four. A player in the overload who is no threat. His defender leaves him. Correct: only threats.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.31
+  },
+  {
+   "text": "Mistake five. Forcing the pass inside. The middle is waiting. Correct: if the post is covered, swing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.84,
+   "gain_db": 0.44,
+   "level_out_rel_db": -1.54
+  },
+  {
+   "text": "Mistake six. Standing still after the zone adjusts. Correct: cut, relocate, or flash.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.63,
+   "gain_db": 0.23,
+   "level_out_rel_db": -1.61
+  },
+  {
+   "text": "Mistake seven. The reversal is open, and nobody makes it. Correct: move the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.34
+  },
+  {
+   "text": "Game speed. Possession one: strong-side overload against a two-three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "The low defender runs to the corner. The short corner is behind him. Layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.12
+  },
+  {
+   "text": "Possession two: baseline overload against a three-two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Corner and short corner pull the bottom line. The high post dives behind the slide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "Possession three: overload and reversal, against a one-three-one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "They trap the wing. Out to the high post, skip to the weak side. Open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "Create separate threats on one side. Recognize who has to choose. Keep the advantage: move again, and reverse the ball when the zone follows you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.49
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.24
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 4.5,
+  "TP": -1.5
+ }
+}
