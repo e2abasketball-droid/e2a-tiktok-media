@@ -8,6 +8,7 @@
 import type {FloorCtx, V2} from '../floorLayer';
 import {C, label, path, registerPainter, ring, strokeGlow, zone} from '../floorLayer';
 import {clamp01} from '../shader';
+import {ballAt} from '../anim';
 
 const GOLD = C.gold, WHITE = C.white, RED = C.red;
 const eo = (x: number) => 1 - (1 - clamp01(x)) ** 3;
@@ -106,7 +107,7 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
 };
 
 export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall', 'rebArc'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -495,6 +496,24 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
         g.globalAlpha = k;
       });
       g.restore();
+      return;
+    }
+    case 'rebArc': {
+      // telestration3d.tsx rebArc (E2AL-052, ported by its remake thread): the old gold dots of the ball flight in the air, as floor light:
+      // the ground track of the real ball from t0 up to `ahead` seconds past now (past = bright, still to come = faint and smaller),
+      // a ring that opens under the rim when the ball comes off it (`rim`), and a soft target where the flight ends. The 3D ball flies itself.
+      const cl = col(o.color, GOLD), sz = (o.size ?? 0.045) * 2.4, lim = Math.min(o.t1, t + (o.ahead ?? 0));
+      const bp = (tt: number): V2 => { const b = ballAt(c.anim, tt); return [b[0], b[1]]; };
+      for (let tt = o.t0, i = 0; tt <= lim + 1e-6; tt += 0.025, i++) {
+        const past = tt <= t, p = bp(tt);
+        disc(g, p, past ? sz : sz * 0.75, cl, past ? 0.85 : 0.4);
+      }
+      const reb = c.play?.ball.find((e: any) => e.type === 'reb' && e.t0 >= o.t0 - 0.01 && e.t0 <= o.t1) as any;
+      if (o.rim && reb && t >= reb.t0 - 0.02) {
+        const h = bp(reb.t0 + 1e-3), k = clamp01((t - reb.t0) / 0.35);
+        ring(g, h[0], h[1], 0.2 + 0.24 * eo(k), {color: cl, width: 0.05, alpha: 1 - 0.6 * k, glow: 0.6});
+      }
+      if (t >= o.t1 - 0.6 && t <= o.t1 + 0.6) { const e = bp(o.t1), k = 1 - Math.abs(t - o.t1) / 0.6; ring(g, e[0], e[1], 0.42, {color: cl, width: 0.05, fill: 0.25, alpha: 0.7 * k, glow: 0.8}); }
       return;
     }
     default:

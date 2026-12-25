@@ -1,0 +1,629 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.01,
+ "voice_in": {
+  "I": -24.6,
+  "LRA": 4.1,
+  "TP": -5.0
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 3.8,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Great defense. A tough, contested shot. It misses.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.87
+  },
+  {
+   "text": "And the offense gets the ball back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.44
+  },
+  {
+   "text": "A defensive possession is not over until we secure the rebound. All five players.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
+  },
+  {
+   "text": "Twenty seconds of good defense: help, rotate, contest.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.76
+  },
+  {
+   "text": "Then nobody finds a body. The shooter's teammate walks in, and scores.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "A second chance erases all the work before it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "Forcing a miss is half the job. The rebound finishes it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.48
+  },
+  {
+   "text": "The shot goes up. Now, four things.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "First, identify the threat: who is coming to the glass?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "Second, keep the basket in your awareness, without turning to watch it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "Third, get to legal position, between your player and the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Fourth, do not ball-watch. The ball will come down. The opponent is already moving.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "The box-out is a sequence.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.91
+  },
+  {
+   "text": "Locate your opponent. See him, step toward him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.37
+  },
+  {
+   "text": "Make contact with your back and forearm, legally, inside your cylinder.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "Wide base, low hips, arms up. Hold the space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "Then release, and pursue the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Boxing out does not allow holding, pushing, or displacing an opponent.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.25
+  },
+  {
+   "text": "Wrong: hands grab the jersey. Or arms push him out of the way. Foul.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.46
+  },
+  {
+   "text": "Right: body contact, feet moving, hands free for the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "Now the interior player: bigger, stronger, closer to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "Win early. Meet him before he gets deep position.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.49
+  },
+  {
+   "text": "Get low: leverage beats size.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.64
+  },
+  {
+   "text": "Seal with your hips, and keep your feet moving to stay in front.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "And you are not alone. A teammate digs in, and helps finish the play.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "Size matters. Timing, position, and effort matter more.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.31
+  },
+  {
+   "text": "Weak-side rebounding.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "Many missed shots come off away from the shot side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "So the weak-side defenders have big jobs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.93
+  },
+  {
+   "text": "The low helper finds the nearest threat, and holds the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
+  },
+  {
+   "text": "A shot from the corner, a shot from the wing, a shot from the top: each creates different angles.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "But the rebound direction is probability, not certainty. Box out first, then read the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.65
+  },
+  {
+   "text": "Long rebounds.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.59
+  },
+  {
+   "text": "A three-pointer can come off long, toward the free-throw line or the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.15
+  },
+  {
+   "text": "The perimeter defender contests, then finds the shooter, and boxes out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "Guards: hold the elbows and the free-throw line area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "Releasing early into transition leaves the long rebound to the offense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.98
+  },
+  {
+   "text": "Finish the rebound first. Then run.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.91
+  },
+  {
+   "text": "After rotations, your original player may be somewhere else.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.21
+  },
+  {
+   "text": "After a pick and roll, the guard may be inside the roller.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.41
+  },
+  {
+   "text": "After help defense, the helper takes the nearest threat.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "After a switch, the small defender fights early, and a teammate helps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "After a closeout, find the shooter, then get back to the glass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "After an X-out, the nearest body is your assignment.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "The rule: box out the nearest threat to the rim. Talk, and claim him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  },
+  {
+   "text": "The ball is in your hands. Not done yet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.15
+  },
+  {
+   "text": "Two hands. Chin it. Elbows out, legally.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.86
+  },
+  {
+   "text": "Land balanced on two feet, and protect the ball from the reach.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "Pivot, and look up the floor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.48
+  },
+  {
+   "text": "Find the outlet: the guard on the sideline, ahead of the defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.32
+  },
+  {
+   "text": "Secure first. Then outlet. Then attack.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.32
+  },
+  {
+   "text": "Watching the shot without finding an opponent.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "Fix it: find a body first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.42
+  },
+  {
+   "text": "Turning to the rim too early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.13
+  },
+  {
+   "text": "Fix it: contact first, then turn.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.57
+  },
+  {
+   "text": "Pushing or holding. Foul.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "Fix it: legal body contact, hands free.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.55
+  },
+  {
+   "text": "Assuming a teammate will get it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "Fix it: every player rebounds.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.98
+  },
+  {
+   "text": "Leaving the weak-side threat open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "Fix it: the low helper claims him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.92,
+   "gain_db": 0.41,
+   "level_out_rel_db": -1.56
+  },
+  {
+   "text": "Leaking out early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.85
+  },
+  {
+   "text": "Fix it: rebound, then run.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.44
+  },
+  {
+   "text": "Outlet before the ball is secure. Turnover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "Fix it: chin it, land, then pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.15
+  },
+  {
+   "text": "Four possessions, five on five. First, an interior box-out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "The post player seals the big. The ball comes off, and he secures it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "Second, a perimeter shot from the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.49
+  },
+  {
+   "text": "It comes off long to the weak side. The weak-side guard is there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "Third, after a rotation.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "Help, rotate, closeout, contest. Each defender boxes the nearest threat.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "Fourth, a failed box-out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.7
+  },
+  {
+   "text": "The defender ball-watches. The offense rebounds, and scores.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "Now the corrected version. Find, hit, hold, and the defense secures it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.48
+  },
+  {
+   "text": "Find a body. Make legal contact. Hold the space. Pursue the ball. Secure it. Outlet. Five players, every possession.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.97
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 4.4,
+  "TP": -1.5
+ }
+}
