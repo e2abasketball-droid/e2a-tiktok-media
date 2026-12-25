@@ -1,0 +1,262 @@
+{
+ "id": "gev2-milan-a",
+ "title": "Fake Spain: the would-be back screener gets screened and pops for three",
+ "concept": "spain-look-screen-the-screener",
+ "teaches": "The ball screen and the Spain look freeze the shooter's defender in the lane waiting for a back screen; a down screen on him instead frees the shooter on the wing.",
+ "target": "Spain look, then a screen FOR the back screener",
+ "duration": 7.6,
+ "ball": "O1",
+ "live": true,
+ "offence": {
+  "O1": {
+   "at": [
+    0.6,
+    9.2
+   ],
+   "role": "Ball handler (Hall)"
+  },
+  "O5": {
+   "at": [
+    -2.1,
+    6.3
+   ],
+   "role": "Ball screener (Diop), then rolls"
+  },
+  "O2": {
+   "at": [
+    1.15,
+    2.85
+   ],
+   "role": "Spain back screener look (Peters), then the shooter"
+  },
+  "O3": {
+   "at": [
+    5.6,
+    6.0
+   ],
+   "role": "Screens the screener (Cole)"
+  },
+  "O4": {
+   "at": [
+    -6.85,
+    1.35
+   ],
+   "role": "Ball-side corner"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "On the ball, over the screen"
+  },
+  "X5": {
+   "guards": "O5",
+   "role": "Drop big"
+  },
+  "X2": {
+   "guards": "O2",
+   "role": "Waits in the lane for the back screen",
+   "at": [
+    0.6,
+    3.6
+   ]
+  },
+  "X3": {
+   "guards": "O3",
+   "role": "On Cole"
+  },
+  "X4": {
+   "guards": "O4",
+   "role": "Stays with the corner"
+  }
+ },
+ "coverage": {
+  "scheme": "man",
+  "ball_screen": "drop",
+  "on_ball": "over",
+  "hug": {
+   "X2": 1.0,
+   "X4": 0.6
+  },
+  "delay": {
+   "X2": 0.12
+  }
+ },
+ "actions": [
+  {
+   "id": "pnr",
+   "who": "O5",
+   "do": "screen",
+   "kind": "ball",
+   "on": "X1",
+   "for": "O1",
+   "near": [
+    -0.3,
+    8.0
+   ],
+   "via": [
+    [
+     -1.4,
+     7.4
+    ]
+   ],
+   "start": 0.35,
+   "exit": "roll",
+   "toward": [
+    -2.4,
+    6.5
+   ],
+   "leave": "use.shoulder+0.25"
+  },
+  {
+   "id": "use",
+   "who": "O1",
+   "do": "use",
+   "screen": "pnr",
+   "start": "pnr.set+0.22",
+   "path": [
+    [
+     -2.2,
+     7.55,
+     3.6
+    ],
+    [
+     -3.0,
+     6.7
+    ],
+    [
+     -3.3,
+     6.0
+    ]
+   ],
+   "pace": 4.3
+  },
+  {
+   "id": "roll",
+   "who": "O5",
+   "do": "roll",
+   "start": "use.shoulder+0.25",
+   "path": [
+    [
+     -1.3,
+     5.6
+    ],
+    [
+     -1.0,
+     4.1
+    ]
+   ],
+   "pace": 3.8
+  },
+  {
+   "id": "look",
+   "who": "O2",
+   "do": "move",
+   "start": "pnr.set-0.3",
+   "path": [
+    [
+     0.35,
+     4.0,
+     2.2
+    ]
+   ],
+   "pace": 2.2
+  },
+  {
+   "id": "cs",
+   "who": "O3",
+   "do": "screen",
+   "kind": "down",
+   "on": "X2",
+   "for": "O2",
+   "near": [
+    2.95,
+    4.7
+   ],
+   "start": 0.6,
+   "leave": "skip.release+0.2"
+  },
+  {
+   "id": "pop",
+   "who": "O2",
+   "do": "use",
+   "screen": "cs",
+   "start": "max(look.end+0.05, cs.set+0.15)",
+   "path": [
+    [
+     2.9,
+     4.9,
+     4.4
+    ],
+    [
+     5.3,
+     6.2,
+     3.6,
+     "catch"
+    ]
+   ],
+   "pace": 4.4,
+   "clear": 0.7
+  },
+  {
+   "id": "skip",
+   "do": "pass",
+   "from": "O1",
+   "to": "O2",
+   "style": "overhead",
+   "speed": 11.0,
+   "catch": "pop.catch",
+   "arc": 3.2
+  },
+  {
+   "id": "shot",
+   "who": "O2",
+   "do": "shoot",
+   "start": "skip.catch+0.42"
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "pnr.set",
+    "use.start",
+    "cs.set",
+    "skip.release",
+    "skip.catch",
+    "shot.release"
+   ],
+   "says": "ball screen, use, the screen for the screener, skip pass, catch, three"
+  },
+  {
+   "screen": "O5",
+   "says": "the ball screen is legal and it hits"
+  },
+  {
+   "screen": "O3",
+   "says": "the down screen on the would-be back screener's man is legal and it hits"
+  },
+  {
+   "open": "O2",
+   "at": "shot.release",
+   "min": 1.5,
+   "says": "Peters shoots with time"
+  }
+ ],
+ "key_moments": {
+  "BALL_SCREEN": "pnr.set",
+  "SPAIN_LOOK": "look.end",
+  "SCREEN": "cs.set",
+  "POP": "pop.start",
+  "SKIP": "skip.release",
+  "CATCH": "skip.catch",
+  "SHOT": "shot.release"
+ },
+ "camera": {
+  "shot": "3/4 from half court, basket up, both screens in frame",
+  "focus": "O2"
+ },
+ "mistakes": [
+  "Back screener leaves early",
+  "Pass thrown before the pop clears the screen"
+ ]
+}

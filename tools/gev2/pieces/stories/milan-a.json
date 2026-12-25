@@ -1,0 +1,551 @@
+{
+ "id": "E2A_MILAN_FAKE_SPAIN_V001",
+ "about": "Hybrid reel A (owner 25 Dec 2026, IG ref DhYKYC7xBO4): real Milan v Efes play, then this 3D half. Play gev2-milan-a, take xwXNVQu6vuzTK9L7AKgJ.",
+ "words": "milan-a.words.json",
+ "play": "gev2-milan-a",
+ "t0": 22.75,
+ "end": 39.9,
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "mark": 38.0,
+ "scenes": [
+  {
+   "beat": "intro",
+   "from": 0,
+   "K": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "end",
+     0.9
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 26,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     0,
+     0.9,
+     1.8,
+     2.6
+    ]
+   },
+   "role": "tactical",
+   "why": "ten men, the Spain look before it starts"
+  },
+  {
+   "beat": "ballscreen",
+   "from": "The ball",
+   "K": [
+    [
+     0,
+     0.9
+    ],
+    [
+     "e:Hall.",
+     2.6
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 26,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O5",
+     "X1",
+     "X5",
+     "O2",
+     "X2",
+     "O3"
+    ],
+    "times": [
+     0.9,
+     1.8,
+     2.6
+    ]
+   },
+   "role": "tactical",
+   "why": "the ball screen pulls X1 and X5 to Hall",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "O1"
+      ],
+      "state": "handler"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    },
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X1",
+       "X5"
+      ],
+      "state": "helper"
+     },
+     "clip": [
+      "w:two",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O1",
+    "O5",
+    "X1",
+    "X5"
+   ]
+  },
+  {
+   "beat": "waiting",
+   "from": "Peters'",
+   "K": [
+    [
+     0,
+     2.6
+    ],
+    [
+     "end",
+     2.85
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": -38,
+    "pitch": 62,
+    "fov": 30,
+    "ids": [
+     "O2",
+     "X2",
+     "O3",
+     "X3",
+     "O5",
+     "X5"
+    ],
+    "times": [
+     2.6,
+     3.0,
+     3.5,
+     3.9
+    ]
+   },
+   "role": "detail",
+   "why": "X2 sits in the lane waiting for the Spain back screen that never comes",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X2"
+      ],
+      "state": "error"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    },
+    {
+     "painter": "line",
+     "args": {
+      "a": "O2",
+      "b": "X5",
+      "color": "#C9A24D",
+      "dash": [
+       0.22,
+       0.16
+      ],
+      "width": 0.04
+     },
+     "clip": [
+      "w:back",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O2",
+    "X2",
+    "O3"
+   ]
+  },
+  {
+   "beat": "cole",
+   "from": "and Cole's",
+   "K": [
+    [
+     0,
+     2.85
+    ],
+    [
+     "e:play.",
+     4.0
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": -38,
+    "pitch": 62,
+    "fov": 30,
+    "ids": [
+     "O2",
+     "X2",
+     "O3",
+     "X3",
+     "O5",
+     "X5"
+    ],
+    "times": [
+     2.6,
+     3.0,
+     3.5,
+     3.9
+    ]
+   },
+   "role": "detail",
+   "why": "Cole's down screen hits X2: the would-be back screener is free",
+   "floor": [
+    {
+     "painter": "screenImpact",
+     "args": {
+      "screener": "O3",
+      "defender": "X2",
+      "t": "contact.cs",
+      "held": 1.2
+     },
+     "clip": [
+      "p:3.7",
+      "end"
+     ],
+     "in": 0.05
+    },
+    {
+     "painter": "ghostRoute",
+     "args": {
+      "id": "O2",
+      "from": "pop.start",
+      "to": "pop.catch",
+      "color": "#C9A24D",
+      "k": 0.7
+     },
+     "clip": [
+      "w:takes",
+      "end"
+     ],
+     "out": 0.0
+    }
+   ],
+   "calm": [
+    "O2",
+    "X2",
+    "O3"
+   ]
+  },
+  {
+   "beat": "pop",
+   "from": "Peters pops",
+   "K": [
+    [
+     0,
+     4.0
+    ],
+    [
+     "e:shoot.",
+     5.3
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 30,
+    "pitch": 56,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O2",
+     "X2",
+     "O3",
+     "X3",
+     "X1"
+    ],
+    "times": [
+     4.0,
+     4.5,
+     5.0,
+     5.3
+    ]
+   },
+   "role": "tactical",
+   "why": "the skip pass and the catch on the wing with X2 still behind the screen",
+   "floor": [
+    {
+     "painter": "passWindow",
+     "args": {
+      "a": "O1",
+      "b": "O2",
+      "style": "overhead",
+      "actual": true,
+      "hold": true
+     },
+     "clip": [
+      0.0,
+      "p:4.95"
+     ],
+     "in": 0.3,
+     "out": 0.15
+    },
+    {
+     "painter": "closeoutDistance",
+     "args": {
+      "d": "X2",
+      "o": "O2"
+     },
+     "clip": [
+      "p:4.95",
+      "end"
+     ],
+     "out": 0.0
+    }
+   ],
+   "fx": [
+    {
+     "fx": "trail",
+     "args": {},
+     "clip": [
+      0.0,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "finish",
+   "from": "Show",
+   "style": "socialV21",
+   "K": [
+    [
+     0,
+     5.0
+    ],
+    [
+     "end",
+     6.55
+    ]
+   ],
+   "cam": {
+    "kind": "follow",
+    "ids": [
+     "O2",
+     "X2"
+    ],
+    "yaw": [
+     40,
+     30
+    ],
+    "pitch": [
+     66,
+     70
+    ],
+    "fov": 36,
+    "ball": true,
+    "make": true
+   },
+   "role": "hero",
+   "why": "the three, slow, from the floor",
+   "again": "the shot of the pop, now from the floor"
+  },
+  {
+   "beat": "end",
+   "from": "Follow",
+   "K": [
+    [
+     0,
+     1.3
+    ],
+    [
+     "end",
+     5.3
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 0,
+    "pitch": 30,
+    "fov": 32,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     1.3,
+     2.6,
+     3.8,
+     5.2
+    ]
+   },
+   "role": "aerial",
+   "why": "the whole action from above under the logo",
+   "again": "the whole action from above",
+   "floor": [
+    {
+     "painter": "route",
+     "args": {
+      "id": "O2",
+      "from": "look.start",
+      "to": "shot.release",
+      "color": "#C9A24D"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ],
+     "out": 0.0
+    }
+   ],
+   "judge": false
+  }
+ ],
+ "titles": [
+  {
+   "lines": [
+    "*3D* BREAKDOWN"
+   ],
+   "from": "Let's",
+   "to": "The ball",
+   "size": 92
+  },
+  {
+   "lines": [
+    "*BALL* SCREEN"
+   ],
+   "from": "pulls",
+   "to": "Peters'"
+  },
+  {
+   "lines": [
+    "WAITING FOR *SPAIN*"
+   ],
+   "from": "Peters'",
+   "to": "and Cole's"
+  },
+  {
+   "lines": [
+    "SCREEN FOR THE *SCREENER*"
+   ],
+   "from": "and Cole's",
+   "to": "Peters pops"
+  },
+  {
+   "lines": [
+    "*OPEN* THREE"
+   ],
+   "from": "wing",
+   "to": "Show"
+  },
+  {
+   "lines": [
+    "SHOW SPAIN.",
+    "RUN *SOMETHING ELSE*"
+   ],
+   "from": "Show",
+   "to": "Follow",
+   "size": 80
+  }
+ ],
+ "labels": [
+  [
+   "O1",
+   "HALL",
+   "Let's",
+   "in"
+  ],
+  [
+   "O5",
+   "DIOP",
+   "in",
+   "The ball"
+  ],
+  [
+   "O2",
+   "PETERS",
+   "Peters'",
+   "waiting"
+  ],
+  [
+   "O3",
+   "COLE",
+   "and Cole's",
+   "takes"
+  ]
+ ],
+ "subs": [
+  [
+   "Let's",
+   "3D.",
+   "Let's break it down in 3D."
+  ],
+  [
+   "The",
+   "Hall.",
+   "The ball screen pulls\ntwo defenders toward Hall."
+  ],
+  [
+   "Peters'",
+   "screen,",
+   "Peters' defender is waiting\nfor the back screen,"
+  ],
+  [
+   "and",
+   "play.",
+   "and Cole's screen takes him\nout of the play."
+  ],
+  [
+   "Peters",
+   "shoot.",
+   "Peters pops to the wing\nwith time to shoot."
+  ],
+  [
+   "Show",
+   "else.",
+   "Show them Spain.\nRun something else."
+  ],
+  [
+   "Follow",
+   "more.",
+   "Follow E2A for more."
+  ]
+ ]
+}

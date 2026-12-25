@@ -1,0 +1,595 @@
+{
+ "id": "E2A_MILAN_CORNER_SEAL_V001",
+ "about": "Hybrid reel B (owner 25 Dec 2026, IG ref DhYKYC7xBO4): real Milan v Bayern play, then this 3D half. Play gev2-milan-b, take CjZqHqr7weYFrb7zzqAd.",
+ "words": "milan-b.words.json",
+ "play": "gev2-milan-b",
+ "t0": 20.2,
+ "end": 37.9,
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "mark": 36.2,
+ "scenes": [
+  {
+   "beat": "intro",
+   "from": 0,
+   "K": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "end",
+     0.9
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 26,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     0,
+     0.9,
+     1.8,
+     2.6
+    ]
+   },
+   "role": "tactical",
+   "why": "ten men: Mathews hides under the basket"
+  },
+  {
+   "beat": "ballscreen",
+   "from": "Every",
+   "K": [
+    [
+     0,
+     0.9
+    ],
+    [
+     "end",
+     2.3
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 26,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     0.9,
+     1.8,
+     2.6
+    ]
+   },
+   "role": "tactical",
+   "why": "every eye goes to the ball screen",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "O1"
+      ],
+      "state": "handler"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    },
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X1",
+       "X5"
+      ],
+      "state": "helper"
+     },
+     "clip": [
+      "w:eye",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O1",
+    "O5",
+    "X1",
+    "X5"
+   ]
+  },
+  {
+   "beat": "lowman",
+   "from": "The only",
+   "K": [
+    [
+     0,
+     2.3
+    ],
+    [
+     "end",
+     2.8
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 38,
+    "pitch": 60,
+    "fov": 30,
+    "ids": [
+     "O2",
+     "X2",
+     "O4",
+     "X4",
+     "O1"
+    ],
+    "times": [
+     2.3,
+     2.9,
+     3.6,
+     4.2
+    ]
+   },
+   "role": "detail",
+   "why": "X2 under the basket is the only help for the corner",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X2"
+      ],
+      "state": "error"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    },
+    {
+     "painter": "emptyCorner",
+     "args": {
+      "at": [
+       6.5,
+       1.0
+      ]
+     },
+     "clip": [
+      "w:help",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O2",
+    "X2",
+    "O4"
+   ]
+  },
+  {
+   "beat": "seal",
+   "from": "and Burnell",
+   "K": [
+    [
+     0,
+     2.8
+    ],
+    [
+     "end",
+     3.78
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 38,
+    "pitch": 60,
+    "fov": 30,
+    "ids": [
+     "O2",
+     "X2",
+     "O4",
+     "X4",
+     "O1"
+    ],
+    "times": [
+     2.3,
+     2.9,
+     3.6,
+     4.2
+    ]
+   },
+   "role": "detail",
+   "why": "Burnell's seal holds X2 in the paint while Mathews runs to the corner",
+   "floor": [
+    {
+     "painter": "screenImpact",
+     "args": {
+      "screener": "O4",
+      "defender": "X2",
+      "t": "contact.seal",
+      "held": 1.2
+     },
+     "clip": [
+      "p:3.45",
+      "end"
+     ],
+     "in": 0.05
+    },
+    {
+     "painter": "ghostRoute",
+     "args": {
+      "id": "O2",
+      "from": "cut.start",
+      "to": "cut.catch",
+      "color": "#C9A24D",
+      "k": 0.7
+     },
+     "clip": [
+      0.15,
+      "end"
+     ],
+     "out": 0.0
+    }
+   ],
+   "calm": [
+    "O2",
+    "X2",
+    "O4"
+   ]
+  },
+  {
+   "beat": "corner",
+   "from": "Nobody",
+   "K": [
+    [
+     0,
+     3.78
+    ],
+    [
+     "end",
+     4.85
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 26,
+    "pitch": 56,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O2",
+     "X2",
+     "O4",
+     "X4",
+     "X1"
+    ],
+    "times": [
+     3.8,
+     4.3,
+     4.85
+    ]
+   },
+   "role": "tactical",
+   "why": "the skip to the empty corner",
+   "floor": [
+    {
+     "painter": "passWindow",
+     "args": {
+      "a": "O1",
+      "b": "O2",
+      "style": "overhead",
+      "actual": true,
+      "hold": true
+     },
+     "clip": [
+      0.0,
+      "end"
+     ],
+     "in": 0.3,
+     "out": 0.15
+    }
+   ],
+   "fx": [
+    {
+     "fx": "trail",
+     "args": {},
+     "clip": [
+      0.0,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "fake",
+   "from": "and the shot",
+   "style": "socialV21",
+   "K": [
+    [
+     0,
+     4.7
+    ],
+    [
+     "end",
+     6.05
+    ]
+   ],
+   "cam": {
+    "kind": "follow",
+    "ids": [
+     "O2",
+     "X2"
+    ],
+    "yaw": [
+     -30,
+     -22
+    ],
+    "pitch": [
+     66,
+     70
+    ],
+    "fov": 36,
+    "ball": true
+   },
+   "role": "hero",
+   "why": "the shot fake and one dribble past the late closeout",
+   "again": "the catch again, from the floor",
+   "floor": [
+    {
+     "painter": "closeoutDistance",
+     "args": {
+      "d": "X2",
+      "o": "O2"
+     },
+     "clip": [
+      0.2,
+      "end"
+     ],
+     "out": 0.0
+    }
+   ]
+  },
+  {
+   "beat": "shot",
+   "from": "One screen",
+   "style": "socialV21",
+   "K": [
+    [
+     0,
+     6.05
+    ],
+    [
+     "end",
+     7.95
+    ]
+   ],
+   "cam": {
+    "kind": "follow",
+    "ids": [
+     "O2",
+     "X2"
+    ],
+    "yaw": [
+     -22,
+     -14
+    ],
+    "pitch": [
+     68,
+     70
+    ],
+    "fov": 38,
+    "ball": true,
+    "make": true
+   },
+   "role": "hero",
+   "why": "the three goes in"
+  },
+  {
+   "beat": "end",
+   "from": "Follow",
+   "K": [
+    [
+     0,
+     1.4
+    ],
+    [
+     "end",
+     4.9
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 0,
+    "pitch": 30,
+    "fov": 32,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     1.4,
+     2.6,
+     3.8,
+     4.8
+    ]
+   },
+   "role": "aerial",
+   "why": "the whole action from above under the logo",
+   "again": "the whole action from above",
+   "floor": [
+    {
+     "painter": "route",
+     "args": {
+      "id": "O2",
+      "from": "cut.start",
+      "to": "cut.catch",
+      "color": "#C9A24D"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ],
+     "out": 0.0
+    }
+   ],
+   "judge": false
+  }
+ ],
+ "titles": [
+  {
+   "lines": [
+    "*3D* BREAKDOWN"
+   ],
+   "from": "Now",
+   "to": "Every",
+   "size": 92
+  },
+  {
+   "lines": [
+    "*BALL* SCREEN"
+   ],
+   "from": "goes",
+   "to": "The only"
+  },
+  {
+   "lines": [
+    "THE *LOW MAN*"
+   ],
+   "from": "who can",
+   "to": "and Burnell"
+  },
+  {
+   "lines": [
+    "THE *SEAL*"
+   ],
+   "from": "seals",
+   "to": "Nobody"
+  },
+  {
+   "lines": [
+    "*EMPTY* CORNER"
+   ],
+   "from": "Nobody",
+   "to": "and the shot"
+  },
+  {
+   "lines": [
+    "*SHOT FAKE*"
+   ],
+   "from": "fake",
+   "to": "One screen"
+  },
+  {
+   "lines": [
+    "ONE SCREEN.",
+    "ONE *SEAL*."
+   ],
+   "from": "One screen",
+   "to": "Follow",
+   "size": 84
+  }
+ ],
+ "labels": [
+  [
+   "O1",
+   "COLE",
+   "Now",
+   "Every"
+  ],
+  [
+   "O5",
+   "DIOP",
+   "Every",
+   "goes"
+  ],
+  [
+   "O2",
+   "MATHEWS",
+   "The only",
+   "low"
+  ],
+  [
+   "O4",
+   "BURNELL",
+   "Burnell",
+   "Nobody"
+  ]
+ ],
+ "subs": [
+  [
+   "Now",
+   "3D.",
+   "Now in 3D."
+  ],
+  [
+   "Every",
+   "screen.",
+   "Every eye goes\nto the ball screen."
+  ],
+  [
+   "The",
+   "man,",
+   "The only defender who can help\nis the low man,"
+  ],
+  [
+   "and",
+   "paint.",
+   "and Burnell seals him\nin the paint."
+  ],
+  [
+   "Nobody",
+   "corner,",
+   "Nobody is left\nto guard the corner,"
+  ],
+  [
+   "and",
+   "closeout.",
+   "and the shot fake beats\nthe late closeout."
+  ],
+  [
+   "One",
+   "it.",
+   "One screen on the ball.\nOne seal away from it."
+  ],
+  [
+   "Follow",
+   "more.",
+   "Follow E2A for more."
+  ]
+ ]
+}

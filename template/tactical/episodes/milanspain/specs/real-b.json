@@ -1,0 +1,274 @@
+{
+ "dur": 20.2,
+ "fps": 30,
+ "words": "/tmp/mil/words_b.json",
+ "band": {
+  "crop": [
+   135,
+   560,
+   810,
+   740
+  ],
+  "y": 400
+ },
+ "segs": [
+  {
+   "in": 40.0,
+   "out": 41.8,
+   "speed": 0.44,
+   "crop": [
+    60,
+    600,
+    940,
+    860
+   ]
+  },
+  {
+   "in": 24.0,
+   "out": 25.6,
+   "crop": [
+    100,
+    560,
+    880,
+    660
+   ]
+  },
+  {
+   "in": 25.6,
+   "out": 27.3,
+   "crop": [
+    100,
+    560,
+    880,
+    660
+   ]
+  },
+  {
+   "in": 27.3,
+   "out": 28.2,
+   "speed": 0.6,
+   "crop": [
+    100,
+    560,
+    880,
+    660
+   ]
+  },
+  {
+   "freeze": 28.2,
+   "dur": 1.2,
+   "crop": [
+    100,
+    560,
+    880,
+    660
+   ]
+  },
+  {
+   "in": 29.4,
+   "out": 31.3,
+   "speed": 0.613,
+   "crop": [
+    100,
+    560,
+    880,
+    660
+   ]
+  },
+  {
+   "in": 32.4,
+   "out": 33.3,
+   "speed": 0.6,
+   "crop": [
+    100,
+    560,
+    880,
+    660
+   ]
+  },
+  {
+   "freeze": 33.3,
+   "dur": 0.9,
+   "crop": [
+    100,
+    560,
+    880,
+    660
+   ]
+  },
+  {
+   "in": 35.8,
+   "out": 37.3,
+   "crop": [
+    100,
+    560,
+    860,
+    786
+   ]
+  },
+  {
+   "in": 38.3,
+   "out": 39.8,
+   "speed": 0.85,
+   "crop": [
+    100,
+    560,
+    860,
+    786
+   ]
+  },
+  {
+   "in": 40.2,
+   "out": 41.7,
+   "crop": [
+    60,
+    600,
+    940,
+    860
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": 8.95,
+   "t1": 10.05,
+   "at": [
+    330,
+    924
+   ],
+   "text": "MATHEWS",
+   "color": "gold",
+   "side": "up"
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.55,
+   "at": [
+    292,
+    1012
+   ],
+   "text": "BURNELL",
+   "color": "gold",
+   "side": "left"
+  },
+  {
+   "t0": 14.95,
+   "t1": 15.55,
+   "at": [
+    345,
+    994
+   ],
+   "text": "HELP",
+   "color": "red",
+   "side": "right"
+  }
+ ],
+ "arrows": [],
+ "titles": [
+  {
+   "t0": 0.05,
+   "t1": 4.05,
+   "lines": [
+    "SAME SETUP. *NEW SHOT.*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "w:Watch",
+   "t1": 10.05,
+   "lines": [
+    "WATCH *MATHEWS*"
+   ]
+  },
+  {
+   "t0": "w:and Mathews",
+   "t1": 13.1,
+   "lines": [
+    "CUT TO THE *CORNER*"
+   ]
+  },
+  {
+   "t0": "w:Jason",
+   "t1": 15.55,
+   "lines": [
+    "THE *SEAL*"
+   ]
+  },
+  {
+   "t0": "w:sells",
+   "t1": 18.7,
+   "lines": [
+    "*SHOT FAKE*"
+   ]
+  },
+  {
+   "t0": "w:buries",
+   "t1": 20.15,
+   "lines": [
+    "*THREE*"
+   ]
+  }
+ ],
+ "chip": {
+  "t0": "w:Milan",
+  "t1": 20.1,
+  "text": "MILAN vs BAYERN \u00b7 EUROLEAGUE"
+ },
+ "subs": [
+  [
+   "Same",
+   "shot.",
+   "Same setup. Same team.\nA completely different shot."
+  ],
+  [
+   "Milan",
+   "Bayern.",
+   "Milan against Bayern."
+  ],
+  [
+   "This",
+   "ball.",
+   "This time,\nCole has the ball."
+  ],
+  [
+   "Watch",
+   "Mathews,",
+   "Watch Garrison Mathews,"
+  ],
+  [
+   "hiding",
+   "basket.",
+   "hiding under the basket."
+  ],
+  [
+   "Diop",
+   "screen,",
+   "Diop comes up to screen,"
+  ],
+  [
+   "and",
+   "way.",
+   "and Mathews cuts\nthe other way."
+  ],
+  [
+   "Jason",
+   "help.",
+   "Jason Burnell\nseals off the help."
+  ],
+  [
+   "Mathews",
+   "corner,",
+   "Mathews catches\nin the corner,"
+  ],
+  [
+   "sells",
+   "dribble,",
+   "sells the shot,\ntakes one dribble,"
+  ],
+  [
+   "and",
+   "three.",
+   "and buries the three."
+  ]
+ ]
+}

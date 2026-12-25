@@ -1,0 +1,11 @@
+{"id":"E2A_MILAN_FAKE_SPAIN_V001","voice":"/tmp/mil/take_a.mp3","words":"/tmp/mil/words_a.json","script":"template/tactical/episodes/milanspain/script-a.json",
+ "cut":39.2,"end":39.88,"track":"music/cinematic/cine-09.mp3","under":17,"hits":[2.48,15.7,22.75,39.3],
+ "events":[
+  {"id":"hook","type":"HOOK_IMPACT","t":0.05,"rel_db":-16,"visual":"first frame, the Spain question"},
+  {"id":"strike","type":"DECISION_FREEZE","sound":"shutter_soft_b","t":2.48,"rel_db":-15,"visual":"\"It isn't\": the title is struck out"},
+  {"id":"tag_peters","type":"PLAYER_HIGHLIGHT","t":7.76,"rel_db":-19,"visual":"freeze: rings on Peters and Hall"},
+  {"id":"spain_freeze","type":"DECISION_FREEZE","t":15.7,"rel_db":-15,"visual":"freeze: everyone waits for the Spain back screen"},
+  {"id":"cole","type":"SCREEN_IMPACT","t":19.12,"rel_db":-16,"visual":"\"Cole screens Peters\": the solid arrow lands"},
+  {"id":"to3d","type":"TACTICAL_TRANSITION","t":22.7,"rel_db":-15,"visual":"cut from the real clip to the 3D breakdown"},
+  {"id":"pop","type":"SPACE_REVEAL","t":32.3,"rel_db":-17,"visual":"Peters pops to the wing, open"},
+  {"id":"end","type":"FINAL_REVEAL","sound":"resolve_sting_final","t":39.25,"rel_db":-11,"visual":"after the last word: the logo"}]}

@@ -1,0 +1,104 @@
+{
+ "id": "E2A_MILAN_CORNER_SEAL_TRIAL_V001",
+ "voice": "/tmp/mil/take_b.mp3",
+ "words": "/tmp/mil/words_b.json",
+ "script": "template/tactical/episodes/milanspain/script-b.json",
+ "cut": null,
+ "end": 37.25,
+ "track": "music/cinematic/cine-09.mp3",
+ "under": 17,
+ "hits": [
+  8.24,
+  14.04,
+  19.55,
+  36.65,
+  0.05
+ ],
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "t": 0.05,
+   "rel_db": -16,
+   "visual": "first frame: the 3D payoff under the alternative hook"
+  },
+  {
+   "id": "hook2",
+   "type": "GRAPHIC_MOVE",
+   "t": 1.85,
+   "rel_db": -19,
+   "visual": "second hook phrase, the title changes"
+  },
+  {
+   "id": "mathews",
+   "type": "DECISION_FREEZE",
+   "t": 8.24,
+   "rel_db": -15,
+   "visual": "freeze: Mathews hiding under the basket"
+  },
+  {
+   "id": "seal",
+   "type": "SCREEN_IMPACT",
+   "t": 14.04,
+   "rel_db": -15,
+   "visual": "freeze: Burnell seals the help"
+  },
+  {
+   "id": "to3d",
+   "type": "TACTICAL_TRANSITION",
+   "t": 19.5,
+   "rel_db": -15,
+   "visual": "cut from the real clip to the 3D breakdown"
+  },
+  {
+   "id": "lowman",
+   "type": "THREAT_TAG",
+   "t": 24.35,
+   "rel_db": -18,
+   "visual": "the low man is marked"
+  },
+  {
+   "id": "corner",
+   "type": "SPACE_REVEAL",
+   "t": 28.07,
+   "rel_db": -17,
+   "visual": "nobody left in the corner"
+  },
+  {
+   "id": "fake",
+   "type": "DECISION_FREEZE",
+   "sound": "shutter_soft_b",
+   "t": 30.19,
+   "rel_db": -16,
+   "visual": "the shot fake"
+  },
+  {
+   "id": "end",
+   "type": "FINAL_REVEAL",
+   "sound": "resolve_sting_final",
+   "t": 36.65,
+   "rel_db": -11,
+   "visual": "after the last word: the logo"
+  }
+ ],
+ "splice": [
+  [
+   37.3,
+   40.67
+  ],
+  [
+   4.02,
+   37.25
+  ]
+ ],
+ "order": [
+  6,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "delta": -0.65,
+ "hook_len": 3.37
+}

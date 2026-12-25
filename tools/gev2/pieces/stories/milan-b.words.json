@@ -1,0 +1,610 @@
+{
+"source": "ElevenLabs alignment of take CjZqHqr7weYFrb7zzqAd flow Fthvgizc7FuXFaNn6HVr, direction tags removed",
+"words": [
+{
+"word": "Same",
+"start": 0.16,
+"end": 0.32
+},
+{
+"word": "setup.",
+"start": 0.48,
+"end": 1.04
+},
+{
+"word": "Same",
+"start": 1.2,
+"end": 1.44
+},
+{
+"word": "team.",
+"start": 1.6,
+"end": 2.12
+},
+{
+"word": "A",
+"start": 2.24,
+"end": 2.32
+},
+{
+"word": "completely",
+"start": 2.4,
+"end": 3.12
+},
+{
+"word": "different",
+"start": 3.2,
+"end": 3.44
+},
+{
+"word": "shot.",
+"start": 3.6,
+"end": 4.0
+},
+{
+"word": "Milan",
+"start": 4.16,
+"end": 4.56
+},
+{
+"word": "against",
+"start": 4.64,
+"end": 4.96
+},
+{
+"word": "Bayern.",
+"start": 5.04,
+"end": 5.6
+},
+{
+"word": "This",
+"start": 5.76,
+"end": 5.92
+},
+{
+"word": "time,",
+"start": 6.04,
+"end": 6.28
+},
+{
+"word": "Cole",
+"start": 6.4,
+"end": 6.64
+},
+{
+"word": "has",
+"start": 6.72,
+"end": 6.8
+},
+{
+"word": "the",
+"start": 6.88,
+"end": 6.96
+},
+{
+"word": "ball.",
+"start": 7.08,
+"end": 7.36
+},
+{
+"word": "Watch",
+"start": 7.52,
+"end": 7.68
+},
+{
+"word": "Garrison",
+"start": 7.76,
+"end": 8.08
+},
+{
+"word": "Mathews,",
+"start": 8.16,
+"end": 8.72
+},
+{
+"word": "hiding",
+"start": 8.8,
+"end": 9.12
+},
+{
+"word": "under",
+"start": 9.2,
+"end": 9.28
+},
+{
+"word": "the",
+"start": 9.36,
+"end": 9.44
+},
+{
+"word": "basket.",
+"start": 9.68,
+"end": 10.04
+},
+{
+"word": "Diop",
+"start": 10.16,
+"end": 10.48
+},
+{
+"word": "comes",
+"start": 10.6,
+"end": 10.72
+},
+{
+"word": "up",
+"start": 10.76,
+"end": 10.8
+},
+{
+"word": "to",
+"start": 10.88,
+"end": 10.96
+},
+{
+"word": "screen,",
+"start": 11.04,
+"end": 11.44
+},
+{
+"word": "and",
+"start": 11.52,
+"end": 11.6
+},
+{
+"word": "Mathews",
+"start": 11.68,
+"end": 12.16
+},
+{
+"word": "cuts",
+"start": 12.24,
+"end": 12.48
+},
+{
+"word": "the",
+"start": 12.52,
+"end": 12.56
+},
+{
+"word": "other",
+"start": 12.64,
+"end": 12.8
+},
+{
+"word": "way.",
+"start": 12.92,
+"end": 13.16
+},
+{
+"word": "Jason",
+"start": 13.28,
+"end": 13.52
+},
+{
+"word": "Burnell",
+"start": 13.6,
+"end": 14.08
+},
+{
+"word": "seals",
+"start": 14.16,
+"end": 14.4
+},
+{
+"word": "off",
+"start": 14.48,
+"end": 14.56
+},
+{
+"word": "the",
+"start": 14.64,
+"end": 14.72
+},
+{
+"word": "help.",
+"start": 14.84,
+"end": 15.08
+},
+{
+"word": "Mathews",
+"start": 15.2,
+"end": 15.6
+},
+{
+"word": "catches",
+"start": 15.68,
+"end": 15.92
+},
+{
+"word": "in",
+"start": 16.0,
+"end": 16.08
+},
+{
+"word": "the",
+"start": 16.12,
+"end": 16.16
+},
+{
+"word": "corner,",
+"start": 16.24,
+"end": 16.64
+},
+{
+"word": "sells",
+"start": 16.8,
+"end": 17.04
+},
+{
+"word": "the",
+"start": 17.12,
+"end": 17.2
+},
+{
+"word": "shot,",
+"start": 17.28,
+"end": 17.6
+},
+{
+"word": "takes",
+"start": 17.68,
+"end": 17.92
+},
+{
+"word": "one",
+"start": 18.0,
+"end": 18.16
+},
+{
+"word": "dribble,",
+"start": 18.24,
+"end": 18.747
+},
+{
+"word": "and",
+"start": 18.853,
+"end": 18.96
+},
+{
+"word": "buries",
+"start": 19.0,
+"end": 19.28
+},
+{
+"word": "the",
+"start": 19.36,
+"end": 19.44
+},
+{
+"word": "three.",
+"start": 19.52,
+"end": 20.04
+},
+{
+"word": "Now",
+"start": 20.32,
+"end": 20.72
+},
+{
+"word": "in",
+"start": 20.84,
+"end": 20.96
+},
+{
+"word": "3D.",
+"start": 21.04,
+"end": 21.96
+},
+{
+"word": "Every",
+"start": 22.0,
+"end": 22.32
+},
+{
+"word": "eye",
+"start": 22.4,
+"end": 22.64
+},
+{
+"word": "goes",
+"start": 22.72,
+"end": 22.96
+},
+{
+"word": "to",
+"start": 23.0,
+"end": 23.04
+},
+{
+"word": "the",
+"start": 23.12,
+"end": 23.2
+},
+{
+"word": "ball",
+"start": 23.28,
+"end": 23.36
+},
+{
+"word": "screen.",
+"start": 23.52,
+"end": 24.04
+},
+{
+"word": "The",
+"start": 24.08,
+"end": 24.24
+},
+{
+"word": "only",
+"start": 24.32,
+"end": 24.48
+},
+{
+"word": "defender",
+"start": 24.56,
+"end": 24.96
+},
+{
+"word": "who",
+"start": 25.0,
+"end": 25.04
+},
+{
+"word": "can",
+"start": 25.12,
+"end": 25.28
+},
+{
+"word": "help",
+"start": 25.36,
+"end": 25.6
+},
+{
+"word": "is",
+"start": 25.68,
+"end": 25.76
+},
+{
+"word": "the",
+"start": 25.84,
+"end": 25.92
+},
+{
+"word": "low",
+"start": 26.04,
+"end": 26.16
+},
+{
+"word": "man,",
+"start": 26.24,
+"end": 26.613
+},
+{
+"word": "and",
+"start": 26.667,
+"end": 26.72
+},
+{
+"word": "Burnell",
+"start": 26.84,
+"end": 27.28
+},
+{
+"word": "seals",
+"start": 27.36,
+"end": 27.6
+},
+{
+"word": "him",
+"start": 27.64,
+"end": 27.68
+},
+{
+"word": "in",
+"start": 27.76,
+"end": 27.84
+},
+{
+"word": "the",
+"start": 27.88,
+"end": 27.92
+},
+{
+"word": "paint.",
+"start": 28.0,
+"end": 28.6
+},
+{
+"word": "Nobody",
+"start": 28.72,
+"end": 29.12
+},
+{
+"word": "is",
+"start": 29.2,
+"end": 29.28
+},
+{
+"word": "left",
+"start": 29.36,
+"end": 29.44
+},
+{
+"word": "to",
+"start": 29.52,
+"end": 29.6
+},
+{
+"word": "guard",
+"start": 29.68,
+"end": 29.76
+},
+{
+"word": "the",
+"start": 29.84,
+"end": 29.92
+},
+{
+"word": "corner,",
+"start": 30.0,
+"end": 30.44
+},
+{
+"word": "and",
+"start": 30.48,
+"end": 30.56
+},
+{
+"word": "the",
+"start": 30.64,
+"end": 30.72
+},
+{
+"word": "shot",
+"start": 30.84,
+"end": 30.96
+},
+{
+"word": "fake",
+"start": 31.04,
+"end": 31.36
+},
+{
+"word": "beats",
+"start": 31.4,
+"end": 31.68
+},
+{
+"word": "the",
+"start": 31.72,
+"end": 31.76
+},
+{
+"word": "late",
+"start": 31.84,
+"end": 32.0
+},
+{
+"word": "closeout.",
+"start": 32.08,
+"end": 32.92
+},
+{
+"word": "One",
+"start": 32.96,
+"end": 33.12
+},
+{
+"word": "screen",
+"start": 33.2,
+"end": 33.44
+},
+{
+"word": "on",
+"start": 33.48,
+"end": 33.52
+},
+{
+"word": "the",
+"start": 33.6,
+"end": 33.68
+},
+{
+"word": "ball.",
+"start": 33.92,
+"end": 34.24
+},
+{
+"word": "One",
+"start": 34.32,
+"end": 34.48
+},
+{
+"word": "seal",
+"start": 34.56,
+"end": 34.8
+},
+{
+"word": "away",
+"start": 34.96,
+"end": 35.12
+},
+{
+"word": "from",
+"start": 35.2,
+"end": 35.28
+},
+{
+"word": "it.",
+"start": 35.48,
+"end": 35.72
+},
+{
+"word": "Follow",
+"start": 35.76,
+"end": 36.08
+},
+{
+"word": "E2A",
+"start": 36.16,
+"end": 36.64
+},
+{
+"word": "for",
+"start": 36.72,
+"end": 36.8
+},
+{
+"word": "more.",
+"start": 36.88,
+"end": 37.4
+},
+{
+"word": "One",
+"start": 37.44,
+"end": 37.6
+},
+{
+"word": "seal.",
+"start": 37.68,
+"end": 38.28
+},
+{
+"word": "One",
+"start": 38.32,
+"end": 38.48
+},
+{
+"word": "shot",
+"start": 38.56,
+"end": 38.72
+},
+{
+"word": "fake.",
+"start": 38.8,
+"end": 39.24
+},
+{
+"word": "A",
+"start": 39.28,
+"end": 39.44
+},
+{
+"word": "wide",
+"start": 39.52,
+"end": 39.76
+},
+{
+"word": "open",
+"start": 39.92,
+"end": 40.08
+},
+{
+"word": "three.",
+"start": 40.16,
+"end": 40.72
+}
+]
+}

@@ -1,0 +1,11 @@
+{"id":"E2A_MILAN_CORNER_SEAL_V001","voice":"/tmp/mil/take_b.mp3","words":"/tmp/mil/words_b.json","script":"template/tactical/episodes/milanspain/script-b.json",
+ "cut":37.25,"end":37.9,"track":"music/cinematic/cine-10.mp3","under":17,"hits":[8.89,14.69,20.2,37.3],
+ "events":[
+  {"id":"hook","type":"HOOK_IMPACT","t":0.05,"rel_db":-16,"visual":"the corner three first, in slow motion"},
+  {"id":"mathews","type":"DECISION_FREEZE","t":8.89,"rel_db":-15,"visual":"freeze: Mathews hiding under the basket"},
+  {"id":"seal","type":"SCREEN_IMPACT","t":14.69,"rel_db":-15,"visual":"freeze: Burnell seals the help"},
+  {"id":"to3d","type":"TACTICAL_TRANSITION","t":20.15,"rel_db":-15,"visual":"cut from the real clip to the 3D breakdown"},
+  {"id":"lowman","type":"THREAT_TAG","t":25.0,"rel_db":-18,"visual":"the low man is marked"},
+  {"id":"corner","type":"SPACE_REVEAL","t":28.72,"rel_db":-17,"visual":"nobody left in the corner"},
+  {"id":"fake","type":"DECISION_FREEZE","sound":"shutter_soft_b","t":30.84,"rel_db":-16,"visual":"the shot fake"},
+  {"id":"end","type":"FINAL_REVEAL","sound":"resolve_sting_final","t":37.3,"rel_db":-11,"visual":"after the last word: the logo"}]}

@@ -1,0 +1,309 @@
+{
+ "dur": 22.75,
+ "fps": 30,
+ "words": "/tmp/mil/words_a.json",
+ "band": {
+  "crop": [
+   135,
+   560,
+   810,
+   740
+  ],
+  "y": 400
+ },
+ "segs": [
+  {
+   "in": 15.4,
+   "out": 16.25,
+   "speed": 0.4,
+   "crop": [
+    150,
+    560,
+    810,
+    740
+   ]
+  },
+  {
+   "in": 16.65,
+   "out": 17.35,
+   "speed": 0.4,
+   "crop": [
+    150,
+    560,
+    810,
+    740
+   ]
+  },
+  {
+   "freeze": 17.35,
+   "dur": 1.325,
+   "crop": [
+    150,
+    560,
+    810,
+    740
+   ]
+  },
+  {
+   "in": 2.6,
+   "out": 3.9,
+   "speed": 0.684,
+   "crop": [
+    100,
+    560,
+    810,
+    740
+   ]
+  },
+  {
+   "freeze": 3.9,
+   "dur": 2.9,
+   "crop": [
+    100,
+    560,
+    810,
+    740
+   ]
+  },
+  {
+   "in": 7.55,
+   "out": 10.25,
+   "speed": 0.771,
+   "crop": [
+    200,
+    560,
+    810,
+    740
+   ]
+  },
+  {
+   "in": 15.4,
+   "out": 16.25,
+   "speed": 0.5,
+   "crop": [
+    40,
+    560,
+    1000,
+    640
+   ]
+  },
+  {
+   "in": 16.65,
+   "out": 17.05,
+   "speed": 0.8,
+   "crop": [
+    40,
+    560,
+    1000,
+    640
+   ]
+  },
+  {
+   "freeze": 17.05,
+   "dur": 4.5,
+   "crop": [
+    40,
+    560,
+    1000,
+    640
+   ]
+  },
+  {
+   "in": 19.25,
+   "out": 21.9,
+   "crop": [
+    150,
+    560,
+    810,
+    740
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": "w:Alec",
+   "t1": 9.95,
+   "at": [
+    465,
+    898
+   ],
+   "text": "PETERS",
+   "color": "gold",
+   "side": "right"
+  },
+  {
+   "t0": "w:Devon",
+   "t1": 9.95,
+   "at": [
+    337,
+    911
+   ],
+   "text": "HALL",
+   "color": "white",
+   "side": "left"
+  },
+  {
+   "t0": "w:Peters back",
+   "t1": 20.15,
+   "at": [
+    65,
+    957
+   ],
+   "text": "PETERS",
+   "color": "gold",
+   "side": "right"
+  },
+  {
+   "t0": "w:Diop's",
+   "t1": 18.25,
+   "at": [
+    980,
+    935
+   ],
+   "text": "DIOP'S MAN",
+   "color": "white",
+   "side": "left"
+  },
+  {
+   "t0": "w:Instead,",
+   "t1": 20.15,
+   "at": [
+    300,
+    1000
+   ],
+   "text": "COLE",
+   "color": "gold",
+   "side": "right"
+  }
+ ],
+ "arrows": [
+  {
+   "t0": "w:back screening",
+   "t1": 18.25,
+   "a": [
+    110,
+    945
+   ],
+   "b": [
+    935,
+    930
+   ],
+   "dash": true,
+   "color": "gold",
+   "draw": 0.6
+  },
+  {
+   "t0": "w:Cole screens",
+   "t1": 20.15,
+   "a": [
+    275,
+    1000
+   ],
+   "b": [
+    110,
+    958
+   ],
+   "color": "gold"
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.05,
+   "t1": 5.15,
+   "lines": [
+    "*SPAIN* PICK & ROLL?"
+   ],
+   "strike": "w:isn't."
+  },
+  {
+   "t0": "w:Then",
+   "t1": 13.45,
+   "lines": [
+    "*BALL* SCREEN"
+   ]
+  },
+  {
+   "t0": "w:Now",
+   "t1": 18.3,
+   "lines": [
+    "WAITING FOR *SPAIN*"
+   ]
+  },
+  {
+   "t0": "w:Instead,",
+   "t1": 20.15,
+   "lines": [
+    "SCREEN THE *SCREENER*"
+   ]
+  },
+  {
+   "t0": "w:Three",
+   "t1": 22.7,
+   "lines": [
+    "*OPEN* THREE"
+   ]
+  }
+ ],
+ "chip": {
+  "t0": "w:Milan",
+  "t1": 22.6,
+  "text": "MILAN vs EFES \u00b7 EUROLEAGUE"
+ },
+ "subs": [
+  [
+   "This",
+   "roll.",
+   "This looks like a\nSpain pick and roll."
+  ],
+  [
+   "It",
+   "works.",
+   "It isn't. And that's\nexactly why it works."
+  ],
+  [
+   "Milan",
+   "Efes.",
+   "Milan against Efes."
+  ],
+  [
+   "First,",
+   "Hall.",
+   "First, Alec Peters\nscreens for Devon Hall."
+  ],
+  [
+   "Then",
+   "up",
+   "Then Ousmane Diop steps up"
+  ],
+  [
+   "and",
+   "Hall.",
+   "and sets the ball\nscreen for Hall."
+  ],
+  [
+   "Now",
+   "Spain:",
+   "Now the whole defense\nis waiting for Spain:"
+  ],
+  [
+   "Peters",
+   "man.",
+   "Peters back screening\nDiop's man."
+  ],
+  [
+   "Instead,",
+   "Peters.",
+   "Instead, Cole\nscreens Peters."
+  ],
+  [
+   "Hall",
+   "wing.",
+   "Hall finds him\non the wing."
+  ],
+  [
+   "Three",
+   "points.",
+   "Three points."
+  ]
+ ]
+}
