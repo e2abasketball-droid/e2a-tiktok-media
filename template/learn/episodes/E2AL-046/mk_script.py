@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""E2AL-046 script source -> script.json (one Nathaniel take, prompt <= 5,000 characters incl. tags).
+Breaking the Run and Jump Press (offence view of E2AL-018 "The Run and Jump Press")."""
+import json, os
+C = 'calm, clear coaching tone'
+E = 'energetic, building intensity, clear'
+O = 'calm, confident, authoritative coaching tone'
+L = [
+ (O, "Breaking the run and jump press. Pressure that changes without warning. Sudden double teams. New assignments. Beat it together, with your eyes and your passes."),
+ (C, "Chapter one. Understanding the run and jump press."),
+ (C, "In E2A Learn eighteen, we built the run and jump. Now we attack it."),
+ (C, "It starts as man-to-man, full court. One defender pushes the dribbler to the sideline. Then a second defender leaves his man and jumps in front of the ball."),
+ (C, "Now two things can happen. A trap: two defenders on the ball. Or a switch: the first defender runs to the man who was left."),
+ (C, "A zone press is a structure. You can see its lines before the inbound. The run and jump hides its plan until the jump. So the key skill is recognition: who left, and who is free right now."),
+ (C, "Chapter two. Initial offensive spacing."),
+ (C, "Width first. Use the court from sideline to sideline. Then depth: one player ahead of the ball, one deep, and one behind it as a safety."),
+ (C, "Now the ball handler has options in every direction: back, up the line, to the middle, and deep."),
+ (C, "When players cluster around the ball, one defender can guard two. The jump is shorter, and the trap is easy. Spread out, and every jump leaves someone open."),
+ (C, "Chapter three. Recognizing a run and jump trigger."),
+ (C, "Defenders jump when the dribbler gives them a signal."),
+ (C, "An uncontrolled dribble up the sideline. The dribbler turning his back to the court. A help defender sprinting toward the ball. Teammates collapsing, so the spacing disappears."),
+ (C, "Every system has its own triggers. Do not memorize a list. Watch for the defender who leaves his man."),
+ (C, "Chapter four. Passing before the trap."),
+ (C, "The jump creates a moment. One defender has left his man, and the trap is not closed yet."),
+ (C, "Keep your head up. When the jumper leaves, his man is free. Pass now, before the second defender arrives."),
+ (C, "Teammates adjust before the trap is complete. The free player shows his hands. Everyone else moves into a new passing lane."),
+ (C, "Chapter five. Attacking defensive assignment changes."),
+ (C, "In a switch, the first defender runs to a new man. While he runs, someone is open."),
+ (C, "Throw the quick diagonal pass forward, away from the running defender."),
+ (C, "If the new defender overplays, cut backdoor behind him."),
+ (C, "Flash to the middle, receive between the defenders, then turn and face forward."),
+ (C, "And keep a weak-side outlet, wide and behind the ball, to reverse it."),
+ (C, "Every pass that goes forward leaves a defender behind the ball."),
+ (C, "Chapter six. Escaping completed traps."),
+ (C, "If the trap closes, stop. Do not dribble out. Pivot legally, keep your pivot foot down, and keep the ball high and strong, away from the hands."),
+ (C, "Teammates come to help. One short outlet behind the trap. One in the middle. One up the line. One deep."),
+ (C, "Read the defenders. Pass to the side that is open, not the one you planned."),
+ (C, "Chapter seven. Maintaining offensive composure."),
+ (C, "Control the pace, but stay aggressive."),
+ (C, "If nobody commits to the ball, advance with the dribble. Take the space."),
+ (C, "If the jumper is coming, pass early."),
+ (C, "If the angle is closed, a retreat dribble creates distance and a new passing lane."),
+ (C, "And when the ball is in trouble, a teammate must flash into the open space."),
+ (C, "Chapter eight. Exploiting numerical advantages."),
+ (C, "A pass out of the trap leaves two defenders behind the ball. Ahead of it, the offense has the numbers."),
+ (C, "Three on two. Fill the lanes, keep the width, and attack the basket. Make a defender commit, then pass. Two on one. Layup."),
+ (C, "No advantage? Do not rush. Pull the ball out and set up your half-court offense."),
+ (C, "Chapter nine. Common mistakes."),
+ (C, "Excessive dribbling. Every dribble gives the jumper time. Pass first."),
+ (C, "Ignoring the approaching defender. Keep your eyes up and see the jump coming."),
+ (C, "Static teammates. Standing still lets the rotation catch up. Move to a new lane."),
+ (C, "Turning away from the court. You lose your passing options, and you invite the trap."),
+ (C, "Forcing difficult passes. A lob over the trap into traffic is a steal. Take the open pass."),
+ (C, "Poor width. Teammates near the ball make the trap easier. Stay wide."),
+ (C, "Rushing after the escape. A quick, contested shot wastes the advantage."),
+ (C, "Chapter ten. Complete game situations."),
+ (E, "Watch them at game speed."),
+ (C, "Possession one. A fast dribble up the sideline, and the jumper leaves. Head up. The early pass finds the free man."),
+ (C, "Possession two. The jump switch. While the first defender runs, the diagonal pass goes forward."),
+ (C, "Possession three. The trap closes. Pivot, ball high. The middle flash, the pass, and three on two."),
+ (O, "Recognize the trigger. Spread the floor. Pass before the trap. Attack the switch. Pivot out of the trap. Read the numbers."),
+ (O, "Beat the run and jump with your eyes, not your dribble. E2A Learn. More than a game."),
+]
+s = {'id': 'E2AL-046', 'title': 'Breaking the Run and Jump Press',
+     'note': 'E2A Learn 046. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index.',
+     'lines': [['tag:' + t, x] for t, x in L]}
+D = os.path.dirname(os.path.abspath(__file__))
+json.dump(s, open(os.path.join(D, 'script.json'), 'w'), indent=1, ensure_ascii=False)

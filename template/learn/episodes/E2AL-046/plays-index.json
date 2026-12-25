@@ -1,0 +1,427 @@
+{
+ "e2al46-switch": {
+  "title": "The jump switch: D2 jumps, D1 runs to O2",
+  "duration": 8.965,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "switch": 3.685,
+   "retreat": 4.955,
+   "back": 6.455,
+   "back_c": 6.915,
+   "end": 8.965
+  },
+  "flags": {}
+ },
+ "e2al46-trap": {
+  "title": "The trap: D1 stays, two defenders on the ball",
+  "duration": 8.173,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "trap": 4.655,
+   "trapset": 5.055,
+   "pivot": 5.055,
+   "back": 6.055,
+   "back_c": 6.873,
+   "end": 8.173
+  },
+  "flags": {}
+ },
+ "e2al46-turn": {
+  "title": "Trigger: the dribbler turns his back (change of direction)",
+  "duration": 7.905,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "cross": 3.105,
+   "jump": 3.625,
+   "switch": 3.975,
+   "retreat": 5.455,
+   "stop": 5.105,
+   "end": 7.905
+  },
+  "flags": {}
+ },
+ "e2al46-spacing": {
+  "title": "Width and depth: options back, up the line, middle and deep",
+  "duration": 6.505,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 3.305,
+   "options": 2.905,
+   "end": 6.505
+  },
+  "flags": {}
+ },
+ "e2al46-cluster": {
+  "title": "Mistake: clustering around the ball",
+  "duration": 6.255,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 2.705,
+   "trap": 3.905,
+   "stop": 3.855,
+   "trapset": 4.255,
+   "end": 6.255
+  },
+  "flags": {
+   "mistake": "clustered"
+  }
+ },
+ "e2al46-early": {
+  "title": "Pass before the trap: the jumper leaves, O2 is free, the pass goes now",
+  "duration": 10.02,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 2.795,
+   "beat": 4.025,
+   "beat_c": 4.77,
+   "early": 4.025,
+   "attack": 5.12,
+   "end": 10.02
+  },
+  "flags": {}
+ },
+ "e2al46-sw-diag": {
+  "title": "Switch: while D1 runs, the diagonal pass goes forward",
+  "duration": 11.094,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "switch": 3.685,
+   "diag": 4.805,
+   "diag_c": 6.044,
+   "beat": 4.805,
+   "attack": 6.394,
+   "end": 11.094
+  },
+  "flags": {}
+ },
+ "e2al46-sw-back": {
+  "title": "Switch: the new defender overplays, O2 cuts backdoor",
+  "duration": 11.246,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "switch": 3.685,
+   "backdoor": 4.885,
+   "bd": 5.235,
+   "bd_c": 6.019,
+   "beat": 5.235,
+   "two_on_one": 6.569,
+   "two_on_one_c": 7.55,
+   "layup": 9.646,
+   "layup_in": 10.046,
+   "gather": 9.048,
+   "end": 11.246
+  },
+  "flags": {}
+ },
+ "e2al46-sw-mid": {
+  "title": "Switch: O5 flashes to the middle, between the defenders",
+  "duration": 12.729,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "switch": 3.685,
+   "middle": 4.955,
+   "middle_c": 5.705,
+   "beat": 4.955,
+   "turn": 5.855,
+   "attack": 6.505,
+   "ahead": 7.705,
+   "ahead_c": 8.35,
+   "drive": 8.7,
+   "end": 12.729
+  },
+  "flags": {}
+ },
+ "e2al46-sw-rev": {
+  "title": "Switch: back to the outlet, reverse to the weak side",
+  "duration": 13.121,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "switch": 3.685,
+   "retreat": 4.955,
+   "back": 6.255,
+   "back_c": 6.715,
+   "reverse": 7.265,
+   "reverse_c": 8.221,
+   "attack": 8.621,
+   "end": 13.121
+  },
+  "flags": {}
+ },
+ "e2al46-esc-back": {
+  "title": "Escape the trap: pivot, ball high, back to the outlet, reverse",
+  "duration": 11.767,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "trap": 4.655,
+   "trapset": 5.055,
+   "pivot": 5.055,
+   "back": 5.555,
+   "back_c": 6.373,
+   "reverse": 6.823,
+   "reverse_c": 7.967,
+   "beat": 6.823,
+   "attack": 8.317,
+   "end": 11.767
+  },
+  "flags": {}
+ },
+ "e2al46-esc-mid": {
+  "title": "Escape the trap: middle flash, three on two, two on one, layup",
+  "duration": 16.528,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "trap": 4.655,
+   "trapset": 5.055,
+   "pivot": 5.055,
+   "middle": 5.905,
+   "middle_c": 6.728,
+   "beat": 5.905,
+   "attack": 7.578,
+   "three_two": 8.928,
+   "commit": 10.978,
+   "commit_c": 11.692,
+   "two_on_one": 12.192,
+   "two_on_one_c": 13.43,
+   "layup": 14.928,
+   "layup_in": 15.328,
+   "gather": 14.33,
+   "end": 16.528
+  },
+  "flags": {}
+ },
+ "e2al46-advance": {
+  "title": "Nobody commits: advance with a controlled dribble",
+  "duration": 7.305,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "half": 5.505,
+   "end": 7.305
+  },
+  "flags": {}
+ },
+ "e2al46-retreat": {
+  "title": "Angle closed: retreat dribble, O3 flashes into the open space",
+  "duration": 11.168,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "switch": 3.685,
+   "retreat": 4.955,
+   "flash": 4.905,
+   "newlane": 6.368,
+   "newlane_c": 6.968,
+   "attack": 7.768,
+   "end": 11.168
+  },
+  "flags": {}
+ },
+ "e2al46-organize": {
+  "title": "No advantage: pull the ball out, set up the half-court offence",
+  "duration": 13.725,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 2.735,
+   "beat": 4.025,
+   "beat_c": 4.77,
+   "pullout": 5.12,
+   "settle": 8.77,
+   "end": 13.725
+  },
+  "flags": {}
+ },
+ "e2al46-m-dribble": {
+  "title": "Mistake: excessive dribbling",
+  "duration": 9.555,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 4.755,
+   "trap": 7.205,
+   "trapset": 7.605,
+   "stop": 7.155,
+   "end": 9.555
+  },
+  "flags": {
+   "mistake": "over-dribble"
+  }
+ },
+ "e2al46-m-ignore": {
+  "title": "Mistake: ignoring the approaching defender",
+  "duration": 7.105,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "trap": 4.655,
+   "trapset": 5.055,
+   "end": 7.105
+  },
+  "flags": {
+   "mistake": "head-down"
+  }
+ },
+ "e2al46-m-static": {
+  "title": "Mistake: static teammates",
+  "duration": 7.805,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "trap": 4.655,
+   "trapset": 5.055,
+   "end": 7.805
+  },
+  "flags": {
+   "mistake": "static"
+  }
+ },
+ "e2al46-m-turn": {
+  "title": "Mistake: turning away from the court",
+  "duration": 7.205,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "trap": 4.655,
+   "trapset": 5.055,
+   "end": 7.205
+  },
+  "flags": {
+   "mistake": "turn-away"
+  }
+ },
+ "e2al46-m-force": {
+  "title": "Mistake: forcing a difficult pass",
+  "duration": 9.095,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "stop": 4.605,
+   "trap": 4.655,
+   "trapset": 5.055,
+   "steal": 5.855,
+   "steal_c": 6.295,
+   "end": 9.095
+  },
+  "flags": {
+   "mistake": "forced-pass"
+  }
+ },
+ "e2al46-m-rush": {
+  "title": "Mistake: rushing after the escape",
+  "duration": 10.22,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 2.735,
+   "beat": 4.025,
+   "beat_c": 4.77,
+   "attack": 5.12,
+   "shot": 7.97,
+   "rim": 9.02,
+   "rush": 7.97,
+   "end": 10.22
+  },
+  "flags": {
+   "mistake": "rushed-shot"
+  }
+ }
+}
