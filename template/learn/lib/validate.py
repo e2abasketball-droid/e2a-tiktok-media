@@ -9,7 +9,7 @@ Checks (sampled at 50 Hz):
   ball chain    holds / passes / shots are contiguous in time, a pass leaves the player who holds the ball and is caught
                 by its receiver, nobody passes or shoots without the ball, nothing after a shot
   pass geometry a pass starts within 1.2 m of the passer and ends within 1.3 m of the receiver (catch point = body)
-  zone shape    (zone plays) X5 stays in the interior (|x| <= 3.1, y <= 4.6) except when it steps up to the high post
+  zone shape    (zone plays; 3-2 and 1-3-1 variants below) X5 stays in the interior (|x| <= 3.1, y <= 4.6) except when it steps up to the high post
   claims        'open' claims: nearest defender >= min metres at the mark
   python3 learn/lib/validate.py tactical/plays/e2al-*.json [--json report.json]
 """
@@ -116,6 +116,10 @@ def check_play(pl):
     # (E2AL-002) zone checks stop at the ring contact of a missed shot that is rebounded (box-outs, outlet, transition)
     rebs = [e for e in ev if e['type'] == 'reb']
     zone_end = rebs[0]['t0'] if rebs else 1e9
+    # (E2AL-013, additive) an interception ends the zone possession too
+    steals = [e for e in ev if e['type'] == 'pass' and e.get('intercept')]
+    if steals:
+        zone_end = min(zone_end, steals[0]['t0'])
     bad = []
     for e in ev:
         if e['type'] == 'pass':
@@ -129,8 +133,12 @@ def check_play(pl):
     ck('passes: realistic ball speed 3-16 m/s, from passer to receiver', not bad, str(bad))
     if pl.get('zone') and pl['zone'].get('type', '2-3') == '2-3':
         x5 = [p for i, p in enumerate(P['X5'])]
-        bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < zone_end and (abs(p[0]) > 3.1 or p[1] > 4.7)]
-        ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)', not bad, str(bad[:3]))
+        # (E2AL-029, additive, opt-in) play['x5RotateAt'] = time from which the middle defender is allowed to leave the
+        # interior because a SCREEN took the low defender out of the play (he has to cover the corner / wing): the
+        # rotation the screen forces. Before that time the normal rule applies.
+        x5_end = min(zone_end, pl.get('x5RotateAt', 1e9))
+        bad = [round(ts[i], 2) for i, p in enumerate(x5) if ts[i] < x5_end and (abs(p[0]) > 3.1 or p[1] > 4.7)]
+        ck('zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)' + (' until the forced rotation' if 'x5RotateAt' in pl else ''), not bad, str(bad[:3]))
         top = [i for i in range(len(ts)) if ts[i] < zone_end and min(P['X1'][i][1], P['X2'][i][1]) < max(P['X3'][i][1], P['X4'][i][1]) - 0.3]
         ck('zone: top line never behind the low line', not top, str([round(ts[i], 2) for i in top[:3]]))
     if pl.get('zone') and pl['zone'].get('type') == '3-2':
@@ -141,6 +149,109 @@ def check_play(pl):
         rim = (0.0, 1.575)
         bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.6]
         ck('3-2 zone: a defender always near the rim (<= 2.6 m)', not bad, str(bad[:3]))
+    if pl.get('zone') and pl['zone'].get('type') == '1-3-1':
+        # (E2AL-013, additive) 1-3-1 zone: the baseline defender stays low (y <= 3.4 m: both corners, the block, the
+        # rim) and somebody protects the rim (<= 2.6 m) while the ball is outside; the middle stays between the elbows'
+        # band (|x| <= 3.7 m, 1.8 <= y <= 6.8 m: high post, ball-side post, never on the perimeter)
+        # opt-in variation (play['x5StepUp'], Play131.x5_stepup = True): the baseline defender steps up to the high post (<= 4.4 m)
+        lim5 = 4.4 if pl.get('x5StepUp') else 3.4
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and P['X5'][i][1] > lim5]
+        ck(f'1-3-1 zone: the baseline defender stays low (y <= {lim5} m)', not bad, str(bad[:3]))
+        rim = (0.0, 1.575)
+        # the 1-3-1 accepts a short gap while the baseline defender and the weak wing swap the job (ball reversal, skip):
+        # no stretch longer than 0.8 s without a defender within 3.0 m of the rim
+        run, worst = 0.0, (0.0, None)
+        for i in range(len(ts)):
+            if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 3.0:
+                run += 0.02
+                if run > worst[0]:
+                    worst = (run, round(ts[i], 2))
+            else:
+                run = 0.0
+        ck('1-3-1 zone: the rim is never empty for more than 0.8 s (defender <= 3.0 m)', worst[0] <= 0.8, f'longest gap {worst[0]:.2f} s ending {worst[1]}')
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and (abs(P['X3'][i][0]) > 3.7 or not 1.8 <= P['X3'][i][1] <= 6.8)]
+        ck('1-3-1 zone: the middle defender stays in the middle band', not bad, str(bad[:3]))
+    if pl.get('zone') and pl['zone'].get('type') == '2-1-2':
+        # (E2AL-057, additive) 2-1-2 zone: the two lows stay low (y <= 3.6 m: blocks, corners, rim), the central defender
+        # stays in the middle band (|x| <= 3.2 m, 1.2 <= y <= 5.7 m: high post, mid-post, ball-side block, never on the
+        # perimeter) and the rim is never empty for more than 0.8 s (a defender within 2.8 m) while the ball is outside
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and max(P['X3'][i][1], P['X4'][i][1]) > 3.6
+               and not pl.get('lowStepUp')]
+        ck('2-1-2 zone: both low defenders stay low (y <= 3.6 m)', not bad, str(bad[:3]))
+        bad = [round(ts[i], 2) for i in range(len(ts)) if ts[i] < zone_end and (abs(P['X5'][i][0]) > 3.2 or not 1.2 <= P['X5'][i][1] <= 5.7)]
+        ck('2-1-2 zone: the central defender stays in the middle band', not bad, str(bad[:3]))
+        rim = (0.0, 1.575)
+        run, worst = 0.0, (0.0, None)
+        for i in range(len(ts)):
+            if ts[i] < zone_end and min(dist(P[x][i], rim) for x in DEF) > 2.8:
+                run += 0.02
+                if run > worst[0]:
+                    worst = (run, round(ts[i], 2))
+            else:
+                run = 0.0
+        ck('2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)', worst[0] <= 0.8 or pl.get('rimOpenTaught'),
+           f'longest gap {worst[0]:.2f} s ending {worst[1]}')
+    # SYS-1 (13 Dec 2026, owner QA): offensive three seconds (FIBA OBR 2026 art. 26). An attacker is "inside" when his centre
+    # is within 0.15 m of the restricted area (|x| <= 2.60, y <= 5.95; full court: the basket he attacks). The count runs only
+    # while the offence controls the ball (first ball event -> first shot / layup / defensive possession); it pauses while a
+    # shot or layup gesture is under way (t0 - 0.6 -> release) and while the player himself dribbles towards the rim; it resets
+    # when he leaves the zone or at a shot. FAIL above 2.8 s.
+    ctrl0 = min([e['t0'] if 't0' in e else e['from'] for e in pl['ball']] or [0.0])
+    ends = [e['t0'] for e in pl['ball'] if e['type'] in ('shot', 'layup', 'miss')]
+    ends += [e['from'] for e in pl['ball'] if e['type'] == 'hold' and e['player'] in DEF]
+    ctrl1 = min(ends) if ends else D
+    gest = [(e['t0'] - 0.6, e['t0']) for e in pl['ball'] if e['type'] in ('shot', 'layup', 'miss')]
+    full = pl.get('court') == 'full'
+
+    def in_zone(p):
+        if abs(p[0]) > 2.60:
+            return False
+        return p[1] <= 5.95 or (full and p[1] >= 28.0 - 5.95)
+
+    t3 = []
+    for k in OFF:
+        run = best = 0.0
+        b0 = start = None
+        for i, t in enumerate(ts):
+            if t < ctrl0 or t > ctrl1:
+                run, start = 0.0, None
+                continue
+            p = P[k][i]
+            if not in_zone(p):
+                run, start = 0.0, None
+                continue
+            if start is None:
+                start = t
+            paused = any(a <= t <= b for a, b in gest)
+            if not paused and holder_at(pl, t) == k and i + 1 < len(ts):
+                hold = [e for e in pl['ball'] if e['type'] == 'hold' and e['player'] == k and e['from'] - 1e-6 <= t <= e['to'] + 1e-6]
+                rim = (0.0, 1.575) if not full or p[1] < 14 else (0.0, 28.0 - 1.575)
+                paused = bool(hold and hold[0].get('dribble')) and dist(P[k][i + 1], rim) < dist(p, rim) - 1e-4
+            if not paused:
+                run += 0.02
+            if run > best:
+                best, b0 = run, start
+        if best > 2.8:
+            t3.append(f'{k} {best:.2f} s from {b0:.2f}')
+        elif best > 0:
+            t3.append(f'{k} max {best:.2f}')
+    bad3 = [x for x in t3 if ' from ' in x]
+    ck('three seconds (FIBA art. 26, <= 2.8 s in the restricted area)', not bad3, '; '.join(bad3) or ', '.join(t3) or '0')
+    # SYS-2 (13 Dec 2026): pass apex as V3.3 draws it (pure ballistic: apex = z_chord + g*T^2/8; V3.3 ignores ev.arc)
+    full = pl.get('court') == 'full'
+    hi = []
+    for e in pl['ball']:
+        if e['type'] != 'pass' or e.get('style') == 'handoff':
+            continue
+        T = e['t1'] - e['t0']
+        if e.get('style') == 'overhead' or e.get('arc'):
+            z_chord, z_cap = 2.25 if e.get('style') == 'overhead' else 1.30, min(e.get('arc') or 3.0, 4.0 if full else 3.4)
+        else:
+            z_chord, z_cap = 1.30, 2.4
+        apex = z_chord + 9.81 * T * T / 8.0
+        if apex > z_cap + 0.02:
+            hi.append(f"{e['from']}>{e['to']} {e['t0']:.2f}s apex {apex:.2f} > {z_cap:.2f} m")
+    ck('pass apex (V3.3 ballistic <= authorised arc, 3.4 m half / 4.0 m full, 2.4 m chest)', not hi, '; '.join(hi[:4]) or 'ok')
     for c in pl.get('claims', []):
         if c.get('type') == 'open':
             t = pl['marks'][c['at']]
