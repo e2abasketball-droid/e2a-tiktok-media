@@ -20,11 +20,15 @@ const Pin: React.FC<{a: any; c: any; since: number; left: number}> = ({a, c, sin
   if (!q.visible || q.x < 0 || q.x > c.W || q.y < 0 || q.y > c.H) return null;
   const size = (a.size ?? 40) * c.u, age = since, k = Math.min(eo(age / 0.25), eo(left / 0.2));
   const tone = a.tone === 'tagRed' ? 'red' : a.tone === 'tag' ? 'white' : a.tone ?? 'gold', bg = tone === 'red' ? '#E5483A' : tone === 'white' ? 'rgba(255,255,255,0.95)' : '#C9A24D', fg = tone === 'red' ? '#FFFFFF' : '#0B1C3D';
-  const ty = Math.max(c.safe.y0 + size * 1.5, q.y + (a.dy ?? -30) * c.u), lead = Math.abs(q.y - ty);
+  // E2AL-056: keep the whole label inside the frame and under the chapter tag / top badges (a player near the top edge on a close
+  // camera pushed it under the '01 THE DEFENSIVE PROBLEM' tag and off the left edge). Estimated box: Inter 900 caps ~0.68 em per glyph.
+  const boxW = String(a.text).length * size * 0.68 + 32 * c.u, boxH = size * 1.25 + 12 * c.u, mx = 24 * c.u;
+  const ty = Math.max(c.safe.y0 + size * 1.5, 124 * c.u + boxH, q.y + (a.dy ?? -30) * c.u), lead = Math.abs(q.y - ty);
+  const lx = Math.min(c.W - mx - boxW / 2, Math.max(mx + boxW / 2, q.x));
   return (
     <>
       <div style={{position: 'absolute', left: q.x - 1.5, top: Math.min(q.y, ty), width: 3 * c.u, height: lead * eo(age / 0.25), background: bg, opacity: k * 0.9}} />
-      <div style={{position: 'absolute', left: q.x, top: ty, transform: `translate(-50%, -100%) scale(${0.85 + 0.15 * eo(age / 0.25)})`, opacity: k,
+      <div style={{position: 'absolute', left: lx, top: ty, transform: `translate(-50%, -100%) scale(${0.85 + 0.15 * eo(age / 0.25)})`, opacity: k,
         fontFamily: 'Inter, sans-serif', fontWeight: 900, fontSize: size, letterSpacing: 1.5, color: fg, background: bg, padding: '6px 16px', borderRadius: 10, whiteSpace: 'nowrap', boxShadow: '0 8px 24px rgba(0,0,0,0.45)'}}>{a.text}</div>
     </>
   );
