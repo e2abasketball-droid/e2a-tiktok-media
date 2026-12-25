@@ -352,12 +352,17 @@ const Name: React.FC<{s: Extract<LearnItem, {type: 'name'}>; age: number; dur: n
   const o = fade(age, dur, 0.35, 0.4);
   const u = easeOut(age / 0.5);
   const c = toneCol(s.tone);
+  // E2AL-032: long titles ("BASELINE MOVEMENT", "TOO MUCH ATTENTION") ran 900+ px into the court (its left baseline corner is at
+  // x ~760 with the CAM_LEFT name cameras) and over the cutter. Anton caps ~0.455 em + 3 px spacing per char: shrink to fit 640 px
+  // (not under 60 px), then wrap inside 660 px; very long titles start a little higher (two lines stay over the stands). Short titles
+  // keep 112 px at top 150 as before.
+  const fs = Math.max(60, Math.min(112, Math.floor((640 / Math.max(1, s.text.length) - 3) / 0.455))), top = fs < 80 ? 120 : 150;
   return (
-    <div style={{position: 'absolute', left: 64, top: 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
+    <div style={{position: 'absolute', left: 64, top, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
       <div style={{font: `700 20px ${INTER}`, letterSpacing: 8, color: c, marginBottom: 6}}>{s.kicker ?? 'COVERAGE'}</div>
-      <div style={{font: `400 112px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{s.text}</div>
-      <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: '14px 0 10px'}} />
-      {s.sub && <div style={{font: `600 26px ${INTER}`, color: 'rgba(255,255,255,0.9)', letterSpacing: 1, maxWidth: 640, textShadow: '0 2px 10px rgba(0,0,0,0.6)'}}>{s.sub}</div>}
+      <div style={{font: `400 ${fs}px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, maxWidth: 660, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{s.text}</div>
+      <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: fs < 80 ? '8px 0 6px' : '14px 0 10px'}} />
+      {s.sub && <div style={{font: `600 ${fs < 80 ? 22 : 26}px ${INTER}`, color: 'rgba(255,255,255,0.9)', letterSpacing: 1, maxWidth: 640, textShadow: '0 2px 10px rgba(0,0,0,0.6)'}}>{s.sub}</div>}
     </div>
   );
 };
