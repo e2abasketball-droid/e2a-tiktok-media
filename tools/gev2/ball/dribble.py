@@ -235,7 +235,7 @@ class Dribble:
                 break
             for th in np.arange(0, 2 * np.pi, np.pi / 8) if r > 0 else (0.0,):
                 sh = np.array([np.cos(th), np.sin(th), 0.0]) * r
-                g = min(float((seg_dist(P0 + sh, x, y)[0] - rad - R).min()) for x, y, rad in near)
+                g = min((float((seg_dist(P0 + sh, x, y)[0] - rad - R).min()) for x, y, rad in near), default=9.0)   # no leg near the path: clear
                 g = min(g, want) - max([0.0] + [float(np.linalg.norm(d + sh)) - ln - 0.01 for d, ln in ends])
                 g -= through(sh) if wide and g > min(best[0], want - 1e-6) else 0.0
                 if g > best[0] + 1e-4:
