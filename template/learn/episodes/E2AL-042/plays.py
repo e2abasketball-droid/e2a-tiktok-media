@@ -212,7 +212,7 @@ def decoy(pid, title):
     p.mark('flash', e1 - 0.9)
     rel = r3(fl - 0.35)
     p.hold_to(rel)
-    c2 = pass_tri(p, 'O3', 'O5', rel, {'X5': (-3.3, 6.6), 'X3': (-1.75, 2.45), 'X4': (0.6, 2.3)}, mark='p_elbow', past=['X5'])
+    c2 = pass_tri(p, 'O3', 'O5', rel, {'X5': (-2.9, 7.1), 'X3': (-1.75, 2.45), 'X4': (0.6, 2.3)}, mark='p_elbow', past=['X5'])
     p.lmove('X5', c2 - 0.05, [(-2.75, 6.3)], 'closeout', tag='closes out late')
     shoot(p, 'O5', c2, wait=0.6, claim=0.95, says='three on three: the elbow is open')
     chasers(p, c2 + 1.6)
@@ -304,7 +304,7 @@ def tslip(pid, title, game=False):
     tc = p.catch_on_run('O1', p.m['O1'].t, fin, 1.6)
     c = p.lead_pass('O3', 'O1', tc, style='bounce', mark='p_slip')
     p.layup('O1', c, finish=fin)
-    p.lmove('X4', c - 0.45, [(1.2, 2.4)], 'shuffle', tag='helps late')
+    p.lmove('X4', c - 0.45, [(0.85, 2.25)], 'shuffle', tag='helps late')
     p.breaks(go, c + 1.0, 'late switch: both chasers go with the cutter, the screener slips')
     p.chase('X1', 'O1', 0.0, go + 0.1, [(0.0, 'deny')], avoid=AV['X1'])
     p.lmove('X1', go + 0.15, [(3.8, 5.3)], 'shuffle', tag='jumps at the cutter too')
@@ -398,7 +398,7 @@ def hp_base(p, pre=0.0, spots=None):
     above the play, the triangle's middle is empty - catch, face up"""
     fl = p.lmove('O5', pre + 0.5, [(1.6, 3.8), (0.0, HP_Y)], 'cut', tag='flashes to the high post')
     p.mark('flash', pre + 0.5)
-    c = pass_tri(p, 'O3', 'O5', fl - 0.3, {'X5': (-1.6, 5.8), 'X3': (-1.6, 2.45), 'X4': (1.4, 2.4), **(spots or {})}, mark='p_hp', past=['X5'],
+    c = pass_tri(p, 'O3', 'O5', fl - 0.3, {'X5': (-1.85, 5.3), 'X3': (-1.6, 2.45), 'X4': (1.4, 2.4), **(spots or {})}, mark='p_hp', past=['X5'],
                  react={'X5': 0.3})
     triple(p, 'O5', c, 0.9)
     return c
@@ -431,7 +431,7 @@ def hp_baseline(pid, title, game=False):
     """read 2: the low defender on the ball side (X3) steps up to the high post - O4 cuts along the baseline behind him,
     bounce pass, layup; X4 (rim) helps late"""
     p, pre = hp_new(pid, title, game)
-    c = hp_base(p, pre, {'X3': (-1.55, 5.2), 'X5': (-2.15, 5.95)})     # X3 reads the entry pass and steps up to the high post
+    c = hp_base(p, pre, {'X3': (-1.55, 5.2), 'X5': (-2.4, 5.5)})     # X3 reads the entry pass and steps up to the high post
     p.lmove('O4', c - 0.1, [(-5.2, 0.9), (-3.4, 0.85)], 'cut', tag='baseline cut')
     p.mark('step', c + 0.3)
     fin = (-0.6, 1.3)
@@ -526,7 +526,7 @@ def pnr(pid, title):
     d0 = t_set + 0.3
     e = p.dribble('O3', d0, d0 + 2.6, [(1.7, 8.9), (2.9, 7.0), (3.1, 5.0)], 'run', mark='drive')
     p.lmove('X5', d0 + 0.25, [(0.8, 7.3), (1.7, 6.5), (2.0, 5.4)], 'run', tag='over the screen, with the ball')
-    p.lmove('X4', d0 + 0.8, [(2.35, 3.8)], 'run', tag='steps up to the ball')
+    p.lmove('X4', d0 + 0.8, [(2.6, 3.5)], 'run', tag='steps up to the ball')
     p.m['O5'].hold(e - 1.1)
     p._screen_body('O5')['t_off'] = r3(e - 1.15)
     rl = p.lmove('O5', e - 1.05, [(0.6, 6.4), (0.4, 3.6)], 'cut', tag='rolls')
