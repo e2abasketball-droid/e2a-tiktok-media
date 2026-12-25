@@ -106,7 +106,7 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
 };
 
 export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall', 'pressLine'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -277,6 +277,13 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       const k = g.globalAlpha; g.globalAlpha = k * op * rise;
       path(g, pts, prog, {color, width: 0.34, head: 0});
       path(g, pts, prog, {color: WHITE, width: 0.05, head: 0});
+      g.globalAlpha = k;
+      return;
+    }
+    case 'pressLine': {
+      // E2AL-049 (port of rules3d pressLine): a straight floor line a -> b drawn over o.draw s, no arrow head
+      const k = g.globalAlpha; g.globalAlpha = k * (o.opacity ?? 0.95) * eo(age / 0.2);
+      path(g, [o.a, o.b], o.draw ? clamp01(age / o.draw) : 1, {color: col(o.color, GOLD), width: o.width ?? 0.12, ribbon: true, arrow: false});
       g.globalAlpha = k;
       return;
     }
