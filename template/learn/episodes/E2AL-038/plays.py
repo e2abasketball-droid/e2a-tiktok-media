@@ -204,7 +204,7 @@ def p1(pid='e2al38-p1', watch=False):
         # V2 (C-038-1): the rim runner does not get the ball, so he finishes OUTSIDE the lane (ball-side block)
         p.run('O5', c + 0.1, [(0.4, 12.0), (0.9, 4.6), (2.85, 3.0)], vmax=5.6, tag='rim run')
         p.run('O2', c + 0.15, [(-5.4, 14.0), (-5.4, 6.4)], vmax=5.6)
-        p.run('O3', c + 0.3, [(-1.4, 15.0), (4.2, 5.2), (6.3, 1.8)], vmax=5.6, tag='corner')
+        p.run('O3', c + 0.3, [(-1.4, 15.0), (4.4, 5.2), (6.95, 1.6)], vmax=5.6, tag='corner')   # gev2 remake: behind the corner line (was 6.3, inside)
         p.run('O4', c + 0.7, [(0.8, 15.0), (-0.3, 9.4)], vmax=5.0, kind='run', tag='trailer')
         p.guard('X4', 'O5', c + 3.6)
         p.guard('X3', 'O2', c + 3.2)
@@ -255,7 +255,7 @@ def c4_hold():
     (they still score), the trailer D2 arrives"""
     p = _two_on_one('e2al38-c4-hold', 'E2AL-038 two on one: fake, drop, contest')
     p.spot('X1', 0.0, (0.2, 5.6), vmax=5.0)
-    e = p.drive('O1', 0.0, [(0.4, 11.0), (0.3, 8.2)], vmax=5.2, mark='push')
+    e = p.drive('O1', 0.0, [(0.4, 11.0), (0.3, 8.75)], vmax=5.2, mark='push')   # gev2 remake: picks up 0.6 m off the arc (was on it)
     p.mark('fake', e - 0.75)
     p.mode('X1', 'spot', e - 0.75, at=(0.3, 6.6), vmax=4.0, tau=0.18)
     p.mode('X1', 'spot', e - 0.25, at=(1.6, 3.9), vmax=4.6, tau=0.25)
@@ -428,7 +428,7 @@ def p3(pid='e2al38-p3', mistake=None):
     p.sprint('X3', 0.2, (-2.8, 5.6))
     p.sprint('X5', 0.35, (0.4, 9.8) if mistake != 'trailer' else (0.6, 4.4))
     e = p.drive('O1', 0.2, [(1.4, 14.0), (3.6, 9.0)], vmax=5.0, mark='push')
-    p.run('O2', 0.1, [(5.4, 12.0), (6.4, 4.0), (6.6, 1.3)], vmax=5.6, tag='corner runner')
+    p.run('O2', 0.1, [(5.4, 12.0), (6.5, 4.0), (6.95, 1.3)], vmax=5.6, tag='corner runner')   # gev2 remake: was 6.6 = on the line
     p.run('O3', 0.15, [(-5.0, 12.0), (-5.2, 6.8)], vmax=5.6)
     # V2 (C-038-1): the rim run ends on the right block OUTSIDE the lane (was (-1.4, 3.2): 10-11 s inside)
     p.run('O5', 0.25, [(-0.8, 12.0), (0.4, 4.6), (2.85, 3.0)], vmax=5.6, tag='rim run')
@@ -486,7 +486,7 @@ def c9_drag():
     """from emergency spots to the half-court defense: the defenders leave their emergency spots for their own men
     (talk, point), then an early drag screen O5 for O1: D5 calls it and drops (normal coverage), D1 goes over."""
     p = setup_tr('e2al38-c9-drag', 'E2AL-038 into the half-court defense: early ball screen',
-                 off={'O1': (0.6, 16.6), 'O2': (-5.4, 9.8), 'O3': (6.3, 1.8), 'O4': (-5.8, 2.2), 'O5': (-1.6, 19.0)},
+                 off={'O1': (0.6, 16.6), 'O2': (-5.4, 9.8), 'O3': (6.95, 1.6), 'O4': (-6.95, 1.6), 'O5': (-1.6, 19.0)},   # gev2 remake: corners behind the line (were 6.3 / 5.8)
                  deff={'X1': (0.5, 13.6), 'X2': (-1.6, 4.4), 'X3': (2.2, 3.4), 'X4': (-0.4, 2.6), 'X5': (1.2, 11.2)}, ball='O1')
     p.change(0.0, 'transition (emergency spots)', by='O1')
     p.recognize(0.0, {k: 0.0 for k in ('X1', 'X2', 'X3', 'X4', 'X5')})

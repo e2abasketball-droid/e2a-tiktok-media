@@ -131,6 +131,7 @@ def main():
     over = json.loads(a.overrides)
     eshots = []
     pins = []
+    freezes = []
     for i in sel:
         s = shots[i]
         pl = plays[s['play']]
@@ -149,6 +150,10 @@ def main():
         for it in s.get('screen', []) or []:
             if it.get('type') == 'pin':
                 pins.append((len(eshots), start[i] / fps + it.get('from', 0), start[i] / fps + min(it.get('to', dur), dur), it))
+            elif it.get('type') == 'freeze':   # E2AL-059: freeze stamp = Learn 2D item (the motion freeze itself is in remap)
+                freezes.append({'type': 'freeze', 'from': round(start[i] / fps + it.get('from', 0), 4),
+                                'to': round(start[i] / fps + min(it.get('to', dur), dur), 4), 'label': it.get('label', 'FREEZE'),
+                                **{k: it[k] for k in ('tone', 'labelTop') if k in it}})   # 038: V2 navy plate
             else:
                 screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
@@ -169,7 +174,7 @@ def main():
     off = start[sel[0]] / fps
     end_t = ends[sel[-1]] / fps
     items = []
-    for it in learn:
+    for it in learn + freezes:
         if it['to'] <= off or it['from'] >= end_t:
             continue
         x = json.loads(json.dumps(it))
