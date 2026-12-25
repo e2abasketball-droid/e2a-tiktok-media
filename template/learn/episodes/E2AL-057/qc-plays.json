@@ -1,0 +1,1692 @@
+{
+ "pass": 281,
+ "total": 281,
+ "checks": [
+  {
+   "play": "e2al57-c5-good",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-good",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c5-late",
+   "check": "claim 'the late low: open corner three' (O4 open >= 2.4 m)",
+   "pass": true,
+   "info": "3.43 m"
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-short",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c5-static",
+   "check": "claim 'the middle stayed high: post catch' (O5 open >= 1.0 m)",
+   "pass": true,
+   "info": "1.86 m"
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-cut",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-deny",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-hilo",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c6-kick",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-fast",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-skip",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c7-slow",
+   "check": "claim 'the rotation waited for the catch' (O3 open >= 2.4 m)",
+   "pass": true,
+   "info": "3.58 m"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-c8-bad",
+   "check": "claim 'nobody took the middle crasher' (O5 open >= 0.75 m)",
+   "pass": true,
+   "info": "1.50 m"
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-c8-reb",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-cmp-212",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "zone: X5 stays in the interior (high-post step-up allowed to 4.7 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-cmp-23",
+   "check": "zone: top line never behind the low line",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-form",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-form",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-form",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-form",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-form",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-form",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-form",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-form",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-form",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-form",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-form",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g1",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g2",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-g3-bad",
+   "check": "claim 'the middle stayed on the old side: post catch' (O5 open >= 1.0 m)",
+   "pass": true,
+   "info": "1.79 m"
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-g3-good",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-m-collapse",
+   "check": "claim 'everyone collapsed: open wing three' (O2 open >= 2.4 m)",
+   "pass": true,
+   "info": "3.51 m"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-m-cut",
+   "check": "claim 'nobody bodied the baseline cutter' (O5 open >= 1.0 m)",
+   "pass": true,
+   "info": "2.08 m"
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-mid",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-pen",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "roster 5 v 5",
+   "pass": true,
+   "info": "O1,O2,O3,O4,O5,X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "bounds (inside the half court)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "speed (no teleport)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "acceleration <= 12 m/s2 (0.2 s window; shooter take-off excluded)",
+   "pass": true,
+   "info": "{}"
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "no overlap between bodies",
+   "pass": true,
+   "info": "None"
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "ball chain (holds, passes, shots contiguous)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "nothing after a made shot",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "passes: realistic ball speed 3-16 m/s, from passer to receiver",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "2-1-2 zone: both low defenders stay low (y <= 3.6 m)",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "2-1-2 zone: the central defender stays in the middle band",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al57-rot",
+   "check": "2-1-2 zone: the rim is never empty for more than 0.8 s (defender <= 2.8 m)",
+   "pass": true,
+   "info": "longest gap 0.00 s ending None"
+  }
+ ]
+}
