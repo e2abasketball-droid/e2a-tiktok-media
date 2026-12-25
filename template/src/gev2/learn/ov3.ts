@@ -106,7 +106,7 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
 };
 
 export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall', 'lane', 'openLane', 'vision'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -278,6 +278,67 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       path(g, pts, prog, {color, width: 0.34, head: 0});
       path(g, pts, prog, {color: WHITE, width: 0.05, head: 0});
       g.globalAlpha = k;
+      return;
+    }
+    case 'lane': {
+      // rules3d.tsx 'lane' (E2AL-048 3-sec / paint cues): the FIBA restricted lane tinted, edge stroked
+      const color = col(o.color, RED), hw = 2.45, ft = 5.8, k = eo(age / 0.35);
+      const P: V2[] = [[hw, 0], [hw, ft], [-hw, ft], [-hw, 0]];
+      const a0 = g.globalAlpha; g.globalAlpha = a0 * k;
+      zone(g, P, {color, fill: (o.opacity ?? 0.18) * 1.4, width: 0});
+      g.beginPath(); g.moveTo(hw, 0); g.lineTo(hw, ft); g.lineTo(-hw, ft); g.lineTo(-hw, 0);
+      strokeGlow(g, {color, width: 0.12, glow: 0.5});
+      g.globalAlpha = a0;
+      return;
+    }
+    case 'openLane': {
+      // telestration3d-bp.tsx 'openLane': a tapered corridor from a player (gap) to a target, edges, running chevrons
+      const color = col(o.color, GOLD), tg: V2 = typeof o.target === 'string' ? at(c, o.target) : o.target ?? [0, 1.575];
+      const base: V2 = typeof o.anchor === 'string' ? at(c, o.anchor) : o.anchor, d = sub(tg, base), L = len(d);
+      if (L < 0.6) return;
+      const u: V2 = [d[0] / L, d[1] / L], n: V2 = [-u[1], u[0]], g0 = typeof o.anchor === 'string' ? (o.gap ?? 0.45) : 0;
+      const s0: V2 = [base[0] + u[0] * g0, base[1] + u[1] * g0], grow = o.draw ? eo(age / o.draw) : 1;
+      const s1: V2 = [s0[0] + (tg[0] - s0[0]) * grow, s0[1] + (tg[1] - s0[1]) * grow];
+      const w0 = o.width ?? 1.5, w1 = (o.tip ?? 0.7) * grow + w0 * (1 - grow);
+      const quad = (wa: number, wb: number): V2[] => [[s0[0] + n[0] * wa / 2, s0[1] + n[1] * wa / 2], [s1[0] + n[0] * wb / 2, s1[1] + n[1] * wb / 2],
+        [s1[0] - n[0] * wb / 2, s1[1] - n[1] * wb / 2], [s0[0] - n[0] * wa / 2, s0[1] - n[1] * wa / 2]];
+      zone(g, quad(w0 * 1.25, w1 * 1.25), {color, fill: 0.16, width: 0});
+      zone(g, quad(w0, w1), {color, fill: 0.3, width: 0});
+      seg(g, [s0[0] + n[0] * w0 / 2, s0[1] + n[1] * w0 / 2], [s1[0] + n[0] * w1 / 2, s1[1] + n[1] * w1 / 2], 0.05, color, 0.85, 0.4);
+      seg(g, [s0[0] - n[0] * w0 / 2, s0[1] - n[1] * w0 / 2], [s1[0] - n[0] * w1 / 2, s1[1] - n[1] * w1 / 2], 0.05, color, 0.85, 0.4);
+      if (o.chevrons !== false && grow > 0.6) {
+        const run = (age * 1.6) % 1;
+        for (let q = 0; q < 3; q++) {
+          const ph = (run + q / 3) % 1, uu = ph * grow, m: V2 = [s0[0] + (tg[0] - s0[0]) * uu, s0[1] + (tg[1] - s0[1]) * uu], cw = 0.32;
+          const k0 = g.globalAlpha; g.globalAlpha = k0 * 0.7 * Math.sin(Math.PI * ph);
+          path(g, [[m[0] + n[0] * cw - u[0] * 0.22, m[1] + n[1] * cw - u[1] * 0.22], m, [m[0] - n[0] * cw - u[0] * 0.22, m[1] - n[1] * cw - u[1] * 0.22]], 1, {color: WHITE, width: 0.07});
+          g.globalAlpha = k0;
+        }
+      }
+      return;
+    }
+    case 'vision': {
+      // telestration3d-bp.tsx 'vision': sight lines defender -> ball (white) and defender -> man (coral), arc between them
+      // (gold, red when the split is too wide to see both)
+      const dp = at(c, o.player), b = c.ball(), m = at(c, o.man), toB = Math.atan2(b[1] - dp[1], b[0] - dp[0]), toM = Math.atan2(m[1] - dp[1], m[0] - dp[0]);
+      let diff = toM - toB;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      const conflict = clamp01((Math.abs(diff) * 57.3 - (o.split ?? 110) + 15) / 30), Lm = o.len ?? 2.6, grow = eo(age / 0.4), CORAL = '#FF7A5C';
+      const beam = (ang: number, l: number, color: string) => {
+        const tip: V2 = [dp[0] + Math.cos(ang) * l * grow, dp[1] + Math.sin(ang) * l * grow], nn: V2 = [-Math.sin(ang), Math.cos(ang)];
+        zone(g, [[dp[0] + nn[0] * 0.05, dp[1] + nn[1] * 0.05], [tip[0] + nn[0] * 0.42, tip[1] + nn[1] * 0.42], [tip[0] - nn[0] * 0.42, tip[1] - nn[1] * 0.42], [dp[0] - nn[0] * 0.05, dp[1] - nn[1] * 0.05]], {color, fill: 0.4, width: 0});
+        seg(g, dp, tip, 0.1, color, 0.95, 0.4);
+      };
+      beam(toB, Math.min(Lm, Math.hypot(b[0] - dp[0], b[1] - dp[1])), WHITE);
+      beam(toM, Math.min(Lm, Math.hypot(m[0] - dp[0], m[1] - dp[1])), CORAL);
+      const arcCol = conflict > 0.5 ? RED : GOLD, pulse = conflict > 0.5 ? 0.75 + 0.25 * Math.sin(age * 9) : 1, a0 = diff >= 0 ? toB : toM;
+      const k0 = g.globalAlpha; g.globalAlpha = k0 * pulse * grow;
+      g.beginPath(); g.arc(dp[0], dp[1], 0.9, a0, a0 + Math.abs(diff) * grow);
+      strokeGlow(g, {color: arcCol, width: 0.2, glow: 0.5});
+      g.globalAlpha = k0 * 0.3 * pulse * grow; g.fillStyle = arcCol;
+      g.beginPath(); g.moveTo(dp[0], dp[1]); g.arc(dp[0], dp[1], 0.82, a0, a0 + Math.abs(diff) * grow); g.closePath(); g.fill();
+      g.globalAlpha = k0;
       return;
     }
     case 'passLane': {
