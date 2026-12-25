@@ -19,3 +19,4 @@ Edit: only the remap of 09-m6-bad (gamble) moved with the shorter drive (generat
 | V3-5 | floor words with `plate: true` (CENTER LINE, BACKCOURT, SIDELINE) drawn bare | floorLayer plate from 059 (aa90ccef, floorLayer.ts + ov3.ts hunks only) |
 
 Layup steps after the fix (plants between control and takeoff): ctrapbad 1, gamble 2, m_basket 2, m_split 2.
+| V3-6 | floor words CENTER LINE / BACKCOURT sat on the new centre-court logo (03-meet, 04-lines); SIDELINE (x 8.35, outside the court) was cut by the frame | CENTER LINE at x -4.6 (03) / 4.6 (04), BACKCOURT 4.6; SIDELINE along the sideline (7.0, 16.4), yaw 90° |

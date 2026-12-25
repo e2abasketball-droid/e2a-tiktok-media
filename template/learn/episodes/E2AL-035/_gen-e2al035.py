@@ -288,7 +288,7 @@ def build(words, voice, music=None):
     clip('03-meet', t0, t1, 'strap', [(t0, 0.3), (W(10, 'inside'), ms['cross'] + 0.1), (gn, ms['steer'] + 0.2), (t1, ms['sideline'] + 0.4)],
          [key(t0, C_UP), key(t1, push(C_UP, 0.95), 'linear')],
          [ring('X1', S(10), t1, GOLD, 1.0, True), route('O1', ms['steer'], ms['sideline'] + 0.6, gn, t1, WHITE, True),
-          ftext('CENTER LINE', -2.4, 14.6, S(10), W(10, 'inside'), 0.62)],
+          ftext('CENTER LINE', -4.6, 14.6, S(10), W(10, 'inside'), 0.62)],
          [pin('X1', 'INSIDE SHOULDER', W(10, 'inside'), gn - 0.1, 'gold'), pin('X1', 'MIDDLE CLOSED', gn, t1, 'gold'),
           pin('O1', 'TO THE SIDELINE', W(10, 'turn'), t1, 'white')], maxv=0.6)
     item('caption', gn, t1 + 0.1, text='NOT TO STEAL · TAKE AWAY THE MIDDLE')
@@ -320,8 +320,8 @@ def build(words, voice, music=None):
     t0, t1 = t1, nxt(17)
     gce = W(16, 'centre')
     clip('04-lines', t0, t1, 'strap', [(t0, ms['trap'] + 0.6), (t1, ms['trap'] + 1.2)], drift(C_LINES, t0, t1, 6, 0.96),
-         [trapz('O1', TR, ms['trap'], t0, t1), ftext('CENTER LINE', 2.2, 14.5, S(16), t1, 0.62, RED), ftext('BACKCOURT', 2.2, 15.7, W(16, 'cannot') - 0.2, t1, 0.55, RED),
-          ftext('SIDELINE', 8.35, 11.6, W(16, 'sideline') - 0.2, t1, 0.55, RED)], [], maxv=0.3)
+         [trapz('O1', TR, ms['trap'], t0, t1), ftext('CENTER LINE', 4.6, 14.5, S(16), t1, 0.62, RED), ftext('BACKCOURT', 4.6, 15.7, W(16, 'cannot') - 0.2, t1, 0.55, RED),
+          dict(ftext('SIDELINE', 7.0, 16.4, W(16, 'sideline') - 0.2, t1, 0.55, RED), yaw=1.5708)], [], maxv=0.3)
     item('caption', W(16, 'Once'), gce - 0.1, text='BALL + BOTH FEET OVER: NO WAY BACK', sub='FIBA Art. 28 · 30')   # V2 SYS-7: shorter
     item('caption', gce, t1 + 0.1, text='CENTER LINE = THIRD DEFENDER · SIDELINE = FOURTH')
     t0, t1 = t1, nxt(18)
