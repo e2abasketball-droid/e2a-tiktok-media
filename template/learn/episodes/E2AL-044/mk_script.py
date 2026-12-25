@@ -40,7 +40,7 @@ L=[
 # 6 aggressive ball pressure (29)
 [C,"Option four: pressure the ball. Hedge or blitz the screen."],
 [C,"Two defenders trap the ball. The back screen hits nobody."],
-[C,"Behind the trap, four defend three. The back screener's defender sinks to the short roll."],
+[C,"Behind the trap, three defend four. The back screener's defender sinks to the short roll."],
 [C,"The pass out goes over the top, and the defense recovers."],
 [D,"But a quick pass to the short roll beats it. The low man steps up, and the corner opens."],
 # 7 low-man responsibilities (34)

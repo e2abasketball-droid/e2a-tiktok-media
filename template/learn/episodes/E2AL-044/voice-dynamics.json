@@ -261,12 +261,12 @@
    "level_out_rel_db": -0.66
   },
   {
-   "text": "Behind the trap, four defend three. The back screener's defender sinks to the short roll.",
+   "text": "Behind the trap, three defend four. The back screener's defender sinks to the short roll.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.84,
+   "level_in_db": -18.9,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.12
+   "level_out_rel_db": 0.07
   },
   {
    "text": "The pass out goes over the top, and the defense recovers.",
