@@ -72,6 +72,66 @@ def shift(track, ox, oy, nx, ny):
     return last + 1
 
 
+# LAYUP TRAVEL (25 Dec, step count on the V3 bodies: plant edges of anim feet between the catch and the layup release):
+# 6 layups had 3 plants after the catch. The catch moves onto the first plant (+2 frames) = the 0-step, so 2 steps remain;
+# the pass keeps its flight (t0 and t1 shift together, the passer holds longer), the layup release time is unchanged.
+# play: (old catch t1, delta s)
+TRAVEL = {'anticip': (5.034, 0.233), 'decoy': (3.982, 0.085), 'flow': (7.452, 0.295), 'game2': (9.871, 0.326),
+          'game3': (7.271, 0.276), 'pnr-show': (8.871, 0.326)}
+
+
+def fix_travel(p):
+    for pid, (t1, d) in TRAVEL.items():
+        b = p['episode']['plays'][pid]['ball']
+        i = next(i for i, a in enumerate(b) if a['type'] == 'pass' and abs(a['t1'] - t1) < 1e-3)
+        a = b[i]
+        assert b[i - 1]['type'] == 'hold' and abs(b[i - 1]['to'] - a['t0']) < 1e-3 and b[i + 1]['type'] == 'hold'
+        b[i - 1]['to'] = round(b[i - 1]['to'] + d, 3)
+        a['t0'], a['t1'] = round(a['t0'] + d, 3), round(a['t1'] + d, 3)
+        b[i + 1]['from'] = round(b[i + 1]['from'] + d, 3)
+        assert b[i + 1]['from'] < b[i + 1]['to']
+
+
+NAME_W = 680   # px left of the court in the Learn cameras (left 64; court/backboard start ~750)
+
+
+def fit_names(p):
+    """long coverage names (Anton 112 px, letterSpacing 3) ran over the backboard: wrap them at NAME_W in at most 2 lines,
+    shrinking the font in 4 px steps (min 72) until the longest line fits; short names stay as they were"""
+    try:
+        from PIL import ImageFont
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        raise SystemExit('pip install pillow fonttools brotli')
+    ttf = '/tmp/anton-learn.ttf'
+    if not os.path.exists(ttf):
+        f = TTFont(os.path.join(D, '../../../public/anton.woff2'))
+        f.flavor = None
+        f.save(ttf)
+    for it in p['learn']:
+        if it.get('type') != 'name':
+            continue
+        size = 112
+        while True:
+            F = ImageFont.truetype(ttf, size)
+            w = lambda t: F.getlength(t) + 3 * len(t)
+            lines, cur = [], ''
+            for word in it['text'].split():
+                nxt = (cur + ' ' + word).strip()
+                if cur and w(nxt) > NAME_W:
+                    lines.append(cur)
+                    cur = word
+                else:
+                    cur = nxt
+            lines.append(cur)
+            if (len(lines) <= 2 and max(w(l) for l in lines) <= NAME_W) or size <= 72:
+                break
+            size -= 4
+        if len(lines) > 1 or size < 112:
+            it['size'], it['maxW'] = size, NAME_W + 20
+            print(f"name {it['text']!r}: {size} px, {len(lines)} lines")
+
+
 def main():
     p = json.load(open(SRC))
     n = 0
@@ -85,6 +145,8 @@ def main():
             a = it.get('at')
             if it.get('type') == 'openSpace' and a and abs(abs(a[0]) - 6.65) < 1e-6 and abs(a[1] - 1.4) < 1e-6:
                 it['at'] = [math.copysign(6.95, a[0]), 1.4]
+    fit_names(p)
+    fix_travel(p)
     json.dump(p, open(OUT, 'w'))
     print(f'{n} tracks moved -> {OUT}')
 
