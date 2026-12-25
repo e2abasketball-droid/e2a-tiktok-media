@@ -190,6 +190,8 @@ def main():
         if 'gone' in x:
             x['gone'] = round(x['gone'] - off, 4)
         items.append(x)
+    # E2AL-056: a pin whose window is empty (from = to, e.g. 0-0 on replays) never showed in E2ALearn either; the lint FAILs it
+    pins = [q for q in pins if q[2] - q[1] > 1e-6]
     diagram_plays = {k: lite(v) for k, v in plays.items()} if any(it['type'] == 'diagram' for it in items) else {}
     edit = {'format': 'learn', 'fps': fps, 'tier': 'PRODUCTION', 'shots': eshots,
             'layers': [{'type': 'learnPins', 'shot': k, 't0': round(min(q[1] for q in g) - off, 4), 't1': round(max(q[2] for q in g) - off, 4),
