@@ -525,7 +525,7 @@ const Diagram: React.FC<{s: Extract<LearnItem, {type: 'diagram'}>; age: number; 
 const Freeze: React.FC<{label?: string; age: number; dur: number}> = ({label = 'FREEZE', age, dur}) => {
   const k = (x: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
   const a = Math.min(k(age / 0.15), k((dur - age) / 0.15));
-  const L = 70, M = 40, TOP = 50, BOT = 50;
+  const L = 64, M = 18, TOP = 18, BOT = 18;
   const corner = (st: React.CSSProperties) => <div style={{position: 'absolute', width: L, height: L, borderColor: GOLD, borderStyle: 'solid', borderWidth: 0, opacity: a, ...st}} />;
   return (
     <>
@@ -533,7 +533,7 @@ const Freeze: React.FC<{label?: string; age: number; dur: number}> = ({label = '
       {corner({right: M, top: TOP, borderRightWidth: 5, borderTopWidth: 5})}
       {corner({left: M, bottom: BOT, borderLeftWidth: 5, borderBottomWidth: 5})}
       {corner({right: M, bottom: BOT, borderRightWidth: 5, borderBottomWidth: 5})}
-      {label ? <div data-qc="freeze" style={{position: 'absolute', left: '50%', top: TOP + 14, transform: 'translateX(-50%)', fontFamily: INTER, fontWeight: 900, fontSize: 26, letterSpacing: 5, color: NAVY, background: GOLD, padding: '4px 14px', borderRadius: 6, opacity: a, whiteSpace: 'nowrap'}}>❚❚ {label}</div> : null}
+      {label ? <div data-qc="freeze" style={{position: 'absolute', right: 64, top: 132, fontFamily: INTER, fontWeight: 900, fontSize: 26, letterSpacing: 5, color: NAVY, background: GOLD, padding: '4px 14px', borderRadius: 6, opacity: a, whiteSpace: 'nowrap'}}>❚❚ {label}</div> : null}
     </>
   );
 };
