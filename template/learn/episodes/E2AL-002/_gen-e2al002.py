@@ -318,8 +318,7 @@ def build(words, voice, music=None):
                                    # cut the shot right after 'corner' and hid the corner pass
     pts = [(t0, m['p_wing_c'] + 1.3)] + play_at(gc, m['p_corner'] - 0.3, m['p_corner_c'] + 0.9, 0.9)
     add('02-low', t0, 'rot', RM(t0, gr, pts), [key(t0, CAM_MAIN), key(gr, CAM_MAIN)],
-        markers(t0, gr) + [ring('X3', t0, gr, WHITE, 0.95), ring('X4', t0, gr, WHITE, 0.95),
-                           ftext('BASELINE', 3.6, 0.6, W(7, 'stop'), gr - 0.1, 0.45)]
+        markers(t0, gr) + [ring('X3', t0, gr, WHITE, 0.95), ring('X4', t0, gr, WHITE, 0.95)]   # V8: no BASELINE floor word (under X3; the pin says it)
         + passes('rot', m['p_corner'] - 0.1, m['p_corner'] + 0.1, gc, gr),
         pins([('X4', 'WING & CORNER', W(7, 'cover'), W(7, 'stop') - 0.1, 'gold'), ('X4', 'STOP BASELINE DRIVES', W(7, 'stop'), W(7, 'support') - 0.1, 'gold'),
               ('X3', 'SUPPORT THE MIDDLE', W(7, 'support'), gr - 0.1, 'gold')]))
