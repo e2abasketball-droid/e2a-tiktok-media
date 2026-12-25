@@ -197,6 +197,9 @@ def build(words, voice, music=None):
     CAM_LP = cam((-7.3, 1.6, -0.1, 10.0), pitch=40, safe=(0.05, 0.36, 0.13, 0.15))       # stagger side + right panel
     CAM_TOP = cam((-6.9, 6.9, 3.2, 10.8), pitch=42, safe=(0.05, 0.05, 0.13, 0.15))       # the top of the floor: both screens, the lane, both wings
     CAM_GAME = {**CAM_MAIN, 'yaw': -16, 'pitch': 30, 'dist': round(CAM_MAIN['dist'] * 1.02, 3)}
+    # V2 (C-041-1, SYS-9): O1 brings the ball up from y 12.6, so the possession opens slightly higher and wider (O1's feet
+    # 125 px above the bottom edge instead of 33 px, the whole backboard still in frame) and eases into CAM_GAME by 1.5 s.
+    CAM_GAME0 = {**CAM_GAME, 'target': [CAM_GAME['target'][0], r3(CAM_GAME['target'][1] + 0.4), CAM_GAME['target'][2]], 'dist': r3(CAM_GAME['dist'] * 1.12)}
     same = lambda c, t0, t1, k=0.97: [key(t0, c), key(t1, push(c, k), 'linear')]
     cut = {}
 
@@ -336,7 +339,7 @@ def build(words, voice, music=None):
     clip('03-close', t0, t1, 'm-far', [(t0, mfar['go'] - 0.2), (t1 - 0.2, mfar['between'] + 0.9)], same(CAM_TOP, t0, t1),
          markers(t0, t1) + scrs('m-far') + [ring('X2', W(16, 'wide') - 0.2, t1, RED, 1.0, True), proute('O2', mfar['go'], mfar['arrive'], mfar['go'] - 0.2, mfar['between'] + 0.9, RED, True)],
          [{**pin('X2', 'SLIPS BETWEEN', None, None, 'red'), 'pfrom': mfar['between'] - 0.1, 'pto': 30}])
-    item('caption', S(16), W(16, 'Run') - 0.1, text='STAY CLOSE TO THE SCREENS')
+    item('caption', S(16), W(16, 'Run') - 0.1, text='STAY CLOSE TO SCREENS')   # V2 (SYS-7): 4 words fit the 1.9 s before the next caption
     item('caption', W(16, 'Run'), t1, text='RUN WIDE → THE DEFENDER SLIPS BETWEEN', tone='red')
     t0, t1 = seg(17)
     clip('03-legal', t0, t1, 'trail', [(t0, mt['screen1_hit'] - 0.7), (t1 - 0.3, mt['screen1_hit'] + 0.4)], [key(t0, push(CAM_TOP, 0.84)), key(t1, push(CAM_TOP, 0.82), 'linear')],
@@ -359,7 +362,8 @@ def build(words, voice, music=None):
         item('name', S(k), t1, text=txt, sub=sub, kicker=f'READ {n + 1}', tone='gold')
     t0, t1 = seg(23)
     mv('trail', DUR['trail'], DUR['trail'], t0, t1, same(CAM_MAIN, t0, t1), markers(t0, t1), sid='04-sum')
-    item('diagram', t0, t1 + 0.3, heading='THE DEFENSE CHOOSES · THE OFFENSE READS', cols=5, panels=[
+    # V2 (C-041-2, SYS-7): 3 + 2 panels instead of one row of 5 -> mini courts 506 px wide (were 328), player numbers 18 px
+    item('diagram', t0, t1 + 0.3, heading='THE DEFENSE CHOOSES · THE OFFENSE READS', cols=3, panels=[
         {'play': 'trail', 't0': mt['p_wing_c'] - 0.3, 't1': mt['layup'], 'label': 'TRAIL', 'sub': 'drive', 'tone': 'gold', 'ring': ['O2'], 'trail': 1.2},
         {'play': 'under', 't0': mu['past2'], 't1': mu['shot'], 'label': 'UNDER', 'sub': 'shoot', 'tone': 'gold', 'ring': ['O2'], 'trail': 1.2},
         {'play': 'anticip', 't0': ma['plant'], 't1': ma['layup'], 'label': 'ANTICIPATE', 'sub': 'backdoor', 'tone': 'gold', 'ring': ['O2'], 'trail': 1.2},
@@ -489,14 +493,14 @@ def build(words, voice, music=None):
     # =========================================================================================== 09 GAME SITUATIONS + SUMMARY
     chapter(9, 51, 'COMPLETE GAME SITUATIONS', 'Three possessions, five on five.')
     t0, t1 = seg(51)
-    mv('game1', 0.0, 0.0001, t0, t1, same(CAM_GAME, t0, t1), markers(t0, t1), sid='09-in')
+    mv('game1', 0.0, 0.0001, t0, t1, same(CAM_GAME0, t0, t1, 0.99), markers(t0, t1), sid='09-in')
     mg1, mg2, mg3 = M['game1'], M['game2'], M['game3']
     games = [(52, 53, 'game1', mg1, mg1['go'] - 0.4, 'shot_in', 'POSSESSION 1', 'OPEN PERIMETER SHOT'),
              (54, 55, 'game2', mg2, mg2['p_wing_c'] - 0.6, 'layup_in', 'POSSESSION 2', 'IVERSON → PICK AND ROLL'),
              (56, 57, 'game3', mg3, mg3['go'] - 0.2, 'layup_in', 'POSSESSION 3', 'ANTICIPATION → SECONDARY SCORE')]
     for n, (ka, kb, play, mm_, a0, endk, kick_, title_) in enumerate(games):
         t0, t1 = seg(ka)
-        clip(f'09-g{n + 1}', t0, t1, play, [(t0, 0.0), (t1 - 0.15, min(DUR[play], mm_[endk] + 0.5))], [key(t0, CAM_GAME), key(t1, push(CAM_GAME, 0.96), 'linear')],
+        clip(f'09-g{n + 1}', t0, t1, play, [(t0, 0.0), (t1 - 0.15, min(DUR[play], mm_[endk] + 0.5))], [key(t0, CAM_GAME0), key(t0 + 1.5, CAM_GAME), key(t1, push(CAM_GAME, 0.96), 'linear')],
              markers(t0, t1) + passes(play, 0, 99, t0, t1))
         item('badge', t0 + 0.1, t1, text='GAME SPEED', tone='white')
         item('name', S(ka), S(ka) + 2.6, text=title_, sub='five on five · game speed', kicker=kick_, tone='gold')
@@ -533,6 +537,25 @@ def build(words, voice, music=None):
     item('bug', S(0), cut['outro'])
     item('progress', S(0), cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # V2 SYS-7 (13 Dec 2026, owner QA, as E2AL-017): reading time. A caption needs words / 3.3 + 0.6 s; a short one keeps its 'from' (voice
+    # anchor) and is held longer, up to the next caption. Whatever still cannot be read is reported (shorten the text).
+    caps = sorted([o for o in learn if o['type'] == 'caption'], key=lambda o: o['from'])
+    for c, nx in zip(caps, caps[1:] + [None]):
+        need = len((c['text'] + ' ' + c.get('sub', '')).split()) / 3.3 + 0.6
+        if c['to'] - c['from'] < need - 1e-3:
+            c['to'] = r3(min(c['from'] + need, nx['from'] if nx else c['from'] + need))
+            if c['to'] - c['from'] < need - 0.05:
+                print(f"SYS-7 short caption {c['from']:.2f} {c['to'] - c['from']:.2f}s < {need:.2f}s: {c['text']}", file=sys.stderr)
+
+    pts = sorted([o for o in learn if o['type'] == 'point'], key=lambda o: o['from'])
+    for c, nx in zip(pts, pts[1:] + [None]):
+        need = max(it['at'] + len(it['text'].split()) / 3.3 + 0.6 for it in c['items'])
+        if c['to'] < need - 1e-3:
+            nxc = min([o['from'] + 0.2 for o in learn if o['type'] in ('chapter', 'diagram', 'summary', 'outro') and o['from'] > c['from']] or [need])
+            c['to'] = r3(max(c['to'], min(need, nx['from'] if nx else need, nxc)))
+            if c['to'] < need - 0.05:
+                print(f"SYS-7 short point panel {c['from']:.2f} '{c['heading']}': last item {c['to'] - max(i['at'] for i in c['items']):.2f}s", file=sys.stderr)
+
     ep = {'id': 'e2al-041-iverson-cut', 'title': 'E2A LEARN 041 - The Iverson Cut', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -554,6 +577,23 @@ if __name__ == '__main__':
     ap.add_argument('--meta')
     a = ap.parse_args()
     props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    # V2 SYS-3 (13 Dec 2026, as E2AL-017): the shared caption strip now sits at bottom 112, so a caption never covers the ball
+    # or the ball carrier: bottom -> top; when both places cover it only at the very start, the caption comes in after the
+    # contact (its text stays readable: words / 3.3 + 0.6 s).
+    sys.path.insert(0, os.path.join(T, 'learn', 'tools'))
+    from caption_cover import place_captions, covers  # noqa: E402
+    for c in props['learn']:
+        if c['type'] == 'caption' and c.get('pos') != 'top':
+            h = covers(props, c)
+            if h['bottom'] and h['top'] and max(h['bottom']) - c['from'] < 1.0:
+                need = len(c['text'].split()) / 3.3 + 0.6
+                nf = r3(max(h['bottom']) - 0.2)
+                assert c['to'] - nf >= need, c
+                print(f"SYS-3 caption {c['from']:.2f} -> {nf:.2f}: {c['text']}", file=sys.stderr)
+                c['from'] = nf
+    left = place_captions(props)
+    assert not left, ('SYS-3: captions cover the action at the bottom and at the top: reframe', left)
+    print('SYS-3 captions moved to the top at', [round(c['from'], 2) for c in props['learn'] if c.get('pos') == 'top'], file=sys.stderr)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
