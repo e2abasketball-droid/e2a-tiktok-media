@@ -1,0 +1,253 @@
+{
+ "id": "E2A_OFF_BALL_CURL_TRIAL_V001",
+ "about": "Trial version of E2A_OFF_BALL_CURL_V001 (owner order 25 Dec 2026, IG trial reel 4 h after the main reel): the SAME Nathaniel take (never regenerated), the play mirrored with tools/gev2/motion/flip.py, kits swapped, payoff first (the hook stops on the catch), other cameras, other titles, cine-10, other grade.",
+ "words": "off-ball-curl.words.json",
+ "play": "gev2-obc-flip",
+ "kits": {
+  "O": "navy",
+  "X": "white"
+ },
+ "cut": {
+  "hook": 0,
+  "rewind": 132,
+  "setup": 158,
+  "screen": 348,
+  "key": 519,
+  "window": 690,
+  "finish": 840,
+  "recap": 904,
+  "end": 1100,
+  "last": 1257
+ },
+ "cams": {
+  "main": [
+   -14,
+   52,
+   30
+  ],
+  "detail": [
+   38,
+   60,
+   30
+  ],
+  "hook": {
+   "yaw": [
+    -44,
+    -34
+   ],
+   "pitch": [
+    64,
+    66
+   ],
+   "fov": 34
+  },
+  "finish": {
+   "yaw": [
+    38,
+    28
+   ],
+   "pitch": [
+    62,
+    66
+   ],
+   "fov": 38
+  },
+  "recap": [
+   0,
+   22,
+   32
+  ],
+  "end": {
+   "yaw": [
+    -16,
+    -28
+   ],
+   "pitch": [
+    60,
+    62
+   ],
+   "fov": 36
+  },
+  "win": -40
+ },
+ "labels": [
+  [
+   "O1",
+   "POINT GUARD",
+   "point",
+   "power"
+  ],
+  [
+   "O4",
+   "POWER FORWARD",
+   "power",
+   "But"
+  ],
+  [
+   "O3",
+   "SMALL FORWARD",
+   "But",
+   "away"
+  ],
+  [
+   "O5",
+   "CENTER",
+   "But",
+   "away"
+  ]
+ ],
+ "titles": {
+  "hook": [
+   "THE REAL",
+   "*THREAT*"
+  ],
+  "away": [
+   "*MOVE* WITHOUT IT"
+  ],
+  "screen": [
+   "THE *SCREEN*"
+  ],
+  "curl": [
+   "*CURL* TIGHT"
+  ],
+  "window": [
+   "THE *WINDOW*"
+  ],
+  "lesson": [
+   "MOVE *WITHOUT*",
+   "THE BALL"
+  ]
+ },
+ "recap_words": [
+  [
+   "SCREEN",
+   "contact.scr"
+  ],
+  [
+   "SEPARATION",
+   "feed.release"
+  ],
+  [
+   "FINISH",
+   "finish.release"
+  ]
+ ],
+ "subs": [
+  [
+   "The",
+   "court",
+   "The most dangerous player\non the court"
+  ],
+  [
+   "isn't",
+   "ball.",
+   "isn't always\nthe one with the ball."
+  ],
+  [
+   "Watch",
+   "here.",
+   "Watch what happens here."
+  ],
+  [
+   "The",
+   "forward.",
+   "The point guard passes\nto the power forward."
+  ],
+  [
+   "But",
+   "happening",
+   "But the real action is happening"
+  ],
+  [
+   "away",
+   "ball.",
+   "away from the ball."
+  ],
+  [
+   "The",
+   "baseline,",
+   "The small forward cuts\nalong the baseline,"
+  ],
+  [
+   "using",
+   "screen",
+   "using the center's screen"
+  ],
+  [
+   "to",
+   "defender.",
+   "to create separation\nfrom his defender."
+  ],
+  [
+   "And",
+   "key.",
+   "And here's the key."
+  ],
+  [
+   "Instead",
+   "straight,",
+   "Instead of continuing straight,"
+  ],
+  [
+   "he",
+   "basket.",
+   "he curls back toward the basket."
+  ],
+  [
+   "The",
+   "position,",
+   "The defender loses his position,"
+  ],
+  [
+   "the",
+   "opens,",
+   "the passing window opens,"
+  ],
+  [
+   "and",
+   "ball",
+   "and the power forward\ndelivers the ball"
+  ],
+  [
+   "at",
+   "moment.",
+   "at exactly the right moment."
+  ],
+  [
+   "That's",
+   "advantage",
+   "That's how you create\nan advantage"
+  ],
+  [
+   "before",
+   "ball.",
+   "before you even touch the ball."
+  ],
+  [
+   "Great",
+   "movement.",
+   "Great offense starts\nwith great movement."
+  ],
+  [
+   "Follow",
+   "E2A",
+   "Follow E2A"
+  ],
+  [
+   "to",
+   "level.",
+   "to understand the game\non another level."
+  ]
+ ],
+ "sound": {
+  "track": "music/cinematic/cine-10.mp3",
+  "under": 17.0
+ },
+ "end": {
+  "mark": 37.0,
+  "mark_args": {}
+ },
+ "script": "template/tactical/episodes/offballcurl/script.json",
+ "mirror": true,
+ "hook_payoff": true
+}

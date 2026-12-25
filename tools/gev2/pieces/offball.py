@@ -45,6 +45,7 @@ class Reel:
         self.cut = S['cut']
         assert list(self.cut) == ORDER, f'the table `cut` needs these shots in this order: {ORDER}'
         self.M = self.b.M
+        self.mx = -1.0 if S.get('mirror') else 1.0           # plays mirrored with tools/gev2/motion/flip.py (trial version): places written in metres go to the other side
         self.look = {'kits': S.get('kits', {'O': 'white', 'X': 'navy'})}
         self.shots, self.at, self.cues = [], {}, []
         b, c = self.b, self.c
@@ -100,18 +101,23 @@ class Reel:
         b, c, d, M = self.b, self.c, self.d('hook'), self.M
         f = M['curl.shoulder']
         K = [[0, 2.45], [1.5, 3.05], [2.9, f], [d, round(f + 0.004, 4)]]
+        if self.S.get('hook_payoff'):                     # trial version: the payoff first, the ball arrives in his hands and the picture stops there
+            f = M['feed.catch']
+            K = [[0, round(f - 1.5, 4)], [1.5, round(f - 0.9, 4)], [2.9, f], [d, round(f + 0.004, 4)]]
+        self.hook_end = K[-1][1]
         a = self.S['cams']['hook']
-        need = [(0, {'ids': [c['cutter'], c['screener'], c['chaser'], c['passer']], 'ball': True, 'safe': (0.06, 0.06, 0.25, 0.26), 'rest': 0.25}),
-                (2.3, {'ids': [c['cutter'], c['screener'], c['chaser'], c['passer']], 'ball': True, 'safe': (0.07, 0.07, 0.25, 0.26), 'rest': 0.25})]
+        rim = bool(self.S.get('hook_payoff'))             # the catch happens near the basket: keep the rim (and the measured distance) in the picture
+        need = [(0, {'ids': [c['cutter'], c['screener'], c['chaser'], c['passer']], 'ball': True, 'rim': rim, 'safe': (0.06, 0.06, 0.25, 0.26), 'rest': 0.25}),
+                (2.3, {'ids': [c['cutter'], c['screener'], c['chaser'], c['passer']], 'ball': True, 'rim': rim, 'safe': (0.07, 0.07, 0.25, 0.26), 'rest': 0.25})]
         cam = follow(b, K, d, need, [(0, a['yaw'][0]), (d, a['yaw'][1])], [(0, a['pitch'][0]), (d, a['pitch'][1])], [(0, a['fov'])], look=0.4, calm=0.45)
         fl = [self.ring([c['cutter']], 'open', 0.25, 3.0, 0.35, 0.25),               # the ring gives way to the measured distance (two graphics at most)
               {'painter': 'closeoutDistance', 'args': {'d': c['chaser'], 'o': c['cutter']}, 'clip': [3.0, round(d, 3)], 'in': 0.3, 'out': 0.0}]
         self.add('hook', K, cam, 'socialV21', 'hero', 'the man without the ball comes round the screen: slow, then frozen; the ball is in the picture, he is the light',
-                 [{'ids': [c['cutter'], c['passer']], 't0': 2.45, 't1': f}], floor=fl, calm=[self.calm([c['cutter']], 0.2, d + 0.3, 0.5)], allow=['flight', 'line', 'angle', 'speed', 'replay', 'contact'])
+                 [{'ids': [c['cutter'], c['passer']], 't0': K[0][1], 't1': f}], floor=fl, calm=[self.calm([c['cutter']], 0.2, d + 0.3, 0.5)], allow=['flight', 'line', 'angle', 'speed', 'replay', 'contact'])
 
     # ---- 2 time runs back to the first picture under the main camera
     def rewind(self):
-        d, p1 = self.d('rewind'), self.M['curl.shoulder']
+        d, p1 = self.d('rewind'), self.hook_end
         K = [[round(d * u, 4), round(p1 + (0.0 - p1) * T.ease(u), 4)] for u in np.linspace(0, 1, 6)]
         self.add('rewind', K, T.moves(self.MAIN, [], d, push=0.003), 'tacticalV21', 'tactical', 'time runs back to the start of the play', [], look='tactical', judge=False,
                  again='the way back to the start', allow=['flight', 'line', 'angle', 'replay', 'speed', 'contact'])
@@ -165,7 +171,7 @@ class Reel:
         f = M['curl.shoulder']
         K = [[0, f], [round(w('Instead'), 4), round(f + 0.002, 4)], [round(w('curls'), 4), 3.56], [round(d, 4), 3.66]]
         p = np.array(self.b.at(c['cutter'], f)[:2])
-        straight = [round(float(p[0] + 1.5), 2), round(float(max(0.75, p[1] - 0.1)), 2)]     # on along the baseline, out to the corner
+        straight = [round(float(p[0] + 1.5 * self.mx), 2), round(float(max(0.75, p[1] - 0.1)), 2)]     # on along the baseline, out to the corner
         catch = self.pos(c['cutter'], M['curl.catch'])
         fl = [self.line(self.pos(c['cutter'], f), straight, w('continuing') - 0.1, w('curls') - 0.15, WHITE, 0.05, [0.2, 0.14], 0.35),
               {'painter': 'ghostRoute', 'args': {'id': c['cutter'], 'from': f, 'to': M['finish.release'], 'color': GOLD, 'k': 1.0}, 'clip': [round(w('curls') - 0.1, 3), round(d, 3)], 'in': 0.25, 'out': 0.0}]
@@ -188,7 +194,8 @@ class Reel:
         self.add('window', K, T.moves(self.WIN, [], d, push=0.004), 'tacticalV21', 'tactical',
                  'the defender is behind the screener, the passing window opens as wide as the measured clearance; the ball goes at the right moment and the window closes at the catch',
                  [{'ids': [c['passer'], c['cutter'], c['chaser'], c['big']], 't0': 3.66, 't1': cat}], floor=fl, calm=[self.calm([c['passer'], c['cutter'], c['chaser'], c['big']], 0.0, d + 0.3, 0.6)],
-                 fx=[{'fx': 'trail', 'args': {}, 'clip': [round(cc(rel), 3), round(d, 3)]}], look='tactical', allow=['line', 'angle', 'flight', 'replay'])
+                 fx=[{'fx': 'trail', 'args': {}, 'clip': [round(cc(rel), 3), round(d, 3)]}], look='tactical', allow=['line', 'angle', 'flight', 'replay'],
+                 **({'again': 'the pass and the catch the hook showed first, now with the window that made them'} if self.S.get('hook_payoff') else {}))
 
     # ---- 7 the finish, slow, from the floor
     def finish(self):
@@ -209,9 +216,10 @@ class Reel:
         a = self.S['cams']['recap']
         six = [c['passer'], c['cutter'], c['screener'], c['chaser'], c['big'], c['on_passer']]
         # the words go on the empty floor between the action and the basket (never outside it, where the lens would cut them)
-        at = {'SCREEN': lambda t: [1.0, 2.95],                                         # under the screen, inside the lane
-              'SEPARATION': lambda t: [0.5, 4.3],                                        # under the curl, where the gap opened
-              'FINISH': lambda t: [-1.5, 1.9]}                                          # beside the rim
+        m = self.mx
+        at = {'SCREEN': lambda t: [1.0 * m, 2.95],                                     # under the screen, inside the lane
+              'SEPARATION': lambda t: [0.5 * m, 4.3],                                    # under the curl, where the gap opened
+              'FINISH': lambda t: [-1.5 * m, 1.9]}                                      # beside the rim
         P = list(b.crowd(six, [3.0, 3.7, 4.6], rim=True))
         for word, mk in self.S['recap_words']:
             x, y = at[word](M[mk])
