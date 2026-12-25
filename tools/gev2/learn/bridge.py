@@ -233,7 +233,8 @@ B="{out}/bundle"
 node scripts/gev2-export.mjs "{ej}" "{out}/video.mp4" --preset learn --serve "$B" "$@"
 '''
     if mix:
-        run += f'''ffmpeg -y -v error -i "{out}/video.mp4" -ss {off:.6f} -t {(ends[sel[-1]] - start[sel[0]]) / fps:.6f} -i "{mix}" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 "{out}/master.mp4"
+        # 038: the default twoloop AAC coder overshot the -1.6 dBTP mix to +0.1 dBTP (rule: <= -1); the fast coder keeps it
+        run += f'''ffmpeg -y -v error -i "{out}/video.mp4" -ss {off:.6f} -t {(ends[sel[-1]] - start[sel[0]]) / fps:.6f} -i "{mix}" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -aac_coder fast -b:a 320k -ar 48000 "{out}/master.mp4"
 echo "master: {out}/master.mp4"
 '''
     open(os.path.join(out, 'run.sh'), 'w').write(run)
