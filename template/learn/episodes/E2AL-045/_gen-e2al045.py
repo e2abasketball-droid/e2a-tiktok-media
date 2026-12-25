@@ -151,12 +151,12 @@ def resp(fr, to, ats):
     for zz, a in zip(z, ats):
         zz['at'] = r3(max(0.0, a - fr))
     # GEV3 remake (25 Dec): the long floor labels overlapped each other and the bodies once the press rotates (0:52-0:57);
-    # the job is already in the caption, so the floor only names the spot, placed away from the crowd (X1 toward the ball
-    # side along the court, X3 above, the rest below)
+    # the job is already in the caption, so the floor only names the spot, placed away from the crowd (X1 and X3 along the
+    # court, the rest below)
     short = {'X1': 'FRONT', 'X2': 'WING', 'X4': 'WING', 'X3': 'MIDDLE', 'X5': 'SAFETY'}
     for zz in z:
         zz['label'] = short[zz['id']]
-        zz['labelOffset'] = [0.0, 2.0] if zz['id'] == 'X1' else [r3((1 if zz['id'] == 'X3' else -1) * (zz['w'] / 2 + 0.45)), 0.0]
+        zz['labelOffset'] = [0.0, 2.0] if zz['id'] == 'X1' else [0.0, -2.0] if zz['id'] == 'X3' else [r3(-(zz['w'] / 2 + 0.45)), 0.0]
         zz['labelSize'] = 0.7
     return {'type': 'respMap', 'zones': z, 'yaw': 90, 'from': fr, 'to': to}
 

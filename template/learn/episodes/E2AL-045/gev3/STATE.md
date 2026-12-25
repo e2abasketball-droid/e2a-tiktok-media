@@ -12,7 +12,7 @@ Nathaniel take (never regenerated). Picture redrawn on the frozen Graphics Engin
 - Fixes found on the GEV3 sheet:
   1. 0:48-0:57 (02-jobs) the five respMap floor labels ("FRONT · TURNS THE BALL", "SAFETY · BASKET + LONG PASS"...) overlapped each
      other and the bodies once the press rotates -> floor names only the spot (FRONT / WING / MIDDLE / SAFETY; the job stays in the
-     caption), X1 label along the court, X3 above, others below.
+     caption), X1 and X3 labels along the court, others below.
   2. 1:59-2:01 (04-clock) X3 stood on the red "CENTER LINE" floor word -> word moved to sx -1.6 (empty side).
   3. 2:02-2:07 (04-talk) X2's "BASKET!" call was cut off at the right edge -> new camera C_TALK (trap + X2 at the basket).
 - Checks: feet-on-the-line scan (048 method) 0 cases; no tether/lane/vision/freeze items; screen items = 67 pins only.
