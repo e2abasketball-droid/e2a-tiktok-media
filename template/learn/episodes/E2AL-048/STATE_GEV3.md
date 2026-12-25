@@ -19,3 +19,10 @@ Owner 25 Dec 00:48Z: remake Learn 031-060 on the new engine and fix errors. Base
   template/src/gev2/learn/ov3.ts (same args as rules3d.tsx / telestration3d-bp.tsx).
 - Run: `python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-048/e2al048.props.json --out /tmp/e48/run --mix <mix.final.wav>`
   then `/tmp/e48/run/run.sh --segment 600 --budget 1500` (sheet first with --step 30).
+
+## Delivered 25 Dec 09:30Z (UNPUBLISHED)
+- Render 01:30-09:20Z (cloud, ~2 s/frame, 470 min), 10,720 frames, joins OK, 0 black.
+- GOTCHA: run.sh muxes the MONO mix as mono AAC: ffmpeg's aac encoder overshoots to +1.5 dBFS sample / +3.2 dBTP on this mix.
+  Remuxed by hand with `-ac 2 -c:a aac -b:a 320k`: -14.5 LUFS, TP -4.3 dBTP (dual mono keeps the loudness).
+- Master sha256 958f3806337297eeb0844e3941fcc34e54a24265577dcc12b73d5b7e91257ba9 (429 MB), e2a-learn-masters PR #43
+  (branch claude/project-thread-i76yrc -> claude/project-thread-gjv0re), fresh LFS download verified.
