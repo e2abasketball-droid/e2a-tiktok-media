@@ -1,6 +1,6 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -19.12,
+ "reference_db": -19.08,
  "voice_in": {
   "I": -24.7,
   "LRA": 4.9,
@@ -18,7 +18,7 @@
    "target_off": 0.0,
    "level_in_db": -18.58,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.67
+   "level_out_rel_db": 0.66
   },
   {
    "text": "The elevator screen: an off-ball action that frees a shooter on the perimeter.",
@@ -26,7 +26,7 @@
    "target_off": 0.0,
    "level_in_db": -18.11,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.03
+   "level_out_rel_db": 1.02
   },
   {
    "text": "The shooter. Two screeners, side by side. The passer. And one player spacing the weak side.",
@@ -34,15 +34,15 @@
    "target_off": 0.0,
    "level_in_db": -18.87,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.3
+   "level_out_rel_db": 0.29
   },
   {
    "text": "At game speed.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -20.62,
-   "gain_db": 0.0,
-   "level_out_rel_db": -1.79
+   "gain_db": 0.03,
+   "level_out_rel_db": -1.78
   },
   {
    "text": "The doors close legally: one short step, then completely still, before the defender arrives. He has to go all the way around.",
@@ -50,15 +50,15 @@
    "target_off": 0.0,
    "level_in_db": -18.46,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.78
+   "level_out_rel_db": 0.77
   },
   {
-   "text": "The shooter starts under the rim, his defender close.",
+   "text": "The shooter starts along the baseline, his defender close.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.12,
+   "level_in_db": -18.7,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.0
+   "level_out_rel_db": 0.46
   },
   {
    "text": "The screeners stand side by side inside the arc, about one metre apart.",
@@ -66,7 +66,7 @@
    "target_off": 0.0,
    "level_in_db": -18.39,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.83
+   "level_out_rel_db": 0.82
   },
   {
    "text": "The passer at the opposite slot: a clear angle to the exit.",
@@ -74,7 +74,7 @@
    "target_off": 0.0,
    "level_in_db": -19.47,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.35
+   "level_out_rel_db": -0.36
   },
   {
    "text": "The fifth player in the weak-side corner, so his defender cannot help.",
@@ -82,7 +82,7 @@
    "target_off": 0.0,
    "level_in_db": -19.61,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.38
+   "level_out_rel_db": -0.39
   },
   {
    "text": "Screeners too far apart, or a crowded slot, and the action is predictable.",
@@ -90,7 +90,7 @@
    "target_off": 0.0,
    "level_in_db": -18.39,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.82
+   "level_out_rel_db": 0.8
   },
   {
    "text": "The screeners set first. The shooter waits.",
@@ -98,7 +98,7 @@
    "target_off": 0.0,
    "level_in_db": -19.87,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.6
+   "level_out_rel_db": -0.61
   },
   {
    "text": "He sells the other side, plants, and runs through the gap.",
@@ -106,7 +106,7 @@
    "target_off": 0.0,
    "level_in_db": -18.45,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.62
+   "level_out_rel_db": 0.6
   },
   {
    "text": "Once his hips are through, both screeners take one short step together.",
@@ -114,7 +114,7 @@
    "target_off": 0.0,
    "level_in_db": -19.12,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.15
+   "level_out_rel_db": 0.14
   },
   {
    "text": "Still before the defender arrives, at least two normal steps away. That is the FIBA time and distance rule for a moving opponent.",
@@ -122,7 +122,7 @@
    "target_off": 0.0,
    "level_in_db": -18.98,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.22
+   "level_out_rel_db": 0.21
   },
   {
    "text": "Never step into his path at the last moment. That is a moving screen.",
@@ -130,7 +130,7 @@
    "target_off": 0.0,
    "level_in_db": -18.92,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.1
+   "level_out_rel_db": 0.09
   },
   {
    "text": "Change speed: slow to set up the defender, then explode.",
@@ -138,7 +138,7 @@
    "target_off": 0.0,
    "level_in_db": -19.2,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.16
+   "level_out_rel_db": -0.17
   },
   {
    "text": "Sell the other side, then take a tight angle through the middle of the gap.",
@@ -146,7 +146,7 @@
    "target_off": 0.0,
    "level_in_db": -18.51,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.6
+   "level_out_rel_db": 0.58
   },
   {
    "text": "Hands ready before the ball. Feet under you, chest to the rim, balanced.",
@@ -154,7 +154,7 @@
    "target_off": 0.0,
    "level_in_db": -19.22,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.09
+   "level_out_rel_db": -0.1
   },
   {
    "text": "If the defender jumps the exit, don't force it.",
@@ -162,7 +162,7 @@
    "target_off": 0.0,
    "level_in_db": -19.03,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.01
+   "level_out_rel_db": -0.02
   },
   {
    "text": "He trails. The doors close on him. Catch and shoot.",
@@ -170,7 +170,7 @@
    "target_off": 0.0,
    "level_in_db": -20.11,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.89
+   "level_out_rel_db": -0.9
   },
   {
    "text": "He anticipates the exit and runs around the outside. Plant, and cut backdoor.",
@@ -178,7 +178,7 @@
    "target_off": 0.0,
    "level_in_db": -19.22,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.05
+   "level_out_rel_db": -0.06
   },
   {
    "text": "They switch. A smaller defender is left on the screener. Seal him, and score inside.",
@@ -186,7 +186,7 @@
    "target_off": 0.0,
    "level_in_db": -18.97,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.32
+   "level_out_rel_db": 0.3
   },
   {
    "text": "Aggressive help: a defender leaves his screener to jump at the shooter. That screener slips to the rim.",
@@ -194,7 +194,7 @@
    "target_off": 0.0,
    "level_in_db": -19.35,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.22
+   "level_out_rel_db": -0.23
   },
   {
    "text": "The slip, when his defender helps.",
@@ -202,7 +202,7 @@
    "target_off": 0.0,
    "level_in_db": -20.01,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.88
+   "level_out_rel_db": -0.89
   },
   {
    "text": "The backdoor, when the defender cheats.",
@@ -210,7 +210,7 @@
    "target_off": 0.0,
    "level_in_db": -19.72,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.61
+   "level_out_rel_db": -0.63
   },
   {
    "text": "The passer's defender sinks: the extra pass, open three.",
@@ -218,7 +218,7 @@
    "target_off": 0.0,
    "level_in_db": -18.93,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.16
+   "level_out_rel_db": 0.14
   },
   {
    "text": "A switch: the mismatch is inside.",
@@ -226,7 +226,7 @@
    "target_off": 0.0,
    "level_in_db": -20.33,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.05
+   "level_out_rel_db": -1.06
   },
   {
    "text": "No shot? The screener follows the ball. Pick and roll.",
@@ -234,7 +234,7 @@
    "target_off": 0.0,
    "level_in_db": -19.23,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.1
+   "level_out_rel_db": -0.12
   },
   {
    "text": "The elevator does not have to finish with the shooter. It has to finish with the best shot.",
@@ -242,7 +242,7 @@
    "target_off": 0.0,
    "level_in_db": -19.43,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.3
+   "level_out_rel_db": -0.32
   },
   {
    "text": "A decoy cut along the baseline, then back up through the doors.",
@@ -250,7 +250,7 @@
    "target_off": 0.0,
    "level_in_db": -18.71,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.5
+   "level_out_rel_db": 0.49
   },
   {
    "text": "From horns: the ball moves to the slot, the screeners slide into the doors.",
@@ -258,7 +258,7 @@
    "target_off": 0.0,
    "level_in_db": -18.84,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.5
+   "level_out_rel_db": 0.48
   },
   {
    "text": "Disguise it, but keep the gap, the exit and the weak-side corner open.",
@@ -266,7 +266,7 @@
    "target_off": 0.0,
    "level_in_db": -19.04,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.09
+   "level_out_rel_db": -0.11
   },
   {
    "text": "Closing the doors into the defender. Offensive foul.",
@@ -274,7 +274,7 @@
    "target_off": 0.0,
    "level_in_db": -17.97,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.77
+   "level_out_rel_db": 0.76
   },
   {
    "text": "The right way: close early, then stay still.",
@@ -282,7 +282,7 @@
    "target_off": 0.0,
    "level_in_db": -19.08,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.08
+   "level_out_rel_db": -0.1
   },
   {
    "text": "Screeners too far apart. The defender follows him straight through.",
@@ -290,7 +290,7 @@
    "target_off": 0.0,
    "level_in_db": -18.02,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.0
+   "level_out_rel_db": 0.98
   },
   {
    "text": "The right way: shoulder to shoulder.",
@@ -298,7 +298,7 @@
    "target_off": 0.0,
    "level_in_db": -19.84,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.77
+   "level_out_rel_db": -0.79
   },
   {
    "text": "Leaving before the screen is set.",
@@ -306,14 +306,14 @@
    "target_off": 0.0,
    "level_in_db": -18.34,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.9
+   "level_out_rel_db": 0.89
   },
   {
    "text": "The right way: wait, then go.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -20.65,
-   "gain_db": 0.04,
+   "gain_db": 0.07,
    "level_out_rel_db": -1.63
   },
   {
@@ -322,7 +322,7 @@
    "target_off": 0.0,
    "level_in_db": -18.79,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.3
+   "level_out_rel_db": 0.29
   },
   {
    "text": "The right way: slow, then explode.",
@@ -330,7 +330,7 @@
    "target_off": 0.0,
    "level_in_db": -20.52,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.49
+   "level_out_rel_db": -1.5
   },
   {
    "text": "A late pass.",
@@ -338,7 +338,7 @@
    "target_off": 0.0,
    "level_in_db": -19.93,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.08
+   "level_out_rel_db": -1.09
   },
   {
    "text": "The right way: pass as he comes through.",
@@ -346,7 +346,7 @@
    "target_off": 0.0,
    "level_in_db": -19.48,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.61
+   "level_out_rel_db": -0.62
   },
   {
    "text": "Congestion around the exit.",
@@ -354,7 +354,7 @@
    "target_off": 0.0,
    "level_in_db": -18.75,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.56
+   "level_out_rel_db": 0.55
   },
   {
    "text": "The right way: hold your spacing.",
@@ -362,7 +362,7 @@
    "target_off": 0.0,
    "level_in_db": -20.29,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.18
+   "level_out_rel_db": -1.19
   },
   {
    "text": "A contested shot against anticipation.",
@@ -370,7 +370,7 @@
    "target_off": 0.0,
    "level_in_db": -19.16,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.04
+   "level_out_rel_db": 0.02
   },
   {
    "text": "The right way: go backdoor.",
@@ -378,7 +378,7 @@
    "target_off": 0.0,
    "level_in_db": -20.17,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.98
+   "level_out_rel_db": -0.99
   },
   {
    "text": "Three possessions, five on five. Game speed, then the analysis.",
@@ -386,7 +386,7 @@
    "target_off": 0.0,
    "level_in_db": -18.77,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.34
+   "level_out_rel_db": 0.33
   },
   {
    "text": "Possession one.",
@@ -394,7 +394,7 @@
    "target_off": 0.0,
    "level_in_db": -18.36,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.63
+   "level_out_rel_db": 0.62
   },
   {
    "text": "The decoy moves his defender. The doors close legally, two steps ahead of him. Open three.",
@@ -402,7 +402,7 @@
    "target_off": 0.0,
    "level_in_db": -18.62,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.64
+   "level_out_rel_db": 0.62
   },
   {
    "text": "Possession two.",
@@ -410,7 +410,7 @@
    "target_off": 0.0,
    "level_in_db": -19.43,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.21
+   "level_out_rel_db": -0.23
   },
   {
    "text": "He anticipates and runs over the top. The shooter plants, cuts backdoor, and finishes.",
@@ -418,7 +418,7 @@
    "target_off": 0.0,
    "level_in_db": -19.12,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.01
+   "level_out_rel_db": 0.0
   },
   {
    "text": "Possession three.",
@@ -426,7 +426,7 @@
    "target_off": 0.0,
    "level_in_db": -19.56,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.44
+   "level_out_rel_db": -0.45
   },
   {
    "text": "The switch leaves a smaller defender on the screener. He seals, and scores inside.",
@@ -434,7 +434,7 @@
    "target_off": 0.0,
    "level_in_db": -19.06,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.31
+   "level_out_rel_db": 0.29
   },
   {
    "text": "Timing first. Legal screens, still before the contact. And read the defense: take what it gives you.",
@@ -442,7 +442,7 @@
    "target_off": 0.0,
    "level_in_db": -20.2,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.93
+   "level_out_rel_db": -0.95
   },
   {
    "text": "E2A Learn. More than a game.",
@@ -450,7 +450,7 @@
    "target_off": 0.0,
    "level_in_db": -18.58,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.78
+   "level_out_rel_db": 0.76
   }
  ],
  "mix": {

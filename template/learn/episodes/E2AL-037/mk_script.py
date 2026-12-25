@@ -9,7 +9,7 @@ L=[
 [C,"At game speed."],
 [S,"The doors close legally: one short step, then completely still, before the defender arrives. He has to go all the way around."],
 # 2 initial positioning (5)
-[C,"The shooter starts under the rim, his defender close."],
+[C,"The shooter starts along the baseline, his defender close."],
 [C,"The screeners stand side by side inside the arc, about one metre apart."],
 [C,"The passer at the opposite slot: a clear angle to the exit."],
 [C,"The fifth player in the weak-side corner, so his defender cannot help."],
