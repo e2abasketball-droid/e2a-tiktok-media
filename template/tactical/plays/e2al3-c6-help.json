@@ -4574,10 +4574,7 @@
    "from": 0.0,
    "to": 3.15,
    "dribble": true,
-   "hand": -1,
-   "cross": [
-    0.55
-   ]
+   "hand": 1
   },
   {
    "type": "pass",
