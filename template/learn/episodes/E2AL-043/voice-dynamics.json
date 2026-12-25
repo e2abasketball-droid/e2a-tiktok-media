@@ -1,0 +1,477 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.5,
+ "voice_in": {
+  "I": -24.7,
+  "LRA": 3.9,
+  "TP": -3.8
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 3.7,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The one-two-two half-court zone. One on the ball, two at the elbows, two on the blocks.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.08
+  },
+  {
+   "text": "Chapter one. Understanding the one-two-two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.57
+  },
+  {
+   "text": "One top defender above the free-throw line, two wings at the elbows, two lows on the blocks.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.97
+  },
+  {
+   "text": "The goals: pressure the top, protect the high post, keep two at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.5
+  },
+  {
+   "text": "Against a two-three: one defender on top instead of two, and higher wings.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "And the three-two? The same shape on paper, and many coaches use both names. In our three-two, the low defender takes the corner. Here, the wing takes the corner and both lows stay home. The rules make the zone, not the name.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "Chapter two. Individual responsibilities.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "The top defender pressures without chasing, and drops to the high post when the ball reaches a wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "The wings guard the elbows, close out on the wing, and follow the ball to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.1
+  },
+  {
+   "text": "The low defenders own the blocks, the post and the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "One rule for all five: the ball moves, everyone moves.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.69
+  },
+  {
+   "text": "Chapter three. Defending the top and the wings.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "Ball at the top: pressure on the ball, wings in the gaps, lows on the blocks.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.08
+  },
+  {
+   "text": "Pass to the wing. The ball-side wing closes out, the top defender sinks to the elbow, the weak-side wing drops to the free-throw line. The ball-side low takes the post, the weak-side low the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "Ball back to the top, and everyone returns.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "Chapter four. Corner coverage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.02,
+   "gain_db": 0.02,
+   "level_out_rel_db": -1.6
+  },
+  {
+   "text": "Wing to corner. The ball-side wing follows the ball down. A controlled closeout: short steps, high hand, take away the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "The ball-side low stays home on the block. The top defender drops to the wing to cut off the pass back. The weak-side wing sinks into the paint, the weak-side low owns the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "A wing who flies past opens the baseline: the low must leave the post, dump-off layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.02
+  },
+  {
+   "text": "A late wing: open corner three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.7
+  },
+  {
+   "text": "Chapter five. Protecting the high post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.23
+  },
+  {
+   "text": "A flash to the middle. The top defender drops onto the high post from behind, the wings pinch, the lows stay home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "If it gets in, the top defender pressures and the lows wall up the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "High-low pass: the low defender meets it. Kick-out: the nearest wing closes out short.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "Chapter six. Defending ball reversal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "Move while the ball is in the air. Arrive with the catch, not after it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.15
+  },
+  {
+   "text": "On a skip pass, the weak-side wing closes out short, and everyone else slides.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.8
+  },
+  {
+   "text": "Delayed, everyone waits for the catch, and the shot is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.64
+  },
+  {
+   "text": "Chapter seven. Defending offensive overloads.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.78
+  },
+  {
+   "text": "Three on one side: wing, corner and short corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "The wing takes the corner. The ball-side low meets the short corner. The weak-side low crosses to the ball-side post, and the top defender covers the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.12
+  },
+  {
+   "text": "The price: a thin weak side. And if the weak-side low is late, the short corner is a layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "Chapter eight. Defensive rebounding.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.73
+  },
+  {
+   "text": "Every shot: find a body, make contact, then go to the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.82
+  },
+  {
+   "text": "The closeout defender boxes the shooter, the lows box the bigs, the weak-side wing takes the crasher, the top defender the long rebound.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "Legal contact, no holding, no pushing. Secure the ball, and outlet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.15
+  },
+  {
+   "text": "Chapter nine. When to use the one-two-two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "It needs a long top defender, two quick wings, and two lows who rebound.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "Strengths: pressure at the top, a protected high post, two at the rim, and a natural fallback from the one-two-two press.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "Weaknesses: corners and short corners stretch the wings, and skip passes tire them.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.03
+  },
+  {
+   "text": "Against the two-three, it trades baseline coverage for pressure at the top. No zone is better everywhere. Choose it for your players and this opponent.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "Chapter ten. Common mistakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.54
+  },
+  {
+   "text": "Too much top pressure. The top defender chases, the high post opens. Pressure, do not chase.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.9
+  },
+  {
+   "text": "Open central gaps. Wings too wide, a drive up the middle. Stay in the gaps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.13
+  },
+  {
+   "text": "Delayed corner coverage. Leave on the pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.36
+  },
+  {
+   "text": "Poor baseline protection. The low defender drifts, the baseline is free. Stay home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.18
+  },
+  {
+   "text": "Wrong weak-side rotation. The weak-side wing stays high, the cutter is open. Sink.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.39
+  },
+  {
+   "text": "No rebounding responsibility. Five watch the ball, second shot. Find a body.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.3
+  },
+  {
+   "text": "Chapter eleven. Complete game situations.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.95
+  },
+  {
+   "text": "Possession one. Perimeter ball circulation.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.97,
+   "gain_db": 1.97,
+   "level_out_rel_db": -2.29
+  },
+  {
+   "text": "Wing, top, skip. Everyone moves on the pass, controlled closeout, contested three. Box out, rebound, outlet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Possession two. A corner and baseline attack.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.86,
+   "gain_db": 1.86,
+   "level_out_rel_db": -2.29
+  },
+  {
+   "text": "Corner catch, baseline drive. The low defender is home, the drive dies. Kick out, contested, rebound.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "Possession three. The overload.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.76
+  },
+  {
+   "text": "First, the wrong way: the weak-side low is late, the short corner scores.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "Corrected: the low crosses on the pass, the ball swings out, contested shot, rebound.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.76,
+   "gain_db": 0.76,
+   "level_out_rel_db": -1.61
+  },
+  {
+   "text": "One on the ball. Two at the elbows. Two at home. Move on every pass, and finish with the rebound. E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.91
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 4.0,
+  "TP": -1.5
+ }
+}
