@@ -145,12 +145,15 @@ def main():
                 skipped[o['type']] = skipped.get(o['type'], 0) + 1
                 continue
             floor_items.append(o)
-        floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
         for it in s.get('screen', []) or []:
             if it.get('type') == 'pin':
                 pins.append((len(eshots), start[i] / fps + it.get('from', 0), start[i] / fps + min(it.get('to', dur), dur), it))
+            elif it.get('type') in ok:   # E2AL-060: the old screen layer also drew floor overlays (screen contact mark): same painter as ov3
+                counted[it['type']] = counted.get(it['type'], 0) + 1
+                floor_items.append(it)
             else:
                 screen_skipped[it.get('type', '?')] = screen_skipped.get(it.get('type', '?'), 0) + 1
+        floor = [{'painter': 'learnOv3', 'args': {'items': floor_items}, 'clip': [-1, dur + 1], 'in': 0, 'out': 0}] if floor_items else []
         spec = {'anim': 'gev2/anim/%s.anim.json' % pl['id'], 'play': pl, 'style': a.style, 'duration': round(dur, 6),
                 'time': s['remap'], 'camera': s['camera'], 'floor': floor, 'learnShot': s['id'],
                 # Learn re-explains the same play from other cameras on purpose (approved lesson): say so for the replay rule of the lint
