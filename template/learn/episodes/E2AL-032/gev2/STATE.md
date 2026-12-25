@@ -29,3 +29,8 @@ Owner 25 Dec 2026 00:48Z: remake E2A Learn 031-060 with the new graphics, fixing
 - gamble: the back cut ends in a short-corner catch-and-shoot over the low defender (not a layup); kept, the low man protecting the rim
   is the box rule.
 - Pins (40) drawn; no freeze/rewind/title screen items in this episode.
+
+## Delivered (25 Dec ~07:20Z)
+- Full render 10,579 frames (frames dir fullH, bundleH), stale-frame scan 0 flagged; 5:05 sheet ghost title NOT present in full frames (sheet artefact).
+- Muxed by hand: video stream copy + AAC from the _final.sh chain (packet md5 1f33dd7b…), +faststart, no -shortest. -14.5 LUFS, TP -1.9, LRA 6.1. Freeze only on the end card.
+- Master sha256 bc8d828925e42a1b106affd0eecbe21fe7ba33f1f26e56c9dd602fde9f1238fe, e2a-learn-masters PR #31 (LFS copy verified). UNPUBLISHED.
