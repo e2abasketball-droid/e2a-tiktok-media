@@ -18,6 +18,7 @@ Owner 25 Dec 2026 00:48Z: remake E2A Learn 031-060 with the new engine and fix t
 - Render: python3 tools/gev2/learn/bridge.py template/learn/episodes/E2AL-040-gev2/e2al040.props.json --out /tmp/e40/out
   --mix template/public/e2al040/mix.final.wav ; /tmp/e40/out/run.sh --segment 100 --budget 1500 (10,768 frames).
 - DELIVERED 25 Dec ~09:05Z, UNPUBLISHED: e2a-learn-masters PR #41 (claude/project-thread-jpqvbl -> gjv0re), master
-  E2AL-040_The-Triangle-and-Two-Defense_16x9_1080p_master_V3_GEV3.mp4, sha256 44f302f6...4181, 10,768 frames, -14.5 LUFS, peak -2.0.
+  E2AL-040_The-Triangle-and-Two-Defense_16x9_1080p_master_V3_GEV3.mp4, sha256 6427b4f3...5e85f84 (after the layup fix), 10,768 frames, -14.5 LUFS, peak -2.0.
   Render: two queues (run.sh + a second exporter with GEV2_LOCK=/tmp/gev2/render2.lock --range 5400-10767 on the same frames dir),
   ~0.75 frame/s together. The container stops when the thread idles: keep a foreground turn watching a long render.
+- Layup travel fix (fix_layup_steps.py, post-pass after plays.py): overload and m-post O5 took 3 plants after a standing post catch; one power dribble after the catch -> 1 plant after the pick-up. Re-baked 2 plays, rendered shots 08-ovl / 11-4a via --range into new dirs, copied in, deleted frames.sha1.json, run.sh --keep = encode only (a plain --keep after the re-bake wiped all frames: keep a cp -al backup).

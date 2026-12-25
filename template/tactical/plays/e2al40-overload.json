@@ -6111,6 +6111,23 @@
    "type": "hold",
    "player": "O5",
    "from": 5.408,
+   "to": 5.558,
+   "pocket": true,
+   "secure": true
+  },
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 5.558,
+   "to": 6.231,
+   "dribble": true,
+   "hand": -1,
+   "tag": "power dribble"
+  },
+  {
+   "type": "hold",
+   "player": "O5",
+   "from": 6.231,
    "to": 6.531
   },
   {
