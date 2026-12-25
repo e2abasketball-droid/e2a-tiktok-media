@@ -15,3 +15,7 @@ take-raw.mp3, committed music.mp3, voice-dynamics `--preserve`, limiter -2 dB): 
 
 Checks: validate.py 140/140 · validate_trap131 0 real fails (6 expected) · test-play 212/212 · three_sec 0 · ballhandling 0.
 Edit: only the remap of 09-m6-bad (gamble) moved with the shorter drive (generator re-anchors to marks); captions/graphics identical.
+| V3-4 | m_basket: the back-cutter planted 3 times between the catch and the takeoff (travel, counted on the baked gev3 feet) | pass released and caught 0.22 s later (same flight, apex unchanged): catch on the first plant = 0-step, then 2 steps; X5 chase spot (-2.4, 7.4) so his run no longer crosses X2's closeout |
+| V3-5 | floor words with `plate: true` (CENTER LINE, BACKCOURT, SIDELINE) drawn bare | floorLayer plate from 059 (aa90ccef, floorLayer.ts + ov3.ts hunks only) |
+
+Layup steps after the fix (plants between control and takeoff): ctrapbad 1, gamble 2, m_basket 2, m_split 2.

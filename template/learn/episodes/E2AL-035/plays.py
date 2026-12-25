@@ -302,7 +302,7 @@ def m_basket():
     p, c1, t2, c2 = escape_base('m_basket', 'ch9 #7: everybody chases the ball, nobody protects the rim: back cut, layup')
     # everybody runs at the ball side, nobody sprints to the rim
     p.move('X2', r3(t2 + 0.05), [(-4.6, 8.3)], 'closeout', tag='closeout')
-    p.move('X5', r3(c1 - 0.1), [(1.4, 7.4), (-3.4, 7.2)], 'run', tag='chases the ball')
+    p.move('X5', r3(c1 - 0.1), [(1.4, 7.4), (-2.4, 7.4)], 'run', tag='chases the ball')
     p.move('X1', r3(c1 + 0.3), [(-1.6, 11.0)], 'jog', tag='jogs back')
     p.move('X4', r3(c1 + 0.6), [(3.4, 9.0)], 'jog', tag='jogs back')
     p.move('X3', r3(c1 + 0.2), [(-2.8, 8.4)], 'run', tag='ball watching')
@@ -314,6 +314,18 @@ def m_basket():
     p.ball[-1]['overTrap'] = ['X2']
     p.claim(type='open', player='O2', at='p_cut_c', min=2.0, says='nobody is home')
     p.layup('O2', c3, finish=(0.45, 1.35), v_gather=1.9)
+    # V3 (gev3 bodies): the cutter planted 3 times between the catch and the takeoff (travel). Catch 0.22 s later, on the frame
+    # his first foot lands (becomes the 0-step): the same run, then 2 steps. Tracks untouched (method of E2AL-037).
+    lc = r3(c3 + 0.22)
+    for ev in p.ball:
+        if ev['type'] == 'pass' and ev.get('to') == 'O2' and abs(ev['t1'] - c3) < 1e-3:
+            t0o = ev['t0']
+            ev['t0'], ev['t1'] = r3(t0o + 0.22), lc          # same flight (apex unchanged), released 0.22 s later
+            for h in p.ball:
+                if h['type'] == 'hold' and h.get('player') == 'O3' and abs(h['to'] - t0o) < 1e-3:
+                    h['to'] = ev['t0']
+        elif ev['type'] == 'hold' and ev.get('player') == 'O2' and abs(ev['from'] - c3) < 1e-3:
+            ev['from'] = lc
     return reg(p, 'no-rim-protection')
 
 
