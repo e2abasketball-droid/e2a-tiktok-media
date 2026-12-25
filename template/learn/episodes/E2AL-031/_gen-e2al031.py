@@ -583,6 +583,11 @@ def build(words, voice, music=None):
     chapters = [{'n': 0, 'title': 'Introduction', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, NCH + 1)]
     meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
             'cams': {'MAIN': CAM_MAIN, 'R': CAM_R, 'TOP': CAM_TOP, 'BLK': CAM_BLK, 'SUM': CAM_SUM}}
+    # V3 (25 Dec, gev2 remake): the wide gev2 cameras put the corner/wing players under the top-left name card; the card
+    # goes to the right column (opt-in LearnLayer place 'right', over the crowd/sideline) on every name card.
+    for x in learn:
+        if x.get('type') == 'name':
+            x['place'] = 'right'
     return {'episode': ep, 'learn': learn}, meta
 
 if __name__ == '__main__':

@@ -52,7 +52,10 @@ export type LearnItem = Timed &
        /** panels per row (wraps; default all in one row) */ cols?: number;
        /** closing line under the panels, shown from `noteAge` seconds into the item */ note?: string; noteSub?: string; noteAge?: number}
     /** 2026-12-08 E2AL-004: big coverage name card over the court (lower-left), e.g. DROP / HEDGE */
-    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string}
+    | {type: 'name'; text: string; sub?: string; tone?: 'gold' | 'white' | 'red'; kicker?: string;
+       /** opt-in (E2AL-031 gev2, 25 Dec): 'right' = right column (right 64, top 200, right-aligned, 84 px (66 px past 16 characters), 460 px wide) so the
+        *  card does not cover the players at the top-left of the court on the wide gev2 cameras. Default unchanged. */
+       place?: 'right'}
     /** 2026-12-10 E2AL-034 (additive): temporary numerical advantage chip (top centre), e.g. "4 v 3". A gold bar drains from
      *  `from` to `gone` (GLOBAL s); at `gone` the chip turns red and reads `goneLabel` (the advantage has disappeared).
      *  Without `gone` it stays gold for the whole item. */
@@ -352,12 +355,16 @@ const Name: React.FC<{s: Extract<LearnItem, {type: 'name'}>; age: number; dur: n
   const o = fade(age, dur, 0.35, 0.4);
   const u = easeOut(age / 0.5);
   const c = toneCol(s.tone);
+  const R = s.place === 'right';
   return (
-    <div style={{position: 'absolute', left: 64, top: 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
+    <div style={R ? {position: 'absolute', right: 64, top: 200, width: 460, textAlign: 'right', opacity: o, transform: `translateX(${(1 - u) * 40}px)`}
+                  : {position: 'absolute', left: 64, top: 150, opacity: o, transform: `translateX(${(1 - u) * -40}px)`}}>
       <div style={{font: `700 20px ${INTER}`, letterSpacing: 8, color: c, marginBottom: 6}}>{s.kicker ?? 'COVERAGE'}</div>
-      <div style={{font: `400 112px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, textShadow: '0 6px 26px rgba(0,0,0,0.5)'}}>{s.text}</div>
-      <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: '14px 0 10px'}} />
-      {s.sub && <div style={{font: `600 26px ${INTER}`, color: 'rgba(255,255,255,0.9)', letterSpacing: 1, maxWidth: 640, textShadow: '0 2px 10px rgba(0,0,0,0.6)'}}>{s.sub}</div>}
+      <div style={{font: `400 ${R ? (s.text.length > 16 ? 66 : 84) : 112}px/0.95 ${ANTON}`, color: WHITE, letterSpacing: 3, textShadow: '0 6px 26px rgba(0,0,0,0.6)'}}>
+        {s.text}
+      </div>
+      <div style={{height: 4, width: 180 * easeOut((age - 0.2) / 0.6), background: c, margin: R ? '14px 0 10px auto' : '14px 0 10px'}} />
+      {s.sub && <div style={{font: `600 26px ${INTER}`, color: 'rgba(255,255,255,0.92)', letterSpacing: 1, maxWidth: R ? 460 : 640, marginLeft: R ? 'auto' : 0, textShadow: '0 2px 10px rgba(0,0,0,0.7)'}}>{s.sub}</div>}
     </div>
   );
 };
