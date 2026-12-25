@@ -106,7 +106,7 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
 };
 
 export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall', 'pressLine'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -384,6 +384,17 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       Ds.forEach((p) => ring(g, p[0], p[1], 0.47, {color, width: 0.1, glow: 0.6}));
       if (o.marker !== false) ring(g, B[0], B[1], 0.335, {color: WHITE, width: 0.07, alpha: 0.9, glow: 0});
       g.globalAlpha = a0;
+      return;
+    }
+    case 'pressLine': {
+      // rules3d.tsx pressLine (058 press lines / bands): straight ribbon a->b drawn over `draw` s; width > 1 m = a translucent band (butt ends, no glow)
+      const u = clamp01(o.draw ? age / o.draw : 1), a: V2 = o.a, e: V2 = [o.a[0] + (o.b[0] - o.a[0]) * u, o.a[1] + (o.b[1] - o.a[1]) * u];
+      const w = o.width ?? 0.12, color = col(o.color, GOLD), op = (o.opacity ?? 0.95) * eo(age / 0.25);
+      if (w > 1) {
+        const k = g.globalAlpha; g.globalAlpha = k * Math.min(1, op * 2.4);
+        g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(e[0], e[1]); g.strokeStyle = color; g.lineWidth = w; g.lineCap = 'butt'; g.stroke();
+        g.globalAlpha = k;
+      } else seg(g, a, e, w, color, op, 0.15);
       return;
     }
     case 'laneDeny': {
