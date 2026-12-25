@@ -106,7 +106,7 @@ const coverage = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number)
 };
 
 export const SUPPORTED = ['coverage', 'marker', 'ring', 'passDash', 'route', 'openSpace', 'zoneLinks', 'covLink', 'floorText', 'groupBand', 'passLane', 'protect',
-  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall'];
+  'prevMarks', 'screen', 'deny', 'blocked', 'separation', 'activeRing', 'glow', 'defSep', 'closeout', 'sideTint', 'ballTrack', 'spot', 'arrow3d', 'hipMark', 'lockRing', 'trapZone', 'laneDeny', 'respMap', 'shotWindow', 'zoneGrid', 'screenTag', 'wall', 'tether'];
 
 const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => {
   const t = c.t;                       // play seconds; age = clip seconds since the item started (= o.age of the old engine)
@@ -175,6 +175,27 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       const poly: V2[] = Array.from({length: 48}, (_, i) => { const th = (i / 48) * Math.PI * 2, an = o.angle ?? 0, x = Math.cos(th) * rx, y = Math.sin(th) * r;
         return [p[0] + x * Math.cos(an) - y * Math.sin(an), p[1] + x * Math.sin(an) + y * Math.cos(an)]; });
       zone(g, poly, {color, fill: 0.18, hatch: true, width: 0.045});
+      return;
+    }
+    case 'tether': {
+      // chaser -> target link (telestration3d-bp `tether`, E2AL-040/042 triangle-and-two): white elastic while the chaser is
+      // attached, coral and broken in the middle once the target gets away (L > snap); `assign` = thin straight fixed colour
+      const A = at(c, o.a), B = at(c, o.b), d = sub(B, A), L = len(d) || 1e-6;
+      const rest = o.rest ?? 1.5, snapAt = o.snap ?? 3.2;
+      const s = o.assign ? 0 : clamp01((L - rest) / (snapAt - rest));
+      const color = col(o.color, s > 0.5 ? '#F06A55' : WHITE), w = o.w ?? 0.12 * (1 - 0.6 * s), grow = eo(age / 0.35);
+      const nx = -d[1] / L, ny = d[0] / L, N = 28;
+      const pts: V2[] = Array.from({length: N}, (_, k) => {
+        const u = (k / (N - 1)) * grow, sag = o.assign ? 0 : Math.sin(Math.PI * u) * 0.18 * (1 - s);
+        return [A[0] + d[0] * u + nx * sag, A[1] + d[1] * u + ny * sag];
+      });
+      const broken = !o.assign && L > snapAt, gapU = broken ? Math.min(0.4, Math.max(0.12, (L - snapAt) / 1.5)) : 0;
+      const left = broken ? pts.filter((_, k) => k / (N - 1) < 0.5 - gapU / 2) : pts;
+      const right = broken ? pts.filter((_, k) => k / (N - 1) > 0.5 + gapU / 2) : [];
+      const k0 = g.globalAlpha; g.globalAlpha = k0 * 0.95;
+      for (const part of [left, right]) if (part.length > 1) path(g, part, 1, {color, width: w, arrow: false});
+      for (const q of [A, B]) ring(g, q[0], q[1], 0.05, {color, width: 0.08, fill: 1, glow: 0});
+      g.globalAlpha = k0;
       return;
     }
     case 'zoneLinks': {
