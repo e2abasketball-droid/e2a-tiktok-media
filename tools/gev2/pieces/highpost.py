@@ -354,7 +354,9 @@ def main():
     ap.add_argument('--mix')
     ap.add_argument('--srt')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--plays', help='folder whose plays win over the ones of template/tactical/plays (e.g. the mirrored plays of tools/gev2/motion/flip.py)')
     a = ap.parse_args()
+    RD.FIRST = a.plays
     S, words = load(a.story)
     r = Reel(S, a.anim, words, a.clean)
     e = r.edit()

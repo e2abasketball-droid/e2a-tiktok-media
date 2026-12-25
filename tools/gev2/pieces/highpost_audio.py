@@ -37,7 +37,10 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--under', type=float, default=15.0, help='dB of the music under the voice while somebody speaks')
     ap.add_argument('--offset', type=float)
+    ap.add_argument('--plays', help='folder whose plays win over the ones of template/tactical/plays (mirrored plays of a trial version)')
+    ap.add_argument('--track', default=TRACK, help='licensed music of music/cinematic (another one for a trial version)')
     a = ap.parse_args()
+    H.RD.FIRST = a.plays
     os.makedirs(a.out, exist_ok=True)
     S, words = H.load(a.story)
     r = H.Reel(S, a.anim, words)
@@ -50,7 +53,7 @@ def main():
     RA.save(RA.np.repeat(v, 2, axis=1), f'{a.out}/voice.wav')
     told = f'{a.out}/words.json'
     json.dump([{**w, 'text': w['word']} for w in words], open(told, 'w'))
-    track = os.path.join(ROOT, TRACK)
+    track = os.path.join(ROOT, a.track)
     hits = [m['zone'], m['freeze'], m['net1'], m['net2'], m['net3'], m['end']]
     RA.run('python3', f'{ROOT}/template/scripts/tactical-music-bed.py', '--track', track, '--voice', f'{a.out}/voice.wav', '--duration', end, '--events', ','.join(f'{x:.2f}' for x in hits), '--end-card', round(end - 1.2, 2),
            '--match', track, '--out', f'{a.out}/bed.wav', '--report', f'{a.out}/music.report.json', *(['--offset', a.offset] if a.offset is not None else []))
