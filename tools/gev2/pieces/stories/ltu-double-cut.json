@@ -169,7 +169,10 @@
     "The",
     2.0
    ],
-   "rewind"
+   [
+    "deadlier.",
+    2.0
+   ]
   ],
   "horns": [
    [
@@ -183,7 +186,10 @@
     "cuts",
     9.9
    ],
-   "react"
+   [
+    "screen.",
+    9.9
+   ]
   ],
   "reveal": [
    [
@@ -197,7 +203,10 @@
     "finds",
     21.0
    ],
-   "payoff"
+   [
+    "window.",
+    21.0
+   ]
   ],
   "lesson": [
    [
@@ -218,7 +227,7 @@
   ],
   [
    "FINISH",
-   "finish.release"
+   "feed.catch"
   ]
  ],
  "recap_at": {
@@ -428,6 +437,10 @@
    [
     0,
     1.3
+   ],
+   [
+    3.0,
+    4.0
    ],
    [
     "end",

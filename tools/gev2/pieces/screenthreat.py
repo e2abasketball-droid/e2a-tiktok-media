@@ -172,8 +172,8 @@ class Reel(O.Reel):
     def reveal(self):
         b, c, d, M = self.b, self.c, self.d('reveal'), self.M
         K = self.P('reveal')
-        fl = [self.ring([c['screener']], 'open', 0.0, d, 0.0, 0.25),
-              {'painter': 'bodyRoute', 'args': {'id': c['screener'], 'from': M['dive.start'], 'to': M['feed.catch'], 'tail': 5.0}, 'clip': [0.0, round(d, 3)], 'in': 0.0, 'out': 0.2}]
+        # no ring here: the route from his feet already names the screener, and the title SECOND THREAT is on (two graphics at most)
+        fl = [{'painter': 'bodyRoute', 'args': {'id': c['screener'], 'from': M['dive.start'], 'to': M['feed.catch'], 'tail': 5.0}, 'clip': [0.0, round(d, 3)], 'in': 0.0, 'out': 0.2}]
         self.add('reveal', K, T.moves(self.REVEAL(), [], d, push=0.003), 'tacticalV21', 'tactical', 'the screener dives to the rim, behind the defender who stepped to the first cut',
                  [{'ids': [c['screener'], c['helper']], 't0': K[0][1], 't1': K[-1][1]}], floor=fl, calm=[self.calm([c['screener'], c['helper'], c['cutter']], 0.0, d + 0.3, 0.55)],
                  look='tactical', allow=['line', 'angle', 'flight', 'replay'], again='after the freeze, the same second goes on')
@@ -199,8 +199,7 @@ class Reel(O.Reel):
         K = self.P('window')
         K = [[0, K[0][1]], [round(go, 4), rel], [round(d, 4), round(rel + (d - go) * 0.6, 4)]]
         cc = lambda t: clip_at(K, t)
-        fl = [{'painter': 'passWindow', 'args': {'a': c['passer'], 'b': c['screener'], 'style': 'overhead', 'actual': True, 'hold': True}, 'clip': [round(w('passing') - 0.3, 3), round(min(d, cc(cat) + 0.1), 3)], 'in': 0.4, 'out': 0.15},
-              self.ring([c['screener']], 'open', 0.0, d, 0.0, 0.2)]
+        fl = [{'painter': 'passWindow', 'args': {'a': c['passer'], 'b': c['screener'], 'style': 'overhead', 'actual': True, 'hold': True}, 'clip': [round(w('passing') - 0.3, 3), round(min(d, cc(cat) + 0.1), 3)], 'in': 0.4, 'out': 0.15}]   # the window ends on the screener: no ring needed (two graphics at most with the ball's trail)
         self.add('window', K, T.moves(self.WIN, [], d, push=0.004), 'tacticalV21', 'tactical', 'the measured passing window from the elbow to the diving screener opens; the ball goes on "window"',
                  [{'ids': [c['passer'], c['screener'], c['helper'], c['on_passer']], 't0': K[0][1], 't1': K[-1][1]}], floor=fl, calm=[self.calm([c['passer'], c['screener'], c['helper'], c['on_passer']], 0.0, d + 0.3, 0.55)],
                  fx=[{'fx': 'trail', 'args': {}, 'clip': [round(cc(rel), 3), round(d, 3)]}], look='tactical', allow=['line', 'angle', 'flight', 'replay'])

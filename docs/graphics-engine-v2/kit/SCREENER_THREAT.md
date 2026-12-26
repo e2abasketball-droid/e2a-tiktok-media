@@ -71,3 +71,8 @@ pedía el brief. A tamaño de móvil el verde separa mejor que el blanco/azul ma
 - Un pase picado atravesaba el antebrazo de X5: pase por encima (`overhead`, arco 2,5) = 0 errores de balón.
 - Si la referencia no confirma la canasta, el plano final se corta en la salida del balón (no se inventa el resultado).
 - Hooks: se comparan solo los primeros 5 s (misma imagen, segmentos de la misma toma) antes de renderizar nada completo.
+- La plancha final va con `--preset reel --profile ULTRA` (JPEG 1620x2880 que `overlay.sh` reduce a 1080x1920). Con `--preset master`
+  salen PNG de 7 MB, mucho más lentos, y `overlay.sh` no los lee.
+- El juez final (`tools/gev2/qc/run.py --final`) cuenta los títulos como gráfico: con anillo + ventana de pase + estela + título salían 4.
+  Se quitó el anillo donde la ruta o la ventana ya nombran al jugador y los títulos terminan en la palabra clave. La palabra de suelo
+  FINISH va en la recepción (`feed.catch`) y el reloj del resumen se frena al final para que se lea (0,9 s mínimo).
