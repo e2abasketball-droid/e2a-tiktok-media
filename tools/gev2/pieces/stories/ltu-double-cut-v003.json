@@ -1,0 +1,440 @@
+{
+ "id": "E2A_LITHUANIA_HORNS_DOUBLE_CUT_V003",
+ "about": "Owner brief V003 26 Dec 2026 22:39Z: rebuilt play (screener on the rim side of #7, #7 always behind #8, #9 forced to choose), two reads from the same decision instant (A help stays -> pass to 8, B help switches -> pass to 4). One new Nathaniel take (349.5 cr).",
+ "words": "ltu-double-cut-v003.words.json",
+ "plays": {
+  "a": "gev2-ltu3-a",
+  "b": "gev2-ltu3-b"
+ },
+ "play": "gev2-ltu3-a",
+ "script": "template/tactical/episodes/ltudoublecut3/script.json",
+ "kits": {
+  "O": {
+   "base": "navy",
+   "jersey": "#16723F",
+   "shorts": "#16723F",
+   "side": "#F2C230",
+   "trim": "#F2C230",
+   "stripe": "#F2C230",
+   "number": "#F7D046",
+   "outline": "#0B3F22",
+   "shoeAccent": "#F2C230",
+   "matte": 0.4
+  },
+  "X": "white"
+ },
+ "kits_note": "Lithuania-inspired attack (generic green/yellow concept kit, no federation marks) vs light kit for the defence (brief)",
+ "decision": 3.6,
+ "cut": {
+  "hook": 0,
+  "rewind": 120,
+  "setup": 132,
+  "pass": 208,
+  "screen": 291,
+  "help": 339,
+  "watch": 401,
+  "dive": 455,
+  "twovone": 577,
+  "opta": 664,
+  "rewind2": 750,
+  "optb": 762,
+  "recap": 852,
+  "end": 958,
+  "last": 1050
+ },
+ "clock": {
+  "hook": [
+   [
+    0,
+    2.85
+   ],
+   [
+    3.5,
+    3.62
+   ],
+   [
+    "end",
+    3.63
+   ]
+  ],
+  "setup": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.3
+   ]
+  ],
+  "pass": [
+   [
+    0,
+    0.3
+   ],
+   [
+    0.79,
+    0.38
+   ],
+   [
+    "end",
+    1.85
+   ]
+  ],
+  "screen": [
+   [
+    0,
+    1.85
+   ],
+   [
+    "end",
+    2.3
+   ]
+  ],
+  "help": [
+   [
+    0,
+    2.3
+   ],
+   [
+    "end",
+    2.7
+   ]
+  ],
+  "watch": [
+   [
+    0,
+    2.7
+   ],
+   [
+    "end",
+    2.88
+   ]
+  ],
+  "dive": [
+   [
+    0,
+    2.88
+   ],
+   [
+    "end",
+    3.56
+   ]
+  ],
+  "twovone": [
+   [
+    0,
+    3.56
+   ],
+   [
+    "end",
+    3.6
+   ]
+  ],
+  "opta": [
+   [
+    0,
+    3.6
+   ],
+   [
+    "end",
+    5.45
+   ]
+  ],
+  "optb": [
+   [
+    0,
+    3.6
+   ],
+   [
+    "end",
+    6.12
+   ]
+  ],
+  "recap": [
+   [
+    0,
+    1.9
+   ],
+   [
+    "end",
+    3.6
+   ]
+  ],
+  "end": [
+   [
+    0,
+    2.9
+   ],
+   [
+    "end",
+    3.9
+   ]
+  ]
+ },
+ "cams": {
+  "main": [
+   10,
+   50,
+   30
+  ],
+  "detail": [
+   -34,
+   58,
+   30
+  ],
+  "decision": [
+   8,
+   54,
+   30
+  ],
+  "recap": [
+   0,
+   24,
+   32
+  ],
+  "hook": {
+   "yaw": [
+    28,
+    16
+   ],
+   "pitch": [
+    64,
+    68
+   ],
+   "fov": 34
+  },
+  "end": {
+   "yaw": [
+    30,
+    20
+   ],
+   "pitch": [
+    64,
+    62
+   ],
+   "fov": 36
+  }
+ },
+ "labels": [
+  [
+   "O1",
+   "#4 FIRST CUT",
+   [
+    "Lithuania",
+    4.3
+   ],
+   [
+    "Team",
+    5.6
+   ]
+  ],
+  [
+   "O4",
+   "#8 SCREENER",
+   [
+    "attacks",
+    5.2
+   ],
+   [
+    "The",
+    6.9
+   ]
+  ],
+  [
+   "O5",
+   "#15 PASSER",
+   [
+    "Team",
+    5.6
+   ],
+   [
+    "point",
+    7.0
+   ]
+  ],
+  [
+   "X1",
+   "TRAILING DEFENDER",
+   [
+    "with",
+    17.2
+   ],
+   [
+    "Suddenly,",
+    19.0
+   ]
+  ]
+ ],
+ "titles": {
+  "first": [
+   "*FIRST* CUT"
+  ],
+  "second": [
+   "*SECOND* CUT"
+  ],
+  "twovone": [
+   "*2* VS *1*"
+  ],
+  "stays": [
+   "HELP STAYS",
+   "*PASS TO 8*"
+  ],
+  "switches": [
+   "HELP SWITCHES",
+   "*PASS TO 4*"
+  ]
+ },
+ "title_at": {
+  "first": [
+   [
+    "The",
+    0.0
+   ],
+   [
+    "The",
+    2.0
+   ]
+  ],
+  "second": [
+   [
+    "The",
+    2.0
+   ],
+   [
+    "deadlier.",
+    3.0
+   ]
+  ],
+  "twovone": [
+   [
+    "one",
+    19.8
+   ],
+   [
+    "players.",
+    21.7
+   ]
+  ],
+  "stays": [
+   [
+    "If",
+    22.1
+   ],
+   [
+    "open.",
+    24.6
+   ]
+  ],
+  "switches": [
+   [
+    "If",
+    25.0
+   ],
+   [
+    "open.",
+    27.7
+   ]
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-10.mp3",
+  "under": 17.0
+ },
+ "end": {
+  "mark": 31.9,
+  "mark_args": {}
+ },
+ "space": {
+  "r0": 0.45,
+  "rmax": 1.5
+ },
+ "subs": [
+  [
+   "The",
+   "dangerous.",
+   "The first cut is dangerous."
+  ],
+  [
+   "The",
+   "deadlier.",
+   "The second is even deadlier."
+  ],
+  [
+   "Watch",
+   "USA.",
+   "Watch how Lithuania\nattacks Team USA."
+  ],
+  [
+   "The",
+   "man",
+   "The point guard passes\nto the big man"
+  ],
+  [
+   "and",
+   "screen.",
+   "and cuts off the screen."
+  ],
+  [
+   "His",
+   "caught,",
+   "His defender gets caught,"
+  ],
+  [
+   "forcing",
+   "help.",
+   "forcing the other\ndefender to help."
+  ],
+  [
+   "Now,",
+   "screener.",
+   "Now, watch the screener."
+  ],
+  [
+   "He",
+   "basket,",
+   "He turns and cuts\nstraight to the basket,"
+  ],
+  [
+   "with",
+   "behind.",
+   "with the defender\nchasing from behind."
+  ],
+  [
+   "Suddenly,",
+   "players.",
+   "Suddenly, one defender\nhas to guard two players."
+  ],
+  [
+   "If",
+   "open.",
+   "If he stays with the first\ncutter, the screener is open."
+  ],
+  [
+   "If",
+   "screener,",
+   "If he steps up\nto stop the screener,"
+  ],
+  [
+   "the",
+   "open.",
+   "the first cutter is open."
+  ],
+  [
+   "One",
+   "cuts.",
+   "One screen. Two cuts."
+  ],
+  [
+   "One",
+   "choice.",
+   "One impossible choice."
+  ],
+  [
+   "Follow",
+   "differently.",
+   "Follow E2A and\nsee the game differently."
+  ]
+ ],
+ "jump": 3.62
+}

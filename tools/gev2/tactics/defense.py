@@ -36,6 +36,10 @@ Coverage dictionary (scenario spec, key "coverage"):
   trail         {'X5': 1.7}   a man hit by a blind screen turns late and stays this far behind the cutter he lost: he does not contest
   hip           [1.05, 0.75]  metres beside and behind the driver at which the beaten defender chases once the help has the front (0.80, 0.60)
   tag_gap       1.25          the low man who tags a roller stops this far from him, on the side he comes from (default: in front of the rim)
+  chase         {'X1': {'on': 'O4', 'from': 2.7, 'behind': 1.3}}   (V003 Lithuania, opt-in) from second `from` this defender runs after `on`, `behind` m
+                              on the far side from the rim (negative = on the rim side: he jumps in front of him); optional `side` [x, y] offset, `vmax`,
+                              `floor` (never closer to the rim, m), `lead` (s: aims at where his man will be). A chaser (behind > 0) never backs away from the rim. A list of such legs = he changes target at each `from`.
+                              A screened man who picks up the screener chases him from behind and never gets in front
 """
 import cmath
 import itertools
@@ -539,6 +543,22 @@ class Defence:
             return self.zone(d, k, own, B, VB, fl)
         if cov.get('scheme') == 'zone212':
             return self.zone212(d, k, own, B, VB, fl)
+        ch = cov.get('chase', {}).get(d)
+        if isinstance(ch, list):                                       # several legs: the last one that has started
+            ch = ([x for x in ch if c.t[k] >= x['from']] or [None])[-1]
+        if ch and c.t[k] >= ch['from']:
+            if 'chase.' + d not in self.marks:
+                self.marks['chase.' + d] = c.t[k]
+                self.log.append({'who': d, 'what': 'chases ' + ch['on'], 'stimulus': 'chase', 'stim': round(c.t[k], 2), 'delay': round(self.react[d], 2)})
+            R, VR = self.see(ch['on'], k, d)
+            R = R + VR * ch.get('lead', 0.0)                            # where the man will be: the helper meets him, he does not run after him
+            T = R + unit(R - HOOP) * ch.get('behind', 1.0) + complex(*ch.get('side', (0.0, 0.0)))
+            P = self.pos[d]
+            if ch.get('behind', 1.0) > 0 and abs(T - HOOP) > abs(P - HOOP):  # a chaser never backs away from the rim: he goes round to get behind his man
+                T = HOOP + unit(T - HOOP) * abs(P - HOOP)
+            if 'floor' in ch and abs(T - HOOP) < ch['floor']:          # he protects the rim: never deeper than this
+                T = HOOP + unit(T - HOOP) * ch['floor']
+            return T, VR * 0.9, ch.get('vmax', V_SPRINT), ch.get('brake', 5.0), 'chase', 0.05
         M, VM = self.see(man, k, d)
         if d in self.lost_k and (fl is not None or man == own or k >= self.lost_k[d] + int(round(0.45 / DT))):
             return self.trail(d, k, M, VM)

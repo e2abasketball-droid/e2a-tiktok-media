@@ -1,0 +1,78 @@
+{
+ "base": "../base/gev2-ltu3.json",
+ "id": "gev2-ltu3-b",
+ "title": "V003 read B: the help jumps to the screener, pass to the first cutter",
+ "coverage": {
+  "chase": {
+   "X1": {
+    "on": "O4",
+    "from": 2.95,
+    "behind": 1.3
+   },
+   "X4": [
+    {
+     "on": "O1",
+     "from": 2.2,
+     "behind": -1.15,
+     "floor": 1.6,
+     "lead": 0.6
+    },
+    {
+     "on": "O4",
+     "from": 3.62,
+     "behind": -0.95,
+     "floor": 1.4
+    }
+   ]
+  }
+ },
+ "actions": [
+  {
+   "id": "step",
+   "who": "O1",
+   "do": "cut",
+   "start": 4.4,
+   "path": [
+    [
+     1.7,
+     2.45,
+     null,
+     "catch"
+    ]
+   ],
+   "pace": 1.6
+  },
+  {
+   "id": "feed",
+   "do": "pass",
+   "from": "O5",
+   "to": "O1",
+   "style": "overhead",
+   "catch": "step.catch",
+   "speed": 8.0,
+   "arc": 3.5
+  },
+  {
+   "id": "finish",
+   "who": "O1",
+   "do": "layup",
+   "start": "feed.catch+0.5"
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "contact.scr",
+    "feed.release",
+    "feed.catch",
+    "finish.release"
+   ],
+   "says": "help jumps, feed to the first cutter, finish"
+  }
+ ],
+ "key_moments": {
+  "FEED": "feed.release",
+  "CATCH": "feed.catch",
+  "FINISH": "finish.release"
+ }
+}

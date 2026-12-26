@@ -1,0 +1,39 @@
+{
+ "base": "../base/gev2-ltu3.json",
+ "id": "gev2-ltu3-a",
+ "title": "V003 read A: the help stays with the first cutter, pass to the screener",
+ "actions": [
+  {
+   "id": "feed",
+   "do": "pass",
+   "from": "O5",
+   "to": "O4",
+   "style": "overhead",
+   "catch": "dive.catch",
+   "speed": 8.0,
+   "arc": 3.4
+  },
+  {
+   "id": "finish",
+   "who": "O4",
+   "do": "layup",
+   "start": "max(dive.finish, feed.catch+0.55)"
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "contact.scr",
+    "feed.release",
+    "feed.catch",
+    "finish.release"
+   ],
+   "says": "help stays, feed to the screener, finish"
+  }
+ ],
+ "key_moments": {
+  "FEED": "feed.release",
+  "CATCH": "feed.catch",
+  "FINISH": "finish.release"
+ }
+}

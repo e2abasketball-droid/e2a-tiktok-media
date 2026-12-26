@@ -1,0 +1,520 @@
+{
+"source": "Nathaniel take flow JeKO8UL4C1fZGqxdfOE6 gen hy3uvfJMO9E5SIQiHlHd (349.5 cr), Scribe node 0 cr; direction tags removed",
+"words": [
+{
+"word": "The",
+"start": 0.083,
+"end": 0.163
+},
+{
+"word": "first",
+"start": 0.243,
+"end": 0.483
+},
+{
+"word": "cut",
+"start": 0.563,
+"end": 0.803
+},
+{
+"word": "is",
+"start": 0.883,
+"end": 1.043
+},
+{
+"word": "dangerous.",
+"start": 1.243,
+"end": 1.976
+},
+{
+"word": "The",
+"start": 2.03,
+"end": 2.083
+},
+{
+"word": "second",
+"start": 2.363,
+"end": 2.643
+},
+{
+"word": "is",
+"start": 2.723,
+"end": 2.803
+},
+{
+"word": "even",
+"start": 2.883,
+"end": 3.123
+},
+{
+"word": "deadlier.",
+"start": 3.203,
+"end": 3.923
+},
+{
+"word": "Watch",
+"start": 4.043,
+"end": 4.163
+},
+{
+"word": "how",
+"start": 4.243,
+"end": 4.323
+},
+{
+"word": "Lithuania",
+"start": 4.403,
+"end": 5.043
+},
+{
+"word": "attacks",
+"start": 5.283,
+"end": 5.523
+},
+{
+"word": "Team",
+"start": 5.683,
+"end": 5.843
+},
+{
+"word": "USA.",
+"start": 6.003,
+"end": 6.91
+},
+{
+"word": "The",
+"start": 6.936,
+"end": 6.963
+},
+{
+"word": "point",
+"start": 7.043,
+"end": 7.203
+},
+{
+"word": "guard",
+"start": 7.283,
+"end": 7.523
+},
+{
+"word": "passes",
+"start": 7.723,
+"end": 7.923
+},
+{
+"word": "to",
+"start": 7.963,
+"end": 8.003
+},
+{
+"word": "the",
+"start": 8.083,
+"end": 8.163
+},
+{
+"word": "big",
+"start": 8.243,
+"end": 8.323
+},
+{
+"word": "man",
+"start": 8.403,
+"end": 8.563
+},
+{
+"word": "and",
+"start": 8.643,
+"end": 8.803
+},
+{
+"word": "cuts",
+"start": 8.923,
+"end": 9.043
+},
+{
+"word": "off",
+"start": 9.123,
+"end": 9.203
+},
+{
+"word": "the",
+"start": 9.283,
+"end": 9.363
+},
+{
+"word": "screen.",
+"start": 9.683,
+"end": 10.056
+},
+{
+"word": "His",
+"start": 10.11,
+"end": 10.163
+},
+{
+"word": "defender",
+"start": 10.243,
+"end": 10.563
+},
+{
+"word": "gets",
+"start": 10.683,
+"end": 10.803
+},
+{
+"word": "caught,",
+"start": 10.883,
+"end": 11.323
+},
+{
+"word": "forcing",
+"start": 11.363,
+"end": 11.683
+},
+{
+"word": "the",
+"start": 11.763,
+"end": 11.843
+},
+{
+"word": "other",
+"start": 11.923,
+"end": 12.083
+},
+{
+"word": "defender",
+"start": 12.163,
+"end": 12.483
+},
+{
+"word": "to",
+"start": 12.563,
+"end": 12.643
+},
+{
+"word": "help.",
+"start": 12.963,
+"end": 13.286
+},
+{
+"word": "Now,",
+"start": 13.381,
+"end": 13.941
+},
+{
+"word": "watch",
+"start": 14.021,
+"end": 14.101
+},
+{
+"word": "the",
+"start": 14.181,
+"end": 14.261
+},
+{
+"word": "screener.",
+"start": 14.341,
+"end": 15.114
+},
+{
+"word": "He",
+"start": 15.168,
+"end": 15.221
+},
+{
+"word": "turns",
+"start": 15.301,
+"end": 15.621
+},
+{
+"word": "and",
+"start": 15.701,
+"end": 15.781
+},
+{
+"word": "cuts",
+"start": 15.901,
+"end": 16.021
+},
+{
+"word": "straight",
+"start": 16.181,
+"end": 16.421
+},
+{
+"word": "to",
+"start": 16.461,
+"end": 16.501
+},
+{
+"word": "the",
+"start": 16.581,
+"end": 16.661
+},
+{
+"word": "basket,",
+"start": 16.901,
+"end": 17.194
+},
+{
+"word": "with",
+"start": 17.248,
+"end": 17.301
+},
+{
+"word": "the",
+"start": 17.341,
+"end": 17.381
+},
+{
+"word": "defender",
+"start": 17.461,
+"end": 17.861
+},
+{
+"word": "chasing",
+"start": 17.941,
+"end": 18.261
+},
+{
+"word": "from",
+"start": 18.341,
+"end": 18.421
+},
+{
+"word": "behind.",
+"start": 18.541,
+"end": 19.181
+},
+{
+"word": "Suddenly,",
+"start": 19.221,
+"end": 19.821
+},
+{
+"word": "one",
+"start": 19.861,
+"end": 20.021
+},
+{
+"word": "defender",
+"start": 20.101,
+"end": 20.421
+},
+{
+"word": "has",
+"start": 20.501,
+"end": 20.661
+},
+{
+"word": "to",
+"start": 20.701,
+"end": 20.741
+},
+{
+"word": "guard",
+"start": 20.821,
+"end": 21.061
+},
+{
+"word": "two",
+"start": 21.141,
+"end": 21.381
+},
+{
+"word": "players.",
+"start": 21.741,
+"end": 22.128
+},
+{
+"word": "If",
+"start": 22.154,
+"end": 22.181
+},
+{
+"word": "he",
+"start": 22.261,
+"end": 22.341
+},
+{
+"word": "stays",
+"start": 22.421,
+"end": 22.661
+},
+{
+"word": "with",
+"start": 22.701,
+"end": 22.741
+},
+{
+"word": "the",
+"start": 22.821,
+"end": 22.901
+},
+{
+"word": "first",
+"start": 22.981,
+"end": 23.221
+},
+{
+"word": "cutter,",
+"start": 23.261,
+"end": 23.661
+},
+{
+"word": "the",
+"start": 23.701,
+"end": 23.861
+},
+{
+"word": "screener",
+"start": 23.901,
+"end": 24.261
+},
+{
+"word": "is",
+"start": 24.341,
+"end": 24.421
+},
+{
+"word": "open.",
+"start": 24.701,
+"end": 25.021
+},
+{
+"word": "If",
+"start": 25.061,
+"end": 25.141
+},
+{
+"word": "he",
+"start": 25.181,
+"end": 25.221
+},
+{
+"word": "steps",
+"start": 25.301,
+"end": 25.541
+},
+{
+"word": "up",
+"start": 25.621,
+"end": 25.701
+},
+{
+"word": "to",
+"start": 25.781,
+"end": 25.861
+},
+{
+"word": "stop",
+"start": 25.941,
+"end": 26.101
+},
+{
+"word": "the",
+"start": 26.141,
+"end": 26.181
+},
+{
+"word": "screener,",
+"start": 26.261,
+"end": 26.874
+},
+{
+"word": "the",
+"start": 26.928,
+"end": 26.981
+},
+{
+"word": "first",
+"start": 27.061,
+"end": 27.301
+},
+{
+"word": "cutter",
+"start": 27.341,
+"end": 27.541
+},
+{
+"word": "is",
+"start": 27.621,
+"end": 27.701
+},
+{
+"word": "open.",
+"start": 27.781,
+"end": 28.381
+},
+{
+"word": "One",
+"start": 28.421,
+"end": 28.581
+},
+{
+"word": "screen.",
+"start": 28.661,
+"end": 29.274
+},
+{
+"word": "Two",
+"start": 29.328,
+"end": 29.381
+},
+{
+"word": "cuts.",
+"start": 29.461,
+"end": 30.101
+},
+{
+"word": "One",
+"start": 30.181,
+"end": 30.341
+},
+{
+"word": "impossible",
+"start": 30.421,
+"end": 31.061
+},
+{
+"word": "choice.",
+"start": 31.141,
+"end": 31.861
+},
+{
+"word": "Follow",
+"start": 31.941,
+"end": 32.181
+},
+{
+"word": "E2A",
+"start": 32.341,
+"end": 32.901
+},
+{
+"word": "and",
+"start": 33.021,
+"end": 33.141
+},
+{
+"word": "see",
+"start": 33.221,
+"end": 33.301
+},
+{
+"word": "the",
+"start": 33.381,
+"end": 33.461
+},
+{
+"word": "game",
+"start": 33.621,
+"end": 33.781
+},
+{
+"word": "differently.",
+"start": 33.861,
+"end": 34.501
+}
+]
+}
