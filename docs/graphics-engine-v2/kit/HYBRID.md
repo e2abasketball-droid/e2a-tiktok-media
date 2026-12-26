@@ -41,3 +41,10 @@ python3 tools/gev2/pieces/hybrid_audio.py /tmp/mil/snd/a.json --out /tmp/mil/snd
 # máster = real + 3D + mezcla (concat con ffmpeg); trial: hybrid_audio con "splice" + hybrid_real con el layout trial + hybrid_trial.py
 ```
 Las especificaciones de la parte real y del sonido de los reels Milan están en `template/tactical/episodes/milanspain/` (sin metraje).
+
+## V002 del reel B (26 dic): cambios de jugada en la parte 3D
+- Jugada en espejo (bloqueo hacia el otro lado): negar x de `at`, `near`, `via`, `toward`, `path`, `want` en el escenario; en la historia negar `yaw` de las cámaras y la x de los pintores con coordenadas.
+- Mano del bote: `"hands": {"O2": "L"}` en el escenario.
+- Defensor que se pasa de largo en la finta: `coverage.flyby = {"X2": {"at": "fake.start", "dur": 0.6, "past": 2.2, "side": 0.8, "land": 1.0}}` (defense.py, opt-in).
+- OJO: después de `bodies.py`, copiar `/tmp/mil/anim/<play>.*` a `<bundle>/public/gev2/anim/`: el render lee la animación del bundle y, si no, enseña la jugada vieja con las cámaras nuevas.
+- Para que se vea que tira solo, la cámara del tiro va lateral (separación de lado, no en profundidad).
