@@ -10,6 +10,7 @@ import {Labels} from './labels';
 import type {ProfileName} from './lines';
 import {NOW, profileOf, PROFILES} from './lines';
 import './painters';
+import './pressbreak';
 import {defaultNum} from '../World';   // used when a world is built, long after both files are loaded
 
 export type VfxSpec = {/** weight, light and amount of the graphics: social (one big idea) or tactical (thinner, two graphics, shirt numbers on long distances). Default: from the style */ look?: ProfileName; /** what does not matter steps back (Freeze & Explain, spotlight) */ calm?: CalmItem[]; /** short words in the scene */ labels?: LabelItem[]};

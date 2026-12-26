@@ -1,0 +1,112 @@
+{
+ "fcp-trap": {
+  "title": "FCP hook / mistake: dribble into the half-court sideline corner, trapped, ball picked up, back to the court",
+  "duration": 7.66,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 2.71,
+   "catch": 2.71,
+   "eight_start": 2.71,
+   "dribble": 3.06,
+   "trap": 5.36,
+   "trap_set": 5.46,
+   "end": 7.66
+  }
+ },
+ "fcp-escape": {
+  "title": "FCP principle 4 + 5: trapped, protect + pivot, pass over the trap to the middle, attack 3 v 2 -> 2 v 1, lay-up",
+  "duration": 15.805,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 2.71,
+   "catch": 2.71,
+   "eight_start": 2.71,
+   "dribble": 3.06,
+   "trap": 5.36,
+   "trap_set": 5.46,
+   "pivot": 6.01,
+   "over": 6.76,
+   "over_c": 7.38,
+   "broken": 7.38,
+   "attack": 7.73,
+   "three_two": 10.191,
+   "three_two_c": 10.918,
+   "commit": 11.617,
+   "two_one": 12.957,
+   "two_one_c": 13.607,
+   "layup": 14.205,
+   "layup_in": 14.605,
+   "gather": 13.607,
+   "end": 15.805
+  }
+ },
+ "fcp-center": {
+  "title": "FCP principle 1 done right: catch, dribble to the middle away from the lines, cross half court",
+  "duration": 7.109,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 2.71,
+   "catch": 2.71,
+   "eight_start": 2.71,
+   "middle": 3.01,
+   "front": 5.909,
+   "end": 7.109
+  }
+ },
+ "fcp-middle": {
+  "title": "FCP principle 2: the middle man flashes into the gap, catch, turn, face up the floor",
+  "duration": 8.423,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 2.71,
+   "catch": 2.71,
+   "eight_start": 2.71,
+   "to_middle": 3.71,
+   "to_middle_c": 4.305,
+   "turn": 4.355,
+   "attack": 5.005,
+   "end": 8.423
+  }
+ },
+ "fcp-reverse": {
+  "title": "FCP principle 3: one side closed, back to the safety, across to the open side",
+  "duration": 11.473,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 2.71,
+   "catch": 2.71,
+   "eight_start": 2.71,
+   "back": 3.71,
+   "back_c": 4.421,
+   "across": 5.421,
+   "across_c": 6.368,
+   "attack": 6.618,
+   "ahead": 9.459,
+   "ahead_c": 10.073,
+   "front": 10.073,
+   "end": 11.473
+  }
+ },
+ "fcp-rule": {
+  "title": "FCP rule: 8 s from the throw-in touch, crossing on the dribble, then an ILLEGAL pass back to the backcourt (Art. 30 demo)",
+  "duration": 8.838,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 2.71,
+   "catch": 2.71,
+   "eight_start": 2.71,
+   "middle": 3.01,
+   "front": 6.01,
+   "back_pass": 6.56,
+   "back_pass_c": 7.438,
+   "violation": 7.438,
+   "end": 8.838
+  }
+ }
+}
