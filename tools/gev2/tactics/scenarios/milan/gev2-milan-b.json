@@ -1,6 +1,6 @@
 {
  "id": "gev2-milan-b",
- "title": "Ball screen one side, seal the low man, corner three after a shot fake",
+ "title": "Ball screen to the left, seal the low man, corner three after a shot fake (the closeout flies by)",
  "concept": "corner-seal",
  "teaches": "The ball screen pulls every eye to the ball; the low man is the only help for the corner and the seal keeps him in the paint; the shot fake beats the late closeout.",
  "target": "Cut away from the ball screen, seal the helper, corner three",
@@ -10,35 +10,35 @@
  "offence": {
   "O1": {
    "at": [
-    0.4,
+    -0.4,
     9.2
    ],
    "role": "Ball handler (Cole)"
   },
   "O5": {
    "at": [
-    -2.0,
+    2.0,
     6.4
    ],
    "role": "Ball screener (Diop)"
   },
   "O2": {
    "at": [
-    0.6,
+    -0.6,
     1.0
    ],
    "role": "Hides under the basket (Mathews), then the corner shooter"
   },
   "O4": {
    "at": [
-    2.7,
+    -2.7,
     3.6
    ],
    "role": "Seals the help (Burnell)"
   },
   "O3": {
    "at": [
-    -6.85,
+    6.85,
     1.35
    ],
    "role": "Ball-side corner"
@@ -77,6 +77,15 @@
   "closeout": {
    "X4": 0.9,
    "X2": 0.9
+  },
+  "flyby": {
+   "X2": {
+    "at": "fake.start",
+    "dur": 0.6,
+    "past": 1.8,
+    "land": 0.7,
+    "side": 1.2
+   }
   }
  },
  "actions": [
@@ -88,19 +97,19 @@
    "on": "X1",
    "for": "O1",
    "near": [
-    -0.4,
+    0.4,
     8.0
    ],
    "via": [
     [
-     -1.4,
+     1.4,
      7.4
     ]
    ],
    "start": 0.35,
    "exit": "roll",
    "toward": [
-    -2.4,
+    2.4,
     6.5
    ],
    "leave": "use.shoulder+0.25"
@@ -113,16 +122,16 @@
    "start": "pnr.set+0.22",
    "path": [
     [
-     -2.2,
+     2.2,
      7.55,
      3.6
     ],
     [
-     -3.0,
+     3.0,
      6.7
     ],
     [
-     -3.3,
+     3.3,
      6.1
     ]
    ],
@@ -135,11 +144,11 @@
    "start": "use.shoulder+0.25",
    "path": [
     [
-     -1.0,
+     1.0,
      5.6
     ],
     [
-     -0.7,
+     0.7,
      4.0
     ]
    ],
@@ -153,13 +162,13 @@
    "on": "X2",
    "for": "O2",
    "near": [
-    2.2,
+    -2.2,
     1.6
    ],
    "start": "pnr.set-0.2",
    "use": "cut.start",
    "want": [
-    6.2,
+    -6.2,
     1.0
    ],
    "leave": "shot.release",
@@ -172,12 +181,12 @@
    "start": "use.shoulder+0.1",
    "path": [
     [
-     3.6,
+     -3.6,
      0.75,
      4.6
     ],
     [
-     6.8,
+     -6.8,
      1.05,
      3.4,
      "catch"
@@ -199,10 +208,10 @@
    "id": "fake",
    "who": "O2",
    "do": "jab",
-   "start": "skip.catch+0.3",
+   "start": "skip.catch+0.55",
    "path": [
     [
-     6.9,
+     -6.9,
      1.2,
      1.0
     ]
@@ -216,7 +225,7 @@
    "start": "fake.end+0.1",
    "path": [
     [
-     6.85,
+     -6.85,
      2.75,
      3.0
     ]
@@ -253,8 +262,8 @@
   {
    "open": "O2",
    "at": "shot.release",
-   "min": 1.0,
-   "says": "the shot goes up over a beaten closeout"
+   "min": 1.8,
+   "says": "the closeout flies past on the shot fake: the shot goes up alone"
   }
  ],
  "key_moments": {
@@ -274,5 +283,8 @@
  "mistakes": [
   "Cutter drifts before the screen pulls the eyes",
   "Sealer leaves before the catch"
- ]
+ ],
+ "hands": {
+  "O2": "L"
+ }
 }

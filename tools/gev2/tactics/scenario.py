@@ -319,7 +319,10 @@ def simulate(spec, verbose=False, iters=10):
             elif s['kind'] != 'ball':
                 s['user_side'] = None
         ctx = D.Ctx(dur, tracks, ball, scr)
-        df = D.Defence(ctx, players, spec.get('coverage', {}), {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
+        cov = dict(spec.get('coverage', {}))
+        if cov.get('flyby'):                                            # marks of the bite on a fake (defense.py: flyby)
+            cov['flyby'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['flyby'].items()}
+        df = D.Defence(ctx, players, cov, {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
         rec = df.run()
         bumps = D.solid(rec, ctx)
         new = {**mk, **df.marks}

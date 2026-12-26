@@ -36,6 +36,9 @@ Coverage dictionary (scenario spec, key "coverage"):
   trail         {'X5': 1.7}   a man hit by a blind screen turns late and stays this far behind the cutter he lost: he does not contest
   hip           [1.05, 0.75]  metres beside and behind the driver at which the beaten defender chases once the help has the front (0.80, 0.60)
   tag_gap       1.25          the low man who tags a roller stops this far from him, on the side he comes from (default: in front of the rim)
+  flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
+                              (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
+                              it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
 """
 import cmath
 import itertools
@@ -256,6 +259,7 @@ def step(P, V, T, VT, vcap, brake, bodies):
 class Defence:
     def __init__(self, ctx, players, cov, start=None):
         self.c, self.cov = ctx, cov
+        self.fly = {}
         self.ids = [p['id'] for p in players if p['team'] == 'X']
         self.man = {p['id']: p.get('guards') for p in players if p['team'] == 'X'}
         self.home = dict(self.man)
@@ -637,6 +641,18 @@ class Defence:
 
     def ball_defender(self, d, k, own, B, VB, fl):
         c, cov = self.c, self.cov
+        fb = cov.get('flyby', {}).get(d)
+        if fb and isinstance(fb.get('at'), (int, float)) and fl is None:
+            t, t0 = k * DT, float(fb['at'])
+            t1, t2 = t0 + fb.get('dur', 0.55), t0 + fb.get('dur', 0.55) + fb.get('land', 0.6)
+            if t0 <= t < t1:                                          # he bites: full sprint through the spot, no brake before it
+                if d not in self.fly:                                 # beside the shooter (baseline side, away from his dribble), then on past him
+                    u = unit(B - self.pos[d])
+                    n = u * 1j if (u * 1j).imag < 0 else u * -1j
+                    self.fly[d] = B + u * fb.get('past', 1.7) + n * fb.get('side', 0.8)
+                return self.fly[d], 0j, V_SPRINT, 2.2, 'closeout', 0.05
+            if t1 <= t < t2:                                          # in the air / landing past the shooter: he stops and turns
+                return self.pos[d], 0j, 1.0, 6.5, 'recover', 0.10
         stop, brk = cov.get('closeout', {}).get(d, 1.1), cov.get('braking', {}).get('closeout', 3.1)
         if fl is not None or (k - self.rk[d] < 1 and False):
             T = closeout_spot(B, stop)
