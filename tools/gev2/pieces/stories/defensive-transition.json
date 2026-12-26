@@ -1,0 +1,47 @@
+{
+ "id": "E2A_DEFENSIVE_TRANSITION_V001",
+ "about": "Owner brief 26 Dec 2026 (DEFENSIVE TRANSITION & FULL COURT PRESS BREAK, video 1). Five plays (template/tactical/episodes/deftransition/plays.py), one Nathaniel take (997 cr), Graphics Engine V3.",
+ "words": "defensive-transition.words.json",
+ "script": "template/tactical/episodes/deftransition/script.json",
+ "plays": [
+  "dt-watch",
+  "dt-good",
+  "dt-flat",
+  "dt-tandem",
+  "dt-foul"
+ ],
+ "shot_play": {},
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "cut": {
+  "hook": 0,
+  "error": 296,
+  "pov": 536,
+  "complain": 758,
+  "first": 816,
+  "rewind": 896,
+  "rim": 1064,
+  "open": 1272,
+  "shut": 1336,
+  "ball": 1418,
+  "middle": 1618,
+  "numbers": 1845,
+  "flat": 1926,
+  "tandem": 2060,
+  "foul": 2376,
+  "replay": 2710,
+  "recap": 2955,
+  "end": 3183,
+  "last": 3334
+ },
+ "voice_end": 109.15,
+ "end": {
+  "mark": 109.3
+ },
+ "sound": {
+  "track": "music/cinematic/cine-06.mp3",
+  "under": 17.0
+ }
+}

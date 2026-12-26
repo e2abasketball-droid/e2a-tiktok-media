@@ -103,6 +103,14 @@ def fixed_boxes(layer, t):
         if a.get('line'):
             ww = real(plain(a['line'])) * a.get('size', 46)
             out.append(((W - ww) / 2, cy, (W + ww) / 2, cy + lw * 0.5 + 22 + a.get('size', 46)))
+    elif ty in ('reactionClock', 'backCount', 'numbers'):                 # edit/transition.tsx: a corner box under the title band (right edge by default)
+        ww, hh = 460, 160
+        x0 = a['x'] * W if 'x' in a else SAFE['x1'] - ww
+        y0 = a['y'] * H if 'y' in a else SAFE['y0'] + 6
+        out.append((x0, y0, x0 + ww, y0 + hh))
+    elif ty == 'ruleCard':                                                    # edit/transition.tsx: title, thread, lines and source from the top of the frame
+        y0 = a['y'] * H if 'y' in a else SAFE['y0'] + 40
+        out.append((SAFE['x0'], y0, SAFE['x1'], y0 + 96 + 40 + 70 * len(a.get('lines', [])) + 60))
     elif ty in ('headline', 'chips') and 'x' in a and 'y' in a:
         out += [(a['x'] + r[0], a['y'] + r[1], a['x'] + r[2], a['y'] + r[3]) for r in rects_of(layer, a['size'], a.get('plate', True))]
     return out

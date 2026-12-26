@@ -18,6 +18,10 @@ aprobados de E2A Learn sin autorización.
 Comprobado de nuevo el 26 dic 2026 (reel Lituania, brief "The art of creating an advantage"): ninguna rama posterior trae una
 generación más nueva y validada (las ramas `*-gev3` son remakes de Learn sobre este mismo V3 congelado). Sigue vigente gev2 V3.
 
+Comprobado otra vez el 26 dic 2026 por la tarde (brief "Defensive Transition & Full Court Press Break", que pide usar el
+motor más nuevo y estable): la última rama de código gráfico es la línea V3 (`wuofc6` → `v8sq17`); no hay generación posterior
+validada. Decisión: Defensive Transition V001 se hace en gev2 V3 (`--look v3`, plancha ULTRA + `overlay.sh`).
+
 Lo que se nota en el móvil (lección V3): suelo, finalizaciones con inercia, manos en las recepciones, caras en primeros
 planos. El detalle de shader (pliegues, músculo) no se ve cuando los jugadores ocupan 8–25 % de la altura: no gastar render en eso.
 
@@ -38,7 +42,7 @@ planos. El detalle de shader (pliegues, músculo) no se ve cuando los jugadores 
 9. **QC**: `tools/gev2/qc/run.py`, `scripts/qc-video.py`, sonoridad −14 LUFS ±1 / TP ≤ −1, STT real de los últimos 10 s, fotogramas a tamaño móvil.
 
 Formatos listos: `highpost.py` (una recepción, tres lecturas; `kit/POSTE_ALTO.md`), `reads.py` / `make_reel.py` (una acción,
-varias respuestas; `kit/LECTURAS.md`), `coaching_lab.py`, **`offball.py` (acción sin balón: corte + bloqueo + curl; `kit/OFFBALL.md`)**, **`screenthreat.py` (el bloqueador se convierte en la amenaza: bloqueo indirecto + doble corte; `kit/SCREENER_THREAT.md`)**.
+varias respuestas; `kit/LECTURAS.md`), `coaching_lab.py`, **`offball.py` (acción sin balón: corte + bloqueo + curl; `kit/OFFBALL.md`)**, **`screenthreat.py` (el bloqueador se convierte en la amenaza: bloqueo indirecto + doble corte; `kit/SCREENER_THREAT.md`)**, **`transition.py` (defensa en transición a toda pista: error, primera persona, rebobinado, reglas, 3v2, falta disruptiva, repetición; capas nuevas en `template/src/gev2/edit/transition.tsx`; `kit/TRANSITION_DEFENSE.md`)**.
 Todo formato nuevo de vídeo 3D se construye sobre esta generación (o una posterior validada según §5); los formatos antiguos no se reutilizan por comodidad.
 
 ## 3. Tipografía (norma permanente, 25 dic 2026)
