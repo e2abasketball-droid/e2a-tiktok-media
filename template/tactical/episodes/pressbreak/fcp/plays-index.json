@@ -16,7 +16,7 @@
  },
  "fcp-escape": {
   "title": "FCP principle 4 + 5: trapped, protect + pivot, pass over the trap to the middle, attack 3 v 2 -> 2 v 1, lay-up",
-  "duration": 15.805,
+  "duration": 15.821,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
@@ -35,11 +35,11 @@
    "three_two_c": 10.918,
    "commit": 11.617,
    "two_one": 12.957,
-   "two_one_c": 13.607,
-   "layup": 14.205,
-   "layup_in": 14.605,
-   "gather": 13.607,
-   "end": 15.805
+   "two_one_c": 13.623,
+   "layup": 14.221,
+   "layup_in": 14.621,
+   "gather": 13.623,
+   "end": 15.821
   }
  },
  "fcp-center": {

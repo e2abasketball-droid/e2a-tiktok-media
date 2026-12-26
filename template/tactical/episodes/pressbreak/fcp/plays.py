@@ -127,10 +127,10 @@ def fcp_escape():
     d1 = r3(c3 + 0.25)
     e2 = drib(p, 'O2', d1, d1 + 0.9, [(-2.8, 4.4)], 'run', mark='commit')
     p.move('X5', d1 + 0.1, [(-2.5, 3.2)], 'run', tag='commits')
-    p.move('O5', c3 + 0.4, [(2.6, 3.4), (1.2, 2.3)], 'cut')
+    p.move('O5', c3 + 0.4, [(2.6, 3.6), (1.7, 3.1)], 'cut')
     p.claim(type='advantage', t=r3(e2 - 0.1), off=2, says='Three on two becomes two on one.', **{'def': 1})
     c4 = p.pass_('O2', 'O5', r3(e2 + 0.05), 'bounce', mark='two_one')
-    p.layup('O5', c4, finish=(0.45, 1.45))
+    p.layup('O5', c4, finish=(0.85, 2.55))    # in front of the rim, never from under it (V001 QC: the first finish went up through the net)
     return reg(p)
 
 

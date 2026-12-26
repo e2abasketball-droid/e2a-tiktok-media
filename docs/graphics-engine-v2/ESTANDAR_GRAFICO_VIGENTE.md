@@ -61,3 +61,5 @@ Una generación nueva pasa a ser la vigente solo si: (1) pasa sus tests y el ban
 medido, (2) hay al menos un vídeo entregado con ella y revisado (idealmente aprobado o publicado), (3) gana a tamaño de
 móvil (jurado a ciegas o prueba de 360 px), (4) conserva las mejoras de la anterior. Entonces se actualiza esta página,
 la regla 14 de `CLAUDE.md` y la memoria del proyecto.
+
+- 2026-12-26 (brief del propietario "Defensive transition & full court press break"): confirmado de nuevo que **gev2 V3 es el estándar de producción 3D** para todo vídeo nuevo. E2A_FULL_COURT_PRESS_BREAK_V001 se hizo con él y añadió el kit opcional de presión a toda pista (`kit/PRESSBREAK.md`), que no pasa a ser estándar hasta que el propietario lo apruebe.
