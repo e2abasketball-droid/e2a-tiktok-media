@@ -15,6 +15,9 @@ aprobados de E2A Learn sin autorización.
 | Encendido por defecto en V3 | piernas plant/legroom/swingfold, catch ride y dedos fuera del balón, muñecas de mate/bandeja, caras (dientes, labios, mirada, piel), suelo/canasta V3 |
 | Apagado (opcional, suspendió la prueba a 360 px) | `whiteFolds`, `RELIEF` (músculo), `--tier ULTRA_ADAPT`, `GEV2_ARMSWING=1` |
 
+Comprobado de nuevo el 26 dic 2026 (reel Lituania, brief "The art of creating an advantage"): ninguna rama posterior trae una
+generación más nueva y validada (las ramas `*-gev3` son remakes de Learn sobre este mismo V3 congelado). Sigue vigente gev2 V3.
+
 Lo que se nota en el móvil (lección V3): suelo, finalizaciones con inercia, manos en las recepciones, caras en primeros
 planos. El detalle de shader (pliegues, músculo) no se ve cuando los jugadores ocupan 8–25 % de la altura: no gastar render en eso.
 
@@ -35,7 +38,8 @@ planos. El detalle de shader (pliegues, músculo) no se ve cuando los jugadores 
 9. **QC**: `tools/gev2/qc/run.py`, `scripts/qc-video.py`, sonoridad −14 LUFS ±1 / TP ≤ −1, STT real de los últimos 10 s, fotogramas a tamaño móvil.
 
 Formatos listos: `highpost.py` (una recepción, tres lecturas; `kit/POSTE_ALTO.md`), `reads.py` / `make_reel.py` (una acción,
-varias respuestas; `kit/LECTURAS.md`), `coaching_lab.py`, **`offball.py` (acción sin balón: corte + bloqueo + curl; `kit/OFFBALL.md`)**.
+varias respuestas; `kit/LECTURAS.md`), `coaching_lab.py`, **`offball.py` (acción sin balón: corte + bloqueo + curl; `kit/OFFBALL.md`)**, **`screenthreat.py` (el bloqueador se convierte en la amenaza: bloqueo indirecto + doble corte; `kit/SCREENER_THREAT.md`)**.
+Todo formato nuevo de vídeo 3D se construye sobre esta generación (o una posterior validada según §5); los formatos antiguos no se reutilizan por comodidad.
 
 ## 3. Tipografía (norma permanente, 25 dic 2026)
 Los títulos **nunca** tapan jugadores, balón, aro/tablero, trayectorias ni posiciones defensivas, y respetan las zonas

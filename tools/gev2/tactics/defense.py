@@ -546,6 +546,9 @@ class Defence:
             return self.pos[d], 0j, 1.0, 5.0, 'help', 0.10
         if man == own:
             return self.ball_defender(d, k, own, B, VB, fl)
+        r = self.show_cut(d, k, M, VM)
+        if r:
+            return r
         s = self.my_screen(d, k)
         if s:
             r = self.screen_big(d, k, s, own, B, VB)
@@ -591,6 +594,30 @@ class Defence:
         hm = c.P[self.man[lead]][k]
         cand = [x for x in self.ids if x != lead and self.man[x] not in (own, None) and side(c.P[self.man[x]][k]) == side(hm)]
         return bool(cand) and d == min(cand, key=lambda x: abs(self.pos[x] - hm))
+
+    def show_cut(self, d, k, M, VM):
+        """opt-in `coverage.show = {"X4": {"on": "O1", "for": 0.7, "gap": 0.9}}` (Lithuania reel, 26 Dec 2026): the defender of an off-ball screener sees the cutter come
+        free into the lane (|x| < 2.6, closer than 5.2 m to the rim, moving faster than 2.5 m/s) and steps one reaction later into his way to the rim, for `for` seconds;
+        then he turns back to his own man (who has kept running). Nothing else changes; without the key nobody shows"""
+        sh = self.cov.get('show', {}).get(d)
+        if not sh:
+            return None
+        c = self.c
+        key = 'show.' + d
+        if key not in self.marks:
+            kd = max(0, k - self.rk[d])
+            Q, VQ = c.P[sh['on']][kd], c.V[sh['on']][kd]
+            if abs(Q.real) < 2.6 and abs(Q - HOOP) < 5.2 and abs(VQ) > 2.5:
+                self.marks[key] = c.t[k]
+                self.log.append({'who': d, 'what': 'steps to ' + sh['on'], 'stimulus': 'cutter free in the lane', 'stim': round(c.t[kd], 2), 'delay': round(self.react[d], 2)})
+            return None
+        if c.t[k] > self.marks[key] + sh.get('for', 0.7):
+            if 'recover.' + d not in self.marks:
+                self.marks['recover.' + d] = c.t[k]
+            return None
+        R, VR = self.see(sh['on'], k, d)
+        T = R + unit(HOOP - R) * sh.get('gap', 0.9)
+        return T, VR * 0.5, V_SPRINT, 4.4, 'help', 0.06
 
     def my_screen(self, d, k):
         """ball screen set by the man of d (he must take his coverage)"""
