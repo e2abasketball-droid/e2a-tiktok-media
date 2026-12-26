@@ -476,6 +476,49 @@ def srt(cues):
     return '\n'.join(f"{i}\n{at(q['t0'])} --> {at(q['t1'])}\n{q['text']}\n" for i, q in enumerate(cues, 1))
 
 
+def cube_off(shots):
+    """`cube: false` on every shot whose camera is high (> 7.5 m) with the hanging cube over the centre circle inside the lens: seen from
+    above it covers the far half of the floor (in V001 it hid #2 in the error shot). Low shots keep it."""
+    import math
+    for s in shots:
+        for k in s.get('camera', []):
+            r = k.get('rig', {})
+            if r.get('type') != 'orbit' or not isinstance(r.get('target'), list):
+                continue
+            y, p = math.radians(r['yaw']), math.radians(r['pitch'])
+            f = (math.sin(y) * math.sin(p), -math.cos(y) * math.sin(p), -math.cos(p))
+            c = [r['target'][i] - f[i] * r['dist'] for i in range(3)]
+            if c[2] <= 7.5:
+                continue
+            seen = False
+            for cz in (7.8, 9.4, 10.6):
+                d = (0 - c[0], 14 - c[1], cz - c[2]); n = math.sqrt(sum(x * x for x in d))
+                if math.degrees(math.acos(max(-1, min(1, sum(d[i] * f[i] for i in range(3)) / n)))) < r['fov'] / 2:
+                    seen = True
+                    break
+            if seen:
+                s['cube'] = False
+                break
+    for s in shots:   # banners under the roof (y -12.6 and 40.6, 11.2 m up): a camera behind one (beyond its plane) sees its letters mirrored
+        for k in s.get('camera', []):
+            r = k.get('rig', {})
+            if r.get('type') != 'orbit' or not isinstance(r.get('target'), list):
+                continue
+            y, p = math.radians(r['yaw']), math.radians(r['pitch'])
+            f = (math.sin(y) * math.sin(p), -math.cos(y) * math.sin(p), -math.cos(p))
+            c = [r['target'][i] - f[i] * r['dist'] for i in range(3)]
+            hit = False
+            for by in (-12.6, 40.6):
+                for bx in (-8.2, -4.1, 0, 4.1, 8.2):
+                    d = (bx - c[0], by - c[1], 11.2 - c[2]); n = math.sqrt(sum(x * x for x in d))
+                    if (c[1] < by if by < 0 else c[1] > by) and math.degrees(math.acos(max(-1, min(1, sum(d[i] * f[i] for i in range(3)) / n)))) < r['fov'] / 2:
+                        hit = True
+            if hit:
+                s['banners'] = False
+                break
+    return shots
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('story')
@@ -489,6 +532,7 @@ def main():
     S, words = O.load(a.story)
     r = Reel(S, a.anim, words, a.clean)
     e = r.edit()
+    cube_off(e['shots'])
     bad = r.check()
     print('\n'.join('CHECK ' + b for b in bad) or 'CHECK nothing found')
     print('FACTS', json.dumps(r.facts()))

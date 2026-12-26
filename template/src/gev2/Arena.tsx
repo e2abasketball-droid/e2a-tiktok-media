@@ -331,7 +331,7 @@ const sweep = (prof: [number, number][]) => {
   return f;
 };
 
-export type ArenaCtx = {t: number; clip: number; cam: THREE.Vector3; make?: number};
+export type ArenaCtx = {t: number; clip: number; cam: THREE.Vector3; make?: number; cube?: boolean; banners?: boolean};
 export class Arena {
   group = new THREE.Group();
   private time = {value: 0};
@@ -348,6 +348,7 @@ export class Arena {
   private keep = {value: new THREE.Vector4(0, -1, 0, 0)};
   private lampFaces?: {mesh: THREE.InstancedMesh; at: THREE.Vector3[]; on: boolean[]};
   private cube?: THREE.Group;
+  private banners: THREE.Object3D[] = [];
   private base = {dim: 1, rim: new THREE.Color(0, 0, 0)};
   private roofK = {value: 1};
   private beamK?: {u: {value: number}; k: number; c: THREE.Color};
@@ -707,7 +708,7 @@ export class Arena {
     this.people(standingGeometry(0, 0, v3), crew, stand, true).layers.enable(1);
     // banners under the roof behind both baskets
     const cloth = (t: THREE.Texture) => { const m = new THREE.MeshBasicMaterial({map: t, side: THREE.DoubleSide}), f = () => { m.color.setScalar(0.1 + 0.5 * this.dim.value); }; f(); this.lit.push(f); return m; };
-    ['E2A|SPORTS', 'MORE|THAN|A GAME', '', 'MORE|THAN|A GAME', 'E2A|SPORTS'].forEach((t, i) => { const m = cloth(bannerTexture(t, i % 2 === 0)); for (const [y, r] of [[-12.6, Math.PI], [40.6, 0]]) this.add(new THREE.PlaneGeometry(1.9, 3.8), m, W((i - 2) * 4.1, y, 11.2)).rotation.y = r; });
+    ['E2A|SPORTS', 'MORE|THAN|A GAME', '', 'MORE|THAN|A GAME', 'E2A|SPORTS'].forEach((t, i) => { const m = cloth(bannerTexture(t, i % 2 === 0)); for (const [y, r] of [[-12.6, Math.PI], [40.6, 0]]) { const b = this.add(new THREE.PlaneGeometry(1.9, 3.8), m, W((i - 2) * 4.1, y, 11.2)); b.rotation.y = r; this.banners.push(b); } });
     // cube over the centre circle: only drawn when the camera is not right under or beside it
     this.cube = new THREE.Group();
     const face = new THREE.MeshBasicMaterial({map: cubeTexture(), side: THREE.DoubleSide});
@@ -901,6 +902,7 @@ export class Arena {
     const rise = a > -0.6 && a < 4.7, F = this.fans;
     if (F.on !== rise && F.idle && F.up) { F.on = rise; for (const m of F.all) m.material = rise ? F.up : F.idle; }
     this.behindNet(c.cam);
-    if (this.cube) this.cube.visible = (Math.hypot(c.cam.x, c.cam.z + 14) > 7.5 || c.cam.y < 4) && !(c.cam.y > 8 && c.cam.z < -14);   // nor from high behind it: it would hide the play
+    for (const b of this.banners) b.visible = c.banners !== false;   // opt-in per shot: a close banner seen from behind shows mirrored letters
+    if (this.cube) this.cube.visible = c.cube !== false && (Math.hypot(c.cam.x, c.cam.z + 14) > 7.5 || c.cam.y < 4) && !(c.cam.y > 8 && c.cam.z < -14);   // nor from high behind it: it would hide the play
   }
 }
