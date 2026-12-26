@@ -83,7 +83,7 @@
     "at": "fake.start",
     "dur": 0.6,
     "past": 1.8,
-    "land": 0.7,
+    "land": 1.0,
     "side": 1.2
    }
   }
