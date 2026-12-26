@@ -4,8 +4,10 @@ contests       the closest defenders react to a shot: vertical jump with one or 
 landing space  a defender gives the shooter room to come down; two defenders do not end in the same place
 dribble        a probing handler sits low and wide, the ball stays by his hip, the free arm guards it
 screens        the screened defender feels the screener: he slows down, turns his shoulder into the gap, reaches round, then chases
-follow-through shooting arm up, wrist down, for half a second after the release
+follow-through shooting arm up, wrist down, for half a second after the release (jump shot); after a layup it comes down with the body (V3)
 """
+import os
+
 import numpy as np
 
 import impact
@@ -19,6 +21,7 @@ from plan import FPS, HOLD, LA, TO, bump, dilate
 from retarget import REST
 
 G = 9.81
+SETTLE = os.environ.get('GEV2_SETTLE', '1') != '0'      # V3 default; GEV2_SETTLE=0 = the arms of V2.1 after a release (held up, then dropped)
 UP_SIDE = (0.25, 0.9)        # a contesting hand rises beside the own body, not through the shooter
 
 
@@ -554,6 +557,27 @@ def lay_hand(rig, qc, hips, sc, ball, side, f0, rim):
     return qc, ball + lift
 
 
+def layup_settle(rig, qc, hips, sc, f0, d, turn, side, land=21):
+    """after a layup, V3 (V2.1 kept the arm up for 0.55 s, through the landing, and dropped it by 80 cm in 0.2 s): the fingers follow the ball for a tenth of a second, then the arm comes down
+    in front of him while he falls, is at chest height when he lands (`land` frames after the release) and goes over into the captured motion during the next half second. The other arm
+    opens for balance and comes down with him"""
+    n = len(qc)
+    f = np.arange(n)
+    zz = np.array([0, 0, 1.0])
+    out = np.cross(d, zz) * (-1 if side == 'L' else 1)   # to his right for the right hand
+    fall = smooth01((f - f0 - 5) / (land + 7))
+    el, az = np.radians(72 - 76 * fall)[:, None], np.radians(24 * fall)[:, None]
+    way = np.cos(el) * (np.cos(az) * d + np.sin(az) * out) + np.sin(el) * zz
+    flex = -68 + 78 * smooth01((f - f0) / 9) + 16 * smooth01((f - f0 - 10) / 16)      # wrist against the arm: bent back under the ball, straight behind it, then loose
+    w = smooth01((f - f0) / 5) * smooth01((f0 + land + 34 - f) / 32)
+    qc = reach(rig, qc, hips, sc, side, way, 0.975 - 0.30 * fall, qrot(axang(turn, np.radians(90 + flex)), way), np.where(f >= f0, w, 0), curl=0.22, fingers=qrot(axang(turn, np.radians(flex)), way))
+    off = 'L' if side == 'R' else 'R'
+    b = smooth01((f - f0 + 2) / 18) * smooth01((f0 + land + 30 - f) / 28)
+    dip = smooth01((f - f0 - 4) / (land + 6))[:, None]
+    way = unit((0.62 * d - 0.62 * out + 0.10 * zz) * (1 - dip) + (0.50 * d - 0.62 * out - 0.62 * zz) * dip)
+    return reach(rig, qc, hips, sc, off, way, 0.80, unit(-zz - 0.35 * out), 0.75 * b, curl=0.25)
+
+
 def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
     """after the release: arm up towards the rim. Jump shot: the wrist breaks down. Layup: the ball has rolled off the fingers, they follow it up.
     The guide hand stays beside the head and comes down first"""
@@ -566,6 +590,8 @@ def follow_through(rig, qc, hips, sc, kind, f0, target, side='R', hold=33):
     zz = np.array([0, 0, 1.0])
     w = smooth01((f - f0) / 5) * smooth01((f0 + hold + 16 - f) / 16)
     turn = np.cross(zz, d)                               # about this axis an arm goes from straight up towards the rim
+    if kind == 'layup' and SETTLE:
+        return layup_settle(rig, qc, hips, sc, f0, d, turn, side)
     way = np.broadcast_to(unit(0.93 * zz + 0.30 * d if kind == 'layup' else 0.86 * zz + 0.50 * d), (n, 3))
     if kind == 'layup':                                  # wrist bent back under the ball, then the fingers come up behind it (0.15 s) and the hand hangs loose
         roll = axang(turn, np.radians(-50 + 76 * smooth01((f - f0) / 9) + 34 * smooth01((f - f0 - 16) / 20)))

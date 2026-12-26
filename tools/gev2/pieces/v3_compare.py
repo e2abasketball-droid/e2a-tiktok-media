@@ -37,6 +37,7 @@ STRIP = ('floor', 'fx', 'labels', 'calm', 'effects', 'judge')         # graphics
 #: the order of the film. kind: bench (scene of bench21.py), close (solved here, see CLOSE), reel (shot of the reel cut, film seconds a..b of that shot)
 #: title, what to look at (one line, plain), speed word
 SCENES = [
+    ('reel', (1, 0.0, 1.0), 'Lay-up', 'The cut finish: V2.1 stops in the air and jumps straight up; V3 keeps its run (layup in stride)', 'REAL SPEED'),
     ('close', 'face', 'Face', 'Nose, beard in shade, skin tone, eyes', 'REAL SPEED'),
     ('close', 'jersey', 'Uniform', 'Number, cloth, the face of the defender', 'REAL SPEED'),
     ('close', 'catch', 'Hands', 'Catch: do the hands meet the ball without a jump?', 'HALF SPEED'),
@@ -47,8 +48,7 @@ SCENES = [
     ('bench', 'shot', 'Shot', 'Catch, closeout, shot, net', 'REAL SPEED'),
     ('bench', 'dunk', 'Finish', 'Catch, take-off, wrists before the dunk, landing', 'REAL SPEED'),
     ('reel', (0, 0.0, 2.4), 'Run', 'Reel play: two screens; O1 runs round the first', 'REAL SPEED'),
-    ('close', 'lunge', 'Still open', "O1's long step round the screen, thigh touch at 7.97 s", 'HALF SPEED'),
-    ('reel', (1, 0.0, 1.0), 'Lay-up', 'Nobody there: the finish', 'REAL SPEED'),
+    ('close', 'lunge', 'Still open', "O1's first step round the screen is still long (open); the thigh touch at 7.97 s is gone in V3", 'HALF SPEED'),
     ('reel', (7, 0.0, 2.8), 'Three', 'Last dribble, feet, wrist, arc, net', 'REAL SPEED'),
     ('reel', (10, 0.0, 2.3), 'Inside', 'The screener takes the paint and finishes', 'REAL SPEED'),
     ('reel', (3, 2.5, 8.5), 'Full play', 'Ten men, court, crowd: the whole zone moves', 'SAME TIME MAP'),
@@ -145,6 +145,8 @@ def build(cam_bodies):
 def render(out, side, draft, frames=None):
     """one side through the lock; draft = every 14th frame at half size (the frames of the full film are a separate folder)"""
     src = out / ('light.json' if side == 'light' else 'src.json')
+    if side == 'v3' and (out / 'src_v3.json').exists():      # the V3 side carries the V3 look of the floor and basket (pieces/looks.json)
+        src = out / 'src_v3.json'
     tag = 'draft' if draft else 'full'
     film = out / f'{side}_{tag}.mp4'
     cmd = ['node', 'scripts/gev2-export.mjs', str(src), str(film), '--preset', 'reel', '--serve', BUNDLE[side], '--frames', str(out / f'{side}_{tag}.frames'), '--budget', '85', '--segment', '45']
@@ -166,7 +168,7 @@ def film(out, draft, table, music, sheet=None):
     step = draft or 1
     W, H, PW, PH, TOP, XL, XR = CF.W, CF.H, CF.PW, CF.PH, CF.TOP, CF.XL, CF.XR
     spec = {'left': {'name': 'V2.1'}, 'right': {'name': 'V3.0'}, 'title': ['V2.1', 'V3.0'], 'foot': 'E2A Innovation Lab. Internal comparison, not for publication.',
-            'sub': 'Same plays, cameras, light, instant,\nframing and length.\nDifficult cases included.', 'table': table}
+            'sub': 'Same plays, cameras, instant,\nframing and length. V3 side: V3\nfloor and basket. Difficult cases in.', 'table': table}
     S = CF.make(spec)
     T = [('title', None, 0)] * CF.TITLE
     for i, s in enumerate(scenes):
@@ -280,6 +282,8 @@ def main():
     if a.step in ('edit', 'all'):
         src, lt, scenes = build(a.cam_bodies)
         (out / 'src.json').write_text(json.dumps(src))
+        import upgrade as UP
+        (out / 'src_v3.json').write_text(json.dumps(UP.replay(UP.upgrade(src, 'v3')[0], R / 'template/tactical/plays/v3')[0]))      # V3: its floor and basket, and the v3 plays of the finishes (same ids and times)
         (out / 'light.json').write_text(json.dumps(lt))
         (out / 'scenes.json').write_text(json.dumps(scenes, indent=1))
         n = scenes[-1]['range'][1]

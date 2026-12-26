@@ -1,0 +1,6 @@
+{
+ "base": "zone-212-two-screens.json",
+ "id": "E2A_ZONE_OFFENSE_REMASTER_V002",
+ "hook": {"yaw": [-46, -44]},
+ "tiers": {"hook": "ULTRA_ADAPT", "promise": "ULTRA_ADAPT", "finish1": "ULTRA_ADAPT", "finish2": "ULTRA_ADAPT", "finish3": "ULTRA_ADAPT", "recap1": "ULTRA_ADAPT", "recap2": "ULTRA_ADAPT", "recap3": "ULTRA_ADAPT"}
+}

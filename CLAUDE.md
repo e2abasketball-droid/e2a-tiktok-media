@@ -13,8 +13,9 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
   via the claude.ai connector, never an API key in the repo); Metricool (publishing, via connector).
 
 ## 2. WHERE THE REAL CODE IS (critical)
+- **New 3D basketball videos (since 2026-12-25): gev2 V3 line (`claude/project-thread-b1vo7c` and branches containing it), see rule 14.**
 - `main` is frozen at b3f0321 (13 Nov). **Almost all current work is on unmerged `claude/*` branches.**
-- Most complete engine lineage = **`origin/claude/project-thread-qy77tc`** (2626432, Hidden Layup V4). It contains the
+- Most complete LEGACY Tactical3D lineage (backup since rule 14) = **`origin/claude/project-thread-qy77tc`** (2626432, Hidden Layup V4). It contains the
   3D engine, Realism V2→V3.3, Motion Engine V4, visual standard, coverage/telestration, narrator standard, validators.
 - Not in that lineage: Veer/Twirl (`y9hcu3`), cover tool `tools/make_cover.py` (`9ybhcw`), Zone V6 (`5436df`), comedy
   (`mpg3sk`), real-footage `liveaction/` (`vuu3q0`), YT-library thumbnails (`79kq0g`), football (`football-*`, `rd9po3`).
@@ -54,6 +55,13 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
 13. **E2A MINIMAL WHITE SUBTITLES (owner, 2026-12-11)** = default: white only, no box/plate, no coloured or karaoke words, 1–2 line
     phrase groups synced to the real voice; editorial titles only for key moments (`produccion/E2A_SUBTITLE_STANDARD.md`).
     Legacy look only via `episode.subtitleStyle:'legacy'` for old re-renders.
+
+14. **NEWEST STABLE GRAPHICS GENERATION (owner, 2026-12-25)**: every NEW 3D basketball video uses the newest graphics generation that is
+    stable and visually superior (validated, not just newest). **Today = Graphics Engine gev2 V3** (`upgrade.py --look v3`, branch line
+    `claude/project-thread-b1vo7c`; fallback V2.1 tag `gev2-v2.1`). Legacy Tactical3D/v33/Realism V2–V3.3 = backup for old re-edits only, never
+    deleted. Titles never cover players, ball, rim, trajectories or defenders (`tools/gev2/pieces/placement.py` + two-pass `overlay.sh`).
+    Never re-render approved E2A Learn masters without the owner. Standard, pipeline, obsolete list and how to promote a future generation:
+    `docs/graphics-engine-v2/ESTANDAR_GRAFICO_VIGENTE.md`.
 
 ## 4. Publishing & safety (hard gates)
 - **Never publish, schedule, edit or delete Metricool posts without an explicit owner order in the current thread.**

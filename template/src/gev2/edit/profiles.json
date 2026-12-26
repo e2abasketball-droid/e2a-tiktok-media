@@ -1,0 +1,5 @@
+{
+ "PREVIEW": {"tier": "DEVELOPMENT", "scale": 0.5, "for": "tactics, positions and movement: half size, no depth of field, no occlusion"},
+ "PRODUCTION": {"tier": "PRODUCTION", "px": 1, "for": "the films of every day: Instagram, TikTok, E2A Learn"},
+ "ULTRA": {"tier": "PRODUCTION", "px": 1.5, "roles": {"hero": "ULTRA"}, "for": "presentations, adverts, special films: everything drawn 1.5 times larger, real motion blur in the close shots (role hero); the wide tactical shots stay sharp"}
+}

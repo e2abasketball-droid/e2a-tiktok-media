@@ -3,6 +3,7 @@
 Piece.shots[i]: spec, play (dict), intel, anim (Anim), start (second of the piece), seconds;
 seen(play id, play second) -> the first (shot, clip second) that shows that moment, or None; geo = scripts/gev2-cam.mts geo (camera, ball,
 bodies, floor words, when overlays are on)."""
+import glob
 import json
 import os
 import re
@@ -59,6 +60,20 @@ def transition_frames():
     return {k: int(v) for k, v in re.findall(r'^\s*(\w+): \{frames: (\d+)', open(f).read(), re.M)} if os.path.exists(f) else {}
 
 
+def intel_of(pid, play):
+    """events of a play. The same id can have a later version in a folder of its own (plays/v3): the events must be those of the file with these movements"""
+    home, last = os.path.join(TPL, 'tactical', 'plays'), None
+    for f in [os.path.join(home, pid + '.json'), *sorted(glob.glob(os.path.join(home, '*', pid + '.json')))]:
+        g = f[:-5] + '.intel.json'
+        if not os.path.exists(f) or not os.path.exists(g):
+            continue
+        last = last or g
+        if play and json.load(open(f)).get('tracks') == play.get('tracks'):
+            last = g
+            break
+    return json.load(open(last)) if last else None
+
+
 class Shot:
     def __init__(self, i, spec, start):
         self.i, self.spec, self.start, self.still = i, spec, start, bool(spec.get('still'))       # still = a picture instead of the 3D render
@@ -70,7 +85,7 @@ class Shot:
         self.id = (p or {}).get('id') or os.path.basename(a).split('.')[0]
         own = os.path.join(TPL, 'tactical', 'plays', self.id)
         self.play = p or (json.load(open(own + '.json')) if os.path.exists(own + '.json') else None)
-        self.intel = json.load(open(own + '.intel.json')) if os.path.exists(own + '.intel.json') else None
+        self.intel = spec.get('intel') or intel_of(self.id, self.play)
         self.anim_path = next((f for f in (a, os.path.join(TPL, 'public', a), os.path.join(ANIM, os.path.basename(a)), os.path.join(ANIM, self.id + '.anim.json')) if f and os.path.isfile(f)), None)
 
 

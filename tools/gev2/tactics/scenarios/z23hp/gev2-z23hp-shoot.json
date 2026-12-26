@@ -1,0 +1,46 @@
+{
+ "base": "../base/gev2-z23hp.json",
+ "id": "gev2-z23hp-shoot",
+ "coverage": {
+  "stay": [
+   "X5"
+  ],
+  "late": {
+   "X1": 0.3,
+   "X2": 0.3
+  }
+ },
+ "actions": [
+  {
+   "id": "crash",
+   "who": "O4",
+   "do": "space",
+   "start": "entry.catch+0.15",
+   "path": [
+    [
+     2.6,
+     1.15
+    ]
+   ],
+   "pace": 2.0
+  },
+  {
+   "id": "shot",
+   "who": "O5",
+   "do": "shoot",
+   "start": "entry.catch+0.62"
+  }
+ ],
+ "expect": [
+  {
+   "open": "O5",
+   "at": "shot.release",
+   "min": 1.1,
+   "says": "the middle man stayed low: nobody in front of the shooter at the free-throw line"
+  }
+ ],
+ "key_moments": {
+  "READ": "entry.catch+0.2",
+  "SHOT": "shot.release"
+ }
+}

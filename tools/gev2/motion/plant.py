@@ -226,12 +226,6 @@ def _faults(rig, qc, hips, sc, lo, hi):
     return np.array([_cross(rig, qc, hips, sc, lo, hi), _pops(qc, lo, hi), sum(e[3] for e in m if e[0] == 'skim'), sum(e[2] - e[1] for e in m if e[0] == 'whip')], float)
 
 
-def _phase(on, i, a, b):
-    """last frame before a and first frame from b on in which foot i is on the floor (None = it is not in the file)"""
-    P, Q = np.where(on[:a, i])[0], np.where(on[b:, i])[0]
-    return (int(P[-1]), int(b + Q[0])) if len(P) and len(Q) else None
-
-
 def _ways(legs, on, low, a, b, walking, speed):
     """candidates for the stretch [a, b), best first: (name, function qc -> (qc, stretch), [(foot, from, to)] held on the floor)"""
     off, land = [[i for i in range(2) if on[f, i]] for f in (a - 1, b)]
@@ -240,7 +234,7 @@ def _ways(legs, on, low, a, b, walking, speed):
         for j in land:
             if i == j:
                 continue
-            P, Q = _phase(on, i, a, b)[0], _phase(on, j, a, b)[1]
+            P, Q = a - 1, b                                                                   # the last frame of the push and the first one of the landing
             for air in range(0, HOP + 2) if walking else range(FLIGHT, b - a):
                 need = b - a - air + (1 if walking and air == 0 else 0)                       # a walker has both feet down for a moment
                 for early in sorted(range(need + 1), key=lambda e: abs(e - 0.4 * need)):
@@ -299,19 +293,6 @@ def ground(rig, qc, hips, sc, skip=None, fps=FPS):
             down[x:y, i] = True
         rep.append((best[0], round(a / fps, 2), round(b / fps, 2), 'reach %.2f' % best[3]))
     return qc, rep, down
-
-
-def flat_toes(qc, down, r=6):
-    """a toe that a repair put on the floor lies in line with its shoe, with r-frame ramps (no snap when a later pass straightens it)"""
-    qc = qc.copy()
-    for i, s in enumerate('LR'):
-        if not down[:, i].any():
-            continue
-        w = gauss(down[:, i].astype(float)[:, None], r / 2.5)[:, 0]
-        w = np.clip(w / max(w.max(), 1e-6), 0, 1)[:, None]
-        f, t = IX[f'foot.{s}'], IX[f'toe.{s}']
-        qc[:, t] = nlerp(qc[:, t], qc[:, f], w)
-    return qc
 
 
 def run(rig, qc, hips, sc, skip=None, do_pin=True, do_air=True, feet=None):

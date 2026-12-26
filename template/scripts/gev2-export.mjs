@@ -1,6 +1,6 @@
 // E2A Graphics Engine V2: finished file from an edit (Gev2Edit JSON, docs/graphics-engine-v2/EDIT.md).
 //   node scripts/gev2-export.mjs edit.json out.mp4 [--preset reel|tiktok|shorts|learn|square|draft|master] [--serve <bundle>] [--scale 1]
-//        [--segment 45] [--range 0-89] [--step 1] [--tier PRODUCTION] [--px 1.5] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force] [--keep]
+//        [--profile PREVIEW|PRODUCTION|ULTRA] [--segment 45] [--range 0-89] [--step 1] [--tier PRODUCTION|ULTRA|ULTRA_ADAPT] [--px 1.5] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force] [--keep]
 // The piece is rendered in segments (one short hold of tools/gev2/lock.sh each) as single FRAMES and encoded once at the end: there is no
 // join in the video stream. Every frame is a pure function of its number; the first frame of a segment repeats the last one of the segment
 // before and both are compared (`joins` in the report). Start again after a stop: frames that exist are not rendered twice. After a change of the
@@ -14,6 +14,8 @@
 // The rules of EDIT.md that a machine can check are checked first: a FAIL stops the export (--force goes on), --lint only prints them.
 // --px 1.5 = the pictures are drawn 1.5 times larger and reduced when the film is encoded (Lanczos): smoother net, fingers, numbers and soft
 // shadows, about twice the time of the same tier (1080x1920, 4 cores: PRODUCTION 1.6-1.8 s per frame, 2.9-4.0 with --px 1.5).
+// --profile = the three quality levels of the house in one word (src/gev2/edit/profiles.json: tier, size, and which shots get motion blur). A tier that
+// is written in a shot wins; --tier, --px and --scale win over the profile.
 // Audio (optional, `audio` of the edit): stems are placed and faded, then ONE fixed gain to -14 LUFS and a true-peak limiter
 // (tools/gev2/audio_finish.py on top of the repository's own loudness meter). No music or voice is ever generated here.
 import {spawn, spawnSync} from 'node:child_process';
@@ -42,7 +44,7 @@ if (argv[0] === '--worker') {
   const repeat = !pick && a > J.first ? a - 1 : -1, {makeCancelSignal, openBrowser, renderFrames, selectComposition} = await import('@remotion/renderer');
   const HS = process.env.GEV2_BROWSER ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', chromiumOptions = {gl: process.env.GEV2_GL ?? 'swangle'}, t0 = Date.now();
   const browser = await openBrowser('chrome', {browserExecutable: HS, chromiumOptions});
-  const common = {serveUrl: J.serveUrl, inputProps: J.props, puppeteerInstance: browser, browserExecutable: HS, chromiumOptions, timeoutInMilliseconds: 280000, logLevel: 'error'};
+  const common = {serveUrl: J.serveUrl, inputProps: J.props, puppeteerInstance: browser, browserExecutable: HS, chromiumOptions, timeoutInMilliseconds: 280000, logLevel: process.env.GEV2_LOG ?? 'error'};
   const composition = await selectComposition({id: J.comp ?? 'Gev2Edit', ...common}), {cancelSignal, cancel} = makeCancelSignal();
   if (!pick) fs.writeFileSync(path.join(J.dir, 'meta.json'), JSON.stringify({total: composition.durationInFrames, fps: composition.fps, width: composition.width, height: composition.height}));
   let n = 0, late = false, end = a - 1, t1 = Date.now();
@@ -55,7 +57,7 @@ if (argv[0] === '--worker') {
       if (!n++) t1 = Date.now(); else end = f;
       if (f < b && (Date.now() - t0) / 1000 > (J.budget ?? 85)) { late = true; cancel(); }
     },
-    onBrowserLog: (l) => { if (l.type === 'error') console.log('[browser]', l.text.slice(0, 500)); }, ...common}).catch((e) => { if (!late) throw e; });
+    onBrowserLog: (l) => { if (l.type === 'error' || l.text.startsWith('gev2 adapt') || l.text.startsWith('gev2 frame')) console.log('[browser]', l.text.slice(0, 500)); }, ...common}).catch((e) => { if (!late) throw e; });
   await browser.close({silent: true}).catch(() => {});
   console.log(`${pick ? `${n} of ${pick.length} pictures` : `frames ${a}-${end}`}: ${((Date.now() - t1) / 1000 / Math.max(1, n - 1)).toFixed(2)} s/frame, hold ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   process.exit(0);
@@ -64,13 +66,15 @@ if (argv[0] === '--worker') {
 const [specPath, out] = argv, presets = JSON.parse(fs.readFileSync(path.join(T, 'src/gev2/edit/presets.json'), 'utf8')), pn = opt('preset', 'reel'), P = presets[pn];
 if (!specPath || !out || !P) { console.error(`usage: gev2-export.mjs edit.json out.mp4 [--preset ${Object.keys(presets).join('|')}]`); process.exit(2); }
 const run = (cmd, a, o = {}) => { const r = spawnSync(cmd, a, {encoding: 'utf8', maxBuffer: 1 << 28, ...o}); if (r.status !== 0) throw new Error(`${cmd} ${a.slice(0, 4).join(' ')} ...\n${(r.stdout ?? '').slice(-1500)}\n${(r.stderr ?? '').slice(-2500)}`); return r; };
-const props = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+const props = JSON.parse(fs.readFileSync(specPath, 'utf8')), profiles = JSON.parse(fs.readFileSync(path.join(T, 'src/gev2/edit/profiles.json'), 'utf8')), prof = opt('profile') ? profiles[opt('profile').toUpperCase()] : {};
+if (!prof) { console.error(`--profile ${Object.keys(profiles).join(' | ')}`); process.exit(2); }
 if (P.format) props.format = P.format;
-props.tier = opt('tier', P.tier ?? props.tier ?? 'PRODUCTION');
-if (opt('px')) props.px = Number(opt('px'));
+props.tier = opt('tier', prof.tier ?? P.tier ?? props.tier ?? 'PRODUCTION');
+if (opt('px', prof.px)) props.px = Number(opt('px', prof.px));
+if (prof.roles && !opt('tier')) for (const s of props.shots ?? []) if (!s.tier && !s.still && prof.roles[s.cam?.role]) s.tier = prof.roles[s.cam.role];
 const tracks = [].concat(props.audio ?? []);
 delete props.audio; // the sound is finished here, not in the browser
-const scale = Number(opt('scale', P.scale ?? 1)), seg = Number(opt('segment', 45)), serveUrl = path.resolve(opt('serve', '/tmp/gev2/bundle/v2')), ext = P.frames === 'png' ? 'png' : 'jpg';
+const scale = Number(opt('scale', prof.scale ?? P.scale ?? 1)), seg = Number(opt('segment', 45)), serveUrl = path.resolve(opt('serve', '/tmp/gev2/bundle/v2')), ext = P.frames === 'png' ? 'png' : 'jpg';
 const step = Math.max(1, Math.round(Number(opt('step', 1)))), range = opt('range') ? opt('range').split('-').map(Number) : null, dir = path.resolve(opt('frames', `${out}.frames`)), T0 = Date.now(), log = [];
 fs.mkdirSync(dir, {recursive: true});
 // length of the piece from the same rules as the composition

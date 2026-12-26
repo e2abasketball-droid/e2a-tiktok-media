@@ -39,3 +39,20 @@ Legibility = `tools/gev2/legibility.py frame` with a mask frame of the same edit
 | PLY-17 | dark kit on dark floor: a wider light edge | Kit.sideW (side panels and short stripes) 1.8 and 1.4 with navyBrand | PLY-15 | on dark floor up (300: 16.0 -> 51.3 at 1.8) but gold on wood is close to the wood: X dE 53.4/61.3 -> 30.1/47.7 (1.8), 44.0/51.5 (1.4); worst at 600 13.8 (1.4) | 0 | trades one floor for the other | Discarded (code reverted) | – |
 | PLY-19 | teeth of PLY-11 at reel scale read as white specks in a dark mouth (broken teeth) | seam darkness in the teeth rows 0.30/0.45/0.25 -> 0.55/0.65/0.50 | PLY-11, reel frame 950 (O1 face 60 px) and close-up | reel scale: one light row of teeth with a hint of seams (round 1: a dark hole with a thin line); close-up: teeth still separate | 0 | – | Approved (final values) | teeth_ab.jpg, evidence_r2.jpg |
 | PLY-18 | shoulders with raised arms, knees in deep flexion | – | – | the correctives are mesh morphs built by build_a4.py (bpy); weights come with the bodies. Not feasible as a shader change without facets | – | needs the bpy rebuild | Not done (documented) | – |
+
+## Round 3 — cloth of the white kit (Material Artist, uniforms)
+Test: reel `edit_v001_final.json` frames 128 / 505 / 650 (V3 round-2 bodies /tmp/gev3/int2) and `legibility.py frame` on reel stills (Gev2Still, scale 0.5:
+wide s9 f45, s3 f120, s6 f30, close s7 f30, hook s0 f30). "grey O" = white kit vs. what is around it in greyscale (the weak pair of round 2). Variants passed
+as kit objects in the edit's overrides (one bundle). Scratch /tmp/gev3/cloth3 (sc/sheet.py, sc/crop.py, sc/mk.py, sc/leg.py).
+
+| id | what it tries to improve | parameters | compared against | result observed | cost | problems | decision | picture |
+|---|---|---|---|---|---|---|---|---|
+| CL3-01 | white kit reads as flat paint: lower albedo + model's fold relief | jersey/shorts #F2F3F5 -> #E3E5E9 (~0.78 linear), aoMapIntensity x2, normalScale x1.41 | V3 base (int2, white) | colour dE O flat (32.5/39.5/30.9/65.9/33.7 -> 32.7/39.4/31.8/62.2/35.1) but grey O down 16.8/20.2/14.9/19.3 -> 14.7/16.5/11.5/17.1; at 360 px it only looks a bit greyer, folds no deeper | 0 | white vs floor in greyscale gets weaker in every wide frame | Discarded | /tmp/gev3/cloth3/try1_crops.jpg |
+| CL3-02 | folds that follow the pose, shade only inside them | cloth.ts uFoldK 2.5 (buckle/loose/turn folds x2.5, new waist rings on the jersey when it is pulled up), uCrease 0.6 (valley shade, fragment), aoMap x2.5, normal x1.58; V2.1 colour | V3 base | from close (full-size crops) shorts show hem rings and crotch folds, numbers bend with them; jersey almost unchanged; grey O 16.8/20.2/14.9/19.3 -> 16.4/19.6/14.4/18.8, colour dE O +0.1..+0.3, X identical | 0 (shader terms only) | at 360 px nobody can tell the pair apart (frames 128/505/650) | Kept as option `whiteFolds` (not default) | /tmp/gev3/cloth3/try3_crops.jpg, pairs_360_v3base_vs_folds.jpg |
+| CL3-03 | CL3-02 + a little lower albedo | #EAECEF + CL3-02 | V3 base | grey O 15.1/18.0/12.9/17.8 (down 1.5..2.2), not more visible than CL3-02 | 0 | same trade as CL3-01 | Discarded | /tmp/gev3/cloth3/try3_crops.jpg (4th column) |
+| CL3-04 | baked folds of the model (armpit, waist, crotch) also shade direct light | diffuse *= 1 - 0.9 uCrease (1 - aoMap) on top of CL3-02 | CL3-02 | no visible difference in the crops: the GLB's occlusion on the garments is nearly flat | 0 | – | Discarded (code removed) | /tmp/gev3/cloth3/tryC_crops.jpg |
+
+Verdict of the owner's test (pairs at 360 px, V2.1 | V3, /tmp/gev3/cloth3/pairs_360.jpg): the difference that shows is the reel thread's floor/light, not
+the cloth; between V3 base and `whiteFolds` a stranger cannot point to the better one. The default (`white`, no fold) renders pixel-identical to V3 base (frame 128, max diff 0).
+Next step that could show at reel size: real fold geometry on the upper jersey (the drape tubes start at v 0.47, below the arm holes; arm-up folds across the back need
+arm angles in the tube uniforms) or a new baked fold normal map per pose class in build_a4 — both larger than a night round.

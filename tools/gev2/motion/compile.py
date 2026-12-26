@@ -15,6 +15,7 @@ import numpy as np
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))]
 from anim import Anim, BallAnim, PlayerAnim, Rig, rle  # noqa: E402
 import behave as BH  # noqa: E402
+import flight as FL  # noqa: E402
 import ground as GR  # noqa: E402
 import guard as GD  # noqa: E402
 import plant as PL  # noqa: E402
@@ -32,6 +33,7 @@ from track import load_play  # noqa: E402
 
 FPS = 60
 CHASE = os.environ.get('GEV2_CHASE', '0') == '1'      # V3 option, off by default (not shown to be better): a beaten defender loads and leans into his sprint (guard.chase_start)
+STRIDE = int(os.environ.get('GEV2_STRIDE', '5'))      # V3: frames of the V3.3 landing that stay after a layup in stride; 0 = 14 frames as after a layup on the spot (both feet stay down, the hips sink)
 PLANT = os.environ.get('GEV2_PLANT', '1') != '0'      # V3 default; GEV2_PLANT=0 = the legs of V2.1
 SWING = os.environ.get('GEV2_SWING', '1') != '0'      # V3 round 2 default; GEV2_SWING=0 = no swing-leg fold (motion/swingfold.py)
 
@@ -76,7 +78,8 @@ def full_windows(q, base):
             if kind == 'layup':              # the V3.3 run-up can miss a step (the hips sink to the floor): those frames stay with the mocap run
                 low = np.where(p.hips[a:f0, 2] < 0.8 * np.median(p.hips[:, 2]))[0]
                 a += int(low[-1]) + 3 if len(low) else 0
-            out.append([max(0, a), min(n, f + 14), kind])
+            run = kind == 'layup' and STRIDE and q.speed[min(n - 1, f)] > 1.0           # a layup in stride (tactics/scenario.py, `rise`): the captured run takes over as soon as he is down
+            out.append([max(0, a), min(n, f + (STRIDE if run else 14)), kind])
     return out
 
 
@@ -178,8 +181,13 @@ def compile_play(play, base, lib, only=None, verbose=True):
         c33 = v33_contacts(rig, q.v33, p33.hips, p33.sc, p33.feet)
         W = full_windows(q, base)
         wide = np.zeros(n)
+        h33, q.fall = p33.hips, []
+        for kind, t0, _, _ in q.events:              # after the release of a layup he falls with gravity, not in jerks
+            if FL.FALL and kind == 'layup' and not any(e.get('dunk') and e.get('player') == pid for e in play['ball']):
+                h33, was = FL.free_fall(h33, p33.feet, int(round(t0 * FPS)))
+                q.fall += [was] if was else []
         for a, b, kind in W:
-            qc, hips, con = splice(qc, hips, con, q.v33, p33.hips, c33, a, b)
+            qc, hips, con = splice(qc, hips, con, q.v33, h33, c33, a, b)
             tags[a:b] = [f'v33:{kind}'] * (b - a)
             if kind in ('layup', 'shot'):
                 f0 = min(n - 1, int(round(next(t0 for k, t0, _, _ in q.events if k == kind and a <= t0 * FPS < b) * FPS)))
@@ -440,7 +448,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         out_players[pid] = PlayerAnim(q.team, base.players[pid].rig, q.sc, qw, hips, m['feet'], cloth(hips, yaw, ph), morphs(rig, qc, names), names, 'm2-mocap', rle(m['tags']))
         err = np.linalg.norm(gauss(hips[:, :2], 10) - gauss(q.root, 10), axis=1)
         moved = np.linalg.norm(q.root - q.root0, axis=1)
-        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'met': getattr(q, 'met', []), 'steps': getattr(q, 'steps', []), 'eased': getattr(q, 'eased', []), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
+        rep['players'][pid] = {'path_err_med': round(float(np.median(err)), 3), 'path_err_max': round(float(err.max()), 3), 'moved_max': round(float(moved.max()), 3), 'met': getattr(q, 'met', []), 'steps': getattr(q, 'steps', []), 'fall': getattr(q, 'fall', []), 'eased': getattr(q, 'eased', []), 'reactions': [{k: v for k, v in r.items()} for r in q.react], 'jumps': [round(float(x) / FPS, 2) for x in m['jumps']],
                                'leg_over_max': round(float(m['over'].max()), 3), 'plant': m.get('plant'), 'arm_over_max': round(float(getattr(q, 'arm_over', np.zeros(1)).max()), 3),
                                'v33_windows': [[round(a / FPS, 2), round(b / FPS, 2), k] for a, b, k in m['W']], 'cost': round(m['cost'], 1), 'segments': segments(lib, m), 'tags': m['tags'] and rle(m['tags'])}
     order = [p for p in base.players if p in out_players]

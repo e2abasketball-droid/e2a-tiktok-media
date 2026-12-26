@@ -33,7 +33,7 @@ def one(f, pid):
     s = judge('motion/slide.py', f)[0]['total']
     h = judge('motion/behaviour.py', f)
     h = h[0] if isinstance(h, list) else h
-    play = PLAYS / f'{pid}.json'
+    play = next((p for p in (pathlib.Path(f).parent / 'plays' / f'{pid}.json', PLAYS / f'{pid}.json') if p.exists()), PLAYS / f'{pid}.json')      # bodies of a play that was generated again bring it along in <folder>/plays
     b = judge('ball/validate.py', f, *(['--play', str(play)] if play.exists() else []))
     swing = [e['kind'] for e in next(iter(judge('motion/swing.py', f).values()))]
     air = h.get('air', [])

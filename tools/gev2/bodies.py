@@ -95,6 +95,8 @@ def one(ref, a):
         run([sys.executable, 'tools/gev2/motion/clearance.py', o('.anim.json'), o('.anim.json')])
         if os.environ.get('GEV2_LEGROOM', '1') != '0' and os.environ.get('GEV2_PLANT', '1') != '0':      # V3 round 2: legs of two men out of each other (knees swing about the hip-ankle line)
             run([sys.executable, 'tools/gev2/motion/legroom.py', o('.anim.json'), o('.anim.json')])
+        if os.environ.get('GEV2_ARMSWING', '0') == '1':      # V3 round 3 OPTION (off by default: the 360 px pairs test did not show it): arms swing against the legs in runs, free arm of a dribbler, head level (motion/armswing.py)
+            run([sys.executable, 'tools/gev2/motion/armswing.py', o('.anim.json'), o('.anim.json'), '--play', play])
         if os.environ.get('GEV2_PIN_LAST', '1') != '0' and os.environ.get('GEV2_PLANT', '1') != '0':   # V3 round 2: the pin again after dunk/contacts (no air repair)
             run([sys.executable, 'tools/gev2/motion/plant.py', o('.anim.json'), o('.anim.json'), '--no-air'])
         run([sys.executable, 'tools/gev2/motion/cloth.py', o('.anim.json'), o('.anim.json')])

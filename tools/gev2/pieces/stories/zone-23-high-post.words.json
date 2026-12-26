@@ -1,0 +1,347 @@
+[
+{
+"word": "Stop",
+"start": 0.07,
+"end": 0.31
+},
+{
+"word": "passing",
+"start": 0.39,
+"end": 0.71
+},
+{
+"word": "around",
+"start": 0.79,
+"end": 1.03
+},
+{
+"word": "the",
+"start": 1.07,
+"end": 1.11
+},
+{
+"word": "two-three",
+"start": 1.19,
+"end": 1.67
+},
+{
+"word": "zone!",
+"start": 1.87,
+"end": 2.23
+},
+{
+"word": "Two",
+"start": 2.66,
+"end": 2.67
+},
+{
+"word": "up",
+"start": 2.75,
+"end": 2.91
+},
+{
+"word": "top.",
+"start": 3.03,
+"end": 3.31
+},
+{
+"word": "Three",
+"start": 3.47,
+"end": 3.63
+},
+{
+"word": "down",
+"start": 3.71,
+"end": 3.87
+},
+{
+"word": "low.",
+"start": 3.95,
+"end": 4.31
+},
+{
+"word": "They",
+"start": 4.43,
+"end": 4.51
+},
+{
+"word": "just",
+"start": 4.59,
+"end": 4.75
+},
+{
+"word": "shift.",
+"start": 4.83,
+"end": 5.35
+},
+{
+"word": "Want",
+"start": 5.975,
+"end": 6.055
+},
+{
+"word": "to",
+"start": 6.095,
+"end": 6.135
+},
+{
+"word": "beat",
+"start": 6.255,
+"end": 6.375
+},
+{
+"word": "it?",
+"start": 6.455,
+"end": 6.815
+},
+{
+"word": "Get",
+"start": 6.855,
+"end": 6.935
+},
+{
+"word": "the",
+"start": 7.015,
+"end": 7.095
+},
+{
+"word": "ball",
+"start": 7.255,
+"end": 7.415
+},
+{
+"word": "HERE...",
+"start": 7.495,
+"end": 8.002
+},
+{
+"word": "at",
+"start": 8.028,
+"end": 8.055
+},
+{
+"word": "the",
+"start": 8.135,
+"end": 8.215
+},
+{
+"word": "free-throw",
+"start": 8.295,
+"end": 8.695
+},
+{
+"word": "line.",
+"start": 8.775,
+"end": 9.175
+},
+{
+"word": "Now",
+"start": 9.79,
+"end": 9.95
+},
+{
+"word": "the",
+"start": 10.03,
+"end": 10.11
+},
+{
+"word": "middle",
+"start": 10.23,
+"end": 10.35
+},
+{
+"word": "defender",
+"start": 10.47,
+"end": 10.83
+},
+{
+"word": "has",
+"start": 10.99,
+"end": 11.15
+},
+{
+"word": "to",
+"start": 11.23,
+"end": 11.31
+},
+{
+"word": "choose.",
+"start": 11.39,
+"end": 11.91
+},
+{
+"word": "If",
+"start": 12.391,
+"end": 12.399
+},
+{
+"word": "he",
+"start": 12.479,
+"end": 12.559
+},
+{
+"word": "stays",
+"start": 12.639,
+"end": 12.879
+},
+{
+"word": "low...",
+"start": 12.959,
+"end": 13.519
+},
+{
+"word": "SHOOT",
+"start": 13.599,
+"end": 13.839
+},
+{
+"word": "IT!",
+"start": 13.919,
+"end": 14.329
+},
+{
+"word": "If",
+"start": 15.191,
+"end": 15.218
+},
+{
+"word": "he",
+"start": 15.298,
+"end": 15.378
+},
+{
+"word": "steps",
+"start": 15.538,
+"end": 15.698
+},
+{
+"word": "up...",
+"start": 15.778,
+"end": 16.205
+},
+{
+"word": "DUMP",
+"start": 16.231,
+"end": 16.418
+},
+{
+"word": "IT",
+"start": 16.498,
+"end": 16.578
+},
+{
+"word": "DOWN!",
+"start": 16.819,
+"end": 17.098
+},
+{
+"word": "And",
+"start": 17.855,
+"end": 17.935
+},
+{
+"word": "if",
+"start": 17.975,
+"end": 18.015
+},
+{
+"word": "the",
+"start": 18.095,
+"end": 18.175
+},
+{
+"word": "corner",
+"start": 18.295,
+"end": 18.415
+},
+{
+"word": "defender",
+"start": 18.495,
+"end": 18.895
+},
+{
+"word": "collapses...",
+"start": 18.975,
+"end": 19.735
+},
+{
+"word": "KICK",
+"start": 19.775,
+"end": 19.935
+},
+{
+"word": "IT",
+"start": 20.015,
+"end": 20.095
+},
+{
+"word": "OUT!",
+"start": 20.175,
+"end": 20.745
+},
+{
+"word": "One",
+"start": 22.045,
+"end": 22.098
+},
+{
+"word": "catch.",
+"start": 22.178,
+"end": 22.778
+},
+{
+"word": "Three",
+"start": 22.818,
+"end": 23.058
+},
+{
+"word": "reads.",
+"start": 23.138,
+"end": 23.785
+},
+{
+"word": "Don't",
+"start": 24.898,
+"end": 25.065
+},
+{
+"word": "just",
+"start": 25.145,
+"end": 25.305
+},
+{
+"word": "move",
+"start": 25.385,
+"end": 25.545
+},
+{
+"word": "the",
+"start": 25.625,
+"end": 25.705
+},
+{
+"word": "ball.",
+"start": 25.945,
+"end": 26.225
+},
+{
+"word": "Make",
+"start": 26.265,
+"end": 26.425
+},
+{
+"word": "the",
+"start": 26.505,
+"end": 26.585
+},
+{
+"word": "zone",
+"start": 26.665,
+"end": 27.065
+},
+{
+"word": "choose.",
+"start": 27.145,
+"end": 27.792
+}
+]

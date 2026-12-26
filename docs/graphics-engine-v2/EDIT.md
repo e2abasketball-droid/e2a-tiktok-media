@@ -177,7 +177,7 @@ Cost measured on the 4-core machine without a GPU (`PRODUCTION`, `px` 0.5): 0.8 
 The exporter renders frames in segments, each under its own short hold of the render lock (`--budget` seconds at most, the rest queues again), and encodes once at the end: there is no join in the stream. The first frame of
 a segment repeats the last one of the segment before; both are compared and the PSNR is written to `out.mp4.report.json` with frames, size, bit rate and loudness; below 50 dB the exporter says JOIN FAILED (exit 5).
 It can be started again after a stop (frames that exist are kept). After a change of the EDIT only the frames that change can touch are rendered again (the shot, both shots of a cut, the graphics of that
-moment); after a new BUNDLE it refuses to mix old and new pictures: delete `out.mp4.frames`, or `--keep`. `--step 14`, then `--step 2`, then no step = the same film as a sheet, as a draft with half the
+moment; another word in a subtitle = the seconds around that subtitle, a shorter end = the last shot); after a new BUNDLE it refuses to mix old and new pictures: delete `out.mp4.frames`, or `--keep`. `--step 14`, then `--step 2`, then no step = the same film as a sheet, as a draft with half the
 pictures and in full; every run uses the pictures of the one before. Sound: stems placed and faded, one fixed gain to -14 LUFS, true-peak limiter at -1 dBTP
 (`tools/gev2/audio_finish.py`, meter of `tools/audio/e2a_sound_events.py`).
 A long queue: put slots into it first and decide late. `tools/gev2/lock.sh node scripts/gev2-export.mjs --worker job.json` reads `job.json` when its turn comes; with `sets` = [[frames], [frames], ...] it renders the

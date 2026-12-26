@@ -168,6 +168,8 @@ def offence(spec, marks, spots, notes):
             m.t = te
             continue
         pts = [list(p) for p in a.get('path', [])] or [list(a['to'])]
+        if 'rise' in a:
+            pts += rise(pts[-1], **a['rise'])
         if do == 'use':
             s = next(x for x in screens if x['id'] == a['screen'])
             Dp = marks.get('_D.' + s['id'], s['spot'] + unit(HOOP - s['spot']) * 0.3 - 0.3)
@@ -207,6 +209,26 @@ def offence(spec, marks, spots, notes):
             notes.append(f'{o}: an action had to wait {max(m.late):.2f} s for the previous one')
     mk['_cross'] = sorted((round(ev(q, {**marks, **mk}, 0.0), 3), who) for who, q in hands)       # changes of the dribbling hand
     return M, mk, screens, passes, finish, ballmoves
+
+
+RISE, FALL = 0.24, 0.36         # a layup of the V3.3 bodies: seconds in the air before and after the ball leaves the hand
+
+
+def rise(p, speed=2.2, at=0.8, out=1.4, bend=10.0, curve=18.0):
+    """the end of a run that finishes with a layup IN STRIDE ("rise": {} in the action that brings him there; the layup starts at <action>.rise). Nobody changes his speed over the floor while he
+    is in the air, so the run may not end under the basket as if he stopped there: take-off, release and landing lie on one line past the ring, all at `speed` (m/s), then he runs out.
+    at = metres from the ring at the release; out = metres until he stands (0.45: the ball falls on him; 0.7 straight on: he brakes in a lunge); bend = degrees by which the way out turns when
+    he lands (+ = towards the baseline; from 14 on the turn is a spike); curve = degrees that he goes on turning in each third of the way out (0: he stops in the middle of the lane, behind the
+    defenders). Names: <action>.jump, <action>.rise (start of the layup), <action>.land. The defaults are the best of 17 variants (docs/graphics-engine-v2/EXPERIMENT_LOG_V3_FINISH.md)"""
+    e = unit(c(p) - HOOP)
+    P = lambda s: xy(HOOP + e * (at - speed * s))                              # s = seconds from the release
+    side = 1 if e.real > 0 else -1
+    q, way = HOOP + e * (at - speed * FALL), []
+    for k in range(3 if curve else 1):
+        a = math.radians(side * (bend + k * curve))
+        q = q - e * complex(math.cos(a), math.sin(a)) * out / (3 if curve else 1)
+        way.append([*xy(q)])
+    return [[*P(-RISE), speed, 'jump'], [*P(-RISE / 2), speed], [*P(0), speed, 'rise'], [*P(FALL / 3), speed], [*P(2 * FALL / 3), speed], [*P(FALL), speed, 'land'], *way]
 
 
 # run of a two-hand dunk, measured from the solved body (gev2-spain-dunk): seconds from the make -> metres from the ring to the pelvis, on the line he comes from

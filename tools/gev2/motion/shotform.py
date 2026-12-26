@@ -37,6 +37,7 @@ from retarget import REST  # noqa: E402
 FPS, G = 60, 9.81
 GUIDE_OUT = 0.15         # how far the elbow of the guide hand goes out to its side (pole of the arm; V2.1: 0.42, the forearm came in across the palm)
 GUIDE_EASE = 0.7         # share by which the fingers of the guide hand turn (in the plane of its palm) towards its forearm (V2.1: 0, fingers fixed up and ahead)
+EARLY, DOWN = (6, 38) if os.environ.get('GEV2_SETTLE', '1') != '0' else (0, 22)      # V3: the shooting arm starts down 0.1 s sooner and takes 0.63 s for it (V2.1: 70 cm in 0.2 s, it dropped)
 UP = np.array([0.0, 0.0, 1.0])
 ARMS = ('clavicle', 'upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')
 # set: ball centre from the shooting shoulder (towards the ring, up; metres at scale 1), push: frames of the extension, stop: frames the ball rests at the
@@ -178,7 +179,7 @@ def shape(A, play, e, style=None):
     sink = smooth01((f - fr - 14) / max(8, S['hold'] - 4))[:, None]                            # the arm gives a little while he lands
     long = long * (1 - 0.05 * sink) + (0.05 * d - 0.05 * UP) * sink * L
     hand = np.where((f >= fr)[:, None], sh + long + qrot(qh1, np.broadcast_to(grip, (n, 3))), hand)
-    on = np.where(f < a, 0, np.where(f < fr, 1.0, smooth01((fr + S['hold'] + 22 - f) / 22)))
+    on = np.where(f < a, 0, np.where(f < fr, 1.0, smooth01((fr + S['hold'] - EARLY + DOWN - f) / DOWN)))
     curl = keys(k, [-40, -4, 0, 3, 8, 20], [0.30, 0.30, 0.12, 0.10, 0.30, 0.36])
     # ---- guide hand: on the side of the ball, off it a few frames before the release, stays there while the other arm goes on
     fg = f - (fr - S['leave'])
@@ -211,7 +212,7 @@ def shape(A, play, e, style=None):
             qc_side = qc
             fing = {b: np.where((o > 0)[:, None], x, qc[:, IX[f'{b}.{s}']]) for b, x in fingers(rig, s, q, c).items()}
             qc = arm_ik(rig, qc, hips, sc, s, tgt, q, o, fing, np.broadcast_to(pole, (n, 3)), o * np.where(f < fr, inb, 1.0))[0]
-    b1 = min(n, fr + max(S['hold'] + 23, 41))                                                  # legs, hips and every other frame stay as they were, to the bit
+    b1 = min(n, fr + max(S['hold'] - EARLY + DOWN + 1, 41))                                                  # legs, hips and every other frame stay as they were, to the bit
     up = [IX[b] for b in ('spine', 'chest', 'neck', 'head')] + [IX[f'{b}.{s}'] for b in ARMS for s in 'LR']
     q = np.array(p.q)
     q[a:b1, up] = qmul(qc, np.broadcast_to(rig.R, qc.shape))[a:b1, up]

@@ -7,6 +7,7 @@ import type {Cam3, CamKey3} from '../t3d/camera3d.ts';
 import type {Anim, RigDesc} from './anim';
 import {ballAt, flightAt, hipsAt, P3, poseOf, RIGS, squashAt} from './anim';
 import {Athlete, BODY} from './Athlete';
+import {HAIR_FORM} from './hair';
 import type {AthleteLook, AthleteModel} from './Athlete';
 import {Arena, ARENAS} from './Arena';
 import type {ArenaCfg} from './Arena';
@@ -277,7 +278,8 @@ export class World {
       const p = this.anim.players[id], o = spec.players?.[id] ?? {};
       if (o.hide) return;
       const m = a.models[id];
-      const look: AthleteLook = {kit: kitOf(o.kit ?? this.style.kits[p.team]), num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: m.model.kind === 'a4' ? o.character ?? CHARACTERS[id] : undefined};
+      const kit = kitOf(o.kit ?? this.style.kits[p.team]), B = this.style.body, ch = m.model.kind === 'a4' ? o.character ?? CHARACTERS[id] : undefined;
+      const look: AthleteLook = {kit: B?.wrinkle || B?.matte ? {...kit, wrinkle: B.wrinkle ?? kit.wrinkle, matte: B.matte ?? kit.matte} : kit, num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: ch && B?.muscle ? {...ch, look: {muscle: B.muscle, ...(ch as {look?: object}).look}} as typeof ch : ch};
       const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look, m.extras, RIGS[p.rig]);
       this.athletes[id] = at;
       s.add(at.obj);
@@ -409,6 +411,7 @@ export class World {
     this.power(clip);
     BODY.uFill.value = (this.light.body ?? 1) * this.bodyNow;
     BODY.uBounce.value.copy(this.bounce).multiplyScalar(this.keyNow);
+    HAIR_FORM.value = (this.style.body?.hair ?? 0) * this.keyNow;
     const {t, k} = this.pose(clip);
     if (spec.debug) return this.pipe.mask(this.scene, this.camera, Object.entries(this.athletes).map(([id, a]) => ({id, obj: a.obj, team: this.anim.players[id].team})), this.ball, this.court.mesh, spec.debug);
     const tP = performance.now();
@@ -422,10 +425,35 @@ export class World {
     this.arena.setClock(clockAt(spec.shotClock ?? own?.gev2?.shotClock ?? own?.shotClock, t, this.make));
     const focus = this.focusAt(clip, t, k);
     const tier = this.pipe.tier;
-    const span = tier.sub > 1 ? (spec.shutter ?? tier.shutter) / (spec.fps ?? 30) : 0;
-    this.pipe.render({scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, standsNear: this.style.standsNear ?? 0, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
+    let span = tier.sub > 1 ? (spec.shutter ?? tier.shutter) / (spec.fps ?? 30) : 0, subs: number | undefined;
+    if (tier.adapt && span > 0) ({span, n: subs} = this.adapt(clip, span, tier.adapt, frame));
+    this.pipe.render({n: subs,scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, standsNear: this.style.standsNear ?? 0, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
       sub: tier.sub > 1 ? (o) => { this.pose(clip + o * span); } : undefined}, this.light.haze && this.keyNow !== 1 ? {...this.light.haze, k: this.light.haze.k * this.keyNow} : this.light.haze);
     if (spec.profile) console.log(`gev2 frame ${frame}: ${(performance.now() - T0).toFixed(0)} ms | ${Object.entries({pose: tP - T0, floor: tF - tP, ...this.pipe.prof!}).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' | ')} | calls ${this.gl.info.render.calls} tris ${this.gl.info.render.triangles}`);
+  }
+  /** ULTRA_ADAPT: the fastest screen motion over the open shutter (camera + heads, hands, feet of the players + ball + a grid of court points, those in the
+   *  frame), in pixels of a 1080 px wide frame; then as many sub-frames as keep ~`px` between two of them, and past `max` a shorter shutter */
+  private probes?: THREE.Object3D[];
+  private adapt(clip: number, span: number, a: {px: number; min: number; max: number}, frame: number) {
+    this.probes ??= Object.values(this.athletes).flatMap((at) => { const l: THREE.Object3D[] = []; at.obj.traverse((o) => { if ((o as THREE.Bone).isBone && /^(head|hand|foot|toe)/i.test(o.name)) l.push(o); }); return l; });
+    const v = new THREE.Vector3(), W = this.W, H = this.H, sc = 1080 / W;
+    const shot = () => {
+      const pts: (number[] | null)[] = [];
+      const put = (p: THREE.Vector3) => { v.copy(p).project(this.camera); pts.push(v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 ? [v.x * W * 0.5, v.y * H * 0.5] : null); };
+      for (const b of this.probes!) put(b.getWorldPosition(v));
+      if (this.ball.visible) put(v.setFromMatrixPosition(this.ball.matrixWorld)); else pts.push(null);
+      for (let x = -7.5; x <= 7.5; x += 3.75) for (let z = 0; z >= -28; z -= 3.5) put(v.set(x, 0, z));
+      return pts;
+    };
+    this.pose(clip - span / 2); const A = shot();
+    this.pose(clip + span / 2); const B = shot();
+    this.pose(clip);
+    let d = 0, dj = 0, seen = 0;
+    const nb = this.probes.length;
+    A.forEach((p, i) => { const q = B[i]; if (p && q) { const m = Math.hypot(p[0] - q[0], p[1] - q[1]) * sc; d = Math.max(d, m); if (i < nb) { dj = Math.max(dj, m); seen++; } } });
+    const n = Math.max(a.min, Math.min(a.max, Math.ceil(d / a.px))), k = Math.min(1, (a.px * n) / Math.max(d, 1e-6));
+    if (this.spec.profile) console.log(`gev2 adapt frame ${frame}: motion ${d.toFixed(1)} px over the shutter (joints ${dj.toFixed(1)}, ${seen}/${nb} seen), ${n} sub-frames, shutter x${k.toFixed(2)}`);
+    return {span: span * k, n};
   }
   private focusAt(clip: number, t: number, k: Cam3) {
     const d = this.style.dof;
