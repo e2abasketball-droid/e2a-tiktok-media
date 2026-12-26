@@ -76,3 +76,10 @@ pedía el brief. A tamaño de móvil el verde separa mejor que el blanco/azul ma
 - El juez final (`tools/gev2/qc/run.py --final`) cuenta los títulos como gráfico: con anillo + ventana de pase + estela + título salían 4.
   Se quitó el anillo donde la ruta o la ventana ya nombran al jugador y los títulos terminan en la palabra clave. La palabra de suelo
   FINISH va en la recepción (`feed.catch`) y el reloj del resumen se frena al final para que se lea (0,9 s mínimo).
+
+## V002 (26 Dec 2026): continuous timeline
+`tools/gev2/pieces/screenthreat2.py` (+ `screenthreat2_audio.py`, story `stories/ltu-double-cut-v002.json`): hook, marked rewind, then the play runs once without going back
+(setup, pass, screen, help, freeze, dive, window, payoff with the make), marked rewind, recap SCREEN / HELP / CUT. Opt-in floor painters: `helpPath` (help defender's way,
+dashed soft red = reaction, not error), `spaceReveal` (gold zone at the spot the helper left; radius = his distance minus r0, never over another defender), `ghostSpot`
+(footprint where a player stood). Measure a screen action before and after with `tools/gev2/tactics/screen_measure.py PLAY [PLAY2]`.
+Gotcha: `Branch.at` returns coach metres; floor painters take engine metres (x = -x).
