@@ -58,7 +58,7 @@ def build(anim, tier=None, ws=None, L=None, trial=False):
     L.title(0.08, 2.28, ['Never', '*stops*'], size=200)
     L.shot('turn', 2.3, C, 0.15, [('run', 3.0, 1.05)], None, 'social', 'the same second: the defenders have the ball and the shooter turns to run', whole=True,
            run={'need': [(0, {'ids': ['O2', 'X3'], 'ball': True, 'safe': (0.18, 0.18, 0.33, 0.27), 'rest': 0.2})], 'yaw': [(0, 150), (1.3, 166)], 'pitch': [(0, 74)], 'fov': [(0, 40)]},
-           people=HIDE_B, floor=[ring(['O2'], 'attacker', 2.5, 3.7), ring(['X3'], 'defender', 3.7, 4.9)], allow=['line', 'angle'])
+           people=HIDE_B, floor=[ring(['O2'], 'attacker', 2.5, 3.7), ring(['X3'], 'defender', 3.7, 4.9)], allow=['line', 'angle', 'replay'], again='the turn of the drill from the floor')
     L.title(2.32, 4.85, ['3 on 2', '*then 2 on 1*'], size=176)
 
     # ------------------------------------------------------------------ SET-UP
@@ -79,7 +79,7 @@ def build(anim, tier=None, ws=None, L=None, trial=False):
 
     # ------------------------------------------------------------------ THE RULES: one shot, commit then pass
     L.shot('live', 10.22, R, go - 0.1, [('run', go + 3, 1.0)], None, 'social', 'the rep starts: the camera runs with the ball',
-           run={'need': [(0, {'ids': ['O1'], 'rim': False, 'safe': (0.16, 0.16, 0.33, 0.27), 'rest': 0.2})], 'yaw': [(0, 24), (2.0, 10)], 'pitch': [(0, 74), (2.0, 70)], 'fov': [(0, 40)], 'look': 0.35}, allow=['angle', 'line'])
+           run={'need': [(0, {'ids': ['O1'], 'rim': False, 'safe': (0.16, 0.16, 0.33, 0.27), 'rest': 0.2})], 'yaw': [(0, 24), (2.0, 10)], 'pitch': [(0, 74), (2.0, 70)], 'fov': [(0, 40)], 'look': 0.35}, allow=['angle', 'line', 'replay'], again='the rep from its start, now with the rules')
     L.title(10.26, 12.5, ['One shot', '*no rebounds*'], size=176)
     duel = L.see(R, ['O1', 'X2'], [c0 - 0.5, c0, c0 + 0.15], -64, 76, 30, 'hero')
     duel2 = L.see(R, ['O1', 'X2'], [c0 - 0.1, c0 + 0.15], -52, 74, 30, 'hero')
