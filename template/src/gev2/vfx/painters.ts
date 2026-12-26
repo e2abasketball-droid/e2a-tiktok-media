@@ -465,3 +465,33 @@ registerPainter('decisionTree', (g, c, a) => {
 registerPainter('floorWord', (g, c, a) => { const p = pt(c, a.at); floorWord(g, c, a.text, p[0] + (a.dx ?? 0), p[1] + (a.dy ?? 0), a.size ?? 0.42, a.color ?? c.pal[(a.role ?? 'ink') as Role], a.yaw ?? c.yaw, c.ink); });
 /** soft light pool or shade around points: {at: [..], r?, role?} */
 registerPainter('glow', (g, c, a) => { for (const q of (a.at ?? [a.id]) as any[]) { const p = pt(c, q); pool(g, p[0], p[1], a.r ?? 1.4, col(c, a, 'space'), a.a ?? 0.35); } });
+
+// ---------------------------------------------------------------- V002 (Lithuania Horns double cut, owner brief 26 Dec 2026): opt-in, used only by the specs that name them
+/** {id, from, to, color?}: the way a HELP defender runs, dashed and soft red (a reaction, not an error): drawn up to his feet, with his helper ring */
+registerPainter('helpPath', (g, c, a) => {
+  const t0 = c.mark(a.from), t1 = c.mark(a.to), color = a.color ?? '#E8908A', now = clamp(c.t, t0, t1), on = easeOut(c.since / 0.3);
+  if (now - t0 < 0.03) { mark(g, c, a.id, 'helper', on, {color, r: 0.6}); return; }
+  const pts = groundPath(c.anim, a.id, t0, now);
+  if (lengthOf(pts) > 0.2) run(g, c, pts, 1, {color, w: 0.05, a: 0.9, lo: 0.35, dash: [0.22, 0.16], glow: 0.4, arrow: true});
+  mark(g, c, a.id, 'helper', on, {color, r: 0.6});
+});
+/** {helper, at: [x, y] engine metres, r0, rmax, color?}: SPACE REVEAL, a soft gold zone at the spot the help defender guarded: it grows while he moves away
+ *  from it and shrinks when he comes back (radius = his distance from the spot minus r0, never more than rmax, and never over another defender listed in `others`: it stays empty floor). Measured on the drawn body, not drawn by hand */
+registerPainter('spaceReveal', (g, c, a) => {
+  const at = a.at as V2, color = a.color ?? c.pal.attack, free = Math.min(...((a.others ?? []) as string[]).map((id) => dist(c.foot(id), at) - (a.ro ?? 0.55)), 99);
+  const R = clamp(Math.min(dist(c.foot(a.helper), at) - (a.r0 ?? 0.6), free), 0, a.rmax ?? 1.8) * easeOut(c.since / 0.35);
+  if (R < 0.08) return;
+  pool(g, at[0], at[1], R * 1.35, color, 0.34 * (1 - 0.5 * c.ink));
+  pool(g, at[0], at[1], R * 0.9, color, 0.22 * (1 - 0.5 * c.ink));
+  beam(g, arc(at[0], at[1], R), {color, w: 0.026, a: 0.75, glow: 0.5}, c.ink);
+});
+/** {id, t, color?}: BEFORE & AFTER, a semi-transparent footprint where a player stood at play second t (hollow ring + soft shadow), a thin dotted link to where he is now */
+registerPainter('ghostSpot', (g, c, a) => {
+  const t = c.mark(a.t), p = c.foot(a.id, t - c.t), q = c.foot(a.id), color = a.color ?? c.pal.defence, on = easeOut(c.since / 0.25), A = g.globalAlpha;
+  g.globalAlpha = A * on;
+  pool(g, p[0], p[1], 0.75, '#000000', 0.18 * (1 - c.ink));
+  pool(g, p[0], p[1], 0.62, color, 0.22);
+  beam(g, broken(p[0], p[1], 0.5, 2, 0.36, ang([0, 0], down(c)) - Math.PI * 0.32, 1), {color, w: 0.04, a: 0.55, glow: 0.3, cap: 'round'}, c.ink);
+  if (dist(p, q) > 1.2) beam(g, edges([lerp2(p, q, 0.55 / dist(p, q)), lerp2(q, p, 0.62 / dist(p, q))], false), {color, w: 0.022, a: 0.5, dash: [0.08, 0.14], glow: 0}, c.ink);
+  g.globalAlpha = A;
+});
