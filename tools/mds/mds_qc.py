@@ -136,7 +136,9 @@ def c_format(info, profile, expect, fps_expect):
     out.append(check("format.resolution", "PASS" if ok else "FAIL", f"{W}x{H}", "matches the target" if ok else f"expected {ew}x{eh}"))
     fe = fps_expect or 30
     out.append(check("format.fps", "PASS" if abs(info["fps"] - fe) < 0.01 else "FAIL", round(info["fps"], 3), f"expected {fe}"))
-    out.append(check("format.pix_fmt", "PASS" if info["pix_fmt"] == "yuv420p" else "FAIL", info["pix_fmt"], "yuv420p required by IG/TikTok"))
+    pf = info["pix_fmt"]
+    out.append(check("format.pix_fmt", "PASS" if pf == "yuv420p" else ("WARN" if pf == "yuvj420p" else "FAIL"), pf,
+                     "yuv420p required by IG/TikTok" + (" (yuvj420p = full range: accepted, but re-encode to yuv420p for consistency)" if pf == "yuvj420p" else "")))
     out.append(check("format.codec", "PASS" if info["vcodec"] == "h264" else "WARN", info["vcodec"], "h264 expected for delivery"))
     if profile:
         lo, hi = profile["duration_s"]
@@ -189,16 +191,23 @@ def c_frozen(frames, fps, freezes, max_s):
     R = [(a, b + 1) for a, b in runs(still)]  # frame span [a, b] identical
     out = []
     bad = []
+    end_hold = None
     for a, b in R:
         dur = (b - a) / fps
         t0 = a / fps
         if dur < 1.0 or in_spans(t0, freezes) or in_spans((b - 1) / fps, freezes):
             continue
+        if b >= len(frames) - max(2, int(0.5 * fps)) and dur <= 5.0:
+            end_hold = (round(float(t0), 2), round(float(dur), 2))  # end card / logo hold
+            continue
         bad.append((round(float(t0), 2), round(float(dur), 2)))
     worst = max([x[1] for x in bad], default=0)
-    st = "FAIL" if worst > max_s else ("WARN" if worst >= 2.0 else "PASS")
-    out.append(check("frozen", st, worst, (f"undeclared frozen spans (start s, length s): {bad}" if bad else "no undeclared frozen span >= 1 s")
-                     + ("; declare intentional freezes in layout 'freezes'" if bad else ""), spans=bad))
+    st = "FAIL" if worst > max_s else ("WARN" if (worst >= 2.0 or (end_hold and end_hold[1] > max_s)) else "PASS")
+    det = (f"undeclared frozen spans (start s, length s): {bad}; declare intentional freezes in layout 'freezes'" if bad
+           else "no undeclared frozen span >= 1 s")
+    if end_hold:
+        det += f"; still end hold {end_hold} (end card? keep it <= {max_s} s and with sound)"
+    out.append(check("frozen", st, worst, det, spans=bad, end_hold=end_hold))
     # stutter: an isolated repeated frame in the middle of motion
     stut = [i + 1 for i in range(1, len(ch) - 1) if still[i] and ch[i - 1] > 0.01 and ch[i + 1] > 0.01]
     out.append(check("frozen.stutter", "WARN" if len(stut) > 2 else "PASS", len(stut),
@@ -225,8 +234,8 @@ def c_flicker_artefact(frames, fps):
         if abs(la) > 4 and abs(lb) > 4 and np.sign(la) != np.sign(lb) and abs(L[i + 1] - L[i - 1]) < 0.4 * min(abs(la), abs(lb)):
             glob_spikes.append(i)
     out.append(check("artefact.single_frame", "FAIL" if art else "PASS", len(art),
-                     f"single-frame artefacts at {[round(i / fps, 3) for i in art[:12]]} s (frame unlike both neighbours)" if art
-                     else "no single-frame transition artefacts", frames=art[:50]))
+                     f"single-frame artefacts at {[round(float(i) / fps, 3) for i in art[:12]]} s (frame unlike both neighbours)" if art
+                     else "no single-frame transition artefacts", frames=[int(i) for i in art[:50]]))
     # local block flicker: 8x8 grid means oscillating (sign alternation) with amplitude > 10
     H, W = luma.shape[1:]
     gy, gx = H // 8, W // 8
@@ -234,15 +243,29 @@ def c_flicker_artefact(frames, fps):
     dl = np.diff(blk, axis=0)  # n-1
     osc = (np.abs(dl[:-1]) > 10) & (np.abs(dl[1:]) > 10) & (np.sign(dl[:-1]) != np.sign(dl[1:])) & \
           (np.abs(dl[:-1] + dl[1:]) < 0.4 * np.minimum(np.abs(dl[:-1]), np.abs(dl[1:])))
-    per_frame = osc.reshape(len(osc), -1).sum(1)  # blocks oscillating at frame i+1
-    ev = [i + 1 for i in np.nonzero(per_frame > 0)[0] if (i + 1) not in art]
-    loc_events = len(ev)
-    gl = [i for i in glob_spikes if i not in art]
-    total = loc_events + len(gl)
+    # an oscillating block counts as flicker only if the SAME block oscillates again within 15 frames (a blink pattern);
+    # isolated single oscillations are usually fast motion crossing a block edge and are only reported.
+    REP = 15
+    rep_frames, iso_frames = set(), set()
+    for (fi, by, bx) in zip(*np.nonzero(osc)):
+        f0 = fi + 1
+        if f0 in art:
+            continue
+        col = osc[max(0, fi - REP):fi + REP + 1, by, bx]
+        (rep_frames if col.sum() >= 2 else iso_frames).add(int(f0))
+    iso_frames -= rep_frames
+    gl_all = [i for i in glob_spikes if i not in art]
+    gl = [i for i in gl_all if any(0 < abs(i - j) <= REP for j in gl_all)]
+    ev = sorted(rep_frames)
+    total = len(ev) + len(gl)
     st = "FAIL" if total >= 6 else ("WARN" if total >= 2 else "PASS")
-    out.append(check("flicker", st, total, (f"{len(gl)} global luma spikes {[round(i / fps, 2) for i in gl[:8]]} s, "
-                                             f"{loc_events} local block flicker frames {[round(i / fps, 2) for i in ev[:8]]} s") if total else
-                     "no flicker (global or local block)", global_frames=gl[:50], local_frames=ev[:50]))
+    det = (f"{len(gl)} repeated global luma spikes {[round(float(i) / fps, 2) for i in gl[:8]]} s, "
+           f"{len(ev)} repeated local block flicker frames {[round(float(i) / fps, 2) for i in ev[:8]]} s") if total else \
+        "no repeated flicker (global or local block)"
+    if iso_frames or (len(gl_all) - len(gl)):
+        det += f"; isolated single oscillations (motion?) at {[round(float(i) / fps, 2) for i in sorted(iso_frames)[:6]]} s — glance at them"
+    out.append(check("flicker", st, total, det, global_frames=[int(i) for i in gl[:50]], local_frames=ev[:50],
+                     isolated_frames=sorted(iso_frames)[:50]))
     return out, art
 
 
