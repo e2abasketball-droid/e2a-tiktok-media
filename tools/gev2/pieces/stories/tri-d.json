@@ -5,70 +5,540 @@
  "play": "gev2-tri-d",
  "t0": 16.9,
  "end": 39.22,
- "kits": {"O": "white", "X": "navy"},
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
  "mark": 36.5,
  "scenes": [
-  {"beat": "intro", "from": 0, "K": [[0, 0.0], ["end", 1.25]],
-   "cam": {"kind": "fit", "yaw": 24, "pitch": 54, "fov": 30, "ids": ["O1", "O2", "O3", "O4", "O5", "X1", "X2", "X3", "X4", "X5"], "times": [0, 0.6, 1.25]},
-   "role": "tactical", "why": "ten men before the ball screen"},
-  {"beat": "hedge", "from": "The hedge", "K": [[0, 1.25], ["e:view.", 3.0]],
-   "cam": {"kind": "fit", "yaw": 24, "pitch": 54, "fov": 28, "ids": ["O1", "O5", "X1", "X5", "O4", "X4"], "times": [1.25, 2.2, 3.0]},
-   "role": "tactical", "why": "ball screen; the big's defender jumps out at the ball and takes the handler's view",
-   "floor": [{"painter": "playerRing", "args": {"ids": ["O1"], "state": "handler"}, "clip": [0.1, "end"]},
-             {"painter": "playerRing", "args": {"ids": ["X5"], "state": "helper"}, "clip": ["w:hedge", "end"]}],
-   "calm": ["O1", "O5", "X1", "X5"]},
-  {"beat": "help", "from": "The help", "K": [[0, 3.0], ["e:line.", 4.45]],
-   "cam": {"kind": "fit", "yaw": 30, "pitch": 58, "fov": 28, "ids": ["O1", "O5", "X4", "X5", "O4"], "times": [3.0, 3.7, 4.45]},
-   "role": "tactical", "why": "the top man's defender leaves him and sits in the lane, on the line handler-roller",
-   "floor": [{"painter": "playerRing", "args": {"ids": ["X4"], "state": "error"}, "clip": [0.1, "end"]},
-             {"painter": "line", "args": {"a": "O1", "b": "O5", "color": "#D8453B", "dash": [0.22, 0.16], "width": 0.045}, "clip": ["w:right", "end"]}],
-   "calm": ["O1", "O5", "X4"]},
-  {"beat": "triangle", "from": "Now look", "K": [[0, 4.45], ["end", 4.72]],
-   "cam": {"kind": "fit", "yaw": 18, "pitch": 62, "fov": 30, "ids": ["O1", "O4", "O5", "X4"], "times": [4.45, 4.72], "push": 0.1},
-   "role": "detail", "why": "handler, top, roller: the triangle; the direct side is closed, the other two are open",
-   "floor": [{"painter": "line", "args": {"a": "O1", "b": "O4", "color": "#C9A24D", "width": 0.05}, "clip": ["w:top,", "end"]},
-             {"painter": "line", "args": {"a": "O4", "b": "O5", "color": "#C9A24D", "width": 0.05}, "clip": ["w:roller.", "end"]}],
-   "calm": ["O1", "O4", "O5", "X4"]},
-  {"beat": "top", "from": "From the top", "K": [[0, 4.72], ["end", 5.85]],
-   "cam": {"kind": "fit", "yaw": 8, "pitch": 58, "fov": 28, "ids": ["O4", "O5", "X4", "X1"], "times": [4.72, 5.3, 5.85]},
-   "role": "tactical", "why": "the ball goes back to the top; from there the angle to the roller is over the help",
-   "floor": [{"painter": "passWindow", "args": {"a": "O4", "b": "O5", "style": "overhead", "actual": true, "hold": true}, "clip": ["w:angle", "end"], "in": 0.3, "out": 0.15}],
-   "again": "back to the moment the ball reaches the top"},
-  {"beat": "finish", "from": "The pass goes", "style": "socialV21", "K": [[0, 5.55], ["end", 7.75]],
-   "cam": {"kind": "follow", "ids": ["O5", "X4"], "yaw": [36, 26], "pitch": [64, 68], "fov": 36, "ball": true, "make": true},
-   "role": "hero", "why": "the high-low over the help and the deep catch, slow, from the floor", "again": "the high-low again, now from the floor"},
-  {"beat": "end", "from": "Can't", "K": [[0, 1.3], ["end", 7.6]],
-   "cam": {"kind": "fit", "yaw": 0, "pitch": 30, "fov": 32, "ids": ["O1", "O2", "O3", "O4", "O5", "X1", "X2", "X3", "X4", "X5"], "times": [1.3, 3.0, 4.8, 6.8]},
-   "role": "aerial", "why": "the whole action from above under the logo", "again": "the whole action from above",
-   "floor": [{"painter": "route", "args": {"id": "O5", "from": "roll.start", "to": "high.catch", "color": "#C9A24D"}, "clip": [0.1, "end"], "out": 0.0}],
-   "judge": false}
+  {
+   "beat": "intro",
+   "from": 0,
+   "K": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "end",
+     1.25
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 24,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     0,
+     0.6,
+     1.25
+    ]
+   },
+   "role": "tactical",
+   "why": "ten men before the ball screen"
+  },
+  {
+   "beat": "hedge",
+   "from": "The hedge",
+   "K": [
+    [
+     0,
+     1.25
+    ],
+    [
+     "e:view.",
+     3.0
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 24,
+    "pitch": 54,
+    "fov": 28,
+    "ids": [
+     "O1",
+     "O5",
+     "X1",
+     "X5",
+     "O4",
+     "X4"
+    ],
+    "times": [
+     1.25,
+     2.2,
+     3.0
+    ]
+   },
+   "role": "tactical",
+   "why": "ball screen; the big's defender jumps out at the ball and takes the handler's view",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "O1"
+      ],
+      "state": "handler"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    },
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X5"
+      ],
+      "state": "helper"
+     },
+     "clip": [
+      "w:hedge",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O1",
+    "O5",
+    "X1",
+    "X5"
+   ]
+  },
+  {
+   "beat": "help",
+   "from": "The help",
+   "K": [
+    [
+     0,
+     3.0
+    ],
+    [
+     "e:line.",
+     4.45
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 30,
+    "pitch": 58,
+    "fov": 28,
+    "ids": [
+     "O1",
+     "O5",
+     "X4",
+     "X5",
+     "O4"
+    ],
+    "times": [
+     3.0,
+     3.7,
+     4.45
+    ]
+   },
+   "role": "tactical",
+   "why": "the top man's defender leaves him and sits in the lane, on the line handler-roller",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X4"
+      ],
+      "state": "error"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    },
+    {
+     "painter": "line",
+     "args": {
+      "a": "O1",
+      "b": "O5",
+      "color": "#D8453B",
+      "dash": [
+       0.22,
+       0.16
+      ],
+      "width": 0.045
+     },
+     "clip": [
+      "w:right",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O1",
+    "O5",
+    "X4"
+   ]
+  },
+  {
+   "beat": "triangle",
+   "from": "Now look",
+   "K": [
+    [
+     0,
+     4.45
+    ],
+    [
+     "end",
+     4.72
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 14,
+    "pitch": 60,
+    "fov": 34,
+    "ids": [
+     "O1",
+     "O4",
+     "O5",
+     "X4",
+     "X1",
+     "X5"
+    ],
+    "times": [
+     4.45,
+     4.72
+    ]
+   },
+   "role": "detail",
+   "why": "handler, top, roller: the triangle; the direct side is closed, the other two are open",
+   "floor": [
+    {
+     "painter": "line",
+     "args": {
+      "a": "O1",
+      "b": "O4",
+      "color": "#C9A24D",
+      "width": 0.11
+     },
+     "clip": [
+      "w:top,",
+      "end"
+     ]
+    },
+    {
+     "painter": "line",
+     "args": {
+      "a": "O4",
+      "b": "O5",
+      "color": "#C9A24D",
+      "width": 0.11
+     },
+     "clip": [
+      "w:roller.",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O1",
+    "O4",
+    "O5",
+    "X4"
+   ]
+  },
+  {
+   "beat": "top",
+   "from": "From the top",
+   "K": [
+    [
+     0,
+     4.72
+    ],
+    [
+     "end",
+     5.85
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 8,
+    "pitch": 58,
+    "fov": 28,
+    "ids": [
+     "O4",
+     "O5",
+     "X4",
+     "X1"
+    ],
+    "times": [
+     4.72,
+     5.3,
+     5.85
+    ]
+   },
+   "role": "tactical",
+   "why": "the ball goes back to the top; from there the angle to the roller is over the help",
+   "floor": [
+    {
+     "painter": "passWindow",
+     "args": {
+      "a": "O4",
+      "b": "O5",
+      "style": "overhead",
+      "actual": true,
+      "hold": true
+     },
+     "clip": [
+      "w:angle",
+      "end"
+     ],
+     "in": 0.3,
+     "out": 0.15
+    }
+   ],
+   "again": "back to the moment the ball reaches the top"
+  },
+  {
+   "beat": "finish",
+   "from": "The pass goes",
+   "style": "socialV21",
+   "K": [
+    [
+     0,
+     5.55
+    ],
+    [
+     "end",
+     7.75
+    ]
+   ],
+   "cam": {
+    "kind": "follow",
+    "ids": [
+     "O5",
+     "X4"
+    ],
+    "yaw": [
+     36,
+     26
+    ],
+    "pitch": [
+     64,
+     68
+    ],
+    "fov": 36,
+    "ball": true,
+    "make": true
+   },
+   "role": "hero",
+   "why": "the high-low over the help and the deep catch, slow, from the floor",
+   "again": "the high-low again, now from the floor"
+  },
+  {
+   "beat": "end",
+   "from": "Can't",
+   "K": [
+    [
+     0,
+     1.3
+    ],
+    [
+     "end",
+     7.6
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 0,
+    "pitch": 30,
+    "fov": 32,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     1.3,
+     3.0,
+     4.8,
+     6.8
+    ]
+   },
+   "role": "aerial",
+   "why": "the whole action from above under the logo",
+   "again": "the whole action from above",
+   "floor": [
+    {
+     "painter": "route",
+     "args": {
+      "id": "O5",
+      "from": "roll.start",
+      "to": "high.catch",
+      "color": "#C9A24D"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ],
+     "out": 0.0
+    }
+   ],
+   "judge": false
+  }
  ],
  "titles": [
-  {"lines": ["*3D* BREAKDOWN"], "from": "Let's", "to": "The hedge", "size": 92},
-  {"lines": ["THE *HEDGE*"], "from": "The hedge", "to": "The help"},
-  {"lines": ["HELP ON THE *LINE*"], "from": "The help", "to": "Now look"},
-  {"lines": ["THE *TRIANGLE*"], "from": "Now look", "to": "From the top"},
-  {"lines": ["*HIGH-LOW*"], "from": "The pass goes", "to": "Can't"},
-  {"lines": ["FIND THE", "*THIRD MAN*"], "from": "Can't", "to": "Follow", "size": 80}
+  {
+   "lines": [
+    "*3D* BREAKDOWN"
+   ],
+   "from": "Let's",
+   "to": "The hedge",
+   "size": 92
+  },
+  {
+   "lines": [
+    "THE *HEDGE*"
+   ],
+   "from": "The hedge",
+   "to": "The help"
+  },
+  {
+   "lines": [
+    "HELP ON THE *LINE*"
+   ],
+   "from": "The help",
+   "to": "Now look"
+  },
+  {
+   "lines": [
+    "THE *TRIANGLE*"
+   ],
+   "from": "Now look",
+   "to": "From the top"
+  },
+  {
+   "lines": [
+    "*HIGH-LOW*"
+   ],
+   "from": "The pass goes",
+   "to": "Can't"
+  },
+  {
+   "lines": [
+    "FIND THE",
+    "*THIRD MAN*"
+   ],
+   "from": "Can't",
+   "to": "Follow",
+   "size": 80
+  }
  ],
  "labels": [
-  ["X5", "HEDGE", "hedge", "The help"],
-  ["X4", "HELP", "help", "Now look"],
-  ["O1", "HANDLER", "handler,", "From"],
-  ["O4", "TOP", "top,", "From"],
-  ["O5", "ROLLER", "roller.", "From"]
+  [
+   "X5",
+   "HEDGE",
+   "hedge",
+   "The help"
+  ],
+  [
+   "X4",
+   "HELP",
+   "help",
+   "Now look"
+  ],
+  [
+   "O1",
+   "HANDLER",
+   "handler,",
+   "top,"
+  ],
+  [
+   "O4",
+   "TOP",
+   "top,",
+   "roller."
+  ],
+  [
+   "O5",
+   "ROLLER",
+   "roller.",
+   "From"
+  ]
  ],
  "subs": [
-  ["Let's", "3D.", "Let's break it down in 3D."],
-  ["The", "view.", "The hedge takes away\nthe handler's view."],
-  ["The", "lane,", "The help sits in the lane,"],
-  ["right", "line.", "right on the passing line."],
-  ["Now", "triangle:", "Now look at the triangle:"],
-  ["handler,", "roller.", "handler, top, roller."],
-  ["From", "changes.", "From the top,\nthe angle changes."],
-  ["The", "help,", "The pass goes over the help,"],
-  ["and", "defence.", "and the roller catches deep,\nbehind the defence."],
-  ["Can't", "triangle.", "Can't pass it straight?\nMake a triangle."],
-  ["Follow", "more.", "Follow E2A for more."]
+  [
+   "Let's",
+   "3D.",
+   "Let's break it down in 3D."
+  ],
+  [
+   "The",
+   "view.",
+   "The hedge takes away\nthe handler's view."
+  ],
+  [
+   "The",
+   "lane,",
+   "The help sits in the lane,"
+  ],
+  [
+   "right",
+   "line.",
+   "right on the passing line."
+  ],
+  [
+   "Now",
+   "triangle:",
+   "Now look at the triangle:"
+  ],
+  [
+   "handler,",
+   "roller.",
+   "handler, top, roller."
+  ],
+  [
+   "From",
+   "changes.",
+   "From the top,\nthe angle changes."
+  ],
+  [
+   "The",
+   "help,",
+   "The pass goes over the help,"
+  ],
+  [
+   "and",
+   "defence.",
+   "and the roller catches deep,\nbehind the defence."
+  ],
+  [
+   "Can't",
+   "triangle.",
+   "Can't pass it straight?\nMake a triangle."
+  ],
+  [
+   "Follow",
+   "more.",
+   "Follow E2A for more."
+  ]
  ]
 }
