@@ -62,7 +62,7 @@ Clear the half-court line before the 2 v 1 comes through. The waiting group stay
 ## In the video
 | Seconds | Part |
 |---|---|
-| 6.6–12.8 | setup |
+| 7.0–12.8 | setup |
 | 12.9–22.4 | one rep and the three checks |
 | 22.5–33.4 | the mistake, the stop, the correction |
 | 33.5–42.8 | 3 v 2 into 2 v 1 and the next group |

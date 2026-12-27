@@ -7,7 +7,7 @@
     GEV2_ANIM=DIR python3 .../film.py --out master.json [--mix mix.wav] [--srt x.srt]
     cd template && node scripts/gev2-export.mjs master.json out.mp4 --preset reel --serve <bundle>
 
-GAME 0-3.7 | WORLD SHIFT 3.7-5.3 | SETUP 6.6-12.85 | THE REP 12.85-22.5 | STOP AND CORRECT 22.5-33.5 | PROGRESSION 33.5-42.85 | TAKEAWAY 42.85-49.4
+GAME 0-3.7 | WORLD SHIFT 3.7-5.3 | SETUP 7.0-12.85 | THE REP 12.85-22.5 | STOP AND CORRECT 22.5-33.5 | PROGRESSION 33.5-42.85 | TAKEAWAY 42.85-49.4
 """
 import argparse, json, os, sys
 
@@ -49,14 +49,14 @@ def build(anim, tier=None):
     # ------------------------------------------------------------------ THE SHIFT: the same second in the practice court
     a, z = SHIFT
     p1 = L.see(G, ['O1', 'X2', 'X5', coach], [f], 22, 79, 36, (0.08, 0.08, 0.46, 0.1))
-    L.world_shift('shift', a, z, 6.6, G, f, z, [(3.0, p0), (5.75, p1)], 'O1', [('run', 20, 1.0)], 'the game becomes the practice court round the player who made the mistake; the coach stops the play', allow=free)
-    L.drill_title(4.95, 6.6, 'E2A Coaching Lab', 'Drill 001', 'Continuous 3v2', size=112)
+    L.world_shift('shift', a, z, 7.0, G, f, z, [(3.0, p0), (5.75, p1)], 'O1', [('run', 20, 1.0)], 'the game becomes the practice court round the player who made the mistake; the coach stops the play', allow=free)
+    L.drill_title(4.95, 6.98, 'E2A Coaching Lab', 'Drill 001', 'Continuous 3v2', size=112)
 
     # ------------------------------------------------------------------ SETUP
     top = L.see(G, ['O1', 'O2', 'O3'], [9.2, 10.4], 14, 38, 34, (0.04, 0.04, 0.44, 0.24))
     top2 = L.see(G, ['O1', 'O2', 'O3'], [9.4, 10.4], 32, 54, 36, (0.05, 0.16, 0.42, 0.24))
-    L.shot('lanes', 6.6, G, 7.95, [('run', 20, 1.0)], top, 'tactical', 'from above: the three attackers take the three lanes on the half-court line', role='aerial', legs=[(0.5, 2.7, top2)], push=0.0, floor=[lanes([5.7, 0.0, -5.7], 7.5, 9.32, 0.12)])
-    L.panel(6.72, 9.26, 'Setup', '3 attackers', 'Full court · 1 ball')
+    L.shot('lanes', 7.0, G, 8.35, [('run', 20, 1.0)], top, 'tactical', 'from above: the three attackers take the three lanes on the half-court line', role='aerial', legs=[(0.3, 2.3, top2)], push=0.0, floor=[lanes([5.7, 0.0, -5.7], 7.5, 9.32, 0.12)])
+    L.panel(7.06, 9.26, 'Setup', '3 attackers', 'Full court · 1 ball')
     two = L.see(R, ['X2', 'X5'], [0.2, 1.4], 40, 74, 32, (0.1, 0.12, 0.38, 0.24))
     two2 = L.see(R, ['X2', 'X5'], [0.2, 1.4], 20, 70, 32, (0.1, 0.12, 0.38, 0.24))
     L.shot('tandem', 9.32, R, 0.05, [('run', 1.5, 0.42)], two, 'social', 'two defenders one behind the other: top and rim', legs=[(0, 1.8, two2)], allow=['speed', *free])
@@ -83,7 +83,7 @@ def build(anim, tier=None):
     L.shot('commits', 19.42, R, c0 - 0.86, [('run', c0 + 0.1, 0.64)], duel, 'social', 'cue two: the defender steps up to the ball', legs=[(0, 1.5, duel2)], floor=[ring(['X2'], 'defender', 20.1, 20.95)], again='the same step from the floor', allow=['speed', 'contact', *free])
     L.panel(19.42, 20.92, 'Watch 2', 'Defender commits', join=True)
     ps = L.see(R, ['O1', 'O2', 'X2'], [p, p + 0.5, p + 0.8], 38, 70, 32, (0.07, 0.1, 0.34, 0.25))
-    L.shot('ontime', 20.96, R, p - 0.3, [('run', 20, 0.8)], ps, 'social', 'cue three: now the pass, the wing is alone', floor=[ring(['O2'], 'open', 21.5, 22.5)], fx=[trail(21.2, 22.4)], again='the pass with its reason', allow=['speed', *free])
+    L.shot('ontime', 20.96, R, p - 0.3, [('run', 20, 0.8)], ps, 'social', 'cue three: now the pass, the wing is alone', floor=[ring(['O2'], 'open', 21.5, 22.5)], again='the pass with its reason', allow=['speed', *free])
     L.panel(20.96, 22.46, 'Watch 3', 'Pass on time', join=True)
 
     # ------------------------------------------------------------------ STOP AND CORRECT
@@ -105,7 +105,7 @@ def build(anim, tier=None):
     L.shot('reset', 28.54, E, stop + 2.35, [('run', 20, 1.0)], tk, 'social', 'the coach shows the place where the defender has to be drawn', legs=[(0, 2.0, tk2)], allow=free)
     L.panel(28.6, 30.36, 'Reset · correct', 'Commit first')
     m = R.M
-    L.shot('again', 30.4, R, 5.01, [('run', 20, 1.0)], er, 'tactical', 'the same camera, the right decision: he keeps the ball until #4 comes', push=0.03, floor=[ring(['X2'], 'defender', 31.6, 32.45), ring(['O2'], 'open', 32.5, 33.5)], fx=[trail(32.4, 33.4)], again='the rep again, corrected', people=NOQ, allow=free)
+    L.shot('again', 30.4, R, 5.01, [('run', 20, 1.0)], er, 'tactical', 'the same camera, the right decision: he keeps the ball until #4 comes', push=0.03, floor=[ring(['X2'], 'defender', 31.6, 32.45), ring(['O2'], 'open', 32.5, 33.5)], again='the rep again, corrected', people=NOQ, allow=free)
     L.panel(30.44, 33.44, 'Correct the timing', 'Commit, then pass', tone='good', size=74)
 
     # ------------------------------------------------------------------ PROGRESSION
@@ -126,7 +126,7 @@ def build(anim, tier=None):
 
     # ------------------------------------------------------------------ TAKEAWAY
     q = C.M['MAKE']
-    L.shot('decide', 42.88, C, q - 2.6, [('run', 20, 1.0)], None, 'social', 'the 2v1 ends well: commit, pass, lay-up', run=run(['O2', 'O5', 'X1'], [(0, 44), (2.9, 26)], [(0, 70)], [(0, 36)], safe=(0.08, 0.08, 0.4, 0.2), rim=False), allow=free)
+    L.shot('decide', 42.88, C, q - 2.6, [('run', 20, 1.0)], None, 'social', 'the 2v1 ends well: commit, pass, lay-up', run=run(['O2', 'O5', 'X1'], [(0, 44), (2.9, 26)], [(0, 70)], [(0, 36)], safe=(0.08, 0.08, 0.4, 0.2), rim=False), again='the same seconds at the other basket: meanwhile', allow=free)
     L.panel(43.7, 45.78, 'Takeaway', 'Coach the decision')
     e1 = L.see(C, [coach], [q + 1.0, q + 2.0], 150, 82, 34, (0.1, 0.34, 0.4, 0.1))
     e2 = L.see(C, [coach, 'O1'], [q + 1.4, q + 3.4], 160, 83, 36, (0.08, 0.08, 0.38, 0.14))
