@@ -16,7 +16,7 @@ Punto de entrada para cualquier sesión: `CLAUDE.md` regla 14 → `motion-system
 | 7 | Gráficos deportivos | 22 (marcador, reloj, resultados, comparación, barras, clasificación, contrato, traspaso, dinero, mapa de tiro, radar, mapas…) siempre con `source` | `MdsSportsGallery` · `sports/` |
 | 8 | Animación de fotos | 11 componentes + recorte local (rembg), sin zooms automáticos ni deformación | `MdsPhotoGallery` · `photo/` |
 | 9 | Recursos 3D | 12 (balón, trofeo, medalla, camiseta, marcador, logo, texto extruido, globo, escenario, teléfono…) | `Mds3DGallery` · `three/` |
-| 10 | Subtítulos | 10 estilos (los 8 pedidos + 2) + detector de conflictos con sujetos | `MdsSubtitleStyles` · `subs/` |
+| 10 | Subtítulos | los 8 estilos pedidos + pista genérica + detector de conflictos con sujetos (10 entradas) | `MdsSubtitleStyles` · `subs/` |
 | 11 | Perfiles de edición | 7 (Tactical, Coaching Lab, Weekly, Stories, Creative Studio, Team Tours, Learn) | `motion-system/profiles/` |
 | 12 | Sincronización audiovisual | puntos de sync, pausas, energía, ducking, mezcla A/B/C (−14 LUFS) | `tools/mds/mds_audio_sync.py`, `mds_mix.py` · `audio/` |
 | 13 | Control de calidad | `mds_qc.py` (formato, negros, congelados, parpadeo, saltos de color, audio, sonoridad, determinismo), auditoría de dirección de arte, 111 tests | `tools/mds/` |
