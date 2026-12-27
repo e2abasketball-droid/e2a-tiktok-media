@@ -107,8 +107,8 @@ class Reel(O.Reel):
         self.shots.append(s)
         return s
 
-    def ring(self, ids, state, a, z, i=0.25, o=0.25, color=None):
-        return {'painter': 'playerRing', 'args': {'ids': ids, 'state': state, **({'color': color} if color else {})}, 'clip': [round(a, 3), round(z, 3)], 'in': i, 'out': o}
+    def ring(self, ids, state, a, z, i=0.25, o=0.25, color=None, why=None):
+        return {'painter': 'playerRing', 'args': {'ids': ids, 'state': state, **({'color': color} if color else {}), **({'why': why} if why else {})}, 'clip': [round(a, 3), round(z, 3)], 'in': i, 'out': o}
 
     def zone(self, poly, color, a, z, fill=0.22, why=None):
         return {'painter': 'zone', 'args': {'poly': poly, 'color': color, 'fill': fill, **({'why': why, 'error': True} if why else {})}, 'clip': [round(a, 3), round(z, 3)], 'in': 0.3, 'out': 0.25}
@@ -168,8 +168,8 @@ class Reel(O.Reel):
         K = [[0, 0.35], [1.3, 0.95], [3.2, 2.1], [round(fz, 4), 4.1], [round(d, 4), 4.104]]
         self.hook_end = 4.104
         cam = self.follow(k, b, K, ['X2', 'O2', 'O3'], (80, 104), (66, 68), 32, far=False, safe=(0.08, 0.08, 0.26, 0.3), rest=0.35, rims=False)
-        fl = [self.ring(['X2'], 'error', 0.25, d, 0.3, 0.0, color=RED),
-              self.route('O2', 'change', 'react.X2', w('But') - 0.1, d, tail=8.0)]
+        fl = [self.ring(['X2'], 'error', 0.25, d, 0.3, 0.0, color=RED, why='number two watches his shot instead of getting back'),
+              self.route('O2', 'change', 'react.X2', w('But') - 0.1, w('Here\'s') - 0.05, tail=8.0)]   # off before the title: two graphics at most
         self.add(k, b, K, cam, 'socialV21', 'hero', 'number two shoots, the ball misses, he stays and complains while the others run; frozen, the rest dimmed',
                  [{'ids': ['X2', 'O2'], 't0': K[0][1], 't1': self.hook_end}], floor=fl, calm=[self.calm(['X2', 'O2', 'O3'], fz, d + 0.3, 0.55)],
                  allow=['flight', 'line', 'angle', 'speed', 'replay', 'contact'])
@@ -209,7 +209,7 @@ class Reel(O.Reel):
         self.CLOSE = self.fixed(b, ['X2', 'O1'], [2.4, 3.0, 3.4], 230, 64, 30, far=False, safe=(0.12, 0.12, 0.28, 0.3), rest=0.3)
         cam = T.moves(self.CLOSE, [], d, push=0.006)
         self.add(k, b, K, cam, 'socialV21', 'hero', 'number two asks for a foul with both hands up while the break starts',
-                 [{'ids': ['X2'], 't0': 2.35, 't1': 3.45}], floor=[self.ring(['X2'], 'error', 0.1, d, 0.2, 0.0, color=RED)], allow=['flight', 'line', 'angle', 'replay', 'contact'])
+                 [{'ids': ['X2'], 't0': 2.35, 't1': 3.45}], floor=[self.ring(['X2'], 'error', 0.1, d, 0.2, 0.0, color=RED, why='number two asks for a foul instead of getting back')], allow=['flight', 'line', 'angle', 'replay', 'contact'])
 
     def first(self):
         k, b = 'first', self.P['dt-good']
@@ -233,7 +233,7 @@ class Reel(O.Reel):
               {'painter': 'ghostRoute', 'args': {'id': 'X2', 'from': 'shot', 'to': 'stopped', 'color': GREEN, 'k': 0.8}, 'clip': [round(hold + 0.6, 3), round(d, 3)], 'in': 0.3, 'out': 0.0}]
         self.add(k, b, K, cam, 'tacticalV21', 'tactical', 'time runs back to before the shot: number two at the top is the man best placed to get back (the safety)',
                  [], floor=fl, look='tactical', judge=False, again='the way back to before the shot', allow=['flight', 'line', 'angle', 'replay', 'speed', 'contact'])
-        self.callout('X2', 'SAFETY', self.t(k) + hold + 0.1, self.t(k) + d - 0.05)
+        # no callout here: gold ring + ghost route already name the safety (two graphics at most)
 
     def rim(self):
         k, b = 'rim', self.P['dt-good']
@@ -252,8 +252,7 @@ class Reel(O.Reel):
         d = self.d(k)
         K = [[0, t_from], [round(d, 4), t_to]]
         cam = self.follow(k, b, K, ids, (182, 180), (74, 76), 44, far=True, safe=(0.08, 0.08, 0.27, 0.28), rest=0.2)
-        fl = [self.ring(['O2'], 'handler' if not ok else 'attacker', 0.1, d, 0.2, 0.0),
-              self.zone(FAR_PAINT, GREEN if not ok else GREEN, 0.15, d, 0.2) if not ok else self.ring(['X2'], 'defender', 0.1, d, 0.2, 0.0, color=GREEN)]
+        fl = [self.zone(FAR_PAINT, GREEN, 0.15, d, 0.2)] if not ok else [self.ring(['O2'], 'attacker', 0.1, d, 0.2, 0.0), self.ring(['X2'], 'defender', 0.1, d, 0.2, 0.0, color=GREEN)]   # open: the empty paint + title (two graphics at most)
         self.add(k, b, K, cam, 'socialV21', 'hero', 'behind the runner, his view of the rim: ' + ('empty, he keeps going' if not ok else 'a defender there, he slows and fades'),
                  [{'ids': ids, 't0': t_from, 't1': t_to}], floor=fl, allow=['flight', 'line', 'angle', 'replay', 'contact'])
         self.headline([text], self.t(k) + 0.05, self.t(k) + d - 0.05, size=96, mn=60, dur=0.8)
@@ -348,7 +347,7 @@ class Reel(O.Reel):
         self.add(k, b, K, cam, 'socialV21', 'hero', 'the same play done right, whole: number two reacts at once, rim, ball, middle',
                  [{'ids': ['X2', 'X3', 'O1'], 't0': 1.5, 't1': 9.6}], floor=fl, allow=['flight', 'line', 'angle', 'replay', 'contact', 'speed'])
         self.layer('reactionClock', t0 + w('Number') - 0.1, t0 + one - 0.05, **{'from': 2.35, 'stop': 2.35 + 0.2, 'label': 'REACTION #2', 'tone': 'good'})
-        self.callout('X2', 'RIM', t0 + one, t0 + d - 0.05)
+        self.callout('X2', 'RIM', t0 + one, t0 + w('one stops') - 0.1)   # the ring stays on #2; one callout at a time
         self.callout('X3', 'BALL', t0 + w('one stops') - 0.05, t0 + d - 0.05)
 
     def recap(self):
@@ -359,10 +358,11 @@ class Reel(O.Reel):
         self.add(k, b, K, cam, 'tacticalV21', 'aerial', 'from above, organized: one at the rim, one on the ball, the rest matched up', [{'ids': ALL, 't0': 9.6, 't1': 9.95}],
                  floor=[self.ring(['X2', 'X3'], 'defender', 0.2, d, 0.3, 0.0, color=GREEN)], look='tactical', judge=False, allow=['replay', 'line', 'angle', 'flight'])
         rel = lambda s, a: round(self.say(s, a=a) - self.say('Remember:'), 3)
-        self.L.append({'type': 'chips', 't0': round(t0 + w('protect') - 0.1, 3), 't1': round(t0 + d - 0.05, 3), 'args': {'items': [
-            {'n': '1', 'word': 'Rim', 'at': 0.0}, {'n': '2', 'word': 'Ball', 'at': rel('stop', 99) - rel('protect', 98.5)},
-            {'n': '3', 'word': 'Middle', 'at': rel('get', 100.5) - rel('protect', 98.5)}],
-            'auto': {'size': 64, 'min': 44, 'prefer': 'top', 'align': ['center', 'left'], 'min_dur': 2.0}}})
+        # the three rules as a title without a plate (house rule), one line per spoken rule
+        self.L.append({'type': 'headline', 't0': round(t0 + w('protect') - 0.1, 3), 't1': round(t0 + d - 0.05, 3), 'args': {
+            'lines': ['*1* PROTECT THE RIM', '*2* STOP THE BALL', '*3* BACK THROUGH THE MIDDLE'], 'plate': False,
+            'at': [0.0, round(rel('stop', 99) - rel('protect', 98.5), 3), round(rel('get', 100.5) - rel('protect', 98.5), 3)],
+            'auto': {'size': 72, 'min': 48, 'prefer': 'top', 'align': ['left', 'center'], 'min_dur': 2.0}}})
 
     def end(self):
         k, b = 'end', self.P['dt-good']
