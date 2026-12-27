@@ -11,7 +11,7 @@ basketball  the game: possession, ball carried, lines of the court, foot on the 
 camera    essential players, ball, references, cuts, movement (src/gev2/cam/check.ts)
 graphics  two overlays at most, reading time, safe area, words on each other, red only for an error
 picture   needs --video: black, blank, repeated frames, flashes, flicker, clipped, crushed, ball contrast, size on a phone
---final adds: the rules between two shots, a ball that a body hides (camera), strobing (flash.py) and sound: loudness, true peak, holes, length (sound)
+--final adds: the rules between two shots, a ball that a body hides (camera), strobing (flash.py) and sound: loudness, true peak, holes, length (sound), and the way of the ball over every cut (continuity), and pictures that do not belong to the film (odd)
 
 How to read it: FAIL = a fault that was measured. WARN = a person has to look at that second: basketball allows more than a judge knows, nothing is corrected by itself.
 
@@ -30,10 +30,12 @@ import evidence  # noqa: E402
 import judge_basketball21  # noqa: E402
 import judge_bodies  # noqa: E402
 import judge_camera  # noqa: E402
+import judge_continuity  # noqa: E402
 import judge_game  # noqa: E402
 import judge_graphics  # noqa: E402
 import judge_picture  # noqa: E402
 import judge_sound  # noqa: E402
+import odd_frames  # noqa: E402
 from piece import Piece, find  # noqa: E402
 
 NOTE = 'A PASS here is NOT an approval for publishing. It only says that no judge found a fault it knows; people look at the picture and the owner decides.'
@@ -53,6 +55,19 @@ def strobe(piece, video):
     ch = flash.changes(y)
     k, at = flash.worst(ch, fps)
     return ([find('flash', 'FAIL', 'strobe', f'{k} large brightness changes of the whole screen in one second, at most 3', t=at / fps, value=k)] if k > 3 else []), {'changes': len(ch), 'most_in_one_second': k}
+
+
+def hands(spec):
+    """the way of the ball through the whole edit, over every cut (judge_continuity.py)"""
+    e = json.load(open(spec))
+    F = judge_continuity.judge(e, os.environ.get('GEV2_ANIM', '/tmp/gev2/anim')) if 'shots' in e else []
+    return [find('continuity', f['level'], f['code'], f['text'], t=f['t']) for f in F], {'shots': len(e.get('shots', []))}
+
+
+def odd(piece, video):
+    """pictures that do not belong to the film (odd_frames.py)"""
+    fps, bad = piece['timeline']['fps'], odd_frames.odd(dict(odd_frames.pictures(video)))
+    return [find('odd', 'FAIL', 'odd-frame', f'picture {n} does not belong here: white, black or from another place', t=n / fps) for n in bad], {'odd': len(bad)}
 
 
 def one(name, j, p):
@@ -94,7 +109,7 @@ def run(spec, video=None, only=None, piece=None, final=False):
         J['picture'] = lambda q: judge_picture.judge(q, video)
     if final:
         os.environ.update(GEV2_CONTINUITY='1', GEV2_FINAL='1')
-        J.update(flash=lambda q: strobe(q, video), sound=lambda q: judge_sound.judge(q, video))
+        J.update(flash=lambda q: strobe(q, video), sound=lambda q: judge_sound.judge(q, video), continuity=lambda q: hands(spec), odd=lambda q: odd(q, video))
     J = {k: j for k, j in J.items() if not only or k in only}
     R = side_by_side(J, p) if final else {k: one(k, j, p) for k, j in J.items()}
     for name, (f, info[name], secs[name], bad) in R.items():

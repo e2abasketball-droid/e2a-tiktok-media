@@ -86,24 +86,24 @@ def build(anim, tier=None):
     L.shot('wide', 18.46, R, 6.3, [('run', 20, 1.0)], None, 'tactical', 'cue one: the wings stay wide', role='aerial', run=track([(0, ['O1', 'O2', 'O3'], {'ball': False})], [(0, 110), (0.95, 104)], [(0, 72)], [(0, 34)], safe=(0.07, 0.07, 0.35, 0.18), look=0.15),
            floor=[{'painter': 'spacingGrid', 'args': {'ids': ['O1', 'O2', 'O3'], 'numbers': False}, 'clip': [18.5, 19.4], 'in': 0.15, 'out': 0.0}], again='the same rep, cue by cue', allow=free)
     L.panel(18.5, 19.38, 'Watch 1', 'Wide wings', join=True)
-    L.shot('commits', 19.42, R, 6.43, [('run', 20, 1.0)], None, 'social', 'cue two: the defender steps up to the ball', run=track([(0, ['O1', 'X2'], {})], [(0, 48), (1.5, 62)], [(0, 77)], [(0, 34)], safe=(0.1, 0.1, 0.35, 0.16), look=0.15),
+    L.shot('commits', 19.42, R, 6.43, [('run', 20, 1.0)], None, 'social', 'cue two: the defender steps up to the ball', run=track([(0, ['O1'], {}), (0.7, ['O1', 'X2'], {})], [(0, 48), (1.5, 62)], [(0, 77)], [(0, 34)], safe=(0.1, 0.1, 0.35, 0.16), look=0.15),
            floor=[ring(['X2'], 'defender', 20.1, 20.95)], again='the same step from the floor', allow=['contact', *free])
     L.panel(19.42, 20.92, 'Watch 2', 'Defender commits', join=True)
-    ps = L.see(R, ['O1', 'O2', 'X2'], [p, p + 0.5, p + 0.9], 58, 70, 32, (0.06, 0.06, 0.35, 0.2))
-    L.shot('ontime', 20.96, R, 7.97, [('run', 20, 1.0)], ps, 'social', 'cue three: now the pass, the wing is alone', floor=[ring(['O2'], 'open', 21.5, 22.5)], again='the pass with its reason', allow=free)
+    L.shot('ontime', 20.96, R, 7.97, [('run', 20, 1.0)], None, 'social', 'cue three: now the pass, the wing is alone', run=track([(0, ['O1', 'X2', 'O2'], {}), (0.9, ['O2'], {})], [(0, 74), (1.5, 66)], [(0, 74)], [(0, 40)], safe=(0.05, 0.05, 0.35, 0.18), look=0.2),
+           floor=[ring(['O2'], 'open', 21.5, 22.5)], again='the pass with its reason', allow=free)
     L.panel(20.96, 22.46, 'Watch 3', 'Pass on time', join=True)
 
     # ------------------------------------------------------------------ STOP AND CORRECT
     m = E.M
     e, stop = m['pass1'], m['STOP']
     L.shot('early', 22.52, E, 6.67, [('run', 20, 1.0)], None, 'tactical', 'the error: the ball leaves, both defenders are still at home (same camera as the corrected rep)',
-           run=track([(0, ['O1', 'X2'], {}), (0.5, ['O1', 'X2', 'O2'], {})], [(0, 80), (1.0, 63), (1.6, 60)], [(0, 69), (1.6, 66)], [(0, 32)], safe=(0.05, 0.05, 0.34, 0.2), look=0.25), floor=[ring(['O1'], 'error', 23.42, 24.19)], allow=free)
+           run=track([(0, ['O1'], {}), (0.85, ['O1', 'X2', 'O2'], {})], [(0, 80), (1.0, 73), (1.6, 70)], [(0, 74), (1.6, 70)], [(0, 40)], safe=(0.04, 0.04, 0.33, 0.2), look=0.25), floor=[ring(['O1'], 'error', 23.42, 24.19)], allow=free)
     L.panel(22.56, 24.18, 'Error', 'Pass too early', tone='error')
     st = L.see(E, [coach], [stop + 0.2, stop + 0.9], 128, 84, 34, (0.16, 0.16, 0.33, 0.03))
     st2 = L.see(E, [coach], [stop + 0.4, stop + 0.9], 116, 84, 34, (0.14, 0.14, 0.33, 0.02))
     L.shot('stop', 24.2, E, 8.35, [('run', 20, 1.0)], st, 'social', 'the coach, outside the line, arm up: the rep stops', legs=[(0, 0.96, st2)], allow=free)
     L.panel(24.24, 25.12, 'Coach', 'Stop · reset')
-    why = L.see(E, ['O1', 'O2', 'X2', 'X5'], [e, e + 1.7], 94, 58, 32, (0.05, 0.05, 0.34, 0.2))
+    why = L.see(E, ['O1', 'O2', 'X2', 'X5'], [e, e + 1.5], 92, 62, 44, (0.03, 0.03, 0.34, 0.18))
     L.shot('why', 25.16, E, e - 0.02, [('hold', 1.42), ('run', 20, 1.0)], why, 'tactical', 'the picture of the error: nobody within a step of the ball; then both defenders have time', role='aerial', push=0.015,
            floor=[ring(['O1'], 'error', 25.25, 26.6), ring(['X2', 'X5'], 'defender', 26.9, 28.5)], again='the moment of the pass from above', allow=free)
     L.panel(25.2, 28.48, 'Why', 'Nobody committed')
@@ -116,8 +116,8 @@ def build(anim, tier=None):
     m = R.M
     q = lambda t: round(t - 6.07, 3)
     L.shot('again', 30.4, R, 6.07, [('run', 20, 1.0)], None, 'tactical', 'ONE uncut elevated shot from the side line: he keeps the ball until #4 comes, pass, catch, extra pass, lay-up',
-           run=track([(0, ['O1', 'X2'], {}), (q(7.3), ['O1', 'X2', 'O2'], {}), (q(8.95), ['O2', 'X5', 'X2'], {}), (q(9.7), ['O2', 'X5', 'O3'], {}), (q(10.4), ['O2', 'X5', 'O3'], {'rim': True})],
-                     [(0, 80), (1.8, 61), (2.6, 58), (4.3, 28), (5.9, 20)], [(0, 70), (2.4, 66), (3.2, 67), (5.9, 72)], [(0, 32)], safe=(0.05, 0.05, 0.33, 0.22), look=0.3, calm=0.5),
+           run=track([(0, ['O1'], {}), (q(6.9), ['O1', 'X2'], {}), (q(7.95), ['O1', 'X2', 'O2'], {}), (q(8.75), ['O2', 'X5'], {}), (q(9.7), ['O2', 'X5', 'O3'], {}), (q(10.4), ['O2', 'X5', 'O3'], {'rim': True})],
+                     [(0, 80), (1.9, 72), (2.6, 70), (4.3, 30), (5.9, 20)], [(0, 74), (2.4, 69), (3.2, 69), (5.9, 73)], [(0, 40)], safe=(0.04, 0.04, 0.33, 0.2), look=0.3, calm=0.5),
            floor=[ring(['X2'], 'defender', 31.6, 32.4), ring(['O2'], 'open', 32.5, 33.6)], again='the rep again, corrected', allow=free)
     L.panel(30.44, 33.3, 'Correct the timing', 'Commit, then pass', tone='good', size=74)
     L.panel(34.3, 36.32, 'Progression', '3v2 → 2v1')

@@ -1,4 +1,18 @@
-# E2A Coaching Lab — series standard (v3 "GAME TO TRAINING", from E2A-CL-001 V003, 27 Dec 2026)
+# E2A Coaching Lab — series standard (v4, from E2A-CL-001 V004, 27 Dec 2026)
+
+v4 keeps the structure of v3 below ("game to training") and adds what the owner asked for in V004:
+- **Real time.** Every play runs at speed 1.0. Only two moments stand still: the game freeze and the "why" of the mistake. No slow motion to fill the voice: write the play so that it lasts as long as the sentence.
+- **The corrected rep is one uncut shot**, elevated, from the sideline. Passer, defender and receiver are in the picture when the ball leaves and when it arrives.
+- **No cut may lose a ball in the air.** `tools/gev2/qc/judge_continuity.py edit.json --anim DIR` must say `0 FAIL` before the render.
+- **The coach is staff:** `coachStaff` kit, outside the line while the ball is live, one purposeful gesture per appearance (`coach_signs.py`), never in the rep.
+- **The game arena is `matchNight`:** the house gets up during the break (`rise`).
+- **Lanes are shown in depth** from the sideline (one player behind the other), not from high above: that is what keeps people large in 9:16.
+- The same person has the same number all film long, also on the practice shirt.
+- Compare the size of the players with the version before (V003 lesson) before the final render.
+- Example: `template/tactical/episodes/coachinglab/cl001v4/`.
+
+---
+# v3 ("GAME TO TRAINING", from E2A-CL-001 V003, 27 Dec 2026)
 
 **The idea of every episode: a game problem becomes a training solution.** The first seconds happen in a game arena, the rest in E2A's own practice court with a coach.
 

@@ -2,7 +2,7 @@
 """E2A COACHING LAB 001 V004 - the drill of V002 / V003 (exact rules: cl001v2/plays.py), written again so that the FILM can run in real time.
 
 What changed against cl001v3/plays.py, and why:
-  coach       always OUTSIDE the lines while the ball is live: he feeds from behind the right wing, walks up the side line, stops the rep from there. He never runs with the players
+  coach       feeds from behind half court and behind the right wing (0.6 m inside the side line), steps OUTSIDE the lines as soon as #1 has the ball, walks up the side line, stops the rep from there. He never runs with the players
   set-up      3.5 s of live waiting before the feed: the film no longer needs slow motion there
   cl4-rep     #2 attacks #5 at once after the catch (0.5 s shorter): drive, pass, catch, extra pass and lay-up fit into ONE uncut shot
   cl4-early   after the stop the ball really goes back to #1 and everybody returns to the line: the reset is seen, not said
