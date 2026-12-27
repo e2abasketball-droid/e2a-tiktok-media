@@ -1,0 +1,439 @@
+{
+ "id": "E2A_LITHUANIA_HORNS_DOUBLE_CUT_V003_TRIAL1",
+ "about": "Trial 1 (owner 27 Dec 09:31Z): new hook 'Everybody guards the first cut. Nobody guards the second.', reworded narration (new Nathaniel take 337.5 cr), cameras from the other side, cine-09, other titles.",
+ "words": "ltu-double-cut-v003-trial1.words.json",
+ "plays": {
+  "a": "gev2-ltu3-a",
+  "b": "gev2-ltu3-b"
+ },
+ "play": "gev2-ltu3-a",
+ "script": "template/tactical/episodes/ltudoublecut3/trial1/script.json",
+ "kits": {
+  "O": {
+   "base": "navy",
+   "jersey": "#16723F",
+   "shorts": "#16723F",
+   "side": "#F2C230",
+   "trim": "#F2C230",
+   "stripe": "#F2C230",
+   "number": "#F7D046",
+   "outline": "#0B3F22",
+   "shoeAccent": "#F2C230",
+   "matte": 0.4
+  },
+  "X": "white"
+ },
+ "kits_note": "Lithuania-inspired attack (generic green/yellow concept kit, no federation marks) vs light kit for the defence (brief)",
+ "decision": 3.6,
+ "cut": {
+  "hook": 0,
+  "rewind": 112,
+  "setup": 124,
+  "pass": 199,
+  "screen": 280,
+  "help": 334,
+  "watch": 406,
+  "dive": 449,
+  "twovone": 579,
+  "opta": 669,
+  "rewind2": 757,
+  "optb": 769,
+  "recap": 852,
+  "end": 943,
+  "last": 1038
+ },
+ "clock": {
+  "hook": [
+   [
+    0,
+    2.3
+   ],
+   [
+    3.3,
+    3.6
+   ],
+   [
+    "end",
+    3.61
+   ]
+  ],
+  "setup": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.3
+   ]
+  ],
+  "pass": [
+   [
+    0,
+    0.3
+   ],
+   [
+    0.79,
+    0.38
+   ],
+   [
+    "end",
+    1.85
+   ]
+  ],
+  "screen": [
+   [
+    0,
+    1.85
+   ],
+   [
+    "end",
+    2.3
+   ]
+  ],
+  "help": [
+   [
+    0,
+    2.3
+   ],
+   [
+    "end",
+    2.7
+   ]
+  ],
+  "watch": [
+   [
+    0,
+    2.7
+   ],
+   [
+    "end",
+    2.88
+   ]
+  ],
+  "dive": [
+   [
+    0,
+    2.88
+   ],
+   [
+    "end",
+    3.56
+   ]
+  ],
+  "twovone": [
+   [
+    0,
+    3.56
+   ],
+   [
+    "end",
+    3.6
+   ]
+  ],
+  "opta": [
+   [
+    0,
+    3.6
+   ],
+   [
+    "end",
+    5.45
+   ]
+  ],
+  "optb": [
+   [
+    0,
+    3.6
+   ],
+   [
+    "end",
+    6.12
+   ]
+  ],
+  "recap": [
+   [
+    0,
+    1.9
+   ],
+   [
+    "end",
+    3.6
+   ]
+  ],
+  "end": [
+   [
+    0,
+    2.9
+   ],
+   [
+    "end",
+    3.9
+   ]
+  ]
+ },
+ "cams": {
+  "main": [
+   -26,
+   50,
+   30
+  ],
+  "detail": [
+   36,
+   58,
+   30
+  ],
+  "decision": [
+   -22,
+   54,
+   30
+  ],
+  "recap": [
+   -24,
+   32,
+   32
+  ],
+  "hook": {
+   "yaw": [
+    -40,
+    -22
+   ],
+   "pitch": [
+    60,
+    66
+   ],
+   "fov": 34
+  },
+  "end": {
+   "yaw": [
+    -32,
+    -20
+   ],
+   "pitch": [
+    64,
+    62
+   ],
+   "fov": 36
+  }
+ },
+ "labels": [
+  [
+   "O1",
+   "#4 FIRST CUT",
+   [
+    "Lithuania",
+    4.164
+   ],
+   [
+    "Team",
+    5.364
+   ]
+  ],
+  [
+   "O4",
+   "#8 SCREENER",
+   [
+    "attacks",
+    4.884
+   ],
+   [
+    "The",
+    6.644
+   ]
+  ],
+  [
+   "O5",
+   "#15 PASSER",
+   [
+    "Team",
+    5.364
+   ],
+   [
+    "point",
+    6.804
+   ]
+  ],
+  [
+   "X1",
+   "TRAILING DEFENDER ",
+   [
+    "with",
+    17.134
+   ],
+   [
+    "Suddenly,",
+    19.294
+   ],
+   {
+    "dx": -0.1,
+    "dy": -0.165,
+    "z": 1.0
+   }
+  ]
+ ],
+ "titles": {
+  "second": [
+   "NOBODY GUARDS",
+   "*THE SECOND CUT*"
+  ],
+  "twovone": [
+   "ONE HELPER",
+   "*TWO CUTTERS*"
+  ],
+  "stays": [
+   "HELP STAYS",
+   "*SCREENER OPEN*"
+  ],
+  "switches": [
+   "HELP JUMPS",
+   "*CUTTER OPEN*"
+  ]
+ },
+ "title_at": {
+  "second": [
+   [
+    "cut.",
+    1.444
+   ],
+   [
+    "Watch",
+    3.764
+   ]
+  ],
+  "twovone": [
+   [
+    "one",
+    20.014
+   ],
+   [
+    "If",
+    22.294
+   ]
+  ],
+  "stays": [
+   [
+    "If",
+    22.294
+   ],
+   [
+    "open.",
+    24.814
+   ]
+  ],
+  "switches": [
+   [
+    "If",
+    25.294
+   ],
+   [
+    "open.",
+    27.854
+   ]
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-09.mp3",
+  "under": 17.0
+ },
+ "end": {
+  "mark": 31.41,
+  "mark_args": {}
+ },
+ "space": {
+  "r0": 0.45,
+  "rmax": 1.5
+ },
+ "subs": [
+  [
+   "Everybody",
+   "cut.",
+   "Everybody guards the first cut."
+  ],
+  [
+   "Nobody",
+   "second.",
+   "Nobody guards the second."
+  ],
+  [
+   "Watch",
+   "USA.",
+   "Watch how Lithuania\nattacks Team USA."
+  ],
+  [
+   "The",
+   "man",
+   "The point guard passes\nto the big man"
+  ],
+  [
+   "and",
+   "screen.",
+   "and cuts off the screen."
+  ],
+  [
+   "His",
+   "stuck,",
+   "His defender gets stuck,"
+  ],
+  [
+   "so",
+   "help.",
+   "so the other defender\nhas to help."
+  ],
+  [
+   "Now,",
+   "screener.",
+   "Now, watch the screener."
+  ],
+  [
+   "He",
+   "rim,",
+   "He turns and dives\nstraight to the rim,"
+  ],
+  [
+   "with",
+   "behind.",
+   "with his defender\nchasing from behind."
+  ],
+  [
+   "Suddenly,",
+   "players.",
+   "Suddenly, one defender\nhas to guard two players."
+  ],
+  [
+   "If",
+   "open.",
+   "If he stays with the first\ncutter, the screener is open."
+  ],
+  [
+   "If",
+   "screener,",
+   "If he jumps\nto the screener,"
+  ],
+  [
+   "the",
+   "open.",
+   "the first cutter is open."
+  ],
+  [
+   "Two",
+   "helper.",
+   "Two cutters. One helper."
+  ],
+  [
+   "No",
+   "answer.",
+   "No good answer."
+  ],
+  [
+   "Follow",
+   "differently.",
+   "Follow E2A and\nsee the game differently."
+  ]
+ ],
+ "jump": 3.62,
+ "anchors": {
+  "hook_second": "Nobody",
+  "recap_routes": "One",
+  "recap_choice": "No"
+ }
+}

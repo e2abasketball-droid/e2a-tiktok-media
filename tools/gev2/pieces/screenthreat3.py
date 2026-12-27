@@ -100,7 +100,7 @@ class Reel(ST.Reel):
         K = self.P('hook')
         self.hook_end = K[-1][1]
         a = self.S['cams']['hook']
-        sec = w('The second') - 0.1
+        sec = w(self.S.get('anchors', {}).get('hook_second', 'The second')) - 0.1     # opt-in story 'anchors' (trial scripts with other words)
         sf = (0.07, 0.07, 0.25, 0.27)
         need = [(0, {'ids': [c['cutter'], c['screener'], c['chaser'], c['helper']], 'ball': True, 'rim': True, 'safe': sf, 'rest': 0.3}),
                 (sec, {'ids': [c['screener'], c['chaser'], c['passer'], c['helper']], 'ball': True, 'rim': True, 'safe': sf, 'rest': 0.3})]
@@ -227,7 +227,10 @@ class Reel(ST.Reel):
         word_at = [round(-float(sp[0]) + 1.6, 2), round(float(sp[1]) + 0.5, 2)]
         P = list(b.crowd(six, [2.2, 3.0, 3.6], rim=True)) + [[-word_at[0] - 0.9, word_at[1], 0.0], [-word_at[0] + 0.9, word_at[1], 0.0]]
         cam = T.moves(T.fit(P, a[0], a[1], a[2], (0.06, 0.06, 0.24, 0.3), rest=0.35), [], d, push=0.003)
-        t2, t3 = w('Two') - 0.05, w('One', a=self.t('recap') + w('Two')) - 0.05
+        an = self.S.get('anchors', {})
+        r2, r3 = an.get('recap_routes', 'Two'), an.get('recap_choice', 'One')
+        t2 = w(r2) - 0.05
+        t3 = w(r3, a=self.t('recap') + t2 + 0.05) - 0.05
         fl = [{'painter': 'floorWord', 'args': {'at': word_at, 'text': 'SCREEN', 'size': 0.5}, 'clip': [0.0, round(t2, 3)], 'in': 0.25, 'out': 0.2, 'beat': 'recap'},
               self.route(c['cutter'], M['cut1.start'], M['cut1.end'], t2, t3, i=0.25, o=0.2, k=0.7),
               self.route(c['screener'], M['dive.start'], self.dec + 0.6, t2 + 0.15, t3, i=0.25, o=0.2),

@@ -1,0 +1,444 @@
+{
+ "id": "E2A_LITHUANIA_HORNS_DOUBLE_CUT_V003_TRIAL2",
+ "about": "Trial 2 (owner 27 Dec 09:31Z): new hook 'You stopped the first cutter. You still lose.', reworded narration (new Nathaniel take 330 cr), low side cameras, top-down hook, cine-03 looped, E2A navy/gold attack kit.",
+ "words": "ltu-double-cut-v003-trial2.words.json",
+ "plays": {
+  "a": "gev2-ltu3-a",
+  "b": "gev2-ltu3-b"
+ },
+ "play": "gev2-ltu3-a",
+ "script": "template/tactical/episodes/ltudoublecut3/trial2/script.json",
+ "kits": {
+  "O": {
+   "base": "navy",
+   "jersey": "#0B1C3D",
+   "shorts": "#0B1C3D",
+   "side": "#C9A24D",
+   "trim": "#C9A24D",
+   "stripe": "#C9A24D",
+   "number": "#C9A24D",
+   "outline": "#050E20",
+   "shoeAccent": "#C9A24D",
+   "matte": 0.4
+  },
+  "X": "white"
+ },
+ "kits_note": "trial: E2A navy/gold attack vs white",
+ "decision": 3.6,
+ "cut": {
+  "hook": 0,
+  "rewind": 85,
+  "setup": 97,
+  "pass": 173,
+  "screen": 252,
+  "help": 302,
+  "watch": 377,
+  "dive": 419,
+  "twovone": 543,
+  "opta": 634,
+  "rewind2": 714,
+  "optb": 726,
+  "recap": 805,
+  "end": 884,
+  "last": 980
+ },
+ "clock": {
+  "hook": [
+   [
+    0,
+    3.0
+   ],
+   [
+    2.5,
+    3.6
+   ],
+   [
+    "end",
+    3.61
+   ]
+  ],
+  "setup": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.3
+   ]
+  ],
+  "pass": [
+   [
+    0,
+    0.3
+   ],
+   [
+    0.79,
+    0.38
+   ],
+   [
+    "end",
+    1.85
+   ]
+  ],
+  "screen": [
+   [
+    0,
+    1.85
+   ],
+   [
+    "end",
+    2.3
+   ]
+  ],
+  "help": [
+   [
+    0,
+    2.3
+   ],
+   [
+    "end",
+    2.7
+   ]
+  ],
+  "watch": [
+   [
+    0,
+    2.7
+   ],
+   [
+    "end",
+    2.88
+   ]
+  ],
+  "dive": [
+   [
+    0,
+    2.88
+   ],
+   [
+    "end",
+    3.56
+   ]
+  ],
+  "twovone": [
+   [
+    0,
+    3.56
+   ],
+   [
+    "end",
+    3.6
+   ]
+  ],
+  "opta": [
+   [
+    0,
+    3.6
+   ],
+   [
+    "end",
+    5.45
+   ]
+  ],
+  "optb": [
+   [
+    0,
+    3.6
+   ],
+   [
+    "end",
+    6.12
+   ]
+  ],
+  "recap": [
+   [
+    0,
+    1.9
+   ],
+   [
+    "end",
+    3.6
+   ]
+  ],
+  "end": [
+   [
+    0,
+    2.9
+   ],
+   [
+    "end",
+    3.9
+   ]
+  ]
+ },
+ "cams": {
+  "main": [
+   32,
+   56,
+   32
+  ],
+  "detail": [
+   -44,
+   62,
+   30
+  ],
+  "decision": [
+   28,
+   58,
+   32
+  ],
+  "recap": [
+   -30,
+   40,
+   32
+  ],
+  "hook": {
+   "yaw": [
+    -58,
+    -44
+   ],
+   "pitch": [
+    70,
+    73
+   ],
+   "fov": 32
+  },
+  "end": {
+   "yaw": [
+    28,
+    16
+   ],
+   "pitch": [
+    60,
+    58
+   ],
+   "fov": 36
+  }
+ },
+ "labels": [
+  [
+   "O1",
+   "#4 FIRST CUT",
+   [
+    "Lithuania",
+    3.284
+   ],
+   [
+    "Team",
+    4.484
+   ]
+  ],
+  [
+   "O4",
+   "#8 SCREENER",
+   [
+    "attacks",
+    4.004
+   ],
+   [
+    "The",
+    5.764
+   ]
+  ],
+  [
+   "O5",
+   "#15 PASSER",
+   [
+    "Team",
+    4.484
+   ],
+   [
+    "point",
+    5.924
+   ]
+  ],
+  [
+   "X1",
+   "TRAILING DEFENDER ",
+   [
+    "with",
+    16.02
+   ],
+   [
+    "Suddenly,",
+    18.1
+   ],
+   {
+    "dx": -0.1,
+    "dy": -0.165,
+    "z": 1.0
+   }
+  ]
+ ],
+ "titles": {
+  "first": [
+   "YOU STILL *LOSE*"
+  ],
+  "twovone": [
+   "ONE DEFENDER",
+   "*TWO PLAYERS*"
+  ],
+  "stays": [
+   "STAY?",
+   "*PASS TO 8*"
+  ],
+  "switches": [
+   "STEP UP?",
+   "*PASS TO 4*"
+  ]
+ },
+ "title_at": {
+  "first": [
+   [
+    "cutter.",
+    1.044
+   ],
+   [
+    "Here's",
+    2.884
+   ]
+  ],
+  "twovone": [
+   [
+    "one",
+    18.74
+   ],
+   [
+    "Stay",
+    21.14
+   ]
+  ],
+  "stays": [
+   [
+    "Stay",
+    21.14
+   ],
+   [
+    "open.",
+    23.22
+   ]
+  ],
+  "switches": [
+   [
+    "Step",
+    23.86
+   ],
+   [
+    "open.",
+    26.18
+   ]
+  ]
+ },
+ "sound": {
+  "track": "/tmp/ltu3t2/cine03_loop.wav",
+  "under": 17.0,
+  "note": "cine-03 (tension) + itself from its drop at 7.65 s, 1.5 s crossfade"
+ },
+ "end": {
+  "mark": 29.42,
+  "mark_args": {}
+ },
+ "space": {
+  "r0": 0.45,
+  "rmax": 1.5
+ },
+ "subs": [
+  [
+   "You",
+   "cutter.",
+   "You stopped the first cutter."
+  ],
+  [
+   "You",
+   "lose.",
+   "You still lose."
+  ],
+  [
+   "Here's",
+   "USA.",
+   "Here's how Lithuania\nattacks Team USA."
+  ],
+  [
+   "The",
+   "man",
+   "The point guard passes\nto the big man"
+  ],
+  [
+   "and",
+   "screen.",
+   "and runs off the screen."
+  ],
+  [
+   "His",
+   "caught,",
+   "His defender is caught,"
+  ],
+  [
+   "and",
+   "help.",
+   "and the other defender\nmust help."
+  ],
+  [
+   "Now,",
+   "screener.",
+   "Now, look at the screener."
+  ],
+  [
+   "He",
+   "basket,",
+   "He turns and cuts\nstraight to the basket,"
+  ],
+  [
+   "with",
+   "behind.",
+   "with the defender\nchasing from behind."
+  ],
+  [
+   "Suddenly,",
+   "players.",
+   "Suddenly, one defender\nhas to guard two players."
+  ],
+  [
+   "Stay",
+   "cutter?",
+   "Stay with the first cutter?"
+  ],
+  [
+   "The",
+   "open.",
+   "The screener is open."
+  ],
+  [
+   "Step",
+   "screener?",
+   "Step up to the screener?"
+  ],
+  [
+   "The",
+   "open.",
+   "The first cutter is open."
+  ],
+  [
+   "One",
+   "answers.",
+   "One read. Two answers."
+  ],
+  [
+   "Both",
+   "score.",
+   "Both score."
+  ],
+  [
+   "Follow",
+   "differently.",
+   "Follow E2A and\nsee the game differently."
+  ]
+ ],
+ "jump": 3.62,
+ "anchors": {
+  "hook_second": "You still",
+  "recap_routes": "Two",
+  "recap_choice": "Both"
+ }
+}

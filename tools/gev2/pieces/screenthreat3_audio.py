@@ -29,7 +29,7 @@ def moments(r):
     M, MB = r.M, r.MB
     return {'rewind': r.t('rewind'), 'screen': at('screen', M['contact.scr']), 'help': r.t('help'), 'watch': r.t('watch'),
             'turn': at('dive', M['dive.start']) if clip_at(sh('dive')['time'], M['dive.start']) > 0.05 else round(r.say('turns') - 0.05, 3),
-            'dive_end': r.t('twovone'), 'twovone': round(r.say('one', a=19.5) - 0.1, 3), 'opta': r.t('opta'),
+            'dive_end': r.t('twovone'), 'twovone': round(r.say('one', a=r.t('twovone')) - 0.1, 3), 'opta': r.t('opta'),
             'feedA': at('opta', M['feed.release']), 'makeA': at('opta', r.A.make), 'rewind2': r.t('rewind2'),
             'feedB': at('optb', MB['feed.release']), 'makeB': at('optb', r.B.make), 'recap': r.t('recap'), 'end': round(r.say('differently.') + 0.3, 3)}
 
