@@ -1,0 +1,233 @@
+{
+ "dur": 11.65,
+ "fps": 30,
+ "words": "/tmp/tri/voice/words.trial-real.json",
+ "band": {
+  "crop": [
+   850,
+   560,
+   950,
+   740
+  ],
+  "y": 330
+ },
+ "segs": [
+  {
+   "in": 0.0,
+   "out": 1.75,
+   "speed": 0.53,
+   "crop": [
+    420,
+    560,
+    950,
+    740
+   ]
+  },
+  {
+   "freeze": 1.9,
+   "dur": 2.9,
+   "crop": [
+    900,
+    600,
+    860,
+    670
+   ]
+  },
+  {
+   "in": 1.9,
+   "out": 2.75,
+   "speed": 0.45,
+   "crop": [
+    880,
+    580,
+    950,
+    740
+   ]
+  },
+  {
+   "freeze": 2.75,
+   "dur": 0.6,
+   "crop": [
+    880,
+    520,
+    1050,
+    820
+   ]
+  },
+  {
+   "in": 2.75,
+   "out": 4.75,
+   "speed": 0.67,
+   "crop": [
+    1200,
+    470,
+    1000,
+    780
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": 3.25,
+   "t1": 6.15,
+   "at": [
+    1120,
+    915
+   ],
+   "text": "HEDGE",
+   "color": "white",
+   "side": "up"
+  },
+  {
+   "t0": 3.71,
+   "t1": 6.15,
+   "at": [
+    1390,
+    950
+   ],
+   "text": "ROLLER",
+   "color": "gold",
+   "side": "right"
+  },
+  {
+   "t0": 4.91,
+   "t1": 6.15,
+   "at": [
+    1240,
+    1075
+   ],
+   "text": "HELP",
+   "color": "red",
+   "side": "down"
+  },
+  {
+   "t0": 8.05,
+   "t1": 8.65,
+   "at": [
+    1130,
+    1300
+   ],
+   "text": "TOP",
+   "color": "gold",
+   "side": "right"
+  }
+ ],
+ "arrows": [
+  {
+   "t0": 4.91,
+   "t1": 6.15,
+   "a": [
+    1080,
+    890
+   ],
+   "b": [
+    1370,
+    930
+   ],
+   "dash": true,
+   "color": "red",
+   "draw": 0.5
+  },
+  {
+   "t0": 8.05,
+   "t1": 8.65,
+   "a": [
+    1150,
+    1240
+   ],
+   "b": [
+    1790,
+    985
+   ],
+   "color": "gold",
+   "draw": 0.4
+  }
+ ],
+ "titles": [
+  {
+   "t0": "w:Ball",
+   "t1": 1.1,
+   "lines": [
+    "*BALL* SCREEN"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "w:big's",
+   "t1": 3.35,
+   "lines": [
+    "BIG *JUMPS OUT*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": 3.71,
+   "t1": 6.4,
+   "lines": [
+    "NO *DIRECT* PASS"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "w:goes",
+   "t1": 8.4,
+   "lines": [
+    "*THIRD* MAN"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "w:One",
+   "t1": 11.6,
+   "lines": [
+    "*HIGH-LOW*"
+   ],
+   "size": 84
+  }
+ ],
+ "chip": null,
+ "layout": {
+  "title_y": 1345,
+  "sub_y": 1495,
+  "logo_x": 72,
+  "logo_y": 150
+ },
+ "grade": {
+  "sat": 1.12,
+  "contrast": 1.06,
+  "warm": 10
+ },
+ "backdrop": "blur",
+ "subs": [
+  [
+   "Ball",
+   "screen.",
+   "Ball screen."
+  ],
+  [
+   "The",
+   "ball.",
+   "The big's defender jumps out\nto stop the ball."
+  ],
+  [
+   "The",
+   "not.",
+   "The roller is free,\nbut the passing lane is not."
+  ],
+  [
+   "So",
+   "top.",
+   "So the ball goes back to the top."
+  ],
+  [
+   "One",
+   "High-low.",
+   "One more pass. High-low."
+  ],
+  [
+   "Easy",
+   "rim.",
+   "Easy catch at the rim."
+  ]
+ ]
+}

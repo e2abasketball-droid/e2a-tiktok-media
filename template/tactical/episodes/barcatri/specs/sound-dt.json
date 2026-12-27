@@ -1,0 +1,106 @@
+{
+ "id": "E2A_PNR_TRIANGULATION_TRIAL_V001",
+ "voice": "/tmp/tri/voice/take.mp3",
+ "words": "/tmp/tri/voice/words.json",
+ "script": "template/tactical/episodes/barcatri/script.json",
+ "cut": null,
+ "end": 38.19,
+ "track": "music/cinematic/cine-10.mp3",
+ "under": 17,
+ "hits": [
+  0.05,
+  2.2,
+  7.06,
+  12.21,
+  15.49,
+  23.99,
+  28.84,
+  37.54
+ ],
+ "splice": [
+  [
+   39.0,
+   42.84
+  ],
+  [
+   5.25,
+   38.95
+  ]
+ ],
+ "order": [
+  6,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "delta": -1.41,
+ "hook_len": 3.84,
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "t": 0.05,
+   "rel_db": -16,
+   "visual": "first frame: the 3D high-low under the alternative hook"
+  },
+  {
+   "id": "hook2",
+   "type": "GRAPHIC_MOVE",
+   "t": 2.25,
+   "rel_db": -19,
+   "visual": "second hook phrase, the title changes"
+  },
+  {
+   "id": "lane",
+   "type": "DECISION_FREEZE",
+   "t": 7.09,
+   "rel_db": -15,
+   "visual": "freeze: hedge, help on the passing line"
+  },
+  {
+   "id": "top",
+   "type": "GRAPHIC_MOVE",
+   "t": 12.24,
+   "rel_db": -18,
+   "visual": "freeze: the top man, high-low arrow"
+  },
+  {
+   "id": "to3d",
+   "type": "TACTICAL_TRANSITION",
+   "t": 15.44,
+   "rel_db": -15,
+   "visual": "cut from the real clip to the 3D breakdown"
+  },
+  {
+   "id": "help3d",
+   "type": "THREAT_TAG",
+   "t": 19.99,
+   "rel_db": -20,
+   "visual": "3D: the help is marked, the closed line appears"
+  },
+  {
+   "id": "triangle",
+   "type": "GRAPHIC_MOVE",
+   "t": 25.29,
+   "rel_db": -18,
+   "visual": "3D: the triangle lines draw"
+  },
+  {
+   "id": "highlow",
+   "type": "SPACE_REVEAL",
+   "t": 29.09,
+   "rel_db": -17,
+   "visual": "3D: the high-low over the help"
+  },
+  {
+   "id": "end",
+   "type": "FINAL_REVEAL",
+   "sound": "resolve_sting_final",
+   "t": 37.54,
+   "rel_db": -11,
+   "visual": "after the last word: the logo"
+  }
+ ]
+}

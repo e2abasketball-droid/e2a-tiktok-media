@@ -1,0 +1,11 @@
+{"id":"E2A_PNR_TRIANGULATION_V001","voice":"/tmp/tri/voice/take.mp3","words":"/tmp/tri/voice/words.json","script":"template/tactical/episodes/barcatri/script.json",
+ "cut":38.95,"end":39.6,"track":"music/cinematic/cine-09.mp3","under":17,"hits":[5.4,8.47,13.62,16.9,25.4,30.25,38.95],
+ "events":[
+  {"id":"hook","type":"HOOK_IMPACT","t":0.05,"rel_db":-16,"visual":"first frame: the pass back to the top in slow motion"},
+  {"id":"lane","type":"DECISION_FREEZE","t":8.5,"rel_db":-15,"visual":"freeze: hedge, help on the passing line"},
+  {"id":"top","type":"GRAPHIC_MOVE","t":13.65,"rel_db":-18,"visual":"freeze: the top man, high-low arrow"},
+  {"id":"to3d","type":"TACTICAL_TRANSITION","t":16.85,"rel_db":-15,"visual":"cut from the real clip to the 3D breakdown"},
+  {"id":"help3d","type":"THREAT_TAG","t":21.4,"rel_db":-20,"visual":"3D: the help is marked, the closed line appears"},
+  {"id":"triangle","type":"GRAPHIC_MOVE","t":26.7,"rel_db":-18,"visual":"3D: the triangle lines draw"},
+  {"id":"highlow","type":"SPACE_REVEAL","t":30.5,"rel_db":-17,"visual":"3D: the high-low over the help"},
+  {"id":"end","type":"FINAL_REVEAL","sound":"resolve_sting_final","t":38.95,"rel_db":-11,"visual":"after the last word: the logo"}]}

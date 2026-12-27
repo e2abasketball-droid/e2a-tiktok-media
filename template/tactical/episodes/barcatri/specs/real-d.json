@@ -1,0 +1,300 @@
+{
+ "dur": 16.9,
+ "fps": 30,
+ "words": "/tmp/tri/voice/words.json",
+ "band": {
+  "crop": [
+   800,
+   470,
+   1050,
+   900
+  ],
+  "y": 400
+ },
+ "segs": [
+  {
+   "in": 1.55,
+   "out": 2.75,
+   "speed": 0.5,
+   "crop": [
+    830,
+    470,
+    1150,
+    900
+   ]
+  },
+  {
+   "freeze": 2.75,
+   "dur": 2.95,
+   "crop": [
+    830,
+    470,
+    1150,
+    900
+   ]
+  },
+  {
+   "in": 0.0,
+   "out": 1.75,
+   "speed": 0.56,
+   "crop": [
+    380,
+    470,
+    1050,
+    900
+   ]
+  },
+  {
+   "freeze": 1.9,
+   "dur": 3.02,
+   "crop": [
+    800,
+    470,
+    1050,
+    900
+   ]
+  },
+  {
+   "in": 1.9,
+   "out": 2.75,
+   "speed": 0.4,
+   "crop": [
+    800,
+    470,
+    1050,
+    900
+   ]
+  },
+  {
+   "freeze": 2.75,
+   "dur": 0.9,
+   "crop": [
+    830,
+    470,
+    1150,
+    900
+   ]
+  },
+  {
+   "in": 2.75,
+   "out": 4.75,
+   "speed": 0.85,
+   "crop": [
+    1100,
+    420,
+    1120,
+    960
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": 0.72,
+   "t1": 5.35,
+   "at": [
+    1780,
+    1000
+   ],
+   "text": "ROLLER",
+   "color": "white",
+   "side": "up"
+  },
+  {
+   "t0": "w:third",
+   "t1": 5.35,
+   "at": [
+    1130,
+    1300
+   ],
+   "text": "THIRD MAN",
+   "color": "gold",
+   "side": "right"
+  },
+  {
+   "t0": 8.5,
+   "t1": 11.48,
+   "at": [
+    1120,
+    915
+   ],
+   "text": "HEDGE",
+   "color": "white",
+   "side": "up"
+  },
+  {
+   "t0": 8.96,
+   "t1": 11.48,
+   "at": [
+    1390,
+    950
+   ],
+   "text": "ROLLER",
+   "color": "gold",
+   "side": "right"
+  },
+  {
+   "t0": "w:passing",
+   "t1": 11.48,
+   "at": [
+    1240,
+    1075
+   ],
+   "text": "HELP",
+   "color": "red",
+   "side": "down"
+  },
+  {
+   "t0": 13.63,
+   "t1": 14.52,
+   "at": [
+    1130,
+    1300
+   ],
+   "text": "TOP",
+   "color": "gold",
+   "side": "right"
+  }
+ ],
+ "arrows": [
+  {
+   "t0": "w:third",
+   "t1": 5.35,
+   "a": [
+    1150,
+    1240
+   ],
+   "b": [
+    1790,
+    985
+   ],
+   "color": "gold",
+   "draw": 0.5
+  },
+  {
+   "t0": "w:passing",
+   "t1": 11.48,
+   "a": [
+    1080,
+    890
+   ],
+   "b": [
+    1370,
+    930
+   ],
+   "dash": true,
+   "color": "red",
+   "draw": 0.5
+  },
+  {
+   "t0": 13.63,
+   "t1": 14.52,
+   "a": [
+    1150,
+    1240
+   ],
+   "b": [
+    1790,
+    985
+   ],
+   "color": "gold",
+   "draw": 0.4
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.05,
+   "t1": 5.35,
+   "lines": [
+    "PASS *CLOSED*?",
+    "FIND THE *THIRD MAN*"
+   ]
+  },
+  {
+   "t0": "w:Ball",
+   "t1": 6.35,
+   "lines": [
+    "*BALL* SCREEN"
+   ]
+  },
+  {
+   "t0": "w:big's",
+   "t1": 8.65,
+   "lines": [
+    "THE *HEDGE*"
+   ]
+  },
+  {
+   "t0": 8.96,
+   "t1": 11.7,
+   "lines": [
+    "LANE *CLOSED*"
+   ]
+  },
+  {
+   "t0": "w:goes",
+   "t1": 13.62,
+   "lines": [
+    "BACK TO THE *TOP*"
+   ]
+  },
+  {
+   "t0": "w:One",
+   "t1": 16.85,
+   "lines": [
+    "*HIGH-LOW*"
+   ]
+  }
+ ],
+ "chip": {
+  "t0": "w:Barcelona",
+  "t1": 16.8,
+  "text": "FC BARCELONA \u00b7 EUROLEAGUE"
+ },
+ "subs": [
+  [
+   "The",
+   "closed.",
+   "The pass to the roller is closed."
+  ],
+  [
+   "So",
+   "it.",
+   "So Barcelona don't force it."
+  ],
+  [
+   "They",
+   "man.",
+   "They find a third man."
+  ],
+  [
+   "Ball",
+   "screen.",
+   "Ball screen."
+  ],
+  [
+   "The",
+   "ball.",
+   "The big's defender jumps out\nto stop the ball."
+  ],
+  [
+   "The",
+   "not.",
+   "The roller is free,\nbut the passing lane is not."
+  ],
+  [
+   "So",
+   "top.",
+   "So the ball goes back to the top."
+  ],
+  [
+   "One",
+   "High-low.",
+   "One more pass. High-low."
+  ],
+  [
+   "Easy",
+   "rim.",
+   "Easy catch at the rim."
+  ]
+ ]
+}

@@ -1,0 +1,650 @@
+{
+"source": "ElevenLabs alignment of take XlY27syj1Pa8PutbNJrn flow TdiG8lAICWkl8bJLfb0Y, direction tags removed",
+"words": [
+{
+"word": "The",
+"start": 0.15,
+"end": 0.16
+},
+{
+"word": "pass",
+"start": 0.28,
+"end": 0.4
+},
+{
+"word": "to",
+"start": 0.48,
+"end": 0.56
+},
+{
+"word": "the",
+"start": 0.6,
+"end": 0.64
+},
+{
+"word": "roller",
+"start": 0.72,
+"end": 1.04
+},
+{
+"word": "is",
+"start": 1.12,
+"end": 1.2
+},
+{
+"word": "closed.",
+"start": 1.28,
+"end": 1.92
+},
+{
+"word": "So",
+"start": 2.08,
+"end": 2.16
+},
+{
+"word": "Barcelona",
+"start": 2.24,
+"end": 2.8
+},
+{
+"word": "don't",
+"start": 2.88,
+"end": 3.2
+},
+{
+"word": "force",
+"start": 3.36,
+"end": 3.52
+},
+{
+"word": "it.",
+"start": 3.6,
+"end": 3.92
+},
+{
+"word": "They",
+"start": 4.0,
+"end": 4.08
+},
+{
+"word": "find",
+"start": 4.2,
+"end": 4.32
+},
+{
+"word": "a",
+"start": 4.4,
+"end": 4.48
+},
+{
+"word": "third",
+"start": 4.6,
+"end": 4.72
+},
+{
+"word": "man.",
+"start": 4.8,
+"end": 5.36
+},
+{
+"word": "Ball",
+"start": 5.44,
+"end": 5.52
+},
+{
+"word": "screen.",
+"start": 5.6,
+"end": 6.16
+},
+{
+"word": "The",
+"start": 6.24,
+"end": 6.32
+},
+{
+"word": "big's",
+"start": 6.4,
+"end": 6.56
+},
+{
+"word": "defender",
+"start": 6.64,
+"end": 7.04
+},
+{
+"word": "jumps",
+"start": 7.12,
+"end": 7.36
+},
+{
+"word": "out",
+"start": 7.44,
+"end": 7.6
+},
+{
+"word": "to",
+"start": 7.68,
+"end": 7.76
+},
+{
+"word": "stop",
+"start": 7.84,
+"end": 8.0
+},
+{
+"word": "the",
+"start": 8.08,
+"end": 8.16
+},
+{
+"word": "ball.",
+"start": 8.28,
+"end": 8.64
+},
+{
+"word": "The",
+"start": 8.72,
+"end": 8.8
+},
+{
+"word": "roller",
+"start": 8.96,
+"end": 9.12
+},
+{
+"word": "is",
+"start": 9.2,
+"end": 9.28
+},
+{
+"word": "free,",
+"start": 9.36,
+"end": 9.84
+},
+{
+"word": "but",
+"start": 9.88,
+"end": 9.92
+},
+{
+"word": "the",
+"start": 10.0,
+"end": 10.08
+},
+{
+"word": "passing",
+"start": 10.16,
+"end": 10.56
+},
+{
+"word": "lane",
+"start": 10.68,
+"end": 10.8
+},
+{
+"word": "is",
+"start": 10.88,
+"end": 11.12
+},
+{
+"word": "not.",
+"start": 11.24,
+"end": 11.68
+},
+{
+"word": "So",
+"start": 11.72,
+"end": 11.76
+},
+{
+"word": "the",
+"start": 11.84,
+"end": 11.92
+},
+{
+"word": "ball",
+"start": 12.04,
+"end": 12.16
+},
+{
+"word": "goes",
+"start": 12.24,
+"end": 12.56
+},
+{
+"word": "back",
+"start": 12.64,
+"end": 12.72
+},
+{
+"word": "to",
+"start": 12.8,
+"end": 12.88
+},
+{
+"word": "the",
+"start": 12.96,
+"end": 13.04
+},
+{
+"word": "top.",
+"start": 13.16,
+"end": 13.6
+},
+{
+"word": "One",
+"start": 13.68,
+"end": 13.76
+},
+{
+"word": "more",
+"start": 13.84,
+"end": 14.0
+},
+{
+"word": "pass.",
+"start": 14.2,
+"end": 14.64
+},
+{
+"word": "High-low.",
+"start": 14.72,
+"end": 15.36
+},
+{
+"word": "Easy",
+"start": 15.52,
+"end": 15.68
+},
+{
+"word": "catch",
+"start": 15.76,
+"end": 16.0
+},
+{
+"word": "at",
+"start": 16.04,
+"end": 16.08
+},
+{
+"word": "the",
+"start": 16.16,
+"end": 16.2
+},
+{
+"word": "rim.",
+"start": 16.24,
+"end": 16.56
+},
+{
+"word": "Let's",
+"start": 17.04,
+"end": 17.28
+},
+{
+"word": "break",
+"start": 17.36,
+"end": 17.44
+},
+{
+"word": "it",
+"start": 17.52,
+"end": 17.6
+},
+{
+"word": "down",
+"start": 17.68,
+"end": 17.92
+},
+{
+"word": "in",
+"start": 18.0,
+"end": 18.16
+},
+{
+"word": "3D.",
+"start": 18.24,
+"end": 19.2
+},
+{
+"word": "The",
+"start": 19.28,
+"end": 19.36
+},
+{
+"word": "hedge",
+"start": 19.4,
+"end": 19.76
+},
+{
+"word": "takes",
+"start": 19.84,
+"end": 20.08
+},
+{
+"word": "away",
+"start": 20.2,
+"end": 20.32
+},
+{
+"word": "the",
+"start": 20.4,
+"end": 20.48
+},
+{
+"word": "handler's",
+"start": 20.64,
+"end": 20.88
+},
+{
+"word": "view.",
+"start": 20.96,
+"end": 21.653
+},
+{
+"word": "The",
+"start": 21.707,
+"end": 21.76
+},
+{
+"word": "help",
+"start": 21.96,
+"end": 22.16
+},
+{
+"word": "sits",
+"start": 22.24,
+"end": 22.4
+},
+{
+"word": "in",
+"start": 22.44,
+"end": 22.48
+},
+{
+"word": "the",
+"start": 22.56,
+"end": 22.64
+},
+{
+"word": "lane,",
+"start": 22.76,
+"end": 23.12
+},
+{
+"word": "right",
+"start": 23.2,
+"end": 23.44
+},
+{
+"word": "on",
+"start": 23.48,
+"end": 23.52
+},
+{
+"word": "the",
+"start": 23.6,
+"end": 23.68
+},
+{
+"word": "passing",
+"start": 23.8,
+"end": 24.08
+},
+{
+"word": "line.",
+"start": 24.2,
+"end": 24.64
+},
+{
+"word": "Now",
+"start": 24.72,
+"end": 24.8
+},
+{
+"word": "look",
+"start": 24.88,
+"end": 24.96
+},
+{
+"word": "at",
+"start": 25.0,
+"end": 25.04
+},
+{
+"word": "the",
+"start": 25.12,
+"end": 25.2
+},
+{
+"word": "triangle:",
+"start": 25.44,
+"end": 25.92
+},
+{
+"word": "handler,",
+"start": 26.16,
+"end": 26.64
+},
+{
+"word": "top,",
+"start": 26.72,
+"end": 27.28
+},
+{
+"word": "roller.",
+"start": 27.36,
+"end": 28.0
+},
+{
+"word": "From",
+"start": 28.08,
+"end": 28.16
+},
+{
+"word": "the",
+"start": 28.24,
+"end": 28.32
+},
+{
+"word": "top,",
+"start": 28.48,
+"end": 28.8
+},
+{
+"word": "the",
+"start": 28.88,
+"end": 28.96
+},
+{
+"word": "angle",
+"start": 29.04,
+"end": 29.36
+},
+{
+"word": "changes.",
+"start": 29.44,
+"end": 30.24
+},
+{
+"word": "The",
+"start": 30.32,
+"end": 30.4
+},
+{
+"word": "pass",
+"start": 30.52,
+"end": 30.64
+},
+{
+"word": "goes",
+"start": 30.72,
+"end": 31.04
+},
+{
+"word": "over",
+"start": 31.12,
+"end": 31.28
+},
+{
+"word": "the",
+"start": 31.36,
+"end": 31.44
+},
+{
+"word": "help,",
+"start": 31.6,
+"end": 31.84
+},
+{
+"word": "and",
+"start": 31.92,
+"end": 32.0
+},
+{
+"word": "the",
+"start": 32.04,
+"end": 32.08
+},
+{
+"word": "roller",
+"start": 32.16,
+"end": 32.48
+},
+{
+"word": "catches",
+"start": 32.6,
+"end": 32.96
+},
+{
+"word": "deep,",
+"start": 33.04,
+"end": 33.44
+},
+{
+"word": "behind",
+"start": 33.56,
+"end": 33.84
+},
+{
+"word": "the",
+"start": 33.88,
+"end": 33.92
+},
+{
+"word": "defence.",
+"start": 34.0,
+"end": 34.8
+},
+{
+"word": "Can't",
+"start": 34.88,
+"end": 35.04
+},
+{
+"word": "pass",
+"start": 35.16,
+"end": 35.28
+},
+{
+"word": "it",
+"start": 35.36,
+"end": 35.44
+},
+{
+"word": "straight?",
+"start": 35.6,
+"end": 36.08
+},
+{
+"word": "Make",
+"start": 36.16,
+"end": 36.32
+},
+{
+"word": "a",
+"start": 36.36,
+"end": 36.4
+},
+{
+"word": "triangle.",
+"start": 36.48,
+"end": 37.28
+},
+{
+"word": "Follow",
+"start": 37.44,
+"end": 37.6
+},
+{
+"word": "E2A",
+"start": 37.68,
+"end": 38.32
+},
+{
+"word": "for",
+"start": 38.4,
+"end": 38.48
+},
+{
+"word": "more.",
+"start": 38.56,
+"end": 39.12
+},
+{
+"word": "Stop",
+"start": 39.28,
+"end": 39.44
+},
+{
+"word": "forcing",
+"start": 39.6,
+"end": 40.0
+},
+{
+"word": "the",
+"start": 40.04,
+"end": 40.08
+},
+{
+"word": "pass",
+"start": 40.16,
+"end": 40.4
+},
+{
+"word": "to",
+"start": 40.48,
+"end": 40.56
+},
+{
+"word": "the",
+"start": 40.6,
+"end": 40.64
+},
+{
+"word": "roller.",
+"start": 40.84,
+"end": 41.36
+},
+{
+"word": "Find",
+"start": 41.44,
+"end": 41.68
+},
+{
+"word": "the",
+"start": 41.76,
+"end": 41.88
+},
+{
+"word": "third",
+"start": 42.0,
+"end": 42.24
+},
+{
+"word": "man.",
+"start": 42.32,
+"end": 42.88
+}
+]
+}
