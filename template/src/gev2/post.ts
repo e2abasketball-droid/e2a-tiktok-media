@@ -194,7 +194,7 @@ export class Pipeline {
         // world shift: only what stands within front.z metres of front.xy is drawn; the rest is the key colour KEY, which the editing layer replaces with the other world (transitions.ts worldShift)
         if (front.z >= 0.0) { vec2 s = vUv * 2.0 - 1.0; vec3 w = uC + (uF + uR * s.x + uU * s.y) * lin(texture2D(d, vUv).x);
           float q = length(vec2(w.x, -w.z) - front.xy) - front.z, a = 0.018 + 0.0022 * lin(texture2D(d, vUv).x);
-          c = q > 0.0 ? vec3(1.0, 0.0, 1.0) : mix(min(c, vec3(0.985)), vec3(0.98, 0.86, 0.56), front.w * (0.92 * (1.0 - smoothstep(a, a * 1.6, -q)) + 0.16 * exp(q / 0.42))); }
+          c = q > 0.0 ? vec3(1.0, 0.0, 1.0) : mix(min(c, vec3(0.985)), vec3(0.98, 0.86, 0.56), front.w * (1.0 - 0.88 * smoothstep(0.04, 0.3, w.y)) * (0.92 * (1.0 - smoothstep(a, a * 1.6, -q)) + 0.16 * exp(q / 0.42))); }
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`, {front: {value: new THREE.Vector4(0, 0, -1, 0)}, uC: {value: new THREE.Vector3()}, uF: {value: new THREE.Vector3()}, uR: {value: new THREE.Vector3()}, uU: {value: new THREE.Vector3()}, t: {value: null}, bl: {value: null}, d: {value: this.beauty.depthTexture}, px: {value: new THREE.Vector2(1 / W, 1 / H)}, ex: {value: 1}, contrast: {value: 1}, sat: {value: 1}, split: {value: 0}, vig: {value: 0}, grain: {value: 0}, bk: {value: 0}, seed: {value: 0}, aspect: {value: w / h},
       near: {value: 0.1}, far: {value: 120}, sharp: {value: 0}, hazeK: {value: 0}, hazeC: {value: new THREE.Color()}, lift: {value: new THREE.Vector3()}, gam: {value: new THREE.Vector3(1, 1, 1)}, gain: {value: new THREE.Vector3(1, 1, 1)}, sT: {value: new THREE.Vector3()}, hT: {value: new THREE.Vector3(1, 1, 1)}, tone: {value: 0}});
   }

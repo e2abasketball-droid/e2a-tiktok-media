@@ -1,4 +1,26 @@
-# E2A Coaching Lab — series standard (v2, from E2A-CL-001 V002, 24 Dec 2026)
+# E2A Coaching Lab — series standard (v3 "GAME TO TRAINING", from E2A-CL-001 V003, 27 Dec 2026)
+
+**The idea of every episode: a game problem becomes a training solution.** The first seconds happen in a game arena, the rest in E2A's own practice court with a coach.
+
+| Part | Time | World | What the coach sees |
+|---|---|---|---|
+| Game problem | 0–3.7 s | game | the mistake at game speed, then frozen; one big title of two words |
+| World shift | 3.7–5.3 s | both | the picture is frozen, the camera moves round the player, the practice court grows out of his feet; the wall says the number and name of the drill |
+| Setup | to 13 s | training | who stands where, from above, then the defenders close |
+| The rep and what to check | to 22.5 s | training | the coach starts it; the view from his shoulder; two or three things to check |
+| **Stop and correct** | to 33.5 s | training | mistake → the coach stops the rep → why → where → the same start under the **same camera**, done right |
+| Progression | to 43 s | training | who goes where, who comes on |
+| Takeaway | to 49 s | training | the coach watches a good rep; `SAVE THIS DRILL` on the wall. No card at the end |
+
+- Everything of v2 below still counts (instructions to the coach, useful change of picture every 1–3 s, large players, two graphics at a time, the validator before the picture).
+- Big titles belong to the game. In the practice court only compact panels: a small label and two to four words.
+- The coach has a job in every shot he is in: start, watch, stop, show, call. He never stands in the rep.
+- Never teach a rule without its reason: "the pass is on time when a defender has committed", not "pass late".
+- Music: 16.5 LU under the voice (the owner likes it lower), its drop on the world shift.
+- Code: `tools/gev2/pieces/training_lab.py` (worlds, shift, panels), `coach_signs.py` (gestures), `template/src/gev2/TrainingHall.ts` (court). Example: `template/tactical/episodes/coachinglab/cl001v3/`. What each table does: `episodes/E2A-CL-001/V003/E2A_Coaching_Lab_001_V003_PRODUCTION_DESIGN.md`.
+
+---
+# v2 ( from E2A-CL-001 V002, 24 Dec 2026)
 
 Short 9:16 English videos (45–60 s) that tell a **coach** how to run, watch and correct one drill. Each episode = a finished MP4 + a drill guide
 + a structured record for the course platform. v2 replaces the way a video is **made and cut**; the v1 text is kept below for the first film.
@@ -70,3 +92,4 @@ Code: `template/tactical/episodes/coachinglab/cl00N/`. Deliverables: `media/manu
 |---|---|---|
 | E2A-CL-001 | Continuous 3v2 (3v2 → 2v1) | V001 delivered 21 Dec 2026, unpublished |
 | E2A-CL-001 V002 | Continuous 3v2 (3v2 → 2v1), rebuilt | delivered 24 Dec 2026, unpublished, awaiting owner and coach review |
+| E2A-CL-001 V003 | Continuous 3v2, "Game to training" | delivered 27 Dec 2026, unpublished, awaiting owner and coach review |

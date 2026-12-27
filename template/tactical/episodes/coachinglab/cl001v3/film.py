@@ -20,6 +20,7 @@ from gev2.pieces.upgrade import upgrade  # noqa: E402
 PEOPLE = {1: ('c1', 'O'), 2: ('c2', 'O'), 3: ('c3', 'O'), 4: ('c9', 'X'), 5: ('c5', 'X'), 6: ('c4', 'O'), 7: ('c7', 'O'), 8: ('c12', 'O'), 9: ('coach', 'C')}
 END = 49.4
 SHIFT = (3.7, 5.3)
+NOQ = {'X3': 0, 'O5': 0, 'X1': 0}      # the waiting group is not drawn where only the tops of their heads would come into the picture
 SUBS = ['Coaches, does your team keep wasting', 'three-on-two advantages?', "Here's the drill I'd use to fix it.", 'Three attackers start at half court,', 'in three clear lanes.', 'Two defenders protect the basket:', 'one up top, one at the rim.',
         'Feed your middle player,', 'and let them play.', 'But watch how they create the shot,', 'not just whether it goes in.', 'Wide wings.', 'A defender who commits.', 'A pass on time.', 'If the pass leaves too early,', 'stop the rep!',
         'Nobody was guarding the ball,', 'so the defense had time to recover.', 'Reset, and run it again.', 'Attack until a defender commits.', 'THEN pass.', 'Once they get it,', 'make the drill continuous.', 'The two defenders take the ball,',
@@ -53,12 +54,15 @@ def build(anim, tier=None):
 
     # ------------------------------------------------------------------ SETUP
     top = L.see(G, ['O1', 'O2', 'O3'], [9.2, 10.4], 14, 38, 34, (0.04, 0.04, 0.44, 0.24))
-    top2 = L.see(G, ['O1', 'O2', 'O3'], [9.4, 10.4], 38, 56, 34, (0.05, 0.05, 0.42, 0.24))
+    top2 = L.see(G, ['O1', 'O2', 'O3'], [9.4, 10.4], 32, 54, 36, (0.05, 0.16, 0.42, 0.24))
     L.shot('lanes', 6.6, G, 7.95, [('run', 20, 1.0)], top, 'tactical', 'from above: the three attackers take the three lanes on the half-court line', role='aerial', legs=[(0.5, 2.7, top2)], push=0.0, floor=[lanes([5.7, 0.0, -5.7], 7.5, 9.32, 0.12)])
     L.panel(6.72, 9.26, 'Setup', '3 attackers', 'Full court · 1 ball')
     two = L.see(R, ['X2', 'X5'], [0.2, 1.4], 40, 74, 32, (0.1, 0.12, 0.38, 0.24))
     two2 = L.see(R, ['X2', 'X5'], [0.2, 1.4], 20, 70, 32, (0.1, 0.12, 0.38, 0.24))
-    L.shot('tandem', 9.32, R, 0.05, [('run', 1.5, 0.42)], two, 'social', 'two defenders one behind the other: top and rim', legs=[(0, 3.4, two2)], floor=[ring(['X2'], 'defender', 11.1, 11.95), ring(['X5'], 'defender', 11.95, 12.75)], allow=['speed', *free])
+    L.shot('tandem', 9.32, R, 0.05, [('run', 1.5, 0.42)], two, 'social', 'two defenders one behind the other: top and rim', legs=[(0, 1.8, two2)], allow=['speed', *free])
+    far = L.see(R, ['X2', 'X5', 'O1'], [0.7, 1.4], 158, 80, 38, (0.1, 0.12, 0.38, 0.16))
+    far2 = L.see(R, ['X2', 'X5', 'O1'], [0.7, 1.4], 146, 79, 38, (0.1, 0.12, 0.38, 0.16))
+    L.shot('behind', 11.08, R, 0.6, [('run', 1.5, 0.42)], far, 'social', 'from behind the rim defender: what the two of them see coming', legs=[(0, 1.8, far2)], floor=[ring(['X2'], 'defender', 11.15, 11.95), ring(['X5'], 'defender', 11.95, 12.75)], again='the same tandem from the other side', allow=['speed', *free])
     L.panel(9.4, 12.78, 'Setup', '2 defenders', 'One top · one rim')
 
     # ------------------------------------------------------------------ THE REP, as the coach sees it
@@ -86,23 +90,23 @@ def build(anim, tier=None):
     m = E.M
     e, stop = m['pass1'], m['STOP']
     er = L.see(E, ['O1', 'O2', 'X2', 'X5'], [e - 0.6, e, e + 0.5], 40, 66, 32, (0.05, 0.07, 0.34, 0.25))
-    L.shot('early', 22.52, E, e - 0.98, [('run', 20, 1.0)], er, 'tactical', 'the error: the ball leaves, both defenders are still at home', push=0.03, floor=[ring(['O1'], 'error', 23.42, 24.05)], allow=free)
+    L.shot('early', 22.52, E, e - 0.98, [('run', 20, 1.0)], er, 'tactical', 'the error: the ball leaves, both defenders are still at home', push=0.03, floor=[ring(['O1'], 'error', 23.42, 24.05)], people=NOQ, allow=free)
     L.panel(22.56, 24.04, 'Error', 'Pass too early', tone='error')
     st = L.see(E, [coach], [stop + 0.3, stop + 1.0], -58, 84, 34, (0.24, 0.24, 0.42, 0.14))
     st2 = L.see(E, [coach], [stop + 0.6, stop + 1.0], -50, 84, 33, (0.2, 0.2, 0.42, 0.12))
     L.shot('stop', 24.06, E, stop - 0.12, [('run', 20, 1.0)], st, 'social', 'the coach steps in, arm up: the rep stops', legs=[(0, 1.2, st2)], allow=free)
     L.panel(24.1, 25.12, 'Coach', 'Stop the rep')
-    why = L.see(E, ['O1', 'O2', 'X2', 'X5'], [e, e + 1.4], 54, 54, 32, (0.05, 0.05, 0.34, 0.25))
+    why = L.see(E, ['O1', 'O2', 'X2', 'X5'], [e, e + 1.4], 80, 62, 32, (0.05, 0.05, 0.34, 0.25))
     L.shot('why', 25.16, E, e - 0.02, [('hold', 1.42), ('run', 20, 1.0)], why, 'tactical', 'the picture of the error: nobody within a step of the ball; then both defenders have time', role='aerial', push=0.015,
            floor=[ring(['O1'], 'error', 25.25, 26.6), ring(['X2', 'X5'], 'defender', 26.9, 28.5)], again='the moment of the pass from above', allow=free)
     L.panel(25.2, 28.48, 'Why', 'Nobody committed')
-    tk = L.see(E, [coach], [stop + 2.6, stop + 3.6], -20, 83, 34, (0.1, 0.36, 0.42, 0.13))
-    tk2 = L.see(E, [coach], [stop + 2.8, stop + 3.6], -32, 83, 33, (0.1, 0.34, 0.42, 0.12))
+    tk = L.see(E, [coach, 'O1', 'X2'], [stop + 2.6, stop + 3.6], 112, 76, 36, (0.08, 0.06, 0.36, 0.13))
+    tk2 = L.see(E, [coach, 'O1', 'X2'], [stop + 2.6, stop + 3.6], 100, 77, 35, (0.08, 0.06, 0.36, 0.13))
     L.shot('reset', 28.54, E, stop + 2.35, [('run', 20, 1.0)], tk, 'social', 'the coach shows the place where the defender has to be drawn', legs=[(0, 2.0, tk2)], allow=free)
-    L.panel(28.6, 30.52, 'Reset · correct', 'Commit first')
+    L.panel(28.6, 30.36, 'Reset · correct', 'Commit first')
     m = R.M
-    L.shot('again', 30.56, R, 5.17, [('run', 20, 1.0)], er, 'tactical', 'the same camera, the right decision: he keeps the ball until #4 comes', push=0.03, floor=[ring(['X2'], 'defender', 31.6, 32.45), ring(['O2'], 'open', 32.5, 33.5)], fx=[trail(32.4, 33.4)], again='the rep again, corrected', allow=free)
-    L.panel(30.6, 33.44, 'Correct the timing', 'Commit, then pass', tone='good', size=74)
+    L.shot('again', 30.4, R, 5.01, [('run', 20, 1.0)], er, 'tactical', 'the same camera, the right decision: he keeps the ball until #4 comes', push=0.03, floor=[ring(['X2'], 'defender', 31.6, 32.45), ring(['O2'], 'open', 32.5, 33.5)], fx=[trail(32.4, 33.4)], again='the rep again, corrected', people=NOQ, allow=free)
+    L.panel(30.44, 33.44, 'Correct the timing', 'Commit, then pass', tone='good', size=74)
 
     # ------------------------------------------------------------------ PROGRESSION
     mk = m['MAKE']

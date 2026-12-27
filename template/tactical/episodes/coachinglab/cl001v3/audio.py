@@ -58,7 +58,7 @@ def main():
     E = [ev('stop', 'HOOK_IMPACT', 1.72, -10, 'the picture stops: he is alone between two defenders', sound='impact_hook_sub_b'),
          ev('shift', 'TACTICAL_TRANSITION', 4.0, -9, 'the gold front crosses the floor: the arena becomes the practice court'),
          ev('start', 'OPTION_ACCENT', 13.0, -15, 'the coach feeds the ball: the rep starts'),
-         ev('early', 'DECISION_FREEZE', 23.5, -12, 'the early pass is marked as the error', sound='shutter_a'),
+         ev('early', 'DECISION_FREEZE', 23.5, -16, 'the early pass is marked as the error', sound='shutter_a'),
          ev('commit', 'OPTION_ACCENT', 31.7, -14, 'the defender commits to the ball'),
          ev('net1', 'NET', fs('finish', R.make), -10, 'the lay-up after the right decision falls through the ring'),
          ev('flip', 'TACTICAL_TRANSITION', 35.8, -15, 'the floor from above: the attack changes sides'),

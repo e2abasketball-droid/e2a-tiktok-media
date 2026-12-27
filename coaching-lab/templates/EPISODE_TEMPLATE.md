@@ -1,3 +1,13 @@
+# Episode with two worlds (v3): what changes against the steps below
+
+Copy `cl001v3/` instead of `cl001v2/`, then follow the same nine steps. Extra:
+- **Plays:** the game mistake and its continuation in practice are ONE play (after the mark `FREEZE` the players bring the ball back to the coach), so the shift can go from one world to the other.
+- **Coach:** person 9 / id `O4`; `sign(play, 'stop' | 'point', from, to, at=...)`. After `bodies.py`, run `tools/gev2/pieces/coach_signs.py` once per fresh body file.
+- **Film:** `world='game'` only for the first shots, `L.world_shift(...)`, then `L.panel()`; `L.drill_title()` for the wall. Look at every 4th frame of the shift.
+- **Sound:** `START` = second of the track's drop minus second of the middle of the shift.
+- After an engine change that only touches some frames, export with `--keep`.
+
+---
 # E2A Coaching Lab 00N — how to make an episode (v2)
 
 Copy `template/tactical/episodes/coachinglab/cl001v2/` to `cl00N/`. In this order:
