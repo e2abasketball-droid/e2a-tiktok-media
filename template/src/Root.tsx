@@ -6,6 +6,7 @@ import {PLANS, DUR} from './plans';
 import {Pro, proDuration} from './pro/Pro';
 import type {Episode} from './pro/types';
 import pilot from '../episodes/pilot.json';
+import {MdsCompositions} from './mds/MdsRoot';
 import {Probe} from './t3d/Probe';
 import {E2ACinematic, cinematicDuration} from './cinematic/E2ACinematic';
 import type {Cinematic} from './cinematic/E2ACinematic';
@@ -35,6 +36,8 @@ const Daily: React.FC<DailyProps> = ({n, words}) => {
 
 export const Root: React.FC = () => (
   <>
+    {/* E2A MOTION DESIGN SYSTEM v1 (2026-12-27): galleries, demos and labs, see motion-system/README.md */}
+    <MdsCompositions />
     {/* E2A Premium Sports Motion Graphics Library v1 (2026-12-13, Elevator V2): render with --props=<cinematic>.json */}
     <Composition
       id="E2ACinematic"
