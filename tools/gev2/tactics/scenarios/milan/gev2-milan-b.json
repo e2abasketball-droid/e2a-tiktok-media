@@ -1,6 +1,6 @@
 {
  "id": "gev2-milan-b",
- "title": "Ball screen to the left, seal the low man, corner three after a shot fake (the closeout flies by)",
+ "title": "Ball screen to the left, Mathews cuts to the same-side corner, seal the low man, corner three after a shot fake",
  "concept": "corner-seal",
  "teaches": "The ball screen pulls every eye to the ball; the low man is the only help for the corner and the seal keeps him in the paint; the shot fake beats the late closeout.",
  "target": "Cut away from the ball screen, seal the helper, corner three",
@@ -24,24 +24,24 @@
   },
   "O2": {
    "at": [
-    -0.6,
+    0.6,
     1.0
    ],
    "role": "Hides under the basket (Mathews), then the corner shooter"
   },
   "O4": {
    "at": [
-    -2.7,
+    2.7,
     3.6
    ],
    "role": "Seals the help (Burnell)"
   },
   "O3": {
    "at": [
-    6.85,
+    -6.85,
     1.35
    ],
-   "role": "Ball-side corner"
+   "role": "Weak-side corner"
   }
  },
  "defence": {
@@ -162,13 +162,13 @@
    "on": "X2",
    "for": "O2",
    "near": [
-    -2.2,
+    2.2,
     1.6
    ],
    "start": "pnr.set-0.2",
    "use": "cut.start",
    "want": [
-    -6.2,
+    6.2,
     1.0
    ],
    "leave": "shot.release",
@@ -181,12 +181,12 @@
    "start": "use.shoulder+0.1",
    "path": [
     [
-     -3.6,
+     3.6,
      0.75,
      4.6
     ],
     [
-     -6.8,
+     6.8,
      1.05,
      3.4,
      "catch"
@@ -211,7 +211,7 @@
    "start": "skip.catch+0.55",
    "path": [
     [
-     -6.9,
+     6.9,
      1.2,
      1.0
     ]
@@ -225,7 +225,7 @@
    "start": "fake.end+0.1",
    "path": [
     [
-     -6.85,
+     6.85,
      2.75,
      3.0
     ]

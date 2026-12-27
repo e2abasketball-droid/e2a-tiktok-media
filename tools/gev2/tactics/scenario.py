@@ -367,8 +367,11 @@ def spans(modes, pred, min_len=0.0):
     return out
 
 
-def engine_actions(R, dur):
-    """poses for the body engine, derived from what every player is really doing"""
+def engine_actions(R, dur, shot_ready=False):
+    """poses for the body engine, derived from what every player is really doing.
+    shot_ready (opt-in, scenario `flags.shotReady`, 2026-12-27 Milan A V004, owner: "the shooter receives with his feet already facing
+    the rim"): a catch-and-shoot receiver (his next ball event after the catch is his own shot) turns his body to the RIM, not to the
+    passer, over the last 0.45 s before the catch (his hands still meet the ball: play.ts shotReady opens the chest 20 % to the passer)."""
     ctx, df = R['ctx'], R['df']
     A = {}
     passes = [e for e in R['ball'] if e['type'] == 'pass']
@@ -379,7 +382,11 @@ def engine_actions(R, dur):
             if e['from'] == o:
                 cuts.append((max(0, e['t0'] - e.get('eyes', 0.35)), e['t0'] + 0.22, 'face', e['to']))
             if e['to'] == o:
-                cuts.append((max(0, e['t1'] - 0.45), e['t1'] + 0.12, 'catchReady', e['from']))
+                shoots = fin and fin['player'] == o and not any(x['from'] == o and e['t1'] < x['t0'] < fin['t0'] for x in passes)
+                if shot_ready and shoots:
+                    cuts.append((max(0, e['t1'] - 0.45), e['t1'] + 0.12, 'catchReady', 'rim'))
+                else:
+                    cuts.append((max(0, e['t1'] - 0.45), e['t1'] + 0.12, 'catchReady', e['from']))
                 nxt = next((x['t0'] for x in passes if x['from'] == o and x['t0'] > e['t1']), fin['t0'] if fin and fin['player'] == o else dur)
                 cuts.append((e['t1'] + 0.12, max(e['t1'] + 0.14, nxt - 0.36), 'face', 'rim'))
         for s in R['screens']:
@@ -494,7 +501,7 @@ def build(spec, verbose=False):
     marks = {'start': 0.0, **dict(sorted(marks.items(), key=lambda kv: kv[1])), 'end': dur}
     play = {'id': spec['id'], 'title': spec['title'], 'duration': dur, 'concept': spec.get('concept', ''),
             'source': 'E2A Graphics Engine V2 scenario engine (tools/gev2/tactics); original E2A teaching play, FIBA half court.',
-            **FLAGS, **spec.get('flags', {}), 'players': R['players'], 'tracks': tracks, 'ball': R['ball'], 'actions': engine_actions(R, dur),
+            **FLAGS, **spec.get('flags', {}), 'players': R['players'], 'tracks': tracks, 'ball': R['ball'], 'actions': engine_actions(R, dur, bool(spec.get('flags', {}).get('shotReady'))),
             'claims': [], 'screens': [], 'marks': marks, 'coords': {'coach_to_engine': 'x = -sx, y = y', 'basket': [0, 1.575]},
             'gev2': {'scenario': spec['id'], 'teaches': spec.get('teaches', ''), 'target': spec.get('target', ''), 'key': key,
                      'coverage': spec.get('coverage', {}), 'options': spec.get('options', []), 'mistakes': spec.get('mistakes', []),

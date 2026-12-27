@@ -48,3 +48,11 @@ Las especificaciones de la parte real y del sonido de los reels Milan están en 
 - Defensor que se pasa de largo en la finta: `coverage.flyby = {"X2": {"at": "fake.start", "dur": 0.6, "past": 2.2, "side": 0.8, "land": 1.0}}` (defense.py, opt-in).
 - OJO: después de `bodies.py`, copiar `/tmp/mil/anim/<play>.*` a `<bundle>/public/gev2/anim/`: el render lee la animación del bundle y, si no, enseña la jugada vieja con las cámaras nuevas.
 - Para que se vea que tira solo, la cámara del tiro va lateral (separación de lado, no en profundidad).
+
+## V004 (27 dic): dos correcciones del dueño en el 3D
+- A: «que el jugador que recibe en el triple reciba ya con los pies encarados hacia el aro». Nuevo opt-in `flags.shotReady` en el escenario:
+  `scenario.py` (engine_actions) hace que un receptor que tira tras la recepción gire el cuerpo al **aro** (no al pasador) en los últimos 0,45 s
+  antes de recibir, y `play.ts` (shotReady) abre el pecho solo un 20 % al pasador. Sin el flag, todo igual que antes.
+- B: el bloqueo va a la izquierda y **Mathews sale a la esquina del mismo lado** (izquierda), no a la contraria. En el escenario: negar x de
+  O2, O4, `seal.near/want`, `cut/fake/one.path`; el tirador de la esquina del lado débil (O3) pasa al otro lado. Las cámaras tácticas
+  mantienen el yaw negativo (la orientación de la pantalla no cambia entre escenas); las de seguimiento del tiro cambian de signo.

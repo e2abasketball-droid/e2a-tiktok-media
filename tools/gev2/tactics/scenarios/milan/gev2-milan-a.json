@@ -258,5 +258,8 @@
  "mistakes": [
   "Back screener leaves early",
   "Pass thrown before the pop clears the screen"
- ]
+ ],
+ "flags": {
+  "shotReady": true
+ }
 }
