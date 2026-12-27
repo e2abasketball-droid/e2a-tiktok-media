@@ -103,7 +103,7 @@ def build(anim, tier=None):
     st2 = L.see(E, [coach], [stop + 0.4, stop + 0.9], 116, 84, 34, (0.14, 0.14, 0.33, 0.02))
     L.shot('stop', 24.2, E, 8.35, [('run', 20, 1.0)], st, 'social', 'the coach, outside the line, arm up: the rep stops', legs=[(0, 0.96, st2)], allow=free)
     L.panel(24.24, 25.12, 'Coach', 'Stop · reset')
-    why = L.see(E, ['O1', 'O2', 'X2', 'X5'], [e, e + 1.5], 92, 62, 44, (0.03, 0.03, 0.34, 0.18))
+    why = L.see(E, ['O1', 'O2', 'X2', 'X5'], [e, e + 1.5], 72, 62, 44, (0.11, 0.05, 0.34, 0.18))
     L.shot('why', 25.16, E, e - 0.02, [('hold', 1.42), ('run', 20, 1.0)], why, 'tactical', 'the picture of the error: nobody within a step of the ball; then both defenders have time', role='aerial', push=0.015,
            floor=[ring(['O1'], 'error', 25.25, 26.6), ring(['X2', 'X5'], 'defender', 26.9, 28.5)], again='the moment of the pass from above', allow=free)
     L.panel(25.2, 28.48, 'Why', 'Nobody committed')
@@ -140,8 +140,8 @@ def build(anim, tier=None):
     L.shot('decide', 42.84, C, 6.64, [('run', 20, 1.0)], None, 'social', 'the 2v1 ends well: commit, pass, lay-up',
            run=track([(0, ['O2', 'O5', 'X1'], {}), (1.0, ['O5', 'X1'], {'rim': True})], [(0, -80), (2.9, -58)], [(0, 74)], [(0, 34)], safe=(0.08, 0.08, 0.34, 0.2)), allow=free)
     L.panel(43.6, 45.78, 'Coaching cue', 'Force a decision')
-    e1 = L.see(C, [coach], [9.8, 11.0], -126, 83, 34, (0.40, 0.08, 0.38, 0.04))
-    e2 = L.see(C, [coach, 'O1', 'X5'], [11.0, 13.0], -104, 81, 34, (0.05, 0.05, 0.40, 0.04))
+    e1 = L.see(C, [coach], [9.8, 11.0], -110, 82, 34, (0.36, 0.14, 0.38, 0.05))
+    e2 = L.see(C, [coach, 'O1', 'X5'], [11.0, 13.0], -104, 81, 34, (0.07, 0.13, 0.40, 0.05))
     L.shot('end', 45.84, C, 9.64, [('run', 20, 1.0)], e1, 'social', 'the coach, the next three ready: the drill goes on', legs=[(0.2, 3.4, e2)], push=0.0, allow=free)
     L.drill_title(45.95, END, 'E2A Coaching Lab', 'Save this drill', plate=True)
     L.subtitles(SUBS)

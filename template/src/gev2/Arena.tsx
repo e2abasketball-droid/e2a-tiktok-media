@@ -43,7 +43,7 @@ export const ARENAS = {
    *  stands dim but there, boards as dark as the walls */
   gameHall: {kind: 'bowl', bg: '#0A1226', crowd: 0.9, seat: '#1A2F5C', step: '#26304A', led: '#EDBB4C', ledBg: '#0B1C3D', ledK: 1.05, boards: true, truss: true, roof: 0.6, house: true, quiet: [0.32, 0.24, 0.90]},
   /** Coaching Lab V004, world A: gameHall on the night of a big game. Full house whose people may be seen (V3 people, nearly their own colours and contrast), more lamps under the roof, a few phones, professional stand */
-  matchNight: {kind: 'bowl', bg: '#070D1C', crowd: 1.0, seat: '#1A2F5C', step: '#26304A', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.25, boards: true, truss: true, roof: 0.95, roofColor: '#FFF0D6', house: true, quiet: [0.12, 0.06, 1.12], people: 1, phones: 0.02, hoop: 'pro'},
+  matchNight: {kind: 'bowl', bg: '#070D1C', crowd: 1.0, seat: '#1A2F5C', step: '#26304A', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.25, boards: true, truss: true, roof: 0.95, roofColor: '#FFF0D6', house: true, quiet: [0.12, 0.06, 1.12], phones: 0.02, hoop: 'pro'},
   teachingHall: {kind: 'bowl', quiet: [0.55, 0.46, 0.80], bg: '#0E1830', crowd: 0.8, seat: '#1E3160', step: '#34436A', led: '#C9A24D', ledBg: '#10244A', ledK: 0.62, boards: true, truss: true, roof: 0.35, house: true},
   nightHouse: {kind: 'bowl', bg: '#040813', crowd: 0.92, seat: '#0D1730', step: '#0C1222', led: '#E9C46A', ledBg: '#071229', ledK: 0.95, boards: true, truss: true, phones: 0.015, roof: 0.4, roofColor: '#FFE3B8', house: true},
   /** one quiet navy room */

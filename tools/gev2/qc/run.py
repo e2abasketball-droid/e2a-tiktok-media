@@ -66,7 +66,7 @@ def hands(spec):
 
 def odd(piece, video):
     """pictures that do not belong to the film (odd_frames.py)"""
-    fps, bad = piece['timeline']['fps'], odd_frames.odd(dict(odd_frames.pictures(video)))
+    fps, bad = piece.fps, odd_frames.odd(dict(odd_frames.pictures(video)))
     return [find('odd', 'FAIL', 'odd-frame', f'picture {n} does not belong here: white, black or from another place', t=n / fps) for n in bad], {'odd': len(bad)}
 
 
