@@ -1,0 +1,4 @@
+# Founders' frames (personal data, public repo): regenerate locally, never commit.
+*.jpg
+*.png
+*.webp

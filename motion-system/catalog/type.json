@@ -1,0 +1,1432 @@
+[
+ {
+  "id": "ty.impact-title",
+  "module": "type",
+  "name": "ImpactTitle",
+  "description": "Hook word or phrase, decisive per-line mask + scale entrance, optional gold rule.",
+  "purpose": "Stop the scroll in the first second with one idea.",
+  "file": "template/src/mds/type/titles.tsx",
+  "export": "ImpactTitle",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 60,
+   "still": "motion-system/showcase/type/ty.impact-title.jpg"
+  },
+  "params": [
+   {
+    "name": "text",
+    "type": "string",
+    "default": "Read the help",
+    "desc": "hook"
+   },
+   {
+    "name": "face",
+    "type": "'barlow'|'anton'",
+    "default": "barlow",
+    "desc": "display face"
+   },
+   {
+    "name": "rule",
+    "type": "boolean",
+    "default": true,
+    "desc": "gold rule under title"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 9,
+   "min": 6,
+   "max": 18,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "hook card",
+   "chapter word"
+  ],
+  "avoid_for": [
+   "explanations",
+   "over gameplay action"
+  ],
+  "profiles": [
+   "weekly",
+   "tactical",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.word-reveal",
+  "module": "type",
+  "name": "WordReveal",
+  "description": "Per-word reveal on narration timings (seconds) or automatic stagger.",
+  "purpose": "Put a key narrated sentence on screen exactly as it is spoken.",
+  "file": "template/src/mds/type/titles.tsx",
+  "export": "WordReveal",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 160,
+   "still": "motion-system/showcase/type/ty.word-reveal.jpg"
+  },
+  "params": [
+   {
+    "name": "words",
+    "type": "{text,start,end}[] (s)",
+    "default": null,
+    "desc": "Scribe timings relative to the Sequence"
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "default": "…",
+    "desc": "used when no words"
+   },
+   {
+    "name": "highlight",
+    "type": "string[]",
+    "default": [],
+    "desc": "accent words"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 8,
+   "min": 4,
+   "max": 15,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "key sentence",
+   "IQ rule"
+  ],
+  "avoid_for": [
+   "continuous subtitles (use subs)"
+  ],
+  "profiles": [
+   "tactical",
+   "learn",
+   "weekly"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.line-reveal",
+  "module": "type",
+  "name": "LineReveal",
+  "description": "Per-line mask from the baseline, staggered; explicit editorial line breaks.",
+  "purpose": "Documentary / chapter titles.",
+  "file": "template/src/mds/type/titles.tsx",
+  "export": "LineReveal",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 270,
+   "still": "motion-system/showcase/type/ty.line-reveal.jpg"
+  },
+  "params": [
+   {
+    "name": "lines",
+    "type": "string[]",
+    "default": null,
+    "desc": "editorial breaks"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 18,
+   "min": 11,
+   "max": 30,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "stories titles",
+   "chapter cards"
+  ],
+  "avoid_for": [
+   "fast hooks"
+  ],
+  "profiles": [
+   "stories",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.mask-reveal",
+  "module": "type",
+  "name": "MaskReveal",
+  "description": "Clip-path reveal in one direction with an optional thin gold leading line.",
+  "purpose": "Introduce a concept name with direction (e.g. the way the play moves).",
+  "file": "template/src/mds/type/titles.tsx",
+  "export": "MaskReveal",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 385,
+   "still": "motion-system/showcase/type/ty.mask-reveal.jpg"
+  },
+  "params": [
+   {
+    "name": "direction",
+    "type": "'up'|'down'|'left'|'right'",
+    "default": "right",
+    "desc": "reveal travel"
+   },
+   {
+    "name": "leadingLine",
+    "type": "boolean",
+    "default": true,
+    "desc": "gold edge line"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 18,
+   "min": 12,
+   "max": 28,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "concept names",
+   "section titles"
+  ],
+  "avoid_for": [
+   "long sentences"
+  ],
+  "profiles": [
+   "tactical",
+   "weekly",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.depth-title",
+  "module": "type",
+  "name": "DepthTitle",
+  "description": "3D-feel title: CSS perspective + stacked extrusion in deep gold/navy, lands from a wider angle.",
+  "purpose": "One hero title per video (episode/concept name).",
+  "file": "template/src/mds/type/scenic.tsx",
+  "export": "DepthTitle",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 480,
+   "still": "motion-system/showcase/type/ty.depth-title.jpg"
+  },
+  "params": [
+   {
+    "name": "layers",
+    "type": "number",
+    "default": 12,
+    "desc": "extrusion layers"
+   },
+   {
+    "name": "rotateY / rotateX",
+    "type": "deg",
+    "default": "-14 / 12",
+    "desc": "resting angle"
+   },
+   {
+    "name": "drift",
+    "type": "deg",
+    "default": 1.2,
+    "desc": "slow drift"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 24,
+   "min": 18,
+   "max": 36,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "episode title",
+   "concept name"
+  ],
+  "avoid_for": [
+   "over gameplay",
+   "more than once per video"
+  ],
+  "profiles": [
+   "creative-studio",
+   "stories",
+   "weekly"
+  ],
+  "render_cost": {
+   "class": "medium",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.occluded-title",
+  "module": "type",
+  "name": "OccludedTitle",
+  "description": "Text behind the subject: background plate, type, alpha cut-out on top.",
+  "purpose": "Player / coach intro with depth on owner footage.",
+  "file": "template/src/mds/type/scenic.tsx",
+  "export": "OccludedTitle",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 590,
+   "still": null,
+   "note": "still shows a founder's face: kept out of the public repo, see /mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/type/ty.occluded-title.jpg"
+  },
+  "params": [
+   {
+    "name": "bg",
+    "type": "string",
+    "default": "mds/type/alfred_court.jpg",
+    "desc": "plate"
+   },
+   {
+    "name": "cutout",
+    "type": "string",
+    "default": "mds/type/alfred_cut.webp",
+    "desc": "alpha cut-out, same framing"
+   },
+   {
+    "name": "fallbackSubject",
+    "type": "Box",
+    "default": null,
+    "desc": "procedural occluder"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 20,
+   "min": 14,
+   "max": 30,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "player intro",
+   "team tours"
+  ],
+  "avoid_for": [
+   "footage without a clean cut-out"
+  ],
+  "profiles": [
+   "team-tours",
+   "stories",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "medium",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.path-text",
+  "module": "type",
+  "name": "PathText",
+  "description": "Text along an SVG path (court arc, trajectory) that draws on with the path.",
+  "purpose": "Label distances, arcs and trajectories in place.",
+  "file": "template/src/mds/type/scenic.tsx",
+  "export": "PathText",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 710,
+   "still": "motion-system/showcase/type/ty.path-text.jpg"
+  },
+  "params": [
+   {
+    "name": "d",
+    "type": "string",
+    "default": "arc",
+    "desc": "SVG path (arcPath / trajectoryPath helpers)"
+   },
+   {
+    "name": "offset",
+    "type": "%",
+    "default": 50,
+    "desc": "position along path"
+   },
+   {
+    "name": "caps",
+    "type": "boolean",
+    "default": true,
+    "desc": "upper-case"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 26,
+   "min": 18,
+   "max": 40,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "rule distances",
+   "pass trajectories"
+  ],
+  "avoid_for": [
+   "more than ~30 characters"
+  ],
+  "profiles": [
+   "tactical",
+   "learn",
+   "coaching-lab"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.photo-fill-text",
+  "module": "type",
+  "name": "PhotoFillText",
+  "description": "Huge condensed caps filled with an owner photo (background-clip:text); outline draws, photo fills.",
+  "purpose": "Openers and place names with texture.",
+  "file": "template/src/mds/type/scenic.tsx",
+  "export": "PhotoFillText",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 825,
+   "still": "motion-system/showcase/type/ty.photo-fill-text.jpg"
+  },
+  "params": [
+   {
+    "name": "src",
+    "type": "string",
+    "default": "mds/type/adria_court.jpg",
+    "desc": "owner photo"
+   },
+   {
+    "name": "focusY",
+    "type": "%",
+    "default": 84,
+    "desc": "photo focus inside letters"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 26,
+   "min": 18,
+   "max": 36,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "openers",
+   "place names"
+  ],
+  "avoid_for": [
+   "thin text",
+   "busy dark photos"
+  ],
+  "profiles": [
+   "stories",
+   "team-tours",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.club-color-text",
+  "module": "type",
+  "name": "ClubColorText",
+  "description": "Team palette type: two-tone fill, stripes or outline per club colours.",
+  "purpose": "Matchday / team tour cards re-skinned per club.",
+  "file": "template/src/mds/type/scenic.tsx",
+  "export": "ClubColorText",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 935,
+   "still": "motion-system/showcase/type/ty.club-color-text.jpg"
+  },
+  "params": [
+   {
+    "name": "colors",
+    "type": "{primary,secondary}",
+    "default": "E2A white/gold",
+    "desc": "club colours"
+   },
+   {
+    "name": "mode",
+    "type": "'twoTone'|'stripe'|'outline'",
+    "default": "twoTone",
+    "desc": "treatment"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 18,
+   "min": 11,
+   "max": 30,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "team tours",
+   "matchday"
+  ],
+  "avoid_for": [
+   "real club colours without permission"
+  ],
+  "profiles": [
+   "team-tours",
+   "creative-studio",
+   "weekly"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.scenic-type",
+  "module": "type",
+  "name": "ScenicType",
+  "description": "Type painted on a CSS-3D court plane (procedural hardwood or navy), rolled on like floor paint.",
+  "purpose": "Motto / chapter openers integrated in a sports scene.",
+  "file": "template/src/mds/type/scenic.tsx",
+  "export": "ScenicType",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 1055,
+   "still": "motion-system/showcase/type/ty.scenic-type.jpg"
+  },
+  "params": [
+   {
+    "name": "surface",
+    "type": "'hardwood'|'navy'",
+    "default": "hardwood",
+    "desc": "floor"
+   },
+   {
+    "name": "tilt",
+    "type": "deg",
+    "default": 62,
+    "desc": "plane tilt"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 40,
+   "min": 30,
+   "max": 60,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "motto",
+   "openers",
+   "closers"
+  ],
+  "avoid_for": [
+   "tactical explanation"
+  ],
+  "profiles": [
+   "stories",
+   "creative-studio",
+   "team-tours"
+  ],
+  "render_cost": {
+   "class": "medium",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.count-up-number",
+  "module": "type",
+  "name": "CountUpNumber",
+  "description": "Figure counting up and landing exactly; tabular numerals, decimals, separators, currency, unit, magnitude bar, source / SAMPLE DATA.",
+  "purpose": "Stat moments with verified data.",
+  "file": "template/src/mds/type/numbers.tsx",
+  "export": "CountUpNumber",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 1175,
+   "still": "motion-system/showcase/type/ty.count-up-number.jpg"
+  },
+  "params": [
+   {
+    "name": "value",
+    "type": "number",
+    "default": 6.75,
+    "desc": "final value"
+   },
+   {
+    "name": "currency",
+    "type": "'EUR'|'USD'|'AUD'",
+    "default": null,
+    "desc": "€ / US$ / A$"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": null,
+    "desc": "required for real data"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "SAMPLE DATA tag"
+   },
+   {
+    "name": "bar",
+    "type": "{max,caption}",
+    "default": null,
+    "desc": "magnitude bar"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 45,
+   "min": 24,
+   "max": 60,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "stat moment",
+   "rules figures",
+   "pricing (B2B)"
+  ],
+  "avoid_for": [
+   "invented numbers"
+  ],
+  "profiles": [
+   "weekly",
+   "learn",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.voice-scaled-text",
+  "module": "type",
+  "name": "VoiceScaledText",
+  "description": "Key words scale and weight up exactly when spoken; optional per-word energy.",
+  "purpose": "Make the stressed words of the narration visible.",
+  "file": "template/src/mds/type/numbers.tsx",
+  "export": "VoiceScaledText",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 1310,
+   "still": "motion-system/showcase/type/ty.voice-scaled-text.jpg"
+  },
+  "params": [
+   {
+    "name": "words",
+    "type": "Word[] (s)",
+    "default": "demo",
+    "desc": "narration timings"
+   },
+   {
+    "name": "emphasis",
+    "type": "(string|number)[]",
+    "default": [
+     "corner",
+     "shooter"
+    ],
+    "desc": "stressed words"
+   },
+   {
+    "name": "energy",
+    "type": "number[]",
+    "default": null,
+    "desc": "0..1 per word"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 60,
+   "min": 30,
+   "max": 120,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "key phrase",
+   "coaching cue"
+  ],
+  "avoid_for": [
+   "subtitles (owner: no karaoke)"
+  ],
+  "profiles": [
+   "tactical",
+   "coaching-lab",
+   "weekly"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ },
+ {
+  "id": "ty.lockup",
+  "module": "type",
+  "name": "Lockup",
+  "description": "Title (1) + secondary (2) + rule + auxiliary tag (4) with the MDS spacing rhythm.",
+  "purpose": "Standard way to show main + secondary information.",
+  "file": "template/src/mds/type/titles.tsx",
+  "export": "Lockup",
+  "preview": {
+   "composition": "MdsTypeGallery",
+   "frame": 1410,
+   "still": null,
+   "note": "still shows a founder's face: kept out of the public repo, see /mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/type/ty.lockup.jpg"
+  },
+  "params": [
+   {
+    "name": "title",
+    "type": "string",
+    "default": "Weak side help",
+    "desc": "level 1"
+   },
+   {
+    "name": "secondary",
+    "type": "string",
+    "default": "…",
+    "desc": "level 2"
+   },
+   {
+    "name": "tag",
+    "type": "string",
+    "default": "Coaching Lab",
+    "desc": "level 4, under the block"
+   },
+   {
+    "name": "inAt",
+    "type": "number (frames)",
+    "default": 0,
+    "desc": "entrance start, relative to the Sequence"
+   },
+   {
+    "name": "outAt",
+    "type": "number (frames)",
+    "default": null,
+    "desc": "exit end; omit to stay"
+   },
+   {
+    "name": "intensity",
+    "type": "'calm'|'standard'|'punch'",
+    "default": "per component",
+    "desc": "rhythm + level-1 scale"
+   },
+   {
+    "name": "level",
+    "type": "1|2|3|4",
+    "default": "per component",
+    "desc": "hierarchy level (typeStyle)"
+   },
+   {
+    "name": "box | slots + subjects",
+    "type": "Box | Box[] + Subject[]",
+    "default": "upper band",
+    "desc": "placement; first clean slot, shrink, else hidden"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "re-skin"
+   },
+   {
+    "name": "ease",
+    "type": "EaseName",
+    "default": "per intensity",
+    "desc": "core/tokens EASE name"
+   }
+  ],
+  "duration": {
+   "default": 20,
+   "min": 11,
+   "max": 30,
+   "unit": "frames@30"
+  },
+  "in_out": "Entrance per intensity (EASE.enter / calm / punch); exit ~70 % of entrance with EASE.exit.",
+  "use_for": [
+   "player intro",
+   "lesson titles",
+   "lower thirds"
+  ],
+  "avoid_for": [
+   "eyebrow above title"
+  ],
+  "profiles": [
+   "learn",
+   "coaching-lab",
+   "team-tours",
+   "stories"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 53,
+   "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "npx tsc -p template",
+   "gallery stills reviewed",
+   "gallery render"
+  ],
+  "status": "experimental"
+ }
+]
