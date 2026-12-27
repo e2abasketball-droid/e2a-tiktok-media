@@ -1,0 +1,833 @@
+{
+ "experiment": "MDS lab: Remotion interpolate vs Remotion+GSAP (core/gsap.useGsapValues) vs HyperFrames, same 3-scene spec",
+ "date": "2026-12-27",
+ "spec": "motion-system/benchmarks/SCENES_SPEC.md",
+ "machine": "cloud container, 4 vCPU Xeon 2.3 GHz, 15.7 GB RAM, shared with 7 other workers (renders serialised by flock; CPU not exclusive)",
+ "versions": {
+  "remotion": "4.0.539",
+  "gsap": "3.15.1",
+  "hyperframes": "0.10.79",
+  "node": "v22.24.0",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "chrome_headless_shell": "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+  "template_package_remotion_range": "4.0.539"
+ },
+ "settings": {
+  "remotion": "tools/mds/render.sh: remotion render, --gl=swangle, headless shell 1243, h264 crf 16, --pixel-format yuv420p, concurrency 3; includes webpack bundling each call",
+  "hyperframes": "hyperframes render . --crf 16 --workers 3 --quiet, PRODUCER_HEADLESS_SHELL_PATH = same headless shell, HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 (+ NO_UPDATE_CHECK, SKIP_SKILLS after the first runs)"
+ },
+ "renders": {
+  "remotion/s1": {
+   "wall_s_runs": [
+    18.62,
+    26.09
+   ],
+   "tree_rss_peak_mb_runs": [
+    3223,
+    3203
+   ],
+   "time_max_rss_mb_runs": [
+    1547,
+    1508
+   ],
+   "size_bytes": 388921,
+   "frames": 180,
+   "pix_fmt": "yuvj420p",
+   "x264": {
+    "ref": "3",
+    "deblock": "1:0:0",
+    "me": "hex",
+    "subme": "7",
+    "psy_rd": "1.00:0.00",
+    "threads": "6",
+    "bframes": "3",
+    "keyint": "250",
+    "rc": "crf",
+    "crf": "16.0",
+    "aq": "1:1.00"
+   },
+   "rc": [
+    0,
+    0
+   ]
+  },
+  "remotion/s2": {
+   "wall_s_runs": [
+    12.2,
+    22.96
+   ],
+   "tree_rss_peak_mb_runs": [
+    2443,
+    3178
+   ],
+   "time_max_rss_mb_runs": [
+    763,
+    1492
+   ],
+   "size_bytes": 199119,
+   "frames": 180,
+   "pix_fmt": "yuvj420p",
+   "x264": {
+    "ref": "3",
+    "deblock": "1:0:0",
+    "me": "hex",
+    "subme": "7",
+    "psy_rd": "1.00:0.00",
+    "threads": "6",
+    "bframes": "3",
+    "keyint": "250",
+    "rc": "crf",
+    "crf": "16.0",
+    "aq": "1:1.00"
+   },
+   "rc": [
+    0,
+    0
+   ]
+  },
+  "remotion/s3": {
+   "wall_s_runs": [
+    11.27,
+    18.83
+   ],
+   "tree_rss_peak_mb_runs": [
+    2397,
+    3019
+   ],
+   "time_max_rss_mb_runs": [
+    762,
+    1370
+   ],
+   "size_bytes": 294004,
+   "frames": 180,
+   "pix_fmt": "yuvj420p",
+   "x264": {
+    "ref": "3",
+    "deblock": "1:0:0",
+    "me": "hex",
+    "subme": "7",
+    "psy_rd": "1.00:0.00",
+    "threads": "6",
+    "bframes": "3",
+    "keyint": "250",
+    "rc": "crf",
+    "crf": "16.0",
+    "aq": "1:1.00"
+   },
+   "rc": [
+    0,
+    0
+   ]
+  },
+  "remotion+gsap/s1": {
+   "wall_s_runs": [
+    11.14,
+    17.86
+   ],
+   "tree_rss_peak_mb_runs": [
+    2421,
+    3199
+   ],
+   "time_max_rss_mb_runs": [
+    759,
+    1537
+   ],
+   "size_bytes": 387898,
+   "frames": 180,
+   "pix_fmt": "yuvj420p",
+   "x264": {
+    "ref": "3",
+    "deblock": "1:0:0",
+    "me": "hex",
+    "subme": "7",
+    "psy_rd": "1.00:0.00",
+    "threads": "6",
+    "bframes": "3",
+    "keyint": "250",
+    "rc": "crf",
+    "crf": "16.0",
+    "aq": "1:1.00"
+   },
+   "rc": [
+    0,
+    0
+   ]
+  },
+  "remotion+gsap/s2": {
+   "wall_s_runs": [
+    11.82,
+    17.28
+   ],
+   "tree_rss_peak_mb_runs": [
+    2397,
+    2946
+   ],
+   "time_max_rss_mb_runs": [
+    762,
+    1593
+   ],
+   "size_bytes": 199119,
+   "frames": 180,
+   "pix_fmt": "yuvj420p",
+   "x264": {
+    "ref": "3",
+    "deblock": "1:0:0",
+    "me": "hex",
+    "subme": "7",
+    "psy_rd": "1.00:0.00",
+    "threads": "6",
+    "bframes": "3",
+    "keyint": "250",
+    "rc": "crf",
+    "crf": "16.0",
+    "aq": "1:1.00"
+   },
+   "rc": [
+    0,
+    0
+   ]
+  },
+  "remotion+gsap/s3": {
+   "wall_s_runs": [
+    21.99,
+    18.79
+   ],
+   "tree_rss_peak_mb_runs": [
+    3069,
+    3022
+   ],
+   "time_max_rss_mb_runs": [
+    1453,
+    1392
+   ],
+   "size_bytes": 294070,
+   "frames": 180,
+   "pix_fmt": "yuvj420p",
+   "x264": {
+    "ref": "3",
+    "deblock": "1:0:0",
+    "me": "hex",
+    "subme": "7",
+    "psy_rd": "1.00:0.00",
+    "threads": "6",
+    "bframes": "3",
+    "keyint": "250",
+    "rc": "crf",
+    "crf": "16.0",
+    "aq": "1:1.00"
+   },
+   "rc": [
+    0,
+    0
+   ]
+  },
+  "hyperframes/s1": {
+   "wall_s_runs": [
+    7.06,
+    5.06
+   ],
+   "tree_rss_peak_mb_runs": [
+    1913,
+    1940
+   ],
+   "time_max_rss_mb_runs": [
+    324,
+    324
+   ],
+   "size_bytes": 322566,
+   "frames": 180,
+   "pix_fmt": "yuv420p",
+   "x264": {
+    "ref": "2",
+    "deblock": "1:1:1",
+    "me": "hex",
+    "subme": "4",
+    "psy_rd": "1.00:0.00",
+    "threads": "4",
+    "bframes": "0",
+    "keyint": "250",
+    "rc": "crf",
+    "crf": "16.0",
+    "aq": "3:0.80"
+   },
+   "rc": [
+    0,
+    0
+   ]
+  },
+  "hyperframes/s2": {
+   "wall_s_runs": [
+    6.87,
+    6.48
+   ],
+   "tree_rss_peak_mb_runs": [
+    2136,
+    2120
+   ],
+   "time_max_rss_mb_runs": [
+    324,
+    324
+   ],
+   "size_bytes": 158017,
+   "frames": 180,
+   "pix_fmt": "yuv420p",
+   "x264": {
+    "ref": "2",
+    "deblock": "1:1:1",
+    "me": "hex",
+    "subme": "4",
+    "psy_rd": "1.00:0.00",
+    "threads": "4",
+    "bframes": "0",
+    "keyint": "250",
+    "rc": "crf",
+    "crf": "16.0",
+    "aq": "3:0.80"
+   },
+   "rc": [
+    0,
+    0
+   ],
+   "note": "wall/RSS from v1 runs; v3 (committed) renders: 5.76, 5.82, 5.97 s"
+  },
+  "hyperframes/s3": {
+   "wall_s_runs": [
+    5.68,
+    5.94
+   ],
+   "tree_rss_peak_mb_runs": [
+    1940,
+    1868
+   ],
+   "time_max_rss_mb_runs": [
+    324,
+    324
+   ],
+   "size_bytes": 225361,
+   "frames": 180,
+   "pix_fmt": "yuv420p",
+   "x264": {
+    "ref": "2",
+    "deblock": "1:1:1",
+    "me": "hex",
+    "subme": "4",
+    "psy_rd": "1.00:0.00",
+    "threads": "4",
+    "bframes": "0",
+    "keyint": "250",
+    "rc": "crf",
+    "crf": "16.0",
+    "aq": "3:0.80"
+   },
+   "rc": [
+    0,
+    0
+   ]
+  }
+ },
+ "overhead_breakdown_s2": {
+  "remotion_bundle_s": 14.31,
+  "remotion_render_1_frame_from_bundle_s": 1.66,
+  "remotion_render_180_frames_from_bundle_s": 7.7,
+  "remotion_ms_per_frame_excl_startup": 33.7,
+  "remotion_180_frames_x264_preset_faster_s": 7.84,
+  "hyperframes_render_1_frame_s": [
+   3.43,
+   2.59
+  ],
+  "hyperframes_render_180_frames_s": [
+   6.87,
+   6.48,
+   6.53,
+   6.43,
+   6.34
+  ],
+  "hyperframes_ms_per_frame_excl_startup": 19.6,
+  "hyperframes_workers_1_vs_3": "same wall (6.3-6.5 s): capture is not the bottleneck at this size",
+  "note": "Remotion through render.sh re-bundles webpack on every call (8-15 s, shared cache across worktrees); bundle once and render from the bundle for batches."
+ },
+ "frame_accuracy_px": {
+  "remotion/s1": [
+   {
+    "frame": 17,
+    "probe": "rule",
+    "expected": 352.13,
+    "measured": 352.0,
+    "err": -0.13
+   },
+   {
+    "frame": 20,
+    "probe": "rule",
+    "expected": 443.21,
+    "measured": 443.02,
+    "err": -0.19
+   },
+   {
+    "frame": 26,
+    "probe": "rule",
+    "expected": 481.38,
+    "measured": 480.98,
+    "err": -0.4
+   }
+  ],
+  "remotion/s2": [
+   {
+    "frame": 24,
+    "probe": "bar0",
+    "expected": 347.5,
+    "measured": 347.99,
+    "err": 0.49
+   },
+   {
+    "frame": 30,
+    "probe": "bar0",
+    "expected": 489.43,
+    "measured": 489.02,
+    "err": -0.41
+   },
+   {
+    "frame": 36,
+    "probe": "bar0",
+    "expected": 525.06,
+    "measured": 525.0,
+    "err": -0.06
+   }
+  ],
+  "remotion/s3": [
+   {
+    "frame": 78,
+    "probe": "panel_left",
+    "expected": 981.15,
+    "measured": 981.16,
+    "err": 0.02
+   },
+   {
+    "frame": 80,
+    "probe": "panel_left",
+    "expected": 882.21,
+    "measured": 882.11,
+    "err": -0.09
+   },
+   {
+    "frame": 84,
+    "probe": "panel_left",
+    "expected": 479.96,
+    "measured": 479.99,
+    "err": 0.03
+   },
+   {
+    "frame": 92,
+    "probe": "panel_right",
+    "expected": 354.8,
+    "measured": 355.0,
+    "err": 0.2
+   },
+   {
+    "frame": 94,
+    "probe": "panel_right",
+    "expected": 197.79,
+    "measured": 198.04,
+    "err": 0.25
+   },
+   {
+    "frame": 98,
+    "probe": "panel_right",
+    "expected": 39.65,
+    "measured": 40.03,
+    "err": 0.39
+   }
+  ],
+  "remotion+gsap/s1": [
+   {
+    "frame": 17,
+    "probe": "rule",
+    "expected": 352.13,
+    "measured": 352.0,
+    "err": -0.13
+   },
+   {
+    "frame": 20,
+    "probe": "rule",
+    "expected": 443.21,
+    "measured": 443.02,
+    "err": -0.19
+   },
+   {
+    "frame": 26,
+    "probe": "rule",
+    "expected": 481.38,
+    "measured": 480.98,
+    "err": -0.4
+   }
+  ],
+  "remotion+gsap/s2": [
+   {
+    "frame": 24,
+    "probe": "bar0",
+    "expected": 347.5,
+    "measured": 347.99,
+    "err": 0.49
+   },
+   {
+    "frame": 30,
+    "probe": "bar0",
+    "expected": 489.43,
+    "measured": 489.02,
+    "err": -0.41
+   },
+   {
+    "frame": 36,
+    "probe": "bar0",
+    "expected": 525.06,
+    "measured": 525.0,
+    "err": -0.06
+   }
+  ],
+  "remotion+gsap/s3": [
+   {
+    "frame": 78,
+    "probe": "panel_left",
+    "expected": 981.15,
+    "measured": 981.16,
+    "err": 0.02
+   },
+   {
+    "frame": 80,
+    "probe": "panel_left",
+    "expected": 882.21,
+    "measured": 882.11,
+    "err": -0.09
+   },
+   {
+    "frame": 84,
+    "probe": "panel_left",
+    "expected": 479.96,
+    "measured": 479.99,
+    "err": 0.03
+   },
+   {
+    "frame": 92,
+    "probe": "panel_right",
+    "expected": 354.8,
+    "measured": 355.0,
+    "err": 0.2
+   },
+   {
+    "frame": 94,
+    "probe": "panel_right",
+    "expected": 197.79,
+    "measured": 198.04,
+    "err": 0.25
+   },
+   {
+    "frame": 98,
+    "probe": "panel_right",
+    "expected": 39.65,
+    "measured": 40.03,
+    "err": 0.39
+   }
+  ],
+  "hyperframes/s1": [
+   {
+    "frame": 17,
+    "probe": "rule",
+    "expected": 352.13,
+    "measured": 352.05,
+    "err": -0.08
+   },
+   {
+    "frame": 20,
+    "probe": "rule",
+    "expected": 443.21,
+    "measured": 443.13,
+    "err": -0.08
+   },
+   {
+    "frame": 26,
+    "probe": "rule",
+    "expected": 481.38,
+    "measured": 481.41,
+    "err": 0.03
+   }
+  ],
+  "hyperframes/s2": [
+   {
+    "frame": 24,
+    "probe": "bar0",
+    "expected": 347.5,
+    "measured": 347.35,
+    "err": -0.15
+   },
+   {
+    "frame": 30,
+    "probe": "bar0",
+    "expected": 489.43,
+    "measured": 489.18,
+    "err": -0.25
+   },
+   {
+    "frame": 36,
+    "probe": "bar0",
+    "expected": 525.06,
+    "measured": 524.95,
+    "err": -0.11
+   }
+  ],
+  "hyperframes/s3": [
+   {
+    "frame": 78,
+    "probe": "panel_left",
+    "expected": 981.15,
+    "measured": 981.11,
+    "err": -0.04
+   },
+   {
+    "frame": 80,
+    "probe": "panel_left",
+    "expected": 882.21,
+    "measured": 882.11,
+    "err": -0.1
+   },
+   {
+    "frame": 84,
+    "probe": "panel_left",
+    "expected": 479.96,
+    "measured": 479.98,
+    "err": 0.02
+   },
+   {
+    "frame": 92,
+    "probe": "panel_right",
+    "expected": 354.8,
+    "measured": 354.98,
+    "err": 0.18
+   },
+   {
+    "frame": 94,
+    "probe": "panel_right",
+    "expected": 197.79,
+    "measured": 198.02,
+    "err": 0.23
+   },
+   {
+    "frame": 98,
+    "probe": "panel_right",
+    "expected": 39.65,
+    "measured": 40.01,
+    "err": 0.36
+   }
+  ]
+ },
+ "determinism_same_comp_twice": {
+  "remotion/s1": {
+   "frames": 180,
+   "identical_frames": 180,
+   "max_abs_diff": 0,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "remotion/s2": {
+   "frames": 180,
+   "identical_frames": 180,
+   "max_abs_diff": 0,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "remotion/s3": {
+   "frames": 180,
+   "identical_frames": 180,
+   "max_abs_diff": 0,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "remotion+gsap/s1": {
+   "frames": 180,
+   "identical_frames": 180,
+   "max_abs_diff": 0,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "remotion+gsap/s2": {
+   "frames": 180,
+   "identical_frames": 180,
+   "max_abs_diff": 0,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "remotion+gsap/s3": {
+   "frames": 180,
+   "identical_frames": 180,
+   "max_abs_diff": 0,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "hyperframes/s1": {
+   "frames": 180,
+   "identical_frames": 180,
+   "max_abs_diff": 0,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "hyperframes/s3": {
+   "frames": 180,
+   "identical_frames": 180,
+   "max_abs_diff": 0,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "hyperframes/s2 (v1: SVG circle, GSAP attr r \u2014 superseded)": {
+   "frames": 180,
+   "identical_frames": 112,
+   "max_abs_diff": 14,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "hyperframes/s2 (v3: HTML dot + transform \u2014 committed/delivered) run1 vs run2": {
+   "frames": 180,
+   "identical_frames": 177,
+   "max_abs_diff": 14,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "hyperframes/s2 (v3) run1 vs run3": {
+   "frames": 180,
+   "identical_frames": 176,
+   "max_abs_diff": 14,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  }
+ },
+ "determinism_notes": {
+  "remotion and remotion+gsap": "all 6 compositions bit-identical run to run (180/180 frames, max diff 0)",
+  "hyperframes s1, s3 (HTML/CSS only)": "bit-identical run to run (180/180)",
+  "hyperframes s2 v1 (SVG <circle> scaled with GSAP attr r)": "68/180 frames differ run to run (end dot, <=117 px, max 14/255); also with --workers 1",
+  "hyperframes s2 v2 (SVG circle scaled with GSAP transform + svgOrigin)": "dot drawn 9-12 px up-left of the line end (wrong position, caught by the pixel probe); run-to-run 99/180 then 180/180 identical: unreliable",
+  "hyperframes s2 v3 (dot as HTML div + transform; committed)": "position exact (matches Remotion bbox to the pixel); 176-177/180 identical: the residual is 7 px of the SVG line stroke under the dot on 3-4 frames (147-150), max diff 14/255, SSIM 1.0000 - invisible but not bit-exact"
+ },
+ "cross_tech_similarity": {
+  "s1 remotion vs remotion+gsap": {
+   "identical_frames": 164,
+   "max_abs_diff": 43,
+   "mean_abs_diff": 0.0032,
+   "ssim_mean": 0.99998,
+   "ssim_min": 0.99945
+  },
+  "s1 remotion vs hyperframes": {
+   "identical_frames": 0,
+   "max_abs_diff": 238,
+   "mean_abs_diff": 1.2416,
+   "ssim_mean": 0.99252,
+   "ssim_min": 0.99036
+  },
+  "s2 remotion vs remotion+gsap": {
+   "identical_frames": 180,
+   "max_abs_diff": 0,
+   "mean_abs_diff": 0.0,
+   "ssim_mean": 1.0,
+   "ssim_min": 1.0
+  },
+  "s2 remotion vs hyperframes": {
+   "identical_frames": 0,
+   "max_abs_diff": 186,
+   "mean_abs_diff": 1.0459,
+   "ssim_mean": 0.99609,
+   "ssim_min": 0.99558
+  },
+  "s3 remotion vs remotion+gsap": {
+   "identical_frames": 156,
+   "max_abs_diff": 43,
+   "mean_abs_diff": 0.0006,
+   "ssim_mean": 1.0,
+   "ssim_min": 0.99998
+  },
+  "s3 remotion vs hyperframes": {
+   "identical_frames": 0,
+   "max_abs_diff": 248,
+   "mean_abs_diff": 0.5061,
+   "ssim_mean": 0.99856,
+   "ssim_min": 0.99588
+  }
+ },
+ "loc_non_blank_non_comment": {
+  "remotion": {
+   "s1": 44,
+   "s2": 47,
+   "s3": 32,
+   "shared": 19,
+   "total": 142
+  },
+  "remotion+gsap": {
+   "s1": 50,
+   "s2": 58,
+   "s3": 45,
+   "shared": 19,
+   "total": 172
+  },
+  "hyperframes": {
+   "s1": 47,
+   "s2": 78,
+   "s3": 49,
+   "shared": 43,
+   "total": 217
+  }
+ },
+ "edit_test_s2": {
+  "remotion": {
+   "edits": 2,
+   "lines_changed": 2,
+   "files_touched": 1
+  },
+  "remotion+gsap": {
+   "edits": 2,
+   "lines_changed": 2,
+   "files_touched": 1
+  },
+  "hyperframes": {
+   "edits": 3,
+   "lines_changed": 3,
+   "files_touched": 1
+  }
+ },
+ "hyperframes_check": {
+  "s1": "ok (0 errors; 10 outside_safe_zone warnings: HF safe box 288-1248 x 120-888 is stricter than the E2A one)",
+  "s2": "ok, 0 errors",
+  "s3": "ok, 0 errors; layout warnings only"
+ },
+ "stability": {
+  "remotion": "18/18 renders rc 0, no retries",
+  "hyperframes": "18/18 renders rc 0, no retries (+5 extra renders rc 0)"
+ },
+ "cost": "0 EUR: all local, open source (Remotion company licence terms apply to Remotion as already used; HyperFrames package Apache-2.0 per npm metadata - verify before commercial reliance)",
+ "cross_tech_note": "remotion vs remotion+gsap: s2 bit-identical, s1/s3 differ only on a few frames by float rounding of eases (SSIM >= 0.9994). remotion vs hyperframes: no frame bit-identical (different encoder settings, colour range tags and glyph rasterisation on text edges) but SSIM >= 0.990 everywhere and every geometric probe within 0.5 px.",
+ "encoder_comparability": {
+  "remotion": "x264 preset medium-like (subme 7, ref 3, bframes 3), output tagged yuvj420p full range / bt470bg",
+  "hyperframes": "x264 faster-like (subme 4, ref 2, bframes 0, aq 3), yuv420p tv range / bt709 tags",
+  "consequence": "file sizes are not comparable (HF ~19 % smaller at same crf because of different settings, not better compression). Encoder is not the bottleneck: Remotion with --x264-preset faster 7.84 s, veryfast 7.34 s vs medium 7.70 s from the same bundle.",
+  "decoded_colours_s2_f120": {
+   "token navy (11,28,61)": {
+    "remotion": [
+     11,
+     27,
+     60
+    ],
+    "hyperframes": [
+     11,
+     26,
+     59
+    ]
+   },
+   "token gold (201,162,77)": {
+    "remotion": [
+     200,
+     161,
+     77
+    ],
+    "hyperframes": [
+     199,
+     161,
+     77
+    ]
+   }
+  }
+ }
+}

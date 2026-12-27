@@ -1,0 +1,42 @@
+[
+ {
+  "id": "lab.hf-clip-layer",
+  "module": "lab",
+  "name": "HyperFrames clip as a Remotion layer",
+  "description": "A HyperFrames-rendered MP4 placed with OffthreadVideo inside a Remotion composition, with Remotion layers on top.",
+  "purpose": "Reuse an HTML/GSAP animation (outside designer, HyperFrames block) without porting it, keeping Remotion as the composer.",
+  "file": "template/src/mds/lab/HfLayer.tsx",
+  "export": "HfInRemotion",
+  "preview": {"composition": "MdsLabHfInRemotion", "frame": 130, "still": "motion-system/showcase/lab/hf-in-remotion-f130.jpg"},
+  "params": [{"name": "src", "type": "string", "default": "mds-lab/hf_s2.mp4", "desc": "clip path under template/public (generated, git-ignored)"}],
+  "duration": {"default": 180, "min": 1, "max": 9000, "unit": "frames@30"},
+  "in_out": "Clip plays frame-exact; overlays enter with MDS ramps.",
+  "use_for": ["existing HTML/GSAP animations", "registry blocks rendered offline"],
+  "avoid_for": ["anything that needs MDS tokens live, audio sync or edits per episode (port it to Remotion instead)"],
+  "profiles": ["creative-studio"],
+  "render_cost": {"class": "low", "ms_per_frame": 20},
+  "compat": ["9:16", "16:9", "remotion 4.0.539", "hyperframes 0.10.79"],
+  "tests": ["tools/mds/mds_bench.py probe", "tools/mds/mds_determinism.py"],
+  "status": "experimental"
+ },
+ {
+  "id": "lab.tech-comparison-scenes",
+  "module": "lab",
+  "name": "Technology comparison scenes (S1 player, S2 stats, S3 type-wipe)",
+  "description": "Same spec built in Remotion interpolate, Remotion + GSAP bridge and HyperFrames; benchmark references, not production components.",
+  "purpose": "Evidence for motion-system/docs/17-tech-comparison.md; regression test for the GSAP bridge determinism.",
+  "file": "template/src/mds/lab/remotion/S2.tsx",
+  "export": "S2Remotion",
+  "preview": {"composition": "MdsLabS2Remotion", "frame": 120, "still": "motion-system/showcase/lab/s2-contact.jpg"},
+  "params": [],
+  "duration": {"default": 180, "min": 180, "max": 180, "unit": "frames@30"},
+  "in_out": "See motion-system/benchmarks/SCENES_SPEC.md",
+  "use_for": ["benchmarks", "GSAP bridge regression"],
+  "avoid_for": ["publishing (sample data, owner portrait not in repo)"],
+  "profiles": [],
+  "render_cost": {"class": "low", "ms_per_frame": 34},
+  "compat": ["9:16", "remotion 4.0.539", "gsap 3.15.1"],
+  "tests": ["python3 tools/mds/mds_bench.py run"],
+  "status": "experimental"
+ }
+]

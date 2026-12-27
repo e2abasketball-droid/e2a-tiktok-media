@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/e2a-lab.js"></script>
+<link rel="stylesheet" href="assets/e2a-lab.css" />
+<!-- MDS lab (c) HyperFrames — S2 statistics composition. Spec: motion-system/benchmarks/SCENES_SPEC.md -->
+<style>
+  #s2-titlebox { left: 64px; top: 250px; height: 110px; overflow: hidden; }
+  #s2-title { font-family: var(--display); font-weight: 800; font-size: 110px; line-height: 1; color: var(--white); white-space: nowrap; }
+  .s2-label { left: 64px; font-family: var(--sub); font-weight: 600; font-size: 36px; color: var(--mist); letter-spacing: 0.04em; line-height: 1; }
+  .s2-track { left: 64px; width: 760px; height: 28px; background: var(--hairline); }
+  .s2-fill { left: 64px; height: 28px; background: var(--white); transform-origin: 0 0; }
+  .s2-fill.hl { background: var(--gold); }
+  .s2-num { left: 850px; font-family: var(--display); font-weight: 700; font-size: 64px; line-height: 1; color: var(--white); font-variant-numeric: tabular-nums; }
+  #s2-clabel { left: 64px; top: 1080px; font-family: var(--sub); font-weight: 600; font-size: 30px; color: var(--mist); letter-spacing: 0.12em; }
+  #s2-base { left: 64px; top: 1400px; width: 866px; height: 2px; background: var(--hairline); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920" data-fps="30">
+  <div id="s2-stage" class="clip" data-start="0" data-duration="6" data-track-index="0" style="position:absolute;inset:0;background:var(--navy)">
+    <div class="tag">Sample data</div>
+    <div id="s2-grp" class="abs" style="inset:0">
+      <div id="s2-titlebox" class="abs"><div id="s2-title">SEASON PROFILE</div></div>
+      <div id="s2-l0" class="abs s2-label" style="top:470px">AT THE RIM</div>
+      <div class="abs s2-track" style="top:520px"></div>
+      <div id="s2-f0" class="abs s2-fill" style="top:520px;width:471.2px"></div>
+      <div id="s2-n0" class="abs s2-num" style="top:500px">0%</div>
+      <div id="s2-l1" class="abs s2-label" style="top:620px">MID-RANGE</div>
+      <div class="abs s2-track" style="top:670px"></div>
+      <div id="s2-f1" class="abs s2-fill" style="top:670px;width:364.8px"></div>
+      <div id="s2-n1" class="abs s2-num" style="top:650px">0%</div>
+      <div id="s2-l2" class="abs s2-label" style="top:770px">CORNER 3</div>
+      <div class="abs s2-track" style="top:820px"></div>
+      <div id="s2-f2" class="abs s2-fill hl" style="top:820px;width:539.6px"></div>
+      <div id="s2-n2" class="abs s2-num" style="top:800px">0%</div>
+      <div id="s2-l3" class="abs s2-label" style="top:920px">ABOVE THE BREAK 3</div>
+      <div class="abs s2-track" style="top:970px"></div>
+      <div id="s2-f3" class="abs s2-fill" style="top:970px;width:296.4px"></div>
+      <div id="s2-n3" class="abs s2-num" style="top:950px">0%</div>
+      <div id="s2-clabel" class="abs">LAST 8 GAMES · POINTS</div>
+      <div id="s2-base" class="abs"></div>
+      <svg class="abs" width="1080" height="1920" style="left:0;top:0">
+        <path id="s2-line" fill="none" stroke="#C9A24D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="" />
+      </svg>
+      <!-- end dot as an HTML element: GSAP attr r on the SVG circle gave run-to-run pixel differences and svgOrigin scaling
+           shifted it by its radius (RESULTS.md); HTML + transform is exact and deterministic -->
+      <div id="s2-dot" class="abs" style="left:918px;top:1154px;width:24px;height:24px;border-radius:12px;background:var(--gold)"></div>
+    </div>
+  </div>
+</div>
+<script>
+  const {EASE, T} = window.E2A;
+  const IN = {ease: EASE.enter};
+  const BARS = [62, 48, 71, 39];
+  const LINE = [12, 15, 11, 18, 21, 19, 24, 27];
+  const pts = LINE.map((p, j) => [64 + (866 * j) / 7, 1400 - (260 * p) / 30]);
+  const d = pts.map(([x, y], j) => (j ? 'L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1)).join(' ');
+  const len = pts.reduce((s, [x, y], j) => (j ? s + Math.hypot(x - pts[j - 1][0], y - pts[j - 1][1]) : 0), 0);
+  const line = document.getElementById('s2-line');
+  line.setAttribute('d', d);
+  line.setAttribute('stroke-dasharray', len + ' ' + len);
+  const dot = document.getElementById('s2-dot');
+  const tl = gsap.timeline({paused: true});
+  tl.fromTo('#s2-title', {yPercent: 100}, {yPercent: 0, duration: T(18), ...IN}, 0);
+  BARS.forEach((v, i) => {
+    const n = document.getElementById('s2-n' + i), c = {v: 0};
+    tl.fromTo('#s2-l' + i, {opacity: 0}, {opacity: 1, duration: T(12), ...IN}, T(12 + 4 * i))
+      .fromTo('#s2-f' + i, {scaleX: 0}, {scaleX: 1, duration: T(30), ...IN}, T(20 + 4 * i))
+      .fromTo(c, {v: 0}, {v, duration: T(30), ...IN, onUpdate: () => (n.textContent = Math.round(c.v) + '%')}, T(20 + 4 * i));
+  });
+  tl.fromTo('#s2-base', {scaleX: 0}, {scaleX: 1, duration: T(12), ...IN}, T(50))
+    .fromTo('#s2-clabel', {opacity: 0}, {opacity: 1, duration: T(10), ...IN}, T(56))
+    .fromTo(line, {strokeDashoffset: len}, {strokeDashoffset: 0, duration: T(40), ...IN, autoRound: false}, T(60))
+    .fromTo(dot, {scale: 0}, {scale: 1, duration: T(10), ...IN}, T(98))
+    .fromTo('#s2-grp', {opacity: 1}, {opacity: 0, duration: T(13), ease: EASE.exit, immediateRender: false}, T(162));
+  window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

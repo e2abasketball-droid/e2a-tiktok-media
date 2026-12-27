@@ -4,6 +4,14 @@ import {Composition, useCurrentFrame} from 'remotion';
 import {Field, HalfCourtSVG, Logo, Tag} from '../core/primitives';
 import {C, FONT} from '../core/tokens';
 import {life} from '../core/motion';
+import {LAB} from './spec';
+import {S1Remotion} from './remotion/S1';
+import {S2Remotion} from './remotion/S2';
+import {S3Remotion} from './remotion/S3';
+import {S1Gsap} from './gsap/S1';
+import {S2Gsap} from './gsap/S2';
+import {S3Gsap} from './gsap/S3';
+import {HfInRemotion} from './HfLayer';
 
 const Smoke: React.FC = () => {
   const f = useCurrentFrame();
@@ -22,5 +30,11 @@ const Smoke: React.FC = () => {
 export const LabCompositions: React.FC = () => (
   <>
     <Composition id="MdsSmoke" component={Smoke} durationInFrames={60} fps={30} width={1080} height={1920} />
+    {/* Technology comparison (motion-system/benchmarks/SCENES_SPEC.md): (a) pure interpolate vs (b) GSAP bridge */}
+    {([['MdsLabS1Remotion', S1Remotion], ['MdsLabS2Remotion', S2Remotion], ['MdsLabS3Remotion', S3Remotion],
+      ['MdsLabS1Gsap', S1Gsap], ['MdsLabS2Gsap', S2Gsap], ['MdsLabS3Gsap', S3Gsap]] as const).map(([id, Comp]) => (
+      <Composition key={id} id={id} component={Comp} durationInFrames={LAB.frames} fps={LAB.fps} width={LAB.w} height={LAB.h} />
+    ))}
+    <Composition id="MdsLabHfInRemotion" component={HfInRemotion} durationInFrames={LAB.frames} fps={LAB.fps} width={LAB.w} height={LAB.h} />
   </>
 );
