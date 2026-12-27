@@ -1,0 +1,43 @@
+{
+ "episode": "E2A_Zoom_Rip_Action_V001",
+ "flow": "continuous",
+ "about": "Owner brief 27 Dec 2026 14:31Z 'ZOOM RIP ACTION': owner script (section 5) with one precision change (the defender gets stuck behind the back screen), then three alternative hooks in the same take for hook tests. One continuous take, never regenerate. Audio System V2: continuous paragraph, two short tags (hook; suspense on \"But watch the first screener\" then rising).",
+ "lines": [
+  [
+   "tag:powerful, confident, intriguing hook",
+   "Everyone watches the ball. And that's exactly why this play works."
+  ],
+  [
+   "explanation",
+   "Start with a pindown into a handoff. That's Zoom Action. The defense shifts its attention toward the ball."
+  ],
+  [
+   "tag!slower suspense, then rising to an energetic finish",
+   "But watch the first screener."
+  ],
+  [
+   "explanation",
+   "A teammate sets a back screen, and his defender gets stuck behind it."
+  ],
+  [
+   "explanation",
+   "He cuts straight to the rim, catches the pass, and finishes before the help can recover. That's Zoom Rip."
+  ],
+  [
+   "explanation",
+   "The real advantage was created without the ball."
+  ],
+  [
+   "explanation",
+   "Stop watching the handoff. The real threat is behind it."
+  ],
+  [
+   "explanation",
+   "The player who looks harmless is about to score."
+  ],
+  [
+   "explanation",
+   "Nobody guards the first screener. That's the mistake."
+  ]
+ ]
+}

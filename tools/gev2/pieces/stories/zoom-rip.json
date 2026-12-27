@@ -1,0 +1,447 @@
+{
+ "id": "E2A_Zoom_Rip_Action_V001",
+ "about": "Owner brief 27 Dec 2026 14:31Z 'E2A BASKETBALL - ZOOM RIP ACTION': pindown into a dribble handoff (Zoom Action), rip back screen on the first screener's defender, the first screener cuts, catches and scores. Play gev2-zr (both screens legal), one Nathaniel take (341 cr), master = 0-25.9 s of the take.",
+ "words": "zoom-rip.words.json",
+ "play": "gev2-zr",
+ "script": "template/tactical/episodes/zoomrip/script.json",
+ "kits": {
+  "O": "navy",
+  "X": "white"
+ },
+ "cut": {
+  "hook": 0,
+  "rewind": 128,
+  "pin": 138,
+  "handoff": 170,
+  "attention": 255,
+  "freeze": 335,
+  "rip": 385,
+  "cut": 505,
+  "payoff": 578,
+  "rewind2": 693,
+  "recap": 703,
+  "end": 790,
+  "last": 850
+ },
+ "cams": {
+  "main": [
+   10,
+   46,
+   30
+  ],
+  "detail": [
+   -20,
+   40,
+   30
+  ],
+  "hook": {
+   "yaw": [
+    28,
+    16
+   ],
+   "pitch": [
+    66,
+    70
+   ],
+   "fov": 34
+  },
+  "finish": {
+   "yaw": [
+    -24,
+    -16
+   ],
+   "pitch": [
+    68,
+    72
+   ],
+   "fov": 38
+  },
+  "recap": [
+   0,
+   24,
+   32
+  ],
+  "win": 20
+ },
+ "labels": [
+  [
+   "O5",
+   "FIRST SCREENER",
+   [
+    "first",
+    11.5
+   ],
+   [
+    "A",
+    12.9
+   ]
+  ]
+ ],
+ "titles": {
+  "hook1": [
+   "WATCH THE *DEFENSE.*"
+  ],
+  "hook2": [
+   "THE *REAL* THREAT."
+  ],
+  "pin": [
+   "*PIN* DOWN"
+  ],
+  "handoff": [
+   "*HAND*OFF"
+  ],
+  "zoom": [
+   "*ZOOM* ACTION"
+  ],
+  "rip": [
+   "*RIP* SCREEN"
+  ],
+  "lane": [
+   "*OPEN* LANE"
+  ],
+  "zoomrip": [
+   "ZOOM *RIP*"
+  ],
+  "final": [
+   "ZOOM *RIP* ACTION"
+  ]
+ },
+ "title_at": {
+  "hook1": [
+   0.2,
+   [
+    "and",
+    1.5
+   ]
+  ],
+  "hook2": [
+   [
+    "and",
+    1.5
+   ],
+   3.2
+  ],
+  "pin": [
+   [
+    "pin",
+    4.5
+   ],
+   [
+    "handoff.",
+    5.5
+   ]
+  ],
+  "handoff": [
+   [
+    "handoff.",
+    5.5
+   ],
+   [
+    "That's",
+    6.5
+   ]
+  ],
+  "zoom": [
+   [
+    "zoom",
+    7.0
+   ],
+   [
+    "The",
+    8.0
+   ]
+  ],
+  "rip": [
+   [
+    "back",
+    13.5
+   ],
+   [
+    "gets",
+    15.0
+   ]
+  ],
+  "lane": [
+   [
+    "He",
+    16.5
+   ],
+   [
+    "rim,",
+    17.5
+   ]
+  ],
+  "zoomrip": [
+   [
+    "zoom",
+    22.0
+   ],
+   [
+    "The",
+    23.0
+   ]
+  ],
+  "final": [
+   26.5,
+   28.25
+  ]
+ },
+ "recap_words": [
+  [
+   "RIP",
+   "contact.rip"
+  ],
+  [
+   "CUT",
+   "ripuse.shoulder"
+  ]
+ ],
+ "recap_at": {
+  "RIP": [
+   4.0,
+   5.0
+  ],
+  "CUT": [
+   2.5,
+   3.3
+  ]
+ },
+ "subs": [
+  [
+   "Everyone",
+   "ball,",
+   "Everyone watches the *ball.*"
+  ],
+  [
+   "and",
+   "works.",
+   "And that's exactly why\nthis play works."
+  ],
+  [
+   "Start",
+   "handoff.",
+   "Start with a *pin down*\ninto a *handoff.*"
+  ],
+  [
+   "That's",
+   "action.",
+   "That's *Zoom Action.*"
+  ],
+  [
+   "The",
+   "ball,",
+   "The defense shifts\nits attention to the ball,"
+  ],
+  [
+   "but",
+   "screener.",
+   "but watch\nthe *first screener.*"
+  ],
+  [
+   "A",
+   "screen,",
+   "A teammate sets\na *back screen,*"
+  ],
+  [
+   "and",
+   "it.",
+   "and his defender\ngets stuck behind it."
+  ],
+  [
+   "He",
+   "rim,",
+   "He cuts straight\nto the rim,"
+  ],
+  [
+   "catches",
+   "pass,",
+   "catches the pass,"
+  ],
+  [
+   "and",
+   "recover.",
+   "and finishes before\nthe help can recover."
+  ],
+  [
+   "That's",
+   "rip.",
+   "That's *Zoom Rip.*"
+  ],
+  [
+   "The",
+   "ball.",
+   "The real advantage was\ncreated *without the ball.*"
+  ]
+ ],
+ "sound": {
+  "track": "music/cinematic/cine-10.mp3",
+  "under": 17.0
+ },
+ "end": {
+  "mark": 26.4,
+  "mark_args": {}
+ },
+ "clock": {
+  "hook": [
+   [
+    0,
+    2.0
+   ],
+   [
+    1.6,
+    2.62
+   ],
+   [
+    3.3,
+    4.45
+   ],
+   [
+    3.95,
+    4.63
+   ],
+   [
+    "end",
+    4.65
+   ]
+  ],
+  "pin": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    1.45
+   ]
+  ],
+  "handoff": [
+   [
+    0,
+    1.45
+   ],
+   [
+    0.7,
+    2.5
+   ],
+   [
+    1.6,
+    2.85
+   ],
+   [
+    "end",
+    3.1
+   ]
+  ],
+  "attention": [
+   [
+    0,
+    3.1
+   ],
+   [
+    "end",
+    3.48
+   ]
+  ],
+  "freeze": [
+   [
+    0,
+    3.48
+   ],
+   [
+    "end",
+    3.56
+   ]
+  ],
+  "rip": [
+   [
+    0,
+    3.56
+   ],
+   [
+    1.2,
+    3.62
+   ],
+   [
+    3.07,
+    4.12
+   ],
+   [
+    "end",
+    4.4
+   ]
+  ],
+  "cut": [
+   [
+    0,
+    4.4
+   ],
+   [
+    0.55,
+    4.6
+   ],
+   [
+    0.95,
+    4.62
+   ],
+   [
+    1.09,
+    4.64
+   ],
+   [
+    2.05,
+    5.24
+   ],
+   [
+    "end",
+    5.26
+   ]
+  ],
+  "payoff": [
+   [
+    0,
+    5.26
+   ],
+   [
+    1.2,
+    5.74
+   ],
+   [
+    2.4,
+    6.3
+   ],
+   [
+    "end",
+    6.6
+   ]
+  ],
+  "recap": [
+   [
+    0,
+    3.4
+   ],
+   [
+    0.6,
+    3.8
+   ],
+   [
+    1.6,
+    4.5
+   ],
+   [
+    "end",
+    5.4
+   ]
+  ],
+  "end": [
+   [
+    0,
+    1.6
+   ],
+   [
+    "end",
+    2.0
+   ]
+  ]
+ },
+ "kits_note": "E2A navy attack vs white defence (red only for errors)"
+}

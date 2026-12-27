@@ -1,0 +1,377 @@
+{
+ "id": "gev2-zr",
+ "title": "Zoom Rip: pindown into a dribble handoff (Zoom Action), then a rip back screen for the pindown screener, who cuts to the rim and scores (reference: WhatsApp 27 Dec, first execution 00:00-00:06 + explanation 00:06-00:14)",
+ "concept": "screener-becomes-threat",
+ "teaches": "Zoom Action pulls every eye to the handoff; the first screener gets a blind back screen (Rip) and cuts to the rim before his defender can recover.",
+ "target": "pindown, handoff, rip back screen, cut, feed, layup",
+ "duration": 6.6,
+ "ball": "O1",
+ "live": true,
+ "hands": {
+  "O1": "L"
+ },
+ "offence": {
+  "O1": {
+   "at": [
+    2.4,
+    8.3
+   ],
+   "role": "Point guard, left slot: dribbles at the wing and hands off"
+  },
+  "O2": {
+   "at": [
+    4.6,
+    1.9
+   ],
+   "role": "Wing, left block: comes off the pindown, takes the handoff, makes the pass"
+  },
+  "O3": {
+   "at": [
+    -6.2,
+    3.4
+   ],
+   "role": "Right wing deep: spacing"
+  },
+  "O4": {
+   "at": [
+    -1.9,
+    2.6
+   ],
+   "role": "Big, right block: the rip (back) screener"
+  },
+  "O5": {
+   "at": [
+    2.7,
+    4.6
+   ],
+   "role": "Big, left lane: pindown screener, then the man who scores"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "On the point guard: guards the handoff"
+  },
+  "X2": {
+   "guards": "O2",
+   "role": "On the wing: trails the pindown, chases the handoff"
+  },
+  "X3": {
+   "guards": "O3",
+   "role": "Weak-side wing: sinks"
+  },
+  "X4": {
+   "guards": "O4",
+   "role": "On the rip screener: late help at the rim"
+  },
+  "X5": {
+   "guards": "O5",
+   "role": "On the first screener: watches the handoff, caught behind the rip"
+  }
+ },
+ "coverage": {
+  "scheme": "man",
+  "off_screen": "trail",
+  "trail": {
+   "X2": 0.9,
+   "X5": 1.0
+  },
+  "hug": {
+   "X3": 0.0,
+   "X4": 0.6,
+   "X5": 0.3,
+   "X2": 1.0
+  },
+  "show": {
+   "X4": {
+    "on": "O5",
+    "for": 1.4,
+    "gap": 1.1,
+    "near": 6.0,
+    "lane": 2.4,
+    "speed": 2.4,
+    "floor": 1.6,
+    "after": 3.9,
+    "wait": 0.6,
+    "wait_from": 3.4,
+    "lean": [
+     0.2,
+     0.0
+    ]
+   }
+  },
+  "closeout": {
+   "X2": 1.3
+  },
+  "pin": {
+   "X5": 0.5
+  }
+ },
+ "actions": [
+  {
+   "id": "pin",
+   "who": "O5",
+   "do": "screen",
+   "kind": "down",
+   "on": "X2",
+   "for": "O2",
+   "start": 0.1,
+   "leave": "pinuse.shoulder+0.35",
+   "near": [
+    4.2,
+    3.05
+   ],
+   "toward": [
+    5.2,
+    6.4
+   ]
+  },
+  {
+   "id": "pinuse",
+   "who": "O2",
+   "do": "use",
+   "screen": "pin",
+   "start": 0.75,
+   "path": [
+    [
+     5.15,
+     5.2,
+     5.4
+    ],
+    [
+     5.0,
+     6.45,
+     3.4,
+     "catch"
+    ]
+   ],
+   "pace": 5.0,
+   "clear": 0.7,
+   "shoulder_speed": 4.6
+  },
+  {
+   "id": "zoom",
+   "who": "O1",
+   "do": "dribble",
+   "start": 0.6,
+   "path": [
+    [
+     3.6,
+     7.6,
+     2.4
+    ],
+    [
+     4.35,
+     7.05,
+     1.2,
+     "give"
+    ]
+   ],
+   "pace": 2.6
+  },
+  {
+   "id": "dho",
+   "do": "handoff",
+   "from": "O1",
+   "to": "O2",
+   "catch": "pinuse.catch"
+  },
+  {
+   "id": "clear",
+   "who": "O1",
+   "do": "cut",
+   "start": "dho.catch+0.45",
+   "path": [
+    [
+     5.7,
+     5.4,
+     4.0
+    ],
+    [
+     6.3,
+     3.4,
+     3.6
+    ]
+   ],
+   "pace": 4.4
+  },
+  {
+   "id": "attack",
+   "who": "O2",
+   "do": "dribble",
+   "start": "dho.catch+0.05",
+   "path": [
+    [
+     4.4,
+     6.3,
+     3.0
+    ],
+    [
+     3.4,
+     7.3,
+     3.4
+    ],
+    [
+     3.0,
+     7.5,
+     2.2,
+     "look"
+    ]
+   ],
+   "pace": 3.4
+  },
+  {
+   "id": "lift",
+   "who": "O5",
+   "do": "cut",
+   "start": "pinuse.shoulder+0.4",
+   "path": [
+    [
+     2.25,
+     5.9,
+     2.0,
+     "ready"
+    ]
+   ],
+   "pace": 2.0
+  },
+  {
+   "id": "rip",
+   "who": "O4",
+   "do": "screen",
+   "kind": "back",
+   "on": "X5",
+   "for": "O5",
+   "start": "dho.catch-0.9",
+   "leave": "ripuse.shoulder+0.3",
+   "toward": [
+    0.8,
+    2.8
+   ],
+   "via": [
+    [
+     -0.9,
+     3.4
+    ],
+    [
+     0.7,
+     3.9
+    ]
+   ],
+   "near": [
+    1.85,
+    5.0
+   ],
+   "want": [
+    1.4,
+    4.3
+   ]
+  },
+  {
+   "id": "ripuse",
+   "who": "O5",
+   "do": "use",
+   "screen": "rip",
+   "start": "rip.set+0.2",
+   "path": [
+    [
+     1.3,
+     3.6,
+     6.0
+    ],
+    [
+     0.6,
+     2.65,
+     5.2,
+     "catch"
+    ],
+    [
+     0.35,
+     2.3,
+     3.8,
+     "finish"
+    ]
+   ],
+   "pace": 6.0,
+   "clear": 0.7,
+   "shoulder_speed": 5.2
+  },
+  {
+   "id": "pop",
+   "who": "O4",
+   "do": "cut",
+   "start": "ripuse.shoulder+0.35",
+   "path": [
+    [
+     0.4,
+     5.4,
+     3.0
+    ],
+    [
+     -0.6,
+     6.6,
+     2.0
+    ]
+   ],
+   "pace": 3.2
+  },
+  {
+   "id": "feed",
+   "do": "pass",
+   "from": "O2",
+   "to": "O5",
+   "style": "overhead",
+   "catch": "ripuse.catch",
+   "speed": 9.0,
+   "arc": 3.0
+  },
+  {
+   "id": "finish",
+   "who": "O5",
+   "do": "layup",
+   "start": "max(ripuse.finish, feed.catch+0.5)",
+   "contested": true
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "pin.set",
+    "pinuse.shoulder",
+    "dho.catch",
+    "rip.set",
+    "contact.rip",
+    "feed.release",
+    "feed.catch",
+    "finish.release"
+   ],
+   "says": "pindown, handoff, rip screen hits the first screener's defender, feed, finish"
+  },
+  {
+   "screen": "O5",
+   "says": "the pindown is legal"
+  },
+  {
+   "screen": "O4",
+   "says": "the rip back screen is legal and it hits"
+  }
+ ],
+ "key_moments": {
+  "PIN": "pin.set",
+  "HANDOFF": "dho.catch",
+  "RIP": "rip.set",
+  "CUT": "ripuse.shoulder",
+  "FEED": "feed.release",
+  "CATCH": "feed.catch",
+  "FINISH": "finish.release"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, ten players in frame",
+  "focus": "O5"
+ },
+ "mistakes": [
+  "The first screener stays and watches the handoff",
+  "The rip screen is set late or moving",
+  "The pass waits until the defender recovers"
+ ]
+}
