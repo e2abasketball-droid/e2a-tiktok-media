@@ -1,0 +1,12 @@
+{"id":"E2A_VIRTUS_MADRID_SLOB_ALLEY_OOP_V001","voice":"/tmp/vd/take.mp3","words":"/tmp/vd/words_d.json","script":"template/tactical/episodes/virtusmadrid/script.json",
+ "cut":49.8,"end":50.59,"track":"/tmp/vd/mus/cine-09x.mp3","track_note":"python3 tools/audio/music_extend.py music/cinematic/cine-09.mp3 /tmp/vd/mus/cine-09x.mp3","under":17,"hits":[7.0,11.41,18.86,25.35,33.84,35.8,43.9,49.85],
+ "events":[
+  {"id":"hook","type":"HOOK_IMPACT","t":0.05,"rel_db":-16,"visual":"first frame: the alley-oop in slow motion"},
+  {"id":"double","type":"SCREEN_IMPACT","t":7.0,"rel_db":-17,"visual":"the double screen for the inbound catch"},
+  {"id":"jump","type":"DECISION_FREEZE","t":11.41,"rel_db":-15,"visual":"freeze: the big's defender jumps out on the ball"},
+  {"id":"away","type":"SCREEN_IMPACT","t":18.86,"rel_db":-16,"visual":"freeze: the away screen frees the shooter"},
+  {"id":"to3d","type":"TACTICAL_TRANSITION","t":25.33,"rel_db":-15,"visual":"cut from the real clip to the 3D breakdown"},
+  {"id":"tag","type":"THREAT_TAG","t":33.84,"rel_db":-18,"visual":"3D: the low man has to tag the roller"},
+  {"id":"away3d","type":"SCREEN_IMPACT","t":35.8,"rel_db":-17,"visual":"3D: the away screen hits the shooter's defender"},
+  {"id":"lob","type":"SPACE_REVEAL","t":43.85,"rel_db":-17,"visual":"3D: lob over the top, alley-oop"},
+  {"id":"end","type":"FINAL_REVEAL","sound":"resolve_sting_final","t":49.85,"rel_db":-11,"visual":"after the last word: the logo"}]}

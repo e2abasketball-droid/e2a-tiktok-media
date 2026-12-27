@@ -1,0 +1,115 @@
+{
+ "id": "E2A_VIRTUS_MADRID_SLOB_ALLEY_OOP_TRIAL_V001",
+ "voice": "/tmp/vd/take.mp3",
+ "words": "/tmp/vd/words_d.json",
+ "script": "template/tactical/episodes/virtusmadrid/script.json",
+ "cut": null,
+ "end": 51.45,
+ "track": "/tmp/vd/mus/cine-10x.mp3",
+ "under": 17,
+ "hits": [
+  0.05,
+  7.82,
+  12.17,
+  17.58,
+  26.2,
+  34.7,
+  36.66,
+  44.71,
+  50.71
+ ],
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "t": 0.05,
+   "rel_db": -16,
+   "visual": "first frame: the 3D alley-oop under the alternative hook"
+  },
+  {
+   "id": "hook2",
+   "type": "GRAPHIC_MOVE",
+   "t": 1.2,
+   "rel_db": -19,
+   "visual": "second hook phrase, the title changes"
+  },
+  {
+   "id": "double",
+   "type": "SCREEN_IMPACT",
+   "t": 7.82,
+   "rel_db": -17,
+   "visual": "the double screen for the inbound catch"
+  },
+  {
+   "id": "jump",
+   "type": "DECISION_FREEZE",
+   "t": 12.17,
+   "rel_db": -15,
+   "visual": "freeze: the big's defender jumps out on the ball"
+  },
+  {
+   "id": "away",
+   "type": "SCREEN_IMPACT",
+   "t": 17.58,
+   "rel_db": -16,
+   "visual": "freeze: the away screen frees the shooter"
+  },
+  {
+   "id": "to3d",
+   "type": "TACTICAL_TRANSITION",
+   "t": 26.2,
+   "rel_db": -15,
+   "visual": "cut from the real clip to the 3D breakdown"
+  },
+  {
+   "id": "tag",
+   "type": "THREAT_TAG",
+   "t": 34.7,
+   "rel_db": -18,
+   "visual": "3D: the low man has to tag the roller"
+  },
+  {
+   "id": "away3d",
+   "type": "SCREEN_IMPACT",
+   "t": 36.66,
+   "rel_db": -17,
+   "visual": "3D: the away screen hits the shooter's defender"
+  },
+  {
+   "id": "lob",
+   "type": "SPACE_REVEAL",
+   "t": 44.71,
+   "rel_db": -17,
+   "visual": "3D: lob over the top, alley-oop"
+  },
+  {
+   "id": "end",
+   "type": "FINAL_REVEAL",
+   "sound": "resolve_sting_final",
+   "t": 50.71,
+   "rel_db": -11,
+   "visual": "after the last word: the logo"
+  }
+ ],
+ "splice": [
+  [
+   49.9,
+   55.04
+  ],
+  [
+   4.28,
+   49.76
+  ]
+ ],
+ "order": [
+  6,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "hook_len": 5.14,
+ "delta": 0.86,
+ "track_note": "python3 tools/audio/music_extend.py music/cinematic/cine-10.mp3 /tmp/vd/mus/cine-10x.mp3"
+}

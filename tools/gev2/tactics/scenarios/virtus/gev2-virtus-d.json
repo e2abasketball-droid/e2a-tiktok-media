@@ -1,0 +1,387 @@
+{
+ "id": "gev2-virtus-d",
+ "title": "Virtus Bologna SLOB after the catch: hand-off into ball screen, away screen on the weak side, lob alley-oop",
+ "concept": "slob-handoff-pick-and-roll",
+ "teaches": "Two actions at the same time. The hand-off and ball screen pull the roller's defender high; on the weak side an away screen frees the shooter. The low man has to tag the roller AND guard the three: he hesitates, the lob goes over him.",
+ "target": "The low man stuck between the roller and the shooter",
+ "duration": 10.05,
+ "ball": "O1",
+ "live": true,
+ "offence": {
+  "O1": {
+   "at": [
+    3.0,
+    8.0
+   ],
+   "role": "Caught the inbound off the double screen, hands off"
+  },
+  "O2": {
+   "at": [
+    6.8,
+    2.4
+   ],
+   "role": "Inbounder, steps in, takes the hand-off, uses the ball screen, throws the lob"
+  },
+  "O5": {
+   "at": [
+    1.6,
+    6.0
+   ],
+   "role": "Double screener, then ball screen, rolls, alley-oop"
+  },
+  "O4": {
+   "at": [
+    0.6,
+    4.4
+   ],
+   "role": "Double screener, then the away screen on the weak side"
+  },
+  "O3": {
+   "at": [
+    -6.85,
+    1.35
+   ],
+   "role": "Weak-side shooter, comes off the away screen"
+  }
+ },
+ "defence": {
+  "X2": {
+   "guards": "O2",
+   "role": "On the inbounder, then on the ball"
+  },
+  "X1": {
+   "guards": "O1",
+   "role": "Chases the receiver"
+  },
+  "X5": {
+   "guards": "O5",
+   "role": "Roller's defender, shows high"
+  },
+  "X4": {
+   "guards": "O4",
+   "role": "Low man: tag the roller or stay with the shooter?"
+  },
+  "X3": {
+   "guards": "O3",
+   "role": "Screened by the away screen"
+  }
+ },
+ "coverage": {
+  "scheme": "man",
+  "ball_screen": "blitz",
+  "on_ball": "over",
+  "help": "X4",
+  "hug": {
+   "X3": 1.0,
+   "X4": 0.6
+  },
+  "delay": {
+   "X4": 0.15,
+   "X2": 0.3
+  },
+  "tag": "X4",
+  "tag_gap": 1.4,
+  "trail": {
+   "X5": 1.6
+  },
+  "pin": {}
+ },
+ "actions": [
+  {
+   "id": "carry",
+   "who": "O1",
+   "do": "dribble",
+   "start": 0.1,
+   "path": [
+    [
+     4.7,
+     6.9
+    ]
+   ],
+   "pace": 2.4
+  },
+  {
+   "id": "stepin",
+   "who": "O2",
+   "do": "move",
+   "start": 0.0,
+   "path": [
+    [
+     6.7,
+     3.8
+    ]
+   ],
+   "pace": 2.0
+  },
+  {
+   "id": "ho",
+   "who": "O1",
+   "do": "screen",
+   "kind": "handoff",
+   "on": "X2",
+   "for": "O2",
+   "spot": [
+    4.7,
+    6.9
+   ],
+   "start": "carry.end",
+   "use": "go.start",
+   "leave": "go.shoulder+0.35",
+   "exit": "pop",
+   "toward": [
+    6.5,
+    3.6
+   ]
+  },
+  {
+   "id": "go",
+   "who": "O2",
+   "do": "use",
+   "screen": "ho",
+   "start": "carry.end+0.3",
+   "path": [
+    [
+     4.5,
+     8.15,
+     4.0
+    ],
+    [
+     4.6,
+     8.85
+    ]
+   ],
+   "pace": 3.6
+  },
+  {
+   "id": "dho",
+   "do": "handoff",
+   "from": "O1",
+   "to": "O2",
+   "catch": "go.shoulder"
+  },
+  {
+   "id": "space",
+   "who": "O1",
+   "do": "relocate",
+   "start": "go.shoulder+0.4",
+   "path": [
+    [
+     6.6,
+     3.4
+    ]
+   ],
+   "pace": 3.6
+  },
+  {
+   "id": "pnr",
+   "who": "O5",
+   "do": "screen",
+   "kind": "ball",
+   "on": "X2",
+   "for": "O2",
+   "via": [],
+   "start": 0.5,
+   "set": "dho.catch+0.2",
+   "exit": "roll",
+   "toward": [
+    0.6,
+    5.6
+   ],
+   "leave": "use.start+0.55",
+   "angle": 35,
+   "pace": 3.0,
+   "use": "use.start",
+   "spot": [
+    3.85,
+    7.7
+   ]
+  },
+  {
+   "id": "use",
+   "who": "O2",
+   "do": "drive",
+   "start": "go.end+0.55",
+   "path": [
+    [
+     3.3,
+     8.5,
+     3.2
+    ],
+    [
+     2.6,
+     8.1,
+     3.8
+    ],
+    [
+     1.3,
+     7.2
+    ],
+    [
+     0.0,
+     6.3
+    ],
+    [
+     -0.4,
+     6.0
+    ]
+   ],
+   "pace": 4.4
+  },
+  {
+   "id": "roll",
+   "who": "O5",
+   "do": "roll",
+   "start": "use.start+0.6",
+   "path": [
+    [
+     1.2,
+     6.2
+    ],
+    [
+     0.8,
+     4.7
+    ],
+    [
+     0.75,
+     3.85,
+     4.1,
+     "catch"
+    ],
+    [
+     0.45,
+     2.6,
+     2.6,
+     "finish"
+    ],
+    [
+     0.3,
+     2.35
+    ]
+   ],
+   "pace": 5.0
+  },
+  {
+   "id": "away",
+   "who": "O4",
+   "do": "screen",
+   "kind": "down",
+   "on": "X3",
+   "for": "O3",
+   "near": [
+    -4.9,
+    2.9
+   ],
+   "via": [
+    [
+     -1.4,
+     4.0
+    ]
+   ],
+   "start": 0.3,
+   "set": "use.start",
+   "pace": 3.4,
+   "leave": "pop3.shoulder+0.5"
+  },
+  {
+   "id": "pop3",
+   "who": "O3",
+   "do": "use",
+   "screen": "away",
+   "start": "away.set+0.2",
+   "path": [
+    [
+     -5.6,
+     4.6,
+     4.4
+    ],
+    [
+     -5.9,
+     6.3,
+     3.0
+    ]
+   ],
+   "pace": 4.6
+  },
+  {
+   "id": "lob",
+   "do": "pass",
+   "from": "O2",
+   "to": "O5",
+   "style": "overhead",
+   "arc": 3.9,
+   "speed": 3.15,
+   "lob": true,
+   "catch": "roll.catch"
+  },
+  {
+   "id": "finish",
+   "who": "O5",
+   "do": "dunk",
+   "make": "lob.catch+0.908",
+   "contested": true
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "dho.catch",
+    "use.start",
+    "lob.release",
+    "lob.catch",
+    "finish.release"
+   ],
+   "says": "hand-off, ball screen, lob, dunk"
+  },
+  {
+   "order": [
+    "dho.catch",
+    "away.set",
+    "lob.release"
+   ],
+   "says": "the away screen is set before the lob"
+  },
+  {
+   "screen": "O1",
+   "says": "the hand-off is legal and it hits"
+  },
+  {
+   "screen": "O5",
+   "says": "the ball screen is legal and it hits"
+  },
+  {
+   "screen": "O4",
+   "says": "the away screen is legal and it hits"
+  },
+  {
+   "lane": "O5",
+   "at": "lob.catch",
+   "min": 1.0,
+   "says": "nobody between the roller and the rim at the catch"
+  },
+  {
+   "who": "X4",
+   "does": "tags",
+   "says": "the low man reacts to the roller, late"
+  }
+ ],
+ "key_moments": {
+  "HANDOFF": "dho.catch",
+  "BALL_SCREEN": "pnr.set",
+  "AWAY": "away.set",
+  "LOB": "lob.release",
+  "CATCH": "lob.catch",
+  "FINISH": "finish.release"
+ },
+ "camera": {
+  "shot": "3/4 from half court, basket up",
+  "focus": "X4"
+ },
+ "mistakes": [
+  "Low man stays with the shooter",
+  "Away screen too late: the low man is free to tag"
+ ],
+ "shotClock": 14,
+ "hands": {
+  "O2": "R"
+ }
+}

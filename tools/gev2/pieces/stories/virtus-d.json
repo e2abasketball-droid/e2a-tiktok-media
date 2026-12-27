@@ -1,0 +1,536 @@
+{
+ "id": "E2A_VIRTUS_MADRID_SLOB_ALLEY_OOP_V001",
+ "about": "Hybrid reel D (owner 27 Dec 2026): real Virtus Bologna SLOB (double screen to receive, hand-off into ball screen, away screen on the weak side, low man hesitates, lob alley-oop), then this 3D half. Play gev2-virtus-d, take fEziDgFqi6ig3i58wWY6.",
+ "words": "virtus-d.words.json",
+ "play": "gev2-virtus-d",
+ "t0": 25.36,
+ "end": 50.6,
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "mark": 48.16,
+ "scenes": [
+  {
+   "beat": "intro",
+   "from": 0,
+   "K": [
+    [
+     0,
+     1.0
+    ],
+    [
+     "e:ball.",
+     5.0
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 26,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     1.0,
+     3.0,
+     5.0
+    ]
+   },
+   "role": "tactical",
+   "why": "hand-off into the ball screen: two defenders go to the ball",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "O2"
+      ],
+      "state": "handler"
+     },
+     "clip": [
+      "w:hand-off",
+      "end"
+     ]
+    },
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X5"
+      ],
+      "state": "helper"
+     },
+     "clip": [
+      "w:pull",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O1",
+    "O2",
+    "X1",
+    "X2"
+   ]
+  },
+  {
+   "beat": "free",
+   "from": "The roller",
+   "K": [
+    [
+     0,
+     5.0
+    ],
+    [
+     "e:him.",
+     6.25
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 18,
+    "pitch": 56,
+    "fov": 28,
+    "ids": [
+     "O2",
+     "O5",
+     "X2",
+     "X5",
+     "X4",
+     "O4"
+    ],
+    "times": [
+     5.0,
+     5.6,
+     6.25
+    ]
+   },
+   "role": "tactical",
+   "why": "the roller is free; the low man must tag him",
+   "floor": [
+    {
+     "painter": "ghostRoute",
+     "args": {
+      "id": "O5",
+      "from": "roll.start",
+      "to": "roll.catch",
+      "color": "#C9A24D",
+      "k": 0.7
+     },
+     "clip": [
+      "w:free,",
+      "end"
+     ],
+     "out": 0.0
+    },
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X4"
+      ],
+      "state": "error"
+     },
+     "clip": [
+      "w:low",
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "away",
+   "from": "At the",
+   "K": [
+    [
+     0,
+     4.7
+    ],
+    [
+     "end",
+     6.25
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": -28,
+    "pitch": 56,
+    "fov": 28,
+    "ids": [
+     "O4",
+     "X3",
+     "O3",
+     "X4",
+     "O5"
+    ],
+    "times": [
+     4.7,
+     5.5,
+     6.25
+    ]
+   },
+   "role": "detail",
+   "why": "at the same moment the away screen frees the shooter behind the low man",
+   "floor": [
+    {
+     "painter": "screenImpact",
+     "args": {
+      "screener": "O4",
+      "defender": "X3",
+      "t": "contact.away",
+      "held": 1.0
+     },
+     "clip": [
+      "p:5.5",
+      "end"
+     ],
+     "in": 0.05
+    },
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X4"
+      ],
+      "state": "error"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    }
+   ],
+   "again": "back to the ball screen: what happens on the other side"
+  },
+  {
+   "beat": "dilemma",
+   "from": "One defender,",
+   "K": [
+    [
+     0,
+     5.95
+    ],
+    [
+     "end",
+     6.35
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 0,
+    "pitch": 62,
+    "fov": 30,
+    "ids": [
+     "O5",
+     "O3",
+     "X4",
+     "O2",
+     "X3"
+    ],
+    "times": [
+     5.95,
+     6.2,
+     6.4
+    ]
+   },
+   "role": "tactical",
+   "why": "one defender, two threats: he hesitates",
+   "floor": [
+    {
+     "painter": "line",
+     "args": {
+      "a": "X4",
+      "b": "O5",
+      "color": "#C9A24D",
+      "dash": [
+       0.22,
+       0.16
+      ],
+      "width": 0.04
+     },
+     "clip": [
+      0.2,
+      "end"
+     ]
+    },
+    {
+     "painter": "line",
+     "args": {
+      "a": "X4",
+      "b": "O3",
+      "color": "#C9A24D",
+      "dash": [
+       0.22,
+       0.16
+      ],
+      "width": 0.04
+     },
+     "clip": [
+      "w:two",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "X4"
+   ],
+   "again": "back to the moment of the decision: one defender, two threats"
+  },
+  {
+   "beat": "finish",
+   "from": "and that",
+   "style": "socialV21",
+   "K": [
+    [
+     0,
+     6.35
+    ],
+    [
+     "end",
+     8.3
+    ]
+   ],
+   "cam": {
+    "kind": "follow",
+    "ids": [
+     "O5",
+     "X4"
+    ],
+    "yaw": [
+     40,
+     30
+    ],
+    "pitch": [
+     66,
+     70
+    ],
+    "fov": 36,
+    "ball": true,
+    "make": true
+   },
+   "role": "hero",
+   "why": "the lob over the low man and the alley-oop, slow, from the floor"
+  },
+  {
+   "beat": "end",
+   "from": "Make",
+   "K": [
+    [
+     0,
+     1.2
+    ],
+    [
+     "end",
+     8.1
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 0,
+    "pitch": 30,
+    "fov": 32,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     1.2,
+     3.5,
+     5.8,
+     8.0
+    ]
+   },
+   "role": "aerial",
+   "why": "the whole action from above under the logo",
+   "again": "the whole action from above",
+   "floor": [
+    {
+     "painter": "route",
+     "args": {
+      "id": "O5",
+      "from": "roll.start",
+      "to": "finish.release",
+      "color": "#C9A24D"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ],
+     "out": 0.0
+    }
+   ],
+   "judge": false
+  }
+ ],
+ "titles": [
+  {
+   "lines": [
+    "*3D* BREAKDOWN"
+   ],
+   "from": "Let's",
+   "to": "The hand-off",
+   "size": 92
+  },
+  {
+   "lines": [
+    "*TWO* ON THE BALL"
+   ],
+   "from": "The hand-off",
+   "to": "The roller"
+  },
+  {
+   "lines": [
+    "ROLLER *FREE*"
+   ],
+   "from": "The roller",
+   "to": "At the"
+  },
+  {
+   "lines": [
+    "THE *AWAY* SCREEN"
+   ],
+   "from": "At the",
+   "to": "One defender,"
+  },
+  {
+   "lines": [
+    "ONE DEFENDER",
+    "*TWO* THREATS"
+   ],
+   "from": "One defender,",
+   "to": "and that"
+  },
+  {
+   "lines": [
+    "*ALLEY-OOP*"
+   ],
+   "from": "and that",
+   "to": "Make"
+  },
+  {
+   "lines": [
+    "MAKE THE HELP",
+    "*CHOOSE*"
+   ],
+   "from": "Make",
+   "to": "Follow",
+   "size": 80
+  }
+ ],
+ "labels": [
+  [
+   "O5",
+   "ROLLER",
+   "The roller",
+   "so"
+  ],
+  [
+   "X4",
+   "LOW MAN",
+   "so",
+   "At the"
+  ],
+  [
+   "O4",
+   "AWAY SCREEN",
+   "At the",
+   "One defender,"
+  ]
+ ],
+ "subs": [
+  [
+   "Let's",
+   "3D.",
+   "Let's break it down in 3D."
+  ],
+  [
+   "The",
+   "screen",
+   "The hand-off and the ball screen"
+  ],
+  [
+   "pull",
+   "ball.",
+   "pull two defenders to the ball."
+  ],
+  [
+   "The",
+   "free,",
+   "The roller is free,"
+  ],
+  [
+   "so",
+   "job:",
+   "so the low man has one job:"
+  ],
+  [
+   "tag",
+   "him.",
+   "tag him."
+  ],
+  [
+   "At",
+   "moment,",
+   "At the same moment,"
+  ],
+  [
+   "the",
+   "him.",
+   "the away screen frees\nthe shooter right behind him."
+  ],
+  [
+   "One",
+   "threats.",
+   "One defender, two threats."
+  ],
+  [
+   "He",
+   "second,",
+   "He hesitates for half a second,"
+  ],
+  [
+   "and",
+   "enough.",
+   "and that is enough."
+  ],
+  [
+   "Throw",
+   "top.",
+   "Throw it over the top."
+  ],
+  [
+   "Two",
+   "once.",
+   "Two actions at once."
+  ],
+  [
+   "Make",
+   "choose.",
+   "Make the help choose."
+  ],
+  [
+   "Follow",
+   "more.",
+   "Follow E2A for more."
+  ]
+ ]
+}
