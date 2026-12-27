@@ -1,0 +1,13 @@
+{"note": "Cue plan for MdsSyncMapDemo (Twirl Action voice 0-15 s). Cues anchored to words; snapped to beats only if they stay on the word.",
+ "cues": [
+  {"type": "visual_hit", "at_word": "shooter.", "why": "hook lands on the subject"},
+  {"type": "scene_change", "at_phrase": "That's the mistake", "why": "hook -> problem"},
+  {"type": "title_in", "at_phrase": "twirl action", "why": "name of the action"},
+  {"type": "screen", "at_phrase": "stagger screen", "which": "end", "why": "first screen named"},
+  {"type": "stat_reveal", "at_phrase": "both screens", "why": "count said in the voice: 2 screens"},
+  {"type": "basket", "at_word": "basket.", "why": "curl toward the basket"},
+  {"type": "scene_change", "at_phrase": "Watch the first", "why": "new read"},
+  {"type": "visual_hit", "at_word": "defender.", "why": "key subject of the read"},
+  {"type": "logo_in", "t": 14.1, "why": "end card"},
+  {"type": "logo_out", "t": 14.95, "why": "end"}
+ ]}

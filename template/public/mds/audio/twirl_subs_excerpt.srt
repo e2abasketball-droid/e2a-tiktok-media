@@ -1,0 +1,22 @@
+1
+00:00:00,203 --> 00:00:01,607
+That's the mistake.
+
+2
+00:00:01,898 --> 00:00:03,639
+This is the twirl action.
+
+3
+00:00:03,744 --> 00:00:05,930
+It starts like a regular
+stagger screen,
+
+4
+00:00:05,997 --> 00:00:07,727
+but instead of using
+both screens,
+
+5
+00:00:07,794 --> 00:00:09,853
+the shooter curls
+toward the basket.
