@@ -8,8 +8,10 @@ import {LOGO, LOGO_ASPECT} from '../brand.ts';
 import {Basket} from './ball/basket';
 import type {BallEvent} from './ball/net';
 import {patch, rep, smooth} from './shader';
+import type {TrainingCfg} from './TrainingHall';
+import {TrainingHall} from './TrainingHall';
 
-export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg: string; bgTop?: string; crowd?: number; seat?: string; step?: string; led?: string; ledText?: string; ledBg?: string; ledK?: number; boards?: boolean; truss?: boolean; wall?: string; accent?: string; phones?: number;
+export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall' | 'training'; /** what the training facility looks like (TrainingHall.ts) */ training?: TrainingCfg; bg: string; bgTop?: string; crowd?: number; seat?: string; step?: string; led?: string; ledText?: string; ledBg?: string; ledK?: number; boards?: boolean; truss?: boolean; wall?: string; accent?: string; phones?: number;
   /** far roof lamps of the bowls: 0 = black roof, 1 = arena with the house lights on */
   roof?: number; roofColor?: string;
   /** what makes a bowl a real house: tunnels beside the basket, table side with benches, photographers, TV cameras, cube, banners */
@@ -47,6 +49,8 @@ export const ARENAS = {
   minimal: {kind: 'minimal', bg: '#0C1730', bgTop: '#050A16'},
   whiteLab: {kind: 'lab', bg: '#C3CBD6', bgTop: '#D8DEE7', wall: '#C9D0DA', accent: '#C9A24D'},
   corporate: {kind: 'hall', bg: '#0B1530', bgTop: '#070D1C', wall: '#14264B', accent: '#F2C14E', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.3, boards: true},
+  /** Coaching Lab, world B: a performance centre with one practice court (TrainingHall.ts) */
+  trainingHall: {kind: 'training', bg: '#BDBFC0', bgTop: '#C3C5C6', basket2: true, hoop: 'pro', training: {}},
 } satisfies Record<string, ArenaCfg>;
 export type ArenaName = keyof typeof ARENAS;
 
@@ -357,6 +361,7 @@ export class Arena {
   private led: THREE.Texture[] = [];
   /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
   private ceiling: THREE.Object3D[] = [];
+  private room?: TrainingHall;
   private hoop!: Basket;
   private quiet = {value: new THREE.Vector3(0, 0, 1)};
   /** staff and benches stand next to the players: they keep more of their own colour than the stands (grey skin looks dead) */
@@ -376,6 +381,7 @@ export class Arena {
     if (cfg.house) this.house(cfg);
     if (cfg.boards) this.boards(cfg);
     if (cfg.kind === 'studio') this.studio(cfg);
+    if (cfg.kind === 'training') this.room = new TrainingHall((g, m, p, o) => this.add(g, m, p, o), cfg.training ?? {}, {tex: logoTex, aspect: LOGO_ASPECT});
     if (cfg.kind === 'lab' || cfg.kind === 'hall') this.hall(cfg);
     if (cfg.truss || cfg.kind === 'hall') this.rig(cfg);
     if (o.beams > 0) this.beams(o.beams, o.beamColor, o.focus);
@@ -907,6 +913,7 @@ export class Arena {
     this.time.value = c.clip;
     this.camU.value.copy(c.cam);
     this.near.value = 3.2 + 14 * smooth(0, 1.6, Math.max(Math.abs(c.cam.x) - 11.4, Math.abs(c.cam.z + 14) - 19.6));
+    this.room?.update(c.cam);
     for (const o of this.ceiling) if (c.cam.y > 8.6) o.layers.disable(0); else o.layers.enable(0);
     for (const t of this.led) t.offset.x = (c.clip * 0.022) % 1;
     let a = -1;

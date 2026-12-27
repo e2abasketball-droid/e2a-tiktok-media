@@ -80,6 +80,12 @@ export const STYLES = {
    *  the paint one step lighter (#285A88) so that navy defenders in the zone keep a silhouette. Reel wide views: phone (45 %) contrast of the weaker team +2.5..+4.3 dE (EXPERIMENT_LOG_V3_LIGHT L3-20) */
   tacticalV3: {name: 'E2A Tactical V3', arena: 'teachingHall', light: 'tacticalV3', grade: 'tacticalV21', kits: {O: 'navy', X: 'white'}, palette: {...PALETTE, attack: '#F5B93A'}, stands: 0.0092,
     court: {...E2A_COURT, wood: 'courtMaple', line: '#FFFFFF', key: '#285A88', apron: '#17406A', circle: '#285A88', surround: '#24365A', halo: 0.5, boards: {width: 0.95, hue: 0.35}, identity: {inlay: GOLD, motto: 0.1, stain: 0.09}, varnish: {lobe: 0.2, sheen: 0.25, mirror: 0.6, cap: 0.25, fade: 0.6, paint: 0.4}, proj: {gain: 1.5, under: 0.8}}},
+  /** Coaching Lab, world B (V003, 27 Dec 2026): the practice court of the training facility. Bare maple from wall to wall with navy lines, one small logo, even daylight; graphics are painted on the
+   *  floor (ink), because light has no contrast on pale boards */
+  trainingLab: {name: 'E2A Training Lab', dof: {aperture: 0.05, range: 8}, arena: 'trainingHall', light: 'trainingHall', grade: 'trainingHall', kits: {O: 'practice', X: 'practiceBib'},
+    palette: {...PALETTE, attack: '#0F3F86', defence: '#D98A00', space: '#0F3F86', pass: '#0B1C3D'},
+    court: {wood: {light: '#D8C2A0', dark: '#B99C74', tone: 0.62, grain: 0.42, gap: 0.42, rough: 0.5, reflect: 0.85}, line: '#14284F', key: '', apron: '', circle: '#14284F', surround: '#C9A97C', apronW: 5.4, logo: {center: 2.2}, halo: 0,
+      boards: {width: 0.95, hue: 0.4}, varnish: {lobe: 0.13, sheen: 0.35, mirror: 0.8, cap: 0.24, fade: 1.2, paint: 0.6}, proj: {gain: 0.8, under: 0.8, ink: 0.85}}},
 } satisfies Record<string, Style>;
 export type StyleName = keyof typeof STYLES;
 /** the owner's six lighting proposals (V3, section 23) as style names. B, C and E are V2/V2.1 styles that already were that proposal; A, D and F are new in V3 */

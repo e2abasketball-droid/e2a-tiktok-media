@@ -134,14 +134,16 @@ export const DEFAULT_FINISH: Finish = 'semi';
 const f2 = (x: number) => x.toFixed(3);
 
 /** skin: soft terminator (cheap subsurface look), fine relief from close, damp patches, tone variation glued to the body (skin.ts); look = changes of one character */
-export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture | null, src?: THREE.MeshPhysicalMaterial, finish: Finish = DEFAULT_FINISH, look?: Partial<SkinLook>, tone = 1, nose?: Nose, load?: {value: THREE.Vector4}) => {
+export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture | null, src?: THREE.MeshPhysicalMaterial, finish: Finish = DEFAULT_FINISH, look?: Partial<SkinLook>, tone = 1, nose?: Nose, load?: {value: THREE.Vector4}, dress?: Dress) => {
   const m = new THREE.MeshPhysicalMaterial({color: map ? new THREE.Color('#ffffff') : new THREE.Color(hex), roughness: 0.52, metalness: 0, clearcoat: 0.22, clearcoatRoughness: 0.36, map: map ?? null});
   m.envMapIntensity = 1;
   const F = skinLook(finish, look);
   if (src) { own(m, src); m.normalScale.multiplyScalar(F.normal); m.roughness = F.rough; m.specularIntensity = F.spec; m.clearcoat = F.coat; m.clearcoatRoughness = 0.45; }
   const k = src ? 0.62 : 1, L: SkinLook = src ? F : {...F, pores: 0, bleed: 0, through: 0, limit: 0, fold: 0, muscle: 0};      // the old player (v32) keeps its skin
-  return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish + (look ? JSON.stringify(look) : '') : 0}${src && nose ? '|nose' : ''}`, (sh) => {
+  return patch(m, `skin|${o.bias ?? 0}|${map ? 1 : 0}|${src ? finish + (look ? JSON.stringify(look) : '') : 0}${src && nose ? '|nose' : ''}${dress ? '|dress' : ''}`, (sh) => {
     vert(sh, o);
+    if (dress) { sh.uniforms.uTee = {value: new THREE.Color(dress.tee ?? '#000000')}; sh.uniforms.uLegsC = {value: new THREE.Color(dress.trousers ?? '#000000')};
+      sh.vertexShader = rep('attribute vec3 aDress; varying vec2 vDress;\n' + sh.vertexShader, '#include <morphtarget_vertex>', `#include <morphtarget_vertex>${DRESS_VERT}`); }
     if (src && nose) { sh.uniforms.uNose = {value: new THREE.Vector3(...nose)}; sh.vertexShader = rep('uniform vec3 uNose;\n' + sh.vertexShader, '#include <morphtarget_vertex>', '#include <morphtarget_vertex>' + NOSE_VERT); }
     Object.assign(sh.uniforms, BODY);
     let f = 'varying vec3 vBind;\nuniform float uRimK; uniform float uDeep; uniform float uLight; uniform float uFill; uniform vec3 uBounce;\n' + NOISE + SKIN_PARS + MUSCLE_PARS(L) + fill(sh.fragmentShader);
@@ -157,6 +159,7 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
       ${SKIN_PAINT(F)}${SKIN_ZONES(F)}
       ${SKIN_BLOOD(F)}
       ${F.detail < 0.8 ? `{ vec3 flat_ = textureLod(map, vMapUv, 6.0).rgb; diffuseColor.rgb = mix(mix(flat_, diffuseColor.rgb, ${f2(F.detail)}), diffuseColor.rgb, e2aHair); }` : ''}` : 'const float e2aHair = 0.0;'}`);
+    if (dress) f = 'varying vec2 vDress; uniform vec3 uTee, uLegsC;\n' + rep(f, '#include <alphamap_fragment>', `#include <alphamap_fragment>${DRESS_FRAG}`);
     f = rep(f, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  #ifdef USE_CLEARCOAT\n    material.clearcoat *= 1.0 - e2aHair;\n  #endif');
     f = rep(f, '#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
       ${src ? `{ float a_ = e2aN3(vBind * 13.0);                          // broken highlight: damp patches, never one even glossy film
@@ -168,6 +171,39 @@ export const skinMaterial = (hex: string, o: VertOpts = {}, map?: THREE.Texture 
     f = rep(f, '#include <opaque_fragment>', RIM.replace('#include <opaque_fragment>', SKIN_LIMIT(L) + '#include <opaque_fragment>'));
     sh.fragmentShader = f;
   });
+};
+
+/** practice wear painted on the body mesh. aDress = [metres to the edge of the T-shirt (> 0 = cloth), metres to the lower edge of the trousers, how far the cloth is lifted off the skin].
+ *  bones = name -> bind position (three.js space of the geometry); part = what the strongest bone of a vertex belongs to */
+const DRESS_VERT = '\n  vDress = aDress.xy; transformed += normalize(objectNormal) * aDress.z * smoothstep(-0.002, 0.010, max(aDress.x, aDress.y));';
+const DRESS_FRAG = /* glsl */ `
+  { float e = max(vDress.x, vDress.y), a = fwidth(e) + 1e-5, k = smoothstep(-a, a, e); vec3 c = vDress.x > vDress.y ? uTee : uLegsC;
+    float px = length(dFdx(vViewPosition)) + length(dFdy(vViewPosition)), n = e2aN3(vBind * vec3(34.0, 11.0, 34.0));
+    c *= (0.90 + 0.18 * n) * (1.0 - 0.30 * exp(-pow((e - 0.016) / 0.0016, 2.0)) * (1.0 - smoothstep(0.002, 0.006, px)));       // soft folds, stitched hem
+    diffuseColor.rgb = mix(diffuseColor.rgb, c, k); e2aHair = max(e2aHair, k); }`;
+export type Dress = {tee?: string; len: number; trousers?: string};
+const dressAttr = (g: THREE.BufferGeometry, sk: THREE.Skeleton, bindM: THREE.Matrix4, name: (b: THREE.Bone) => string, d: Dress) => {
+  const key = `e2aDress${d.tee ? d.len : 0}${d.trousers ? 'L' : ''}`, had = g.userData[key] as THREE.BufferAttribute | undefined;
+  if (had) return had;
+  const inv = bindM.clone().invert(), at = new Map<string, THREE.Vector3>(), names = sk.bones.map(name), of = sk.bones.map((_, i) => new THREE.Vector3().setFromMatrixPosition(sk.boneInverses[i].clone().invert()).applyMatrix4(inv));
+  names.forEach((n, i) => at.set(n, of[i]));
+  const need = (n: string) => { const v = at.get(n); if (!v) throw new Error(`gev2: practice wear needs the bone ${n}`); return v; };
+  const ARM = /^(upperarm|forearm|hand|thumb|index|middle|ring|pinky|finger|f_|palm)/, LEG = /^(thigh|shin|foot|toe)/;
+  const P = g.attributes.position, I = g.attributes.skinIndex, Q = g.attributes.skinWeight, out = new Float32Array(P.count * 3), v = new THREE.Vector3(), q = new THREE.Vector3(), nk = need('neck');
+  const arm = {L: [need('upperarm.L'), need('forearm.L')], R: [need('upperarm.R'), need('forearm.R')]};
+  for (let i = 0; i < P.count; i++) {
+    let wa = 0, wl = 0;
+    for (let j = 0; j < 4; j++) { const n = names[I.getComponent(i, j)], w = Q.getComponent(i, j); if (ARM.test(n)) wa += w; else if (LEG.test(n)) wl += w; }
+    v.fromBufferAttribute(P, i);
+    const [S, E] = Math.abs(v.x - arm.L[0].x) < Math.abs(v.x - arm.R[0].x) ? arm.L : arm.R, L = E.distanceTo(S), t = q.copy(v).sub(S).dot(E.clone().sub(S)) / (L * L);
+    const collar = nk.y + 0.030 - 0.42 * (v.z - nk.z) - v.y;                      // a round neck: higher at the back than at the throat
+    let tee = wl > 0.5 ? -1 : wa > 0.35 ? (d.len - t) * L : 0.12;
+    tee = Math.min(tee, collar);
+    out[3 * i] = d.tee ? tee : -1;
+    out[3 * i + 1] = d.trousers && wl > 0.3 ? v.y - 0.115 : -1;
+    out[3 * i + 2] = wl > 0.3 ? 0.013 : 0.011 * Math.min(1, wa * 2);
+  }
+  return (g.userData[key] = new THREE.BufferAttribute(out, 3));
 };
 
 let relief: Record<string, THREE.Texture> = {};
@@ -394,6 +430,7 @@ export class Athlete {
     const frontU = model.frontU ?? frontUOf(jersey?.geometry);
     const A4 = model.kind === 'a4', ch = look.character, finish = ch?.finish ?? DEFAULT_FINISH, F = FINISH[finish];
     if (A4) this.fixed = lookMorphs(ch);
+    const wear: Dress | undefined = kit.tee || kit.trousers ? {tee: kit.tee, len: kit.teeLen ?? 0.6, trousers: kit.trousers} : undefined;
     const lum = (h: string) => { const c = new THREE.Color(h); return 0.21 * c.r + 0.72 * c.g + 0.07 * c.b; };
     const shoeC = new THREE.Color(kit.shoe), shoeTex = lum(kit.shoe) > 0.35 ? 'shoe_white' : shoeC.b - shoeC.r < 0.01 ? 'shoe_black' : 'shoe_navy';
     const bias = model.bias ? 1 : 0;
@@ -417,7 +454,10 @@ export class Athlete {
         let r: THREE.Material;
         const src = old as THREE.MeshPhysicalMaterial;
         if (A4) {
-          if (n === 'E2A_skin') r = skinMaterial('#ffffff', {}, (ch && castTexture(`skin_${ch.skin}`)) || old.map, src, finish, (ch as {look?: Partial<SkinLook>} | undefined)?.look, ch?.tone, ch ? noseOf(ch) : undefined, this.load);
+          if (n === 'E2A_skin') {
+            r = skinMaterial('#ffffff', {}, (ch && castTexture(`skin_${ch.skin}`)) || old.map, src, finish, (ch as {look?: Partial<SkinLook>} | undefined)?.look, ch?.tone, ch ? noseOf(ch) : undefined, this.load, wear);
+            if (wear) { const sk = (m as THREE.SkinnedMesh), nm = new Map(this.order.map((o) => [o.bone, o.name] as const)); m.geometry = Object.assign(m.geometry.clone(), {userData: m.geometry.userData}); m.geometry.setAttribute('aDress', dressAttr(m.geometry, sk.skeleton, sk.bindMatrix, (b) => nm.get(b) ?? b.name, wear)); }
+          }
           else if (n === 'E2A_jersey') r = fabricMaterial({map: jerseyTexture(kit, look.num, frontU, 'a4'), src, double: true, cloth, tube, trunk, panel: 0.15, knit: [300, 200], finish, wrinkle: kit.wrinkle, matte: kit.matte});
           else if (n === 'E2A_shorts') r = fabricMaterial({map: shortsTexture(kit), src, double: true, leg: true, cloth, tube, knit: [330, 150], finish, wrinkle: kit.wrinkle, matte: kit.matte});
           else if (n === 'E2A_trim') r = simple('trim', {color: isS ? kit.stripe : kit.trim, roughness: 0.8, sheen: 0.4, sheenRoughness: 0.5}, isJ ? {src, cloth, tube, trunk, panel: 0.15} : {src, cloth, tube});

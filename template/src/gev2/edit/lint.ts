@@ -17,7 +17,7 @@ export type Finding = {level: 'FAIL' | 'WARN'; t: number; rule: string; text: st
 export const ZONE: Record<string, 'top' | 'middle' | 'bottom' | 'full' | 'free'> = {hook: 'top', chapter: 'top', number: 'top', score: 'top', possession: 'top', advantage: 'top', options: 'top', stats: 'top', replay: 'top', decision: 'top',
   statement: 'top', tracker: 'free', roles: 'free', cta: 'full', ruleClock: 'free', recap: 'full',
   word: 'middle', player: 'bottom', lineup: 'bottom', heights: 'free', lower: 'bottom', subtitles: 'bottom', logo: 'full', closing: 'full', goldReveal: 'full', callout: 'free', speed: 'free', distance: 'free', shotClock: 'free', mark: 'free', pulse: 'free', track: 'free',
-  reactionClock: 'free', backCount: 'free', numbers: 'free', gap: 'free', ruleCard: 'top'};
+  reactionClock: 'free', backCount: 'free', numbers: 'free', gap: 'free', ruleCard: 'top', trainingPanel: 'top', drillTitle: 'top'};
 /** layers that do not count as one of the two graphics the eye can follow */
 const QUIET = new Set(['subtitles', 'mark', 'pulse', 'goldReveal', 'shade', 'tracker']);
 const words = (l: L): string => { const a = l.args ?? {}; return [a.kicker, ...(a.lines ?? []), a.n, a.title, a.text, a.sub, a.line, a.label, ...(a.rows ?? []).map((r: any) => r.label), ...(l.type === 'roles' ? a.items ?? [] : []).map((r: any) => r.text)].filter((x) => typeof x === 'string').join(' '); };

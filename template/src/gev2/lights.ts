@@ -99,6 +99,10 @@ export const LIGHTS = {
   tacticalV3: {body: 1.9, bounce: 0.6, front: 0.4, pure: [0.35, 0.2], env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.75}, hemi: ['#EAF0FF', '#94785A', 0.45],
     lights: [{color: '#FFF8EC', k: 2.8, from: [5, 6, 14], shadow: 0.08}, {color: '#EEF3FF', k: 0.95, from: [-8, 5, 12], shadow: 0.12}, {color: '#FFE2B0', k: 2.0, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 2.0, from: [9, -8, 6]}],
     pool: {r0: 2.4, r1: 8.6, min: 0.34, follow: 0.85}, crowd: 0.58, crowdRim: ['#8FA8DC', 0.10], haze: {color: '#3A4970', k: 0.005}},
+  /** Coaching Lab, world B: rows of long lamps under a pale roof and daylight from the windows on the right. Even, neutral, soft shadows; nobody is staged */
+  trainingHall: {body: 1.25, bounce: 0.6, front: 0.14, pure: [0.3, 0.15], env: {top: '#8E99A8', horizon: '#A3ACB8', floor: '#8A6D4C', boxes: 8, boxK: 3.6, front: 0.9, k: 0.78}, hemi: ['#F2F5FA', '#A88A66', 0.7],
+    lights: [{color: '#FFFBF3', k: 2.0, from: [3, 4, 16], shadow: 0.09}, {color: '#EAF2FF', k: 1.25, from: [11, 2, 9], shadow: 0.12}, {color: '#FFFFFF', k: 0.35, from: [-8, -9, 9]}],
+    pool: {r0: 30, r1: 60, min: 1}, crowd: 1, haze: {color: '#C4CCD6', k: 0.0025}},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);
