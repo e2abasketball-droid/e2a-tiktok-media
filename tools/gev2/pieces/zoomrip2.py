@@ -55,8 +55,8 @@ class Reel(Z1.Reel):
         self.MAIN, self.NEAR = R['main'], R['near']
         b, c = self.b, self.c                              # the two close angles are fitted on the players who matter (all of them in the picture)
         dh, rp = S['cams']['dho'], S['cams']['rip']
-        self.DHO = T.fit(b.crowd([c['giver'], c['passer'], c['on_passer'], c['on_giver']], [2.05, 2.3, 2.6, 2.9], rim=False), dh[0], dh[1], dh[2], SAFE, rest=0.3)
-        self.RIP = T.fit(b.crowd([c['screener'], c['ripper'], c['chaser']], [3.4, 3.7, 4.0, 4.3, 4.45], rim=True), rp[0], rp[1], rp[2], SAFE, rest=0.3)
+        self.DHO = S['rigs']['dho']                       # reviewed in the phase B test (close, both bodies and the ball in the picture)
+        self.RIP = T.fit(b.crowd([c['screener'], c['ripper'], c['chaser']], [3.45, 3.75, 4.0, 4.25, 4.45], rim=False), rp[0], rp[1], rp[2], SAFE, rest=0.35)
 
     def d(self, k):
         return (self.cut[ORDER[ORDER.index(k) + 1]] - self.cut[k]) / FPS
@@ -154,9 +154,9 @@ class Reel(Z1.Reel):
         b, c, d, a, M = self.b, self.c, self.d('payoff'), self.S['cams']['finish'], self.M
         K = self.P('payoff')
         cc = lambda t: clip_at(K, t)
-        need = [(0, {'ids': [c['passer'], c['screener'], c['helper'], c['chaser']], 'ball': True, 'rim': True, 'safe': (0.08, 0.08, 0.26, 0.29), 'rest': 0.3}),
-                (cc(M['feed.catch']), {'ids': [c['screener'], c['helper'], c['chaser']], 'ball': True, 'rim': True, 'safe': (0.08, 0.08, 0.24, 0.26), 'rest': 0.3})]
-        cam = follow(b, K, d, need, [(0, a['yaw'][0]), (d, a['yaw'][1])], [(0, a['pitch'][0]), (d, a['pitch'][1])], [(0, a['fov'])], look=0.25, calm=0.4)
+        P = list(b.crowd([c['screener'], c['helper'], 'X3'], [5.5, 5.9, 6.3, 6.9], rim=True)) + [[0.0, 1.2, 3.3]]   # the rim and the net
+        first = T.fit(P, a[0], a[1], a[2], (0.07, 0.07, 0.24, 0.28), rest=0.35)
+        cam = T.moves(first, [], d, push=0.012)
         self.add('payoff', K, cam, 'socialV21', 'hero', 'the overhead pass, the first screener catches on the move, two steps, lay-up over the late help; the ball goes in',
                  [{'ids': [c['screener'], c['passer']], 't0': K[0][1], 't1': K[-1][1]}], allow=['line', 'angle', 'replay', 'flight', 'contact'], again='the finish from the floor: the time goes on')
 
