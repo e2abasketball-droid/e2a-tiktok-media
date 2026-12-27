@@ -1,0 +1,848 @@
+{
+"cues": [
+{
+"id": "a01a",
+"kind": "cap",
+"start": 3.595,
+"end": 5.333,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "next",
+"t": 3.645
+},
+{
+"text": "basketball",
+"t": 3.945
+}
+]
+},
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "experience",
+"t": 4.355
+},
+{
+"text": "was",
+"t": 5.045
+}
+]
+}
+]
+},
+{
+"kind": "scrim",
+"start": 5.333,
+"end": 7.467,
+"fin": 0.15,
+"fout": 0.12,
+"css": "linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.12) 14%, rgba(0,0,0,0) 22%)"
+},
+{
+"kind": "title",
+"id": "distance",
+"start": 5.273000000000001,
+"end": 7.467,
+"x": 540,
+"y": 262,
+"align": "center",
+"exit": 0.14,
+"lines": [
+{
+"size": 150,
+"spread": [
+5.3,
+7.4,
+0.0,
+0.06
+],
+"words": [
+{
+"text": "THOUSANDS",
+"t": 5.345
+}
+]
+},
+{
+"size": 78,
+"weight": 700,
+"spread": [
+5.7,
+7.4,
+0.08,
+0.32
+],
+"words": [
+{
+"text": "OF",
+"t": 5.865,
+"c": "orange"
+},
+{
+"text": "KILOMETERS",
+"t": 5.985,
+"c": "orange"
+}
+],
+"gap": 10
+}
+]
+},
+{
+"id": "a01b",
+"kind": "cap",
+"start": 6.505,
+"end": 7.467,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "away",
+"t": 6.555
+},
+{
+"text": "from",
+"t": 6.785
+},
+{
+"text": "home?",
+"t": 7.025
+}
+]
+}
+]
+},
+{
+"id": "a02a",
+"kind": "cap",
+"start": 7.467,
+"end": 8.05,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "The",
+"t": 7.46
+},
+{
+"text": "best",
+"t": 7.67
+},
+{
+"text": "way",
+"t": 7.91
+}
+]
+}
+]
+},
+{
+"id": "a02b",
+"kind": "cap",
+"start": 8.05,
+"end": 8.91,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "for",
+"t": 8.09
+},
+{
+"text": "a",
+"t": 8.3
+},
+{
+"text": "team",
+"t": 8.33
+},
+{
+"text": "to",
+"t": 8.51
+},
+{
+"text": "grow,",
+"t": 8.62,
+"c": "orange"
+}
+]
+}
+]
+},
+{
+"id": "a02c",
+"kind": "cap",
+"start": 8.91,
+"end": 9.8,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "is",
+"t": 8.95
+},
+{
+"text": "to",
+"t": 9.08
+},
+{
+"text": "leave",
+"t": 9.16,
+"c": "orange"
+},
+{
+"text": "home,",
+"t": 9.41,
+"c": "orange"
+}
+]
+}
+]
+},
+{
+"id": "a02e",
+"kind": "cap",
+"start": 10.85,
+"end": 11.48,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "and",
+"t": 10.9
+},
+{
+"text": "experience",
+"t": 10.99
+}
+]
+}
+]
+},
+{
+"id": "a02f",
+"kind": "cap",
+"start": 11.48,
+"end": 12.0,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "a",
+"t": 11.51
+},
+{
+"text": "new",
+"t": 11.56
+}
+]
+}
+]
+},
+{
+"id": "a03a",
+"kind": "cap",
+"start": 13.233,
+"end": 14.3,
+"y": 1478,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "That's",
+"t": 13.23
+},
+{
+"text": "the",
+"t": 13.55
+},
+{
+"text": "reason",
+"t": 13.64
+},
+{
+"text": "why",
+"t": 14.0
+}
+]
+}
+]
+},
+{
+"id": "a03b",
+"kind": "cap",
+"start": 14.37,
+"end": 15.09,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "we",
+"t": 14.42
+},
+{
+"text": "created",
+"t": 14.56
+},
+{
+"text": "the",
+"t": 15.03
+}
+]
+}
+]
+},
+{
+"kind": "title",
+"id": "camps",
+"start": 17.033,
+"end": 18.333,
+"x": 1010,
+"y": 690,
+"align": "right",
+"exit": 0.1,
+"lines": [
+{
+"size": 124,
+"words": [
+{
+"text": "TRAINING",
+"t": 17.073
+}
+]
+},
+{
+"size": 124,
+"words": [
+{
+"text": "CAMPS",
+"t": 17.448,
+"c": "orange"
+}
+],
+"gap": 0
+}
+]
+},
+{
+"kind": "title",
+"id": "games",
+"start": 18.333,
+"end": 19.567,
+"x": 70,
+"y": 740,
+"align": "left",
+"exit": 0.1,
+"lines": [
+{
+"size": 66,
+"weight": 700,
+"track": 0.04,
+"words": [
+{
+"text": "GAMES",
+"t": 18.308
+},
+{
+"text": "AGAINST",
+"t": 18.558
+}
+]
+},
+{
+"size": 128,
+"words": [
+{
+"text": "SPANISH",
+"t": 18.828,
+"c": "orange"
+}
+],
+"gap": 6
+},
+{
+"size": 128,
+"words": [
+{
+"text": "TEAMS",
+"t": 19.148,
+"c": "orange"
+}
+],
+"gap": 0
+}
+]
+},
+{
+"kind": "title",
+"id": "intl",
+"start": 19.767,
+"end": 21.267,
+"x": 1010,
+"y": 410,
+"align": "right",
+"exit": 0.12,
+"lines": [
+{
+"size": 68,
+"weight": 700,
+"track": 0.04,
+"words": [
+{
+"text": "AN",
+"t": 19.728
+},
+{
+"text": "INTERNATIONAL",
+"t": 19.808
+}
+]
+},
+{
+"size": 128,
+"words": [
+{
+"text": "COMPETITION",
+"t": 20.328,
+"c": "orange"
+}
+],
+"gap": 6
+}
+]
+},
+{
+"id": "a05a",
+"kind": "cap",
+"start": 21.267,
+"end": 22.134999999999998,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "Every",
+"t": 21.265
+},
+{
+"text": "team",
+"t": 21.475
+},
+{
+"text": "is",
+"t": 21.605
+},
+{
+"text": "different,",
+"t": 21.705
+}
+]
+}
+]
+},
+{
+"id": "a05b",
+"kind": "cap",
+"start": 22.135,
+"end": 22.735,
+"y": 1330,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "so",
+"t": 22.165
+},
+{
+"text": "we",
+"t": 22.375
+},
+{
+"text": "design",
+"t": 22.495
+}
+]
+}
+]
+},
+{
+"id": "a05c",
+"kind": "cap",
+"start": 22.735,
+"end": 23.567,
+"y": 1330,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "each",
+"t": 22.765
+},
+{
+"text": "program",
+"t": 22.925,
+"c": "orange"
+}
+]
+}
+]
+},
+{
+"id": "a05d",
+"kind": "cap",
+"start": 23.567,
+"end": 24.633,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "around",
+"t": 23.415
+},
+{
+"text": "your",
+"t": 23.815,
+"c": "orange"
+},
+{
+"text": "players.",
+"t": 23.935,
+"c": "orange"
+}
+]
+}
+]
+},
+{
+"id": "a06a",
+"kind": "cap",
+"start": 24.633,
+"end": 25.337999999999997,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "Because",
+"t": 24.648
+},
+{
+"text": "the",
+"t": 24.928
+},
+{
+"text": "best",
+"t": 25.018
+}
+]
+}
+]
+},
+{
+"id": "a06b",
+"kind": "cap",
+"start": 25.338,
+"end": 26.3,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "basketball",
+"t": 25.368
+},
+{
+"text": "experiences",
+"t": 25.798
+}
+]
+}
+]
+},
+{
+"id": "a06c",
+"kind": "cap",
+"start": 26.3,
+"end": 27.438,
+"y": 560,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "aren't",
+"t": 26.348
+},
+{
+"text": "just",
+"t": 26.618
+},
+{
+"text": "about",
+"t": 26.918
+}
+]
+},
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "becoming",
+"t": 27.118
+}
+]
+}
+]
+},
+{
+"id": "a07a",
+"kind": "cap",
+"start": 28.428,
+"end": 29.118,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "They're",
+"t": 28.478
+},
+{
+"text": "about",
+"t": 28.778
+}
+]
+}
+]
+},
+{
+"id": "a07b",
+"kind": "cap",
+"start": 29.118,
+"end": 29.758,
+"y": 1440,
+"exit": 0.08,
+"lines": [
+{
+"size": 62,
+"weight": 600,
+"track": 0.005,
+"words": [
+{
+"text": "becoming",
+"t": 29.148
+},
+{
+"text": "a",
+"t": 29.678
+}
+]
+}
+]
+},
+{
+"kind": "scrim",
+"start": 27.3,
+"end": 30.833,
+"fin": 0.15,
+"fout": 0.12,
+"css": "radial-gradient(ellipse 70% 22% at 22% 20%, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0) 100%)"
+},
+{
+"kind": "title",
+"id": "better",
+"start": 27.3,
+"end": 30.833,
+"x": 56,
+"y": 250,
+"align": "left",
+"exit": 0.1,
+"lines": [
+{
+"size": 112,
+"words": [
+{
+"text": "BETTER",
+"t": 27.438
+}
+]
+},
+{
+"size": 112,
+"words": [
+{
+"text": "PLAYERS",
+"t": 27.678,
+"c": "orange"
+}
+],
+"gap": 0,
+"swap": {
+"t": 30.033,
+"words": [
+{
+"text": "TEAM",
+"t": 30.033,
+"c": "orange"
+}
+]
+}
+}
+]
+},
+{
+"kind": "scrim",
+"start": 30.833,
+"end": 35.0,
+"fin": 0.2,
+"fout": 0.01,
+"css": "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0.12) 52%, rgba(0,0,0,0) 62%)"
+},
+{
+"kind": "title",
+"id": "bring",
+"start": 30.833,
+"end": 35.01,
+"x": 540,
+"y": 290,
+"align": "center",
+"exit": 0.01,
+"lines": [
+{
+"size": 112,
+"words": [
+{
+"text": "BRING",
+"t": 30.843
+},
+{
+"text": "YOUR",
+"t": 31.045
+},
+{
+"text": "TEAM",
+"t": 31.165
+}
+]
+},
+{
+"size": 160,
+"words": [
+{
+"text": "TO",
+"t": 31.345
+},
+{
+"text": "SPAIN",
+"t": 31.445,
+"c": "orange"
+}
+],
+"gap": 0
+}
+]
+},
+{
+"kind": "end6",
+"start": 32.5,
+"dm_t": 32.6,
+"word_t": 32.68,
+"lockup_t": 32.76,
+"glint_t": 33.35,
+"y": 600,
+"lockup_y": 940,
+"lockup_scale": 1.0
+},
+{
+"kind": "flare",
+"t": 32.58,
+"x": 345,
+"y": 1335,
+"r": 170,
+"dur": 0.6
+}
+]
+}
