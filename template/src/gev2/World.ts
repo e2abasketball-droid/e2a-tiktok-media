@@ -74,6 +74,8 @@ export type Gev2Spec = VfxSpec & {
   boards?: number;
   /** false = the cube over the centre circle is not drawn in this shot (opt-in; for high cameras whose view runs across the centre line, where it would hide players) */
   cube?: boolean;
+  /** play second at which the stands get up although no ball goes in (a fast break that smells of a basket); default: the make of the play */
+  rise?: number;
   /** false = the banners under the roof behind both baskets are not drawn in this shot (opt-in; a banner close to a high camera shows its letters mirrored) */
   banners?: boolean;
   /** WORLD SHIFT (Coaching Lab V003): this shot is only drawn inside a circle on the floor that grows from `at` (play metres); r = [[clip second, metres], ...]. Outside of it the picture carries a key colour that the
@@ -433,7 +435,7 @@ export class World {
     const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw, ink: this.style.court.proj?.ink, cam: k}), this.court.window);
     this.court.commit(n);
     const tF = performance.now();
-    this.arena.update({t, clip: clip + (spec.boards ?? 0), cam: this.camera.position, make: this.make, cube: spec.cube, banners: spec.banners});
+    this.arena.update({t, clip: clip + (spec.boards ?? 0), cam: this.camera.position, make: spec.rise ?? this.make, cube: spec.cube, banners: spec.banners});
     const own = this.play as {shotClock?: number; gev2?: {shotClock?: number}} | undefined;
     this.arena.setClock(clockAt(spec.shotClock ?? own?.gev2?.shotClock ?? own?.shotClock, t, this.make));
     const focus = this.focusAt(clip, t, k);

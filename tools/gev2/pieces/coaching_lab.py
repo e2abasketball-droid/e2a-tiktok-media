@@ -103,7 +103,7 @@ class Lab:
         s['K'] = K
         if s['run']:
             r = dict(s['run'])
-            cam = follow(b, K, d, r['need'], r['yaw'], r['pitch'], r['fov'], look=r.get('look', 0.3), calm=r.get('calm', 0.35))
+            cam = follow(b, K, d, r['need'], r['yaw'], r['pitch'], r['fov'], look=r.get('look', 0.3), calm=r.get('calm', 0.35), free=r.get('free', False))
         else:
             cam = T.moves(s['cam'], list(s['legs']), d, push=s['push'])
         over = {'kits': {'O': 'white', 'X': 'navy'}, 'court': {**(FLOOR if s['style'] == 'social' else BOARD), **({'reach': 29.6} if s['whole'] else {})}, 'arena': HALL, **(WHOLE if s['whole'] else {})}

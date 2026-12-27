@@ -31,6 +31,9 @@ export const STYLES = {
    *  play and a varnish that never outshines the shoes */
   socialV21: {name: 'E2A Cinematic Social V2.1', dof: {aperture: 0.10, range: 6}, arena: 'gameHall', light: 'socialV21', grade: 'socialV21', kits: {O: 'navy', X: 'white'}, palette: PALETTE, stands: 0.0068,
     court: {...E2A_COURT, wood: 'courtMaple', key: '#0C3D6D', apron: DEEP, circle: '#0C3D6D', surround: '#16233F', halo: 0.6, boards: {width: 0.95, hue: 0.5}, varnish: {lobe: 0.095, sheen: 0.55, mirror: 1, cap: 0.3, fade: 0.8, paint: 0.5}, proj: {gain: 1.7, under: 0.7}}},
+  /** Coaching Lab V004, world A: socialV21 with a full, living house and harder light on the floor */
+  matchNight: {name: 'E2A Match Night', dof: {aperture: 0.10, range: 6}, arena: 'matchNight', light: 'matchNight', grade: 'socialV21', kits: {O: 'navy', X: 'white'}, palette: PALETTE, stands: 0.0068,
+    court: {...E2A_COURT, wood: 'courtMaple', key: '#0C3D6D', apron: DEEP, circle: '#0C3D6D', surround: '#16233F', halo: 0.6, boards: {width: 0.95, hue: 0.5}, varnish: {lobe: 0.095, sheen: 0.55, mirror: 1, cap: 0.3, fade: 0.8, paint: 0.5}, proj: {gain: 1.7, under: 0.7}}},
   /** V2.1 · Tactical Professional: elevated camera, everybody visible, matt boards, the hall dim but there */
   tacticalV21: {name: 'E2A Tactical Professional V2.1', arena: 'teachingHall', light: 'tacticalV21', grade: 'tacticalV21', kits: {O: 'navy', X: 'white'}, palette: {...PALETTE, attack: '#F5B93A'}, stands: 0.0092,
     court: {...E2A_COURT, wood: 'courtMatt', line: '#FFFFFF', key: '#1B466F', apron: '#17406A', circle: '#1B466F', surround: '#24365A', halo: 0.5, boards: {width: 0.95, hue: 0.35}, identity: {inlay: GOLD, motto: 0.1, stain: 0.09}, varnish: {lobe: 0.2, sheen: 0.25, mirror: 0.6, cap: 0.25, fade: 0.6, paint: 0.4}, proj: {gain: 1.5, under: 0.8}}},

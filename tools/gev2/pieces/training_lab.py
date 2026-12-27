@@ -50,7 +50,7 @@ class TrainingLab(Lab):
                 o[i] = {'hide': True}
                 continue
             kit = w['kits'][i[0] if w['by'] == 'side' else who[1]]
-            o[i] = {'num': str(n) if w['numbers'] else '', 'kit': kit, 'character': self.C[who[0]]}
+            o[i] = {'num': str(n) if w['numbers'] and who[1] != 'C' else '', 'kit': kit, 'character': self.C[who[0]]}
         return {**o, **{h: {'hide': True} for h in play['clHidden']}}
 
     def _shot(self, s, d):
@@ -70,7 +70,7 @@ class TrainingLab(Lab):
             out['front'] = s['front']
         return out
 
-    def world_shift(self, name, t0, t1, end, b, freeze, resume, poses, centre, parts, why, floor=(), **k):
+    def world_shift(self, name, t0, t1, end, b, freeze, resume, poses, centre, parts, why, floor=(), wave=FRONT, **k):
         """two shots that share one camera. t0 .. t1 = the practice court grows; poses = [(film second, pose)] (eased); the play stands at `freeze` until film second `resume`, then runs (`parts`)"""
         first = poses[0][0]
 
@@ -82,7 +82,7 @@ class TrainingLab(Lab):
             return [{**whole[max(0, min(len(whole) - 1, i + j))], 'at': round(j / FPS, 4)} for j in range(n)]
         n = round((t1 - t0) * FPS)
         at = b.anim.players[centre].hips[int(freeze * b.anim.fps)]
-        front = {'at': [round(float(at[0]), 3), round(float(at[1]), 3)], 'r': [[round(q * (t1 - t0), 3), r] for q, r in FRONT]}
+        front = {'at': [round(float(at[0]), 3), round(float(at[1]), 3)], 'r': [[round(q * (t1 - t0), 3), r] for q, r in wave]}
         self.shift = {'n': n, 'keys': keys}
         self.shot(name, t0, b, freeze, [('hold', resume - t0), *parts], poses[-1][1], 'social', why, front=front, keys=keys, floor=floor, **k)
         prev = self.shots[-2]

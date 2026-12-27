@@ -2,7 +2,9 @@
 // change = no flicker). Generic E2A concept kits: no club, no real player.
 import * as THREE from 'three';
 
-export type Kit = {jersey: string; side: string; trim: string; number: string; outline: string; shorts: string; stripe: string; sock: string; shoe: string; shoeAccent: string; sole: string; word?: string; /** practice wear: a T-shirt under the shirt (painted on the body and lifted 9 mm: sleeves to `len` of the upper arm) and long training trousers to the sock (Athlete.tsx dressAttr) */ tee?: string; teeLen?: number; trousers?: string; /** V3: pose folds of shorts and jersey this many times as deep, shade in their valleys, the model's fold relief x sqrt (cloth.ts tubeKit; none or 1 = V2.1): shade inside the folds only, the open cloth keeps its colour */ fold?: number; /** V3: folds that the pose pulls into jersey and shorts, drawn in the shader (wrinkles.ts); 1 = as in a photograph from the baseline; none or 0 = V2.1 */ wrinkle?: number; /** V3, 0..1: dry knitted cloth, without the satin light on dark kits (Athlete.tsx fabricMaterial); none or 0 = as before */ matte?: number};
+export type Kit = {jersey: string; side: string; trim: string; number: string; outline: string; shorts: string; stripe: string; sock: string; shoe: string; shoeAccent: string; sole: string; word?: string; /** practice wear: a T-shirt under the shirt (painted on the body and lifted 9 mm: sleeves to `len` of the upper arm) and long training trousers to the sock (Athlete.tsx dressAttr) */ tee?: string; teeLen?: number; trousers?: string; /** V3: pose folds of shorts and jersey this many times as deep, shade in their valleys, the model's fold relief x sqrt (cloth.ts tubeKit; none or 1 = V2.1): shade inside the folds only, the open cloth keeps its colour */ fold?: number; /** V3: folds that the pose pulls into jersey and shorts, drawn in the shader (wrinkles.ts); 1 = as in a photograph from the baseline; none or 0 = V2.1 */ wrinkle?: number; /** V3, 0..1: dry knitted cloth, without the satin light on dark kits (Athlete.tsx fabricMaterial); none or 0 = as before */ matte?: number;
+  /** staff wear (Coaching Lab V004): lettering across the shoulders, small lettering on the chest, polo collar with buttons and the cord of a whistle; none of it exists on a player's shirt */
+  back?: string; badge?: string; polo?: string; cord?: string};
 export const KITS = {
   navy: {jersey: '#12264F', side: '#C9A24D', trim: '#C9A24D', number: '#FFFFFF', outline: '#0A1733', shorts: '#12264F', stripe: '#C9A24D', sock: '#F3F1EC', shoe: '#F5F4F0', shoeAccent: '#C9A24D', sole: '#E9E4D8', word: 'E2A'},
   /** V3 (reel, round 2): navy in the brand's own navy #0B1C3D. In the socialV21 reel views it stands further off the blue paint (legibility.py, 3 wide frames:
@@ -27,6 +29,9 @@ export const KITS = {
   practice: {jersey: '#969CA6', side: '#969CA6', trim: '#1B2740', number: '#1B2740', outline: '#969CA6', shorts: '#1F2023', stripe: '#1F2023', sock: '#F1F1EE', shoe: '#F5F4F0', shoeAccent: '#8E99AE', sole: '#E9E4D8', word: 'E2A'},
   practiceBib: {jersey: '#E5A11B', side: '#E5A11B', trim: '#A9730A', number: '#1A2233', outline: '#D29113', shorts: '#1F2023', stripe: '#1F2023', sock: '#F1F1EE', shoe: '#1A2036', shoeAccent: '#C9A24D', sole: '#F0EEE8', word: 'E2A', tee: '#8C929C', teeLen: 0.62},
   coach: {jersey: '#0B162E', side: '#0B162E', trim: '#0B162E', number: '#E9D9A8', outline: '#0B162E', shorts: '#8B8F96', stripe: '#8B8F96', sock: '#F1F1EE', shoe: '#F5F4F0', shoeAccent: '#C9A24D', sole: '#E9E4D8', word: 'E2A', tee: '#0B162E', teeLen: 0.66},
+  /** STAFF WEAR (V004): nobody on the floor is dressed like him. Dark navy polo with a white collar, COACH across the shoulders, long charcoal trousers, dark shoes, the cord of a whistle */
+  coachStaff: {jersey: '#0D1B3A', side: '#0D1B3A', trim: '#0D1B3A', number: '#FFFFFF', outline: '#0D1B3A', shorts: '#3B4048', stripe: '#3B4048', sock: '#3B4048', shoe: '#17181B', shoeAccent: '#3B4048', sole: '#D8D8D4', tee: '#0D1B3A', teeLen: 0.72, trousers: '#3B4048', matte: 0.7,
+    back: 'COACH', badge: 'E2A COACH', polo: '#F4F5F7', cord: '#C9A24D'},
   /** pure colours for the measuring frame (post.ts mask, tools/gev2/legibility.py), never for a picture */
   maskO: {jersey: '#FF0000', side: '#FF0000', trim: '#FF0000', number: '#FF00FF', outline: '#FF0000', shorts: '#FF0000', stripe: '#FF0000', sock: '#FF0000', shoe: '#FF0000', shoeAccent: '#FF0000', sole: '#FF0000'},
   maskX: {jersey: '#00FF00', side: '#00FF00', trim: '#00FF00', number: '#00FFFF', outline: '#00FF00', shorts: '#00FF00', stripe: '#00FF00', sock: '#00FF00', shoe: '#00FF00', shoeAccent: '#00FF00', sole: '#00FF00'},
@@ -103,6 +108,22 @@ export const jerseyTexture = (kit: Kit, num: string, frontU: number, layout: key
   const back = (frontU + 0.5) % 1;
   digits(frontU, ...(Y.front as [number, number]), Y.fit?.[0]);
   digits(back, ...(Y.back as [number, number]), Y.fit?.[1]);
+  if (kit.back || kit.badge) {
+    const put = (s: string, u: number, hM: number, cy: number, dx = 0) => {
+      g.save(); g.translate(u * W + dx, cy * H); g.scale(Y.sx, Y.sy); g.textAlign = 'center'; g.textBaseline = 'middle';
+      const px = (hM / Y.m) * H / Y.sy / 0.86; g.font = `400 ${px.toFixed(0)}px Anton, Impact, sans-serif`; g.letterSpacing = `${(px * 0.06).toFixed(0)}px`; g.fillStyle = kit.number; g.fillText(s, 0, 0); g.restore();
+    };
+    if (kit.back) put(kit.back, back, 0.098, 0.36);
+    if (kit.badge) put(kit.badge, frontU, 0.030, 0.47, 0.055 * W);
+  }
+  if (kit.polo) {                                   // collar all round the neck, placket with two buttons, cord of the whistle with the whistle on it
+    const x = frontU * W;
+    g.fillStyle = kit.jersey; g.fillRect(x - 26, 0, 52, H * 0.46);
+    g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 3; g.strokeRect(x - 26, -8, 52, H * 0.46 + 8);
+    g.fillStyle = kit.polo; for (const k of [0.33, 0.41]) { g.beginPath(); g.arc(x, H * k, 6, 0, 7); g.fill(); }
+    if (kit.cord) { g.strokeStyle = kit.cord; g.lineWidth = 13; g.lineCap = 'round'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x + s * 170, H * 0.10); g.quadraticCurveTo(x + s * 96, H * 0.40, x, H * 0.565); g.stroke(); }
+      g.fillStyle = '#E9ECF1'; g.beginPath(); g.ellipse(x, H * 0.60, 30, 26, 0, 0, 7); g.fill(); g.fillRect(x - 4, H * 0.578, 52, 20); g.fillStyle = '#20242C'; g.beginPath(); g.arc(x - 4, H * 0.60, 9, 0, 7); g.fill(); }
+  }
   if (kit.word) {
     g.save();
     g.translate(frontU * W, Y.word[1] * H);
