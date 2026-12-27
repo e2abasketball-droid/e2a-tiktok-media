@@ -54,6 +54,9 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
 13. **E2A MINIMAL WHITE SUBTITLES (owner, 2026-12-11)** = default: white only, no box/plate, no coloured or karaoke words, 1–2 line
     phrase groups synced to the real voice; editorial titles only for key moments (`produccion/E2A_SUBTITLE_STANDARD.md`).
     Legacy look only via `episode.subtitleStyle:'legacy'` for old re-renders.
+14. **E2A MOTION DESIGN SYSTEM (MDS v1, 2026-12-27, branch `claude/project-thread-l3zia9`, pending owner approval)**: for any
+    motion graphics / transitions / kinetic type / data graphics / photo / 3D / overlays / subtitles, use skill
+    `e2a-motion-design` and `motion-system/README.md` (catalog, profiles, selector, render.sh, mds_qc) before building new ones.
 
 ## 4. Publishing & safety (hard gates)
 - **Never publish, schedule, edit or delete Metricool posts without an explicit owner order in the current thread.**
@@ -93,6 +96,7 @@ Details: `docs/e2a-video-memory/09-production-automation.md`.
 | Task | Read |
 |---|---|
 | Any task, first | `docs/e2a-video-memory/CURRENT_PRODUCTION_STATE.md` |
+| Motion graphics, transitions, effects, re-skins | `motion-system/README.md` + skill `e2a-motion-design` |
 | Brand / tone / what to claim | `01-creative-identity.md` |
 | Script, hook, structure, retention | `02-editing-retention.md` |
 | Engine code, commands, branches | `03-architecture-3d.md` |
