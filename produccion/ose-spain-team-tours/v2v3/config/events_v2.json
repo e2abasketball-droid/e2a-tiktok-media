@@ -1,0 +1,71 @@
+{
+ "version": "V002",
+ "fps": 30,
+ "duration": 38.0,
+ "voice": "/tmp/ose2/mix/v2/voice_restored_bus.wav",
+ "words": "/tmp/ose2/mix/v2/words_reel.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "density": {
+  "max_events": 6,
+  "max_impacts": 1
+ },
+ "design": "Documentary restraint: the music carries the edit. Five quiet accents with an on-screen reason. No ball bounce, no sneaker squeak, no crowd (owner rules); no whoosh on ordinary cuts.",
+ "events": [
+  {
+   "id": "presents",
+   "type": "SPACE_REVEAL",
+   "sound": "reveal_air",
+   "t": 1.867,
+   "anchor": "onset",
+   "rel_db": -21,
+   "voice_mode": "under",
+   "priority": 2,
+   "visual": "E2A PRESENTS lands on the wide court (shot 3)"
+  },
+  {
+   "id": "program",
+   "type": "SPACE_REVEAL",
+   "sound": "reveal_bloom",
+   "at_word": "Spain",
+   "occurrence": 1,
+   "anchor": "onset",
+   "rel_db": -22,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "SPAIN of SPAIN TEAM TOURS lands"
+  },
+  {
+   "id": "slowmo",
+   "type": "TACTICAL_TRANSITION",
+   "sound": "whoosh_deep_b",
+   "t": 28.533,
+   "anchor": "peak",
+   "rel_db": -18,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "cut into the real 0.5x jump shot (BETTER PLAYERS)"
+  },
+  {
+   "id": "endcard",
+   "type": "DEFENSIVE_SHIFT",
+   "sound": "transition_soft_swell",
+   "t": 34.95,
+   "anchor": "peak",
+   "rel_db": -19,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "cut to the closing net shot, BRING YOUR TEAM TO SPAIN"
+  },
+  {
+   "id": "climax",
+   "type": "FINAL_REVEAL",
+   "sound": "impact_reveal_tail",
+   "t": 37.143,
+   "anchor": "onset",
+   "rel_db": -15,
+   "voice_mode": "feature",
+   "priority": 1,
+   "visual": "ball through the net on the music climax, logos on screen"
+  }
+ ]
+}

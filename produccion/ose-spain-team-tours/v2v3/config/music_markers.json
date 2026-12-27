@@ -1,0 +1,45 @@
+{
+ "source": "E2A_OSE_Music_Reference.wav (owner upload, md5 4d431c2a5675fedcbfbe771d49dba56b)",
+ "edit": {
+  "reel_zero_file_time": 3.442,
+  "splice": {
+   "reel": 34.918,
+   "file_out": 38.36,
+   "file_in": 45.27,
+   "crossfade_ms": 40.0,
+   "why": "phrase-aligned downbeat swap (Section C downbeat -> riser downbeat) so the file's own climax lands on the end card; only edit in the music"
+  },
+  "end": {
+   "reel": 38.0,
+   "fade_s": 0.6,
+   "file_time_at_end": 48.352,
+   "why": "file has no natural ending; fade inside the climax bass decay"
+  }
+ },
+ "markers_reel": {
+  "first_onset_frame0": 0.0,
+  "intro_accent_1": 1.306,
+  "intro_accent_2": 1.486,
+  "intro_strong_hit": 1.858,
+  "crescendo_peak": 2.158,
+  "last_intro_onset": 2.537,
+  "drop_decay_start": 2.558,
+  "quiet_low_point": 5.058,
+  "BIG_HIT_section_B": 5.37,
+  "falling_sweep": [
+   10.058,
+   10.958
+  ],
+  "hit_B2": 10.989,
+  "strong_onset_B3": 20.417,
+  "build_before_break": [
+   32.607,
+   34.888
+  ],
+  "riser_start_after_splice": 34.918,
+  "CLIMAX_HIT": 37.143,
+  "bass_decay_end": 38.148
+ },
+ "tempo_bpm_approx": 159.15,
+ "beat_s": 0.3773
+}
