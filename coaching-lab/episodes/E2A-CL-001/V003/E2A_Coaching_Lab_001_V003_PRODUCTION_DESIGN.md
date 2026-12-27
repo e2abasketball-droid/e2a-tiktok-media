@@ -13,7 +13,7 @@ File `template/src/gev2/kits.ts` and `Athlete.tsx`.
 |---|---|
 | Attackers and the waiting group | grey sleeveless practice top, charcoal shorts, no number |
 | Defenders | **gold bib** over a grey T-shirt, charcoal shorts |
-| Coach | navy T-shirt with a small mark, grey shorts, cap |
+| Coach | navy T-shirt with a small mark, grey shorts |
 A bib stays with the person: when #4 and #5 attack in the 2v1 they are still the two in gold.
 
 ## D. Signature transition: "World shift"
@@ -27,7 +27,7 @@ The two worlds are two pictures with **the same bodies, the same frozen second o
 | title at the end | `E2A COACHING LAB · DRILL 001 · CONTINUOUS 3V2` on the wall |
 
 ## E. Coach character
-The same skeleton and body system as the players, with his own face, beard, cap and clothes; he is cast as person 9 in every practice play. `tools/gev2/pieces/coach_signs.py` writes gestures into the finished bodies: `stop` (arm up, open palm) and `point` (arm and finger to a place on the floor).
+The same skeleton and body system as the players, with his own face, grey hair, beard and clothes; he is cast as person 9 in every practice play. `tools/gev2/pieces/coach_signs.py` writes gestures into the finished bodies: `stop` (arm up, open palm) and `point` (arm and finger to a place on the floor).
 What he does: feeds the ball and starts the rep (13.0), watches from the sideline (14.7), steps in with his arm up (24.1), shows where the defender has to be drawn (28.5), calls the next three (41.2), watches the last rep (45.8).
 
 ## F. Graphics

@@ -175,7 +175,7 @@ def cont(dA):
     flow(p, 'X2', 1.7, [(-1.6, 23.2), (0.0, 20.4)], v0=0.0, vmax=2.6, v_end=0.0, acc=2.5, dec=2.5, hold_ball=False)
     flow(p, 'X3', 0.9, [(1.0, 25.5), (0.0, 25.25)], v0=0.0, vmax=1.6, v_end=0.0, acc=2.5, dec=2.5, hold_ball=False)
     # the next three step on when the ball has crossed half court; the coach calls them
-    t3 = r3(s + 3.0)
+    t3 = r3(s + 5.0)
     for k, a, w in (('O1', (-5.7, 13.6), 0.5), ('X5', (0.0, 13.45), 0.4), ('O3', (5.7, 13.55), 1.3)):
         b = p.pos(k)
         flow(p, k, r3(t3 - w), [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.5 * w), a], v0=0.0, vmax=3.4 + 0.6 * w, v_end=0.0, acc=3, dec=3, hold_ball=False)

@@ -100,8 +100,8 @@ def build(anim, tier=None):
     L.shot('why', 25.16, E, e - 0.02, [('hold', 1.42), ('run', 20, 1.0)], why, 'tactical', 'the picture of the error: nobody within a step of the ball; then both defenders have time', role='aerial', push=0.015,
            floor=[ring(['O1'], 'error', 25.25, 26.6), ring(['X2', 'X5'], 'defender', 26.9, 28.5)], again='the moment of the pass from above', allow=free)
     L.panel(25.2, 28.48, 'Why', 'Nobody committed')
-    tk = L.see(E, [coach, 'O1', 'X2'], [stop + 2.6, stop + 3.6], 112, 76, 36, (0.08, 0.06, 0.36, 0.13))
-    tk2 = L.see(E, [coach, 'O1', 'X2'], [stop + 2.6, stop + 3.6], 100, 77, 35, (0.08, 0.06, 0.36, 0.13))
+    tk = L.see(E, [coach, 'O1', 'O2'], [stop + 2.6, stop + 3.6], 112, 77, 34, (0.06, 0.08, 0.34, 0.2))
+    tk2 = L.see(E, [coach, 'O1', 'O2'], [stop + 2.6, stop + 3.6], 98, 78, 33, (0.06, 0.08, 0.34, 0.2))
     L.shot('reset', 28.54, E, stop + 2.35, [('run', 20, 1.0)], tk, 'social', 'the coach shows the place where the defender has to be drawn', legs=[(0, 2.0, tk2)], allow=free)
     L.panel(28.6, 30.36, 'Reset · correct', 'Commit first')
     m = R.M
@@ -119,14 +119,14 @@ def build(anim, tier=None):
     L.panel(35.95, 39.12, 'Progression', '2 on 1', 'Defenders attack')
     L.shot('back', 39.18, C, 1.35, [('run', 20, 1.0)], None, 'social', 'meanwhile the middle attacker is the only one who sprints back', run=run(['X1'], [(0, 48), (2.1, 28)], [(0, 74)], [(0, 40)], ball=False, safe=(0.14, 0.14, 0.34, 0.26)), floor=[ring(['X1'], 'defender', 39.3, 41.1)], again='the same run beside him', allow=free)
     L.panel(39.22, 41.2, 'Rotation', 'Middle sprints back')
-    nx = L.see(C, ['O1', 'X5', coach], [3.8, 4.9], 140, 80, 38, (0.05, 0.05, 0.38, 0.2))
-    nx2 = L.see(C, ['O1', 'X5', coach], [4.4, 5.0], 152, 79, 38, (0.05, 0.05, 0.38, 0.2))
-    L.shot('next', 41.24, C, 3.35, [('run', 20, 1.0)], nx, 'social', 'the coach calls the next three on to the line', legs=[(0, 1.6, nx2)], allow=free)
+    nx = L.see(C, ['O1', 'X5', coach], [5.6, 6.7], 140, 80, 38, (0.05, 0.05, 0.38, 0.2))
+    nx2 = L.see(C, ['O1', 'X5', coach], [6.2, 6.8], 152, 79, 38, (0.05, 0.05, 0.38, 0.2))
+    L.shot('next', 41.24, C, 5.2, [('run', 20, 1.0)], nx, 'social', 'the coach calls the next three on to the line', legs=[(0, 1.6, nx2)], allow=free)
     L.panel(41.28, 42.84, 'Rotation', 'Next 3 step on')
 
     # ------------------------------------------------------------------ TAKEAWAY
     q = C.M['MAKE']
-    L.shot('decide', 42.88, C, q - 2.3, [('run', 20, 1.0)], None, 'social', 'the 2v1 ends well: commit, pass, lay-up', run=run(['O2', 'O5', 'X1'], [(0, 44), (2.9, 26)], [(0, 70)], [(0, 36)], safe=(0.08, 0.08, 0.4, 0.2), rim=False), allow=free)
+    L.shot('decide', 42.88, C, q - 2.6, [('run', 20, 1.0)], None, 'social', 'the 2v1 ends well: commit, pass, lay-up', run=run(['O2', 'O5', 'X1'], [(0, 44), (2.9, 26)], [(0, 70)], [(0, 36)], safe=(0.08, 0.08, 0.4, 0.2), rim=False), allow=free)
     L.panel(43.7, 45.78, 'Takeaway', 'Coach the decision')
     e1 = L.see(C, [coach], [q + 1.0, q + 2.0], 150, 82, 34, (0.1, 0.34, 0.4, 0.1))
     e2 = L.see(C, [coach, 'O1'], [q + 1.4, q + 3.4], 160, 83, 36, (0.08, 0.08, 0.38, 0.14))
