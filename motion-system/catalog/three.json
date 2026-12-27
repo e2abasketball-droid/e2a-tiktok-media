@@ -1,0 +1,927 @@
+[
+ {
+  "id": "3d.stage",
+  "module": "three",
+  "name": "Studio stage",
+  "description": "Navy cyclorama, warm-gold key with soft shadows, cool rim, PMREM room reflections, contact shadow, optional bloom; preloads async assets outside the canvas.",
+  "purpose": "Consistent premium presentation for any 3D asset.",
+  "file": "template/src/mds/three/stage.tsx",
+  "export": "Stage3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 145,
+   "still": "motion-system/showcase/three/3d.trophy.jpg"
+  },
+  "params": [
+   {
+    "name": "camera",
+    "type": "CameraPreset",
+    "default": "-",
+    "desc": "static|dolly|orbit|crane"
+   },
+   {
+    "name": "bloom",
+    "type": "number",
+    "default": "0.15",
+    "desc": "0 = off"
+   },
+   {
+    "name": "preload",
+    "type": "string[]",
+    "default": "[]",
+    "desc": "extra textures (e.g. phone screen)"
+   }
+  ],
+  "duration": {
+   "default": 75,
+   "min": 45,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Camera eases over the shot; no own entrance.",
+  "use_for": [
+   "any 3D object shot"
+  ],
+  "avoid_for": [
+   "tactical plays (use t3d engines)"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.camera-presets",
+  "module": "three",
+  "name": "Camera presets",
+  "description": "Eased dolly / orbit / crane / static camera paths (core EASE curves), pure functions of frame.",
+  "purpose": "Repeatable camera language for 3D shots.",
+  "file": "template/src/mds/three/stage.tsx",
+  "export": "cameraAt",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 290,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.camera-presets.jpg"
+  },
+  "params": [
+   {
+    "name": "preset",
+    "type": "CameraPreset",
+    "default": "-",
+    "desc": ""
+   },
+   {
+    "name": "frame",
+    "type": "number",
+    "default": "-",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 75,
+   "min": 30,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "EASE.move default.",
+  "use_for": [
+   "all Stage3D shots"
+  ],
+  "avoid_for": [
+   "fast whip moves on CPU renders (motion blur not implemented)"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.basketball",
+  "module": "three",
+  "name": "Basketball 3D",
+  "description": "Procedural ball: analytic 8-panel seams, pebbled bump, roughness map, spin/tilt from frame, optional hover.",
+  "purpose": "Hero ball for intros, explainers, transitions.",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "Basketball3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 80,
+   "still": "motion-system/showcase/three/3d.basketball.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "spin",
+    "type": "deg/frame",
+    "default": "2.2",
+    "desc": ""
+   },
+   {
+    "name": "tilt",
+    "type": "deg",
+    "default": "18",
+    "desc": ""
+   },
+   {
+    "name": "hover",
+    "type": "units",
+    "default": "0.03",
+    "desc": "float, never a bounce"
+   }
+  ],
+  "duration": {
+   "default": 75,
+   "min": 30,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Continuous spin.",
+  "use_for": [
+   "hooks",
+   "chapter cards"
+  ],
+  "avoid_for": [
+   "implying real ball physics",
+   "any bounce sound"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.trophy",
+  "module": "three",
+  "name": "Trophy 3D",
+  "description": "Lathe-profile cup with handles, gold physical material + clearcoat, navy plinth with gold plate.",
+  "purpose": "Titles, awards, champions stories.",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "Trophy3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 160,
+   "still": "motion-system/showcase/three/3d.trophy.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "spin",
+    "type": "deg/frame",
+    "default": "0.6",
+    "desc": ""
+   },
+   {
+    "name": "plinth",
+    "type": "boolean",
+    "default": "true",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 75,
+   "min": 45,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Orbit camera recommended.",
+  "use_for": [
+   "award / title stories"
+  ],
+  "avoid_for": [
+   "real trophies' likeness (it is generic)"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.medal",
+  "module": "three",
+  "name": "Medal 3D",
+  "description": "Gold medal with rim, extruded star, navy/gold/white ribbon, damped swing + slow turn.",
+  "purpose": "Achievements, academy milestones.",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "Medal3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 225,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.medal.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "ribbonColor",
+    "type": "string",
+    "default": "navy",
+    "desc": ""
+   },
+   {
+    "name": "stripe",
+    "type": "string",
+    "default": "gold",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 70,
+   "min": 45,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Pendulum swing decays over ~2 s.",
+  "use_for": [
+   "milestones",
+   "player awards"
+  ],
+  "avoid_for": [
+   "fake official medals"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.jersey",
+  "module": "three",
+  "name": "Jersey 3D",
+  "description": "Subdivided bent surface cut by the jersey outline; number, name and colours from props; gold trim; back layer.",
+  "purpose": "Team / player identity, kit reveals (own or concept kits).",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "Jersey3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 300,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.jersey.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "string",
+    "default": "7",
+    "desc": ""
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "default": "E2A",
+    "desc": ""
+   },
+   {
+    "name": "primary / trim",
+    "type": "colour",
+    "default": "navy / gold",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 75,
+   "min": 45,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Turns -30 -> 14 deg (calm).",
+  "use_for": [
+   "team tours kits",
+   "concept kits (with disclaimer)"
+  ],
+  "avoid_for": [
+   "third-party club kits / logos"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn",
+   "team-tours"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.minicourt",
+  "module": "three",
+  "name": "Mini court 3D",
+  "description": "FIBA half court at 0.1 u/m: procedural hardwood, painted key, 3-pt arc, centre circle, hoop at 3.05 m, backboard, net.",
+  "purpose": "Establishing / explainer object (not for plays).",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "MiniCourt3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 380,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.minicourt.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "paint",
+    "type": "colour",
+    "default": "navy",
+    "desc": "key colour"
+   }
+  ],
+  "duration": {
+   "default": 80,
+   "min": 45,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Orbit camera.",
+  "use_for": [
+   "course intros",
+   "academy explainers"
+  ],
+  "avoid_for": [
+   "tactical plays (use t3d)"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.scoreboard",
+  "module": "three",
+  "name": "Scoreboard 3D",
+  "description": "Hanging rounded scoreboard with emissive seven-segment digits (no font), score tick with flash; source prop required.",
+  "purpose": "Score moments with real data (or SAMPLE DATA tag).",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "Scoreboard3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 455,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.scoreboard.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "home / away",
+    "type": "number",
+    "default": "-",
+    "desc": ""
+   },
+   {
+    "name": "clock",
+    "type": "string",
+    "default": "04:12",
+    "desc": ""
+   },
+   {
+    "name": "tickAt / tickBy",
+    "type": "frames / number",
+    "default": "30 / 2",
+    "desc": ""
+   },
+   {
+    "name": "source",
+    "type": "string (required)",
+    "default": "-",
+    "desc": "provenance"
+   }
+  ],
+  "duration": {
+   "default": 75,
+   "min": 45,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Score ticks at tickAt.",
+  "use_for": [
+   "weekly results with sourced data"
+  ],
+  "avoid_for": [
+   "invented scores without SAMPLE DATA tag"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn",
+   "weekly"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.phone",
+  "module": "three",
+  "name": "Phone 3D",
+  "description": "Rounded phone with screen texture slot (preloaded via Stage3D preload) or a default minimal E2A card.",
+  "purpose": "Show a reel / app / social post in context.",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "Phone3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 530,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.phone.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "screen",
+    "type": "public path",
+    "default": "-",
+    "desc": "also list in Stage3D preload"
+   },
+   {
+    "name": "screenTitle",
+    "type": "string",
+    "default": "MORE THAN A GAME",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 75,
+   "min": 45,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Turns into view (calm).",
+  "use_for": [
+   "social CTAs",
+   "Creative Studio deliverables"
+  ],
+  "avoid_for": [
+   "fake third-party app UIs"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.logo",
+  "module": "three",
+  "name": "Logo 3D",
+  "description": "Official 2026 logo PNG (brand.ts) as stacked alpha planes for thickness + shader light sweep; aspect from LOGO_ASPECT, never redrawn.",
+  "purpose": "Brand sting / end card in 3D.",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "Logo3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 610,
+   "still": "motion-system/showcase/three/3d.logo.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "height",
+    "type": "units",
+    "default": "1.1",
+    "desc": ""
+   },
+   {
+    "name": "sweepAt / sweepDur",
+    "type": "frames",
+    "default": "34 / 36",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 80,
+   "min": 45,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Turns -48 -> -8 deg, then sweep.",
+  "use_for": [
+   "outros",
+   "brand stings"
+  ],
+  "avoid_for": [
+   "distorting or recolouring the logo"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.text",
+  "module": "three",
+  "name": "Extruded text 3D",
+  "description": "Per-letter extruded type (local OFL Barlow Condensed 800 TTF via three TTFLoader), letters rise with stagger <= 15 f.",
+  "purpose": "Short impact words in 3D (motto, chapter names).",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "ExtrudedText3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 690,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.text.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "default": "-",
+    "desc": "keep <= ~10 chars per line in 9:16"
+   },
+   {
+    "name": "size / depth",
+    "type": "units",
+    "default": "0.42 / 0.12",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 80,
+   "min": 45,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Letters rotate up from -85 deg.",
+  "use_for": [
+   "motto",
+   "chapter titles"
+  ],
+  "avoid_for": [
+   "long sentences",
+   "subtitles"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "3d.globe",
+  "module": "three",
+  "name": "Globe + travel arc",
+  "description": "Lat/long dot globe, great-circle arc with lift (Sydney -> Barcelona presets), globe turns to follow the head; TravelArc3D reusable.",
+  "purpose": "Australia <-> Spain bridge story, tours, travel.",
+  "file": "template/src/mds/three/assets.tsx",
+  "export": "Globe3D",
+  "preview": {
+   "composition": "Mds3DGallery",
+   "frame": 790,
+   "still": "motion-system/showcase/three/3d.globe.jpg"
+  },
+  "params": [
+   {
+    "name": "position",
+    "type": "[x,y,z]",
+    "default": "asset-specific",
+    "desc": ""
+   },
+   {
+    "name": "scale",
+    "type": "number",
+    "default": "1",
+    "desc": ""
+   },
+   {
+    "name": "from / to",
+    "type": "LatLon",
+    "default": "SYDNEY / BARCELONA",
+    "desc": ""
+   },
+   {
+    "name": "arcAt / arcDur",
+    "type": "frames",
+    "default": "20 / 70",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 100,
+   "min": 60,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Arc draws with EASE.move; destination marker settles.",
+  "use_for": [
+   "team tours",
+   "E2A story intros"
+  ],
+  "avoid_for": [
+   "precise geography (no country shapes)"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio",
+   "learn",
+   "team-tours"
+  ],
+  "render_cost": {
+   "class": "high",
+   "ms_per_frame": 461
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539",
+   "@remotion/three 4.0.539",
+   "three 0.180",
+   "--gl=swangle"
+  ],
+  "tests": [
+   "gallery render + visual review (stills)",
+   "tsc"
+  ],
+  "status": "candidate"
+ }
+]
