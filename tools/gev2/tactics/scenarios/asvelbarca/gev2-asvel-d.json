@@ -1,0 +1,268 @@
+{
+ "id": "gev2-asvel-d",
+ "title": "Barcelona at ASVEL: sideline inbound, ball up top, back screen at the elbow, lob dunk",
+ "concept": "back-screen-lob",
+ "teaches": "The big's defender plays him high, between him and the passer at the top. A back screen at the elbow takes away his way back: the big cuts behind him to the rim and the lob goes over the top. Weak-side help is one step late.",
+ "target": "Back screen the defender who plays the big high",
+ "duration": 6.0,
+ "ball": "O3",
+ "live": true,
+ "offence": {
+  "O1": {
+   "at": [
+    1.6,
+    9.2
+   ],
+   "role": "Guard (Bar\u00e7a #5): catches up top, throws the lob"
+  },
+  "O3": {
+   "at": [
+    -5.7,
+    7.2
+   ],
+   "role": "Wing (Bar\u00e7a #44): catches the inbound, swings it up top"
+  },
+  "O5": {
+   "at": [
+    -2.85,
+    5.75
+   ],
+   "role": "Big (Bar\u00e7a #42) at the elbow: cuts off the back screen, catches the lob, dunks"
+  },
+  "O2": {
+   "at": [
+    -1.75,
+    5.95
+   ],
+   "role": "Shooter (Bar\u00e7a #10): steps up beside the big, back-screens his defender"
+  },
+  "O4": {
+   "at": [
+    5.2,
+    1.5
+   ],
+   "role": "Weak-side short corner (Bar\u00e7a #0)"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "On the guard up top"
+  },
+  "X3": {
+   "guards": "O3",
+   "role": "On the wing"
+  },
+  "X5": {
+   "guards": "O5",
+   "role": "Plays the big high, between him and the passer"
+  },
+  "X2": {
+   "guards": "O2",
+   "role": "Guards the screener"
+  },
+  "X4": {
+   "guards": "O4",
+   "role": "Weak-side help, one step late"
+  }
+ },
+ "coverage": {
+  "scheme": "man",
+  "one_pass": "deny",
+  "hug": {
+   "X2": 0.9,
+   "X4": 0.6
+  },
+  "tag": "X4",
+  "delay": {
+   "X4": 0.1,
+   "X2": 0.25
+  },
+  "tag_gap": 1.3,
+  "trail": {
+   "X5": 1.9
+  },
+  "help": "X4",
+  "closeout": {
+   "X1": 1.5
+  }
+ },
+ "actions": [
+  {
+   "id": "up",
+   "who": "O1",
+   "do": "move",
+   "start": 0.0,
+   "path": [
+    [
+     0.8,
+     8.6
+    ]
+   ],
+   "pace": 3.4
+  },
+  {
+   "id": "swing",
+   "do": "pass",
+   "from": "O3",
+   "to": "O1",
+   "style": "chest",
+   "start": 0.45
+  },
+  {
+   "id": "back",
+   "who": "O2",
+   "do": "screen",
+   "kind": "back",
+   "on": "X5",
+   "for": "O5",
+   "start": 0.0,
+   "use": "cut.start",
+   "want": [
+    -1.4,
+    3.4
+   ],
+   "leave": "contact.back+0.35",
+   "exit": "pop",
+   "via": [],
+   "set": 1.0,
+   "pace": 4.5,
+   "spot": [
+    -1.6,
+    5.25
+   ]
+  },
+  {
+   "id": "cut",
+   "who": "O5",
+   "do": "cut",
+   "start": "max(back.set+0.5, swing.catch+0.75)",
+   "guess": 2.0,
+   "path": [
+    [
+     -2.75,
+     4.6
+    ],
+    [
+     -2.2,
+     3.6
+    ],
+    [
+     -1.5,
+     3.15,
+     4.6,
+     "catch"
+    ],
+    [
+     -0.68,
+     2.45,
+     2.6,
+     "finish"
+    ],
+    [
+     -0.3,
+     2.3
+    ]
+   ],
+   "pace": 5.0
+  },
+  {
+   "id": "pop",
+   "who": "O2",
+   "do": "pop",
+   "start": "contact.back+0.35",
+   "guess": 2.6,
+   "path": [
+    [
+     -1.2,
+     6.6
+    ],
+    [
+     -0.6,
+     8.2
+    ]
+   ]
+  },
+  {
+   "id": "lob",
+   "do": "pass",
+   "from": "O1",
+   "to": "O5",
+   "style": "overhead",
+   "arc": 4.0,
+   "speed": 6.5,
+   "lob": true,
+   "catch": "cut.catch"
+  },
+  {
+   "id": "finish",
+   "who": "O5",
+   "do": "dunk",
+   "make": "lob.catch+0.85",
+   "contested": true
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "back.set",
+    "swing.catch",
+    "lob.release",
+    "lob.catch",
+    "finish.release"
+   ],
+   "says": "screen set, ball up top, lob thrown as the big cuts, dunk"
+  },
+  {
+   "order": [
+    "contact.back",
+    "lob.catch"
+   ],
+   "says": "the back screen hits the defender before the catch"
+  },
+  {
+   "screen": "O2",
+   "says": "the back screen on the big's defender is legal and it hits"
+  },
+  {
+   "lane": "O5",
+   "at": "lob.catch",
+   "min": 1.0,
+   "says": "nobody between the cutter and the rim at the catch"
+  },
+  {
+   "near": [
+    "X5",
+    "O5"
+   ],
+   "at": "lob.catch",
+   "min": 1.4,
+   "says": "the screened defender is behind the big at the catch"
+  },
+  {
+   "who": "X4",
+   "does": "helps",
+   "says": "the weak-side help comes, one step late"
+  }
+ ],
+ "key_moments": {
+  "SWING": "swing.catch",
+  "BACK_SCREEN": "contact.back",
+  "LOB": "lob.release",
+  "CATCH": "lob.catch",
+  "TAG": "help",
+  "FINISH": "finish.release"
+ },
+ "camera": {
+  "shot": "3/4 from half court, basket up, elbow and top in frame",
+  "focus": "X5"
+ },
+ "mistakes": [
+  "Big cuts before the screen is set",
+  "Lob too flat over the high defender"
+ ],
+ "shotClock": 14,
+ "hands": {
+  "O1": "R"
+ }
+}

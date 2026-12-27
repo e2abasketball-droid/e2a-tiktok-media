@@ -1,0 +1,204 @@
+{
+ "dur": 11.68,
+ "fps": 30,
+ "words": "/tmp/asv/rt/words.trial-real.json",
+ "band": {
+  "crop": [
+   1050,
+   500,
+   1050,
+   760
+  ],
+  "y": 330
+ },
+ "segs": [
+  {
+   "in": 2.72,
+   "out": 4.6,
+   "speed": 1.0,
+   "crop": [
+    1000,
+    430,
+    1150,
+    830
+   ]
+  },
+  {
+   "freeze": 4.6,
+   "dur": 3.3,
+   "crop": [
+    1100,
+    560,
+    900,
+    650
+   ]
+  },
+  {
+   "in": 4.6,
+   "out": 5.4,
+   "speed": 0.32,
+   "crop": [
+    1050,
+    520,
+    980,
+    700
+   ]
+  },
+  {
+   "freeze": 5.4,
+   "dur": 0.95,
+   "crop": [
+    1030,
+    540,
+    960,
+    690
+   ]
+  },
+  {
+   "in": 5.4,
+   "out": 7.3,
+   "speed": 0.62,
+   "crop": [
+    700,
+    320,
+    1150,
+    830
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": "w:big",
+   "t1": 4.88,
+   "at": [
+    1655,
+    855
+   ],
+   "text": "BIG",
+   "color": "white",
+   "side": "right"
+  },
+  {
+   "t0": "w:shooter,",
+   "t1": 4.88,
+   "at": [
+    1330,
+    875
+   ],
+   "text": "SHOOTER",
+   "color": "gold",
+   "side": "left"
+  },
+  {
+   "t0": "w:From",
+   "t1": 8.63,
+   "at": [
+    1590,
+    830
+   ],
+   "text": "BIG'S DEFENDER",
+   "color": "red",
+   "side": "down"
+  }
+ ],
+ "arrows": [
+  {
+   "t0": "w:From",
+   "t1": 8.63,
+   "a": [
+    1515,
+    780
+   ],
+   "b": [
+    1180,
+    700
+   ],
+   "color": "gold",
+   "draw": 0.5
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.05,
+   "t1": 1.85,
+   "lines": [
+    "BALL *UP TOP*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": 1.9,
+   "t1": 4.85,
+   "lines": [
+    "THE *ELBOW*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": 4.96,
+   "t1": 8.6,
+   "lines": [
+    "SCREEN THE *DEFENDER*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": 9.68,
+   "t1": 11.62,
+   "lines": [
+    "*LOB*. DUNK."
+   ],
+   "size": 84
+  }
+ ],
+ "chip": null,
+ "layout": {
+  "title_y": 1345,
+  "sub_y": 1495,
+  "logo_x": 72,
+  "logo_y": 150
+ },
+ "grade": {
+  "sat": 1.12,
+  "contrast": 1.06,
+  "warm": 10
+ },
+ "backdrop": "blur",
+ "subs": [
+  [
+   "The",
+   "top.",
+   "The ball goes up top."
+  ],
+  [
+   "Now",
+   "elbow.",
+   "Now watch the elbow."
+  ],
+  [
+   "The",
+   "side.",
+   "The big and the shooter,\nside by side."
+  ],
+  [
+   "The",
+   "defender.",
+   "The shooter turns around\nand screens the big's defender."
+  ],
+  [
+   "From",
+   "behind.",
+   "From behind."
+  ],
+  [
+   "The",
+   "dives.",
+   "The big dives."
+  ],
+  [
+   "Lob",
+   "Dunk.",
+   "Lob from the top. Dunk."
+  ]
+ ]
+}

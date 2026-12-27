@@ -1,0 +1,558 @@
+{
+ "id": "E2A_ASVEL_BARCA_SLOB_LOB_V001",
+ "about": "Hybrid reel D (owner 27 Dec 2026): real LDLC ASVEL vs Bar\u00e7a sideline out of bounds ending in a lob dunk (owner screen recording), then this 3D half. Play gev2-asvel-d, take d7jgu8kHDfewT719DzMl.",
+ "words": "asvel-d.words.json",
+ "play": "gev2-asvel-d",
+ "t0": 16.4,
+ "end": 39.35,
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "mark": 37.0,
+ "scenes": [
+  {
+   "beat": "intro",
+   "from": "Let's",
+   "K": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "end",
+     0.4
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 24,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     0,
+     0.4
+    ]
+   },
+   "role": "tactical",
+   "why": "ten men, the ball on the wing after the inbound"
+  },
+  {
+   "beat": "inbound",
+   "from": "The inbound",
+   "K": [
+    [
+     0,
+     0.4
+    ],
+    [
+     "e:ball.",
+     1.25
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 24,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O3",
+     "O5",
+     "O2",
+     "X1",
+     "X3",
+     "X5",
+     "X2"
+    ],
+    "times": [
+     0.4,
+     0.9,
+     1.25
+    ]
+   },
+   "role": "tactical",
+   "why": "the defence leans to the ball, the swing goes up top",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "O1"
+      ],
+      "state": "handler"
+     },
+     "clip": [
+      "w:ball.",
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "high",
+   "from": "At the elbow",
+   "K": [
+    [
+     0,
+     1.25
+    ],
+    [
+     "e:passer.",
+     1.95
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 14,
+    "pitch": 56,
+    "fov": 24,
+    "ids": [
+     "O1",
+     "O5",
+     "X5",
+     "O2"
+    ],
+    "times": [
+     1.25,
+     1.6,
+     1.95
+    ],
+    "push": 0.1
+   },
+   "role": "detail",
+   "why": "the big's defender plays him high, between him and the passer",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X5"
+      ],
+      "state": "helper"
+     },
+     "clip": [
+      "w:defender",
+      "end"
+     ]
+    },
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "O1"
+      ],
+      "state": "handler"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O5",
+    "X5",
+    "O2"
+   ]
+  },
+  {
+   "beat": "back",
+   "from": "The back screen",
+   "K": [
+    [
+     0,
+     1.95
+    ],
+    [
+     "e:back.",
+     2.5
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 10,
+    "pitch": 56,
+    "fov": 22,
+    "ids": [
+     "O2",
+     "X5",
+     "O5"
+    ],
+    "times": [
+     1.95,
+     2.25,
+     2.5
+    ],
+    "push": 0.15
+   },
+   "role": "detail",
+   "why": "the back screen catches the high defender: no way back",
+   "floor": [
+    {
+     "painter": "screenImpact",
+     "args": {
+      "screener": "O2",
+      "defender": "X5",
+      "t": "contact.back",
+      "held": 1.2
+     },
+     "clip": [
+      "p:2.2",
+      "end"
+     ],
+     "in": 0.05
+    }
+   ],
+   "calm": [
+    "O2",
+    "X5"
+   ]
+  },
+  {
+   "beat": "cut",
+   "from": "The big cuts",
+   "K": [
+    [
+     0,
+     2.5
+    ],
+    [
+     "e:rim.",
+     3.2
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 22,
+    "pitch": 56,
+    "fov": 28,
+    "ids": [
+     "O1",
+     "O5",
+     "X5",
+     "O2",
+     "X2"
+    ],
+    "times": [
+     2.5,
+     2.85,
+     3.2
+    ]
+   },
+   "role": "tactical",
+   "why": "the big cuts behind him to the rim, the lob is in the air",
+   "floor": [
+    {
+     "painter": "ghostRoute",
+     "args": {
+      "id": "O5",
+      "from": "cut.start",
+      "to": "cut.catch",
+      "color": "#C9A24D",
+      "k": 0.7
+     },
+     "clip": [
+      0.1,
+      "end"
+     ],
+     "out": 0.0
+    }
+   ]
+  },
+  {
+   "beat": "help",
+   "from": "The help",
+   "K": [
+    [
+     0,
+     3.1
+    ],
+    [
+     "e:late.",
+     3.75
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 30,
+    "pitch": 56,
+    "fov": 30,
+    "ids": [
+     "O5",
+     "X4",
+     "X5",
+     "O4",
+     "X2"
+    ],
+    "times": [
+     3.1,
+     3.4,
+     3.75
+    ]
+   },
+   "role": "tactical",
+   "why": "the weak-side help comes one step late",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X4"
+      ],
+      "state": "error"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    }
+   ],
+   "again": "back to the catch: who can still help"
+  },
+  {
+   "beat": "finish",
+   "from": "Throw",
+   "style": "socialV21",
+   "K": [
+    [
+     0,
+     2.2
+    ],
+    [
+     "end",
+     4.9
+    ]
+   ],
+   "cam": {
+    "kind": "follow",
+    "ids": [
+     "O5",
+     "X5"
+    ],
+    "yaw": [
+     -40,
+     -30
+    ],
+    "pitch": [
+     66,
+     70
+    ],
+    "fov": 36,
+    "ball": true,
+    "make": true
+   },
+   "role": "hero",
+   "why": "the lob over the top and the dunk, slow, from the floor",
+   "again": "the lob again, now from the floor"
+  },
+  {
+   "beat": "end",
+   "from": "Follow",
+   "K": [
+    [
+     0,
+     1.0
+    ],
+    [
+     "end",
+     5.0
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 0,
+    "pitch": 30,
+    "fov": 32,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     1.0,
+     2.3,
+     3.6,
+     5.0
+    ]
+   },
+   "role": "aerial",
+   "why": "the whole action from above under the logo",
+   "again": "the whole action from above",
+   "judge": false,
+   "floor": [
+    {
+     "painter": "route",
+     "args": {
+      "id": "O5",
+      "from": "cut.start",
+      "to": "finish.release",
+      "color": "#C9A24D"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ],
+     "out": 0.0
+    }
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "lines": [
+    "*3D* BREAKDOWN"
+   ],
+   "from": "Let's",
+   "to": "The inbound",
+   "size": 92
+  },
+  {
+   "lines": [
+    "BALL *UP TOP*"
+   ],
+   "from": "The inbound",
+   "to": "At the elbow"
+  },
+  {
+   "lines": [
+    "PLAYED *HIGH*"
+   ],
+   "from": "At the elbow",
+   "to": "The back screen"
+  },
+  {
+   "lines": [
+    "*BACK* SCREEN"
+   ],
+   "from": "The back screen",
+   "to": "The big cuts"
+  },
+  {
+   "lines": [
+    "*CUT* BEHIND"
+   ],
+   "from": "The big cuts",
+   "to": "The help"
+  },
+  {
+   "lines": [
+    "HELP *LATE*"
+   ],
+   "from": "The help",
+   "to": "Throw"
+  },
+  {
+   "lines": [
+    "*OVER THE TOP*"
+   ],
+   "from": "Throw",
+   "to": "Screen"
+  },
+  {
+   "lines": [
+    "SCREEN THE",
+    "*DEFENDER*"
+   ],
+   "from": "Screen",
+   "to": "Follow",
+   "size": 80
+  }
+ ],
+ "labels": [
+  [
+   "X5",
+   "PLAYS HIGH",
+   "At the elbow",
+   "The back screen"
+  ],
+  [
+   "O2",
+   "BACK SCREEN",
+   "The back screen",
+   "The big cuts"
+  ],
+  [
+   "O5",
+   "BIG",
+   "The big cuts",
+   "The help"
+  ]
+ ],
+ "subs": [
+  [
+   "Let's",
+   "3D.",
+   "Let's break it down in 3D."
+  ],
+  [
+   "The",
+   "ball.",
+   "The inbound pulls\nthe defence to the ball."
+  ],
+  [
+   "At",
+   "high,",
+   "At the elbow, the defender\nplays the big high,"
+  ],
+  [
+   "between",
+   "passer.",
+   "between him and the passer."
+  ],
+  [
+   "The",
+   "back.",
+   "The back screen\ntakes away his way back."
+  ],
+  [
+   "The",
+   "rim.",
+   "The big cuts behind him,\nstraight to the rim."
+  ],
+  [
+   "The",
+   "side,",
+   "The help comes\nfrom the weak side,"
+  ],
+  [
+   "one",
+   "late.",
+   "one step late."
+  ],
+  [
+   "Throw",
+   "top.",
+   "Throw it over the top."
+  ],
+  [
+   "Screen",
+   "ball.",
+   "Screen the defender,\nnot the ball."
+  ],
+  [
+   "Follow",
+   "more.",
+   "Follow E2A for more."
+  ]
+ ]
+}

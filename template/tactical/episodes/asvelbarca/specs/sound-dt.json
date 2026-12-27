@@ -1,0 +1,106 @@
+{
+ "id": "E2A_ASVEL_BARCA_SLOB_LOB_TRIAL_V001",
+ "voice": "/tmp/asv/take.mp3",
+ "words": "/tmp/asv/words.json",
+ "script": "template/tactical/episodes/asvelbarca/script.json",
+ "cut": null,
+ "end": 39.49,
+ "track": "music/cinematic/cine-10.mp3",
+ "under": 17,
+ "hits": [
+  0.05,
+  6.91,
+  12.71,
+  16.71,
+  26.21,
+  30.66,
+  33.71,
+  38.93
+ ],
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "t": 0.05,
+   "rel_db": -16,
+   "visual": "first frame: the 3D lob dunk under the alternative hook"
+  },
+  {
+   "id": "hook2",
+   "type": "GRAPHIC_MOVE",
+   "t": 2.2,
+   "rel_db": -19,
+   "visual": "second hook phrase, the title changes"
+  },
+  {
+   "id": "elbow",
+   "type": "DECISION_FREEZE",
+   "t": 6.91,
+   "rel_db": -15,
+   "visual": "freeze: big and shooter side by side at the elbow"
+  },
+  {
+   "id": "back",
+   "type": "SCREEN_IMPACT",
+   "t": 12.71,
+   "rel_db": -16,
+   "visual": "freeze: the back screen on the big's defender"
+  },
+  {
+   "id": "to3d",
+   "type": "TACTICAL_TRANSITION",
+   "t": 16.69,
+   "rel_db": -15,
+   "visual": "cut from the real clip to the 3D breakdown"
+  },
+  {
+   "id": "back3d",
+   "type": "SCREEN_IMPACT",
+   "t": 26.21,
+   "rel_db": -17,
+   "visual": "3D: the back screen hits the high defender"
+  },
+  {
+   "id": "help",
+   "type": "THREAT_TAG",
+   "t": 30.71,
+   "rel_db": -18,
+   "visual": "the weak-side help is marked, late"
+  },
+  {
+   "id": "lob",
+   "type": "SPACE_REVEAL",
+   "t": 33.71,
+   "rel_db": -17,
+   "visual": "3D: lob over the top, dunk"
+  },
+  {
+   "id": "end",
+   "type": "FINAL_REVEAL",
+   "sound": "resolve_sting_final",
+   "t": 38.93,
+   "rel_db": -11,
+   "visual": "after the last word: the logo"
+  }
+ ],
+ "splice": [
+  [
+   38.62,
+   43.65
+  ],
+  [
+   4.72,
+   38.56
+  ]
+ ],
+ "order": [
+  6,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "hook_len": 5.03,
+ "delta": 0.31
+}

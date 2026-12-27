@@ -1,0 +1,11 @@
+{"id":"E2A_ASVEL_BARCA_SLOB_LOB_V001","voice":"/tmp/asv/take.mp3","words":"/tmp/asv/words.json","script":"template/tactical/episodes/asvelbarca/script.json",
+ "cut":38.56,"end":39.35,"track":"music/cinematic/cine-09.mp3","under":17,"hits":[6.6,12.4,16.4,25.9,30.35,33.4,38.62],
+ "events":[
+  {"id":"hook","type":"HOOK_IMPACT","t":0.05,"rel_db":-16,"visual":"first frame: the dunk in slow motion"},
+  {"id":"elbow","type":"DECISION_FREEZE","t":6.6,"rel_db":-15,"visual":"freeze: big and shooter side by side at the elbow"},
+  {"id":"back","type":"SCREEN_IMPACT","t":12.4,"rel_db":-16,"visual":"freeze: the back screen on the big's defender"},
+  {"id":"to3d","type":"TACTICAL_TRANSITION","t":16.38,"rel_db":-15,"visual":"cut from the real clip to the 3D breakdown"},
+  {"id":"back3d","type":"SCREEN_IMPACT","t":25.9,"rel_db":-17,"visual":"3D: the back screen hits the high defender"},
+  {"id":"help","type":"THREAT_TAG","t":30.4,"rel_db":-18,"visual":"the weak-side help is marked, late"},
+  {"id":"lob","type":"SPACE_REVEAL","t":33.4,"rel_db":-17,"visual":"3D: lob over the top, dunk"},
+  {"id":"end","type":"FINAL_REVEAL","sound":"resolve_sting_final","t":38.62,"rel_db":-11,"visual":"after the last word: the logo"}]}

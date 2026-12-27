@@ -1,0 +1,202 @@
+{
+ "dur": 16.4,
+ "fps": 30,
+ "words": "/tmp/asv/words.json",
+ "band": {
+  "crop": [
+   900,
+   420,
+   1300,
+   900
+  ],
+  "y": 420
+ },
+ "segs": [
+  {
+   "in": 5.3,
+   "out": 7.0,
+   "speed": 0.5,
+   "crop": [
+    560,
+    250,
+    1050,
+    800
+   ]
+  },
+  {
+   "in": 1.4,
+   "out": 4.6,
+   "speed": 1.0
+  },
+  {
+   "freeze": 4.6,
+   "dur": 3.3
+  },
+  {
+   "in": 4.6,
+   "out": 5.4,
+   "speed": 0.32
+  },
+  {
+   "freeze": 5.4,
+   "dur": 0.95
+  },
+  {
+   "in": 5.4,
+   "out": 7.3,
+   "speed": 0.62,
+   "crop": [
+    620,
+    300,
+    1250,
+    900
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": "w:big",
+   "t1": 9.6,
+   "at": [
+    1655,
+    855
+   ],
+   "text": "BIG",
+   "color": "white",
+   "side": "right"
+  },
+  {
+   "t0": "w:shooter,",
+   "t1": 9.6,
+   "at": [
+    1330,
+    875
+   ],
+   "text": "SHOOTER",
+   "color": "gold",
+   "side": "left"
+  },
+  {
+   "t0": "w:From",
+   "t1": 13.35,
+   "at": [
+    1590,
+    830
+   ],
+   "text": "BIG'S DEFENDER",
+   "color": "red",
+   "side": "down"
+  }
+ ],
+ "arrows": [
+  {
+   "t0": "w:From",
+   "t1": 13.35,
+   "a": [
+    1515,
+    780
+   ],
+   "b": [
+    1180,
+    700
+   ],
+   "color": "gold",
+   "draw": 0.5
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.05,
+   "t1": 4.7,
+   "lines": [
+    "33 SECONDS.",
+    "ONE *DUNK*."
+   ]
+  },
+  {
+   "t0": 4.8,
+   "t1": 5.95,
+   "lines": [
+    "BALL *UP TOP*"
+   ]
+  },
+  {
+   "t0": 6.0,
+   "t1": 9.6,
+   "lines": [
+    "WATCH THE *ELBOW*"
+   ]
+  },
+  {
+   "t0": 9.68,
+   "t1": 13.35,
+   "lines": [
+    "*BACK* SCREEN"
+   ]
+  },
+  {
+   "t0": 14.4,
+   "t1": 16.35,
+   "lines": [
+    "*LOB*. DUNK."
+   ]
+  }
+ ],
+ "chip": {
+  "t0": "w:Ball",
+  "t1": 16.3,
+  "text": "LDLC ASVEL vs BAR\u00c7A \u00b7 EUROLEAGUE"
+ },
+ "subs": [
+  [
+   "Thirty-three",
+   "left.",
+   "Thirty-three seconds left."
+  ],
+  [
+   "Ball",
+   "sideline.",
+   "Ball on the sideline."
+  ],
+  [
+   "And",
+   "dunk.",
+   "And Barcelona draws up a dunk."
+  ],
+  [
+   "The",
+   "top.",
+   "The ball goes up top."
+  ],
+  [
+   "Now",
+   "elbow.",
+   "Now watch the elbow."
+  ],
+  [
+   "The",
+   "side.",
+   "The big and the shooter,\nside by side."
+  ],
+  [
+   "The",
+   "defender.",
+   "The shooter turns around\nand screens the big's defender."
+  ],
+  [
+   "From",
+   "behind.",
+   "From behind."
+  ],
+  [
+   "The",
+   "dives.",
+   "The big dives."
+  ],
+  [
+   "Lob",
+   "Dunk.",
+   "Lob from the top. Dunk."
+  ]
+ ]
+}
