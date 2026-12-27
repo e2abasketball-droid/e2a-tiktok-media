@@ -1,0 +1,2233 @@
+[
+  {
+    "id": "tr.ball-wipe",
+    "module": "transitions",
+    "name": "Ball wipe",
+    "description": "An original SVG basketball crosses the frame; the band behind it and a circle growing from the ball open the next scene.",
+    "purpose": "Same action, next moment: pass -> catch, shot -> result.",
+    "file": "template/src/mds/transitions/p-wipes.tsx",
+    "export": "ballWipe",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 41,
+      "still": "motion-system/showcase/transitions/tr.ball-wipe.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.ball-wipe"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.ball-wipe').make()} timing={T('tr.ball-wipe').timing()} />",
+    "params": [
+      {
+        "name": "direction",
+        "type": "'left'|'right'|'up'|'down'",
+        "default": "right",
+        "desc": "travel direction"
+      },
+      {
+        "name": "arc",
+        "type": "number",
+        "default": 0.06,
+        "desc": "arc height (fraction of cross size)"
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": 0.085,
+        "desc": "ball radius / short side"
+      }
+    ],
+    "duration": {
+      "default": 22,
+      "min": 10,
+      "max": 26,
+      "unit": "frames@30"
+    },
+    "in_out": "Outgoing stays still; incoming revealed inside the ball's trail band and an expanding circle centred on the ball.",
+    "use_for": [
+      "pass -> catch",
+      "shot -> result",
+      "hook -> first explanation"
+    ],
+    "avoid_for": [
+      "mid-play cuts inside a tactical explanation",
+      "emotional pauses"
+    ],
+    "profiles": [
+      "weekly",
+      "tactical",
+      "team-tours"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.ball-match-cut",
+    "module": "transitions",
+    "name": "Ball match cut",
+    "description": "Iris closes on a circle in the outgoing (the ball), travels to the matching circle in the incoming and opens again.",
+    "purpose": "One object, two moments: the ball in scene A becomes the ball in scene B.",
+    "file": "template/src/mds/transitions/p-masks.tsx",
+    "export": "ballMatchCut",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 115,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.ball-match-cut"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.ball-match-cut').make()} timing={T('tr.ball-match-cut').timing()} />",
+    "params": [
+      {
+        "name": "from",
+        "type": "{x,y,r}",
+        "default": "{0.5,0.45,0.12}",
+        "desc": "circle in outgoing (x,y frame fractions, r / short side)"
+      },
+      {
+        "name": "to",
+        "type": "{x,y,r}",
+        "default": "{0.5,0.55,0.12}",
+        "desc": "circle in incoming"
+      },
+      {
+        "name": "ring",
+        "type": "boolean",
+        "default": true,
+        "desc": "gold hairline ring"
+      }
+    ],
+    "duration": {
+      "default": 26,
+      "min": 18,
+      "max": 34,
+      "unit": "frames@30"
+    },
+    "in_out": "Outgoing iris-closes to `from`, crossfades inside the circle while it moves, incoming iris-opens from `to`.",
+    "use_for": [
+      "same ball, two moments (release -> swish)",
+      "object match between eras"
+    ],
+    "avoid_for": [
+      "scenes without a clear circular subject"
+    ],
+    "profiles": [
+      "stories",
+      "weekly",
+      "learn"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.through-player",
+    "module": "transitions",
+    "name": "Through player",
+    "description": "A defocused foreground player silhouette (or a cut-out PNG via `src`) sweeps past the lens; the cut edge is locked to its body.",
+    "purpose": "A body crossing the lens hides the cut: change angle or place without a visible edit.",
+    "file": "template/src/mds/transitions/p-wipes.tsx",
+    "export": "throughPlayer",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 183,
+      "still": "motion-system/showcase/transitions/tr.through-player.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.through-player"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.through-player').make()} timing={T('tr.through-player').timing()} />",
+    "params": [
+      {
+        "name": "direction",
+        "type": "Dir",
+        "default": "left",
+        "desc": "sweep direction"
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "default": "(original SVG)",
+        "desc": "cut-out PNG with alpha (owned)"
+      },
+      {
+        "name": "aspect",
+        "type": "number",
+        "default": 0.5,
+        "desc": "src width/height"
+      }
+    ],
+    "duration": {
+      "default": 18,
+      "min": 12,
+      "max": 24,
+      "unit": "frames@30"
+    },
+    "in_out": "Occluder crosses; incoming revealed behind its centre line.",
+    "use_for": [
+      "angle change on the same court",
+      "practice -> game"
+    ],
+    "avoid_for": [
+      "tactical diagrams (adds clutter)",
+      "faces in either scene near the edge"
+    ],
+    "profiles": [
+      "stories",
+      "team-tours",
+      "weekly"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.court-lines",
+    "module": "transitions",
+    "name": "Court lines",
+    "description": "Gold 3-pt arc, lane and baseline draw over the outgoing; the area inside the arc opens and pushes in to the next scene.",
+    "purpose": "Concept -> court: the idea becomes a place on the floor.",
+    "file": "template/src/mds/transitions/p-masks.tsx",
+    "export": "courtLines",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 261,
+      "still": "motion-system/showcase/transitions/tr.court-lines.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.court-lines"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.court-lines').make()} timing={T('tr.court-lines').timing()} />",
+    "params": [
+      {
+        "name": "color",
+        "type": "string",
+        "default": "#C9A24D",
+        "desc": "line colour"
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "default": 0.66,
+        "desc": "baseline position (fraction of height)"
+      }
+    ],
+    "duration": {
+      "default": 30,
+      "min": 24,
+      "max": 40,
+      "unit": "frames@30"
+    },
+    "in_out": "Outgoing dims; lines draw on; incoming fills the arc area and the camera pushes through.",
+    "use_for": [
+      "concept -> court",
+      "talking head -> tactical diagram"
+    ],
+    "avoid_for": [
+      "already line-heavy diagram scenes (double courts)"
+    ],
+    "profiles": [
+      "tactical",
+      "learn",
+      "coaching-lab"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.object-wipe",
+    "module": "transitions",
+    "name": "Object wipe",
+    "description": "Any object (default E2A tactical marker; `ball`, `logo` or an image) crosses with the wipe edge locked to it.",
+    "purpose": "A recurring object (marker, ball, prop) carries the viewer to the next point.",
+    "file": "template/src/mds/transitions/p-wipes.tsx",
+    "export": "objectWipe",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 328,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.object-wipe"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.object-wipe').make()} timing={T('tr.object-wipe').timing()} />",
+    "params": [
+      {
+        "name": "direction",
+        "type": "Dir",
+        "default": "right",
+        "desc": "travel direction"
+      },
+      {
+        "name": "object",
+        "type": "'marker'|'ball'|'logo'",
+        "default": "marker",
+        "desc": "built-in art"
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "default": "-",
+        "desc": "image URL instead"
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": 0.34,
+        "desc": "object size / cross dimension"
+      }
+    ],
+    "duration": {
+      "default": 20,
+      "min": 14,
+      "max": 26,
+      "unit": "frames@30"
+    },
+    "in_out": "Object travels; everything behind it is the incoming scene.",
+    "use_for": [
+      "recurring motif between list items",
+      "marker -> next player focus"
+    ],
+    "avoid_for": [
+      "gameplay with important action at the edge"
+    ],
+    "profiles": [
+      "learn",
+      "creative-studio",
+      "weekly"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.shape-morph",
+    "module": "transitions",
+    "name": "Shape morph",
+    "description": "Clip morphs circle -> rounded card -> full frame (CSS inset with radius, gold hairline outline).",
+    "purpose": "Detail -> context: a small focus grows into the full scene.",
+    "file": "template/src/mds/transitions/p-masks.tsx",
+    "export": "shapeMorph",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 403,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.shape-morph"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.shape-morph').make()} timing={T('tr.shape-morph').timing()} />",
+    "params": [
+      {
+        "name": "x",
+        "type": "number",
+        "default": 0.5,
+        "desc": "start point x"
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "default": 0.5,
+        "desc": "start point y"
+      },
+      {
+        "name": "outline",
+        "type": "boolean",
+        "default": true,
+        "desc": "gold outline"
+      }
+    ],
+    "duration": {
+      "default": 26,
+      "min": 20,
+      "max": 32,
+      "unit": "frames@30"
+    },
+    "in_out": "Outgoing dims; incoming grows from a dot to a card to full bleed.",
+    "use_for": [
+      "detail -> context",
+      "stat card -> footage"
+    ],
+    "avoid_for": [
+      "fast energetic sections (it is calm)"
+    ],
+    "profiles": [
+      "learn",
+      "stories",
+      "creative-studio"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.animated-mask",
+    "module": "transitions",
+    "name": "Animated mask",
+    "description": "3-5 staggered navy bars with gold leading edge cover, then uncover in the same direction.",
+    "purpose": "Chapter change: a clean editorial break between sections.",
+    "file": "template/src/mds/transitions/p-wipes.tsx",
+    "export": "animatedMask",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 474,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.animated-mask"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.animated-mask').make()} timing={T('tr.animated-mask').timing()} />",
+    "params": [
+      {
+        "name": "bars",
+        "type": "3..5",
+        "default": 4,
+        "desc": "bar count"
+      },
+      {
+        "name": "direction",
+        "type": "Dir",
+        "default": "up (9:16) / right (16:9)",
+        "desc": "travel"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "default": "#0B1C3D",
+        "desc": "bar colour"
+      },
+      {
+        "name": "edge",
+        "type": "string",
+        "default": "#C9A24D",
+        "desc": "edge colour"
+      }
+    ],
+    "duration": {
+      "default": 24,
+      "min": 18,
+      "max": 30,
+      "unit": "frames@30"
+    },
+    "in_out": "Cover then reveal; swap under full cover at p=0.5.",
+    "use_for": [
+      "chapter change",
+      "segment break in learn masterclass"
+    ],
+    "avoid_for": [
+      "inside a play breakdown"
+    ],
+    "profiles": [
+      "learn",
+      "weekly"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "experimental"
+  },
+  {
+    "id": "tr.speed-ramp",
+    "module": "transitions",
+    "name": "Speed ramp",
+    "description": "Push with an asymmetric speed curve: outgoing accelerates out (frames time-remapped faster), incoming decelerates in, directional motion blur.",
+    "purpose": "Energy change: calm explanation -> fast action.",
+    "file": "template/src/mds/transitions/p-camera.tsx",
+    "export": "speedRamp",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 544,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.speed-ramp"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.speed-ramp').make()} timing={T('tr.speed-ramp').timing()} />",
+    "params": [
+      {
+        "name": "direction",
+        "type": "Dir",
+        "default": "up",
+        "desc": "push direction"
+      },
+      {
+        "name": "blur",
+        "type": "number",
+        "default": 14,
+        "desc": "blur gain"
+      },
+      {
+        "name": "remap",
+        "type": "boolean",
+        "default": true,
+        "desc": "time-remap with <Freeze> (assumes linear timing)"
+      }
+    ],
+    "duration": {
+      "default": 20,
+      "min": 14,
+      "max": 26,
+      "unit": "frames@30"
+    },
+    "in_out": "Both scenes in one moving strip; blur only on the fast middle.",
+    "use_for": [
+      "calm explanation -> fast action",
+      "build-up -> highlight"
+    ],
+    "avoid_for": [
+      "slow documentary passages"
+    ],
+    "profiles": [
+      "weekly",
+      "team-tours"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.whip-pan",
+    "module": "transitions",
+    "name": "Whip pan",
+    "description": "Controlled horizontal whip: both scenes in one strip, strong horizontal blur at peak speed.",
+    "purpose": "Same location, new angle or the next beat; keeps momentum.",
+    "file": "template/src/mds/transitions/p-camera.tsx",
+    "export": "whipPan",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 612,
+      "still": "motion-system/showcase/transitions/tr.whip-pan.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.whip-pan"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.whip-pan').make()} timing={T('tr.whip-pan').timing()} />",
+    "params": [
+      {
+        "name": "direction",
+        "type": "'left'|'right'",
+        "default": "left",
+        "desc": "camera pan direction"
+      },
+      {
+        "name": "blur",
+        "type": "number",
+        "default": 22,
+        "desc": "blur gain"
+      }
+    ],
+    "duration": {
+      "default": 12,
+      "min": 8,
+      "max": 16,
+      "unit": "frames@30"
+    },
+    "in_out": "Exiting and entering adjacent, moving together.",
+    "use_for": [
+      "same location new angle",
+      "next beat keeping momentum"
+    ],
+    "avoid_for": [
+      "tactical diagrams (unreadable during whip)"
+    ],
+    "profiles": [
+      "weekly",
+      "team-tours",
+      "stories"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.type-wipe",
+    "module": "transitions",
+    "name": "Type wipe",
+    "description": "A giant word slides in; its letterforms are the window to the next scene, then the camera flies through the letters.",
+    "purpose": "A key word opens the next idea (hook -> explanation).",
+    "file": "template/src/mds/transitions/p-wipes.tsx",
+    "export": "typeWipe",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 693,
+      "still": "motion-system/showcase/transitions/tr.type-wipe.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.type-wipe"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.type-wipe').make()} timing={T('tr.type-wipe').timing()} />",
+    "params": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "NEXT",
+        "desc": "the word (short, 3-6 letters)"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "default": "#C9A24D",
+        "desc": "outline colour"
+      }
+    ],
+    "duration": {
+      "default": 30,
+      "min": 24,
+      "max": 36,
+      "unit": "frames@30"
+    },
+    "in_out": "Outgoing dims; word window slides in, zooms x26, final fade fills gaps.",
+    "use_for": [
+      "hook word -> explanation",
+      "chapter title"
+    ],
+    "avoid_for": [
+      "long words (> 7 letters)",
+      "more than once per video"
+    ],
+    "profiles": [
+      "weekly",
+      "creative-studio",
+      "learn"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.real-to-3d",
+    "module": "transitions",
+    "name": "Real to 3D",
+    "description": "A white scan line passes; behind it the incoming appears with a fading gold wireframe grid and desaturation.",
+    "purpose": "Real footage <-> 3D/diagram: the scan says \"now we analyse it\".",
+    "file": "template/src/mds/transitions/p-editorial.tsx",
+    "export": "realTo3d",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 763,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.real-to-3d"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.real-to-3d').make()} timing={T('tr.real-to-3d').timing()} />",
+    "params": [
+      {
+        "name": "direction",
+        "type": "'down'|'up'",
+        "default": "down",
+        "desc": "scan direction"
+      },
+      {
+        "name": "grid",
+        "type": "number",
+        "default": 0.075,
+        "desc": "grid cell / width"
+      }
+    ],
+    "duration": {
+      "default": 26,
+      "min": 20,
+      "max": 32,
+      "unit": "frames@30"
+    },
+    "in_out": "Incoming revealed above the line; grid fades behind it.",
+    "use_for": [
+      "real footage -> 3D/diagram",
+      "diagram -> real footage"
+    ],
+    "avoid_for": [
+      "between two real clips (meaningless)"
+    ],
+    "profiles": [
+      "tactical",
+      "learn",
+      "coaching-lab"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.photo-to-video",
+    "module": "transitions",
+    "name": "Photo to video",
+    "description": "Outgoing shrinks into a print with a thin off-white border and tilt; the incoming appears in the print and grows to full frame.",
+    "purpose": "Memory -> present: an archive still comes alive.",
+    "file": "template/src/mds/transitions/p-editorial.tsx",
+    "export": "photoToVideo",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 837,
+      "still": "motion-system/showcase/transitions/tr.photo-to-video.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.photo-to-video"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.photo-to-video').make()} timing={T('tr.photo-to-video').timing()} />",
+    "params": [
+      {
+        "name": "tilt",
+        "type": "number",
+        "default": -3.5,
+        "desc": "print rotation (deg)"
+      },
+      {
+        "name": "border",
+        "type": "number",
+        "default": 0.022,
+        "desc": "border / short side"
+      }
+    ],
+    "duration": {
+      "default": 30,
+      "min": 24,
+      "max": 36,
+      "unit": "frames@30"
+    },
+    "in_out": "Navy backdrop while the print floats; crossfade inside the print.",
+    "use_for": [
+      "archive photo -> present footage",
+      "memory -> now"
+    ],
+    "avoid_for": [
+      "gameplay to gameplay"
+    ],
+    "profiles": [
+      "stories",
+      "team-tours"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.tactical-to-real",
+    "module": "transitions",
+    "name": "Tactical to real",
+    "description": "Court diagram lines (paths in court metres, basket-up) draw, stay while the footage arrives under them, then fade; optional floor tilt.",
+    "purpose": "Diagram -> footage: the drawn read stays over the real play, then fades.",
+    "file": "template/src/mds/transitions/p-editorial.tsx",
+    "export": "tacticalToReal",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 911,
+      "still": "motion-system/showcase/transitions/tr.tactical-to-real.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.tactical-to-real"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.tactical-to-real').make()} timing={T('tr.tactical-to-real').timing()} />",
+    "params": [
+      {
+        "name": "paths",
+        "type": "{d,kind,len}[]",
+        "default": "pick-and-roll sample",
+        "desc": "SVG paths in court metres; kind move|pass|screen"
+      },
+      {
+        "name": "markers",
+        "type": "[x,y][]",
+        "default": "2 players",
+        "desc": "player rings"
+      },
+      {
+        "name": "tilt",
+        "type": "number",
+        "default": 0,
+        "desc": "rotateX to lay lines on a floor"
+      },
+      {
+        "name": "center",
+        "type": "[x,y]",
+        "default": "[0.2,6.1]",
+        "desc": "court point at frame centre"
+      },
+      {
+        "name": "metres",
+        "type": "number",
+        "default": 7.5,
+        "desc": "court width shown across the frame"
+      }
+    ],
+    "duration": {
+      "default": 34,
+      "min": 26,
+      "max": 44,
+      "unit": "frames@30"
+    },
+    "in_out": "Lines draw over outgoing, incoming crossfades beneath, lines fade.",
+    "use_for": [
+      "diagram -> real play",
+      "explaining a read then showing it"
+    ],
+    "avoid_for": [
+      "lines that do not match the footage geometry (mislead)"
+    ],
+    "profiles": [
+      "tactical",
+      "coaching-lab",
+      "learn"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.parallax",
+    "module": "transitions",
+    "name": "Parallax",
+    "description": "Depth push: outgoing scales forward and defocuses, two hairline frames fly past at different speeds, incoming arrives from depth.",
+    "purpose": "Step deeper into the topic: depth push between related scenes.",
+    "file": "template/src/mds/transitions/p-camera.tsx",
+    "export": "parallax",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 978,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.parallax"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.parallax').make()} timing={T('tr.parallax').timing()} />",
+    "params": [
+      {
+        "name": "frames",
+        "type": "number",
+        "default": 2,
+        "desc": "midground frames"
+      }
+    ],
+    "duration": {
+      "default": 24,
+      "min": 20,
+      "max": 32,
+      "unit": "frames@30"
+    },
+    "in_out": "Navy between; incoming sharpens as it lands.",
+    "use_for": [
+      "step deeper into a topic"
+    ],
+    "avoid_for": [
+      "fast weekly cuts"
+    ],
+    "profiles": [
+      "stories",
+      "learn"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "experimental"
+  },
+  {
+    "id": "tr.layer-slide",
+    "module": "transitions",
+    "name": "Layer slide",
+    "description": "Three panels (white, gold, navy by default) cascade to cover, then leave in reverse order to reveal.",
+    "purpose": "Brand beat between segments (weekly news items, list items).",
+    "file": "template/src/mds/transitions/p-wipes.tsx",
+    "export": "layerSlide",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1049,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.layer-slide"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.layer-slide').make()} timing={T('tr.layer-slide').timing()} />",
+    "params": [
+      {
+        "name": "direction",
+        "type": "Dir",
+        "default": "up (9:16) / left (16:9)",
+        "desc": "travel"
+      },
+      {
+        "name": "colors",
+        "type": "string[]",
+        "default": "[white, gold, navy]",
+        "desc": "panel colours, last is on top"
+      }
+    ],
+    "duration": {
+      "default": 22,
+      "min": 18,
+      "max": 28,
+      "unit": "frames@30"
+    },
+    "in_out": "Swap under full navy cover.",
+    "use_for": [
+      "weekly news item change",
+      "list items"
+    ],
+    "avoid_for": [
+      "tactical explanations",
+      "more than 2-3 times per reel"
+    ],
+    "profiles": [
+      "weekly",
+      "creative-studio"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.camera-3d",
+    "module": "transitions",
+    "name": "Camera 3D",
+    "description": "Cube rotation with strong perspective, slight dolly back and face shading.",
+    "purpose": "Turn the page to a parallel point: option A -> option B.",
+    "file": "template/src/mds/transitions/p-camera.tsx",
+    "export": "camera3d",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1120,
+      "still": "motion-system/showcase/transitions/tr.camera-3d.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.camera-3d"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.camera-3d').make()} timing={T('tr.camera-3d').timing()} />",
+    "params": [
+      {
+        "name": "direction",
+        "type": "'left'|'right'",
+        "default": "left",
+        "desc": "rotation direction"
+      },
+      {
+        "name": "perspective",
+        "type": "number",
+        "default": 2.6,
+        "desc": "perspective / width"
+      }
+    ],
+    "duration": {
+      "default": 20,
+      "min": 16,
+      "max": 26,
+      "unit": "frames@30"
+    },
+    "in_out": "Two faces of a cube; navy behind.",
+    "use_for": [
+      "option A -> option B",
+      "parallel point"
+    ],
+    "avoid_for": [
+      "gameplay footage (feels gimmicky)"
+    ],
+    "profiles": [
+      "learn",
+      "creative-studio"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.seamless-zoom",
+    "module": "transitions",
+    "name": "Seamless zoom",
+    "description": "Zoom into a point of the outgoing to x6 while the incoming starts at 1/6 around the same point under a feathered radial mask.",
+    "purpose": "Go inside a detail: from the whole to the part (court -> player -> decision).",
+    "file": "template/src/mds/transitions/p-camera.tsx",
+    "export": "seamlessZoom",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1194,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.seamless-zoom"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.seamless-zoom').make()} timing={T('tr.seamless-zoom').timing()} />",
+    "params": [
+      {
+        "name": "x",
+        "type": "number",
+        "default": 0.5,
+        "desc": "focus x"
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "default": 0.5,
+        "desc": "focus y"
+      },
+      {
+        "name": "depth",
+        "type": "number",
+        "default": 6,
+        "desc": "zoom factor"
+      }
+    ],
+    "duration": {
+      "default": 24,
+      "min": 20,
+      "max": 32,
+      "unit": "frames@30"
+    },
+    "in_out": "Continuous zoom; crossfade 0.3-0.62.",
+    "use_for": [
+      "whole -> part (court -> player -> decision)"
+    ],
+    "avoid_for": [
+      "text-heavy outgoing (blurs into mush)"
+    ],
+    "profiles": [
+      "learn",
+      "stories"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "experimental"
+  },
+  {
+    "id": "tr.split-reveal",
+    "module": "transitions",
+    "name": "Split reveal",
+    "description": "Outgoing opens like doors from a seam (horizontal in 9:16, vertical in 16:9) with gold edges; 0.3-0.5 s only.",
+    "purpose": "Open a new section with a short door reveal (0.3-0.5 s). Never during gameplay.",
+    "file": "template/src/mds/transitions/p-masks.tsx",
+    "export": "splitReveal",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1260,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.split-reveal"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.split-reveal').make()} timing={T('tr.split-reveal').timing()} />",
+    "params": [
+      {
+        "name": "seam",
+        "type": "'vertical'|'horizontal'",
+        "default": "auto",
+        "desc": "seam orientation"
+      },
+      {
+        "name": "at",
+        "type": "number",
+        "default": 0.5,
+        "desc": "seam position"
+      }
+    ],
+    "duration": {
+      "default": 13,
+      "min": 9,
+      "max": 15,
+      "unit": "frames@30"
+    },
+    "in_out": "Exiting halves move apart above the incoming (renders the outgoing twice).",
+    "use_for": [
+      "new section opener"
+    ],
+    "avoid_for": [
+      "NEVER during gameplay (no split layouts)",
+      "long durations"
+    ],
+    "profiles": [
+      "learn",
+      "weekly"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.light-reveal",
+    "module": "transitions",
+    "name": "Light reveal",
+    "description": "Incoming revealed by a soft spotlight expanding from a point while the outgoing dims.",
+    "purpose": "Spotlight a protagonist, an award or a reveal moment.",
+    "file": "template/src/mds/transitions/p-masks.tsx",
+    "export": "lightReveal",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1339,
+      "still": "motion-system/showcase/transitions/tr.light-reveal.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.light-reveal"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.light-reveal').make()} timing={T('tr.light-reveal').timing()} />",
+    "params": [
+      {
+        "name": "x",
+        "type": "number",
+        "default": 0.5,
+        "desc": "origin x"
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "default": 0.42,
+        "desc": "origin y"
+      },
+      {
+        "name": "feather",
+        "type": "number",
+        "default": 0.3,
+        "desc": "soft edge / short side"
+      }
+    ],
+    "duration": {
+      "default": 26,
+      "min": 20,
+      "max": 34,
+      "unit": "frames@30"
+    },
+    "in_out": "Radial CSS mask on incoming.",
+    "use_for": [
+      "protagonist / award / reveal"
+    ],
+    "avoid_for": [
+      "routine segment changes"
+    ],
+    "profiles": [
+      "stories",
+      "team-tours",
+      "creative-studio"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.scoreboard-flip",
+    "module": "transitions",
+    "name": "Scoreboard flip",
+    "description": "Split-flap rows flip around X with stagger (exiting first half, entering second half).",
+    "purpose": "Results, scores and numbers: data update feel.",
+    "file": "template/src/mds/transitions/p-editorial.tsx",
+    "export": "scoreboardFlip",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1410,
+      "still": "motion-system/showcase/transitions/tr.scoreboard-flip.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.scoreboard-flip"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.scoreboard-flip').make()} timing={T('tr.scoreboard-flip').timing()} />",
+    "params": [
+      {
+        "name": "rows",
+        "type": "number",
+        "default": "6 (9:16) / 4 (16:9)",
+        "desc": "row count"
+      }
+    ],
+    "duration": {
+      "default": 24,
+      "min": 18,
+      "max": 30,
+      "unit": "frames@30"
+    },
+    "in_out": "Each row is a copy of the scene clipped to the row (cost scales with rows).",
+    "use_for": [
+      "scores, results, numbers"
+    ],
+    "avoid_for": [
+      "video-heavy scenes (N copies decode)"
+    ],
+    "profiles": [
+      "weekly",
+      "team-tours"
+    ],
+    "render_cost": {
+      "class": "high",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.team-color",
+    "module": "transitions",
+    "name": "Team colour",
+    "description": "Diagonal field (thin edge, wide body, thin edge) in a team palette sweeps through; swap under the body.",
+    "purpose": "Switch team, side or club identity (palette via props).",
+    "file": "template/src/mds/transitions/p-wipes.tsx",
+    "export": "teamColor",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1479,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.team-color"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.team-color').make()} timing={T('tr.team-color').timing()} />",
+    "params": [
+      {
+        "name": "colors",
+        "type": "string[]",
+        "default": "[gold, navyDeep, white]",
+        "desc": "[body, edge, edge2]"
+      },
+      {
+        "name": "angle",
+        "type": "number",
+        "default": 22,
+        "desc": "stripe angle (deg)"
+      },
+      {
+        "name": "direction",
+        "type": "'left'|'right'",
+        "default": "right",
+        "desc": "sweep"
+      }
+    ],
+    "duration": {
+      "default": 18,
+      "min": 14,
+      "max": 24,
+      "unit": "frames@30"
+    },
+    "in_out": "Opaque body covers the frame at p=0.5.",
+    "use_for": [
+      "switch team/side/club identity"
+    ],
+    "avoid_for": [
+      "using rival club marks (no third-party identity)"
+    ],
+    "profiles": [
+      "weekly",
+      "team-tours",
+      "creative-studio"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.logo-reveal",
+    "module": "transitions",
+    "name": "Logo reveal",
+    "description": "E2A logo (brand.ts, aspect kept) appears over the dimmed outgoing, scales through while a circle from its centre opens the incoming.",
+    "purpose": "Brand moments only: intro, outro, sponsor/partner beat.",
+    "file": "template/src/mds/transitions/p-masks.tsx",
+    "export": "logoReveal",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1557,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.logo-reveal"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.logo-reveal').make()} timing={T('tr.logo-reveal').timing()} />",
+    "params": [
+      {
+        "name": "logo",
+        "type": "string",
+        "default": "brand.ts LOGO",
+        "desc": "logo URL"
+      },
+      {
+        "name": "aspect",
+        "type": "number",
+        "default": "LOGO_ASPECT",
+        "desc": "width/height"
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": 0.3,
+        "desc": "logo height / short side"
+      }
+    ],
+    "duration": {
+      "default": 30,
+      "min": 24,
+      "max": 36,
+      "unit": "frames@30"
+    },
+    "in_out": "Navy dim, logo, circular opening.",
+    "use_for": [
+      "intro / outro / partner beat"
+    ],
+    "avoid_for": [
+      "anything that is not a brand moment",
+      "more than once per video"
+    ],
+    "profiles": [
+      "creative-studio",
+      "weekly"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "experimental"
+  },
+  {
+    "id": "tr.silhouette",
+    "module": "transitions",
+    "name": "Silhouette",
+    "description": "A head-and-shoulders silhouette (original SVG) appears with a gold outline and grows as the window to the incoming.",
+    "purpose": "Introduce a person: from the idea of a player to the player.",
+    "file": "template/src/mds/transitions/p-masks.tsx",
+    "export": "silhouette",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1629,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.silhouette"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.silhouette').make()} timing={T('tr.silhouette').timing()} />",
+    "params": [
+      {
+        "name": "x",
+        "type": "number",
+        "default": 0.5,
+        "desc": "anchor x"
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "default": 0.56,
+        "desc": "anchor y (chest)"
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": 0.42,
+        "desc": "bust size / short side"
+      },
+      {
+        "name": "outline",
+        "type": "boolean",
+        "default": true,
+        "desc": "gold outline"
+      }
+    ],
+    "duration": {
+      "default": 30,
+      "min": 24,
+      "max": 36,
+      "unit": "frames@30"
+    },
+    "in_out": "Clip grows x16, final fade fills.",
+    "use_for": [
+      "introduce a person/player"
+    ],
+    "avoid_for": [
+      "over text-heavy outgoing"
+    ],
+    "profiles": [
+      "stories",
+      "team-tours"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "experimental"
+  },
+  {
+    "id": "tr.map-to-place",
+    "module": "transitions",
+    "name": "Map to place",
+    "description": "Self-contained dot map fades in, pin drops at a place, camera zooms to it and the pin circle opens into the location scene.",
+    "purpose": "Travel / location change (Australia <-> Spain, team tours).",
+    "file": "template/src/mds/transitions/p-masks.tsx",
+    "export": "mapToPlace",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1707,
+      "still": "motion-system/showcase/transitions/tr.map-to-place.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.map-to-place"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.map-to-place').make()} timing={T('tr.map-to-place').timing()} />",
+    "params": [
+      {
+        "name": "place",
+        "type": "'madrid'|'barcelona'|'sydney'|'melbourne'",
+        "default": "sydney",
+        "desc": "pin location"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "place name",
+        "desc": "pin label"
+      }
+    ],
+    "duration": {
+      "default": 42,
+      "min": 34,
+      "max": 50,
+      "unit": "frames@30"
+    },
+    "in_out": "Map replaces outgoing quickly (0-0.14), zoom, circular opening.",
+    "use_for": [
+      "travel / location change",
+      "Australia <-> Spain"
+    ],
+    "avoid_for": [
+      "short reels where 1.4 s is too long"
+    ],
+    "profiles": [
+      "team-tours",
+      "stories",
+      "weekly"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "experimental"
+  },
+  {
+    "id": "tr.perspective-3d",
+    "module": "transitions",
+    "name": "Perspective flip",
+    "description": "Card flip around Y (or X) in perspective, card scales down and rounds its corners at 90 degrees.",
+    "purpose": "Other side of the story: myth -> fact, before -> after.",
+    "file": "template/src/mds/transitions/p-camera.tsx",
+    "export": "perspective3d",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1768,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.perspective-3d"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.perspective-3d').make()} timing={T('tr.perspective-3d').timing()} />",
+    "params": [
+      {
+        "name": "axis",
+        "type": "'y'|'x'",
+        "default": "y",
+        "desc": "flip axis"
+      }
+    ],
+    "duration": {
+      "default": 20,
+      "min": 16,
+      "max": 26,
+      "unit": "frames@30"
+    },
+    "in_out": "Exiting first half, entering second half; navy behind.",
+    "use_for": [
+      "myth -> fact",
+      "before -> after"
+    ],
+    "avoid_for": [
+      "gameplay continuity"
+    ],
+    "profiles": [
+      "learn",
+      "creative-studio",
+      "weekly"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.type-match-cut",
+    "module": "transitions",
+    "name": "Type match cut",
+    "description": "A word appears, stays fixed while the scene beneath hard-cuts, then leaves.",
+    "purpose": "One concept across contexts: the word stays, the world changes.",
+    "file": "template/src/mds/transitions/p-editorial.tsx",
+    "export": "typeMatchCut",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1845,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.type-match-cut"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.type-match-cut').make()} timing={T('tr.type-match-cut').timing()} />",
+    "params": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "READ",
+        "desc": "the word"
+      },
+      {
+        "name": "x",
+        "type": "number",
+        "default": 0.5,
+        "desc": "centre x"
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "default": 0.42,
+        "desc": "centre y"
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": 0.2,
+        "desc": "font size / width"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "default": "#FFFFFF",
+        "desc": "colour"
+      }
+    ],
+    "duration": {
+      "default": 30,
+      "min": 24,
+      "max": 36,
+      "unit": "frames@30"
+    },
+    "in_out": "Swap at p=0.5 under the word.",
+    "use_for": [
+      "one concept across contexts"
+    ],
+    "avoid_for": [
+      "covering ball/players/faces (place with core/layout)"
+    ],
+    "profiles": [
+      "learn",
+      "weekly",
+      "stories"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.freeze-frame",
+    "module": "transitions",
+    "name": "Freeze frame",
+    "description": "Outgoing freezes (Freeze), desaturates, punches in 5% and a white editorial outline draws; hard cut to incoming.",
+    "purpose": "Stop and mark the key moment before moving on.",
+    "file": "template/src/mds/transitions/p-editorial.tsx",
+    "export": "freezeFrame",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1919,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.freeze-frame"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.freeze-frame').make()} timing={T('tr.freeze-frame').timing()} />",
+    "params": [
+      {
+        "name": "cutAt",
+        "type": "number",
+        "default": 0.74,
+        "desc": "cut point (progress)"
+      },
+      {
+        "name": "inset",
+        "type": "number",
+        "default": 0.055,
+        "desc": "outline inset / short side"
+      }
+    ],
+    "duration": {
+      "default": 34,
+      "min": 26,
+      "max": 40,
+      "unit": "frames@30"
+    },
+    "in_out": "Freeze assumes linear timing.",
+    "use_for": [
+      "mark the key moment before moving on"
+    ],
+    "avoid_for": [
+      "more than 1-2 per video"
+    ],
+    "profiles": [
+      "tactical",
+      "stories",
+      "weekly"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.light-sweep",
+    "module": "transitions",
+    "name": "Light sweep",
+    "description": "Glossy diagonal light band (screen blend) sweeps; swap via quick crossfade under the brightest point.",
+    "purpose": "Premium polish between product/brand cards; light, not loud.",
+    "file": "template/src/mds/transitions/p-wipes.tsx",
+    "export": "lightSweep",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 1984,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.light-sweep"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.light-sweep').make()} timing={T('tr.light-sweep').timing()} />",
+    "params": [
+      {
+        "name": "angle",
+        "type": "number",
+        "default": 24,
+        "desc": "band angle"
+      },
+      {
+        "name": "intensity",
+        "type": "number",
+        "default": 1,
+        "desc": "band and bloom strength"
+      }
+    ],
+    "duration": {
+      "default": 20,
+      "min": 16,
+      "max": 24,
+      "unit": "frames@30"
+    },
+    "in_out": "Brightness bloom peaks mid-way.",
+    "use_for": [
+      "premium card -> card polish"
+    ],
+    "avoid_for": [
+      "over white scenes (invisible)",
+      "gameplay"
+    ],
+    "profiles": [
+      "creative-studio"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "experimental"
+  },
+  {
+    "id": "tr.texture-wipe",
+    "module": "transitions",
+    "name": "Texture wipe",
+    "description": "Procedural hardwood (or leather tone) brush band with seeded grained edges wipes across.",
+    "purpose": "Tactile, floor-level change: back to the hardwood, practice segments.",
+    "file": "template/src/mds/transitions/p-wipes.tsx",
+    "export": "textureWipe",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 2057,
+      "still": "motion-system/showcase/transitions/tr.texture-wipe.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.texture-wipe"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.texture-wipe').make()} timing={T('tr.texture-wipe').timing()} />",
+    "params": [
+      {
+        "name": "direction",
+        "type": "'left'|'right'",
+        "default": "right",
+        "desc": "travel"
+      },
+      {
+        "name": "texture",
+        "type": "'hardwood'|'leather'",
+        "default": "hardwood",
+        "desc": "tone"
+      },
+      {
+        "name": "seed",
+        "type": "number",
+        "default": 11,
+        "desc": "edge shape seed"
+      }
+    ],
+    "duration": {
+      "default": 22,
+      "min": 18,
+      "max": 28,
+      "unit": "frames@30"
+    },
+    "in_out": "Incoming revealed behind the jagged trailing edge.",
+    "use_for": [
+      "back to the floor / practice segments"
+    ],
+    "avoid_for": [
+      "premium documentary passages"
+    ],
+    "profiles": [
+      "weekly",
+      "coaching-lab",
+      "team-tours"
+    ],
+    "render_cost": {
+      "class": "medium",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  },
+  {
+    "id": "tr.loop-circle",
+    "module": "transitions",
+    "name": "Loop circle",
+    "description": "Iris out to a point, iris in from the same point; set the point to match the first frame for loops.",
+    "purpose": "Close a loop: last frame of a reel matches the first.",
+    "file": "template/src/mds/transitions/p-masks.tsx",
+    "export": "loopCircle",
+    "preview": {
+      "composition": "MdsTransitionGallery",
+      "frame": 2130,
+      "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+      "single": {
+        "composition": "MdsTransition",
+        "props": {
+          "id": "tr.loop-circle"
+        }
+      }
+    },
+    "usage": "<TransitionSeries.Transition presentation={T('tr.loop-circle').make()} timing={T('tr.loop-circle').timing()} />",
+    "params": [
+      {
+        "name": "x",
+        "type": "number",
+        "default": 0.5,
+        "desc": "point x"
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "default": 0.5,
+        "desc": "point y"
+      },
+      {
+        "name": "ring",
+        "type": "boolean",
+        "default": true,
+        "desc": "gold ring"
+      }
+    ],
+    "duration": {
+      "default": 24,
+      "min": 18,
+      "max": 30,
+      "unit": "frames@30"
+    },
+    "in_out": "Navy at p=0.5.",
+    "use_for": [
+      "reel last frame -> first frame loop"
+    ],
+    "avoid_for": [
+      "mid-video section changes (reads old-fashioned)"
+    ],
+    "profiles": [
+      "weekly",
+      "creative-studio"
+    ],
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 54,
+      "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539",
+      "@remotion/transitions 4.0.539"
+    ],
+    "tests": [
+      "npx tsc -p template",
+      "MdsTransitionGallery render + blackdetect + luma blink check (0 black, 0 blinks)",
+      "midpoint still review"
+    ],
+    "status": "candidate"
+  }
+]
