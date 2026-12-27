@@ -1,0 +1,2598 @@
+{
+ "what": "V11 shot changes in the E2ALearn props (episode.shots[i]); plays = template/tactical/plays of this branch. Audio = mix.v10.wav unchanged.",
+ "shots": {
+  "23": {
+   "id": "04-bad",
+   "v10": {
+    "remap": [
+     [
+      0.0,
+      1.4
+     ],
+     [
+      1.7,
+      2.55
+     ],
+     [
+      4.54,
+      3.9
+     ],
+     [
+      7.4,
+      6.76
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.665,
+      "to": 2.541
+     },
+     {
+      "type": "covLink",
+      "a": "X1",
+      "b": "X5",
+      "color": "#E5483A",
+      "from": 2.56,
+      "to": 5.96
+     },
+     {
+      "type": "route",
+      "player": "O1",
+      "t0": 2.2,
+      "t1": 4.0,
+      "color": "#C9A24D",
+      "dashed": false,
+      "consume": true,
+      "from": 4.04,
+      "to": 7.4
+     },
+     {
+      "type": "openSpace",
+      "at": [
+       -0.85,
+       7.95
+      ],
+      "r": 0.85,
+      "color": "#E5483A",
+      "from": 2.56,
+      "to": 6.16
+     }
+    ]
+   },
+   "v11": {
+    "remap": [
+     [
+      0.0,
+      1.4
+     ],
+     [
+      1.7,
+      2.55
+     ],
+     [
+      4.54,
+      3.9
+     ],
+     [
+      7.4,
+      7.2
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 7.4
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.665,
+      "to": 2.541
+     },
+     {
+      "type": "covLink",
+      "a": "X1",
+      "b": "X5",
+      "color": "#E5483A",
+      "from": 2.56,
+      "to": 5.96
+     },
+     {
+      "type": "route",
+      "player": "O1",
+      "t0": 2.2,
+      "t1": 4.0,
+      "color": "#C9A24D",
+      "dashed": false,
+      "consume": true,
+      "from": 4.04,
+      "to": 7.4
+     },
+     {
+      "type": "openSpace",
+      "at": [
+       -0.85,
+       7.95
+      ],
+      "r": 0.85,
+      "color": "#E5483A",
+      "from": 2.56,
+      "to": 6.16
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O3",
+      "t0": 4.6,
+      "t1": 5.45,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 7.4
+     }
+    ]
+   }
+  },
+  "27": {
+   "id": "05-short",
+   "v10": {
+    "remap": [
+     [
+      0.0,
+      2.3
+     ],
+     [
+      2.72,
+      3.829
+     ],
+     [
+      5.02,
+      4.679
+     ],
+     [
+      6.146,
+      5.749
+     ],
+     [
+      9.942,
+      8.519
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.0,
+      "to": 1.156
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O5",
+      "t0": 3.25,
+      "t1": 3.829,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "passDash",
+      "src": "O5",
+      "dst": "O3",
+      "t0": 4.829,
+      "t1": 5.749,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "groupBand",
+      "ids": [
+       "O2",
+       "O3",
+       "O4",
+       "O5"
+      ],
+      "color": "#C9A24D",
+      "w": 1.25,
+      "opacity": 0.16,
+      "from": 0.9,
+      "to": 2.42
+     },
+     {
+      "type": "ring",
+      "player": "O5",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": true,
+      "from": 2.42,
+      "to": 4.92
+     },
+     {
+      "type": "ring",
+      "player": "X3",
+      "color": "#E5483A",
+      "size": 0.95,
+      "pulse": false,
+      "from": 4.82,
+      "to": 6.52
+     },
+     {
+      "type": "openSpace",
+      "at": [
+       6.4,
+       1.5
+      ],
+      "r": 1.0,
+      "color": "#C9A24D",
+      "from": 5.86,
+      "to": 9.942
+     },
+     {
+      "type": "route",
+      "player": "X4",
+      "t0": 5.029,
+      "t1": 6.549,
+      "color": "#E5483A",
+      "dashed": true,
+      "consume": true,
+      "from": 6.52,
+      "to": 9.942
+     }
+    ]
+   },
+   "v11": {
+    "remap": [
+     [
+      0.0,
+      2.3
+     ],
+     [
+      2.72,
+      3.93
+     ],
+     [
+      5.02,
+      4.679
+     ],
+     [
+      6.146,
+      5.749
+     ],
+     [
+      9.942,
+      8.519
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.0,
+      "to": 1.156
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O5",
+      "t0": 3.33,
+      "t1": 3.93,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "passDash",
+      "src": "O5",
+      "dst": "O3",
+      "t0": 4.829,
+      "t1": 5.749,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 9.942
+     },
+     {
+      "type": "groupBand",
+      "ids": [
+       "O2",
+       "O3",
+       "O4",
+       "O5"
+      ],
+      "color": "#C9A24D",
+      "w": 1.25,
+      "opacity": 0.16,
+      "from": 0.9,
+      "to": 2.42
+     },
+     {
+      "type": "ring",
+      "player": "O5",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": true,
+      "from": 2.42,
+      "to": 4.92
+     },
+     {
+      "type": "ring",
+      "player": "X3",
+      "color": "#E5483A",
+      "size": 0.95,
+      "pulse": false,
+      "from": 4.82,
+      "to": 6.52
+     },
+     {
+      "type": "openSpace",
+      "at": [
+       6.4,
+       1.5
+      ],
+      "r": 1.0,
+      "color": "#C9A24D",
+      "from": 5.86,
+      "to": 9.942
+     },
+     {
+      "type": "route",
+      "player": "X4",
+      "t0": 5.029,
+      "t1": 6.549,
+      "color": "#E5483A",
+      "dashed": true,
+      "consume": true,
+      "from": 6.52,
+      "to": 9.942
+     }
+    ]
+   }
+  },
+  "31": {
+   "id": "06-bad",
+   "v10": {
+    "remap": [
+     [
+      0.0,
+      1.1
+     ],
+     [
+      1.44,
+      2.15
+     ],
+     [
+      4.0,
+      3.5
+     ],
+     [
+      6.71,
+      6.21
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 1.029,
+      "to": 2.957
+     },
+     {
+      "type": "ring",
+      "player": "X1",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.36,
+      "to": 2.6
+     },
+     {
+      "type": "route",
+      "player": "O1",
+      "t0": 2.2,
+      "t1": 4.3,
+      "color": "#C9A24D",
+      "dashed": false,
+      "consume": true,
+      "from": 2.3,
+      "to": 6.71
+     },
+     {
+      "type": "openSpace",
+      "at": [
+       -1.6,
+       6.4
+      ],
+      "r": 1.1,
+      "color": "#E5483A",
+      "from": 3.7,
+      "to": 6.71
+     }
+    ]
+   },
+   "v11": {
+    "remap": [
+     [
+      0.0,
+      1.1
+     ],
+     [
+      1.44,
+      2.15
+     ],
+     [
+      4.0,
+      3.8
+     ],
+     [
+      6.71,
+      7.15
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 6.71
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 1.029,
+      "to": 2.957
+     },
+     {
+      "type": "ring",
+      "player": "X1",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.36,
+      "to": 2.6
+     },
+     {
+      "type": "route",
+      "player": "O1",
+      "t0": 2.2,
+      "t1": 4.3,
+      "color": "#C9A24D",
+      "dashed": false,
+      "consume": true,
+      "from": 2.3,
+      "to": 6.71
+     },
+     {
+      "type": "openSpace",
+      "at": [
+       -1.6,
+       6.4
+      ],
+      "r": 1.1,
+      "color": "#E5483A",
+      "from": 3.7,
+      "to": 6.71
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O2",
+      "t0": 4.75,
+      "t1": 5.6,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 6.71
+     }
+    ]
+   }
+  },
+  "32": {
+   "id": "06-pop",
+   "v10": {
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.0,
+      "to": 0.083
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O5",
+      "t0": 3.85,
+      "t1": 4.626,
+      "hold": 0.5,
+      "color": "#FFFFFF",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "ring",
+      "player": "O5",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": true,
+      "from": 1.17,
+      "to": 5.402
+     },
+     {
+      "type": "route",
+      "player": "X5",
+      "t0": 4.05,
+      "t1": 5.476,
+      "color": "#E5483A",
+      "dashed": true,
+      "consume": true,
+      "from": 0.0,
+      "to": 5.402
+     }
+    ]
+   },
+   "v11": {
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.0,
+      "to": 0.083
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O5",
+      "t0": 3.85,
+      "t1": 4.626,
+      "hold": 0.5,
+      "color": "#FFFFFF",
+      "from": 0.0,
+      "to": 5.402
+     },
+     {
+      "type": "ring",
+      "player": "O5",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": true,
+      "from": 1.17,
+      "to": 5.402
+     },
+     {
+      "type": "route",
+      "player": "X5",
+      "t0": 3.9,
+      "t1": 5.35,
+      "color": "#E5483A",
+      "dashed": true,
+      "consume": true,
+      "from": 0.0,
+      "to": 5.402
+     }
+    ]
+   }
+  },
+  "43": {
+   "id": "09-m2-bad",
+   "v10": {
+    "remap": [
+     [
+      0.0,
+      1.5
+     ],
+     [
+      0.1,
+      1.501
+     ],
+     [
+      3.28,
+      4.681
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.449,
+      "to": 1.549
+     },
+     {
+      "type": "ring",
+      "player": "X1",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 3.28
+     }
+    ]
+   },
+   "v11": {
+    "remap": [
+     [
+      0.0,
+      1.5
+     ],
+     [
+      0.1,
+      1.501
+     ],
+     [
+      3.28,
+      5.7
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.449,
+      "to": 1.549
+     },
+     {
+      "type": "ring",
+      "player": "X1",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 3.28
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O2",
+      "t0": 4.75,
+      "t1": 5.6,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 3.28
+     }
+    ]
+   }
+  },
+  "47": {
+   "id": "09-m4-bad",
+   "v10": {
+    "remap": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.1,
+      2.001
+     ],
+     [
+      3.28,
+      5.181
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.0,
+      "to": 1.049
+     },
+     {
+      "type": "ring",
+      "player": "X1",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 3.28
+     },
+     {
+      "type": "ring",
+      "player": "X5",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 3.28
+     },
+     {
+      "type": "openSpace",
+      "at": [
+       -0.85,
+       7.95
+      ],
+      "r": 0.85,
+      "color": "#E5483A",
+      "from": 0.799,
+      "to": 1.849
+     }
+    ]
+   },
+   "v11": {
+    "remap": [
+     [
+      0.0,
+      2.4
+     ],
+     [
+      0.1,
+      2.401
+     ],
+     [
+      3.28,
+      6.3
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 3.28
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.0,
+      "to": 0.7
+     },
+     {
+      "type": "ring",
+      "player": "X1",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 3.28
+     },
+     {
+      "type": "ring",
+      "player": "X5",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 3.28
+     },
+     {
+      "type": "openSpace",
+      "at": [
+       -0.85,
+       7.95
+      ],
+      "r": 0.85,
+      "color": "#E5483A",
+      "from": 0.799,
+      "to": 1.849
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O3",
+      "t0": 4.6,
+      "t1": 5.45,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 3.28
+     }
+    ]
+   }
+  },
+  "48": {
+   "id": "09-m4-good",
+   "v10": {
+    "remap": [
+     [
+      0.0,
+      1.8
+     ],
+     [
+      2.607,
+      4.407
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0.0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     },
+     {
+      "at": 2.607,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     }
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.05,
+      "to": 1.15
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O4",
+      "t0": 4.0,
+      "t1": 4.766,
+      "hold": 0.5,
+      "color": "#FFFFFF",
+      "from": 0.0,
+      "to": 2.607
+     },
+     {
+      "type": "ring",
+      "player": "X1",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.1,
+      "to": 2.607
+     },
+     {
+      "type": "ring",
+      "player": "X5",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.1,
+      "to": 2.607
+     }
+    ]
+   },
+   "v11": {
+    "remap": [
+     [
+      0.0,
+      1.8
+     ],
+     [
+      2.307,
+      4.107
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0.0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     },
+     {
+      "at": 2.307,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     }
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.05,
+      "to": 1.15
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O4",
+      "t0": 4.0,
+      "t1": 4.766,
+      "hold": 0.5,
+      "color": "#FFFFFF",
+      "from": 0.0,
+      "to": 2.307
+     },
+     {
+      "type": "ring",
+      "player": "X1",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.1,
+      "to": 2.307
+     },
+     {
+      "type": "ring",
+      "player": "X5",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.1,
+      "to": 2.307
+     }
+    ]
+   }
+  },
+  "49": {
+   "id": "09-m5-bad",
+   "v10": {
+    "at": 399.26,
+    "remap": [
+     [
+      0.0,
+      1.6
+     ],
+     [
+      0.1,
+      1.601
+     ],
+     [
+      1.493,
+      2.994
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0.0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     },
+     {
+      "at": 1.493,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     }
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 1.493
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.349,
+      "to": 1.449
+     },
+     {
+      "type": "ring",
+      "player": "X5",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 1.493
+     }
+    ]
+   },
+   "v11": {
+    "at": 398.96,
+    "remap": [
+     [
+      0.0,
+      1.6
+     ],
+     [
+      0.1,
+      1.601
+     ],
+     [
+      1.993,
+      3.494
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0.0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     },
+     {
+      "at": 1.993,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     }
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 1.993
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.349,
+      "to": 1.449
+     },
+     {
+      "type": "ring",
+      "player": "X5",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 1.993
+     }
+    ]
+   }
+  },
+  "50": {
+   "id": "09-m5-good",
+   "v10": {
+    "at": 400.753,
+    "remap": [
+     [
+      0.0,
+      1.7
+     ],
+     [
+      4.687,
+      6.387
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0.0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     },
+     {
+      "at": 4.687,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     }
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.15,
+      "to": 1.25
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O4",
+      "t0": 4.5,
+      "t1": 5.116,
+      "hold": 0.5,
+      "color": "#FFFFFF",
+      "from": 0.0,
+      "to": 4.687
+     },
+     {
+      "type": "ring",
+      "player": "X5",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.1,
+      "to": 4.687
+     }
+    ]
+   },
+   "v11": {
+    "at": 400.953,
+    "remap": [
+     [
+      0.0,
+      1.9
+     ],
+     [
+      4.487,
+      6.387
+     ]
+    ],
+    "camera": [
+     {
+      "at": 0.0,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     },
+     {
+      "at": 4.487,
+      "rig": {
+       "type": "orbit",
+       "target": [
+        -0.4,
+        7.602,
+        0.6
+       ],
+       "dist": 16.428,
+       "pitch": 40,
+       "yaw": 0,
+       "fov": 38
+      },
+      "ease": "inOut"
+     }
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.0,
+      "to": 1.05
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O4",
+      "t0": 4.5,
+      "t1": 5.116,
+      "hold": 0.5,
+      "color": "#FFFFFF",
+      "from": 0.0,
+      "to": 4.487
+     },
+     {
+      "type": "ring",
+      "player": "X5",
+      "color": "#C9A24D",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.1,
+      "to": 4.487
+     }
+    ]
+   }
+  },
+  "55": {
+   "id": "09-m8-bad",
+   "v10": {
+    "play": "blitz-short",
+    "remap": [
+     [
+      0.0,
+      3.2
+     ],
+     [
+      0.1,
+      3.201
+     ],
+     [
+      3.866,
+      6.967
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.0,
+      "to": 0.0
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O5",
+      "t0": 3.25,
+      "t1": 3.829,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "passDash",
+      "src": "O5",
+      "dst": "O3",
+      "t0": 4.829,
+      "t1": 5.749,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "ring",
+      "player": "X4",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 3.866
+     }
+    ]
+   },
+   "v11": {
+    "play": "blitz-latehelp",
+    "remap": [
+     [
+      0.0,
+      3.2
+     ],
+     [
+      0.1,
+      3.201
+     ],
+     [
+      3.866,
+      7.3
+     ]
+    ],
+    "ov3": [
+     {
+      "type": "marker",
+      "player": "O1",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "O2",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "O3",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "O4",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "O5",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X1",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X2",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X3",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X4",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "marker",
+      "player": "X5",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "screen",
+      "player": "O5",
+      "n": 1,
+      "flat": true,
+      "from": 0.0,
+      "to": 0.0
+     },
+     {
+      "type": "passDash",
+      "src": "O1",
+      "dst": "O5",
+      "t0": 3.33,
+      "t1": 3.93,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "passDash",
+      "src": "O5",
+      "dst": "O3",
+      "t0": 4.829,
+      "t1": 5.749,
+      "hold": 0.5,
+      "color": "#C9A24D",
+      "from": 0.0,
+      "to": 3.866
+     },
+     {
+      "type": "ring",
+      "player": "X4",
+      "color": "#E5483A",
+      "size": 1.0,
+      "pulse": false,
+      "from": 0.2,
+      "to": 3.866
+     },
+     {
+      "type": "route",
+      "player": "X4",
+      "t0": 4.85,
+      "t1": 7.0,
+      "color": "#E5483A",
+      "dashed": true,
+      "consume": true,
+      "from": 2.2,
+      "to": 3.866
+     }
+    ]
+   }
+  }
+ }
+}

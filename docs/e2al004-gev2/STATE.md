@@ -48,3 +48,13 @@ bash /tmp/e2al4/br/run.sh --force      # --force: the lint FAILs only on Learn r
 - AT THE LEVEL 2:41: play e2al4-level-good, X1 now recovers over the top and ends at (-1.8, 8.15), 1 m in front of O1 on his line to the rim (was behind, y 9.8-9.9). Re-baked (0 ball errors), redraw.py --delete -> 858 frames (4407-5264) redrawn; rest identical to V9.
 - Outro: mix.v10.wav = V8 mix with 457.30-460.95 s replaced by music bed (music.mp3 of cwbw97, lag -191, gain 1.6191, residual -57 dB) + Learn 001 standard outro ref at 457.33 (compressed 2.5:1, active-RMS matched, limiter -2 dB). Details v10_outro_fix.json. STT (Scribe) of last 10 s OK.
 - Master V10 sha256 ad48bca5efefa06258bb596cfd4a0b60cba824a808f8a09728b5713adab0dcf1 -> e2a-learn-masters PR #62 (removes V9). SRT V10 in project folder V10/.
+
+## 27 Dec: V11 (eight owner corrections)
+- Drop (drop-good): X5 retreats ~0.75 m toward the rim while the roller comes down (3.49-4.5 s), instead of standing still.
+- At the level (level-good): X1 goes over the screen and straight in front of O1, no circling; X5 starts retreating at 3.05 s to make room (else 14 overlap frames).
+- Switch mistake (switch-bad, shots 23/47): O1 stops in the crowded paint and throws an overhead pass to the left-corner shooter (O3): three; X3 closes out late.
+- Blitz (blitz-good, blitz-short, every shot): X1 and X5 shoulder to shoulder in front of O1 (0.8 m apart) from 3.05 s; blitz-short pass is now overhead over the trap. blitz-split kept with its gap on purpose (it is the "split the blitz" mistake).
+- ICE (ice-good, ice-pop, ice-bad): after the pass out X5 goes back to O5. ice-bad (angle set late, shots 31/43): stop in the middle, kick out to the left corner (O2), three, X2 closes out late.
+- Overcommitted hedge mistake (shot 49): 0.5 s longer (starts 0.3 s earlier, cut 0.2 s later at 400.953); shots 48/50 shortened; audio unchanged.
+- Late weak-side rotation mistake (shot 55): new play e2al4-blitz-latehelp, X4 stays glued to O4 and only leaves on the skip pass, arrives after the release. Shot 27 keeps blitz-short. Anim note in the play file.
+- All bakes 0 ball errors, 0 overlaps (known: ice-pop X1 head 13.9 cm at 3.77 s, same as V9/V10). Shot changes: v11_shot_changes.json. redraw.py on the 8 re-baked plays + manual delete of the changed shots and the two 2D diagrams (257.6-269.7 s, 328.1-335.0 s); frames.sha1.json rewritten with --plan so the exporter keeps the rest.
