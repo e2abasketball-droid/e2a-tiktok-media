@@ -1,0 +1,252 @@
+[
+ {
+  "id": "s1a",
+  "frame_in": 0,
+  "frame_out": 24,
+  "source": "G4386",
+  "src_in": 0.05,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "close 1v1 drive, real contact"
+ },
+ {
+  "id": "s1b",
+  "frame_in": 24,
+  "frame_out": 57,
+  "source": "G4383",
+  "src_in": 0.0,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "high wide OSE court: E2A PRESENTS on the back wall, players in front"
+ },
+ {
+  "id": "s1c",
+  "frame_in": 57,
+  "frame_out": 77,
+  "source": "G4366",
+  "src_in": 0.3,
+  "speed": 0.5,
+  "zoom": 1.0,
+  "note": "contested layup, real 0.5x (59.94p)"
+ },
+ {
+  "id": "s2a",
+  "frame_in": 77,
+  "frame_out": 160,
+  "source": "A01",
+  "src_in": null,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "Alfred: What if your team's next basketball experience was"
+ },
+ {
+  "id": "s2b",
+  "frame_in": 160,
+  "frame_out": 224,
+  "source": "G4382",
+  "src_in": 0.6,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "thousands of kilometers away from home? court lines -> globe -> Barcelona -> back to the court"
+ },
+ {
+  "id": "s3a",
+  "frame_in": 224,
+  "frame_out": 274,
+  "source": "A02",
+  "src_in": null,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "Adria: The best way for a team to grow is to"
+ },
+ {
+  "id": "s3b",
+  "frame_in": 274,
+  "frame_out": 294,
+  "source": "G4404",
+  "src_in": 8.7,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "leave home: team with bags walking in with the coach"
+ },
+ {
+  "id": "s3c",
+  "frame_in": 294,
+  "frame_out": 330,
+  "source": "G4387",
+  "src_in": 12.0,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "face new opponents: real 1v1, type on the parquet"
+ },
+ {
+  "id": "s3d",
+  "frame_in": 330,
+  "frame_out": 360,
+  "source": "vid3",
+  "src_in": 1.0,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "and experience a new: players listening to the coach"
+ },
+ {
+  "id": "s3e",
+  "frame_in": 360,
+  "frame_out": 393,
+  "source": "G4350",
+  "src_in": 2.0,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "basketball culture: seated group, type on the wall behind the heads"
+ },
+ {
+  "id": "s4a",
+  "frame_in": 393,
+  "frame_out": 425,
+  "source": "A03",
+  "src_in": null,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "Marcos: That's the reason why"
+ },
+ {
+  "id": "s4b",
+  "frame_in": 425,
+  "frame_out": 472,
+  "source": "G4393",
+  "src_in": 2.0,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "we created the E-2-A: overhead, progressive anticipation (covers all A03 splices)"
+ },
+ {
+  "id": "s4c",
+  "frame_in": 472,
+  "frame_out": 507,
+  "source": "A03",
+  "src_in": null,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "Marcos: SPAIN TEAM TOURS (reveal, option chosen from tests A-D)"
+ },
+ {
+  "id": "s5a",
+  "frame_in": 507,
+  "frame_out": 546,
+  "source": "G4342",
+  "src_in": 0.9,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "TRAINING CAMPS: coach corrects the shot"
+ },
+ {
+  "id": "s5b",
+  "frame_in": 546,
+  "frame_out": 583,
+  "source": "G4362",
+  "src_in": 2.0,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "GAMES AGAINST THE SPANISH TEAMS"
+ },
+ {
+  "id": "s5c",
+  "frame_in": 583,
+  "frame_out": 634,
+  "source": "G4398",
+  "src_in": 0.9,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "AN INTERNATIONAL COMPETITION (illustration, intense collective play)"
+ },
+ {
+  "id": "s6a",
+  "frame_in": 634,
+  "frame_out": 660,
+  "source": "A05",
+  "src_in": null,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "Adria: Every team is different,"
+ },
+ {
+  "id": "s6b",
+  "frame_in": 660,
+  "frame_out": 703,
+  "source": "vid2",
+  "src_in": 0.6,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "so we design each program: whiteboard alive (names blurred)"
+ },
+ {
+  "id": "s6c",
+  "frame_in": 703,
+  "frame_out": 735,
+  "source": "G4401",
+  "src_in": 0.4,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "around your players: coach + team from above"
+ },
+ {
+  "id": "s7a",
+  "frame_in": 735,
+  "frame_out": 785,
+  "source": "A06",
+  "src_in": null,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "Alfred: Because the best basketball experiences"
+ },
+ {
+  "id": "s7b",
+  "frame_in": 785,
+  "frame_out": 819,
+  "source": "G4377",
+  "src_in": 3.3,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "aren't just about becoming: individual skill"
+ },
+ {
+  "id": "s7c",
+  "frame_in": 819,
+  "frame_out": 901,
+  "source": "G4336",
+  "src_in": 0.1,
+  "speed": 0.5,
+  "zoom": 1.0,
+  "note": "BETTER PLAYERS: individual finish, speed ramp into real 0.5x"
+ },
+ {
+  "id": "s7d",
+  "frame_in": 901,
+  "frame_out": 925,
+  "source": "G4352",
+  "src_in": 0.0,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "BETTER TEAM: teammates together (cut on the beat after \"team\"); \"Bring\" starts here (J-cut)"
+ },
+ {
+  "id": "s8a",
+  "frame_in": 925,
+  "frame_out": 957,
+  "source": "A08",
+  "src_in": null,
+  "speed": 1.0,
+  "zoom": 1.0,
+  "note": "Marcos: (Bring) your team to Spain"
+ },
+ {
+  "id": "s8b",
+  "frame_in": 957,
+  "frame_out": 1050,
+  "source": "v3",
+  "src_in": 4.512,
+  "speed": 0.5,
+  "zoom": 1.0,
+  "note": "final basket: swish on the music climax 32.595, lockup + CTA"
+ }
+]
