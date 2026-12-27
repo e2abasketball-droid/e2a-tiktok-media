@@ -2,14 +2,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.track",
   "module": "subs",
   "name": "SubtitleTrack",
@@ -84,14 +84,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.sports-minimal",
   "module": "subs",
   "name": "Sports Minimal",
@@ -144,14 +144,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.documentary-cinematic",
   "module": "subs",
   "name": "Documentary Cinematic",
@@ -198,14 +198,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.educational",
   "module": "subs",
   "name": "Educational",
@@ -254,14 +254,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.weekly-report",
   "module": "subs",
   "name": "Weekly Report",
@@ -307,14 +307,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.kinetic-impact",
   "module": "subs",
   "name": "Kinetic Impact",
@@ -362,14 +362,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.interview",
   "module": "subs",
   "name": "Interview",
@@ -417,14 +417,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.commercial-premium",
   "module": "subs",
   "name": "Commercial Premium",
@@ -470,14 +470,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.emotional-storytelling",
   "module": "subs",
   "name": "Emotional Storytelling",
@@ -523,14 +523,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 73.5
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "sub.conflict-detector",
   "module": "subs",
   "name": "Subtitle conflict detector",

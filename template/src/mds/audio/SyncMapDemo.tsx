@@ -21,7 +21,7 @@ const PXM = 960 / 15.6;
 const P = (xm: number, ym: number) => ({x: 540 + xm * PXM, y: 250 + (ym + 0.3) * PXM});
 const RIM = P(0, 1.575);
 const SPOTS = {
-  cutter: P(-1.2, 0.9), s1: P(-3.3, 2.9), s2: P(-4.6, 5.6), handler: P(2.6, 8.0), x1: P(-2.2, 4.0), x2: P(-2.0, 0.5),
+  cutter: P(-1.2, 0.9), s1: P(-3.3, 2.9), s2: P(-4.6, 5.6), handler: P(2.6, 8.0), x1: P(-2.2, 4.0), x2: P(-2.4, 1.1),
 };
 
 const Token: React.FC<{x: number; y: number; label: string; defence?: boolean; k?: number}> = ({x, y, label, defence, k = 1}) => (

@@ -2,14 +2,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 72.2
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "au.syncmap",
   "module": "audio",
   "name": "Sync map analyser",
@@ -61,14 +61,14 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 72.2
   },
   "compat": [
    "9:16",
    "16:9",
    "remotion 4.0.539"
   ],
-  "status": "experimental",
+  "status": "candidate",
   "id": "au.syncmap-view",
   "module": "audio",
   "name": "SyncMapView",
@@ -119,7 +119,7 @@
  {
   "render_cost": {
    "class": "low",
-   "ms_per_frame": null
+   "ms_per_frame": 72.2
   },
   "compat": [
    "python3 + numpy + scipy + ffmpeg 6"
