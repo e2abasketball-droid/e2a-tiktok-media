@@ -1,0 +1,203 @@
+{
+  "id": "learn",
+  "name": "E2A Learn (16:9 masterclass / course)",
+  "description": "Long-form 16:9 lessons for the learning platform: clarity, chapters, steady rhythm, reusable tactical scenes.",
+  "aspects": [
+    "16:9"
+  ],
+  "duration_s": [
+    180,
+    1200
+  ],
+  "framework": "CHAPTER: QUESTION > CONCEPT > EXAMPLE > CHECK > SUMMARY",
+  "pacing": {
+    "avg_shot_s": [
+      4.0,
+      9.0
+    ],
+    "max_silence_s": 2.9,
+    "hook_s": 5.0,
+    "freeze_s": [
+      1.0,
+      3.0
+    ],
+    "slowmo_rate": [
+      0.4,
+      0.8
+    ]
+  },
+  "motion": {
+    "personality": "calm",
+    "ease": {
+      "enter": "calm",
+      "exit": "exit",
+      "move": "move"
+    },
+    "dur_scale": 1.2,
+    "durations": [
+      "std",
+      "slow",
+      "dramatic"
+    ],
+    "overshoot": "none"
+  },
+  "density": {
+    "max_simultaneous_animated": 2,
+    "max_tactical_overlays": 2,
+    "min_gap_s": 1.2,
+    "max_elements_complex": 1,
+    "emotional_gap_scale": 1.2,
+    "max_titles_on_screen": 1,
+    "max_elements_per_10s": 2,
+    "repeat_window_s": 20
+  },
+  "transitions": {
+    "allowed": [
+      "tr.court-lines",
+      "tr.camera-3d",
+      "tr.perspective-3d",
+      "tr.real-to-3d",
+      "tr.tactical-to-real",
+      "tr.freeze-frame",
+      "tr.type-match-cut",
+      "tr.layer-slide",
+      "tr.seamless-zoom"
+    ],
+    "forbidden": [
+      "tr.whip-pan",
+      "tr.texture-wipe",
+      "tr.light-sweep",
+      "tr.scoreboard-flip",
+      "tr.ball-wipe",
+      "tr.silhouette",
+      "tr.team-color",
+      "tr.shape-morph",
+      "tr.split-reveal"
+    ],
+    "per_minute_max": 2,
+    "pattern_interrupt_max_per_10s": 0,
+    "notes": "Chapter cards between sections; inside a chapter, cuts and camera moves only.",
+    "discouraged": [
+      "tr.ball-match-cut",
+      "tr.through-player",
+      "tr.object-wipe",
+      "tr.animated-mask",
+      "tr.speed-ramp",
+      "tr.type-wipe",
+      "tr.photo-to-video",
+      "tr.parallax",
+      "tr.light-reveal",
+      "tr.logo-reveal",
+      "tr.map-to-place",
+      "tr.loop-circle"
+    ]
+  },
+  "subtitles": {
+    "style": "educational",
+    "position_y": 940,
+    "max_lines": 2,
+    "fallback": "interview",
+    "note": "16:9 subtitle band near the bottom title-safe edge (1080 high)"
+  },
+  "typography": {
+    "intensity": "low",
+    "title_words": [
+      2,
+      6
+    ],
+    "editorial_titles_per_30s": 2,
+    "title_zone_y": [
+      54,
+      200
+    ],
+    "impact_font": "never"
+  },
+  "photo": {
+    "allowed": true,
+    "rules": "Diagrams and owned stills; no decorative photos."
+  },
+  "three_d": {
+    "usage": "primary",
+    "rules": "Reuse validated plays; slow camera, labelled world-space graphics."
+  },
+  "music": {
+    "policy": "very low bed or none under explanation",
+    "ducking_db": 14,
+    "voice_margin_db": 12,
+    "swells_max": 1,
+    "ending": "chapter sting only"
+  },
+  "sfx": {
+    "events_per_40s": [
+      1,
+      4
+    ],
+    "strong_impacts_max": 0,
+    "risers_max": 1,
+    "library": "template/public/sfx/e2a/"
+  },
+  "colour": {
+    "attack": "gold",
+    "defence": "white",
+    "error": "red defence errors only",
+    "grade": "neutral"
+  },
+  "components": {
+    "tc": [
+      "tc.marker",
+      "tc.route",
+      "tc.pass-lane",
+      "tc.coverage",
+      "tc.freeze-label",
+      "tc.measure"
+    ],
+    "ty": [
+      "ty.chapter-card",
+      "ty.concept-title",
+      "ty.step-list"
+    ],
+    "sb": [
+      "sb.educational"
+    ],
+    "3d": [
+      "3d.court-scene"
+    ],
+    "tr": [
+      "tr.court-lines",
+      "tr.camera-3d"
+    ],
+    "sp": [
+      "sp.compare-bars"
+    ],
+    "au": [
+      "au.sound-events"
+    ],
+    "ph": []
+  },
+  "never": [
+    "ball-bounce or sneaker/crowd SFX (owner rule 2)",
+    "text or graphics over ball, players, rim, faces or the advantage",
+    "red for anything other than a defence error",
+    "invented stats or numbers without a source",
+    "the old white logo, a redrawn or distorted logo",
+    "silence longer than 2.9 s",
+    "split-screen of two gameplay views",
+    "automatic photo zooms (max 1-2 motivated pushes per video, each with push.why)",
+    "coloured / karaoke subtitle words in the default look",
+    "neon glows, generic gradients, glass, gradient text, hard offset shadows, emoji icons",
+    "social-style punch zooms",
+    "music over complex explanations",
+    "pattern interrupts mid-concept"
+  ],
+  "audio": {
+    "narrator": "Nathaniel continuous take (rule 1, rule 8)",
+    "loudness_lufs": -14,
+    "loudness_tol_lu": 1,
+    "true_peak_max_dbtp": -1
+  },
+  "sources": [
+    "docs/e2a-video-memory/10-course-reuse.md",
+    "docs/e2a-video-memory/02-editing-retention.md"
+  ],
+  "schema": "mds-profile/1"
+}

@@ -1,0 +1,208 @@
+{
+  "id": "tactical",
+  "name": "Tactical explainer (Chicago format)",
+  "description": "9:16 tactical / Basketball IQ reels: one read at a time, the 3D play is the hero, graphics explain and never decorate.",
+  "aspects": [
+    "9:16"
+  ],
+  "duration_s": [
+    28,
+    40
+  ],
+  "framework": "HOOK > MECHANISM > DECISION > PAYOFF > REHOOK > SECOND PAYOFF > TAKEAWAY > CTA",
+  "pacing": {
+    "avg_shot_s": [
+      2.2,
+      4.5
+    ],
+    "max_silence_s": 2.9,
+    "hook_s": 3.0,
+    "freeze_s": [
+      0.8,
+      1.4
+    ],
+    "slowmo_rate": [
+      0.4,
+      0.8
+    ]
+  },
+  "motion": {
+    "personality": "standard",
+    "ease": {
+      "enter": "enter",
+      "exit": "exit",
+      "move": "move"
+    },
+    "dur_scale": 1.0,
+    "durations": [
+      "quick",
+      "std",
+      "slow"
+    ],
+    "overshoot": "none except settle on numbers"
+  },
+  "density": {
+    "max_simultaneous_animated": 3,
+    "max_tactical_overlays": 2,
+    "min_gap_s": 0.8,
+    "max_elements_complex": 2,
+    "emotional_gap_scale": 1.3,
+    "max_titles_on_screen": 1,
+    "max_elements_per_10s": 3,
+    "repeat_window_s": 20
+  },
+  "transitions": {
+    "allowed": [
+      "tr.court-lines",
+      "tr.freeze-frame",
+      "tr.camera-3d",
+      "tr.perspective-3d",
+      "tr.real-to-3d",
+      "tr.tactical-to-real",
+      "tr.ball-match-cut",
+      "tr.speed-ramp",
+      "tr.whip-pan",
+      "tr.type-match-cut",
+      "tr.loop-circle"
+    ],
+    "forbidden": [
+      "tr.split-reveal",
+      "tr.texture-wipe",
+      "tr.light-sweep",
+      "tr.scoreboard-flip",
+      "tr.silhouette",
+      "tr.map-to-place",
+      "tr.photo-to-video",
+      "tr.logo-reveal",
+      "tr.team-color",
+      "tr.shape-morph"
+    ],
+    "per_minute_max": 4,
+    "pattern_interrupt_max_per_10s": 1,
+    "notes": "Prefer straight cuts and camera moves inside the 3D scene; a transition only marks a change of read (A>B, rewind).",
+    "discouraged": [
+      "tr.ball-wipe",
+      "tr.through-player",
+      "tr.object-wipe",
+      "tr.animated-mask",
+      "tr.type-wipe",
+      "tr.parallax",
+      "tr.layer-slide",
+      "tr.seamless-zoom",
+      "tr.light-reveal"
+    ]
+  },
+  "subtitles": {
+    "style": "sports-minimal",
+    "position_y": 1290,
+    "max_lines": 2,
+    "fallback": "educational"
+  },
+  "typography": {
+    "intensity": "low",
+    "title_words": [
+      2,
+      5
+    ],
+    "editorial_titles_per_30s": 3,
+    "title_zone_y": [
+      252,
+      420
+    ],
+    "impact_font": "only the hook word"
+  },
+  "photo": {
+    "allowed": false,
+    "rules": "No photos in tactical explainers; 3D play or licensed real footage only."
+  },
+  "three_d": {
+    "usage": "primary",
+    "rules": "Basket-up formations, Mobile-First camera (v2_lib.mcam), v33 athletes, env cinema, validator PASS before render."
+  },
+  "music": {
+    "policy": "electronic bed under voice, state changes on the decisive action",
+    "ducking_db": 9,
+    "voice_margin_db": 9,
+    "swells_max": 2,
+    "ending": "resolve on CTA"
+  },
+  "sfx": {
+    "events_per_40s": [
+      5,
+      10
+    ],
+    "strong_impacts_max": 2,
+    "risers_max": 2,
+    "library": "template/public/sfx/e2a/"
+  },
+  "colour": {
+    "attack": "gold #C9A24D",
+    "defence": "white segmented",
+    "error": "red #D64545 (defence errors only)",
+    "open": "green #3FBF8A (sparingly)",
+    "grade": "env cinema, no teal-orange push"
+  },
+  "components": {
+    "tc": [
+      "tc.marker",
+      "tc.route",
+      "tc.pass-lane",
+      "tc.screen-tag",
+      "tc.open-space",
+      "tc.coverage",
+      "tc.freeze-label"
+    ],
+    "ty": [
+      "ty.hook-title",
+      "ty.concept-title",
+      "ty.chip"
+    ],
+    "sb": [
+      "sb.sports-minimal"
+    ],
+    "tr": [
+      "tr.court-lines",
+      "tr.freeze-frame",
+      "tr.camera-3d"
+    ],
+    "sp": [
+      "sp.score-chip"
+    ],
+    "3d": [
+      "3d.court-scene"
+    ],
+    "au": [
+      "au.sound-events"
+    ],
+    "ph": []
+  },
+  "never": [
+    "ball-bounce or sneaker/crowd SFX (owner rule 2)",
+    "text or graphics over ball, players, rim, faces or the advantage",
+    "red for anything other than a defence error",
+    "invented stats or numbers without a source",
+    "the old white logo, a redrawn or distorted logo",
+    "silence longer than 2.9 s",
+    "split-screen of two gameplay views",
+    "automatic photo zooms (max 1-2 motivated pushes per video, each with push.why)",
+    "coloured / karaoke subtitle words in the default look",
+    "neon glows, generic gradients, glass, gradient text, hard offset shadows, emoji icons",
+    "more than 2 tactical overlays at once",
+    "digital zoom on 3D plates",
+    "a transition in the middle of a read",
+    "covering the decisive defender with a label"
+  ],
+  "audio": {
+    "narrator": "Nathaniel continuous take (rule 1, rule 8)",
+    "loudness_lufs": -14,
+    "loudness_tol_lu": 1,
+    "true_peak_max_dbtp": -1
+  },
+  "sources": [
+    "CLAUDE.md rules 5-8, 12, 13",
+    "produccion/tactical/FORMATO-CHICAGO.md",
+    "docs/e2a-video-memory/02-editing-retention.md",
+    "docs/e2a-video-memory/05-tactical-graphics.md"
+  ],
+  "schema": "mds-profile/1"
+}

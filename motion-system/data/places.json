@@ -1,0 +1,1874 @@
+{
+ "schema": "mds-places/1",
+ "note": "Gazetteer for tools/mds/mds_select.py. Coordinates are public city/country centroids (approx., 4 decimals for cities). 'ambiguous' names (also common words or person names) only trigger with context words (in/at/from/to) or a capital-letter match.",
+ "places": [
+  {
+   "name": "Spain",
+   "kind": "country",
+   "country": "Spain",
+   "lat": 40.4,
+   "lon": -3.7,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "España",
+    "Spanish"
+   ]
+  },
+  {
+   "name": "Australia",
+   "kind": "country",
+   "country": "Australia",
+   "lat": -25.3,
+   "lon": 133.8,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Australian",
+    "Aussie"
+   ]
+  },
+  {
+   "name": "France",
+   "kind": "country",
+   "country": "France",
+   "lat": 46.6,
+   "lon": 2.4,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "French"
+   ]
+  },
+  {
+   "name": "Italy",
+   "kind": "country",
+   "country": "Italy",
+   "lat": 42.8,
+   "lon": 12.5,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Italian"
+   ]
+  },
+  {
+   "name": "Germany",
+   "kind": "country",
+   "country": "Germany",
+   "lat": 51.2,
+   "lon": 10.4,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "German"
+   ]
+  },
+  {
+   "name": "Greece",
+   "kind": "country",
+   "country": "Greece",
+   "lat": 39.1,
+   "lon": 21.8,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Greek"
+   ]
+  },
+  {
+   "name": "Turkey",
+   "kind": "country",
+   "country": "Turkey",
+   "lat": 39.0,
+   "lon": 35.2,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Türkiye",
+    "Turkish"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "Serbia",
+   "kind": "country",
+   "country": "Serbia",
+   "lat": 44.0,
+   "lon": 20.9,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Serbian"
+   ]
+  },
+  {
+   "name": "Lithuania",
+   "kind": "country",
+   "country": "Lithuania",
+   "lat": 55.2,
+   "lon": 23.9,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Lithuanian"
+   ]
+  },
+  {
+   "name": "Israel",
+   "kind": "country",
+   "country": "Israel",
+   "lat": 31.0,
+   "lon": 34.9,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Israeli"
+   ]
+  },
+  {
+   "name": "Monaco",
+   "kind": "country",
+   "country": "Monaco",
+   "lat": 43.74,
+   "lon": 7.42,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Croatia",
+   "kind": "country",
+   "country": "Croatia",
+   "lat": 45.1,
+   "lon": 15.2,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Croatian"
+   ]
+  },
+  {
+   "name": "Slovenia",
+   "kind": "country",
+   "country": "Slovenia",
+   "lat": 46.1,
+   "lon": 14.99,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Slovenian"
+   ]
+  },
+  {
+   "name": "Montenegro",
+   "kind": "country",
+   "country": "Montenegro",
+   "lat": 42.7,
+   "lon": 19.4,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Latvia",
+   "kind": "country",
+   "country": "Latvia",
+   "lat": 56.9,
+   "lon": 24.6,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Latvian"
+   ]
+  },
+  {
+   "name": "Poland",
+   "kind": "country",
+   "country": "Poland",
+   "lat": 51.9,
+   "lon": 19.1,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Polish"
+   ]
+  },
+  {
+   "name": "Portugal",
+   "kind": "country",
+   "country": "Portugal",
+   "lat": 39.4,
+   "lon": -8.2,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Portuguese"
+   ]
+  },
+  {
+   "name": "United Kingdom",
+   "kind": "country",
+   "country": "United Kingdom",
+   "lat": 54.0,
+   "lon": -2.0,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "UK",
+    "Britain",
+    "British"
+   ]
+  },
+  {
+   "name": "Ireland",
+   "kind": "country",
+   "country": "Ireland",
+   "lat": 53.4,
+   "lon": -8.2,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Irish"
+   ]
+  },
+  {
+   "name": "Netherlands",
+   "kind": "country",
+   "country": "Netherlands",
+   "lat": 52.1,
+   "lon": 5.3,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Dutch"
+   ]
+  },
+  {
+   "name": "Belgium",
+   "kind": "country",
+   "country": "Belgium",
+   "lat": 50.5,
+   "lon": 4.5,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Belgian"
+   ]
+  },
+  {
+   "name": "Czech Republic",
+   "kind": "country",
+   "country": "Czech Republic",
+   "lat": 49.8,
+   "lon": 15.5,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Czechia",
+    "Czech"
+   ]
+  },
+  {
+   "name": "Finland",
+   "kind": "country",
+   "country": "Finland",
+   "lat": 61.9,
+   "lon": 25.7,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Finnish"
+   ]
+  },
+  {
+   "name": "United States",
+   "kind": "country",
+   "country": "United States",
+   "lat": 39.8,
+   "lon": -98.6,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "USA",
+    "US",
+    "America",
+    "American"
+   ]
+  },
+  {
+   "name": "Canada",
+   "kind": "country",
+   "country": "Canada",
+   "lat": 56.1,
+   "lon": -106.3,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Canadian"
+   ]
+  },
+  {
+   "name": "Argentina",
+   "kind": "country",
+   "country": "Argentina",
+   "lat": -38.4,
+   "lon": -63.6,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Argentinian"
+   ]
+  },
+  {
+   "name": "Brazil",
+   "kind": "country",
+   "country": "Brazil",
+   "lat": -14.2,
+   "lon": -51.9,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Brazilian"
+   ]
+  },
+  {
+   "name": "New Zealand",
+   "kind": "country",
+   "country": "New Zealand",
+   "lat": -40.9,
+   "lon": 174.9,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Kiwi"
+   ]
+  },
+  {
+   "name": "Japan",
+   "kind": "country",
+   "country": "Japan",
+   "lat": 36.2,
+   "lon": 138.3,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Japanese"
+   ]
+  },
+  {
+   "name": "China",
+   "kind": "country",
+   "country": "China",
+   "lat": 35.9,
+   "lon": 104.2,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Chinese"
+   ]
+  },
+  {
+   "name": "Philippines",
+   "kind": "country",
+   "country": "Philippines",
+   "lat": 12.9,
+   "lon": 121.8,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Filipino"
+   ]
+  },
+  {
+   "name": "South Korea",
+   "kind": "country",
+   "country": "South Korea",
+   "lat": 35.9,
+   "lon": 127.8,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Korea",
+    "Korean"
+   ]
+  },
+  {
+   "name": "Nigeria",
+   "kind": "country",
+   "country": "Nigeria",
+   "lat": 9.1,
+   "lon": 8.7,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Nigerian"
+   ]
+  },
+  {
+   "name": "Cameroon",
+   "kind": "country",
+   "country": "Cameroon",
+   "lat": 7.4,
+   "lon": 12.4,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Senegal",
+   "kind": "country",
+   "country": "Senegal",
+   "lat": 14.5,
+   "lon": -14.5,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Mexico",
+   "kind": "country",
+   "country": "Mexico",
+   "lat": 23.6,
+   "lon": -102.6,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Mexican"
+   ]
+  },
+  {
+   "name": "Puerto Rico",
+   "kind": "country",
+   "country": "Puerto Rico",
+   "lat": 18.2,
+   "lon": -66.6,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Dominican Republic",
+   "kind": "country",
+   "country": "Dominican Republic",
+   "lat": 18.7,
+   "lon": -70.2,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Venezuela",
+   "kind": "country",
+   "country": "Venezuela",
+   "lat": 6.4,
+   "lon": -66.6,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Uruguay",
+   "kind": "country",
+   "country": "Uruguay",
+   "lat": -32.5,
+   "lon": -55.8,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Chile",
+   "kind": "country",
+   "country": "Chile",
+   "lat": -35.7,
+   "lon": -71.5,
+   "tags": [
+    "country"
+   ],
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "name": "Georgia",
+   "kind": "country",
+   "country": "Georgia",
+   "lat": 42.3,
+   "lon": 43.4,
+   "tags": [
+    "country"
+   ],
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "kind": "country",
+   "country": "Bosnia and Herzegovina",
+   "lat": 43.9,
+   "lon": 17.7,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Bosnia"
+   ]
+  },
+  {
+   "name": "North Macedonia",
+   "kind": "country",
+   "country": "North Macedonia",
+   "lat": 41.6,
+   "lon": 21.7,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Ukraine",
+   "kind": "country",
+   "country": "Ukraine",
+   "lat": 48.4,
+   "lon": 31.2,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Ukrainian"
+   ]
+  },
+  {
+   "name": "Austria",
+   "kind": "country",
+   "country": "Austria",
+   "lat": 47.5,
+   "lon": 14.6,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Austrian"
+   ]
+  },
+  {
+   "name": "Switzerland",
+   "kind": "country",
+   "country": "Switzerland",
+   "lat": 46.8,
+   "lon": 8.2,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Swiss"
+   ]
+  },
+  {
+   "name": "Sweden",
+   "kind": "country",
+   "country": "Sweden",
+   "lat": 60.1,
+   "lon": 18.6,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Swedish"
+   ]
+  },
+  {
+   "name": "Denmark",
+   "kind": "country",
+   "country": "Denmark",
+   "lat": 56.3,
+   "lon": 9.5,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Danish"
+   ]
+  },
+  {
+   "name": "Norway",
+   "kind": "country",
+   "country": "Norway",
+   "lat": 60.5,
+   "lon": 8.5,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Norwegian"
+   ]
+  },
+  {
+   "name": "Hungary",
+   "kind": "country",
+   "country": "Hungary",
+   "lat": 47.2,
+   "lon": 19.5,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Hungarian"
+   ]
+  },
+  {
+   "name": "Romania",
+   "kind": "country",
+   "country": "Romania",
+   "lat": 45.9,
+   "lon": 24.97,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Bulgaria",
+   "kind": "country",
+   "country": "Bulgaria",
+   "lat": 42.7,
+   "lon": 25.5,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Estonia",
+   "kind": "country",
+   "country": "Estonia",
+   "lat": 58.6,
+   "lon": 25.0,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Iceland",
+   "kind": "country",
+   "country": "Iceland",
+   "lat": 64.96,
+   "lon": -19.0,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "South Africa",
+   "kind": "country",
+   "country": "South Africa",
+   "lat": -30.6,
+   "lon": 22.9,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Egypt",
+   "kind": "country",
+   "country": "Egypt",
+   "lat": 26.8,
+   "lon": 30.8,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Morocco",
+   "kind": "country",
+   "country": "Morocco",
+   "lat": 31.8,
+   "lon": -7.1,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "United Arab Emirates",
+   "kind": "country",
+   "country": "United Arab Emirates",
+   "lat": 23.4,
+   "lon": 53.8,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "UAE"
+   ]
+  },
+  {
+   "name": "Indonesia",
+   "kind": "country",
+   "country": "Indonesia",
+   "lat": -0.8,
+   "lon": 113.9,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "India",
+   "kind": "country",
+   "country": "India",
+   "lat": 20.6,
+   "lon": 78.96,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Lebanon",
+   "kind": "country",
+   "country": "Lebanon",
+   "lat": 33.9,
+   "lon": 35.9,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Jordan",
+   "kind": "country",
+   "country": "Jordan",
+   "lat": 30.6,
+   "lon": 36.2,
+   "tags": [
+    "country"
+   ],
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "name": "Iran",
+   "kind": "country",
+   "country": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "tags": [
+    "country"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Madrid",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 40.4168,
+   "lon": -3.7038,
+   "tags": [
+    "euroleague",
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Barcelona",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 41.3874,
+   "lon": 2.1686,
+   "tags": [
+    "euroleague",
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Valencia",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 39.4699,
+   "lon": -0.3763,
+   "tags": [
+    "euroleague",
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Vitoria-Gasteiz",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 42.8467,
+   "lon": -2.6716,
+   "tags": [
+    "euroleague",
+    "acb"
+   ],
+   "aliases": [
+    "Vitoria",
+    "Baskonia"
+   ]
+  },
+  {
+   "name": "Málaga",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 36.7213,
+   "lon": -4.4214,
+   "tags": [
+    "acb"
+   ],
+   "aliases": [
+    "Malaga"
+   ]
+  },
+  {
+   "name": "Badalona",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 41.45,
+   "lon": 2.2474,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Bilbao",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 43.263,
+   "lon": -2.935,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Seville",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 37.3891,
+   "lon": -5.9845,
+   "tags": [
+    "acb"
+   ],
+   "aliases": [
+    "Sevilla"
+   ]
+  },
+  {
+   "name": "Zaragoza",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 41.6488,
+   "lon": -0.8891,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Murcia",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 37.9922,
+   "lon": -1.1307,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Gran Canaria",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 28.1235,
+   "lon": -15.4363,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Las Palmas",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 28.1235,
+   "lon": -15.4363,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Tenerife",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 28.4636,
+   "lon": -16.2518,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "La Laguna",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 28.4874,
+   "lon": -16.3159,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Manresa",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 41.7286,
+   "lon": 1.8263,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Girona",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 41.9794,
+   "lon": 2.8214,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Granada",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 37.1773,
+   "lon": -3.5986,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Burgos",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 42.3439,
+   "lon": -3.6969,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "A Coruña",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 43.3623,
+   "lon": -8.4115,
+   "tags": [],
+   "aliases": [
+    "La Coruña",
+    "Coruna"
+   ]
+  },
+  {
+   "name": "Santiago de Compostela",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 42.8782,
+   "lon": -8.5448,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Lugo",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 43.0097,
+   "lon": -7.5568,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Andorra la Vella",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 42.5063,
+   "lon": 1.5218,
+   "tags": [
+    "acb"
+   ],
+   "aliases": [
+    "Andorra"
+   ]
+  },
+  {
+   "name": "Palma",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 39.5696,
+   "lon": 2.6502,
+   "tags": [],
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "name": "Alicante",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 38.3452,
+   "lon": -0.481,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Valladolid",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 41.6523,
+   "lon": -4.7245,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Salamanca",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 40.9701,
+   "lon": -5.6635,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "San Sebastián",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 43.3183,
+   "lon": -1.9812,
+   "tags": [],
+   "aliases": [
+    "Donostia"
+   ]
+  },
+  {
+   "name": "Oviedo",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 43.3614,
+   "lon": -5.8494,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Gijón",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 43.5322,
+   "lon": -5.6611,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Córdoba",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 37.8882,
+   "lon": -4.7794,
+   "tags": [],
+   "aliases": [
+    "Cordoba"
+   ]
+  },
+  {
+   "name": "Cáceres",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 39.4753,
+   "lon": -6.3724,
+   "tags": [],
+   "aliases": [
+    "Caceres"
+   ]
+  },
+  {
+   "name": "Huelva",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 37.2614,
+   "lon": -6.9447,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Lleida",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 41.6176,
+   "lon": 0.62,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Tarragona",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 41.1189,
+   "lon": 1.2445,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Castellón",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 39.9864,
+   "lon": -0.0513,
+   "tags": [],
+   "aliases": [
+    "Castellon"
+   ]
+  },
+  {
+   "name": "Pamplona",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 42.8125,
+   "lon": -1.6458,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Santander",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 43.4623,
+   "lon": -3.81,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "León",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 42.5987,
+   "lon": -5.5671,
+   "tags": [],
+   "aliases": [
+    "Leon"
+   ],
+   "ambiguous": true
+  },
+  {
+   "name": "Fuenlabrada",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 40.2842,
+   "lon": -3.7942,
+   "tags": [
+    "acb"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Almería",
+   "kind": "city",
+   "country": "Spain",
+   "lat": 36.834,
+   "lon": -2.4637,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Sydney",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "tags": [
+    "nbl"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Melbourne",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -37.8136,
+   "lon": 144.9631,
+   "tags": [
+    "nbl"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Brisbane",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -27.4698,
+   "lon": 153.0251,
+   "tags": [
+    "nbl"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Perth",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -31.9505,
+   "lon": 115.8605,
+   "tags": [
+    "nbl"
+   ],
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "name": "Adelaide",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -34.9285,
+   "lon": 138.6007,
+   "tags": [
+    "nbl"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Gold Coast",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -28.0167,
+   "lon": 153.4,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Canberra",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -35.2809,
+   "lon": 149.13,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Newcastle",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -32.9283,
+   "lon": 151.7817,
+   "tags": [],
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "name": "Wollongong",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -34.4278,
+   "lon": 150.8931,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Hobart",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -42.8821,
+   "lon": 147.3272,
+   "tags": [
+    "nbl"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Darwin",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -12.4634,
+   "lon": 130.8456,
+   "tags": [],
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "name": "Cairns",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -16.9186,
+   "lon": 145.7781,
+   "tags": [
+    "nbl"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Townsville",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -19.259,
+   "lon": 146.8169,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Geelong",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -38.1499,
+   "lon": 144.3617,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Sunshine Coast",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -26.65,
+   "lon": 153.0667,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Ballarat",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -37.5622,
+   "lon": 143.8503,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Bendigo",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -36.757,
+   "lon": 144.2794,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Launceston",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -41.4332,
+   "lon": 147.1441,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Toowoomba",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -27.5598,
+   "lon": 151.9507,
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "name": "Illawarra",
+   "kind": "city",
+   "country": "Australia",
+   "lat": -34.4278,
+   "lon": 150.8931,
+   "tags": [
+    "nbl"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Istanbul",
+   "kind": "city",
+   "country": "Turkey",
+   "lat": 41.0082,
+   "lon": 28.9784,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": [
+    "İstanbul"
+   ]
+  },
+  {
+   "name": "Athens",
+   "kind": "city",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lon": 23.7275,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": [
+    "Atenas"
+   ]
+  },
+  {
+   "name": "Piraeus",
+   "kind": "city",
+   "country": "Greece",
+   "lat": 37.942,
+   "lon": 23.6465,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Belgrade",
+   "kind": "city",
+   "country": "Serbia",
+   "lat": 44.7866,
+   "lon": 20.4489,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": [
+    "Beograd"
+   ]
+  },
+  {
+   "name": "Kaunas",
+   "kind": "city",
+   "country": "Lithuania",
+   "lat": 54.8985,
+   "lon": 23.9036,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Vilnius",
+   "kind": "city",
+   "country": "Lithuania",
+   "lat": 54.6872,
+   "lon": 25.2797,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Tel Aviv",
+   "kind": "city",
+   "country": "Israel",
+   "lat": 32.0853,
+   "lon": 34.7818,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Milan",
+   "kind": "city",
+   "country": "Italy",
+   "lat": 45.4642,
+   "lon": 9.19,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": [
+    "Milano"
+   ]
+  },
+  {
+   "name": "Bologna",
+   "kind": "city",
+   "country": "Italy",
+   "lat": 44.4949,
+   "lon": 11.3426,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Munich",
+   "kind": "city",
+   "country": "Germany",
+   "lat": 48.1351,
+   "lon": 11.582,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": [
+    "München"
+   ]
+  },
+  {
+   "name": "Berlin",
+   "kind": "city",
+   "country": "Germany",
+   "lat": 52.52,
+   "lon": 13.405,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Paris",
+   "kind": "city",
+   "country": "France",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Lyon",
+   "kind": "city",
+   "country": "France",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Villeurbanne",
+   "kind": "city",
+   "country": "France",
+   "lat": 45.7719,
+   "lon": 4.8902,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Monte Carlo",
+   "kind": "city",
+   "country": "Monaco",
+   "lat": 43.7396,
+   "lon": 7.4276,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": [
+    "Monte-Carlo"
+   ]
+  },
+  {
+   "name": "Dubai",
+   "kind": "city",
+   "country": "United Arab Emirates",
+   "lat": 25.2048,
+   "lon": 55.2708,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Rome",
+   "kind": "city",
+   "country": "Italy",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Venice",
+   "kind": "city",
+   "country": "Italy",
+   "lat": 45.4408,
+   "lon": 12.3155,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Moscow",
+   "kind": "city",
+   "country": "Russia",
+   "lat": 55.7558,
+   "lon": 37.6173,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Zagreb",
+   "kind": "city",
+   "country": "Croatia",
+   "lat": 45.815,
+   "lon": 15.9819,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Ljubljana",
+   "kind": "city",
+   "country": "Slovenia",
+   "lat": 46.0569,
+   "lon": 14.5058,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Podgorica",
+   "kind": "city",
+   "country": "Montenegro",
+   "lat": 42.4304,
+   "lon": 19.2594,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Riga",
+   "kind": "city",
+   "country": "Latvia",
+   "lat": 56.9496,
+   "lon": 24.1052,
+   "tags": [
+    "euroleague"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Russia",
+   "kind": "country",
+   "country": "Russia",
+   "lat": 61.5,
+   "lon": 105.3,
+   "tags": [
+    "country"
+   ],
+   "aliases": [
+    "Russian"
+   ]
+  },
+  {
+   "name": "New York",
+   "kind": "city",
+   "country": "United States",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Los Angeles",
+   "kind": "city",
+   "country": "United States",
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Chicago",
+   "kind": "city",
+   "country": "United States",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Boston",
+   "kind": "city",
+   "country": "United States",
+   "lat": 42.3601,
+   "lon": -71.0589,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Miami",
+   "kind": "city",
+   "country": "United States",
+   "lat": 25.7617,
+   "lon": -80.1918,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Toronto",
+   "kind": "city",
+   "country": "Canada",
+   "lat": 43.6532,
+   "lon": -79.3832,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "London",
+   "kind": "city",
+   "country": "United Kingdom",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Lisbon",
+   "kind": "city",
+   "country": "Portugal",
+   "lat": 38.7223,
+   "lon": -9.1393,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Auckland",
+   "kind": "city",
+   "country": "New Zealand",
+   "lat": -36.8485,
+   "lon": 174.7633,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Tokyo",
+   "kind": "city",
+   "country": "Japan",
+   "lat": 35.6762,
+   "lon": 139.6503,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Manila",
+   "kind": "city",
+   "country": "Philippines",
+   "lat": 14.5995,
+   "lon": 120.9842,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Buenos Aires",
+   "kind": "city",
+   "country": "Argentina",
+   "lat": -34.6037,
+   "lon": -58.3816,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Singapore",
+   "kind": "city",
+   "country": "Singapore",
+   "lat": 1.3521,
+   "lon": 103.8198,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Amsterdam",
+   "kind": "city",
+   "country": "Netherlands",
+   "lat": 52.3676,
+   "lon": 4.9041,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  },
+  {
+   "name": "Vienna",
+   "kind": "city",
+   "country": "Austria",
+   "lat": 48.2082,
+   "lon": 16.3738,
+   "tags": [
+    "world"
+   ],
+   "aliases": []
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[
+ {"id": "tr.fixture-wipe", "module": "transitions", "name": "Fixture wipe", "description": "Test-only entry used by test_catalog.py.",
+  "purpose": "Exercise the catalog validator.", "file": "template/src/mds/fixture/fx.tsx", "export": "fixtureWipe",
+  "preview": {"composition": "MdsFixture", "frame": 10, "still": null},
+  "params": [{"name": "direction", "type": "'left'|'right'", "default": "right", "desc": "travel"}],
+  "duration": {"default": 16, "min": 10, "max": 24, "unit": "frames@30"}, "in_out": "test",
+  "use_for": ["tests"], "avoid_for": [], "profiles": ["weekly"], "render_cost": {"class": "low", "ms_per_frame": null},
+  "compat": ["9:16"], "tests": ["tools/mds/tests/test_catalog.py"], "status": "experimental"}
+]

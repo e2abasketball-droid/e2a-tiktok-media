@@ -1,0 +1,200 @@
+{
+  "id": "team-tours",
+  "name": "Team Tours (Australia <> Spain tour reels)",
+  "description": "Travel / tour recaps: places, schedules, games, experiences. Warm, human, maps and dates; real footage of the tour (owned).",
+  "aspects": [
+    "9:16",
+    "16:9"
+  ],
+  "duration_s": [
+    25,
+    60
+  ],
+  "framework": "ARRIVAL > JOURNEY (places, games) > MOMENT > INVITATION > CTA",
+  "pacing": {
+    "avg_shot_s": [
+      1.8,
+      3.8
+    ],
+    "max_silence_s": 2.9,
+    "hook_s": 3.0,
+    "freeze_s": [
+      0.6,
+      1.2
+    ],
+    "slowmo_rate": [
+      0.5,
+      0.8
+    ]
+  },
+  "motion": {
+    "personality": "standard",
+    "ease": {
+      "enter": "enter",
+      "exit": "exit",
+      "move": "move"
+    },
+    "dur_scale": 1.05,
+    "durations": [
+      "quick",
+      "std",
+      "slow"
+    ],
+    "overshoot": "none"
+  },
+  "density": {
+    "max_simultaneous_animated": 3,
+    "max_tactical_overlays": 1,
+    "min_gap_s": 0.8,
+    "max_elements_complex": 2,
+    "emotional_gap_scale": 1.4,
+    "max_titles_on_screen": 1,
+    "max_elements_per_10s": 2,
+    "repeat_window_s": 20
+  },
+  "transitions": {
+    "allowed": [
+      "tr.map-to-place",
+      "tr.photo-to-video",
+      "tr.ball-wipe",
+      "tr.ball-match-cut",
+      "tr.object-wipe",
+      "tr.layer-slide",
+      "tr.parallax",
+      "tr.light-reveal",
+      "tr.animated-mask",
+      "tr.through-player",
+      "tr.type-match-cut",
+      "tr.logo-reveal",
+      "tr.team-color",
+      "tr.whip-pan"
+    ],
+    "forbidden": [
+      "tr.scoreboard-flip",
+      "tr.texture-wipe",
+      "tr.real-to-3d",
+      "tr.perspective-3d",
+      "tr.split-reveal"
+    ],
+    "per_minute_max": 7,
+    "pattern_interrupt_max_per_10s": 1,
+    "notes": "map-to-place for every city change; real footage only of E2A tour (owned), minors only with consent on file.",
+    "discouraged": [
+      "tr.court-lines",
+      "tr.shape-morph",
+      "tr.speed-ramp",
+      "tr.type-wipe",
+      "tr.tactical-to-real",
+      "tr.camera-3d",
+      "tr.seamless-zoom",
+      "tr.silhouette",
+      "tr.freeze-frame",
+      "tr.light-sweep",
+      "tr.loop-circle"
+    ]
+  },
+  "subtitles": {
+    "style": "emotional-storytelling",
+    "position_y": 1290,
+    "max_lines": 2,
+    "fallback": "sports-minimal"
+  },
+  "typography": {
+    "intensity": "medium",
+    "title_words": [
+      1,
+      4
+    ],
+    "editorial_titles_per_30s": 3,
+    "title_zone_y": [
+      252,
+      420
+    ],
+    "impact_font": "city names only"
+  },
+  "photo": {
+    "allowed": true,
+    "rules": "Owned tour photos; faces of minors only with consent recorded in the manifest."
+  },
+  "three_d": {
+    "usage": "rare",
+    "rules": "Globe / route arc for Australia <> Spain only."
+  },
+  "music": {
+    "policy": "uplifting bed, swells on arrivals",
+    "ducking_db": 9,
+    "voice_margin_db": 9,
+    "swells_max": 3,
+    "ending": "warm resolve"
+  },
+  "sfx": {
+    "events_per_40s": [
+      4,
+      8
+    ],
+    "strong_impacts_max": 1,
+    "risers_max": 2,
+    "library": "template/public/sfx/e2a/"
+  },
+  "colour": {
+    "grade": "warm natural",
+    "accent": "gold for places and dates",
+    "error": "never"
+  },
+  "components": {
+    "sp": [
+      "sp.map-pin",
+      "sp.route-arc",
+      "sp.date-stamp",
+      "sp.score-card"
+    ],
+    "ty": [
+      "ty.place-title",
+      "ty.name-card"
+    ],
+    "ph": [
+      "ph.parallax-layers",
+      "ph.mask-reveal"
+    ],
+    "tr": [
+      "tr.map-to-place",
+      "tr.photo-to-video",
+      "tr.ball-match-cut"
+    ],
+    "3d": [
+      "3d.globe-route"
+    ],
+    "sb": [
+      "sb.emotional-storytelling"
+    ],
+    "au": [
+      "au.sound-events"
+    ],
+    "tc": []
+  },
+  "never": [
+    "ball-bounce or sneaker/crowd SFX (owner rule 2)",
+    "text or graphics over ball, players, rim, faces or the advantage",
+    "red for anything other than a defence error",
+    "invented stats or numbers without a source",
+    "the old white logo, a redrawn or distorted logo",
+    "silence longer than 2.9 s",
+    "split-screen of two gameplay views",
+    "automatic photo zooms (max 1-2 motivated pushes per video, each with push.why)",
+    "coloured / karaoke subtitle words in the default look",
+    "neon glows, generic gradients, glass, gradient text, hard offset shadows, emoji icons",
+    "faces of minors without recorded consent",
+    "invented schedules or prices"
+  ],
+  "audio": {
+    "narrator": "Nathaniel continuous take (rule 1, rule 8)",
+    "loudness_lufs": -14,
+    "loudness_tol_lu": 1,
+    "true_peak_max_dbtp": -1
+  },
+  "sources": [
+    "CLAUDE.md §1 (bridge Australia <> Spain)",
+    "motion-system/CONVENTIONS.md"
+  ],
+  "schema": "mds-profile/1"
+}

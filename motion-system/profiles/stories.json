@@ -1,0 +1,200 @@
+{
+  "id": "stories",
+  "name": "E2A Stories (cinematic documentary)",
+  "description": "Character / journey documentaries (E2A Originals, Iverson Cut). Stillness, depth typography, voice first.",
+  "aspects": [
+    "9:16",
+    "16:9"
+  ],
+  "duration_s": [
+    45,
+    120
+  ],
+  "framework": "TENSION > PROGRESSION > TURN > PAYOFF > CTA",
+  "pacing": {
+    "avg_shot_s": [
+      3.0,
+      6.0
+    ],
+    "max_silence_s": 2.9,
+    "hook_s": 3.0,
+    "freeze_s": [
+      1.0,
+      2.0
+    ],
+    "slowmo_rate": [
+      0.5,
+      0.8
+    ]
+  },
+  "motion": {
+    "personality": "calm",
+    "ease": {
+      "enter": "calm",
+      "exit": "exit",
+      "move": "move"
+    },
+    "dur_scale": 1.3,
+    "durations": [
+      "std",
+      "slow",
+      "dramatic"
+    ],
+    "overshoot": "none"
+  },
+  "density": {
+    "max_simultaneous_animated": 2,
+    "max_tactical_overlays": 1,
+    "min_gap_s": 1.5,
+    "max_elements_complex": 1,
+    "emotional_gap_scale": 1.6,
+    "max_titles_on_screen": 1,
+    "max_elements_per_10s": 1,
+    "repeat_window_s": 20
+  },
+  "transitions": {
+    "allowed": [
+      "tr.animated-mask",
+      "tr.light-reveal",
+      "tr.silhouette",
+      "tr.photo-to-video",
+      "tr.parallax",
+      "tr.map-to-place",
+      "tr.type-match-cut",
+      "tr.seamless-zoom",
+      "tr.texture-wipe",
+      "tr.light-sweep",
+      "tr.freeze-frame",
+      "tr.loop-circle"
+    ],
+    "forbidden": [
+      "tr.whip-pan",
+      "tr.scoreboard-flip",
+      "tr.ball-wipe",
+      "tr.speed-ramp",
+      "tr.team-color",
+      "tr.split-reveal",
+      "tr.shape-morph",
+      "tr.object-wipe"
+    ],
+    "per_minute_max": 4,
+    "pattern_interrupt_max_per_10s": 0,
+    "notes": "Signature mask transition with leading line (EnterWrap) is the default; cuts on breath.",
+    "discouraged": [
+      "tr.ball-match-cut",
+      "tr.through-player",
+      "tr.court-lines",
+      "tr.type-wipe",
+      "tr.real-to-3d",
+      "tr.tactical-to-real",
+      "tr.layer-slide",
+      "tr.camera-3d",
+      "tr.logo-reveal",
+      "tr.perspective-3d"
+    ]
+  },
+  "subtitles": {
+    "style": "documentary-cinematic",
+    "position_y": 1330,
+    "max_lines": 2,
+    "fallback": "emotional-storytelling"
+  },
+  "typography": {
+    "intensity": "medium",
+    "title_words": [
+      1,
+      4
+    ],
+    "editorial_titles_per_30s": 2,
+    "title_zone_y": [
+      200,
+      420
+    ],
+    "impact_font": "never; Barlow Condensed 800 depth typography"
+  },
+  "photo": {
+    "allowed": true,
+    "rules": "Static compositions; motion from masks, separated-layer parallax, light. Max 1-2 pushes with push.why. Authorised assets only."
+  },
+  "three_d": {
+    "usage": "rare",
+    "rules": "Only to reconstruct a key play; never decorative."
+  },
+  "music": {
+    "policy": "second narrator; swells at 2-4 structural moments",
+    "ducking_db": 10,
+    "voice_margin_db": 10,
+    "swells_max": 4,
+    "ending": "long resolve"
+  },
+  "sfx": {
+    "events_per_40s": [
+      2,
+      6
+    ],
+    "strong_impacts_max": 1,
+    "risers_max": 2,
+    "library": "template/public/sfx/e2a/"
+  },
+  "colour": {
+    "grade": "one palette per episode, warm documentary",
+    "accent": "gold on numbers/names only",
+    "error": "never"
+  },
+  "components": {
+    "ph": [
+      "ph.parallax-layers",
+      "ph.mask-reveal",
+      "ph.depth-type",
+      "ph.light-sweep"
+    ],
+    "ty": [
+      "ty.depth-title",
+      "ty.number-behind",
+      "ty.quote"
+    ],
+    "sp": [
+      "sp.map-pin",
+      "sp.date-stamp",
+      "sp.timeline"
+    ],
+    "tr": [
+      "tr.animated-mask",
+      "tr.light-reveal",
+      "tr.photo-to-video"
+    ],
+    "sb": [
+      "sb.documentary-cinematic"
+    ],
+    "au": [
+      "au.sound-events"
+    ],
+    "tc": [],
+    "3d": []
+  },
+  "never": [
+    "ball-bounce or sneaker/crowd SFX (owner rule 2)",
+    "text or graphics over ball, players, rim, faces or the advantage",
+    "red for anything other than a defence error",
+    "invented stats or numbers without a source",
+    "the old white logo, a redrawn or distorted logo",
+    "silence longer than 2.9 s",
+    "split-screen of two gameplay views",
+    "automatic photo zooms (max 1-2 motivated pushes per video, each with push.why)",
+    "coloured / karaoke subtitle words in the default look",
+    "neon glows, generic gradients, glass, gradient text, hard offset shadows, emoji icons",
+    "constant grain, flashes, glitch, boxes",
+    "fast whip pans",
+    "kinetic text on every phrase"
+  ],
+  "audio": {
+    "narrator": "Nathaniel continuous take (rule 1, rule 8)",
+    "loudness_lufs": -14,
+    "loudness_tol_lu": 1,
+    "true_peak_max_dbtp": -1
+  },
+  "sources": [
+    "produccion/E2A_ELITE_SPORTS_EDITING_STANDARD.md §1-5"
+  ],
+  "schema": "mds-profile/1"
+}

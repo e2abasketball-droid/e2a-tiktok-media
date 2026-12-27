@@ -1,0 +1,200 @@
+{
+  "id": "coaching-lab",
+  "name": "Coaching Lab (technique / mistake-fix / drill)",
+  "description": "Teaching a movement: PROBLEM > WHY > CORRECT MOVEMENT > PROOF > TAKEAWAY > CTA. Slow, precise, body-focused cues.",
+  "aspects": [
+    "9:16",
+    "16:9"
+  ],
+  "duration_s": [
+    30,
+    60
+  ],
+  "framework": "PROBLEM > WHY > CORRECT MOVEMENT > PROOF > TAKEAWAY > CTA",
+  "pacing": {
+    "avg_shot_s": [
+      2.8,
+      5.5
+    ],
+    "max_silence_s": 2.9,
+    "hook_s": 3.0,
+    "freeze_s": [
+      1.0,
+      1.6
+    ],
+    "slowmo_rate": [
+      0.35,
+      0.7
+    ]
+  },
+  "motion": {
+    "personality": "calm",
+    "ease": {
+      "enter": "calm",
+      "exit": "exit",
+      "move": "move"
+    },
+    "dur_scale": 1.15,
+    "durations": [
+      "std",
+      "slow",
+      "dramatic"
+    ],
+    "overshoot": "none"
+  },
+  "density": {
+    "max_simultaneous_animated": 2,
+    "max_tactical_overlays": 2,
+    "min_gap_s": 1.0,
+    "max_elements_complex": 1,
+    "emotional_gap_scale": 1.3,
+    "max_titles_on_screen": 1,
+    "max_elements_per_10s": 2,
+    "repeat_window_s": 20
+  },
+  "transitions": {
+    "allowed": [
+      "tr.freeze-frame",
+      "tr.camera-3d",
+      "tr.real-to-3d",
+      "tr.tactical-to-real",
+      "tr.speed-ramp",
+      "tr.court-lines",
+      "tr.type-match-cut",
+      "tr.seamless-zoom"
+    ],
+    "forbidden": [
+      "tr.whip-pan",
+      "tr.texture-wipe",
+      "tr.light-sweep",
+      "tr.scoreboard-flip",
+      "tr.logo-reveal",
+      "tr.team-color",
+      "tr.split-reveal",
+      "tr.shape-morph",
+      "tr.ball-wipe",
+      "tr.map-to-place"
+    ],
+    "per_minute_max": 3,
+    "pattern_interrupt_max_per_10s": 1,
+    "notes": "Body mechanics need stillness: freeze + slow motion beats transitions.",
+    "discouraged": [
+      "tr.ball-match-cut",
+      "tr.through-player",
+      "tr.object-wipe",
+      "tr.animated-mask",
+      "tr.type-wipe",
+      "tr.photo-to-video",
+      "tr.parallax",
+      "tr.layer-slide",
+      "tr.light-reveal",
+      "tr.silhouette",
+      "tr.perspective-3d",
+      "tr.loop-circle"
+    ]
+  },
+  "subtitles": {
+    "style": "educational",
+    "position_y": 1290,
+    "max_lines": 2,
+    "fallback": "sports-minimal"
+  },
+  "typography": {
+    "intensity": "low",
+    "title_words": [
+      2,
+      4
+    ],
+    "editorial_titles_per_30s": 3,
+    "title_zone_y": [
+      252,
+      420
+    ],
+    "impact_font": "never"
+  },
+  "photo": {
+    "allowed": false,
+    "rules": "Own footage / 3D only."
+  },
+  "three_d": {
+    "usage": "primary or comparison",
+    "rules": "legLoad / pivotArc cues derived from pose data, never assumed."
+  },
+  "music": {
+    "policy": "soft bed, low energy",
+    "ducking_db": 10,
+    "voice_margin_db": 10,
+    "swells_max": 1,
+    "ending": "soft resolve"
+  },
+  "sfx": {
+    "events_per_40s": [
+      3,
+      7
+    ],
+    "strong_impacts_max": 1,
+    "risers_max": 1,
+    "library": "template/public/sfx/e2a/"
+  },
+  "colour": {
+    "attack": "gold",
+    "error": "red only on the wrong movement of a defender",
+    "body_cue": "gold / white",
+    "grade": "neutral, readable skin and floor"
+  },
+  "components": {
+    "tc": [
+      "tc.marker",
+      "tc.leg-load",
+      "tc.pivot-arc",
+      "tc.freeze-label",
+      "tc.measure"
+    ],
+    "ty": [
+      "ty.concept-title",
+      "ty.step-list"
+    ],
+    "sb": [
+      "sb.educational"
+    ],
+    "tr": [
+      "tr.freeze-frame",
+      "tr.speed-ramp"
+    ],
+    "3d": [
+      "3d.court-scene",
+      "3d.pose-compare"
+    ],
+    "au": [
+      "au.sound-events"
+    ],
+    "sp": [],
+    "ph": []
+  },
+  "never": [
+    "ball-bounce or sneaker/crowd SFX (owner rule 2)",
+    "text or graphics over ball, players, rim, faces or the advantage",
+    "red for anything other than a defence error",
+    "invented stats or numbers without a source",
+    "the old white logo, a redrawn or distorted logo",
+    "silence longer than 2.9 s",
+    "split-screen of two gameplay views",
+    "automatic photo zooms (max 1-2 motivated pushes per video, each with push.why)",
+    "coloured / karaoke subtitle words in the default look",
+    "neon glows, generic gradients, glass, gradient text, hard offset shadows, emoji icons",
+    "fast cuts during the corrected movement",
+    "more than one body cue at once",
+    "whip pans / glitch effects"
+  ],
+  "audio": {
+    "narrator": "Nathaniel continuous take (rule 1, rule 8)",
+    "loudness_lufs": -14,
+    "loudness_tol_lu": 1,
+    "true_peak_max_dbtp": -1
+  },
+  "sources": [
+    "docs/e2a-video-memory/02-editing-retention.md §1",
+    "docs/e2a-video-memory/05-tactical-graphics.md §1"
+  ],
+  "schema": "mds-profile/1"
+}

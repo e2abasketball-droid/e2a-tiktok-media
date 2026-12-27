@@ -1,0 +1,207 @@
+{
+  "id": "weekly",
+  "name": "E2A Weekly (news / results reel)",
+  "description": "Fast weekly round-up of Spain/Australia/EuroLeague news: data cards, places, results. Energetic but every fact is sourced.",
+  "aspects": [
+    "9:16"
+  ],
+  "duration_s": [
+    30,
+    50
+  ],
+  "framework": "HOOK > 3-5 STORIES (fact > why it matters) > TAKEAWAY > CTA",
+  "pacing": {
+    "avg_shot_s": [
+      1.5,
+      3.0
+    ],
+    "max_silence_s": 2.9,
+    "hook_s": 2.5,
+    "freeze_s": [
+      0.6,
+      1.0
+    ],
+    "slowmo_rate": [
+      0.5,
+      0.8
+    ]
+  },
+  "motion": {
+    "personality": "punch",
+    "ease": {
+      "enter": "punch",
+      "exit": "exit",
+      "move": "move",
+      "numbers": "settle"
+    },
+    "dur_scale": 0.85,
+    "durations": [
+      "micro",
+      "quick",
+      "std"
+    ],
+    "overshoot": "settle (<=12 %) on numbers only"
+  },
+  "density": {
+    "max_simultaneous_animated": 3,
+    "max_tactical_overlays": 1,
+    "min_gap_s": 0.5,
+    "max_elements_complex": 2,
+    "emotional_gap_scale": 1.2,
+    "max_titles_on_screen": 1,
+    "max_elements_per_10s": 3,
+    "repeat_window_s": 20
+  },
+  "transitions": {
+    "allowed": [
+      "tr.ball-wipe",
+      "tr.ball-match-cut",
+      "tr.type-wipe",
+      "tr.scoreboard-flip",
+      "tr.map-to-place",
+      "tr.team-color",
+      "tr.whip-pan",
+      "tr.object-wipe",
+      "tr.layer-slide",
+      "tr.split-reveal",
+      "tr.type-match-cut",
+      "tr.light-reveal",
+      "tr.court-lines",
+      "tr.logo-reveal"
+    ],
+    "forbidden": [
+      "tr.texture-wipe",
+      "tr.silhouette",
+      "tr.loop-circle",
+      "tr.perspective-3d",
+      "tr.real-to-3d"
+    ],
+    "per_minute_max": 10,
+    "pattern_interrupt_max_per_10s": 1,
+    "notes": "One transition per story change, not per sentence. Repeat the same family inside one episode.",
+    "discouraged": [
+      "tr.through-player",
+      "tr.shape-morph",
+      "tr.animated-mask",
+      "tr.speed-ramp",
+      "tr.photo-to-video",
+      "tr.tactical-to-real",
+      "tr.parallax",
+      "tr.camera-3d",
+      "tr.seamless-zoom",
+      "tr.freeze-frame",
+      "tr.light-sweep"
+    ]
+  },
+  "subtitles": {
+    "style": "weekly-report",
+    "position_y": 1290,
+    "max_lines": 2,
+    "fallback": "sports-minimal"
+  },
+  "typography": {
+    "intensity": "high",
+    "title_words": [
+      1,
+      5
+    ],
+    "editorial_titles_per_30s": 5,
+    "title_zone_y": [
+      252,
+      420
+    ],
+    "impact_font": "numbers and the hook"
+  },
+  "photo": {
+    "allowed": true,
+    "rules": "Only AUTHORISED assets from the manifest (rights: owned|licensed|club-provided). Otherwise a typographic card. Parallax of separated layers, no auto zoom."
+  },
+  "three_d": {
+    "usage": "accent",
+    "rules": "3D only for a quick tactical aside (<= 4 s)."
+  },
+  "music": {
+    "policy": "energetic bed, hits on story changes",
+    "ducking_db": 8,
+    "voice_margin_db": 9,
+    "swells_max": 3,
+    "ending": "sting on CTA"
+  },
+  "sfx": {
+    "events_per_40s": [
+      6,
+      10
+    ],
+    "strong_impacts_max": 2,
+    "risers_max": 2,
+    "library": "template/public/sfx/e2a/"
+  },
+  "colour": {
+    "base": "navy",
+    "accent": "gold",
+    "team_colours": "only inside a team card, never for subtitles",
+    "error": "red never (no defence errors in news)"
+  },
+  "components": {
+    "sp": [
+      "sp.money-card",
+      "sp.stat-card",
+      "sp.score-card",
+      "sp.record-card",
+      "sp.compare-bars",
+      "sp.map-pin",
+      "sp.date-stamp"
+    ],
+    "ty": [
+      "ty.kinetic-number",
+      "ty.headline",
+      "ty.name-card"
+    ],
+    "ph": [
+      "ph.parallax-layers",
+      "ph.mask-reveal"
+    ],
+    "tr": [
+      "tr.type-wipe",
+      "tr.map-to-place",
+      "tr.scoreboard-flip",
+      "tr.ball-wipe"
+    ],
+    "sb": [
+      "sb.weekly-report"
+    ],
+    "au": [
+      "au.sound-events"
+    ],
+    "tc": [
+      "tc.marker"
+    ],
+    "3d": []
+  },
+  "never": [
+    "ball-bounce or sneaker/crowd SFX (owner rule 2)",
+    "text or graphics over ball, players, rim, faces or the advantage",
+    "red for anything other than a defence error",
+    "invented stats or numbers without a source",
+    "the old white logo, a redrawn or distorted logo",
+    "silence longer than 2.9 s",
+    "split-screen of two gameplay views",
+    "automatic photo zooms (max 1-2 motivated pushes per video, each with push.why)",
+    "coloured / karaoke subtitle words in the default look",
+    "neon glows, generic gradients, glass, gradient text, hard offset shadows, emoji icons",
+    "a photo without an authorised manifest entry",
+    "a number without a source line",
+    "more than one transition family change per story"
+  ],
+  "audio": {
+    "narrator": "Nathaniel continuous take (rule 1, rule 8)",
+    "loudness_lufs": -14,
+    "loudness_tol_lu": 1,
+    "true_peak_max_dbtp": -1
+  },
+  "sources": [
+    "CLAUDE.md rules 4, 10, 12, 13",
+    "produccion/E2A_ELITE_SPORTS_EDITING_STANDARD.md"
+  ],
+  "schema": "mds-profile/1"
+}

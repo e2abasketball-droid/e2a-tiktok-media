@@ -1,0 +1,200 @@
+{
+  "id": "creative-studio",
+  "name": "E2A Creative Studio (B2B / client concepts)",
+  "description": "Premium concept pieces for clubs, academies and partners. Palette may be re-skinned per client (Palette prop); fictional brands carry a 'concept' disclaimer.",
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1"
+  ],
+  "duration_s": [
+    15,
+    45
+  ],
+  "framework": "PROMISE > PROOF > OFFER > CTA",
+  "pacing": {
+    "avg_shot_s": [
+      1.8,
+      3.5
+    ],
+    "max_silence_s": 2.9,
+    "hook_s": 2.5,
+    "freeze_s": [
+      0.6,
+      1.2
+    ],
+    "slowmo_rate": [
+      0.5,
+      0.8
+    ]
+  },
+  "motion": {
+    "personality": "standard",
+    "ease": {
+      "enter": "enter",
+      "exit": "exit",
+      "move": "move"
+    },
+    "dur_scale": 1.0,
+    "durations": [
+      "quick",
+      "std",
+      "slow"
+    ],
+    "overshoot": "settle on logos/numbers"
+  },
+  "density": {
+    "max_simultaneous_animated": 3,
+    "max_tactical_overlays": 1,
+    "min_gap_s": 0.6,
+    "max_elements_complex": 2,
+    "emotional_gap_scale": 1.3,
+    "max_titles_on_screen": 1,
+    "max_elements_per_10s": 3,
+    "repeat_window_s": 20
+  },
+  "transitions": {
+    "allowed": [
+      "tr.shape-morph",
+      "tr.animated-mask",
+      "tr.type-wipe",
+      "tr.logo-reveal",
+      "tr.light-sweep",
+      "tr.layer-slide",
+      "tr.parallax",
+      "tr.object-wipe",
+      "tr.split-reveal",
+      "tr.seamless-zoom",
+      "tr.perspective-3d",
+      "tr.camera-3d",
+      "tr.team-color",
+      "tr.light-reveal",
+      "tr.type-match-cut",
+      "tr.ball-wipe"
+    ],
+    "forbidden": [
+      "tr.texture-wipe",
+      "tr.whip-pan",
+      "tr.scoreboard-flip"
+    ],
+    "per_minute_max": 8,
+    "pattern_interrupt_max_per_10s": 1,
+    "notes": "Pick ONE transition family per piece and repeat it; client logo only with written permission.",
+    "discouraged": [
+      "tr.ball-match-cut",
+      "tr.through-player",
+      "tr.court-lines",
+      "tr.speed-ramp",
+      "tr.real-to-3d",
+      "tr.photo-to-video",
+      "tr.tactical-to-real",
+      "tr.silhouette",
+      "tr.map-to-place",
+      "tr.freeze-frame",
+      "tr.loop-circle"
+    ]
+  },
+  "subtitles": {
+    "style": "commercial-premium",
+    "position_y": 1290,
+    "max_lines": 2,
+    "fallback": "sports-minimal"
+  },
+  "typography": {
+    "intensity": "medium",
+    "title_words": [
+      1,
+      6
+    ],
+    "editorial_titles_per_30s": 4,
+    "title_zone_y": [
+      252,
+      420
+    ],
+    "impact_font": "one word per piece"
+  },
+  "photo": {
+    "allowed": true,
+    "rules": "Client-provided or owned assets with rights recorded in the manifest."
+  },
+  "three_d": {
+    "usage": "accent",
+    "rules": "3D court / logo stages allowed if render cost budget fits."
+  },
+  "music": {
+    "policy": "licensed / owned bed, brand sting",
+    "ducking_db": 8,
+    "voice_margin_db": 9,
+    "swells_max": 2,
+    "ending": "logo sting"
+  },
+  "sfx": {
+    "events_per_40s": [
+      5,
+      10
+    ],
+    "strong_impacts_max": 2,
+    "risers_max": 2,
+    "library": "template/public/sfx/e2a/"
+  },
+  "colour": {
+    "base": "client Palette or E2A navy/gold",
+    "error": "red only for defence errors even for clients"
+  },
+  "components": {
+    "ty": [
+      "ty.headline",
+      "ty.kinetic-number",
+      "ty.type-wipe"
+    ],
+    "ph": [
+      "ph.parallax-layers",
+      "ph.mask-reveal"
+    ],
+    "3d": [
+      "3d.logo-stage",
+      "3d.court-scene"
+    ],
+    "sp": [
+      "sp.stat-card",
+      "sp.compare-bars"
+    ],
+    "tr": [
+      "tr.shape-morph",
+      "tr.logo-reveal",
+      "tr.light-sweep"
+    ],
+    "sb": [
+      "sb.commercial-premium"
+    ],
+    "au": [
+      "au.sound-events"
+    ],
+    "tc": []
+  },
+  "never": [
+    "ball-bounce or sneaker/crowd SFX (owner rule 2)",
+    "text or graphics over ball, players, rim, faces or the advantage",
+    "red for anything other than a defence error",
+    "invented stats or numbers without a source",
+    "the old white logo, a redrawn or distorted logo",
+    "silence longer than 2.9 s",
+    "split-screen of two gameplay views",
+    "automatic photo zooms (max 1-2 motivated pushes per video, each with push.why)",
+    "coloured / karaoke subtitle words in the default look",
+    "neon glows, generic gradients, glass, gradient text, hard offset shadows, emoji icons",
+    "a real third-party brand without permission",
+    "fictional client without 'concept' disclaimer"
+  ],
+  "audio": {
+    "narrator": "Nathaniel continuous take (rule 1, rule 8)",
+    "loudness_lufs": -14,
+    "loudness_tol_lu": 1,
+    "true_peak_max_dbtp": -1
+  },
+  "sources": [
+    "motion-system/CONVENTIONS.md rules 2, 8",
+    "CLAUDE.md rule 4"
+  ],
+  "schema": "mds-profile/1"
+}

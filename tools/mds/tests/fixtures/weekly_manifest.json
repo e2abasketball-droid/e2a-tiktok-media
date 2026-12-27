@@ -1,0 +1,6 @@
+{"note": "FICTIONAL fixture manifest (no real people, no real files)",
+ "assets": [
+  {"id": "pa-photo", "kind": "photo", "subject": "Player A", "file": "fixtures/none.jpg", "rights": "club-provided"},
+  {"id": "cc-photo", "kind": "photo", "subject": "Club C", "file": "fixtures/none2.jpg", "rights": "unknown"},
+  {"id": "cb-logo", "kind": "logo", "subject": "Club B", "file": "fixtures/none3.png", "rights": "licensed"}
+ ]}
