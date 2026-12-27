@@ -1,0 +1,2303 @@
+[
+ {
+  "id": "sp.scoreboard",
+  "module": "sports",
+  "name": "Scoreboard",
+  "description": "Two-team scoreboard: centre-out reveal, score count-up, period and deterministic running game clock.",
+  "purpose": "Show the live/final score of a game.",
+  "file": "template/src/mds/sports/scores.tsx",
+  "export": "Scoreboard",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 66,
+   "still": "motion-system/showcase/sports/sp.scoreboard.jpg"
+  },
+  "params": [
+   {
+    "name": "home",
+    "type": "Team & {score}",
+    "default": "required",
+    "desc": "home team"
+   },
+   {
+    "name": "away",
+    "type": "Team & {score}",
+    "default": "required",
+    "desc": "away team"
+   },
+   {
+    "name": "period",
+    "type": "string",
+    "default": "Q4",
+    "desc": "period label"
+   },
+   {
+    "name": "clock",
+    "type": "number",
+    "default": "none",
+    "desc": "clock seconds"
+   },
+   {
+    "name": "clockRunning",
+    "type": "boolean",
+    "default": false,
+    "desc": "runs down in real time"
+   },
+   {
+    "name": "final",
+    "type": "boolean",
+    "default": false,
+    "desc": "winner in gold"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "weekly results",
+   "game recap hook"
+  ],
+  "avoid_for": [
+   "over gameplay near the ball"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.shot-clock",
+  "module": "sports",
+  "name": "Shot clock",
+  "description": "24 s ring + digits; whole seconds >=5 s, tenths below; deterministic countdown with stop value and speed.",
+  "purpose": "Teach timing: late-clock decisions, 14 s resets.",
+  "file": "template/src/mds/sports/scores.tsx",
+  "export": "ShotClock",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 154,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "start",
+    "type": "number",
+    "default": 24,
+    "desc": "seconds at inAt"
+   },
+   {
+    "name": "stopAt",
+    "type": "number",
+    "default": 0,
+    "desc": "clock stops here"
+   },
+   {
+    "name": "speed",
+    "type": "number",
+    "default": 1,
+    "desc": "clock s per real s"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "tactical explainers about time",
+   "rule explainers"
+  ],
+  "avoid_for": [
+   "decoration without a timing point"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.result-card",
+  "module": "sports",
+  "name": "Result card",
+  "description": "Final result card: two rows stagger in, winner score in gold, optional note line.",
+  "purpose": "Close a game story.",
+  "file": "template/src/mds/sports/scores.tsx",
+  "export": "ResultCard",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 233,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "home",
+    "type": "Team & {score}",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "away",
+    "type": "Team & {score}",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "status",
+    "type": "string",
+    "default": "FINAL",
+    "desc": ""
+   },
+   {
+    "name": "context",
+    "type": "string",
+    "default": "",
+    "desc": ""
+   },
+   {
+    "name": "note",
+    "type": "string",
+    "default": "",
+    "desc": "only real"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "weekly results"
+  ],
+  "avoid_for": [
+   "live games"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.score-timeline",
+  "module": "sports",
+  "name": "Score timeline",
+  "description": "Score progression chart; two lines draw on with heads, quarter guides, final values land.",
+  "purpose": "Show how a game swung.",
+  "file": "template/src/mds/sports/scores.tsx",
+  "export": "ScoreTimeline",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 318,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "home",
+    "type": "Team & {points:[min,score][]}",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "away",
+    "type": "Team & {points}",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "minutes",
+    "type": "number",
+    "default": 40,
+    "desc": "FIBA 40 / NBA 48"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "recaps",
+   "comeback stories"
+  ],
+  "avoid_for": [
+   "fewer than 4 data points"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.player-compare",
+  "module": "sports",
+  "name": "Player compare",
+  "description": "Two players, mirrored bars; the leader of each row in gold, the other neutral white (never red/green); lowerIsBetter rows.",
+  "purpose": "Compare two players at a glance.",
+  "file": "template/src/mds/sports/stats.tsx",
+  "export": "PlayerCompare",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 409,
+   "still": "motion-system/showcase/sports/sp.player-compare.jpg"
+  },
+  "params": [
+   {
+    "name": "a",
+    "type": "{name,meta,number}",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "b",
+    "type": "{name,meta,number}",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "rows",
+    "type": "CompareRow[]",
+    "default": "required",
+    "desc": "3-5 rows"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "matchup previews",
+   "learn comparisons"
+  ],
+  "avoid_for": [
+   "more than 5 rows on 9:16"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.stat-bars",
+  "module": "sports",
+  "name": "Stat bars",
+  "description": "Horizontal bar chart with staggered rows, count-up values and one highlighted bar.",
+  "purpose": "Rank a stat.",
+  "file": "template/src/mds/sports/stats.tsx",
+  "export": "StatBars",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 489,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "rows",
+    "type": "{label,value}[]",
+    "default": "required",
+    "desc": "<=6"
+   },
+   {
+    "name": "highlight",
+    "type": "number",
+    "default": "none",
+    "desc": "row index"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "leaders",
+   "team stats"
+  ],
+  "avoid_for": [
+   "values of different units"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.standings",
+  "module": "sports",
+  "name": "Standings / StatTable",
+  "description": "Table with configurable columns, rank, team marks, row stagger and a highlighted row.",
+  "purpose": "League table / ranked stats.",
+  "file": "template/src/mds/sports/stats.tsx",
+  "export": "Standings",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 569,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "rows",
+    "type": "StandingsRow[]",
+    "default": "required",
+    "desc": "<=8 on 9:16"
+   },
+   {
+    "name": "columns",
+    "type": "TableColumn[]",
+    "default": "W,L",
+    "desc": ""
+   },
+   {
+    "name": "highlight",
+    "type": "number",
+    "default": "none",
+    "desc": ""
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "weekly standings"
+  ],
+  "avoid_for": [
+   "more than 8 rows on 9:16"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.percent-ring",
+  "module": "sports",
+  "name": "Percent ring",
+  "description": "Ring fills to a percentage with centred count-up; optional reference tick only when given.",
+  "purpose": "One efficiency number.",
+  "file": "template/src/mds/sports/stats.tsx",
+  "export": "PercentRing",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 656,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "value",
+    "type": "number",
+    "default": "required",
+    "desc": "0..100"
+   },
+   {
+    "name": "detail",
+    "type": "string",
+    "default": "",
+    "desc": "made/att"
+   },
+   {
+    "name": "reference",
+    "type": "{value,label}",
+    "default": "none",
+    "desc": "only real"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "shooting splits"
+  ],
+  "avoid_for": [
+   "several rings at once"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.percent-bar",
+  "module": "sports",
+  "name": "Percent bar",
+  "description": "Horizontal percentage bar with label, value count-up and optional reference marker.",
+  "purpose": "Percent in a list or lower third.",
+  "file": "template/src/mds/sports/stats.tsx",
+  "export": "PercentBar",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 656,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "value",
+    "type": "number",
+    "default": "required",
+    "desc": "0..100"
+   },
+   {
+    "name": "reference",
+    "type": "{value,label}",
+    "default": "none",
+    "desc": "only real"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "free-throw %, usage"
+  ],
+  "avoid_for": [
+   "values over 100"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.record-badge",
+  "module": "sports",
+  "name": "Record badge",
+  "description": "Seal with drawn double ring, number landing with settle, scope and label; previous record optional.",
+  "purpose": "Celebrate a verified record.",
+  "file": "template/src/mds/sports/stats.tsx",
+  "export": "RecordBadge",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 739,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "value",
+    "type": "number|string",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "scope",
+    "type": "string",
+    "default": "RECORD",
+    "desc": ""
+   },
+   {
+    "name": "previous",
+    "type": "string",
+    "default": "",
+    "desc": "only real"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "records, milestones"
+  ],
+  "avoid_for": [
+   "unverified records"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.performance-radar",
+  "module": "sports",
+  "name": "Performance radar",
+  "description": "5-6 axis radar, polygon grows from centre, values at axes, optional dashed comparison.",
+  "purpose": "Profile a player's strengths.",
+  "file": "template/src/mds/sports/stats.tsx",
+  "export": "PerformanceRadar",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1186,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "axes",
+    "type": "RadarAxis[]",
+    "default": "required",
+    "desc": "5-6"
+   },
+   {
+    "name": "compare",
+    "type": "{label,values}",
+    "default": "none",
+    "desc": ""
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "player profiles",
+   "scouting"
+  ],
+  "avoid_for": [
+   "invented ratings presented as real"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.money-magnitude",
+  "module": "sports",
+  "name": "Money magnitude",
+  "description": "Big money count-up (compact + full), with unit squares or reference bar ONLY when given in props.",
+  "purpose": "Make an amount tangible.",
+  "file": "template/src/mds/sports/money.tsx",
+  "export": "MoneyMagnitude",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 829,
+   "still": "motion-system/showcase/sports/sp.money-magnitude.jpg"
+  },
+  "params": [
+   {
+    "name": "amount",
+    "type": "number",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "currency",
+    "type": "EUR|AUD|USD|GBP",
+    "default": "EUR",
+    "desc": ""
+   },
+   {
+    "name": "unit",
+    "type": "{amount,label}",
+    "default": "none",
+    "desc": "square size"
+   },
+   {
+    "name": "reference",
+    "type": "{amount,label}",
+    "default": "none",
+    "desc": "only real"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "contracts, budgets"
+  ],
+  "avoid_for": [
+   "guessed comparisons"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.contract-card",
+  "module": "sports",
+  "name": "Contract card",
+  "description": "Team-colour band wipe, player, total value count-up, years, computed average per year, status.",
+  "purpose": "Contract news.",
+  "file": "template/src/mds/sports/money.tsx",
+  "export": "ContractCard",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 918,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "player",
+    "type": "string",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "team",
+    "type": "Team",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "amount",
+    "type": "number",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "years",
+    "type": "number",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "status",
+    "type": "string",
+    "default": "OFFICIAL",
+    "desc": "say REPORTED when not official"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "weekly signings"
+  ],
+  "avoid_for": [
+   "rumours shown as official"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.transfer-card",
+  "module": "sports",
+  "name": "Transfer card",
+  "description": "From-club and to-club colour blocks with travelling arrow; fee optional (never guessed).",
+  "purpose": "Transfers / signings.",
+  "file": "template/src/mds/sports/money.tsx",
+  "export": "TransferCard",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1006,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "player",
+    "type": "string",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "from",
+    "type": "Team",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "to",
+    "type": "Team",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "fee",
+    "type": "number",
+    "default": "none",
+    "desc": "omit if unknown"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "weekly transfers"
+  ],
+  "avoid_for": [
+   "club logos without authorisation"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.shot-chart",
+  "module": "sports",
+  "name": "Shot chart",
+  "description": "Half court in FIBA metres (basket up, core HalfCourtSVG), made/missed markers pop in order, zone splits row or on-court chips.",
+  "purpose": "Show where a player scores.",
+  "file": "template/src/mds/sports/court.tsx",
+  "export": "ShotChart",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1097,
+   "still": "motion-system/showcase/sports/sp.shot-chart.jpg"
+  },
+  "params": [
+   {
+    "name": "shots",
+    "type": "{x,y,made}[]",
+    "default": "required",
+    "desc": "metres"
+   },
+   {
+    "name": "zones",
+    "type": "ShotZone[]",
+    "default": "[]",
+    "desc": "row if no x/y"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "player profiles",
+   "learn shooting"
+  ],
+  "avoid_for": [
+   "full-court data"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.player-tag",
+  "module": "sports",
+  "name": "Player tag",
+  "description": "Small attachable label: dot pops, leader line draws, chip (number, name, position) slides out.",
+  "purpose": "Identify a player on a diagram or frame.",
+  "file": "template/src/mds/sports/court.tsx",
+  "export": "PlayerTag",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1265,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "anchor",
+    "type": "{x,y}",
+    "default": "required",
+    "desc": "px in parent"
+   },
+   {
+    "name": "side",
+    "type": "left|right|up-left|up-right",
+    "default": "up-right",
+    "desc": ""
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "tactical diagrams",
+   "freeze frames"
+  ],
+  "avoid_for": [
+   "over faces or the ball (use core/layout.placeAvoiding)"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.team-intro",
+  "module": "sports",
+  "name": "Team intro",
+  "description": "Full-frame diagonal team-colour wipe, crest slot (authorised image) or monogram, name reveal, subtitle.",
+  "purpose": "Introduce a team.",
+  "file": "template/src/mds/sports/people.tsx",
+  "export": "TeamIntro",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1345,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "team",
+    "type": "Team",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "subtitle",
+    "type": "string",
+    "default": "",
+    "desc": ""
+   },
+   {
+    "name": "line",
+    "type": "string",
+    "default": "",
+    "desc": "only real"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "team tours",
+   "previews"
+  ],
+  "avoid_for": [
+   "mid tactical explanation"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.player-card",
+  "module": "sports",
+  "name": "Player card",
+  "description": "Photo slot (vertical mask reveal, no zoom; silhouette when no photo) + number, name, position, 3-4 stats.",
+  "purpose": "Introduce a player.",
+  "file": "template/src/mds/sports/people.tsx",
+  "export": "PlayerCard",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1432,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "name",
+    "type": "string",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "photo",
+    "type": "string",
+    "default": "none",
+    "desc": "authorised staticFile"
+   },
+   {
+    "name": "stats",
+    "type": "{label,value}[]",
+    "default": "required",
+    "desc": "3-4"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "profiles",
+   "signings"
+  ],
+  "avoid_for": [
+   "unlicensed photos"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.competition-compare",
+  "module": "sports",
+  "name": "Competition compare",
+  "description": "Two competitions side by side (text labels only); differences in gold, equal rows say SAME; per-row SAMPLE flag. Ships FIBA_NBA_RULES (real values).",
+  "purpose": "Rule / league comparisons.",
+  "file": "template/src/mds/sports/people.tsx",
+  "export": "CompetitionCompare",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1538,
+   "still": "motion-system/showcase/sports/sp.competition-compare.jpg"
+  },
+  "params": [
+   {
+    "name": "a",
+    "type": "string",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "b",
+    "type": "string",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "rows",
+    "type": "RuleRow[]",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "learn rules",
+   "Europe vs NBA"
+  ],
+  "avoid_for": [
+   "uncertain values without sample:true"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.timeline",
+  "module": "sports",
+  "name": "Timeline",
+  "description": "Milestones: line draws, dots land as reached; vertical on 9:16, horizontal on 16:9.",
+  "purpose": "Career / club history.",
+  "file": "template/src/mds/sports/people.tsx",
+  "export": "Timeline",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1632,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "items",
+    "type": "{date,title,text}[]",
+    "default": "required",
+    "desc": "3-6"
+   },
+   {
+    "name": "highlight",
+    "type": "number",
+    "default": "none",
+    "desc": ""
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "stories, pathways"
+  ],
+  "avoid_for": [
+   "more than 6 items on 9:16"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.world-map",
+  "module": "sports",
+  "name": "World map",
+  "description": "Natural Earth land (public domain) in Natural Earth I projection centred on the route; great-circle arcs draw on with a travelling dot; pins + safe-zone-aware labels; haversine distance count-up.",
+  "purpose": "Show a journey (Sydney -> Barcelona).",
+  "file": "template/src/mds/sports/geo.tsx",
+  "export": "WorldMap",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1745,
+   "still": "motion-system/showcase/sports/sp.world-map.jpg"
+  },
+  "params": [
+   {
+    "name": "stops",
+    "type": "{name,at:[lon,lat],sub}[]",
+    "default": "required",
+    "desc": ">=2"
+   },
+   {
+    "name": "fitBox",
+    "type": "Box",
+    "default": "middle",
+    "desc": "route fits here"
+   },
+   {
+    "name": "readout",
+    "type": "card|none",
+    "default": "card",
+    "desc": "distance"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 130,
+   "min": 90,
+   "max": 240,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "E2A bridge stories",
+   "player journeys"
+  ],
+  "avoid_for": [
+   "exact flight distances (it is great-circle)"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "medium",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "sp.location-card",
+  "module": "sports",
+  "name": "Location card / CityPin",
+  "description": "Regional map crop, pin drops with one ripple, city, country, coordinates and facts.",
+  "purpose": "Place a city.",
+  "file": "template/src/mds/sports/geo.tsx",
+  "export": "LocationCard",
+  "preview": {
+   "composition": "MdsSportsGallery",
+   "frame": 1842,
+   "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+  },
+  "params": [
+   {
+    "name": "name",
+    "type": "string",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "at",
+    "type": "[lon,lat]",
+    "default": "required",
+    "desc": ""
+   },
+   {
+    "name": "facts",
+    "type": "{label,value}[]",
+    "default": "[]",
+    "desc": "only real"
+   },
+   {
+    "name": "inAt",
+    "type": "number",
+    "default": 0,
+    "desc": "entrance frame (relative to Sequence)"
+   },
+   {
+    "name": "outAt",
+    "type": "number",
+    "default": "none",
+    "desc": "frame fully gone"
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "default": "design width",
+    "desc": "px; every metric scales"
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "default": "E2A_PALETTE",
+    "desc": "client re-skin"
+   },
+   {
+    "name": "source",
+    "type": "string",
+    "default": "",
+    "desc": "data source footer"
+   },
+   {
+    "name": "sample",
+    "type": "boolean",
+    "default": false,
+    "desc": "shows SAMPLE DATA tag"
+   }
+  ],
+  "duration": {
+   "default": 90,
+   "min": 45,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Enters at inAt with EASE.enter (rise/reveal), holds, exits before outAt with EASE.exit (~70% of entrance).",
+  "use_for": [
+   "team tours",
+   "academy locations"
+  ],
+  "avoid_for": [
+   "invented facts"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "medium",
+   "ms_per_frame": 43.0
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/sports_format.test.mjs",
+   "gallery render + visual review of stills"
+  ],
+  "status": "candidate"
+ }
+]
