@@ -89,7 +89,8 @@ def build(anim, tier=None):
     # ------------------------------------------------------------------ STOP AND CORRECT
     m = E.M
     e, stop = m['pass1'], m['STOP']
-    er = L.see(E, ['O1', 'O2', 'X2', 'X5'], [e - 0.6, e, e + 0.5], 40, 66, 32, (0.05, 0.07, 0.34, 0.25))
+    er = L.see(E, ['O1', 'X2'], [e - 0.5, e, e + 0.3], 40, 76, 32, (0.07, 0.2, 0.36, 0.24))
+    er2 = L.see(R, ['O1', 'O2', 'X2'], [p + 0.3, p + 0.6], 46, 72, 32, (0.05, 0.08, 0.36, 0.25))      # the right rep: the camera then goes with the pass to the open man
     L.shot('early', 22.52, E, e - 0.98, [('run', 20, 1.0)], er, 'tactical', 'the error: the ball leaves, both defenders are still at home', push=0.03, floor=[ring(['O1'], 'error', 23.42, 24.05)], people=NOQ, allow=free)
     L.panel(22.56, 24.04, 'Error', 'Pass too early', tone='error')
     st = L.see(E, [coach], [stop + 0.3, stop + 1.0], -58, 84, 34, (0.24, 0.24, 0.42, 0.14))
@@ -105,12 +106,12 @@ def build(anim, tier=None):
     L.shot('reset', 28.54, E, stop + 2.35, [('run', 20, 1.0)], tk, 'social', 'the coach shows the place where the defender has to be drawn', legs=[(0, 2.0, tk2)], allow=free)
     L.panel(28.6, 30.36, 'Reset · correct', 'Commit first')
     m = R.M
-    L.shot('again', 30.4, R, 5.01, [('run', 20, 1.0)], er, 'tactical', 'the same camera, the right decision: he keeps the ball until #4 comes', push=0.03, floor=[ring(['X2'], 'defender', 31.6, 32.45), ring(['O2'], 'open', 32.5, 33.5)], again='the rep again, corrected', people=NOQ, allow=free)
+    L.shot('again', 30.4, R, 5.35, [('run', p, 0.84), ('run', 20, 1.0)], er, 'tactical', 'the same camera, the right decision: he keeps the ball until #4 comes', legs=[(2.0, 2.75, er2)], push=0.03, floor=[ring(['X2'], 'defender', 31.6, 32.45), ring(['O2'], 'open', 32.5, 33.5)], again='the rep again, corrected', people=NOQ, allow=['speed', *free])
     L.panel(30.44, 33.44, 'Correct the timing', 'Commit, then pass', tone='good', size=74)
 
     # ------------------------------------------------------------------ PROGRESSION
     mk = m['MAKE']
-    L.shot('finish', 33.52, R, mk - 1.55, [('run', 20, 1.0)], None, 'social', 'the rep ends with a lay-up; the shot starts the next phase', run=run(['O3'], [(0, 58), (2.2, 40)], [(0, 74)], [(0, 38)], safe=(0.26, 0.04, 0.3, 0.2), rim=True), allow=free)
+    L.shot('finish', 33.52, R, mk - 1.42, [('run', 20, 1.0)], None, 'social', 'the rep ends with a lay-up; the shot starts the next phase', run=run(['O3'], [(0, 58), (2.2, 40)], [(0, 74)], [(0, 38)], safe=(0.26, 0.04, 0.3, 0.2), rim=True), allow=free)
     L.panel(34.3, 35.84, 'Progression', '3v2 into 2v1')
     s = C.M['start']
     bird = L.see(C, ['O2', 'O5', 'X1'], [0.7], 36, 46, 34, (0.05, 0.05, 0.36, 0.26))
