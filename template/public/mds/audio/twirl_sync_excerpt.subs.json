@@ -1,0 +1,412 @@
+{
+ "meta": {
+  "tool": "mds_subs.py v1",
+  "fps": 30,
+  "cfg": {
+   "max_line": 32,
+   "max_lines": 2,
+   "pause_break": 0.25,
+   "min_dur": 0.8,
+   "max_cps": 17.0,
+   "hold": 0.15,
+   "gap": 0.06666666666666667,
+   "orphan_merge_gap": 0.6,
+   "min_group_chars": 10
+  },
+  "source_words": "template/public/mds/audio/twirl_words_aligned.json",
+  "offset": 0.0,
+  "window": [
+   0.0,
+   14.45
+  ],
+  "script": null
+ },
+ "groups": [
+  {
+   "id": 0,
+   "start": 0.313,
+   "end": 2.182,
+   "from_f": 9,
+   "to_f": 65,
+   "lines": [
+    "Everyone watches the shooter."
+   ],
+   "text": "Everyone watches the shooter.",
+   "words": [
+    {
+     "text": "Everyone",
+     "start": 0.313,
+     "end": 0.782,
+     "emph": false
+    },
+    {
+     "text": "watches",
+     "start": 0.916,
+     "end": 1.295,
+     "emph": false
+    },
+    {
+     "text": "the",
+     "start": 1.362,
+     "end": 1.474,
+     "emph": false
+    },
+    {
+     "text": "shooter.",
+     "start": 1.563,
+     "end": 2.032,
+     "emph": true
+    }
+   ],
+   "cps": 15.52,
+   "flags": [],
+   "emphasis": {
+    "index": 3,
+    "word": "shooter.",
+    "kind": "key_noun"
+   }
+  },
+  {
+   "id": 1,
+   "start": 2.403,
+   "end": 3.807,
+   "from_f": 72,
+   "to_f": 114,
+   "lines": [
+    "That's the mistake."
+   ],
+   "text": "That's the mistake.",
+   "words": [
+    {
+     "text": "That's",
+     "start": 2.403,
+     "end": 2.747,
+     "emph": false
+    },
+    {
+     "text": "the",
+     "start": 2.796,
+     "end": 2.87,
+     "emph": false
+    },
+    {
+     "text": "mistake.",
+     "start": 2.944,
+     "end": 3.657,
+     "emph": true
+    }
+   ],
+   "cps": 13.53,
+   "flags": [],
+   "emphasis": {
+    "index": 2,
+    "word": "mistake.",
+    "kind": "key_noun"
+   }
+  },
+  {
+   "id": 2,
+   "start": 4.098,
+   "end": 5.839,
+   "from_f": 123,
+   "to_f": 175,
+   "lines": [
+    "This is the twirl action."
+   ],
+   "text": "This is the twirl action.",
+   "words": [
+    {
+     "text": "This",
+     "start": 4.098,
+     "end": 4.385,
+     "emph": false
+    },
+    {
+     "text": "is",
+     "start": 4.518,
+     "end": 4.628,
+     "emph": false
+    },
+    {
+     "text": "the",
+     "start": 4.673,
+     "end": 4.783,
+     "emph": false
+    },
+    {
+     "text": "twirl",
+     "start": 4.849,
+     "end": 5.181,
+     "emph": true
+    },
+    {
+     "text": "action.",
+     "start": 5.291,
+     "end": 5.689,
+     "emph": false
+    }
+   ],
+   "cps": 14.36,
+   "flags": [],
+   "emphasis": {
+    "index": 3,
+    "word": "twirl",
+    "kind": "key_noun"
+   }
+  },
+  {
+   "id": 3,
+   "start": 5.944,
+   "end": 8.13,
+   "from_f": 178,
+   "to_f": 244,
+   "lines": [
+    "It starts like a regular",
+    "stagger screen,"
+   ],
+   "text": "It starts like a regular stagger screen,",
+   "words": [
+    {
+     "text": "It",
+     "start": 5.944,
+     "end": 6.027,
+     "emph": false
+    },
+    {
+     "text": "starts",
+     "start": 6.13,
+     "end": 6.419,
+     "emph": false
+    },
+    {
+     "text": "like",
+     "start": 6.481,
+     "end": 6.605,
+     "emph": false
+    },
+    {
+     "text": "a",
+     "start": 6.667,
+     "end": 6.749,
+     "emph": false
+    },
+    {
+     "text": "regular",
+     "start": 6.811,
+     "end": 7.121,
+     "emph": false
+    },
+    {
+     "text": "stagger",
+     "start": 7.245,
+     "end": 7.514,
+     "emph": true
+    },
+    {
+     "text": "screen,",
+     "start": 7.596,
+     "end": 7.906,
+     "emph": false
+    }
+   ],
+   "cps": 17.84,
+   "flags": [
+    "fast_speech"
+   ],
+   "emphasis": {
+    "index": 5,
+    "word": "stagger",
+    "kind": "key_noun"
+   }
+  },
+  {
+   "id": 4,
+   "start": 8.197,
+   "end": 9.927,
+   "from_f": 246,
+   "to_f": 298,
+   "lines": [
+    "but instead of using",
+    "both screens,"
+   ],
+   "text": "but instead of using both screens,",
+   "words": [
+    {
+     "text": "but",
+     "start": 8.197,
+     "end": 8.256,
+     "emph": false
+    },
+    {
+     "text": "instead",
+     "start": 8.296,
+     "end": 8.592,
+     "emph": false
+    },
+    {
+     "text": "of",
+     "start": 8.631,
+     "end": 8.71,
+     "emph": false
+    },
+    {
+     "text": "using",
+     "start": 8.789,
+     "end": 9.006,
+     "emph": false
+    },
+    {
+     "text": "both",
+     "start": 9.145,
+     "end": 9.362,
+     "emph": false
+    },
+    {
+     "text": "screens,",
+     "start": 9.441,
+     "end": 9.776,
+     "emph": true
+    }
+   ],
+   "cps": 19.07,
+   "flags": [
+    "fast_speech"
+   ],
+   "emphasis": {
+    "index": 5,
+    "word": "screens,",
+    "kind": "key_noun"
+   }
+  },
+  {
+   "id": 5,
+   "start": 9.994,
+   "end": 12.053,
+   "from_f": 300,
+   "to_f": 362,
+   "lines": [
+    "the shooter curls",
+    "toward the basket."
+   ],
+   "text": "the shooter curls toward the basket.",
+   "words": [
+    {
+     "text": "the",
+     "start": 9.994,
+     "end": 10.092,
+     "emph": false
+    },
+    {
+     "text": "shooter",
+     "start": 10.152,
+     "end": 10.448,
+     "emph": true
+    },
+    {
+     "text": "curls",
+     "start": 10.606,
+     "end": 10.961,
+     "emph": false
+    },
+    {
+     "text": "toward",
+     "start": 11.02,
+     "end": 11.257,
+     "emph": false
+    },
+    {
+     "text": "the",
+     "start": 11.297,
+     "end": 11.376,
+     "emph": false
+    },
+    {
+     "text": "basket.",
+     "start": 11.415,
+     "end": 11.889,
+     "emph": false
+    }
+   ],
+   "cps": 17.0,
+   "flags": [],
+   "emphasis": {
+    "index": 1,
+    "word": "shooter",
+    "kind": "key_noun"
+   }
+  },
+  {
+   "id": 6,
+   "start": 12.458,
+   "end": 14.517,
+   "from_f": 374,
+   "to_f": 436,
+   "lines": [
+    "Watch the first",
+    "screener's defender."
+   ],
+   "text": "Watch the first screener's defender.",
+   "words": [
+    {
+     "text": "Watch",
+     "start": 12.458,
+     "end": 12.627,
+     "emph": false
+    },
+    {
+     "text": "the",
+     "start": 12.691,
+     "end": 12.797,
+     "emph": false
+    },
+    {
+     "text": "first",
+     "start": 12.882,
+     "end": 13.093,
+     "emph": false
+    },
+    {
+     "text": "screener's",
+     "start": 13.178,
+     "end": 13.517,
+     "emph": true
+    },
+    {
+     "text": "defender.",
+     "start": 13.559,
+     "end": 14.025,
+     "emph": false
+    }
+   ],
+   "cps": 17.0,
+   "flags": [],
+   "emphasis": {
+    "index": 3,
+    "word": "screener's",
+    "kind": "key_noun"
+   }
+  }
+ ],
+ "report": {
+  "n_groups": 7,
+  "max_cps": 19.07,
+  "min_dur": 1.404,
+  "max_line_chars": 29,
+  "flagged": [
+   {
+    "id": 3,
+    "flags": [
+     "fast_speech"
+    ],
+    "text": "It starts like a regular stagger screen,"
+   },
+   {
+    "id": 4,
+    "flags": [
+     "fast_speech"
+    ],
+    "text": "but instead of using both screens,"
+   }
+  ]
+ }
+}

@@ -1,0 +1,796 @@
+{
+ "words": [
+  {
+   "text": "Everyone",
+   "start": 0.313,
+   "end": 0.782,
+   "type": "word"
+  },
+  {
+   "text": "watches",
+   "start": 0.916,
+   "end": 1.295,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.362,
+   "end": 1.474,
+   "type": "word"
+  },
+  {
+   "text": "shooter.",
+   "start": 1.563,
+   "end": 2.032,
+   "type": "word"
+  },
+  {
+   "text": "That's",
+   "start": 2.403,
+   "end": 2.747,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.796,
+   "end": 2.87,
+   "type": "word"
+  },
+  {
+   "text": "mistake.",
+   "start": 2.944,
+   "end": 3.657,
+   "type": "word"
+  },
+  {
+   "text": "This",
+   "start": 4.098,
+   "end": 4.385,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 4.518,
+   "end": 4.628,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 4.673,
+   "end": 4.783,
+   "type": "word"
+  },
+  {
+   "text": "twirl",
+   "start": 4.849,
+   "end": 5.181,
+   "type": "word"
+  },
+  {
+   "text": "action.",
+   "start": 5.291,
+   "end": 5.689,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 5.944,
+   "end": 6.027,
+   "type": "word"
+  },
+  {
+   "text": "starts",
+   "start": 6.13,
+   "end": 6.419,
+   "type": "word"
+  },
+  {
+   "text": "like",
+   "start": 6.481,
+   "end": 6.605,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 6.667,
+   "end": 6.749,
+   "type": "word"
+  },
+  {
+   "text": "regular",
+   "start": 6.811,
+   "end": 7.121,
+   "type": "word"
+  },
+  {
+   "text": "stagger",
+   "start": 7.245,
+   "end": 7.514,
+   "type": "word"
+  },
+  {
+   "text": "screen,",
+   "start": 7.596,
+   "end": 7.906,
+   "type": "word"
+  },
+  {
+   "text": "but",
+   "start": 8.197,
+   "end": 8.256,
+   "type": "word"
+  },
+  {
+   "text": "instead",
+   "start": 8.296,
+   "end": 8.592,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 8.631,
+   "end": 8.71,
+   "type": "word"
+  },
+  {
+   "text": "using",
+   "start": 8.789,
+   "end": 9.006,
+   "type": "word"
+  },
+  {
+   "text": "both",
+   "start": 9.145,
+   "end": 9.362,
+   "type": "word"
+  },
+  {
+   "text": "screens,",
+   "start": 9.441,
+   "end": 9.776,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 9.994,
+   "end": 10.092,
+   "type": "word"
+  },
+  {
+   "text": "shooter",
+   "start": 10.152,
+   "end": 10.448,
+   "type": "word"
+  },
+  {
+   "text": "curls",
+   "start": 10.606,
+   "end": 10.961,
+   "type": "word"
+  },
+  {
+   "text": "toward",
+   "start": 11.02,
+   "end": 11.257,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 11.297,
+   "end": 11.376,
+   "type": "word"
+  },
+  {
+   "text": "basket.",
+   "start": 11.415,
+   "end": 11.889,
+   "type": "word"
+  },
+  {
+   "text": "Watch",
+   "start": 12.458,
+   "end": 12.627,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 12.691,
+   "end": 12.797,
+   "type": "word"
+  },
+  {
+   "text": "first",
+   "start": 12.882,
+   "end": 13.093,
+   "type": "word"
+  },
+  {
+   "text": "screener's",
+   "start": 13.178,
+   "end": 13.517,
+   "type": "word"
+  },
+  {
+   "text": "defender.",
+   "start": 13.559,
+   "end": 14.025,
+   "type": "word"
+  },
+  {
+   "text": "If",
+   "start": 14.698,
+   "end": 14.783,
+   "type": "word"
+  },
+  {
+   "text": "he",
+   "start": 14.825,
+   "end": 14.909,
+   "type": "word"
+  },
+  {
+   "text": "helps",
+   "start": 14.952,
+   "end": 15.184,
+   "type": "word"
+  },
+  {
+   "text": "inside,",
+   "start": 15.227,
+   "end": 15.734,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 15.966,
+   "end": 16.051,
+   "type": "word"
+  },
+  {
+   "text": "screener",
+   "start": 16.093,
+   "end": 16.453,
+   "type": "word"
+  },
+  {
+   "text": "turns,",
+   "start": 16.537,
+   "end": 16.939,
+   "type": "word"
+  },
+  {
+   "text": "uses",
+   "start": 17.043,
+   "end": 17.336,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 17.377,
+   "end": 17.483,
+   "type": "word"
+  },
+  {
+   "text": "second",
+   "start": 17.588,
+   "end": 17.881,
+   "type": "word"
+  },
+  {
+   "text": "screen,",
+   "start": 17.965,
+   "end": 18.237,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 18.321,
+   "end": 18.384,
+   "type": "word"
+  },
+  {
+   "text": "creates",
+   "start": 18.468,
+   "end": 18.803,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 18.866,
+   "end": 18.95,
+   "type": "word"
+  },
+  {
+   "text": "shooting",
+   "start": 19.012,
+   "end": 19.348,
+   "type": "word"
+  },
+  {
+   "text": "opportunity.",
+   "start": 19.39,
+   "end": 20.039,
+   "type": "word"
+  },
+  {
+   "text": "If",
+   "start": 21.525,
+   "end": 21.586,
+   "type": "word"
+  },
+  {
+   "text": "he",
+   "start": 21.607,
+   "end": 21.689,
+   "type": "word"
+  },
+  {
+   "text": "stays",
+   "start": 21.75,
+   "end": 21.996,
+   "type": "word"
+  },
+  {
+   "text": "home,",
+   "start": 22.057,
+   "end": 22.323,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 22.528,
+   "end": 22.63,
+   "type": "word"
+  },
+  {
+   "text": "cutter",
+   "start": 22.712,
+   "end": 22.999,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 23.06,
+   "end": 23.162,
+   "type": "word"
+  },
+  {
+   "text": "attack",
+   "start": 23.203,
+   "end": 23.49,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 23.531,
+   "end": 23.613,
+   "type": "word"
+  },
+  {
+   "text": "rim.",
+   "start": 23.694,
+   "end": 23.94,
+   "type": "word"
+  },
+  {
+   "text": "Now",
+   "start": 24.694,
+   "end": 24.86,
+   "type": "word"
+  },
+  {
+   "text": "watch",
+   "start": 24.902,
+   "end": 25.047,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 25.11,
+   "end": 25.193,
+   "type": "word"
+  },
+  {
+   "text": "happen",
+   "start": 25.235,
+   "end": 25.546,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 25.588,
+   "end": 25.671,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 25.713,
+   "end": 25.754,
+   "type": "word"
+  },
+  {
+   "text": "real",
+   "start": 25.879,
+   "end": 26.108,
+   "type": "word"
+  },
+  {
+   "text": "NBA",
+   "start": 26.191,
+   "end": 26.544,
+   "type": "word"
+  },
+  {
+   "text": "game.",
+   "start": 26.628,
+   "end": 26.877,
+   "type": "word"
+  },
+  {
+   "text": "One",
+   "start": 27.283,
+   "end": 27.411,
+   "type": "word"
+  },
+  {
+   "text": "player",
+   "start": 27.475,
+   "end": 27.731,
+   "type": "word"
+  },
+  {
+   "text": "cuts",
+   "start": 27.817,
+   "end": 28.052,
+   "type": "word"
+  },
+  {
+   "text": "inside,",
+   "start": 28.094,
+   "end": 28.607,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 28.874,
+   "end": 28.995,
+   "type": "word"
+  },
+  {
+   "text": "other",
+   "start": 29.095,
+   "end": 29.296,
+   "type": "word"
+  },
+  {
+   "text": "uses",
+   "start": 29.397,
+   "end": 29.658,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 29.719,
+   "end": 29.819,
+   "type": "word"
+  },
+  {
+   "text": "second",
+   "start": 29.9,
+   "end": 30.161,
+   "type": "word"
+  },
+  {
+   "text": "screen",
+   "start": 30.241,
+   "end": 30.483,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 30.523,
+   "end": 30.603,
+   "type": "word"
+  },
+  {
+   "text": "create",
+   "start": 30.644,
+   "end": 30.925,
+   "type": "word"
+  },
+  {
+   "text": "separation.",
+   "start": 31.006,
+   "end": 31.649,
+   "type": "word"
+  },
+  {
+   "text": "Two",
+   "start": 32.311,
+   "end": 32.481,
+   "type": "word"
+  },
+  {
+   "text": "screens,",
+   "start": 32.579,
+   "end": 33.065,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 33.239,
+   "end": 33.43,
+   "type": "word"
+  },
+  {
+   "text": "threats.",
+   "start": 33.55,
+   "end": 34.052,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 34.273,
+   "end": 34.354,
+   "type": "word"
+  },
+  {
+   "text": "real",
+   "start": 34.497,
+   "end": 34.679,
+   "type": "word"
+  },
+  {
+   "text": "weapon",
+   "start": 34.761,
+   "end": 35.167,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 35.228,
+   "end": 35.33,
+   "type": "word"
+  },
+  {
+   "text": "deception.",
+   "start": 35.391,
+   "end": 36.061,
+   "type": "word"
+  },
+  {
+   "text": "Watch",
+   "start": 36.56,
+   "end": 36.728,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 36.792,
+   "end": 36.939,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 37.023,
+   "end": 37.15,
+   "type": "word"
+  },
+  {
+   "text": "more",
+   "start": 37.213,
+   "end": 37.381,
+   "type": "word"
+  },
+  {
+   "text": "time",
+   "start": 37.444,
+   "end": 37.718,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 37.802,
+   "end": 37.908,
+   "type": "word"
+  },
+  {
+   "text": "above",
+   "start": 37.971,
+   "end": 38.371,
+   "type": "word"
+  }
+ ],
+ "aligned_by": "mds_audio_sync.py",
+ "alignment": {
+  "word_scale": 1.105,
+  "word_offset_s": 0.12,
+  "word_alignment_jaccard": 0.6287,
+  "aligned_jaccard": 0.7959,
+  "phrase_alignment": {
+   "method": "phrase_dp",
+   "cost": 0.998,
+   "global_ratio": 1.0987,
+   "matches": [
+    {
+     "phrases": [
+      0,
+      1
+     ],
+     "segments": [
+      0,
+      1
+     ],
+     "stretch": 1.116
+    },
+    {
+     "phrases": [
+      1,
+      2
+     ],
+     "segments": [
+      1,
+      2
+     ],
+     "stretch": 1.229
+    },
+    {
+     "phrases": [
+      2,
+      3
+     ],
+     "segments": [
+      2,
+      3
+     ],
+     "stretch": 1.105
+    },
+    {
+     "phrases": [
+      3,
+      4
+     ],
+     "segments": [
+      3,
+      4
+     ],
+     "stretch": 1.033
+    },
+    {
+     "phrases": [
+      4,
+      5
+     ],
+     "segments": [
+      4,
+      6
+     ],
+     "stretch": 0.987
+    },
+    {
+     "phrases": [
+      5,
+      6
+     ],
+     "segments": [
+      6,
+      7
+     ],
+     "stretch": 1.059
+    },
+    {
+     "phrases": [
+      6,
+      7
+     ],
+     "segments": [
+      7,
+      9
+     ],
+     "stretch": 1.057
+    },
+    {
+     "phrases": [
+      7,
+      8
+     ],
+     "segments": [
+      9,
+      10
+     ],
+     "stretch": 1.048
+    },
+    {
+     "phrases": [
+      8,
+      9
+     ],
+     "segments": [
+      10,
+      12
+     ],
+     "stretch": 1.023
+    },
+    {
+     "phrases": [
+      9,
+      10
+     ],
+     "segments": [
+      12,
+      13
+     ],
+     "stretch": 1.04
+    },
+    {
+     "phrases": [
+      10,
+      11
+     ],
+     "segments": [
+      13,
+      14
+     ],
+     "stretch": 1.068
+    },
+    {
+     "phrases": [
+      11,
+      12
+     ],
+     "segments": [
+      14,
+      15
+     ],
+     "stretch": 1.005
+    },
+    {
+     "phrases": [
+      12,
+      13
+     ],
+     "segments": [
+      15,
+      16
+     ],
+     "stretch": 1.216
+    },
+    {
+     "phrases": [
+      13,
+      14
+     ],
+     "segments": [
+      16,
+      17
+     ],
+     "stretch": 1.196
+    },
+    {
+     "phrases": [
+      14,
+      15
+     ],
+     "segments": [
+      17,
+      18
+     ],
+     "stretch": 1.016
+    },
+    {
+     "phrases": [
+      15,
+      16
+     ],
+     "segments": [
+      18,
+      19
+     ],
+     "stretch": 1.053
+    }
+   ]
+  }
+ },
+ "source": "template/tactical/episodes/twirl/voice/stt-words-raw.json (Scribe STT of the raw take)",
+ "audio": "E2A_Twirl_Action_Voiceover.wav (delivered processed voice, project folder)"
+}

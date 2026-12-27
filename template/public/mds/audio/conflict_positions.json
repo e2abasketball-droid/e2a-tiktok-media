@@ -1,0 +1,134 @@
+{
+ "meta": {
+  "tool": "mds_subject_conflicts.py v1",
+  "frame": {
+   "w": 1080,
+   "h": 1920
+  },
+  "cfg": {
+   "font_px": 66.0,
+   "font_min": 56,
+   "max_w": 860,
+   "line_h": 1.12,
+   "char_w": 0.54,
+   "pad": 18,
+   "switch_penalty": 0.08,
+   "sample_dt": 0.06666666666666667,
+   "clean_eps": 0.0001
+  }
+ },
+ "groups": [
+  {
+   "id": 0,
+   "slot": "bottom",
+   "y": 1290,
+   "box": {
+    "x": 183.4,
+    "y": 1279.2,
+    "w": 713.2,
+    "h": 95.5
+   },
+   "cost": 0.0,
+   "cleared": true,
+   "covers": [],
+   "costs": {
+    "bottom": 0.0,
+    "top": 0.0,
+    "mid": 0.0
+   },
+   "default_conflict": false
+  },
+  {
+   "id": 1,
+   "slot": "bottom",
+   "y": 1290,
+   "box": {
+    "x": 92.0,
+    "y": 1279.2,
+    "w": 896.0,
+    "h": 92.9
+   },
+   "cost": 0.0,
+   "cleared": true,
+   "covers": [],
+   "costs": {
+    "bottom": 0.0,
+    "top": 0.0,
+    "mid": 2.5143
+   },
+   "default_conflict": false
+  },
+  {
+   "id": 2,
+   "slot": "mid",
+   "y": 1010,
+   "box": {
+    "x": 94.3,
+    "y": 999.2,
+    "w": 891.4,
+    "h": 169.4
+   },
+   "cost": 0.0,
+   "cleared": true,
+   "covers": [],
+   "costs": {
+    "bottom": 4.4514,
+    "top": 2.5164,
+    "mid": 0.0
+   },
+   "default_conflict": true
+  },
+  {
+   "id": 3,
+   "slot": "mid",
+   "y": 1010,
+   "box": {
+    "x": 165.6,
+    "y": 999.2,
+    "w": 748.8,
+    "h": 169.4
+   },
+   "cost": 0.0,
+   "cleared": true,
+   "covers": [],
+   "costs": {
+    "bottom": 4.5417,
+    "top": 2.4458,
+    "mid": 0.0
+   },
+   "default_conflict": true
+  },
+  {
+   "id": 4,
+   "slot": "bottom",
+   "y": 1290,
+   "box": {
+    "x": 201.2,
+    "y": 1279.2,
+    "w": 677.5,
+    "h": 169.4
+   },
+   "cost": 0.0,
+   "cleared": true,
+   "covers": [],
+   "costs": {
+    "bottom": 0.0,
+    "top": 3.5164,
+    "mid": 0.0
+   },
+   "default_conflict": false
+  }
+ ],
+ "report": {
+  "n_groups": 5,
+  "moved_from_default": 2,
+  "position_changes": 2,
+  "uncleared": [],
+  "default_conflicts": 2,
+  "slots": {
+   "bottom": 1290,
+   "top": 300,
+   "mid": 1010
+  }
+ }
+}

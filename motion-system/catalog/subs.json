@@ -1,0 +1,579 @@
+[
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.track",
+  "module": "subs",
+  "name": "SubtitleTrack",
+  "description": "Renders mds_subs.py phrase groups in any of the 8 styles; position per group from mds_subject_conflicts.py (positions / group.slot) or render-time subject avoidance; auto size 56-72 px; max 2 lines; safe zones.",
+  "purpose": "One subtitle component for every E2A format with one quality standard.",
+  "file": "template/src/mds/subs/SubtitleTrack.tsx",
+  "export": "SubtitleTrack",
+  "preview": {
+   "composition": "MdsSubtitleStyles",
+   "frame": 100,
+   "still": "motion-system/showcase/subs/sub.sports-minimal.jpg"
+  },
+  "params": [
+   {
+    "name": "data",
+    "type": "SubsData",
+    "default": null,
+    "desc": "output JSON of tools/mds/mds_subs.py"
+   },
+   {
+    "name": "styleId",
+    "type": "SubStyleId",
+    "default": "sports-minimal",
+    "desc": "one of 8 styles"
+   },
+   {
+    "name": "positions",
+    "type": "SubPosition[]",
+    "default": null,
+    "desc": "groups[] of mds_subject_conflicts.py output"
+   },
+   {
+    "name": "subjects",
+    "type": "SubjectTrack[]",
+    "default": null,
+    "desc": "render-time avoidance (same JSON as the tool)"
+   },
+   {
+    "name": "offset",
+    "type": "number",
+    "default": 0,
+    "desc": "seconds added to Sequence time"
+   },
+   {
+    "name": "speaker",
+    "type": "string",
+    "default": null,
+    "desc": "speaker tag (interview style)"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": null,
+   "max": null,
+   "unit": "follows the voice"
+  },
+  "in_out": "Per-style enter (fade/rise/mask/punch/blur/slow-fade), exit ~70 %.",
+  "use_for": [
+   "any narrated E2A video"
+  ],
+  "avoid_for": [
+   "editorial titles (use the type module)"
+  ],
+  "profiles": [
+   "all"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subs.py",
+   "tools/mds/tests/test_subject_conflicts.py"
+  ]
+ },
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.sports-minimal",
+  "module": "subs",
+  "name": "Sports Minimal",
+  "description": "Owner default E2A MINIMAL WHITE SUBTITLES: Inter 600 white, soft shadow, no plate, no colour, 0.1 s fade.",
+  "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+  "file": "template/src/mds/subs/styles.ts",
+  "export": "SUB_STYLES",
+  "preview": {
+   "composition": "MdsSubtitleStyles",
+   "frame": 100,
+   "still": "motion-system/showcase/subs/sub.sports-minimal.jpg"
+  },
+  "params": [
+   {
+    "name": "styleId",
+    "type": "SubStyleId",
+    "default": "sports-minimal",
+    "desc": "pass to <SubtitleTrack styleId=...>"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": 24,
+   "max": null,
+   "unit": "frames@30 per group (min 0.8 s, from the words)"
+  },
+  "in_out": "Group enters at its first word, leaves at its hold end; position fixed inside a group.",
+  "use_for": [
+   "every new E2A reel (default)",
+   "tactical / IQ reels",
+   "weekly"
+  ],
+  "avoid_for": [
+   "nothing: this is the default"
+  ],
+  "profiles": [
+   "tactical",
+   "weekly",
+   "stories",
+   "learn",
+   "coaching-lab",
+   "team-tours",
+   "creative-studio"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subs.py",
+   "MdsSubtitleStyles stills"
+  ]
+ },
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.documentary-cinematic",
+  "module": "subs",
+  "name": "Documentary Cinematic",
+  "description": "Semi-condensed warm white, calm 8-frame rise per line, no emphasis.",
+  "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+  "file": "template/src/mds/subs/styles.ts",
+  "export": "SUB_STYLES",
+  "preview": {
+   "composition": "MdsSubtitleStyles",
+   "frame": 415,
+   "still": "motion-system/showcase/subs/sub.documentary-cinematic.jpg"
+  },
+  "params": [
+   {
+    "name": "styleId",
+    "type": "SubStyleId",
+    "default": "sports-minimal",
+    "desc": "pass to <SubtitleTrack styleId=...>"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": 24,
+   "max": null,
+   "unit": "frames@30 per group (min 0.8 s, from the words)"
+  },
+  "in_out": "Group enters at its first word, leaves at its hold end; position fixed inside a group.",
+  "use_for": [
+   "Stories documentaries",
+   "emotional interviews over b-roll"
+  ],
+  "avoid_for": [
+   "fast tactical explanations"
+  ],
+  "profiles": [
+   "stories",
+   "team-tours"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subs.py",
+   "MdsSubtitleStyles stills"
+  ]
+ },
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.educational",
+  "module": "subs",
+  "name": "Educational",
+  "description": "Inter Tight 600; the single key term (from mds_subs emphasis) gets a gold underline that draws in. 16:9 aware.",
+  "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+  "file": "template/src/mds/subs/styles.ts",
+  "export": "SUB_STYLES",
+  "preview": {
+   "composition": "MdsSubtitleStyles",
+   "frame": 780,
+   "still": "motion-system/showcase/subs/sub.educational.jpg"
+  },
+  "params": [
+   {
+    "name": "styleId",
+    "type": "SubStyleId",
+    "default": "sports-minimal",
+    "desc": "pass to <SubtitleTrack styleId=...>"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": 24,
+   "max": null,
+   "unit": "frames@30 per group (min 0.8 s, from the words)"
+  },
+  "in_out": "Group enters at its first word, leaves at its hold end; position fixed inside a group.",
+  "use_for": [
+   "Learn masterclasses",
+   "Coaching Lab",
+   "rules explainers"
+  ],
+  "avoid_for": [
+   "hooks",
+   "emotional pieces"
+  ],
+  "profiles": [
+   "learn",
+   "coaching-lab"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subs.py",
+   "MdsSubtitleStyles stills"
+  ]
+ },
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.weekly-report",
+  "module": "subs",
+  "name": "Weekly Report",
+  "description": "Barlow Condensed caps, line mask reveal; only NUMBERS may turn gold.",
+  "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+  "file": "template/src/mds/subs/styles.ts",
+  "export": "SUB_STYLES",
+  "preview": {
+   "composition": "MdsSubtitleStyles",
+   "frame": 1045,
+   "still": "motion-system/showcase/subs/sub.weekly-report.jpg"
+  },
+  "params": [
+   {
+    "name": "styleId",
+    "type": "SubStyleId",
+    "default": "sports-minimal",
+    "desc": "pass to <SubtitleTrack styleId=...>"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": 24,
+   "max": null,
+   "unit": "frames@30 per group (min 0.8 s, from the words)"
+  },
+  "in_out": "Group enters at its first word, leaves at its hold end; position fixed inside a group.",
+  "use_for": [
+   "Weekly news reels",
+   "stat-heavy recaps"
+  ],
+  "avoid_for": [
+   "documentary calm pieces"
+  ],
+  "profiles": [
+   "weekly"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subs.py",
+   "MdsSubtitleStyles stills"
+  ]
+ },
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.kinetic-impact",
+  "module": "subs",
+  "name": "Kinetic Impact",
+  "description": "Condensed 800 caps, the group punches in (scale 1.07 -> 1), one key word larger in gold. All words appear together (no karaoke).",
+  "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+  "file": "template/src/mds/subs/styles.ts",
+  "export": "SUB_STYLES",
+  "preview": {
+   "composition": "MdsSubtitleStyles",
+   "frame": 1360,
+   "still": "motion-system/showcase/subs/sub.kinetic-impact.jpg"
+  },
+  "params": [
+   {
+    "name": "styleId",
+    "type": "SubStyleId",
+    "default": "sports-minimal",
+    "desc": "pass to <SubtitleTrack styleId=...>"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": 24,
+   "max": null,
+   "unit": "frames@30 per group (min 0.8 s, from the words)"
+  },
+  "in_out": "Group enters at its first word, leaves at its hold end; position fixed inside a group.",
+  "use_for": [
+   "hooks (first 3 s)",
+   "promo cut-downs"
+  ],
+  "avoid_for": [
+   "full tactical explanations",
+   "long narration"
+  ],
+  "profiles": [
+   "weekly",
+   "creative-studio"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subs.py",
+   "MdsSubtitleStyles stills"
+  ]
+ },
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.interview",
+  "module": "subs",
+  "name": "Interview",
+  "description": "Left-aligned, speaker tag in gold caps, gold hairline rule; for real recordings.",
+  "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+  "file": "template/src/mds/subs/styles.ts",
+  "export": "SUB_STYLES",
+  "preview": {
+   "composition": "MdsSubtitleStyles",
+   "frame": 1705,
+   "still": "motion-system/showcase/subs/sub.interview.jpg"
+  },
+  "params": [
+   {
+    "name": "styleId",
+    "type": "SubStyleId",
+    "default": "sports-minimal",
+    "desc": "pass to <SubtitleTrack styleId=...>"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": 24,
+   "max": null,
+   "unit": "frames@30 per group (min 0.8 s, from the words)"
+  },
+  "in_out": "Group enters at its first word, leaves at its hold end; position fixed inside a group.",
+  "use_for": [
+   "coach / player interviews",
+   "Team Tours testimonials"
+  ],
+  "avoid_for": [
+   "narrated TTS reels"
+  ],
+  "profiles": [
+   "team-tours",
+   "stories",
+   "coaching-lab"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subs.py",
+   "MdsSubtitleStyles stills"
+  ]
+ },
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.commercial-premium",
+  "module": "subs",
+  "name": "Commercial Premium",
+  "description": "Refined translucent navy plate with a deep-gold edge, blur-in, emphasis by weight only.",
+  "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+  "file": "template/src/mds/subs/styles.ts",
+  "export": "SUB_STYLES",
+  "preview": {
+   "composition": "MdsSubtitleStyles",
+   "frame": 2020,
+   "still": "motion-system/showcase/subs/sub.commercial-premium.jpg"
+  },
+  "params": [
+   {
+    "name": "styleId",
+    "type": "SubStyleId",
+    "default": "sports-minimal",
+    "desc": "pass to <SubtitleTrack styleId=...>"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": 24,
+   "max": null,
+   "unit": "frames@30 per group (min 0.8 s, from the words)"
+  },
+  "in_out": "Group enters at its first word, leaves at its hold end; position fixed inside a group.",
+  "use_for": [
+   "Creative Studio B2B",
+   "client deliverables over busy footage"
+  ],
+  "avoid_for": [
+   "E2A organic reels (owner default is no plate)"
+  ],
+  "profiles": [
+   "creative-studio"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subs.py",
+   "MdsSubtitleStyles stills"
+  ]
+ },
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.emotional-storytelling",
+  "module": "subs",
+  "name": "Emotional Storytelling",
+  "description": "Warm white, slow line-by-line fade (12 f, 6 f stagger), no emphasis.",
+  "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+  "file": "template/src/mds/subs/styles.ts",
+  "export": "SUB_STYLES",
+  "preview": {
+   "composition": "MdsSubtitleStyles",
+   "frame": 2305,
+   "still": "motion-system/showcase/subs/sub.emotional-storytelling.jpg"
+  },
+  "params": [
+   {
+    "name": "styleId",
+    "type": "SubStyleId",
+    "default": "sports-minimal",
+    "desc": "pass to <SubtitleTrack styleId=...>"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": 24,
+   "max": null,
+   "unit": "frames@30 per group (min 0.8 s, from the words)"
+  },
+  "in_out": "Group enters at its first word, leaves at its hold end; position fixed inside a group.",
+  "use_for": [
+   "legacy / tribute moments",
+   "story endings"
+  ],
+  "avoid_for": [
+   "information-dense segments"
+  ],
+  "profiles": [
+   "stories"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subs.py",
+   "MdsSubtitleStyles stills"
+  ]
+ },
+ {
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": null
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "status": "experimental",
+  "id": "sub.conflict-detector",
+  "module": "subs",
+  "name": "Subtitle conflict detector",
+  "description": "tools/mds/mds_subject_conflicts.py: per group ONE stable slot (bottom/top/mid) via Viterbi with switch penalty (hysteresis); reports groups no slot can clear. SubtitleTrack consumes the positions.",
+  "purpose": "Owner rule: text never covers ball, players, faces, rim or the advantage.",
+  "file": "template/src/mds/subs/SubtitleTrack.tsx",
+  "export": "SubtitleTrack",
+  "preview": {
+   "composition": "MdsSubtitleConflict",
+   "frame": 470,
+   "still": "motion-system/showcase/subs/sub.conflict-aware.jpg"
+  },
+  "params": [
+   {
+    "name": "subjects.json",
+    "type": "tracks[{id,kind,keys[{t,x,y,w,h}]}]",
+    "default": null,
+    "desc": "protected boxes over time"
+   }
+  ],
+  "duration": {
+   "default": null,
+   "min": null,
+   "max": null,
+   "unit": "per group"
+  },
+  "in_out": "No movement inside a group; changes only between groups.",
+  "use_for": [
+   "tactical reels with low action",
+   "real footage with tracked faces/ball"
+  ],
+  "avoid_for": [
+   "static talking heads (not needed)"
+  ],
+  "profiles": [
+   "tactical",
+   "learn",
+   "coaching-lab",
+   "stories"
+  ],
+  "tests": [
+   "tools/mds/tests/test_subject_conflicts.py",
+   "MdsSubtitleConflict stills"
+  ]
+ }
+]
