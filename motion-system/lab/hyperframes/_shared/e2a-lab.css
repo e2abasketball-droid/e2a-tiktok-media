@@ -1,0 +1,12 @@
+/* E2A MDS lab — fonts (local OFL copies in assets/fonts) + tokens as CSS variables. */
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/BarlowCondensed-700.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/BarlowCondensed-800.woff2') format('woff2'); font-weight: 800; }
+@font-face { font-family: 'Barlow Semi Condensed'; src: url('fonts/BarlowSemiCondensed-600.woff2') format('woff2'); font-weight: 600; }
+:root { --navy: #0B1C3D; --gold: #C9A24D; --gold-deep: #A9842F; --white: #FFFFFF; --mist: rgba(255,255,255,0.72);
+  --haze: rgba(255,255,255,0.42); --hairline: rgba(255,255,255,0.16);
+  --display: 'Barlow Condensed', sans-serif; --sub: 'Barlow Semi Condensed', sans-serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+.abs { position: absolute; }
+.tag { position: absolute; top: 262px; right: 150px; font-family: var(--sub); font-weight: 600; font-size: 26px;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--haze); }

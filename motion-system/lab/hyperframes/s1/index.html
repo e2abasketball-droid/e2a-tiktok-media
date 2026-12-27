@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/e2a-lab.js"></script>
+<link rel="stylesheet" href="assets/e2a-lab.css" />
+<!-- MDS lab (c) HyperFrames — S1 player presentation. Spec: motion-system/benchmarks/SCENES_SPEC.md -->
+<style>
+  #s1-num { left: 64px; top: 360px; font-family: var(--display); font-weight: 800; font-size: 280px; line-height: 1; color: var(--gold); }
+  #s1-portrait { left: 380px; top: 360px; width: 550px; height: 611px; object-fit: cover; }
+  #s1-rule { left: 64px; top: 1010px; height: 8px; width: 420px; background: var(--gold); transform-origin: 0 0; }
+  #s1-namebox { left: 64px; top: 1036px; height: 140px; overflow: hidden; }
+  #s1-name { font-family: var(--display); font-weight: 800; font-size: 140px; line-height: 1; color: var(--white); }
+  #s1-role { left: 64px; top: 1190px; font-family: var(--sub); font-weight: 600; font-size: 40px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+  .s1-stat { top: 1270px; }
+  .s1-v { font-family: var(--display); font-weight: 700; font-size: 86px; line-height: 1; color: var(--white); font-variant-numeric: tabular-nums; }
+  .s1-l { font-family: var(--sub); font-weight: 600; font-size: 30px; color: var(--mist); letter-spacing: 0.04em; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920" data-fps="30">
+  <div id="s1-stage" class="clip" data-start="0" data-duration="6" data-track-index="0" style="position:absolute;inset:0;background:var(--navy)">
+    <div class="tag">Sample data</div>
+    <div id="s1-grp" class="abs" style="inset:0">
+      <img id="s1-logo" class="abs" src="assets/e2a-logo-2026.png" style="left:64px;top:240px;height:100px;width:115px;object-fit:contain" />
+      <div id="s1-num" class="abs">07</div>
+      <img id="s1-portrait" class="abs" src="assets/portrait.jpg" />
+      <div id="s1-rule" class="abs"></div>
+      <div id="s1-namebox" class="abs"><div id="s1-name">ALFRED</div></div>
+      <div id="s1-role" class="abs">Founder · E2A Basketball</div>
+      <div id="s1-st0" class="abs s1-stat" style="left:64px"><div class="s1-v">12</div><div class="s1-l">YEARS COACHING</div></div>
+      <div id="s1-st1" class="abs s1-stat" style="left:344px"><div class="s1-v">2</div><div class="s1-l">COUNTRIES</div></div>
+      <div id="s1-st2" class="abs s1-stat" style="left:624px"><div class="s1-v">300+</div><div class="s1-l">PLAYERS</div></div>
+    </div>
+  </div>
+</div>
+<script>
+  const {EASE, T} = window.E2A;
+  const IN = {ease: EASE.enter, immediateRender: true};
+  const tl = gsap.timeline({paused: true});
+  tl.fromTo('#s1-logo', {opacity: 0}, {opacity: 1, duration: T(14), ...IN}, 0)
+    .fromTo('#s1-portrait', {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: T(18), ...IN}, 0)
+    .fromTo('#s1-num', {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: T(18), ...IN}, T(8))
+    .fromTo('#s1-rule', {scaleX: 0}, {scaleX: 1, duration: T(18), ...IN}, T(14))
+    .fromTo('#s1-name', {yPercent: 100}, {yPercent: 0, duration: T(18), ...IN}, T(20))
+    .fromTo('#s1-role', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: T(14), ...IN}, T(28));
+  [0, 1, 2].forEach((i) => tl.fromTo('#s1-st' + i, {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: T(14), ...IN}, T(36 + 3 * i)));
+  tl.fromTo('#s1-grp', {opacity: 1, y: 0}, {opacity: 0, y: -40, duration: T(13), ease: EASE.exit, immediateRender: false}, T(160));
+  window.__timelines['main'] = tl;
+</script>
+</body>
+</html>
