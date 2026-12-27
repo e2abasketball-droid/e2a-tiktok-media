@@ -141,7 +141,7 @@ def demo_cues(A, knots):
              props={'attackers': ['O2', 'O4'], 'defenders': ['X4'], 'label': '2v1'}),
         # the decision maker: attention ring from his HELP_PREPARATION, pulse when he reacts (help start), gone 0.7 s later
         dict(id='pulse', comp='ReactionPulse', anchor_in=('X4.HELP_PREPARATION', prep), anchor_out=('x4_help_start+0.7s', None), out_offset_s=0.7,
-             out_base=('x4_help_start', m['x4_help_start']), props={'player': 'X4', 'react': ('x4_help_start', m['x4_help_start']), 'label': 'HELPS'}),
+             out_base=('x4_help_start', m['x4_help_start']), props={'player': 'X4', 'react': ('x4_help_start', m['x4_help_start']), 'label': 'HELPS', 'preLabel': "SCREENER'S DEFENDER"}),
         # effect 1: his spot at the commitment frame stays as a ghost while he helps -> O4 is left alone
         dict(id='ghost', comp='BeforeAfterScreen', anchor_in=('x4_help_start', m['x4_help_start']), anchor_out=('x4_help_established', m['x4_help_established']),
              props={'ids': ['X4'], 't': m['twirl_curl_commitment_frame'], 'label': 'HIS SPOT'}),

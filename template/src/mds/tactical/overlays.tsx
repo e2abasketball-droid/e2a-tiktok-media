@@ -93,7 +93,7 @@ export const OpenSpace: React.FC<Win & {player?: string; radius?: number | 'near
         <circle cx={c[0]} cy={c[1]} r={R} fill={`url(#${id}g)`} />
         <circle cx={c[0]} cy={c[1]} r={R} fill="none" stroke={acc} strokeOpacity={0.7 * k} strokeWidth={STROKE.thin} strokeDasharray="2 9" strokeLinecap="round" />
       </g>
-      {label && <SvgLabel at={placeLabel(s, [c[0], c[1] - R], labelW(label), 34, [[-1, 0.6], [-1, -0.4], [0, 1], [0, -1]], 10)} text={`${label} ${near.toFixed(1)} M`} opacity={k} />}
+      {label && <SvgLabel at={placeLabel(s, c, labelW(label) + 70, 34, [[-1, 0.6], [-1, -0.4], [0, 1], [0, -1]], 44)} text={`${label} ${near.toFixed(1)} M`} opacity={k} />}
     </g>
   );
 };
@@ -381,7 +381,7 @@ export const DecisionFork: React.FC<Win & {player?: string; branches?: Branch[];
 
 // =====================================================================================================================
 // 12. ReactionPulse — calm attention ring on a defender; at `reactAt` (frames, relative) two rings expand = his reaction
-export const ReactionPulse: React.FC<Win & {player?: string; reactAt?: number; label?: string; tone?: 'neutral' | 'error'}> = ({inAt = 0, outAt = 90, player = 'X4', reactAt = 30, label = 'HELPS', tone = 'neutral', palette}) => {
+export const ReactionPulse: React.FC<Win & {player?: string; reactAt?: number; label?: string; preLabel?: string; tone?: 'neutral' | 'error'}> = ({inAt = 0, outAt = 90, player = 'X4', reactAt = 30, label = 'HELPS', preLabel, tone = 'neutral', palette}) => {
   const s = useSpace();
   const {f, k, visible} = useWin(inAt, outAt);
   if (!visible) return null;
@@ -398,6 +398,7 @@ export const ReactionPulse: React.FC<Win & {player?: string; reactAt?: number; l
     <g opacity={k}>
       <circle cx={c[0]} cy={c[1]} r={R * 1.55} fill="none" stroke={col} strokeWidth={STROKE.thin} strokeOpacity={0.95} />
       {pulses}
+      {preLabel && rel < 0 && <SvgLabel at={placeLabel(s, c, labelW(preLabel, 24), 30, [[0, 1], [-1, 0.5], [1, 0.5]], R + 24)} text={preLabel} opacity={ramp(f, inAt + 6, DUR.quick) * (1 - ramp(f, inAt + reactAt - 5, 5, 'exit'))} size={24} />}
       {label && rel >= 0 && <SvgLabel at={placeLabel(s, c, labelW(label), 32, [[-1, -0.5], [1, -0.5], [0, -1], [0, 1]], R + 26)} text={label} opacity={lk} size={26} />}
     </g>
   );
@@ -448,8 +449,9 @@ export const BeforeAfterScreen: React.FC<Win & {ids?: string[]; t?: number; labe
         const g = s.project(s.pos(id, t)), r = s.px(id);
         const d = dist(g, r);
         const def = isDef(id);
+        const gk = clamp01((d - R * 1.2) / (R * 1.2));
         return (
-          <g key={id}>
+          <g key={id} opacity={gk}>
             {d > R * 2.4 && (
               <>
                 <path d={pathD([lerpPt(g, r, (R * 1.2) / d), lerpPt(g, r, 1 - (R * 1.5) / d)])} stroke={C.white} strokeOpacity={0.7} strokeWidth={STROKE.thin} strokeDasharray="3 7" strokeLinecap="round" />

@@ -200,7 +200,7 @@ export const placeLabel = (s: TacticalSpaceT, anchor: Pt, w: number, h: number, 
         const dx = Math.max(box.x0 - p[0], 0, p[0] - box.x1), dy = Math.max(box.y0 - p[1], 0, p[1] - box.y1);
         clear = Math.min(clear, Math.hypot(dx, dy) - R);
       }
-      const out = box.x0 < 40 || box.x1 > frame.w - 40 || box.y0 < 230 || box.y1 > frame.h - 470 ? 200 : 0;
+      const out = box.x0 < 40 || box.x1 > frame.w - 40 || box.y0 < 230 || box.y1 > frame.h - 470 ? 5000 : 0;
       // clean placements (clearance >= 10 px) win; among them the preferred direction and the nearest distance
       const score = (clear >= 10 ? 1000 : clear * 5) - out - (di < prefer.length ? di * 3 : 30 + di) - extra * 0.5;
       if (score > best.score) best = {c, score};

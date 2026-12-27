@@ -105,7 +105,7 @@ const Slate: React.FC<{text: string; sub: string; inAt?: number; outAt: number}>
   const f = useCurrentFrame();
   const {k} = life(f, inAt, outAt, DUR.quick);
   return (
-    <div style={{position: 'absolute', left: 64, top: 150, opacity: k, display: 'flex', alignItems: 'baseline', gap: 14}}>
+    <div style={{position: 'absolute', left: 64, top: 64, opacity: k, display: 'flex', alignItems: 'baseline', gap: 14}}>
       <span style={{fontFamily: FONT.display, fontWeight: 800, fontSize: 44, color: C.gold, letterSpacing: TRACK.caps}}>{text}</span>
       <span style={{fontFamily: FONT.sub, fontWeight: 600, fontSize: 26, color: C.white, letterSpacing: TRACK.label, textTransform: 'uppercase', textShadow: '0 2px 8px rgba(6,17,42,0.9)'}}>{sub}</span>
     </div>
@@ -149,7 +149,7 @@ export const MdsDemoBTactical: React.FC<{beforeSrc?: string; showBefore?: boolea
           <TwirlReplay br={A} alt={TWIRL.branches.B} playAt={playAt} cues={D.cues} />
           <Slate text="AFTER" sub="same seconds · top view" outAt={DEMO_B.after} />
           <Subs subs={D.subtitles} />
-          <Logo h={54} style={{position: 'absolute', right: 170, top: 146, opacity: 0.9}} />
+          <Logo h={54} style={{position: 'absolute', right: 170, top: 60, opacity: 0.9}} />
         </Field>
         {showBefore && <Audio src={staticFile(beforeSrc)} />}
       </Sequence>
