@@ -255,10 +255,10 @@ class Reel(O.Reel):
             x1 = s(w1[0], a=w1[1]) if isinstance(w1, list) else (t(w1) if w1 in self.cut else s(w1, a=x0))
             big = key in ('first', 'second')
             L.append(H(Ti[key], x0 - 0.08, x1 - 0.05, A(104 if big else 66, 70 if big else 46, 0.5)))
-        for who, text, w0, w1 in S['labels']:
+        for who, text, w0, w1, *off in S['labels']:            # optional 5th item {"dx", "dy"} or {"auto": true}: where the label sits (default up-right)
             x0 = s(w0[0], a=w0[1]) if isinstance(w0, list) else s(w0)
             x1 = s(w1[0], a=w1[1]) if isinstance(w1, list) else s(w1, a=x0)
-            L.append({'type': 'callout', 't0': round(x0 - 0.1, 3), 't1': round(x1 - 0.1, 3), 'args': {'on': who, 'text': text, 'dx': 0.06, 'dy': -0.07}})
+            L.append({'type': 'callout', 't0': round(x0 - 0.1, 3), 't1': round(x1 - 0.1, 3), 'args': {'on': who, 'text': text, **({k: v for k, v in off[0].items() if k != 'auto'} if off and off[0].get('auto') else {'dx': 0.06, 'dy': -0.07, **(off[0] if off else {})})}})   # {"auto": true}: the engine finds the quietest spot
         e = S['end']
         L.append({'type': 'mark', 't0': round(e['mark'], 3), 't1': round(t('last'), 3), 'args': e.get('mark_args', {})})
         cues, a = [], 0.0

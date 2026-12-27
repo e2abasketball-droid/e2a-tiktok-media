@@ -55,6 +55,7 @@ Branch = media repo `claude/...` (short id = `project-thread-<id>`). Voice = nar
 |---|---|---|
 | Lithuania Horns double cut V001 (gev2 V3, 26 Dec) | branch wuofc6, `kit/SCREENER_THREAT.md`; `/mnt/project-files/tactical-studio/E2A_LITHUANIA_HORNS_DOUBLE_CUT/V001/` | UNPUB — owner said do not publish automatically |
 | Lithuania Horns double cut V002 (gev2 V3, 26 Dec: rebuilt play gev2-ltu2, continuous timeline, make shown) | branch wuofc6, `screenthreat2.py`, `tactics/screen_measure.py`; `.../E2A_LITHUANIA_HORNS_DOUBLE_CUT/V002/` | UNPUB — owner said do not publish automatically |
+| Lithuania Horns double cut V003 (gev2 V3, 27 Dec: plays gev2-ltu3-a/b, opt-in `chase`, 12-point two-read check, both reads animated) | branch wuofc6, `screenthreat3.py`, `tactics/tworead_check.py`; `.../E2A_LITHUANIA_HORNS_DOUBLE_CUT/V003/` | UNPUB — owner said do not publish automatically |
 | Comedy EP001 "And One Guy" V03 | branch mpg3sk @ 145f6e6; `/mnt/project-files/E2A_SPORTS/YOUTUBE_COMEDY/03_EPISODES/EP001_AND_ONE_GUY/` | IG+TT 442493135 + trial 442493162 **PUBLISHED (LIVE)**; not on YouTube |
 | Comedy EP002 "The Ball Hog" V01 30 s | mpg3sk @ 42c3430; `.../EP002_THE_BALL_HOG/` (metadata in youtube/) | UNPUB — owner: do not publish yet, no EP003 |
 | Inside Basketball (Barcelona real footage) reel + stories | branch vuu3q0 @ 445897d `liveaction/`; `/mnt/project-files/e2a-inside-basketball-production/` | UNPUB — waiting on consent + handle confirmation |

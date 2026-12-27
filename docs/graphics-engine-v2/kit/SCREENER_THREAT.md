@@ -83,3 +83,13 @@ pedía el brief. A tamaño de móvil el verde separa mejor que el blanco/azul ma
 dashed soft red = reaction, not error), `spaceReveal` (gold zone at the spot the helper left; radius = his distance minus r0, never over another defender), `ghostSpot`
 (footprint where a player stood). Measure a screen action before and after with `tools/gev2/tactics/screen_measure.py PLAY [PLAY2]`.
 Gotcha: `Branch.at` returns coach metres; floor painters take engine metres (x = -x).
+
+## V003 (26-27 Dec 2026): tactical accuracy, defensive reactions, two reads animated
+Plays `gev2-ltu3-a` (help stays -> pass to the screener) and `gev2-ltu3-b` (help switches -> pass to the first cutter), from `scenarios/base/gev2-ltu3.json` +
+`scenarios/ltu3/`. Identical up to the decision (3.39 s, 0.000 m difference). New opt-in coverage `chase` in `tactics/defense.py` (a defender follows a named
+attacker `behind` metres on the rim side or the far side, optional `lead`, `side`, `floor`, `vmax`, `brake`; a list of legs switches by `from`; a chaser that is
+behind never backs away from the rim). Defaults unchanged. Two-read check: `python3 tools/gev2/tactics/tworead_check.py A B --decision T --json out` (12 points
++ point 0 "same play until the decision"; V003 13/13 OK: screen still 0.60 s, X1 always behind the screener, smallest lead 0.58 m, cutters 2.6-3.0 m apart).
+Edit `pieces/screenthreat3.py` (+ `screenthreat3_audio.py`, story `stories/ltu-double-cut-v003.json`): one camera (DEC) for the decision and both reads, so the
+reads are compared in the same frame; marked rewind to the decision instant between A and B. Lessons: a path point behind the screener's shoulder makes the cutter
+go back and forth; waypoint speeds are caps only; a "had to wait" note turns a scenario into CHECK.

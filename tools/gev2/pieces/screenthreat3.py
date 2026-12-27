@@ -167,8 +167,8 @@ class Reel(ST.Reel):
         K = self.P('dive')
         ch = max(0.3, w('with') - 0.1)
         fl = [self.ring([c['screener']], 'handler', 0.0, 0.6, 0.0, 0.3),
-              self.route(c['screener'], M['dive.start'], self.dec + 0.6, 0.25, d, tail=5.0, i=0.15),
-              {'painter': 'chase', 'args': {'d': c['chaser'], 'o': c['screener'], 'number': False, 'open': False}, 'clip': [round(ch, 3), round(d, 3)], 'in': 0.25, 'out': 0.1}]
+              self.route(c['screener'], M['dive.start'], self.dec + 0.6, 0.25, d, tail=5.0, i=0.15)]
+        # the TRAILING DEFENDER callout marks #7 here (a chase painter on top would make three graphics at once)
         self.add('dive', K, T.moves(self.DIVE, [], d, push=0.003), 'tacticalV21', 'tactical', 'slow: #8 turns and runs straight at the rim, his gold way under his feet; #7 chases from behind and never gets level',
                  [{'ids': [c['screener'], c['chaser'], c['helper'], c['passer']], 't0': K[0][1], 't1': K[-1][1]}], floor=fl,
                  calm=[self.calm([c['screener'], c['chaser'], c['helper'], c['passer'], c['cutter']], 0.0, d + 0.3, 0.5)], look='tactical', allow=['line', 'angle', 'flight', 'replay'], again=AGAIN)
@@ -191,7 +191,6 @@ class Reel(ST.Reel):
               self.ring([c['screener']], 'open', round(cc(M['feed.catch']), 3), d, 0.15, 0.2)]
         self.add('opta', K, T.moves(self.DEC, [], d, push=0.003), 'tacticalV21', 'tactical', 'read A: #9 stays with #4, the window to #8 is open, the lob, the catch with #7 behind, the layup goes in',
                  [{'ids': [c['screener'], c['helper'], c['passer'], c['chaser']], 't0': K[0][1], 't1': K[-1][1]}], floor=fl,
-                 fx=[{'fx': 'trail', 'args': {}, 'clip': [round(cc(M['feed.release']), 3), round(cc(M['feed.catch']), 3)]}],
                  look='tactical', allow=['line', 'angle', 'flight', 'replay', 'contact'], again='read A starts from the frozen decision, same camera')
 
     def rewind2(self):
@@ -208,12 +207,11 @@ class Reel(ST.Reel):
         K = self.P('optb', M)
         cc = lambda t: clip_at(K, t)
         jump = self.S.get('jump', 3.62)
-        fl = [{'painter': 'helpPath', 'args': {'id': c['helper'], 'from': round(jump, 3), 'to': round(M['feed.catch'], 3)}, 'clip': [0.0, round(cc(M['feed.release']), 3)], 'in': 0.2, 'out': 0.2},
+        fl = [{'painter': 'helpPath', 'args': {'id': c['helper'], 'from': round(jump, 3), 'to': round(M['feed.catch'], 3)}, 'clip': [0.0, round(cc(M['feed.release']) - 0.45, 3)], 'in': 0.2, 'out': 0.2},   # gone before the pass window: two graphics at most
               {'painter': 'passWindow', 'args': {'a': c['passer'], 'b': c['cutter'], 'style': 'overhead', 'actual': True, 'hold': True}, 'clip': [round(cc(M['feed.release']) - 0.25, 3), round(cc(M['feed.catch']) + 0.1, 3)], 'in': 0.25, 'out': 0.15},
               self.ring([c['cutter']], 'open', round(cc(M['feed.catch']), 3), d, 0.15, 0.2)]
         self.add('optb', K, T.moves(self.DEC, [], d, push=0.003), 'tacticalV21', 'tactical', 'read B: #9 jumps to #8, #15 sees it, the window to #4 opens, the catch on the block, the layup goes in; #7 still behind #8',
                  [{'ids': [c['cutter'], c['helper'], c['passer'], c['screener']], 't0': K[0][1], 't1': K[-1][1]}], floor=fl,
-                 fx=[{'fx': 'trail', 'args': {}, 'clip': [round(cc(M['feed.release']), 3), round(cc(M['feed.catch']), 3)]}],
                  look='tactical', allow=['line', 'angle', 'flight', 'replay', 'contact'], again='read B starts from the same frozen decision, same camera')
         self.b = self.A
 

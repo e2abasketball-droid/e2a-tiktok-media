@@ -255,7 +255,7 @@
   ],
   [
    "X1",
-   "TRAILING DEFENDER",
+   "TRAILING DEFENDER ",
    [
     "with",
     17.2
@@ -263,7 +263,12 @@
    [
     "Suddenly,",
     19.0
-   ]
+   ],
+   {
+    "dx": -0.1,
+    "dy": -0.165,
+    "z": 1.0
+   }
   ]
  ],
  "titles": {
