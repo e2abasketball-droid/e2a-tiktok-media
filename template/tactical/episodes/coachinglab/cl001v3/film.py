@@ -106,7 +106,7 @@ def build(anim, tier=None):
 
     # ------------------------------------------------------------------ PROGRESSION
     mk = m['MAKE']
-    L.shot('finish', 33.52, R, mk - 1.75, [('run', 20, 1.0)], None, 'social', 'the rep ends with a lay-up; the shot starts the next phase', run=run(['O3'], [(0, 58), (2.2, 40)], [(0, 74)], [(0, 38)], safe=(0.26, 0.04, 0.3, 0.2), rim=True), allow=free)
+    L.shot('finish', 33.52, R, mk - 1.55, [('run', 20, 1.0)], None, 'social', 'the rep ends with a lay-up; the shot starts the next phase', run=run(['O3'], [(0, 58), (2.2, 40)], [(0, 74)], [(0, 38)], safe=(0.26, 0.04, 0.3, 0.2), rim=True), allow=free)
     L.panel(34.3, 35.84, 'Progression', '3v2 into 2v1')
     s = C.M['start']
     bird = L.see(C, ['O2', 'O5', 'X1'], [0.7], 36, 46, 34, (0.05, 0.05, 0.36, 0.26))
@@ -122,11 +122,11 @@ def build(anim, tier=None):
 
     # ------------------------------------------------------------------ TAKEAWAY
     q = C.M['MAKE']
-    L.shot('decide', 42.88, C, q - 2.75, [('run', 20, 1.0)], None, 'social', 'the 2v1 ends well: commit, pass, lay-up', run=run(['O2', 'O5', 'X1'], [(0, 44), (2.9, 26)], [(0, 70)], [(0, 36)], safe=(0.08, 0.08, 0.4, 0.2), rim=False), allow=free)
-    L.panel(44.36, 45.78, 'Takeaway', 'Coach the decision')
-    e1 = L.see(C, [coach], [q + 0.6, q + 1.6], 150, 82, 34, (0.1, 0.34, 0.4, 0.1))
-    e2 = L.see(C, [coach, 'O1'], [q + 1.0, q + 3.0], 160, 83, 36, (0.08, 0.08, 0.38, 0.14))
-    L.shot('end', 45.84, C, q + 0.25, [('run', 20, 1.0)], e1, 'social', 'the coach, the next three ready: the drill goes on', legs=[(0.2, 3.4, e2)], push=0.0, allow=free)
+    L.shot('decide', 42.88, C, q - 2.3, [('run', 20, 1.0)], None, 'social', 'the 2v1 ends well: commit, pass, lay-up', run=run(['O2', 'O5', 'X1'], [(0, 44), (2.9, 26)], [(0, 70)], [(0, 36)], safe=(0.08, 0.08, 0.4, 0.2), rim=False), allow=free)
+    L.panel(43.7, 45.78, 'Takeaway', 'Coach the decision')
+    e1 = L.see(C, [coach], [q + 1.0, q + 2.0], 150, 82, 34, (0.1, 0.34, 0.4, 0.1))
+    e2 = L.see(C, [coach, 'O1'], [q + 1.4, q + 3.4], 160, 83, 36, (0.08, 0.08, 0.38, 0.14))
+    L.shot('end', 45.84, C, q + 0.7, [('run', 20, 1.0)], e1, 'social', 'the coach, the next three ready: the drill goes on', legs=[(0.2, 3.4, e2)], push=0.0, allow=free)
     L.drill_title(45.95, END, 'E2A Coaching Lab', 'Save this drill')
     L.subtitles(SUBS)
     return L
