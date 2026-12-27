@@ -19,16 +19,16 @@ python3 tools/mds/mds_density.py sel.json --out plan.json     # exit 1 if the re
 ## 1. Triggers
 | Trigger | Detection | Proposal (if the profile has the module) | Prio |
 |---|---|---|---|
-| hook | words in the first `pacing.hook_s` (≈3 s), extended to the end of the phrase | `ty.hook-title` | 5 |
-| money | `€ $ A$ £` + number, `1.2 million euros`, `500k` | `sp.money-card` (else `ty.kinetic-number`), `needs_source` | 4 |
-| percent | `62%`, `40 percent` | `sp.stat-card`, `needs_source` | 4 |
-| score | `88-79`, `88:79`, `88 to 79` | `sp.score-card`, `needs_source` | 4 |
-| date | years, `March 3`, `3rd of March`, `2025-26` | `sp.date-stamp` | 2 |
-| record | record, all-time, career-high, historic, streak… | `sp.record-card`, `needs_source` | 3 |
-| place | gazetteer `motion-system/data/places.json` (163 places: Spain + Australia cities, EuroLeague cities, major countries, lat/lon, aliases). Ambiguous names (Perth, Newcastle, Georgia, Jordan…) need *in/at/from/to*; demonyms (*Spanish*) never pin | `sp.map-pin`; place change → `tr.map-to-place` | 3–4 |
-| name | manifest `subject`s + `--names` | **authorised** photo/cut-out asset → `ph.parallax-layers` (no auto zoom); otherwise `ty.name-card` with the reason (no asset / rights unknown / photos not allowed) | 3 |
-| comparison | vs, versus, compared to/with; *than/more/less/twice…* only with ≥ 2 numbers nearby | `sp.compare-bars` (numbers) / `ty.compare` | 2 |
-| tactical | screen, stagger, switch, help, rotation, zone, open, separation, closeout, drive, cut, curl, roll, kick, skip, 2v1, defender… | `tc.screen-tag`, `tc.coverage`, `tc.open-space`, `tc.route`, `tc.pass-lane`, `tc.closeout`, `tc.marker` (only if the profile has a tactical budget) | 3–4 |
+| hook | words in the first `pacing.hook_s` (≈3 s), extended to the end of the phrase | `ty.impact-title` | 5 |
+| money | `€ $ A$ £` + number, `1.2 million euros`, `500k` | `sp.money-magnitude` (else `ty.count-up-number`), `needs_source` | 4 |
+| percent | `62%`, `40 percent` | `sp.stat-bars`, `needs_source` | 4 |
+| score | `88-79`, `88:79`, `88 to 79` | `sp.result-card`, `needs_source` | 4 |
+| date | years, `March 3`, `3rd of March`, `2025-26` | `sp.timeline` | 2 |
+| record | record, all-time, career-high, historic, streak… | `sp.record-badge`, `needs_source` | 3 |
+| place | gazetteer `motion-system/data/places.json` (163 places: Spain + Australia cities, EuroLeague cities, major countries, lat/lon, aliases). Ambiguous names (Perth, Newcastle, Georgia, Jordan…) need *in/at/from/to*; demonyms (*Spanish*) never pin | `sp.location-card`; place change → `tr.map-to-place` | 3–4 |
+| name | manifest `subject`s + `--names` | **authorised** photo/cut-out asset → `ph.parallax` (no auto zoom); otherwise `ty.lockup` with the reason (no asset / rights unknown / photos not allowed) | 3 |
+| comparison | vs, versus, compared to/with; *than/more/less/twice…* only with ≥ 2 numbers nearby | `sp.player-compare` (numbers) / `sp.player-compare` | 2 |
+| tactical | screen, stagger, switch, help, rotation, zone, open, separation, closeout, drive, cut, curl, roll, kick, skip, 2v1, defender… | `tc.screen-advantage`, `tc.defensive-positions`, `tc.open-space`, `tc.drive-lane`, `tc.passing-lane`, `tc.reaction-pulse`, `tc.numbers-advantage` (only if the profile has a tactical budget) | 3–4 |
 | structure | "real NBA game" → `tr.tactical-to-real`; "from above / one more time" → `tr.camera-3d`; *Next / Meanwhile / Now / But…* → profile default transition | transition if allowed, else logged in `rejected` | 3 |
 | segments | **emotional** (lexicon ≥ 2 hits, or 1 hit + speech 20 % slower than median, or hits in consecutive sentences); **complex** (tactical terms + numbers + conditionals ≥ 0.45/s) | used by the density pass | — |
 

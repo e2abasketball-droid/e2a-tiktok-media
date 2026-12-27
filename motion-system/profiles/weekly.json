@@ -144,22 +144,22 @@
   },
   "components": {
     "sp": [
-      "sp.money-card",
-      "sp.stat-card",
-      "sp.score-card",
-      "sp.record-card",
-      "sp.compare-bars",
-      "sp.map-pin",
-      "sp.date-stamp"
+      "sp.money-magnitude",
+      "sp.stat-bars",
+      "sp.result-card",
+      "sp.record-badge",
+      "sp.player-compare",
+      "sp.location-card",
+      "sp.timeline"
     ],
     "ty": [
-      "ty.kinetic-number",
-      "ty.headline",
-      "ty.name-card"
+      "ty.count-up-number",
+      "ty.impact-title",
+      "ty.lockup"
     ],
     "ph": [
-      "ph.parallax-layers",
-      "ph.mask-reveal"
+      "ph.parallax",
+      "ph.transition"
     ],
     "tr": [
       "tr.type-wipe",
@@ -171,10 +171,10 @@
       "sb.weekly-report"
     ],
     "au": [
-      "au.sound-events"
+      "au.syncmap"
     ],
     "tc": [
-      "tc.marker"
+      "tc.numbers-advantage"
     ],
     "3d": []
   },

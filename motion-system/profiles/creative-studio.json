@@ -143,32 +143,32 @@
   },
   "components": {
     "ty": [
-      "ty.headline",
-      "ty.kinetic-number",
-      "ty.type-wipe"
+      "ty.impact-title",
+      "ty.count-up-number"
     ],
     "ph": [
-      "ph.parallax-layers",
-      "ph.mask-reveal"
+      "ph.parallax",
+      "ph.transition"
     ],
     "3d": [
-      "3d.logo-stage",
-      "3d.court-scene"
+      "3d.logo",
+      "3d.minicourt"
     ],
     "sp": [
-      "sp.stat-card",
-      "sp.compare-bars"
+      "sp.stat-bars",
+      "sp.player-compare"
     ],
     "tr": [
       "tr.shape-morph",
       "tr.logo-reveal",
-      "tr.light-sweep"
+      "tr.light-sweep",
+      "tr.type-wipe"
     ],
     "sb": [
       "sb.commercial-premium"
     ],
     "au": [
-      "au.sound-events"
+      "au.syncmap"
     ],
     "tc": []
   },

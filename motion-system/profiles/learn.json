@@ -144,33 +144,33 @@
   },
   "components": {
     "tc": [
-      "tc.marker",
-      "tc.route",
-      "tc.pass-lane",
-      "tc.coverage",
-      "tc.freeze-label",
-      "tc.measure"
+      "tc.numbers-advantage",
+      "tc.drive-lane",
+      "tc.passing-lane",
+      "tc.defensive-positions",
+      "tc.decision-fork",
+      "tc.distance-ruler"
     ],
     "ty": [
-      "ty.chapter-card",
-      "ty.concept-title",
-      "ty.step-list"
+      "ty.lockup",
+      "ty.line-reveal",
+      "ty.word-reveal"
     ],
     "sb": [
       "sb.educational"
     ],
     "3d": [
-      "3d.court-scene"
+      "3d.minicourt"
     ],
     "tr": [
       "tr.court-lines",
       "tr.camera-3d"
     ],
     "sp": [
-      "sp.compare-bars"
+      "sp.player-compare"
     ],
     "au": [
-      "au.sound-events"
+      "au.syncmap"
     ],
     "ph": []
   },

@@ -1,0 +1,4669 @@
+{
+ "schema": "mds-catalog-index/1",
+ "generated_by": "tools/mds/mds_catalog.py",
+ "count": 119,
+ "components": [
+  {
+   "id": "3d.basketball",
+   "module": "three",
+   "name": "Basketball 3D",
+   "status": "candidate",
+   "purpose": "Hero ball for intros, explainers, transitions.",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "Basketball3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "hooks",
+    "chapter cards"
+   ],
+   "avoid_for": [
+    "implying real ball physics",
+    "any bounce sound"
+   ],
+   "duration": {
+    "default": 75,
+    "min": 30,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 80,
+    "still": "motion-system/showcase/three/3d.basketball.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.camera-presets",
+   "module": "three",
+   "name": "Camera presets",
+   "status": "candidate",
+   "purpose": "Repeatable camera language for 3D shots.",
+   "file": "template/src/mds/three/stage.tsx",
+   "export": "cameraAt",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "all Stage3D shots"
+   ],
+   "avoid_for": [
+    "fast whip moves on CPU renders (motion blur not implemented)"
+   ],
+   "duration": {
+    "default": 75,
+    "min": 30,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 290,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.camera-presets.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.globe",
+   "module": "three",
+   "name": "Globe + travel arc",
+   "status": "candidate",
+   "purpose": "Australia <-> Spain bridge story, tours, travel.",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "Globe3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn",
+    "team-tours"
+   ],
+   "use_for": [
+    "team tours",
+    "E2A story intros"
+   ],
+   "avoid_for": [
+    "precise geography (no country shapes)"
+   ],
+   "duration": {
+    "default": 100,
+    "min": 60,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 790,
+    "still": "motion-system/showcase/three/3d.globe.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.jersey",
+   "module": "three",
+   "name": "Jersey 3D",
+   "status": "candidate",
+   "purpose": "Team / player identity, kit reveals (own or concept kits).",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "Jersey3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn",
+    "team-tours"
+   ],
+   "use_for": [
+    "team tours kits",
+    "concept kits (with disclaimer)"
+   ],
+   "avoid_for": [
+    "third-party club kits / logos"
+   ],
+   "duration": {
+    "default": 75,
+    "min": 45,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 300,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.jersey.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.logo",
+   "module": "three",
+   "name": "Logo 3D",
+   "status": "candidate",
+   "purpose": "Brand sting / end card in 3D.",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "Logo3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "outros",
+    "brand stings"
+   ],
+   "avoid_for": [
+    "distorting or recolouring the logo"
+   ],
+   "duration": {
+    "default": 80,
+    "min": 45,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 610,
+    "still": "motion-system/showcase/three/3d.logo.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.medal",
+   "module": "three",
+   "name": "Medal 3D",
+   "status": "candidate",
+   "purpose": "Achievements, academy milestones.",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "Medal3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "milestones",
+    "player awards"
+   ],
+   "avoid_for": [
+    "fake official medals"
+   ],
+   "duration": {
+    "default": 70,
+    "min": 45,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 225,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.medal.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.minicourt",
+   "module": "three",
+   "name": "Mini court 3D",
+   "status": "candidate",
+   "purpose": "Establishing / explainer object (not for plays).",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "MiniCourt3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "course intros",
+    "academy explainers"
+   ],
+   "avoid_for": [
+    "tactical plays (use t3d)"
+   ],
+   "duration": {
+    "default": 80,
+    "min": 45,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 380,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.minicourt.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.phone",
+   "module": "three",
+   "name": "Phone 3D",
+   "status": "candidate",
+   "purpose": "Show a reel / app / social post in context.",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "Phone3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "social CTAs",
+    "Creative Studio deliverables"
+   ],
+   "avoid_for": [
+    "fake third-party app UIs"
+   ],
+   "duration": {
+    "default": 75,
+    "min": 45,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 530,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.phone.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.scoreboard",
+   "module": "three",
+   "name": "Scoreboard 3D",
+   "status": "candidate",
+   "purpose": "Score moments with real data (or SAMPLE DATA tag).",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "Scoreboard3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn",
+    "weekly"
+   ],
+   "use_for": [
+    "weekly results with sourced data"
+   ],
+   "avoid_for": [
+    "invented scores without SAMPLE DATA tag"
+   ],
+   "duration": {
+    "default": 75,
+    "min": 45,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 455,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.scoreboard.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.stage",
+   "module": "three",
+   "name": "Studio stage",
+   "status": "candidate",
+   "purpose": "Consistent premium presentation for any 3D asset.",
+   "file": "template/src/mds/three/stage.tsx",
+   "export": "Stage3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "any 3D object shot"
+   ],
+   "avoid_for": [
+    "tactical plays (use t3d engines)"
+   ],
+   "duration": {
+    "default": 75,
+    "min": 45,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 145,
+    "still": "motion-system/showcase/three/3d.trophy.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.text",
+   "module": "three",
+   "name": "Extruded text 3D",
+   "status": "candidate",
+   "purpose": "Short impact words in 3D (motto, chapter names).",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "ExtrudedText3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "motto",
+    "chapter titles"
+   ],
+   "avoid_for": [
+    "long sentences",
+    "subtitles"
+   ],
+   "duration": {
+    "default": 80,
+    "min": 45,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 690,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/three/stills/3d.text.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "3d.trophy",
+   "module": "three",
+   "name": "Trophy 3D",
+   "status": "candidate",
+   "purpose": "Titles, awards, champions stories.",
+   "file": "template/src/mds/three/assets.tsx",
+   "export": "Trophy3D",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "award / title stories"
+   ],
+   "avoid_for": [
+    "real trophies' likeness (it is generic)"
+   ],
+   "duration": {
+    "default": 75,
+    "min": 45,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 461
+   },
+   "preview": {
+    "composition": "Mds3DGallery",
+    "frame": 160,
+    "still": "motion-system/showcase/three/3d.trophy.jpg"
+   },
+   "source": "motion-system/catalog/three.json"
+  },
+  {
+   "id": "au.syncmap",
+   "module": "audio",
+   "name": "Sync map analyser",
+   "status": "candidate",
+   "purpose": "Land visual events on the voice (and the music) without hand timing.",
+   "file": "template/src/mds/audio/useSyncCue.ts",
+   "export": "useSyncCue",
+   "profiles": [
+    "tactical",
+    "coaching-lab",
+    "weekly",
+    "stories",
+    "creative-studio",
+    "team-tours",
+    "learn"
+   ],
+   "use_for": [
+    "titles/stat reveals on the word",
+    "screen / basket graphics on the word",
+    "logo in/out"
+   ],
+   "avoid_for": [
+    "replacing editorial judgement: review cues in SyncMapView"
+   ],
+   "duration": {
+    "default": null,
+    "min": null,
+    "max": null,
+    "unit": "cue = instant (frame)"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 72.2
+   },
+   "preview": {
+    "composition": "MdsSyncMapDemo",
+    "frame": 345,
+    "still": "motion-system/showcase/audio/au.syncmap-demo.jpg"
+   },
+   "source": "motion-system/catalog/audio.json"
+  },
+  {
+   "id": "au.syncmap-view",
+   "module": "audio",
+   "name": "SyncMapView",
+   "status": "candidate",
+   "purpose": "Review and plan the edit against the audio.",
+   "file": "template/src/mds/audio/SyncMapView.tsx",
+   "export": "SyncMapView",
+   "profiles": [
+    "tactical",
+    "coaching-lab",
+    "weekly",
+    "stories",
+    "creative-studio",
+    "team-tours",
+    "learn"
+   ],
+   "use_for": [
+    "review renders",
+    "edit planning"
+   ],
+   "avoid_for": [
+    "published reels"
+   ],
+   "duration": {
+    "default": null,
+    "min": null,
+    "max": null,
+    "unit": "whole map"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 72.2
+   },
+   "preview": {
+    "composition": "MdsSyncMapDemo",
+    "frame": 300,
+    "still": "motion-system/showcase/audio/au.syncmap-view.jpg"
+   },
+   "source": "motion-system/catalog/audio.json"
+  },
+  {
+   "id": "au.voice-first-mix",
+   "module": "audio",
+   "name": "Voice-first mix automation",
+   "status": "experimental",
+   "purpose": "Repeatable voice-first mixes; compare treatments on the same stems.",
+   "file": "tools/mds/mds_mix.py",
+   "export": "mix_profile",
+   "profiles": [
+    "tactical",
+    "coaching-lab",
+    "weekly",
+    "stories",
+    "creative-studio",
+    "team-tours",
+    "learn"
+   ],
+   "use_for": [
+    "every narrated video with music"
+   ],
+   "avoid_for": [
+    "SFX placement (use tools/audio/e2a_sound_events.py)"
+   ],
+   "duration": {
+    "default": null,
+    "min": null,
+    "max": null,
+    "unit": "whole stem"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 72.2
+   },
+   "preview": {
+    "composition": "MdsSyncMapDemo",
+    "frame": 0,
+    "still": "motion-system/showcase/audio/au.syncmap-demo.jpg"
+   },
+   "source": "motion-system/catalog/audio.json"
+  },
+  {
+   "id": "lab.hf-clip-layer",
+   "module": "lab",
+   "name": "HyperFrames clip as a Remotion layer",
+   "status": "experimental",
+   "purpose": "Reuse an HTML/GSAP animation (outside designer, HyperFrames block) without porting it, keeping Remotion as the composer.",
+   "file": "template/src/mds/lab/HfLayer.tsx",
+   "export": "HfInRemotion",
+   "profiles": [
+    "creative-studio"
+   ],
+   "use_for": [
+    "existing HTML/GSAP animations",
+    "registry blocks rendered offline"
+   ],
+   "avoid_for": [
+    "anything that needs MDS tokens live, audio sync or edits per episode (port it to Remotion instead)"
+   ],
+   "duration": {
+    "default": 180,
+    "min": 1,
+    "max": 9000,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 20
+   },
+   "preview": {
+    "composition": "MdsLabHfInRemotion",
+    "frame": 130,
+    "still": "motion-system/showcase/lab/hf-in-remotion-f130.jpg"
+   },
+   "source": "motion-system/catalog/lab.json"
+  },
+  {
+   "id": "lab.tech-comparison-scenes",
+   "module": "lab",
+   "name": "Technology comparison scenes (S1 player, S2 stats, S3 type-wipe)",
+   "status": "experimental",
+   "purpose": "Evidence for motion-system/docs/17-tech-comparison.md; regression test for the GSAP bridge determinism.",
+   "file": "template/src/mds/lab/remotion/S2.tsx",
+   "export": "S2Remotion",
+   "profiles": [],
+   "use_for": [
+    "benchmarks",
+    "GSAP bridge regression"
+   ],
+   "avoid_for": [
+    "publishing (sample data, owner portrait not in repo)"
+   ],
+   "duration": {
+    "default": 180,
+    "min": 180,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 34
+   },
+   "preview": {
+    "composition": "MdsLabS2Remotion",
+    "frame": 120,
+    "still": "motion-system/showcase/lab/s2-contact.jpg"
+   },
+   "source": "motion-system/catalog/lab.json"
+  },
+  {
+   "id": "ph.archive",
+   "module": "photo",
+   "name": "Archive photo",
+   "status": "candidate",
+   "purpose": "Present historical / archive photos honestly credited.",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "ArchivePhoto",
+   "profiles": [
+    "stories"
+   ],
+   "use_for": [
+    "history episodes",
+    "1922 / 1992 stories"
+   ],
+   "avoid_for": [
+    "photos without known source (credit must say 'rights unverified')"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 75,
+    "max": 240,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 1160,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.archive.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.collage",
+   "module": "photo",
+   "name": "Collage",
+   "status": "candidate",
+   "purpose": "Show several photos at once with order.",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "Collage",
+   "profiles": [
+    "weekly",
+    "stories",
+    "team-tours"
+   ],
+   "use_for": [
+    "recap of a trip",
+    "multi-photo news"
+   ],
+   "avoid_for": [
+    "gameplay frames side by side (owner rule)"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 60,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 970,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.collage.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.compare",
+   "module": "photo",
+   "name": "Photo compare",
+   "status": "candidate",
+   "purpose": "Compare two PHOTOS (venues, kits, eras).",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "PhotoCompare",
+   "profiles": [
+    "weekly",
+    "stories",
+    "creative-studio"
+   ],
+   "use_for": [
+    "then vs now photos",
+    "two venues"
+   ],
+   "avoid_for": [
+    "gameplay (no split-screen during gameplay)"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 60,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 1065,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.compare.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.editorial",
+   "module": "photo",
+   "name": "Editorial photo",
+   "status": "candidate",
+   "purpose": "Magazine-style title card from a portrait.",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "EditorialPhoto",
+   "profiles": [
+    "stories",
+    "weekly",
+    "creative-studio"
+   ],
+   "use_for": [
+    "story chapter cards",
+    "player/coach intros"
+   ],
+   "avoid_for": [
+    "photos where the subject fills the frame (no room for type)"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 75,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 295,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.editorial.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.focus-pull",
+   "module": "photo",
+   "name": "Focus pull",
+   "status": "candidate",
+   "purpose": "Direct attention inside one photo.",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "FocusPull",
+   "profiles": [
+    "weekly",
+    "stories",
+    "team-tours"
+   ],
+   "use_for": [
+    "environment -> person",
+    "detail -> whole"
+   ],
+   "avoid_for": [
+    "already blurry photos"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 60,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 485,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.focus-pull.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.graphics-around",
+   "module": "photo",
+   "name": "Graphics around subject",
+   "status": "candidate",
+   "purpose": "Spotlight one person with depth graphics.",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "GraphicsAroundSubject",
+   "profiles": [
+    "weekly",
+    "stories",
+    "team-tours"
+   ],
+   "use_for": [
+    "player spotlight",
+    "award winner"
+   ],
+   "avoid_for": [
+    "gameplay frames",
+    "covering a held ball or face"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 60,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 390,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.graphics-around.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.light-sweep",
+   "module": "photo",
+   "name": "Light sweep",
+   "status": "candidate",
+   "purpose": "Premium reveal of a portrait or product photo.",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "LightSweepPhoto",
+   "profiles": [
+    "weekly",
+    "stories",
+    "team-tours",
+    "creative-studio"
+   ],
+   "use_for": [
+    "portrait intro",
+    "award / signing photos"
+   ],
+   "avoid_for": [
+    "dark low-res photos (shows grain)"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 60,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 180,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.light-sweep.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.parallax",
+   "module": "photo",
+   "name": "Parallax photo",
+   "status": "candidate",
+   "purpose": "Bring a still to life without zooming or warping it.",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "ParallaxPhoto",
+   "profiles": [
+    "weekly",
+    "stories",
+    "team-tours"
+   ],
+   "use_for": [
+    "story openers",
+    "founder / coach portraits",
+    "weekly news photo"
+   ],
+   "avoid_for": [
+    "more than 1-2 pushes per video",
+    "group photos where the cutout fails"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 60,
+    "max": 240,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 95,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.parallax.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.portrait-swap",
+   "module": "photo",
+   "name": "Portrait swap",
+   "status": "candidate",
+   "purpose": "Switch between two people (co-founders, coach vs player).",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "PortraitSwap",
+   "profiles": [
+    "weekly",
+    "stories",
+    "team-tours",
+    "stories"
+   ],
+   "use_for": [
+    "duos",
+    "before/after of a person"
+   ],
+   "avoid_for": [
+    "gameplay"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 60,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 660,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.portrait-swap.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.stack",
+   "module": "photo",
+   "name": "Photo stack",
+   "status": "candidate",
+   "purpose": "Memories / archive montage.",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "PhotoStack",
+   "profiles": [
+    "stories",
+    "team-tours"
+   ],
+   "use_for": [
+    "history recaps",
+    "team tour memories"
+   ],
+   "avoid_for": [
+    "more than 4 photos"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 60,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 875,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.stack.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "ph.transition",
+   "module": "photo",
+   "name": "Photo transition",
+   "status": "candidate",
+   "purpose": "Cut between two photo scenes with depth.",
+   "file": "template/src/mds/photo/components.tsx",
+   "export": "PhotoTransition",
+   "profiles": [
+    "weekly",
+    "stories",
+    "team-tours"
+   ],
+   "use_for": [
+    "photo-led sequences in weekly / stories"
+   ],
+   "avoid_for": [
+    "video footage (use transitions module)"
+   ],
+   "duration": {
+    "default": 95,
+    "min": 40,
+    "max": 150,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 129
+   },
+   "preview": {
+    "composition": "MdsPhotoGallery",
+    "frame": 755,
+    "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.transition.jpg"
+   },
+   "source": "motion-system/catalog/photo.json"
+  },
+  {
+   "id": "sb.commercial-premium",
+   "module": "subs",
+   "name": "Commercial Premium",
+   "status": "candidate",
+   "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+   "file": "template/src/mds/subs/styles.ts",
+   "export": "SUB_STYLES",
+   "profiles": [
+    "creative-studio"
+   ],
+   "use_for": [
+    "Creative Studio B2B",
+    "client deliverables over busy footage"
+   ],
+   "avoid_for": [
+    "E2A organic reels (owner default is no plate)"
+   ],
+   "duration": {
+    "default": null,
+    "min": 24,
+    "max": null,
+    "unit": "frames@30 per group (min 0.8 s, from the words)"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleStyles",
+    "frame": 2020,
+    "still": "motion-system/showcase/subs/sub.commercial-premium.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sb.conflict-detector",
+   "module": "subs",
+   "name": "Subtitle conflict detector",
+   "status": "candidate",
+   "purpose": "Owner rule: text never covers ball, players, faces, rim or the advantage.",
+   "file": "template/src/mds/subs/SubtitleTrack.tsx",
+   "export": "SubtitleTrack",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab",
+    "stories"
+   ],
+   "use_for": [
+    "tactical reels with low action",
+    "real footage with tracked faces/ball"
+   ],
+   "avoid_for": [
+    "static talking heads (not needed)"
+   ],
+   "duration": {
+    "default": null,
+    "min": null,
+    "max": null,
+    "unit": "per group"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleConflict",
+    "frame": 470,
+    "still": "motion-system/showcase/subs/sub.conflict-aware.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sb.documentary-cinematic",
+   "module": "subs",
+   "name": "Documentary Cinematic",
+   "status": "candidate",
+   "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+   "file": "template/src/mds/subs/styles.ts",
+   "export": "SUB_STYLES",
+   "profiles": [
+    "stories",
+    "team-tours"
+   ],
+   "use_for": [
+    "Stories documentaries",
+    "emotional interviews over b-roll"
+   ],
+   "avoid_for": [
+    "fast tactical explanations"
+   ],
+   "duration": {
+    "default": null,
+    "min": 24,
+    "max": null,
+    "unit": "frames@30 per group (min 0.8 s, from the words)"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleStyles",
+    "frame": 415,
+    "still": "motion-system/showcase/subs/sub.documentary-cinematic.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sb.educational",
+   "module": "subs",
+   "name": "Educational",
+   "status": "candidate",
+   "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+   "file": "template/src/mds/subs/styles.ts",
+   "export": "SUB_STYLES",
+   "profiles": [
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "Learn masterclasses",
+    "Coaching Lab",
+    "rules explainers"
+   ],
+   "avoid_for": [
+    "hooks",
+    "emotional pieces"
+   ],
+   "duration": {
+    "default": null,
+    "min": 24,
+    "max": null,
+    "unit": "frames@30 per group (min 0.8 s, from the words)"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleStyles",
+    "frame": 780,
+    "still": "motion-system/showcase/subs/sub.educational.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sb.emotional-storytelling",
+   "module": "subs",
+   "name": "Emotional Storytelling",
+   "status": "candidate",
+   "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+   "file": "template/src/mds/subs/styles.ts",
+   "export": "SUB_STYLES",
+   "profiles": [
+    "stories"
+   ],
+   "use_for": [
+    "legacy / tribute moments",
+    "story endings"
+   ],
+   "avoid_for": [
+    "information-dense segments"
+   ],
+   "duration": {
+    "default": null,
+    "min": 24,
+    "max": null,
+    "unit": "frames@30 per group (min 0.8 s, from the words)"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleStyles",
+    "frame": 2305,
+    "still": "motion-system/showcase/subs/sub.emotional-storytelling.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sb.interview",
+   "module": "subs",
+   "name": "Interview",
+   "status": "candidate",
+   "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+   "file": "template/src/mds/subs/styles.ts",
+   "export": "SUB_STYLES",
+   "profiles": [
+    "team-tours",
+    "stories",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "coach / player interviews",
+    "Team Tours testimonials"
+   ],
+   "avoid_for": [
+    "narrated TTS reels"
+   ],
+   "duration": {
+    "default": null,
+    "min": 24,
+    "max": null,
+    "unit": "frames@30 per group (min 0.8 s, from the words)"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleStyles",
+    "frame": 1705,
+    "still": "motion-system/showcase/subs/sub.interview.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sb.kinetic-impact",
+   "module": "subs",
+   "name": "Kinetic Impact",
+   "status": "candidate",
+   "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+   "file": "template/src/mds/subs/styles.ts",
+   "export": "SUB_STYLES",
+   "profiles": [
+    "weekly",
+    "creative-studio"
+   ],
+   "use_for": [
+    "hooks (first 3 s)",
+    "promo cut-downs"
+   ],
+   "avoid_for": [
+    "full tactical explanations",
+    "long narration"
+   ],
+   "duration": {
+    "default": null,
+    "min": 24,
+    "max": null,
+    "unit": "frames@30 per group (min 0.8 s, from the words)"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleStyles",
+    "frame": 1360,
+    "still": "motion-system/showcase/subs/sub.kinetic-impact.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sb.sports-minimal",
+   "module": "subs",
+   "name": "Sports Minimal",
+   "status": "candidate",
+   "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+   "file": "template/src/mds/subs/styles.ts",
+   "export": "SUB_STYLES",
+   "profiles": [
+    "tactical",
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "team-tours",
+    "creative-studio"
+   ],
+   "use_for": [
+    "every new E2A reel (default)",
+    "tactical / IQ reels",
+    "weekly"
+   ],
+   "avoid_for": [
+    "nothing: this is the default"
+   ],
+   "duration": {
+    "default": null,
+    "min": 24,
+    "max": null,
+    "unit": "frames@30 per group (min 0.8 s, from the words)"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleStyles",
+    "frame": 100,
+    "still": "motion-system/showcase/subs/sub.sports-minimal.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sb.track",
+   "module": "subs",
+   "name": "SubtitleTrack",
+   "status": "candidate",
+   "purpose": "One subtitle component for every E2A format with one quality standard.",
+   "file": "template/src/mds/subs/SubtitleTrack.tsx",
+   "export": "SubtitleTrack",
+   "profiles": [
+    "tactical",
+    "coaching-lab",
+    "weekly",
+    "stories",
+    "creative-studio",
+    "team-tours",
+    "learn"
+   ],
+   "use_for": [
+    "any narrated E2A video"
+   ],
+   "avoid_for": [
+    "editorial titles (use the type module)"
+   ],
+   "duration": {
+    "default": null,
+    "min": null,
+    "max": null,
+    "unit": "follows the voice"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleStyles",
+    "frame": 100,
+    "still": "motion-system/showcase/subs/sub.sports-minimal.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sb.weekly-report",
+   "module": "subs",
+   "name": "Weekly Report",
+   "status": "candidate",
+   "purpose": "Readable subtitle groups synced to the real voice (STT words via tools/mds/mds_subs.py).",
+   "file": "template/src/mds/subs/styles.ts",
+   "export": "SUB_STYLES",
+   "profiles": [
+    "weekly"
+   ],
+   "use_for": [
+    "Weekly news reels",
+    "stat-heavy recaps"
+   ],
+   "avoid_for": [
+    "documentary calm pieces"
+   ],
+   "duration": {
+    "default": null,
+    "min": 24,
+    "max": null,
+    "unit": "frames@30 per group (min 0.8 s, from the words)"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 73.5
+   },
+   "preview": {
+    "composition": "MdsSubtitleStyles",
+    "frame": 1045,
+    "still": "motion-system/showcase/subs/sub.weekly-report.jpg"
+   },
+   "source": "motion-system/catalog/subs.json"
+  },
+  {
+   "id": "sp.competition-compare",
+   "module": "sports",
+   "name": "Competition compare",
+   "status": "candidate",
+   "purpose": "Rule / league comparisons.",
+   "file": "template/src/mds/sports/people.tsx",
+   "export": "CompetitionCompare",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "learn rules",
+    "Europe vs NBA"
+   ],
+   "avoid_for": [
+    "uncertain values without sample:true"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1538,
+    "still": "motion-system/showcase/sports/sp.competition-compare.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.contract-card",
+   "module": "sports",
+   "name": "Contract card",
+   "status": "candidate",
+   "purpose": "Contract news.",
+   "file": "template/src/mds/sports/money.tsx",
+   "export": "ContractCard",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "weekly signings"
+   ],
+   "avoid_for": [
+    "rumours shown as official"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 918,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.location-card",
+   "module": "sports",
+   "name": "Location card / CityPin",
+   "status": "candidate",
+   "purpose": "Place a city.",
+   "file": "template/src/mds/sports/geo.tsx",
+   "export": "LocationCard",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "team tours",
+    "academy locations"
+   ],
+   "avoid_for": [
+    "invented facts"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1842,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.money-magnitude",
+   "module": "sports",
+   "name": "Money magnitude",
+   "status": "candidate",
+   "purpose": "Make an amount tangible.",
+   "file": "template/src/mds/sports/money.tsx",
+   "export": "MoneyMagnitude",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "contracts, budgets"
+   ],
+   "avoid_for": [
+    "guessed comparisons"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 829,
+    "still": "motion-system/showcase/sports/sp.money-magnitude.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.percent-bar",
+   "module": "sports",
+   "name": "Percent bar",
+   "status": "candidate",
+   "purpose": "Percent in a list or lower third.",
+   "file": "template/src/mds/sports/stats.tsx",
+   "export": "PercentBar",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "free-throw %, usage"
+   ],
+   "avoid_for": [
+    "values over 100"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 656,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.percent-ring",
+   "module": "sports",
+   "name": "Percent ring",
+   "status": "candidate",
+   "purpose": "One efficiency number.",
+   "file": "template/src/mds/sports/stats.tsx",
+   "export": "PercentRing",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "shooting splits"
+   ],
+   "avoid_for": [
+    "several rings at once"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 656,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.performance-radar",
+   "module": "sports",
+   "name": "Performance radar",
+   "status": "candidate",
+   "purpose": "Profile a player's strengths.",
+   "file": "template/src/mds/sports/stats.tsx",
+   "export": "PerformanceRadar",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "player profiles",
+    "scouting"
+   ],
+   "avoid_for": [
+    "invented ratings presented as real"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1186,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.player-card",
+   "module": "sports",
+   "name": "Player card",
+   "status": "candidate",
+   "purpose": "Introduce a player.",
+   "file": "template/src/mds/sports/people.tsx",
+   "export": "PlayerCard",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "profiles",
+    "signings"
+   ],
+   "avoid_for": [
+    "unlicensed photos"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1432,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.player-compare",
+   "module": "sports",
+   "name": "Player compare",
+   "status": "candidate",
+   "purpose": "Compare two players at a glance.",
+   "file": "template/src/mds/sports/stats.tsx",
+   "export": "PlayerCompare",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "matchup previews",
+    "learn comparisons"
+   ],
+   "avoid_for": [
+    "more than 5 rows on 9:16"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 409,
+    "still": "motion-system/showcase/sports/sp.player-compare.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.player-tag",
+   "module": "sports",
+   "name": "Player tag",
+   "status": "candidate",
+   "purpose": "Identify a player on a diagram or frame.",
+   "file": "template/src/mds/sports/court.tsx",
+   "export": "PlayerTag",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "tactical diagrams",
+    "freeze frames"
+   ],
+   "avoid_for": [
+    "over faces or the ball (use core/layout.placeAvoiding)"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1265,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.record-badge",
+   "module": "sports",
+   "name": "Record badge",
+   "status": "candidate",
+   "purpose": "Celebrate a verified record.",
+   "file": "template/src/mds/sports/stats.tsx",
+   "export": "RecordBadge",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "records, milestones"
+   ],
+   "avoid_for": [
+    "unverified records"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 739,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.result-card",
+   "module": "sports",
+   "name": "Result card",
+   "status": "candidate",
+   "purpose": "Close a game story.",
+   "file": "template/src/mds/sports/scores.tsx",
+   "export": "ResultCard",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "weekly results"
+   ],
+   "avoid_for": [
+    "live games"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 233,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.score-timeline",
+   "module": "sports",
+   "name": "Score timeline",
+   "status": "candidate",
+   "purpose": "Show how a game swung.",
+   "file": "template/src/mds/sports/scores.tsx",
+   "export": "ScoreTimeline",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "recaps",
+    "comeback stories"
+   ],
+   "avoid_for": [
+    "fewer than 4 data points"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 318,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.scoreboard",
+   "module": "sports",
+   "name": "Scoreboard",
+   "status": "candidate",
+   "purpose": "Show the live/final score of a game.",
+   "file": "template/src/mds/sports/scores.tsx",
+   "export": "Scoreboard",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "weekly results",
+    "game recap hook"
+   ],
+   "avoid_for": [
+    "over gameplay near the ball"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 66,
+    "still": "motion-system/showcase/sports/sp.scoreboard.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.shot-chart",
+   "module": "sports",
+   "name": "Shot chart",
+   "status": "candidate",
+   "purpose": "Show where a player scores.",
+   "file": "template/src/mds/sports/court.tsx",
+   "export": "ShotChart",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "player profiles",
+    "learn shooting"
+   ],
+   "avoid_for": [
+    "full-court data"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1097,
+    "still": "motion-system/showcase/sports/sp.shot-chart.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.shot-clock",
+   "module": "sports",
+   "name": "Shot clock",
+   "status": "candidate",
+   "purpose": "Teach timing: late-clock decisions, 14 s resets.",
+   "file": "template/src/mds/sports/scores.tsx",
+   "export": "ShotClock",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "tactical explainers about time",
+    "rule explainers"
+   ],
+   "avoid_for": [
+    "decoration without a timing point"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 154,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.standings",
+   "module": "sports",
+   "name": "Standings / StatTable",
+   "status": "candidate",
+   "purpose": "League table / ranked stats.",
+   "file": "template/src/mds/sports/stats.tsx",
+   "export": "Standings",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "weekly standings"
+   ],
+   "avoid_for": [
+    "more than 8 rows on 9:16"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 569,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.stat-bars",
+   "module": "sports",
+   "name": "Stat bars",
+   "status": "candidate",
+   "purpose": "Rank a stat.",
+   "file": "template/src/mds/sports/stats.tsx",
+   "export": "StatBars",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "leaders",
+    "team stats"
+   ],
+   "avoid_for": [
+    "values of different units"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 489,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.team-intro",
+   "module": "sports",
+   "name": "Team intro",
+   "status": "candidate",
+   "purpose": "Introduce a team.",
+   "file": "template/src/mds/sports/people.tsx",
+   "export": "TeamIntro",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "team tours",
+    "previews"
+   ],
+   "avoid_for": [
+    "mid tactical explanation"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1345,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.timeline",
+   "module": "sports",
+   "name": "Timeline",
+   "status": "candidate",
+   "purpose": "Career / club history.",
+   "file": "template/src/mds/sports/people.tsx",
+   "export": "Timeline",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "stories, pathways"
+   ],
+   "avoid_for": [
+    "more than 6 items on 9:16"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1632,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.transfer-card",
+   "module": "sports",
+   "name": "Transfer card",
+   "status": "candidate",
+   "purpose": "Transfers / signings.",
+   "file": "template/src/mds/sports/money.tsx",
+   "export": "TransferCard",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "weekly transfers"
+   ],
+   "avoid_for": [
+    "club logos without authorisation"
+   ],
+   "duration": {
+    "default": 90,
+    "min": 45,
+    "max": 180,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1006,
+    "still": "motion-system/showcase/sports/contact-sheet-9x16.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "sp.world-map",
+   "module": "sports",
+   "name": "World map",
+   "status": "candidate",
+   "purpose": "Show a journey (Sydney -> Barcelona).",
+   "file": "template/src/mds/sports/geo.tsx",
+   "export": "WorldMap",
+   "profiles": [
+    "weekly",
+    "stories",
+    "learn",
+    "coaching-lab",
+    "creative-studio"
+   ],
+   "use_for": [
+    "E2A bridge stories",
+    "player journeys"
+   ],
+   "avoid_for": [
+    "exact flight distances (it is great-circle)"
+   ],
+   "duration": {
+    "default": 130,
+    "min": 90,
+    "max": 240,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 43.0
+   },
+   "preview": {
+    "composition": "MdsSportsGallery",
+    "frame": 1745,
+    "still": "motion-system/showcase/sports/sp.world-map.jpg"
+   },
+   "source": "motion-system/catalog/sports.json"
+  },
+  {
+   "id": "tc.advantage-window",
+   "module": "tactical",
+   "name": "Advantage window",
+   "status": "candidate",
+   "purpose": "Make the time pressure of a read visible.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "AdvantageWindow",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "reads with a clear open/close"
+   ],
+   "avoid_for": [
+    "counts as one of the 2 overlays"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 957,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.before-after-screen",
+   "module": "tactical",
+   "name": "Before / after screen",
+   "status": "candidate",
+   "purpose": "Show what a screen / help changed.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "BeforeAfterScreen",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "help leaves his man",
+    "screener releases"
+   ],
+   "avoid_for": [
+    "static players (nothing to show)"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 1349,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.decision-fork",
+   "module": "tactical",
+   "name": "Decision fork",
+   "status": "candidate",
+   "purpose": "Show the attacker's read before the choice.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "DecisionFork",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "read-and-react actions"
+   ],
+   "avoid_for": [
+    "more than 2 branches"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 1042,
+    "still": "motion-system/showcase/tactical/ta.DecisionFork.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.defensive-positions",
+   "module": "tactical",
+   "name": "Defensive positions",
+   "status": "candidate",
+   "purpose": "Show where a defender is / would be (data, not opinion).",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "DefensivePositions",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "what-if comparisons inside one view"
+   ],
+   "avoid_for": [
+    "coaching claims without a source"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 853,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.demo-b",
+   "module": "tactical",
+   "name": "Demo B tactical before/after",
+   "status": "candidate",
+   "purpose": "Explanatory replay after a 3D/real segment.",
+   "file": "template/src/mds/tactical/replay.tsx",
+   "export": "MdsDemoBTactical",
+   "profiles": [
+    "tactical",
+    "learn"
+   ],
+   "use_for": [
+    "explanatory replay"
+   ],
+   "avoid_for": [
+    "replacing the 3D shot"
+   ],
+   "duration": {
+    "default": 690,
+    "min": 60,
+    "max": 900,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 109
+   },
+   "preview": {
+    "composition": "MdsDemoBTactical",
+    "frame": 100,
+    "still": "motion-system/showcase/tactical/demoB_before_after.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.distance-ruler",
+   "module": "tactical",
+   "name": "Distance ruler",
+   "status": "candidate",
+   "purpose": "Quantify separation / closeout distance.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "DistanceRuler",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "separation off a screen",
+    "contest distance at release"
+   ],
+   "avoid_for": [
+    "players closer than 0.9 m (line hides)"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 556,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.drive-lane",
+   "module": "tactical",
+   "name": "Drive lane",
+   "status": "experimental",
+   "purpose": "Show an open path to the basket.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "DriveLane",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "stay-home branch, back-cut, blow-by"
+   ],
+   "avoid_for": [
+    "when a help defender is in the lane"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 638,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.finish-options",
+   "module": "tactical",
+   "name": "Finish options",
+   "status": "experimental",
+   "purpose": "Show the options an action creates (spots come from the play data of each branch).",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "FinishOptions",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "branching actions"
+   ],
+   "avoid_for": [
+    "inventing options not in the play"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 769,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.numbers-advantage",
+   "module": "tactical",
+   "name": "Numbers advantage",
+   "status": "candidate",
+   "purpose": "Show the moment a screen or cut creates more threats than defenders.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "NumbersAdvantage",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "decision frame of a 2-man action",
+    "screen hangs a defender"
+   ],
+   "avoid_for": [
+    "when the count is not true in the data (check distances first)"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 52,
+    "still": "motion-system/showcase/tactical/ta.NumbersAdvantage.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.open-space",
+   "module": "tactical",
+   "name": "Open space",
+   "status": "candidate",
+   "purpose": "Make visible the space a catch/shot is created in.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "OpenSpace",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "catch-and-shoot",
+    "closeout late"
+   ],
+   "avoid_for": [
+    "crowded paint (reads as noise)"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 170,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.passing-lane",
+   "module": "tactical",
+   "name": "Passing lane",
+   "status": "candidate",
+   "purpose": "Show when a pass becomes available.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "PassingLane",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "skip pass, lob, kick-out"
+   ],
+   "avoid_for": [
+    "ball reversal chains (one lane at a time)"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 457,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.reaction-pulse",
+   "module": "tactical",
+   "name": "Reaction pulse",
+   "status": "candidate",
+   "purpose": "Point the eye to the decision maker and his reaction moment.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "ReactionPulse",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "help commit",
+    "closeout start"
+   ],
+   "avoid_for": [
+    "continuous pulsing (only at the reaction)"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 1159,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.right-vs-wrong",
+   "module": "tactical",
+   "name": "Right vs wrong",
+   "status": "candidate",
+   "purpose": "Compare two choices without split-screen.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "RightVsWrong",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "pass choice, defensive coverage error"
+   ],
+   "avoid_for": [
+    "split-screen"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 1254,
+    "still": "motion-system/showcase/tactical/ta.RightVsWrong.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.rotation-arrows",
+   "module": "tactical",
+   "name": "Rotation arrows",
+   "status": "candidate",
+   "purpose": "Show help / recovery timing.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "RotationArrows",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "help and recover",
+    "late closeout"
+   ],
+   "avoid_for": [
+    "more than 2 moves at once"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 359,
+    "still": "motion-system/showcase/tactical/tactical_gallery_contact_sheet.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.screen-advantage",
+   "module": "tactical",
+   "name": "Screen advantage",
+   "status": "candidate",
+   "purpose": "Explain WHY a defender is late: the screen sits on his path.",
+   "file": "template/src/mds/tactical/overlays.tsx",
+   "export": "ScreenAdvantage",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "off-ball screens",
+    "recovery blocked"
+   ],
+   "avoid_for": [
+    "on-ball screens seen from far (cone too small)"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 15,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 63
+   },
+   "preview": {
+    "composition": "MdsTacticalGallery",
+    "frame": 258,
+    "still": "motion-system/showcase/tactical/ta.ScreenAdvantage.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tc.twirl-2d",
+   "module": "tactical",
+   "name": "Twirl overhead replay",
+   "status": "candidate",
+   "purpose": "Explanatory replay after a 3D/real segment.",
+   "file": "template/src/mds/tactical/replay.tsx",
+   "export": "MdsTacticalTwirl2D",
+   "profiles": [
+    "tactical",
+    "learn"
+   ],
+   "use_for": [
+    "explanatory replay"
+   ],
+   "avoid_for": [
+    "replacing the 3D shot"
+   ],
+   "duration": {
+    "default": 206,
+    "min": 60,
+    "max": 900,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 109
+   },
+   "preview": {
+    "composition": "MdsTacticalTwirl2D",
+    "frame": 100,
+    "still": "motion-system/showcase/tactical/demoB_before_after.jpg"
+   },
+   "source": "motion-system/catalog/tactical.json"
+  },
+  {
+   "id": "tr.animated-mask",
+   "module": "transitions",
+   "name": "Animated mask",
+   "status": "experimental",
+   "purpose": "Chapter change: a clean editorial break between sections.",
+   "file": "template/src/mds/transitions/p-wipes.tsx",
+   "export": "animatedMask",
+   "profiles": [
+    "learn",
+    "weekly"
+   ],
+   "use_for": [
+    "chapter change",
+    "segment break in learn masterclass"
+   ],
+   "avoid_for": [
+    "inside a play breakdown"
+   ],
+   "duration": {
+    "default": 24,
+    "min": 18,
+    "max": 30,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 474,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.animated-mask"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.ball-match-cut",
+   "module": "transitions",
+   "name": "Ball match cut",
+   "status": "candidate",
+   "purpose": "One object, two moments: the ball in scene A becomes the ball in scene B.",
+   "file": "template/src/mds/transitions/p-masks.tsx",
+   "export": "ballMatchCut",
+   "profiles": [
+    "stories",
+    "weekly",
+    "learn"
+   ],
+   "use_for": [
+    "same ball, two moments (release -> swish)",
+    "object match between eras"
+   ],
+   "avoid_for": [
+    "scenes without a clear circular subject"
+   ],
+   "duration": {
+    "default": 26,
+    "min": 18,
+    "max": 34,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 115,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.ball-match-cut"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.ball-wipe",
+   "module": "transitions",
+   "name": "Ball wipe",
+   "status": "candidate",
+   "purpose": "Same action, next moment: pass -> catch, shot -> result.",
+   "file": "template/src/mds/transitions/p-wipes.tsx",
+   "export": "ballWipe",
+   "profiles": [
+    "weekly",
+    "tactical",
+    "team-tours"
+   ],
+   "use_for": [
+    "pass -> catch",
+    "shot -> result",
+    "hook -> first explanation"
+   ],
+   "avoid_for": [
+    "mid-play cuts inside a tactical explanation",
+    "emotional pauses"
+   ],
+   "duration": {
+    "default": 22,
+    "min": 10,
+    "max": 26,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 41,
+    "still": "motion-system/showcase/transitions/tr.ball-wipe.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.ball-wipe"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.camera-3d",
+   "module": "transitions",
+   "name": "Camera 3D",
+   "status": "candidate",
+   "purpose": "Turn the page to a parallel point: option A -> option B.",
+   "file": "template/src/mds/transitions/p-camera.tsx",
+   "export": "camera3d",
+   "profiles": [
+    "learn",
+    "creative-studio"
+   ],
+   "use_for": [
+    "option A -> option B",
+    "parallel point"
+   ],
+   "avoid_for": [
+    "gameplay footage (feels gimmicky)"
+   ],
+   "duration": {
+    "default": 20,
+    "min": 16,
+    "max": 26,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1120,
+    "still": "motion-system/showcase/transitions/tr.camera-3d.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.camera-3d"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.court-lines",
+   "module": "transitions",
+   "name": "Court lines",
+   "status": "candidate",
+   "purpose": "Concept -> court: the idea becomes a place on the floor.",
+   "file": "template/src/mds/transitions/p-masks.tsx",
+   "export": "courtLines",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "concept -> court",
+    "talking head -> tactical diagram"
+   ],
+   "avoid_for": [
+    "already line-heavy diagram scenes (double courts)"
+   ],
+   "duration": {
+    "default": 30,
+    "min": 24,
+    "max": 40,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 261,
+    "still": "motion-system/showcase/transitions/tr.court-lines.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.court-lines"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.freeze-frame",
+   "module": "transitions",
+   "name": "Freeze frame",
+   "status": "candidate",
+   "purpose": "Stop and mark the key moment before moving on.",
+   "file": "template/src/mds/transitions/p-editorial.tsx",
+   "export": "freezeFrame",
+   "profiles": [
+    "tactical",
+    "stories",
+    "weekly"
+   ],
+   "use_for": [
+    "mark the key moment before moving on"
+   ],
+   "avoid_for": [
+    "more than 1-2 per video"
+   ],
+   "duration": {
+    "default": 34,
+    "min": 26,
+    "max": 40,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1919,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.freeze-frame"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.layer-slide",
+   "module": "transitions",
+   "name": "Layer slide",
+   "status": "candidate",
+   "purpose": "Brand beat between segments (weekly news items, list items).",
+   "file": "template/src/mds/transitions/p-wipes.tsx",
+   "export": "layerSlide",
+   "profiles": [
+    "weekly",
+    "creative-studio"
+   ],
+   "use_for": [
+    "weekly news item change",
+    "list items"
+   ],
+   "avoid_for": [
+    "tactical explanations",
+    "more than 2-3 times per reel"
+   ],
+   "duration": {
+    "default": 22,
+    "min": 18,
+    "max": 28,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1049,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.layer-slide"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.light-reveal",
+   "module": "transitions",
+   "name": "Light reveal",
+   "status": "candidate",
+   "purpose": "Spotlight a protagonist, an award or a reveal moment.",
+   "file": "template/src/mds/transitions/p-masks.tsx",
+   "export": "lightReveal",
+   "profiles": [
+    "stories",
+    "team-tours",
+    "creative-studio"
+   ],
+   "use_for": [
+    "protagonist / award / reveal"
+   ],
+   "avoid_for": [
+    "routine segment changes"
+   ],
+   "duration": {
+    "default": 26,
+    "min": 20,
+    "max": 34,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1339,
+    "still": "motion-system/showcase/transitions/tr.light-reveal.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.light-reveal"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.light-sweep",
+   "module": "transitions",
+   "name": "Light sweep",
+   "status": "experimental",
+   "purpose": "Premium polish between product/brand cards; light, not loud.",
+   "file": "template/src/mds/transitions/p-wipes.tsx",
+   "export": "lightSweep",
+   "profiles": [
+    "creative-studio"
+   ],
+   "use_for": [
+    "premium card -> card polish"
+   ],
+   "avoid_for": [
+    "over white scenes (invisible)",
+    "gameplay"
+   ],
+   "duration": {
+    "default": 20,
+    "min": 16,
+    "max": 24,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1984,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.light-sweep"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.logo-reveal",
+   "module": "transitions",
+   "name": "Logo reveal",
+   "status": "experimental",
+   "purpose": "Brand moments only: intro, outro, sponsor/partner beat.",
+   "file": "template/src/mds/transitions/p-masks.tsx",
+   "export": "logoReveal",
+   "profiles": [
+    "creative-studio",
+    "weekly"
+   ],
+   "use_for": [
+    "intro / outro / partner beat"
+   ],
+   "avoid_for": [
+    "anything that is not a brand moment",
+    "more than once per video"
+   ],
+   "duration": {
+    "default": 30,
+    "min": 24,
+    "max": 36,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1557,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.logo-reveal"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.loop-circle",
+   "module": "transitions",
+   "name": "Loop circle",
+   "status": "candidate",
+   "purpose": "Close a loop: last frame of a reel matches the first.",
+   "file": "template/src/mds/transitions/p-masks.tsx",
+   "export": "loopCircle",
+   "profiles": [
+    "weekly",
+    "creative-studio"
+   ],
+   "use_for": [
+    "reel last frame -> first frame loop"
+   ],
+   "avoid_for": [
+    "mid-video section changes (reads old-fashioned)"
+   ],
+   "duration": {
+    "default": 24,
+    "min": 18,
+    "max": 30,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 2130,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.loop-circle"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.map-to-place",
+   "module": "transitions",
+   "name": "Map to place",
+   "status": "experimental",
+   "purpose": "Travel / location change (Australia <-> Spain, team tours).",
+   "file": "template/src/mds/transitions/p-masks.tsx",
+   "export": "mapToPlace",
+   "profiles": [
+    "team-tours",
+    "stories",
+    "weekly"
+   ],
+   "use_for": [
+    "travel / location change",
+    "Australia <-> Spain"
+   ],
+   "avoid_for": [
+    "short reels where 1.4 s is too long"
+   ],
+   "duration": {
+    "default": 42,
+    "min": 34,
+    "max": 50,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1707,
+    "still": "motion-system/showcase/transitions/tr.map-to-place.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.map-to-place"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.object-wipe",
+   "module": "transitions",
+   "name": "Object wipe",
+   "status": "candidate",
+   "purpose": "A recurring object (marker, ball, prop) carries the viewer to the next point.",
+   "file": "template/src/mds/transitions/p-wipes.tsx",
+   "export": "objectWipe",
+   "profiles": [
+    "learn",
+    "creative-studio",
+    "weekly"
+   ],
+   "use_for": [
+    "recurring motif between list items",
+    "marker -> next player focus"
+   ],
+   "avoid_for": [
+    "gameplay with important action at the edge"
+   ],
+   "duration": {
+    "default": 20,
+    "min": 14,
+    "max": 26,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 328,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.object-wipe"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.parallax",
+   "module": "transitions",
+   "name": "Parallax",
+   "status": "experimental",
+   "purpose": "Step deeper into the topic: depth push between related scenes.",
+   "file": "template/src/mds/transitions/p-camera.tsx",
+   "export": "parallax",
+   "profiles": [
+    "stories",
+    "learn"
+   ],
+   "use_for": [
+    "step deeper into a topic"
+   ],
+   "avoid_for": [
+    "fast weekly cuts"
+   ],
+   "duration": {
+    "default": 24,
+    "min": 20,
+    "max": 32,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 978,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.parallax"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.perspective-3d",
+   "module": "transitions",
+   "name": "Perspective flip",
+   "status": "candidate",
+   "purpose": "Other side of the story: myth -> fact, before -> after.",
+   "file": "template/src/mds/transitions/p-camera.tsx",
+   "export": "perspective3d",
+   "profiles": [
+    "learn",
+    "creative-studio",
+    "weekly"
+   ],
+   "use_for": [
+    "myth -> fact",
+    "before -> after"
+   ],
+   "avoid_for": [
+    "gameplay continuity"
+   ],
+   "duration": {
+    "default": 20,
+    "min": 16,
+    "max": 26,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1768,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.perspective-3d"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.photo-to-video",
+   "module": "transitions",
+   "name": "Photo to video",
+   "status": "candidate",
+   "purpose": "Memory -> present: an archive still comes alive.",
+   "file": "template/src/mds/transitions/p-editorial.tsx",
+   "export": "photoToVideo",
+   "profiles": [
+    "stories",
+    "team-tours"
+   ],
+   "use_for": [
+    "archive photo -> present footage",
+    "memory -> now"
+   ],
+   "avoid_for": [
+    "gameplay to gameplay"
+   ],
+   "duration": {
+    "default": 30,
+    "min": 24,
+    "max": 36,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 837,
+    "still": "motion-system/showcase/transitions/tr.photo-to-video.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.photo-to-video"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.real-to-3d",
+   "module": "transitions",
+   "name": "Real to 3D",
+   "status": "candidate",
+   "purpose": "Real footage <-> 3D/diagram: the scan says \"now we analyse it\".",
+   "file": "template/src/mds/transitions/p-editorial.tsx",
+   "export": "realTo3d",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "real footage -> 3D/diagram",
+    "diagram -> real footage"
+   ],
+   "avoid_for": [
+    "between two real clips (meaningless)"
+   ],
+   "duration": {
+    "default": 26,
+    "min": 20,
+    "max": 32,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 763,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.real-to-3d"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.scoreboard-flip",
+   "module": "transitions",
+   "name": "Scoreboard flip",
+   "status": "candidate",
+   "purpose": "Results, scores and numbers: data update feel.",
+   "file": "template/src/mds/transitions/p-editorial.tsx",
+   "export": "scoreboardFlip",
+   "profiles": [
+    "weekly",
+    "team-tours"
+   ],
+   "use_for": [
+    "scores, results, numbers"
+   ],
+   "avoid_for": [
+    "video-heavy scenes (N copies decode)"
+   ],
+   "duration": {
+    "default": 24,
+    "min": 18,
+    "max": 30,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "high",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1410,
+    "still": "motion-system/showcase/transitions/tr.scoreboard-flip.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.scoreboard-flip"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.seamless-zoom",
+   "module": "transitions",
+   "name": "Seamless zoom",
+   "status": "experimental",
+   "purpose": "Go inside a detail: from the whole to the part (court -> player -> decision).",
+   "file": "template/src/mds/transitions/p-camera.tsx",
+   "export": "seamlessZoom",
+   "profiles": [
+    "learn",
+    "stories"
+   ],
+   "use_for": [
+    "whole -> part (court -> player -> decision)"
+   ],
+   "avoid_for": [
+    "text-heavy outgoing (blurs into mush)"
+   ],
+   "duration": {
+    "default": 24,
+    "min": 20,
+    "max": 32,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1194,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.seamless-zoom"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.shape-morph",
+   "module": "transitions",
+   "name": "Shape morph",
+   "status": "candidate",
+   "purpose": "Detail -> context: a small focus grows into the full scene.",
+   "file": "template/src/mds/transitions/p-masks.tsx",
+   "export": "shapeMorph",
+   "profiles": [
+    "learn",
+    "stories",
+    "creative-studio"
+   ],
+   "use_for": [
+    "detail -> context",
+    "stat card -> footage"
+   ],
+   "avoid_for": [
+    "fast energetic sections (it is calm)"
+   ],
+   "duration": {
+    "default": 26,
+    "min": 20,
+    "max": 32,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 403,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.shape-morph"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.silhouette",
+   "module": "transitions",
+   "name": "Silhouette",
+   "status": "experimental",
+   "purpose": "Introduce a person: from the idea of a player to the player.",
+   "file": "template/src/mds/transitions/p-masks.tsx",
+   "export": "silhouette",
+   "profiles": [
+    "stories",
+    "team-tours"
+   ],
+   "use_for": [
+    "introduce a person/player"
+   ],
+   "avoid_for": [
+    "over text-heavy outgoing"
+   ],
+   "duration": {
+    "default": 30,
+    "min": 24,
+    "max": 36,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1629,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.silhouette"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.speed-ramp",
+   "module": "transitions",
+   "name": "Speed ramp",
+   "status": "candidate",
+   "purpose": "Energy change: calm explanation -> fast action.",
+   "file": "template/src/mds/transitions/p-camera.tsx",
+   "export": "speedRamp",
+   "profiles": [
+    "weekly",
+    "team-tours"
+   ],
+   "use_for": [
+    "calm explanation -> fast action",
+    "build-up -> highlight"
+   ],
+   "avoid_for": [
+    "slow documentary passages"
+   ],
+   "duration": {
+    "default": 20,
+    "min": 14,
+    "max": 26,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 544,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.speed-ramp"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.split-reveal",
+   "module": "transitions",
+   "name": "Split reveal",
+   "status": "candidate",
+   "purpose": "Open a new section with a short door reveal (0.3-0.5 s). Never during gameplay.",
+   "file": "template/src/mds/transitions/p-masks.tsx",
+   "export": "splitReveal",
+   "profiles": [
+    "learn",
+    "weekly"
+   ],
+   "use_for": [
+    "new section opener"
+   ],
+   "avoid_for": [
+    "NEVER during gameplay (no split layouts)",
+    "long durations"
+   ],
+   "duration": {
+    "default": 13,
+    "min": 9,
+    "max": 15,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1260,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.split-reveal"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.tactical-to-real",
+   "module": "transitions",
+   "name": "Tactical to real",
+   "status": "candidate",
+   "purpose": "Diagram -> footage: the drawn read stays over the real play, then fades.",
+   "file": "template/src/mds/transitions/p-editorial.tsx",
+   "export": "tacticalToReal",
+   "profiles": [
+    "tactical",
+    "coaching-lab",
+    "learn"
+   ],
+   "use_for": [
+    "diagram -> real play",
+    "explaining a read then showing it"
+   ],
+   "avoid_for": [
+    "lines that do not match the footage geometry (mislead)"
+   ],
+   "duration": {
+    "default": 34,
+    "min": 26,
+    "max": 44,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 911,
+    "still": "motion-system/showcase/transitions/tr.tactical-to-real.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.tactical-to-real"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.team-color",
+   "module": "transitions",
+   "name": "Team colour",
+   "status": "candidate",
+   "purpose": "Switch team, side or club identity (palette via props).",
+   "file": "template/src/mds/transitions/p-wipes.tsx",
+   "export": "teamColor",
+   "profiles": [
+    "weekly",
+    "team-tours",
+    "creative-studio"
+   ],
+   "use_for": [
+    "switch team/side/club identity"
+   ],
+   "avoid_for": [
+    "using rival club marks (no third-party identity)"
+   ],
+   "duration": {
+    "default": 18,
+    "min": 14,
+    "max": 24,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1479,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.team-color"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.texture-wipe",
+   "module": "transitions",
+   "name": "Texture wipe",
+   "status": "candidate",
+   "purpose": "Tactile, floor-level change: back to the hardwood, practice segments.",
+   "file": "template/src/mds/transitions/p-wipes.tsx",
+   "export": "textureWipe",
+   "profiles": [
+    "weekly",
+    "coaching-lab",
+    "team-tours"
+   ],
+   "use_for": [
+    "back to the floor / practice segments"
+   ],
+   "avoid_for": [
+    "premium documentary passages"
+   ],
+   "duration": {
+    "default": 22,
+    "min": 18,
+    "max": 28,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 2057,
+    "still": "motion-system/showcase/transitions/tr.texture-wipe.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.texture-wipe"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.through-player",
+   "module": "transitions",
+   "name": "Through player",
+   "status": "candidate",
+   "purpose": "A body crossing the lens hides the cut: change angle or place without a visible edit.",
+   "file": "template/src/mds/transitions/p-wipes.tsx",
+   "export": "throughPlayer",
+   "profiles": [
+    "stories",
+    "team-tours",
+    "weekly"
+   ],
+   "use_for": [
+    "angle change on the same court",
+    "practice -> game"
+   ],
+   "avoid_for": [
+    "tactical diagrams (adds clutter)",
+    "faces in either scene near the edge"
+   ],
+   "duration": {
+    "default": 18,
+    "min": 12,
+    "max": 24,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 183,
+    "still": "motion-system/showcase/transitions/tr.through-player.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.through-player"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.type-match-cut",
+   "module": "transitions",
+   "name": "Type match cut",
+   "status": "candidate",
+   "purpose": "One concept across contexts: the word stays, the world changes.",
+   "file": "template/src/mds/transitions/p-editorial.tsx",
+   "export": "typeMatchCut",
+   "profiles": [
+    "learn",
+    "weekly",
+    "stories"
+   ],
+   "use_for": [
+    "one concept across contexts"
+   ],
+   "avoid_for": [
+    "covering ball/players/faces (place with core/layout)"
+   ],
+   "duration": {
+    "default": 30,
+    "min": 24,
+    "max": 36,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 1845,
+    "still": "motion-system/showcase/transitions/contact-sheet-midpoints.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.type-match-cut"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.type-wipe",
+   "module": "transitions",
+   "name": "Type wipe",
+   "status": "candidate",
+   "purpose": "A key word opens the next idea (hook -> explanation).",
+   "file": "template/src/mds/transitions/p-wipes.tsx",
+   "export": "typeWipe",
+   "profiles": [
+    "weekly",
+    "creative-studio",
+    "learn"
+   ],
+   "use_for": [
+    "hook word -> explanation",
+    "chapter title"
+   ],
+   "avoid_for": [
+    "long words (> 7 letters)",
+    "more than once per video"
+   ],
+   "duration": {
+    "default": 30,
+    "min": 24,
+    "max": 36,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 693,
+    "still": "motion-system/showcase/transitions/tr.type-wipe.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.type-wipe"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "tr.whip-pan",
+   "module": "transitions",
+   "name": "Whip pan",
+   "status": "candidate",
+   "purpose": "Same location, new angle or the next beat; keeps momentum.",
+   "file": "template/src/mds/transitions/p-camera.tsx",
+   "export": "whipPan",
+   "profiles": [
+    "weekly",
+    "team-tours",
+    "stories"
+   ],
+   "use_for": [
+    "same location new angle",
+    "next beat keeping momentum"
+   ],
+   "avoid_for": [
+    "tactical diagrams (unreadable during whip)"
+   ],
+   "duration": {
+    "default": 12,
+    "min": 8,
+    "max": 16,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 54,
+    "note": "gallery average (118.5 s / 2190 frames, 1080x1920, concurrency 3, incl. bundling)"
+   },
+   "preview": {
+    "composition": "MdsTransitionGallery",
+    "frame": 612,
+    "still": "motion-system/showcase/transitions/tr.whip-pan.jpg",
+    "single": {
+     "composition": "MdsTransition",
+     "props": {
+      "id": "tr.whip-pan"
+     }
+    }
+   },
+   "source": "motion-system/catalog/transitions.json"
+  },
+  {
+   "id": "ty.club-color-text",
+   "module": "type",
+   "name": "ClubColorText",
+   "status": "experimental",
+   "purpose": "Matchday / team tour cards re-skinned per club.",
+   "file": "template/src/mds/type/scenic.tsx",
+   "export": "ClubColorText",
+   "profiles": [
+    "team-tours",
+    "creative-studio",
+    "weekly"
+   ],
+   "use_for": [
+    "team tours",
+    "matchday"
+   ],
+   "avoid_for": [
+    "real club colours without permission"
+   ],
+   "duration": {
+    "default": 18,
+    "min": 11,
+    "max": 30,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 935,
+    "still": "motion-system/showcase/type/ty.club-color-text.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.count-up-number",
+   "module": "type",
+   "name": "CountUpNumber",
+   "status": "experimental",
+   "purpose": "Stat moments with verified data.",
+   "file": "template/src/mds/type/numbers.tsx",
+   "export": "CountUpNumber",
+   "profiles": [
+    "weekly",
+    "learn",
+    "creative-studio"
+   ],
+   "use_for": [
+    "stat moment",
+    "rules figures",
+    "pricing (B2B)"
+   ],
+   "avoid_for": [
+    "invented numbers"
+   ],
+   "duration": {
+    "default": 45,
+    "min": 24,
+    "max": 60,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 1175,
+    "still": "motion-system/showcase/type/ty.count-up-number.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.depth-title",
+   "module": "type",
+   "name": "DepthTitle",
+   "status": "experimental",
+   "purpose": "One hero title per video (episode/concept name).",
+   "file": "template/src/mds/type/scenic.tsx",
+   "export": "DepthTitle",
+   "profiles": [
+    "creative-studio",
+    "stories",
+    "weekly"
+   ],
+   "use_for": [
+    "episode title",
+    "concept name"
+   ],
+   "avoid_for": [
+    "over gameplay",
+    "more than once per video"
+   ],
+   "duration": {
+    "default": 24,
+    "min": 18,
+    "max": 36,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 480,
+    "still": "motion-system/showcase/type/ty.depth-title.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.impact-title",
+   "module": "type",
+   "name": "ImpactTitle",
+   "status": "experimental",
+   "purpose": "Stop the scroll in the first second with one idea.",
+   "file": "template/src/mds/type/titles.tsx",
+   "export": "ImpactTitle",
+   "profiles": [
+    "weekly",
+    "tactical",
+    "creative-studio"
+   ],
+   "use_for": [
+    "hook card",
+    "chapter word"
+   ],
+   "avoid_for": [
+    "explanations",
+    "over gameplay action"
+   ],
+   "duration": {
+    "default": 9,
+    "min": 6,
+    "max": 18,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 60,
+    "still": "motion-system/showcase/type/ty.impact-title.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.line-reveal",
+   "module": "type",
+   "name": "LineReveal",
+   "status": "experimental",
+   "purpose": "Documentary / chapter titles.",
+   "file": "template/src/mds/type/titles.tsx",
+   "export": "LineReveal",
+   "profiles": [
+    "stories",
+    "learn"
+   ],
+   "use_for": [
+    "stories titles",
+    "chapter cards"
+   ],
+   "avoid_for": [
+    "fast hooks"
+   ],
+   "duration": {
+    "default": 18,
+    "min": 11,
+    "max": 30,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 270,
+    "still": "motion-system/showcase/type/ty.line-reveal.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.lockup",
+   "module": "type",
+   "name": "Lockup",
+   "status": "experimental",
+   "purpose": "Standard way to show main + secondary information.",
+   "file": "template/src/mds/type/titles.tsx",
+   "export": "Lockup",
+   "profiles": [
+    "learn",
+    "coaching-lab",
+    "team-tours",
+    "stories"
+   ],
+   "use_for": [
+    "player intro",
+    "lesson titles",
+    "lower thirds"
+   ],
+   "avoid_for": [
+    "eyebrow above title"
+   ],
+   "duration": {
+    "default": 20,
+    "min": 11,
+    "max": 30,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 1410,
+    "still": null,
+    "note": "still shows a founder's face: kept out of the public repo, see /mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/type/ty.lockup.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.mask-reveal",
+   "module": "type",
+   "name": "MaskReveal",
+   "status": "experimental",
+   "purpose": "Introduce a concept name with direction (e.g. the way the play moves).",
+   "file": "template/src/mds/type/titles.tsx",
+   "export": "MaskReveal",
+   "profiles": [
+    "tactical",
+    "weekly",
+    "learn"
+   ],
+   "use_for": [
+    "concept names",
+    "section titles"
+   ],
+   "avoid_for": [
+    "long sentences"
+   ],
+   "duration": {
+    "default": 18,
+    "min": 12,
+    "max": 28,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 385,
+    "still": "motion-system/showcase/type/ty.mask-reveal.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.occluded-title",
+   "module": "type",
+   "name": "OccludedTitle",
+   "status": "experimental",
+   "purpose": "Player / coach intro with depth on owner footage.",
+   "file": "template/src/mds/type/scenic.tsx",
+   "export": "OccludedTitle",
+   "profiles": [
+    "team-tours",
+    "stories",
+    "creative-studio"
+   ],
+   "use_for": [
+    "player intro",
+    "team tours"
+   ],
+   "avoid_for": [
+    "footage without a clean cut-out"
+   ],
+   "duration": {
+    "default": 20,
+    "min": 14,
+    "max": 30,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 590,
+    "still": null,
+    "note": "still shows a founder's face: kept out of the public repo, see /mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/type/ty.occluded-title.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.path-text",
+   "module": "type",
+   "name": "PathText",
+   "status": "experimental",
+   "purpose": "Label distances, arcs and trajectories in place.",
+   "file": "template/src/mds/type/scenic.tsx",
+   "export": "PathText",
+   "profiles": [
+    "tactical",
+    "learn",
+    "coaching-lab"
+   ],
+   "use_for": [
+    "rule distances",
+    "pass trajectories"
+   ],
+   "avoid_for": [
+    "more than ~30 characters"
+   ],
+   "duration": {
+    "default": 26,
+    "min": 18,
+    "max": 40,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 710,
+    "still": "motion-system/showcase/type/ty.path-text.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.photo-fill-text",
+   "module": "type",
+   "name": "PhotoFillText",
+   "status": "experimental",
+   "purpose": "Openers and place names with texture.",
+   "file": "template/src/mds/type/scenic.tsx",
+   "export": "PhotoFillText",
+   "profiles": [
+    "stories",
+    "team-tours",
+    "creative-studio"
+   ],
+   "use_for": [
+    "openers",
+    "place names"
+   ],
+   "avoid_for": [
+    "thin text",
+    "busy dark photos"
+   ],
+   "duration": {
+    "default": 26,
+    "min": 18,
+    "max": 36,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 825,
+    "still": "motion-system/showcase/type/ty.photo-fill-text.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.scenic-type",
+   "module": "type",
+   "name": "ScenicType",
+   "status": "experimental",
+   "purpose": "Motto / chapter openers integrated in a sports scene.",
+   "file": "template/src/mds/type/scenic.tsx",
+   "export": "ScenicType",
+   "profiles": [
+    "stories",
+    "creative-studio",
+    "team-tours"
+   ],
+   "use_for": [
+    "motto",
+    "openers",
+    "closers"
+   ],
+   "avoid_for": [
+    "tactical explanation"
+   ],
+   "duration": {
+    "default": 40,
+    "min": 30,
+    "max": 60,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "medium",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 1055,
+    "still": "motion-system/showcase/type/ty.scenic-type.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.voice-scaled-text",
+   "module": "type",
+   "name": "VoiceScaledText",
+   "status": "experimental",
+   "purpose": "Make the stressed words of the narration visible.",
+   "file": "template/src/mds/type/numbers.tsx",
+   "export": "VoiceScaledText",
+   "profiles": [
+    "tactical",
+    "coaching-lab",
+    "weekly"
+   ],
+   "use_for": [
+    "key phrase",
+    "coaching cue"
+   ],
+   "avoid_for": [
+    "subtitles (owner: no karaoke)"
+   ],
+   "duration": {
+    "default": 60,
+    "min": 30,
+    "max": 120,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 1310,
+    "still": "motion-system/showcase/type/ty.voice-scaled-text.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  },
+  {
+   "id": "ty.word-reveal",
+   "module": "type",
+   "name": "WordReveal",
+   "status": "experimental",
+   "purpose": "Put a key narrated sentence on screen exactly as it is spoken.",
+   "file": "template/src/mds/type/titles.tsx",
+   "export": "WordReveal",
+   "profiles": [
+    "tactical",
+    "learn",
+    "weekly"
+   ],
+   "use_for": [
+    "key sentence",
+    "IQ rule"
+   ],
+   "avoid_for": [
+    "continuous subtitles (use subs)"
+   ],
+   "duration": {
+    "default": 8,
+    "min": 4,
+    "max": 15,
+    "unit": "frames@30"
+   },
+   "render_cost": {
+    "class": "low",
+    "ms_per_frame": 53,
+    "note": "gallery average: 84.8 s wall / 1605 frames @1080x1920, concurrency 3"
+   },
+   "preview": {
+    "composition": "MdsTypeGallery",
+    "frame": 160,
+    "still": "motion-system/showcase/type/ty.word-reveal.jpg"
+   },
+   "source": "motion-system/catalog/type.json"
+  }
+ ]
+}

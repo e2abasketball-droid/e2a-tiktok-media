@@ -48,7 +48,7 @@ def test_twirl_hook_and_tactical(twirl):
     sel, tl, _ = twirl
     assert sel["candidates"][0]["trigger"] == "hook" and sel["candidates"][0]["t_start"] < 0.5
     tc = [c for c in sel["candidates"] if c["kind"] == "tactical"]
-    assert {"tc.screen-tag", "tc.coverage", "tc.route", "tc.open-space"} <= set(comps(tc))
+    assert {"tc.screen-advantage", "tc.defensive-positions", "tc.drive-lane", "tc.open-space"} <= set(comps(tc))
     assert "tr.tactical-to-real" in comps(sel["candidates"])  # "Now watch it happen in a real NBA game"
     assert "tr.camera-3d" in comps(sel["candidates"])  # "one more time from above"
     assert any(s["type"] == "complex" for s in sel["segments"])
@@ -88,10 +88,10 @@ def test_weekly_photo_only_with_authorised_asset(weekly):
     names = [c for c in sel["candidates"] if c["trigger"] == "name"]
     pa = [c for c in names if c["data"]["subject"] == "Player A"]
     cc = [c for c in names if c["data"]["subject"] == "Club C"]
-    assert pa and all(c["component_id"] == "ph.parallax-layers" and c["data"]["asset"] == "pa-photo" for c in pa)
-    assert cc and all(c["component_id"] == "ty.name-card" and "not authorised" in c["reason"] for c in cc)
+    assert pa and all(c["component_id"] == "ph.parallax" and c["data"]["asset"] == "pa-photo" for c in pa)
+    assert cc and all(c["component_id"] == "ty.lockup" and "not authorised" in c["reason"] for c in cc)
     cb = [c for c in names if c["data"]["subject"] == "Club B"]
-    assert cb and all(c["component_id"] == "ty.name-card" for c in cb)  # a logo asset is not a photo
+    assert cb and all(c["component_id"] == "ty.lockup" for c in cb)  # a logo asset is not a photo
 
 
 def test_weekly_budget(weekly):
@@ -112,7 +112,7 @@ def test_stories_emotional_and_sparse(stories):
     assert any("alone" in s["lexicon"] for s in emo)
     assert tl["violations"] == []
     assert len(tl["timeline"]) <= 4  # documentary restraint
-    assert not any(c["component_id"] == "ty.compare" for c in sel["candidates"])  # "More than a game" is not a comparison
+    assert not any(c["component_id"] == "sp.player-compare" for c in sel["candidates"])  # "More than a game" is not a comparison
     for c in tl["timeline"]:
         if any(s["t_start"] <= c["t_start"] < s["t_end"] for s in emo):
             assert c["motion"]["ease_enter"] == "calm"

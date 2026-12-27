@@ -51,19 +51,19 @@ RX = {
                              r"faster|slower|bigger|smaller)\b", re.I),
 }
 TACTICAL = {  # word/phrase -> (component, what it shows)
-    "screen": ("tc.screen-tag", "screen"), "screens": ("tc.screen-tag", "screen"), "screener": ("tc.screen-tag", "screener"),
-    "pick": ("tc.screen-tag", "pick"), "stagger": ("tc.screen-tag", "stagger screens"),
-    "switch": ("tc.marker", "switch"), "switches": ("tc.marker", "switch"),
-    "help": ("tc.coverage", "help defence"), "helps": ("tc.coverage", "help defence"), "rotation": ("tc.coverage", "rotation"),
-    "rotate": ("tc.coverage", "rotation"), "rotates": ("tc.coverage", "rotation"), "zone": ("tc.coverage", "zone"),
+    "screen": ("tc.screen-advantage", "screen"), "screens": ("tc.screen-advantage", "screen"), "screener": ("tc.screen-advantage", "screener"),
+    "pick": ("tc.screen-advantage", "pick"), "stagger": ("tc.screen-advantage", "stagger screens"),
+    "switch": ("tc.numbers-advantage", "switch"), "switches": ("tc.numbers-advantage", "switch"),
+    "help": ("tc.defensive-positions", "help defence"), "helps": ("tc.defensive-positions", "help defence"), "rotation": ("tc.defensive-positions", "rotation"),
+    "rotate": ("tc.defensive-positions", "rotation"), "rotates": ("tc.defensive-positions", "rotation"), "zone": ("tc.defensive-positions", "zone"),
     "open": ("tc.open-space", "open space"), "separation": ("tc.open-space", "separation"), "space": ("tc.open-space", "space"),
-    "gap": ("tc.open-space", "gap"), "closeout": ("tc.closeout", "closeout"), "close out": ("tc.closeout", "closeout"),
-    "drive": ("tc.route", "drive route"), "drives": ("tc.route", "drive route"), "cut": ("tc.route", "cut route"),
-    "cuts": ("tc.route", "cut route"), "cutter": ("tc.route", "cut route"), "curls": ("tc.route", "curl route"),
-    "curl": ("tc.route", "curl route"), "roll": ("tc.route", "roll"), "rolls": ("tc.route", "roll"),
-    "kick": ("tc.pass-lane", "kick-out pass"), "skip": ("tc.pass-lane", "skip pass"), "pass": ("tc.pass-lane", "pass lane"),
-    "2v1": ("tc.marker", "2-on-1"), "2-on-1": ("tc.marker", "2-on-1"), "3v2": ("tc.marker", "3-on-2"),
-    "defender": ("tc.marker", "defender"), "defender's": ("tc.marker", "defender"), "attack the rim": ("tc.route", "rim attack"),
+    "gap": ("tc.open-space", "gap"), "closeout": ("tc.reaction-pulse", "closeout"), "close out": ("tc.reaction-pulse", "closeout"),
+    "drive": ("tc.drive-lane", "drive route"), "drives": ("tc.drive-lane", "drive route"), "cut": ("tc.drive-lane", "cut route"),
+    "cuts": ("tc.drive-lane", "cut route"), "cutter": ("tc.drive-lane", "cut route"), "curls": ("tc.drive-lane", "curl route"),
+    "curl": ("tc.drive-lane", "curl route"), "roll": ("tc.drive-lane", "roll"), "rolls": ("tc.drive-lane", "roll"),
+    "kick": ("tc.passing-lane", "kick-out pass"), "skip": ("tc.passing-lane", "skip pass"), "pass": ("tc.passing-lane", "pass lane"),
+    "2v1": ("tc.numbers-advantage", "2-on-1"), "2-on-1": ("tc.numbers-advantage", "2-on-1"), "3v2": ("tc.numbers-advantage", "3-on-2"),
+    "defender": ("tc.numbers-advantage", "defender"), "defender's": ("tc.numbers-advantage", "defender"), "attack the rim": ("tc.drive-lane", "rim attack"),
 }
 EMOTION = {"dream", "dreams", "family", "home", "sacrifice", "believe", "believed", "heart", "proud", "pride", "tears", "cried",
            "lost", "loss", "journey", "love", "alone", "fight", "fought", "hope", "mother", "father", "mum", "dad", "never",
@@ -201,16 +201,16 @@ def detect(doc: Doc, profile: dict, manifest: list[dict], names: list[str]) -> t
     hook_seg = {"type": "hook", "t_start": doc.words[0]["start"] if doc.words else 0, "t_end": doc.words[hook_end_i]["end"] if doc.words else 0,
                 "reason": f"first {profile['pacing'].get('hook_s', HOOK_S)} s = hook window (3-s view % is the best early signal)"}
     if doc.words:
-        add(item(doc, 0, hook_end_i, "hook", "ty.hook-title",
+        add(item(doc, 0, hook_end_i, "hook", "ty.impact-title",
                  "hook window: one 2-5 word title so frame 0 already reads in the feed (PCD method)", 5,
                  hold=hook_seg["t_end"] - hook_seg["t_start"]))
 
     # 2. numbers: money > percent > score > date (most specific first, no double use of the same words)
     for trig, comp, prio, why in [
-        ("money", "sp.money-card", 4, "money figure spoken: show the exact amount as a number card (needs `source`)"),
-        ("percent", "sp.stat-card", 4, "percentage spoken: stat card with the exact value (needs `source`)"),
-        ("score", "sp.score-card", 4, "score spoken: scoreboard card (needs `source`)"),
-        ("date", "sp.date-stamp", 2, "date/year spoken: small date stamp anchors the story in time"),
+        ("money", "sp.money-magnitude", 4, "money figure spoken: show the exact amount as a number card (needs `source`)"),
+        ("percent", "sp.stat-bars", 4, "percentage spoken: stat card with the exact value (needs `source`)"),
+        ("score", "sp.result-card", 4, "score spoken: scoreboard card (needs `source`)"),
+        ("date", "sp.timeline", 2, "date/year spoken: small date stamp anchors the story in time"),
     ]:
         for m in RX[trig].finditer(doc.text):
             i0, i1 = doc.span(m.start(), m.end())
@@ -220,7 +220,7 @@ def detect(doc: Doc, profile: dict, manifest: list[dict], names: list[str]) -> t
                 continue
             c = item(doc, i0, i1, trig, comp, why, prio, value_text=m.group(0), source=None, needs_source=trig != "date")
             if not comps.get("sp"):
-                c["component_id"] = "ty.kinetic-number" if trig != "date" else "ty.chip"
+                c["component_id"] = "ty.count-up-number" if trig != "date" else "ty.lockup"
                 c["reason"] += f"; profile '{profile['id']}' has no sports cards -> typographic number"
             add(c)
 
@@ -229,7 +229,7 @@ def detect(doc: Doc, profile: dict, manifest: list[dict], names: list[str]) -> t
         i0, i1 = doc.span(m.start(), m.end())
         if overlaps(i0, i1, {"money", "percent", "score"}):
             continue
-        add(item(doc, i0, i1, "record", "sp.record-card" if comps.get("sp") else "ty.chip",
+        add(item(doc, i0, i1, "record", "sp.record-badge" if comps.get("sp") else "ty.lockup",
                  f"record language ('{m.group(0)}'): highlight as a record card only with a verified source", 3, needs_source=True))
 
     # 4. places (gazetteer; multi-word first; ambiguous names need a context preposition)
@@ -248,7 +248,7 @@ def detect(doc: Doc, profile: dict, manifest: list[dict], names: list[str]) -> t
                     continue
                 if p["kind"] == "country" and nm != p["name"] and nm.endswith(("ish", "ian", "an", "ese", "ch")):
                     continue  # demonyms are adjectives ("Spanish basketball"): no map pin
-                add(item(doc, i0, i1, "place", "sp.map-pin" if comps.get("sp") else "ty.chip",
+                add(item(doc, i0, i1, "place", "sp.location-card" if comps.get("sp") else "ty.lockup",
                          f"place '{p['name']}' ({p['country']}): map pin at {p['lat']:.2f},{p['lon']:.2f}", 3,
                          place=p["name"], country=p["country"], lat=p["lat"], lon=p["lon"]))
     # place changes -> map-to-place transition
@@ -279,10 +279,10 @@ def detect(doc: Doc, profile: dict, manifest: list[dict], names: list[str]) -> t
             ok = [a for a in subjects[subj] if authorised(a) and a.get("kind", "photo") in ("photo", "cutout")]
             bad = [a for a in subjects[subj] if not authorised(a)]
             if ok and photo_ok:
-                comp, why = "ph.parallax-layers", f"'{subj}' has authorised asset {ok[0].get('id')} ({ok[0].get('rights')}): photo with layer parallax (no auto zoom)"
+                comp, why = "ph.parallax", f"'{subj}' has authorised asset {ok[0].get('id')} ({ok[0].get('rights')}): photo with layer parallax (no auto zoom)"
                 data = {"subject": subj, "asset": ok[0].get("id")}
             else:
-                comp = "ty.name-card"
+                comp = "ty.lockup"
                 why = (f"'{subj}': " + ("photos not allowed in this profile" if ok and not photo_ok else
                        f"asset(s) {[a.get('id') for a in bad]} not authorised (rights {[a.get('rights') for a in bad]})" if bad else
                        "no authorised photo in the manifest") + " -> typographic name card")
@@ -296,7 +296,7 @@ def detect(doc: Doc, profile: dict, manifest: list[dict], names: list[str]) -> t
         nums = re.findall(r"\d+(?:[.,]\d+)?", win)
         if not re.match(r"vs|versus|compared", m.group(0), re.I) and len(nums) < 2:
             continue  # bare comparatives ("more than a game") are too common to trigger without data
-        comp = "sp.compare-bars" if len(nums) >= 2 and comps.get("sp") else "ty.compare"
+        comp = "sp.player-compare" if len(nums) >= 2 and comps.get("sp") else "sp.player-compare"
         add(item(doc, max(0, i0 - 2), min(len(doc.words) - 1, i1 + 3), "comparison", comp,
                  f"comparison ('{m.group(0)}'" + (f", numbers {nums[:4]}" if nums else "") + "): show both sides at once", 2,
                  numbers=nums[:4], needs_source=bool(nums)))
@@ -310,7 +310,7 @@ def detect(doc: Doc, profile: dict, manifest: list[dict], names: list[str]) -> t
                 if overlaps(i0, i1, {"tactical"}):
                     continue
                 add(item(doc, i0, i1, "tactical", comp, f"tactical term '{phrase}': {what} overlay anchored to the play (world-space)",
-                         4 if comp in ("tc.screen-tag", "tc.open-space", "tc.coverage") else 3, kind="tactical", hold=1.4, concept=what))
+                         4 if comp in ("tc.screen-advantage", "tc.open-space", "tc.defensive-positions") else 3, kind="tactical", hold=1.4, concept=what))
     else:
         if any(re.search(rf"\b{re.escape(k)}\b", doc.text.lower()) for k in ("screen", "help", "rotation", "closeout")):
             rejected.append({"t_start": 0, "trigger": "tactical", "reason": f"profile '{profile['id']}' has no tactical overlays budget"})

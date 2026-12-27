@@ -143,18 +143,18 @@
   },
   "components": {
     "sp": [
-      "sp.map-pin",
-      "sp.route-arc",
-      "sp.date-stamp",
-      "sp.score-card"
+      "sp.location-card",
+      "sp.world-map",
+      "sp.timeline",
+      "sp.result-card"
     ],
     "ty": [
-      "ty.place-title",
-      "ty.name-card"
+      "ty.mask-reveal",
+      "ty.lockup"
     ],
     "ph": [
-      "ph.parallax-layers",
-      "ph.mask-reveal"
+      "ph.parallax",
+      "ph.transition"
     ],
     "tr": [
       "tr.map-to-place",
@@ -162,13 +162,13 @@
       "tr.ball-match-cut"
     ],
     "3d": [
-      "3d.globe-route"
+      "3d.globe"
     ],
     "sb": [
       "sb.emotional-storytelling"
     ],
     "au": [
-      "au.sound-events"
+      "au.syncmap"
     ],
     "tc": []
   },

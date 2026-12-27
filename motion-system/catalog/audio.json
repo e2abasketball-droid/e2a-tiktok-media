@@ -1,174 +1,192 @@
 [
- {
-  "render_cost": {
-   "class": "low",
-   "ms_per_frame": 72.2
+  {
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 72.2
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539"
+    ],
+    "status": "candidate",
+    "id": "au.syncmap",
+    "module": "audio",
+    "name": "Sync map analyser",
+    "description": "tools/mds/mds_audio_sync.py: speech segments, STT-to-audio alignment (affine + phrase DP), pause flags (>0.6 s in phrase, >2.9 s anywhere), energy/brightness events, stressed words, music onsets/tempo/beats/downbeat, typed cues snapped to beats only when they stay on their word.",
+    "purpose": "Land visual events on the voice (and the music) without hand timing.",
+    "file": "template/src/mds/audio/useSyncCue.ts",
+    "export": "useSyncCue",
+    "preview": {
+      "composition": "MdsSyncMapDemo",
+      "frame": 345,
+      "still": "motion-system/showcase/audio/au.syncmap-demo.jpg"
+    },
+    "params": [
+      {
+        "name": "type",
+        "type": "CueType",
+        "default": null,
+        "desc": "title_in|stat_reveal|screen|basket|visual_hit|scene_change|photo_reveal|product_in|logo_in|logo_out"
+      },
+      {
+        "name": "index",
+        "type": "number",
+        "default": 0,
+        "desc": "n-th cue of that type"
+      }
+    ],
+    "duration": {
+      "default": null,
+      "min": null,
+      "max": null,
+      "unit": "cue = instant (frame)"
+    },
+    "in_out": "Returns a frame; components animate around it.",
+    "use_for": [
+      "titles/stat reveals on the word",
+      "screen / basket graphics on the word",
+      "logo in/out"
+    ],
+    "avoid_for": [
+      "replacing editorial judgement: review cues in SyncMapView"
+    ],
+    "profiles": [
+      "tactical",
+      "coaching-lab",
+      "weekly",
+      "stories",
+      "creative-studio",
+      "team-tours",
+      "learn"
+    ],
+    "tests": [
+      "tools/mds/tests/test_audio_sync.py"
+    ]
   },
-  "compat": [
-   "9:16",
-   "16:9",
-   "remotion 4.0.539"
-  ],
-  "status": "candidate",
-  "id": "au.syncmap",
-  "module": "audio",
-  "name": "Sync map analyser",
-  "description": "tools/mds/mds_audio_sync.py: speech segments, STT-to-audio alignment (affine + phrase DP), pause flags (>0.6 s in phrase, >2.9 s anywhere), energy/brightness events, stressed words, music onsets/tempo/beats/downbeat, typed cues snapped to beats only when they stay on their word.",
-  "purpose": "Land visual events on the voice (and the music) without hand timing.",
-  "file": "template/src/mds/audio/useSyncCue.ts",
-  "export": "useSyncCue",
-  "preview": {
-   "composition": "MdsSyncMapDemo",
-   "frame": 345,
-   "still": "motion-system/showcase/audio/au.syncmap-demo.jpg"
+  {
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 72.2
+    },
+    "compat": [
+      "9:16",
+      "16:9",
+      "remotion 4.0.539"
+    ],
+    "status": "candidate",
+    "id": "au.syncmap-view",
+    "module": "audio",
+    "name": "SyncMapView",
+    "description": "Review strip: voice + music waveforms, speech regions, beat grid (downbeats taller), cue markers with labels, flagged pauses, playhead.",
+    "purpose": "Review and plan the edit against the audio.",
+    "file": "template/src/mds/audio/SyncMapView.tsx",
+    "export": "SyncMapView",
+    "preview": {
+      "composition": "MdsSyncMapDemo",
+      "frame": 300,
+      "still": "motion-system/showcase/audio/au.syncmap-view.jpg"
+    },
+    "params": [
+      {
+        "name": "syncmap",
+        "type": "SyncMap",
+        "default": null,
+        "desc": "mds_audio_sync.py output"
+      },
+      {
+        "name": "window",
+        "type": "number",
+        "default": null,
+        "desc": "seconds visible (scrolls)"
+      }
+    ],
+    "duration": {
+      "default": null,
+      "min": null,
+      "max": null,
+      "unit": "whole map"
+    },
+    "in_out": "Static strip with moving playhead.",
+    "use_for": [
+      "review renders",
+      "edit planning"
+    ],
+    "avoid_for": [
+      "published reels"
+    ],
+    "profiles": [
+      "tactical",
+      "coaching-lab",
+      "weekly",
+      "stories",
+      "creative-studio",
+      "team-tours",
+      "learn"
+    ],
+    "tests": [
+      "MdsSyncMapDemo stills"
+    ]
   },
-  "params": [
-   {
-    "name": "type",
-    "type": "CueType",
-    "default": null,
-    "desc": "title_in|stat_reveal|screen|basket|visual_hit|scene_change|photo_reveal|product_in|logo_in|logo_out"
-   },
-   {
-    "name": "index",
-    "type": "number",
-    "default": 0,
-    "desc": "n-th cue of that type"
-   }
-  ],
-  "duration": {
-   "default": null,
-   "min": null,
-   "max": null,
-   "unit": "cue = instant (frame)"
-  },
-  "in_out": "Returns a frame; components animate around it.",
-  "use_for": [
-   "titles/stat reveals on the word",
-   "screen / basket graphics on the word",
-   "logo in/out"
-  ],
-  "avoid_for": [
-   "replacing editorial judgement: review cues in SyncMapView"
-  ],
-  "profiles": [
-   "all"
-  ],
-  "tests": [
-   "tools/mds/tests/test_audio_sync.py"
-  ]
- },
- {
-  "render_cost": {
-   "class": "low",
-   "ms_per_frame": 72.2
-  },
-  "compat": [
-   "9:16",
-   "16:9",
-   "remotion 4.0.539"
-  ],
-  "status": "candidate",
-  "id": "au.syncmap-view",
-  "module": "audio",
-  "name": "SyncMapView",
-  "description": "Review strip: voice + music waveforms, speech regions, beat grid (downbeats taller), cue markers with labels, flagged pauses, playhead.",
-  "purpose": "Review and plan the edit against the audio.",
-  "file": "template/src/mds/audio/SyncMapView.tsx",
-  "export": "SyncMapView",
-  "preview": {
-   "composition": "MdsSyncMapDemo",
-   "frame": 300,
-   "still": "motion-system/showcase/audio/au.syncmap-view.jpg"
-  },
-  "params": [
-   {
-    "name": "syncmap",
-    "type": "SyncMap",
-    "default": null,
-    "desc": "mds_audio_sync.py output"
-   },
-   {
-    "name": "window",
-    "type": "number",
-    "default": null,
-    "desc": "seconds visible (scrolls)"
-   }
-  ],
-  "duration": {
-   "default": null,
-   "min": null,
-   "max": null,
-   "unit": "whole map"
-  },
-  "in_out": "Static strip with moving playhead.",
-  "use_for": [
-   "review renders",
-   "edit planning"
-  ],
-  "avoid_for": [
-   "published reels"
-  ],
-  "profiles": [
-   "all"
-  ],
-  "tests": [
-   "MdsSyncMapDemo stills"
-  ]
- },
- {
-  "render_cost": {
-   "class": "low",
-   "ms_per_frame": 72.2
-  },
-  "compat": [
-   "python3 + numpy + scipy + ffmpeg 6"
-  ],
-  "status": "experimental",
-  "id": "au.voice-first-mix",
-  "module": "audio",
-  "name": "Voice-first mix automation",
-  "description": "tools/mds/mds_mix.py: music ducking (pre-roll 120-200 ms, recovery 400-900 ms, short gaps stay ducked), swells only in voice gaps, speech-to-music target per profile (A 18 / B 14 / C 10 dB), fixed gain + 4x oversampled limiter -> -14 LUFS, TP <= -1 dBTP; optional cleanup chain for real recordings.",
-  "purpose": "Repeatable voice-first mixes; compare treatments on the same stems.",
-  "file": "tools/mds/mds_mix.py",
-  "export": "mix_profile",
-  "preview": {
-   "composition": "MdsSyncMapDemo",
-   "frame": 0,
-   "still": "motion-system/showcase/audio/au.syncmap-demo.jpg"
-  },
-  "params": [
-   {
-    "name": "--profiles",
-    "type": "A|B|C",
-    "default": "A,B,C",
-    "desc": "voice priority / documentary / cinematic"
-   },
-   {
-    "name": "--cleanup",
-    "type": "flag",
-    "default": false,
-    "desc": "real recordings only"
-   }
-  ],
-  "duration": {
-   "default": null,
-   "min": null,
-   "max": null,
-   "unit": "whole stem"
-  },
-  "in_out": "n/a (audio)",
-  "use_for": [
-   "every narrated video with music"
-  ],
-  "avoid_for": [
-   "SFX placement (use tools/audio/e2a_sound_events.py)"
-  ],
-  "profiles": [
-   "all"
-  ],
-  "tests": [
-   "tools/mds/tests/test_audio_sync.py (ducking envelope)"
-  ]
- }
+  {
+    "render_cost": {
+      "class": "low",
+      "ms_per_frame": 72.2
+    },
+    "compat": [
+      "python3 + numpy + scipy + ffmpeg 6"
+    ],
+    "status": "experimental",
+    "id": "au.voice-first-mix",
+    "module": "audio",
+    "name": "Voice-first mix automation",
+    "description": "tools/mds/mds_mix.py: music ducking (pre-roll 120-200 ms, recovery 400-900 ms, short gaps stay ducked), swells only in voice gaps, speech-to-music target per profile (A 18 / B 14 / C 10 dB), fixed gain + 4x oversampled limiter -> -14 LUFS, TP <= -1 dBTP; optional cleanup chain for real recordings.",
+    "purpose": "Repeatable voice-first mixes; compare treatments on the same stems.",
+    "file": "tools/mds/mds_mix.py",
+    "export": "mix_profile",
+    "preview": {
+      "composition": "MdsSyncMapDemo",
+      "frame": 0,
+      "still": "motion-system/showcase/audio/au.syncmap-demo.jpg"
+    },
+    "params": [
+      {
+        "name": "--profiles",
+        "type": "A|B|C",
+        "default": "A,B,C",
+        "desc": "voice priority / documentary / cinematic"
+      },
+      {
+        "name": "--cleanup",
+        "type": "flag",
+        "default": false,
+        "desc": "real recordings only"
+      }
+    ],
+    "duration": {
+      "default": null,
+      "min": null,
+      "max": null,
+      "unit": "whole stem"
+    },
+    "in_out": "n/a (audio)",
+    "use_for": [
+      "every narrated video with music"
+    ],
+    "avoid_for": [
+      "SFX placement (use tools/audio/e2a_sound_events.py)"
+    ],
+    "profiles": [
+      "tactical",
+      "coaching-lab",
+      "weekly",
+      "stories",
+      "creative-studio",
+      "team-tours",
+      "learn"
+    ],
+    "tests": [
+      "tools/mds/tests/test_audio_sync.py (ducking envelope)"
+    ]
+  }
 ]

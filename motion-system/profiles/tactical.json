@@ -144,18 +144,18 @@
   },
   "components": {
     "tc": [
-      "tc.marker",
-      "tc.route",
-      "tc.pass-lane",
-      "tc.screen-tag",
+      "tc.numbers-advantage",
+      "tc.drive-lane",
+      "tc.passing-lane",
+      "tc.screen-advantage",
       "tc.open-space",
-      "tc.coverage",
-      "tc.freeze-label"
+      "tc.defensive-positions",
+      "tc.decision-fork"
     ],
     "ty": [
-      "ty.hook-title",
-      "ty.concept-title",
-      "ty.chip"
+      "ty.impact-title",
+      "ty.line-reveal",
+      "ty.lockup"
     ],
     "sb": [
       "sb.sports-minimal"
@@ -166,13 +166,13 @@
       "tr.camera-3d"
     ],
     "sp": [
-      "sp.score-chip"
+      "sp.scoreboard"
     ],
     "3d": [
-      "3d.court-scene"
+      "3d.minicourt"
     ],
     "au": [
-      "au.sound-events"
+      "au.syncmap"
     ],
     "ph": []
   },

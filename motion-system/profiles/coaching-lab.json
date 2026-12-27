@@ -144,15 +144,13 @@
   },
   "components": {
     "tc": [
-      "tc.marker",
-      "tc.leg-load",
-      "tc.pivot-arc",
-      "tc.freeze-label",
-      "tc.measure"
+      "tc.numbers-advantage",
+      "tc.decision-fork",
+      "tc.distance-ruler"
     ],
     "ty": [
-      "ty.concept-title",
-      "ty.step-list"
+      "ty.line-reveal",
+      "ty.word-reveal"
     ],
     "sb": [
       "sb.educational"
@@ -162,11 +160,10 @@
       "tr.speed-ramp"
     ],
     "3d": [
-      "3d.court-scene",
-      "3d.pose-compare"
+      "3d.minicourt"
     ],
     "au": [
-      "au.sound-events"
+      "au.syncmap"
     ],
     "sp": [],
     "ph": []

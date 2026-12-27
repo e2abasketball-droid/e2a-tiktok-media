@@ -143,19 +143,19 @@
   },
   "components": {
     "ph": [
-      "ph.parallax-layers",
-      "ph.mask-reveal",
-      "ph.depth-type",
+      "ph.parallax",
+      "ph.transition",
+      "ph.editorial",
       "ph.light-sweep"
     ],
     "ty": [
       "ty.depth-title",
-      "ty.number-behind",
-      "ty.quote"
+      "ty.occluded-title",
+      "ty.line-reveal"
     ],
     "sp": [
-      "sp.map-pin",
-      "sp.date-stamp",
+      "sp.location-card",
+      "sp.timeline",
       "sp.timeline"
     ],
     "tr": [
@@ -167,7 +167,7 @@
       "sb.documentary-cinematic"
     ],
     "au": [
-      "au.sound-events"
+      "au.syncmap"
     ],
     "tc": [],
     "3d": []
