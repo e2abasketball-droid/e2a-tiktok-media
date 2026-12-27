@@ -1,0 +1,94 @@
+{
+  "updated": "2026-12-27",
+  "policy": "Skills are pinned to the commit below. Markdown only was copied; no script from any skill was executed. Re-verify (README, SKILL.md, licence, scripts) before updating a pin.",
+  "skills": [
+    {
+      "id": "lottiefiles-motion-design",
+      "repo": "https://github.com/LottieFiles/motion-design-skill",
+      "command_in_reference": "npx skills add LottieFiles/motion-design-skill",
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "commit_date": "2026-11-19",
+      "licence": "MIT",
+      "installed_as": ".claude/skills/motion-design/ (auto-discovered)",
+      "how_installed": "git clone --depth 1, copied skills/motion-design (markdown only)",
+      "used_for": "Timing/easing tables, 3-durations rule, 1/3 rules, stagger budget, Disney principles -> core/tokens.ts DUR/EASE, core/motion.ts stagger(), docs/01-motion-principles.md",
+      "projects": ["MDS core", "all MDS modules"],
+      "status": "integrated"
+    },
+    {
+      "id": "threejs-skills",
+      "repo": "https://github.com/CloudAI-X/threejs-skills",
+      "command_in_reference": "npx skills add CloudAI-X/threejs-skills",
+      "commit": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+      "commit_date": "2026-12-23",
+      "licence": "MIT",
+      "installed_as": ".claude/skills/threejs-{fundamentals,materials,lighting,animation,postprocessing,performance,geometry,textures,react-three-fiber}/ (9 of 18; webxr, physics, audio, interaction, loaders, exporters, labels, shaders, asset-pipeline left out: not needed for frame rendering)",
+      "how_installed": "git clone --depth 1, copied 9 skill folders (markdown only)",
+      "compat": "Project uses three 0.180 + @react-three/fiber 9.8 + @remotion/three 4.0.539. In Remotion use ThreeCanvas and drive everything from useCurrentFrame (never useFrame clocks).",
+      "used_for": "MDS three module (3D assets), lighting/shadow presets",
+      "projects": ["MDS three"],
+      "status": "integrated"
+    },
+    {
+      "id": "remotion-skills",
+      "repo": "https://github.com/remotion-dev/skills",
+      "command_in_reference": "npx skills add remotion-dev/skills",
+      "commit": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
+      "commit_date": "2026-12-21",
+      "skill_package_version": "4.0.551",
+      "licence": "Remotion licence (part of the Remotion monorepo); not copied into this public repo",
+      "installed_as": "Already available in Claude sessions as the remotion:* plugin skills (remotion-best-practices, remotion-markup, remotion-captions, remotion-render ...). Not duplicated.",
+      "compat": "Skills target 4.0.551; project pins 4.0.539 (no mass upgrade). Added only @remotion/transitions, shapes, paths, layout-utils at exactly 4.0.539.",
+      "used_for": "TransitionSeries custom presentations (MDS transitions), captions pattern, sequencing, render flags, fonts loading",
+      "projects": ["MDS transitions", "MDS subs", "all galleries"],
+      "status": "integrated (plugin)"
+    },
+    {
+      "id": "gsap-skills",
+      "repo": "https://github.com/greensock/gsap-skills",
+      "command_in_reference": "npx skills add greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "commit_date": "2026-04-21",
+      "licence": "Skills MIT; GSAP library itself: GSAP Standard 'no charge' licence (free incl. commercial use and all plugins since the Webflow acquisition)",
+      "installed_as": ".claude/skills/gsap-{core,timeline,react,utils,plugins,performance}/ (scrolltrigger and frameworks left out: scroll is meaningless in frame rendering)",
+      "dependency": "gsap 3.15.1 pinned in template/package.json",
+      "used_for": "core/gsap.ts useGsapValues(): paused timeline seeked to frame/fps on plain objects (deterministic). Comparison lab.",
+      "projects": ["MDS core", "MDS lab comparison"],
+      "status": "integrated"
+    },
+    {
+      "id": "hyperframes",
+      "repo": "https://github.com/heygen-com/hyperframes",
+      "command_in_reference": "npx skills add heygen-com/hyperframes",
+      "commit": "c4167f976934083b7245c5c01fce1df52d387021",
+      "commit_date": "2026-12-27",
+      "cli_version": "hyperframes 0.10.79 (npm)",
+      "licence": "Apache-2.0",
+      "installed_as": "motion-system/vendor-skills/hyperframes/ (REFERENCE ONLY, not auto-discovered)",
+      "why_not_auto": "Its description claims every video task ('Use it unless another framework is asked') and its work loop sends a usage beacon (npx hyperframes events). Remotion stays the main route until the lab proves otherwise. When used: HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1, never run 'events', render with PRODUCER_HEADLESS_SHELL_PATH=<local headless shell>.",
+      "used_for": "Alternative route experiments (motion-system/lab/hyperframes), see motion-system/benchmarks/",
+      "projects": ["MDS lab comparison"],
+      "status": "lab"
+    },
+    {
+      "id": "impeccable",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "command_in_reference": "npx skills add pbakaus/impeccable",
+      "commit": "6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a",
+      "commit_date": "2026-12-27",
+      "skill_version": "4.13.21 (engine 0.1.56)",
+      "licence": "Apache-2.0 (NOTICE kept)",
+      "installed_as": "motion-system/vendor-skills/impeccable/ (REFERENCE ONLY: SKILL.md + reference/*.md)",
+      "why_not_auto": "Scope is web/app UI and its setup runs a launcher that downloads and executes a platform binary. Its principles (craft floor, critique rubric, anti-pattern 'refuse' list, typeset, layout, quieter, distill) were adapted to video in motion-system/docs/14-art-direction.md and tools/mds/mds_art_audit.py.",
+      "used_for": "E2A art direction audit for video frames",
+      "projects": ["MDS art direction", "all demos QC"],
+      "status": "adapted"
+    }
+  ],
+  "already_installed_before": [
+    ".claude/skills/e2a-video-editing-intelligence (media repo)",
+    ".claude/agents/e2a-3d-animation.md (media repo)",
+    "remotion:* plugin skills (session)",
+    "Knowledge Hub e2a-* skills (e2a-orchestrator, e2a-a1-content, e2a-brand ...)"
+  ]
+}
