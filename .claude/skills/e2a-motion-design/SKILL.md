@@ -19,6 +19,7 @@ If the folder is missing on your branch, the MDS lives on branch `claude/project
 3. **Propose effects** — `python3 tools/mds/mds_select.py --stt words.json --profile <p> --manifest assets.json --out sel.json`
    then `python3 tools/mds/mds_density.py sel.json --profile <p> --out plan.json`. Every proposal carries a reason;
    drop anything that doesn't improve understanding. Data cards need a real `source` before render (no invented data).
+   A standalone card/still with no voice skips this step: pick from the profile's `components` list directly.
 4. **Pick components** from `CATALOG.md` by id (`tr.*` transitions, `ty.*` type, `sp.*` sports/data/maps, `ph.*` photo,
    `3d.*`, `sb.*` subtitles, `tc.*` tactical, `au.*` audio). Prefer status `candidate`; `experimental` only with a test render.
    Look at the gallery stills in `motion-system/showcase/<module>/` to see them.
@@ -36,7 +37,8 @@ If the folder is missing on your branch, the MDS lives on branch `claude/project
 8. **Audio plan** — voice first; reuse approved takes (never regenerate for a re-edit); music only E2A-owned
    (`music/e2a_music.py`) or owner-supplied; SFX only from `template/public/sfx/e2a/`; never ball-bounce sounds.
    Sync cues: `tools/mds/mds_audio_sync.py`; mix: `tools/mds/mds_mix.py` → −14 LUFS ±1, TP ≤ −1 dBTP.
-9. **Test render** — `tools/mds/render.sh <Comp> out.png --frame=N` stills, then `PREVIEW=1 tools/mds/render.sh <Comp> out.mp4`,
+9. **Test render** — a new composition goes in the video's own folder with its own `register.tsx` mounted from the
+   module/demo register (pattern: `template/src/mds/demos/C/`); for a throwaway test, mount it temporarily and revert. Then: `tools/mds/render.sh <Comp> out.png --frame=N` stills, then `PREVIEW=1 tools/mds/render.sh <Comp> out.mp4`,
    LOOK at the stills, fix, then one final render. `render.sh` serialises renders (flock): never run two at once.
    3D scenes must leave on a hard cut (a designed transition re-mounts the canvas and drops a frame — open bug).
 10. **QC** — `python3 tools/mds/mds_qc.py out.mp4 --profile <p> --md QC.md` (+ `mds_art_audit.py` for covers/stills),

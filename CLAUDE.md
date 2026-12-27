@@ -57,6 +57,7 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
 14. **E2A MOTION DESIGN SYSTEM (MDS v1, 2026-12-27, branch `claude/project-thread-l3zia9`, pending owner approval)**: for any
     motion graphics / transitions / kinetic type / data graphics / photo / 3D / overlays / subtitles, use skill
     `e2a-motion-design` and `motion-system/README.md` (catalog, profiles, selector, render.sh, mds_qc) before building new ones.
+    MDS type = Barlow system of `produccion/E2A_ELITE_SPORTS_EDITING_STANDARD.md` (rule 4's Anton + Inter = legacy episodes).
 
 ## 4. Publishing & safety (hard gates)
 - **Never publish, schedule, edit or delete Metricool posts without an explicit owner order in the current thread.**

@@ -42,3 +42,6 @@ Rendered galleries and demos (MP4, not in git): `/mnt/project-files/E2A_MOTION_D
 - `render.sh` re-bundles on every call (bundle once and reuse is ~2× faster for many stills).
 - Renders before 27 Dec evening came out `yuvj420p`; `render.sh` now outputs yuv420p tv-range bt709.
 - No human has listened to the demo mixes yet (measured only).
+- `.claude/skills/e2a-motion-design` is picked up by sessions started after it exists (a session started earlier must read the file).
+- `mds_art_audit.py` flags '01/02 chapter numbers' as template-looking, while Weekly uses them by design: treat that WARN as advisory for Weekly.
+- Fresh-session test (27 Dec): a context-free agent found the system via CLAUDE.md rule 14 → README → skill and rendered a correct Weekly money card (art audit 98/100) in ~90 s.

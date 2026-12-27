@@ -150,7 +150,9 @@
       "sp.record-badge",
       "sp.player-compare",
       "sp.location-card",
-      "sp.timeline"
+      "sp.timeline",
+      "sp.contract-card",
+      "sp.transfer-card"
     ],
     "ty": [
       "ty.count-up-number",
