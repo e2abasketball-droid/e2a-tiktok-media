@@ -1,0 +1,172 @@
+{
+ "_doc": "DEMO A showreel timeline (frames @30). scenes[i].dur includes the overlap with the transition that leaves it; links[i] joins scenes[i] -> scenes[i+1] (null = hard cut). Read by Showreel.tsx AND tools/mds/demoA_audio.py (SFX placement), so picture and sound share one source. Never put a designed transition on the EXIT of a 3D (Stage3D) scene: the presentation wrapper remounts the outgoing scene when the transition starts and the WebGL canvas drops a frame (seen at the 3D->tactics court-lines in v1).",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "hook",
+   "dur": 105,
+   "chapter": null
+  },
+  {
+   "id": "tr-court",
+   "dur": 75,
+   "chapter": "TRANSITIONS"
+  },
+  {
+   "id": "tr-hardwood",
+   "dur": 70,
+   "chapter": "TRANSITIONS"
+  },
+  {
+   "id": "tr-editorial",
+   "dur": 70,
+   "chapter": "TRANSITIONS"
+  },
+  {
+   "id": "type",
+   "dur": 205,
+   "chapter": "TYPE"
+  },
+  {
+   "id": "data-score",
+   "dur": 85,
+   "chapter": "DATA"
+  },
+  {
+   "id": "data-bars",
+   "dur": 80,
+   "chapter": "DATA"
+  },
+  {
+   "id": "data-player",
+   "dur": 85,
+   "chapter": "DATA"
+  },
+  {
+   "id": "data-shots",
+   "dur": 90,
+   "chapter": "DATA"
+  },
+  {
+   "id": "map-world",
+   "dur": 125,
+   "chapter": "MAPS"
+  },
+  {
+   "id": "map-location",
+   "dur": 90,
+   "chapter": "MAPS"
+  },
+  {
+   "id": "photo-parallax",
+   "dur": 100,
+   "chapter": "PHOTO"
+  },
+  {
+   "id": "photo-editorial",
+   "dur": 100,
+   "chapter": "PHOTO"
+  },
+  {
+   "id": "tactics",
+   "dur": 210,
+   "chapter": "TACTICS"
+  },
+  {
+   "id": "3d-ball",
+   "dur": 95,
+   "chapter": "3D"
+  },
+  {
+   "id": "3d-trophy",
+   "dur": 95,
+   "chapter": "3D"
+  },
+  {
+   "id": "brand",
+   "dur": 120,
+   "chapter": "BRAND"
+  },
+  {
+   "id": "outro",
+   "dur": 130,
+   "chapter": null
+  }
+ ],
+ "links": [
+  {
+   "tr": "tr.type-wipe",
+   "dur": 30,
+   "props": {
+    "text": "MOTION"
+   }
+  },
+  {
+   "tr": "tr.texture-wipe",
+   "dur": 22,
+   "props": {
+    "direction": "right"
+   }
+  },
+  {
+   "tr": "tr.whip-pan",
+   "dur": 12,
+   "props": {
+    "direction": "left"
+   }
+  },
+  {
+   "tr": "tr.animated-mask",
+   "dur": 24,
+   "props": {}
+  },
+  {
+   "tr": "tr.scoreboard-flip",
+   "dur": 24,
+   "props": {}
+  },
+  null,
+  null,
+  null,
+  {
+   "tr": "tr.layer-slide",
+   "dur": 22,
+   "props": {
+    "direction": "up"
+   }
+  },
+  {
+   "tr": "tr.map-to-place",
+   "dur": 42,
+   "props": {
+    "place": "barcelona"
+   }
+  },
+  {
+   "tr": "tr.light-reveal",
+   "dur": 26,
+   "props": {
+    "x": 0.5,
+    "y": 0.42
+   }
+  },
+  null,
+  {
+   "tr": "tr.court-lines",
+   "dur": 30,
+   "props": {}
+  },
+  {
+   "tr": "tr.real-to-3d",
+   "dur": 26,
+   "props": {}
+  },
+  null,
+  null,
+  {
+   "tr": "tr.logo-reveal",
+   "dur": 30,
+   "props": {}
+  }
+ ]
+}
