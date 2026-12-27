@@ -1,0 +1,92 @@
+{
+ "version": "E2A_X_OSE_Video02_A",
+ "fps": 30,
+ "duration": 38.0,
+ "voice": "/tmp/ose6/mix/A/voice_bus.wav",
+ "words": "/tmp/ose6/mix/A/words_reel.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "density": {
+  "max_events": 8,
+  "max_impacts": 1
+ },
+ "design": "Documentary restraint: music + real court sound carry the film; seven quiet accents tied to titles and the end card.",
+ "events": [
+  {
+   "id": "title_land",
+   "type": "TITLE",
+   "sound": "whoosh_quick_a",
+   "t": 0.42,
+   "anchor": "peak",
+   "rel_db": -20,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "CAN YOUR TEAM HANDLE EUROPE? lands in phases over the hook layup"
+  },
+  {
+   "id": "different_game",
+   "type": "TITLE",
+   "sound": "whoosh_quick_air",
+   "t": 9.8,
+   "anchor": "peak",
+   "rel_db": -24,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "A DIFFERENT GAME line draws on as the music build starts"
+  },
+  {
+   "id": "adapt",
+   "type": "GRAPHIC_MOVE",
+   "sound": "click_tag_on",
+   "t": 19.65,
+   "anchor": "onset",
+   "rel_db": -27,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "ADAPT keyword"
+  },
+  {
+   "id": "compete",
+   "type": "GRAPHIC_MOVE",
+   "sound": "click_tag_on",
+   "t": 21.07,
+   "anchor": "onset",
+   "rel_db": -27,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "COMPETE keyword"
+  },
+  {
+   "id": "together",
+   "type": "SPACE_REVEAL",
+   "sound": "reveal_air",
+   "t": 21.55,
+   "anchor": "onset",
+   "rel_db": -24,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "E2A x OSE BARCELONA tag reveals on \"Together\""
+  },
+  {
+   "id": "endcard",
+   "type": "TRANSITION",
+   "sound": "whoosh_deep_a",
+   "t": 33.8,
+   "anchor": "peak",
+   "rel_db": -20,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "cut to the end card lockup"
+  },
+  {
+   "id": "cta",
+   "type": "GRAPHIC_MOVE",
+   "sound": "click_precise_a",
+   "t": 35.3,
+   "anchor": "onset",
+   "rel_db": -26,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "DM US \"SPAIN\" appears"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "version": "E2A_X_OSE_Video02_B",
+ "fps": 30,
+ "duration": 31.0,
+ "voice": "/tmp/ose6/mix/B/voice_bus.wav",
+ "words": "/tmp/ose6/mix/B/words_reel.json",
+ "library": "/home/user/e2a-tiktok-media/template/public/sfx/e2a/library.json",
+ "density": {
+  "max_events": 8,
+  "max_impacts": 1
+ },
+ "design": "High-retention: one hook impact, stamps on ADAPT/DECIDE/COMPETE, end-card whoosh, CTA tick.",
+ "events": [
+  {
+   "id": "hook",
+   "type": "IMPACT",
+   "sound": "impact_hook_sub_b",
+   "t": 0.02,
+   "anchor": "onset",
+   "rel_db": -14,
+   "voice_mode": "feature",
+   "priority": 3,
+   "visual": "hook title punch on the slow-motion layup"
+  },
+  {
+   "id": "systems",
+   "type": "GRAPHIC_MOVE",
+   "sound": "whoosh_quick_a",
+   "t": 4.47,
+   "anchor": "peak",
+   "rel_db": -22,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "split screen opens on \"Different systems\""
+  },
+  {
+   "id": "adapt",
+   "type": "GRAPHIC_MOVE",
+   "sound": "click_tag_on",
+   "t": 9.94,
+   "anchor": "onset",
+   "rel_db": -27,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "ADAPT stamp"
+  },
+  {
+   "id": "decide",
+   "type": "GRAPHIC_MOVE",
+   "sound": "click_tag_on",
+   "t": 10.44,
+   "anchor": "onset",
+   "rel_db": -27,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "DECIDE stamp"
+  },
+  {
+   "id": "compete",
+   "type": "GRAPHIC_MOVE",
+   "sound": "whoosh_quick_air",
+   "t": 11.36,
+   "anchor": "peak",
+   "rel_db": -24,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "COMPETE stamp"
+  },
+  {
+   "id": "together",
+   "type": "SPACE_REVEAL",
+   "sound": "reveal_air",
+   "t": 11.85,
+   "anchor": "onset",
+   "rel_db": -24,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "E2A x OSE BARCELONA tag on \"Together\""
+  },
+  {
+   "id": "endcard",
+   "type": "TRANSITION",
+   "sound": "whoosh_deep_a",
+   "t": 24.1,
+   "anchor": "peak",
+   "rel_db": -20,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "cut to the end card"
+  },
+  {
+   "id": "cta",
+   "type": "GRAPHIC_MOVE",
+   "sound": "click_precise_a",
+   "t": 27.16,
+   "anchor": "onset",
+   "rel_db": -26,
+   "voice_mode": "under",
+   "priority": 3,
+   "visual": "DM US \"SPAIN\" lands on the final music hit"
+  }
+ ]
+}
