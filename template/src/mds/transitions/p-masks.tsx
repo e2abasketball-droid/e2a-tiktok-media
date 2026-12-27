@@ -118,7 +118,7 @@ const SplitC: PC<SplitRevealProps> = ({children, presentationDirection, presenta
   const vert = (passedProps.seam ?? (portrait ? 'horizontal' : 'vertical')) === 'vertical';
   const at = passedProps.at ?? 0.5;
   const t = EASE.move(seg(p, 0, 1));
-  if (presentationDirection === 'entering') return <Layer style={{transform: `scale(${mix(1.06, 1, EASE.enter(p))})`}}>{children}</Layer>;
+  if (presentationDirection === 'entering') return <Layer style={{transform: `scale(${mix(1.06, 1, EASE.enter(p))})`, opacity: p <= 0 ? 0 : 1}}>{children}</Layer>; // exiting is identity (no zIndex) at p=0
   const L = vert ? w : h;
   const a = at * L;
   const d1 = -t * a - 8 * t, d2 = t * (L - a) + 8 * t;
