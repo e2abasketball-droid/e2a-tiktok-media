@@ -72,6 +72,10 @@ export type Gev2Spec = VfxSpec & {
   house?: HouseKey[];
   /** seconds added to the clock of the LED boards: which words stand behind the players of this shot (the text runs 0.022 of its loop per second) */
   boards?: number;
+  /** false = the cube over the centre circle is not drawn in this shot (opt-in; for high cameras whose view runs across the centre line, where it would hide players) */
+  cube?: boolean;
+  /** false = the banners under the roof behind both baskets are not drawn in this shot (opt-in; a banner close to a high camera shows its letters mirrored) */
+  banners?: boolean;
   /** controlled comparison: frame n shows clip second `at` under take n, same bodies, same camera, one browser page (tools/gev2/look_lab.py). A take goes on top of the style of the shot */
   takes?: {at: number; list: {light?: unknown; grade?: unknown; court?: unknown}[]};
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
@@ -420,7 +424,7 @@ export class World {
     const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw, ink: this.style.court.proj?.ink, cam: k}), this.court.window);
     this.court.commit(n);
     const tF = performance.now();
-    this.arena.update({t, clip: clip + (spec.boards ?? 0), cam: this.camera.position, make: this.make});
+    this.arena.update({t, clip: clip + (spec.boards ?? 0), cam: this.camera.position, make: this.make, cube: spec.cube, banners: spec.banners});
     const own = this.play as {shotClock?: number; gev2?: {shotClock?: number}} | undefined;
     this.arena.setClock(clockAt(spec.shotClock ?? own?.gev2?.shotClock ?? own?.shotClock, t, this.make));
     const focus = this.focusAt(clip, t, k);

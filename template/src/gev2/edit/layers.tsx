@@ -7,7 +7,8 @@ import {PRESSBREAK} from './pressbreak';
 import {REEL} from './reel';
 import type {LayerProps} from './titles';
 import {TITLES} from './titles';
+import {TRANSITION} from './transition';
 
 export type {LayerProps} from './titles';
-export const LAYERS: Record<string, React.FC<LayerProps>> = {...TITLES, ...GRAPHICS, ...IDENTITY, ...REEL, ...PRESSBREAK};
+export const LAYERS: Record<string, React.FC<LayerProps>> = {...TITLES, ...GRAPHICS, ...IDENTITY, ...REEL, ...PRESSBREAK, ...TRANSITION};
 export const registerLayer = (name: string, f: React.FC<LayerProps>) => { LAYERS[name] = f; };
