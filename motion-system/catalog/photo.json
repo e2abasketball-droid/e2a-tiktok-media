@@ -1,0 +1,788 @@
+[
+ {
+  "id": "ph.parallax",
+  "module": "photo",
+  "name": "Parallax photo",
+  "description": "Plate, subject and optional foreground drift at different depths; background depth-of-field blur.",
+  "purpose": "Bring a still to life without zooming or warping it.",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "ParallaxPhoto",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 95,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.parallax.jpg"
+  },
+  "params": [
+   {
+    "name": "photo",
+    "type": "PhotoLayers",
+    "default": "-",
+    "desc": "plate + subject cutout from tools/mds/photo_layers.py"
+   },
+   {
+    "name": "framing",
+    "type": "{scale,cx,cy}",
+    "default": "{}",
+    "desc": "STATIC crop (never animated)"
+   },
+   {
+    "name": "drift",
+    "type": "{x,y}",
+    "default": "{x:36,y:-8}",
+    "desc": "subject-plane travel in px"
+   },
+   {
+    "name": "dof",
+    "type": "number",
+    "default": "3",
+    "desc": "bg blur px"
+   },
+   {
+    "name": "push",
+    "type": "number",
+    "default": "0",
+    "desc": "one motivated push, max 0.04"
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 60,
+   "max": 240,
+   "unit": "frames@30"
+  },
+  "in_out": "Continuous calm drift across the clip; no entrance of its own.",
+  "use_for": [
+   "story openers",
+   "founder / coach portraits",
+   "weekly news photo"
+  ],
+  "avoid_for": [
+   "more than 1-2 pushes per video",
+   "group photos where the cutout fails"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "team-tours"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.light-sweep",
+  "module": "photo",
+  "name": "Light sweep",
+  "description": "Warm light band crosses the plate; a narrow rim light passes over the subject, masked by its own alpha.",
+  "purpose": "Premium reveal of a portrait or product photo.",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "LightSweepPhoto",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 180,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.light-sweep.jpg"
+  },
+  "params": [
+   {
+    "name": "photo",
+    "type": "PhotoLayers",
+    "default": "-",
+    "desc": "plate + subject cutout from tools/mds/photo_layers.py"
+   },
+   {
+    "name": "framing",
+    "type": "{scale,cx,cy}",
+    "default": "{}",
+    "desc": "STATIC crop (never animated)"
+   },
+   {
+    "name": "at",
+    "type": "frames",
+    "default": "12",
+    "desc": "sweep start"
+   },
+   {
+    "name": "sweepDur",
+    "type": "frames",
+    "default": "54",
+    "desc": ""
+   },
+   {
+    "name": "tone",
+    "type": "'gold'|'white'",
+    "default": "gold",
+    "desc": "warm white or cool white"
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 60,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Light only while passing (sin envelope).",
+  "use_for": [
+   "portrait intro",
+   "award / signing photos"
+  ],
+  "avoid_for": [
+   "dark low-res photos (shows grain)"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "team-tours",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.editorial",
+  "module": "photo",
+  "name": "Editorial photo",
+  "description": "Display word BEHIND the subject (occluded by the cutout), gold frame behind, gold rule and caption IN FRONT auto-placed away from subject and head.",
+  "purpose": "Magazine-style title card from a portrait.",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "EditorialPhoto",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 295,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.editorial.jpg"
+  },
+  "params": [
+   {
+    "name": "photo",
+    "type": "PhotoLayers",
+    "default": "-",
+    "desc": "plate + subject cutout from tools/mds/photo_layers.py"
+   },
+   {
+    "name": "framing",
+    "type": "{scale,cx,cy}",
+    "default": "{}",
+    "desc": "STATIC crop (never animated)"
+   },
+   {
+    "name": "word",
+    "type": "string",
+    "default": "FOUNDERS",
+    "desc": "back word"
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "default": "...",
+    "desc": "front caption"
+   },
+   {
+    "name": "kicker",
+    "type": "string",
+    "default": "E2A Stories",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 75,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Word wipes up with tracking settle; frame draws down; rule draws across; caption fades up.",
+  "use_for": [
+   "story chapter cards",
+   "player/coach intros"
+  ],
+  "avoid_for": [
+   "photos where the subject fills the frame (no room for type)"
+  ],
+  "profiles": [
+   "stories",
+   "weekly",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.graphics-around",
+  "module": "photo",
+  "name": "Graphics around subject",
+  "description": "Gold rings drawn around the cutout: back half behind the subject, front half in front; vertical guide lines.",
+  "purpose": "Spotlight one person with depth graphics.",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "GraphicsAroundSubject",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 390,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.graphics-around.jpg"
+  },
+  "params": [
+   {
+    "name": "photo",
+    "type": "PhotoLayers",
+    "default": "-",
+    "desc": "plate + subject cutout from tools/mds/photo_layers.py"
+   },
+   {
+    "name": "framing",
+    "type": "{scale,cx,cy}",
+    "default": "{}",
+    "desc": "STATIC crop (never animated)"
+   },
+   {
+    "name": "rings",
+    "type": "number[]",
+    "default": "[0.56,0.82]",
+    "desc": "heights in subject box (keep below head and held ball)"
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 60,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Rings draw on over ~1 s, ticks travel.",
+  "use_for": [
+   "player spotlight",
+   "award winner"
+  ],
+  "avoid_for": [
+   "gameplay frames",
+   "covering a held ball or face"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "team-tours"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.focus-pull",
+  "module": "photo",
+  "name": "Focus pull",
+  "description": "Rack focus between background plate and subject (layers mode), or a sharp window travelling between two regions (regions mode).",
+  "purpose": "Direct attention inside one photo.",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "FocusPull",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 485,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.focus-pull.jpg"
+  },
+  "params": [
+   {
+    "name": "photo",
+    "type": "PhotoLayers",
+    "default": "-",
+    "desc": "plate + subject cutout from tools/mds/photo_layers.py"
+   },
+   {
+    "name": "framing",
+    "type": "{scale,cx,cy}",
+    "default": "{}",
+    "desc": "STATIC crop (never animated)"
+   },
+   {
+    "name": "mode",
+    "type": "'layers'|'regions'",
+    "default": "layers",
+    "desc": ""
+   },
+   {
+    "name": "from",
+    "type": "'subject'|'background'",
+    "default": "background",
+    "desc": ""
+   },
+   {
+    "name": "regions",
+    "type": "[FocusRegion,FocusRegion]",
+    "default": "-",
+    "desc": "normalised to frame"
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 60,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Pull over ~20 frames with EASE.move.",
+  "use_for": [
+   "environment -> person",
+   "detail -> whole"
+  ],
+  "avoid_for": [
+   "already blurry photos"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "team-tours"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.portrait-swap",
+  "module": "photo",
+  "name": "Portrait swap",
+  "description": "Diagonal gold-edged mask sweeps from portrait A to portrait B; both keep their own layered parallax.",
+  "purpose": "Switch between two people (co-founders, coach vs player).",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "PortraitSwap",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 660,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.portrait-swap.jpg"
+  },
+  "params": [
+   {
+    "name": "a / b",
+    "type": "PhotoLayers",
+    "default": "-",
+    "desc": ""
+   },
+   {
+    "name": "at",
+    "type": "frames",
+    "default": "40",
+    "desc": ""
+   },
+   {
+    "name": "swapDur",
+    "type": "frames",
+    "default": "22",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 60,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Mask edge travels left->right; B layers slide in slightly.",
+  "use_for": [
+   "duos",
+   "before/after of a person"
+  ],
+  "avoid_for": [
+   "gameplay"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "team-tours",
+   "stories"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.transition",
+  "module": "photo",
+  "name": "Photo transition",
+  "description": "Depth-split push between two layered photos: plates swap behind a gold seam first, subjects leave/arrive last.",
+  "purpose": "Cut between two photo scenes with depth.",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "PhotoTransition",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 755,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.transition.jpg"
+  },
+  "params": [
+   {
+    "name": "a / b",
+    "type": "PhotoLayers",
+    "default": "-",
+    "desc": ""
+   },
+   {
+    "name": "at",
+    "type": "frames",
+    "default": "45",
+    "desc": ""
+   },
+   {
+    "name": "transDur",
+    "type": "frames",
+    "default": "22",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 40,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Plate 22 f (EASE.move), subject out (exit) +3 f, subject in (enter) +6 f.",
+  "use_for": [
+   "photo-led sequences in weekly / stories"
+  ],
+  "avoid_for": [
+   "video footage (use transitions module)"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "team-tours"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.stack",
+  "module": "photo",
+  "name": "Photo stack",
+  "description": "Printed photos (paper border, soft shadow) drop and settle into a fan; the last lands on top.",
+  "purpose": "Memories / archive montage.",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "PhotoStack",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 875,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.stack.jpg"
+  },
+  "params": [
+   {
+    "name": "photos",
+    "type": "{file,aspect,caption?}[]",
+    "default": "-",
+    "desc": "up to 4"
+   },
+   {
+    "name": "step",
+    "type": "frames",
+    "default": "7",
+    "desc": "stagger (budget 15)"
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 60,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Soft spring per print, stagger <= 15 f.",
+  "use_for": [
+   "history recaps",
+   "team tour memories"
+  ],
+  "avoid_for": [
+   "more than 4 photos"
+  ],
+  "profiles": [
+   "stories",
+   "team-tours"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.collage",
+  "module": "photo",
+  "name": "Collage",
+  "description": "Asymmetric / grid collage inside the safe area, each cell revealed with an inset mask; images slide inside their windows (no scale).",
+  "purpose": "Show several photos at once with order.",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "Collage",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 970,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.collage.jpg"
+  },
+  "params": [
+   {
+    "name": "files",
+    "type": "string[]",
+    "default": "[]",
+    "desc": ""
+   },
+   {
+    "name": "layout",
+    "type": "'asym3'|'grid4'|'stack3'",
+    "default": "asym3",
+    "desc": ""
+   },
+   {
+    "name": "cells",
+    "type": "CollageCell[]",
+    "default": "-",
+    "desc": "custom boxes"
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 60,
+   "max": 180,
+   "unit": "frames@30"
+  },
+  "in_out": "Mask reveals staggered (budget 15 f).",
+  "use_for": [
+   "recap of a trip",
+   "multi-photo news"
+  ],
+  "avoid_for": [
+   "gameplay frames side by side (owner rule)"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "team-tours"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.compare",
+  "module": "photo",
+  "name": "Photo compare",
+  "description": "Two photos stacked (9:16) or with a travelling slider handle; labels per photo.",
+  "purpose": "Compare two PHOTOS (venues, kits, eras).",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "PhotoCompare",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 1065,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.compare.jpg"
+  },
+  "params": [
+   {
+    "name": "a / b",
+    "type": "{file,label?}",
+    "default": "-",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "'stack'|'slider'",
+    "default": "slider",
+    "desc": ""
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 60,
+   "max": 150,
+   "unit": "frames@30"
+  },
+  "in_out": "Slider 0.78 -> 0.22 -> 0.5 of width.",
+  "use_for": [
+   "then vs now photos",
+   "two venues"
+  ],
+  "avoid_for": [
+   "gameplay (no split-screen during gameplay)"
+  ],
+  "profiles": [
+   "weekly",
+   "stories",
+   "creative-studio"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ },
+ {
+  "id": "ph.archive",
+  "module": "photo",
+  "name": "Archive photo",
+  "description": "Historical treatment: sepia/grayscale tone, re-rolling grain, paper print, vignette, layered parallax inside the print, year + caption + MANDATORY credit prop.",
+  "purpose": "Present historical / archive photos honestly credited.",
+  "file": "template/src/mds/photo/components.tsx",
+  "export": "ArchivePhoto",
+  "preview": {
+   "composition": "MdsPhotoGallery",
+   "frame": 1160,
+   "still": "/mnt/project-files/E2A_MOTION_DESIGN_SYSTEM/photo/stills/ph.archive.jpg"
+  },
+  "params": [
+   {
+    "name": "photo",
+    "type": "PhotoLayers",
+    "default": "-",
+    "desc": "plate + subject cutout from tools/mds/photo_layers.py"
+   },
+   {
+    "name": "caption",
+    "type": "string",
+    "default": "-",
+    "desc": ""
+   },
+   {
+    "name": "credit",
+    "type": "string (required)",
+    "default": "-",
+    "desc": "author / owner / rights status, shown on screen"
+   },
+   {
+    "name": "year",
+    "type": "string",
+    "default": "-",
+    "desc": ""
+   },
+   {
+    "name": "age",
+    "type": "0..1",
+    "default": "0.8",
+    "desc": "treatment strength"
+   }
+  ],
+  "duration": {
+   "default": 95,
+   "min": 75,
+   "max": 240,
+   "unit": "frames@30"
+  },
+  "in_out": "Print rises in (dramatic, calm ease); caption block fades up.",
+  "use_for": [
+   "history episodes",
+   "1922 / 1992 stories"
+  ],
+  "avoid_for": [
+   "photos without known source (credit must say 'rights unverified')"
+  ],
+  "profiles": [
+   "stories"
+  ],
+  "render_cost": {
+   "class": "low",
+   "ms_per_frame": 129
+  },
+  "compat": [
+   "9:16",
+   "16:9",
+   "remotion 4.0.539"
+  ],
+  "tests": [
+   "tools/mds/tests/test_photo_layers.py",
+   "gallery render + visual review (stills)"
+  ],
+  "status": "candidate"
+ }
+]
