@@ -37,3 +37,7 @@ template/public/triangle/
 template/public/veer/
 template/public/twirl/
 template/public/xout/
+
+# MDS demos E/F: generated audio, copied Learn master span (owner material) -> regenerate, never commit
+# (E: python3 template/src/mds/demos/E/audio_demoE.py · F: template/src/mds/demos/F/make_span.sh)
+template/public/mds/demos/

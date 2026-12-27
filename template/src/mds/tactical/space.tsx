@@ -102,6 +102,8 @@ export type TacticalSpaceT = {
   palette: Palette;
   /** court rectangle in metres used to clip soft fills */
   bounds: {x0: number; x1: number; y0: number; y1: number};
+  /** frame size for label placement (default 1080x1920; 16:9 stages pass 1920x1080) */
+  frame?: {w: number; h: number};
 };
 
 export type OverheadOpts = {cx?: number; baselineY?: number; pxPerM?: number};
@@ -121,7 +123,7 @@ export const sideline = ({x0 = 96, yc = 700, pxPerM = 80}: SidelineOpts = {}) =>
   return {project, scale: () => pxPerM, pxPerM};
 };
 
-export const makeSpace = (br: BranchData, t: number, opts: {project?: Projector; scale?: (p: Pt) => number; alt?: BranchData; palette?: Palette; bounds?: TacticalSpaceT['bounds']} = {}): TacticalSpaceT => {
+export const makeSpace = (br: BranchData, t: number, opts: {project?: Projector; scale?: (p: Pt) => number; alt?: BranchData; palette?: Palette; bounds?: TacticalSpaceT['bounds']; frame?: {w: number; h: number}} = {}): TacticalSpaceT => {
   const ov = sideline();
   const project = opts.project ?? ov.project;
   const pos = (id: string, tt = t) => samplePos(br, id, tt);
@@ -130,6 +132,7 @@ export const makeSpace = (br: BranchData, t: number, opts: {project?: Projector;
     px: (id, tt = t) => project(pos(id, tt)),
     palette: opts.palette ?? E2A_PALETTE,
     bounds: opts.bounds ?? {x0: -7.5, x1: 7.5, y0: 0, y1: 11},
+    frame: opts.frame,
   };
 };
 
@@ -184,7 +187,7 @@ export const hull = (pts: Pt[]): Pt[] => {
  * Label placement that never covers a player disc: tries candidate offsets around an anchor (screen px) and keeps the one
  * with the largest clearance from every player (and inside the frame). Returns the top-left-agnostic centre point.
  */
-export const placeLabel = (s: TacticalSpaceT, anchor: Pt, w: number, h: number, prefer: Pt[] = [[0, -1], [1, -0.6], [-1, -0.6], [1, 0.6], [-1, 0.6], [0, 1]], gap = 46, frame: {w: number; h: number} = {w: 1080, h: 1920}, avoid: Pt[] = []) => {
+export const placeLabel = (s: TacticalSpaceT, anchor: Pt, w: number, h: number, prefer: Pt[] = [[0, -1], [1, -0.6], [-1, -0.6], [1, 0.6], [-1, 0.6], [0, 1]], gap = 46, frame: {w: number; h: number} = s.frame ?? {w: 1080, h: 1920}, avoid: Pt[] = []) => {
   const R = 0.34 * s.scale(s.pos('O1'));
   const players = IDS.map((id) => s.px(id)).concat(avoid);
   const dirs: Pt[] = [...prefer];
@@ -200,7 +203,9 @@ export const placeLabel = (s: TacticalSpaceT, anchor: Pt, w: number, h: number, 
         const dx = Math.max(box.x0 - p[0], 0, p[0] - box.x1), dy = Math.max(box.y0 - p[1], 0, p[1] - box.y1);
         clear = Math.min(clear, Math.hypot(dx, dy) - R);
       }
-      const out = box.x0 < 40 || box.x1 > frame.w - 40 || box.y0 < 230 || box.y1 > frame.h - 470 ? 5000 : 0;
+      // safe zone of the frame shape (9:16 Reels UI / 16:9 title-safe)
+      const sf = frame.h > frame.w ? {t: 230, b: 470} : {t: 54, b: 90};
+      const out = box.x0 < 40 || box.x1 > frame.w - 40 || box.y0 < sf.t || box.y1 > frame.h - sf.b ? 5000 : 0;
       // clean placements (clearance >= 10 px) win; among them the preferred direction and the nearest distance
       const score = (clear >= 10 ? 1000 : clear * 5) - out - (di < prefer.length ? di * 3 : 30 + di) - extra * 0.5;
       if (score > best.score) best = {c, score};
