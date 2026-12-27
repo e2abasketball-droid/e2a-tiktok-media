@@ -1,0 +1,198 @@
+{
+ "id": "E2A_SHORT_ROLL_BASELINE_CUT_V001",
+ "about": "Short roll to baseline cut reel (owner brief 27 Dec 2026, 2D board reference): ball screen, short roll, baseline cut, the low man steps up, extra pass, lay-up. One play (gev2-srbc), one Nathaniel take (232 cr), Graphics Engine V3.",
+ "words": "short-roll-cut.words.json",
+ "play": "gev2-srbc",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "setup_from": 0.15,
+ "cut": {
+  "hook": 0,
+  "rewind": 63,
+  "setup": 74,
+  "roll": 180,
+  "help": 285,
+  "pass": 399,
+  "finish": 449,
+  "lesson": 492,
+  "end": 630,
+  "last": 750
+ },
+ "cams": {
+  "main": [
+   24,
+   54,
+   30
+  ],
+  "detail": [
+   -40,
+   60,
+   32
+  ],
+  "hook": {
+   "yaw": [
+    -30,
+    -22
+   ],
+   "pitch": [
+    68,
+    70
+   ],
+   "fov": 34
+  },
+  "finish": {
+   "yaw": [
+    -30,
+    -20
+   ],
+   "pitch": [
+    66,
+    70
+   ],
+   "fov": 38
+  },
+  "lesson": [
+   0,
+   26,
+   32
+  ],
+  "end": {
+   "yaw": [
+    30,
+    20
+   ],
+   "pitch": [
+    64,
+    62
+   ],
+   "fov": 36
+  },
+  "win": 18
+ },
+ "labels": [
+  [
+   "O1",
+   "1",
+   4.33,
+   5.92
+  ],
+  [
+   "O5",
+   "5",
+   6.02,
+   7.6
+  ],
+  [
+   "O3",
+   "3",
+   7.65,
+   9.42
+  ]
+ ],
+ "titles": {
+  "hook": [
+   "NOT THE",
+   "*BALL HANDLER*"
+  ],
+  "screen": [
+   "*BALL* SCREEN"
+  ],
+  "roll": [
+   "*SHORT ROLL* + CUT"
+  ],
+  "help": [
+   "THE HELP *LEAVES THE RIM*"
+  ],
+  "pass": [
+   "*EXTRA* PASS"
+  ],
+  "lesson": [
+   "BALL *OR* RIM?"
+  ]
+ },
+ "subs": [
+  [
+   "The",
+   "roll",
+   "The most dangerous player\nin a pick and roll"
+  ],
+  [
+   "isn't",
+   "handler.",
+   "isn't always\nthe ball handler."
+  ],
+  [
+   "One",
+   "screen.",
+   "One sets up the screen."
+  ],
+  [
+   "Five",
+   "middle,",
+   "Five rolls into the middle,"
+  ],
+  [
+   "while",
+   "baseline.",
+   "while three cuts\nalong the baseline."
+  ],
+  [
+   "As",
+   "roll,",
+   "As the defense collapses\non the short roll,"
+  ],
+  [
+   "three",
+   "help.",
+   "three gets behind the help."
+  ],
+  [
+   "Five",
+   "pass.",
+   "Five makes the extra pass."
+  ],
+  [
+   "Easy",
+   "two.",
+   "Easy two."
+  ],
+  [
+   "The",
+   "key?",
+   "The key?"
+  ],
+  [
+   "Make",
+   "choose",
+   "Make the defense choose"
+  ],
+  [
+   "between",
+   "rim.",
+   "between stopping the ball\nand protecting the rim."
+  ]
+ ],
+ "sound": {
+  "track": "music/cinematic/cine-09.mp3",
+  "under": 16.5
+ },
+ "end": {
+  "mark": 22.4,
+  "mark_args": {}
+ },
+ "script": "template/tactical/episodes/shortrollcut/script.json",
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": 11,
+  "X2": 12,
+  "X3": 13,
+  "X4": 14,
+  "X5": 15
+ }
+}

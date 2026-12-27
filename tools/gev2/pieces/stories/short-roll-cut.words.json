@@ -1,0 +1,365 @@
+{
+ "source": "ElevenLabs alignment of take 12hDjiuCOKR4ABSIuybR (flow DzkzpTFrmiutHqnrcHrM, node Q9CP56HkH2Y1toxX3ygj), direction tags removed; master ends after \"rim.\" (cut 20.62), alt hook \"Stop the roller...\" from 20.70 \"Easy two.\" corrected from the waveform (aligner had two. at 15.77-16.09, but the take is silent 15.75-16.10).",
+ "words": [
+  {
+   "word": "The",
+   "start": 0.08,
+   "end": 0.085
+  },
+  {
+   "word": "most",
+   "start": 0.245,
+   "end": 0.405
+  },
+  {
+   "word": "dangerous",
+   "start": 0.565,
+   "end": 0.885
+  },
+  {
+   "word": "player",
+   "start": 0.965,
+   "end": 1.205
+  },
+  {
+   "word": "in",
+   "start": 1.285,
+   "end": 1.325
+  },
+  {
+   "word": "a",
+   "start": 1.365,
+   "end": 1.445
+  },
+  {
+   "word": "pick",
+   "start": 1.525,
+   "end": 1.605
+  },
+  {
+   "word": "and",
+   "start": 1.685,
+   "end": 1.765
+  },
+  {
+   "word": "roll",
+   "start": 1.925,
+   "end": 2.085
+  },
+  {
+   "word": "isn't",
+   "start": 2.165,
+   "end": 2.485
+  },
+  {
+   "word": "always",
+   "start": 2.645,
+   "end": 2.965
+  },
+  {
+   "word": "the",
+   "start": 3.045,
+   "end": 3.125
+  },
+  {
+   "word": "ball",
+   "start": 3.205,
+   "end": 3.365
+  },
+  {
+   "word": "handler.",
+   "start": 3.445,
+   "end": 4.125
+  },
+  {
+   "word": "One",
+   "start": 4.405,
+   "end": 4.565
+  },
+  {
+   "word": "sets",
+   "start": 4.645,
+   "end": 4.885
+  },
+  {
+   "word": "up",
+   "start": 4.965,
+   "end": 5.045
+  },
+  {
+   "word": "the",
+   "start": 5.085,
+   "end": 5.125
+  },
+  {
+   "word": "screen.",
+   "start": 5.205,
+   "end": 5.805
+  },
+  {
+   "word": "Five",
+   "start": 6.005,
+   "end": 6.245
+  },
+  {
+   "word": "rolls",
+   "start": 6.325,
+   "end": 6.565
+  },
+  {
+   "word": "into",
+   "start": 6.685,
+   "end": 6.805
+  },
+  {
+   "word": "the",
+   "start": 6.845,
+   "end": 6.885
+  },
+  {
+   "word": "middle,",
+   "start": 6.965,
+   "end": 7.325
+  },
+  {
+   "word": "while",
+   "start": 7.365,
+   "end": 7.605
+  },
+  {
+   "word": "three",
+   "start": 7.685,
+   "end": 8.005
+  },
+  {
+   "word": "cuts",
+   "start": 8.125,
+   "end": 8.245
+  },
+  {
+   "word": "along",
+   "start": 8.325,
+   "end": 8.485
+  },
+  {
+   "word": "the",
+   "start": 8.525,
+   "end": 8.565
+  },
+  {
+   "word": "baseline.",
+   "start": 8.645,
+   "end": 9.485
+  },
+  {
+   "word": "As",
+   "start": 9.525,
+   "end": 9.605
+  },
+  {
+   "word": "the",
+   "start": 9.685,
+   "end": 9.765
+  },
+  {
+   "word": "defense",
+   "start": 9.965,
+   "end": 10.165
+  },
+  {
+   "word": "collapses",
+   "start": 10.285,
+   "end": 10.645
+  },
+  {
+   "word": "on",
+   "start": 10.725,
+   "end": 10.805
+  },
+  {
+   "word": "the",
+   "start": 10.885,
+   "end": 10.965
+  },
+  {
+   "word": "short",
+   "start": 11.085,
+   "end": 11.205
+  },
+  {
+   "word": "roll,",
+   "start": 11.285,
+   "end": 11.725
+  },
+  {
+   "word": "three",
+   "start": 11.765,
+   "end": 12.005
+  },
+  {
+   "word": "gets",
+   "start": 12.125,
+   "end": 12.245
+  },
+  {
+   "word": "behind",
+   "start": 12.325,
+   "end": 12.565
+  },
+  {
+   "word": "the",
+   "start": 12.605,
+   "end": 12.645
+  },
+  {
+   "word": "help.",
+   "start": 12.725,
+   "end": 13.285
+  },
+  {
+   "word": "Five",
+   "start": 13.365,
+   "end": 13.605
+  },
+  {
+   "word": "makes",
+   "start": 13.685,
+   "end": 13.845
+  },
+  {
+   "word": "the",
+   "start": 13.925,
+   "end": 13.965
+  },
+  {
+   "word": "extra",
+   "start": 14.005,
+   "end": 14.245
+  },
+  {
+   "word": "pass.",
+   "start": 14.325,
+   "end": 15.005
+  },
+  {
+   "word": "Easy",
+   "start": 15.0,
+   "end": 15.38
+  },
+  {
+   "word": "two.",
+   "start": 15.44,
+   "end": 15.74
+  },
+  {
+   "word": "The",
+   "start": 16.165,
+   "end": 16.245
+  },
+  {
+   "word": "key?",
+   "start": 16.325,
+   "end": 16.938
+  },
+  {
+   "word": "Make",
+   "start": 16.992,
+   "end": 17.045
+  },
+  {
+   "word": "the",
+   "start": 17.125,
+   "end": 17.205
+  },
+  {
+   "word": "defense",
+   "start": 17.445,
+   "end": 17.685
+  },
+  {
+   "word": "choose",
+   "start": 17.765,
+   "end": 18.005
+  },
+  {
+   "word": "between",
+   "start": 18.085,
+   "end": 18.405
+  },
+  {
+   "word": "stopping",
+   "start": 18.485,
+   "end": 18.805
+  },
+  {
+   "word": "the",
+   "start": 18.885,
+   "end": 18.965
+  },
+  {
+   "word": "ball",
+   "start": 19.165,
+   "end": 19.365
+  },
+  {
+   "word": "and",
+   "start": 19.405,
+   "end": 19.445
+  },
+  {
+   "word": "protecting",
+   "start": 19.525,
+   "end": 20.005
+  },
+  {
+   "word": "the",
+   "start": 20.085,
+   "end": 20.165
+  },
+  {
+   "word": "rim.",
+   "start": 20.245,
+   "end": 20.805
+  },
+  {
+   "word": "Stop",
+   "start": 20.885,
+   "end": 21.045
+  },
+  {
+   "word": "the",
+   "start": 21.125,
+   "end": 21.205
+  },
+  {
+   "word": "roller,",
+   "start": 21.485,
+   "end": 21.818
+  },
+  {
+   "word": "and",
+   "start": 21.872,
+   "end": 21.925
+  },
+  {
+   "word": "you",
+   "start": 22.005,
+   "end": 22.085
+  },
+  {
+   "word": "lose",
+   "start": 22.165,
+   "end": 22.405
+  },
+  {
+   "word": "the",
+   "start": 22.445,
+   "end": 22.485
+  },
+  {
+   "word": "cutter.",
+   "start": 22.565,
+   "end": 23.125
+  }
+ ]
+}

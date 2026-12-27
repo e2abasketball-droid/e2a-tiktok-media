@@ -1,0 +1,188 @@
+{
+ "id": "E2A_SHORT_ROLL_BASELINE_CUT_V001_TRIAL",
+ "about": "TRIAL of E2A_SHORT_ROLL_BASELINE_CUT_V001 (owner rule 20 Dec: much more different): other hook line from the SAME take (\"Stop the roller, and you lose the cutter.\"), no rewind (straight cut into the screen), cameras from the other side, other titles, no number callouts, other music. 0 credits.",
+ "words": "short-roll-cut-trial.words.json",
+ "play": "gev2-srbc",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "setup_from": 2.2,
+ "cut": {
+  "hook": 0,
+  "setup": 73,
+  "roll": 132,
+  "help": 237,
+  "pass": 351,
+  "finish": 401,
+  "lesson": 444,
+  "end": 582,
+  "last": 702
+ },
+ "cams": {
+  "main": [
+   -20,
+   56,
+   30
+  ],
+  "detail": [
+   -28,
+   64,
+   30
+  ],
+  "hook": {
+   "yaw": [
+    -42,
+    -32
+   ],
+   "pitch": [
+    66,
+    70
+   ],
+   "fov": 34
+  },
+  "finish": {
+   "yaw": [
+    -40,
+    -28
+   ],
+   "pitch": [
+    64,
+    68
+   ],
+   "fov": 36
+  },
+  "lesson": [
+   0,
+   26,
+   32
+  ],
+  "end": {
+   "yaw": [
+    -30,
+    -20
+   ],
+   "pitch": [
+    62,
+    64
+   ],
+   "fov": 36
+  },
+  "win": -15
+ },
+ "labels": [],
+ "titles": {
+  "hook": [
+   "STOP THE *ROLLER*",
+   "*LOSE THE CUTTER*"
+  ],
+  "screen": [
+   "THE *BALL SCREEN*"
+  ],
+  "roll": [
+   "ROLL *+* BASELINE CUT"
+  ],
+  "help": [
+   "THE HELP *STEPS UP*"
+  ],
+  "pass": [
+   "*OVER* THE HELP"
+  ],
+  "lesson": [
+   "BALL *OR* RIM?"
+  ]
+ },
+ "subs": [
+  [
+   "Stop",
+   "roller,",
+   "Stop the roller,"
+  ],
+  [
+   "and",
+   "cutter.",
+   "and you lose the cutter."
+  ],
+  [
+   "One",
+   "screen.",
+   "One sets up the screen."
+  ],
+  [
+   "Five",
+   "middle,",
+   "Five rolls into the middle,"
+  ],
+  [
+   "while",
+   "baseline.",
+   "while three cuts\nalong the baseline."
+  ],
+  [
+   "As",
+   "roll,",
+   "As the defense collapses\non the short roll,"
+  ],
+  [
+   "three",
+   "help.",
+   "three gets behind the help."
+  ],
+  [
+   "Five",
+   "pass.",
+   "Five makes the extra pass."
+  ],
+  [
+   "Easy",
+   "two.",
+   "Easy two."
+  ],
+  [
+   "The",
+   "key?",
+   "The key?"
+  ],
+  [
+   "Make",
+   "choose",
+   "Make the defense choose"
+  ],
+  [
+   "between",
+   "rim.",
+   "between stopping the ball\nand protecting the rim."
+  ]
+ ],
+ "sound": {
+  "track": "music/cinematic/cine-10.mp3",
+  "under": 14.9,
+  "hook_freeze_db": -21
+ },
+ "end": {
+  "mark": 20.8,
+  "mark_args": {}
+ },
+ "script": "template/tactical/episodes/shortrollcut/script.json",
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": 11,
+  "X2": 12,
+  "X3": 13,
+  "X4": 14,
+  "X5": 15
+ },
+ "hook_word": "lose",
+ "voice_lines": [
+  6,
+  1,
+  2,
+  3,
+  4,
+  5
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "source": "TRIAL splice of take-nathaniel.mp3 (same take, 0 credits): [[20.68,23.04],[3.97,20.62]] -> alt hook \"Stop the roller, and you lose the cutter.\" then the master from \"One sets up the screen.\" to \"rim.\" Times = short-roll-cut.words.json shifted.",
+ "splice": [
+  [
+   20.68,
+   23.04
+  ],
+  [
+   3.97,
+   20.62
+  ]
+ ],
+ "words": [
+  {
+   "word": "Stop",
+   "start": 0.205,
+   "end": 0.365
+  },
+  {
+   "word": "the",
+   "start": 0.445,
+   "end": 0.525
+  },
+  {
+   "word": "roller,",
+   "start": 0.805,
+   "end": 1.138
+  },
+  {
+   "word": "and",
+   "start": 1.192,
+   "end": 1.245
+  },
+  {
+   "word": "you",
+   "start": 1.325,
+   "end": 1.405
+  },
+  {
+   "word": "lose",
+   "start": 1.485,
+   "end": 1.725
+  },
+  {
+   "word": "the",
+   "start": 1.765,
+   "end": 1.805
+  },
+  {
+   "word": "cutter.",
+   "start": 1.885,
+   "end": 2.36
+  },
+  {
+   "word": "One",
+   "start": 2.795,
+   "end": 2.955
+  },
+  {
+   "word": "sets",
+   "start": 3.035,
+   "end": 3.275
+  },
+  {
+   "word": "up",
+   "start": 3.355,
+   "end": 3.435
+  },
+  {
+   "word": "the",
+   "start": 3.475,
+   "end": 3.515
+  },
+  {
+   "word": "screen.",
+   "start": 3.595,
+   "end": 4.195
+  },
+  {
+   "word": "Five",
+   "start": 4.395,
+   "end": 4.635
+  },
+  {
+   "word": "rolls",
+   "start": 4.715,
+   "end": 4.955
+  },
+  {
+   "word": "into",
+   "start": 5.075,
+   "end": 5.195
+  },
+  {
+   "word": "the",
+   "start": 5.235,
+   "end": 5.275
+  },
+  {
+   "word": "middle,",
+   "start": 5.355,
+   "end": 5.715
+  },
+  {
+   "word": "while",
+   "start": 5.755,
+   "end": 5.995
+  },
+  {
+   "word": "three",
+   "start": 6.075,
+   "end": 6.395
+  },
+  {
+   "word": "cuts",
+   "start": 6.515,
+   "end": 6.635
+  },
+  {
+   "word": "along",
+   "start": 6.715,
+   "end": 6.875
+  },
+  {
+   "word": "the",
+   "start": 6.915,
+   "end": 6.955
+  },
+  {
+   "word": "baseline.",
+   "start": 7.035,
+   "end": 7.875
+  },
+  {
+   "word": "As",
+   "start": 7.915,
+   "end": 7.995
+  },
+  {
+   "word": "the",
+   "start": 8.075,
+   "end": 8.155
+  },
+  {
+   "word": "defense",
+   "start": 8.355,
+   "end": 8.555
+  },
+  {
+   "word": "collapses",
+   "start": 8.675,
+   "end": 9.035
+  },
+  {
+   "word": "on",
+   "start": 9.115,
+   "end": 9.195
+  },
+  {
+   "word": "the",
+   "start": 9.275,
+   "end": 9.355
+  },
+  {
+   "word": "short",
+   "start": 9.475,
+   "end": 9.595
+  },
+  {
+   "word": "roll,",
+   "start": 9.675,
+   "end": 10.115
+  },
+  {
+   "word": "three",
+   "start": 10.155,
+   "end": 10.395
+  },
+  {
+   "word": "gets",
+   "start": 10.515,
+   "end": 10.635
+  },
+  {
+   "word": "behind",
+   "start": 10.715,
+   "end": 10.955
+  },
+  {
+   "word": "the",
+   "start": 10.995,
+   "end": 11.035
+  },
+  {
+   "word": "help.",
+   "start": 11.115,
+   "end": 11.675
+  },
+  {
+   "word": "Five",
+   "start": 11.755,
+   "end": 11.995
+  },
+  {
+   "word": "makes",
+   "start": 12.075,
+   "end": 12.235
+  },
+  {
+   "word": "the",
+   "start": 12.315,
+   "end": 12.355
+  },
+  {
+   "word": "extra",
+   "start": 12.395,
+   "end": 12.635
+  },
+  {
+   "word": "pass.",
+   "start": 12.715,
+   "end": 13.395
+  },
+  {
+   "word": "Easy",
+   "start": 13.39,
+   "end": 13.77
+  },
+  {
+   "word": "two.",
+   "start": 13.83,
+   "end": 14.13
+  },
+  {
+   "word": "The",
+   "start": 14.555,
+   "end": 14.635
+  },
+  {
+   "word": "key?",
+   "start": 14.715,
+   "end": 15.328
+  },
+  {
+   "word": "Make",
+   "start": 15.382,
+   "end": 15.435
+  },
+  {
+   "word": "the",
+   "start": 15.515,
+   "end": 15.595
+  },
+  {
+   "word": "defense",
+   "start": 15.835,
+   "end": 16.075
+  },
+  {
+   "word": "choose",
+   "start": 16.155,
+   "end": 16.395
+  },
+  {
+   "word": "between",
+   "start": 16.475,
+   "end": 16.795
+  },
+  {
+   "word": "stopping",
+   "start": 16.875,
+   "end": 17.195
+  },
+  {
+   "word": "the",
+   "start": 17.275,
+   "end": 17.355
+  },
+  {
+   "word": "ball",
+   "start": 17.555,
+   "end": 17.755
+  },
+  {
+   "word": "and",
+   "start": 17.795,
+   "end": 17.835
+  },
+  {
+   "word": "protecting",
+   "start": 17.915,
+   "end": 18.395
+  },
+  {
+   "word": "the",
+   "start": 18.475,
+   "end": 18.555
+  },
+  {
+   "word": "rim.",
+   "start": 18.635,
+   "end": 19.01
+  }
+ ]
+}
