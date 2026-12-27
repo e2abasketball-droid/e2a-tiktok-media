@@ -56,8 +56,8 @@ driven by data (scores, names, cities), rendered automatically in the cloud, and
 migrated from Unreal; MDS three does not import Unreal content.
 
 ## 4 · Cost (swangle = CPU rendering in this container)
-`Mds3DGallery` (9:16, 845 f): preview (scale 0.5, CONC=2) 366 s wall = **433 ms/frame**; full size see catalog
-`render_cost.ms_per_frame`. Cost scales with pixel count (shadows + bloom + MSAA). Keep 3D shots short (2–3 s),
+`Mds3DGallery` (9:16, 845 f = 28 s): preview (scale 0.5, CONC=2) 366 s wall = **433 ms/frame**; final full size (CONC=3) 389 s wall = **461 ms/frame**
+(≈ 1.4 s per frame per tab, peak RSS 0.8 GB). Cost scales with pixel count (shadows + bloom + MSAA). Keep 3D shots short (2–3 s),
 CONC=1–3, one 3D render at a time; turn bloom off (`bloom={0}`) and `shadows={false}` for drafts.
 
 ## 5 · Limitations
