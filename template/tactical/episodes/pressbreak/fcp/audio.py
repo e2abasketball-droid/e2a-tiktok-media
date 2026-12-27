@@ -32,10 +32,11 @@ def cut_take(out, cut):
 
 
 def main():
+    global UNDER
     p = argparse.ArgumentParser()
-    p.add_argument('--out', required=True), p.add_argument('--anim', default=os.environ.get('GEV2_ANIM', '/tmp/fcp/anim'))
+    p.add_argument('--out', required=True), p.add_argument('--under', type=float, default=UNDER, help='music dB under the voice (V001 13.5, V002 16.5 = owner: music a bit lower)'), p.add_argument('--anim', default=os.environ.get('GEV2_ANIM', '/tmp/fcp/anim'))
     a = p.parse_args()
-    out = a.out
+    out, UNDER = a.out, a.under
     os.makedirs(out, exist_ok=True)
     quiet = cut_take(out, F.CUT)
     words, end, card = F.words(), F.END, F.CARD
