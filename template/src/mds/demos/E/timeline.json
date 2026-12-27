@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "transition": {"id": "tr.team-color", "dur": 18},
+  "scenes": [
+    {"id": "hook", "label": "", "dur": 90, "transitionAfter": true},
+    {"id": "team", "label": "Team intro", "dur": 100, "transitionAfter": false},
+    {"id": "player", "label": "Player card", "dur": 112, "transitionAfter": false},
+    {"id": "result", "label": "Result card", "dur": 100, "transitionAfter": true},
+    {"id": "stats", "label": "Stat bars", "dur": 100, "transitionAfter": false},
+    {"id": "standings", "label": "Standings", "dur": 100, "transitionAfter": false},
+    {"id": "matchday", "label": "Match-day promo", "dur": 112, "transitionAfter": true},
+    {"id": "cta", "label": "", "dur": 170, "transitionAfter": false}
+  ]
+}
