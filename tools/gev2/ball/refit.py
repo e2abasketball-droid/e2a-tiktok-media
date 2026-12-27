@@ -684,6 +684,9 @@ class Refit:
             if p.get('handoff'):
                 X[m] = p['pos'](t[m])
                 h = 0.5 * (t0 + p['t1'])
+                # opt-in play key "handoffShare" (s, Zoom Rip V002): the giver keeps his hand on the ball that much longer, so both hands
+                # are on it together (a real exchange, not a one-frame swap). Default 0 = unchanged.
+                h = min(p['t1'] - 0.02, h + float((self.play or {}).get('handoffShare', 0.0)))
                 mark(m & (t < h), 'controlled', p['player'], 'pass')
                 mark(m & (t >= h), 'reception', p['ev']['to'], 'pass')
                 touch[m] = 'auto'

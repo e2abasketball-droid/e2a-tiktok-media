@@ -975,11 +975,14 @@ NO_HELP_R = 1.55
 SOLID, SOLID_TO = 0.50, 0.545
 
 
-def solid(rec, ctx, h=0.42):
-    """Bodies are solid. The attackers' paths are written by the author; if one of them runs through a defender who cannot get away in
+def solid(rec, ctx, h=0.42, gap=None):
+    """gap = opt-in (SOLID, SOLID_TO) of a scenario (coverage "solid": [0.58, 0.62]): wider bodies, for plays that are reviewed frame by frame
+    (Zoom Rip V002); default = the module values, unchanged for every other play.
+    Bodies are solid. The attackers' paths are written by the author; if one of them runs through a defender who cannot get away in
     time, the defender is bumped off the path (never more than needed, smooth over 2 x h s). Does nothing on a play without collisions.
     Returns [(defender, other, t, metres moved)]: more than about 0.2 m means the attacker's path has to be bent, not the defender."""
     out, n = [], ctx.n
+    SOLID, SOLID_TO = gap or (globals()['SOLID'], globals()['SOLID_TO'])
     for _ in range(6):
         worst = None
         for d in rec:
@@ -1001,6 +1004,40 @@ def solid(rec, ctx, h=0.42):
                 f = 1.0
             rec[d][j] += nrm * (SOLID_TO - g) * f
         out.append((d, o, round(k * DT, 2), round(SOLID_TO - g, 2)))
+    return out
+
+
+def apart(rec, ctx, rules, h=0.3):
+    """opt-in (coverage "apart": [{"d": "X5", "o": "O5", "from": 1.9, "to": 2.5, "min": 0.85}, ...]): inside the window the defender d keeps his
+    centre at least `min` metres from the player o (the baked bodies swing their pelvis and stride ~0.1 m around the track, so two tracks 0.6 m
+    apart can still cross shins). He is moved away smoothly (h s ramps), never the attacker. Returns [(d, o, t, metres)]."""
+    out, n = [], ctx.n
+    for r in rules or []:
+        d, o, m = r['d'], r['o'], float(r['min'])
+        Q = ctx.P[o] if o in ctx.P else rec[o]
+        k0, k1 = max(0, int(r['from'] / DT)), min(n - 1, int(r['to'] / DT))
+        push = [0j] * n
+        for k in range(k0, k1 + 1):
+            w = rec[d][k] - Q[min(k, len(Q) - 1)]
+            if abs(w) < m:
+                push[k] = (unit(w) if abs(w) > 0.02 else 1j) * (m - abs(w))
+        if not any(push):
+            continue
+        big = max(push, key=abs)
+        out.append((d, o, round(push.index(big) * DT, 2), round(abs(big), 2)))
+        R = int(h / DT)
+        add = [0j] * n
+        for k in range(n):                      # widen every push over +-h with a smooth ramp (largest wins), so the run stays continuous
+            for j in range(max(0, k - R), min(n, k + R + 1)):
+                if push[j]:
+                    f = 1 - smooth(abs(j - k) * DT, 0.0, h)
+                    if abs(push[j]) * f > abs(add[k]):
+                        add[k] = push[j] * f
+        W = max(1, int(0.12 / DT))              # and low-pass it twice (no acceleration spikes when the direction of the push turns)
+        for _ in range(2):
+            add = [sum(add[max(0, k - W):k + W + 1]) / len(add[max(0, k - W):k + W + 1]) for k in range(n)]
+        for k in range(n):
+            rec[d][k] += add[k]
     return out
 
 

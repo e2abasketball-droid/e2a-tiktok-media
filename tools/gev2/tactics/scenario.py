@@ -321,7 +321,8 @@ def simulate(spec, verbose=False, iters=10):
         ctx = D.Ctx(dur, tracks, ball, scr)
         df = D.Defence(ctx, players, spec.get('coverage', {}), {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
         rec = df.run()
-        bumps = D.solid(rec, ctx)
+        bumps = D.solid(rec, ctx, gap=spec.get('coverage', {}).get('solid'))
+        bumps += [b for b in D.apart(rec, ctx, spec.get('coverage', {}).get('apart')) if b[3] > 0.2]
         new = {**mk, **df.marks}
         moved = 0.0
         for s in scr:
