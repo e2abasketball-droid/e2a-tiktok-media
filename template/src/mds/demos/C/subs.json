@@ -1,0 +1,736 @@
+{
+ "meta": {
+  "tool": "mds_subs.py v1",
+  "fps": 30,
+  "cfg": {
+   "max_line": 32,
+   "max_lines": 2,
+   "pause_break": 0.25,
+   "min_dur": 0.8,
+   "max_cps": 17.0,
+   "hold": 0.15,
+   "gap": 0.06666666666666667,
+   "orphan_merge_gap": 0.6,
+   "min_group_chars": 10
+  },
+  "source_words": "template/src/mds/demos/C/stt_master_A.json",
+  "offset": 0.0,
+  "window": [
+   0.0,
+   26.3
+  ],
+  "script": null
+ },
+ "groups": [
+  {
+   "id": 0,
+   "start": 0.06,
+   "end": 2.43,
+   "from_f": 2,
+   "to_f": 73,
+   "lines": [
+    "A $15 million fine,"
+   ],
+   "text": "A $15 million fine,",
+   "words": [
+    {
+     "text": "A",
+     "start": 0.06,
+     "end": 0.16,
+     "emph": false
+    },
+    {
+     "text": "$15",
+     "start": 0.26,
+     "end": 0.86,
+     "emph": true
+    },
+    {
+     "text": "million",
+     "start": 1.08,
+     "end": 1.46,
+     "emph": false
+    },
+    {
+     "text": "fine,",
+     "start": 1.9,
+     "end": 2.28,
+     "emph": false
+    }
+   ],
+   "cps": 8.02,
+   "flags": [],
+   "emphasis": {
+    "index": 1,
+    "word": "$15",
+    "kind": "number"
+   }
+  },
+  {
+   "id": 1,
+   "start": 2.64,
+   "end": 4.69,
+   "from_f": 79,
+   "to_f": 141,
+   "lines": [
+    "a historic night",
+    "for Steph Curry,"
+   ],
+   "text": "a historic night for Steph Curry,",
+   "words": [
+    {
+     "text": "a",
+     "start": 2.64,
+     "end": 2.68,
+     "emph": false
+    },
+    {
+     "text": "historic",
+     "start": 2.74,
+     "end": 3.38,
+     "emph": false
+    },
+    {
+     "text": "night",
+     "start": 3.44,
+     "end": 3.68,
+     "emph": false
+    },
+    {
+     "text": "for",
+     "start": 3.74,
+     "end": 3.84,
+     "emph": false
+    },
+    {
+     "text": "Steph",
+     "start": 3.94,
+     "end": 4.14,
+     "emph": true
+    },
+    {
+     "text": "Curry,",
+     "start": 4.24,
+     "end": 4.54,
+     "emph": false
+    }
+   ],
+   "cps": 15.61,
+   "flags": [],
+   "emphasis": {
+    "index": 4,
+    "word": "Steph",
+    "kind": "name"
+   }
+  },
+  {
+   "id": 2,
+   "start": 4.86,
+   "end": 6.97,
+   "from_f": 146,
+   "to_f": 209,
+   "lines": [
+    "and nine straight",
+    "wins for Boston."
+   ],
+   "text": "and nine straight wins for Boston.",
+   "words": [
+    {
+     "text": "and",
+     "start": 4.86,
+     "end": 5.02,
+     "emph": false
+    },
+    {
+     "text": "nine",
+     "start": 5.12,
+     "end": 5.36,
+     "emph": true
+    },
+    {
+     "text": "straight",
+     "start": 5.48,
+     "end": 5.72,
+     "emph": false
+    },
+    {
+     "text": "wins",
+     "start": 5.8,
+     "end": 6.1,
+     "emph": false
+    },
+    {
+     "text": "for",
+     "start": 6.16,
+     "end": 6.26,
+     "emph": false
+    },
+    {
+     "text": "Boston.",
+     "start": 6.34,
+     "end": 6.82,
+     "emph": false
+    }
+   ],
+   "cps": 15.64,
+   "flags": [],
+   "emphasis": {
+    "index": 1,
+    "word": "nine",
+    "kind": "number"
+   }
+  },
+  {
+   "id": 3,
+   "start": 7.12,
+   "end": 8.833,
+   "from_f": 214,
+   "to_f": 265,
+   "lines": [
+    "Here's your week in basketball."
+   ],
+   "text": "Here's your week in basketball.",
+   "words": [
+    {
+     "text": "Here's",
+     "start": 7.12,
+     "end": 7.32,
+     "emph": false
+    },
+    {
+     "text": "your",
+     "start": 7.38,
+     "end": 7.48,
+     "emph": false
+    },
+    {
+     "text": "week",
+     "start": 7.52,
+     "end": 7.68,
+     "emph": false
+    },
+    {
+     "text": "in",
+     "start": 7.72,
+     "end": 7.82,
+     "emph": false
+    },
+    {
+     "text": "basketball.",
+     "start": 7.86,
+     "end": 8.42,
+     "emph": false
+    }
+   ],
+   "cps": 18.09,
+   "flags": [
+    "fast_speech"
+   ],
+   "emphasis": null
+  },
+  {
+   "id": 4,
+   "start": 8.9,
+   "end": 9.853,
+   "from_f": 267,
+   "to_f": 296,
+   "lines": [
+    "Start with the money."
+   ],
+   "text": "Start with the money.",
+   "words": [
+    {
+     "text": "Start",
+     "start": 8.9,
+     "end": 9.08,
+     "emph": false
+    },
+    {
+     "text": "with",
+     "start": 9.12,
+     "end": 9.2,
+     "emph": false
+    },
+    {
+     "text": "the",
+     "start": 9.22,
+     "end": 9.28,
+     "emph": false
+    },
+    {
+     "text": "money.",
+     "start": 9.34,
+     "end": 9.6,
+     "emph": false
+    }
+   ],
+   "cps": 22.03,
+   "flags": [
+    "fast_speech"
+   ],
+   "emphasis": null
+  },
+  {
+   "id": 5,
+   "start": 9.92,
+   "end": 13.333,
+   "from_f": 298,
+   "to_f": 400,
+   "lines": [
+    "The NBA fined the Bucks",
+    "$15 million and took"
+   ],
+   "text": "The NBA fined the Bucks $15 million and took",
+   "words": [
+    {
+     "text": "The",
+     "start": 9.92,
+     "end": 10.0,
+     "emph": false
+    },
+    {
+     "text": "NBA",
+     "start": 10.08,
+     "end": 10.42,
+     "emph": false
+    },
+    {
+     "text": "fined",
+     "start": 10.58,
+     "end": 10.8,
+     "emph": false
+    },
+    {
+     "text": "the",
+     "start": 10.82,
+     "end": 10.88,
+     "emph": false
+    },
+    {
+     "text": "Bucks",
+     "start": 10.96,
+     "end": 11.2,
+     "emph": false
+    },
+    {
+     "text": "$15",
+     "start": 11.3,
+     "end": 11.84,
+     "emph": true
+    },
+    {
+     "text": "million",
+     "start": 11.98,
+     "end": 12.72,
+     "emph": false
+    },
+    {
+     "text": "and",
+     "start": 12.88,
+     "end": 13.04,
+     "emph": false
+    },
+    {
+     "text": "took",
+     "start": 13.12,
+     "end": 13.32,
+     "emph": false
+    }
+   ],
+   "cps": 12.6,
+   "flags": [],
+   "emphasis": {
+    "index": 5,
+    "word": "$15",
+    "kind": "number"
+   }
+  },
+  {
+   "id": 6,
+   "start": 13.4,
+   "end": 16.333,
+   "from_f": 402,
+   "to_f": 490,
+   "lines": [
+    "two first-round picks",
+    "for breaking salary cap rules."
+   ],
+   "text": "two first-round picks for breaking salary cap rules.",
+   "words": [
+    {
+     "text": "two",
+     "start": 13.4,
+     "end": 13.54,
+     "emph": true
+    },
+    {
+     "text": "first-round",
+     "start": 13.66,
+     "end": 14.1,
+     "emph": false
+    },
+    {
+     "text": "picks",
+     "start": 14.2,
+     "end": 14.48,
+     "emph": false
+    },
+    {
+     "text": "for",
+     "start": 14.52,
+     "end": 14.6,
+     "emph": false
+    },
+    {
+     "text": "breaking",
+     "start": 14.66,
+     "end": 14.96,
+     "emph": false
+    },
+    {
+     "text": "salary",
+     "start": 15.08,
+     "end": 15.38,
+     "emph": false
+    },
+    {
+     "text": "cap",
+     "start": 15.46,
+     "end": 15.64,
+     "emph": false
+    },
+    {
+     "text": "rules.",
+     "start": 15.68,
+     "end": 15.98,
+     "emph": false
+    }
+   ],
+   "cps": 17.39,
+   "flags": [
+    "fast_speech"
+   ],
+   "emphasis": {
+    "index": 0,
+    "word": "two",
+    "kind": "number"
+   }
+  },
+  {
+   "id": 7,
+   "start": 16.4,
+   "end": 17.35,
+   "from_f": 492,
+   "to_f": 520,
+   "lines": [
+    "Now, Curry."
+   ],
+   "text": "Now, Curry.",
+   "words": [
+    {
+     "text": "Now,",
+     "start": 16.4,
+     "end": 16.6,
+     "emph": false
+    },
+    {
+     "text": "Curry.",
+     "start": 16.88,
+     "end": 17.2,
+     "emph": true
+    }
+   ],
+   "cps": 11.58,
+   "flags": [],
+   "emphasis": {
+    "index": 1,
+    "word": "Curry.",
+    "kind": "name"
+   }
+  },
+  {
+   "id": 8,
+   "start": 17.48,
+   "end": 19.933,
+   "from_f": 524,
+   "to_f": 598,
+   "lines": [
+    "In one night in Toronto,",
+    "he passed Olajuwon,"
+   ],
+   "text": "In one night in Toronto, he passed Olajuwon,",
+   "words": [
+    {
+     "text": "In",
+     "start": 17.48,
+     "end": 17.64,
+     "emph": false
+    },
+    {
+     "text": "one",
+     "start": 17.76,
+     "end": 17.88,
+     "emph": false
+    },
+    {
+     "text": "night",
+     "start": 17.94,
+     "end": 18.08,
+     "emph": false
+    },
+    {
+     "text": "in",
+     "start": 18.12,
+     "end": 18.18,
+     "emph": false
+    },
+    {
+     "text": "Toronto,",
+     "start": 18.22,
+     "end": 18.66,
+     "emph": true
+    },
+    {
+     "text": "he",
+     "start": 18.76,
+     "end": 18.86,
+     "emph": false
+    },
+    {
+     "text": "passed",
+     "start": 18.9,
+     "end": 19.12,
+     "emph": false
+    },
+    {
+     "text": "Olajuwon,",
+     "start": 19.18,
+     "end": 19.76,
+     "emph": false
+    }
+   ],
+   "cps": 17.53,
+   "flags": [
+    "fast_speech"
+   ],
+   "emphasis": {
+    "index": 4,
+    "word": "Toronto,",
+    "kind": "name"
+   }
+  },
+  {
+   "id": 9,
+   "start": 20.0,
+   "end": 21.19,
+   "from_f": 600,
+   "to_f": 636,
+   "lines": [
+    "then DeMar DeRozan,"
+   ],
+   "text": "then DeMar DeRozan,",
+   "words": [
+    {
+     "text": "then",
+     "start": 20.0,
+     "end": 20.2,
+     "emph": false
+    },
+    {
+     "text": "DeMar",
+     "start": 20.26,
+     "end": 20.52,
+     "emph": true
+    },
+    {
+     "text": "DeRozan,",
+     "start": 20.56,
+     "end": 21.04,
+     "emph": false
+    }
+   ],
+   "cps": 15.97,
+   "flags": [],
+   "emphasis": {
+    "index": 1,
+    "word": "DeMar",
+    "kind": "name"
+   }
+  },
+  {
+   "id": 10,
+   "start": 21.36,
+   "end": 23.33,
+   "from_f": 641,
+   "to_f": 700,
+   "lines": [
+    "15th on the all-time",
+    "scoring list."
+   ],
+   "text": "15th on the all-time scoring list.",
+   "words": [
+    {
+     "text": "15th",
+     "start": 21.36,
+     "end": 21.9,
+     "emph": true
+    },
+    {
+     "text": "on",
+     "start": 21.94,
+     "end": 22.02,
+     "emph": false
+    },
+    {
+     "text": "the",
+     "start": 22.06,
+     "end": 22.12,
+     "emph": false
+    },
+    {
+     "text": "all-time",
+     "start": 22.14,
+     "end": 22.48,
+     "emph": false
+    },
+    {
+     "text": "scoring",
+     "start": 22.56,
+     "end": 22.86,
+     "emph": false
+    },
+    {
+     "text": "list.",
+     "start": 22.92,
+     "end": 23.18,
+     "emph": false
+    }
+   ],
+   "cps": 16.75,
+   "flags": [],
+   "emphasis": {
+    "index": 0,
+    "word": "15th",
+    "kind": "number"
+   }
+  },
+  {
+   "id": 11,
+   "start": 23.5,
+   "end": 24.382,
+   "from_f": 705,
+   "to_f": 731,
+   "lines": [
+    "Two days later,"
+   ],
+   "text": "Two days later,",
+   "words": [
+    {
+     "text": "Two",
+     "start": 23.5,
+     "end": 23.6,
+     "emph": true
+    },
+    {
+     "text": "days",
+     "start": 23.66,
+     "end": 23.82,
+     "emph": false
+    },
+    {
+     "text": "later,",
+     "start": 23.88,
+     "end": 24.14,
+     "emph": false
+    }
+   ],
+   "cps": 17.0,
+   "flags": [],
+   "emphasis": {
+    "index": 0,
+    "word": "Two",
+    "kind": "number"
+   }
+  },
+  {
+   "id": 12,
+   "start": 24.52,
+   "end": 26.41,
+   "from_f": 736,
+   "to_f": 792,
+   "lines": [
+    "31 points in Milwaukee."
+   ],
+   "text": "31 points in Milwaukee.",
+   "words": [
+    {
+     "text": "31",
+     "start": 24.52,
+     "end": 25.02,
+     "emph": true
+    },
+    {
+     "text": "points",
+     "start": 25.1,
+     "end": 25.42,
+     "emph": false
+    },
+    {
+     "text": "in",
+     "start": 25.58,
+     "end": 25.66,
+     "emph": false
+    },
+    {
+     "text": "Milwaukee.",
+     "start": 25.7,
+     "end": 26.26,
+     "emph": false
+    }
+   ],
+   "cps": 12.17,
+   "flags": [],
+   "emphasis": {
+    "index": 0,
+    "word": "31",
+    "kind": "number"
+   }
+  }
+ ],
+ "report": {
+  "n_groups": 13,
+  "max_cps": 22.03,
+  "min_dur": 0.882,
+  "max_line_chars": 31,
+  "flagged": [
+   {
+    "id": 3,
+    "flags": [
+     "fast_speech"
+    ],
+    "text": "Here's your week in basketball."
+   },
+   {
+    "id": 4,
+    "flags": [
+     "fast_speech"
+    ],
+    "text": "Start with the money."
+   },
+   {
+    "id": 6,
+    "flags": [
+     "fast_speech"
+    ],
+    "text": "two first-round picks for breaking salary cap rules."
+   },
+   {
+    "id": 8,
+    "flags": [
+     "fast_speech"
+    ],
+    "text": "In one night in Toronto, he passed Olajuwon,"
+   }
+  ]
+ }
+}
