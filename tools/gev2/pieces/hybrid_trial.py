@@ -11,7 +11,7 @@
 
 trial.json {"plate": "frames dir (fNNNNN.jpg)", "from": s, "to": s (3D-film seconds), "hook": s, "titles": [{"t0", "t1", "lines"}],
             "subs": [[t0, t1, text]], "real": "trial real mp4", "three": "master 3D mp4", "audio": "mix.wav", "end": s,
-            "zoom": 1.12, "grade": "ffmpeg eq/colorbalance filter"}
+            "zoom": 1.12, "grade": "ffmpeg eq/colorbalance filter", "hook_scale": 0.78 (opt-in: smaller film, titles in a band above; title "y")}
 """
 import argparse
 import json
@@ -20,7 +20,7 @@ import re
 import subprocess
 import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -38,12 +38,22 @@ class Hook:
         T = self.T
         n = round(T['from'] * 30 + (t / T['hook']) * (T['to'] - T['from']) * 30)
         im = Image.open(os.path.join(T['plate'], f'f{n:05d}.jpg')).convert('RGB').resize((W, H), Image.LANCZOS).convert('RGBA')
+        sh_h = 820
+        if T.get('hook_scale'):
+            # opt-in (Virtus reel, 27 Dec 2026): when the follow camera lifts the rim into the title zone, shrink the film and
+            # sit it on the bottom edge; the titles get a navy band of their own above it (blurred film at the sides)
+            k = float(T['hook_scale'])
+            sw, shh = int(W * k) // 2 * 2, int(H * k) // 2 * 2
+            bg = im.resize((W // 8, H // 8)).filter(ImageFilter.GaussianBlur(3)).resize((W, H))
+            bg = Image.blend(bg, Image.new('RGBA', (W, H), (*HR.NAVY, 255)), 0.55)
+            bg.alpha_composite(im.resize((sw, shh), Image.LANCZOS), ((W - sw) // 2, H - shh))
+            im, sh_h = bg, H - shh + 60
         # a navy sky over the stands: the titles sit there, never on players, ball or rim (placement rule 14)
-        g = Image.new('L', (1, 820))
-        for y in range(820):
-            g.putpixel((0, y), int(235 * (1 - y / 819) ** 1.3))
-        shade = Image.new('RGBA', (W, 820), (*HR.NAVY, 255))
-        shade.putalpha(g.resize((W, 820)))
+        g = Image.new('L', (1, sh_h))
+        for y in range(sh_h):
+            g.putpixel((0, y), int(235 * (1 - y / (sh_h - 1)) ** 1.3))
+        shade = Image.new('RGBA', (W, sh_h), (*HR.NAVY, 255))
+        shade.putalpha(g.resize((W, sh_h)))
         im.alpha_composite(shade, (0, 0))
         for ti in T['titles']:
             a = HR.Real.fade(t, ti['t0'], ti['t1'], 0.15, 0.12)
