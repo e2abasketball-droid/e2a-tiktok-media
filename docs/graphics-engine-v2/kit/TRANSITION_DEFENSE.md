@@ -73,3 +73,11 @@ El máster limpio (sin subtítulos) usa el mismo `placed.json` sin la capa `subt
 - Errores de balón aceptados del motor (1 fotograma, fuera de primer plano): recepción del pase de salida 10 cm dentro del tronco
   de O1; recepción del pase adelantado 6 cm dentro de O2; ápice de la bandeja 3,09 m (el montaje corta en el despegue).
 - Plancha ULTRA ≈ 4,7 s por fotograma (3.334 fotogramas ≈ 4,3 h). El proceso hijo sigue tras el `timeout` del padre y retoma.
+- Planos altos a toda pista: el marcador colgado del centro tapaba al 2 y, con la cámara detrás de una pancarta del techo, sus letras
+  salían al revés. Opciones nuevas por plano (opt-in, `World.ts`/`Arena.tsx`): `cube: false`, `banners: false`; `transition.py`
+  (`cube_off`) las pone por geometría. Revisar siempre la hoja PREVIEW buscando el cubo: en PREVIEW también se ve.
+- Juez final: el anillo rojo necesita `why`; máximo 2 gráficos contando títulos (se apagó la ruta de O2 antes del título del gancho,
+  el anillo de O2 en «open rim», el callout SAFETY y se alternan RIM/BALL); `chips` lleva placa (regla de la casa): el resumen va como
+  título de 3 líneas. Falsos positivos conocidos a toda pista: «out of the court» (líneas de media pista) y «possession» tras el rebote.
+- `overlay.sh` puede dar JOIN FAILED en el logo final (38 dB, misma imagen, decodificación del PNG al empezar un tramo): borrar ese
+  `joinf*.png` y volver a ejecutar.
