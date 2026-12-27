@@ -1,0 +1,231 @@
+{
+ "dur": 18.04,
+ "fps": 30,
+ "words": "/tmp/mc/words_c.json",
+ "band": {
+  "crop": [
+   1400,
+   470,
+   1050,
+   900
+  ],
+  "y": 400
+ },
+ "segs": [
+  {
+   "in": 7.6,
+   "out": 9.4,
+   "speed": 0.45,
+   "crop": [
+    880,
+    300,
+    1100,
+    1000
+   ]
+  },
+  {
+   "freeze": 9.4,
+   "dur": 0.95,
+   "crop": [
+    880,
+    300,
+    1100,
+    1000
+   ]
+  },
+  {
+   "in": 4.4,
+   "out": 6.2,
+   "speed": 0.9,
+   "crop": [
+    1450,
+    400,
+    1150,
+    990
+   ]
+  },
+  {
+   "freeze": 6.2,
+   "dur": 2.4,
+   "crop": [
+    1450,
+    470,
+    1050,
+    900
+   ]
+  },
+  {
+   "in": 6.2,
+   "out": 7.0,
+   "speed": 0.3,
+   "crop": [
+    1400,
+    470,
+    1050,
+    900
+   ]
+  },
+  {
+   "freeze": 7.0,
+   "dur": 2.85,
+   "crop": [
+    1400,
+    470,
+    1050,
+    900
+   ]
+  },
+  {
+   "in": 7.0,
+   "out": 9.6,
+   "speed": 0.82,
+   "crop": [
+    850,
+    330,
+    1250,
+    1000
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": "w:big's",
+   "t1": 9.3,
+   "at": [
+    2027,
+    1110
+   ],
+   "text": "BIG'S DEFENDER",
+   "color": "white",
+   "side": "left"
+  },
+  {
+   "t0": "w:back",
+   "t1": 14.85,
+   "at": [
+    1627,
+    1117
+   ],
+   "text": "BACK SCREEN",
+   "color": "gold",
+   "side": "up"
+  },
+  {
+   "t0": "w:drop",
+   "t1": 14.85,
+   "at": [
+    1707,
+    1170
+   ],
+   "text": "DROP BIG",
+   "color": "red",
+   "side": "right"
+  }
+ ],
+ "arrows": [
+  {
+   "t0": "w:drops",
+   "t1": 9.3,
+   "a": [
+    1995,
+    1090
+   ],
+   "b": [
+    1790,
+    975
+   ],
+   "color": "white",
+   "draw": 0.6
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.05,
+   "t1": 4.85,
+   "lines": [
+    "EVERYTHING *RIGHT*.",
+    "STILL A *DUNK*."
+   ]
+  },
+  {
+   "t0": "w:Ball",
+   "t1": 6.9,
+   "lines": [
+    "*BALL* SCREEN"
+   ]
+  },
+  {
+   "t0": "w:big's",
+   "t1": 9.25,
+   "lines": [
+    "*DROP* COVERAGE"
+   ]
+  },
+  {
+   "t0": "w:But",
+   "t1": 14.85,
+   "lines": [
+    "THE *SECOND* SCREEN"
+   ]
+  },
+  {
+   "t0": "w:Lob.",
+   "t1": 18.0,
+   "lines": [
+    "*ALLEY-OOP*"
+   ]
+  }
+ ],
+ "chip": {
+  "t0": "w:Milan.",
+  "t1": 17.9,
+  "text": "OLIMPIA MILANO \u00b7 EUROLEAGUE"
+ },
+ "subs": [
+  [
+   "Watch",
+   "defender.",
+   "Watch the big man's defender."
+  ],
+  [
+   "He",
+   "right,",
+   "He does everything right,"
+  ],
+  [
+   "and",
+   "dunk.",
+   "and he still gives up the dunk."
+  ],
+  [
+   "Milan.",
+   "screen.",
+   "Milan. Ball screen."
+  ],
+  [
+   "The",
+   "rim.",
+   "The big's defender drops\nto protect the rim."
+  ],
+  [
+   "But",
+   "screen.",
+   "But Spain pick and roll\nhas a second screen."
+  ],
+  [
+   "A",
+   "behind.",
+   "A back screen, on that\ndrop big, from behind."
+  ],
+  [
+   "He",
+   "coming.",
+   "He never sees it coming."
+  ],
+  [
+   "Lob.",
+   "Alley-oop.",
+   "Lob. Alley-oop."
+  ]
+ ]
+}

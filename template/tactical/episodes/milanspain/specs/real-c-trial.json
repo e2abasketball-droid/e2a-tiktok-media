@@ -1,0 +1,198 @@
+{
+ "dur": 13.05,
+ "fps": 30,
+ "words": "/tmp/mc/rct/words.trial-real.json",
+ "band": {
+  "crop": [
+   1500,
+   520,
+   900,
+   700
+  ],
+  "y": 330
+ },
+ "segs": [
+  {
+   "in": 4.4,
+   "out": 6.2,
+   "speed": 0.9,
+   "crop": [
+    1550,
+    450,
+    1000,
+    780
+   ]
+  },
+  {
+   "freeze": 6.2,
+   "dur": 2.4,
+   "crop": [
+    1550,
+    560,
+    900,
+    700
+   ]
+  },
+  {
+   "in": 6.2,
+   "out": 7.0,
+   "speed": 0.3,
+   "crop": [
+    1450,
+    560,
+    900,
+    700
+   ]
+  },
+  {
+   "freeze": 7.0,
+   "dur": 2.85,
+   "crop": [
+    1400,
+    600,
+    860,
+    670
+   ]
+  },
+  {
+   "in": 7.0,
+   "out": 9.6,
+   "crop": [
+    850,
+    300,
+    1150,
+    894
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": "w:big's",
+   "t1": 4.3500000000000005,
+   "at": [
+    2027,
+    1110
+   ],
+   "text": "BIG'S DEFENDER",
+   "color": "white",
+   "side": "left"
+  },
+  {
+   "t0": "w:back",
+   "t1": 9.899999999999999,
+   "at": [
+    1627,
+    1117
+   ],
+   "text": "BACK SCREEN",
+   "color": "gold",
+   "side": "up"
+  },
+  {
+   "t0": "w:drop",
+   "t1": 9.899999999999999,
+   "at": [
+    1707,
+    1170
+   ],
+   "text": "DROP BIG",
+   "color": "red",
+   "side": "right"
+  }
+ ],
+ "arrows": [
+  {
+   "t0": "w:drops",
+   "t1": 4.3500000000000005,
+   "a": [
+    1995,
+    1090
+   ],
+   "b": [
+    1790,
+    975
+   ],
+   "color": "white",
+   "draw": 0.6
+  }
+ ],
+ "titles": [
+  {
+   "t0": "w:Ball",
+   "t1": 1.95,
+   "lines": [
+    "*BALL* SCREEN"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "w:big's",
+   "t1": 4.3,
+   "lines": [
+    "THE *DROP*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "w:But",
+   "t1": 9.9,
+   "lines": [
+    "*SPAIN*: SCREEN #2"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "w:Lob.",
+   "t1": 13.0,
+   "lines": [
+    "*ALLEY-OOP*"
+   ],
+   "size": 84
+  }
+ ],
+ "chip": null,
+ "layout": {
+  "title_y": 1345,
+  "sub_y": 1495,
+  "logo_x": 72,
+  "logo_y": 150
+ },
+ "grade": {
+  "sat": 1.12,
+  "contrast": 1.06,
+  "warm": 10
+ },
+ "backdrop": "blur",
+ "subs": [
+  [
+   "Milan.",
+   "screen.",
+   "Milan. Ball screen."
+  ],
+  [
+   "The",
+   "rim.",
+   "The big's defender drops\nto protect the rim."
+  ],
+  [
+   "But",
+   "screen.",
+   "But Spain pick and roll\nhas a second screen."
+  ],
+  [
+   "A",
+   "behind.",
+   "A back screen, on that\ndrop big, from behind."
+  ],
+  [
+   "He",
+   "coming.",
+   "He never sees it coming."
+  ],
+  [
+   "Lob.",
+   "Alley-oop.",
+   "Lob. Alley-oop."
+  ]
+ ]
+}

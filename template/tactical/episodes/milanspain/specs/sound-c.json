@@ -1,0 +1,11 @@
+{"id":"E2A_MILAN_SPAIN_ALLEY_OOP_V001","voice":"/tmp/mc/take_c.mp3","words":"/tmp/mc/words_c.json","script":"template/tactical/episodes/milanspain/script-c.json",
+ "cut":37.0,"end":37.65,"track":"music/cinematic/cine-10.mp3","under":17,"hits":[6.95,12.02,18.0,25.68,34.77,37.05],
+ "events":[
+  {"id":"hook","type":"HOOK_IMPACT","t":0.05,"rel_db":-16,"visual":"first frame: the alley-oop in slow motion"},
+  {"id":"drop","type":"DECISION_FREEZE","t":6.95,"rel_db":-15,"visual":"freeze: the big's defender drops"},
+  {"id":"back","type":"SCREEN_IMPACT","t":12.1,"rel_db":-16,"visual":"freeze: the Spain back screen on the drop big"},
+  {"id":"to3d","type":"TACTICAL_TRANSITION","t":17.95,"rel_db":-15,"visual":"cut from the real clip to the 3D breakdown"},
+  {"id":"back3d","type":"SCREEN_IMPACT","t":25.68,"rel_db":-17,"visual":"3D: the back screen hits the drop big"},
+  {"id":"lowman","type":"THREAT_TAG","t":28.5,"rel_db":-18,"visual":"the low man is marked, late"},
+  {"id":"dunk","type":"SPACE_REVEAL","t":34.7,"rel_db":-17,"visual":"3D: the alley-oop"},
+  {"id":"end","type":"FINAL_REVEAL","sound":"resolve_sting_final","t":37.05,"rel_db":-11,"visual":"after the last word: the logo"}]}

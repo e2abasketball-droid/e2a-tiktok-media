@@ -1,0 +1,640 @@
+{
+"source": "ElevenLabs alignment of take zhmLyULWdrF3LXsB3MQn flow 6qsLoucEhfY98RrLLnB5, direction tags removed",
+"words": [
+{
+"word": "Watch",
+"start": 0.084,
+"end": 0.244
+},
+{
+"word": "the",
+"start": 0.324,
+"end": 0.404
+},
+{
+"word": "big",
+"start": 0.484,
+"end": 0.564
+},
+{
+"word": "man's",
+"start": 0.644,
+"end": 0.884
+},
+{
+"word": "defender.",
+"start": 1.004,
+"end": 1.524
+},
+{
+"word": "He",
+"start": 1.684,
+"end": 1.764
+},
+{
+"word": "does",
+"start": 1.924,
+"end": 2.084
+},
+{
+"word": "everything",
+"start": 2.164,
+"end": 2.644
+},
+{
+"word": "right,",
+"start": 2.724,
+"end": 2.991
+},
+{
+"word": "and",
+"start": 3.017,
+"end": 3.044
+},
+{
+"word": "he",
+"start": 3.124,
+"end": 3.284
+},
+{
+"word": "still",
+"start": 3.444,
+"end": 3.684
+},
+{
+"word": "gives",
+"start": 3.724,
+"end": 3.924
+},
+{
+"word": "up",
+"start": 3.964,
+"end": 4.004
+},
+{
+"word": "the",
+"start": 4.084,
+"end": 4.164
+},
+{
+"word": "dunk.",
+"start": 4.204,
+"end": 4.764
+},
+{
+"word": "Milan.",
+"start": 5.044,
+"end": 5.644
+},
+{
+"word": "Ball",
+"start": 5.844,
+"end": 6.004
+},
+{
+"word": "screen.",
+"start": 6.084,
+"end": 6.724
+},
+{
+"word": "The",
+"start": 6.804,
+"end": 6.884
+},
+{
+"word": "big's",
+"start": 6.964,
+"end": 7.124
+},
+{
+"word": "defender",
+"start": 7.204,
+"end": 7.604
+},
+{
+"word": "drops",
+"start": 7.684,
+"end": 8.004
+},
+{
+"word": "to",
+"start": 8.084,
+"end": 8.164
+},
+{
+"word": "protect",
+"start": 8.324,
+"end": 8.484
+},
+{
+"word": "the",
+"start": 8.524,
+"end": 8.564
+},
+{
+"word": "rim.",
+"start": 8.644,
+"end": 9.204
+},
+{
+"word": "But",
+"start": 9.284,
+"end": 9.364
+},
+{
+"word": "Spain",
+"start": 9.444,
+"end": 9.844
+},
+{
+"word": "pick",
+"start": 9.924,
+"end": 10.004
+},
+{
+"word": "and",
+"start": 10.084,
+"end": 10.164
+},
+{
+"word": "roll",
+"start": 10.284,
+"end": 10.404
+},
+{
+"word": "has",
+"start": 10.484,
+"end": 10.564
+},
+{
+"word": "a",
+"start": 10.644,
+"end": 10.724
+},
+{
+"word": "second",
+"start": 10.804,
+"end": 11.124
+},
+{
+"word": "screen.",
+"start": 11.204,
+"end": 11.844
+},
+{
+"word": "A",
+"start": 11.964,
+"end": 12.084
+},
+{
+"word": "back",
+"start": 12.164,
+"end": 12.244
+},
+{
+"word": "screen,",
+"start": 12.324,
+"end": 12.804
+},
+{
+"word": "on",
+"start": 12.884,
+"end": 12.964
+},
+{
+"word": "that",
+"start": 13.084,
+"end": 13.204
+},
+{
+"word": "drop",
+"start": 13.324,
+"end": 13.444
+},
+{
+"word": "big,",
+"start": 13.524,
+"end": 13.844
+},
+{
+"word": "from",
+"start": 13.964,
+"end": 14.084
+},
+{
+"word": "behind.",
+"start": 14.164,
+"end": 14.804
+},
+{
+"word": "He",
+"start": 14.924,
+"end": 15.044
+},
+{
+"word": "never",
+"start": 15.124,
+"end": 15.364
+},
+{
+"word": "sees",
+"start": 15.404,
+"end": 15.604
+},
+{
+"word": "it",
+"start": 15.644,
+"end": 15.684
+},
+{
+"word": "coming.",
+"start": 15.764,
+"end": 16.404
+},
+{
+"word": "Lob.",
+"start": 16.444,
+"end": 16.964
+},
+{
+"word": "Alley-oop.",
+"start": 17.044,
+"end": 17.804
+},
+{
+"word": "Let's",
+"start": 18.084,
+"end": 18.324
+},
+{
+"word": "break",
+"start": 18.404,
+"end": 18.484
+},
+{
+"word": "it",
+"start": 18.564,
+"end": 18.644
+},
+{
+"word": "down",
+"start": 18.724,
+"end": 18.964
+},
+{
+"word": "in",
+"start": 19.084,
+"end": 19.204
+},
+{
+"word": "3D.",
+"start": 19.324,
+"end": 20.164
+},
+{
+"word": "The",
+"start": 20.244,
+"end": 20.324
+},
+{
+"word": "drop",
+"start": 20.444,
+"end": 20.564
+},
+{
+"word": "big",
+"start": 20.644,
+"end": 20.884
+},
+{
+"word": "has",
+"start": 21.044,
+"end": 21.204
+},
+{
+"word": "one",
+"start": 21.284,
+"end": 21.444
+},
+{
+"word": "job:",
+"start": 21.524,
+"end": 22.084
+},
+{
+"word": "stay",
+"start": 22.164,
+"end": 22.404
+},
+{
+"word": "between",
+"start": 22.564,
+"end": 22.724
+},
+{
+"word": "the",
+"start": 22.804,
+"end": 22.884
+},
+{
+"word": "roller",
+"start": 23.084,
+"end": 23.284
+},
+{
+"word": "and",
+"start": 23.364,
+"end": 23.444
+},
+{
+"word": "the",
+"start": 23.484,
+"end": 23.524
+},
+{
+"word": "rim.",
+"start": 23.604,
+"end": 24.244
+},
+{
+"word": "The",
+"start": 24.324,
+"end": 24.404
+},
+{
+"word": "back",
+"start": 24.484,
+"end": 24.564
+},
+{
+"word": "screen",
+"start": 24.644,
+"end": 24.964
+},
+{
+"word": "hits",
+"start": 25.044,
+"end": 25.124
+},
+{
+"word": "him",
+"start": 25.204,
+"end": 25.284
+},
+{
+"word": "from",
+"start": 25.364,
+"end": 25.444
+},
+{
+"word": "behind,",
+"start": 25.524,
+"end": 26.084
+},
+{
+"word": "he",
+"start": 26.164,
+"end": 26.244
+},
+{
+"word": "turns",
+"start": 26.324,
+"end": 26.604
+},
+{
+"word": "late,",
+"start": 26.644,
+"end": 27.097
+},
+{
+"word": "and",
+"start": 27.151,
+"end": 27.204
+},
+{
+"word": "the",
+"start": 27.244,
+"end": 27.284
+},
+{
+"word": "lane",
+"start": 27.364,
+"end": 27.524
+},
+{
+"word": "is",
+"start": 27.604,
+"end": 27.684
+},
+{
+"word": "open.",
+"start": 27.764,
+"end": 28.404
+},
+{
+"word": "The",
+"start": 28.484,
+"end": 28.564
+},
+{
+"word": "low",
+"start": 28.644,
+"end": 28.804
+},
+{
+"word": "man",
+"start": 28.884,
+"end": 29.044
+},
+{
+"word": "is",
+"start": 29.124,
+"end": 29.204
+},
+{
+"word": "the",
+"start": 29.284,
+"end": 29.444
+},
+{
+"word": "only",
+"start": 29.524,
+"end": 29.764
+},
+{
+"word": "help,",
+"start": 29.844,
+"end": 30.244
+},
+{
+"word": "and",
+"start": 30.324,
+"end": 30.404
+},
+{
+"word": "he's",
+"start": 30.444,
+"end": 30.564
+},
+{
+"word": "a",
+"start": 30.644,
+"end": 30.724
+},
+{
+"word": "step",
+"start": 30.884,
+"end": 31.044
+},
+{
+"word": "late.",
+"start": 31.124,
+"end": 31.684
+},
+{
+"word": "Throw",
+"start": 31.764,
+"end": 31.924
+},
+{
+"word": "it",
+"start": 32.004,
+"end": 32.084
+},
+{
+"word": "over",
+"start": 32.164,
+"end": 32.324
+},
+{
+"word": "the",
+"start": 32.364,
+"end": 32.404
+},
+{
+"word": "top.",
+"start": 32.484,
+"end": 33.044
+},
+{
+"word": "Screen",
+"start": 33.204,
+"end": 33.364
+},
+{
+"word": "the",
+"start": 33.404,
+"end": 33.444
+},
+{
+"word": "defender",
+"start": 33.524,
+"end": 33.924
+},
+{
+"word": "who",
+"start": 34.004,
+"end": 34.084
+},
+{
+"word": "protects",
+"start": 34.164,
+"end": 34.524
+},
+{
+"word": "the",
+"start": 34.564,
+"end": 34.644
+},
+{
+"word": "rim.",
+"start": 34.804,
+"end": 35.284
+},
+{
+"word": "Follow",
+"start": 35.444,
+"end": 35.604
+},
+{
+"word": "E2A",
+"start": 35.764,
+"end": 36.324
+},
+{
+"word": "for",
+"start": 36.404,
+"end": 36.484
+},
+{
+"word": "more.",
+"start": 36.564,
+"end": 37.204
+},
+{
+"word": "The",
+"start": 37.244,
+"end": 37.284
+},
+{
+"word": "drop",
+"start": 37.364,
+"end": 37.604
+},
+{
+"word": "big",
+"start": 37.684,
+"end": 37.844
+},
+{
+"word": "did",
+"start": 37.924,
+"end": 38.084
+},
+{
+"word": "his",
+"start": 38.204,
+"end": 38.324
+},
+{
+"word": "job.",
+"start": 38.484,
+"end": 38.884
+},
+{
+"word": "Spain",
+"start": 38.964,
+"end": 39.284
+},
+{
+"word": "pick",
+"start": 39.364,
+"end": 39.444
+},
+{
+"word": "and",
+"start": 39.524,
+"end": 39.604
+},
+{
+"word": "roll",
+"start": 39.764,
+"end": 39.924
+},
+{
+"word": "punished",
+"start": 40.004,
+"end": 40.324
+},
+{
+"word": "him",
+"start": 40.404,
+"end": 40.484
+},
+{
+"word": "anyway.",
+"start": 40.604,
+"end": 41.124
+}
+]
+}

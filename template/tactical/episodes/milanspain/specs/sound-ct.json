@@ -1,0 +1,105 @@
+{
+ "id": "E2A_MILAN_SPAIN_ALLEY_OOP_TRIAL_V001",
+ "voice": "/tmp/mc/take_c.mp3",
+ "words": "/tmp/mc/words_c.json",
+ "script": "template/tactical/episodes/milanspain/script-c.json",
+ "cut": null,
+ "end": 36.7,
+ "track": "music/cinematic/cine-09.mp3",
+ "under": 17,
+ "hits": [
+  0.05,
+  6.0,
+  11.07,
+  17.05,
+  24.73,
+  33.82,
+  36.1
+ ],
+ "events": [
+  {
+   "id": "hook",
+   "type": "HOOK_IMPACT",
+   "t": 0.05,
+   "rel_db": -16,
+   "visual": "first frame: the 3D alley-oop under the alternative hook"
+  },
+  {
+   "id": "hook2",
+   "type": "GRAPHIC_MOVE",
+   "t": 1.75,
+   "rel_db": -19,
+   "visual": "second hook phrase, the title changes"
+  },
+  {
+   "id": "drop",
+   "type": "DECISION_FREEZE",
+   "t": 6.0,
+   "rel_db": -15,
+   "visual": "freeze: the big's defender drops"
+  },
+  {
+   "id": "back",
+   "type": "SCREEN_IMPACT",
+   "t": 11.15,
+   "rel_db": -16,
+   "visual": "freeze: the Spain back screen on the drop big"
+  },
+  {
+   "id": "to3d",
+   "type": "TACTICAL_TRANSITION",
+   "t": 17.0,
+   "rel_db": -15,
+   "visual": "cut from the real clip to the 3D breakdown"
+  },
+  {
+   "id": "back3d",
+   "type": "SCREEN_IMPACT",
+   "t": 24.73,
+   "rel_db": -17,
+   "visual": "3D: the back screen hits the drop big"
+  },
+  {
+   "id": "lowman",
+   "type": "THREAT_TAG",
+   "t": 27.55,
+   "rel_db": -18,
+   "visual": "the low man is marked, late"
+  },
+  {
+   "id": "dunk",
+   "type": "SPACE_REVEAL",
+   "t": 33.75,
+   "rel_db": -17,
+   "visual": "3D: the alley-oop"
+  },
+  {
+   "id": "end",
+   "type": "FINAL_REVEAL",
+   "sound": "resolve_sting_final",
+   "t": 36.1,
+   "rel_db": -11,
+   "visual": "after the last word: the logo"
+  }
+ ],
+ "splice": [
+  [
+   37.15,
+   41.15
+  ],
+  [
+   4.95,
+   37.0
+  ]
+ ],
+ "order": [
+  6,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "delta": -0.95,
+ "hook_len": 4.0
+}

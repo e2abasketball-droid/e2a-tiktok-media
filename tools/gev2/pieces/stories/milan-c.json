@@ -1,0 +1,473 @@
+{
+ "id": "E2A_MILAN_SPAIN_ALLEY_OOP_V001",
+ "about": "Hybrid reel C (owner 27 Dec 2026): real Milan Spain pick and roll ending in an alley-oop (owner screen recording), then this 3D half. Play gev2-milan-c (from gev2-spain-dunk-b), take zhmLyULWdrF3LXsB3MQn.",
+ "words": "milan-c.words.json",
+ "play": "gev2-milan-c",
+ "t0": 18.0,
+ "end": 37.65,
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "mark": 35.4,
+ "scenes": [
+  {
+   "beat": "intro",
+   "from": 0,
+   "K": [
+    [
+     0,
+     0.0
+    ],
+    [
+     "end",
+     1.0
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 26,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     0,
+     1.0,
+     1.8,
+     2.6
+    ]
+   },
+   "role": "tactical",
+   "why": "ten men before the ball screen"
+  },
+  {
+   "beat": "drop",
+   "from": "The drop",
+   "K": [
+    [
+     0,
+     1.0
+    ],
+    [
+     "e:rim.",
+     2.7
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 26,
+    "pitch": 54,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O5",
+     "X1",
+     "X5",
+     "O2",
+     "X2"
+    ],
+    "times": [
+     1.0,
+     1.8,
+     2.7
+    ]
+   },
+   "role": "tactical",
+   "why": "the ball screen; the big's defender drops between the roller and the rim",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "O1"
+      ],
+      "state": "handler"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    },
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X5"
+      ],
+      "state": "helper"
+     },
+     "clip": [
+      "w:big",
+      "end"
+     ]
+    }
+   ],
+   "calm": [
+    "O1",
+    "O5",
+    "X1",
+    "X5"
+   ]
+  },
+  {
+   "beat": "back",
+   "from": "The back",
+   "K": [
+    [
+     0,
+     2.6
+    ],
+    [
+     "e:open.",
+     4.1
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 12,
+    "pitch": 56,
+    "fov": 24,
+    "ids": [
+     "O2",
+     "X5",
+     "O5"
+    ],
+    "times": [
+     2.6,
+     3.1,
+     3.6,
+     4.1
+    ],
+    "push": 0.15
+   },
+   "role": "detail",
+   "why": "the back screen hits the drop big from behind; the roller's lane opens",
+   "floor": [
+    {
+     "painter": "screenImpact",
+     "args": {
+      "screener": "O2",
+      "defender": "X5",
+      "t": "contact.back",
+      "held": 1.2
+     },
+     "clip": [
+      "p:3.0",
+      "end"
+     ],
+     "in": 0.05
+    },
+    {
+     "painter": "ghostRoute",
+     "args": {
+      "id": "O5",
+      "from": "roll.start",
+      "to": "roll.catch",
+      "color": "#C9A24D",
+      "k": 0.7
+     },
+     "clip": [
+      "w:lane",
+      "end"
+     ],
+     "out": 0.0
+    }
+   ],
+   "calm": [
+    "O2",
+    "X5"
+   ]
+  },
+  {
+   "beat": "low",
+   "from": "The low",
+   "K": [
+    [
+     0,
+     3.3
+    ],
+    [
+     "e:late.",
+     4.5
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 30,
+    "pitch": 56,
+    "fov": 30,
+    "ids": [
+     "O1",
+     "O5",
+     "X3",
+     "X5",
+     "O2",
+     "X2"
+    ],
+    "times": [
+     3.3,
+     3.9,
+     4.5
+    ]
+   },
+   "role": "tactical",
+   "why": "the low man is the only help and he is late; the lob window",
+   "floor": [
+    {
+     "painter": "playerRing",
+     "args": {
+      "ids": [
+       "X3"
+      ],
+      "state": "error"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ]
+    },
+    {
+     "painter": "passWindow",
+     "args": {
+      "a": "O1",
+      "b": "O5",
+      "style": "overhead",
+      "actual": true,
+      "hold": true
+     },
+     "clip": [
+      "w:step",
+      "end"
+     ],
+     "in": 0.3,
+     "out": 0.15
+    }
+   ],
+   "again": "back to the moment the roller is free: who can still help"
+  },
+  {
+   "beat": "finish",
+   "from": "Throw",
+   "style": "socialV21",
+   "K": [
+    [
+     0,
+     3.5
+    ],
+    [
+     "end",
+     5.9
+    ]
+   ],
+   "cam": {
+    "kind": "follow",
+    "ids": [
+     "O5",
+     "X5"
+    ],
+    "yaw": [
+     40,
+     30
+    ],
+    "pitch": [
+     66,
+     70
+    ],
+    "fov": 36,
+    "ball": true,
+    "make": true
+   },
+   "role": "hero",
+   "why": "the lob and the alley-oop, slow, from the floor",
+   "again": "the lob again, now from the floor"
+  },
+  {
+   "beat": "end",
+   "from": "Follow",
+   "K": [
+    [
+     0,
+     1.3
+    ],
+    [
+     "end",
+     5.6
+    ]
+   ],
+   "cam": {
+    "kind": "fit",
+    "yaw": 0,
+    "pitch": 30,
+    "fov": 32,
+    "ids": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5"
+    ],
+    "times": [
+     1.3,
+     2.6,
+     3.8,
+     5.2
+    ]
+   },
+   "role": "aerial",
+   "why": "the whole action from above under the logo",
+   "again": "the whole action from above",
+   "floor": [
+    {
+     "painter": "route",
+     "args": {
+      "id": "O5",
+      "from": "roll.start",
+      "to": "finish.release",
+      "color": "#C9A24D"
+     },
+     "clip": [
+      0.1,
+      "end"
+     ],
+     "out": 0.0
+    }
+   ],
+   "judge": false
+  }
+ ],
+ "titles": [
+  {
+   "lines": [
+    "*3D* BREAKDOWN"
+   ],
+   "from": "Let's",
+   "to": "The drop",
+   "size": 92
+  },
+  {
+   "lines": [
+    "THE *DROP* BIG"
+   ],
+   "from": "The drop",
+   "to": "The back"
+  },
+  {
+   "lines": [
+    "*SPAIN* BACK SCREEN"
+   ],
+   "from": "The back",
+   "to": "The low"
+  },
+  {
+   "lines": [
+    "LOW MAN *LATE*"
+   ],
+   "from": "The low",
+   "to": "Throw"
+  },
+  {
+   "lines": [
+    "*ALLEY-OOP*"
+   ],
+   "from": "Throw",
+   "to": "Screen"
+  },
+  {
+   "lines": [
+    "SCREEN THE",
+    "*RIM PROTECTOR*"
+   ],
+   "from": "Screen",
+   "to": "Follow",
+   "size": 80
+  }
+ ],
+ "labels": [
+  [
+   "X5",
+   "DROP BIG",
+   "The drop",
+   "roller"
+  ],
+  [
+   "O5",
+   "ROLLER",
+   "roller",
+   "The back"
+  ],
+  [
+   "O2",
+   "BACK SCREEN",
+   "The back",
+   "The low"
+  ]
+ ],
+ "subs": [
+  [
+   "Let's",
+   "3D.",
+   "Let's break it down in 3D."
+  ],
+  [
+   "The",
+   "job:",
+   "The drop big has one job:"
+  ],
+  [
+   "stay",
+   "rim.",
+   "stay between the roller\nand the rim."
+  ],
+  [
+   "The",
+   "behind,",
+   "The back screen hits him\nfrom behind,"
+  ],
+  [
+   "he",
+   "open.",
+   "he turns late,\nand the lane is open."
+  ],
+  [
+   "The",
+   "help,",
+   "The low man is the only help,"
+  ],
+  [
+   "and",
+   "late.",
+   "and he's a step late."
+  ],
+  [
+   "Throw",
+   "top.",
+   "Throw it over the top."
+  ],
+  [
+   "Screen",
+   "rim.",
+   "Screen the defender\nwho protects the rim."
+  ],
+  [
+   "Follow",
+   "more.",
+   "Follow E2A for more."
+  ]
+ ]
+}
