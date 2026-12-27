@@ -291,9 +291,9 @@ def compose(n, frame):
                     sc = 1 + 0.08 * (1 - ease((t - t0) / 0.32)); im = im.resize((int(im.size[0] * sc), int(im.size[1] * sc)), Image.LANCZOS)
                 paste_c(cv, im, W / 2, cy, env(t, t0, 13.72, 0.12, 0.08), reveal=1.0 if word == 'PRESSURE' else k)
 
-    # 6 ------ BETTER. letters set one by one; the full stop lands in orange (carried 0.3 s over the cut)
-    if sid in ('s6', 's7') and 15.08 <= t <= 16.05:
-        a = env(t, 15.08, 16.05, 0.01, 0.30); x = W / 2 - 330; f = F(TITLE, 236)
+    # 6 ------ BETTER. letters set one by one; the full stop lands in orange (ends with its shot: never over the OSE banner)
+    if sid == 's6' and 15.08 <= t <= 15.65:
+        a = env(t, 15.08, 15.65, 0.01, 0.14); x = W / 2 - 330; f = F(TITLE, 236)
         lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         word = [(c, WHITE) for c in 'BETTER'] + [('.', ORANGE)]
         tot = sum(f.getlength(c) + 6 for c, _ in word); x = W / 2 - tot / 2
