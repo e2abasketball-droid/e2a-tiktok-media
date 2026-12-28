@@ -207,7 +207,7 @@ class Reel(V1.Reel):
         Ti = S['titles']
         H = lambda lines, t0, t1, auto, at=None, plate=False: {'type': 'headline', 't0': round(t0, 3), 't1': round(t1, 3), 'args': {'lines': lines, 'at': at or [0.0] * len(lines), 'plate': plate, 'auto': auto}}
         A = lambda **k: {'prefer': 'top', 'align': ['left', 'right', 'center'], 'min_dur': 0.6, **k}
-        hook_end = min(s('handler.', 'handler.') + 0.15, s('Five') - 0.2)
+        hook_end = s('Five') - 0.2 if not any(w['word'] == 'handler.' for w in self.words) else min(s('handler.', 'handler.') + 0.15, s('Five') - 0.2)   # a trial hook may be another line
         L = [H(Ti['hook'], 0.08, hook_end, {'size': 112, 'min': 80, 'prefer': 'top', 'align': ['left', 'center', 'right'], 'pad': 6}, [0.0, round(s(S.get('hook_word', 'dangerous')) - 0.1, 3)]),
              H(Ti['screen'], s('Five') - 0.1, s('As') - 0.1, A(size=66, min=46)),
              H(Ti['roll'], s('As') - 0.05, s('cuts') - 0.27, A(size=66, min=46)),                                           # off before the second hollow route
