@@ -1,0 +1,10 @@
+{
+ "id": "E2AL-011-V7-patch",
+ "flow": "lines",
+ "note": "E2AL-011 V7 (owner brief 28 Dec 2026): new lines only, ONE Nathaniel take (eleven_v4, no voice settings, same tag as the 8 Dec take). p0 replaces line 12 (ch3: the inbounder receives in the middle, the far front defender steps out, quick reversal), p1 replaces line 21 (ch5: same reversal, faster passes), p2 replaces line 59 (possession 2: press broken, defence back, slow down and organise the half-court offence; no forced 2 v 1).",
+ "lines": [
+  ["tag:calm, clear coaching tone", "Back to the inbounder, in the middle of the floor. The far front defender has to step out. Then quickly across. The front line runs sideways, and a gap opens."],
+  ["tag:calm, clear coaching tone", "A backward pass to the inbounder in the middle pulls the other front defender out. Then a quick pass across. The weak side catches, and the far lane is open."],
+  ["tag:calm, clear coaching tone", "The second-line defender steps up. Pass early, up the sideline, behind him. Once the press is broken, there's no need to force the advantage. If the defense is already back, slow it down, and organize the half-court offense."]
+ ]
+}

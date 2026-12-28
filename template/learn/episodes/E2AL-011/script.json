@@ -1,7 +1,7 @@
 {
  "id": "E2AL-011",
  "title": "Breaking a 2-2-1 Full-Court Press",
- "note": "E2A Learn 011. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index. | V4 (owner review 20 Dec 2026): line 38, 45, 57 from the patch take (patch_v4.json, public/e2al011/patch-v4.mp3); line 49 (old mistake #5) REMOVED (empty text, index kept so every edit anchor keeps its line number). src = take + line per V4 line.",
+ "note": "E2A Learn 011. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index. | V4 (owner review 20 Dec 2026): line 38, 45, 57 from the patch take (patch_v4.json, public/e2al011/patch-v4.mp3); line 49 (old mistake #5) REMOVED (empty text, index kept so every edit anchor keeps its line number). src = take + line per V4 line. | V7 (owner brief 28 Dec 2026): lines 12, 21, 59 from the V7 patch take (patch_v7.json, public/e2al011/patch-v7.mp3, 286 cr): central inbounder + quick reversal, possession 2 = organised half-court entry.",
  "lines": [
   [
    "tag:calm, confident, authoritative coaching tone",
@@ -53,7 +53,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Back to the inbounder, then across. The front line must run sideways, and a gap opens."
+   "Back to the inbounder, in the middle of the floor. The far front defender has to step out. Then quickly across. The front line runs sideways, and a gap opens."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -89,7 +89,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "A backward pass to the outlet, then lateral. The weak side catches, and the far lane is open."
+   "A backward pass to the inbounder in the middle pulls the other front defender out. Then a quick pass across. The weak side catches, and the far lane is open."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -241,7 +241,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "The second-line defender steps up. Pass early, up the sideline, behind him. Two on one. Score."
+   "The second-line defender steps up. Pass early, up the sideline, behind him. Once the press is broken, there's no need to force the advantage. If the defense is already back, slow it down, and organize the half-court offense."
   ],
   [
    "tag:energetic, building intensity, clear",
@@ -317,8 +317,8 @@
    11
   ],
   [
-   "orig",
-   12
+   "v7",
+   0
   ],
   [
    "orig",
@@ -353,8 +353,8 @@
    20
   ],
   [
-   "orig",
-   21
+   "v7",
+   1
   ],
   [
    "orig",
@@ -502,8 +502,8 @@
    58
   ],
   [
-   "orig",
-   59
+   "v7",
+   2
   ],
   [
    "orig",

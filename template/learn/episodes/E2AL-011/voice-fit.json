@@ -1,8 +1,8 @@
 {
- "voice_s": 369.837,
+ "voice_s": 385.213,
  "pieces": 72,
- "words": 810,
- "script_words": 810,
+ "words": 858,
+ "script_words": 858,
  "order": true,
  "loud_cuts": [],
  "problems": [],
@@ -117,12 +117,12 @@
   },
   {
    "v4": 12,
-   "take": "orig",
-   "line": 12,
-   "cut_in": 67.8528,
-   "cut_out": 73.1943,
-   "lvl_in": -87.1,
-   "lvl_out": -73.7
+   "take": "v7",
+   "line": 0,
+   "cut_in": 0.0,
+   "cut_out": 10.0109,
+   "lvl_in": null,
+   "lvl_out": -87.8
   },
   {
    "v4": 13,
@@ -198,12 +198,12 @@
   },
   {
    "v4": 21,
-   "take": "orig",
-   "line": 21,
-   "cut_in": 112.8997,
-   "cut_out": 118.542,
-   "lvl_in": -87.4,
-   "lvl_out": -88.3
+   "take": "v7",
+   "line": 1,
+   "cut_in": 10.0109,
+   "cut_out": 19.0454,
+   "lvl_in": -87.8,
+   "lvl_out": -87.4
   },
   {
    "v4": 22,
@@ -531,12 +531,12 @@
   },
   {
    "v4": 58,
-   "take": "orig",
-   "line": 59,
-   "cut_in": 272.091,
-   "cut_out": 278.5012,
-   "lvl_in": -87.6,
-   "lvl_out": -86.5
+   "take": "v7",
+   "line": 2,
+   "cut_in": 19.0454,
+   "cut_out": 32.32,
+   "lvl_in": -87.4,
+   "lvl_out": null
   },
   {
    "v4": 59,

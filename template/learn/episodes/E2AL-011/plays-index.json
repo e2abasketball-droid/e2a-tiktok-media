@@ -31,25 +31,27 @@
   "mistake": "behind"
  },
  "e2al11-c3-reverse": {
-  "title": "E2AL-011 first line: back to the inbounder, then across, the gap opens",
-  "duration": 8.34,
+  "title": "E2AL-011 first line: back to the inbounder in the middle, quickly across, the gap opens",
+  "duration": 7.254,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
    "inbound_c": 1.758,
    "catch": 1.758,
    "eight_start": 1.758,
-   "back": 2.758,
-   "back_c": 3.323,
-   "across": 4.355,
-   "across_c": 5.249,
-   "gap": 5.549,
-   "end": 8.34
+   "back": 2.543,
+   "back_c": 2.938,
+   "phase_a": 2.543,
+   "across": 3.438,
+   "across_c": 3.951,
+   "phase_b": 3.438,
+   "gap": 4.251,
+   "end": 7.254
   }
  },
  "e2al11-c3-flash": {
   "title": "E2AL-011 first line: middle flash behind the front line, pass behind it",
-  "duration": 6.948,
+  "duration": 8.248,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -60,12 +62,12 @@
    "behind_c": 3.384,
    "ahead": 4.654,
    "ahead_c": 5.548,
-   "end": 6.948
+   "end": 8.248
   }
  },
  "e2al11-c3-dribble": {
   "title": "E2AL-011 first line: overplayed passes, controlled dribble to the middle",
-  "duration": 6.613,
+  "duration": 8.487,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -75,7 +77,7 @@
    "change": 2.208,
    "ahead": 4.519,
    "ahead_c": 5.413,
-   "end": 6.613
+   "end": 8.487
   }
  },
  "e2al11-c4-gap": {
@@ -124,7 +126,7 @@
  },
  "e2al11-c5-reverse": {
   "title": "E2AL-011 ball reversal: one side, back, across, the far lane opens",
-  "duration": 10.391,
+  "duration": 11.378,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -133,19 +135,21 @@
    "eight_start": 1.758,
    "one_side": 2.108,
    "back": 3.508,
-   "back_c": 4.105,
-   "across": 5.167,
-   "across_c": 6.061,
-   "attack": 6.311,
-   "forward": 8.317,
-   "forward_c": 8.991,
-   "look": 6.161,
-   "end": 10.391
+   "back_c": 4.032,
+   "phase_a": 3.508,
+   "across": 4.532,
+   "across_c": 5.062,
+   "phase_b": 4.532,
+   "attack": 5.312,
+   "forward": 7.318,
+   "forward_c": 8.141,
+   "look": 5.162,
+   "end": 11.378
   }
  },
  "e2al11-c5-passive": {
   "title": "E2AL-011 mistake: passing just to pass (eight seconds)",
-  "duration": 12.569,
+  "duration": 12.32,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -154,14 +158,15 @@
    "eight_start": 1.758,
    "one_side": 2.108,
    "back": 3.508,
-   "back_c": 4.105,
-   "across": 5.567,
-   "across_c": 6.461,
-   "back2": 7.961,
-   "back2_c": 8.748,
-   "side3": 10.248,
-   "side3_c": 11.069,
-   "end": 12.569
+   "back_c": 4.032,
+   "phase_a": 3.508,
+   "across": 5.432,
+   "across_c": 6.212,
+   "back2": 7.712,
+   "back2_c": 8.499,
+   "side3": 9.999,
+   "side3_c": 10.82,
+   "end": 12.32
   },
   "mistake": "passive"
  },
@@ -183,7 +188,7 @@
  },
  "e2al11-c6-outlet": {
   "title": "E2AL-011 trap response 2: trapped, pivot, ball high, outlet behind",
-  "duration": 9.419,
+  "duration": 9.011,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -195,9 +200,10 @@
    "trap": 3.858,
    "outlet": 5.558,
    "outlet_c": 6.092,
-   "weak": 7.225,
-   "weak_c": 8.119,
-   "end": 9.419
+   "weak": 6.592,
+   "weak_c": 7.348,
+   "phase_b": 6.592,
+   "end": 9.011
   }
  },
  "e2al11-c6-gap": {
@@ -237,7 +243,7 @@
  },
  "e2al11-c7-r1": {
   "title": "E2AL-011 read 1: the second-liner steps up, pass behind him",
-  "duration": 7.005,
+  "duration": 8.2,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -249,7 +255,7 @@
    "react": 4.228,
    "behind": 4.728,
    "behind_c": 5.605,
-   "end": 7.005
+   "end": 8.2
   }
  },
  "e2al11-c7-r2": {
@@ -382,37 +388,39 @@
   "mistake": "rushed-shot"
  },
  "e2al11-p1": {
-  "title": "E2AL-011 possession 1: reversal, catch between the lines, 3 v 2, layup",
-  "duration": 16.077,
+  "title": "E2AL-011 possession 1: quick reversal through the middle, catch between the lines, 3 v 2, layup",
+  "duration": 14.779,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
    "inbound_c": 1.758,
    "catch": 1.758,
    "eight_start": 1.758,
-   "back": 2.758,
-   "back_c": 3.323,
-   "across": 4.355,
-   "across_c": 5.249,
-   "gap": 6.249,
-   "gap_c": 6.885,
-   "ahead": 7.889,
-   "ahead_c": 8.783,
-   "attack": 9.083,
-   "three_two": 10.815,
-   "beat": 10.815,
-   "commit": 10.865,
-   "two_one": 12.075,
-   "two_one_c": 12.68,
-   "layup": 14.477,
-   "layup_in": 14.877,
-   "gather": 13.879,
-   "end": 16.077
+   "back": 2.543,
+   "back_c": 2.938,
+   "phase_a": 2.543,
+   "across": 3.438,
+   "across_c": 3.951,
+   "phase_b": 3.438,
+   "gap": 4.951,
+   "gap_c": 5.587,
+   "ahead": 6.591,
+   "ahead_c": 7.485,
+   "attack": 7.785,
+   "three_two": 9.517,
+   "beat": 9.517,
+   "commit": 9.567,
+   "two_one": 10.777,
+   "two_one_c": 11.382,
+   "layup": 13.179,
+   "layup_in": 13.579,
+   "gather": 12.581,
+   "end": 14.779
   }
  },
  "e2al11-p2": {
-  "title": "E2AL-011 possession 2: see the trap coming, pass early up the line, 2 v 1, score",
-  "duration": 12.414,
+  "title": "E2AL-011 possession 2: see the trap coming, pass early up the line, defence back: slow down, 5 v 5 half court",
+  "duration": 13.67,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -425,13 +433,11 @@
    "early_c": 4.188,
    "middle": 5.188,
    "middle_c": 5.97,
-   "commit": 6.27,
-   "two_one": 7.836,
-   "two_one_c": 8.663,
-   "layup": 10.814,
-   "layup_in": 11.214,
-   "gather": 10.216,
-   "end": 12.414
+   "broken": 5.97,
+   "reads": 6.27,
+   "slow": 6.87,
+   "set": 11.27,
+   "end": 13.67
   }
  },
  "e2al11-p3": {
