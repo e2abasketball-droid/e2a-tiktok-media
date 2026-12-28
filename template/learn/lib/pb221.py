@@ -79,7 +79,7 @@ def flash_gap(P, pid, t, side=0, spot=None, kind='cut'):
 
 
 # ------------------------------------------------------------------------------------------------ play class
-class PB221Play(PBPlay):
+class PB221Play(PBPlay, Press221Play):   # V7: + Press221Play (shared 2-2-1 V9: D5 follows the 5, rotations around attackers)
     """PBPlay (E2AL-006 offence kit) whose defenders run the 2-2-1 rules (press221)"""
 
     def press(self, t_rel, state, side=1, over=None, only=None, kinds=None, react=None, onball=None, vmax=None, spots=None):
@@ -87,6 +87,8 @@ class PB221Play(PBPlay):
         when `ball` is given via trap()"""
         if state == 'REVERSE':
             state = 'CATCH'                     # side = the new ball side
+        if spots is not None or state not in ('SET', 'CATCH', 'TRAP', 'BACK', 'MIDDLE'):
+            self.auto_d5 = False                # V7: back in the half-court zone, X5 plays his zone spot (no D5 shadowing)
         sp = dict(spots) if spots else press221_spots(state, side)
         sp.update(over or {})
         vm = {}

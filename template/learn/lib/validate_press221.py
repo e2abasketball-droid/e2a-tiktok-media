@@ -17,7 +17,9 @@ from validate_press import check as check_press, coach
 
 
 def check(pl):
-    R = check_press(pl)
+    # V9: D5 now plays close to the 5; after a FORWARD pass the safety is the stopper by rule (the weak second-liner takes
+    # the basket), so 'safety deepest' ends at that release too
+    R = check_press(pl, stops=('long', 'broken', 'beat', 'forward'))
     mistake = pl.get('learnMeta', {}).get('flags', {}).get('mistake')
     ck = lambda name, ok, info='': R.append({'play': pl['id'], 'check': name, 'pass': bool(ok), 'expected_fail': bool(mistake) and not ok, 'info': info})
     D = pl['duration']

@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 from playkit import r3, catmull, arclen  # noqa: E402
 from pb221 import setup221pb, S2, press221_spots  # noqa: E402
-from press221 import zone23
+from press221 import zone23, d5_spot
 from playkit import R4  # noqa: E402
 
 ALL = {}
@@ -98,7 +98,7 @@ def back_pass(p, c_prev, passer='O1', hold=0.45, side=1, mark='back'):
             fb: (r3(pp[0] - 1.0 * s), r3(pp[1] - 0.7)),       # ball-side front-liner stays with the passer
             sf: _mid_guard(p, c, (-0.5 * s, 18.6)),           # weak diagonal steps up: the middle (in front of the middle man)
             sb: (r3(4.3 * s), 17.3),                          # sideline lane
-            'X5': (r3(0.2 * s), 8.3)}
+            'X5': d5_spot(p.pos('O5', c), (bx, by))}           # D5 close to the 5, basket side (shared 2-2-1 rule, 010 V9)
     p.press(t, 'BACK', side, over=over, kinds={ff: 'sprint'}, react={ff: 0.1, sf: 0.16})
     p.mark('phase_a', t)
     return t, c
@@ -136,7 +136,7 @@ def reversal(p, c_prev, rec='O2', hold=0.5, side=-1, mark='across', depth=3.4):
     over = {fn: (r3(rx - 1.0 * s), r3(ry - 0.75)),          # slides to his own side: contains the new receiver
             so: _mid_guard(p, c, (-0.3 * s, 17.4)),           # protects the middle during the shift
             fo: (r3(0.4 * s), 21.0),                          # old ball-side front-liner: middle lane
-            'X5': (r3(0.6 * s), 8.1)}
+            'X5': d5_spot(p.pos('O5', c), (rx, ry))}
     p.press(t, 'REVERSE', side, over=over, only=[fn, so, fo, 'X5'], kinds={fn: 'sprint'}, react={fn: 0.2}, vmax={fn: 5.2})
     tgt = (r3(rx - 0.3 * s), r3(ry - depth))                  # from the middle up the line: the new trap with him
     p.move(sn, r3(t + 0.2), _around(p, sn, t + 0.2, tgt), 'run', tag='221:REVERSE new trap')
@@ -526,7 +526,7 @@ def c5_reverse(pid='e2al11-c5-reverse', title='E2AL-011 ball reversal: one side,
         p.move('O4', c3, [(0.4, 24.8)], 'adjust')
         t4 = r3(c3 + 1.5)
         c4 = p.pass_('O2', 'O4', t4, 'chest', mark='back2')
-        p.press(t4, 'BACK', -1)
+        p.press(t4, 'BACK', -1, over={'X3': _mid_guard(p, c4, (0.5, 18.4))})
         t5 = r3(c4 + 1.5)
         c5 = p.pass_('O4', 'O1', t5, 'chest', mark='side3')
         p.press(t5, 'CATCH', 1)
@@ -770,6 +770,7 @@ def c10_force():
 
 def c10_nodeep():
     p = setup221pb('e2al11-c10-nodeep', 'E2AL-011 mistake: nobody deep, the safety joins the press', off={'O5': (-1.2, 15.6)})
+    p.auto_d5 = False                  # the mistake taught: nobody deep, so the safety is free to join the press
     rel, c = first_catch(p)
     p.move('X5', rel + 0.2, [(0.6, 13.2)], 'run', tag='free to step up')
     p.move('O3', rel + 0.4, [(0.6, 18.8)], 'adjust')
@@ -860,6 +861,7 @@ def p2_beat_trap():
 
 def p3_no_advantage():
     p = setup221pb('e2al11-p3', 'E2AL-011 possession 3: press broken, no advantage, half-court offence')
+    p.auto_d5 = False                  # the safety drops straight into the 2-3 (the 5 goes to the post behind him)
     rel, c = first_catch(p)
     p.move('X1', c + 0.3, [(4.0, 22.2)], 'shuffle')
     p.move('O3', c + 0.5, [(1.2, 19.0)], 'cut')

@@ -23,16 +23,16 @@
  },
  "e2al11-c2-behind": {
   "title": "E2AL-011 mistake: three players lined up behind the second line, no angles",
-  "duration": 4.6,
+  "duration": 6.045,
   "marks": {
    "start": 0.0,
-   "end": 4.6
+   "end": 6.045
   },
   "mistake": "behind"
  },
  "e2al11-c3-reverse": {
   "title": "E2AL-011 first line: back to the inbounder in the middle, quickly across, the gap opens",
-  "duration": 7.254,
+  "duration": 9.201,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -46,7 +46,7 @@
    "across_c": 3.951,
    "phase_b": 3.438,
    "gap": 4.251,
-   "end": 7.254
+   "end": 9.201
   }
  },
  "e2al11-c3-flash": {
@@ -82,7 +82,7 @@
  },
  "e2al11-c4-gap": {
   "title": "E2AL-011 between the lines: flash on the commit, catch, three choices",
-  "duration": 6.297,
+  "duration": 6.581,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -92,12 +92,12 @@
    "gap": 3.108,
    "gap_c": 3.791,
    "choices": 4.391,
-   "end": 6.297
+   "end": 6.581
   }
  },
  "e2al11-c4-early": {
   "title": "E2AL-011 mistake: flash too early, the space closes",
-  "duration": 4.358,
+  "duration": 4.557,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -105,7 +105,7 @@
    "catch": 1.758,
    "eight_start": 1.758,
    "closed": 2.158,
-   "end": 4.358
+   "end": 4.557
   },
   "mistake": "early-flash"
  },
@@ -126,7 +126,7 @@
  },
  "e2al11-c5-reverse": {
   "title": "E2AL-011 ball reversal: one side, back, across, the far lane opens",
-  "duration": 11.378,
+  "duration": 11.546,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -142,14 +142,14 @@
    "phase_b": 4.532,
    "attack": 5.312,
    "forward": 7.318,
-   "forward_c": 8.141,
+   "forward_c": 8.104,
    "look": 5.162,
-   "end": 11.378
+   "end": 11.546
   }
  },
  "e2al11-c5-passive": {
   "title": "E2AL-011 mistake: passing just to pass (eight seconds)",
-  "duration": 12.32,
+  "duration": 12.356,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -166,13 +166,13 @@
    "back2_c": 8.499,
    "side3": 9.999,
    "side3_c": 10.82,
-   "end": 12.32
+   "end": 12.356
   },
   "mistake": "passive"
  },
  "e2al11-c6-early": {
   "title": "E2AL-011 trap response 1: pass before the trap closes, up the line behind the second-liner",
-  "duration": 7.136,
+  "duration": 7.399,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -183,7 +183,7 @@
    "trap_coming": 2.958,
    "early": 3.296,
    "early_c": 4.19,
-   "end": 7.136
+   "end": 7.399
   }
  },
  "e2al11-c6-outlet": {
@@ -319,7 +319,7 @@
  },
  "e2al11-c10-outside": {
   "title": "E2AL-011 mistake: number four stays outside the press (no outlet)",
-  "duration": 6.358,
+  "duration": 6.892,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -327,20 +327,20 @@
    "catch": 1.758,
    "eight_start": 1.758,
    "trap": 4.058,
-   "end": 6.358
+   "end": 6.892
   },
   "mistake": "outside"
  },
  "e2al11-c10-crowd": {
   "title": "E2AL-011 mistake: two players in one space",
-  "duration": 4.158,
+  "duration": 4.557,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
    "inbound_c": 1.758,
    "catch": 1.758,
    "eight_start": 1.758,
-   "end": 4.158
+   "end": 4.557
   },
   "mistake": "crowd"
  },
@@ -361,14 +361,14 @@
  },
  "e2al11-c10-nodeep": {
   "title": "E2AL-011 mistake: nobody deep, the safety joins the press",
-  "duration": 4.926,
+  "duration": 5.336,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
    "inbound_c": 1.758,
    "catch": 1.758,
    "eight_start": 1.758,
-   "end": 4.926
+   "end": 5.336
   },
   "mistake": "no-deep"
  },
