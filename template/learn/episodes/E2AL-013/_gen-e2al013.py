@@ -208,8 +208,13 @@ def build(words, voice, music=None):
             5: 'the sideline and the baseline help', 6: 'the chaser and the wing', 7: 'the heart of the zone',
             8: 'the natural answer to a 1-3-1', 9: 'the price of the 1-3-1', 10: 'wrong, then right', 11: 'what to remember'}
 
+    CH_END = {}
+
     def chapter(n, t0, until=None):
-        item('chapter', t0, until if until is not None else S(FIRST[n]) + 0.3, n=n, total=NCH, title=CHAPTERS[n - 1].upper(), sub=SUBS[n])
+        # V8 (owner 28 Dec): every chapter now has its spoken intro ('Chapter N. Title.', key '<first-1>+1'); the card
+        # covers it and ends 0.3 s into the chapter's first content line (or `until`)
+        CH_END[n] = r3(until if until is not None else S(FIRST[n]) + 0.3)
+        item('chapter', t0, CH_END[n], n=n, total=NCH, title=CHAPTERS[n - 1].upper(), sub=SUBS[n])
 
     def still(sid, t0, t1, play, p, cm=None, ov=(), scr=(), drift=True):
         cm = cm or CAM_MAIN
@@ -266,11 +271,18 @@ def build(words, voice, music=None):
     t0 = cut['c2p']
     cut['c2w'] = c(4)
     t1 = cut['c2w']
-    seg('02-pressure', t0, t1, 'wtrap', mw['p_wing'] - 0.4, mw['skip'] - 0.2, CAM_MAIN,
-        [trapz('O2', ['X1', 'X4'], mw['trap'] - 0.2, W(3, 'trap'), t1), lanes('O2', [('O1', 'X1'), ('O5', 'X3'), ('O4', 'X5')], W(3, 'take'), t1)]
-        + passes('wtrap', 0, mw['p_wing'] + 0.1, t0, t1))
-    item('caption', W(3, 'push'), W(3, 'take') - 0.1, text='PUSH IT WIDE, THEN TRAP')   # V3 S-READ
-    item('caption', W(3, 'take'), t1 + 0.1, text='TAKE AWAY THE EASY PASS')
+    # V8 (owner 28 Dec, traps are optional): the BASE defense first (ball pushed wide, easy pass taken away, no trap),
+    # then the trap as an option on top of it
+    tm = r3(W(3, 'trap') - 0.25)
+    seg('02-pressure', t0, tm, 'rot', m['p_wing'] - 0.35, m['p_wing_c'] + 1.4, CAM_MAIN,
+        [links(t0, tm), lanes('O2', [('O1', 'X1'), ('O5', 'X3'), ('O4', 'X5')], W(3, 'take'), tm)] + passes('rot', m['p_wing'] - 0.05, m['p_wing'] + 0.1, t0, tm),
+        pins([('X4', 'CONTAINS', W(3, 'push'), tm, 'gold')]))
+    item('badge', t0 + 0.05, tm, text='BASE DEFENSE')
+    still('02-option', tm, t1, 'wtrap', mw['trap'] + 0.4, CAM_MAIN, [trapz('O2', ['X1', 'X4'], 0, tm, t1)])
+    item('badge', tm + 0.05, t1, text='OPTIONAL TRAP')
+    item('caption', W(3, 'push'), W(3, 'take') - 0.1, text='PUSH IT WIDE')
+    item('caption', W(3, 'take'), tm, text='NO EASY PASS')
+    item('caption', tm + 0.1, t1 + 0.1, text='THE TRAP IS AN OPTION', sub='on top of the base defense', tone='white')
     t0 = cut['c2w']
     cut['c2s'] = c(5)
     t1 = cut['c2s']
@@ -381,13 +393,48 @@ def build(words, voice, music=None):
 
     # ============================================================================ CH5 TRAPPING IN THE CORNERS
     t0 = cut['ch5']
-    chapter(5, t0)
+    cut['c5r'] = c('15+2')
+    chapter(5, t0, until=cut['c5r'] + 0.3)
+    t1 = cut['c5r']
+    still('05-intro', t0, t1, 'rot', m['p_corner_c'] + 1.3, CAM_MAIN, [links(t0, t1)])
+    # V8 (owner 28 Dec 2026): trapping is an option, not a requirement
+    t0 = t1
+    cut['c5b'] = c('15+3')
+    t1 = cut['c5b']
+    still('05-rule', t0, t1, 'rot', m['p_corner_c'] + 1.3, CAM_PANEL, [links(t0, t1)])
+    item('point', t0 + 0.1, t1 + 0.3, heading='Trapping', items=[
+        {'text': 'An option', 'at': r3(W('15+2', 'Trapping') - 0.1)}, {'text': 'Not a requirement', 'at': r3(W('15+2', 'not') - 0.1), 'tone': 'white'}])
+    t0 = t1
+    cut['c5o'] = c('15+4')
+    t1 = cut['c5o']
+    seg('05-base', t0, t1, 'rot', m['p_corner'] - 0.35, m['p_corner_c'] + 1.3, CAM_MAIN,
+        [links(t0, t1), prev(DEF, m['p_corner'] - 0.05, m['p_corner_c'] + 1.3, W('15+3', 'contain'), t1)] + passes('rot', m['p_corner'] - 0.05, m['p_corner'] + 0.1, t0, t1),
+        seq([('X5', 'CONTAINS THE BALL', W('15+3', 'contain') - 0.1, t1, 'gold'), ('X3', 'PROTECTS THE GAP', W('15+3', 'protect') - 0.1, t1, 'gold'),
+             ('X4', 'KEEPS THE STRUCTURE', W('15+3', 'keep') - 0.1, t1, 'gold')], hold=2.5), rate=0.6, g=S('15+3') + 0.1)
+    item('badge', t0 + 0.05, t1, text='BASE DEFENSE  ·  NO TRAP')
+    item('caption', W('15+3', 'That'), t1 + 0.1, text='THE BASE DEFENSE')
+    t0 = t1
+    cut['c5a'] = c('15+5')
+    t1 = cut['c5a']
+    seg('05-option', t0, t1, 'ctrap', mc['p_corner'] - 0.4, mc['trap'] + 0.6, CAM_CLOSE,
+        [trapz('O4', ['X5', 'X4'], mc['trap'] - 0.15, t0, t1), lanes('O4', [('O2', 'X1'), ('O5', 'X3')], W('15+4', 'whole'), t1)] + passes('ctrap', 0, mc['p_corner'] + 0.1, t0, t1),
+        seq([('X5', 'THE TEAM DECIDES', W('15+4', 'whole') - 0.1, t1, 'gold'), ('X1', 'ROTATION READY', W('15+4', 'rotation') - 0.1, t1, 'gold')], hold=3.0))
+    item('badge', t0 + 0.05, t1, text='OPTIONAL TRAP  ·  AGGRESSIVE ADJUSTMENT')
+    item('caption', S('15+4'), W('15+4', 'whole') - 0.1, text='AN AGGRESSIVE ADJUSTMENT', sub='for specific situations')
+    t0 = t1
+    cut['c5y'] = c(16)
+    t1 = cut['c5y']
+    still('05-auto', t0, t1, 'trapsoft', ms['split'] - 0.2, CAM_CLOSE,
+          [space(6.15, 2.6, W('15+5', 'open'), t1, 0.55, RED), ring('X4', W('15+5', 'open'), t1, RED, 0.9)])
+    item('caption', S('15+5'), t1 + 0.1, text='TRAP ON AUTOPILOT', sub='open gaps · a broken structure', tone='red')
+    t0 = t1
     cut['c5t'] = c(17)
     t1 = cut['c5t']
     still('05-why', t0, t1, 'ctrap', mc['trap'] + 0.3, CAM_CLOSE,
           [trapz('O4', ['X5', 'X4'], 0, S(16), t1), ftext('SIDELINE', 6.75, 4.6, W(16, 'sideline'), t1, 0.42, GOLD),
            ftext('BASELINE', 4.0, 0.5, W(16, 'baseline'), t1, 0.42, GOLD)])
-    item('caption', S(16), W(16, 'sideline') - 0.1, text='THE BEST PLACE TO TRAP')
+    item('caption', S(16), W(16, 'sideline') - 0.1, text='IF YOU TRAP: THE CORNER')
+    item('badge', t0 + 0.05, t1, text='OPTIONAL TRAP')
     item('caption', W(16, 'sideline'), t1 + 0.1, text='SIDELINE + BASELINE', sub='two extra defenders')
     t0 = cut['c5t']
     cut['c5e'] = c(18)
@@ -395,7 +442,7 @@ def build(words, voice, music=None):
     seg('05-trap', t0, t1, 'ctrap', mc['p_corner'] - 0.4, mc['trap'] + 0.6, CAM_CLOSE,
         [prev(DEF, mc['p_corner'] - 0.05, mc['trap'] + 0.6, t0 + 0.8, t1), trapz('O4', ['X5', 'X4'], mc['trap'] - 0.15, t0, t1)] + passes('ctrap', 0, mc['p_corner'] + 0.1, t0, t1),
         seq([('X5', 'FROM THE INSIDE · TAKES THE BASELINE', W(17, 'baseline') - 0.1, t1, 'gold'), ('X4', 'DOWN FROM THE TOP', W(17, 'wing'), t1, 'gold')], hold=3.0))
-    item('badge', t0 + 0.05, t1, text='CORNER TRAP  ·  SLOW MOTION')
+    item('badge', t0 + 0.05, t1, text='OPTIONAL TRAP  ·  CORNER  ·  SLOW MOTION')
     item('caption', W(17, 'No'), t1 + 0.1, text='NO GAP')
     t0 = cut['c5e']
     cut['c5s'] = c(19)
@@ -425,13 +472,26 @@ def build(words, voice, music=None):
 
     # ============================================================================ CH6 TRAPPING ON THE WINGS
     t0 = cut['ch6']
-    chapter(6, t0)
+    cut['c6b'] = c('20+2')
+    chapter(6, t0, until=cut['c6b'] + 0.3)
+    t1 = cut['c6b']
+    still('06-intro', t0, t1, 'rot', m['p_wing'] - 0.35, CAM_MAIN, [links(t0, t1)])
+    t0 = t1
+    cut['c6t'] = c(21)
+    t1 = cut['c6t']
+    seg('06-base', t0, t1, 'rot', m['p_wing'] - 0.35, m['p_wing_c'] + 1.4, CAM_CLOSE,
+        [links(t0, t1), prev(DEF, m['p_wing'] - 0.05, m['p_wing_c'] + 1.4, W('20+2', 'wing'), t1)] + passes('rot', m['p_wing'] - 0.05, m['p_wing'] + 0.1, t0, t1),
+        seq([('X4', 'CONTAINS', W('20+2', 'contains') - 0.1, t1, 'gold'), ('X1', 'THE SLOT', W('20+2', 'drops') - 0.1, t1, 'gold')], hold=3.0),
+        rate=0.6, g=S('20+2') + 0.1)
+    item('badge', t0 + 0.05, t1, text='BASE DEFENSE  ·  NO TRAP')
+    item('caption', W('20+2', 'gaps'), t1 + 0.1, text='THE GAPS STAY CLOSED')
+    t0 = t1
     cut['c6j'] = c(22)
     t1 = cut['c6j']
     seg('06-trap', t0, t1, 'wtrap', mw['p_wing'] - 0.4, mw['trap'] + 0.5, CAM_CLOSE,
         [prev(['X1', 'X4'], mw['p_wing'] - 0.05, mw['trap'] + 0.5, t0 + 1.0, t1), trapz('O2', ['X1', 'X4'], mw['trap'] - 0.15, t0, t1)] + passes('wtrap', 0, mw['p_wing'] + 0.1, t0, t1),
         pins([('X1', 'CHASER', W(21, 'chaser'), t1, 'gold'), ('X4', 'WING', W(21, 'wing', 1), t1, 'gold')]))
-    item('badge', t0 + 0.05, t1, text='WING TRAP  ·  SLOW MOTION')
+    item('badge', t0 + 0.05, t1, text='OPTIONAL TRAP  ·  WING  ·  SLOW MOTION')
     t0 = cut['c6j']
     cut['c6o'] = c(23)
     t1 = cut['c6o']
@@ -625,7 +685,7 @@ def build(words, voice, music=None):
     add('11-summary', t0, 'rot', RM(t0, t1, [(t0, p0s)] + play_at(t0 + 0.3, p0s, min(PL['rot']['duration'], p0s + (t1 - t0 - 0.3) * 0.5), 0.5)),
         [key(t0, CAM_SUM), key(t1, push(CAM_SUM, 0.97), 'linear')], markers(t0, t1) + [links(t0, t1, hull=True)])
     item('summary', S(44) - 0.2, t1 + 0.4, heading='THE 1-3-1 ZONE DEFENSE', items=[
-        {'text': 'PRESSURE THE BALL', 'at': r3(W(44, 'Pressure') - 0.1)}, {'text': 'TRAP THE CORNERS AND THE WINGS', 'at': r3(W(44, 'Trap') - 0.1)},
+        {'text': 'PRESSURE THE BALL', 'at': r3(W(44, 'Pressure') - 0.1)}, {'text': 'CONTAIN FIRST · TRAP BY CHOICE', 'at': r3(W(44, 'Contain') - 0.1)},
         {'text': 'DENY THE MIDDLE', 'at': r3(W(44, 'Deny') - 0.1)}, {'text': 'COVER BOTH CORNERS FROM THE BASELINE', 'at': r3(W(44, 'Cover') - 0.1)},
         {'text': 'FLY ON THE SKIP', 'at': r3(W(44, 'Fly') - 0.1)}, {'text': 'FINISH WITH THE REBOUND', 'at': r3(W(44, 'Finish') - 0.1)}])
     add('12-end', t1, 'rot', RM(t1, END, [(t1, 0.0)]), [key(t1, CAM_MAIN), key(END, CAM_MAIN)])
@@ -634,7 +694,7 @@ def build(words, voice, music=None):
     # persistent layer
     chs = [0.0] + [cut[f'ch{n}'] for n in range(2, NCH + 1)] + [cut['outro']]
     for n in range(1, NCH + 1):
-        item('tag', max(S(FIRST[n]) + 0.1, 0.0 if n > 1 else W(0, 'Pressure')), chs[n] - 0.1, n=n, title=CHAPTERS[n - 1])
+        item('tag', max(CH_END.get(n, S(FIRST[n])) - 0.2, 0.0 if n > 1 else W(0, 'Pressure')), chs[n] - 0.1, n=n, title=CHAPTERS[n - 1])
     item('legend', W(0, 'Pressure') + 0.3, cut['outro'])
     item('bug', W(0, 'Pressure') + 0.4, cut['outro'])
     item('progress', W(0, 'Pressure'), cut['outro'], marks=[r3(x) for x in chs[1:NCH]], end=r3(cut['outro']))

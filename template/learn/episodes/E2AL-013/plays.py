@@ -272,7 +272,8 @@ def skipw():
 
 
 
-STUNT_PT, RECOVER_PT = (-3.95, 3.05), (-4.85, 4.45)      # V5 stunt of the near wing (coach frame)
+STUNT_PT, RECOVER_PT = (-3.95, 3.05), (-4.85, 4.45)
+X5_VMAX = float(__import__('os').environ.get('E2AL13_X5_VMAX', '4.45'))   # V8: baseline sprint top speed (was 5.5)      # V5 stunt of the near wing (coach frame)
 
 
 def skipc(mode):
@@ -304,10 +305,13 @@ def skipc(mode):
         p.claim(type='near', a='X2', b='O5', at='stunt', max=3.7, says='the near wing fakes help at the catcher')
         # V3: leaves on the wind-up (0.5 s before the release), sprints the baseline and arrives short, hands high, as the
         # catch turns into a shot: the shot is CONTESTED (not a deflection), the corner swings it
-        p.move('X5', r3(t - 0.5), [(-5.45, 0.95)], 'closeout', vmax=5.5, tag='baseline sprint')
+        # V8 (owner 28 Dec, 4:16): X5 arrived so early that the near-wing stunt looked useless. He still leaves on the
+        # wind-up, but his baseline run is a touch slower (vmax 5.5 -> X5_VMAX): he gets there ~0.3 s later, after the
+        # stunt has made the shooter hesitate. No pause: same path, same start, lower top speed.
+        p.move('X5', r3(t - 0.5), [(-5.45, 0.95)], 'closeout', vmax=X5_VMAX, tag='baseline sprint')
         p.act('X5', {'type': 'closeout', 'face': 'O5', 'from': r3(p.m['X5'].t - 0.35), 'to': r3(c + 1.6)})
         p.mark('arrive', r3(p.m['X5'].t))
-        p.mark('contest', r3(c + 0.45))         # when a catch-and-shoot would leave the hands
+        p.mark('contest', r3(max(c + 0.45, p.m['X5'].t)))   # V8: the stunt bought the time, the contest comes on his arrival
         p.claim(type='near', a='O5', b='X5', at='contest', max=1.7, says='X5 left on the wind-up: the corner three is contested')
         tb = r3(c + 1.3)
         c2 = p.pass_('O5', 'O3', tb, mark='p_swing')

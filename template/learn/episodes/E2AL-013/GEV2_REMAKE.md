@@ -107,3 +107,15 @@ skipclate 4.82 · reb 10.53 · rebbad 9.02 (rebound jump at apex, kick-out; neve
 - Full render finished (124.5 min last segment run; one exporter stall at 8,821 resumed with run.sh, no frames lost). 11,614 frames, joinsOk.
 - Final = video.mp4 + V6 AAC stream-copied (-c copy, +faststart): −14.8 LUFS, TP −1.3, LRA 6.0. flash.py PASS (max 2/s).
 - Pushed to e2a-learn-masters branch claude/project-thread-5v9k4z as e2al-013/E2AL-013_the-1-3-1-zone-defense_master_V7.mp4, sha256 30b87a79…3fad8a verified after download. PR #18 into claude/project-thread-gjv0re. V6 kept. Not published.
+
+## 28 Dec · V8 (owner brief: optional traps, chapter intros, 4:16 corner rotation)
+- Chapter audit: chapters 2-11 had a title card but NO spoken intro (script note: "chapter titles on cards only"; no original
+  takes to recover). Added "Chapter N. Title." for 2-11, the card now covers the spoken intro.
+- Traps optional: lines V2 3/16/21/44 reworded; new block after the ch5 intro (option, not a requirement / base defense /
+  aggressive adjustment, team decides + rotation ready / autopilot opens gaps) and a base-defense line before the wing trap.
+  Edit: base defense shown first (rot play, badge BASE DEFENSE · NO TRAP), then OPTIONAL TRAP badges on every trap shot.
+- Voice: ONE continuous Nathaniel patch take, 818 cr, flow 8h1g76XUglXT4LCIbMOZ (public/e2al013/patch-v8.mp3,
+  patch-v8.words.json = TTS-node Scribe, 0 cr). _v8_insert.py cuts it only in its measured silences. Never regenerate.
+- 4:16: skipcgood X5 baseline sprint vmax 5.5 -> 4.45 (X5_VMAX): arrives 2.536 -> 2.839 s (+0.30 s), same start/path.
+- Audio: 460.107 s, -14.9 LUFS, TP -1.6; music dropouts at 0:03/0:05/0:09 filled (_v8_dropout.py, same method as V6).
+- Render dir /home/user/work013/v8full (bridge 2323892a, V3 bake reused, all 13 plays 0 overlapping frames).

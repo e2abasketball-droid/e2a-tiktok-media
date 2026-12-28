@@ -42,7 +42,7 @@ def main():
     words = json.load(open(os.path.join(D, 'e2al013.fit.words.json')))
     assert max(w['line'] for w in words) == 45, 'expects the V4 fit (46 lines): run _voice.py first'
     pw = json.load(open(os.path.join(D, 'patch-v5.words.json')))
-    script = json.load(open(os.path.join(D, 'script.json')))
+    script = json.load(open(os.path.join(D, 'script.V5.json')))
     assert len(script['lines']) == 46 + NEW and [k for k, _ in script['v3_map'][AFTER + 1:AFTER + 1 + NEW]] == ['new'] * NEW
     x = load(VOICE)
     p = load(PATCH)

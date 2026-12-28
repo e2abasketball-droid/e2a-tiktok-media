@@ -16,6 +16,9 @@ python3 learn/tools/splice_edge_audit.py public/e2al013/voice.wav --words learn/
 # V5 (owner 20 Dec 2026): insert the near-wing STUNT explanation (one continuous patch take, 157 cr) after line 32.
 # The V4 fit above is unchanged; the insert moves the later words and writes curve.json from curve.V4.json.
 python3 learn/episodes/E2AL-013/_v5_insert.py
+# V8 (owner 28 Dec 2026): spoken chapter intros 2-11 + trapping as an option (base defense first) + lines 3/16/21/44
+# reworded: one continuous Nathaniel patch take (818 cr), cut only in its silences, placed by _v8_insert.py.
+python3 learn/episodes/E2AL-013/_v8_insert.py
 python3 learn/episodes/E2AL-013/_gen-e2al013.py --voice e2al013/voice.wav --out /tmp/e2al13/props-v.json --meta /tmp/e2al13/meta.json > /dev/null
 DUR=$(python3 -c "import json;print(json.load(open('/tmp/e2al13/meta.json'))['duration'])")
 CH1=$(python3 -c "import json;print(json.load(open('/tmp/e2al13/meta.json'))['cuts']['ch2'])")
@@ -32,3 +35,4 @@ python3 scripts/voice-dynamics.py --voice public/e2al013/voice.wav --words learn
   --report learn/episodes/E2AL-013/voice-dynamics.json
 ffmpeg -v error -y -i public/e2al013/mix.wav -af "alimiter=limit=-2.0dB:level=disabled:attack=1:release=60:asc=1" -ar 48000 -c:a pcm_s24le public/e2al013/mix.final.wav
 echo "AUDIO $DUR"
+python3 learn/episodes/E2AL-013/_v8_dropout.py public/e2al013/mix.final.wav
