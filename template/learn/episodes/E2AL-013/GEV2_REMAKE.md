@@ -127,3 +127,10 @@ skipclate 4.82 · reb 10.53 · rebbad 9.02 (rebound jump at apex, kick-out; neve
 - Gate after the fix: 0 CHAPTER_HOLD; one CHAPTER_NO_VOICE left = false positive (card "1-3-1" vs spoken "one-three-one").
   Not touched (outside the owner's V8 brief, noted only): FROZEN 91, DEF_NO_REACT 9, PAUSE_BEFORE_FINISH 1 (trapsoft O5),
   OV_PREMATURE 19, TEXT_OVERLOAD 11 in old shots, OUTRO_REF (013 keeps its own approved closing line).
+
+### V8 delivered (28 Dec)
+Master e2a-learn-masters PR #72 (merged into claude/project-thread-gjv0re), sha256 d0bc2a160db88c0a59285e98ca682d7baf6596d4d0b1e4eb6a05d4a636c5a042,
+13,803 fr, -14.9 LUFS, TP -1.6 (AAC with -cutoff 18000: the native encoder overshot to +1.8 dBTP without it).
+Picture: cloud frames 0-5127 + owner's Surface 5128-13802 (gev2-export --range, GEV2_GL=angle), joined on the 05-trap cut.
+STT (Scribe) of the full master found clipped first syllables before chapter intros ("Mis- Chapter ten"): fixed in _v8_insert.py
+(cut at the acoustic onset, silence put back so every word keeps its time and the rendered picture stays valid).
