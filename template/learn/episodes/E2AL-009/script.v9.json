@@ -1,0 +1,335 @@
+{
+ "id": "E2AL-009",
+ "title": "Help Defense and Defensive Rotations",
+ "version": "V9",
+ "note": "V9 (owner 28 Dec): x3b inserted (patch take), c4 reworded (patch take), outro = E2AL-001 standard",
+ "lines": [
+  [
+   "tag:calm, confident, clear coaching tone",
+   "Help defense and defensive rotations. How five defenders protect the basket, stop penetration, and recover, together."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Five defenders who guard only their own man. One drive, and nobody helps."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Now, a unit. Pressure on the ball. One pass away, in the gaps. The help side protects the rim."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The low man stops the drive. The others rotate, and talk. Five players, one defense."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Off the ball, see three things. Your man. The ball. The basket."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Ball, you, man. Closer to the ball than your man, between him and the basket."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "One hand points at the ball, one at your man. See both, and you can help and still recover. Watch the driving lanes, not only the dribble."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Your position depends on the ball. On the ball: pressure."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "One pass away: in the gap, ready to stunt at the drive. Some teams deny instead, with a hand in the lane. That depends on your philosophy, the opponent, and the scouting report."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Two passes away: help side, between your man and the middle of the floor. In this system, that means one foot in the paint; spacing and shooters can move it. The lowest one is the low man."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "When the ball moves, all five move, while the pass is in the air."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The ball handler beats his defender. Two defenders react: the nearest defender, and the low man."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The nearest defender stunts: one quick step in, then straight back. The driver hesitates, and his defender recovers."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "A stunt is not a full help. When the drive keeps coming, the low man gives the full help, and stops the ball before the restricted area."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The stunting defender is already back on the closest pass. The others get ready to rotate."
+  ],
+  [
+   "tag:clear, decisive",
+   "Leave the closest pass too early, and the pass beats you. An open three."
+  ],
+  [
+   "tag:clear, decisive",
+   "Help too late: the low man waits under the basket, and the driver is already at the rim."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Read it early. The low man steps up before the restricted area, the high defender drops behind him, and the rotation is on."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The low man: the lowest weak-side defender, the last layer."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "On a baseline drive, he meets the ball before the restricted area."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "On a middle drive, he steps up early, and meets the ball at the edge of the paint. He never waits under the rim."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "In the pick and roll, he tags the roller, so the big can recover."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "When he helps, his man is open. The high defender drops to cover him, and the low man calls it, early."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The baseline drive, step by step."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "One. The wing beats his defender to the baseline."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Two. The low man meets him outside the restricted area."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Three. The weak side sinks, and the top defender fills the middle."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Four. The ball is kicked out to the corner."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Five. The low man stays with the driver. Everyone else rotates one player up, and the beaten defender sprints to the top. The ball-side corner stays attached to his shooter."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "A middle drive. The nearest defender is the gap defender, one pass away."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "He only stunts, and recovers. If he helps all the way, the closest pass is open, and that pass gives the defense the least time to recover."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "So the low man steps up, and stops the ball at the edge of the paint. The high defender drops to the low man's man."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "On the kick-out, the high defender closes out to the corner. The beaten defender recovers to the open wing, and the low man stays with the driver."
+  ],
+  [
+   "tag:slower, confident teaching",
+   "Baseline or middle, the same principle. The low man helps. The nearest defender stunts and recovers. The others rotate behind the help."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "When the low man helps, two weak-side shooters are left, with one defender between them."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The X-out. The low man stops the drive, and stays with him. The high defender drops to the corner."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "The beaten defender does not stop. He recovers to the open wing. The top defender stays home."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "If the pass goes to the wing, the original on-ball defender must sprint to the corner. If it goes to the corner, he recovers to the wing."
+  ],
+  [
+   "tag:clear, decisive",
+   "It needs a call before the pass, and controlled closeouts."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "A three-player variant: the top defender rotates to the wing, and the beaten defender sprints to the top."
+  ],
+  [
+   "tag:clear, decisive",
+   "The wrong rotation. The low man helps, then runs out to the wing as well, while the beaten defender stands and watches. The wing is open."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Arriving is not enough. Contest the shot, and stop the drive."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Sprint, then chop your feet. Hand high, weight back, a wide stance."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "A shooter: close out tight, high hand. A driver: give space, take away his strong hand."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Out of control, he drives past you. Nobody helps. Easy layup."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Under control, he takes away the easy shot and the straight-line drive. When he passes, jump to the ball."
+  ],
+  [
+   "tag:clear, decisive",
+   "Helping, and staying there. The nearest defender stunts, then recovers to his man. The full help belongs to the low man."
+  ],
+  [
+   "tag:clear, decisive",
+   "Watching only the ball. Your man cuts behind you. See both."
+  ],
+  [
+   "tag:clear, decisive",
+   "Losing your man. Keep him in your vision."
+  ],
+  [
+   "tag:clear, decisive",
+   "Helping off a dangerous shooter. Stay home."
+  ],
+  [
+   "tag:clear, decisive",
+   "Helping too late. The low man stops the ball early."
+  ],
+  [
+   "tag:clear, decisive",
+   "Two defenders on the same player. Call it, and split the work."
+  ],
+  [
+   "tag:clear, decisive",
+   "An empty rim. There is always a low man."
+  ],
+  [
+   "tag:clear, decisive",
+   "Silence. Call the ball, and talk on every rotation."
+  ],
+  [
+   "tag:clear, decisive",
+   "Closing out without balance. Chop your feet."
+  ],
+  [
+   "tag:clear, decisive",
+   "A static weak side. When the ball moves, you move."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Three possessions. Possession one, at game speed."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Now, slowly. The gap defender stunts, and recovers. The low man stops the drive. The high defender drops to the corner, the beaten defender recovers to the wing, and the low man stays with the driver. No good shot."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "If the gap defender helps and stays, the closest pass is open."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Possession two."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "A baseline drive. The low man meets it, and stays. X-out: the high defender takes the corner, the beaten defender takes the wing. Both shooters covered."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Possession three."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Pick and roll. The low man tags the roller, and the big recovers. Kick-out. Extra pass. A controlled closeout."
+  ],
+  [
+   "tag:slower, confident teaching",
+   "See the ball and your man. Protect the basket. Stunt, then recover. The low man helps. Rotate together. Communicate. Recover under control."
+  ],
+  [
+   "tag:calm, warm, confident",
+   "E2A Learn. More than a game."
+  ]
+ ],
+ "keys": [
+  "intro",
+  "iso",
+  "unit",
+  "unit2",
+  "see",
+  "byu",
+  "pistols",
+  "onball",
+  "gap",
+  "helpside",
+  "move",
+  "beat",
+  "stunt",
+  "help",
+  "help2",
+  "early",
+  "late",
+  "lateok",
+  "lmwho",
+  "lmbase",
+  "lmmid",
+  "lmtag",
+  "lmrot",
+  "b0",
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "m1",
+  "m2",
+  "m3",
+  "m4",
+  "msum",
+  "x1",
+  "x2",
+  "x3",
+  "x3b",
+  "x4",
+  "xvar",
+  "xwrong",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "e1",
+  "e2",
+  "e3",
+  "e4",
+  "e5",
+  "e6",
+  "e7",
+  "e8",
+  "e9",
+  "e10",
+  "p1",
+  "p1slow",
+  "p1wrong",
+  "p2",
+  "p2slow",
+  "p3",
+  "p3slow",
+  "sum",
+  "outro"
+ ]
+}

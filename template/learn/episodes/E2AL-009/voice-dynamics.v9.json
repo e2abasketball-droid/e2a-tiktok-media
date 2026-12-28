@@ -1,0 +1,541 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.02,
+ "voice_in": {
+  "I": -25.0,
+  "LRA": 5.3,
+  "TP": -3.5
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 5.1,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Help defense and defensive rotations. How five defenders protect the basket, stop penetration, and recover, together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "Five defenders who guard only their own man. One drive, and nobody helps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.27
+  },
+  {
+   "text": "Now, a unit. Pressure on the ball. One pass away, in the gaps. The help side protects the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "The low man stops the drive. The others rotate, and talk. Five players, one defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "Off the ball, see three things. Your man. The ball. The basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "Ball, you, man. Closer to the ball than your man, between him and the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "One hand points at the ball, one at your man. See both, and you can help and still recover. Watch the driving lanes, not only the dribble.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "Your position depends on the ball. On the ball: pressure.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.65
+  },
+  {
+   "text": "One pass away: in the gap, ready to stunt at the drive. Some teams deny instead, with a hand in the lane. That depends on your philosophy, the opponent, and the scouting report.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "Two passes away: help side, between your man and the middle of the floor. In this system, that means one foot in the paint; spacing and shooters can move it. The lowest one is the low man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "When the ball moves, all five move, while the pass is in the air.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.86
+  },
+  {
+   "text": "The ball handler beats his defender. Two defenders react: the nearest defender, and the low man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "The nearest defender stunts: one quick step in, then straight back. The driver hesitates, and his defender recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.74
+  },
+  {
+   "text": "A stunt is not a full help. When the drive keeps coming, the low man gives the full help, and stops the ball before the restricted area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "The stunting defender is already back on the closest pass. The others get ready to rotate.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Leave the closest pass too early, and the pass beats you. An open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "Help too late: the low man waits under the basket, and the driver is already at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.35
+  },
+  {
+   "text": "Read it early. The low man steps up before the restricted area, the high defender drops behind him, and the rotation is on.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "The low man: the lowest weak-side defender, the last layer.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "On a baseline drive, he meets the ball before the restricted area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "On a middle drive, he steps up early, and meets the ball at the edge of the paint. He never waits under the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "In the pick and roll, he tags the roller, so the big can recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "When he helps, his man is open. The high defender drops to cover him, and the low man calls it, early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "The baseline drive, step by step.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "One. The wing beats his defender to the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.72
+  },
+  {
+   "text": "Two. The low man meets him outside the restricted area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "Three. The weak side sinks, and the top defender fills the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "Four. The ball is kicked out to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "Five. The low man stays with the driver. Everyone else rotates one player up, and the beaten defender sprints to the top. The ball-side corner stays attached to his shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  },
+  {
+   "text": "A middle drive. The nearest defender is the gap defender, one pass away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "He only stunts, and recovers. If he helps all the way, the closest pass is open, and that pass gives the defense the least time to recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "So the low man steps up, and stops the ball at the edge of the paint. The high defender drops to the low man's man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "On the kick-out, the high defender closes out to the corner. The beaten defender recovers to the open wing, and the low man stays with the driver.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "Baseline or middle, the same principle. The low man helps. The nearest defender stunts and recovers. The others rotate behind the help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "When the low man helps, two weak-side shooters are left, with one defender between them.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "The X-out. The low man stops the drive, and stays with him. The high defender drops to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.19
+  },
+  {
+   "text": "The beaten defender does not stop. He recovers to the open wing. The top defender stays home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "If the pass goes to the wing, the original on-ball defender must sprint to the corner. If it goes to the corner, he recovers to the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.7
+  },
+  {
+   "text": "It needs a call before the pass, and controlled closeouts.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.33
+  },
+  {
+   "text": "A three-player variant: the top defender rotates to the wing, and the beaten defender sprints to the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.3
+  },
+  {
+   "text": "The wrong rotation. The low man helps, then runs out to the wing as well, while the beaten defender stands and watches. The wing is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "Arriving is not enough. Contest the shot, and stop the drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Sprint, then chop your feet. Hand high, weight back, a wide stance.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.43
+  },
+  {
+   "text": "A shooter: close out tight, high hand. A driver: give space, take away his strong hand.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.39
+  },
+  {
+   "text": "Out of control, he drives past you. Nobody helps. Easy layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "Under control, he takes away the easy shot and the straight-line drive. When he passes, jump to the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Helping, and staying there. The nearest defender stunts, then recovers to his man. The full help belongs to the low man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.19
+  },
+  {
+   "text": "Watching only the ball. Your man cuts behind you. See both.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "Losing your man. Keep him in your vision.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "Helping off a dangerous shooter. Stay home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "Helping too late. The low man stops the ball early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "Two defenders on the same player. Call it, and split the work.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "An empty rim. There is always a low man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.46
+  },
+  {
+   "text": "Silence. Call the ball, and talk on every rotation.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "Closing out without balance. Chop your feet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.48
+  },
+  {
+   "text": "A static weak side. When the ball moves, you move.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.52
+  },
+  {
+   "text": "Three possessions. Possession one, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.91
+  },
+  {
+   "text": "Now, slowly. The gap defender stunts, and recovers. The low man stops the drive. The high defender drops to the corner, the beaten defender recovers to the wing, and the low man stays with the driver. No good shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "If the gap defender helps and stays, the closest pass is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "Possession two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "A baseline drive. The low man meets it, and stays. X-out: the high defender takes the corner, the beaten defender takes the wing. Both shooters covered.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.4
+  },
+  {
+   "text": "Possession three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Pick and roll. The low man tags the roller, and the big recovers. Kick-out. Extra pass. A controlled closeout.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "See the ball and your man. Protect the basket. Stunt, then recover. The low man helps. Rotate together. Communicate. Recover under control.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 7.0,
+  "TP": -1.5
+ }
+}
