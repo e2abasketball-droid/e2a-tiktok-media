@@ -4,7 +4,7 @@ track under it, sounds of the E2A Sound Design Library on the moments the film k
 No ball bounce (owner rule, permanent), no shoes or crowd: the library has none, and SFX only come from the library (rule 12).
 
     python3 tools/gev2/pieces/isportcoach_audio.py tools/gev2/pieces/stories/isportcoach-001.json --voice take.wav --anim DIR --out DIR      # -> DIR/mix.wav
-    then: python3 tools/audio/e2a_audio_gate.py --events DIR/events.json --music DIR/bed.wav --mix DIR/mix.wav
+    then: python3 tools/audio/e2a_audio_gate.py --events DIR/sfx/events.resolved.json --music DIR/bed.wav --mix DIR/mix.wav
 """
 import argparse
 import json
@@ -25,12 +25,14 @@ TRACK = 'music/cinematic/cine-09-cl001-ext.mp3'          # licensed library trac
 def curve(words):
     """voice-dynamics lines, one per sentence: the hook, the question and the three short lines at full presence"""
     out, cur, k = [], [], 0
-    full = {0, 3, 6, 7, 8, 9}
+    full = {0, 3, 6, 7}
     for w in words:
         cur.append(w['word'])
         if w['word'][-1] in '.?!':
             out.append([' '.join(cur), 1.0 if k in full else 0.6, chr(65 + k)])
             cur, k = [], k + 1
+    if cur:                                                         # the STT leaves the last full stop out
+        out.append([' '.join(cur), 1.0 if k in full else 0.6, chr(65 + k)])
     return out
 
 

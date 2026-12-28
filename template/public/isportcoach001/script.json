@@ -1,0 +1,8 @@
+{
+ "id": "E2A_ISPORTCOACH_BASKETBALL_001",
+ "voice": {"name": "Jaime - Natural, Social Media & Ads", "voice_id": "yUBiFsgmyIvzo44axZ87", "model_id": "eleven_v4", "generations_count": 1, "settings": "none (connector defaults)"},
+ "narrator_override": true,
+ "override_owner_message": "Owner chose 'Voz nativa española (Jaime)' on the decision card of thread 'Producir prototipo 3D de baloncesto para iSportCoach' (28 Dec 2026 20:14Z): Spanish narration for the iSportCoach prototype 001. Exception to the Nathaniel standard for this prototype only.",
+ "text_fixed_by_owner": true,
+ "prompt": "[confident, intriguing] En baloncesto, crear una ventaja no siempre significa superar a tu propio defensor. [measured] El bloqueo directo obliga a la defensa a reaccionar. [clear, building] El bloqueador recibe en el short roll, mientras un compañero corta por línea de fondo. [suspense] Ahora, la defensa tiene una decisión: detener el balón, o proteger el aro. [calm, teaching] Pero para aprovechar esa ventaja, también necesitas una buena ejecución técnica. [precise, slower] Recibe en equilibrio, utiliza el pivote para orientar tu cuerpo, y encuentra al compañero antes de que llegue la ayuda. [punchy] Un bloqueo. Una lectura. Una decisión. [warm, conclusive] Así se construye una ventaja colectiva."
+}

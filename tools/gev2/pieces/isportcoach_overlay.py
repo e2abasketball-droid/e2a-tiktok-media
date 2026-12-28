@@ -16,6 +16,7 @@ Display face Barlow Condensed 800 (template/public/barlow-condensed-800.ttf), te
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -142,8 +143,9 @@ class Layer:
     def groups(words, subs):
         out, i = [], 0
         for first, last, text in subs:
-            i = next(k for k in range(i, len(words)) if words[k]['word'] == first)
-            j = next(k for k in range(i, len(words)) if words[k]['word'] == last)
+            n = lambda x: re.sub(r'[^\w]', '', x).lower()
+            i = next(k for k in range(i, len(words)) if n(words[k]['word']) == n(first))
+            j = next(k for k in range(i, len(words)) if n(words[k]['word']) == n(last))
             out.append([words[i]['start'] - 0.05, words[j]['end'], text])
             i = j + 1
         for k in range(len(out)):                                   # each group stays until the next one (if the pause is short) or 0.5 s after its last word

@@ -27,6 +27,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -51,6 +52,11 @@ LAND = {'asp': 16 / 9, 'safe': (0.05, 0.05, 0.16, 0.2)}
 WAVE = [(0.0, 0.0), (0.12, 0.5), (0.32, 1.6), (0.52, 3.8), (0.72, 8.5), (0.88, 16.0), (1.0, 40.0)]
 
 
+def norm(word):
+    """a word without its punctuation and case: the STT and the script do not always agree on commas"""
+    return re.sub(r'[^\w]', '', word).lower()
+
+
 def ease(u):
     u = min(1.0, max(0.0, u))
     return u * u * u * (u * (u * 6 - 15) + 10)
@@ -71,11 +77,11 @@ class Film:
 
     # ---------------------------------------------------------------- helpers
     def _say(self, first, last=None, a=0.0):
-        w, f = self.words, first.split()
-        i = next((i for i, x in enumerate(w) if x['start'] >= a and x['word'] == f[0] and (len(f) == 1 or (i + 1 < len(w) and w[i + 1]['word'] == f[1]))), None)
+        w, f = self.words, [norm(x) for x in first.split()]
+        i = next((i for i, x in enumerate(w) if x['start'] >= a and norm(x['word']) == f[0] and (len(f) == 1 or (i + 1 < len(w) and norm(w[i + 1]['word']) == f[1]))), None)
         if i is None:
             raise SystemExit(f'the voice does not say "{first}" after second {a}')
-        return w[i]['start'] if last is None else next(x['end'] for x in w[i:] if x['word'] == last)
+        return w[i]['start'] if last is None else next(x['end'] for x in w[i:] if norm(x['word']) == norm(last))
 
     def body(self, ids, times, rim=False, ball=False):
         return self.b.crowd(ids, times, rim=rim, ball=ball)
@@ -146,11 +152,11 @@ class Film:
         t_roll = s('El bloqueador') - 0.35
         t_tac = s('Ahora,') - 0.2
         t_enter = s('Pero') - 0.25
-        t_t1 = s('Recibe') - 0.15
+        t_t1 = s('Recibe', a=t_enter) - 0.15
         t_t2 = s('utiliza') - 0.1
         t_t3 = s('encuentra') - 0.1
-        t_back = s('Un') - 0.35
-        t_replay = s('Así') - 0.3
+        t_back = s('Un bloqueo') - 0.35
+        t_replay = s('Así') + S.get('replay_late', 0.3)
         end_voice = s('Así', 'colectiva.')
         t_close = end_voice + 0.45
         t_end = t_close + S.get('close', 5.0)
@@ -254,7 +260,7 @@ class Film:
         tgt = self.pos(c['cutter'], xcatch)
         # t1 RECIBE, side camera: the catch in balance (0.3x)
         d = t_t2 - t_t1
-        K = [[0, 5.02], [s('Recibe') - t_t1 + 0.35, catch], [d, 5.50]]
+        K = [[0, 5.02], [s('Recibe', a=t_enter) - t_t1 + 0.35, catch], [d, 5.50]]
         cam = T.moves(T1, [], d, push=0.006)
         self.add('t1', t_t2, K, cam, 'iscTraining', 'RECIBE: the catch on the short roll, from the side, slow: hands ready, the zero step', [{'ids': [c['screener']], 't0': 5.02, 't1': 5.50}], hide=others, role='hero', judge=False,
                  allow=['replay', 'speed', 'contact', 'line', 'angle'], again='the catch again, slow, in the training zone')
@@ -304,8 +310,9 @@ class Film:
         # ---- 8 REPLAY, cinematic, slow
         d = t_close - t_replay
         r = S['cams']['replay']
-        p0 = round(rel - 0.2, 4)
-        K = [[0, p0], [d, min(p0 + d * S.get('replay_speed', 0.5), b.play['duration'] - 0.05)]]
+        sp = S.get('replay_speed', 0.6)
+        p0 = round(max(rel - 0.2, b.make + 0.15 - d * sp), 4)                  # slow, and it always reaches the net
+        K = [[0, p0], [d, min(p0 + d * sp, b.play['duration'] - 0.05)]]
         need = [(0, {'ids': [c['screener'], c['cutter'], c['big']], 'rim': True, 'ball': True, 'safe': (0.09, 0.09, 0.27, 0.29), 'rest': 0.3}),
                 (clip_at(K, b.shot['t0']), {'ids': [b.finisher, c['big']], 'rim': True, 'extra': b.arc(b.shot['t0'], b.make), 'safe': (0.08, 0.08, 0.25, 0.27), 'rest': 0.3})]
         cam = follow(b, K, d, need, [(0, r['yaw'][0]), (d, r['yaw'][1])], [(0, r['pitch'][0]), (d, r['pitch'][1])], [(0, r['fov'])], look=0.25, calm=0.4)
