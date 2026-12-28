@@ -305,13 +305,23 @@ def build(words, voice, music=None):
     cut['c3c'] = r3(S(13) - 0.2)
     t1 = cut['c3c']
     gx, gy = mid('c3-reverse', 'X1', 'X2', 5.6)
-    clip('03-reverse', t0, t1, 'c3-reverse', [(t0, 2.6), (W(12, 'inbounder') + 0.3, 3.4), (W(12, 'across') + 0.5, 5.25), (W(12, 'gap') + 0.3, 5.9), (t1, 6.6)],
-         [key(t0, C_TIGHT), key(W(12, 'across'), C_BACK), key(t1, C_BACK)],
-         passes('c3-reverse', 2, 5, t0, t1) + [route('X1', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True), route('X2', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True),
-                                               space(gx, gy, W(12, 'gap') - 0.1, t1, 1.0, 1.8)],
+    # V7 (owner 28 Dec): the inbounder takes the back pass in the MIDDLE, the far front defender has to step out, then a
+    # QUICK reversal. Once at real speed (the passes are fast), then the tactical replay of the two keys.
+    ga, gb = r3(W(12, 'far') - 0.2), r3(W(12, 'Then') - 0.15)
+    clip('03-reverse', t0, ga, 'c3-reverse', [(t0, 2.0), (ga, 4.6)], [key(t0, C_TIGHT), key(ga, C_BACK)],
+         passes('c3-reverse', 2, 5, t0, ga), [pin('O4', 'IN THE MIDDLE', W(12, 'middle') - 0.2, ga, 'gold')])
+    item('badge', t0, ga, text='GAME SPEED')
+    clip('03-reverse-b', ga, gb, 'c3-reverse', [(ga, 2.4), (gb, 3.44)], [key(ga, C_TIGHT), key(gb, C_TIGHT)],
+         passes('c3-reverse', 2, 3, ga, gb) + [ring('X2', W(12, 'step') - 0.3, gb, RED, 1.0, True)],
+         [pin('X2', 'HAS TO STEP OUT', W(12, 'step') - 0.3, gb, 'red')], maxv=0.6)
+    clip('03-reverse-c', gb, t1, 'c3-reverse', [(gb, 3.3), (W(12, 'gap') + 0.3, 5.9), (t1, 7.0)], [key(gb, C_TIGHT), key(t1, C_BACK)],
+         passes('c3-reverse', 3, 5, gb, t1) + [route('X1', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True), route('X2', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True),
+                                              space(gx, gy, W(12, 'gap') - 0.1, t1, 1.0, 1.8)],
          [pin('X1', 'RUNS SIDEWAYS', W(12, 'sideways') - 0.1, W(12, 'gap') - 0.1, 'white'), pin('O3', 'GAP', W(12, 'gap'), t1, 'gold')])
-    item('caption', S(12), W(12, 'The', 1) - 0.1, text='INBOUNDER, THEN ACROSS')
-    item('caption', W(12, 'The', 1), t1, text='THE FRONT LINE SLIDES · A GAP OPENS')
+    item('badge', ga, t1, text='TACTICAL REPLAY')
+    item('caption', S(12), ga - 0.05, text='BACK TO THE INBOUNDER · IN THE MIDDLE')
+    item('caption', ga, gb - 0.05, text='THE FAR FRONT DEFENDER STEPS OUT')
+    item('caption', gb, t1, text='QUICKLY ACROSS · A GAP OPENS')
     t0 = cut['c3c']
     cut['c3d'] = r3(S(14) - 0.2)
     t1 = cut['c3d']
@@ -385,11 +395,21 @@ def build(words, voice, music=None):
     t0 = cut['c5b']
     cut['c5c'] = r3(S(22) - 0.2)
     t1 = cut['c5c']
-    clip('05-reverse', t0, t1, 'c5-reverse', [(t0, 3.4), (W(21, 'backward') + 0.4, 4.11), (W(21, 'lateral') + 0.4, 5.3), (W(21, 'catches') + 0.2, 6.06), (t1, 6.16)],
-         [key(t0, C_BACK), key(t1, C_BACK)],
-         passes('c5-reverse', 3, 6, t0, t1) + [space(-5.4, 14.5, W(21, 'far') - 0.1, t1, 1.0, 2.6, 90, GOLD), ftext('OPEN LANE', -5.4, 14.5, W(21, 'far'), t1, 0.6, GOLD)],
-         [pin('O4', 'OUTLET', W(21, 'outlet') - 0.2, W(21, 'lateral'), 'gold'), pin('O2', 'WEAK SIDE', W(21, 'weak') - 0.1, t1, 'gold')])
-    item('caption', S(21), t1, text='BACKWARD TO THE OUTLET · THEN LATERAL')
+    # V7: back pass to the inbounder in the middle (the other front defender steps out), then a quick pass across
+    ga, gb = r3(W(21, 'pulls') - 0.2), r3(W(21, 'Then') - 0.15)
+    clip('05-reverse', t0, ga, 'c5-reverse', [(t0, 3.2), (ga, 5.6)], [key(t0, C_BACK), key(ga, C_BACK)],
+         passes('c5-reverse', 3, 6, t0, ga), [pin('O4', 'IN THE MIDDLE', W(21, 'middle') - 0.3, ga, 'gold')])
+    item('badge', t0, ga, text='GAME SPEED')
+    clip('05-reverse-b', ga, gb, 'c5-reverse', [(ga, 3.6), (gb, 4.53)], [key(ga, C_BACK), key(gb, C_BACK)],
+         passes('c5-reverse', 3, 4, ga, gb) + [ring('X2', W(21, 'other') - 0.2, gb, RED, 1.0, True)],
+         [pin('X2', 'STEPS OUT', W(21, 'other') - 0.2, gb, 'red')], maxv=0.6)
+    clip('05-reverse-c', gb, t1, 'c5-reverse', [(gb, 4.0), (W(21, 'catches') + 0.2, 5.2), (t1, 7.6)], [key(gb, C_BACK), key(t1, C_BACK)],
+         passes('c5-reverse', 4, 6, gb, t1) + [space(-5.4, 14.5, W(21, 'far') - 0.1, t1, 1.0, 2.6, 90, GOLD), ftext('OPEN LANE', -5.4, 14.5, W(21, 'far'), t1, 0.6, GOLD)],
+         [pin('O2', 'WEAK SIDE', W(21, 'weak') - 0.1, t1, 'gold')])
+    item('badge', ga, t1, text='TACTICAL REPLAY')
+    item('caption', S(21), ga - 0.05, text='BACK TO THE MIDDLE')
+    item('caption', ga, gb - 0.05, text='THE OTHER FRONT DEFENDER STEPS OUT')
+    item('caption', gb, t1, text='QUICK PASS ACROSS · FAR LANE OPEN')
     t0 = cut['c5c']
     cut['c5d'] = r3(S(23) - 0.2)
     t1 = cut['c5d']
@@ -593,7 +613,7 @@ def build(words, voice, music=None):
     item('chapter', t0, Ee(55) + 0.6, n=11, total=11, title='THREE POSSESSIONS', sub='Game speed · then the replay')
     # possession 1: game speed under the title + pause, replay under line 57
     P = [(56, 57, 'p1', 'POSSESSION 1', 'Reverse and find the gap', 1.2, 15.6, 'back', 'ahead_c'),
-         (58, 59, 'p2', 'POSSESSION 2', 'Beat the trap', 1.2, 11.6, 'sideline', 'two_one_c'),
+         (58, 59, 'p2', 'POSSESSION 2', 'Beat the trap', 1.2, 13.3, 'sideline', 'set'),
          (60, 61, 'p3', 'POSSESSION 3', 'Broken, but no advantage', 1.2, 11.0, 'catch', 'halfcourt')]
     for i, (kt, kd, play, nm, sub, gs0, gs1, r0, r1) in enumerate(P):
         a = cut['ch11'] + 0.0 if i == 0 else r3(S(kt) - 0.3)
@@ -607,7 +627,7 @@ def build(words, voice, music=None):
         mk = M[play]
         g_of = lambda pt: st + (pt - gs0) / spd           # follow camera keyed to the play's own marks
         FOLLOW = {'p1': [(1.2, C_BACK), (6.9, C_BACK), (9.0, C_MID), (11.4, C_FRONT)],
-                  'p2': [(1.2, C_BACK), (4.2, C_BACK), (6.6, C_MID), (8.4, C_FRONT)],
+                  'p2': [(1.2, C_BACK), (4.2, C_BACK), (6.6, C_MID), (9.4, C_FRONT)],
                   'p3': [(1.2, C_BACK), (4.0, C_BACK), (6.6, C_MID), (8.6, C_FRONT)]}[play]
         clip(f'11-{play}-live', st, gend, play, [(st, gs0), (gend, gs1)], [key(g_of(pt), c) for pt, c in FOLLOW] + [key(gend, FOLLOW[-1][1])],
              [], [], maxv=1.12)
@@ -630,11 +650,14 @@ def build(words, voice, music=None):
                      [key(g, C_FRONT), key(b, push(C_FRONT, 0.95), 'linear')])]
         elif play == 'p2':
             ov += [trap_area('p2', 3.1, gend, W(59, 'Pass')), ring('X3', gend, W(59, 'Pass'), RED, 1.0, True), route('O5', 2.0, mk['early_c'], W(59, 'Pass') - 0.2, b, GOLD)]
-            pins += [pin('X3', 'STEPS UP', gend + 0.1, W(59, 'Pass') - 0.1, 'red'), pin('O5', 'BEHIND HIM', W(59, 'behind'), W(59, 'Two') - 0.1, 'gold'),
-                     pin('O5', '2 v 1', W(59, 'Two'), W(59, 'Score'), 'gold'), pin('O5', 'SCORE', W(59, 'Score'), b, 'gold')]
-            g = r3(W(59, 'Two') - 0.2)
+            # V7 (owner 28 Dec): no 2 v 1. Press broken, the defense is back: keep the ball, slow down, organize a 5 v 5
+            ov += [band(DEF, W(59, 'back') - 0.2, b, WHITE, 0.16)]
+            pins += [pin('X3', 'STEPS UP', gend + 0.1, W(59, 'Pass') - 0.1, 'red'), pin('O5', 'BEHIND HIM', W(59, 'behind'), W(59, 'Once') - 0.1, 'gold'),
+                     pin('O2', 'PRESS BROKEN', W(59, 'Once'), W(59, 'If') - 0.1, 'gold'), pin('X5', 'DEFENSE BACK', W(59, 'If'), W(59, 'slow') - 0.1, 'white'),
+                     pin('O2', 'SLOW IT DOWN', W(59, 'slow'), W(59, 'organize') - 0.1, 'gold'), pin('O2', 'ORGANIZE · 5 v 5', W(59, 'organize'), b, 'gold')]
+            g = r3(W(59, 'Once') - 0.2)
             segs = [(gend, g, [(gend, 2.0), (W(59, 'Pass') + 0.1, 3.2), (g, 5.4)], [key(gend, C_TIGHT), key(g, C_MID, 'linear')]),
-                    (g, b, [(g, 8.4), (b, 11.2)], [key(g, C_FRONT), key(b, push(C_FRONT, 0.95), 'linear')])]
+                    (g, b, [(g, 5.4), (b, 13.4)], [key(g, C_MID), key(W(59, 'If'), C_FRONT), key(b, push(C_FRONT, 0.95), 'linear')])]
         else:
             ov += [space(0.0, 3.0, W(61, 'defense') - 0.1, b, 1.6, color=WHITE), band(DEF, W(61, 'back') - 0.2, b, WHITE, 0.16)]
             pins += [pin('O3', 'PRESS BEATEN', gend + 0.1, W(61, 'defense') - 0.1, 'gold'), pin('X5', 'BACK IN THE PAINT', W(61, 'defense'), W(61, 'No') - 0.1, 'white'),
