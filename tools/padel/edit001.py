@@ -146,7 +146,7 @@ def social():
                   focus=[dict(at=0, on=[1.75, 7.3, 1.1], aperture=0.010)], ballPx=0))
     # 2 the whole court before the serve, title
     S.append(shot('title', C[1], C[2], [(C[1], 0.05), (C[2], 2.20)],
-                  [cam(C[1], (3.55, -2.3, 1.35), (0.75, 7.0, 2.25), 52), cam(C[2], (3.40, -1.7, 1.25), (0.95, 7.0, 2.10), 50)], hide=['near']))
+                  [cam(C[1], (3.55, -2.3, 1.35), (0.75, 7.0, 2.25), 52), cam(C[2], (3.40, -1.7, 1.25), (0.95, 7.0, 2.10), 50)], hide=['near', 'roof']))
     # 3 the serve in real time, in profile: its bounce, the stroke under the waist and both feet behind the line are seen
     S.append(shot('serve', C[2], C[3], [(C[2], 2.17), (C[3], 2.17 + C[3] - C[2] + 0.0)],
                   [cam(C[2], (6.0, 1.70, 1.02), (2.0, 2.30, 0.64), 47), cam(C[3], (5.8, 2.0, 1.00), (2.0, 2.66, 0.62), 47)], hide=['right', 'plates']))
@@ -179,7 +179,7 @@ def social():
     # 9 why: from straight above
     v9 = C[8]
     S.append(shot('why', C[8], C[9], [(v9, tV - 0.02), (v9 + 1.4, tV + 0.18), (v9 + 3.7, B_VOLLEY['t'] - 0.03), (v9 + 4.6, B_VOLLEY['t'] + 0.05), (C[9], tE + 0.02)],
-                  [cam(v9, (0, 14.9, 22.2), (0, 14.901, 0), 45), cam(v9 + 3.55, (0, 15.0, 21.7), (0, 15.001, 0), 45), cam(v9 + 5.0, (0, 16.75, 14.4), (0, 16.751, 0), 45), cam(C[9], (0, 16.85, 13.7), (0, 16.851, 0), 45)], ballPx=20, hide=['near', 'far', 'left', 'right'],
+                  [cam(v9, (0, 14.9, 22.2), (0, 14.901, 0), 45), cam(v9 + 3.55, (0, 15.0, 21.7), (0, 15.001, 0), 45), cam(v9 + 5.0, (0, 16.75, 14.4), (0, 16.751, 0), 45), cam(C[9], (0, 16.85, 13.7), (0, 16.851, 0), 45)], ballPx=20, hide=['near', 'far', 'left', 'right', 'lines'],
                   gfx=[trail(tV, tE, v9, C[9], px=9), # from the side line the answer can cross at a sharp angle (dashed); from the middle no line to the net posts is as open
                        dict(k='arrow', pts=[[-4.3, 17.3], [4.6, 9.45]], t0=v9 + 0.95, t1=v9 + 2.75, color='white', w=0.10, dash=True, alpha=0.85, grow=0.5),
                        dict(k='fan', at=[0.0, 17.4], a0=-122, a1=-58, r=8.0, t0=v9 + 2.0, t1=v9 + 3.75, color='petrol', alpha=0.9),
@@ -274,7 +274,7 @@ def edu():
     S.append(shot('partners', C[9], C[10], [(v, MEET - 0.62), (v + 0.90, MEET), (v + 1.5, MEET + 0.28), (C[10], MEET + 1.95)],
                   [cam(v, (0.55, 12.4, 1.95), (-0.35, 7.45, 1.32), 34), cam(C[10], (0.20, 11.6, 1.85), (-0.35, 7.2, 1.30), 34)], focus=[dict(at=v, on=[0, 7.45, 1.3], aperture=0.010), dict(at=C[10], on=[0, 6.0, 1.3], aperture=0.010)], hide=['plates'], ballPx=0))
     W = C[7]
-    titles = [dict(kind='title', t0=0.45, t1=3.55, text='CONSTRUYE\nEL PUNTO', sub='Saque, colocación y lectura táctica.', size=128),
+    titles = [dict(kind='title', t0=0.45, t1=3.55, text='CONSTRUYE\nEL PUNTO', sub='Saque, colocación\ny lectura táctica.', size=128),
               dict(kind='key', t0=C[2] + 0.35, t1=C[2] + 3.0, text='COLOCACIÓN\n> POTENCIA', size=84),
               dict(kind='key', t0=C[4] + 1.25, t1=C[5] - 0.1, text='ESPACIO GENERADO', size=96),
               dict(kind='key', t0=C[5] + 1.55, t1=C[6], text='JUEGA AL CENTRO', size=96),

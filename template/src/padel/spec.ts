@@ -15,11 +15,12 @@ export type Gfx = {t0: number; t1: number; fadeIn?: number; fadeOut?: number; co
   | {/** space between two players, measured every frame from where they are */ k: 'gap'; a: string; b: string; depth?: number}
   | {/** line between two team mates */ k: 'pair'; a: string; b: string}
   | {/** possible directions of a ball played from `at`: from the angle a0 to a1 (degrees, 0 = along +x) */ k: 'fan'; at: V2; a0: number; a1: number; r: number});
+export type Hide = Side | 'plates' | 'lines' | 'roof';
 export type Shot = {
   id: string; from: number; to: number;
   /** video second -> play second */
   time: [number, number][];
-  cam: CamKey[]; focus?: FocusKey[]; gfx?: Gfx[]; hide?: (Side | 'plates')[]; exposure?: number; /** size of the ball in pixels it never goes below */ ballPx?: number; /** motion blur sub-frames */ blur?: boolean;
+  cam: CamKey[]; focus?: FocusKey[]; gfx?: Gfx[]; hide?: Hide[]; exposure?: number; /** size of the ball in pixels it never goes below */ ballPx?: number; /** motion blur sub-frames */ blur?: boolean;
 };
 export type Title = {t0: number; t1: number; text: string; sub?: string; size?: number; kind?: 'title' | 'key' | 'list' | 'close' | 'tag'; y?: number; x?: number; /** number in front of a list line or a tag */ index?: number; /** place on the court a tag stays on */ p?: V3};
 export type Sub = {t0: number; t1: number; text: string};

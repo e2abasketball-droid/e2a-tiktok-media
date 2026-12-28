@@ -25,7 +25,7 @@ const Block: React.FC<{q: Title; t: number; film: Film; k: number}> = ({q, t, fi
     <div style={base}>
       <Lines t={t} t0={q.t0} text={q.text} size={size} />
       <div style={{height: 9 * k, width: 250 * k * ease(t, q.t0 + 0.25, 0.6), background: ORANGE, margin: `${20 * k}px 0 ${20 * k}px`}} />
-      <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 38 * k, color: '#FFF', opacity: ease(t, q.t0 + 0.4, 0.5), textShadow: SHADE}}>{q.sub}</div>
+      <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 38 * k, color: '#FFF', opacity: ease(t, q.t0 + 0.4, 0.5), textShadow: SHADE, whiteSpace: 'pre-line', lineHeight: 1.25}}>{q.sub}</div>
     </div>);
   if (q.kind === 'list') {
     const i = q.index ?? 1, u = ease(t, q.t0, 0.5), y = (q.y ?? safe.top + 56 * k) + (i - 1) * size * 1.22;

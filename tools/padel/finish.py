@@ -18,6 +18,7 @@ ap.add_argument('frames')
 ap.add_argument('sound')
 ap.add_argument('out')
 ap.add_argument('--sheet')
+ap.add_argument('--check', action='store_true', help='only the checks on an mp4 that exists')
 a = ap.parse_args()
 F = json.load(open(a.film))
 n, fps, W, H = round(F['duration'] * F['fps']), F['fps'], F['width'], F['height']
@@ -25,9 +26,10 @@ names = [os.path.join(a.frames, f'f{i:05d}.jpg') for i in range(n)]
 missing = [i for i, p in enumerate(names) if not os.path.exists(p)]
 if missing:
     sys.exit(f'{len(missing)} frames missing: {missing[:8]}')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i', os.path.join(a.frames, 'f%05d.jpg'), '-i', a.sound, '-frames:v', str(n), '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p',
-                '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-maxrate', '26M', '-bufsize', '52M', '-profile:v', 'high', '-g', str(fps), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-                '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-t', f'{n / fps:.3f}', '-movflags', '+faststart', a.out], check=True)
+if not a.check:
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i', os.path.join(a.frames, 'f%05d.jpg'), '-i', a.sound, '-frames:v', str(n), '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p',
+                    '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-maxrate', '26M', '-bufsize', '52M', '-profile:v', 'high', '-g', str(fps), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+                    '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-t', f'{n / fps:.3f}', '-movflags', '+faststart', a.out], check=True)
 
 # the checks look at the file that is delivered, not at the frames
 bad = []
@@ -40,7 +42,7 @@ raw = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', a.out, '-vf',
 mean = raw.mean((1, 2, 3))
 d = np.abs(np.diff(raw.astype(np.int16), axis=0)).mean((1, 2, 3))
 card = round(F['end']['card'] * fps)
-cuts = {round(s['from'] * fps) for s in F['shots']}
+cuts = {int(np.ceil(s['from'] * fps - 1e-6)) for s in F['shots']}      # first frame of the new shot
 if len(raw) != n:
     bad.append(f'{len(raw)} decoded frames of {n}')
 if (mean < 12).any():

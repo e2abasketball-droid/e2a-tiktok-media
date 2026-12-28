@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {NOISE, patch, rep} from '../gev2/shader';
 import type {Brand, Side} from './court';
+import type {Hide} from './spec';
 
 const glow = (c: string, k: number) => { const m = new THREE.MeshBasicMaterial(); m.color.set(c).multiplyScalar(k); return m; };
 const put = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, ry = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, z, -y); o.rotation.y = ry; o.receiveShadow = true; o.layers.enable(1); return o; };
@@ -12,18 +13,21 @@ export class Venue {
   /** trusses and tubes under the roof: gone for a camera that looks down from above them */
   roof = new THREE.Group();
   plates: THREE.Group[] = [];
+  lines = new THREE.Group();
+  private floorLine = {value: 1};
   sides: Record<Side, THREE.Group> = {left: new THREE.Group(), right: new THREE.Group(), near: new THREE.Group(), far: new THREE.Group()};
   constructor(b: Brand, logo: THREE.Texture) {
     const G = this.group, X = 17, Y0 = -13, Y1 = 33, H = 10.5, cy = (Y0 + Y1) / 2;
     for (const k of Object.keys(this.sides) as Side[]) G.add(this.sides[k]);
-    G.add(this.roof);
+    G.add(this.roof, this.lines);
     // floor around the court
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(2 * X, Y1 - Y0), patch(new THREE.MeshPhysicalMaterial({color: b.surround, roughness: 0.5, metalness: 0, specularIntensity: 0.6}), 'hallfloor', (sh) => {
+      sh.uniforms.uLine = this.floorLine;
       sh.vertexShader = rep('varying vec3 vW;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n  vW = (modelMatrix * vec4(position, 1.0)).xyz;');
-      sh.fragmentShader = rep('varying vec3 vW;\n' + NOISE + sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>
+      sh.fragmentShader = rep('varying vec3 vW;\nuniform float uLine;\n' + NOISE + sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>
         { vec2 P = vec2(vW.x, -vW.z); vec2 q = max(abs(P - vec2(0.0, 10.0)) - vec2(5.0, 10.0), 0.0); float d = length(q);
           diffuseColor.rgb *= mix(0.30, 1.0, exp(-d * 0.42)) * (0.92 + 0.16 * e2aN2(P * 1.7));
-          float a = fwidth(d) + 1e-5; float l = smoothstep(a, -a, abs(d - 1.05) - 0.03); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.991, 0.144, 0.0), l * 0.85); }`);
+          float a = fwidth(d) + 1e-5; float l = smoothstep(a, -a, abs(d - 1.05) - 0.03); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.991, 0.144, 0.0), l * 0.85 * uLine); }`);
     }));
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0, -0.012, -cy);
@@ -44,8 +48,8 @@ export class Venue {
     G.add(roof);
     // LED lines at the foot of the walls and across the roof
     const line = glow(b.orange, 2.6), cool = glow('#7FD6F2', 1.8), white = glow('#EAF6FA', 3.4), dark = patch(new THREE.MeshStandardMaterial({color: '#0A1116', roughness: 0.6, metalness: 0.4}), 'truss');
-    for (const [w, x, y, r] of [[2 * X, 0, Y1 - 0.05, 0], [2 * X, 0, Y0 + 0.05, Math.PI]] as const) { G.add(put(new THREE.PlaneGeometry(w, 0.07), line, x, y, 0.32, r), put(new THREE.PlaneGeometry(w, 0.045), cool, x, y, H - 1.1, r)); }
-    for (const [x, r] of [[-X + 0.05, Math.PI / 2], [X - 0.05, -Math.PI / 2]] as const) { G.add(put(new THREE.PlaneGeometry(Y1 - Y0, 0.07), line, x, cy, 0.32, r), put(new THREE.PlaneGeometry(Y1 - Y0, 0.045), cool, x, cy, H - 1.1, r)); }
+    for (const [w, x, y, r] of [[2 * X, 0, Y1 - 0.05, 0], [2 * X, 0, Y0 + 0.05, Math.PI]] as const) { this.lines.add(put(new THREE.PlaneGeometry(w, 0.07), line, x, y, 0.32, r)); G.add(put(new THREE.PlaneGeometry(w, 0.045), cool, x, y, H - 1.1, r)); }
+    for (const [x, r] of [[-X + 0.05, Math.PI / 2], [X - 0.05, -Math.PI / 2]] as const) { this.lines.add(put(new THREE.PlaneGeometry(Y1 - Y0, 0.07), line, x, cy, 0.32, r)); G.add(put(new THREE.PlaneGeometry(Y1 - Y0, 0.045), cool, x, cy, H - 1.1, r)); }
     for (let i = 0; i < 6; i++) {
       const y = -7 + i * 7;
       this.roof.add(put(new THREE.BoxGeometry(2 * X, 0.22, 0.16), dark, 0, y, H - 0.5));
@@ -96,6 +100,7 @@ export class Venue {
     const e = plate(2.1); e.position.set(X - 0.12, 5.6, -10); e.rotation.y = -Math.PI / 2; G.add(e);
     this.plates.push(a, c, d, e);
   }
-  /** 'plates' leaves the logo plates of the walls out of a shot that would cut them or show the logo twice */
-  hide(h: (Side | 'plates')[], camHeight = 0) { this.roof.visible = camHeight < 9.2; for (const p of this.plates) p.visible = !h.includes('plates'); for (const k of Object.keys(this.sides) as Side[]) this.sides[k].visible = !h.includes(k); }
+  /** 'plates' leaves the logo plates of the walls out of a shot that would cut them or show the logo twice; 'lines' the line on the floor around the
+   *  court and the LED at the foot of the walls, 'roof' the roof lights where they would run through a title */
+  hide(h: Hide[], camHeight = 0) { this.roof.visible = camHeight < 9.2 && !h.includes('roof'); this.lines.visible = !h.includes('lines'); this.floorLine.value = h.includes('lines') ? 0 : 1; for (const p of this.plates) p.visible = !h.includes('plates'); for (const k of Object.keys(this.sides) as Side[]) this.sides[k].visible = !h.includes(k); }
 }
