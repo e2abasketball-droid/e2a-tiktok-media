@@ -1,0 +1,233 @@
+{
+ "e2al18-switch": {
+  "title": "Jump switch: D2 jumps, D1 runs to O2",
+  "duration": 8.92,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "retreat": 4.955,
+   "back": 6.455,
+   "back_c": 6.915,
+   "stop": 4.605,
+   "end": 8.92
+  },
+  "flags": {}
+ },
+ "e2al18-trap": {
+  "title": "Double-team trap and the rotation behind it",
+  "duration": 9.24,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "trap": 4.655,
+   "stop": 4.605,
+   "back": 6.605,
+   "back_c": 7.421,
+   "end": 9.24
+  },
+  "flags": {}
+ },
+ "e2al18-turn": {
+  "title": "Signal: a change of direction",
+  "duration": 8.32,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "cross": 3.105,
+   "jump": 3.625,
+   "retreat": 5.455,
+   "stop": 5.105,
+   "end": 8.32
+  },
+  "flags": {}
+ },
+ "e2al18-rotate": {
+  "title": "Rotation: D3 picks up O2, D1 runs to O3",
+  "duration": 8.88,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "retreat": 4.955,
+   "back": 6.455,
+   "back_c": 7.086,
+   "stop": 4.605,
+   "end": 8.88
+  },
+  "flags": {}
+ },
+ "e2al18-steal": {
+  "title": "Trap, lob up the line, D5 steps in front: turnover",
+  "duration": 9.48,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "trap": 4.655,
+   "stop": 4.605,
+   "steal": 5.855,
+   "steal_c": 6.295,
+   "end": 9.48
+  },
+  "flags": {}
+ },
+ "e2al18-long": {
+  "title": "Long pass: the deepest defender stops it and delays",
+  "duration": 10.56,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "trap": 4.655,
+   "stop": 4.605,
+   "long": 5.855,
+   "long_c": 7.142,
+   "delay": 7.492,
+   "end": 10.56
+  },
+  "flags": {}
+ },
+ "e2al18-recover": {
+  "title": "A quick pass out of the jump: recover into the half court",
+  "duration": 10.84,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 2.735,
+   "beat": 4.025,
+   "beat_c": 4.841,
+   "quick": 4.025,
+   "attack": 5.191,
+   "recover": 4.841,
+   "settle": 8.641,
+   "end": 10.84
+  },
+  "flags": {}
+ },
+ "e2al18-early-bad": {
+  "title": "Mistake: jumping too early",
+  "duration": 9.64,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 2.505,
+   "beat": 5.005,
+   "beat_c": 5.976,
+   "attack": 6.326,
+   "end": 9.64
+  },
+  "flags": {
+   "mistake": "jump-early"
+  }
+ },
+ "e2al18-talk-bad": {
+  "title": "Mistake: poor communication",
+  "duration": 9.48,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "beat": 5.155,
+   "beat_c": 5.835,
+   "attack": 6.185,
+   "stop": 4.605,
+   "end": 9.48
+  },
+  "flags": {
+   "mistake": "no-call"
+  }
+ },
+ "e2al18-easypass-bad": {
+  "title": "Mistake: leaving an easy pass",
+  "duration": 10.32,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "trap": 4.655,
+   "stop": 4.605,
+   "middle": 5.655,
+   "middle_c": 6.326,
+   "attack": 6.676,
+   "end": 10.32
+  },
+  "flags": {
+   "mistake": "open-middle"
+  }
+ },
+ "e2al18-norotate-bad": {
+  "title": "Mistake: failing to rotate",
+  "duration": 9.88,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "beat": 5.205,
+   "beat_c": 5.883,
+   "attack": 6.233,
+   "stop": 4.605,
+   "end": 9.88
+  },
+  "flags": {
+   "mistake": "no-rotation"
+  }
+ },
+ "e2al18-basket-bad": {
+  "title": "Mistake: forgetting the basket",
+  "duration": 11.44,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.705,
+   "catch": 1.705,
+   "push": 2.155,
+   "jump": 3.335,
+   "trap": 4.655,
+   "stop": 4.605,
+   "long": 5.655,
+   "long_c": 7.186,
+   "layup": 9.423,
+   "layup_in": 9.823,
+   "gather": 8.825,
+   "end": 11.44
+  },
+  "flags": {
+   "mistake": "safety-jumps"
+  }
+ }
+}

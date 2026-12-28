@@ -1,0 +1,597 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.02,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 4.6,
+  "TP": -5.0
+ },
+ "voice_out": {
+  "I": -16.4,
+  "LRA": 4.2,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "A ball screen at the top. A back screen behind it. Three threats at once.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "The Spain pick and roll, from the defense's side: recognize, talk, choose.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "First, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.7,
+   "gain_db": 1.18,
+   "level_out_rel_db": -1.68
+  },
+  {
+   "text": "Threat one: the ball handler, coming off the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Threat two: the rolling big, diving to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.3
+  },
+  {
+   "text": "Threat three: the back screener. He screens the big's defender, then pops behind the arc.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "The back screen hits the defender who must stop the roll. His teammate must choose: the roller, or the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "One defender cannot guard two actions. The answer must be collective.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.39
+  },
+  {
+   "text": "Recognize it early: a big walks up to screen, a player waits on the weak-side block.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "When he lifts toward the lane, the back screen is coming.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.86
+  },
+  {
+   "text": "Three defenders talk. The ball defender calls the screen, the big's defender calls the coverage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.29
+  },
+  {
+   "text": "The back screener's defender calls the back screen, loud and early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "The low man listens too: he may protect the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.44
+  },
+  {
+   "text": "Option one: drop, with clear rules.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "The big's defender drops early, below the back screen, so it hits nothing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "The ball defender fights over the top and pressures from behind.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "The back screener's defender stays attached, ready for the closeout.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.57
+  },
+  {
+   "text": "The roll is covered. The pop is covered.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.98
+  },
+  {
+   "text": "The limitation: the pull-up jumper.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "Option two: switch the back screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.23
+  },
+  {
+   "text": "The back screener's defender takes the roller. The big steps out to the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "Called early, the new defender gets between the roller and the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.45
+  },
+  {
+   "text": "The big recovers with high hands. No open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "The price: a smaller defender on the roller. Help must come early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.45
+  },
+  {
+   "text": "Option three: switch the entire action.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.83
+  },
+  {
+   "text": "Switch the ball screen, then the back screen. Three defenders, three new assignments.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "Every switch is called. Stay in front of your new man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "It needs similar sizes, quick feet and constant talk.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.65
+  },
+  {
+   "text": "The risk: mismatches everywhere, and one missed call means an open player.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "Option four: pressure the ball. Hedge or blitz the screen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "Two defenders trap the ball. The back screen hits nobody.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.66
+  },
+  {
+   "text": "Behind the trap, four defend three. The back screener's defender sinks to the short roll.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "The pass out goes over the top, and the defense recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "But a quick pass to the short roll beats it. The low man steps up, and the corner opens.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "When the first defenders are occupied, the low man protects the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.64
+  },
+  {
+   "text": "He leaves the corner as the roller turns, not after the catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.01
+  },
+  {
+   "text": "He meets the roller early, outside the restricted area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.09
+  },
+  {
+   "text": "Then he recovers to his shooter with a controlled closeout.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "X-out: the high helper takes the corner, the low man the next pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "A good offense adjusts.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "The slip: the screener leaves early. The big's defender, already low, stays with him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "A late back screen: talk and step around it. No contact, no advantage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.29
+  },
+  {
+   "text": "The short roll: meet him at the free-throw line, before he turns.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "A mismatch post-up: front it, help from the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.82
+  },
+  {
+   "text": "The extra pass: sprint, and close out under control.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.35
+  },
+  {
+   "text": "No communication. The back screen surprises the big's defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "The right way: call it early, and the drop is already low.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Two defenders on the roller. The shooter is left alone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.73
+  },
+  {
+   "text": "The right way: one takes the roll, one stays with the pop.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "After the hedge, nobody tags the roller.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "The right way: tag until the big recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.17
+  },
+  {
+   "text": "Forgetting the shooter. The corner defender helps too far.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "The right way: one step to help, then back to the corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "A wrong switch. Both defenders jump to the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "The right way: the call decides. One goes out, one stays in.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.37
+  },
+  {
+   "text": "Late weak-side help. The roller is already at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.97
+  },
+  {
+   "text": "The right way: the low man leaves early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "An uncontrolled closeout. One fake, and he drives past.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "The right way: short steps, high hands, stay in front.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "So, which coverage?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.7,
+   "gain_db": 2.18,
+   "level_out_rel_db": -1.85
+  },
+  {
+   "text": "Drop, with a rim protector, against a weak pull-up shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Switch the back screen when sizes are similar.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.3
+  },
+  {
+   "text": "Switch everything, with versatile defenders who talk.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.84
+  },
+  {
+   "text": "Hedge or blitz a dangerous ball handler, if your rotations are sharp.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "Weigh the shooters, the roller, the spacing and your communication. No coverage is always right.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "Four possessions, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.86
+  },
+  {
+   "text": "One: drop. Roll and pop covered, a contested pull-up.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.63
+  },
+  {
+   "text": "Two: switch everything. Every call made, no advantage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "Three: blitz. A quick short roll, and the corner three is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "Four: back-screen switch. The roller seals the smaller defender, help is late.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "Recognize it early. Talk. Choose a coverage that all five know. Protect the rim, recover to shooters, defend it together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.67,
+   "gain_db": 0.15,
+   "level_out_rel_db": -1.44
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.2
+  }
+ ],
+ "mix": {
+  "I": -14.7,
+  "LRA": 13.9,
+  "TP": -1.4
+ }
+}

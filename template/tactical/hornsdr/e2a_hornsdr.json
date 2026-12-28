@@ -1,0 +1,1178 @@
+{
+ "schema": "e2a-tactical-play/2-branch",
+ "id": "e2a_hornsdr",
+ "episode": "HORNS: THE DEFENSIVE READ",
+ "status": "CANONICAL (owner brief 2026-12-01 21:41Z). Both branches and every graphic are generated from this file.",
+ "originality": "Original E2A 5v5 HORNS possession; the owner's reference (66 s animation) was used only for the concept.",
+ "coordinates": {
+  "system": "owner",
+  "origin": "centre of the attacking baseline",
+  "x": "negative = LEFT of the overhead (basket at the top)",
+  "y": "metres toward half court",
+  "hoop": [
+   0,
+   1.575,
+   3.05
+  ],
+  "engine_mapping": "engine x = -owner x, engine y = owner y, engine t = owner t + engine_offset_s",
+  "engine_offset_s": 2.0
+ },
+ "players": [
+  {
+   "id": "O1",
+   "team": "O",
+   "role": "Ball handler: central slot, jab left, uses O5's high screen to the right, reads the LOW MAN"
+  },
+  {
+   "id": "O2",
+   "team": "O",
+   "role": "Weak-side (left) corner shooter"
+  },
+  {
+   "id": "O3",
+   "team": "O",
+   "role": "Strong-side (right) corner shooter, keeps X3 attached"
+  },
+  {
+   "id": "O4",
+   "team": "O",
+   "role": "Left elbow big: lifts to the left wing, takes X4 away from the roll"
+  },
+  {
+   "id": "O5",
+   "team": "O",
+   "role": "Right elbow big: high ball screen on X1, rolls to the rim"
+  },
+  {
+   "id": "X1",
+   "team": "X",
+   "guards": "O1",
+   "role": "On-ball defender: over the top of the screen, trails"
+  },
+  {
+   "id": "X2",
+   "team": "X",
+   "guards": "O2",
+   "role": "THE LOW MAN: weak-side corner defender, must choose (stay with O2 / tag the roll)"
+  },
+  {
+   "id": "X3",
+   "team": "X",
+   "guards": "O3",
+   "role": "Strong-side corner defender, stays attached"
+  },
+  {
+   "id": "X4",
+   "team": "X",
+   "guards": "O4",
+   "role": "Guards O4, goes with the lift"
+  },
+  {
+   "id": "X5",
+   "team": "X",
+   "guards": "O5",
+   "role": "Guards the screener: shows high to contain O1, recovers late to the roll"
+  }
+ ],
+ "start": {
+  "O1": [
+   0.0,
+   9.3
+  ],
+  "O4": [
+   -2.45,
+   5.8
+  ],
+  "O5": [
+   2.45,
+   5.8
+  ],
+  "O2": [
+   -6.95,
+   1.0
+  ],
+  "O3": [
+   6.95,
+   1.0
+  ],
+  "X1": [
+   0.0,
+   8.35
+  ],
+  "X4": [
+   -1.95,
+   5.05
+  ],
+  "X5": [
+   1.95,
+   5.05
+  ],
+  "X2": [
+   -4.3,
+   2.3
+  ],
+  "X3": [
+   5.95,
+   1.45
+  ]
+ },
+ "timeline_owner_s": {
+  "k0": 0.0,
+  "jab": 0.0,
+  "o5go": 0.0,
+  "screen": 1.75,
+  "use": 1.8,
+  "o4go": 1.9,
+  "roll": 2.6,
+  "decision": 2.75,
+  "o1stop": 3.9,
+  "end": 7.6
+ },
+ "branches_owner_s": {
+  "roll": {
+   "pickup": 3.65,
+   "rel": 3.8,
+   "catch": 4.22,
+   "lay": 4.65,
+   "make": 5.05
+  },
+  "corner": {
+   "pickup": 3.65,
+   "rel": 4.05,
+   "catch": 5.05,
+   "shot": 5.65,
+   "make": 6.75
+  }
+ },
+ "decision_owner_s": 2.75,
+ "screens": [
+  {
+   "screener": "O5",
+   "on": "X1",
+   "set": 1.75,
+   "release": 2.6,
+   "kind": "high ball screen (HORNS), right hip of X1",
+   "purpose": "frees O1 going right; X1 has to fight over the top and trail"
+  }
+ ],
+ "spots": {
+  "screen": [
+   0.5,
+   8.35
+  ],
+  "hedge": [
+   1.6,
+   8.7
+  ],
+  "o1_stop": [
+   3.55,
+   7.55
+  ],
+  "corner": [
+   -6.95,
+   1.0
+  ]
+ },
+ "moves": {
+  "roll": {
+   "O1": [
+    {
+     "t0": 0.0,
+     "t1": 0.8,
+     "k": "adjust",
+     "path": [
+      [
+       0.0,
+       9.3
+      ],
+      [
+       -0.5,
+       9.45
+      ]
+     ]
+    },
+    {
+     "t0": 1.8,
+     "t1": 3.9,
+     "k": "cut",
+     "path": [
+      [
+       -0.5,
+       9.45
+      ],
+      [
+       0.6,
+       9.55
+      ],
+      [
+       1.8,
+       9.75
+      ],
+      [
+       3.0,
+       9.0
+      ],
+      [
+       3.55,
+       7.55
+      ]
+     ]
+    }
+   ],
+   "X1": [
+    {
+     "t0": 0.15,
+     "t1": 0.85,
+     "k": "shuffle",
+     "path": [
+      [
+       0.0,
+       8.35
+      ],
+      [
+       -0.35,
+       8.45
+      ]
+     ]
+    },
+    {
+     "t0": 1.95,
+     "t1": 3.95,
+     "k": "run",
+     "path": [
+      [
+       -0.35,
+       8.45
+      ],
+      [
+       -0.45,
+       9.2
+      ],
+      [
+       0.3,
+       10.05
+      ],
+      [
+       1.6,
+       10.35
+      ],
+      [
+       2.75,
+       9.6
+      ]
+     ]
+    },
+    {
+     "t0": 4.0,
+     "t1": 4.75,
+     "k": "adjust",
+     "path": [
+      [
+       2.75,
+       9.6
+      ],
+      [
+       2.65,
+       9.1
+      ]
+     ]
+    }
+   ],
+   "O5": [
+    {
+     "t0": 0.0,
+     "t1": 1.75,
+     "k": "cut",
+     "path": [
+      [
+       2.45,
+       5.8
+      ],
+      [
+       1.75,
+       7.4
+      ],
+      [
+       0.5,
+       8.35
+      ]
+     ]
+    },
+    {
+     "t0": 2.6,
+     "t1": 4.85,
+     "k": "cut",
+     "path": [
+      [
+       0.5,
+       8.35
+      ],
+      [
+       0.8,
+       7.1
+      ],
+      [
+       0.9,
+       5.6
+      ],
+      [
+       0.72,
+       4.0
+      ],
+      [
+       0.55,
+       3.2
+      ],
+      [
+       0.42,
+       2.7
+      ]
+     ]
+    }
+   ],
+   "X5": [
+    {
+     "t0": 0.25,
+     "t1": 2.0,
+     "k": "run",
+     "path": [
+      [
+       1.95,
+       5.05
+      ],
+      [
+       1.35,
+       7.1
+      ],
+      [
+       1.6,
+       8.7
+      ]
+     ]
+    },
+    {
+     "t0": 3.5,
+     "t1": 5.3,
+     "k": "run",
+     "path": [
+      [
+       1.6,
+       8.7
+      ],
+      [
+       1.75,
+       6.6
+      ],
+      [
+       1.3,
+       5.05
+      ],
+      [
+       1.05,
+       3.85
+      ]
+     ]
+    }
+   ],
+   "O4": [
+    {
+     "t0": 1.9,
+     "t1": 3.6,
+     "k": "jog",
+     "path": [
+      [
+       -2.45,
+       5.8
+      ],
+      [
+       -3.7,
+       6.75
+      ],
+      [
+       -4.7,
+       7.5
+      ]
+     ]
+    }
+   ],
+   "X4": [
+    {
+     "t0": 2.05,
+     "t1": 3.7,
+     "k": "jog",
+     "path": [
+      [
+       -1.95,
+       5.05
+      ],
+      [
+       -3.1,
+       6.1
+      ],
+      [
+       -3.95,
+       6.75
+      ]
+     ]
+    },
+    {
+     "t0": 4.4,
+     "t1": 5.45,
+     "k": "run",
+     "path": [
+      [
+       -3.95,
+       6.75
+      ],
+      [
+       -3.05,
+       5.75
+      ]
+     ]
+    }
+   ],
+   "X3": [
+    {
+     "t0": 2.2,
+     "t1": 2.9,
+     "k": "adjust",
+     "path": [
+      [
+       5.95,
+       1.45
+      ],
+      [
+       5.6,
+       1.7
+      ]
+     ]
+    },
+    {
+     "t0": 4.4,
+     "t1": 5.45,
+     "k": "run",
+     "path": [
+      [
+       5.6,
+       1.7
+      ],
+      [
+       4.1,
+       2.05
+      ]
+     ]
+    }
+   ],
+   "X2": [
+    {
+     "t0": 2.9,
+     "t1": 3.85,
+     "k": "shuffle",
+     "path": [
+      [
+       -4.3,
+       2.3
+      ],
+      [
+       -5.35,
+       1.75
+      ]
+     ]
+    },
+    {
+     "t0": 4.4,
+     "t1": 5.9,
+     "k": "run",
+     "path": [
+      [
+       -5.35,
+       1.75
+      ],
+      [
+       -3.6,
+       2.25
+      ],
+      [
+       -2.3,
+       2.55
+      ]
+     ]
+    }
+   ]
+  },
+  "corner": {
+   "O1": [
+    {
+     "t0": 0.0,
+     "t1": 0.8,
+     "k": "adjust",
+     "path": [
+      [
+       0.0,
+       9.3
+      ],
+      [
+       -0.5,
+       9.45
+      ]
+     ]
+    },
+    {
+     "t0": 1.8,
+     "t1": 3.9,
+     "k": "cut",
+     "path": [
+      [
+       -0.5,
+       9.45
+      ],
+      [
+       0.6,
+       9.55
+      ],
+      [
+       1.8,
+       9.75
+      ],
+      [
+       3.0,
+       9.0
+      ],
+      [
+       3.55,
+       7.55
+      ]
+     ]
+    }
+   ],
+   "X1": [
+    {
+     "t0": 0.15,
+     "t1": 0.85,
+     "k": "shuffle",
+     "path": [
+      [
+       0.0,
+       8.35
+      ],
+      [
+       -0.35,
+       8.45
+      ]
+     ]
+    },
+    {
+     "t0": 1.95,
+     "t1": 3.95,
+     "k": "run",
+     "path": [
+      [
+       -0.35,
+       8.45
+      ],
+      [
+       -0.45,
+       9.2
+      ],
+      [
+       0.3,
+       10.05
+      ],
+      [
+       1.6,
+       10.35
+      ],
+      [
+       2.75,
+       9.6
+      ]
+     ]
+    },
+    {
+     "t0": 4.25,
+     "t1": 5.0,
+     "k": "adjust",
+     "path": [
+      [
+       2.75,
+       9.6
+      ],
+      [
+       2.65,
+       9.1
+      ]
+     ]
+    }
+   ],
+   "O5": [
+    {
+     "t0": 0.0,
+     "t1": 1.75,
+     "k": "cut",
+     "path": [
+      [
+       2.45,
+       5.8
+      ],
+      [
+       1.75,
+       7.4
+      ],
+      [
+       0.5,
+       8.35
+      ]
+     ]
+    },
+    {
+     "t0": 2.6,
+     "t1": 4.85,
+     "k": "cut",
+     "path": [
+      [
+       0.5,
+       8.35
+      ],
+      [
+       0.8,
+       7.1
+      ],
+      [
+       0.9,
+       5.6
+      ],
+      [
+       0.72,
+       4.0
+      ],
+      [
+       0.55,
+       3.2
+      ],
+      [
+       0.42,
+       2.7
+      ]
+     ]
+    }
+   ],
+   "X5": [
+    {
+     "t0": 0.25,
+     "t1": 2.0,
+     "k": "run",
+     "path": [
+      [
+       1.95,
+       5.05
+      ],
+      [
+       1.35,
+       7.1
+      ],
+      [
+       1.6,
+       8.7
+      ]
+     ]
+    },
+    {
+     "t0": 3.9,
+     "t1": 5.4,
+     "k": "run",
+     "path": [
+      [
+       1.6,
+       8.7
+      ],
+      [
+       1.4,
+       7.6
+      ],
+      [
+       1.2,
+       5.6
+      ]
+     ]
+    }
+   ],
+   "O4": [
+    {
+     "t0": 1.9,
+     "t1": 3.6,
+     "k": "jog",
+     "path": [
+      [
+       -2.45,
+       5.8
+      ],
+      [
+       -3.7,
+       6.75
+      ],
+      [
+       -4.7,
+       7.5
+      ]
+     ]
+    },
+    {
+     "t0": 4.9,
+     "t1": 5.65,
+     "k": "adjust",
+     "path": [
+      [
+       -4.7,
+       7.5
+      ],
+      [
+       -4.95,
+       7.35
+      ]
+     ]
+    }
+   ],
+   "X4": [
+    {
+     "t0": 2.05,
+     "t1": 3.7,
+     "k": "jog",
+     "path": [
+      [
+       -1.95,
+       5.05
+      ],
+      [
+       -3.1,
+       6.1
+      ],
+      [
+       -3.95,
+       6.75
+      ]
+     ]
+    },
+    {
+     "t0": 4.3,
+     "t1": 5.05,
+     "k": "adjust",
+     "path": [
+      [
+       -3.95,
+       6.75
+      ],
+      [
+       -4.25,
+       6.45
+      ]
+     ]
+    }
+   ],
+   "X3": [
+    {
+     "t0": 2.2,
+     "t1": 2.9,
+     "k": "adjust",
+     "path": [
+      [
+       5.95,
+       1.45
+      ],
+      [
+       5.6,
+       1.7
+      ]
+     ]
+    }
+   ],
+   "X2": [
+    {
+     "t0": 2.75,
+     "t1": 4.28,
+     "k": "run",
+     "path": [
+      [
+       -4.3,
+       2.3
+      ],
+      [
+       -2.4,
+       3.05
+      ],
+      [
+       -0.95,
+       3.55
+      ]
+     ]
+    },
+    {
+     "t0": 4.3,
+     "t1": 6.35,
+     "k": "closeout",
+     "path": [
+      [
+       -0.95,
+       3.55
+      ],
+      [
+       -3.6,
+       2.45
+      ],
+      [
+       -5.85,
+       1.45
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "move_peaks": {
+  "roll O1 0.00-0.80 adjust": {
+   "len_m": 0.522,
+   "peak_mps": 1.223,
+   "min_T": 0.709
+  },
+  "roll O1 1.80-3.90 cut": {
+   "len_m": 5.2,
+   "peak_mps": 4.643,
+   "min_T": 2.071
+  },
+  "roll X1 0.15-0.85 shuffle": {
+   "len_m": 0.364,
+   "peak_mps": 0.975,
+   "min_T": 0.513
+  },
+  "roll X1 1.95-3.95 run": {
+   "len_m": 4.455,
+   "peak_mps": 4.176,
+   "min_T": 1.69
+  },
+  "roll X1 4.00-4.75 adjust": {
+   "len_m": 0.51,
+   "peak_mps": 1.275,
+   "min_T": 0.7
+  },
+  "roll O5 0.00-1.75 cut": {
+   "len_m": 3.293,
+   "peak_mps": 3.528,
+   "min_T": 1.648
+  },
+  "roll O5 2.60-4.85 cut": {
+   "len_m": 5.727,
+   "peak_mps": 4.772,
+   "min_T": 2.173
+  },
+  "roll X5 0.25-2.00 run": {
+   "len_m": 3.738,
+   "peak_mps": 4.005,
+   "min_T": 1.548
+  },
+  "roll X5 3.50-5.30 run": {
+   "len_m": 4.933,
+   "peak_mps": 5.139,
+   "min_T": 1.779
+  },
+  "roll O4 1.90-3.60 jog": {
+   "len_m": 2.82,
+   "peak_mps": 3.11,
+   "min_T": 1.652
+  },
+  "roll X4 2.05-3.70 jog": {
+   "len_m": 2.627,
+   "peak_mps": 2.985,
+   "min_T": 1.59
+  },
+  "roll X4 4.40-5.45 run": {
+   "len_m": 1.345,
+   "peak_mps": 2.402,
+   "min_T": 0.929
+  },
+  "roll X3 2.20-2.90 adjust": {
+   "len_m": 0.43,
+   "peak_mps": 1.152,
+   "min_T": 0.643
+  },
+  "roll X3 4.40-5.45 run": {
+   "len_m": 1.54,
+   "peak_mps": 2.751,
+   "min_T": 0.994
+  },
+  "roll X2 2.90-3.85 shuffle": {
+   "len_m": 1.185,
+   "peak_mps": 2.339,
+   "min_T": 0.926
+  },
+  "roll X2 4.40-5.90 run": {
+   "len_m": 3.154,
+   "peak_mps": 3.942,
+   "min_T": 1.422
+  },
+  "corner O1 0.00-0.80 adjust": {
+   "len_m": 0.522,
+   "peak_mps": 1.223,
+   "min_T": 0.709
+  },
+  "corner O1 1.80-3.90 cut": {
+   "len_m": 5.2,
+   "peak_mps": 4.643,
+   "min_T": 2.071
+  },
+  "corner X1 0.15-0.85 shuffle": {
+   "len_m": 0.364,
+   "peak_mps": 0.975,
+   "min_T": 0.513
+  },
+  "corner X1 1.95-3.95 run": {
+   "len_m": 4.455,
+   "peak_mps": 4.176,
+   "min_T": 1.69
+  },
+  "corner X1 4.25-5.00 adjust": {
+   "len_m": 0.51,
+   "peak_mps": 1.275,
+   "min_T": 0.7
+  },
+  "corner O5 0.00-1.75 cut": {
+   "len_m": 3.293,
+   "peak_mps": 3.528,
+   "min_T": 1.648
+  },
+  "corner O5 2.60-4.85 cut": {
+   "len_m": 5.727,
+   "peak_mps": 4.772,
+   "min_T": 2.173
+  },
+  "corner X5 0.25-2.00 run": {
+   "len_m": 3.738,
+   "peak_mps": 4.005,
+   "min_T": 1.548
+  },
+  "corner X5 3.90-5.40 run": {
+   "len_m": 3.127,
+   "peak_mps": 3.909,
+   "min_T": 1.416
+  },
+  "corner O4 1.90-3.60 jog": {
+   "len_m": 2.82,
+   "peak_mps": 3.11,
+   "min_T": 1.652
+  },
+  "corner O4 4.90-5.65 adjust": {
+   "len_m": 0.292,
+   "peak_mps": 0.729,
+   "min_T": 0.53
+  },
+  "corner X4 2.05-3.70 jog": {
+   "len_m": 2.627,
+   "peak_mps": 2.985,
+   "min_T": 1.59
+  },
+  "corner X4 4.30-5.05 adjust": {
+   "len_m": 0.424,
+   "peak_mps": 1.061,
+   "min_T": 0.639
+  },
+  "corner X3 2.20-2.90 adjust": {
+   "len_m": 0.43,
+   "peak_mps": 1.152,
+   "min_T": 0.643
+  },
+  "corner X2 2.75-4.28 run": {
+   "len_m": 3.576,
+   "peak_mps": 4.383,
+   "min_T": 1.515
+  },
+  "corner X2 4.30-6.35 closeout": {
+   "len_m": 5.331,
+   "peak_mps": 5.134,
+   "min_T": 2.019
+  }
+ },
+ "defensive_causes": {
+  "X1": [
+   {
+    "t": -2.0,
+    "cause": "set: on the ball, between O1 and the rim"
+   },
+   {
+    "t": 0.0,
+    "cause": "O1 jabs left: X1 mirrors him"
+   },
+   {
+    "t": 1.8,
+    "cause": "O1 uses the screen to the right: X1 fights OVER the top and trails"
+   },
+   {
+    "t": 3.8,
+    "cause": "the ball leaves O1 (pocket pass): X1 stops and sinks"
+   },
+   {
+    "t": 4.05,
+    "cause": "the ball leaves O1 (skip): X1 stops and sinks"
+   }
+  ],
+  "X5": [
+   {
+    "t": -2.0,
+    "cause": "set: lane side of O5 at the right elbow"
+   },
+   {
+    "t": 0.0,
+    "cause": "O5 walks up to screen: X5 follows him up and shows (hedges) in O1's path to contain the drive"
+   },
+   {
+    "t": 2.6,
+    "cause": "O5 rolls behind him: X5 has to recover from the hedge (late)"
+   }
+  ],
+  "X4": [
+   {
+    "t": -2.0,
+    "cause": "set: lane side of O4 at the left elbow"
+   },
+   {
+    "t": 1.9,
+    "cause": "O4 lifts to the left wing: X4 goes with him (cannot help on the roll)"
+   },
+   {
+    "t": 4.05,
+    "cause": "the skip pass is in the air: X4 squares up to O4"
+   },
+   {
+    "t": 4.22,
+    "cause": "O5 catches at the rim: X4 sinks late"
+   }
+  ],
+  "X3": [
+   {
+    "t": -2.0,
+    "cause": "set: attached to the strong-side corner shooter"
+   },
+   {
+    "t": 1.8,
+    "cause": "O1 drives to his side: X3 shades a step toward the ball, still attached to O3"
+   },
+   {
+    "t": 4.22,
+    "cause": "O5 catches at the rim: X3 sinks late"
+   }
+  ],
+  "X2": [
+   {
+    "t": -2.0,
+    "cause": "set: the LOW MAN, sagged off the weak-side corner on the split line"
+   },
+   {
+    "t": 2.6,
+    "cause": "O5 starts the roll: X2 must decide (stay with O2 or tag the roller)"
+   },
+   {
+    "t": 4.05,
+    "cause": "the skip pass leaves O1: X2 closes out to the corner (late)"
+   },
+   {
+    "t": 4.22,
+    "cause": "O5 catches at the rim: X2 rotates late"
+   }
+  ]
+ },
+ "ball_events_engine_s": {
+  "roll": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0,
+    "to": 5.65,
+    "dribble": true,
+    "hand": 1
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 5.65,
+    "to": 5.8
+   },
+   {
+    "type": "pass",
+    "from": "O1",
+    "to": "O5",
+    "t0": 5.8,
+    "t1": 6.22,
+    "style": "bounce",
+    "lead": true,
+    "eyes": 0.15
+   },
+   {
+    "type": "hold",
+    "player": "O5",
+    "from": 6.22,
+    "to": 6.65
+   },
+   {
+    "type": "layup",
+    "player": "O5",
+    "t0": 6.65,
+    "t1": 7.05,
+    "make": true,
+    "hand": 1,
+    "H": 0.42,
+    "glass": [
+     -0.27,
+     3.42
+    ]
+   }
+  ],
+  "corner": [
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 0,
+    "to": 5.65,
+    "dribble": true,
+    "hand": 1
+   },
+   {
+    "type": "hold",
+    "player": "O1",
+    "from": 5.65,
+    "to": 6.05
+   },
+   {
+    "type": "pass",
+    "from": "O1",
+    "to": "O2",
+    "t0": 6.05,
+    "t1": 7.05,
+    "style": "overhead",
+    "arc": 3.4,
+    "eyes": 0.25
+   },
+   {
+    "type": "hold",
+    "player": "O2",
+    "from": 7.05,
+    "to": 7.65
+   },
+   {
+    "type": "shot",
+    "player": "O2",
+    "t0": 7.65,
+    "t1": 8.75,
+    "make": true,
+    "side": 1
+   }
+  ]
+ },
+ "reads": {
+  "roll": {
+   "defense": "X2 STAYS with O2",
+   "answer": "pocket (bounce) pass to the rolling O5, layup"
+  },
+  "corner": {
+   "defense": "X2 TAGS the roll",
+   "answer": "skip (overhead) pass to O2 in the weak-side corner, catch and shoot"
+  }
+ },
+ "honesty": "One actionable read from one HORNS entry (high screen, X5 shows, weak side emptied by O4's lift). Other coverages (drop, switch, ice, X3 tagging) change the read; not a universal HORNS rule."
+}

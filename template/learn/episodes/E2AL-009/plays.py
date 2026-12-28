@@ -176,7 +176,9 @@ def middle(pid, title, mode):
     path = ((4.7, 6.95), (3.85, 6.35), (3.1, 5.4), (2.65, 4.6))
     if mode in ('late', 'deep'):
         path = ((4.7, 6.95), (3.75, 6.2), (2.8, 4.95), (1.95, 3.75))
-    end = drive_middle(p, path=path, **({'gap': 2.0 if mode == 'late' else 1.05, 'lag': 0.3} if mode in ('late', 'deep') else {}))
+    if mode == 'deep2':
+        path = ((4.7, 6.95), (3.65, 6.15), (2.55, 4.75), (1.65, 3.45))
+    end = drive_middle(p, path=path, **({'gap': 2.0 if mode == 'late' else 1.05, 'lag': 0.3} if mode in ('late', 'deep', 'deep2') else {}))
     if mode == 'late':
         p.move('X1', 2.0, [(1.45, 4.9)], 'run', tag='helps too late')
         p.move('X4', 1.2, [(-0.6, 2.45)], 'shuffle', tag='holds the rim')
@@ -199,6 +201,39 @@ def middle(pid, title, mode):
         p.move('X4', t + 0.3, [(-2.9, 4.8)], 'run', tag='rotates to the open wing')
         p.guard('X4', 'O3', t + 1.2)
         return reg(p, end=c + 1.5)
+    if mode == 'deep2':
+        # V3 (corrections batch 01, audit 009-03): the drive BEATS the gap help and gets deep. The low man steps up and
+        # protects the rim, the weak side rotates down behind him; kick-out to the weak side: the nearest defender closes
+        # out under control, the next one (the low man, X-out logic) takes the next pass.
+        p.move('X1', 0.95, [(2.55, 6.0)], 'shuffle', tag='gap help: steps in')
+        p.mark('help', 0.95)
+        p.call(0.95, 'X1', 'HELP!')
+        p.move('X1', 1.55, [(1.6, 6.45)], 'run', tag='beaten by the drive, sinks to the nail')
+        p.mark('beat', 1.45)
+        p.move('X4', 1.3, [(0.85, 2.7)], 'run', tag='low man steps up: protects the rim')
+        p.guard('X4', 'O2', 2.0)
+        p.call(1.3, 'X4', 'BALL!')
+        p.mark('lowman', 1.3)
+        p.move('X3', 1.45, [(-1.85, 2.55)], 'run', tag='weak side rotates down behind him')
+        p.call(1.55, 'X3', 'GOT BOTTOM!')
+        p.mark('rotate', 1.45)
+        p.move('X5', 1.3, [(5.95, 2.0)], 'adjust', tag='ball-side corner stays home')
+        t = r3(end + 0.2)
+        c = p.pass_('O2', 'O4', t, style='overhead', arc=4.2, mark='kick')
+        closeout(p, 'X3', t + 0.05, (-5.85, 1.75), chop=1.3)
+        p.guard('X3', 'O4', t)
+        p.move('X2', t + 0.2, [(2.35, 2.6), (1.05, 2.7)], 'shuffle', tag='takes the driver back')
+        p.guard('X2', 'O2', t + 0.1)
+        p.move('X4', t + 0.3, [(-3.6, 5.2)], 'run', tag='next one: takes the next pass')
+        p.call(t + 0.35, 'X4', 'GOT WING!')
+        p.move('X1', t + 0.25, [(0.3, 7.9)], 'shuffle', tag='back to his man')
+        p.guard('X4', 'O3', t + 1.2)
+        t2 = r3(c + 1.15)
+        c2 = p.pass_('O4', 'O3', t2, mark='swing')
+        p.move('X4', max(t2 + 0.05, p.m['X4'].t + 0.02), [(-4.55, 5.95)], 'adjust', tag='closeout under control: chop steps')
+        p.move('X3', t2 + 0.15, [(-4.6, 3.1)], 'shuffle', tag='jump to the ball')
+        p.mark('covered', c2)
+        return reg(p, end=c2 + 1.4)
     # commit / norecover
     p.move('X1', 1.0, [(1.8, 4.6)], 'run', tag='commits: stops the ball')
     p.mark('help', 1.0)
@@ -435,6 +470,7 @@ if __name__ == '__main__':
     middle('e2al9-mid-early', 'E2AL-009 help too early: open three', 'early')
     middle('e2al9-mid-late', 'E2AL-009 help too late: pull-up in the lane', 'late')
     middle('e2al9-mid-deep', 'E2AL-009 low man meets the middle drive, rotation down', 'deep')
+    middle('e2al9-mid-deep2', 'E2AL-009 deep middle drive: beats the gap help, low man protects the rim, weak side rotates, closeout and next pass', 'deep2')
     middle('e2al9-m-norecover', 'E2AL-009 mistake: helps and stays', 'norecover')
     closeouts('e2al9-close-good', 'E2AL-009 controlled closeout', True)
     closeouts('e2al9-close-bad', 'E2AL-009 uncontrolled closeout: drive, next pass open', False)

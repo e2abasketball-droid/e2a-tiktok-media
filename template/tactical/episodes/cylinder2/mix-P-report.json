@@ -1,0 +1,101 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.89,
+ "voice_in": {
+  "I": -24.3,
+  "LRA": 6.5,
+  "TP": -5.3
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 6.2,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Same drive. Two different calls. Can you spot the difference?",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -19.94,
+   "gain_db": 0.54,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "Every player has an invisible cylinder: the space they're entitled to.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Watch the defender. Legal position. Straight up.",
+   "phase": "C",
+   "target_off": 0.0,
+   "level_in_db": -19.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.95
+  },
+  {
+   "text": "In this example, that contact isn't a defensive foul.",
+   "phase": "C",
+   "target_off": 0.5,
+   "level_in_db": -18.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.54
+  },
+  {
+   "text": "Now watch the same drive again.",
+   "phase": "D",
+   "target_off": 0.0,
+   "level_in_db": -19.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.66
+  },
+  {
+   "text": "This time, he leans forward and hits the shooter's arm.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -17.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.04
+  },
+  {
+   "text": "That's illegal contact. Defensive foul.",
+   "phase": "D",
+   "target_off": 1.5,
+   "level_in_db": -19.04,
+   "gain_db": 0.15,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "See the difference?",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.78
+  },
+  {
+   "text": "It's not about the contact. It's about legal position, movement, and who causes illegal contact.",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -18.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "That's Basketball IQ.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 6.3,
+  "TP": -1.5
+ }
+}

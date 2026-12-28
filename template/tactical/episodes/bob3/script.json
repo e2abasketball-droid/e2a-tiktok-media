@@ -1,0 +1,16 @@
+{"episode": "E2A Basketball IQ: Baseline Out-of-Bounds, one action, three reads (bob3)", "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "hooks_considered": {
+   "A": "STOP wasting your baseline inbounds. This one set gives you three ways to score.",
+   "B": "The most dangerous player in this inbound isn't the first cutter.",
+   "chosen": "A for the main Reel (brief's recommended hook + the verified promise: three reads). B for the trial (same take, recorded at the end): it is true here because five, the screener, scores the last read."},
+ "lines": [["tag:urgent, punchy", "STOP wasting your baseline inbounds."],
+           ["tag:intriguing, confident", "This one set gives you three ways to score."],
+           ["tag:quick, clear", "Ball on the left. Five sets a back screen for two."],
+           ["tag:confident, clear", "If his defender gets caught... two is open at the rim."],
+           ["tag:measured, building suspense", "If not, two clears through. Four and five screen back to back... and one comes flying off them."],
+           ["tag:excited, energetic reveal", "Wide open on the wing!"],
+           ["tag:low, building suspense", "But if five's defender switches out to stop the shot..."],
+           ["tag:excited, energetic reveal", "five keeps going. Nobody's left at the rim!"],
+           ["tag:calm, slower teaching", "Every screen here creates a second threat."],
+           ["tag:punchy", "Run it. Read it. Save it for your next game."],
+           ["tag:urgent, intriguing", "The most dangerous player in this inbound isn't the first cutter."]]}

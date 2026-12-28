@@ -1,0 +1,89 @@
+{
+"duration": 50.8667,
+"at": {
+"hook": 0.0,
+"intro1": 4.0667,
+"intro2": 8.4333,
+"action": 11.8,
+"decision": 16.1333,
+"readA1": 19.3667,
+"readA2": 22.5333,
+"readB1": 24.9,
+"readB2": 28.7667,
+"readB3": 31.9667,
+"lesson1": 34.0,
+"lesson2": 36.7333,
+"close1": 40.8333,
+"close2": 42.7667,
+"close3": 45.6
+},
+"dur": {
+"hook": 4.067,
+"intro1": 4.367,
+"intro2": 3.367,
+"action": 4.333,
+"decision": 3.233,
+"readA1": 3.167,
+"readA2": 2.367,
+"readB1": 3.867,
+"readB2": 3.2,
+"readB3": 2.033,
+"lesson1": 2.733,
+"lesson2": 4.1,
+"close1": 1.933,
+"close2": 2.833,
+"close3": 5.267
+},
+"report": {
+"gates": {
+"hook_x2_home": [
+1.4,
+3.567
+],
+"setup_horns_set": [
+0.0,
+4.367
+],
+"action_x1_trails": [
+2.433,
+4.3
+],
+"action_o5_rolling": [
+3.704,
+4.3
+],
+"readA_stays": [
+0.704,
+3.167
+],
+"readA_roll_window": [
+2.667,
+3.167
+],
+"readA_x2_stays_commit": [
+2.6,
+3.167
+],
+"readB_x2_left_corner": [
+1.2,
+3.867
+],
+"readB_corner_open": [
+2.233,
+3.867
+],
+"readB_x2_tag": [
+0.867,
+2.8
+],
+"readB2_corner_open": [
+0.0,
+3.2
+]
+},
+"action_trails_late_by": 0.309,
+"readA_window_from": 2.667,
+"readB_left_corner_from": 1.2,
+"readB_corner_from": 2.233
+}
+}

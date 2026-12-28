@@ -179,8 +179,18 @@ class PBPlay(PressPlay):
         ball, so no defender stands still while the ball is live (validator 'defence active')"""
         for x in ['X1', 'X2', 'X3', 'X4', 'X5']:
             mv = self.m[x]
-            out = [mv.wp[0]]
-            for a, b in zip(mv.wp, mv.wp[1:]):
+            # opt-in (self.alive_merge, E2AL-026 pb122): a run of standing keys (e.g. the dense keys keep_safety adds) is ONE
+            # pause: collapse it first, otherwise every 0.2 s segment is shorter than `gap` and the pause is never shuffled.
+            # Off by default so E2AL-006 / 011 plays regenerate byte-identical.
+            wp = [mv.wp[0]]
+            for q, k_ in enumerate(mv.wp[1:], 1):
+                nxt = mv.wp[q + 1] if q + 1 < len(mv.wp) else None
+                same = lambda u, v: abs(u[1] - v[1]) < 0.005 and abs(u[2] - v[2]) < 0.005
+                if getattr(self, 'alive_merge', False) and nxt is not None and same(wp[-1], k_) and same(k_, nxt):
+                    continue
+                wp.append(k_)
+            out = [wp[0]]
+            for a, b in zip(wp, wp[1:]):
                 dt = b[0] - a[0]
                 still = abs(a[1] - b[1]) < 0.03 and abs(a[2] - b[2]) < 0.03
                 if dt > gap and still:
@@ -197,7 +207,7 @@ class PBPlay(PressPlay):
                         k = amp * (1 if i % 2 else -0.6)
                         ok = None
                         dirs = ((vx / L, vy / L), (-vy / L, vx / L), (vy / L, -vx / L))   # towards the ball, else sideways
-                        if x == 'X5':                                  # the safety mirrors the ball sideways, stays deep
+                        if x == (getattr(self, 'safety', None) or 'X5'):  # the safety mirrors the ball sideways, stays deep
                             dirs = ((1.0 if vx >= 0 else -1.0, 0.0), (-1.0 if vx >= 0 else 1.0, 0.0))
                         for ux, uy in dirs:
                             nx = max(-7.1, min(7.1, a[1] + ux * k))
@@ -239,13 +249,13 @@ class PBPlay(PressPlay):
         self.keep_safety()
         return E
 
-    def keep_safety(self, margin=1.0, vmax=5.0, step=0.04, soft=0.5):
+    def keep_safety(self, margin=1.0, vmax=5.0, step=0.04, soft=0.5, pid='X5', t0=0.0):
         """E2AL-005 rule 'safety deep' seen from the offence: D5 keeps every attacker (and every other defender) in front of
         him, `margin` m deeper, until the press is beaten (marks 'long' / 'broken' / 'beat') or the ball reaches the
         frontcourt. A slope-limited, smoothed ceiling is built from that rule and D5's down-court coordinate becomes the
         soft minimum of his own track and the ceiling (no kinks); x is unchanged. Untouched when the rule already holds."""
         stop = min([self.marks[k] for k in ('long', 'broken', 'beat') if k in self.marks] + [self.END])
-        mv = self.m['X5']
+        mv = self.m[pid]
         ts = [i * step for i in range(int(self.END / step) + 1)]
         if ts[-1] < self.END - 1e-6:
             ts.append(self.END)
@@ -256,10 +266,10 @@ class PBPlay(PressPlay):
             h = self.holder_at(t)
             if h and h.startswith('O') and self.pos(h, t)[1] < 14.0:
                 live = False
-            if t > stop or not live:
+            if t > stop or not live or t < t0:      # t0: the rule applies from t0 (a safety that takes over later)
                 req.append(60.0)
                 continue
-            ys = [self.pos(o, t)[1] for o in ['O1', 'O2', 'O3', 'O4', 'O5']] + [self.pos(x, t)[1] for x in ['X1', 'X2', 'X3', 'X4']]
+            ys = [self.pos(o, t)[1] for o in ['O1', 'O2', 'O3', 'O4', 'O5']] + [self.pos(x, t)[1] for x in ['X1', 'X2', 'X3', 'X4', 'X5'] if x != pid]
             req.append(min(ys) - margin)
         if all(o[1] <= r - soft for o, r in zip(orig, req)):
             return
@@ -293,7 +303,7 @@ class PBPlay(PressPlay):
                 if env_at(t) - oy < 6 * soft:
                     keys.append([R4(t), R4(a[1] + (b[1] - a[1]) * u), R4(smin(oy, env_at(t)))])
         mv.wp = keys
-        self.pb.setdefault('notes', []).append('keep_safety: D5 kept %.1f m deeper than the deepest attacker until %.2f s' % (margin, stop))
+        self.pb.setdefault('notes', []).append('keep_safety: %s kept %.1f m deeper than the deepest attacker until %.2f s' % (pid, margin, stop))
 
     def to_dict(self):
         d = super().to_dict()

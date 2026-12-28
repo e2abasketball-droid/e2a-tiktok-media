@@ -1,0 +1,120 @@
+{
+ "passed": 19,
+ "failed": 0,
+ "results": [
+  {
+   "play": "tsfw-extra",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "zone 2-1-2: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "6.01 m/s (O1@7.49)"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "15.6 m/s² (X2@9.76)"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.64 m (O5-X2@9.38)"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "11.5 m/s"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.43 m (X3@9.65)"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "11.5 m/s over 5.8 m"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride)",
+   "ok": true,
+   "value": "2.40 m/s"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "pass O3→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.29 m (X5@10.59)"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "pass O3→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "7.8 m/s over 2.3 m"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "pass O3→O5: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride)",
+   "ok": true,
+   "value": "2.21 m/s"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "O5 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "0.75 m"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "O5 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "1.86 m"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "O2 screen 5.97–8.45s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  },
+  {
+   "play": "tsfw-extra",
+   "check": "O5 screen 5.97–8.7s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  }
+ ]
+}

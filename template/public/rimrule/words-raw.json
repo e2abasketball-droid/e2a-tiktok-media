@@ -1,0 +1,340 @@
+{
+ "source": "ElevenLabs gen b12XviKmrCV1PtY4tuVm (flow k2fcnh9sxgha68YSl83y), alignment returned with the take",
+ "words": [
+  {
+   "text": "This",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "text": "is",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "text": "LEGAL",
+   "start": 0.64,
+   "end": 1.04
+  },
+  {
+   "text": "in",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "text": "the",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "text": "EuroLeague...",
+   "start": 1.36,
+   "end": 2.24
+  },
+  {
+   "text": "but",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "text": "ILLEGAL",
+   "start": 2.72,
+   "end": 3.28
+  },
+  {
+   "text": "in",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "text": "the",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "text": "NBA!",
+   "start": 3.76,
+   "end": 4.48
+  },
+  {
+   "text": "Watch",
+   "start": 4.801,
+   "end": 5.041
+  },
+  {
+   "text": "closely.",
+   "start": 5.121,
+   "end": 6.054
+  },
+  {
+   "text": "The",
+   "start": 6.108,
+   "end": 6.161
+  },
+  {
+   "text": "shot",
+   "start": 6.281,
+   "end": 6.401
+  },
+  {
+   "text": "hits",
+   "start": 6.481,
+   "end": 6.641
+  },
+  {
+   "text": "the",
+   "start": 6.721,
+   "end": 6.801
+  },
+  {
+   "text": "rim...",
+   "start": 6.881,
+   "end": 7.401
+  },
+  {
+   "text": "and",
+   "start": 7.441,
+   "end": 7.681
+  },
+  {
+   "text": "bounces",
+   "start": 7.721,
+   "end": 8.241
+  },
+  {
+   "text": "straight",
+   "start": 8.321,
+   "end": 8.641
+  },
+  {
+   "text": "up.",
+   "start": 8.801,
+   "end": 9.161
+  },
+  {
+   "text": "In",
+   "start": 9.441,
+   "end": 9.521
+  },
+  {
+   "text": "the",
+   "start": 9.601,
+   "end": 9.681
+  },
+  {
+   "text": "EuroLeague,",
+   "start": 9.881,
+   "end": 10.561
+  },
+  {
+   "text": "once",
+   "start": 10.641,
+   "end": 10.801
+  },
+  {
+   "text": "the",
+   "start": 10.881,
+   "end": 10.961
+  },
+  {
+   "text": "ball",
+   "start": 11.081,
+   "end": 11.201
+  },
+  {
+   "text": "has",
+   "start": 11.281,
+   "end": 11.521
+  },
+  {
+   "text": "touched",
+   "start": 11.561,
+   "end": 11.841
+  },
+  {
+   "text": "the",
+   "start": 11.921,
+   "end": 12.001
+  },
+  {
+   "text": "rim,",
+   "start": 12.121,
+   "end": 12.401
+  },
+  {
+   "text": "this",
+   "start": 12.481,
+   "end": 12.721
+  },
+  {
+   "text": "play",
+   "start": 12.881,
+   "end": 13.041
+  },
+  {
+   "text": "can",
+   "start": 13.121,
+   "end": 13.201
+  },
+  {
+   "text": "be",
+   "start": 13.241,
+   "end": 13.281
+  },
+  {
+   "text": "LEGAL.",
+   "start": 13.441,
+   "end": 14.092
+  },
+  {
+   "text": "But",
+   "start": 14.214,
+   "end": 14.241
+  },
+  {
+   "text": "in",
+   "start": 14.281,
+   "end": 14.321
+  },
+  {
+   "text": "the",
+   "start": 14.401,
+   "end": 14.481
+  },
+  {
+   "text": "NBA,",
+   "start": 14.561,
+   "end": 15.308
+  },
+  {
+   "text": "there's",
+   "start": 15.334,
+   "end": 15.441
+  },
+  {
+   "text": "an",
+   "start": 15.481,
+   "end": 15.521
+  },
+  {
+   "text": "imaginary",
+   "start": 15.721,
+   "end": 16.321
+  },
+  {
+   "text": "CYLINDER",
+   "start": 16.401,
+   "end": 16.881
+  },
+  {
+   "text": "directly",
+   "start": 17.121,
+   "end": 17.521
+  },
+  {
+   "text": "above",
+   "start": 17.601,
+   "end": 17.761
+  },
+  {
+   "text": "the",
+   "start": 17.841,
+   "end": 17.921
+  },
+  {
+   "text": "basket.",
+   "start": 18.201,
+   "end": 18.721
+  },
+  {
+   "text": "Touch",
+   "start": 18.801,
+   "end": 18.961
+  },
+  {
+   "text": "the",
+   "start": 19.041,
+   "end": 19.121
+  },
+  {
+   "text": "ball",
+   "start": 19.281,
+   "end": 19.441
+  },
+  {
+   "text": "inside",
+   "start": 19.521,
+   "end": 20.001
+  },
+  {
+   "text": "that",
+   "start": 20.081,
+   "end": 20.161
+  },
+  {
+   "text": "cylinder...",
+   "start": 20.241,
+   "end": 20.828
+  },
+  {
+   "text": "and",
+   "start": 20.854,
+   "end": 20.881
+  },
+  {
+   "text": "it's",
+   "start": 20.961,
+   "end": 21.201
+  },
+  {
+   "text": "basket",
+   "start": 21.401,
+   "end": 21.601
+  },
+  {
+   "text": "INTERFERENCE.",
+   "start": 21.761,
+   "end": 22.721
+  },
+  {
+   "text": "Same",
+   "start": 22.801,
+   "end": 22.961
+  },
+  {
+   "text": "play.",
+   "start": 23.041,
+   "end": 23.521
+  },
+  {
+   "text": "Different",
+   "start": 23.681,
+   "end": 23.841
+  },
+  {
+   "text": "rules.",
+   "start": 23.921,
+   "end": 24.561
+  },
+  {
+   "text": "Did",
+   "start": 24.698,
+   "end": 24.721
+  },
+  {
+   "text": "you",
+   "start": 24.761,
+   "end": 24.801
+  },
+  {
+   "text": "know",
+   "start": 24.881,
+   "end": 25.041
+  },
+  {
+   "text": "that?",
+   "start": 25.121,
+   "end": 25.601
+  }
+ ]
+}

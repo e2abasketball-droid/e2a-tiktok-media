@@ -1,0 +1,204 @@
+{
+ "e2al17-bd": {
+  "title": "E2AL-017 denied wing: backdoor cut",
+  "duration": 5.183,
+  "marks": {
+   "start": 0.0,
+   "angle": 0.35,
+   "up": 0.3,
+   "cut": 1.2,
+   "p_bd": 1.9,
+   "p_bd_c": 2.665,
+   "layup": 3.583,
+   "layup_in": 3.983,
+   "gather": 2.985,
+   "end": 5.183
+  }
+ },
+ "e2al17-gng": {
+  "title": "E2AL-017 pass and cut: give and go",
+  "duration": 6.54,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "head": 0.85,
+   "cut": 1.491,
+   "p_ret": 2.707,
+   "p_ret_c": 3.349,
+   "layup": 4.94,
+   "layup_in": 5.34,
+   "gather": 4.342,
+   "end": 6.54
+  }
+ },
+ "e2al17-fill": {
+  "title": "E2AL-017 defender jumps to the ball: cut through and fill",
+  "duration": 8.529,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "jump": 0.82,
+   "cut": 1.491,
+   "fill": 2.041,
+   "lift": 2.391,
+   "p_rev": 4.942,
+   "p_rev_c": 5.729,
+   "end": 8.529
+  }
+ },
+ "e2al17-al5": {
+  "title": "E2AL-017 five-out spacing: the ball moves, the spacing moves",
+  "duration": 6.182,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.541,
+   "p2": 2.641,
+   "p2_c": 3.382,
+   "end": 6.182
+  }
+ },
+ "e2al17-drv-none": {
+  "title": "E2AL-017 drive, nobody helps: finish",
+  "duration": 5.761,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "slide": 0.95,
+   "safety": 1.05,
+   "layup": 4.161,
+   "layup_in": 4.561,
+   "gather": 3.563,
+   "end": 5.761
+  }
+ },
+ "e2al17-drv-kick": {
+  "title": "E2AL-017 drive, the wing defender helps: kick-out",
+  "duration": 5.854,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "slide": 0.95,
+   "safety": 1.05,
+   "help": 1.15,
+   "p_kick": 2.401,
+   "p_kick_c": 3.134,
+   "shot": 3.584,
+   "shot_in": 4.654,
+   "end": 5.854
+  }
+ },
+ "e2al17-drv-extra": {
+  "title": "E2AL-017 drive, the corner defender closes out: extra pass",
+  "duration": 7.017,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "slide": 0.95,
+   "safety": 1.05,
+   "help": 1.15,
+   "p_kick": 2.401,
+   "p_kick_c": 3.134,
+   "p_extra": 3.734,
+   "p_extra_c": 4.297,
+   "shot": 4.747,
+   "shot_in": 5.817,
+   "end": 7.017
+  }
+ },
+ "e2al17-drv-purpose": {
+  "title": "E2AL-017 drive, mistake: the weak-side wing drifts into the lane",
+  "duration": 4.851,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "slide": 0.95,
+   "safety": 1.05,
+   "stuck": 2.351,
+   "end": 4.851
+  }
+ },
+ "e2al17-drv-force": {
+  "title": "E2AL-017 drive, mistake: forcing the first shot",
+  "duration": 5.621,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "slide": 0.95,
+   "safety": 1.05,
+   "help": 1.15,
+   "force": 2.951,
+   "rim": 3.871,
+   "contest": 2.651,
+   "reb": 4.421,
+   "end": 5.621
+  }
+ },
+ "e2al17-m-occupied": {
+  "title": "E2AL-017 mistake: cutting into an occupied space",
+  "duration": 5.541,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "jump": 0.82,
+   "cut": 1.491,
+   "stuck": 4.145,
+   "end": 5.541
+  }
+ },
+ "e2al17-m-early": {
+  "title": "E2AL-017 mistake: backdoor cut too early",
+  "duration": 4.817,
+  "marks": {
+   "start": 0.0,
+   "cut": 0.25,
+   "p_rev": 0.85,
+   "p_rev_c": 1.617,
+   "late": 1.917,
+   "end": 4.817
+  }
+ },
+ "e2al17-m-ignore": {
+  "title": "E2AL-017 mistake: ignoring the denial",
+  "duration": 4.079,
+  "marks": {
+   "start": 0.0,
+   "angle": 0.35,
+   "up": 0.3,
+   "p_forced": 1.9,
+   "p_forced_c": 2.3,
+   "steal": 2.3,
+   "end": 4.079
+  }
+ },
+ "e2al17-game": {
+  "title": "E2AL-017 one possession: cut through, fill, reverse, drive, kick, extra pass",
+  "duration": 12.979,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.7,
+   "p1_c": 1.441,
+   "jump": 0.82,
+   "cut": 1.491,
+   "fill": 2.041,
+   "lift": 2.391,
+   "p_rev": 4.892,
+   "p_rev_c": 5.679,
+   "drive2": 6.579,
+   "drive": 6.579,
+   "slide": 6.929,
+   "safety": 7.029,
+   "help": 7.129,
+   "p_kick": 8.363,
+   "p_kick_c": 9.096,
+   "p_extra": 9.696,
+   "p_extra_c": 10.259,
+   "shot": 10.709,
+   "shot_in": 11.779,
+   "end": 12.979
+  }
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "e2al28-deep": {
+  "title": "E2AL-028 preventing deep position: meet him early, move him higher",
+  "duration": 6.308,
+  "marks": {
+   "start": 0.0,
+   "meet": 1.0,
+   "fight": 1.502,
+   "higher": 2.5,
+   "entry": 3.0,
+   "entry_c": 3.504,
+   "catch": 3.504,
+   "out": 4.604,
+   "out_c": 5.108,
+   "end": 6.308
+  },
+  "calls": []
+ },
+ "e2al28-m-deep": {
+  "title": "E2AL-028 mistake 1: allowing the deep catch",
+  "duration": 6.312,
+  "marks": {
+   "start": 0.0,
+   "entry": 2.4,
+   "entry_c": 3.095,
+   "catch": 3.095,
+   "deepcatch": 3.095,
+   "layup": 4.712,
+   "layup_in": 5.112,
+   "gather": 4.114,
+   "end": 6.312
+  },
+  "calls": []
+ },
+ "e2al28-behind": {
+  "title": "E2AL-028 example 1: defending behind (post high, outside the block)",
+  "duration": 5.15,
+  "marks": {
+   "start": 0.0,
+   "entry": 1.1,
+   "entry_c": 1.52,
+   "catch": 1.52,
+   "turn": 2.42,
+   "out": 3.52,
+   "out_c": 3.95,
+   "end": 5.15
+  },
+  "calls": []
+ },
+ "e2al28-threeq": {
+  "title": "E2AL-028 example 2: three-quarter denial, step over the top",
+  "duration": 7.113,
+  "marks": {
+   "start": 0.0,
+   "swing": 0.6,
+   "swing_c": 1.316,
+   "hi": 0.72,
+   "down": 2.016,
+   "over": 2.316,
+   "up": 3.4,
+   "reverse": 5.013,
+   "reverse_c": 5.754,
+   "end": 7.113
+  },
+  "calls": []
+ },
+ "e2al28-m-contact": {
+  "title": "E2AL-028 mistake 2: losing contact before the entry pass",
+  "duration": 6.568,
+  "marks": {
+   "start": 0.0,
+   "swing": 0.6,
+   "swing_c": 1.316,
+   "lose": 0.8,
+   "entry": 2.166,
+   "entry_c": 2.778,
+   "catch": 2.778,
+   "layup": 4.968,
+   "layup_in": 5.368,
+   "gather": 4.37,
+   "end": 6.568
+  },
+  "calls": []
+ },
+ "e2al28-front": {
+  "title": "E2AL-028 example 3: full-front denial, weak-side help takes the lob",
+  "duration": 3.58,
+  "marks": {
+   "start": 0.0,
+   "front": 0.3,
+   "lob": 1.4,
+   "lob_c": 2.18,
+   "steal": 2.18,
+   "end": 3.58
+  },
+  "calls": [
+   {
+    "t": 1.45,
+    "player": "X4",
+    "text": "LOB!"
+   }
+  ]
+ },
+ "e2al28-m-front": {
+  "title": "E2AL-028 mistake 3: fronting without weak-side help",
+  "duration": 5.249,
+  "marks": {
+   "start": 0.0,
+   "front": 0.3,
+   "lob": 1.4,
+   "lob_c": 2.12,
+   "catch": 2.12,
+   "layup": 3.649,
+   "layup_in": 4.049,
+   "gather": 3.051,
+   "end": 5.249
+  },
+  "calls": []
+ },
+ "e2al28-steal": {
+  "title": "E2AL-028 entry pass: pressure on the passer, X5 beats the post to the ball",
+  "duration": 3.42,
+  "marks": {
+   "start": 0.0,
+   "entry": 1.5,
+   "entry_c": 2.02,
+   "steal": 2.02,
+   "end": 3.42
+  },
+  "calls": [
+   {
+    "t": 2.02,
+    "player": "X5",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al28-bmove": {
+  "title": "E2AL-028 baseline move: slide, chest in front, vertical contest",
+  "duration": 5.939,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.8,
+   "entry_c": 1.373,
+   "catch": 1.373,
+   "drop": 1.923,
+   "cut": 2.719,
+   "shot": 3.269,
+   "rim": 4.189,
+   "vertical": 3.269,
+   "reb": 4.739,
+   "end": 5.939
+  },
+  "calls": []
+ },
+ "e2al28-dig": {
+  "title": "E2AL-028 example 4: middle move, X1 digs from the top and recovers",
+  "duration": 6.437,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.8,
+   "entry_c": 1.373,
+   "catch": 1.373,
+   "middle": 1.873,
+   "dig": 1.973,
+   "kick": 3.152,
+   "kick_c": 3.937,
+   "end": 6.437
+  },
+  "calls": [
+   {
+    "t": 2.073,
+    "player": "X1",
+    "text": "DIG!"
+   },
+   {
+    "t": 2.852,
+    "player": "X1",
+    "text": "BACK!"
+   }
+  ]
+ },
+ "e2al28-m-open3": {
+  "title": "E2AL-028 mistake 6: the helper stays too long, open three",
+  "duration": 6.657,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.8,
+   "entry_c": 1.373,
+   "catch": 1.373,
+   "middle": 1.873,
+   "dig": 1.973,
+   "kick": 3.152,
+   "kick_c": 3.937,
+   "shot": 4.387,
+   "shot_in": 5.457,
+   "end": 6.657
+  },
+  "calls": [
+   {
+    "t": 2.073,
+    "player": "X1",
+    "text": "DIG!"
+   }
+  ]
+ },
+ "e2al28-dbl-base": {
+  "title": "E2AL-028 example 5 + 8: baseline double after the first dribble, skip, closeout",
+  "duration": 8.37,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.8,
+   "entry_c": 1.373,
+   "catch": 1.373,
+   "trigger": 1.923,
+   "trap": 3.123,
+   "sink": 2.073,
+   "skip": 4.07,
+   "skip_c": 5.57,
+   "closeout": 4.19,
+   "end": 8.37
+  },
+  "calls": [
+   {
+    "t": 2.023,
+    "player": "X4",
+    "text": "TRAP!"
+   },
+   {
+    "t": 2.173,
+    "player": "X3",
+    "text": "I GOT THE RIM!"
+   },
+   {
+    "t": 4.22,
+    "player": "X3",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al28-m-rot": {
+  "title": "E2AL-028 mistake 5: poor rotation behind the trap",
+  "duration": 7.138,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.8,
+   "entry_c": 1.373,
+   "catch": 1.373,
+   "trigger": 1.923,
+   "trap": 3.123,
+   "skip": 3.87,
+   "skip_c": 4.59,
+   "cut_c": 4.59,
+   "layup": 5.538,
+   "layup_in": 5.938,
+   "gather": 4.94,
+   "end": 7.138
+  },
+  "calls": [
+   {
+    "t": 2.023,
+    "player": "X4",
+    "text": "TRAP!"
+   }
+  ]
+ },
+ "e2al28-dbl-perim": {
+  "title": "E2AL-028 example 6 + 7: double from the perimeter on the catch, kick-out, rotation",
+  "duration": 6.933,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.8,
+   "entry_c": 1.373,
+   "catch": 1.373,
+   "double": 1.323,
+   "rotate0": 1.473,
+   "kick": 2.773,
+   "kick_c": 3.333,
+   "sprint": 2.893,
+   "end": 6.933
+  },
+  "calls": [
+   {
+    "t": 1.373,
+    "player": "X2",
+    "text": "DOUBLE!"
+   },
+   {
+    "t": 2.873,
+    "player": "X1",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al28-m-early": {
+  "title": "E2AL-028 mistake 4: double-teaming too early",
+  "duration": 5.385,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.8,
+   "entry_c": 1.373,
+   "catch": 1.373,
+   "double": 0.82,
+   "kick": 2.073,
+   "kick_c": 2.665,
+   "shot": 3.115,
+   "shot_in": 4.185,
+   "end": 5.385
+  },
+  "calls": [
+   {
+    "t": 0.87,
+    "player": "X2",
+    "text": "DOUBLE!"
+   }
+  ]
+ }
+}

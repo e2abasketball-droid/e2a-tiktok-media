@@ -1,0 +1,336 @@
+{
+ "duration": 360.32,
+ "cuts": {
+  "ch1": 9.346,
+  "ch2": 41.256,
+  "ch3": 67.626,
+  "ch4": 89.096,
+  "ch5": 132.166,
+  "ch6": 154.116,
+  "ch7": 178.486,
+  "ch8": 205.796,
+  "ch9": 227.546,
+  "ch10": 283.556,
+  "live1": 287.487,
+  "live2": 301.73,
+  "live3": 316.213,
+  "summary": 347.96,
+  "outro": 353.76
+ },
+ "chapters": [
+  {
+   "n": 0,
+   "title": "Intro",
+   "start": 0.0
+  },
+  {
+   "n": 1,
+   "title": "Understanding the half-court trap",
+   "start": 9.346
+  },
+  {
+   "n": 2,
+   "title": "Individual responsibilities",
+   "start": 41.256
+  },
+  {
+   "n": 3,
+   "title": "Influencing the ball",
+   "start": 67.626
+  },
+  {
+   "n": 4,
+   "title": "Trapping near half court",
+   "start": 89.096
+  },
+  {
+   "n": 5,
+   "title": "Corner trapping",
+   "start": 132.166
+  },
+  {
+   "n": 6,
+   "title": "Rotations behind the trap",
+   "start": 154.116
+  },
+  {
+   "n": 7,
+   "title": "Defensive anticipation",
+   "start": 178.486
+  },
+  {
+   "n": 8,
+   "title": "When to abandon the trap",
+   "start": 205.796
+  },
+  {
+   "n": 9,
+   "title": "Common mistakes",
+   "start": 227.546
+  },
+  {
+   "n": 10,
+   "title": "Complete game situations",
+   "start": 283.556
+  }
+ ],
+ "speeds": {
+  "00-intro": [
+   0.35
+  ],
+  "00-hunt": [
+   0.64,
+   0.75,
+   1.0
+  ],
+  "01-zone-vs-trap": [
+   0.01,
+   1.0
+  ],
+  "01-goals": [
+   0.76,
+   0.29
+  ],
+  "01-select": [
+   0.9,
+   0.57
+  ],
+  "02-chaser": [
+   0.35
+  ],
+  "02-roles": [
+   0.11
+  ],
+  "02-philosophy": [
+   0.5,
+   0.21
+  ],
+  "03-meet": [
+   0.22,
+   0.35,
+   0.19
+  ],
+  "03-distance": [
+   0.17
+  ],
+  "03-below": [
+   0.25
+  ],
+  "04-trigger": [
+   0.15,
+   0.19
+  ],
+  "04-approach": [
+   0.15,
+   0.11
+  ],
+  "04-lines": [
+   0.06
+  ],
+  "04-five": [
+   0.06
+  ],
+  "04-behind": [
+   0.16
+  ],
+  "05-catch": [
+   0.41,
+   0.3,
+   0.51
+  ],
+  "05-support": [
+   0.14
+  ],
+  "05-gift": [
+   0.35,
+   0.82
+  ],
+  "06-numbers": [
+   0.18,
+   0.05
+  ],
+  "06-flash-cut": [
+   0.25,
+   0.06,
+   0.36
+  ],
+  "06-skip": [
+   0.23,
+   0.7
+  ],
+  "07-lob": [
+   0.18,
+   0.33
+  ],
+  "07-deflect": [
+   0.6,
+   0.41
+  ],
+  "07-gamble": [
+   0.37,
+   0.38,
+   1.0,
+   1.0
+  ],
+  "07-rule": [
+   0.29
+  ],
+  "08-escape": [
+   0.31,
+   0.42,
+   0.5
+  ],
+  "08-back": [
+   0.1,
+   0.61
+  ],
+  "08-chase": [
+   0.96
+  ],
+  "09-card": [
+   0.15
+  ],
+  "09-m1-bad": [
+   1.0
+  ],
+  "09-m1-good": [
+   1.0
+  ],
+  "09-m2-bad": [
+   1.0
+  ],
+  "09-m2-good": [
+   1.0
+  ],
+  "09-m3-bad": [
+   1.0
+  ],
+  "09-m3-good": [
+   1.0
+  ],
+  "09-m4-bad": [
+   1.0
+  ],
+  "09-m4-good": [
+   1.0
+  ],
+  "09-m5-bad": [
+   1.0
+  ],
+  "09-m5-good": [
+   1.0
+  ],
+  "09-m6-bad": [
+   1.0
+  ],
+  "09-m6-good": [
+   1.0
+  ],
+  "09-m7-bad": [
+   1.0
+  ],
+  "09-m7-good": [
+   1.0
+  ],
+  "10-card": [
+   0.2
+  ],
+  "10-live1": [
+   0.89
+  ],
+  "10-live2": [
+   1.03
+  ],
+  "10-live3": [
+   1.04
+  ],
+  "10-replay1": [
+   1.0,
+   1.0,
+   0.98,
+   0.64
+  ],
+  "10-replay2": [
+   1.0,
+   0.63,
+   0.78
+  ],
+  "10-replay3": [
+   0.58,
+   0.43,
+   1.0,
+   0.78
+  ],
+  "10-limits": [
+   0.66
+  ],
+  "10-summary": [
+   1.0
+  ],
+  "10-end": [
+   0.0
+  ]
+ },
+ "cams": {
+  "MAIN": {
+   "type": "orbit",
+   "target": [
+    0.0,
+    8.688,
+    0.6
+   ],
+   "dist": 27.079,
+   "pitch": 34,
+   "yaw": 0,
+   "fov": 38
+  },
+  "HALF": {
+   "type": "orbit",
+   "target": [
+    0.0,
+    9.112,
+    0.6
+   ],
+   "dist": 26.511,
+   "pitch": 38,
+   "yaw": 0,
+   "fov": 38
+  },
+  "TRAP": {
+   "type": "orbit",
+   "target": [
+    -4.15,
+    12.01,
+    0.6
+   ],
+   "dist": 17.618,
+   "pitch": 44,
+   "yaw": 0,
+   "fov": 38
+  },
+  "UP": {
+   "type": "orbit",
+   "target": [
+    -2.4,
+    14.01,
+    0.6
+   ],
+   "dist": 17.618,
+   "pitch": 44,
+   "yaw": 0,
+   "fov": 38
+  },
+  "CORNER": {
+   "type": "orbit",
+   "target": [
+    -3.3,
+    4.669,
+    0.6
+   ],
+   "dist": 15.614,
+   "pitch": 44,
+   "yaw": 0,
+   "fov": 38
+  }
+ }
+}

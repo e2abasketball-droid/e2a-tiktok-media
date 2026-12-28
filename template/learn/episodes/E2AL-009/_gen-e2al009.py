@@ -14,7 +14,10 @@ Plays: plays.py (learn/lib/helpkit.py, mankit, pnr).
 """
 import argparse, json, os, re, sys
 
+
 D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(D), '..', 'tools'))
+import v3map as _v3  # noqa: E402
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 sys.path.insert(0, os.path.join(T, 'scripts'))
 from tactical_framing import fit_orbit  # noqa: E402
@@ -92,6 +95,7 @@ def calls(k, hold=1.25, skip=()):
 def build(words, voice, music=None):
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
+    L = _v3.old_index(L, json.load(open(os.path.join(D, 'script.json'))))   # V3: keyed by V2 line index ('k+n' = inserted)
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
 
@@ -263,7 +267,7 @@ def build(words, voice, music=None):
         {'text': 'The scouting report', 'at': r3(W(8, 'scouting') - 0.05)}])
     t0, t1 = r3(S(9) - 0.2), r3(S(10) - 0.2)
     clip('03-help', t0, t1, 'shell', [(t0, 2.4), (t1, 2.4001)], [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.96), 'linear')],
-         markers(t0, t1) + [band(['X3', 'X4'], W(9, 'help') - 0.1, t1, WHITE, 0.2), ftext('ONE FOOT IN THE PAINT', -1.2, 6.2, W(9, 'one'), t1, 0.42, GOLD),
+         markers(t0, t1) + [band(['X3', 'X4'], W(9, 'help') - 0.1, t1, WHITE, 0.2), ftext('THIS SYSTEM: ONE FOOT IN THE PAINT', -1.2, 6.2, W(9, 'one'), t1, 0.36, GOLD),
                             ring('X4', W(9, 'lowest') - 0.1, t1, GOLD, 1.0, True), space(0.0, 1.575, W(9, 'low') - 0.1, t1, 0.9)],
          [pin('X3', 'HELP SIDE', W(9, 'help'), t1, 'white'), pin('X4', 'LOW MAN', W(9, 'low'), t1, 'gold')])
     item('caption', S(9), t1, text='TWO PASSES AWAY: HELP SIDE')
@@ -356,15 +360,15 @@ def build(words, voice, music=None):
              route('X3', 2.85, 4.6, s5 - 0.2, t1, GOLD, True), route('X1', 3.0, 4.8, s5 - 0.2, t1, GOLD, True), route('X2', 3.0, 5.2, gBt - 0.2, t1, GOLD, True),
              ring('X5', gC - 0.2, t1, GOLD, 1.0, True)],
          [pin('X2', 'BEATEN', W(22, 'beats'), s2 - 0.1, 'red'), pin('X3', 'SINKS', W(24, 'sinks') - 0.1, s4 - 0.1, 'white'), pin('X1', 'FILLS', W(24, 'fills') - 0.1, s4 - 0.1, 'white'),
-          pin('X2', 'SPRINTS TO THE TOP', gBt, gC - 0.1, 'gold'), pin('X5', 'NEVER LEAVES THE SHOOTER', gC, t1, 'gold')])
+          pin('X2', 'SPRINTS TO THE TOP', gBt, gC - 0.1, 'gold'), pin('X5', 'STAYS ON HIS SHOOTER', gC, t1, 'gold')])
     item('point', s1 - 0.3, t1 + 0.2, heading='Baseline drive', items=[
         {'text': '1 · Beaten to the baseline', 'at': r3(s1)}, {'text': '2 · Low man meets the ball', 'at': r3(s2)},
         {'text': '3 · Weak side sinks, top fills', 'at': r3(s3)}, {'text': '4 · Kick-out to the corner', 'at': r3(s4)},
         {'text': '5 · Everyone rotates one up', 'at': r3(s5)}, {'text': 'Ball-side corner stays home', 'at': r3(gC), 'tone': 'white'}])
 
     # =========================================================================================== CH7 MIDDLE-DRIVE ROTATION
-    card(7, 'Gap help and recover.')
-    t0, t1 = cut['ch7'], r3(S(30) - 0.2)
+    card(7, 'Gap help, recover, rotate when deep.')
+    t0, t1 = cut['ch7'], r3(S('29+1') - 0.2)
     clip('07-middle', t0, t1, 'mid-commit', [(t0, 0.0), (W(27, 'gap') + 0.3, 0.0), (W(28, 'steps') + 0.2, 1.05), (W(28, 'holds') + 0.2, 1.4), (W(28, 'sinks') + 0.3, 2.0),
                                              (W(29, 'kickout') + 0.1, 2.55), (W(29, 'short') + 0.4, 3.6), (W(29, 'Nobody'), 3.9), (t1, DUR['mid-commit'])],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
@@ -375,11 +379,29 @@ def build(words, voice, music=None):
          [pin('X1', 'ALREADY IN THE GAP', W(27, 'help'), W(28, 'steps') - 0.1, 'gold'), pin('X4', 'HOLDS THE RIM', W(28, 'low'), W(28, 'weak') - 0.1, 'gold'),
           pin('X1', 'SHORT CLOSEOUT', W(29, 'short') - 0.1, W(29, 'Nobody') - 0.1, 'gold'), pin('X3', 'NO ROTATION', W(29, 'Nobody'), t1, 'white')])
     item('caption', S(27), W(28, 'steps') - 0.1, text='THE HELP IS ALREADY IN THE GAP')
+    # V3 (audit 009-03): the drive beats the gap help and gets deep -> low man up, weak side rotates down, kick-out to the
+    # weak side, controlled closeout, the next defender takes the next pass (play e2al9-mid-deep2)
+    a, b = '29+1', '29+2'
+    t0, t1 = r3(S(a) - 0.2), r3(S(30) - 0.2)
+    clip('07-deep', t0, t1, 'mid-deep2', [(t0, 0.6), (W(a, 'beats') + 0.1, 1.15), (W(a, 'deep') + 0.1, 1.55), (W(a, 'steps') + 0.25, 1.95),
+                                          (W(a, 'rotates') + 0.3, 2.45), (W(b, 'Now'), 2.75), (W(b, 'weak') + 0.25, 4.1), (W(b, 'nearest'), 4.35),
+                                          (W(b, 'control') + 0.2, 5.15), (W(b, 'next', 1), 5.45), (t1, 6.9)],
+         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         markers(t0, t1) + calls('mid-deep2') + passes('mid-deep2', W(b, 'Now') - 0.3, t1) + [
+             ring('X1', W(a, 'gap') - 0.1, W(a, 'deep') + 0.4, WHITE, 0.95), ring('X4', W(a, 'low') - 0.1, W(b, 'Now'), GOLD, 1.0, True),
+             space(0.0, 1.575, W(a, 'protects') - 0.1, W(b, 'Now'), 1.1), route('X3', 1.45, 2.6, W(a, 'weak') - 0.2, W(b, 'nearest'), GOLD, True),
+             ring('X3', W(b, 'nearest') - 0.1, W(b, 'next') - 0.1, GOLD, 1.0, True), route('X4', 3.05, 6.2, W(b, 'next') - 0.2, t1, GOLD, True),
+             ring('X4', W(b, 'next') - 0.1, t1, GOLD, 1.0, True)],
+         [pin('X1', 'GAP HELP BEATEN', W(a, 'beats') + 0.1, W(a, 'low') - 0.1, 'white'), pin('X4', 'STEPS UP · PROTECTS THE RIM', W(a, 'low'), W(a, 'weak') - 0.1, 'gold'),
+          pin('X3', 'ROTATES DOWN', W(a, 'weak'), W(b, 'nearest') - 0.1, 'gold'), pin('X3', 'CLOSEOUT UNDER CONTROL', W(b, 'nearest'), W(b, 'next') - 0.1, 'gold'),
+          pin('X4', 'TAKES THE NEXT PASS', W(b, 'next'), t1, 'gold')])
+    item('caption', S(a), W(b, 'Now') - 0.1, text='DEEP MIDDLE DRIVE: LOW MAN UP · WEAK SIDE ROTATES DOWN')
+    item('caption', S(b), t1, text='KICK-OUT TO THE WEAK SIDE', sub='nearest closes out · next one takes the next pass')
     t0, t1 = r3(S(30) - 0.2), cut['ch8']
     clip('07-compare', t0, t1, 'mid-commit', [(t0, DUR['mid-commit']), (t1, DUR['mid-commit'])], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)], markers(t0, t1))
     item('diagram', t0, t1 + 0.3, heading='BASELINE VERSUS MIDDLE', panels=[
         {'play': 'base-rot', 't0': 0.6, 't1': 6.1, 'label': 'BASELINE DRIVE', 'sub': 'low man + a rotation', 'tone': 'gold', 'ring': ['X4'], 'trail': 1.6},
-        {'play': 'mid-commit', 't0': 0.6, 't1': 4.4, 'label': 'MIDDLE DRIVE', 'sub': 'gap help + a recovery', 'tone': 'white', 'ring': ['X1'], 'trail': 1.6}])
+        {'play': 'mid-commit', 't0': 0.6, 't1': 4.4, 'label': 'MIDDLE DRIVE', 'sub': 'gap help + recovery · rotate if deep', 'tone': 'white', 'ring': ['X1'], 'trail': 1.6}])
 
     # =========================================================================================== CH8 THE X-OUT
     card(8, 'One defender, two shooters.')
@@ -441,10 +463,10 @@ def build(words, voice, music=None):
     item('badge', S(39) - 0.1, t1, text='MISTAKE', tone='red')
     item('caption', S(39), t1, text='OUT OF CONTROL → BEATEN · NEXT PASS OPEN', tone='red')
     t0, t1 = r3(S(40) - 0.2), cut['ch10']
-    clip('09-good', t0, t1, 'close-good', [(t0, 1.0), (W(40, 'cannot') + 0.2, 2.3), (W(40, 'passes') + 0.2, 3.35), (W(40, 'jump') + 0.4, 4.3), (t1, 4.8)],
+    clip('09-good', t0, t1, 'close-good', [(t0, 1.0), (W(40, 'easy') + 0.2, 2.3), (W(40, 'passes') + 0.2, 3.35), (W(40, 'jump') + 0.4, 4.3), (t1, 4.8)],
          [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
          markers(t0, t1) + passes('close-good', t0, t1) + [ring('X3', t0 + 0.1, t1, GOLD, 1.0, True)],
-         [pin('X3', 'NO SHOT · NO DRIVE', W(40, 'cannot') - 0.1, W(40, 'When') - 0.1, 'gold'), pin('X3', 'JUMP TO THE BALL', W(40, 'jump') - 0.1, t1, 'gold')])
+         [pin('X3', 'NO EASY SHOT · NO STRAIGHT DRIVE', W(40, 'easy') - 0.1, W(40, 'When') - 0.1, 'gold'), pin('X3', 'JUMP TO THE BALL', W(40, 'jump') - 0.1, t1, 'gold')])
     item('badge', S(40) - 0.1, t1, text='CORRECT')
 
     # =========================================================================================== CH10 TEN MISTAKES

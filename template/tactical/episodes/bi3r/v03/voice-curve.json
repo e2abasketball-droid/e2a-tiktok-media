@@ -1,0 +1,59 @@
+{
+ "lines": [
+  [
+   "STOP... forcing this inbound pass!",
+   1.0,
+   "A"
+  ],
+  [
+   "This baseline play has three reads.",
+   1.0,
+   "A"
+  ],
+  [
+   "First, watch the two. He cuts to the basket.",
+   0.0,
+   "B"
+  ],
+  [
+   "If his defender loses him, hit him for the layup.",
+   0.0,
+   "B"
+  ],
+  [
+   "If that cut is covered, four and five set staggered screens.",
+   0.0,
+   "C"
+  ],
+  [
+   "Screen one... screen two...",
+   0.0,
+   "C"
+  ],
+  [
+   "and the one comes off both for an open three.",
+   1.0,
+   "C"
+  ],
+  [
+   "Now watch the five's defender. If he switches onto the shooter...",
+   0.0,
+   "D"
+  ],
+  [
+   "five dives to the rim for the finish.",
+   1.0,
+   "D"
+  ],
+  [
+   "Don't force the first option.",
+   0.0,
+   "E"
+  ],
+  [
+   "Read what the defense gives you.",
+   0.0,
+   "E"
+  ]
+ ]
+}

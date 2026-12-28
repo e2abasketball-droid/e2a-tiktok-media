@@ -1,0 +1,7 @@
+{
+ "model_id": "eleven_v4",
+ "voice_id": "9rR45HW0vcBmpCbkc4m9",
+ "generations_count": 1,
+ "prompt": "[provocative, confident, a coach who knows a secret] This play makes zone defenses look USELESS.\n\n[punchy] Two screens. THREE ways to score.\n\n[calm, focused, drawing attention] Watch the two screeners.\n\n[clear, building] They move up to screen both top defenders... opening a gap for the ball-handler.\n\n[measured, rising tension] If the low defender steps up...\n\n[energetic reveal] the corner player cuts BEHIND him.\n\n[satisfied] That's an easy finish.\n\n[genuinely curious] But what if the defense stays home?\n\n[energetic reveal] The ball-handler has a WIDE-OPEN three.\n\n[intriguing, building] And if the MIDDLE defender steps out?\n\n[energetic, the big payoff] The screener dives into the space he leaves behind.\n\n[confident close, strong] Same play. Three different answers.\n\n[punchy, friendly] Follow for more European basketball.\n\n[tactical, commanding, alternative opening] Two screens can destroy an entire zone defense.\n\n[punchy] Three ways to score.",
+ "_note": "leave voice_settings unset (the approved V3 take used the connector defaults); never re-run a call to retry"
+}

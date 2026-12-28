@@ -1,0 +1,577 @@
+{
+ "schema": "e2a-events/1",
+ "play": "bob3",
+ "coordinates": "owner (origin centre of the endline, x left negative, y to half court); engine t = owner t + 0.6",
+ "decisions_owner_s": {
+  "d1": 1.15,
+  "d2": 3.15
+ },
+ "plays": {
+  "1": "bob3-r1",
+  "2": "bob3-r2",
+  "3": "bob3-r3"
+ },
+ "marks_owner_s": {
+  "1": {
+   "pass": 1.95,
+   "catch": 2.36,
+   "rel": 3.028,
+   "make": 3.428,
+   "x2_contact": 1.62,
+   "start": -0.6,
+   "end": 6.9,
+   "d1": 1.15,
+   "d2": 3.15
+  },
+  "2": {
+   "pass": 4.27,
+   "catch": 4.8,
+   "shot": 5.22,
+   "make": 6.29,
+   "x1_contact1": 3.12,
+   "x1_contact2": 4.18,
+   "start": -0.6,
+   "end": 6.9,
+   "d1": 1.15,
+   "d2": 3.15
+  },
+  "3": {
+   "pass": 4.18,
+   "catch": 4.6,
+   "rel": 5.268,
+   "make": 5.668,
+   "x1_contact1": 3.12,
+   "switch": 3.45,
+   "start": -0.6,
+   "end": 6.9,
+   "d1": 1.15,
+   "d2": 3.15
+  }
+ },
+ "truth_windows_owner_s": {
+  "1": {
+   "o5_screen1": [
+    [
+     0.992,
+     1.792
+    ]
+   ],
+   "x2_caught": [
+    [
+     1.692,
+     1.908
+    ],
+    [
+     2.158,
+     2.4
+    ]
+   ],
+   "o2_open": [
+    [
+     1.692,
+     2.658
+    ]
+   ],
+   "x5_home": [
+    [
+     1.0,
+     2.358
+    ]
+   ]
+  },
+  "2": {
+   "o5_screen1": [
+    [
+     0.992,
+     1.9
+    ]
+   ],
+   "x5_help_cut": [
+    [
+     1.658,
+     2.125
+    ]
+   ],
+   "o4_set": [
+    [
+     1.7,
+     3.308
+    ]
+   ],
+   "o5_set2": [
+    [
+     3.075,
+     4.208
+    ]
+   ],
+   "x1_trail": [
+    [
+     3.225,
+     4.9
+    ]
+   ],
+   "x5_home": [
+    [
+     3.0,
+     4.8
+    ]
+   ],
+   "o1_open": [
+    [
+     4.05,
+     5.308
+    ]
+   ]
+  },
+  "3": {
+   "o5_screen1": [
+    [
+     0.992,
+     1.9
+    ]
+   ],
+   "x5_help_cut": [
+    [
+     1.658,
+     2.125
+    ]
+   ],
+   "o4_set": [
+    [
+     1.7,
+     3.308
+    ]
+   ],
+   "o5_set2": [
+    [
+     3.075,
+     3.725
+    ]
+   ],
+   "x1_trail": [
+    [
+     3.225,
+     4.9
+    ]
+   ],
+   "x5_switch": [
+    [
+     3.817,
+     5.0
+    ]
+   ],
+   "o5_dive": [
+    [
+     3.842,
+     4.65
+    ]
+   ],
+   "o5_open": [
+    [
+     3.7,
+     4.8
+    ]
+   ]
+  }
+ },
+ "events": [
+  {
+   "id": "E01",
+   "read": "all",
+   "t_owner_s": 0.0,
+   "production_frame_30fps_in_play": 18,
+   "type": "INITIAL_ALIGNMENT",
+   "players": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5"
+   ],
+   "what": "O3 out of bounds left of the basket; O5 left post, O2 deep left wing, O4 top, O1 right wing; man-to-man",
+   "evidence": "OBSERVED (spots INFERRED)",
+   "graphic_cue": "label INBOUNDER"
+  },
+  {
+   "id": "E02",
+   "read": "all",
+   "t_owner_s": 0.0,
+   "production_frame_30fps_in_play": 18,
+   "type": "THROW_IN_READY",
+   "players": [
+    "O3"
+   ],
+   "what": "ball at the thrower's disposal: 5 s count starts",
+   "evidence": "SUPPORTED (FIBA art. 17)",
+   "graphic_cue": null
+  },
+  {
+   "id": "E03",
+   "read": "all",
+   "t_owner_s": 0.25,
+   "production_frame_30fps_in_play": 26,
+   "type": "CUT_START",
+   "players": [
+    "O2"
+   ],
+   "what": "O2 jabs up and out, takes X2 high",
+   "evidence": "INFERRED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E04",
+   "read": "all",
+   "t_owner_s": 1.0,
+   "production_frame_30fps_in_play": 48,
+   "type": "SCREEN_ESTABLISHED",
+   "players": [
+    "O5",
+    "X2"
+   ],
+   "what": "O5 back screen behind X2 (blind, one step away), stationary 1.00-1.78",
+   "evidence": "OBSERVED",
+   "graphic_cue": "screen marker 5 -> X2"
+  },
+  {
+   "id": "E05",
+   "read": "all",
+   "t_owner_s": 1.15,
+   "production_frame_30fps_in_play": 52,
+   "type": "DEFENSIVE_REACTION",
+   "players": [
+    "X5"
+   ],
+   "what": "DECISION 1 (X5): stays home (read 1) or steps in to help on the cut (reads 2/3)",
+   "evidence": "INFERRED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E15",
+   "read": "2,3",
+   "t_owner_s": 1.55,
+   "production_frame_30fps_in_play": 64,
+   "type": "CUT_START",
+   "players": [
+    "O1"
+   ],
+   "what": "O1 starts his run from the right wing over the top of both screens",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E06",
+   "read": 1,
+   "t_owner_s": 1.64,
+   "production_frame_30fps_in_play": 67,
+   "type": "SCREEN_USED",
+   "players": [
+    "O2",
+    "O5",
+    "X2"
+   ],
+   "what": "O2 brushes O5's inside shoulder; X2 runs into O5",
+   "evidence": "OBSERVED",
+   "graphic_cue": "X2 CAUGHT"
+  },
+  {
+   "id": "E11",
+   "read": "2,3",
+   "t_owner_s": 1.72,
+   "production_frame_30fps_in_play": 70,
+   "type": "HELP_COMMITMENT",
+   "players": [
+    "X5",
+    "O2"
+   ],
+   "what": "X5 steps into the lane in front of O2's cut: no pass",
+   "evidence": "INFERRED",
+   "graphic_cue": "X5 HELPS"
+  },
+  {
+   "id": "E13",
+   "read": "2,3",
+   "t_owner_s": 1.78,
+   "production_frame_30fps_in_play": 71,
+   "type": "SCREEN_ESTABLISHED",
+   "players": [
+    "O4",
+    "X1"
+   ],
+   "what": "stagger screen 1: O4 set at the top right, stationary to 3.30",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E12",
+   "read": "2,3",
+   "t_owner_s": 1.88,
+   "production_frame_30fps_in_play": 74,
+   "type": "CUT_DIRECTION_CHANGE",
+   "players": [
+    "O2"
+   ],
+   "what": "O2 bends around the help and clears through to the right corner",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E07",
+   "read": 1,
+   "t_owner_s": 1.95,
+   "production_frame_30fps_in_play": 76,
+   "type": "PASS_RELEASE",
+   "players": [
+    "O3",
+    "O2"
+   ],
+   "what": "overhead lead pass over X3 to the cutter",
+   "evidence": "OBSERVED (style INFERRED)",
+   "graphic_cue": "pass lane"
+  },
+  {
+   "id": "E08",
+   "read": 1,
+   "t_owner_s": 2.36,
+   "production_frame_30fps_in_play": 89,
+   "type": "PASS_RECEIVE",
+   "players": [
+    "O2"
+   ],
+   "what": "catch in stride left of the rim, on the gather step",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E09",
+   "read": 1,
+   "t_owner_s": 3.028,
+   "production_frame_30fps_in_play": 109,
+   "type": "SHOT_RELEASE",
+   "players": [
+    "O2"
+   ],
+   "what": "left-hand layup off the glass",
+   "evidence": "OBSERVED (hand INFERRED)",
+   "graphic_cue": null
+  },
+  {
+   "id": "E14",
+   "read": "2,3",
+   "t_owner_s": 3.08,
+   "production_frame_30fps_in_play": 110,
+   "type": "SCREEN_ESTABLISHED",
+   "players": [
+    "O5",
+    "X1"
+   ],
+   "what": "stagger screen 2: O5 set at the top left",
+   "evidence": "OBSERVED",
+   "graphic_cue": "2 SCREENS"
+  },
+  {
+   "id": "E16",
+   "read": "2,3",
+   "t_owner_s": 3.12,
+   "production_frame_30fps_in_play": 112,
+   "type": "SCREEN_USED",
+   "players": [
+    "O1",
+    "O4",
+    "X1"
+   ],
+   "what": "X1 runs into O4",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E17",
+   "read": "2,3",
+   "t_owner_s": 3.15,
+   "production_frame_30fps_in_play": 112,
+   "type": "DEFENSIVE_REACTION",
+   "players": [
+    "X5"
+   ],
+   "what": "DECISION 2 (X5): stay home (read 2) or switch out onto O1 (read 3)",
+   "evidence": "OBSERVED (read 3 caption)",
+   "graphic_cue": null
+  },
+  {
+   "id": "E10",
+   "read": 1,
+   "t_owner_s": 3.428,
+   "production_frame_30fps_in_play": 121,
+   "type": "NET_PASSAGE",
+   "players": [
+    "O2"
+   ],
+   "what": "make",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E23",
+   "read": 3,
+   "t_owner_s": 3.5,
+   "production_frame_30fps_in_play": 123,
+   "type": "DEFENSIVE_SWITCH",
+   "players": [
+    "X5",
+    "O1"
+   ],
+   "what": "X5 switches out to stop O1's shot",
+   "evidence": "OBSERVED",
+   "graphic_cue": "X5 SWITCHES"
+  },
+  {
+   "id": "E24",
+   "read": 3,
+   "t_owner_s": 3.72,
+   "production_frame_30fps_in_play": 130,
+   "type": "SCREEN_RELEASE",
+   "players": [
+    "O5"
+   ],
+   "what": "O5 keeps going: dives down the lane",
+   "evidence": "OBSERVED",
+   "graphic_cue": "5 KEEPS GOING"
+  },
+  {
+   "id": "E18",
+   "read": 2,
+   "t_owner_s": 4.18,
+   "production_frame_30fps_in_play": 143,
+   "type": "SCREEN_USED",
+   "players": [
+    "O1",
+    "O5",
+    "X1"
+   ],
+   "what": "X1 runs into O5: two steps behind",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E25",
+   "read": 3,
+   "t_owner_s": 4.18,
+   "production_frame_30fps_in_play": 143,
+   "type": "PASS_RELEASE",
+   "players": [
+    "O3",
+    "O5"
+   ],
+   "what": "overhead lead pass inside",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E19",
+   "read": 2,
+   "t_owner_s": 4.27,
+   "production_frame_30fps_in_play": 146,
+   "type": "PASS_RELEASE",
+   "players": [
+    "O3",
+    "O1"
+   ],
+   "what": "overhead skip pass to the left wing (within 5 s)",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E26",
+   "read": 3,
+   "t_owner_s": 4.6,
+   "production_frame_30fps_in_play": 156,
+   "type": "PASS_RECEIVE",
+   "players": [
+    "O5"
+   ],
+   "what": "catch on the dive, nobody at the rim (X1 trailing)",
+   "evidence": "OBSERVED",
+   "graphic_cue": "NOBODY AT THE RIM"
+  },
+  {
+   "id": "E20",
+   "read": 2,
+   "t_owner_s": 4.8,
+   "production_frame_30fps_in_play": 162,
+   "type": "PASS_RECEIVE",
+   "players": [
+    "O1"
+   ],
+   "what": "catch on the left wing, 7.06 m from the basket, feet set",
+   "evidence": "OBSERVED (distance INFERRED)",
+   "graphic_cue": "OPEN"
+  },
+  {
+   "id": "E21",
+   "read": 2,
+   "t_owner_s": 5.22,
+   "production_frame_30fps_in_play": 175,
+   "type": "SHOT_RELEASE",
+   "players": [
+    "O1"
+   ],
+   "what": "catch-and-shoot three, X1 closes out late",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E27",
+   "read": 3,
+   "t_owner_s": 5.268,
+   "production_frame_30fps_in_play": 176,
+   "type": "SHOT_RELEASE",
+   "players": [
+    "O5"
+   ],
+   "what": "layup",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E28",
+   "read": 3,
+   "t_owner_s": 5.668,
+   "production_frame_30fps_in_play": 188,
+   "type": "NET_PASSAGE",
+   "players": [
+    "O5"
+   ],
+   "what": "make",
+   "evidence": "OBSERVED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E22",
+   "read": 2,
+   "t_owner_s": 6.29,
+   "production_frame_30fps_in_play": 207,
+   "type": "NET_PASSAGE",
+   "players": [
+    "O1"
+   ],
+   "what": "make",
+   "evidence": "INFERRED",
+   "graphic_cue": null
+  },
+  {
+   "id": "E29",
+   "read": "all",
+   "t_owner_s": 6.9,
+   "production_frame_30fps_in_play": 225,
+   "type": "PLAY_END",
+   "players": [],
+   "what": "end of possession",
+   "evidence": "-",
+   "graphic_cue": null
+  }
+ ]
+}

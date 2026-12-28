@@ -1,0 +1,393 @@
+{
+ "e2al55-c1-static": {
+  "title": "E2AL-055 the forgotten player: the inbounder stays out of bounds, the trap has no outlet",
+  "duration": 6.221,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "eight_start": 3.221,
+   "trap": 4.121,
+   "nobody": 4.521,
+   "end": 6.221
+  },
+  "system": "diamond",
+  "mistake": "stay-out"
+ },
+ "e2al55-c1-active": {
+  "title": "E2AL-055 the active inbounder: steps in to an angle, the ball always has a way back",
+  "duration": 7.236,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "eight_start": 3.221,
+   "back": 4.221,
+   "back_c": 4.875,
+   "sees": 5.275,
+   "end": 7.236
+  },
+  "system": "diamond"
+ },
+ "e2al55-c2-designated": {
+  "title": "E2AL-055 designated throw-in: one metre sideways at most, he may step back",
+  "duration": 5.527,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.704,
+   "inbound_c": 3.627,
+   "catch": 3.627,
+   "eight_start": 3.627,
+   "end": 5.527
+  },
+  "system": "man"
+ },
+ "e2al55-c2-run": {
+  "title": "E2AL-055 after a made basket: run the endline away from the defender, new angle",
+  "duration": 5.299,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.128,
+   "inbound_c": 3.399,
+   "catch": 3.399,
+   "end": 5.299
+  },
+  "system": "diamond"
+ },
+ "e2al55-c3-return": {
+  "title": "E2AL-055 the safety outlet: pass back before the trap closes, the pressure moves",
+  "duration": 6.221,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "one_side": 2.108,
+   "trap_coming": 2.608,
+   "back": 3.608,
+   "back_c": 4.221,
+   "open": 4.721,
+   "end": 6.221
+  },
+  "system": "2-2-1"
+ },
+ "e2al55-c4-rev-dia": {
+  "title": "E2AL-055 reversal vs the diamond: back, one touch across, attack the gap",
+  "duration": 12.223,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "eight_start": 3.221,
+   "back": 4.221,
+   "back_c": 4.907,
+   "across": 5.907,
+   "across_c": 6.942,
+   "attack": 7.192,
+   "ahead": 10.087,
+   "ahead_c": 10.823,
+   "front": 10.823,
+   "end": 12.223
+  },
+  "system": "diamond"
+ },
+ "e2al55-c4-rev-221": {
+  "title": "E2AL-055 reversal vs the 2-2-1: across before the front line slides",
+  "duration": 10.922,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "one_side": 2.108,
+   "back": 3.508,
+   "back_c": 4.105,
+   "across": 5.105,
+   "across_c": 6.061,
+   "slide": 5.205,
+   "attack": 6.311,
+   "forward": 8.848,
+   "forward_c": 9.522,
+   "end": 10.922
+  },
+  "system": "2-2-1"
+ },
+ "e2al55-c4-denied": {
+  "title": "E2AL-055 reversal denied: hold, pivot, look to the middle, never force it",
+  "duration": 7.806,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "back": 3.508,
+   "back_c": 4.105,
+   "denied": 4.305,
+   "middle": 5.305,
+   "middle_c": 6.004,
+   "end": 7.806
+  },
+  "system": "2-2-1"
+ },
+ "e2al55-c5-middle": {
+  "title": "E2AL-055 the inbounder as a middle receiver: into the gap, a teammate replaces him",
+  "duration": 7.649,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "cut": 2.358,
+   "middle": 4.799,
+   "middle_c": 5.573,
+   "faces": 5.873,
+   "end": 7.649
+  },
+  "system": "2-2-1"
+ },
+ "e2al55-m-nosafety": {
+  "title": "E2AL-055 mistake: the inbounder cuts and nobody replaces him",
+  "duration": 6.358,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "cut": 2.358,
+   "trap": 4.058,
+   "nobody": 4.558,
+   "end": 6.358
+  },
+  "system": "2-2-1",
+  "mistake": "no-safety"
+ },
+ "e2al55-c6-gng": {
+  "title": "E2AL-055 give-and-go: pass, cut behind the defender, the return pass beats the press",
+  "duration": 10.441,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.604,
+   "inbound_c": 3.486,
+   "catch": 3.486,
+   "eight_start": 3.486,
+   "cut": 4.277,
+   "go": 5.961,
+   "go_c": 6.561,
+   "end": 10.441
+  },
+  "system": "man"
+ },
+ "e2al55-c6-denied": {
+  "title": "E2AL-055 the cut is denied: keep going, clear the middle, the next window opens",
+  "duration": 9.968,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.604,
+   "inbound_c": 3.486,
+   "catch": 3.486,
+   "eight_start": 3.486,
+   "cut": 4.277,
+   "denied": 5.177,
+   "window": 7.742,
+   "window_c": 8.468,
+   "end": 9.968
+  },
+  "system": "man"
+ },
+ "e2al55-c7-screen-ball": {
+  "title": "E2AL-055 the inbounder screens the ball handler's defender: separation",
+  "duration": 11.239,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.604,
+   "inbound_c": 3.486,
+   "catch": 3.486,
+   "eight_start": 3.486,
+   "off_screen": 7.4,
+   "screen": 6.95,
+   "screen_hit": 8.15,
+   "separation": 8.65,
+   "pop": 8.75,
+   "end": 11.239
+  },
+  "system": "man"
+ },
+ "e2al55-c7-screen-rec": {
+  "title": "E2AL-055 the inbounder screens for another receiver, then pops back as the safety",
+  "duration": 11.4,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.283,
+   "inbound_c": 3.165,
+   "catch": 3.165,
+   "eight_start": 3.165,
+   "screen": 6.604,
+   "screen_hit": 7.454,
+   "pop": 8.004,
+   "free": 8.946,
+   "free_c": 9.65,
+   "end": 11.4
+  },
+  "system": "man"
+ },
+ "e2al55-m-follow": {
+  "title": "E2AL-055 mistake: following right behind the ball handler, a shadow not an angle",
+  "duration": 7.927,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "eight_start": 3.221,
+   "trap": 5.721,
+   "shadow": 6.021,
+   "end": 7.927
+  },
+  "system": "diamond",
+  "mistake": "follow"
+ },
+ "e2al55-m-lane": {
+  "title": "E2AL-055 mistake: standing in the passing lane; slide out of it, the pass goes through",
+  "duration": 11.28,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "lane": 6.653,
+   "fix": 7.953,
+   "through": 9.093,
+   "through_c": 9.88,
+   "end": 11.28
+  },
+  "system": "2-2-1",
+  "mistake": "lane"
+ },
+ "e2al55-m-noscan": {
+  "title": "E2AL-055 mistake: receiving without scanning, the slide is already there",
+  "duration": 7.34,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "back": 3.508,
+   "back_c": 4.105,
+   "steal": 5.405,
+   "steal_c": 6.14,
+   "end": 7.34
+  },
+  "system": "2-2-1",
+  "mistake": "no-scan"
+ },
+ "e2al55-m-force": {
+  "title": "E2AL-055 mistake: forcing the return pass when it is covered",
+  "duration": 6.43,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "eight_start": 3.221,
+   "covered": 3.921,
+   "steal": 4.321,
+   "steal_c": 4.591,
+   "end": 6.43
+  },
+  "system": "diamond",
+  "mistake": "force"
+ },
+ "e2al55-m-illegal": {
+  "title": "E2AL-055 mistake: illegal throw-in, more than one metre sideways from the designated spot",
+  "duration": 4.196,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.15,
+   "inbound_c": 2.996,
+   "whistle": 2.2,
+   "end": 4.196
+  },
+  "system": "man",
+  "mistake": "illegal-throw-in"
+ },
+ "e2al55-p1": {
+  "title": "E2AL-055 possession 1: back to the inbounder, across, three on two",
+  "duration": 17.595,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.928,
+   "inbound_c": 3.221,
+   "catch": 3.221,
+   "eight_start": 3.221,
+   "back": 4.221,
+   "back_c": 4.907,
+   "across": 5.907,
+   "across_c": 6.942,
+   "attack": 7.192,
+   "three_two": 11.348,
+   "three_two_c": 11.988,
+   "extra": 13.846,
+   "extra_c": 14.875,
+   "shot": 15.325,
+   "shot_in": 16.395,
+   "end": 17.595
+  },
+  "system": "diamond"
+ },
+ "e2al55-p2": {
+  "title": "E2AL-055 possession 2: the inbounder in the middle gap, a teammate replaces him, layup",
+  "duration": 12.285,
+  "marks": {
+   "start": 0.0,
+   "inbound": 0.9,
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "middle": 4.799,
+   "middle_c": 5.573,
+   "ahead": 6.573,
+   "ahead_c": 8.094,
+   "two_one": 9.094,
+   "two_one_c": 10.087,
+   "layup": 10.685,
+   "layup_in": 11.085,
+   "gather": 10.087,
+   "end": 12.285
+  },
+  "system": "2-2-1"
+ },
+ "e2al55-p3": {
+  "title": "E2AL-055 possession 3: screen for the ball handler, up the floor, the inbounder trails",
+  "duration": 22.241,
+  "marks": {
+   "start": 0.0,
+   "inbound": 2.604,
+   "inbound_c": 3.486,
+   "catch": 3.486,
+   "eight_start": 3.486,
+   "off_screen": 7.4,
+   "screen": 6.95,
+   "screen_hit": 8.15,
+   "separation": 8.65,
+   "pop": 8.75,
+   "ahead": 10.339,
+   "ahead_c": 11.476,
+   "cross": 11.476,
+   "layup": 20.641,
+   "layup_in": 21.041,
+   "gather": 20.043,
+   "end": 22.241
+  },
+  "system": "man"
+ }
+}

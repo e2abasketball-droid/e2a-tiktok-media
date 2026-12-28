@@ -1,0 +1,53 @@
+{
+ "track": "../music/cinematic/cine-10.mp3",
+ "offset_s": 7.95,
+ "duck_db": 4.0,
+ "reference_lufs": -46.2,
+ "bed_lufs": -46.2,
+ "event_hits": [
+  {
+   "event_s": 1.02,
+   "hit_s": 0.96,
+   "strength": 0.47
+  },
+  {
+   "event_s": 10.31,
+   "hit_s": 10.36,
+   "strength": 1.2
+  },
+  {
+   "event_s": 6.67,
+   "hit_s": 6.67,
+   "strength": 0.9
+  },
+  {
+   "event_s": 14.24,
+   "hit_s": 14.29,
+   "strength": 0.89
+  },
+  {
+   "event_s": 22.08,
+   "hit_s": 22.03,
+   "strength": 0.94
+  },
+  {
+   "event_s": 26.57,
+   "hit_s": 26.55,
+   "strength": 0.98
+  },
+  {
+   "event_s": 30.12,
+   "hit_s": 30.11,
+   "strength": 1.49
+  }
+ ],
+ "onset_strength_percentile_of_hits": [
+  91.3,
+  99.9,
+  98.0,
+  97.9,
+  98.3,
+  98.7,
+  100.0
+ ]
+}

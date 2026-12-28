@@ -1,0 +1,39 @@
+{
+ "lines": [
+  [
+   "Watch the bottom defender. He has a problem.",
+   1.0,
+   "A"
+  ],
+  [
+   "Reverse the ball... and send a runner behind the zone.",
+   0.5,
+   "B"
+  ],
+  [
+   "If he stays inside... the corner opens up.",
+   0.5,
+   "D"
+  ],
+  [
+   "That's your three!",
+   1.0,
+   "D"
+  ],
+  [
+   "But if he flies out to the corner...",
+   0.5,
+   "D"
+  ],
+  [
+   "attack the space he leaves at the rim!",
+   1.0,
+   "D"
+  ],
+  [
+   "One defender. Two threats. Make him choose.",
+   0.5,
+   "E"
+  ]
+ ]
+}

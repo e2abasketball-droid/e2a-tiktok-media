@@ -1,0 +1,84 @@
+{
+ "lines": [
+  [
+   "You think this is JUST a screen?",
+   1.0,
+   "A"
+  ],
+  [
+   "That's why you're getting COOKED.",
+   1.0,
+   "A"
+  ],
+  [
+   "Welcome to HORNS. Two bigs at the elbows. Shooters in both corners.",
+   0.0,
+   "B"
+  ],
+  [
+   "But forget the formation. Watch the weak-side defender.",
+   0.5,
+   "B"
+  ],
+  [
+   "The guard takes the screen. His defender trails. The screener rolls.",
+   0.5,
+   "C"
+  ],
+  [
+   "Now the defense has a decision to make...",
+   0.5,
+   "C"
+  ],
+  [
+   "If the low man stays home, the roller has a window.",
+   0.0,
+   "D"
+  ],
+  [
+   "Pocket pass. Finish.",
+   1.0,
+   "D"
+  ],
+  [
+   "But if he steps in to tag the roll... look what he leaves behind.",
+   0.5,
+   "D"
+  ],
+  [
+   "That's your read. Skip it to the corner before he recovers.",
+   1.0,
+   "D"
+  ],
+  [
+   "Catch. Shoot.",
+   1.0,
+   "D"
+  ],
+  [
+   "Same formation. Different decision.",
+   0.0,
+   "E"
+  ],
+  [
+   "The screen creates pressure. Your eyes create the advantage.",
+   0.5,
+   "E"
+  ],
+  [
+   "Now you know how to attack it.",
+   0.5,
+   "E"
+  ],
+  [
+   "But do you know how to STOP it?",
+   0.5,
+   "E"
+  ],
+  [
+   "Follow E2A. The defensive answer is next.",
+   1.0,
+   "E"
+  ]
+ ]
+}

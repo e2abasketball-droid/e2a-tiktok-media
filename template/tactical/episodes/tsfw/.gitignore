@@ -1,0 +1,5 @@
+# regenerable (tsfw/_validate.sh) or large
+*.frames.json
+diag/*.mp4
+diag/*.png
+diag/*.log

@@ -1,0 +1,395 @@
+{
+ "e2al43-form": {
+  "title": "E2AL-043 ch1-2: the 1-2-2 formation (top, wing, back to the top)",
+  "duration": 8.872,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 3.0,
+   "p_wing_c": 3.736,
+   "p_back": 5.936,
+   "p_back_c": 6.672,
+   "end": 8.872
+  }
+ },
+ "e2al43-cmp-122": {
+  "title": "E2AL-043: same offense vs the 1-2-2 (the wing takes the corner)",
+  "duration": 7.534,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.6,
+   "p_wing_c": 2.336,
+   "p_corner": 4.336,
+   "p_corner_c": 5.134,
+   "end": 7.534
+  }
+ },
+ "e2al43-cmp-32": {
+  "title": "E2AL-043: same offense vs the E2A 3-2 (E2AL-012 rules: the low takes the corner)",
+  "duration": 7.534,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.6,
+   "p_wing_c": 2.336,
+   "p_corner": 4.336,
+   "p_corner_c": 5.134,
+   "end": 7.534
+  }
+ },
+ "e2al43-cmp-23": {
+  "title": "E2AL-043: same offense vs the 2-3 (E2AL-002 rules)",
+  "duration": 7.534,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.6,
+   "p_wing_c": 2.336,
+   "p_corner": 4.336,
+   "p_corner_c": 5.134,
+   "end": 7.534
+  }
+ },
+ "e2al43-rot": {
+  "title": "E2AL-043 ch3: top and wings (ball pressure, gaps, interior, weak side)",
+  "duration": 11.144,
+  "marks": {
+   "start": 0.0,
+   "top": 0.0,
+   "p_wing": 1.4,
+   "p_wing_c": 2.136,
+   "p_back": 3.936,
+   "p_back_c": 4.672,
+   "p_lwing": 6.072,
+   "p_lwing_c": 6.808,
+   "p_back2": 8.608,
+   "p_back2_c": 9.344,
+   "end": 11.144
+  }
+ },
+ "e2al43-c4-good": {
+  "title": "E2AL-043 ch4: corner coverage (good)",
+  "duration": 6.693,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.598,
+   "closeout": 1.598,
+   "p_out": 3.598,
+   "p_out_c": 4.893,
+   "end": 6.693
+  }
+ },
+ "e2al43-c4-wild": {
+  "title": "E2AL-043 ch4: corner coverage (wild)",
+  "duration": 6.323,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.598,
+   "flyby": 1.798,
+   "drive": 1.948,
+   "p_dump": 3.225,
+   "p_dump_c": 3.675,
+   "layup": 4.723,
+   "layup_in": 5.123,
+   "gather": 4.125,
+   "end": 6.323
+  }
+ },
+ "e2al43-c4-late": {
+  "title": "E2AL-043 ch4: corner coverage (late)",
+  "duration": 4.468,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.8,
+   "p_corner_c": 1.598,
+   "late": 1.598,
+   "shot": 2.198,
+   "shot_in": 3.268,
+   "end": 4.468
+  }
+ },
+ "e2al43-c5-deny": {
+  "title": "E2AL-043 ch5: discourage the high-post entry",
+  "duration": 4.736,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.5,
+   "drop": 1.2,
+   "p_back": 2.4,
+   "p_back_c": 3.136,
+   "end": 4.736
+  }
+ },
+ "e2al43-c5-hilo": {
+  "title": "E2AL-043 ch5: high-post catch -> hilo",
+  "duration": 7.181,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.238,
+   "p_hp_c": 1.802,
+   "catch": 1.802,
+   "p_hilo": 2.902,
+   "p_hilo_c": 3.402,
+   "meet": 3.402,
+   "p_out": 4.802,
+   "p_out_c": 5.581,
+   "end": 7.181
+  }
+ },
+ "e2al43-c5-kick": {
+  "title": "E2AL-043 ch5: high-post catch -> kick",
+  "duration": 7.585,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 1.238,
+   "p_hp_c": 1.802,
+   "catch": 1.802,
+   "p_kick": 2.902,
+   "p_kick_c": 3.649,
+   "closeout": 3.649,
+   "p_back": 5.249,
+   "p_back_c": 5.985,
+   "end": 7.585
+  }
+ },
+ "e2al43-c6-fast": {
+  "title": "E2AL-043 ch6: reversal, on the pass",
+  "duration": 6.458,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "p_rev2": 2.186,
+   "p_rev2_c": 2.922,
+   "arrive": 2.922,
+   "p_back": 4.322,
+   "p_back_c": 5.058,
+   "end": 6.458
+  }
+ },
+ "e2al43-c6-slow": {
+  "title": "E2AL-043 ch6: reversal, waiting for the catch",
+  "duration": 6.042,
+  "marks": {
+   "start": 0.0,
+   "p_rev1": 0.6,
+   "p_rev1_c": 1.336,
+   "p_rev2": 2.186,
+   "p_rev2_c": 2.922,
+   "shot": 3.772,
+   "shot_in": 4.842,
+   "end": 6.042
+  }
+ },
+ "e2al43-c6-skip": {
+  "title": "E2AL-043 ch6: the skip pass (weak-side wing closes out short)",
+  "duration": 6.496,
+  "marks": {
+   "start": 0.0,
+   "p_skip": 1.0,
+   "p_skip_c": 2.46,
+   "closeout": 2.46,
+   "p_back": 4.16,
+   "p_back_c": 4.896,
+   "end": 6.496
+  }
+ },
+ "e2al43-c7-good": {
+  "title": "E2AL-043 ch7: defending the overload (good)",
+  "duration": 6.096,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.9,
+   "p_corner_c": 1.698,
+   "front": 1.998,
+   "p_back": 3.498,
+   "p_back_c": 4.296,
+   "end": 6.096
+  }
+ },
+ "e2al43-c7-bad": {
+  "title": "E2AL-043 ch7: defending the overload (wrong)",
+  "duration": 7.327,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.9,
+   "p_corner_c": 1.698,
+   "stays": 1.998,
+   "p_sc": 2.698,
+   "p_sc_c": 3.118,
+   "layup": 5.727,
+   "layup_in": 6.127,
+   "gather": 5.129,
+   "end": 7.327
+  }
+ },
+ "e2al43-c8-reb": {
+  "title": "E2AL-043 ch8: box out, rebound, outlet",
+  "duration": 8.973,
+  "marks": {
+   "start": 0.0,
+   "shot": 0.9,
+   "rim": 1.95,
+   "find": 1.02,
+   "reb": 2.75,
+   "secured": 2.75,
+   "p_outlet": 4.074,
+   "p_outlet_c": 4.993,
+   "run": 5.143,
+   "end": 8.973
+  }
+ },
+ "e2al43-c8-nobox": {
+  "title": "E2AL-043 ch8: mistake: no box-out",
+  "duration": 5.152,
+  "marks": {
+   "start": 0.0,
+   "shot": 0.9,
+   "rim": 1.95,
+   "reb": 3.352,
+   "end": 5.152
+  }
+ },
+ "e2al43-m-top": {
+  "title": "E2AL-043 ch10 mistake: too much top pressure, the high post opens",
+  "duration": 5.95,
+  "marks": {
+   "start": 0.0,
+   "retreat": 0.4,
+   "chase": 1.2,
+   "p_hp": 2.061,
+   "p_hp_c": 2.73,
+   "shot": 3.83,
+   "shot_in": 4.75,
+   "end": 5.95
+  }
+ },
+ "e2al43-m-gap": {
+  "title": "E2AL-043 ch10 mistake: open central gaps",
+  "duration": 5.198,
+  "marks": {
+   "start": 0.0,
+   "wide": 0.3,
+   "drive": 0.8,
+   "p_dump": 2.5,
+   "p_dump_c": 3.0,
+   "layup": 3.598,
+   "layup_in": 3.998,
+   "gather": 3.0,
+   "end": 5.198
+  }
+ },
+ "e2al43-m-base": {
+  "title": "E2AL-043 ch10 mistake: poor baseline protection",
+  "duration": 5.937,
+  "marks": {
+   "start": 0.0,
+   "p_corner": 0.7,
+   "p_corner_c": 1.498,
+   "drift": 1.498,
+   "drive": 1.948,
+   "layup": 4.337,
+   "layup_in": 4.737,
+   "gather": 3.739,
+   "end": 5.937
+  }
+ },
+ "e2al43-m-weak": {
+  "title": "E2AL-043 ch10 mistake: weak-side wing stays high",
+  "duration": 6.053,
+  "marks": {
+   "start": 0.0,
+   "high": 0.3,
+   "p_cut": 2.053,
+   "p_cut_c": 2.933,
+   "shot": 3.933,
+   "shot_in": 4.853,
+   "end": 6.053
+  }
+ },
+ "e2al43-g1": {
+  "title": "E2AL-043 ch11 possession 1: perimeter ball circulation",
+  "duration": 15.541,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.436,
+   "p_rev1": 2.436,
+   "p_rev1_c": 3.172,
+   "p_rev2": 4.022,
+   "p_rev2_c": 4.758,
+   "p_skip": 5.758,
+   "p_skip_c": 7.218,
+   "closeout": 7.218,
+   "shot": 8.068,
+   "rim": 9.118,
+   "boxout": 8.188,
+   "reb": 9.918,
+   "secured": 9.918,
+   "p_outlet": 11.481,
+   "p_outlet_c": 12.341,
+   "run": 12.491,
+   "end": 15.541
+  }
+ },
+ "e2al43-g2": {
+  "title": "E2AL-043 ch11 possession 2: corner and baseline attack",
+  "duration": 10.344,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "p_corner": 2.336,
+   "p_corner_c": 3.134,
+   "drive": 3.634,
+   "wall": 4.734,
+   "p_kick": 4.934,
+   "p_kick_c": 5.794,
+   "closeout": 5.794,
+   "shot": 6.694,
+   "rim": 7.744,
+   "reb": 8.544,
+   "secured": 8.544,
+   "end": 10.344
+  }
+ },
+ "e2al43-g3-bad": {
+  "title": "E2AL-043 ch11 possession 3: the overload (X4 late)",
+  "duration": 9.572,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.536,
+   "p_corner": 2.836,
+   "p_corner_c": 3.634,
+   "p_sc": 4.634,
+   "p_sc_c": 5.054,
+   "layup": 7.972,
+   "layup_in": 8.372,
+   "gather": 7.374,
+   "end": 9.572
+  }
+ },
+ "e2al43-g3-good": {
+  "title": "E2AL-043 ch11 possession 3: the overload (corrected)",
+  "duration": 10.082,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.536,
+   "p_corner": 2.836,
+   "p_corner_c": 3.634,
+   "front": 3.934,
+   "p_back": 5.034,
+   "p_back_c": 5.832,
+   "shot": 6.432,
+   "rim": 7.482,
+   "reb": 8.282,
+   "secured": 8.282,
+   "end": 10.082
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.17,
+ "voice_in": {
+  "I": -23.5,
+  "LRA": 6.3,
+  "TP": -5.8
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 5.3,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "This is how you break a three-two zone.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.31,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "Three up top. Two down low.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Move the ball... and flash your big to the high post.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -17.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "Now watch what happens when the defense reacts.",
+   "phase": "C",
+   "target_off": 0.0,
+   "level_in_db": -21.54,
+   "gain_db": 1.87,
+   "level_out_rel_db": -1.41
+  },
+  {
+   "text": "The help steps up...",
+   "phase": "C",
+   "target_off": 0.5,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.72
+  },
+  {
+   "text": "and the space behind him opens.",
+   "phase": "D",
+   "target_off": 0.5,
+   "level_in_db": -18.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.12
+  },
+  {
+   "text": "Time the cut, make the pass, and finish at the rim!",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -17.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.95
+  },
+  {
+   "text": "Help steps up. Space opens. Baseline cut.",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -18.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "Attack the middle. Punish the rotation.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -19.83,
+   "gain_db": 0.66,
+   "level_out_rel_db": -1.03
+  }
+ ],
+ "mix": {
+  "I": -15.0,
+  "LRA": 4.4,
+  "TP": -1.5
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.82,
+ "voice_in": {
+  "I": -23.4,
+  "LRA": 3.6,
+  "TP": -5.5
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.3,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Think you've stopped this baseline inbound?",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.53
+  },
+  {
+   "text": "Watch the third read.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  },
+  {
+   "text": "Here's how it works.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.11
+  },
+  {
+   "text": "First, the two cuts to the rim. If he's open, it's a quick pass and an easy layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "Take that away, and the four and five set staggered screens.",
+   "phase": "C",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.13
+  },
+  {
+   "text": "The one comes off for an open three.",
+   "phase": "C",
+   "target_off": 1.0,
+   "level_in_db": -16.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.24
+  },
+  {
+   "text": "But if the five's defender switches out to stop the shooter...",
+   "phase": "D",
+   "target_off": 0.0,
+   "level_in_db": -19.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.59
+  },
+  {
+   "text": "the five dives straight to the rim. Nobody's left to stop him.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -17.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.83
+  },
+  {
+   "text": "Three options. Same inbound.",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.66
+  },
+  {
+   "text": "Which one is your defense giving up?",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -19.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.75
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 3.1,
+  "TP": -1.5
+ }
+}

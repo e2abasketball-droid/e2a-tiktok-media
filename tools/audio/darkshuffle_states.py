@@ -15,7 +15,10 @@ bass voice and the same chord colour in both states, so the slow-motion world is
   C  RELEASE      a short filtered swell resolves EXACTLY on the release time (the cutter's acceleration) and state A
                   returns there at full force (the grid restarts on the release: event-exact).
   python3 tools/audio/darkshuffle_states.py --plan plan.json --out bed.wav [--stems dir] [--bpm 136] [--swing 0.58]
-plan.json = {"duration": s, "states": [[t0, t1, "A"|"B"|"BREAK"], ...], "releases": [t, ...], "hits": [t, ...]}"""
+plan.json = {"duration": s, "states": [[t0, t1, "A"|"B"|"BREAK"|"L"|"A2"], ...], "releases": [t, ...], "hits": [t, ...]}
+  (2026-12-01, HORNS defensive reads) two optional states, older plans unchanged:
+  L   LIGHT groove under explanation: same kit and bass line, no stabs / rims / shaker, bass -5 dB (less density)
+  A2  SECOND PROBLEM: the full shuffle on a NEW harmony (Bb - C - Eb - D instead of D - Eb - Bb - C), same key, same tempo"""
 import argparse, json, os, sys
 import numpy as np
 
@@ -132,6 +135,7 @@ def main():
     duck = np.ones(N)
     K = kick_garage()
     prog = [38, 39, 34, 36]                 # D Eb Bb C
+    prog2 = [34, 36, 39, 38]                # Bb C Eb D (state A2: same key, the harmony turns)
     anchors = [0.0] + releases + [dur + 1]
     # ---------------- drums + bass on a 16th grid that restarts on every release (event-exact returns)
     for gi in range(len(anchors) - 1):
@@ -144,9 +148,10 @@ def main():
             s, b = k % 16, k // 16
             ts = t + (sw if s % 2 else 0.0)
             st_ = state(t + 1e-4)
-            root = prog[(int((t + 1e-6) / bar) // 2) % 4]
+            root = (prog2 if st_ == "A2" else prog)[(int((t + 1e-6) / bar) // 2) % 4]
             f = mtof(root - 12)
-            if st_ == "A":
+            lite = st_ == "L"
+            if st_ in ("A", "A2", "L"):
                 kicks = (0, 10) if b % 2 == 0 else (0, 10, 13)
                 if s in kicks:
                     put(drums, K, ts, 1.0)
@@ -162,8 +167,9 @@ def main():
                     put(perc, dt.hat(0.3), ts)
                 if s in (2, 6, 10, 14):
                     put(perc, dt.hat(0.2, open_=(s == 14)), ts)
-                put(perc, shaker(0.1 + 0.05 * (s % 2)), ts)
-                if s in (3, 9) or (s == 7 and b % 2):
+                if not lite:
+                    put(perc, shaker(0.1 + 0.05 * (s % 2)), ts)
+                if not lite and (s in (3, 9) or (s == 7 and b % 2)):
                     put(perc, rim(0.28), ts)
                 # syncopated garage reese line: long on 1, pushes on the swung 7 and on 10
                 ln = {0: 5, 7: 2, 10: 4}.get(s)
@@ -173,9 +179,9 @@ def main():
                     wob = 900 * (0.5 + 0.5 * np.sin(2 * np.pi * tt / (2 * step) - np.pi / 2))
                     note = f * (2 ** (3 / 12) if s == 7 and b % 4 == 3 else 1)
                     env = np.minimum(1, tt / 0.006) * np.minimum(1, (n / SR - tt) / 0.03)
-                    put(bass, reese(note, n, wob, 520) * env, ts)
+                    put(bass, reese(note, n, wob, 520) * env * (0.56 if lite else 1.0), ts)
                 # dark filtered stabs on swung steps, every bar (garage organ feel, minor colour)
-                if s in (3, 11) and b % 2 == 0:
+                if not lite and s in (3, 11) and b % 2 == 0:
                     put(synth, dt.stab([root + 24, root + 27, root + 31], int(0.2 * SR)), ts, 0.5)
             elif st_ == "B":
                 if s == 8:

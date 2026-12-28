@@ -1,0 +1,523 @@
+{
+ "e2al52-second": {
+  "title": "E2AL-052 good defense, no box-out: second chance",
+  "duration": 9.939,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.9,
+   "p1_c": 1.673,
+   "p2": 3.173,
+   "p2_c": 3.946,
+   "p3": 5.446,
+   "p3_c": 6.219,
+   "shot": 6.969,
+   "rim": 8.019,
+   "nobox": 7.269,
+   "reb": 8.739,
+   "end": 9.939
+  },
+  "calls": []
+ },
+ "e2al52-second-pb": {
+  "title": "E2AL-052 good defense, no box-out: second chance (putback)",
+  "duration": 2.448,
+  "marks": {
+   "start": 0.0,
+   "putback": 0.848,
+   "putback_in": 1.248,
+   "gather": 0.25,
+   "score": 1.248,
+   "end": 2.448
+  },
+  "calls": []
+ },
+ "e2al52-recog": {
+  "title": "E2AL-052 the shot goes up: find, hit, hold, pursue",
+  "duration": 5.671,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.7,
+   "rim": 2.75,
+   "find": 1.78,
+   "hit": 3.109,
+   "reb": 4.071,
+   "end": 5.671
+  },
+  "calls": []
+ },
+ "e2al52-box": {
+  "title": "E2AL-052 box-out sequence: locate, contact, hold, pursue",
+  "duration": 5.772,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.6,
+   "rim": 2.65,
+   "find": 1.68,
+   "hit": 2.833,
+   "hold": 2.933,
+   "pursue": 2.77,
+   "reb": 4.172,
+   "end": 5.772
+  },
+  "calls": []
+ },
+ "e2al52-box-hold": {
+  "title": "E2AL-052 wrong: holding (foul)",
+  "duration": 5.0,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.6,
+   "rim": 2.65,
+   "find": 1.68,
+   "hit": 2.833,
+   "foul": 3.033,
+   "reb": 3.6,
+   "end": 5.0
+  },
+  "calls": []
+ },
+ "e2al52-box-push": {
+  "title": "E2AL-052 wrong: pushing under the rim (foul)",
+  "duration": 5.29,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.6,
+   "rim": 2.65,
+   "find": 1.68,
+   "hit": 2.833,
+   "foul": 3.083,
+   "reb": 3.89,
+   "end": 5.29
+  },
+  "calls": []
+ },
+ "e2al52-m-turn": {
+  "title": "E2AL-052 mistake: turning to the rim too early",
+  "duration": 4.67,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.6,
+   "rim": 2.65,
+   "find": 1.68,
+   "reb": 3.47,
+   "verdict": 2.65,
+   "end": 4.67
+  },
+  "calls": []
+ },
+ "e2al52-m-turn-pb": {
+  "title": "E2AL-052 mistake: turning to the rim too early (putback)",
+  "duration": 3.662,
+  "marks": {
+   "start": 0.0,
+   "putback": 2.062,
+   "putback_in": 2.462,
+   "gather": 1.464,
+   "score": 2.462,
+   "end": 3.662
+  },
+  "calls": []
+ },
+ "e2al52-post": {
+  "title": "E2AL-052 interior: meet early, seal, a teammate digs in",
+  "duration": 4.88,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "meet": 1.75,
+   "seal": 2.63,
+   "dig": 2.05,
+   "reb": 3.38,
+   "end": 4.88
+  },
+  "calls": []
+ },
+ "e2al52-post-late": {
+  "title": "E2AL-052 interior: too late, he is already deep",
+  "duration": 4.35,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "deep": 2.35,
+   "reb": 3.15,
+   "end": 4.35
+  },
+  "calls": []
+ },
+ "e2al52-post-late-pb": {
+  "title": "E2AL-052 interior: too late, he is already deep (putback)",
+  "duration": 2.448,
+  "marks": {
+   "start": 0.0,
+   "putback": 0.848,
+   "putback_in": 1.248,
+   "gather": 0.25,
+   "score": 1.248,
+   "end": 2.448
+  },
+  "calls": []
+ },
+ "e2al52-ws-corner": {
+  "title": "E2AL-052 shot from the corner: off the weak side",
+  "duration": 5.15,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "reb": 3.75,
+   "end": 5.15
+  },
+  "calls": []
+ },
+ "e2al52-ws-top": {
+  "title": "E2AL-052 shot from the top: short, middle",
+  "duration": 4.721,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "reb": 3.321,
+   "end": 4.721
+  },
+  "calls": []
+ },
+ "e2al52-long": {
+  "title": "E2AL-052 long rebound: guards hold the elbow area",
+  "duration": 5.2,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "long": 2.55,
+   "reb": 3.7,
+   "end": 5.2
+  },
+  "calls": []
+ },
+ "e2al52-leak": {
+  "title": "E2AL-052 mistake: releasing into transition early",
+  "duration": 4.9,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "long": 2.55,
+   "reb": 3.7,
+   "end": 4.9
+  },
+  "calls": []
+ },
+ "e2al52-leak-pb": {
+  "title": "E2AL-052 mistake: releasing into transition early (putback)",
+  "duration": 7.473,
+  "marks": {
+   "start": 0.0,
+   "putback": 5.873,
+   "putback_in": 6.273,
+   "gather": 5.275,
+   "score": 6.273,
+   "end": 7.473
+  },
+  "calls": []
+ },
+ "e2al52-rot-pnr": {
+  "title": "E2AL-052 after a pick and roll switch: the guard boxes the roller",
+  "duration": 6.107,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.434,
+   "shot": 2.334,
+   "rim": 3.384,
+   "reb": 4.707,
+   "end": 6.107
+  },
+  "calls": [
+   {
+    "t": 2.384,
+    "player": "X1",
+    "text": "I GOT 5"
+   }
+  ]
+ },
+ "e2al52-rot-help": {
+  "title": "E2AL-052 after help defense: box out the nearest threat",
+  "duration": 6.556,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "lowman": 1.15,
+   "sink": 1.25,
+   "shot": 2.746,
+   "rim": 3.666,
+   "reb": 5.156,
+   "end": 6.556
+  },
+  "calls": [
+   {
+    "t": 1.15,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.826,
+    "player": "X3",
+    "text": "I GOT 4"
+   },
+   {
+    "t": 2.926,
+    "player": "X1",
+    "text": "I GOT 3"
+   }
+  ]
+ },
+ "e2al52-rot-switch": {
+  "title": "E2AL-052 after a switch: the small defender fights early, a teammate helps",
+  "duration": 4.736,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "fight": 1.52,
+   "help": 2.0,
+   "reb": 3.336,
+   "end": 4.736
+  },
+  "calls": []
+ },
+ "e2al52-rot-close": {
+  "title": "E2AL-052 after a closeout: contest, find the shooter, box out",
+  "duration": 5.709,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.573,
+   "shot": 2.123,
+   "rim": 3.173,
+   "find": 2.823,
+   "reb": 4.309,
+   "end": 5.709
+  },
+  "calls": []
+ },
+ "e2al52-rot-xout": {
+  "title": "E2AL-052 after an X-out: the nearest body is your assignment",
+  "duration": 4.695,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.2,
+   "rim": 2.25,
+   "reb": 3.295,
+   "end": 4.695
+  },
+  "calls": [
+   {
+    "t": 1.26,
+    "player": "X4",
+    "text": "I GOT 3"
+   }
+  ]
+ },
+ "e2al52-secure": {
+  "title": "E2AL-052 secure, land, pivot, outlet, run",
+  "duration": 10.355,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "reb": 3.523,
+   "chin": 3.623,
+   "land": 3.973,
+   "pivot": 4.423,
+   "p_outlet": 6.125,
+   "p_outlet_c": 7.155,
+   "push": 7.355,
+   "end": 10.355
+  },
+  "calls": []
+ },
+ "e2al52-outlet-bad": {
+  "title": "E2AL-052 mistake: outlet before the ball is secure",
+  "duration": 9.925,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "reb": 3.523,
+   "p_outlet": 3.823,
+   "p_outlet_c": 4.443,
+   "steal": 4.443,
+   "layup": 8.325,
+   "layup_in": 8.725,
+   "gather": 7.727,
+   "end": 9.925
+  },
+  "calls": []
+ },
+ "e2al52-m-assume": {
+  "title": "E2AL-052 mistake: assuming a teammate will get it",
+  "duration": 4.55,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.5,
+   "rim": 2.55,
+   "reb": 3.35,
+   "end": 4.55
+  },
+  "calls": []
+ },
+ "e2al52-m-assume-pb": {
+  "title": "E2AL-052 mistake: assuming a teammate will get it (putback)",
+  "duration": 2.448,
+  "marks": {
+   "start": 0.0,
+   "putback": 0.848,
+   "putback_in": 1.248,
+   "gather": 0.25,
+   "score": 1.248,
+   "end": 2.448
+  },
+  "calls": []
+ },
+ "e2al52-m-weak": {
+  "title": "E2AL-052 mistake: the weak-side threat left open",
+  "duration": 4.63,
+  "marks": {
+   "start": 0.0,
+   "shot": 1.6,
+   "rim": 2.65,
+   "reb": 3.43,
+   "end": 4.63
+  },
+  "calls": []
+ },
+ "e2al52-m-weak-pb": {
+  "title": "E2AL-052 mistake: the weak-side threat left open (putback)",
+  "duration": 3.456,
+  "marks": {
+   "start": 0.0,
+   "putback": 1.856,
+   "putback_in": 2.256,
+   "gather": 1.258,
+   "score": 2.256,
+   "end": 3.456
+  },
+  "calls": []
+ },
+ "e2al52-g1": {
+  "title": "E2AL-052 game 1: interior box-out and defensive rebound",
+  "duration": 15.184,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.573,
+   "p2": 2.873,
+   "p2_c": 3.646,
+   "p3": 4.946,
+   "p3_c": 5.719,
+   "shot": 6.419,
+   "rim": 7.469,
+   "reb": 8.656,
+   "p_outlet": 10.955,
+   "p_outlet_c": 11.984,
+   "push": 12.184,
+   "end": 15.184
+  },
+  "calls": []
+ },
+ "e2al52-g2": {
+  "title": "E2AL-052 game 2: weak-side rebound after a perimeter shot",
+  "duration": 14.587,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.573,
+   "p2": 2.873,
+   "p2_c": 3.646,
+   "p3": 4.946,
+   "p3_c": 5.719,
+   "shot": 6.369,
+   "rim": 7.419,
+   "reb": 8.469,
+   "p_outlet": 10.761,
+   "p_outlet_c": 11.387,
+   "push": 11.587,
+   "end": 14.587
+  },
+  "calls": []
+ },
+ "e2al52-g3": {
+  "title": "E2AL-052 game 3: rebounding after coordinated rotations",
+  "duration": 8.364,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "lowman": 1.15,
+   "sink": 1.25,
+   "p_kick": 2.674,
+   "p_kick_c": 3.871,
+   "shot": 4.421,
+   "rim": 5.471,
+   "reb": 6.764,
+   "end": 8.364
+  },
+  "calls": [
+   {
+    "t": 1.15,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al52-g4-bad": {
+  "title": "E2AL-052 game 4: failed box-out, second chance",
+  "duration": 7.196,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.573,
+   "p2": 2.873,
+   "p2_c": 3.646,
+   "shot": 4.346,
+   "rim": 5.396,
+   "reb": 5.996,
+   "end": 7.196
+  },
+  "calls": []
+ },
+ "e2al52-g4-bad-pb": {
+  "title": "E2AL-052 game 4: failed box-out, second chance (putback)",
+  "duration": 2.448,
+  "marks": {
+   "start": 0.0,
+   "putback": 0.848,
+   "putback_in": 1.248,
+   "gather": 0.25,
+   "score": 1.248,
+   "end": 2.448
+  },
+  "calls": []
+ },
+ "e2al52-g4": {
+  "title": "E2AL-052 game 4 corrected: find, hit, hold, secure",
+  "duration": 12.405,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.573,
+   "p2": 2.873,
+   "p2_c": 3.646,
+   "shot": 4.346,
+   "rim": 5.396,
+   "seal": 5.472,
+   "reb": 6.046,
+   "p_outlet": 8.246,
+   "p_outlet_c": 9.205,
+   "push": 9.405,
+   "end": 12.405
+  },
+  "calls": []
+ }
+}

@@ -61,7 +61,12 @@ def main():
     tr = load(a.track)
     tdur = len(tr) / SR
     env, hop = onset_env(tr)
-    rms = np.sqrt(np.convolve(tr.mean(1) ** 2, np.ones(int(0.5 * SR)) / int(0.5 * SR), 'same'))[:: int(hop * SR)]
+    # 0.5 s moving mean of the power, centred ('same' convolution), via cumulative sum (np.convolve was O(N*M): hours on 87 s)
+    _p, _w = tr.mean(1).astype(np.float64) ** 2, int(0.5 * SR)
+    _c = np.concatenate([[0.0], np.cumsum(_p)])
+    _i = np.arange(len(_p)) - (_w - 1) // 2
+    _lo, _hi = np.clip(_i, 0, len(_p)), np.clip(_i + _w, 0, len(_p))
+    rms = np.sqrt(np.maximum(0.0, (_c[_hi] - _c[_lo]) / _w))[:: int(hop * SR)]
     rms_db = 20 * np.log10(rms + 1e-9)
     hi = np.percentile(rms_db, 90)
     # offsets that leave the whole video inside the track

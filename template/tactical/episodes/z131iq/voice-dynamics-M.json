@@ -1,0 +1,54 @@
+{
+ "lines": [
+  [
+   "One defender can't cover both of these.",
+   1.0,
+   "A"
+  ],
+  [
+   "Against a one-three-one, watch the bottom defender.",
+   0.0,
+   "B"
+  ],
+  [
+   "Reverse the ball... and send a runner behind the zone.",
+   0.5,
+   "B"
+  ],
+  [
+   "Now he has to choose.",
+   0.0,
+   "C"
+  ],
+  [
+   "If he stays inside... the corner opens up.",
+   0.5,
+   "D"
+  ],
+  [
+   "That's your three!",
+   1.0,
+   "D"
+  ],
+  [
+   "But if he flies out to the corner...",
+   0.5,
+   "D"
+  ],
+  [
+   "attack the space he leaves at the rim!",
+   1.0,
+   "D"
+  ],
+  [
+   "Stays inside? Corner. Flies out? Inside.",
+   0.0,
+   "E"
+  ],
+  [
+   "One defender. Two threats. Make him choose.",
+   0.5,
+   "E"
+  ]
+ ]
+}

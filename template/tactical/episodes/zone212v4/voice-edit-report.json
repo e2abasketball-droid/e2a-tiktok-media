@@ -1,0 +1,69 @@
+{
+ "A": {
+  "voice_s": 39.993,
+  "words": 94,
+  "last_end": 38.743,
+  "line_start": {
+   "intro": 0.3,
+   "promise": 2.385,
+   "form": 5.555,
+   "wing": 8.32,
+   "shoot": 11.64,
+   "dump": 16.796,
+   "middle": 21.833,
+   "kick": 26.933,
+   "recap": 32.017,
+   "lesson": 34.23,
+   "close": 36.463
+  }
+ },
+ "B": {
+  "voice_s": 39.073,
+  "words": 90,
+  "last_end": 37.823,
+  "line_start": {
+   "altA": 0.3,
+   "form": 4.635,
+   "wing": 7.4,
+   "shoot": 10.72,
+   "dump": 15.876,
+   "middle": 20.913,
+   "kick": 26.013,
+   "recap": 31.097,
+   "lesson": 33.31,
+   "close": 35.543
+  }
+ },
+ "C": {
+  "voice_s": 39.561,
+  "words": 94,
+  "last_end": 38.311,
+  "line_start": {
+   "altB": 0.3,
+   "form": 5.123,
+   "wing": 7.888,
+   "shoot": 11.208,
+   "dump": 16.364,
+   "middle": 21.401,
+   "kick": 26.501,
+   "recap": 31.585,
+   "lesson": 33.798,
+   "close": 36.031
+  }
+ },
+ "scribe_shift_s": {
+  "intro": -0.11,
+  "promise": -0.105,
+  "form": -0.1,
+  "wing": -0.115,
+  "shoot": -0.137,
+  "dump": -0.191,
+  "middle": -0.105,
+  "kick": 0.253,
+  "recap": 0.028,
+  "lesson": -0.193,
+  "close": -0.29,
+  "altA": -0.154,
+  "altB": -0.261
+ }
+}

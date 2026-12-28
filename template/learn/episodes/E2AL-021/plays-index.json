@@ -1,0 +1,315 @@
+{
+ "e2al21-base": {
+  "title": "E2AL-021 the Hammer: baseline drive, back screen, fade, Hammer pass",
+  "duration": 7.17,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.6,
+   "sink": 1.5,
+   "hscreen": 2.737,
+   "hscreen_hit": 3.05,
+   "fade": 2.7,
+   "fade_end": 4.24,
+   "pick": 3.05,
+   "hammer": 3.55,
+   "hammer_c": 4.5,
+   "shot": 4.9,
+   "shot_in": 5.97,
+   "screen_set": 2.737,
+   "end": 7.17
+  },
+  "calls": [
+   {
+    "t": 1.65,
+    "player": "X5",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al21-deep": {
+  "title": "E2AL-021 against deep help: X2 sinks to the rim, the screen buries him",
+  "duration": 7.17,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.6,
+   "sink": 1.5,
+   "hscreen": 2.799,
+   "hscreen_hit": 3.1,
+   "fade": 2.7,
+   "fade_end": 4.24,
+   "hammer": 3.55,
+   "hammer_c": 4.5,
+   "shot": 4.9,
+   "shot_in": 5.97,
+   "screen_set": 2.799,
+   "end": 7.17
+  },
+  "calls": [
+   {
+    "t": 1.65,
+    "player": "X5",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al21-finish": {
+  "title": "E2AL-021 no help comes: the driver finishes at the rim",
+  "duration": 6.272,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "layup": 4.672,
+   "layup_in": 5.072,
+   "gather": 4.074,
+   "end": 6.272
+  },
+  "calls": []
+ },
+ "e2al21-switch": {
+  "title": "E2AL-021 the defense switches the back screen: O4 seals X2 and dives",
+  "duration": 7.08,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.6,
+   "sink": 1.5,
+   "hscreen": 2.737,
+   "hscreen_hit": 3.05,
+   "fade": 2.7,
+   "fade_end": 4.24,
+   "seal": 3.587,
+   "drop": 4.321,
+   "drop_c": 4.882,
+   "layup": 5.48,
+   "layup_in": 5.88,
+   "gather": 4.882,
+   "end": 7.08
+  },
+  "calls": [
+   {
+    "t": 1.65,
+    "player": "X5",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.95,
+    "player": "X4",
+    "text": "SWITCH!"
+   }
+  ]
+ },
+ "e2al21-pnr": {
+  "title": "E2AL-021 the Hammer after a pick and roll: pop, drop, baseline drive, Hammer pass",
+  "duration": 10.594,
+  "marks": {
+   "start": 0.0,
+   "bscreen": 1.674,
+   "bscreen_hit": 2.274,
+   "drive": 1.974,
+   "help": 4.074,
+   "hscreen": 6.161,
+   "hscreen_hit": 6.574,
+   "fade": 6.124,
+   "fade_end": 7.754,
+   "hammer": 6.974,
+   "hammer_c": 7.924,
+   "shot": 8.324,
+   "shot_in": 9.394,
+   "screen_set": 6.161,
+   "end": 10.594
+  },
+  "calls": [
+   {
+    "t": 4.174,
+    "player": "X5",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al21-flash": {
+  "title": "E2AL-021 X2 anticipates the corner pass: the high post flashes to the middle",
+  "duration": 6.738,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.6,
+   "jump": 2.55,
+   "flash": 2.7,
+   "middle": 3.618,
+   "middle_c": 4.218,
+   "shot": 4.618,
+   "shot_in": 5.538,
+   "end": 6.738
+  },
+  "calls": [
+   {
+    "t": 1.65,
+    "player": "X5",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.6,
+    "player": "X2",
+    "text": "I GOT CORNER!"
+   }
+  ]
+ },
+ "e2al21-m-early": {
+  "title": "E2AL-021 mistake 1: screening too early",
+  "duration": 7.55,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.6,
+   "hscreen": 1.974,
+   "fade": 2.3,
+   "fade_end": 3.84,
+   "hammer": 3.3,
+   "hammer_c": 4.25,
+   "shot": 4.7,
+   "rim": 5.75,
+   "screen_set": 1.974,
+   "reb": 6.35,
+   "end": 7.55
+  },
+  "calls": [
+   {
+    "t": 1.65,
+    "player": "X5",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.4,
+    "player": "X2",
+    "text": "SCREEN LEFT!"
+   }
+  ]
+ },
+ "e2al21-m-short": {
+  "title": "E2AL-021 mistake 2: poor corner spacing",
+  "duration": 7.57,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.6,
+   "sink": 1.5,
+   "hscreen": 2.737,
+   "hscreen_hit": 3.05,
+   "fade_end": 4.165,
+   "hammer": 3.55,
+   "hammer_c": 4.4,
+   "shot": 4.85,
+   "rim": 5.77,
+   "screen_set": 2.737,
+   "reb": 6.37,
+   "end": 7.57
+  },
+  "calls": [
+   {
+    "t": 1.65,
+    "player": "X5",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al21-m-nohelp": {
+  "title": "E2AL-021 mistake 3: driving without creating help",
+  "duration": 7.3,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "hammer": 2.8,
+   "hammer_c": 4.0,
+   "shot": 4.45,
+   "rim": 5.5,
+   "reb": 6.1,
+   "end": 7.3
+  },
+  "calls": []
+ },
+ "e2al21-m-telegraph": {
+  "title": "E2AL-021 mistake 4: telegraphing the pass",
+  "duration": 5.5,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.6,
+   "sink": 1.5,
+   "stare": 1.9,
+   "hscreen": 2.737,
+   "fade": 2.7,
+   "fade_end": 4.24,
+   "hammer": 3.3,
+   "hammer_c": 4.1,
+   "screen_set": 2.737,
+   "end": 5.5
+  },
+  "calls": [
+   {
+    "t": 1.65,
+    "player": "X5",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.35,
+    "player": "X2",
+    "text": "HE'S LOOKING!"
+   }
+  ]
+ },
+ "e2al21-m-timing": {
+  "title": "E2AL-021 mistake 5: incorrect shooter timing",
+  "duration": 7.55,
+  "marks": {
+   "start": 0.0,
+   "fade": 0.7,
+   "fade_end": 2.24,
+   "drive": 0.55,
+   "help": 1.6,
+   "hammer": 3.3,
+   "hammer_c": 4.25,
+   "shot": 4.7,
+   "rim": 5.75,
+   "reb": 6.35,
+   "end": 7.55
+  },
+  "calls": [
+   {
+    "t": 1.65,
+    "player": "X5",
+    "text": "BALL!"
+   }
+  ]
+ },
+ "e2al21-m-force": {
+  "title": "E2AL-021 mistake 6: forcing the Hammer pass into a switch",
+  "duration": 5.95,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.55,
+   "help": 1.6,
+   "sink": 1.5,
+   "hscreen": 2.737,
+   "hscreen_hit": 3.05,
+   "fade": 2.7,
+   "fade_end": 4.24,
+   "hammer": 3.55,
+   "hammer_c": 4.55,
+   "end": 5.95
+  },
+  "calls": [
+   {
+    "t": 1.65,
+    "player": "X5",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.95,
+    "player": "X4",
+    "text": "SWITCH!"
+   }
+  ]
+ }
+}

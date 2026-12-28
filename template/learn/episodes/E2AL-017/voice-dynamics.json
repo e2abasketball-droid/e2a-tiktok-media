@@ -1,0 +1,453 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.11,
+ "voice_in": {
+  "I": -25.3,
+  "LRA": 6.4,
+  "TP": -5.1
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 5.9,
+  "TP": -1.9
+ },
+ "lines": [
+  {
+   "text": "The read and react offense. No memorized play can predict every defense. So we teach players to read, and to react.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.76
+  },
+  {
+   "text": "In European basketball, coaches talk about basketball IQ. It is not talent. It is decision making.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "The defense always gives you something. A player with IQ sees it first, and takes it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "We start from a simple five-out structure, and build a system of reads.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "A set play tells every player where to go. It works, until the defense takes the first option away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "Principles tell players what to do when the defense moves. Same start, different answers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.39
+  },
+  {
+   "text": "The guard wants to pass to the wing. If the wing is denied, he cuts backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "If the pass is caught and the passer's defender relaxes, the passer cuts in front for a give and go.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "If the defender jumps to the ball, the passer cuts through, and everyone fills the open spots.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "Three defenses, three answers. Nothing is forced. The defense decides, and we react.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.88
+  },
+  {
+   "text": "Everything starts with correct spacing. Five players on the perimeter, four to five meters apart.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "Two wings, two corners, and the ball at the top. The paint stays empty, for drives and cuts.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.66
+  },
+  {
+   "text": "When the ball moves, the spacing moves with it. Each player keeps a passing line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "Good spacing makes every help defender travel further.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "Pass and cut. The first rule: after a pass, you move.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.75,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "The guard passes to the wing. His defender turns his head to follow the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "That is the moment. The passer cuts in front, and the return pass arrives on time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.52
+  },
+  {
+   "text": "The cut starts with the pass, not before. The timing creates the advantage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.84
+  },
+  {
+   "text": "Filling empty spaces. Every cut leaves a hole, and a teammate fills it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.9
+  },
+  {
+   "text": "This time, the defender jumps to the ball. So the cutter keeps going, and clears to the weak-side corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.52
+  },
+  {
+   "text": "The corner lifts to the wing. The wing fills the top. Five-out again, in two seconds.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.0
+  },
+  {
+   "text": "Now the ball can be reversed. Fill the space behind the cutter, never the space he is cutting to.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Reading defensive denial. The defender overplays the passing lane, his hand in the line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Do not fight for the ball. Take him one step up, then cut hard behind him to the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "The passer reads the cut. A bounce pass, away from the defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.55
+  },
+  {
+   "text": "The corner stays deep, so his defender cannot help. Denial becomes a layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.62
+  },
+  {
+   "text": "Reacting to dribble penetration. When the ball goes to the rim, everybody moves.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "The ball-side wing slides down, into the helper's blind spot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "The weak-side wing moves to the top, behind the drive, as a safety outlet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "The corners stay wide and deep. Their defenders must choose: help, or stay home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "If nobody helps, the driver finishes. Nothing is fixed: every reaction depends on the defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "Drive and kick. The drive pulls a defender out of position.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "The wing's defender helps. The driver sees it, and kicks the ball out before he is stopped.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "The shooter is already set, hands ready, feet behind the line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.23
+  },
+  {
+   "text": "The closeout is late. Catch, and shoot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.7
+  },
+  {
+   "text": "The extra pass. A good shot can become a great shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.84
+  },
+  {
+   "text": "This time, the defense rotates. The corner defender closes out to the wing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.21
+  },
+  {
+   "text": "That leaves the corner. One more pass, and the shot is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "Do not take the first shot. Make the defense run one more time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.31
+  },
+  {
+   "text": "Combining reads. One possession, several decisions, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.33
+  },
+  {
+   "text": "Pass to the wing. The defender jumps to the ball, so the passer cuts through.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "The spots are filled, and the ball is reversed to the top.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "The drive. The help comes from the wing, and the ball is kicked out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "The corner defender rotates up. Extra pass, and an open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "Nobody called a play. Five players read the same defense, and reacted together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.29
+  },
+  {
+   "text": "Common mistakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.07
+  },
+  {
+   "text": "Moving without purpose. The weak-side wing drifts into the lane, and brings his defender. Stay in your space: the kick-out is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.81
+  },
+  {
+   "text": "Cutting into an occupied space. Two players, one spot. One defender guards both. Cut to the empty space, and let teammates fill.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.24
+  },
+  {
+   "text": "Poor timing. The cut comes before the passer is ready, and the defender recovers. Cut when the passer can see you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.04
+  },
+  {
+   "text": "Forcing the first shot. The drive meets two defenders. Kick it out, and the shot gets better.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.3
+  },
+  {
+   "text": "Ignoring defensive reactions. The wing is denied, but keeps asking for the ball. The pass is stolen. Read it, and cut backdoor.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.73
+  },
+  {
+   "text": "Space the floor. Pass and cut. Fill the empty spot. Read the denial. React to every drive. Make the extra pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "Read the defense, and let it decide for you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.07
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  }
+ ],
+ "mix": {
+  "I": -14.7,
+  "LRA": 6.7,
+  "TP": -1.4
+ }
+}

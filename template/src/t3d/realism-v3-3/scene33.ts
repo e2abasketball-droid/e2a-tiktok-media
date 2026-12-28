@@ -14,6 +14,7 @@ import {bonesV3} from '../realism-v3/athleteV3.ts';
 import type {BallState} from './motion33.ts';
 import {ballState33, clothV33, framesV33, motionV33} from './motion33.ts';
 import {source33} from './clips33.ts';
+import {AFIX} from '../athleteFix.ts';
 
 export type Athlete33 = {
   sc: number; fr: V3Frame; pose: Pose; cloth: {jersey?: Cloth & {maxDisp?: number}; shorts?: Cloth & {maxDisp?: number}}; ball?: V3;
@@ -38,5 +39,7 @@ export const athleteV33 = (play: Play, id: string, t: number, rig: RigV3, ball: 
   const sc = meshScale(rig, pose);
   const fr = bonesV3(rig, pose, sc, {pos: ball.pos, held: ball.holder === id});
   const cl = clothAt(play, id, t);
-  return {sc, fr, pose, cloth: {jersey: cl, shorts: cl}, source: 'legacy-fallback'};
+  // V2 garment (athleteFix.garment): the shorts do not swing with the jersey spring (a third of the sway, no twist)
+  const sh = AFIX.garment ? {...cl, sway: [cl.sway[0] / 3, cl.sway[1] / 3, cl.sway[2] / 3] as V3, twist: 0, flutter: 0} : cl;
+  return {sc, fr, pose, cloth: {jersey: cl, shorts: sh}, source: 'legacy-fallback'};
 };

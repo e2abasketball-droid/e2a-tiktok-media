@@ -22,6 +22,9 @@ import {bonesFromPose, qconj, qmul, qrot, qslerp} from '../skelclip.ts';
 import type {Play} from '../../tactical/play.ts';
 import {posAt, sample} from '../../tactical/play.ts';
 
+import {AFIX} from '../athleteFix.ts';
+import {freeHandPose, limitHand} from '../handPoses.ts';
+
 export type FingerRest = {K: V3; M: V3; T: V3; TB: V3; TT: V3; W: V3; palm: V3; axis: V3; thumbAxis: V3; palmN: V3};
 export type CorrectiveDesc = {name: string; bone: string; parent: string; key: number; axis?: V3; mode?: 'angle' | 'flex' | 'raise' | 'flexUp'};
 export type RigV3 = SkelRig & {version: string; variant: 'off' | 'def'; H: number; kit: Record<string, string>; fingers: Record<'L' | 'R', FingerRest>; correctives: CorrectiveDesc[]};
@@ -215,6 +218,19 @@ export const bonesV3 = (rig: RigV3, P: Pose, scale: number, ball?: BallCtx, weig
   for (const s of ['L', 'R'] as const) {
     const fr = rig.fingers[s];
     const hand = by.get(`hand.${s}`)!;
+    // V2 hand library (opt-in): a free hand takes an anatomical pose from its arm; the wrist extends for open poses
+    let free: ReturnType<typeof freeHandPose> | null = null;
+    if (AFIX.hands && !(ball && ball.held)) {
+      const S = at(`upperarm.${s}`), Wr = at(`hand.${s}`), E = at(`forearm.${s}`);
+      const A = len(sub(E, S)) + len(sub(Wr, E));
+      const chestDir = qrot(qmul(bones.chest, qconj(by.get('chest')!.R)), [0, -1, 0] as V3); // rest faces -y
+      const d = sub(Wr, S);
+      free = freeHandPose(len(d) / A, d[2] / A, dot(d, norm([chestDir[0], chestDir[1], 0])) / A, s === 'L' ? 0 : 1);
+      if (Math.abs(free.wrist) > 1e-4) {
+        const D0 = qmul(bones[`hand.${s}`], qconj(hand.R));
+        bones[`hand.${s}`] = qmul(axisAngle(qrot(D0, fr.axis), free.wrist), bones[`hand.${s}`]);
+      }
+    }
     const D = qmul(bones[`hand.${s}`], qconj(hand.R)); // world delta of the hand from its rest
     const wrist = at(`hand.${s}`);
     const W = (x: V3): V3 => add(wrist, qrot(D, mul(sub(x, fr.W), scale)));
@@ -226,7 +242,11 @@ export const bonesV3 = (rig: RigV3, P: Pose, scale: number, ball?: BallCtx, weig
     let thumb = ATHLETE_V3.relaxCurl * 0.5;
     let w = 0;
     let tipGap = NaN, thumbGap = NaN, palmGap = NaN;
-    if (ball) {
+    if (free) {
+      curl = free.f1;
+      curl2 = free.f2;
+      thumb = free.th;
+    } else if (ball) {
       const r = ATHLETE_V3.ballR;
       const dPalm = len(sub(ball.pos, palm));
       w = smooth((ATHLETE_V3.gripReach - dPalm) / (ATHLETE_V3.gripReach - ATHLETE_V3.gripFull));
@@ -250,6 +270,12 @@ export const bonesV3 = (rig: RigV3, P: Pose, scale: number, ball?: BallCtx, weig
       tipGap = len(sub(T1, ball.pos)) - r;
       thumbGap = len(sub(rotAbout(TT, TB, axisAngle(tax, thumb)), ball.pos)) - r;
       palmGap = dPalm - r;
+    }
+    if (AFIX.hands && !free) {
+      const lim = limitHand({f1: curl, f2: curl2, th: thumb, wrist: 0});
+      curl = lim.f1;
+      curl2 = lim.f2;
+      thumb = lim.th;
     }
     bones[`fingers1.${s}`] = qmul(qmul(axisAngle(ax, curl), D), by.get(`fingers1.${s}`)!.R);
     bones[`fingers2.${s}`] = qmul(qmul(axisAngle(ax, curl + curl2), D), by.get(`fingers2.${s}`)!.R);

@@ -1,0 +1,485 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.4,
+ "voice_in": {
+  "I": -25.1,
+  "LRA": 3.2,
+  "TP": -5.8
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 3.0,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The one-three-one three-quarter court press. Let them inbound. Then take the court away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.56
+  },
+  {
+   "text": "Chapter one. Understanding three-quarter court pressure.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.18
+  },
+  {
+   "text": "Full-court pressure starts on the inbound. Half-court pressure waits at the centre line. Three-quarter pressure lives in between: it picks up near the free-throw line, and attacks before half court.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.55
+  },
+  {
+   "text": "Not our one-three-one zone, which contains. Not the half-court trap, which waits past the centre line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.82
+  },
+  {
+   "text": "We allow the inbound on purpose. It gives our five time to get organized.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "Chapter two. The initial alignment.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "One front defender at the free-throw line. Three across the middle, just before half court. One safety, deep.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "The front defender turns the ball. The wings wait on the sidelines, and trap. The middle owns the centre.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "The safety protects the basket and every long pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "One philosophy for all five: show the sideline, take the middle, trap before half court, and protect the basket first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "Chapter three. Influencing the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "The front defender meets the catch on the inside shoulder, an arm's length away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.83
+  },
+  {
+   "text": "He does not reach. He takes away the middle, and turns the dribbler up the sideline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.24
+  },
+  {
+   "text": "Controlled pressure: fast enough to push, slow enough to stay in front.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.11
+  },
+  {
+   "text": "The wing waits ahead, near half court. The middle defender slides to the ball side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "Chapter four. Creating the first trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.9
+  },
+  {
+   "text": "The trigger: the dribbler is on the sideline, head down, near the centre line. Now the wing comes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.69
+  },
+  {
+   "text": "From the front, low and under control. The front defender closes from behind and seals the middle. Knee to knee. No gap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "Hands up, vertical: each defender owns his cylinder. Reaching or pushing is a foul.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "The clock helps us: eight seconds to reach the frontcourt, five for a closely guarded player holding the ball. The sideline and the centre line trap with us.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "And talk. The wing calls the trap. The others answer with their jobs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.49
+  },
+  {
+   "text": "Chapter five. Rotations behind the trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.84
+  },
+  {
+   "text": "Two defenders trap. Three guard the closest passes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "The middle defender takes the pass to the centre. The safety moves up the line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "The weak-side wing drops to the basket and reads the diagonal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.47
+  },
+  {
+   "text": "The pass back is free. We give it. We never give the middle, or the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Chapter six. Reacting to ball reversal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.83
+  },
+  {
+   "text": "The ball goes back, then across. Nobody chases it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "The front defender sprints across, inside the ball. The other wing steps up. The first wing drops to the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "The middle and the safety slide with the ball. Same shape, other side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.01
+  },
+  {
+   "text": "Fast reversal: contain, no trap. Shift while the ball is in the air.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.19
+  },
+  {
+   "text": "Chapter seven. Protecting against long passes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.65
+  },
+  {
+   "text": "The safety is the last line. Always deeper than the deepest attacker, between the ball and the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.03
+  },
+  {
+   "text": "He reads the passer's eyes. A lob hangs, and he takes it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "If it is caught, he stops it in front and delays. Help sprints back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Now the safety plays too high. One pass over his head, and it is a layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.42
+  },
+  {
+   "text": "Chapter eight. Transition into half-court defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "The ball crosses half court under control. The press is over.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.02
+  },
+  {
+   "text": "Call it. Sprint back. Basket first, ball second, shooters third.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The same five slide into the one-three-one zone: front defender to the top, wings to the wings, middle to the high post, safety to the baseline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "Or your designated half-court system: same priorities, then match up.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.58
+  },
+  {
+   "text": "Chapter nine. Common mistakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.55
+  },
+  {
+   "text": "Pressing before everyone is organized. The safety is not home. Long pass, layup. Get set first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.55
+  },
+  {
+   "text": "Leaving the middle open. One pass to the centre, the press is broken. The middle defender never leaves it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "Unsupported traps. Nobody covers the sideline pass. Trap only when the three behind are ready.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.06
+  },
+  {
+   "text": "Poor safety position. Too high, and the long pass is free. Stay deeper than the deepest attacker.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.92
+  },
+  {
+   "text": "Slow reactions to reversal. The weak side is open. Shift on the pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.57
+  },
+  {
+   "text": "Unnecessary fouls. Reaching from behind. Hands up, feet first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.4
+  },
+  {
+   "text": "Failure to recover. The press is broken, and everyone jogs. Sprint back, protect the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "Chapter ten. Complete game situations.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.91,
+   "gain_db": 0.01,
+   "level_out_rel_db": -1.52
+  },
+  {
+   "text": "Situation one. The sideline trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -23.82,
+   "gain_db": 2.92,
+   "level_out_rel_db": -2.58
+  },
+  {
+   "text": "Inbound allowed. Turned up the line, trapped before half court. The lob is picked off in the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.12
+  },
+  {
+   "text": "Situation two. Ball reversal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -24.56,
+   "gain_db": 3.66,
+   "level_out_rel_db": -2.71
+  },
+  {
+   "text": "Back, then across. The press shifts, no chasing, contain on the other side. Eight seconds.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.99
+  },
+  {
+   "text": "Situation three. The press is broken.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -25.58,
+   "gain_db": 4.5,
+   "level_out_rel_db": -3.05
+  },
+  {
+   "text": "A pass up the line beats the trap. The safety delays, everyone sprints back, the zone is set. Contested shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "Use it to change the tempo, after a made basket, or against a weak ball handler. Its weaknesses: the middle, the long pass, and tired legs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.23
+  },
+  {
+   "text": "Show the sideline. Take the middle. Trap with support. Protect the basket. E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 3.3,
+  "TP": -1.5
+ }
+}

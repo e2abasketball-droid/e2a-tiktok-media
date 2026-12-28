@@ -1,0 +1,96 @@
+{
+ "passed": 15,
+ "failed": 0,
+ "results": [
+  {
+   "play": "hornsdr-roll",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "every defender guards an existing attacker",
+   "ok": true,
+   "value": "O1,O2,O3,O4,O5"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "5.15 m/s (X5@6.38)"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "16.8 m/s² (O1@4.84)"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.86 m (O5-X1@3.73)"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "12.2 m/s"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.81 m (X5@5.84)"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "12.0 m/s over 5.0 m"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride)",
+   "ok": true,
+   "value": "3.13 m/s"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "O5 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "1.24 m"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "O5 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "2.50 m"
+  },
+  {
+   "play": "hornsdr-roll",
+   "check": "O5 screen 3.77–4.58s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  }
+ ]
+}

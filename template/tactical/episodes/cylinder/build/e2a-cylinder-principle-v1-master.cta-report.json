@@ -1,0 +1,55 @@
+{
+  "input": "/home/user/e2a-tiktok-media/template/tactical/episodes/cylinder/build/nocta-A.mp4",
+  "output": "/home/user/e2a-tiktok-media/template/tactical/episodes/cylinder/build/e2a-cylinder-principle-v1-master.mp4",
+  "cta_from_s": 47.9,
+  "cta_visible_s": 2.9,
+  "props": {
+    "enabled": true,
+    "variant": "minimal",
+    "duration": 3.8999999999999986,
+    "headline": "VIDEOS LIKE OURS\nFOR YOUR CLUB?",
+    "action": "DM ‘CONTENT’",
+    "eyebrow": "E2A SPORTS",
+    "animation": "fadeRise",
+    "backgroundOpacity": 0.55,
+    "placement": "upper",
+    "bottomY": 1490,
+    "align": "left",
+    "fontScale": 0.92,
+    "topY": 300,
+    "from": 0
+  },
+  "input_probe": {
+    "duration": 50.8,
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 1524,
+    "audio": {
+      "codec_name": "aac",
+      "channels": 1,
+      "sample_rate": "48000",
+      "bit_rate": "210216"
+    }
+  },
+  "output_probe": {
+    "duration": 50.8,
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 1524,
+    "audio": {
+      "codec_name": "aac",
+      "channels": 1,
+      "sample_rate": "48000",
+      "bit_rate": "210219"
+    }
+  },
+  "same_frames": true,
+  "same_size": true,
+  "duration_delta_s": 0.0,
+  "audio_identical": true,
+  "psnr_before_cta_db": "45.129509",
+  "sha256": "6b994fc061ebc3c0037ce83444180c0da19d54fbade55c67a364a9fb583f597b",
+  "pass": true
+}

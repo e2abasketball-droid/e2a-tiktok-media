@@ -1,0 +1,533 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.06,
+ "voice_in": {
+  "I": -25.0,
+  "LRA": 4.4,
+  "TP": -5.1
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 4.1,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "A ball screen. The defense switches. The advantage is gone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "Or is it? Today: recognize, manipulate and punish the switch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "Attacking a switch is much more than isolating a mismatch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.01
+  },
+  {
+   "text": "Teams switch to take the screen away: the two defenders simply exchange players.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "The ball handler is contained, the roller is covered, and the screen's advantage disappears.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.83
+  },
+  {
+   "text": "But every switch has a price.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.65,
+   "gain_db": 0.09,
+   "level_out_rel_db": -1.3
+  },
+  {
+   "text": "Size and speed mismatches. A missed call. A moment of separation. A small defender on the wrong side of the post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.24
+  },
+  {
+   "text": "This switch creates two mismatches.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.71,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.51
+  },
+  {
+   "text": "Inside, a smaller defender is now guarding the screener.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.11
+  },
+  {
+   "text": "Outside, a slower big is guarding the ball handler.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.56
+  },
+  {
+   "text": "But a mismatch is only an advantage if the floor is spaced to use it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.64
+  },
+  {
+   "text": "Here, the other four stand and watch. The help is loaded, and the shot is contested.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "Here, they space the floor. The helper has to stay home, and the big is alone in space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "Some defenses switch before the screen happens.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "The screener reads it: his defender jumps out early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "So he never sets the screen. He slips to the rim, into the space the switch left.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "He leaves as the defender commits, not before. The pass goes over the top, early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "The weak side stays wide: the low man is too far to help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "But slip against a defender who is not switching, and you run into him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "No screen, no advantage. Read the switch first, then slip.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
+  },
+  {
+   "text": "The ghost screen: the screener runs in, then pops out before contact.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "Two defenders, one decision, a moment of hesitation.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "If both go to the ball, the ghost is open for the shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "If they stay home, the ball handler attacks the space. The help comes: kick out, shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.43
+  },
+  {
+   "text": "If they switch cleanly, nothing is lost. Flow into the next action.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.22
+  },
+  {
+   "text": "Now the switch is made, and a small defender is on the roller.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.18
+  },
+  {
+   "text": "Seal him early. Wide base, low hips, legal arms. No pushing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "Sit deep, near the rim. One step from a layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "Improve the angle: the corner lifts to the wing, and the entry comes from the side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "If he fronts the post, check the weak side. The low man is behind him, so the lob is gone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "Swing the ball. Now he is on the wrong side of the seal. High to low, finish.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
+  },
+  {
+   "text": "When the defense is comfortable switching, screen again.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "A re-screen from a new angle. The same two defenders must talk again.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.02
+  },
+  {
+   "text": "One of them is late. The low man has to tag the roller, and the corner is free.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.79
+  },
+  {
+   "text": "Or screen the mismatch itself. A shooter sets a ball screen on the slow big.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.59
+  },
+  {
+   "text": "The big switches onto a shooter, and the closeout is late.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.64
+  },
+  {
+   "text": "Smart defenses send help to a mismatch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "A helper digs on the post. The post passes out, early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The shooter has relocated. The closeout is hard, so one more pass: an open corner three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.22
+  },
+  {
+   "text": "When the big is attacked, the low man helps at the rim: baseline cut behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  },
+  {
+   "text": "All five players exploit the mismatch: the one with the ball, and the four who make help costly.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "Defenses have counters.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.88,
+   "gain_db": 0.32,
+   "level_out_rel_db": -1.53
+  },
+  {
+   "text": "The scram switch: a helper fronts the post, and the small defender runs out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "Beat it with speed: pass to his man before he gets there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Pre-switches and early help remove the mismatch early. Answer with slips, and cutters behind the help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "The post double team. Pass out on the catch, before the trap closes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "Isolating every mismatch. The defense loads up and waits.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.69
+  },
+  {
+   "text": "The right way: draw help, then move the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.23
+  },
+  {
+   "text": "Stopping the movement. Four players watch, the helpers sit in the lane, and the entry is stolen.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.16
+  },
+  {
+   "text": "The right way: keep moving, so every helper leaves somebody.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.71
+  },
+  {
+   "text": "Slipping without reading. The defender never switched.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "The right way: slip when the switch comes early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.8
+  },
+  {
+   "text": "A poor entry angle. From the top, straight into the defender's hands.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.67
+  },
+  {
+   "text": "The right way: lift to the wing, enter from the side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.64
+  },
+  {
+   "text": "Letting the defense recover. Too many dribbles, and the scram erases it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "The right way: attack the moment the switch happens.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.19
+  },
+  {
+   "text": "Forcing a contested shot into a double team.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.31
+  },
+  {
+   "text": "The right way: kick it out for the open shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "Three possessions, at game speed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.31
+  },
+  {
+   "text": "One: the switch comes early, and the screener slips to the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.81
+  },
+  {
+   "text": "Two: a legal seal, a better angle, a deep catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Three: help on the mismatch. Kick out, swing, open shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.33
+  },
+  {
+   "text": "Recognize the switch. Use the mismatch, don't just isolate it. Slip and ghost before the switch, seal and re-screen after it. When help comes, move the ball. Five players attack the switch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.65
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.56
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 6.2,
+  "TP": -1.5
+ }
+}

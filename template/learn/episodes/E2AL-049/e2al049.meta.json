@@ -1,0 +1,459 @@
+{
+ "duration": 359.795,
+ "cuts": {
+  "ch1": 12.837,
+  "ch2": 39.4,
+  "ch3": 66.5,
+  "ch4": 85.44,
+  "ch5": 112.86,
+  "ch6": 136.24,
+  "ch7": 154.38,
+  "ch8": 179.0,
+  "ch9": 198.94,
+  "ch10": 228.32,
+  "ch11": 273.78,
+  "summary": 337.135,
+  "outro": 353.835
+ },
+ "chapters": [
+  {
+   "n": 0,
+   "title": "Intro",
+   "start": 0.0
+  },
+  {
+   "n": 1,
+   "title": "Recognizing three-quarter pressure",
+   "start": 12.837
+  },
+  {
+   "n": 2,
+   "title": "Initial offensive organization",
+   "start": 39.4
+  },
+  {
+   "n": 3,
+   "title": "Manipulating the first defender",
+   "start": 66.5
+  },
+  {
+   "n": 4,
+   "title": "Occupying spaces between the lines",
+   "start": 85.44
+  },
+  {
+   "n": 5,
+   "title": "Avoiding sideline traps",
+   "start": 112.86
+  },
+  {
+   "n": 6,
+   "title": "Attacking the weak side",
+   "start": 136.24
+  },
+  {
+   "n": 7,
+   "title": "Escaping a completed trap",
+   "start": 154.38
+  },
+  {
+   "n": 8,
+   "title": "Attacking behind the middle line",
+   "start": 179.0
+  },
+  {
+   "n": 9,
+   "title": "Managing half-court entry",
+   "start": 198.94
+  },
+  {
+   "n": 10,
+   "title": "Common mistakes",
+   "start": 228.32
+  },
+  {
+   "n": 11,
+   "title": "Complete game situations",
+   "start": 273.78
+  }
+ ],
+ "speeds": {
+  "00-intro": [
+   0.81
+  ],
+  "00-lines": [
+   0.1,
+   0.39
+  ],
+  "01-045": [
+   0.09
+  ],
+  "01-allowed": [
+   0.34,
+   0.42,
+   0.76
+  ],
+  "01-invite": [
+   0.54,
+   1.0
+  ],
+  "01-count": [
+   0.26
+  ],
+  "02-jobs": [
+   0.29
+  ],
+  "02-why": [
+   0.03
+  ],
+  "02-before": [
+   0.41
+  ],
+  "03-push": [
+   0.19,
+   0.31
+  ],
+  "03-swing": [
+   0.09,
+   1.08,
+   1.1
+  ],
+  "03-drive": [
+   0.51,
+   0.4
+  ],
+  "03-commit": [
+   0.33,
+   0.69
+  ],
+  "04-seams": [
+   0.1
+  ],
+  "04-where": [
+   0.19
+  ],
+  "04-behind": [
+   0.35,
+   1.0
+  ],
+  "04-scan": [
+   0.16,
+   0.9,
+   0.9
+  ],
+  "04-face": [
+   0.32,
+   0.54
+  ],
+  "05-wants": [
+   0.32,
+   0.53
+  ],
+  "05-early": [
+   0.74,
+   1.0
+  ],
+  "05-central": [
+   0.51
+  ],
+  "05-back": [
+   1.1,
+   1.1,
+   1.09
+  ],
+  "06-shift": [
+   0.26,
+   0.12
+  ],
+  "06-reverse": [
+   1.07,
+   1.12
+  ],
+  "06-diag": [
+   1.12,
+   1.12
+  ],
+  "06-onemore": [
+   0.38,
+   1.0
+  ],
+  "07-closes": [
+   0.26,
+   0.21,
+   0.0
+  ],
+  "07-five": [
+   0.05
+  ],
+  "07-windows": [
+   0.29
+  ],
+  "07-over": [
+   0.21,
+   0.43,
+   1.12
+  ],
+  "08-out": [
+   0.18,
+   0.59
+  ],
+  "08-forward": [
+   0.29,
+   1.0
+  ],
+  "08-32": [
+   1.12,
+   1.12
+  ],
+  "08-commit": [
+   0.83,
+   1.12
+  ],
+  "08-home": [
+   1.12
+  ],
+  "09-rules": [
+   0.21,
+   0.35
+  ],
+  "09-back": [
+   0.5
+  ],
+  "09-sideline": [
+   0.94
+  ],
+  "09-adv": [
+   0.56
+  ],
+  "09-slow": [
+   1.12
+  ],
+  "09-rush": [
+   1.0
+  ],
+  "10-card": [
+   0.25
+  ],
+  "10-m1-bad": [
+   1.0
+  ],
+  "10-m2-bad": [
+   1.0
+  ],
+  "10-m2-good": [
+   1.0
+  ],
+  "10-m3-bad": [
+   1.0
+  ],
+  "10-m3-good": [
+   1.0
+  ],
+  "10-m4-bad": [
+   1.0
+  ],
+  "10-m4-good": [
+   1.0
+  ],
+  "10-m5-bad": [
+   1.0
+  ],
+  "10-m5-good": [
+   1.0
+  ],
+  "10-m6-bad": [
+   1.0
+  ],
+  "10-m6-good": [
+   1.0
+  ],
+  "10-m7-bad": [
+   0.71
+  ],
+  "10-m8-bad": [
+   1.0
+  ],
+  "11-card": [
+   0.14
+  ],
+  "11-live1": [
+   1.1
+  ],
+  "11-live2": [
+   1.07
+  ],
+  "11-live3": [
+   1.11
+  ],
+  "11-replay1a": [
+   1.12,
+   1.08,
+   0.91,
+   1.12
+  ],
+  "11-replay1b": [
+   1.12,
+   1.12
+  ],
+  "11-replay2": [
+   1.12,
+   0.99,
+   0.52,
+   1.12
+  ],
+  "11-replay3a": [
+   0.68,
+   0.33,
+   0.31,
+   1.12,
+   1.12
+  ],
+  "11-replay3b": [
+   1.12,
+   1.12
+  ],
+  "12-summary": [
+   0.97
+  ],
+  "12-passes": [
+   1.0
+  ],
+  "12-end": [
+   0.0
+  ]
+ },
+ "cams": {
+  "FULL": {
+   "type": "orbit",
+   "target": [
+    -0.318,
+    14.35,
+    0.6
+   ],
+   "dist": 35.275,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "PRESS": {
+   "type": "orbit",
+   "target": [
+    -0.626,
+    17.1,
+    0.6
+   ],
+   "dist": 30.04,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "BACK": {
+   "type": "orbit",
+   "target": [
+    -1.198,
+    20.6,
+    0.6
+   ],
+   "dist": 22.74,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "PICK": {
+   "type": "orbit",
+   "target": [
+    -3.563,
+    23.25,
+    0.6
+   ],
+   "dist": 17.304,
+   "pitch": 48,
+   "yaw": 90,
+   "fov": 34
+  },
+  "TRAP": {
+   "type": "orbit",
+   "target": [
+    -4.341,
+    16.75,
+    0.6
+   ],
+   "dist": 14.047,
+   "pitch": 50,
+   "yaw": 90,
+   "fov": 34
+  },
+  "TRAPW": {
+   "type": "orbit",
+   "target": [
+    -2.856,
+    15.5,
+    0.6
+   ],
+   "dist": 17.257,
+   "pitch": 50,
+   "yaw": 90,
+   "fov": 34
+  },
+  "REV": {
+   "type": "orbit",
+   "target": [
+    -1.136,
+    20.2,
+    0.6
+   ],
+   "dist": 22.99,
+   "pitch": 50,
+   "yaw": 90,
+   "fov": 34
+  },
+  "DEEP": {
+   "type": "orbit",
+   "target": [
+    -1.019,
+    12.5,
+    0.6
+   ],
+   "dist": 24.642,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "MID": {
+   "type": "orbit",
+   "target": [
+    -1.136,
+    14.0,
+    0.6
+   ],
+   "dist": 22.99,
+   "pitch": 50,
+   "yaw": 90,
+   "fov": 34
+  },
+  "FRONT": {
+   "type": "orbit",
+   "target": [
+    -1.174,
+    8.35,
+    0.6
+   ],
+   "dist": 22.857,
+   "pitch": 52,
+   "yaw": 90,
+   "fov": 34
+  },
+  "FIN": {
+   "type": "orbit",
+   "target": [
+    -0.932,
+    6.35,
+    0.6
+   ],
+   "dist": 20.989,
+   "pitch": 50,
+   "yaw": 90,
+   "fov": 34
+  }
+ }
+}

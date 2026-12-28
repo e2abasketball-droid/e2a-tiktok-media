@@ -1,0 +1,85 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.64,
+ "voice_in": {
+  "I": -23.7,
+  "LRA": 2.8,
+  "TP": -4.0
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 2.5,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Your defender won't let you catch the ball?",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.27
+  },
+  {
+   "text": "Perfect.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -20.3,
+   "gain_db": 1.16,
+   "level_out_rel_db": -1.57
+  },
+  {
+   "text": "Stop fighting for the pass.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -19.92,
+   "gain_db": 0.27,
+   "level_out_rel_db": -1.46
+  },
+  {
+   "text": "Because the moment he overplays, he gives you something better.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Move the ball to the high post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "Then attack the space behind him.",
+   "phase": "A",
+   "target_off": 0.5,
+   "level_in_db": -18.57,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "One cut. One pass. An easy finish.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.12
+  },
+  {
+   "text": "Don't fight the denial. Make it your advantage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.83,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.24
+  }
+ ],
+ "mix": {
+  "I": -14.7,
+  "LRA": 3.1,
+  "TP": -1.5
+ }
+}

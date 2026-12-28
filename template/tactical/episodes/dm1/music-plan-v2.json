@@ -1,0 +1,5 @@
+{"duration": 78.8,
+ "note": "V2 score (owner brief 2026-12-02): hook 0-4.75 aggressive garage/breakbeat; transition (kick out, texture on) to 'Number one' 5.031; calm deep/minimal garage through the five fixes (energy rises fix by fix); restrained half-time on the Fix 4 slow motion 42.741-48.641; tension + opening motif on 'But can you actually take the ball?' 72.90; full kit back exactly on 'Follow' 75.42; clean end 78.8.",
+ "sections": [[0, 4.75, "hook", 1], [4.75, 5.031, "transition", 0], [5.031, 20.568, "calm", 0.3], [20.568, 32.87, "calm", 0.4],
+              [32.87, 42.741, "calm", 0.5], [42.741, 48.641, "halftime", 0], [48.641, 56.501, "calm", 0.55], [56.501, 69.611, "calm", 0.62],
+              [69.611, 72.9, "calm", 0.7], [72.9, 75.42, "tension", 0], [75.42, 78.8, "outro", 1]]}

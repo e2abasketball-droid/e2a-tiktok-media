@@ -1,0 +1,4 @@
+# 2026-12-04 EuroLeague vs NBA rim rule: derived audio is rebuilt by tactical/episodes/rimrule/_audio-rimrule.sh
+# (music bed comes from the private licensed library; wavs are large). The ONE narrator take (take-raw.mp3) is kept.
+*.wav
+music.mp3

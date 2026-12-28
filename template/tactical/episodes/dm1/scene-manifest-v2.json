@@ -1,0 +1,539 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "durationFrames": 2364,
+ "durationSec": 78.8,
+ "scenes": [
+  {
+   "scene": "HOOK",
+   "component": "Hook",
+   "startFrame": 0,
+   "endFrame": 151,
+   "durationFrames": 151,
+   "startSec": 0.0,
+   "endSec": 5.033,
+   "transitionIn": "cut",
+   "shots": [
+    {
+     "id": "hook-beat",
+     "play": "hook",
+     "startFrame": 0,
+     "endFrame": 45,
+     "name": "beaten defender: low tracking, the misplaced (left) foot lights red, freeze on the loss of balance",
+     "durationFrames": 45
+    },
+    {
+     "id": "hook-teaser1",
+     "play": "contain",
+     "startFrame": 45,
+     "endFrame": 52,
+     "name": "teaser 1/5: distance",
+     "durationFrames": 7
+    },
+    {
+     "id": "hook-teaser2",
+     "play": "contain",
+     "startFrame": 52,
+     "endFrame": 58,
+     "name": "teaser 2/5: footwork before reaching",
+     "durationFrames": 6
+    },
+    {
+     "id": "hook-teaser3",
+     "play": "t3-active",
+     "startFrame": 58,
+     "endFrame": 65,
+     "name": "teaser 3/5: active hands",
+     "durationFrames": 7
+    },
+    {
+     "id": "hook-teaser4",
+     "play": "t4-angle",
+     "startFrame": 65,
+     "endFrame": 71,
+     "name": "teaser 4/5: angle",
+     "durationFrames": 6
+    },
+    {
+     "id": "hook-teaser5",
+     "play": "t5-chop",
+     "startFrame": 71,
+     "endFrame": 78,
+     "name": "teaser 5/5: controlled deceleration",
+     "durationFrames": 7
+    },
+    {
+     "id": "hook-hero",
+     "play": "contain",
+     "startFrame": 78,
+     "endFrame": 151,
+     "name": "hero: the defender beats the angle in slow motion; title BECOME A DEFENSIVE NIGHTMARE",
+     "durationFrames": 73
+    }
+   ],
+   "narration": [
+    "Five",
+    "small",
+    "fixes",
+    "that",
+    "will",
+    "make",
+    "you",
+    "a",
+    "nightmare",
+    "to",
+    "play",
+    "against."
+   ],
+   "events": [
+    {
+     "t": 1.12,
+     "scene": "HOOK",
+     "event": "freeze on the defender's loss of balance (play t=1.22)"
+    }
+   ],
+   "anchors": [
+    {
+     "word": "nightmare",
+     "t": 2.571,
+     "scene": "HOOK",
+     "use": "NIGHTMARE title"
+    }
+   ]
+  },
+  {
+   "scene": "TIP01",
+   "component": "Tip01Distance",
+   "startFrame": 151,
+   "endFrame": 617,
+   "durationFrames": 466,
+   "startSec": 5.033,
+   "endSec": 20.567,
+   "transitionIn": "cut",
+   "shots": [
+    {
+     "id": "t1-intro",
+     "play": "contain",
+     "startFrame": 151,
+     "endFrame": 231,
+     "name": "FIX 01 header: on-ball stance at a neutral gap, distance analyzer",
+     "durationFrames": 80
+    },
+    {
+     "id": "t1-close",
+     "play": "t1-close",
+     "startFrame": 231,
+     "endFrame": 362,
+     "name": "THE MISTAKE: too close; one sharp step beats him, 0.5x on the beat",
+     "durationFrames": 131
+    },
+    {
+     "id": "t1-far",
+     "play": "t1-far",
+     "startFrame": 362,
+     "endFrame": 451,
+     "name": "THE MISTAKE: too far; the shooter rises free",
+     "durationFrames": 89
+    },
+    {
+     "id": "t1-right",
+     "play": "contain",
+     "startFrame": 451,
+     "endFrame": 617,
+     "name": "THE FIX: reaction space; he can contest and still react (cut-off with the first step)",
+     "durationFrames": 166
+    }
+   ],
+   "narration": [
+    "Number",
+    "one:",
+    "control",
+    "your",
+    "distance.",
+    "Too",
+    "close,",
+    "and",
+    "one",
+    "sharp",
+    "step",
+    "beats",
+    "you.",
+    "Too",
+    "far,",
+    "and",
+    "you're",
+    "giving",
+    "up",
+    "a",
+    "jumper.",
+    "Find",
+    "the",
+    "space",
+    "where",
+    "you",
+    "can",
+    "contest",
+    "and",
+    "still",
+    "react."
+   ],
+   "events": [
+    {
+     "t": 10.021,
+     "scene": "TIP01",
+     "event": "0.5x on the beaten moment"
+    }
+   ],
+   "anchors": [
+    {
+     "word": "step",
+     "t": 9.471,
+     "scene": "TIP01",
+     "use": "attacker's first step (play t=1.16)"
+    },
+    {
+     "word": "jumper.",
+     "t": 13.871,
+     "scene": "TIP01",
+     "use": "release"
+    },
+    {
+     "word": "react.",
+     "t": 17.751,
+     "scene": "TIP01",
+     "use": "defender's reaction step"
+    }
+   ]
+  },
+  {
+   "scene": "TIP02",
+   "component": "Tip02Footwork",
+   "startFrame": 617,
+   "endFrame": 986,
+   "durationFrames": 369,
+   "startSec": 20.567,
+   "endSec": 32.867,
+   "transitionIn": "cut",
+   "shots": [
+    {
+     "id": "t2-intro",
+     "play": "contain",
+     "startFrame": 617,
+     "endFrame": 668,
+     "name": "FIX 02 header: footwork macro, set stance (E2A Footwork Analyzer base)",
+     "durationFrames": 51
+    },
+    {
+     "id": "t2-reach",
+     "play": "t2-reach",
+     "startFrame": 668,
+     "endFrame": 821,
+     "name": "THE MISTAKE: reaching to stop the drive; the arm lights red, the feet are already late",
+     "durationFrames": 153
+    },
+    {
+     "id": "t2-right",
+     "play": "contain",
+     "startFrame": 821,
+     "endFrame": 986,
+     "name": "THE FIX: feet before hands; slow motion at the repositioning (plant, push, recover), analyzer on the plants",
+     "durationFrames": 165
+    }
+   ],
+   "narration": [
+    "Two:",
+    "feet",
+    "before",
+    "hands.",
+    "If",
+    "you're",
+    "reaching",
+    "to",
+    "stop",
+    "the",
+    "drive,",
+    "you're",
+    "probably",
+    "already",
+    "late.",
+    "Move",
+    "your",
+    "feet,",
+    "beat",
+    "the",
+    "angle,",
+    "and",
+    "stay",
+    "balanced."
+   ],
+   "events": [
+    {
+     "t": 27.708,
+     "scene": "TIP02",
+     "event": "slow motion (about 0.33x) through the repositioning"
+    }
+   ],
+   "anchors": []
+  },
+  {
+   "scene": "TIP03",
+   "component": "Tip03ActiveHands",
+   "startFrame": 986,
+   "endFrame": 1282,
+   "durationFrames": 296,
+   "startSec": 32.867,
+   "endSec": 42.733,
+   "transitionIn": "cut",
+   "shots": [
+    {
+     "id": "t3-wrong",
+     "play": "t3-passive",
+     "startFrame": 986,
+     "endFrame": 1098,
+     "name": "FIX 03 header + THE MISTAKE: hands hang; the passing lane is open, the shot is free",
+     "durationFrames": 112
+    },
+    {
+     "id": "t3-right",
+     "play": "t3-active",
+     "startFrame": 1098,
+     "endFrame": 1282,
+     "name": "THE FIX: lead hand in the passing lane, a vertical contest on the shot, balanced",
+     "durationFrames": 184
+    }
+   ],
+   "narration": [
+    "Three:",
+    "active",
+    "hands.",
+    "Don't",
+    "let",
+    "them",
+    "hang.",
+    "Pressure",
+    "passing",
+    "lanes,",
+    "contest",
+    "the",
+    "shot,",
+    "and",
+    "stay",
+    "balanced.",
+    "Active",
+    "doesn't",
+    "mean",
+    "reckless."
+   ],
+   "events": [],
+   "anchors": []
+  },
+  {
+   "scene": "TIP04",
+   "component": "Tip04ControlTheAngle",
+   "startFrame": 1282,
+   "endFrame": 1695,
+   "durationFrames": 413,
+   "startSec": 42.733,
+   "endSec": 56.5,
+   "transitionIn": "cut",
+   "shots": [
+    {
+     "id": "t4-wrong",
+     "play": "t4-square",
+     "startFrame": 1282,
+     "endFrame": 1459,
+     "name": "FIX 04 header + THE MISTAKE: square stance; the dangerous middle lane is open (red), he takes it",
+     "durationFrames": 177
+    },
+    {
+     "id": "t4-right",
+     "play": "t4-angle",
+     "startFrame": 1459,
+     "endFrame": 1584,
+     "name": "THE FIX: stance change at 0.45x (top foot up, hips angled to the baseline), the drive goes baseline into the help",
+     "durationFrames": 125
+    },
+    {
+     "id": "t4-replay",
+     "play": "t4-angle",
+     "startFrame": 1584,
+     "endFrame": 1695,
+     "name": "the same possession from the defender's back: hips angled, baseline drive, the help steps up",
+     "durationFrames": 111
+    }
+   ],
+   "narration": [
+    "Four:",
+    "control",
+    "the",
+    "direction.",
+    "Your",
+    "stance",
+    "tells",
+    "the",
+    "attacker",
+    "where",
+    "to",
+    "go.",
+    "Take",
+    "away",
+    "the",
+    "dangerous",
+    "lane",
+    "and",
+    "guide",
+    "them",
+    "toward",
+    "your",
+    "help.",
+    "Don't",
+    "just",
+    "react.",
+    "Influence",
+    "the",
+    "drive."
+   ],
+   "events": [
+    {
+     "t": 48.991,
+     "scene": "TIP04",
+     "event": "0.46x through the stance change"
+    }
+   ],
+   "anchors": []
+  },
+  {
+   "scene": "TIP05",
+   "component": "Tip05ControlYourSteps",
+   "startFrame": 1695,
+   "endFrame": 2088,
+   "durationFrames": 393,
+   "startSec": 56.5,
+   "endSec": 69.6,
+   "transitionIn": "cut",
+   "shots": [
+    {
+     "id": "t5-wrong",
+     "play": "t5-lunge",
+     "startFrame": 1695,
+     "endFrame": 1903,
+     "name": "FIX 05 header + THE MISTAKE: the long lunge on the closeout; one step and he is gone",
+     "durationFrames": 208
+    },
+    {
+     "id": "t5-right",
+     "play": "t5-chop",
+     "startFrame": 1903,
+     "endFrame": 2088,
+     "name": "THE FIX: sprint, brake with short choppy steps (premium biomechanics slow motion), push-off on 'explode'",
+     "durationFrames": 185
+    }
+   ],
+   "narration": [
+    "Five:",
+    "control",
+    "your",
+    "steps.",
+    "Long",
+    "lunges",
+    "make",
+    "you",
+    "easy",
+    "to",
+    "beat.",
+    "Sprint",
+    "when",
+    "you",
+    "need",
+    "to",
+    "recover,",
+    "brake",
+    "with",
+    "short",
+    "steps,",
+    "and",
+    "stay",
+    "ready",
+    "to",
+    "explode",
+    "again."
+   ],
+   "events": [
+    {
+     "t": 64.041,
+     "scene": "TIP05",
+     "event": "sprint at real speed, then premium slow motion (about 0.35x) through the braking steps; music half-time"
+    },
+    {
+     "t": 67.071,
+     "scene": "TIP05",
+     "event": "push-off: music returns to full groove"
+    }
+   ],
+   "anchors": []
+  },
+  {
+   "scene": "CLOSING",
+   "component": "Closing",
+   "startFrame": 2088,
+   "endFrame": 2364,
+   "durationFrames": 276,
+   "startSec": 69.6,
+   "endSec": 78.8,
+   "transitionIn": "cut",
+   "shots": [
+    {
+     "id": "close-1v1",
+     "play": "close",
+     "startFrame": 2088,
+     "endFrame": 2197,
+     "name": "final 1v1 combining the five: distance, feet first, active hands, angle, controlled steps",
+     "durationFrames": 109
+    },
+    {
+     "id": "close-freeze",
+     "play": "close",
+     "startFrame": 2197,
+     "endFrame": 2364,
+     "name": "freeze just before the potential steal (crossback in the air): CAN YOU STEAL IT? -> FOLLOW E2A / PART 2 + logo; loops to the hook",
+     "durationFrames": 167
+    }
+   ],
+   "narration": [
+    "Now",
+    "you",
+    "know",
+    "how",
+    "to",
+    "stay",
+    "in",
+    "front.",
+    "But",
+    "can",
+    "you",
+    "actually",
+    "take",
+    "the",
+    "ball?",
+    "Follow",
+    "E2A",
+    "for",
+    "Part",
+    "Two."
+   ],
+   "events": [
+    {
+     "t": 73.241,
+     "scene": "CLOSING",
+     "event": "freeze before the steal (play t=2.48)"
+    }
+   ],
+   "anchors": []
+  }
+ ],
+ "validation": {
+  "pass": true,
+  "errors": []
+ }
+}

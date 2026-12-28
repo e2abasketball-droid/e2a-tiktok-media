@@ -1,0 +1,71 @@
+{
+ "A": {
+  "voice_s": 38.13,
+  "words": 95,
+  "last_end": 36.965,
+  "line_start": {
+   "hooka": 0.3,
+   "form": 2.87,
+   "gap": 6.26,
+   "swing": 9.738,
+   "choose": 11.348,
+   "shoot": 13.858,
+   "dump": 17.104,
+   "middle": 20.614,
+   "kick": 24.705,
+   "recap": 30.135,
+   "follow": 34.765
+  }
+ },
+ "B": {
+  "voice_s": 38.439,
+  "words": 96,
+  "last_end": 37.274,
+  "line_start": {
+   "hookb": 0.3,
+   "form": 3.179,
+   "gap": 6.569,
+   "swing": 10.047,
+   "choose": 11.657,
+   "shoot": 14.167,
+   "dump": 17.413,
+   "middle": 20.923,
+   "kick": 25.014,
+   "recap": 30.444,
+   "follow": 35.074
+  }
+ },
+ "C": {
+  "voice_s": 38.424,
+  "words": 94,
+  "last_end": 37.259,
+  "line_start": {
+   "hookc": 0.3,
+   "form": 3.164,
+   "gap": 6.554,
+   "swing": 10.032,
+   "choose": 11.642,
+   "shoot": 14.152,
+   "dump": 17.398,
+   "middle": 20.908,
+   "kick": 24.999,
+   "recap": 30.429,
+   "follow": 35.059
+  }
+ },
+ "scribe_shift_s": {
+  "hooka": 0.101,
+  "form": -0.054,
+  "gap": -0.141,
+  "swing": -0.119,
+  "choose": -0.084,
+  "shoot": -0.125,
+  "dump": -0.079,
+  "middle": -0.175,
+  "kick": -0.084,
+  "recap": -0.109,
+  "follow": -0.194,
+  "hookb": -0.214,
+  "hookc": -0.275
+ }
+}

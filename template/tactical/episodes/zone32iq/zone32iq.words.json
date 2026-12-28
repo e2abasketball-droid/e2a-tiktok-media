@@ -1,0 +1,427 @@
+[
+{
+"word": "This",
+"start": 0.08,
+"end": 0.24
+},
+{
+"word": "is",
+"start": 0.32,
+"end": 0.4
+},
+{
+"word": "how",
+"start": 0.48,
+"end": 0.56
+},
+{
+"word": "you",
+"start": 0.64,
+"end": 0.8
+},
+{
+"word": "break",
+"start": 0.96,
+"end": 1.12
+},
+{
+"word": "a",
+"start": 1.2,
+"end": 1.28
+},
+{
+"word": "three-two",
+"start": 1.36,
+"end": 1.84
+},
+{
+"word": "zone.",
+"start": 1.92,
+"end": 2.4
+},
+{
+"word": "Three",
+"start": 2.64,
+"end": 2.8
+},
+{
+"word": "up",
+"start": 2.88,
+"end": 2.96
+},
+{
+"word": "top.",
+"start": 3.04,
+"end": 3.44
+},
+{
+"word": "Two",
+"start": 3.6,
+"end": 3.68
+},
+{
+"word": "down",
+"start": 3.76,
+"end": 4.0
+},
+{
+"word": "low.",
+"start": 4.08,
+"end": 4.44
+},
+{
+"word": "Move",
+"start": 4.64,
+"end": 4.8
+},
+{
+"word": "the",
+"start": 4.84,
+"end": 4.88
+},
+{
+"word": "ball...",
+"start": 4.96,
+"end": 5.413
+},
+{
+"word": "and",
+"start": 5.467,
+"end": 5.52
+},
+{
+"word": "flash",
+"start": 5.6,
+"end": 5.84
+},
+{
+"word": "your",
+"start": 5.96,
+"end": 6.08
+},
+{
+"word": "big",
+"start": 6.2,
+"end": 6.32
+},
+{
+"word": "to",
+"start": 6.36,
+"end": 6.4
+},
+{
+"word": "the",
+"start": 6.48,
+"end": 6.56
+},
+{
+"word": "high",
+"start": 6.68,
+"end": 6.8
+},
+{
+"word": "post.",
+"start": 7.0,
+"end": 7.36
+},
+{
+"word": "Now",
+"start": 7.738,
+"end": 7.76
+},
+{
+"word": "watch",
+"start": 7.84,
+"end": 8.0
+},
+{
+"word": "what",
+"start": 8.08,
+"end": 8.24
+},
+{
+"word": "happens",
+"start": 8.32,
+"end": 8.72
+},
+{
+"word": "when",
+"start": 8.8,
+"end": 8.88
+},
+{
+"word": "the",
+"start": 8.92,
+"end": 8.96
+},
+{
+"word": "defense",
+"start": 9.2,
+"end": 9.44
+},
+{
+"word": "reacts.",
+"start": 9.68,
+"end": 10.251
+},
+{
+"word": "The",
+"start": 10.309,
+"end": 10.32
+},
+{
+"word": "help",
+"start": 10.4,
+"end": 10.56
+},
+{
+"word": "steps",
+"start": 10.64,
+"end": 10.96
+},
+{
+"word": "up...",
+"start": 11.04,
+"end": 11.32
+},
+{
+"word": "and",
+"start": 11.511,
+"end": 11.52
+},
+{
+"word": "the",
+"start": 11.6,
+"end": 11.68
+},
+{
+"word": "space",
+"start": 11.88,
+"end": 12.08
+},
+{
+"word": "behind",
+"start": 12.2,
+"end": 12.48
+},
+{
+"word": "him",
+"start": 12.6,
+"end": 12.72
+},
+{
+"word": "opens.",
+"start": 12.8,
+"end": 13.4
+},
+{
+"word": "Time",
+"start": 13.738,
+"end": 13.76
+},
+{
+"word": "the",
+"start": 13.84,
+"end": 13.92
+},
+{
+"word": "cut,",
+"start": 14.12,
+"end": 14.36
+},
+{
+"word": "make",
+"start": 14.4,
+"end": 14.56
+},
+{
+"word": "the",
+"start": 14.64,
+"end": 14.72
+},
+{
+"word": "pass,",
+"start": 14.8,
+"end": 15.28
+},
+{
+"word": "and",
+"start": 15.36,
+"end": 15.44
+},
+{
+"word": "finish",
+"start": 15.52,
+"end": 15.76
+},
+{
+"word": "at",
+"start": 15.84,
+"end": 15.92
+},
+{
+"word": "the",
+"start": 15.96,
+"end": 16.0
+},
+{
+"word": "rim!",
+"start": 16.08,
+"end": 16.52
+},
+{
+"word": "Help",
+"start": 16.936,
+"end": 16.96
+},
+{
+"word": "steps",
+"start": 17.12,
+"end": 17.28
+},
+{
+"word": "up.",
+"start": 17.36,
+"end": 17.84
+},
+{
+"word": "Space",
+"start": 17.92,
+"end": 18.24
+},
+{
+"word": "opens.",
+"start": 18.32,
+"end": 18.92
+},
+{
+"word": "Baseline",
+"start": 18.96,
+"end": 19.36
+},
+{
+"word": "cut.",
+"start": 19.44,
+"end": 19.84
+},
+{
+"word": "Attack",
+"start": 20.0,
+"end": 20.32
+},
+{
+"word": "the",
+"start": 20.4,
+"end": 20.48
+},
+{
+"word": "middle.",
+"start": 20.72,
+"end": 21.0
+},
+{
+"word": "Punish",
+"start": 21.04,
+"end": 21.36
+},
+{
+"word": "the",
+"start": 21.44,
+"end": 21.52
+},
+{
+"word": "rotation.",
+"start": 22.0,
+"end": 22.487
+},
+{
+"word": "Stop",
+"start": 22.56,
+"end": 22.8
+},
+{
+"word": "shooting",
+"start": 22.88,
+"end": 23.2
+},
+{
+"word": "over",
+"start": 23.28,
+"end": 23.44
+},
+{
+"word": "the",
+"start": 23.52,
+"end": 23.6
+},
+{
+"word": "three-two",
+"start": 23.72,
+"end": 24.08
+},
+{
+"word": "zone.",
+"start": 24.16,
+"end": 24.667
+},
+{
+"word": "Go",
+"start": 24.693,
+"end": 24.72
+},
+{
+"word": "through",
+"start": 24.88,
+"end": 25.04
+},
+{
+"word": "the",
+"start": 25.12,
+"end": 25.2
+},
+{
+"word": "middle!",
+"start": 25.36,
+"end": 25.68
+},
+{
+"word": "The",
+"start": 25.92,
+"end": 26.0
+},
+{
+"word": "three-two",
+"start": 26.08,
+"end": 26.56
+},
+{
+"word": "zone",
+"start": 26.64,
+"end": 26.88
+},
+{
+"word": "has",
+"start": 26.96,
+"end": 27.04
+},
+{
+"word": "a",
+"start": 27.2,
+"end": 27.24
+},
+{
+"word": "hole.",
+"start": 27.28,
+"end": 27.88
+},
+{
+"word": "Right",
+"start": 27.92,
+"end": 28.16
+},
+{
+"word": "here.",
+"start": 28.24,
+"end": 28.72
+}
+]

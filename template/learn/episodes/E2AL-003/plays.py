@@ -303,7 +303,7 @@ def hedge(p, T=0.0):
     T_(p, 'X1', T, [(0.38, (-0.24, 8.22)), (0.80, (-0.1, 8.3)), (1.10, (0.32, 8.52)), (1.32, (0.48, 8.7)), (1.6, (0.95, 9.4)), (1.95, (1.85, 10.15)),
                     (2.3, (2.4, 10.45)), (2.6, (2.3, 10.25))])
     T_(p, 'X5', T, [(0.5, (1.6, 6.4)), (0.9, (1.75, 7.45)), (1.25, (1.95, 8.45)), (1.55, (2.1, 8.9)), (1.8, (2.12, 8.98)), (2.1, (1.95, 8.55)),
-                    (2.4, (1.85, 7.65)), (2.6, (1.95, 7.4)), (2.85, (2.45, 7.2)), (3.1, (2.6, 6.6)), (3.4, (2.45, 6.1)), (3.7, (2.25, 5.8)), (4.0, (2.0, 5.5))])
+                    (2.4, (1.85, 7.65)), (2.6, (1.95, 7.4)), (2.85, (2.45, 7.2)), (3.1, (2.6, 6.6)), (3.4, (2.45, 6.1)), (3.7, (2.4, 5.95)), (4.0, (2.3, 5.75)), (4.3, (2.1, 5.5))])
     p.act('X5', {'type': 'blitz', 'face': 'O1', 'from': T + 1.15, 'to': T + 1.75})
     # V2 (owner review 3:26): the short roll stays on the RIGHT half (x ~0.75), away from the weak-side help
     T_(p, 'O5', T, [(1.7, (0.55, 7.62)), (2.0, (0.3, 6.9)), (2.3, (0.45, 6.25)), (2.6, (0.7, 5.85)), (2.85, (0.76, 5.75))])
@@ -323,9 +323,9 @@ def c5_hedge():
     corners(p, 0, t=3.0)
     p.dribble_to(2.05)
     c = p.pass_('O1', 'O5', 2.05, style='overhead', fl=0.62, arc=3.4, mark='p_short')
-    T_(p, 'O5', 0, [(3.0, (0.8, 5.55)), (3.35, (0.88, 4.7)), (3.5, (0.9, 4.55))])
-    p.dribble_to(3.35, hand=-1)  # left hand: X5 recovers on his right
-    p.shot('O5', 3.65, three=False)
+    T_(p, 'O5', 0, [(3.0, (0.8, 5.55)), (3.55, (0.88, 4.6)), (3.8, (0.92, 4.38)), (4.0, (0.92, 4.34))])
+    p.dribble_to(3.55)  # auto_cross picks the left hand (X5 recovers on his right); >= 0.55 s after the secure catch (ball_rules)
+    p.shot('O5', 4.05, three=False)  # pull-up: 0.5 s gather (pullup_gather)
     p.claim(type='open', player='O5', at='p_short_c', min=1.2, says='short-roll catch in the middle, 4 v 3')
     return reg(p)
 
@@ -511,13 +511,13 @@ def g3():
     # weak-side X4 steps up on the short roll, O4 is alone in the corner
     # V2: X4 steps up IN FRONT of the roller (rim side), >= 1.8 m from him; the kick goes over the top
     T_(p, 'X4', T, [(2.45, (-4.45, 2.68)), (2.8, (-4.05, 2.82)), (3.1, (-3.0, 3.05)), (3.4, (-1.6, 3.35)), (3.65, (-0.75, 3.48)), (3.9, (-0.45, 3.5)), (4.15, (-0.7, 3.4)),
-                    (4.5, (-1.6, 3.1)), (4.8, (-2.8, 2.7)), (5.1, (-3.95, 2.3)), (5.4, (-4.85, 2.0)), (5.75, (-5.3, 1.84)), (6.05, (-5.42, 1.8))])
-    p.act('X4', {'type': 'closeout', 'face': 'O4', 'from': T + 4.4, 'to': T + 5.0})
+                    (4.75, (-1.6, 3.1)), (5.05, (-2.8, 2.7)), (5.35, (-3.95, 2.3)), (5.65, (-4.85, 2.0)), (6.0, (-5.3, 1.84)), (6.3, (-5.42, 1.8))])
+    p.act('X4', {'type': 'closeout', 'face': 'O4', 'from': T + 4.65, 'to': T + 5.25})
     p.dribble_to(T + 2.05)
     c = p.pass_('O1', 'O5', T + 2.05, style='overhead', fl=0.62, arc=3.4, mark='p_short')
-    T_(p, 'O5', T, [(3.0, (0.8, 5.55)), (3.3, (0.86, 5.0)), (3.5, (0.88, 4.9))])
-    p.dribble_to(T + 3.3, hand=-1)
-    c2 = p.pass_('O5', 'O4', T + 3.5, style='overhead', arc=3.0, mark='p_corner')
+    T_(p, 'O5', T, [(3.0, (0.8, 5.55)), (3.55, (0.86, 4.85)), (3.75, (0.88, 4.75))])
+    p.dribble_to(T + 3.55, hand=-1)  # >= 0.55 s after the secure catch (ball_rules)
+    c2 = p.pass_('O5', 'O4', T + 3.75, style='overhead', arc=3.0, mark='p_corner')
     p.hold_to(r3(c2 + 0.45))
     p.shot('O4', r3(c2 + 0.45), three=True)
     p.mark('stepup', T + 3.25)

@@ -1,0 +1,198 @@
+{
+ "episode": "e2a-cylinder-principle-v1-A",
+ "mp4": "/home/user/e2a-tiktok-media/template/tactical/episodes/cylinder/build/e2a-cylinder-principle-v1-master.mp4",
+ "result": "PASS",
+ "checks": {
+  "technical": {
+   "pass": true,
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "duration": 50.8,
+   "mb": 34.841267
+  },
+  "audio": {
+   "pass": true,
+   "I": -14.8,
+   "TP": -1.9,
+   "margin_lu": 0.2,
+   "tp_headroom_db": 0.9
+  }
+ },
+ "warnings": [],
+ "planned_shots": [
+  {
+   "shot": "replay",
+   "start": 2.828,
+   "hard_cut": false
+  },
+  {
+   "shot": "bounds",
+   "start": 8.738,
+   "hard_cut": true
+  },
+  {
+   "shot": "set",
+   "start": 16.913,
+   "hard_cut": true
+  },
+  {
+   "shot": "vert",
+   "start": 20.933,
+   "hard_cut": true
+  },
+  {
+   "shot": "cause",
+   "start": 24.869,
+   "hard_cut": true
+  },
+  {
+   "shot": "illegal",
+   "start": 30.315,
+   "hard_cut": true
+  },
+  {
+   "shot": "foul",
+   "start": 35.883,
+   "hard_cut": true
+  },
+  {
+   "shot": "final",
+   "start": 39.928,
+   "hard_cut": true
+  },
+  {
+   "shot": "end",
+   "start": 45.568,
+   "hard_cut": true
+  }
+ ],
+ "moments": [
+  {
+   "t": 0.03333333333333333,
+   "label": "hook: gather",
+   "shot": "hook",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 0.5666666666666667,
+   "label": "hook: releaseIllegal",
+   "shot": "hook",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 1.0333333333333334,
+   "label": "hook: contactLegal",
+   "shot": "hook",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 1.5666666666666667,
+   "label": "hook: oLand",
+   "shot": "hook",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 3.4779999999999998,
+   "label": "replay: freeze FREEZE",
+   "shot": "replay",
+   "kind": "freeze",
+   "prio": 1
+  },
+  {
+   "t": 15.904666666666667,
+   "label": "bounds: armsUp",
+   "shot": "bounds",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 18.279666666666667,
+   "label": "set: xSet",
+   "shot": "set",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 18.979666666666667,
+   "label": "set: rPlant",
+   "shot": "set",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 19.679666666666666,
+   "label": "set: gather",
+   "shot": "set",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 20.746333333333332,
+   "label": "set: step1",
+   "shot": "set",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 21.533,
+   "label": "vert: takeoff",
+   "shot": "vert",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 22.033,
+   "label": "vert: releaseIllegal",
+   "shot": "vert",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 23.199666666666666,
+   "label": "vert: contactLegal",
+   "shot": "vert",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 24.299666666666667,
+   "label": "vert: oLand",
+   "shot": "vert",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 24.969,
+   "label": "cause: choice",
+   "shot": "cause",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 25.435666666666666,
+   "label": "cause: takeoff",
+   "shot": "cause",
+   "kind": "mark",
+   "prio": 1
+  }
+ ],
+ "timing": {
+  "moments_s": 0.16,
+  "probe_loudness_s": 0.55,
+  "frame_analysis_s": 7.66,
+  "contact_sheet_s": 7.84,
+  "total_s": 16.21
+ },
+ "contact_sheet": "/home/user/e2a-tiktok-media/template/tactical/episodes/cylinder/build/qc-A/contact-sheet.png",
+ "not_measured": [
+  "player-on-player occlusion (needs depth or an ID pass)",
+  "text over a key player (needs projected player boxes per frame: see qc-tactical3d rays)"
+ ]
+}

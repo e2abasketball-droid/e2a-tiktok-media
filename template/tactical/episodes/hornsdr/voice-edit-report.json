@@ -1,0 +1,43 @@
+{
+ "A": {
+  "voice_s": 50.871,
+  "words": 127,
+  "last_end": 48.911,
+  "line_start": {
+   "hook1": 0.25,
+   "hook2": 2.12,
+   "intro1": 4.175,
+   "intro2": 8.547,
+   "action": 11.912,
+   "decision": 16.243,
+   "readA1": 19.473,
+   "readA2": 22.648,
+   "readB1": 25.016,
+   "readB2": 28.882,
+   "readB3": 32.101,
+   "lesson1": 34.131,
+   "lesson2": 36.847,
+   "close1": 40.937,
+   "close2": 42.871,
+   "close3": 45.711
+  }
+ },
+ "scribe_shift_s": {
+  "hook1": 0.074,
+  "hook2": -0.056,
+  "intro1": -0.152,
+  "intro2": -0.115,
+  "action": -0.11,
+  "decision": -0.111,
+  "readA1": -0.087,
+  "readA2": -0.182,
+  "readB1": -0.158,
+  "readB2": -0.205,
+  "readB3": -0.166,
+  "lesson1": -0.301,
+  "lesson2": -0.148,
+  "close1": -0.235,
+  "close2": -0.218,
+  "close3": -0.153
+ }
+}

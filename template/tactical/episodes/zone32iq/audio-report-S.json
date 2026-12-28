@@ -1,0 +1,69 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.34,
+ "voice_in": {
+  "I": -23.0,
+  "LRA": 6.7,
+  "TP": -5.8
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 5.9,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Stop shooting over the three-two zone. Go through the middle!",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "Move the ball... and flash your big to the high post.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "The help steps up...",
+   "phase": "C",
+   "target_off": 0.5,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.81
+  },
+  {
+   "text": "and the space behind him opens.",
+   "phase": "D",
+   "target_off": 0.5,
+   "level_in_db": -18.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.27
+  },
+  {
+   "text": "Time the cut, make the pass, and finish at the rim!",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -17.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.83
+  },
+  {
+   "text": "Attack the middle. Punish the rotation.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -20.21,
+   "gain_db": 0.88,
+   "level_out_rel_db": -1.03
+  }
+ ],
+ "mix": {
+  "I": -14.9,
+  "LRA": 5.2,
+  "TP": -1.5
+ }
+}

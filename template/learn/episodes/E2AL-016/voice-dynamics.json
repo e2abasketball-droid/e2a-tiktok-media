@@ -1,0 +1,405 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.02,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 5.3,
+  "TP": -5.2
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 5.1,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Closeouts and defensive footwork. How to close out under control, keep the ball in front of you, and recover after you help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.81
+  },
+  {
+   "text": "The ball is kicked out. The defender has one second to get there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "Arrive too fast, and the shooter drives past you. Arrive too slow, and he shoots an open three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "In European basketball, the ball moves until somebody is late. Good footwork lets a defense help, and still recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "Everything starts with the stance. Feet wider than your shoulders. Knees bent. Hips low.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.88
+  },
+  {
+   "text": "Your center of gravity sits between your feet, so you can move in any direction.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "Back straight, head over your waist, weight on the balls of your feet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.08
+  },
+  {
+   "text": "Active hands. One pressures the ball, one guards the passing lane. Stand up straight, and one step beats you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.61
+  },
+  {
+   "text": "Against a controlled dribble, slide. Push off the trail foot, step with the lead foot, and never cross your feet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.05
+  },
+  {
+   "text": "Stay low, keep your head level, and keep your chest in front of the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "When the dribbler explodes, sliding is too slow.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.79
+  },
+  {
+   "text": "Turn your hips, run to cut him off, then sit back down in your stance.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "Slide to stay in front. Turn and run to recover. Then slide again.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "The closeout is how you get from the help back to your man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.21
+  },
+  {
+   "text": "Sprint the first two thirds. Then chop your feet, with short, quick steps, and lower your hips.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.64
+  },
+  {
+   "text": "Arrive about an arm's length away, balanced, ready to react to a shot or a drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "Come in on an angle, not in a straight line, so one side is already taken away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.24
+  },
+  {
+   "text": "Hands up, but stay on balance. Control your speed, and you control the attacker.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "Against an excellent shooter, the shot is the danger.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.24
+  },
+  {
+   "text": "Close out tight, with a high hand at his shooting pocket. Take away his view of the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "Your weight stays back. If he puts the ball on the floor, you can still slide.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "No clean shot. The ball has to move on.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "Not every attacker is a shooter. Against a non-shooter, close out short. Give him space, and protect the lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.31
+  },
+  {
+   "text": "If he shoots from there, that is the shot you want him to take.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.02
+  },
+  {
+   "text": "Against a quick driver, stop earlier, a step further away, and take away his strong hand.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "He attacks, you slide, and he has to pick up the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.59
+  },
+  {
+   "text": "Against a triple-threat player, arrive balanced, at an arm's length. Respect the shot and the drive. Don't bite on the jab.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.4
+  },
+  {
+   "text": "A good closeout also chooses where the drive goes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "Close out from the middle side, and the attacker is pushed toward the baseline, into the help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.79
+  },
+  {
+   "text": "The low man is waiting. The drive ends there.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Some teams force baseline, others force middle. Know your team's rule, and close out to it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.91
+  },
+  {
+   "text": "You help on a drive. Now your own man is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.21
+  },
+  {
+   "text": "Help with your feet, and keep your man in your vision.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "On the kick-out, sprint back, then chop. A short closeout.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "Help, recover, and the shooter never gets a clean look.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.23
+  },
+  {
+   "text": "The longest closeout comes after a rotation. The low man stops the baseline drive, and the ball goes to the far corner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.83
+  },
+  {
+   "text": "Over that distance, don't slide. Turn and run.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "Start your chop steps earlier, and arrive a little short, with a high hand.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.5
+  },
+  {
+   "text": "Take away the three first. If he drives, the help behind you is ready.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "Overrunning the shooter. He drives right past you. Chop your feet, and stop in front of him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.95
+  },
+  {
+   "text": "Closing out without balance. One move beats you. Arrive low, with your weight back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.06
+  },
+  {
+   "text": "A straight-line drive. He goes straight to the rim. Close out on an angle, and take a side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "An upright stance. Standing tall, you are too slow. Feet wide, hips low.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.35
+  },
+  {
+   "text": "A poor closeout angle. The middle is wide open. Close out from the middle, and push him to the help.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.23
+  },
+  {
+   "text": "One full possession. Help, recover, close out, and rotate.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Every closeout under control. No open shot. No straight drive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "A low, balanced stance. Slide to stay in front. Turn and run to recover. Sprint, then chop. Arrive at the right distance, on the right angle. Read the attacker. Help, and recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.5
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.84,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 6.5,
+  "TP": -1.5
+ }
+}

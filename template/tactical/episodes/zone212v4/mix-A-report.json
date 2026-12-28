@@ -1,0 +1,109 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -17.69,
+ "voice_in": {
+  "I": -23.4,
+  "LRA": 4.3,
+  "TP": -6.0
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.4,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Want to BREAK a two-one-two zone?",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -16.62,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.99
+  },
+  {
+   "text": "One wing pass. FOUR ways to punish it.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.3
+  },
+  {
+   "text": "Two up, one in the middle, two down low.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Get the ball to the wing, and make the defense choose.",
+   "phase": "C",
+   "target_off": 0.5,
+   "level_in_db": -18.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.68
+  },
+  {
+   "text": "If the low defender stays, and the top can't recover... SHOOT.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -18.71,
+   "gain_db": 0.52,
+   "level_out_rel_db": -0.55
+  },
+  {
+   "text": "But if the low defender flies out, punish the space behind him.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -18.36,
+   "gain_db": 0.16,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "If the middle defender drops... the HIGH POST opens.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -19.25,
+   "gain_db": 1.06,
+   "level_out_rel_db": -0.65
+  },
+  {
+   "text": "And if the top defender helps? Kick it out. Make them pay.",
+   "phase": "D",
+   "target_off": 1.5,
+   "level_in_db": -18.69,
+   "gain_db": 1.0,
+   "level_out_rel_db": -0.49
+  },
+  {
+   "text": "Shoot. Dump. Middle. Kick.",
+   "phase": "E",
+   "target_off": 0.8,
+   "level_in_db": -20.1,
+   "gain_db": 1.71,
+   "level_out_rel_db": -1.19
+  },
+  {
+   "text": "One wing catch. Four reads.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -18.78,
+   "gain_db": 0.08,
+   "level_out_rel_db": -1.01
+  },
+  {
+   "text": "That's how you attack a two-one-two zone.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -19.52,
+   "gain_db": 0.83,
+   "level_out_rel_db": -1.12
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 3.6,
+  "TP": -1.5
+ }
+}

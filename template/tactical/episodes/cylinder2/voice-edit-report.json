@@ -1,0 +1,67 @@
+{
+ "P": {
+  "voice_s": 44.156,
+  "words": 79,
+  "last_end": 41.366,
+  "line_start": {
+   "hookP": 0.3,
+   "cyl": 6.68,
+   "watch": 11.54,
+   "example": 15.46,
+   "now": 19.493,
+   "hits": 21.843,
+   "foul": 25.58,
+   "see": 30.28,
+   "close": 33.16,
+   "iq": 39.646
+  }
+ },
+ "A": {
+  "voice_s": 43.57,
+  "words": 79,
+  "last_end": 40.78,
+  "line_start": {
+   "altA": 0.3,
+   "cyl": 6.094,
+   "watch": 10.954,
+   "example": 14.874,
+   "now": 18.907,
+   "hits": 21.257,
+   "foul": 24.994,
+   "see": 29.694,
+   "close": 32.574,
+   "iq": 39.06
+  }
+ },
+ "B": {
+  "voice_s": 44.023,
+  "words": 83,
+  "last_end": 41.233,
+  "line_start": {
+   "altB": 0.3,
+   "cyl": 6.547,
+   "watch": 11.407,
+   "example": 15.327,
+   "now": 19.36,
+   "hits": 21.71,
+   "foul": 25.447,
+   "see": 30.147,
+   "close": 33.027,
+   "iq": 39.513
+  }
+ },
+ "scribe_shift_s": {
+  "hookP": -0.141,
+  "cyl": -0.096,
+  "watch": -0.09,
+  "example": -0.149,
+  "now": -0.08,
+  "hits": -0.248,
+  "foul": -0.12,
+  "see": -0.105,
+  "close": -0.112,
+  "iq": -0.19,
+  "altA": -0.168,
+  "altB": -0.221
+ }
+}

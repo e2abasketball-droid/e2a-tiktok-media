@@ -1,0 +1,54 @@
+{
+ "lines": [
+  [
+   "The most dangerous player in this inbound isn't the first cutter.",
+   1.0,
+   "A"
+  ],
+  [
+   "This one set gives you three ways to score.",
+   0.5,
+   "A"
+  ],
+  [
+   "Ball on the left. Five sets a back screen for two.",
+   0.0,
+   "B"
+  ],
+  [
+   "If his defender gets caught... two is open at the rim.",
+   0.5,
+   "B"
+  ],
+  [
+   "If not, two clears through. Four and five screen back to back... and one comes flying off them.",
+   0.0,
+   "C"
+  ],
+  [
+   "Wide open on the wing!",
+   1.0,
+   "C"
+  ],
+  [
+   "But if five's defender switches out to stop the shot...",
+   0.0,
+   "D"
+  ],
+  [
+   "five keeps going. Nobody's left at the rim!",
+   1.0,
+   "D"
+  ],
+  [
+   "Every screen here creates a second threat.",
+   0.0,
+   "E"
+  ],
+  [
+   "Run it. Read it. Save it for your next game.",
+   0.5,
+   "E"
+  ]
+ ]
+}

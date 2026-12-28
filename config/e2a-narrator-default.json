@@ -47,12 +47,13 @@
   "measured_reference": {"pitch_range_semitones": 18.7, "pause_total_s": 2.58, "sibilance_index": 0.145, "words_per_second": 3.6, "note": "measured on the 2026-11-27 casting line (not listened to by Claude)"}
  },
  "audio_processing": {
-  "script": "template/scripts/voice-dynamics.py --preserve --mix-lufs -16",
+  "script": "template/scripts/voice-dynamics.py --preserve --mix-lufs -14",
   "tone": "highpass 85 Hz; -2 dB @ 300 Hz (Q 1.0); +3 dB @ 2.8 kHz (Q 1.4); -1.5 dB @ 7 kHz (Q 1.5); deesser i=0.45",
   "compression": "--preserve: threshold -18 dB, ratio 1.6:1, attack 8 ms, release 140 ms, makeup 2 dB",
   "emotional_curve": "per-line gain offsets (0 to +1 dB) changed only inside pauses; --preserve never turns a line down",
-  "voice_stem": "-16 LUFS static gain + limiter",
-  "mix": "music ducked under the voice (sidechain); final -16 LUFS integrated, true peak <= -1 dBTP (alimiter -1.5 dBFS), 48 kHz",
+  "voice_stem": "-16 LUFS static gain + limiter (internal stem level, not the master target)",
+  "mix": "music ducked under the voice (sidechain); final -14 LUFS integrated +/-1 LU, true peak <= -1 dBTP (static gain + alimiter -1.5 dBFS, no loudnorm, no bus compression: preserve dynamics), 48 kHz (owner rule 2026-11-29)",
+  "legacy_note": "masters approved at -16 LUFS before 2026-11-29 are not re-rendered; measured_v3 below is that legacy reference",
   "measured_v3": {"mix_integrated_lufs": -16.0, "true_peak_dbtp": -1.5, "lra_lu": 4.0, "voice_minus_music_lu": 12.0, "phone_band_voice_minus_music_lu": 15.8},
   "sfx": "no ball-bounce / dribble sounds ever; no fake crowd; no gratuitous whooshes"
  },

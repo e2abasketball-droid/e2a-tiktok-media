@@ -1,0 +1,5247 @@
+{
+ "id": "e2a-bi3r3",
+ "title": "ONE BASELINE INBOUND. THREE READS. (V03)",
+ "fps": 30,
+ "voice": "bi3r3/mix.wav",
+ "tail": 0.45,
+ "autoSfx": false,
+ "pinV2": true,
+ "env": "arena",
+ "athleteRenderer": "v33",
+ "words": [
+  {
+   "text": "STOP...",
+   "start": 0.06,
+   "end": 0.875,
+   "line": "hook1"
+  },
+  {
+   "text": "forcing",
+   "start": 0.875,
+   "end": 1.282,
+   "line": "hook1"
+  },
+  {
+   "text": "this",
+   "start": 1.364,
+   "end": 1.445,
+   "line": "hook1"
+  },
+  {
+   "text": "inbound",
+   "start": 1.527,
+   "end": 1.853,
+   "line": "hook1"
+  },
+  {
+   "text": "pass!",
+   "start": 1.934,
+   "end": 2.464,
+   "line": "hook1"
+  },
+  {
+   "text": "This",
+   "start": 3.384,
+   "end": 3.541,
+   "line": "hook2"
+  },
+  {
+   "text": "baseline",
+   "start": 3.619,
+   "end": 4.01,
+   "line": "hook2"
+  },
+  {
+   "text": "play",
+   "start": 4.089,
+   "end": 4.324,
+   "line": "hook2"
+  },
+  {
+   "text": "has",
+   "start": 4.48,
+   "end": 4.715,
+   "line": "hook2"
+  },
+  {
+   "text": "three",
+   "start": 4.794,
+   "end": 5.029,
+   "line": "hook2"
+  },
+  {
+   "text": "reads.",
+   "start": 5.107,
+   "end": 5.773,
+   "line": "hook2"
+  },
+  {
+   "text": "First,",
+   "start": 8.493,
+   "end": 9.054,
+   "line": "r1a"
+  },
+  {
+   "text": "watch",
+   "start": 9.241,
+   "end": 9.447,
+   "line": "r1a"
+  },
+  {
+   "text": "the",
+   "start": 9.516,
+   "end": 9.585,
+   "line": "r1a"
+  },
+  {
+   "text": "two.",
+   "start": 9.654,
+   "end": 10.102,
+   "line": "r1a"
+  },
+  {
+   "text": "He",
+   "start": 10.472,
+   "end": 10.609,
+   "line": "r1a"
+  },
+  {
+   "text": "cuts",
+   "start": 10.678,
+   "end": 10.884,
+   "line": "r1a"
+  },
+  {
+   "text": "to",
+   "start": 10.953,
+   "end": 11.021,
+   "line": "r1a"
+  },
+  {
+   "text": "the",
+   "start": 11.056,
+   "end": 11.09,
+   "line": "r1a"
+  },
+  {
+   "text": "basket.",
+   "start": 11.159,
+   "end": 11.708,
+   "line": "r1a"
+  },
+  {
+   "text": "If",
+   "start": 12.428,
+   "end": 12.437,
+   "line": "r1b"
+  },
+  {
+   "text": "his",
+   "start": 12.517,
+   "end": 12.596,
+   "line": "r1b"
+  },
+  {
+   "text": "defender",
+   "start": 12.676,
+   "end": 13.076,
+   "line": "r1b"
+  },
+  {
+   "text": "loses",
+   "start": 13.156,
+   "end": 13.475,
+   "line": "r1b"
+  },
+  {
+   "text": "him,",
+   "start": 13.555,
+   "end": 13.794,
+   "line": "r1b"
+  },
+  {
+   "text": "hit",
+   "start": 13.977,
+   "end": 14.117,
+   "line": "r1b"
+  },
+  {
+   "text": "him",
+   "start": 14.187,
+   "end": 14.257,
+   "line": "r1b"
+  },
+  {
+   "text": "for",
+   "start": 14.327,
+   "end": 14.361,
+   "line": "r1b"
+  },
+  {
+   "text": "the",
+   "start": 14.396,
+   "end": 14.466,
+   "line": "r1b"
+  },
+  {
+   "text": "layup.",
+   "start": 14.536,
+   "end": 14.99,
+   "line": "r1b"
+  },
+  {
+   "text": "If",
+   "start": 18.41,
+   "end": 18.428,
+   "line": "r2a"
+  },
+  {
+   "text": "that",
+   "start": 18.552,
+   "end": 18.675,
+   "line": "r2a"
+  },
+  {
+   "text": "cut",
+   "start": 18.757,
+   "end": 18.839,
+   "line": "r2a"
+  },
+  {
+   "text": "is",
+   "start": 18.921,
+   "end": 19.086,
+   "line": "r2a"
+  },
+  {
+   "text": "covered,",
+   "start": 19.168,
+   "end": 19.702,
+   "line": "r2a"
+  },
+  {
+   "text": "four",
+   "start": 19.893,
+   "end": 20.051,
+   "line": "r2a"
+  },
+  {
+   "text": "and",
+   "start": 20.131,
+   "end": 20.29,
+   "line": "r2a"
+  },
+  {
+   "text": "five",
+   "start": 20.449,
+   "end": 20.608,
+   "line": "r2a"
+  },
+  {
+   "text": "set",
+   "start": 20.687,
+   "end": 20.925,
+   "line": "r2a"
+  },
+  {
+   "text": "staggered",
+   "start": 21.005,
+   "end": 21.402,
+   "line": "r2a"
+  },
+  {
+   "text": "screens.",
+   "start": 21.481,
+   "end": 22.196,
+   "line": "r2a"
+  },
+  {
+   "text": "Screen",
+   "start": 22.466,
+   "end": 22.739,
+   "line": "r2s"
+  },
+  {
+   "text": "one...",
+   "start": 22.876,
+   "end": 23.32,
+   "line": "r2s"
+  },
+  {
+   "text": "screen",
+   "start": 23.677,
+   "end": 24.082,
+   "line": "r2s"
+  },
+  {
+   "text": "two...",
+   "start": 24.163,
+   "end": 24.649,
+   "line": "r2s"
+  },
+  {
+   "text": "and",
+   "start": 24.869,
+   "end": 24.875,
+   "line": "r2b"
+  },
+  {
+   "text": "the",
+   "start": 24.953,
+   "end": 25.03,
+   "line": "r2b"
+  },
+  {
+   "text": "one",
+   "start": 25.107,
+   "end": 25.262,
+   "line": "r2b"
+  },
+  {
+   "text": "comes",
+   "start": 25.34,
+   "end": 25.494,
+   "line": "r2b"
+  },
+  {
+   "text": "off",
+   "start": 25.572,
+   "end": 25.804,
+   "line": "r2b"
+  },
+  {
+   "text": "both",
+   "start": 25.881,
+   "end": 26.113,
+   "line": "r2b"
+  },
+  {
+   "text": "for",
+   "start": 26.191,
+   "end": 26.268,
+   "line": "r2b"
+  },
+  {
+   "text": "an",
+   "start": 26.345,
+   "end": 26.5,
+   "line": "r2b"
+  },
+  {
+   "text": "open",
+   "start": 26.577,
+   "end": 26.964,
+   "line": "r2b"
+  },
+  {
+   "text": "three.",
+   "start": 27.042,
+   "end": 27.506,
+   "line": "r2b"
+  },
+  {
+   "text": "Now",
+   "start": 31.026,
+   "end": 31.168,
+   "line": "r3a"
+  },
+  {
+   "text": "watch",
+   "start": 31.24,
+   "end": 31.454,
+   "line": "r3a"
+  },
+  {
+   "text": "the",
+   "start": 31.525,
+   "end": 31.597,
+   "line": "r3a"
+  },
+  {
+   "text": "five's",
+   "start": 31.668,
+   "end": 31.953,
+   "line": "r3a"
+  },
+  {
+   "text": "defender.",
+   "start": 32.061,
+   "end": 32.703,
+   "line": "r3a"
+  },
+  {
+   "text": "If",
+   "start": 32.996,
+   "end": 33.064,
+   "line": "r3a"
+  },
+  {
+   "text": "he",
+   "start": 33.132,
+   "end": 33.2,
+   "line": "r3a"
+  },
+  {
+   "text": "switches",
+   "start": 33.269,
+   "end": 33.609,
+   "line": "r3a"
+  },
+  {
+   "text": "onto",
+   "start": 33.712,
+   "end": 33.814,
+   "line": "r3a"
+  },
+  {
+   "text": "the",
+   "start": 33.882,
+   "end": 33.95,
+   "line": "r3a"
+  },
+  {
+   "text": "shooter...",
+   "start": 34.018,
+   "end": 34.666,
+   "line": "r3a"
+  },
+  {
+   "text": "five",
+   "start": 36.186,
+   "end": 36.334,
+   "line": "r3b"
+  },
+  {
+   "text": "dives",
+   "start": 36.424,
+   "end": 36.782,
+   "line": "r3b"
+  },
+  {
+   "text": "to",
+   "start": 36.827,
+   "end": 36.872,
+   "line": "r3b"
+  },
+  {
+   "text": "the",
+   "start": 36.961,
+   "end": 37.051,
+   "line": "r3b"
+  },
+  {
+   "text": "rim",
+   "start": 37.185,
+   "end": 37.319,
+   "line": "r3b"
+  },
+  {
+   "text": "for",
+   "start": 37.409,
+   "end": 37.499,
+   "line": "r3b"
+  },
+  {
+   "text": "the",
+   "start": 37.588,
+   "end": 37.678,
+   "line": "r3b"
+  },
+  {
+   "text": "finish.",
+   "start": 37.946,
+   "end": 38.439,
+   "line": "r3b"
+  },
+  {
+   "text": "Don't",
+   "start": 39.789,
+   "end": 39.941,
+   "line": "close1"
+  },
+  {
+   "text": "force",
+   "start": 40.012,
+   "end": 40.224,
+   "line": "close1"
+  },
+  {
+   "text": "the",
+   "start": 40.294,
+   "end": 40.436,
+   "line": "close1"
+  },
+  {
+   "text": "first",
+   "start": 40.577,
+   "end": 40.719,
+   "line": "close1"
+  },
+  {
+   "text": "option.",
+   "start": 40.79,
+   "end": 41.391,
+   "line": "close1"
+  },
+  {
+   "text": "Read",
+   "start": 41.761,
+   "end": 41.984,
+   "line": "close2"
+  },
+  {
+   "text": "what",
+   "start": 42.058,
+   "end": 42.132,
+   "line": "close2"
+  },
+  {
+   "text": "the",
+   "start": 42.206,
+   "end": 42.28,
+   "line": "close2"
+  },
+  {
+   "text": "defense",
+   "start": 42.503,
+   "end": 42.725,
+   "line": "close2"
+  },
+  {
+   "text": "gives",
+   "start": 42.762,
+   "end": 42.947,
+   "line": "close2"
+  },
+  {
+   "text": "you.",
+   "start": 43.022,
+   "end": 43.318,
+   "line": "close2"
+  }
+ ],
+ "subtitleGroups": [
+  5,
+  6,
+  9,
+  10,
+  11,
+  4,
+  10,
+  11,
+  8,
+  5,
+  6
+ ],
+ "subtitleBlock": true,
+ "subtitleCommas": true,
+ "subtitleY": 1440,
+ "keywords": [
+  "STOP",
+  "pass!",
+  "three",
+  "reads.",
+  "two.",
+  "basket.",
+  "layup.",
+  "covered,",
+  "staggered",
+  "one...",
+  "two...",
+  "open",
+  "three.",
+  "five's",
+  "switches",
+  "dives",
+  "finish.",
+  "Don't",
+  "force",
+  "Read",
+  "defense"
+ ],
+ "gradeBottom": 0.3,
+ "shots": [
+  {
+   "id": "hook",
+   "name": "01 HOOK: STOP forcing this inbound pass!",
+   "at": 0.0,
+   "play": "r2",
+   "remap": [
+    [
+     0,
+     1.6
+    ],
+    [
+     1.934,
+     2.45
+    ],
+    [
+     3.264,
+     2.45
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       1.6,
+       4.2,
+       0.0
+      ],
+      "dist": 16.5,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 1.934,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       2.7,
+       3.8,
+       0.0
+      ],
+      "dist": 12.6,
+      "pitch": 50,
+      "yaw": 0,
+      "fov": 50
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 3.264,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       2.75,
+       3.85,
+       0.0
+      ],
+      "dist": 12.0,
+      "pitch": 50,
+      "yaw": 0,
+      "fov": 50
+     }
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O2",
+     "color": "#C9A24D",
+     "size": 0.95,
+     "pulse": false,
+     "from": 0.0,
+     "to": 3.364
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "color": "#E5483A",
+     "size": 1.0,
+     "pulse": true,
+     "from": 1.3,
+     "to": 3.364
+    },
+    {
+     "type": "passLane",
+     "src": "O3",
+     "dst": "O2",
+     "color": "#E5483A",
+     "w": 1.25,
+     "from": 0.35,
+     "to": 3.364
+    },
+    {
+     "type": "blocked",
+     "at": [
+      2.79,
+      3.2
+     ],
+     "color": "#E5483A",
+     "from": 1.884,
+     "to": 3.364
+    }
+   ],
+   "screen": [
+    {
+     "type": "freeze",
+     "from": 1.934,
+     "to": 3.264
+    },
+    {
+     "type": "flash",
+     "color": "#E5483A",
+     "strength": 0.3,
+     "from": 1.934,
+     "to": 2.094
+    },
+    {
+     "type": "punch",
+     "amount": 0.04,
+     "from": 1.934,
+     "to": 2.284
+    },
+    {
+     "type": "title",
+     "lines": [
+      "STOP FORCING",
+      "THIS PASS"
+     ],
+     "gold": [
+      1
+     ],
+     "reveal": "mask",
+     "from": 0.05,
+     "to": 3.264,
+     "y": 210,
+     "size": 104,
+     "noOut": false
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "COVERED",
+     "tone": "red",
+     "from": 1.934,
+     "to": 3.264,
+     "size": 40
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "name": "02 HOOK 2: This baseline play has three reads.",
+   "at": 3.264,
+   "play": "r2",
+   "remap": [
+    [
+     0,
+     2.45
+    ],
+    [
+     2.759,
+     2.45
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       2.75,
+       3.85,
+       0.0
+      ],
+      "dist": 12.0,
+      "pitch": 50,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 1.1,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       6.4,
+       0.0
+      ],
+      "dist": 25.0,
+      "pitch": 47,
+      "yaw": 0,
+      "fov": 50
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 2.759,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.4,
+       6.4,
+       0.0
+      ],
+      "dist": 25.0,
+      "pitch": 47,
+      "yaw": 0,
+      "fov": 50
+     }
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O2",
+     "color": "#C9A24D",
+     "size": 0.95,
+     "pulse": false,
+     "from": 0.0,
+     "to": 2.859
+    }
+   ],
+   "screen": [
+    {
+     "type": "freeze",
+     "from": 0.0,
+     "to": 2.759
+    },
+    {
+     "type": "title",
+     "lines": [
+      "1 INBOUND",
+      "3 READS"
+     ],
+     "gold": [
+      1
+     ],
+     "reveal": "mask",
+     "from": 0.15,
+     "to": 2.759,
+     "y": 210,
+     "size": 112,
+     "noOut": false
+    }
+   ]
+  },
+  {
+   "id": "read1",
+   "name": "03 READ 1: First, watch the two... hit him for the layup.",
+   "at": 6.023,
+   "play": "r1",
+   "remap": [
+    [
+     0,
+     0.6
+    ],
+    [
+     1.9,
+     0.6
+    ],
+    [
+     5.6850000000000005,
+     2.35
+    ],
+    [
+     7.204000000000001,
+     2.35
+    ],
+    [
+     7.954000000000001,
+     2.96
+    ],
+    [
+     9.267000000000001,
+     4.028
+    ],
+    [
+     9.717,
+     4.428
+    ],
+    [
+     9.717,
+     4.428
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       2.48,
+       5.99,
+       0.0
+      ],
+      "dist": 16.75,
+      "pitch": 44,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 1.9,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       2.48,
+       5.99,
+       0.0
+      ],
+      "dist": 16.75,
+      "pitch": 44,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 2.8,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       2.9,
+       5.4,
+       0.0
+      ],
+      "dist": 15.5,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 7.854,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       2.9,
+       5.4,
+       0.0
+      ],
+      "dist": 15.5,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 8.454,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O2"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 7.2,
+      "pitch": 58,
+      "yaw": -25,
+      "fov": 50
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 9.717,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O2"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 7.2,
+      "pitch": 58,
+      "yaw": -25,
+      "fov": 50
+     }
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O3",
+     "color": "#FFFFFF",
+     "size": 0.9,
+     "pulse": false,
+     "from": 0.1,
+     "to": 1.9
+    },
+    {
+     "type": "ring",
+     "player": "O2",
+     "color": "#C9A24D",
+     "size": 1.0,
+     "pulse": true,
+     "from": 0.3,
+     "to": 9.267
+    },
+    {
+     "type": "ring",
+     "player": "X2",
+     "color": "#E5483A",
+     "size": 0.9,
+     "pulse": false,
+     "from": 5.567,
+     "to": 8.154
+    },
+    {
+     "type": "route",
+     "player": "O2",
+     "t0": 0.6,
+     "t1": 2.96,
+     "color": "#C9A24D",
+     "draw": 0.6,
+     "width": 0.12,
+     "consume": true,
+     "dashed": false,
+     "from": 2.1,
+     "to": 8.054
+    },
+    {
+     "type": "ballPath",
+     "src": "O3",
+     "dst": "O2",
+     "color": "#C9A24D",
+     "draw": 0.2,
+     "from": 7.45,
+     "to": 8.154
+    },
+    {
+     "type": "glow",
+     "hoop": true,
+     "r": 1.2,
+     "color": "#C9A24D",
+     "strength": 0.55,
+     "from": 9.267,
+     "to": 9.717
+    }
+   ],
+   "screen": [
+    {
+     "type": "freeze",
+     "from": 0.0,
+     "to": 1.9
+    },
+    {
+     "type": "chip",
+     "text": "READ 1",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 0.05,
+     "to": 3.1,
+     "y": 300
+    },
+    {
+     "type": "chip",
+     "text": "BASKET CUT",
+     "tone": "gold",
+     "align": "center",
+     "size": 46,
+     "from": 0.3,
+     "to": 7.954,
+     "y": 380
+    },
+    {
+     "type": "pin",
+     "player": "O3",
+     "text": "INBOUNDER",
+     "tone": "white",
+     "from": 0.15,
+     "to": 1.9,
+     "size": 36
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "CUTTER",
+     "tone": "gold",
+     "from": 0.35,
+     "to": 2.5,
+     "size": 40
+    },
+    {
+     "type": "pin",
+     "player": "X2",
+     "text": "LOSES HIM",
+     "tone": "red",
+     "from": 5.567,
+     "to": 7.933,
+     "size": 36
+    },
+    {
+     "type": "pin",
+     "player": "O2",
+     "text": "OPEN",
+     "tone": "gold",
+     "from": 7.35,
+     "to": 8.133,
+     "size": 44
+    },
+    {
+     "type": "chip",
+     "text": "LAYUP",
+     "tone": "gold",
+     "align": "center",
+     "size": 60,
+     "from": 9.267,
+     "to": 9.717,
+     "y": 300
+    },
+    {
+     "type": "freeze",
+     "from": 9.717,
+     "to": 9.717
+    },
+    {
+     "type": "freeze",
+     "from": 5.685,
+     "to": 7.204
+    }
+   ]
+  },
+  {
+   "id": "read2",
+   "name": "04 READ 2: If that cut is covered... Screen one... screen two... open three.",
+   "at": 15.74,
+   "play": "r2",
+   "remap": [
+    [
+     0,
+     4.428
+    ],
+    [
+     0.4,
+     1.6
+    ],
+    [
+     1.3,
+     1.6
+    ],
+    [
+     3.9620000000000015,
+     2.7
+    ],
+    [
+     4.792000000000002,
+     3.2
+    ],
+    [
+     6.71,
+     3.2
+    ],
+    [
+     7.58,
+     3.72
+    ],
+    [
+     8.909,
+     4.78
+    ],
+    [
+     10.837000000000002,
+     5.4
+    ],
+    [
+     12.016,
+     6.17
+    ],
+    [
+     12.566,
+     6.89
+    ],
+    [
+     12.916,
+     7.09
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O2"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 7.2,
+      "pitch": 58,
+      "yaw": -25,
+      "fov": 50
+     }
+    },
+    {
+     "at": 0.4,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.04,
+       7.6,
+       0.0
+      ],
+      "dist": 21.0,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 4.262,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -1.04,
+       7.6,
+       0.0
+      ],
+      "dist": 21.0,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 5.162,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       1.69,
+       7.49,
+       0.0
+      ],
+      "dist": 18.75,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 10.887,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       1.69,
+       7.49,
+       0.0
+      ],
+      "dist": 18.75,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 11.387,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O1"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 8.5,
+      "pitch": 54,
+      "yaw": -15,
+      "fov": 50
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 11.58,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O1"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 8.5,
+      "pitch": 54,
+      "yaw": -15,
+      "fov": 50
+     }
+    },
+    {
+     "at": 12.33,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       3.2,
+       3.4,
+       1.2
+      ],
+      "dist": 11.5,
+      "pitch": 58,
+      "yaw": -15,
+      "fov": 50
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 12.916,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       3.2,
+       3.4,
+       1.2
+      ],
+      "dist": 11.5,
+      "pitch": 58,
+      "yaw": -15,
+      "fov": 50
+     }
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O2",
+     "color": "#C9A24D",
+     "size": 0.85,
+     "pulse": false,
+     "from": 0.4,
+     "to": 4.162
+    },
+    {
+     "type": "ring",
+     "player": "X5",
+     "color": "#E5483A",
+     "size": 0.95,
+     "pulse": true,
+     "from": 2.9,
+     "to": 4.4
+    },
+    {
+     "type": "ring",
+     "player": "O1",
+     "color": "#C9A24D",
+     "size": 1.0,
+     "pulse": false,
+     "from": 0.6,
+     "to": 11.73
+    },
+    {
+     "type": "ring",
+     "player": "O4",
+     "color": "#C9A24D",
+     "size": 0.8,
+     "pulse": false,
+     "from": 4.792,
+     "to": 7.833
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "color": "#C9A24D",
+     "size": 0.8,
+     "pulse": false,
+     "from": 4.792,
+     "to": 10.837
+    },
+    {
+     "type": "screenTag",
+     "player": "O4",
+     "vs": "X1",
+     "n": 1,
+     "label": "",
+     "plantAt": 2.38,
+     "yaw": -8,
+     "labelOffset": [
+      0.9,
+      0.9
+     ],
+     "size": 0.4,
+     "from": 6.426,
+     "to": 7.933
+    },
+    {
+     "type": "screenTag",
+     "player": "O5",
+     "vs": "X1",
+     "n": 2,
+     "label": "",
+     "plantAt": 3.68,
+     "yaw": -12,
+     "labelOffset": [
+      0.9,
+      0.9
+     ],
+     "size": 0.4,
+     "from": 7.537,
+     "to": 9.367
+    },
+    {
+     "type": "route",
+     "player": "O1",
+     "t0": 2.15,
+     "t1": 5.4,
+     "color": "#C9A24D",
+     "draw": 0.6,
+     "width": 0.12,
+     "consume": true,
+     "dashed": false,
+     "from": 6.71,
+     "to": 10.937
+    },
+    {
+     "type": "ballPath",
+     "src": "O3",
+     "dst": "O1",
+     "color": "#C9A24D",
+     "draw": 0.2,
+     "from": 9.189,
+     "to": 11.037
+    },
+    {
+     "type": "glow",
+     "hoop": true,
+     "r": 1.2,
+     "color": "#C9A24D",
+     "strength": 0.55,
+     "from": 12.566,
+     "to": 12.916
+    }
+   ],
+   "screen": [
+    {
+     "type": "rewind",
+     "from": 0.0,
+     "to": 0.4
+    },
+    {
+     "type": "freeze",
+     "from": 0.4,
+     "to": 1.3
+    },
+    {
+     "type": "freeze",
+     "from": 4.792,
+     "to": 6.71
+    },
+    {
+     "type": "pin",
+     "player": "O4",
+     "text": "4",
+     "tone": "gold",
+     "from": 4.892,
+     "to": 6.71,
+     "size": 40
+    },
+    {
+     "type": "pin",
+     "player": "O5",
+     "text": "5",
+     "tone": "gold",
+     "from": 5.042,
+     "to": 6.71,
+     "size": 40
+    },
+    {
+     "type": "chip",
+     "text": "READ 2",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 0.4,
+     "to": 6.426,
+     "y": 300
+    },
+    {
+     "type": "chip",
+     "text": "STAGGERED THREE",
+     "tone": "gold",
+     "align": "center",
+     "size": 46,
+     "from": 0.5,
+     "to": 6.426,
+     "y": 380
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "CUT COVERED",
+     "tone": "red",
+     "from": 2.9,
+     "to": 4.4,
+     "size": 36
+    },
+    {
+     "type": "chip",
+     "text": "SCREEN 1",
+     "tone": "gold",
+     "align": "center",
+     "size": 60,
+     "from": 6.576,
+     "to": 7.837,
+     "y": 300
+    },
+    {
+     "type": "chip",
+     "text": "SCREEN 2",
+     "tone": "gold",
+     "align": "center",
+     "size": 60,
+     "from": 7.837,
+     "to": 10.737,
+     "y": 300
+    },
+    {
+     "type": "pin",
+     "player": "O1",
+     "text": "OPEN",
+     "tone": "gold",
+     "from": 10.387,
+     "to": 11.467,
+     "size": 44
+    },
+    {
+     "type": "chip",
+     "text": "OPEN THREE",
+     "tone": "gold",
+     "align": "center",
+     "size": 60,
+     "from": 11.58,
+     "to": 12.916,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "id": "read3",
+   "name": "05 READ 3: Now watch the five's defender... five dives to the rim for the finish.",
+   "at": 28.656,
+   "play": "r3",
+   "remap": [
+    [
+     0,
+     7.09
+    ],
+    [
+     0.4,
+     2.55
+    ],
+    [
+     1.3,
+     2.55
+    ],
+    [
+     6.009999999999998,
+     4.52
+    ],
+    [
+     7.480000000000001,
+     4.52
+    ],
+    [
+     8.529000000000003,
+     5.45
+    ],
+    [
+     10.083000000000002,
+     6.518
+    ],
+    [
+     10.533000000000001,
+     6.918
+    ],
+    [
+     10.533,
+     6.918
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       3.2,
+       3.4,
+       1.2
+      ],
+      "dist": 11.5,
+      "pitch": 58,
+      "yaw": -15,
+      "fov": 50
+     }
+    },
+    {
+     "at": 0.4,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.04,
+       6.0,
+       0.0
+      ],
+      "dist": 17.5,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 1.8,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       -0.04,
+       6.0,
+       0.0
+      ],
+      "dist": 17.5,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 5.81,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       1.9,
+       4.6,
+       0.0
+      ],
+      "dist": 15.5,
+      "pitch": 47,
+      "yaw": 0,
+      "fov": 50
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 8.529,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       1.9,
+       4.6,
+       0.0
+      ],
+      "dist": 15.5,
+      "pitch": 47,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 9.029,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O5"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 7.5,
+      "pitch": 58,
+      "yaw": -30,
+      "fov": 50
+     },
+     "ease": "inOut"
+    },
+    {
+     "at": 10.533,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O5"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 7.5,
+      "pitch": 58,
+      "yaw": -30,
+      "fov": 50
+     }
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "X5",
+     "color": "#E5483A",
+     "size": 1.0,
+     "pulse": true,
+     "from": 0.4,
+     "to": 8.529
+    },
+    {
+     "type": "ring",
+     "player": "O5",
+     "color": "#C9A24D",
+     "size": 1.0,
+     "pulse": false,
+     "from": 0.8,
+     "to": 10.083
+    },
+    {
+     "type": "arrow3d",
+     "player": "X5",
+     "t0": 3.75,
+     "t1": 5.05,
+     "color": "#E5483A",
+     "width": 0.16,
+     "draw": 0.45,
+     "from": 5.86,
+     "to": 8.529
+    },
+    {
+     "type": "openSpace",
+     "at": [
+      0.75,
+      3.0
+     ],
+     "r": 1.1,
+     "rx": 1.5,
+     "angle": -0.35,
+     "color": "#C9A24D",
+     "from": 6.26,
+     "to": 8.629
+    },
+    {
+     "type": "route",
+     "player": "O5",
+     "t0": 4.5,
+     "t1": 5.45,
+     "color": "#C9A24D",
+     "draw": 0.6,
+     "width": 0.13,
+     "consume": true,
+     "dashed": false,
+     "from": 6.46,
+     "to": 8.629
+    },
+    {
+     "type": "ballPath",
+     "src": "O3",
+     "dst": "O5",
+     "color": "#C9A24D",
+     "draw": 0.2,
+     "from": 8.055,
+     "to": 8.729
+    },
+    {
+     "type": "glow",
+     "hoop": true,
+     "r": 1.2,
+     "color": "#C9A24D",
+     "strength": 0.6,
+     "from": 10.083,
+     "to": 10.533
+    }
+   ],
+   "screen": [
+    {
+     "type": "rewind",
+     "from": 0.0,
+     "to": 0.4
+    },
+    {
+     "type": "freeze",
+     "from": 0.4,
+     "to": 1.3
+    },
+    {
+     "type": "chip",
+     "text": "READ 3",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 0.4,
+     "to": 5.81,
+     "y": 300
+    },
+    {
+     "type": "chip",
+     "text": "SWITCH AND DIVE",
+     "tone": "gold",
+     "align": "center",
+     "size": 46,
+     "from": 0.5,
+     "to": 5.81,
+     "y": 380
+    },
+    {
+     "type": "pin",
+     "player": "X5",
+     "text": "FIVE'S DEFENDER",
+     "tone": "red",
+     "from": 0.7,
+     "to": 5.71,
+     "size": 34
+    },
+    {
+     "type": "freeze",
+     "from": 6.01,
+     "to": 7.48
+    },
+    {
+     "type": "flash",
+     "color": "#E5483A",
+     "strength": 0.22,
+     "from": 6.01,
+     "to": 6.17
+    },
+    {
+     "type": "chip",
+     "text": "DEFENSIVE SWITCH",
+     "tone": "red",
+     "align": "center",
+     "size": 54,
+     "from": 6.01,
+     "to": 7.78,
+     "y": 300
+    },
+    {
+     "type": "pin",
+     "player": "O5",
+     "text": "OPEN",
+     "tone": "gold",
+     "from": 7.48,
+     "to": 8.679,
+     "size": 44
+    },
+    {
+     "type": "chip",
+     "text": "DIVE",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 7.78,
+     "to": 8.529,
+     "y": 300
+    },
+    {
+     "type": "chip",
+     "text": "FINISH",
+     "tone": "gold",
+     "align": "center",
+     "size": 60,
+     "from": 10.083,
+     "to": 10.533,
+     "y": 300
+    },
+    {
+     "type": "freeze",
+     "from": 10.533,
+     "to": 10.533
+    }
+   ]
+  },
+  {
+   "id": "recap1",
+   "name": "06 RECAP 1: BASKET CUT",
+   "at": 39.189,
+   "play": "r1",
+   "remap": [
+    [
+     0,
+     3.0780000000000003
+    ],
+    [
+     0.8,
+     3.878
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O2"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 7.2,
+      "pitch": 58,
+      "yaw": -25,
+      "fov": 50
+     }
+    },
+    {
+     "at": 0.8,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O2"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 7.2,
+      "pitch": 58,
+      "yaw": -25,
+      "fov": 50
+     }
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O2",
+     "color": "#C9A24D",
+     "size": 1.0,
+     "pulse": false,
+     "from": 0.0,
+     "to": 0.9
+    }
+   ],
+   "screen": [
+    {
+     "type": "flash",
+     "color": "#FFFFFF",
+     "strength": 0.16,
+     "from": 0.0,
+     "to": 0.1
+    },
+    {
+     "type": "chip",
+     "text": "1",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 0.0,
+     "to": 0.8,
+     "y": 250
+    },
+    {
+     "type": "chip",
+     "text": "BASKET CUT",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 0.0,
+     "to": 0.8,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "id": "recap2",
+   "name": "06 RECAP 2: STAGGERED THREE",
+   "at": 39.989,
+   "play": "r2",
+   "remap": [
+    [
+     0,
+     5.57
+    ],
+    [
+     0.8,
+     6.37
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O1"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 8.5,
+      "pitch": 54,
+      "yaw": -15,
+      "fov": 50
+     }
+    },
+    {
+     "at": 0.8,
+     "rig": {
+      "type": "orbit",
+      "target": {
+       "follow": [
+        "O1"
+       ],
+       "z": 1.0,
+       "lead": 0.15,
+       "window": 0.5
+      },
+      "dist": 8.5,
+      "pitch": 54,
+      "yaw": -15,
+      "fov": 50
+     }
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O1",
+     "color": "#C9A24D",
+     "size": 1.0,
+     "pulse": false,
+     "from": 0.0,
+     "to": 0.9
+    }
+   ],
+   "screen": [
+    {
+     "type": "flash",
+     "color": "#FFFFFF",
+     "strength": 0.16,
+     "from": 0.0,
+     "to": 0.1
+    },
+    {
+     "type": "chip",
+     "text": "2",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 0.0,
+     "to": 0.8,
+     "y": 250
+    },
+    {
+     "type": "chip",
+     "text": "STAGGERED THREE",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 0.0,
+     "to": 0.8,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "id": "recap3",
+   "name": "06 RECAP 3: SWITCH & DIVE",
+   "at": 40.789,
+   "play": "r3",
+   "remap": [
+    [
+     0,
+     4.9
+    ],
+    [
+     0.8,
+     5.7
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       1.9,
+       4.6,
+       0.0
+      ],
+      "dist": 15.5,
+      "pitch": 47,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 0.8,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       1.9,
+       4.6,
+       0.0
+      ],
+      "dist": 15.5,
+      "pitch": 47,
+      "yaw": 0,
+      "fov": 50
+     }
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O5",
+     "color": "#C9A24D",
+     "size": 1.0,
+     "pulse": false,
+     "from": 0.0,
+     "to": 0.9
+    }
+   ],
+   "screen": [
+    {
+     "type": "flash",
+     "color": "#FFFFFF",
+     "strength": 0.16,
+     "from": 0.0,
+     "to": 0.1
+    },
+    {
+     "type": "chip",
+     "text": "3",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 0.0,
+     "to": 0.8,
+     "y": 250
+    },
+    {
+     "type": "chip",
+     "text": "SWITCH & DIVE",
+     "tone": "gold",
+     "align": "center",
+     "size": 56,
+     "from": 0.0,
+     "to": 0.8,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "name": "07 FINAL: Read what the defense gives you. (loops into the hook)",
+   "at": 41.589,
+   "play": "r2",
+   "remap": [
+    [
+     0,
+     0.6412400000000001
+    ],
+    [
+     2.179,
+     1.6
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       1.6,
+       4.2,
+       0.0
+      ],
+      "dist": 16.5,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     }
+    },
+    {
+     "at": 2.179,
+     "rig": {
+      "type": "orbit",
+      "target": [
+       1.6,
+       4.2,
+       0.0
+      ],
+      "dist": 16.5,
+      "pitch": 48,
+      "yaw": 0,
+      "fov": 50
+     }
+    }
+   ],
+   "ov3": [
+    {
+     "type": "ring",
+     "player": "O2",
+     "color": "#C9A24D",
+     "size": 0.95,
+     "pulse": false,
+     "from": 0.0,
+     "to": 2.279
+    }
+   ],
+   "screen": [
+    {
+     "type": "title",
+     "lines": [
+      "READ THE",
+      "DEFENSE."
+     ],
+     "gold": [
+      1
+     ],
+     "reveal": "mask",
+     "from": 0.0,
+     "to": 2.179,
+     "y": 210,
+     "size": 112,
+     "noOut": false
+    },
+    {
+     "type": "logo",
+     "big": false,
+     "y": 1660,
+     "width": 170,
+     "from": 0.2,
+     "to": 2.179
+    }
+   ]
+  }
+ ],
+ "plays": {
+  "r1": {
+   "id": "bi3r3-r1",
+   "title": "E2A Baseline Out-of-Bounds, three reads - read 1: O5 screens for O2, O2 cuts to the rim",
+   "duration": 7.5,
+   "concept": "blob-three-reads",
+   "kitSet": "iq",
+   "garment": "straps",
+   "source": "Original E2A 5v5 possession from the owner's reference board (2026-12-04). Class A formation and routes; Class C timings/defence.",
+   "squareUp": true,
+   "catchV2": 2,
+   "handBallClear": true,
+   "v33": "compile",
+   "realism": 3,
+   "v4": true,
+   "motionTune": {
+    "capLeg": 0.93
+   },
+   "v33look": 2,
+   "v33shotRecover": "relaxed",
+   "inbound": {
+    "player": "O3",
+    "release": 2.55,
+    "limit": 5.6,
+    "margin": 0.5,
+    "count_from": 0.6
+   },
+   "players": [
+    {
+     "id": "O1",
+     "team": "O",
+     "role": "Right wing: comes off the STAGGER (O4 then O5) to the left wing - read 2 shooter"
+    },
+    {
+     "id": "O2",
+     "team": "O",
+     "role": "Deep left wing: jab, cuts off O5's screen to the rim (read 1); else clears through to the right corner"
+    },
+    {
+     "id": "O3",
+     "team": "O",
+     "role": "Inbounder, baseline left of the basket: reads the defence, makes every pass"
+    },
+    {
+     "id": "O4",
+     "team": "O",
+     "role": "Top of the key: first screen of the stagger"
+    },
+    {
+     "id": "O5",
+     "team": "O",
+     "role": "Left mid-post: screens for O2, then second screen of the stagger; slips to the rim on the switch (read 3)"
+    },
+    {
+     "id": "X1",
+     "team": "X",
+     "guards": "O1",
+     "role": "Chases O1 through the stagger, caught by both screens"
+    },
+    {
+     "id": "X2",
+     "team": "X",
+     "guards": "O2",
+     "role": "Read 1: runs into O5's screen. Reads 2/3: jumps over the top early and stays attached"
+    },
+    {
+     "id": "X3",
+     "team": "X",
+     "guards": "O3",
+     "role": "On the court facing the thrower, hands up"
+    },
+    {
+     "id": "X4",
+     "team": "X",
+     "guards": "O4",
+     "role": "Stays home on O4 (basket side)"
+    },
+    {
+     "id": "X5",
+     "team": "X",
+     "guards": "O5",
+     "role": "Read 2: stays home under O5. Read 3: SWITCHES out to O1 and leaves O5"
+    }
+   ],
+   "tracks": {
+    "O3": [
+     [
+      0.0,
+      3.02,
+      -0.6,
+      "fly"
+     ],
+     [
+      0.6,
+      3.0,
+      -0.55
+     ],
+     [
+      3.15,
+      3.0,
+      -0.55
+     ],
+     [
+      3.75,
+      2.95,
+      0.2
+     ],
+     [
+      4.4,
+      2.75,
+      0.95
+     ],
+     [
+      7.5,
+      2.75,
+      0.95
+     ]
+    ],
+    "X3": [
+     [
+      0.0,
+      3.27,
+      1.05,
+      "fly"
+     ],
+     [
+      0.6,
+      3.3,
+      1.0
+     ],
+     [
+      2.7,
+      3.3,
+      1.0
+     ],
+     [
+      3.35,
+      2.2,
+      1.55
+     ],
+     [
+      7.5,
+      2.2,
+      1.55
+     ]
+    ],
+    "O2": [
+     [
+      0.0,
+      5.15,
+      7.55,
+      "fly"
+     ],
+     [
+      0.6,
+      5.2,
+      7.6
+     ],
+     [
+      0.85,
+      5.2,
+      7.6
+     ],
+     [
+      1.45,
+      5.75,
+      8.35
+     ],
+     [
+      1.58,
+      5.75,
+      8.35
+     ],
+     [
+      1.85,
+      5.15,
+      8.35
+     ],
+     [
+      2.05,
+      4.3,
+      7.85
+     ],
+     [
+      2.25,
+      3.5,
+      6.95
+     ],
+     [
+      2.5,
+      2.6,
+      5.65
+     ],
+     [
+      2.72,
+      1.85,
+      4.45
+     ],
+     [
+      2.96,
+      1.25,
+      3.35
+     ],
+     [
+      3.37,
+      0.85,
+      2.6
+     ],
+     [
+      3.663,
+      0.62,
+      2.22
+     ],
+     [
+      3.955,
+      0.5,
+      1.95
+     ],
+     [
+      4.305,
+      0.4,
+      1.55
+     ],
+     [
+      7.5,
+      0.4,
+      1.55
+     ]
+    ],
+    "X2": [
+     [
+      0.0,
+      4.5,
+      6.9,
+      "fly"
+     ],
+     [
+      0.6,
+      4.55,
+      6.95
+     ],
+     [
+      0.7,
+      4.55,
+      6.95
+     ],
+     [
+      1.294,
+      5.05,
+      7.65
+     ],
+     [
+      1.7,
+      5.05,
+      7.65
+     ],
+     [
+      1.75,
+      5.05,
+      7.65
+     ],
+     [
+      1.98,
+      4.92,
+      7.52
+     ],
+     [
+      2.22,
+      4.62,
+      7.06
+     ],
+     [
+      2.44,
+      4.5,
+      6.98
+     ],
+     [
+      2.65,
+      4.15,
+      7.22
+     ],
+     [
+      2.9,
+      3.35,
+      6.7
+     ],
+     [
+      3.15,
+      2.45,
+      5.35
+     ],
+     [
+      3.48,
+      1.75,
+      4.0
+     ],
+     [
+      3.78,
+      1.38,
+      3.25
+     ],
+     [
+      4.05,
+      1.25,
+      3.0
+     ],
+     [
+      7.5,
+      1.25,
+      3.0
+     ]
+    ],
+    "O5": [
+     [
+      0.0,
+      3.35,
+      4.05,
+      "fly"
+     ],
+     [
+      0.6,
+      3.4,
+      4.1
+     ],
+     [
+      0.65,
+      3.4,
+      4.1
+     ],
+     [
+      1.12,
+      3.7,
+      5.25
+     ],
+     [
+      1.4,
+      3.98,
+      6.08
+     ],
+     [
+      1.6,
+      4.05,
+      6.3
+     ],
+     [
+      2.38,
+      4.05,
+      6.3
+     ],
+     [
+      2.55,
+      3.98,
+      6.2
+     ],
+     [
+      2.95,
+      3.6,
+      5.95
+     ],
+     [
+      7.5,
+      3.6,
+      5.95
+     ]
+    ],
+    "X5": [
+     [
+      0.0,
+      2.72,
+      3.4,
+      "fly"
+     ],
+     [
+      0.6,
+      2.75,
+      3.45
+     ],
+     [
+      0.85,
+      2.75,
+      3.45
+     ],
+     [
+      1.024,
+      2.902,
+      3.66
+     ],
+     [
+      1.198,
+      3.264,
+      4.161
+     ],
+     [
+      1.372,
+      3.729,
+      4.734
+     ],
+     [
+      1.546,
+      4.131,
+      5.203
+     ],
+     [
+      1.72,
+      4.3,
+      5.4
+     ],
+     [
+      1.75,
+      4.3,
+      5.4
+     ],
+     [
+      2.8,
+      4.3,
+      5.4
+     ],
+     [
+      2.95,
+      4.201,
+      5.348
+     ],
+     [
+      3.1,
+      3.966,
+      5.224
+     ],
+     [
+      3.25,
+      3.684,
+      5.076
+     ],
+     [
+      3.4,
+      3.449,
+      4.952
+     ],
+     [
+      3.55,
+      3.35,
+      4.9
+     ],
+     [
+      7.5,
+      3.35,
+      4.9
+     ]
+    ],
+    "O4": [
+     [
+      0.0,
+      -0.62,
+      7.15,
+      "fly"
+     ],
+     [
+      0.6,
+      -0.6,
+      7.2
+     ],
+     [
+      1.55,
+      -0.6,
+      7.2
+     ],
+     [
+      1.675,
+      -0.656,
+      7.226
+     ],
+     [
+      1.8,
+      -0.794,
+      7.291
+     ],
+     [
+      1.925,
+      -0.975,
+      7.375
+     ],
+     [
+      2.05,
+      -1.156,
+      7.459
+     ],
+     [
+      2.175,
+      -1.294,
+      7.524
+     ],
+     [
+      2.3,
+      -1.35,
+      7.55
+     ],
+     [
+      7.5,
+      -1.35,
+      7.55
+     ]
+    ],
+    "X4": [
+     [
+      0.0,
+      -0.47,
+      6.15,
+      "fly"
+     ],
+     [
+      0.6,
+      -0.45,
+      6.2
+     ],
+     [
+      1.8,
+      -0.45,
+      6.2
+     ],
+     [
+      2.55,
+      -0.95,
+      6.45
+     ],
+     [
+      7.5,
+      -0.95,
+      6.45
+     ]
+    ],
+    "O1": [
+     [
+      0.0,
+      -6.28,
+      4.35,
+      "fly"
+     ],
+     [
+      0.6,
+      -6.3,
+      4.4
+     ],
+     [
+      1.85,
+      -6.3,
+      4.4
+     ],
+     [
+      2.15,
+      -6.4,
+      4.15
+     ],
+     [
+      2.65,
+      -5.75,
+      5.45
+     ],
+     [
+      3.05,
+      -4.35,
+      7.2
+     ],
+     [
+      3.4,
+      -2.75,
+      8.4
+     ],
+     [
+      3.7,
+      -2.1,
+      8.45
+     ],
+     [
+      7.5,
+      -2.1,
+      8.45
+     ]
+    ],
+    "X1": [
+     [
+      0.0,
+      -5.52,
+      3.95,
+      "fly"
+     ],
+     [
+      0.6,
+      -5.55,
+      4.0
+     ],
+     [
+      2.05,
+      -5.55,
+      4.0
+     ],
+     [
+      2.7,
+      -5.35,
+      5.0
+     ],
+     [
+      3.1,
+      -4.05,
+      6.75
+     ],
+     [
+      3.46,
+      -2.55,
+      7.75
+     ],
+     [
+      3.75,
+      -2.0,
+      7.9
+     ],
+     [
+      7.5,
+      -2.0,
+      7.9
+     ]
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O3",
+     "from": 0,
+     "to": 2.55,
+     "pocket": true
+    },
+    {
+     "type": "pass",
+     "from": "O3",
+     "to": "O2",
+     "t0": 2.55,
+     "t1": 2.96,
+     "style": "overhead",
+     "arc": 2.7,
+     "lead": true,
+     "eyes": 0.3
+    },
+    {
+     "type": "hold",
+     "player": "O2",
+     "from": 2.96,
+     "to": 3.628
+    },
+    {
+     "type": "layup",
+     "player": "O2",
+     "t0": 3.628,
+     "t1": 4.028,
+     "make": true,
+     "hand": -1,
+     "H": 0.42,
+     "glass": [
+      0.27,
+      3.42
+     ]
+    }
+   ],
+   "marks": {
+    "pass": 2.55,
+    "catch": 2.96,
+    "rel": 3.628,
+    "make": 4.028,
+    "x2_contact": 2.22,
+    "start": 0.0,
+    "end": 7.5,
+    "d1": 1.75,
+    "d2": 3.75
+   },
+   "actions": {
+    "O1": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "O2": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 0.9,
+      "face": "ball"
+     },
+     {
+      "type": "face",
+      "from": 0.92,
+      "to": 2.55,
+      "face": "O3"
+     },
+     {
+      "type": "catchReady",
+      "from": 2.58,
+      "to": 2.99,
+      "face": "O3"
+     },
+     {
+      "type": "face",
+      "from": 3.01,
+      "to": 7.5,
+      "face": "rim"
+     }
+    ],
+    "O3": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 2.85,
+      "face": "O2"
+     },
+     {
+      "type": "face",
+      "from": 2.9,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "O4": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 1.5,
+      "face": "ball"
+     },
+     {
+      "type": "face",
+      "from": 1.55,
+      "to": 2.3,
+      "face": 2.95
+     },
+     {
+      "type": "screen",
+      "from": 2.32,
+      "to": 3.85,
+      "face": 2.95
+     },
+     {
+      "type": "face",
+      "from": 3.9,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "O5": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 1.45,
+      "face": "ball"
+     },
+     {
+      "type": "screen",
+      "from": 1.62,
+      "to": 2.38,
+      "face": "X2"
+     },
+     {
+      "type": "face",
+      "from": 2.42,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "O1"
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 3.378,
+      "face": "O2"
+     },
+     {
+      "type": "contest",
+      "from": 3.428,
+      "to": 4.028,
+      "face": "O2"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "O4"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "O5"
+     }
+    ]
+   },
+   "claims": [],
+   "screens": [],
+   "v33still": {
+    "O3": [
+     [
+      0.0,
+      2.25
+     ]
+    ]
+   },
+   "coords": {
+    "system": "repo (engine)",
+    "owner_to_engine": "x = -owner x, y = owner y, t = owner t + 0.6",
+    "basket": [
+     0,
+     1.575
+    ]
+   },
+   "notes": [
+    "Generated by tactical/specs/_gen-bi3r3.py. Reads share every track before their decision (read1|read2 at owner 1.15 s, read2|read3 at owner 3.15 s)."
+   ]
+  },
+  "r2": {
+   "id": "bi3r3-r2",
+   "title": "E2A Baseline Out-of-Bounds, three reads - read 2: stagger, O1 open on the wing",
+   "duration": 7.5,
+   "concept": "blob-three-reads",
+   "kitSet": "iq",
+   "garment": "straps",
+   "source": "Original E2A 5v5 possession from the owner's reference board (2026-12-04). Class A formation and routes; Class C timings/defence.",
+   "squareUp": true,
+   "catchV2": 2,
+   "handBallClear": true,
+   "v33": "compile",
+   "realism": 3,
+   "v4": true,
+   "motionTune": {
+    "capLeg": 0.93
+   },
+   "v33look": 2,
+   "v33shotRecover": "relaxed",
+   "inbound": {
+    "player": "O3",
+    "release": 4.87,
+    "limit": 5.6,
+    "margin": 0.5,
+    "count_from": 0.6
+   },
+   "players": [
+    {
+     "id": "O1",
+     "team": "O",
+     "role": "Right wing: comes off the STAGGER (O4 then O5) to the left wing - read 2 shooter"
+    },
+    {
+     "id": "O2",
+     "team": "O",
+     "role": "Deep left wing: jab, cuts off O5's screen to the rim (read 1); else clears through to the right corner"
+    },
+    {
+     "id": "O3",
+     "team": "O",
+     "role": "Inbounder, baseline left of the basket: reads the defence, makes every pass"
+    },
+    {
+     "id": "O4",
+     "team": "O",
+     "role": "Top of the key: first screen of the stagger"
+    },
+    {
+     "id": "O5",
+     "team": "O",
+     "role": "Left mid-post: screens for O2, then second screen of the stagger; slips to the rim on the switch (read 3)"
+    },
+    {
+     "id": "X1",
+     "team": "X",
+     "guards": "O1",
+     "role": "Chases O1 through the stagger, caught by both screens"
+    },
+    {
+     "id": "X2",
+     "team": "X",
+     "guards": "O2",
+     "role": "Read 1: runs into O5's screen. Reads 2/3: jumps over the top early and stays attached"
+    },
+    {
+     "id": "X3",
+     "team": "X",
+     "guards": "O3",
+     "role": "On the court facing the thrower, hands up"
+    },
+    {
+     "id": "X4",
+     "team": "X",
+     "guards": "O4",
+     "role": "Stays home on O4 (basket side)"
+    },
+    {
+     "id": "X5",
+     "team": "X",
+     "guards": "O5",
+     "role": "Read 2: stays home under O5. Read 3: SWITCHES out to O1 and leaves O5"
+    }
+   ],
+   "tracks": {
+    "O3": [
+     [
+      0.0,
+      3.02,
+      -0.6,
+      "fly"
+     ],
+     [
+      0.6,
+      3.0,
+      -0.55
+     ],
+     [
+      5.5,
+      3.0,
+      -0.55
+     ],
+     [
+      6.1,
+      2.95,
+      0.2
+     ],
+     [
+      6.75,
+      2.75,
+      0.95
+     ],
+     [
+      7.5,
+      2.75,
+      0.95
+     ]
+    ],
+    "X3": [
+     [
+      0.0,
+      3.27,
+      1.05,
+      "fly"
+     ],
+     [
+      0.6,
+      3.3,
+      1.0
+     ],
+     [
+      3.2,
+      3.3,
+      1.0
+     ],
+     [
+      3.7,
+      2.85,
+      1.0
+     ],
+     [
+      5.02,
+      2.85,
+      1.0
+     ],
+     [
+      5.18,
+      2.8,
+      1.08
+     ],
+     [
+      5.65,
+      2.4,
+      1.75
+     ],
+     [
+      7.5,
+      2.4,
+      1.75
+     ]
+    ],
+    "O2": [
+     [
+      0.0,
+      5.15,
+      7.55,
+      "fly"
+     ],
+     [
+      0.6,
+      5.2,
+      7.6
+     ],
+     [
+      0.85,
+      5.2,
+      7.6
+     ],
+     [
+      1.45,
+      5.75,
+      8.35
+     ],
+     [
+      1.58,
+      5.75,
+      8.35
+     ],
+     [
+      1.85,
+      5.15,
+      8.35
+     ],
+     [
+      2.05,
+      4.3,
+      7.85
+     ],
+     [
+      2.25,
+      3.5,
+      6.95
+     ],
+     [
+      2.48,
+      2.5,
+      6.3
+     ],
+     [
+      2.75,
+      1.4,
+      5.0
+     ],
+     [
+      3.05,
+      0.2,
+      3.6
+     ],
+     [
+      3.4,
+      -1.6,
+      2.4
+     ],
+     [
+      3.8,
+      -3.6,
+      1.5
+     ],
+     [
+      4.15,
+      -5.2,
+      1.12
+     ],
+     [
+      4.5,
+      -6.2,
+      1.02
+     ],
+     [
+      4.75,
+      -6.4,
+      1.0
+     ],
+     [
+      7.5,
+      -6.4,
+      1.0
+     ]
+    ],
+    "X2": [
+     [
+      0.0,
+      4.5,
+      6.9,
+      "fly"
+     ],
+     [
+      0.6,
+      4.55,
+      6.95
+     ],
+     [
+      0.7,
+      4.55,
+      6.95
+     ],
+     [
+      1.294,
+      5.05,
+      7.65
+     ],
+     [
+      1.7,
+      5.05,
+      7.65
+     ],
+     [
+      1.75,
+      5.05,
+      7.65
+     ],
+     [
+      1.98,
+      4.92,
+      7.52
+     ],
+     [
+      2.22,
+      4.62,
+      7.06
+     ],
+     [
+      2.44,
+      4.5,
+      6.98
+     ],
+     [
+      2.7,
+      3.85,
+      6.8
+     ],
+     [
+      2.9,
+      3.0,
+      6.35
+     ],
+     [
+      3.1,
+      2.2,
+      5.6
+     ],
+     [
+      3.4,
+      0.85,
+      4.2
+     ],
+     [
+      3.72,
+      -1.0,
+      2.9
+     ],
+     [
+      4.07,
+      -3.0,
+      2.0
+     ],
+     [
+      4.4,
+      -4.8,
+      1.55
+     ],
+     [
+      4.75,
+      -5.6,
+      1.4
+     ],
+     [
+      5.0,
+      -5.75,
+      1.4
+     ],
+     [
+      7.5,
+      -5.75,
+      1.4
+     ]
+    ],
+    "O5": [
+     [
+      0.0,
+      3.35,
+      4.05,
+      "fly"
+     ],
+     [
+      0.6,
+      3.4,
+      4.1
+     ],
+     [
+      0.65,
+      3.4,
+      4.1
+     ],
+     [
+      1.12,
+      3.7,
+      5.25
+     ],
+     [
+      1.4,
+      3.98,
+      6.08
+     ],
+     [
+      1.6,
+      4.05,
+      6.3
+     ],
+     [
+      2.38,
+      4.05,
+      6.3
+     ],
+     [
+      2.8,
+      4.05,
+      6.3
+     ],
+     [
+      2.906,
+      3.97,
+      6.356
+     ],
+     [
+      3.013,
+      3.758,
+      6.503
+     ],
+     [
+      3.119,
+      3.459,
+      6.71
+     ],
+     [
+      3.225,
+      3.11,
+      6.941
+     ],
+     [
+      3.331,
+      2.758,
+      7.165
+     ],
+     [
+      3.437,
+      2.451,
+      7.361
+     ],
+     [
+      3.544,
+      2.233,
+      7.498
+     ],
+     [
+      3.65,
+      2.15,
+      7.55
+     ],
+     [
+      4.8,
+      2.15,
+      7.55
+     ],
+     [
+      4.9,
+      2.15,
+      7.55
+     ],
+     [
+      5.025,
+      2.117,
+      7.506
+     ],
+     [
+      5.15,
+      2.033,
+      7.394
+     ],
+     [
+      5.275,
+      1.925,
+      7.25
+     ],
+     [
+      5.4,
+      1.817,
+      7.106
+     ],
+     [
+      5.525,
+      1.733,
+      6.994
+     ],
+     [
+      5.65,
+      1.7,
+      6.95
+     ],
+     [
+      7.5,
+      1.7,
+      6.95
+     ]
+    ],
+    "X5": [
+     [
+      0.0,
+      2.72,
+      3.4,
+      "fly"
+     ],
+     [
+      0.6,
+      2.75,
+      3.45
+     ],
+     [
+      0.85,
+      2.75,
+      3.45
+     ],
+     [
+      1.024,
+      2.902,
+      3.66
+     ],
+     [
+      1.198,
+      3.264,
+      4.161
+     ],
+     [
+      1.372,
+      3.729,
+      4.734
+     ],
+     [
+      1.546,
+      4.131,
+      5.203
+     ],
+     [
+      1.72,
+      4.3,
+      5.4
+     ],
+     [
+      1.75,
+      4.3,
+      5.4
+     ],
+     [
+      2.0,
+      4.05,
+      5.4
+     ],
+     [
+      2.32,
+      3.2,
+      5.45
+     ],
+     [
+      3.05,
+      3.1,
+      5.45
+     ],
+     [
+      3.55,
+      2.35,
+      6.55
+     ],
+     [
+      4.85,
+      2.35,
+      6.55
+     ],
+     [
+      5.2,
+      2.05,
+      6.2
+     ],
+     [
+      7.5,
+      2.05,
+      6.2
+     ]
+    ],
+    "O4": [
+     [
+      0.0,
+      -0.62,
+      7.15,
+      "fly"
+     ],
+     [
+      0.6,
+      -0.6,
+      7.2
+     ],
+     [
+      1.55,
+      -0.6,
+      7.2
+     ],
+     [
+      1.675,
+      -0.656,
+      7.226
+     ],
+     [
+      1.8,
+      -0.794,
+      7.291
+     ],
+     [
+      1.925,
+      -0.975,
+      7.375
+     ],
+     [
+      2.05,
+      -1.156,
+      7.459
+     ],
+     [
+      2.175,
+      -1.294,
+      7.524
+     ],
+     [
+      2.3,
+      -1.35,
+      7.55
+     ],
+     [
+      3.9,
+      -1.35,
+      7.55
+     ],
+     [
+      4.033,
+      -1.324,
+      7.58
+     ],
+     [
+      4.167,
+      -1.259,
+      7.654
+     ],
+     [
+      4.3,
+      -1.175,
+      7.75
+     ],
+     [
+      4.433,
+      -1.091,
+      7.846
+     ],
+     [
+      4.567,
+      -1.026,
+      7.92
+     ],
+     [
+      4.7,
+      -1.0,
+      7.95
+     ],
+     [
+      7.5,
+      -1.0,
+      7.95
+     ]
+    ],
+    "X4": [
+     [
+      0.0,
+      -0.47,
+      6.15,
+      "fly"
+     ],
+     [
+      0.6,
+      -0.45,
+      6.2
+     ],
+     [
+      1.8,
+      -0.45,
+      6.2
+     ],
+     [
+      2.55,
+      -0.95,
+      6.45
+     ],
+     [
+      7.5,
+      -0.95,
+      6.45
+     ]
+    ],
+    "O1": [
+     [
+      0.0,
+      -6.28,
+      4.35,
+      "fly"
+     ],
+     [
+      0.6,
+      -6.3,
+      4.4
+     ],
+     [
+      1.85,
+      -6.3,
+      4.4
+     ],
+     [
+      2.15,
+      -6.4,
+      4.15
+     ],
+     [
+      2.65,
+      -5.75,
+      5.45
+     ],
+     [
+      3.05,
+      -4.35,
+      7.2
+     ],
+     [
+      3.4,
+      -2.75,
+      8.4
+     ],
+     [
+      3.66,
+      -1.35,
+      8.3
+     ],
+     [
+      3.98,
+      0.4,
+      8.75
+     ],
+     [
+      4.31,
+      2.2,
+      8.3
+     ],
+     [
+      4.65,
+      3.9,
+      7.5
+     ],
+     [
+      5.0,
+      5.25,
+      6.25
+     ],
+     [
+      5.22,
+      5.85,
+      5.5
+     ],
+     [
+      5.4,
+      6.0,
+      5.3
+     ],
+     [
+      7.5,
+      6.0,
+      5.3
+     ]
+    ],
+    "X1": [
+     [
+      0.0,
+      -5.52,
+      3.95,
+      "fly"
+     ],
+     [
+      0.6,
+      -5.55,
+      4.0
+     ],
+     [
+      2.05,
+      -5.55,
+      4.0
+     ],
+     [
+      2.7,
+      -5.35,
+      5.0
+     ],
+     [
+      3.1,
+      -4.05,
+      6.75
+     ],
+     [
+      3.46,
+      -2.55,
+      7.75
+     ],
+     [
+      3.72,
+      -1.75,
+      7.98
+     ],
+     [
+      3.9,
+      -1.62,
+      8.12
+     ],
+     [
+      4.12,
+      -1.1,
+      8.8
+     ],
+     [
+      4.36,
+      -0.0,
+      9.0
+     ],
+     [
+      4.62,
+      1.25,
+      8.6
+     ],
+     [
+      4.85,
+      2.0,
+      8.5
+     ],
+     [
+      5.1,
+      2.85,
+      8.55
+     ],
+     [
+      5.38,
+      3.85,
+      7.85
+     ],
+     [
+      5.68,
+      4.45,
+      7.2
+     ],
+     [
+      5.98,
+      5.0,
+      6.6
+     ],
+     [
+      6.22,
+      5.15,
+      6.4
+     ],
+     [
+      7.5,
+      5.15,
+      6.4
+     ]
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O3",
+     "from": 0,
+     "to": 4.87,
+     "pocket": true
+    },
+    {
+     "type": "pass",
+     "from": "O3",
+     "to": "O1",
+     "t0": 4.87,
+     "t1": 5.4,
+     "style": "overhead",
+     "arc": 3.0,
+     "eyes": 0.35
+    },
+    {
+     "type": "hold",
+     "player": "O1",
+     "from": 5.4,
+     "to": 5.82,
+     "pocket": true
+    },
+    {
+     "type": "shot",
+     "player": "O1",
+     "t0": 5.82,
+     "t1": 6.89,
+     "make": true
+    }
+   ],
+   "marks": {
+    "pass": 4.87,
+    "catch": 5.4,
+    "shot": 5.82,
+    "make": 6.89,
+    "x1_contact1": 3.72,
+    "x1_contact2": 4.78,
+    "start": 0.0,
+    "end": 7.5,
+    "d1": 1.75,
+    "d2": 3.75
+   },
+   "actions": {
+    "O1": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 4.6,
+      "face": "ball"
+     },
+     {
+      "type": "catchReady",
+      "from": 4.65,
+      "to": 5.43,
+      "face": "O3"
+     },
+     {
+      "type": "face",
+      "from": 5.45,
+      "to": 7.5,
+      "face": "rim"
+     }
+    ],
+    "O2": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 0.9,
+      "face": "ball"
+     },
+     {
+      "type": "face",
+      "from": 0.92,
+      "to": 7.5,
+      "face": "O3"
+     }
+    ],
+    "O3": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 1.6,
+      "face": "O2"
+     },
+     {
+      "type": "face",
+      "from": 1.65,
+      "to": 7.5,
+      "face": "O1"
+     }
+    ],
+    "O4": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 1.5,
+      "face": "ball"
+     },
+     {
+      "type": "face",
+      "from": 1.55,
+      "to": 2.3,
+      "face": 2.95
+     },
+     {
+      "type": "screen",
+      "from": 2.32,
+      "to": 3.85,
+      "face": 2.95
+     },
+     {
+      "type": "face",
+      "from": 3.9,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "O5": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 1.45,
+      "face": "ball"
+     },
+     {
+      "type": "screen",
+      "from": 1.62,
+      "to": 2.38,
+      "face": "X2"
+     },
+     {
+      "type": "face",
+      "from": 2.42,
+      "to": 3.0,
+      "face": "O1"
+     },
+     {
+      "type": "face",
+      "from": 3.05,
+      "to": 3.6,
+      "face": 2.35
+     },
+     {
+      "type": "screen",
+      "from": 3.68,
+      "to": 4.8,
+      "face": 2.35
+     },
+     {
+      "type": "face",
+      "from": 4.85,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 5.62,
+      "face": "O1"
+     },
+     {
+      "type": "contest",
+      "from": 5.67,
+      "to": 6.72,
+      "face": "O1"
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "O2"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "O4"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "O5"
+     }
+    ]
+   },
+   "claims": [],
+   "screens": [],
+   "v33still": {
+    "O3": [
+     [
+      0.0,
+      4.57
+     ]
+    ]
+   },
+   "coords": {
+    "system": "repo (engine)",
+    "owner_to_engine": "x = -owner x, y = owner y, t = owner t + 0.6",
+    "basket": [
+     0,
+     1.575
+    ]
+   },
+   "notes": [
+    "Generated by tactical/specs/_gen-bi3r3.py. Reads share every track before their decision (read1|read2 at owner 1.15 s, read2|read3 at owner 3.15 s)."
+   ]
+  },
+  "r3": {
+   "id": "bi3r3-r3",
+   "title": "E2A Baseline Out-of-Bounds, three reads - read 3: X5 switches, O5 slips to the rim",
+   "duration": 7.5,
+   "concept": "blob-three-reads",
+   "kitSet": "iq",
+   "garment": "straps",
+   "source": "Original E2A 5v5 possession from the owner's reference board (2026-12-04). Class A formation and routes; Class C timings/defence.",
+   "squareUp": true,
+   "catchV2": 2,
+   "handBallClear": true,
+   "v33": "compile",
+   "realism": 3,
+   "v4": true,
+   "motionTune": {
+    "capLeg": 0.93
+   },
+   "v33look": 2,
+   "v33shotRecover": "relaxed",
+   "inbound": {
+    "player": "O3",
+    "release": 5.03,
+    "limit": 5.6,
+    "margin": 0.5,
+    "count_from": 0.6
+   },
+   "players": [
+    {
+     "id": "O1",
+     "team": "O",
+     "role": "Right wing: comes off the STAGGER (O4 then O5) to the left wing - read 2 shooter"
+    },
+    {
+     "id": "O2",
+     "team": "O",
+     "role": "Deep left wing: jab, cuts off O5's screen to the rim (read 1); else clears through to the right corner"
+    },
+    {
+     "id": "O3",
+     "team": "O",
+     "role": "Inbounder, baseline left of the basket: reads the defence, makes every pass"
+    },
+    {
+     "id": "O4",
+     "team": "O",
+     "role": "Top of the key: first screen of the stagger"
+    },
+    {
+     "id": "O5",
+     "team": "O",
+     "role": "Left mid-post: screens for O2, then second screen of the stagger; slips to the rim on the switch (read 3)"
+    },
+    {
+     "id": "X1",
+     "team": "X",
+     "guards": "O1",
+     "role": "Chases O1 through the stagger, caught by both screens"
+    },
+    {
+     "id": "X2",
+     "team": "X",
+     "guards": "O2",
+     "role": "Read 1: runs into O5's screen. Reads 2/3: jumps over the top early and stays attached"
+    },
+    {
+     "id": "X3",
+     "team": "X",
+     "guards": "O3",
+     "role": "On the court facing the thrower, hands up"
+    },
+    {
+     "id": "X4",
+     "team": "X",
+     "guards": "O4",
+     "role": "Stays home on O4 (basket side)"
+    },
+    {
+     "id": "X5",
+     "team": "X",
+     "guards": "O5",
+     "role": "Read 2: stays home under O5. Read 3: SWITCHES out to O1 and leaves O5"
+    }
+   ],
+   "tracks": {
+    "O3": [
+     [
+      0.0,
+      3.02,
+      -0.6,
+      "fly"
+     ],
+     [
+      0.6,
+      3.0,
+      -0.55
+     ],
+     [
+      5.65,
+      3.0,
+      -0.55
+     ],
+     [
+      6.25,
+      2.95,
+      0.2
+     ],
+     [
+      6.9,
+      2.75,
+      0.95
+     ],
+     [
+      7.5,
+      2.75,
+      0.95
+     ]
+    ],
+    "X3": [
+     [
+      0.0,
+      3.27,
+      1.05,
+      "fly"
+     ],
+     [
+      0.6,
+      3.3,
+      1.0
+     ],
+     [
+      3.2,
+      3.3,
+      1.0
+     ],
+     [
+      3.7,
+      2.85,
+      1.0
+     ],
+     [
+      5.15,
+      2.85,
+      1.0
+     ],
+     [
+      5.31,
+      2.75,
+      1.08
+     ],
+     [
+      5.83,
+      2.05,
+      1.7
+     ],
+     [
+      7.5,
+      2.05,
+      1.7
+     ]
+    ],
+    "O2": [
+     [
+      0.0,
+      5.15,
+      7.55,
+      "fly"
+     ],
+     [
+      0.6,
+      5.2,
+      7.6
+     ],
+     [
+      0.85,
+      5.2,
+      7.6
+     ],
+     [
+      1.45,
+      5.75,
+      8.35
+     ],
+     [
+      1.58,
+      5.75,
+      8.35
+     ],
+     [
+      1.85,
+      5.15,
+      8.35
+     ],
+     [
+      2.05,
+      4.3,
+      7.85
+     ],
+     [
+      2.25,
+      3.5,
+      6.95
+     ],
+     [
+      2.48,
+      2.5,
+      6.3
+     ],
+     [
+      2.75,
+      1.4,
+      5.0
+     ],
+     [
+      3.05,
+      0.2,
+      3.6
+     ],
+     [
+      3.4,
+      -1.6,
+      2.4
+     ],
+     [
+      3.8,
+      -3.6,
+      1.5
+     ],
+     [
+      4.15,
+      -5.2,
+      1.12
+     ],
+     [
+      4.5,
+      -6.2,
+      1.02
+     ],
+     [
+      4.75,
+      -6.4,
+      1.0
+     ],
+     [
+      7.5,
+      -6.4,
+      1.0
+     ]
+    ],
+    "X2": [
+     [
+      0.0,
+      4.5,
+      6.9,
+      "fly"
+     ],
+     [
+      0.6,
+      4.55,
+      6.95
+     ],
+     [
+      0.7,
+      4.55,
+      6.95
+     ],
+     [
+      1.294,
+      5.05,
+      7.65
+     ],
+     [
+      1.7,
+      5.05,
+      7.65
+     ],
+     [
+      1.75,
+      5.05,
+      7.65
+     ],
+     [
+      1.98,
+      4.92,
+      7.52
+     ],
+     [
+      2.22,
+      4.62,
+      7.06
+     ],
+     [
+      2.44,
+      4.5,
+      6.98
+     ],
+     [
+      2.7,
+      3.85,
+      6.8
+     ],
+     [
+      2.9,
+      3.0,
+      6.35
+     ],
+     [
+      3.1,
+      2.2,
+      5.6
+     ],
+     [
+      3.4,
+      0.85,
+      4.2
+     ],
+     [
+      3.72,
+      -1.0,
+      2.9
+     ],
+     [
+      4.07,
+      -3.0,
+      2.0
+     ],
+     [
+      4.4,
+      -4.8,
+      1.55
+     ],
+     [
+      4.75,
+      -5.6,
+      1.4
+     ],
+     [
+      5.0,
+      -5.75,
+      1.4
+     ],
+     [
+      7.5,
+      -5.75,
+      1.4
+     ]
+    ],
+    "O5": [
+     [
+      0.0,
+      3.35,
+      4.05,
+      "fly"
+     ],
+     [
+      0.6,
+      3.4,
+      4.1
+     ],
+     [
+      0.65,
+      3.4,
+      4.1
+     ],
+     [
+      1.12,
+      3.7,
+      5.25
+     ],
+     [
+      1.4,
+      3.98,
+      6.08
+     ],
+     [
+      1.6,
+      4.05,
+      6.3
+     ],
+     [
+      2.38,
+      4.05,
+      6.3
+     ],
+     [
+      2.8,
+      4.05,
+      6.3
+     ],
+     [
+      2.906,
+      3.97,
+      6.356
+     ],
+     [
+      3.013,
+      3.758,
+      6.503
+     ],
+     [
+      3.119,
+      3.459,
+      6.71
+     ],
+     [
+      3.225,
+      3.11,
+      6.941
+     ],
+     [
+      3.331,
+      2.758,
+      7.165
+     ],
+     [
+      3.437,
+      2.451,
+      7.361
+     ],
+     [
+      3.544,
+      2.233,
+      7.498
+     ],
+     [
+      3.65,
+      2.15,
+      7.55
+     ],
+     [
+      4.5,
+      2.15,
+      7.55
+     ],
+     [
+      4.619,
+      2.116,
+      7.465
+     ],
+     [
+      4.738,
+      2.019,
+      7.223
+     ],
+     [
+      4.856,
+      1.875,
+      6.846
+     ],
+     [
+      4.975,
+      1.694,
+      6.354
+     ],
+     [
+      5.094,
+      1.477,
+      5.773
+     ],
+     [
+      5.212,
+      1.234,
+      5.124
+     ],
+     [
+      5.331,
+      0.992,
+      4.425
+     ],
+     [
+      5.45,
+      0.75,
+      3.7
+     ],
+     [
+      5.86,
+      0.55,
+      2.9
+     ],
+     [
+      6.153,
+      0.42,
+      2.38
+     ],
+     [
+      6.445,
+      0.35,
+      2.05
+     ],
+     [
+      6.795,
+      0.3,
+      1.65
+     ],
+     [
+      7.5,
+      0.3,
+      1.65
+     ]
+    ],
+    "X5": [
+     [
+      0.0,
+      2.72,
+      3.4,
+      "fly"
+     ],
+     [
+      0.6,
+      2.75,
+      3.45
+     ],
+     [
+      0.85,
+      2.75,
+      3.45
+     ],
+     [
+      1.024,
+      2.902,
+      3.66
+     ],
+     [
+      1.198,
+      3.264,
+      4.161
+     ],
+     [
+      1.372,
+      3.729,
+      4.734
+     ],
+     [
+      1.546,
+      4.131,
+      5.203
+     ],
+     [
+      1.72,
+      4.3,
+      5.4
+     ],
+     [
+      1.75,
+      4.3,
+      5.4
+     ],
+     [
+      2.0,
+      4.05,
+      5.4
+     ],
+     [
+      2.32,
+      3.2,
+      5.45
+     ],
+     [
+      3.05,
+      3.1,
+      5.45
+     ],
+     [
+      3.55,
+      2.35,
+      6.55
+     ],
+     [
+      3.75,
+      2.35,
+      6.55
+     ],
+     [
+      4.1,
+      2.7,
+      6.95
+     ],
+     [
+      4.4,
+      3.3,
+      6.85
+     ],
+     [
+      4.72,
+      4.3,
+      6.3
+     ],
+     [
+      5.08,
+      5.0,
+      5.55
+     ],
+     [
+      5.4,
+      5.25,
+      5.2
+     ],
+     [
+      7.5,
+      5.25,
+      5.2
+     ]
+    ],
+    "O4": [
+     [
+      0.0,
+      -0.62,
+      7.15,
+      "fly"
+     ],
+     [
+      0.6,
+      -0.6,
+      7.2
+     ],
+     [
+      1.55,
+      -0.6,
+      7.2
+     ],
+     [
+      1.675,
+      -0.656,
+      7.226
+     ],
+     [
+      1.8,
+      -0.794,
+      7.291
+     ],
+     [
+      1.925,
+      -0.975,
+      7.375
+     ],
+     [
+      2.05,
+      -1.156,
+      7.459
+     ],
+     [
+      2.175,
+      -1.294,
+      7.524
+     ],
+     [
+      2.3,
+      -1.35,
+      7.55
+     ],
+     [
+      3.9,
+      -1.35,
+      7.55
+     ],
+     [
+      4.033,
+      -1.324,
+      7.58
+     ],
+     [
+      4.167,
+      -1.259,
+      7.654
+     ],
+     [
+      4.3,
+      -1.175,
+      7.75
+     ],
+     [
+      4.433,
+      -1.091,
+      7.846
+     ],
+     [
+      4.567,
+      -1.026,
+      7.92
+     ],
+     [
+      4.7,
+      -1.0,
+      7.95
+     ],
+     [
+      7.5,
+      -1.0,
+      7.95
+     ]
+    ],
+    "X4": [
+     [
+      0.0,
+      -0.47,
+      6.15,
+      "fly"
+     ],
+     [
+      0.6,
+      -0.45,
+      6.2
+     ],
+     [
+      1.8,
+      -0.45,
+      6.2
+     ],
+     [
+      2.55,
+      -0.95,
+      6.45
+     ],
+     [
+      7.5,
+      -0.95,
+      6.45
+     ]
+    ],
+    "O1": [
+     [
+      0.0,
+      -6.28,
+      4.35,
+      "fly"
+     ],
+     [
+      0.6,
+      -6.3,
+      4.4
+     ],
+     [
+      1.85,
+      -6.3,
+      4.4
+     ],
+     [
+      2.15,
+      -6.4,
+      4.15
+     ],
+     [
+      2.65,
+      -5.75,
+      5.45
+     ],
+     [
+      3.05,
+      -4.35,
+      7.2
+     ],
+     [
+      3.4,
+      -2.75,
+      8.4
+     ],
+     [
+      3.66,
+      -1.35,
+      8.3
+     ],
+     [
+      3.98,
+      0.4,
+      8.75
+     ],
+     [
+      4.31,
+      2.2,
+      8.3
+     ],
+     [
+      4.65,
+      3.9,
+      7.5
+     ],
+     [
+      5.0,
+      5.25,
+      6.25
+     ],
+     [
+      5.22,
+      5.85,
+      5.5
+     ],
+     [
+      5.4,
+      6.0,
+      5.3
+     ],
+     [
+      7.5,
+      6.0,
+      5.3
+     ]
+    ],
+    "X1": [
+     [
+      0.0,
+      -5.52,
+      3.95,
+      "fly"
+     ],
+     [
+      0.6,
+      -5.55,
+      4.0
+     ],
+     [
+      2.05,
+      -5.55,
+      4.0
+     ],
+     [
+      2.7,
+      -5.35,
+      5.0
+     ],
+     [
+      3.1,
+      -4.05,
+      6.75
+     ],
+     [
+      3.46,
+      -2.55,
+      7.75
+     ],
+     [
+      3.72,
+      -1.75,
+      7.98
+     ],
+     [
+      3.9,
+      -1.62,
+      8.12
+     ],
+     [
+      4.12,
+      -1.1,
+      8.8
+     ],
+     [
+      4.36,
+      -0.0,
+      9.0
+     ],
+     [
+      4.95,
+      0.7,
+      7.95
+     ],
+     [
+      5.35,
+      0.8,
+      6.45
+     ],
+     [
+      5.7,
+      0.85,
+      5.05
+     ],
+     [
+      6.0,
+      0.75,
+      4.05
+     ],
+     [
+      6.25,
+      0.72,
+      3.8
+     ],
+     [
+      7.5,
+      0.72,
+      3.8
+     ]
+    ]
+   },
+   "ball": [
+    {
+     "type": "hold",
+     "player": "O3",
+     "from": 0,
+     "to": 5.03,
+     "pocket": true
+    },
+    {
+     "type": "pass",
+     "from": "O3",
+     "to": "O5",
+     "t0": 5.03,
+     "t1": 5.45,
+     "style": "overhead",
+     "arc": 3.1,
+     "lead": true,
+     "eyes": 0.3
+    },
+    {
+     "type": "hold",
+     "player": "O5",
+     "from": 5.45,
+     "to": 6.118
+    },
+    {
+     "type": "layup",
+     "player": "O5",
+     "t0": 6.118,
+     "t1": 6.518,
+     "make": true,
+     "hand": -1,
+     "H": 0.42,
+     "glass": [
+      0.27,
+      3.42
+     ]
+    }
+   ],
+   "marks": {
+    "pass": 5.03,
+    "catch": 5.45,
+    "rel": 6.118,
+    "make": 6.518,
+    "x1_contact1": 3.72,
+    "switch": 4.05,
+    "start": 0.0,
+    "end": 7.5,
+    "d1": 1.75,
+    "d2": 3.75
+   },
+   "actions": {
+    "O1": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "O2": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 0.9,
+      "face": "ball"
+     },
+     {
+      "type": "face",
+      "from": 0.92,
+      "to": 7.5,
+      "face": "O3"
+     }
+    ],
+    "O3": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 1.6,
+      "face": "O2"
+     },
+     {
+      "type": "face",
+      "from": 1.65,
+      "to": 4.1,
+      "face": "O1"
+     },
+     {
+      "type": "face",
+      "from": 4.15,
+      "to": 5.33,
+      "face": "O5"
+     },
+     {
+      "type": "face",
+      "from": 5.38,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "O4": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 1.5,
+      "face": "ball"
+     },
+     {
+      "type": "face",
+      "from": 1.55,
+      "to": 2.3,
+      "face": 2.95
+     },
+     {
+      "type": "screen",
+      "from": 2.32,
+      "to": 3.85,
+      "face": 2.95
+     },
+     {
+      "type": "face",
+      "from": 3.9,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "O5": [
+     {
+      "type": "face",
+      "from": 0.0,
+      "to": 1.45,
+      "face": "ball"
+     },
+     {
+      "type": "screen",
+      "from": 1.62,
+      "to": 2.38,
+      "face": "X2"
+     },
+     {
+      "type": "face",
+      "from": 2.42,
+      "to": 3.0,
+      "face": "O1"
+     },
+     {
+      "type": "face",
+      "from": 3.05,
+      "to": 3.6,
+      "face": 2.35
+     },
+     {
+      "type": "screen",
+      "from": 3.68,
+      "to": 4.5,
+      "face": 2.35
+     },
+     {
+      "type": "catchReady",
+      "from": 4.65,
+      "to": 5.48,
+      "face": "O3"
+     },
+     {
+      "type": "face",
+      "from": 5.5,
+      "to": 7.5,
+      "face": "rim"
+     }
+    ],
+    "X1": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 4.55,
+      "face": "O1"
+     },
+     {
+      "type": "stance",
+      "from": 4.6,
+      "to": 5.868,
+      "face": "O5"
+     },
+     {
+      "type": "contest",
+      "from": 5.918,
+      "to": 6.518,
+      "face": "O5"
+     }
+    ],
+    "X2": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "O2"
+     }
+    ],
+    "X3": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "ball"
+     }
+    ],
+    "X4": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 7.5,
+      "face": "O4"
+     }
+    ],
+    "X5": [
+     {
+      "type": "stance",
+      "from": 0.0,
+      "to": 3.75,
+      "face": "O5"
+     },
+     {
+      "type": "stance",
+      "from": 3.8,
+      "to": 7.5,
+      "face": "O1"
+     }
+    ]
+   },
+   "claims": [],
+   "screens": [],
+   "v33still": {
+    "O3": [
+     [
+      0.0,
+      4.73
+     ]
+    ]
+   },
+   "coords": {
+    "system": "repo (engine)",
+    "owner_to_engine": "x = -owner x, y = owner y, t = owner t + 0.6",
+    "basket": [
+     0,
+     1.575
+    ]
+   },
+   "notes": [
+    "Generated by tactical/specs/_gen-bi3r3.py. Reads share every track before their decision (read1|read2 at owner 1.15 s, read2|read3 at owner 3.15 s)."
+   ]
+  }
+ }
+}

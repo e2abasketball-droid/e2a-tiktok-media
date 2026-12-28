@@ -167,7 +167,7 @@
  },
  "e2al3-c5-hedge": {
   "title": "E2AL-003 ch5: hedge, pass behind it to the short roll, 4 v 3, the roller scores from the middle",
-  "duration": 5.77,
+  "duration": 6.17,
   "marks": {
    "start": 0.0,
    "ballscreen": 0.94,
@@ -178,9 +178,9 @@
    "shortroll": 1.6,
    "p_short": 2.05,
    "p_short_c": 2.67,
-   "shot": 3.65,
-   "shot_in": 4.57,
-   "end": 5.77
+   "shot": 4.05,
+   "shot_in": 4.97,
+   "end": 6.17
   }
  },
  "e2al3-c6-help": {
@@ -341,7 +341,7 @@
  },
  "e2al3-g3": {
   "title": "E2AL-003 ch8 possession 3 (hedge): short roll, the weak-side defender steps up, kick to the corner three",
-  "duration": 10.1,
+  "duration": 10.344,
   "marks": {
    "start": 0.0,
    "action": 2.6,
@@ -353,12 +353,12 @@
    "shortroll": 4.2,
    "p_short": 4.65,
    "p_short_c": 5.27,
-   "p_corner": 6.1,
-   "p_corner_c": 7.38,
-   "shot": 7.83,
-   "shot_in": 8.9,
+   "p_corner": 6.35,
+   "p_corner_c": 7.624,
+   "shot": 8.074,
+   "shot_in": 9.144,
    "stepup": 5.85,
-   "end": 10.1
+   "end": 10.344
   },
   "game": 3
  }

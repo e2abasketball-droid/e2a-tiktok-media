@@ -1,0 +1,77 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.93,
+ "voice_in": {
+  "I": -23.0,
+  "LRA": 3.6,
+  "TP": -5.4
+ },
+ "voice_out": {
+  "I": -16.1,
+  "LRA": 3.5,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "This is LEGAL in the EuroLeague... but ILLEGAL in the NBA!",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -17.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.38
+  },
+  {
+   "text": "Watch closely. The shot hits the rim... and bounces straight up.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.85
+  },
+  {
+   "text": "In the EuroLeague, once the ball has touched the rim, this play can be LEGAL.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.85
+  },
+  {
+   "text": "But in the NBA, there's an imaginary CYLINDER directly above the basket.",
+   "phase": "C",
+   "target_off": 0.5,
+   "level_in_db": -18.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.79
+  },
+  {
+   "text": "Touch the ball inside that cylinder... and it's basket INTERFERENCE.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.0
+  },
+  {
+   "text": "Same play. Different rules.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.88
+  },
+  {
+   "text": "Did you know that?",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.63
+  }
+ ],
+ "mix": {
+  "I": -14.4,
+  "LRA": 4.4,
+  "TP": -1.5
+ }
+}

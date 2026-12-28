@@ -1,0 +1,13 @@
+{"episode": "E2A_BASELINE_INBOUND_THREE_READS V02 (owner brief 2026-12-06 01:05Z: premium rebuild)",
+ "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "notes": "Brief script kept. Added 'Screen one... screen two...' so the voice lands on each screen (brief: SCREEN 1 / SCREEN 2 must read separately); 'him' kept for the cutter.",
+ "lines": [["tag:commanding, emphatic", "STOP... forcing this inbound pass!"],
+           ["tag:confident, clear", "This baseline play has three reads."],
+           ["tag:measured, teaching, slower", "First, watch the two. He cuts to the basket."],
+           ["tag:confident, clear", "If his defender loses him, hit him for the layup."],
+           ["tag:measured, building", "If that cut is covered, four and five set staggered screens."],
+           ["tag:slower, deliberate", "Screen one... screen two..."],
+           ["tag:excited, energetic reveal", "and the one comes off both for an open three."],
+           ["tag:low, building suspense, slower", "Now watch the five's defender. If he switches onto the shooter..."],
+           ["tag:excited, energetic reveal", "five dives to the rim for the finish."],
+           ["tag:calm, confident teaching", "Don't force the first option. Read what the defense gives you."]]}

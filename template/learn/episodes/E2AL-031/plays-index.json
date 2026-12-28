@@ -1,0 +1,402 @@
+{
+ "e2al31-switch": {
+  "title": "E2AL-031 the switch: contained, two mismatches",
+  "duration": 6.262,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "screen_hit": 2.2,
+   "call": 1.2,
+   "set": 2.05,
+   "go": 2.2,
+   "switch": 2.2,
+   "contained": 2.2,
+   "roll": 2.6,
+   "mismatch": 3.4,
+   "p_reset": 3.95,
+   "p_reset_c": 4.862,
+   "reset": 4.862,
+   "end": 6.262
+  },
+  "mirror": false
+ },
+ "e2al31-iso": {
+  "title": "E2AL-031 mismatch isolation: help loaded, contested",
+  "duration": 4.44,
+  "marks": {
+   "start": 0.0,
+   "iso": 0.2,
+   "loaded": 1.0,
+   "drive": 1.05,
+   "wall": 2.3,
+   "shot": 3.05,
+   "rim": 3.97,
+   "contested": 3.05,
+   "end": 4.44
+  },
+  "mirror": false
+ },
+ "e2al31-drive": {
+  "title": "E2AL-031 spaced mismatch: the big alone in space",
+  "duration": 6.474,
+  "marks": {
+   "start": 0.0,
+   "space": 0.2,
+   "drive": 0.95,
+   "beat": 1.6,
+   "home": 2.0,
+   "layup": 4.874,
+   "layup_in": 5.274,
+   "gather": 4.276,
+   "end": 6.474
+  },
+  "mirror": false
+ },
+ "e2al31-slip": {
+  "title": "E2AL-031 slip against an early switch",
+  "duration": 5.423,
+  "marks": {
+   "start": 0.0,
+   "jump": 0.6,
+   "slip": 1.42,
+   "p_slip": 1.93,
+   "p_slip_c": 2.838,
+   "layup": 3.823,
+   "layup_in": 4.223,
+   "gather": 3.225,
+   "end": 5.423
+  },
+  "mirror": false
+ },
+ "e2al31-slip-bad": {
+  "title": "E2AL-031 slip without reading (no switch)",
+  "duration": 4.705,
+  "marks": {
+   "start": 0.0,
+   "slip": 1.42,
+   "nothing": 2.7,
+   "p_reset": 2.75,
+   "p_reset_c": 3.405,
+   "reset": 3.405,
+   "end": 4.705
+  },
+  "mirror": false
+ },
+ "e2al31-ghost": {
+  "title": "E2AL-031 ghost screen: both go to the ball",
+  "duration": 7.374,
+  "marks": {
+   "start": 0.0,
+   "runin": 0.3,
+   "pop": 2.54,
+   "hesitate": 2.64,
+   "p_ghost": 3.645,
+   "p_ghost_c": 4.554,
+   "shot": 5.104,
+   "shot_in": 6.174,
+   "end": 7.374
+  },
+  "mirror": false
+ },
+ "e2al31-ghost-stay": {
+  "title": "E2AL-031 ghost screen: they stay home",
+  "duration": 7.033,
+  "marks": {
+   "start": 0.0,
+   "runin": 0.3,
+   "pop": 2.54,
+   "cheat": 1.2,
+   "drive": 1.6,
+   "help": 2.35,
+   "p_kick": 3.586,
+   "p_kick_c": 4.213,
+   "shot": 4.763,
+   "shot_in": 5.833,
+   "end": 7.033
+  },
+  "mirror": false
+ },
+ "e2al31-seal": {
+  "title": "E2AL-031 seal after the switch, entry from the wing",
+  "duration": 10.562,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "screen_hit": 2.2,
+   "call": 1.2,
+   "set": 2.05,
+   "go": 2.2,
+   "switch": 2.2,
+   "contained": 2.2,
+   "roll": 2.6,
+   "mismatch": 3.4,
+   "seal": 4.694,
+   "lift": 3.794,
+   "p_wing": 5.194,
+   "p_wing_c": 5.949,
+   "p_post": 6.949,
+   "p_post_c": 7.634,
+   "entry": 6.949,
+   "layup": 8.962,
+   "layup_in": 9.362,
+   "gather": 8.364,
+   "end": 10.562
+  },
+  "mirror": false
+ },
+ "e2al31-entry-bad": {
+  "title": "E2AL-031 mistake: entry from the top",
+  "duration": 7.916,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "screen_hit": 2.2,
+   "call": 1.2,
+   "set": 2.05,
+   "go": 2.2,
+   "switch": 2.2,
+   "contained": 2.2,
+   "roll": 2.6,
+   "mismatch": 3.4,
+   "seal": 4.694,
+   "force": 5.594,
+   "steal": 5.594,
+   "steal_c": 6.516,
+   "stolen": 6.516,
+   "end": 7.916
+  },
+  "mirror": false
+ },
+ "e2al31-front": {
+  "title": "E2AL-031 fronted post: swing, high-low",
+  "duration": 6.488,
+  "marks": {
+   "start": 0.0,
+   "front": 0.1,
+   "lobgone": 0.5,
+   "p_swing": 0.95,
+   "p_swing_c": 1.66,
+   "pin": 1.3,
+   "p_hilo": 2.66,
+   "p_hilo_c": 3.597,
+   "layup": 4.888,
+   "layup_in": 5.288,
+   "gather": 4.29,
+   "end": 6.488
+  },
+  "mirror": false
+ },
+ "e2al31-rescreen": {
+  "title": "E2AL-031 re-screen: late switch back, tag, corner",
+  "duration": 7.801,
+  "marks": {
+   "start": 0.0,
+   "rescreen": 2.184,
+   "drive": 2.234,
+   "rescreen_hit": 3.091,
+   "late": 2.634,
+   "roll": 2.984,
+   "tag": 3.584,
+   "p_skip": 3.747,
+   "p_skip_c": 4.981,
+   "shot": 5.531,
+   "shot_in": 6.601,
+   "end": 7.801
+  },
+  "mirror": false
+ },
+ "e2al31-screenmm": {
+  "title": "E2AL-031 screen the mismatch: the big switches onto a shooter",
+  "duration": 7.767,
+  "marks": {
+   "start": 0.0,
+   "bs": 2.465,
+   "drive": 2.515,
+   "bs_hit": 2.715,
+   "switch": 2.665,
+   "p_pop": 4.188,
+   "p_pop_c": 4.947,
+   "shot": 5.497,
+   "shot_in": 6.567,
+   "end": 7.767
+  },
+  "mirror": false
+ },
+ "e2al31-kick": {
+  "title": "E2AL-031 help on the post: kick out, extra pass",
+  "duration": 8.291,
+  "marks": {
+   "start": 0.0,
+   "p_post": 0.9,
+   "p_post_c": 1.588,
+   "dig": 1.338,
+   "relocate": 1.438,
+   "p_out": 2.338,
+   "p_out_c": 3.122,
+   "closeout": 2.388,
+   "p_extra": 3.872,
+   "p_extra_c": 5.471,
+   "shot": 6.021,
+   "shot_in": 7.091,
+   "end": 8.291
+  },
+  "mirror": false
+ },
+ "e2al31-baseline": {
+  "title": "E2AL-031 low man helps: baseline cut",
+  "duration": 5.817,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.85,
+   "attack": 0.85,
+   "help": 1.75,
+   "cut": 1.95,
+   "p_dump": 3.025,
+   "p_dump_c": 3.619,
+   "layup": 4.217,
+   "layup_in": 4.617,
+   "gather": 3.619,
+   "end": 5.817
+  },
+  "mirror": false
+ },
+ "e2al31-scram": {
+  "title": "E2AL-031 scram switch: pass before he gets there",
+  "duration": 4.91,
+  "marks": {
+   "start": 0.0,
+   "mismatch": 0.2,
+   "scram": 0.7,
+   "p_beat": 1.05,
+   "p_beat_c": 2.09,
+   "shot": 2.64,
+   "shot_in": 3.71,
+   "end": 4.91
+  },
+  "mirror": false
+ },
+ "e2al31-scram-late": {
+  "title": "E2AL-031 mistake: too many dribbles, the scram erases it",
+  "duration": 5.693,
+  "marks": {
+   "start": 0.0,
+   "mismatch": 0.2,
+   "scram": 0.7,
+   "dribbles": 0.0,
+   "erased": 2.9,
+   "p_reset": 3.45,
+   "p_reset_c": 4.393,
+   "end": 5.693
+  },
+  "mirror": false
+ },
+ "e2al31-double": {
+  "title": "E2AL-031 post double: pass out on the catch",
+  "duration": 5.91,
+  "marks": {
+   "start": 0.0,
+   "p_post": 0.9,
+   "p_post_c": 1.589,
+   "double": 1.289,
+   "p_out": 2.439,
+   "p_out_c": 3.09,
+   "shot": 3.64,
+   "shot_in": 4.71,
+   "end": 5.91
+  },
+  "mirror": false
+ },
+ "e2al31-force": {
+  "title": "E2AL-031 mistake: forced shot into the double",
+  "duration": 4.7,
+  "marks": {
+   "start": 0.0,
+   "p_post": 0.9,
+   "p_post_c": 1.589,
+   "double": 1.289,
+   "trapped": 2.489,
+   "shot": 3.089,
+   "rim": 4.009,
+   "forced": 3.089,
+   "end": 4.7
+  },
+  "mirror": false
+ },
+ "e2al31-stand": {
+  "title": "E2AL-031 mistake: four players watch, the entry is stolen",
+  "duration": 3.917,
+  "marks": {
+   "start": 0.0,
+   "watch": 0.3,
+   "steal": 1.6,
+   "steal_c": 2.517,
+   "stolen": 2.517,
+   "end": 3.917
+  },
+  "mirror": false
+ },
+ "e2al31-g1": {
+  "title": "E2AL-031 game possession 1: early switch, slip",
+  "duration": 5.423,
+  "marks": {
+   "start": 0.0,
+   "jump": 0.6,
+   "slip": 1.42,
+   "p_slip": 1.93,
+   "p_slip_c": 2.838,
+   "layup": 3.823,
+   "layup_in": 4.223,
+   "gather": 3.225,
+   "end": 5.423
+  },
+  "mirror": true
+ },
+ "e2al31-g2": {
+  "title": "E2AL-031 game possession 2: switch, seal, angle, deep catch",
+  "duration": 10.562,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "screen_hit": 2.2,
+   "call": 1.2,
+   "set": 2.05,
+   "go": 2.2,
+   "switch": 2.2,
+   "contained": 2.2,
+   "roll": 2.6,
+   "mismatch": 3.4,
+   "seal": 4.694,
+   "lift": 3.794,
+   "p_wing": 5.194,
+   "p_wing_c": 5.949,
+   "p_post": 6.949,
+   "p_post_c": 7.634,
+   "entry": 6.949,
+   "layup": 8.962,
+   "layup_in": 9.362,
+   "gather": 8.364,
+   "end": 10.562
+  },
+  "mirror": true
+ },
+ "e2al31-g3": {
+  "title": "E2AL-031 game possession 3: help on the mismatch, kick, swing",
+  "duration": 8.23,
+  "marks": {
+   "start": 0.0,
+   "p_post": 0.9,
+   "p_post_c": 1.588,
+   "dig": 1.338,
+   "relocate": 1.438,
+   "p_out": 2.438,
+   "p_out_c": 3.211,
+   "closeout": 2.488,
+   "p_extra": 3.811,
+   "p_extra_c": 5.41,
+   "shot": 5.96,
+   "shot_in": 7.03,
+   "end": 8.23
+  },
+  "mirror": true
+ }
+}

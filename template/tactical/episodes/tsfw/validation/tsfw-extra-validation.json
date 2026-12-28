@@ -1,0 +1,467 @@
+{
+ "read": "extra",
+ "passed": 47,
+ "warnings": 0,
+ "failed": 0,
+ "verdict": "PASS",
+ "rows": [
+  {
+   "section": "PHYSICS",
+   "check": "10 players tracked for the whole play",
+   "status": "PASS",
+   "value": "1483 frames"
+  },
+  {
+   "section": "PHYSICS",
+   "check": "everyone in bounds",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "PHYSICS",
+   "check": "top speed <= 7.5 m/s",
+   "status": "PASS",
+   "value": "max 5.99 m/s (O1 at +3.50 s)"
+  },
+  {
+   "section": "PHYSICS",
+   "check": "acceleration <= 20.0 m/s^2",
+   "status": "PASS",
+   "value": "max 13.1 m/s^2 (X2 at +5.82 s)"
+  },
+  {
+   "section": "PHYSICS",
+   "check": "no bodies overlap (>= 0.5 m)",
+   "status": "PASS",
+   "value": "min 0.64 m (O5-X2 at +5.38 s)"
+  },
+  {
+   "section": "PHYSICS",
+   "check": "ball 3D speed <= 16 m/s frame to frame (no teleports)",
+   "status": "PASS",
+   "value": "max 15.0 m/s at +6.75 s"
+  },
+  {
+   "section": "PHYSICS",
+   "check": "ball always in a hand or in flight until the finish",
+   "status": "PASS",
+   "value": "0 orphan frames"
+  },
+  {
+   "section": "PHYSICS",
+   "check": "no travelling: a player without a dribble moves <= 1.3 m (gather / two steps)",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "PASS",
+   "check": "pass O1->O3@5.55 (bounce) clears every reach envelope",
+   "status": "PASS",
+   "value": "OPEN: closest X3 0.54 m at +5.63 s"
+  },
+  {
+   "section": "PASS",
+   "check": "pass O1->O3@5.55 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "PASS",
+   "check": "pass O1->O3@5.55 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "11.4 m/s over 5.72 m"
+  },
+  {
+   "section": "PASS",
+   "check": "pass O3->O5@6.55 (bounce) clears every reach envelope",
+   "status": "PASS",
+   "value": "OPEN: closest X5 0.35 m at +6.57 s"
+  },
+  {
+   "section": "PASS",
+   "check": "pass O3->O5@6.55 never passes through a body",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "PASS",
+   "check": "pass O3->O5@6.55 speed 6-14 m/s",
+   "status": "PASS",
+   "value": "7.3 m/s over 2.19 m"
+  },
+  {
+   "section": "FORMATION",
+   "check": "first frame reads 2-1-2: X1 / X2 highest, X5 centred (|x| <= 1.0) and >= 1.0 m above X3 / X4, X3 / X4 on opposite sides",
+   "status": "PASS",
+   "value": "X1 (-2.5, 7.0), X2 (1.6, 6.7), X3 (3.6, 2.3), X4 (-3.5, 2.3), X5 (0.0, 4.2)"
+  },
+  {
+   "section": "FORMATION",
+   "check": "nobody moves during the set",
+   "status": "PASS",
+   "value": "max 0.000 m (X5)"
+  },
+  {
+   "section": "SCREENS",
+   "check": "O2 screen on X1 is stationary (legal) 1.95-4.45 s",
+   "status": "PASS",
+   "value": "max 0.000 m/s"
+  },
+  {
+   "section": "SCREENS",
+   "check": "O2 screen is set before O1 starts the dribble (>= 0.1 s)",
+   "status": "PASS",
+   "value": "set 1.95, drive 2.10"
+  },
+  {
+   "section": "SCREENS",
+   "check": "O2 on X1's ball-ward shoulder (toward O1's route), 0.6-1.15 m",
+   "status": "PASS",
+   "value": "0.92 m"
+  },
+  {
+   "section": "SCREENS",
+   "check": "X1 is held by O2 until the decision point (<= 1.15 m)",
+   "status": "PASS",
+   "value": "max 0.92 m"
+  },
+  {
+   "section": "SCREENS",
+   "check": "O1 really uses the O2 screen (passes <= 1.6 m from the screener)",
+   "status": "PASS",
+   "value": "min 1.16 m"
+  },
+  {
+   "section": "SCREENS",
+   "check": "O5 screen on X2 is stationary (legal) 1.95-4.70 s",
+   "status": "PASS",
+   "value": "max 0.000 m/s"
+  },
+  {
+   "section": "SCREENS",
+   "check": "O5 screen is set before O1 starts the dribble (>= 0.1 s)",
+   "status": "PASS",
+   "value": "set 1.95, drive 2.10"
+  },
+  {
+   "section": "SCREENS",
+   "check": "O5 on X2's ball-ward shoulder (toward O1's route), 0.6-1.15 m",
+   "status": "PASS",
+   "value": "0.82 m"
+  },
+  {
+   "section": "SCREENS",
+   "check": "X2 is held by O5 until the decision point (<= 1.15 m)",
+   "status": "PASS",
+   "value": "max 0.82 m"
+  },
+  {
+   "section": "SCREENS",
+   "check": "O1 really uses the O5 screen (passes <= 1.6 m from the screener)",
+   "status": "PASS",
+   "value": "min 1.39 m"
+  },
+  {
+   "section": "STRUCTURE",
+   "check": "O1 dribbles right, outside the arc the whole way (>= 6.9 m from the hoop)",
+   "status": "PASS",
+   "value": "min 7.01 m, ends x 4.40"
+  },
+  {
+   "section": "STRUCTURE",
+   "check": "O3 lifts from the strong corner up the sideline, O4 lifts to the weak wing (spacing)",
+   "status": "PASS",
+   "value": "O3 (6.6, 3.6), O4 (-6.1, 4.0)"
+  },
+  {
+   "section": "STRUCTURE",
+   "check": "DECISION POINT: O1 past both screens, X1 / X2 still behind them, X3 / X5 in their zone spots",
+   "status": "PASS",
+   "value": "O1 (2.89, 8.13); O2 (-1.85, 7.65); O3 (6.60, 3.61); O4 (-6.11, 3.95); O5 (2.35, 6.85); X1 (-2.25, 7.05); X2 (1.65, 6.75); X3 (3.90, 2.45); X4 (-2.40, 2.45); X5 (0.45, 4.20)"
+  },
+  {
+   "section": "STRUCTURE",
+   "check": "X3 makes no decisive move before the decision point",
+   "status": "PASS",
+   "value": "4.3"
+  },
+  {
+   "section": "STRUCTURE",
+   "check": "X5 makes no decisive move before the decision point",
+   "status": "PASS",
+   "value": "5.83"
+  },
+  {
+   "section": "READ",
+   "check": "X3 STEPS UP after the decision point (reaction >= 0.15 s)",
+   "status": "PASS",
+   "value": "+4.30 s"
+  },
+  {
+   "section": "READ",
+   "check": "O3 cuts only after X3 commits (>= 0.15 s, not early)",
+   "status": "PASS",
+   "value": "X3 +4.30, O3 +4.67"
+  },
+  {
+   "section": "READ",
+   "check": "X3 is really on O1 at the pass (<= 2.0 m): O1 stayed a scoring threat",
+   "status": "PASS",
+   "value": "1.53 m"
+  },
+  {
+   "section": "READ",
+   "check": "O3 catches BEHIND X3 (closer to the baseline) near the rim",
+   "status": "PASS",
+   "value": "O3 (2.26, 1.94) 2.29 m from the hoop"
+  },
+  {
+   "section": "READ",
+   "check": "SECOND ROTATION: X5 rotates to the cutter only after the pass to O3 (>= 0.15 s)",
+   "status": "PASS",
+   "value": "pass +5.55, X5 +5.83"
+  },
+  {
+   "section": "READ",
+   "check": "X5 takes the finish away: <= 1.6 m from O3 when O3 makes the extra pass",
+   "status": "PASS",
+   "value": "1.40 m"
+  },
+  {
+   "section": "READ",
+   "check": "O5 rolls off the screen with the cut (after O3 starts it), like the reference's screener",
+   "status": "PASS",
+   "value": "O3 +4.67, O5 +5.18"
+  },
+  {
+   "section": "READ",
+   "check": "O5 enters the middle only after X5 has left it (>= 0.15 s after X5 commits)",
+   "status": "PASS",
+   "value": "X5 +5.83, O5 in the middle 6.175000000000001"
+  },
+  {
+   "section": "READ",
+   "check": "O5 catches open (nearest defender >= 1.0 m), X4 has not arrived",
+   "status": "PASS",
+   "value": "X4 2.00 m"
+  },
+  {
+   "section": "READ",
+   "check": "finish: layup released <= 1.5 m from the hoop",
+   "status": "PASS",
+   "value": "0.75 m"
+  },
+  {
+   "section": "READ",
+   "check": "O4 keeps X4 honest: O4 >= 4 m from the ball-side action, X4 between O4 and the rim",
+   "status": "PASS",
+   "value": "ok"
+  },
+  {
+   "section": "DEFENSE",
+   "check": "X1: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+2.39s <- O1 dribbles right: X1 slides with the ba; +4.63s <- O1 is past both screens: X1 releases fro"
+  },
+  {
+   "section": "DEFENSE",
+   "check": "X2: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+5.29s <- O5's screen releases: X2 goes around it "
+  },
+  {
+   "section": "DEFENSE",
+   "check": "X3: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+2.75s <- O3 lifts up the sideline: X3 shades up w; +4.30s <- O1 turns the corner on the wing and nobo; +6.06s <- pass to the cutter behind him: X3 turns "
+  },
+  {
+   "section": "DEFENSE",
+   "check": "X4: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+2.75s <- ball moving to the right and O4 lifting:; +7.15s <- extra pass to O5: X4 comes over from the"
+  },
+  {
+   "section": "DEFENSE",
+   "check": "X5: every movement onset follows a declared cause by >= 0.15 s",
+   "status": "PASS",
+   "value": "+3.07s <- ball crossing to the right: X5 shades ba; +5.83s <- pass to the cutter: X5 ROTATES to take t"
+  }
+ ],
+ "lanes": {
+  "O1->O3@5.55": {
+   "state": "OPEN",
+   "closest": "X3",
+   "clearance_m": 0.538,
+   "at_owner_s": 5.633
+  },
+  "O3->O5@6.55": {
+   "state": "OPEN",
+   "closest": "X5",
+   "clearance_m": 0.352,
+   "at_owner_s": 6.575
+  }
+ },
+ "event_timeline_owner_s": {
+  "screens set": 1.95,
+  "O1 dribble": 2.1,
+  "DECISION POINT": 4.0,
+  "O1 at his spot": 4.9,
+  "X3 steps up": 4.3,
+  "O3 cuts": 4.667,
+  "pass O1->O3": 5.55,
+  "O3 catch": 6.05,
+  "X5 rotates": 5.833,
+  "O5 dives": 5.175,
+  "extra pass O3->O5": 6.55,
+  "O5 catch": 6.85,
+  "layup": 7.2
+ },
+ "truth_windows_owner_s": {
+  "shape_212": [
+   [
+    -4.0,
+    4.725
+   ]
+  ],
+  "x1_held": [
+   [
+    1.858,
+    4.583
+   ]
+  ],
+  "x2_held": [
+   [
+    1.842,
+    5.025
+   ]
+  ],
+  "o1_open": [
+   [
+    -4.0,
+    2.742
+   ],
+   [
+    3.417,
+    3.475
+   ],
+   [
+    4.383,
+    5.083
+   ]
+  ],
+  "x3_home": [
+   [
+    -4.0,
+    4.667
+   ],
+   [
+    7.025,
+    8.35
+   ]
+  ],
+  "x5_home": [
+   [
+    -4.0,
+    6.292
+   ]
+  ],
+  "baseline_open": [
+   [
+    4.75,
+    6.533
+   ]
+  ],
+  "middle_open": [],
+  "x3_out": [
+   [
+    4.775,
+    6.867
+   ]
+  ],
+  "o3_open": [
+   [
+    4.458,
+    8.35
+   ]
+  ],
+  "x5_help": [
+   [
+    6.308,
+    8.35
+   ]
+  ],
+  "o5_open": [
+   [
+    5.708,
+    6.033
+   ],
+   [
+    6.275,
+    7.583
+   ]
+  ]
+ },
+ "defensive_audit": {
+  "X1": [
+   {
+    "onset": 2.392,
+    "cause": "O1 dribbles right: X1 slides with the ball and runs into O2's screen",
+    "reaction": 0.342
+   },
+   {
+    "onset": 4.633,
+    "cause": "O1 is past both screens: X1 releases from O2 and recovers to the top",
+    "reaction": 0.333
+   }
+  ],
+  "X2": [
+   {
+    "onset": 5.292,
+    "cause": "O5's screen releases: X2 goes around it toward the ball",
+    "reaction": 0.342
+   }
+  ],
+  "X3": [
+   {
+    "onset": 2.75,
+    "cause": "O3 lifts up the sideline: X3 shades up with him",
+    "reaction": 0.35
+   },
+   {
+    "onset": 4.3,
+    "cause": "O1 turns the corner on the wing and nobody can stop him: X3 STEPS UP",
+    "reaction": 0.3
+   },
+   {
+    "onset": 6.058,
+    "cause": "pass to the cutter behind him: X3 turns and chases, late",
+    "reaction": 0.358
+   }
+  ],
+  "X4": [
+   {
+    "onset": 2.75,
+    "cause": "ball moving to the right and O4 lifting: X4 sinks toward the middle (weak-side help)",
+    "reaction": 0.45
+   },
+   {
+    "onset": 7.15,
+    "cause": "extra pass to O5: X4 comes over from the weak side, late",
+    "reaction": 0.3
+   }
+  ],
+  "X5": [
+   {
+    "onset": 3.067,
+    "cause": "ball crossing to the right: X5 shades ball-side",
+    "reaction": 0.367
+   },
+   {
+    "onset": 5.833,
+    "cause": "pass to the cutter: X5 ROTATES to take the layup away (second rotation)",
+    "reaction": 0.283
+   }
+  ]
+ }
+}

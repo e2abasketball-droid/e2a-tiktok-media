@@ -1,0 +1,29 @@
+{
+ "A": {
+  "voice_s": 34.932,
+  "words": 87,
+  "last_end": 33.782,
+  "line_start": {
+   "hook": 0.2,
+   "form": 2.53,
+   "swing": 5.29,
+   "shoot": 6.69,
+   "dump": 12.01,
+   "middle": 17.257,
+   "kick": 22.703,
+   "recap": 28.843,
+   "follow": 31.302
+  }
+ },
+ "scribe_shift_s": {
+  "hook": -0.047,
+  "form": -0.087,
+  "swing": -0.127,
+  "shoot": -0.087,
+  "dump": -0.181,
+  "middle": -0.181,
+  "kick": -0.163,
+  "recap": -0.354,
+  "follow": -0.138
+ }
+}

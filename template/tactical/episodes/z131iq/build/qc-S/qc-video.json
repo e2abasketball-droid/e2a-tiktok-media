@@ -1,0 +1,173 @@
+{
+ "episode": "e2a-how-to-beat-131-zone-v1-short",
+ "mp4": "/home/user/e2a-tiktok-media/template/tactical/episodes/z131iq/build/e2a-how-to-beat-131-zone-v1-short.mp4",
+ "result": "PASS",
+ "checks": {
+  "technical": {
+   "pass": true,
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "duration": 25.985,
+   "mb": 34.135573
+  },
+  "audio": {
+   "pass": true,
+   "I": -15.0,
+   "TP": -1.4,
+   "margin_lu": 0.0,
+   "tp_headroom_db": 0.4
+  }
+ },
+ "warnings": [],
+ "planned_shots": [
+  {
+   "shot": "reverse",
+   "start": 3.185,
+   "hard_cut": false
+  },
+  {
+   "shot": "readA",
+   "start": 8.456,
+   "hard_cut": false
+  },
+  {
+   "shot": "readB",
+   "start": 14.545,
+   "hard_cut": true
+  },
+  {
+   "shot": "close",
+   "start": 20.225,
+   "hard_cut": false
+  }
+ ],
+ "moments": [
+  {
+   "t": 0.2,
+   "label": "hook: start",
+   "shot": "hook",
+   "kind": "shot",
+   "prio": 2
+  },
+  {
+   "t": 1.7,
+   "label": "hook: k0",
+   "shot": "hook",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 3.3183333333333334,
+   "label": "reverse: engage",
+   "shot": "reverse",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 4.251666666666667,
+   "label": "reverse: c1",
+   "shot": "reverse",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 6.218333333333334,
+   "label": "reverse: decision",
+   "shot": "reverse",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 8.655999999999999,
+   "label": "readA: start",
+   "shot": "readA",
+   "kind": "shot",
+   "prio": 2
+  },
+  {
+   "t": 10.256,
+   "label": "readA: rel",
+   "shot": "readA",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 10.956,
+   "label": "readA: catch",
+   "shot": "readA",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 11.622666666666666,
+   "label": "readA: shot",
+   "shot": "readA",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 12.589333333333332,
+   "label": "readA: make",
+   "shot": "readA",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 15.078333333333333,
+   "label": "readB: x5_out",
+   "shot": "readB",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 16.078333333333333,
+   "label": "readB: rel",
+   "shot": "readB",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 16.845,
+   "label": "readB: catch",
+   "shot": "readB",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 17.711666666666666,
+   "label": "readB: lay",
+   "shot": "readB",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 18.378333333333334,
+   "label": "readB: make",
+   "shot": "readB",
+   "kind": "mark",
+   "prio": 1
+  },
+  {
+   "t": 20.875000000000004,
+   "label": "close: freeze FREEZE",
+   "shot": "close",
+   "kind": "freeze",
+   "prio": 1
+  }
+ ],
+ "timing": {
+  "moments_s": 0.14,
+  "probe_loudness_s": 0.42,
+  "frame_analysis_s": 2.83,
+  "contact_sheet_s": 6.72,
+  "total_s": 10.11
+ },
+ "contact_sheet": "/home/user/e2a-tiktok-media/template/tactical/episodes/z131iq/build/qc-S/contact-sheet.png",
+ "not_measured": [
+  "player-on-player occlusion (needs depth or an ID pass)",
+  "text over a key player (needs projected player boxes per frame: see qc-tactical3d rays)"
+ ]
+}

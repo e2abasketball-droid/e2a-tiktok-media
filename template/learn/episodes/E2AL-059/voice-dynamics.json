@@ -1,0 +1,525 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.8,
+ "voice_in": {
+  "I": -24.9,
+  "LRA": 3.4,
+  "TP": -4.6
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 3.1,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The diamond press is broken. Now what? The next four seconds decide if the press was worth it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.64,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "Chapter one. Connecting two defensive systems.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "A press is not judged only by its steals. It is judged by what happens after the offense gets through.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.38
+  },
+  {
+   "text": "Here, the trap is beaten. Three defenders keep chasing, nobody protects the basket, and it is an easy layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Same break, organized recovery. The ball is stopped, the paint is full, and the offense has to set up.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.19
+  },
+  {
+   "text": "Chapter two. Recognizing when the press ends.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "The ball goes past the trap and keeps moving forward.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.81
+  },
+  {
+   "text": "A pass goes beyond the last line of the press.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.49
+  },
+  {
+   "text": "The ball reaches a set spot, for example half court.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "The trap loses its support: no one is left behind it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "Or the coach calls it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.55
+  },
+  {
+   "text": "A planned recovery happens at a spot you chose. An emergency recovery happens when the press is beaten early. Same priorities, less time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.32
+  },
+  {
+   "text": "Chapter three. Recovery priorities.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.23
+  },
+  {
+   "text": "First, protect the basket. The deepest defender sprints to the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.29
+  },
+  {
+   "text": "Second, stop the ball. One defender gets in front and makes it slow down.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "Third, find the immediate threats: the runner closest to the rim, then the shooters.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "Fourth, sprint to useful spots, in straight lines. Not to the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.59
+  },
+  {
+   "text": "Fifth, talk. Ball. Basket. I have the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "Chapter four. From the diamond into a two-three zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.08
+  },
+  {
+   "text": "Our rule: fill the zone from the basket out.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.19
+  },
+  {
+   "text": "D five is already deep, so he takes the middle of the back line.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.46
+  },
+  {
+   "text": "The next defender back takes the ball-side low spot. The last one back fills the weak side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "The two players nearest the ball take the top. The first stops the ball, the second fills the other guard spot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.0,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.26
+  },
+  {
+   "text": "Nobody runs to an old spot. D four was the middle of the press. Now he is the next one back, so he takes the low spot. Spots are filled, not owned.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "Watch it at game speed. Ball stopped, paint full, zone set.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.77
+  },
+  {
+   "text": "Chapter five. From the diamond into man-to-man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "Match from the inside out. Basket first, then the ball, then the nearest open man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "That creates cross-matches. A guard may end up on the center.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "Keep the cross-match while the ball is attacking.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "When the ball stops, call the switch, point, and trade back. Both defenders talk before either one leaves.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Chapter six. Recovering against numerical advantages.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "Two on one. The deep defender starts in the paint, fakes at the ball, and drops. He buys time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.36
+  },
+  {
+   "text": "Three on two. Tandem. Top stops the ball, bottom protects the rim. On the pass, bottom takes the ball and top drops.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.25
+  },
+  {
+   "text": "The offense runs at full speed. The defense wins time with angles, not with luck.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "Chapter seven. Defending early offense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.44
+  },
+  {
+   "text": "An early ball screen. The big calls it, and the team plays its normal coverage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.72
+  },
+  {
+   "text": "A transition three. The trailer at the top is the last man found. Somebody must call him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.23,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "A baseline cut behind the zone. The low defender bumps it and passes it on.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.54
+  },
+  {
+   "text": "An interior seal. Get in front, or get help from the weak side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Drive and kick. The help stops the drive, and the next defender closes out under control.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "Chapter eight. Communication during recovery.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "Silent recovery. Two defenders take the same driver, and the corner shooter is wide open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "Same play, with one call. I have ball. You have corner. One defender, one threat.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "Agree on the words before the game: ball, basket, help, switch, zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "Chapter nine. Common mistakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "Chasing the ball after the press is broken. Fix: sprint to the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.13
+  },
+  {
+   "text": "Recovering too slowly. Fix: run first, look second.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.97,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.15
+  },
+  {
+   "text": "An empty basket. Fix: the deepest player takes the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.37,
+   "gain_db": 0.06,
+   "level_out_rel_db": -1.48
+  },
+  {
+   "text": "Finding your own man too early. Fix: take the nearest open man first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "Missing the shooters. Fix: look over your shoulder and call them.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "A second trap without support. Fix: no support, no trap. Contain.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.53
+  },
+  {
+   "text": "Reorganizing in silence. Fix: talk on every change.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.03
+  },
+  {
+   "text": "Chapter ten. Complete game situations.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.43,
+   "gain_db": 0.13,
+   "level_out_rel_db": -1.56
+  },
+  {
+   "text": "Possession one. Planned recovery into the two-three zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "The ball crosses half court. Basket, ball, then fill the zone from the bottom up. The offense sees a set zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "Possession two. Recovery into man-to-man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.5,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "Inside out. One cross-match, held until the ball stops. Then the switch call, and everyone is home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "Possession three. Emergency recovery against three on two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "Tandem. Top stops, bottom takes the pass, top drops. The trailers arrive. Easy basket taken away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Possession four. Wrong, then right.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.41
+  },
+  {
+   "text": "Wrong: two defenders chase the ball, and the rim is empty. Right: one stops the ball, one takes the rim, and the others sprint and talk.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.7
+  },
+  {
+   "text": "Know when the press ends. Protect the basket. Stop the ball. Find the threats. Fill spots, talk, then organize.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "Two systems, one defense. E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.64
+  }
+ ],
+ "mix": {
+  "I": -14.7,
+  "LRA": 3.1,
+  "TP": -1.5
+ }
+}

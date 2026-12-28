@@ -1,0 +1,817 @@
+[
+{
+"text": "Five",
+"start": 0.091,
+"end": 0.331
+},
+{
+"text": "small",
+"start": 0.491,
+"end": 0.651
+},
+{
+"text": "fixes",
+"start": 0.811,
+"end": 1.211
+},
+{
+"text": "that",
+"start": 1.291,
+"end": 1.371
+},
+{
+"text": "will",
+"start": 1.451,
+"end": 1.531
+},
+{
+"text": "make",
+"start": 1.611,
+"end": 1.771
+},
+{
+"text": "you",
+"start": 1.931,
+"end": 2.251
+},
+{
+"text": "a",
+"start": 2.331,
+"end": 2.451
+},
+{
+"text": "nightmare",
+"start": 2.571,
+"end": 2.971
+},
+{
+"text": "to",
+"start": 3.051,
+"end": 3.131
+},
+{
+"text": "play",
+"start": 3.211,
+"end": 3.371
+},
+{
+"text": "against.",
+"start": 3.451,
+"end": 4.051
+},
+{
+"text": "Number",
+"start": 5.231,
+"end": 5.391
+},
+{
+"text": "one:",
+"start": 5.551,
+"end": 5.951
+},
+{
+"text": "control",
+"start": 6.111,
+"end": 6.591
+},
+{
+"text": "your",
+"start": 6.671,
+"end": 6.831
+},
+{
+"text": "distance.",
+"start": 6.911,
+"end": 7.631
+},
+{
+"text": "Too",
+"start": 7.871,
+"end": 7.951
+},
+{
+"text": "close,",
+"start": 8.111,
+"end": 8.551
+},
+{
+"text": "and",
+"start": 8.591,
+"end": 8.751
+},
+{
+"text": "one",
+"start": 8.911,
+"end": 8.991
+},
+{
+"text": "sharp",
+"start": 9.151,
+"end": 9.391
+},
+{
+"text": "step",
+"start": 9.471,
+"end": 9.711
+},
+{
+"text": "beats",
+"start": 9.871,
+"end": 10.111
+},
+{
+"text": "you.",
+"start": 10.191,
+"end": 10.511
+},
+{
+"text": "Too",
+"start": 12.271,
+"end": 12.431
+},
+{
+"text": "far,",
+"start": 12.591,
+"end": 12.991
+},
+{
+"text": "and",
+"start": 13.071,
+"end": 13.151
+},
+{
+"text": "you're",
+"start": 13.191,
+"end": 13.311
+},
+{
+"text": "giving",
+"start": 13.351,
+"end": 13.551
+},
+{
+"text": "up",
+"start": 13.591,
+"end": 13.631
+},
+{
+"text": "a",
+"start": 13.711,
+"end": 13.791
+},
+{
+"text": "jumper.",
+"start": 13.871,
+"end": 14.431
+},
+{
+"text": "Find",
+"start": 15.271,
+"end": 15.431
+},
+{
+"text": "the",
+"start": 15.511,
+"end": 15.591
+},
+{
+"text": "space",
+"start": 15.751,
+"end": 15.911
+},
+{
+"text": "where",
+"start": 15.991,
+"end": 16.071
+},
+{
+"text": "you",
+"start": 16.151,
+"end": 16.231
+},
+{
+"text": "can",
+"start": 16.311,
+"end": 16.391
+},
+{
+"text": "contest",
+"start": 16.471,
+"end": 17.031
+},
+{
+"text": "and",
+"start": 17.111,
+"end": 17.351
+},
+{
+"text": "still",
+"start": 17.431,
+"end": 17.671
+},
+{
+"text": "react.",
+"start": 17.751,
+"end": 18.431
+},
+{
+"text": "Two:",
+"start": 20.818,
+"end": 20.911
+},
+{
+"text": "feet",
+"start": 20.951,
+"end": 21.191
+},
+{
+"text": "before",
+"start": 21.391,
+"end": 21.591
+},
+{
+"text": "hands.",
+"start": 21.671,
+"end": 22.271
+},
+{
+"text": "If",
+"start": 22.46,
+"end": 22.471
+},
+{
+"text": "you're",
+"start": 22.551,
+"end": 22.711
+},
+{
+"text": "reaching",
+"start": 22.791,
+"end": 23.191
+},
+{
+"text": "to",
+"start": 23.271,
+"end": 23.351
+},
+{
+"text": "stop",
+"start": 23.431,
+"end": 23.511
+},
+{
+"text": "the",
+"start": 23.591,
+"end": 23.671
+},
+{
+"text": "drive,",
+"start": 23.911,
+"end": 24.191
+},
+{
+"text": "you're",
+"start": 24.231,
+"end": 24.391
+},
+{
+"text": "probably",
+"start": 24.471,
+"end": 24.951
+},
+{
+"text": "already",
+"start": 25.031,
+"end": 25.431
+},
+{
+"text": "late.",
+"start": 25.511,
+"end": 25.911
+},
+{
+"text": "Move",
+"start": 27.658,
+"end": 27.711
+},
+{
+"text": "your",
+"start": 27.791,
+"end": 27.951
+},
+{
+"text": "feet,",
+"start": 27.991,
+"end": 28.431
+},
+{
+"text": "beat",
+"start": 28.511,
+"end": 28.671
+},
+{
+"text": "the",
+"start": 28.751,
+"end": 28.831
+},
+{
+"text": "angle,",
+"start": 28.911,
+"end": 29.271
+},
+{
+"text": "and",
+"start": 29.311,
+"end": 29.471
+},
+{
+"text": "stay",
+"start": 29.551,
+"end": 29.791
+},
+{
+"text": "balanced.",
+"start": 29.871,
+"end": 30.591
+},
+{
+"text": "Three:",
+"start": 33.12,
+"end": 33.231
+},
+{
+"text": "active",
+"start": 33.271,
+"end": 33.591
+},
+{
+"text": "hands.",
+"start": 33.671,
+"end": 34.338
+},
+{
+"text": "Don't",
+"start": 34.364,
+"end": 34.551
+},
+{
+"text": "let",
+"start": 34.591,
+"end": 34.631
+},
+{
+"text": "them",
+"start": 34.711,
+"end": 34.871
+},
+{
+"text": "hang.",
+"start": 35.031,
+"end": 35.351
+},
+{
+"text": "Pressure",
+"start": 36.799,
+"end": 36.831
+},
+{
+"text": "passing",
+"start": 36.911,
+"end": 37.231
+},
+{
+"text": "lanes,",
+"start": 37.311,
+"end": 37.751
+},
+{
+"text": "contest",
+"start": 37.791,
+"end": 38.191
+},
+{
+"text": "the",
+"start": 38.271,
+"end": 38.351
+},
+{
+"text": "shot,",
+"start": 38.431,
+"end": 38.831
+},
+{
+"text": "and",
+"start": 38.911,
+"end": 38.991
+},
+{
+"text": "stay",
+"start": 39.071,
+"end": 39.311
+},
+{
+"text": "balanced.",
+"start": 39.391,
+"end": 40.151
+},
+{
+"text": "Active",
+"start": 40.191,
+"end": 40.671
+},
+{
+"text": "doesn't",
+"start": 40.751,
+"end": 41.071
+},
+{
+"text": "mean",
+"start": 41.151,
+"end": 41.231
+},
+{
+"text": "reckless.",
+"start": 41.311,
+"end": 41.951
+},
+{
+"text": "Four:",
+"start": 42.991,
+"end": 43.711
+},
+{
+"text": "control",
+"start": 43.871,
+"end": 44.031
+},
+{
+"text": "the",
+"start": 44.111,
+"end": 44.191
+},
+{
+"text": "direction.",
+"start": 44.671,
+"end": 45.158
+},
+{
+"text": "Your",
+"start": 45.231,
+"end": 45.391
+},
+{
+"text": "stance",
+"start": 45.471,
+"end": 45.871
+},
+{
+"text": "tells",
+"start": 45.951,
+"end": 46.111
+},
+{
+"text": "the",
+"start": 46.191,
+"end": 46.271
+},
+{
+"text": "attacker",
+"start": 46.391,
+"end": 46.751
+},
+{
+"text": "where",
+"start": 46.831,
+"end": 46.991
+},
+{
+"text": "to",
+"start": 47.071,
+"end": 47.151
+},
+{
+"text": "go.",
+"start": 47.431,
+"end": 47.59
+},
+{
+"text": "Take",
+"start": 48.991,
+"end": 49.151
+},
+{
+"text": "away",
+"start": 49.231,
+"end": 49.391
+},
+{
+"text": "the",
+"start": 49.431,
+"end": 49.471
+},
+{
+"text": "dangerous",
+"start": 49.551,
+"end": 49.951
+},
+{
+"text": "lane",
+"start": 50.031,
+"end": 50.271
+},
+{
+"text": "and",
+"start": 50.351,
+"end": 50.511
+},
+{
+"text": "guide",
+"start": 50.591,
+"end": 50.751
+},
+{
+"text": "them",
+"start": 50.831,
+"end": 50.991
+},
+{
+"text": "toward",
+"start": 51.031,
+"end": 51.311
+},
+{
+"text": "your",
+"start": 51.391,
+"end": 51.471
+},
+{
+"text": "help.",
+"start": 51.551,
+"end": 51.911
+},
+{
+"text": "Don't",
+"start": 53.111,
+"end": 53.271
+},
+{
+"text": "just",
+"start": 53.351,
+"end": 53.511
+},
+{
+"text": "react.",
+"start": 53.871,
+"end": 54.311
+},
+{
+"text": "Influence",
+"start": 54.391,
+"end": 54.791
+},
+{
+"text": "the",
+"start": 54.831,
+"end": 54.871
+},
+{
+"text": "drive.",
+"start": 54.951,
+"end": 55.49
+},
+{
+"text": "Five:",
+"start": 56.751,
+"end": 57.551
+},
+{
+"text": "control",
+"start": 57.711,
+"end": 57.871
+},
+{
+"text": "your",
+"start": 57.951,
+"end": 58.111
+},
+{
+"text": "steps.",
+"start": 58.191,
+"end": 59.001
+},
+{
+"text": "Long",
+"start": 59.071,
+"end": 59.231
+},
+{
+"text": "lunges",
+"start": 59.311,
+"end": 59.791
+},
+{
+"text": "make",
+"start": 59.871,
+"end": 60.031
+},
+{
+"text": "you",
+"start": 60.151,
+"end": 60.271
+},
+{
+"text": "easy",
+"start": 60.351,
+"end": 60.591
+},
+{
+"text": "to",
+"start": 60.671,
+"end": 60.751
+},
+{
+"text": "beat.",
+"start": 60.831,
+"end": 61.24
+},
+{
+"text": "Sprint",
+"start": 63.151,
+"end": 63.391
+},
+{
+"text": "when",
+"start": 63.471,
+"end": 63.551
+},
+{
+"text": "you",
+"start": 63.591,
+"end": 63.631
+},
+{
+"text": "need",
+"start": 63.711,
+"end": 63.791
+},
+{
+"text": "to",
+"start": 63.871,
+"end": 63.951
+},
+{
+"text": "recover,",
+"start": 64.271,
+"end": 64.631
+},
+{
+"text": "brake",
+"start": 64.671,
+"end": 64.911
+},
+{
+"text": "with",
+"start": 64.991,
+"end": 65.071
+},
+{
+"text": "short",
+"start": 65.151,
+"end": 65.391
+},
+{
+"text": "steps,",
+"start": 65.471,
+"end": 65.831
+},
+{
+"text": "and",
+"start": 65.871,
+"end": 66.031
+},
+{
+"text": "stay",
+"start": 66.191,
+"end": 66.431
+},
+{
+"text": "ready",
+"start": 66.551,
+"end": 66.671
+},
+{
+"text": "to",
+"start": 66.751,
+"end": 66.831
+},
+{
+"text": "explode",
+"start": 67.071,
+"end": 67.311
+},
+{
+"text": "again.",
+"start": 67.391,
+"end": 67.79
+},
+{
+"text": "Now",
+"start": 69.911,
+"end": 70.071
+},
+{
+"text": "you",
+"start": 70.111,
+"end": 70.151
+},
+{
+"text": "know",
+"start": 70.231,
+"end": 70.391
+},
+{
+"text": "how",
+"start": 70.471,
+"end": 70.551
+},
+{
+"text": "to",
+"start": 70.631,
+"end": 70.711
+},
+{
+"text": "stay",
+"start": 70.791,
+"end": 70.871
+},
+{
+"text": "in",
+"start": 70.951,
+"end": 71.111
+},
+{
+"text": "front.",
+"start": 71.431,
+"end": 71.64
+},
+{
+"text": "But",
+"start": 72.901,
+"end": 72.911
+},
+{
+"text": "can",
+"start": 72.991,
+"end": 73.071
+},
+{
+"text": "you",
+"start": 73.151,
+"end": 73.231
+},
+{
+"text": "actually",
+"start": 73.471,
+"end": 73.711
+},
+{
+"text": "take",
+"start": 73.791,
+"end": 74.031
+},
+{
+"text": "the",
+"start": 74.111,
+"end": 74.191
+},
+{
+"text": "ball?",
+"start": 74.471,
+"end": 74.62
+},
+{
+"text": "Follow",
+"start": 75.424,
+"end": 75.531
+},
+{
+"text": "E2A",
+"start": 75.771,
+"end": 76.251
+},
+{
+"text": "for",
+"start": 76.331,
+"end": 76.411
+},
+{
+"text": "Part",
+"start": 76.571,
+"end": 76.731
+},
+{
+"text": "Two.",
+"start": 76.891,
+"end": 77.291
+}
+]

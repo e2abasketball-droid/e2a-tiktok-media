@@ -1,0 +1,148 @@
+{
+ "duration": 48.438,
+ "cuts": {
+  "hook": 0.0,
+  "hook2": 3.264,
+  "read1": 6.023,
+  "read2": 15.74,
+  "read3": 28.656,
+  "recap1": 39.189,
+  "recap2": 40.77,
+  "recap3": 42.35,
+  "diagram": 43.931
+ },
+ "dur": {
+  "hook": 3.264,
+  "hook2": 2.759,
+  "read1": 9.717,
+  "read2": 12.916,
+  "read3": 10.533,
+  "recap1": 1.581,
+  "recap2": 1.581,
+  "recap3": 1.581,
+  "diagram": 4.507
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 1.934,
+   "name": "impact",
+   "vol": 0.8
+  },
+  {
+   "t": 3.264,
+   "name": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "t": 11.708,
+   "name": "tick",
+   "vol": 0.45
+  },
+  {
+   "t": 15.29,
+   "name": "swish",
+   "vol": 0.55
+  },
+  {
+   "t": 15.74,
+   "name": "rewind",
+   "vol": 0.5
+  },
+  {
+   "t": 22.366,
+   "name": "tick",
+   "vol": 0.5
+  },
+  {
+   "t": 23.577,
+   "name": "tick",
+   "vol": 0.5
+  },
+  {
+   "t": 28.306,
+   "name": "swish",
+   "vol": 0.55
+  },
+  {
+   "t": 28.656,
+   "name": "rewind",
+   "vol": 0.5
+  },
+  {
+   "t": 34.666,
+   "name": "impact",
+   "vol": 0.75
+  },
+  {
+   "t": 36.136,
+   "name": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "t": 38.739,
+   "name": "swish",
+   "vol": 0.6
+  },
+  {
+   "t": 39.189,
+   "name": "tick",
+   "vol": 0.5
+  },
+  {
+   "t": 40.77,
+   "name": "tick",
+   "vol": 0.5
+  },
+  {
+   "t": 42.35,
+   "name": "tick",
+   "vol": 0.5
+  },
+  {
+   "t": 43.931,
+   "name": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "t": 44.981,
+   "name": "impact",
+   "vol": 0.45
+  }
+ ],
+ "hook_speed": [
+  0.44
+ ],
+ "hook_freeze_play_owner": 1.85,
+ "read1_speeds": [
+  0.46,
+  0.81,
+  0.81,
+  0.89
+ ],
+ "read2_speeds": [
+  -7.07,
+  0.41,
+  0.6,
+  0.6,
+  0.8,
+  0.32,
+  0.65,
+  1.31,
+  0.57
+ ],
+ "read2_screens_speed": 0.8,
+ "read2_set_freeze": 1.918,
+ "read3_speeds": [
+  -11.35,
+  0.42,
+  0.65,
+  0.69,
+  0.89
+ ],
+ "read3_freeze": 1.47
+}

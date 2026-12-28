@@ -1,0 +1,392 @@
+{
+ "e2al36-c1-half": {
+  "title": "E2AL-036 sideline trap near half court: sideline + centre line = extra defenders",
+  "duration": 6.02,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "end": 6.02
+  }
+ },
+ "e2al36-c1-wing": {
+  "title": "E2AL-036 wing trap: the pass to the wing is the trigger",
+  "duration": 4.183,
+  "marks": {
+   "start": 0.0,
+   "trap": 1.633,
+   "end": 4.183
+  }
+ },
+ "e2al36-c1-corner": {
+  "title": "E2AL-036 corner trap: sideline and baseline close two sides",
+  "duration": 4.726,
+  "marks": {
+   "start": 0.0,
+   "baseline": 0.3,
+   "trap": 2.126,
+   "end": 4.726
+  }
+ },
+ "e2al36-c1-pnr": {
+  "title": "E2AL-036 trap after a ball screen: both defenders jump the ball",
+  "duration": 4.747,
+  "marks": {
+   "start": 0.0,
+   "screen": 1.408,
+   "use screen": 1.1,
+   "trap": 2.6,
+   "end": 4.747
+  }
+ },
+ "e2al36-c2-read": {
+  "title": "E2AL-036 read the creeping defender: pass before the trap closes",
+  "duration": 6.544,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.075,
+   "creep": 0.7,
+   "read": 2.1,
+   "early": 2.7,
+   "attack": 3.99,
+   "end": 6.544
+  }
+ },
+ "e2al36-c3-retreat": {
+  "title": "E2AL-036 retreat dribble: two steps back, change direction, the angle opens",
+  "duration": 7.353,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.075,
+   "creep": 1.2,
+   "trap": 3.0,
+   "retreat": 2.72,
+   "change": 3.74,
+   "release": 4.963,
+   "release_c": 5.753,
+   "recover": 4.963,
+   "end": 7.353
+  }
+ },
+ "e2al36-c4-pivot": {
+  "title": "E2AL-036 trapped after the stop: protect high, pivot, face the court, pass",
+  "duration": 7.81,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "pivot": 4.02,
+   "fake": 4.72,
+   "out": 5.72,
+   "out_c": 6.41,
+   "recover": 5.72,
+   "end": 7.81
+  }
+ },
+ "e2al36-c5-static": {
+  "title": "E2AL-036 static teammates: three defenders guard four",
+  "duration": 6.62,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "end": 6.62
+  }
+ },
+ "e2al36-c5-triangle": {
+  "title": "E2AL-036 support triangle: middle, sideline ahead, safety behind, weak side",
+  "duration": 6.736,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "triangle": 5.136,
+   "end": 6.736
+  }
+ },
+ "e2al36-c6-middle": {
+  "title": "E2AL-036 gap open between the trappers: pass to the middle",
+  "duration": 4.983,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "out": 2.9,
+   "out_c": 3.583,
+   "recover": 2.9,
+   "end": 4.983
+  }
+ },
+ "e2al36-c6-safety": {
+  "title": "E2AL-036 middle closed: use the nearby safety",
+  "duration": 6.893,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "out": 4.92,
+   "out_c": 5.493,
+   "recover": 4.92,
+   "end": 6.893
+  }
+ },
+ "e2al36-c6-beyond": {
+  "title": "E2AL-036 late rotation: pass beyond the trap, then reverse",
+  "duration": 10.13,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "out": 4.52,
+   "out_c": 5.129,
+   "recover": 4.52,
+   "rev1": 6.129,
+   "rev1_c": 6.836,
+   "rev2": 7.836,
+   "rev2_c": 8.73,
+   "end": 10.13
+  }
+ },
+ "e2al36-c6-cross": {
+  "title": "E2AL-036 mistake: the long cross-court pass, the interceptor steals",
+  "duration": 8.17,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "steal": 4.32,
+   "steal_c": 5.77,
+   "end": 8.17
+  }
+ },
+ "e2al36-c7-attack": {
+  "title": "E2AL-036 four on three: catch, turn, drive and kick, one more pass",
+  "duration": 12.263,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "out": 4.32,
+   "out_c": 5.029,
+   "recover": 4.32,
+   "drive": 5.629,
+   "kick": 7.064,
+   "kick_c": 7.865,
+   "extra": 8.865,
+   "extra_c": 9.493,
+   "shot": 9.993,
+   "shot_in": 11.063,
+   "end": 12.263
+  }
+ },
+ "e2al36-c7-reset": {
+  "title": "E2AL-036 the defence recovers: reset and run the offence",
+  "duration": 9.499,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "out": 4.32,
+   "out_c": 5.029,
+   "recover": 4.32,
+   "swing": 6.229,
+   "swing_c": 6.551,
+   "reset": 6.951,
+   "end": 9.499
+  }
+ },
+ "e2al36-c8-short": {
+  "title": "E2AL-036 1-3-1 wing trap: pass to the middle, the baseline defender steps up, short corner",
+  "duration": 9.248,
+  "marks": {
+   "start": 0.0,
+   "to the wing": 0.3,
+   "trap": 1.639,
+   "middle": 2.689,
+   "middle_c": 3.347,
+   "short": 4.347,
+   "short_c": 5.193,
+   "layup": 7.648,
+   "layup_in": 8.048,
+   "gather": 7.05,
+   "end": 9.248
+  }
+ },
+ "e2al36-c8-reverse": {
+  "title": "E2AL-036 1-3-1 wing trap: middle, the baseline defender stays, reverse, swing again",
+  "duration": 8.61,
+  "marks": {
+   "start": 0.0,
+   "to the wing": 0.3,
+   "trap": 1.639,
+   "middle": 2.689,
+   "middle_c": 3.347,
+   "reverse": 4.347,
+   "reverse_c": 4.941,
+   "recover": 4.941,
+   "swing": 6.141,
+   "swing_c": 7.01,
+   "end": 8.61
+  }
+ },
+ "e2al36-m1-corner": {
+  "title": "E2AL-036 mistake #1: dribbling into the corner",
+  "duration": 5.378,
+  "marks": {
+   "start": 0.0,
+   "m": 0.2,
+   "baseline": 0.3,
+   "trap": 2.978,
+   "end": 5.378
+  }
+ },
+ "e2al36-m2-early": {
+  "title": "E2AL-036 mistake #2: ending the dribble too early",
+  "duration": 5.4,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 0.97,
+   "creep": 0.8,
+   "trap": 3.2,
+   "end": 5.4
+  }
+ },
+ "e2al36-m3-jump": {
+  "title": "E2AL-036 mistake #3: leaving the floor without a pass: the forced pass is stolen",
+  "duration": 6.27,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "steal": 4.32,
+   "steal_c": 4.87,
+   "end": 6.27
+  }
+ },
+ "e2al36-m5-outlet": {
+  "title": "E2AL-036 mistake #5: two players in the same outlet",
+  "duration": 6.22,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "end": 6.22
+  }
+ },
+ "e2al36-m7-center": {
+  "title": "E2AL-036 mistake #7: a retreat dribble back across the centre line = backcourt violation",
+  "duration": 5.161,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.075,
+   "creep": 1.3,
+   "trap": 2.9,
+   "back": 2.72,
+   "violation": 3.461,
+   "end": 5.161
+  }
+ },
+ "e2al36-m8-rush": {
+  "title": "E2AL-036 mistake #8: rushing the shot after the escape",
+  "duration": 7.729,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "out": 4.32,
+   "out_c": 5.029,
+   "recover": 4.32,
+   "shot": 5.479,
+   "rim": 6.529,
+   "end": 7.729
+  }
+ },
+ "e2al36-g1-avoid": {
+  "title": "E2AL-036 game 1: read the second defender, pass before the trap closes",
+  "duration": 9.347,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.005,
+   "creep": 0.6,
+   "early": 2.5,
+   "early_c": 3.158,
+   "drive": 3.658,
+   "dump": 5.032,
+   "dump_c": 5.408,
+   "layup": 7.747,
+   "layup_in": 8.147,
+   "gather": 7.149,
+   "end": 9.347
+  }
+ },
+ "e2al36-g2-sideline": {
+  "title": "E2AL-036 game 2: completed sideline trap: pivot, middle, reverse",
+  "duration": 10.813,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "cross": 1.11,
+   "creep": 1.2,
+   "trap": 2.8,
+   "out": 4.82,
+   "out_c": 5.513,
+   "recover": 4.82,
+   "reverse": 6.513,
+   "reverse_c": 7.393,
+   "shot": 8.143,
+   "shot_in": 9.213,
+   "end": 10.813
+  }
+ },
+ "e2al36-g3-corner": {
+  "title": "E2AL-036 game 3: corner trap, pass out, four on three, one more pass",
+  "duration": 11.883,
+  "marks": {
+   "start": 0.0,
+   "baseline": 0.3,
+   "trap": 2.619,
+   "out": 3.519,
+   "out_c": 4.281,
+   "recover": 3.519,
+   "drive": 4.781,
+   "kick": 5.884,
+   "kick_c": 6.624,
+   "extra": 7.624,
+   "extra_c": 8.263,
+   "shot": 9.013,
+   "shot_in": 10.083,
+   "end": 11.883
+  }
+ }
+}

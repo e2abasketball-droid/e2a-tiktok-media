@@ -1,0 +1,771 @@
+{
+ "e2al16-ctrl": {
+  "title": "E2AL-016 controlled closeout: sprint, chop, arm's length, the ball moves on",
+  "duration": 6.263,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 2.94,
+   "swing": 4.19,
+   "swing_c": 4.963,
+   "end": 6.263
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X3",
+    "o": "O3",
+    "style": "ctrl",
+    "t0": 1.28,
+    "t_chop": 2.28,
+    "t_spot": 2.8,
+    "arrive": 2.94,
+    "spot": [
+     -4.416,
+     5.999
+    ],
+    "start": [
+     -1.45,
+     5.05
+    ],
+    "dist": 1.0,
+    "shade": 10,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-late": {
+  "title": "E2AL-016 too slow: the closeout starts late, open three",
+  "duration": 5.02,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 3.89,
+   "shot": 2.75,
+   "shot_in": 3.82,
+   "end": 5.02
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X3",
+    "o": "O3",
+    "style": "ctrl",
+    "t0": 2.23,
+    "t_chop": 3.23,
+    "t_spot": 3.75,
+    "arrive": 3.89,
+    "spot": [
+     -4.347,
+     6.12
+    ],
+    "start": [
+     -1.45,
+     5.05
+    ],
+    "dist": 1.0,
+    "shade": 18,
+    "overrun": 0.0,
+    "teach": "late"
+   }
+  ]
+ },
+ "e2al16-shooter": {
+  "title": "E2AL-016 excellent shooter: tight closeout, high hand; he drives, the defender slides",
+  "duration": 7.611,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 2.96,
+   "drive": 3.71,
+   "dribble": 3.71,
+   "out": 5.61,
+   "out_c": 6.411,
+   "end": 7.611
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X3",
+    "o": "O3",
+    "style": "shooter",
+    "t0": 1.28,
+    "t_chop": 2.32,
+    "t_spot": 2.84,
+    "arrive": 2.96,
+    "spot": [
+     -4.525,
+     6.106
+    ],
+    "start": [
+     -1.45,
+     5.05
+    ],
+    "dist": 0.85,
+    "shade": 12,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-nonshooter": {
+  "title": "E2AL-016 non-shooter: short closeout, protect the lane; he takes the shot you want",
+  "duration": 6.77,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 2.72,
+   "shoot": 3.72,
+   "shot": 3.72,
+   "rim": 4.77,
+   "reb": 5.57,
+   "end": 6.77
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X3",
+    "o": "O3",
+    "style": "short",
+    "t0": 1.28,
+    "t_chop": 2.0,
+    "t_spot": 2.6,
+    "arrive": 2.72,
+    "spot": [
+     -3.726,
+     5.106
+    ],
+    "start": [
+     -1.45,
+     5.05
+    ],
+    "dist": 2.1,
+    "shade": 0,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-driver": {
+  "title": "E2AL-016 quick driver: stop earlier, take away the strong hand, slide, he picks up",
+  "duration": 9.676,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 2.94,
+   "drive": 3.39,
+   "dribble": 3.39,
+   "pickup": 5.99,
+   "out": 6.89,
+   "out_c": 7.665,
+   "end": 9.676
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X2",
+    "o": "O2",
+    "style": "short",
+    "t0": 1.28,
+    "t_chop": 2.24,
+    "t_spot": 2.8,
+    "arrive": 2.94,
+    "spot": [
+     3.708,
+     6.124
+    ],
+    "start": [
+     1.45,
+     5.05
+    ],
+    "dist": 1.6,
+    "shade": 28,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-triple": {
+  "title": "E2AL-016 triple threat: balanced closeout at arm's length, no bite on the jab",
+  "duration": 6.293,
+  "marks": {
+   "start": 0.0,
+   "pass": 0.8,
+   "pass_c": 1.573,
+   "arrive": 2.12,
+   "jab": 2.62,
+   "swing": 4.22,
+   "swing_c": 4.993,
+   "end": 6.293
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X1",
+    "o": "O1",
+    "style": "ctrl",
+    "t0": 0.82,
+    "t_chop": 1.46,
+    "t_spot": 1.98,
+    "arrive": 2.12,
+    "spot": [
+     0.0,
+     7.9
+    ],
+    "start": [
+     -1.75,
+     6.95
+    ],
+    "dist": 1.0,
+    "shade": 0,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-stance": {
+  "title": "E2AL-016 defensive stance on the ball: low, wide, hands active; contains the drive",
+  "duration": 7.96,
+  "marks": {
+   "start": 0.0,
+   "jab": 2.6,
+   "drive": 3.9,
+   "dribble": 3.9,
+   "swing": 6.0,
+   "swing_c": 6.593,
+   "end": 7.96
+  },
+  "calls": [],
+  "closeouts": []
+ },
+ "e2al16-m-upright": {
+  "title": "E2AL-016 mistake: upright stance, one step beats him",
+  "duration": 8.133,
+  "marks": {
+   "start": 0.0,
+   "jab": 2.6,
+   "drive": 3.9,
+   "dribble": 3.9,
+   "shot": 6.013,
+   "shot_in": 6.933,
+   "end": 8.133
+  },
+  "calls": [],
+  "closeouts": []
+ },
+ "e2al16-footwork": {
+  "title": "E2AL-016 footwork: slide against a controlled dribble, turn and run when he explodes, slide again",
+  "duration": 7.835,
+  "marks": {
+   "start": 0.0,
+   "slide": 0.8,
+   "explode": 2.6,
+   "run": 2.75,
+   "slide2": 4.135,
+   "swing": 6.185,
+   "swing_c": 6.635,
+   "end": 7.835
+  },
+  "calls": [],
+  "closeouts": []
+ },
+ "e2al16-influence": {
+  "title": "E2AL-016 closeout from the middle side: forced baseline into the low man",
+  "duration": 8.655,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 2.96,
+   "drive": 3.46,
+   "dribble": 3.46,
+   "lowman": 4.01,
+   "pickup": 5.01,
+   "out": 5.86,
+   "out_c": 6.644,
+   "end": 8.655
+  },
+  "calls": [
+   {
+    "t": 4.01,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ],
+  "closeouts": [
+   {
+    "x": "X2",
+    "o": "O2",
+    "style": "ctrl",
+    "t0": 1.28,
+    "t_chop": 2.28,
+    "t_spot": 2.84,
+    "arrive": 2.96,
+    "spot": [
+     4.063,
+     6.373
+    ],
+    "start": [
+     1.45,
+     5.05
+    ],
+    "dist": 1.2,
+    "shade": 35,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-help": {
+  "title": "E2AL-016 help on the middle drive, recover with a short closeout",
+  "duration": 7.401,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "help": 1.0,
+   "kick": 2.498,
+   "kick_c": 3.207,
+   "recover": 2.498,
+   "arrive": 4.128,
+   "swing": 5.228,
+   "swing_c": 6.001,
+   "end": 7.401
+  },
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X1",
+    "text": "HELP!"
+   }
+  ],
+  "closeouts": [
+   {
+    "x": "X1",
+    "o": "O1",
+    "style": "ctrl",
+    "t0": 2.448,
+    "t_chop": 3.448,
+    "t_spot": 4.008,
+    "arrive": 4.128,
+    "spot": [
+     0.0,
+     7.9
+    ],
+    "start": [
+     2.4,
+     5.55
+    ],
+    "dist": 1.0,
+    "shade": 0,
+    "overrun": 0.0,
+    "teach": "recover"
+   },
+   {
+    "x": "X3",
+    "o": "O3",
+    "style": "ctrl",
+    "t0": 5.528,
+    "t_chop": 5.688,
+    "t_spot": 6.288,
+    "arrive": 6.408,
+    "spot": [
+     -4.655,
+     5.747
+    ],
+    "start": [
+     -3.75,
+     6.05
+    ],
+    "dist": 1.0,
+    "shade": -10,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-long": {
+  "title": "E2AL-016 long rotation: baseline drive, low man, kick to the far corner, long closeout",
+  "duration": 8.409,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "lowman": 1.35,
+   "sink": 1.5,
+   "kick": 3.3,
+   "kick_c": 4.734,
+   "arrive": 5.36,
+   "swing": 6.36,
+   "swing_c": 7.109,
+   "end": 8.409
+  },
+  "calls": [
+   {
+    "t": 1.35,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 3.3,
+    "player": "X3",
+    "text": "GOT CORNER!"
+   },
+   {
+    "t": 3.55,
+    "player": "X1",
+    "text": "GOT WING!"
+   }
+  ],
+  "closeouts": [
+   {
+    "x": "X3",
+    "o": "O4",
+    "style": "long",
+    "t0": 3.32,
+    "t_chop": 4.4,
+    "t_spot": 5.24,
+    "arrive": 5.36,
+    "spot": [
+     -5.542,
+     1.633
+    ],
+    "start": [
+     -1.25,
+     2.7
+    ],
+    "dist": 1.35,
+    "shade": 12,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-m-overrun": {
+  "title": "E2AL-016 mistake: overrunning the shooter, he drives right past",
+  "duration": 6.848,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 3.31,
+   "drive": 2.72,
+   "dribble": 2.72,
+   "shot": 4.728,
+   "shot_in": 5.648,
+   "end": 6.848
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X3",
+    "o": "O3",
+    "style": "fly",
+    "t0": 1.53,
+    "t_chop": 2.69,
+    "t_spot": 2.69,
+    "arrive": 3.31,
+    "spot": [
+     -5.224,
+     5.6
+    ],
+    "start": [
+     -1.45,
+     5.05
+    ],
+    "dist": 0.95,
+    "shade": -45,
+    "overrun": 1.3,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-m-nobal": {
+  "title": "E2AL-016 mistake: closeout without balance, one jab beats him",
+  "duration": 8.748,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 2.95,
+   "jab": 3.0,
+   "drive": 3.6,
+   "dribble": 3.6,
+   "layup": 7.148,
+   "layup_in": 7.548,
+   "gather": 6.55,
+   "end": 8.748
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X3",
+    "o": "O3",
+    "style": "nobal",
+    "t0": 1.53,
+    "t_chop": 2.85,
+    "t_spot": 2.85,
+    "arrive": 2.95,
+    "spot": [
+     -4.457,
+     6.026
+    ],
+    "start": [
+     -1.45,
+     5.05
+    ],
+    "dist": 0.95,
+    "shade": 10,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-m-straight": {
+  "title": "E2AL-016 mistake: square closeout, straight-line drive to the rim",
+  "duration": 8.118,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 2.97,
+   "drive": 3.17,
+   "dribble": 3.17,
+   "layup": 6.518,
+   "layup_in": 6.918,
+   "gather": 5.92,
+   "end": 8.118
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X2",
+    "o": "O2",
+    "style": "nobal",
+    "t0": 1.53,
+    "t_chop": 2.85,
+    "t_spot": 2.85,
+    "arrive": 2.97,
+    "spot": [
+     4.633,
+     5.965
+    ],
+    "start": [
+     1.45,
+     5.05
+    ],
+    "dist": 0.85,
+    "shade": 0,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-m-angle": {
+  "title": "E2AL-016 mistake: closeout from the baseline side, the middle is open",
+  "duration": 7.255,
+  "marks": {
+   "start": 0.0,
+   "skip": 0.9,
+   "skip_c": 2.4,
+   "catch": 2.4,
+   "arrive": 2.78,
+   "drive": 3.08,
+   "dribble": 3.08,
+   "shot": 5.135,
+   "shot_in": 6.055,
+   "end": 7.255
+  },
+  "calls": [],
+  "closeouts": [
+   {
+    "x": "X2",
+    "o": "O2",
+    "style": "ctrl",
+    "t0": 0.98,
+    "t_chop": 2.1,
+    "t_spot": 2.66,
+    "arrive": 2.78,
+    "spot": [
+     5.03,
+     5.472
+    ],
+    "start": [
+     1.45,
+     5.05
+    ],
+    "dist": 1.1,
+    "shade": -35,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ },
+ "e2al16-pos": {
+  "title": "E2AL-016 full possession: closeout, help and recover, closeout, baseline drive, long rotation",
+  "duration": 16.154,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.9,
+   "p1_c": 1.673,
+   "drive1": 2.31,
+   "d1": 2.31,
+   "kick1": 4.41,
+   "kick1_c": 5.119,
+   "recover": 4.41,
+   "p3": 6.94,
+   "p3_c": 7.713,
+   "drive2": 8.445,
+   "d2": 8.445,
+   "lowman": 8.695,
+   "kick2": 10.945,
+   "kick2_c": 12.379,
+   "p5": 14.005,
+   "p5_c": 14.754,
+   "end_pos": 15.754,
+   "end": 16.154
+  },
+  "calls": [
+   {
+    "t": 2.51,
+    "player": "X1",
+    "text": "HELP!"
+   },
+   {
+    "t": 8.695,
+    "player": "X5",
+    "text": "BALL!"
+   },
+   {
+    "t": 10.945,
+    "player": "X2",
+    "text": "GOT CORNER!"
+   },
+   {
+    "t": 11.195,
+    "player": "X1",
+    "text": "GOT WING!"
+   }
+  ],
+  "closeouts": [
+   {
+    "x": "X2",
+    "o": "O2",
+    "style": "ctrl",
+    "t0": 0.98,
+    "t_chop": 1.02,
+    "t_spot": 1.62,
+    "arrive": 1.76,
+    "spot": [
+     4.488,
+     5.828
+    ],
+    "start": [
+     3.75,
+     6.05
+    ],
+    "dist": 1.05,
+    "shade": 0,
+    "overrun": 0.0,
+    "teach": null
+   },
+   {
+    "x": "X1",
+    "o": "O1",
+    "style": "ctrl",
+    "t0": 4.36,
+    "t_chop": 5.36,
+    "t_spot": 5.92,
+    "arrive": 6.04,
+    "spot": [
+     0.0,
+     7.9
+    ],
+    "start": [
+     2.4,
+     5.55
+    ],
+    "dist": 1.0,
+    "shade": 0,
+    "overrun": 0.0,
+    "teach": "recover"
+   },
+   {
+    "x": "X3",
+    "o": "O3",
+    "style": "ctrl",
+    "t0": 7.335,
+    "t_chop": 7.375,
+    "t_spot": 7.855,
+    "arrive": 7.995,
+    "spot": [
+     -4.273,
+     6.166
+    ],
+    "start": [
+     -3.75,
+     6.05
+    ],
+    "dist": 1.05,
+    "shade": 22,
+    "overrun": 0.0,
+    "teach": null
+   },
+   {
+    "x": "X2",
+    "o": "O5",
+    "style": "long",
+    "t0": 10.965,
+    "t_chop": 12.045,
+    "t_spot": 12.885,
+    "arrive": 13.005,
+    "spot": [
+     5.542,
+     1.633
+    ],
+    "start": [
+     1.25,
+     2.7
+    ],
+    "dist": 1.35,
+    "shade": 12,
+    "overrun": 0.0,
+    "teach": null
+   },
+   {
+    "x": "X1",
+    "o": "O2",
+    "style": "ctrl",
+    "t0": 14.055,
+    "t_chop": 14.095,
+    "t_spot": 14.175,
+    "arrive": 14.315,
+    "spot": [
+     4.333,
+     6.152
+    ],
+    "start": [
+     4.35,
+     6.2
+    ],
+    "dist": 1.0,
+    "shade": 20,
+    "overrun": 0.0,
+    "teach": null
+   }
+  ]
+ }
+}

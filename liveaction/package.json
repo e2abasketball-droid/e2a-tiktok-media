@@ -1,0 +1,21 @@
+{
+  "name": "e2a-liveaction",
+  "private": true,
+  "version": "1.0.0",
+  "description": "E2A live-action (real footage) editing system: Remotion timeline driven by a JSON edit decision list.",
+  "dependencies": {
+    "@remotion/cli": "4.0.539",
+    "@types/d3-geo": "^3.1.0",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.539",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "typescript": "^5.6.3"
+  }
+}

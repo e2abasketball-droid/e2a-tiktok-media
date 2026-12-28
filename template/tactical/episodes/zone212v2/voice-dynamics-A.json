@@ -1,0 +1,49 @@
+{
+ "lines": [
+  [
+   "One wing catch. Four reads.",
+   1.0,
+   "A"
+  ],
+  [
+   "Two up. One in the middle. Two low.",
+   0.5,
+   "B"
+  ],
+  [
+   "Swing it to the wing.",
+   0.5,
+   "C"
+  ],
+  [
+   "Read one. The low man stays home, and the top man is too far. Shoot it.",
+   1.0,
+   "D"
+  ],
+  [
+   "Read two. The low man jumps out. The baseline is empty. Dump it.",
+   1.0,
+   "D"
+  ],
+  [
+   "Read three. The middle man drops to cover. The high post opens. Hit the middle.",
+   1.0,
+   "D"
+  ],
+  [
+   "Read four. One top defender helps on the catch. His shooter is alone. Kick it out.",
+   1.0,
+   "D"
+  ],
+  [
+   "Shoot. Dump. Middle. Kick.",
+   0.5,
+   "E"
+  ],
+  [
+   "Follow for more European basketball.",
+   0.5,
+   "E"
+  ]
+ ]
+}

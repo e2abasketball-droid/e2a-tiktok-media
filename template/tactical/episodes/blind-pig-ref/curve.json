@@ -1,0 +1,44 @@
+{
+ "lines": [
+  [
+   "STOP fighting for the pass!",
+   1.0,
+   "A"
+  ],
+  [
+   "When your defender denies you, punish him with this.",
+   0.5,
+   "A"
+  ],
+  [
+   "This is the Blind Pig Action. Watch the defender denying the wing.",
+   0.0,
+   "B"
+  ],
+  [
+   "Instead of forcing the pass, move the ball to the high post.",
+   0.0,
+   "B"
+  ],
+  [
+   "Now watch the cutter. He plants, changes direction, and attacks behind his defender.",
+   0.5,
+   "B"
+  ],
+  [
+   "The high post reads the cut and finds him at the rim. Wide open.",
+   1.0,
+   "A"
+  ],
+  [
+   "Don't fight the denial. Read it.",
+   0.5,
+   "B"
+  ],
+  [
+   "Go backdoor.",
+   1.0,
+   "A"
+  ]
+ ]
+}

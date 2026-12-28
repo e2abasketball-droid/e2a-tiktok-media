@@ -1,0 +1,246 @@
+{
+ "e2al27-single": {
+  "title": "E2AL-027 single-screen side: straight cut, catch and shoot",
+  "duration": 6.856,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.4,
+   "plant": 1.171,
+   "cut": 1.291,
+   "single": 0.891,
+   "single_hit": 3.12,
+   "p_catch": 3.401,
+   "p_catch_c": 4.186,
+   "shot": 4.586,
+   "shot_in": 5.656,
+   "end": 6.856
+  }
+ },
+ "e2al27-double": {
+  "title": "E2AL-027 double-screen side: screeners set, straight cut, catch and shoot",
+  "duration": 7.599,
+  "marks": {
+   "start": 0.0,
+   "screeners": 0.3,
+   "set": 1.6,
+   "sell": 0.6,
+   "plant": 1.429,
+   "cut": 1.95,
+   "double": 1.65,
+   "double_hit": 3.6,
+   "p_catch": 4.144,
+   "p_catch_c": 4.929,
+   "shot": 5.329,
+   "shot_in": 6.399,
+   "end": 7.599
+  }
+ },
+ "e2al27-curl": {
+  "title": "E2AL-027 curl: the defender chases, curl tight to the rim",
+  "duration": 7.36,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.45,
+   "plant": 1.158,
+   "cut": 1.278,
+   "curl": 3.358,
+   "p_curl": 3.498,
+   "p_curl_c": 4.238,
+   "layup": 5.156,
+   "layup_in": 5.556,
+   "gather": 4.558,
+   "double": 0.978,
+   "double_hit": 2.84,
+   "end": 7.36
+  }
+ },
+ "e2al27-fade": {
+  "title": "E2AL-027 fade: the defender cheats the curl, fade to the corner",
+  "duration": 6.465,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.4,
+   "plant": 1.055,
+   "cheat": 1.525,
+   "cut": 1.175,
+   "fade": 2.615,
+   "p_catch": 2.311,
+   "p_catch_c": 3.795,
+   "single": 1.175,
+   "single_hit": 3.4,
+   "shot": 4.195,
+   "shot_in": 5.265,
+   "end": 6.465
+  }
+ },
+ "e2al27-bd": {
+  "title": "E2AL-027 backdoor: the defender locks the top, back to the rim",
+  "duration": 6.703,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.4,
+   "plant": 3.205,
+   "cut": 1.126,
+   "back": 3.305,
+   "p_bd": 2.885,
+   "p_bd_c": 4.185,
+   "single": 1.126,
+   "layup": 5.103,
+   "layup_in": 5.503,
+   "gather": 4.505,
+   "end": 6.703
+  }
+ },
+ "e2al27-switch": {
+  "title": "E2AL-027 secondary: the defence switches, attack the big off the dribble",
+  "duration": 9.324,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.45,
+   "plant": 1.158,
+   "cut": 1.278,
+   "switch": 2.878,
+   "p_catch": 3.441,
+   "p_catch_c": 4.226,
+   "mismatch": 4.226,
+   "drive": 4.826,
+   "layup": 7.724,
+   "layup_in": 8.124,
+   "gather": 7.126,
+   "double": 0.978,
+   "double_hit": 2.92,
+   "end": 9.324
+  }
+ },
+ "e2al27-pop": {
+  "title": "E2AL-027 secondary: the screener's defender stops the curl, the screener pops",
+  "duration": 8.241,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.45,
+   "plant": 1.158,
+   "cut": 1.278,
+   "curl": 3.358,
+   "help": 2.408,
+   "pop": 4.058,
+   "p_o5": 4.985,
+   "p_o5_c": 5.671,
+   "shot": 6.121,
+   "shot_in": 7.041,
+   "double": 0.978,
+   "double_hit": 2.84,
+   "end": 8.241
+  }
+ },
+ "e2al27-m-early": {
+  "title": "E2AL-027 mistake: leaving before the screen is set",
+  "duration": 5.89,
+  "marks": {
+   "start": 0.0,
+   "screeners": 0.3,
+   "set": 1.6,
+   "cut": 0.45,
+   "double": 1.65,
+   "covered": 3.09,
+   "end": 5.89
+  }
+ },
+ "e2al27-m-angle": {
+  "title": "E2AL-027 mistake: poor screen angle, the defender slides through",
+  "duration": 7.076,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.4,
+   "plant": 1.055,
+   "cut": 1.175,
+   "single": 1.175,
+   "covered": 4.476,
+   "end": 7.076
+  }
+ },
+ "e2al27-m-far": {
+  "title": "E2AL-027 mistake: cutting too far from the screener",
+  "duration": 7.174,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.4,
+   "plant": 1.055,
+   "cut": 1.175,
+   "single": 1.175,
+   "gap": 2.075,
+   "covered": 4.574,
+   "end": 7.174
+  }
+ },
+ "e2al27-m-predet": {
+  "title": "E2AL-027 mistake: predetermined curl into a cheating defender",
+  "duration": 6.408,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.4,
+   "plant": 1.055,
+   "cheat": 1.525,
+   "cut": 1.175,
+   "single": 1.175,
+   "stuck": 3.808,
+   "end": 6.408
+  }
+ },
+ "e2al27-m-orient": {
+  "title": "E2AL-027 mistake: catching with poor body orientation",
+  "duration": 7.297,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.45,
+   "plant": 1.158,
+   "cut": 1.278,
+   "double": 0.978,
+   "double_hit": 2.92,
+   "p_o2": 2.885,
+   "p_o2_c": 3.718,
+   "drift": 3.718,
+   "closed": 4.897,
+   "end": 7.297
+  }
+ },
+ "e2al27-m-force": {
+  "title": "E2AL-027 mistake: forcing a contested shot",
+  "duration": 6.926,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.45,
+   "plant": 1.158,
+   "cut": 1.278,
+   "show": 2.978,
+   "p_catch": 3.441,
+   "p_catch_c": 4.226,
+   "shot": 4.676,
+   "rim": 5.726,
+   "forced": 4.676,
+   "double": 0.978,
+   "double_hit": 2.84,
+   "end": 6.926
+  }
+ },
+ "e2al27-extra": {
+  "title": "E2AL-027 the right way: the extra pass to the open screener",
+  "duration": 8.016,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.45,
+   "plant": 1.158,
+   "cut": 1.278,
+   "show": 2.978,
+   "p_catch": 3.441,
+   "p_catch_c": 4.226,
+   "roll": 3.528,
+   "p_extra": 4.926,
+   "p_extra_c": 5.446,
+   "shot": 5.896,
+   "shot_in": 6.816,
+   "double": 0.978,
+   "double_hit": 2.84,
+   "end": 8.016
+  }
+ }
+}

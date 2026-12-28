@@ -1,0 +1,4603 @@
+{
+ "stage": "raw",
+ "file": "public/e2al051/take-raw.mp3",
+ "duration": 332.32,
+ "speech_db": -23.7,
+ "first_word": 0.1,
+ "last_word_end": 332.06,
+ "gaps": [
+  {
+   "t0": 0.24,
+   "t1": 0.32,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "How",
+   "before": "to",
+   "class": "MICRO",
+   "min_db": -35.7
+  },
+  {
+   "t0": 0.86,
+   "t1": 0.96,
+   "align_gap": 0.1,
+   "dur": 0.02,
+   "after": "attack",
+   "before": "a",
+   "class": "MICRO",
+   "min_db": -46.2
+  },
+  {
+   "t0": 1.0,
+   "t1": 1.16,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "a",
+   "before": "one-two-two",
+   "class": "MICRO",
+   "min_db": -29.3
+  },
+  {
+   "t0": 1.92,
+   "t1": 2.1,
+   "align_gap": 0.18,
+   "dur": 0.0,
+   "after": "one-two-two",
+   "before": "half-court",
+   "class": "MICRO",
+   "min_db": -32.1
+  },
+  {
+   "t0": 2.66,
+   "t1": 2.74,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "half-court",
+   "before": "zone.",
+   "class": "MICRO",
+   "min_db": -31.8
+  },
+  {
+   "t0": 3.06,
+   "t1": 3.46,
+   "align_gap": 0.4,
+   "dur": 0.28,
+   "after": "zone.",
+   "before": "Not",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 4.26,
+   "t1": 4.54,
+   "align_gap": 0.28,
+   "dur": 0.15,
+   "after": "three-two",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -90.8
+  },
+  {
+   "t0": 4.66,
+   "t1": 4.8,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "and",
+   "before": "not",
+   "class": "MICRO",
+   "min_db": -21.3
+  },
+  {
+   "t0": 5.58,
+   "t1": 5.68,
+   "align_gap": 0.1,
+   "dur": 0.03,
+   "after": "full-court",
+   "before": "press.",
+   "class": "MICRO",
+   "min_db": -66.6
+  },
+  {
+   "t0": 6.02,
+   "t1": 6.42,
+   "align_gap": 0.4,
+   "dur": 0.22,
+   "after": "press.",
+   "before": "One",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 7.4,
+   "t1": 7.68,
+   "align_gap": 0.28,
+   "dur": 0.22,
+   "after": "top",
+   "before": "and",
+   "class": "INTERRUPT",
+   "min_db": -90.5
+  },
+  {
+   "t0": 8.52,
+   "t1": 8.6,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "it",
+   "before": "must",
+   "class": "MICRO",
+   "min_db": -24.1
+  },
+  {
+   "t0": 9.36,
+   "t1": 10.38,
+   "align_gap": 1.02,
+   "dur": 0.89,
+   "after": "protect.",
+   "before": "Chapter",
+   "class": "LONG",
+   "min_db": -90.4
+  },
+  {
+   "t0": 10.68,
+   "t1": 10.8,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "Chapter",
+   "before": "one:",
+   "class": "MICRO",
+   "min_db": -24.6
+  },
+  {
+   "t0": 11.02,
+   "t1": 11.52,
+   "align_gap": 0.5,
+   "dur": 0.39,
+   "after": "one:",
+   "before": "Recognizing",
+   "class": "LONG",
+   "min_db": -90.3
+  },
+  {
+   "t0": 12.24,
+   "t1": 12.32,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "Recognizing",
+   "before": "the",
+   "class": "MICRO",
+   "min_db": -36.9
+  },
+  {
+   "t0": 12.4,
+   "t1": 12.5,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "one-two-two.",
+   "class": "MICRO",
+   "min_db": -30.4
+  },
+  {
+   "t0": 13.24,
+   "t1": 13.88,
+   "align_gap": 0.64,
+   "dur": 0.52,
+   "after": "one-two-two.",
+   "before": "One",
+   "class": "NATURAL",
+   "min_db": -89.8
+  },
+  {
+   "t0": 14.1,
+   "t1": 14.18,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "on",
+   "before": "top,",
+   "class": "MICRO",
+   "min_db": -38.5
+  },
+  {
+   "t0": 14.42,
+   "t1": 14.82,
+   "align_gap": 0.4,
+   "dur": 0.24,
+   "after": "top,",
+   "before": "two",
+   "class": "NATURAL",
+   "min_db": -89.6
+  },
+  {
+   "t0": 15.62,
+   "t1": 15.98,
+   "align_gap": 0.36,
+   "dur": 0.2,
+   "after": "elbows,",
+   "before": "two",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 16.76,
+   "t1": 17.22,
+   "align_gap": 0.46,
+   "dur": 0.37,
+   "after": "blocks.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 17.98,
+   "t1": 18.14,
+   "align_gap": 0.16,
+   "dur": 0.04,
+   "after": "defender",
+   "before": "pressures",
+   "class": "MICRO",
+   "min_db": -72.6
+  },
+  {
+   "t0": 19.96,
+   "t1": 20.06,
+   "align_gap": 0.1,
+   "dur": 0.02,
+   "after": "high",
+   "before": "post.",
+   "class": "MICRO",
+   "min_db": -64.3
+  },
+  {
+   "t0": 20.44,
+   "t1": 20.78,
+   "align_gap": 0.34,
+   "dur": 0.29,
+   "after": "post.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 21.08,
+   "t1": 21.16,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "two",
+   "before": "intermediate",
+   "class": "MICRO",
+   "min_db": -33.3
+  },
+  {
+   "t0": 22.22,
+   "t1": 22.34,
+   "align_gap": 0.12,
+   "dur": 0.06,
+   "after": "defenders",
+   "before": "guard",
+   "class": "MICRO",
+   "min_db": -78.2
+  },
+  {
+   "t0": 23.18,
+   "t1": 23.28,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "and",
+   "before": "wings",
+   "class": "MICRO",
+   "min_db": -25.9
+  },
+  {
+   "t0": 23.58,
+   "t1": 23.82,
+   "align_gap": 0.24,
+   "dur": 0.18,
+   "after": "wings",
+   "before": "and",
+   "class": "DIGITAL_SILENCE",
+   "min_db": -90.2
+  },
+  {
+   "t0": 23.9,
+   "t1": 24.04,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "and",
+   "before": "follow",
+   "class": "MICRO",
+   "min_db": -44.1
+  },
+  {
+   "t0": 24.88,
+   "t1": 24.96,
+   "align_gap": 0.08,
+   "dur": 0.03,
+   "after": "the",
+   "before": "corner.",
+   "class": "MICRO",
+   "min_db": -64.3
+  },
+  {
+   "t0": 25.3,
+   "t1": 25.68,
+   "align_gap": 0.38,
+   "dur": 0.37,
+   "after": "corner.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 25.98,
+   "t1": 26.1,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "two",
+   "before": "lows",
+   "class": "MICRO",
+   "min_db": -25.7
+  },
+  {
+   "t0": 26.44,
+   "t1": 26.7,
+   "align_gap": 0.26,
+   "dur": 0.04,
+   "after": "lows",
+   "before": "stay",
+   "class": "MICRO",
+   "min_db": -62.0
+  },
+  {
+   "t0": 26.88,
+   "t1": 26.96,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "stay",
+   "before": "home,",
+   "class": "MICRO",
+   "min_db": -30.4
+  },
+  {
+   "t0": 27.22,
+   "t1": 27.56,
+   "align_gap": 0.34,
+   "dur": 0.29,
+   "after": "home,",
+   "before": "blocks,",
+   "class": "NATURAL",
+   "min_db": -89.3
+  },
+  {
+   "t0": 27.9,
+   "t1": 28.2,
+   "align_gap": 0.3,
+   "dur": 0.19,
+   "after": "blocks,",
+   "before": "post,",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 28.5,
+   "t1": 28.66,
+   "align_gap": 0.16,
+   "dur": 0.06,
+   "after": "post,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -82.7
+  },
+  {
+   "t0": 28.74,
+   "t1": 28.82,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "and",
+   "before": "baseline.",
+   "class": "MICRO",
+   "min_db": -42.3
+  },
+  {
+   "t0": 29.36,
+   "t1": 29.84,
+   "align_gap": 0.48,
+   "dur": 0.48,
+   "after": "baseline.",
+   "before": "In",
+   "class": "NATURAL",
+   "min_db": -90.6
+  },
+  {
+   "t0": 31.62,
+   "t1": 31.94,
+   "align_gap": 0.32,
+   "dur": 0.18,
+   "after": "before,",
+   "before": "a",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 31.98,
+   "t1": 32.1,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "a",
+   "before": "low",
+   "class": "MICRO",
+   "min_db": -22.0
+  },
+  {
+   "t0": 32.72,
+   "t1": 32.82,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "defender",
+   "before": "ran",
+   "class": "MICRO",
+   "min_db": -30.2
+  },
+  {
+   "t0": 33.78,
+   "t1": 34.16,
+   "align_gap": 0.38,
+   "dur": 0.28,
+   "after": "corner.",
+   "before": "Here,",
+   "class": "NATURAL",
+   "min_db": -88.7
+  },
+  {
+   "t0": 34.4,
+   "t1": 34.66,
+   "align_gap": 0.26,
+   "dur": 0.16,
+   "after": "Here,",
+   "before": "the",
+   "class": "NATURAL",
+   "min_db": -89.5
+  },
+  {
+   "t0": 34.74,
+   "t1": 34.84,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "wing",
+   "class": "MICRO",
+   "min_db": -27.6
+  },
+  {
+   "t0": 35.04,
+   "t1": 35.14,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "wing",
+   "before": "takes",
+   "class": "MICRO",
+   "min_db": -37.3
+  },
+  {
+   "t0": 35.82,
+   "t1": 35.98,
+   "align_gap": 0.16,
+   "dur": 0.07,
+   "after": "corner",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -85.8
+  },
+  {
+   "t0": 36.08,
+   "t1": 36.24,
+   "align_gap": 0.16,
+   "dur": 0.05,
+   "after": "and",
+   "before": "both",
+   "class": "MICRO",
+   "min_db": -82.6
+  },
+  {
+   "t0": 36.48,
+   "t1": 36.56,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "both",
+   "before": "lows",
+   "class": "MICRO",
+   "min_db": -45.1
+  },
+  {
+   "t0": 37.44,
+   "t1": 37.92,
+   "align_gap": 0.48,
+   "dur": 0.37,
+   "after": "home,",
+   "before": "so",
+   "class": "LONG",
+   "min_db": -90.6
+  },
+  {
+   "t0": 38.14,
+   "t1": 38.24,
+   "align_gap": 0.1,
+   "dur": 0.03,
+   "after": "the",
+   "before": "spaces",
+   "class": "MICRO",
+   "min_db": -63.4
+  },
+  {
+   "t0": 38.7,
+   "t1": 38.82,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "spaces",
+   "before": "move",
+   "class": "MICRO",
+   "min_db": -38.6
+  },
+  {
+   "t0": 39.04,
+   "t1": 39.14,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "move",
+   "before": "up.",
+   "class": "MICRO",
+   "min_db": -26.7
+  },
+  {
+   "t0": 39.32,
+   "t1": 39.66,
+   "align_gap": 0.34,
+   "dur": 0.29,
+   "after": "up.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -89.8
+  },
+  {
+   "t0": 39.76,
+   "t1": 39.84,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "The",
+   "before": "slots",
+   "class": "MICRO",
+   "min_db": -40.4
+  },
+  {
+   "t0": 41.26,
+   "t1": 41.6,
+   "align_gap": 0.34,
+   "dur": 0.23,
+   "after": "defender,",
+   "before": "the",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 41.72,
+   "t1": 41.82,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "seam",
+   "class": "MICRO",
+   "min_db": -34.2
+  },
+  {
+   "t0": 42.98,
+   "t1": 43.1,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "and",
+   "before": "wing,",
+   "class": "MICRO",
+   "min_db": -29.4
+  },
+  {
+   "t0": 43.34,
+   "t1": 43.68,
+   "align_gap": 0.34,
+   "dur": 0.25,
+   "after": "wing,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 44.14,
+   "t1": 44.26,
+   "align_gap": 0.12,
+   "dur": 0.02,
+   "after": "high",
+   "before": "post",
+   "class": "MICRO",
+   "min_db": -61.3
+  },
+  {
+   "t0": 45.98,
+   "t1": 46.52,
+   "align_gap": 0.54,
+   "dur": 0.35,
+   "after": "drops.",
+   "before": "None",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 48.58,
+   "t1": 48.88,
+   "align_gap": 0.3,
+   "dur": 0.31,
+   "after": "open.",
+   "before": "They",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 49.04,
+   "t1": 49.14,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "They",
+   "before": "open",
+   "class": "MICRO",
+   "min_db": -26.1
+  },
+  {
+   "t0": 49.44,
+   "t1": 49.52,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "open",
+   "before": "when",
+   "class": "MICRO",
+   "min_db": -28.0
+  },
+  {
+   "t0": 50.5,
+   "t1": 50.7,
+   "align_gap": 0.2,
+   "dur": 0.13,
+   "after": "moves",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -88.9
+  },
+  {
+   "t0": 50.8,
+   "t1": 50.98,
+   "align_gap": 0.18,
+   "dur": 0.09,
+   "after": "and",
+   "before": "only",
+   "class": "MICRO",
+   "min_db": -80.6
+  },
+  {
+   "t0": 52.0,
+   "t1": 52.96,
+   "align_gap": 0.96,
+   "dur": 0.86,
+   "after": "moment.",
+   "before": "Chapter",
+   "class": "LONG",
+   "min_db": -89.9
+  },
+  {
+   "t0": 53.26,
+   "t1": 53.36,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "Chapter",
+   "before": "two:",
+   "class": "MICRO",
+   "min_db": -50.1
+  },
+  {
+   "t0": 53.6,
+   "t1": 53.98,
+   "align_gap": 0.38,
+   "dur": 0.31,
+   "after": "two:",
+   "before": "Offensive",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 55.18,
+   "t1": 55.82,
+   "align_gap": 0.64,
+   "dur": 0.54,
+   "after": "alignment.",
+   "before": "Against",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 57.36,
+   "t1": 57.72,
+   "align_gap": 0.36,
+   "dur": 0.18,
+   "after": "top,",
+   "before": "start",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 58.16,
+   "t1": 58.24,
+   "align_gap": 0.08,
+   "dur": 0.07,
+   "after": "with",
+   "before": "two",
+   "class": "MICRO",
+   "min_db": -57.7
+  },
+  {
+   "t0": 58.42,
+   "t1": 58.52,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "two",
+   "before": "guards",
+   "class": "MICRO",
+   "min_db": -38.7
+  },
+  {
+   "t0": 59.54,
+   "t1": 59.94,
+   "align_gap": 0.4,
+   "dur": 0.26,
+   "after": "slots.",
+   "before": "Now",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 61.02,
+   "t1": 61.16,
+   "align_gap": 0.14,
+   "dur": 0.06,
+   "after": "defender",
+   "before": "cannot",
+   "class": "MICRO",
+   "min_db": -77.0
+  },
+  {
+   "t0": 61.76,
+   "t1": 61.86,
+   "align_gap": 0.1,
+   "dur": 0.03,
+   "after": "guard",
+   "before": "both.",
+   "class": "MICRO",
+   "min_db": -73.9
+  },
+  {
+   "t0": 62.2,
+   "t1": 62.58,
+   "align_gap": 0.38,
+   "dur": 0.32,
+   "after": "both.",
+   "before": "Put",
+   "class": "NATURAL",
+   "min_db": -89.4
+  },
+  {
+   "t0": 63.78,
+   "t1": 63.88,
+   "align_gap": 0.1,
+   "dur": 0.02,
+   "after": "high",
+   "before": "post",
+   "class": "MICRO",
+   "min_db": -64.9
+  },
+  {
+   "t0": 64.18,
+   "t1": 64.36,
+   "align_gap": 0.18,
+   "dur": 0.15,
+   "after": "post",
+   "before": "behind",
+   "class": "MICRO",
+   "min_db": -86.8
+  },
+  {
+   "t0": 65.58,
+   "t1": 66.0,
+   "align_gap": 0.42,
+   "dur": 0.3,
+   "after": "defender.",
+   "before": "Fill",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 66.38,
+   "t1": 66.48,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "one",
+   "before": "corner",
+   "class": "MICRO",
+   "min_db": -42.2
+  },
+  {
+   "t0": 66.8,
+   "t1": 67.02,
+   "align_gap": 0.22,
+   "dur": 0.14,
+   "after": "corner",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -87.9
+  },
+  {
+   "t0": 67.98,
+   "t1": 68.1,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "player",
+   "before": "run",
+   "class": "MICRO",
+   "min_db": -33.6
+  },
+  {
+   "t0": 68.94,
+   "t1": 69.32,
+   "align_gap": 0.38,
+   "dur": 0.38,
+   "after": "baseline.",
+   "before": "Compare",
+   "class": "NATURAL",
+   "min_db": -90.6
+  },
+  {
+   "t0": 70.04,
+   "t1": 70.5,
+   "align_gap": 0.46,
+   "dur": 0.28,
+   "after": "that.",
+   "before": "Four",
+   "class": "NATURAL",
+   "min_db": -89.7
+  },
+  {
+   "t0": 71.06,
+   "t1": 71.16,
+   "align_gap": 0.1,
+   "dur": 0.05,
+   "after": "players",
+   "before": "bunched",
+   "class": "MICRO",
+   "min_db": -78.5
+  },
+  {
+   "t0": 71.8,
+   "t1": 71.92,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "one",
+   "before": "side,",
+   "class": "MICRO",
+   "min_db": -35.4
+  },
+  {
+   "t0": 72.2,
+   "t1": 72.48,
+   "align_gap": 0.28,
+   "dur": 0.2,
+   "after": "side,",
+   "before": "empty",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 72.72,
+   "t1": 72.82,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "empty",
+   "before": "corners.",
+   "class": "MICRO",
+   "min_db": -38.4
+  },
+  {
+   "t0": 73.24,
+   "t1": 73.64,
+   "align_gap": 0.4,
+   "dur": 0.27,
+   "after": "corners.",
+   "before": "One",
+   "class": "NATURAL",
+   "min_db": -89.0
+  },
+  {
+   "t0": 74.1,
+   "t1": 74.24,
+   "align_gap": 0.14,
+   "dur": 0.04,
+   "after": "wing",
+   "before": "guards",
+   "class": "MICRO",
+   "min_db": -81.8
+  },
+  {
+   "t0": 75.06,
+   "t1": 75.94,
+   "align_gap": 0.88,
+   "dur": 0.85,
+   "after": "them.",
+   "before": "Chapter",
+   "class": "LONG",
+   "min_db": -89.8
+  },
+  {
+   "t0": 76.6,
+   "t1": 77.02,
+   "align_gap": 0.42,
+   "dur": 0.31,
+   "after": "three:",
+   "before": "Manipulating",
+   "class": "NATURAL",
+   "min_db": -89.6
+  },
+  {
+   "t0": 78.64,
+   "t1": 79.28,
+   "align_gap": 0.64,
+   "dur": 0.59,
+   "after": "defender.",
+   "before": "Ball",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 80.02,
+   "t1": 80.14,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "one",
+   "before": "slot.",
+   "class": "MICRO",
+   "min_db": -37.5
+  },
+  {
+   "t0": 80.46,
+   "t1": 80.84,
+   "align_gap": 0.38,
+   "dur": 0.3,
+   "after": "slot.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 81.58,
+   "t1": 81.72,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "defender",
+   "before": "must",
+   "class": "MICRO",
+   "min_db": -24.2
+  },
+  {
+   "t0": 82.44,
+   "t1": 82.66,
+   "align_gap": 0.22,
+   "dur": 0.12,
+   "after": "up",
+   "before": "or",
+   "class": "MICRO",
+   "min_db": -89.6
+  },
+  {
+   "t0": 82.82,
+   "t1": 82.9,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "or",
+   "before": "give",
+   "class": "MICRO",
+   "min_db": -42.4
+  },
+  {
+   "t0": 83.72,
+   "t1": 84.1,
+   "align_gap": 0.38,
+   "dur": 0.3,
+   "after": "look.",
+   "before": "Pass",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 84.88,
+   "t1": 85.0,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "other",
+   "before": "slot.",
+   "class": "MICRO",
+   "min_db": -41.0
+  },
+  {
+   "t0": 85.3,
+   "t1": 85.6,
+   "align_gap": 0.3,
+   "dur": 0.26,
+   "after": "slot.",
+   "before": "He",
+   "class": "NATURAL",
+   "min_db": -89.7
+  },
+  {
+   "t0": 86.78,
+   "t1": 87.0,
+   "align_gap": 0.22,
+   "dur": 0.14,
+   "after": "across,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 88.78,
+   "t1": 89.22,
+   "align_gap": 0.44,
+   "dur": 0.36,
+   "after": "thinner.",
+   "before": "Change",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 90.0,
+   "t1": 90.38,
+   "align_gap": 0.38,
+   "dur": 0.3,
+   "after": "angle.",
+   "before": "Dribble",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 90.68,
+   "t1": 90.84,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "Dribble",
+   "before": "into",
+   "class": "MICRO",
+   "min_db": -49.8
+  },
+  {
+   "t0": 91.48,
+   "t1": 91.72,
+   "align_gap": 0.24,
+   "dur": 0.19,
+   "after": "gap,",
+   "before": "draw",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 91.9,
+   "t1": 92.04,
+   "align_gap": 0.14,
+   "dur": 0.02,
+   "after": "draw",
+   "before": "two",
+   "class": "MICRO",
+   "min_db": -68.5
+  },
+  {
+   "t0": 92.72,
+   "t1": 92.94,
+   "align_gap": 0.22,
+   "dur": 0.16,
+   "after": "defenders,",
+   "before": "then",
+   "class": "NATURAL",
+   "min_db": -89.9
+  },
+  {
+   "t0": 94.72,
+   "t1": 94.84,
+   "align_gap": 0.12,
+   "dur": 0.02,
+   "after": "high",
+   "before": "post.",
+   "class": "MICRO",
+   "min_db": -62.0
+  },
+  {
+   "t0": 95.2,
+   "t1": 96.16,
+   "align_gap": 0.96,
+   "dur": 0.88,
+   "after": "post.",
+   "before": "Chapter",
+   "class": "LONG",
+   "min_db": -90.2
+  },
+  {
+   "t0": 96.46,
+   "t1": 96.58,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "Chapter",
+   "before": "four:",
+   "class": "MICRO",
+   "min_db": -45.2
+  },
+  {
+   "t0": 96.82,
+   "t1": 97.18,
+   "align_gap": 0.36,
+   "dur": 0.25,
+   "after": "four:",
+   "before": "Attacking",
+   "class": "NATURAL",
+   "min_db": -90.6
+  },
+  {
+   "t0": 98.48,
+   "t1": 98.58,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "intermediate",
+   "before": "gaps.",
+   "class": "MICRO",
+   "min_db": -47.0
+  },
+  {
+   "t0": 98.96,
+   "t1": 99.58,
+   "align_gap": 0.62,
+   "dur": 0.52,
+   "after": "gaps.",
+   "before": "Reverse",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 100.38,
+   "t1": 100.5,
+   "align_gap": 0.12,
+   "dur": 0.05,
+   "after": "ball",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -81.9
+  },
+  {
+   "t0": 100.72,
+   "t1": 100.82,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "far",
+   "class": "MICRO",
+   "min_db": -45.6
+  },
+  {
+   "t0": 101.0,
+   "t1": 101.12,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "far",
+   "before": "slot",
+   "class": "MICRO",
+   "min_db": -37.5
+  },
+  {
+   "t0": 102.2,
+   "t1": 102.54,
+   "align_gap": 0.34,
+   "dur": 0.32,
+   "after": "gap.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 104.12,
+   "t1": 104.36,
+   "align_gap": 0.24,
+   "dur": 0.15,
+   "after": "away",
+   "before": "and",
+   "class": "DIGITAL_SILENCE",
+   "min_db": -90.5
+  },
+  {
+   "t0": 104.54,
+   "t1": 104.64,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "weak",
+   "class": "MICRO",
+   "min_db": -32.1
+  },
+  {
+   "t0": 106.22,
+   "t1": 106.64,
+   "align_gap": 0.42,
+   "dur": 0.34,
+   "after": "elbow.",
+   "before": "Arrive",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 107.74,
+   "t1": 107.84,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "pass",
+   "before": "leaves.",
+   "class": "MICRO",
+   "min_db": -42.9
+  },
+  {
+   "t0": 108.18,
+   "t1": 108.48,
+   "align_gap": 0.3,
+   "dur": 0.21,
+   "after": "leaves.",
+   "before": "Catch",
+   "class": "NATURAL",
+   "min_db": -87.2
+  },
+  {
+   "t0": 109.24,
+   "t1": 109.42,
+   "align_gap": 0.18,
+   "dur": 0.14,
+   "after": "move",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -88.3
+  },
+  {
+   "t0": 109.56,
+   "t1": 109.66,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "and",
+   "before": "face",
+   "class": "MICRO",
+   "min_db": -43.2
+  },
+  {
+   "t0": 110.56,
+   "t1": 110.66,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "your",
+   "before": "feet",
+   "class": "MICRO",
+   "min_db": -44.5
+  },
+  {
+   "t0": 110.84,
+   "t1": 110.94,
+   "align_gap": 0.1,
+   "dur": 0.01,
+   "after": "feet",
+   "before": "ready.",
+   "class": "MICRO",
+   "min_db": -42.0
+  },
+  {
+   "t0": 111.22,
+   "t1": 111.6,
+   "align_gap": 0.38,
+   "dur": 0.29,
+   "after": "ready.",
+   "before": "Then",
+   "class": "NATURAL",
+   "min_db": -89.4
+  },
+  {
+   "t0": 111.82,
+   "t1": 112.08,
+   "align_gap": 0.26,
+   "dur": 0.0,
+   "after": "Then",
+   "before": "read",
+   "class": "MICRO",
+   "min_db": -42.3
+  },
+  {
+   "t0": 113.42,
+   "t1": 113.78,
+   "align_gap": 0.36,
+   "dur": 0.27,
+   "after": "comes.",
+   "before": "If",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 114.62,
+   "t1": 114.98,
+   "align_gap": 0.36,
+   "dur": 0.18,
+   "after": "comes,",
+   "before": "shoot.",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 115.3,
+   "t1": 115.76,
+   "align_gap": 0.46,
+   "dur": 0.34,
+   "after": "shoot.",
+   "before": "If",
+   "class": "NATURAL",
+   "min_db": -90.6
+  },
+  {
+   "t0": 116.16,
+   "t1": 116.28,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "wing",
+   "before": "steps",
+   "class": "MICRO",
+   "min_db": -50.8
+  },
+  {
+   "t0": 116.54,
+   "t1": 116.64,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "steps",
+   "before": "up,",
+   "class": "MICRO",
+   "min_db": -21.6
+  },
+  {
+   "t0": 116.76,
+   "t1": 116.98,
+   "align_gap": 0.22,
+   "dur": 0.18,
+   "after": "up,",
+   "before": "the",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 118.18,
+   "t1": 118.28,
+   "align_gap": 0.1,
+   "dur": 0.01,
+   "after": "is",
+   "before": "open.",
+   "class": "MICRO",
+   "min_db": -55.8
+  },
+  {
+   "t0": 118.6,
+   "t1": 118.98,
+   "align_gap": 0.38,
+   "dur": 0.34,
+   "after": "open.",
+   "before": "If",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 120.1,
+   "t1": 120.2,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "steps",
+   "before": "up,",
+   "class": "MICRO",
+   "min_db": -23.6
+  },
+  {
+   "t0": 120.32,
+   "t1": 120.62,
+   "align_gap": 0.3,
+   "dur": 0.22,
+   "after": "up,",
+   "before": "drop",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 121.98,
+   "t1": 122.96,
+   "align_gap": 0.98,
+   "dur": 0.91,
+   "after": "block.",
+   "before": "Chapter",
+   "class": "LONG",
+   "min_db": -90.3
+  },
+  {
+   "t0": 123.24,
+   "t1": 123.36,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "Chapter",
+   "before": "five:",
+   "class": "MICRO",
+   "min_db": -43.8
+  },
+  {
+   "t0": 123.7,
+   "t1": 124.08,
+   "align_gap": 0.38,
+   "dur": 0.27,
+   "after": "five:",
+   "before": "Corner",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 124.62,
+   "t1": 124.72,
+   "align_gap": 0.1,
+   "dur": 0.02,
+   "after": "and",
+   "before": "baseline",
+   "class": "MICRO",
+   "min_db": -74.6
+  },
+  {
+   "t0": 125.86,
+   "t1": 126.58,
+   "align_gap": 0.72,
+   "dur": 0.69,
+   "after": "occupation.",
+   "before": "Ball",
+   "class": "NATURAL",
+   "min_db": -91.0
+  },
+  {
+   "t0": 127.44,
+   "t1": 127.8,
+   "align_gap": 0.36,
+   "dur": 0.31,
+   "after": "corner.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -89.8
+  },
+  {
+   "t0": 127.88,
+   "t1": 127.98,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "The",
+   "before": "wing",
+   "class": "MICRO",
+   "min_db": -26.6
+  },
+  {
+   "t0": 128.74,
+   "t1": 128.96,
+   "align_gap": 0.22,
+   "dur": 0.09,
+   "after": "run",
+   "before": "all",
+   "class": "MICRO",
+   "min_db": -83.2
+  },
+  {
+   "t0": 129.38,
+   "t1": 129.479,
+   "align_gap": 0.099,
+   "dur": 0.0,
+   "after": "way",
+   "before": "down",
+   "class": "MICRO",
+   "min_db": -38.2
+  },
+  {
+   "t0": 129.78,
+   "t1": 129.979,
+   "align_gap": 0.199,
+   "dur": 0.15,
+   "after": "down",
+   "before": "and",
+   "class": "DIGITAL_SILENCE",
+   "min_db": -89.4
+  },
+  {
+   "t0": 132.02,
+   "t1": 132.38,
+   "align_gap": 0.36,
+   "dur": 0.3,
+   "after": "wing.",
+   "before": "A",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 132.42,
+   "t1": 132.56,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "A",
+   "before": "long",
+   "class": "MICRO",
+   "min_db": -24.9
+  },
+  {
+   "t0": 132.76,
+   "t1": 132.86,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "long",
+   "before": "trip",
+   "class": "MICRO",
+   "min_db": -38.0
+  },
+  {
+   "t0": 133.28,
+   "t1": 133.36,
+   "align_gap": 0.08,
+   "dur": 0.01,
+   "after": "for",
+   "before": "two",
+   "class": "MICRO",
+   "min_db": -44.3
+  },
+  {
+   "t0": 133.5,
+   "t1": 133.58,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "two",
+   "before": "players.",
+   "class": "MICRO",
+   "min_db": -49.5
+  },
+  {
+   "t0": 134.0,
+   "t1": 134.44,
+   "align_gap": 0.44,
+   "dur": 0.36,
+   "after": "players.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 135.2,
+   "t1": 135.28,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "stay",
+   "before": "home,",
+   "class": "MICRO",
+   "min_db": -32.6
+  },
+  {
+   "t0": 135.52,
+   "t1": 135.82,
+   "align_gap": 0.3,
+   "dur": 0.18,
+   "after": "home,",
+   "before": "so",
+   "class": "NATURAL",
+   "min_db": -88.0
+  },
+  {
+   "t0": 136.76,
+   "t1": 136.86,
+   "align_gap": 0.1,
+   "dur": 0.04,
+   "after": "them",
+   "before": "two",
+   "class": "MICRO",
+   "min_db": -52.6
+  },
+  {
+   "t0": 137.04,
+   "t1": 137.12,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "two",
+   "before": "problems.",
+   "class": "MICRO",
+   "min_db": -47.2
+  },
+  {
+   "t0": 137.62,
+   "t1": 137.98,
+   "align_gap": 0.36,
+   "dur": 0.29,
+   "after": "problems.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 138.04,
+   "t1": 138.12,
+   "align_gap": 0.08,
+   "dur": 0.01,
+   "after": "The",
+   "before": "baseline",
+   "class": "MICRO",
+   "min_db": -58.5
+  },
+  {
+   "t0": 139.78,
+   "t1": 139.88,
+   "align_gap": 0.1,
+   "dur": 0.01,
+   "after": "short",
+   "before": "corner",
+   "class": "MICRO",
+   "min_db": -53.7
+  },
+  {
+   "t0": 140.18,
+   "t1": 140.42,
+   "align_gap": 0.24,
+   "dur": 0.17,
+   "after": "corner",
+   "before": "and",
+   "class": "DIGITAL_SILENCE",
+   "min_db": -90.3
+  },
+  {
+   "t0": 140.64,
+   "t1": 140.72,
+   "align_gap": 0.08,
+   "dur": 0.06,
+   "after": "the",
+   "before": "post",
+   "class": "MICRO",
+   "min_db": -81.3
+  },
+  {
+   "t0": 141.08,
+   "t1": 141.22,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "post",
+   "before": "seals",
+   "class": "MICRO",
+   "min_db": -34.7
+  },
+  {
+   "t0": 142.1,
+   "t1": 142.52,
+   "align_gap": 0.42,
+   "dur": 0.33,
+   "after": "block.",
+   "before": "If",
+   "class": "NATURAL",
+   "min_db": -90.6
+  },
+  {
+   "t0": 142.72,
+   "t1": 142.82,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "low",
+   "class": "MICRO",
+   "min_db": -23.2
+  },
+  {
+   "t0": 143.02,
+   "t1": 143.14,
+   "align_gap": 0.12,
+   "dur": 0.01,
+   "after": "low",
+   "before": "stays",
+   "class": "MICRO",
+   "min_db": -44.5
+  },
+  {
+   "t0": 144.02,
+   "t1": 144.28,
+   "align_gap": 0.26,
+   "dur": 0.19,
+   "after": "post,",
+   "before": "the",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 144.38,
+   "t1": 144.46,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "short",
+   "class": "MICRO",
+   "min_db": -31.1
+  },
+  {
+   "t0": 145.0,
+   "t1": 145.12,
+   "align_gap": 0.12,
+   "dur": 0.04,
+   "after": "corner",
+   "before": "catches",
+   "class": "MICRO",
+   "min_db": -75.1
+  },
+  {
+   "t0": 145.54,
+   "t1": 145.62,
+   "align_gap": 0.08,
+   "dur": 0.02,
+   "after": "catches",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -62.3
+  },
+  {
+   "t0": 145.72,
+   "t1": 145.84,
+   "align_gap": 0.12,
+   "dur": 0.02,
+   "after": "and",
+   "before": "scores.",
+   "class": "MICRO",
+   "min_db": -34.0
+  },
+  {
+   "t0": 146.3,
+   "t1": 146.62,
+   "align_gap": 0.32,
+   "dur": 0.28,
+   "after": "scores.",
+   "before": "And",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 148.02,
+   "t1": 148.12,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "wing,",
+   "class": "MICRO",
+   "min_db": -31.1
+  },
+  {
+   "t0": 148.36,
+   "t1": 148.62,
+   "align_gap": 0.26,
+   "dur": 0.18,
+   "after": "wing,",
+   "before": "the",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 148.7,
+   "t1": 148.78,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "high",
+   "class": "MICRO",
+   "min_db": -33.8
+  },
+  {
+   "t0": 148.94,
+   "t1": 149.04,
+   "align_gap": 0.1,
+   "dur": 0.01,
+   "after": "high",
+   "before": "post",
+   "class": "MICRO",
+   "min_db": -58.1
+  },
+  {
+   "t0": 150.04,
+   "t1": 150.42,
+   "align_gap": 0.38,
+   "dur": 0.27,
+   "after": "empty.",
+   "before": "Flash,",
+   "class": "NATURAL",
+   "min_db": -89.6
+  },
+  {
+   "t0": 150.72,
+   "t1": 151.02,
+   "align_gap": 0.3,
+   "dur": 0.18,
+   "after": "Flash,",
+   "before": "catch,",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 151.28,
+   "t1": 151.54,
+   "align_gap": 0.26,
+   "dur": 0.17,
+   "after": "catch,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -89.9
+  },
+  {
+   "t0": 151.64,
+   "t1": 151.72,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "and",
+   "before": "look",
+   "class": "MICRO",
+   "min_db": -23.1
+  },
+  {
+   "t0": 152.54,
+   "t1": 152.64,
+   "align_gap": 0.1,
+   "dur": 0.01,
+   "after": "high-low",
+   "before": "pass",
+   "class": "MICRO",
+   "min_db": -64.8
+  },
+  {
+   "t0": 153.42,
+   "t1": 153.52,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "weak",
+   "before": "side",
+   "class": "MICRO",
+   "min_db": -35.8
+  },
+  {
+   "t0": 154.1,
+   "t1": 155.08,
+   "align_gap": 0.98,
+   "dur": 0.91,
+   "after": "block.",
+   "before": "Chapter",
+   "class": "LONG",
+   "min_db": -90.3
+  },
+  {
+   "t0": 155.38,
+   "t1": 155.5,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "Chapter",
+   "before": "six:",
+   "class": "MICRO",
+   "min_db": -34.6
+  },
+  {
+   "t0": 155.84,
+   "t1": 156.24,
+   "align_gap": 0.4,
+   "dur": 0.25,
+   "after": "six:",
+   "before": "High",
+   "class": "NATURAL",
+   "min_db": -89.2
+  },
+  {
+   "t0": 156.4,
+   "t1": 156.52,
+   "align_gap": 0.12,
+   "dur": 0.02,
+   "after": "High",
+   "before": "post",
+   "class": "MICRO",
+   "min_db": -66.0
+  },
+  {
+   "t0": 157.42,
+   "t1": 157.76,
+   "align_gap": 0.34,
+   "dur": 0.19,
+   "after": "decisions.",
+   "before": "Catch",
+   "class": "NATURAL",
+   "min_db": -86.5
+  },
+  {
+   "t0": 158.46,
+   "t1": 158.58,
+   "align_gap": 0.12,
+   "dur": 0.01,
+   "after": "high",
+   "before": "post,",
+   "class": "MICRO",
+   "min_db": -60.5
+  },
+  {
+   "t0": 158.9,
+   "t1": 159.2,
+   "align_gap": 0.3,
+   "dur": 0.16,
+   "after": "post,",
+   "before": "turn,",
+   "class": "NATURAL",
+   "min_db": -84.0
+  },
+  {
+   "t0": 159.52,
+   "t1": 159.76,
+   "align_gap": 0.24,
+   "dur": 0.12,
+   "after": "turn,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -80.2
+  },
+  {
+   "t0": 159.84,
+   "t1": 160.0,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "and",
+   "before": "face.",
+   "class": "MICRO",
+   "min_db": -40.2
+  },
+  {
+   "t0": 160.34,
+   "t1": 160.86,
+   "align_gap": 0.52,
+   "dur": 0.32,
+   "after": "face.",
+   "before": "Now",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 161.1,
+   "t1": 161.28,
+   "align_gap": 0.18,
+   "dur": 0.0,
+   "after": "Now",
+   "before": "read",
+   "class": "MICRO",
+   "min_db": -35.8
+  },
+  {
+   "t0": 162.16,
+   "t1": 162.62,
+   "align_gap": 0.46,
+   "dur": 0.33,
+   "after": "defense.",
+   "before": "If",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 163.54,
+   "t1": 163.64,
+   "align_gap": 0.1,
+   "dur": 0.01,
+   "after": "defender",
+   "before": "stays",
+   "class": "MICRO",
+   "min_db": -44.5
+  },
+  {
+   "t0": 164.56,
+   "t1": 164.88,
+   "align_gap": 0.32,
+   "dur": 0.19,
+   "after": "you,",
+   "before": "take",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 165.52,
+   "t1": 165.64,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "open",
+   "before": "shot",
+   "class": "MICRO",
+   "min_db": -30.7
+  },
+  {
+   "t0": 166.92,
+   "t1": 167.26,
+   "align_gap": 0.34,
+   "dur": 0.3,
+   "after": "line.",
+   "before": "If",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 167.42,
+   "t1": 167.54,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "a",
+   "before": "low",
+   "class": "MICRO",
+   "min_db": -21.5
+  },
+  {
+   "t0": 168.16,
+   "t1": 168.28,
+   "align_gap": 0.12,
+   "dur": 0.01,
+   "after": "defender",
+   "before": "steps",
+   "class": "MICRO",
+   "min_db": -55.2
+  },
+  {
+   "t0": 168.56,
+   "t1": 168.66,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "steps",
+   "before": "up,",
+   "class": "MICRO",
+   "min_db": -19.0
+  },
+  {
+   "t0": 168.82,
+   "t1": 169.1,
+   "align_gap": 0.28,
+   "dur": 0.22,
+   "after": "up,",
+   "before": "the",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 169.5,
+   "t1": 169.6,
+   "align_gap": 0.1,
+   "dur": 0.03,
+   "after": "bounce",
+   "before": "pass",
+   "class": "MICRO",
+   "min_db": -62.3
+  },
+  {
+   "t0": 169.88,
+   "t1": 169.96,
+   "align_gap": 0.08,
+   "dur": 0.04,
+   "after": "pass",
+   "before": "goes",
+   "class": "MICRO",
+   "min_db": -69.8
+  },
+  {
+   "t0": 170.42,
+   "t1": 170.52,
+   "align_gap": 0.1,
+   "dur": 0.02,
+   "after": "the",
+   "before": "block",
+   "class": "MICRO",
+   "min_db": -66.6
+  },
+  {
+   "t0": 170.76,
+   "t1": 170.84,
+   "align_gap": 0.08,
+   "dur": 0.03,
+   "after": "block",
+   "before": "behind",
+   "class": "MICRO",
+   "min_db": -69.9
+  },
+  {
+   "t0": 171.52,
+   "t1": 171.84,
+   "align_gap": 0.32,
+   "dur": 0.26,
+   "after": "him.",
+   "before": "If",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 172.02,
+   "t1": 172.12,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "wing",
+   "class": "MICRO",
+   "min_db": -26.3
+  },
+  {
+   "t0": 172.36,
+   "t1": 172.46,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "wing",
+   "before": "pinches",
+   "class": "MICRO",
+   "min_db": -51.0
+  },
+  {
+   "t0": 172.82,
+   "t1": 172.9,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "pinches",
+   "before": "in,",
+   "class": "MICRO",
+   "min_db": -22.3
+  },
+  {
+   "t0": 173.06,
+   "t1": 173.36,
+   "align_gap": 0.3,
+   "dur": 0.18,
+   "after": "in,",
+   "before": "kick",
+   "class": "NATURAL",
+   "min_db": -89.6
+  },
+  {
+   "t0": 174.5,
+   "t1": 174.8,
+   "align_gap": 0.3,
+   "dur": 0.25,
+   "after": "corner.",
+   "before": "And",
+   "class": "NATURAL",
+   "min_db": -90.7
+  },
+  {
+   "t0": 175.14,
+   "t1": 175.22,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "weak",
+   "class": "MICRO",
+   "min_db": -29.1
+  },
+  {
+   "t0": 175.4,
+   "t1": 175.5,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "weak",
+   "before": "side",
+   "class": "MICRO",
+   "min_db": -34.8
+  },
+  {
+   "t0": 175.76,
+   "t1": 175.88,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "side",
+   "before": "sinks,",
+   "class": "MICRO",
+   "min_db": -35.0
+  },
+  {
+   "t0": 176.22,
+   "t1": 176.56,
+   "align_gap": 0.34,
+   "dur": 0.22,
+   "after": "sinks,",
+   "before": "reverse",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 177.72,
+   "t1": 177.8,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "far",
+   "class": "MICRO",
+   "min_db": -43.4
+  },
+  {
+   "t0": 178.0,
+   "t1": 178.14,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "far",
+   "before": "slot.",
+   "class": "MICRO",
+   "min_db": -34.2
+  },
+  {
+   "t0": 178.5,
+   "t1": 179.14,
+   "align_gap": 0.64,
+   "dur": 0.56,
+   "after": "slot.",
+   "before": "Chapter",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 179.5,
+   "t1": 179.64,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "Chapter",
+   "before": "seven:",
+   "class": "MICRO",
+   "min_db": -35.4
+  },
+  {
+   "t0": 179.96,
+   "t1": 180.42,
+   "align_gap": 0.46,
+   "dur": 0.36,
+   "after": "seven:",
+   "before": "Manipulating",
+   "class": "LONG",
+   "min_db": -90.1
+  },
+  {
+   "t0": 181.2,
+   "t1": 181.28,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "Manipulating",
+   "before": "defensive",
+   "class": "MICRO",
+   "min_db": -39.4
+  },
+  {
+   "t0": 182.64,
+   "t1": 183.22,
+   "align_gap": 0.58,
+   "dur": 0.43,
+   "after": "rotations.",
+   "before": "Overload",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 183.72,
+   "t1": 183.88,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "Overload",
+   "before": "one",
+   "class": "MICRO",
+   "min_db": -32.3
+  },
+  {
+   "t0": 184.04,
+   "t1": 184.18,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "one",
+   "before": "side.",
+   "class": "MICRO",
+   "min_db": -36.9
+  },
+  {
+   "t0": 184.54,
+   "t1": 185.02,
+   "align_gap": 0.48,
+   "dur": 0.29,
+   "after": "side.",
+   "before": "Slot,",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 185.34,
+   "t1": 185.78,
+   "align_gap": 0.44,
+   "dur": 0.23,
+   "after": "Slot,",
+   "before": "wing,",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 186.06,
+   "t1": 186.44,
+   "align_gap": 0.38,
+   "dur": 0.23,
+   "after": "wing,",
+   "before": "corner,",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 186.82,
+   "t1": 187.06,
+   "align_gap": 0.24,
+   "dur": 0.13,
+   "after": "corner,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -88.4
+  },
+  {
+   "t0": 187.16,
+   "t1": 187.28,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "and",
+   "before": "short",
+   "class": "MICRO",
+   "min_db": -31.6
+  },
+  {
+   "t0": 187.92,
+   "t1": 188.34,
+   "align_gap": 0.42,
+   "dur": 0.35,
+   "after": "corner.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -89.6
+  },
+  {
+   "t0": 188.44,
+   "t1": 188.52,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "The",
+   "before": "whole",
+   "class": "MICRO",
+   "min_db": -33.0
+  },
+  {
+   "t0": 188.76,
+   "t1": 188.9,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "whole",
+   "before": "zone",
+   "class": "MICRO",
+   "min_db": -30.1
+  },
+  {
+   "t0": 189.2,
+   "t1": 189.36,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "zone",
+   "before": "shifts",
+   "class": "MICRO",
+   "min_db": -28.8
+  },
+  {
+   "t0": 189.7,
+   "t1": 189.78,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "shifts",
+   "before": "toward",
+   "class": "MICRO",
+   "min_db": -51.9
+  },
+  {
+   "t0": 190.54,
+   "t1": 190.84,
+   "align_gap": 0.3,
+   "dur": 0.26,
+   "after": "ball.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 191.16,
+   "t1": 191.24,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "weak",
+   "before": "side",
+   "class": "MICRO",
+   "min_db": -34.1
+  },
+  {
+   "t0": 191.5,
+   "t1": 191.6,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "side",
+   "before": "wing",
+   "class": "MICRO",
+   "min_db": -28.8
+  },
+  {
+   "t0": 191.84,
+   "t1": 192.04,
+   "align_gap": 0.2,
+   "dur": 0.0,
+   "after": "wing",
+   "before": "sinks",
+   "class": "MICRO",
+   "min_db": -33.4
+  },
+  {
+   "t0": 192.62,
+   "t1": 192.72,
+   "align_gap": 0.1,
+   "dur": 0.02,
+   "after": "the",
+   "before": "paint.",
+   "class": "MICRO",
+   "min_db": -66.8
+  },
+  {
+   "t0": 193.04,
+   "t1": 193.42,
+   "align_gap": 0.38,
+   "dur": 0.18,
+   "after": "paint.",
+   "before": "That",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 195.1,
+   "t1": 195.48,
+   "align_gap": 0.38,
+   "dur": 0.23,
+   "after": "attack.",
+   "before": "Swing",
+   "class": "NATURAL",
+   "min_db": -88.8
+  },
+  {
+   "t0": 196.02,
+   "t1": 196.16,
+   "align_gap": 0.14,
+   "dur": 0.02,
+   "after": "ball",
+   "before": "back,",
+   "class": "MICRO",
+   "min_db": -68.9
+  },
+  {
+   "t0": 196.44,
+   "t1": 196.68,
+   "align_gap": 0.24,
+   "dur": 0.17,
+   "after": "back,",
+   "before": "then",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 196.8,
+   "t1": 196.98,
+   "align_gap": 0.18,
+   "dur": 0.02,
+   "after": "then",
+   "before": "skip",
+   "class": "MICRO",
+   "min_db": -34.1
+  },
+  {
+   "t0": 198.0,
+   "t1": 198.34,
+   "align_gap": 0.34,
+   "dur": 0.21,
+   "after": "top.",
+   "before": "Now",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 198.74,
+   "t1": 198.84,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "that",
+   "before": "wing",
+   "class": "MICRO",
+   "min_db": -33.0
+  },
+  {
+   "t0": 199.34,
+   "t1": 199.5,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "a",
+   "before": "long",
+   "class": "MICRO",
+   "min_db": -25.2
+  },
+  {
+   "t0": 199.72,
+   "t1": 199.82,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "long",
+   "before": "closeout",
+   "class": "MICRO",
+   "min_db": -34.7
+  },
+  {
+   "t0": 200.38,
+   "t1": 200.54,
+   "align_gap": 0.16,
+   "dur": 0.1,
+   "after": "closeout",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -88.2
+  },
+  {
+   "t0": 201.18,
+   "t1": 201.3,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "shooter",
+   "before": "is",
+   "class": "MICRO",
+   "min_db": -46.8
+  },
+  {
+   "t0": 201.44,
+   "t1": 201.52,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "is",
+   "before": "set.",
+   "class": "MICRO",
+   "min_db": -35.4
+  },
+  {
+   "t0": 201.8,
+   "t1": 202.12,
+   "align_gap": 0.32,
+   "dur": 0.25,
+   "after": "set.",
+   "before": "Attack",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 204.24,
+   "t1": 204.6,
+   "align_gap": 0.36,
+   "dur": 0.14,
+   "after": "leaves,",
+   "before": "not",
+   "class": "NATURAL",
+   "min_db": -89.6
+  },
+  {
+   "t0": 205.44,
+   "t1": 205.74,
+   "align_gap": 0.3,
+   "dur": 0.22,
+   "after": "defender.",
+   "before": "Passing",
+   "class": "NATURAL",
+   "min_db": -89.9
+  },
+  {
+   "t0": 207.12,
+   "t1": 207.32,
+   "align_gap": 0.2,
+   "dur": 0.08,
+   "after": "outside",
+   "before": "only",
+   "class": "MICRO",
+   "min_db": -87.2
+  },
+  {
+   "t0": 207.98,
+   "t1": 208.06,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "zone",
+   "class": "MICRO",
+   "min_db": -32.8
+  },
+  {
+   "t0": 208.84,
+   "t1": 209.48,
+   "align_gap": 0.64,
+   "dur": 0.56,
+   "after": "recover.",
+   "before": "Chapter",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 209.82,
+   "t1": 209.94,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "Chapter",
+   "before": "eight:",
+   "class": "MICRO",
+   "min_db": -38.6
+  },
+  {
+   "t0": 210.18,
+   "t1": 210.62,
+   "align_gap": 0.44,
+   "dur": 0.28,
+   "after": "eight:",
+   "before": "Common",
+   "class": "NATURAL",
+   "min_db": -90.6
+  },
+  {
+   "t0": 211.54,
+   "t1": 212.02,
+   "align_gap": 0.48,
+   "dur": 0.38,
+   "after": "mistakes.",
+   "before": "Mistake",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 212.44,
+   "t1": 212.56,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "Mistake",
+   "before": "one:",
+   "class": "MICRO",
+   "min_db": -30.9
+  },
+  {
+   "t0": 212.8,
+   "t1": 213.28,
+   "align_gap": 0.48,
+   "dur": 0.28,
+   "after": "one:",
+   "before": "Standing",
+   "class": "NATURAL",
+   "min_db": -87.2
+  },
+  {
+   "t0": 213.68,
+   "t1": 213.88,
+   "align_gap": 0.2,
+   "dur": 0.03,
+   "after": "Standing",
+   "before": "still.",
+   "class": "MICRO",
+   "min_db": -63.3
+  },
+  {
+   "t0": 214.16,
+   "t1": 214.52,
+   "align_gap": 0.36,
+   "dur": 0.3,
+   "after": "still.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 214.6,
+   "t1": 214.7,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "The",
+   "before": "zone",
+   "class": "MICRO",
+   "min_db": -30.6
+  },
+  {
+   "t0": 215.04,
+   "t1": 215.24,
+   "align_gap": 0.2,
+   "dur": 0.0,
+   "after": "zone",
+   "before": "simply",
+   "class": "MICRO",
+   "min_db": -36.1
+  },
+  {
+   "t0": 215.56,
+   "t1": 215.72,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "simply",
+   "before": "waits.",
+   "class": "MICRO",
+   "min_db": -30.1
+  },
+  {
+   "t0": 216.1,
+   "t1": 216.44,
+   "align_gap": 0.34,
+   "dur": 0.23,
+   "after": "waits.",
+   "before": "Instead,",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 216.94,
+   "t1": 217.32,
+   "align_gap": 0.38,
+   "dur": 0.17,
+   "after": "Instead,",
+   "before": "move",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 217.58,
+   "t1": 217.68,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "move",
+   "before": "on",
+   "class": "MICRO",
+   "min_db": -21.0
+  },
+  {
+   "t0": 217.94,
+   "t1": 218.02,
+   "align_gap": 0.08,
+   "dur": 0.05,
+   "after": "on",
+   "before": "every",
+   "class": "MICRO",
+   "min_db": -38.3
+  },
+  {
+   "t0": 218.28,
+   "t1": 218.42,
+   "align_gap": 0.14,
+   "dur": 0.02,
+   "after": "every",
+   "before": "pass",
+   "class": "MICRO",
+   "min_db": -60.6
+  },
+  {
+   "t0": 218.78,
+   "t1": 218.94,
+   "align_gap": 0.16,
+   "dur": 0.1,
+   "after": "pass",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -89.0
+  },
+  {
+   "t0": 219.64,
+   "t1": 219.72,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "defense",
+   "before": "has",
+   "class": "MICRO",
+   "min_db": -33.9
+  },
+  {
+   "t0": 220.5,
+   "t1": 220.94,
+   "align_gap": 0.44,
+   "dur": 0.37,
+   "after": "react.",
+   "before": "Mistake",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 221.34,
+   "t1": 221.48,
+   "align_gap": 0.14,
+   "dur": 0.03,
+   "after": "Mistake",
+   "before": "two:",
+   "class": "MICRO",
+   "min_db": -70.5
+  },
+  {
+   "t0": 221.74,
+   "t1": 222.12,
+   "align_gap": 0.38,
+   "dur": 0.28,
+   "after": "two:",
+   "before": "Empty",
+   "class": "NATURAL",
+   "min_db": -90.6
+  },
+  {
+   "t0": 222.42,
+   "t1": 222.54,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "Empty",
+   "before": "corners.",
+   "class": "MICRO",
+   "min_db": -53.6
+  },
+  {
+   "t0": 223.04,
+   "t1": 223.46,
+   "align_gap": 0.42,
+   "dur": 0.25,
+   "after": "corners.",
+   "before": "One",
+   "class": "NATURAL",
+   "min_db": -90.1
+  },
+  {
+   "t0": 223.62,
+   "t1": 223.74,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "One",
+   "before": "wing",
+   "class": "MICRO",
+   "min_db": -23.7
+  },
+  {
+   "t0": 223.96,
+   "t1": 224.06,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "wing",
+   "before": "guards",
+   "class": "MICRO",
+   "min_db": -38.2
+  },
+  {
+   "t0": 224.42,
+   "t1": 224.5,
+   "align_gap": 0.08,
+   "dur": 0.05,
+   "after": "guards",
+   "before": "two",
+   "class": "MICRO",
+   "min_db": -45.8
+  },
+  {
+   "t0": 224.68,
+   "t1": 224.78,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "two",
+   "before": "players.",
+   "class": "MICRO",
+   "min_db": -50.6
+  },
+  {
+   "t0": 225.22,
+   "t1": 225.6,
+   "align_gap": 0.38,
+   "dur": 0.17,
+   "after": "players.",
+   "before": "Fill",
+   "class": "NATURAL",
+   "min_db": -89.2
+  },
+  {
+   "t0": 226.3,
+   "t1": 226.54,
+   "align_gap": 0.24,
+   "dur": 0.14,
+   "after": "corner",
+   "before": "and",
+   "class": "DIGITAL_SILENCE",
+   "min_db": -87.9
+  },
+  {
+   "t0": 226.72,
+   "t1": 226.84,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "the",
+   "before": "wing",
+   "class": "MICRO",
+   "min_db": -29.5
+  },
+  {
+   "t0": 227.46,
+   "t1": 227.56,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "to",
+   "before": "run.",
+   "class": "MICRO",
+   "min_db": -27.9
+  },
+  {
+   "t0": 227.84,
+   "t1": 228.26,
+   "align_gap": 0.42,
+   "dur": 0.43,
+   "after": "run.",
+   "before": "Mistake",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 229.1,
+   "t1": 229.48,
+   "align_gap": 0.38,
+   "dur": 0.29,
+   "after": "three:",
+   "before": "Passing",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 231.0,
+   "t1": 231.28,
+   "align_gap": 0.28,
+   "dur": 0.23,
+   "after": "outside.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 231.36,
+   "t1": 231.48,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "The",
+   "before": "zone",
+   "class": "MICRO",
+   "min_db": -29.9
+  },
+  {
+   "t0": 232.22,
+   "t1": 232.44,
+   "align_gap": 0.22,
+   "dur": 0.08,
+   "after": "arrives",
+   "before": "every",
+   "class": "MICRO",
+   "min_db": -86.7
+  },
+  {
+   "t0": 232.72,
+   "t1": 232.82,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "every",
+   "before": "time.",
+   "class": "MICRO",
+   "min_db": -41.9
+  },
+  {
+   "t0": 233.14,
+   "t1": 233.44,
+   "align_gap": 0.3,
+   "dur": 0.24,
+   "after": "time.",
+   "before": "Get",
+   "class": "NATURAL",
+   "min_db": -89.9
+  },
+  {
+   "t0": 235.28,
+   "t1": 235.7,
+   "align_gap": 0.42,
+   "dur": 0.38,
+   "after": "instead.",
+   "before": "Mistake",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 236.12,
+   "t1": 236.26,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "Mistake",
+   "before": "four:",
+   "class": "MICRO",
+   "min_db": -45.0
+  },
+  {
+   "t0": 236.54,
+   "t1": 236.98,
+   "align_gap": 0.44,
+   "dur": 0.26,
+   "after": "four:",
+   "before": "Forcing",
+   "class": "NATURAL",
+   "min_db": -89.8
+  },
+  {
+   "t0": 237.78,
+   "t1": 237.88,
+   "align_gap": 0.1,
+   "dur": 0.02,
+   "after": "high",
+   "before": "post",
+   "class": "MICRO",
+   "min_db": -63.6
+  },
+  {
+   "t0": 238.58,
+   "t1": 238.92,
+   "align_gap": 0.34,
+   "dur": 0.22,
+   "after": "entry.",
+   "before": "Three",
+   "class": "NATURAL",
+   "min_db": -87.8
+  },
+  {
+   "t0": 239.16,
+   "t1": 239.24,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "Three",
+   "before": "defenders",
+   "class": "MICRO",
+   "min_db": -26.7
+  },
+  {
+   "t0": 239.76,
+   "t1": 239.86,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "defenders",
+   "before": "collapse.",
+   "class": "MICRO",
+   "min_db": -53.3
+  },
+  {
+   "t0": 240.36,
+   "t1": 240.76,
+   "align_gap": 0.4,
+   "dur": 0.18,
+   "after": "collapse.",
+   "before": "Swing",
+   "class": "NATURAL",
+   "min_db": -88.9
+  },
+  {
+   "t0": 241.32,
+   "t1": 241.46,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "ball",
+   "before": "first",
+   "class": "MICRO",
+   "min_db": -43.4
+  },
+  {
+   "t0": 241.86,
+   "t1": 242.06,
+   "align_gap": 0.2,
+   "dur": 0.13,
+   "after": "first",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -90.2
+  },
+  {
+   "t0": 242.26,
+   "t1": 242.34,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "lane",
+   "class": "MICRO",
+   "min_db": -26.2
+  },
+  {
+   "t0": 242.6,
+   "t1": 242.74,
+   "align_gap": 0.14,
+   "dur": 0.02,
+   "after": "lane",
+   "before": "opens.",
+   "class": "MICRO",
+   "min_db": -63.2
+  },
+  {
+   "t0": 243.18,
+   "t1": 243.64,
+   "align_gap": 0.46,
+   "dur": 0.39,
+   "after": "opens.",
+   "before": "Mistake",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 244.06,
+   "t1": 244.2,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "Mistake",
+   "before": "five:",
+   "class": "MICRO",
+   "min_db": -42.8
+  },
+  {
+   "t0": 244.56,
+   "t1": 244.92,
+   "align_gap": 0.36,
+   "dur": 0.21,
+   "after": "five:",
+   "before": "Two",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 245.06,
+   "t1": 245.16,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "Two",
+   "before": "players",
+   "class": "MICRO",
+   "min_db": -48.5
+  },
+  {
+   "t0": 246.2,
+   "t1": 246.28,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "same",
+   "before": "baseline",
+   "class": "MICRO",
+   "min_db": -42.0
+  },
+  {
+   "t0": 247.16,
+   "t1": 247.5,
+   "align_gap": 0.34,
+   "dur": 0.22,
+   "after": "spot.",
+   "before": "One",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 248.14,
+   "t1": 248.28,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "defender",
+   "before": "guards",
+   "class": "MICRO",
+   "min_db": -51.0
+  },
+  {
+   "t0": 248.56,
+   "t1": 248.7,
+   "align_gap": 0.14,
+   "dur": 0.07,
+   "after": "guards",
+   "before": "both,",
+   "class": "MICRO",
+   "min_db": -84.8
+  },
+  {
+   "t0": 249.0,
+   "t1": 249.36,
+   "align_gap": 0.36,
+   "dur": 0.19,
+   "after": "both,",
+   "before": "one",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 249.92,
+   "t1": 250.02,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "short",
+   "before": "corner,",
+   "class": "MICRO",
+   "min_db": -47.6
+  },
+  {
+   "t0": 250.32,
+   "t1": 250.68,
+   "align_gap": 0.36,
+   "dur": 0.17,
+   "after": "corner,",
+   "before": "one",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 251.44,
+   "t1": 251.86,
+   "align_gap": 0.42,
+   "dur": 0.38,
+   "after": "post.",
+   "before": "Mistake",
+   "class": "NATURAL",
+   "min_db": -90.6
+  },
+  {
+   "t0": 252.28,
+   "t1": 252.44,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "Mistake",
+   "before": "six:",
+   "class": "MICRO",
+   "min_db": -35.9
+  },
+  {
+   "t0": 252.78,
+   "t1": 253.12,
+   "align_gap": 0.34,
+   "dur": 0.22,
+   "after": "six:",
+   "before": "Ignoring",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 253.8,
+   "t1": 253.9,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "weak",
+   "class": "MICRO",
+   "min_db": -29.3
+  },
+  {
+   "t0": 254.08,
+   "t1": 254.18,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "weak",
+   "before": "side.",
+   "class": "MICRO",
+   "min_db": -36.0
+  },
+  {
+   "t0": 254.54,
+   "t1": 254.82,
+   "align_gap": 0.28,
+   "dur": 0.24,
+   "after": "side.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 254.88,
+   "t1": 254.98,
+   "align_gap": 0.1,
+   "dur": 0.01,
+   "after": "The",
+   "before": "ball",
+   "class": "MICRO",
+   "min_db": -62.4
+  },
+  {
+   "t0": 255.24,
+   "t1": 255.44,
+   "align_gap": 0.2,
+   "dur": 0.03,
+   "after": "ball",
+   "before": "stays",
+   "class": "MICRO",
+   "min_db": -60.5
+  },
+  {
+   "t0": 256.8,
+   "t1": 257.1,
+   "align_gap": 0.3,
+   "dur": 0.19,
+   "after": "is.",
+   "before": "Look",
+   "class": "NATURAL",
+   "min_db": -89.9
+  },
+  {
+   "t0": 257.279,
+   "t1": 257.459,
+   "align_gap": 0.18,
+   "dur": 0.1,
+   "after": "Look",
+   "before": "opposite",
+   "class": "MICRO",
+   "min_db": -90.4
+  },
+  {
+   "t0": 257.92,
+   "t1": 258.06,
+   "align_gap": 0.14,
+   "dur": 0.04,
+   "after": "opposite",
+   "before": "after",
+   "class": "MICRO",
+   "min_db": -66.2
+  },
+  {
+   "t0": 258.279,
+   "t1": 258.459,
+   "align_gap": 0.18,
+   "dur": 0.08,
+   "after": "after",
+   "before": "every",
+   "class": "MICRO",
+   "min_db": -87.4
+  },
+  {
+   "t0": 258.72,
+   "t1": 258.82,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "every",
+   "before": "shift.",
+   "class": "MICRO",
+   "min_db": -29.2
+  },
+  {
+   "t0": 259.18,
+   "t1": 259.6,
+   "align_gap": 0.42,
+   "dur": 0.36,
+   "after": "shift.",
+   "before": "Mistake",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 260.0,
+   "t1": 260.14,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "Mistake",
+   "before": "seven:",
+   "class": "MICRO",
+   "min_db": -35.1
+  },
+  {
+   "t0": 260.459,
+   "t1": 260.76,
+   "align_gap": 0.301,
+   "dur": 0.26,
+   "after": "seven:",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -89.7
+  },
+  {
+   "t0": 260.88,
+   "t1": 260.98,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "The",
+   "before": "first",
+   "class": "MICRO",
+   "min_db": -44.2
+  },
+  {
+   "t0": 261.899,
+   "t1": 262.0,
+   "align_gap": 0.101,
+   "dur": 0.0,
+   "after": "contested",
+   "before": "shot.",
+   "class": "MICRO",
+   "min_db": -30.7
+  },
+  {
+   "t0": 262.32,
+   "t1": 262.6,
+   "align_gap": 0.28,
+   "dur": 0.21,
+   "after": "shot.",
+   "before": "A",
+   "class": "NATURAL",
+   "min_db": -89.8
+  },
+  {
+   "t0": 262.64,
+   "t1": 262.78,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "A",
+   "before": "hand",
+   "class": "MICRO",
+   "min_db": -29.2
+  },
+  {
+   "t0": 263.28,
+   "t1": 263.38,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "face.",
+   "class": "MICRO",
+   "min_db": -42.4
+  },
+  {
+   "t0": 263.72,
+   "t1": 264.02,
+   "align_gap": 0.3,
+   "dur": 0.18,
+   "after": "face.",
+   "before": "Make",
+   "class": "NATURAL",
+   "min_db": -90.6
+  },
+  {
+   "t0": 264.2,
+   "t1": 264.34,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "Make",
+   "before": "one",
+   "class": "MICRO",
+   "min_db": -33.8
+  },
+  {
+   "t0": 265.16,
+   "t1": 265.4,
+   "align_gap": 0.24,
+   "dur": 0.15,
+   "after": "pass",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -89.9
+  },
+  {
+   "t0": 266.44,
+   "t1": 267.08,
+   "align_gap": 0.64,
+   "dur": 0.58,
+   "after": "open.",
+   "before": "Chapter",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 267.84,
+   "t1": 268.2,
+   "align_gap": 0.36,
+   "dur": 0.27,
+   "after": "nine:",
+   "before": "Complete",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 268.68,
+   "t1": 268.78,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "Complete",
+   "before": "game",
+   "class": "MICRO",
+   "min_db": -39.1
+  },
+  {
+   "t0": 268.98,
+   "t1": 269.08,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "game",
+   "before": "situations.",
+   "class": "MICRO",
+   "min_db": -35.1
+  },
+  {
+   "t0": 269.84,
+   "t1": 270.3,
+   "align_gap": 0.46,
+   "dur": 0.37,
+   "after": "situations.",
+   "before": "Possession",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 270.76,
+   "t1": 270.9,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "Possession",
+   "before": "one",
+   "class": "MICRO",
+   "min_db": -23.7
+  },
+  {
+   "t0": 271.14,
+   "t1": 271.44,
+   "align_gap": 0.3,
+   "dur": 0.24,
+   "after": "one",
+   "before": "at",
+   "class": "INTERRUPT",
+   "min_db": -90.6
+  },
+  {
+   "t0": 271.9,
+   "t1": 272.04,
+   "align_gap": 0.14,
+   "dur": 0.02,
+   "after": "game",
+   "before": "speed.",
+   "class": "MICRO",
+   "min_db": -62.6
+  },
+  {
+   "t0": 272.36,
+   "t1": 272.76,
+   "align_gap": 0.4,
+   "dur": 0.31,
+   "after": "speed.",
+   "before": "Two",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 272.9,
+   "t1": 273.0,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "Two",
+   "before": "guards,",
+   "class": "MICRO",
+   "min_db": -31.3
+  },
+  {
+   "t0": 273.38,
+   "t1": 273.62,
+   "align_gap": 0.24,
+   "dur": 0.12,
+   "after": "guards,",
+   "before": "a",
+   "class": "NATURAL",
+   "min_db": -88.1
+  },
+  {
+   "t0": 274.28,
+   "t1": 274.52,
+   "align_gap": 0.24,
+   "dur": 0.15,
+   "after": "reversal,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -90.7
+  },
+  {
+   "t0": 276.02,
+   "t1": 276.1,
+   "align_gap": 0.08,
+   "dur": 0.03,
+   "after": "the",
+   "before": "top",
+   "class": "MICRO",
+   "min_db": -67.3
+  },
+  {
+   "t0": 276.36,
+   "t1": 276.48,
+   "align_gap": 0.12,
+   "dur": 0.05,
+   "after": "top",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -76.4
+  },
+  {
+   "t0": 277.0,
+   "t1": 277.42,
+   "align_gap": 0.42,
+   "dur": 0.38,
+   "after": "wing.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -89.6
+  },
+  {
+   "t0": 278.16,
+   "t1": 278.48,
+   "align_gap": 0.32,
+   "dur": 0.25,
+   "after": "analysis.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 279.32,
+   "t1": 279.48,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "defender",
+   "before": "slides",
+   "class": "MICRO",
+   "min_db": -39.1
+  },
+  {
+   "t0": 280.5,
+   "t1": 280.6,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "too",
+   "before": "late.",
+   "class": "MICRO",
+   "min_db": -27.8
+  },
+  {
+   "t0": 280.88,
+   "t1": 281.12,
+   "align_gap": 0.24,
+   "dur": 0.18,
+   "after": "late.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -89.8
+  },
+  {
+   "t0": 282.44,
+   "t1": 282.7,
+   "align_gap": 0.26,
+   "dur": 0.2,
+   "after": "gap,",
+   "before": "the",
+   "class": "NATURAL",
+   "min_db": -89.3
+  },
+  {
+   "t0": 282.78,
+   "t1": 282.86,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "low",
+   "class": "MICRO",
+   "min_db": -24.0
+  },
+  {
+   "t0": 283.44,
+   "t1": 283.54,
+   "align_gap": 0.1,
+   "dur": 0.01,
+   "after": "defender",
+   "before": "steps",
+   "class": "MICRO",
+   "min_db": -47.9
+  },
+  {
+   "t0": 283.82,
+   "t1": 283.94,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "steps",
+   "before": "up,",
+   "class": "MICRO",
+   "min_db": -20.5
+  },
+  {
+   "t0": 284.08,
+   "t1": 284.3,
+   "align_gap": 0.22,
+   "dur": 0.17,
+   "after": "up,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 285.02,
+   "t1": 285.12,
+   "align_gap": 0.1,
+   "dur": 0.05,
+   "after": "drop-off",
+   "before": "goes",
+   "class": "MICRO",
+   "min_db": -77.3
+  },
+  {
+   "t0": 285.94,
+   "t1": 286.42,
+   "align_gap": 0.48,
+   "dur": 0.43,
+   "after": "block.",
+   "before": "Possession",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 286.86,
+   "t1": 287.0,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "Possession",
+   "before": "two",
+   "class": "MICRO",
+   "min_db": -51.4
+  },
+  {
+   "t0": 287.28,
+   "t1": 287.58,
+   "align_gap": 0.3,
+   "dur": 0.24,
+   "after": "two",
+   "before": "at",
+   "class": "INTERRUPT",
+   "min_db": -90.2
+  },
+  {
+   "t0": 287.7,
+   "t1": 287.82,
+   "align_gap": 0.12,
+   "dur": 0.04,
+   "after": "at",
+   "before": "game",
+   "class": "MICRO",
+   "min_db": -69.7
+  },
+  {
+   "t0": 288.04,
+   "t1": 288.16,
+   "align_gap": 0.12,
+   "dur": 0.03,
+   "after": "game",
+   "before": "speed.",
+   "class": "MICRO",
+   "min_db": -58.3
+  },
+  {
+   "t0": 288.48,
+   "t1": 288.8,
+   "align_gap": 0.32,
+   "dur": 0.3,
+   "after": "speed.",
+   "before": "Ball",
+   "class": "NATURAL",
+   "min_db": -89.9
+  },
+  {
+   "t0": 289.62,
+   "t1": 289.94,
+   "align_gap": 0.32,
+   "dur": 0.19,
+   "after": "corner,",
+   "before": "the",
+   "class": "NATURAL",
+   "min_db": -89.3
+  },
+  {
+   "t0": 290.02,
+   "t1": 290.1,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "runner",
+   "class": "MICRO",
+   "min_db": -26.8
+  },
+  {
+   "t0": 290.34,
+   "t1": 290.52,
+   "align_gap": 0.18,
+   "dur": 0.0,
+   "after": "runner",
+   "before": "fills",
+   "class": "MICRO",
+   "min_db": -43.7
+  },
+  {
+   "t0": 291.58,
+   "t1": 291.82,
+   "align_gap": 0.24,
+   "dur": 0.14,
+   "after": "corner,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -88.0
+  },
+  {
+   "t0": 292.44,
+   "t1": 292.56,
+   "align_gap": 0.12,
+   "dur": 0.01,
+   "after": "post",
+   "before": "seals.",
+   "class": "MICRO",
+   "min_db": -36.8
+  },
+  {
+   "t0": 293.02,
+   "t1": 293.42,
+   "align_gap": 0.4,
+   "dur": 0.33,
+   "after": "seals.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -89.2
+  },
+  {
+   "t0": 294.16,
+   "t1": 294.48,
+   "align_gap": 0.32,
+   "dur": 0.24,
+   "after": "analysis.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 294.56,
+   "t1": 294.68,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "The",
+   "before": "wing",
+   "class": "MICRO",
+   "min_db": -25.3
+  },
+  {
+   "t0": 294.92,
+   "t1": 295.02,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "wing",
+   "before": "runs",
+   "class": "MICRO",
+   "min_db": -25.5
+  },
+  {
+   "t0": 295.34,
+   "t1": 295.44,
+   "align_gap": 0.1,
+   "dur": 0.05,
+   "after": "runs",
+   "before": "all",
+   "class": "MICRO",
+   "min_db": -45.1
+  },
+  {
+   "t0": 295.86,
+   "t1": 295.98,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "way",
+   "before": "down.",
+   "class": "MICRO",
+   "min_db": -35.0
+  },
+  {
+   "t0": 296.3,
+   "t1": 296.52,
+   "align_gap": 0.22,
+   "dur": 0.22,
+   "after": "down.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -88.8
+  },
+  {
+   "t0": 297.28,
+   "t1": 297.42,
+   "align_gap": 0.14,
+   "dur": 0.02,
+   "after": "defender",
+   "before": "stays",
+   "class": "MICRO",
+   "min_db": -60.7
+  },
+  {
+   "t0": 298.34,
+   "t1": 298.58,
+   "align_gap": 0.24,
+   "dur": 0.16,
+   "after": "post,",
+   "before": "and",
+   "class": "NATURAL",
+   "min_db": -88.5
+  },
+  {
+   "t0": 298.78,
+   "t1": 298.86,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "short",
+   "class": "MICRO",
+   "min_db": -31.0
+  },
+  {
+   "t0": 299.1,
+   "t1": 299.2,
+   "align_gap": 0.1,
+   "dur": 0.02,
+   "after": "short",
+   "before": "corner",
+   "class": "MICRO",
+   "min_db": -67.8
+  },
+  {
+   "t0": 299.48,
+   "t1": 299.6,
+   "align_gap": 0.12,
+   "dur": 0.02,
+   "after": "corner",
+   "before": "scores.",
+   "class": "MICRO",
+   "min_db": -33.6
+  },
+  {
+   "t0": 300.06,
+   "t1": 300.52,
+   "align_gap": 0.46,
+   "dur": 0.39,
+   "after": "scores.",
+   "before": "Possession",
+   "class": "NATURAL",
+   "min_db": -89.9
+  },
+  {
+   "t0": 300.96,
+   "t1": 301.1,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "Possession",
+   "before": "three",
+   "class": "MICRO",
+   "min_db": -41.2
+  },
+  {
+   "t0": 301.42,
+   "t1": 301.74,
+   "align_gap": 0.32,
+   "dur": 0.23,
+   "after": "three",
+   "before": "at",
+   "class": "INTERRUPT",
+   "min_db": -90.1
+  },
+  {
+   "t0": 301.86,
+   "t1": 301.96,
+   "align_gap": 0.1,
+   "dur": 0.05,
+   "after": "at",
+   "before": "game",
+   "class": "MICRO",
+   "min_db": -81.4
+  },
+  {
+   "t0": 302.18,
+   "t1": 302.32,
+   "align_gap": 0.14,
+   "dur": 0.02,
+   "after": "game",
+   "before": "speed.",
+   "class": "MICRO",
+   "min_db": -59.3
+  },
+  {
+   "t0": 302.64,
+   "t1": 303.02,
+   "align_gap": 0.38,
+   "dur": 0.24,
+   "after": "speed.",
+   "before": "Four",
+   "class": "NATURAL",
+   "min_db": -88.5
+  },
+  {
+   "t0": 303.2,
+   "t1": 303.3,
+   "align_gap": 0.1,
+   "dur": 0.01,
+   "after": "Four",
+   "before": "players",
+   "class": "MICRO",
+   "min_db": -65.3
+  },
+  {
+   "t0": 303.66,
+   "t1": 303.76,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "players",
+   "before": "load",
+   "class": "MICRO",
+   "min_db": -30.9
+  },
+  {
+   "t0": 304.0,
+   "t1": 304.12,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "load",
+   "before": "one",
+   "class": "MICRO",
+   "min_db": -32.2
+  },
+  {
+   "t0": 304.3,
+   "t1": 304.42,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "one",
+   "before": "side.",
+   "class": "MICRO",
+   "min_db": -36.0
+  },
+  {
+   "t0": 304.78,
+   "t1": 305.02,
+   "align_gap": 0.24,
+   "dur": 0.21,
+   "after": "side.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -89.8
+  },
+  {
+   "t0": 305.46,
+   "t1": 305.6,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "zone",
+   "before": "follows",
+   "class": "MICRO",
+   "min_db": -41.8
+  },
+  {
+   "t0": 306.14,
+   "t1": 306.38,
+   "align_gap": 0.24,
+   "dur": 0.15,
+   "after": "them",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -87.8
+  },
+  {
+   "t0": 306.88,
+   "t1": 307.22,
+   "align_gap": 0.34,
+   "dur": 0.15,
+   "after": "now",
+   "before": "watch",
+   "class": "DIGITAL_SILENCE",
+   "min_db": -90.0
+  },
+  {
+   "t0": 307.6,
+   "t1": 307.7,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "weak",
+   "class": "MICRO",
+   "min_db": -28.5
+  },
+  {
+   "t0": 307.88,
+   "t1": 307.98,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "weak",
+   "before": "side.",
+   "class": "MICRO",
+   "min_db": -35.6
+  },
+  {
+   "t0": 308.32,
+   "t1": 308.68,
+   "align_gap": 0.36,
+   "dur": 0.36,
+   "after": "side.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -88.9
+  },
+  {
+   "t0": 309.44,
+   "t1": 309.74,
+   "align_gap": 0.3,
+   "dur": 0.24,
+   "after": "analysis.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.0
+  },
+  {
+   "t0": 309.84,
+   "t1": 309.94,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "The",
+   "before": "weak",
+   "class": "MICRO",
+   "min_db": -28.3
+  },
+  {
+   "t0": 310.18,
+   "t1": 310.28,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "weak",
+   "before": "wing",
+   "class": "MICRO",
+   "min_db": -43.6
+  },
+  {
+   "t0": 310.52,
+   "t1": 310.74,
+   "align_gap": 0.22,
+   "dur": 0.0,
+   "after": "wing",
+   "before": "sinks",
+   "class": "MICRO",
+   "min_db": -35.8
+  },
+  {
+   "t0": 311.32,
+   "t1": 311.42,
+   "align_gap": 0.1,
+   "dur": 0.03,
+   "after": "the",
+   "before": "paint.",
+   "class": "MICRO",
+   "min_db": -74.3
+  },
+  {
+   "t0": 311.74,
+   "t1": 311.96,
+   "align_gap": 0.22,
+   "dur": 0.18,
+   "after": "paint.",
+   "before": "The",
+   "class": "NATURAL",
+   "min_db": -90.3
+  },
+  {
+   "t0": 312.34,
+   "t1": 312.44,
+   "align_gap": 0.1,
+   "dur": 0.03,
+   "after": "skip",
+   "before": "pass",
+   "class": "MICRO",
+   "min_db": -65.5
+  },
+  {
+   "t0": 313.22,
+   "t1": 313.44,
+   "align_gap": 0.22,
+   "dur": 0.16,
+   "after": "travels",
+   "before": "and",
+   "class": "DIGITAL_SILENCE",
+   "min_db": -90.2
+  },
+  {
+   "t0": 314.46,
+   "t1": 314.56,
+   "align_gap": 0.1,
+   "dur": 0.05,
+   "after": "is",
+   "before": "too",
+   "class": "MICRO",
+   "min_db": -72.1
+  },
+  {
+   "t0": 314.74,
+   "t1": 314.84,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "too",
+   "before": "long.",
+   "class": "MICRO",
+   "min_db": -26.4
+  },
+  {
+   "t0": 315.1,
+   "t1": 315.56,
+   "align_gap": 0.46,
+   "dur": 0.4,
+   "after": "long.",
+   "before": "Two",
+   "class": "NATURAL",
+   "min_db": -90.2
+  },
+  {
+   "t0": 315.72,
+   "t1": 315.82,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "Two",
+   "before": "guards",
+   "class": "MICRO",
+   "min_db": -31.7
+  },
+  {
+   "t0": 316.18,
+   "t1": 316.3,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "guards",
+   "before": "against",
+   "class": "MICRO",
+   "min_db": -42.4
+  },
+  {
+   "t0": 316.6,
+   "t1": 316.76,
+   "align_gap": 0.16,
+   "dur": 0.0,
+   "after": "against",
+   "before": "one",
+   "class": "MICRO",
+   "min_db": -33.4
+  },
+  {
+   "t0": 316.96,
+   "t1": 317.1,
+   "align_gap": 0.14,
+   "dur": 0.0,
+   "after": "one",
+   "before": "top",
+   "class": "MICRO",
+   "min_db": -47.7
+  },
+  {
+   "t0": 317.82,
+   "t1": 318.22,
+   "align_gap": 0.4,
+   "dur": 0.2,
+   "after": "defender.",
+   "before": "Fill",
+   "class": "NATURAL",
+   "min_db": -89.2
+  },
+  {
+   "t0": 318.96,
+   "t1": 319.06,
+   "align_gap": 0.1,
+   "dur": 0.03,
+   "after": "corner",
+   "before": "and",
+   "class": "MICRO",
+   "min_db": -66.4
+  },
+  {
+   "t0": 319.9,
+   "t1": 320.18,
+   "align_gap": 0.28,
+   "dur": 0.21,
+   "after": "baseline.",
+   "before": "Catch",
+   "class": "NATURAL",
+   "min_db": -88.7
+  },
+  {
+   "t0": 320.78,
+   "t1": 320.88,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "the",
+   "before": "gaps.",
+   "class": "MICRO",
+   "min_db": -52.4
+  },
+  {
+   "t0": 321.24,
+   "t1": 321.58,
+   "align_gap": 0.34,
+   "dur": 0.15,
+   "after": "gaps.",
+   "before": "Read",
+   "class": "NATURAL",
+   "min_db": -90.4
+  },
+  {
+   "t0": 321.96,
+   "t1": 322.04,
+   "align_gap": 0.08,
+   "dur": 0.0,
+   "after": "the",
+   "before": "high",
+   "class": "MICRO",
+   "min_db": -35.7
+  },
+  {
+   "t0": 322.22,
+   "t1": 322.34,
+   "align_gap": 0.12,
+   "dur": 0.02,
+   "after": "high",
+   "before": "post.",
+   "class": "MICRO",
+   "min_db": -68.9
+  },
+  {
+   "t0": 322.74,
+   "t1": 323.0,
+   "align_gap": 0.26,
+   "dur": 0.19,
+   "after": "post.",
+   "before": "Attack",
+   "class": "NATURAL",
+   "min_db": -90.5
+  },
+  {
+   "t0": 324.22,
+   "t1": 324.56,
+   "align_gap": 0.34,
+   "dur": 0.15,
+   "after": "rotation,",
+   "before": "not",
+   "class": "NATURAL",
+   "min_db": -89.3
+  },
+  {
+   "t0": 325.4,
+   "t1": 325.8,
+   "align_gap": 0.4,
+   "dur": 0.24,
+   "after": "defender.",
+   "before": "That",
+   "class": "NATURAL",
+   "min_db": -89.9
+  },
+  {
+   "t0": 326.04,
+   "t1": 326.14,
+   "align_gap": 0.1,
+   "dur": 0.0,
+   "after": "That",
+   "before": "is",
+   "class": "MICRO",
+   "min_db": -47.1
+  },
+  {
+   "t0": 327.98,
+   "t1": 328.1,
+   "align_gap": 0.12,
+   "dur": 0.0,
+   "after": "one-two-two",
+   "before": "zone.",
+   "class": "MICRO",
+   "min_db": -32.9
+  },
+  {
+   "t0": 328.42,
+   "t1": 329.04,
+   "align_gap": 0.62,
+   "dur": 0.55,
+   "after": "zone.",
+   "before": "E2A",
+   "class": "NATURAL",
+   "min_db": -89.9
+  },
+  {
+   "t0": 329.84,
+   "t1": 330.3,
+   "align_gap": 0.46,
+   "dur": 0.27,
+   "after": "E2A",
+   "before": "Learn:",
+   "class": "INTERRUPT",
+   "min_db": -90.4
+  },
+  {
+   "t0": 330.66,
+   "t1": 331.08,
+   "align_gap": 0.42,
+   "dur": 0.22,
+   "after": "Learn:",
+   "before": "More",
+   "class": "NATURAL",
+   "min_db": -88.8
+  }
+ ],
+ "clipped_samples": 0,
+ "in_word_jumps": [
+  {
+   "word": "attack",
+   "t": 0.44,
+   "jump_db": 19.5
+  },
+  {
+   "word": "blocks.",
+   "t": 16.38,
+   "jump_db": 19.6
+  },
+  {
+   "word": "up.",
+   "t": 39.14,
+   "jump_db": 22.9
+  },
+  {
+   "word": "top",
+   "t": 42.58,
+   "jump_db": 25.4
+  },
+  {
+   "word": "step",
+   "t": 81.98,
+   "jump_db": 18.2
+  },
+  {
+   "word": "look.",
+   "t": 83.46,
+   "jump_db": 21.5
+  },
+  {
+   "word": "gaps.",
+   "t": 98.58,
+   "jump_db": 20.8
+  },
+  {
+   "word": "gap.",
+   "t": 101.9,
+   "jump_db": 19.0
+  },
+  {
+   "word": "open.",
+   "t": 118.28,
+   "jump_db": 18.4
+  },
+  {
+   "word": "block.",
+   "t": 121.68,
+   "jump_db": 21.5
+  },
+  {
+   "word": "block.",
+   "t": 141.8,
+   "jump_db": 27.3
+  },
+  {
+   "word": "stays",
+   "t": 143.14,
+   "jump_db": 21.7
+  },
+  {
+   "word": "the",
+   "t": 143.52,
+   "jump_db": 18.3
+  },
+  {
+   "word": "scores.",
+   "t": 145.84,
+   "jump_db": 25.9
+  },
+  {
+   "word": "defender",
+   "t": 147.2,
+   "jump_db": 18.2
+  },
+  {
+   "word": "block.",
+   "t": 153.8,
+   "jump_db": 23.3
+  },
+  {
+   "word": "attack.",
+   "t": 194.66,
+   "jump_db": 23.0
+  },
+  {
+   "word": "space",
+   "t": 202.76,
+   "jump_db": 31.2
+  },
+  {
+   "word": "recover.",
+   "t": 208.36,
+   "jump_db": 21.3
+  },
+  {
+   "word": "mistakes.",
+   "t": 210.96,
+   "jump_db": 20.6
+  },
+  {
+   "word": "Instead,",
+   "t": 216.44,
+   "jump_db": 20.3
+  },
+  {
+   "word": "react.",
+   "t": 220.06,
+   "jump_db": 22.3
+  },
+  {
+   "word": "Mistake",
+   "t": 220.94,
+   "jump_db": 23.3
+  },
+  {
+   "word": "Mistake",
+   "t": 228.26,
+   "jump_db": 18.9
+  },
+  {
+   "word": "gap",
+   "t": 234.44,
+   "jump_db": 21.3
+  },
+  {
+   "word": "Mistake",
+   "t": 235.7,
+   "jump_db": 21.4
+  },
+  {
+   "word": "opens.",
+   "t": 242.74,
+   "jump_db": 18.7
+  },
+  {
+   "word": "Mistake",
+   "t": 243.64,
+   "jump_db": 21.4
+  },
+  {
+   "word": "spot.",
+   "t": 246.82,
+   "jump_db": 23.3
+  },
+  {
+   "word": "six:",
+   "t": 252.44,
+   "jump_db": 22.7
+  },
+  {
+   "word": "across",
+   "t": 279.82,
+   "jump_db": 22.2
+  },
+  {
+   "word": "block.",
+   "t": 285.64,
+   "jump_db": 25.7
+  },
+  {
+   "word": "skip",
+   "t": 312.12,
+   "jump_db": 20.7
+  },
+  {
+   "word": "gaps.",
+   "t": 320.88,
+   "jump_db": 18.3
+  }
+ ],
+ "summary": {
+  "MICRO": 260,
+  "NATURAL": 160,
+  "INTERRUPT": 5,
+  "LONG": 9,
+  "DIGITAL_SILENCE": 7
+ },
+ "sum_pause_s": 45.8,
+ "verdict": "FAIL",
+ "perceptual_listening": "PENDING (human)"
+}

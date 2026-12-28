@@ -1,0 +1,29 @@
+{
+ "lines": [
+  [
+   "Stop watching the ball. Watch the defense.",
+   1.0,
+   "A"
+  ],
+  [
+   "Into the corner, the low defender steps out. Ball back out, everyone recovers.",
+   0.85,
+   "B"
+  ],
+  [
+   "To the wing, the nearest guard closes, while the middle protects.",
+   0.85,
+   "B"
+  ],
+  [
+   "Other corner? Same rule, and the back line shifts across.",
+   0.9,
+   "B"
+  ],
+  [
+   "Reverse the ball, and the entire defense adjusts together.",
+   1.0,
+   "A"
+  ]
+ ]
+}

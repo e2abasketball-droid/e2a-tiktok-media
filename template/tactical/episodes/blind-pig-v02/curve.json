@@ -1,0 +1,44 @@
+{
+ "lines": [
+  [
+   "Your defender won't let you catch the ball?",
+   1.0,
+   "A"
+  ],
+  [
+   "Perfect.",
+   1.0,
+   "A"
+  ],
+  [
+   "Stop fighting for the pass.",
+   0.5,
+   "A"
+  ],
+  [
+   "Because the moment he overplays, he gives you something better.",
+   0.0,
+   "B"
+  ],
+  [
+   "Move the ball to the high post.",
+   0.0,
+   "B"
+  ],
+  [
+   "Then attack the space behind him.",
+   0.5,
+   "A"
+  ],
+  [
+   "One cut. One pass. An easy finish.",
+   1.0,
+   "A"
+  ],
+  [
+   "Don't fight the denial. Make it your advantage.",
+   0.0,
+   "B"
+  ]
+ ]
+}

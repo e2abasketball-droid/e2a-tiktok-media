@@ -1,0 +1,47 @@
+{
+ "play": "cyl2-illegal",
+ "legal": false,
+ "contact": {
+  "t": 1.958,
+  "parts": [
+   "O1.forearmR",
+   "X1.handL"
+  ],
+  "at": [
+   0.089,
+   4.606,
+   1.745
+  ],
+  "maxPenetration_cm": 7.8
+ },
+ "x1": {
+  "setFor_s": 1.21,
+  "takeoff": null,
+  "driftToContact_cm": 0,
+  "handOutside_cm": [
+   22.2,
+   46.9
+  ],
+  "airborneAtContact": false
+ },
+ "o1": {
+  "airborneAtContact": true,
+  "movingTowardX1": true,
+  "release": 1.99
+ },
+ "body": {
+  "minGap_cm": 3.9
+ },
+ "minFootToBasket_m": 2.38,
+ "heldFailFrames": 0,
+ "checks": {
+  "legalPosition": true,
+  "semicircle": true,
+  "penetration": true,
+  "ballHeld": true,
+  "reachOutside": true,
+  "armOnArm": true,
+  "beforeRelease": true
+ },
+ "pass": true
+}

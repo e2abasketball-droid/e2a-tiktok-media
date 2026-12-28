@@ -1,0 +1,41 @@
+{
+ "track": "../music/cinematic/cine-09.mp3",
+ "offset_s": 8.36,
+ "duck_db": 4.0,
+ "reference_lufs": -26.8,
+ "bed_lufs": -26.8,
+ "event_hits": [
+  {
+   "event_s": 7.4,
+   "hit_s": 7.38,
+   "strength": 1.26
+  },
+  {
+   "event_s": 8.85,
+   "hit_s": 8.91,
+   "strength": 1.34
+  },
+  {
+   "event_s": 11.3,
+   "hit_s": 11.33,
+   "strength": 0.32
+  },
+  {
+   "event_s": 13.0,
+   "hit_s": 12.98,
+   "strength": 1.34
+  },
+  {
+   "event_s": 15.3,
+   "hit_s": 15.26,
+   "strength": 0.52
+  }
+ ],
+ "onset_strength_percentile_of_hits": [
+  99.6,
+  99.7,
+  92.1,
+  99.7,
+  96.4
+ ]
+}

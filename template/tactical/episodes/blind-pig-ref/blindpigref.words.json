@@ -1,0 +1,367 @@
+[
+{
+"text": "STOP",
+"start": 0.16,
+"end": 0.48
+},
+{
+"text": "fighting",
+"start": 0.64,
+"end": 1.04
+},
+{
+"text": "for",
+"start": 1.12,
+"end": 1.2
+},
+{
+"text": "the",
+"start": 1.28,
+"end": 1.36
+},
+{
+"text": "pass!",
+"start": 1.44,
+"end": 1.96
+},
+{
+"text": "When",
+"start": 2.467,
+"end": 2.52
+},
+{
+"text": "your",
+"start": 2.6,
+"end": 2.68
+},
+{
+"text": "defender",
+"start": 2.8,
+"end": 3.16
+},
+{
+"text": "denies",
+"start": 3.28,
+"end": 3.56
+},
+{
+"text": "you,",
+"start": 3.64,
+"end": 3.88
+},
+{
+"text": "punish",
+"start": 4.04,
+"end": 4.36
+},
+{
+"text": "him",
+"start": 4.44,
+"end": 4.52
+},
+{
+"text": "with",
+"start": 4.6,
+"end": 4.68
+},
+{
+"text": "this.",
+"start": 4.76,
+"end": 5.28
+},
+{
+"text": "This",
+"start": 5.96,
+"end": 6.36
+},
+{
+"text": "is",
+"start": 6.44,
+"end": 6.52
+},
+{
+"text": "the",
+"start": 6.6,
+"end": 6.76
+},
+{
+"text": "Blind",
+"start": 6.84,
+"end": 7.08
+},
+{
+"text": "Pig",
+"start": 7.24,
+"end": 7.48
+},
+{
+"text": "Action.",
+"start": 7.64,
+"end": 8.36
+},
+{
+"text": "Watch",
+"start": 8.56,
+"end": 8.64
+},
+{
+"text": "the",
+"start": 8.72,
+"end": 8.8
+},
+{
+"text": "defender",
+"start": 8.92,
+"end": 9.28
+},
+{
+"text": "denying",
+"start": 9.44,
+"end": 9.76
+},
+{
+"text": "the",
+"start": 9.84,
+"end": 9.92
+},
+{
+"text": "wing.",
+"start": 10.2,
+"end": 10.587
+},
+{
+"text": "Instead",
+"start": 10.943,
+"end": 11.05
+},
+{
+"text": "of",
+"start": 11.13,
+"end": 11.21
+},
+{
+"text": "forcing",
+"start": 11.29,
+"end": 11.61
+},
+{
+"text": "the",
+"start": 11.69,
+"end": 11.77
+},
+{
+"text": "pass,",
+"start": 11.93,
+"end": 12.33
+},
+{
+"text": "move",
+"start": 12.41,
+"end": 12.57
+},
+{
+"text": "the",
+"start": 12.65,
+"end": 12.73
+},
+{
+"text": "ball",
+"start": 12.85,
+"end": 12.97
+},
+{
+"text": "to",
+"start": 13.05,
+"end": 13.13
+},
+{
+"text": "the",
+"start": 13.21,
+"end": 13.29
+},
+{
+"text": "high",
+"start": 13.37,
+"end": 13.45
+},
+{
+"text": "post.",
+"start": 13.61,
+"end": 14.17
+},
+{
+"text": "Now",
+"start": 14.55,
+"end": 14.79
+},
+{
+"text": "watch",
+"start": 14.91,
+"end": 15.03
+},
+{
+"text": "the",
+"start": 15.11,
+"end": 15.19
+},
+{
+"text": "cutter.",
+"start": 15.23,
+"end": 15.75
+},
+{
+"text": "He",
+"start": 15.83,
+"end": 15.91
+},
+{
+"text": "plants,",
+"start": 15.99,
+"end": 16.55
+},
+{
+"text": "changes",
+"start": 16.63,
+"end": 16.95
+},
+{
+"text": "direction,",
+"start": 17.03,
+"end": 17.59
+},
+{
+"text": "and",
+"start": 17.63,
+"end": 17.67
+},
+{
+"text": "attacks",
+"start": 17.95,
+"end": 18.23
+},
+{
+"text": "behind",
+"start": 18.31,
+"end": 18.63
+},
+{
+"text": "his",
+"start": 18.71,
+"end": 18.79
+},
+{
+"text": "defender.",
+"start": 18.87,
+"end": 19.51
+},
+{
+"text": "The",
+"start": 19.74,
+"end": 19.82
+},
+{
+"text": "high",
+"start": 19.9,
+"end": 19.98
+},
+{
+"text": "post",
+"start": 20.06,
+"end": 20.3
+},
+{
+"text": "reads",
+"start": 20.46,
+"end": 20.7
+},
+{
+"text": "the",
+"start": 20.78,
+"end": 20.86
+},
+{
+"text": "cut",
+"start": 21.02,
+"end": 21.18
+},
+{
+"text": "and",
+"start": 21.3,
+"end": 21.42
+},
+{
+"text": "finds",
+"start": 21.54,
+"end": 21.74
+},
+{
+"text": "him",
+"start": 21.78,
+"end": 21.82
+},
+{
+"text": "at",
+"start": 21.9,
+"end": 21.98
+},
+{
+"text": "the",
+"start": 22.02,
+"end": 22.06
+},
+{
+"text": "rim.",
+"start": 22.14,
+"end": 22.62
+},
+{
+"text": "Wide",
+"start": 22.78,
+"end": 23.02
+},
+{
+"text": "open.",
+"start": 23.1,
+"end": 23.74
+},
+{
+"text": "Don't",
+"start": 24.289,
+"end": 24.54
+},
+{
+"text": "fight",
+"start": 24.62,
+"end": 24.86
+},
+{
+"text": "the",
+"start": 24.9,
+"end": 24.94
+},
+{
+"text": "denial.",
+"start": 25.02,
+"end": 25.82
+},
+{
+"text": "Read",
+"start": 25.9,
+"end": 26.14
+},
+{
+"text": "it.",
+"start": 26.22,
+"end": 26.62
+},
+{
+"text": "Go",
+"start": 26.78,
+"end": 26.86
+},
+{
+"text": "backdoor.",
+"start": 27.02,
+"end": 27.82
+}
+]

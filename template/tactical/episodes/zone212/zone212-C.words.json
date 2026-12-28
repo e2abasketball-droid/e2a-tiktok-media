@@ -1,0 +1,472 @@
+[
+{
+"text": "Watch",
+"start": 0.3,
+"end": 0.314
+},
+{
+"text": "how",
+"start": 0.434,
+"end": 0.554
+},
+{
+"text": "this",
+"start": 0.634,
+"end": 0.794
+},
+{
+"text": "defender",
+"start": 0.914,
+"end": 1.274
+},
+{
+"text": "changes",
+"start": 1.354,
+"end": 1.834
+},
+{
+"text": "everything.",
+"start": 1.914,
+"end": 2.714
+},
+{
+"text": "Two",
+"start": 3.164,
+"end": 3.324
+},
+{
+"text": "on",
+"start": 3.404,
+"end": 3.484
+},
+{
+"text": "top.",
+"start": 3.564,
+"end": 4.124
+},
+{
+"text": "One",
+"start": 4.364,
+"end": 4.444
+},
+{
+"text": "in",
+"start": 4.484,
+"end": 4.524
+},
+{
+"text": "the",
+"start": 4.604,
+"end": 4.684
+},
+{
+"text": "middle.",
+"start": 4.964,
+"end": 5.284
+},
+{
+"text": "Two",
+"start": 5.324,
+"end": 5.484
+},
+{
+"text": "at",
+"start": 5.524,
+"end": 5.564
+},
+{
+"text": "the",
+"start": 5.644,
+"end": 5.724
+},
+{
+"text": "rim.",
+"start": 5.804,
+"end": 6.204
+},
+{
+"text": "The",
+"start": 6.554,
+"end": 6.57
+},
+{
+"text": "hole",
+"start": 6.73,
+"end": 6.89
+},
+{
+"text": "is",
+"start": 6.97,
+"end": 7.05
+},
+{
+"text": "on",
+"start": 7.13,
+"end": 7.21
+},
+{
+"text": "the",
+"start": 7.29,
+"end": 7.37
+},
+{
+"text": "wing,",
+"start": 7.45,
+"end": 7.85
+},
+{
+"text": "right",
+"start": 8.01,
+"end": 8.17
+},
+{
+"text": "between",
+"start": 8.33,
+"end": 8.49
+},
+{
+"text": "the",
+"start": 8.57,
+"end": 8.65
+},
+{
+"text": "top",
+"start": 8.73,
+"end": 8.97
+},
+{
+"text": "and",
+"start": 9.01,
+"end": 9.05
+},
+{
+"text": "the",
+"start": 9.13,
+"end": 9.21
+},
+{
+"text": "bottom.",
+"start": 9.29,
+"end": 9.77
+},
+{
+"text": "Swing",
+"start": 10.032,
+"end": 10.192
+},
+{
+"text": "it",
+"start": 10.272,
+"end": 10.352
+},
+{
+"text": "there.",
+"start": 10.432,
+"end": 10.792
+},
+{
+"text": "Now",
+"start": 11.642,
+"end": 11.882
+},
+{
+"text": "the",
+"start": 11.962,
+"end": 12.042
+},
+{
+"text": "low",
+"start": 12.122,
+"end": 12.202
+},
+{
+"text": "defender",
+"start": 12.282,
+"end": 12.762
+},
+{
+"text": "has",
+"start": 12.842,
+"end": 13.002
+},
+{
+"text": "to",
+"start": 13.082,
+"end": 13.162
+},
+{
+"text": "choose.",
+"start": 13.242,
+"end": 13.802
+},
+{
+"text": "He",
+"start": 14.152,
+"end": 14.159
+},
+{
+"text": "stays",
+"start": 14.239,
+"end": 14.479
+},
+{
+"text": "home?",
+"start": 14.719,
+"end": 14.999
+},
+{
+"text": "Let",
+"start": 15.039,
+"end": 15.119
+},
+{
+"text": "it",
+"start": 15.199,
+"end": 15.279
+},
+{
+"text": "fly.",
+"start": 15.559,
+"end": 15.848
+},
+{
+"text": "He",
+"start": 17.398,
+"end": 17.478
+},
+{
+"text": "jumps",
+"start": 17.518,
+"end": 17.718
+},
+{
+"text": "out?",
+"start": 17.798,
+"end": 18.238
+},
+{
+"text": "Drop",
+"start": 18.278,
+"end": 18.438
+},
+{
+"text": "it",
+"start": 18.518,
+"end": 18.558
+},
+{
+"text": "in",
+"start": 18.598,
+"end": 18.678
+},
+{
+"text": "behind",
+"start": 18.758,
+"end": 19.078
+},
+{
+"text": "him.",
+"start": 19.158,
+"end": 19.358
+},
+{
+"text": "He",
+"start": 20.908,
+"end": 20.923
+},
+{
+"text": "jumps",
+"start": 20.963,
+"end": 21.163
+},
+{
+"text": "out,",
+"start": 21.243,
+"end": 21.51
+},
+{
+"text": "and",
+"start": 21.536,
+"end": 21.563
+},
+{
+"text": "the",
+"start": 21.643,
+"end": 21.723
+},
+{
+"text": "middle",
+"start": 21.843,
+"end": 21.963
+},
+{
+"text": "man",
+"start": 22.083,
+"end": 22.203
+},
+{
+"text": "sinks?",
+"start": 22.283,
+"end": 22.896
+},
+{
+"text": "Hit",
+"start": 22.95,
+"end": 23.003
+},
+{
+"text": "the",
+"start": 23.083,
+"end": 23.163
+},
+{
+"text": "high",
+"start": 23.283,
+"end": 23.403
+},
+{
+"text": "post.",
+"start": 23.723,
+"end": 24.049
+},
+{
+"text": "And",
+"start": 24.999,
+"end": 25.039
+},
+{
+"text": "if",
+"start": 25.079,
+"end": 25.239
+},
+{
+"text": "both",
+"start": 25.319,
+"end": 25.559
+},
+{
+"text": "top",
+"start": 25.679,
+"end": 25.799
+},
+{
+"text": "guards",
+"start": 25.919,
+"end": 26.039
+},
+{
+"text": "crash",
+"start": 26.119,
+"end": 26.359
+},
+{
+"text": "on",
+"start": 26.399,
+"end": 26.439
+},
+{
+"text": "him?",
+"start": 26.519,
+"end": 26.879
+},
+{
+"text": "Kick",
+"start": 26.919,
+"end": 27.079
+},
+{
+"text": "it",
+"start": 27.119,
+"end": 27.159
+},
+{
+"text": "out.",
+"start": 27.319,
+"end": 27.679
+},
+{
+"text": "Punish",
+"start": 27.719,
+"end": 28.039
+},
+{
+"text": "the",
+"start": 28.119,
+"end": 28.199
+},
+{
+"text": "help.",
+"start": 28.359,
+"end": 28.679
+},
+{
+"text": "One",
+"start": 30.429,
+"end": 30.589
+},
+{
+"text": "wing",
+"start": 30.669,
+"end": 30.829
+},
+{
+"text": "catch.",
+"start": 30.909,
+"end": 31.429
+},
+{
+"text": "Four",
+"start": 31.469,
+"end": 31.709
+},
+{
+"text": "reads.",
+"start": 31.789,
+"end": 32.349
+},
+{
+"text": "Shoot.",
+"start": 32.429,
+"end": 32.949
+},
+{
+"text": "Dump.",
+"start": 32.989,
+"end": 33.509
+},
+{
+"text": "Middle.",
+"start": 33.549,
+"end": 33.989
+},
+{
+"text": "Kick.",
+"start": 34.029,
+"end": 34.509
+},
+{
+"text": "Follow",
+"start": 35.059,
+"end": 35.299
+},
+{
+"text": "for",
+"start": 35.379,
+"end": 35.539
+},
+{
+"text": "more",
+"start": 35.659,
+"end": 35.779
+},
+{
+"text": "European",
+"start": 35.859,
+"end": 36.339
+},
+{
+"text": "basketball.",
+"start": 36.539,
+"end": 37.259
+}
+]

@@ -1,0 +1,1004 @@
+{
+ "e2al53-form": {
+  "title": "E2AL-053 the 2-3 copies a 1-2-2 (match the set)",
+  "duration": 7.14,
+  "marks": {
+   "start": 0.0,
+   "arrive": 0.3,
+   "match": 1.5,
+   "p_wing": 4.6,
+   "p_wing_c": 5.34,
+   "end": 7.14
+  },
+  "calls": [
+   {
+    "t": 1.5,
+    "player": "X1",
+    "text": "BALL!"
+   },
+   {
+    "t": 1.8,
+    "player": "X3",
+    "text": "GOT THREE!"
+   },
+   {
+    "t": 2.0,
+    "player": "X4",
+    "text": "CORNER!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-twog": {
+  "title": "E2AL-053 two guards: the 2-3 stays a 2-3",
+  "duration": 7.861,
+  "marks": {
+   "start": 0.0,
+   "p_guard": 1.4,
+   "p_guard_c": 2.095,
+   "p_wing": 3.395,
+   "p_wing_c": 4.228,
+   "p_back": 5.628,
+   "p_back_c": 6.461,
+   "end": 7.861
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-rules": {
+  "title": "E2AL-053 on the ball, one pass away, two passes away; the drive",
+  "duration": 8.722,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.54,
+   "settled": 2.74,
+   "drive": 4.14,
+   "help": 5.298,
+   "p_kick": 5.948,
+   "p_kick_c": 6.522,
+   "recover": 5.948,
+   "end": 8.722
+  },
+  "calls": [
+   {
+    "t": 4.44,
+    "player": "X5",
+    "text": "HELP!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-bscreen": {
+  "title": "E2AL-053 ball screen: over the top, show and recover",
+  "duration": 6.393,
+  "marks": {
+   "start": 0.0,
+   "use": 2.093,
+   "bscreen": 2.443,
+   "bscreen_hit": 2.793,
+   "show": 2.643,
+   "recover": 3.243,
+   "p_wing": 4.143,
+   "p_wing_c": 4.793,
+   "end": 6.393
+  },
+  "calls": [
+   {
+    "t": 2.143,
+    "player": "X5",
+    "text": "SCREEN LEFT!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-cut-good": {
+  "title": "E2AL-053 cutter exchange (good)",
+  "duration": 9.867,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "cut": 0.9,
+   "lane": 2.316,
+   "fill": 5.27,
+   "handoff": 2.316,
+   "p_rev": 5.448,
+   "p_rev_c": 6.188,
+   "p_corner": 7.488,
+   "p_corner_c": 8.267,
+   "end": 9.867
+  },
+  "calls": [
+   {
+    "t": 2.216,
+    "player": "X3",
+    "text": "YOURS!"
+   },
+   {
+    "t": 2.466,
+    "player": "X4",
+    "text": "GOT HIM!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": [
+   {
+    "t": 2.316,
+    "cutter": "O3",
+    "from": "X3",
+    "to": "X4",
+    "returns": "O4"
+   }
+  ]
+ },
+ "e2al53-cut-double": {
+  "title": "E2AL-053 cutter exchange (double)",
+  "duration": 9.38,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "cut": 0.9,
+   "lane": 2.316,
+   "fill": 5.27,
+   "p_open": 5.77,
+   "p_open_c": 6.51,
+   "shot": 7.11,
+   "shot_in": 8.18,
+   "end": 9.38
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al53-cut-zone": {
+  "title": "E2AL-053 cutter exchange (zone)",
+  "duration": 7.588,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "cut": 0.9,
+   "lane": 2.316,
+   "fill": 5.27,
+   "p_rev": 5.448,
+   "p_rev_c": 6.188,
+   "end": 7.588
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-screen-good": {
+  "title": "E2AL-053 screen away, switch by area (good)",
+  "duration": 9.208,
+  "marks": {
+   "start": 0.0,
+   "p_left": 0.7,
+   "p_left_c": 1.44,
+   "screen": 3.598,
+   "switch": 3.398,
+   "p_back": 4.207,
+   "p_back_c": 4.947,
+   "p_corner": 5.947,
+   "p_corner_c": 7.408,
+   "end": 9.208
+  },
+  "calls": [
+   {
+    "t": 3.098,
+    "player": "X5",
+    "text": "SWITCH!"
+   },
+   {
+    "t": 3.298,
+    "player": "X2",
+    "text": "SWITCH!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-hp-good": {
+  "title": "E2AL-053 high post flash (good)",
+  "duration": 7.766,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.44,
+   "flash": 2.04,
+   "arrive": 3.826,
+   "p_back": 5.226,
+   "p_back_c": 5.966,
+   "end": 7.766
+  },
+  "calls": [
+   {
+    "t": 2.24,
+    "player": "X5",
+    "text": "FLASH!"
+   },
+   {
+    "t": 2.44,
+    "player": "X4",
+    "text": "I GOT THE RIM!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-reb-good": {
+  "title": "E2AL-053 defensive rebound (good)",
+  "duration": 5.71,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.44,
+   "shot": 2.44,
+   "rim": 3.49,
+   "boxout": 2.99,
+   "reb": 4.11,
+   "end": 5.71
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-m5out": {
+  "title": "E2AL-053 five-out: the corners belong to the back line",
+  "duration": 9.787,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.9,
+   "p_wing_c": 1.64,
+   "sink": 2.94,
+   "p_skip": 4.24,
+   "p_skip_c": 6.001,
+   "p_up": 7.401,
+   "p_up_c": 8.187,
+   "end": 9.787
+  },
+  "calls": [
+   {
+    "t": 4.34,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-m4o1i": {
+  "title": "E2AL-053 four-out one-in: X4 the post, X3 / X5 the wings",
+  "duration": 8.986,
+  "marks": {
+   "start": 0.0,
+   "p_left": 0.9,
+   "p_left_c": 1.597,
+   "p_back": 3.097,
+   "p_back_c": 3.794,
+   "p_guard": 4.894,
+   "p_guard_c": 5.589,
+   "p_right": 6.689,
+   "p_right_c": 7.386,
+   "end": 8.986
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-m3o2i": {
+  "title": "E2AL-053 three-out two-in: one post each",
+  "duration": 7.45,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.9,
+   "p_wing_c": 1.65,
+   "p_back": 3.25,
+   "p_back_c": 4.0,
+   "p_left": 5.1,
+   "p_left_c": 5.85,
+   "end": 7.45
+  },
+  "calls": [],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-basecut": {
+  "title": "E2AL-053 baseline cut: the back line follows, the far side takes him",
+  "duration": 10.38,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.54,
+   "run": 1.84,
+   "lane": 4.533,
+   "handoff": 4.533,
+   "p_back": 6.3,
+   "p_back_c": 7.04,
+   "p_left": 8.14,
+   "p_left_c": 8.88,
+   "end": 10.38
+  },
+  "calls": [
+   {
+    "t": 4.433,
+    "player": "X4",
+    "text": "YOURS!"
+   },
+   {
+    "t": 4.683,
+    "player": "X5",
+    "text": "GOT HIM!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": [
+   {
+    "t": 4.533,
+    "cutter": "O4",
+    "from": "X4",
+    "to": "X5",
+    "returns": "O5"
+   }
+  ]
+ },
+ "e2al53-flash": {
+  "title": "E2AL-053 high-post flash: his defender goes with him",
+  "duration": 10.645,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.54,
+   "flash": 2.44,
+   "arrive": 4.632,
+   "p_back": 6.032,
+   "p_back_c": 6.772,
+   "end": 10.645
+  },
+  "calls": [
+   {
+    "t": 2.59,
+    "player": "X3",
+    "text": "FLASH!"
+   },
+   {
+    "t": 2.89,
+    "player": "X4",
+    "text": "RIM!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-pin-good": {
+  "title": "E2AL-053 pin-down, switch by area (good)",
+  "duration": 9.82,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.629,
+   "arrive": 4.88,
+   "pin": 2.629,
+   "switch": 2.479,
+   "p_wing": 5.43,
+   "p_wing_c": 6.175,
+   "p_back": 7.575,
+   "p_back_c": 8.32,
+   "end": 9.82
+  },
+  "calls": [
+   {
+    "t": 2.129,
+    "player": "X3",
+    "text": "SWITCH!"
+   },
+   {
+    "t": 2.329,
+    "player": "X4",
+    "text": "SWITCH!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-pin-nocall": {
+  "title": "E2AL-053 pin-down, switch by area (nocall)",
+  "duration": 8.645,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.629,
+   "arrive": 4.88,
+   "pin": 2.629,
+   "pin_hit": 3.179,
+   "stuck": 3.179,
+   "p_wing": 5.13,
+   "p_wing_c": 5.875,
+   "shot": 6.375,
+   "shot_in": 7.445,
+   "end": 8.645
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al53-bline": {
+  "title": "E2AL-053 baseline screen: X5 switches, X4 stays home",
+  "duration": 11.097,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.54,
+   "screen": 2.878,
+   "bscr": 2.878,
+   "switch": 4.623,
+   "p_corner": 6.739,
+   "p_corner_c": 7.518,
+   "p_back": 8.818,
+   "p_back_c": 9.597,
+   "end": 11.097
+  },
+  "calls": [
+   {
+    "t": 2.278,
+    "player": "X5",
+    "text": "SWITCH!"
+   },
+   {
+    "t": 2.478,
+    "player": "X4",
+    "text": "SWITCH!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-hilo-good": {
+  "title": "E2AL-053 high post catch, high-low (good)",
+  "duration": 8.727,
+  "marks": {
+   "start": 0.0,
+   "p_left": 0.8,
+   "p_left_c": 1.55,
+   "flash": 1.9,
+   "p_hp": 3.799,
+   "p_hp_c": 4.553,
+   "catch": 4.553,
+   "drop": 5.053,
+   "sink": 5.553,
+   "p_out": 6.453,
+   "p_out_c": 7.127,
+   "end": 8.727
+  },
+  "calls": [
+   {
+    "t": 2.05,
+    "player": "X5",
+    "text": "FLASH!"
+   },
+   {
+    "t": 4.653,
+    "player": "X4",
+    "text": "HIGH SIDE!"
+   },
+   {
+    "t": 4.853,
+    "player": "X2",
+    "text": "I GOT THE LOB!"
+   },
+   {
+    "t": 6.553,
+    "player": "X2",
+    "text": "BALL!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-hilo-bad": {
+  "title": "E2AL-053 high post catch, high-low (bad)",
+  "duration": 8.421,
+  "marks": {
+   "start": 0.0,
+   "p_left": 0.8,
+   "p_left_c": 1.55,
+   "flash": 1.9,
+   "p_hp": 3.799,
+   "p_hp_c": 4.553,
+   "catch": 4.553,
+   "drop": 5.053,
+   "p_lob": 5.603,
+   "p_lob_c": 6.223,
+   "layup": 6.821,
+   "layup_in": 7.221,
+   "gather": 6.223,
+   "end": 8.421
+  },
+  "calls": [
+   {
+    "t": 2.05,
+    "player": "X5",
+    "text": "FLASH!"
+   },
+   {
+    "t": 4.653,
+    "player": "X4",
+    "text": "HIGH SIDE!"
+   }
+  ],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al53-pen-good": {
+  "title": "E2AL-053 penetration and recovery (good)",
+  "duration": 8.9,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.54,
+   "drive": 2.54,
+   "help": 3.78,
+   "rotate": 3.88,
+   "p_kick": 4.43,
+   "p_kick_c": 5.175,
+   "kick": 4.43,
+   "recover": 4.48,
+   "p_rev": 6.475,
+   "p_rev_c": 7.1,
+   "rematch": 8.0,
+   "end": 8.9
+  },
+  "calls": [
+   {
+    "t": 2.79,
+    "player": "X5",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.99,
+    "player": "X4",
+    "text": "GOT THE POST!"
+   },
+   {
+    "t": 4.53,
+    "player": "X4",
+    "text": "GOT FOUR!"
+   },
+   {
+    "t": 4.73,
+    "player": "X3",
+    "text": "GOT THREE!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-pen-bad": {
+  "title": "E2AL-053 penetration and recovery (bad)",
+  "duration": 10.41,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.54,
+   "drive": 2.54,
+   "help": 3.78,
+   "rotate": 3.88,
+   "p_kick": 4.43,
+   "p_kick_c": 5.175,
+   "kick": 4.43,
+   "p_skip": 6.275,
+   "p_skip_c": 7.64,
+   "shot": 8.14,
+   "shot_in": 9.21,
+   "end": 10.41
+  },
+  "calls": [
+   {
+    "t": 2.79,
+    "player": "X5",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.99,
+    "player": "X4",
+    "text": "GOT THE POST!"
+   }
+  ],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al53-g3": {
+  "title": "E2AL-053 game 3: penetration and reversal",
+  "duration": 15.117,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.8,
+   "p_wing_c": 1.54,
+   "drive": 2.54,
+   "help": 3.78,
+   "rotate": 3.88,
+   "p_kick": 4.43,
+   "p_kick_c": 5.175,
+   "kick": 4.43,
+   "recover": 4.48,
+   "p_rev": 6.475,
+   "p_rev_c": 7.1,
+   "rematch": 8.0,
+   "p_back": 8.4,
+   "p_back_c": 9.025,
+   "p_wing2": 10.125,
+   "p_wing2_c": 10.947,
+   "shot": 11.947,
+   "rim": 12.997,
+   "contest": 11.747,
+   "reb": 13.617,
+   "end": 15.117
+  },
+  "calls": [
+   {
+    "t": 2.79,
+    "player": "X5",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.99,
+    "player": "X4",
+    "text": "GOT THE POST!"
+   },
+   {
+    "t": 4.53,
+    "player": "X4",
+    "text": "GOT FOUR!"
+   },
+   {
+    "t": 4.73,
+    "player": "X3",
+    "text": "GOT THREE!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-ovl": {
+  "title": "E2AL-053 overload and the skip pass",
+  "duration": 9.893,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.9,
+   "p_wing_c": 1.621,
+   "p_corner": 2.821,
+   "p_corner_c": 3.443,
+   "sink": 4.143,
+   "p_back": 4.743,
+   "p_back_c": 5.365,
+   "p_skip": 6.415,
+   "p_skip_c": 7.993,
+   "end": 9.893
+  },
+  "calls": [
+   {
+    "t": 6.515,
+    "player": "X3",
+    "text": "BALL!"
+   },
+   {
+    "t": 6.665,
+    "player": "X1",
+    "text": "HELP!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-quick": {
+  "title": "E2AL-053 quick cut: jump to the ball",
+  "duration": 8.097,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.54,
+   "lane1": 2.591,
+   "handoff": 2.791,
+   "fill1": 5.432,
+   "p2": 5.732,
+   "p2_c": 6.497,
+   "end": 8.097
+  },
+  "calls": [
+   {
+    "t": 1.54,
+    "player": "X1",
+    "text": "JUMP!"
+   },
+   {
+    "t": 2.691,
+    "player": "X1",
+    "text": "YOURS!"
+   },
+   {
+    "t": 2.941,
+    "player": "X4",
+    "text": "GOT HIM!"
+   },
+   {
+    "t": 3.141,
+    "player": "X3",
+    "text": "GOT FOUR!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": [
+   {
+    "t": 2.791,
+    "cutter": "O1",
+    "from": "X1",
+    "to": "X4",
+    "returns": "O3"
+   }
+  ]
+ },
+ "e2al53-stag-good": {
+  "title": "E2AL-053 consecutive screens (good)",
+  "duration": 11.532,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.44,
+   "screen1": 4.577,
+   "screen2": 5.213,
+   "arrive": 6.285,
+   "s1": 3.484,
+   "s2": 4.239,
+   "p_top": 6.485,
+   "p_top_c": 7.693,
+   "p_back": 9.093,
+   "p_back_c": 10.032,
+   "end": 11.532
+  },
+  "calls": [
+   {
+    "t": 3.877,
+    "player": "X3",
+    "text": "SWITCH!"
+   },
+   {
+    "t": 4.463,
+    "player": "X1",
+    "text": "SWITCH!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ },
+ "e2al53-stag-bad": {
+  "title": "E2AL-053 consecutive screens (bad)",
+  "duration": 10.194,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.44,
+   "screen1": 4.577,
+   "screen2": 5.213,
+   "arrive": 6.285,
+   "s1": 3.484,
+   "s2": 4.239,
+   "s2_hit": 5.463,
+   "stuck": 5.463,
+   "p_top": 6.485,
+   "p_top_c": 7.424,
+   "shot": 7.924,
+   "shot_in": 8.994,
+   "end": 10.194
+  },
+  "calls": [
+   {
+    "t": 3.877,
+    "player": "X3",
+    "text": "SWITCH!"
+   }
+  ],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al53-formbad": {
+  "title": "E2AL-053 unclear assignments: two on the post",
+  "duration": 8.796,
+  "marks": {
+   "start": 0.0,
+   "arrive": 0.3,
+   "match": 1.5,
+   "p_wing": 3.4,
+   "p_wing_c": 4.14,
+   "p_corner": 5.24,
+   "p_corner_c": 6.026,
+   "shot": 6.526,
+   "shot_in": 7.596,
+   "end": 8.796
+  },
+  "calls": [
+   {
+    "t": 1.8,
+    "player": "X4",
+    "text": "POST!"
+   },
+   {
+    "t": 2.0,
+    "player": "X5",
+    "text": "POST!"
+   }
+  ],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al53-chase": {
+  "title": "E2AL-053 excessive chasing: his area is empty",
+  "duration": 9.33,
+  "marks": {
+   "start": 0.0,
+   "p_entry": 0.9,
+   "p_entry_c": 1.64,
+   "lane": 2.316,
+   "fill": 5.27,
+   "p_open": 5.72,
+   "p_open_c": 6.46,
+   "shot": 7.06,
+   "shot_in": 8.13,
+   "end": 9.33
+  },
+  "calls": [],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al53-rebwrong": {
+  "title": "E2AL-053 wrong rebounding assignments",
+  "duration": 7.661,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.7,
+   "p_wing_c": 1.44,
+   "shot": 2.44,
+   "rim": 3.49,
+   "boxout": 2.99,
+   "reb": 4.641,
+   "putback": 5.541,
+   "putback_in": 6.461,
+   "end": 7.661
+  },
+  "calls": [
+   {
+    "t": 2.74,
+    "player": "X4",
+    "text": "GOT FIVE!"
+   },
+   {
+    "t": 2.89,
+    "player": "X5",
+    "text": "GOT FIVE!"
+   }
+  ],
+  "mistake": true,
+  "exchanges": []
+ },
+ "e2al53-g1": {
+  "title": "E2AL-053 game 1: continuous cutting",
+  "duration": 16.338,
+  "marks": {
+   "start": 0.0,
+   "p1": 0.8,
+   "p1_c": 1.54,
+   "lane1": 2.591,
+   "handoff": 2.791,
+   "fill1": 5.432,
+   "p2": 5.782,
+   "p2_c": 6.547,
+   "lane2": 7.643,
+   "fill2": 11.002,
+   "p3": 11.902,
+   "p3_c": 12.67,
+   "p4": 13.97,
+   "p4_c": 14.738,
+   "end": 16.338
+  },
+  "calls": [
+   {
+    "t": 1.54,
+    "player": "X1",
+    "text": "JUMP!"
+   },
+   {
+    "t": 2.691,
+    "player": "X1",
+    "text": "YOURS!"
+   },
+   {
+    "t": 2.941,
+    "player": "X4",
+    "text": "GOT HIM!"
+   },
+   {
+    "t": 3.141,
+    "player": "X3",
+    "text": "GOT FOUR!"
+   },
+   {
+    "t": 6.547,
+    "player": "X2",
+    "text": "JUMP!"
+   },
+   {
+    "t": 7.793,
+    "player": "X2",
+    "text": "YOURS!"
+   },
+   {
+    "t": 8.043,
+    "player": "X5",
+    "text": "GOT HIM!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": [
+   {
+    "t": 2.791,
+    "cutter": "O1",
+    "from": "X1",
+    "to": "X4",
+    "returns": "O3"
+   },
+   {
+    "t": 7.893,
+    "cutter": "O2",
+    "from": "X2",
+    "to": "X5",
+    "returns": "O5"
+   }
+  ]
+ },
+ "e2al53-g2": {
+  "title": "E2AL-053 game 2: pin-down then ball screen",
+  "duration": 15.063,
+  "marks": {
+   "start": 0.0,
+   "pin": 2.629,
+   "pinscr": 2.629,
+   "switch": 2.479,
+   "p_wing": 5.43,
+   "p_wing_c": 6.175,
+   "p_back": 7.575,
+   "p_back_c": 8.32,
+   "use": 8.813,
+   "bscreen": 9.163,
+   "bscreen_hit": 9.513,
+   "show": 9.363,
+   "recover": 9.963,
+   "p_wing2": 10.863,
+   "p_wing2_c": 11.513,
+   "p_reset": 12.913,
+   "p_reset_c": 13.563,
+   "end": 15.063
+  },
+  "calls": [
+   {
+    "t": 2.129,
+    "player": "X3",
+    "text": "SWITCH!"
+   },
+   {
+    "t": 2.329,
+    "player": "X4",
+    "text": "SWITCH!"
+   },
+   {
+    "t": 8.863,
+    "player": "X5",
+    "text": "SCREEN LEFT!"
+   }
+  ],
+  "mistake": false,
+  "exchanges": []
+ }
+}

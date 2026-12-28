@@ -1,0 +1,437 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.35,
+ "voice_in": {
+  "I": -25.0,
+  "LRA": 3.9,
+  "TP": -4.9
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.6,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "The one-two-two full-court press. One defender on the ball, two wings, and two defenders deep. Its goal is not a steal. It is control.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.18
+  },
+  {
+   "text": "Unlike the one-two-one-one diamond, there is no middle interceptor and no early corner trap. Unlike the two-two-one, only one defender is in front.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.94
+  },
+  {
+   "text": "That second deep defender is the key. The long pass and the basket are always covered.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.58
+  },
+  {
+   "text": "Use it to slow the ball down, burn the eight-second count and the shot clock, and win turnovers when the offense gets careless.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.65,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.71
+  },
+  {
+   "text": "Three lines. The first line is D one, the point. He pressures the inbound and the first dribble.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.75
+  },
+  {
+   "text": "The second line is the two wings, D two and D three. They stop the ball on the sideline and set the traps.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "The back line is D four and D five. One takes the pass up the sideline. The other is the safety, and protects the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.39,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "Every pass changes the jobs: who has the ball, who has the middle, who has the basket?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.12
+  },
+  {
+   "text": "After a made basket, the press sets before the inbound.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.61
+  },
+  {
+   "text": "D one stands in front of the inbounder, shaded to the middle. The wings sit at the free-throw line extended, inside the receivers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.09
+  },
+  {
+   "text": "The back line is staggered. D five near half court, on the ball side. D four deeper than the deepest attacker.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.01
+  },
+  {
+   "text": "Every defender sees the ball and his area.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "D one is the point of the press. His first job is the inbound.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.52,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "After the catch, he sprints to the receiver's middle shoulder, an arm's length away, and turns him towards the sideline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "He never gives up the middle on the dribble.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.29
+  },
+  {
+   "text": "When the ball goes past him, he sprints back below the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.47
+  },
+  {
+   "text": "The ball-side wing is the wall. He stops the dribble up the sideline, in front of the ball, with his feet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "The weak-side wing drops into the middle lane. He guards the gap between the lines and reads the passer's eyes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.01
+  },
+  {
+   "text": "A lazy pass to the middle is his steal.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.55
+  },
+  {
+   "text": "When the ball is reversed, the two wings swap jobs.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.04
+  },
+  {
+   "text": "The ball-side back defender plays up the line, and takes away the pass along the sideline.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.49
+  },
+  {
+   "text": "The weak-side back defender is the safety: in the middle, deeper than every attacker.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "They move as a pair. When the ball changes sides, they slide diagonally: one up the line, the other back to the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.28
+  },
+  {
+   "text": "Never flat, never level. A flat back line gives up the pass behind it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.04
+  },
+  {
+   "text": "The press starts before the ball is in play.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.57
+  },
+  {
+   "text": "D one shades the middle, arms high. The pass to the middle is gone. The pass to the corner is allowed.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.19
+  },
+  {
+   "text": "A catch near the baseline and the sideline is the best start for the defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.85,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "The trap happens on the sideline, before half court. The dribbler is pushed up the line, and the wing stops him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.02,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.19
+  },
+  {
+   "text": "D three cuts off the sideline in front. D one closes from behind, on the middle side. Knees close, hands up, no reaching.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "Behind the trap, the help is ready. D two takes the middle, D five takes the pass up the line, D four owns the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.24,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "The pass back is the only easy pass. It goes away from the basket, and the clock keeps running.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "The weakness of a single point is the reversal. The whole press must move together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.81
+  },
+  {
+   "text": "D one crosses inside the ball. D two steps up to stop the new ball handler. D three drops into the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.19
+  },
+  {
+   "text": "In the back line, D four steps up the line, and D five becomes the safety.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.94,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.64
+  },
+  {
+   "text": "If the reversal is fast, do not trap. Contain, push the ball wide again, and let the clock work.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "The middle of the floor is where a press breaks.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  },
+  {
+   "text": "If the ball is caught there, the nearest back defender steps up and stops it, in front. No lunge.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.54
+  },
+  {
+   "text": "The wings pinch from behind, D one sprints back below the ball, and the safety stays home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "Turn the ball back, or to the sideline. Never straight ahead.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.85
+  },
+  {
+   "text": "When the ball goes up the sideline, the ball-side back defender stops it, in front, and the trapper sprints back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.01,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.74
+  },
+  {
+   "text": "The safety takes the basket, the weak wing takes the middle, and D one sprints to the weak side.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "The press is over when the ball crosses half court under control.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "Every defender keeps his line. The press becomes the one-two-two half-court zone: one top, two wings, two low.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "One. An easy middle pass. The weak wing stays wide, and the ball goes straight through. Fix: the weak wing owns the middle lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.09,
+   "gain_db": 0.24,
+   "level_out_rel_db": -1.43
+  },
+  {
+   "text": "Two. Trapping without support. Nobody takes the next pass. Fix: middle, up the line, and the basket, before you trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.51,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.28
+  },
+  {
+   "text": "Three. A flat back line. The long pass goes over both. Fix: stagger them, the safety deepest.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.88,
+   "gain_db": 1.03,
+   "level_out_rel_db": -1.92
+  },
+  {
+   "text": "Four. Overcommitting to one side. Everyone slides to the ball, and the reversal is wide open. Fix: the weak side stays in the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.07
+  },
+  {
+   "text": "Five. Leaving the basket unprotected. The safety jumps a pass and misses. Fix: the deepest defender never gambles.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.3,
+   "gain_db": 0.45,
+   "level_out_rel_db": -1.62
+  },
+  {
+   "text": "Influence the inbound. Push the ball to the sideline. Trap there, before half court, and only with support.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "Own the middle, stagger the back line, and keep one defender between the ball and the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.25,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.07
+  },
+  {
+   "text": "Control the tempo, take the clock, and take the turnovers they give you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.92,
+   "gain_db": 0.07,
+   "level_out_rel_db": -1.58
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.88,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.37
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 3.5,
+  "TP": -1.5
+ }
+}

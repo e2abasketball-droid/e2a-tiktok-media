@@ -41,7 +41,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Two passes away: help side, one foot in the paint. The lowest one is the low man."
+   "Two passes away: help side, between your man and the middle of the floor. In this system, that means one foot in the paint; spacing and shooters can move it. The lowest one is the low man."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -109,7 +109,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Five. Everyone rotates one player up. The beaten defender sprints to the top. The ball-side corner never leaves his shooter."
+   "Five. Everyone rotates one player up. The beaten defender sprints to the top. In this system, the ball-side corner stays attached to his shooter."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -121,11 +121,19 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "On the kick-out, the helper recovers with a short closeout. Nobody else rotates."
+   "On the kick-out, the helper recovers with a short closeout. If the help stopped the ball early, nobody else has to rotate."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "But if the drive beats the gap help and gets deep, the low man steps up and protects the rim, and the weak side rotates down behind him."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Now the kick-out goes to the weak side. The nearest defender closes out under control, and the next one takes the next pass."
   ],
   [
    "tag:slower, confident teaching",
-   "Baseline drives need the low man, and a rotation. Middle drives need gap help, and a recovery."
+   "Baseline drives need the low man, and a rotation. Middle drives start with gap help and a recovery, and need a rotation once they get deep."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -165,7 +173,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Under control, he cannot shoot or drive. When he passes, jump to the ball."
+   "Under control, he takes away the easy shot and the straight-line drive. When he passes, jump to the ball."
   ],
   [
    "tag:clear, decisive",
@@ -242,6 +250,256 @@
   [
    "tag:calm, warm, confident",
    "E2A Learn. More than a game."
+  ]
+ ],
+ "v3_map": [
+  [
+   "old",
+   0
+  ],
+  [
+   "old",
+   1
+  ],
+  [
+   "old",
+   2
+  ],
+  [
+   "old",
+   3
+  ],
+  [
+   "old",
+   4
+  ],
+  [
+   "old",
+   5
+  ],
+  [
+   "old",
+   6
+  ],
+  [
+   "old",
+   7
+  ],
+  [
+   "old",
+   8
+  ],
+  [
+   "chg",
+   9
+  ],
+  [
+   "old",
+   10
+  ],
+  [
+   "old",
+   11
+  ],
+  [
+   "old",
+   12
+  ],
+  [
+   "old",
+   13
+  ],
+  [
+   "old",
+   14
+  ],
+  [
+   "old",
+   15
+  ],
+  [
+   "old",
+   16
+  ],
+  [
+   "old",
+   17
+  ],
+  [
+   "old",
+   18
+  ],
+  [
+   "old",
+   19
+  ],
+  [
+   "old",
+   20
+  ],
+  [
+   "old",
+   21
+  ],
+  [
+   "old",
+   22
+  ],
+  [
+   "old",
+   23
+  ],
+  [
+   "old",
+   24
+  ],
+  [
+   "old",
+   25
+  ],
+  [
+   "chg",
+   26
+  ],
+  [
+   "old",
+   27
+  ],
+  [
+   "old",
+   28
+  ],
+  [
+   "chg",
+   29
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "new",
+   null
+  ],
+  [
+   "chg",
+   30
+  ],
+  [
+   "old",
+   31
+  ],
+  [
+   "old",
+   32
+  ],
+  [
+   "old",
+   33
+  ],
+  [
+   "old",
+   34
+  ],
+  [
+   "old",
+   35
+  ],
+  [
+   "old",
+   36
+  ],
+  [
+   "old",
+   37
+  ],
+  [
+   "old",
+   38
+  ],
+  [
+   "old",
+   39
+  ],
+  [
+   "chg",
+   40
+  ],
+  [
+   "old",
+   41
+  ],
+  [
+   "old",
+   42
+  ],
+  [
+   "old",
+   43
+  ],
+  [
+   "old",
+   44
+  ],
+  [
+   "old",
+   45
+  ],
+  [
+   "old",
+   46
+  ],
+  [
+   "old",
+   47
+  ],
+  [
+   "old",
+   48
+  ],
+  [
+   "old",
+   49
+  ],
+  [
+   "old",
+   50
+  ],
+  [
+   "old",
+   51
+  ],
+  [
+   "old",
+   52
+  ],
+  [
+   "old",
+   53
+  ],
+  [
+   "old",
+   54
+  ],
+  [
+   "old",
+   55
+  ],
+  [
+   "old",
+   56
+  ],
+  [
+   "old",
+   57
+  ],
+  [
+   "old",
+   58
+  ],
+  [
+   "old",
+   59
   ]
  ]
 }

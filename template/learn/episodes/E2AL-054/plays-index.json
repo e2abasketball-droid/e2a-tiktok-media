@@ -1,0 +1,329 @@
+{
+ "e2al54-c2-align": {
+  "title": "E2AL-054 initial assignments: inbound pressure, denial, the middle, deep protection",
+  "duration": 5.4,
+  "marks": {
+   "start": 0.0,
+   "end": 5.4
+  }
+ },
+ "e2al54-c3-contain": {
+  "title": "E2AL-054 on-ball containment: stance, distance, middle shoulder, slide",
+  "duration": 12.005,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "zig1": 4.501,
+   "zig2": 5.914,
+   "slow": 7.314,
+   "burst": 8.214,
+   "cross": 9.525,
+   "end": 12.005
+  }
+ },
+ "e2al54-c4-turn": {
+  "title": "E2AL-054 turning the ball handler: beat him to the spot, every turn costs time",
+  "duration": 12.09,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "try_mid": 4.501,
+   "turn1": 5.866,
+   "to_side": 5.886,
+   "turn2": 7.566,
+   "back_mid": 7.586,
+   "turn3": 8.966,
+   "cross": 10.89,
+   "end": 12.09
+  }
+ },
+ "e2al54-c5-shift": {
+  "title": "E2AL-054 off-ball: one pass away deny, two passes away help; every pass moves everyone",
+  "duration": 10.302,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "reverse": 5.501,
+   "reverse_c": 6.278,
+   "end": 10.302
+  }
+ },
+ "e2al54-c5-backdoor": {
+  "title": "E2AL-054 backdoor covered: turn your head with him and run his cut; D5 deep",
+  "duration": 9.109,
+  "marks": {
+   "start": 0.0,
+   "plant": 6.144,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "backdoor": 6.144,
+   "end": 9.109
+  }
+ },
+ "e2al54-c6-over": {
+  "title": "E2AL-054 backcourt ball screen: call it, over the top, show and recover",
+  "duration": 10.306,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "screen_call": 4.634,
+   "use": 6.006,
+   "screen": 5.334,
+   "show": 6.006,
+   "recover": 6.756,
+   "end": 10.306
+  }
+ },
+ "e2al54-c6-switch": {
+  "title": "E2AL-054 backcourt ball screen: too tight, switch, new matchups at once",
+  "duration": 10.306,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "screen_call": 4.634,
+   "use": 6.006,
+   "screen": 5.334,
+   "switch": 6.006,
+   "end": 10.306
+  }
+ },
+ "e2al54-c7-trap": {
+  "title": "E2AL-054 selective trap: he turns his back on the sideline, the second defender commits",
+  "duration": 10.315,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "back": 6.085,
+   "trap": 7.315,
+   "commit": 5.715,
+   "rotate": 5.915,
+   "steal": 8.665,
+   "steal_c": 9.115,
+   "end": 10.315
+  }
+ },
+ "e2al54-c7-escape": {
+  "title": "E2AL-054 the ball escapes the trap: everyone sprints back and finds a man",
+  "duration": 10.6,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "back": 6.085,
+   "trap": 7.315,
+   "commit": 5.715,
+   "rotate": 5.915,
+   "escape": 8.465,
+   "escape_c": 9.065,
+   "sprint": 8.615,
+   "end": 10.6
+  }
+ },
+ "e2al54-c8-half": {
+  "title": "E2AL-054 into the half court: same matchups, the switch is called and kept",
+  "duration": 7.099,
+  "marks": {
+   "start": 0.0,
+   "call": 0.4,
+   "cross": 0.4,
+   "wing": 4.276,
+   "wing_c": 4.899,
+   "settle": 5.299,
+   "end": 7.099
+  }
+ },
+ "e2al54-m1-close": {
+  "title": "E2AL-054 mistake: pressure without containment (too close)",
+  "duration": 10.269,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "blowby": 5.271,
+   "end": 10.269
+  }
+ },
+ "e2al54-m2-lane": {
+  "title": "E2AL-054 mistake: opening the driving lane (no influence)",
+  "duration": 9.913,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "middle": 4.501,
+   "end": 9.913
+  }
+ },
+ "e2al54-m3-reach": {
+  "title": "E2AL-054 mistake: reach-in foul from behind",
+  "duration": 7.707,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "foul": 5.957,
+   "end": 7.707
+  }
+ },
+ "e2al54-m4-lost": {
+  "title": "E2AL-054 mistake: losing your man (ball watching), backdoor behind him",
+  "duration": 13.107,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "backdoor": 6.02,
+   "long": 7.77,
+   "long_c": 9.162,
+   "layup": 11.507,
+   "layup_in": 11.907,
+   "gather": 10.909,
+   "end": 13.107
+  }
+ },
+ "e2al54-m5-gamble": {
+  "title": "E2AL-054 mistake: gambling for the interception, four on three",
+  "duration": 12.137,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "gamble": 5.372,
+   "miss": 5.522,
+   "miss_c": 6.637,
+   "4v3": 7.237,
+   "end": 12.137
+  }
+ },
+ "e2al54-m6-nodeep": {
+  "title": "E2AL-054 mistake: no deep protection, one long pass beats the press",
+  "duration": 7.73,
+  "marks": {
+   "start": 0.0,
+   "long": 2.15,
+   "long_c": 3.974,
+   "inbound": 2.15,
+   "inbound_c": 3.974,
+   "layup": 6.13,
+   "layup_in": 6.53,
+   "gather": 5.532,
+   "end": 7.73
+  }
+ },
+ "e2al54-m7-silent": {
+  "title": "E2AL-054 mistake: silence on the screen, two on the ball, the screener is open",
+  "duration": 13.082,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "screen_call": 4.634,
+   "use": 6.006,
+   "screen": 5.334,
+   "both": 6.406,
+   "open": 7.656,
+   "open_c": 8.216,
+   "end": 13.082
+  }
+ },
+ "e2al54-g1-control": {
+  "title": "E2AL-054 possession 1: controlled pressure, two turns, crosses late",
+  "duration": 12.48,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "turn1": 5.879,
+   "turn2": 7.679,
+   "denied": 7.279,
+   "cross": 9.979,
+   "end": 12.48
+  }
+ },
+ "e2al54-g2-screen": {
+  "title": "E2AL-054 possession 2: backcourt screen, called, over the top, show and recover",
+  "duration": 11.806,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "screen_call": 4.634,
+   "use": 6.006,
+   "screen": 5.334,
+   "show": 6.006,
+   "recover": 6.756,
+   "side": 7.626,
+   "cross": 9.706,
+   "end": 11.806
+  }
+ },
+ "e2al54-g3-help": {
+  "title": "E2AL-054 possession 3: beaten, D3 stops the ball, D2 rotates, D1 sprints back",
+  "duration": 10.576,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "cross": 5.471,
+   "stop": 7.476,
+   "rotate": 7.676,
+   "stopped": 9.376,
+   "end": 10.576
+  }
+ },
+ "e2al54-g3-wrong": {
+  "title": "E2AL-054 possession 3 done wrong: nobody helps, nobody talks, layup",
+  "duration": 15.833,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.825,
+   "inbound": 2.641,
+   "inbound_c": 3.551,
+   "catch": 3.551,
+   "cross": 5.471,
+   "layup": 14.233,
+   "layup_in": 14.633,
+   "gather": 13.635,
+   "end": 15.833
+  }
+ }
+}

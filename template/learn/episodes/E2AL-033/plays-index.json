@@ -1,0 +1,450 @@
+{
+ "e2al33-recog": {
+  "title": "Recognise it: only his man follows",
+  "duration": 11.62,
+  "marks": {
+   "start": 0.0,
+   "cut": 1.0,
+   "through": 8.679,
+   "p_wing": 8.279,
+   "p_wing_c": 9.02,
+   "end": 11.62
+  },
+  "chapter": 1
+ },
+ "e2al33-gaps": {
+  "title": "Stand in the gaps and reverse the ball",
+  "duration": 10.857,
+  "marks": {
+   "start": 0.0,
+   "dr": 1.2,
+   "p_corner": 2.95,
+   "p_corner_c": 3.982,
+   "p_back": 5.132,
+   "p_back_c": 6.566,
+   "p_hp": 7.566,
+   "p_hp_c": 8.157,
+   "end": 10.857
+  },
+  "chapter": 2
+ },
+ "e2al33-decoy-weak": {
+  "title": "Decoy: the scorer relocates weak side",
+  "duration": 13.04,
+  "marks": {
+   "start": 0.0,
+   "clear": 0.8,
+   "cleared": 7.677,
+   "p_wing": 7.077,
+   "p_wing_c": 7.848,
+   "p_short": 8.998,
+   "p_short_c": 9.764,
+   "shot": 10.364,
+   "shot_in": 11.284,
+   "end": 13.04
+  },
+  "chapter": 3
+ },
+ "e2al33-decoy-base": {
+  "title": "Decoy: baseline run, corner to corner",
+  "duration": 12.12,
+  "marks": {
+   "start": 0.0,
+   "run": 0.9,
+   "ran": 8.526,
+   "p_wing": 2.2,
+   "p_wing_c": 2.941,
+   "p_hp": 8.226,
+   "p_hp_c": 8.946,
+   "shot": 9.446,
+   "shot_in": 10.366,
+   "end": 12.12
+  },
+  "chapter": 3
+ },
+ "e2al33-scr-help": {
+  "title": "Scorer screens: the chaser helps, the scorer pops",
+  "duration": 8.04,
+  "marks": {
+   "start": 0.0,
+   "set": 1.75,
+   "lift": 1.9,
+   "hit": 2.644,
+   "pop": 3.632,
+   "p_pop": 4.311,
+   "p_pop_c": 4.761,
+   "shot": 5.211,
+   "shot_in": 6.281,
+   "scorer screens": 1.75,
+   "scorer screens_hit": 2.644,
+   "end": 8.04
+  },
+  "chapter": 4
+ },
+ "e2al33-scr-stay": {
+  "title": "Scorer screens: the chaser stays, the cutter is open",
+  "duration": 7.2,
+  "marks": {
+   "start": 0.0,
+   "set": 1.75,
+   "lift": 1.9,
+   "hit": 2.644,
+   "p_wing": 3.132,
+   "p_wing_c": 3.894,
+   "shot": 4.394,
+   "shot_in": 5.464,
+   "scorer screens": 1.75,
+   "scorer screens_hit": 2.644,
+   "end": 7.2
+  },
+  "chapter": 4
+ },
+ "e2al33-scr-swap": {
+  "title": "Scorer screens: exchange, the scorer slips",
+  "duration": 5.567,
+  "marks": {
+   "start": 0.0,
+   "set": 1.55,
+   "slip": 2.0,
+   "p_slip": 2.294,
+   "p_slip_c": 3.049,
+   "layup": 3.967,
+   "layup_in": 4.367,
+   "gather": 3.369,
+   "end": 5.567
+  },
+  "chapter": 4
+ },
+ "e2al33-hp-shot": {
+  "title": "High post: nobody steps up",
+  "duration": 5.16,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.6,
+   "p_hp": 1.254,
+   "p_hp_c": 1.889,
+   "shot": 2.489,
+   "shot_in": 3.409,
+   "end": 5.16
+  },
+  "chapter": 5
+ },
+ "e2al33-hp-short": {
+  "title": "High post: low steps up, short corner",
+  "duration": 6.88,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.6,
+   "p_hp": 1.254,
+   "p_hp_c": 1.889,
+   "p_short": 2.889,
+   "p_short_c": 3.668,
+   "shot": 4.218,
+   "shot_in": 5.138,
+   "end": 6.88
+  },
+  "chapter": 5
+ },
+ "e2al33-hp-highlow": {
+  "title": "High post: the other low slides, high-low",
+  "duration": 5.947,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.6,
+   "p_hp": 1.254,
+   "p_hp_c": 1.889,
+   "dive": 2.039,
+   "p_hl": 2.899,
+   "p_hl_c": 3.429,
+   "layup": 4.347,
+   "layup_in": 4.747,
+   "gather": 3.749,
+   "end": 5.947
+  },
+  "chapter": 5
+ },
+ "e2al33-hp-kick": {
+  "title": "High post: top sinks, kick out",
+  "duration": 7.0,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.6,
+   "p_hp": 1.254,
+   "p_hp_c": 1.889,
+   "p_kick": 2.889,
+   "p_kick_c": 3.633,
+   "shot": 4.183,
+   "shot_in": 5.253,
+   "end": 7.0
+  },
+  "chapter": 5
+ },
+ "e2al33-overload": {
+  "title": "Strong-side overload",
+  "duration": 7.0,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.0,
+   "p_wing_c": 1.741,
+   "p_short": 3.041,
+   "p_short_c": 3.842,
+   "shot": 4.342,
+   "shot_in": 5.262,
+   "end": 7.0
+  },
+  "chapter": 6
+ },
+ "e2al33-overload-rev": {
+  "title": "Overload taken away: reverse the ball",
+  "duration": 8.76,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 1.0,
+   "p_wing_c": 1.741,
+   "taken": 2.141,
+   "p_back": 2.991,
+   "p_back_c": 3.732,
+   "p_rev": 4.732,
+   "p_rev_c": 5.431,
+   "shot": 5.931,
+   "shot_in": 7.001,
+   "end": 8.76
+  },
+  "chapter": 6
+ },
+ "e2al33-stagger": {
+  "title": "Freeing the scorer: stagger screens",
+  "duration": 7.845,
+  "marks": {
+   "start": 0.0,
+   "go": 1.9,
+   "bump": 2.65,
+   "p_stag": 3.389,
+   "p_stag_c": 4.117,
+   "p_swing": 5.117,
+   "p_swing_c": 5.845,
+   "screen1": 1.3,
+   "screen1_hit": 2.88,
+   "screen2": 1.8,
+   "screen2_hit": 4.12,
+   "end": 7.845
+  },
+  "chapter": 7
+ },
+ "e2al33-backdoor": {
+  "title": "Freeing the scorer: backdoor",
+  "duration": 6.272,
+  "marks": {
+   "start": 0.0,
+   "plant": 1.382,
+   "p_bd": 1.892,
+   "p_bd_c": 2.765,
+   "p_dump": 3.165,
+   "p_dump_c": 3.615,
+   "layup": 4.672,
+   "layup_in": 5.072,
+   "gather": 4.074,
+   "end": 6.272
+  },
+  "chapter": 7
+ },
+ "e2al33-scr-chaser": {
+  "title": "Freeing the scorer: screen the chaser",
+  "duration": 7.374,
+  "marks": {
+   "start": 0.0,
+   "go": 1.35,
+   "p_wing": 2.637,
+   "p_wing_c": 3.087,
+   "p_elbow": 4.087,
+   "p_elbow_c": 4.754,
+   "shot": 5.254,
+   "shot_in": 6.174,
+   "screens the chaser": 1.3,
+   "end": 7.374
+  },
+  "chapter": 7
+ },
+ "e2al33-relocate": {
+  "title": "Freeing the scorer: relocate after help",
+  "duration": 6.88,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "reloc": 1.3,
+   "p_kick": 2.638,
+   "p_kick_c": 3.566,
+   "shot": 4.066,
+   "shot_in": 5.136,
+   "end": 6.88
+  },
+  "chapter": 7
+ },
+ "e2al33-creator-drive": {
+  "title": "Secondary creator: drive and kick",
+  "duration": 7.0,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.9,
+   "p_kick": 2.738,
+   "p_kick_c": 3.691,
+   "shot": 4.191,
+   "shot_in": 5.261,
+   "end": 7.0
+  },
+  "chapter": 8
+ },
+ "e2al33-creator-elbow": {
+  "title": "Secondary creator: elbow to baseline cutter",
+  "duration": 5.437,
+  "marks": {
+   "start": 0.0,
+   "p_elbow": 1.003,
+   "p_elbow_c": 1.453,
+   "bcut": 1.553,
+   "p_base": 2.14,
+   "p_base_c": 2.919,
+   "layup": 3.837,
+   "layup_in": 4.237,
+   "gather": 3.239,
+   "end": 5.437
+  },
+  "chapter": 8
+ },
+ "e2al33-m-force": {
+  "title": "Mistake: forcing the pass to the scorer",
+  "duration": 4.842,
+  "marks": {
+   "start": 0.0,
+   "p_force": 1.55,
+   "p_force_c": 2.05,
+   "steal": 2.05,
+   "break": 2.55,
+   "end": 4.842
+  },
+  "chapter": 9
+ },
+ "e2al33-m-stand": {
+  "title": "Mistake: four players standing",
+  "duration": 7.72,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 3.25,
+   "p_wing_c": 3.991,
+   "shot": 5.291,
+   "rim": 6.341,
+   "end": 7.72
+  },
+  "chapter": 9
+ },
+ "e2al33-m-nohp": {
+  "title": "Mistake: nobody in the high post",
+  "duration": 6.84,
+  "marks": {
+   "start": 0.0,
+   "p_1": 0.9,
+   "p_1_c": 1.641,
+   "p_2": 2.741,
+   "p_2_c": 3.482,
+   "shot": 4.382,
+   "rim": 5.432,
+   "end": 6.84
+  },
+  "chapter": 9
+ },
+ "e2al33-m-dribble": {
+  "title": "Mistake: too much dribbling",
+  "duration": 8.101,
+  "marks": {
+   "start": 0.0,
+   "stuck": 5.501,
+   "end": 8.101
+  },
+  "chapter": 9
+ },
+ "e2al33-m-crowd": {
+  "title": "Mistake: three players inside",
+  "duration": 5.44,
+  "marks": {
+   "start": 0.0,
+   "drive": 1.2,
+   "shot": 3.052,
+   "rim": 3.972,
+   "end": 5.44
+  },
+  "chapter": 9
+ },
+ "e2al33-m-rush": {
+  "title": "Mistake: rushed contested shot",
+  "duration": 5.0,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.9,
+   "p_wing_c": 1.641,
+   "shot": 1.991,
+   "rim": 3.041,
+   "end": 5.0
+  },
+  "chapter": 9
+ },
+ "e2al33-game1": {
+  "title": "Possession 1: decoy, high post, short corner",
+  "duration": 14.36,
+  "marks": {
+   "start": 0.0,
+   "clear": 0.7,
+   "p_hp": 8.739,
+   "p_hp_c": 9.374,
+   "p_short": 10.374,
+   "p_short_c": 11.153,
+   "shot": 11.703,
+   "shot_in": 12.623,
+   "end": 14.36
+  },
+  "chapter": 10
+ },
+ "e2al33-game2": {
+  "title": "Possession 2: the scorer screens",
+  "duration": 8.44,
+  "marks": {
+   "start": 0.0,
+   "lift": 3.2,
+   "p_wing": 4.432,
+   "p_wing_c": 5.144,
+   "shot": 5.644,
+   "shot_in": 6.714,
+   "scorer screens": 3.05,
+   "scorer screens_hit": 3.944,
+   "end": 8.44
+  },
+  "chapter": 10
+ },
+ "e2al33-game3": {
+  "title": "Possession 3: patience, then the scorer",
+  "duration": 12.823,
+  "marks": {
+   "start": 0.0,
+   "p_1": 0.7,
+   "p_1_c": 1.441,
+   "p_2": 2.541,
+   "p_2_c": 3.282,
+   "drive": 3.732,
+   "p_3": 5.379,
+   "p_3_c": 6.03,
+   "p_4": 7.03,
+   "p_4_c": 7.786,
+   "go": 7.836,
+   "bump": 8.586,
+   "p_stag": 9.344,
+   "p_stag_c": 10.053,
+   "shot": 10.553,
+   "shot_in": 11.623,
+   "screen1": 7.236,
+   "screen1_hit": 9.0,
+   "screen2": 7.736,
+   "screen2_hit": 10.12,
+   "end": 12.823
+  },
+  "chapter": 10
+ }
+}

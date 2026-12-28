@@ -1,0 +1,251 @@
+{
+ "master": {
+  "file": "tactical/episodes/z131iq/build/e2a-how-to-beat-131-zone-v1-master.mp4",
+  "frames": 1057,
+  "bad_frames": 60,
+  "bad_list": [
+   997,
+   998,
+   999,
+   1000,
+   1001,
+   1002,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010,
+   1011,
+   1012,
+   1013,
+   1014,
+   1015,
+   1016,
+   1017,
+   1018,
+   1019,
+   1020,
+   1021,
+   1022,
+   1023,
+   1024,
+   1025,
+   1026,
+   1027,
+   1028,
+   1029,
+   1030,
+   1031,
+   1032,
+   1033,
+   1034,
+   1035,
+   1036,
+   1037,
+   1038,
+   1039,
+   1040,
+   1041,
+   1042,
+   1043,
+   1044,
+   1045,
+   1046
+  ],
+  "frozen": [
+   {
+    "span": [
+     1.62,
+     2.835
+    ],
+    "n": 35,
+    "diff_mean": 0.407,
+    "diff_p99": 0.781,
+    "diff_max": 0.813,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   },
+   {
+    "span": [
+     9.805,
+     10.86
+    ],
+    "n": 31,
+    "diff_mean": 0.681,
+    "diff_p99": 1.328,
+    "diff_max": 1.343,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   },
+   {
+    "span": [
+     11.06,
+     13.661
+    ],
+    "n": 77,
+    "diff_mean": 3.981,
+    "diff_p99": 9.549,
+    "diff_max": 9.555,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": [
+     {
+      "series": "luma",
+      "frame": 359,
+      "t": 11.97,
+      "depth": 1.99,
+      "frames": 10
+     },
+     {
+      "series": "gold",
+      "frame": 358,
+      "t": 11.93,
+      "depth": 615.0,
+      "frames": 10
+     }
+    ]
+   },
+   {
+    "span": [
+     25.445,
+     29.39
+    ],
+    "n": 118,
+    "diff_mean": 0.236,
+    "diff_p99": 6.143,
+    "diff_max": 11.215,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   },
+   {
+    "span": [
+     29.59,
+     32.9
+    ],
+    "n": 98,
+    "diff_mean": 0.502,
+    "diff_p99": 1.976,
+    "diff_max": 1.989,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": [
+     {
+      "series": "luma",
+      "frame": 944,
+      "t": 31.47,
+      "depth": 2.69,
+      "frames": 11
+     },
+     {
+      "series": "gold",
+      "frame": 945,
+      "t": 31.5,
+      "depth": 818.67,
+      "frames": 9
+     }
+    ]
+   }
+  ],
+  "shots": [
+   {
+    "shot": "hook",
+    "gold_mean": 6634.8,
+    "gold_jitter_mean": 0.043,
+    "gold_jitter_p99": 0.8619,
+    "gold_jitter_max": 1.6924
+   },
+   {
+    "shot": "bottom",
+    "gold_mean": 31346.2,
+    "gold_jitter_mean": 0.0207,
+    "gold_jitter_p99": 0.5012,
+    "gold_jitter_max": 0.6866
+   },
+   {
+    "shot": "reverse",
+    "gold_mean": 19582.6,
+    "gold_jitter_mean": 0.0447,
+    "gold_jitter_p99": 0.5857,
+    "gold_jitter_max": 2.6563
+   },
+   {
+    "shot": "choose",
+    "gold_mean": 3590.8,
+    "gold_jitter_mean": 0.0579,
+    "gold_jitter_p99": 0.22,
+    "gold_jitter_max": 0.2796
+   },
+   {
+    "shot": "readA",
+    "gold_mean": 12968.8,
+    "gold_jitter_mean": 0.0078,
+    "gold_jitter_p99": 0.0309,
+    "gold_jitter_max": 0.0356
+   },
+   {
+    "shot": "readB",
+    "gold_mean": 11733.3,
+    "gold_jitter_mean": 0.0214,
+    "gold_jitter_p99": 0.3808,
+    "gold_jitter_max": 0.907
+   },
+   {
+    "shot": "recap",
+    "gold_mean": 26262.6,
+    "gold_jitter_mean": 0.0161,
+    "gold_jitter_p99": 0.3831,
+    "gold_jitter_max": 0.4289
+   },
+   {
+    "shot": "close",
+    "gold_mean": 3407.1,
+    "gold_jitter_mean": 0.1699,
+    "gold_jitter_p99": 4.5744,
+    "gold_jitter_max": 11.14
+   }
+  ],
+  "cuts": [
+   {
+    "t": 2.935,
+    "frame": 88,
+    "diff": 2.113
+   },
+   {
+    "t": 6.675,
+    "frame": 200,
+    "diff": 1.279
+   },
+   {
+    "t": 10.96,
+    "frame": 329,
+    "diff": 1.324
+   },
+   {
+    "t": 13.761,
+    "frame": 413,
+    "diff": 38.517
+   },
+   {
+    "t": 19.65,
+    "frame": 590,
+    "diff": 53.608
+   },
+   {
+    "t": 25.045,
+    "frame": 751,
+    "diff": 0.694
+   },
+   {
+    "t": 29.49,
+    "frame": 885,
+    "diff": 47.394
+   }
+  ]
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "MASTER": {
+  "file": "tactical/episodes/hornsdr/build/e2a-horns-defensive-reads-v1-social.mp4",
+  "frames": 1523,
+  "bad_frames": 0,
+  "bad_list": [],
+  "frozen": [
+   {
+    "span": [
+     45.7,
+     50.1
+    ],
+    "n": 131,
+    "diff_mean": 0.286,
+    "diff_p99": 3.829,
+    "diff_max": 4.93,
+    "blinks": 0,
+    "blink_frames": [],
+    "dips": []
+   }
+  ],
+  "shots": [
+   {
+    "shot": "hook",
+    "gold_mean": 21346.9,
+    "gold_jitter_mean": 0.0205,
+    "gold_jitter_p99": 0.1134,
+    "gold_jitter_max": 0.1356
+   },
+   {
+    "shot": "intro1",
+    "gold_mean": 24152.3,
+    "gold_jitter_mean": 0.0058,
+    "gold_jitter_p99": 0.0327,
+    "gold_jitter_max": 0.0368
+   },
+   {
+    "shot": "intro2",
+    "gold_mean": 20306.2,
+    "gold_jitter_mean": 0.0136,
+    "gold_jitter_p99": 0.0304,
+    "gold_jitter_max": 0.0315
+   },
+   {
+    "shot": "action",
+    "gold_mean": 23127.8,
+    "gold_jitter_mean": 0.0119,
+    "gold_jitter_p99": 0.0339,
+    "gold_jitter_max": 0.0384
+   },
+   {
+    "shot": "decision",
+    "gold_mean": 13637.2,
+    "gold_jitter_mean": 0.0295,
+    "gold_jitter_p99": 0.3682,
+    "gold_jitter_max": 0.5377
+   },
+   {
+    "shot": "readA1",
+    "gold_mean": 21005.9,
+    "gold_jitter_mean": 0.0204,
+    "gold_jitter_p99": 0.1574,
+    "gold_jitter_max": 0.2073
+   },
+   {
+    "shot": "readA2",
+    "gold_mean": 20372.9,
+    "gold_jitter_mean": 0.0187,
+    "gold_jitter_p99": 0.0373,
+    "gold_jitter_max": 0.0382
+   },
+   {
+    "shot": "readB1",
+    "gold_mean": 20971.8,
+    "gold_jitter_mean": 0.0088,
+    "gold_jitter_p99": 0.216,
+    "gold_jitter_max": 0.2423
+   },
+   {
+    "shot": "readB2",
+    "gold_mean": 26495.5,
+    "gold_jitter_mean": 0.0053,
+    "gold_jitter_p99": 0.0251,
+    "gold_jitter_max": 0.0254
+   },
+   {
+    "shot": "readB3",
+    "gold_mean": 19165.5,
+    "gold_jitter_mean": 0.0034,
+    "gold_jitter_p99": 0.0094,
+    "gold_jitter_max": 0.0114
+   },
+   {
+    "shot": "lesson1",
+    "gold_mean": 937.2,
+    "gold_jitter_mean": 0.2784,
+    "gold_jitter_p99": 9.2948,
+    "gold_jitter_max": 9.4734
+   },
+   {
+    "shot": "lesson2",
+    "gold_mean": 11092.5,
+    "gold_jitter_mean": 0.0063,
+    "gold_jitter_p99": 0.0163,
+    "gold_jitter_max": 0.017
+   },
+   {
+    "shot": "close1",
+    "gold_mean": 24278.7,
+    "gold_jitter_mean": 0.0152,
+    "gold_jitter_p99": 0.0289,
+    "gold_jitter_max": 0.0294
+   },
+   {
+    "shot": "close2",
+    "gold_mean": 23582.1,
+    "gold_jitter_mean": 0.0203,
+    "gold_jitter_p99": 0.2154,
+    "gold_jitter_max": 0.2422
+   },
+   {
+    "shot": "close3",
+    "gold_mean": 18461.1,
+    "gold_jitter_mean": 0.0097,
+    "gold_jitter_p99": 0.2033,
+    "gold_jitter_max": 0.4657
+   }
+  ],
+  "cuts": [
+   {
+    "t": 4.0667,
+    "frame": 122,
+    "diff": 11.484
+   },
+   {
+    "t": 8.4333,
+    "frame": 253,
+    "diff": 0.45
+   },
+   {
+    "t": 11.8,
+    "frame": 354,
+    "diff": 2.157
+   },
+   {
+    "t": 16.1333,
+    "frame": 484,
+    "diff": 0.609
+   },
+   {
+    "t": 19.3667,
+    "frame": 581,
+    "diff": 8.181
+   },
+   {
+    "t": 22.5333,
+    "frame": 676,
+    "diff": 1.755
+   },
+   {
+    "t": 24.9,
+    "frame": 747,
+    "diff": 27.559
+   },
+   {
+    "t": 28.7667,
+    "frame": 863,
+    "diff": 1.266
+   },
+   {
+    "t": 31.9667,
+    "frame": 959,
+    "diff": 0.78
+   },
+   {
+    "t": 34.0,
+    "frame": 1020,
+    "diff": 58.243
+   },
+   {
+    "t": 36.7333,
+    "frame": 1102,
+    "diff": 55.606
+   },
+   {
+    "t": 40.8333,
+    "frame": 1225,
+    "diff": 74.144
+   },
+   {
+    "t": 42.7667,
+    "frame": 1283,
+    "diff": 0.877
+   },
+   {
+    "t": 45.6,
+    "frame": 1368,
+    "diff": 0.298
+   }
+  ]
+ }
+}

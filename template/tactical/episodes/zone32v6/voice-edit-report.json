@@ -1,0 +1,37 @@
+{
+ "A": {
+  "voice_s": 21.0,
+  "words": 42,
+  "last_end": 19.567,
+  "line_start": {
+   "watch": 0.15,
+   "setup": 2.55,
+   "help": 6.4,
+   "space": 9.05,
+   "score": 11.05,
+   "close": 17.4
+  }
+ },
+ "B": {
+  "voice_s": 21.0,
+  "words": 45,
+  "last_end": 19.567,
+  "line_start": {
+   "hookb": 0.25,
+   "setup": 2.55,
+   "help": 6.4,
+   "space": 9.05,
+   "score": 11.05,
+   "close": 17.4
+  }
+ },
+ "scribe_shift_s": {
+  "watch": -0.09,
+  "setup": -0.06,
+  "help": -0.145,
+  "space": -0.174,
+  "score": -0.08,
+  "close": -0.204,
+  "hookb": -0.05
+ }
+}

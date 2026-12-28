@@ -1,0 +1,9 @@
+{"lines": [
+ ["This is LEGAL in the EuroLeague... but ILLEGAL in the NBA!", 1.0, "A"],
+ ["Watch closely. The shot hits the rim... and bounces straight up.", 0.0, "B"],
+ ["In the EuroLeague, once the ball has touched the rim, this play can be LEGAL.", 0.0, "B"],
+ ["But in the NBA, there's an imaginary CYLINDER directly above the basket.", 0.5, "C"],
+ ["Touch the ball inside that cylinder... and it's basket INTERFERENCE.", 1.0, "D"],
+ ["Same play. Different rules.", 0.5, "E"],
+ ["Did you know that?", 0.0, "E"]
+]}

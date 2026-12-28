@@ -1,0 +1,9 @@
+{"episode": "E2A How to beat a 3-2 zone V6 (WATCH THE DEFENDER. ATTACK THE SPACE.). Master = lines 1-6 (hook A, defender-first); line 7 = hook B (scoring tease) recorded at the END of the same take for the A/B opening comparison (never regenerate).",
+ "narrator": "E2A standard (Nathaniel, eleven_v4) - tools/narrator.py",
+ "lines": [["tag:immediate, confident, like a coach pointing at the screen", "Watch this defender."],
+           ["tag:energetic, clear", "Against a three-two zone, get the ball into the high post."],
+           ["tag:building tension, slower", "Now watch what happens when the help steps up."],
+           ["tag:emphatic reveal", "He leaves space behind him."],
+           ["tag:fast and decisive", "Time the cut. Make the pass. Easy finish."],
+           ["tag:confident, punchy", "That's how you punish the rotation."],
+           ["tag:intriguing, confident", "How to beat a three-two zone."]]}

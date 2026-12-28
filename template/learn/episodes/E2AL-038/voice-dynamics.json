@@ -1,0 +1,565 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -19.59,
+ "voice_in": {
+  "I": -24.8,
+  "LRA": 5.0,
+  "TP": -4.7
+ },
+ "voice_out": {
+  "I": -16.3,
+  "LRA": 4.6,
+  "TP": -1.9
+ },
+ "lines": [
+  {
+   "text": "Transition defense. The ball changes hands, and for two seconds, nobody is guarded. Win those two seconds.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.36
+  },
+  {
+   "text": "Chapter one. Transition defense starts on offense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "Where you stand when the shot goes up decides how fast you get back. That is floor balance.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.02
+  },
+  {
+   "text": "Send two or three to the glass. Keep one or two back, above the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "It is a trade-off. More rebounders, more second chances, and more risk the other way.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.79,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.86
+  },
+  {
+   "text": "Here, two players are back. The outlet is stopped. No advantage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.22
+  },
+  {
+   "text": "Now all five crash the glass. One outlet, one long pass, and nobody is back. Layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.14
+  },
+  {
+   "text": "Chapter two. Recognizing the change of possession.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "A missed shot. The long rebound is already at the three-point line. The break starts now.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "A live-ball turnover. The most dangerous one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.1,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "A defensive rebound. Sprint before the outlet pass, not after it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.52
+  },
+  {
+   "text": "A made basket and a quick inbound. The possession is not over.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.18
+  },
+  {
+   "text": "Every moment you watch is a step the attack gains. Recognize, then run.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.77,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.87
+  },
+  {
+   "text": "Chapter three. First defensive priorities.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.34
+  },
+  {
+   "text": "Sprint back. Protect the basket. Stop or delay the ball. Find the immediate threats. Communicate and recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.13
+  },
+  {
+   "text": "The first defender back runs to the paint. The basket comes first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.63
+  },
+  {
+   "text": "The next one picks up the ball early, and makes it slow down.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.35,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.3
+  },
+  {
+   "text": "The others find the threats: the runner closest to the basket, then the shooters.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.68,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.89
+  },
+  {
+   "text": "Jobs depend on position, not on numbers. If your guard is deepest, he takes the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "Chapter four. Defending two on one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.66,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "One defender cannot stop two. His job: protect the basket, and buy time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.82,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.3
+  },
+  {
+   "text": "Start in the paint, balanced, between ball and basket. Read the ball handler.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Fake at the ball, then drop. Make him decide early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.26,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "Commit too soon, and one pass makes it a layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.17
+  },
+  {
+   "text": "Contest the finish without fouling. Sometimes they still score. Make it hard, and give the trailer time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.28
+  },
+  {
+   "text": "Chapter five. Defending three on two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.56
+  },
+  {
+   "text": "Two defenders in tandem: one on top, one at the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.11,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "The top defender stops the ball at the free-throw line. The bottom defender protects the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.46
+  },
+  {
+   "text": "Pass to the wing: the bottom defender takes the ball, the top defender drops to the basket.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.3
+  },
+  {
+   "text": "Talk on every pass. Ball. Basket. Delay until the trailers arrive.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.04
+  },
+  {
+   "text": "A quick extra pass can still beat them. Two cannot guard everything. Make the shot hard.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.48,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "Chapter six. Recovering from numerical disadvantages.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.53
+  },
+  {
+   "text": "Trailing defenders sprint back in straight lanes, to the paint, not to the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.55,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Look over your shoulder. Who has no defender? Who is closest to the basket?",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.78
+  },
+  {
+   "text": "Stop the immediate threat. Match up, and tell your teammates.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.09,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "Do not run across the court to find your own man. You leave someone open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 2.0
+  },
+  {
+   "text": "Chapter seven. Protecting against transition threes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.68
+  },
+  {
+   "text": "Modern teams also run to the three-point line. Corner runners, trailers, early wing passes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.87
+  },
+  {
+   "text": "The basket still comes first. Sprint to the paint, then find the shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.27,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "The corner runner: the defender in his lane stays one pass away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.93
+  },
+  {
+   "text": "The trailer arrives late at the top. The last defender back must find him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.34
+  },
+  {
+   "text": "Drive and kick: the help stops the drive, the next defender closes out. Short steps, high hand, under control.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.31,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.1
+  },
+  {
+   "text": "Chapter eight. Cross-matching and early offense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.33,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.7
+  },
+  {
+   "text": "After a turnover, a guard may end up on the center, and a big on the point guard.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.15,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.46
+  },
+  {
+   "text": "Take the nearest threat. Keep the cross-match while the attack is fast.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.41
+  },
+  {
+   "text": "When the ball stops, call the switch and get back to your man. Never while the ball is attacking.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.67,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.93
+  },
+  {
+   "text": "Chapter nine. Transition into organized defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "The emergency ends when the ball is stopped and everyone is guarded.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.61,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.1
+  },
+  {
+   "text": "Talk. Point. Find your man, and take your help position.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.18,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "An early ball screen. The big calls it, and the team plays its normal coverage.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.36
+  },
+  {
+   "text": "Chapter ten. Common mistakes.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.48,
+   "gain_db": 0.39,
+   "level_out_rel_db": -1.71
+  },
+  {
+   "text": "Complaining to the referee. Sprint first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.36,
+   "gain_db": 0.27,
+   "level_out_rel_db": -1.46
+  },
+  {
+   "text": "Watching the ball after a turnover. Turn and run to the paint.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.38,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.81
+  },
+  {
+   "text": "Two defenders chasing the ball. One stops it, the other takes the runner.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.25
+  },
+  {
+   "text": "Nobody protecting the basket. The first one back takes the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.71,
+   "gain_db": 0.62,
+   "level_out_rel_db": -1.75
+  },
+  {
+   "text": "Searching for your own man too early. Take the open attacker near you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.07
+  },
+  {
+   "text": "Ignoring the trailer. The last defender back finds him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.6,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.07
+  },
+  {
+   "text": "Uncontrolled closeouts. Sprint, chop your feet, high hand.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.25,
+   "gain_db": 0.16,
+   "level_out_rel_db": -1.66
+  },
+  {
+   "text": "Poor floor balance. Keep players back on every shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -21.62,
+   "gain_db": 0.53,
+   "level_out_rel_db": -1.41
+  },
+  {
+   "text": "Chapter eleven. Complete game situations.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.65
+  },
+  {
+   "text": "Possession one. A live-ball turnover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.45,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.1
+  },
+  {
+   "text": "The steal. The nearest defender sprints to the paint. The next stops the ball. The others match up. Half-court defense.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.49,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.97
+  },
+  {
+   "text": "Possession two. Three on two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -25.16,
+   "gain_db": 4.07,
+   "level_out_rel_db": -2.27
+  },
+  {
+   "text": "Top stops the ball. Bottom takes the wing, top drops. But the extra pass is too quick. They score, and they had to earn it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.9
+  },
+  {
+   "text": "Possession three. Early perimeter spacing.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -26.06,
+   "gain_db": 4.5,
+   "level_out_rel_db": -3.01
+  },
+  {
+   "text": "Corner runner, trailer at the top. Paint first, then out. Both shooters found, closeout under control. No easy three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.75
+  },
+  {
+   "text": "Balance the floor. Recognize. Sprint to the paint. Stop the ball. Find the shooters. Match up, then organize.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.05,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.6
+  },
+  {
+   "text": "Win the first two seconds. E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 5.3,
+  "TP": -1.5
+ }
+}

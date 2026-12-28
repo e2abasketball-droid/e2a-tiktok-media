@@ -1,0 +1,85 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.98,
+ "voice_in": {
+  "I": -23.7,
+  "LRA": 3.1,
+  "TP": -5.8
+ },
+ "voice_out": {
+  "I": -16.1,
+  "LRA": 3.0,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "EuroLeague has officially replaced the old UNSPORTSMANLIKE foul.",
+   "phase": "A",
+   "target_off": 1.0,
+   "level_in_db": -18.21,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.7
+  },
+  {
+   "text": "For the twenty-six, twenty-seven season, there are two new categories... DISRUPTIVE... and FLAGRANT.",
+   "phase": "B",
+   "target_off": 0.5,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "A disruptive foul stops the play unfairly. Like grabbing a player to kill a fast break.",
+   "phase": "C",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "A flagrant foul goes further. Reckless, dangerous, or excessive contact.",
+   "phase": "D",
+   "target_off": 1.0,
+   "level_in_db": -19.37,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.55
+  },
+  {
+   "text": "In these situations, both mean TWO free throws, plus possession.",
+   "phase": "E",
+   "target_off": 0.0,
+   "level_in_db": -19.19,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "But only FLAGRANT fouls count toward disqualification.",
+   "phase": "E",
+   "target_off": 0.5,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "Two flagrant fouls... and you're OUT.",
+   "phase": "F",
+   "target_off": 1.0,
+   "level_in_db": -18.13,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.57
+  },
+  {
+   "text": "Did you know EuroLeague changed this?",
+   "phase": "F",
+   "target_off": 0.0,
+   "level_in_db": -17.93,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.04
+  }
+ ],
+ "mix": {
+  "I": -14.5,
+  "LRA": 3.0,
+  "TP": -1.5
+ }
+}

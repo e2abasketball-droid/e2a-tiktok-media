@@ -1,0 +1,53 @@
+{
+ "track": "/tmp/claude-0/-home-user/dfdbc34b-71ba-559a-8c07-28302db66250/scratchpad/dp/cine-09x2.wav",
+ "offset_s": 14.07,
+ "duck_db": 4.0,
+ "reference_lufs": -46.2,
+ "bed_lufs": -46.2,
+ "event_hits": [
+  {
+   "event_s": 6.22,
+   "hit_s": 6.25,
+   "strength": 1.82
+  },
+  {
+   "event_s": 16.54,
+   "hit_s": 16.48,
+   "strength": 0.34
+  },
+  {
+   "event_s": 21.44,
+   "hit_s": 21.5,
+   "strength": 1.15
+  },
+  {
+   "event_s": 27.1,
+   "hit_s": 27.09,
+   "strength": 0.81
+  },
+  {
+   "event_s": 31.02,
+   "hit_s": 30.96,
+   "strength": 0.57
+  },
+  {
+   "event_s": 39.05,
+   "hit_s": 39.09,
+   "strength": 0.87
+  },
+  {
+   "event_s": 43.65,
+   "hit_s": 43.66,
+   "strength": 1.04
+  }
+ ],
+ "onset_strength_percentile_of_hits": [
+  100.0,
+  92.9,
+  99.4,
+  98.0,
+  96.8,
+  98.3,
+  99.2
+ ]
+}

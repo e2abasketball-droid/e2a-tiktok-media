@@ -1,0 +1,54 @@
+{
+ "lines": [
+  [
+   "Think you've stopped this baseline inbound?",
+   1.0,
+   "A"
+  ],
+  [
+   "Watch the third read.",
+   1.0,
+   "A"
+  ],
+  [
+   "Here's how it works.",
+   0.0,
+   "B"
+  ],
+  [
+   "First, the two cuts to the rim. If he's open, it's a quick pass and an easy layup.",
+   0.0,
+   "B"
+  ],
+  [
+   "Take that away, and the four and five set staggered screens.",
+   0.0,
+   "C"
+  ],
+  [
+   "The one comes off for an open three.",
+   1.0,
+   "C"
+  ],
+  [
+   "But if the five's defender switches out to stop the shooter...",
+   0.0,
+   "D"
+  ],
+  [
+   "the five dives straight to the rim. Nobody's left to stop him.",
+   1.0,
+   "D"
+  ],
+  [
+   "Three options. Same inbound.",
+   0.0,
+   "E"
+  ],
+  [
+   "Which one is your defense giving up?",
+   0.5,
+   "E"
+  ]
+ ]
+}

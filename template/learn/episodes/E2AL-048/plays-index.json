@@ -1,0 +1,338 @@
+{
+ "e2al48-stances": {
+  "title": "E2AL-048 three off-ball positions on the wing: standard, gap, aggressive denial",
+  "duration": 11.6,
+  "marks": {
+   "start": 0.0,
+   "standard": 0.0,
+   "gap": 3.4,
+   "deny": 6.8,
+   "end": 11.6
+  },
+  "calls": [],
+  "mirror": false
+ },
+ "e2al48-deny": {
+  "title": "E2AL-048 aggressive denial on the wing, no entry, ball reversed",
+  "duration": 8.558,
+  "marks": {
+   "start": 0.0,
+   "vcut": 2.31,
+   "denied": 3.74,
+   "reverse": 4.24,
+   "reverse_c": 4.958,
+   "end": 8.558
+  },
+  "calls": [],
+  "mirror": false
+ },
+ "e2al48-gap": {
+  "title": "E2AL-048 gap defense: the pass is allowed, the drive is not",
+  "duration": 7.234,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.584,
+   "entry_c": 1.4,
+   "catch": 1.4,
+   "drive": 2.35,
+   "stopped": 3.323,
+   "back": 3.673,
+   "back_c": 4.434,
+   "end": 7.234
+  },
+  "calls": [],
+  "mirror": false
+ },
+ "e2al48-bd": {
+  "title": "E2AL-048 backdoor: the big steps in and calls it, the denier recovers",
+  "duration": 9.296,
+  "marks": {
+   "start": 0.0,
+   "hips": 1.302,
+   "backdoor": 1.402,
+   "help": 1.602,
+   "clear": 3.852,
+   "recover": 4.002,
+   "end": 9.296
+  },
+  "calls": [
+   {
+    "t": 1.602,
+    "player": "X5",
+    "text": "BACKDOOR!"
+   }
+  ],
+  "mirror": false
+ },
+ "e2al48-bd-late": {
+  "title": "E2AL-048 MISTAKE: overplaying the lane, help late, backdoor layup",
+  "duration": 6.2,
+  "marks": {
+   "start": 0.0,
+   "hips": 1.302,
+   "backdoor": 1.402,
+   "help": 1.952,
+   "p_bd": 2.19,
+   "p_bd_c": 3.068,
+   "layup": 3.986,
+   "layup_in": 4.386,
+   "gather": 3.388,
+   "end": 6.2
+  },
+  "calls": [],
+  "mirror": false
+ },
+ "e2al48-bd-bigout": {
+  "title": "E2AL-048 MISTAKE: poor interior help, the big follows his man out, backdoor layup",
+  "duration": 6.2,
+  "marks": {
+   "start": 0.0,
+   "hips": 1.302,
+   "backdoor": 1.402,
+   "flash": 0.4,
+   "p_bd": 2.19,
+   "p_bd_c": 3.068,
+   "layup": 3.986,
+   "layup_in": 4.386,
+   "gather": 3.388,
+   "end": 6.2
+  },
+  "calls": [],
+  "mirror": false
+ },
+ "e2al48-tl-pd": {
+  "title": "E2AL-048 top lock against a pin-down, help home on the backdoor (E2AL-022 play)",
+  "duration": 7.703,
+  "marks": {
+   "start": 0.0,
+   "pindown": 1.603,
+   "set": 1.603,
+   "lock": 0.9,
+   "backdoor": 2.153,
+   "help": 2.453,
+   "recover": 3.353,
+   "end": 7.703
+  },
+  "calls": [
+   {
+    "t": 0.6,
+    "player": "X2",
+    "text": "TOP!"
+   },
+   {
+    "t": 2.253,
+    "player": "X4",
+    "text": "BACKDOOR!"
+   }
+  ],
+  "reused_from": "E2AL-022"
+ },
+ "e2al48-tl-nohelp": {
+  "title": "E2AL-048 MISTAKE: uncontested backdoor, top lock with no help (E2AL-022 play)",
+  "duration": 7.04,
+  "marks": {
+   "start": 0.0,
+   "pindown": 1.603,
+   "set": 1.603,
+   "lock": 0.9,
+   "backdoor": 2.153,
+   "p_bd": 2.085,
+   "p_bd_c": 3.278,
+   "layup": 4.201,
+   "layup_in": 4.601,
+   "gather": 3.603,
+   "end": 7.04
+  },
+  "calls": [
+   {
+    "t": 0.6,
+    "player": "X2",
+    "text": "TOP!"
+   }
+  ],
+  "reused_from": "E2AL-022"
+ },
+ "e2al48-nocomm": {
+  "title": "E2AL-048 MISTAKE: no call, the lock comes too late, open three (E2AL-022 play)",
+  "duration": 7.92,
+  "marks": {
+   "start": 0.0,
+   "sell": 0.35,
+   "pindown": 1.744,
+   "set": 1.744,
+   "cut": 1.944,
+   "blind": 0.9,
+   "p_wing": 3.572,
+   "p_wing_c": 4.394,
+   "catch": 4.394,
+   "shot": 4.844,
+   "shot_in": 5.914,
+   "end": 7.92,
+   "pindown_hit": 3.844
+  },
+  "calls": [],
+  "reused_from": "E2AL-022"
+ },
+ "e2al48-stag": {
+  "title": "E2AL-048 top lock against the stagger: no route, curl met low, reset far out",
+  "duration": 9.878,
+  "marks": {
+   "start": 0.0,
+   "stagger1": 2.198,
+   "stagger2": 1.722,
+   "lock": 0.6,
+   "curl": 2.418,
+   "met": 3.768,
+   "reset": 4.038,
+   "low": 2.198,
+   "ready": 1.722,
+   "sink": 1.2,
+   "p_reset": 5.713,
+   "p_reset_c": 6.378,
+   "catch": 6.378,
+   "end": 9.878,
+   "stagger1_hit": 2.358
+  },
+  "calls": [
+   {
+    "t": 0.55,
+    "player": "X2",
+    "text": "TOP! TOP!"
+   }
+  ],
+  "mirror": false
+ },
+ "e2al48-foul": {
+  "title": "E2AL-048 MISTAKE: illegal contact, the denier grabs and pushes the cutter",
+  "duration": 7.08,
+  "marks": {
+   "start": 0.0,
+   "vcut": 2.31,
+   "foul": 2.76,
+   "end": 7.08
+  },
+  "calls": [],
+  "mirror": false
+ },
+ "e2al48-ballwatch": {
+  "title": "E2AL-048 MISTAKE: losing the ball, the denier stares at his man, the drive goes past him",
+  "duration": 7.44,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.9,
+   "layup": 4.687,
+   "layup_in": 5.087,
+   "gather": 4.089,
+   "end": 7.44
+  },
+  "calls": [],
+  "mirror": false
+ },
+ "e2al48-overdeny": {
+  "title": "E2AL-048 MISTAKE: denying the wrong player, the gap is empty for the drive",
+  "duration": 7.32,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.9,
+   "layup": 4.598,
+   "layup_in": 4.998,
+   "gather": 4.0,
+   "end": 7.32
+  },
+  "calls": [],
+  "mirror": false
+ },
+ "e2al48-g1": {
+  "title": "E2AL-048 game 1: aggressive denial on the wing, no entry, ball reversed",
+  "duration": 16.036,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "vcut": 3.81,
+   "denied": 5.24,
+   "denied2": 9.692,
+   "reverse": 10.192,
+   "reverse_c": 10.91,
+   "swing": 12.11,
+   "swing_c": 12.836,
+   "end": 16.036
+  },
+  "calls": [],
+  "mirror": true
+ },
+ "e2al48-g2": {
+  "title": "E2AL-048 game 2: top lock against the stagger: no route, curl met low, reset far out",
+  "duration": 10.72,
+  "marks": {
+   "start": 0.0,
+   "stagger1": 2.198,
+   "stagger2": 1.722,
+   "lock": 0.6,
+   "curl": 2.418,
+   "met": 3.768,
+   "reset": 4.038,
+   "low": 2.198,
+   "ready": 1.722,
+   "sink": 1.2,
+   "p_reset": 5.713,
+   "p_reset_c": 6.378,
+   "catch": 6.378,
+   "shot": 7.978,
+   "shot_in": 9.048,
+   "late_shot": 7.978,
+   "end": 10.72,
+   "stagger1_hit": 2.358
+  },
+  "calls": [
+   {
+    "t": 0.55,
+    "player": "X2",
+    "text": "TOP! TOP!"
+   }
+  ],
+  "mirror": true
+ },
+ "e2al48-g3-bad": {
+  "title": "E2AL-048 game 3: MISTAKE: overplaying the lane, help late, backdoor layup",
+  "duration": 7.6,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "hips": 2.702,
+   "backdoor": 2.802,
+   "help": 3.352,
+   "p_bd": 3.59,
+   "p_bd_c": 4.468,
+   "layup": 5.386,
+   "layup_in": 5.786,
+   "gather": 4.788,
+   "end": 7.6
+  },
+  "calls": [],
+  "mirror": true
+ },
+ "e2al48-g3": {
+  "title": "E2AL-048 game 3: backdoor: the big steps in, the bounce pass is deflected",
+  "duration": 7.68,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.2,
+   "hips": 2.702,
+   "backdoor": 2.802,
+   "help": 3.002,
+   "p_bd": 3.652,
+   "p_bd_c": 4.521,
+   "steal": 4.521,
+   "recover": 5.402,
+   "end": 7.68
+  },
+  "calls": [
+   {
+    "t": 3.002,
+    "player": "X5",
+    "text": "BACKDOOR!"
+   }
+  ],
+  "mirror": true
+ }
+}

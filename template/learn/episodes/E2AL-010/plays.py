@@ -88,7 +88,7 @@ reg(p, end=r3(d + 3.0))
 # mirrored core (left side, same rules): X2 + X4 trap, X1 middle lane, X3 frontcourt middle
 p = setup221('e2al10-core-left', 'The same press, mirrored: trap on the left')
 p.move('O2', 0.45, [(-4.1, 23.0)], 'cut', tag='release wide')
-c = p.inbound('O4', 'O2', 1.0, style='chest', step_in=SAFE)
+c = p.inbound('O4', 'O2', 1.0, style='chest', step_in=SAFE, fl=0.88)  # V4 SYS-2: chest pass apex <= 2.4 m (0.97 s flew 2.53 m)
 p.press221(1.0, 'CATCH', -1, over={'X2': (-3.35, 22.15)})
 p.move('O1', 1.3, [(3.9, 23.4)], 'jog')
 p.move('O3', c + 0.7, [(-0.9, 17.2)], 'jog')
@@ -220,7 +220,7 @@ reg(p, end=r3(cf + 2.8))
 p, c, d = core_play('e2al10-s5-long', 'Situation 5: the long pass')
 t = r3(d + 1.0)
 p.move('O5', d - 0.3, [(5.3, 6.2)], 'cut', tag='deep, behind the second line')
-cl = p.lob('O1', 'O5', t, arc=4.6, over_trap=['X1', 'X3'], mark='long', speed=11.0)
+cl = p.lob('O1', 'O5', t, arc=3.8, over_trap=['X1', 'X3'], mark='long', speed=11.0)  # V4 (C-010-1): arc 4.6 -> 3.8; fullcourt.lob caps the flight (SYS-2)
 p.press221(t, 'LONG', 1, over={'X5': (3.75, 4.75), 'X4': (-0.5, 4.0), 'X3': (2.6, 8.8), 'X1': (1.6, 12.4), 'X2': (-1.6, 11.0)},
            kinds={'X5': 'shuffle', 'X1': 'sprint', 'X2': 'sprint', 'X3': 'sprint', 'X4': 'sprint'})
 p.move('O1', t + 0.4, [(4.6, 13.6)], 'run')
@@ -243,13 +243,18 @@ t0 = r3(c + 0.5)
 d1 = p.dribble('O1', t0, t0 + 2.4, [(5.2, 21.4), (5.6, 19.6)], 'walk')
 p.move('X1', t0 + 0.15, [(4.7, 20.9), (4.85, 19.05)], 'shuffle', tag='contain, inside hip')
 p.press221(t0 + 0.3, 'CATCH', 1, spots={'X2': (1.0, 19.6), 'X3': (4.4, 16.4), 'X4': (-1.4, 15.4), 'X5': (0.4, 7.6)})
+# V6 (owner 20 Dec, 5:42 double dribble): O1 keeps dribbling (in place) between the two dribbles; before, the 0.5 s
+# gap was a two-hand gather followed by a new dribble. Same path, same marks.
+p.ball.append({'type': 'hold', 'player': 'O1', 'from': r3(d1), 'to': r3(d1 + 0.5), 'dribble': True})
+p.tb = r3(d1 + 0.5)
+p.dribbles.append(('O1', r3(d1), r3(d1 + 0.5)))
 d2 = p.dribble('O1', d1 + 0.5, d1 + 3.4, [(5.7, 16.6), (5.4, 13.2)], 'walk', mark='cross')
 p.event('cross', r3(d1 + 2.6), player='O1')
 p.move('X1', d1 + 0.6, [(4.6, 16.4), (4.3, 12.6)], 'shuffle', tag='contain')
 # the press falls back into the 2-3 while the ball comes up slowly
 p.zone23(d1 + 1.0, 'R_WING', over={'X1': (3.6, 8.2), 'X3': (4.6, 3.6)})
 p.move('X1', d2 + 0.1, [(4.1, 8.4)], 'run')
-p.move('O3', d1 + 1.5, [(-1.4, 9.6)], 'jog')
+p.move('O3', d1 + 1.5, [(-0.8, 10.2)], 'jog')  # V4 (S-SPACING): >= 1.5 m from O5 (was 1.28 m)
 p.move('O2', d1 + 1.6, [(-4.6, 8.0)], 'jog')
 p.move('O4', d1 + 1.4, [(1.4, 16.6)], 'jog')
 d3 = p.dribble('O1', d2 + 0.3, d2 + 1.6, [(5.1, 8.6)], 'jog')
@@ -272,7 +277,7 @@ p.press221(t, 'MIDDLE', 1, over={'X3': (2.4, 14.2), 'X4': (-0.6, 10.0), 'X5': (1
 reg(p, end=r3(cm + 2.6))
 
 # =========================================================================== CHAPTER 8 + 11 (P3): press broken -> 2-3
-# quick pass through the middle before the trap: X5 stops the ball, everybody sprints back, basket - ball - shooter,
+# quick pass through the middle before the trap: X3 (in the middle, in front of the dribbler) stops the ball (V6: was 'X5'), everybody sprints back, basket - ball - shooter,
 # the front line becomes the top of the 2-3, X3 / X4 / X5 the back three
 p = setup221('e2al10-broken', 'Press broken: sprint back into the 2-3')
 c = first_catch(p)
@@ -354,7 +359,7 @@ p, c, d = core_play('e2al10-safetyhigh-bad', 'Mistake: safety too high', extra={
 p.flags['mistake'] = 'safety-high'
 p.move('O5', d - 0.5, [(-1.4, 6.6)], 'cut', tag='behind the safety')
 t = r3(max(d + 0.9, p.m['O5'].t - 0.9))
-cl = p.lob('O1', 'O5', t, arc=4.6, over_trap=['X1', 'X3'], mark='long', speed=11.0)
+cl = p.lob('O1', 'O5', t, arc=3.8, over_trap=['X1', 'X3'], mark='long', speed=11.0)  # V4 (C-010-1): arc 4.6 -> 3.8; fullcourt.lob caps the flight (SYS-2)
 p.move('X5', t + 0.25, [(0.4, 6.8)], 'sprint', tag='too high, too late')
 p.layup('O5', cl)
 reg(p, end=r3(p.marks['layup_in'] + 1.0))

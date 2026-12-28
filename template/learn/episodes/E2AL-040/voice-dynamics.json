@@ -1,0 +1,581 @@
+{
+ "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
+ "reference_db": -18.93,
+ "voice_in": {
+  "I": -24.5,
+  "LRA": 4.0,
+  "TP": -5.3
+ },
+ "voice_out": {
+  "I": -16.2,
+  "LRA": 3.7,
+  "TP": -2.0
+ },
+ "lines": [
+  {
+   "text": "Two players are beating you. So three defenders play zone, and two never leave their man.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.52
+  },
+  {
+   "text": "The triangle-and-two. Three defenders in a triangle. Two chasers, each glued to one scorer.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.29
+  },
+  {
+   "text": "Take the ball from both creators, protect the rim, and make the other three beat you.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.24
+  },
+  {
+   "text": "The box-and-one takes away one player. The triangle takes away two, with only three left in the zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.74,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.31
+  },
+  {
+   "text": "The triangle can point up, or down.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.0
+  },
+  {
+   "text": "One high, two low: strong at the rim, but the wings and corners are far away.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.21
+  },
+  {
+   "text": "Two high, one low: better on the perimeter, but the baseline is open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.46,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "We use one high, two low. One set of rules, every time.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.59,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.4
+  },
+  {
+   "text": "The chasers keep the ball out of their man's hands.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.21
+  },
+  {
+   "text": "One pass away, deny. Hand in the lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.28,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.66
+  },
+  {
+   "text": "Two passes away, sag, close enough to deny the next pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "Off-ball screen: the chaser goes over. The zone defender bumps the cutter, then gets back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "If he catches, contest every shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.44,
+   "gain_db": 0.01,
+   "level_out_rel_db": -1.44
+  },
+  {
+   "text": "And talk, to each other and to the zone.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.16
+  },
+  {
+   "text": "The top defender plays the ball and closes the high post.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.16,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
+  },
+  {
+   "text": "The low defenders protect the rim and the baseline. One is always at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.04,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  },
+  {
+   "text": "They help from the gap, and talk on every pass.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.14,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.22
+  },
+  {
+   "text": "Three defenders cannot cover everything. Make the open shot the worst one.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.86,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.87
+  },
+  {
+   "text": "Ball at the top: the top defender plays it. The low defenders hold the lane.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.91,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.94
+  },
+  {
+   "text": "Wing: the top defender closes out. Near low on the block, far low at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.33
+  },
+  {
+   "text": "Corner: the near low defender closes out. The far one slides to the block, the top drops to the elbow.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.25
+  },
+  {
+   "text": "High post: the top defender plays him. The lows hold the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.73,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.92
+  },
+  {
+   "text": "Weak side: everyone moves on the flight of the ball. The chasers never leave their men.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.38
+  },
+  {
+   "text": "Sometimes a target catches it.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.72,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.88
+  },
+  {
+   "text": "The chaser closes out under control. High hands, no reach.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.06
+  },
+  {
+   "text": "The nearest zone defender shades the gap, one step.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.96,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "On the drive, one stunt, the low man at the rim, then everyone recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.22,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.65
+  },
+  {
+   "text": "No double team. Help too much, and the pass goes exactly where you left.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.2,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.4
+  },
+  {
+   "text": "Now the targets play together.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.08,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.94
+  },
+  {
+   "text": "Ball screen between them: the chasers switch. The zone stays home.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.67
+  },
+  {
+   "text": "Off-ball screen between them: switch, call it early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.53,
+   "gain_db": 0.1,
+   "level_out_rel_db": -1.31
+  },
+  {
+   "text": "Handoff, or screening exchange: same rule. Each target always has a chaser.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.1
+  },
+  {
+   "text": "The chasers switch with each other. Never with a zone defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.36,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.44
+  },
+  {
+   "text": "The weak spots.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -22.49,
+   "gain_db": 2.06,
+   "level_out_rel_db": -1.91
+  },
+  {
+   "text": "The high post. A catch in the middle, and the low defenders must choose.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.42
+  },
+  {
+   "text": "Corner spacing and quick reversal. One top defender cannot cover both wings.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "Interior overload. Two attackers against one low defender.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.12,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.84
+  },
+  {
+   "text": "A secondary creator. If a third player can attack, it's three on three.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.17
+  },
+  {
+   "text": "And offensive rebounding.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.9,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.93
+  },
+  {
+   "text": "Against a balanced team, this defense breaks.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.36
+  },
+  {
+   "text": "When the shot goes up, find a body.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "Each zone defender takes the nearest attacker in his area. Legal contact, forearm and hips.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.27
+  },
+  {
+   "text": "The chasers box out their own men. Two hands on the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.6
+  },
+  {
+   "text": "If the structure breaks: rim first, then the triangle, then the targets.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.8,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.03
+  },
+  {
+   "text": "Use it when two players create most of the offense, and the other three don't.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.0
+  },
+  {
+   "text": "Or to change the rhythm, when your defense cannot stop those two.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.34,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.43
+  },
+  {
+   "text": "Compared with the box-and-one: one more creator taken away, but more open space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.07,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.91
+  },
+  {
+   "text": "Losing balance. Two go to the ball, the rim is empty.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.76,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.17
+  },
+  {
+   "text": "The right way: one on the ball, one at the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.42,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.45
+  },
+  {
+   "text": "A chaser gambling for the steal. Back cut, layup.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.3,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.62
+  },
+  {
+   "text": "The right way: deny, but stay between him and the rim.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.17,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.7
+  },
+  {
+   "text": "Too much help on a target. The double team leaves a shooter.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.23
+  },
+  {
+   "text": "The right way: one step, then back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.03
+  },
+  {
+   "text": "Poor interior protection. The post seals behind him.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.92,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.82
+  },
+  {
+   "text": "The right way: rim first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.78,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "A weak-side shooter left open.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.87,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.15
+  },
+  {
+   "text": "The right way: close out on the flight.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.06,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.79
+  },
+  {
+   "text": "Unclear screen rules. A zone defender switches onto a target.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.98,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.05
+  },
+  {
+   "text": "The right way: chaser over, zone bump and recover.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.7,
+   "gain_db": 0.0,
+   "level_out_rel_db": 1.07
+  },
+  {
+   "text": "No communication. Both chasers follow the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.69,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.26
+  },
+  {
+   "text": "The right way: call the switch early.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.51
+  },
+  {
+   "text": "No box out. The crasher scores.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.64
+  },
+  {
+   "text": "The right way: find a body, secure the ball.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -17.89,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.92
+  },
+  {
+   "text": "Three possessions. Game speed first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -20.41,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.54
+  },
+  {
+   "text": "One. Both targets denied. The offense settles for a contested shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.99,
+   "gain_db": 0.0,
+   "level_out_rel_db": -1.07
+  },
+  {
+   "text": "Two. Screens to free them. The chasers switch, the zone bumps and recovers.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.56,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.58
+  },
+  {
+   "text": "Three. A flash to the high post, a pass to the baseline. Not enough defenders for the space.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.53,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.83
+  },
+  {
+   "text": "One creator: box-and-one. Two creators: triangle-and-two. A balanced team: neither.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.14
+  },
+  {
+   "text": "Deny both targets. Keep the triangle balanced. Switch only between chasers. Box out every shot.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.32,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "E2A Learn. More than a game.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.03,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.02
+  }
+ ],
+ "mix": {
+  "I": -14.6,
+  "LRA": 3.7,
+  "TP": -1.5
+ }
+}

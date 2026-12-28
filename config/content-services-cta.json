@@ -1,0 +1,77 @@
+{
+  "_doc": "B2B content-services CTA (owner brief 2026-11-30). Component: template/src/cta/E2A_ContentServicesCTA.tsx. Apply to a rendered master: tools/apply_content_cta.py. Visual only: never add narration for it. Docs: produccion/content-services-cta/README.md",
+  "contentServicesCTA": {
+    "enabled": true,
+    "variant": "minimal",
+    "duration": 2.6,
+    "headline": "WANT VIDEOS LIKE THIS\nFOR YOUR ACADEMY OR BRAND?",
+    "action": "DM US ‘CONTENT’",
+    "eyebrow": "E2A SPORTS",
+    "animation": "fadeRise",
+    "backgroundOpacity": 0.6,
+    "placement": "lower",
+    "bottomY": 1490,
+    "align": "center",
+    "fontScale": 1
+  },
+  "variants": {
+    "A_minimal": {
+      "status": "DEFAULT",
+      "variant": "minimal",
+      "headline": "WANT VIDEOS LIKE THIS\nFOR YOUR ACADEMY OR BRAND?",
+      "action": "DM US ‘CONTENT’",
+      "animation": "fadeRise"
+    },
+    "B_lowerThird": {
+      "status": "alternative (tested 2026-11-30, not default)",
+      "variant": "lowerThird",
+      "headline": "CONTENT FOR CLUBS & ACADEMIES",
+      "action": "DM US ‘CONTENT’",
+      "eyebrow": "E2A SPORTS",
+      "animation": "slide",
+      "backgroundOpacity": 0.82,
+      "align": "left",
+      "bottomY": 1484,
+      "fontScale": 0.92
+    },
+    "C_clubShort": {
+      "status": "used on 2-1-2 V4 (owner brief 2026-11-30 22:47Z): secondary overlay, educational close stays primary",
+      "variant": "minimal",
+      "headline": "VIDEOS LIKE OURS\nFOR YOUR CLUB?",
+      "action": "DM ‘CONTENT’",
+      "animation": "fadeRise",
+      "placement": "upper",
+      "topY": 300,
+      "align": "left",
+      "fontScale": 0.92,
+      "backgroundOpacity": 0.55
+    }
+  },
+  "copyTests": {
+    "_rule": "Keep the default for every video. Test ONE alternative at a time, on a deliberate schedule, and log it in the tracker (cta_id column). The action line stays DM US 'CONTENT' so DMs stay attributable.",
+    "content-academy": {
+      "headline": "NEED CONTENT\nFOR YOUR ACADEMY?",
+      "status": "not started"
+    },
+    "next-video": {
+      "headline": "LET US CREATE YOUR\nNEXT BASKETBALL VIDEO.",
+      "status": "not started"
+    },
+    "your-club": {
+      "headline": "YOUR CLUB.\nOUR CONTENT.",
+      "status": "not started"
+    }
+  },
+  "placementRules": [
+    "Start only after the last tactical payoff line (recap done), during the outro / final replay.",
+    "Keep inside the safe area: x 80..930, y 220..1500 (pro/brand.ts SAFE); the block's bottom stays above the subtitle line (y 1500).",
+    "Do not cover the ball, the scoring action, the logo or burned-in subtitles; pick bottomY/topY per video from a still of the final shot.",
+    "Visible >= 2.2 s at full opacity; if the video ends while it is on screen, it ends on the readable CTA (no exit, no added black).",
+    "Disable (enabled false) on collaborations, sponsored or partner videos: flag them for owner review instead."
+  ],
+  "captionCTA": {
+    "_doc": "Instagram caption line (owner brief 2026-11-30 22:47Z), after the educational description",
+    "default": "🎬 Want videos like ours for your academy or sports brand?\nDM us 'CONTENT' and let's create something together.",
+    "alternative": "Want videos like this for your academy or brand? DM us 'CONTENT'."
+  }
+}

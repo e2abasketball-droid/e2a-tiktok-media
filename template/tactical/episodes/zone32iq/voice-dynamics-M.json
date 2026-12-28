@@ -1,0 +1,49 @@
+{
+ "lines": [
+  [
+   "This is how you break a three-two zone.",
+   1.0,
+   "A"
+  ],
+  [
+   "Three up top. Two down low.",
+   0.0,
+   "B"
+  ],
+  [
+   "Move the ball... and flash your big to the high post.",
+   0.5,
+   "B"
+  ],
+  [
+   "Now watch what happens when the defense reacts.",
+   0.0,
+   "C"
+  ],
+  [
+   "The help steps up...",
+   0.5,
+   "C"
+  ],
+  [
+   "and the space behind him opens.",
+   0.5,
+   "D"
+  ],
+  [
+   "Time the cut, make the pass, and finish at the rim!",
+   1.0,
+   "D"
+  ],
+  [
+   "Help steps up. Space opens. Baseline cut.",
+   0.0,
+   "E"
+  ],
+  [
+   "Attack the middle. Punish the rotation.",
+   0.5,
+   "E"
+  ]
+ ]
+}

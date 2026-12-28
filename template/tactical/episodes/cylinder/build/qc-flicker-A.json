@@ -1,0 +1,179 @@
+{
+ "master": {
+  "file": "tactical/episodes/cylinder/build/e2a-cylinder-principle-v1-master.mp4",
+  "frames": 1524,
+  "bad_frames": 128,
+  "bad_list": [
+   1376,
+   1377,
+   1378,
+   1379,
+   1380,
+   1381,
+   1382,
+   1383,
+   1384,
+   1385,
+   1386,
+   1400,
+   1401,
+   1402,
+   1403,
+   1404,
+   1405,
+   1406,
+   1407,
+   1408,
+   1409,
+   1410,
+   1411,
+   1412,
+   1413,
+   1414,
+   1415,
+   1416,
+   1417,
+   1418,
+   1419,
+   1420,
+   1421,
+   1422,
+   1423,
+   1424,
+   1425,
+   1426,
+   1434,
+   1435,
+   1436,
+   1437,
+   1438,
+   1439,
+   1440,
+   1441,
+   1442,
+   1443,
+   1444,
+   1445
+  ],
+  "frozen": [],
+  "shots": [
+   {
+    "shot": "hook",
+    "gold_mean": 11075.3,
+    "gold_jitter_mean": 0.0145,
+    "gold_jitter_p99": 0.0401,
+    "gold_jitter_max": 0.0421
+   },
+   {
+    "shot": "replay",
+    "gold_mean": 11239.9,
+    "gold_jitter_mean": 0.021,
+    "gold_jitter_p99": 0.4306,
+    "gold_jitter_max": 0.4878
+   },
+   {
+    "shot": "bounds",
+    "gold_mean": 9154.1,
+    "gold_jitter_mean": 0.0129,
+    "gold_jitter_p99": 0.0362,
+    "gold_jitter_max": 0.0401
+   },
+   {
+    "shot": "set",
+    "gold_mean": 16286.7,
+    "gold_jitter_mean": 0.012,
+    "gold_jitter_p99": 0.034,
+    "gold_jitter_max": 0.0365
+   },
+   {
+    "shot": "vert",
+    "gold_mean": 11868.8,
+    "gold_jitter_mean": 0.0076,
+    "gold_jitter_p99": 0.025,
+    "gold_jitter_max": 0.0278
+   },
+   {
+    "shot": "cause",
+    "gold_mean": 11032.5,
+    "gold_jitter_mean": 0.013,
+    "gold_jitter_p99": 0.032,
+    "gold_jitter_max": 0.0504
+   },
+   {
+    "shot": "illegal",
+    "gold_mean": 11030.6,
+    "gold_jitter_mean": 0.0092,
+    "gold_jitter_p99": 0.06,
+    "gold_jitter_max": 0.1052
+   },
+   {
+    "shot": "foul",
+    "gold_mean": 5788.0,
+    "gold_jitter_mean": 0.0083,
+    "gold_jitter_p99": 0.0247,
+    "gold_jitter_max": 0.0274
+   },
+   {
+    "shot": "final",
+    "gold_mean": 9127.3,
+    "gold_jitter_mean": 0.0153,
+    "gold_jitter_p99": 0.045,
+    "gold_jitter_max": 0.0567
+   },
+   {
+    "shot": "end",
+    "gold_mean": 2231.0,
+    "gold_jitter_mean": 0.2097,
+    "gold_jitter_p99": 6.915,
+    "gold_jitter_max": 14.98
+   }
+  ],
+  "cuts": [
+   {
+    "t": 2.828,
+    "frame": 85,
+    "diff": 10.132
+   },
+   {
+    "t": 8.738,
+    "frame": 262,
+    "diff": 0.67
+   },
+   {
+    "t": 16.913,
+    "frame": 507,
+    "diff": 0.466
+   },
+   {
+    "t": 20.933,
+    "frame": 628,
+    "diff": 78.826
+   },
+   {
+    "t": 24.869,
+    "frame": 746,
+    "diff": 3.467
+   },
+   {
+    "t": 30.315,
+    "frame": 909,
+    "diff": 0.779
+   },
+   {
+    "t": 35.883,
+    "frame": 1076,
+    "diff": 1.811
+   },
+   {
+    "t": 39.928,
+    "frame": 1198,
+    "diff": 62.13
+   },
+   {
+    "t": 45.568,
+    "frame": 1367,
+    "diff": 1.581
+   }
+  ]
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "passed": 28,
+ "failed": 0,
+ "results": [
+  {
+   "play": "bsdive23v2",
+   "check": "5 attackers and 5 defenders",
+   "ok": true,
+   "value": "5 O / 5 X"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "every player has a track over the whole play",
+   "ok": true,
+   "value": "tracks"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "zone 2-3: every defender owns a floor area",
+   "ok": true,
+   "value": "X1,X2,X3,X4,X5"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "top speed ≤ 7.5 m/s (no teleports)",
+   "ok": true,
+   "value": "5.53 m/s (O4@9.20)"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "acceleration ≤ 22 m/s² (no jerks)",
+   "ok": true,
+   "value": "15.6 m/s² (O5@13.36)"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "no two bodies overlap (≥ 0.5 m centre to centre)",
+   "ok": true,
+   "value": "0.70 m (O4-X2@13.28)"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "everyone stays in bounds",
+   "ok": true,
+   "value": "ok"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "ball horizontal speed ≤ 15 m/s and continuous",
+   "ok": true,
+   "value": "12.3 m/s"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "ball always held, in flight or dropping after a make",
+   "ok": true,
+   "value": "0 orphan samples"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O1→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.81 m (X2@0.62)"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O1→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "13.3 m/s over 4.9 m"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O1→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O3→O4: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.86 m (X1@1.14)"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O3→O4: speed 6–14 m/s",
+   "ok": true,
+   "value": "12.9 m/s over 5.2 m"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O3→O4: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O4→O3: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "2.36 m (X1@3.25)"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O4→O3: speed 6–14 m/s",
+   "ok": true,
+   "value": "12.0 m/s over 5.2 m"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O4→O3: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O3→O1: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.92 m (X2@3.85)"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O3→O1: speed 6–14 m/s",
+   "ok": true,
+   "value": "10.3 m/s over 4.9 m"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O3→O1: receiver under control at the catch (≤ 3.5 m/s)",
+   "ok": true,
+   "value": "0.00 m/s"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O1→O5: lane open (ball ≥ 0.6 m from every defender)",
+   "ok": true,
+   "value": "1.09 m (X5@13.33)"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O1→O5: speed 6–14 m/s",
+   "ok": true,
+   "value": "9.9 m/s over 4.0 m"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "pass O1→O5: receiver under control at the catch (≤ 5.5 m/s, lead pass in stride)",
+   "ok": true,
+   "value": "2.93 m/s"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "O5 lays up within 1.5 m of the rim",
+   "ok": true,
+   "value": "1.03 m"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "O5 is open (nearest defender ≥ 1 m)",
+   "ok": true,
+   "value": "1.47 m"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "O2 screen 12.02–13.9s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  },
+  {
+   "play": "bsdive23v2",
+   "check": "O4 screen 11.47–13.2s is legal (stationary ≤ 0.15 m/s)",
+   "ok": true,
+   "value": "0.000 m/s"
+  }
+ ]
+}

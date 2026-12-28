@@ -92,6 +92,27 @@ def drop(pid, title, option, depth='normal'):
         return reg(p)
 
 
+def drop_under(pid='e2al4-drop-under', title='E2AL-004 drop: against a non-shooter the guard goes under the screen'):
+    """V3 (audit 004-01): the guard's path is a second decision. Against a player who will not shoot, the ball handler's
+    defender goes UNDER the screen (between the screener and the basket) and meets him on the other side; the big stays in
+    a normal drop, the ball goes back out."""
+    p = high_start(pid, title, 'drop', 'under', DROP['normal'])
+    p.mark('drop', 0.45)
+    p.dribble('O1', G, G + 1.6, [(0.6, 9.7), (1.55, 9.4), (2.35, 8.8)], 'jog', mark='drive')
+    p.move('X1', G + 0.05, [(-0.12, 8.15), (0.45, 7.8), (1.2, 7.8), (1.9, 8.1)], 'run', tag='under the screen')
+    p.mark('under', G + 0.05)
+    p.move('O5', G + 0.5, [(0.1, 7.5), (-0.4, 5.5), (-0.45, 3.35)], 'run', tag='roll')
+    p.move('X5', G + 0.45, [(1.1, 5.9)], 'shuffle', tag='contain')
+    weak_sink(p, G + 0.35)
+    p.move('O4', G + 0.9, [(-3.3, 8.75)], 'jog', tag='lift')
+    t = r3(p.m['O1'].t + 0.3)
+    c = p.pass_('O1', 'O4', t, mark='p_out')
+    p.move('X4', t + 0.15, [(-2.95, 7.75)], 'closeout', tag='closeout')
+    p.move('X5', max(t + 0.2, p.m['X5'].t + 0.02), [(-0.05, 4.0)], 'run', tag='back to the roller')
+    p.move('X3', max(t + 0.3, p.m['X3'].t + 0.02), [(-4.4, 2.5)], 'run', tag='back home')
+    return reg(p, end=c + 1.5)
+
+
 # ------------------------------------------------------------------------------------------------ HEDGE
 def hedge(pid, title, option):
     """option good: hedge + recover, X3 tags; late: the hedge stays too long, pocket pass to the roller; notag: X3 stays home;
@@ -143,6 +164,52 @@ def hedge(pid, title, option):
     c = p.pass_('O1', 'O5', t, style='bounce', mark='p_roll', lead=True)
     p.layup('O5', c, finish=(0.3, 1.45))
     p.claim(type='open', player='O5', at='p_roll_c', min=1.3, says='pass behind the hedge finds the roller')
+    return reg(p)
+
+
+# ------------------------------------------------------------------------------------------------ AT THE LEVEL (V3)
+def level(pid, title, option):
+    """V3 (corrections batch 01, audit 004-04): AT THE LEVEL. The big steps up to the level of the screen (beside the
+    screener, not above it), shows his body and slows the ball while staying close to the roller; the ball handler's
+    defender fights over the top fast; as soon as he is back the big retreats to the roller and the low man tags.
+    option good: it works, ball back out. late: the guard is slow -> pocket pass, short roll behind the big, 4 v 3."""
+    p = high_start(pid, title, 'level', option, (1.1, 7.95), 'run', 0.35)
+    p.move('X5', G - 0.25, [(1.3, 8.7)], 'shuffle', tag='at the level of the screen')
+    p.mark('level', G - 0.25)
+    if option == 'good':
+        bump(p, 'X1', G - 0.05, G + 0.3)
+        p.dribble('O1', G, G + 1.65, [(0.6, 9.75), (1.45, 9.6), (2.05, 9.15)], 'jog', mark='slowed')
+        p.move('X1', G + 0.3, [(-0.2, 9.45), (0.3, 9.85), (0.95, 9.95), (1.6, 9.75)], 'run', tag='over the top, fast')
+        p.move('O5', G + 0.45, [(0.35, 7.4), (0.2, 5.6), (0.1, 3.7)], 'run', tag='roll')
+        p.move('X5', G + 1.15, [(1.0, 7.5), (0.65, 5.4), (0.75, 4.2)], 'run', tag='back to the roller')
+        p.mark('back', G + 1.15)
+        weak_sink(p, G + 0.35, x3=(-0.95, 3.4))     # the low man TAGS the roller
+        p.mark('tag', G + 0.35)
+        p.move('X3', G + 2.35, [(-4.2, 2.55)], 'run', tag='back home')
+        p.move('O4', G + 1.2, [(-3.2, 9.25)], 'jog', tag='lift')
+        t = r3(max(p.m['O1'].t + 0.25, G + 2.35))
+        c = p.pass_('O1', 'O4', t, mark='p_out')
+        p.move('X4', t + 0.12, [(-2.95, 8.15)], 'closeout', tag='closeout')
+        return reg(p, end=c + 1.5)
+    # late: X1 is slow over the top, the big has to stay with the ball; pocket pass to the short roll behind him
+    bump(p, 'X1', G - 0.05, G + 0.7)
+    p.dribble('O1', G, G + 1.0, [(0.6, 9.75), (1.3, 9.6)], 'jog', mark='slowed')
+    p.move('X1', G + 0.7, [(-0.5, 9.3), (-0.15, 9.95)], 'jog', tag='slow over the top')
+    p.move('O5', G + 0.56, [(0.4, 7.7), (0.35, 6.75)], 'run', tag='short roll')
+    p.move('O3', G + 0.3, [(-6.9, 1.35)], 'adjust', tag='corner spot behind the line')
+    weak_sink(p, G + 0.35, x3=(-1.75, 2.75))
+    t = r3(max(G + 1.2, p.m['O1'].t + 0.2))
+    p.m['X5'].hold(t + 0.3)
+    c = p.pass_('O1', 'O5', t, style='bounce', fl=0.45, lead=True, mark='p_roll')
+    p.move('X5', t + 0.3, [(0.95, 7.9)], 'run', tag='turns, too late')
+    p.act('O5', {'type': 'face', 'from': r3(c + 0.05), 'to': r3(c + 0.7), 'face': 'rim'})
+    # 4 v 3 behind the big: the low man steps up to the short roll, the corner behind him opens
+    p.move('X3', c - 0.1, [(-0.55, 4.6)], 'run', tag='steps up to the short roll')
+    c2 = p.pass_('O5', 'O3', r3(c + 0.75), style='overhead', fl=0.85, arc=3.0, mark='p_kick', min_hold=0.6)
+    p.move('X4', r3(c + 0.9), [(-5.1, 3.4)], 'run', tag='late rotation')
+    p.shot('O3', r3(c2 + 0.5), three=True)
+    p.claim(type='open', player='O5', at='p_roll_c', min=1.3, says='pocket pass: the short roll is behind the big')
+    p.claim(type='open', player='O3', at='shot', min=1.5, says='4 against 3 behind it')
     return reg(p)
 
 
@@ -335,10 +402,13 @@ def build():
     drop('e2al4-drop-good', 'E2AL-004 drop: two on two, ball goes back out', 'good')
     drop('e2al4-drop-pullup', 'E2AL-004 drop (deep): pull-up in front of the big', 'pullup', 'deep')
     drop('e2al4-drop-pop', 'E2AL-004 drop: the screener pops', 'pop')
+    drop_under()
     hedge('e2al4-hedge-good', 'E2AL-004 hedge and recover, low man tags', 'good')
     hedge('e2al4-hedge-late', 'E2AL-004 hedge: late recovery, pass behind the hedge', 'late')
     hedge('e2al4-hedge-notag', 'E2AL-004 mistake: nobody tags the roller', 'notag')
     hedge('e2al4-hedge-over', 'E2AL-004 mistake: overcommitted hedge', 'over')
+    level('e2al4-level-good', 'E2AL-004 at the level: big at the screen level, guard over the top fast, big back to the roller, low man tags', 'good')
+    level('e2al4-level-late', 'E2AL-004 at the level: slow guard, pocket pass to the short roll behind the big, 4 v 3', 'late')
     switch('e2al4-switch-good', 'E2AL-004 switch: early call, flat step-up, attached to the roller', 'good')
     switch('e2al4-switch-bad', 'E2AL-004 switch: late call, separation, drive through the gap', 'bad')
     switch('e2al4-mixed', 'E2AL-004 mistake: two defenders, two coverages', 'mixed')

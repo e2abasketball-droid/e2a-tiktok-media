@@ -1,0 +1,29 @@
+{
+ "lines": [
+  [
+   "Watch how five defenders move as one.",
+   1.0,
+   "A"
+  ],
+  [
+   "Ball to the wing: the nearest guard steps out, the other protects the middle.",
+   0.85,
+   "B"
+  ],
+  [
+   "Into the corner? The low defender closes out, and the back line shifts across.",
+   0.9,
+   "B"
+  ],
+  [
+   "Reverse the ball. Same rules, other side.",
+   0.9,
+   "C"
+  ],
+  [
+   "Skip it back? All five move together.",
+   1.0,
+   "C"
+  ]
+ ]
+}

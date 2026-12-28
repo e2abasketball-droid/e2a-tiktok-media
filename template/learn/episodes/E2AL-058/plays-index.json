@@ -1,0 +1,262 @@
+{
+ "e2al58-align": {
+  "title": "E2AL-058 ch1-2: SET after a made basket, the inbound is allowed, X1 meets the catch, X2 sinks",
+  "duration": 4.964,
+  "marks": {
+   "start": 0.0,
+   "set": 0.0,
+   "inbound": 1.869,
+   "inbound_c": 2.564,
+   "catch": 2.564,
+   "pickup": 2.864,
+   "end": 4.964
+  }
+ },
+ "e2al58-trap": {
+  "title": "E2AL-058 ch5 + game 2: pick-up, steer, X3 + X1 trap before half court, the pass to the middle picked off by X2",
+  "duration": 12.687,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 5.379,
+   "trap": 5.979,
+   "lob": 7.529,
+   "p_lob": 7.529,
+   "p_lob_c": 8.029,
+   "run": 8.429,
+   "end": 12.687
+  }
+ },
+ "e2al58-behind": {
+  "title": "E2AL-058 ch3-5: behind the trap: flash middle (X2), up the line (X4 up, X5 to the rim), diagonal (X5); pass back free",
+  "duration": 11.854,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 5.379,
+   "trap": 5.979,
+   "flash": 6.179,
+   "line": 6.479,
+   "diagonal": 6.779,
+   "p_back": 8.879,
+   "p_back_c": 10.054,
+   "recover": 8.979,
+   "free": 10.054,
+   "end": 11.854
+  }
+ },
+ "e2al58-intercept": {
+  "title": "E2AL-058 ch3: the first catch, O3 flashes between the lines, a floated pass: X3 reads the eyes and jumps it",
+  "duration": 9.418,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "lob": 4.305,
+   "p_float": 4.305,
+   "p_float_c": 5.055,
+   "steal": 5.055,
+   "run": 5.89,
+   "end": 9.418
+  }
+ },
+ "e2al58-reverse": {
+  "title": "E2AL-058 ch6 + ch8 + game 1: back, then across: the shape slides, contain, no chase, delayed entry into the 2-1-2 zone",
+  "duration": 13.377,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "p_back": 3.904,
+   "p_back_c": 4.663,
+   "back": 3.904,
+   "p_across": 5.313,
+   "p_across_c": 6.296,
+   "shift": 5.313,
+   "contain": 6.796,
+   "crossed": 9.181,
+   "zone212": 9.181,
+   "broken": 9.181,
+   "zone": 10.881,
+   "end": 13.377
+  }
+ },
+ "e2al58-middle": {
+  "title": "E2AL-058 ch7-8 + game 3: flash behind the front line: X3 stops it in front, the deep pair holds, the front sprints back; 2-1-2 zone, contested",
+  "duration": 14.919,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "p_mid": 2.845,
+   "p_mid_c": 3.695,
+   "flash": 2.845,
+   "stop": 3.795,
+   "dig": 3.895,
+   "p_wing": 4.795,
+   "p_wing_c": 5.703,
+   "beat": 5.703,
+   "sprint": 5.095,
+   "delay": 6.153,
+   "broken": 8.039,
+   "zone212": 8.239,
+   "p_top": 9.289,
+   "p_top_c": 9.907,
+   "zone": 10.507,
+   "p_wing2": 10.957,
+   "p_wing2_c": 11.869,
+   "contested": 12.619,
+   "shot": 12.669,
+   "rim": 13.719,
+   "end": 14.919
+  }
+ },
+ "e2al58-m_gap": {
+  "title": "E2AL-058 ch9 #1: front defenders too far apart: the dribbler splits them",
+  "duration": 12.509,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.6,
+   "catch": 1.6,
+   "pickup": 1.9,
+   "split": 2.1,
+   "p_kick": 5.276,
+   "p_kick_c": 6.182,
+   "broken": 6.182,
+   "attack": 6.582,
+   "p_dump": 9.728,
+   "p_dump_c": 10.228,
+   "layup": 10.826,
+   "layup_in": 11.226,
+   "gather": 10.228,
+   "end": 12.509
+  },
+  "mistake": "front-gap"
+ },
+ "e2al58-m_lane": {
+  "title": "E2AL-058 ch9 #2: X3 drifts to the ball (and X2 stays wide): one pass to the middle breaks the press",
+  "duration": 13.489,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "p_mid": 4.859,
+   "p_mid_c": 5.616,
+   "broken": 5.616,
+   "attack": 6.016,
+   "p_kick": 9.699,
+   "p_kick_c": 10.369,
+   "shot": 11.369,
+   "shot_in": 12.289,
+   "end": 13.489
+  },
+  "mistake": "middle-open"
+ },
+ "e2al58-m_support": {
+  "title": "E2AL-058 ch9 #3: trap while X4 stays home: the pass up the line is free",
+  "duration": 12.914,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 5.379,
+   "trap": 5.979,
+   "p_line": 6.979,
+   "p_line_c": 7.529,
+   "attack": 7.929,
+   "broken": 7.529,
+   "end": 12.914
+  },
+  "mistake": "trap-without-support"
+ },
+ "e2al58-m_depth": {
+  "title": "E2AL-058 ch9 #4: both deep defenders play high: one pass over the top, layup",
+  "duration": 11.483,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "p_long": 4.809,
+   "p_long_c": 6.609,
+   "layup": 9.883,
+   "layup_in": 10.283,
+   "gather": 9.285,
+   "end": 11.483
+  },
+  "mistake": "poor-depth"
+ },
+ "e2al58-m_gamble": {
+  "title": "E2AL-058 ch9 #5: X3 jumps a pass he cannot reach: numbers behind the press",
+  "duration": 12.982,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "lob": 4.355,
+   "p_mid": 4.355,
+   "p_mid_c": 5.665,
+   "broken": 5.665,
+   "attack": 6.065,
+   "p_kick": 9.277,
+   "p_kick_c": 9.862,
+   "shot": 10.862,
+   "shot_in": 11.782,
+   "end": 12.982
+  },
+  "mistake": "gamble"
+ },
+ "e2al58-m_recover": {
+  "title": "E2AL-058 ch9 #6: the press is broken and everybody jogs: layup",
+  "duration": 13.974,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "p_mid": 2.845,
+   "p_mid_c": 3.695,
+   "flash": 2.845,
+   "p_wing": 4.795,
+   "p_wing_c": 5.703,
+   "broken": 5.703,
+   "attack": 6.103,
+   "p_dump": 10.596,
+   "p_dump_c": 11.096,
+   "layup": 12.374,
+   "layup_in": 12.774,
+   "gather": 11.776,
+   "end": 13.974
+  },
+  "mistake": "no-recovery"
+ }
+}

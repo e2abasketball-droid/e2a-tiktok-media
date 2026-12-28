@@ -16,13 +16,13 @@
  },
  "e2al10-core-left": {
   "title": "The same press, mirrored: trap on the left",
-  "duration": 7.42,
+  "duration": 7.33,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
-   "inbound_c": 1.97,
-   "trap": 4.42,
-   "end": 7.42
+   "inbound_c": 1.88,
+   "trap": 4.33,
+   "end": 7.33
   },
   "flags": {}
  },
@@ -279,7 +279,7 @@
  },
  "e2al10-safetyhigh-bad": {
   "title": "Mistake: safety too high",
-  "duration": 13.837,
+  "duration": 13.712,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -289,11 +289,11 @@
    "trap": 4.279,
    "trap2": 4.279,
    "long": 6.9,
-   "long_c": 8.318,
-   "layup": 12.237,
-   "layup_in": 12.637,
-   "gather": 11.639,
-   "end": 13.837
+   "long_c": 8.193,
+   "layup": 12.112,
+   "layup_in": 12.512,
+   "gather": 11.514,
+   "end": 13.712
   },
   "flags": {
    "mistake": "safety-high"

@@ -1,0 +1,270 @@
+{
+ "e2al45-align": {
+  "title": "E2AL-045 ch1-2: SET after a made basket, the inbound is allowed, X1 picks up the catch",
+  "duration": 4.996,
+  "marks": {
+   "start": 0.0,
+   "set": 0.0,
+   "inbound": 1.901,
+   "inbound_c": 2.596,
+   "catch": 2.596,
+   "pickup": 2.896,
+   "end": 4.996
+  }
+ },
+ "e2al45-trap": {
+  "title": "E2AL-045 ch3-5 + game 1: pick-up, steer, sideline trap before half court, lob to the middle picked off by X3",
+  "duration": 12.739,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 5.379,
+   "trap": 5.979,
+   "lob": 7.529,
+   "p_lob": 7.529,
+   "p_lob_c": 8.029,
+   "run": 8.454,
+   "end": 12.739
+  }
+ },
+ "e2al45-behind": {
+  "title": "E2AL-045 ch5: behind the trap: flash middle (X3), up the line (X5), diagonal (X2); the pass back is free",
+  "duration": 11.854,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 5.379,
+   "trap": 5.979,
+   "flash": 6.179,
+   "line": 6.479,
+   "diagonal": 6.779,
+   "p_back": 8.879,
+   "p_back_c": 10.054,
+   "free": 10.054,
+   "end": 11.854
+  }
+ },
+ "e2al45-reverse": {
+  "title": "E2AL-045 ch6 + game 2: back, then across: the press shifts with the ball in the air, contain, 8 s",
+  "duration": 11.397,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 4.383,
+   "p_back": 4.933,
+   "p_back_c": 5.876,
+   "back": 4.933,
+   "p_across": 6.776,
+   "p_across_c": 7.597,
+   "shift": 6.776,
+   "contain": 8.097,
+   "pickup2": 9.997,
+   "eight": 9.945,
+   "end": 11.397
+  }
+ },
+ "e2al45-longpick": {
+  "title": "E2AL-045 ch7: steer, long diagonal lob to the deep man: the safety reads the eyes and picks it off",
+  "duration": 10.953,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "lob": 4.805,
+   "steal": 4.805,
+   "p_long": 4.805,
+   "p_long_c": 6.155,
+   "run": 6.555,
+   "end": 10.953
+  }
+ },
+ "e2al45-broken": {
+  "title": "E2AL-045 ch7-8 + game 3: a pass up the line beats the trap: the safety stops it in front, basket first, the 1-3-1 zone is set",
+  "duration": 15.945,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 5.379,
+   "trap": 5.979,
+   "p_line": 6.979,
+   "p_line_c": 7.529,
+   "beat": 7.529,
+   "delay": 7.979,
+   "broken": 7.529,
+   "p_top": 10.079,
+   "p_top_c": 10.965,
+   "zone131": 10.079,
+   "zone": 11.965,
+   "p_wing": 12.015,
+   "p_wing_c": 12.895,
+   "contested": 13.645,
+   "shot": 13.695,
+   "rim": 14.745,
+   "end": 15.945
+  }
+ },
+ "e2al45-m_early": {
+  "title": "E2AL-045 ch9 #1: pressing before everybody is organized: the safety is not home, long pass, layup",
+  "duration": 9.92,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "p_long": 2.695,
+   "p_long_c": 4.824,
+   "layup": 8.32,
+   "layup_in": 8.72,
+   "gather": 7.722,
+   "end": 9.92
+  },
+  "mistake": "press-not-organized"
+ },
+ "e2al45-m_middle": {
+  "title": "E2AL-045 ch9 #2: X3 follows the ball to the sideline: one pass to the middle, the press is broken",
+  "duration": 13.44,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "p_mid": 4.859,
+   "p_mid_c": 5.618,
+   "broken": 5.618,
+   "attack": 6.018,
+   "p_kick": 9.661,
+   "p_kick_c": 10.32,
+   "shot": 11.32,
+   "shot_in": 12.24,
+   "end": 13.44
+  },
+  "mistake": "middle-open"
+ },
+ "e2al45-m_support": {
+  "title": "E2AL-045 ch9 #3: trap while the safety stays home: the pass up the line is free",
+  "duration": 13.031,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 5.379,
+   "trap": 5.979,
+   "p_line": 6.979,
+   "p_line_c": 7.529,
+   "attack": 7.929,
+   "broken": 7.529,
+   "end": 13.031
+  },
+  "mistake": "trap-without-support"
+ },
+ "e2al45-m_safety": {
+  "title": "E2AL-045 ch7 + ch9 #4: the safety plays too high: one pass over his head, layup",
+  "duration": 11.479,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "p_long": 4.805,
+   "p_long_c": 6.605,
+   "layup": 9.879,
+   "layup_in": 10.279,
+   "gather": 9.281,
+   "end": 11.479
+  },
+  "mistake": "safety-too-high"
+ },
+ "e2al45-m_reverse": {
+  "title": "E2AL-045 ch9 #5: slow reaction to the reversal: X1 jogs, X2 stays deep: the weak side is open",
+  "duration": 13.346,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 4.383,
+   "p_back": 4.933,
+   "p_back_c": 5.876,
+   "back": 4.933,
+   "p_across": 6.776,
+   "p_across_c": 7.597,
+   "free": 7.947,
+   "crossed": 11.546,
+   "end": 13.346
+  },
+  "mistake": "slow-reversal"
+ },
+ "e2al45-m_foul": {
+  "title": "E2AL-045 ch9 #6: X1 reaches from behind in the trap: foul",
+  "duration": 8.579,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 5.379,
+   "trap": 5.979,
+   "reach": 6.679,
+   "foul": 7.029,
+   "end": 8.579
+  },
+  "mistake": "reach-foul"
+ },
+ "e2al45-m_recover": {
+  "title": "E2AL-045 ch9 #7: the press is broken and everybody jogs: layup",
+  "duration": 15.23,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.695,
+   "catch": 1.695,
+   "pickup": 1.995,
+   "steer": 2.245,
+   "trigger": 5.379,
+   "trap": 5.979,
+   "p_line": 6.979,
+   "p_line_c": 7.529,
+   "beat": 7.529,
+   "attack": 7.929,
+   "p_dump": 11.692,
+   "p_dump_c": 12.192,
+   "broken": 7.529,
+   "layup": 13.63,
+   "layup_in": 14.03,
+   "gather": 13.032,
+   "end": 15.23
+  },
+  "mistake": "no-recovery"
+ }
+}

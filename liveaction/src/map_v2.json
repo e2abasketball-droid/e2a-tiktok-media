@@ -1,0 +1,79 @@
+{
+ "durationInFrames": 144,
+ "origin": {
+  "city": "BARCELONA",
+  "country": "SPAIN \u00b7 WHERE IT STARTS",
+  "countryId": "724",
+  "lonlat": [
+   2.17,
+   41.39
+  ]
+ },
+ "destinations": [
+  {
+   "id": "840",
+   "name": "UNITED STATES",
+   "lonlat": [
+    -98,
+    39
+   ],
+   "label": "TO BE UNLOCKED"
+  },
+  {
+   "id": "076",
+   "name": "BRAZIL",
+   "lonlat": [
+    -51,
+    -10
+   ],
+   "label": "TO BE UNLOCKED"
+  },
+  {
+   "id": "566",
+   "name": "NIGERIA",
+   "lonlat": [
+    8,
+    9.5
+   ]
+  },
+  {
+   "id": "392",
+   "name": "JAPAN",
+   "lonlat": [
+    138.5,
+    36.5
+   ],
+   "label": "TO BE UNLOCKED"
+  },
+  {
+   "id": "036",
+   "name": "AUSTRALIA",
+   "lonlat": [
+    134,
+    -25.5
+   ]
+  },
+  {
+   "id": "484",
+   "name": "MEXICO",
+   "lonlat": [
+    -102,
+    23.5
+   ]
+  },
+  {
+   "id": "704",
+   "name": "VIETNAM",
+   "lonlat": [
+    106,
+    16
+   ]
+  }
+ ],
+ "title": [
+  "THE WORLD IS",
+  "OUR NEXT COURT"
+ ],
+ "sub": "WHERE SHOULD WE GO NEXT?",
+ "routesNote": "PROSPECTIVE DESTINATIONS \u00b7 NOT YET VISITED"
+}
