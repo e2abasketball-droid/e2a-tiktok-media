@@ -1,7 +1,7 @@
 {
  "id": "E2AL-006",
  "title": "Breaking a 1-2-1-1 Diamond Press",
- "note": "E2A Learn 006. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index.",
+ "note": "E2A Learn 006. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index. V6 (owner 28 Dec 2026): lines 36 and 52 come from ONE patch generation (patch-v6.mp3, _v6_take.py), never regenerate.",
  "lines": [
   [
    "tag:calm, confident, authoritative coaching tone",
@@ -149,7 +149,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "Two defenders on the ball means someone is open. Beat the trap: four on three. Keep your width, make a defender commit, then pass. Three on two becomes two on one."
+   "Two defenders on the ball means someone is open. The middle player catches and reads it at once: pass to the wing ahead. Now it is two on one. Attack the rim hard, so the last defender must commit. Your teammate keeps running wide. The moment the defender steps to the ball, pass. Simple layup."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -213,7 +213,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "The middle player flashes behind the wing. Pass, turn, the guard ahead is open. Four on three, the safety must choose. Layup."
+   "The middle player flashes behind the wing. Pass, turn, the guard ahead on the right is open. Three on two. He attacks the rim, and the safety must stop the ball. Find the free teammate. Layup."
   ],
   [
    "tag:energetic, building intensity, clear",

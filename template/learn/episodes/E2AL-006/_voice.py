@@ -15,12 +15,12 @@ import numpy as np
 D = os.path.dirname(os.path.abspath(__file__))
 T = os.path.dirname(os.path.dirname(os.path.dirname(D)))
 SR = 48000
-RAW = os.path.join(T, 'public/e2al006/take-raw.mp3')
+RAW = os.path.join(T, 'public/e2al006/take-raw.v6.wav')   # V6: take + patch-v6 (lines 36, 52), built by _v6_take.py
 OUT = os.path.join(T, 'public/e2al006/voice.wav')
 LEAD = 3.2          # intro card before the first word
 TAIL = 4.0          # end card after "More than a game."
 # extra silence (s) AFTER script line index k (see script.json): the picture keeps playing while the narrator waits
-PAUSES = {0: 1.0, 1: 0.5, 2: 0.8, 3: 1.0, 4: 0.5, 5: 0.8, 6: 1.0, 7: 1.4, 8: 0.8, 9: 0.5, 10: 1.2, 11: 0.8, 12: 1.2, 13: 0.5, 14: 1.0, 15: 1.2, 16: 0.5, 17: 1.0, 18: 1.4, 19: 1.4, 20: 1.6, 21: 1.0, 22: 0.5, 23: 1.0, 24: 0.8, 25: 1.4, 26: 1.4, 27: 1.8, 28: 1.0, 29: 0.5, 30: 1.6, 31: 1.2, 32: 0.5, 33: 1.0, 34: 1.2, 35: 0.5, 36: 1.6, 37: 1.2, 38: 0.5, 39: 1.1, 40: 1.1, 41: 1.1, 42: 1.1, 43: 1.1, 44: 1.1, 45: 1.1, 46: 1.1, 47: 1.1, 48: 1.1, 49: 1.1, 50: 0.6, 51: 7.0, 52: 1.4, 53: 7.0, 54: 1.4, 55: 7.0, 56: 1.6, 57: 0.6, 58: 1.4}
+PAUSES = {0: 1.0, 1: 0.5, 2: 0.8, 3: 1.0, 4: 0.5, 5: 0.8, 6: 1.0, 7: 1.4, 8: 0.8, 9: 0.5, 10: 1.2, 11: 0.8, 12: 1.2, 13: 0.5, 14: 1.0, 15: 1.2, 16: 0.5, 17: 1.0, 18: 1.4, 19: 1.4, 20: 1.6, 21: 1.0, 22: 0.5, 23: 1.0, 24: 0.8, 25: 1.4, 26: 1.4, 27: 1.8, 28: 1.0, 29: 0.5, 30: 1.6, 31: 1.2, 32: 0.5, 33: 1.0, 34: 1.2, 35: 0.5, 36: 1.6, 37: 1.2, 38: 0.5, 39: 1.1, 40: 1.1, 41: 1.1, 42: 1.1, 43: 1.1, 44: 1.1, 45: 1.1, 46: 1.1, 47: 1.1, 48: 1.1, 49: 1.1, 50: 0.6, 51: 9.8, 52: 1.4, 53: 10.6, 54: 1.4, 55: 7.0, 56: 1.6, 57: 0.6, 58: 1.4}
 # extra silence INSIDE a line, after the given word: the incorrect clip plays out before the correction
 MID = {(39, 'corner.'): 1.0, (40, 'ball.'): 1.0, (41, 'middle.'): 0.9, (42, 'trap.'): 1.0, (43, 'dribbling.'): 1.0, (44, 'court.'): 0.9, (45, 'passes.'): 1.0, (46, 'pass.'): 0.9, (47, 'ball.'): 0.9, (48, 'shot.'): 1.0, (49, 'seconds.'): 1.0}
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
@@ -49,7 +49,7 @@ def quietest(x, a, b, win=0.02):
 
 def main():
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
-    words = json.load(open(os.path.join(D, 'e2al006.words.json')))
+    words = json.load(open(os.path.join(D, 'e2al006.words.v6.json')))
     x = load(RAW)
     sil = silences(RAW)
     sil_short = silences(RAW, d=0.1)

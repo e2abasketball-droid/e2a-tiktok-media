@@ -1,0 +1,30 @@
+{
+  "episode": "E2AL-006",
+  "flags": {},
+  "scenes": {
+    "c3-screen": {"class": "correct", "allow": [
+      {"rule": "DEAD_BALL_TRAVEL", "player": "O4", "t0": 0.0, "t1": 2.9, "why": "throw-in after a made basket: the inbounder may run along the end line (FIBA Art. 17.3.3), approved V5 scene"}]},
+    "c5-closed": {"class": "intentional_mistake", "allow": [
+      {"rule": "DEF_NO_REACT", "player": "X3", "t0": 4.2, "t1": 5.5, "why": "X3 is the interceptor: the forced middle pass goes straight into his hands (the mistake taught)"}]},
+    "c6-s1": {"class": "correct", "allow": [
+      {"rule": "FROZEN", "player": "X1", "t0": 2.5, "t1": 5.0, "why": "X1 holds the set trap on O1 (press job) until the ball leaves it"},
+      {"rule": "FROZEN", "player": "X2", "t0": 2.4, "t1": 4.8, "why": "X2 holds the set trap on O1 (press job) until the ball leaves it"}]},
+    "c6-s2": {"class": "correct", "allow": [
+      {"rule": "FROZEN", "player": "X1", "t0": 2.5, "t1": 5.1, "why": "X1 holds the set trap on O1 until the pass through the gap"},
+      {"rule": "FROZEN", "player": "X2", "t0": 2.4, "t1": 4.9, "why": "X2 holds the set trap on O1 until the pass through the gap"}]},
+    "c6-s3": {"class": "correct", "allow": [
+      {"rule": "FROZEN", "player": "X2", "t0": 2.4, "t1": 4.6, "why": "X2 holds the set trap on O1 until the pass over the top"}]},
+    "c9-two-one": {"class": "correct", "allow": [
+      {"rule": "FROZEN", "player": "X2", "t0": 2.2, "t1": 4.6, "why": "X2 holds the trap on O1 until the pass to the middle"},
+      {"rule": "NO_LOW_MAN", "player": "O2", "t0": 7.7, "t1": 8.5, "why": "owner order 28 Dec: the only defender must COMMIT to the drive before the pass; the empty rim is the read taught"}]},
+    "c10-static": {"class": "intentional_mistake", "allow": [
+      {"rule": "FROZEN", "player": "O2", "t0": 0.0, "t1": 6.8, "why": "mistake #4/#6/#8/#9 taught: the trapped player stands still"},
+      {"rule": "FROZEN", "player": "X1", "t0": 3.2, "t1": 5.3, "why": "X1 holds the trap on the static ball handler (the mistake taught)"},
+      {"rule": "FROZEN", "player": "X2", "t0": 3.2, "t1": 5.3, "why": "X2 holds the trap on the static ball handler (the mistake taught)"},
+      {"rule": "DEF_NO_REACT", "player": "X3", "t0": 5.0, "t1": 6.5, "why": "X3 intercepts the telegraphed pass out of the trap (the mistake taught)"}]},
+    "p1-middle": {"class": "possession", "allow": [
+      {"rule": "NO_LOW_MAN", "player": "O1", "t0": 8.8, "t1": 9.1, "why": "owner order 28 Dec: D5 leaves the rim to stop the drive, then the pass to the freed teammate"}]},
+    "p3-trap": {"class": "possession", "allow": [
+      {"rule": "FROZEN", "player": "X3", "t0": 2.2, "t1": 4.6, "why": "X3 holds the completed trap on O2 (possession 3 = escaping the trap)"}]}
+  }
+}

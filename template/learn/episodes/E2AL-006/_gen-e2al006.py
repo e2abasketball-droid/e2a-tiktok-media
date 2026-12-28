@@ -254,7 +254,7 @@ def build(words, voice, music=None):
         clip(f'05-read{i + 1}', t0, t1, pl, [(t0, a0), (ga, a0 + 0.3), (t1, min(DUR[pl], m[mk] + 2.4))], [key(t0, C['MIDLANE']), key(t1, C['HALF'])],
              std(t0, t1) + passes(pl, 4.4, 99, t0, t1, GOLD) + ([route('O3', m['attack'], m['attack'] + 2.0, ga, t1)] if mk == 'attack' else []) +
              ([space(0.8, 14.6, ga - 0.2, t1, 1.4)] if mk == 'attack' else []) + ([band(['X1', 'X2', 'X3', 'X4'], ga - 0.1, t1)] if mk == 'reverse' else []),
-             [pin('O3', pn, ga, t1, 'gold')] if mk != 'ahead' else [pin('O2', 'OPEN AHEAD', ga, t1, 'gold')], maxv=0.9)
+             [pin('O3', pn, ga, t1, 'gold')] if mk != 'ahead' else [pin('O5', 'OPEN AHEAD · RIGHT', ga, t1, 'gold')], maxv=0.9)
         item('caption', S(k), t1, text=txt)
     t0 = r3(S(21) - 0.2)
     cut['c5x'] = t0
@@ -334,7 +334,8 @@ def build(words, voice, music=None):
          [key(t0, C['BACK']), key(t1, push(C['BACK'], 0.96), 'linear')],
          std(t0, t1) + passes('c7-reverse', 0, 99, t0, t1, GOLD) + [{'type': 'groupBand', 'ids': DEF[:4], 'color': WHITE, 'w': 1.25, 'opacity': 0.18, 'from': S(30), 'to': W(30, 'steps')},
                                                                   route('O4', 1.4, 4.0, W(30, 'steps') - 0.2, t1), space(-5.0, 21.0, W(30, 'across'), t1, 1.6)],
-         [pin('O4', 'STEPS IN', W(30, 'steps'), W(30, 'Ball', 1) - 0.1, 'gold'), pin('O2', 'WEAK SIDE OPEN', W(30, 'across'), t1, 'gold')], maxv=0.95)
+         [pin('O4', 'STEPS IN', W(30, 'steps'), W(30, 'Ball', 1) - 0.1, 'gold'), pin('X1', 'D1 TAKES THE TOP', W(30, 'Ball', 1), W(30, 'across') - 0.1, 'white'),
+          pin('O2', 'READY · MEETS THE PASS', W(30, 'Ball', 1) + 0.3, W(30, 'across') - 0.1, 'gold'), pin('O2', 'WEAK SIDE OPEN', W(30, 'across'), t1, 'gold')], maxv=0.95)
     item('caption', S(30), W(30, 'Ball', 1) - 0.1, text='THE DIAMOND SHIFTS HARD TO THE BALL', tone='white')
     item('caption', W(30, 'Ball', 1), t1, text='BALL BACK · THEN ACROSS', sub='before the defense recovers')
     t0 = cut['c7b']
@@ -363,7 +364,7 @@ def build(words, voice, music=None):
     m = M['p1-middle']
     clip('08-pass', t0, t1, 'p1-middle', [(t0, 1.0), (S(33) + 0.2, m['catch'] + 0.1), (W(33, 'trap') + 0.2, m['to_middle'] + 0.2), (W(33, 'shifts') + 0.2, m['ahead'] + 0.2), (t1, m['ahead'] + 1.1)],
          [key(t0, C['BACK']), key(t1, C['MIDLANE'])], std(t0, t1) + passes('p1-middle', 0, 7.0, t0, t1, GOLD),
-         [pin('O3', 'OPEN BEYOND THE FIRST LINE', W(33, 'teammate'), W(33, 'trap') - 0.1, 'gold'), pin('O2', 'AHEAD', W(33, 'shifts'), t1, 'gold')])
+         [pin('O3', 'OPEN BEYOND THE FIRST LINE', W(33, 'teammate'), W(33, 'trap') - 0.1, 'gold'), pin('O1', 'AHEAD', W(33, 'shifts'), t1, 'gold')])
     item('name', S(33) - 0.1, t1, text='PASS', sub='open teammate · trap coming · defense shifting', kicker='DECISION')
     t0 = cut['c8b']
     cut['ch9'] = r3(S(35) - 0.6)
@@ -382,21 +383,31 @@ def build(words, voice, music=None):
     item('chapter', t0, Ee(35) + 0.7, n=9, total=12, title='NUMERICAL ADVANTAGES')
     cut['c9b'] = r3(S(37) - 0.2)
     t1 = cut['c9b']
-    m = M['c6-s2']
-    g43, gK, gT = W(36, 'four'), W(36, 'Keep'), W(36, 'Three', 1)
-    clip('09-numbers', t0, t1, 'c6-s2', [(t0, m['trap_set'] - 0.3), (S(36) + 0.3, m['trap_set'] + 0.4), (g43 - 0.2, m['gap_c'] + 0.4), (gK, m['attack'] + 1.6),
-                                        (gT - 0.2, m['three_two'] + 0.2), (t1, min(DUR['c6-s2'], m['layup'] + 0.5))],
-         [key(t0, C['RIGHT']), key(g43 - 0.4, C['MIDLANE']), key(gK, C['HALF']), key(gT, C['FRONT']), key(t1, C['FRONT'])],
-         std(t0, t1) + [cov('X1', 'X2', S(36), g43 - 0.2, RED)] + passes('c6-s2', 4.0, 99, g43 - 0.3, t1, GOLD) +
-         [{'type': 'groupBand', 'ids': ['O1', 'O2', 'O3', 'O5'], 'color': GOLD, 'w': 1.25, 'opacity': 0.16, 'from': g43, 'to': gK},
-          {'type': 'groupBand', 'ids': ['X3', 'X4', 'X5'], 'color': WHITE, 'w': 1.25, 'opacity': 0.16, 'from': g43, 'to': gK},
-          ring('X5', W(36, 'commit') - 0.2, t1, RED, 1.0, True)],
-         [pin('O3', 'MAKE A DEFENDER COMMIT', W(36, 'commit') - 0.2, gT - 0.1, 'gold')], maxv=0.95)
-    item('badge', S(36), g43 - 0.1, text='2 ON THE BALL = SOMEONE OPEN')
-    item('badge', g43, gT - 0.1, text='4 v 3')
-    item('badge', gT, W(36, 'two', 2) - 0.1, text='3 v 2')
-    item('badge', W(36, 'two', 2), t1, text='2 v 1')
-    item('caption', gK, gT - 0.1, text='KEEP YOUR WIDTH · MAKE A DEFENDER COMMIT · PASS')
+    # V6 (owner 28 Dec): rebuilt example: trap -> middle reads -> wing ahead -> 2 v 1 -> the last defender commits -> pass
+    m = M['c9-two-one']
+    gMid, gPass, gNow, gAtt = W(36, 'middle'), W(36, 'pass'), W(36, 'Now'), W(36, 'Attack')
+    gCom, gTm, gMom, gPass2, gLay = W(36, 'commit'), W(36, 'teammate'), W(36, 'moment'), W(36, 'pass', 1), W(36, 'layup')
+    fz = m['commit'] - 0.35                       # freeze: D5 about to step to the ball, the far wing still running
+    clip('09-numbers', t0, t1, 'c9-two-one', [(t0, m['trap_set'] - 0.6), (S(36) + 0.3, m['trap_set']), (gMid - 0.2, m['gap'] - 0.05),
+                                             (W(36, 'catches'), m['gap_c'] + 0.05), (gPass, m['ahead']), (gNow, m['ahead_c'] + 0.1),
+                                             (gAtt, m['attack'] + 0.35), (gCom, fz), (gCom + 0.4, fz + 0.001), (gMom - 0.1, fz + 0.002),
+                                             (gPass2, m['two_one'] + 0.05), (gLay + 0.6, m['layup_in']), (t1, DUR['c9-two-one'])],
+         [key(t0, C['RIGHT']), key(gMid - 0.4, C['RIGHT']), key(gPass - 0.2, C['MIDLANE']), key(gNow, C['HALF']), key(gAtt + 0.2, C['FRONT']), key(t1, C['FRONT'])],
+         std(t0, t1) + [cov('X1', 'X2', S(36), gMid - 0.2, RED)] + passes('c9-two-one', 3.5, 99, gMid - 0.4, t1, GOLD) +
+         [ring('O3', gMid, gPass, GOLD, 1.0, True),
+          {'type': 'groupBand', 'ids': ['O2', 'O5'], 'color': GOLD, 'w': 1.25, 'opacity': 0.16, 'from': gNow, 'to': gCom},
+          ring('X5', gCom - 0.3, gPass2 + 0.4, RED, 1.0, True),
+          route('O5', fz, m['two_one_c'], gTm - 0.2, gPass2), lane('O2', 'O5', gMom, gPass2 + 0.2, GOLD)],
+         [pin('O3', 'THE MIDDLE READS IT', gMid, gPass - 0.1, 'gold'), pin('O2', 'WING AHEAD', gPass, gAtt - 0.1, 'gold'),
+          pin('X5', 'MUST COMMIT', gCom, gPass2, 'red'), pin('O5', 'KEEPS RUNNING WIDE', gTm, gPass2, 'gold'), pin('O5', 'FREE · LAYUP', gPass2 + 0.2, t1, 'gold')],
+         maxv=0.95)
+    item('badge', S(36), gMid - 0.1, text='2 ON THE BALL = SOMEONE OPEN')
+    item('badge', gNow, gCom - 0.1, text='2 v 1')
+    item('badge', gCom, gMom - 0.1, text='FREEZE')
+    item('badge', gMom, t1, text='2 v 1')
+    item('caption', gMid, gNow - 0.1, text='THE MIDDLE READS IT AT ONCE', sub='pass to the wing ahead')
+    item('caption', gAtt, gMom - 0.1, text='ATTACK THE RIM · MAKE THE LAST DEFENDER COMMIT')
+    item('caption', gMom, t1, text='HE STEPS TO THE BALL → PASS', sub='simple layup')
     t0 = cut['c9b']
     cut['ch10'] = r3(S(38) - 0.6)
     t1 = cut['ch10']
@@ -461,23 +472,30 @@ def build(words, voice, music=None):
         b = r3(S(kr) - 0.2)
         cut[f'p{i + 1}'] = a
         endp = m['layup_in'] + 0.3 if pl == 'p1-middle' else m['shot_in'] if pl == 'p2-reversal' else m['halfcourt'] + 0.4
-        sp = min(1.1, (endp - ps) / (b - a - 0.4))
-        p0 = max(0.0, endp - sp * (b - a - 0.4))
-        clip(f'11-p{i + 1}-live', a, b, pl, [(a, p0), (b - 0.4, endp), (b, endp + 0.001)], [key(a, C['FULL']), key(b, C['FULL'])], std(a, b), maxv=1.1)
+        # V6 (owner 28 Dec): the WHOLE possession at game speed, from before the throw-in to the finish (no cut-in mid-play);
+        # the first one waits for the chapter card to clear
+        hold = r3(Ee(50) + 0.6) if i == 0 else a
+        p0 = min(1.0, max(0.0, endp - (b - hold - 0.4)))
+        anc = [(a, p0), (hold, p0 + 0.001), (b - 0.4, endp), (b, endp + 0.001)] if hold > a + 0.05 else [(a, p0), (b - 0.4, endp), (b, endp + 0.001)]
+        clip(f'11-p{i + 1}-live', a, b, pl, anc, [key(a, C['FULL']), key(b, C['FULL'])], std(a, b), maxv=1.1)
         item('badge', a + 0.2, b, text='GAME SPEED')
         item('caption', S(kt), b, text=title)
         # slow replay, explained
         a2, b2 = b, (r3(Ee(kr) + 0.3) if kr < 56 else r3(S(57) - 0.6))
         cut[f'p{i + 1}r'] = a2
         if pl == 'p1-middle':
-            anc = [(a2, m['catch'] - 0.6), (W(kr, 'Pass') - 0.1, m['to_middle'] + 0.05), (W(kr, 'guard') + 0.2, m['ahead'] + 0.3), (W(kr, 'safety') + 0.3, m['layup_pass'] + 0.1),
-                   (W(kr, 'Layup') + 0.5, m['layup_in'] + 0.2), (b2, DUR[pl])]
-            cams = [key(a2, C['RIGHT']), key(W(kr, 'guard') - 0.2, C['MIDLANE']), key(W(kr, 'Four') - 0.3, C['HALF']), key(W(kr, 'Layup') - 0.8, C['FRONT']), key(b2, C['FRONT'])]
-            ov = [route('O3', 1.9, m['to_middle'], a2, W(kr, 'Pass')), ring('O2', W(kr, 'guard') - 0.2, W(kr, 'Four'), GOLD, 1.0, True), ring('X5', W(kr, 'safety') - 0.3, b2, RED, 1.0, True),
-                  {'type': 'groupBand', 'ids': ['O1', 'O2', 'O3', 'O5'], 'color': GOLD, 'w': 1.25, 'opacity': 0.16, 'from': W(kr, 'Four'), 'to': W(kr, 'Layup')}]
-            pins = [pin('O3', 'FLASH BEHIND THE WING', a2 + 0.3, W(kr, 'Pass') - 0.1, 'gold'), pin('O2', 'OPEN AHEAD', W(kr, 'guard'), W(kr, 'Four') - 0.1, 'gold'),
-                    pin('X5', 'MUST CHOOSE', W(kr, 'safety'), b2, 'red')]
-            item('badge', W(kr, 'Four'), W(kr, 'Layup') - 0.1, text='4 v 3')
+            # V6 (owner 28 Dec): middle -> RIGHT lane, the far wing keeps running, the middle trails = a real 3 v 2; D5 leaves the
+            # rim to stop the drive -> pass to the freed teammate
+            gR, g3, gS, gF, gL = W(kr, 'right'), W(kr, 'Three'), W(kr, 'safety'), W(kr, 'Find'), W(kr, 'Layup')
+            anc = [(a2, m['catch'] - 0.6), (W(kr, 'Pass') - 0.1, m['to_middle'] + 0.05), (gR, m['ahead'] + 0.25), (g3 + 0.2, m['attack'] + 0.3),
+                   (gS + 0.2, m['commit'] - 0.2), (gF + 0.1, m['layup_pass'] + 0.05), (gL + 0.6, m['layup_in'] + 0.2), (b2, DUR[pl])]
+            cams = [key(a2, C['RIGHT']), key(gR - 0.4, C['MIDLANE']), key(g3 - 0.2, C['HALF']), key(gS - 0.4, C['FRONT']), key(b2, C['FRONT'])]
+            ov = [route('O3', 1.9, m['to_middle'], a2, W(kr, 'Pass')), ring('O1', gR - 0.3, g3, GOLD, 1.0, True),
+                  {'type': 'groupBand', 'ids': ['O1', 'O2', 'O3'], 'color': GOLD, 'w': 1.25, 'opacity': 0.16, 'from': g3, 'to': gS},
+                  ring('X5', gS - 0.3, gF + 0.4, RED, 1.0, True), lane('O1', 'O2', gF - 0.1, gF + 0.8, GOLD), ring('O2', gF, b2, GOLD, 1.0, True)]
+            pins = [pin('O3', 'FLASH BEHIND THE WING', a2 + 0.3, W(kr, 'Pass') - 0.1, 'gold'), pin('O1', 'OPEN AHEAD · RIGHT', gR - 0.2, g3 - 0.1, 'gold'),
+                    pin('O2', 'KEEPS RUNNING', g3, gS - 0.1, 'gold'), pin('X5', 'LEAVES THE RIM', gS, gF, 'red'), pin('O2', 'FREE', gF + 0.1, b2, 'gold')]
+            item('badge', g3, gF - 0.1, text='3 v 2')
         elif pl == 'p2-reversal':
             anc = [(a2, m['catch'] - 0.2), (W(kr, 'Back') - 0.1, m['back']), (W(kr, 'across') + 0.2, m['across'] + 0.3), (W(kr, 'late') + 0.3, m['attack'] + 1.6),
                    (W(kr, 'Three') + 0.1, m['three_two'] - 0.3), (W(kr, 'extra') + 0.3, m['extra'] + 0.2), (W(kr, 'shot') + 0.6, m['shot_in']), (b2, DUR[pl])]
@@ -492,7 +510,6 @@ def build(words, voice, music=None):
                   ring('O5', W(kr, 'extra'), b2, GOLD, 1.0, True)]
             pins = [pin('O1', 'TRAP LOADING', a2 + 0.2, W(kr, 'Back') - 0.1, 'red'), pin('X3', 'LATE', W(kr, 'weak'), W(kr, 'Three') - 0.1, 'red'),
                     pin('O5', 'OPEN SHOT', W(kr, 'extra') + 0.2, b2, 'gold')]
-            item('badge', W(kr, 'Three'), W(kr, 'extra') - 0.1, text='3 v 2')
         else:
             anc = [(a2, m['trap'] - 0.2), (W(kr, 'Pivot') + 0.2, m['trap'] + 0.6), (W(kr, 'middle') + 0.2, m['to_middle'] - 0.1), (W(kr, 'ahead') + 0.2, m['ahead'] + 0.2),
                    (W(kr, 'recovered') + 0.2, m['slow'] + 0.4), (b2, DUR[pl])]
@@ -501,7 +518,9 @@ def build(words, voice, music=None):
                   ring('O3', W(kr, 'middle') - 0.2, W(kr, 'ahead'), GOLD, 1.0, True)] + [ring(x, W(kr, 'recovered') - 0.2, b2, WHITE, 0.9) for x in DEF]
             pins = [pin('O2', 'PIVOT · BALL HIGH', W(kr, 'Pivot'), W(kr, 'middle') - 0.1, 'gold'), pin('O3', 'MIDDLE FLASH', W(kr, 'middle'), W(kr, 'ahead') - 0.1, 'gold'),
                     pin('O1', 'HALF-COURT OFFENSE', W(kr, 'recovered') + 0.2, b2, 'gold')]
-        clip(f'11-p{i + 1}-replay', a2, b2, pl, anc, cams, std(a2, b2) + ov + passes(pl, 0, 99, a2, b2, GOLD), pins, maxv=0.75)
+        rp2g = clip(f'11-p{i + 1}-replay', a2, b2, pl, anc, cams, std(a2, b2) + ov + passes(pl, 0, 99, a2, b2, GOLD), pins, maxv=0.75)
+        if pl == 'p2-reversal':   # V6: the badge appears when the replay really shows 3 attackers vs 2 defenders ahead of the ball
+            item('badge', r3(max(W(kr, 'Three'), rp2g(m['three_two'] + 0.3))), W(kr, 'extra') - 0.1, text='3 v 2')
         if pl == 'p2-reversal':
             # V3 V-BALLFRAME: the slow replay (maxv 0.75) reaches the attack dribble later than the words, so the FRONT key
             # is placed where the REPLAY shows the ball past the center line (play 9.0 s, y 17.5), not on a word

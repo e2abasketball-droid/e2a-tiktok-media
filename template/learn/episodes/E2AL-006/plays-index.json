@@ -61,8 +61,8 @@
   }
  },
  "e2al6-c5-r1": {
-  "title": "E2AL-006 middle read 1: advance the ball ahead",
-  "duration": 10.035,
+  "title": "E2AL-006 middle read 1: advance the ball ahead (right sideline)",
+  "duration": 9.434,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
@@ -72,9 +72,9 @@
    "to_middle_c": 4.816,
    "triangle1": 3.171,
    "triangle2": 5.116,
-   "ahead": 5.816,
-   "ahead_c": 6.965,
-   "end": 10.035
+   "ahead": 5.416,
+   "ahead_c": 6.296,
+   "end": 9.434
   }
  },
  "e2al6-c5-r2": {
@@ -183,42 +183,42 @@
  },
  "e2al6-c7-reverse": {
   "title": "E2AL-006 ball reversal: back to the inbounder, then across",
-  "duration": 12.047,
+  "duration": 10.215,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
    "inbound_c": 2.958,
    "catch": 2.958,
-   "back": 4.221,
-   "back_c": 4.907,
-   "across": 5.907,
-   "across_c": 6.787,
+   "back": 3.671,
+   "back_c": 4.091,
+   "across": 4.541,
+   "across_c": 5.181,
    "eight_start": 2.958,
-   "attack": 7.192,
-   "ahead": 10.033,
-   "ahead_c": 10.647,
-   "front": 10.647,
-   "end": 12.047
+   "attack": 5.331,
+   "ahead": 7.861,
+   "ahead_c": 8.475,
+   "front": 8.475,
+   "end": 10.215
   }
  },
  "e2al6-c7-passive": {
   "title": "E2AL-006 mistake: side-to-side passing without purpose (8 seconds)",
-  "duration": 13.319,
+  "duration": 13.002,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
    "inbound_c": 2.958,
    "catch": 2.958,
-   "back": 4.221,
-   "back_c": 4.907,
-   "across": 6.207,
-   "across_c": 7.087,
+   "back": 3.771,
+   "back_c": 4.481,
+   "across": 5.781,
+   "across_c": 6.816,
    "eight_start": 2.958,
-   "back2": 8.742,
-   "back2_c": 9.512,
-   "side3": 11.012,
-   "side3_c": 11.828,
-   "end": 13.319
+   "back2": 8.316,
+   "back2_c": 9.086,
+   "side3": 10.586,
+   "side3_c": 11.56,
+   "end": 13.002
   }
  },
  "e2al6-c8-beat": {
@@ -274,8 +274,8 @@
   }
  },
  "e2al6-p1-middle": {
-  "title": "E2AL-006 possession 1: through the middle, 4 v 3, layup",
-  "duration": 12.421,
+  "title": "E2AL-006 possession 1: through the middle, right lane, 3 v 2, layup",
+  "duration": 13.116,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
@@ -283,37 +283,38 @@
    "catch": 2.958,
    "to_middle": 4.221,
    "to_middle_c": 4.721,
-   "ahead": 5.721,
-   "ahead_c": 6.71,
-   "attack": 7.425,
-   "layup_pass": 9.503,
-   "layup_pass_c": 10.223,
-   "layup": 10.821,
-   "layup_in": 11.221,
-   "gather": 10.223,
-   "end": 12.421
+   "ahead": 5.271,
+   "ahead_c": 5.821,
+   "attack": 6.375,
+   "commit": 8.246,
+   "layup_pass": 9.046,
+   "layup_pass_c": 9.719,
+   "layup": 11.516,
+   "layup_in": 11.916,
+   "gather": 10.918,
+   "end": 13.116
   }
  },
  "e2al6-p2-reversal": {
   "title": "E2AL-006 possession 2: ball reversal, 3 v 2, extra pass, corner three",
-  "duration": 16.689,
+  "duration": 14.41,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
    "inbound_c": 2.958,
    "catch": 2.958,
-   "back": 4.221,
-   "back_c": 4.907,
-   "across": 5.907,
-   "across_c": 6.787,
-   "attack": 7.192,
-   "three_two": 10.471,
-   "three_two_c": 11.111,
-   "extra": 12.94,
-   "extra_c": 13.82,
-   "shot": 14.419,
-   "shot_in": 15.489,
-   "end": 16.689
+   "back": 3.671,
+   "back_c": 4.091,
+   "across": 4.541,
+   "across_c": 5.181,
+   "attack": 5.331,
+   "three_two": 8.299,
+   "three_two_c": 8.939,
+   "extra": 10.718,
+   "extra_c": 11.598,
+   "shot": 12.14,
+   "shot_in": 13.21,
+   "end": 14.41
   }
  },
  "e2al6-p3-trap": {
@@ -331,6 +332,30 @@
    "slow": 7.414,
    "halfcourt": 9.214,
    "end": 11.627
+  }
+ },
+ "e2al6-c9-two-one": {
+  "title": "E2AL-006 numerical advantage: trap -> middle -> wing ahead, 2 v 1, commit, pass, layup",
+  "duration": 11.794,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.05,
+   "inbound_c": 2.08,
+   "trap": 2.847,
+   "catch": 2.08,
+   "trap_set": 2.847,
+   "gap": 4.097,
+   "gap_c": 4.597,
+   "ahead": 5.047,
+   "ahead_c": 5.897,
+   "attack": 6.045,
+   "commit": 7.659,
+   "two_one": 8.459,
+   "two_one_c": 9.075,
+   "layup": 10.194,
+   "layup_in": 10.594,
+   "gather": 9.596,
+   "end": 11.794
   }
  }
 }
