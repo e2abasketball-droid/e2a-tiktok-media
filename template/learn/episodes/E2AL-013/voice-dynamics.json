@@ -4,7 +4,7 @@
  "voice_in": {
   "I": -24.5,
   "LRA": 6.0,
-  "TP": -2.9
+  "TP": -2.8
  },
  "voice_out": {
   "I": -16.3,
@@ -32,9 +32,9 @@
    "text": "Chapter two. Understanding the one-three-one.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.92,
+   "level_in_db": -18.94,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.14
+   "level_out_rel_db": 0.12
   },
   {
    "text": "One on top. Three across the free-throw line. One on the baseline.",
@@ -72,9 +72,9 @@
    "text": "Chapter three. Roles and responsibilities.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.25,
+   "level_in_db": -19.18,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.09
+   "level_out_rel_db": -0.03
   },
   {
    "text": "The chaser. Pressures the ball, turns it to one side, and cuts off the pass back to the top.",
@@ -120,9 +120,9 @@
    "text": "Chapter four. Defensive rotations.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.53,
+   "level_in_db": -19.36,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.39
+   "level_out_rel_db": -0.24
   },
   {
    "text": "Ball at the top. The chaser pressures. The wings at the free-throw line. The middle at the high post. The baseline at the rim.",
@@ -168,49 +168,49 @@
    "text": "Chapter five. Trapping in the corners.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.6,
+   "level_in_db": -18.56,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.22
+   "level_out_rel_db": 0.25
   },
   {
    "text": "First, one rule. Trapping is an option, not a requirement.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.19,
+   "level_in_db": -19.14,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.22
+   "level_out_rel_db": -0.19
   },
   {
    "text": "Most of the time, the priority is to contain the ball, protect the gaps, and keep the defensive structure. That is the base defense.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.74,
+   "level_in_db": -18.69,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.24
+   "level_out_rel_db": 0.28
   },
   {
    "text": "The trap is an aggressive adjustment for specific situations. The whole team decides it, and the rotation is ready behind it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.4,
+   "level_in_db": -18.36,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.63
+   "level_out_rel_db": 0.66
   },
   {
    "text": "Trap on autopilot, and you open gaps and break your own structure.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.55,
+   "level_in_db": -18.51,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.55
+   "level_out_rel_db": 0.59
   },
   {
    "text": "When you choose to trap, the corner is the best place. The sideline and the baseline are two extra defenders.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.56,
+   "level_in_db": -18.52,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.5
+   "level_out_rel_db": 0.53
   },
   {
    "text": "The baseline defender comes from the inside and takes the baseline. The wing comes down from the top. No gap.",
@@ -304,9 +304,9 @@
    "text": "Chapter seven. Protecting the high post.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.67,
+   "level_in_db": -18.62,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.1
+   "level_out_rel_db": -0.05
   },
   {
    "text": "The high post is the heart of the zone. The middle defender owns it.",
@@ -344,9 +344,9 @@
    "text": "Chapter eight. Defending skip passes.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.73,
+   "level_in_db": -19.63,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.88
+   "level_out_rel_db": -0.8
   },
   {
    "text": "Skip passes are the natural answer to a one-three-one.",
@@ -416,9 +416,9 @@
    "text": "Chapter nine. Defensive rebounding.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.36,
+   "level_in_db": -19.38,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.32
+   "level_out_rel_db": -0.34
   },
   {
    "text": "Rebounding is the price of the one-three-one. After a trap, defenders are out of position.",
@@ -456,9 +456,9 @@
    "text": "Chapter ten. Common mistakes.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.71,
+   "level_in_db": -19.74,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.84
+   "level_out_rel_db": -0.87
   },
   {
    "text": "Mistake one. A static zone. The ball moves, the defense waits. Correct: move on the pass.",
@@ -504,17 +504,17 @@
    "text": "Chapter eleven. Key takeaways.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.92,
+   "level_in_db": -18.96,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.07
+   "level_out_rel_db": 0.04
   },
   {
    "text": "Pressure the ball. Contain first, and trap only by choice. Deny the middle. Cover both corners from the baseline. Fly on the skip. Finish with the rebound.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.96,
+   "level_in_db": -19.01,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.08
+   "level_out_rel_db": 0.04
   },
   {
    "text": "E2A Learn. More than a game.",
@@ -527,7 +527,7 @@
  ],
  "mix": {
   "I": -14.6,
-  "LRA": 5.8,
+  "LRA": 5.9,
   "TP": -1.5
  }
 }

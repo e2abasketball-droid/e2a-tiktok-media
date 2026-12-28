@@ -8,7 +8,7 @@
    "key": "1+1",
    "at": 18.98,
    "dur": 3.189,
-   "gain": 0.956
+   "gain": 0.952
   },
   {
    "line": 4,
@@ -22,56 +22,56 @@
    "key": "5+1",
    "at": 51.913,
    "dur": 2.98,
-   "gain": 0.967
+   "gain": 0.977
   },
   {
    "line": 13,
    "key": "10+1",
    "at": 89.053,
    "dur": 2.61,
-   "gain": 0.962
+   "gain": 0.989
   },
   {
    "line": 19,
    "key": "15+1",
    "at": 134.056,
    "dur": 2.59,
-   "gain": 1.135
+   "gain": 1.143
   },
   {
    "line": 20,
    "key": "15+2",
    "at": 137.096,
    "dur": 4.74,
-   "gain": 1.058
+   "gain": 1.065
   },
   {
    "line": 21,
    "key": "15+3",
    "at": 142.286,
    "dur": 7.88,
-   "gain": 1.152
+   "gain": 1.159
   },
   {
    "line": 22,
    "key": "15+4",
    "at": 150.616,
    "dur": 7.63,
-   "gain": 1.165
+   "gain": 1.173
   },
   {
    "line": 23,
    "key": "15+5",
    "at": 158.696,
    "dur": 4.39,
-   "gain": 1.075
+   "gain": 1.082
   },
   {
    "line": 24,
    "key": "chg16",
    "at": 163.586,
    "dur": 6.5,
-   "gain": 1.021
+   "gain": 1.028
   },
   {
    "line": 29,
@@ -99,42 +99,79 @@
    "key": "25+1",
    "at": 251.222,
    "dur": 2.67,
-   "gain": 1.277
+   "gain": 1.289
   },
   {
    "line": 41,
    "key": "29+1",
    "at": 284.403,
    "dur": 2.66,
-   "gain": 1.01
+   "gain": 1.027
   },
   {
    "line": 50,
    "key": "34+1",
    "at": 342.8,
    "dur": 2.4,
-   "gain": 0.986
+   "gain": 0.982
   },
   {
    "line": 55,
    "key": "38+1",
    "at": 377.617,
    "dur": 2.15,
-   "gain": 0.996
+   "gain": 0.992
   },
   {
    "line": 61,
    "key": "43+1",
    "at": 438.095,
    "dur": 2.24,
-   "gain": 1.068
+   "gain": 1.061
   },
   {
    "line": 62,
    "key": "chg44",
    "at": 440.935,
    "dur": 11.35,
-   "gain": 1.011
+   "gain": 1.004
+  }
+ ],
+ "onset_fix": [
+  {
+   "line": 2,
+   "gap_after_block": 0.48,
+   "onset_lead": 0.12
+  },
+  {
+   "line": 7,
+   "gap_after_block": 0.486,
+   "onset_lead": 0.114
+  },
+  {
+   "line": 13,
+   "gap_after_block": 0.456,
+   "onset_lead": 0.144
+  },
+  {
+   "line": 36,
+   "gap_after_block": 0.441,
+   "onset_lead": 0.159
+  },
+  {
+   "line": 41,
+   "gap_after_block": 0.27,
+   "onset_lead": 0.33
+  },
+  {
+   "line": 50,
+   "gap_after_block": 0.453,
+   "onset_lead": 0.147
+  },
+  {
+   "line": 55,
+   "gap_after_block": 0.336,
+   "onset_lead": 0.264
   }
  ]
 }

@@ -60,6 +60,18 @@ def acoustic_end(x, t_last_start, t_limit, hold=0.15):
     return t_limit
 
 
+def acoustic_start(d, t_first, t_floor, hold=0.08):
+    """V8 fix (STT 28 Dec): the fitted first-word start can sit up to ~0.4 s after the real onset, so an insert placed
+    there left the line's first syllable in front of it ("Mis- Chapter ten"). Walk back from the fitted start to the
+    last `hold` s that stay below QUIET_DB (10 ms frames, `d` = db10 of the voice) and return the onset."""
+    i, lo, h = int(t_first * 100), int(max(0.0, t_floor) * 100), int(hold * 100)
+    while i - h >= lo:
+        if (d[i - h:i] < QUIET_DB).all():
+            return i / 100
+        i -= 1
+    return t_first
+
+
 def patch_segments(p, pw, n):
     """[start, end] (s) of each patch line, cut inside the silence between lines"""
     d = db10(p)
@@ -107,13 +119,17 @@ def main():
     segs = patch_segments(p, pw, len(patch_keys))
     V5 = [[w for w in words if w['line'] == j] for j in range(49)]
     span = {}
+    dx = db10(x)
+    a_fit = {}
     for j in range(49):
-        a = V5[j][0]['start'] - 0.06
+        prev_end = V5[j - 1][-1]['end'] if j else 0.0
+        a = min(V5[j][0]['start'], acoustic_start(dx, V5[j][0]['start'], prev_end)) - 0.06
+        a_fit[j] = max(V5[j][0]['start'] - 0.06, prev_end)      # where V8 (first build) cut: keeps the picture's timing
         lim = V5[j + 1][0]['start'] - 0.05 if j < 48 else len(x) / SR
         b = min(lim, acoustic_end(x, V5[j][-1]['start'], lim) + 0.08)
         span[j] = (max(a, V5[j - 1][-1]['end'] if j else 0.0), b)
     norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
-    out_audio, out_words, curve_out, rep = [], [], [], []
+    out_audio, out_words, curve_out, rep, gaps = [], [], [], [], []
     cv5 = json.load(open(os.path.join(D, 'curve.json')))['lines']
     assert len(cv5) == 49
     pos = 0           # samples written
@@ -134,6 +150,12 @@ def main():
             nonlocal pos
             out_audio.append(sig.astype(np.float32)); pos += len(sig)
         put(x[int(cursor * SR):int(a * SR)])
+        # timing lock: the onset fix moves the cut earlier by `lead`; that much silence goes back in here (or, before a
+        # V5 line, comes out of the gap after the inserted block), so every later word keeps the first V8 build's time
+        # and the rendered picture stays in sync
+        lead = max(0.0, a_fit[j] - a)
+        if block or kind != 'v5':
+            put(np.zeros(int(round(lead * SR)), np.float32))
         g_ref = rms_active(x[int(a * SR):int(b * SR)])
 
         def put_patch(line_i):
@@ -157,7 +179,11 @@ def main():
             curve_out.append((li, [script['lines'][li][1], cv5[j][1], cv5[j][2]]))
             last = n_ == len(block) - 1
             chap = norm(script['lines'][li][1]).startswith('chapter')
-            put(np.zeros(int((INTER if not last else (POST_CH if chap else POST)) * SR), np.float32))
+            gap = INTER if not last else (POST_CH if chap else POST)
+            if last and kind == 'v5':
+                gap -= lead
+                gaps.append({'line': li, 'gap_after_block': round(gap, 3), 'onset_lead': round(lead, 3)})
+            put(np.zeros(int(round(gap * SR)), np.float32))
         if kind == 'v5':
             t_out0 = pos / SR
             put(x[int(a * SR):int(b * SR)])
@@ -177,7 +203,7 @@ def main():
                    input=y.tobytes(), check=True)
     json.dump(out_words, open(os.path.join(D, 'e2al013.fit.words.json'), 'w'), indent=0)
     json.dump({'lines': [c for _, c in sorted(curve_out, key=lambda z: z[0])]}, open(os.path.join(D, 'curve.json'), 'w'), indent=1)
-    res = {'voice_s': round(len(y) / SR, 3), 'v5_s': round(len(x) / SR, 3), 'lines': len(script['lines']), 'patch': rep}
+    res = {'voice_s': round(len(y) / SR, 3), 'v5_s': round(len(x) / SR, 3), 'lines': len(script['lines']), 'patch': rep, 'onset_fix': gaps}
     json.dump(res, open(os.path.join(D, 'v8-insert.json'), 'w'), indent=1)
     print('V8 insert', res['v5_s'], '->', res['voice_s'], 's,', len(rep), 'patch lines')
 
