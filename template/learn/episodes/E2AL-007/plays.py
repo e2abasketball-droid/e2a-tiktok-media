@@ -18,11 +18,26 @@ import pnr  # noqa: E402
 ALL = {}
 
 
+ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))   # V6: rewrite only these play ids (the others drift a little)
+
+
 def reg(p, **meta):
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, **meta}
-    p.write()
+    if not ONLY or p.pid in ONLY or p.pid.replace('e2al7-', '') in ONLY:
+        p.write()
     return p
+
+
+def stuck_pivot(p, pid, t, dur, away=1):
+    """V6 (owner 28 Dec, point 8): the driver is trapped: he stops, keeps the ball and protects it with a legal pivot
+    (one foot planted, the chest turns away from the help), no dribble back out, no circle"""
+    me = p.pos(pid, t)
+    p.act(pid, {'type': 'pivot', 'face': 'rim', 'from': r3(t), 'to': r3(t + 0.35)})
+    # engine angle: atan2 in ENGINE x (= -sx); rim is at engine (0, 1.575): turn ~100 deg to his outside (away from the middle)
+    ex, ey = -me[0], me[1]
+    base = math.atan2(1.575 - ey, 0 - ex)
+    p.act(pid, {'type': 'pivot', 'face': round(base + away * 1.75, 3), 'from': r3(t + 0.45), 'to': r3(t + dur)})
 
 
 def A(base, **off):
@@ -92,7 +107,8 @@ def mid(pid, title, variant, entry=False):
         # the drive is cut short: O1 stops, picks up, the lane is closed
         p.m['O1'].wp = [w for w in p.m['O1'].wp]  # (drive already authored; stop happens at its end)
         t = r3(end + 0.05)
-        retreat_dribble(p, end)  # V3 (SYS-1): the lane is closed, he dribbles back out (no 3 s)
+        # V6 (owner 28 Dec, point 8 / QC 'no circular paths'): the lane is closed: he stops and protects the ball with a pivot
+        stuck_pivot(p, 'O1', t, 1.3, away=1)
         p.hold_to(t + 1.3)
         p.mark('stuck', end)
         p.settle(end + 0.2, 'O1', only=['X3', 'X4'])
@@ -105,15 +121,19 @@ def mid(pid, title, variant, entry=False):
         p.lmove('X5', t_go + 0.7, [(-1.85, 1.75)], 'adjust', tag='holds the big')
         c = p.pass_('O1', 'O4', r3(end + 0.05), style='overhead', arc=3.0, fl=1.0, mark='p_corner')
         driver_clears(p, end)
-        p.lmove('X4', c - 0.75, [(-1.6, 3.15), front(p.pos('O4', c), 1.0)], 'closeout', tag='flies out to the corner (above the big)')
-        p.guard('X4', 'O4', c - 0.75)
+        # V6 (owner 28 Dec, point 2): the corner defender helped and STAYS in the paint (cannot recover); the 45's defender
+        # rotates down to the corner; the receiver reads the rotation and makes the extra pass at once; the 45 is alone
+        p.lmove('X4', c - 0.7, [(-1.35, 2.75)], 'shuffle', tag='stays in the paint (cannot recover)')
+        p.guard('X4', 'O5', c - 0.7)
         p.teach('X4', t_go + 0.6, c + 0.6, 'the corner defender helps on the drive: the corner is the advantage')
-        p.lmove('X2', c - 0.2, [(-3.3, 5.6)], 'shuffle', tag='between the 45 and the corner')
-        c2 = p.pass_('O4', 'O2', r3(c + 0.6), style='chest', mark='p_45', min_hold=0.5)
-        p.closeout('X2', c2 - 0.35, front(p.pos('O2', c2), 1.7))
+        p.lmove('X2', c - 0.85, [(-3.9, 4.05), front(p.pos('O4', c + 0.3), 1.7)], 'run', tag='rotates down to the corner')
+        p.guard('X2', 'O4', c - 0.85)
+        p.mark('rotate', r3(c - 0.85))
+        c2 = p.pass_('O4', 'O2', r3(c + 0.42), style='chest', mark='p_45', min_hold=0.42)
+        p.lmove('X2', c2 - 0.2, [(-4.85, 3.3)], 'run', tag='turns back, too far')
         p.shot('O2', r3(c2 + 0.45), three=True)
-        p.claim(type='open', player='O4', at='p_corner_c', min=1.8, says='kick-out to the corner: the help came from there')
-        p.claim(type='open', player='O2', at='shot', min=1.5, says='the 45 is filled: the next pass keeps the advantage')
+        p.claim(type='open', player='O4', at='p_corner_c', min=1.6, says='kick-out to the corner: the help came from there')
+        p.claim(type='open', player='O2', at='shot', min=3.0, says='the 45 defender rotated: the extra pass finds the 45 alone')
         return reg(p)
     if variant == 'x5':
         p.help('X5', t_go + 0.75, (0.85, 2.85), 'run')
@@ -126,7 +146,16 @@ def mid(pid, title, variant, entry=False):
         return reg(p)
     if variant == 'none':
         p.lmove('X5', t_go + 0.6, [(-2.3, 1.75)], 'adjust', tag='stays home on the big')
-        p.layup('O1', end, finish=(0.5, 1.45))
+        # V6 (owner 28 Dec, point 3): no stop before the layup: the drive runs on through the gather (the run is cut while he
+        # still has his speed, the approach keeps the run's tangent: last dribble -> gather -> steps -> take-off -> finish)
+        tc = r3(end - 0.55)
+        e = p.ball[-1]
+        assert e['type'] == 'hold' and e.get('dribble') and e['player'] == 'O1'
+        e['to'] = tc
+        p.tb = tc
+        p.dribbles[-1] = ('O1', p.dribbles[-1][1], tc)
+        p.secure_catch = 1
+        p.layup('O1', tc, finish=(0.5, 1.45), v_gather=3.2)
         p.lmove('X1', end + 0.1, [(1.25, 2.75)], 'run', tag='too late')
         return reg(p)
     # x2 / short / fly / extra / reloc / static: the wing's defender helps in the gap
@@ -135,10 +164,15 @@ def mid(pid, title, variant, entry=False):
     if variant == 'static':
         # MISTAKE: the weak-side wing stays still behind his defender: X2 helps AND stays in the passing lane
         t = r3(end + 0.05)
-        retreat_dribble(p, end)  # V3 (SYS-1)
-        p.hold_to(t + 1.4)
+        # V6 (owner 28 Dec, point 8): no circle. He drives, his teammates stand still, the defence closes the passing lanes,
+        # he is trapped with the ball: he stops and protects it with a legal pivot
+        p.lmove('X1', end - 0.25, [(1.35, 4.25)], 'shuffle', tag='recovers onto the ball')
+        p.lmove('X3', t_go + 1.0, [(4.6, 2.6)], 'shuffle', tag='in the passing lane to the corner')
+        p.lmove('X4', t_go + 1.0, [(-4.25, 2.55)], 'shuffle', tag='in the passing lane to the corner')
+        stuck_pivot(p, 'O1', t, 1.6, away=1)
+        p.hold_to(t + 1.6)
         p.mark('stuck', end)
-        return reg(p, end=t + 1.7)
+        return reg(p, end=t + 1.9)
     rec = 'O2'
     c = p.pass_('O1', rec, r3(end + 0.05), style='chest', mark='p_kick')
     driver_clears(p, end)  # V3 (SYS-1): after the kick the driver empties the paint (short corner), no 3 s
@@ -322,6 +356,21 @@ def baseline(pid, title, variant, entry=False, al=None):
     p.guard('X4', 'O5', t_go + 0.85)
     p.mark('rotate', t_go + 0.85)
     p.lmove('X3', t_go + 0.7, [(-1.9, 4.6)], 'shuffle', tag='sinks')
+    if variant == 'great':
+        # V6 (owner 28 Dec, point 10, possession 2 GOOD -> GREAT): the corner catch is a good shot; nobody flies at it. The
+        # weak-side slot defender is deep in help, so the slot is even more open: immediate extra pass, made three
+        p.lmove('X5', end - 0.3, [(2.3, 2.05)], 'adjust')
+        p.lmove('X3', t_go + 1.1, [(-0.95, 3.95)], 'shuffle', tag='deep in help (protects the paint)')
+        p.lmove('O3', t_go + 0.9, [(-5.45, 7.55)], 'jog', tag='relocates up, away from his helper')
+        p.lmove('X4', t_go + 1.6, [(-2.25, 1.6)], 'adjust', tag='stays on the big')
+        c = p.pass_('O1', 'O4', r3(end + 0.05), style='overhead', arc=3.0, fl=1.0, mark='p_corner')
+        p.mark('good', c)
+        c2 = p.pass_('O4', 'O3', r3(c + 0.55), style='chest', mark='p_great', min_hold=0.55)
+        p.lmove('X3', c2 - 0.2, [(-2.6, 5.3)], 'run', tag='too far, too late')
+        p.shot('O3', r3(c2 + 0.45), three=True)
+        p.claim(type='open', player='O4', at='p_corner_c', min=3.0, says='a good shot: the corner is open')
+        p.claim(type='open', player='O3', at='shot', min=4.0, says='a great shot: the extra pass finds the slot alone')
+        return reg(p)
     if variant == 'corner':
         p.lmove('X5', end - 0.3, [(2.3, 2.05)], 'adjust')
         c = p.pass_('O1', 'O4', r3(end + 0.05), style='overhead', arc=3.0, fl=1.0, mark='p_corner')  # V3 SYS-2: was 1.49 s (physical apex 4.3 m)
@@ -352,6 +401,13 @@ X1_SLOT = [(1.75, 7.0), (2.3, 5.3), (2.45, 3.8), (2.15, 2.85)]
 LIFT = [(6.85, 2.7), (6.8, 4.4), (6.5, 5.8)]           # corner -> free-throw line extended (outside lane of the exchange)
 DROP = [(5.35, 5.0), (5.9, 3.0), (6.7, 1.35)]           # 45 -> corner (inside lane of the exchange, no shared space)
 CIRCLE = [(-2.75, 2.7), (-1.9, 4.55), (-0.2, 5.85), (0.45, 6.15)]   # weak-side big circles up the lane to the high post
+# V6 (owner 28 Dec, point 4, scenario A): the corner lifts and SETS AN OFF-BALL SCREEN on the 45's defender (set and still),
+# the 45 drops off it into the corner with more separation, then the screener pops to the free-throw line extended
+SCR_SPOT = (5.95, 3.75)
+LIFT_SCR = [(6.55, 2.6), SCR_SPOT]
+POP = [(6.5, 5.8)]
+DROP_SCR = [(5.85, 5.6), (6.8, 3.9), (6.95, 2.6), (6.7, 1.35)]   # outside the screener
+WEAK_FILL = [(-5.9, 4.6), (-6.7, 1.35)]                           # scenario B: the left 45 fills the empty left corner
 
 
 def bl2(pid, title, variant):
@@ -377,12 +433,29 @@ def bl2(pid, title, variant):
         # scenario A: the big on the drive side clears along the baseline to the far side (the drive needs his space)
         p.lmove('O5', t_go + 0.2, [(1.55, 0.75), (-0.4, 0.75), (-2.85, 1.05)], 'run', tag='clears to the far side of the rim')
         p.mark('bigaway', t_go + 0.2)
-    if variant in ('a-drop', 'a-rot', 'empty', 'b-swap'):
+    if variant in ('a-drop', 'a-rot'):
+        p.lmove('O2', 0.2, LIFT_SCR, 'run', tag='lifts and sets an off-ball screen for the 45')
+        p.mark('lift', 0.2)
+        ts = r3(p.m['O2'].t + 0.04)
+        p.lmove('O3', r3(ts - 0.3), DROP_SCR, 'run', tag='drops off the screen into the corner')
+        p.mark('fill', r3(ts - 0.3))
+        p.lmove('X3', r3(ts - 0.15), [(5.3, 4.9), (5.45, 4.25)], 'run', tag='chases the 45 inside, runs into the screen')
+        tc = r3(p.m['X3'].t - 0.05)
+        toff = r3(tc + 0.45)
+        p.m['X3'].hold(r3(tc + 0.3))
+        p.m['O2'].hold(toff)
+        p.screen('O2', 'X3', ts, toff, contact=tc, kind='off', label='offscreen')
+        p.lmove('O2', toff, POP, 'jog', tag='pops to the free-throw line extended')
+    if variant in ('empty', 'b-swap'):
         p.lmove('O2', t_go + 0.25, LIFT, 'jog', tag='lifts to the free-throw line extended')
         p.mark('lift', t_go + 0.25)
         if variant != 'empty':
             p.lmove('O3', t_go + 0.55, DROP, 'run', tag='drops into the corner')
             p.mark('fill', t_go + 0.55)
+    if variant in ('b-stay', 'b-swap'):
+        # V6 (owner 28 Dec, point 5): the big leaves the weak-side baseline, so the left 45 drops and fills the left corner
+        p.lmove('O4', t_go + 0.75, WEAK_FILL, 'jog', tag='fills the empty weak-side corner')
+        p.mark('wfill', t_go + 0.75)
     if variant == 'along':
         # passing along the baseline: the help comes from the BALL-SIDE corner (right), the corner is free
         p.lmove('X5', t_go + 0.7, [(-1.9, 1.6)], 'adjust', tag='holds the big')
@@ -400,7 +473,7 @@ def bl2(pid, title, variant):
         return reg(p)
     if variant == 'a-drop':
         p.lmove('X2', t_go + 0.5, [(3.95, 3.0)], 'adjust', tag='stays in help')
-        p.lmove('X3', t_go + 0.75, [(4.6, 4.6), (5.1, 2.5)], 'run', tag='follows the 45 down (inside)')
+        p.lmove('X3', p.m['X3'].t, [(5.0, 3.6), (5.5, 2.4)], 'run', tag='screened, trails the 45 late')
         p.help('X5', t_go + 0.95, (2.15, 1.6), 'run', tag='steps up')
         p.guard('X5', 'O1', t_go + 0.95)
         c = p.pass_('O1', 'O5', r3(end + 0.05), style='bounce', mark='p_drop')
@@ -418,7 +491,7 @@ def bl2(pid, title, variant):
             p.lmove('X2', t_go + 0.5, [(4.05, 3.05)], 'adjust', tag='between the lift and the drive')
             p.help('X2', t_go + 1.3, (3.85, 2.05), 'run', tag='protects the middle: helps on the drive')
             p.teach('X2', t_go + 1.3, 9, 'the help chooses the middle: the filled corner is open')
-            p.lmove('X3', t_go + 0.95, [(4.75, 5.05), (5.3, 3.6)], 'jog', tag='trails the 45 down, late')
+            p.lmove('X3', p.m['X3'].t, [(5.05, 3.85), (5.35, 3.2)], 'run', tag='screened, trails the 45 down, late')
             p.mark('choose', t_go + 1.35)
             c = p.pass_('O1', 'O3', r3(end + 0.05), style='chest', mark='p_corner')
             p.lmove('O1', r3(end + 0.3), [(3.55, 3.05)], 'jog', tag='steps out, away from the closeout')
@@ -448,6 +521,7 @@ def bl2(pid, title, variant):
         c = p.pass_('O1', 'O5', r3(end + 0.1), style='chest', mark='p_post')
         p.lmove('O1', r3(end + 0.35), [(3.55, 3.05)], 'jog', tag='steps out')
         p.lmove('X4', c - 0.2, [(-1.1, 5.0)], 'run', tag='late')
+        p.teach('X4', c - 0.2, c + 4.0, 'the weak-side defender helps on the high post: the filled corner is the next pass')
         p.shot('O5', r3(c + 0.45), three=False)
         p.claim(type='open', player='O5', at='shot', min=1.4, says='the circle move: open at the high post behind the help')
         return reg(p)
@@ -481,6 +555,10 @@ def wscut(pid, title):
     p.lmove('X3', t_go + 0.7, [(-3.0, 6.0)], 'shuffle', tag='sinks')
     p.lmove('O5', t_go + 0.95, [(-5.6, 0.95), (-3.2, 0.75), (-1.55, 0.85)], 'cut', tag='baseline cut')
     p.mark('cut', t_go + 0.95)
+    # V6 (owner 28 Dec, point 6): the moment the corner cuts, the 45 drops and fills the corner he leaves
+    p.lmove('O3', t_go + 1.1, [(-5.9, 3.9), (-6.7, 1.3)], 'run', tag='fills the corner the cutter leaves')
+    p.mark('wfill', t_go + 1.1)
+    p.lmove('X3', t_go + 1.3, [(-3.7, 3.8)], 'shuffle', tag='sinks with him (help side)')
     c = p.pass_('O1', 'O5', r3(max(end + 0.05, p.m['O5'].t - 0.35)), style='bounce', lead=True, mark='p_cut')
     p.lmove('X5', c - 0.35, [(-0.7, 2.35)], 'run', tag='turns back, too late')
     p.layup('O5', c, finish=(-0.6, 1.4))
@@ -555,7 +633,12 @@ def pr(pid, title, variant):
     p.move('X3', G + 0.5, [(-4.05, 2.15)], 'adjust', tag='stays home')
     p.move('X4', G + 0.45, [(-1.25, 4.6)], 'run', tag='helps on the roller')
     p.mark('help', G + 0.45)
-    p.move('O4', G + 0.7, [(-4.6, 8.0), (-3.35, 8.85)], 'jog', tag='relocates into the window')
+    if variant == 'reloc':
+        # V6 (owner 28 Dec, point 7): the wing STAYS AT THE 45 (outside passing line of the triangle, paint left free for
+        # the roll): a short relocation along the arc opens the angle to the roller
+        p.move('O4', G + 0.7, [(-5.55, 6.2)], 'jog', tag='relocates along the arc, stays at the 45')
+    else:
+        p.move('O4', G + 0.7, [(-4.6, 8.0), (-3.35, 8.85)], 'jog', tag='relocates into the window')
     c = p.pass_('O1', 'O4', r3(t_pass + 0.2), style='chest', mark='p_kick')
     if variant == 'reloc-shot':
         p.move('X4', c - 0.35, [(-2.75, 7.85)], 'closeout', tag='late closeout')
@@ -564,13 +647,13 @@ def pr(pid, title, variant):
         return reg(p)
     # V4 (owner 16 Dec, item 7): TRIANGULATION. The relocation also improves the passing angle to the roller: the helper
     # closes out on the wing, the roller keeps rolling to the rim (behind him), the wing hits him, the big finishes.
-    p.move('X4', c - 0.4, [(-2.65, 7.3)], 'closeout', tag='closes out on the wing')
+    p.move('X4', c - 0.4, [(-4.6, 6.6)], 'closeout', tag='closes out on the wing (top side)')
     p.mark('closeout', c - 0.4)
-    p.move('O5', c - 0.55, [(-0.45, 2.55)], 'jog', tag='keeps rolling to the rim, behind the closeout')
-    p.move('X3', c + 0.05, [(-3.35, 2.0)], 'adjust', tag='stays with the corner')
+    p.move('O5', c - 0.55, [(-1.2, 2.6), (-1.9, 1.8)], 'jog', tag='keeps rolling, seals on the ball-side block')
+    p.move('X3', c + 0.05, [(-4.6, 1.95)], 'adjust', tag='stays with the corner')
     p.move('X5', c - 0.1, [(0.15, 5.15)], 'run', tag='too late')
     c2 = p.pass_('O4', 'O5', r3(c + 0.55), style='bounce', mark='p_tri', min_hold=0.5)
-    p.layup('O5', c2, finish=(-0.5, 1.4))
+    p.layup('O5', c2, finish=(-0.55, 1.35))
     p.claim(type='open', player='O5', at='p_tri_c', min=1.3, says='triangulation: the relocated wing finds the roller')
     return reg(p)
 
@@ -599,6 +682,43 @@ def pr_game(pid, title):
     p.move('X4', c2 - 0.35, [(-4.0, 6.55)], 'closeout', tag='late closeout')
     p.shot('O4', r3(c2 + 0.45), three=True)
     p.claim(type='open', player='O4', at='shot', min=1.5, says='one more pass: open shot')
+    return reg(p)
+
+
+HIGH_L = {'name': 'high (screen on the left)', 'off': {'O1': (0.35, 9.55), 'O2': (6.55, 1.35), 'O3': (-6.55, 1.35), 'O4': (-5.05, 7.05), 'O5': (-2.35, 5.6)},
+          'def': {'X1': (0.3, 8.6), 'X2': (5.15, 2.35), 'X3': (-4.75, 2.45), 'X4': (-3.75, 6.55), 'X5': (-1.75, 4.85)},
+          'screen': (-0.45, 8.78), 'low': 'X3', 'help': ['X4', 'X2'], 'side': -1}
+
+
+def pr_triangle(pid, title):
+    """V6 (owner 28 Dec, point 11) possession 3 = PICK AND ROLL TRIANGULATION. Drop coverage: the big's defender retreats in
+    front of the roller and the 45's defender sinks into the passing lane, so the DIRECT pass is really closed; the third
+    player gives the angle at the 45; handler -> 45 (his defender has to close out); the roller seals the big's defender on
+    the middle side; the 45 finds him with the new angle; finish at the rim."""
+    p = pnr.setup(pid, title, HIGH_L, 'drop', 'triangle')
+    p.move('X5', 0.45, [(-0.9, 6.25)], 'shuffle', dur=r3(pnr.T_SET + 0.1 - 0.45), tag='drop')
+    p.screen('O5', pnr.T_SET, G + 0.55, 'X1')
+    p.mark('set', pnr.T_SET)
+    p.act('X1', {'type': 'bump', 'from': r3(G - 0.05), 'to': r3(G + 0.3), 'face': 'O5'})
+    end = p.dribble('O1', G, G + 1.5, [(-1.0, 9.5), (-1.6, 8.6), (-2.05, 7.9)], 'run', mark='drive')
+    p.move('X1', G + 0.3, [(0.0, 9.3), (-0.8, 9.6), (-1.5, 9.1), (-1.85, 8.6)], 'run', vmax=4.6, tag='over the top, trails')
+    p.move('O5', G + 0.45, [(-0.75, 7.0), (-1.0, 5.3), (-1.15, 4.3)], 'run', tag='roll')
+    p.mark('roll', G + 0.45)
+    p.move('X5', G + 0.35, [(-0.7, 5.3), (-0.6, 3.75)], 'shuffle', tag='drop: retreats in front of the roller')
+    p.move('X4', G + 0.55, [(-1.8, 6.3)], 'run', tag='sinks into the passing lane to the roller')
+    p.mark('closed', r3(G + 1.3))
+    p.move('O4', G + 0.55, [(-5.6, 6.05)], 'jog', tag='gives the angle at the 45')
+    p.move('X3', G + 0.5, [(-4.7, 2.3)], 'adjust', tag='stays home on the corner')
+    p.move('X2', G + 0.5, [(4.7, 2.6)], 'adjust', tag='sinks')
+    c = p.pass_('O1', 'O4', r3(end + 0.05), style='chest', mark='p_45')
+    p.move('X4', c - 0.45, [(-4.65, 6.6)], 'closeout', tag='closes out (top side)')
+    p.move('O5', c - 0.3, [(-1.65, 3.3), (-2.15, 2.0)], 'jog', tag='keeps sealing on the ball-side block')
+    p.mark('seal', r3(c - 0.3))
+    p.move('X5', c - 0.2, [(-0.6, 3.35)], 'adjust', tag='sealed on the middle side')
+    c2 = p.pass_('O4', 'O5', r3(c + 0.55), style='bounce', mark='p_tri', min_hold=0.5)
+    p.layup('O5', c2, finish=(-0.55, 1.35))
+    p.claim(type='open', player='O4', at='p_45_c', min=1.2, says='the 45 gives the angle the handler did not have')
+    p.claim(type='open', player='O5', at='p_tri_c', min=0.9, says='triangulation: the new angle finds the roller')
     return reg(p)
 
 
@@ -670,8 +790,8 @@ def build():
     m_cutlane('e2al7-m-cutlane', 'E2AL-007 mistake: cutting into the driving lane')
     m_swing('e2al7-m-swing', 'E2AL-007 mistake: passing without purpose')
     mid('e2al7-g1', 'E2AL-007 possession 1: middle drive, kick, extra pass', 'extra', entry=True)
-    baseline('e2al7-g2', 'E2AL-007 possession 2: baseline drive, weak-side corner', 'corner', entry=True)
-    pr_game('e2al7-g3', 'E2AL-007 possession 3: pick and roll, tag, kick, extra pass')
+    baseline('e2al7-g2', 'E2AL-007 possession 2: baseline drive, good shot to great shot', 'great', entry=True)
+    pr_triangle('e2al7-g3', 'E2AL-007 possession 3: pick and roll triangulation')
     json.dump(ALL, open(os.path.join(HERE, 'plays-index.json'), 'w'), indent=1)
     return ALL
 
