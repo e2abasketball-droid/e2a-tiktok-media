@@ -47,18 +47,20 @@
  },
  "e2al9-base-rot": {
   "title": "E2AL-009 baseline drive: low man, sink and fill, kick-out, rotate up",
-  "duration": 7.002,
+  "duration": 7.687,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
+   "release": 0.95,
    "lowman": 1.05,
    "sink": 1.2,
    "kick": 2.83,
    "kick_c": 3.853,
+   "newlow": 2.669,
    "swing": 4.953,
    "swing_c": 5.702,
    "rotated": 5.702,
-   "end": 7.002
+   "end": 7.687
   },
   "calls": [
    {
@@ -75,6 +77,11 @@
     "t": 2.669,
     "player": "X1",
     "text": "GOT WING!"
+   },
+   {
+    "t": 2.819,
+    "player": "X5",
+    "text": "LOW MAN!"
    }
   ],
   "help": {
@@ -90,18 +97,21 @@
  },
  "e2al9-xout": {
   "title": "E2AL-009 X-out: low man stops and stays, high defender to the corner, beaten defender to the wing",
-  "duration": 7.352,
+  "duration": 7.937,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
    "lowman": 1.05,
    "kick": 2.83,
    "kick_c": 3.853,
+   "rotate": 2.419,
+   "release": 0.95,
    "stays": 2.819,
+   "newlow": 2.619,
    "swing": 5.203,
    "swing_c": 5.952,
    "covered": 5.952,
-   "end": 7.352
+   "end": 7.937
   },
   "calls": [
    {
@@ -118,6 +128,11 @@
     "t": 2.669,
     "player": "X2",
     "text": "GOT WING!"
+   },
+   {
+    "t": 2.769,
+    "player": "X5",
+    "text": "LOW MAN!"
    }
   ],
   "help": {
@@ -140,6 +155,7 @@
    "kick": 2.83,
    "kick_c": 3.853,
    "double": 4.303,
+   "newlow": 2.619,
    "swing": 4.853,
    "swing_c": 5.602,
    "shot": 5.902,
@@ -151,6 +167,11 @@
     "t": 1.05,
     "player": "X4",
     "text": "BALL!"
+   },
+   {
+    "t": 2.769,
+    "player": "X5",
+    "text": "LOW MAN!"
    }
   ],
   "help_wrong": "double"
@@ -164,6 +185,7 @@
    "lowman": 1.05,
    "kick": 2.83,
    "kick_c": 3.853,
+   "newlow": 2.619,
    "swing": 4.853,
    "swing_c": 5.602,
    "shot": 6.102,
@@ -175,13 +197,66 @@
     "t": 1.05,
     "player": "X4",
     "text": "BALL!"
+   },
+   {
+    "t": 2.769,
+    "player": "X5",
+    "text": "LOW MAN!"
    }
   ],
   "help_wrong": "both"
  },
+ "e2al9-xout-b": {
+  "title": "E2AL-009 X-out, pass to the wing: the helper takes the wing, the beaten defender sprints to the corner",
+  "duration": 6.303,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.8,
+   "lowman": 1.05,
+   "kick": 3.08,
+   "kick_c": 4.103,
+   "rotate": 2.718,
+   "release": 0.95,
+   "stays": 3.118,
+   "newlow": 2.918,
+   "end": 6.303
+  },
+  "calls": [
+   {
+    "t": 1.05,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 2.418,
+    "player": "X3",
+    "text": "GOT WING!"
+   },
+   {
+    "t": 2.968,
+    "player": "X2",
+    "text": "GOT CORNER!"
+   },
+   {
+    "t": 3.068,
+    "player": "X5",
+    "text": "LOW MAN!"
+   }
+  ],
+  "help": {
+   "driver": "O2",
+   "helper": "X4",
+   "high": "X3",
+   "beaten": "X2",
+   "kick_to": "O3",
+   "wing": "O4",
+   "baseline": true,
+   "case": "B"
+  }
+ },
  "e2al9-mid-low": {
   "title": "E2AL-009 middle drive: stunt and recover, the low man stops the ball, drop, X-out rotation",
-  "duration": 6.879,
+  "duration": 7.072,
   "marks": {
    "start": 0.0,
    "drive": 0.8,
@@ -192,11 +267,13 @@
    "kick": 2.58,
    "kick_c": 3.68,
    "rotate": 2.267,
+   "release": 1.47,
    "stays": 3.53,
+   "newlow": 2.467,
    "swing": 4.83,
    "swing_c": 5.579,
    "covered": 5.579,
-   "end": 6.879
+   "end": 7.072
   },
   "calls": [
    {
@@ -210,9 +287,14 @@
     "text": "GOT BOTTOM!"
    },
    {
-    "t": 2.617,
+    "t": 2.517,
     "player": "X2",
     "text": "GOT WING!"
+   },
+   {
+    "t": 2.617,
+    "player": "X5",
+    "text": "LOW MAN!"
    }
   ],
   "help": {
@@ -293,41 +375,48 @@
    "start": 0.0,
    "kick": 1.011,
    "kick_c": 2.034,
+   "newlow": 0.85,
    "fake": 2.384,
    "swing": 3.284,
    "swing_c": 4.033,
    "end": 5.333
   },
-  "calls": []
+  "calls": [
+   {
+    "t": 1.0,
+    "player": "X5",
+    "text": "LOW MAN!"
+   }
+  ]
  },
  "e2al9-close-bad": {
   "title": "E2AL-009 uncontrolled closeout: drive, next pass open",
-  "duration": 7.531,
+  "duration": 6.712,
   "marks": {
    "start": 0.0,
    "kick": 1.011,
    "kick_c": 2.034,
    "fake": 2.234,
    "drive": 2.384,
-   "swing": 4.081,
-   "swing_c": 4.811,
-   "shot": 5.261,
-   "shot_in": 6.331,
-   "end": 7.531
+   "layup": 5.112,
+   "layup_in": 5.512,
+   "gather": 4.514,
+   "end": 6.712
   },
-  "calls": []
+  "calls": [],
+  "help_wrong": "closeout"
  },
  "e2al9-m-ballwatch": {
   "title": "E2AL-009 mistake: watching only the ball",
-  "duration": 5.313,
+  "duration": 6.346,
   "marks": {
    "start": 0.0,
-   "cutpass": 2.015,
-   "cutpass_c": 3.115,
-   "layup": 3.713,
-   "layup_in": 4.113,
-   "gather": 3.115,
-   "end": 5.313
+   "cutpass": 3.37,
+   "cutpass_c": 4.148,
+   "layup": 4.746,
+   "layup_in": 5.146,
+   "gather": 4.148,
+   "end": 6.346
   },
   "calls": []
  },
@@ -400,6 +489,7 @@
    "kick": 2.553,
    "kick_c": 3.351,
    "rotate": 2.553,
+   "newlow": 2.853,
    "end": 6.151
   },
   "calls": [
@@ -417,6 +507,11 @@
     "t": 2.853,
     "player": "X5",
     "text": "GOT IT!"
+   },
+   {
+    "t": 3.003,
+    "player": "X3",
+    "text": "LOW MAN!"
    }
   ],
   "help": {
@@ -504,6 +599,115 @@
    "kick": 4.353,
    "kick_c": 5.453,
    "rotate": 4.04,
+   "release": 3.243,
+   "stays": 5.303,
+   "newlow": 4.24,
+   "swing": 6.603,
+   "swing_c": 7.352,
+   "covered": 7.352,
+   "reset": 7.952,
+   "end": 10.152
+  },
+  "calls": [
+   {
+    "t": 2.723,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 3.073,
+    "player": "X3",
+    "text": "GOT BOTTOM!"
+   },
+   {
+    "t": 4.29,
+    "player": "X2",
+    "text": "GOT WING!"
+   },
+   {
+    "t": 4.39,
+    "player": "X5",
+    "text": "LOW MAN!"
+   }
+  ],
+  "help": {
+   "driver": "O2",
+   "helper": "X4",
+   "stunter": "X1",
+   "stunter_man": "O1",
+   "high": "X3",
+   "beaten": "X2",
+   "kick_to": "O4",
+   "wing": "O3"
+  }
+ },
+ "e2al9-pos2": {
+  "title": "E2AL-009 possession 2: baseline drive, low man stops and stays, X-out",
+  "duration": 9.61,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.9,
+   "entry_c": 1.673,
+   "drive": 2.473,
+   "lowman": 2.723,
+   "kick": 4.503,
+   "kick_c": 5.526,
+   "rotate": 4.092,
+   "release": 2.623,
+   "stays": 4.492,
+   "newlow": 4.292,
+   "swing": 6.876,
+   "swing_c": 7.625,
+   "covered": 7.625,
+   "end": 9.61
+  },
+  "calls": [
+   {
+    "t": 2.723,
+    "player": "X4",
+    "text": "BALL!"
+   },
+   {
+    "t": 3.792,
+    "player": "X3",
+    "text": "GOT CORNER!"
+   },
+   {
+    "t": 4.342,
+    "player": "X2",
+    "text": "GOT WING!"
+   },
+   {
+    "t": 4.442,
+    "player": "X5",
+    "text": "LOW MAN!"
+   }
+  ],
+  "help": {
+   "driver": "O2",
+   "helper": "X4",
+   "high": "X3",
+   "beaten": "X2",
+   "kick_to": "O4",
+   "wing": "O3",
+   "baseline": true
+  }
+ },
+ "e2al9-v8-pos1": {
+  "title": "E2AL-009 possession 1: middle drive, stunt, low man help, rotation, beaten defender recovers",
+  "duration": 10.152,
+  "marks": {
+   "start": 0.0,
+   "entry": 0.9,
+   "entry_c": 1.673,
+   "drive": 2.573,
+   "stunt": 2.773,
+   "stunt_back": 3.273,
+   "lowman": 2.673,
+   "drop": 2.973,
+   "kick": 4.353,
+   "kick_c": 5.453,
+   "rotate": 4.04,
    "stays": 5.303,
    "swing": 6.603,
    "swing_c": 7.352,
@@ -537,39 +741,38 @@
    "beaten": "X2",
    "kick_to": "O4",
    "wing": "O3"
-  }
+  },
+  "frozen": "V8 first example (owner 28 Dec: keep 0:00-0:35 intact)"
  },
- "e2al9-pos2": {
-  "title": "E2AL-009 possession 2: baseline drive, low man stops and stays, X-out",
-  "duration": 9.025,
+ "e2al9-v8-base-rot": {
+  "title": "E2AL-009 baseline drive: low man, sink and fill, kick-out, rotate up",
+  "duration": 7.002,
   "marks": {
    "start": 0.0,
-   "entry": 0.9,
-   "entry_c": 1.673,
-   "drive": 2.473,
-   "lowman": 2.723,
-   "kick": 4.503,
-   "kick_c": 5.526,
-   "stays": 4.492,
-   "swing": 6.876,
-   "swing_c": 7.625,
-   "covered": 7.625,
-   "end": 9.025
+   "drive": 0.8,
+   "lowman": 1.05,
+   "sink": 1.2,
+   "kick": 2.83,
+   "kick_c": 3.853,
+   "swing": 4.953,
+   "swing_c": 5.702,
+   "rotated": 5.702,
+   "end": 7.002
   },
   "calls": [
    {
-    "t": 2.723,
+    "t": 1.05,
     "player": "X4",
     "text": "BALL!"
    },
    {
-    "t": 3.792,
+    "t": 2.419,
     "player": "X3",
     "text": "GOT CORNER!"
    },
    {
-    "t": 4.342,
-    "player": "X2",
+    "t": 2.669,
+    "player": "X1",
     "text": "GOT WING!"
    }
   ],
@@ -578,9 +781,11 @@
    "helper": "X4",
    "high": "X3",
    "beaten": "X2",
+   "beaten_to": "O1",
    "kick_to": "O4",
-   "wing": "O3",
-   "baseline": true
-  }
+   "baseline": true,
+   "variant": "rotate up (X1 to the wing, beaten defender to the top)"
+  },
+  "frozen": "V8 first example (owner 28 Dec: keep 0:00-0:35 intact)"
  }
 }

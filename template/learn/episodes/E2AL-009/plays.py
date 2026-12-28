@@ -136,7 +136,13 @@ def iso():
 def baseline_rot(pid='e2al9-base-rot', title='E2AL-009 baseline drive: low man, sink and fill, kick-out, rotate up'):
     p = setup(pid, title)
     p.hold_to(0.8)
-    end = drive_baseline(p)
+    end = p.dribble('O2', 0.8, 2.35, [(5.6, 5.3), (5.15, 3.55), (3.95, 2.5), (2.95, 2.15)], 'run', mark='drive')
+    # V9: beaten, a drop step behind the drive and, as the low man commits, straight on to the top (no chase, no stop)
+    e2 = p.move('X2', 0.95, [(4.5, 5.55), (3.8, 5.75), (2.7, 6.55), (1.25, 7.55)], 'sprint', vmax=5.4,
+                tag='beaten defender: leaves the driver to the low man, heads for the top')
+    p.move('X2', e2, [(0.1, 7.95)], 'adjust', tag='closeout: chop steps')
+    p.mark('release', 0.95)
+    taught(p, 'X2', 0.95, 6.0, 'rotation in transit: the beaten defender leaves the driver to the low man, heads for the top')
     trap_box(p, 1.05)
     p.guard('X4', 'O2', 2.0)
     sink_fill(p, 1.2)
@@ -147,13 +153,18 @@ def baseline_rot(pid='e2al9-base-rot', title='E2AL-009 baseline drive: low man, 
     closeout(p, 'X3', td + 0.05, (-5.85, 1.75), chop=1.3)
     p.move('X1', td + 0.2, [(-4.35, 6.2)], 'run', tag='rotate up: takes the wing')
     p.call(td + 0.25, 'X1', 'GOT WING!')
-    p.move('X2', td + 0.2, [(0.1, 7.95)], 'sprint', vmax=5.6, tag='beaten defender sprints to the top')
+    p.move('O2', t + 0.7, [(3.9, 2.9), (4.75, 4.35)], 'jog', tag='kicks and lifts out of the lane')
+    p.move('X4', t + 0.75, [(2.5, 2.85), (3.3, 3.3), (3.8, 3.8)], 'shuffle', tag='helper stays with the driver, goal side')
+    G = {'X2': 'O1', 'X1': 'O3', 'X4': 'O2', 'X5': 'O5'}
+    new_low_man(p, td + 0.25, 'L_CORNER', G, via=BASE_VIA)
     for x, o in (('X3', 'O4'), ('X1', 'O3'), ('X2', 'O1')):
         p.guard(x, o, t + 0.3)
     t2 = r3(c + 1.1)
     c2 = p.pass_('O4', 'O3', t2, mark='swing')
     p.move('X3', t2 + 0.15, [(-4.6, 3.1)], 'shuffle', tag='jump to the ball')
     p.move('X1', max(t2 + 0.1, p.m['X1'].t + 0.02), [(-4.55, 5.85)], 'adjust', tag='on the ball')
+    realign(p, t2 + 0.15, 'L_WING', G, ['X5'])
+    realign(p, c2 + 0.3, 'L_WING', G, ['X4'])
     p.mark('rotated', c2)
     return reg(p, end=c2 + 1.3, help={'driver': 'O2', 'helper': 'X4', 'high': 'X3', 'beaten': 'X2', 'beaten_to': 'O1', 'kick_to': 'O4', 'baseline': True, 'variant': 'rotate up (X1 to the wing, beaten defender to the top)'})
 
@@ -176,7 +187,9 @@ def closeouts(pid, title, ctrl):
     c, td = kick(p, 'O2', 'O4', t)
     p.move('X1', 0.8, [(-4.35, 6.2)], 'run')
     p.move('X2', 0.8, [(0.1, 7.95)], 'sprint', vmax=5.6)
+    G = {'X5': 'O5'}
     if ctrl:
+        new_low_man(p, td + 0.25, 'L_CORNER', G, via=BASE_VIA)
         closeout(p, 'X3', 0.65, (-5.85, 1.75), chop=1.4)
         p.act('X3', {'type': 'closeout', 'face': 'O4', 'from': r3(c - 0.2), 'to': r3(c + 1.2)})
         t2 = r3(c + 1.25)
@@ -184,17 +197,22 @@ def closeouts(pid, title, ctrl):
         c2 = p.pass_('O4', 'O3', t2, mark='swing')
         p.move('X3', t2 + 0.12, [(-4.6, 3.1)], 'shuffle', tag='jump to the ball')
         p.move('X1', max(t2, p.m['X1'].t + 0.02), [(-4.55, 5.85)], 'adjust')
+        realign(p, t2 + 0.15, 'L_WING', G, ['X5'])
         return reg(p, end=c2 + 1.3)
+    # V9 (owner 28 Dec): the consequence must be obvious: out of control -> beaten -> the 45-degree defender (X1, on the left
+    # wing) does NOT help -> free lane -> layup, made. No late recovery to stop it.
     closeout(p, 'X3', 0.65, (-6.15, 2.35), ctrl=False)
     p.mark('fake', c + 0.2)
-    end = p.dribble('O4', c + 0.35, c + 1.4, [(-5.75, 0.85), (-4.3, 0.95), (-3.05, 1.75)], 'run', mark='drive')
-    p.move('X3', max(c + 0.7, p.m['X3'].t + 0.02), [(-5.6, 1.85), (-4.3, 2.1)], 'run', tag='beaten, turns and chases')
-    p.move('X1', max(c + 0.6, p.m['X1'].t + 0.1), [(-2.9, 3.6)], 'run', tag='must help again')
-    t = r3(end + 0.15)
-    c2 = p.pass_('O4', 'O3', t, mark='swing')
-    p.shot('O3', r3(c2 + 0.45), three=True)
-    p.claim(type='open', player='O3', at='shot', min=2.5, says='uncontrolled closeout: the next pass is open')
-    return reg(p)
+    end = p.dribble('O4', c + 0.35, c + 1.55, [(-6.2, 1.05), (-4.9, 1.1), (-3.4, 1.6), (-2.2, 1.95)], 'run', mark='drive')
+    p.move('X3', max(c + 0.7, p.m['X3'].t + 0.02), [(-5.6, 1.85), (-4.4, 1.95)], 'run', tag='beaten, turns and chases')
+    p.move('X1', max(c + 0.5, p.m['X1'].t + 0.02), [(-4.5, 6.0)], 'adjust', tag='45-degree defender stays on his shooter: no help')
+    taught(p, 'X1', c + 0.5, 99.0, 'taught mistake: nobody helps after the uncontrolled closeout')
+    taught(p, 'X3', 0.65, 99.0, 'taught mistake: uncontrolled closeout, beaten')
+    p.move('X5', c + 0.6, [(3.9, 1.05), (2.4, 1.35)], 'run', tag='far corner defender: late to the help spot')
+    taught(p, 'X5', c + 0.6, 99.0, 'late: the drive is already at the rim')
+    p.layup('O4', end, finish=(-0.75, 1.4))
+    p.claim(type='open', player='O4', at='gather', min=1.2, says='uncontrolled closeout, no help: free lane, layup')
+    return reg(p, help_wrong='closeout')
 
 
 # ================================================================================================ chapter 10 mistakes
@@ -283,6 +301,78 @@ MID_PATH = ((4.7, 6.95), (3.8, 6.25), (2.95, 5.05), (2.3, 4.3))      # right win
 LOW_MEET_MID = (1.35, 3.4)                                         # low man: between the driver and the rim, 3.6 m from the rim
 WING_O3 = (-4.55, 5.95)                                            # closeout spot on the left wing (O3)
 CORNER_O4 = (-5.85, 1.75)
+BEATEN_BASE = [(4.8, 5.2), (4.35, 4.6), (3.4, 4.4), (2.2, 4.6), (1.0, 4.95)]   # V9 baseline drive: drop step behind the drive, then around the helper
+WING_B_O3, WING_B_X3 = (-4.8, 7.3), (-4.6, 6.35)                    # V9 case B: lifted wing and its closeout spot
+
+
+# ------------------------------------------------------------------------------------------------ V9 (owner review 28 Dec)
+# 1. the beaten defender (#10 = X2) chases the driver ONLY until the help is committed, then leaves him to the helper and runs
+#    straight toward the weak side, reading the passer; on the release he takes the outside threat his teammate does not take:
+#    pass to the CORNER -> the high/outside helper takes the corner, X2 the wing (case A); pass to the WING -> the helper takes
+#    the wing, X2 sprints to the corner (case B).
+# 2. NEW LOW MAN: when the ball goes to the far side, the far corner's defender leaves the corner and becomes the low man
+#    (help spot, one foot in the paint); the others re-set their help spots by ball location (five-out table, helpkit.spots).
+READ_SPOT = (-0.35, 5.25)          # weak-side read spot: on the way to both the wing and the corner
+
+
+def realign(p, t, key, guard, only, tag=None, via=()):
+    """help spots for the ball at `key`, by the attacker each defender guards NOW (guard: defender -> attacker)"""
+    sp, ends = spots(key), {}
+    for x in only:
+        tgt = sp['X' + guard[x][1]]
+        cur = p.pos(x, max(t, p.m[x].t))
+        L = math.hypot(tgt[0] - cur[0], tgt[1] - cur[1])
+        if L < 0.15:
+            continue
+        k = 'adjust' if L < 0.8 else ('shuffle' if L < 2.4 else 'run')
+        ends[x] = p.move(x, max(t, p.m[x].t + 0.02), list(via) + [tgt], 'run' if via else k, tag=tag or f'help spot, ball {key}')
+    return ends
+
+
+BASE_VIA = [(3.9, 1.05), (2.0, 1.25)]     # from the right corner under a driver who stands at the right block
+
+
+def new_low_man(p, t, key, guard, x='X5', via=()):
+    """the far corner's defender becomes the low man as the ball swings to the other side"""
+    e = realign(p, t, key, guard, [x], tag='new low man: leaves the far corner, help spot', via=via)
+    p.mark('newlow', t)
+    p.call(t + 0.15, x, 'LOW MAN!')
+    taught(p, x, t, e.get(x, t) + 0.3, 'new low man: the far corner defender takes the help spot')
+    return e
+
+
+def release_early(p, x, t, via=(), step=True):
+    """the beaten defender leaves the driver as soon as the help is committed: around the helper to the weak-side read spot"""
+    a = p.pos(x, t)
+    e = p.move(x, max(t, p.m[x].t + 0.02), ([(a[0] - 0.45, a[1] + 0.55)] if step else []) + list(via) + [READ_SPOT], 'sprint', vmax=5.4,
+               tag='beaten defender: help is committed, leaves the driver, reads the pass')
+    p.mark('release', t)
+    taught(p, x, t, e, 'rotation in transit: the beaten defender reads the pass')
+    return e
+
+
+def beaten_rotation(p, x, t, via, target, call, t_call):
+    """V9: ONE continuous run, no stop: the beaten defender leaves the driver at t (help committed), runs around the helper
+    toward the weak side and bends to the open threat the helper does not take; chop steps for the last 1.3 m"""
+    a = p.pos(x, max(t, p.m[x].t))
+    last = via[-1] if via else a
+    e = p.move(x, max(t, p.m[x].t + 0.02), list(via) + [toward(target, last, 1.3)], 'sprint', vmax=5.5,
+               tag='beaten defender: leaves the driver to the helper, reads the pass, takes the open threat')
+    p.mark('release', t)
+    e2 = p.move(x, e, [target], 'adjust', tag='closeout: chop steps')
+    p.call(t_call, x, call)
+    taught(p, x, t, e, 'rotation in transit: the beaten defender leaves the driver and takes the open threat')
+    return e2
+
+
+def take_open(p, x, target, t, call):
+    """from the read spot straight to the open threat, chop steps for the last 1.3 m"""
+    a = p.pos(x, max(t, p.m[x].t))
+    e = p.move(x, max(t, p.m[x].t + 0.02), [toward(target, a, 1.3)], 'sprint', vmax=5.6, tag='recovers to the open threat')
+    p.move(x, e, [target], 'adjust', tag='closeout: chop steps')
+    p.call(t + 0.2, x, call)
+    taught(p, x, t, e, 'rotation in transit: the beaten defender takes the open threat')
+    return e
 
 
 def taught(p, x, t0, t1, why):
@@ -302,10 +392,11 @@ def stunt(p, x, t, step=(1.9, 6.75), back=(0.9, 7.85), dt=0.5):
 
 def mid_low(p, T, swing=True):
     """middle drive at T: X1 stunts and recovers, the LOW MAN X4 steps up and stops the ball at the edge of the paint, the high
-    defender X3 drops to the low man's man; kick-out to the corner: X3 closes out, the beaten X2 recovers to the open wing,
-    X4 stays with the driver. Returns the end time."""
+    defender X3 drops to the low man's man; the beaten X2 leaves the driver AS SOON AS the help is committed (V9) and reads the
+    pass from the weak side; kick-out to the corner: X3 closes out, X2 takes the open wing, X4 stays with the driver; the far
+    corner's defender X5 becomes the new low man. Returns the end time."""
     end = p.dribble('O2', T, T + 1.35, list(MID_PATH), 'run', mark='drive')
-    chase(p, 'X2', 'O2', T + 0.25, end + 0.35, gap=1.0, lag=0.3, side=0.85)
+    tc = T + 0.65                                                      # the low man has stepped up and called it: help committed
     stunt(p, 'X1', T + 0.2)
     p.move('X4', T + 0.1, [LOW_MEET_MID], 'run', tag='low man: steps up early, stops the ball before the restricted area')
     p.mark('lowman', T + 0.1)
@@ -315,28 +406,28 @@ def mid_low(p, T, swing=True):
     p.mark('drop', T + 0.4)
     p.call(T + 0.5, 'X3', 'GOT BOTTOM!')
     p.move('X5', T + 0.5, [(5.95, 2.0)], 'adjust', tag='ball-side corner stays home')
+    chase(p, 'X2', 'O2', T + 0.25, tc, gap=1.0, lag=0.3, side=0.85)    # V9: trails only until the low man has committed
     t = r3(end + 0.2)
     c, td = kick(p, 'O2', 'O4', t, apex=APEX_CAP)
     p.mark('rotate', td)
     closeout(p, 'X3', td + 0.05, CORNER_O4, chop=1.3)
     p.guard('X3', 'O4', td)
-    # the beaten defender leaves the driver to the low man and sprints to the open wing (around the helper, not through him)
-    x2 = p.pos('X2', td + 0.1)
-    p.move('X2', max(td + 0.1, p.m['X2'].t + 0.02), [(x2[0] - 0.35, x2[1] + 1.05), (1.4, 5.95), (-1.2, 5.75), toward(WING_O3, (-1.2, 5.75), 1.3)], 'sprint',
-           vmax=5.4, tag='beaten defender recovers to the open wing')
-    taught(p, 'X2', td, p.m['X2'].t, 'rotation in transit: the beaten defender recovers to the open wing')
-    p.move('X2', p.m['X2'].t, [WING_O3], 'adjust', tag='closeout: chop steps')
-    p.call(td + 0.35, 'X2', 'GOT WING!')
-    p.guard('X2', 'O3', td + 1.3)
+    a2 = p.pos('X2', tc)
+    beaten_rotation(p, 'X2', tc + 0.02, [(a2[0] - 0.45, a2[1] + 0.55), (1.5, 5.95), (-0.6, 5.55)], WING_O3, 'GOT WING!', td + 0.25)
+    p.guard('X2', 'O3', td + 1.0)
     # the driver kicks and gets out of the lane (3 s); the low man stays with him
     p.move('O2', t + 0.75, [(3.35, 4.85), (4.35, 5.8)], 'jog', tag='kicks and lifts out of the lane')
     p.move('X4', t + 0.95, [(2.5, 3.95), (3.45, 4.95)], 'shuffle', tag='helper stays with the driver he stopped')
     p.mark('stays', t + 0.95)
+    G = {'X1': 'O1', 'X4': 'O2', 'X5': 'O5'}
+    new_low_man(p, td + 0.2, 'L_CORNER', G)
+    realign(p, td + 0.35, 'L_CORNER', G, ['X1'])
     if not swing:
         return r3(c + 1.5)
     t2 = r3(c + 1.15)
     c2 = p.pass_('O4', 'O3', t2, mark='swing')
     p.move('X3', t2 + 0.15, [(-4.6, 3.1)], 'shuffle', tag='jump to the ball')
+    realign(p, t2 + 0.15, 'L_WING', G, ['X1', 'X5', 'X4'])
     p.mark('covered', c2)
     return r3(c2 + 1.3)
 
@@ -418,39 +509,59 @@ def no_stunt():
 
 
 # ------------------------------------------------------------------------------------------------ X-out (owner rule)
-def xout_core(p, T, mode='ok'):
+def xout_core(p, T, mode='ok', case='A'):
     """baseline drive at T. The low man X4 meets it and STAYS with the driver; the high defender X3 drops to the corner;
     the beaten X2 recovers to the open wing (O3); X1 stays home on his shooter.
     mode 'double': incorrect - X4 helps, then runs out to the wing too while X2 stands and watches -> open wing
     mode 'both'  : incorrect - X3 and X4 both take the corner -> open wing"""
     end = p.dribble('O2', T, T + 1.55, [(5.6, 5.3), (5.15, 3.55), (3.95, 2.5), (2.95, 2.15)], 'run', mark='drive')
     # the beaten defender trails on the hip only until the low man has stopped the ball, then he is free to rotate
-    chase(p, 'X2', 'O2', T + 0.2, end + (0.1 if mode == 'ok' else 0.5), gap=0.7, lag=0.3, side=0.0)
+    # V9: in the correct rotation he trails only until the low man has committed (trap the box at T + 0.25), then he goes
+    if mode != 'ok':
+        chase(p, 'X2', 'O2', T + 0.2, end + 0.5, gap=0.7, lag=0.3, side=0.0)
     trap_box(p, T + 0.25)
     p.guard('X4', 'O2', T + 1.2)
     p.move('X3', T + 0.4, [(-3.05, 4.9)], 'shuffle', tag='high defender drops: between wing and corner')
     p.move('X1', T + 0.45, [(0.9, 7.05)], 'adjust', tag='stays home on his shooter')
     p.move('X5', T + 0.5, [(5.95, 2.0)], 'adjust', tag='stays home')
     t = r3(end + 0.2)
-    c, td = kick(p, 'O2', 'O4', t)
+    G = {'X1': 'O1', 'X4': 'O2', 'X5': 'O5'}
     if mode == 'ok':
-        p.call(td - 0.3, 'X3', 'GOT CORNER!')
-        closeout(p, 'X3', td + 0.05, CORNER_O4, chop=1.3)
-        x2 = p.pos('X2', p.m['X2'].t)
-        p.move('X2', p.m['X2'].t + 0.02, [(x2[0] - 0.3, x2[1] + 1.25), (-0.6, 5.2), toward(WING_O3, (-0.6, 5.2), 1.3)], 'sprint',
-               vmax=5.8, tag='beaten defender recovers to the open wing')
-        taught(p, 'X2', td, p.m['X2'].t, 'rotation in transit: the beaten defender recovers to the open wing')
-        p.move('X2', p.m['X2'].t, [WING_O3], 'adjust', tag='closeout: chop steps')
-        p.call(td + 0.25, 'X2', 'GOT WING!')
-        p.move('X4', td + 0.4, [(2.35, 2.75)], 'adjust', tag='helper stays with the driver')
+        tgt = 'O4' if case == 'A' else 'O3'
+        if case == 'B':     # the wing lifts as the drive goes baseline; the driver pivots away from the helper: kick-out lane open
+            p.move('O3', T + 0.6, [WING_B_O3], 'jog', tag='lifts: opens the kick-out lane')
+            step_back(p, 'O2', end + 0.02, to=(3.55, 2.95))
+            t = r3(end + 0.45)
+        c, td = kick(p, 'O2', tgt, t)
+        p.mark('rotate', td)
+        if case == 'A':     # pass to the corner: the helper takes the corner, the beaten defender the wing
+            p.call(td - 0.3, 'X3', 'GOT CORNER!')
+            closeout(p, 'X3', td + 0.05, CORNER_O4, chop=1.3)
+            beaten_rotation(p, 'X2', T + 0.15, BEATEN_BASE + [(-0.9, 5.3)], WING_O3, 'GOT WING!', td + 0.25)
+            p.guard('X3', 'O4', td + 0.3)
+            p.guard('X2', 'O3', td + 1.2)
+        else:               # pass to the wing: the helper takes the wing, the beaten defender sprints to the corner
+            p.call(td - 0.3, 'X3', 'GOT WING!')
+            closeout(p, 'X3', td + 0.05, WING_B_X3, chop=1.3)
+            beaten_rotation(p, 'X2', T + 0.15, BEATEN_BASE[:-1] + [(0.9, 4.5), (-1.6, 3.9)], CORNER_O4, 'GOT CORNER!', td + 0.25)
+            p.guard('X3', 'O3', td + 0.3)
+            p.guard('X2', 'O4', td + 1.2)
+        # the driver kicks and lifts out of the lane; the helper stays with him
+        p.move('O2', t + 0.7, [(3.9, 2.9), (4.75, 4.35)], 'jog', tag='kicks and lifts out of the lane')
+        p.move('X4', t + 0.75, [(2.5, 2.85), (3.3, 3.3), (3.8, 3.8)], 'shuffle', tag='helper stays with the driver, goal side')
         p.mark('stays', td + 0.4)
-        p.guard('X3', 'O4', td + 0.3)
-        p.guard('X2', 'O3', td + 1.5)
+        new_low_man(p, td + 0.2, 'L_CORNER' if case == 'A' else 'L_WING', G, via=BASE_VIA)
+        realign(p, td + 0.35, 'L_CORNER' if case == 'A' else 'L_WING', G, ['X1'])
+        if case == 'B':
+            return r3(c + 2.2)
         t2 = r3(c + 1.35)
         c2 = p.pass_('O4', 'O3', t2, mark='swing')
         p.move('X3', t2 + 0.15, [(-4.6, 3.1)], 'shuffle', tag='jump to the ball')
+        realign(p, t2 + 0.15, 'L_WING', G, ['X1', 'X5'])
+        realign(p, c2 + 0.3, 'L_WING', G, ['X4'])
         p.mark('covered', c2)
         return r3(c2 + 1.4)
+    c, td = kick(p, 'O2', 'O4', t)
     if mode == 'double':
         closeout(p, 'X3', td + 0.05, CORNER_O4, chop=1.3)
         p.move('X4', c + 0.45, [(1.2, 3.9), (-2.0, 5.3), (-4.3, 5.85)], 'run', tag='second effort: also runs out to the wing')
@@ -458,6 +569,7 @@ def xout_core(p, T, mode='ok'):
         taught(p, 'X4', c + 0.4, 99.0, 'taught mistake: second effort, the helper leaves the driver')
         taught(p, 'X2', td, 99.0, 'taught mistake: the beaten defender stands and watches')
         p.mark('double', c + 0.45)
+        new_low_man(p, td + 0.2, 'L_CORNER', G, via=BASE_VIA)
         p.guard('X3', 'O4', td + 0.3)
         t2 = r3(c + 1.0)
         c2 = p.pass_('O4', 'O3', t2, mark='swing')
@@ -467,6 +579,7 @@ def xout_core(p, T, mode='ok'):
     # both
     closeout(p, 'X3', td + 0.05, CORNER_O4, chop=1.3)
     p.move('X4', td + 0.3, [(-4.4, 2.75)], 'sprint', vmax=5.6, tag='also runs to the corner')
+    new_low_man(p, td + 0.2, 'L_CORNER', G, via=BASE_VIA)
     p.move('X2', td + 0.55, [(2.45, 3.25), (2.0, 2.6)], 'shuffle')
     p.guard('X4', 'O4', td + 1.5)
     p.guard('X3', 'O4', td + 0.3)
@@ -480,10 +593,12 @@ def xout_core(p, T, mode='ok'):
 XOUT_HELP = {'driver': 'O2', 'helper': 'X4', 'high': 'X3', 'beaten': 'X2', 'kick_to': 'O4', 'wing': 'O3', 'baseline': True}
 
 
-def xout(pid='e2al9-xout', title='E2AL-009 X-out: low man stops and stays, high defender to the corner, beaten defender to the wing', mode='ok'):
+def xout(pid='e2al9-xout', title='E2AL-009 X-out: low man stops and stays, high defender to the corner, beaten defender to the wing', mode='ok', case='A'):
     p = setup(pid, title)
     p.hold_to(0.8)
-    end = xout_core(p, 0.8, mode)
+    end = xout_core(p, 0.8, mode, case)
+    if mode == 'ok' and case == 'B':
+        return reg(p, end=end, help=dict(XOUT_HELP, kick_to='O3', wing='O4', case='B'))
     if mode == 'ok':
         return reg(p, end=end, help=XOUT_HELP)
     return reg(p, help_wrong=mode)
@@ -505,13 +620,18 @@ def ballwatch(pid, title, sees):
         p.move('O4', e + 0.15, [(-4.6, 1.25), (-6.4, 1.45)], 'jog', tag='back out')
         p.move('X4', e + 0.5, [(-1.0, 2.5)], 'shuffle')
         return reg(p, end=4.9)
-    e = p.move('O4', p.m['O4'].t + 0.05, [(-6.05, 1.55), (-5.0, 0.9), (-3.3, 0.78), (-1.55, 1.0)], 'cut', vmax=4.9, tag='long baseline cut')
-    fl = ballistic_fl(3.4)
-    # release when the cutter is committed along the baseline (about halfway), the catch meets him in stride ahead of the rim
-    c = p.pass_('O2', 'O4', r3(e - fl - 0.3), style='overhead', arc=3.4, fl=fl, lead=True, mark='cutpass')
-    p.act('O4', {'type': 'face', 'face': 'rim', 'from': r3(c + 0.05), 'to': r3(c + 1.2)})
-    p.layup('O4', c, finish=(-0.7, 1.35))
-    p.claim(type='open', player='O4', at='cutpass_c', min=1.2, says='ball-watching: the cutter is free')
+    # V9 (owner 28 Dec, Mistake 2): the cutter COMPLETES the baseline cut to the right block (ball side, behind the ball-watching
+    # low man) and only then receives: a short bounce pass down the ball side from the wing, caught facing the rim, layup.
+    e = p.move('O4', p.m['O4'].t + 0.05, [(-6.05, 1.55), (-4.8, 0.85), (-2.8, 0.72), (-0.9, 0.8), (0.75, 1.2), (1.75, 1.85)], 'cut', vmax=5.0,
+               tag='long baseline cut to the right block')
+    p.move('X4', 1.0, [(-0.75, 2.75)], 'adjust', tag='eyes only on the ball')
+    taught(p, 'X4', 1.0, 99.0, 'taught mistake: ball-watching, the cutter goes behind him')
+    d = math.hypot(p.pos('O2', e)[0] - 1.75, p.pos('O2', e)[1] - 1.85)
+    from playkit import flight as _fl
+    fl = _fl('bounce', d)
+    c = p.pass_('O2', 'O4', r3(e - fl + 0.05), style='bounce', fl=fl, mark='cutpass')
+    p.layup('O4', c, finish=(0.6, 1.4))
+    p.claim(type='open', player='O4', at='cutpass_c', min=1.2, says='ball-watching: the cutter is free at the right block')
     return reg(p)
 
 
@@ -576,7 +696,8 @@ def corner_drive(pid, title, call):
     p.guard('X5', 'O3', t + 1.4)
     p.guard('X3', 'O4', t)
     p.mark('rotate', t)
-    closeout(p, 'X3', max(t + 0.3, p.m['X3'].t + 0.02), (-5.95, 1.8), chop=1.2)
+    # V9 new low man: the ball is on the right wing now; the defender of the far (left) corner IS the low man -> help spot
+    new_low_man(p, max(t + 0.3, p.m['X3'].t + 0.02), 'R_WING', {'X3': 'O4'}, x='X3')
     p.move('X1', max(c - 0.2, p.m['X1'].t + 0.02), [(1.25, 7.45)], 'shuffle', tag='gap: one pass away')
     return reg(p, end=c + 2.8, help={'driver': 'O5', 'helper': 'X4', 'high': 'X3', 'beaten': 'X5', 'baseline': True})
 
@@ -611,6 +732,7 @@ if __name__ == '__main__':
     baseline_rot()
     xout(); xout('e2al9-xout-double', 'E2AL-009 X-out mistake: the helper makes a second effort, the beaten defender watches', mode='double')
     xout('e2al9-xout-both', 'E2AL-009 mistake: two defenders take the same player (corner)', mode='both')
+    xout('e2al9-xout-b', 'E2AL-009 X-out, pass to the wing: the helper takes the wing, the beaten defender sprints to the corner', case='B')
     mid_low_play(); mid_late(); mid_stunt(); mid_early(); no_stunt()
     closeouts('e2al9-close-good', 'E2AL-009 controlled closeout', True)
     closeouts('e2al9-close-bad', 'E2AL-009 uncontrolled closeout: drive, next pass open', False)
@@ -623,5 +745,7 @@ if __name__ == '__main__':
     corner_help(); static()
     pnr_tag(); pnr_tag('e2al9-pos3', 'E2AL-009 possession 3: pick and roll, tag, extra pass, controlled closeout', extra=True)
     pos1(); pos2()
+    # V9: the first example (0:00-0:35) keeps the V8 plays, frozen as e2al9-v8-pos1 / e2al9-v8-base-rot (owner: keep it intact)
+    ALL.update(json.load(open(os.path.join(HERE, 'plays-index.v8-frozen.json'))))
     json.dump(ALL, open(os.path.join(HERE, 'plays-index.json'), 'w'), indent=1)
     print(len(ALL), 'plays')

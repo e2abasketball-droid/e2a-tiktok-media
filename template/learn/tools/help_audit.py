@@ -11,7 +11,10 @@ rules (20 Dec 2026):
   helper stays      after the kick-out the helper stays within 2.4 m of the driver he stopped (no second effort)
   high to corner    the high defender is within 1.8 m of the kick-out receiver 0.4 s after the catch
   beaten recovers   the beaten defender is within 1.7 m of his new man ('wing', or 'beaten_to') at the next catch (or the end)
-  all covered       at the end every attacker has a defender within 3.0 m (one pass away / jump to the ball)
+  all covered       at the end every attacker has a defender within 3.0 m (one pass away / jump to the ball); V9: an attacker
+                    on the far (help) side may be guarded from the help side (3.8 m), and the far CORNER from the low-man spot
+  new low man       V9 (owner 28 Dec): at the end, with the ball on one side, a defender stands on the low-man spot of the
+                    other side (within 1.0 m of (0.6..0.95, 2.25..2.55) mirrored): the far corner's defender has become the low man
 
 Plays that SHOW a mistake declare 'help_wrong' instead and are reported, not checked.
 
@@ -63,7 +66,10 @@ def audit(pid, h):
         ck('stunt: the nearest defender never leaves the closest pass', far <= 3.6 and d(P(sx, rel), P(so, rel)) <= 2.6,
            f'max {far:.2f} m from {so}, {d(P(sx, rel), P(so, rel)):.2f} m at the kick-out')
     if kick:
-        ts2 = [kick['t0'] + i * 0.05 for i in range(int((END - kick['t0']) / 0.05))]
+        # V9: until the next catch + 0.3 s (after a second pass the helper takes his new help spot)
+        nx = [e for e in passes if e['t0'] > kick['t0'] + 1e-6]
+        t_hi = min(END, nx[0]['t1'] + 0.3) if nx else END
+        ts2 = [kick['t0'] + i * 0.05 for i in range(int((t_hi - kick['t0']) / 0.05))]
         mx = max(d(P(hx, t), P(dr, t)) for t in ts2)
         ck('helper stays with the driver he stopped (no second effort)', mx <= 2.4, f'max {mx:.2f} m from {dr} after the kick-out')
         if h.get('high') and h.get('kick_to'):
@@ -78,10 +84,19 @@ def audit(pid, h):
             dd = d(P(h['beaten'], tc), P(tgt, tc))
             ck(f"beaten defender recovers to {tgt}", dd <= 1.7, f'{dd:.2f} m at {tc:.2f} s')
     tl = END - 0.05
+    holder = passes[-1]['to'] if passes else dr
+    bx = P(holder, tl)[0]
+    side = 1 if bx > 0 else -1
+    lm_spots = [(-side * 0.6, 2.25), (-side * 0.95, 2.55)]
+    lm = min((min(d(P(x, tl), q) for q in lm_spots), x) for x in ('X1', 'X2', 'X3', 'X4', 'X5'))
+    ck('new low man: help spot on the far side', lm[0] <= 1.0, f'{lm[1]} {lm[0]:.2f} m from the low-man spot (ball {holder})')
     unc = []
     for o in ('O1', 'O2', 'O3', 'O4', 'O5'):
-        m = min(d(P(o, tl), P(x, tl)) for x in ('X1', 'X2', 'X3', 'X4', 'X5'))
-        if m > 3.0:
+        po = P(o, tl)
+        m = min(d(po, P(x, tl)) for x in ('X1', 'X2', 'X3', 'X4', 'X5'))
+        far = po[0] * side < -1.0
+        lim = 3.0 if not far else (7.0 if po[1] < 3.2 and lm[0] <= 1.0 else 3.8)
+        if m > lim:
             unc.append((o, round(m, 2)))
     ck('all five attackers covered at the end', not unc, str(unc))
     return out
@@ -92,7 +107,9 @@ def main():
     idx = json.load(open(idx_path))
     R, wrong = [], []
     for pid, e in idx.items():
-        if e.get('help'):
+        if e.get('frozen'):
+            wrong.append((pid, 'frozen: ' + e['frozen']))
+        elif e.get('help'):
             R += audit(pid, e['help'])
         elif e.get('help_wrong'):
             wrong.append((pid, e['help_wrong']))

@@ -1,6 +1,6 @@
 {
- "pass": 30,
- "total": 30,
+ "pass": 42,
+ "total": 42,
  "checks": [
   {
    "play": "e2al9-base-rot",
@@ -28,6 +28,12 @@
   },
   {
    "play": "e2al9-base-rot",
+   "check": "new low man: help spot on the far side",
+   "pass": true,
+   "info": "X5 0.00 m from the low-man spot (ball O3)"
+  },
+  {
+   "play": "e2al9-base-rot",
    "check": "all five attackers covered at the end",
    "pass": true,
    "info": "[]"
@@ -42,7 +48,7 @@
    "play": "e2al9-xout",
    "check": "helper stays with the driver he stopped (no second effort)",
    "pass": true,
-   "info": "max 1.17 m from O2 after the kick-out"
+   "info": "max 1.18 m from O2 after the kick-out"
   },
   {
    "play": "e2al9-xout",
@@ -54,10 +60,52 @@
    "play": "e2al9-xout",
    "check": "beaten defender recovers to O3",
    "pass": true,
-   "info": "0.93 m at 5.95 s"
+   "info": "0.92 m at 5.95 s"
   },
   {
    "play": "e2al9-xout",
+   "check": "new low man: help spot on the far side",
+   "pass": true,
+   "info": "X5 0.00 m from the low-man spot (ball O3)"
+  },
+  {
+   "play": "e2al9-xout",
+   "check": "all five attackers covered at the end",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "play": "e2al9-xout-b",
+   "check": "low man meets the drive before the restricted area",
+   "pass": true,
+   "info": "meets at 2.2 s, pick-up 2.63 s, driver closest to rim 3.01 m"
+  },
+  {
+   "play": "e2al9-xout-b",
+   "check": "helper stays with the driver he stopped (no second effort)",
+   "pass": true,
+   "info": "max 1.77 m from O2 after the kick-out"
+  },
+  {
+   "play": "e2al9-xout-b",
+   "check": "high defender closes out on the kick-out receiver",
+   "pass": true,
+   "info": "0.97 m at catch + 0.4 s"
+  },
+  {
+   "play": "e2al9-xout-b",
+   "check": "beaten defender recovers to O4",
+   "pass": true,
+   "info": "1.10 m at 6.30 s"
+  },
+  {
+   "play": "e2al9-xout-b",
+   "check": "new low man: help spot on the far side",
+   "pass": true,
+   "info": "X5 0.00 m from the low-man spot (ball O3)"
+  },
+  {
+   "play": "e2al9-xout-b",
    "check": "all five attackers covered at the end",
    "pass": true,
    "info": "[]"
@@ -90,7 +138,13 @@
    "play": "e2al9-mid-low",
    "check": "beaten defender recovers to O3",
    "pass": true,
-   "info": "1.51 m at 5.58 s"
+   "info": "0.92 m at 5.58 s"
+  },
+  {
+   "play": "e2al9-mid-low",
+   "check": "new low man: help spot on the far side",
+   "pass": true,
+   "info": "X5 0.00 m from the low-man spot (ball O3)"
   },
   {
    "play": "e2al9-mid-low",
@@ -109,6 +163,12 @@
    "check": "helper stays with the driver he stopped (no second effort)",
    "pass": true,
    "info": "max 1.39 m from O5 after the kick-out"
+  },
+  {
+   "play": "e2al9-corner-call",
+   "check": "new low man: help spot on the far side",
+   "pass": true,
+   "info": "X3 0.00 m from the low-man spot (ball O2)"
   },
   {
    "play": "e2al9-corner-call",
@@ -144,7 +204,13 @@
    "play": "e2al9-pos1",
    "check": "beaten defender recovers to O3",
    "pass": true,
-   "info": "1.51 m at 7.35 s"
+   "info": "0.92 m at 7.35 s"
+  },
+  {
+   "play": "e2al9-pos1",
+   "check": "new low man: help spot on the far side",
+   "pass": true,
+   "info": "X5 0.00 m from the low-man spot (ball O3)"
   },
   {
    "play": "e2al9-pos1",
@@ -162,7 +228,7 @@
    "play": "e2al9-pos2",
    "check": "helper stays with the driver he stopped (no second effort)",
    "pass": true,
-   "info": "max 1.17 m from O2 after the kick-out"
+   "info": "max 1.18 m from O2 after the kick-out"
   },
   {
    "play": "e2al9-pos2",
@@ -174,7 +240,13 @@
    "play": "e2al9-pos2",
    "check": "beaten defender recovers to O3",
    "pass": true,
-   "info": "0.93 m at 7.62 s"
+   "info": "0.92 m at 7.62 s"
+  },
+  {
+   "play": "e2al9-pos2",
+   "check": "new low man: help spot on the far side",
+   "pass": true,
+   "info": "X5 0.00 m from the low-man spot (ball O3)"
   },
   {
    "play": "e2al9-pos2",
@@ -197,8 +269,20 @@
    "late"
   ],
   [
+   "e2al9-close-bad",
+   "closeout"
+  ],
+  [
    "e2al9-m-silent",
    "silent"
+  ],
+  [
+   "e2al9-v8-pos1",
+   "frozen: V8 first example (owner 28 Dec: keep 0:00-0:35 intact)"
+  ],
+  [
+   "e2al9-v8-base-rot",
+   "frozen: V8 first example (owner 28 Dec: keep 0:00-0:35 intact)"
   ]
  ]
 }
