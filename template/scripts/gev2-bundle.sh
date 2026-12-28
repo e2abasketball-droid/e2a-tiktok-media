@@ -9,6 +9,8 @@ trap 'rm -rf "$PUB"' EXIT
 mkdir -p "$PUB/brand" "$PUB/players3d" "$PUB/gev2/anim"
 cp public/anton.woff2 public/inter.woff2 "$PUB/"
 cp public/brand/e2a-logo-2026.png "$PUB/brand/"
+[ -f public/brand/isportcoach-logo.png ] && cp public/brand/isportcoach-logo.png "$PUB/brand/" || true   # client prototype (gitignored, scripts/isportcoach-brand-assets.sh)
+cp public/barlow-condensed-800.ttf "$PUB/"   # display face of client houses (brandTheme.ts font), OFL
 cp public/players3d/e2a_player_{off,def}_v32_straps.glb "$PUB/players3d/"
 cp -r public/gev2/. "$PUB/gev2/"
 [ -d "${GEV2_ANIM:-/tmp/gev2/anim}" ] && cp "${GEV2_ANIM:-/tmp/gev2/anim}"/*.json "$PUB/gev2/anim/" 2>/dev/null || true

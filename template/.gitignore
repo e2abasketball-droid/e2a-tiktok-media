@@ -17,3 +17,6 @@ public/elevcurry/*.wav
 public/elevcurry/*.mp3
 # elevcurry V2: unlicensed broadcast compilation, third-party photo cut-out, team mark and 3D plates never committed
 public/elevcurry/v2/
+# iSportCoach logo (third-party brand, private prototype 28 Dec 2026): never in this public repo.
+# Copy it with scripts/isportcoach-brand-assets.sh from the private project folder.
+public/brand/isportcoach-logo.png

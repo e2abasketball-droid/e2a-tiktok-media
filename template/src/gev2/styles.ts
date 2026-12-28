@@ -26,6 +26,9 @@ export type Style = {name: string; court: CourtCfg; arena: ArenaName | ArenaCfg;
 const NAVY = '#07355F', DEEP = '#052A4C', GOLD = '#C9A24D';
 /** the E2A court, the same design in every final direction: gold inlay, motto tone on tone in the paint, darker boards behind the arc, logos */
 const E2A_COURT = {line: '#F7F4EC', logo: {center: 3.0, apron: 1.5}, word: 'E2A BASKETBALL', wordColor: GOLD, identity: {inlay: GOLD, motto: 0.2, stain: 0.13}} satisfies Partial<CourtCfg>;
+/** iSPORTCOACH (client prototype): orange attack, light petrol defence (petrol itself vanishes on dark paint), white ball, white free space */
+const ISC_PAL = {...PALETTE, attack: '#FF7A1A', defence: '#4FC3E8', space: '#FFFFFF', pass: '#FFFFFF'};
+const ISC_COURT = {line: '#FFFFFF', logo: {center: 3.0, apron: 1.5}, word: 'iSPORTCOACH', wordColor: '#FE6A00', identity: {inlay: '#FE6A00', motto: 0.16, stain: 0.1, text: 'ENTIENDE EL JUEGO'}} satisfies Partial<CourtCfg>;
 export const STYLES = {
   /** V2.1 · Cinematic Social: hooks, close shots, finishes. The warmth and the depth of Signature V2 with faces that can be read, skin that is not orange, a hall that goes on behind the
    *  play and a varnish that never outshines the shoes */
@@ -88,6 +91,19 @@ export const STYLES = {
   trainingLab: {name: 'E2A Training Lab', dof: {aperture: 0.05, range: 8}, arena: 'trainingHall', light: 'trainingHall', grade: 'trainingHall', kits: {O: 'practice', X: 'practiceBib'},
     palette: {...PALETTE, attack: '#0F3F86', defence: '#D98A00', space: '#0F3F86', pass: '#0B1C3D'},
     court: {wood: {light: '#D8C2A0', dark: '#B99C74', tone: 0.62, grain: 0.42, gap: 0.42, rough: 0.5, reflect: 0.85}, line: '#14284F', key: '', apron: '', circle: '#14284F', surround: '#C9A97C', apronW: 5.4, logo: {center: 2.2}, halo: 0,
+      boards: {width: 0.95, hue: 0.4}, varnish: {lobe: 0.13, sheen: 0.35, mirror: 0.8, cap: 0.24, fade: 1.2, paint: 0.6}, proj: {gain: 0.8, under: 0.8, ink: 0.85}}},
+  /** iSPORTCOACH prototype (28 Dec 2026, private): the client's own house. Maple with deep-petrol paint, white lines, orange inlay and word, the client's logo in the centre circle;
+   *  no E2A gold or words anywhere. Use with spec.brand = 'isportcoach' (brandTheme.ts): LED, boards, banners, cube, benches and fans follow it */
+  iscMatch: {name: 'iSportCoach Match Night', dof: {aperture: 0.035, range: 9}, arena: 'iscNight', light: {...LIGHTS.matchNight, env: {...LIGHTS.matchNight.env, ribbon: '#FE6A00'}}, grade: 'socialV21', kits: {O: 'iscOrange', X: 'iscPetrol'}, palette: ISC_PAL, stands: 0.0068,
+    court: {...ISC_COURT, wood: 'courtMaple', key: '#0A4D69', apron: '#03465F', circle: '#0A4D69', surround: '#0A1A24', halo: 0.6, boards: {width: 0.95, hue: 0.5}, varnish: {lobe: 0.095, sheen: 0.55, mirror: 1, cap: 0.3, fade: 0.8, paint: 0.5}, proj: {gain: 1.7, under: 0.7}}},
+  iscSocial: {name: 'iSportCoach Cinematic', dof: {aperture: 0.10, range: 6}, arena: 'iscNight', light: 'socialV21', grade: 'socialV21', kits: {O: 'iscOrange', X: 'iscPetrol'}, palette: ISC_PAL, stands: 0.0068,
+    court: {...ISC_COURT, wood: 'courtMaple', key: '#0A4D69', apron: '#03465F', circle: '#0A4D69', surround: '#0A1A24', halo: 0.6, boards: {width: 0.95, hue: 0.5}, varnish: {lobe: 0.095, sheen: 0.55, mirror: 1, cap: 0.3, fade: 0.8, paint: 0.5}, proj: {gain: 1.7, under: 0.7}}},
+  iscTactical: {name: 'iSportCoach Tactical', arena: 'iscTeach', light: 'tacticalV3', grade: 'tacticalV21', kits: {O: 'iscOrange', X: 'iscPetrol'}, palette: ISC_PAL, stands: 0.0092,
+    court: {...ISC_COURT, wood: 'courtMaple', line: '#FFFFFF', key: '#156582', apron: '#0A4D69', circle: '#156582', surround: '#12303C', halo: 0.5, boards: {width: 0.95, hue: 0.35}, identity: {inlay: '#FE6A00', motto: 0.1, stain: 0.09}, varnish: {lobe: 0.2, sheen: 0.25, mirror: 0.6, cap: 0.25, fade: 0.6, paint: 0.4}, proj: {gain: 1.5, under: 0.8}}},
+  /** iSPORTCOACH training zone (world B): the client's performance centre. Pale maple, petrol lines, orange accents; graphics painted (ink) */
+  iscTraining: {name: 'iSportCoach Training Zone', dof: {aperture: 0.05, range: 8}, arena: {kind: 'training', bg: '#BDBFC0', bgTop: '#C3C5C6', basket2: true, hoop: 'pro', training: {gold: '#FE6A00', pads: '#03465F', ink: '#03465F', ink2: '#E25E00', sign: ['iSPORTCOACH', 'ZONA DE TECNIFICACIÓN'], motto: 'RECIBE · ORIENTA · DECIDE', moto2: 'ENTIENDE EL JUEGO  ·  MEJORA TU JUEGO'}},
+    light: 'trainingHall', grade: 'trainingHall', kits: {O: 'iscOrange', X: 'iscPetrol'}, palette: {...ISC_PAL, attack: '#E25E00', defence: '#00688F', space: '#00688F', pass: '#03465F', ink: '#03465F'},
+    court: {wood: {light: '#D8C2A0', dark: '#B99C74', tone: 0.62, grain: 0.42, gap: 0.42, rough: 0.5, reflect: 0.85}, line: '#03465F', key: '', apron: '', circle: '#03465F', surround: '#C9A97C', apronW: 5.4, logo: {center: 2.2}, halo: 0,
       boards: {width: 0.95, hue: 0.4}, varnish: {lobe: 0.13, sheen: 0.35, mirror: 0.8, cap: 0.24, fade: 1.2, paint: 0.6}, proj: {gain: 0.8, under: 0.8, ink: 0.85}}},
 } satisfies Record<string, Style>;
 export type StyleName = keyof typeof STYLES;

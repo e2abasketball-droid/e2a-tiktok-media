@@ -1,0 +1,195 @@
+{
+ "id": "E2A_ISPORTCOACH_BASKETBALL_001",
+ "about": "E2A SPORTS x iSPORTCOACH, Basketball 3D Educational Studio, prototype 001 'EL ARTE DE CREAR VENTAJAS' (owner brief 28 Dec 2026). Private collaboration prototype. Play gev2-srbc2 (short roll + baseline cut, V002), the client's house (brand isportcoach), format isportcoach.py.",
+ "words": "isportcoach-001.words.json",
+ "play": "gev2-srbc2",
+ "freeze": 5.62,
+ "pivot_release": 6.125,
+ "roll_from": 4.3,
+ "crane": 1.1,
+ "descend": 0.7,
+ "back_hold": 0.25,
+ "replay_speed": 0.5,
+ "close": 4.6,
+ "shift1_frames": 30,
+ "shift2_frames": 75,
+ "shift3_frames": 36,
+ "cams": {
+  "hook": {
+   "yaw": [
+    -34,
+    -24
+   ],
+   "pitch": [
+    70,
+    72
+   ],
+   "fov": 34
+  },
+  "main": [
+   24,
+   54,
+   30
+  ],
+  "key": [
+   20,
+   57,
+   27
+  ],
+  "top": [
+   0,
+   10,
+   36
+  ],
+  "side": [
+   -35,
+   68,
+   30
+  ],
+  "t1": [
+   -75,
+   74,
+   30
+  ],
+  "t2": [
+   -118,
+   56,
+   30
+  ],
+  "t3": [
+   -140,
+   72,
+   32
+  ],
+  "win": [
+   16,
+   58,
+   30
+  ],
+  "replay": {
+   "yaw": [
+    -30,
+    -20
+   ],
+   "pitch": [
+    66,
+    70
+   ],
+   "fov": 36
+  },
+  "close": {
+   "dist": [
+    26,
+    19
+   ],
+   "pitch": [
+    58,
+    48
+   ],
+   "yaw": [
+    -22,
+    -6
+   ],
+   "fov": 34
+  }
+ },
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": 11,
+  "X2": 12,
+  "X3": 13,
+  "X4": 14,
+  "X5": 15
+ },
+ "subs": [
+  [
+   "En",
+   "ventaja",
+   "En baloncesto, crear una ventaja"
+  ],
+  [
+   "no",
+   "defensor.",
+   "no siempre significa\nsuperar a tu propio defensor."
+  ],
+  [
+   "El",
+   "reaccionar.",
+   "El bloqueo directo obliga\na la defensa a reaccionar."
+  ],
+  [
+   "El",
+   "roll,",
+   "El bloqueador recibe\nen el short roll,"
+  ],
+  [
+   "mientras",
+   "fondo.",
+   "mientras un compañero\ncorta por línea de fondo."
+  ],
+  [
+   "Ahora,",
+   "decisión:",
+   "Ahora, la defensa\ntiene una decisión:"
+  ],
+  [
+   "detener",
+   "aro.",
+   "detener el balón\no proteger el aro."
+  ],
+  [
+   "Pero",
+   "ventaja,",
+   "Pero para aprovechar\nesa ventaja,"
+  ],
+  [
+   "también",
+   "técnica.",
+   "también necesitas una\nbuena ejecución técnica."
+  ],
+  [
+   "Recibe",
+   "equilibrio,",
+   "Recibe en equilibrio,"
+  ],
+  [
+   "utiliza",
+   "cuerpo",
+   "utiliza el pivote\npara orientar tu cuerpo"
+  ],
+  [
+   "y",
+   "compañero",
+   "y encuentra al compañero"
+  ],
+  [
+   "antes",
+   "ayuda.",
+   "antes de que llegue la ayuda."
+  ],
+  [
+   "Un",
+   "bloqueo.",
+   "Un bloqueo."
+  ],
+  [
+   "Una",
+   "lectura.",
+   "Una lectura."
+  ],
+  [
+   "Una",
+   "decisión.",
+   "Una decisión."
+  ],
+  [
+   "Así",
+   "colectiva.",
+   "Así se construye\nuna ventaja colectiva."
+  ]
+ ]
+}

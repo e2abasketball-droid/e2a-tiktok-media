@@ -3,7 +3,7 @@
 // and the FLOOR PROJECTION LAYER (floorLayer.ts) composited as light. Units: court metres (x, y from the baseline, y up).
 import * as THREE from 'three';
 import {staticFile} from 'remotion';
-import {LOGO, LOGO_ASPECT} from '../brand.ts';
+import {brand} from './brandTheme';
 import {BALL_AT} from './ball/leather';
 import {floorSize, floorWindow, type FloorWindow} from './floorLayer';
 import {NOISE, patch, rep} from './shader';
@@ -78,16 +78,16 @@ export const LAMP_GROUPS: Lamps = {at: [[-8.4, -15, 15, 0.8], [-2.4, -15, 15, 1]
 
 const V = (h: string) => new THREE.Color(h);
 const lum = (c: THREE.Color) => 0.3 * c.r + 0.6 * c.g + 0.1 * c.b;
-let tex: {wood?: THREE.Texture; logo?: THREE.Texture} = {};
+let tex: {wood?: THREE.Texture; logo?: THREE.Texture; of?: string} = {};
 export const loadCourtTextures = async () => {
-  if (tex.wood) return tex;
+  if (tex.wood && tex.of === brand().logo) return tex;
   const L = new THREE.TextureLoader();
-  const [wood, logo] = await Promise.all([L.loadAsync(staticFile('gev2/floor/wood-detail.jpg')), L.loadAsync(staticFile(LOGO))]);
+  const [wood, logo] = await Promise.all([tex.wood ?? L.loadAsync(staticFile('gev2/floor/wood-detail.jpg')), L.loadAsync(staticFile(brand().logo))]);
   wood.wrapS = wood.wrapT = THREE.RepeatWrapping;
   wood.anisotropy = 8;
   logo.colorSpace = THREE.SRGBColorSpace;
   logo.anisotropy = 8;
-  tex = {wood, logo};
+  tex = {wood, logo, of: brand().logo};
   return tex;
 };
 
@@ -324,13 +324,13 @@ export class Court {
       uCircleC: {value: V(cfg.circle || '#000000')}, uThreeC: {value: V(cfg.three || '#000000')}, uSurround: {value: V(cfg.surround)}, uWordC: {value: V(cfg.wordColor ?? cfg.line)},
       uPaint: {value: new THREE.Vector4(cfg.key ? paint : 0, cfg.apron ? paint : 0, cfg.circle ? paint : 0, cfg.three ? 0.55 : 0)},
       uWoodK: {value: new THREE.Vector4(w.tone, w.grain, w.gap, w.rough)},
-      uLogoK: {value: new THREE.Vector4(cfg.logo?.center ?? 0, cfg.logo?.key ?? 0, cfg.logo ? cfg.logo.opacity ?? 0.95 : 0, LOGO_ASPECT)},
+      uLogoK: {value: new THREE.Vector4(cfg.logo?.center ?? 0, cfg.logo?.key ?? 0, cfg.logo ? cfg.logo.opacity ?? 0.95 : 0, brand().aspect)},
       uProjR: {value: new THREE.Vector4(F.x0, F.y0, F.x1 - F.x0, F.y1 - F.y0)},
       uProjK: {value: new THREE.Vector3(cfg.proj?.gain ?? 1.5, cfg.proj?.under ?? 0.72, cfg.proj?.ink ?? 0)},
       uPool: {value: new THREE.Vector4(pool.c[0], pool.c[1], pool.r0, pool.r1)}, uPoolMin: {value: pool.min}, uFollow: {value: pool.follow ?? 0}, uApronW: {value: cfg.apronW ?? 2.1},
       uReflK: {value: (cfg.reflect ?? 1) * w.reflect}, uLineGlow: {value: cfg.lineGlow ?? 0}, uLineAuto: {value: lum(V(w.light)) > 0.6 && lum(V(cfg.line)) > 0.5 ? 1 : 0}, uGrid: {value: cfg.grid ?? 0}, uWordOn: {value: cfg.word ? (cfg.wordSides === false ? 0.88 : 0.9) : 0}, uReflM: {value: new THREE.Matrix4()},
       uFoot: {value: Array.from({length: 20}, () => new THREE.Vector4(99, 99, 99, 99))}, uFootK: {value: new Array(20).fill(0)}, uBody: {value: Array.from({length: 10}, () => new THREE.Vector4(99, 99, 0, 1))},
-      uMotto: {value: id.motto ? mottoTexture(id.text ?? 'MORE THAN A GAME') : null}, uInlayC: {value: V(id.inlay ?? '#C9A24D')}, uIdent: {value: new THREE.Vector4(id.inlay ? 1 : 0, id.motto ?? 0, id.seams ?? 0, id.stain ?? 0)}, uHalo: {value: cfg.halo ?? 0},
+      uMotto: {value: id.motto ? mottoTexture(id.text ?? brand().motto) : null}, uInlayC: {value: V(id.inlay ?? '#C9A24D')}, uIdent: {value: new THREE.Vector4(id.inlay ? 1 : 0, id.motto ?? 0, id.seams ?? 0, id.stain ?? 0)}, uHalo: {value: cfg.halo ?? 0},
       uLamp: {value: Array.from({length: LAMPS}, (_, i) => new THREE.Vector4(...(lamps.at[i] ?? [0, 0, 10, 0])))}, uLampC: {value: V(lamps.color ?? '#FFF1DC')},
       uVarnish: {value: new THREE.Vector4(vn.lobe ?? 0.075, (vn.sheen ?? 1) * (lamps.k ?? 1), vn.mirror ?? 1, cfg.logo?.apron ?? 0)},
       uNba: {value: nba ? 1 : 0},

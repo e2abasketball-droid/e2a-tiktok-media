@@ -48,6 +48,8 @@ export type HouseKey = {at: number; key?: number; /** one share for all rim ligh
   /** exposure in stops: an iris that was open for the dark hall burns for a moment when the lights come on, then closes (`ev` 1.2 -> 0) */ ev?: number;
   /** the lamps are carried to another place for this shot (metres from the focus, x, y to half court, z up; as in lights.ts): key light, rim lights in the order of the preset */ keyFrom?: V3; rimFrom?: (V3 | null)[]};
 export type Gev2Spec = VfxSpec & {
+  /** whose house it is (brandTheme.ts): logo, words and colours of arena, court and hall; none = E2A */
+  brand?: string;
   id?: string; fps?: number; duration?: number; width?: number; height?: number;
   /** CINEMATIC_GL: open part of the frame time (0.5 = 180 degrees, the default). 0 = sharp cover: the sub-frames still smooth edges and lens blur */
   shutter?: number;

@@ -12,11 +12,13 @@ import {loadGlb, loadRelief, loadRig, MODELS} from './Athlete';
 import {loadArenaTextures} from './Arena';
 import {a4Of, CHARACTERS, extrasOf, loadCastTextures} from './cast';
 import {loadCourtTextures} from './Court';
+import {setBrand} from './brandTheme';
 import type {Gev2Spec, Loaded} from './World';
 import {World} from './World';
 
 const urlOf = (s: string) => (s.startsWith('http') ? s : staticFile(s));
 const load = async (s: Gev2Spec): Promise<Loaded> => {
+  setBrand(s.brand);                                         // the house of this picture (brandTheme.ts); textures that carry the brand follow it
   const [anim, play] = await Promise.all([loadAnim(s.anim), typeof s.play === 'string' ? fetch(urlOf(s.play)).then((r) => r.json() as Promise<Play>) : Promise.resolve(s.play), loadRelief(), loadCourtTextures(), loadArenaTextures(),
     document.fonts.load('400 100px Anton', 'E2A 0123456789'), document.fonts.load('700 40px Inter', 'E2A')]);
   const models: Loaded['models'] = {}, a4 = (s.cast ?? 'a4') === 'a4';

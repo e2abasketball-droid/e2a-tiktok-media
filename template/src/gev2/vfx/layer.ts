@@ -10,6 +10,7 @@ import {Labels} from './labels';
 import type {ProfileName} from './lines';
 import {NOW, profileOf, PROFILES} from './lines';
 import './painters';
+import './isc';
 import './pressbreak';
 import {defaultNum} from '../World';   // used when a world is built, long after both files are loaded
 

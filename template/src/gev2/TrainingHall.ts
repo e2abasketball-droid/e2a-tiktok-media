@@ -9,7 +9,7 @@ import {patch, rep} from './shader';
 
 export type TrainingCfg = {
   /** plaster, slats, pads, roof, accent (thin lines) */
-  plaster?: string; slats?: string; pads?: string; roofTone?: string; gold?: string;
+  plaster?: string; slats?: string; pads?: string; roofTone?: string; gold?: string; /** colours of the painted lettering: big words, small line (default E2A navy and deep gold) */ ink?: string; ink2?: string; /** small line under the motto on both end walls */ moto2?: string;
   /** lettering of the long wall: big word and small line under it; of the end walls */
   sign?: [string, string]; motto?: string;
   /** text of the wall clock */ clock?: string;
@@ -86,7 +86,7 @@ export class TrainingHall {
   constructor(add0: Add, c: TrainingCfg, logo: Logo) {
     const all: THREE.Mesh[] = [], add: Add = (...a) => { const m = add0(...a); all.push(m); return m; };
     this.flip = !!c.flip;
-    const {X, Y0, Y1, H} = ROOM, L = Y1 - Y0, mid = (Y0 + Y1) / 2, gold = c.gold ?? '#C9A24D', NAVY = '#0F2447';
+    const {X, Y0, Y1, H} = ROOM, L = Y1 - Y0, mid = (Y0 + Y1) / 2, gold = c.gold ?? '#C9A24D', NAVY = c.ink ?? '#0F2447', INK2 = c.ink2 ?? '#8D6F28';
     // light that falls off a little towards the roof and the corners: a wall is never one flat colour
     const wall = (key: string, hex: string, rough: number, slat = 0) => patch(new THREE.MeshStandardMaterial({color: hex, roughness: rough}), `tr${key}`, (sh) => {
       sh.vertexShader = rep('varying vec3 vWp;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n vWp = (modelMatrix * vec4(position, 1.0)).xyz;');
@@ -120,10 +120,10 @@ export class TrainingHall {
     // ---- lettering and logo, painted on the wall (matt: it takes the light of the room)
     const paint = (t: THREE.Texture) => lit('trpaint', {map: t, transparent: true, depthWrite: false, roughness: 0.9});
     const [big, small] = c.sign ?? ['E2A SPORTS ACADEMY', 'BASKETBALL PERFORMANCE CENTRE'];
-    { const h = 1.55, w = (h * 2048) / 360, p = plane(w, h, paint(wordTex(big, small, NAVY, '#8D6F28')), -X + 0.03, 15.6, 5.35, inward['-1']); p.renderOrder = 2; keep(-1, p);
+    { const h = 1.55, w = (h * 2048) / 360, p = plane(w, h, paint(wordTex(big, small, NAVY, INK2)), -X + 0.03, 15.6, 5.35, inward['-1']); p.renderOrder = 2; keep(-1, p);
       if (logo.tex) { const q = plane(1.9, 1.9 / logo.aspect, paint(logo.tex), -X + 0.03, 9.6, 5.35, inward['-1']); q.renderOrder = 2; keep(-1, q); } }
     for (const [k, y] of [['A', Y0 + 0.03], ['B', Y1 - 0.03]] as const) {
-      const t = wordTex(c.motto ?? 'MORE THAN A GAME', 'TRAIN  ·  DECIDE  ·  COMPETE', NAVY, '#8D6F28'), p = plane(6.8, (6.8 * 360) / 2048, paint(t), k === 'A' ? -6.6 : 6.6, y, 5.9, inward[k]);
+      const t = wordTex(c.motto ?? 'MORE THAN A GAME', c.moto2 ?? 'TRAIN  ·  DECIDE  ·  COMPETE', NAVY, INK2), p = plane(6.8, (6.8 * 360) / 2048, paint(t), k === 'A' ? -6.6 : 6.6, y, 5.9, inward[k]);
       p.renderOrder = 2; keep(k, p);
       const f = plane(1.5, 0.58, lit('trclockbox', {color: '#0C1018', roughness: 0.5}), k === 'A' ? 6.9 : -6.9, y + (k === 'A' ? 0.02 : -0.02), 7.3, inward[k]), n = plane(1.38, 0.5, glow('#FFFFFF', 0.85, {map: clockTex(c.clock ?? '18:30')}), k === 'A' ? 6.9 : -6.9, y + (k === 'A' ? 0.04 : -0.04), 7.3, inward[k]);
       keep(k, f, n);

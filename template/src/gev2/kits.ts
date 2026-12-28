@@ -32,6 +32,10 @@ export const KITS = {
   /** STAFF WEAR (V004): nobody on the floor is dressed like him. Dark navy polo with a white collar, COACH across the shoulders, long charcoal trousers, dark shoes, the cord of a whistle */
   coachStaff: {jersey: '#0D1B3A', side: '#0D1B3A', trim: '#0D1B3A', number: '#FFFFFF', outline: '#0D1B3A', shorts: '#3B4048', stripe: '#3B4048', sock: '#3B4048', shoe: '#17181B', shoeAccent: '#3B4048', sole: '#D8D8D4', tee: '#0D1B3A', teeLen: 0.72, trousers: '#3B4048', matte: 0.7,
     back: 'COACH', badge: 'E2A COACH', polo: '#F4F5F7', cord: '#C9A24D'},
+  /** iSPORTCOACH prototype (private, 28 Dec 2026): attack in the client's orange with white and petrol details, defence in petrol with white. Colours from the logo
+   *  (#FE6A00 / #00688F); the jersey orange is one step deeper than the logo so that it keeps its hue under the warm key of the arena and off the maple */
+  iscOrange: {jersey: '#F26300', side: '#FFFFFF', trim: '#00688F', number: '#FFFFFF', outline: '#03465F', shorts: '#F26300', stripe: '#FFFFFF', sock: '#F4F4F2', shoe: '#F5F4F0', shoeAccent: '#00688F', sole: '#E9E4D8', word: 'iSPORTCOACH'},
+  iscPetrol: {jersey: '#00658C', side: '#FFFFFF', trim: '#FFFFFF', number: '#FFFFFF', outline: '#03465F', shorts: '#00658C', stripe: '#FFFFFF', sock: '#F4F4F2', shoe: '#14232C', shoeAccent: '#FE6A00', sole: '#D8DCDF', word: 'iSPORTCOACH'},
   /** pure colours for the measuring frame (post.ts mask, tools/gev2/legibility.py), never for a picture */
   maskO: {jersey: '#FF0000', side: '#FF0000', trim: '#FF0000', number: '#FF00FF', outline: '#FF0000', shorts: '#FF0000', stripe: '#FF0000', sock: '#FF0000', shoe: '#FF0000', shoeAccent: '#FF0000', sole: '#FF0000'},
   maskX: {jersey: '#00FF00', side: '#00FF00', trim: '#00FF00', number: '#00FFFF', outline: '#00FF00', shorts: '#00FF00', stripe: '#00FF00', sock: '#00FF00', shoe: '#00FF00', shoeAccent: '#00FF00', sole: '#00FF00'},
