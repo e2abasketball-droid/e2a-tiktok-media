@@ -30,3 +30,9 @@ Aquí hay una copia de `e2al011.props.json` y `e2al011.meta.json` de esa rama (s
 - Render completo sobre V3 (rama con puente cadee60c + V3 b1vo7c). Máster V6 en e2a-learn-masters PR #12 (sustituye V5), sha256 47155f9c…a1ef verificado con clon nuevo.
 - Audio: pista AAC de V5 copiada (`ffmpeg -i video.mp4 -i V5.mp4 -map 0:v -map 1:a -c copy`).
 - Unión 3789 con 48.7 dB PSNR (aviso del exportador por cortes de tramos; invisible).
+
+## V7 (28 Dec 2026): owner corrections, DELIVERED, UNPUBLISHED
+- Code and props at commit 78610f50 (plus STT clip 5d3df0bc). Bridge output /tmp/e011V7 (container only).
+- Master: e2a-learn-masters PR #79 merged into claude/project-thread-gjv0re (V6 removed). sha256 04486047…1dee8a, 11,607 frames, 386.90 s, −14.9 LUFS, true peak −1.6 dBTP on the MP4.
+- STT (Scribe, 247 cr) on lines 12, 21 and 59 and the last 10 s matches the script.
+- QC in /mnt/project-files/E2A_LEARN/E2AL-011_BREAKING_221_PRESS/V7/QC_V7.md.
