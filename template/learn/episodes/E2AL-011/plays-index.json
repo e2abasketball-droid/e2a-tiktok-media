@@ -41,7 +41,7 @@
    "eight_start": 1.758,
    "back": 2.758,
    "back_c": 3.323,
-   "across": 4.323,
+   "across": 4.355,
    "across_c": 5.249,
    "gap": 5.549,
    "end": 8.34
@@ -58,7 +58,7 @@
    "eight_start": 1.758,
    "behind": 2.758,
    "behind_c": 3.384,
-   "ahead": 4.384,
+   "ahead": 4.654,
    "ahead_c": 5.548,
    "end": 6.948
   }
@@ -73,7 +73,7 @@
    "catch": 1.758,
    "eight_start": 1.758,
    "change": 2.208,
-   "ahead": 4.508,
+   "ahead": 4.519,
    "ahead_c": 5.413,
    "end": 6.613
   }
@@ -134,7 +134,7 @@
    "one_side": 2.108,
    "back": 3.508,
    "back_c": 4.105,
-   "across": 5.105,
+   "across": 5.167,
    "across_c": 6.061,
    "attack": 6.311,
    "forward": 8.317,
@@ -155,7 +155,7 @@
    "one_side": 2.108,
    "back": 3.508,
    "back_c": 4.105,
-   "across": 5.505,
+   "across": 5.567,
    "across_c": 6.461,
    "back2": 7.961,
    "back2_c": 8.748,
@@ -176,14 +176,14 @@
    "eight_start": 1.758,
    "sideline": 2.158,
    "trap_coming": 2.958,
-   "early": 3.258,
+   "early": 3.294,
    "early_c": 4.188,
    "end": 7.136
   }
  },
  "e2al11-c6-outlet": {
   "title": "E2AL-011 trap response 2: trapped, pivot, ball high, outlet behind",
-  "duration": 9.74,
+  "duration": 9.419,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -194,15 +194,15 @@
    "trap_coming": 2.958,
    "trap": 3.858,
    "outlet": 5.558,
-   "outlet_c": 6.413,
-   "weak": 7.413,
-   "weak_c": 8.44,
-   "end": 9.74
+   "outlet_c": 6.092,
+   "weak": 7.225,
+   "weak_c": 8.119,
+   "end": 9.419
   }
  },
  "e2al11-c6-gap": {
   "title": "E2AL-011 trap response 3: the trapper left a gap, pass between the lines",
-  "duration": 8.892,
+  "duration": 8.687,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -213,9 +213,9 @@
    "trap_coming": 2.958,
    "trap": 3.858,
    "gap": 5.058,
-   "gap_c": 5.869,
-   "attack": 6.169,
-   "end": 8.892
+   "gap_c": 5.664,
+   "attack": 5.964,
+   "end": 8.687
   }
  },
  "e2al11-c6-dribble": {
@@ -288,7 +288,7 @@
  },
  "e2al11-c8-safety": {
   "title": "E2AL-011 attacking the safety: 3 v 2 -> 2 v 1, layup",
-  "duration": 13.691,
+  "duration": 12.894,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -300,28 +300,28 @@
    "behind": 4.728,
    "behind_c": 5.6,
    "attack": 5.9,
-   "three_two": 7.732,
-   "three_two_c": 8.742,
-   "commit": 8.992,
-   "two_one": 10.256,
-   "two_one_c": 10.893,
-   "layup": 12.091,
-   "layup_in": 12.491,
-   "gather": 11.493,
-   "end": 13.691
+   "three_two": 7.632,
+   "beat": 7.632,
+   "commit": 7.682,
+   "two_one": 8.892,
+   "two_one_c": 9.497,
+   "layup": 11.294,
+   "layup_in": 11.694,
+   "gather": 10.696,
+   "end": 12.894
   }
  },
  "e2al11-c10-outside": {
-  "title": "E2AL-011 mistake: everyone outside the press",
-  "duration": 5.904,
+  "title": "E2AL-011 mistake: number four stays outside the press (no outlet)",
+  "duration": 6.358,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
-   "inbound_c": 1.704,
-   "catch": 1.704,
-   "eight_start": 1.704,
-   "trap": 4.004,
-   "end": 5.904
+   "inbound_c": 1.758,
+   "catch": 1.758,
+   "eight_start": 1.758,
+   "trap": 4.058,
+   "end": 6.358
   },
   "mistake": "outside"
  },
@@ -383,7 +383,7 @@
  },
  "e2al11-p1": {
   "title": "E2AL-011 possession 1: reversal, catch between the lines, 3 v 2, layup",
-  "duration": 16.874,
+  "duration": 16.077,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -392,27 +392,27 @@
    "eight_start": 1.758,
    "back": 2.758,
    "back_c": 3.323,
-   "across": 4.323,
+   "across": 4.355,
    "across_c": 5.249,
    "gap": 6.249,
    "gap_c": 6.885,
-   "ahead": 7.885,
+   "ahead": 7.889,
    "ahead_c": 8.783,
    "attack": 9.083,
-   "three_two": 10.915,
-   "three_two_c": 11.925,
-   "commit": 12.175,
-   "two_one": 13.439,
-   "two_one_c": 14.076,
-   "layup": 15.274,
-   "layup_in": 15.674,
-   "gather": 14.676,
-   "end": 16.874
+   "three_two": 10.815,
+   "beat": 10.815,
+   "commit": 10.865,
+   "two_one": 12.075,
+   "two_one_c": 12.68,
+   "layup": 14.477,
+   "layup_in": 14.877,
+   "gather": 13.879,
+   "end": 16.077
   }
  },
  "e2al11-p2": {
   "title": "E2AL-011 possession 2: see the trap coming, pass early up the line, 2 v 1, score",
-  "duration": 12.731,
+  "duration": 12.414,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -421,17 +421,17 @@
    "eight_start": 1.758,
    "sideline": 2.158,
    "trap_coming": 2.958,
-   "early": 3.258,
+   "early": 3.294,
    "early_c": 4.188,
    "middle": 5.188,
-   "middle_c": 6.815,
-   "commit": 7.115,
-   "two_one": 8.674,
-   "two_one_c": 9.418,
-   "layup": 11.131,
-   "layup_in": 11.531,
-   "gather": 10.533,
-   "end": 12.731
+   "middle_c": 5.97,
+   "commit": 6.27,
+   "two_one": 7.836,
+   "two_one_c": 8.663,
+   "layup": 10.814,
+   "layup_in": 11.214,
+   "gather": 10.216,
+   "end": 12.414
   }
  },
  "e2al11-p3": {

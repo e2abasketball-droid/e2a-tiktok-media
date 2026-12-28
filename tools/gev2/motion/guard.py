@@ -285,6 +285,8 @@ def paths(play, tr, n, hits=(), sets=None, own=None):
                     continue
                 if drib[k][u:v].mean() > 0.9 and pivot and not dribs[k][u:v].any():
                     continue                            # PIVOT LOCK: a standing holder who only looks for the pass keeps his feet (no jab, no answer)
+                if pivot and (drib[k][u:v] & ~dribs[k][u:v]).mean() > 0.5:
+                    continue                            # PIVOT LOCK (E2AL-011 V7): he picked up his dribble and stands: dead ball, no size-up steps (travel)
                 if drib[k][u:v].mean() > 0.9:           # he sizes his man up, his man answers
                     foe = [x for x in tr if man.get(x) == k]
                     look = tr[foe[0]][u] - tr[k][u] if foe else RIM - tr[k][u]

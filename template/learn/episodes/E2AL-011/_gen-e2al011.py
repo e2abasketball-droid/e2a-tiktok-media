@@ -206,7 +206,7 @@ def build(words, voice, music=None):
          [pin('X1', 'FRONT LINE', gl - 0.6, gs - 0.1, 'white'), pin('X3', 'SECOND LINE', gl - 0.3, gs - 0.1, 'white'), pin('X5', 'SAFETY', gs, t1, 'white')], maxv=0.9)
     item('intro', 0, g_two - 0.15, kicker='E2A LEARN  ·  OFFENSE  ·  BREAKING THE PRESS', title=['BREAKING A 2-2-1', 'FULL-COURT PRESS'],
          sub='Two lines and a safety. Play in the spaces between them.', code='E2AL-011')
-    item('caption', gp - 0.1, t1 + 0.2, text='PLAY IN THE GAPS', sub='between the front line, the second line and the safety')
+    item('caption', gp - 0.1, t1 + 0.2, text='PLAY IN THE GAPS')   # V3 (S-READ): sub dropped (14 words in 1.96 s)
 
     # =========================================================================================== CH1 THE STRUCTURE
     t0 = cut['ch1']
@@ -219,7 +219,7 @@ def build(words, voice, music=None):
          [band(FRONT, S(2) - 0.1, t1), pin('X1', 'FRONT LINE', S(2), t1, 'white'), route('O1', 2.0, 4.8, W(2, 'push') - 0.2, t1, RED, True),
           ftext('SIDELINE', 6.9, 18.2, W(2, 'sideline') - 0.3, t1, 0.6, RED)] + passes('c1-shape', 0, 1, W(2, 'inbound') - 0.4, W(2, 'push')))
     item('caption', S(2), W(2, 'push') - 0.15, text='FRONT LINE: ALLOW THE INBOUND')
-    item('caption', W(2, 'push'), t1, text='…THEN PUSH THE BALL TO THE SIDELINE')
+    item('caption', W(2, 'push'), t1, text='…THEN FORCE THE SIDELINE')
     t0 = cut['c1b']
     cut['c1c'] = r3(S(4) - 0.2)
     t1 = cut['c1c']
@@ -246,7 +246,7 @@ def build(words, voice, music=None):
     cut['ch2'] = r3(S(6) - 0.6)
     t1 = cut['ch2']
     gg = W(5, 'gaps')
-    clip('01-adapt', t0, t1, 'c1-shape', [(t0, 1.76), (t1, 2.6)], hold(C_FULL_P, t0, t1),
+    clip('01-adapt', t0, t1, 'c1-shape', [(t0, 1.2), (t1, 2.6)], hold(C_FULL_P, t0, t1),   # V3 (V-FROZEN): faster remap
          lines_ov(t0, t1, 0.16) + [space(0.4, 19.4, gg, t1, 1.0, 2.2), space(4.3, 19.6, gg + 0.15, t1, 0.9, 1.5), space(-4.0, 19.6, gg + 0.3, t1, 0.9, 1.5)],
          [pin('O1', 'FIRST CATCH: NO TRAP', S(5) + 0.4, gg - 0.1, 'gold')], maxv=0.4)
     item('point', t0 + 0.1, t1 + 0.2, heading='2-2-1 vs diamond', items=[
@@ -274,8 +274,8 @@ def build(words, voice, music=None):
          lines_ov(t0, t1, 0.12) + [space(ox, oy, S(8), t1, 1.0, 1.8), ring('O3', S(8), t1, GOLD, 1.0, True),
                                    cov('X1', 'O3', W(8, 'two') - 0.1, t1, GOLD), cov('X4', 'O3', W(8, 'two') - 0.1, t1, GOLD), cov('X2', 'O3', W(8, 'two'), t1, GOLD)],
          [pin('O3', 'IN THE GAP', S(8), W(8, 'two') - 0.1, 'gold'), pin('O3', 'WHO TAKES HIM?', W(8, 'decide') - 0.2, t1, 'gold')])
-    item('caption', S(8), W(8, 'In') - 0.1, text='STAND IN THE GAPS, NOT BEHIND A DEFENDER')
-    item('caption', W(8, 'In'), t1, text='TWO DEFENDERS MUST DECIDE')
+    item('caption', S(8), W(8, 'In', 1) - 0.1, text='IN THE GAPS, NOT BEHIND DEFENDERS')
+    item('caption', W(8, 'In', 1), t1, text='TWO DEFENDERS MUST DECIDE')
     t0 = cut['c2c']
     cut['ch3'] = r3(S(10) - 0.6)
     t1 = cut['ch3']
@@ -310,8 +310,8 @@ def build(words, voice, music=None):
          passes('c3-reverse', 2, 5, t0, t1) + [route('X1', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True), route('X2', 3.3, 5.8, W(12, 'sideways') - 0.4, t1, WHITE, True),
                                                space(gx, gy, W(12, 'gap') - 0.1, t1, 1.0, 1.8)],
          [pin('X1', 'RUNS SIDEWAYS', W(12, 'sideways') - 0.1, W(12, 'gap') - 0.1, 'white'), pin('O3', 'GAP', W(12, 'gap'), t1, 'gold')])
-    item('caption', S(12), W(12, 'The') - 0.1, text='BACK TO THE INBOUNDER, THEN ACROSS')
-    item('caption', W(12, 'The'), t1, text='THE FRONT LINE SLIDES · A GAP OPENS')
+    item('caption', S(12), W(12, 'The', 1) - 0.1, text='INBOUNDER, THEN ACROSS')
+    item('caption', W(12, 'The', 1), t1, text='THE FRONT LINE SLIDES · A GAP OPENS')
     t0 = cut['c3c']
     cut['c3d'] = r3(S(14) - 0.2)
     t1 = cut['c3d']
@@ -366,10 +366,11 @@ def build(words, voice, music=None):
     gO = W(18, 'One')
     clip('04-hidden', t0, t1, 'c4-behind', [(t0, 1.8), (gO - 0.1, 3.8), (W(18, 'gap') + 0.2, 4.87), (W(18, 'lane') + 0.3, 5.55), (t1, DUR['c4-behind'])],
          [key(t0, C_BACK), key(t1, push(C_BACK, 0.96), 'linear')],
-         passes('c4-behind', 4, 9, gO, t1) + [ring('O3', S(18), gO - 0.1, RED, 1.0), ring('O3', gO, t1, GOLD, 1.0, True),
+         passes('c4-behind', 4, 9, gO, t1) + [ring('O3', S(18), gO - 0.1, WHITE, 1.0), ring('O3', gO, t1, GOLD, 1.0, True),
                                               space(*pos('c4-behind', 'O3', 4.87), W(18, 'gap') - 0.1, t1, 1.0, 1.7)],
-         [pin('O3', 'HIDDEN', S(18) + 0.3, gO - 0.1, 'red'), pin('O3', 'STEP INTO THE GAP', gO, t1, 'gold')])
-    item('caption', S(18), gO - 0.1, text='BEHIND A DEFENDER: NOBODY CAN FIND YOU', tone='red')
+         [pin('O3', 'HIDDEN', S(18) + 0.3, gO - 0.1, 'white'), pin('O3', 'STEP INTO THE GAP', gO, t1, 'gold')])
+    # V4 (owner review 20 Dec): starting behind a defender is the first step of this move, not an error: neutral white
+    item('caption', S(18), gO - 0.1, text='BEHIND A DEFENDER: NOBODY CAN FIND YOU', tone='white')
     item('caption', gO, t1, text='ONE STEP INTO THE GAP · THE LANE OPENS')
 
     # =========================================================================================== CH5 BALL REVERSAL
@@ -453,7 +454,7 @@ def build(words, voice, music=None):
           ring('O1', W(29, 'closely') - 0.2, t1, RED, 1.1, True)],
          [pin('O1', 'CLOSELY GUARDED · 5 S', W(29, 'closely'), t1, 'red')])
     item('badge', t0, t1, text='INCORRECT', tone='red')
-    item('caption', S(29), W(29, 'Pick') - 0.1, text='SIDELINE DRIBBLING LEADS YOU INTO THE TRAP', tone='red')
+    item('caption', S(29), W(29, 'Pick') - 0.1, text='SIDELINE DRIBBLING INVITES THE TRAP', tone='red')
     item('caption', W(29, 'Pick'), t1, text='CLOSELY GUARDED: 5 SECONDS', tone='red', sub='FIBA Art. 27 · within 1 m, active guarding')
 
     # =========================================================================================== CH7 THE SECOND LINE
@@ -482,10 +483,11 @@ def build(words, voice, music=None):
     t0 = r3(S(35) - 0.2)
     cut['ch8'] = r3(S(36) - 0.6)
     t1 = cut['ch8']
-    clip('07-open', t0, t1, 'c7-r3', [(t0, DUR['c7-r3'] - 1.2), (t1, DUR['c7-r3'])], hold(C_FULL_P, t0, t1))
-    item('point', t0 + 0.1, t1 + 0.2, heading='Every reaction leaves something open', items=[
-        {'text': 'Steps up → behind him', 'at': r3(t0 + 0.3)}, {'text': 'Stays deep → turn, face, advance', 'at': r3(t0 + 0.7)},
-        {'text': 'Collapses → the weak side', 'at': r3(t0 + 1.1)}, {'text': 'See which one', 'at': r3(W(35, 'See') - 0.05), 'tone': 'white'}])
+    clip('07-open', t0, t1, 'c7-r3', [(t0, DUR['c7-r3'] - 2.6), (t1, DUR['c7-r3'] - 0.2)], hold(C_FULL_P, t0, t1))   # V3 (V-FROZEN): faster remap, no identical frames
+    # V3 (S-READ): 24 -> 16 words, items spread out (was 24 words in 4.04 s)
+    item('point', t0 + 0.1, t1 + 0.2, heading='Read the reaction', items=[
+        {'text': 'Steps up → behind him', 'at': r3(t0 + 0.3)}, {'text': 'Stays deep → face, advance', 'at': r3(t0 + 1.0)},
+        {'text': 'Collapses → weak side', 'at': r3(t0 + 1.7)}, {'text': 'See which one', 'at': r3(max(t0 + 2.3, W(35, 'See') - 0.05)), 'tone': 'white'}])
 
     # =========================================================================================== CH8 ATTACKING THE SAFETY
     t0 = cut['ch8']
@@ -494,19 +496,28 @@ def build(words, voice, music=None):
     t1 = cut['c8b']
     g0 = Ee(36) + 0.4
     g32 = W(37, 'three')
-    clip('08-numbers', t0, t1, 'c8-safety', [(g0, 3.4), (W(37, 'Beat') + 0.3, 5.6), (g32, 7.4), (t1, 7.73)], [key(t0, C_MID), key(g32 - 0.3, C_FRONT), key(t1, C_FRONT)],
-         passes('c8-safety', 3, 6, t0, t1) + [band(['O1', 'O2', 'O5'], g32 - 0.1, t1, GOLD, 0.16), band(['X3', 'X5'], g32 - 0.1, t1, WHITE, 0.2),
+    # V4 (owner review 20 Dec, item 1): the five stays near the rim (low post) and gets the pass when the safety commits;
+    # number one attacks to the arc, number two keeps the width (no cut). play marks: attack 5.9, three_two 7.63,
+    # pass inside (two_one) 8.89, catch 9.5, layup 11.29
+    mk8 = M['c8-safety']
+    clip('08-numbers', t0, t1, 'c8-safety', [(g0, 3.4), (W(37, 'Beat') + 0.3, 5.0), (g32, 5.9), (t1, 6.6)], [key(t0, C_MID), key(g32 - 0.3, C_FRONT), key(t1, C_FRONT)],
+         passes('c8-safety', 3, 6, t0, t1) + [band(['O1', 'O2', 'O5'], g32 - 0.1, t1, GOLD, 0.16), band(['X4', 'X5'], g32 - 0.1, t1, WHITE, 0.2),
                                               ring('X5', W(37, 'safety') - 0.2, t1, WHITE, 1.05, True)],
-         [pin('O1', '3 v 2', g32, W(37, 'two', 1) - 0.1, 'gold'), pin('O2', '2 v 1', W(37, 'two', 1), t1, 'gold')], maxv=1.05)
+         [pin('O1', '3 v 2', g32, W(37, 'two', 1) - 0.1, 'gold'), pin('O5', 'NEAR THE RIM', W(37, 'two', 1), t1, 'gold')], maxv=1.05)
     t0 = cut['c8b']
     cut['c8c'] = r3(S(39) - 0.2)
     t1 = cut['c8c']
-    clip('08-finish', t0, t1, 'c8-safety', [(t0, 7.73), (W(38, 'commits') + 0.2, 9.0), (W(38, 'pass') + 0.3, 10.6), (W(38, 'score') + 0.3, 12.4), (t1, DUR['c8-safety'])],
+    f5 = W(38, 'five', 1)
+    clip('08-finish', t0, t1, 'c8-safety', [(t0, 6.6), (W(38, 'rim'), 7.45), (W(38, 'Attack'), 7.65), (W(38, 'commits') + 0.2, 8.45),
+                                            (W(38, 'pass') + 0.2, mk8['two_one'] + 0.05), (f5 + 0.2, mk8['two_one_c']), (W(38, 'score') + 0.3, mk8['layup'] + 0.3), (t1, DUR['c8-safety'])],
          [key(t0, C_FRONT), key(t1, push(C_FRONT, 0.95), 'linear')],
-         passes('c8-safety', 7, 11, t0, t1, GOLD) + [ftext('WIDTH', 5.8, 8.0, S(38), W(38, 'Attack'), 0.6, GOLD), ftext('WIDTH', -5.8, 8.0, S(38), W(38, 'Attack'), 0.6, GOLD),
-                                                     ring('X5', W(38, 'safety') - 0.2, W(38, 'pass'), RED, 1.0, True)],
-         [pin('X5', 'COMMITS', W(38, 'commits') - 0.1, W(38, 'pass') + 0.4, 'red'), pin('O1', 'SCORE', W(38, 'score') - 0.1, t1, 'gold')])
-    item('caption', S(38), W(38, 'If') - 0.1, text='KEEP YOUR WIDTH · ATTACK UNTIL HE COMMITS')
+         passes('c8-safety', 6, 11, t0, t1, GOLD) + [ftext('WIDTH', 5.8, 8.0, S(38), W(38, 'Attack'), 0.6, GOLD), ftext('WIDTH', -5.8, 8.0, S(38), W(38, 'Attack'), 0.6, GOLD),
+                                                     ring('O5', W(38, 'five') - 0.1, t1, GOLD, 1.0, True),
+                                                     ring('X5', W(38, 'safety') - 0.2, W(38, 'pass') + 0.4, RED, 1.0, True)],
+         [pin('O5', 'FIVE NEAR THE RIM', W(38, 'five') - 0.1, W(38, 'safety') - 0.1, 'gold'), pin('X5', 'COMMITS TO THE BALL', W(38, 'safety'), W(38, 'pass') + 0.3, 'red'),
+          pin('O5', 'PASS INSIDE · FINISH', W(38, 'pass') + 0.4, t1, 'gold')])
+    item('caption', S(38), W(38, 'Attack') - 0.1, text='KEEP YOUR WIDTH · FIVE NEAR THE RIM')
+    item('caption', W(38, 'Attack'), W(38, 'If') - 0.1, text='SAFETY COMMITS → PASS INSIDE TO THE FIVE')
     item('caption', W(38, 'If'), t1, text='IF HE STAYS HOME, SCORE')
     t0 = cut['c8c']
     cut['ch9'] = r3(S(40) - 0.6)
@@ -540,7 +551,7 @@ def build(words, voice, music=None):
                                                      pin('O5', '...BUYS A BETTER FORWARD PASS', W(42, 'better'), gA - 0.15, 'gold')], maxv=1.12)
     clip('09-line', gA - 0.15, t1, 'p1', [(gA - 0.15, 8.9), (t1, 9.6)], hold(C_MID, gA - 0.15, t1, 0.95),
          [ftext('HALF LINE · NO WAY BACK', 0.0, 14.0, gA, t1, 0.7, RED), ring('O1', gA, t1, GOLD, 1.0)], maxv=0.4)
-    item('caption', gA, t1, text='BALL IN THE FRONTCOURT: NO RETURN TO THE BACKCOURT', tone='red', sub='FIBA Art. 30')
+    item('caption', gA, t1, text='FRONTCOURT: NO RETURN TO THE BACKCOURT', tone='red', sub='FIBA Art. 30')
     t0 = cut['c9c']
     cut['ch10'] = r3(S(44) - 0.6)
     t1 = cut['ch10']
@@ -550,11 +561,12 @@ def build(words, voice, music=None):
     # =========================================================================================== CH10 MISTAKES
     t0 = cut['ch10']
     item('chapter', t0, Ee(44) + 0.6, n=10, total=11, title='COMMON MISTAKES', sub='Incorrect → correct')
-    MI = [(45, 'Get', 'c10-outside', 1.4, 'STAYING OUTSIDE THE PRESS', ['O3', 'O5'], 'c3-flash', 2.3, 'GET INSIDE IT', ['O3'], C_FULL),
-          (46, 'Fill', 'c2-behind', 1.6, 'AN EMPTY GAP BETWEEN THE LINES', ['O3'], 'c4-gap', 2.4, 'FILL IT', ['O3'], C_BACK),
+    # V4 (owner review 20 Dec): mistake #1 belongs to number FOUR (the five opening wide is a valid option, marked as such);
+    # the old mistake #5 (hiding behind a defender: the first step of a move taught as correct in ch.4) is REMOVED.
+    MI = [(45, 'Step', 'c10-outside', 1.6, 'NUMBER 4 STAYS OUTSIDE THE PRESS', ['O4'], 'c6-outlet', 4.6, 'STEP IN BEHIND THE BALL', ['O4'], C_FULL),
+          (46, 'Fill', 'c2-behind', 1.6, 'EMPTY GAP BETWEEN THE LINES', ['O3'], 'c4-gap', 2.4, 'FILL IT', ['O3'], C_BACK),
           (47, 'Pass', 'c6-dribble', 2.0, 'DRIBBLING DOWN THE SIDELINE', ['O1'], 'c6-early', 2.5, 'PASS EARLY', ['O1'], C_TIGHT),
           (48, 'Look', 'c1-shape', 2.6, 'CATCHING WITHOUT A NEXT PASS', ['O1'], 'c3-reverse', 2.2, 'LOOK FIRST', ['O1'], C_TIGHT),
-          (49, 'Step', 'c4-behind', 1.6, 'HIDING BEHIND A DEFENDER', ['O3'], 'c4-behind', 4.2, 'STEP INTO THE GAP', ['O3'], C_BACK),
           (50, 'Spread', 'c10-crowd', 1.6, 'TWO PLAYERS IN ONE SPACE', ['O2', 'O3'], 'c2-align', 2.0, 'SPREAD OUT', ['O2', 'O3'], C_BACK),
           (51, 'Reverse', 'c10-force', 1.8, 'FORCING THE MIDDLE', ['O1'], 'c5-reverse', 3.3, 'REVERSE IT', ['O4'], C_TIGHT),
           (52, 'Stretch', 'c10-nodeep', 1.7, 'NOBODY DEEP', ['O5'], 'c2-align', 2.0, 'STRETCH THE SAFETY', ['O5'], C_FULL),
@@ -562,10 +574,12 @@ def build(words, voice, music=None):
           (54, 'Take', 'c10-rush', 6.2, 'A RUSHED SHOT', ['O3'], 'p3', 6.4, 'TAKE THE GOOD ONE', ['O1'], C_FRONT)]
     for i, (k, cw, bad, pb, txt, rb, good, pg, fix, rg, cm) in enumerate(MI):
         a = cut['ch10'] if i == 0 else r3(S(k) - 0.2)
-        b = r3(S(k + 1) - 0.2) if k < 54 else r3(S(55) - 0.6)
+        b = r3(S(MI[i + 1][0]) - 0.2) if i + 1 < len(MI) else r3(S(55) - 0.6)
         gc = r3(W(k, cw) - 0.15)
+        m1 = [pin('O4', 'OUTSIDE · NO OUTLET', W(45, 'outside') - 0.1, gc, 'red'),
+              pin('O5', 'VALID · PULLS THE SAFETY', W(45, 'press') + 0.2, gc, 'gold')] if k == 45 else []
         clip(f'10-m{i + 1}-bad', a, gc, bad, [(a, pb - 0.6), (max(a + 0.1, S(k) - 0.1), pb), (gc, DUR[bad])], [key(a, cm), key(gc, cm)],
-             passes(bad, pb - 1, 99, a, gc, RED) + [ring(p, S(k), gc, RED, 1.05) for p in rb], maxv=1.12)
+             passes(bad, pb - 1, 99, a, gc, RED) + [ring(p, S(k), gc, RED, 1.05) for p in rb], m1, maxv=1.12)
         clip(f'10-m{i + 1}-good', gc, b, good, [(gc, pg), (b, DUR[good])], [key(gc, cm), key(b, cm)],
              passes(good, pg - 0.5, 99, gc, b, GOLD) + [ring(p, gc + 0.1, b, GOLD, 1.05, True) for p in rg], maxv=1.12)
         va = max(a, S(k) - 0.2)
@@ -606,10 +620,14 @@ def build(words, voice, music=None):
             gx, gy = mid('p1', 'X1', 'X2', mk['gap'])
             ov += [space(gx, gy, gend, b, 1.0, 1.7), route('O3', mk['across'], mk['gap_c'], gend, b, GOLD)]
             pins += [pin('O4', 'BACK', gend + 0.2, W(57, 'across') + 0.4, 'gold'), pin('O3', 'BETWEEN THE LINES', W(57, 'flashes') - 0.2, W(57, 'Three') - 0.1, 'gold'),
-                     pin('O2', '3 v 2', W(57, 'Three'), W(57, 'Layup'), 'gold'), pin('O1', 'LAYUP', W(57, 'Layup'), b, 'gold')]
+                     pin('O2', '3 v 2', W(57, 'Three'), W(57, 'safety') - 0.1, 'gold'), pin('X5', 'STEPS UP', W(57, 'safety'), W(57, 'five') - 0.1, 'red'),
+                     pin('O5', 'FIVE FINISHES AT THE RIM', W(57, 'five'), b, 'gold')]
+            ov += [ring('O5', W(57, 'Three'), b, GOLD, 1.0, True)]
             g = r3(W(57, 'turns') + 0.2)       # replay = two segments: the break, then the finish
+            # V4 (owner review 20 Dec, item 5): the five stays near the rim and gets the pass; number two does not cut
             segs = [(gend, g, [(gend, 3.9), (g, 7.6)], [key(gend, C_BACK), key(g, C_MID, 'linear')]),
-                    (g, b, [(g, 12.6), (b, 15.6)], [key(g, C_FRONT), key(b, push(C_FRONT, 0.95), 'linear')])]
+                    (g, b, [(g, 8.6), (W(57, 'Three'), mk['attack'] + 0.4), (W(57, 'safety'), mk['three_two'] + 0.2), (W(57, 'five'), mk['two_one_c']), (b, DUR['p1'] - 0.3)],
+                     [key(g, C_FRONT), key(b, push(C_FRONT, 0.95), 'linear')])]
         elif play == 'p2':
             ov += [trap_area('p2', 3.1, gend, W(59, 'Pass')), ring('X3', gend, W(59, 'Pass'), RED, 1.0, True), route('O5', 2.0, mk['early_c'], W(59, 'Pass') - 0.2, b, GOLD)]
             pins += [pin('X3', 'STEPS UP', gend + 0.1, W(59, 'Pass') - 0.1, 'red'), pin('O5', 'BEHIND HIM', W(59, 'behind'), W(59, 'Two') - 0.1, 'gold'),
@@ -655,6 +673,23 @@ def build(words, voice, music=None):
     item('bug', g_two + 0.4, cut['outro'])
     item('progress', g_two, cut['outro'], marks=[r3(c) for c in chs[1:]], end=r3(cut['outro']))
 
+    # SYS-7 (13 Dec): reading time. A caption / point needs words / 3.3 + 0.6 s on screen; when it is shorter, its 'to'
+    # is extended up to the next item of the same type (the 'from' is a voice anchor and never moves).
+    def nwords(it):
+        if it['type'] == 'caption':
+            return len((it['text'] + ' ' + it.get('sub', '')).split())
+        return len(it.get('heading', '').split()) + sum(len(x['text'].replace('→', ' ').split()) for x in it['items'])
+    READ_SHORT = []
+    for typ in ('caption', 'point'):
+        its = sorted([it for it in learn if it['type'] == typ], key=lambda it: it['from'])
+        for k, it in enumerate(its):
+            need = nwords(it) / 3.3 + 0.6
+            if it['to'] - it['from'] >= need:
+                continue
+            lim = its[k + 1]['from'] - 0.05 if k + 1 < len(its) else END
+            it['to'] = r3(max(it['to'], min(it['from'] + need, lim)))
+            if it['to'] - it['from'] < need - 1e-3:
+                READ_SHORT.append((typ, it['from'], round(it['to'] - it['from'], 2), round(need, 2), it.get('text') or it.get('heading')))
     ep = {'id': 'e2al-011-breaking-221-press', 'title': 'E2A LEARN 011 - Breaking a 2-2-1 Full-Court Press', 'fps': 30, 'voice': voice,
           'tail': r3(END - words[-1]['end']), 'autoSfx': False, 'pinV2': True, 'env': 'cinema', 'athleteRenderer': 'v33',
           'words': [{'text': w['text'], 'start': w['start'], 'end': w['end']} for w in words], 'noSubtitles': True,
@@ -663,7 +698,7 @@ def build(words, voice, music=None):
         ep['music'] = {'src': music, 'volume': 1}
     chapters = [{'n': 0, 'title': 'Intro', 'start': 0.0}] + [{'n': n, 'title': CHAPTERS[n - 1], 'start': r3(chs[n - 1])} for n in range(1, 12)] + \
                [{'n': 12, 'title': 'The seven principles', 'start': r3(cut['summary'])}]
-    meta = {'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
+    meta = {'read_short': READ_SHORT, 'duration': END, 'cuts': {k: r3(v) for k, v in cut.items()}, 'chapters': chapters, 'speeds': SPEEDS,
             'cams': {'FULL': C_FULL, 'BACK': C_BACK, 'TIGHT': C_TIGHT, 'MID': C_MID, 'FRONT': C_FRONT, 'SUM': C_SUM}}
     return {'episode': ep, 'learn': learn}, meta
 
