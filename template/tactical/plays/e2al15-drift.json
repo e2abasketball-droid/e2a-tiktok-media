@@ -2108,7 +2108,11 @@
    "player": "O1",
    "from": 0.0,
    "to": 3.776,
-   "dribble": true
+   "dribble": true,
+   "hand": 1,
+   "cross": [
+    2.83
+   ]
   },
   {
    "type": "hold",

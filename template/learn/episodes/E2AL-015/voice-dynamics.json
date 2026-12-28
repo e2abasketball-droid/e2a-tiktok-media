@@ -8,7 +8,7 @@
  },
  "voice_out": {
   "I": -16.3,
-  "LRA": 6.7,
+  "LRA": 6.6,
   "TP": -2.0
  },
  "lines": [
@@ -376,9 +376,9 @@
    "text": "The drive goes baseline. The corner stays home, the top slides behind, and the weak-side corner rises into the middle, behind his helper.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.14,
+   "level_in_db": -18.29,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.81
+   "level_out_rel_db": 0.68
   },
   {
    "text": "Watch the left wing. When the corner leaves, he drops and fills it. A corner never stays empty.",

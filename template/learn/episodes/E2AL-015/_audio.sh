@@ -5,6 +5,7 @@
 set -e
 mkdir -p /tmp/e2al15
 python3 learn/episodes/E2AL-015/_voice_v3.py
+python3 learn/episodes/E2AL-015/_voice_v5.py   # V5: TTS glitch in "goes" (line 45) replaced by the 28 Dec take
 # V3 gate: no voiced remnant / clipped onset next to an inserted silence
 python3 learn/tools/splice_edge_audit.py public/e2al015/voice.wav --words learn/episodes/E2AL-015/e2al015.fit.words.json
 python3 learn/episodes/E2AL-015/_gen-e2al015.py --voice e2al015/voice.wav --out /tmp/e2al15/props-v.json --meta /tmp/e2al15/meta.json > /dev/null

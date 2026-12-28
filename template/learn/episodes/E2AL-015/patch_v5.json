@@ -1,0 +1,14 @@
+{
+ "id": "E2AL-015-V5-patch",
+ "note": "E2AL-015 V5 (owner 28 Dec 2026): line 45 sentence 1 'The drive goes baseline.' had a TTS glitch in the 20 Dec patch take (the z of 'goes' cut, then 80 ms digital silence). ONE Nathaniel take of the whole line 45 (same tag as V3); only sentence 1 is used.",
+ "keys": [
+  45
+ ],
+ "lines": [
+  [
+   "tag:calm, clear coaching tone",
+   "The drive goes baseline. The corner stays home, the top slides behind, and the weak-side corner rises into the middle, behind his helper."
+  ]
+ ],
+ "flow": "lines"
+}
