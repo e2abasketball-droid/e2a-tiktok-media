@@ -1,0 +1,165 @@
+diff --git a/template/learn/episodes/E2AL-014/_audio.sh b/template/learn/episodes/E2AL-014/_audio.sh
+index e888d7c6..a6a4f7cd 100755
+--- a/template/learn/episodes/E2AL-014/_audio.sh
++++ b/template/learn/episodes/E2AL-014/_audio.sh
+@@ -13,6 +13,8 @@ python3 learn/tools/splice_edge_fix.py --voice public/e2al014/voice.wav --take p
+   --splice learn/episodes/E2AL-014/v3-splice.json --out /tmp/e2al14/voice.fixed.wav --report /tmp/e2al14/edge_fix.json
+ cp /tmp/e2al14/voice.fixed.wav public/e2al014/voice.wav
+ python3 learn/tools/splice_edge_audit.py public/e2al014/voice.wav --words learn/episodes/E2AL-014/e2al014.fit.words.json
++# V8 (owner 28 Dec, chapter-intro audit): spoken chapter titles at every card (one 148 cr patch take, _titles.py)
++python3 learn/episodes/E2AL-014/_titles.py public/e2al014/voice.wav
+ # V5 (owner 20 Dec): spoken sign-off on the end card, reused from E2A LEARN 001 (same narrator take, 0 cr)
+ python3 learn/episodes/E2AL-014/_outro.py public/e2al014/voice.wav
+ python3 learn/episodes/E2AL-014/_gen-e2al014.py --voice e2al014/voice.wav --out /tmp/e2al14/props-v.json --meta /tmp/e2al14/meta.json > /dev/null
+@@ -25,9 +27,12 @@ python3 -c "import json;w=json.load(open('learn/episodes/E2AL-014/e2al014.fit.wo
+ E2A_MIX_OVERRIDE='{"silenceBeforePayoff": 0}' python3 ../music/e2a_music.py --words /tmp/e2al14/music-words.json --story tactical --track ${E2AL_TRACK:-hiphop_a} \
+   --out public/e2al014/music.mp3 --duration $DUR --drop-at $CH2 --payoff-at $CH12 --history "" --no-duck \
+   --no-sfx --soft-edges --mix-json /tmp/e2al14/music-mix.json > /dev/null
++# V8: A-DROPOUT fix on the bed (sparse intro hits decay below -60 dBFS while the voice pauses), gate after the mix
++python3 learn/episodes/E2AL-014/_music_fill.py public/e2al014/music.mp3 public/e2al014/voice.wav learn/episodes/E2AL-014/e2al014.fit.words.json
+ python3 scripts/voice-dynamics.py --voice public/e2al014/voice.wav --words learn/episodes/E2AL-014/e2al014.fit.words.json \
+   --curve learn/episodes/E2AL-014/curve.json --out public/e2al014/voice.mix.wav --preserve --music-gain ${E2AL_MUSIC_DB:-2.0} \
+   --music public/e2al014/music.mp3 --mix-out public/e2al014/mix.wav --mix-lufs -14 --duration $DUR \
+   --report learn/episodes/E2AL-014/voice-dynamics.json
+ ffmpeg -v error -y -i public/e2al014/mix.wav -af "alimiter=limit=-2.0dB:level=disabled:attack=1:release=60:asc=1" -ar 48000 -c:a pcm_s24le public/e2al014/mix.final.wav
++python3 learn/episodes/E2AL-014/_dropout_gate.py public/e2al014/mix.final.wav learn/episodes/E2AL-014/e2al014.fit.words.json
+ echo "AUDIO $DUR"
+diff --git a/template/learn/episodes/E2AL-014/_gen-e2al014.py b/template/learn/episodes/E2AL-014/_gen-e2al014.py
+index 50e1a94d..1aed79ea 100644
+--- a/template/learn/episodes/E2AL-014/_gen-e2al014.py
++++ b/template/learn/episodes/E2AL-014/_gen-e2al014.py
+@@ -102,6 +102,12 @@ def build(words, voice, music=None):
+         assert len(hits) > n, (k, word, n)
+         return hits[n]
+ 
++    # V8 (owner 28 Dec): spoken chapter titles (_titles.py). The card and the chapter's first shot start at the title
++    # block (0.45 s before the title); the plays hold their first pose under the card until their word anchors, as before
++    TF = os.path.join(D, 'titles-fit.json')
++    TT = {t['chapter']: t for t in json.load(open(TF))['titles']} if os.path.exists(TF) and os.environ.get('E2AL14_TITLES', '1') == '1' else {}
++    CUT = lambda n, dflt: r3(TT[n]['at']) if n in TT else r3(dflt)
++
+     END = r3(words[-1]['end'] + 4.8)       # V5: end card 4.2 s (spoken sign-off 'E2A Learn. More than a game.', _outro.py)
+     shots, learn, SPEEDS = [], [], {}
+ 
+@@ -199,7 +205,7 @@ def build(words, voice, music=None):
+     # line 1: the 1-3-1 was built in 'The 1-3-1 Zone Defense' (SYS-11: cited by TITLE, the 'In lesson thirteen' inciso
+     # is cut from the voice), now we break it
+     t0 = cut['c1b']
+-    cut['ch2'] = r3(S(2) - 1.0)
++    cut['ch2'] = CUT(2, S(2) - 1.0)
+     t1 = cut['ch2']
+     p0 = c['p_corner_c'] + 0.9
+     add('01-break', t0, 'c2-shift', RM(t0, t1, [(t0, p0)] + run(t0 + 0.2, p0, min(c['p_lwing_c'] + 0.2, p0 + (t1 - t0 - 0.4)), 1.0)),
+@@ -248,7 +254,7 @@ def build(words, voice, music=None):
+     item('caption', tw['skip'], t1 + 0.1, text='EVERY SKIP PASS', sub='forces a long rotation')
+     # line 5: every weakness is a distance (the corner pass, the baseline defender runs)
+     t0 = cut['c2dist']
+-    cut['ch3'] = r3(S(6) - 1.0)
++    cut['ch3'] = CUT(3, S(6) - 1.0)
+     t1 = cut['ch3']
+     seg('02-distance', 'c2-shift', t0, t1, c['p_wing'] - 0.3, c['p_corner_c'] + 1.0, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [links(t0, t1), prev(DEF, c['p_corner'] - 0.05, c['p_corner_c'] + 1.0, W(5, 'Make') - 0.2, t1), ring('X5', W(5, 'run') - 0.2, t1, WHITE, 0.95, True)]
+@@ -283,7 +289,7 @@ def build(words, voice, music=None):
+     item('caption', W(7, 'And'), t1 + 0.1, text='TWO ON THE BASELINE', sub='corners or short corners')
+     # line 8: two threats for every defender
+     t0 = cut['c3threats']
+-    cut['ch4'] = r3(S(9) - 1.0)
++    cut['ch4'] = CUT(4, S(9) - 1.0)
+     t1 = cut['ch4']
+     g3 = m['c3-good']
+     seg('03-threats', 'c3-good', t0, t1, 1.1, g3['two_corners'] + 0.5, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+@@ -326,7 +332,7 @@ def build(words, voice, music=None):
+         pn=pins([('O5', 'OR THE HIGH POST', t0 + 0.1, t1, 'gold')]), lo=0.4)
+     # line 11: do not dribble at the chaser, move the ball between the guards (the whole action at game speed)
+     t0 = cut['c4move']
+-    cut['ch5'] = r3(S(12) - 1.0)
++    cut['ch5'] = CUT(5, S(12) - 1.0)
+     t1 = cut['ch5']
+     seg('04-move', 'c4-hp', t0, t1, 0.4, h4['shot_in'] + 0.4, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [links(t0, t1)] + passes('c4-hp', 0, 99, t0, t1, GOLD), g=W(11, 'Move') - 0.3, lo=0.6)
+@@ -403,7 +409,7 @@ def build(words, voice, music=None):
+     item('caption', W(14, 'Now'), W(14, 'If') - 0.1, text='OPEN: HIGH POST · WEAK-SIDE WING')
+     item('caption', W(14, 'If'), t1 + 0.1, text='MIDDLE DEFENDER SINKS · PASS TO THE HIGH POST')
+     t0 = cut['c5wskip']
+-    cut['ch6'] = r3(S(15) - 1.0)
++    cut['ch6'] = CUT(6, S(15) - 1.0)
+     t1 = cut['ch6']
+     cs = m['c5-wing-skip']
+     r0 = cs['wing_down'] + 0.1
+@@ -455,7 +461,7 @@ def build(words, voice, music=None):
+         pn=pins([('X5', 'STEPS TO THE BALL', t0 + 0.2, t0 + 1.3, 'white'), ('O5', 'DUMP-OFF', t0 + 1.3, t1, 'gold')]), hi=0.95)
+     item('caption', t0 + 0.05, t1, text='READ 2 · THE DUMP-OFF')
+     t0 = cut['c6kick']
+-    cut['ch7'] = r3(S(18) - 1.0)
++    cut['ch7'] = CUT(7, S(18) - 1.0)
+     t1 = cut['ch7']
+     ck = m['c6-kick']
+     seg('06-sc-kick', 'c6-kick', t0, t1, ck['p_kick'] - 0.6, ck['shot_in'] + 0.4, [key(t0, CAM_BASE), key(t1, CAM_BASE)],
+@@ -504,7 +510,7 @@ def build(words, voice, music=None):
+     item('caption', t0 + 0.05, t1, text='SHOOT OR ATTACK', sub='nobody comes')
+     # line 20: the middle defender denies it, flash when his head turns
+     t0 = cut['c7deny']
+-    cut['ch8'] = r3(S(21) - 1.0)
++    cut['ch8'] = CUT(8, S(21) - 1.0)
+     t1 = cut['ch8']
+     add('07-flash', t0, 'c7-stepup', RM(t0, t1, [(t0, 0.2), (W(20, 'head') + 0.3, cs['head'] + 0.05)] + run(W(20, 'flash') - 0.1, cs['flash'], cs['p_hp_c'] + 0.5, 0.45)),
+         [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.92))],
+@@ -536,7 +542,7 @@ def build(words, voice, music=None):
+     item('caption', W(22, 'Lob'), t1 + 0.1, text='LOB ONLY IF A DEFENDER BLOCKS THE LANE', sub='and only to a ready receiver', tone='white')
+     item('badge', W(22, 'over') - 0.3, t1, text='SKIP PASS · SLOW MOTION')
+     t0 = cut['c8run']
+-    cut['ch9'] = r3(S(24) - 1.0)
++    cut['ch9'] = CUT(9, S(24) - 1.0)
+     t1 = cut['ch9']
+     seg('08-longrun', 'c8-skip', t0, t1, sk['p_skip'] - 0.2, sk['shot_in'] + 0.4, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [prev(['X5'], sk['p_skip'] - 0.1, sk['p_skip_c'] + 0.4, W(23, 'longest') - 0.3, t1), ring('X5', W(23, 'baseline') - 0.2, t1, WHITE, 0.95, True),
+@@ -587,7 +593,7 @@ def build(words, voice, music=None):
+     item('badge', t0 + 0.05, t1, text='ESCAPE THE TRAP · SLOW MOTION')
+     # line 26: every trap leaves someone free (corner trap, three outlets)
+     t0 = cut['c9outlets']
+-    cut['ch10'] = r3(S(27) - 1.0)
++    cut['ch10'] = CUT(10, S(27) - 1.0)
+     t1 = cut['ch10']
+     add('09-outlets', t0, 'c9-cornertrap', RM(t0, t1, [(t0, ct['p_corner_c']), (W(26, 'Have') - 0.2, ct['trap'] + 0.3)]
+                                                + run(W(26, 'arrives') + 0.2, ct['trap'] + 0.3, ct['layup_in'] + 0.4, 0.8)),
+@@ -641,7 +647,7 @@ def build(words, voice, music=None):
+                                                           ('O4', 'SHOOT IT', W(29, 'shoot') - 0.1, t1, 'gold')]), hi=0.95)
+     item('caption', t0 + 0.05, t1, text='SHOOT IT', sub='he stops short')
+     t0 = cut['c10extra']
+-    cut['ch11'] = r3(S(30) - 1.0)
++    cut['ch11'] = CUT(11, S(30) - 1.0)
+     t1 = cut['ch11']
+     ce = m['c10-extra']
+     seg('10-extra', 'c10-extra', t0, t1, ce['p_corner_c'] - 0.3, ce['shot_in'] + 0.4, [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+@@ -683,7 +689,7 @@ def build(words, voice, music=None):
+         33: lambda a, b: [ring('O3', a + 0.1, b, GOLD, 0.95), ring('O4', a + 0.1, b, GOLD, 0.95)] + passes('c6-dump', m['c6-dump']['p_sc'] - 0.1, 99, a, b, GOLD),
+         34: lambda a, b: passes('c8-skip', 0, 99, a, b, GOLD),
+     }
+-    nxt = {k: (S(k + 1) - 0.2 if k < 34 else S(35) - 0.35) for k in range(30, 35)}
++    nxt = {k: (S(k + 1) - 0.2 if k < 34 else CUT(12, S(35) - 0.35)) for k in range(30, 35)}
+     cc = cut['ch11']
+     for k, mlabel, (mp, m0, m1), flabel, (fp, f0, f1) in MIS:
+         gf = r3(fix_word(k) - 0.15)
+@@ -692,7 +698,9 @@ def build(words, voice, music=None):
+         rt = fit_rate(a + 0.1, gf - 0.05, m0, m1, 0.5, 1.05)
+         add(f'11-m{k - 29}-wrong', a, mp, RM(a, gf, [(a, m0)] + run(a + 0.1, m0, m1, rt)), [key(a, CAM_MAIN), key(gf, CAM_MAIN)],
+             markers(a, gf) + MIS_OV[k](a, gf))
+-        item('verdict', a + 0.05, gf, kind='mistake', label=f'MISTAKE #{k - 29}', hold=1.4)
++        # V8: under the spoken 'Common mistakes.' the card is alone; MISTAKE #1 comes with its own words
++        va = r3(TT[11]['voice_onset'] - 0.15) if (k == 30 and 11 in TT) else a + 0.05
++        item('verdict', va, gf, kind='mistake', label=f'MISTAKE #{k - 29}', hold=1.4)
+         item('caption', a + 0.35, gf, text=mlabel, sub='incorrect', tone='red')
+         rt = fit_rate(gf + 0.1, t1 - 0.05, f0, f1, 0.5, 1.05)
+         add(f'11-m{k - 29}-right', gf, fp, RM(gf, t1, [(gf, f0)] + run(gf + 0.1, f0, f1, rt)), [key(gf, CAM_MAIN), key(t1, CAM_MAIN)],
+@@ -722,7 +730,10 @@ def build(words, voice, music=None):
+     # persistent layer (chapter tag from chapter 2 on: the intro card names the lesson)
+     chs = [cut['ch%d' % n] for n in range(1, NCH + 1)] + [cut['outro']]
+     for n in range(2, NCH):
+-        item('tag', chs[n - 1] + 2.0, chs[n] - 0.1, n=n, title=CHAPTERS[n - 1])
++        # V8: with a spoken title the card is longer; the tag keeps its place 1.0 s after the explanation starts (as in V7)
++        FIRST = {2: 2, 3: 6, 4: 9, 5: 12, 6: 15, 7: 18, 8: 21, 9: 24, 10: 27, 11: 30}
++        tag0 = S(FIRST[n]) + 1.0 if n in TT else chs[n - 1] + 2.0
++        item('tag', tag0, chs[n] - 0.1, n=n, title=CHAPTERS[n - 1])
+     item('legend2', cut['ch2'] + 0.3, cut['ch12'], off='OFFENSE 1–5', **{'def': '1-3-1 ZONE X1–X5'})
+     item('bug', W(0, 'Not') + 0.4, cut['outro'])
+     item('progress', W(0, 'Not'), cut['outro'], marks=[r3(x) for x in chs[1:NCH]], end=r3(cut['outro']))

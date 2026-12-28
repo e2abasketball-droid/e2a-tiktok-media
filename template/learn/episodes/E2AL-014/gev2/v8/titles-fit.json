@@ -1,0 +1,206 @@
+{
+ "source": "titles-v8.mp3 (flow ZmmZH17zWl62qJr76r2t, generation oow89A3beR5mbaO0JZOd)",
+ "lead": 0.45,
+ "pause": 1.0,
+ "added_s": 23.55,
+ "titles": [
+  {
+   "chapter": 2,
+   "line": 2,
+   "text": "Weaknesses of the one-three-one.",
+   "at": 18.002,
+   "start": 18.512,
+   "end": 20.262,
+   "next_word": 21.342,
+   "voice_onset": 21.302,
+   "pause_after": 1.04,
+   "old_card": 18.002,
+   "inserted_s": 2.34,
+   "gain_db": 1.13,
+   "take_s": [
+    0.19,
+    1.94
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 6,
+   "text": "Offensive positioning.",
+   "at": 57.982,
+   "start": 58.492,
+   "end": 59.792,
+   "next_word": 60.872,
+   "voice_onset": 60.822,
+   "pause_after": 1.03,
+   "old_card": 55.642,
+   "inserted_s": 1.89,
+   "gain_db": -0.9,
+   "take_s": [
+    2.5,
+    3.8
+   ]
+  },
+  {
+   "chapter": 4,
+   "line": 9,
+   "text": "The two-guard front.",
+   "at": 85.057,
+   "start": 85.567,
+   "end": 86.857,
+   "next_word": 87.937,
+   "voice_onset": 87.857,
+   "pause_after": 1.0,
+   "old_card": 80.827,
+   "inserted_s": 1.88,
+   "gain_db": -0.91,
+   "take_s": [
+    4.27,
+    5.56
+   ]
+  },
+  {
+   "chapter": 5,
+   "line": 12,
+   "text": "Attacking the corners.",
+   "at": 114.55,
+   "start": 115.06,
+   "end": 116.33,
+   "next_word": 117.41,
+   "voice_onset": 117.36,
+   "pause_after": 1.03,
+   "old_card": 108.44,
+   "inserted_s": 1.86,
+   "gain_db": 0.29,
+   "take_s": [
+    5.94,
+    7.21
+   ]
+  },
+  {
+   "chapter": 6,
+   "line": 15,
+   "text": "Baseline movement and short corner.",
+   "at": 170.42,
+   "start": 170.93,
+   "end": 172.9,
+   "next_word": 173.98,
+   "voice_onset": 173.91,
+   "pause_after": 1.01,
+   "old_card": 162.45,
+   "inserted_s": 2.56,
+   "gain_db": -1.83,
+   "take_s": [
+    7.65,
+    9.62
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 18,
+   "text": "Using the high post.",
+   "at": 205.154,
+   "start": 205.664,
+   "end": 207.014,
+   "next_word": 208.094,
+   "voice_onset": 208.084,
+   "pause_after": 1.07,
+   "old_card": 194.624,
+   "inserted_s": 1.94,
+   "gain_db": -0.88,
+   "take_s": [
+    10.1,
+    11.45
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 21,
+   "text": "Skip passes and ball reversal.",
+   "at": 242.601,
+   "start": 243.111,
+   "end": 245.101,
+   "next_word": 246.181,
+   "voice_onset": 246.101,
+   "pause_after": 1.0,
+   "old_card": 230.131,
+   "inserted_s": 2.58,
+   "gain_db": 0.97,
+   "take_s": [
+    11.85,
+    13.84
+   ]
+  },
+  {
+   "chapter": 9,
+   "line": 24,
+   "text": "Escaping traps.",
+   "at": 273.125,
+   "start": 273.635,
+   "end": 274.815,
+   "next_word": 275.895,
+   "voice_onset": 275.835,
+   "pause_after": 1.02,
+   "old_card": 258.075,
+   "inserted_s": 1.77,
+   "gain_db": 1.79,
+   "take_s": [
+    14.26,
+    15.44
+   ]
+  },
+  {
+   "chapter": 10,
+   "line": 27,
+   "text": "Attacking numerical advantages.",
+   "at": 313.645,
+   "start": 314.155,
+   "end": 316.135,
+   "next_word": 317.215,
+   "voice_onset": 317.195,
+   "pause_after": 1.06,
+   "old_card": 296.825,
+   "inserted_s": 2.57,
+   "gain_db": -0.3,
+   "take_s": [
+    15.81,
+    17.79
+   ]
+  },
+  {
+   "chapter": 11,
+   "line": 30,
+   "text": "Common mistakes.",
+   "at": 348.055,
+   "start": 348.565,
+   "end": 349.625,
+   "next_word": 350.785,
+   "voice_onset": 350.625,
+   "pause_after": 1.0,
+   "old_card": 328.665,
+   "inserted_s": 1.73,
+   "gain_db": -0.76,
+   "take_s": [
+    18.21,
+    19.27
+   ]
+  },
+  {
+   "chapter": 12,
+   "line": 35,
+   "text": "Key takeaways.",
+   "at": 409.035,
+   "start": 409.545,
+   "end": 410.545,
+   "next_word": 411.895,
+   "voice_onset": 411.545,
+   "pause_after": 1.0,
+   "old_card": 387.995,
+   "inserted_s": 2.43,
+   "gain_db": 0.72,
+   "take_s": [
+    19.64,
+    20.64
+   ]
+  }
+ ]
+}

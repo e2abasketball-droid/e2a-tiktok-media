@@ -1,0 +1,236 @@
+[
+{
+"text": "[calm,",
+"type": "word",
+"start": 0.0,
+"end": 0.067
+},
+{
+"text": "clear",
+"type": "word",
+"start": 0.08,
+"end": 0.1
+},
+{
+"text": "coaching",
+"type": "word",
+"start": 0.12,
+"end": 0.16
+},
+{
+"text": "tone]",
+"type": "word",
+"start": 0.18,
+"end": 0.22
+},
+{
+"text": "Weaknesses",
+"type": "word",
+"start": 0.24,
+"end": 0.88
+},
+{
+"text": "of",
+"type": "word",
+"start": 0.92,
+"end": 0.96
+},
+{
+"text": "the",
+"type": "word",
+"start": 1.04,
+"end": 1.12
+},
+{
+"text": "one-three-one.",
+"type": "word",
+"start": 1.2,
+"end": 2.16
+},
+{
+"text": "Offensive",
+"type": "word",
+"start": 2.48,
+"end": 3.04
+},
+{
+"text": "positioning.",
+"type": "word",
+"start": 3.12,
+"end": 4.0
+},
+{
+"text": "The",
+"type": "word",
+"start": 4.24,
+"end": 4.4
+},
+{
+"text": "two-guard",
+"type": "word",
+"start": 4.48,
+"end": 5.04
+},
+{
+"text": "front.",
+"type": "word",
+"start": 5.12,
+"end": 5.72
+},
+{
+"text": "Attacking",
+"type": "word",
+"start": 5.92,
+"end": 6.4
+},
+{
+"text": "the",
+"type": "word",
+"start": 6.48,
+"end": 6.56
+},
+{
+"text": "corners.",
+"type": "word",
+"start": 6.64,
+"end": 7.6
+},
+{
+"text": "Baseline",
+"type": "word",
+"start": 7.68,
+"end": 8.08
+},
+{
+"text": "movement",
+"type": "word",
+"start": 8.16,
+"end": 8.64
+},
+{
+"text": "and",
+"type": "word",
+"start": 8.72,
+"end": 8.8
+},
+{
+"text": "short",
+"type": "word",
+"start": 8.88,
+"end": 9.12
+},
+{
+"text": "corner.",
+"type": "word",
+"start": 9.2,
+"end": 10.0
+},
+{
+"text": "Using",
+"type": "word",
+"start": 10.16,
+"end": 10.48
+},
+{
+"text": "the",
+"type": "word",
+"start": 10.56,
+"end": 10.64
+},
+{
+"text": "high",
+"type": "word",
+"start": 10.76,
+"end": 10.88
+},
+{
+"text": "post.",
+"type": "word",
+"start": 10.96,
+"end": 11.76
+},
+{
+"text": "Skip",
+"type": "word",
+"start": 11.92,
+"end": 12.16
+},
+{
+"text": "passes",
+"type": "word",
+"start": 12.24,
+"end": 12.72
+},
+{
+"text": "and",
+"type": "word",
+"start": 12.8,
+"end": 12.96
+},
+{
+"text": "ball",
+"type": "word",
+"start": 13.04,
+"end": 13.2
+},
+{
+"text": "reversal.",
+"type": "word",
+"start": 13.28,
+"end": 14.0
+},
+{
+"text": "Escaping",
+"type": "word",
+"start": 14.24,
+"end": 14.8
+},
+{
+"text": "traps.",
+"type": "word",
+"start": 14.88,
+"end": 15.68
+},
+{
+"text": "Attacking",
+"type": "word",
+"start": 15.84,
+"end": 16.32
+},
+{
+"text": "numerical",
+"type": "word",
+"start": 16.4,
+"end": 16.96
+},
+{
+"text": "advantages.",
+"type": "word",
+"start": 17.08,
+"end": 18.08
+},
+{
+"text": "Common",
+"type": "word",
+"start": 18.24,
+"end": 18.48
+},
+{
+"text": "mistakes.",
+"type": "word",
+"start": 18.56,
+"end": 19.52
+},
+{
+"text": "Key",
+"type": "word",
+"start": 19.68,
+"end": 19.84
+},
+{
+"text": "takeaways.",
+"type": "word",
+"start": 19.92,
+"end": 20.88
+}
+]
