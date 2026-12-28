@@ -49,7 +49,7 @@ def master_time(ep, key, f):
 
 
 def gate_episode(ep_dir, props_path=None, public=None, audio=False, loudness=False):
-    props_path = props_path or os.path.join(ep_dir, 'props.json')
+    props_path = props_path or find_props(ep_dir)
     ep = Episode(load(props_path), name=os.path.basename(os.path.normpath(ep_dir)))
     ctx_path = os.path.join(ep_dir, 'rules_context.json')
     ctx = Context(load(ctx_path) if os.path.exists(ctx_path) else {})
@@ -72,6 +72,15 @@ def gate_episode(ep_dir, props_path=None, public=None, audio=False, loudness=Fal
     findings += efs
     findings += legacy_qa(ep, ctx)
     return ep, ctx, findings, os.path.exists(ctx_path)
+
+
+def find_props(ep_dir):
+    """props.json, or the episode's single <id>.props.json (older Learn folders, e.g. E2AL-001/e2al001.props.json)"""
+    p = os.path.join(ep_dir, 'props.json')
+    if os.path.exists(p):
+        return p
+    alt = sorted(f for f in os.listdir(ep_dir) if f.endswith('.props.json')) if os.path.isdir(ep_dir) else []
+    return os.path.join(ep_dir, alt[0]) if len(alt) == 1 else p
 
 
 def legacy_qa(ep, ctx):
@@ -180,7 +189,7 @@ def main(argv=None):
     ep, ctx, findings, has_ctx = gate_episode(a.dir, a.props, a.public, a.audio, a.loudness)
     verdict, seen, open_, block = summarize(findings, on_screen_only=not a.all)
     unseen = len(findings) - len(seen)
-    extra = {'episode': ep.name, 'props': a.props or os.path.join(a.dir, 'props.json'), 'plays checked': len({s.get('play') for s in ep.shots} & set(ep.plays)),
+    extra = {'episode': ep.name, 'props': a.props or find_props(a.dir), 'plays checked': len({s.get('play') for s in ep.shots} & set(ep.plays)),
              'scene context': 'rules_context.json' if has_ctx else 'none (no documented exceptions)',
              'findings on screen': len(seen), 'open': len(open_), 'blocking': len(block),
              'off-screen play time (not counted)': unseen, 'audio file checked': bool(a.audio)}

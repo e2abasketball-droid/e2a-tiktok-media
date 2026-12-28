@@ -9,6 +9,8 @@ import os
 import sys
 import tempfile
 
+import pytest
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..')))
 
@@ -445,3 +447,23 @@ def test_new_episode_help_creates_nothing():
     import subprocess
     r = subprocess.run([sys.executable, os.path.join(REPO, 'tools/learn_rules/new_episode.py'), '--help'], capture_output=True, text=True)
     assert r.returncode == 0 and not os.path.exists(os.path.join(REPO, 'template/learn/episodes/--help'))
+
+
+def test_gate_finds_older_props_name(tmp_path):
+    """older Learn folders keep <id>.props.json (E2AL-001 on main): the gate must find it without --props"""
+    d = tmp_path / 'E2AL-OLD'
+    d.mkdir()
+    (d / 'e2alold.props.json').write_text(json.dumps({'episode': {'shots': [], 'words': [], 'plays': {}}, 'learn': []}))
+    assert G.find_props(str(d)).endswith('e2alold.props.json')
+
+
+def test_gate_runs_on_a_real_library_episode(tmp_path):
+    """whatever real Learn episode this checkout has (N01 on yavgx0, E2AL-001 on main): the gate runs and reports"""
+    for cand in (N01, os.path.join(REPO, 'template/learn/episodes/E2AL-001')):
+        p = G.find_props(cand)
+        if os.path.exists(p):
+            rc = G.main(['episode', cand, '--props', p, '--out', str(tmp_path)])
+            rep = json.loads((tmp_path / 'rules_report.json').read_text())
+            assert rc in (0, 2) and rep['findings'] is not None and (tmp_path / 'RULES_REPORT.md').exists()
+            return
+    pytest.skip('no real Learn episode in this checkout')
