@@ -318,8 +318,7 @@ def build(words, voice, music=None):
          std('broken-good', a, b) + [{'type': 'glow', 'hoop': True, 'at': [0.0, 1.575], 'r': 2.2, 'color': GOLD, 'from': W(26, 'Basket') - 0.2, 'to': b},
                                      ring('X4', a + 0.3, b, GOLD, 1.0, True), ring('X5', W(26, 'Basket') - 0.2, b, GOLD, 0.95)],
          [pin('X4', 'FIRST BACK', a + 0.3, g4, 'gold'), pin('X4', 'STOPS THE BALL', g4, b, 'gold'), pin('X5', 'BASKET', W(26, 'Basket') - 0.2, b, 'white', 22),
-          pin('X1', 'SPRINT BACK', W(26, 'Talk') - 0.2, b, 'white', 22), pin('X2', 'SPRINT BACK', W(26, 'Talk') - 0.2, b, 'white', 22),
-          pin('X3', 'SPRINT BACK', W(26, 'Talk') - 0.2, b, 'white', 22)])
+          pin('X2', 'SPRINT BACK', W(26, 'Talk') - 0.2, b, 'white', 22)])   # one pin (three overlapped the panel: text overload)
     item('point', S(26) - 0.1, b + 0.1, side='left', heading='Sprint back', items=[
         {'text': '1 · The basket', 'at': r3(W(26, 'Basket'))}, {'text': '2 · The ball', 'at': r3(W(26, 'ball'))},
         {'text': '3 · The most dangerous player', 'at': r3(W(26, 'dangerous') - 0.3)}, {'text': 'Talk · match up · recover', 'at': r3(W(26, 'Talk')), 'tone': 'white'}])

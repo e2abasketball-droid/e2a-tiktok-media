@@ -40,7 +40,7 @@
  },
  "e2al5-back": {
   "title": "Situation 1: pass back to the inbounder",
-  "duration": 9.509,
+  "duration": 9.429,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
@@ -50,7 +50,7 @@
    "back": 3.149,
    "back_c": 3.911,
    "flip": 4.911,
-   "end": 9.509
+   "end": 9.429
   },
   "flags": {}
  },
@@ -119,7 +119,7 @@
  },
  "e2al5-broken-good": {
   "title": "Press broken: sprint back, basket first, stop the ball",
-  "duration": 11.307,
+  "duration": 11.28,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
@@ -132,7 +132,7 @@
    "kick_c": 7.28,
    "d4_stop": 5.697,
    "x2_in": 8.48,
-   "end": 11.307
+   "end": 11.28
   },
   "flags": {}
  },
@@ -276,9 +276,9 @@
    "long": 2.999,
    "long_c": 4.194,
    "behind": 1.849,
-   "layup": 5.112,
-   "layup_in": 5.512,
-   "gather": 4.514,
+   "layup": 5.129,
+   "layup_in": 5.529,
+   "gather": 4.531,
    "end": 7.291
   },
   "flags": {

@@ -159,6 +159,7 @@ c2 = p.pass_('O4', 'O2', t2, style='chest')
 FL_O3, FL_O1, FL_BALL = (-5.1, 19.4), (-0.3, 21.0), (-5.7, 25.3)
 mv(p, 'O3', t2 - 0.4, [(-1.0, 18.4), FL_O3], 'run', tag='refills the line')
 mv(p, 'O1', t2 + 0.2, [(1.6, 21.9), FL_O1], 'cut', tag='flash middle')
+mv(p, 'O4', t2 + 0.4, [(2.2, 24.0)], 'jog', tag='V7: reversal outlet away from the trap (no frozen inbounder)')
 END_BACK = r3(c2 + 2.6)
 FLIP = r3(t2 + 0.1)
 
@@ -169,7 +170,7 @@ def back_fn(tt):
         return back_spots(ball, offense_at(p, tt, but=('O4',)), side=1)
     sp = press_spots('CORNER', -1)
     sp.update({'X3': (-4.75, 24.95), 'X1': (-5.25, 24.4),                     # the nearest trapper takes the inside
-               'X4': deny_at(p.pos('O3', tt), FL_BALL, 0.9, 0.2), 'X2': deny_at(p.pos('O1', tt), FL_BALL, 1.05)})
+               'X4': deny_at(p.pos('O3', tt), FL_BALL, 1.3, 0.2), 'X2': deny_at(p.pos('O1', tt), FL_BALL, 1.4)})  # V7: 1.3-1.4 m (gate: bodies overlapped on the cuts)
     return sp
 
 
@@ -198,12 +199,15 @@ def sideline(pid, title, steal=True):
     p.event('cross', r3(cs + 0.95), player='O3')
     p.move('O2', cs + 0.9, [(0.0, 15.4)], 'jog', tag='middle outlet')
     p.move('O1', cs + 1.0, [(3.4, 17.2)], 'jog')
+    # V7: the others keep working for an outlet while O3 is trapped (gate: they stood still 2 s)
+    mv(p, 'O4', d1 + 0.2, [(0.6, 19.8)], 'jog', tag='outlet behind')
+    mv(p, 'O5', d1 + 0.3, [(2.4, 9.0)], 'jog', tag='slides under, stays an outlet')
     ts = r3(d1 + 1.5)
     t_end = ts if steal else r3(d1 + 2.2)
 
     def side_fn(tt):
         o3, o5, ball = p.pos('O3', tt), p.pos('O5', tt), ball_at(p, tt)
-        return {'X4': (o3[0] - 0.45, o3[1] - 1.1),                 # in front, inside shoulder: cuts the line off
+        return {'X4': (o3[0] - 0.6, o3[1] - 1.3),                  # in front, inside shoulder: cuts the line off
                 'X2': (o3[0] - 1.05, o3[1] + 0.2),                 # chases, inside: knee to knee with D4 at the trap
                 'X1': deny_at(p.pos('O2', tt), ball, 1.0),         # the middle outlet
                 'X3': lane_deny(o5, ball, 0.35, 1.8, 0.3),         # inside the pass ahead
@@ -304,6 +308,8 @@ def skip(pid, title, silent=False):
     if silent:
         p.move('X2', t + 0.3, [(4.6, 23.4)], 'adjust', tag='ball watching')
     p.move('O5', t + 0.4, [(-1.6, 12.2)], 'jog')
+    if not silent:   # V7: the inbounder moves into the reversal spot away from the new trap (no frozen player)
+        p.move('O4', t + 0.5, [(2.4, 24.2)], 'jog', tag='reversal outlet')
     p.mark('skip', t)
     p.mark('skip_c', ck)
     if silent:
@@ -407,6 +413,8 @@ def broken_good(pid, title):
     back; 2 D4 stops the ball; 3 D5 protects the basket; 4 the three attackers fill the lanes (O3 ball middle, O2 right,
     O5 left); 5 D2, D3, D1 sprint back behind D4; 6 O1 and O4 join as trailers; 7 the defense ends matched up."""
     p = setup(pid, title, off={'O5': (-3.4, 15.0), 'O2': (2.6, 21.4)}, deff={'X5': (-1.0, 10.6)})
+    p.move('O5', 0.7, [(-3.7, 14.3)], 'jog', tag='sneaks deeper (D5 retreats with him)')
+    p.move('O2', 0.9, [(3.0, 21.9)], 'jog', tag='shapes up')
     p.move('O1', 0.5, [(4.4, 24.6), BALL_CORNER], 'cut', tag='to the corner')
     p.move('X2', 0.62, [press_spots('CORNER')['X2']], 'run')
     c = p.inbound('O4', 'O1', 1.15, style='bounce', step_in=(0.9, 26.9))
@@ -418,16 +426,17 @@ def broken_good(pid, title):
     t = p.marks['beat']                               # the real release (the catch is secured first)
     p.mark('broken', t)
     # the lanes: O2 right, O5 left (from a deeper start), O3 brings the ball to the middle and is stopped by D4
-    p.move('O2', t + 0.05, [(3.8, 17.6), (4.8, 10.6), (4.9, 6.9)], 'sprint', vmax=5.9, tag='right lane')
-    p.move('O5', t + 0.1, [(-4.3, 11.2), (-4.7, 6.8)], 'run', vmax=5.4, tag='left lane')
+    p.move('O2', t + 0.05, [(3.0, 17.8), (4.7, 10.6), (4.9, 6.9)], 'sprint', vmax=5.9, tag='right lane')
+    p.move('O5', t + 0.1, [(-4.3, 11.2), (-4.7, 6.8)], 'run', vmax=4.5, tag='left lane')
     d = p.dribble('O3', r3(cs + 0.2), r3(cs + 1.85), [(4.0, 14.0), (2.3, 11.7), (1.4, 10.9)], 'run', mark='attack')
     tk = r3(d + 0.25)
     ck = p.pass_('O3', 'O2', tk, style='chest', mark='kick')
     p.act('O2', {'type': 'face', 'face': 'rim', 'from': r3(ck + 0.1), 'to': r3(ck + 3.0)})
     mv(p, 'O3', tk + 0.3, [(0.9, 11.8)], 'jog', tag='spaces after the pass')
+    mv(p, 'O5', d, [(-5.9, 3.2)], 'jog', tag='left corner, spacing')
     # the trailers join progressively
-    mv(p, 'O1', t + 0.35, [(4.7, 20.4), (3.3, 13.6)], 'run', vmax=4.6, tag='trailer')
-    mv(p, 'O4', t + 1.1, [(0.2, 23.0), (-1.4, 15.8)], 'run', vmax=4.4, tag='trailer')
+    mv(p, 'O1', t + 0.35, [(4.7, 20.4), (3.6, 14.6), (2.9, 12.2)], 'run', vmax=3.7, tag='trailer')
+    mv(p, 'O4', t + 1.1, [(0.2, 23.0), (-1.6, 16.6), (-2.6, 13.4)], 'run', vmax=3.6, tag='trailer')
     END = r3(ck + 3.0)
     X2_IN = r3(ck + 1.2)          # D2 arrives on O2: D5 goes back to the basket
 
@@ -437,13 +446,15 @@ def broken_good(pid, title):
         if tt < t:                                    # still a press: D5 deeper than O5, retreating with him
             return {'X5': toward(o5, RIM_C, 2.8)}
         if tt < tk + 0.15:                            # 3 v 2: D4 stops the ball, D5 the basket, the rest sprint back
-            return {'X4': toward(o3, RIM_C, 1.6), 'X5': (ball[0] * 0.25, 4.2), 'X2': toward(o2, RIM_C, 1.3),
-                    'X3': toward(o5, RIM_C, 1.3), 'X1': toward(ball, RIM_C, 3.2)}
-        if tt < X2_IN:                                # the kick: D5 shows and contains, D4 drops to the basket
-            return {'X4': (0.7, 3.8), 'X5': toward(o2, RIM_C, 1.7), 'X2': toward(o2, RIM_C, 1.2),
-                    'X3': toward(o5, RIM_C, 1.3), 'X1': toward(o3, RIM_C, 1.4)}
-        return {'X4': toward(o1, RIM_C, 1.5), 'X5': toward(RIM_C, ball, 1.9), 'X2': toward(o2, RIM_C, 1.2),   # matched up
-                'X3': toward(o5, RIM_C, 1.3), 'X1': toward(o3, RIM_C, 1.4)}
+            # D1 runs with his own man (the trailer O1), basket side; D2 sprints back through the middle lane to the
+            # basket (not down O1's lane: the gate saw bodies overlapping there)
+            return {'X4': toward(o3, RIM_C, 1.6), 'X5': (ball[0] * 0.25, 4.2), 'X2': (1.6, max(5.0, ball[1] - 2.5)),
+                    'X3': toward(o5, RIM_C, 1.3), 'X1': (o1[0] - 1.4, o1[1] - 0.2)}
+        if tt < X2_IN:                                # the kick: D5 shows and contains, D4 sinks to the middle, D2 arrives high
+            return {'X4': toward(o3, RIM_C, 3.2), 'X5': toward(o2, RIM_C, 1.7), 'X2': (o2[0] - 0.9, o2[1] + 1.4),
+                    'X3': toward(o5, RIM_C, 1.3), 'X1': (o1[0] - 1.4, o1[1] - 0.2)}
+        return {'X4': toward(o3, RIM_C, 1.5), 'X5': toward(RIM_C, ball, 1.9), 'X2': toward(o2, RIM_C, 1.2),   # matched up
+                'X3': toward(o5, RIM_C, 1.3), 'X1': (o1[0] - 1.0, o1[1] - 1.1)}
 
     follow(p, 'X5', lambda tt: fn(tt)['X5'], 0.6, END, vmax=5.4, settle=0.6, tag='V7 safety: with O5, then the basket')
     # D4 reacts first and fastest (closest to the ball, already facing it); the trappers and D3 turn and sprint later
@@ -568,6 +579,7 @@ def safety_high(pid, title):
     # catch = gather, two steps, finish. The bake flagged travels when the run stopped at the catch, when he caught too
     # far out with no dribble, and when a pocket-then-dribble at full speed took two landings.
     p.secure_catch = 1
+    p.move('O5', 0.6, [(-2.6, 15.3)], 'jog', tag='drifts away from the ball, level with D5')
     p.move('O5', t - 1.15, [(-1.6, 11.6), (0.0, 7.0), (0.3, 1.9)], 'sprint', vmax=6.2, tag='behind the safety')
     cl = p.lob('O1', 'O5', t, arc=4.8, over_trap=['X1', 'X2'], lead=True)
     t = p.marks.get('long', t) if 'long' in p.marks else t
@@ -581,6 +593,8 @@ def safety_high(pid, title):
     p.flags['mistake'] = 'safety too high'
     p.move('O3', t + 0.2, [(6.4, 16.2)], 'run')
     p.move('O2', t + 0.5, [(-1.6, 18.0)], 'run')
+    p.move('O1', t + 0.4, [(3.6, 20.6)], 'jog', tag='follows his pass')
+    p.move('O4', t + 0.6, [(0.4, 21.0)], 'jog', tag='follows the play')
     mk = p.layup('O5', cl)
     return reg(p, end=r3(mk + 1.0))
 
