@@ -150,7 +150,7 @@ def build(words, voice, music=None):
     a, b = b, r3(S(12) - 0.15)
     clip('03-wrong', a, b, 'deny-bad', [(a, 0.2), (W(11, 'catches'), 1.6), (b, 4.9)], [key(a, C['BACK']), key(b, C['BACK'])],
          std('deny-bad', a, b, color=GOLD) + [ring('X2', W(11, 'wing'), b, RED, 1.0), space(1.0, 22.2, W(11, 'middle') - 0.1, b, 1.5, 1.2, color=RED)],
-         [pin('X2', 'PLAYS BEHIND', W(11, 'wing'), W(11, 'receiver') - 0.1, 'red'), pin('O3', 'CATCH IN THE MIDDLE', W(11, 'middle'), b, 'red')])
+         [pin('X2', 'PLAYS BEHIND', W(11, 'wing'), W(11, 'receiver') - 0.1, 'red'), pin('O1', 'CATCH IN THE MIDDLE', W(11, 'middle'), b, 'red')])   # V7 (owner 1:50): the receiver who really has the ball
     item('badge', S(11), b, text='INCORRECT', tone='red')
     item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is in trouble: sprint back below the ball', tone='red')
     a, b = b, ch_at(13)
@@ -278,6 +278,16 @@ def build(words, voice, music=None):
                   pin('X2', 'SPRINT BACK', wt, b, 'white', 22), pin('X5', 'BASKET', W(22, 'protects') - 0.1, b, 'white', 22)]
             clip(f'06-s{i + 1}', a, b, play, anchors, cams, ov,
                  sc + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])
+        elif k == 20:
+            # V7 (owner, rotation 1): first the BACK rule on the ball back up top (D1 on the ball, D2 / D3 in the gaps
+            # between sideline and middle), then the flip frozen with its CORNER jobs (trap D1 + D3)
+            g_of = lambda pt: r3(g_pass + (pt - m[m0]) / (pf - m[m0]) * (g_fz - g_pass))
+            gb0, gb1 = g_of(m['back_c'] + 0.25), g_of(m['flip'] + 0.2)
+            sc = [pin('X1', 'BALL', gb0, gb1, 'gold'), pin('X2', 'GAP · NEXT PASS', gb0, gb1, 'white', 22),
+                  pin('X3', 'GAP · NEXT PASS', gb0, gb1, 'white', 22), pin('X4', 'MIDDLE', gb0, gb1, 'white', 22)]
+            clip(f'06-s{i + 1}', a, b, play, [(a, p0), (g_pass, m[m0]), (g_fz, pf), (b, pf + 0.0001)], cams,
+                 std(play, a, b) + [ring('X1', gb0, gb1, GOLD, 1.0, True)] + [ring(x, g_fz - 1.2, b, GOLD, 0.95) for x in DEF],
+                 sc + job_pins('CORNER', -1, g_fz - 1.2, b) + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])
         else:
             clip(f'06-s{i + 1}', a, b, play, [(a, p0), (g_pass, m[m0]), (g_fz, pf), (b, pf + 0.0001)], cams,
                  std(play, a, b) + [ring(x, g_fz - 1.2, b, GOLD, 0.95) for x in DEF],
@@ -296,20 +306,31 @@ def build(words, voice, music=None):
     card(7, 25, CHAPTERS[6], 'Sprint back · basket first')
     a, b = cut['ch7'], r3(S(26) - 0.15)
     mb = M['broken-good']
-    clip('07-beat', a, b, 'broken-good', [(a, 1.2), (W(25, 'past'), mb['beat_c']), (b, mb['attack'] + 0.8)], [key(a, C['FULL']), key(b, C['FULL'])],
+    B_END = mb['beat_c'] + 0.4                     # V7: the sprint back starts in the next clip (D4 first)
+    clip('07-beat', a, b, 'broken-good', [(a, 1.2), (W(25, 'past'), mb['beat_c']), (b, B_END)], [key(a, C['FULL']), key(b, C['FULL'])],
          std('broken-good', a, b) + [line([(-7.5, 14.0), (7.5, 14.0)], W(25, 'over') - 0.3, b, RED)])
     item('caption', W(25, 'If'), W(25, 'Once') - 0.1, text='STOPPED OR GOING BACK?', sub='keep pressing', tone='white')
     item('caption', W(25, 'Once'), b, text='PAST THE TRAP AND MOVING FORWARD', sub='the press is over', tone='red')
     a, b = b, r3(S(27) - 0.15)
-    clip('07-back', a, b, 'broken-good', [(a, mb['attack'] + 0.8), (b, mb['kick'])], [key(a, C['FULL']), key(b, C['FRONT_L'])],
-         std('broken-good', a, b) + [{'type': 'glow', 'hoop': True, 'at': [0.0, 1.575], 'r': 2.2, 'color': GOLD, 'from': W(26, 'Basket') - 0.2, 'to': b}])
+    # V7 (owner items 6 + 8): D4, the closest presser, is the FIRST back and stops the ball; D5 already owns the basket
+    g4 = r3(a + (mb['d4_stop'] - B_END) / (mb['kick'] - B_END) * (b - a))
+    clip('07-back', a, b, 'broken-good', [(a, B_END), (b, mb['kick'])], [key(a, C['FULL']), key(b, C['FRONT_L'])],
+         std('broken-good', a, b) + [{'type': 'glow', 'hoop': True, 'at': [0.0, 1.575], 'r': 2.2, 'color': GOLD, 'from': W(26, 'Basket') - 0.2, 'to': b},
+                                     ring('X4', a + 0.3, b, GOLD, 1.0, True), ring('X5', W(26, 'Basket') - 0.2, b, GOLD, 0.95)],
+         [pin('X4', 'FIRST BACK', a + 0.3, g4, 'gold'), pin('X4', 'STOPS THE BALL', g4, b, 'gold'), pin('X5', 'BASKET', W(26, 'Basket') - 0.2, b, 'white', 22),
+          pin('X1', 'SPRINT BACK', W(26, 'Talk') - 0.2, b, 'white', 22), pin('X2', 'SPRINT BACK', W(26, 'Talk') - 0.2, b, 'white', 22),
+          pin('X3', 'SPRINT BACK', W(26, 'Talk') - 0.2, b, 'white', 22)])
     item('point', S(26) - 0.1, b + 0.1, side='left', heading='Sprint back', items=[
         {'text': '1 · The basket', 'at': r3(W(26, 'Basket'))}, {'text': '2 · The ball', 'at': r3(W(26, 'ball'))},
         {'text': '3 · The most dangerous player', 'at': r3(W(26, 'dangerous') - 0.3)}, {'text': 'Talk · match up · recover', 'at': r3(W(26, 'Talk')), 'tone': 'white'}])
     a, b = b, r3(S(28) - 0.15)
-    clip('07-3v2', a, b, 'broken-good', [(a, mb['kick'] - 0.8), (b, DUR['broken-good'])], [key(a, C['FRONT']), key(b, C['FRONT'])],
+    # V7: the 3 v 2 from D4's stop to the team matched up: D5 shows on the kick and goes back when D2 arrives
+    p3a = mb['d4_stop'] - 0.4
+    g_of7 = lambda pt: r3(a + (pt - p3a) / (DUR['broken-good'] - p3a) * (b - a))
+    clip('07-3v2', a, b, 'broken-good', [(a, p3a), (b, DUR['broken-good'])], [key(a, C['FRONT']), key(b, C['FRONT'])],
          std('broken-good', a, b) + [ring('X5', W(27, 'D', 0), b, GOLD, 1.0, True), ring('X4', W(27, 'D', 1), b, GOLD, 1.0, True)],
-         [pin('X5', 'BASKET', W(27, 'D', 0), W(27, 'D', 1) - 0.1, 'gold'), pin('X4', 'STOPS THE BALL', W(27, 'D', 1), b, 'gold')], maxv=0.7)
+         [pin('X5', 'BASKET', W(27, 'D', 0), W(27, 'D', 1) - 0.1, 'gold'), pin('X4', 'STOPS THE BALL', W(27, 'D', 1), g_of7(mb['kick']), 'gold'),
+          pin('X5', 'TAKES THE PASS', g_of7(mb['kick_c']), g_of7(mb['x2_in']), 'gold'), pin('X2', 'HELP ARRIVES', g_of7(mb['x2_in']) - 0.3, b, 'white', 22)], maxv=0.8)
     item('caption', S(27), b, text='3 v 2: STOP THE BALL · PROTECT THE BASKET', sub='delay until help arrives')
     a, b = b, ch_at(29)
     cut['ch8'] = b
@@ -345,7 +366,7 @@ def build(words, voice, music=None):
         'early-bad': lambda a, b: [pin('X1', 'LEAVES TOO EARLY', a, b, 'red')],
         'angle-bad': lambda a, b: [pin('X2', 'FLAT ANGLE', a, b, 'red')],
         'gamble-bad': lambda a, b: [pin('X4', 'JUMPS THE LANE', a, b, 'red')],
-        'safety-bad': lambda a, b: [pin('X5', 'TOO HIGH', a, b, 'red')],
+        'safety-bad': lambda a, b: [pin('X5', 'TOO HIGH', a - 0.3, b, 'red'), pin('O5', 'ALL ALONE', b - 1.3, b, 'red')],
         'foul-bad': lambda a, b: [pin('X1', 'REACHES IN', a, b, 'red')],
         'silent-bad': lambda a, b: [pin('O3', 'OPEN IN THE MIDDLE', a + 1.2, b, 'red')]}
     for i, (k, bad, be, txt, good, ge, fix, rg, cm) in enumerate(MI):
@@ -358,9 +379,13 @@ def build(words, voice, music=None):
         gc = r3(L[k][jf]['start'] - 0.2)
         bs = max(0.0, be - (gc - a))
         gs = max(0.0, ge - (b - gc))
+        if bad == 'safety-bad':     # V7 (owner, mistake 8 rebuilt): from O5 behind the high safety to the lone layup
+            ms = M['safety-bad']
+            be = ms['layup']
+            bs = max(ms['behind'] + 0.3, be - 1.1 * (gc - a))
         clip(f'08-m{i + 1}-bad', a, gc, bad, [(a, bs), (gc, be)], [key(a, C[cm]), key(gc, C[cm])],
              std(bad, a, gc, color=GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg] + XB.get(bad, lambda a, b: [])(S(k) + 0.3, gc),
-             XP.get(bad, lambda a, b: [])(S(k) + 0.3, gc))
+             XP.get(bad, lambda a, b: [])(S(k) + 0.3, gc), maxv=(1.3 if bad == 'safety-bad' else 1.0))
         clip(f'08-m{i + 1}-good', gc, b, good, [(gc, gs), (b, ge)], [key(gc, C[cm]), key(b, C[cm])],
              std(good, gc, b) + [ring(p, gc + 0.1, b, GOLD, 1.0) for p in rg])
         va = max(a, S(k) - 0.2)

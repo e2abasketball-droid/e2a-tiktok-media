@@ -40,7 +40,7 @@
  },
  "e2al5-back": {
   "title": "Situation 1: pass back to the inbounder",
-  "duration": 8.378,
+  "duration": 9.509,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
@@ -50,13 +50,13 @@
    "back": 3.149,
    "back_c": 3.911,
    "flip": 4.911,
-   "end": 8.378
+   "end": 9.509
   },
   "flags": {}
  },
  "e2al5-sideline": {
   "title": "Situation 2: pass up the sideline, second trap after crossing, deflection",
-  "duration": 11.004,
+  "duration": 11.001,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
@@ -67,39 +67,39 @@
    "side": 3.149,
    "side_c": 4.327,
    "deflect": 7.458,
-   "deflect_c": 8.204,
-   "end": 11.004
+   "deflect_c": 8.201,
+   "end": 11.001
   },
   "flags": {}
  },
  "e2al5-middle": {
   "title": "Situation 3: pass to the middle (D3 jumps, D4 recovers and takes over, D3 back)",
-  "duration": 8.371,
+  "duration": 8.804,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
    "inbound_c": 1.899,
    "trap": 1.899,
    "middle": 3.149,
-   "middle_c": 4.269,
+   "middle_c": 4.198,
    "d4_in": 5.034,
    "d4_ball": 6.371,
    "d3_back": 5.134,
-   "end": 8.371
+   "end": 8.804
   },
   "flags": {}
  },
  "e2al5-skip": {
   "title": "Situation 4: skip pass",
-  "duration": 7.104,
+  "duration": 7.349,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
    "inbound_c": 1.899,
    "trap": 1.899,
    "skip": 3.149,
-   "skip_c": 4.504,
-   "end": 7.104
+   "skip_c": 4.344,
+   "end": 7.349
   },
   "flags": {}
  },
@@ -119,18 +119,20 @@
  },
  "e2al5-broken-good": {
   "title": "Press broken: sprint back, basket first, stop the ball",
-  "duration": 9.974,
+  "duration": 11.307,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
    "inbound_c": 1.899,
    "beat": 2.899,
    "beat_c": 4.021,
+   "broken": 2.899,
    "attack": 4.221,
-   "broken": 2.449,
-   "kick": 6.771,
-   "kick_c": 7.574,
-   "end": 9.974
+   "kick": 6.547,
+   "kick_c": 7.28,
+   "d4_stop": 5.697,
+   "x2_in": 8.48,
+   "end": 11.307
   },
   "flags": {}
  },
@@ -265,18 +267,19 @@
  },
  "e2al5-safety-bad": {
   "title": "MISTAKE: the safety plays too high",
-  "duration": 10.445,
+  "duration": 7.291,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
    "inbound_c": 1.899,
    "trap": 1.899,
    "long": 2.999,
-   "long_c": 4.354,
-   "layup": 8.845,
-   "layup_in": 9.245,
-   "gather": 8.247,
-   "end": 10.445
+   "long_c": 4.194,
+   "behind": 1.849,
+   "layup": 5.112,
+   "layup_in": 5.512,
+   "gather": 4.514,
+   "end": 7.291
   },
   "flags": {
    "mistake": "safety too high"
