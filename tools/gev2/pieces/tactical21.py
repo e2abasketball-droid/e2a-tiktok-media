@@ -198,10 +198,11 @@ def deck(x, y):
 LED_RING = 10.6
 
 
-def follow(s, K, length, need, yaw, pitch, fov, look=0.5, calm=0.42):
+def follow(s, K, length, need, yaw, pitch, fov, look=0.5, calm=0.42, free=False):
     """one camera that stands on one side and follows who matters: for every frame the nearest place that keeps their whole bodies (and the ball, and the rim when asked) in the free part of the
     picture during the next and the last `look` seconds, then a mean over that time. need = [(clip second, {ids, rim, safe, extra})]: valid from this second on. If the way leaves
-    the lower bowl (the back of the LED ring would hide the whole floor) the lens gets wider and the camera comes nearer; if it touches the stands it looks down one degree more"""
+    the lower bowl (the back of the LED ring would hide the whole floor) the lens gets wider and the camera comes nearer; if it touches the stands it looks down one degree more.
+    free = the hall has no bowl (practice court): nothing of that happens"""
     N = int(round(length * FPS)) + 1
     q = lambda c: next(n for t, n in reversed(need) if c >= t - 1e-6)
     pts = []
@@ -224,6 +225,8 @@ def follow(s, K, length, need, yaw, pitch, fov, look=0.5, calm=0.42):
             D.append(r['dist'])
         # the angles get the same softness as the place: otherwise the lens turns before the camera has moved and whoever stands at the edge is lost
         P, E, ang = sm(np.array(pos)), sm(np.array(D)[:, None])[:, 0], sm(np.array(ang, float))
+        if free:
+            break
         if any(bowl(x, y) > LED_RING for x, y, z in P):
             wide += 1
         elif any(z < deck(x, y) + 1.5 for x, y, z in P):

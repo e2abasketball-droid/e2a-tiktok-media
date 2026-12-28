@@ -1,0 +1,69 @@
+{
+ "version": "trial",
+ "fps": 30,
+ "voice": "/tmp/mia/audio-trial/01_VOICEOVER.wav",
+ "duration": 38.95,
+ "events": [
+  {
+   "t": 3.75,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "trial: wipe from the opening card into the hook",
+   "voice_mode": "under"
+  },
+  {
+   "t": 5.75,
+   "type": "SCREEN_IMPACT",
+   "rel_db": -14,
+   "visual": "hook: X2 runs into O5 ball screen",
+   "voice_mode": "under"
+  },
+  {
+   "t": 18.09,
+   "type": "SCREEN_IMPACT",
+   "rel_db": -14,
+   "visual": "slow: X2 hits the ball screen, separation grows",
+   "voice_mode": "under"
+  },
+  {
+   "t": 18.4,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "wipe into READ 1",
+   "voice_mode": "under"
+  },
+  {
+   "t": 22.5,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "wipe into READ 2",
+   "voice_mode": "under"
+  },
+  {
+   "t": 26.5,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "wipe into READ 3",
+   "voice_mode": "under"
+  },
+  {
+   "t": 31.05,
+   "type": "FINAL_REVEAL",
+   "rel_db": -15,
+   "visual": "recap: A/B/C paths reveal",
+   "voice_mode": "under"
+  },
+  {
+   "t": 34.93,
+   "type": "THREAT_TAG",
+   "rel_db": -18,
+   "visual": "red rings on X2/X5/X4 at \"guard\"",
+   "voice_mode": "under"
+  }
+ ],
+ "words": "/tmp/mia/edit-words-trial.json"
+}

@@ -8,8 +8,10 @@ import {LOGO, LOGO_ASPECT} from '../brand.ts';
 import {Basket} from './ball/basket';
 import type {BallEvent} from './ball/net';
 import {patch, rep, smooth} from './shader';
+import type {TrainingCfg} from './TrainingHall';
+import {TrainingHall} from './TrainingHall';
 
-export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg: string; bgTop?: string; crowd?: number; seat?: string; step?: string; led?: string; ledText?: string; ledBg?: string; ledK?: number; boards?: boolean; truss?: boolean; wall?: string; accent?: string; phones?: number;
+export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall' | 'training'; /** what the training facility looks like (TrainingHall.ts) */ training?: TrainingCfg; bg: string; bgTop?: string; crowd?: number; seat?: string; step?: string; led?: string; ledText?: string; ledBg?: string; ledK?: number; boards?: boolean; truss?: boolean; wall?: string; accent?: string; phones?: number;
   /** far roof lamps of the bowls: 0 = black roof, 1 = arena with the house lights on */
   roof?: number; roofColor?: string;
   /** what makes a bowl a real house: tunnels beside the basket, table side with benches, photographers, TV cameras, cube, banners */
@@ -24,6 +26,8 @@ export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg
   mirrorCrowd?: boolean;
   /** false = a set without a basket (portraits) */
   basket?: boolean;
+  /** true = a second basket at the other end (full-court drills). Its net does not move; default off: every older film looks the same */
+  basket2?: boolean;
   /** V3: `pro` = the stand of a professional portable basket: lettering, plates, bolts, gas spring, lamps in the glass (ball/stand.ts) */
   hoop?: 'pro';
   /** V3: 1 = shoulders that rise to the neck, a hairline where it belongs and hair that takes light in the first rows; benches of players in warm-up tops who watch
@@ -38,6 +42,8 @@ export const ARENAS = {
   /** V2.1. The same house for the two final profiles: roof lamps calmer (they compete with the ball in low shots), boards a step quieter; `teachingHall` = the house during a lesson:
    *  stands dim but there, boards as dark as the walls */
   gameHall: {kind: 'bowl', bg: '#0A1226', crowd: 0.9, seat: '#1A2F5C', step: '#26304A', led: '#EDBB4C', ledBg: '#0B1C3D', ledK: 1.05, boards: true, truss: true, roof: 0.6, house: true, quiet: [0.32, 0.24, 0.90]},
+  /** Coaching Lab V004, world A: gameHall on the night of a big game. Full house whose people may be seen (V3 people, nearly their own colours and contrast), more lamps under the roof, a few phones, professional stand */
+  matchNight: {kind: 'bowl', bg: '#070D1C', crowd: 1.0, seat: '#1A2F5C', step: '#26304A', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.25, boards: true, truss: true, roof: 0.95, roofColor: '#FFF0D6', house: true, quiet: [0.12, 0.06, 1.12], phones: 0.02, hoop: 'pro'},
   teachingHall: {kind: 'bowl', quiet: [0.55, 0.46, 0.80], bg: '#0E1830', crowd: 0.8, seat: '#1E3160', step: '#34436A', led: '#C9A24D', ledBg: '#10244A', ledK: 0.62, boards: true, truss: true, roof: 0.35, house: true},
   nightHouse: {kind: 'bowl', bg: '#040813', crowd: 0.92, seat: '#0D1730', step: '#0C1222', led: '#E9C46A', ledBg: '#071229', ledK: 0.95, boards: true, truss: true, phones: 0.015, roof: 0.4, roofColor: '#FFE3B8', house: true},
   /** one quiet navy room */
@@ -45,6 +51,8 @@ export const ARENAS = {
   minimal: {kind: 'minimal', bg: '#0C1730', bgTop: '#050A16'},
   whiteLab: {kind: 'lab', bg: '#C3CBD6', bgTop: '#D8DEE7', wall: '#C9D0DA', accent: '#C9A24D'},
   corporate: {kind: 'hall', bg: '#0B1530', bgTop: '#070D1C', wall: '#14264B', accent: '#F2C14E', led: '#F2C14E', ledBg: '#0B1C3D', ledK: 1.3, boards: true},
+  /** Coaching Lab, world B: a performance centre with one practice court (TrainingHall.ts) */
+  trainingHall: {kind: 'training', bg: '#BDBFC0', bgTop: '#C3C5C6', basket2: true, hoop: 'pro', training: {}},
 } satisfies Record<string, ArenaCfg>;
 export type ArenaName = keyof typeof ARENAS;
 
@@ -331,7 +339,7 @@ const sweep = (prof: [number, number][]) => {
   return f;
 };
 
-export type ArenaCtx = {t: number; clip: number; cam: THREE.Vector3; make?: number};
+export type ArenaCtx = {t: number; clip: number; cam: THREE.Vector3; make?: number; cube?: boolean; banners?: boolean};
 export class Arena {
   group = new THREE.Group();
   private time = {value: 0};
@@ -348,12 +356,14 @@ export class Arena {
   private keep = {value: new THREE.Vector4(0, -1, 0, 0)};
   private lampFaces?: {mesh: THREE.InstancedMesh; at: THREE.Vector3[]; on: boolean[]};
   private cube?: THREE.Group;
+  private banners: THREE.Object3D[] = [];
   private base = {dim: 1, rim: new THREE.Color(0, 0, 0)};
   private roofK = {value: 1};
   private beamK?: {u: {value: number}; k: number; c: THREE.Color};
   private led: THREE.Texture[] = [];
   /** ceiling parts: not drawn when the camera is above them (they keep showing in the floor reflection) */
   private ceiling: THREE.Object3D[] = [];
+  private room?: TrainingHall;
   private hoop!: Basket;
   private quiet = {value: new THREE.Vector3(0, 0, 1)};
   /** staff and benches stand next to the players: they keep more of their own colour than the stands (grey skin looks dead) */
@@ -373,6 +383,7 @@ export class Arena {
     if (cfg.house) this.house(cfg);
     if (cfg.boards) this.boards(cfg);
     if (cfg.kind === 'studio') this.studio(cfg);
+    if (cfg.kind === 'training') this.room = new TrainingHall((g, m, p, o) => this.add(g, m, p, o), cfg.training ?? {}, {tex: logoTex, aspect: LOGO_ASPECT});
     if (cfg.kind === 'lab' || cfg.kind === 'hall') this.hall(cfg);
     if (cfg.truss || cfg.kind === 'hall') this.rig(cfg);
     if (o.beams > 0) this.beams(o.beams, o.beamColor, o.focus);
@@ -423,6 +434,16 @@ export class Arena {
   /** stanchion, board, ring, net and shot clock: ball/basket.ts */
   private basket(c: ArenaCfg) {
     this.hoop = new Basket(this.group, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value, pro: c.hoop === 'pro'});
+    if (c.basket2) {
+      // the same basket, turned half a turn round the centre of the court (0, 14)
+      const far = new THREE.Group(), own = this.group;
+      far.position.copy(W(0, 28, 0));
+      far.rotation.y = Math.PI;
+      own.add(far);
+      this.group = far;
+      new Basket(far, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value, pro: c.hoop === 'pro'});
+      this.group = own;
+    }
   }
   /** net and iron at play time t, driven by the ball and its events (src/gev2/ball/net.ts) */
   setNet(t: number, ball: [number, number, number] | null, events: BallEvent[]) { this.hoop.setNet(t, ball, events); }
@@ -707,7 +728,7 @@ export class Arena {
     this.people(standingGeometry(0, 0, v3), crew, stand, true).layers.enable(1);
     // banners under the roof behind both baskets
     const cloth = (t: THREE.Texture) => { const m = new THREE.MeshBasicMaterial({map: t, side: THREE.DoubleSide}), f = () => { m.color.setScalar(0.1 + 0.5 * this.dim.value); }; f(); this.lit.push(f); return m; };
-    ['E2A|SPORTS', 'MORE|THAN|A GAME', '', 'MORE|THAN|A GAME', 'E2A|SPORTS'].forEach((t, i) => { const m = cloth(bannerTexture(t, i % 2 === 0)); for (const [y, r] of [[-12.6, Math.PI], [40.6, 0]]) this.add(new THREE.PlaneGeometry(1.9, 3.8), m, W((i - 2) * 4.1, y, 11.2)).rotation.y = r; });
+    ['E2A|SPORTS', 'MORE|THAN|A GAME', '', 'MORE|THAN|A GAME', 'E2A|SPORTS'].forEach((t, i) => { const m = cloth(bannerTexture(t, i % 2 === 0)); for (const [y, r] of [[-12.6, Math.PI], [40.6, 0]]) { const b = this.add(new THREE.PlaneGeometry(1.9, 3.8), m, W((i - 2) * 4.1, y, 11.2)); b.rotation.y = r; this.banners.push(b); } });
     // cube over the centre circle: only drawn when the camera is not right under or beside it
     this.cube = new THREE.Group();
     const face = new THREE.MeshBasicMaterial({map: cubeTexture(), side: THREE.DoubleSide});
@@ -894,6 +915,7 @@ export class Arena {
     this.time.value = c.clip;
     this.camU.value.copy(c.cam);
     this.near.value = 3.2 + 14 * smooth(0, 1.6, Math.max(Math.abs(c.cam.x) - 11.4, Math.abs(c.cam.z + 14) - 19.6));
+    this.room?.update(c.cam);
     for (const o of this.ceiling) if (c.cam.y > 8.6) o.layers.disable(0); else o.layers.enable(0);
     for (const t of this.led) t.offset.x = (c.clip * 0.022) % 1;
     let a = -1;
@@ -901,6 +923,7 @@ export class Arena {
     const rise = a > -0.6 && a < 4.7, F = this.fans;
     if (F.on !== rise && F.idle && F.up) { F.on = rise; for (const m of F.all) m.material = rise ? F.up : F.idle; }
     this.behindNet(c.cam);
-    if (this.cube) this.cube.visible = (Math.hypot(c.cam.x, c.cam.z + 14) > 7.5 || c.cam.y < 4) && !(c.cam.y > 8 && c.cam.z < -14);   // nor from high behind it: it would hide the play
+    for (const b of this.banners) b.visible = c.banners !== false;   // opt-in per shot: a close banner seen from behind shows mirrored letters
+    if (this.cube) this.cube.visible = c.cube !== false && (Math.hypot(c.cam.x, c.cam.z + 14) > 7.5 || c.cam.y < 4) && !(c.cam.y > 8 && c.cam.z < -14);   // nor from high behind it: it would hide the play
   }
 }

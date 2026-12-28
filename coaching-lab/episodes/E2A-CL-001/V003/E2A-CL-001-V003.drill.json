@@ -1,0 +1,183 @@
+{
+ "id": "E2A-CL-001",
+ "series": "E2A Coaching Lab",
+ "episode": 1,
+ "version": "V003",
+ "title": "Continuous 3 v 2 into 2 v 1",
+ "working_title": "GAME TO TRAINING: WASTED ADVANTAGE",
+ "category": [
+  "transition offense",
+  "transition defense",
+  "decision-making"
+ ],
+ "audience": "basketball coaches",
+ "language": "en",
+ "objectives": [
+  "stay in three wide lanes",
+  "commit a defender before the pass",
+  "find the open man",
+  "same decision again in the 2 v 1",
+  "sprint back after the pass"
+ ],
+ "ages": "U14 to senior",
+ "level": "intermediate",
+ "players": {
+  "minimum": 5,
+  "ideal": "8-11"
+ },
+ "equipment": [
+  "full court with two baskets",
+  "1 ball, 1 spare for the coach",
+  "2 bibs"
+ ],
+ "court": "full court",
+ "setup": {
+  "end_A": "tandem: #4 at the top of the key, #5 in front of the rim",
+  "half_court": "#1 in the middle, #2 and #3 one step from each sideline; the coach feeds #1; #6 #7 #8 wait outside the sideline"
+ },
+ "rules": [
+  "the coach's pass to #1 starts the live rep",
+  "the rep ends with the shot, made or missed",
+  "#4 and #5 take the ball and attack the other basket",
+  "#1 is always the lone defender of the 2 v 1",
+  "#2 and #3 stay and become the next tandem",
+  "the next three step on when the 2 v 1 has crossed half court"
+ ],
+ "rotation": {
+  "#1": "lone defender of the 2 v 1, then back of the line",
+  "#2/#3": "next tandem",
+  "#4/#5": "attack the 2 v 1, then back of the line",
+  "#6/#7/#8": "next three attackers",
+  "5-player version": "#1, #4 and #5 walk back to half court and are the next three attackers"
+ },
+ "coaching_points": [
+  "wide wings",
+  "a defender who commits",
+  "a pass on time: it depends on the defender, not on the clock",
+  "2 v 1: commit the defender, then pass",
+  "reward the decision, not the basket"
+ ],
+ "common_mistakes": [
+  "a wing drifts toward the ball",
+  "the pass leaves too early",
+  "a forced shot against two defenders",
+  "the passer jogs back"
+ ],
+ "regressions": [
+  "stop after the 3 v 2",
+  "coach hands #4 a new ball",
+  "defenders walk to their spots"
+ ],
+ "progressions": [
+  "two passes at most",
+  "6 seconds to shoot",
+  "half-court trap instead of the tandem",
+  "5 seconds for the 2 v 1"
+ ],
+ "duration_minutes": "8-12",
+ "video": {
+  "master": "E2A_Coaching_Lab_001_V003_MASTER.mp4",
+  "format": "1080x1920, 30 fps",
+  "duration_s": 49.4,
+  "repo_path": "media/manual/2026-12-27-coaching-lab-001-v003/",
+  "project_files": "tactical-studio/E2A_COACHING_LAB_001/V003/",
+  "published": false,
+  "chapters": {
+   "problem": [
+    0,
+    3.7
+   ],
+   "world_shift": [
+    3.7,
+    5.3
+   ],
+   "setup": [
+    7.0,
+    12.85
+   ],
+   "rep": [
+    12.85,
+    22.5
+   ],
+   "stop_and_correct": [
+    22.5,
+    33.5
+   ],
+   "progression": [
+    33.5,
+    42.85
+   ],
+   "takeaway": [
+    42.85,
+    49.4
+   ]
+  }
+ },
+ "script": "V003/E2A_Coaching_Lab_001_V003_SCRIPT.md",
+ "voice": {
+  "narrator": "Nathaniel (ElevenLabs, eleven_v4)",
+  "flow": "0k2ixq7BtHjvPkilwuXz",
+  "generation": "PzgM6SPfKEI5A7qilUDO",
+  "credits": 440,
+  "stt_generation": "uBbSxAywrO4aOB6DbZrF",
+  "stt_credits": 262,
+  "regenerate": false
+ },
+ "music": "music/cinematic/cine-10.mp3 (E2A library), drop on the world shift, extended by 5 bars, 16.5 dB under the voice",
+ "subtitles": "E2A_Coaching_Lab_001_V003.srt (E2A Minimal White in the picture)",
+ "animation_assets": {
+  "plays": [
+   "cl3-game",
+   "cl3-early",
+   "cl3-rep",
+   "cl3-2v1"
+  ],
+  "generators": "template/tactical/episodes/coachinglab/cl001v3/",
+  "validator": "tools/cl001v3_validate.py",
+  "environment": "template/src/gev2/TrainingHall.ts",
+  "format": "tools/gev2/pieces/training_lab.py",
+  "coach_gestures": "tools/gev2/pieces/coach_signs.py"
+ },
+ "evaluation_questions": [
+  "In a 3v2, which defender do you attack first and why?",
+  "When do you pass: before or after the top defender commits?",
+  "You catch on the wing: what do you look at to decide between shot and extra pass?",
+  "In the 2v1, what is the lone defender trying to do and how do you beat it?",
+  "Where do the wings go after the 3v2, and why through the corners?"
+ ],
+ "status": "V003 delivered for owner review, unpublished",
+ "execution": [
+  "coach passes to #1",
+  "#1 drives at the top defender",
+  "he passes when that defender has committed to the ball",
+  "#5 leaves the rim, extra pass to the cutter, lay-up",
+  "#4 and #5 attack the other basket 2 v 1 against #1",
+  "#2 and #3 become the next tandem, #6 #7 #8 step on"
+ ],
+ "corrections": [
+  {
+   "error": "the pass leaves before anybody guards the ball",
+   "do": "arm up, stop the rep, everybody stays; ask who was guarding the ball; show the place; reset and run it again",
+   "film": [
+    22.5,
+    33.4
+   ]
+  },
+  {
+   "error": "forced shot against two defenders",
+   "do": "freeze, ask who is open",
+   "film": [
+    1.6,
+    3.7
+   ]
+  },
+  {
+   "error": "a wing drifts to the ball",
+   "do": "reset the rep from half court"
+  },
+  {
+   "error": "#1 jogs back",
+   "do": "the 2 v 1 starts at once, do not wait for him"
+  }
+ ]
+}

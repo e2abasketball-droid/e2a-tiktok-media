@@ -1,0 +1,32 @@
+{
+ "title": "E2A Basketball - THE LAST MAN \u00b7 ONE DEFENDER. TWO SHOOTERS. V001 voice candidates (owner Master Prompt V001 \u00a74, 20 Dec 2026)",
+ "narrator": "Nathaniel 9rR45HW0vcBmpCbkc4m9 eleven_v4, generations_count 1 each, no voice settings",
+ "narrator_override": "direction tags",
+ "override_owner_message": "Owner Master Prompt V001 \u00a74 (20 Dec 10:45Z): phrase-by-phrase voice direction and 2-3 readings with nuances (sporty, documentary, coach); short tags only at the tonal turns.",
+ "flow": "7I9hcydgJDpaHV3wIoqL",
+ "script": "One defender. Two shooters. How do you guard both? When a player drives, the low man leaves the corner to protect the rim. Now watch the next defender. He's responsible for two shooters. Guess too early... and the wing is wide open. Instead, stay between them. Make the corner pass difficult. As the ball goes to the wing, close out under control. At the same time, the low man recovers to the corner. Both shooters are covered. That's how five defenders move as one.",
+ "A": {
+  "style": "coach, energetic",
+  "gen": "ld7ZbZmUh1GSImnqxzoU",
+  "node": "YEhpKh41c6f4DCc8JdEb",
+  "dur": 30.96,
+  "cr": 329
+ },
+ "B": {
+  "style": "documentary, authoritative",
+  "gen": "dCDOfniddykdhHRAWPox",
+  "node": "Qb6XTq184VIzFt0naBOR",
+  "dur": 30.72,
+  "cr": 315.5,
+  "chosen": true
+ },
+ "C": {
+  "style": "sporty, punchy",
+  "gen": "S2HqMjCUbAGGfywh2cdd",
+  "node": "lbaMZMHMS7DsREg5w25b",
+  "dur": 29.52,
+  "cr": 317
+ },
+ "choice": "B: widest dynamic contrast measured (1 s peak windows -15 to -24 dBFS: hushed 'Now watch the next defender', 'Guess too early...' drop, firm hook and close), slowest delivery with natural pauses ('under ... control'). Chosen on signal analysis; a human listening pass is still pending.",
+ "stt": "Real STT Scribe on the uploaded take B file (asset QpMUvQlW0TK2umZrJM7o, gen BTjxzCT70s7V8mjPHlYL, 169 cr) = script exact, no tag spoken."
+}

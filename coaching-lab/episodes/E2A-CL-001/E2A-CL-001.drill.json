@@ -1,0 +1,117 @@
+{
+ "id": "E2A-CL-001",
+ "series": "E2A Coaching Lab",
+ "episode": 1,
+ "version": "V001",
+ "title": "Continuous 3v2 \u2014 Transition Decision-Making Drill",
+ "working_title": "THIS DRILL TEACHES PLAYERS HOW TO MAKE BETTER DECISIONS",
+ "category": [
+  "transition offense",
+  "transition defense",
+  "decision-making"
+ ],
+ "audience": "basketball coaches",
+ "language": "en",
+ "objectives": [
+  "fill three wide lanes",
+  "fix the top defender before passing",
+  "read the back defender: shot if he protects the rim, extra pass if he jumps out",
+  "finish the 2v1 with the same read",
+  "tandem defense and lone-defender sprint back"
+ ],
+ "ages": "U12 to senior (best from U14)",
+ "level": "intermediate",
+ "players": {
+  "minimum": 5,
+  "ideal": "9-12"
+ },
+ "equipment": [
+  "full court with two baskets",
+  "4+ balls in a rack at the coach",
+  "optional cones for the lanes"
+ ],
+ "court": "full court",
+ "setup": {
+  "end_A": "basket attacked by the 3v2; tandem defenders #4 top of the key, #5 in front of the rim; coach out of bounds on the end-A sideline at the free-throw line extended with the ball rack",
+  "end_B": "3 attackers on the baseline (#1 middle with ball, #2 right lane, #3 left lane); next group of three waiting out of bounds behind end B"
+ },
+ "rules": [
+  "coach's call starts the 3v2",
+  "wings wide and a stride ahead of the ball",
+  "#4 stops the ball, #5 protects the rim and takes the first pass, #4 drops weak side after it",
+  "rep ends on a make, a stop or the ball out of bounds",
+  "reset is always the coach: new ball to #5 on the outlet wing"
+ ],
+ "rotation": {
+  "#1": "middle attacker -> lone defender in the 2v1 -> next attacking group",
+  "#2/#3": "wings -> exit through the end-A baseline corners -> next defenders at end A",
+  "#4": "top defender -> 2v1 attacker -> next attacking group",
+  "#5": "back defender -> 2v1 ball handler (coach feed) -> next attacking group",
+  "5-player version": "the three 2v1 players become the next attackers"
+ },
+ "coaching_points": [
+  "SPACING: wide lanes so one defender can't guard two",
+  "FIX THE DEFENDER: attack him until he commits, then pass",
+  "READ AND REACT: rim protected -> shot; he jumps out -> extra pass",
+  "2v1: same read, make him commit then pass or finish",
+  "lone defender sprints back and delays"
+ ],
+ "common_mistakes": [
+  "forcing a shot into two defenders with a teammate open",
+  "wings running inside the lanes",
+  "passing before the top defender commits",
+  "driving into a back defender who already left the rim",
+  "lone defender jogging back",
+  "dead time waiting for the old ball"
+ ],
+ "regressions": [
+  "passive back defender",
+  "start from half court",
+  "2v1 only with coach feed"
+ ],
+ "progressions": [
+  "6 s / 4 s shot clocks",
+  "live defence (jump the first pass, fake and recover)",
+  "scoring: +1 make, +2 after an extra pass, defence +1 per stop, first to 7",
+  "trailer: fourth attacker joins late"
+ ],
+ "duration_minutes": "8-12 (2-3 blocks of 4 min)",
+ "video": {
+  "master": "E2A_Coaching_Lab_001_MASTER.mp4",
+  "format": "1080x1920 9:16, 30 fps CFR, H.264 + AAC 48 kHz",
+  "duration_s": 59.8,
+  "repo_path": "media/manual/2026-12-21-coaching-lab-001/",
+  "project_files": "/mnt/project-files/tactical-studio/E2A_COACHING_LAB_001/",
+  "published": false
+ },
+ "script": "E2A_Coaching_Lab_001_SCRIPT.md",
+ "voice": {
+  "narrator": "Nathaniel 9rR45HW0vcBmpCbkc4m9 eleven_v4",
+  "flow": "7dUlrlTgtzuXcb7tqKiR",
+  "generation": "alibME6k1CoL9yffN6cx",
+  "credits": 471,
+  "stt_generation": "bRJmWYOeqtvph05gEOQR",
+  "stt_credits": 294,
+  "regenerate": false
+ },
+ "music": "E2A cinematic library cine-09 extended 10 bars (music/cinematic/cine-09-cl001-ext.mp3), mix B music -8 dB",
+ "subtitles": "E2A_Coaching_Lab_001.srt (E2A Minimal White in the picture)",
+ "animation_assets": {
+  "plays": [
+   "template/tactical/plays/cl-hook.json",
+   "template/tactical/plays/cl-3v2.json",
+   "template/tactical/plays/cl-2v1.json"
+  ],
+  "generators": "template/tactical/episodes/coachinglab/ (cl_play.py series kit; cl001/plays_cl001.py, cl_edit.py, _gen-cl-plates.py, _gen-cl-cinematic.py, _make-cl-audio-spec.py, final-cl001.sh)",
+  "validator": "tools/cl001_validate.py",
+  "engine_opt_ins": "Scene.tsx per-player skin + kitTeam (incl. coach kit), Athlete.tsx KIT_COACH (backward compatible)"
+ },
+ "evaluation_questions": [
+  "In a 3v2, which defender do you attack first and why?",
+  "When do you pass: before or after the top defender commits?",
+  "You catch on the wing: what do you look at to decide between shot and extra pass?",
+  "In the 2v1, what is the lone defender trying to do and how do you beat it?",
+  "Where do the wings go after the 3v2, and why through the corners?"
+ ],
+ "status": "V001 delivered for owner review, unpublished"
+}

@@ -53,6 +53,7 @@ Branch = media repo `claude/...` (short id = `project-thread-<id>`). Voice = nar
 ## B. Other lines
 | Video | Where | Status |
 |---|---|---|
+| Lithuania Horns double cut V001 (gev2 V3, 26 Dec) | branch wuofc6, `kit/SCREENER_THREAT.md`; `/mnt/project-files/tactical-studio/E2A_LITHUANIA_HORNS_DOUBLE_CUT/V001/` | UNPUB — owner said do not publish automatically |
 | Comedy EP001 "And One Guy" V03 | branch mpg3sk @ 145f6e6; `/mnt/project-files/E2A_SPORTS/YOUTUBE_COMEDY/03_EPISODES/EP001_AND_ONE_GUY/` | IG+TT 442493135 + trial 442493162 **PUBLISHED (LIVE)**; not on YouTube |
 | Comedy EP002 "The Ball Hog" V01 30 s | mpg3sk @ 42c3430; `.../EP002_THE_BALL_HOG/` (metadata in youtube/) | UNPUB — owner: do not publish yet, no EP003 |
 | Inside Basketball (Barcelona real footage) reel + stories | branch vuu3q0 @ 445897d `liveaction/`; `/mnt/project-files/e2a-inside-basketball-production/` | UNPUB — waiting on consent + handle confirmation |
@@ -64,3 +65,9 @@ Branch = media repo `claude/...` (short id = `project-thread-<id>`). Voice = nar
 Psychological / mindset content so far = Hide in Games (V1–V4) and the older 2D "self-talk" episode (3 Nov). Hammer
 Screen exists as daily-task plays (`hammer-a-skip`, `hammer-b-rim`) published 15 Nov; no stand-alone premium version.
 "Spain Pick & Roll" = Tactical Studio 15 Nov V02 (`spain-pick-and-roll.json`, plays `spain-a-roll/b-pop`) + Spain PnR 2.0.
+
+## E2A Coaching Lab (new series, 21–22 Dec 2026)
+- E2A-CL-001 Continuous 3v2 (3v2 → 2v1): branch `claude/project-thread-c31ou0`, series standard `coaching-lab/README.md`, code `template/tactical/episodes/coachinglab/`. V002 = MASTER 59.8 s delivered UNPUBLISHED (`media/manual/2026-12-21-coaching-lab-001/`, project files `tactical-studio/E2A_COACHING_LAB_001/`). One Nathaniel take (471 cr), never regenerate.
+- E2A-CL-001 **V002 overhaul** (owner brief 23 Dec; the owner calls the 59.8 s film "V001"): 49.8 s, 30 shots, Graphics Engine V2.1/V3 (`gev2`), same branch. Code `template/tactical/episodes/coachinglab/cl001v2/`, format `tools/gev2/pieces/coaching_lab.py`, docs `coaching-lab/episodes/E2A-CL-001/V002/`, files `media/manual/2026-12-24-coaching-lab-001-v002/` and project files `tactical-studio/E2A_COACHING_LAB_001/V002/`. UNPUBLISHED. New Nathaniel take (450 cr), never regenerate.
+- E2A-CL-001 **V003 "Game to training"** (owner brief 27 Dec): 49.4 s, 21 shots; game arena → own practice court (`TrainingHall.ts`) through the `worldShift` transition, practice kits, coach with gestures. Same branch. Code `cl001v3/`, format `tools/gev2/pieces/training_lab.py`, docs `coaching-lab/episodes/E2A-CL-001/V003/`, media `media/manual/2026-12-27-coaching-lab-001-v003/`. UNPUBLISHED.
+- E2A-CL-001 **V004 polish and repair** (owner brief 27 Dec 17:39Z): 49.4 s, 22 shots, real time, the pass at 0:33 rebuilt as one uncut shot, staff coach outside the lines, `matchNight` arena, `judge_continuity.py`. Same voice take as V003. Same branch. Code `cl001v4/`, docs `coaching-lab/episodes/E2A-CL-001/V004/`, media `media/manual/2026-12-27-coaching-lab-001-v004/`. UNPUBLISHED.

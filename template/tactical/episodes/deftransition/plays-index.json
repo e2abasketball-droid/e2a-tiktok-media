@@ -1,0 +1,86 @@
+{
+ "dt-watch": {
+  "title": "E2A Defensive Transition: number two watches the miss (mistake)",
+  "duration": 8.786,
+  "marks": {
+   "start": 2.35,
+   "change": 2.35,
+   "outlet": 3.07,
+   "outlet_c": 3.718,
+   "push": 3.858,
+   "ahead": 5.788,
+   "ahead_c": 6.735,
+   "react.X2": 4.15,
+   "n_openrim": 6.735,
+   "end": 8.786,
+   "shot": 0.55,
+   "rim": 1.8,
+   "rebound": 2.35
+  },
+  "mirrored": true,
+  "shift": 2.35
+ },
+ "dt-good": {
+  "title": "E2A Defensive Transition: the same play, done right",
+  "duration": 9.97,
+  "marks": {
+   "start": 2.35,
+   "change": 2.35,
+   "outlet": 3.07,
+   "outlet_c": 3.718,
+   "push": 3.858,
+   "slow": 6.454,
+   "stopped": 8.77,
+   "organized": 9.67,
+   "end": 9.97,
+   "shot": 0.55,
+   "rim": 1.8,
+   "rebound": 2.35
+  },
+  "mirrored": true,
+  "shift": 2.35
+ },
+ "dt-flat": {
+  "title": "E2A Defensive Transition: 3 v 2, two defenders side by side",
+  "duration": 6.954,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.2,
+   "gap": 2.313,
+   "split": 2.863,
+   "layup": 5.354,
+   "layup_in": 5.754,
+   "gather": 4.756,
+   "n_3v2": 1.2,
+   "end": 6.954
+  }
+ },
+ "dt-tandem": {
+  "title": "E2A Defensive Transition: 3 v 2, one up one back",
+  "duration": 7.65,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.2,
+   "wing": 3.048,
+   "wing_c": 3.749,
+   "trailers": 5.049,
+   "back": 5.549,
+   "back_c": 6.25,
+   "n_3v2": 1.2,
+   "end": 7.65
+  }
+ },
+ "dt-foul": {
+  "title": "E2A Defensive Transition: grabbing to stop the break (disruptive foul)",
+  "duration": 3.539,
+  "marks": {
+   "start": 0.0,
+   "change": 0.0,
+   "push": 0.05,
+   "contact": 2.089,
+   "end": 3.539
+  }
+ }
+}

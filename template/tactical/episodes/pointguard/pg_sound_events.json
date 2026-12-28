@@ -1,0 +1,62 @@
+{
+ "version": "master",
+ "fps": 30,
+ "voice": "/tmp/pg/audio/vf_master/01_VOICEOVER.wav",
+ "duration": 64.0,
+ "events": [
+  {
+   "t": 1.55,
+   "type": "DECISION_FREEZE",
+   "rel_db": -16,
+   "visual": "hook: the action freezes on 1 before the crane to overhead",
+   "voice_mode": "under"
+  },
+  {
+   "t": 21.03,
+   "type": "SCREEN_IMPACT",
+   "rel_db": -16,
+   "visual": "5 sets the ball screen on X1",
+   "voice_mode": "under"
+  },
+  {
+   "t": 22.8,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "wipe into READ A (left)",
+   "voice_mode": "under"
+  },
+  {
+   "t": 26.4,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "wipe into READ B (right)",
+   "voice_mode": "under"
+  },
+  {
+   "t": 30.25,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -16,
+   "visual": "wipe into READ C (left)",
+   "voice_mode": "under"
+  },
+  {
+   "t": 34.8,
+   "type": "TACTICAL_TRANSITION",
+   "anchor": "peak",
+   "rel_db": -17,
+   "visual": "wipe into the scoring threat (right)",
+   "voice_mode": "under"
+  },
+  {
+   "t": 57.38,
+   "type": "FINAL_REVEAL",
+   "rel_db": -15,
+   "visual": "3 releases the corner three: MAKE EVERYONE BETTER",
+   "voice_mode": "under"
+  }
+ ],
+ "words": "/tmp/pg/edit-words.json"
+}

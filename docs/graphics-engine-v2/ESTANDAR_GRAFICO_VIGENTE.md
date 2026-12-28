@@ -15,6 +15,13 @@ aprobados de E2A Learn sin autorización.
 | Encendido por defecto en V3 | piernas plant/legroom/swingfold, catch ride y dedos fuera del balón, muñecas de mate/bandeja, caras (dientes, labios, mirada, piel), suelo/canasta V3 |
 | Apagado (opcional, suspendió la prueba a 360 px) | `whiteFolds`, `RELIEF` (músculo), `--tier ULTRA_ADAPT`, `GEV2_ARMSWING=1` |
 
+Comprobado de nuevo el 26 dic 2026 (reel Lituania, brief "The art of creating an advantage"): ninguna rama posterior trae una
+generación más nueva y validada (las ramas `*-gev3` son remakes de Learn sobre este mismo V3 congelado). Sigue vigente gev2 V3.
+
+Comprobado otra vez el 26 dic 2026 por la tarde (brief "Defensive Transition & Full Court Press Break", que pide usar el
+motor más nuevo y estable): la última rama de código gráfico es la línea V3 (`wuofc6` → `v8sq17`); no hay generación posterior
+validada. Decisión: Defensive Transition V001 se hace en gev2 V3 (`--look v3`, plancha ULTRA + `overlay.sh`).
+
 Lo que se nota en el móvil (lección V3): suelo, finalizaciones con inercia, manos en las recepciones, caras en primeros
 planos. El detalle de shader (pliegues, músculo) no se ve cuando los jugadores ocupan 8–25 % de la altura: no gastar render en eso.
 
@@ -35,7 +42,8 @@ planos. El detalle de shader (pliegues, músculo) no se ve cuando los jugadores 
 9. **QC**: `tools/gev2/qc/run.py`, `scripts/qc-video.py`, sonoridad −14 LUFS ±1 / TP ≤ −1, STT real de los últimos 10 s, fotogramas a tamaño móvil.
 
 Formatos listos: `highpost.py` (una recepción, tres lecturas; `kit/POSTE_ALTO.md`), `reads.py` / `make_reel.py` (una acción,
-varias respuestas; `kit/LECTURAS.md`), `coaching_lab.py`, **`offball.py` (acción sin balón: corte + bloqueo + curl; `kit/OFFBALL.md`)**.
+varias respuestas; `kit/LECTURAS.md`), `coaching_lab.py`, **`offball.py` (acción sin balón: corte + bloqueo + curl; `kit/OFFBALL.md`)**, **`screenthreat.py` (el bloqueador se convierte en la amenaza: bloqueo indirecto + doble corte; `kit/SCREENER_THREAT.md`)**, **`transition.py` (defensa en transición a toda pista: error, primera persona, rebobinado, reglas, 3v2, falta disruptiva, repetición; capas nuevas en `template/src/gev2/edit/transition.tsx`; `kit/TRANSITION_DEFENSE.md`)**.
+Todo formato nuevo de vídeo 3D se construye sobre esta generación (o una posterior validada según §5); los formatos antiguos no se reutilizan por comodidad.
 
 ## 3. Tipografía (norma permanente, 25 dic 2026)
 Los títulos **nunca** tapan jugadores, balón, aro/tablero, trayectorias ni posiciones defensivas, y respetan las zonas
@@ -57,3 +65,5 @@ Una generación nueva pasa a ser la vigente solo si: (1) pasa sus tests y el ban
 medido, (2) hay al menos un vídeo entregado con ella y revisado (idealmente aprobado o publicado), (3) gana a tamaño de
 móvil (jurado a ciegas o prueba de 360 px), (4) conserva las mejoras de la anterior. Entonces se actualiza esta página,
 la regla 14 de `CLAUDE.md` y la memoria del proyecto.
+
+- 2026-12-26 (brief del propietario "Defensive transition & full court press break"): confirmado de nuevo que **gev2 V3 es el estándar de producción 3D** para todo vídeo nuevo. E2A_FULL_COURT_PRESS_BREAK_V001 se hizo con él y añadió el kit opcional de presión a toda pista (`kit/PRESSBREAK.md`), que no pasa a ser estándar hasta que el propietario lo apruebe.

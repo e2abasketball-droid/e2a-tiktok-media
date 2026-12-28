@@ -1,0 +1,122 @@
+{
+ "miami-rim": {
+  "title": "Miami action, read 1: defense trailing, X5 in a deep drop -> attack the rim",
+  "duration": 6.425,
+  "marks": {
+   "start": 0.0,
+   "dribble_at": 0.0,
+   "dho": 1.962,
+   "dho_c": 2.082,
+   "HANDOFF": 1.962,
+   "TURN_CORNER": 2.938,
+   "X2_OVER_HANDOFF": 2.526,
+   "X2_HITS_SCREEN": 3.149,
+   "ballscreen": 2.033,
+   "ballscreen_hit": 3.149,
+   "BALL_SCREEN": 2.033,
+   "drive": 2.938,
+   "layup": 4.825,
+   "layup_in": 5.225,
+   "gather": 4.227,
+   "end": 6.425
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X2",
+    "t_set": 2.033,
+    "t_off": 3.449,
+    "contact": 3.149,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ]
+ },
+ "miami-roller": {
+  "title": "Miami action, read 2: the big steps up -> pocket pass to the roller",
+  "duration": 8.103,
+  "marks": {
+   "start": 0.0,
+   "dribble_at": 0.0,
+   "dho": 1.962,
+   "dho_c": 2.082,
+   "HANDOFF": 1.962,
+   "TURN_CORNER": 3.028,
+   "X2_OVER_HANDOFF": 2.526,
+   "X2_HITS_SCREEN": 3.149,
+   "ballscreen": 2.033,
+   "ballscreen_hit": 3.149,
+   "BALL_SCREEN": 2.033,
+   "BIG_STEPS_UP": 1.952,
+   "ROLL": 3.449,
+   "pocket": 4.273,
+   "pocket_c": 4.949,
+   "POCKET_PASS": 4.273,
+   "layup": 6.503,
+   "layup_in": 6.903,
+   "gather": 5.905,
+   "end": 8.103
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X2",
+    "t_set": 2.033,
+    "t_off": 3.449,
+    "contact": 3.149,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ]
+ },
+ "miami-corner": {
+  "title": "Miami action, read 3: help from the corner -> find the open shooter",
+  "duration": 8.797,
+  "marks": {
+   "start": 0.0,
+   "dribble_at": 0.0,
+   "dho": 1.962,
+   "dho_c": 2.082,
+   "HANDOFF": 1.962,
+   "TURN_CORNER": 3.028,
+   "X2_OVER_HANDOFF": 2.526,
+   "X2_HITS_SCREEN": 3.149,
+   "ballscreen": 2.033,
+   "ballscreen_hit": 3.149,
+   "BALL_SCREEN": 2.033,
+   "BIG_STEPS_UP": 1.952,
+   "ROLL": 3.449,
+   "HELP_FROM_CORNER": 3.699,
+   "skip": 5.152,
+   "skip_c": 6.077,
+   "SKIP_PASS": 5.152,
+   "CORNER_CATCH": 6.077,
+   "shot": 6.527,
+   "shot_in": 7.597,
+   "end": 8.797
+  },
+  "calls": [
+   {
+    "t": 3.799,
+    "player": "X4",
+    "text": "BALL!"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X2",
+    "t_set": 2.033,
+    "t_off": 3.449,
+    "contact": 3.149,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ]
+ }
+}

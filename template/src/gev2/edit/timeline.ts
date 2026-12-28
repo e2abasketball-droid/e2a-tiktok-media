@@ -4,6 +4,8 @@ export type Slot = {i: number; from: number; n: number};
 export type Trans = {i: number; from: number; n: number; type: string; args: any; cut: number};
 export type Timeline = {fps: number; slots: Slot[]; trans: Trans[]; total: number};
 export const MIN_FRAMES = 8, MAX_FRAMES = 14;
+/** slow transitions: the most frames they may have */
+export const LONG: Record<string, number> = {worldShift: 90};
 
 /** shots one after the other; a cut with n frames lets the next shot start n frames before the end of the previous one */
 export const layout = (shots: {duration?: number}[], cuts: Cut[] = [], fps = 30, defaults: Record<string, number> = {}): Timeline => {
@@ -20,7 +22,7 @@ export const layout = (shots: {duration?: number}[], cuts: Cut[] = [], fps = 30,
     slots.push({i, from: at, n});
     const c = by.get(i), k = c && c.type !== 'cut' ? Math.round(c.frames ?? defaults[c.type] ?? 12) : 0;
     if (c && c.type !== 'cut') {
-      if (k < MIN_FRAMES || k > MAX_FRAMES) throw new Error(`gev2 edit: transition ${c.type} has ${k} frames, allowed ${MIN_FRAMES}-${MAX_FRAMES}`);
+      if (k < MIN_FRAMES || k > (LONG[c.type] ?? MAX_FRAMES)) throw new Error(`gev2 edit: transition ${c.type} has ${k} frames, allowed ${MIN_FRAMES}-${LONG[c.type] ?? MAX_FRAMES}`);
       trans.push({i, from: at + n - k, n: k, type: c.type, args: c.args ?? {}, cut: cuts.indexOf(c)});
     }
     at += n - k;

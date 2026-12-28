@@ -128,7 +128,8 @@ export type Ov3 =
   | TriGeomOv
   | PassNetOv
   | {type: 'ring'; player: string; color?: string; pulse?: boolean; size?: number;
-     /** 2026-12-06 Box Elevator V3 (opt-in): thin, small, low-opacity ring (no fill), soft fade in */ lite?: boolean}
+     /** 2026-12-06 Box Elevator V3 (opt-in): thin, small, low-opacity ring (no fill), soft fade in */ lite?: boolean;
+     /** 2026-12-19 Point Guard V003 (opt-in): navy (or given colour) border under a full ring */ edge?: boolean | string}
   /** 2026-11-23 E2A Basketball Visual Standard v1: player marker. Attack = solid gold ring + soft floor glow;
    *  defence = thinner, segmented white ring (shape AND colour differ, readable at phone size). Pops in with a slight
    *  overshoot and ONE soft ripple; `focus` (0..1, keyed in shot seconds via focusKeys) lifts size/opacity, `dim` lowers. */
@@ -253,7 +254,15 @@ export type WallOv = {type: 'wall'; chain: string[]; h?: number; color?: string;
   pass?: {from: string; to: string}; open?: {pt0: number; pt1: number; w?: number}; crack?: {dur?: number};
   shatter?: {r?: number; n?: number; seed?: number; dur?: number; at?: number}; grid?: boolean};
 
-export type LiveOv3 = Ov3 & {age: number; dur: number; fin?: number; fout?: number};
+export type LiveOv3 = Ov3 & {age: number; dur: number; fin?: number; fout?: number;
+  /** 2026-12-20 The Last Man V003 (opt-in, episode.stableOvKeys): React key = the item's index in shot.ov3. Without it the key is the
+   *  index among the LIVE items, so when an item starts, the next slots change type (e.g. a route group becomes a ring group) and
+   *  react-three-fiber reuses the old meshes: a mesh that had a `geometry` prop and now gets a <ringGeometry> child can end up with an
+   *  empty geometry in browser tabs that rendered the previous state (ring missing in 3 of 4 frames at --concurrency=4 = blink). */
+  _k?: number};
+
+/** wraps one overlay element in a Fragment keyed by its stable index (only when Tactical3D set `_k`, else unchanged) */
+const stableKey = (o: LiveOv3, el: React.ReactNode) => (o._k !== undefined ? <React.Fragment key={`k${o._k}`}>{el}</React.Fragment> : el);
 
 export const ICE3 = '#C8ECFF';
 
@@ -550,7 +559,7 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
   const P = (id: string): V2 => posAt(play.tracks[id], Math.max(0, Math.min(play.duration, pt)));
   return (
     <group>
-      {items.map((o, i) => {
+      {items.map((o, i) => stableKey(o, (() => {
         const a = fade(o.age, o.dur, o.fin ?? 0.25, o.fout ?? 0.25);
         if (a <= 0.001) return null;
         switch (o.type) {
@@ -571,6 +580,12 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
             }
             return (
               <group key={i} position={W3([p[0], p[1], 0.015])} rotation={[-Math.PI / 2, 0, 0]} scale={grow * pulse}>
+                {/* (2026-12-19, Point Guard V003, opt-in) o.edge: thin navy border so a gold ring reads on light wood */}
+                {o.edge && (
+                  <mesh position={[0, 0, -0.001]} material={basic(o.edge === true ? '#0B1C3D' : o.edge, 0.55 * a)}>
+                    <ringGeometry args={[0.43, 0.59, 48]} />
+                  </mesh>
+                )}
                 <mesh material={basic(col, 0.95 * a)}>
                   <ringGeometry args={[0.46, 0.56, 48]} />
                 </mesh>
@@ -949,7 +964,7 @@ export const Overlays3D: React.FC<{play: Play; pt: number; items: LiveOv3[]}> = 
           default:
             return null;
         }
-      })}
+      })()))}
     </group>
   );
 };

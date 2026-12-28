@@ -118,10 +118,11 @@ registerPainter('playerRing', (g, c, a) => { for (const id of (a.ids ?? [a.id]) 
 // ---------------------------------------------------------------- where: routes
 /** {id, from, to, tail?}: written on the floor by the body itself, whole, up to his toes and not further; tail = metres that stay visible behind him */
 registerPainter('bodyRoute', (g, c, a) => { const t0 = c.mark(a.from), t1 = c.mark(a.to); if (c.t > t0 + 0.05) track(g, c, a.id, t0, t1, {color: col(c, a, team(a.id) === 'X' ? 'defence' : 'attack'), ahead: false, tail: a.tail, k: a.k ?? 0.8}); });
-/** {id, from, to}: what comes next, hollow; the whole line fills it while he runs */
+/** {id, from, to, solid?}: what comes next, hollow; the whole line fills it while he runs. solid: one whole arrow, for a stopped full-court picture where the hollow track is too thin to see */
 registerPainter('ghostRoute', (g, c, a) => {
   const t0 = c.mark(a.from), t1 = c.mark(a.to), color = col(c, a, team(a.id) === 'X' ? 'defence' : 'attack');
   if (t1 - t0 < 0.1) return;
+  if (a.solid) { way(g, c, 'run', groundPath(c.anim, a.id, clamp(c.t, t0, t1), t1), easeOut(c.since / (a.draw ?? 0.5)), {color, k: a.k, lo: 0.85}); return; }
   track(g, c, a.id, t0, t1, {color, draw: a.draw ?? 0.5, k: a.k});
 });
 

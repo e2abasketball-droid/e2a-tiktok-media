@@ -377,7 +377,7 @@ const g3Geometry = (src: THREE.BufferGeometry, out: {P: Float32Array; J: Uint16A
 type Inst = {obj: THREE.Object3D; rig: Rig; cloth?: ClothU; clothS?: ClothU; morphs?: THREE.Mesh[]};
 const instances = new Map<string, Inst>();
 const instanceOf = (template: THREE.Group, key: string, bonesDesc: ClipBone[], look: {skin?: string; num?: string; kit?: Record<string, string>; profile?: 'academy'; cloth2?: boolean; g3?: boolean; v3?: boolean; v32?: boolean; neutral?: boolean}) => {
-  const k = `${template.uuid}|${key}|${look.skin}|${look.num}|${look.profile ?? ''}|${look.cloth2 ? 2 : 1}${look.g3 ? '|g3' : ''}${look.v3 ? '|v3' : ''}${look.v32 ? '|v32' : ''}${look.neutral ? '|neutral' : ''}`;
+  const k = `${template.uuid}|${key}|${look.skin}|${look.num}|${look.profile ?? ''}|${look.cloth2 ? 2 : 1}${look.g3 ? '|g3' : ''}${look.v3 ? '|v3' : ''}${look.v32 ? '|v32' : ''}${look.neutral ? '|neutral' : ''}${look.kit ? `|${look.kit.jersey}` : ''}`; // 2026-12-18: kit in the key (kitSet *Swap per shot)
   let it = instances.get(k);
   if (it) return it;
   const obj = SkeletonUtils.clone(template);

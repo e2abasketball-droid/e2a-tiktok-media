@@ -1,0 +1,322 @@
+{
+ "pg-drop": {
+  "title": "PnR read A: the big stays back in a drop -> attack the space, balanced pull-up",
+  "duration": 6.993,
+  "marks": {
+   "start": 0.0,
+   "SCAN": 0.0,
+   "TOP": 1.934,
+   "ORGANIZE": 1.934,
+   "THREAT_LEFT": 2.269,
+   "SCREEN_SET": 2.816,
+   "USE_SCREEN": 2.816,
+   "TURN_CORNER": 3.878,
+   "ballscreen": 2.816,
+   "ballscreen_hit": 3.36,
+   "X1_TRAILS": 3.66,
+   "ROLL": 3.76,
+   "SPACE": 3.878,
+   "shot": 4.873,
+   "shot_in": 5.793,
+   "end": 6.993
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 2.816,
+    "t_off": 3.71,
+    "contact": 3.36,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ },
+ "pg-show": {
+  "title": "PnR read B: the big steps up -> pocket pass to the roller",
+  "duration": 7.861,
+  "marks": {
+   "start": 0.0,
+   "SCAN": 0.0,
+   "TOP": 1.934,
+   "ORGANIZE": 1.934,
+   "THREAT_LEFT": 2.269,
+   "SCREEN_SET": 2.816,
+   "USE_SCREEN": 2.816,
+   "TURN_CORNER": 3.878,
+   "ballscreen": 2.816,
+   "ballscreen_hit": 3.36,
+   "X1_TRAILS": 3.66,
+   "BIG_STEPS_UP": 2.866,
+   "ROLL": 3.71,
+   "pocket": 4.964,
+   "pocket_c": 5.663,
+   "POCKET_PASS": 4.964,
+   "layup": 6.261,
+   "layup_in": 6.661,
+   "gather": 5.663,
+   "end": 7.861
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 2.816,
+    "t_off": 3.71,
+    "contact": 3.36,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ },
+ "pg-help": {
+  "title": "PnR read C: weak-side help on the roller -> find the open shooter",
+  "duration": 9.342,
+  "marks": {
+   "start": 0.0,
+   "SCAN": 0.0,
+   "TOP": 1.934,
+   "ORGANIZE": 1.934,
+   "THREAT_LEFT": 2.269,
+   "SCREEN_SET": 2.816,
+   "USE_SCREEN": 2.816,
+   "TURN_CORNER": 3.878,
+   "ballscreen": 2.816,
+   "ballscreen_hit": 3.36,
+   "X1_TRAILS": 3.66,
+   "BIG_STEPS_UP": 2.866,
+   "ROLL": 3.71,
+   "WEAK_SIDE_HELP": 4.01,
+   "skip": 5.604,
+   "skip_c": 6.572,
+   "SKIP_PASS": 5.604,
+   "CORNER_CATCH": 6.572,
+   "shot": 7.072,
+   "shot_in": 8.142,
+   "end": 9.342
+  },
+  "calls": [
+   {
+    "t": 4.11,
+    "player": "X3",
+    "text": "BALL!"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 2.816,
+    "t_off": 3.71,
+    "contact": 3.36,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ },
+ "pg-under": {
+  "title": "Be a threat: X1 goes under the screen -> pull-up three",
+  "duration": 6.345,
+  "marks": {
+   "start": 0.0,
+   "SCAN": 0.0,
+   "TOP": 1.934,
+   "ORGANIZE": 1.934,
+   "THREAT_LEFT": 2.269,
+   "SCREEN_SET": 2.816,
+   "USE_SCREEN": 2.816,
+   "ballscreen": 2.816,
+   "UNDER": 2.966,
+   "shot": 4.075,
+   "shot_in": 5.145,
+   "end": 6.345
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 2.816,
+    "t_off": 3.766,
+    "contact": null,
+    "kind": "ball",
+    "legal": true,
+    "hit": false
+   }
+  ],
+  "court": "half"
+ },
+ "pg-lead": {
+  "title": "Make everyone better: two on the ball -> short roll -> 4 v 3 -> extra pass -> corner three",
+  "duration": 11.941,
+  "marks": {
+   "start": 0.0,
+   "SCAN": 0.0,
+   "TOP": 1.934,
+   "ORGANIZE": 1.934,
+   "THREAT_LEFT": 2.269,
+   "SCREEN_SET": 2.816,
+   "USE_SCREEN": 2.816,
+   "TURN_CORNER": 3.878,
+   "ballscreen": 2.816,
+   "ballscreen_hit": 3.36,
+   "X1_TRAILS": 3.66,
+   "TWO_ON_BALL": 4.068,
+   "SHORT_ROLL": 3.71,
+   "p1": 4.782,
+   "p1_c": 5.393,
+   "FIRST_ADVANTAGE": 4.782,
+   "p2": 6.393,
+   "p2_c": 7.15,
+   "p3": 7.57,
+   "p3_c": 8.391,
+   "EXTRA_PASS": 7.57,
+   "shot": 8.871,
+   "shot_in": 9.941,
+   "CELEBRATE": 10.241,
+   "end": 11.941
+  },
+  "calls": [],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 2.816,
+    "t_off": 3.71,
+    "contact": 3.36,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ },
+ "pg-break": {
+  "title": "Push when you have numbers: outlet to 1, 3-on-2, draw the top defender, layup",
+  "duration": 8.494,
+  "marks": {
+   "start": 0.0,
+   "outlet": 0.15,
+   "outlet_c": 0.828,
+   "OUTLET": 0.15,
+   "PUSH": 0.928,
+   "kick": 4.208,
+   "kick_c": 4.959,
+   "DRAW_AND_KICK": 4.208,
+   "layup": 6.894,
+   "layup_in": 7.294,
+   "gather": 6.296,
+   "end": 8.494
+  },
+  "calls": [],
+  "screens": [],
+  "court": "full"
+ },
+ "pg-iso": {
+  "title": "Skills: both hands, change of pace (hesitation), pull-up",
+  "duration": 5.815,
+  "marks": {
+   "start": 0.0,
+   "LEFT_HAND": 0.0,
+   "CROSSOVER": 1.033,
+   "HESITATION": 1.95,
+   "BURST": 2.354,
+   "shot": 3.695,
+   "shot_in": 4.615,
+   "PULL_UP": 3.695,
+   "end": 5.815
+  },
+  "calls": [],
+  "screens": [],
+  "court": "half"
+ },
+ "pg-protect": {
+  "title": "Skills: ball security under real pressure, safe outlet",
+  "duration": 4.211,
+  "marks": {
+   "start": 0.0,
+   "PRESSURE": 0.0,
+   "RETREAT": 0.1,
+   "outlet": 2.274,
+   "outlet_c": 3.011,
+   "SAFE_OUTLET": 2.274,
+   "end": 4.211
+  },
+  "calls": [],
+  "screens": [],
+  "court": "half"
+ },
+ "pg-transdef": {
+  "title": "Defense: turnover -> 1 sprints back first, stops the ball, team organized in transition",
+  "duration": 5.435,
+  "marks": {
+   "start": 0.0,
+   "TURNOVER": 0.0,
+   "SPRINT_BACK": 0.12,
+   "STOP_THE_BALL": 2.363,
+   "reverse": 3.449,
+   "reverse_c": 4.207,
+   "BALL_STOPPED": 3.449,
+   "end": 5.435
+  },
+  "calls": [
+   {
+    "t": 1.963,
+    "player": "X1",
+    "text": "BALL! GET BACK!"
+   }
+  ],
+  "screens": [],
+  "court": "full"
+ },
+ "pg-onball": {
+  "title": "Defense: contain the ball, communicate the screen, team reacts together",
+  "duration": 6.544,
+  "marks": {
+   "start": 0.0,
+   "DRIVE_RIGHT": 0.2,
+   "CONTAIN": 1.403,
+   "SCREEN_COMING": 0.9,
+   "COMMUNICATE": 2.102,
+   "ballscreen": 3.252,
+   "ballscreen_hit": 3.502,
+   "OVER_THE_TOP": 3.502,
+   "swing": 4.641,
+   "swing_c": 5.344,
+   "end": 6.544
+  },
+  "calls": [
+   {
+    "t": 2.102,
+    "player": "X1",
+    "text": "SCREEN LEFT!"
+   },
+   {
+    "t": 2.502,
+    "player": "X5",
+    "text": "I GOT YOU!"
+   }
+  ],
+  "screens": [
+   {
+    "screener": "O5",
+    "target": "X1",
+    "t_set": 3.252,
+    "t_off": 4.291,
+    "contact": 3.502,
+    "kind": "ball",
+    "legal": true,
+    "hit": true
+   }
+  ],
+  "court": "half"
+ }
+}

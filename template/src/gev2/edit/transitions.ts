@@ -50,6 +50,8 @@ export const TRANSITIONS: Record<string, Transition> = {
       c = c * (1.0 + 0.5 * halo) + goldL * (1.9 * core + 0.34 * halo + 0.10 * tail);
       return c + goldL * 0.5 * line(d - 0.085, 0.003) + goldL * 0.22 * line(d - 0.115, 0.0016);
     }`},
+  worldShift: {frames: 45, shutter: 1, why: 'one moment, two worlds: the game becomes the practice court round the player who made the mistake (shot B carries `front`; both shots: same play second, same camera)', glsl: /* glsl */ `
+    vec3 tr(vec2 u, float p){ vec3 k = texture2D(B, u).rgb; return k.r > 0.992 && k.g < 0.008 && k.b > 0.992 ? a(u) : b(u); }`},
   navyCurtain: {frames: 14, shutter: 16, why: 'new chapter: the subject changes, the eye rests on navy for two frames (args.logo: identity version)', set: (c, a) => { const l = a.logo ? c.logo() : null; return {T: l?.tex, u0: [l ? 1 : 0, l?.asp ?? 1, 0.46, 0]}; }, glsl: /* glsl */ `
     vec3 tr(vec2 u, float p){
       float w = u.x + (u.y - 0.5) * 0.24, L = mix(-0.18, 1.22, io(p / 0.62)), R = mix(-0.18, 1.22, io((p - 0.38) / 0.62));

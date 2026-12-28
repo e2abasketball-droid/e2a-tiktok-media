@@ -75,6 +75,10 @@ export const LIGHTS = {
   socialV21: {body: 1.85, bounce: 0.6, front: 0.24, pure: [0.42, 0.25], env: {top: '#0C1428', horizon: '#1C2B4C', floor: '#3E2C1A', boxes: 4, boxK: 7, ribbon: GOLD, ribbonK: 3, front: 0.9, k: 0.68}, hemi: ['#CBD7F2', '#6B4A2C', 0.46],
     lights: [{color: '#FFEFD9', k: 3.4, from: [6.2, 5, 13], shadow: 0.06}, {color: '#EAF0FF', k: 1.15, from: [-8, 7, 12.5], shadow: 0.09}, {color: GOLD, k: 2.8, from: [-9, -9, 5.5]}, {color: COOL, k: 2.7, from: [10, -8, 6]}],
     pool: {r0: 4.5, r1: 15, min: 0.34, follow: 0.7}, crowd: 0.72, crowdRim: ['#8FA8DC', 0.14], haze: {color: '#22366A', k: 0.010}, beams: 0.6, beamColor: '#E4E6FF'},
+  /** Coaching Lab V004: a big game at night. The stands get their own light, the floor a harder key */
+  matchNight: {body: 1.85, bounce: 0.6, front: 0.24, pure: [0.42, 0.25], env: {top: '#0C1428', horizon: '#1C2B4C', floor: '#3E2C1A', boxes: 4, boxK: 7, ribbon: GOLD, ribbonK: 3, front: 0.9, k: 0.68}, hemi: ['#CBD7F2', '#6B4A2C', 0.46],
+    lights: [{color: '#FFEFD9', k: 3.7, from: [6.2, 5, 13], shadow: 0.06}, {color: '#EAF0FF', k: 1.15, from: [-8, 7, 12.5], shadow: 0.09}, {color: GOLD, k: 2.8, from: [-9, -9, 5.5]}, {color: COOL, k: 2.7, from: [10, -8, 6]}],
+    pool: {r0: 4.5, r1: 15, min: 0.34, follow: 0.7}, crowd: 1.5, crowdRim: ['#A9BEEA', 0.36], haze: {color: '#22366A', k: 0.010}, beams: 0.85, beamColor: '#E4E6FF'},
   /** V2.1 · Tactical Professional. The same lamps as big soft banks (about 5000 K): one direction, so a body has a lit and a shaded side and its shadow says where the feet are, but no part of the half
    *  court is darker than the rest; the boards beside the court and the hall keep two thirds of the light */
   tacticalV21: {body: 1.5, bounce: 0.6, front: 0.28, pure: [0.35, 0.2], env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.95}, hemi: ['#EAF0FF', '#94785A', 0.64],
@@ -99,6 +103,10 @@ export const LIGHTS = {
   tacticalV3: {body: 1.9, bounce: 0.6, front: 0.4, pure: [0.35, 0.2], env: {top: '#3A4456', horizon: '#465068', floor: '#5E5140', boxes: 6, boxK: 5, front: 1.7, k: 0.75}, hemi: ['#EAF0FF', '#94785A', 0.45],
     lights: [{color: '#FFF8EC', k: 2.8, from: [5, 6, 14], shadow: 0.08}, {color: '#EEF3FF', k: 0.95, from: [-8, 5, 12], shadow: 0.12}, {color: '#FFE2B0', k: 2.0, from: [-8, -9, 6]}, {color: '#D3E2FF', k: 2.0, from: [9, -8, 6]}],
     pool: {r0: 2.4, r1: 8.6, min: 0.34, follow: 0.85}, crowd: 0.58, crowdRim: ['#8FA8DC', 0.10], haze: {color: '#3A4970', k: 0.005}},
+  /** Coaching Lab, world B: rows of long lamps under a pale roof and daylight from the windows on the right. Even, neutral, soft shadows; nobody is staged */
+  trainingHall: {body: 1.25, bounce: 0.6, front: 0.14, pure: [0.3, 0.15], env: {top: '#8E99A8', horizon: '#A3ACB8', floor: '#8A6D4C', boxes: 8, boxK: 3.6, front: 0.9, k: 0.78}, hemi: ['#F2F5FA', '#A88A66', 0.7],
+    lights: [{color: '#FFFBF3', k: 2.0, from: [3, 4, 16], shadow: 0.09}, {color: '#EAF2FF', k: 1.25, from: [11, 2, 9], shadow: 0.12}, {color: '#FFFFFF', k: 0.35, from: [-8, -9, 9]}],
+    pool: {r0: 30, r1: 60, min: 1}, crowd: 1, haze: {color: '#C4CCD6', k: 0.0025}},
 } satisfies Record<string, LightPreset>;
 export type LightName = keyof typeof LIGHTS;
 export const lightOf = (l: LightName | LightPreset): LightPreset => (typeof l === 'string' ? LIGHTS[l] : l);

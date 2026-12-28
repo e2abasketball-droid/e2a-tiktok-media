@@ -1,0 +1,66 @@
+{
+ "version": "master",
+ "fps": 30,
+ "voice": "/tmp/lm/audio/01_VOICEOVER.wav",
+ "duration": 43.8,
+ "note": "8 low-key events from the E2A Sound Design Library. Never a ball-bounce sound.",
+ "events": [
+  {
+   "t": 0.15,
+   "type": "HOOK_IMPACT",
+   "rel_db": -16,
+   "visual": "ONE DEFENDER. hook text",
+   "voice_mode": "under"
+  },
+  {
+   "t": 12.7,
+   "type": "DECISION_FREEZE",
+   "rel_db": -20,
+   "visual": "state B frozen: one defender, two shooters",
+   "voice_mode": "under"
+  },
+  {
+   "t": 15.645,
+   "type": "THREAT_TAG",
+   "rel_db": -19,
+   "visual": "TOO EARLY: X3 commits to the corner",
+   "voice_mode": "under"
+  },
+  {
+   "t": 19.129,
+   "type": "FINAL_REVEAL",
+   "rel_db": -20,
+   "visual": "the wing three drops (the mistake)",
+   "voice_mode": "under"
+  },
+  {
+   "t": 20.2,
+   "type": "SECOND_READ",
+   "rel_db": -19,
+   "visual": "reset to the same state B",
+   "voice_mode": "under"
+  },
+  {
+   "t": 24.95,
+   "type": "PASS_REVEAL",
+   "rel_db": -21,
+   "visual": "the pass to the wing (closeout on the flight)",
+   "voice_mode": "under"
+  },
+  {
+   "t": 29.8,
+   "type": "TACTICAL_TRANSITION",
+   "rel_db": -19,
+   "visual": "wide: both recoveries at the same time",
+   "voice_mode": "under"
+  },
+  {
+   "t": 34.525,
+   "type": "MUSICAL_RESOLUTION",
+   "rel_db": -19,
+   "visual": "both shooters covered",
+   "voice_mode": "under"
+  }
+ ],
+ "words": "/tmp/lm/edit-words.json"
+}

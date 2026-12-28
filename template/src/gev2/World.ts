@@ -72,6 +72,15 @@ export type Gev2Spec = VfxSpec & {
   house?: HouseKey[];
   /** seconds added to the clock of the LED boards: which words stand behind the players of this shot (the text runs 0.022 of its loop per second) */
   boards?: number;
+  /** false = the cube over the centre circle is not drawn in this shot (opt-in; for high cameras whose view runs across the centre line, where it would hide players) */
+  cube?: boolean;
+  /** play second at which the stands get up although no ball goes in (a fast break that smells of a basket); default: the make of the play */
+  rise?: number;
+  /** false = the banners under the roof behind both baskets are not drawn in this shot (opt-in; a banner close to a high camera shows its letters mirrored) */
+  banners?: boolean;
+  /** WORLD SHIFT (Coaching Lab V003): this shot is only drawn inside a circle on the floor that grows from `at` (play metres); r = [[clip second, metres], ...]. Outside of it the picture carries a key colour that the
+   *  `worldShift` cut of the editing layer fills with the shot before: same bodies, same camera, other arena, light and clothes */
+  front?: {at: [number, number]; r: [number, number][]; edge?: number};
   /** controlled comparison: frame n shows clip second `at` under take n, same bodies, same camera, one browser page (tools/gev2/look_lab.py). A take goes on top of the style of the shot */
   takes?: {at: number; list: {light?: unknown; grade?: unknown; court?: unknown}[]};
   /** print milliseconds per stage to the browser console (GEV2_LOG=info shows them) */
@@ -109,6 +118,12 @@ export const glowing = (h: HouseKey[], clip: number) => {
   if (h.length < 2) return H;
   const past = [0.25, 0.5, 0.75].map((x) => ({w: (1 - x) ** 2, q: houseAt(h, clip - x * AFTERGLOW)})), most = (f: (q: ReturnType<typeof houseAt>) => number) => Math.max(f(H), ...past.map((p) => p.w * f(p.q)));
   return {...H, key: most((q) => q.key), hall: most((q) => q.hall), front: most((q) => q.front), rim: (n: number) => most((q) => q.rim(n))};
+};
+/** radius of the world shift at a clip second; after the last key the whole picture is this world */
+const frontAt = (f: Gev2Spec['front'], clip: number): [number, number, number, number] | undefined => {
+  if (!f || clip > f.r[f.r.length - 1][0] + 1e-6) return undefined;
+  const k = f.r.findIndex((q) => q[0] >= clip), [t1, b] = f.r[Math.max(0, k)], [t0, a] = f.r[Math.max(0, k - 1)], x = t1 > t0 ? Math.max(0, Math.min(1, (clip - t0) / (t1 - t0))) : 1;
+  return [f.at[0], f.at[1], a + (b - a) * x, f.edge ?? 1];
 };
 /** a light preset as it stands at one moment of the house lights, for a renderer that takes one preset per picture (tools/gev2/cycles) */
 export const housed = (L: LightPreset, h: HouseKey[] | undefined, clip: number): LightPreset => {
@@ -417,17 +432,17 @@ export class World {
     const tP = performance.now();
     // floor projection layer
     const yaw = (Math.atan2(k.target[0] - k.pos[0], k.pos[1] - k.target[1]) * 180) / Math.PI;
-    const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw, ink: this.style.court.proj?.ink, cam: k}));
+    const n = paintFloor(this.court.g, spec.floor ?? [], makeCtx({t, clip, play: this.play, anim: this.anim, pal: this.style.palette, yaw, ink: this.style.court.proj?.ink, cam: k}), this.court.window);
     this.court.commit(n);
     const tF = performance.now();
-    this.arena.update({t, clip: clip + (spec.boards ?? 0), cam: this.camera.position, make: this.make});
+    this.arena.update({t, clip: clip + (spec.boards ?? 0), cam: this.camera.position, make: spec.rise ?? this.make, cube: spec.cube, banners: spec.banners});
     const own = this.play as {shotClock?: number; gev2?: {shotClock?: number}} | undefined;
     this.arena.setClock(clockAt(spec.shotClock ?? own?.gev2?.shotClock ?? own?.shotClock, t, this.make));
     const focus = this.focusAt(clip, t, k);
     const tier = this.pipe.tier;
     let span = tier.sub > 1 ? (spec.shutter ?? tier.shutter) / (spec.fps ?? 30) : 0, subs: number | undefined;
     if (tier.adapt && span > 0) ({span, n: subs} = this.adapt(clip, span, tier.adapt, frame));
-    this.pipe.render({n: subs,scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, standsNear: this.style.standsNear ?? 0, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
+    this.pipe.render({front: frontAt(spec.front, clip), n: subs,scene: this.scene, camera: this.camera, court: this.court, grade: this.grade, focus, stands: this.stands, standsNear: this.style.standsNear ?? 0, seed: frame, reflect: (this.style.court.reflect ?? 1) > 0,
       sub: tier.sub > 1 ? (o) => { this.pose(clip + o * span); } : undefined}, this.light.haze && this.keyNow !== 1 ? {...this.light.haze, k: this.light.haze.k * this.keyNow} : this.light.haze);
     if (spec.profile) console.log(`gev2 frame ${frame}: ${(performance.now() - T0).toFixed(0)} ms | ${Object.entries({pose: tP - T0, floor: tF - tP, ...this.pipe.prof!}).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' | ')} | calls ${this.gl.info.render.calls} tris ${this.gl.info.render.triangles}`);
   }

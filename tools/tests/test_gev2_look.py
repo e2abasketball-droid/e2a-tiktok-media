@@ -133,7 +133,9 @@ def test_every_style_points_to_presets_that_exist():
     L, G, A, K, W = names('lights.ts', 'LIGHTS'), names('post.ts', 'GRADES'), names('Arena.tsx', 'ARENAS'), names('kits.ts', 'KITS'), names('Court.tsx', 'WOODS')
     for n, t in styles().items():
         get = lambda k: re.search(k + r": '(\w+)'", t)
-        assert get('light')[1] in L and get('grade')[1] in G and get('wood')[1] in W, n
+        assert get('light')[1] in L and get('grade')[1] in G, n
+        own = re.search(r'wood: \{([^}]*)\}', t)            # a board of its own (Court.tsx: WoodName | Wood) must be complete
+        assert get('wood')[1] in W if own is None else set(re.findall(r'(\w+):', own[1])) >= {'light', 'dark', 'tone', 'grain', 'gap', 'rough', 'reflect'}, n
         assert get('arena') is None or get('arena')[1] in A, n
         o, x = re.search(r"kits: \{O: '(\w+)', X: '(\w+)'\}", t).groups()
         assert o in K and x in K and o != x and not {o, x} & {'maskO', 'maskX'}, n

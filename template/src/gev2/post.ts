@@ -49,6 +49,8 @@ export const GRADES = {
   tacticalPro: {exposure: 1.03, tone: 'neutral', contrast: 1.03, sat: 1.04, lift: [0, 0.001, 0.004], gamma: [1.01, 1.01, 1.02], gain: [1, 1, 1], shadowTint: '#22304E', highTint: '#FFF4E0', split: 0.08, vignette: 0.12, grain: 0.008, bloom: 0.28, bloomThr: 1.25, sharpen: 0.4},
   /** V2.1 */
   socialV21: {exposure: 1.06, tone: 'filmic', contrast: 1.04, sat: 1.02, lift: [0.004, 0.007, 0.016], gamma: [1.02, 1.02, 1.04], gain: [1.01, 1.0, 0.985], shadowTint: '#1A2E56', highTint: '#FFEBC8', split: 0.16, vignette: 0.24, grain: 0.014, bloom: 0.42, bloomThr: 1.1, sharpen: 0.3},
+  /** Coaching Lab, world B: neutral, clean, a little open */
+  trainingHall: {exposure: 0.92, tone: 'neutral', contrast: 1.05, sat: 1.04, lift: [0.002, 0.003, 0.005], gamma: [1.0, 1.0, 1.0], gain: [1, 1, 1], shadowTint: '#2A3448', highTint: '#FFFBF2', split: 0.04, vignette: 0.08, grain: 0.005, bloom: 0.16, bloomThr: 1.4, sharpen: 0.4},
   tacticalV21: {exposure: 1.04, tone: 'neutral', contrast: 1.03, sat: 1.04, lift: [0.004, 0.007, 0.014], gamma: [1.02, 1.02, 1.03], gain: [1, 1, 1], shadowTint: '#22304E', highTint: '#FFF4E0', split: 0.08, vignette: 0.14, grain: 0.006, bloom: 0.24, bloomThr: 1.3, sharpen: 0.4},
   /** V3 · A, D, F (styles.ts LIGHTING) */
   broadcastV3: {exposure: 0.84, tone: 'neutral', contrast: 1.02, sat: 1.03, lift: [0.002, 0.003, 0.006], gamma: [1.02, 1.02, 1.02], gain: [1, 1, 1], shadowTint: '#24304A', highTint: '#FFF7EC', split: 0.05, vignette: 0.1, grain: 0.008, bloom: 0.3, bloomThr: 1.25, sharpen: 0.35},
@@ -71,6 +73,7 @@ const standsU = () => ({uC: {value: new THREE.Vector3()}, uF: {value: new THREE.
 export type FrameArgs = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; court: {u: Record<string, {value: any}>}; grade: Grade; focus?: Focus; /** blur radius outside the court, in screen widths */ stands?: number; /** 0..1, V3: more of it where the stands are near the lens (STANDS) */ standsNear?: number; seed: number; reflect: boolean;
   /** called for each sub-frame with the time offset in -0.5..0.5 of the shutter; CINEMATIC_GL only */
   sub?: (offset: number) => void;
+  /** world shift: x, y (play metres), radius, strength of the gold edge */ front?: [number, number, number, number];
   /** sub-frames of this frame (ULTRA_ADAPT); the tier's `sub` otherwise */
   n?: number};
 
@@ -163,7 +166,7 @@ export class Pipeline {
         if (R > 0.0004) for (int i = 0; i < 12; i++) { float f = sqrt((float(i) + 0.5) / 12.0); float th = float(i) * 2.39996323; vec2 u = vUv + vec2(cos(th), sin(th) * aspect) * f * R; float g = smoothstep(0.2, 0.7, coc(u) / c0); c += texture2D(t, u).rgb * g; w += g; }
         gl_FragColor = vec4(c / w, 1.0); }`, {t: {value: null}, d: {value: this.beauty.depthTexture}, near: {value: 0.1}, far: {value: 120}, focus: {value: 10}, ap: {value: 0}, aspect: {value: w / h}, maxR: {value: 0.011}, range: {value: 0}, k: {value: 0.42}, ...standsU()});
     this.mAcc = mat('uniform sampler2D t; uniform float k; void main(){ gl_FragColor = vec4(min(texture2D(t, vUv).rgb, vec3(30.0)) * k, 1.0); }', {t: {value: null}, k: {value: 1}}, {blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true});
-    this.mOut = mat(`uniform sampler2D t, bl, d; uniform vec2 px; uniform float ex, contrast, sat, split, vig, grain, bk, seed, aspect, near, far, sharp, hazeK; uniform vec3 lift, gam, gain, sT, hT, hazeC; uniform int tone;
+    this.mOut = mat(`uniform sampler2D t, bl, d; uniform vec4 front; uniform vec3 uC, uF, uR, uU; uniform vec2 px; uniform float ex, contrast, sat, split, vig, grain, bk, seed, aspect, near, far, sharp, hazeK; uniform vec3 lift, gam, gain, sT, hT, hazeC; uniform int tone;
       float h1(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
       vec3 filmic(vec3 x){ mat3 m1 = mat3(0.59719,0.07600,0.02840,0.35458,0.90834,0.13383,0.04823,0.01566,0.83777); mat3 m2 = mat3(1.60475,-0.10208,-0.00327,-0.53108,1.10813,-0.07276,-0.07367,-0.00605,1.07602);
         vec3 v = m1 * (x * 0.92); vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return clamp(m2 * (a / b), 0.0, 1.0); }
@@ -188,7 +191,11 @@ export class Pipeline {
         vec3 sc = c + (sT - 0.5 * (sT.r + sT.g + sT.b) / 1.5) * (1.0 - smoothstep(0.0, 0.55, l)) * split * 0.5; vec3 hc = sc * mix(vec3(1.0), hT, smoothstep(0.4, 1.0, l) * split); c = hc;
         float g = h1(gl_FragCoord.xy + seed * vec2(37.7, 91.3)) + h1(gl_FragCoord.xy * 1.01 + seed * vec2(11.1, 53.9)) - 1.0;
         c += g * grain * (0.35 + 0.65 * (1.0 - abs(2.0 * l - 1.0)));
-        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`, {t: {value: null}, bl: {value: null}, d: {value: this.beauty.depthTexture}, px: {value: new THREE.Vector2(1 / W, 1 / H)}, ex: {value: 1}, contrast: {value: 1}, sat: {value: 1}, split: {value: 0}, vig: {value: 0}, grain: {value: 0}, bk: {value: 0}, seed: {value: 0}, aspect: {value: w / h},
+        // world shift: only what stands within front.z metres of front.xy is drawn; the rest is the key colour KEY, which the editing layer replaces with the other world (transitions.ts worldShift)
+        if (front.z >= 0.0) { vec2 s = vUv * 2.0 - 1.0; vec3 w = uC + (uF + uR * s.x + uU * s.y) * lin(texture2D(d, vUv).x);
+          float q = length(vec2(w.x, -w.z) - front.xy) - front.z, a = 0.018 + 0.0022 * lin(texture2D(d, vUv).x);
+          c = q > 0.0 ? vec3(1.0, 0.0, 1.0) : mix(min(c, vec3(0.985)), vec3(0.98, 0.86, 0.56), front.w * (1.0 - 0.88 * smoothstep(0.04, 0.3, w.y)) * (0.92 * (1.0 - smoothstep(a, a * 1.6, -q)) + 0.16 * exp(q / 0.42))); }
+        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`, {front: {value: new THREE.Vector4(0, 0, -1, 0)}, uC: {value: new THREE.Vector3()}, uF: {value: new THREE.Vector3()}, uR: {value: new THREE.Vector3()}, uU: {value: new THREE.Vector3()}, t: {value: null}, bl: {value: null}, d: {value: this.beauty.depthTexture}, px: {value: new THREE.Vector2(1 / W, 1 / H)}, ex: {value: 1}, contrast: {value: 1}, sat: {value: 1}, split: {value: 0}, vig: {value: 0}, grain: {value: 0}, bk: {value: 0}, seed: {value: 0}, aspect: {value: w / h},
       near: {value: 0.1}, far: {value: 120}, sharp: {value: 0}, hazeK: {value: 0}, hazeC: {value: new THREE.Color()}, lift: {value: new THREE.Vector3()}, gam: {value: new THREE.Vector3(1, 1, 1)}, gain: {value: new THREE.Vector3(1, 1, 1)}, sT: {value: new THREE.Vector3()}, hT: {value: new THREE.Vector3(1, 1, 1)}, tone: {value: 0}});
   }
   /** set by spec.profile: GPU-complete milliseconds per stage, printed by World */
@@ -400,6 +407,11 @@ export class Pipeline {
     f.bl.value = prev.texture;
     f.ex.value = g.exposure; f.contrast.value = g.contrast; f.sat.value = g.sat; f.split.value = g.split; f.vig.value = g.vignette; f.grain.value = g.grain; f.bk.value = g.bloom * 0.16;
     f.seed.value = o.seed % 997; f.near.value = o.camera.near; f.far.value = o.camera.far; f.sharp.value = g.sharpen ?? 0.25;
+    if (o.front) {
+      const e = o.camera.matrixWorld.elements, h = Math.tan((o.camera.fov * Math.PI) / 360);
+      f.uC.value.setFromMatrixPosition(o.camera.matrixWorld); f.uF.value.set(-e[8], -e[9], -e[10]); f.uR.value.set(e[0], e[1], e[2]).multiplyScalar(h * o.camera.aspect); f.uU.value.set(e[4], e[5], e[6]).multiplyScalar(h);
+    }
+    f.front.value.set(...(o.front ?? [0, 0, -1, 0]));
     f.hazeK.value = haze?.k ?? 0;
     if (haze) f.hazeC.value.set(haze.color).multiplyScalar(0.35);
     f.lift.value.set(...g.lift); f.gam.value.set(...g.gamma); f.gain.value.set(...g.gain);

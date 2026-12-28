@@ -59,3 +59,11 @@
 - Repo is public: the auto-mode classifier sometimes blocks pushing media; never push footage/frames.
 - Network: Wikimedia rate-limits, coaching/rules sites DNS-blocked, drive.google.com blocked in some envs, YouTube can't be
   checked from the cloud.
+
+## 2026-12-21 Zone Overload V001 (Continuous Learning)
+- [OUTPUT] Rim camera from behind the finisher (yaw -150) stacked the pinned X5 visually on the open cutter: the WIDE OPEN payoff read as contested. Check payoff shots side-on (yaw -90 fixed it).
+- [CODE] Word anchors: `wt('screen')` hit the earlier "step-up screen"; use the occurrence (`wt(w, n)`) or a time window. The plates generator's speed/continuity asserts caught it.
+- [OUTPUT] E2A library tracks end naturally ~43.2 s (cine-10): choose the music offset so the track reaches the program end (audio gate G11 caught a silence at the end).
+- [OUTPUT] An ellipsis written as a dash in an eleven_v4 continuous take produced a 0.18 s digital silence (narration validator DIGITAL_SILENCE). Prefer a comma.
+- [OUTPUT] 10 m-wide plays in portrait are width-bound: players small, empty floor at the bottom. Plan partial shots or a side camera for paint beats.
+- Regression: `tools/zo_validate.py` (52 checks: step-up set before use, help step, pins before cut, pass lane, open block, pull-up inside the arc).
