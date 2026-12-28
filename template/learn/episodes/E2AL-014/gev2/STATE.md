@@ -13,3 +13,10 @@
 ## 24 Dec ~09:20Z — DELIVERED (unpublished)
 - V7 master: 12,274 fr, 409.13 s, V6 audio stream-copied (md5 713a4654… identical), -14.8 LUFS, TP -1.6, flash PASS. sha256 f7b487ec…87b7, 372 MB.
 - e2a-learn-masters branch claude/project-thread-bxhsv9, PR #17 into claude/project-thread-gjv0re (replaces V6 per one-MP4 rule). Fresh-clone sha verified.
+
+## V8 (28 Dec, owner chapter-intro audit)
+- Cause: script never had spoken chapter titles (only ch1). Fix: one Nathaniel patch take (148 cr, flow ZmmZH17zWl62qJr76r2t), `_titles.py` inserts each title 0.45 s after its card + 1.0 s pause. Code = v8/v8-titles.patch on top of s87kmj 008b1c8e + v8/*.py.
+- Render: bridge fin014 cadee60c, `/home/user/e014work/v8full` (--no-bodies, anim v3full), 251 min.
+- Master V8 sha256 bfcc68f7…08c5, 432.7 s, -14.8 LUFS, TP -1.3, flash PASS, dropout gate PASS, real Scribe STT of master: 11 titles + last 10 s OK.
+- Masters PR #75 MERGED (92c1282) into claude/project-thread-gjv0re: e2al-014 = V8 only. Fresh-clone + lfs pull sha verified. Not published.
+- Rules gate (MASTER PROMPT v2): chapter/outro checks pass except ch2 heuristic ("1-3-1" vs "one-three-one", false positive) and OUTRO_REF (project reference file sha differs; our clip correlates 0.99999 with it). Play-motion findings noted only (owner: do not touch plays).
