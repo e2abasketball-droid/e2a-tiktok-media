@@ -29,9 +29,9 @@ def moments(r):
     frz = lambda k: round(r.t(k) + next(u[0] for u, v in zip(sh(k)['time'], sh(k)['time'][1:]) if abs(v[1] - u[1]) < 0.01), 3)
     M, b = r.M, r.b
     last = [w for w in r.words if w['word'].strip('.').lower() == 'rim'][-1]
-    return {'hook_freeze': frz('hook'), 'rewind': r.t('rewind') if 'rewind' in r.cut else None, 'screen': at('setup', M['contact.pnr']),
+    return {'hook_freeze': frz('hook') if 'hook' in r.at else None, 'rewind': r.t('rewind') if 'rewind' in r.cut else None, 'screen': at('setup', M['contact.pnr']),
             'roll_freeze': frz('roll'), 'read_freeze': frz('read'), 'pass': at('play', M['extra.release']),
-            'net': at('play', b.make), 'lesson': r.t('lesson'), 'replay': r.t('replay'), 'end': round(last['end'] + 0.3, 3)}
+            'net': at('play', b.make), 'lesson': r.t('lesson'), 'replay': r.t('replay') if 'replay' in r.at else None, 'end': round(last['end'] + 0.3, 3)}
 
 
 def curve(S, upto):
@@ -75,21 +75,21 @@ def main():
     json.dump([{**w, 'text': w['word']} for w in words], open(told, 'w'))
     RA.voice(f'{a.out}/take_master.wav', a.out, told, {'curve': curve(S, 7)}, end)      # continuous: no cut inside the master, no gap
     track = os.path.join(ROOT, a.track or S.get('sound', {}).get('track', TRACK))
-    hits = [m['hook_freeze'], m['read_freeze'], m['net'], m['replay']]
+    hits = [x for x in (m['hook_freeze'], m['read_freeze'], m['net'], m['replay']) if x is not None]
     RA.run('python3', f'{ROOT}/template/scripts/tactical-music-bed.py', '--track', track, '--voice', f'{a.out}/voice.wav', '--duration', end, '--events', ','.join(f'{x:.2f}' for x in hits), '--end-card', round(end - 1.2, 2),
            '--match', track, '--out', f'{a.out}/bed.wav', '--report', f'{a.out}/music.report.json')
     V, B = RA.load(f'{a.out}/voice.wav', 2), RA.load(f'{a.out}/bed.wav', 2)
     k = min(len(V), len(B))
     s = RA.speech(words, k)
     trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])
-    E = [dict(id='hook_freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['hook_freeze'], rel_db=S.get('sound', {}).get('hook_freeze_db', -15), visual='the short roll frozen, the cutter alone behind the help'),
+    E = [*([dict(id='hook_freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['hook_freeze'], rel_db=S.get('sound', {}).get('hook_freeze_db', -15), visual='the short roll frozen, the cutter alone behind the help')] if m['hook_freeze'] is not None else []),
          *([dict(id='rewind', type='SECOND_READ', t=m['rewind'], rel_db=-19, visual='time runs back to the start of the play')] if m['rewind'] is not None else []),
          dict(id='screen', type='SCREEN_IMPACT', t=m['screen'], rel_db=-15, visual='the ball screen hits the ball defender'),
          dict(id='roll_freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['roll_freeze'], rel_db=-17, visual='frozen off the screen: the roll and the cut are drawn'),
          dict(id='read_freeze', type='DECISION_FREEZE', t=m['read_freeze'], rel_db=-16, visual='"the defense collapses": the picture stops on the help, free floor for the cutter'),
          dict(id='pass', type='SPACE_REVEAL', t=m['pass'], rel_db=-17, visual='the extra pass leaves the hands over the help'),
          dict(id='net', type='NET', t=m['net'], rel_db=-10, visual='the lay-up falls through the ring'),
-         dict(id='replay', type='SECOND_READ', t=m['replay'], rel_db=-18, visual='cut to the cinematic REPLAY'),
+         *([dict(id='replay', type='SECOND_READ', t=m['replay'], rel_db=-18, visual='cut to the cinematic REPLAY')] if m['replay'] is not None else []),
          dict(id='end', type='FINAL_REVEAL', sound='resolve_sting_final', t=round(S['end']['mark'], 3), rel_db=-11, visual='the logo')]
     json.dump({'version': S['id'], 'fps': SR.FPS, 'voice': f'{a.out}/voice.wav', 'words': told, 'duration': end, 'density': {'max_events': 10, 'max_impacts': 2, 'merge_window_s': 0.8}, 'events': E},
               open(f'{a.out}/events.json', 'w'), indent=1)

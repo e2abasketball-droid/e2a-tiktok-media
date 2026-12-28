@@ -42,8 +42,12 @@ class Reel(V1.Reel):
         self.b = RD.Branch(S['play'], anim)
         self.c = {**V1.CAST, **S.get('cast', {})}
         self.cut = S['cut']
-        self.order = [k for k in ORDER if k in self.cut]
-        assert self.order in (ORDER, [k for k in ORDER if k != 'rewind']), f'the table `cut` needs these shots in this order: {ORDER} (rewind may be left out)'
+        if S.get('order'):                                     # opt-in (trial B): another shot order, e.g. the lesson first, no hook/replay; the clocked four stay in their order
+            self.order = list(S['order']) + ['last']
+            assert [k for k in self.order if k in CLOCKED] == list(CLOCKED) and set(self.order) <= set(ORDER) and set(self.order) == set(self.cut), f'story `order` {S["order"]} must name the shots of `cut` and keep {CLOCKED} in order'
+        else:
+            self.order = [k for k in ORDER if k in self.cut]
+            assert self.order in (ORDER, [k for k in ORDER if k != 'rewind']), f'the table `cut` needs these shots in this order: {ORDER} (rewind may be left out)'
         self.M = self.b.M
         self.look = {'kits': S.get('kits', {'O': 'white', 'X': 'navy'})}
         self.shots, self.at, self.cues = [], {}, []
@@ -208,14 +212,16 @@ class Reel(V1.Reel):
         H = lambda lines, t0, t1, auto, at=None, plate=False: {'type': 'headline', 't0': round(t0, 3), 't1': round(t1, 3), 'args': {'lines': lines, 'at': at or [0.0] * len(lines), 'plate': plate, 'auto': auto}}
         A = lambda **k: {'prefer': 'top', 'align': ['left', 'right', 'center'], 'min_dur': 0.6, **k}
         hook_end = s('Five') - 0.2 if not any(w['word'] == 'handler.' for w in self.words) else min(s('handler.', 'handler.') + 0.15, s('Five') - 0.2)   # a trial hook may be another line
-        L = [H(Ti['hook'], 0.08, hook_end, {'size': 112, 'min': 80, 'prefer': 'top', 'align': ['left', 'center', 'right'], 'pad': 6}, [0.0, round(s(S.get('hook_word', 'dangerous')) - 0.1, 3)]),
-             H(Ti['screen'], s('Five') - 0.1, s('As') - 0.1, A(size=66, min=46)),
+        first = self.order[0] == 'lesson'                                   # trial B opens on the lesson: its title is the hook
+        L = [H(Ti['hook'], 0.08, hook_end, {'size': 112, 'min': 80, 'prefer': 'top', 'align': ['left', 'center', 'right'], 'pad': 6}, [0.0, round(s(S.get('hook_word', 'dangerous')) - 0.1, 3)])] if 'hook' in self.order else []
+        L += [H(Ti['screen'], s('Five') - 0.1, s('As') - 0.1, A(size=66, min=46)),
              H(Ti['roll'], s('As') - 0.05, s('cuts') - 0.27, A(size=66, min=46)),                                           # off before the second hollow route
              H(Ti['help'], s('receives') + 0.35, s('collapses,') - 0.1, A(size=66, min=46)),                               # off when the help is drawn
              H(Ti['pass'], s('makes') - 0.3, s('Two') - 0.1, A(size=66, min=46)),
-             H(Ti['lesson'], s('key?') - 0.08, s('stopping') - 0.42,
+             H(Ti['lesson'], 0.05 if first else s('key?') - 0.08, s('stopping') - 0.42,
                A(size=92, min=50, min_dur=1.2, fallback={'lines': [Ti['lesson'][-1]], 'size': 70, 'min': 50}))]
-        L.append({'type': 'replay', 't0': round(t('replay') + 0.1, 3), 't1': round(t('last') - 1.3, 3), 'args': {'label': 'REPLAY'}})
+        if 'replay' in self.order:
+            L.append({'type': 'replay', 't0': round(t('replay') + 0.1, 3), 't1': round(t('last') - 1.3, 3), 'args': {'label': 'REPLAY'}})
         e = S['end']
         L.append({'type': 'mark', 't0': round(e['mark'], 3), 't1': round(t('last'), 3), 'args': e.get('mark_args', {})})
         cues, a = [], 0.0
@@ -231,10 +237,14 @@ class Reel(V1.Reel):
         return L
 
     def edit(self):
-        self.hook()
-        if 'rewind' in self.cut:
-            self.rewind()
-        self.setup(), self.roll(), self.read(), self.play(), self.lesson(), self.replay()
+        if self.S.get('order'):
+            for k in self.order[:-1]:
+                getattr(self, k)()
+        else:
+            self.hook()
+            if 'rewind' in self.cut:
+                self.rewind()
+            self.setup(), self.roll(), self.read(), self.play(), self.lesson(), self.replay()
         got = sum(round(s['duration'] * FPS) for s in self.shots)
         assert got == self.cut['last'], (got, self.cut['last'])
         return {'format': 'reel', 'fps': FPS, 'id': self.S['id'], 'shots': self.shots, 'cuts': [], 'layers': [] if self.clean else self.layers()}
@@ -260,7 +270,7 @@ class Reel(V1.Reel):
             out.append('play: "Two points" before the ball goes in')
         if clip_at(self.shots[self.at['play']]['time'], b.make) > self.d('play') - 0.3:
             out.append('play: the shot ends before the net has moved')
-        for kk in ('roll', 'read', 'play', 'lesson', 'replay'):
+        for kk in [k for k in ('roll', 'read', 'play', 'lesson', 'replay') if k in self.at]:
             K = self.shots[self.at[kk]]['time']
             for (x0, y0), (x1, y1) in zip(K, K[1:]):
                 v = (y1 - y0) / max(1e-6, x1 - x0)

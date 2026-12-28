@@ -1,0 +1,172 @@
+{
+ "id": "E2A_SHORT_ROLL_BASELINE_CUT_V002_TRIAL_B",
+ "about": "TRIAL B of V002 (owner 28 Dec 13:50Z: two totally different trial versions, +4 h and +8 h). Opens on the LESSON from above (\"The key? ... ball ... rim.\") as the hook, then the play once in real time, ends on the made basket (loop), no replay. Straight-on cameras (neither side of the master nor of trial A), cine-07. Same V002 take, 0 credits.",
+ "words": "short-roll-cut-v2-trialb.words.json",
+ "play": "gev2-srbc2",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "setup_from": 2.8,
+ "setup_to": 4.4,
+ "roll_to": 5.45,
+ "read_freeze": 5.72,
+ "read_to": 5.92,
+ "lesson_from": 5.0,
+ "lesson_to": 6.75,
+ "replay_speed": 0.55,
+ "cut": {
+  "lesson": 0,
+  "setup": 142,
+  "roll": 203,
+  "read": 320,
+  "play": 440,
+  "last": 576
+ },
+ "cams": {
+  "main": [
+   2,
+   60,
+   30
+  ],
+  "key": [
+   4,
+   58,
+   27
+  ],
+  "read": [
+   6,
+   45,
+   30
+  ],
+  "win": [
+   38,
+   60,
+   30
+  ],
+  "lesson": [
+   90,
+   24,
+   32
+  ]
+ },
+ "labels": [],
+ "titles": {
+  "hook": [
+   "x"
+  ],
+  "screen": [
+   "*PICK* AND ROLL"
+  ],
+  "roll": [
+   "ROLL *&* CUT"
+  ],
+  "help": [
+   "*13* LEAVES THE CUTTER"
+  ],
+  "pass": [
+   "*ONE* PASS"
+  ],
+  "lesson": [
+   "*BALL*",
+   "OR *RIM*?"
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-07.mp3",
+  "under": 15.5,
+  "presence": [
+   0,
+   4
+  ]
+ },
+ "end": {
+  "mark": 17.9,
+  "mark_args": {}
+ },
+ "script": "template/tactical/episodes/shortrollcut/script-v002.json",
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": 11,
+  "X2": 12,
+  "X3": 13,
+  "X4": 14,
+  "X5": 15
+ },
+ "subs": [
+  [
+   "The",
+   "key?",
+   "The key?"
+  ],
+  [
+   "Make",
+   "choose",
+   "Make the defense choose"
+  ],
+  [
+   "between",
+   "rim.",
+   "between stopping the ball\nand protecting the rim."
+  ],
+  [
+   "Five",
+   "One.",
+   "Five screens for One."
+  ],
+  [
+   "As",
+   "corner,",
+   "As One turns the corner,"
+  ],
+  [
+   "Three",
+   "baseline.",
+   "Three cuts\nalong the baseline."
+  ],
+  [
+   "Five",
+   "roll.",
+   "Five receives\non the short roll."
+  ],
+  [
+   "The",
+   "collapses,",
+   "The defense collapses,"
+  ],
+  [
+   "but",
+   "advantage.",
+   "but the cutter\nhas the advantage."
+  ],
+  [
+   "Five",
+   "pass.",
+   "Five makes the extra pass."
+  ],
+  [
+   "Two",
+   "points.",
+   "Two points."
+  ]
+ ],
+ "voice_lines": [
+  6,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "order": [
+  "lesson",
+  "setup",
+  "roll",
+  "read",
+  "play"
+ ]
+}
