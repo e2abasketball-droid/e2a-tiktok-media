@@ -20,3 +20,8 @@ Same lesson, same voice take, same plays/corrections; new picture only. NOT publ
 - 00:45Z sheet (step 30, 483 pics, ~3 s/pic) reviewed OK. 00:50Z full film launched on V2.1 (`NODE_OPTIONS=... bash /tmp/e007/run.sh --force`, resumable: re-run the same command; frames in /tmp/e007/video.mp4.frames). V3 frozen 3c45fd8 at 00:30Z = candidate, bridge not on V3.
 - 01:10Z RESTART on V3 frozen (e1632b5) via final bridge (76rupw cadee60c; local checkout 900e1c7): pins drawn, shot.again set (no --force), NODE_OPTIONS in run.sh. Overlap frames all plays 46 -> 10 (g1 1, m-cutlane 7, mid-extra 2). Film: `bash /tmp/e007/run.sh` (resumable), ~2 s/frame, ETA ~09:00Z. V2.1 film stopped at 726 frames (discarded); V2.1 sheet kept /tmp/e007-v21/sheet_step30.mp4.
 - 24 Dec 11:25Z DONE: V5 master (V3 engine) 482.87 s, 14,486 fr, sha256 86212cff…1690, -14.9 LUFS / TP -1.5, audio corr 0.99998 vs V4 mix. e2a-learn-masters branch claude/project-thread-bm13zt, PR #28 -> gjv0re (fresh-download sha verified). Not published.
+
+## V6 (28 Dec 2026): the owner's deep revision of 12 points, DELIVERED
+- Plays: plays.py V6 + tools/hand_rule.py apply + `react()` / REACT_AUTO (off-ball defenders react to passes, rules gate §08). Voice: `_voice_v6.py` (patch take v6: 13 lines, real STT exact). Audio: `_audio_v6.sh`. Gate exceptions: `rules_context.json`.
+- Render: bridge 900e1c7 → /tmp/e007v6b (full film in the cloud, 10 h; Surface tail inputs on masters branch surface/e2al007-v6-inputs, the tail itself never arrived).
+- Master V6 sha256 76ad951a…ca07a01, 556.07 s, −14.8 LUFS, TP −1.6 dBTP (AAC with -aac_tns 0). e2a-learn-masters PR #80 MERGED into gjv0re (V5 MP4 removed). Not published.
