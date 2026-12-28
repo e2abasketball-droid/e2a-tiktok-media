@@ -10,6 +10,12 @@ PUB=${PUBLIC_DIR:-/home/user/e2a-tiktok-media/template/public}
 W=/tmp/v005les/render-$K; B=/tmp/v005les/bundle-$K   # per lesson: the bundle copies public/ at build time (a shared bundle missed the N02 mix)
 mkdir -p $W
 P=$EP/props.json
+# MASTER PROMPT v2 PHASE 5: the rules gate runs before any render. BLOCKED stops here unless ALLOW_BLOCKED=1
+# (a review candidate may be rendered, it is then labelled BLOCKED in the delivery, never approved).
+if ! python3 ../tools/learn_rules/gate.py episode $EP --audio --out $EP/qc; then
+  [ "${ALLOW_BLOCKED:-0}" = "1" ] || { echo "RULES GATE: BLOCKED -> fix or document exceptions ($EP/qc/RULES_REPORT.md)"; exit 2; }
+  echo "RULES GATE: BLOCKED, rendering anyway as a REVIEW CANDIDATE (ALLOW_BLOCKED=1)"
+fi
 if [ ! -f $B/index.html ]; then
   npx remotion bundle src/index.ts --public-dir=$PUB --out-dir=$B --log=error
 fi

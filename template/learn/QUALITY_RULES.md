@@ -1,5 +1,10 @@
 # E2A Learn — reglas de calidad del balón, la táctica y la edición
 
+> Anexo del motor de **[MASTER_PROMPT.md](MASTER_PROMPT.md) v2.0** (28 dic 2026). Sigue vigente; donde no coincida manda el
+> MASTER PROMPT. Cambio v2: la **regla 4 (mano protectora)** queda subordinada a la regla E2A de mano de bote
+> (`tools/hand_rule.py`: penetración a la izquierda = mano izquierda, a la derecha = derecha; protección cuando no
+> penetra de lado). Todas las auditorías de abajo siguen y además corren dentro de `tools/learn_rules/gate.py`.
+
 Origen: revisión del propietario de E2AL-003 *Spain Pick and Roll* (9 dic 2026), sumada a las de E2AL-001 y E2AL-002.
 Cada regla tiene un **detector** (auditoría que encuentra el error y no edita nada) y una **prevención** (la opción
 opt-in que lo evita al generar la jugada). Ninguna cambia los valores por defecto del motor: los vídeos ya terminados

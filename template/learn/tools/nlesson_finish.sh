@@ -17,6 +17,8 @@ ffmpeg -hide_banner -i $V -af silencedetect=n=-45dB:d=1.5 -vn -f null - 2>&1 | g
 ffmpeg -v error -y -i $V -vf "fps=1/6,scale=480:-1,tile=6x8:padding=4" -frames:v 1 $Q/contact_sheet.jpg
 python3 learn/tools/srt.py $EP/fit.words.json $OUT/$BN.srt --max-dur 6.0
 python3 learn/tools/learn_qa.py $EP/props.json > $Q/learn_qa.md 2>&1 || true
+# MASTER PROMPT v2 PHASE 5/7 gate on the final props + mix (report RULES_REPORT.md; BLOCKED = not approvable)
+python3 ../tools/learn_rules/gate.py episode $EP --audio --loudness --out $Q > $Q/rules_gate.txt 2>&1 || true
 python3 learn/tools/lane3s_audit.py $EP/props.json > $Q/lane3s.txt 2>&1 || true
 python3 - "$EP" "$V" "$A" "$Q" <<'PY'
 import json, subprocess, sys
@@ -37,5 +39,5 @@ PY
 # tail check (lag-searched correlation) + streaming flicker (scripts/qc-floor-flicker.py holds all frames in RAM: OOM at 1080p)
 nice python3 learn/tools/nlesson_qc2.py $EP $V $A $Q
 ( cd $OUT && sha256sum $BN.mp4 $BN.srt > $BN.sha256 )
-grep -E "I:|Peak:" $Q/loudness.txt; tail -1 $Q/learn_qa.md
+grep -E "I:|Peak:" $Q/loudness.txt; tail -1 $Q/learn_qa.md; tail -2 $Q/rules_gate.txt | head -1
 echo FINISH $V
