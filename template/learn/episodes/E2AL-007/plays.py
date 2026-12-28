@@ -21,13 +21,35 @@ ALL = {}
 ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))   # V6: rewrite only these play ids (the others drift a little)
 
 
+# V6 (rules gate §08, owner point 12 "any other case"): off-ball defenders of the older plays that stood still on a pass
+REACT_AUTO = {'mid-x5': [('X1', 'O5')], 'mid-x2': [('X4', 'O2')], 'bl-along': [('X1', 'O2')], 'mid-short': [('X4', 'O2')],
+              'mid-fly': [('X4', 'O2')], 'mid-reloc': [('X4', 'O2')], 'bl-corner': [('X4', 'O4')],
+              'pr-good': [('X3', 'O5'), ('X4', 'O5')], 'pr-dunker': [('X3', 'O5')], 'ws-close': [('X5', 'O2')]}
+
+
 def reg(p, **meta):
+    for x, to in REACT_AUTO.get(p.pid.replace('e2al7-', ''), []):
+        ps = [e for e in p.ball if e.get('type') == 'pass' and e.get('to') == to]
+        if ps:
+            react(p, x, ps[-1]['t1'] - 0.3, to)
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, **meta}
     if not ONLY or p.pid in ONLY or p.pid.replace('e2al7-', '') in ONLY:
         p.write()
     return p
 
+
+
+def react(p, pid, t, to, d=0.5, kind='adjust'):
+    """V6 (rules gate §08): an off-ball defender takes a short step toward the new ball after a pass (no frozen defender)"""
+    t = max(t, p.m[pid].t + 0.02)
+    a, b = p.pos(pid, t), p.pos(to, t + 0.6)
+    L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+    d = min(d, max(0.0, L - 1.3))
+    if d < 0.2:
+        return t
+    pt = (r3(a[0] + (b[0] - a[0]) / L * d), r3(a[1] + (b[1] - a[1]) / L * d))
+    return (p.lmove if hasattr(p, 'lmove') else p.move)(pid, t, [pt], kind, tag='reacts to the pass')
 
 def stuck_pivot(p, pid, t, dur, away=1):
     """V6 (owner 28 Dec, point 8): the driver is trapped: he stops, keeps the ball and protects it with a legal pivot
@@ -480,6 +502,7 @@ def bl2(pid, title, variant):
         p.lmove('X5', c - 0.3, [(0.9, 1.75)], 'run', tag='late recovery')
         p.layup('O5', c, finish=(-0.6, 1.4))
         p.claim(type='open', player='O5', at='p_drop_c', min=1.3, says='drop-off on the far side')
+        react(p, 'X4', c - 0.3, 'O5')
         return reg(p)
     if variant in ('a-rot', 'empty'):
         p.lmove('X5', t_go + 0.3, [(0.4, 1.9), (-1.85, 1.85)], 'run', tag='stays with the big')
@@ -499,6 +522,7 @@ def bl2(pid, title, variant):
             p.guard('X3', 'O3', c - 0.2)
             p.shot('O3', r3(c + 0.45), three=True)
             p.claim(type='open', player='O3', at='shot', min=1.6, says='the corner was filled: the help had to choose')
+            react(p, 'X1', c - 0.3, 'O3')
             return reg(p)
         # empty: nobody fills the corner. X2 sags between the drive and the lifted corner: one defender guards two
         p.lmove('X2', t_go + 0.6, [(4.6, 3.6), (4.75, 3.85)], 'shuffle', tag='guards the drive AND the lift')
@@ -524,6 +548,7 @@ def bl2(pid, title, variant):
         p.teach('X4', c - 0.2, c + 4.0, 'the weak-side defender helps on the high post: the filled corner is the next pass')
         p.shot('O5', r3(c + 0.45), three=False)
         p.claim(type='open', player='O5', at='shot', min=1.4, says='the circle move: open at the high post behind the help')
+        react(p, 'X3', c - 0.3, 'O5')
         return reg(p)
     # b-swap: quick exchange; X3 picks up the lift, X2 jumps to help -> the corner (now O3) is open
     p.lmove('X3', t_go + 0.5, [(4.6, 5.5)], 'shuffle', tag='switches onto the lift')
@@ -537,6 +562,9 @@ def bl2(pid, title, variant):
     p.closeout('X2', c - 0.3, front(p.pos('O3', c), 1.75))
     p.shot('O3', r3(c + 0.45), three=True)
     p.claim(type='open', player='O3', at='shot', min=1.6, says='the exchange keeps the corner filled')
+    for x in ('X1', 'X3'):
+        react(p, x, c - 0.3, 'O3')
+    react(p, 'X5', c - 0.3, 'O1', 0.4)
     return reg(p)
 
 
@@ -655,6 +683,7 @@ def pr(pid, title, variant):
     c2 = p.pass_('O4', 'O5', r3(c + 0.55), style='bounce', mark='p_tri', min_hold=0.5)
     p.layup('O5', c2, finish=(-0.55, 1.35))
     p.claim(type='open', player='O5', at='p_tri_c', min=1.3, says='triangulation: the relocated wing finds the roller')
+    react(p, 'X3', c2 - 0.3, 'O5', 0.6)
     return reg(p)
 
 
@@ -719,6 +748,10 @@ def pr_triangle(pid, title):
     p.layup('O5', c2, finish=(-0.55, 1.35))
     p.claim(type='open', player='O4', at='p_45_c', min=1.2, says='the 45 gives the angle the handler did not have')
     p.claim(type='open', player='O5', at='p_tri_c', min=0.9, says='triangulation: the new angle finds the roller')
+    p.move('X1', c - 0.3, [(-1.3, 8.2)], 'adjust', tag='sags to the middle after the pass')
+    react(p, 'X3', c - 0.3, 'O4', 0.35)
+    react(p, 'X3', c2 - 0.3, 'O5', 0.5)
+    react(p, 'X5', c2 - 0.15, 'O5', 0.45, 'run')
     return reg(p)
 
 

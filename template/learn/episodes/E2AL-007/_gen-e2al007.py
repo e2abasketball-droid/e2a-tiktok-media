@@ -75,7 +75,10 @@ def passes(k, t_lo=0, t_hi=99, fr=None, to=None, color=WHITE):
 
 # ---------------------------------------------------------------------------------------------------------- the edit
 def build(words, voice, music=None):
-    lines = json.load(open(os.path.join(D, 'script.json')))['lines']
+    SC = json.load(open(os.path.join(D, 'script.json')))
+    lines = SC['lines']
+    ORDER = SC.get('order_v6', list(range(len(lines))))      # V6: play order of the line ids (new lines 65+, 77 replaces 62)
+    PREV = {k: ORDER[i - 1] for i, k in enumerate(ORDER) if i}
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
     S = lambda k: L[k][0]['start']
     Ee = lambda k: L[k][-1]['end']
@@ -167,8 +170,8 @@ def build(words, voice, music=None):
         return r3(S(k) - 0.25)
 
     def CH(k):
-        """chapter cut: shortly after the previous line ends (the chapter card fills the pause)"""
-        return r3(Ee(k - 1) + 0.3)
+        """chapter cut: shortly after the previous line (in play order) ends (the chapter card fills the pause)"""
+        return r3(Ee(PREV[k]) + 0.3)
 
     lane = lambda pts, fr, to, color=GOLD: {'type': 'route', 'player': 'O1', 't0': 0, 't1': 0, 'pts': [E(*p) for p in pts], 'color': color,
                                            'dashed': False, 'width': 0.42, 'noHead': False, 'from': fr, 'to': to}
@@ -187,6 +190,15 @@ def build(words, voice, music=None):
         """simple clip: play time p0 -> p1 across [t0 + hold0, t1] (freeze on p0 for hold0 seconds first)"""
         a = [(t0, p0)] + ([(t0 + hold0, p0 + 0.0001)] if hold0 else []) + [(t1, p1)]
         return clip(sid or f'{play}-{t0:.0f}', t0, t1, play, a, cams, list(ov), list(scr))
+
+    def solution(sid, t0, t1, play, endmark, ov=(), scr=(), cams=None, lead=0.5):
+        """V6 (owner 28 Dec, point 9): a correct version shown EXECUTED from start to resolution (start of the action, the
+        corrected movement, the defensive reaction, the advantage, the resolution): real time (speed <= 1), ends `lead` s after
+        the ball goes in; starts as early as the window allows"""
+        pe = min(DUR[play], M[play][endmark] + lead)
+        p0 = max(0.0, pe - (t1 - t0))
+        clip(sid, t0, t1, play, [(t0, p0), (t1, pe)], cams or [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.97), 'linear')],
+             (std(play, t0, t1) if play.startswith('pr') else markers(t0, t1)) + passes(play, p0, 99, t0, t1) + list(ov), list(scr))
 
     cut = {}
     # =========================================================================================== 00 INTRO
@@ -225,20 +237,31 @@ def build(words, voice, music=None):
     t0, t1 = B(3), B(4)
     mx = M['mid-x2']
     mcn = M['mid-corner']   # V4 (owner 0:33): the help comes from the corner -> kick to the corner; the 45 is filled -> next pass
+    # V6 (owner 28 Dec, point 2): drive -> the corner defender helps and stays in the paint -> ball to the corner -> the 45's
+    # defender rotates to the corner -> the receiver reads it -> extra pass -> the 45 alone -> made three (line 3 + line 65)
     clip('01-spaced', t0, t1, 'mid-corner', [(t0, 0.0), (W(3, 'driving') - 0.2, 0.5), (W(3, 'help') - 0.1, mcn['help']), (W(3, 'so') - 0.15, mcn['p_corner']),
-                                            (W(3, 'forty-five') - 0.2, mcn['p_45'] - 0.1), (W(3, 'ready.'), mcn['p_45_c']), (t1 - 0.3, mcn['shot_in'])],
+                                            (W(3, 'open,') + 0.1, mcn['p_corner_c']), (W(3, 'ready.'), mcn['p_corner_c'] + 0.12),
+                                            (W(65, 'corner,'), mcn['p_corner_c'] + 0.3), (W(65, 'pass') - 0.1, mcn['p_45']), (W(65, 'forty-five,') + 0.2, mcn['p_45_c']),
+                                            (W(65, 'open.') + 0.2, mcn['shot']), (t1 - 0.3, mcn['shot_in'])],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + [lane([(2.45, 8.45), (1.3, 7.55), (0.9, 5.55), (0.7, 3.75)], W(3, 'driving') - 0.1, W(3, 'passing') + 0.3),
                             plane('O1', 'O4', W(3, 'passing'), W(3, 'so') + 0.3), plane('O1', 'O3', W(3, 'passing') + 0.2, W(3, 'help') - 0.1),
-                            ring('X4', W(3, 'help') - 0.05, W(3, 'so'), RED, 1.0, True), ring('O4', W(3, 'corner', 1) - 0.1, W(3, 'forty-five') - 0.2, GOLD, 1.0, True),
+                            ring('X4', W(3, 'help') - 0.05, W(65, 'rotates'), RED, 1.0, True), ring('O4', W(3, 'corner', 1) - 0.1, W(65, 'pass') - 0.1, GOLD, 1.0, True),
                             {**glow(-6.85, 1.05, None, None, 1.3), 'from': W(3, 'corner', 1) - 0.1, 'to': W(3, 'forty-five')},
-                            ring('O2', W(3, 'forty-five') - 0.1, t1, GOLD, 1.0, True), plane('O4', 'O2', W(3, 'forty-five'), W(3, 'ready.') + 0.4)]
-         + passes('mid-corner', 0, 99, W(3, 'so') - 0.2, t1))
+                            ring('O2', W(3, 'forty-five') - 0.1, t1, GOLD, 1.0, True),
+                            ring('X2', W(65, 'next') - 0.1, W(65, 'pass'), RED, 1.0, True),
+                            plane('O4', 'O2', W(65, 'one') - 0.1, W(65, 'open.') + 0.3),
+                            {**glow(-4.95, 6.75, None, None, 1.3), 'from': W(65, 'forty-five,') - 0.1, 'to': t1}]
+         + passes('mid-corner', 0, 99, W(3, 'so') - 0.2, t1),
+         [pin('X4', 'STAYS IN THE PAINT', W(3, 'corner', 1), W(65, 'rotates')), pin('X2', 'ROTATES', W(65, 'rotates') + 0.05, W(65, 'pass') + 0.3, 'red'),
+          pin('O2', 'WIDE OPEN', W(65, 'forty-five,'), t1)])
     item('badge', S(3), t1, text='SPACED')
     item('caption', S(3), W(3, 'driving') - 0.1, text='SAME DEFENSIVE RULES · SPACED FLOOR')
     item('caption', W(3, 'driving'), W(3, 'help') - 0.1, text='DRIVING LANE · CLEAR PASSING LANES')
     item('caption', W(3, 'help'), W(3, 'forty-five') - 0.25, text='THE HELP COMES FROM THE CORNER → THE CORNER IS OPEN')
-    item('caption', W(3, 'forty-five') - 0.2, t1, text='THE 45 IS FILLED → THE NEXT PASS IS READY')
+    item('caption', W(3, 'forty-five') - 0.2, S(65) - 0.1, text='THE 45 IS FILLED → THE NEXT PASS IS READY')
+    item('caption', S(65), W(65, 'one') - 0.1, text='THE NEXT DEFENDER ROTATES TO THE CORNER')
+    item('caption', W(65, 'one'), t1, text='EXTRA PASS → THE 45 IS WIDE OPEN')
     t0 = B(4)
     cut['ch2'] = CH(5)
     t1 = cut['ch2']
@@ -354,14 +377,19 @@ def build(words, voice, music=None):
     clip('04-finish', t0, t1, 'mid-none', [(t0, 0.7), (W(19, 'finishes'), mn['gather']), (t1 - 0.2, mn['layup_in'] + 0.3)], [key(t0, CAM_CLOSE), key(t1, CAM_CLOSE)],
          markers(t0, t1) + [glow(0.4, 2.6, S(19), t1, 1.4)])
     item('name', S(19), t1, text='READ 3', sub='Nobody helps → finish', kicker='THE READ')
-    t0 = B(20)
-    cut['ch5'] = CH(21)
-    t1 = cut['ch5']
+    t0, t1 = B(20), B(67)
     mb = M['mid-bad']
     clip('04-bad', t0, t1, 'mid-bad', [(t0, 0.3), (W(20, 'That') , mb['stuck']), (t1, mb['end'])], [key(t0, CAM_MAIN), key(t1, CAM_CLOSE)],
          markers(t0, t1) + [proute('O2', 0.8, 2.0, 0.6, 2.2, RED), ring('X2', W(20, 'brings'), t1, RED, 1.0, True), blocked(0.75, 5.0, W(20, 'brings') + 0.3, t1)])
     item('badge', S(20) - 0.1, t1, text='MISTAKE', tone='red')
     item('caption', S(20), t1, text='NOBODY RUNS TO THE BALL', tone='red', sub='it only brings another defender')  # V3: as narrated
+    # V6 (owner 28 Dec, point 9): the solution is shown executed: the far wing stays in his space, the kick-out, the shot
+    t0 = B(67)
+    cut['ch5'] = CH(21)
+    t1 = cut['ch5']
+    solution('04-fix', t0, t1, 'mid-x2', 'shot_in', [ring('O2', S(67), t1, GOLD, 1.0, True)])
+    item('verdict', t0 + 0.05, t1, kind='correct', label='THE FIX', hold=1.4)
+    item('caption', S(67) + 0.3, t1, text='STAY IN YOUR SPACE → THE KICK-OUT STAYS OPEN')
 
     # =========================================================================================== CH5 BASELINE PENETRATION
     # V4 (owner review 16 Dec, items 4-6): rules are not absolute; our rule = keep the ball-side corner filled; the help from
@@ -403,20 +431,33 @@ def build(words, voice, music=None):
          + passes('bl-a-drop', 0, 99, W(25, 'drop-off') - 0.2, t1))
     item('caption', S(25), W(25, 'If') - 0.1, text='BIG: FAR SIDE OF THE RIM')
     item('caption', W(25, 'If'), t1, text='HIS DEFENDER STEPS UP → DROP-OFF')
-    t0, t1 = B(26), B(27)
-    clip('05-a-rot', t0, t1, 'bl-a-rot', [(t0, 0.5), (W(26, 'lifts') - 0.1, mR['lift']), (W(26, 'drops') - 0.1, mR['fill'] + 0.5), (W(26, 'filled'), 2.35),
-                                         (W(26, 'new'), 2.5), (t1, 2.55)], [key(t0, CAM_BL), key(t1, CAM_BL)],
-         markers(t0, t1) + [proute('O2', mR['lift'], mR['lift'] + 1.7, 0.5, 2.55), proute('O3', mR['fill'], mR['fill'] + 1.4, 0.5, 2.55),
+    t0, t1 = B(26), B(66)
+    clip('05-a-rot', t0, t1, 'bl-a-rot', [(t0, 0.3), (W(26, 'lifts') - 0.1, 0.6), (W(26, 'drops') - 0.1, mR['fill'] + 0.3), (W(26, 'filled'), 2.45),
+                                         (W(26, 'new'), 2.52), (t1, 2.56)], [key(t0, CAM_BL), key(t1, CAM_BL)],
+         markers(t0, t1) + [proute('O2', mR['lift'], mR['lift'] + 1.7, 0.3, 2.56), proute('O3', mR['fill'], mR['fill'] + 1.7, 0.3, 2.56),
                             ring('O3', W(26, 'filled') - 0.1, t1, GOLD, 1.0, True), glow(6.7, 1.35, W(26, 'filled') - 0.1, t1, 1.2),
                             plane('O1', 'O3', W(26, 'new'), t1), plane('O1', 'O2', W(26, 'new') + 0.15, t1), plane('O1', 'O5', W(26, 'new') + 0.3, t1)])
     item('badge', S(26) - 0.1, t1, text='REPLAY', tone='white')
     item('caption', S(26), W(26, 'filled') - 0.1, text='CORNER → FREE-THROW LINE · 45 → CORNER')
     item('caption', W(26, 'filled'), t1, text='THE CORNER IS FILLED AGAIN · NEW PASSING LINES')
+    # V6 (owner 28 Dec, point 4): the lift is an OFF-BALL SCREEN for the 45; replay synced to the words of line 66
+    t0, t1 = B(66), B(27)
+    ts_, tc_ = mR['offscreen'], mR['offscreen_hit']
+    clip('05-screen', t0, t1, 'bl-a-rot', [(t0, 0.3), (W(66, 'lifts,'), 1.0), (W(66, 'sets'), 1.45), (W(66, 'wing,'), 1.9), (W(66, 'drop'), 2.2),
+                                          (W(66, 'separation.'), 2.55), (t1, mR['p_corner_c'])], [key(t0, CAM_BL), key(t1, CAM_BL)],
+         markers(t0, t1) + [{**scr_ind(None, None, 'O2'), 'pfrom': ts_ - 0.05, 'pto': tc_ + 0.4}, ring('O2', S(66), W(66, 'wing,'), GOLD, 1.0, True),
+                            proute('O3', mR['fill'], mR['fill'] + 1.7, 1.2, mR['p_corner_c']), ring('X3', W(66, 'wing,'), W(66, 'separation.'), RED, 1.0),
+                            {**sep('X3', 'O3', None, None), 'from': W(66, 'drop'), 'to': t1}],
+         [pin('O2', 'OFF-BALL SCREEN', W(66, 'sets'), W(66, 'drop'))])
+    item('badge', S(66) - 0.1, t1, text='REPLAY', tone='white')
+    item('caption', S(66), W(66, 'allowing') - 0.1, text='THE CORNER LIFTS AND SCREENS FOR THE 45')
+    item('caption', W(66, 'allowing'), t1, text='THE 45 DROPS INTO THE CORNER · MORE SEPARATION')
     # scenario B
     t0, t1 = B(27), B(28)
     clip('05-b', t0, t1, 'bl-b-stay', [(t0, 0.0), (W(27, 'As') - 0.1, 0.4), (W(27, 'circles') - 0.1, mB['circle'] + 0.3), (W(27, 'behind'), mB['p_post'] - 0.15),
                                       (W(27, 'help.') + 0.3, mB['p_post_c']), (t1 - 0.2, mB['shot_in'])], [key(t0, CAM_BL), key(t1, CAM_BL)],
          markers(t0, t1) + [ring('O5', W(27, 'big'), W(27, 'As'), GOLD, 1.0, True), proute('O5', mB['circle'], mB['circle'] + 1.6, 0.4, mB['p_post_c']),
+                            proute('O4', mB['wfill'], mB['wfill'] + 1.6, mB['wfill'] - 0.1, mB['p_post_c'], WHITE),
                             ring('X5', W(27, 'behind') - 0.3, t1, RED, 1.0)] + passes('bl-b-stay', 0, 99, W(27, 'behind'), t1),
          [pin('O5', 'CIRCLE MOVE', W(27, 'circles'), W(27, 'help.') + 0.6)])
     item('name', S(27), W(27, 'As') - 0.1, text='SCENARIO B', sub='The big starts on the weak side', kicker='BASELINE DRIVE')
@@ -521,7 +562,8 @@ def build(words, voice, music=None):
     mw = M['ws-cut']
     clip('07-cut', t0, t1, 'ws-cut', [(t0, 0.5), (W(40, 'turns') + 0.1, mw['headturn'] + 0.1), (W(40, 'arrive'), mw['cut'] + 0.8), (t1 - 0.2, mw['layup_in'] + 0.2)],
          [key(t0, CAM_MAIN), key(t1, CAM_CLOSE)],
-         markers(t0, t1) + [ring('X5', W(40, 'when') - 0.1, W(40, 'arrive'), RED, 1.0, True), proute('O5', mw['cut'], mw['p_cut_c'], mw['cut'] - 0.1, mw['p_cut_c'])]
+         markers(t0, t1) + [ring('X5', W(40, 'when') - 0.1, W(40, 'arrive'), RED, 1.0, True), proute('O5', mw['cut'], mw['p_cut_c'], mw['cut'] - 0.1, mw['p_cut_c']),
+                            proute('O3', mw['wfill'], mw['wfill'] + 1.4, mw['wfill'] - 0.1, mw['p_cut_c'], WHITE)]
          + passes('ws-cut', 0, 99, W(40, 'arrive'), t1))
     item('caption', S(40), t1, text='BASELINE CUT: WHEN HIS HEAD TURNS', sub='arrive when the driver can see you')
     t0 = B(41)
@@ -599,23 +641,29 @@ def build(words, voice, music=None):
             (54, 'ws-close', 0.4, 'Stay', 'WEAK SIDE TOO CLOSE', 'STAY WIDE', ['X3', 'X4']),
             (55, 'pr-clog', 2.4, 'Clear', 'TOO MANY INSIDE', 'CLEAR IT', ['O4']),
             (56, 'm-swing', 0.3, 'Pass', 'PASSING WITHOUT PURPOSE', 'PASS TO CREATE AN ADVANTAGE', [])]
-    # V3 (audit S-READ 2): the 'FIX' card appears when the voice says the fix (4th field = its first word) or as the
-    # sentence ends, and stays to the next mistake (>= 2.4 s; was 1.6 s, unspoken)
+    # V6 (owner 28 Dec, point 9): every mistake is followed by its correct version EXECUTED (start, corrected movement,
+    # defensive reaction, advantage, resolution) under its own new line (68-75), with time to see the ball go in
+    SOL = {49: (68, 'mid-x2', 'shot_in', ['O2']), 50: (69, 'mid-short', 'shot_in', ['O2']), 51: (70, 'mid-none', 'layup_in', ['O1']),
+           52: (71, 'mid-x5', 'layup_in', ['O5']), 53: (72, 'mid-reloc', 'shot_in', ['O2']), 54: (73, 'bl-corner', 'shot_in', ['O4']),
+           55: (74, 'pr-dunker', 'layup_in', ['O4', 'O5']), 56: (75, 'mid-extra', 'shot_in', ['O4'])}
     for n, (k, play, p0, fw, bad, fix, rr) in enumerate(MIST):
+        sk, splay, send, sring = SOL[k]
         t0 = cut['ch9'] if n == 0 else B(k)
-        t1 = B(k + 1) if k < 56 else CH(57)
-        if k == 56:
-            cut['ch10'] = t1
-        bs = max(S(k), max(t0 + 0.1, S(k) - 0.3) + 0.35)
-        fx = r3(min(t1 - 2.0, max(bs + 1.9, W(k, fw) - 0.15 if fw else Ee(k) - 0.35)))
+        t1 = B(sk)
         ov = (std(play, t0, t1) if play.startswith('pr') else markers(t0, t1)) + [ring(p, S(k), t1, RED, 1.0, True) for p in rr]
         if play == 'm-swing':
             ov += passes('m-swing', 0, 99, t0, t1)
         clip(f'09-{n + 1}', t0, t1, play, [(t0, p0), (t1, DUR[play])], [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.97), 'linear')], ov)
         va = max(t0 + 0.1, S(k) - 0.3)
         item('verdict', va, t1, kind='mistake', label=f'MISTAKE #{n + 1}', hold=1.4)
-        item('caption', max(S(k), va + 0.35), fx, text=bad, tone='red')
-        item('caption', fx, t1, text='FIX: ' + fix)
+        item('caption', max(S(k), va + 0.35), t1, text=bad, tone='red')
+        # the solution, executed
+        t0, t1 = B(sk), (B(ORDER[ORDER.index(sk) + 1]) if k < 56 else CH(57))
+        if k == 56:
+            cut['ch10'] = t1
+        solution(f'09-{n + 1}-fix', t0, t1, splay, send, [ring(p, S(sk), t1, GOLD, 1.0, True) for p in sring])
+        item('verdict', t0 + 0.05, t1, kind='correct', label=f'FIX #{n + 1}', hold=1.4)
+        item('caption', S(sk) + 0.3, t1, text='FIX: ' + fix)
 
     # =========================================================================================== CH10 GAME SITUATIONS
     t0 = cut['ch10']
@@ -623,7 +671,7 @@ def build(words, voice, music=None):
     CAM_GAME = {**CAM_MAIN, 'yaw': -18, 'pitch': 30, 'dist': round(CAM_MAIN['dist'] * 1.02, 3)}
     for n, (k, play) in enumerate([(57, 'g1'), (59, 'g2'), (61, 'g3')]):
         t0 = cut['ch10'] if n == 0 else B(k)
-        t1 = B(k + 1)
+        t1 = B(ORDER[ORDER.index(k) + 1])
         DG = DUR[play]
         p0 = max(0.0, DG - (t1 - t0) + 0.2)
         clip(f'10-g{n + 1}', t0, t1, play, [(t0, p0), (t1, DG)], [key(t0, CAM_GAME), key(t1, push(CAM_GAME, 0.96), 'linear')], markers(t0, t1))
@@ -637,22 +685,38 @@ def build(words, voice, music=None):
     item('badge', S(58) - 0.1, t1, text='TACTICAL REPLAY')
     item('caption', S(58), t1, text='DRIVE · HELP · KICK · EXTRA PASS')
     g = M['g2']
+    # V6 (owner 28 Dec, point 10): GOOD -> GREAT. The corner catch is a good shot (nobody flies at it), the 45 is even more
+    # open: immediate extra pass, made three; time to see both shots (line 60 + line 76)
     t0, t1 = B(60), B(61)
-    clip('10-r2', t0, t1, 'g2', [(t0, g['drive'] - 0.2), (W(60, 'big'), g['help'] + 0.2), (W(60, 'weak-side'), g['p_corner']), (t1 - 0.2, g['shot_in'])],
+    clip('10-r2', t0, t1, 'g2', [(t0, g['drive'] - 0.2), (W(60, 'big'), g['help'] + 0.2), (W(60, 'weak-side'), g['p_corner']), (W(60, 'three.') + 0.3, g['p_corner_c'] + 0.1),
+                                 (W(76, 'shot,'), g['p_corner_c'] + 0.3), (W(76, 'extra'), g['p_great']), (W(76, 'great'), g['p_great_c']),
+                                 (W(76, 'one.') + 0.4, g['shot']), (t1 - 0.2, g['shot_in'] + 0.3)],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + [ring('O2', W(60, 'ball-side'), W(60, 'big'), GOLD, 1.0, True), proute('O5', g['bigaway'], g['bigaway'] + 1.6, g['drive'], g['help'] + 1.2),
-                            ring('O4', W(60, 'weak-side'), t1, GOLD, 1.0, True)] + passes('g2', 3, 99, t0, t1))
+                            ring('O4', W(60, 'weak-side'), W(76, 'extra'), GOLD, 1.0, True), {**sep('X4', 'O4', None, None), 'from': W(60, 'three.'), 'to': W(76, 'extra')},
+                            ring('O3', W(76, 'extra') - 0.1, t1, GOLD, 1.0, True), {**sep('X3', 'O3', None, None), 'from': W(76, 'extra'), 'to': W(76, 'one.') + 0.6}]
+         + passes('g2', 3, 99, t0, t1),
+         [pin('O4', 'GOOD SHOT', W(60, 'three.'), W(76, 'extra')), pin('O3', 'GREAT SHOT', W(76, 'extra'), t1)])
     item('badge', S(60) - 0.1, t1, text='TACTICAL REPLAY')
-    item('caption', S(60), t1, text='CORNER STAYS · FAR SIDE · STAY DEEP')  # V4 (owner item 8): the ball-side corner stays
+    item('caption', S(60), S(76) - 0.1, text='CORNER STAYS · FAR SIDE · STAY DEEP')  # V4 (owner item 8): the ball-side corner stays
+    item('caption', S(76), t1, text='A GOOD SHOT → THE EXTRA PASS → A GREAT SHOT')
     g = M['g3']
-    t0 = B(62)
+    # V6 (owner 28 Dec, point 11): PICK AND ROLL TRIANGULATION: the direct pass is closed, the 45 gives the angle, the roller
+    # seals, the new angle finds him at the rim
+    t0 = B(77)
     cut['sum'] = CH(63)
     t1 = cut['sum']
-    clip('10-r3', t0, t1, 'g3', [(t0, 2.0), (W(62, 'tags'), g['tag'] + 0.5), (W(62, 'kick'), g['p_corner']), (W(62, 'more'), g['p_extra']), (t1 - 0.2, g['shot_in'])],
+    clip('10-r3', t0, t1, 'g3', [(t0, 2.0), (W(77, 'closes'), g['closed']), (W(77, 'forty-five.') - 0.3, g['p_45']), (W(77, 'seal,'), g['p_45_c'] + 0.1),
+                                 (W(77, 'finds'), g['p_tri']), (W(77, 'rim.'), g['p_tri_c']), (t1 - 0.2, g['layup_in'] + 0.2)],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-         std('g3', t0, t1) + [ring('X3', W(62, 'low'), W(62, 'kick'), RED, 1.0, True), ring('O4', W(62, 'more'), t1, GOLD, 1.0, True)] + passes('g3', 3, 99, t0, t1))
-    item('badge', S(62) - 0.1, t1, text='TACTICAL REPLAY')
-    item('caption', S(62), t1, text='TAG · KICK · CLOSEOUT · ONE MORE PASS')
+         std('g3', t0, t1) + [ring('X5', W(77, 'closes') - 0.1, W(77, 'forty-five.'), RED, 1.0, True), ring('X4', W(77, 'closes') - 0.1, W(77, 'forty-five.'), RED, 1.0, True),
+                              {**blocked(-1.6, 6.2, None, None), 'from': W(77, 'closes'), 'to': W(77, 'forty-five.')},
+                              ring('O4', W(77, 'so') - 0.1, W(77, 'finds'), GOLD, 1.0, True), plane('O4', 'O5', W(77, 'new') - 0.2, W(77, 'rim.') + 0.3),
+                              ring('O5', W(77, 'roller', 1) - 0.1, t1, GOLD, 1.0, True)] + passes('g3', 3, 99, t0, t1),
+         [pin('O5', 'SEAL', W(77, 'seal,') - 0.2, W(77, 'finds'))])
+    item('badge', S(77) - 0.1, t1, text='TACTICAL REPLAY')
+    item('caption', S(77), W(77, 'The', 1) - 0.1, text='DIRECT PASS CLOSED → BALL TO THE 45')
+    item('caption', W(77, 'The', 1), t1, text='THE ROLLER SEALS · NEW ANGLE · FINISH', sub='triangulation')
 
     # =========================================================================================== SUMMARY + OUTRO
     t0 = cut['sum']

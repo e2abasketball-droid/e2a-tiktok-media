@@ -1,0 +1,97 @@
+{
+  "episode": "E2AL-007",
+  "note": "V6 (owner deep revision 28 Dec 2026). Where a rule and the owner's corrections disagree, the owner's corrections win.",
+  "flags": {
+    "corners": "required"
+  },
+  "scenes": {
+    "crowd": {
+      "class": "intentional_mistake",
+      "flags": {
+        "corners": "empty"
+      },
+      "allow": [
+        {
+          "rule": "CORNER_EMPTY",
+          "player": "O1",
+          "t0": 0.0,
+          "t1": 2.0,
+          "why": "the crowded-floor mistake taught in chapter 1: no corner is occupied on purpose"
+        },
+        {
+          "rule": "DEF_NO_REACT",
+          "player": "X1",
+          "t0": 2.8,
+          "t1": 4.4,
+          "why": "crowded-floor mistake: one defender already guards two, the others are not needed"
+        },
+        {
+          "rule": "DEF_NO_REACT",
+          "player": "X3",
+          "t0": 2.8,
+          "t1": 4.4,
+          "why": "crowded-floor mistake: one defender already guards two, the others are not needed"
+        }
+      ]
+    },
+    "bl-a-drop": {
+      "class": "correct",
+      "allow": [
+        {
+          "rule": "CORNER_EMPTY",
+          "player": "O1",
+          "t0": 0.0,
+          "t1": 2.6,
+          "why": "the ball handler drives baseline from the strong corner itself; the weak corner is filled as soon as the 45 drops (owner scenario A)"
+        }
+      ]
+    },
+    "bl-a-rot": {
+      "class": "correct",
+      "allow": [
+        {
+          "rule": "CORNER_EMPTY",
+          "player": "O1",
+          "t0": 0.0,
+          "t1": 2.6,
+          "why": "owner scenario A: the strong corner lifts to set the off-ball screen and the 45 drops into the corner behind it"
+        }
+      ]
+    },
+    "m-cutlane": {
+      "class": "intentional_mistake",
+      "allow": [
+        {
+          "rule": "SAME_SPOT",
+          "t0": 1.7,
+          "t1": 2.3,
+          "why": "the mistake taught: the cutter runs into the driver's lane and the two attackers share one space"
+        }
+      ]
+    },
+    "mid-static": {
+      "class": "intentional_mistake",
+      "why": "owner point 8: teammates static on purpose, the driver ends trapped with no pass and only pivots"
+    },
+    "mid-bad": {
+      "class": "intentional_mistake"
+    },
+    "narration": {
+      "class": "correct",
+      "allow": [
+        {
+          "rule": "VOICE_GAP",
+          "t0": 485.0,
+          "t1": 492.0,
+          "why": "possession one plays at game speed with music only; owner accepted longer silences so the action is seen whole"
+        },
+        {
+          "rule": "VOICE_GAP",
+          "t0": 518.5,
+          "t1": 526.5,
+          "why": "owner point 10: time to watch the good shot and then the great shot after the extra pass"
+        }
+      ]
+    }
+  }
+}
