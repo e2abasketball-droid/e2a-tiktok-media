@@ -1,5 +1,8 @@
 # E2A Learn: premium 16:9 masterclass production structure
 
+> **START HERE: [MASTER_PROMPT.md](MASTER_PROMPT.md) (v2.0, 28 Dec 2026)** — permanent rules, mandatory pipeline
+> (PHASES 1-7), the rules gate and the error classes. It replaces the checklist below (kept as v1 history).
+
 Created 2026-12-08 for the pilot **E2AL-001 "How to Attack a 2-3 Zone Defense"**. This structure is separate from the
 social pipeline (reels, Metricool, daily tasks) and from the website. It changes no engine default: it reuses the
 Tactical3D engine as is and adds one composition (`E2ALearn`, registered additively in `src/Root.tsx`).
@@ -18,7 +21,9 @@ Tactical3D engine as is and adds one composition (`E2ALearn`, registered additiv
 | Render | `learn/episodes/<ID>/_render.sh` | Resumable muted 1080p chunks (CRF 16), then concat + the final mix. |
 | Tools | `learn/tools/stills.mts`, `learn/tools/srt.py` | Review stills / thumbnail frames; SRT captions from the fitted words. |
 
-## New episode checklist
+## New episode checklist (v1, superseded by MASTER_PROMPT.md v2)
+
+v2: `python3 tools/learn_rules/new_episode.py <ID> "<title>"` → fill `PLAN.md` → plays → `python3 tools/learn_rules/gate.py episode learn/episodes/<ID> --audio --loudness` (blocking) → PHASE 6 checklist → render → gate again.
 
 1. Script (`script.json`, tags per line) → owner OK → ONE narrator take (never regenerate) → Scribe alignment from the TTS node.
 2. `plays.py` with the kit → `validate.py` + `test-play.mts` all green (zone checks are not man-to-man checks).

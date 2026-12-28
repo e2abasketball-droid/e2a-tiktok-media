@@ -55,6 +55,17 @@ Last full memory checkpoint: 2026-11-29 (see `docs/e2a-video-memory/AUDIT.md`).
     phrase groups synced to the real voice; editorial titles only for key moments (`produccion/E2A_SUBTITLE_STANDARD.md`).
     Legacy look only via `episode.subtitleStyle:'legacy'` for old re-renders.
 
+## 3b. E2A LEARN (16:9 masterclasses): MASTER PROMPT v2 — read before ANY Learn work
+- **`template/learn/MASTER_PROMPT.md`** (v2.0, owner 2026-12-28) = the permanent rules of every E2A Learn video: basketball
+  intelligence first, all ten players keep re-evaluating (no frozen players), E2A dribbling hand (`tools/hand_rule.py`),
+  realism, spacing/corners, passes, defence/low man/X-out, presses, numbers labels, mistakes shown with their solution in
+  video, spoken chapter introductions, E2AL-001 outro reference, event-based sync, error classes.
+- New video: `python3 tools/learn_rules/new_episode.py <ID> "<title>"` (PLAN.md PHASES 1-7 + rules_context.json).
+- PHASE 5 gate (blocking): `python3 tools/learn_rules/gate.py episode template/learn/episodes/<ID> --audio --loudness`
+  (all rules + the old `learn_qa.py`; verdict BLOCKED / AUTO-PASS · PENDING HUMAN REVIEW). PHASE 6: `gate.py checklist`.
+- Exceptions only per scene, rule, player/window and reason (`rules_context.json`); never lower thresholds or drop tests.
+- Never call a master approved (only the owner approves); never overwrite approved masters while changing the system.
+
 ## 4. Publishing & safety (hard gates)
 - **Never publish, schedule, edit or delete Metricool posts without an explicit owner order in the current thread.**
   A request in an old conversation is not evidence of publication: verify with `getScheduledPosts` (brand `7681319`,
@@ -103,6 +114,7 @@ Details: `docs/e2a-video-memory/09-production-automation.md`.
 | Narration, ElevenLabs, credits | `08-narration-elevenlabs.md` |
 | Pipeline, QC, Metricool, tasks | `09-production-automation.md` |
 | Course / learning platform reuse | `10-course-reuse.md` |
+| **E2A Learn video (any)** | **`template/learn/MASTER_PROMPT.md`** (v2 rules + gate) |
 | Previous videos (paths, versions, status) | `11-video-index.md` |
 | What failed and why / proven fixes | `12-lessons-rejected.md` |
 | Keeping sessions small | `13-context-optimization.md` |
