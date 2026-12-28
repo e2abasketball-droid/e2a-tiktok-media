@@ -19,3 +19,9 @@ Hilo «Rehacer Learn 009: ayudas y rotaciones» (23 dic 2026). Petición del due
 
 ## Rama media de este hilo
 `claude/e2al009-gev2-1766534000` (la rama asignada `claude/project-thread-kpaecj` contiene main y choca con 3kyk5w).
+
+## V9 (28 Dec 2026) — DELIVERED, unpublished
+- Owner 9-point brief 28 Dec 05:14Z. Branch claude/e2al009-v9-1766900000 (plays.py, _v9_audio.py, _gen V9 flag, props.v9, frozen e2al9-v8-pos1 / v8-base-rot).
+- Render /home/user/e009v9 (bridge 2ff7309e, ~2 s/frame, ~10 h). Master audio re-encoded with `-aac_tns 0`: the default AAC encoder (TNS) made a +0.4 dBTP spike at 5:28 from a -3.2 dBTP wav.
+- Master: e2a-learn-masters PR #78 merged (9689b9d6), e2al-009/..._master_V9.mp4, sha256 cc1021df…, 497.03 s, -14.8 LUFS, -2.8 dBTP. V8 removed (owner standing OK 28 Dec 08:49Z).
+- STT (Scribe) of the new lines and the last 10 s: word for word.
