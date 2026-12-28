@@ -1,5 +1,5 @@
 {
- "duration": 466.16,
+ "duration": 473.96,
  "cuts": {
   "ch1": 8.433,
   "c1g": 15.85,
@@ -82,62 +82,62 @@
   {
    "n": 2,
    "title": "Individual responsibilities",
-   "start": 40.333
+   "start": 41.633
   },
   {
    "n": 3,
    "title": "Positioning & ball movement",
-   "start": 71.391
+   "start": 72.691
   },
   {
    "n": 4,
    "title": "Defending the corners",
-   "start": 116.56
+   "start": 119.16
   },
   {
    "n": 5,
    "title": "Baseline & short corner",
-   "start": 150.821
+   "start": 153.421
   },
   {
    "n": 6,
    "title": "Defending the high post",
-   "start": 177.708
+   "start": 181.608
   },
   {
    "n": 7,
    "title": "Defending overloads",
-   "start": 209.07
+   "start": 212.97
   },
   {
    "n": 8,
    "title": "Ball reversal & weak side",
-   "start": 237.891
+   "start": 241.791
   },
   {
    "n": 9,
    "title": "Defensive rebounding",
-   "start": 258.05
+   "start": 263.25
   },
   {
    "n": 10,
    "title": "3-2 vs 2-3",
-   "start": 281.501
+   "start": 286.701
   },
   {
    "n": 11,
    "title": "Common mistakes",
-   "start": 315.63
+   "start": 322.13
   },
   {
    "n": 12,
    "title": "Complete game situations",
-   "start": 381.849
+   "start": 388.349
   },
   {
    "n": 13,
    "title": "Summary",
-   "start": 446.731
+   "start": 454.531
   }
  ],
  "speeds": {
@@ -562,5 +562,37 @@
    "yaw": 0,
    "fov": 38
   }
- }
+ },
+ "v8_holds": [
+  {
+   "after_v7_frame": 296,
+   "frames": 39,
+   "chapter": 1
+  },
+  {
+   "after_v7_frame": 2174,
+   "frames": 39,
+   "chapter": 3
+  },
+  {
+   "after_v7_frame": 4561,
+   "frames": 39,
+   "chapter": 5
+  },
+  {
+   "after_v7_frame": 7183,
+   "frames": 39,
+   "chapter": 8
+  },
+  {
+   "after_v7_frame": 8494,
+   "frames": 39,
+   "chapter": 10
+  },
+  {
+   "after_v7_frame": 11488,
+   "frames": 39,
+   "chapter": 12
+  }
+ ]
 }

@@ -55,12 +55,20 @@ def main(master, mixp, out):
     words = json.load(open(os.path.join(D, 'e2al012.fit.words.json')))
     cards = {c['n']: c['start'] for c in meta['chapters']}
     mix, mus, pat = load(mixp), load(MUSIC), load(PATCH)
+    # music.mp3 decodes a few ms early against the bed inside the mix (mp3 decoder delay): align by cross-correlation
+    a0, L = int(71.5 * SR), int(0.1 * SR)
+    seg, ref = mus[a0 - L:a0 + SR + L], mix[a0:a0 + SR]
+    nf = 1 << int(np.ceil(np.log2(len(seg) + len(ref))))
+    xc = np.fft.irfft(np.fft.rfft(seg, nf) * np.conj(np.fft.rfft(ref, nf)), nf)[:len(seg) - len(ref)]
+    lag = int(np.argmax(xc)) - L
+    mus = np.concatenate([mus[lag:], np.zeros(max(lag, 0), np.float32)]) if lag >= 0 else np.concatenate([np.zeros(-lag, np.float32), mus])
+    mus = mus[:len(mix)] if len(mus) >= len(mix) else np.concatenate([mus, np.zeros(len(mix) - len(mus), np.float32)])
     # music gain inside the mix, fitted on the music-only stretch of every card (no voice there in V7)
     num = den = 0.0
     for n in SEG:
         a, b = int((cards[n] + 0.1) * SR), int((cards[n] + 1.7) * SR)
         num += float(np.dot(mix[a:b], mus[a:b])); den += float(np.dot(mus[a:b], mus[a:b]))
-    gm = num / den
+    gm = float(num / den)
     holds = []
     for n in sorted(SEG):
         c = cards[n]
@@ -79,7 +87,7 @@ def main(master, mixp, out):
         ins[:xf] = fade(ins[:xf], xf) + fade(mix[j:j + xf], xf, True)    # seam in
         parts.append(ins)
         last = j
-        h['rms_check'] = round(20 * np.log10(np.sqrt((mix[j - nh:j] ** 2).mean()) + 1e-9), 1)
+        h['rms_check'] = round(float(20 * np.log10(np.sqrt((mix[j - nh:j] ** 2).mean()) + 1e-9)), 1)
     parts.append(mix[last:])
     new = np.concatenate(parts)
     # seam out: crossfade the end of each insert into the resumed mix
@@ -103,24 +111,37 @@ def main(master, mixp, out):
         end = t0 + len(seg) / SR
         rep.append(dict(chapter=h['n'], card_new=round(shift(h['card']), 3), title=[round(t0, 3), round(end, 3)],
                         first_line_new=round(shift(h['first']), 3), gap=round(shift(h['first']) - end, 2),
-                        hold_frame=h['frame'], gain_db=round(20 * np.log10(g), 2)))
+                        hold_frame=h['frame'], gain_db=round(float(20 * np.log10(g)), 2)))
     mixo = os.path.join(out, 'E2AL-012_V8_mix.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s24le', mixo],
                    input=new.tobytes(), check=True)
-    # video: trim + loop the hold frame, one encode (x264 High, same size/fps as the pieces)
-    fl, segs, last = [], [], 0
-    for i, h in enumerate(holds):
-        f = h['frame']
-        fl.append(f'[0:v]trim=start_frame={last}:end_frame={f + 1},setpts=PTS-STARTPTS[s{i}];'
-                  f'[0:v]trim=start_frame={f}:end_frame={f + 1},setpts=PTS-STARTPTS,loop={HOLD - 1}:1:0,setpts=N/{FPS}/TB[h{i}]')
-        segs += [f'[s{i}]', f'[h{i}]']; last = f + 1
-    fl.append(f'[0:v]trim=start_frame={last},setpts=PTS-STARTPTS[s{len(holds)}]'); segs.append(f'[s{len(holds)}]')
-    fl.append(''.join(segs) + f'concat=n={len(segs)}:v=1:a=0,fps={FPS}[v]')
+    # video: frame-exact pieces encoded alike (input seek + re-encode), hold = one frame looped, then concat copy
     vo = os.path.join(out, 'E2AL-012_V8_master.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master, '-i', mixo, '-filter_complex', ';'.join(fl), '-map', '[v]',
-                    '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
-                    '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-movflags', '+faststart', vo], check=True)
-    json.dump(dict(hold_frames=HOLD, music_gain=gm, holds=holds, titles=rep), open(os.path.join(out, 'v8_map.json'), 'w'), indent=1)
+    wd = os.path.join(out, 'seg'); os.makedirs(wd, exist_ok=True)
+    enc = ['-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+           '-r', str(FPS), '-video_track_timescale', '15360']
+    total = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries',
+                                'stream=nb_read_packets', '-of', 'csv=p=0', master], capture_output=True, text=True).stdout)
+    lst, last = [], 0
+    bounds = [h['frame'] for h in holds] + [total - 1]
+    for i, f in enumerate(bounds):
+        sp = os.path.join(wd, f's{i:02d}.mp4')   # pieces are kept: delete out/seg to re-encode the picture
+        if not os.path.exists(sp): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{last / FPS:.6f}', '-i', master, '-frames:v', str(f + 1 - last)]
+                       + enc + [sp], check=True)
+        lst.append(sp); last = f + 1
+        if i < len(holds):
+            png = os.path.join(wd, f'h{i:02d}.png')
+            hp = os.path.join(wd, f'h{i:02d}.mp4')
+            if not os.path.exists(hp):
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{f / FPS:.6f}', '-i', master, '-frames:v', '1', png], check=True)
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-i', png, '-frames:v', str(HOLD)]
+                           + enc + [hp], check=True)
+            lst.append(hp)
+    open(os.path.join(wd, 'list.txt'), 'w').write(''.join(f"file '{x}'\n" for x in lst))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(wd, 'list.txt'), '-i', mixo,
+                    '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000',
+                    '-movflags', '+faststart', vo], check=True)
+    json.dump(dict(hold_frames=HOLD, music_gain=gm, music_lag_samples=lag, holds=holds, titles=rep), open(os.path.join(out, 'v8_map.json'), 'w'), indent=1)
     for c in meta['chapters']:
         c['start'] = round(shift(c['start']), 3)
     meta['duration'] = round(meta['duration'] + H * len(holds), 3)
