@@ -41,3 +41,15 @@ Do not publish. Do not replace the current master: new master on branch claude/p
   -14.4 LUFS, peak -1.8 dBFS, flash PASS, joins OK, no black/freeze.
 - e2a-learn-masters branch claude/project-thread-tdwqr8, e2al-015/E2AL-015_The_Art_of_Off-Ball_Movement_V4_GEV3.mp4 (+ SRT),
   PR #22 into claude/project-thread-gjv0re; fresh-download sha verified. V3 kept (owner decides removal at merge).
+
+## 28 Dec · V5 (owner: ball protection + 5:22 audio)
+- Owner request 28 Dec 05:17Z: left-hand dribble on the 3:02 middle drive (e2al15-blcut), Mistake 2 + solution, check every
+  drive, fix the audio glitch on "goes" in "The drive goes baseline." (5:22), keep the rest intact.
+- Dribble hand: `tools/hand_rule.py` (from Learn 007, c6296e3) `apply` on all e2al15 plays; 7/8 dribbling plays changed
+  (blcut LL, blearly LL, drift RR->RL cross 2.81 s->LL, g2/lane/penbl/pencorner RR, rel-stand LL). `check` PASS on all.
+  e2al15-lane anim kept from V4 (re-bake added a TRAVEL at 4.417 s; hand was already right).
+- Audio: V4 hole after "goes" (321.70-321.78 s, -87 dB) is in the raw 20 Dec take = TTS glitch, not a splice. New take of
+  line 45 (83 cr), sentence 1 only, spliced by `_voice_v5.py` (run from `_audio.sh`), cut points in silence, gain matched.
+  Residual vs V4 mix: <= -56 dB outside 318-322.8 s. Shots 43/44 boundary follows (320.714 -> 320.475).
+- GOTCHA render: learn layer embeds args.plays, so hand edits change EVERY frame signature (exporter wanted 10223/10223).
+  Fix: changed ranges from redraw.py + edit diff (+6 fr margin, 3,543 fr), rest filled from the V4 master's frames.
