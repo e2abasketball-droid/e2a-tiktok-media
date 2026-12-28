@@ -64,18 +64,19 @@
  },
  "e2al7-mid-corner": {
   "title": "E2AL-007 middle drive, help from the corner: kick to the corner, 45 filled",
-  "duration": 7.471,
+  "duration": 7.291,
   "marks": {
    "start": 0.0,
    "drive": 0.55,
    "help": 1.15,
    "p_corner": 2.355,
    "p_corner_c": 3.355,
-   "p_45": 3.955,
-   "p_45_c": 4.751,
-   "shot": 5.201,
-   "shot_in": 6.271,
-   "end": 7.471
+   "rotate": 2.505,
+   "p_45": 3.775,
+   "p_45_c": 4.571,
+   "shot": 5.021,
+   "shot_in": 6.091,
+   "end": 7.291
   }
  },
  "e2al7-mid-x5": {
@@ -109,24 +110,24 @@
  },
  "e2al7-mid-none": {
   "title": "E2AL-007 middle drive, nobody helps: finish",
-  "duration": 5.386,
+  "duration": 4.482,
   "marks": {
    "start": 0.0,
    "drive": 0.55,
-   "layup": 3.786,
-   "layup_in": 4.186,
-   "gather": 3.188,
-   "end": 5.386
+   "layup": 2.882,
+   "layup_in": 3.282,
+   "gather": 2.284,
+   "end": 4.482
   }
  },
  "e2al7-mid-bad": {
   "title": "E2AL-007 middle drive, mistake: the far wing runs to the ball",
-  "duration": 5.077,
+  "duration": 4.855,
   "marks": {
    "start": 0.0,
    "drive": 0.55,
    "stuck": 2.305,
-   "end": 5.077
+   "end": 4.855
   }
  },
  "e2al7-mid-short": {
@@ -193,13 +194,13 @@
  },
  "e2al7-mid-static": {
   "title": "E2AL-007 middle drive, mistake: standing still behind the help",
-  "duration": 5.077,
+  "duration": 5.155,
   "marks": {
    "start": 0.0,
    "drive": 0.55,
    "help": 1.1,
    "stuck": 2.305,
-   "end": 5.077
+   "end": 5.155
   }
  },
  "e2al7-bl-corner": {
@@ -241,8 +242,10 @@
    "start": 0.0,
    "drive": 0.55,
    "bigaway": 0.75,
-   "lift": 0.8,
-   "fill": 1.1,
+   "lift": 0.2,
+   "fill": 1.212,
+   "offscreen": 1.512,
+   "offscreen_hit": 2.605,
    "help": 1.5,
    "p_drop": 2.589,
    "p_drop_c": 3.363,
@@ -259,8 +262,10 @@
    "start": 0.0,
    "drive": 0.55,
    "bigaway": 0.75,
-   "lift": 0.8,
-   "fill": 1.1,
+   "lift": 0.2,
+   "fill": 1.212,
+   "offscreen": 1.512,
+   "offscreen_hit": 2.605,
    "help": 1.85,
    "choose": 1.9,
    "p_corner": 2.589,
@@ -288,6 +293,7 @@
   "marks": {
    "start": 0.0,
    "drive": 0.55,
+   "wfill": 1.3,
    "circle": 1.1,
    "help": 1.45,
    "p_post": 2.639,
@@ -305,6 +311,7 @@
    "drive": 0.55,
    "lift": 0.8,
    "fill": 1.1,
+   "wfill": 1.3,
    "circle": 1.1,
    "help": 1.45,
    "help2": 1.85,
@@ -340,6 +347,7 @@
    "help": 1.2,
    "headturn": 1.2,
    "cut": 1.55,
+   "wfill": 1.7,
    "p_cut": 2.932,
    "p_cut_c": 3.6,
    "layup": 4.198,
@@ -415,7 +423,7 @@
  },
  "e2al7-pr-reloc": {
   "title": "E2AL-007 pick and roll spacing, help from the wing: relocation",
-  "duration": 8.087,
+  "duration": 8.716,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -425,14 +433,14 @@
    "pushed": 2.2,
    "help": 2.65,
    "p_kick": 3.85,
-   "p_kick_c": 4.458,
-   "closeout": 4.058,
-   "p_tri": 5.008,
-   "p_tri_c": 5.889,
-   "layup": 6.487,
-   "layup_in": 6.887,
-   "gather": 5.889,
-   "end": 8.087
+   "p_kick_c": 4.754,
+   "closeout": 4.354,
+   "p_tri": 5.304,
+   "p_tri_c": 6.068,
+   "layup": 7.116,
+   "layup_in": 7.516,
+   "gather": 6.518,
+   "end": 8.716
   }
  },
  "e2al7-m-close": {
@@ -492,8 +500,8 @@
   }
  },
  "e2al7-g2": {
-  "title": "E2AL-007 possession 2: baseline drive, weak-side corner",
-  "duration": 7.967,
+  "title": "E2AL-007 possession 2: baseline drive, good shot to great shot",
+  "duration": 9.346,
   "marks": {
    "start": 0.0,
    "p_entry": 0.6,
@@ -506,27 +514,33 @@
    "rotate": 3.206,
    "p_corner": 4.247,
    "p_corner_c": 5.247,
-   "shot": 5.697,
-   "shot_in": 6.767,
-   "end": 7.967
+   "good": 5.247,
+   "p_great": 5.797,
+   "p_great_c": 6.626,
+   "shot": 7.076,
+   "shot_in": 8.146,
+   "end": 9.346
   }
  },
  "e2al7-g3": {
-  "title": "E2AL-007 possession 3: pick and roll, tag, kick, extra pass",
-  "duration": 9.256,
+  "title": "E2AL-007 possession 3: pick and roll triangulation",
+  "duration": 8.421,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
    "set": 2.05,
    "drive": 2.2,
-   "tag": 2.55,
-   "p_corner": 4.15,
-   "p_corner_c": 5.15,
-   "p_extra": 5.75,
-   "p_extra_c": 6.536,
-   "shot": 6.986,
-   "shot_in": 8.056,
-   "end": 9.256
+   "roll": 2.65,
+   "closed": 3.5,
+   "p_45": 3.75,
+   "p_45_c": 4.364,
+   "seal": 4.064,
+   "p_tri": 4.914,
+   "p_tri_c": 5.637,
+   "layup": 6.821,
+   "layup_in": 7.221,
+   "gather": 6.223,
+   "end": 8.421
   }
  }
 }

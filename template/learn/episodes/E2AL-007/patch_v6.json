@@ -1,0 +1,88 @@
+{
+ "id": "E2AL-007-V6-patch",
+ "note": "E2AL-007 V6 (owner deep review 28 Dec): new lines only, ONE Nathaniel take (eleven_v4, no voice settings, tags per line, one paragraph). id = line id in script.json lines (65+); after = the line it follows in the V6 order (77 REPLACES 62).",
+ "lines": [
+  [
+   "tag:calm, clear coaching tone",
+   "When the next defender rotates to the corner, one more pass finds the forty-five, wide open."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "As the corner player lifts, he sets an off-ball screen for the wing, allowing him to drop into the corner with more separation."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Stay in your space, and the kick-out stays open."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Spread out. Now the drive opens, and the kick-out finds the shooter."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Give him room. The help comes late, and the shot is open."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Keep the lane clear, and the driver finishes."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Hold your spot. The big's defender has to help, and the drop-off is open."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Relocate into the window, and the kick-out finds you."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Spread the weak side, and the corner three is open."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Stay out of the roll lane, and the roller is free."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Drive to force the help, then move the ball. The extra pass finds the open shot."
+  ],
+  [
+   "tag:slower, confident teaching",
+   "It was a good shot, but the extra pass created a great one."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Pick and roll. The defense closes the pass to the roller, so the ball goes to the forty-five. The roller keeps his seal, and the new angle finds him at the rim."
+  ]
+ ],
+ "ids": [
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77
+ ],
+ "after": [
+  3,
+  26,
+  20,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  60,
+  62
+ ]
+}
