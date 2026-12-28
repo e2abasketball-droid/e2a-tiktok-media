@@ -77,6 +77,15 @@ for p in B:
     ang = np.degrees(np.arccos(np.clip((hd * fo).sum(-1), -1, 1)))
     tw = np.degrees(np.abs(p.wrist_twist['R']) / 0.4)
     rule(np.percentile(ang, 99) < 75, f'{p.pid} wrist', f'bend max {ang.max():.0f} deg at t={T[ang.argmax()]:.2f}, forearm twist max {tw.max():.0f} deg at t={T[tw.argmax()]:.2f}', hard=False)
+    # arms through the own trunk (skin to skin, the cloth gives way about 2 cm)
+    for s in 'RL':
+        g = p.arm_gap(p.H, s, J['el' + s], J['wr' + s])
+        rule(g.min() > -0.06, f'{p.pid} arm {s} outside the trunk', f'{g.min()*100:.1f} cm at t={T[g.argmin()]:.2f}, frames under -2 cm: {(g<-0.02).sum()}')
+    # no bone turns over from one frame to the next
+    w = np.degrees(2 * np.arccos(np.abs((p.q[1:] * p.q[:-1]).sum(-1)).clip(0, 1)))
+    i, k = np.unravel_index(w.argmax(), w.shape)
+    fast = {BD.BONES[j]: f'{w[:, j].max():.0f}@{T[w[:, j].argmax()]:.2f}' for j in range(w.shape[1]) if w[:, j].max() > 15}
+    rule(w.max() < 26, f'{p.pid} bones', f'fastest {BD.BONES[k]} {w.max():.0f} deg per frame at t={T[i]:.2f}; over 15: {fast}')
     # speeds
     sp = {k: np.linalg.norm(np.diff(J[k], axis=0), axis=1) * FPS for k in ('pelvis', 'head', 'wrR', 'wrL', 'elR', 'elL', 'knL', 'knR')}
     rule(sp['pelvis'].max() < 5.0 and sp['head'].max() < 6.0, f'{p.pid} speed', 'm/s ' + ' '.join(f'{k} {v.max():.1f}@{T[v.argmax()]:.2f}' for k, v in sp.items()))

@@ -80,6 +80,15 @@ def _smooth(x, sigma):
     return np.convolve(np.pad(x, r, mode='edge'), g / g.sum(), mode='valid')
 
 
+def _smooth_q(q, sigma):
+    """gaussian over time on rotations: a hand that has to turn over does it in a tenth of a second, not in one frame"""
+    q = q.copy()
+    for i in range(1, len(q)):
+        if (q[i] * q[i - 1]).sum() < 0:
+            q[i] = -q[i]
+    return qnorm(np.stack([_smooth(q[:, k], sigma) for k in range(4)], -1))
+
+
 def _dilate(x, k):
     p = np.pad(x, k, mode='edge')
     return np.max([p[j:j + len(x)] for j in range(2 * k + 1)], axis=0)
@@ -314,6 +323,7 @@ class Body:
         # head: look at target, limited share over the chest
         neck_p = H[:, IX['neck']]
         look = unit(self.look - neck_p - np.array([0, 0, 0.12]))
+        look = unit(np.stack([_smooth(look[:, k], 5.0) for k in range(3)], -1))      # the head follows a struck ball in about a tenth of a second
         cf = qrot(chg['chest'], np.broadcast_to([0, -1.0, 0], (n, 3)))
         lf = unit(look * np.array([1, 1, 0.6]))
         for name, k in (('neck', 0.45), ('head', 1.0)):
@@ -344,25 +354,31 @@ class Body:
             q[:, IX[f'shin.{s}']] = qmul(c, np.broadcast_to(R[IX[f'shin.{s}']], (n, 4)))
             q[:, IX[f'foot.{s}']] = qmul(c_foot, np.broadcast_to(R[IX[f'foot.{s}']], (n, 4)))
             # toes stay flat on the floor under a lifted heel and follow the foot in the air
-            tp = self.heel[s] * smooth01(self.feet[s][:, 2] / 0.05) * 0.8
+            tp = _smooth(self.heel[s] * smooth01(self.feet[s][:, 2] / 0.05) * 0.8, 2.0)
             tdir = unit(ff * np.cos(tp)[:, None] - UP * np.sin(tp)[:, None])
             c_toe = align(np.broadcast_to(REST[f'toe.{s}'][0], (n, 3)), np.broadcast_to(UP, (n, 3)), tdir, unit(np.cross(tdir, fl)))
             q[:, IX[f'toe.{s}']] = qmul(c_toe, np.broadcast_to(R[IX[f'toe.{s}']], (n, 4)))
         H = RIG.fk(q, self.pel, sc)
 
         # right arm: paddle -> hand -> wrist -> IK
-        self._comfort(H)
+        raw = self.A.copy(), self.N.copy()
         self.pull = np.zeros(n)
-        for _ in range(3):      # an authored path that runs out of the arm is pulled in smoothly (never on the contact frames)
+        for _again in range(2):
+            self.A, self.N = raw
+            self._comfort(H)
+            for _ in range(3):      # an authored path that runs out of the arm is pulled in smoothly (never on the contact frames)
+                wrist_R, cH = self._wrist_R()
+                H = self._girdle(q, chg['chest'], 'R', wrist_R, H)
+                sh = H[:, IX['upperarm.R']]
+                d = wrist_R - sh
+                L = np.linalg.norm(d, axis=-1)
+                far = _smooth(_dilate(np.maximum(0, L - 0.975 * (L_UP + L_FO) * sc), 6), 4.0) * (1 - self.exact)
+                self.C = self.C - d / L[:, None] * far[:, None]
+                self.pull += far
             wrist_R, cH = self._wrist_R()
-            H = self._girdle(q, chg['chest'], 'R', wrist_R, H)
-            sh = H[:, IX['upperarm.R']]
-            d = wrist_R - sh
-            L = np.linalg.norm(d, axis=-1)
-            far = _smooth(_dilate(np.maximum(0, L - 0.975 * (L_UP + L_FO) * sc), 6), 4.0) * (1 - self.exact)
-            self.C = self.C - d / L[:, None] * far[:, None]
-            self.pull += far
-        wrist_R, cH = self._wrist_R()
+            self.elbow_pole_R = self._clear(H, 'R', wrist_R, self.elbow_pole_R)
+            if np.abs(self.swing['R']).max() < 0.15:
+                break               # else once more: with the elbow in its new place the wrist looks again for its most comfortable angle
         self._arm(q, H, 'R', wrist_R, cH, self.elbow_pole_R)
         # left arm: the hand continues the line of the forearm, the palm turns towards its wish
         palm_L = np.array(FG['L']['palm'])
@@ -376,10 +392,11 @@ class Body:
         self.lh = sh + d / L[:, None] * (np.minimum(L, lim - soft) + soft * (1 - np.exp(-x / soft)))[:, None]
         d = unit(self.lh - sh)
         for _ in range(4):
-            cL = align(np.broadcast_to(REST['hand.L'][0], (n, 3)), np.broadcast_to(REST['hand.L'][1], (n, 3)), d, lp)
+            cL = _smooth_q(align(np.broadcast_to(REST['hand.L'][0], (n, 3)), np.broadcast_to(REST['hand.L'][1], (n, 3)), d, lp), 5.0)
             wrist_L = self.lh - qrot(cL, np.broadcast_to((palm_L - RIG.head[IX['hand.L']]) * sc, (n, 3)))
             el, wr, _o = two_bone(sh, wrist_L, L_UP * sc, L_FO * sc, self.elbow_pole_L)
             d = unit(unit(wr - el) + unit(self.lh_dir) * 0.35 if self.lh_dir is not None else wr - el)
+        self.elbow_pole_L = self._clear(H, 'L', wrist_L, self.elbow_pole_L)
         self._arm(q, H, 'L', wrist_L, cL, self.elbow_pole_L)
         self.q = qnorm(q)
         self.H = RIG.fk(self.q, self.pel, sc)
@@ -403,6 +420,61 @@ class Body:
         ax = np.cross(unit(b - a), unit(d))
         q[:, i] = qnorm(qmul(axang(unit(ax + 1e-9), k * np.minimum(1, np.linalg.norm(ax, axis=-1))), base))
         return RIG.fk(q, self.pel, sc)
+
+    def trunk_gap(self, H, P):
+        """signed distance (m, about) of points P (n, k, 3) to the skin of the trunk: an ellipse 37 x 27 cm (measured on the shirt of the
+        athletes, rig size) that turns from the hips to the shoulders; negative = inside"""
+        sc = self.sc
+        a, z = H[:, IX['hips']], H[:, IX['neck']]
+        u = unit(z - a)
+        h = ((P - a[:, None]) * u[:, None]).sum(-1) / np.linalg.norm(z - a, axis=-1)[:, None]
+        k = np.clip(h / 0.65, 0, 1)[..., None]
+        r = (H[:, IX['thigh.R']] - H[:, IX['thigh.L']])[:, None] * (1 - k) + (H[:, IX['upperarm.R']] - H[:, IX['upperarm.L']])[:, None] * k * 0.5
+        r = unit(r - (r * u[:, None]).sum(-1, keepdims=True) * u[:, None])
+        f = np.cross(np.broadcast_to(u[:, None], r.shape), r)
+        d = P - (a[:, None] + u[:, None] * (h * np.linalg.norm(z - a, axis=-1)[:, None])[..., None])
+        x, y = (d * r).sum(-1) / (0.187 * sc), ((d * f).sum(-1) / sc - 0.035) / 0.135
+        rho = np.sqrt(x ** 2 + y ** 2)
+        g = np.linalg.norm(np.stack([x * 0.187, y * 0.135], -1), axis=-1) * sc * (1 - 1 / np.maximum(rho, 1e-3))
+        return np.where((h < 0.02) | (h > 0.86), 1.0, g)
+
+    def arm_gap(self, H, s, el, wr):
+        """smallest distance of the skin of the forearm and of the lower half of the upper arm to the trunk"""
+        sh = H[:, IX[f'upperarm.{s}']]
+        k = np.linspace(0, 1, 9)[None, :, None]
+        fo = self.trunk_gap(H, el[:, None] * (1 - k) + wr[:, None] * k) - 0.040 * self.sc
+        k = np.linspace(0.6, 1, 4)[None, :, None]
+        up = self.trunk_gap(H, sh[:, None] * (1 - k) + el[:, None] * k) - 0.040 * self.sc
+        return np.minimum(fo.min(1), up.min(1))
+
+    def _clear(self, H, s, wrist, pole):
+        """the elbow swings around the line shoulder-wrist, as little and as smoothly as possible, until the arm is outside the trunk
+        (the hand does not move). Frames with a free arm keep the authored elbow."""
+        n, sc = self.n, self.sc
+        sh = H[:, IX[f'upperarm.{s}']]
+        ax = unit(wrist - sh)
+        p0 = unit(pole - (pole * ax).sum(-1, keepdims=True) * ax)
+        phi = np.radians(np.arange(-130, 131, 6.5))
+        turned = lambda f: p0 * np.cos(f)[:, None] + np.cross(ax, p0) * np.sin(f)[:, None]
+        gap = np.zeros((n, len(phi)))
+        for k, f in enumerate(phi):
+            el, wr, _ = two_bone(sh, wrist, L_UP * sc, L_FO * sc, turned(np.full(n, f)))
+            gap[:, k] = self.arm_gap(H, s, el, wr)
+        pen = np.maximum(0, -0.008 - gap)          # the cloth gives way a little
+        cost = (pen / 0.012) ** 2 * 3 + (phi / 0.9) ** 2 * 0.25
+        step = (phi[:, None] - phi[None]) ** 2 * 45.0
+        best, back = cost[0].copy(), np.zeros((n, len(phi)), int)
+        for i in range(1, n):
+            c = best[:, None] + step
+            back[i] = c.argmin(0)
+            best = c.min(0) + cost[i]
+        k, path = int(best.argmin()), np.zeros(n, int)
+        for i in range(n - 1, -1, -1):
+            path[i] = k
+            k = back[i, k]
+        self.swing = getattr(self, 'swing', {})
+        self.swing[s] = _smooth(phi[path], 4.0)
+        return turned(self.swing[s])
 
     def _comfort(self, H):
         """the author gives the path of the paddle face and roughly how it looks; the wrist decides the rest. Around every authored
@@ -477,7 +549,8 @@ class Body:
         palm_now = qrot(cf, np.broadcast_to(REST[f'hand.{s}'][1], (n, 3)))
         pw = unit(palm_want - (palm_want * ax).sum(-1, keepdims=True) * ax)
         pn = unit(palm_now - (palm_now * ax).sum(-1, keepdims=True) * ax)
-        ang = np.arctan2((np.cross(pn, pw) * ax).sum(-1), (pn * pw).sum(-1))
+        ang = np.unwrap(np.arctan2((np.cross(pn, pw) * ax).sum(-1), (pn * pw).sum(-1)))
+        ang -= 2 * np.pi * np.round(np.median(ang) / (2 * np.pi))
         cf = qmul(axang(ax, ang * 0.6), cf)
         q[:, IX[f'forearm.{s}']] = qmul(cf, np.broadcast_to(R[IX[f'forearm.{s}']], (n, 4)))
         self.wrist_twist = getattr(self, 'wrist_twist', {})
