@@ -67,6 +67,7 @@ class Film:
         self.M = self.b.M
         self.shots, self.cuts, self.at, self.plan = [], [], {}, {'labels': [], 'titles': [], 'marks': []}
         self.t = 0.0
+        self.t0s = {}
 
     # ---------------------------------------------------------------- helpers
     def _say(self, first, last=None, a=0.0):
@@ -106,6 +107,7 @@ class Film:
         if self.S.get('tier'):
             s['tier'] = self.S['tier']
         self.at[name] = len(self.shots)
+        self.t0s[name] = self.t
         self.shots.append(s)
         s['_t0'] = self.t
         self.t = t1
@@ -323,6 +325,9 @@ class Film:
         self.plan['worlds'] = [[0.0, 'PARTIDO 3D'], [round(t_tac + 0.5, 3), 'ANÁLISIS TÁCTICO'], [round(t_enter + n2f, 3), 'TECNIFICACIÓN'],
                                [round(t_back + n3f, 3), 'REGRESO AL PARTIDO'], [round(t_replay, 3), 'REPETICIÓN'], [round(t_close, 3), None]]
         self.end = t_end
+        self.moments = {'screen': t_setup + clip_at(self.shots[self.at['setup']]['time'], hit), 'shift1': t_tac, 'question': t_tac + q0, 'shift2': t_enter,
+                        'release': t_t3 + clip_at(self.shots[self.at['t3']]['time'], P1), 'shift3': t_back, 'net': t_back + clip_at(self.shots[self.at['back']]['time'], b.make),
+                        'replay': t_replay, 'replay_net': t_replay + clip_at(self.shots[self.at['replay']]['time'], b.make), 'card': t_end - 2.4, 'end': t_end}
         for x in self.shots:
             x.pop('_t0', None)
         return {'format': 'learn' if self.land else 'reel', 'fps': FPS, 'id': self.S['id'], 'shots': self.shots, 'cuts': self.cuts, 'layers': []}
