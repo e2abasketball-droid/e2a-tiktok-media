@@ -1,0 +1,6 @@
+{
+ "note": "V9 (owner 2026-12-28): outro card = start of \"More\" - 0.4 s; E2AL-001 outro voice at card + 0.6 s; end = card + 4.88 s (v9_outro.py)",
+ "outro_card": 398.173,
+ "outro_voice_lead": 0.6,
+ "end": 403.053
+}

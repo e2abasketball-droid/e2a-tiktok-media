@@ -43,6 +43,18 @@ if _S3.get('v3_map'):
         print('V3: in-line pauses dropped (word reworded):', V3_DROPPED_MID)
 
 
+# ---- V9 (owner review 28 Dec): take rebuilt from its sources by _v9_take.py (orig + V3 patch + V9 patch, measured-pause
+# cuts). 'Common mistakes.' (new line after V2 line 39): 0.7 s before it (chapter card), ~1 s after it (owner: 0.8-1.2 s
+# to read the card before the first example).
+if _S3.get('v9_src'):
+    RAW = os.path.join(T, 'public/e2al010/take-raw.v9.flac')
+    WORDS = 'e2al010.words.v9.json'
+    for _i, (_k, _j) in enumerate(_S3['v3_map']):
+        if _k == 'new':
+            PAUSES[_i - 1] = 0.7
+            PAUSES[_i] = 0.0   # the two 0.30 s pads + the take's own breath already give ~1.0 s (measured)
+
+
 def load(p):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                                         capture_output=True, check=True).stdout, dtype=np.float32).copy()

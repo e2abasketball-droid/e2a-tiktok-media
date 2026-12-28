@@ -112,6 +112,8 @@ def build(words, voice, music=None):
 
     END = r3(words[-1]['end'] + 3.4)
     V6 = json.load(open(os.path.join(D, 'e2al010.v6.json')))   # V6: the 001 outro voice moved later; length + card stay V5
+    if os.path.exists(os.path.join(D, 'e2al010.v9.json')):     # V9: card / end measured on the V9 voice (v9_outro.py)
+        V6 = json.load(open(os.path.join(D, 'e2al010.v9.json')))
     END = r3(V6['end'])
     shots, learn, SPEEDS = [], [], {}
 
@@ -186,7 +188,8 @@ def build(words, voice, music=None):
         item('chapter', t0, t0 + 2.4, n=n, total=NCH, title=CHAPTERS[n - 1]['title'].upper(), **({'sub': sub} if sub else {}))
 
     cut = {}
-    ch = lambda n: r3(S(CHAPTERS[n - 1]['line']) - 0.6)
+    KEYS = _v3._keys(json.load(open(os.path.join(D, 'script.json'))))     # V9: chapter 'line' = V9 index -> V2 key
+    ch = lambda n: r3(S(KEYS[CHAPTERS[n - 1]['line']]) - 0.6)
     TP = M['core']['trap']            # the trap is set (core)
     # =========================================================================================== 00 INTRO + CH1
     cut['ch1'] = 0.0
@@ -361,19 +364,30 @@ def build(words, voice, music=None):
     chapter(6, t0, sub='Shift · recover · reorganize')
     t1 = r3(S(26) - 0.2)
     m1 = M['s1-back']
-    clip('06-s1', t0, t1, 's1-back', [(t0, TP), (S(25) + 1.4, m1['back'] - 0.3), (W(25, 'front'), m1['back_c']), (t1, DUR['s1-back'])],
+    # V9 (owner 28 Dec) PHASE A: the lob back is released on "D one stays", then each job lights up on its own words
+    D0, D1_, D2_ = W(25, 'D', 0), W(25, 'D', 1), W(25, 'D', 2)
+    clip('06-s1', t0, t1, 's1-back', [(t0, TP), (S(25) + 0.4, m1['back'] - 0.5), (D0 - 0.1, m1['back'] + 0.05),
+                                      (D1_, m1['back'] + 0.55), (D2_, m1['back_c'] + 0.2), (t1, DUR['s1-back'])],
          [key(t0, CAM_BACK), key(t1, CAM_BACK)],
-         std('s1-back', t0, t1) + passes('s1-back', 5, 99, t0, t1) + [ring('X1', W(25, 'Contain,'), t1, GOLD, 1.0), band(['X3', 'X4'], W(25, 'second'), t1, WHITE, 0.2)],
-         [pin('X1', 'CONTAIN · NO TRAP', W(25, 'Contain,'), t1, 'gold')])
+         std('s1-back', t0, t1) + passes('s1-back', 5, 99, t0, t1) + [ring('X1', D0, t1, GOLD, 1.0), ring('X2', D1_, t1, GOLD, 1.0),
+                                                                     ring('X4', D2_, t1, GOLD, 1.0)],
+         [pin('X1', 'STAYS WITH THE PASSER', D0 + 0.1, t1, 'gold'), pin('X2', 'TAKES THE INBOUNDER', D1_ + 0.1, t1, 'gold'),
+          pin('X4', 'PROTECTS THE MIDDLE', D2_ + 0.1, t1, 'gold')], maxv=0.8)
     item('badge', t0 + 2.2, t1, text='SITUATION 1 / 5')
-    item('caption', S(25), t1, text='SAFETY PASS BACK → RESET, CONTAIN')
+    item('caption', S(25), t1, text='THE PASS BACK · NO TRAP · THE MIDDLE STAYS COVERED')
     t0, t1 = t1, r3(S(27) - 0.2)
     m2 = M['s2-reverse']
-    clip('06-s2', t0, t1, 's2-reverse', [(t0, m2['back_c'] - 0.2), (W(26, 'D', 0), m2['rev'] + 0.3), (t1, DUR['s2-reverse'])], [key(t0, CAM_BACK), key(t1, CAM_BACK)],
-         std('s2-reverse', t0, t1) + passes('s2-reverse', 7, 99, t0, t1) + [ring('X2', W(26, 'takes'), t1, GOLD, 1.0), ring('X1', W(26, 'drops'), t1, GOLD, 1.0),
-                                                                           ring('X4', W(26, 'steps'), t1, GOLD, 1.0), ring('X3', W(26, 'slides'), t1, WHITE, 1.0)])
+    # V9 PHASE B -> C: reversal on "reversal.", each defender's job on its own words; the new trap (D2 + D4) is set, D3 takes
+    # the weak diagonal as D1 arrives in the middle lane, D5 inside close to the 5
+    E0, E1, E2, E3 = W(26, 'D', 0), W(26, 'D', 1), W(26, 'D', 2), W(26, 'D', 3)
+    clip('06-s2', t0, t1, 's2-reverse', [(t0, m2['back_c'] - 0.2), (W(26, 'reversal.'), m2['rev'] + 0.05), (E0, m2['rev'] + 0.35),
+                                         (E1, m2['rev_c'] + 0.1), (E2, m2['rev_c'] + 0.6), (W(26, 'weak'), m2['x3_diag'] + 0.2),
+                                         (E3, m2['trap2'] + 0.2), (t1, DUR['s2-reverse'])], [key(t0, CAM_BACK), key(t1, CAM_BACK)],
+         std('s2-reverse', t0, t1) + passes('s2-reverse', 7, 99, t0, t1) + [ring('X2', E0, t1, GOLD, 1.0), ring('X4', E1, t1, GOLD, 1.0),
+                                                                           ring('X3', E2, t1, WHITE, 1.0), ring('X5', E3, t1, WHITE, 1.0)],
+         [pin('X4', 'NEW TRAP WITH D2', E1 + 0.1, t1, 'gold'), pin('X3', 'MIDDLE → WEAK DIAGONAL', E2 + 0.1, t1, 'white')], maxv=0.8)
     item('badge', t0, t1, text='SITUATION 2 / 5')
-    item('caption', S(26), t1, text='THE REVERSAL · D2 TAKES THE BALL')
+    item('caption', S(26), t1, text='THE REVERSAL · NEW TRAP: D2 + D4')
     t0, t1 = t1, r3(S(28) - 0.2)
     m3 = M['s3-middle']
     clip('06-s3', t0, t1, 's3-middle', [(t0, m3['catch']), (W(27, 'middle.'), m3['middle']), (W(27, 'stops'), m3['middle_c'] + 0.3), (t1, DUR['s3-middle'])],
@@ -430,12 +444,14 @@ def build(words, voice, music=None):
         {'text': 'The opponent', 'at': r3(W(34, 'opponent'))}, {'text': 'The game situation', 'at': r3(W(34, 'game'))}])
     t0, t1 = t1, r3(S(36) - 0.6)
     mo = M['openmid-bad']
-    clip('07-risk', t0, t1, 'openmid-bad', [(t0, TP - 0.6), (W(35, 'unnecessary'), TP), (W(35, 'two,'), mo['middle'] + 0.2), (t1, DUR['openmid-bad'])],
+    # V9 (owner 28 Dec, 3:54): game speed after the pass (O3 catches running, dribbles on the catch); THREE attackers v TWO
+    clip('07-risk', t0, t1, 'openmid-bad', [(t0, TP - 0.6), (W(35, 'unnecessary'), TP), (W(35, 'leaves'), mo['middle'] - 0.1), (t1, DUR['openmid-bad'])],
          [key(t0, CAM_MID), key(t1, CAM_FRONT)],
-         std('openmid-bad', t0, t1) + passes('openmid-bad', 4, 99, t0, t1, GOLD) + [ring('X2', W(35, 'unnecessary'), t1, RED, 1.0), ring('X5', W(35, 'one'), t1, RED, 1.0)],
-         [pin('X5', '1 v 2', W(35, 'one'), t1, 'red', 34)])
+         std('openmid-bad', t0, t1) + passes('openmid-bad', 4, 99, t0, t1, GOLD) + [ring('X2', W(35, 'unnecessary'), t1, RED, 1.0),
+                                                                                  ring('X4', W(35, 'two'), t1, RED, 1.0), ring('X5', W(35, 'two'), t1, RED, 1.0)],
+         [pin('O3', '3 v 2', W(35, 'two'), t1, 'red', 34)])
     item('badge', S(35), t1, text='THE RISK', tone='red')
-    item('caption', W(35, 'one'), t1, text='ONE DEFENDER AGAINST TWO', tone='red')
+    item('caption', W(35, 'two'), t1, text='TWO DEFENDERS AGAINST THREE', tone='red')
 
     # =========================================================================================== CH8 TRANSITION
     cut['ch8'] = ch(8)
@@ -476,10 +492,14 @@ def build(words, voice, music=None):
           (46, 'slowrev-bad', M['slowrev-bad']['rev'] - 0.3, 'A SLOW REVERSAL', 's2-reverse', m2['rev'] - 0.3, 'ON THE PASS, NOT THE CATCH', ['X2'], CAM_BACK, None),
           (47, 'keeppress-bad', 3.6, 'PRESSING A BROKEN PRESS', 'broken', 3.6, 'SPRINT BACK', ['X1', 'X2', 'X3'], CAM_MID, None),
           (48, 'reach-bad', TP + 0.3, 'REACHING FOUL', 'core', TP + 0.3, 'MOVE YOUR FEET', ['X1'], CAM_TRAPZ, None)]
+    # V9 (owner 28 Dec): no repeated 'FIXED' / 'Fix': each correction has its own words (voice) and label (screen)
+    CORR = {40: ('The', 0, 'THE CORRECTION'), 41: ('What', 0, 'WHAT SHOULD HAPPEN'), 42: ('A', 0, 'A BETTER SOLUTION'),
+            43: ('The', 0, 'THE RIGHT APPROACH'), 44: ('Correct', 0, 'CORRECT POSITIONING'), 45: ('The', 1, 'THE CORRECTION'),
+            46: ('The', 0, 'THE RIGHT ROTATION'), 47: ('How', 0, 'HOW TO RECOVER'), 48: ('A', 0, 'A BETTER SOLUTION')}
     for i, (k, bad, pb, txt, good, pg, fix, rg, cm, _) in enumerate(M9):
         a = cut['ch9'] if i == 0 else r3(S(k) - 0.15)
         b = r3(S(k + 1) - 0.15) if k < 48 else r3(S(49) - 0.6)
-        gc = r3(W(k, 'Fix:') - 0.15)
+        gc = r3(W(k, CORR[k][0], CORR[k][1]) - 0.15)
         clip(f'09-m{i + 1}-bad', a, gc, bad, [(a, pb), (max(a + 0.1, S(k) - 0.1), pb + 0.001), (gc, DUR[bad])], [key(a, cm), key(gc, cm)],
              std(bad, a, gc) + passes(bad, pb - 0.5, 99, a, gc, GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg], maxv=1.0)
         clip(f'09-m{i + 1}-good', gc, b, good, [(gc, pg), (b, DUR[good])], [key(gc, cm), key(b, cm)],
@@ -487,7 +507,7 @@ def build(words, voice, music=None):
         va = max(a + 2.0 if i == 0 else a, S(k) - 0.1)
         item('verdict', va, gc, kind='mistake', label=f'MISTAKE #{i + 1}', hold=1.4)
         item('caption', max(a, S(k) - 0.1, va + 0.35), gc, text=txt, tone='red')
-        item('verdict', gc + 0.02, b, kind='correct', label='THE RIGHT WAY', hold=1.4)
+        item('verdict', gc + 0.02, b, kind='correct', label=CORR[k][2], hold=1.4)
         item('caption', gc + 0.35, b, text=fix)
 
     # =========================================================================================== CH10 WHEN TO USE IT
@@ -539,14 +559,23 @@ def build(words, voice, music=None):
     item('badge', t0, t1, text='REPLAY')
     item('caption', W(56, 'crosses'), t1, text='THE BALL CROSSES LATE · THE 2-3 IS SET')
     t0, t1 = t1, r3(S(58) - 0.15)
-    clip('11-p3', t0, t1, 'broken', [(t0, 0.4), (t1, mb['broken'] + 2.4)], [key(t0, CAM_FULL), key(t1, CAM_FULL)], std('broken', t0, t1) + passes('broken', 0, 99, t0, t1))
+    mq = M['p3-man']
+    clip('11-p3', t0, t1, 'p3-man', [(t0, 0.4), (t1, mq['broken'] + 2.4)], [key(t0, CAM_FULL), key(t1, CAM_FULL)], std('p3-man', t0, t1) + passes('p3-man', 0, 99, t0, t1))
     item('badge', t0, t1, text='POSSESSION 3 · GAME SPEED')
     t0, t1 = t1, r3(S(59) - 0.5)
-    # V6 (owner 20 Dec): the ring follows X3 = D3, the defender in the middle in front of the dribbler (was X5)
-    clip('11-p3r', t0, t1, 'broken', [(t0, mb['middle'] - 0.3), (W(58, 'everyone'), mb['broken'] + 1.2), (t1, DUR['broken'])], [key(t0, CAM_MID), key(t1, CAM_FRONT)],
-         std('broken', t0, t1) + passes('broken', 2, 99, t0, t1, GOLD) + [ring('X3', S(58), t1, GOLD, 1.0, True), protect(W(58, 'recovers.') - 0.5, t1)], maxv=0.8)
+    # V9 (owner 28 Dec): the press is beaten -> MAN-TO-MAN: D3 stays with the ball, D5 rim first, the others find a man and
+    # call it out, 5 v 5 man (was: recover into the 2-3)
+    F0, F1 = W(58, 'D', 0), W(58, 'D', 1)
+    clip('11-p3r', t0, t1, 'p3-man', [(t0, mq['middle'] - 0.3), (F0, mq['broken'] + 0.4), (F1, mq['broken'] + 1.0), (W(58, 'others'), mq['man']),
+                                      (W(58, 'Five'), mq['man_set']), (t1, DUR['p3-man'])], [key(t0, CAM_MID), key(t1, CAM_FRONT)],
+         std('p3-man', t0, t1) + passes('p3-man', 2, 99, t0, t1, GOLD) + [ring('X3', F0, t1, GOLD, 1.0, True), ring('X5', F1, t1, GOLD, 1.0),
+                                                                         protect(W(58, 'rim'), W(58, 'others'))],
+         [pin('X3', 'STAYS WITH THE BALL', F0 + 0.1, W(58, 'call') - 0.05, 'gold'), pin('X5', 'RIM FIRST', F1 + 0.1, W(58, 'Five'), 'gold'),
+          pin('X1', "I'VE GOT 1", W(58, 'call'), t1, 'white', 26), pin('X4', "I'VE GOT 2", W(58, 'call') + 0.25, t1, 'white', 26),
+          pin('X2', "I'VE GOT 4", W(58, 'call') + 0.5, t1, 'white', 26)], maxv=0.8)
     item('badge', t0, t1, text='REPLAY · SLOW MOTION')
-    item('caption', W(58, 'everyone'), t1, text='SPRINT BACK · STOP THE BALL · RECOVER')
+    item('caption', F0, W(58, 'Five') - 0.1, text='STAY WITH THE BALL · RIM FIRST · FIND A MAN')
+    item('caption', W(58, 'Five'), t1, text='MAN-TO-MAN · EVERYONE MATCHED')
     # summary + outro
     cut['sum'] = t1
     t0 = t1

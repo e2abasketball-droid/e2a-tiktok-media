@@ -34,6 +34,8 @@
    "inbound": 1.0,
    "inbound_c": 1.829,
    "catch": 1.829,
+   "phaseA": 3.129,
+   "phaseB": 4.599,
    "back": 3.129,
    "rev": 4.599,
    "rev_c": 5.48,
@@ -75,8 +77,8 @@
   }
  },
  "e2al10-s1-back": {
-  "title": "Situation 1: the safety pass back",
-  "duration": 8.838,
+  "title": "Situation 1: the pass back",
+  "duration": 8.728,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -86,14 +88,15 @@
    "trap": 4.279,
    "trap2": 4.279,
    "back": 5.479,
-   "back_c": 6.638,
-   "end": 8.838
+   "back_c": 6.528,
+   "phaseA": 5.479,
+   "end": 8.728
   },
   "flags": {}
  },
  "e2al10-s2-reverse": {
   "title": "Situation 2: the reversal",
-  "duration": 12.531,
+  "duration": 14.78,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -101,12 +104,16 @@
    "catch": 1.829,
    "dribble": 2.279,
    "trap": 4.279,
-   "trap2": 4.279,
+   "trap2": 10.764,
    "back": 5.479,
-   "back_c": 6.638,
-   "rev": 7.638,
-   "rev_c": 8.524,
-   "end": 12.531
+   "back_c": 6.528,
+   "phaseA": 5.479,
+   "rev": 7.528,
+   "rev_c": 8.414,
+   "phaseB": 7.528,
+   "dribble2": 8.864,
+   "x3_diag": 9.773,
+   "end": 14.78
   },
   "flags": {}
  },
@@ -160,7 +167,7 @@
  },
  "e2al10-s5-long": {
   "title": "Situation 5: the long pass",
-  "duration": 9.022,
+  "duration": 9.715,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -171,7 +178,7 @@
    "trap2": 4.279,
    "long": 5.279,
    "long_c": 6.124,
-   "end": 9.022
+   "end": 9.715
   },
   "flags": {}
  },
@@ -192,7 +199,7 @@
  },
  "e2al10-openmid-bad": {
   "title": "Mistake: an open middle behind the trap",
-  "duration": 9.646,
+  "duration": 10.964,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -201,9 +208,13 @@
    "dribble": 2.279,
    "trap": 4.279,
    "trap2": 4.279,
-   "middle": 5.179,
-   "middle_c": 5.846,
-   "end": 9.646
+   "middle": 4.411,
+   "middle_c": 5.113,
+   "broken": 5.113,
+   "three_v_two": 5.113,
+   "open_man": 6.954,
+   "open_man_c": 7.902,
+   "end": 10.964
   },
   "flags": {
    "mistake": "open-middle"
@@ -211,19 +222,38 @@
  },
  "e2al10-broken": {
   "title": "Press broken: sprint back into the 2-3",
-  "duration": 9.779,
+  "duration": 8.982,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
    "inbound_c": 1.829,
    "catch": 1.829,
-   "middle": 2.829,
-   "middle_c": 3.429,
-   "broken": 3.979,
-   "zone23": 7.179,
-   "end": 9.779
+   "middle": 2.849,
+   "middle_c": 3.517,
+   "broken": 3.517,
+   "zone23": 6.382,
+   "end": 8.982
   },
   "flags": {}
+ },
+ "e2al10-p3-man": {
+  "title": "Possession 3: press broken, recover to man-to-man",
+  "duration": 10.564,
+  "marks": {
+   "start": 0.0,
+   "inbound": 1.0,
+   "inbound_c": 1.829,
+   "catch": 1.829,
+   "middle": 2.849,
+   "middle_c": 3.517,
+   "broken": 3.517,
+   "man": 6.232,
+   "man_set": 8.009,
+   "end": 10.564
+  },
+  "flags": {
+   "defence_end": "man-to-man 5 v 5"
+  }
  },
  "e2al10-keeppress-bad": {
   "title": "Mistake: pressing a broken press",
@@ -260,7 +290,7 @@
  },
  "e2al10-nocall-bad": {
   "title": "Mistake: silent rotation, the diagonal is open",
-  "duration": 10.662,
+  "duration": 10.628,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -270,8 +300,8 @@
    "trap": 4.279,
    "trap2": 4.279,
    "diagonal": 6.579,
-   "diagonal_c": 7.581,
-   "end": 10.662
+   "diagonal_c": 7.547,
+   "end": 10.628
   },
   "flags": {
    "mistake": "no-call"
@@ -279,7 +309,7 @@
  },
  "e2al10-safetyhigh-bad": {
   "title": "Mistake: safety too high",
-  "duration": 13.712,
+  "duration": 13.543,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
@@ -289,11 +319,11 @@
    "trap": 4.279,
    "trap2": 4.279,
    "long": 6.9,
-   "long_c": 8.193,
-   "layup": 12.112,
-   "layup_in": 12.512,
-   "gather": 11.514,
-   "end": 13.712
+   "long_c": 8.024,
+   "layup": 11.943,
+   "layup_in": 12.343,
+   "gather": 11.345,
+   "end": 13.543
   },
   "flags": {
    "mistake": "safety-high"
@@ -301,16 +331,18 @@
  },
  "e2al10-slowrev-bad": {
   "title": "Mistake: a slow reversal",
-  "duration": 8.779,
+  "duration": 9.724,
   "marks": {
    "start": 0.0,
    "inbound": 1.0,
    "inbound_c": 1.829,
    "catch": 1.829,
+   "phaseA": 3.129,
    "rev": 4.549,
    "rev_c": 5.43,
+   "phaseB": 4.549,
    "drive": 5.68,
-   "end": 8.779
+   "end": 9.724
   },
   "flags": {
    "mistake": "slow-reversal"

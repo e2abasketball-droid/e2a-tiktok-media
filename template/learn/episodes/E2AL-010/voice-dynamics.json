@@ -1,14 +1,14 @@
 {
  "tone": "highpass=f=85,equalizer=f=300:t=q:w=1.0:g=-2,equalizer=f=2800:t=q:w=1.4:g=3,equalizer=f=7000:t=q:w=1.5:g=-1.5,deesser=i=0.45,acompressor=threshold=-18dB:ratio=1.6:attack=8:release=140:makeup=2",
- "reference_db": -19.24,
+ "reference_db": -19.3,
  "voice_in": {
-  "I": -25.0,
-  "LRA": 3.6,
-  "TP": -4.6
+  "I": -24.9,
+  "LRA": 3.7,
+  "TP": -5.0
  },
  "voice_out": {
   "I": -16.3,
-  "LRA": 3.1,
+  "LRA": 3.4,
   "TP": -2.0
  },
  "lines": [
@@ -16,52 +16,28 @@
    "text": "The two-two-one press. Three lines, one job: slow the ball, push it to the sideline, and trap only when the trap is right.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -17.98,
+   "level_in_db": -18.05,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.24
+   "level_out_rel_db": 1.22
   },
   {
    "text": "Two front-line defenders, D one and D two. Two second-line defenders, D three and D four. One safety, D five.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.45,
+   "level_in_db": -19.52,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.24
+   "level_out_rel_db": -0.27
   },
   {
    "text": "The goals: control the ball, force it wide, protect the middle, take time off the clock, trap selectively, stay balanced.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.77,
+   "level_in_db": -18.84,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.32
+   "level_out_rel_db": 0.3
   },
   {
    "text": "In the versions we teach, the diamond press attacks the inbound and traps the deep corner. The two-two-one lets the first pass in, traps nearer half court, and stays deeper.",
-   "phase": "B",
-   "target_off": 0.0,
-   "level_in_db": -18.49,
-   "gain_db": 0.0,
-   "level_out_rel_db": 0.72
-  },
-  {
-   "text": "Neither is safer by definition, and both can trap in other spots. They ask different questions.",
-   "phase": "B",
-   "target_off": 0.0,
-   "level_in_db": -19.4,
-   "gain_db": 0.0,
-   "level_out_rel_db": -0.11
-  },
-  {
-   "text": "The front line. D one and D two influence the first pass, contain the ball, protect the middle, and call the trap.",
-   "phase": "B",
-   "target_off": 0.0,
-   "level_in_db": -18.74,
-   "gain_db": 0.0,
-   "level_out_rel_db": 0.45
-  },
-  {
-   "text": "The second line. D three and D four guard the lanes in between, set the sideline trap, shift on reversals, and close the middle.",
    "phase": "B",
    "target_off": 0.0,
    "level_in_db": -18.56,
@@ -69,441 +45,473 @@
    "level_out_rel_db": 0.69
   },
   {
+   "text": "Neither is safer by definition, and both can trap in other spots. They ask different questions.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.47,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.14
+  },
+  {
+   "text": "The front line. D one and D two influence the first pass, contain the ball, protect the middle, and call the trap.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.81,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.43
+  },
+  {
+   "text": "The second line. D three and D four guard the lanes in between, set the sideline trap, shift on reversals, and close the middle.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -18.63,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.67
+  },
+  {
    "text": "The safety. D five stays deep: no long passes, no easy baskets. Read, talk, and move up only as the ball moves up.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.86,
+   "level_in_db": -18.93,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.39
+   "level_out_rel_db": 0.36
   },
   {
    "text": "One system. Five jobs. The same rules on both sides of the floor.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.74,
+   "level_in_db": -19.82,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.57
+   "level_out_rel_db": -0.59
   },
   {
    "text": "The front line sets up near the free-throw line, inside the receivers. The catch is allowed. The middle is not.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.24,
+   "level_in_db": -19.31,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.09
+   "level_out_rel_db": -0.12
   },
   {
    "text": "An arm's length away, hips to the sideline, inside foot forward. Pressure, without reaching.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.12,
+   "level_in_db": -19.2,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.0
+   "level_out_rel_db": -0.02
   },
   {
    "text": "On a reversal, the front line moves together. One takes the ball, the other drops to the middle.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.32,
+   "level_in_db": -18.39,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.9
+   "level_out_rel_db": 0.87
   },
   {
    "text": "Why not chase? D one jumps at the ball, the gap opens, and one pass through the middle beats two defenders.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.51,
+   "level_in_db": -18.58,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.67
+   "level_out_rel_db": 0.65
   },
   {
    "text": "Up the sideline, D one stays on the inside hip.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.25,
+   "level_in_db": -18.33,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.09
+   "level_out_rel_db": 1.05
   },
   {
    "text": "Near half court, D three steps up and cuts off the sideline, D one closes from behind. The trap arrives with the dribble.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.61,
+   "level_in_db": -18.69,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.54
+   "level_out_rel_db": 0.52
   },
   {
    "text": "D three in front, D one on the middle side, knees close. No split, no way back to the middle.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.06,
+   "level_in_db": -18.13,
    "gain_db": 0.0,
-   "level_out_rel_db": 1.21
+   "level_out_rel_db": 1.19
   },
   {
    "text": "Hands up, no reaching, no contact. The sideline helps you, and the offense has eight seconds to cross.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.04,
+   "level_in_db": -19.12,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.06
+   "level_out_rel_db": 0.03
   },
   {
    "text": "And talk. Trap. Ball. Rotate.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.45,
+   "level_in_db": -19.52,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.38
+   "level_out_rel_db": -0.4
   },
   {
    "text": "Unsupported: D three leaves too early, and the pass up the line is wide open.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.14,
+   "level_in_db": -19.21,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.15
+   "level_out_rel_db": 0.11
   },
   {
    "text": "Behind the trap, three defenders guard the passes that hurt.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.97,
+   "level_in_db": -19.04,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.34
+   "level_out_rel_db": 0.31
   },
   {
    "text": "D two drops into the middle lane: the pass that beats any trap.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.25,
+   "level_in_db": -19.33,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.01
+   "level_out_rel_db": -0.02
   },
   {
    "text": "D four drops to the frontcourt middle: the diagonal pass and the weak side.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.31,
+   "level_in_db": -18.38,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.86
+   "level_out_rel_db": 0.84
   },
   {
    "text": "D five shades ball side, still the deepest: the pass up the line, and the basket.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.92,
+   "level_in_db": -19.0,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.32
+   "level_out_rel_db": 0.3
   },
   {
    "text": "The pass back is allowed. It goes away from the basket, but it can reverse the ball to the other side, so the whole press shifts with it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.74,
+   "level_in_db": -18.82,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.47
+   "level_out_rel_db": 0.44
   },
   {
    "text": "Every pass moves every job: ball, middle, next pass, basket.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.37,
+   "level_in_db": -19.61,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.17
+   "level_out_rel_db": -0.37
   },
   {
-   "text": "One: the safety pass back. The front line sprints back up, the second line resets. Contain, no trap.",
+   "text": "One: the pass back. D one stays with the passer, D two comes out on the inbounder, and D four steps up to protect the middle.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.58,
+   "level_in_db": -18.85,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.58
+   "level_out_rel_db": 0.57
   },
   {
-   "text": "Two: the reversal. D two takes the ball, D one drops to the middle, D four steps up, D three slides inside.",
+   "text": "Two: the reversal. D two slides to the new receiver, D four leaves the middle to trap with him, D three holds the middle, then takes the weak diagonal, and D five stays inside.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.46,
+   "level_in_db": -19.16,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.75
+   "level_out_rel_db": 0.24
   },
   {
    "text": "Three: the middle. The nearest second-line defender stops the ball, the front line sprints back below it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.7,
+   "level_in_db": -18.77,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.4
+   "level_out_rel_db": 0.38
   },
   {
    "text": "Four: up the sideline. D five stops the ball. If D four has the basket and D three is close, trap again. If not, contain.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.14,
+   "level_in_db": -19.21,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.04
+   "level_out_rel_db": 0.02
   },
   {
    "text": "Five: the long pass. D five stays between ball and basket and delays, while everyone sprints back.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.68,
+   "level_in_db": -18.75,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.59
+   "level_out_rel_db": 0.57
   },
   {
    "text": "A second trap needs support. Without it, balance wins.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.1,
+   "level_in_db": -20.17,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.19
+   "level_out_rel_db": -1.21
   },
   {
    "text": "You don't have to trap every ball handler.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.53,
+   "level_in_db": -19.6,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.37
+   "level_out_rel_db": -0.39
   },
   {
    "text": "Containment: slow the ball, push it wide, burn the clock, trap only a bad dribble.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.41,
+   "level_in_db": -18.48,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.82
+   "level_out_rel_db": 0.79
   },
   {
    "text": "Aggressive: trap every sideline catch, more risk, more turnovers.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.73,
+   "level_in_db": -19.81,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.48
+   "level_out_rel_db": -0.5
   },
   {
    "text": "Your goals, your personnel, the opponent and the game decide.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.47,
+   "level_in_db": -18.54,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.83
+   "level_out_rel_db": 0.81
   },
   {
-   "text": "The risk: an unnecessary trap leaves one defender against two, and the offense finds the open man.",
+   "text": "The risk: an unnecessary trap leaves two defenders against three, and the offense finds the open man.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.98,
+   "level_in_db": -18.73,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.25
+   "level_out_rel_db": 0.58
   },
   {
    "text": "Ball past the second line, moving forward: the press is over.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.87,
+   "level_in_db": -18.94,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.41
+   "level_out_rel_db": 0.39
   },
   {
    "text": "Basket first. Then stop the ball. Then the most dangerous player.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.92,
+   "level_in_db": -19.99,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.76
+   "level_out_rel_db": -0.79
   },
   {
    "text": "Talk. In this example, we recover into a two-three zone: the front line becomes the top, the second line and D five the back three. Other teams recover to man-to-man.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.27,
+   "level_in_db": -19.35,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.06
+   "level_out_rel_db": -0.08
   },
   {
    "text": "Stop pressing with foul trouble, tired legs, or an offense that has solved it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.91,
+   "level_in_db": -19.77,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.27
+   "level_out_rel_db": -0.55
   },
   {
-   "text": "One. Front line too wide. Fix: stay connected.",
+   "text": "Common mistakes.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.71,
-   "gain_db": 0.97,
-   "level_out_rel_db": -1.74
-  },
-  {
-   "text": "Two. An open middle. Fix: someone always owns it.",
-   "phase": "B",
-   "target_off": 0.0,
-   "level_in_db": -19.94,
+   "level_in_db": -19.45,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.65
+   "level_out_rel_db": -0.23
   },
   {
-   "text": "Three. The second line traps too early. Fix: arrive with the dribble.",
+   "text": "One. Front line too wide. The correction: stay connected.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.75,
+   "level_in_db": -19.6,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.57
+   "level_out_rel_db": -0.38
   },
   {
-   "text": "Four. Silence. Fix: call trap, ball, rotate.",
+   "text": "Two. An open middle. What should happen: someone always owns it.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.27,
-   "gain_db": 0.53,
-   "level_out_rel_db": -1.51
-  },
-  {
-   "text": "Five. A safety too high. Fix: deeper than the deepest attacker.",
-   "phase": "B",
-   "target_off": 0.0,
-   "level_in_db": -20.77,
-   "gain_db": 0.03,
-   "level_out_rel_db": -1.47
-  },
-  {
-   "text": "Six. Chasing the ball. Fix: protect space first.",
-   "phase": "B",
-   "target_off": 0.0,
-   "level_in_db": -21.72,
-   "gain_db": 0.98,
-   "level_out_rel_db": -1.6
-  },
-  {
-   "text": "Seven. A slow reversal. Fix: move on the pass, not the catch.",
-   "phase": "B",
-   "target_off": 0.0,
-   "level_in_db": -20.27,
+   "level_in_db": -19.33,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.95
+   "level_out_rel_db": 0.05
   },
   {
-   "text": "Eight. Pressing a broken press. Fix: sprint back.",
+   "text": "Three. The second line traps too early. A better solution: arrive with the dribble.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.19,
-   "gain_db": 0.46,
-   "level_out_rel_db": -1.69
+   "level_in_db": -19.43,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.15
   },
   {
-   "text": "Nine. Reaching fouls. Fix: move your feet.",
+   "text": "Four. Silence. The right approach: call trap, ball, rotate.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.89,
-   "gain_db": 0.15,
-   "level_out_rel_db": -1.39
+   "level_in_db": -19.95,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.76
+  },
+  {
+   "text": "Five. A safety too high. Correct positioning: deeper than the deepest attacker.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.4,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.09
+  },
+  {
+   "text": "Six. Chasing the ball. The correction: protect space first.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.58,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.42
+  },
+  {
+   "text": "Seven. A slow reversal. The right rotation: move on the pass, not the catch.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.29,
+   "gain_db": 0.0,
+   "level_out_rel_db": 0.07
+  },
+  {
+   "text": "Eight. Pressing a broken press. How to recover: sprint back.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.54,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.45
+  },
+  {
+   "text": "Nine. Reaching fouls. A better solution: move your feet.",
+   "phase": "B",
+   "target_off": 0.0,
+   "level_in_db": -19.44,
+   "gain_db": 0.0,
+   "level_out_rel_db": -0.2
   },
   {
    "text": "Use it to control tempo, disrupt the offense, burn shot clock, and pressure while staying balanced.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.84,
+   "level_in_db": -18.91,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.36
+   "level_out_rel_db": 0.33
   },
   {
    "text": "It punishes poor decisions and changes a game's rhythm.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.44,
+   "level_in_db": -19.52,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.1
+   "level_out_rel_db": -0.13
   },
   {
    "text": "The price: the middle, quick reversals and long passes beat it. It is tiring. And broken, you defend outnumbered.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.61,
+   "level_in_db": -19.68,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.41
+   "level_out_rel_db": -0.44
   },
   {
    "text": "Not safer. Not better. A tool for the right moment.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.63,
+   "level_in_db": -20.71,
    "gain_db": 0.0,
-   "level_out_rel_db": -1.32
+   "level_out_rel_db": -1.35
   },
   {
    "text": "Possession one. The ball goes wide.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.84,
-   "gain_db": 1.1,
-   "level_out_rel_db": -1.68
+   "level_in_db": -21.91,
+   "gain_db": 1.11,
+   "level_out_rel_db": -1.7
   },
   {
    "text": "D one and D three trap, D two reads the pass. Turnover.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.02,
+   "level_in_db": -20.09,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.71
+   "level_out_rel_db": -0.74
   },
   {
    "text": "Possession two. Controlled pressure, no trap.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -22.64,
-   "gain_db": 1.91,
-   "level_out_rel_db": -2.06
+   "level_in_db": -22.72,
+   "gain_db": 1.92,
+   "level_out_rel_db": -2.07
   },
   {
    "text": "The ball crosses late, and the defense is already in its two-three.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.11,
+   "level_in_db": -19.18,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.13
+   "level_out_rel_db": 0.1
   },
   {
    "text": "Possession three. A quick pass through the middle breaks the press.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -21.99,
-   "gain_db": 1.25,
-   "level_out_rel_db": -1.9
+   "level_in_db": -22.06,
+   "gain_db": 1.26,
+   "level_out_rel_db": -1.91
   },
   {
-   "text": "D three stops the ball, everyone sprints back, and the defense recovers.",
+   "text": "D three stays with the ball, D five protects the rim first, and the others find a man and call it out. Five on five, man-to-man.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -19.66,
+   "level_in_db": -19.43,
    "gain_db": 0.0,
-   "level_out_rel_db": -0.36
+   "level_out_rel_db": -0.24
   },
   {
    "text": "Protect the middle. Keep your lines. Push the ball to the sideline. Trap selectively. Rotate together. Protect the basket.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -20.89,
-   "gain_db": 0.15,
-   "level_out_rel_db": -1.38
+   "level_in_db": -20.97,
+   "gain_db": 0.17,
+   "level_out_rel_db": -1.4
   },
   {
    "text": "E2A Learn. More than a game.",
    "phase": "B",
    "target_off": 0.0,
-   "level_in_db": -18.96,
+   "level_in_db": -19.03,
    "gain_db": 0.0,
-   "level_out_rel_db": 0.38
+   "level_out_rel_db": 0.35
   }
  ],
  "mix": {
-  "I": -14.7,
-  "LRA": 3.1,
+  "I": -14.6,
+  "LRA": 3.4,
   "TP": -1.5
  }
 }

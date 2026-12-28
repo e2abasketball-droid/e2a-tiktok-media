@@ -23,7 +23,7 @@ def coach(p):
     return (-p[0], p[1])
 
 
-def check(pl):
+def check(pl, stops=('long', 'broken', 'beat')):
     R = []
     mistake = pl.get('learnMeta', {}).get('flags', {}).get('mistake')
     ck = lambda name, ok, info='': R.append({'play': pl['id'], 'check': name, 'pass': bool(ok), 'expected_fail': bool(mistake) and not ok,
@@ -31,7 +31,7 @@ def check(pl):
     D = pl['duration']
     ts = [i * 0.02 for i in range(int(D / 0.02) + 1)]
     marks = pl.get('marks', {})
-    stop = min([marks[k] for k in ('long', 'broken', 'beat') if k in marks] + [D])
+    stop = min([marks[k] for k in stops if k in marks] + [D])
     ev = pl.get('learnMeta', {}).get('events', [])
     inb = pl.get('inbound', {}).get('player')
     bad = []

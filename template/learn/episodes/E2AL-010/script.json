@@ -1,7 +1,7 @@
 {
  "id": "E2AL-010",
  "title": "The 2-2-1 Full-Court Press",
- "note": "E2A Learn 010. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index.",
+ "note": "E2A Learn 010. ONE continuous Nathaniel take (eleven_v4, no voice settings, prompt limit 5,000 characters). The edit generator finds each line by its index. | V9 (owner review 28 Dec): reversal rotation phases A/B/C, 3 v 2, \"Common mistakes.\" intro, varied corrections, man-to-man ending: ONE Nathaniel patch take -> public/e2al010/patch-v9.mp3 (see mk_script_v9.py). Never regenerate.",
  "chapters": [
   {
    "n": 1,
@@ -51,12 +51,12 @@
   {
    "n": 10,
    "title": "When to Use the 2-2-1 Press",
-   "line": 49
+   "line": 50
   },
   {
    "n": 11,
    "title": "Complete Game Situations",
-   "line": 53
+   "line": 54
   }
  ],
  "lines": [
@@ -162,11 +162,11 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "One: the safety pass back. The front line sprints back up, the second line resets. Contain, no trap."
+   "One: the pass back. D one stays with the passer, D two comes out on the inbounder, and D four steps up to protect the middle."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Two: the reversal. D two takes the ball, D one drops to the middle, D four steps up, D three slides inside."
+   "Two: the reversal. D two slides to the new receiver, D four leaves the middle to trap with him, D three holds the middle, then takes the weak diagonal, and D five stays inside."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -202,7 +202,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "The risk: an unnecessary trap leaves one defender against two, and the offense finds the open man."
+   "The risk: an unnecessary trap leaves two defenders against three, and the offense finds the open man."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -222,39 +222,43 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "One. Front line too wide. Fix: stay connected."
+   "Common mistakes."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Two. An open middle. Fix: someone always owns it."
+   "One. Front line too wide. The correction: stay connected."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Three. The second line traps too early. Fix: arrive with the dribble."
+   "Two. An open middle. What should happen: someone always owns it."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Four. Silence. Fix: call trap, ball, rotate."
+   "Three. The second line traps too early. A better solution: arrive with the dribble."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Five. A safety too high. Fix: deeper than the deepest attacker."
+   "Four. Silence. The right approach: call trap, ball, rotate."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Six. Chasing the ball. Fix: protect space first."
+   "Five. A safety too high. Correct positioning: deeper than the deepest attacker."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Seven. A slow reversal. Fix: move on the pass, not the catch."
+   "Six. Chasing the ball. The correction: protect space first."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Eight. Pressing a broken press. Fix: sprint back."
+   "Seven. A slow reversal. The right rotation: move on the pass, not the catch."
   ],
   [
    "tag:calm, clear coaching tone",
-   "Nine. Reaching fouls. Fix: move your feet."
+   "Eight. Pressing a broken press. How to recover: sprint back."
+  ],
+  [
+   "tag:calm, clear coaching tone",
+   "Nine. Reaching fouls. A better solution: move your feet."
   ],
   [
    "tag:calm, clear coaching tone",
@@ -294,7 +298,7 @@
   ],
   [
    "tag:calm, clear coaching tone",
-   "D three stops the ball, everyone sprints back, and the defense recovers."
+   "D three stays with the ball, D five protects the rim first, and the others find a man and call it out. Five on five, man-to-man."
   ],
   [
    "tag:calm, warm, confident close",
@@ -407,11 +411,11 @@
    24
   ],
   [
-   "old",
+   "chg",
    25
   ],
   [
-   "old",
+   "chg",
    26
   ],
   [
@@ -447,7 +451,7 @@
    34
   ],
   [
-   "old",
+   "chg",
    35
   ],
   [
@@ -467,39 +471,43 @@
    39
   ],
   [
-   "old",
+   "new",
+   null
+  ],
+  [
+   "chg",
    40
   ],
   [
-   "old",
+   "chg",
    41
   ],
   [
-   "old",
+   "chg",
    42
   ],
   [
-   "old",
+   "chg",
    43
   ],
   [
-   "old",
+   "chg",
    44
   ],
   [
-   "old",
+   "chg",
    45
   ],
   [
-   "old",
+   "chg",
    46
   ],
   [
-   "old",
+   "chg",
    47
   ],
   [
-   "old",
+   "chg",
    48
   ],
   [
@@ -539,7 +547,7 @@
    57
   ],
   [
-   "old",
+   "chg",
    58
   ],
   [
@@ -548,6 +556,256 @@
   ],
   [
    "old",
+   60
+  ]
+ ],
+ "v9_src": [
+  [
+   "orig",
+   0
+  ],
+  [
+   "orig",
+   1
+  ],
+  [
+   "orig",
+   2
+  ],
+  [
+   "p3",
+   3
+  ],
+  [
+   "p3",
+   4
+  ],
+  [
+   "orig",
+   5
+  ],
+  [
+   "orig",
+   6
+  ],
+  [
+   "orig",
+   7
+  ],
+  [
+   "orig",
+   8
+  ],
+  [
+   "orig",
+   9
+  ],
+  [
+   "orig",
+   10
+  ],
+  [
+   "orig",
+   11
+  ],
+  [
+   "orig",
+   12
+  ],
+  [
+   "orig",
+   13
+  ],
+  [
+   "orig",
+   14
+  ],
+  [
+   "orig",
+   15
+  ],
+  [
+   "orig",
+   16
+  ],
+  [
+   "orig",
+   17
+  ],
+  [
+   "orig",
+   18
+  ],
+  [
+   "orig",
+   19
+  ],
+  [
+   "orig",
+   20
+  ],
+  [
+   "orig",
+   21
+  ],
+  [
+   "orig",
+   22
+  ],
+  [
+   "p3",
+   23
+  ],
+  [
+   "orig",
+   24
+  ],
+  [
+   "p9",
+   25
+  ],
+  [
+   "p9",
+   26
+  ],
+  [
+   "orig",
+   27
+  ],
+  [
+   "orig",
+   28
+  ],
+  [
+   "orig",
+   29
+  ],
+  [
+   "orig",
+   30
+  ],
+  [
+   "orig",
+   31
+  ],
+  [
+   "orig",
+   32
+  ],
+  [
+   "orig",
+   33
+  ],
+  [
+   "orig",
+   34
+  ],
+  [
+   "p9",
+   35
+  ],
+  [
+   "orig",
+   36
+  ],
+  [
+   "orig",
+   37
+  ],
+  [
+   "p3",
+   38
+  ],
+  [
+   "orig",
+   39
+  ],
+  [
+   "p9",
+   null
+  ],
+  [
+   "p9",
+   40
+  ],
+  [
+   "p9",
+   41
+  ],
+  [
+   "p9",
+   42
+  ],
+  [
+   "p9",
+   43
+  ],
+  [
+   "p9",
+   44
+  ],
+  [
+   "p9",
+   45
+  ],
+  [
+   "p9",
+   46
+  ],
+  [
+   "p9",
+   47
+  ],
+  [
+   "p9",
+   48
+  ],
+  [
+   "orig",
+   49
+  ],
+  [
+   "orig",
+   50
+  ],
+  [
+   "orig",
+   51
+  ],
+  [
+   "orig",
+   52
+  ],
+  [
+   "orig",
+   53
+  ],
+  [
+   "orig",
+   54
+  ],
+  [
+   "orig",
+   55
+  ],
+  [
+   "orig",
+   56
+  ],
+  [
+   "orig",
+   57
+  ],
+  [
+   "p9",
+   58
+  ],
+  [
+   "orig",
+   59
+  ],
+  [
+   "orig",
    60
   ]
  ]
