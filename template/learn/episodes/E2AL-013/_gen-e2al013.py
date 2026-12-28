@@ -202,7 +202,9 @@ def build(words, voice, music=None):
             out.append((p, txt, a, b, tone))
         return pins(out)
     c = lambda k, lead=0.25: r3(S(k) - lead)                  # cut inside a chapter: just before line k
-    chc = lambda k: r3(Ee(k - 1) + 0.35)                      # chapter cut: in the pause before the chapter's first line
+    # chapter cut: in the pause before the chapter. V8 (28 Dec, MASTER PROMPT v2 §18): the card lands 0.7 s before the
+    # spoken intro 'Chapter N. ...' (key '<k-1>+1') instead of ~2.7 s of silent card
+    chc = lambda k: r3(max(Ee(k - 1) + 0.35, S('%d+1' % (k - 1)) - 0.7))
     FIRST = {1: 0, 2: 2, 3: 6, 4: 11, 5: 16, 6: 21, 7: 26, 8: 30, 9: 35, 10: 39, 11: 44}
     SUBS = {2: 'one, three, one · built to pressure', 3: 'five roles, one structure', 4: 'move on the pass, not on the catch',
             5: 'the sideline and the baseline help', 6: 'the chaser and the wing', 7: 'the heart of the zone',
@@ -409,7 +411,7 @@ def build(words, voice, music=None):
     t1 = cut['c5o']
     seg('05-base', t0, t1, 'rot', m['p_corner'] - 0.35, m['p_corner_c'] + 1.3, CAM_MAIN,
         [links(t0, t1), prev(DEF, m['p_corner'] - 0.05, m['p_corner_c'] + 1.3, W('15+3', 'contain'), t1)] + passes('rot', m['p_corner'] - 0.05, m['p_corner'] + 0.1, t0, t1),
-        seq([('X5', 'CONTAINS THE BALL', W('15+3', 'contain') - 0.1, t1, 'gold'), ('X3', 'PROTECTS THE GAP', W('15+3', 'protect') - 0.1, t1, 'gold'),
+        seq([('X5', 'CONTAINS THE BALL', W('15+3', 'contain') - 0.1, W('15+3', 'keep') - 0.15, 'gold'), ('X3', 'PROTECTS THE GAP', W('15+3', 'protect') - 0.1, W('15+3', 'That') - 0.15, 'gold'),
              ('X4', 'KEEPS THE STRUCTURE', W('15+3', 'keep') - 0.1, t1, 'gold')], hold=2.5), rate=0.6, g=S('15+3') + 0.1)
     item('badge', t0 + 0.05, t1, text='BASE DEFENSE  ·  NO TRAP')
     item('caption', W('15+3', 'That'), t1 + 0.1, text='THE BASE DEFENSE')
@@ -481,7 +483,7 @@ def build(words, voice, music=None):
     t1 = cut['c6t']
     seg('06-base', t0, t1, 'rot', m['p_wing'] - 0.35, m['p_wing_c'] + 1.4, CAM_CLOSE,
         [links(t0, t1), prev(DEF, m['p_wing'] - 0.05, m['p_wing_c'] + 1.4, W('20+2', 'wing'), t1)] + passes('rot', m['p_wing'] - 0.05, m['p_wing'] + 0.1, t0, t1),
-        seq([('X4', 'CONTAINS', W('20+2', 'contains') - 0.1, t1, 'gold'), ('X1', 'THE SLOT', W('20+2', 'drops') - 0.1, t1, 'gold')], hold=3.0),
+        seq([('X4', 'CONTAINS', W('20+2', 'contains') - 0.1, W('20+2', 'gaps') - 0.15, 'gold'), ('X1', 'THE SLOT', W('20+2', 'drops') - 0.1, t1, 'gold')], hold=3.0),
         rate=0.6, g=S('20+2') + 0.1)
     item('badge', t0 + 0.05, t1, text='BASE DEFENSE  ·  NO TRAP')
     item('caption', W('20+2', 'gaps'), t1 + 0.1, text='THE GAPS STAY CLOSED')
@@ -682,7 +684,7 @@ def build(words, voice, music=None):
     cut['outro'] = r3(S(45) - 0.35)
     t1 = cut['outro']
     p0s = m['p_wing'] - 0.4
-    add('11-summary', t0, 'rot', RM(t0, t1, [(t0, p0s)] + play_at(t0 + 0.3, p0s, min(PL['rot']['duration'], p0s + (t1 - t0 - 0.3) * 0.5), 0.5)),
+    add('11-summary', t0, 'rot', RM(t0, t1, [(t0, p0s)] + play_at(t0 + 0.9, p0s, min(PL['rot']['duration'], p0s + (t1 - t0 - 0.9) * 0.5), 0.5)),
         [key(t0, CAM_SUM), key(t1, push(CAM_SUM, 0.97), 'linear')], markers(t0, t1) + [links(t0, t1, hull=True)])
     item('summary', S(44) - 0.2, t1 + 0.4, heading='THE 1-3-1 ZONE DEFENSE', items=[
         {'text': 'PRESSURE THE BALL', 'at': r3(W(44, 'Pressure') - 0.1)}, {'text': 'CONTAIN FIRST · TRAP BY CHOICE', 'at': r3(W(44, 'Contain') - 0.1)},

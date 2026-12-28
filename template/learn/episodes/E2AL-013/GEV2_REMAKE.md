@@ -119,3 +119,11 @@ skipclate 4.82 · reb 10.53 · rebbad 9.02 (rebound jump at apex, kick-out; neve
 - 4:16: skipcgood X5 baseline sprint vmax 5.5 -> 4.45 (X5_VMAX): arrives 2.536 -> 2.839 s (+0.30 s), same start/path.
 - Audio: 460.107 s, -14.9 LUFS, TP -1.6; music dropouts at 0:03/0:05/0:09 filled (_v8_dropout.py, same method as V6).
 - Render dir /home/user/work013/v8full (bridge 2323892a, V3 bake reused, all 13 plays 0 overlapping frames).
+
+### V8 · checked with the Learn RULES GATE (MASTER PROMPT v2, media branch claude/project-thread-yavgx0 b9cc40f5)
+- §18: chapter cards now land 0.7 s before the spoken "Chapter N. ..." (they sat ~2.7 s silent before); music drop moves with
+  the ch2 cut (deterministic re-run of `_audio.sh`, same take). Ch11 summary background now starts moving 0.9 s after the card.
+- §16: the new base-defense pins chain with the voice (max 3 texts on screen in 05-base / 06-base).
+- Gate after the fix: 0 CHAPTER_HOLD; one CHAPTER_NO_VOICE left = false positive (card "1-3-1" vs spoken "one-three-one").
+  Not touched (outside the owner's V8 brief, noted only): FROZEN 91, DEF_NO_REACT 9, PAUSE_BEFORE_FINISH 1 (trapsoft O5),
+  OV_PREMATURE 19, TEXT_OVERLOAD 11 in old shots, OUTRO_REF (013 keeps its own approved closing line).
