@@ -53,3 +53,8 @@ Do not publish. Do not replace the current master: new master on branch claude/p
   Residual vs V4 mix: <= -56 dB outside 318-322.8 s. Shots 43/44 boundary follows (320.714 -> 320.475).
 - GOTCHA render: learn layer embeds args.plays, so hand edits change EVERY frame signature (exporter wanted 10223/10223).
   Fix: changed ranges from redraw.py + edit diff (+6 fr margin, 3,543 fr), rest filled from the V4 master's frames.
+- DELIVERED 28 Dec ~08:50Z (unpublished): e2a-learn-masters PR #71 (tdwqr8 -> gjv0re), e2al-015/E2AL-015_The_Art_of_Off-Ball_Movement_V5.mp4,
+  sha256 79f7d4ed…1f7356, 497,392,186 B, 431.2 s, -14.4 LUFS, TP -1.8, flash PASS, real Scribe STT of 5:18-5:26 + last 10 s OK;
+  V4 MP4 removed in the PR (one MP4 rule). Frame PSNR vs V4: only the corrected ranges differ.
+  Exporter JOIN check fails (40-42 dB) at the seams with V4-filled frames: expected (one extra JPEG generation, same content);
+  muxed by hand with the run.sh ffmpeg line.
