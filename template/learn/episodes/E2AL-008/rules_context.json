@@ -1,0 +1,217 @@
+{
+ "episode": "E2AL-008",
+ "flags": {
+  "corners": "required"
+ },
+ "scenes": {
+  "c3-bad": {
+   "class": "intentional_mistake",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "O1",
+     "why": "ineffective alignment taught: static perimeter, nobody makes the low two work"
+    },
+    {
+     "rule": "FROZEN",
+     "player": "O2",
+     "why": "ineffective alignment taught: static perimeter, nobody makes the low two work"
+    },
+    {
+     "rule": "FROZEN",
+     "player": "O3",
+     "why": "ineffective alignment taught: static perimeter, nobody makes the low two work"
+    },
+    {
+     "rule": "FROZEN",
+     "player": "O4",
+     "why": "ineffective alignment taught: static perimeter, nobody makes the low two work"
+    },
+    {
+     "rule": "FROZEN",
+     "player": "O5",
+     "why": "ineffective alignment taught: static perimeter, nobody makes the low two work"
+    },
+    {
+     "rule": "DEF_NO_REACT",
+     "player": "X3",
+     "why": "against a static alignment the zone has nothing to react to (taught mistake)"
+    },
+    {
+     "rule": "DEF_NO_REACT",
+     "player": "X5",
+     "why": "against a static alignment the zone has nothing to react to (taught mistake)"
+    },
+    {
+     "rule": "FROZEN",
+     "player": "X3",
+     "why": "ineffective alignment taught: with no threat inside, the zone has nothing to react to"
+    },
+    {
+     "rule": "FROZEN",
+     "player": "X4",
+     "why": "ineffective alignment taught: with no threat inside, the zone has nothing to react to"
+    },
+    {
+     "rule": "FROZEN",
+     "player": "X5",
+     "why": "ineffective alignment taught: with no threat inside, the zone has nothing to react to"
+    }
+   ]
+  },
+  "c9-congest": {
+   "class": "intentional_mistake",
+   "allow": [
+    {
+     "rule": "SAME_SPOT",
+     "t0": 2.6,
+     "t1": 4.8,
+     "why": "mistake taught: two attackers on the same baseline spot"
+    }
+   ]
+  },
+  "c9-nothreat": {
+   "class": "intentional_mistake",
+   "allow": [
+    {
+     "rule": "SAME_SPOT",
+     "t0": 2.5,
+     "t1": 3.5,
+     "why": "mistake taught: moving without a threat, cutters end in the same space"
+    }
+   ]
+  },
+  "c9-forced": {
+   "class": "intentional_mistake",
+   "allow": [
+    {
+     "rule": "DEF_NO_REACT",
+     "player": "X1",
+     "why": "mistake taught: a forced pass into a closed lane is stolen at once, the others have no time to rotate"
+    },
+    {
+     "rule": "DEF_NO_REACT",
+     "player": "X2",
+     "why": "mistake taught: a forced pass into a closed lane is stolen at once, the others have no time to rotate"
+    },
+    {
+     "rule": "DEF_NO_REACT",
+     "player": "X4",
+     "why": "mistake taught: a forced pass into a closed lane is stolen at once, the others have no time to rotate"
+    },
+    {
+     "rule": "DEF_NO_REACT",
+     "player": "X5",
+     "why": "mistake taught: a forced pass into a closed lane is stolen at once, the others have no time to rotate"
+    }
+   ]
+  },
+  "c8-late": {
+   "class": "intentional_mistake",
+   "allow": []
+  },
+  "ex1": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "O4",
+     "t0": 0.0,
+     "t1": 5.0,
+     "why": "owner brief 28 Dec point 4: the post holds his initial spot during the drive so the passing lane stays clear"
+    }
+   ]
+  },
+  "c7v7-r1": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "O4",
+     "t0": 0.0,
+     "t1": 4.13,
+     "why": "owner brief 28 Dec point 7: the short corner is occupied and holds; nobody else cuts there"
+    }
+   ]
+  },
+  "scr2-open": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "O4",
+     "t0": 3.72,
+     "t1": 9.6,
+     "why": "legal off-ball screen on the bottom defender: the screener must stand still during contact (owner brief 28 Dec point 6); after the screen he holds the block, sealing the screened defender"
+    }
+   ]
+  },
+  "scr2-drop": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "O4",
+     "t0": 3.72,
+     "t1": 9.6,
+     "why": "legal off-ball screen on the bottom defender: the screener must stand still during contact (owner brief 28 Dec point 6); after the screen he holds the block, sealing the screened defender"
+    }
+   ]
+  },
+  "scr2-stay": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "O4",
+     "t0": 3.72,
+     "t1": 9.6,
+     "why": "legal off-ball screen on the bottom defender: the screener must stand still during contact (owner brief 28 Dec point 6); after the screen he holds the block, sealing the screened defender"
+    }
+   ]
+  },
+  "g3v7": {
+   "class": "possession",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "O4",
+     "t0": 7.21,
+     "t1": 11.51,
+     "why": "legal off-ball screen on the bottom defender: the screener must stand still during contact (owner brief 28 Dec point 6)"
+    }
+   ]
+  },
+  "hl-low": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "X5",
+     "t0": 0.6,
+     "t1": 5.0,
+     "why": "X5 plays the post catch in body contact (behind the low post, on his hip): he guards the ball holder"
+    },
+    {
+     "rule": "DEF_NO_REACT",
+     "player": "X5",
+     "t0": 2.2,
+     "t1": 3.7,
+     "why": "X5 stays on the low post who still holds the ball fake threat; the help on the dump comes from X4 and X2"
+    }
+   ]
+  },
+  "ex2": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "DEF_NO_REACT",
+     "player": "X5",
+     "t0": 0.5,
+     "t1": 2.3,
+     "why": "X5 is sealed by the low post (owner brief point 5: the low post seals his defender)"
+    }
+   ]
+  }
+ }
+}

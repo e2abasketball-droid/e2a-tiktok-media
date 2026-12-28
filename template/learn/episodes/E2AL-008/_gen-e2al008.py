@@ -23,18 +23,17 @@ GOLD, WHITE, RED, NAVY = '#C9A24D', '#FFFFFF', '#E5483A', '#0B1C3D'
 A = 16 / 9
 r3 = lambda x: round(float(x), 3)
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
-NEW = ('hp-stay', 'hp-out', 'scr-open', 'scr-drop', 'scr-stay', 'c1-shift', 'c3-bad', 'c3-good', 'c4-r1', 'c4-r2', 'c4-r3', 'c5-baseline', 'c6-a-short', 'c6-b-wing', 'c6-c-reverse',
-       'c7-r1', 'c7-r2', 'c7-r3', 'c7-deny', 'c8-skip', 'c8-late', 'c9-congest', 'c9-forced', 'c9-nothreat', 'c9-early',
-       'g1', 'g2', 'g3')
+NEW = ('c1-shift', 'c3-bad', 'c7-r2', 'c7-r3', 'c7-deny', 'c8-skip', 'c8-late', 'c9-congest', 'c9-forced', 'c9-nothreat', 'c9-early', 'g1',
+       # V7 (owner brief 28 Dec): overload structure, corner examples, high-low, screen on the bottom defender, possessions 2-3
+       'ov-base', 'ov-flip', 'ex1', 'ex2', 'hl-high', 'hl-low', 'hl-skip', 'scr2-open', 'scr2-drop', 'scr2-stay', 'c7v7-r1', 'g2v7', 'g3v7')
 PIDS = {**{k: f'e2al8-{k}' for k in NEW}, 'z23': 'e2al-c1-shift'}
 PL = {k: json.load(open(os.path.join(T, 'tactical', 'plays', f'{v}.json'))) for k, v in PIDS.items()}
 M = {k: p['marks'] for k, p in PL.items()}
 E = lambda x, y: [r3(-x), r3(y)]           # coach frame (x right-positive, y from the baseline) -> engine floor point
 OFF, DEF = ['O1', 'O2', 'O3', 'O4', 'O5'], ['X1', 'X2', 'X3', 'X4', 'X5']
-CHAPTERS = ['Understanding the 3-2 zone', 'Identifying potential weaknesses', 'Offensive alignment', 'Attacking through the corners',
-            'Baseline and short-corner movement', 'Creating overloads', 'High-post occupation', 'Ball reversal and skip passes',
-            'Common mistakes', 'Complete game situations']
-CHAPTERS.insert(7, 'Screening the low defender')     # V4 (owner review 20 Dec): new chapter 8
+CHAPTERS = ['Understanding the 3-2 zone', 'Identifying potential weaknesses', 'The overload', 'Attacking through the corners',
+            'The high-low game', 'Screening the bottom defender', 'High-post occupation', 'Ball reversal and skip passes',
+            'Common mistakes', 'Complete game situations']   # V7 (owner brief 28 Dec)
 NCH = len(CHAPTERS)
 
 
@@ -171,12 +170,28 @@ def build(words, voice, music=None):
         """rate that plays p0 -> p1 between g0 and g1, clamped"""
         return max(lo, min(hi, (p1 - p0) / max(0.1, g1 - g0)))
 
+    def FA(pts, vmax=1.08):
+        """V7: anchors [(global, play)] with the global times pushed later where the playback would exceed vmax"""
+        res = []
+        for g, p in pts:
+            if res:
+                g0, p0 = res[-1]
+                g = max(g, g0 + max(0.03, (p - p0) / vmax))
+            res.append((g, p))
+        return res
+
+    def shot(sid, t0, t1, play, pts, cams, ov=(), pn=()):
+        a = FA(pts)
+        if a[-1][0] > t1 + 0.05:
+            print(f'FA {sid}: last anchor {a[-1][0]:.2f} past the cut {t1:.2f} (play {a[-1][1]:.2f} not reached)', file=sys.stderr)
+        add(sid, t0, play, RM(t0, t1, a), cams, markers(t0, t1) + list(ov), pins(list(pn)) if pn else ())
+
     cut = {}
     pins = lambda specs: [pin(p, txt, a, b, tone) for p, txt, a, b, tone in specs]
     m = {k: M[k] for k in M}
 
     # ================================================================================================ 00 INTRO
-    cut['ch1'] = r3(S(1) - 1.1)
+    cut['ch1'] = r3(S(79) - 0.6)   # V7 §18: the card comes up just before the spoken title
     t0, t1 = 0.0, cut['ch1']
     add('00-intro', t0, 'c1-shift', RM(t0, t1, [(t0, 0.0)] + run(W(0, 'read') - 0.2, 0.0, 4.6, 0.9)),
         [key(0, CAM_INTRO), key(t1, CAM_PANEL)],
@@ -190,7 +205,7 @@ def build(words, voice, music=None):
 
     # ================================================================================== CH1 UNDERSTANDING THE 3-2
     t0 = cut['ch1']
-    item('chapter', t0, S(1) + 1.6, n=1, total=NCH, title='UNDERSTANDING THE 3-2 ZONE', sub='three high, two low')
+    item('chapter', t0, Ee(79) + 0.7, n=1, total=NCH, title='UNDERSTANDING THE 3-2 ZONE', sub='three high, two low')
     cut['c1cmp'] = r3(S(3) - 0.25)
     t1 = cut['c1cmp']
     ta, tb = W(1, 'Three'), W(1, 'Two', 1)
@@ -251,7 +266,7 @@ def build(words, voice, music=None):
     item('badge', t0 + 0.05, t1, text='BALL TO THE CORNER · SLOW MOTION')
     # the goal (line 7)
     t0 = cut['c1goal']
-    cut['ch2'] = r3(S(8) - 1.0)
+    cut['ch2'] = r3(S(80) - 0.6)   # V7 §18: the card comes up just before the spoken title
     t1 = cut['ch2']
     add('01-goal', t0, 'c1-shift', RM(t0, t1, [(t0, c['p_corner_c'] + 1.3)]), [key(t0, CAM_PANEL), key(t1, push(CAM_PANEL, 0.97), 'linear')],
         markers(t0, t1) + [links(t0, t1, hull=True), protect(W(7, 'deny') - 0.2, t1)])
@@ -262,7 +277,7 @@ def build(words, voice, music=None):
 
     # ============================================================================== CH2 POTENTIAL WEAKNESSES
     t0 = cut['ch2']
-    item('chapter', t0, S(8) + 1.5, n=2, total=NCH, title='IDENTIFYING POTENTIAL WEAKNESSES', sub='spaces that open when the zone rotates')
+    item('chapter', t0, Ee(80) + 0.7, n=2, total=NCH, title='IDENTIFYING POTENTIAL WEAKNESSES', sub='spaces that open when the zone rotates')
     cut['c2b'] = r3(S(9) - 0.2)
     t1 = cut['c2b']
     sp = [('deep', W(8, 'deep')), ('short', W(8, 'short')), ('base', W(8, 'baseline')), ('gaps', W(8, 'gaps')), ('in', W(8, 'space'))]
@@ -283,21 +298,36 @@ def build(words, voice, music=None):
     item('caption', T_['in'], t1 + 0.1, text='INSIDE', sub='when a low defender steps out')
     # line 9: they open only when the defense rotates: the wing -> corner shift, spaces appear / disappear
     t0 = cut['c2b']
-    cut['ch3'] = r3(S(10) - 1.0)
-    t1 = cut['ch3']
+    cut['c2key'] = r3(S(57) - 0.2)
+    t1 = cut['c2key']
     g = W(9, 'They') - 0.3
     add('02-rotate', t0, 'c1-shift', RM(t0, t1, [(t0, c['p_wing'] - 0.2)] + run(g, c['p_wing'] - 0.2, c['p_corner_c'] + 1.0, 0.75)),
         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(t0, t1) + [links(t0, t1), space(-6.85, 1.25, g + 3.4, t1, 0.85), space(-1.85, 5.3, g + 3.4, t1, 0.75)]
+        markers(t0, t1) + [links(t0, t1), space(-6.85, 1.25, g + 3.4, t1, 0.85), space(-1.85, 5.3, g + 3.4, t1, 0.85)]
         + passes('c1-shift', c['p_wing'] - 0.1, c['p_corner'] + 0.1, g, t1))
     item('caption', S(9), W(9, 'They') - 0.1, text='NOT AUTOMATICALLY OPEN', tone='white')
     item('caption', W(9, 'They'), t1 + 0.1, text='THEY OPEN WHEN THE ZONE ROTATES', sub='and only for a moment')
+    # V7 (owner brief 28 Dec): the key = the two low defenders and everything they must guard (line 57)
+    t0 = cut['c2key']
+    cut['ch3'] = r3(S(81) - 0.6)   # V7 §18: the card comes up just before the spoken title
+    t1 = cut['ch3']
+    hold = c['p_corner_c'] + 1.0
+    add('02-key', t0, 'c1-shift', RM(t0, t1, [(t0, hold)]), [key(t0, CAM_PANEL), key(t1, push(CAM_PANEL, 0.96), 'linear')],
+        markers(t0, t1) + [links(t0, t1), ring('X4', W(57, 'low') - 0.1, t1, WHITE, 0.95, True), ring('X5', W(57, 'low'), t1, WHITE, 0.95, True),
+                           protect(W(57, 'rim') - 0.2, t1),
+                           space(6.85, 1.25, W(57, 'corners') - 0.2, t1, 0.8), space(-6.85, 1.25, W(57, 'corners') - 0.1, t1, 0.8)])
+    item('point', S(57) + 0.2, t1 + 0.2, heading='The two low defenders', items=[
+        {'text': 'Guard both corners', 'at': r3(W(57, 'corners') - 0.1)},
+        {'text': 'The low post and the rim', 'at': r3(W(57, 'post') - 0.1)},
+        {'text': 'Help on every drive', 'at': r3(W(57, 'help') - 0.1)},
+        {'text': 'Stop every cut inside', 'at': r3(W(57, 'stop') - 0.1)},
+        {'text': 'Give them more than they can guard', 'at': r3(W(57, 'Our') - 0.1), 'tone': 'gold'}])
 
-    # ================================================================================== CH3 OFFENSIVE ALIGNMENT
+    # ======================================================================================= CH3 THE OVERLOAD (V7)
     t0 = cut['ch3']
-    item('chapter', t0, S(10) + 1.4, n=3, total=NCH, title='OFFENSIVE ALIGNMENT')
-    cut['c3good'] = r3(S(11) - 0.3)
-    t1 = cut['c3good']
+    item('chapter', t0, Ee(81) + 0.7, n=3, total=NCH, title='THE OVERLOAD', sub='more threats than the low two can guard')
+    cut['c3ov'] = r3(S(58) - 0.3)
+    t1 = cut['c3ov']
     b = m['c3-bad']
     add('03-bad', t0, 'c3-bad', RM(t0, t1, [(t0, 0.6)] + run(t0 + 0.4, 0.6, min(b['end'] - 0.2, 0.6 + (t1 - t0 - 0.4)), 1.0)),
         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
@@ -306,329 +336,209 @@ def build(words, voice, music=None):
                            space(6.85, 1.25, W(10, 'Nobody'), t1, 0.75, None, 0, RED), space(-6.85, 1.25, W(10, 'Nobody'), t1, 0.75, None, 0, RED)]
         + passes('c3-bad', 0, 9, t0, t1),
         pins([('O5', 'STATIC', W(10, 'still') - 0.1, t1, 'red'), ('X4', 'NO WORK', W(10, 'Nobody') + 0.2, t1, 'red'), ('X5', 'NO WORK', W(10, 'Nobody') + 0.3, t1, 'red')]))
-    item('badge', t0 + 0.6, t1, text='INEFFECTIVE ALIGNMENT', tone='red')
-    # good alignment (line 11): frozen, every spot named
-    t0 = cut['c3good']
-    cut['c3threats'] = r3(S(12) - 0.2)
+    item('badge', t0 + 0.6, t1, text='NO THREAT FOR THE LOW TWO', tone='red')
+    ob = m['ov-base']
+    t0 = cut['c3ov']
+    cut['c3threats'] = r3(S(59) - 0.2)
     t1 = cut['c3threats']
-    add('03-good', t0, 'c3-good', RM(t0, t1, [(t0, 0.0)]), [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.96), 'linear')],
-        markers(t0, t1) + [links(t0, t1)],
-        pins([('O1', 'GAP', W(11, 'gaps') - 0.1, t1, 'gold'), ('O2', 'GAP', W(11, 'gaps'), t1, 'gold'), ('O3', 'CORNER', W(11, 'corner') - 0.1, t1, 'gold'),
-              ('O4', 'SHORT CORNER', W(11, 'short') - 0.1, t1, 'gold'), ('O5', 'MIDDLE', W(11, 'middle') - 0.1, t1, 'gold')]))
-    item('badge', t0 + 0.05, t1, text='BALANCED ALIGNMENT')
-    # two low defenders, three threats (line 12): the corner pass, the attackers re-space behind the shift
+    add('03-overload', t0, 'ov-base', RM(t0, t1, [(t0, 0.0)]), [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.96), 'linear')],
+        markers(t0, t1) + [links(t0, t1), band(['O4', 'O3', 'O2'], W(58, 'corner') + 0.2, t1, GOLD, 0.16)],
+        pins([('O5', 'HIGH POST', W(58, 'high') - 0.1, t1, 'gold'), ('O4', 'LOW POST', W(58, 'low') - 0.1, t1, 'gold'),
+              ('O3', 'CORNER', W(58, 'corner') - 0.1, t1, 'gold'), ('O2', 'STRONG WING', W(58, 'wing') - 0.1, t1, 'gold'),
+              ('O1', 'WEAK WING', W(58, 'wing', 1) - 0.1, t1, 'gold')]))
+    item('caption', S(58), W(58, 'One', 1) - 0.1, text='OVERLOAD ONE SIDE')
+    item('caption', W(58, 'One', 1), t1 + 0.1, text='HIGH POST · LOW POST · CORNER · TWO WINGS', tone='white')
     t0 = cut['c3threats']
-    cut['ch4'] = r3(S(43) - 1.0)
+    cut['c3flip'] = r3(S(60) - 0.2)
+    t1 = cut['c3flip']
+    shot('03-threats', t0, t1, 'ov-base', [(t0, 0.5), (S(59) + 0.6, ob['p_hp_c'] + 0.3), (W(59, 'corner') - 0.2, ob['p_corner_c'] - 0.2), (W(59, 'Too') - 0.1, ob['threats'])],
+         [key(t0, CAM_MAIN), key(W(59, 'corner') - 0.6, CAM_R), key(t1, CAM_R)],
+         [links(t0, t1), ring('X4', W(59, 'low') - 0.1, t1, WHITE, 0.95, True), ring('X5', W(59, 'low'), t1, WHITE, 0.95, True),
+          cov('X5', 'O3', W(59, 'corner') - 0.1, t1, GOLD), cov('X4', 'O4', W(59, 'low', 1) - 0.1, t1, GOLD), cov('X4', 'O5', W(59, 'high') - 0.1, t1, GOLD)]
+         + passes('ov-base', 0, ob['p_corner'] + 0.1, t0, t1, GOLD),
+         [('O3', 'CORNER', W(59, 'corner') - 0.1, t1, 'gold'), ('O4', 'LOW POST', W(59, 'low', 1) - 0.1, t1, 'gold'), ('O5', 'HIGH POST', W(59, 'high') - 0.1, t1, 'gold')])
+    item('caption', W(59, 'Too'), t1 + 0.1, text='3 THREATS · 2 LOW DEFENDERS', sub='all on one side')
+    of = m['ov-flip']
+    t0 = cut['c3flip']
+    cut['ch4'] = r3(S(82) - 0.6)   # V7 §18: the card comes up just before the spoken title
     t1 = cut['ch4']
-    g3 = m['c3-good']
-    add('03-threats', t0, 'c3-good', RM(t0, t1, [(t0, 0.7)] + run(t0 + 0.2, 0.7, g3['p_corner_c'] + 1.3, fit_rate(t0 + 0.2, W(12, 'Two') - 0.1, 0.7, g3['p_corner_c'] + 1.3, 0.4, 0.85))),
-        [key(t0, CAM_MAIN), key(W(12, 'Two') - 0.3, CAM_MAIN), key(W(12, 'Two') + 0.4, CAM_R), key(t1, CAM_R)],
-        markers(t0, t1) + [links(t0, t1), ring('X4', W(12, 'two') - 0.1, t1, WHITE, 0.95, True), ring('X5', W(12, 'two'), t1, WHITE, 0.95, True),
-                           cov('X5', 'O3', W(12, 'corner') - 0.1, t1, GOLD), cov('X5', 'O5', W(12, 'short') - 0.1, t1, GOLD),
-                           cov('X4', 'O4', W(12, 'middle') - 0.1, t1, GOLD), cov('X4', 'O5', W(12, 'middle'), t1, GOLD),
-                           route('O5', g3['p_corner_c'] - 0.3, g3['p_corner_c'] + 0.6, W(12, 'Two') - 0.2, t1),
-                           route('O4', g3['p_corner_c'] - 0.2, g3['p_corner_c'] + 0.9, W(12, 'Two') - 0.2, t1)]
-        + passes('c3-good', 0, 9, t0, t1))
-    item('caption', W(12, 'Two'), t1 + 0.1, text='2 DEFENDERS · 3 THREATS', sub='every cutter moves behind the defense')
+    shot('03-rebuild', t0, t1, 'ov-flip', [(t0, 0.2), (S(60) + 1.4, of['p_hp_c']), (W(60, 'crosses') + 0.2, of['p_rev'] + 0.2),
+                                          (W(60, 'runs') + 0.3, of['p_rev_c'] + 0.6), (W(60, 'back') + 0.3, of['p_corner_c']), (t1 - 0.2, of['rebuilt'] + 0.4)],
+         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [links(t0, t1), route('O4', of['rebuild'], of['rebuilt'], W(60, 'low') - 0.2, t1), route('O3', of['p_rev'], of['p_corner_c'], W(60, 'corner') - 0.2, t1),
+          space(-6.85, 1.25, W(60, 'new') - 0.2, t1, 0.85)] + passes('ov-flip', 0, 99, t0, t1, GOLD),
+         [('O4', 'CROSSES THE LANE', W(60, 'crosses') - 0.1, W(60, 'back') - 0.1, 'gold'), ('O3', 'RUNS THE BASELINE', W(60, 'runs') - 0.1, t1, 'gold')])
+    item('caption', S(60), W(60, 'The') - 0.1, text='BALL CHANGES SIDES · REBUILD IT', tone='white')
+    item('caption', W(60, 'back') - 0.4, t1 + 0.1, text='OVERLOAD ON THE NEW STRONG SIDE')
 
-    # ============================================================================= CH4 ATTACKING THROUGH THE CORNERS
+    # ============================================================================= CH4 ATTACKING THROUGH THE CORNERS (V7)
     t0 = cut['ch4']
-    item('chapter', t0, S(43) + 1.4, n=4, total=NCH, title='ATTACKING THROUGH THE CORNERS', sub='the biggest weakness of the 3-2')
-    # V4 (owner review 20 Dec): the corners = the main weakness. High-post catch, the two outside players on the sides drop to
-    # the corners (width, clear lanes); the low two protect the paint and cannot also cover both corners -> the defense chooses.
-    hs, ho = m['hp-stay'], m['hp-out']
-    cut['hp-drift'] = r3(S(44) - 0.25)
-    t1 = cut['hp-drift']
-    add('04-why', t0, 'hp-stay', RM(t0, t1, [(t0, 0.0), (S(43) + 2.3, 0.0), (t1, 1.1)]), [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.97), 'linear')],
-        markers(t0, t1) + [links(t0, t1), space(6.85, 1.25, S(43) + 1.5, t1, 0.95), space(-6.85, 1.25, S(43) + 1.6, t1, 0.95),
-                           ftext('CORNER', 6.0, 2.7, S(43) + 1.6, t1, 0.42, GOLD), ftext('CORNER', -6.0, 2.7, S(43) + 1.7, t1, 0.42, GOLD)])
-    item('caption', S(43) + 1.5, t1 + 0.1, text='THE CORNERS', sub='the biggest weakness of a 3-2 zone')
-    t0 = cut['hp-drift']
-    cut['hp-lanes'] = r3(S(45) - 0.2)
-    t1 = cut['hp-lanes']
-    g_in = W(44, 'goes') - 0.15
-    g_c = W(44, 'corners') + 0.25
-    add('04-hp-drift', t0, 'hp-stay', RM(t0, t1, [(t0, 1.1), (g_in, hs['p_hp'] - 0.05), (W(44, 'Watch') - 0.1, hs['p_hp_c'] + 0.15),
-                                                   (g_c, hs['corners'] + 0.05)]),
-        [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(t0, t1) + [links(t0, t1), dash('O1', 'O5', hs['p_hp'], hs['p_hp_c'], g_in - 0.1, t1, GOLD),
-                           ring('O5', W(44, 'high') - 0.1, t1, GOLD, 1.0),
-                           route('O2', hs['drift'], hs['corners'], W(44, 'Watch') - 0.1, t1), route('O3', hs['drift'], hs['corners'], W(44, 'Watch') - 0.1, t1)],
-        pins([('O5', 'HIGH POST', W(44, 'high') - 0.1, W(44, 'Watch') - 0.1, 'gold'),
-              ('O2', 'TO THE CORNER', W(44, 'drop') - 0.1, t1, 'gold'), ('O3', 'TO THE CORNER', W(44, 'drop'), t1, 'gold')]))
-    item('caption', S(44), W(44, 'Watch') - 0.1, text='BALL INTO THE HIGH POST')
-    item('caption', W(44, 'Watch'), t1 + 0.1, text='SIDE PLAYERS DROP TO THE CORNERS')
-    t0 = cut['hp-lanes']
-    cut['hp-far'] = r3(S(46) - 0.2)
-    t1 = cut['hp-far']
-    hold_c = hs['corners'] + 0.05
-    add('04-hp-lanes', t0, 'hp-stay', RM(t0, t1, [(t0, hold_c)]), [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.97), 'linear')],
-        markers(t0, t1) + [links(t0, t1), band(['O3', 'O1', 'O4', 'O2'], W(45, 'wide') - 0.2, t1, GOLD, 0.16),
-                           cov('O5', 'O2', W(45, 'lane') - 0.3, t1, GOLD), cov('O5', 'O3', W(45, 'lane') - 0.2, t1, GOLD)],
-        pins([('O2', 'OPEN LANE', W(45, 'each') - 0.1, t1, 'gold'), ('O3', 'OPEN LANE', W(45, 'each'), t1, 'gold')]))
-    item('caption', S(45), t1 + 0.1, text='WIDTH · CLEAR PASSING LANES', sub='one lane to each corner')
-    t0 = cut['hp-far']
-    cut['hp-choose'] = r3(S(47) - 0.2)
-    t1 = cut['hp-choose']
-    add('04-hp-far', t0, 'hp-stay', RM(t0, t1, [(t0, hold_c)]), [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.95), 'linear')],
-        markers(t0, t1) + [links(t0, t1), protect(W(46, 'protect') - 0.2, t1),
-                           cov('X5', 'O2', W(46, 'five') - 0.4, t1, WHITE), cov('X4', 'O3', W(46, 'five') - 0.3, t1, WHITE),
-                           ftext('5+ m', 4.2, 2.75, W(46, 'five') - 0.2, t1, 0.62, WHITE), ftext('5+ m', -4.2, 2.75, W(46, 'five') - 0.1, t1, 0.62, WHITE),
-                           ring('X4', W(46, 'low') - 0.1, t1, WHITE, 0.95, True), ring('X5', W(46, 'low'), t1, WHITE, 0.95, True)],
-        pins([('X5', 'PAINT', W(46, 'protect') - 0.1, W(46, 'Two', 1) - 0.1, 'white')]))
-    item('caption', S(46), W(46, 'Each') - 0.1, text='THE LOW TWO PROTECT THE PAINT', tone='white')
-    item('caption', W(46, 'Each'), W(46, 'Two', 1) - 0.1, text='EACH CORNER: 5+ M AWAY', tone='white')
-    item('caption', W(46, 'Two', 1), t1 + 0.1, text='2 DEFENDERS · PAINT + 2 CORNERS', sub='they cannot cover all three')
-    t0 = cut['hp-choose']
-    g2 = W(47, 'If', 1) - 0.15
-    cut['c4catch'] = r3(S(13) - 0.25)
-    t1 = cut['c4catch']
-    add('04-hp-out', t0, 'hp-out', RM(t0, g2, [(t0, ho['choose'] - 0.1), (W(47, 'runs') - 0.25, ho['out'] + 0.1)]
-                                         + run(W(47, 'paint') - 0.6, ho['out'] + 0.1, ho['layup_in'] + 0.3, 0.9)),
-        [key(t0, CAM_MAIN), key(g2, CAM_MAIN)],
-        markers(t0, g2) + [route('X5', ho['out'], ho['out'] + 1.0, W(47, 'runs') - 0.2, g2, WHITE, True),
-                           space(0.4, 2.9, W(47, 'paint') - 0.2, g2, 1.0), route('O5', ho['drive'], ho['layup'], W(47, 'paint') - 0.1, g2)],
-        pins([('X5', 'RUNS OUT', W(47, 'runs') - 0.1, W(47, 'paint') - 0.1, 'white'), ('O5', 'PAINT OPEN', W(47, 'paint') - 0.1, g2, 'gold')]))
-    add('04-hp-stay', g2, 'hp-stay', RM(g2, t1, [(g2, hs['choose'])] + run(g2 + 0.15, hs['choose'], hs['shot_in'] + 0.2,
-                                                                          fit_rate(g2 + 0.15, t1 - 0.2, hs['choose'], hs['shot_in'] + 0.2, 0.5, 1.0))),
-        [key(g2, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(g2, t1) + [space(6.85, 1.25, W(47, 'corner', 1) - 0.2, t1, 0.95)] + passes('hp-stay', hs['p_corner'] - 0.1, 99, g2, t1, GOLD),
-        pins([('X5', 'STAYS INSIDE', g2 + 0.1, W(47, 'corner', 1) - 0.1, 'white'), ('O2', 'CORNER OPEN', W(47, 'corner', 1) - 0.1, t1, 'gold')]))
-    item('caption', S(47), W(47, 'If') - 0.1, text='THE DEFENSE MUST CHOOSE')
-    item('caption', W(47, 'If'), g2 - 0.05, text='LOW DEFENDER RUNS OUT', sub='the paint opens behind him', tone='white')
-    item('caption', g2, t1 + 0.1, text='HE STAYS INSIDE', sub='the corner is open')
-
-    # the corner catch (line 13): one catch, three defensive answers
-    t0 = cut['c4catch']
-    cut['c4r1'] = r3(S(14) - 0.25)
-    t1 = cut['c4r1']
-    r1 = m['c4-r1']
-    add('04-catch', t0, 'c4-r1', RM(t0, t1, [(t0, 0.3)] + run(W(13, 'corner') - 0.2, 0.3, r1['p_corner_c'] + 0.05, 0.6)),
-        [key(t0, CAM_PANEL), key(t1, CAM_PANEL)], markers(t0, t1) + [links(t0, t1), ring('O3', W(13, 'decision') - 0.2, t1, GOLD, 1.0, True)]
-        + passes('c4-r1', 0, 1.0, t0, t1))
-    p0_ = S(13) + 0.2      # V4: no chapter card here any more (V3 S-READ: after the chapter card); three short items (each read is named in full in its own shot)
-    item('point', p0_, t1 + 0.2, heading='Three answers', items=[
-        {'text': '1 · Closeout', 'at': r3(p0_ + 0.3)},
-        {'text': '2 · Rotation', 'at': r3(p0_ + 0.75)},
-        {'text': '3 · Too late', 'at': r3(p0_ + 1.2)}])
-
-    def corner_read(sid, k, play, t0, t1, p0, p1, cams, ov, pn, label, gstart=None, rate=None):
-        g = gstart if gstart is not None else S(k) + 0.3
-        rt = rate or fit_rate(g, t1 - 0.5, p0, p1, 0.4, 0.9)
-        add(sid, t0, play, RM(t0, t1, [(t0, p0)] + run(g, p0, p1, rt)), cams, markers(t0, t1) + ov, pn)
-        item('name', t0 + 0.05, min(t1, t0 + 3.2), text=label, tone='gold')
-
-    cut['c4r2'] = r3(S(15) - 0.25)
-    t1 = cut['c4r2']
-    corner_read('04-r1', 14, 'c4-r1', cut['c4r1'], t1, 0.45, r1['layup_in'] + 0.4, [key(cut['c4r1'], CAM_R), key(t1, CAM_BASE)],
-                [links(cut['c4r1'], W(14, 'Shoot')), cov('X4', 'O5', W(14, 'post') - 0.1, W(14, 'drive') - 0.1, GOLD),
-                 route('O3', r1['drive'], r1['p_in'], W(14, 'drive') - 0.1, t1), dash('O3', 'O5', r1['p_in'], r1['p_in_c'], W(14, 'inside') - 0.3, t1, GOLD)]
-                + passes('c4-r1', 0, 1.0, cut['c4r1'], t1),
-                pins([('X5', 'CLOSES OUT', W(14, 'low') - 0.1, W(14, 'post') - 0.1, 'white'), ('O5', 'ALONE WITH ONE', W(14, 'post') - 0.1, W(14, 'Shoot') - 0.1, 'gold'),
-                      ('O3', 'LATE? SHOOT', W(14, 'Shoot') - 0.1, W(14, 'drive') - 0.1, 'gold'), ('O3', 'TOO HARD? DRIVE', W(14, 'drive') - 0.1, W(14, 'inside') - 0.3, 'gold'),
-                      ('O5', 'INSIDE', W(14, 'inside') - 0.2, t1, 'gold')]), '1 · LOW DEFENDER CLOSES OUT')
-    r2 = m['c4-r2']
-    cut['c4r3'] = r3(S(16) - 0.25)
-    t1 = cut['c4r3']
-    corner_read('04-r2', 15, 'c4-r2', cut['c4r2'], t1, 0.45, r2['p_rev_c'] + 0.6, [key(cut['c4r2'], CAM_R), key(t1, CAM_MAIN)],
-                [links(cut['c4r2'], t1), space(5.05, 7.0, W(15, 'wing', 1) - 0.1, W(15, 'extra') + 0.6, 0.85),
-                 band(['X4', 'X5'], W(15, 'low') - 0.1, W(15, 'wing', 1), WHITE, 0.2)] + passes('c4-r2', 0, 9, cut['c4r2'], t1, GOLD),
-                pins([('X3', 'ROTATES DOWN', W(15, 'wing') - 0.1, W(15, 'low') - 0.1, 'white'), ('X5', 'STAYS HOME', W(15, 'low') - 0.1, W(15, 'wing', 1) - 0.1, 'white'),
-                      ('O2', 'EXTRA PASS', W(15, 'wing', 1) - 0.1, W(15, 'ball') - 0.1, 'gold'), ('O1', 'REVERSAL', W(15, 'ball') - 0.1, t1, 'gold')]),
-                '2 · WING DEFENDER ROTATES DOWN')
-    r3_ = m['c4-r3']
-    cut['c4move'] = r3(S(17) - 0.25)
-    t1 = cut['c4move']
-    corner_read('04-r3', 16, 'c4-r3', cut['c4r3'], t1, 0.45, r3_['shot_in'] + 0.4, [key(cut['c4r3'], CAM_R), key(t1, push(CAM_R, 0.95))],
-                [links(cut['c4r3'], W(16, 'Catch')), space(6.85, 1.25, W(16, 'open') - 0.2, W(16, 'Catch') + 0.4, 0.9), ring('O5', S(16) + 0.4, W(16, 'open'), GOLD, 0.95)]
-                + passes('c4-r3', 0, 1.0, cut['c4r3'], t1),
-                pins([('O5', 'SEALS X5', S(16) + 0.4, W(16, 'open') - 0.1, 'gold'), ('X3', 'LATE', W(16, 'time') - 0.2, W(16, 'Catch'), 'white'),
-                      ('O3', 'CATCH READY · SHOOT', W(16, 'Catch') - 0.1, t1, 'gold')]), '3 · NOBODY ARRIVES IN TIME')
-    # line 17: the others move on the corner catch (read 1 again, slow, routes)
-    t0 = cut['c4move']
-    cut['ch5'] = r3(S(18) - 1.0)
+    item('chapter', t0, Ee(82) + 0.7, n=4, total=NCH, title='ATTACKING THROUGH THE CORNERS', sub='where a 3-2 zone breaks')
+    cut['c4ex1'] = r3(S(62) - 0.25)
+    t1 = cut['c4ex1']
+    shot('04-why', t0, t1, 'ov-base', [(t0, ob['p_wing_c']), (W(61, 'pass') - 0.2, ob['p_corner'] - 0.1), (W(61, 'pulls') + 0.6, ob['p_corner_c'] + 0.5)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         [links(t0, t1), space(6.85, 1.25, S(61) + 1.5, W(61, 'pass'), 0.95), route('X5', ob['p_corner'], ob['p_corner_c'] + 0.5, W(61, 'pulls') - 0.2, t1, WHITE, True),
+          cov('X4', 'O4', W(61, 'post') - 0.2, t1, GOLD), protect(W(61, 'rim') - 0.2, t1)] + passes('ov-base', ob['p_corner'] - 0.1, ob['p_corner'] + 0.1, t0, t1, GOLD),
+         [('X5', 'PULLED OUT', W(61, 'pulls') - 0.1, t1, 'white'), ('X4', 'POST + RIM ALONE', W(61, 'alone') - 0.4, t1, 'white')])
+    item('caption', S(61) + 1.4, W(61, 'Now') - 0.1, text='THE CORNER', sub='pulls a low defender out of the paint')
+    item('caption', W(61, 'Now'), t1 + 0.1, text='ONE LOW DEFENDER · POST AND RIM', tone='white')
+    # example 1 (owner point 4): baseline drive, the post HOLDS his spot (clear lane), help, pass, pivot, collapse, weak-side three
+    e1 = m['ex1']
+    t0 = cut['c4ex1']
+    cut['c4ex1b'] = r3(S(63) - 0.2)
+    t1 = cut['c4ex1b']
+    shot('04-ex1a', t0, t1, 'ex1', [(t0, 0.2), (W(62, 'drives') - 0.2, e1['drive'] - 0.05), (t1, e1['drive'] + 0.3)],
+         [key(t0, CAM_R), key(t1, push(CAM_R, 0.96), 'linear')],
+         [links(t0, W(62, 'post')), route('O3', e1['drive'], e1['p_post'], W(62, 'drives') - 0.1, t1), ring('O4', W(62, 'post') - 0.1, t1, GOLD, 0.95),
+          cov('O3', 'O4', W(62, 'lane') - 0.2, t1, GOLD)] + passes('ex1', 0, e1['p_corner'] + 0.1, t0, t1, GOLD),
+         [('O3', 'BASELINE DRIVE', W(62, 'drives') - 0.1, t1, 'gold'), ('O4', 'HOLDS HIS SPOT', W(62, 'holds') - 0.1, t1, 'gold')])
+    item('name', t0 + 0.05, t0 + 3.2, text='EXAMPLE 1 · DRIVE THE BASELINE', tone='gold')
+    item('caption', W(62, 'passing') - 0.1, t1 + 0.1, text='THE POST HOLDS · THE LANE STAYS CLEAR')
+    t0 = cut['c4ex1b']
+    cut['c4ex1c'] = r3(S(64) - 0.2)
+    t1 = cut['c4ex1c']
+    shot('04-ex1b', t0, t1, 'ex1', [(t0, e1['drive'] + 0.3), (W(63, 'help') + 0.2, e1['help'] + 0.6), (W(63, 'Hit') - 0.05, e1['p_post'] - 0.05), (t1, e1['p_post_c'] + 0.05)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         [route('X4', e1['help'], e1['help'] + 0.9, W(63, 'forces') - 0.2, t1, WHITE, True)] + passes('ex1', e1['p_post'] - 0.1, e1['p_post'] + 0.1, t0, t1, GOLD),
+         [('X4', 'HAS TO HELP', W(63, 'forces') - 0.1, t1, 'white'), ('O4', 'OPEN', W(63, 'Hit') - 0.1, t1, 'gold')])
+    item('caption', S(63), t1 + 0.1, text='THE DRIVE FORCES THE HELP', sub='hit the post')
+    t0 = cut['c4ex1c']
+    cut['c4ex2'] = r3(S(65) - 0.25)
+    t1 = cut['c4ex2']
+    shot('04-ex1c', t0, t1, 'ex1', [(t0, e1['p_post_c']), (W(64, 'pivots') + 0.4, e1['pivot'] + 0.25), (W(64, 'alone') - 0.1, e1['collapse'] + 0.3),
+                                    (W(64, 'Pass') - 0.1, e1['p_weak'] - 0.05), (W(64, 'Open') + 0.2, e1['p_weak_c'] + 0.1), (t1 - 0.1, e1['shot_in'] + 0.3)],
+         [key(t0, CAM_R), key(W(64, 'whole') - 0.3, CAM_R), key(W(64, 'whole') + 0.6, CAM_MAIN), key(t1, CAM_MAIN)],
+         [band(DEF, W(64, 'collapses') - 0.2, W(64, 'Pass'), WHITE, 0.14), space(-5.05, 7.0, W(64, 'weak') - 0.2, W(64, 'Open') + 0.5, 1.0)]
+         + passes('ex1', e1['p_weak'] - 0.1, 99, t0, t1, GOLD),
+         [('O4', 'CATCH · PIVOT', S(64) + 0.1, W(64, 'whole') - 0.1, 'gold'), ('O1', 'ALONE', W(64, 'alone') - 0.2, W(64, 'Open') - 0.1, 'gold'),
+          ('O1', 'OPEN THREE', W(64, 'Open') - 0.1, t1, 'gold')])
+    item('caption', W(64, 'whole') - 0.1, W(64, 'Pass') - 0.1, text='THE DEFENSE COLLAPSES', tone='white')
+    item('caption', W(64, 'Pass'), t1 + 0.1, text='PASS TO THE WEAK SIDE', sub='open three')
+    # example 2 (owner point 5): the wing defender runs to the corner -> the post fills the empty high post -> high-low ->
+    # the top defender chooses -> he sinks -> kick out, three
+    e2 = m['ex2']
+    t0 = cut['c4ex2']
+    cut['c4ex2b'] = r3(S(66) - 0.2)
+    t1 = cut['c4ex2b']
+    shot('04-ex2a', t0, t1, 'ex2', [(t0, 0.2), (W(65, 'wing') - 0.4, e2['p_corner'] - 0.05), (W(65, 'corner') + 0.3, e2['p_corner_c'] + 0.1),
+                                    (W(65, 'fills') + 0.5, e2['p_hp'] - 0.1)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         [links(t0, t1), route('X3', e2['rotate'], e2['p_corner_c'] + 0.4, W(65, 'runs') - 0.2, t1, WHITE, True), space(0.6, 6.1, W(65, 'empty') - 0.2, W(65, 'fills') + 0.4, 0.85),
+          route('O5', e2['fill'] - 0.5, e2['p_hp'], W(65, 'fills') - 0.2, t1)] + passes('ex2', 0, e2['p_corner'] + 0.1, t0, t1, GOLD),
+         [('X3', 'RUNS TO THE CORNER', W(65, 'runs') - 0.1, W(65, 'empty') - 0.1, 'white'), ('O5', 'FILLS THE HIGH POST', W(65, 'fills') - 0.1, t1, 'gold')])
+    item('name', t0 + 0.05, t0 + 3.2, text='EXAMPLE 2 · THE WING DEFENDER RUNS DOWN', tone='gold')
+    item('caption', W(65, 'top'), t1 + 0.1, text='TOP LINE STRETCHED · HIGH POST EMPTY')
+    t0 = cut['c4ex2b']
+    cut['c4ex2c'] = r3(S(67) - 0.2)
+    t1 = cut['c4ex2c']
+    shot('04-ex2b', t0, t1, 'ex2', [(t0, e2['p_hp'] - 0.1), (W(66, 'high') + 0.4, e2['p_hp_c']), (W(66, 'seals') + 0.4, e2['choose'])],
+         [key(t0, CAM_R), key(t1, push(CAM_R, 0.96), 'linear')],
+         [ring('O4', W(66, 'seals') - 0.1, t1, GOLD, 0.95), ring('X1', W(66, 'top') - 0.1, t1, WHITE, 1.0, True),
+          cov('X1', 'O5', W(66, 'high', 1) - 0.2, t1, GOLD), cov('X1', 'O2', W(66, 'wing') - 0.2, t1, GOLD)] + passes('ex2', e2['p_hp'] - 0.1, e2['p_hp'] + 0.1, t0, t1, GOLD),
+         [('O4', 'SEALS', W(66, 'seals') - 0.1, W(66, 'Now') - 0.1, 'gold'), ('X1', 'TWO THREATS', W(66, 'top') - 0.1, t1, 'white')])
+    item('caption', S(66), W(66, 'Now') - 0.1, text='HIGH POST CATCH · LOW POST SEALS')
+    item('caption', W(66, 'Now'), t1 + 0.1, text='ONE DEFENDER · TWO THREATS', sub='the high post or the wing', tone='white')
+    t0 = cut['c4ex2c']
+    cut['ch5'] = r3(S(83) - 0.6)   # V7 §18: the card comes up just before the spoken title
     t1 = cut['ch5']
-    add('04-others', t0, 'c4-r1', RM(t0, t1, [(t0, 0.55)] + run(W(17, 'move') - 0.4, 0.55, r1['p_corner_c'] + 0.9, fit_rate(W(17, 'move') - 0.4, t1 - 0.4, 0.55, r1['p_corner_c'] + 0.9, 0.3, 0.8))),
-        [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(t0, t1) + [links(t0, t1), route('O2', 0.9, 2.3, W(17, 'passer') - 0.2, t1), route('O1', 0.9, 2.3, W(17, 'weak') - 0.2, t1),
-                           route('O4', 0.9, 2.3, W(17, 'weak') - 0.1, t1), ring('O5', W(17, 'post') - 0.1, t1, GOLD, 0.95)]
-        + passes('c4-r1', 0, 1.0, t0, t1),
-        pins([('O2', 'SPACES', W(17, 'passer') - 0.1, t1, 'gold'), ('O5', 'SEALS', W(17, 'post') - 0.1, t1, 'gold'),
-              ('O1', 'FILLS', W(17, 'weak') - 0.1, t1, 'gold'), ('O4', 'BEHIND THE DEFENSE', W(17, 'fills') - 0.1, t1, 'gold')]))
-    item('caption', S(17), W(17, 'passer') - 0.15, text='ON EVERY CORNER CATCH, THE OTHERS MOVE')   # V3 (S-PANEL): pins take over
+    shot('04-ex2c', t0, t1, 'ex2', [(t0, e2['choose']), (W(67, 'sinks') + 0.5, e2['p_out'] - 0.05), (W(67, 'Kick') + 0.4, e2['p_out_c']), (t1 - 0.1, e2['shot_in'] + 0.3)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         [route('X1', e2['choose'], e2['p_out'] + 0.3, S(67), t1, WHITE, True)] + passes('ex2', e2['p_out'] - 0.1, 99, t0, t1, GOLD),
+         [('X1', 'SINKS INSIDE', S(67) + 0.1, W(67, 'Kick') - 0.1, 'white'), ('O2', 'OPEN THREE', W(67, 'Kick') - 0.1, t1, 'gold')])
+    item('caption', S(67), t1 + 0.1, text='HE SINKS · KICK IT BACK OUT', sub='open three')
 
-    # ================================================================================ CH5 BASELINE AND SHORT CORNER
+    # ===================================================================================== CH5 THE HIGH-LOW GAME (V7)
     t0 = cut['ch5']
-    item('chapter', t0, S(18) + 1.4, n=5, total=NCH, title='BASELINE AND SHORT-CORNER MOVEMENT', sub='move behind the zone')
-    bl = m['c5-baseline']
-    cut['c5cut'] = r3(S(19) - 0.2)
-    t1 = cut['c5cut']
-    add('05-eyes', t0, 'c5-baseline', RM(t0, t1, [(t0, 0.2)] + run(t0 + 0.3, 0.2, bl['p_wing_c'] - 0.25, 0.7)), [key(t0, CAM_BASE), key(t1, CAM_BASE)],
-        markers(t0, t1) + [links(t0, t1), cov('X4', 'O2', W(18, 'watch') - 0.1, t1, WHITE), cov('X5', 'O2', W(18, 'watch'), t1, WHITE),
-                           space(0, 0.75, W(18, 'baseline') - 0.2, t1, 0.6, 4.2, 0), ftext('BASELINE', 0, 0.75, W(18, 'baseline'), t1, 0.42, GOLD)]
-        + passes('c5-baseline', 0, 1.0, t0, t1),
-        pins([('X4', 'EYES ON THE BALL', W(18, 'watch') - 0.1, t1, 'white'), ('X5', 'EYES ON THE BALL', W(18, 'watch'), t1, 'white')]))
-    t0 = cut['c5cut']
-    cut['c5seal'] = r3(S(20) - 0.2)
-    t1 = cut['c5seal']
-    p0 = bl['p_wing_c'] - 0.25
-    add('05-cut', t0, 'c5-baseline', RM(t0, t1, [(t0, p0)] + run(t0 + 0.2, p0, bl['choose'] + 0.6, fit_rate(t0 + 0.2, W(19, 'choose'), p0, bl['choose'] + 0.6, 0.3, 0.8))),
-        [key(t0, CAM_BASE), key(t1, CAM_BASE)],
-        markers(t0, t1) + [links(t0, t1), route('O4', bl['cut'], bl['choose'] + 0.8, S(19), t1), space(4.3, 0.95, W(19, 'short') - 0.2, t1, 0.75),
-                           ring('X5', W(19, 'choose') - 0.3, t1, WHITE, 0.95, True)],
-        pins([('O4', 'BASELINE CUT', S(19) + 0.2, W(19, 'Now') - 0.1, 'gold'), ('X5', 'SHORT CORNER OR POST?', W(19, 'choose') - 0.1, t1, 'white')]))
-    t0 = cut['c5seal']
-    cut['c5time'] = r3(S(21) - 0.2)
-    t1 = cut['c5time']
-    p0 = bl['choose'] + 0.6
-    add('05-seal', t0, 'c5-baseline', RM(t0, t1, [(t0, p0)] + run(t0 + 0.2, p0, bl['layup_in'] + 0.3, fit_rate(t0 + 0.2, t1 - 0.4, p0, bl['layup_in'] + 0.3, 0.35, 0.8))),
-        [key(t0, CAM_BASE), key(t1, push(CAM_BASE, 0.95))],
-        markers(t0, t1) + [ring('O5', S(20), t1, GOLD, 1.0), dash('O2', 'O5', bl['p_post'], bl['p_post_c'], W(20, 'catches') - 0.4, t1, GOLD),
-                           band(['X4', 'X5'], W(20, 'between') - 0.1, t1, WHITE, 0.16)],
-        pins([('O5', 'SEAL', W(20, 'seals') - 0.1, W(20, 'shows') - 0.1, 'gold'), ('O5', 'TARGET', W(20, 'shows') - 0.1, W(20, 'catches') - 0.1, 'gold'),
-              ('O5', 'BETWEEN THE LOWS', W(20, 'catches') - 0.1, t1, 'gold')]))
-    item('caption', W(20, 'seals') - 0.1, t1 + 0.1, text='SEAL · TARGET · CATCH', sub='between the two low defenders', tone='white')   # V3 (S-READ): the narrated words
-    # timing (line 21 first sentence) then spacing (second sentence: the congested version)
-    t0 = cut['c5time']
-    g2 = W(21, 'And') - 0.15
-    cut['ch6'] = r3(S(22) - 1.0)
+    item('chapter', t0, Ee(83) + 0.7, n=5, total=NCH, title='THE HIGH-LOW GAME', sub='connect the two inside players')
+    hh, hl, hk = m['hl-high'], m['hl-low'], m['hl-skip']
+    cut['c5high'] = r3(S(69) - 0.2)
+    t1 = cut['c5high']
+    shot('05-react', t0, t1, 'hl-high', [(t0, 0.2), (W(68, 'catches') + 0.3, hh['p_hp_c']), (t1, hh['face'])],
+         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [links(t0, t1), ring('O5', W(68, 'catches') - 0.2, t1, GOLD, 0.95), ring('O4', W(68, 'other') - 0.1, t1, GOLD, 0.95), cov('O5', 'O4', W(68, 'reacts') - 0.2, t1, GOLD)]
+         + passes('hl-high', 0, hh['p_hp'] + 0.1, t0, t1, GOLD))
+    item('caption', S(68) + 0.2, W(68, 'Never') - 0.1, text='ONE CATCHES · THE OTHER REACTS')
+    item('caption', W(68, 'Never'), t1 + 0.1, text='NEVER STAND STILL AFTER A CATCH', tone='white')
+    t0 = cut['c5high']
+    cut['c5low'] = r3(S(70) - 0.2)
+    t1 = cut['c5low']
+    shot('05-high', t0, t1, 'hl-high', [(t0, hh['face']), (W(69, 'Here') - 0.1, hh['face'] + 0.1), (W(69, 'steps') + 0.4, hh['stepup'] + 0.45),
+                                        (W(69, 'behind') + 0.1, hh['p_hl'] + 0.1), (t1 - 0.1, hh['layup_in'] + 0.3)],
+         [key(t0, CAM_MAIN), key(W(69, 'Here') - 0.3, CAM_MAIN), key(W(69, 'Here') + 0.4, CAM_BASE), key(t1, CAM_BASE)],
+         [cov('O5', 'O4', W(69, 'pass') - 0.2, W(69, 'Here'), GOLD), space(1.3, 1.3, W(69, 'open') - 0.2, W(69, 'Here'), 0.8),
+          route('X5', hh['stepup'], hh['stepup'] + 0.9, W(69, 'steps') - 0.2, t1, WHITE, True), route('O4', hh['stepup'], hh['p_hl_c'], W(69, 'behind') - 0.3, t1)]
+         + passes('hl-high', hh['p_hl'] - 0.1, 99, t0, t1, GOLD),
+         [('O5', 'SHOT OR INSIDE PASS', W(69, 'threat') - 0.1, W(69, 'seals') - 0.1, 'gold'), ('O4', 'SEAL OR CUT', W(69, 'seals') - 0.1, W(69, 'Here') - 0.1, 'gold'),
+          ('X5', 'STEPS UP', W(69, 'steps') - 0.2, t1, 'white'), ('O4', 'BEHIND HIM', W(69, 'behind') - 0.2, t1, 'gold')])
+    item('caption', S(69), W(69, 'The') - 0.1, text='HIGH POST CATCH', sub='a threat to shoot, a threat to pass inside')
+    item('caption', W(69, 'Here'), t1 + 0.1, text='LOW DEFENDER STEPS UP · GO BEHIND HIM')
+    t0 = cut['c5low']
+    cut['c5skip'] = r3(S(71) - 0.2)
+    t1 = cut['c5skip']
+    shot('05-low', t0, t1, 'hl-low', [(t0, 0.2), (W(70, 'catches') + 0.3, hl['p_post_c']), (W(70, 'cuts') + 0.4, hl['cut'] + 0.4),
+                                      (W(70, 'shooters') + 0.2, hl['p_dump'] - 0.05), (t1 - 0.1, hl['layup_in'] + 0.3)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         [route('X4', hl['help'], hl['help'] + 0.8, W(70, 'catches') - 0.1, t1, WHITE, True), route('O5', hl['cut'], hl['p_dump_c'], W(70, 'cuts') - 0.2, t1),
+          band(['O1', 'O2', 'O3'], W(70, 'shooters') - 0.2, t1, GOLD, 0.14)] + passes('hl-low', 0, 99, t0, t1, GOLD),
+         [('O4', 'POST CATCH', W(70, 'catches') - 0.2, W(70, 'cuts') - 0.1, 'gold'), ('O5', 'CUTS TO THE SPACE', W(70, 'cuts') - 0.1, t1, 'gold')])
+    item('caption', S(70), W(70, 'shooters') - 0.1, text='LOW POST CATCH · HIGH POST CUTS', sub="away from his teammate's path")
+    item('caption', W(70, 'shooters'), t1 + 0.1, text='SHOOTERS HOLD THEIR LANES', tone='white')
+    t0 = cut['c5skip']
+    cut['ch6'] = r3(S(84) - 0.6)   # V7 §18: the card comes up just before the spoken title
     t1 = cut['ch6']
-    add('05-timing', t0, 'c5-baseline', RM(t0, g2, [(t0, bl['p_wing'] - 0.3)] + run(t0 + 0.3, bl['p_wing'] - 0.3, bl['cut'] + 1.2, fit_rate(t0 + 0.3, g2 - 0.3, bl['p_wing'] - 0.3, bl['cut'] + 1.2, 0.3, 0.7))),
-        [key(t0, CAM_BASE), key(g2, CAM_BASE)],
-        markers(t0, g2) + [dash('O1', 'O2', bl['p_wing'], bl['p_wing_c'], t0, g2, GOLD), route('O4', bl['cut'], bl['cut'] + 1.6, t0 + 0.4, g2)],
-        pins([('O4', 'GO ON THE PASS', W(21, 'Cut') - 0.1, g2, 'gold'), ('X4', 'HEAD TURNS', W(21, 'head') - 0.2, g2, 'white')]))
-    cg = m['c9-congest']
-    add('05-onebase', g2, 'c9-congest', RM(g2, t1, [(g2, cg['crowd'] - 1.6)] + run(g2 + 0.1, cg['crowd'] - 1.6, cg['crowd'] + 0.3, 0.9)),
-        [key(g2, CAM_BASE), key(t1, CAM_BASE)],
-        markers(g2, t1) + [ring('O4', W(21, 'space') - 0.4, t1, RED, 0.95), ring('O5', W(21, 'space') - 0.3, t1, RED, 0.95), space(4.2, 1.2, W(21, 'disappears') - 0.2, t1, 1.0, None, 0, RED)],
-        pins([('X5', 'GUARDS BOTH', W(21, 'disappears') - 0.1, t1, 'red')]))
-    item('caption', g2, t1 + 0.1, text='ONE PLAYER ON THE BASELINE AT A TIME', tone='red')
+    shot('05-skip', t0, t1, 'hl-skip', [(t0, 0.3), (W(71, 'no', 1) + 0.2, hk['collapse'] + 0.2), (W(71, 'skip') + 0.1, hk['p_skip']),
+                                        (W(71, 'Attack') + 0.1, hk['attack']), (t1 - 0.1, hk['shot_in'] + 0.3)],
+         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [links(t0, t1), route('O4', hk['cut'], hk['collapse'] + 0.3, t0 + 0.2, t1), band(['X2', 'X4', 'X5'], W(71, 'no', 1) - 0.2, W(71, 'skip') + 0.4, WHITE, 0.16),
+          space(-5.05, 7.0, W(71, 'skip') - 0.2, W(71, 'Attack'), 1.0), route('O1', hk['attack'], hk['shot'], W(71, 'Attack') - 0.1, t1)]
+         + passes('hl-skip', 0, 99, t0, t1, GOLD),
+         [('X2', 'CLOSES IN', W(71, 'no', 1) - 0.1, W(71, 'skip') + 0.6, 'white'), ('O1', 'SKIP', W(71, 'skip') - 0.1, W(71, 'Attack') - 0.1, 'gold'),
+          ('O1', 'ATTACK THE CLOSEOUT', W(71, 'Attack') - 0.1, t1, 'gold')])
+    item('caption', S(71), W(71, 'The') - 0.1, text='NO SHOT · NO INSIDE PASS', sub='skip it')
+    item('caption', W(71, 'The'), t1 + 0.1, text='THE ZONE IS STILL SHIFTED', sub='attack before it recovers')
 
-    # ===================================================================================== CH6 CREATING OVERLOADS
+    # ======================================================================= CH6 SCREENING THE BOTTOM DEFENDER (V7)
+    # owner brief 28 Dec point 6 + 8: ch8 of V6 is the reference. The screen sets up on the right side: the inside player sets a
+    # legal, still screen on the right low defender while the corner runs the baseline into the right corner.
     t0 = cut['ch6']
-    item('chapter', t0, S(22) + 1.4, n=6, total=NCH, title='CREATING OVERLOADS', sub='more threats than defenders')
-    oa = m['c6-a-short']
-    cut['c6a'] = r3(S(23) - 0.2)
-    t1 = cut['c6a']
-    add('06-overload', t0, 'c6-a-short', RM(t0, t1, [(t0, 0.2)] + run(t0 + 0.3, 0.2, oa['p_wing_c'] + 0.8, 0.9)), [key(t0, CAM_R), key(t1, CAM_R)],
-        markers(t0, t1) + [links(t0, t1), band(['O2', 'O3', 'O4'], W(22, 'Wing') - 0.1, t1, GOLD, 0.22),
-                           ring('X3', W(22, 'two') - 0.1, t1, WHITE, 0.95, True), ring('X5', W(22, 'two'), t1, WHITE, 0.95, True)]
-        + passes('c6-a-short', 0, 1.0, t0, t1),
-        pins([('O2', 'WING', W(22, 'Wing') - 0.1, t1, 'gold'), ('O3', 'CORNER', W(22, 'corner') - 0.1, t1, 'gold'), ('O4', 'SHORT CORNER', W(22, 'short') - 0.1, t1, 'gold')]))
-    item('caption', W(22, 'Three'), t1 + 0.1, text='3 THREATS · 2 DEFENDERS')
-    t0 = cut['c6a']
-    gb = W(23, 'If', 1) - 0.2
-    p0 = oa['p_corner'] - 0.2
-    add('06-short', t0, 'c6-a-short', RM(t0, gb, [(t0, p0)] + run(t0 + 0.15, p0, oa['shot_in'] - 0.3, fit_rate(t0 + 0.15, gb - 0.1, p0, oa['shot_in'] - 0.3, 0.6, 1.0))),
-        [key(t0, CAM_R), key(gb, CAM_R)],
-        markers(t0, gb) + [space(4.3, 0.95, W(23, 'short') - 0.3, gb, 0.8)] + passes('c6-a-short', p0, 9, t0, gb, GOLD),
-        pins([('X5', 'TAKES THE CORNER', S(23) + 0.2, W(23, 'short') - 0.1, 'white'), ('O4', 'OPEN', W(23, 'short') - 0.1, gb, 'gold')]))
-    ob = m['c6-b-wing']
-    cut['c6c'] = r3(S(24) - 0.2)
-    t1 = cut['c6c']
-    add('06-wing', gb, 'c6-b-wing', RM(gb, t1, [(gb, p0)] + run(gb + 0.1, p0, ob['shot_in'] - 0.2, fit_rate(gb + 0.1, t1 - 0.1, p0, ob['shot_in'] - 0.2, 0.6, 1.0))),
-        [key(gb, CAM_R), key(t1, CAM_R)],
-        markers(gb, t1) + [space(5.05, 7.0, W(23, 'wing', 1) - 0.2, t1, 0.85)] + passes('c6-b-wing', p0, 9, gb, t1, GOLD),
-        pins([('X3', 'HELPS DOWN', W(23, 'helps') - 0.2, W(23, 'wing', 1) - 0.1, 'white'), ('O2', 'OPEN', W(23, 'wing', 1) - 0.1, t1, 'gold')]))
-    t0 = cut['c6c']
-    cut['ch7'] = r3(S(25) - 1.0)
-    t1 = cut['ch7']
-    oc = m['c6-c-reverse']
-    p0 = oc['p_corner'] - 0.2
-    add('06-reverse', t0, 'c6-c-reverse', RM(t0, t1, [(t0, p0)] + run(t0 + 0.2, p0, oc['p_rev2_c'] + 0.9, fit_rate(t0 + 0.2, t1 - 0.2, p0, oc['p_rev2_c'] + 0.9, 0.5, 1.0))),
-        [key(t0, CAM_R), key(W(24, 'weak') - 0.4, CAM_R), key(W(24, 'weak') + 0.4, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(t0, t1) + [links(t0, t1), space(-5.0, 6.9, W(24, 'weak') - 0.2, W(24, 'Reverse') + 1.2, 1.2), ftext('EMPTY', -5.0, 5.4, W(24, 'empty') - 0.2, W(24, 'Reverse') + 1.2, 0.45, GOLD)]
-        + passes('c6-c-reverse', p0, 99, t0, t1, GOLD),
-        pins([('X5', 'CORNER', W(24, 'adjusts') - 0.2, W(24, 'weak') - 0.1, 'white'), ('X4', 'SHORT CORNER', W(24, 'adjusts'), W(24, 'weak') - 0.1, 'white'),
-              ('X1', 'WING', W(24, 'adjusts') + 0.2, W(24, 'weak') - 0.1, 'white'), ('O5', 'REVERSE', W(24, 'Reverse') - 0.1, t1, 'gold')]))
-    item('caption', S(24), W(24, 'Reverse') - 0.1, text='THE DEFENSE ADJUSTS WELL', sub='the overload still did its job', tone='white')
-    item('caption', W(24, 'Reverse'), t1 + 0.1, text='REVERSE THE BALL')
-
-    # ===================================================================================== CH7 HIGH-POST OCCUPATION
-    t0 = cut['ch7']
-    item('chapter', t0, S(25) + 1.4, n=7, total=NCH, title='HIGH-POST OCCUPATION', sub='behind the top three')
-    h1 = m['c7-r1']
-    cut['c7reads'] = r3(S(26) - 0.2)
-    t1 = cut['c7reads']
-    add('07-flash', t0, 'c7-r1', RM(t0, t1, [(t0, 0.15)] + run(S(25) + 0.1, 0.15, h1['face'] + 0.15, fit_rate(S(25) + 0.1, W(25, 'Catch'), 0.15, h1['face'] + 0.15, 0.4, 0.8))),
-        [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(t0, t1) + [links(t0, t1), band(['X2', 'X1', 'X3'], S(25), W(25, 'lines'), WHITE, 0.2), route('O5', h1['flash'], h1['p_hp'] + 0.5, S(25), t1),
-                           space(0.15, 5.2, W(25, 'between') - 0.2, t1, 0.8)] + passes('c7-r1', 0, 1.6, t0, t1, GOLD),
-        pins([('O5', 'BETWEEN THE LINES', W(25, 'between') - 0.1, W(25, 'Catch') - 0.1, 'gold'), ('O5', 'FACE THE RIM', W(25, 'Catch'), t1, 'gold')]))
-    # three reads
-    t0 = cut['c7reads']
-    ga, gb_, gc = W(26, 'If') - 0.15, W(26, 'If', 1) - 0.15, W(26, 'If', 2) - 0.15
-    add('07-read0', t0, 'c7-r1', RM(t0, ga, [(t0, h1['face'] + 0.15)]), [key(t0, CAM_MAIN), key(ga, CAM_MAIN)],
-        markers(t0, ga) + [ring('X4', t0 + 0.2, ga, WHITE, 0.95, True), ring('X5', t0 + 0.3, ga, WHITE, 0.95, True)])
-    item('caption', S(26), ga, text='READ THE LOW DEFENDERS')
-    add('07-r1', ga, 'c7-r1', RM(ga, gb_, [(ga, h1['p_hp'] - 0.1)] + run(ga + 0.05, h1['p_hp'] - 0.1, h1['layup_in'] + 0.2, fit_rate(ga + 0.05, gb_ - 0.05, h1['p_hp'] - 0.1, h1['layup_in'] + 0.2, 0.8, 1.1))),
-        [key(ga, CAM_MAIN), key(gb_, CAM_MAIN)],
-        markers(ga, gb_) + [route('O3', h1['p_hp'], h1['p_base_c'] + 0.3, ga + 0.3, gb_)] + passes('c7-r1', h1['p_base'] - 0.1, 99, ga, gb_, GOLD),
-        pins([('X5', 'STEPS UP', ga + 0.1, gb_, 'white'), ('O3', 'BASELINE', W(26, 'baseline') - 0.1, gb_, 'gold')]))
-    h2 = m['c7-r2']
-    add('07-r2', gb_, 'c7-r2', RM(gb_, gc, [(gb_, h2['p_hp_c'] - 0.2)] + run(gb_ + 0.05, h2['p_hp_c'] - 0.2, h2['shot_in'] - 0.2, fit_rate(gb_ + 0.05, gc - 0.05, h2['p_hp_c'] - 0.2, h2['shot_in'] - 0.2, 0.8, 1.1))),
-        [key(gb_, CAM_MAIN), key(gc, CAM_MAIN)],
-        markers(gb_, gc) + passes('c7-r2', h2['p_kick'] - 0.1, 99, gb_, gc, GOLD),
-        pins([('X3', 'SINKS', gb_ + 0.1, gc, 'white'), ('O2', 'SHOOTER', W(26, 'shooter') - 0.2, gc, 'gold')]))
-    h3 = m['c7-r3']
-    cut['c7deny'] = r3(S(27) - 0.2)
-    t1 = cut['c7deny']
-    add('07-r3', gc, 'c7-r3', RM(gc, t1, [(gc, h3['p_hp_c'] - 0.1)] + run(gc + 0.05, h3['p_hp_c'] - 0.1, h3['shot_in'] + 0.3, fit_rate(gc + 0.05, t1 - 0.1, h3['p_hp_c'] - 0.1, h3['shot_in'] + 0.3, 0.7, 1.05))),
-        [key(gc, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(gc, t1) + [space(0.25, 4.0, gc + 0.2, W(26, 'space') + 0.8, 0.8), route('O5', h3['attack'], h3['shot'], gc + 0.3, t1)],
-        pins([('O5', 'ATTACK THE SPACE', W(26, 'nobody') - 0.1, t1, 'gold'), ('X4', 'STAYS HOME', gc + 0.1, W(26, 'attack') - 0.1, 'white')]))
-    item('caption', ga, gb_ - 0.05, text='LOW DEFENDER STEPS UP', sub='baseline behind him')
-    item('caption', gb_, gc - 0.05, text='WEAK SIDE SINKS', sub='find the shooter')
-    item('caption', gc, t1 + 0.1, text='NOBODY COMES', sub='attack the space')
-    t0 = cut['c7deny']
-    cut['ch8'] = r3(S(48) - 1.0)
-    t1 = cut['ch8']
-    dn = m['c7-deny']
-    add('07-deny', t0, 'c7-deny', RM(t0, t1, [(t0, 0.2)] + run(t0 + 0.3, 0.2, dn['shot_in'] + 0.3, fit_rate(t0 + 0.3, t1 - 0.2, 0.2, dn['shot_in'] + 0.3, 0.5, 0.9))),
-        [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(t0, t1) + [route('X1', dn['drop'], dn['drop'] + 1.0, W(27, 'drops') - 0.3, t1, WHITE, True), ring('X1', W(27, 'top') - 0.1, t1, WHITE, 0.95, True),
-                           space(-2.3, 8.55, W(27, 'perimeter') - 0.3, t1, 0.85)],
-        pins([('X1', 'DROPS', W(27, 'drops') - 0.1, t1, 'white'), ('O5', 'FLASH GONE', W(27, 'flash') - 0.1, t1, 'red'), ('O1', 'OPEN', W(27, 'perimeter') - 0.1, t1, 'gold')]))
-    item('caption', S(27), t1 + 0.1, text='WATCH THE TOP DEFENDER', sub='his position decides the high post', tone='white')
-
-    # ======================================================================= CH8 SCREENING THE LOW DEFENDER (V4, new)
-    # owner review 20 Dec: screen the low defender who owns the corner. No rotation -> corner three. A top-line defender
-    # drops to the corner -> the wing is empty, the other inside player flashes to the high post, X1 must choose (2 reads).
-    t0 = cut['ch8']
-    item('chapter', t0, S(48) + 1.4, n=8, total=NCH, title='SCREENING THE LOW DEFENDER', sub='make the zone choose')
-    so, sd, st = m['scr-open'], m['scr-drop'], m['scr-stay']
-    cut['sc-screen'] = r3(S(49) - 0.2)
+    item('chapter', t0, Ee(84) + 0.7, n=6, total=NCH, title='SCREENING THE BOTTOM DEFENDER', sub='make the zone choose')
+    so, sd, st = m['scr2-open'], m['scr2-drop'], m['scr2-stay']
+    cut['sc-screen'] = r3(S(72) - 0.2)
     t1 = cut['sc-screen']
-    add('08-setup', t0, 'scr-open', RM(t0, t1, [(t0, 0.0)]), [key(t0, CAM_R), key(t1, push(CAM_R, 0.97), 'linear')],
-        markers(t0, t1) + [links(t0, t1), ring('X5', W(48, 'low') - 0.1, t1, WHITE, 0.95, True), space(6.85, 1.25, W(48, 'corner') - 0.3, t1, 0.9),
-                           cov('X5', 'O3', W(48, 'owns') - 0.2, t1, WHITE)],
-        pins([('O2', 'BALL ON THE WING', W(48, 'ball') - 0.1, W(48, 'low') - 0.1, 'gold'), ('X5', 'OWNS THE CORNER', W(48, 'owns') - 0.1, t1, 'white')]))
+    shot('06-setup', t0, t1, 'scr2-open', [(t0, 0.3), (W(48, 'ball') + 0.6, so['p_wing_c']), (t1, so['p_wing_c'] + 0.45)],
+         [key(t0, CAM_MAIN), key(W(48, 'ball') - 0.2, CAM_MAIN), key(W(48, 'ball') + 0.7, CAM_R), key(t1, CAM_R)],
+         [links(t0, t1), ring('X5', W(48, 'low') - 0.1, t1, WHITE, 0.95, True), space(6.85, 1.25, W(48, 'corner') - 0.3, t1, 0.9)] + passes('scr2-open', 0, so['p_wing'] + 0.1, t0, t1, GOLD),
+         [('O2', 'BALL ON THE WING', W(48, 'ball') - 0.1, W(48, 'low') - 0.1, 'gold'), ('X5', 'OWNS THE CORNER', W(48, 'owns') - 0.1, t1, 'white')])
     item('caption', S(48) + 1.5, t1 + 0.1, text='THE LOW DEFENDER OWNS THE CORNER', tone='white')
     t0 = cut['sc-screen']
     cut['sc-open'] = r3(S(50) - 0.2)
     t1 = cut['sc-open']
-    add('08-screen', t0, 'scr-open', RM(t0, t1, [(t0, 0.1), (W(49, 'screens') + 0.2, so['screen'] + 0.1), (W(49, 'corner') + 0.15, so['p_corner_c'] - 0.2)]),
-        [key(t0, CAM_R), key(t1, CAM_R)],
-        markers(t0, t1) + [route('O4', 0.2, so['screen'], W(49, 'inside') - 0.2, t1), ring('O4', W(49, 'screens') - 0.1, t1, GOLD, 0.95),
-                           ring('X5', W(49, 'screens'), t1, WHITE, 0.95, True)] + passes('scr-open', 0, 9, t0, t1, GOLD),
-        pins([('O4', 'SCREEN', W(49, 'screens') - 0.1, W(49, 'just') - 0.15, 'gold'), ('X5', 'HELD BY THE SCREEN', W(49, 'just') - 0.1, t1, 'white')]))
-    item('caption', S(49), t1 + 0.1, text='SCREEN THE CORNER DEFENDER', sub='just before the pass to the corner')
+    shot('06-screen', t0, t1, 'scr2-open', [(t0, so['p_wing_c'] + 0.45), (W(72, 'screen') + 0.3, so['screen'] + 0.1), (W(72, 'ball') + 0.3, so['p_corner'] + 0.05),
+                                            (t1 - 0.1, so['p_corner_c'] - 0.2)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         [route('O4', so['p_hp_c'] - 0.5, so['screen'], W(72, 'inside') - 0.2, t1), ring('O4', W(72, 'screen') - 0.1, t1, GOLD, 0.95),
+          ring('X5', W(72, 'screen'), t1, WHITE, 0.95, True), route('O3', so['run'], so['p_corner_c'], W(72, 'teammate') - 0.2, t1)]
+         + passes('scr2-open', so['p_corner'] - 0.1, so['p_corner'] + 0.1, t0, t1, GOLD),
+         [('O4', 'LEGAL SCREEN', W(72, 'screen') - 0.1, W(72, 'still') - 0.1, 'gold'), ('O4', 'STANDS STILL', W(72, 'still') - 0.1, W(72, 'ball') - 0.1, 'gold'),
+          ('X5', 'HELD BY THE SCREEN', W(72, 'ball') - 0.1, t1, 'white'), ('O3', 'RUNS THE BASELINE', W(72, 'runs') - 0.1, t1, 'gold')])
+    item('caption', S(72), W(72, 'while') - 0.1, text='SCREEN THE BOTTOM DEFENDER', sub='legal and still')
+    item('caption', W(72, 'while'), t1 + 0.1, text='A TEAMMATE RUNS INTO THE CORNER', sub='the ball arrives with him')
     t0 = cut['sc-open']
     cut['sc-rot'] = r3(S(51) - 0.2)
     t1 = cut['sc-rot']
-    add('08-open', t0, 'scr-open', RM(t0, t1, [(t0, so['p_corner_c'] - 0.2)] + run(t0 + 0.2, so['p_corner_c'] - 0.2, so['shot_in'] + 0.3,
-                                                                                  fit_rate(t0 + 0.2, t1 - 0.3, so['p_corner_c'] - 0.2, so['shot_in'] + 0.3, 0.5, 1.0))),
-        [key(t0, CAM_R), key(t1, CAM_R)],
-        markers(t0, t1) + [space(6.85, 1.25, t0 + 0.1, W(50, 'Catch') + 0.3, 0.95)],
-        pins([('X5', 'STUCK', t0 + 0.1, t1, 'white'), ('O3', 'WIDE OPEN', W(50, 'wide') - 0.1, t1, 'gold')]))
+    shot('06-open', t0, t1, 'scr2-open', [(t0, so['p_corner_c'] - 0.2), (t0 + 0.2, so['p_corner_c'] - 0.2), (t1 - 0.3, so['shot_in'] + 0.3)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         [space(6.85, 1.25, t0 + 0.1, W(50, 'Catch') + 0.3, 0.95)],
+         [('X5', 'STUCK ON THE SCREEN', t0 + 0.1, t1, 'white'), ('O3', 'WIDE OPEN', W(50, 'wide') - 0.1, t1, 'gold')])
     item('caption', S(50), t1 + 0.1, text='NOBODY ROTATES', sub='open corner three')
     t0 = cut['sc-rot']
     cut['sc-choose'] = r3(S(52) - 0.2)
     t1 = cut['sc-choose']
-    add('08-rotate', t0, 'scr-drop', RM(t0, t1, [(t0, sd['p_corner'] - 0.3), (S(51) + 0.3, sd['p_corner'] - 0.1), (W(51, 'corner') + 0.3, sd['rotate'] + 0.85),
-                                                (W(51, 'other') - 0.2, sd['rotate'] + 0.95), (W(51, 'post') + 0.25, sd['choose'])]),
+    add('06-rotate', t0, 'scr2-drop', RM(t0, t1, FA([(t0, sd['p_corner'] - 0.3), (S(51) + 0.3, sd['p_corner'] - 0.1), (W(51, 'corner') + 0.3, sd['rotate'] + 0.85),
+                                                    (W(51, 'other') - 0.2, sd['rotate'] + 0.95), (W(51, 'post') + 0.25, sd['choose'])])),
         [key(t0, CAM_R), key(W(51, 'other') - 0.3, CAM_R), key(W(51, 'other') + 0.5, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(t0, t1) + passes('scr-drop', 0, sd['p_corner'] + 0.1, t0, t1)
+        markers(t0, t1) + passes('scr2-drop', 0, sd['p_corner'] + 0.1, t0, t1)
         + [route('X3', sd['rotate'], sd['rotate'] + 1.0, W(51, 'drop') - 0.2, t1, WHITE, True), space(5.05, 7.0, W(51, 'empty') - 0.3, t1, 0.9),
            route('O5', sd['flash'], sd['choose'] + 0.1, W(51, 'flashes') - 0.3, t1)],
         pins([('X3', 'DROPS TO THE CORNER', W(51, 'drop') - 0.1, W(51, 'empty') - 0.1, 'white'), ('O2', 'WING EMPTY', W(51, 'empty') - 0.1, t1, 'gold'),
@@ -638,7 +548,7 @@ def build(words, voice, music=None):
     t0 = cut['sc-choose']
     cut['sc-drop'] = r3(S(53) - 0.2)
     t1 = cut['sc-drop']
-    add('08-choose', t0, 'scr-drop', RM(t0, t1, [(t0, sd['choose'])]), [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.95), 'linear')],
+    add('06-choose', t0, 'scr2-drop', RM(t0, t1, [(t0, sd['choose'])]), [key(t0, CAM_MAIN), key(t1, push(CAM_MAIN, 0.95), 'linear')],
         markers(t0, t1) + [ring('X1', W(52, 'middle') - 0.1, t1, WHITE, 1.0, True),
                            cov('X1', 'O5', W(52, 'high') - 0.2, t1, GOLD), cov('X1', 'O2', W(52, 'shooter') - 0.3, t1, GOLD)],
         pins([('X1', 'TWO THREATS', W(52, 'middle') - 0.1, W(52, 'high') - 0.2, 'white'), ('O5', 'HIGH POST', W(52, 'high') - 0.1, t1, 'gold'),
@@ -647,34 +557,80 @@ def build(words, voice, music=None):
     t0 = cut['sc-drop']
     cut['sc-stay'] = r3(S(54) - 0.2)
     t1 = cut['sc-stay']
-    add('08-drop', t0, 'scr-drop', RM(t0, t1, [(t0, sd['choose'])] + run(t0 + 0.2, sd['choose'], sd['shot_in'] + 0.2,
-                                                                        fit_rate(t0 + 0.2, t1 - 0.2, sd['choose'], sd['shot_in'] + 0.2, 0.5, 1.0))),
-        [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(t0, t1) + [route('X1', sd['choose'], sd['choose'] + 0.6, t0 + 0.1, t1, WHITE, True)] + passes('scr-drop', sd['p_back'] - 0.1, 99, t0, t1, GOLD),
-        pins([('X1', 'PROTECTS THE HIGH POST', t0 + 0.1, W(53, 'pass') - 0.1, 'white'), ('O2', 'OPEN SHOT', W(53, 'pass') - 0.1, t1, 'gold')]))
+    shot('06-drop', t0, t1, 'scr2-drop', [(t0, sd['choose']), (t0 + 0.2, sd['choose']), (t1 - 0.2, sd['shot_in'] + 0.2)],
+         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [route('X1', sd['choose'], sd['choose'] + 0.6, t0 + 0.1, t1, WHITE, True)] + passes('scr2-drop', sd['p_back'] - 0.1, 99, t0, t1, GOLD),
+         [('X1', 'PROTECTS THE HIGH POST', t0 + 0.1, W(53, 'pass') - 0.1, 'white'), ('O2', 'OPEN SHOT', W(53, 'pass') - 0.1, t1, 'gold')])
     item('caption', S(53), t1 + 0.1, text='READ 1 · HE DROPS', sub='back to the wing: open shot')
     t0 = cut['sc-stay']
     cut['sc-sum'] = r3(S(55) - 0.2)
     t1 = cut['sc-sum']
-    add('08-stay', t0, 'scr-stay', RM(t0, t1, [(t0, st['choose'])] + run(t0 + 0.2, st['choose'], st['shot_in'] + 0.2,
-                                                                        fit_rate(t0 + 0.2, t1 - 0.2, st['choose'], st['shot_in'] + 0.2, 0.5, 1.0))),
-        [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-        markers(t0, t1) + [route('X1', st['choose'], st['choose'] + 0.7, t0 + 0.1, t1, WHITE, True)] + passes('scr-stay', st['p_hp2'] - 0.1, 99, t0, t1, GOLD),
-        pins([('X1', 'STAYS WITH THE SHOOTER', t0 + 0.1, W(54, 'hit') - 0.1, 'white'), ('O5', 'CATCH · FACE · SCORE', W(54, 'hit') - 0.1, t1, 'gold')]))
+    shot('06-stay', t0, t1, 'scr2-stay', [(t0, st['choose']), (t0 + 0.2, st['choose']), (t1 - 0.2, st['shot_in'] + 0.2)],
+         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [route('X1', st['choose'], st['choose'] + 0.7, t0 + 0.1, t1, WHITE, True)] + passes('scr2-stay', st['p_hp2'] - 0.1, 99, t0, t1, GOLD),
+         [('X1', 'STAYS WITH THE SHOOTER', t0 + 0.1, W(54, 'hit') - 0.1, 'white'), ('O5', 'CATCH · FACE · SCORE', W(54, 'hit') - 0.1, t1, 'gold')])
     item('caption', S(54), t1 + 0.1, text='READ 2 · HE STAYS', sub='hit the high post')
     t0 = cut['sc-sum']
-    cut['ch9'] = r3(S(28) - 1.0)
-    t1 = cut['ch9']
-    add('08-sum', t0, 'scr-drop', RM(t0, t1, [(t0, sd['choose'])]), [key(t0, CAM_PANEL), key(t1, push(CAM_PANEL, 0.97), 'linear')],
+    cut['ch7'] = r3(S(85) - 0.6)   # V7 §18: the card comes up just before the spoken title
+    t1 = cut['ch7']
+    add('06-sum', t0, 'scr2-drop', RM(t0, t1, [(t0, sd['choose'])]), [key(t0, CAM_PANEL), key(t1, push(CAM_PANEL, 0.97), 'linear')],
         markers(t0, t1) + [links(t0, t1), cov('X1', 'O5', t0 + 0.1, t1, GOLD), cov('X1', 'O2', t0 + 0.1, t1, GOLD), ring('X1', t0 + 0.1, t1, WHITE, 1.0)])
-    item('point', t0 + 0.1, t1 + 0.2, heading='Screen the low defender', items=[
+    item('point', t0 + 0.1, t1 + 0.2, heading='Screen the bottom defender', items=[
         {'text': 'Nobody rotates · corner three', 'at': r3(t0 + 0.3)},
         {'text': 'He drops · the wing shoots', 'at': r3(W(55, 'choose') - 0.1)},
         {'text': 'He stays · the high post scores', 'at': r3(W(55, 'Every') - 0.1)}])
 
-    # =============================================================================== CH9 BALL REVERSAL AND SKIP PASSES
-    t0 = cut['ch9']
-    item('chapter', t0, S(28) + 1.4, n=9, total=NCH, title='BALL REVERSAL AND SKIP PASSES', sub='the weak side is the thinnest')
+    # ===================================================================================== CH7 HIGH-POST OCCUPATION
+    t0 = cut['ch7']
+    item('chapter', t0, Ee(85) + 0.7, n=7, total=NCH, title='HIGH-POST OCCUPATION', sub='behind the top three')
+    h1 = m['c7v7-r1']
+    cut['c7reads'] = r3(S(73) - 0.2)
+    t1 = cut['c7reads']
+    add('07-flash', t0, 'c7v7-r1', RM(t0, t1, FA([(t0, 0.15)] + run(S(25) + 0.1, 0.15, h1['face'] + 0.15, fit_rate(S(25) + 0.1, W(25, 'Catch'), 0.15, h1['face'] + 0.15, 0.4, 0.8)))),
+        [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+        markers(t0, t1) + [links(t0, t1), band(['X2', 'X1', 'X3'], S(25), W(25, 'lines'), WHITE, 0.2), route('O5', h1['flash'], h1['p_hp'] + 0.5, S(25), t1),
+                           space(0.15, 5.2, W(25, 'between') - 0.2, t1, 0.8)] + passes('c7v7-r1', 0, 1.6, t0, t1, GOLD),
+        pins([('O5', 'BETWEEN THE LINES', W(25, 'between') - 0.1, W(25, 'Catch') - 0.1, 'gold'), ('O5', 'FACE THE RIM', W(25, 'Catch'), t1, 'gold')]))
+    t0 = cut['c7reads']
+    ga, gb_, gc = W(73, 'If') - 0.15, W(73, 'If', 1) - 0.15, W(73, 'If', 2) - 0.15
+    add('07-read0', t0, 'c7v7-r1', RM(t0, ga, [(t0, h1['face'] + 0.15)]), [key(t0, CAM_MAIN), key(ga, CAM_MAIN)],
+        markers(t0, ga) + [ring('X4', t0 + 0.2, ga, WHITE, 0.95, True), ring('X5', t0 + 0.3, ga, WHITE, 0.95, True)])
+    item('caption', S(73), ga, text='READ THE LOW DEFENDERS')
+    # owner point 7: the short corner is already occupied -> nobody else cuts there; the short corner holds, straight to the corner
+    shot('07-r1', ga, gb_, 'c7v7-r1', [(ga, h1['face'] + 0.15), (W(73, 'pass') - 0.1, h1['p_corner'] - 0.05), (gb_ - 0.1, h1['shot'] + 0.3)],
+         [key(ga, CAM_MAIN), key(W(73, 'pass') - 0.3, CAM_MAIN), key(W(73, 'pass') + 0.5, CAM_R), key(gb_, CAM_R)],
+         [ring('O4', W(73, 'short', 1) - 0.1, gb_, GOLD, 0.95)] + passes('c7v7-r1', h1['p_corner'] - 0.1, 99, ga, gb_, GOLD),
+         [('X5', 'STEPS UP', ga + 0.1, W(73, 'other') - 0.1, 'white'), ('X4', 'GUARDS THE SHORT CORNER', W(73, 'other') - 0.1, W(73, 'pass') - 0.1, 'white'),
+          ('O4', 'STAYS', W(73, 'stays') - 0.1, gb_, 'gold'), ('O3', 'OPEN CORNER', W(73, 'open') - 0.1, gb_, 'gold')])
+    h2 = m['c7-r2']
+    shot('07-r2', gb_, gc, 'c7-r2', [(gb_, h2['p_hp_c'] - 0.2), (gb_ + 0.05, h2['p_hp_c'] - 0.2), (gc - 0.05, h2['shot'] + 0.5)],
+         [key(gb_, CAM_MAIN), key(gc, CAM_MAIN)],
+         passes('c7-r2', h2['p_kick'] - 0.1, 99, gb_, gc, GOLD),
+         [('X3', 'SINKS', gb_ + 0.1, gc, 'white'), ('O2', 'SHOOTER', W(73, 'shooter') - 0.2, gc, 'gold')])
+    h3 = m['c7-r3']
+    cut['c7deny'] = r3(S(27) - 0.2)
+    t1 = cut['c7deny']
+    shot('07-r3', gc, t1, 'c7-r3', [(gc, h3['p_hp_c'] - 0.1), (gc + 0.05, h3['p_hp_c'] - 0.1), (t1 - 0.1, h3['shot_in'] + 0.3)],
+         [key(gc, CAM_MAIN), key(t1, CAM_MAIN)],
+         [space(0.25, 4.0, gc + 0.2, W(73, 'space') + 0.8, 0.8), route('O5', h3['attack'], h3['shot'], gc + 0.3, t1)],
+         [('O5', 'ATTACK THE SPACE', W(73, 'nobody') - 0.1, t1, 'gold'), ('X4', 'STAYS HOME', gc + 0.1, W(73, 'attack') - 0.1, 'white')])
+    item('caption', ga, gb_ - 0.05, text='ONE STEPS UP · THE SHORT CORNER STAYS', sub='straight to the open corner')
+    item('caption', gb_, gc - 0.05, text='WEAK SIDE SINKS', sub='find the shooter')
+    item('caption', gc, t1 + 0.1, text='NOBODY COMES', sub='attack the space')
+    t0 = cut['c7deny']
+    cut['ch8'] = r3(S(86) - 0.6)   # V7 §18: the card comes up just before the spoken title
+    t1 = cut['ch8']
+    dn = m['c7-deny']
+    shot('07-deny', t0, t1, 'c7-deny', [(t0, 0.2), (t0 + 0.3, 0.2), (t1 - 0.2, dn['shot_in'] + 0.3)],
+         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [route('X1', dn['drop'], dn['drop'] + 1.0, W(27, 'drops') - 0.3, t1, WHITE, True), ring('X1', W(27, 'top') - 0.1, t1, WHITE, 0.95, True),
+          space(-2.3, 8.55, W(27, 'perimeter') - 0.3, t1, 0.85)],
+         [('X1', 'DROPS', W(27, 'drops') - 0.1, t1, 'white'), ('O5', 'FLASH GONE', W(27, 'flash') - 0.1, t1, 'red'), ('O1', 'OPEN', W(27, 'perimeter') - 0.1, t1, 'gold')])
+    item('caption', S(27), t1 + 0.1, text='WATCH THE TOP DEFENDER', sub='his position decides the high post', tone='white')
+
+    # =============================================================================== CH8 BALL REVERSAL AND SKIP PASSES
+    t0 = cut['ch8']
+    item('chapter', t0, Ee(86) + 0.7, n=8, total=NCH, title='BALL REVERSAL AND SKIP PASSES', sub='the weak side is the thinnest')
     sk = m['c8-skip']
     cut['c8late'] = r3(S(29) - 0.2)
     t1 = cut['c8late']
@@ -691,8 +647,8 @@ def build(words, voice, music=None):
     item('caption', W(28, 'reversal'), W(28, 'Attack') - 0.1, text='REVERSAL OR SKIP', sub='the weak-side wing closes out a long way')
     item('caption', W(28, 'Attack'), t1 + 0.1, text='SHOOT · DRIVE · MOVE IT AGAIN')
     t0 = cut['c8late']
-    cut['ch10'] = r3(S(30) - 1.0)
-    t1 = cut['ch10']
+    cut['ch9'] = r3(S(87) - 0.6)   # V7 §18: the card comes up just before the spoken title
+    t1 = cut['ch9']
     lt = m['c8-late']
     p0 = lt['p_back_c'] + 0.2
     add('08-late', t0, 'c8-late', RM(t0, t1, [(t0, p0)] + run(t0 + 0.3, p0, lt['steal'] + 1.2, fit_rate(t0 + 0.3, t1 - 0.3, p0, lt['steal'] + 1.2, 0.5, 1.0))),
@@ -704,9 +660,9 @@ def build(words, voice, music=None):
     item('caption', S(29), W(29, 'late') - 0.1, text='LANE CLEAR · RECEIVER READY', sub='not every skip is a good pass', tone='white')
     item('badge', W(29, 'late') - 0.1, t1, text='LATE SKIP · TURNOVER', tone='red')
 
-    # ===================================================================================== CH10 COMMON MISTAKES
-    t0 = cut['ch10']
-    item('chapter', t0, S(30) + 1.3, n=10, total=NCH, title='COMMON MISTAKES', sub='incorrect versus correct')
+    # ===================================================================================== CH9 COMMON MISTAKES
+    t0 = cut['ch9']
+    item('chapter', t0, Ee(87) + 0.7, n=9, total=NCH, title='COMMON MISTAKES', sub='incorrect versus correct')
 
     def fix_word(k):
         """first word of the fix sentence (after the inserted pause)"""
@@ -715,15 +671,15 @@ def build(words, voice, music=None):
         return ws[max(gaps)[1]]['start']
 
     MIS = [
-        # line, mistake label, (play, p0, p1, ov-fn), fix label, (play, p0, p1)
-        (30, 'PASSING ONLY AROUND THE OUTSIDE', ('c3-bad', 1.0, 7.8), 'INSIDE OR BEHIND THE ZONE', ('c4-r1', m['c4-r1']['p_in'] - 0.9, m['c4-r1']['layup_in'] + 0.2)),
-        (31, 'EMPTY CORNERS', ('c3-bad', 3.0, 6.0), 'FILL THE CORNERS', ('c3-good', 1.8, m['c3-good']['p_corner_c'] + 1.0)),
-        (32, 'STANDING STILL INSIDE', ('c3-bad', 4.0, 7.0), 'SEAL · FLASH · DUCK IN', ('c5-baseline', m['c5-baseline']['choose'] + 0.4, m['c5-baseline']['p_post_c'] + 0.4)),
-        (33, 'SAME BASELINE SPOT', ('c9-congest', 1.2, m['c9-congest']['crowd'] + 0.5), 'ONE AT A TIME', ('c5-baseline', 1.0, m['c5-baseline']['choose'] + 0.6)),
-        (34, 'FORCING PASSES · CLOSED LANES', ('c9-forced', 0.4, m['c9-forced']['steal'] + 0.9), 'MOVE THE BALL · THE LANE OPENS', ('c6-c-reverse', m['c6-c-reverse']['p_back'] - 0.2, m['c6-c-reverse']['p_rev2_c'] + 0.4)),
-        (35, 'MOVING WITHOUT A THREAT', ('c9-nothreat', 0.4, 3.6), 'EVERY CUT MAKES A DEFENDER DECIDE', ('g3', 0.3, m['g3']['p_hp_c'] + 0.3)),
+        # line, mistake label, (play, p0, p1), fix label, (play, p0, p1)   -- V7: every fix is a V7 play
+        (30, 'PASSING ONLY AROUND THE OUTSIDE', ('c3-bad', 1.0, 7.8), 'INSIDE OR BEHIND THE ZONE', ('hl-high', m['hl-high']['p_hp'] - 0.3, m['hl-high']['layup_in'] + 0.2)),
+        (31, 'EMPTY CORNERS', ('c3-bad', 3.0, 6.0), 'FILL THE CORNERS', ('ov-base', m['ov-base']['p_wing'] - 0.2, m['ov-base']['p_corner_c'] + 0.7)),
+        (32, 'STANDING STILL INSIDE', ('c3-bad', 4.0, 7.0), 'SEAL · FLASH · DUCK IN', ('hl-low', 0.4, m['hl-low']['layup_in'] + 0.2)),
+        (33, 'SAME BASELINE SPOT', ('c9-congest', 1.2, m['c9-congest']['crowd'] + 0.5), 'ONE AT A TIME', ('c7v7-r1', m['c7v7-r1']['p_hp'], m['c7v7-r1']['p_corner_c'] + 0.4)),
+        (34, 'FORCING PASSES · CLOSED LANES', ('c9-forced', 0.4, m['c9-forced']['steal'] + 0.9), 'MOVE THE BALL · THE LANE OPENS', ('ov-flip', m['ov-flip']['p_hp'] - 0.2, m['ov-flip']['p_corner_c'] + 0.4)),
+        (35, 'MOVING WITHOUT A THREAT', ('c9-nothreat', 0.4, 3.6), 'EVERY CUT MAKES A DEFENDER DECIDE', ('g2v7', m['g2v7']['p_hp'] - 0.2, m['g2v7']['p_skip_c'] + 0.3)),
         (36, 'IGNORING THE WEAK SIDE', ('c8-late', m['c8-late']['p_back_c'] - 0.2, m['c8-late']['p_back_c'] + 2.3), 'LOOK THERE AFTER EVERY SHIFT', ('c8-skip', m['c8-skip']['p_back'] + 0.4, m['c8-skip']['p_skip_c'] + 0.6)),
-        (37, 'THE FIRST CONTESTED SHOT', ('c9-early', 0.3, m['c9-early']['rim'] + 0.3), 'ONE MORE PASS', ('c6-b-wing', m['c6-b-wing']['p_corner'] - 0.1, m['c6-b-wing']['shot_in'] - 0.1)),
+        (37, 'THE FIRST CONTESTED SHOT', ('c9-early', 0.3, m['c9-early']['rim'] + 0.3), 'ONE MORE PASS', ('ex2', m['ex2']['p_hp'] - 0.1, m['ex2']['shot_in'] - 0.1)),
     ]
     MIS_OV = {
         30: lambda a, b: passes('c3-bad', 0, 9, a, b, RED) + [ring('X4', a + 0.3, b, RED, 0.95), ring('X5', a + 0.3, b, RED, 0.95)],
@@ -736,17 +692,17 @@ def build(words, voice, music=None):
         37: lambda a, b: [ring('X3', a + 0.2, b, RED, 0.95)],
     }
     FIX_OV = {
-        30: lambda a, b: [dash('O3', 'O5', m['c4-r1']['p_in'], m['c4-r1']['p_in_c'], a, b, GOLD)],
-        31: lambda a, b: [ring('O3', a + 0.1, b, GOLD, 0.95), ring('O4', a + 0.1, b, GOLD, 0.95)],
-        32: lambda a, b: [ring('O5', a + 0.1, b, GOLD, 0.95)],
-        33: lambda a, b: [route('O4', m['c5-baseline']['cut'], m['c5-baseline']['choose'] + 0.6, a + 0.1, b)],
-        34: lambda a, b: passes('c6-c-reverse', m['c6-c-reverse']['p_back'] - 0.3, 99, a, b, GOLD),
-        35: lambda a, b: [route('O4', m['g3']['cut'], m['g3']['p_hp_c'] + 0.3, a + 0.1, b), route('O5', m['g3']['flash'], m['g3']['p_hp'], a + 0.1, b)],
+        30: lambda a, b: passes('hl-high', 0, 99, a, b, GOLD),
+        31: lambda a, b: [ring('O3', a + 0.1, b, GOLD, 0.95), space(6.85, 1.25, a + 0.1, b, 0.85)] + passes('ov-base', m['ov-base']['p_corner'] - 0.1, m['ov-base']['p_corner'] + 0.1, a, b, GOLD),
+        32: lambda a, b: [ring('O5', a + 0.1, b, GOLD, 0.95), route('O5', m['hl-low']['cut'], m['hl-low']['p_dump_c'], a + 0.1, b)],
+        33: lambda a, b: [ring('O4', a + 0.1, b, GOLD, 0.95)] + passes('c7v7-r1', m['c7v7-r1']['p_corner'] - 0.1, 99, a, b, GOLD),
+        34: lambda a, b: passes('ov-flip', 0, 99, a, b, GOLD),
+        35: lambda a, b: [route('O4', m['g2v7']['cut'], m['g2v7']['advantage'], a + 0.1, b)] + passes('g2v7', m['g2v7']['p_skip'] - 0.1, 99, a, b, GOLD),
         36: lambda a, b: passes('c8-skip', m['c8-skip']['p_skip'] - 0.1, m['c8-skip']['p_skip'] + 0.1, a, b, GOLD),
-        37: lambda a, b: passes('c6-b-wing', m['c6-b-wing']['p_extra'] - 0.1, 99, a, b, GOLD),
+        37: lambda a, b: passes('ex2', m['ex2']['p_hp'] - 0.1, 99, a, b, GOLD),
     }
     nxt = {k: (S(k + 1) - 0.2 if k < 37 else Ee(37) + 0.35) for k in range(30, 38)}
-    ct = cut['ch10']
+    ct = cut['ch9']
     for k, mlabel, (mp, m0, m1), flabel, (fp, f0, f1) in MIS:
         gf = r3(fix_word(k) - 0.15)
         t1 = r3(nxt[k])
@@ -755,71 +711,94 @@ def build(words, voice, music=None):
         add(f'09-m{k}', a, mp, RM(a, gf, [(a, m0)] + run(a + 0.1, m0, m1, rt)), [key(a, CAM_MAIN), key(gf, CAM_MAIN)],
             markers(a, gf) + MIS_OV[k](a, gf))
         item('verdict', a + 0.05, gf, kind='mistake', label=f'MISTAKE #{k - 29}', hold=1.4)
-        item('caption', a + 0.35, gf, text=mlabel, sub='incorrect', tone='red')   # V3: sub line kept (SYS-5: bold 700, same red)
+        item('caption', a + 0.35, gf, text=mlabel, sub='incorrect', tone='red')
         rt = fit_rate(gf + 0.1, t1 - 0.05, f0, f1, 0.5, 1.05)
         add(f'09-f{k}', gf, fp, RM(gf, t1, [(gf, f0)] + run(gf + 0.1, f0, f1, rt)), [key(gf, CAM_MAIN), key(t1, CAM_MAIN)],
             markers(gf, t1) + FIX_OV[k](gf, t1))
         item('verdict', gf + 0.05, t1, kind='correct', label='THE RIGHT WAY', hold=1.4)
         item('caption', gf + 0.35, t1 + (0.1 if k < 37 else -0.1), text=flabel, sub='correct', tone='gold')
         ct = t1
-    cut['ch11'] = r3(ct)
+    cut['ch10'] = r3(ct)
 
-    # ============================================================================= CH11 COMPLETE GAME SITUATIONS
-    t0 = cut['ch11']
-    item('chapter', t0, t0 + 2.0, n=11, total=NCH, title='COMPLETE GAME SITUATIONS', sub='game speed, then the key decisions')
-    G = [('g1', 38, 'POSSESSION 1', 'corner catch → interior finish'), ('g2', 39, 'POSSESSION 2', 'overload → weak-side reversal'),
-         ('g3', 40, 'POSSESSION 3', 'baseline cut + high-post flash')]
-    REPLAY = {
-        'g1': (m['g1']['p_corner'] - 0.3, m['g1']['layup_in'] + 0.3),
-        'g2': (m['g2']['p_back'] - 0.2, m['g2']['shot_in'] + 0.1),
-        'g3': (m['g3']['flash'] - 0.1, m['g3']['layup_in'] + 0.3),
-    }
-    LIVE = {'g1': m['g1']['p2'] - 0.4, 'g2': 1.0, 'g3': 0.0}
-    REP_OV = {
-        'g1': lambda a, b: [ring('X5', a + 0.4, b, WHITE, 0.95), ring('O5', a + 0.8, b, GOLD, 0.95), dash('O3', 'O5', m['g1']['p_in'], m['g1']['p_in_c'], a, b, GOLD)],
-        'g2': lambda a, b: [band(['O2', 'O3', 'O4'], a, a + 2.0, GOLD, 0.2), space(-5.05, 7.0, a + 1.5, b, 1.0)] + passes('g2', m['g2']['p_back'] - 0.1, 99, a, b, GOLD),
-        'g3': lambda a, b: [route('O4', m['g3']['cut'], m['g3']['p_base_c'], a + 0.2, b), route('O5', m['g3']['flash'], m['g3']['p_hp'] + 0.4, a + 0.2, b),
-                            ring('X5', a + 1.0, b, WHITE, 0.95, True), dash('O5', 'O4', m['g3']['p_base'], m['g3']['p_base_c'], a, b, GOLD)],
-    }
-    REP_PIN = {
-        'g1': lambda k, b: [('X5', 'PULLED OUT', W(k, 'pulls') - 0.1, b, 'white'), ('O5', 'INSIDE · LAYUP', W(k, 'inside') - 0.2, b, 'gold')],
-        'g2': lambda k, b: [('O1', 'REVERSAL', W(k, 'reversal') - 0.2, b, 'gold'), ('O5', 'OPEN SHOOTER', W(k, 'open') - 0.1, b, 'gold')],
-        'g3': lambda k, b: [('X5', 'STEPS UP', W(k, 'steps') - 0.2, b, 'white'), ('O4', 'SCORES BEHIND HIM', W(k, 'scores') - 0.2, b, 'gold')],
-    }
-    prev_end = Ee(37) + 0.35
-    for gid, k, lab, sub in G:
-        live0 = r3(prev_end)
-        rep0 = r3(S(k) - 0.35)
-        rep1 = r3(Ee(k) + 0.3) if gid != 'g3' else r3(S(41) - 0.35)
-        pl0 = LIVE[gid]
-        pl1 = min(PL[gid]['duration'] - 0.05, pl0 + (rep0 - live0 - 0.25))
-        add(f'10-{gid}-live', live0, gid, RM(live0, rep0, [(live0, pl0)] + run(live0 + 0.25, pl0, pl1, 1.0)), [key(live0, CAM_MAIN), key(rep0, CAM_MAIN)],
-            markers(live0, rep0) + [links(live0, rep0)])
-        item('badge', live0 + (2.1 if gid == 'g1' else 0.1), rep0, text=lab + ' · GAME SPEED', tone='white')
-        r0, r1 = REPLAY[gid]
-        rt = fit_rate(rep0 + 0.25, rep1 - 0.3, r0, r1, 0.4, 1.0)
-        cams = [key(rep0, CAM_R if gid == 'g1' else (CAM_MAIN if gid == 'g2' else CAM_BASE)), key(rep1, CAM_R if gid == 'g1' else (CAM_MAIN if gid == 'g2' else CAM_BASE))]
-        add(f'10-{gid}-replay', rep0, gid, RM(rep0, rep1, [(rep0, r0)] + run(rep0 + 0.25, r0, r1, rt)), cams,
-            markers(rep0, rep1) + [links(rep0, rep1)] + REP_OV[gid](rep0, rep1), pins(REP_PIN[gid](k, rep1)))
-        item('badge', rep0 + 0.05, rep1, text=lab + ' · REPLAY', tone='gold')
-        item('caption', rep0 + 0.3, rep1, text=lab, sub=sub)
-        prev_end = rep1
-    cut['summary'] = r3(S(41) - 0.35)
+    # ============================================================================= CH10 COMPLETE GAME SITUATIONS (V7)
+    t0 = cut['ch10']
+    item('chapter', t0, Ee(88) + 0.7, n=10, total=NCH, title='COMPLETE GAME SITUATIONS', sub='game speed, then the key decisions')
+    g1m, g2m, g3m = m['g1'], m['g2v7'], m['g3v7']
+    # possession 1 (kept): the corner catch pulls the low defender out, inside for the layup
+    cut['g2live'] = r3(Ee(38) + 0.3)
+    t1 = cut['g2live']
+    shot('10-g1', t0, t1, 'g1', [(t0, g1m['p_corner'] - 1.0), (W(38, 'pulls') + 0.3, g1m['p_corner_c'] + 0.2), (t1 - 0.1, g1m['layup_in'] + 0.2)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         [links(t0, t1), ring('X5', W(38, 'pulls') - 0.1, t1, WHITE, 0.95), ring('O5', W(38, 'inside') - 0.2, t1, GOLD, 0.95)]
+         + passes('g1', g1m['p_corner'] - 0.1, 99, t0, t1, GOLD),
+         [('X5', 'PULLED OUT', W(38, 'pulls') - 0.1, t1, 'white'), ('O5', 'INSIDE · LAYUP', W(38, 'inside') - 0.2, t1, 'gold')])
+    item('badge', t0 + 2.1, t1, text='POSSESSION 1', tone='gold')
+    item('caption', S(38) + 0.8, t1, text='POSSESSION 1', sub='corner catch → inside finish')
+    # possession 2 (owner point 9): live at game speed, then the replay names the exact moment of the advantage
+    t0 = cut['g2live']
+    cut['g2rep'] = r3(S(74) - 0.35)
+    t1 = cut['g2rep']
+    add('10-g2-live', t0, 'g2v7', RM(t0, t1, [(t0, 0.0)] + run(t0 + 0.25, 0.0, min(g2m['end'] - 0.05, t1 - t0 - 0.25), 1.0)), [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+        markers(t0, t1) + [links(t0, t1)])
+    item('badge', t0 + 0.1, t1, text='POSSESSION 2 · GAME SPEED', tone='white')
+    t0 = cut['g2rep']
+    cut['g3live'] = r3(Ee(75) + 0.3)
+    t1 = cut['g3live']
+    shot('10-g2-replay', t0, t1, 'g2v7', [(t0, 0.2), (W(74, 'goes') + 0.7, g2m['p_hp_c']), (W(74, 'cuts') + 0.5, g2m['cut'] + 0.45),
+                                         (W(74, 'close') + 0.5, g2m['collapse'] + 0.4), (S(75) + 0.4, g2m['advantage']), (W(75, 'skips') + 0.4, g2m['p_skip'] + 0.25),
+                                         (W(75, 'late') + 0.3, g2m['p_skip_c'] + 0.2), (W(75, 'scores') + 0.3, g2m['shot_in']), (t1, g2m['shot_in'] + 0.25)],
+         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [links(t0, S(75) + 0.6), route('O4', g2m['cut'], g2m['collapse'] + 0.3, W(74, 'cuts') - 0.2, t1), band(['X3', 'X4', 'X5'], W(74, 'close') - 0.3, W(75, 'late'), WHITE, 0.16),
+          space(5.05, 7.0, S(75) - 0.1, W(75, 'late') + 0.4, 1.0)] + passes('g2v7', 0, 99, t0, t1, GOLD),
+         [('O5', 'HIGH POST', W(74, 'high') - 0.1, W(74, 'cuts') - 0.1, 'gold'), ('O4', 'CUTS TO THE RIM', W(74, 'cuts') - 0.1, W(74, 'Both') - 0.1, 'gold'),
+          ('X3', 'CLOSES IN', W(74, 'close') - 0.2, W(75, 'skips') - 0.1, 'white'), ('O2', 'SKIP · LATE CLOSEOUT', W(75, 'skips') - 0.1, W(75, 'scores') - 0.1, 'gold'),
+          ('O2', 'SCORES', W(75, 'scores') - 0.1, t1, 'gold')])
+    item('badge', t0 + 0.05, t1, text='POSSESSION 2 · REPLAY', tone='gold')
+    item('caption', S(74) + 0.3, S(75) - 0.1, text='HIGH POST CATCH · LOW POST CUTS', sub='the bottom of the zone closes in')
+    item('caption', S(75), t1, text='THE ADVANTAGE', sub='skip to the weak-side wing')
+    # possession 3 (owner point 10): corners always filled, reversal, the low post crosses and screens the bottom defender,
+    # the corner runs the baseline into the new corner, the other inside player dives
+    t0 = cut['g3live']
+    cut['g3rep'] = r3(S(76) - 0.35)
+    t1 = cut['g3rep']
+    add('10-g3-live', t0, 'g3v7', RM(t0, t1, [(t0, 0.0)] + run(t0 + 0.2, 0.0, min(g3m['end'] - 0.05, t1 - t0 - 0.2), 1.0)), [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+        markers(t0, t1) + [links(t0, t1)])
+    item('badge', t0 + 0.1, t1, text='POSSESSION 3 · GAME SPEED', tone='white')
+    t0 = cut['g3rep']
+    cut['summary'] = r3(S(89) - 0.35)
+    t1 = cut['summary']
+    shot('10-g3-replay', t0, t1, 'g3v7', [(t0, 0.2), (W(76, 'filled') + 0.3, g3m['p_back_c'] - 0.3), (W(76, 'reverses') + 0.5, g3m['p_rev'] + 0.2),
+                                         (W(76, 'screens') + 0.4, g3m['screen'] - 0.1), (W(76, 'runs') + 0.4, g3m['p_corner'] - 0.05),
+                                         (W(77, 'Nobody') + 0.3, g3m['p_corner_c'] + 0.1), (W(77, 'Catch') + 0.2, g3m['shot'] - 0.1), (W(77, 'score') + 0.4, g3m['shot_in']),
+                                         (t1, g3m['shot_in'] + 0.5)],
+         [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         [space(6.85, 1.25, W(76, 'corners') - 0.2, W(76, 'reverses'), 0.85), space(-6.85, 1.25, W(76, 'reverses') - 0.2, W(77, 'Catch'), 0.9),
+          route('O4', g3m['p_rev'], g3m['screen'], W(76, 'crosses') - 0.2, t1), ring('X4', W(76, 'bottom') - 0.1, t1, WHITE, 0.95, True),
+          route('O3', g3m['p_rev'], g3m['p_corner_c'], W(76, 'runs') - 0.2, t1), route('O5', g3m['dive'], g3m['screen'], S(77) - 0.1, t1),
+          ring('X5', W(77, 'second') - 0.1, t1, WHITE, 0.95)] + passes('g3v7', 0, 99, t0, t1, GOLD),
+         [('O3', 'CORNER FILLED', W(76, 'corners') - 0.1, W(76, 'reverses') - 0.1, 'gold'), ('O4', 'CROSSES · SCREENS', W(76, 'crosses') - 0.1, W(77, 'Nobody') - 0.1, 'gold'),
+          ('O3', 'NEW CORNER', W(76, 'runs') - 0.1, W(77, 'Catch') - 0.1, 'gold'), ('O5', 'DIVES', S(77) + 0.1, W(77, 'Nobody') - 0.1, 'gold'),
+          ('O3', 'CATCH · SHOOT · SCORE', W(77, 'Catch') - 0.1, t1, 'gold')])
+    item('badge', t0 + 0.05, t1, text='POSSESSION 3 · REPLAY', tone='gold')
+    item('caption', S(76) + 0.3, W(76, 'ball') - 0.1, text='THE CORNERS STAY FILLED')
+    item('caption', W(76, 'ball'), S(77) - 0.1, text='REVERSE · CROSS · SCREEN · REFILL THE CORNER', tone='white')
+    item('caption', S(77), t1, text='NOBODY CAN REACH THE CORNER', sub='catch, shoot, score')
 
     # =========================================================================================== SUMMARY + END
     t0 = cut['summary']
     cut['outro'] = r3(Ee(42) + 0.6)
     t1 = cut['outro']
-    add('11-summary', t0, 'c1-shift', RM(t0, t1, [(t0, 0.6)] + run(t0 + 0.3, 0.6, min(c['end'] - 0.1, 0.6 + (t1 - t0 - 0.3) * 0.55), 0.55)),
+    add('11-summary', t0, 'ov-base', RM(t0, t1, [(t0, 0.0)] + run(t0 + 0.3, 0.0, min(ob['end'] - 0.1, (t1 - t0 - 0.3) * 0.5), 0.5)),
         [key(t0, CAM_SUM), key(t1, push(CAM_SUM, 0.97), 'linear')], markers(t0, t1) + [links(t0, t1, hull=True)])
     item('summary', t0 + 0.05, t1 + 0.4, heading='ATTACKING THE 3-2 ZONE', items=[
-        {'text': 'STRETCH THE LOW DEFENDERS', 'at': r3(W(41, 'Stretch') - 0.1)},
-        {'text': 'OCCUPY CORNERS AND BASELINE', 'at': r3(W(41, 'Occupy') - 0.1)},
-        {'text': 'CREATE MULTIPLE THREATS', 'at': r3(W(41, 'Create') - 0.1)},
-        {'text': 'MOVE BEHIND THE DEFENSE', 'at': r3(W(41, 'Move') - 0.1)},
-        {'text': 'READ THE ROTATIONS', 'at': r3(W(41, 'Read') - 0.1)},
-        {'text': 'ATTACK THE ADVANTAGE', 'at': r3(W(41, 'attack') - 0.1)}])
-    add('12-end', t1, 'c1-shift', RM(t1, END, [(t1, 0.0)]), [key(t1, CAM_MAIN), key(END, CAM_MAIN)])
+        {'text': 'OVERLOAD ONE SIDE', 'at': r3(W(78, 'Overload') - 0.1)},
+        {'text': 'ATTACK THE CORNERS', 'at': r3(W(78, 'Attack') - 0.1)},
+        {'text': 'OCCUPY THE HIGH AND LOW POST', 'at': r3(W(78, 'Occupy') - 0.1)},
+        {'text': 'CONNECT THE INSIDE PLAYERS', 'at': r3(W(78, 'connect') - 0.1)},
+        {'text': 'SCREEN THE BOTTOM DEFENDER', 'at': r3(W(78, 'Screen') - 0.1)},
+        {'text': 'SKIP WHEN THE ZONE COLLAPSES', 'at': r3(W(78, 'Skip') - 0.1)},
+        {'text': 'PUNISH EVERY ROTATION', 'at': r3(W(78, 'punish') - 0.1)}])
+    add('12-end', t1, 'ov-base', RM(t1, END, [(t1, 0.0)]), [key(t1, CAM_MAIN), key(END, CAM_MAIN)])
     item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME')
 
     # persistent layer

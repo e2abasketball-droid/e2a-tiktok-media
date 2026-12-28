@@ -106,9 +106,9 @@ def between(x):
 
 if __name__ == '__main__':
     X = ['X1', 'X2', 'X3', 'X4', 'X5']
-    CORRECT = ['e2al8-c1-shift', 'e2al8-c3-good', 'e2al8-c4-r1', 'e2al8-c4-r2', 'e2al8-c4-r3', 'e2al8-c5-baseline',
-               'e2al8-c6-a-short', 'e2al8-c6-b-wing', 'e2al8-c6-c-reverse', 'e2al8-c7-r1', 'e2al8-c7-r2', 'e2al8-c8-skip',
-               'e2al8-g1', 'e2al8-g2', 'e2al8-g3']
+    CORRECT = ['e2al8-c1-shift', 'e2al8-ov-base', 'e2al8-ov-flip', 'e2al8-ex1', 'e2al8-ex2', 'e2al8-hl-high', 'e2al8-hl-low',
+               'e2al8-hl-skip', 'e2al8-scr2-open', 'e2al8-scr2-drop', 'e2al8-scr2-stay', 'e2al8-c7v7-r1', 'e2al8-c7-r2', 'e2al8-c7-r3',
+               'e2al8-c8-skip', 'e2al8-g1', 'e2al8-g2v7', 'e2al8-g3v7']
     for pid in CORRECT:
         generic(pid)
     FT = (0.0, 5.8)
@@ -123,11 +123,56 @@ if __name__ == '__main__':
                                               ('weak low X5 at the rim', at_rim('X5', 2.1))])
     who('e2al8-c1-shift', 'p_lcorner_c', 1.2, [('left low X4 closes out the corner', on_ball('X4')), ('right low X5 slides across', near('X5', (-2.35, 1.9), 0.9)),
                                                 ('weak wing X3 drops to the rim', at_rim('X3', 2.1))])
-    # chapter 4: same corner rule, then each read follows what the defense really did
-    who('e2al8-c4-r1', 'p_corner_c', 0.25, [('low defender closing out the corner', on_ball('X5', 2.6))])
-    who('e2al8-c4-r3', 'shot', 0.0, [('nobody arrives: corner shooter has space', lambda P, b: (min(d(P[x], b) for x in X) > 1.6, f'{min(d(P[x], b) for x in X):.2f} m'))])
-    # high post: step-up variation punished behind, deny variation leaves the perimeter
-    who('e2al8-c7-r1', 'p_hp_c', 0.3, [('right low X5 steps up to the high post', on_ball('X5', 1.8))])
+    # ---------------------------------------------------------------- V7 (owner brief 28 Dec): the audit questions
+    OVERLOAD = lambda side: lambda P, b: (
+        all(near(k, (side * x, y), 1.3)(P, b)[0] for k, (x, y) in {'O5': (0.25, 6.2), 'O4': (2.95, 2.4), 'O3': (6.85, 1.25)}.items()),
+        'high post, low post and corner on one side')
+    who('e2al8-ov-base', 'p_corner_c', 0.9, [('overload: high post + strong low post + strong corner', OVERLOAD(1)),
+                                             ('the strong corner pulls a low defender out', on_ball('X5', 2.6))])
+    who('e2al8-ov-flip', 'p_corner_c', 0.3, [('overload rebuilt on the left (low post crossed, corner refilled)', OVERLOAD(-1))])
+
+    def still(pid, k, m0, m1, lim=0.3):
+        pl = load(pid)
+        a, b_ = pos(pl, k, pl['marks'][m0]), pos(pl, k, pl['marks'][m1])
+        ck(pid, f'{k} holds his spot {m0} -> {m1}', d(a, b_) <= lim, f'{d(a, b_):.2f} m')
+    # corners example 1: the post holds during the drive, X4 helps between ball and rim, the post is free, the weak 45 is alone
+    still('e2al8-ex1', 'O4', 'drive', 'p_post')
+    who('e2al8-ex1', 'p_post', 0.0, [('X4 helps on the drive (between ball and rim)', between('X4'))])
+    # corners example 2: the wing defender in the corner, X1 between two threats
+    who('e2al8-ex2', 'p_hp_c', 0.0, [('wing defender X3 in the corner', near('X3', (6.1, 2.05), 0.8)), ('X1 is the nearest defender to the high post AND the 45',
+        lambda P, b: (min(P, key=lambda x: d(P[x], P['O5']) if x[0] == 'X' else 99) == 'X1', 'X1 nearest to O5'))])
+    # chapter 7 fix: the short corner stays in the short corner, X4 has to cover him
+    still('e2al8-c7v7-r1', 'O4', 'p_hp', 'p_corner_c')
+    who('e2al8-c7v7-r1', 'p_corner_c', 0.0, [('X4 covers the short corner + rim', near('X4', (2.4, 1.5), 0.6)), ('X5 stepped up', near('X5', (0.35, 4.1), 1.0))])
+    # high-low: the low defender steps up / the help leaves the rim, the other big punishes
+    who('e2al8-hl-high', 'p_hl_c', 0.0, [('X5 stepped up to the high post', near('X5', (0.75, 4.3), 0.6))])
+    # skip: both low defenders and the weak wing close inside at the release
+    for pid, wk in (('e2al8-hl-skip', 'X2'), ('e2al8-g2v7', 'X3')):
+        who(pid, 'p_skip', 0.0, [('the bottom closes on the cutter', lambda P, b: (d(P['X4'], P['O4']) < 1.9 and d(P['X5'], P['O4']) < 1.9, 'X4/X5 near O4')),
+                                 (f'the weak wing {wk} has sunk (>= 3.5 m from the weak 45)',
+                                  lambda P, b, wk=wk: (min(d(P[wk], P[o]) for o in ('O1', 'O2')) >= 3.5, f'{min(d(P[wk], P[o]) for o in ("O1", "O2")):.2f} m'))])
+    # possession 3: the ball-side corner is occupied at every pass release (owner: corners stay filled)
+    pl = load('e2al8-g3v7')
+    for e in pl['ball']:
+        if e['type'] != 'pass':
+            continue
+        t = e['t0']
+        b = pos(pl, e['from'], t)
+        side = 1 if b[0] >= 0 else -1
+        occ = min(d(pos(pl, o, t), (side * 6.85, 1.25)) for o in ['O1', 'O2', 'O3', 'O4', 'O5'])
+        running = pl['marks']['rebuild'] <= t <= pl['marks']['p_corner_c']
+        ck('e2al8-g3v7', f'ball-side corner filled at the pass {e["from"]}->{e["to"]} {t:.1f}s' + (' (rebuild: runner on the way)' if running else ''),
+           occ <= 1.5 or running, f'{occ:.2f} m')
+    # spacing: no two attackers closer than 2.0 m at any pass release in the V7 plays (one defender cannot guard two)
+    for pid in [p for p in CORRECT if p.split('-')[1] in ('ov', 'ex1', 'ex2', 'hl', 'scr2', 'c7v7', 'g2v7', 'g3v7')]:
+        pl = load(pid)
+        for e in pl['ball']:
+            if e['type'] != 'pass':
+                continue
+            t = e['t0']
+            os_ = ['O1', 'O2', 'O3', 'O4', 'O5']
+            dm = min(d(pos(pl, a, t), pos(pl, b_, t)) for i, a in enumerate(os_) for b_ in os_[i + 1:])
+            ck(pid, f'spacing at the pass {e["from"]}->{e["to"]} {t:.1f}s (>= 2.0 m)', dm >= 2.0, f'{dm:.2f} m')
     # mistakes must really show the mistake
     for pid, mk in (('e2al8-c8-late', 'steal'), ('e2al8-c9-forced', 'steal')):
         pl = load(pid)

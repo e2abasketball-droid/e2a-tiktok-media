@@ -36,161 +36,6 @@
    "end": 9.238
   }
  },
- "e2al8-c3-good": {
-  "title": "E2AL-008 ch3: balanced alignment (gaps, corner, short corner, middle)",
-  "duration": 6.807,
-  "marks": {
-   "start": 0.0,
-   "p1": 1.0,
-   "p1_c": 1.668,
-   "p_corner": 2.768,
-   "p_corner_c": 3.807,
-   "three": 4.707,
-   "end": 6.807
-  }
- },
- "e2al8-c4-r1": {
-  "title": "E2AL-008 ch4 read 1: low defender closes out, baseline drive, inside pass",
-  "duration": 5.839,
-  "marks": {
-   "start": 0.0,
-   "p_corner": 0.7,
-   "p_corner_c": 1.494,
-   "others": 1.0,
-   "fake": 1.544,
-   "drive": 1.944,
-   "p_in": 3.221,
-   "p_in_c": 3.641,
-   "layup": 4.239,
-   "layup_in": 4.639,
-   "gather": 3.641,
-   "end": 5.839
-  },
-  "read": 1
- },
- "e2al8-c4-r2": {
-  "title": "E2AL-008 ch4 read 2: wing defender rotates down, extra pass, reversal",
-  "duration": 6.364,
-  "marks": {
-   "start": 0.0,
-   "p_corner": 0.7,
-   "p_corner_c": 1.494,
-   "rotate": 0.85,
-   "p_extra": 2.494,
-   "p_extra_c": 3.292,
-   "p_rev": 3.692,
-   "p_rev_c": 4.564,
-   "end": 6.364
-  },
-  "read": 2
- },
- "e2al8-c4-r3": {
-  "title": "E2AL-008 ch4 read 3: nobody arrives in time, corner three",
-  "duration": 4.264,
-  "marks": {
-   "start": 0.0,
-   "p_corner": 0.7,
-   "p_corner_c": 1.494,
-   "late": 1.694,
-   "shot": 1.994,
-   "shot_in": 3.064,
-   "end": 4.264
-  },
-  "read": 3
- },
- "e2al8-c5-baseline": {
-  "title": "E2AL-008 ch5: baseline cut to the short corner, post seal between the lows",
-  "duration": 8.119,
-  "marks": {
-   "start": 0.0,
-   "p_wing": 0.8,
-   "p_wing_c": 1.536,
-   "cut": 0.95,
-   "choose": 2.73,
-   "p_post": 4.704,
-   "p_post_c": 5.457,
-   "layup": 6.519,
-   "layup_in": 6.919,
-   "gather": 5.921,
-   "end": 8.119
-  }
- },
- "e2al8-c6-a-short": {
-  "title": "E2AL-008 ch6 A: low defender takes the corner, short corner open",
-  "duration": 6.738,
-  "marks": {
-   "start": 0.0,
-   "p_wing": 0.6,
-   "p_wing_c": 1.336,
-   "overload": 1.636,
-   "p_corner": 2.336,
-   "p_corner_c": 3.13,
-   "p_sc": 3.58,
-   "p_sc_c": 4.068,
-   "shot": 4.618,
-   "shot_in": 5.538,
-   "end": 6.738
-  },
-  "read": "short"
- },
- "e2al8-c6-b-wing": {
-  "title": "E2AL-008 ch6 B: wing defender helps down, wing open",
-  "duration": 7.198,
-  "marks": {
-   "start": 0.0,
-   "p_wing": 0.6,
-   "p_wing_c": 1.336,
-   "overload": 1.636,
-   "p_corner": 2.336,
-   "p_corner_c": 3.13,
-   "p_extra": 3.63,
-   "p_extra_c": 4.428,
-   "shot": 4.928,
-   "shot_in": 5.998,
-   "end": 7.198
-  },
-  "read": "wing"
- },
- "e2al8-c6-c-reverse": {
-  "title": "E2AL-008 ch6 C: the defense adjusts well, reverse the ball",
-  "duration": 9.1,
-  "marks": {
-   "start": 0.0,
-   "p_wing": 0.6,
-   "p_wing_c": 1.336,
-   "overload": 1.636,
-   "p_corner": 2.336,
-   "p_corner_c": 3.13,
-   "adjusted": 3.93,
-   "p_back": 4.33,
-   "p_back_c": 5.128,
-   "p_rev1": 5.478,
-   "p_rev1_c": 6.326,
-   "p_rev2": 6.676,
-   "p_rev2_c": 7.3,
-   "end": 9.1
-  },
-  "read": "reverse"
- },
- "e2al8-c7-r1": {
-  "title": "E2AL-008 ch7 read 1: low defender steps up, baseline behind him",
-  "duration": 6.333,
-  "marks": {
-   "start": 0.0,
-   "flash": 0.4,
-   "p_hp": 1.384,
-   "p_hp_c": 2.011,
-   "face": 2.211,
-   "stepup": 1.384,
-   "p_base": 2.691,
-   "p_base_c": 3.405,
-   "layup": 4.733,
-   "layup_in": 5.133,
-   "gather": 4.135,
-   "end": 6.333
-  },
-  "read": "baseline"
- },
  "e2al8-c7-r2": {
   "title": "E2AL-008 ch7 read 2: wing sinks to dig, find the shooter",
   "duration": 6.093,
@@ -347,140 +192,264 @@
    "end": 9.723
   }
  },
- "e2al8-g2": {
-  "title": "E2AL-008 possession 2: overload, reversal, weak-side shot",
-  "duration": 9.411,
+ "e2al8-ov-base": {
+  "title": "E2AL-008 V7: the overload (high post, low post, corner, strong 45, weak 45)",
+  "duration": 9.164,
   "marks": {
    "start": 0.0,
-   "p_wing": 0.6,
-   "p_wing_c": 1.336,
-   "p_corner": 2.336,
-   "p_corner_c": 3.13,
-   "shift": 3.63,
-   "p_back": 3.68,
-   "p_back_c": 4.478,
-   "p_rev1": 4.828,
-   "p_rev1_c": 5.724,
-   "p_rev2": 6.074,
-   "p_rev2_c": 6.641,
-   "shot": 7.141,
-   "shot_in": 8.211,
-   "end": 9.411
+   "p_hp": 1.0,
+   "p_hp_c": 1.78,
+   "p_wing": 2.78,
+   "p_wing_c": 3.472,
+   "p_corner": 4.572,
+   "p_corner_c": 5.366,
+   "threats": 6.266,
+   "p_back": 6.966,
+   "p_back_c": 7.764,
+   "end": 9.164
   }
  },
- "e2al8-g3": {
-  "title": "E2AL-008 possession 3: baseline cut + high-post flash, step-up punished",
-  "duration": 6.556,
+ "e2al8-ov-flip": {
+  "title": "E2AL-008 V7: re-overload after the ball changes sides",
+  "duration": 7.534,
   "marks": {
    "start": 0.0,
-   "flash": 0.5,
-   "cut": 0.9,
-   "p_hp": 1.484,
-   "p_hp_c": 2.111,
-   "stepup": 1.784,
-   "p_base": 2.811,
-   "p_base_c": 3.524,
-   "layup": 4.956,
-   "layup_in": 5.356,
-   "gather": 4.358,
-   "end": 6.556
+   "p_hp": 0.6,
+   "p_hp_c": 1.38,
+   "rebuild": 1.28,
+   "p_rev": 2.38,
+   "p_rev_c": 3.117,
+   "p_corner": 5.14,
+   "p_corner_c": 5.934,
+   "rebuilt": 6.534,
+   "end": 7.534
   }
  },
- "e2al8-hp-stay": {
-  "title": "E2AL-008 V4: high-post catch, outside players to the corners, the lows stay home: corner open",
-  "duration": 7.952,
+ "e2al8-ex1": {
+  "title": "E2AL-008 V7 corners example 1: baseline drive, post holds, help, post pivots, weak-side three",
+  "duration": 8.257,
   "marks": {
    "start": 0.0,
-   "flash": 0.4,
-   "p_hp": 1.544,
-   "p_hp_c": 2.109,
-   "drift": 2.009,
-   "corners": 3.886,
-   "choose": 3.486,
-   "p_corner": 4.236,
-   "p_corner_c": 5.232,
-   "shot": 5.682,
-   "shot_in": 6.752,
-   "end": 7.952
-  },
-  "read": "stay"
+   "p_corner": 0.6,
+   "p_corner_c": 1.394,
+   "drive": 2.051,
+   "help": 2.251,
+   "holds": 2.151,
+   "p_post": 3.177,
+   "p_post_c": 3.597,
+   "pivot": 3.697,
+   "collapse": 4.097,
+   "p_weak": 4.447,
+   "p_weak_c": 5.567,
+   "shot": 5.987,
+   "shot_in": 7.057,
+   "end": 8.257
+  }
  },
- "e2al8-hp-out": {
-  "title": "E2AL-008 V4: high-post catch, a low defender leaves for the corner: the paint opens",
-  "duration": 8.021,
+ "e2al8-ex2": {
+  "title": "E2AL-008 V7 corners example 2: wing defender to the corner, high post filled, high-low, kick-out three",
+  "duration": 6.714,
   "marks": {
    "start": 0.0,
-   "flash": 0.4,
-   "p_hp": 1.544,
-   "p_hp_c": 2.109,
-   "drift": 2.009,
-   "corners": 3.886,
-   "choose": 3.486,
-   "out": 3.286,
-   "drive": 3.836,
-   "layup": 6.421,
-   "layup_in": 6.821,
-   "gather": 5.823,
-   "end": 8.021
-  },
-  "read": "out"
+   "p_corner": 0.6,
+   "p_corner_c": 1.394,
+   "rotate": 0.8,
+   "fill": 1.623,
+   "p_hp": 1.944,
+   "p_hp_c": 2.818,
+   "choose": 2.918,
+   "p_out": 3.468,
+   "p_out_c": 4.024,
+   "shot": 4.444,
+   "shot_in": 5.514,
+   "end": 6.714
+  }
  },
- "e2al8-scr-open": {
-  "title": "E2AL-008 V4: screen on the low defender, nobody rotates: open corner three",
-  "duration": 5.244,
+ "e2al8-hl-high": {
+  "title": "E2AL-008 V7 high-low: high post catches, low defender steps up, low post behind him",
+  "duration": 6.139,
   "marks": {
    "start": 0.0,
-   "screen": 1.376,
-   "screen_off": 3.3,
-   "p_corner": 1.726,
-   "p_corner_c": 2.524,
-   "screen_hit": 2.326,
-   "shot": 2.974,
-   "shot_in": 4.044,
-   "end": 5.244
+   "p_hp": 0.6,
+   "p_hp_c": 1.38,
+   "face": 1.53,
+   "stepup": 1.68,
+   "p_hl": 2.33,
+   "p_hl_c": 3.33,
+   "layup": 4.539,
+   "layup_in": 4.939,
+   "gather": 3.941,
+   "end": 6.139
+  }
+ },
+ "e2al8-hl-low": {
+  "title": "E2AL-008 V7 high-low: low post catches, high post cuts to the open space",
+  "duration": 5.001,
+  "marks": {
+   "start": 0.0,
+   "p_post": 0.6,
+   "p_post_c": 1.302,
+   "help": 0.85,
+   "cut": 1.402,
+   "p_dump": 2.218,
+   "p_dump_c": 2.803,
+   "layup": 3.401,
+   "layup_in": 3.801,
+   "gather": 2.803,
+   "end": 5.001
+  }
+ },
+ "e2al8-hl-skip": {
+  "title": "E2AL-008 V7 high-low: no shot, no inside pass, skip to the weak 45, attack the closeout",
+  "duration": 7.543,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 0.6,
+   "p_hp_c": 1.38,
+   "cut": 1.43,
+   "collapse": 2.13,
+   "advantage": 2.66,
+   "p_skip": 2.71,
+   "p_skip_c": 3.53,
+   "fake": 3.58,
+   "attack": 4.03,
+   "shot": 5.423,
+   "shot_in": 6.343,
+   "end": 7.543
+  }
+ },
+ "e2al8-g2v7": {
+  "title": "E2AL-008 V7 possession 2: high-post entry, cut, the bottom closes, skip, weak-side three",
+  "duration": 6.2,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 0.6,
+   "p_hp_c": 1.38,
+   "cut": 1.43,
+   "collapse": 2.13,
+   "advantage": 2.66,
+   "p_skip": 2.71,
+   "p_skip_c": 3.53,
+   "shot": 3.93,
+   "shot_in": 5.0,
+   "end": 6.2
+  }
+ },
+ "e2al8-scr2-open": {
+  "title": "E2AL-008 V7 screen: the low defender is held, the runner catches in the corner: three",
+  "duration": 7.83,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 0.5,
+   "p_hp_c": 1.28,
+   "run": 1.38,
+   "p_wing": 2.18,
+   "p_wing_c": 2.872,
+   "screen": 4.016,
+   "screen_off": 7.072,
+   "p_corner": 4.316,
+   "p_corner_c": 5.11,
+   "screen_hit": 4.936,
+   "shot": 5.56,
+   "shot_in": 6.63,
+   "end": 7.83
   },
   "read": "open"
  },
- "e2al8-scr-drop": {
-  "title": "E2AL-008 V4: X3 drops to the corner, X1 protects the high post: back to the wing",
-  "duration": 7.413,
+ "e2al8-scr2-drop": {
+  "title": "E2AL-008 V7 screen read 2: X3 drops to the corner, X1 protects the high post: back to the wing",
+  "duration": 9.63,
   "marks": {
    "start": 0.0,
-   "screen": 1.376,
-   "screen_off": 3.3,
-   "p_corner": 1.726,
-   "p_corner_c": 2.524,
-   "screen_hit": 2.326,
-   "rotate": 1.776,
-   "flash": 2.076,
-   "choose": 3.443,
-   "p_back": 3.743,
-   "p_back_c": 4.693,
-   "shot": 5.143,
-   "shot_in": 6.213,
-   "end": 7.413
+   "p_hp": 0.5,
+   "p_hp_c": 1.28,
+   "run": 1.38,
+   "p_wing": 2.18,
+   "p_wing_c": 2.872,
+   "screen": 4.016,
+   "screen_off": 7.072,
+   "p_corner": 4.316,
+   "p_corner_c": 5.11,
+   "screen_hit": 4.936,
+   "rotate": 4.366,
+   "flash": 4.616,
+   "choose": 5.66,
+   "p_back": 5.96,
+   "p_back_c": 6.91,
+   "shot": 7.36,
+   "shot_in": 8.43,
+   "end": 9.63
   },
   "read": "drop"
  },
- "e2al8-scr-stay": {
-  "title": "E2AL-008 V4: X3 drops to the corner, X1 stays with the shooter: the high post is open",
-  "duration": 7.413,
+ "e2al8-scr2-stay": {
+  "title": "E2AL-008 V7 screen read 2: X3 drops to the corner, X1 stays with the shooter: high post open",
+  "duration": 9.63,
   "marks": {
    "start": 0.0,
-   "screen": 1.376,
-   "screen_off": 3.3,
-   "p_corner": 1.726,
-   "p_corner_c": 2.524,
-   "screen_hit": 2.326,
-   "rotate": 1.776,
-   "flash": 2.076,
-   "choose": 3.443,
-   "p_hp2": 3.743,
-   "p_hp2_c": 4.743,
-   "shot": 5.293,
-   "shot_in": 6.213,
-   "end": 7.413
+   "p_hp": 0.5,
+   "p_hp_c": 1.28,
+   "run": 1.38,
+   "p_wing": 2.18,
+   "p_wing_c": 2.872,
+   "screen": 4.016,
+   "screen_off": 7.072,
+   "p_corner": 4.316,
+   "p_corner_c": 5.11,
+   "screen_hit": 4.936,
+   "rotate": 4.366,
+   "flash": 4.616,
+   "choose": 5.66,
+   "p_hp2": 5.96,
+   "p_hp2_c": 6.96,
+   "shot": 7.51,
+   "shot_in": 8.43,
+   "end": 9.63
   },
   "read": "stay"
+ },
+ "e2al8-c7v7-r1": {
+  "title": "E2AL-008 V7 ch7 read 1: low defender steps up, short corner holds, open corner three",
+  "duration": 6.521,
+  "marks": {
+   "start": 0.0,
+   "flash": 0.4,
+   "p_hp": 1.384,
+   "p_hp_c": 2.011,
+   "face": 2.211,
+   "stepup": 1.384,
+   "holds": 2.211,
+   "p_corner": 2.711,
+   "p_corner_c": 3.831,
+   "shot": 4.251,
+   "shot_in": 5.321,
+   "end": 6.521
+  },
+  "read": "corner"
+ },
+ "e2al8-g3v7": {
+  "title": "E2AL-008 V7 possession 3: corners filled, rebuild, screen on the low defender, corner three",
+  "duration": 11.322,
+  "marks": {
+   "start": 0.0,
+   "p_corner1": 0.6,
+   "p_corner1_c": 1.394,
+   "p_back": 2.294,
+   "p_back_c": 3.092,
+   "p_hp": 3.992,
+   "p_hp_c": 4.772,
+   "rebuild": 4.322,
+   "p_rev": 5.672,
+   "p_rev_c": 6.409,
+   "screen": 7.508,
+   "screen_off": 10.609,
+   "dive": 6.509,
+   "p_corner": 7.808,
+   "p_corner_c": 8.602,
+   "screen_hit": 8.428,
+   "shot": 9.052,
+   "shot_in": 10.122,
+   "end": 11.322
+  }
  }
 }
