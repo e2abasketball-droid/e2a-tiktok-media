@@ -284,7 +284,7 @@ def build(words, voice, music=None):
     item('badge', tm + 0.05, t1, text='OPTIONAL TRAP')
     item('caption', W(3, 'push'), W(3, 'take') - 0.1, text='PUSH IT WIDE')
     item('caption', W(3, 'take'), tm, text='NO EASY PASS')
-    item('caption', tm + 0.1, t1 + 0.1, text='THE TRAP IS AN OPTION', sub='on top of the base defense', tone='white')
+    item('caption', tm + 0.1, t1 + 0.1, text='THE TRAP IS AN OPTION', tone='white')   # V8: no sub (reading time must end at the cut)
     t0 = cut['c2w']
     cut['c2s'] = c(5)
     t1 = cut['c2s']
