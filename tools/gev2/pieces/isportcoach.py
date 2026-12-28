@@ -246,12 +246,11 @@ class Film:
         T1 = self.fit(self.body([c['screener']], [5.0, catch, 5.48], ball=True), t1cam[0], t1cam[1], t1cam[2], (0.22, 0.22, 0.3, 0.26), rest=0.35)
         tail = self.slice(cam_tac, t_enter - t_tac, t_enter - t_tac + n2f)
         last = tail[-1]['rig']
-        stay = T.moves(last, [(0.2, d, T1)], d, push=0.0)
+        stay = T.moves(last, [(0.2, d - n2f, T1)], d - n2f, push=0.0)
         K = [[0, F], [d + n2f, F + 0.003]]
         self.add('enter', t_t1, K, tail + [dict(k, at=round(k['at'] + n2f, 4)) for k in stay[1:]], 'iscTraining', 'world shift: the training zone grows out of the roller\'s feet, the arena and the other nine go with it; same body, same kit, same pose',
                  [{'ids': [c['screener']], 't0': F, 't1': F}], hide=others, front=self.front(c['screener'], F, n2), role='hero', judge=False, allow=['replay', 'line', 'angle', 'flight', 'speed', 'contact'],
                  again='the frozen moment of the analysis, in the training zone')
-        self.shots[-1]['duration'] = round(d + n2f, 4)
         self.title('tech', t_enter + n2f + 0.1, t_t1 - 0.05)
 
         # ---- 6 TECHNIQUE (training zone, only the roller and the ball)
@@ -270,7 +269,7 @@ class Film:
         K = [[0, 5.28], [d, round(5.28 + d * S.get('feet_speed', 0.26), 4)]]
         f2 = S['cams']['t2']
         T2 = self.fit([[*R_foot, 0.0], [*L_foot, 0.0], [R_foot[0], R_foot[1], 0.7], [L_foot[0], L_foot[1], 0.7]] + self.body([c['screener']], [5.6])[:4], f2[0], f2[1], f2[2], (0.16, 0.16, 0.3, 0.28), rest=0.4)
-        fl = [{'painter': 'pivotFoot', 'args': {'id': c['screener'], 'from': 5.52, 'to': 6.08, 'limit': 0.12}, 'clip': [round(clip_at(K, 5.52), 3), round(d, 3)], 'in': 0.2, 'out': 0.2},
+        fl = [{'painter': 'pivotFoot', 'args': {'id': c['screener'], 'from': 5.52, 'to': 5.9, 'limit': 0.12}, 'clip': [round(clip_at(K, 5.52), 3), round(d, 3)], 'in': 0.2, 'out': 0.2},
               {'painter': 'facing', 'args': {'keys': face, 'len': 1.3, 'color': '#03465F', 'width': 0.05}, 'clip': [round(clip_at(K, 5.62), 3), round(d, 3)], 'in': 0.25, 'out': 0.2}]
         self.add('t2', t_t3, K, T.moves(T2, [], d, push=0.004), 'iscTraining', 'ORIENTA: the right foot lands and is the pivot (orange ring); the left foot steps and turns the chest to the cutter (arrow)',
                  [{'ids': [c['screener']], 't0': 5.28, 't1': K[-1][1]}], hide=others, floor=fl, role='hero', judge=False, allow=['replay', 'speed', 'contact', 'line', 'angle'], again='the footwork after the catch, close')
@@ -281,7 +280,7 @@ class Film:
         f3 = S['cams']['t3']
         T3 = self.fit(self.body([c['screener']], [5.85, 6.0, P1], ball=True), f3[0], f3[1], f3[2], (0.12, 0.12, 0.3, 0.27), rest=0.35)
         K = [[0, 5.82], [min(d - 0.4, (P1 - 5.82) / 0.3), P1], [d + n3 / FPS, P1 + 0.002]]
-        fl = [{'painter': 'pivotFoot', 'args': {'id': c['screener'], 'from': 5.52, 'to': 6.08, 'limit': 0.12}, 'clip': [0.0, round(clip_at(K, 6.0), 3)], 'in': 0.0, 'out': 0.25},
+        fl = [{'painter': 'pivotFoot', 'args': {'id': c['screener'], 'from': 5.52, 'to': 5.9, 'limit': 0.12}, 'clip': [0.0, round(clip_at(K, 5.94), 3)], 'in': 0.0, 'out': 0.25},
               {'painter': 'facing', 'args': {'keys': face, 'len': 1.3, 'color': '#03465F', 'width': 0.05}, 'clip': [0.0, round(clip_at(K, 6.05), 3)], 'in': 0.0, 'out': 0.25},
               {'painter': 'pass', 'args': {'a': c['screener'], 'b': tgt, 'color': '#E25E00', 'width': 0.05, 'dash': [0.26, 0.2], 'draw': 0.45}, 'clip': [round(clip_at(K, 6.0), 3), round(d + n3 / FPS, 3)], 'in': 0.2, 'out': 0.0}]
         cam3 = T.moves(T3, [], d + n3 / FPS, push=0.003)
@@ -303,7 +302,6 @@ class Film:
         self.add('back', t_replay, K, tail3 + [dict(k, at=round(k['at'] + n3f, 4)) for k in go[1:]], 'iscMatch', 'world shift back: the house grows out of the roller, the pass beats the rotation, lay-up, net: one uncut shot',
                  [{'ids': [c['screener'], c['cutter'], c['big']], 't0': P1, 't1': b.make}], front=self.front(c['screener'], P1, n3), floor=fl, judge=False,
                  allow=['line', 'angle', 'flight', 'replay', 'contact'], again='back in the game, from the frozen pass on')
-        self.shots[-1]['duration'] = round(d + n3f, 4)
         if clip_at(K, b.make) > d - 0.3:
             raise SystemExit(f'back: the ball goes in at clip {clip_at(K, b.make):.2f}, the shot ends at {d:.2f}')
 
