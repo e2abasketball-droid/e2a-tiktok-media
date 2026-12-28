@@ -96,8 +96,9 @@ def read_need(txt):
 
 
 # ---------------------------------------------------------------------------------------------------------- the edit
-def build(words, voice, music=None):
-    SC = json.load(open(os.path.join(D, 'script.json')))
+def build(words, voice, music=None, script='script.json'):
+    SC = json.load(open(os.path.join(D, script)))
+    V9 = SC.get('version') == 'V9'
     KEYS = SC['keys']                                   # V6: every script line has a key (mk_script.py)
     L = {KEYS[k]: [w for w in words if w['line'] == k] for k in range(len(SC['lines']))}
     NEXT = {KEYS[k]: KEYS[k + 1] for k in range(len(KEYS) - 1)}
@@ -196,8 +197,10 @@ def build(words, voice, music=None):
     # =========================================================================================== 00 INTRO
     t0, t1 = 0.0, cut['ch1']
     gH = W('intro', 'How')
-    clip('00-intro', t0, t1, 'pos1', [(t0, 0.0), (t1, 7.2)], [key(0, CAM_INTRO), key(gH - 0.3, CAM_PANEL), key(t1, push(CAM_PANEL, 0.97), 'linear')],
-         markers(gH - 0.5, t1) + calls('pos1'), maxv=0.72)
+    # V9 (owner 28 Dec): the first example (0:00-0:35) is kept exactly as in V8: frozen V8 plays
+    P_IN, P_UN = ('v8-pos1', 'v8-base-rot') if V9 else ('pos1', 'base-rot')
+    clip('00-intro', t0, t1, P_IN, [(t0, 0.0), (t1, 7.2)], [key(0, CAM_INTRO), key(gH - 0.3, CAM_PANEL), key(t1, push(CAM_PANEL, 0.97), 'linear')],
+         markers(gH - 0.5, t1) + calls(P_IN), maxv=0.72)
     item('intro', 0, gH - 0.1, kicker='E2A LEARN  ·  DEFENSE  ·  MAN-TO-MAN DEFENSE', title=['HELP DEFENSE', '& DEFENSIVE ROTATIONS'],
          sub='How five defenders protect the basket, stop penetration and recover together.', code='E2AL-009')
     item('point', gH + 0.05, t1 + 0.2, heading='Five defenders, one defense', items=[
@@ -218,9 +221,9 @@ def build(words, voice, music=None):
 
     t0, t1 = r3(S('unit') - 0.2), cut['ch2']
     gL = W('unit2', 'low')
-    clip('01-unit', t0, t1, 'base-rot', [(t0, 0.0), (gL - 1.0, 0.0), (gL + 0.2, 1.05), (W('unit2', 'talk') + 0.4, 3.0), (W('unit2', 'Five'), 3.9), (t1, 5.2)],
+    clip('01-unit', t0, t1, P_UN, [(t0, 0.0), (gL - 1.0, 0.0), (gL + 0.2, 1.05), (W('unit2', 'talk') + 0.4, 3.0), (W('unit2', 'Five'), 3.9), (t1, 5.2)],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-         std('base-rot', t0, t1) + calls('base-rot') + [ring('X2', W('unit', 'Pressure') - 0.1, gL - 0.3, GOLD, 1.0, True),
+         std(P_UN, t0, t1) + calls(P_UN) + [ring('X2', W('unit', 'Pressure') - 0.1, gL - 0.3, GOLD, 1.0, True),
                                                        ring('X1', W('unit', 'One') - 0.1, gL - 0.3, GOLD, 0.95), ring('X5', W('unit', 'One') - 0.1, gL - 0.3, GOLD, 0.95),
                                                        band(['X3', 'X4'], W('unit', 'help') - 0.1, gL - 0.3, WHITE, 0.2), space(0.0, 1.575, W('unit', 'protects'), gL - 0.3, 1.1),
                                                        ring('X4', gL - 0.1, W('unit2', 'others') - 0.1, GOLD, 1.0, True), band(DEF, W('unit2', 'Five'), t1, GOLD, 0.14)],
@@ -335,13 +338,15 @@ def build(words, voice, music=None):
     item('caption', S('late'), t1, text='LOW MAN TOO LATE → THE DRIVER IS AT THE RIM', tone='red')
     t0, t1 = r3(S('lateok') - 0.2), cut['ch5']
     clip('04-lateok', t0, t1, 'mid-low', [(t0, 0.6), (W('lateok', 'steps') + 0.1, 1.2), (W('lateok', 'restricted') + 0.3, 2.15), (W('lateok', 'drops') + 0.3, 2.4),
-                                          (W('lateok', 'rotation') + 0.2, 3.6), (t1, 4.6)],
+                                          (W('lateok', 'rotation') + 0.2, 3.6), (t1, 4.9 if V9 else 4.6)],
          [key(t0, CAM_BALL), key(W('lateok', 'drops') - 0.3, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + calls('mid-low') + passes('mid-low', t0, t1) + [ring('X4', W('lateok', 'low') - 0.1, t1, GOLD, 1.05, True),
                                                                             route('X4', 0.9, 2.1, W('lateok', 'low') - 0.2, t1, GOLD, True),
                                                                             space(0.0, 1.575, W('lateok', 'restricted') - 0.2, W('lateok', 'drops'), 1.25, WHITE),
-                                                                            route('X3', 1.2, 2.2, W('lateok', 'drops') - 0.3, t1, GOLD, True)],
-         [pin('X4', 'STEPS UP EARLY', W('lateok', 'steps') - 0.1, W('lateok', 'drops') - 0.1, 'gold'), pin('X3', 'DROPS BEHIND HIM', W('lateok', 'drops'), t1, 'gold')])
+                                                                            route('X3', 1.2, 2.2, W('lateok', 'drops') - 0.3, t1, GOLD, True)]
+         + ([route('X2', 1.5, 4.6, W('lateok', 'drops'), t1, GOLD, True)] if V9 else []),
+         [pin('X4', 'STEPS UP EARLY', W('lateok', 'steps') - 0.1, W('lateok', 'drops') - 0.1, 'gold'), pin('X3', 'DROPS BEHIND HIM', W('lateok', 'drops'), t1, 'gold')]
+         + ([pin('X2', 'LEAVES THE DRIVER · READS THE PASS', W('lateok', 'drops') + 0.2, W('lateok', 'rotation') + 0.2, 'gold')] if V9 else []))
     item('badge', S('lateok') - 0.1, t1, text='CORRECT')
     item('caption', S('lateok'), t1, text='READ IT EARLY → MEET IT BEFORE THE RESTRICTED AREA')
 
@@ -453,7 +458,7 @@ def build(words, voice, music=None):
          markers(t0, t1) + [ring('X4', W('x1', 'low') - 0.1, W('x1', 'two'), GOLD, 1.0), ring('O3', W('x1', 'two') - 0.1, t1, RED, 0.95), ring('O4', W('x1', 'two') - 0.1, t1, RED, 0.95),
                             ring('X3', W('x1', 'one'), t1, GOLD, 1.0, True)],
          [pin('O3', 'SHOOTER', W('x1', 'shooters'), t1, 'red'), pin('O4', 'SHOOTER', W('x1', 'shooters') + 0.1, t1, 'red'), pin('X3', 'BETWEEN TWO', W('x1', 'between'), t1, 'gold')])
-    t0, t1 = r3(S('x2') - 0.2), r3(S('x4') - 0.2)
+    t0, t1 = r3(S('x2') - 0.2), r3(S('x3b' if V9 else 'x4') - 0.2)
     gX, gB = W('x2', 'Xout'), W('x3', 'beaten')
     clip('08-xout', t0, t1, 'xout', [(t0, 2.1), (gX + 0.3, 2.5), (W('x2', 'stays') + 0.2, 2.85), (W('x2', 'corner') + 0.3, 3.9), (gB, 3.95),
                                       (W('x3', 'wing') + 0.3, 5.0), (W('x3', 'home') + 0.2, 5.6), (t1, 6.3)], [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
@@ -467,6 +472,31 @@ def build(words, voice, music=None):
     item('point', W('x2', 'low') - 0.1, t1 + 0.2, side='left', heading='The X-out', items=[
         {'text': 'Low man: stops the drive, stays', 'at': r3(W('x2', 'low') - 0.1)}, {'text': 'High defender: to the corner', 'at': r3(W('x2', 'high') - 0.1)},
         {'text': 'Beaten defender: to the open wing', 'at': r3(gB - 0.1)}, {'text': 'Top defender: stays home', 'at': r3(W('x3', 'top') - 0.1), 'tone': 'white'}])
+    if V9:
+        # V9 (owner 28 Dec): the two outside receptions. Read 1 = pass to the WING: the helper takes the wing, the beaten
+        # defender sprints to the corner. Read 2 = pass to the CORNER: the helper takes the corner, the beaten defender the wing.
+        t0, t1 = r3(S('x3b') - 0.2), r3(W('x3b', 'If', 1) - 0.25)
+        gw, gc = W('x3b', 'wing'), W('x3b', 'corner')
+        kb = M['xout-b']
+        clip('08-read-wing', t0, t1, 'xout-b', [(t0, 2.2), (gw - 0.2, kb['kick'] - 0.1), (gc + 0.3, kb['kick_c'] + 0.9), (t1, DUR['xout-b'])],
+             [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
+             markers(t0, t1) + passes('xout-b', t0, t1, GOLD) + calls('xout-b', skip=('BALL!',)) +
+             [ring('O3', gw - 0.3, t1, GOLD, 1.0, True), route('X3', kb['rotate'], kb['kick_c'] + 0.6, gw - 0.1, t1, GOLD, True),
+              route('X2', 1.6, DUR['xout-b'] - 0.4, gw + 0.2, t1, GOLD, True), ring('X2', W('x3b', 'original') - 0.1, t1, GOLD, 1.0)],
+             [pin('X3', 'HELPER → WING', gw, t1, 'gold'), pin('X2', 'BEATEN → CORNER', W('x3b', 'sprint') - 0.1, t1, 'gold')])
+        item('name', t0 + 0.1, W('x3b', 'original') - 0.1, text='READ 1', sub='Pass to the wing', kicker='X-OUT')
+        item('caption', W('x3b', 'original') - 0.1, t1, text='PASS TO THE WING → BEATEN DEFENDER SPRINTS TO THE CORNER', sub='the helper takes the wing')
+        t0, t1 = r3(W('x3b', 'If', 1) - 0.25), r3(S('x4') - 0.2)
+        g2, gr = W('x3b', 'corner', 1), W('x3b', 'recovers')
+        ka = M['xout']
+        clip('08-read-corner', t0, t1, 'xout', [(t0, ka['kick'] - 0.5), (g2 + 0.2, ka['kick_c'] - 0.1), (gr + 0.4, ka['kick_c'] + 1.0), (t1, ka['swing'] - 0.05)],
+             [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
+             markers(t0, t1) + passes('xout', t0, t1, GOLD, t_hi=ka['kick'] + 0.1) + calls('xout', skip=('BALL!',)) +
+             [ring('O4', g2 - 0.3, t1, GOLD, 1.0, True), route('X3', ka['rotate'], ka['kick_c'] + 0.5, g2 - 0.2, t1, GOLD, True),
+              route('X2', 2.2, ka['swing'], g2, t1, GOLD, True), ring('X2', gr - 0.2, t1, GOLD, 1.0)],
+             [pin('X3', 'HELPER → CORNER', g2 - 0.1, t1, 'gold'), pin('X2', 'BEATEN → WING', gr - 0.1, t1, 'gold')])
+        item('name', t0 + 0.1, gr - 0.2, text='READ 2', sub='Pass to the corner', kicker='X-OUT')
+        item('caption', gr - 0.2, t1, text='PASS TO THE CORNER → BEATEN DEFENDER RECOVERS TO THE WING', sub='the helper takes the corner')
     t0, t1 = r3(S('x4') - 0.2), r3(S('xvar') - 0.2)
     clip('08-call', t0, t1, 'xout', [(t0, 2.0), (t1, 6.6)], [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
          markers(t0, t1) + calls('xout', 1.6) + passes('xout', t0, t1) + [ring('X3', W('x4', 'call') - 0.1, t1, GOLD, 0.95), ring('X2', W('x4', 'controlled') - 0.1, t1, GOLD, 0.95)],
@@ -511,12 +541,25 @@ def build(words, voice, music=None):
         {'text': 'Shooter: tight, high hand', 'at': r3(S('c3'))}, {'text': 'Driver: give space', 'at': r3(W('c3', 'driver') - 0.1)},
         {'text': 'Take away his strong hand', 'at': r3(W('c3', 'take') - 0.1), 'tone': 'white'}])
     t0, t1 = r3(S('c4') - 0.2), r3(S('c5') - 0.2)
-    clip('09-bad', t0, t1, 'close-bad', [(t0, 1.3), (W('c4', 'control') + 0.2, 2.1), (W('c4', 'drives') + 0.3, 2.8), (W('c4', 'next'), 3.9), (t1, 6.6)],
-         [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
-         markers(t0, t1) + passes('close-bad', t0, t1, GOLD) + [ring('X3', S('c4'), W('c4', 'next'), RED, 1.0), ring('O3', W('c4', 'next'), t1, GOLD, 1.0, True)],
-         [pin('X3', 'OUT OF CONTROL', S('c4') + 0.1, W('c4', 'next') - 0.1, 'red'), pin('O3', 'OPEN', W('c4', 'open') - 0.1, t1, 'gold')])
-    item('badge', S('c4') - 0.1, t1, text='MISTAKE', tone='red')
-    item('caption', S('c4'), t1, text='OUT OF CONTROL → BEATEN · NEXT PASS OPEN', tone='red')
+    if V9:      # V9 (owner 28 Dec): out of control -> beaten -> no help from the 45-degree defender -> free lane -> made layup
+        kc = M['close-bad']
+        gN, gE = W('c4', 'Nobody'), W('c4', 'Easy')
+        clip('09-bad', t0, t1, 'close-bad', [(t0, 1.3), (W('c4', 'control') + 0.2, 2.1), (W('c4', 'drives') + 0.3, 3.0), (gN + 0.1, kc['gather'] - 0.2),
+                                             (gE + 0.1, kc['layup']), (t1, min(DUR['close-bad'], kc['layup_in'] + 0.6))],
+             [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
+             markers(t0, t1) + passes('close-bad', t0, t1, GOLD) + [ring('X3', S('c4'), gN, RED, 1.0), ring('X1', gN - 0.1, t1, RED, 1.0),
+                                                                    route('O4', kc['drive'], kc['layup'], W('c4', 'drives') - 0.1, t1, GOLD),
+                                                                    space(0.0, 1.575, gE - 0.2, t1, 1.25, RED)],
+             [pin('X3', 'OUT OF CONTROL', S('c4') + 0.1, gN - 0.1, 'red'), pin('X1', 'NO HELP', gN, t1, 'red'), pin('O4', 'LAYUP', gE, t1, 'gold')])
+        item('badge', S('c4') - 0.1, t1, text='MISTAKE', tone='red')
+        item('caption', S('c4'), t1, text='OUT OF CONTROL → BEATEN · NO HELP → LAYUP', tone='red')
+    else:
+        clip('09-bad', t0, t1, 'close-bad', [(t0, 1.3), (W('c4', 'control') + 0.2, 2.1), (W('c4', 'drives') + 0.3, 2.8), (W('c4', 'next'), 3.9), (t1, 6.6)],
+             [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
+             markers(t0, t1) + passes('close-bad', t0, t1, GOLD) + [ring('X3', S('c4'), W('c4', 'next'), RED, 1.0), ring('O3', W('c4', 'next'), t1, GOLD, 1.0, True)],
+             [pin('X3', 'OUT OF CONTROL', S('c4') + 0.1, W('c4', 'next') - 0.1, 'red'), pin('O3', 'OPEN', W('c4', 'open') - 0.1, t1, 'gold')])
+        item('badge', S('c4') - 0.1, t1, text='MISTAKE', tone='red')
+        item('caption', S('c4'), t1, text='OUT OF CONTROL → BEATEN · NEXT PASS OPEN', tone='red')
     t0, t1 = r3(S('c5') - 0.2), cut['ch10']
     clip('09-good', t0, t1, 'close-good', [(t0, 1.0), (W('c5', 'easy') + 0.2, 2.3), (W('c5', 'passes') + 0.2, 3.35), (W('c5', 'jump') + 0.4, 4.3), (t1, 4.8)],
          [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
@@ -528,7 +571,7 @@ def build(words, voice, music=None):
     card(10, 'Incorrect → correct')
     #     line corr-word  bad            key  label                        good          pg   fix                          rings          cam
     MI = [('e1', 'nearest', 'm-norecover', 3.4, 'NO STUNT · HELPS AND STAYS', 'mid-low', 0.9, 'STUNT, RECOVER · THE LOW MAN HELPS', ['X1'], CAM_MAIN),
-          ('e2', 'See', 'm-ballwatch', 3.2, 'WATCHING ONLY THE BALL', 'm-ballwatch-ok', 0.6, 'SEE BALL AND MAN', ['X4'], CAM_MAIN),
+          ('e2', 'See', 'm-ballwatch', 4.3 if V9 else 3.2, 'WATCHING ONLY THE BALL', 'm-ballwatch-ok', 0.6, 'SEE BALL AND MAN', ['X4'], CAM_MAIN),
           ('e3', 'Keep', 'm-drift', 3.2, 'LOSING YOUR MAN', 'm-drift-ok', 0.9, 'KEEP HIM IN YOUR VISION', ['X3'], CAM_MAIN),
           ('e4', 'Stay', 'm-cornerhelp', 3.8, 'HELPING OFF A SHOOTER', 'base-rot', 0.9, 'STAY HOME', ['X5'], CAM_BALL),
           ('e5', 'low', 'mid-late', 3.45, 'LOW MAN HELPS TOO LATE', 'mid-low', 0.8, 'THE LOW MAN STOPS THE BALL EARLY', ['X4'], CAM_BALL),
@@ -612,14 +655,18 @@ def build(words, voice, music=None):
     item('badge', S('p3slow') - 0.1, t1, text='REPLAY · ANALYSIS')
     # summary: seven principles
     cut['summary'] = r3(S('sum') - 0.2)
-    cut['outro'] = r3(W('outro', 'More') - 0.4)
+    cut['outro'] = r3(W('outro', 'E2A') - 0.06 - 0.40 + 0.07) if V9 else r3(W('outro', 'More') - 0.4)   # V9: card = voice onset - 0.40 s
     t0, t1 = cut['summary'], cut['outro']
     clip('11-summary', t0, t1, 'pos1', [(t0, 1.4), (t1, 7.6)], [key(t0, CAM_SUM), key(t1, push(CAM_SUM, 0.97), 'linear')], std('pos1', t0, t1), maxv=0.6)
     item('summary', t0 + 0.05, t1 + 0.4, heading='SEVEN PRINCIPLES', items=[
         {'text': 'SEE THE BALL AND YOUR MAN', 'at': r3(W('sum', 'See') - 0.1)}, {'text': 'PROTECT THE BASKET', 'at': r3(W('sum', 'Protect') - 0.1)},
         {'text': 'STUNT, THEN RECOVER', 'at': r3(W('sum', 'Stunt') - 0.1)}, {'text': 'THE LOW MAN HELPS', 'at': r3(W('sum', 'low') - 0.1)},
         {'text': 'ROTATE TOGETHER', 'at': r3(W('sum', 'Rotate') - 0.1)}, {'text': 'COMMUNICATE', 'at': r3(W('sum', 'Communicate') - 0.1)},
-        {'text': 'RECOVER UNDER CONTROL', 'at': r3(W('sum', 'Recover') - 0.1)}])
+        # V9 (owner 28 Dec): 'recover' is said twice ("Stunt, then recover" and "Recover under control"): the 7th principle
+        # lights on its OWN phrase (2nd occurrence, followed by "under control"), never on the first one
+        {'text': 'RECOVER UNDER CONTROL', 'at': r3(W('sum', 'Recover', 1) - 0.1)}])
+    _at = [x['at'] for x in learn[-1]['items']]
+    assert _at == sorted(_at) and len(set(_at)) == 7, ('seven principles must light one by one, in order', _at)
     clip('12-end', t1, END, 'pos1', [(t1, 7.6), (END, 7.6001)], [key(t1, CAM_MAIN), key(END, CAM_MAIN)])
     item('outro', t1, END, line1='E2A LEARN', line2='MORE THAN A GAME')
 
@@ -663,8 +710,9 @@ if __name__ == '__main__':
     ap.add_argument('--music')
     ap.add_argument('--out', required=True)
     ap.add_argument('--meta')
+    ap.add_argument('--script', default='script.json')
     a = ap.parse_args()
-    props, meta = build(json.load(open(a.words)), a.voice, a.music)
+    props, meta = build(json.load(open(a.words)), a.voice, a.music, a.script)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(props, open(a.out, 'w'))
     if a.meta:
