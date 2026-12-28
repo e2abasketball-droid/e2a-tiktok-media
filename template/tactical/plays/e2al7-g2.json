@@ -2707,7 +2707,8 @@
    "player": "O1",
    "from": 2.356,
    "to": 4.197,
-   "dribble": true
+   "dribble": true,
+   "hand": 1
   },
   {
    "type": "hold",
