@@ -37,3 +37,6 @@ template/public/triangle/
 template/public/veer/
 template/public/twirl/
 template/public/xout/
+
+# E2A Padel Studio: the logo of the client and the rendered/voice files stay out of the public repo
+template/public/padel/brand/

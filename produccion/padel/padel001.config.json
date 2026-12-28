@@ -1,0 +1,44 @@
+{
+  "id": "PADEL_001",
+  "status": "private prototype for a client, not published; the client is not named here because this repository is public",
+  "language": "es",
+  "outputs": {
+    "social": {
+      "size": "1080x1920",
+      "fps": 30,
+      "seconds": 44.6
+    },
+    "educational": {
+      "size": "1920x1080",
+      "fps": 30,
+      "seconds": 50.4
+    },
+    "folder": "project files, private"
+  },
+  "narrator_override": true,
+  "override_owner_message": "Owner brief 2026-12-28 19:12Z: professional, natural, energetic voice in Spanish. Owner decision card 2026-12-28 20:14Z (basketball prototype of the same client): 'Voz nativa española (Jaime)'. Exception to Nathaniel for the prototypes of this client only.",
+  "voice": {
+    "name": "Jaime",
+    "voice_id": "yUBiFsgmyIvzo44axZ87",
+    "model": "eleven_v4",
+    "takes": 1,
+    "credits": 332,
+    "edit": "one take, cut only between sentences so that each sentence lands on its action (owner brief: adapt the pauses to the real animation); never stretched"
+  },
+  "ball_bounce_sfx_override": true,
+  "ball_bounce_override_owner_message": "Owner brief 2026-12-28 19:12Z asks for realistic ball bounce, racket impact, glass and footsteps in this video. The no-bounce rule stays in force for every other E2A video.",
+  "music": {
+    "source": "ElevenLabs eleven_music_v2_5, generated for this film",
+    "credits": 450
+  },
+  "sfx": {
+    "source": "ElevenLabs sound effects generated for this film + E2A Sound Design Library",
+    "credits": 86
+  },
+  "loudness": {
+    "integrated_lufs": -14,
+    "true_peak_max_dbtp": -1
+  },
+  "reference": "client clip used only to understand the pattern of the point; no picture, sound, graphic or cut of it is reused",
+  "rules_note": "court and serve follow the FIP rules as commonly published (20 x 10 m, service lines 6.95 m from the net, net 0.88 m in the middle, glass 3 m, serve after a bounce, struck at or below the waist, both feet behind the line, crossed). The FIP site was not reachable from the production container: not live-verified."
+}
