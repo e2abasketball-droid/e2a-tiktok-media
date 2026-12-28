@@ -484,8 +484,8 @@ def build(words, voice, music=None, script='script.json'):
              [ring('O3', gw - 0.3, t1, GOLD, 1.0, True), route('X3', kb['rotate'], kb['kick_c'] + 0.6, gw - 0.1, t1, GOLD, True),
               route('X2', 1.6, DUR['xout-b'] - 0.4, gw + 0.2, t1, GOLD, True), ring('X2', W('x3b', 'original') - 0.1, t1, GOLD, 1.0)],
              [pin('X3', 'HELPER → WING', gw, t1, 'gold'), pin('X2', 'BEATEN → CORNER', W('x3b', 'sprint') - 0.1, t1, 'gold')])
-        item('name', t0 + 0.1, W('x3b', 'original') - 0.1, text='READ 1', sub='Pass to the wing', kicker='X-OUT')
-        item('caption', W('x3b', 'original') - 0.1, t1, text='PASS TO THE WING → BEATEN DEFENDER SPRINTS TO THE CORNER', sub='the helper takes the wing')
+        item('name', t0 + 0.1, gw - 0.1, text='READ 1', sub='Pass to the wing', kicker='X-OUT')
+        item('caption', gw - 0.1, t1, text='WING PASS → BEATEN DEFENDER TO THE CORNER', sub='helper takes the wing')
         t0, t1 = r3(W('x3b', 'If', 1) - 0.25), r3(S('x4') - 0.2)
         g2, gr = W('x3b', 'corner', 1), W('x3b', 'recovers')
         ka = M['xout']
@@ -495,8 +495,8 @@ def build(words, voice, music=None, script='script.json'):
              [ring('O4', g2 - 0.3, t1, GOLD, 1.0, True), route('X3', ka['rotate'], ka['kick_c'] + 0.5, g2 - 0.2, t1, GOLD, True),
               route('X2', 2.2, ka['swing'], g2, t1, GOLD, True), ring('X2', gr - 0.2, t1, GOLD, 1.0)],
              [pin('X3', 'HELPER → CORNER', g2 - 0.1, t1, 'gold'), pin('X2', 'BEATEN → WING', gr - 0.1, t1, 'gold')])
-        item('name', t0 + 0.1, gr - 0.2, text='READ 2', sub='Pass to the corner', kicker='X-OUT')
-        item('caption', gr - 0.2, t1, text='PASS TO THE CORNER → BEATEN DEFENDER RECOVERS TO THE WING', sub='the helper takes the corner')
+        item('name', t0 + 0.1, g2, text='READ 2', sub='Pass to the corner', kicker='X-OUT')
+        item('caption', g2, t1, text='CORNER PASS → BEATEN DEFENDER TO THE WING', sub='helper takes the corner')
     t0, t1 = r3(S('x4') - 0.2), r3(S('xvar') - 0.2)
     clip('08-call', t0, t1, 'xout', [(t0, 2.0), (t1, 6.6)], [key(t0, CAM_WEAK), key(t1, CAM_WEAK)],
          markers(t0, t1) + calls('xout', 1.6) + passes('xout', t0, t1) + [ring('X3', W('x4', 'call') - 0.1, t1, GOLD, 0.95), ring('X2', W('x4', 'controlled') - 0.1, t1, GOLD, 0.95)],
@@ -571,7 +571,7 @@ def build(words, voice, music=None, script='script.json'):
     card(10, 'Incorrect → correct')
     #     line corr-word  bad            key  label                        good          pg   fix                          rings          cam
     MI = [('e1', 'nearest', 'm-norecover', 3.4, 'NO STUNT · HELPS AND STAYS', 'mid-low', 0.9, 'STUNT, RECOVER · THE LOW MAN HELPS', ['X1'], CAM_MAIN),
-          ('e2', 'See', 'm-ballwatch', 4.3 if V9 else 3.2, 'WATCHING ONLY THE BALL', 'm-ballwatch-ok', 0.6, 'SEE BALL AND MAN', ['X4'], CAM_MAIN),
+          ('e2', 'See', 'm-ballwatch', 4.8 if V9 else 3.2, 'WATCHING ONLY THE BALL', 'm-ballwatch-ok', 0.6, 'SEE BALL AND MAN', ['X4'], CAM_MAIN),
           ('e3', 'Keep', 'm-drift', 3.2, 'LOSING YOUR MAN', 'm-drift-ok', 0.9, 'KEEP HIM IN YOUR VISION', ['X3'], CAM_MAIN),
           ('e4', 'Stay', 'm-cornerhelp', 3.8, 'HELPING OFF A SHOOTER', 'base-rot', 0.9, 'STAY HOME', ['X5'], CAM_BALL),
           ('e5', 'low', 'mid-late', 3.45, 'LOW MAN HELPS TOO LATE', 'mid-low', 0.8, 'THE LOW MAN STOPS THE BALL EARLY', ['X4'], CAM_BALL),
@@ -589,7 +589,13 @@ def build(words, voice, music=None, script='script.json'):
         # narration is quicker, the mistake clip runs on up to 0.85 s into the correction phrase
         gc = r3(max(gv, va + 0.02 + max(1.5, read_need(txt))))
         pb = max(0.0, kt - (gv - 0.25 - max(a, S(k) - 0.3)))
-        clip(f'10-m{i + 1}-bad', a, gc, bad, [(a, pb), (max(a + 0.1, S(k) - 0.3), pb + 0.001), (gv - 0.25, kt), (gc, min(DUR[bad], kt + 0.25 + (gc - gv)))], [key(a, cm), key(gc, cm)],
+        anc = [(a, pb), (max(a + 0.1, S(k) - 0.3), pb + 0.001), (gv - 0.25, kt), (gc, min(DUR[bad], kt + 0.25 + (gc - gv)))]
+        if V9 and k == 'e2':
+            # V9 (owner 28 Dec, Mistake 2): the whole cut to the right block, the catch AND the made layup, at real speed:
+            # the mistake clip runs 0.8 s into the correction phrase
+            gc = r3(gc + 0.8)
+            anc = [(a, 0.95), (gc, min(DUR[bad], 0.95 + (gc - a)))]
+        clip(f'10-m{i + 1}-bad', a, gc, bad, anc, [key(a, cm), key(gc, cm)],
              std(bad, a, gc) + passes(bad, a, gc, GOLD) + [ring(p, S(k), gc, RED, 1.0) for p in rg])
         gb = min(DUR[good], pg + (b - gc))
         good_ov = std(good, gc, b) + passes(good, gc, b) + [ring(p, gc + 0.1, b, GOLD, 1.0) for p in rg] + calls(good)
