@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 from playkit import r3, catmull, arclen  # noqa: E402
 from pb221 import setup221pb, S2, press221_spots  # noqa: E402
-from press221 import zone23  # noqa: E402
+from press221 import zone23
+from playkit import R4  # noqa: E402
 
 ALL = {}
 
@@ -211,11 +212,113 @@ def involve(p, t, dur=2.2, skip=(), ball_y=None):
         taken.append(_clear_move(p, k, t0, (tx, ty), y))
 
 
+def _ball_at(p, t):
+    for e in p.ball:
+        if e['type'] == 'hold' and e['from'] - 1e-6 <= t <= e['to'] + 1e-6:
+            return p.pos(e['player'], t), e['player']
+        if e['type'] == 'pass' and e['t0'] <= t <= e['t1']:
+            a, b = p.pos(e['from'], e['t0']), p.pos(e['to'], e['t1'])
+            u = (t - e['t0']) / max(1e-6, e['t1'] - e['t0'])
+            return (a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])), None
+    last = [e for e in p.ball if e['type'] in ('layup', 'shot', 'hold', 'pass') and e.get('t0', e.get('from', 0)) <= t]
+    if last and last[-1]['type'] in ('layup', 'shot'):
+        return (0.0, 1.6), None             # the finish: the ball is at the rim
+    return None, None
+
+
+def alive(p, min_idle=1.7, gap=0.8, still=0.3):
+    """ALL TEN STAY INVOLVED, second layer (V7 + Learn MASTER PROMPT v2 rule FROZEN): a player who would (almost) stand
+    still >= 1.7 s while the ball travels or is passed makes a short purposeful V: an attacker steps ~0.9 m towards the
+    ball and back (offers a passing line, keeps his spot), a defender shades ~0.6 m towards the ball and back (sees ball
+    and man). Never the ball holder (pivot / dead ball rules), never an on-ball defender, never through another player.
+    Edits the waypoints after finish()."""
+    passes = [e for e in p.ball if e['type'] == 'pass']
+    for k in ['O1', 'O2', 'O3', 'O4', 'O5', 'X1', 'X2', 'X3', 'X4', 'X5']:
+        m = p.m[k]
+        i = 0
+        while i < len(m.wp) - 1:
+            j = i
+            while j + 1 < len(m.wp) and math.hypot(m.wp[j + 1][1] - m.wp[i][1], m.wp[j + 1][2] - m.wp[i][2]) <= still:
+                j += 1
+            span = m.wp[j][0] - m.wp[i][0]
+            if span < min_idle:
+                i = max(i + 1, j)
+                continue
+            ta, x0, y0 = m.wp[i]
+            tb, x1, y1 = m.wp[j]
+            tw = ta + 0.1
+            while tw < tb - 1.0 and math.hypot(m.at(tw)[0] - m.at(tw + 0.25)[0], m.at(tw)[1] - m.at(tw + 0.25)[1]) > 0.04:
+                tw += 0.08                        # wait until he has really stopped (end of the previous move)
+            span = tb - tw
+            if span < min_idle - 0.1:
+                i = j
+                continue
+            holds = [e for e in p.ball if e['type'] == 'hold' and e['player'] == k]
+            pts = None
+            for _ in range(8):                    # slide the window past his own ball moments (pass, catch, hold)
+                V = min(2.0, tb - tw - 0.45)      # ends before the next move starts (no jerk into it)
+                if V < 1.2:
+                    break
+                block = [e['t1'] + 0.3 for e in passes if e['to'] == k and tw - 0.3 <= e['t1'] <= tw + V + 0.5]
+                block += [e['t0'] + 0.3 for e in passes if e['from'] == k and tw - 0.2 <= e['t0'] <= tw + V + 0.5]
+                block += [e['to'] + 0.3 for e in holds if e['from'] <= tw + V + 0.3 and e['to'] + 0.3 > tw + 1e-6]
+                block = [x for x in block if x > tw + 1e-6]
+                if block:
+                    tw = max(block)
+                    continue
+                pts = [_ball_at(p, tw + V * q / 8) for q in range(9)]
+                break
+            if pts is None or any(h == k for _, h in pts) or any(bp is None for bp, _ in pts):
+                i = j
+                continue
+            x0, y0 = m.at(tw)
+            # live ball (also while the handler holds and looks): nobody off the ball stands still for 2 s
+            bx, by = pts[4][0]
+            d = math.hypot(bx - x0, by - y0)
+            if k.startswith('X') and d < 2.2:
+                i = j                     # on the ball / in the trap: he is guarding, not frozen
+                continue
+            ux, uy = ((bx - x0) / d, (by - y0) / d) if d > 1e-3 else (0.0, -1.0)
+            amp = 0.6 if k.startswith('X') else min(0.9, max(0.0, d - 2.6))
+            cands = [(ux, uy), (-uy, ux), (uy, -ux)] if amp >= 0.45 else [(-uy, ux), (uy, -ux)]
+            amp = max(amp, 0.7) if k.startswith('O') else amp
+            amp = min(amp, 1.6 * (V / 2) ** 2)          # min-jerk V: peak acceleration <= ~9 m/s2
+            if amp < 0.3:
+                i = j
+                continue
+            seg = None
+            for cx, cy in cands:
+                n = max(6, int(round(V / 0.08)))
+                cand = []
+                for q in range(1, n):
+                    u = q / n
+                    bu = 10 * u ** 3 - 15 * u ** 4 + 6 * u ** 5       # base: start spot -> end spot of the still run
+                    w = (u * 2) if u <= 0.5 else (2 - u * 2)            # V: out, then back
+                    w = 10 * w ** 3 - 15 * w ** 4 + 6 * w ** 5
+                    bxp, byp = m.at(tw + V * u)                          # the original (micro) motion is kept
+                    cand.append([R4(tw + V * u), R4(max(-7.2, min(7.2, bxp + cx * amp * w))), R4(max(0.8, min(27.6, byp + cy * amp * w)))])
+                if all(math.hypot(q[1] - p.pos(o, q[0])[0], q[2] - p.pos(o, q[0])[1]) >= gap for q in cand for o in p.m if o != k):
+                    seg = cand
+                    break
+            if seg is None:
+                i = j
+                continue
+            sa, sb = m.at(tw), m.at(tw + V)
+            keep_a = [w_ for w_ in m.wp if w_[0] < tw - 1e-6]
+            keep_b = [w_ for w_ in m.wp if w_[0] > tw + V + 1e-6]
+            m.wp[:] = keep_a + [[R4(tw), R4(sa[0]), R4(sa[1])]] + seg + [[R4(tw + V), R4(sb[0]), R4(sb[1])]] + keep_b
+            j = len(keep_a) + len(seg) + 1
+            m.moves.append({'kind': 'adjust', 't0': r3(tw), 't1': r3(tw + V), 'L': r3(2 * amp), 'peak': 1.8,
+                            'tag': 'V7 alive: offers a line' if k.startswith('O') else 'V7 alive: shades to the ball'})
+            i = j
+
 def reg(p, mistake=None, **meta):
     p.retreat_face = True
     if mistake:
         p.flags['mistake'] = mistake
     p.finish(**({'end': meta.pop('end')} if 'end' in meta else {}))
+    if os.environ.get('E2AL11_ALIVE', '1') == '1':
+        alive(p)
     ALL[p.pid] = {'title': p.title, 'duration': p.END, 'marks': p.marks, **({'mistake': mistake} if mistake else {}), **meta}
     p.write()
     _v4_flag(p.pid)
@@ -446,7 +549,7 @@ def trap_setup(pid, title, react=None):
 
 def c6_early():
     p, rel, c, d0, e = trap_setup('e2al11-c6-early', 'E2AL-011 trap response 1: pass before the trap closes, up the line behind the second-liner')
-    p.move('O5', rel + 0.3, [(5.2, 13.8), (6.2, 12.6)], 'run', tag='up the line, behind X3')
+    p.move('O5', rel + 0.3, [(6.2, 12.6)], 'run', tag='up the line, behind X3')
     p.move('O3', rel + 0.4, [(0.0, 19.8)], 'jog')
     p.move('O2', rel + 0.4, [(-4.4, 15.6)], 'run')
     t2 = r3(e - 0.9)                 # pass on the move, before the trap closes (dribble pick-up = release)
@@ -723,7 +826,7 @@ def p2_beat_trap():
     e = drib(p, 'O1', d0, d0 + 2.0, [(5.6, 20.8), (6.0, 18.0)], 'run', mark='sideline')
     p.trap221(d0 + 0.5, (6.0, 18.0), 1, extra={'X5': (1.8, 6.8)})
     p.mark('trap_coming', d0 + 0.8)
-    p.move('O5', rel + 0.3, [(5.2, 13.8), (6.2, 12.6)], 'run', tag='behind the second-liner')
+    p.move('O5', rel + 0.3, [(6.2, 12.6)], 'run', tag='behind the second-liner')
     p.move('O3', rel + 0.4, [(0.0, 19.8)], 'jog')
     p.move('O2', rel + 0.4, [(-4.6, 15.6)], 'run', tag='left lane')
     t2 = r3(e - 0.9)
@@ -810,6 +913,11 @@ def build():
     p2_beat_trap()
     p3_no_advantage()
     json.dump(ALL, open(os.path.join(HERE, 'plays-index.json'), 'w'), indent=1)
+    # E2A dribbling-hand rule (owner 28 Dec 2026, Learn MASTER PROMPT v2): explicit hand + crossovers on every dribble
+    import subprocess
+    root = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+    subprocess.run([sys.executable, os.path.join(root, 'tools', 'hand_rule.py'), 'apply'] +
+                   [os.path.join(root, 'template', 'tactical', 'plays', k + '.json') for k in ALL], check=True, stdout=subprocess.DEVNULL)
     return ALL
 
 

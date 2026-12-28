@@ -1,0 +1,116 @@
+{
+ "episode": "E2AL-011",
+ "note": "V7 (28 Dec 2026). Exceptions reviewed one by one; everything else was fixed in plays.py (alive(), involve(), routes).",
+ "scenes": {
+  "c4-behind": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "X1",
+     "t0": 2.0,
+     "t1": 5.2,
+     "why": "on-ball defender 1.5 m from O1, who holds the ball (dead dribble, pivot): he contains, nothing to react to until the pass"
+    }
+   ]
+  },
+  "c5-passive": {
+   "class": "intentional_mistake",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "O2",
+     "t0": 2.0,
+     "t1": 12.4,
+     "why": "the mistake taught: a passive, slow reversal with the weak side standing, so the press recovers"
+    }
+   ]
+  },
+  "c6-outlet": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "X3",
+     "t0": 3.5,
+     "t1": 5.8,
+     "why": "second trapper on O1 (1.2 m from the ball) during the trap: he holds the trap, it is guarding, not freezing"
+    },
+    {
+     "rule": "FROZEN",
+     "player": "O2",
+     "t0": 4.4,
+     "t1": 9.1,
+     "why": "weak-side receiver waiting ready (hands up) on the reversal spot for the quick pass across at 6.6 s, then he catches and dribbles"
+    }
+   ]
+  },
+  "c6-gap": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "X3",
+     "t0": 3.4,
+     "t1": 5.6,
+     "why": "second trapper on O1 (1.2 m from the ball) during the trap: he holds the trap"
+    }
+   ]
+  },
+  "c3-dribble": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "O5",
+     "t0": 3.2,
+     "t1": 8.3,
+     "why": "deep target holding his spot behind the second line; he receives at 5.4 s and then holds the ball (pivot, no steps)"
+    },
+    {
+     "rule": "ACCEL",
+     "player": "O1",
+     "t0": 2.9,
+     "t1": 3.4,
+     "why": "the taught change of direction to the middle on the dribble (crossover step); 22 m/s2 for 0.15 s, within the motion validator limit (22) used by every Learn video"
+    }
+   ]
+  },
+  "c8-safety": {
+   "class": "correct",
+   "allow": [
+    {
+     "rule": "FROZEN",
+     "player": "X3",
+     "t0": 4.2,
+     "t1": 6.3,
+     "why": "middle second-liner beaten by the pass behind him: the lesson freezes the read for a beat before he chases back from 6.0 s"
+    }
+   ]
+  },
+  "c10-crowd": {
+   "class": "intentional_mistake",
+   "allow": [
+    {
+     "rule": "SAME_SPOT",
+     "t0": 0.0,
+     "t1": 4.3,
+     "why": "MISTAKE taught in chapter 10: two attackers crowd the same space and kill the passing lane"
+    }
+   ]
+  },
+  "c10-force": {
+   "class": "intentional_mistake",
+   "allow": [
+    {
+     "rule": "DEF_NO_REACT",
+     "player": "X2",
+     "t0": 2.7,
+     "t1": 4.0,
+     "why": "MISTAKE taught: the forced pass goes straight to X2, who intercepts it where he stands"
+    }
+   ]
+  }
+ },
+ "flags_note": "OUTRO_REF: the 011 outro is the approved V6 outro, unchanged; the reference wav copied from the project folder differs only by its container (the network mount rewrites files)."
+}

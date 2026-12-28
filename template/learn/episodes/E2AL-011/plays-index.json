@@ -181,8 +181,8 @@
    "eight_start": 1.758,
    "sideline": 2.158,
    "trap_coming": 2.958,
-   "early": 3.294,
-   "early_c": 4.188,
+   "early": 3.296,
+   "early_c": 4.19,
    "end": 7.136
   }
  },
@@ -420,7 +420,7 @@
  },
  "e2al11-p2": {
   "title": "E2AL-011 possession 2: see the trap coming, pass early up the line, defence back: slow down, 5 v 5 half court",
-  "duration": 13.67,
+  "duration": 13.672,
   "marks": {
    "start": 0.0,
    "inbound": 0.9,
@@ -429,15 +429,15 @@
    "eight_start": 1.758,
    "sideline": 2.158,
    "trap_coming": 2.958,
-   "early": 3.294,
-   "early_c": 4.188,
-   "middle": 5.188,
-   "middle_c": 5.97,
-   "broken": 5.97,
-   "reads": 6.27,
-   "slow": 6.87,
-   "set": 11.27,
-   "end": 13.67
+   "early": 3.296,
+   "early_c": 4.19,
+   "middle": 5.19,
+   "middle_c": 5.972,
+   "broken": 5.972,
+   "reads": 6.272,
+   "slow": 6.872,
+   "set": 11.272,
+   "end": 13.672
   }
  },
  "e2al11-p3": {
