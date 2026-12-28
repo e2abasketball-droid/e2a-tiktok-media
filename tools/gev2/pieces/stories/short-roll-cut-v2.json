@@ -1,0 +1,192 @@
+{
+ "id": "E2A_SHORT_ROLL_BASELINE_CUT_V002",
+ "about": "V002 of the short roll to baseline cut reel (owner brief 28 Dec 2026 'V002 MASTER'): play gev2-srbc2 (15 sits in the drop, reads the cut and rotates to the rim; 13 tags and keeps the roller), one forward play clock in the main action, key wide shot, pass+finish in one shot, analysis from above that runs, cinematic REPLAY. New Nathaniel take (236 cr), Graphics Engine V3, format shortroll2.py.",
+ "words": "short-roll-cut-v2.words.json",
+ "play": "gev2-srbc2",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "setup_from": 0.95,
+ "setup_to": 4.4,
+ "roll_to": 5.45,
+ "read_freeze": 5.72,
+ "read_to": 5.92,
+ "lesson_from": 5.0,
+ "lesson_to": 6.75,
+ "replay_speed": 0.55,
+ "cut": {
+  "hook": 0,
+  "rewind": 63,
+  "setup": 73,
+  "roll": 192,
+  "read": 309,
+  "play": 429,
+  "lesson": 513,
+  "replay": 648,
+  "last": 750
+ },
+ "cams": {
+  "main": [
+   24,
+   54,
+   30
+  ],
+  "key": [
+   20,
+   57,
+   27
+  ],
+  "read": [
+   14,
+   44,
+   30
+  ],
+  "win": [
+   16,
+   58,
+   30
+  ],
+  "hook": {
+   "yaw": [
+    -30,
+    -22
+   ],
+   "pitch": [
+    68,
+    70
+   ],
+   "fov": 34
+  },
+  "lesson": [
+   0,
+   26,
+   32
+  ],
+  "replay": {
+   "yaw": [
+    -30,
+    -20
+   ],
+   "pitch": [
+    66,
+    70
+   ],
+   "fov": 36
+  }
+ },
+ "labels": [],
+ "titles": {
+  "hook": [
+   "NOT THE",
+   "*BALL HANDLER*"
+  ],
+  "screen": [
+   "*BALL* SCREEN"
+  ],
+  "roll": [
+   "*SHORT ROLL* + CUT"
+  ],
+  "help": [
+   "*HELP* ON THE ROLLER"
+  ],
+  "pass": [
+   "*EXTRA* PASS"
+  ],
+  "lesson": [
+   "BALL *OR* RIM?"
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-09.mp3",
+  "under": 17.0,
+  "presence": [
+   0,
+   4
+  ]
+ },
+ "end": {
+  "mark": 23.6,
+  "mark_args": {}
+ },
+ "script": "template/tactical/episodes/shortrollcut/script-v002.json",
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": 11,
+  "X2": 12,
+  "X3": 13,
+  "X4": 14,
+  "X5": 15
+ },
+ "subs": [
+  [
+   "The",
+   "roll",
+   "The most dangerous player\nin a pick and roll"
+  ],
+  [
+   "isn't",
+   "handler.",
+   "isn't always\nthe ball handler."
+  ],
+  [
+   "Five",
+   "One.",
+   "Five screens for One."
+  ],
+  [
+   "As",
+   "corner,",
+   "As One turns the corner,"
+  ],
+  [
+   "Three",
+   "baseline.",
+   "Three cuts\nalong the baseline."
+  ],
+  [
+   "Five",
+   "roll.",
+   "Five receives\non the short roll."
+  ],
+  [
+   "The",
+   "collapses,",
+   "The defense collapses,"
+  ],
+  [
+   "but",
+   "advantage.",
+   "but the cutter\nhas the advantage."
+  ],
+  [
+   "Five",
+   "pass.",
+   "Five makes the extra pass."
+  ],
+  [
+   "Two",
+   "points.",
+   "Two points."
+  ],
+  [
+   "The",
+   "key?",
+   "The key?"
+  ],
+  [
+   "Make",
+   "choose",
+   "Make the defense choose"
+  ],
+  [
+   "between",
+   "rim.",
+   "between stopping the ball\nand protecting the rim."
+  ]
+ ]
+}

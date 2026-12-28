@@ -36,6 +36,9 @@ Coverage dictionary (scenario spec, key "coverage"):
   trail         {'X5': 1.7}   a man hit by a blind screen turns late and stays this far behind the cutter he lost: he does not contest
   hip           [1.05, 0.75]  metres beside and behind the driver at which the beaten defender chases once the help has the front (0.80, 0.60)
   tag_gap       1.25          the low man who tags a roller stops this far from him, on the side he comes from (default: in front of the rim)
+  rim           {'X5': {'at': 'feed.release', 'watch': 'O3', 'gap': 1.2, 'speed': 4.4}}   opt-in (short roll V002): from `at` (resolved by scenario.py) the
+                              man leaves his roller to the tagger and rotates to the rim on the cutter's line: a spot `gap` m from the hoop toward `watch` (never closer than `stop`, 1.1 m, to him),
+                              running at most `speed` m/s, braking on two feet; then he contests the finish (after_shot). `hold` s first he sits in his drop (no closeout on the roller)
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
                               (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
                               it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
@@ -463,6 +466,16 @@ class Defence:
             return
         rcv, C = e['to'], c.P[e['to']][c.k(e['t1'])]
         self.marks['pass.' + rcv] = e['t0']
+        for d, f in self.cov.get('rim', {}).items():                  # short roll V002: the rim man takes the cutter, the tagger keeps the roller
+            if f.get('watch') == rcv and e['t0'] >= f['at'] - 1e-6 and self.man[d] != rcv:
+                t = self.tagger if self.tagger and self.tagger != d else None
+                for x, o in ((d, rcv),) + (((t, e['from']),) if t else ()):
+                    self.pend[x] = (k + self.rk[x], o)
+                    self.log.append({'who': x, 'what': ('rotates to ' if x == d else 'stays on ') + o, 'from': self.man[x],
+                                     'stimulus': f"pass {e['from']}->{rcv}", 'stim': round(e['t0'], 2), 'delay': round(self.react[x], 2)})
+                if t:
+                    self.tagger = None
+                return
         if not self.broken:
             d = self.on_ball(k, rcv)
             if d:
@@ -548,6 +561,13 @@ class Defence:
             return self.trail(d, k, M, VM)
         if k < self.stand.get(d, 0):                                   # he has just stopped the ball: two feet on the floor, the pass goes over him, he turns
             return self.pos[d], 0j, 1.0, 5.0, 'help', 0.10
+        rim = cov.get('rim', {}).get(d)
+        if rim and isinstance(rim.get('at'), (int, float)) and rim['at'] + self.react[d] <= k * DT < rim['at'] + self.react[d] + rim.get('hold', 0.0):
+            return self.pos[d] + unit(HOOP - self.pos[d]) * 0.35, 0j, 0.9, 5.0, 'drop', 0.15   # he sits in his drop, giving ground to the rim, reading roller and cutter
+        if rim and isinstance(rim.get('at'), (int, float)) and k * DT >= rim['at'] + self.react[d]:
+            W, _ = self.see(rim['watch'], k, d)                       # where he sees the cutter: the spot between him and the rim
+            T = HOOP + unit(W - HOOP) * clamp(min(abs(W - HOOP) * 0.6, abs(W - HOOP) - rim.get('stop', 1.1)), 0.0, rim.get('gap', 1.2))
+            return T, 0j, rim.get('speed', 4.4), self.cov.get('braking', {}).get('help', 4.5), 'rotate', 0.10
         if man == own:
             return self.ball_defender(d, k, own, B, VB, fl)
         s = self.my_screen(d, k)
