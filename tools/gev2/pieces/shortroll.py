@@ -190,7 +190,7 @@ class Reel:
         fl = [{'painter': 'passWindow', 'args': {'a': c['screener'], 'b': c['cutter'], 'style': 'overhead', 'actual': True, 'hold': True}, 'clip': [round(go - 0.3, 3), round(cc(cat) + 0.12, 3)], 'in': 0.3, 'out': 0.15}]
         self.add('pass', K, T.moves(self.WIN, [], d, push=0.004), 'tacticalV21', 'tactical', 'the extra pass over the help to the cutter behind it; the window closes at the catch',
                  [{'ids': [c['screener'], c['cutter'], c['helper']], 't0': p0, 't1': min(cat + 0.2, K[-1][1])}], floor=fl,
-                 fx=[{'fx': 'trail', 'args': {}, 'clip': [round(cc(rel), 3), round(d, 3)]}], look='tactical', allow=['line', 'angle', 'flight', 'replay'],
+                 look='tactical', allow=['line', 'angle', 'flight', 'replay'],
                  again='the moment the hook stopped on, now it goes on: the pass')
 
     # ---- 7 the finish, slow, from the floor
@@ -249,10 +249,11 @@ class Reel:
         A = lambda **k: {'prefer': 'top', 'align': ['left', 'right', 'center'], 'min_dur': 0.6, **k}
         L = [H(Ti['hook'], 0.08, t(self.order[1]) - 0.05, {'size': 112, 'min': 80, 'prefer': 'top', 'align': ['left', 'center', 'right'], 'pad': 6}, [0.0, round(s(S.get('hook_word', 'dangerous')) - 0.1, 3)]),
              H(Ti['screen'], s('One') - 0.1, t('roll') - 0.05, A(size=66, min=46)),
-             H(Ti['roll'], max(s('Five') - 0.1, t('roll') + 0.02), t('help') - 0.05, A(size=66, min=46)),
-             H(Ti['help'], s('collapses') - 0.1, t('pass') - 0.05, A(size=66, min=46)),
+             H(Ti['roll'], max(s('Five') - 0.1, t('roll') + 0.02), s('cuts') - 0.05, A(size=66, min=46)),          # off before the second hollow route: two graphics at most
+             H(Ti['help'], s('collapses') - 0.1, s('behind') - 0.1, A(size=66, min=46)),                            # off when the distance is drawn
              H(Ti['pass'], t('pass') + 0.02, t('finish') - 0.05, A(size=66, min=46)),
-             H(Ti['lesson'], s('key?') - 0.08, t('end') - 0.05, A(size=92, min=50, min_dur=1.2, fallback={'lines': [Ti['lesson'][-1]], 'size': 70, 'min': 50}))]
+             H(Ti['lesson'], s('key?') - 0.08, s('ball', a=s('stopping')) - 0.12,                                    # off when BALL / RIM are written on the floor
+                A(size=92, min=50, min_dur=1.2, fallback={'lines': [Ti['lesson'][-1]], 'size': 70, 'min': 50}))]
         for who, text, a0, a1 in S['labels']:                                          # numbers one after the other with the words (never more than two graphics), in film seconds
             L.append({'type': 'callout', 't0': round(a0, 3), 't1': round(a1, 3), 'args': {'on': who, 'text': text, 'dx': 0.06, 'dy': -0.07}})
         e = S['end']
