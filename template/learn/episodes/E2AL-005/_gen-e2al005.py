@@ -150,7 +150,7 @@ def build(words, voice, music=None):
     a, b = b, r3(S(12) - 0.15)
     clip('03-wrong', a, b, 'deny-bad', [(a, 0.2), (W(11, 'catches'), 1.6), (b, 4.9)], [key(a, C['BACK']), key(b, C['BACK'])],
          std('deny-bad', a, b, color=GOLD) + [ring('X2', W(11, 'wing'), b, RED, 1.0), space(1.0, 22.2, W(11, 'middle') - 0.1, b, 1.5, 1.2, color=RED)],
-         [pin('X2', 'PLAYS BEHIND', W(11, 'wing'), W(11, 'receiver') - 0.1, 'red'), pin('O1', 'CATCH IN THE MIDDLE', W(11, 'middle'), b, 'red')])   # V7 (owner 1:50): the receiver who really has the ball
+         [pin('X2', 'PLAYS BEHIND', W(11, 'wing'), W(11, 'receiver') - 0.1, 'red'), pin('O1', 'CATCH IN THE MIDDLE', W(11, 'middle'), r3(W(11, 'catches') + (2.6 - 1.6) / (4.9 - 1.6) * (b - W(11, 'catches'))), 'red')])   # V7 (owner 1:50): on the receiver who really has the ball, until he passes it on (play 2.6 s)
     item('badge', S(11), b, text='INCORRECT', tone='red')
     item('caption', S(11), b, text='CATCH IN THE MIDDLE', sub='the press is in trouble: sprint back below the ball', tone='red')
     a, b = b, ch_at(13)
