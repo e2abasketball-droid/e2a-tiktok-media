@@ -1,6 +1,6 @@
 {
- "id": "E2A_VIRTUS_MADRID_SLOB_ALLEY_OOP_V001",
- "about": "Hybrid reel D (owner 27 Dec 2026): real Virtus Bologna SLOB (double screen to receive, hand-off into ball screen, away screen on the weak side, low man hesitates, lob alley-oop), then this 3D half. Play gev2-virtus-d, take fEziDgFqi6ig3i58wWY6.",
+ "id": "E2A_VIRTUS_MADRID_SLOB_ALLEY_OOP_V002",
+ "about": "Hybrid reel D (owner 27 Dec 2026): real Virtus Bologna SLOB (double screen to receive, hand-off into ball screen, away screen on the weak side, low man hesitates, lob alley-oop), then this 3D half. Play gev2-virtus-d, take fEziDgFqi6ig3i58wWY6. V002 (owner 29 Dec): hand-off at the top, ball screen at the centre, away screen on the right side, closer cameras.",
  "words": "virtus-d.words.json",
  "play": "gev2-virtus-d",
  "t0": 25.36,
@@ -26,19 +26,15 @@
    ],
    "cam": {
     "kind": "fit",
-    "yaw": 26,
-    "pitch": 54,
+    "yaw": 8,
+    "pitch": 56,
     "fov": 30,
     "ids": [
      "O1",
      "O2",
-     "O3",
-     "O4",
      "O5",
      "X1",
      "X2",
-     "X3",
-     "X4",
      "X5"
     ],
     "times": [
@@ -164,20 +160,19 @@
    ],
    "cam": {
     "kind": "fit",
-    "yaw": -28,
-    "pitch": 56,
-    "fov": 28,
+    "yaw": -10.0,
+    "pitch": 62.0,
+    "fov": 22.0,
     "ids": [
      "O4",
      "X3",
      "O3",
-     "X4",
-     "O5"
+     "X4"
     ],
     "times": [
-     4.7,
+     4.8,
      5.5,
-     6.25
+     6.2
     ]
    },
    "role": "detail",
