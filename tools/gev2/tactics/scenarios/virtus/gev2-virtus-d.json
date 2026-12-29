@@ -152,14 +152,14 @@
      7.3
     ]
    ],
-   "pace": 4.6,
+   "pace": 3.8,
    "screen": "pnr"
   },
   {
    "id": "roll",
    "who": "O5",
    "do": "roll",
-   "start": "use.start+1.0",
+   "start": "use.start+1.4",
    "path": [
     [
      0.4,
@@ -237,7 +237,7 @@
    "to": "O5",
    "style": "overhead",
    "arc": 3.9,
-   "speed": 5.6,
+   "speed": 5.0,
    "lob": true,
    "catch": "roll.catch"
   },
@@ -284,8 +284,8 @@
   },
   {
    "who": "X4",
-   "does": "helps",
-   "says": "the low man reacts to the roller only after the catch: too late"
+   "does": "tags",
+   "says": "the low man tags the roller too late: the lob goes over him"
   }
  ],
  "key_moments": {
