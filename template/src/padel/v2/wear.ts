@@ -7,7 +7,7 @@ import {BODY} from '../../gev2/Athlete';
 import {NOISE, patch, rep} from '../../gev2/shader';
 
 type Block = [number, number];
-type Meta = {bones: string[]; chest: number[]; parts: Record<'shirt' | 'shorts', {n: number; pos: Block; tri: Block; joint: Block; weight: Block; edge: Block}>; body: {n: number; cover: Block}};
+type Meta = {bones: string[]; chest: number[]; /** height of the hem of the shirt in the rest pose */ shirtHem: number; parts: Record<'shirt' | 'shorts', {n: number; pos: Block; tri: Block; joint: Block; weight: Block; edge: Block}>; body: {n: number; cover: Block}};
 type Drape = {fps: number; frames: number; rank: number; parts: Record<'shirt' | 'shorts', {n: number; scale: number; mean: Block; shapes: Block; coef: Block}>};
 export type WearData = {meta: Meta; bin: ArrayBuffer; drape?: {meta: Drape; bin: ArrayBuffer}};
 export type PadelKit = {
@@ -28,12 +28,14 @@ export const loadWear = async (pid: string, drape?: string): Promise<WearData> =
 const f32 = (b: ArrayBuffer, k: Block) => new Float32Array(b, k[0], k[1]);
 
 /** shared look of knitted sports cloth in this film: soft terminator, fine piqué relief from close, no plastic highlight */
-const cloth = (key: string, uni: Record<string, {value: unknown}>, paint: string, decl = '') => {
+const cloth = (key: string, uni: Record<string, {value: unknown}>, paint: string, decl = '', under?: number) => {
   const m = new THREE.MeshPhysicalMaterial({color: '#ffffff', roughness: 0.92, metalness: 0, sheen: 0.22, sheenRoughness: 0.55, sheenColor: new THREE.Color('#C9D6E4'), specularIntensity: 0.35, side: THREE.DoubleSide});
   m.name = `wear_${key}`;
-  return patch(m, `fabric|padel|${key}`, (sh) => {
+  return patch(m, `fabric|padel|${key}|${under ?? ''}`, (sh) => {
     Object.assign(sh.uniforms, BODY, uni);
     sh.vertexShader = rep('attribute vec3 aEdge; attribute vec3 aBind; attribute vec3 aBindN; varying vec3 vEdge; varying vec3 vBind; varying vec3 vBindN;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n  vEdge = aEdge; vBind = aBind; vBindN = aBindN;');
+    // what lies under another garment is drawn a little deeper along the ray: it can never come through a fold
+    if (under !== undefined) sh.vertexShader = rep(sh.vertexShader, '#include <project_vertex>', `#include <project_vertex>\n  gl_Position = projectionMatrix * vec4(mvPosition.xyz * (1.0 + 0.030 * smoothstep(${under.toFixed(4)}, ${(under + 0.03).toFixed(4)}, aBind.y) / max(length(mvPosition.xyz), 0.2)), 1.0);`);
     let f = `varying vec3 vEdge; varying vec3 vBind; varying vec3 vBindN; uniform float uFill; uniform vec3 uBounce;\n${decl}` + NOISE + `
       vec3 wearHeight(vec3 n, vec3 p, float h) { vec3 sx = dFdx(p), sy = dFdy(p), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1); return normalize(abs(d) * n - sign(d) * (dFdx(h) * r1 + dFdy(h) * r2)); }
       float wearBand(float d, float a, float b) { float w = min(fwidth(d), 0.004) + 1e-5; return smoothstep(a - w, a + w, d) * (1.0 - smoothstep(b - w, b + w, d)); }
@@ -80,13 +82,13 @@ export const shirtMaterial = (k: PadelKit, logo: THREE.Texture, chest: number[])
           diffuseColor.rgb = mix(diffuseColor.rgb, mix(uPlate, L.rgb, la), on); hemH += 0.0005 * on; hemD *= 1.0 - on; } }` : ''}`,
   'uniform vec3 uA, uB, uT, uC, uPlate; uniform sampler2D uLogo; uniform vec4 uBox; uniform float uNape;\n');
 };
-export const shortsMaterial = (k: PadelKit) => cloth('shorts', {uA: col(k.shorts), uB: col(k.shorts2), uS: col(k.stripe)}, `
+export const shortsMaterial = (k: PadelKit, shirtHem: number) => cloth('shorts', {uA: col(k.shorts), uB: col(k.shorts2), uS: col(k.stripe)}, `
       vec3 base = uA; float side = smoothstep(0.26, 0.20, abs(vBindN.z)) * step(0.08, abs(vBind.x));
       base = mix(base, uB, smoothstep(0.40, 0.30, abs(vBindN.z)) * step(0.08, abs(vBind.x))); base = mix(base, uS, side * smoothstep(0.004, 0.006, vEdge.y));
       base = mix(base, uB, 0.8 * (1.0 - smoothstep(0.036, 0.038, vEdge.x)));
       ${HEM('vEdge.y', 0.019)} ${HEM('vEdge.x', 0.037)}
       { float q = vEdge.x * 150.0; hemH += 0.0006 * (1.0 - smoothstep(0.034, 0.037, vEdge.x)) * sin(q * 6.2831853); }
-      diffuseColor.rgb = base;`, 'uniform vec3 uA, uB, uS;\n');
+      diffuseColor.rgb = base;`, 'uniform vec3 uA, uB, uS;\n', shirtHem);
 
 export class Wear {
   private part: {mesh: THREE.SkinnedMesh; rest: Float32Array; k: 'shirt' | 'shorts'}[] = [];
@@ -103,7 +105,7 @@ export class Wear {
       g.setIndex(new THREE.BufferAttribute(new Uint32Array(d.bin, ...p.tri), 1));
       g.computeVertexNormals();
       g.setAttribute('aBindN', g.attributes.normal.clone());
-      const m = new THREE.SkinnedMesh(g, k === 'shirt' ? shirtMaterial(kit, logo, d.meta.chest) : shortsMaterial(kit));
+      const m = new THREE.SkinnedMesh(g, k === 'shirt' ? shirtMaterial(kit, logo, d.meta.chest) : shortsMaterial(kit, d.meta.shirtHem));
       m.name = `padel_${k}`;
       m.castShadow = m.receiveShadow = true;
       m.frustumCulled = false;

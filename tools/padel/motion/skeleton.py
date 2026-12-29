@@ -20,6 +20,7 @@ FPS = 120
 UP = np.array([0, 0, 1.0])
 FACE = 0.215                 # m, centre of the grip -> centre of the face
 HALF_T = 0.019               # m, half the thickness of the racket
+SOLE = [(-0.035, -0.250, 0.012, 1), (0.015, -0.262, 0.016, 1), (-0.050, -0.215, 0.002, 1), (0.035, -0.215, 0.002, 1), (-0.055, -0.170, 0.0, 0), (0.038, -0.170, 0.0, 0), (-0.045, 0.045, 0.0005, 0), (0.020, 0.045, 0.0005, 0), (-0.012, 0.070, 0.007, 0)]
 PLAYERS = json.load(open(os.path.join(HERE, '..', 'athlete', 'players.json')))
 
 
@@ -75,6 +76,12 @@ class Skeleton:
             'pads': {'side': 'L', 'P': np.array(g['pads']['C']), 'A': unit(self.vec['hand.L']), 'N': unit(self.F['L']['palmN']), 'along': 0.0},
             'ball': {'side': 'L', 'P': np.array(g['ball']['C']), 'A': unit(self.vec['hand.L']), 'N': unit(self.F['L']['palmN']), 'along': 0.0},
         }
+        # extreme points of the drawn outsole (rest pose) and how much each follows the toes
+        self.sole = {}
+        for sd in 'LR':
+            g = 1 if sd == 'L' else -1
+            jt, x0 = self.h[ix[f'toe.{sd}']], J[f'ball{sd}'][0]
+            self.sole[sd] = [(np.array([x0 + g * dx, y, z]), w) for dx, y, z, w in SOLE]
         self._sections()
 
     def _sections(self):

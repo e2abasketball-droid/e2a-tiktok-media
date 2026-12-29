@@ -149,6 +149,18 @@ class Player:
         self.twist += k * 0.030 * s(0.36, 0.6 * ph)
         self.side += k * 0.012 * s(0.52, 1.9 * ph)
 
+    def ready(self, *spans):
+        """waiting for the ball a player is never still: light spring on the balls of the feet, weight from one leg to the other. (t0, t1, Hz, metres, phase)"""
+        T = self.T
+        for t0, t1, f, a, ph in spans:
+            k = smooth01((T - t0) / 0.5) * (1 - smooth01((T - t1 + 0.35) / 0.35)) * (0.72 + 0.28 * np.sin(2 * PI * 0.31 * T + ph))
+            w = 2 * PI * f * T + ph
+            self.pel[:, 2] += k * a * (np.sin(w) - 0.35)
+            self.pel[:, :2] += (k * a * 1.5 * np.sin(w / 2 + 0.6))[:, None] * self.right()[:, :2]
+            self.side += k * 0.020 * np.sin(w / 2 + 0.2)
+            self.twist += k * 0.045 * np.sin(w / 2 - 0.5)
+            self.lean += k * 0.012 * np.sin(w - 0.9)
+
     # ------------------------------------------------------------ authoring: racket and left hand
     def racket(self, t0, keys, fade=(0.16, 0.24), frame='chest', w=1.0):
         """keys (dt, C, A, N[, tolerance factor]) in the shoulder frame: right, forward, up (metres from the middle of the shoulders)"""
@@ -168,8 +180,7 @@ class Player:
         T, n, sk = self.T, self.n, self.sk
         J = sk.J
         self.half_foot = float(np.linalg.norm((J['ballR'] - J['heelR'])[:2])) * self.sc / 2
-        L = 2 * self.half_foot
-        self.ball, self.fyaw, self.pitch, self.sup = {}, {}, {}, {}
+        self.ball, self.fyaw, self.pitch, self.sup, self.lift_ = {}, {}, {}, {}, {}
         for s in 'LR':
             (x, y), fy = self.start[s]
             ff = np.array([np.cos(fy), np.sin(fy)])
@@ -190,6 +201,10 @@ class Player:
                 dy = ((k['yaw'] - fy + PI) % (2 * PI)) - PI
                 if k['land'] == 'pivot':
                     yaw[i0:i1 + 1], yaw[i1 + 1:] = fy + dy * smooth01(u), fy + dy
+                    # he turns on the middle of the toes' patch of sole, 3 cm in front of the joint
+                    c0 = p0 + np.array([np.cos(fy), np.sin(fy)]) * 0.030
+                    ball[i0:, :2] = c0 - np.stack([np.cos(yaw[i0:]), np.sin(yaw[i0:])], -1) * 0.030
+                    p0 = ball[-1, :2].copy()
                     pit = np.maximum(pit, k['heel'] * bump(T, (t0 + t1) / 2, (t1 - t0) * 0.8, (t1 - t0) * 0.9))
                     fy = fy + dy
                     continue
@@ -218,18 +233,46 @@ class Player:
             pit = gauss(pit, 0.012)
             sup = np.where(sup > 0.5, 1.0, 0.0)
             self.ball[s], self.fyaw[s], self.pitch[s], self.sup[s] = ball, yaw, pit, sup
-            self.ball[s][:, 2] += np.maximum(0, np.sin(np.maximum(0, -pit))) * L       # toes up: the heel carries the foot
+            self.lift_[s] = np.zeros(n)
 
     def _ankle(self, s, pitch):
         n, sk, sc = self.n, self.sk, self.sc
         fy = self.fyaw[s]
         ff = self.fwd(fy)
-        c = qmul(rotvec(UP * (fy + PI / 2)[:, None]), rotvec(bc([1.0, 0, 0], n) * pitch[:, None]))      # + = heel up, toes down
         # rest feet point a little outwards: undo it so that yaw is the direction of the foot
         d = sk.J[f'ball{s}'] - sk.J[f'heel{s}']
-        c = qmul(c, bc(rotvec(-UP * (np.arctan2(d[1], d[0]) + PI / 2)), n))
-        a = self.ball[s] + qrot(c, bc((sk.h[sk.ix[f'foot.{s}']] - sk.J[f'ball{s}']) * sc, n))
+        out = rotvec(-UP * (np.arctan2(d[1], d[0]) + PI / 2))
+        qz = rotvec(UP * (fy + PI / 2)[:, None])
+        flat = qmul(qz, bc(out, n))
+        c = qmul(qmul(qz, rotvec(bc([1.0, 0, 0], n) * pitch[:, None])), bc(out, n))      # + = heel up, toes down
+        # a lifted heel turns the foot round the joint of the toes (they stay flat on the turf), lifted toes round the heel: what touches the ground never moves
+        ankle, ball = sk.h[sk.ix[f'foot.{s}']], sk.J[f'ball{s}']
+        toe, heel = sk.h[sk.ix[f'toe.{s}']], sk.J[f'heel{s}']
+        k = np.where(pitch > 0, 1.0, 0.0)[:, None]
+        via = lambda o: self.ball[s] + qrot(flat, bc((o - ball) * sc, n)) + qrot(c, bc((ankle - o) * sc, n))
+        a = via(toe) * k + via(heel) * (1 - k) + UP * self.lift_[s][:, None]
         return a, c, ff
+
+    def _toes(self, s, c_foot):
+        """the toes stay flat on the floor under a lifted heel, in the air they follow the foot"""
+        air = smooth01(self.ball[s][:, 2] / 0.12)
+        d = self.sk.J[f'ball{s}'] - self.sk.J[f'heel{s}']
+        o = -UP * (np.arctan2(d[1], d[0]) + PI / 2)
+        ax = qrot(qconj(rotvec(o)), np.array([1.0, 0, 0]))                    # sideways axis of the straightened foot, seen from its rest pose
+        return qmul(c_foot, rotvec(ax * -(np.maximum(self.pitch[s], 0) * (1 - 0.75 * air))[:, None]))
+
+    def _clear(self, s):
+        """a swinging foot never scrapes the turf: how much it must be higher for its lowest point (toes, front, heel) to pass over it"""
+        sk, sc, n = self.sk, self.sc, self.n
+        a, c, _ = self._ankle(s, self.pitch[s])
+        t = self._toes(s, c)
+        an, tj = sk.h[sk.ix[f'foot.{s}']], sk.h[sk.ix[f'toe.{s}']]
+        j = a + qrot(c, bc((tj - an) * sc, n))
+        low = np.full(n, 9.0)
+        for v, w in sk.sole[s]:
+            z = (j + qrot(t, bc((v - tj) * sc, n)) if w > 0.5 else a + qrot(c, bc((v - an) * sc, n)))[:, 2]
+            low = np.minimum(low, z)
+        return np.maximum(-low, 0)
 
     def body(self):
         """hips, trunk, head, legs"""
@@ -290,6 +333,9 @@ class Player:
         put('neck', neck), put('head', head)
         self.c_head, self.head_yaw = head, ya
         Hh = sk.rig.fk(q, pel, sc)
+        for s in 'LR':
+            up = np.where(self.sup[s] < 0.5, self._clear(s), 0)
+            self.lift_[s] = np.where(self.sup[s] < 0.5, np.maximum(gauss(up, 0.012), up), 0)
         # legs that do not reach: first the heel lifts, then the hips sink
         full = sk.leg
         for s in 'LR':
@@ -322,10 +368,7 @@ class Player:
             for name, a0, d1 in ((f'thigh.{s}', sk.vec[f'thigh.{s}'], kn - hip), (f'shin.{s}', sk.vec[f'shin.{s}'], an2 - kn)):
                 put(name, align(bc(a0, n), bc(unit(np.cross(rp, a0)), n), d1, unit(np.cross(pole, d1))))
             put(f'foot.{s}', c_foot)
-            # the toes stay on the floor under a lifted heel, in the air they follow the foot
-            air = smooth01(self.ball[s][:, 2] / 0.05)
-            bend = gauss(np.maximum(self.pitch[s], 0) * (1 - 0.75 * air), 0.012)
-            put(f'toe.{s}', qmul(c_foot, rotvec(np.array([1.0, 0, 0]) * -bend[:, None])))
+            put(f'toe.{s}', self._toes(s, c_foot))
         self.q, self.H = q, sk.rig.fk(q, pel, sc)
         return self
 

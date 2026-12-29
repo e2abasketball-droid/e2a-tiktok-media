@@ -4,6 +4,9 @@ Same tactical sequence and clock as play 001, new bodies: every stroke has its o
     python3 tools/padel/play002.py [out.anim.json] [S1 S2 R1 R2]
 
 S1 server (orange), S2 his partner at the net, R1 receiver (petrol), R2 his partner. All four are right-handed for the whole take."""
+import os
+for _k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):        # four players in four processes: one core each
+    os.environ.setdefault(_k, '1')
 import json
 import os
 import sys
@@ -119,8 +122,8 @@ RD = (READY['C'], READY['A'], READY['N'])
 def serve_stroke(p, t):
     """underarm serve: racket back and up on the forehand side, drops under the ball, open face, long finish towards the target"""
     p.racket(t, [(-1.60, (0.24, 0.50, -0.42), (-0.25, 0.92, 0.30), (-0.85, -0.10, 0.45), 1.3), (-1.05, (0.26, 0.48, -0.40), (-0.10, 0.92, 0.35), (-0.80, 0.0, 0.55), 1.3),
-                 (-0.72, (0.52, 0.10, -0.34), (0.55, 0.25, 0.60), (-0.35, 0.62, 0.66), 1.3), (-0.42, (0.62, -0.34, -0.20), (0.42, -0.72, 0.50), (0.15, 0.55, 0.80), 1.0),
-                 (-0.17, (0.60, -0.18, -0.56), (0.48, -0.52, -0.62), (0.10, 0.86, 0.42), 1.4), (0.0, (0.48, 0.32, -0.70), (0.66, 0.22, -0.66), (0.0, 0.95, 0.3), 2.0),
+                 (-0.74, (0.54, 0.16, -0.32), (0.62, 0.30, 0.55), (-0.35, 0.72, 0.55), 1.3), (-0.42, (0.76, -0.14, -0.30), (0.70, -0.52, 0.36), (0.25, 0.68, 0.55), 1.0),
+                 (-0.18, (0.76, 0.06, -0.58), (0.78, -0.38, -0.42), (0.34, 0.80, 0.12), 1.3), (0.0, (0.48, 0.32, -0.70), (0.66, 0.22, -0.66), (0.0, 0.95, 0.3), 2.0),
                  (0.14, (0.12, 0.72, -0.34), (0.20, 0.92, 0.10), (-0.50, 0.40, 0.70), 1.6), (0.30, (-0.16, 0.56, 0.02), (-0.45, 0.55, 0.70), (-0.75, 0.0, 0.62), 1.2),
                  (0.62, *RD, 1.2)], fade=(0.35, 0.25))
 
@@ -225,6 +228,7 @@ def partner_net():
     p.path(pel, [(0, YN - 0.12), (tR - 0.3, YN - 0.02), (tR + 0.5, YN - 0.16), (tV, YN - 0.12), (tV + 0.35, YN - 0.02), (tE + 0.6, YN - 0.05), (tE + 1.30, YN - 1.05), (tT, YN - 1.40), (tT + 0.34, YN - 1.44), (tT + 1.05, YN - 2.70), (DUR, YN - 3.0)],
            [(0, 0.27), (tR, 0.29), (tR + 0.2, 0.32), (tE, 0.29), (tE + 0.9, 0.10), (tT, 0.05), (DUR, 0.04)], [(0, 0.0), (tR - 0.1, 0.10), (tR + 0.5, -0.06), (tV + 0.1, -0.12), (tV + 0.5, 0.0), (DUR, 0.0)])
     p.idle([(tT, 0.6)])
+    p.ready((0.0, tS - 0.05, 1.45, 0.017, 0.4), (5.35, 6.7, 1.5, 0.010, 2.0))
     p.start = {'L': ((x - 0.30, y + 0.04), YN + 0.18), 'R': ((x + 0.30, y - 0.02), YN - 0.18)}
     st = p.step
     st('R', 1.18, 1.38, (x + 0.34, y + 0.02), YN - 0.20, 0.035, 'fore'), st('L', 1.62, 1.82, (x - 0.27, y - 0.01), YN + 0.14, 0.035, 'fore')
@@ -244,7 +248,7 @@ def partner_net():
     hang(p, tT + 0.34)
     p.fist = np.zeros(N)
     # he does not turn round for the serve: he watches the receiver, the ball when it comes past him
-    eyes(p, (-1, tS + 0.30, (-2.7, 18.0, 1.15)), (tV - 0.42, tV + 0.02, (0.2, 17.0, 1.0)), (tE + 1.05, tT + 0.24, (0.66, 7.12, 1.62)), (tT + 0.55, DUR + 1, (-1.0, 2.0, 1.35)))
+    eyes(p, (-1, tS + 0.30, (-2.7, 18.0, 1.15)), (tV - 0.42, tV + 0.02, (0.2, 17.0, 1.0)), (tE + 1.05, tT + 0.24, (0.66, 7.12, 1.62)), (tT + 0.95, DUR + 1, (-0.6, 2.0, 1.35)))
     p.tap = (tT, TAP, np.array([0.30, 0.95, 0.0]))
     return p
 
@@ -267,6 +271,7 @@ def receiver():
            [(0, 0), (sp + 0.3, -0.10), (tR - 0.62, -0.24), (tR - 0.34, -0.46), (tR - 0.12, -0.36), (tR, -0.10), (tR + 0.16, 0.36), (tR + 0.45, 0.12), (tV, 0.0), (tV + 0.34, 0.20), (tE, 0.14), (tE + 0.7, 0.0), (DUR, 0.0)],
            [(0, 0), (tR - 0.2, -0.05), (tR, -0.10), (tR + 0.4, 0)])
     p.idle([(tR, 0.9)])
+    p.ready((0.0, tS - 0.12, 1.62, 0.019, 2.3))
     p.start = {'L': ((x + 0.31, y - 0.02), YF + 0.18), 'R': ((x - 0.31, y + 0.02), YF - 0.18)}
     st = p.step
     st('L', 1.05, 1.24, (x + 0.33, y + 0.02), YF + 0.14, 0.035), st('R', 1.40, 1.60, (x - 0.29, y - 0.01), YF - 0.20, 0.035), st('L', 2.30, 2.48, (x + 0.30, y - 0.03), YF + 0.16, 0.03)
@@ -312,6 +317,7 @@ def receiver_partner():
            [(0, 0), (tR + 0.3, 0.08), (tV, 0.0), (tE - 0.26, -0.40), (tE, -0.12), (tE + 0.25, 0.10), (tE + 1.0, 0.0), (DUR, 0.0)],
            [(0, 0), (tE - 0.2, -0.08), (tE, -0.24), (tE + 0.25, -0.20), (tE + 0.8, 0)])
     p.idle([(tE, 0.8)])
+    p.ready((0.0, tS + 0.02, 1.36, 0.016, 4.4), (3.65, 4.75, 1.4, 0.010, 1.0))
     p.start = {'L': ((x + 0.30, y), YF + 0.18), 'R': ((x - 0.30, y), YF - 0.18)}
     st = p.step
     st('R', 0.80, 1.0, (x - 0.33, y + 0.03), YF - 0.14, 0.035), st('L', 1.95, 2.14, (x + 0.27, y + 0.03), YF + 0.20, 0.035)
@@ -386,11 +392,11 @@ def save(players, out):
         w = p.sk.rig.point(p.q, p.H, p.sc, 'hand.L', p.sk.tool['ball']['P'])
         k = smooth01((T - (tD - 0.12)) / 0.12)[:, None]
         ball[m] = (w * (1 - k) + POS * k)[m]
-    t240 = np.arange(int(DUR * 480) + 1) / 480
+    t240 = np.arange(int(DUR * 960) + 1) / 960
     b240 = np.stack([np.interp(t240, T, ball[:, j]) for j in range(3)], -1)
     m = t240 >= tD
     b240[m] = RALLY.pos(t240[m])
-    extra = {'padel': {'v': 2, 'ball': {'fps': 480, 'pos': np.round(b240, 4).ravel().tolist()}, 'look': {p.pid: np.round(p.look[::4], 3).ravel().tolist() for p in players}, 'lookStep': 4, 'events': EVENTS,
+    extra = {'padel': {'v': 2, 'ball': {'fps': 960, 'pos': np.round(b240, 4).ravel().tolist()}, 'look': {p.pid: np.round(p.look[::4], 3).ravel().tolist() for p in players}, 'lookStep': 4, 'drop': float(tD), 'events': EVENTS,
                        'hits': {k: [float(v[0]), [float(x) for x in v[1]]] for k, v in HITS.items()}, 'paddles': pad, 'labels': {p.pid: p.label for p in players}, 'sc': {p.pid: p.sc for p in players}}}
     A = Anim('padel002', FPS, DUR, P, BallAnim(ball, rle([('S1' if t < tD else None) for t in T]), rle([None if t < tD else 'free' for t in T])), engine='e2a-padel-motion-v2', bones=BONES, extra=extra)
     A.save(out)

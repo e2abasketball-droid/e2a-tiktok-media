@@ -44,6 +44,7 @@ def export(pid):
         w = w / w.sum(1, keepdims=True)
         js['parts'][k] = {'n': len(V), 'pos': put(three(V), '<f4'), 'tri': put(T, '<u4'), 'joint': put(ix, '<u2'), 'weight': put(w, '<f4'), 'edge': put(d, '<f4')}
     js['chest'] = g['shirt_chest'].tolist()
+    js['shirtHem'] = float(g['shirt_V'][g['shirt_d'][:, 2] < 0.004, 2].max())
     body = [p for p in G['prims'] if p['name'] == 'E2A_Body']
     P = np.asarray(body[0]['pos'], float)
     P = np.stack([P[:, 0], -P[:, 2], P[:, 1]], 1) if P[:, 1].max() > 1.9 else P                          # glb axes -> play axes

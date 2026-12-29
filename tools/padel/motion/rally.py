@@ -18,7 +18,16 @@ class Rally:
 
     def leg(self, t0, p0, v0, t_max):
         s, e = B.fly(p0, v0, t_max)
-        return np.array([x for x, _ in s]) + t0, np.array([p for _, p in s]), [dict(k, t=float(k['t'] + t0)) for k in e]
+        ts, ps = np.array([x for x, _ in s]), np.array([p for _, p in s], float)
+        for k in e:                                             # the exact moment and place of a contact lies between two steps: it belongs to the path
+            if k['k'] in ('bounce', 'wall'):
+                i = int(np.abs(ts - k['t']).argmin())
+                if abs(ts[i] - k['t']) < 1e-6:
+                    ps[i] = k['p']
+                else:
+                    i = np.searchsorted(ts, k['t'])
+                    ts, ps = np.insert(ts, i, k['t']), np.insert(ps, i, k['p'], axis=0)
+        return ts + t0, ps, [dict(k, t=float(k['t'] + t0)) for k in e]
 
     def on_grid(self, ts, ps, t):
         t = round(t * GRID) / GRID
