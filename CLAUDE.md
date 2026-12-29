@@ -94,7 +94,7 @@ Details: `docs/e2a-video-memory/09-production-automation.md`.
   brand files, quality tiers). **New sports videos it can already make use it by default**; padel is complete, the other sports are interfaces, so
   **basketball stays on its production line (gev2)** until the owner approves a move. Approved films are not migrated.
 - Start: `documentation/E2A_GRAPHICS_ENGINE_MASTER.md`, then `ENGINE_PROGRESS.md`. Commands: `node scripts/e2a-engine.mjs bundle|render|gpu` (from `template/`).
-  Its `--workers n` is the one tested exception to "never parallel renders": 2 at 1080p in 15 GB; check the frames with `qc_frames002.py`.
+  Its `--workers n` is the one tested exception to "never parallel renders": 2 at 1080p in 15 GB; check the frames with `tools/e2a_engine/qc.py frames`.
 - Client brands live in `template/public/e2a-engine/branding/<client>/` and are gitignored; never name a client in versioned files.
 
 ## 7. Memory index — open only what you need
