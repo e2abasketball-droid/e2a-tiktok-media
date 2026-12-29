@@ -133,6 +133,37 @@ if __name__ == '__main__':
             if near(proj(C, Q.ball(t)[None]), 0.04) and (kind != 'sub' or min(abs(t - h) for h in hits) < 0.03):
                 worst.setdefault('ball', v)
         R.append((not worst, f'{kind} "{text}" clear of players and ball', ', '.join(f'{k} at {v:.1f} s' for k, v in worst.items()) or 'free'))
+    # the numbered tags of the recap hang from a point of the court: their box moves with the camera
+    k = min(W, H) / 1080
+    subs = [b for b in boxes() if b[0] == 'sub']
+    for q in [q for q in F['titles'] if q['kind'] == 'step']:
+        sz, right, worst = q['size'], q.get('x', 1) >= 0, {}
+        w, h, L_ = 4 * k + 0.84 * sz + width(str(q['index']), 800, sz) + width(q['text'], 700, sz), 1.2 * sz, 1.25 * sz
+        for v in np.arange(q['t0'] + 0.1, q['t1'] - 0.1, 1 / 30):
+            s = [r for r in F['shots'] if v >= r['from'] - 1e-6][-1]
+            t = float(np.ravel(curve(s['time'], v))[0])
+            C, i = camera(s, v), min(Q.N - 1, int(round(t * Q.FPS)))
+            x, y = proj(C, q['p'])[0][:2]
+            gap = L_ if q.get('flat') else -1.5 * k
+            x0, x1 = (x + gap, x + gap + w) if right else (x - gap - w, x - gap)
+            y0 = y - 0.60 * sz if q.get('flat') else y - L_ - 1.16 * sz
+            y1 = y0 + h
+            hit = lambda p, rad: bool(((p[:, 3] > 0) & (p[:, 0] > x0 - rad * p[:, 2]) & (p[:, 0] < x1 + rad * p[:, 2]) & (p[:, 1] > y0 - rad * p[:, 2]) & (p[:, 1] < y1 + rad * p[:, 2])).any())
+            if x0 < S['side'] or x1 > W - S['side'] or y0 < 24 * k or y1 > H - S['bottom']:
+                worst.setdefault('edge of the picture', v)
+            if x1 > logo[0] - 8 and y0 < logo[3] + 8:
+                worst.setdefault('logo', v)
+            for b in subs:
+                if b[2] <= v < b[3] and x0 < b[4][2] and x1 > b[4][0] and y1 > b[4][1]:
+                    worst.setdefault('subtitle', v)
+            for pid, J in JO.items():
+                if hit(proj(C, J['head'][i]), 0.10):
+                    worst.setdefault(f'head of {pid}', v)
+                if hit(proj(C, J['racket'][i]), 0.10):
+                    worst.setdefault(f'racket of {pid}', v)
+            if hit(proj(C, Q.ball(t)[None]), 0.033):
+                worst.setdefault('ball', v)
+        R.append((not worst, f'step "{q["text"]}" clear of heads, rackets, ball, logo and subtitle', ', '.join(f'{a} at {b:.2f} s' for a, b in worst.items()) or 'free'))
     bad = [r for r in R if not r[0]]
     for ok, n, t in bad:
         print('FAIL', n, '|', t)
