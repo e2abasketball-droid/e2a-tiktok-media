@@ -278,10 +278,19 @@ def pnr_tag(pid='e2al9-pnr-tag', title='E2AL-009 pick and roll: drop, the low ma
     p.move('X1', max(t + 0.1, p.m['X1'].t + 0.02), [(2.45, 7.55)], 'adjust')
     if not extra:
         return reg(p, end=c + 1.6)
+    # V10 (owner 29 Dec, possession 3): ball to the left wing -> the far (right) corner's defender becomes the LOW MAN; the
+    # right-side 45 defender sinks a little. Ball to the left corner -> low man drops to the rim line, the far 45 defender
+    # is in help position too, but higher / less deep than the low man.
+    p.move('X2', t + 0.15, [(3.6, 2.45), (1.0, 2.5)], 'run', tag='new low man: far corner leaves the corner, help spot (ball on the wing)')
+    p.mark('newlow', t + 0.15)
+    taught(p, 'X2', t + 0.15, p.m['X2'].t + 0.3, 'new low man: the far corner defender takes the help spot')
+    p.move('X1', max(t + 0.45, p.m['X1'].t + 0.02), [(2.05, 6.7)], 'shuffle', tag='far 45: sinks toward help (ball on the wing)')
     t2 = r3(c + 1.15)
     c2 = p.pass_('O4', 'O3', t2, mark='extra', fl=CHEST_FL)  # SYS-2: chest pass apex <= 2.4 m in V3.3 (was 2.57 m)
     closeout(p, 'X3', t2 + 0.05, (-5.85, 2.0), chop=1.1)
     p.move('X4', t2 + 0.15, [(-2.9, 6.5)], 'shuffle', tag='jump to the ball')
+    p.move('X2', max(t2 + 0.1, p.m['X2'].t + 0.02), [(0.6, 2.25)], 'adjust', tag='low man: rim line (ball in the corner)')
+    p.move('X1', max(t2 + 0.15, p.m['X1'].t + 0.02), [(1.35, 5.05)], 'shuffle', tag='far 45: help position, higher than the low man')
     p.mark('contest', c2 + 0.75)
     return reg(p, end=c2 + 1.8)
 

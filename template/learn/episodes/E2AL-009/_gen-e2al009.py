@@ -98,7 +98,8 @@ def read_need(txt):
 # ---------------------------------------------------------------------------------------------------------- the edit
 def build(words, voice, music=None, script='script.json'):
     SC = json.load(open(os.path.join(D, script)))
-    V9 = SC.get('version') == 'V9'
+    V9 = SC.get('version') in ('V9', 'V10')
+    V10 = V9 and os.environ.get('E2AL009_V10') == '1'     # V10 (owner 29 Dec): possession 3 low man; same audio and script as V9
     KEYS = SC['keys']                                   # V6: every script line has a key (mk_script.py)
     L = {KEYS[k]: [w for w in words if w['line'] == k] for k in range(len(SC['lines']))}
     NEXT = {KEYS[k]: KEYS[k + 1] for k in range(len(KEYS) - 1)}
@@ -656,8 +657,10 @@ def build(words, voice, music=None, script='script.json'):
     clip('11-p3-slow', t0, t1, 'pos3', [(t0, 1.7), (W('p3slow', 'tags') + 0.3, 2.95), (W('p3slow', 'recovers') + 0.3, 4.2), (W('p3slow', 'Kickout') + 0.3, 4.8), (W('p3slow', 'Extra') + 0.2, 6.4), (W('p3slow', 'controlled') + 0.3, 7.7), (t1, DUR['pos3'])],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          std('pos3', t0, t1) + passes('pos3', t0, t1) + [ring('X3', W('p3slow', 'low') - 0.1, W('p3slow', 'Extra') - 0.2, GOLD, 1.0, True), cov('X3', 'O5', W('p3slow', 'tags'), W('p3slow', 'Kickout') - 0.2, GOLD), ring('X5', W('p3slow', 'big') - 0.1, W('p3slow', 'Kickout'), GOLD, 0.95),
-                                                         ring('X3', W('p3slow', 'controlled') - 0.1, t1, GOLD, 1.0, True)],
-         [pin('X3', 'TAGS THE ROLLER', W('p3slow', 'tags') - 0.1, W('p3slow', 'big') - 0.1, 'gold'), pin('X5', 'RECOVERS', W('p3slow', 'big'), W('p3slow', 'Kickout'), 'white'), pin('O3', 'EXTRA PASS', W('p3slow', 'Extra'), W('p3slow', 'controlled') - 0.1, 'white'), pin('X3', 'CONTROLLED CLOSEOUT', W('p3slow', 'controlled'), t1, 'gold')])
+                                                         ring('X3', W('p3slow', 'controlled') - 0.1, t1, GOLD, 1.0, True)]
+         + ([ring('X2', W('p3slow', 'Kickout') - 0.1, t1, GOLD, 1.0), ring('X1', W('p3slow', 'Extra') + 0.3, t1, WHITE, 0.95)] if V10 else []),
+         [pin('X3', 'TAGS THE ROLLER', W('p3slow', 'tags') - 0.1, W('p3slow', 'big') - 0.1, 'gold'), pin('X5', 'RECOVERS', W('p3slow', 'big'), W('p3slow', 'Kickout'), 'white'), pin('O3', 'EXTRA PASS', W('p3slow', 'Extra'), W('p3slow', 'controlled') - 0.1, 'white'), pin('X3', 'CONTROLLED CLOSEOUT', W('p3slow', 'controlled'), t1, 'gold')]
+         + ([pin('X2', 'NEW LOW MAN', W('p3slow', 'Kickout'), t1, 'gold')] if V10 else []))
     item('badge', S('p3slow') - 0.1, t1, text='REPLAY · ANALYSIS')
     # summary: seven principles
     cut['summary'] = r3(S('sum') - 0.2)

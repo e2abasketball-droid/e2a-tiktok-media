@@ -25,3 +25,8 @@ Hilo «Rehacer Learn 009: ayudas y rotaciones» (23 dic 2026). Petición del due
 - Render /home/user/e009v9 (bridge 2ff7309e, ~2 s/frame, ~10 h). Master audio re-encoded with `-aac_tns 0`: the default AAC encoder (TNS) made a +0.4 dBTP spike at 5:28 from a -3.2 dBTP wav.
 - Master: e2a-learn-masters PR #78 merged (9689b9d6), e2al-009/..._master_V9.mp4, sha256 cc1021df…, 497.03 s, -14.8 LUFS, -2.8 dBTP. V8 removed (owner standing OK 28 Dec 08:49Z).
 - STT (Scribe) of the new lines and the last 10 s: word for word.
+
+## V10 (29 Dec 2026) — possession 3 low man (owner 29 Dec 19:36Z)
+- pnr_tag(extra=True) only (e2al9-pos3): ball to the left wing -> X2 (far corner) becomes the low man; X1 (far 45) sinks; ball to the left corner -> X2 on the rim line (0.6, 2.25), X1 in help (1.35, 5.05), higher than the low man. 11-p3-slow: ring + pin NEW LOW MAN on X2, ring on X1 (env E2AL009_V10=1, props.v10).
+- Render: ONLY 11-p3-game + 11-p3-slow as a piece (582 frames, film frames 13753-14334), new pos3 anim copied INTO the bundle (bundle/public/gev2/anim: the bundle keeps its own copy of the bodies). Middle GOP 13715-14334 re-encoded with the exporter's x264 settings, rest of V9 stream-copied (segment muxer at keyframes 13715/14335 + concat). Frames outside are bit-identical to V9.
+- WARNING: a changed play changes every frame signature (plays are embedded in the edit): running the exporter on the full film directory deletes ALL frames (happened here; V9 frames lost, V9 MP4 kept).
