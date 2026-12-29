@@ -102,6 +102,8 @@ export const calmFor = (E: Effect, e: IntelEvent, o: Build, k = E.calm ?? (E.fro
 export const EFFECTS: Effect[] = [
   {name: 'playerRing', purpose: 'who matters now: ball handler, attacker, defender, helper, beaten, open', when: 'one or two players at a time; the hero of the play all the way', params: 'ids, state, r', role: 'attack', from: [], draw: 0.4, min: 0.6, cast: all, calm: 0,
     build: (e, o) => ({floor: [F('playerRing', {ids: e.players, state: e.geometry.state}, o.clip)]})},
+  {name: 'spotLight', purpose: 'who matters now, lit by a coloured spotlight instead of a ring (opt-in, pair with calm)', when: 'one player at a time', params: 'ids, color, role, r, a', role: 'attack', from: [], draw: 0.45, min: 0.6, cast: all, calm: 0,
+    build: (e, o) => ({floor: [F('spotLight', {ids: e.players}, o.clip)]})},
   {name: 'spot', purpose: 'the picture calms down except one to three players', when: 'before an idea, instead of a second graphic', params: 'players, r, k', role: 'info', from: [], draw: 0.3, min: 0.6, cast: all, calm: 0,
     build: (e, o) => ({calm: [{clip: o.clip, players: e.players, r: 1.5}]})},
   {name: 'route', purpose: 'where a body really goes, written by the body', when: 'a cut, a roll, a drive that decides the play', params: 'id, from, to, lead, tail', role: 'attack', from: [], draw: 0, min: 0.6, cast: all, calm: 0,

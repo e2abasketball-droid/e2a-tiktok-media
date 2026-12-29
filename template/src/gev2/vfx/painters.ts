@@ -113,6 +113,25 @@ const mark = (g: G, c: FloorCtx, id: string, state: string, on = 1, o: {r?: numb
 /** the man with the ball: a help is only understood when the threat is seen first. `ball: false` leaves him out */
 const threat = (c: FloorCtx, a: any, t0?: number): string | null => { const h = a.ball === false ? null : a.ball ?? holderAt(c.anim, t0 === undefined ? c.t : Math.min(c.t, t0)); return h && h !== a.man && h !== a.d && team(h) !== team(a.d) ? h : null; };
 /** {ids | id, state?, r?} */
+/** opt-in (owner 29 Dec, Virtus V005): instead of a ring, the player stands in a coloured SPOTLIGHT: a theatre-spot disk of light on the floor
+ *  (white-hot centre, coloured body, soft but visible edge) and a wide faint spill. Pair it with the scene's `calm` on the same ids, so the rest
+ *  of the picture steps back and he looks lit from above. {ids | id, color?, role?, r? (m, 1.05), a? (0.9)} */
+registerPainter('spotLight', (g, c, a) => {
+  const on = easeOut(clamp(c.since / 0.45)), A = g.globalAlpha, k = (a.a ?? 1) * on, R = (a.r ?? 0.85) * mix(0.8, 1, on);
+  for (const id of (a.ids ?? [a.id]) as string[]) {
+    const [x, y] = c.foot(id), color = a.color ?? c.pal[(a.role ?? (team(id) === 'X' ? 'defence' : 'attack')) as Role];
+    g.globalAlpha = A;
+    pool(g, x, y, R * 1.7, color, 0.2 * k);
+    const gr = g.createRadialGradient(x, y, 0, x, y, R);
+    gr.addColorStop(0, tint(blend(color, '#FFFFFF', 0.75), 0.95 * k));
+    gr.addColorStop(0.45, tint(blend(color, '#FFFFFF', 0.4), 0.85 * k));
+    gr.addColorStop(0.84, tint(blend(color, '#FFFFFF', 0.15), 0.8 * k));
+    gr.addColorStop(0.92, tint(color, 0.55 * k));
+    gr.addColorStop(1, tint(color, 0));
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill();
+  }
+  g.globalAlpha = A;
+});
 registerPainter('playerRing', (g, c, a) => { for (const id of (a.ids ?? [a.id]) as string[]) mark(g, c, id, a.state ?? (team(id) === 'X' ? 'defender' : 'attacker'), clamp(c.since / 0.4), a); });
 
 // ---------------------------------------------------------------- where: routes

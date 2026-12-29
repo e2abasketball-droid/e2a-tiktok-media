@@ -1,6 +1,6 @@
 {
- "id": "E2A_VIRTUS_MADRID_SLOB_ALLEY_OOP_V003",
- "about": "Hybrid reel D (owner 27 Dec 2026): real Virtus Bologna SLOB (double screen to receive, hand-off into ball screen, away screen on the weak side, low man hesitates, lob alley-oop), then this 3D half. Play gev2-virtus-d, take fEziDgFqi6ig3i58wWY6. V002 (owner 29 Dec): hand-off at the top, ball screen at the centre, away screen on the right side, closer cameras. V003-V004 (owner 29 Dec 12:52Z, 14:42Z X2 over the top): no hand-off in the 3D, ball screen higher above the arc.",
+ "id": "E2A_VIRTUS_MADRID_SLOB_ALLEY_OOP_V005",
+ "about": "Hybrid reel D (owner 27 Dec 2026): real Virtus Bologna SLOB (double screen to receive, hand-off into ball screen, away screen on the weak side, low man hesitates, lob alley-oop), then this 3D half. Play gev2-virtus-d, take fEziDgFqi6ig3i58wWY6. V002 (owner 29 Dec): hand-off at the top, ball screen at the centre, away screen on the right side, closer cameras. V003-V004 (owner 29 Dec 12:52Z, 14:42Z X2 over the top): no hand-off in the 3D, ball screen higher above the arc. V005 (owner 29 Dec 18:45Z): coloured spotlights instead of rings.",
  "words": "virtus-d.words.json",
  "play": "gev2-virtus-d",
  "t0": 25.36,
@@ -45,12 +45,12 @@
    "why": "hand-off into the ball screen: two defenders go to the ball",
    "floor": [
     {
-     "painter": "playerRing",
+     "painter": "spotLight",
      "args": {
       "ids": [
        "O2"
       ],
-      "state": "handler"
+      "role": "attack"
      },
      "clip": [
       "w:hand-off",
@@ -58,12 +58,12 @@
      ]
     },
     {
-     "painter": "playerRing",
+     "painter": "spotLight",
      "args": {
       "ids": [
        "X5"
       ],
-      "state": "helper"
+      "role": "defence"
      },
      "clip": [
       "w:pull",
@@ -72,11 +72,12 @@
     }
    ],
    "calm": [
-    "O1",
     "O2",
-    "X1",
-    "X2"
-   ]
+    "O5",
+    "X2",
+    "X5"
+   ],
+   "calm_k": 0.8
   },
   {
    "beat": "free",
@@ -129,19 +130,25 @@
      "out": 0.0
     },
     {
-     "painter": "playerRing",
+     "painter": "spotLight",
      "args": {
       "ids": [
        "X4"
       ],
-      "state": "error"
+      "role": "error"
      },
      "clip": [
       "w:low",
       "end"
      ]
     }
-   ]
+   ],
+   "calm": [
+    "O2",
+    "O5",
+    "X4"
+   ],
+   "calm_k": 0.85
   },
   {
    "beat": "away",
@@ -191,12 +198,12 @@
      "in": 0.05
     },
     {
-     "painter": "playerRing",
+     "painter": "spotLight",
      "args": {
       "ids": [
        "X4"
       ],
-      "state": "error"
+      "role": "error"
      },
      "clip": [
       0.1,
@@ -204,7 +211,14 @@
      ]
     }
    ],
-   "again": "back to the ball screen: what happens on the other side"
+   "again": "back to the ball screen: what happens on the other side",
+   "calm": [
+    "O4",
+    "X3",
+    "O3",
+    "X4"
+   ],
+   "calm_k": 0.85
   },
   {
    "beat": "dilemma",
