@@ -20,7 +20,7 @@ Python is `/opt/venv-bpy/bin/python` (a venv with `bpy==5.3.0 numpy scipy fontto
 | Edit | `edit002.py social\|edu` | shots, cameras, graphics, titles, subtitles, sounds; each format has its own cameras |
 | Judge, cameras | `qc_view002.py` | every strike is in the picture and not behind the tape, a body or a title; camera speed; nobody at the lens |
 | Judge, texts | `qc_text002.py` | margins, logo, size, reading time, no title over head, racket, body or ball |
-| Judge, frames | `qc_frames002.py` | the rendered frames: ball visible where the play puts it, logo untouched in every frame, no black or burnt frame |
+| Judge, frames | `qc_frames002.py` | the rendered frames: ball visible where the play puts it, logo untouched in every frame, no black or burnt frame, no flash (light that changes in one frame outside a cut) |
 | Picture | `template/src/padel/v2/` | `court.ts`, `hall.ts`, `arena.glsl.ts` (place), `cast.ts`, `wear.ts`, `racket.ts` (players), `gfx.ts` (tactical graphics on the floor and in the air), `Overlay.tsx` (titles), `spec.ts` (the vocabulary of a film) |
 
 ### A new film with V2

@@ -297,7 +297,7 @@ def edu():
     # the point stroke after stroke
     v = v_('build')
     a, b, c = v + 1.05, v + 2.95, v + 4.35
-    add('build', [(0, tS - 0.45), (1.05, tS), (2.95, tR), (4.35, tV), (5.60, B_VOLLEY['t']), (-1, B_VOLLEY['t'] + 0.14)], [(0, (7.4, -4.2, 8.2), (0.0, 8.4, 0), 38), (-1, (5.4, -6.0, 8.9), (0.0, 8.7, 0), 38)], hide=['near', 'right', 'plates'], ballPx=16, gfx=recap(v, a, b, c, e_('build'), 7))
+    add('build', [(0, tS - 0.45), (1.05, tS), (2.95, tR), (4.35, tV), (5.60, B_VOLLEY['t']), (-1, B_VOLLEY['t'] + 0.14)], [(0, (7.4, -4.2, 8.2), (0.2, 7.0, 0), 41), (-1, (5.4, -6.0, 8.9), (0.1, 7.2, 0), 41)], hide=['near', 'right', 'plates'], ballPx=16, gfx=recap(v, a, b, c, e_('build'), 7))
     v = v_('partners')
     add('partners', [(0, MEET - 0.62), (0.92, MEET), (1.5, MEET + 0.20), (-1, MEET + 0.85)], [(0, (0.35, 11.3, 1.58), (0.62, 7.2, 1.18), 35), (-1, (0.05, 10.8, 1.52), (0.60, 7.1, 1.16), 34)], focus=[key(v, [0, 7.2, 1.3], 0.012), key(e_('partners'), [0, 6.4, 1.3], 0.012)], hide=['plates'], ballPx=0)
     L = dict(kind='list', t1=C['build'] - 0.05, size=46)
@@ -306,7 +306,7 @@ def edu():
               dict(kind='key', t0=C['space'] + 0.75, t1=C['volley'] - 0.05, text='ESPACIO\nGENERADO', size=88),
               dict(kind='key', t0=C['volley'] + 1.55, t1=C['answer'] + 0.0, text='JUEGA\nAL CENTRO', size=88),
               dict(L, t0=31.05, text='REDUCE ÁNGULOS', index=1), dict(L, t0=C['doubt'] + 0.05, text='GENERA DUDAS', index=2), dict(L, t0=C['error'] + 0.05, text='PROVOCA UNA\nRESPUESTA DIFÍCIL', index=3),
-              dict(kind='step', t0=a, t1=C['partners'] - 0.05, dim=b, text='SAQUE', index=1, p=[2.41, 2.37, 0.65], size=38, x=-18, flat=True),
+              dict(kind='step', t0=a, t1=C['partners'] - 0.05, dim=b, text='SAQUE', index=1, p=[2.41, 2.37, 0.65], size=38, x=18, flat=True),
               dict(kind='step', t0=b, t1=C['partners'] - 0.05, dim=c, text='RESTO', index=2, p=list(PT['return']), size=38, x=14),
               dict(kind='step', t0=c, t1=C['partners'] - 0.05, text='VOLEA', index=3, p=list(PT['volley']), size=38, x=-18, flat=True),
               dict(kind='close', t0=C['partners'] + 0.35, t1=C['end'], text='NO GOLPEES\nMÁS FUERTE.\nJUEGA MÁS\nINTELIGENTE.', size=92)]
