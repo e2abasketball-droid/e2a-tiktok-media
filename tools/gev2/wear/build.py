@@ -100,8 +100,8 @@ def wear(name, out, p, rig):
         v = q['V']
         js['parts'][k] = {'n': len(v), 'pos': put(np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1), '<f4'), 'tri': put(q['T'], '<u4'), 'joint': put(ix, '<u2'), 'weight': put(w / w.sum(1, keepdims=True), '<f4'), 'edge': put(q['d'], '<f4')}
         d, i = cKDTree(v).query(p.V, k=4)
-        u = 1 / np.maximum(d, 1e-4)
-        cover = np.maximum(cover, np.where((d[:, 0] < 0.15) & ~bare, (q['d'][:, cols].min(1)[i] * u).sum(1) / u.sum(1), -1))
+        u = 1 / np.maximum(d, 1e-4)                         # skin ends sooner under the collar: raised arms push the shoulders through it
+        cover = np.maximum(cover, np.where((d[:, 0] < 0.15) & ~bare, ((q['d'][:, cols] * np.array([1.8, 1, 1])[list(cols)]).min(1)[i] * u).sum(1) / u.sum(1), -1))
     js['chest'], js['shirtHem'] = g['shirt']['chest'], float(g['shirt']['V'][g['shirt']['d'][:, 2] < 0.004, 2].max())
     js['body'] = {'n': len(p.V), 'cover': put(cover, '<f4')}
     os.makedirs(os.path.join(out, 'wear'), exist_ok=True)
