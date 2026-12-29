@@ -1,0 +1,8 @@
+{
+ "id": "E2A_ISPORTCOACH_BASKETBALL_001_SOCIAL_V002",
+ "voice": {"name": "Jaime - Natural, Social Media & Ads", "voice_id": "yUBiFsgmyIvzo44axZ87", "model_id": "eleven_v4", "generations_count": 1, "settings": "none (connector defaults)"},
+ "narrator_override": true,
+ "override_owner_message": "Owner chose Jaime for the iSportCoach prototype (28 Dec 2026 20:14Z); V002 brief (29 Dec 00:15Z) orders a NEW social narration: natural, powerful, sporty Spanish, immediate start.",
+ "take": {"flow": "c6DHC31fCkuRdCKNLdLl", "generation": "5k3NWqkcY8QJBIIBeGw5", "credits": 292, "seconds": 24.11, "file": "take-jaime-v002-social.mp3", "never_regenerate": true},
+ "prompt": "[urgent, powerful, fast] El bloqueo crea la ventaja. [driving, confident] La siguiente decisión la convierte en canasta. [energetic] El bloqueo directo obliga a la defensa a reaccionar. [quick, building] El bloqueador recibe en el short roll y lee la ayuda. [sharp] Si la defensa se cierra, aparece el pase. [punchy, clear] Pero para aprovechar esa ventaja, necesita tres cosas: recibir en equilibrio, orientarse hacia el juego y decidir antes de que llegue la ayuda. [confident, rising] Así se construye una ventaja colectiva. [punchy, conclusive] Entiende el juego. Mejora tu juego."
+}
