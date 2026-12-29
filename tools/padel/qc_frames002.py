@@ -4,7 +4,7 @@
 
 ball   where the play says the ball is, the picture shows it. It may only be missing behind a body, a racket, a net band or a title
 logo   the plate in the corner is the same picture in every frame until the end card, and equal to the client's file
-light  no black, burnt or tiled frame"""
+light  no black, burnt or tiled frame, and no part of the picture that gets lighter or darker in one frame outside a cut"""
 import json
 import os
 import sys
@@ -36,6 +36,8 @@ def look(i):
     x, y, k, ok = X.proj(C, p)[0]
     im = np.asarray(Image.open(os.path.join(DIR, f'f{i:05d}.jpg')).convert('RGB')).astype(int)
     out = dict(i=i, shot=s['id'], t=t, mean=float(im.mean()), hot=float((im.min(2) > 250).mean()), logo=im[LY + 6:LY1 - 6, LX + 6:LX1 - 6][::3, ::3].astype(np.uint8))
+    g = im[:H // 24 * 24, :W // 16 * 16].mean(2)[::2, ::2]
+    out['grid'] = g.reshape(12, g.shape[0] // 12, 8, g.shape[1] // 8).mean((1, 3))
     r = max(0.0325 * k, 4)
     if not ok or not (r < x < W - r and r < y < H - r):
         return dict(out, ball='out')
@@ -82,9 +84,21 @@ if __name__ == '__main__':
     miss = [d for d in D if d['ball'] == 'MISSING']
     ref = np.median(np.stack([d['logo'] for d in D[::7]]).astype(int), 0)
     ld = np.array([np.abs(d['logo'].astype(int) - ref).mean() for d in D])
+    G = np.stack([d['grid'] for d in D]).reshape(len(D), -1)
+    st = np.diff(G, axis=0)                    # st[n]: step from frame n to n + 1
+    cut = {int(np.ceil(q['from'] * FPS - 1e-6)) for q in F['shots']}
+    flash = []
+    for n in range(1, len(st) - 1):
+        if any(abs(L[n + 1] - c) <= 1 for c in cut):
+            continue
+        lone = (np.abs(st[n]) > 2.5) & (np.abs(st[n]) > 4 * np.maximum(np.abs(st[n - 1]), np.abs(st[n + 1])))
+        up, down = (lone & (st[n] > 0)).sum(), (lone & (st[n] < 0)).sum()      # one sign is light; both signs is a thing that crosses, like the tape of the net
+        if max(up, down) >= 6 and min(up, down) <= max(up, down) / 4:
+            flash.append((L[n + 1], int(lone.sum()), round(float(np.abs(st[n][lone]).max()), 1)))
     R = [(len(L) == END, 'every frame looked at', f'{len(L)} of {END}'),
          (not miss, 'ball shown wherever the play puts it', f'{len(seen)} of {len(inn)} frames with the ball in the picture; unexplained: {[(d["i"], d["shot"], d["xy"]) for d in miss][:12]}'),
          (float(ld.max()) < 6, 'logo plate identical in every frame', f'largest mean difference {ld.max():.1f} of 255 at frame {D[int(ld.argmax())]["i"]}'),
+         (not flash, 'no flash: nothing changes its light in one frame outside a cut', f'(frame, cells of 96, step of 255) {flash[:12]}'),
          (min(d['mean'] for d in D) > 25, 'no black frame', f'darkest {min(d["mean"] for d in D):.0f} of 255'),
          (max(d['hot'] for d in D) < 0.10, 'no burnt frame', f'{100 * max(d["hot"] for d in D):.1f} % of pure white at most')]
     why = {}

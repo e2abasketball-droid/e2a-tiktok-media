@@ -92,10 +92,12 @@ const End: React.FC<{film: Film; t: number; k: number}> = ({film, t, k}) => {
 };
 /** a soft dark veil only behind words, so that type is read on any picture without a box */
 const Veil: React.FC<{film: Film; t: number}> = ({film, t}) => {
-  const q = film.titles.filter((x) => x.kind !== 'step' && t >= x.t0 && t < x.t1), a = q.reduce((n, x) => Math.max(n, fade(t, x.t0, x.t1, 0.3, 0.3)), 0), tall = film.height > film.width, sub = film.subs.some((s) => t >= s.t0 - 0.2 && t < s.t1 + 0.2);
+  const q = film.titles.filter((x) => x.kind !== 'step' && t >= x.t0 && t < x.t1), a = q.reduce((n, x) => Math.max(n, fade(t, x.t0, x.t1, 0.3, 0.3)), 0), tall = film.height > film.width,
+    // the veil of the subtitles comes and goes in 0.4 s: switched on and off in one frame it reads as a flash on the floor
+    sub = film.subs.reduce((n, s) => { const x = Math.min(1, Math.max(0, Math.min(t - (s.t0 - 0.6), s.t1 + 0.6 - t) / 0.4)); return Math.max(n, x * x * (3 - 2 * x)); }, 0);
   return (<>
     <AbsoluteFill style={{opacity: 0.35 + 0.65 * a, background: tall ? 'linear-gradient(180deg, rgba(2,20,30,.62) 0%, rgba(2,20,30,.40) 20%, rgba(2,20,30,0) 38%)' : 'linear-gradient(100deg, rgba(2,20,30,.62) 0%, rgba(2,20,30,.34) 26%, rgba(2,20,30,0) 46%)'}} />
-    {sub ? <AbsoluteFill style={{background: tall ? 'linear-gradient(0deg, rgba(2,20,30,.42) 8%, rgba(2,20,30,.34) 24%, rgba(2,20,30,0) 36%)' : 'linear-gradient(0deg, rgba(2,20,30,.52) 0%, rgba(2,20,30,0) 24%)'}} /> : null}
+    {sub > 0 ? <AbsoluteFill style={{opacity: sub, background: tall ? 'linear-gradient(0deg, rgba(2,20,30,.42) 8%, rgba(2,20,30,.34) 24%, rgba(2,20,30,0) 36%)' : 'linear-gradient(0deg, rgba(2,20,30,.52) 0%, rgba(2,20,30,0) 24%)'}} /> : null}
   </>);
 };
 export const Overlay: React.FC<{film: Film}> = ({film}) => {
