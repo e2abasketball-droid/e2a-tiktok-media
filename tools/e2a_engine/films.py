@@ -65,6 +65,11 @@ def dress(which):
         if i == 'receiver':                 # where the receiver stood, and how far the glass sends them
             g[:] = [q for q in g if q['k'] != 'move' and not (so and q.get('color') == 'petrol')]
             tac += [dict(k='ghost', on='R1', at=3.4, t0=a0, t1=a1, fadeIn=0.2)]
+            if so:                          # upright picture: the lens turns between the player and the place they left, and opens until both are in
+                u, w = [np.asarray(E.hips('R1', t), float).reshape(-1)[:2] for t in (3.4, 4.3)]
+                for c in s['cam']:
+                    c['tgt'] = [c['tgt'][0] + 0.42 * float(u[0] - w[0]), c['tgt'][1] + 0.42 * float(u[1] - w[1]), c['tgt'][2]]
+                s['keep'] = [[float(u[0]) + d, float(u[1]), 1.0] for d in (-0.38, 0.38)] + ['R1']
             if not so:
                 tac += [dict(k='heat', on=['R1'], t0=a0 + 0.2, t1=a1, **{'from': 3.3, 'to': 4.75}, radius=0.45)]
             else:
