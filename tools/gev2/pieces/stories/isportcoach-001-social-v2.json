@@ -1,0 +1,201 @@
+{
+ "id": "E2A_ISPORTCOACH_BASKETBALL_001_SOCIAL_V002",
+ "about": "iSportCoach V002 social (owner brief 29 Dec 2026 00:15Z): 25 s high-retention reel, hook from frame 0, match cut to training, short close. Play gev2-srbc3, brand isportcoachV2, format isportcoach_social.py.",
+ "words": "isportcoach-001-social-v2.words.json",
+ "play": "gev2-srbc3",
+ "brand": "isportcoachV2",
+ "freeze": 5.62,
+ "overrides": {
+  "arena": {
+   "people": 1,
+   "ledK": 0.85
+  },
+  "court": {
+   "wordSides": false
+  }
+ },
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": 11,
+  "X2": 12,
+  "X3": 13,
+  "X4": 14,
+  "X5": 15
+ },
+ "cams": {
+  "screen": [
+   -38,
+   79,
+   30
+  ],
+  "finish": {
+   "yaw": [
+    -30,
+    -18
+   ],
+   "pitch": [
+    66,
+    70
+   ],
+   "fov": 34
+  },
+  "main": [
+   24,
+   54,
+   30
+  ],
+  "near": [
+   30,
+   64,
+   28
+  ],
+  "key": [
+   20,
+   60,
+   27
+  ],
+  "shoulder": [
+   38,
+   70,
+   30
+  ],
+  "top": [
+   0,
+   8,
+   38
+  ],
+  "mc": [
+   34,
+   72,
+   32
+  ],
+  "mc2": [
+   10,
+   74,
+   30
+  ],
+  "t1": [
+   -75,
+   78,
+   30
+  ],
+  "t2": [
+   -118,
+   58,
+   30
+  ],
+  "t3": [
+   40,
+   66,
+   32
+  ],
+  "win": [
+   16,
+   58,
+   30
+  ],
+  "close": {
+   "dist": [
+    16,
+    24
+   ],
+   "pitch": [
+    64,
+    46
+   ],
+   "yaw": [
+    -10,
+    0
+   ],
+   "fov": 34
+  }
+ },
+ "subs": [
+  [
+   "El",
+   "ventaja.",
+   "El *bloqueo*\ncrea la *ventaja*."
+  ],
+  [
+   "La",
+   "canasta.",
+   "La siguiente decisión\nla convierte en canasta."
+  ],
+  [
+   "El",
+   "directo",
+   "El *bloqueo* directo"
+  ],
+  [
+   "obliga",
+   "reaccionar.",
+   "obliga a la defensa\na reaccionar."
+  ],
+  [
+   "El",
+   "roll",
+   "El bloqueador recibe\nen el *short roll*"
+  ],
+  [
+   "y",
+   "ayuda.",
+   "y lee la *ayuda*."
+  ],
+  [
+   "Si",
+   "cierra,",
+   "Si la defensa se cierra,"
+  ],
+  [
+   "aparece",
+   "pase.",
+   "aparece el pase."
+  ],
+  [
+   "Pero",
+   "ventaja",
+   "Pero para aprovechar\nesa *ventaja*"
+  ],
+  [
+   "necesita",
+   "cosas:",
+   "necesita tres cosas:"
+  ],
+  [
+   "recibir",
+   "equilibrio,",
+   "*recibir* en equilibrio,"
+  ],
+  [
+   "orientarse",
+   "juego",
+   "*orientarse* hacia el juego"
+  ],
+  [
+   "y",
+   "ayuda.",
+   "y *decidir* antes\nde que llegue la *ayuda*."
+  ],
+  [
+   "Así",
+   "colectiva.",
+   "Así se construye\nuna *ventaja* colectiva."
+  ]
+ ],
+ "voice": {
+  "take": "template/public/isportcoach001/take-jaime-v002-social.mp3",
+  "voice": "Jaime yUBiFsgmyIvzo44axZ87",
+  "model": "eleven_v4",
+  "credits": 292,
+  "flow": "c6DHC31fCkuRdCKNLdLl",
+  "generation": "5k3NWqkcY8QJBIIBeGw5",
+  "duration": 24.11,
+  "never_regenerate": true
+ },
+ "narrator_override": true,
+ "override_owner_message": "Owner chose Jaime (28 Dec 20:14Z); V002 brief (29 Dec 00:15Z) orders a new social narration."
+}

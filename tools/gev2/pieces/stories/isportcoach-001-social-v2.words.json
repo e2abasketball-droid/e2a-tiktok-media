@@ -1,0 +1,381 @@
+{
+"source": "Scribe STT (eleven_scribe_v1, 132 cr) of take-jaime-v002-social.mp3; voice_offset 0.0 = film seconds",
+"voice_offset": 0.0,
+"words": [
+{
+"word": "El",
+"start": 0.06,
+"end": 0.14
+},
+{
+"word": "bloqueo",
+"start": 0.2,
+"end": 0.56
+},
+{
+"word": "crea",
+"start": 0.68,
+"end": 0.92
+},
+{
+"word": "la",
+"start": 0.96,
+"end": 1.02
+},
+{
+"word": "ventaja.",
+"start": 1.06,
+"end": 1.52
+},
+{
+"word": "La",
+"start": 1.86,
+"end": 1.94
+},
+{
+"word": "siguiente",
+"start": 2.0,
+"end": 2.34
+},
+{
+"word": "decisión",
+"start": 2.38,
+"end": 2.82
+},
+{
+"word": "la",
+"start": 2.86,
+"end": 2.92
+},
+{
+"word": "convierte",
+"start": 3.02,
+"end": 3.44
+},
+{
+"word": "en",
+"start": 3.46,
+"end": 3.54
+},
+{
+"word": "canasta.",
+"start": 3.58,
+"end": 4.0
+},
+{
+"word": "El",
+"start": 4.28,
+"end": 4.36
+},
+{
+"word": "bloqueo",
+"start": 4.4,
+"end": 4.68
+},
+{
+"word": "directo",
+"start": 4.72,
+"end": 5.04
+},
+{
+"word": "obliga",
+"start": 5.12,
+"end": 5.4
+},
+{
+"word": "a",
+"start": 5.42,
+"end": 5.44
+},
+{
+"word": "la",
+"start": 5.48,
+"end": 5.54
+},
+{
+"word": "defensa",
+"start": 5.58,
+"end": 5.94
+},
+{
+"word": "a",
+"start": 5.96,
+"end": 5.98
+},
+{
+"word": "reaccionar.",
+"start": 6.06,
+"end": 6.52
+},
+{
+"word": "El",
+"start": 6.8,
+"end": 6.86
+},
+{
+"word": "bloqueador",
+"start": 6.9,
+"end": 7.3
+},
+{
+"word": "recibe",
+"start": 7.36,
+"end": 7.62
+},
+{
+"word": "en",
+"start": 7.66,
+"end": 7.7
+},
+{
+"word": "el",
+"start": 7.74,
+"end": 7.8
+},
+{
+"word": "short",
+"start": 7.86,
+"end": 8.02
+},
+{
+"word": "roll",
+"start": 8.08,
+"end": 8.32
+},
+{
+"word": "y",
+"start": 8.38,
+"end": 8.42
+},
+{
+"word": "lee",
+"start": 8.5,
+"end": 8.66
+},
+{
+"word": "la",
+"start": 8.7,
+"end": 8.74
+},
+{
+"word": "ayuda.",
+"start": 8.78,
+"end": 9.08
+},
+{
+"word": "Si",
+"start": 9.4,
+"end": 9.46
+},
+{
+"word": "la",
+"start": 9.5,
+"end": 9.56
+},
+{
+"word": "defensa",
+"start": 9.6,
+"end": 9.92
+},
+{
+"word": "se",
+"start": 9.98,
+"end": 10.06
+},
+{
+"word": "cierra,",
+"start": 10.12,
+"end": 10.4
+},
+{
+"word": "aparece",
+"start": 10.64,
+"end": 11.0
+},
+{
+"word": "el",
+"start": 11.04,
+"end": 11.1
+},
+{
+"word": "pase.",
+"start": 11.18,
+"end": 11.48
+},
+{
+"word": "Pero",
+"start": 11.78,
+"end": 11.92
+},
+{
+"word": "para",
+"start": 11.98,
+"end": 12.12
+},
+{
+"word": "aprovechar",
+"start": 12.16,
+"end": 12.56
+},
+{
+"word": "esa",
+"start": 12.6,
+"end": 12.72
+},
+{
+"word": "ventaja",
+"start": 12.76,
+"end": 13.18
+},
+{
+"word": "necesita",
+"start": 13.3,
+"end": 13.74
+},
+{
+"word": "tres",
+"start": 13.86,
+"end": 14.06
+},
+{
+"word": "cosas:",
+"start": 14.14,
+"end": 14.48
+},
+{
+"word": "recibir",
+"start": 14.82,
+"end": 15.12
+},
+{
+"word": "en",
+"start": 15.18,
+"end": 15.24
+},
+{
+"word": "equilibrio,",
+"start": 15.28,
+"end": 15.74
+},
+{
+"word": "orientarse",
+"start": 15.98,
+"end": 16.48
+},
+{
+"word": "hacia",
+"start": 16.52,
+"end": 16.66
+},
+{
+"word": "el",
+"start": 16.7,
+"end": 16.74
+},
+{
+"word": "juego",
+"start": 16.8,
+"end": 17.06
+},
+{
+"word": "y",
+"start": 17.24,
+"end": 17.28
+},
+{
+"word": "decidir",
+"start": 17.34,
+"end": 17.72
+},
+{
+"word": "antes",
+"start": 17.92,
+"end": 18.2
+},
+{
+"word": "de",
+"start": 18.24,
+"end": 18.3
+},
+{
+"word": "que",
+"start": 18.34,
+"end": 18.42
+},
+{
+"word": "llegue",
+"start": 18.44,
+"end": 18.64
+},
+{
+"word": "la",
+"start": 18.68,
+"end": 18.72
+},
+{
+"word": "ayuda.",
+"start": 18.76,
+"end": 19.06
+},
+{
+"word": "Así",
+"start": 19.36,
+"end": 19.68
+},
+{
+"word": "se",
+"start": 19.76,
+"end": 19.86
+},
+{
+"word": "construye",
+"start": 19.9,
+"end": 20.32
+},
+{
+"word": "una",
+"start": 20.36,
+"end": 20.46
+},
+{
+"word": "ventaja",
+"start": 20.5,
+"end": 20.9
+},
+{
+"word": "colectiva.",
+"start": 20.96,
+"end": 21.46
+},
+{
+"word": "Entiende",
+"start": 21.86,
+"end": 22.26
+},
+{
+"word": "el",
+"start": 22.3,
+"end": 22.34
+},
+{
+"word": "juego,",
+"start": 22.42,
+"end": 22.68
+},
+{
+"word": "mejora",
+"start": 23.02,
+"end": 23.44
+},
+{
+"word": "tu",
+"start": 23.5,
+"end": 23.58
+},
+{
+"word": "juego",
+"start": 23.64,
+"end": 23.9
+}
+]
+}

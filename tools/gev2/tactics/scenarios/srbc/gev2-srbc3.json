@@ -1,0 +1,347 @@
+{
+ "id": "gev2-srbc3",
+ "title": "Short roll to baseline cut V003 (iSportCoach V002): the extra pass flies at a real overhead speed (no float)",
+ "concept": "short-roll-baseline-cut",
+ "teaches": "The ball screen puts two on the ball; the big catches the short roll in the middle; the low man has to choose between the roller and the baseline cutter behind him; the extra pass beats the help.",
+ "target": "Ball screen, short roll, baseline cut, extra pass",
+ "duration": 8.4,
+ "ball": "O1",
+ "live": true,
+ "hands": {
+  "O1": "R"
+ },
+ "offence": {
+  "O1": {
+   "at": [
+    0.3,
+    9.4
+   ],
+   "role": "Point guard, top: ball handler"
+  },
+  "O2": {
+   "at": [
+    5.5,
+    6.3
+   ],
+   "role": "Shooting guard, left wing: spacing"
+  },
+  "O3": {
+   "at": [
+    -5.5,
+    6.2
+   ],
+   "role": "Small forward, right wing: baseline cutter"
+  },
+  "O4": {
+   "at": [
+    6.95,
+    1.25
+   ],
+   "role": "Power forward, left corner: spacing"
+  },
+  "O5": {
+   "at": [
+    -6.95,
+    1.25
+   ],
+   "role": "Center, right corner: screener, short roll"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "On the ball, over the screen"
+  },
+  "X2": {
+   "guards": "O2",
+   "role": "On the left wing"
+  },
+  "X3": {
+   "guards": "O3",
+   "role": "On the cutter: low man, commits to the short roll"
+  },
+  "X4": {
+   "guards": "O4",
+   "role": "On the left corner"
+  },
+  "X5": {
+   "guards": "O5",
+   "role": "Screener's defender: drop, then rotates to the rim on the baseline cutter"
+  }
+ },
+ "coverage": {
+  "scheme": "man",
+  "ball_screen": "drop",
+  "on_ball": "over",
+  "help": "none",
+  "tag": "X3",
+  "hug": {
+   "X2": 1.0,
+   "X4": 1.0
+  },
+  "closeout": {
+   "X5": 1.5,
+   "X3": 1.9
+  },
+  "braking": {
+   "closeout": 2.4
+  },
+  "recover": {
+   "X3": 0.2
+  },
+  "rim": {
+   "X5": {
+    "at": "feed.release",
+    "watch": "O3",
+    "gap": 1.2,
+    "speed": 4.4,
+    "hold": 0.7,
+    "stop": 1.35
+   }
+  }
+ },
+ "actions": [
+  {
+   "id": "entry",
+   "do": "pass",
+   "from": "O1",
+   "to": "O2",
+   "style": "chest",
+   "start": 0.2
+  },
+  {
+   "id": "back",
+   "do": "pass",
+   "from": "O2",
+   "to": "O1",
+   "style": "chest",
+   "start": "entry.catch+0.4"
+  },
+  {
+   "id": "pnr",
+   "who": "O5",
+   "do": "screen",
+   "kind": "ball",
+   "on": "X1",
+   "for": "O1",
+   "near": [
+    -0.8,
+    8.4
+   ],
+   "via": [
+    [
+     -4.4,
+     2.6
+    ],
+    [
+     -1.9,
+     4.8
+    ],
+    [
+     -1.4,
+     7.0
+    ]
+   ],
+   "start": 0.0,
+   "exit": "roll",
+   "toward": [
+    -0.6,
+    6.6
+   ],
+   "leave": "use.shoulder+0.2"
+  },
+  {
+   "id": "set",
+   "who": "O1",
+   "do": "dribble",
+   "start": "back.catch+0.25",
+   "path": [
+    [
+     0.15,
+     9.05
+    ]
+   ],
+   "pace": 1.0
+  },
+  {
+   "id": "use",
+   "who": "O1",
+   "do": "use",
+   "screen": "pnr",
+   "start": "max(pnr.set+0.22, back.catch+0.15)",
+   "path": [
+    [
+     -2.2,
+     7.6,
+     3.6
+    ],
+    [
+     -2.9,
+     6.6
+    ],
+    [
+     -3.1,
+     5.7
+    ],
+    [
+     -3.05,
+     5.35
+    ]
+   ],
+   "pace": 4.3
+  },
+  {
+   "id": "roll",
+   "who": "O5",
+   "do": "roll",
+   "start": "use.shoulder+0.2",
+   "path": [
+    [
+     -0.7,
+     6.9
+    ],
+    [
+     -0.3,
+     5.9,
+     3.2,
+     "catch"
+    ],
+    [
+     -0.2,
+     5.5
+    ]
+   ],
+   "pace": 3.6
+  },
+  {
+   "id": "base",
+   "who": "O3",
+   "do": "cut",
+   "start": "pnr.set-0.1",
+   "path": [
+    [
+     -4.9,
+     3.6,
+     4.2
+    ],
+    [
+     -3.3,
+     0.85,
+     4.8
+    ],
+    [
+     -1.0,
+     0.5,
+     4.8
+    ],
+    [
+     0.9,
+     0.6,
+     4.2
+    ],
+    [
+     1.95,
+     1.15,
+     3.2
+    ],
+    [
+     1.6,
+     1.7,
+     3.0,
+     "catch"
+    ],
+    [
+     1.0,
+     2.1,
+     2.8
+    ]
+   ],
+   "pace": 4.3
+  },
+  {
+   "id": "feed",
+   "do": "pass",
+   "from": "O1",
+   "to": "O5",
+   "style": "bounce",
+   "catch": "roll.catch"
+  },
+  {
+   "id": "extra",
+   "do": "pass",
+   "from": "O5",
+   "to": "O3",
+   "style": "overhead",
+   "speed": 11.0,
+   "arc": 3.0,
+   "catch": "base.catch"
+  },
+  {
+   "id": "finish",
+   "who": "O3",
+   "do": "layup",
+   "start": "base.catch+0.42",
+   "flight": 0.5
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "entry.release",
+    "back.catch",
+    "pnr.set",
+    "use.start",
+    "roll.start",
+    "feed.release",
+    "feed.catch",
+    "extra.release",
+    "extra.catch",
+    "finish.release"
+   ],
+   "says": "entry and return, ball screen, short roll, feed, extra pass, finish"
+  },
+  {
+   "screen": "O5",
+   "says": "the ball screen is legal and it hits X1"
+  },
+  {
+   "open": "O3",
+   "at": "extra.catch",
+   "min": 1.2,
+   "says": "the cutter catches behind the help"
+  },
+  {
+   "who": "X3",
+   "does": "tags",
+   "says": "the cutter's defender leaves him to stop the short roll"
+  },
+  {
+   "near": [
+    "X3",
+    "O5"
+   ],
+   "at": "extra.release",
+   "max": 2.8,
+   "says": "the help is on the roller when the extra pass leaves"
+  }
+ ],
+ "key_moments": {
+  "ENTRY": "entry.release",
+  "BALL_SCREEN": "pnr.set",
+  "CUT": "base.start",
+  "SHORT_ROLL": "feed.catch",
+  "HELP": "tag",
+  "EXTRA": "extra.release",
+  "CATCH": "extra.catch",
+  "FINISH": "finish.release"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, ten players in frame",
+  "focus": "O5"
+ },
+ "mistakes": [
+  "Roller dives to the rim into the drop big",
+  "Cutter stops in the lane",
+  "Big forces the shot over the help"
+ ]
+}

@@ -65,10 +65,12 @@ class Layer:
         self.f_sub = font(INTER, 50 * s, 'SemiBold')
         self.f_small = font(INTER, 38 * s, 'Medium')
         self.f_sign = font(INTER, 34 * s, 'Medium')
+        self.f_s_title = font(BARLOW, 78 * s)
+        self.f_s_sub = font(INTER, 58 * s, 'Bold')
         self.subs = self.groups(plan['words'], plan['subs'])
 
     # ------------------------------------------------------------------ pieces (drawn once, cached)
-    def text(self, key, lines, f, colors, gap=0.02, shadow=0.5, align='center'):
+    def text(self, key, lines, f, colors, gap=0.02, shadow=0.5, align='center', stroke=0):
         """RGBA picture of lines [[(word-run, color), ...], ...] with a soft drop shadow"""
         if key in self.cache:
             return self.cache[key]
@@ -88,7 +90,7 @@ class Layer:
         for line, (w, h) in zip(lines, sizes):
             x = pad + ((W - 2 * pad - w) / 2 if align == 'center' else 0)
             for run, c in line:
-                dr.text((x, y), run, font=f, fill=c + (255,))
+                dr.text((x, y), run, font=f, fill=c + (255,), **({'stroke_width': max(1, int(stroke * self.s)), 'stroke_fill': (8, 18, 38, 255)} if stroke else {}))
                 x += dr.textlength(run, font=f)
             y += h * (1 + gap)
         if shadow:
@@ -162,7 +164,80 @@ class Layer:
             im.putalpha(im.getchannel('A').point(lambda v: int(v * a)))
         base.alpha_composite(im, (int(x), int(y)))
 
+    # ------------------------------------------------------------------ V002 social (plan['style'] == 'social2'): keyword subtitles, no card
+    @staticmethod
+    def runs(line):
+        """'El *bloqueo* crea' -> [('El ', WHITE), ('bloqueo', ORANGE), (' crea', WHITE)]: the words between stars in the client's orange"""
+        out = []
+        for i, part in enumerate(line.split('*')):
+            if part:
+                out.append((part, ORANGE if i % 2 else WHITE))
+        return out
+
+    def frame_social(self, t):
+        P, W, H, s = self.plan, self.W, self.H, self.s
+        L = Image.new('RGBA', (W, H))
+        T = {x['kind']: x for x in P['titles']}
+        end = P['end']
+        logo0 = end - 1.05                                              # the last second: the logo, big, over the picture, and the signature
+        top = H * 0.075
+        a = env(t, 0.0, logo0, 0.01, 0.3)
+        lg = self.plate_logo()
+        self.put(L, lg, W - lg.width - 42 * s, 58 * s, a * 0.97)
+        h = T['hook']                                                   # the title rides on the action, small, from the first frame
+        a = env(t, h['t0'], h['t1'], 0.25, 0.35)
+        if a:
+            u = ease((t - h['t0']) / 0.45)
+            im = self.text('s_hook', [[('EL ARTE DE ', WHITE), ('CREAR VENTAJAS', ORANGE)]], self.f_s_title, None, stroke=3)
+            self.put(L, im, (W - im.width) / 2 - (1 - u) * 60 * s, top + 70 * s, a)
+        tech, labs = T['tech'], P['labels']                             # RECIBE · ORIENTA · DECIDE: the word being done in orange, a small pop when it changes
+        t_end = labs[-1]['t1'] if labs else tech['t1']
+        a = env(t, tech['t0'], t_end, 0.25, 0.25)
+        if a:
+            cur = next((i for i, l in enumerate(labs) if l['t0'] - 0.02 <= t <= l['t1'] + 0.02), None)
+            run = []
+            for i, w in enumerate(['RECIBE', 'ORIENTA', 'DECIDE']):
+                c = ORANGE if cur == i else (WHITE if cur is None else (190, 198, 205))
+                run += [(w, c)] + ([('  ·  ', WHITE)] if i < 2 else [])
+            im = self.text(('s_tri', cur), [run], self.f_tri, None, stroke=3)
+            if cur is not None:
+                k = 1 + 0.06 * max(0.0, 1 - (t - labs[cur]['t0']) / 0.22)
+                if k > 1.001:
+                    im = im.resize((int(im.width * k), int(im.height * k)), Image.BICUBIC)
+            self.put(L, im, (W - im.width) / 2, top + 80 * s - (im.height - self.cache[('s_tri', cur)].height) / 2, a)
+        c = T['close']                                                  # the closing line over the celebration
+        a = env(t, c['t0'], logo0 + 0.15, 0.3, 0.25)
+        if a:
+            u = ease((t - c['t0']) / 0.4)
+            im = self.text('s_close', [[('ENTIENDE EL JUEGO.', WHITE)], [('MEJORA TU JUEGO.', ORANGE)]], self.f_title, None, gap=-0.04, stroke=3)
+            self.put(L, im, (W - im.width) / 2, H * 0.27 + (1 - u) * 30 * s, a)
+        a = ease((t - logo0) / 0.3) if t >= logo0 else 0.0
+        if a:
+            if 'bigLogo' not in self.cache:
+                w = int(0.34 * W)
+                g = self.logo.resize((w, int(w * self.logo.height / self.logo.width)), Image.LANCZOS)
+                p = int(26 * s)
+                im = Image.new('RGBA', (g.width + 2 * p, g.height + 2 * p))
+                ImageDraw.Draw(im).rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=int(34 * s), fill=(255, 255, 255, 240))
+                im.alpha_composite(g, (p, p))
+                self.cache['bigLogo'] = im
+            im = self.cache['bigLogo']
+            self.put(L, im, (W - im.width) / 2, H * 0.36, a)
+            sig = self.text('s_sig', [[('3D Educational Concept — E2A Sports', WHITE)]], self.f_sign, None, shadow=0.8)
+            self.put(L, sig, (W - sig.width) / 2, H * 0.36 + im.height + 30 * s, a)
+        for g0, g1, text in self.subs:                                  # keyword subtitles: short groups, keywords orange, a quick rise in
+            if g0 > logo0:
+                continue
+            a = env(t, g0, min(g1, logo0), 0.08, 0.1)
+            if a:
+                im = self.text(('s_sub', text), [self.runs(x) for x in text.split('\n')], self.f_s_sub, None, gap=0.02, shadow=0.9, stroke=4)
+                u = ease((t - g0) / 0.16)
+                self.put(L, im, (W - im.width) / 2, H * 0.695 - im.height / 2 + (1 - u) * 14 * s, a)
+        return L
+
     def frame(self, t):
+        if self.plan.get('style') == 'social2':
+            return self.frame_social(t)
         P, W, H, s = self.plan, self.W, self.H, self.s
         L = Image.new('RGBA', (W, H))
         T = {x['kind']: x for x in P['titles']}

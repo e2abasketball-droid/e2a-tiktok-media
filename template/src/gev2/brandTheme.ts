@@ -50,7 +50,18 @@ const ISPORTCOACH: Brand = {
   bench: [[2.2, ['#E85F00', '#FE6A00'], ['#0A1A24']], [19.2, ['#03465F', '#00688F'], ['#03465F']]],
 };
 
-export const BRANDS = {e2a: E2A, isportcoach: ISPORTCOACH} satisfies Record<string, Brand>;
+
+/** iSportCoach V002 (owner brief 29 Dec 2026): the same house with less of the brand on show, so it does not compete with the play. A real crowd in its own clothes
+ *  (dark, denim, grey, white; the house colours in a few groups), quieter LED and boards text */
+const ISPORTCOACH_V2: Brand = {
+  ...ISPORTCOACH,
+  ribbon: 'iSPORTCOACH|  ·  |BALONCESTO|  ·  ', boardsRun: 'iSPORTCOACH|  ·  |  ·  ',
+  boards: ['iSPORTCOACH', 'ENTIENDE EL JUEGO'],
+  fans: ['#1B1F27', '#2E3440', '#3B4A63', '#E9EEF1', '#5A6475', '#FE6A00', '#24384F', '#8C929C', '#0A1A24', '#00688F', '#4B3A2E', '#C9CDD3'],
+  groups: [['#1B1F27', '#2E3440', '#3B4A63', '#5A6475'], ['#E9EEF1', '#C9CDD3', '#8C929C', '#2E3440'], ['#FE6A00', '#E85F00', '#1B1F27', '#E9EEF1'], ['#00688F', '#03465F', '#E9EEF1', '#24384F'], ['#4B3A2E', '#6B5848', '#1B1F27', '#3B4A63'], ['#24384F', '#3B4A63', '#8C929C', '#0A1A24']],
+};
+
+export const BRANDS = {e2a: E2A, isportcoach: ISPORTCOACH, isportcoachV2: ISPORTCOACH_V2} satisfies Record<string, Brand>;
 export type BrandName = keyof typeof BRANDS;
 
 let current: BrandName = 'e2a';
