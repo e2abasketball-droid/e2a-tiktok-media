@@ -183,7 +183,7 @@
  },
  "e2al6-c7-reverse": {
   "title": "E2AL-006 ball reversal: back to the inbounder, then across",
-  "duration": 10.215,
+  "duration": 10.971,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
@@ -198,12 +198,12 @@
    "ahead": 7.861,
    "ahead_c": 8.475,
    "front": 8.475,
-   "end": 10.215
+   "end": 10.971
   }
  },
  "e2al6-c7-passive": {
   "title": "E2AL-006 mistake: side-to-side passing without purpose (8 seconds)",
-  "duration": 13.002,
+  "duration": 14.008,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
@@ -212,13 +212,13 @@
    "back": 3.771,
    "back_c": 4.481,
    "across": 5.781,
-   "across_c": 6.816,
+   "across_c": 6.661,
    "eight_start": 2.958,
    "back2": 8.316,
    "back2_c": 9.086,
    "side3": 10.586,
-   "side3_c": 11.56,
-   "end": 13.002
+   "side3_c": 11.466,
+   "end": 14.008
   }
  },
  "e2al6-c8-beat": {
@@ -297,7 +297,7 @@
  },
  "e2al6-p2-reversal": {
   "title": "E2AL-006 possession 2: ball reversal, 3 v 2, extra pass, corner three",
-  "duration": 14.41,
+  "duration": 15.83,
   "marks": {
    "start": 0.0,
    "inbound": 1.928,
@@ -308,13 +308,13 @@
    "across": 4.541,
    "across_c": 5.181,
    "attack": 5.331,
-   "three_two": 8.299,
-   "three_two_c": 8.939,
-   "extra": 10.718,
-   "extra_c": 11.598,
-   "shot": 12.14,
-   "shot_in": 13.21,
-   "end": 14.41
+   "three_two": 7.691,
+   "three_two_c": 8.432,
+   "extra": 9.912,
+   "extra_c": 10.792,
+   "shot": 11.341,
+   "shot_in": 12.411,
+   "end": 15.83
   }
  },
  "e2al6-p3-trap": {

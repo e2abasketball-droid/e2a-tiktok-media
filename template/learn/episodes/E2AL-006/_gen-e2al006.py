@@ -433,7 +433,7 @@ def build(words, voice, music=None):
         (45, 'Read', 'c5-closed', 3.4, 'c5-r3', 3.6, 'FORCED, TELEGRAPHED PASSES', 'READ THE LANE', 'RIGHT'),
         (46, 'Pivot', 'c10-static', 3.6, 'c6-s1', 3.3, 'JUMPING WITH NO PASS', 'PIVOT', 'TRAP'),
         (47, 'Always', 'c10-static', 2.4, 'c6-s1', 3.6, 'NO OUTLET BEHIND THE BALL', 'ALWAYS SUPPORT', 'RIGHT'),
-        (48, 'Take', 'c10-rush', 7.4, 'p2-reversal', 12.2, 'A RUSHED SHOT', 'TAKE THE GOOD ONE', 'FRONT'),
+        (48, 'Take', 'c10-rush', 7.4, 'p2-reversal', r3(M['p2-reversal']['shot'] + 0.06), 'A RUSHED SHOT', 'TAKE THE GOOD ONE', 'FRONT'),   # V7: shot moved earlier
         (49, 'Cross', 'c7-passive', 8.2, 'c7-reverse', 6.4, 'FORGETTING THE 8 SECONDS', 'CROSS HALF COURT IN TIME', 'BACK')]
     for i, (k, fw, bad, pb, good, pg, txt, fix, cm) in enumerate(MI):
         a = cut['ch10'] if i == 0 else r3(S(k) - 0.2)
@@ -475,6 +475,10 @@ def build(words, voice, music=None):
         # V6 (owner 28 Dec): the WHOLE possession at game speed, from before the throw-in to the finish (no cut-in mid-play);
         # the first one waits for the chapter card to clear
         hold = r3(Ee(50) + 0.6) if i == 0 else a
+        if pl == 'p2-reversal':
+            # V7 (owner 29 Dec): the attack finishes earlier -> the live shot keeps game speed and shows the players
+            # running back after the basket instead of slowing the whole possession down
+            endp = min(DUR[pl], max(endp, 1.0 + (b - hold - 0.4)))
         p0 = min(1.0, max(0.0, endp - (b - hold - 0.4)))
         anc = [(a, p0), (hold, p0 + 0.001), (b - 0.4, endp), (b, endp + 0.001)] if hold > a + 0.05 else [(a, p0), (b - 0.4, endp), (b, endp + 0.001)]
         clip(f'11-p{i + 1}-live', a, b, pl, anc, [key(a, C['FULL']), key(b, C['FULL'])], std(a, b), maxv=1.1)

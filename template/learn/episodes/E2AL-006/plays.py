@@ -76,25 +76,35 @@ def _lane_deny(att, ball, frac=0.38, dmax=2.2, sag=0.5):
 
 
 def back_spots(ball, offense):
-    """SHARED owner rule (28 Dec), byte-for-byte the formula of press.back_spots in E2AL-005 V7 (uqi4by 8e98a912), copied
-    here so the shared press.py of this branch is not touched twice: D1 1.5 m off the ball on the basket side; D2 / D3 on
-    the passing lane to the attacker of their side (38 %, max 2.2 m off him, 0.5 m sag, |sx| 1.4-5.6), else in the gap;
-    D4 on the lane to the most central attacker below the ball; D5 2 m deeper than the deepest attacker."""
+    """SHARED owner rule, the formula of press.back_spots in E2AL-005 V8 (uqi4by f9ea36c0, owner 29 Dec: the defenders who
+    are not the point stay more OPEN and LOWER, D4 covers the pass up the line), copied here:
+       D1  1.5 m off the ball, basket side
+       D2 / D3  half-way between a low gap spot (+-4.0, ball - 6.5) and the lane to the attacker of his side (lane_deny 30 %,
+                max 1.6 m, 0.6 m sag); never higher than 5 m below the ball, |sx| 2.5-5.6
+       D4  denies UP THE LINE: the attacker >= 4 m below the ball nearest a sideline (the deepest excepted), lane_deny 28 %,
+           max 1.6 m, 0.4 m sag; else the middle 6 m below the ball
+       D5  2 m deeper than the deepest attacker, half-way to his side (never deeper than y 4)"""
     out = {'X1': _toward(ball, BASKET, 1.5)}
+    deep = min(offense.values(), key=lambda a: a[1])
+    line = [a for a in offense.values() if a is not deep and a[1] < ball[1] - 4.0]
+    d4 = max(line, key=lambda a: abs(a[0])) if line else None
     for x, sgn in (('X2', 1), ('X3', -1)):
-        mine = [a for a in offense.values() if a[0] * sgn > 1.0 and a[1] > ball[1] - 9.0]
+        base = (4.0 * sgn, ball[1] - 6.5)
+        # E2AL-006 geometry (re-spacing O1 is both 'his side' and 'up the line'): D4 has him, the wing keeps the gap
+        mine = [a for a in offense.values() if a[0] * sgn > 1.0 and ball[1] - 9.0 < a[1] and a is not d4]
         if mine:
             a = min(mine, key=lambda a: math.hypot(a[0] - ball[0], a[1] - ball[1]))
-            q = _lane_deny(a, ball)
-            q = (math.copysign(min(5.6, max(1.4, abs(q[0]))), sgn), q[1])
+            q = _lane_deny(a, ball, 0.30, 1.6, 0.6)
+            q = ((q[0] + base[0]) / 2, (q[1] + base[1]) / 2)
+        elif d4 is not None and d4[0] * sgn > 1.0:
+            q = (2.5 * sgn, base[1])       # D4 is on his side's man: the wing closes the gap inside him
         else:
-            q = (3.2 * sgn, ball[1] - 3.0)
+            q = base
+        q = (math.copysign(min(5.6, max(2.5, abs(q[0]))), sgn), min(q[1], ball[1] - 5.0))
         out[x] = q
-    mids = [a for a in offense.values() if abs(a[0]) < 3.5 and a[1] < ball[1] - 2.0]
-    out['X4'] = _lane_deny(max(mids, key=lambda a: a[1]), ball, 0.45, 3.0, 0.3) if mids else (0.0, ball[1] - 6.0)
-    deep = min(offense.values(), key=lambda a: a[1])
+    out['X4'] = _lane_deny(d4, ball, 0.28, 1.6, 0.4) if d4 else (0.0, ball[1] - 6.0)
     out['X5'] = (deep[0] * 0.5, max(4.0, deep[1] - 2.0))
-    return {k: (round(v[0], 2), round(v[1], 2)) for k, v in out.items()}
+    return {k: (round(v[0], 3), round(v[1], 3)) for k, v in out.items()}
 
 
 
@@ -128,6 +138,7 @@ def press_chase(p, stages, stop=None, vmax=5.6, amax=7.0, tau=0.32, settle=1.6):
         _truncate(mvr, t0)
         px_, py_ = mvr.pos
         vx, vy = (px_ - prev[0]) / dt, (py_ - prev[1]) / dt
+        vm = vmax.get(x, 5.6) if isinstance(vmax, dict) else vmax
         t, keys, tl = t0, [], tg[-1][0]
         end = min(tl + settle + 2.0, (stop or {}).get(x, 99))
         while t < end - 1e-9:
@@ -135,7 +146,7 @@ def press_chase(p, stages, stop=None, vmax=5.6, amax=7.0, tau=0.32, settle=1.6):
             tx, ty = [sp for ts, sp in tg if ts <= t + 1e-9][-1]
             dvx, dvy = (tx - px_) / tau, (ty - py_) / tau
             v = math.hypot(dvx, dvy)
-            vcap = min(vmax, math.sqrt(2 * 0.7 * amax * math.hypot(tx - px_, ty - py_)))   # brakes in time: no overshoot
+            vcap = min(vm, math.sqrt(2 * 0.7 * amax * math.hypot(tx - px_, ty - py_)))   # brakes in time: no overshoot
             if v > vcap:
                 dvx, dvy = dvx * vcap / v, dvy * vcap / v
             ax, ay = (dvx - vx) / 0.22, (dvy - vy) / 0.22
@@ -148,7 +159,7 @@ def press_chase(p, stages, stop=None, vmax=5.6, amax=7.0, tau=0.32, settle=1.6):
             if t >= tl and math.hypot(vx, vy) < 0.08 and math.hypot(tx - px_, ty - py_) < 0.06:
                 break
         mvr.raw(keys)
-        mvr.moves.append({'kind': 'follow', 't0': r3(t0), 't1': r3(t), 'L': 0.0, 'peak': vmax, 'tag': 'press:chase'})
+        mvr.moves.append({'kind': 'follow', 't0': r3(t0), 't1': r3(t), 'L': 0.0, 'peak': vm, 'tag': 'press:chase'})
     for t, state, sp, rc in stages:
         p.press_events.append({'t': r3(t), 'state': state, 'side': 1, 'over': {k: list(v) for k, v in sp.items()}, 'ends': {}})
 
@@ -311,19 +322,22 @@ def middle_play(pid, title, read):
         end = c3 + 2.1
     elif read == 'r2':
         # D4 was in the up-the-line lane (CORNER rule) and comes back late: space in front of the middle man
-        p.press(t2, 'MIDDLE', 1, over={'X4': (2.3, 13.6), 'X3': (-3.0, 14.6), 'X1': (-1.0, 20.4), 'X2': (2.9, 19.3), 'X5': (0.0, 6.5)},
-                react={'X4': 0.55}, kinds={'X3': 'sprint', 'X4': 'sprint'})
+        # V7 (owner 29 Dec: the right trapper may jump the middle SOMETIMES, not always): here D2 stays with his side
+        # (runs back with O5, the right lane is covered) -> the space is in front of the middle man: attack with the dribble
+        p.press(t2, 'MIDDLE', 1, over={'X4': (2.3, 13.6), 'X3': (-3.0, 14.6), 'X1': (-1.0, 20.4), 'X2': (5.0, 14.2), 'X5': (0.0, 6.5)},
+                react={'X4': 0.55}, kinds={'X3': 'sprint', 'X4': 'sprint', 'X2': 'sprint'})
         d0 = r3(c2 + 0.35)
         drib(p, 'O3', d0, d0 + 1.7, [(0.9, 16.2), (0.6, 12.6)], 'run', mark='attack')
         p.move('O2', c2, [(-5.0, 10.6)], 'run')
         p.move('O5', c2, [(5.3, 9.6)], 'run')
         end = d0 + 2.6
     else:   # r3: the defense collapses on the middle -> reverse to the far side
-        p.press(t2, 'MIDDLE', 1, over={'X4': (1.0, 18.4), 'X1': (0.0, 20.6), 'X3': (-0.4, 18.9), 'X2': (2.6, 20.2), 'X5': (0.0, 9.0)},
+        # V7: D1, D3 and D4 collapse on the middle; D2 stays home on his side (4.4, 18.4), between O5 and the ball
+        p.press(t2, 'MIDDLE', 1, over={'X4': (1.0, 18.4), 'X1': (0.0, 20.6), 'X3': (-0.4, 18.9), 'X2': (4.4, 18.4), 'X5': (0.0, 9.0)},
                 kinds={'X1': 'run'})
         t3 = r3(c2 + 0.9)
         c3 = p.pass_('O3', 'O2', t3, 'chest', mark='reverse')
-        p.press(t3, 'SKIP', 1, over={'X3': (-3.6, 18.4), 'X1': (-2.4, 20.6), 'X4': (-2.8, 15.6), 'X2': (0.3, 19.6), 'X5': (-2.0, 9.4)})
+        p.press(t3, 'SKIP', 1, over={'X3': (-3.6, 18.4), 'X1': (-2.4, 20.6), 'X4': (-2.8, 15.6), 'X2': (1.8, 18.0), 'X5': (-2.0, 9.4)})
         drib(p, 'O2', c3 + 0.25, c3 + 1.5, [(-5.6, 15.4), (-5.4, 12.6)], 'run')
         p.move('O5', t3, [(3.4, 9.8)], 'run')
         p.move('O3', t3 + 0.2, [(0.2, 15.8)], 'run')
@@ -445,14 +459,19 @@ def c7_reverse(pid='e2al6-c7-reverse', title='E2AL-006 ball reversal: back to th
         K = skip_rot(p, c3, 'O2', 'O4', late=0.9)
         press_chase(p, [(t2, 'BACK', B, {'X1': 0.1, 'X2': 0.15, 'X3': 0.2, 'X4': 0.2, 'X5': 0.25}),
                         (t3, 'SKIP', {**K, 'X3': (K['X3'][0] + 1.3, K['X3'][1] - 0.6)}, {'X1': 0.15, 'X2': 0.2, 'X3': 0.55, 'X4': 0.2, 'X5': 0.3}),
-                        (r3(t3 + 0.35), 'DEEP', {'X5': (-2.3, 6.2)}, {'X5': 0.0})])
+                        (r3(t3 + 0.35), 'DEEP', {'X5': (-2.3, 6.2)}, {'X5': 0.0}),
+                        # V7 (owner 29 Dec: nobody parked): the beaten defenders keep running back behind the ball
+                        (r3(e - 0.8), 'RETREAT', {'X1': (2.4, 12.4), 'X2': (-0.4, 12.0), 'X3': (-4.0, 13.0), 'X4': (-0.6, 14.0)},
+                         {'X1': 0.0, 'X2': 0.1, 'X3': 0.35, 'X4': 0.0})],
+                    vmax={'X1': 4.4, 'X2': 4.4, 'X3': 5.0, 'X4': 5.6, 'X5': 5.6})
         mv(p, 'O1', p.m['O1'].t + 0.02, [(4.4, 15.6), (4.6, 12.0)], 'run')
         mv(p, 'O4', r3(c3 + 0.1), [(0.6, 22.0), (0.2, 18.4)], 'jog', tag='trails as safety')
         c4 = p.pass_('O2', 'O3', r3(e + 0.1), 'chest', mark='ahead')
         p.mark('front', c4)
         end = c4 + 1.4
     else:
-        p.press(t3, 'SKIP', 1, over=skip_rot(p, c3, 'O2', 'O4'))
+        # V7: the lower BACK spot (005 V8) puts D3 below the across lane: he closes out once the ball is in the air past him
+        p.press(t3, 'SKIP', 1, over=skip_rot(p, c3, 'O2', 'O4'), react={'X3': r3(c3 - t3 - 0.15)})
         t4 = r3(c3 + 1.5)
         mv(p, 'O4', c3, [(0.4, 25.4)], 'adjust')
         c4 = p.pass_('O2', 'O4', t4, 'chest', mark='back2')
@@ -627,7 +646,7 @@ def p2_reversal():
     rel, c = good_catch(p)
     mv(p, 'O4', p.m['O4'].t + 0.02, [(3.4, 25.6)], 'jog')
     mv(p, 'O2', rel + 0.4, [(-5.0, 23.6)], 'jog')
-    mv(p, 'O3', rel + 0.3, [(-0.4, 18.6)], 'jog')
+    mv(p, 'O3', rel + 0.3, [(-0.2, 17.2)], 'jog')     # V7: below D3's lower BACK route (005 V8 rotation)
     mv(p, 'O5', rel, [(-1.6, 11.8)], 'jog')
     t2 = r3(c + 0.45)
     c2 = p.pass_('O1', 'O4', t2, 'chest', fl=0.42, mark='back', min_hold=0.45)
@@ -637,24 +656,41 @@ def p2_reversal():
     mv(p, 'O2', r3(t3 - 0.55), [(-5.3, 22.6)], 'cut', tag='ready: meets the pass')
     c3 = p.pass_('O4', 'O2', t3, 'chest', fl=0.64, mark='across', min_hold=0.45)
     d0 = r3(c3 + 0.15)
-    e = drib(p, 'O2', d0, d0 + 2.0, [(-5.6, 18.6), (-5.0, 13.0)], 'run', mark='attack')
-    mv(p, 'O3', t3 + 0.1, [(-1.5, 13.4), (-1.2, 11.0)], 'jog', tag='fills the middle lane, keeps moving')
+    # V7 (owner 29 Dec, POSSESSION 2): the defenders sprint back the whole time (never parked at half court) and the
+    # attack uses the 3 v 2 BEFORE they arrive: shorter attack dribble, one-dribble middle, catch-and-shoot corner.
+    e = drib(p, 'O2', d0, d0 + 1.5, [(-5.6, 18.8), (-5.2, 15.0)], 'run', mark='attack')
+    mv(p, 'O3', t3 + 0.1, [(-1.6, 14.0), (-1.0, 11.6)], 'run', tag='fills the middle lane, keeps moving')
     mv(p, 'O5', t3, [(3.6, 6.6), (6.6, 2.5)], 'run', tag='corner')
-    mv(p, 'O1', p.m['O1'].t + 0.02, [(4.8, 15.0), (4.6, 11.0)], 'run')
-    mv(p, 'O4', r3(c3 + 0.1), [(1.4, 22.0), (1.4, 18.0)], 'jog', tag='trails as safety')
+    mv(p, 'O1', p.m['O1'].t + 0.02, [(4.8, 15.0), (4.4, 10.4)], 'run')
+    mv(p, 'O4', r3(c3 + 0.1), [(1.4, 22.0), (1.2, 16.0)], 'jog', tag='trails as safety')
     K = skip_rot(p, c3, 'O2', 'O4', late=0.9)
-    R = {'X4': (-2.6, 10.4), 'X5': (0.6, 4.4), 'X1': (1.8, 14.8), 'X2': (-2.6, 14.6), 'X3': (-4.2, 15.8)}
-    c4 = p.pass_('O2', 'O3', r3(e + 0.05), 'chest', mark='three_two')
+    c4 = p.pass_('O2', 'O3', r3(e + 0.05), 'chest', mark='three_two', min_hold=0.3)
     p.claim(type='advantage', t=r3(c4 - 0.9), off=3, says='Three on two, one extra pass, open shot.', **{'def': 2})
-    d1 = r3(c4 + 0.2)
-    e2 = drib(p, 'O3', d1, d1 + 0.9, [(0.2, 7.2)], 'run')
+    d1 = r3(c4 + 0.12)
+    e2 = drib(p, 'O3', d1, d1 + 0.6, [(0.0, 8.8)], 'run')
+    # retreat: D1 / D2 / D3 run back all the way toward the paint (spots deep, sprint), arriving after the shot
+    R = {'X4': (1.0, 10.0), 'X5': (0.6, 4.4), 'X1': (3.6, 6.4), 'X2': (2.2, 8.2), 'X3': (-3.4, 6.4)}
+    c5 = p.pass_('O3', 'O5', r3(e2 + 0.05), 'chest', mark='extra', min_hold=0.25)
+    sh = p.shot('O5', r3(c5 + 0.35), make=True, three=True)
+    # after the pass everybody keeps playing: O3 and O2 crash, O1 spaces, O4 keeps trailing; the late defenders arrive and box out
+    mv(p, 'O2', c4 + 0.1, [(-4.8, 9.6), (-4.4, 6.6)], 'run', tag='keeps running')
+    mv(p, 'O3', c5 + 0.15, [(-1.6, 7.6)], 'run', tag='crashes')
+    mv(p, 'O1', c5 + 0.1, [(4.6, 7.8)], 'jog')
+    mv(p, 'O4', p.m['O4'].t + 0.02, [(0.8, 12.6)], 'jog')
+    BOX = {'X1': (2.4, 5.2), 'X2': (0.8, 4.0), 'X3': (-3.2, 5.2), 'X4': (-1.0, 2.6)}
     press_chase(p, [(t2, 'BACK', B, {'X1': 0.1, 'X2': 0.15, 'X3': 0.2, 'X4': 0.2, 'X5': 0.25}),
-                    (t3, 'SKIP', {**K, 'X3': (K['X3'][0] + 1.3, K['X3'][1] - 0.6)}, {'X1': 0.15, 'X2': 0.2, 'X3': 0.55, 'X4': 0.2, 'X5': 0.3}),
-                    (d0, 'RETREAT', R, {'X4': 0.2, 'X5': 0.2, 'X1': 0.5, 'X2': e - 0.4 - d0, 'X3': e - 0.4 - d0}),
-                    (d1, 'STOP BALL', {'X5': (-0.2, 5.8), 'X4': (-1.4, 5.4)}, {'X5': 0.0, 'X4': 0.1})], amax=6.0)
-    c5 = p.pass_('O3', 'O5', r3(e2 + 0.05), 'chest', mark='extra', min_hold=0.3)
-    p.shot('O5', r3(c5 + 0.45), make=True, three=True)
-    return reg(p)
+                    (t3, 'SKIP', {**K, 'X3': (K['X3'][0] + 1.3, K['X3'][1] - 0.6), 'X2': (-1.4, 17.8)}, {'X1': 0.15, 'X2': 0.2, 'X3': 0.55, 'X4': 0.2, 'X5': 0.3}),
+                    (d0, 'RETREAT', R, {'X4': 0.2, 'X5': 0.2, 'X1': e - 0.8 - d0, 'X2': e - 0.5 - d0, 'X3': e - 0.4 - d0}),
+                    (d1, 'STOP BALL', {'X5': (-0.2, 5.8), 'X4': (-1.8, 6.4)}, {'X5': 0.0, 'X4': 0.1}),
+                    (p.marks['extra'], 'CLOSEOUT', {'X5': (5.0, 3.6)}, {'X5': 0.1}),
+                    (c5, 'BOX OUT', {k: BOX[k] for k in ('X1', 'X2', 'X3')}, {'X1': 0.1, 'X2': 0.1, 'X3': 0.1}),
+                    (sh, 'BOX OUT', {'X4': BOX['X4']}, {'X4': 0.1})], amax=6.0,
+                vmax={'X1': 4.2, 'X2': 4.4, 'X3': 4.4, 'X4': 5.6, 'X5': 5.0})   # beaten D1-D3 chase BEHIND the ball, never parked
+    # the basket is good: the attackers already run back on defence (nobody stands and watches)
+    si = p.marks['shot_in']
+    for o, q in {'O1': (3.6, 12.4), 'O4': (0.8, 16.0), 'O2': (-3.6, 11.4), 'O5': (4.6, 7.4), 'O3': (-1.0, 11.6)}.items():
+        mv(p, o, si + 0.1, [q], 'jog', tag='back on defence')
+    return reg(p, end=r3(sh + 2.6))
 
 
 def p3_trap():
