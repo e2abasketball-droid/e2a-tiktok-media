@@ -279,12 +279,12 @@ def build(words, voice, music=None):
             clip(f'06-s{i + 1}', a, b, play, anchors, cams, ov,
                  sc + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])
         elif k == 20:
-            # V7 (owner, rotation 1): first the BACK rule on the ball back up top (D1 on the ball, D2 / D3 in the gaps
-            # between sideline and middle), then the flip frozen with its CORNER jobs (trap D1 + D3)
+            # V7 (owner, rotation 1) + V8 (29 Dec): the BACK rule on the ball back up top (D1 on the ball, D2 / D3 open and low
+            # in the gaps, D4 on the lane up the line to #23), then the flip frozen with its CORNER jobs (trap D1 + D3)
             g_of = lambda pt: r3(g_pass + (pt - m[m0]) / (pf - m[m0]) * (g_fz - g_pass))
             gb0, gb1 = g_of(m['back_c'] + 0.25), g_of(m['flip'] + 0.2)
             sc = [pin('X1', 'BALL', gb0, gb1, 'gold'), pin('X2', 'GAP · NEXT PASS', gb0, gb1, 'white', 22),
-                  pin('X3', 'GAP · NEXT PASS', gb0, gb1, 'white', 22), pin('X4', 'MIDDLE', gb0, gb1, 'white', 22)]
+                  pin('X3', 'GAP · NEXT PASS', gb0, gb1, 'white', 22), pin('X4', 'LANE TO #23', gb0, gb1, 'white', 22)]
             clip(f'06-s{i + 1}', a, b, play, [(a, p0), (g_pass, m[m0]), (g_fz, pf), (b, pf + 0.0001)], cams,
                  std(play, a, b) + [ring('X1', gb0, gb1, GOLD, 1.0, True)] + [ring(x, g_fz - 1.2, b, GOLD, 0.95) for x in DEF],
                  sc + job_pins('CORNER', -1, g_fz - 1.2, b) + [{'type': 'freeze', 'label': f'SITUATION {i + 1}', 'tone': 'navy', 'labelTop': 128, 'from': g_fz, 'to': b}])
