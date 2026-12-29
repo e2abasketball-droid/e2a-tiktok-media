@@ -218,7 +218,7 @@ def social():
         gfx=[dict(k='ring', on='R1', t0=v, t1=e_('doubt'), color='petrol', pulse=True), dict(k='ring', on='R2', t0=v, t1=e_('doubt'), color='petrol', pulse=True), dict(k='doubt', a='R1', b='R2', to=[-0.45, 17.1], t0=v + 0.1, t1=e_('doubt')), trail(tV, tE, v, e_('doubt'), px=6, tail=0.35)])
     # 14 the forced stroke from over the net, then the camera backs away and the net it dies in comes into the picture (the tape never hides the stroke)
     v = v_('error')
-    add('error', [(0, tE - 0.16), (0.55, tE - 0.004), (0.80, tE + 0.035), (-1, NET['t'] + 0.34)], [(0, (0.95, 11.0, 1.62), (-0.30, 17.2, 0.72), 46), (0.85, (1.00, 10.6, 1.66), (-0.22, 17.0, 0.70), 46), (1.38, (1.20, 9.2, 1.62), (0.10, 14.8, 0.98), 48), (1.64, (1.36, 7.75, 1.72), (0.36, 12.2, 0.32), 52), (-1, (1.42, 7.35, 1.70), (0.42, 11.8, 0.34), 52)], ballPx=0, hide=['near', 'plates'], gfx=[trail(tV, tE, v, v + 0.9, px=5, tail=0.30), struck('error', v, e_('error')), trail(tE, NET['t'], v, e_('error'), px=5, tail=0.30, color='petrol')])
+    add('error', [(0, tE - 0.16), (0.55, tE - 0.004), (0.80, tE + 0.035), (-1, NET['t'] + 0.34)], [(0, (0.95, 11.0, 1.62), (-0.30, 17.2, 0.78), 46), (0.64, (0.99, 10.75, 1.58), (-0.25, 17.0, 0.80), 46), (1.62, (0.42, 7.2, 1.36), (0.20, 12.9, 0.56), 51), (-1, (0.30, 6.6, 1.32), (0.34, 11.9, 0.46), 52)], ballPx=0, hide=['near', 'plates'], gfx=[trail(tV, tE, v, v + 0.9, px=5, tail=0.30), struck('error', v, e_('error')), trail(tE, NET['t'], v, e_('error'), px=5, tail=0.30, color='petrol')])
     # 15 stroke after stroke
     v = v_('build')
     a, b, c = v + 0.85, v + 2.50, v + 3.75
@@ -231,9 +231,9 @@ def social():
               dict(kind='key', t0=7.32, t1=10.2, text='COLOCACIÓN > POTENCIA', size=82),
               dict(kind='key', t0=C['space'] + 0.75, t1=C['volley'] - 0.05, text='ESPACIO GENERADO', size=96),
               dict(kind='key', t0=C['volley'] + 1.62, t1=C['answer'] + 1.0, text='JUEGA AL CENTRO', size=100),
-              dict(kind='list', t0=26.35, t1=C['build'] - 0.52, text='REDUCE ÁNGULOS', index=1, size=62),
-              dict(kind='list', t0=C['doubt'] + 0.05, t1=C['build'] - 0.52, text='GENERA DUDAS', index=2, size=62),
-              dict(kind='list', t0=C['error'] + 0.05, t1=C['build'] - 0.52, text='PROVOCA UNA RESPUESTA DIFÍCIL', index=3, size=62),
+              dict(kind='list', t0=26.35, t1=C['build'] - 0.70, text='REDUCE ÁNGULOS', index=1, size=62),
+              dict(kind='list', t0=C['doubt'] + 0.05, t1=C['build'] - 0.70, text='GENERA DUDAS', index=2, size=62),
+              dict(kind='list', t0=C['error'] + 0.05, t1=C['build'] - 0.70, text='PROVOCA UNA RESPUESTA DIFÍCIL', index=3, size=62),
               dict(kind='step', t0=a, t1=C['partners'] - 0.05, dim=b, text='SAQUE', index=1, p=[2.41, 2.37, 0.65], size=44, x=18),
               dict(kind='step', t0=b, t1=C['partners'] - 0.05, dim=c, text='RESTO', index=2, p=list(PT['return']), size=44, x=14),
               dict(kind='step', t0=c, t1=C['partners'] - 0.05, text='VOLEA', index=3, p=list(PT['volley']), size=44, x=18),
@@ -293,7 +293,7 @@ def edu():
     add('doubt', [(0, tV + 0.17), (1.0, tV + 0.46), (-1, tV + 0.58)], [(0, (-0.55, 10.6, 1.75), (-0.62, 17.4, 0.86), 36), (-1, (-0.62, 11.1, 1.65), (-0.70, 17.5, 0.86), 35)], ballPx=11, hide=['plates'],
         gfx=[dict(k='ring', on='R1', t0=v, t1=e_('doubt'), color='petrol', pulse=True), dict(k='ring', on='R2', t0=v, t1=e_('doubt'), color='petrol', pulse=True), dict(k='doubt', a='R1', b='R2', to=[-0.45, 17.1], t0=v + 0.1, t1=e_('doubt')), trail(tV, tE, v, e_('doubt'), px=6, tail=0.35)])
     v = v_('error')
-    add('error', [(0, tE - 0.16), (0.55, tE - 0.004), (0.80, tE + 0.035), (-1, NET['t'] + 0.46)], [(0, (0.75, 11.2, 1.55), (-1.15, 17.2, 0.86), 34), (0.85, (0.80, 10.8, 1.58), (-1.05, 17.0, 0.84), 34), (1.68, (1.40, 7.6, 1.85), (0.05, 12.0, 0.45), 38), (-1, (1.45, 7.2, 1.82), (0.15, 11.6, 0.43), 38)], ballPx=0, hide=['near', 'plates'], gfx=[trail(tV, tE, v, v + 0.9, px=5, tail=0.30), struck('error', v, e_('error')), trail(tE, NET['t'], v, e_('error'), px=5, tail=0.30, color='petrol')])
+    add('error', [(0, tE - 0.16), (0.55, tE - 0.004), (0.80, tE + 0.035), (-1, NET['t'] + 0.46)], [(0, (0.75, 11.2, 1.55), (-1.15, 17.2, 0.86), 34), (0.85, (0.80, 10.8, 1.58), (-1.05, 17.0, 0.84), 34), (1.68, (0.36, 7.6, 1.85), (0.00, 12.0, 0.45), 38), (-1, (0.24, 7.2, 1.82), (0.10, 11.6, 0.43), 38)], ballPx=0, hide=['near', 'plates'], gfx=[trail(tV, tE, v, v + 0.9, px=5, tail=0.30), struck('error', v, e_('error')), trail(tE, NET['t'], v, e_('error'), px=5, tail=0.30, color='petrol')])
     # the point stroke after stroke
     v = v_('build')
     a, b, c = v + 1.05, v + 2.95, v + 4.35

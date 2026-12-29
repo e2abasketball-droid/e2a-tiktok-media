@@ -18,7 +18,9 @@ Python is `/opt/venv-bpy/bin/python` (a venv with `bpy==5.3.0 numpy scipy fontto
 | Play | `play002.py` | routes, footsteps, strokes and reactions of the four players |
 | Judge, movement | `qc002.py` | 123 rules measured again on the finished file: hand that holds the racket, grip, contacts, feet, joints, ball against everything, legal serve |
 | Edit | `edit002.py social\|edu` | shots, cameras, graphics, titles, subtitles, sounds; each format has its own cameras |
+| Judge, cameras | `qc_view002.py` | every strike is in the picture and not behind the tape, a body or a title; camera speed; nobody at the lens |
 | Judge, texts | `qc_text002.py` | margins, logo, size, reading time, no title over head, racket, body or ball |
+| Judge, frames | `qc_frames002.py` | the rendered frames: ball visible where the play puts it, logo untouched in every frame, no black or burnt frame |
 | Picture | `template/src/padel/v2/` | `court.ts`, `hall.ts`, `arena.glsl.ts` (place), `cast.ts`, `wear.ts`, `racket.ts` (players), `gfx.ts` (tactical graphics on the floor and in the air), `Overlay.tsx` (titles), `spec.ts` (the vocabulary of a film) |
 
 ### A new film with V2
@@ -29,7 +31,7 @@ $P tools/padel/play00N.py && $P tools/padel/qc002.py <anim.json> --json report.j
 for p in S1 S2 R1 R2; do $P tools/padel/athlete/cloth.py <anim.json> $p & done; wait       # about 20 min, one core each
 for p in S1 S2 R1 R2; do $P tools/padel/athlete/drape.py <anim.json> $p; done
 python3 tools/padel/edit00N.py social out/ && python3 tools/padel/edit00N.py edu out/
-$P tools/padel/qc_text002.py out/<film>.film.json                                          # until every rule passes
+$P tools/padel/qc_text002.py out/<film>.film.json; $P tools/padel/qc_view002.py out/<film>.film.json    # until every rule passes
 cd template && node scripts/padel-bundle.mjs --v2
 node scripts/padel-render.mjs out/<film>.film.json frames/ --serve /tmp/padel/bundle2 --tier PRODUCTION [--frames a-b] [--scale 0.36]
 python3 tools/padel/mix.py out/<film>.audio.json <audio dir> film.wav && python3 tools/padel/finish.py out/<film>.film.json frames/ film.wav film.mp4
@@ -41,6 +43,7 @@ python3 tools/padel/mix.py out/<film>.audio.json <audio dir> film.wav && python3
 ### Rules learned
 - A racket that disappears behind the body reads as a change of hand. Prepare compactly, take the free hand off early, and place the camera on the side of the racket.
 - Never repair a bad frame with the camera: `qc002.py` measures every frame of the play, also those no camera shows.
+- The tape of the net hides a stroke from a low camera in front of it: the preview looked right and nobody saw it. `qc_view002.py` does.
 - A title is checked against the players, not against the picture: move the camera, not the margin.
 
 ## Studio V1
