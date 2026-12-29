@@ -1,0 +1,370 @@
+{
+ "dur": 25.36,
+ "fps": 30,
+ "words": "/tmp/vd/words_d.json",
+ "band": {
+  "crop": [
+   660,
+   0,
+   776,
+   1380
+  ],
+  "y": 0
+ },
+ "segs": [
+  {
+   "in": 4.9,
+   "out": 6.4,
+   "speed": 0.34,
+   "crop": [
+    1090,
+    0,
+    776,
+    1380
+   ]
+  },
+  {
+   "in": 0.0,
+   "out": 2.5,
+   "speed": 0.56,
+   "crop": [
+    660,
+    0,
+    776,
+    1380
+   ]
+  },
+  {
+   "in": 2.5,
+   "out": 4.05,
+   "speed": 0.61,
+   "crop": [
+    320,
+    0,
+    776,
+    1380
+   ]
+  },
+  {
+   "freeze": 4.3,
+   "dur": 3.5,
+   "crop": [
+    370,
+    0,
+    776,
+    1380
+   ]
+  },
+  {
+   "freeze": 4.3,
+   "dur": 0.95,
+   "crop": [
+    1600,
+    0,
+    776,
+    1380
+   ]
+  },
+  {
+   "in": 4.3,
+   "out": 4.95,
+   "speed": 0.217,
+   "crop": [
+    990,
+    0,
+    776,
+    1380
+   ]
+  },
+  {
+   "freeze": 4.95,
+   "dur": 4.94,
+   "crop": [
+    1300,
+    0,
+    776,
+    1380
+   ]
+  },
+  {
+   "in": 5.15,
+   "out": 6.7,
+   "speed": 1.0,
+   "crop": [
+    1090,
+    0,
+    776,
+    1380
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": 11.6,
+   "t1": 14.9,
+   "at": [
+    810,
+    905
+   ],
+   "text": "BIG'S DEFENDER",
+   "color": "white",
+   "side": "right"
+  },
+  {
+   "t0": 11.45,
+   "t1": 14.9,
+   "at": [
+    545,
+    1015
+   ],
+   "text": "",
+   "color": "gold",
+   "side": "down"
+  },
+  {
+   "t0": 13.9,
+   "t1": 14.9,
+   "at": [
+    965,
+    790
+   ],
+   "text": "ROLLER",
+   "color": "gold",
+   "side": "up"
+  },
+  {
+   "t0": 14.95,
+   "t1": 15.84,
+   "at": [
+    1985,
+    790
+   ],
+   "text": "LOW MAN",
+   "color": "red",
+   "side": "down"
+  },
+  {
+   "t0": 18.9,
+   "t1": 23.8,
+   "at": [
+    1700,
+    885
+   ],
+   "text": "LOW MAN",
+   "color": "red",
+   "side": "up"
+  },
+  {
+   "t0": 18.95,
+   "t1": 23.8,
+   "at": [
+    1810,
+    1052
+   ],
+   "text": "AWAY SCREEN",
+   "color": "gold",
+   "side": "left"
+  },
+  {
+   "t0": 20.3,
+   "t1": 23.8,
+   "at": [
+    2020,
+    1162
+   ],
+   "text": "SHOOTER",
+   "color": "white",
+   "side": "left"
+  }
+ ],
+ "arrows": [
+  {
+   "t0": 11.7,
+   "t1": 15.84,
+   "a": [
+    870,
+    880
+   ],
+   "b": [
+    640,
+    990
+   ],
+   "color": "white",
+   "draw": 0.5
+  },
+  {
+   "t0": 18.95,
+   "t1": 23.8,
+   "a": [
+    1660,
+    875
+   ],
+   "b": [
+    1350,
+    770
+   ],
+   "color": "gold",
+   "dash": true,
+   "draw": 0.5
+  },
+  {
+   "t0": 20.4,
+   "t1": 23.8,
+   "a": [
+    1740,
+    905
+   ],
+   "b": [
+    1980,
+    1120
+   ],
+   "color": "gold",
+   "dash": true,
+   "draw": 0.5
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.05,
+   "t1": 4.4,
+   "lines": [
+    "ONE DEFENDER.",
+    "TWO *THREATS*."
+   ]
+  },
+  {
+   "t0": "w:A double",
+   "t1": 8.85,
+   "lines": [
+    "*DOUBLE* SCREEN"
+   ]
+  },
+  {
+   "t0": "w:Then",
+   "t1": 11.4,
+   "lines": [
+    "*HAND-OFF* INTO",
+    "BALL SCREEN"
+   ]
+  },
+  {
+   "t0": "w:The big's",
+   "t1": 15.84,
+   "lines": [
+    "THE BIG *JUMPS OUT*"
+   ]
+  },
+  {
+   "t0": "w:But",
+   "t1": 23.8,
+   "lines": [
+    "THE *AWAY* SCREEN"
+   ]
+  },
+  {
+   "t0": "w:Lob.",
+   "t1": 25.34,
+   "lines": [
+    "*ALLEY-OOP*"
+   ]
+  }
+ ],
+ "chip": {
+  "t0": "w:Virtus",
+  "t1": 25.3,
+  "text": "VIRTUS BOLOGNA \u00b7 EUROLEAGUE",
+  "at": [
+   72,
+   282
+  ]
+ },
+ "subs": [
+  [
+   "Watch",
+   "man.",
+   "Watch the low man."
+  ],
+  [
+   "He",
+   "once,",
+   "He has to guard\ntwo players at once,"
+  ],
+  [
+   "and",
+   "can't.",
+   "and he can't."
+  ],
+  [
+   "Virtus",
+   "bounds.",
+   "Virtus Bologna,\nside out of bounds."
+  ],
+  [
+   "A",
+   "catch.",
+   "A double screen\nto get the catch."
+  ],
+  [
+   "Then",
+   "hand-off,",
+   "Then a hand-off,"
+  ],
+  [
+   "straight",
+   "screen.",
+   "straight into a ball screen."
+  ],
+  [
+   "The",
+   "ball.",
+   "The big's defender\njumps out on the ball."
+  ],
+  [
+   "So",
+   "roller?",
+   "So who takes the roller?"
+  ],
+  [
+   "The",
+   "man.",
+   "The low man."
+  ],
+  [
+   "But",
+   "side,",
+   "But on his side,"
+  ],
+  [
+   "an",
+   "shooter.",
+   "an away screen\nfrees a shooter."
+  ],
+  [
+   "Tag",
+   "three.",
+   "Tag the roller,\ngive up the three."
+  ],
+  [
+   "Stay",
+   "rim.",
+   "Stay home,\ngive up the rim."
+  ],
+  [
+   "He",
+   "waits.",
+   "He waits."
+  ],
+  [
+   "Lob.",
+   "Alley-oop.",
+   "Lob. Alley-oop."
+  ]
+ ],
+ "layout": {
+  "title_y": 330,
+  "sub_y": 1560,
+  "logo_x": 72,
+  "logo_y": 150
+ },
+ "note": "full-screen test (owner 29 Dec: \"quiero que la pantalla entera sea la jugada\"), source cleaned (ref_enh.mp4)"
+}
