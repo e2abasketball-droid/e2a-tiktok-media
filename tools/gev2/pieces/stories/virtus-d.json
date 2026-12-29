@@ -1,6 +1,6 @@
 {
- "id": "E2A_VIRTUS_MADRID_SLOB_ALLEY_OOP_V002",
- "about": "Hybrid reel D (owner 27 Dec 2026): real Virtus Bologna SLOB (double screen to receive, hand-off into ball screen, away screen on the weak side, low man hesitates, lob alley-oop), then this 3D half. Play gev2-virtus-d, take fEziDgFqi6ig3i58wWY6. V002 (owner 29 Dec): hand-off at the top, ball screen at the centre, away screen on the right side, closer cameras.",
+ "id": "E2A_VIRTUS_MADRID_SLOB_ALLEY_OOP_V003",
+ "about": "Hybrid reel D (owner 27 Dec 2026): real Virtus Bologna SLOB (double screen to receive, hand-off into ball screen, away screen on the weak side, low man hesitates, lob alley-oop), then this 3D half. Play gev2-virtus-d, take fEziDgFqi6ig3i58wWY6. V002 (owner 29 Dec): hand-off at the top, ball screen at the centre, away screen on the right side, closer cameras. V003 (owner 29 Dec 12:52Z): no hand-off in the 3D, ball screen higher above the arc.",
  "words": "virtus-d.words.json",
  "play": "gev2-virtus-d",
  "t0": 25.36,
@@ -30,10 +30,8 @@
     "pitch": 56,
     "fov": 30,
     "ids": [
-     "O1",
      "O2",
      "O5",
-     "X1",
      "X2",
      "X5"
     ],
@@ -90,7 +88,7 @@
     ],
     [
      "e:him.",
-     6.25
+     6.55
     ]
    ],
    "cam": {
@@ -108,8 +106,8 @@
     ],
     "times": [
      5.0,
-     5.6,
-     6.25
+     5.8,
+     6.55
     ]
    },
    "role": "tactical",
@@ -155,7 +153,7 @@
     ],
     [
      "end",
-     6.25
+     6.55
     ]
    ],
    "cam": {
@@ -171,8 +169,8 @@
     ],
     "times": [
      4.8,
-     5.5,
-     6.2
+     5.6,
+     6.5
     ]
    },
    "role": "detail",
@@ -214,11 +212,11 @@
    "K": [
     [
      0,
-     5.95
+     6.25
     ],
     [
      "end",
-     6.35
+     6.65
     ]
    ],
    "cam": {
@@ -234,9 +232,9 @@
      "X3"
     ],
     "times": [
-     5.95,
-     6.2,
-     6.4
+     6.25,
+     6.5,
+     6.7
     ]
    },
    "role": "tactical",
@@ -289,11 +287,11 @@
    "K": [
     [
      0,
-     6.35
+     6.65
     ],
     [
      "end",
-     8.3
+     8.7
     ]
    ],
    "cam": {
@@ -327,7 +325,7 @@
     ],
     [
      "end",
-     8.1
+     8.5
     ]
    ],
    "cam": {
@@ -349,9 +347,9 @@
     ],
     "times": [
      1.2,
-     3.5,
-     5.8,
-     8.0
+     3.6,
+     6.0,
+     8.4
     ]
    },
    "role": "aerial",

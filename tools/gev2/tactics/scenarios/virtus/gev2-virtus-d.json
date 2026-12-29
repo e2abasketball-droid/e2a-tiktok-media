@@ -1,31 +1,31 @@
 {
  "id": "gev2-virtus-d",
- "title": "Virtus Bologna SLOB after the catch: hand-off into ball screen, away screen on the weak side, lob alley-oop",
+ "title": "Virtus Bologna SLOB after the hand-off: high ball screen above the arc, away screen on the weak side, lob alley-oop",
  "concept": "slob-handoff-pick-and-roll",
  "teaches": "Two actions at the same time. The hand-off and ball screen pull the roller's defender high; on the weak side an away screen frees the shooter. The low man has to tag the roller AND guard the three: he hesitates, the lob goes over him.",
  "target": "The low man stuck between the roller and the shooter",
  "duration": 10.05,
- "ball": "O1",
+ "ball": "O2",
  "live": true,
  "offence": {
   "O1": {
    "at": [
-    4.6,
-    8.9
+    6.6,
+    1.4
    ],
-   "role": "Caught the inbound off the double screen, hands off"
+   "role": "Strong-side corner after the hand-off"
   },
   "O2": {
    "at": [
-    6.9,
-    7.4
+    5.4,
+    9.5
    ],
-   "role": "Inbounder, steps in, takes the hand-off, uses the ball screen, throws the lob"
+   "role": "Has the ball after the hand-off, uses the high ball screen, throws the lob"
   },
   "O5": {
    "at": [
-    1.0,
-    6.4
+    1.2,
+    7.4
    ],
    "role": "Double screener, then ball screen, rolls, alley-oop"
   },
@@ -73,7 +73,8 @@
   "help": "X4",
   "hug": {
    "X3": 1.0,
-   "X4": 0.3
+   "X4": 0.3,
+   "X1": 1.0
   },
   "delay": {
    "X4": 0.15,
@@ -87,88 +88,20 @@
  "actions": [
   {
    "id": "carry",
-   "who": "O1",
+   "who": "O2",
    "do": "dribble",
-   "start": 0.8,
+   "start": 2.3,
    "path": [
     [
-     3.0,
-     8.4
-    ]
-   ],
-   "pace": 1.8
-  },
-  {
-   "id": "stepin",
-   "who": "O2",
-   "do": "move",
-   "start": 0.4,
-   "path": [
-    [
-     5.2,
-     8.0
-    ]
-   ],
-   "pace": 2.4
-  },
-  {
-   "id": "ho",
-   "who": "O1",
-   "do": "screen",
-   "kind": "handoff",
-   "on": "X2",
-   "for": "O2",
-   "spot": [
-    3.0,
-    8.4
-   ],
-   "start": "carry.end",
-   "use": "go.start",
-   "leave": "go.shoulder+0.35",
-   "exit": "pop",
-   "toward": [
-    6.2,
-    4.6
-   ]
-  },
-  {
-   "id": "go",
-   "who": "O2",
-   "do": "use",
-   "screen": "ho",
-   "start": "carry.end+0.3",
-   "path": [
-    [
-     3.35,
-     9.0,
-     3.2
+     4.3,
+     10.1
     ],
     [
-     2.6,
-     9.3
+     3.3,
+     10.0
     ]
    ],
-   "pace": 3.6
-  },
-  {
-   "id": "dho",
-   "do": "handoff",
-   "from": "O1",
-   "to": "O2",
-   "catch": "go.shoulder"
-  },
-  {
-   "id": "space",
-   "who": "O1",
-   "do": "relocate",
-   "start": "go.shoulder+0.4",
-   "path": [
-    [
-     6.3,
-     4.6
-    ]
-   ],
-   "pace": 3.6
+   "pace": 1.0
   },
   {
    "id": "pnr",
@@ -178,47 +111,47 @@
    "on": "X2",
    "for": "O2",
    "via": [],
-   "start": 0.5,
-   "set": "dho.catch+0.2",
+   "start": 0.6,
+   "set": 3.7,
    "exit": "roll",
    "toward": [
     0.0,
-    6.0
+    7.0
    ],
    "leave": "use.start+0.55",
    "angle": 35,
    "pace": 3.0,
    "use": "use.start",
    "spot": [
-    0.8,
-    8.5
+    2.0,
+    9.2
    ]
   },
   {
    "id": "use",
    "who": "O2",
    "do": "drive",
-   "start": "go.end",
+   "start": "carry.end",
    "path": [
     [
-     1.2,
-     9.4
+     1.6,
+     10.4
     ],
     [
-     0.0,
-     9.0
+     0.2,
+     10.1
     ],
     [
      -1.0,
-     8.2
-    ],
-    [
-     -1.5,
-     7.5
+     9.2
     ],
     [
      -1.6,
-     6.5
+     8.3
+    ],
+    [
+     -1.8,
+     7.3
     ]
    ],
    "pace": 4.6
@@ -231,7 +164,7 @@
    "path": [
     [
      0.4,
-     7.4
+     8.0
     ],
     [
      0.35,
@@ -305,7 +238,7 @@
    "to": "O5",
    "style": "overhead",
    "arc": 3.9,
-   "speed": 4.5,
+   "speed": 4.4,
    "lob": true,
    "catch": "roll.catch"
   },
@@ -320,25 +253,21 @@
  "expect": [
   {
    "order": [
-    "dho.catch",
+    "pnr.set",
     "use.start",
     "lob.release",
     "lob.catch",
     "finish.release"
    ],
-   "says": "hand-off, ball screen, lob, dunk"
+   "says": "high ball screen, lob, dunk"
   },
   {
    "order": [
-    "dho.catch",
+    "pnr.set",
     "away.set",
     "lob.release"
    ],
    "says": "the away screen is set before the lob"
-  },
-  {
-   "screen": "O1",
-   "says": "the hand-off is legal and it hits"
   },
   {
    "screen": "O5",
@@ -361,7 +290,6 @@
   }
  ],
  "key_moments": {
-  "HANDOFF": "dho.catch",
   "BALL_SCREEN": "pnr.set",
   "AWAY": "away.set",
   "LOB": "lob.release",
