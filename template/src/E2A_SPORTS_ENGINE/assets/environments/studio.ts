@@ -12,8 +12,8 @@ export const ENV_03: EnvironmentDef = {id: 'ENV_03', label: 'E2A tactical studio
   materials: (b) => ({turf: {color: '#' + new THREE.Color(b.court.turf).lerp(new THREE.Color('#1B2A30'), 0.45).getHexString(), dry: '#' + new THREE.Color(b.court.turfDry).lerp(new THREE.Color('#1B2A30'), 0.45).getHexString(), sand: '#4A6370', sandAmount: 0.18, wear: 0.2, lines: '#DDEFF6', glow: 0.55, laneK: 0.05}, steel: {color: '#0C1115', rough: 0.35, wear: 0}, glass: {edge: b.colors.signal, edgeGlow: 0.55, dust: 0.5, mirror: 0.9}, net: {color: '#3A5563', cell: 0.042, cord: 0.0024, rough: 0.8, metal: 0}}),
   build: ({brand: b, logo, courtDistance}) => {
     const G = new THREE.Group(), plates = new THREE.Group(), mir = studioMirror(b);
-    // floor: fine metre grid that lives near the court and dies in the dark
-    G.add(mesh(new THREE.PlaneGeometry(120, 120), surface({key: `studiofloor|${b.id}`, bump: 0, base: {color: '#070C10', roughness: 0.34, metalness: 0, specularIntensity: 0.6, envMapIntensity: 0.5}, decl: mir.code, paint: `
+    // floor: fine metre grid that lives near the court and dies in the dark (hardly any gloss for the four lights: the rim lights drew large pale and orange spots beside the court)
+    G.add(mesh(new THREE.PlaneGeometry(120, 120), surface({key: `studiofloor|${b.id}`, bump: 0, base: {color: '#070C10', roughness: 0.6, metalness: 0, specularIntensity: 0.05, envMapIntensity: 0.5}, decl: mir.code, paint: `
       vec2 P = vec2(W.x, -W.z); float dC = ${courtDistance}, a = max(fwidth(P.x), fwidth(P.y)) + 1e-5; vec2 g1 = abs(fract(P - 0.5) - 0.5), g5 = abs(fract(P / 5.0 - 0.5) - 0.5) * 5.0;
       float l1 = 1.0 - smoothstep(0.004, 0.004 + 1.5 * a, min(g1.x, g1.y)), l5 = 1.0 - smoothstep(0.008, 0.008 + 1.5 * a, min(g5.x, g5.y)); float die = exp(-dC * 0.20) * step(0.02, dC);
       emit += ${lit(b.colors.signal)} * die * (0.10 * l1 * keep(px, 0.10) + 0.26 * l5) + ${lit(b.colors.signal)} * 0.030 * exp(-dC * 0.35) * step(0.001, dC) + ${lit(b.colors.primary)} * 0.9 * exp(-pow((dC - 0.16) / 0.012, 2.0)); shut = 1.0 - 0.5 * exp(-max(dC, 0.0) / 0.12);`,
