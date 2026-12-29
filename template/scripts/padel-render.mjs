@@ -4,7 +4,7 @@ import {openBrowser, renderFrames, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
 const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i < 0 ? d : argv[i + 1]; };
-const [spec, out] = argv, film = JSON.parse(fs.readFileSync(spec, 'utf8')), png = argv.includes('--png'), ext = png ? 'png' : 'jpg', serveUrl = path.resolve(opt('serve', '/tmp/padel/bundle'));
+const [spec, out] = argv, film = JSON.parse(fs.readFileSync(spec, 'utf8')), png = argv.includes('--png'), ext = png ? 'png' : 'jpg', serveUrl = path.resolve(opt('serve', film.v2 ? '/tmp/padel/bundle2' : '/tmp/padel/bundle'));
 if (opt('tier')) film.tier = opt('tier');
 fs.mkdirSync(out, {recursive: true});
 const total = Math.round(film.duration * film.fps), name = (f) => path.join(out, `f${String(f).padStart(5, '0')}.${ext}`);

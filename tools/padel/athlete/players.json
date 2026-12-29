@@ -1,0 +1,87 @@
+{
+ "S1": {
+  "body": "pivot",
+  "height": 1.83,
+  "tall": 0.35,
+  "ideal": 0.75,
+  "headband": false,
+  "wristband": "L",
+  "macro": {
+   "averagemuscle-averageweight": 0.62,
+   "maxmuscle-averageweight": 0.38
+  },
+  "local": {
+   "neck/neck-scale-horiz-incr": 0.2,
+   "armslegs/#-upperarm-muscle-incr": 0.15,
+   "armslegs/#-upperleg-muscle-incr": 0.35,
+   "torso/torso-vshape-incr": 0.22,
+   "head/head-scale-vert-incr": 0.34,
+   "head/head-scale-horiz-incr": 0.3,
+   "head/head-scale-depth-incr": 0.28
+  }
+ },
+ "S2": {
+  "body": "alero",
+  "height": 1.78,
+  "tall": 0.15,
+  "ideal": 0.65,
+  "headband": false,
+  "wristband": null,
+  "macro": {
+   "averagemuscle-averageweight": 0.55,
+   "maxmuscle-averageweight": 0.45
+  },
+  "local": {
+   "neck/neck-scale-horiz-incr": 0.3,
+   "armslegs/#-upperarm-muscle-incr": 0.25,
+   "armslegs/#-upperleg-muscle-incr": 0.4,
+   "torso/torso-vshape-incr": 0.22,
+   "head/head-scale-vert-incr": 0.34,
+   "head/head-scale-horiz-incr": 0.3,
+   "head/head-scale-depth-incr": 0.28
+  }
+ },
+ "R1": {
+  "body": "escolta",
+  "height": 1.85,
+  "tall": 0.45,
+  "ideal": 0.8,
+  "headband": true,
+  "wristband": null,
+  "macro": {
+   "averagemuscle-averageweight": 0.66,
+   "averagemuscle-minweight": 0.1,
+   "maxmuscle-averageweight": 0.24
+  },
+  "local": {
+   "neck/neck-scale-horiz-incr": 0.15,
+   "armslegs/#-upperarm-muscle-incr": 0.15,
+   "armslegs/#-upperleg-muscle-incr": 0.3,
+   "torso/torso-vshape-incr": 0.22,
+   "head/head-scale-vert-incr": 0.34,
+   "head/head-scale-horiz-incr": 0.3,
+   "head/head-scale-depth-incr": 0.28
+  }
+ },
+ "R2": {
+  "body": "base",
+  "height": 1.76,
+  "tall": 0.1,
+  "ideal": 0.65,
+  "headband": false,
+  "wristband": "L",
+  "macro": {
+   "averagemuscle-averageweight": 0.5,
+   "maxmuscle-averageweight": 0.5
+  },
+  "local": {
+   "neck/neck-scale-horiz-incr": 0.3,
+   "armslegs/#-upperarm-muscle-incr": 0.3,
+   "armslegs/#-upperleg-muscle-incr": 0.4,
+   "torso/torso-vshape-incr": 0.22,
+   "head/head-scale-vert-incr": 0.34,
+   "head/head-scale-horiz-incr": 0.3,
+   "head/head-scale-depth-incr": 0.28
+  }
+ }
+}
