@@ -90,6 +90,84 @@ def tidy(V, T, cols, eps):
     return V[used], m[T], [c[used] for c in cols]
 
 
+def tidy_safe(V, T, cols, eps):
+    """tidy, one edge after the other, and only where the surface stays a surface (link condition, no triangle turns over)"""
+    tri = {i: list(map(int, t)) for i, t in enumerate(T)}
+    at = [set() for _ in V]
+    for i, t in tri.items():
+        for v in t:
+            at[v].add(i)
+    on = np.zeros(len(V), bool); on[boundary(T)] = True
+    area = lambda t: np.cross(V[t[1]] - V[t[0]], V[t[2]] - V[t[0]])
+    for _ in range(3):
+        e = np.array(sorted({(min(a, b), max(a, b)) for t in tri.values() for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0]))}))
+        L = np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1); done = 0
+        for i in np.argsort(L):
+            if L[i] > eps:
+                break
+            a, b = map(int, e[i])
+            both = at[a] & at[b]
+            if not both or (on[a] and on[b] and len(both) != 1):
+                continue
+            if on[b] and not on[a]:
+                a, b = b, a
+            na, nb = ({v for k in at[q] for v in tri[k]} for q in (a, b))
+            if len((na & nb) - {a, b}) != len(both):
+                continue
+            move = at[b] - both
+            new = {k: [a if v == b else v for v in tri[k]] for k in move}
+            if any(area(t) @ area(tri[k]) <= 0.2 * np.linalg.norm(area(t)) * np.linalg.norm(area(tri[k])) for k, t in new.items()):
+                continue
+            for k in both:
+                for v in tri[k]:
+                    at[v].discard(k)
+                del tri[k]
+            for k, t in new.items():
+                tri[k] = t; at[a].add(k)
+            at[b] = set(); done += 1
+        if not done:
+            break
+    T = np.array(list(tri.values())); used = np.unique(T); m = -np.ones(len(V), int); m[used] = np.arange(len(used))
+    return V[used], m[T], [c[used] for c in cols]
+
+
+def seam_distance(P, T, d, cap=0.06):
+    """d (one column per opening) near its opening = true distance from the edge line, so that hems and collar run even"""
+    e = np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); e, c = np.unique(e, axis=0, return_counts=True); e = e[c == 1]
+    d = d.copy(); own = d[e].mean(1).argmin(1)
+    for k in range(d.shape[1]):
+        q = e[own == k]
+        if len(q):
+            pts = np.concatenate([P[q[:, 0]] * (1 - u) + P[q[:, 1]] * u for u in np.linspace(0, 1, 9)])
+            x = cKDTree(pts).query(P)[0]; w = np.clip((d[:, k] - 0.5 * cap) / (0.5 * cap), 0, 1)
+            d[:, k] = x * (1 - w) + d[:, k] * w
+    return d
+
+
+def hang(P, arm, z0, z1, cy=-0.03):
+    """below z0 the cloth hangs round the trunk: never inside the convex outline of its slice, and it falls in only slowly from the widest part above.
+    Returns the function that puts points there"""
+    from scipy.spatial import ConvexHull
+    n = 96; th = np.linspace(-np.pi, np.pi, n, endpoint=False); D = np.stack([np.cos(th), np.sin(th)], 1); zs = np.arange(z0, z1 - 0.01, -0.01); R = []
+    for z in zs:
+        q = P[(np.abs(P[:, 2] - z) < 0.013) & (arm < 0.3)][:, :2] - [0, cy]
+        if len(q) < 12:
+            R.append(R[-1]); continue
+        h = ConvexHull(q).equations; c = D @ h[:, :2].T
+        r = np.where(c > 1e-6, -h[:, 2] / np.where(c > 1e-6, c, 1), 9).min(1)
+        R.append(np.maximum(r, R[-1] - 0.0035) if R else r)
+    R = np.array(R)
+    return lambda P: _hang(P, arm, R, z0, len(zs), n, cy)
+
+
+def _hang(P, arm, R, z0, m, n, cy):
+    a = np.arctan2(P[:, 1] - cy, P[:, 0]); f = (a + np.pi) / (2 * np.pi) * n; i = np.floor(f).astype(int); u = f - i
+    g = np.clip((z0 - P[:, 2]) / 0.01, 0, m - 1.001); j = g.astype(int); v = g - j
+    t = (R[j, i % n] * (1 - u) + R[j, (i + 1) % n] * u) * (1 - v) + (R[j + 1, i % n] * (1 - u) + R[j + 1, (i + 1) % n] * u) * v
+    r = np.hypot(P[:, 0], P[:, 1] - cy); k = 1 + np.maximum(0, t / np.maximum(r, 1e-4) - 1) * smo((z0 - P[:, 2]) / 0.06) * (arm < 0.3)
+    return np.stack([P[:, 0] * k, cy + (P[:, 1] - cy) * k, P[:, 2]], 1)
+
+
 def settle(P, T, n=5):
     A = adjacency(T, len(P)); fix = np.ones(len(P)); fix[boundary(T)] = 0
     return smooth(A, P, n, 0.5, fix, mu=-0.52)
@@ -124,11 +202,13 @@ def load(pid):
     return d, {k[2:]: d[k] for k in d.files if k.startswith('J_')}
 
 
-def shirt(pid):
+def shirt(pid, sleeve=0.60, hem=0.055, ease=(0.007, 0.026, 0.008, 0.016), loose_sides=False):
+    """sleeve = where it ends (shoulder 0 .. elbow 1), hem = m below the hip joint, ease = shoulders, + belly, arm hole, + cuff (m); loose_sides = the belly
+    ease also at the sides of the trunk (without it they lie close, as sports shirts do)"""
     d, J = load(pid)
     V, F, W, reg = d['V'], d['F'], d['W'], d['reg']
     hz = J['upperleg01.L____head'][2]
-    z_hem = hz - 0.055
+    z_hem = z_cut = hz - hem
     use = (np.isin(reg, [1, 2, 3, 4, 5, 7, 255]) | ((reg == 0) & (V[:, 2] < J['head____head'][2] + 0.03))) & (V[:, 2] > z_hem - 0.10)
     Fk = F[use[F].all(1)]
     used = np.unique(Fk); m = -np.ones(len(V), int); m[used] = np.arange(len(used))
@@ -142,6 +222,8 @@ def shirt(pid):
     N = vnormals(P, T)
     P = P + N * smooth(A, np.maximum(0, ((P0 - P) * N).sum(1)), 6, 0.5)[:, None]
     P = smooth(A, P, 4, 0.5, fix); N = vnormals(P, T)
+    if loose_sides:                                         # cut above the crotch, where a slice is one ring; the ring is let down to the hem below
+        z_cut = max(z_hem, P[(np.abs(P[:, 0]) < 0.004) & (P[:, 2] > hz - 0.20), 2].min() + 0.115)
     # cuts: neck (a tilted plane), two sleeves, hem
     nb, nh = J['neck01____head'] if 'neck01____head' in J else J['head____head'] - [0, 0, 0.12], J['head____head']
     sh = {s: J[f'upperarm01.{s}____head'] for s in 'LR'}; el = {s: J[f'lowerarm01.{s}____head'] for s in 'LR'}
@@ -159,31 +241,51 @@ def shirt(pid):
     us = np.where(P[:, 0] > 0, u['L'], u['R'])
     off = np.where(P[:, 0] > 0, *[np.linalg.norm(np.cross(P - sh[s], (el[s] - sh[s]) / Lu), axis=1) for s in 'LR'])
     armw = Wp[:, [BI[f'{b}.{s}'] for b in ('upperarm', 'forearm') for s in 'LR']].sum(1)
-    d_slv = np.where(((off < 0.10) & (armw > 0.35)) | (armw > 0.93), (0.60 - us) * Lu, 0.4)
-    d_hem = P[:, 2] - z_hem - 0.012 * np.cos(np.arctan2(P[:, 0], -P[:, 1])) ** 2 * np.where(P[:, 1] < 0, 1, -0.4)
+    d_slv = np.where(((off < 0.10) & (armw > 0.35)) | (armw > 0.93), (sleeve - us) * Lu, 0.4)
+    d_hem = P[:, 2] - z_cut - 0.012 * np.cos(np.arctan2(P[:, 0], -P[:, 1])) ** 2 * np.where(P[:, 1] < 0, 1, -0.4)
     f = np.minimum(np.minimum(d_col, d_slv), d_hem)
     T, C = biggest(*clip(T, [P, Wp, N, d_col, d_slv, d_hem], f))
     P, Wp, N, d_col, d_slv, d_hem = C
     # ease: close on the shoulders, loose round the belly and in the sleeves
     x = np.abs(P[:, 0]); zz = P[:, 2]; ztop = top[2]
     low = smo((ztop - 0.10 - zz) / 0.30)
-    e = 0.007 + 0.026 * low
+    e = ease[0] + ease[1] * low
     arm = smo((us_ := np.where(P[:, 0] > 0, ((P - sh['L']) @ (el['L'] - sh['L'])), ((P - sh['R']) @ (el['R'] - sh['R']))) / Lu) / 0.10) * (x > 0.13)
+    if loose_sides:
+        arm = arm * smo((Wp[:, [BI[f'{q}.{s}'] for q in ('upperarm', 'forearm') for s in 'LR']].sum(1) - 0.25) / 0.45)
     under = smo((-N[:, 2] - 0.1) / 0.6)
-    e = e * (1 - arm) + arm * (0.008 + 0.016 * smo(us_ / (0.6 * Lu)) + 0.012 * under)
+    e = e * (1 - arm) + arm * (ease[2] + ease[3] * smo(us_ / (sleeve * Lu)) + 0.012 * under)
     e = np.where(d_col < 0.03, 0.004, e)
     A = adjacency(T, len(P)); e = smooth(A, e, 6, 0.5)
     P = P + N * e[:, None]
-    P, T, (Wp, d_col, d_slv, d_hem) = tidy(P, T, [Wp, d_col, d_slv, d_hem], 0.0085)
-    P = clear(settle(P, T), V, d['N'], 0.0045)
+    if loose_sides:
+        aw = Wp[:, [BI[f'{q}.{s}'] for q in ('upperarm', 'forearm') for s in 'LR']].sum(1); zw = z_cut + 0.26; k = (zw - z_hem) / (zw - z_cut)
+        rim = np.zeros(len(P), bool); rim[boundary(T)] = True; rim &= d_hem < 0.02
+        e = np.unique(np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0)
+        e = np.concatenate([e, e[:, ::-1]]); e = e[~rim[e[:, 0]] | rim[e[:, 1]]]; deg = np.bincount(e[:, 0], minlength=len(P))
+        g = np.where(aw < 0.3, smo((z_cut + 0.20 - P[:, 2]) / 0.12), 0)[:, None]
+        fall = hang(P, aw, z_cut + 0.36, P[:, 2].min())
+        for _ in range(90):                                 # the cleft of the body is gone from the cloth: points spread evenly, on the surface and along the hem
+            P = fall(P)
+            for x in (P, Wp):
+                x += 0.5 * g * (np.stack([np.bincount(e[:, 0], x[e[:, 1], c], len(P)) for c in range(x.shape[1])], 1) / np.maximum(deg, 1)[:, None] - x) * (deg > 0)[:, None]
+        P = fall(P); low = (P[:, 2] < zw) & (aw < 0.3)
+        P[low, 2] = zw - (zw - P[low, 2]) * k; d_hem = np.where(d_hem < 0.1, d_hem * k, d_hem)
+        P, T, (Wp, d_col, d_slv, d_hem) = tidy_safe(P, T, [Wp, d_col, d_slv, d_hem], 0.0080)
+        P = clear(settle(P, T), V, d['N'], 0.0045)
+        d_col, d_slv, d_hem = seam_distance(P, T, np.stack([d_col, d_slv, d_hem], 1)).T
+    else:
+        P, T, (Wp, d_col, d_slv, d_hem) = tidy(P, T, [Wp, d_col, d_slv, d_hem], 0.0085)
+        P = clear(settle(P, T), V, d['N'], 0.0045)
     return dict(V=P, T=T, W=Wp / Wp.sum(1, keepdims=True), d=np.stack([d_col, d_slv, d_hem], 1), chest=[float(top[0]), float(top[1]), float(top[2])], z_hem=float(z_hem))
 
 
-def shorts(pid):
+def shorts(pid, leg_end=0.40, ease=0.024, safe=False):
+    """leg_end = hem between knee (0) and hip joint (1), ease = air round the leg at the hem (m)"""
     d, J = load(pid)
     V, F, W, reg = d['V'], d['F'], d['W'], d['reg']
     hz = J['upperleg01.L____head'][2]; kz = J['lowerleg01.L____head'][2]
-    z_top, z_hem = hz + 0.105, kz + 0.40 * (hz - kz)
+    z_top, z_hem = hz + 0.105, kz + leg_end * (hz - kz)
     use = np.isin(reg, [2, 3, 7, 8, 255]) & (V[:, 2] > z_hem - 0.10) & (V[:, 2] < z_top + 0.10)
     Fk = F[use[F].all(1)]
     used = np.unique(Fk); m = -np.ones(len(V), int); m[used] = np.arange(len(used))
@@ -197,10 +299,10 @@ def shorts(pid):
     T, C = clip(T, [P, Wp, N, d_w, d_l], np.minimum(d_w, d_l)); P, Wp, N, d_w, d_l = C
     leg = smo((hz - 0.02 - P[:, 2]) / 0.22)
     inner = smo((0.055 - np.abs(P[:, 0])) / 0.05)                               # nothing grows into the other leg
-    e = 0.004 + 0.008 * smo((z_top - 0.02 - P[:, 2]) / 0.08) + 0.024 * leg * (1 - 0.8 * inner)
+    e = 0.004 + 0.008 * smo((z_top - 0.02 - P[:, 2]) / 0.08) + ease * leg * (1 - 0.8 * inner)
     A = adjacency(T, len(P)); e = smooth(A, e, 6, 0.5)
     P = P + N * e[:, None]
-    P, T, (Wp, d_w, d_l) = tidy(P, T, [Wp, d_w, d_l], 0.0085)
+    P, T, (Wp, d_w, d_l) = (tidy_safe if safe else tidy)(P, T, [Wp, d_w, d_l], 0.0085)
     P = clear(settle(P, T, 2), V, d['N'], 0.004)
     # the crotch hangs lower than the body
     k = np.exp(-(P[:, 0] / 0.05) ** 2) * smo((hz - 0.04 - P[:, 2]) / 0.06)

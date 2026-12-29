@@ -13,7 +13,7 @@ import type {BallEvent, V3} from './net';
 const W = (x: number, y: number, z: number) => new THREE.Vector3(x, z, -y); // play metres -> three.js
 const std = (key: string, p: THREE.MeshStandardMaterialParameters) => patch(new THREE.MeshStandardMaterial(p), key);
 type Add = (g: THREE.BufferGeometry, m: THREE.Material, p?: THREE.Vector3, o?: {reflect?: boolean; shadow?: boolean}) => THREE.Mesh;
-export type BasketLook = {lab: boolean; logo: THREE.Texture | null; logoAspect: number; logoLight: number;
+export type BasketLook = {/** colour of the padding */ pad?: string; lab: boolean; logo: THREE.Texture | null; logoAspect: number; logoLight: number;
   /** V3: the stand of a professional portable basket (./stand.ts) in the place of the plain beams */
   pro?: boolean};
 
@@ -42,7 +42,7 @@ export class Basket {
   private clock: {tex: THREE.CanvasTexture; g: CanvasRenderingContext2D; last: string};
 
   constructor(group: THREE.Group, add: Add, o: BasketLook) {
-    const steel = std('steel', {color: o.lab ? '#C9CED6' : '#2A3245', roughness: 0.38, metalness: 0.75}), pad = std('pad', {color: '#0F2450', roughness: 0.62}), white = std('bwhite', {color: '#F4F5F7', roughness: 0.4});
+    const steel = std('steel', {color: o.lab ? '#C9CED6' : '#2A3245', roughness: 0.38, metalness: 0.75}), pad = std('pad', {color: o.pad ?? '#0F2450', roughness: 0.62}), white = std('bwhite', {color: '#F4F5F7', roughness: 0.4});
     const box = (w: number, h: number, d: number, r: number, m: THREE.Material, p: THREE.Vector3, rx = 0) => { const x = add(new RoundedBoxGeometry(w, h, d, 3, r), m, p, {reflect: true, shadow: true}); x.rotation.x = rx; return x; };
     // base, post and arm (behind the baseline)
     if (o.pro) proStand(group, add, o);

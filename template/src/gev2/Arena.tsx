@@ -10,6 +10,10 @@ import type {BallEvent} from './ball/net';
 import {patch, rep, smooth} from './shader';
 
 export type ArenaCfg = {kind: 'bowl' | 'studio' | 'minimal' | 'lab' | 'hall'; bg: string; bgTop?: string; crowd?: number; seat?: string; step?: string; led?: string; ledText?: string; ledBg?: string; ledK?: number; boards?: boolean; truss?: boolean; wall?: string; accent?: string; phones?: number;
+  /** another house: words of the two boards behind the baseline (left, right of the basket); the running text is `ledText` */
+  baseline?: [string, string];
+  /** another house: the line on the front wall, the padding of the basket */
+  trim?: string; pad?: string; /** colours the crowd wears */ fans?: string[];
   /** far roof lamps of the bowls: 0 = black roof, 1 = arena with the house lights on */
   roof?: number; roofColor?: string;
   /** what makes a bowl a real house: tunnels beside the basket, table side with benches, photographers, TV cameras, cube, banners */
@@ -422,7 +426,7 @@ export class Arena {
   // -------------------------------------------------------------- basket
   /** stanchion, board, ring, net and shot clock: ball/basket.ts */
   private basket(c: ArenaCfg) {
-    this.hoop = new Basket(this.group, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value, pro: c.hoop === 'pro'});
+    this.hoop = new Basket(this.group, (g, m, p, o) => this.add(g, m, p, o), {lab: c.kind === 'lab', logo: c.baseline ? null : logoTex, logoAspect: LOGO_ASPECT, logoLight: 0.42 + 0.3 * this.dim.value, pro: c.hoop === 'pro', pad: c.pad});
   }
   /** net and iron at play time t, driven by the ball and its events (src/gev2/ball/net.ts) */
   setNet(t: number, ball: [number, number, number] | null, events: BallEvent[]) { this.hoop.setNet(t, ball, events); }
@@ -446,7 +450,7 @@ export class Arena {
     this.add(sweep(step), stepM, undefined, {reflect: true});
     this.add(sweep(upper), stepM);
     // E2A gold line on the front wall of the lower deck
-    this.add(sweep([[-0.36, H0 + 0.36], [-0.36, H0 + 0.40]]), glow('#F2C14E', 1.7, {side: THREE.DoubleSide}), undefined, {reflect: true});
+    this.add(sweep([[-0.36, H0 + 0.36], [-0.36, H0 + 0.40]]), glow(c.trim ?? '#F2C14E', c.trim ? 0.8 : 1.7, {side: THREE.DoubleSide}), undefined, {reflect: true});
     this.add(sweep([[-0.32, 0], [-0.32, H0 + 0.44], [-0.24, H0 + 0.44], [-0.24, 0]]), stepM, undefined, {reflect: true});
     // LED ribbon between the decks
     if (c.led) {
@@ -466,7 +470,7 @@ export class Arena {
     const pick = <T,>(l: T[]) => l[Math.floor(R() * l.length)];
     const place = (row: number, d: number, z: number, lod: number, dens: number) => {
       const path = bowlPath(d), n = Math.floor(path.len / 0.56);
-      let left = 0, wear = SHIRTS, up = false;
+      let left = 0, wear = c.fans ?? SHIRTS, up = false;
       for (let i = 0; i < n; i++) {
         const q = (i + 0.5) * 0.56;
         if (Math.floor(q / 0.56) % 17 < 2) {                                  // aisle: two seats wide
@@ -483,7 +487,7 @@ export class Arena {
         if (left-- <= 0) {
           left = 1 + Math.floor(R() * 5);
           const home = y < -4 && Math.abs(x) < 10;
-          wear = home && R() < 0.42 ? GROUPS[0] : R() < (home ? 0.75 : 0.42) ? pick(GROUPS) : SHIRTS;
+          wear = c.fans ? c.fans : home && R() < 0.42 ? GROUPS[0] : R() < (home ? 0.75 : 0.42) ? pick(GROUPS) : SHIRTS;
           up = row > 1 && R() < 0.03;
         }
         if (R() > Math.min(0.985, dens * (0.8 + 0.36 * hash(Math.floor(i / 5) + row * 131)))) continue;
@@ -493,7 +497,7 @@ export class Arena {
         const stands = (up || (row > 0 && R() < 0.015)) && (row < rows - 3 || row >= rows), r = R(), pose = stands ? (r < 0.3 ? 6 : r < 0.75 ? 7 : 8) : r < 0.32 ? 0 : r < 0.55 ? 1 : r < 0.72 ? 5 : r < 0.9 ? 3 : r < 0.95 ? 4 : 2;
         const m = new THREE.Matrix4().makeRotationY(yaw + see * 0.3 + (R() - 0.5) * 0.5).scale(new THREE.Vector3(w, h, 0.5 * (w + h))).setPosition(pos.clone()
           .add(new THREE.Vector3(nn.y, 0, nn.x).multiplyScalar((R() - 0.5) * 0.2)).add(new THREE.Vector3(-nn.x, 0, nn.y).multiplyScalar(stands ? 0.2 : (R() - 0.35) * 0.12)));
-        const cap = R() < 0.1 ? FANS[Math.floor(R() * 5)] : '';
+        const cap = R() < 0.1 ? (c.fans ?? FANS)[Math.floor(R() * 5)] : '';
         ppl.push({m, lod, sec, ph: R(), hd: see * 0.5 + (R() - 0.5) * 0.9, pose, c: [pick(SK), pick(wear), pick(PANTS), cap || pick(HR)].map((v) => new THREE.Color(v).multiplyScalar(row < 3 ? 0.62 : 1 - 0.028 * (row - 3)))});   // the rows next to the light of the court stay behind the players
       }
     };
@@ -741,8 +745,8 @@ export class Arena {
       const bk = this.add(new THREE.BoxGeometry(L + 0.04, 0.88, 0.1), back, W((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.44).add(new THREE.Vector3(-Math.sin(yaw) * 0.06, 0, -Math.cos(yaw) * 0.06)), {reflect: true, shadow: false});
       bk.rotation.y = yaw;
     };
-    board([-1.35, -2.75], [-7.6, -2.75], 'E2A SPORTS');
-    board([7.6, -2.75], [1.35, -2.75], c.kind === 'hall' ? 'E2A BASKETBALL' : 'MORE THAN A GAME');   // the baseline lettering already says E2A BASKETBALL
+    board([-1.35, -2.75], [-7.6, -2.75], c.baseline?.[0] ?? 'E2A SPORTS');
+    board([7.6, -2.75], [1.35, -2.75], c.baseline?.[1] ?? (c.kind === 'hall' ? 'E2A BASKETBALL' : 'MORE THAN A GAME'));   // the baseline lettering already says E2A BASKETBALL
     board([-10.15, -0.6], [-10.15, 28.5]);
     board([10.15, 28.5], [10.15, -0.6]);
   }

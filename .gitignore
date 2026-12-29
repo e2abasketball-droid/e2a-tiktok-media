@@ -45,3 +45,5 @@ template/public/padel/cloth/
 # E2A Sports Engine: client brands stay private (public repo); only the E2A brand and the note are versioned
 template/public/e2a-engine/branding/*/
 !template/public/e2a-engine/branding/e2a/
+# garments with client artwork (tools/gev2/wear)
+template/public/gev2wear/

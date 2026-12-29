@@ -14,6 +14,7 @@ import {a4Of, CHARACTERS, extrasOf, loadCastTextures} from './cast';
 import {loadCourtTextures} from './Court';
 import type {Gev2Spec, Loaded} from './World';
 import {World} from './World';
+import {loadWear} from './wear/garment';
 
 const urlOf = (s: string) => (s.startsWith('http') ? s : staticFile(s));
 const load = async (s: Gev2Spec): Promise<Loaded> => {
@@ -26,7 +27,8 @@ const load = async (s: Gev2Spec): Promise<Loaded> => {
     const model = s.players?.[p.id]?.model ?? (a4 ? a4Of(p.id, s.tier === 'DEVELOPMENT') : MODELS[p.rig]) ?? {glb: `${base}.glb`, rig: `${base}.rig.json`};
     const ch = model.kind === 'a4' ? s.players?.[p.id]?.character ?? CHARACTERS[p.id] : undefined;
     const [scene, rig, extras] = await Promise.all([loadGlb(model.glb), loadRig(p.rig, model.rig), model.extras && extrasOf(ch, model.glb).length ? loadGlb(model.extras) : undefined]);
-    models[p.id] = {scene, rig, model, extras};
+    const wear = s.wear && !s.players?.[p.id]?.hide ? await loadWear(s.wear, p.id, /a4_([a-z-]+)\.glb/.exec(model.glb)![1]) : undefined;
+    models[p.id] = {scene, rig, model, extras, wear};
   }));
   return {anim, play, models};
 };

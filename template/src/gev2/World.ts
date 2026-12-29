@@ -31,6 +31,8 @@ import type {Style, StyleName} from './styles';
 import {styleOf} from './styles';
 import type {VfxSpec} from './vfx/layer';
 import {VfxLayer} from './vfx/layer';
+import type {WearData, WearSpec} from './wear/garment';
+import {kitFor, Wear} from './wear/garment';
 
 export type V3 = [number, number, number];
 /** aperture in metres (0 = everything sharp); range = metres around the focus that stay sharp (tactics first) */
@@ -48,6 +50,8 @@ export type HouseKey = {at: number; key?: number; /** one share for all rim ligh
   /** exposure in stops: an iris that was open for the dark hall burns for a moment when the lights come on, then closes (`ev` 1.2 -> 0) */ ev?: number;
   /** the lamps are carried to another place for this shot (metres from the focus, x, y to half court, z up; as in lights.ts): key light, rim lights in the order of the preset */ keyFrom?: V3; rimFrom?: (V3 | null)[]};
 export type Gev2Spec = VfxSpec & {
+  /** real garments (T-shirt with artwork, shorts) instead of the jersey: wear/garment.ts, needs the bodies of tools/gev2/wear */
+  wear?: WearSpec;
   id?: string; fps?: number; duration?: number; width?: number; height?: number;
   /** CINEMATIC_GL: open part of the frame time (0.5 = 180 degrees, the default). 0 = sharp cover: the sub-frames still smooth edges and lens blur */
   shutter?: number;
@@ -79,7 +83,7 @@ export type Gev2Spec = VfxSpec & {
   /** another picture of the same moment instead of the film: 'team', 'id', 'depth' for compositing (tools/gev2/passes.py), 'mask' for measuring (tools/gev2/legibility.py) */
   debug?: PassName;
 };
-export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel; extras?: THREE.Group}>};
+export type Loaded = {anim: Anim; play?: Play; models: Record<string, {scene: THREE.Group; rig: RigDesc; model: AthleteModel; extras?: THREE.Group; wear?: WearData}>};
 
 /** share of the front light that stays when the key is switched off */
 export const FRONT_STAYS = 0.7;
@@ -229,6 +233,7 @@ export class World {
   private vfx: VfxLayer;
   private play?: Play;
   private anim: Anim;
+  private wears: Record<string, Wear> = {};
   private light: LightPreset;
   /** light returned by the floor: irradiance of the keys x mean colour of the boards */
   private bounce = new THREE.Color();
@@ -282,6 +287,7 @@ export class World {
       const look: AthleteLook = {kit: B?.wrinkle || B?.matte ? {...kit, wrinkle: B.wrinkle ?? kit.wrinkle, matte: B.matte ?? kit.matte} : kit, num: o.num ?? defaultNum(id), skin: o.skin ?? (i * 7 + (p.team === 'X' ? 3 : 0)) % 10, hair: o.hair ?? (i * 3 + 1) % 10, character: ch && B?.muscle ? {...ch, look: {muscle: B.muscle, ...(ch as {look?: object}).look}} as typeof ch : ch};
       const at = new Athlete(m.scene, m.rig, this.anim.bones, m.model, look, m.extras, RIGS[p.rig]);
       this.athletes[id] = at;
+      if (m.wear) this.wears[id] = new Wear(m.wear, at.obj.getObjectByName('E2A_Body') as THREE.SkinnedMesh, kitFor(spec.wear!, id));
       s.add(at.obj);
     });
     s.add(this.ball);
@@ -338,6 +344,7 @@ export class World {
     const U = this.court.u;
     Object.entries(this.athletes).forEach(([id, at], i) => {
       at.pose(poseOf(this.anim, id, t), this.anim.players[id].sc, handsAt(this.anim, id, t));
+      this.wears[id]?.pose(t);
       at.look(faceAt(this.anim, id, t));                          // eyes: ball, mate, own man, rim; blink (face.ts)
       if (i > 9) return;
       const c = at.contacts();
