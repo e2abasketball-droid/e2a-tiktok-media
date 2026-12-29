@@ -3,6 +3,7 @@
 // Everything a camera outside the court would look through is grouped by side, so a shot can take a side away (hide: ['right']).
 import * as THREE from 'three';
 import {NOISE, patch, rep} from '../../gev2/shader';
+import {HALL_GLSL} from './arena.glsl';
 
 export type Side = 'left' | 'right' | 'near' | 'far';
 export type Brand = {orange: string; petrol: string; deep: string; ink: string; white: string; turf: string; surround: string};
@@ -24,50 +25,71 @@ const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: n
   return o;
 };
 
-/** turf with sand and brush marks; the lines are part of the turf (box-filtered, so they stay clean at any distance) */
+/** artificial turf: fibres, sand between them, lanes of the brush that shine or stay dull with the direction of the look, feet marks where people stand.
+ *  The lines are part of the turf (box-filtered, so they stay clean at any distance) */
 const turfMaterial = (b: Brand) => {
-  const m = new THREE.MeshPhysicalMaterial({color: b.turf, roughness: 0.96, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color('#9FD3E6'), specularIntensity: 0.25});
-  return patch(m, 'turf', (sh) => {
+  const m = new THREE.MeshPhysicalMaterial({color: b.turf, roughness: 0.94, metalness: 0, sheen: 0.30, sheenRoughness: 0.55, sheenColor: new THREE.Color('#8FCBE2'), specularIntensity: 0.22});
+  return patch(m, 'turf2', (sh) => {
     sh.vertexShader = rep('varying vec3 vW;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n  vW = (modelMatrix * vec4(position, 1.0)).xyz;');
     let f = 'varying vec3 vW;\n' + NOISE + `
       float band(float d, float h) { float a = max(fwidth(d), 1e-5); return clamp((min(d + 0.5 * a, h) - max(d - 0.5 * a, -h)) / a, 0.0, 1.0); }
-      float turfH(vec2 p) { return 0.6 * e2aN2(p * vec2(210.0, 150.0)) + 0.4 * e2aN2(p * vec2(470.0, 390.0)); }
+      vec2 rot2(vec2 p, float a) { float c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }
+      /** tufts: short blades that lie in three directions, 1.5 mm wide, 12 mm long */
+      float blades(vec2 p) { float n = 0.0; n = max(n, e2aN2(rot2(p, 0.35) * vec2(640.0, 85.0))); n = max(n, 0.96 * e2aN2(rot2(p, -0.55) * vec2(590.0, 80.0) + 7.0)); n = max(n, 0.92 * e2aN2(rot2(p, 1.45) * vec2(610.0, 90.0) + 19.0)); return n; }
+      float tufts(vec2 p) { return 0.30 * e2aN2(p * 38.0 + 5.0) + 0.38 * e2aN2(p * 95.0) + 0.32 * e2aN2(p * 210.0 + 3.0); }
     ` + sh.fragmentShader;
     f = rep(f, '#include <map_fragment>', `#include <map_fragment>
       vec2 P = vec2(vW.x, -vW.z);
       float px = max(length(dFdx(vW)), length(dFdy(vW)));
-      float nearK = 1.0 - smoothstep(0.0012, 0.0070, px);
+      float nearK = 1.0 - smoothstep(0.0010, 0.0036, px), midK = 1.0 - smoothstep(0.0040, 0.0140, px);
+      vec3 toEye = normalize(cameraPosition - vW);
       float big = 0.55 * e2aN2(P * 0.55 + 3.0) + 0.30 * e2aN2(P * 1.9) + 0.15 * e2aN2(P * 6.0);
-      float brush = 0.5 + 0.5 * sin(P.x * 5.03 + 0.5 * sin(P.y * 0.7));
-      diffuseColor.rgb *= 0.90 + 0.18 * big + 0.07 * (brush - 0.5);
-      float th = turfH(P);
-      diffuseColor.rgb *= mix(1.0, 0.62 + 0.76 * th, nearK);
-      float worn = 0.55 * e2aN2(P * 0.9 + 11.0) + 0.30 * e2aN2(P * 2.7) + 0.15 * e2aN2(P * 9.0);      // sand: more of it where players stand (service lines, net)
-      float sand = 0.040 * smoothstep(0.30, 0.90, worn) * (0.55 + 0.45 * exp(-pow((abs(P.y - 10.0) - 7.4) / 1.6, 2.0))) + nearK * 0.20 * step(0.86, e2aH2(floor(P * 620.0)));
-      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.60, 0.52), sand);
+      // the brush combs one lane up and the next one down the court: seen along the fibres they are light, against them dark
+      float lane = smoothstep(-0.10, 0.10, sin(P.x * 3.14159265 / 1.25 + 0.14 * sin(P.y * 0.9)));
+      float comb = (lane - 0.5) * 2.0 * clamp(-toEye.z * 1.25, -1.0, 1.0);
+      diffuseColor.rgb *= 0.915 + 0.06 * big + 0.085 * comb;
+      float th = mix(0.62, tufts(P), midK), bl = blades(P);
+      diffuseColor.rgb *= mix(1.0, 0.70 + 0.48 * th, midK);
+      diffuseColor.rgb *= mix(1.0, 0.52 + 0.80 * bl, nearK);
+      // sand: more of it where players stand (service lines, net)
+      float worn = 0.34 * e2aN2(P * 0.9 + 11.0) + 0.26 * e2aN2(P * 3.1) + 0.22 * e2aN2(P * vec2(14.0, 9.0)) + 0.18 * e2aN2(P * vec2(46.0, 24.0));
+      float stand = exp(-pow((abs(P.y - 10.0) - 7.6) / 1.5, 2.0)) + 0.8 * exp(-pow((abs(P.y - 10.0) - 2.6) / 1.2, 2.0));
+      float grain = smoothstep(0.70, 0.95, e2aN2(P * 900.0)) * nearK * (1.0 - smoothstep(0.55, 0.80, bl));
+      float sand = 0.055 * smoothstep(0.40, 0.80, worn) * (0.35 + 0.65 * stand) + 0.28 * grain * (0.4 + 0.6 * worn);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.56, 0.55, 0.49), sand);
       float ln = 0.0;
       ln = max(ln, band(abs(P.y - ${NET.toFixed(1)}) - ${(SERVICE - 0.025).toFixed(3)}, 0.025));
       ln = max(ln, band(P.x, 0.025) * step(abs(P.y - ${NET.toFixed(1)}), ${(SERVICE + 0.2).toFixed(2)}));
-      ln *= 0.93 + 0.07 * th;
-      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.88, 0.88), ln);`);
+      ln *= mix(0.95, 0.80 + 0.28 * bl, nearK) * mix(1.0, 0.90 + 0.14 * th, midK);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.80, 0.83, 0.84), clamp(ln, 0.0, 1.0));
+      // the foot of the walls and of the net keeps the light out
+      float wallD = min(5.0 - abs(P.x), min(P.y, 20.0 - P.y));
+      float shut = 1.0 - 0.42 * exp(-max(wallD, 0.0) / 0.16) - 0.16 * exp(-max(wallD, 0.0) / 0.9) - 0.20 * exp(-abs(P.y - 10.0) / 0.10);`);
     f = rep(f, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-      if (nearK > 0.0) { float e = 0.0016; float hx = turfH(P + vec2(e, 0.0)) - th, hy = turfH(P + vec2(0.0, e)) - th;
-        vec3 nw = normalize(vec3(-hx * 0.9 * nearK, 1.0, hy * 0.9 * nearK)); normal = normalize((viewMatrix * vec4(nw, 0.0)).xyz); }`);
+      if (midK > 0.0) { float e = 0.0012; float h0 = 0.5 * th * midK + bl * nearK; float hx = 0.5 * tufts(P + vec2(e, 0.0)) * midK + blades(P + vec2(e, 0.0)) * nearK - h0, hy = 0.5 * tufts(P + vec2(0.0, e)) * midK + blades(P + vec2(0.0, e)) * nearK - h0;
+        vec3 nw = normalize(vec3(-hx * 0.75, 1.0, hy * 0.75)); normal = normalize((viewMatrix * vec4(nw, 0.0)).xyz); }`);
+    f = rep(f, '#include <aomap_fragment>', '#include <aomap_fragment>\n      reflectedLight.indirectDiffuse *= shut; reflectedLight.directDiffuse *= mix(1.0, shut, 0.45);');
     sh.fragmentShader = f;
   });
 };
 
+/** tempered glass, 10 mm: a true mirror image of the hall (arena.glsl.ts) that grows towards grazing angles, green edges, a trace of dust where the light hits it */
 const glassMaterial = () => {
-  const m = new THREE.MeshPhysicalMaterial({color: '#DDF3F8', roughness: 0.04, metalness: 0, transparent: true, opacity: 1, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 1.5, specularIntensity: 1});
-  return patch(m, 'glass', (sh) => {
-    sh.vertexShader = rep('varying vec2 vG; attribute vec2 size; varying vec2 vS;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n  vG = uv * size; vS = size;');
-    let f = 'varying vec2 vG; varying vec2 vS;\n' + sh.fragmentShader;
+  const m = new THREE.MeshPhysicalMaterial({color: '#DDF3F8', roughness: 0.05, metalness: 0, transparent: true, opacity: 1, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 0.0, specularIntensity: 1});
+  return patch(m, 'glass2', (sh) => {
+    sh.vertexShader = rep('varying vec2 vG; attribute vec2 size; varying vec2 vS; varying vec3 vWg; varying vec3 vNg;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n  vG = uv * size; vS = size; vWg = (modelMatrix * vec4(position, 1.0)).xyz; vNg = normalize(mat3(modelMatrix) * normal);');
+    let f = 'varying vec2 vG; varying vec2 vS; varying vec3 vWg; varying vec3 vNg;\n' + NOISE + HALL_GLSL + sh.fragmentShader;
     f = rep(f, '#include <opaque_fragment>', `
-      float fr = pow(1.0 - saturate(abs(dot(normal, normalize(vViewPosition)))), 4.0);
-      vec2 e = min(vG, vS - vG); float ed = min(e.x, e.y); float edge = 1.0 - smoothstep(0.006, 0.006 + max(fwidth(ed), 0.004), ed);
-      vec3 spec = reflectedLight.directSpecular + reflectedLight.indirectSpecular;
-      outgoingLight = spec * (0.35 + 1.4 * fr) + vec3(0.30, 0.55, 0.58) * edge * 0.55;
-      diffuseColor.a = clamp(0.035 + 0.30 * fr + 0.38 * edge + 0.25 * max(spec.r, max(spec.g, spec.b)), 0.0, 0.85);
+      vec3 I = normalize(vWg - cameraPosition), Ng = normalize(vNg); float cs = abs(dot(I, Ng));
+      vec3 R = reflect(I, Ng); vec3 ro = vec3(vWg.x, -vWg.z, vWg.y), rd = vec3(R.x, -R.z, R.y);
+      float F = 2.0 * (0.04 + 0.96 * pow(1.0 - cs, 5.0)); F = F / (1.0 + F);                                   // both faces of the pane
+      vec3 mir = hallAt(ro, rd, 0.004);
+      vec2 e = min(vG, vS - vG); float ed = min(e.x, e.y); float edge = 1.0 - smoothstep(0.007, 0.007 + max(fwidth(ed), 0.004), ed);
+      float smear = 0.5 + 0.5 * e2aN2(vec2(vG.x * 1.7 + vG.y * 0.5, vG.y * 1.1));
+      vec3 dust = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) * 0.010 * smear;
+      vec3 add = mir * F * 1.6 + dust + reflectedLight.directSpecular * 0.5 + vec3(0.10, 0.34, 0.33) * edge * 0.55;
+      float block = clamp(0.030 + 0.70 * F + 0.42 * edge, 0.0, 0.9);
+      outgoingLight = add / block; diffuseColor.a = block;
       #include <opaque_fragment>`);
     sh.fragmentShader = f;
   });

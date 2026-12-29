@@ -6,28 +6,34 @@ export type V3 = [number, number, number];
 /** camera key at video second `at`; with `rel` (player id or 'ball') pos and tgt are offsets (x, y) from its smoothed place and absolute heights */
 export type CamKey = {at: number; pos: V3; tgt: V3; fov: number; roll?: number; rel?: string; /** the target follows somebody else than the camera */ relTgt?: string; /** share of the height of `rel` added to the target (0..1) */ relZ?: number};
 export type FocusKey = {at: number; on: string | V3; aperture: number; range?: number};
-export type Gfx = {t0: number; t1: number; fadeIn?: number; fadeOut?: number; color?: string; alpha?: number} & (
-  | {/** the flight of the ball itself between two play seconds, drawn as far as the ball has come */ k: 'trail'; from: number; to: number; px?: number; tail?: number; full?: boolean}
-  | {/** first contact with the floor (or `wall` = the glass) */ k: 'bounce'; at: number; p: V3; r?: number; wall?: boolean}
-  | {/** marked area on the turf */ k: 'zone'; c: V2; size: V2; rot?: number; hatch?: number}
-  | {/** arrow on the turf through points */ k: 'arrow'; pts: V2[]; w?: number; grow?: number; dash?: boolean; two?: boolean}
-  | {/** circle under a player */ k: 'ring'; on: string; r?: number}
-  | {/** space between two players, measured every frame from where they are */ k: 'gap'; a: string; b: string; depth?: number}
-  | {/** line between two team mates */ k: 'pair'; a: string; b: string}
-  | {/** possible directions of a ball played from `at`: from the angle a0 to a1 (degrees, 0 = along +x) */ k: 'fan'; at: V2; a0: number; a1: number; r: number});
-export type Hide = Side | 'plates' | 'lines' | 'roof';
+/** colour: 'orange' = the team that attacks and its ball, 'petrol' = the team that defends, 'white' = neutral. A solid line happened, a dashed one could happen.
+ *  grow = [v0, v1] video seconds in which it is drawn; dim = video second from which it steps back behind the next one */
+export type Gfx = {t0: number; t1: number; fadeIn?: number; fadeOut?: number; color?: string; alpha?: number; grow?: [number, number]; dim?: number} & (
+  | {/** the flight of the ball between two play seconds, as far as the ball has come (or as far as `grow` says), with its foot line on the turf */ k: 'trail'; from: number; to: number; px?: number; tail?: number; full?: boolean; /** strength of the foot line, 0 = none */ ground?: number}
+  | {/** a flight that is only possible: dashed, `h` = height of its top */ k: 'arc'; a: V3; b: V3; h: number; px?: number}
+  | {/** first contact with the turf (or with the glass: `wall`) */ k: 'bounce'; at: number; p: V3; r?: number; wall?: boolean}
+  | {/** racket meets ball */ k: 'hit'; at: number; p: V3; r?: number}
+  | {/** area on the turf the ball is meant for */ k: 'zone'; c: V2; size: V2}
+  | {/** circle under a player; `pulse` = he hesitates */ k: 'ring'; on: string; r?: number; pulse?: boolean}
+  | {/** way a player really went between two play seconds */ k: 'move'; on: string; from: number; to: number}
+  | {/** space between two players, measured every frame from where they are */ k: 'gap'; a: string; b: string; y: V2; margin?: number}
+  | {/** angles open to a ball played from `at` (degrees, 0 = along +x), swept from a0 to a1 */ k: 'angle'; at: V2; a0: number; a1: number; r: number}
+  | {/** both partners start for the ball and stop */ k: 'doubt'; a: string; b: string; to: V2}
+  | {/** line on the turf */ k: 'line'; a: V2; b: V2; w?: number; dash?: boolean; head?: boolean}
+  | {/** words painted on the turf, read by a camera that looks along `rot` (degrees, 90 = down the court) */ k: 'text'; p: V2; text: string; h: number; rot?: number});
+export type Hide = Side | 'plates' | 'lines' | 'roof' | 'stands';
 export type Shot = {
   id: string; from: number; to: number;
   /** video second -> play second */
   time: [number, number][];
   cam: CamKey[]; focus?: FocusKey[]; gfx?: Gfx[]; hide?: Hide[]; exposure?: number; /** size of the ball in pixels it never goes below */ ballPx?: number; /** motion blur sub-frames */ blur?: boolean; /** seconds over which a camera that follows somebody is smoothed (default 0.35) */ calm?: number;
 };
-export type Title = {t0: number; t1: number; text: string; sub?: string; size?: number; kind?: 'title' | 'key' | 'list' | 'close' | 'tag'; y?: number; x?: number; /** number in front of a list line or a tag */ index?: number; /** place on the court a tag stays on */ p?: V3};
+export type Title = {t0: number; t1: number; text: string; sub?: string; size?: number; kind?: 'title' | 'hook' | 'key' | 'list' | 'close' | 'step'; /** video second from which a step tag steps back */ dim?: number; y?: number; x?: number; /** number in front of a list line or a tag */ index?: number; /** place on the court a tag stays on */ p?: V3};
 export type Sub = {t0: number; t1: number; text: string};
 export type Film = {
   id: string; anim: string; fps: number; width: number; height: number; duration: number; tier: 'DEVELOPMENT' | 'PRODUCTION' | 'ULTRA';
   shots: Shot[]; titles: Title[]; subs: Sub[]; /** seconds where the end card starts and the logo appears */ end?: {card: number; logo: number; credit: number};
-  safe: {top: number; bottom: number; side: number}; subSize?: number; overlay?: boolean; /** false = clothes without the simulated drape (tests) */ cloth?: boolean;
+  safe: {top: number; bottom: number; side: number}; subSize?: number; /** steps of a lesson, shown as a small progress line with the name of the present one */ chapters?: {t0: number; text: string}[]; overlay?: boolean; /** false = clothes without the simulated drape (tests) */ cloth?: boolean;
 };
 export const smooth = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a || 1e-6))); return t * t * (3 - 2 * t); };
 /** monotone cubic through keys [x, y...]: no overshoot */

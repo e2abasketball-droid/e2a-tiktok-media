@@ -31,7 +31,7 @@ type Padel = {ball: {fps: number; pos: number[]}; paddles: Record<string, {P: nu
 const LIGHT: LightPreset = {body: 1.5, bounce: 0.55, front: 0.15, pure: [0.22, 0.10], env: {top: '#1A2E3A', horizon: '#28505F', floor: '#17607F', boxes: 8, boxK: 8, boxColor: '#F8FBFF', front: 0.8, k: 0.95}, hemi: ['#EAF3F8', '#23708C', 0.62],
   lights: [{color: '#FFF8EF', k: 2.75, from: [7, -5, 13], shadow: 0.032}, {color: '#F1F7FF', k: 1.9, from: [-7.5, 8, 13], shadow: 0.038}, {color: '#FFA45E', k: 1.25, from: [-10, -7, 5]}, {color: '#9BE2FF', k: 1.45, from: [10, 8, 6]}],
   pool: {r0: 14, r1: 28, min: 0.6}, crowd: 0, haze: {color: '#1B4A5C', k: 0.0045}};
-const GRADE: Grade = {exposure: 1.0, tone: 'neutral', contrast: 1.06, sat: 1.05, lift: [0.001, 0.003, 0.006], gamma: [1.01, 1.01, 1.02], gain: [1, 1, 1], shadowTint: '#0F3040', highTint: '#FFF6EA', split: 0.08, vignette: 0.18, grain: 0.007, bloom: 0.34, bloomThr: 1.2, sharpen: 0.35};
+const GRADE: Grade = {exposure: 1.06, tone: 'neutral', contrast: 1.06, sat: 1.05, lift: [0.001, 0.003, 0.006], gamma: [1.01, 1.01, 1.02], gain: [1, 1, 1], shadowTint: '#0F3040', highTint: '#FFF6EA', split: 0.08, vignette: 0.18, grain: 0.007, bloom: 0.34, bloomThr: 1.2, sharpen: 0.35};
 
 const FRONT = {uFront: {value: LIGHT.front ?? 0.1}, uPure: {value: new THREE.Vector2(...(LIGHT.pure ?? [0, 0]))}};
 LATE.push((m, key, sh) => {
@@ -44,6 +44,7 @@ LATE.push((m, key, sh) => {
     { float k = smoothstep(0.004, 0.030, aCover); gl_Position = projectionMatrix * vec4(mvPosition.xyz * (1.0 + 0.022 * k / max(length(mvPosition.xyz), 0.2)), 1.0); }`);
     sh.fragmentShader = rep('varying float vCover;\n' + sh.fragmentShader, '#include <map_fragment>', `#include <map_fragment>
     if (vCover > 0.070) discard;
+    { vec3 c = diffuseColor.rgb; float ex = max(0.0, c.r / (c.g + 1e-3) - 1.9); diffuseColor.g *= 1.0 + 0.30 * ex; diffuseColor.b *= 1.0 + 0.22 * ex; diffuseColor.r *= 1.0 - 0.05 * min(ex, 1.5); }      // knees and elbows less red than in the scan
     diffuseColor.rgb *= 1.0 - 0.45 * smoothstep(0.0, 0.060, vCover);`);
   }
   sh.fragmentShader = 'uniform float uFront; uniform vec2 uPure;\n' + rep(sh.fragmentShader, '#include <opaque_fragment>', `
@@ -55,6 +56,7 @@ LATE.push((m, key, sh) => {
 });
 
 export const BALL_R = 0.0325;
+const HITTER: Record<string, string> = {serve: 'S1', return: 'R1', volley: 'S1', error: 'R2'};
 const ballMesh = () => {
   const m = patch(new THREE.MeshStandardMaterial({color: '#D3EA1C', roughness: 0.96}), 'pball', (sh) => {
     sh.vertexShader = rep('varying vec3 vB;\n' + sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\n vB = normalize(position);');
@@ -94,6 +96,18 @@ export class PadelWorld2 {
   private P: Padel;
   private brand: Brand = CLIENT_001;
   private focusZ = 0;
+  private press = new THREE.Vector3();
+  private contacts: {t: number; n: THREE.Vector3; k: number}[] = [];
+  /** size of the ball on the screen, flattened against what it touches (the touching side stays where it is) */
+  private shape(z: number) {
+    const k = this.press.length(), b = this.ball;
+    b.scale.setScalar(z);
+    if (k < 1e-3) return;
+    const n = this.press.clone().divideScalar(k);
+    b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+    b.scale.set(z * (1 + 0.45 * k), z * (1 + 0.45 * k), z * (1 - k));
+    b.position.addScaledVector(n, -BALL_R * z * k);
+  }
   constructor(private gl: THREE.WebGLRenderer, readonly film: Film, private d: Loaded, private W: number, private H: number) {
     const tier = TIERS[film.tier];
     SHADOW.blocker = tier.blocker;
@@ -123,6 +137,8 @@ export class PadelWorld2 {
       this.rackets[id] = r;
       s.add(a.obj, r.group, r.cord);
     }
+    for (const e of this.P.events) if (e.k === 'bounce' || e.k === 'wall') this.contacts.push({t: e.t, n: e.k === 'wall' ? new THREE.Vector3(e.p[0] < 0 ? 1 : -1, 0, 0) : new THREE.Vector3(0, 1, 0), k: 0.13});
+    for (const [k, h] of Object.entries(this.P.hits)) { const id = HITTER[k]; if (!id) continue; const r = this.racketAt(id, h[0]), n = new THREE.Vector3(...P3(r.N)).normalize(), to = new THREE.Vector3(...P3(this.ballAt(h[0]))).sub(new THREE.Vector3(...P3(r.C))); if (n.dot(to) < 0) n.negate(); this.contacts.push({t: h[0], n, k: 0.24}); }
     this.pipe = new Pipeline(gl, W, H, tier);
   }
   ballAt(t: number): V3 { return at3(this.P.ball.pos, this.P.ball.pos.length / 3, t * this.P.ball.fps); }
@@ -161,7 +177,7 @@ export class PadelWorld2 {
     while (b < t + 0.3) { let c = b; for (const h of hit) if (Math.abs(c - h) < 0.35) c = h + 0.42; const u = t - c; if (u > -0.05 && u < 0.11) blink = Math.max(blink, u < 0 ? 1 + u / 0.05 : u < 0.015 ? 1 : 1 - (u - 0.015) / 0.095); b += 2.4 + 2.6 * ((seed * 13.7 + i * 0.618) % 1); i++; }
     const q = this.hips(id, t), r = this.hips(id, Math.max(0, t - 0.5)), v = Math.hypot(q[0] - r[0], q[1] - r[1]) / 0.5;
     const effort = hit.reduce((k, h) => Math.max(k, Math.exp(-(((t - h) / 0.16) ** 2))), 0);
-    return {to: p, blink, narrow: 0.35, breathe: 0.12 + 0.12 * Math.min(1, v / 3) * (1 + Math.sin(t * 4.4 + seed * 6)), focus: 0.42 + 0.25 * effort};
+    return {to: p, blink, narrow: 0.12, breathe: 0.12 + 0.12 * Math.min(1, v / 3) * (1 + Math.sin(t * 4.4 + seed * 6)), focus: 0.42 + 0.25 * effort};
   }
   pose(t: number) {
     const a = this.d.anim;
@@ -174,28 +190,38 @@ export class PadelWorld2 {
     const b = this.ballAt(t);
     this.ball.position.set(...P3(b));
     this.ball.rotation.set(t * 23.0, t * 9.1, 0);
+    // felt and rubber give way for a few milliseconds against racket, turf and glass
+    this.press.set(0, 0, 0);
+    for (const q of this.contacts) { const u = (t - q.t) / 0.0035; if (Math.abs(u) < 2.5) this.press.copy(q.n).multiplyScalar(q.k * Math.exp(-u * u)); }
     const h = Math.max(0, b[2] - BALL_R), r = 0.050 + 0.06 * Math.min(1, h), inside = Math.abs(b[0]) < 5 && b[1] > 0 && b[1] < 20;
     this.shade.o.position.set(b[0], 0.006, -b[1]);
     this.shade.o.scale.set(r * 2, r * 2, 1);
     this.shade.a.value = inside ? 0.62 * Math.exp(-h * 0.9) : 0;
     this.shade.o.visible = inside;
   }
+  private seenAt = new Map<string, number>();
+  /** video second at which a shot shows a play second (its start when it is already past) */
+  private seen(s: Shot, at: number) {
+    const key = `${s.id}|${at}`; let q = this.seenAt.get(key);
+    if (q === undefined) { q = s.to; for (let v = s.from; v <= s.to; v += 1 / 120) if (playTime(s, v) >= at) { q = v; break; } this.seenAt.set(key, q); }
+    return q;
+  }
   render(v: number, frame: number) {
     const {film} = this, s = shotAt(film, v), t = playTime(s, v);
     this.pose(t);
     const k = this.applyCam(this.camera, s, v);
     this.court.hide(s.hide ?? []);
-    this.hall.hide(s.hide ?? [], k.pos[2]);
+    this.hall.hide(s.hide ?? [], k.pos, t);
     // the ball is never smaller than ballPx on the screen: wide shots stay readable. Close shots show its true size
     const bp = this.ball.position, dist = bp.distanceTo(this.camera.position), px = (2 * BALL_R * this.H) / (2 * dist * Math.tan((k.fov * Math.PI) / 360)), want = (s.ballPx ?? 11) * (Math.min(this.W, this.H) / 1080);
     const z = Math.max(1, Math.min(2.4, want / px));
-    this.ball.scale.setScalar(z);
-    if (bp.y < BALL_R * z) bp.y = BALL_R * z;
+    this.shape(z);
+    if (bp.y < BALL_R * z * (1 - this.press.length())) bp.y = BALL_R * z * (1 - this.press.length());
     for (const g of this.gfx.values()) g.group.visible = false;
     let g = this.gfx.get(s);
     if (!g) { g = new Graphics(s.gfx ?? [], {place: (id, x) => this.place(id, x), ball: (x) => this.ballAt(x)}, Math.min(this.W, this.H) / 1080); this.gfx.set(s, g); this.scene.add(g.group); }
     g.group.visible = true;
-    g.draw(v, t, this.camera, this.H);
+    g.draw(v, t, this.camera, this.H, (at) => this.seen(s, at));
     const F = s.focus;
     let focus;
     if (F?.length) {
@@ -203,7 +229,7 @@ export class PadelWorld2 {
       focus = {dist: curve(X, d, v), aperture: curve(X, F.map((q) => q.aperture), v), range: curve(X, F.map((q) => q.range ?? 0), v)};
     }
     this.focusZ = focus?.dist ?? 0;
-    const sub = s.blur ? (o: number) => { const vv = v + (o * TIERS.ULTRA.shutter * 2) / film.fps, tt = playTime(s, vv); this.pose(tt); this.ball.scale.setScalar(z); this.applyCam(this.camera, s, vv); } : undefined;
+    const sub = s.blur ? (o: number) => { const vv = v + (o * TIERS.ULTRA.shutter * 2) / film.fps, tt = playTime(s, vv); this.pose(tt); this.shape(z); this.applyCam(this.camera, s, vv); } : undefined;
     this.pipe.render({scene: this.scene, camera: this.camera, court: {u: {}}, grade: {...GRADE, exposure: GRADE.exposure * (s.exposure ?? 1)}, focus, seed: frame, reflect: false, sub}, {color: LIGHT.haze!.color, k: LIGHT.haze!.k});
   }
   dispose() { this.pipe.dispose(); }
