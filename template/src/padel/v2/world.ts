@@ -230,7 +230,7 @@ export class PadelWorld2 {
     }
     this.focusZ = focus?.dist ?? 0;
     const sub = s.blur ? (o: number) => { const vv = v + (o * TIERS.ULTRA.shutter * 1.2) / film.fps, tt = playTime(s, vv); this.pose(tt); this.shape(z); this.applyCam(this.camera, s, vv); } : undefined;
-    this.pipe.render({scene: this.scene, camera: this.camera, court: {u: {}}, grade: {...GRADE, exposure: GRADE.exposure * (s.exposure ?? 1)}, focus, seed: frame, reflect: false, sub}, {color: LIGHT.haze!.color, k: LIGHT.haze!.k});
+    this.pipe.render({scene: this.scene, camera: this.camera, court: {u: {}}, grade: {...GRADE, exposure: GRADE.exposure * (s.exposure ?? 1)}, focus, seed: frame, reflect: false, sub, n: typeof s.blur === 'number' ? s.blur : undefined}, {color: LIGHT.haze!.color, k: LIGHT.haze!.k});
   }
   dispose() { this.pipe.dispose(); }
 }

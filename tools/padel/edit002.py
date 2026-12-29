@@ -179,7 +179,7 @@ def social():
         gfx=[struck('volley', 0, C['rewind'])])
     # 2 and back to where it began: time runs backwards, the ball takes its own line home
     v = v_('rewind')
-    add('rewind', [(0, 5.80), (0.18, 5.70), (-1, 2.62)], [(0, (1.9, -4.6, 5.6), (-0.2, 12.2, 0.2), 52), (0.75, (2.6, -3.6, 3.8), (0.0, 9.8, 0.5), 54), (-1, (3.6, -0.9, 1.75), (1.6, 4.4, 1.0), 54)], hide=['near', 'plates'], ballPx=20, blur=True,
+    add('rewind', [(0, 5.80), (0.18, 5.70), (-1, 2.62)], [(0, (1.9, -4.6, 5.6), (-0.2, 12.2, 0.2), 52), (0.75, (2.6, -3.6, 3.8), (0.0, 9.8, 0.5), 54), (-1, (3.6, -0.9, 1.75), (1.6, 4.4, 1.0), 54)], hide=['near', 'plates'], ballPx=20, blur=14,
         gfx=[trail(tS, tR, v, e_('rewind'), px=9), trail(tR, tV, v, e_('rewind'), px=9, color='petrol')])
     # 3 title over the server
     add('title', [(0, 1.45), (-1, 2.50)], [(0, (0.30, 4.95, 0.62), (1.86, 2.02, 1.62), 51), (-1, (0.62, 4.72, 0.66), (1.90, 2.02, 1.62), 50)], focus=[key(v_('title'), 'S1', 0.012)], ballPx=0, hide=['plates'])
@@ -208,7 +208,7 @@ def social():
         gfx=[struck('volley', v, e_('volley')), trail(tV, tV + 0.6, v, e_('volley'), px=8)])
     # 11 real time
     v = v_('answer')
-    add('answer', [(0, tV - 0.06), (-1, tV - 0.06 + e_('answer') - v)], [(0, (0.62, 4.9, 1.75), (0.05, 15.4, 0.62), 49), (-1, (0.10, 7.1, 1.55), (-0.25, 15.4, 0.62), 47)], hide=['near', 'plates'], ballPx=15, gfx=[trail(tV, tE, v, v + 1.5, px=7, tail=0.40, fadeOut=0.4), bounce(B_VOLLEY, v, e_('answer')), ])
+    add('answer', [(0, tV + 0.012), (-1, tV + 0.012 + e_('answer') - v)], [(0, (0.62, 4.9, 1.75), (0.05, 15.4, 0.62), 49), (-1, (0.10, 7.1, 1.55), (-0.25, 15.4, 0.62), 47)], hide=['near', 'plates'], ballPx=15, gfx=[trail(tV, tE, v, v + 1.5, px=7, tail=0.40, fadeOut=0.4), bounce(B_VOLLEY, v, e_('answer')), ])
     # 12 why: the angles
     v = v_('why')
     add('why', [(0, tV + 0.10), (-1, tV + 0.30)], [(0, (0.0, 3.4, 15.8), (0.0, 13.9, 0.0), 46), (-1, (0.0, 4.6, 15.4), (0.0, 14.1, 0.0), 45)], ballPx=0, hide=['near', 'plates', 'roof'], gfx=angles(v + 0.35, v + 1.75, v + 1.95, e_('why')))
