@@ -107,8 +107,8 @@ def between(x):
 if __name__ == '__main__':
     X = ['X1', 'X2', 'X3', 'X4', 'X5']
     CORRECT = ['e2al8-c1-shift', 'e2al8-ov-base', 'e2al8-ov-flip', 'e2al8-ex1', 'e2al8-ex2', 'e2al8-hl-high', 'e2al8-hl-low',
-               'e2al8-hl-skip', 'e2al8-scr2-open', 'e2al8-scr2-drop', 'e2al8-scr2-stay', 'e2al8-c7v7-r1', 'e2al8-c7-r2', 'e2al8-c7-r3',
-               'e2al8-c8-skip', 'e2al8-g1', 'e2al8-g2v7', 'e2al8-g3v7']
+               'e2al8-hl-corner', 'e2al8-hl-drive', 'e2al8-scr2-open', 'e2al8-scr2-drop', 'e2al8-scr2-stay', 'e2al8-c7v7-r1', 'e2al8-c7-r2', 'e2al8-c7-r3',
+               'e2al8-c8-skip', 'e2al8-c8-rev', 'e2al8-g1', 'e2al8-g2v8', 'e2al8-g3v7']
     for pid in CORRECT:
         generic(pid)
     FT = (0.0, 5.8)
@@ -125,10 +125,21 @@ if __name__ == '__main__':
                                                 ('weak wing X3 drops to the rim', at_rim('X3', 2.1))])
     # ---------------------------------------------------------------- V7 (owner brief 28 Dec): the audit questions
     OVERLOAD = lambda side: lambda P, b: (
-        all(near(k, (side * x, y), 1.3)(P, b)[0] for k, (x, y) in {'O5': (0.25, 6.2), 'O4': (2.95, 2.4), 'O3': (6.85, 1.25)}.items()),
-        'high post, low post and corner on one side')
-    who('e2al8-ov-base', 'p_corner_c', 0.9, [('overload: high post + strong low post + strong corner', OVERLOAD(1)),
-                                             ('the strong corner pulls a low defender out', on_ball('X5', 2.6))])
+        all(near(k, (side * x, y), 1.3)(P, b)[0] for k, (x, y) in {'O5': (2.6, 5.95), 'O4': (2.95, 2.4), 'O3': (6.85, 1.25)}.items()),
+        'strong-side elbow, low post and corner on one side')
+    # V8 (owner 29 Dec): ball on the strong 45, the high post on the STRONG-SIDE ELBOW; from the corner three passes
+    who('e2al8-ov-base', 'p_corner', 0.0, [('ball on the strong (right) 45', lambda P, b: (b[0] > 4.0 and b[1] > 5.5, f'ball {b[0]:.1f},{b[1]:.1f}'))])
+    who('e2al8-ov-base', 'p_corner_c', 0.9, [('overload: strong elbow + strong low post + strong corner', OVERLOAD(1)),
+                                             ('the strong corner pulls a low defender out', on_ball('X5', 2.6)),
+                                             ('three passes from the corner: low post, elbow and 45 all >= 2 m apart',
+                                              lambda P, b: (min(d(P['O4'], P['O5']), d(P['O5'], P['O2']), d(P['O4'], P['O2'])) >= 2.0, 'spacing of the three targets'))])
+    ck('e2al8-ov-base', 'the other inside player cuts when the elbow catches', load('e2al8-ov-base')['marks']['cut'] <= load('e2al8-ov-base')['marks']['p_high_c'] + 0.2, 'cut on the catch')
+    # V8: after the skip nobody moves until the closeout is attacked
+    _f = load('e2al8-ov-flip')
+    for k in ('O3', 'O4'):
+        a_, b2 = pos(_f, k, _f['marks']['p_skip_c']), pos(_f, k, _f['marks']['attack'])
+        ck('e2al8-ov-flip', f'{k} waits until the closeout is attacked', d(a_, b2) <= 0.45, f'{d(a_, b2):.2f} m')
+    ck('e2al8-ov-flip', 'the rebuild starts with the attack', _f['marks']['rebuild'] >= _f['marks']['attack'], 'rebuild after attack')
     who('e2al8-ov-flip', 'p_corner_c', 0.3, [('overload rebuilt on the left (low post crossed, corner refilled)', OVERLOAD(-1))])
 
     def still(pid, k, m0, m1, lim=0.3):
@@ -145,12 +156,14 @@ if __name__ == '__main__':
     still('e2al8-c7v7-r1', 'O4', 'p_hp', 'p_corner_c')
     who('e2al8-c7v7-r1', 'p_corner_c', 0.0, [('X4 covers the short corner + rim', near('X4', (2.4, 1.5), 0.6)), ('X5 stepped up', near('X5', (0.35, 4.1), 1.0))])
     # high-low: the low defender steps up / the help leaves the rim, the other big punishes
-    who('e2al8-hl-high', 'p_hl_c', 0.0, [('X5 stepped up to the high post', near('X5', (0.75, 4.3), 0.6))])
-    # skip: both low defenders and the weak wing close inside at the release
-    for pid, wk in (('e2al8-hl-skip', 'X2'), ('e2al8-g2v7', 'X3')):
+    who('e2al8-hl-high', 'p_hl_c', 0.0, [('X5 stepped up to the elbow', near('X5', (2.15, 4.1), 0.6))])
+    # V8: elbow catch, the bottom closes on the cutter, the wing on the free-corner side is IN the corner at the skip
+    for pid, sg in (('e2al8-hl-corner', 1), ('e2al8-hl-drive', 1), ('e2al8-g2v8', -1)):
+        W = 'O1' if sg > 0 else 'O2'
         who(pid, 'p_skip', 0.0, [('the bottom closes on the cutter', lambda P, b: (d(P['X4'], P['O4']) < 1.9 and d(P['X5'], P['O4']) < 1.9, 'X4/X5 near O4')),
-                                 (f'the weak wing {wk} has sunk (>= 3.5 m from the weak 45)',
-                                  lambda P, b, wk=wk: (min(d(P[wk], P[o]) for o in ('O1', 'O2')) >= 3.5, f'{min(d(P[wk], P[o]) for o in ("O1", "O2")):.2f} m'))])
+                                 (f'{W} is in the free corner', near(W, (-sg * 6.85, 1.4), 0.6))])
+    # V8 reversal: the short corner rises into the middle of the paint, X5 steps up, the corner is open
+    who('e2al8-c8-rev', 'p_corner2', 0.0, [('O4 rose into the middle of the paint', near('O4', (1.0, 3.35), 0.7)), ('X5 stepped up to O4', lambda P, b: (d(P['X5'], P['O4']) < 1.6, f"{d(P['X5'], P['O4']):.2f} m"))])
     # possession 3: the ball-side corner is occupied at every pass release (owner: corners stay filled)
     pl = load('e2al8-g3v7')
     for e in pl['ball']:
@@ -164,7 +177,7 @@ if __name__ == '__main__':
         ck('e2al8-g3v7', f'ball-side corner filled at the pass {e["from"]}->{e["to"]} {t:.1f}s' + (' (rebuild: runner on the way)' if running else ''),
            occ <= 1.5 or running, f'{occ:.2f} m')
     # spacing: no two attackers closer than 2.0 m at any pass release in the V7 plays (one defender cannot guard two)
-    for pid in [p for p in CORRECT if p.split('-')[1] in ('ov', 'ex1', 'ex2', 'hl', 'scr2', 'c7v7', 'g2v7', 'g3v7')]:
+    for pid in [p for p in CORRECT if p.split('-')[1] in ('ov', 'ex1', 'ex2', 'hl', 'scr2', 'c7v7', 'g2v8', 'g3v7', 'c8')]:
         pl = load(pid)
         for e in pl['ball']:
             if e['type'] != 'pass':

@@ -242,6 +242,24 @@ export const buildClip = (play: Play, id: string, script: Seg[], vary: Vary, lab
   }
   // light smoothing (3-tap) so the heading has no corners
   const heading: Key[] = hs.map((k, i) => [k[0], i === 0 || i === hs.length - 1 ? k[1] : (hs[i - 1][1] + 2 * k[1] + hs[i + 1][1]) / 4] as Key);
+  // opt-in (2026-12-29, E2AL-008 V8, play.v33squareShot): a jump shooter squares to the ring ON THE FLOOR, between his catch
+  // and the take-off, and keeps that heading in the air until he has landed (owner: no turning in the air). The centred
+  // rate limit above spread the catch-to-ring turn across the flight (up to 60 deg of yaw between take-off and landing)
+  if ((play as Play & {v33squareShot?: boolean}).v33squareShot && of('jumpshot').length) {
+    const js = of('jumpshot')[0];
+    const Hh = js.H ?? 0.46, Tf = 2 * Math.sqrt((2 * Hh) / 9.81);
+    const tOff = js.release + 0.035 - Tf / 2, tLand = tOff + Tf;
+    const lc = Math.max(-Infinity, ...of('catch').map((x) => x.t).filter((x) => x < js.release));
+    const tSq = tOff - 0.06, tA = Math.min(tSq - 0.18, Math.max(Number.isFinite(lc) ? lc : -Infinity, tSq - 0.7));
+    const rr = c.root(js.release);
+    const rim = Math.atan2(RIM[1] - rr[1], RIM[0] - rr[0]);
+    for (const k of heading) {
+      const t = k[0];
+      const tgt = k[1] + wrap(rim - k[1]);
+      const w = t < tA ? 0 : t < tSq ? smooth((t - tA) / (tSq - tA)) : t <= tLand + 0.15 ? 1 : t < tLand + 0.55 ? 1 - smooth((t - tLand - 0.15) / 0.4) : 0;
+      k[1] = k[1] + (tgt - k[1]) * w;
+    }
+  }
   const hAt = (t: number) => {
     const i = Math.max(0, Math.min(heading.length - 1, Math.round(t / 0.05)));
     return heading[i][1];

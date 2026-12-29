@@ -33,6 +33,9 @@ def reg(p, **meta):
     # V4 (owner review 20 Dec, legs of attacker 5 at 2:00 / 2:05 / 3:36 / 4:58 / 5:39): opt-in engine flag v33legs
     # (E2AL-006 V4: braking cadence + reach guarantee, no planted foot left behind the hips = no lunge / fall) on EVERY play
     d['v33legs'] = True
+    # V8 (owner review 29 Dec: "el jugador tira girando en el aire"): opt-in engine flag v33squareShot (library33.ts): the shooter
+    # squares to the ring on the floor before the take-off and keeps that heading in the air
+    d['v33squareShot'] = True
     json.dump(d, open(os.path.join(PLAYS_DIR, p.pid + '.json'), 'w'), indent=1)
     return p
 
@@ -891,7 +894,7 @@ def hl_low():
     p.zone(0.6, {'X4': (1.6, 2.9), 'X1': (1.95, 4.45), 'X5': (3.5, 2.05)}, only={'X4', 'X1', 'X5'}, react={'X4': 0.2, 'X1': 0.25})
     p.mark('help', 0.85)
     p.move('O5', r3(c + 0.1), [(-0.5, 4.3), (-0.85, 1.8)], 'cut', tag='cuts to the open space')
-    p.mark('cut', r3(c + 0.1))
+    p.mark('cut', r3(c + 0.45))
     c2 = p.pass_('O4', 'O5', r3(p.m['O5'].t - 0.8), style='bounce', lead=True, mark='p_dump', min_hold=0.7)   # caught on the run
     p.zone(p.marks['p_dump'] + 0.1, {'X2': (-1.25, 3.7), 'X4': (0.45, 2.35), 'X1': (1.3, 4.6)}, only={'X2', 'X4', 'X1'}, react={'X2': 0.15, 'X4': 0.2, 'X1': 0.3})
     p.layup('O5', c2, finish=(-0.25, 1.2))   # across the rim: the approach keeps the run (no stop)
@@ -1060,6 +1063,7 @@ def g3v7():
     corner_r(p, 0.6, c)
     c = p.pass_('O3', 'O2', r3(c + 0.9), mark='p_back', min_hold=0.9)
     p.zone(p.marks['p_back'], {**ZW_R, 'X5': (2.4, 1.55)}, catch=c, onball='X3')
+    p.move('O5', r3(p.marks['p_back'] + 0.45), [(0.2, 6.2)], 'adjust', tag='presents to the ball')
     c = p.pass_('O2', 'O5', r3(c + 0.9), style='overhead', fl=0.78, mark='p_hp', min_hold=0.9)
     p.zone(p.marks['p_hp'], {**Z('HIGH_POST'), 'X1': (0.4, 7.05), 'X5': (1.55, 2.75)}, catch=c, react={'X1': r3(c - p.marks['p_hp'] - 0.12)})
     p.act('O5', {'type': 'face', 'from': r3(c + 0.05), 'to': r3(c + 0.5), 'face': 'rim'})
@@ -1068,6 +1072,7 @@ def g3v7():
     p.move('O4', r3(c - 0.45), [(1.5, 3.75), (-1.6, 3.75), (at[0] + 0.35, at[1] + 0.55)], 'cut', vmax=4.6, tag='crosses the lane')
     p.move('O3', r3(c + 0.05), RUN_R[::-1][1:] + [(-6.85, 1.25)], 'run', vmax=5.6, tag='baseline run: new corner')
     p.mark('rebuild', r3(c - 0.45))
+    p.move('O1', r3(c + 0.05), [(-5.35, 7.35)], 'adjust', tag='lifts: opens the reversal lane')
     c2 = p.pass_('O5', 'O1', r3(c + 0.9), mark='p_rev', min_hold=0.9)
     p.zone(p.marks['p_rev'], {**Z('L_WING'), 'X4': x4b}, catch=c2, onball='X2')
     ev = p.set_screen('O4', 'X4', at, r3(p.m['O4'].t + 0.02), None, r3(c2 + 4.2), purpose='hold the low defender who owns the new corner')
@@ -1080,6 +1085,7 @@ def g3v7():
     p.screened('X4', r3(p.marks['screen_hit'] + 0.36), around(p.m['X4'].pos, at, (-5.1, 2.75), 1, r=1.2), 'run', vmax=2.6)
     p.zone(tp, {'X5': (0.5, 2.05), 'X3': (0.35, 3.65)}, only={'X5', 'X3'})
     p.move('O5', r3(p.m['O5'].t + 0.4), [(2.8, 2.7)], 'adjust', tag='out of the lane')
+    go(p, 'X5', r3(p.m['O5'].t - 0.3), [(1.95, 2.15)], 'shuffle', tag='follows the diver')
     p.act('O3', {'type': 'shotready', 'face': 'rim', 'from': r3(c3 - 0.3), 'to': r3(c3 + 0.45)})
     p.shot('O3', r3(c3 + 0.45), three=True)
     p.claim(type='open', player='O3', at='shot', min=2.0, says='X4 held by the screen, X5 held by the dive: corner three')
@@ -1088,11 +1094,210 @@ def g3v7():
     return v7reg(p, still=[('O4', p.marks['screen'] - 0.3, p.marks['screen_off'] + 0.9), ('X4', p.marks['screen'] - 0.3, p.marks['screen_off'] + 0.9)])
 
 
+# ---------------------------------------------------------------------------------------- V8 (owner review 29 Dec)
+# The overload: the ball on the strong (right) 45, the high post on the STRONG-SIDE ELBOW (not the middle). Ball in the
+# corner -> three passes: inside low (post), inside high (elbow), back out to the 45.
+ELB_R, ELB_L = (2.6, 5.95), (-2.6, 5.95)            # elbow, just outside the lane (3-second rule)
+OV2_R = {'O5': ELB_R, 'O4': LP_R, 'O3': 'R_CORNER', 'O2': 'R_WING', 'O1': 'L_WING'}
+ZW2_R = {**ZW_R, 'X1': (2.0, 6.6)}                  # ball on the strong 45: X1 sits on the top side of the elbow
+HPE_R = {'X1': (2.25, 6.85), 'X3': (3.8, 6.4), 'X2': (-1.6, 5.6), 'X5': (2.05, 2.5), 'X4': (-0.95, 2.25)}   # elbow catch: X1 digs from the top, X3 pinches, lows home
+
+
+def ov_base():
+    """V8 overload: ball on the strong 45 -> corner. The corner has three passes: low post, elbow, back to the 45. Then the
+    ball goes inside high and the other inside player cuts at once"""
+    p = Play('e2al8-ov-base', 'E2AL-008 V8: the overload (ball on the strong 45, elbow, low post, corner, weak 45)')
+    p.start(OV2_R, ZW2_R, ball='O2')
+    p.act('O2', {'type': 'face', 'from': 0.0, 'to': 0.9, 'face': 'rim'})
+    p.mark('p_wing_c', 0.2)
+    c = p.pass_('O2', 'O3', 1.0, style='bounce', mark='p_corner')
+    corner_r(p, 1.0, c)
+    p.act('O3', {'type': 'face', 'from': r3(c + 0.05), 'to': r3(c + 2.0), 'face': 'rim'})
+    p.mark('threats', r3(c + 0.6))
+    # the corner holds the ball while the three passes are shown, then hits the elbow (over the sinking wing defender)
+    c2 = p.pass_('O3', 'O5', r3(c + 2.2), style='overhead', fl=0.95, arc=3.0, mark='p_high', min_hold=2.2)
+    p.zone(p.marks['p_high'], {'X1': (2.2, 6.75), 'X3': (3.7, 6.15), 'X5': (3.6, 2.35), 'X4': (2.2, 1.6)}, only={'X1', 'X3', 'X5', 'X4'},
+           react={'X1': 0.15, 'X3': 0.2, 'X5': 0.1, 'X4': 0.2})
+    p.act('O5', {'type': 'face', 'from': r3(c2 + 0.05), 'to': r3(c2 + 0.9), 'face': 'rim'})
+    # the other inside player cuts the moment the ball is inside: up the lane, over the defender who fronted him low
+    p.move('O4', r3(c2 - 0.15), [(2.35, 2.95), (1.15, 2.75)], 'cut', tag='cuts')
+    p.mark('cut', r3(c2 - 0.15))
+    go(p, 'X4', r3(c2 + 0.25), [(1.6, 2.1)], 'shuffle', tag='chases the cut')
+    intent(p, committed='X4 and X5', threats='corner + low post + elbow', move='ball on the strong 45, corner pass',
+           read='three passes from the corner', result='inside pass, the other big cuts')
+    return v7reg(p, end=c2 + 1.6)
+
+
+def ov_flip():
+    """V8 skip to the weak 45: nobody moves until he attacks the closeout; then the overload is rebuilt on the new side
+    (the low post crosses, the corner runs the baseline, the high post takes the new elbow)"""
+    p = Play('e2al8-ov-flip', 'E2AL-008 V8: skip, attack the closeout, then rebuild the overload')
+    p.start(OV2_R, ZW2_R, ball='O2')
+    c = p.pass_('O2', 'O1', 0.6, style='overhead', fl=1.05, arc=3.3, mark='p_skip')
+    p.zone(0.6, {**Z('L_WING'), 'X2': (-4.0, 6.4), 'X4': (-2.4, 2.1), 'X5': (1.6, 2.1), 'X1': (-1.6, 6.3)}, catch=c, onball='X2',
+           only={'X1', 'X2', 'X4', 'X5'}, kinds={'X2': 'closeout'}, react={'X2': 0.1})
+    go(p, 'X3', 0.75, [(3.3, 7.2), (1.5, 6.9), (0.95, 5.35)], 'run', tag='weak wing over the top of the elbow')
+    p.mark('wait', r3(c + 0.05))
+    # he attacks the closeout: rip and one hard dribble into the gap
+    d0 = r3(c + 0.55)
+    p.act('O1', {'type': 'face', 'from': r3(c + 0.04), 'to': r3(d0), 'face': 'rim'})
+    d1 = p.dribble('O1', d0, r3(d0 + 0.85), [(-5.3, 5.9), (-4.5, 4.6)], 'run', mark='attack')
+    go(p, 'X3', r3(d1 + 0.3), [(0.3, 4.75)], 'shuffle', tag='sinks to the lane')
+    p.zone(r3(d0 + 0.1), {'X2': (-4.55, 6.25), 'X1': (-2.75, 5.3), 'X4': (-3.3, 3.45)}, only={'X1', 'X2', 'X4'})
+    # NOW the rebuild: low post crosses, corner runs the baseline, high post to the new elbow
+    t = r3(d0 + 0.05)
+    p.move('O4', t, [(1.4, 3.7), (-1.4, 3.7), LP_L], 'jog', tag='crosses the lane')
+    p.move('O3', t, [(5.6, 0.75), (2.4, 0.62), (-2.4, 0.62), (-5.6, 0.75), SPOTS_L_CORNER], 'run', tag='baseline run')
+    p.move('O5', r3(t + 0.2), [(0.6, 7.0), ELB_L], 'jog', tag='new elbow')
+    p.move('O2', r3(t + 0.4), [(3.2, 7.9)], 'drift', tag='weak 45')
+    p.mark('rebuild', t)
+    tp = r3(max(d1 + 0.6, p.m['O3'].t - 0.55))
+    c2 = p.pass_('O1', 'O3', tp, style='bounce', mark='p_corner', min_hold=0.6)
+    p.zone(tp, {**Z('L_CORNER'), 'X5': (-2.35, 1.75), 'X1': (-1.5, 5.3), 'X2': (-3.75, 5.6)}, catch=c2, onball='X4')
+    p.mark('rebuilt', r3(c2 + 0.5))
+    intent(p, committed='X2 (long closeout), then X4 and X5 again', threats='the weak 45 attacking + the new overload', move='skip, wait, attack, rebuild',
+           read='move only after the closeout is attacked', result='the overload on the new strong side')
+    return v7reg(p, end=c2 + 1.4, still=[('O3', 0.0, t - 0.05), ('O4', 0.0, t - 0.05), ('O5', 0.0, t + 0.15)])   # owner: they wait for the attack
+
+
+def hl_high():
+    """the elbow catches: the low post reacts at once. X5 steps up to stop the face-up -> the low post gets behind him -> lob -> layup"""
+    p = Play('e2al8-hl-high', 'E2AL-008 V8 high-low: elbow catches, low defender steps up, low post behind him')
+    p.start(OV2_R, ZW2_R, ball='O2')
+    c = p.pass_('O2', 'O5', 0.6, mark='p_hp')
+    p.zone(0.6, {**HPE_R, 'X5': (2.3, 2.75)}, catch=c, react={'X1': 0.12})
+    p.act('O5', {'type': 'face', 'from': r3(c + 0.05), 'to': r3(c + 0.7), 'face': 'rim'})
+    p.mark('face', r3(c + 0.15))
+    go(p, 'X5', r3(c + 0.3), [(2.15, 4.1)], 'run', tag='steps up')
+    p.mark('stepup', r3(c + 0.3))
+    p.move('O4', r3(c + 0.75), [(2.3, 1.55), (1.2, 1.2)], 'cut', tag='behind him')
+    c2 = p.pass_('O5', 'O4', r3(max(c + 0.95, p.m['O4'].t - 1.2)), style='overhead', fl=1.0, arc=3.2, lead=True, mark='p_hl', min_hold=0.9)
+    p.zone(p.marks['p_hl'] + 0.1, {'X4': (-0.15, 1.95)}, only={'X4'}, react={'X4': 0.25})
+    p.layup('O4', c2, finish=(-0.5, 1.45))
+    p.claim(type='open', player='O4', at='p_hl_c', min=1.0, says='the low defender stepped up: the low post is behind him')
+    intent(p, committed='X5 (low)', threats='the elbow facing + the low post', move='elbow catch, low post reacts',
+           read='X5 steps up', result='high-low layup')
+    return v7reg(p)
+
+
+def hl_low():
+    """the low post catches: the elbow cuts into the space the help left, never into the post's path"""
+    p = Play('e2al8-hl-low', 'E2AL-008 V8 high-low: low post catches, the elbow cuts to the open space')
+    p.start(OV2_R, {**ZW2_R, 'X5': (3.3, 1.75)}, ball='O2')
+    c = p.pass_('O2', 'O4', 0.6, style='bounce', mark='p_post')
+    p.act('O4', {'type': 'face', 'from': r3(c + 0.05), 'to': r3(c + 0.7), 'face': 'rim'})
+    p.zone(0.6, {'X4': (1.6, 2.9), 'X5': (3.5, 2.05), 'X2': (-1.45, 4.55)}, only={'X4', 'X5', 'X2'}, react={'X4': 0.2, 'X2': 0.3})
+    go(p, 'X1', r3(c + 0.1), [(1.7, 5.5), (1.95, 4.45)], 'run', tag='digs on the post')
+    p.mark('help', 0.85)
+    p.move('O5', r3(c + 0.45), [(1.55, 5.75), (0.45, 4.35), (-0.55, 2.55), (-0.85, 1.8)], 'cut', tag='cuts to the open space')
+    p.mark('cut', r3(c + 0.45))
+    c2 = p.pass_('O4', 'O5', r3(p.m['O5'].t - 0.8), style='bounce', lead=True, mark='p_dump', min_hold=0.7)
+    p.zone(p.marks['p_dump'] + 0.1, {'X2': (-1.25, 3.7), 'X4': (0.45, 2.35), 'X1': (1.3, 4.6), 'X5': (2.45, 1.55)}, only={'X2', 'X4', 'X1', 'X5'}, react={'X2': 0.15, 'X4': 0.2, 'X1': 0.3, 'X5': 0.25})
+    p.layup('O5', c2, finish=(-0.25, 1.2))
+    p.claim(type='open', player='O5', at='p_dump_c', min=1.0, says='the help left the rim: the elbow cuts behind it')
+    intent(p, committed='X4 (low, helps on the post)', threats='the low post + the cutting elbow', move='post entry, elbow cuts away from the post',
+           read='X4 leaves the rim', result='dump-off layup')
+    return v7reg(p)
+
+
+def corner_play(pid, title, sg, finish):
+    """V8: elbow entry, the second inside player cuts, the bottom closes on him; the wing on the side of the FREE corner drifts
+    down into it -> skip to the corner -> late closeout: three ('shot'), or a fast closeout: shot fake and drive past it ('drive')"""
+    m = (lambda x, y: (r3(sg * x), y))
+    X = (lambda k: k) if sg > 0 else (lambda k: {'X1': 'X1', 'X2': 'X3', 'X3': 'X2', 'X4': 'X5', 'X5': 'X4'}[k])
+    S_, W_ = ('O2', 'O1') if sg > 0 else ('O1', 'O2')          # strong 45 / weak 45
+    p = Play(pid, title)
+    p.start({'O5': m(*ELB_R), 'O4': m(*LP_R), 'O3': m(6.85, 1.25), S_: m(5.05, 7.0), W_: m(-5.05, 7.0)},
+            {X(k): m(*v) for k, v in ZW2_R.items()}, ball=S_)
+    c = p.pass_(S_, 'O5', 0.6, mark='p_hp')
+    p.zone(0.6, {X(k): m(*v) for k, v in HPE_R.items()}, catch=c, react={X('X1'): 0.12})
+    p.act('O5', {'type': 'face', 'from': r3(c + 0.05), 'to': r3(c + 0.7), 'face': 'rim'})
+    p.move('O4', r3(c + 0.05), [m(2.0, 1.4), m(0.75, 1.12)], 'cut', tag='cuts to the rim')
+    p.mark('cut', r3(c + 0.05))
+    p.zone(r3(c + 0.2), {X(k): m(*v) for k, v in {'X5': (1.3, 2.05), 'X4': (-0.15, 1.95), 'X2': (-1.75, 4.35)}.items()},
+           only={X('X5'), X('X4'), X('X2')}, react={X('X5'): 0.05, X('X4'): 0.1, X('X2'): 0.15})
+    p.mark('collapse', r3(c + 0.75))
+    # the wing on the side of the free corner drifts down into it the moment the elbow catches
+    p.move(W_, r3(c + 0.1), [m(-6.1, 4.6), m(-6.85, 1.45)], 'run', tag='drifts to the free corner')
+    p.mark('drift', r3(c + 0.1))
+    t_sk = r3(max(c + 1.15, p.m[W_].t - 0.3, p.m[X('X4')].t - 0.1))
+    p.mark('advantage', r3(t_sk - 0.05))
+    c2 = p.pass_('O5', W_, t_sk, style='overhead', fl=1.15, arc=3.3, mark='p_skip', min_hold=1.0)
+    if finish == 'shot':
+        p.move('O4', r3(max(p.m['O4'].t + 0.05, t_sk - 0.2)), [m(1.2, 1.0), m(2.9, 1.15)], 'cut', tag='out of the lane')
+        go(p, X('X4'), r3(p.marks['p_skip'] + 0.45), [m(-5.2, 2.2)], 'closeout', tag='too late')
+        p.zone(p.marks['p_skip'] + 0.05, {X(k): m(*v) for k, v in {'X2': (-2.6, 4.6), 'X1': (0.4, 5.9)}.items()}, only={X('X2'), X('X1')})
+        p.act(W_, {'type': 'shotready', 'face': 'rim', 'from': r3(c2 - 0.35), 'to': r3(c2 + 0.6)})
+        p.shot(W_, r3(c2 + 0.6), three=True)
+        p.claim(type='open', player=W_, at='p_skip_c', min=2.0, says='the free corner: late closeout, open three')
+    else:
+        p.move('O4', r3(max(p.m['O4'].t + 0.05, t_sk - 0.2)), [m(1.2, 1.0), m(2.9, 1.15)], 'cut', tag='out of the lane')
+        go(p, X('X4'), r3(p.marks['p_skip'] + 0.1), [m(-5.95, 2.5)], 'closeout', tag='flies at him')
+        p.zone(p.marks['p_skip'] + 0.05, {X(k): m(*v) for k, v in {'X2': (-2.4, 4.4), 'X1': (0.4, 5.9)}.items()}, only={X('X2'), X('X1')})
+        p.act(W_, {'type': 'face', 'from': r3(c2 + 0.04), 'to': r3(c2 + 0.45), 'face': 'rim'})
+        p.mark('fake', r3(c2 + 0.05))
+        d0 = r3(c2 + 0.5)
+        d1 = p.dribble(W_, d0, r3(d0 + 0.9), [m(-6.15, 0.9), m(-4.35, 1.0)], 'run', mark='attack')
+        go(p, X('X4'), r3(d0 + 0.3), [m(-5.2, 1.85)], 'run', tag='beaten')
+        p.zone(r3(d0 + 0.15), {X('X2'): m(-2.5, 3.5)}, only={X('X2')})
+        p.shot(W_, r3(d1 + 0.15), three=False)
+        p.claim(type='open', player=W_, at='p_skip_c', min=1.2, says='fast closeout: drive past it')
+    # the other bottom defender turns to box out the cutter leaving the lane (never frozen while the ball flies)
+    go(p, X('X5'), r3(p.marks['p_skip'] + 0.35), [m(2.05, 1.5)], 'shuffle', tag='boxes out the cutter')
+    p.claim(type='open', player='O5', at='p_hp_c', min=0.9, says='the elbow catches facing')
+    intent(p, committed='X4, X5 and the weak wing', threats='the cutter at the rim + the free corner', move='elbow entry, second big cuts, wing to the free corner',
+           read='the bottom closes: skip to the corner', result=finish)
+    return v7reg(p)
+
+
+def hl_corner():
+    return corner_play('e2al8-hl-corner', 'E2AL-008 V8 high-low: elbow catch, the wing drifts to the free corner, corner three', 1, 'shot')
+
+
+def hl_drive():
+    return corner_play('e2al8-hl-drive', 'E2AL-008 V8 high-low: elbow catch, free corner, fast closeout, drive past it', 1, 'drive')
+
+
+def g2v8():
+    return corner_play('e2al8-g2v8', 'E2AL-008 V8 possession 2: elbow entry, cut, the bottom closes, the wing fills the free corner, three', -1, 'shot')
+
+
+def c8_rev():
+    """V8 ball reversal (owner 29 Dec): overload right, the zone shifts, the ball reverses; the left wing attacks the gap; the
+    short corner does NOT stand still: he rises into the open space in the middle of the paint, X5 must step up to him, and
+    the corner behind him is open: three, the help never gets there"""
+    p, c = c8_prefix('e2al8-c8-rev', 'E2AL-008 V8 ch8: reversal, drive, the short corner rises, open corner three')
+    c2 = p.pass_('O2', 'O1', r3(c + 0.4), mark='p_rev1', min_hold=0.4)
+    p.zone(p.marks['p_rev1'], {'X1': (-0.6, 7.6), 'X2': (-2.9, 6.5), 'X3': (2.6, 6.2), 'X5': (3.3, 1.9), 'X4': (-1.0, 2.2)}, catch=c2, onball='X1')
+    c3 = p.pass_('O1', 'O5', r3(c2 + 0.45), mark='p_rev2', min_hold=0.45)
+    p.zone(p.marks['p_rev2'], {**Z('L_WING'), 'X2': (-4.1, 6.45), 'X5': (2.2, 1.8), 'X3': (1.6, 5.7)}, catch=c3, onball='X2', kinds={'X2': 'closeout'})
+    d0 = r3(c3 + 0.45)
+    p.act('O5', {'type': 'face', 'from': r3(c3 + 0.04), 'to': d0, 'face': 'rim'})
+    d1 = p.dribble('O5', d0, r3(d0 + 1.0), [(-5.4, 5.6), (-4.0, 4.15), (-2.7, 3.85)], 'run', mark='drive')
+    p.zone(r3(d0 + 0.1), {'X4': (-1.6, 2.6), 'X1': (-1.55, 5.35), 'X2': (-4.75, 6.3)}, only={'X1', 'X2', 'X4'})
+    # the short corner rises into the free space in the middle of the paint: X5 has to step up to him
+    p.move('O4', r3(d0 + 0.2), [(3.4, 2.3), (1.0, 3.35)], 'cut', tag='rises to the middle')
+    p.mark('rise', r3(d0 + 0.2))
+    go(p, 'X5', r3(d0 + 0.45), [(1.6, 2.3)], 'shuffle', tag='steps up to him')
+    p.mark('stepup', r3(d0 + 0.45))
+    c4 = p.pass_('O5', 'O3', r3(d1 + 0.05), style='overhead', fl=1.1, arc=3.2, mark='p_corner2', min_hold=0.3)
+    go(p, 'X3', r3(p.marks['p_corner2'] + 0.15), [(5.1, 3.0)], 'closeout', tag='too late')
+    go(p, 'X5', r3(p.marks['p_corner2'] + 0.3), [(3.4, 1.85)], 'run', tag='too late')
+    go(p, 'X1', r3(p.marks['p_corner2'] + 0.25), [(0.1, 4.6)], 'run', tag='rotates back')
+    go(p, 'X2', r3(p.marks['p_corner2'] + 0.35), [(-3.5, 4.9)], 'run', tag='sinks to rebound')
+    p.act('O3', {'type': 'shotready', 'face': 'rim', 'from': r3(c4 - 0.35), 'to': r3(c4 + 0.6)})
+    p.shot('O3', r3(c4 + 0.6), three=True)
+    p.claim(type='open', player='O3', at='p_corner2_c', min=2.4, says='the short corner rose: X5 left the corner')
+    intent(p, committed='X5 (right low)', threats='the short corner rising + the corner', move='reversal, drive, short corner rises to the middle',
+           read='X5 steps up', result='corner three')
+    return v7reg(p)
+
+
 if __name__ == '__main__':
     # V7 (owner brief 28 Dec): the plays of the rebuilt lesson only (V4-V6 plays that left the lesson stay in the code)
     c1_shift(); c3_bad(); c7_reads(); c8_skip(); c8_late()
     c9_congest(); c9_forced(); c9_nothreat(); c9_early(); g1()
-    ov_base(); ov_flip(); ex1(); ex2(); hl_high(); hl_low(); hl_skip(); g2v7()
+    ov_base(); ov_flip(); ex1(); ex2(); hl_high(); hl_low(); hl_corner(); hl_drive(); g2v8(); c8_rev()
     scr2_reads(); c7_r1v7(); g3v7()
     # MASTER PROMPT v2 §03 also on the correct plays kept from V4-V6 (the taught mistakes stay as they are)
     for pid in ('e2al8-c1-shift', 'e2al8-c7-r2', 'e2al8-c7-r3', 'e2al8-c7-deny', 'e2al8-c8-skip', 'e2al8-g1',

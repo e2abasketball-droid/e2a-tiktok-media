@@ -193,36 +193,34 @@
   }
  },
  "e2al8-ov-base": {
-  "title": "E2AL-008 V7: the overload (high post, low post, corner, strong 45, weak 45)",
-  "duration": 9.164,
+  "title": "E2AL-008 V8: the overload (ball on the strong 45, elbow, low post, corner, weak 45)",
+  "duration": 6.544,
   "marks": {
    "start": 0.0,
-   "p_hp": 1.0,
-   "p_hp_c": 1.78,
-   "p_wing": 2.78,
-   "p_wing_c": 3.472,
-   "p_corner": 4.572,
-   "p_corner_c": 5.366,
-   "threats": 6.266,
-   "p_back": 6.966,
-   "p_back_c": 7.764,
-   "end": 9.164
+   "p_wing_c": 0.2,
+   "p_corner": 1.0,
+   "p_corner_c": 1.794,
+   "threats": 2.394,
+   "p_high": 3.994,
+   "p_high_c": 4.944,
+   "cut": 4.794,
+   "end": 6.544
   }
  },
  "e2al8-ov-flip": {
-  "title": "E2AL-008 V7: re-overload after the ball changes sides",
-  "duration": 7.534,
+  "title": "E2AL-008 V8: skip, attack the closeout, then rebuild the overload",
+  "duration": 7.388,
   "marks": {
    "start": 0.0,
-   "p_hp": 0.6,
-   "p_hp_c": 1.38,
-   "rebuild": 1.28,
-   "p_rev": 2.38,
-   "p_rev_c": 3.117,
-   "p_corner": 5.14,
-   "p_corner_c": 5.934,
-   "rebuilt": 6.534,
-   "end": 7.534
+   "p_skip": 0.6,
+   "p_skip_c": 1.65,
+   "wait": 1.7,
+   "attack": 2.2,
+   "rebuild": 2.25,
+   "p_corner": 5.26,
+   "p_corner_c": 5.87,
+   "rebuilt": 6.37,
+   "end": 7.388
   }
  },
  "e2al8-ex1": {
@@ -266,73 +264,119 @@
   }
  },
  "e2al8-hl-high": {
-  "title": "E2AL-008 V7 high-low: high post catches, low defender steps up, low post behind him",
-  "duration": 6.139,
+  "title": "E2AL-008 V8 high-low: elbow catches, low defender steps up, low post behind him",
+  "duration": 5.82,
   "marks": {
    "start": 0.0,
    "p_hp": 0.6,
-   "p_hp_c": 1.38,
-   "face": 1.53,
-   "stepup": 1.68,
-   "p_hl": 2.33,
-   "p_hl_c": 3.33,
-   "layup": 4.539,
-   "layup_in": 4.939,
-   "gather": 3.941,
-   "end": 6.139
+   "p_hp_c": 1.092,
+   "face": 1.242,
+   "stepup": 1.392,
+   "p_hl": 2.042,
+   "p_hl_c": 3.042,
+   "layup": 4.22,
+   "layup_in": 4.62,
+   "gather": 3.622,
+   "end": 5.82
   }
  },
  "e2al8-hl-low": {
-  "title": "E2AL-008 V7 high-low: low post catches, high post cuts to the open space",
-  "duration": 5.001,
+  "title": "E2AL-008 V8 high-low: low post catches, the elbow cuts to the open space",
+  "duration": 5.559,
   "marks": {
    "start": 0.0,
    "p_post": 0.6,
    "p_post_c": 1.302,
    "help": 0.85,
-   "cut": 1.402,
-   "p_dump": 2.218,
-   "p_dump_c": 2.803,
-   "layup": 3.401,
-   "layup_in": 3.801,
-   "gather": 2.803,
-   "end": 5.001
+   "cut": 1.752,
+   "p_dump": 2.778,
+   "p_dump_c": 3.361,
+   "layup": 3.959,
+   "layup_in": 4.359,
+   "gather": 3.361,
+   "end": 5.559
   }
  },
- "e2al8-hl-skip": {
-  "title": "E2AL-008 V7 high-low: no shot, no inside pass, skip to the weak 45, attack the closeout",
-  "duration": 7.543,
+ "e2al8-hl-corner": {
+  "title": "E2AL-008 V8 high-low: elbow catch, the wing drifts to the free corner, corner three",
+  "duration": 6.859,
   "marks": {
    "start": 0.0,
    "p_hp": 0.6,
-   "p_hp_c": 1.38,
-   "cut": 1.43,
-   "collapse": 2.13,
-   "advantage": 2.66,
-   "p_skip": 2.71,
-   "p_skip_c": 3.53,
-   "fake": 3.58,
-   "attack": 4.03,
-   "shot": 5.423,
-   "shot_in": 6.343,
-   "end": 7.543
+   "p_hp_c": 1.092,
+   "cut": 1.142,
+   "collapse": 1.842,
+   "drift": 1.192,
+   "advantage": 2.789,
+   "p_skip": 2.839,
+   "p_skip_c": 3.989,
+   "shot": 4.589,
+   "shot_in": 5.659,
+   "end": 6.859
   }
  },
- "e2al8-g2v7": {
-  "title": "E2AL-008 V7 possession 2: high-post entry, cut, the bottom closes, skip, weak-side three",
-  "duration": 6.2,
+ "e2al8-hl-drive": {
+  "title": "E2AL-008 V8 high-low: elbow catch, free corner, fast closeout, drive past it",
+  "duration": 8.012,
   "marks": {
    "start": 0.0,
    "p_hp": 0.6,
-   "p_hp_c": 1.38,
-   "cut": 1.43,
-   "collapse": 2.13,
-   "advantage": 2.66,
-   "p_skip": 2.71,
-   "p_skip_c": 3.53,
-   "shot": 3.93,
-   "shot_in": 5.0,
-   "end": 6.2
+   "p_hp_c": 1.092,
+   "cut": 1.142,
+   "collapse": 1.842,
+   "drift": 1.192,
+   "advantage": 2.789,
+   "p_skip": 2.839,
+   "p_skip_c": 3.989,
+   "fake": 4.039,
+   "attack": 4.489,
+   "shot": 5.892,
+   "shot_in": 6.812,
+   "end": 8.012
+  }
+ },
+ "e2al8-g2v8": {
+  "title": "E2AL-008 V8 possession 2: elbow entry, cut, the bottom closes, the wing fills the free corner, three",
+  "duration": 6.859,
+  "marks": {
+   "start": 0.0,
+   "p_hp": 0.6,
+   "p_hp_c": 1.092,
+   "cut": 1.142,
+   "collapse": 1.842,
+   "drift": 1.192,
+   "advantage": 2.789,
+   "p_skip": 2.839,
+   "p_skip_c": 3.989,
+   "shot": 4.589,
+   "shot_in": 5.659,
+   "end": 6.859
+  }
+ },
+ "e2al8-c8-rev": {
+  "title": "E2AL-008 V8 ch8: reversal, drive, the short corner rises, open corner three",
+  "duration": 12.936,
+  "marks": {
+   "start": 0.0,
+   "p_wing": 0.6,
+   "p_wing_c": 1.336,
+   "p_corner": 2.336,
+   "p_corner_c": 3.13,
+   "shift": 3.63,
+   "p_back": 3.68,
+   "p_back_c": 4.478,
+   "p_rev1": 4.878,
+   "p_rev1_c": 5.774,
+   "p_rev2": 6.224,
+   "p_rev2_c": 6.791,
+   "drive": 7.241,
+   "rise": 7.441,
+   "stepup": 7.691,
+   "p_corner2": 8.966,
+   "p_corner2_c": 10.066,
+   "shot": 10.666,
+   "shot_in": 11.736,
+   "end": 12.936
   }
  },
  "e2al8-scr2-open": {
@@ -429,7 +473,7 @@
  },
  "e2al8-g3v7": {
   "title": "E2AL-008 V7 possession 3: corners filled, rebuild, screen on the low defender, corner three",
-  "duration": 11.322,
+  "duration": 11.346,
   "marks": {
    "start": 0.0,
    "p_corner1": 0.6,
@@ -440,16 +484,16 @@
    "p_hp_c": 4.772,
    "rebuild": 4.322,
    "p_rev": 5.672,
-   "p_rev_c": 6.409,
+   "p_rev_c": 6.437,
    "screen": 7.508,
-   "screen_off": 10.609,
-   "dive": 6.509,
+   "screen_off": 10.637,
+   "dive": 6.537,
    "p_corner": 7.808,
-   "p_corner_c": 8.602,
+   "p_corner_c": 8.626,
    "screen_hit": 8.428,
-   "shot": 9.052,
-   "shot_in": 10.122,
-   "end": 11.322
+   "shot": 9.076,
+   "shot_in": 10.146,
+   "end": 11.346
   }
  }
 }

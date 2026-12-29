@@ -1,720 +1,1526 @@
 {
- "pass": 119,
- "total": 119,
- "checks": [
-  {
-   "play": "e2al8-c1-shift",
-   "check": "pressure on the ball at 3.1s (O2)",
-   "pass": true,
-   "info": "0.86 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "someone at the rim at 3.1s",
-   "pass": true,
-   "info": "0.68 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "pressure on the ball at 5.8s (O4)",
-   "pass": true,
-   "info": "0.97 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "someone at the rim at 5.8s",
-   "pass": true,
-   "info": "0.98 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "pressure on the ball at 11.9s (O3)",
-   "pass": true,
-   "info": "0.95 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "someone at the rim at 11.9s",
-   "pass": true,
-   "info": "0.59 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "pressure on the ball at 14.2s (O5)",
-   "pass": true,
-   "info": "0.79 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "someone at the rim at 14.2s",
-   "pass": true,
-   "info": "0.87 m"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "pressure on the ball at 6.6s (O3)",
-   "pass": true,
-   "info": "0.98 m"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "someone at the rim at 6.6s",
-   "pass": true,
-   "info": "0.98 m"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "pressure on the ball at 9.0s (O2)",
-   "pass": true,
-   "info": "1.06 m"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "someone at the rim at 9.0s",
-   "pass": true,
-   "info": "0.59 m"
-  },
-  {
-   "play": "e2al8-ov-flip",
-   "check": "pressure on the ball at 4.3s (O1)",
-   "pass": true,
-   "info": "0.77 m"
-  },
-  {
-   "play": "e2al8-ov-flip",
-   "check": "someone at the rim at 4.3s",
-   "pass": true,
-   "info": "0.68 m"
-  },
-  {
-   "play": "e2al8-ov-flip",
-   "check": "pressure on the ball at 7.1s (O3)",
-   "pass": true,
-   "info": "0.92 m"
-  },
-  {
-   "play": "e2al8-ov-flip",
-   "check": "someone at the rim at 7.1s",
-   "pass": true,
-   "info": "0.98 m"
-  },
-  {
-   "play": "e2al8-ex1",
-   "check": "pressure on the ball at 2.6s (O3)",
-   "pass": true,
-   "info": "0.83 m"
-  },
-  {
-   "play": "e2al8-ex1",
-   "check": "someone at the rim at 2.6s",
-   "pass": true,
-   "info": "0.98 m"
-  },
-  {
-   "play": "e2al8-hl-high",
-   "check": "pressure on the ball at 4.5s (O4)",
-   "pass": true,
-   "info": "0.58 m"
-  },
-  {
-   "play": "e2al8-hl-high",
-   "check": "someone at the rim at 4.5s",
-   "pass": true,
-   "info": "0.40 m"
-  },
-  {
-   "play": "e2al8-hl-skip",
-   "check": "pressure on the ball at 2.6s (O5)",
-   "pass": true,
-   "info": "0.86 m"
-  },
-  {
-   "play": "e2al8-hl-skip",
-   "check": "someone at the rim at 2.6s",
-   "pass": true,
-   "info": "0.44 m"
-  },
-  {
-   "play": "e2al8-hl-skip",
-   "check": "pressure on the ball at 4.7s (O1)",
-   "pass": true,
-   "info": "1.65 m"
-  },
-  {
-   "play": "e2al8-hl-skip",
-   "check": "someone at the rim at 4.7s",
-   "pass": true,
-   "info": "1.19 m"
-  },
-  {
-   "play": "e2al8-scr2-open",
-   "check": "pressure on the ball at 4.1s (O2)",
-   "pass": true,
-   "info": "1.06 m"
-  },
-  {
-   "play": "e2al8-scr2-open",
-   "check": "someone at the rim at 4.1s",
-   "pass": true,
-   "info": "0.59 m"
-  },
-  {
-   "play": "e2al8-scr2-drop",
-   "check": "pressure on the ball at 4.1s (O2)",
-   "pass": true,
-   "info": "1.06 m"
-  },
-  {
-   "play": "e2al8-scr2-drop",
-   "check": "someone at the rim at 4.1s",
-   "pass": true,
-   "info": "0.59 m"
-  },
-  {
-   "play": "e2al8-scr2-stay",
-   "check": "pressure on the ball at 4.1s (O2)",
-   "pass": true,
-   "info": "1.06 m"
-  },
-  {
-   "play": "e2al8-scr2-stay",
-   "check": "someone at the rim at 4.1s",
-   "pass": true,
-   "info": "0.59 m"
-  },
-  {
-   "play": "e2al8-c7-r3",
-   "check": "pressure on the ball at 3.2s (O5)",
-   "pass": true,
-   "info": "1.89 m"
-  },
-  {
-   "play": "e2al8-c7-r3",
-   "check": "someone at the rim at 3.2s",
-   "pass": true,
-   "info": "1.62 m"
-  },
-  {
-   "play": "e2al8-c8-skip",
-   "check": "pressure on the ball at 7.1s (O5)",
-   "pass": true,
-   "info": "1.67 m"
-  },
-  {
-   "play": "e2al8-c8-skip",
-   "check": "someone at the rim at 7.1s",
-   "pass": true,
-   "info": "0.65 m"
-  },
-  {
-   "play": "e2al8-g1",
-   "check": "pressure on the ball at 7.8s (O5)",
-   "pass": true,
-   "info": "0.93 m"
-  },
-  {
-   "play": "e2al8-g1",
-   "check": "someone at the rim at 7.8s",
-   "pass": true,
-   "info": "0.76 m"
-  },
-  {
-   "play": "e2al8-g2v7",
-   "check": "pressure on the ball at 2.6s (O5)",
-   "pass": true,
-   "info": "0.86 m"
-  },
-  {
-   "play": "e2al8-g2v7",
-   "check": "someone at the rim at 2.6s",
-   "pass": true,
-   "info": "0.44 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "pressure on the ball at 7.6s (O1)",
-   "pass": true,
-   "info": "0.77 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "someone at the rim at 7.6s",
-   "pass": true,
-   "info": "0.59 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_wing_c+1.2: right wing X3 closes out",
-   "pass": true,
-   "info": "X3 0.86 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_wing_c+1.2: top X1 sinks to the ball-side elbow",
-   "pass": true,
-   "info": "X1 0.00 m from (1.85, 6.0)"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_wing_c+1.2: weak wing X2 drops to the free-throw line",
-   "pass": true,
-   "info": "X2 0.00 m from (-0.95, 5.75)"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_wing_c+1.2: right low X5 on the ball-side block",
-   "pass": true,
-   "info": "X5 0.25 m from (2.9, 2.45)"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_wing_c+1.2: weak low X4 at the rim",
-   "pass": true,
-   "info": "X4 0.68 m from the rim"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_corner_c+1.2: right low X5 closes out the corner",
-   "pass": true,
-   "info": "X5 0.97 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_corner_c+1.2: left low X4 slides across to front the post",
-   "pass": true,
-   "info": "X4 0.00 m from (2.35, 1.9)"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_corner_c+1.2: weak wing X2 drops to the rim",
-   "pass": true,
-   "info": "X2 0.98 m from the rim"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_corner_c+1.2: right wing X3 sinks",
-   "pass": true,
-   "info": "X3 0.27 m from (4.3, 4.85)"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_lwing_c+1.2: left wing X2 closes out",
-   "pass": true,
-   "info": "X2 0.95 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_lwing_c+1.2: top X1 sinks to the ball-side elbow",
-   "pass": true,
-   "info": "X1 0.00 m from (-1.85, 6.0)"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_lwing_c+1.2: weak wing X3 drops to the free-throw line",
-   "pass": true,
-   "info": "X3 0.00 m from (0.95, 5.75)"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_lwing_c+1.2: left low X4 on the block",
-   "pass": true,
-   "info": "X4 0.17 m from (-2.9, 2.45)"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_lwing_c+1.2: weak low X5 at the rim",
-   "pass": true,
-   "info": "X5 0.59 m from the rim"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_lcorner_c+1.2: left low X4 closes out the corner",
-   "pass": true,
-   "info": "X4 0.79 m"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_lcorner_c+1.2: right low X5 slides across",
-   "pass": true,
-   "info": "X5 0.23 m from (-2.35, 1.9)"
-  },
-  {
-   "play": "e2al8-c1-shift",
-   "check": "p_lcorner_c+1.2: weak wing X3 drops to the rim",
-   "pass": true,
-   "info": "X3 0.87 m from the rim"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "p_corner_c+0.9: overload: high post + strong low post + strong corner",
-   "pass": true,
-   "info": "high post, low post and corner on one side"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "p_corner_c+0.9: the strong corner pulls a low defender out",
-   "pass": true,
-   "info": "X5 0.94 m"
-  },
-  {
-   "play": "e2al8-ov-flip",
-   "check": "p_corner_c+0.3: overload rebuilt on the left (low post crossed, corner refilled)",
-   "pass": true,
-   "info": "high post, low post and corner on one side"
-  },
-  {
-   "play": "e2al8-ex1",
-   "check": "O4 holds his spot drive -> p_post",
-   "pass": true,
-   "info": "0.00 m"
-  },
-  {
-   "play": "e2al8-ex1",
-   "check": "p_post+0.0: X4 helps on the drive (between ball and rim)",
-   "pass": true,
-   "info": "X4 along 1.18 off 0.24"
-  },
-  {
-   "play": "e2al8-ex2",
-   "check": "p_hp_c+0.0: wing defender X3 in the corner",
-   "pass": true,
-   "info": "X3 0.17 m from (6.1, 2.05)"
-  },
-  {
-   "play": "e2al8-ex2",
-   "check": "p_hp_c+0.0: X1 is the nearest defender to the high post AND the 45",
-   "pass": true,
-   "info": "X1 nearest to O5"
-  },
-  {
-   "play": "e2al8-c7v7-r1",
-   "check": "O4 holds his spot p_hp -> p_corner_c",
-   "pass": true,
-   "info": "0.00 m"
-  },
-  {
-   "play": "e2al8-c7v7-r1",
-   "check": "p_corner_c+0.0: X4 covers the short corner + rim",
-   "pass": true,
-   "info": "X4 0.19 m from (2.4, 1.5)"
-  },
-  {
-   "play": "e2al8-c7v7-r1",
-   "check": "p_corner_c+0.0: X5 stepped up",
-   "pass": true,
-   "info": "X5 0.17 m from (0.35, 4.1)"
-  },
-  {
-   "play": "e2al8-hl-high",
-   "check": "p_hl_c+0.0: X5 stepped up to the high post",
-   "pass": true,
-   "info": "X5 0.26 m from (0.75, 4.3)"
-  },
-  {
-   "play": "e2al8-hl-skip",
-   "check": "p_skip+0.0: the bottom closes on the cutter",
-   "pass": true,
-   "info": "X4/X5 near O4"
-  },
-  {
-   "play": "e2al8-hl-skip",
-   "check": "p_skip+0.0: the weak wing X2 has sunk (>= 3.5 m from the weak 45)",
-   "pass": true,
-   "info": "4.37 m"
-  },
-  {
-   "play": "e2al8-g2v7",
-   "check": "p_skip+0.0: the bottom closes on the cutter",
-   "pass": true,
-   "info": "X4/X5 near O4"
-  },
-  {
-   "play": "e2al8-g2v7",
-   "check": "p_skip+0.0: the weak wing X3 has sunk (>= 3.5 m from the weak 45)",
-   "pass": true,
-   "info": "4.37 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "ball-side corner filled at the pass O2->O3 0.6s",
-   "pass": true,
-   "info": "0.00 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "ball-side corner filled at the pass O3->O2 2.3s",
-   "pass": true,
-   "info": "0.00 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "ball-side corner filled at the pass O2->O5 4.0s",
-   "pass": true,
-   "info": "0.00 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "ball-side corner filled at the pass O5->O1 5.7s (rebuild: runner on the way)",
-   "pass": true,
-   "info": "2.48 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "ball-side corner filled at the pass O1->O3 7.8s (rebuild: runner on the way)",
-   "pass": true,
-   "info": "0.16 m"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "spacing at the pass O1->O5 1.0s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.85 m"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "spacing at the pass O5->O2 2.8s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.00 m"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "spacing at the pass O2->O3 4.6s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.06 m"
-  },
-  {
-   "play": "e2al8-ov-base",
-   "check": "spacing at the pass O3->O2 7.0s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.94 m"
-  },
-  {
-   "play": "e2al8-ov-flip",
-   "check": "spacing at the pass O2->O5 0.6s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-ov-flip",
-   "check": "spacing at the pass O5->O1 2.4s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.16 m"
-  },
-  {
-   "play": "e2al8-ov-flip",
-   "check": "spacing at the pass O1->O3 5.1s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-ex1",
-   "check": "spacing at the pass O2->O3 0.6s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.98 m"
-  },
-  {
-   "play": "e2al8-ex1",
-   "check": "spacing at the pass O3->O4 3.2s (>= 2.0 m)",
-   "pass": true,
-   "info": "2.47 m"
-  },
-  {
-   "play": "e2al8-ex1",
-   "check": "spacing at the pass O4->O1 4.4s (>= 2.0 m)",
-   "pass": true,
-   "info": "2.48 m"
-  },
-  {
-   "play": "e2al8-ex2",
-   "check": "spacing at the pass O2->O3 0.6s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-ex2",
-   "check": "spacing at the pass O3->O5 1.9s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.46 m"
-  },
-  {
-   "play": "e2al8-ex2",
-   "check": "spacing at the pass O5->O2 3.5s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.37 m"
-  },
-  {
-   "play": "e2al8-hl-high",
-   "check": "spacing at the pass O2->O5 0.6s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.91 m"
-  },
-  {
-   "play": "e2al8-hl-high",
-   "check": "spacing at the pass O5->O4 2.3s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.08 m"
-  },
-  {
-   "play": "e2al8-hl-low",
-   "check": "spacing at the pass O2->O4 0.6s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-hl-low",
-   "check": "spacing at the pass O4->O5 2.2s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.92 m"
-  },
-  {
-   "play": "e2al8-hl-skip",
-   "check": "spacing at the pass O2->O5 0.6s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-hl-skip",
-   "check": "spacing at the pass O5->O1 2.7s (>= 2.0 m)",
-   "pass": true,
-   "info": "5.02 m"
-  },
-  {
-   "play": "e2al8-scr2-open",
-   "check": "spacing at the pass O1->O5 0.5s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-scr2-open",
-   "check": "spacing at the pass O5->O2 2.2s (>= 2.0 m)",
-   "pass": true,
-   "info": "2.35 m"
-  },
-  {
-   "play": "e2al8-scr2-open",
-   "check": "spacing at the pass O2->O3 4.3s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.17 m"
-  },
-  {
-   "play": "e2al8-scr2-drop",
-   "check": "spacing at the pass O1->O5 0.5s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-scr2-drop",
-   "check": "spacing at the pass O5->O2 2.2s (>= 2.0 m)",
-   "pass": true,
-   "info": "2.35 m"
-  },
-  {
-   "play": "e2al8-scr2-drop",
-   "check": "spacing at the pass O2->O3 4.3s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.17 m"
-  },
-  {
-   "play": "e2al8-scr2-drop",
-   "check": "spacing at the pass O3->O2 6.0s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.35 m"
-  },
-  {
-   "play": "e2al8-scr2-stay",
-   "check": "spacing at the pass O1->O5 0.5s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-scr2-stay",
-   "check": "spacing at the pass O5->O2 2.2s (>= 2.0 m)",
-   "pass": true,
-   "info": "2.35 m"
-  },
-  {
-   "play": "e2al8-scr2-stay",
-   "check": "spacing at the pass O2->O3 4.3s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.17 m"
-  },
-  {
-   "play": "e2al8-scr2-stay",
-   "check": "spacing at the pass O3->O5 6.0s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.35 m"
-  },
-  {
-   "play": "e2al8-c7v7-r1",
-   "check": "spacing at the pass O1->O5 1.4s (>= 2.0 m)",
-   "pass": true,
-   "info": "2.62 m"
-  },
-  {
-   "play": "e2al8-c7v7-r1",
-   "check": "spacing at the pass O5->O3 2.7s (>= 2.0 m)",
-   "pass": true,
-   "info": "2.62 m"
-  },
-  {
-   "play": "e2al8-g2v7",
-   "check": "spacing at the pass O1->O5 0.6s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-g2v7",
-   "check": "spacing at the pass O5->O2 2.7s (>= 2.0 m)",
-   "pass": true,
-   "info": "5.02 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "spacing at the pass O2->O3 0.6s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.98 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "spacing at the pass O3->O2 2.3s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.94 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "spacing at the pass O2->O5 4.0s (>= 2.0 m)",
-   "pass": true,
-   "info": "4.07 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "spacing at the pass O5->O1 5.7s (>= 2.0 m)",
-   "pass": true,
-   "info": "2.49 m"
-  },
-  {
-   "play": "e2al8-g3v7",
-   "check": "spacing at the pass O1->O3 7.8s (>= 2.0 m)",
-   "pass": true,
-   "info": "3.23 m"
-  },
-  {
-   "play": "e2al8-c8-late",
-   "check": "MISTAKE shown: pass intercepted by the zone",
-   "pass": true,
-   "info": "X2"
-  },
-  {
-   "play": "e2al8-c9-forced",
-   "check": "MISTAKE shown: pass intercepted by the zone",
-   "pass": true,
-   "info": "X5"
-  },
-  {
-   "play": "e2al8-c9-congest",
-   "check": "MISTAKE shown: two attackers on the same spot (< 2.0 m)",
-   "pass": true,
-   "info": "1.37 m"
+ "version": "E2A Learn MASTER PROMPT v2.0 rules gate (2026-12-28)",
+ "title": "E2AL-008",
+ "verdict": "BLOCKED",
+ "extra": {
+  "episode": "E2AL-008",
+  "props": "/tmp/e2al8/props.json",
+  "plays checked": 27,
+  "scene context": "rules_context.json",
+  "findings on screen": 95,
+  "open": 69,
+  "blocking": 9,
+  "off-screen play time (not counted)": 0,
+  "audio file checked": false
+ },
+ "counts": {
+  "CRITICAL": 0,
+  "MAJOR": 9,
+  "MINOR": 60
+ },
+ "findings": [
+  {
+   "rule": "CHAPTER_NO_VOICE",
+   "section": "18",
+   "category": "E",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "chapter 1",
+   "player": null,
+   "t0": 11.65,
+   "t1": 16.43,
+   "master": 11.65,
+   "detail": "card \"UNDERSTANDING THE 3-2 ZONE\", the voice says \"Chapter one. Understanding the three-two\"",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c1-shift (e2al8-c1-shift)",
+   "player": "O2",
+   "t0": 5.0,
+   "t1": 8.5,
+   "master": 44.0,
+   "detail": "still (0.18 m in 2.0 s) while the ball moves 4.5 m / 1 pass(es)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "DEF_NO_REACT",
+   "section": "08",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "X3",
+   "t0": 1.2,
+   "t1": 2.64,
+   "master": 113.0,
+   "detail": "moves 0.14 m while the ball goes to O2 0.9 m away",
+   "allowed": true,
+   "why_allowed": "against a static alignment the zone has nothing to react to (taught mistake) (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "O1",
+   "t0": 1.25,
+   "t1": 9.0,
+   "master": 113.05,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 4.2 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "ineffective alignment taught: static perimeter, nobody makes the low two work (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "X3",
+   "t0": 0.0,
+   "t1": 3.25,
+   "master": 113.42,
+   "detail": "still (0.14 m in 2.0 s) while the ball moves 4.3 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "ineffective alignment taught: with no threat inside, the zone has nothing to react to (intentional_mistake)"
+  },
+  {
+   "rule": "DEF_NO_REACT",
+   "section": "08",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "X5",
+   "t0": 3.2,
+   "t1": 4.55,
+   "master": 115.0,
+   "detail": "moves 0.00 m while the ball goes to O4 4.8 m away",
+   "allowed": true,
+   "why_allowed": "against a static alignment the zone has nothing to react to (taught mistake) (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "O2",
+   "t0": 3.25,
+   "t1": 9.0,
+   "master": 115.05,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 3.3 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "ineffective alignment taught: static perimeter, nobody makes the low two work (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "O3",
+   "t0": 0.0,
+   "t1": 9.0,
+   "master": 116.3,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 4.3 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "ineffective alignment taught: static perimeter, nobody makes the low two work (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "O4",
+   "t0": 0.0,
+   "t1": 9.0,
+   "master": 116.3,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 4.3 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "ineffective alignment taught: static perimeter, nobody makes the low two work (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "O5",
+   "t0": 0.0,
+   "t1": 9.0,
+   "master": 116.3,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 4.3 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "ineffective alignment taught: static perimeter, nobody makes the low two work (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "X5",
+   "t0": 0.0,
+   "t1": 9.0,
+   "master": 116.3,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 4.3 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "ineffective alignment taught: with no threat inside, the zone has nothing to react to (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "X4",
+   "t0": 0.0,
+   "t1": 9.0,
+   "master": 116.3,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 4.3 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "ineffective alignment taught: with no threat inside, the zone has nothing to react to (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "X3",
+   "t0": 6.25,
+   "t1": 9.0,
+   "master": 118.05,
+   "detail": "still (0.24 m in 2.0 s) while the ball moves 4.3 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "ineffective alignment taught: with no threat inside, the zone has nothing to react to (intentional_mistake)"
+  },
+  {
+   "rule": "DEF_NO_REACT",
+   "section": "08",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c3-bad (e2al8-c3-bad)",
+   "player": "X3",
+   "t0": 7.0,
+   "t1": 8.44,
+   "master": 118.8,
+   "detail": "moves 0.14 m while the ball goes to O1 4.3 m away",
+   "allowed": true,
+   "why_allowed": "against a static alignment the zone has nothing to react to (taught mistake) (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "ov-base (e2al8-ov-base)",
+   "player": "O5",
+   "t0": 2.75,
+   "t1": 6.5,
+   "master": 160.7,
+   "detail": "still (0.12 m in 2.0 s) while the ball moves 5.0 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "owner review 29 Dec: the high post holds the elbow of the overload side (the corner's inside-high pass), then he is the catcher while the low post cuts (correct)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "ov-flip (e2al8-ov-flip)",
+   "player": "O5",
+   "t0": 0.0,
+   "t1": 2.5,
+   "master": 166.7,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 10.1 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "owner review 29 Dec: after the skip to the weak-side wing nobody moves until he attacks the closeout, then the rebuild (correct)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "ov-flip (e2al8-ov-flip)",
+   "player": "O4",
+   "t0": 0.0,
+   "t1": 2.5,
+   "master": 166.7,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 10.1 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "owner review 29 Dec: after the skip to the weak-side wing nobody moves until he attacks the closeout, then the rebuild (correct)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "hl-low (e2al8-hl-low)",
+   "player": "X5",
+   "t0": 1.0,
+   "t1": 3.25,
+   "master": 201.58,
+   "detail": "still (0.22 m in 2.0 s) while the ball moves 3.6 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "X5 plays the post catch in body contact (behind the low post, on his hip): he guards the ball holder (correct)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "ex1 (e2al8-ex1)",
+   "player": "O4",
+   "t0": 1.0,
+   "t1": 4.75,
+   "master": 241.92,
+   "detail": "still (0.24 m in 2.0 s) while the ball moves 5.1 m / 0 pass(es)",
+   "allowed": true,
+   "why_allowed": "owner brief 28 Dec point 4: the post holds his initial spot during the drive so the passing lane stays clear (correct)"
+  },
+  {
+   "rule": "DEF_NO_REACT",
+   "section": "08",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "ex2 (e2al8-ex2)",
+   "player": "X5",
+   "t0": 0.6,
+   "t1": 2.19,
+   "master": 268.34,
+   "detail": "moves 0.11 m while the ball goes to O3 4.5 m away",
+   "allowed": true,
+   "why_allowed": "X5 is sealed by the low post (owner brief point 5: the low post seals his defender) (correct)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "ex2 (e2al8-ex2)",
+   "player": "O2",
+   "t0": 1.75,
+   "t1": 4.75,
+   "master": 273.73,
+   "detail": "still (0.21 m in 2.0 s) while the ball moves 8.6 m / 2 pass(es)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "scr2-open (e2al8-scr2-open)",
+   "player": "O4",
+   "t0": 3.75,
+   "t1": 7.75,
+   "master": 302.31,
+   "detail": "still (0.05 m in 2.0 s) while the ball moves 6.0 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "legal off-ball screen on the bottom defender: the screener must stand still during contact (owner brief 28 Dec point 6); after the screen he holds the block, sealing the screened defender (correct)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "scr2-drop (e2al8-scr2-drop)",
+   "player": "O4",
+   "t0": 3.75,
+   "t1": 9.5,
+   "master": 336.95,
+   "detail": "still (0.05 m in 2.0 s) while the ball moves 6.0 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "legal off-ball screen on the bottom defender: the screener must stand still during contact (owner brief 28 Dec point 6); after the screen he holds the block, sealing the screened defender (correct)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "scr2-stay (e2al8-scr2-stay)",
+   "player": "O4",
+   "t0": 3.75,
+   "t1": 9.5,
+   "master": 343.0,
+   "detail": "still (0.05 m in 2.0 s) while the ball moves 6.0 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "legal off-ball screen on the bottom defender: the screener must stand still during contact (owner brief 28 Dec point 6); after the screen he holds the block, sealing the screened defender (correct)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c7v7-r1 (e2al8-c7v7-r1)",
+   "player": "O4",
+   "t0": 0.0,
+   "t1": 4.25,
+   "master": 361.98,
+   "detail": "still (0.00 m in 2.0 s) while the ball moves 4.1 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "owner brief 28 Dec point 7: the short corner is occupied and holds; nobody else cuts there (correct)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c7-r2 (e2al8-c7-r2)",
+   "player": "O2",
+   "t0": 1.0,
+   "t1": 4.0,
+   "master": 375.53,
+   "detail": "still (0.24 m in 2.0 s) while the ball moves 6.0 m / 2 pass(es)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c7-r3 (e2al8-c7-r3)",
+   "player": "X5",
+   "t0": 0.0,
+   "t1": 3.0,
+   "master": 379.08,
+   "detail": "still (0.18 m in 2.0 s) while the ball moves 4.1 m / 1 pass(es)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "SAME_SPOT",
+   "section": "06",
+   "category": "C",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c9-congest (e2al8-c9-congest)",
+   "player": "O4-O5",
+   "t0": 2.65,
+   "t1": 4.75,
+   "master": 455.63,
+   "detail": "two attackers within 1.5 m",
+   "allowed": true,
+   "why_allowed": "mistake taught: two attackers on the same baseline spot (intentional_mistake)"
+  },
+  {
+   "rule": "DEF_NO_REACT",
+   "section": "08",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c9-forced (e2al8-c9-forced)",
+   "player": "X5",
+   "t0": 1.1,
+   "t1": 2.54,
+   "master": 460.14,
+   "detail": "moves 0.00 m while the ball goes to X5 0.0 m away",
+   "allowed": true,
+   "why_allowed": "mistake taught: a forced pass into a closed lane is stolen at once, the others have no time to rotate (intentional_mistake)"
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c9-nothreat (e2al8-c9-nothreat)",
+   "player": "O2",
+   "t0": 1.0,
+   "t1": 7.5,
+   "master": 466.07,
+   "detail": "still (0.24 m in 2.0 s) while the ball moves 2.8 m / 1 pass(es)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "SAME_SPOT",
+   "section": "06",
+   "category": "C",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "c9-nothreat (e2al8-c9-nothreat)",
+   "player": "O1-O4",
+   "t0": 2.6,
+   "t1": 3.5,
+   "master": 467.59,
+   "detail": "two attackers within 1.5 m",
+   "allowed": true,
+   "why_allowed": "mistake taught: moving without a threat, cutters end in the same space (intentional_mistake)"
+  },
+  {
+   "rule": "DEF_NO_REACT",
+   "section": "08",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "g1 (e2al8-g1)",
+   "player": "X4",
+   "t0": 5.96,
+   "t1": 7.39,
+   "master": 490.07,
+   "detail": "moves 0.14 m while the ball goes to O5 0.8 m away",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "g3v7 (e2al8-g3v7)",
+   "player": "O5",
+   "t0": 1.25,
+   "t1": 6.5,
+   "master": 523.55,
+   "detail": "still (0.14 m in 2.0 s) while the ball moves 7.1 m / 1 pass(es)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "g3v7 (e2al8-g3v7)",
+   "player": "X5",
+   "t0": 6.75,
+   "t1": 9.25,
+   "master": 529.05,
+   "detail": "still (0.16 m in 2.0 s) while the ball moves 6.3 m / 1 pass(es)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "FROZEN",
+   "section": "03",
+   "category": "B",
+   "severity": "MAJOR",
+   "kind": "heuristic",
+   "where": "g3v7 (e2al8-g3v7)",
+   "player": "O4",
+   "t0": 7.25,
+   "t1": 11.25,
+   "master": 529.55,
+   "detail": "still (0.04 m in 2.0 s) while the ball moves 6.3 m / 1 pass(es)",
+   "allowed": true,
+   "why_allowed": "legal off-ball screen on the bottom defender: the screener must stand still during contact (owner brief 28 Dec point 6) (possession)"
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "00-intro",
+   "player": "O2",
+   "t0": 7.64,
+   "t1": 7.64,
+   "master": 7.64,
+   "detail": "pass line O2->O4 drawn at play 0.18, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 20.21,
+   "t1": 20.21,
+   "master": 20.21,
+   "detail": "4 text items on screen: caption:3 HIGH DEFENDERS | pin:TOP | pin:WING | pin:WING",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 24.85,
+   "t1": 24.85,
+   "master": 24.85,
+   "detail": "6 text items on screen: caption:TOP THREE | pin:LOW | pin:LOW | pin:TOP | pin:WING | pin:WING",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 27.93,
+   "t1": 27.93,
+   "master": 27.93,
+   "detail": "6 text items on screen: caption:LOW TWO | pin:LOW | pin:LOW | pin:TOP | pin:WING | pin:WING",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "01-every",
+   "player": "O2",
+   "t0": 39.3,
+   "t1": 39.3,
+   "master": 39.3,
+   "detail": "pass line O2->O4 drawn at play 0.50, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 66.13,
+   "t1": 66.13,
+   "master": 66.13,
+   "detail": "4 text items on screen: badge:BALL TO THE CORNER · | pin:CLOSES OUT | pin:FRONTS THE POST | pin:TO THE RIM",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "02-rotate",
+   "player": "O2",
+   "t0": 93.64,
+   "t1": 93.64,
+   "master": 93.64,
+   "detail": "pass line O2->O4 drawn at play 1.00, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "CHAPTER_HOLD",
+   "section": "18",
+   "category": "E",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "chapter 3",
+   "player": null,
+   "t0": 112.0,
+   "t1": 112.4,
+   "master": 112.0,
+   "detail": "the play moves 0.40 s after the card (>= 0.8 s)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "03-bad",
+   "player": "O2",
+   "t0": 112.0,
+   "t1": 112.0,
+   "master": 112.0,
+   "detail": "pass line O2->O4 drawn at play 0.60, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "03-bad",
+   "player": "O4",
+   "t0": 112.0,
+   "t1": 112.0,
+   "master": 112.0,
+   "detail": "pass line O4->O2 drawn at play 0.60, O4 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "03-bad",
+   "player": "O2",
+   "t0": 112.0,
+   "t1": 112.0,
+   "master": 112.0,
+   "detail": "pass line O2->O1 drawn at play 0.60, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 122.71,
+   "t1": 122.71,
+   "master": 122.71,
+   "detail": "4 text items on screen: badge:NO THREAT FOR THE LO | pin:NO WORK | pin:NO WORK | pin:STATIC",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 132.22,
+   "t1": 132.22,
+   "master": 132.22,
+   "detail": "4 text items on screen: caption:LOW POST · CORNER ·  | pin:BALL · STRONG WING | pin:CORNER | pin:LOW POST",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 134.46,
+   "t1": 134.46,
+   "master": 134.46,
+   "detail": "5 text items on screen: caption:LOW POST · CORNER ·  | pin:BALL · STRONG WING | pin:CORNER | pin:ELBOW | pin:LOW POST",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 137.97,
+   "t1": 137.97,
+   "master": 137.97,
+   "detail": "6 text items on screen: caption:LOW POST · CORNER ·  | pin:BALL · STRONG WING | pin:CORNER | pin:ELBOW | pin:LOW POST | pin:WEAK WING",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 147.84,
+   "t1": 147.84,
+   "master": 147.84,
+   "detail": "4 text items on screen: caption:THE CORNER HAS THREE | pin:BACK OUT | pin:INSIDE HIGH | pin:INSIDE LOW",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 156.09,
+   "t1": 156.09,
+   "master": 156.09,
+   "detail": "4 text items on screen: caption:3 THREATS · 2 LOW DE | pin:CORNER | pin:ELBOW | pin:LOW POST",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "03-skip",
+   "player": "O1",
+   "t0": 164.9,
+   "t1": 164.9,
+   "master": 164.9,
+   "detail": "pass line O1->O3 drawn at play 0.20, O1 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 167.24,
+   "t1": 167.24,
+   "master": 167.24,
+   "detail": "4 text items on screen: caption:SKIP · NOBODY MOVES  | pin:SKIP | pin:WAITS | pin:WAITS",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 169.44,
+   "t1": 169.44,
+   "master": 169.44,
+   "detail": "4 text items on screen: caption:SKIP · NOBODY MOVES  | pin:ATTACKS THE CLOSEOUT | pin:WAITS | pin:WAITS",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 177.0,
+   "t1": 177.0,
+   "master": 177.0,
+   "detail": "4 text items on screen: caption:THEN REBUILD ON THE  | pin:CROSSES THE LANE | pin:NEW ELBOW | pin:RUNS THE BASELINE",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "05-high",
+   "player": "O5",
+   "t0": 181.47,
+   "t1": 181.47,
+   "master": 181.47,
+   "detail": "pass line O5->O4 drawn at play 0.20, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "05-low",
+   "player": "O4",
+   "t0": 200.63,
+   "t1": 200.63,
+   "master": 200.63,
+   "detail": "pass line O4->O5 drawn at play 0.20, O4 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "05-corner",
+   "player": "O5",
+   "t0": 210.3,
+   "t1": 210.3,
+   "master": 210.3,
+   "detail": "pass line O5->O1 drawn at play 0.20, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "CHAPTER_HOLD",
+   "section": "18",
+   "category": "E",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "chapter 5",
+   "player": null,
+   "t0": 225.44,
+   "t1": 225.44,
+   "master": 225.44,
+   "detail": "the play moves 0.00 s after the card (>= 0.8 s)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "CHAPTER_HOLD",
+   "section": "18",
+   "category": "E",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "chapter 6",
+   "player": null,
+   "t0": 290.18,
+   "t1": 290.18,
+   "master": 290.18,
+   "detail": "the play moves 0.00 s after the card (>= 0.8 s)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "06-setup",
+   "player": "O5",
+   "t0": 290.18,
+   "t1": 290.18,
+   "master": 290.18,
+   "detail": "pass line O5->O2 drawn at play 0.30, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TRIGGER_DUP",
+   "section": "20",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "point",
+   "player": null,
+   "t0": 347.87,
+   "t1": 347.87,
+   "master": 347.87,
+   "detail": "\"Nobody rotates · corner three\" lights up while the voice says \"One screen, and the\"",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TRIGGER_DUP",
+   "section": "20",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "point",
+   "player": null,
+   "t0": 349.43,
+   "t1": 349.43,
+   "master": 349.43,
+   "detail": "\"He drops · the wing shoots\" lights up while the voice says \"defense must choose between\"",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TRIGGER_DUP",
+   "section": "20",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "point",
+   "player": null,
+   "t0": 351.43,
+   "t1": 351.43,
+   "master": 351.43,
+   "detail": "\"He stays · the high post score\" lights up while the voice says \"threats. Every choice leaves\"",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "07-r2",
+   "player": "O5",
+   "t0": 374.83,
+   "t1": 374.83,
+   "master": 374.83,
+   "detail": "pass line O5->O2 drawn at play 1.81, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 387.12,
+   "t1": 387.12,
+   "master": 387.12,
+   "detail": "4 text items on screen: caption:WATCH THE TOP DEFEND | pin:DROPS | pin:FLASH GONE | pin:OPEN",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "08-skip",
+   "player": "O2",
+   "t0": 389.28,
+   "t1": 389.28,
+   "master": 389.28,
+   "detail": "pass line O2->O3 drawn at play 0.30, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "08-skip",
+   "player": "O3",
+   "t0": 389.28,
+   "t1": 389.28,
+   "master": 389.28,
+   "detail": "pass line O3->O2 drawn at play 0.30, O3 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "08-skip",
+   "player": "O2",
+   "t0": 389.28,
+   "t1": 389.28,
+   "master": 389.28,
+   "detail": "pass line O2->O5 drawn at play 0.30, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "08-skip",
+   "player": "O5",
+   "t0": 389.28,
+   "t1": 389.28,
+   "master": 389.28,
+   "detail": "pass line O5->O1 drawn at play 0.30, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "08-rev",
+   "player": "O5",
+   "t0": 408.35,
+   "t1": 408.35,
+   "master": 408.35,
+   "detail": "pass line O5->O3 drawn at play 5.92, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 419.57,
+   "t1": 419.57,
+   "master": 419.57,
+   "detail": "4 text items on screen: caption:THE HELP NEVER ARRIV | pin:HELP TOO LATE | pin:OPEN CORNER · CATCH  | pin:STEPS UP TO HIM",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "CHAPTER_HOLD",
+   "section": "18",
+   "category": "E",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "chapter 9",
+   "player": null,
+   "t0": 431.11,
+   "t1": 431.21,
+   "master": 431.11,
+   "detail": "the play moves 0.10 s after the card (>= 0.8 s)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "09-m30",
+   "player": "O2",
+   "t0": 431.11,
+   "t1": 431.11,
+   "master": 431.11,
+   "detail": "pass line O2->O4 drawn at play 1.00, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "09-m30",
+   "player": "O4",
+   "t0": 431.11,
+   "t1": 431.11,
+   "master": 431.11,
+   "detail": "pass line O4->O2 drawn at play 1.00, O4 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "09-m30",
+   "player": "O2",
+   "t0": 431.11,
+   "t1": 431.11,
+   "master": 431.11,
+   "detail": "pass line O2->O1 drawn at play 1.00, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "09-f30",
+   "player": "O5",
+   "t0": 438.55,
+   "t1": 438.55,
+   "master": 438.55,
+   "detail": "pass line O5->O4 drawn at play 0.30, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "09-f33",
+   "player": "O5",
+   "t0": 457.31,
+   "t1": 457.31,
+   "master": 457.31,
+   "detail": "pass line O5->O3 drawn at play 1.38, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "09-f34",
+   "player": "O1",
+   "t0": 462.52,
+   "t1": 462.52,
+   "master": 462.52,
+   "detail": "pass line O1->O3 drawn at play 0.40, O1 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "09-f35",
+   "player": "O5",
+   "t0": 468.23,
+   "t1": 468.23,
+   "master": 468.23,
+   "detail": "pass line O5->O2 drawn at play 0.40, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "09-f36",
+   "player": "O2",
+   "t0": 474.25,
+   "t1": 474.25,
+   "master": 474.25,
+   "detail": "pass line O2->O5 drawn at play 4.08, O2 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "09-f37",
+   "player": "O5",
+   "t0": 480.26,
+   "t1": 480.26,
+   "master": 480.26,
+   "detail": "pass line O5->O2 drawn at play 1.84, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "CHAPTER_HOLD",
+   "section": "18",
+   "category": "E",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "chapter 10",
+   "player": null,
+   "t0": 482.18,
+   "t1": 482.18,
+   "master": 482.18,
+   "detail": "the play moves 0.00 s after the card (>= 0.8 s)",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "10-g1",
+   "player": "O3",
+   "t0": 482.18,
+   "t1": 482.18,
+   "master": 482.18,
+   "detail": "pass line O3->O5 drawn at play 3.31, O3 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 491.52,
+   "t1": 491.52,
+   "master": 491.52,
+   "detail": "4 text items on screen: badge:POSSESSION 1 | caption:POSSESSION 1 | pin:INSIDE · LAYUP | pin:PULLED OUT",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "VOICE_GAP",
+   "section": "19",
+   "category": "E",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "narration",
+   "player": null,
+   "t0": 492.94,
+   "t1": 500.37,
+   "master": 492.94,
+   "detail": "7.4 s without a word after \"layup.\"",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "10-g2-replay",
+   "player": "O5",
+   "t0": 500.02,
+   "t1": 500.02,
+   "master": 500.02,
+   "detail": "pass line O5->O2 drawn at play 0.20, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 513.26,
+   "t1": 513.26,
+   "master": 513.26,
+   "detail": "4 text items on screen: badge:POSSESSION 2 · REPLA | caption:THE ADVANTAGE | pin:CLOSES IN | pin:DRIFTS TO THE OPEN C",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "VOICE_GAP",
+   "section": "19",
+   "category": "E",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "narration",
+   "player": null,
+   "t0": 525.02,
+   "t1": 535.6,
+   "master": 525.02,
+   "detail": "10.6 s without a word after \"first.\"",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "10-g3-replay",
+   "player": "O3",
+   "t0": 535.25,
+   "t1": 535.25,
+   "master": 535.25,
+   "detail": "pass line O3->O2 drawn at play 0.20, O3 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "10-g3-replay",
+   "player": "O5",
+   "t0": 535.25,
+   "t1": 535.25,
+   "master": 535.25,
+   "detail": "pass line O5->O1 drawn at play 0.20, O5 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "OV_PREMATURE",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "deterministic",
+   "where": "10-g3-replay",
+   "player": "O1",
+   "t0": 535.25,
+   "t1": 535.25,
+   "master": 535.25,
+   "detail": "pass line O1->O3 drawn at play 0.20, O1 gets the ball later",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 542.86,
+   "t1": 542.86,
+   "master": 542.86,
+   "detail": "4 text items on screen: badge:POSSESSION 3 · REPLA | caption:REVERSE · CROSS · SC | pin:CROSSES · SCREENS | pin:NEW CORNER",
+   "allowed": false,
+   "why_allowed": ""
+  },
+  {
+   "rule": "TEXT_OVERLOAD",
+   "section": "16",
+   "category": "D",
+   "severity": "MINOR",
+   "kind": "heuristic",
+   "where": "texts",
+   "player": null,
+   "t0": 546.38,
+   "t1": 546.38,
+   "master": 546.38,
+   "detail": "4 text items on screen: badge:POSSESSION 3 · REPLA | caption:NOBODY CAN REACH THE | pin:CROSSES · SCREENS | pin:NEW CORNER",
+   "allowed": false,
+   "why_allowed": ""
+  }
+ ],
+ "manual_checklist": [
+  {
+   "section": "02",
+   "check": "The play teaches the right concept: pedagogical goal, systems, every player responsibility, the advantage and why the pass/shot/drive exists."
+  },
+  {
+   "section": "03",
+   "check": "All ten players take part in one collective action; a player who holds his spot has a tactical reason and an active posture."
+  },
+  {
+   "section": "05",
+   "check": "Foot sliding / feet walking while the body is still: check the rendered bodies (gev2 bench_v3.py drift/slides) and close-ups."
+  },
+  {
+   "section": "05",
+   "check": "Layup chain is continuous: drive, last bounce, gather, legal steps, take-off, finish, landing, balance."
+  },
+  {
+   "section": "06",
+   "check": "Spacing answers the system taught (empty-corner actions keep the corner empty on purpose)."
+  },
+  {
+   "section": "07",
+   "check": "Ball reversals are fast enough to move the defence; extra pass shown when a better shot appears."
+  },
+  {
+   "section": "08",
+   "check": "Zone defenders protect real threats and re-organise after each reversal (not a return to the starting shape)."
+  },
+  {
+   "section": "09",
+   "check": "Low man is the right player after every ball move; X-out direction follows the pass and the angles; no double recovery to one attacker."
+  },
+  {
+   "section": "10",
+   "check": "Press responsibilities (ball, trap, middle, weak diagonal, back pass, rim, first recovery) match THIS press; traps only where the system asks for them."
+  },
+  {
+   "section": "11",
+   "check": "Transition lanes, trailers and the numbers advantage are real."
+  },
+  {
+   "section": "12",
+   "check": "Screens are legal, set before contact and change the defender's path; coverage, low man and roller/popper reads are coherent."
+  },
+  {
+   "section": "13",
+   "check": "The zone attack targets the weak spots of THIS zone; two bigs never occupy the same space."
+  },
+  {
+   "section": "14",
+   "check": "Each mistake shows its real consequence; the solution is executed in video with the other players reacting."
+  },
+  {
+   "section": "15",
+   "check": "Complete possessions: coherent start, defensive reaction, read, resolution the viewer can follow."
+  },
+  {
+   "section": "16",
+   "check": "Labels follow the right player all shot long; arrows are real trajectories; no label covers the ball or a key player."
+  },
+  {
+   "section": "17",
+   "check": "Narration and picture tell the same action (ball, receiver, free player, helper, side, direction, numbers, indicator)."
+  },
+  {
+   "section": "19",
+   "check": "Listen to the whole master: pronunciation, clicks, cut words, duplicated syllables, volume jumps."
+  },
+  {
+   "section": "20",
+   "check": "Highlights fire on their own event (not on a repeated word); later chapters still in sync after a local change."
+  },
+  {
+   "section": "23",
+   "check": "PHASE 7: exported master decoded end to end, duration, start, outro, no new error from the render."
   }
  ]
 }

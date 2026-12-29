@@ -2722,5 +2722,6 @@
   "3-2 zone: X1 top, X2 left wing, X3 right wing, X4 left low, X5 right low (coach frame)."
  ],
  "dribbleGuard": true,
- "v33legs": true
+ "v33legs": true,
+ "v33squareShot": true
 }

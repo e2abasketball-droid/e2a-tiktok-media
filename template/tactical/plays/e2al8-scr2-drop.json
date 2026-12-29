@@ -5607,5 +5607,6 @@
   "Screens vs zone: learn/lib/zscreen.py (E2AL-029)."
  ],
  "dribbleGuard": true,
- "v33legs": true
+ "v33legs": true,
+ "v33squareShot": true
 }
