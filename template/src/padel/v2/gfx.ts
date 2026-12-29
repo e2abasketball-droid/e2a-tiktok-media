@@ -8,12 +8,16 @@ import {smooth} from './spec';
 export type Track = {place: (id: string, t: number) => V3; ball: (t: number) => V3};
 const VS = 'varying vec2 vQ; varying vec3 vC; attribute vec2 q; void main(){ vQ = q; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 type U = Record<string, {value: unknown}>;
-const LIB = /* glsl */ `varying vec2 vQ; uniform vec3 uC; uniform float uA;
+/** thinnest half line, in pixels of the picture that is drawn: a phone shows every line */
+const PX = {value: 1.4};
+const LIB = /* glsl */ `varying vec2 vQ; uniform vec3 uC; uniform float uA, uK, uPx;
   float cov(float d) { float a = fwidth(d) + 1e-5; return clamp(0.5 - d / a, 0.0, 1.0); }                       // share of the pixel inside d < 0
-  float line(float d, float h) { float a = max(fwidth(d), 1e-5); return clamp((min(d + 0.5 * a, h) - max(d - 0.5 * a, -h)) / a, 0.0, 1.0); }
+  float line(float d, float h) { float a = max(fwidth(d), 1e-5); h = max(h, uPx * a); return clamp((min(d + 0.5 * a, h) - max(d - 0.5 * a, -h)) / a, 0.0, 1.0); }
 `;
-const mat = (fs: string, u: U, extra: Partial<THREE.ShaderMaterialParameters> = {}) => new THREE.ShaderMaterial({vertexShader: VS.replace('varying vec3 vC; ', ''), fragmentShader: `${LIB}\n${fs}`, uniforms: {uC: {value: new THREE.Color()}, uA: {value: 1}, ...u},
-  transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, toneMapped: false, ...extra});
+const mat = (fs: string, u: U, extra: Partial<THREE.ShaderMaterialParameters> = {}) => new THREE.ShaderMaterial({vertexShader: VS.replace('varying vec3 vC; ', ''), fragmentShader: `${LIB}\n${fs.replace(/void main\(\)/, 'void paint()')}\nvoid main() { paint(); float a = gl_FragColor.a; gl_FragColor = vec4(gl_FragColor.rgb * a, min(1.0, a * uK)); }`,
+  uniforms: {uC: {value: new THREE.Color()}, uA: {value: 1}, uK: {value: 1}, uPx: PX, ...u},
+  // the paint takes a little more of the turf away than it adds: orange stays orange on a blue court instead of turning pink
+  blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, toneMapped: false, ...extra});
 /** quad on the turf, corners in metres relative to its centre; q = metres from the centre */
 const quad = (w: number, d: number) => {
   const g = new THREE.BufferGeometry(), x = w / 2, y = d / 2;
@@ -61,7 +65,7 @@ const LINE = `uniform float uW, uS, uL, uDash, uHead, uT;
 export class Graphics {
   group = new THREE.Group();
   private items: (Made & {g: Gfx})[] = [];
-  constructor(list: Gfx[], private T: Track, /** size of the picture against 1080 px */ private k = 1) { for (const g of list) this.items.push({...this.make(g), g}); for (const i of this.items) this.group.add(i.o); }
+  constructor(list: Gfx[], private T: Track, /** size of the picture against 1080 px */ private k = 1) { PX.value = 1.4 * k; for (const g of list) this.items.push({...this.make(g), g}); this.group.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined, c = m?.uniforms?.uC?.value as THREE.Color | undefined; if (m && c && c.b < 0.25 * c.r) m.uniforms.uK.value = 1.9; }); for (const i of this.items) this.group.add(i.o); }
   private make(g: Gfx): Made {
     const T = this.T, grown = (v: number, d = 0.7) => (g.grow ? smooth(g.grow[0], g.grow[1], v) : smooth(g.t0, g.t0 + d, v));
     if (g.k === 'ring') {
@@ -80,13 +84,13 @@ export class Graphics {
         gl_FragColor = vec4(uC, uA * max(max(max(dotc, r1), tick), max(w1, w2))); }`, {uR: {value: R}, uP: {value: 0}, uAir: {value: air ? 1 : 0}}, air ? {polygonOffset: false} : {}), o = new THREE.Mesh(quad(9 * R, 9 * R), m);
       m.uniforms.uC.value = colour(g.color ?? (air ? 'white' : 'orange'), 1.3); o.renderOrder = ORDER + 1;
       if (wall) { o.rotation.z = Math.PI / 2; o.position.set(g.p[0], g.p[2], -g.p[1]); } else o.position.set(g.p[0], air ? g.p[2] : Z + 0.002, -g.p[1]);
-      return {o, draw: (v, t, a, cam) => { const u = t - g.at; o.visible = o.visible && u >= -1e-3; if (air) { o.quaternion.copy(cam.quaternion); o.rotateX(Math.PI / 2); }
+      return {o, draw: (v, t, a, cam) => { const u = t - g.at; o.visible = o.visible && u >= -1e-3; if (air) { o.quaternion.copy(cam.quaternion); o.rotateX(Math.PI / 2); o.scale.setScalar((0.030 * 2 * Math.tan((cam.fov * Math.PI) / 360) * Math.min(1, cam.aspect) * o.position.distanceTo(cam.position)) / (2 * R)); }
         m.uniforms.uA.value = a; const st = (o.userData.st as number | undefined) ?? g.t0; m.uniforms.uP.value = Math.min(1, Math.max(0, (v - st) / (air ? 0.55 : 0.8))); }};
     }
     if (g.k === 'zone') {
       const w = g.size[0], d = g.size[1], m = mat(`uniform vec2 uH; uniform float uT, uP; void main(){ vec2 h = uH * mix(1.18, 1.0, uP), c = abs(vQ), e = h - c; float in_ = cov(max(c.x - h.x, c.y - h.y));
           float edge = min(e.x, e.y), rim = line(edge - 0.012, 0.010) * in_; float corner = step(h.x - 0.42, c.x) * step(h.y - 0.42, c.y) * line(edge - 0.022, 0.022) * in_;
-          float wash = in_ * (0.10 + 0.30 * exp(-edge * 3.2)); float sc = fract((vQ.y + h.y) / (2.0 * h.y) - uT * 0.30); float scan = in_ * 0.16 * smoothstep(0.80, 1.0, sc);
+          float wash = in_ * (0.09 + 0.24 * exp(-edge * 3.0)); float sc = fract((vQ.y + h.y) / (2.0 * h.y) - uT * 0.30); float scan = in_ * 0.16 * smoothstep(0.80, 1.0, sc);
           gl_FragColor = vec4(uC, uA * max(max(corner, rim * 0.42), wash + scan)); }`, {uH: {value: new THREE.Vector2(w / 2, d / 2)}, uT: {value: 0}, uP: {value: 1}}), o = new THREE.Mesh(quad(w * 1.3, d * 1.3), m);
       m.uniforms.uC.value = colour(g.color, 1.05); o.renderOrder = ORDER; o.position.set(g.c[0], Z - 0.002, -g.c[1]);
       return {o, draw: (v, _t, a) => { m.uniforms.uA.value = a; m.uniforms.uT.value = v; m.uniforms.uP.value = grown(v, 0.6); }};

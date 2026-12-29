@@ -15,7 +15,7 @@ export const HALL_GLSL = /* glsl */ `
     if (rd.z > 0.02) {
       float tz = (${ARENA.roof.toFixed(2)} - ro.z) / rd.z; vec3 p = ro + rd * tz; float b = 0.02 + s * tz;
       for (int i = 0; i < 6; i++) { float y = -6.4 + 7.0 * float(i); for (int j = 0; j < 4; j++) { float x = j == 0 ? -11.0 : j == 1 ? -4.2 : j == 2 ? 4.2 : 11.0; c += hBox(p.xy, vec2(x, y), vec2(1.3, 0.07), b) * vec3(3.0, 3.3, 3.5) * min(1.0, 0.07 / b); } }
-      float tl = (6.11 - ro.z) / rd.z; if (tl > 0.0) { vec3 q = ro + rd * tl; float bl = 0.02 + s * tl; for (int k = 0; k < 4; k++) { vec2 l = vec2(k < 2 ? -4.47 : 4.47, mod(float(k), 2.0) < 0.5 ? 3.0 : 17.0); c += hBox(q.xy, l, vec2(0.27, 0.21), bl) * vec3(8.6, 8.9, 9.0) * min(1.0, 0.2 / bl); } }
+      float tl = (6.11 - ro.z) / rd.z; if (tl > 0.0 && s < 0.015) { vec3 q = ro + rd * tl; float bl = 0.02 + s * tl; for (int k = 0; k < 4; k++) { vec2 l = vec2(k < 2 ? -4.47 : 4.47, mod(float(k), 2.0) < 0.5 ? 3.0 : 17.0); c += hBox(q.xy, l, vec2(0.27, 0.21), bl) * vec3(8.6, 8.9, 9.0) * min(1.0, 0.2 / bl); } }
     }
     return c;
   }

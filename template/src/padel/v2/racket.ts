@@ -37,7 +37,7 @@ export class Racket {
     this.cord.castShadow = this.cord.receiveShadow = true;
     this.cord.frustumCulled = false;
     this.cord.layers.enable(1);
-    this.group.traverse((o) => { o.layers.enable(1); o.frustumCulled = false; });
+    this.group.traverse((o) => { o.layers.enable(1); o.frustumCulled = false; const f = (o as THREE.Mesh).material as THREE.MeshPhysicalMaterial | undefined; if (f?.clearcoat) { f.clearcoat = 0.16; f.clearcoatRoughness = 0.55; f.roughness = 0.62; f.specularIntensity = 0.55; } });      // satin paint: a lamp may lighten the face, never bleach it
   }
   /** after the athlete has been posed */
   pose() {

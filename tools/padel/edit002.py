@@ -154,7 +154,7 @@ A_MID = -float(np.degrees(np.arctan2(MID[1] - 10.0, 4.75 - MID[0])))
 def angles(v0, v1, v2, v3):
     """v0 from the side, v1 it steps back, v2 from the middle, v3 end"""
     return [dict(k='angle', at=list(SIDE), a0=-90, a1=A_SIDE, r=8.6, t0=v0, t1=v3, dim=v1, color='white', alpha=0.95, grow=[v0, v0 + 0.8]), dict(k='text', p=[-3.05, 14.5], text='LATERAL', h=0.42, t0=v0 + 0.1, t1=v3, dim=v1),
-            dict(k='angle', at=list(MID), a0=-90, a1=A_MID, r=8.6, t0=v2, t1=v3, color='petrol', grow=[v2, v2 + 0.7]), dict(k='text', p=[0.92, 14.5], text='CENTRO', h=0.42, t0=v2 + 0.1, t1=v3, color='petrol')]
+            dict(k='angle', at=list(MID), a0=-90, a1=A_MID, r=8.6, t0=v2, t1=v3, color='orange', grow=[v2, v2 + 0.7]), dict(k='text', p=[1.02, 14.5], text='CENTRO', h=0.42, t0=v2 + 0.1, t1=v3)]
 
 
 def recap(v, a, b, c, end, px):
@@ -194,7 +194,7 @@ def social():
         gfx=[dict(ZONE, t0=v + 0.35, t1=e_('placement'), grow=[v + 0.35, v + 1.0]), trail(tS, tR, v, e_('placement'), px=8), bounce(B_SERVE, v, e_('placement')), bounce(GLASS, v, e_('placement'), wall=True, r=0.15)])
     # 7 the rival has to move; right hand, right side
     v = v_('receiver')
-    add('receiver', [(0, 3.62), (1.55, 4.42), (2.45, tR - 0.002), (2.75, tR + 0.03), (-1, tR + 0.22)], [(0, (-1.75, 14.6, 1.30), (-3.25, 18.4, 0.92), 50), (-1, (-2.35, 15.2, 1.22), (-3.98, 18.8, 0.94), 46)], ballPx=12, hide=['plates'],
+    add('receiver', [(0, 3.62), (1.55, 4.42), (2.45, tR - 0.002), (2.75, tR + 0.03), (-1, tR + 0.22)], [(0, (-4.30, 14.5, 1.45), (-3.20, 18.4, 1.02), 50), (1.9, (-4.48, 14.8, 1.36), (-3.82, 18.8, 0.98), 48), (-1, (-4.52, 15.0, 1.32), (-3.98, 18.8, 0.98), 46)], ballPx=12, hide=['plates'],
         gfx=[trail(3.55, tR, v, e_('receiver'), px=6, tail=0.55), trail(tR, tV, v, e_('receiver'), px=6, color='petrol'), dict(k='move', on='R1', **{'from': 3.40, 'to': 4.60}, t0=v + 0.2, t1=e_('receiver')), struck('return', v, e_('receiver'))])
     # 8 he reads
     add('read', [(0, tR + 0.10), (-1, 5.34)], [(0, (-0.72, 2.35, 1.42), (0.02, 0.0, 1.36), 40, dict(rel='S1')), (-1, (-0.55, 1.90, 1.46), (0.02, 0.0, 1.40), 36, dict(rel='S1'))], focus=[key(v_('read'), 'S1', 0.012)], ballPx=0, hide=['plates'], calm=0.5)
@@ -208,7 +208,7 @@ def social():
         gfx=[struck('volley', v, e_('volley')), trail(tV, tV + 0.6, v, e_('volley'), px=8)])
     # 11 real time
     v = v_('answer')
-    add('answer', [(0, tV - 0.06), (-1, tV - 0.06 + e_('answer') - v)], [(0, (0.55, 3.3, 2.05), (0.05, 14.4, 0.55), 47), (-1, (0.40, 4.0, 1.95), (0.02, 14.4, 0.55), 45)], hide=['near', 'plates'], ballPx=15, gfx=[trail(tV, tE, v, v + 1.5, px=7, tail=0.40, fadeOut=0.4), bounce(B_VOLLEY, v, e_('answer')), ])
+    add('answer', [(0, tV - 0.06), (-1, tV - 0.06 + e_('answer') - v)], [(0, (0.62, 4.9, 1.75), (0.05, 15.4, 0.62), 49), (-1, (0.10, 7.1, 1.55), (-0.25, 15.4, 0.62), 47)], hide=['near', 'plates'], ballPx=15, gfx=[trail(tV, tE, v, v + 1.5, px=7, tail=0.40, fadeOut=0.4), bounce(B_VOLLEY, v, e_('answer')), ])
     # 12 why: the angles
     v = v_('why')
     add('why', [(0, tV + 0.10), (-1, tV + 0.30)], [(0, (0.0, 3.4, 15.8), (0.0, 13.9, 0.0), 46), (-1, (0.0, 4.6, 15.4), (0.0, 14.1, 0.0), 45)], ballPx=0, hide=['near', 'plates', 'roof'], gfx=angles(v + 0.35, v + 1.75, v + 1.95, e_('why')))
@@ -269,10 +269,10 @@ def edu():
         gfx=[dict(ZONE, t0=v + 0.35, t1=e_('placement'), grow=[v + 0.35, v + 1.0]), trail(tS, tR, v, e_('placement'), px=7), bounce(B_SERVE, v, e_('placement')), bounce(GLASS, v, e_('placement'), wall=True, r=0.15)])
     # 2 displacement and return
     v = v_('receiver')
-    add('receiver', [(0, 3.55), (-1, tR + 0.10)], [(0, (0.4, 13.2, 2.0), (-2.75, 18.0, 0.78), 38), (-1, (-0.3, 13.6, 1.85), (-3.35, 18.3, 0.82), 36)], ballPx=12, hide=['plates'],
+    add('receiver', [(0, 3.55), (-1, tR + 0.10)], [(0, (-3.7, 13.2, 1.85), (-2.70, 18.2, 0.92), 38), (-1, (-4.1, 13.7, 1.70), (-3.30, 18.6, 0.92), 36)], ballPx=12, hide=['plates'],
         gfx=[trail(3.5, tR, v, e_('receiver'), px=6, tail=0.55), trail(tR, tV, v, e_('receiver'), px=6, color='petrol'), dict(k='move', on='R1', **{'from': 3.40, 'to': 4.60}, t0=v + 0.1, t1=e_('receiver'))])
     v = v_('reply')
-    add('reply', [(0, 4.52), (0.95, tR - 0.002), (1.25, tR + 0.025), (-1, tR + 0.12)], [(0, (-2.55, 16.35, 1.22), (-4.02, 18.72, 0.98), 38), (-1, (-2.75, 16.55, 1.18), (-4.08, 18.74, 0.98), 35)], ballPx=0, hide=['plates'], focus=[key(v, list(PT['return']), 0.008)], blur=True, gfx=[struck('return', v, e_('reply'))])
+    add('reply', [(0, 4.52), (0.95, tR - 0.002), (1.25, tR + 0.025), (-1, tR + 0.12)], [(0, (-4.52, 15.6, 1.30), (-3.98, 18.8, 1.02), 38), (-1, (-4.60, 15.9, 1.24), (-4.02, 18.8, 1.02), 36)], ballPx=0, hide=['plates'], focus=[key(v, list(PT['return']), 0.008)], blur=True, gfx=[struck('return', v, e_('reply'))])
     # 3 the space
     add('read', [(0, tR + 0.10), (-1, 5.36)], [(0, (-1.15, 2.75, 1.38), (0.30, 0.0, 1.30), 30, dict(rel='S1')), (-1, (-0.95, 2.30, 1.42), (0.28, 0.0, 1.34), 28, dict(rel='S1'))], focus=[key(v_('read'), 'S1', 0.012)], ballPx=0, hide=['plates'], calm=0.5)
     v = v_('space')
@@ -322,6 +322,7 @@ def write(E, out):
     film = dict(id=E['id'], anim='padel/padel002.anim.json', fps=30, width=E['w'], height=E['h'], duration=round(E['dur'], 3), tier='PRODUCTION', v2=True, shots=E['shots'], titles=E['titles'], subs=subtitles(E['at']), end=E['end'], safe=E['safe'], **({q: E[q] for q in ('subSize', 'chapters') if q in E}))
     for s in film['shots']:
         s.setdefault('hide', [])
+        s.setdefault('blur', True)          # the open shutter of a real camera: only the ULTRA tier has it
     json.dump(dict(film, id=E['id'] + '-preview', width=E['w'] // 2, height=E['h'] // 2, tier='DEVELOPMENT', titles=[dict(t, y=t['y'] / 2) if 'y' in t else t for t in film['titles']], safe={k: v // 2 for k, v in E['safe'].items()}), open(os.path.join(out, E['id'] + '-preview.film.json'), 'w'))
     a, b = os.path.join(out, E['id'] + '.film.json'), os.path.join(out, E['id'] + '.audio.json')
     json.dump(film, open(a, 'w'), ensure_ascii=False)
