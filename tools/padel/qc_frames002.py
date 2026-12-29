@@ -64,6 +64,8 @@ def look(i):
             why.append(kind)
     if LX - r < x < LX1 + r and LY - r < y < LY1 + r:
         why.append('logo plate')
+    if type(s.get('blur')) is int:      # the rewind: 14 samples in one frame, the ball is a streak, not a disc
+        why.append('its own streak')
     if s.get('ballPx') == 0 or 'ball' in s.get('hide', []):
         why.append('hidden by the shot')
     return dict(out, ball='behind ' + why[0] if why else 'MISSING', xy=[round(x), round(y)], r=round(r, 1))
