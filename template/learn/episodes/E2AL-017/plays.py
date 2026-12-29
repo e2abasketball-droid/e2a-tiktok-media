@@ -201,10 +201,26 @@ def drive_reads(p, t_go, s, D, W, S, C, L, variant):
     Returns the end of the drive."""
     X = lambda o: 'X' + o[1]
     d0 = p.pos(D, t_go)
-    path = [(r3(d0[0] + 0.7 * s), 8.1), M((1.4, 5.9), s), M((1.0, 4.15), s)]
-    end = p.drive(D, t_go, path, t_go + 1.6, 'run')
+    # V5 (owner 29 Dec 2026): when a defender helps he gets IN FRONT of the driver (between him and the rim, ~1 m), so the
+    # drive is stopped short of the rim; without help (none / purpose) the drive goes all the way.
+    helped = variant not in ('none', 'purpose')
+    if helped:
+        path = [(r3(d0[0] + 0.7 * s), 8.1), M((1.4, 5.9), s), M((1.3, 5.05), s)]
+        end = p.drive(D, t_go, path, t_go + 1.45, 'run')
+    else:
+        path = [(r3(d0[0] + 0.7 * s), 8.1), M((1.4, 5.9), s), M((1.0, 4.15), s)]
+        end = p.drive(D, t_go, path, t_go + 1.6, 'run')
+    stop = p.pos(D, end)
+
+    def ahead(d, deg=0.0):
+        """point d m from the stopped driver toward the rim, turned deg degrees toward the ball side"""
+        u = unit(stop, RIM)
+        a = math.radians(deg) * s
+        v = (u[0] * math.cos(a) - u[1] * math.sin(a), u[0] * math.sin(a) + u[1] * math.cos(a))
+        return (r3(stop[0] + v[0] * d), r3(stop[1] + v[1] * d))
     p.mark('drive', t_go)
-    p.lmove(X(D), t_go + 0.14, [(r3(d0[0]), 7.55), M((0.55, 6.2), s), M((0.35, 5.0), s)], 'run', tag='beaten, chases')
+    chase = [(r3(d0[0]), 7.55), M((0.55, 6.2), s), M((0.6, 5.75), s) if helped else M((0.35, 5.0), s)]
+    p.lmove(X(D), t_go + 0.14, chase, 'run', tag='beaten, chases')
     # reactions: the ball-side wing slides down (blind spot), the weak-side wing to the top (safety), corners deep
     p.lmove(W, t_go + 0.35, [M((6.3, 4.5), s)], 'jog', tag='slides down into the blind spot')
     p.mark('slide', t_go + 0.35)
@@ -231,23 +247,56 @@ def drive_reads(p, t_go, s, D, W, S, C, L, variant):
         p.hold_to(end + 1.3)
         p.mark('stuck', end)
         return end
-    # kick / extra / force: the wing's defender helps in the gap, in front of the driver
-    p.help(X(W), t_go + 0.55, M((2.35, 5.65), s), 'run')
-    p.lmove(X(L), t_go + 0.7, [M((-2.4, 2.55), s)], 'adjust', tag='low man at the rim')
+    if variant in ('corner', 'corner-extra'):
+        # V5 (owner 29 Dec 2026): the help comes from the ball-side CORNER: he steps up in front of the driver ->
+        # kick to the corner, catch and shoot; or the wing's defender drops to the corner -> extra pass to the wing
+        p.help(X(C), t_go + 0.1, ahead(1.0, -10), 'run', tag='steps up in front of the driver')
+        p.lmove(X(L), t_go + 0.7, [M((-2.4, 2.55), s)], 'adjust', tag='low man at the rim')
+        p.lmove(X(W), t_go + 0.5, [M((5.45, 4.85), s)], 'shuffle', tag='stays home on the wing')
+        c = p.pass_(D, C, r3(end + 0.05), style='chest', mark='p_kick')
+        rel = p.marks['p_kick']
+        q = p.pos(C, c)
+        p.lmove(D, r3(rel + 0.25), [M((-0.4, 4.0), s), M((-3.0, 4.4), s)], 'run', tag='clears the lane after the kick')
+        if variant == 'corner':
+            p.lmove(X(C), rel + 0.3, [front(q, 2.4)], 'run', tag='recovers, too late')
+            p.shot(C, r3(c + 0.45), three=True)
+            p.claim(type='open', player=C, at='shot', min=2.0, says='help from the corner: the corner is open')
+            return end
+        p.lmove(X(W), c - 0.35, [front(q, 1.0)], 'closeout', tag='drops to cover the corner')
+        p.guard(X(W), C, c - 0.35)
+        p.lmove(X(C), rel + 0.3, [M((4.4, 4.0), s)], 'run', tag='recovers to the wing')
+        p.guard(X(C), W, c + 0.1)
+        c2 = p.pass_(C, W, r3(c + 0.6), style='chest', mark='p_extra', min_hold=0.55)
+        p.lmove(X(C), c2 - 0.3, [front(p.pos(W, c2), 2.0)], 'closeout', tag='late closeout')
+        p.shot(W, r3(c2 + 0.45), three=True)
+        p.claim(type='open', player=W, at='shot', min=1.5, says='extra pass: the wing is open')
+        return end
+    # kick / extra / force: the wing's defender helps in the gap, IN FRONT of the driver (V5)
+    # he comes down under the driver's path (no body contact on the way) and stops ~1 m in front of him
+    p.ev('help', t_go + 0.4, who=X(W))
+    p.lmove(X(W), t_go + 0.2, [ahead(1.0, 25)], 'run', tag='steps up in front of the driver: stops the drive')
+    if variant != 'force':
+        p.lmove(X(L), t_go + 0.7, [M((-2.4, 2.55), s)], 'adjust', tag='low man at the rim')
     p.lmove(X(C), t_go + 0.7, [M((4.95, 2.15), s)], 'adjust', tag='stays home')
     if variant == 'force':
-        # MISTAKE: two defenders on the drive and he shoots anyway -> contested, missed, defensive rebound
-        p.lmove(X(L), t_go + 1.0, [M((-0.2, 2.75), s)], 'run', tag='second helper')
+        # MISTAKE: two defenders on the drive and he shoots anyway -> contested, missed, defensive rebound.
+        # V5 (owner 29 Dec 2026): the corner helper arrives close to the shooter (~0.9 m), not 2 m away
+        p.lmove(X(L), t_go + 0.55, [ahead(0.9, -45)], 'run', tag='second helper, on the shooter')
         r = p.miss(D, r3(end + 0.6), hit=0.14, three=False, mark='force')
+        for e in reversed(p.ball):          # contested on purpose (the mistake): the engine test does not ask for an open shooter
+            if e.get('type') == 'shot':
+                e['contested'] = True
+                break
         p.mark('contest', end + 0.3)
         p.act(X(W), {'type': 'contest', 'from': r3(end + 0.35), 'to': r3(end + 1.1)})
+        p.act(X(L), {'type': 'contest', 'from': r3(end + 0.4), 'to': r3(end + 1.1)})
         p.lmove(L, end + 0.75, [M((-3.2, 1.35), s)], 'run', tag='crashes')
         p.rebound(X(L), r3(r + 0.55))
         return end
     c = p.pass_(D, W, r3(end + 0.05), style='chest', mark='p_kick')
     q = p.pos(W, c)
     if variant == 'kick':
-        p.closeout(X(W), c - 0.15, front(q, 1.55))
+        p.closeout(X(W), c - 0.55, front(q, 1.55))
         p.shot(W, r3(c + 0.45), three=True)
         p.claim(type='open', player=W, at='shot', min=1.4, says='kick-out: the helper is late')
         return end
@@ -384,7 +433,8 @@ def build():
     p.hold_to(c + 1.6)
     reg(p, end=c + 2.0)
     for v, t in [('none', 'nobody helps: finish'), ('kick', 'the wing defender helps: kick-out'), ('extra', 'the corner defender closes out: extra pass'),
-                 ('purpose', 'mistake: the weak-side wing drifts into the lane'), ('force', 'mistake: forcing the first shot')]:
+                 ('purpose', 'mistake: the weak-side wing drifts into the lane'), ('force', 'mistake: forcing the first shot'),
+                 ('corner', 'the corner defender helps: kick to the corner (V5)'), ('corner-extra', 'the corner defender helps, the wing defender drops: extra pass to the wing (V5)')]:
         drive_play(f'e2al17-drv-{v}', f'E2AL-017 drive, {t}', v)
     fill_play('e2al17-m-occupied', 'E2AL-017 mistake: cutting into an occupied space', occupied=True)
     backdoor('e2al17-m-early', 'E2AL-017 mistake: backdoor cut too early', 'early')

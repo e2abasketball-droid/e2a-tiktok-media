@@ -76,36 +76,36 @@
  },
  "e2al17-drv-kick": {
   "title": "E2AL-017 drive, the wing defender helps: kick-out",
-  "duration": 5.854,
+  "duration": 5.665,
   "marks": {
    "start": 0.0,
    "drive": 0.6,
    "slide": 0.95,
    "safety": 1.05,
-   "help": 1.15,
-   "p_kick": 2.401,
-   "p_kick_c": 3.134,
-   "shot": 3.584,
-   "shot_in": 4.654,
-   "end": 5.854
+   "help": 1.0,
+   "p_kick": 2.238,
+   "p_kick_c": 2.945,
+   "shot": 3.395,
+   "shot_in": 4.465,
+   "end": 5.665
   }
  },
  "e2al17-drv-extra": {
   "title": "E2AL-017 drive, the corner defender closes out: extra pass",
-  "duration": 7.017,
+  "duration": 6.828,
   "marks": {
    "start": 0.0,
    "drive": 0.6,
    "slide": 0.95,
    "safety": 1.05,
-   "help": 1.15,
-   "p_kick": 2.401,
-   "p_kick_c": 3.134,
-   "p_extra": 3.734,
-   "p_extra_c": 4.297,
-   "shot": 4.747,
-   "shot_in": 5.817,
-   "end": 7.017
+   "help": 1.0,
+   "p_kick": 2.238,
+   "p_kick_c": 2.945,
+   "p_extra": 3.545,
+   "p_extra_c": 4.108,
+   "shot": 4.558,
+   "shot_in": 5.628,
+   "end": 6.828
   }
  },
  "e2al17-drv-purpose": {
@@ -122,18 +122,52 @@
  },
  "e2al17-drv-force": {
   "title": "E2AL-017 drive, mistake: forcing the first shot",
-  "duration": 5.621,
+  "duration": 5.458,
   "marks": {
    "start": 0.0,
    "drive": 0.6,
    "slide": 0.95,
    "safety": 1.05,
-   "help": 1.15,
-   "force": 2.951,
-   "rim": 3.871,
-   "contest": 2.651,
-   "reb": 4.421,
-   "end": 5.621
+   "help": 1.0,
+   "force": 2.788,
+   "rim": 3.708,
+   "contest": 2.488,
+   "reb": 4.258,
+   "end": 5.458
+  }
+ },
+ "e2al17-drv-corner": {
+  "title": "E2AL-017 drive, the corner defender helps: kick to the corner (V5)",
+  "duration": 5.827,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "slide": 0.95,
+   "safety": 1.05,
+   "help": 0.7,
+   "p_kick": 2.238,
+   "p_kick_c": 3.107,
+   "shot": 3.557,
+   "shot_in": 4.627,
+   "end": 5.827
+  }
+ },
+ "e2al17-drv-corner-extra": {
+  "title": "E2AL-017 drive, the corner defender helps, the wing defender drops: extra pass to the wing (V5)",
+  "duration": 6.99,
+  "marks": {
+   "start": 0.0,
+   "drive": 0.6,
+   "slide": 0.95,
+   "safety": 1.05,
+   "help": 0.7,
+   "p_kick": 2.238,
+   "p_kick_c": 3.107,
+   "p_extra": 3.707,
+   "p_extra_c": 4.27,
+   "shot": 4.72,
+   "shot_in": 5.79,
+   "end": 6.99
   }
  },
  "e2al17-m-occupied": {
@@ -176,28 +210,28 @@
  },
  "e2al17-exch": {
   "title": "E2AL-017 option: wing-corner exchange with an indirect screen",
-  "duration": 6.267,
+  "duration": 6.264,
   "marks": {
    "start": 0.0,
    "slide": 0.2,
    "exscreen": 1.443,
    "up": 0.0,
    "cut": 1.255,
-   "corner": 3.415,
-   "drive": 0.915,
+   "corner": 3.395,
+   "drive": 0.895,
    "pop": 3.55,
    "wing": 5.169,
-   "p_kick": 2.716,
-   "p_kick_c": 3.547,
-   "shot": 3.997,
-   "shot_in": 5.067,
-   "end": 6.267,
-   "exscreen_hit": 3.103
+   "p_kick": 2.696,
+   "p_kick_c": 3.544,
+   "shot": 3.994,
+   "shot_in": 5.064,
+   "end": 6.264,
+   "exscreen_hit": 3.143
   }
  },
  "e2al17-game": {
   "title": "E2AL-017 one possession: cut through, fill, reverse, drive, kick, extra pass",
-  "duration": 12.979,
+  "duration": 12.788,
   "marks": {
    "start": 0.0,
    "p1": 0.7,
@@ -212,14 +246,14 @@
    "drive": 6.579,
    "slide": 6.929,
    "safety": 7.029,
-   "help": 7.129,
-   "p_kick": 8.363,
-   "p_kick_c": 9.096,
-   "p_extra": 9.696,
-   "p_extra_c": 10.259,
-   "shot": 10.709,
-   "shot_in": 11.779,
-   "end": 12.979
+   "help": 6.979,
+   "p_kick": 8.198,
+   "p_kick_c": 8.905,
+   "p_extra": 9.505,
+   "p_extra_c": 10.068,
+   "shot": 10.518,
+   "shot_in": 11.588,
+   "end": 12.788
   }
  }
 }

@@ -34,6 +34,18 @@ X_AFTER = 30          # the insert goes after this line of the main script
 X_PRE, X_POST = 1.6, 2.4
 X_PAUSES = {0: 1.0, 1: 1.6, 2: 1.8, 3: 1.4, 4: 1.4, 5: 1.6}
 X_BASE = 100
+# V5 (owner 29 Dec 2026, standing ElevenLabs permission 16 Dec): ONE new Nathaniel take, eleven_v4, one generation, no voice
+# settings; flow Ld4Op41325XzxQT8qSe9 node sz5i3ZFrIIFRbXOTh5hx generation tP8fqijO6SgTRvRWBy4W (211 cr, 26.7 s). Never regenerate.
+# Its line 0 REPLACES main line 1 (owner: audio error at 0:20); its lines 1-4 are a new drive-and-kick example (help from the
+# corner) inserted after main line 34 as lines 110-113. Every added length is a whole number of frames (1/30 s), so the picture
+# of the unchanged shots only moves by whole frames.
+RAW_P = os.path.join(T, 'public/e2al017/take-v5-patch.mp3')
+P_REPLACES = 1
+P_AFTER = 34
+P_PRE, P_POST = 1.4, 2.2
+P_PAUSES = {1: 1.2, 2: 1.0, 3: 1.4}       # after patch line k (relative to the patch script)
+P_BASE = 109                              # patch line k -> edit line P_BASE + k (lines 110-113)
+FRAME = SR // 30
 
 
 def load(p):
@@ -105,6 +117,42 @@ def insert_take():
     return y, fit, {'take_s': round(len(x) / SR, 3), 'insert_s': round(len(y) / SR, 3), 'cuts': cuts, 'skipped': skipped}
 
 
+def patch_take():
+    """V5 take: (line-1 replacement samples, its words), (insert samples, fitted words relative to the insert start), report"""
+    lines = json.load(open(os.path.join(D, 'script-v5-patch.json')))['lines']
+    L = split_lines(lines, json.load(open(os.path.join(D, 'e2al017-v5-patch.words.json'))))
+    x = load(RAW_P)
+    sil = silences(RAW_P, d=0.1)
+    cuts = []
+    for k in [0] + sorted(P_PAUSES):
+        e, s_ = L[k][-1]['e'], L[k + 1][0]['s']
+        cand = [(a, b) for a, b in sil if b > e - 0.45 and a < s_ + 0.45 and b - a >= 0.15]
+        assert cand, ('no silence after patch line', k)
+        a, b = min(cand, key=lambda ab: abs((ab[0] + ab[1]) / 2 - (e + s_) / 2))
+        q = (b - a) / 4
+        cuts.append({'after': k, 'silence': [round(a, 3), round(b, 3)], 'cut': round(quietest(x, a + q, b - q), 4), 'pause': P_PAUSES.get(k, 0.0)})
+    c0 = cuts[0]['cut']
+    first = x[:int(round(c0 * SR))]
+    w0 = [{'text': w['w'], 'start': w['s'], 'end': min(w['e'], c0 - 0.001), 'line': P_REPLACES} for w in L[0]]
+    parts, last = [], int(round(c0 * SR))
+    for c in cuts[1:]:
+        ci = int(round(c['cut'] * SR))
+        parts += [x[last:ci], np.zeros(int(round(c['pause'] * SR)), np.float32)]
+        last = ci
+    parts.append(x[last:])
+    y = np.concatenate(parts)
+    sh = lambda t: t - c0 + sum(c['pause'] for c in cuts[1:] if c['cut'] <= t)
+    fit = []
+    for k in range(1, len(L)):
+        for w in L[k]:
+            e = w['e']
+            for c in cuts:
+                if w['s'] < c['cut'] < e:
+                    e = c['cut'] - 0.001
+            fit.append({'text': w['w'], 'start': sh(w['s']), 'end': sh(e), 'line': P_BASE + k})
+    return (first, w0), (y, fit), {'take_s': round(len(x) / SR, 3), 'line1_s': round(len(first) / SR, 3), 'insert_s': round(len(y) / SR, 3), 'cuts': cuts}
+
+
 def main():
     lines = json.load(open(os.path.join(D, 'script.json')))['lines']
     words = json.load(open(os.path.join(D, 'e2al017.words.json')))
@@ -112,6 +160,7 @@ def main():
     sil = silences(RAW)
     sil_short = silences(RAW, d=0.1)
     yx, fitx, repx = insert_take()
+    (yp1, w1), (yp, fitp), repp = patch_take()
     L = split_lines(lines, words)
     cuts, skipped = [], []
     bounds = [(k, -1, p) for k, p in PAUSES.items()]
@@ -138,10 +187,37 @@ def main():
     xc = xc[0]
     xc['pause_v2'] = xc['pause']
     xc['pause'] = round(X_PRE + len(yx) / SR + X_POST, 6)
+    # V5: the patch insert replaces the pause after line P_AFTER (whole frames longer than the old pause)
+    pc = [c for c in cuts if c['after_line'] == P_AFTER and c['after_word'] is None]
+    assert len(pc) == 1, 'no measured silence after the V5 insert line'
+    pc = pc[0]
+    pc['pause_v4'] = pc['pause']
+    need = int(round(P_PRE * SR)) + len(yp) + int(round(P_POST * SR))
+    old = int(round(pc['pause'] * SR))
+    pc['pause'] = (old + -(-(need - old) // FRAME) * FRAME) / SR
+    # V5: main line 1 (from the cut after line 0 to the cut after line 1) is replaced by the patch line, padded with
+    # silence at its end so that the length change is a whole number of frames
+    c_a = [c for c in cuts if c['after_line'] == P_REPLACES - 1 and c['after_word'] is None][0]['cut']
+    c_b = [c for c in cuts if c['after_line'] == P_REPLACES and c['after_word'] is None][0]['cut']
+    seg_old = int(round(c_b * SR)) - int(round(c_a * SR))
+    pad = (-(len(yp1) - seg_old)) % FRAME
+    yp1 = np.concatenate([yp1, np.zeros(pad, np.float32)])
+    d1 = (len(yp1) - seg_old) / SR                      # whole frames
     # assemble: lead + take with inserted silence + tail
     parts, last = [np.zeros(int(LEAD * SR), np.float32)], 0
     for c in cuts:
         ci = int(round(c['cut'] * SR))
+        if c['after_line'] == P_REPLACES and c['after_word'] is None:
+            parts += [yp1, np.zeros(int(round(c['pause'] * SR)), np.float32)]
+            last = ci
+            continue
+        if c is pc:
+            gap = [np.zeros(int(round(P_PRE * SR)), np.float32), yp, np.zeros(int(round(P_POST * SR)), np.float32)]
+            n = sum(len(g) for g in gap)
+            gap.append(np.zeros(int(round(c['pause'] * SR)) - n, np.float32))
+            parts += [x[last:ci]] + gap
+            last = ci
+            continue
         if c is xc:
             gap = [np.zeros(int(round(X_PRE * SR)), np.float32), yx, np.zeros(int(round(X_POST * SR)), np.float32)]
             n = sum(len(g) for g in gap)
@@ -157,18 +233,25 @@ def main():
                    input=y.tobytes(), check=True)
 
     def shift(t):
-        return LEAD + t + sum(c['pause'] for c in cuts if c['cut'] <= t)
+        return LEAD + t + sum(c['pause'] for c in cuts if c['cut'] <= t) + (d1 if t >= c_b else 0.0)
 
     fit = []
     for k, seg in enumerate(L):
+        if k == P_REPLACES:          # V5: the words of the patch line (its own timing, from the cut after line 0)
+            p0 = LEAD + c_a + sum(c['pause'] for c in cuts if c['cut'] <= c_a)
+            fit += [{**w, 'start': round(p0 + w['start'], 3), 'end': round(p0 + w['end'], 3)} for w in w1]
+            continue
         for w in seg:
             e = w['e']
             for c in cuts:   # the TTS alignment stretches a sentence-final word over the following silence: end it at the cut
                 if w['s'] < c['cut'] < e:
                     e = c['cut'] - 0.001
             fit.append({'text': w['w'], 'start': round(shift(w['s']), 3), 'end': round(shift(e), 3), 'line': k})
+        if k == P_AFTER:
+            x0 = shift(pc['cut'] - 1e-6) + 1e-6 + P_PRE
+            fit += [{**w, 'start': round(x0 + w['start'], 3), 'end': round(x0 + w['end'], 3)} for w in fitp]
         if k == X_AFTER:
-            x0 = LEAD + xc['cut'] + sum(c['pause'] for c in cuts if c['cut'] < xc['cut']) + X_PRE
+            x0 = shift(xc['cut'] - 1e-6) + 1e-6 + X_PRE      # V5: includes the line-1 length change
             fit += [{**w, 'start': round(x0 + w['start'], 3), 'end': round(x0 + w['end'], 3)} for w in fitx]
     # checks: no word straddles a cut (alignment), each cut lies inside a measured silence, words in order
     def lvl(c, w=0.04):
@@ -180,7 +263,7 @@ def main():
     order = all(fit[j]['start'] <= fit[j + 1]['start'] + 1e-6 for j in range(len(fit) - 1))
     dur = len(y) / SR
     json.dump(fit, open(os.path.join(D, 'e2al017.fit.words.json'), 'w'))
-    rep = {'v3_insert': repx, 'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
+    rep = {'v5_patch': {**repp, 'line1_delta_s': round(d1, 6), 'insert_pause_s': pc['pause']}, 'v3_insert': repx, 'take_s': round(len(x) / SR, 3), 'voice_s': round(dur, 3), 'lead': LEAD, 'tail': TAIL, 'cuts': cuts,
            'skipped_boundaries': skipped, 'cuts_not_silent(>-50dB)': bad, 'words_in_order': order,
            'lines': [{'k': k, 'start': min(w['start'] for w in fit if w['line'] == k), 'end': max(w['end'] for w in fit if w['line'] == k)}
                      for k in sorted({w['line'] for w in fit})]}

@@ -491,7 +491,7 @@ def build(words, voice, music=None):
     item('chapter', t0, S(31) + 1.0, n=8, total=12, title='DRIVE AND KICK', sub='Penetration forces help. The help leaves a shooter.')
     t1 = B(32)
     clip('08-drive', t0, t1, 'drv-kick', [(t0, 0.0), (W(31, 'drive', 1) - 0.1, 0.5), (t1, mk['help'] + 0.3)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-         markers(t0, t1) + [lane([(0.0, 9.05), (0.7, 8.1), (1.4, 5.9), (1.0, 4.15)], W(31, 'drive', 1) - 0.1, t1)])
+         markers(t0, t1) + [lane([(0.0, 9.05), (0.7, 8.1), (1.4, 5.9), (1.3, 5.05)], W(31, 'drive', 1) - 0.1, t1)])
     item('caption', W(31, 'drive', 1), t1, text='THE DRIVE PULLS A DEFENDER OUT OF POSITION')
     t0, t1 = B(32), B(33)
     clip('08-kick', t0, t1, 'drv-kick', [(t0, mk['help'] + 0.3), (W(32, 'kicks') - 0.1, mk['p_kick']), (t1, mk['p_kick_c'] - 0.1)], [key(t0, CAM_MAIN), key(t1, CAM_R)],
@@ -504,11 +504,38 @@ def build(words, voice, music=None):
     item('badge', S(33) - 0.1, t1, text='SLOW MOTION', tone='white')
     item('caption', S(33), t1, text='THE SHOOTER IS ALREADY SET · FEET BEHIND THE LINE')
     t0 = B(34)
-    cut['ch9'] = CH(35)
-    t1 = cut['ch9']
+    t1 = B(110)                        # V5: the corner-help example follows (owner 29 Dec 2026)
     clip('08-shot', t0, t1, 'drv-kick', [(t0, mk['p_kick_c'] + 0.15), (W(34, 'Catch'), mk['shot']), (t1, mk['end'])], [key(t0, CAM_R), key(t1, CAM_R)],
          markers(t0, t1) + [{**sep('X2', 'O2', None, None, RED), 'pfrom': mk['p_kick_c'], 'pto': mk['shot'] + 0.3}])
     item('caption', S(34), t1, text='THE CLOSEOUT IS LATE · CATCH AND SHOOT')
+
+    # ------------------------------------------------------------------------------------- CH8 V5: HELP FROM THE CORNER
+    # owner 29 Dec 2026: a second example, the help comes from the ball-side corner -> kick to the corner, three; if the
+    # wing's defender drops to cover the corner -> extra pass to the wing. Lines 110-113 (take-v5-patch, script-v5-patch.json)
+    mc, mce = M['drv-corner'], M['drv-corner-extra']
+    t0, t1 = B(110), B(111)
+    clip('08c-drive', t0, t1, 'drv-corner', [(t0, 0.0), (W(110, 'help') - 0.1, 0.5), (t1, mc['help'] + 0.6)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         markers(t0, t1) + [{**ring('X4', None, t1, RED, 1.0, True), 'from': W(110, 'corner')}])
+    item('badge', S(110) - 0.1, t1, text='ANOTHER EXAMPLE', tone='white')
+    item('caption', S(110), t1, text='THIS TIME, THE HELP COMES FROM THE CORNER', tone='red')
+    t0, t1 = B(111), B(112)
+    clip('08c-kick', t0, t1, 'drv-corner', [(t0, mc['help'] + 0.6), (W(111, 'kicks') - 0.1, mc['p_kick']), (t1, mc['p_kick_c'] - 0.05)], [key(t0, CAM_MAIN), key(t1, CAM_R)],
+         markers(t0, t1) + [ring('X4', t0, W(111, 'The', 1), RED, 1.0, True)] + passes('drv-corner', 0, 99, t0, t1))
+    item('caption', S(111), W(111, 'The', 1) - 0.1, text='THE CORNER DEFENDER STEPS UP · IN FRONT OF THE DRIVER', tone='red')
+    item('caption', W(111, 'The', 1), t1, text='KICK IT TO THE CORNER')
+    t0, t1 = B(112), B(113)
+    clip('08c-shot', t0, t1, 'drv-corner', [(t0, mc['p_kick_c'] - 0.05), (W(112, 'Catch'), mc['shot']), (t1, mc['end'])], [key(t0, CAM_R), key(t1, CAM_R)],
+         markers(t0, t1) + [ring('O4', S(112), t1, GOLD, 1.0, True), {**sep('X4', 'O4', None, None, RED), 'pfrom': mc['p_kick_c'], 'pto': mc['shot'] + 0.3}])
+    item('caption', S(112), t1, text='NOBODY TO CLOSE OUT · CATCH AND SHOOT')
+    t0 = B(113)
+    cut['ch9'] = r3(Ee(113) + 0.3)
+    t1 = cut['ch9']
+    clip('08c-extra', t0, t1, 'drv-corner-extra', [(t0, mce['p_kick'] - 0.25), (W(113, 'drops'), mce['p_kick_c']), (W(113, 'Make'), mce['p_extra']), (t1, mce['shot_in'] + 0.2)],
+         [key(t0, CAM_R), key(t1, CAM_R)],
+         markers(t0, t1) + passes('drv-corner-extra', 0, 99, t0, t1)
+         + [{**ring('X2', None, W(113, 'wing'), RED, 1.0, True), 'from': W(113, 'drops') - 0.1}, ring('O2', W(113, 'wing') - 0.1, t1, GOLD, 1.0, True)])
+    item('caption', S(113), W(113, 'the', 2) - 0.1, text="THE WING'S DEFENDER DROPS TO THE CORNER", tone='red')
+    item('caption', W(113, 'the', 2), t1, text='THE WING IS OPEN · EXTRA PASS')
 
     # =========================================================================================== CH9 EXTRA PASS
     t0 = cut['ch9']
@@ -555,7 +582,7 @@ def build(words, voice, music=None):
     t0, t1 = B(42), B(43)
     clip('10-r3', t0, t1, 'game', [(t0, g['p_rev_c'] + 0.3), (W(42, 'help') - 0.1, g['help'] + 0.5), (t1, g['p_kick_c'] + 0.2)], [key(t0, CAM_MAIN), key(t1, CAM_L)],
          markers(t0, t1) + passes('game', 7, 9, t0, t1) + [ring('X5', W(42, 'help') - 0.2, t1, RED, 1.0, True),
-                                                       lane([(-0.55, 9.05), (-1.25, 8.1), (-1.4, 5.9), (-1.0, 4.15)], t0, W(42, 'help'))])
+                                                       lane([(-0.55, 9.05), (-1.25, 8.1), (-1.4, 5.9), (-1.3, 5.05)], t0, W(42, 'help'))])
     item('name', S(42), t1, text='READ 3', sub='Help from the wing → kick-out', kicker='THE POSSESSION')
     t0, t1 = B(43), B(44)
     clip('10-r4', t0, t1, 'game', [(t0, g['p_kick_c'] + 0.2), (W(43, 'Extra'), g['p_extra']), (t1 - 0.2, g['shot_in'] + 0.2)], [key(t0, CAM_L), key(t1, CAM_L)],

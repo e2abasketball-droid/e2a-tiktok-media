@@ -1108,7 +1108,8 @@
    "player": "O1",
    "from": 0.0,
    "to": 1.9,
-   "dribble": true
+   "dribble": true,
+   "hand": 1
   },
   {
    "type": "pass",
@@ -1134,7 +1135,8 @@
    "player": "X2",
    "from": 2.6,
    "to": 4.079,
-   "dribble": true
+   "dribble": true,
+   "hand": -1
   }
  ],
  "actions": {
