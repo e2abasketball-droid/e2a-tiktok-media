@@ -40,3 +40,11 @@ Same lesson, same voice take, same tactics and corrections; new picture only. **
 - [x] V7 located, props/plays/timings inventoried (23 Dec 23:55Z)
 - [x] bridge commit from thread 001 (dd456010) · [x] full-court check on GEV2 · [x] test stills · [ ] full render (V3 if frozen and better) · [ ] QC · [ ] masters PR
 - [x] full render V3 (24 Dec 01:15-08:54Z) · [x] QC · [x] masters PR #16 (sha256 4b0e7cfc…dd7e verified on a fresh clone). V7 kept until owner approves.
+
+## V10 (29 Dec, owner: no steps with the ball in the hands; last possession)
+- Bodies MUST be baked with `GEV2_HOLD_FEET=both` (opt-in in tools/gev2/motion/compile.py pivot_windows): both feet planted while a
+  standing holder has the ball, from 0.6 s after a catch/pick-up on the run (legal gather) once the AUTHORED path is slower than 0.6 m/s.
+  `cd /home/user/br && GEV2_HOLD_FEET=both python3 tools/gev2/learn/bridge.py /tmp/e2al10/props-v.json --out /tmp/e010v10 --mix /tmp/e2al10/mix.v9.wav --jobs 4`
+- Audit: `cd template && python3 learn/tools/hold_feet_audit.py 'tactical/plays/e2al10-*.json' /tmp/e010v10/anim` -> 0 (V9 bodies: 120).
+- p3-man: O3 keeps a live dribble to the end; the trailer O4 keeps coming to the left wing (-2.4, 8.4) and X2 goes with him.
+  broken (zone branch): O3 dribbles while the zone sets. Exporter frame reuse does not see body changes: wipe video.mp4.frames after a re-bake.

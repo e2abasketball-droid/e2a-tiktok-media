@@ -241,9 +241,12 @@ def compile_play(play, base, lib, only=None, verbose=True):
         if pivot_on(play):                           # a standing holder keeps his pivot foot down from the catch to the pass (opt-in, PIVOT_LOCK)
             piv = pivot_windows(q, con, n)
             for a, b, i in piv:
-                con[a:b, i] = True
+                if i == 2:                           # HOLD FEET (opt-in GEV2_HOLD_FEET=both, E2AL-010 V10): no step at all with the ball in the hands
+                    con[a:b, :] = True
+                else:
+                    con[a:b, i] = True
             still = still + [(a, b) for a, b, _ in piv]
-            rep.setdefault('pivot_lock', {})[pid] = [[round(a / FPS, 2), round(b / FPS, 2), 'LR'[i]] for a, b, i in piv]
+            rep.setdefault('pivot_lock', {})[pid] = [[round(a / FPS, 2), round(b / FPS, 2), 'LRB'[i]] for a, b, i in piv]
         soft = np.zeros((n, 2), int)
         lock = lambda x, y, c=None: footlock(rig, x, y, con if c is None else c, q.sc, widen=np.maximum(np.maximum(np.maximum(sm(scr0), probe), wide), 0.55 * waits), held=held, return_dbg=True, still=still, stride=GD.stride(q, hands_off), soft=soft)      # noqa: E731
         meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet
@@ -479,12 +482,18 @@ def pivot_windows(q, con, n, settle=0.20, before=0.0, drift=0.25, slow=0.6):
     for a0, b0 in zip(np.where(d == 1)[0], np.where(d == -1)[0]):
         run = float(q.speed[min(a0, n - 1)]) > slow             # caught on the run: the gather steps come first
         a, b = int(a0 + (round(settle * FPS) if run else 0)), int(b0 - round(before * FPS))
+        both = os.environ.get('GEV2_HOLD_FEET') == 'both'
+        if both:                                     # the window starts when the AUTHORED path has stopped (a pick-up of the dribble at speed,
+            a = max(a, int(a0 + round(0.6 * FPS)) if run else a)    # a catch on the run: two legal gather steps, at most 0.6 s)
+            v0 = np.r_[np.linalg.norm(np.diff(q.root0[:n, :2], axis=0), axis=1) * FPS, 0.0]     # q.speed carries the captured life too
+            while a < b and float(v0[a]) > slow:
+                a += 1
         if b - a < 12:
             continue
         r = q.root0[a:b, :2]                         # the authored place: guard.paths may add life on top
-        if np.linalg.norm(r.max(0) - r.min(0)) > drift or float(np.median(q.speed[a:b])) > slow:
+        if np.linalg.norm(r.max(0) - r.min(0)) > drift or float(np.median((v0 if both else q.speed)[a:b])) > slow:
             if os.environ.get('GEV2_PIVOT_DEBUG'):
-                print('pivot skip', q.pid if hasattr(q, 'pid') else '', a, b, np.linalg.norm(r.max(0) - r.min(0)), float(np.median(q.speed[a:b])))
+                print('pivot skip', a0, b0, a, b, np.linalg.norm(r.max(0) - r.min(0)), float(np.median(q.speed[a:b])))
             continue
         down = con[a:b].any(2)                       # (len, 2)
         if os.environ.get('GEV2_PIVOT_DEBUG'):
@@ -493,7 +502,7 @@ def pivot_windows(q, con, n, settle=0.20, before=0.0, drift=0.25, slow=0.6):
         for i in range(2):
             k = np.where(~down[:, i])[0]
             keep.append((down[0, i], len(down) if not len(k) else int(k[0])))
-        i = max((0, 1), key=lambda j: keep[j])
+        i = 2 if os.environ.get('GEV2_HOLD_FEET') == 'both' else max((0, 1), key=lambda j: keep[j])
         out.append((a, b, i))
     return out
 

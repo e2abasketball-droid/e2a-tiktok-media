@@ -419,6 +419,10 @@ def broken_play(pid, title, man=False):
         tz = r3(de + 0.5)
         p.zone23(tz, 'TOP', over={'X5': (0.0, 2.9)})
         p.mark('zone23', tz)
+        # V10 (owner 29 Dec, no steps with the ball in the hands): O3 keeps a live dribble at the top while the zone sets
+        p.ball.append({'type': 'hold', 'player': 'O3', 'from': r3(p.tb), 'to': r3(tz + 2.6), 'dribble': True})
+        p.dribbles.append(('O3', r3(p.tb), r3(tz + 2.6)))
+        p.tb = r3(tz + 2.6)
         return reg(p, end=r3(tz + 2.6))
     # MAN-TO-MAN recovery
     go(p, 'X3', t + 0.3, [(2.9, 13.0), (1.5, 9.0)], 'sprint', tag='stops the ball and STAYS with him')
@@ -427,25 +431,34 @@ def broken_play(pid, title, man=False):
     go(p, 'X4', 0, [(-3.6, 6.4)], 'sprint', tag='sprints back, finds O2')
     go(p, 'X2', 0, [(-0.4, 15.0)], 'sprint', tag='sprints back, finds the trailer')
     p.move('O5', cm + 0.5, [(-2.6, 2.6)], 'run', tag='short corner')
-    p.move('O4', p.m['O4'].t + 0.1, [(0.4, 13.6)], 'jog', tag='trailer')
+    p.move('O4', p.m['O4'].t + 0.1, [(0.4, 13.6), (-1.2, 11.0), (-2.4, 8.4)], 'sprint', tag='trailer: keeps coming, fills the left slot')
     p.move('O3', de + 0.05, [(1.2, 10.0)], 'adjust')
     # the ball handler keeps a live dribble at the top while the defence matches up
-    p.ball.append({'type': 'hold', 'player': 'O3', 'from': r3(p.tb), 'to': r3(p.tb + 3.4), 'dribble': True})
-    p.dribbles.append(('O3', r3(p.tb), r3(p.tb + 3.4)))
-    p.tb = r3(p.tb + 3.4)
+    tb0 = r3(p.tb)
     tm = r3(de + 0.35)
+    # V10 (owner 29 Dec): the attacker who stays farthest (the trailer O4) keeps coming and fills the left slot, his
+    # defender X2 goes with him (no attacker left standing at half court)
+
     off = {o: p.m[o].pos for o in ('O1', 'O2', 'O3', 'O4', 'O5')}
     match = {'X3': 'O3', 'X1': 'O1', 'X4': 'O2', 'X2': 'O4', 'X5': 'O5'}
     sp = man_spots(off, match, 'O3')
-    for x in ('X3', 'X1', 'X4', 'X2'):
+    for x in ('X3', 'X1', 'X4'):
         go(p, x, tm, [sp[x]], 'run', tag='man-to-man: ' + match[x])
+    # X2 goes WITH the trailer: he arrives 0.25 s after O4 (between his man and the basket)
+    st2 = max(tm, p.m['X2'].t + 0.02)
+    p.move('X2', st2, [sp['X2']], 'run', max(0.6, p.m['O4'].t + 0.25 - st2), tag='man-to-man: goes with the trailer O4')
     go(p, 'X5', tm + 0.7, [sp['X5']], 'shuffle', tag='rim first, then O5')
     p.event('call', r3(tm), what='matchups: ball, I got O1, I got O2, I got the trailer, I got five')
     p.mark('man', tm)
     p.mark('man_set', r3(max(p.m[x].t for x in ('X1', 'X2', 'X3', 'X4', 'X5'))))
     p.flags['defence_end'] = 'man-to-man 5 v 5'
     p.matchups = match
-    return reg(p, end=r3(p.marks['man_set'] + 1.4))
+    end = r3(p.marks['man_set'] + 1.4)
+    # the ball handler keeps a live dribble at the top until the end (no pick-up = no steps with the ball in the hands)
+    p.ball.append({'type': 'hold', 'player': 'O3', 'from': tb0, 'to': end, 'dribble': True})
+    p.dribbles.append(('O3', tb0, end))
+    p.tb = end
+    return reg(p, end=end)
 
 
 broken_play('e2al10-broken', 'Press broken: sprint back into the 2-3')
