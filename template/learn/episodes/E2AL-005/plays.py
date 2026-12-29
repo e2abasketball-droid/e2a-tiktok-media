@@ -149,7 +149,7 @@ def trapped(pid, title, hold=1.25):
 p, c, t = trapped('e2al5-back', 'Situation 1: pass back to the inbounder')
 cb = p.lob('O1', 'O4', t, arc=3.8, over_trap=['X1', 'X2'])
 p.move('O1', t + 0.4, [(4.6, 22.6)], 'jog', tag='release up')
-p.move('O2', t + 0.2, [(-3.9, 23.3), (-5.7, 25.3)], 'cut', tag='to the left corner')
+p.move('O2', t + 0.05, [(-1.6, 22.6), (-4.0, 23.8), (-5.7, 25.3)], 'cut', tag='to the left corner')   # V8: up and away, above D3's drop
 p.move('O3', t + 0.5, [(3.2, 18.6)], 'jog')
 p.move('O5', t + 0.6, [(-1.8, 12.6)], 'jog')
 t2 = r3(cb + 1.0)
@@ -580,12 +580,12 @@ def safety_high(pid, title):
     # far out with no dribble, and when a pocket-then-dribble at full speed took two landings.
     p.secure_catch = 1
     p.move('O5', 0.6, [(-2.6, 15.3)], 'jog', tag='drifts away from the ball, level with D5')
-    p.move('O5', t - 1.15, [(-1.6, 11.6), (0.0, 7.0), (0.3, 1.9)], 'sprint', vmax=6.2, tag='behind the safety')
+    p.move('O5', t - 1.3, [(-1.6, 11.6), (0.0, 7.0), (0.3, 1.9)], 'sprint', vmax=6.2, tag='behind the safety')
     cl = p.lob('O1', 'O5', t, arc=4.8, over_trap=['X1', 'X2'], lead=True)
     t = p.marks.get('long', t) if 'long' in p.marks else t
     p.mark('long', t)
     p.mark('long_c', cl)
-    p.mark('behind', r3(t - 1.15))
+    p.mark('behind', r3(t - 1.3))
     # D5 turns only when the ball is in the air, far too late; the others sprint back (LONG)
     follow(p, 'X5', lambda tt: toward(p.pos('O5', tt), (8.0, 30.0), 0.9), t + 0.45, cl + 1.6, vmax=5.4, settle=0.4,
            tag='turns late, chases from behind')

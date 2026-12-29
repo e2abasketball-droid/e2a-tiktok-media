@@ -13,8 +13,8 @@ attacks the y = 0 basket; sx > 0 = the viewer's right when looking down the cour
           the weak-side wing rotates into the middle lane (the line ball -> middle), D5 stays deep and shades ball side.
   BACK    pass back to the inbounder (stepped in). V7 (owner, 28 Dec 2026): D1 steps out to the receiver up top (1.5 m,
           basket side); D2 and D3 each sit between his sideline and the middle, on the passing lane to the attacker of
-          his side, ready for the next pass (nobody guards an empty area: back_spots()); D4 on the lane to the middle,
-          D5 deeper than the deepest attacker. Then the diamond flips sides and the same CORNER rule applies there.
+          his side, ready for the next pass (nobody guards an empty area: back_spots()). V8 (29 Dec): D2/D3 stay open
+          and low (never higher than 5 m below the ball), D4 denies the pass up the line, D5 deeper than the deepest. Then the diamond flips sides and the same CORNER rule applies there.
   SIDE    pass up the sideline: second trap near half court - the trapping wing chases from behind, D4 cuts the ball off
           in front; D1 rotates to the middle, the weak wing drops to the back weak-side lane, D5 deep ball side.
   MIDDLE  pass to the middle (the dangerous one): D4 stops the ball (contain, no lunge), everybody else sprints back
@@ -163,27 +163,32 @@ def lane_deny(att, ball, frac=0.38, dmax=2.2, sag=0.5):
 
 
 def back_spots(ball, offense, side=1):
-    """BACK (pass back to the inbounder / ball returns up top), owner rule V7:
+    """BACK (pass back to the inbounder / ball returns up top). Owner rule V7, refined V8 (29 Dec: "the three defenders
+    who are not the point go up too far toward the ball; they must stay more open and lower, above all D4, who must
+    cover the pass to the attacker #23"):
        D1  steps out to the receiver up top: 1.5 m off the ball, basket side
-       D2 / D3  each between his sideline and the middle, ON the passing lane to the attacker of his side
-                (lane_deny: 38 % of the lane, max 2.2 m off the attacker, 0.5 m sag), |sx| kept 1.4-5.6 m; with nobody
-                on his side he sits in the gap (3.2 m off the middle, 3 m below the ball)
-       D4  on the lane to the most central attacker below the ball (the middle receiver), else the middle 6 m below
+       D2 / D3  between his sideline and the middle, OPEN and LOW: half-way between a low gap spot (+-4.0, ball - 6.5)
+                and the passing lane to the attacker of his side (lane_deny 30 %, max 1.6 m, 0.6 m sag); never higher
+                than 5 m below the ball, |sx| kept 2.5-5.6 m
+       D4  denies the pass UP THE LINE: the attacker below the ball (>= 4 m) nearest a sideline, the deepest excepted
+           (D5's), on his lane (lane_deny 28 %, max 1.6 m, 0.4 m sag); with nobody there, the middle 6 m below the ball
        D5  2 m deeper than the deepest attacker, shaded half-way to his side (never deeper than y 4)
     offense = {id: (sx, y)} of the four attackers without the ball. Returns {X1..X5: (sx, y)}."""
     out = {'X1': toward(ball, RIM_C, 1.5)}
     for x, sgn in (('X2', 1), ('X3', -1)):
-        mine = [a for a in offense.values() if a[0] * sgn > 1.0 and a[1] > ball[1] - 9.0]
+        base = (4.0 * sgn, ball[1] - 6.5)
+        mine = [a for a in offense.values() if a[0] * sgn > 1.0 and ball[1] - 9.0 < a[1]]
         if mine:
             a = min(mine, key=lambda a: math.hypot(a[0] - ball[0], a[1] - ball[1]))
-            q = lane_deny(a, ball)
-            q = (math.copysign(min(5.6, max(1.4, abs(q[0]))), sgn), q[1])
+            q = lane_deny(a, ball, 0.30, 1.6, 0.6)
+            q = ((q[0] + base[0]) / 2, (q[1] + base[1]) / 2)
         else:
-            q = (3.2 * sgn, ball[1] - 3.0)
+            q = base
+        q = (math.copysign(min(5.6, max(2.5, abs(q[0]))), sgn), min(q[1], ball[1] - 5.0))
         out[x] = q
-    mids = [a for a in offense.values() if abs(a[0]) < 3.5 and a[1] < ball[1] - 2.0]
-    out['X4'] = lane_deny(max(mids, key=lambda a: a[1]), ball, 0.45, 3.0, 0.3) if mids else (0.0, ball[1] - 6.0)
     deep = min(offense.values(), key=lambda a: a[1])
+    line = [a for a in offense.values() if a is not deep and a[1] < ball[1] - 4.0]
+    out['X4'] = lane_deny(max(line, key=lambda a: abs(a[0])), ball, 0.28, 1.6, 0.4) if line else (0.0, ball[1] - 6.0)
     out['X5'] = (deep[0] * 0.5, max(4.0, deep[1] - 2.0))
     return {k: (round(v[0], 3), round(v[1], 3)) for k, v in out.items()}
 

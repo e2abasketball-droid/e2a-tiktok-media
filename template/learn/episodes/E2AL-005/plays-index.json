@@ -40,7 +40,7 @@
  },
  "e2al5-back": {
   "title": "Situation 1: pass back to the inbounder",
-  "duration": 9.429,
+  "duration": 8.989,
   "marks": {
    "start": 0.0,
    "inbound": 1.15,
@@ -50,7 +50,7 @@
    "back": 3.149,
    "back_c": 3.911,
    "flip": 4.911,
-   "end": 9.429
+   "end": 8.989
   },
   "flags": {}
  },
@@ -275,10 +275,10 @@
    "trap": 1.899,
    "long": 2.999,
    "long_c": 4.194,
-   "behind": 1.849,
-   "layup": 5.129,
-   "layup_in": 5.529,
-   "gather": 4.531,
+   "behind": 1.699,
+   "layup": 5.112,
+   "layup_in": 5.512,
+   "gather": 4.514,
    "end": 7.291
   },
   "flags": {
