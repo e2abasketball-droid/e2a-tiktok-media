@@ -12,7 +12,7 @@
 | 8 Cámaras y post | hecha: 12 cámaras, 4 calidades |
 | 9 Optimización | hecha en CPU; **falta medir en la RTX 4070** |
 | 10 Integración del piloto | hecha: social y educativo |
-| 11 Renders y QA | ver PERFORMANCE_REPORT y QUALITY_CHECKLIST |
+| 11 Renders y QA | hecha: vertical, horizontal y demo; ver PERFORMANCE_REPORT y QUALITY_CHECKLIST |
 | 12 Documentación | hecha |
 
 ## Pendiente
