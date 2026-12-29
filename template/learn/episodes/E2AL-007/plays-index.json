@@ -245,7 +245,7 @@
    "lift": 0.2,
    "fill": 1.212,
    "offscreen": 1.512,
-   "offscreen_hit": 2.605,
+   "offscreen_hit": 2.477,
    "help": 1.5,
    "p_drop": 2.589,
    "p_drop_c": 3.363,
@@ -265,7 +265,7 @@
    "lift": 0.2,
    "fill": 1.212,
    "offscreen": 1.512,
-   "offscreen_hit": 2.605,
+   "offscreen_hit": 2.477,
    "help": 1.85,
    "choose": 1.9,
    "p_corner": 2.589,
@@ -305,7 +305,7 @@
  },
  "e2al7-bl-b-swap": {
   "title": "E2AL-007 baseline drive, scenario B: corner / 45 exchange",
-  "duration": 6.242,
+  "duration": 6.193,
   "marks": {
    "start": 0.0,
    "drive": 0.55,
@@ -315,11 +315,11 @@
    "circle": 1.1,
    "help": 1.45,
    "help2": 1.85,
-   "p_corner": 2.914,
-   "p_corner_c": 3.522,
-   "shot": 3.972,
-   "shot_in": 5.042,
-   "end": 6.242
+   "p_corner": 2.865,
+   "p_corner_c": 3.473,
+   "shot": 3.923,
+   "shot_in": 4.993,
+   "end": 6.193
   }
  },
  "e2al7-ws-close": {
@@ -421,6 +421,27 @@
    "end": 7.616
   }
  },
+ "e2al7-pr-short": {
+  "title": "E2AL-007 pick and roll spacing, short roll, the dunker's defender helps: drop-off",
+  "duration": 8.435,
+  "marks": {
+   "start": 0.0,
+   "screen": 2.05,
+   "set": 2.05,
+   "go": 2.2,
+   "hedge": 1.95,
+   "pushed": 2.2,
+   "p_short": 3.65,
+   "p_short_c": 4.332,
+   "help": 3.982,
+   "p_drop": 4.932,
+   "p_drop_c": 5.637,
+   "layup": 6.835,
+   "layup_in": 7.235,
+   "gather": 6.237,
+   "end": 8.435
+  }
+ },
  "e2al7-pr-reloc": {
   "title": "E2AL-007 pick and roll spacing, help from the wing: relocation",
   "duration": 8.716,
@@ -500,8 +521,8 @@
   }
  },
  "e2al7-g2": {
-  "title": "E2AL-007 possession 2: baseline drive, good shot to great shot",
-  "duration": 9.346,
+  "title": "E2AL-007 possession 2: baseline drive, weak-side corner catch and shoot",
+  "duration": 7.967,
   "marks": {
    "start": 0.0,
    "p_entry": 0.6,
@@ -514,17 +535,14 @@
    "rotate": 3.206,
    "p_corner": 4.247,
    "p_corner_c": 5.247,
-   "good": 5.247,
-   "p_great": 5.797,
-   "p_great_c": 6.626,
-   "shot": 7.076,
-   "shot_in": 8.146,
-   "end": 9.346
+   "shot": 5.697,
+   "shot_in": 6.767,
+   "end": 7.967
   }
  },
  "e2al7-g3": {
   "title": "E2AL-007 possession 3: pick and roll triangulation",
-  "duration": 8.421,
+  "duration": 7.988,
   "marks": {
    "start": 0.0,
    "screen": 2.05,
@@ -533,14 +551,14 @@
    "roll": 2.65,
    "closed": 3.5,
    "p_45": 3.75,
-   "p_45_c": 4.364,
-   "seal": 4.064,
-   "p_tri": 4.914,
-   "p_tri_c": 5.637,
-   "layup": 6.821,
-   "layup_in": 7.221,
-   "gather": 6.223,
-   "end": 8.421
+   "p_45_c": 4.463,
+   "seal": 4.163,
+   "p_tri": 5.013,
+   "p_tri_c": 5.79,
+   "layup": 6.388,
+   "layup_in": 6.788,
+   "gather": 5.79,
+   "end": 7.988
   }
  }
 }

@@ -77,7 +77,7 @@ def passes(k, t_lo=0, t_hi=99, fr=None, to=None, color=WHITE):
 def build(words, voice, music=None):
     SC = json.load(open(os.path.join(D, 'script.json')))
     lines = SC['lines']
-    ORDER = SC.get('order_v6', list(range(len(lines))))      # V6: play order of the line ids (new lines 65+, 77 replaces 62)
+    ORDER = SC.get('order_v7', SC.get('order_v6', list(range(len(lines)))))   # V7: order_v7      # V6: play order of the line ids (new lines 65+, 77 replaces 62)
     PREV = {k: ORDER[i - 1] for i, k in enumerate(ORDER) if i}
     L = [[w for w in words if w['line'] == k] for k in range(len(lines))]
     S = lambda k: L[k][0]['start']
@@ -603,12 +603,19 @@ def build(words, voice, music=None):
     item('badge', S(45) - 0.1, t1, text='MISTAKE', tone='red')
     item('caption', S(45), t1, text='INTERIOR PLAYER IN THE ROLL LANE', tone='red')
     t0, t1 = B(46), B(47)
-    mdk = M['pr-dunker']
-    clip('08-dunker', t0, t1, 'pr-dunker', [(t0, 1.8), (W(46, 'lane') - 0.1, mdk['p_roll']), (t1 - 0.2, mdk['layup_in'] + 0.1)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
-         std('pr-dunker', t0, t1) + [ring('O4', S(46), t1, GOLD, 1.0, True), lane([(0.35, 7.3), (0.2, 5.2), (0.05, 3.35)], W(46, 'lane') - 0.3, t1)]
-         + passes('pr-dunker', 0, 99, W(46, 'lane') - 0.2, t1))
+    msh = M['pr-short']
+    # V7 (owner 29 Dec): the correction = #15 SHORT-rolls and catches, the dunker's defender helps, drop-off to the dunker, score
+    clip('08-dunker', t0, t1, 'pr-short', [(t0, 1.8), (W(79, 'short') - 0.2, msh['p_short'] - 0.5), (W(79, 'catches.'), msh['p_short_c']),
+                                          (W(79, 'help,'), msh['help'] + 0.35), (W(79, 'drop-off'), msh['p_drop']), (W(79, 'dunker'), msh['p_drop_c']),
+                                          (t1 - 0.2, msh['layup_in'] + 0.2)], [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
+         std('pr-short', t0, t1) + [ring('O4', S(46), W(79, 'help,'), GOLD, 1.0, True), ring('O5', W(79, 'short') - 0.1, W(79, 'drop-off'), GOLD, 1.0, True),
+                                    ring('X4', W(79, 'defender') - 0.1, W(79, 'drop-off'), RED, 1.0, True), plane('O5', 'O4', W(79, 'drop-off') - 0.5, W(79, 'rim.')),
+                                    ring('O4', W(79, 'drop-off'), t1, GOLD, 1.0, True)]
+         + passes('pr-short', 0, 99, W(79, 'short') - 0.3, t1),
+         [pin('O5', 'SHORT ROLL', W(79, 'short') - 0.1, W(79, 'help,'))])
     item('badge', S(46) - 0.1, t1, text='CORRECT')
-    item('caption', S(46), t1, text='DUNKER SPOT · PIN YOUR DEFENDER · THE LANE STAYS OPEN')
+    item('caption', S(46), S(79) - 0.1, text='DUNKER SPOT · PIN YOUR DEFENDER · THE LANE STAYS OPEN')
+    item('caption', S(79), t1, text='SHORT ROLL → THE DUNKER\'S DEFENDER HELPS → DROP-OFF', sub='finish at the rim')
     t0, t1 = B(47), B(48)
     mrl = M['pr-reloc']
     # V4 (owner item 7): triangulation. Relocation -> pass to the wing -> the helper closes out -> wing to the roller -> finish
@@ -623,7 +630,7 @@ def build(words, voice, music=None):
     item('caption', W(47, 'Relocation'), W(47, 'defender', 1) - 0.1, text='NOT ONLY FOR THE SHOT · A BETTER ANGLE TO THE ROLLER')
     item('caption', W(47, 'defender', 1), t1, text='CLOSEOUT → WING TO THE ROLLER → FINISH', sub='triangulation')
     t0 = B(48)
-    cut['ch9'] = CH(49)
+    cut['ch9'] = CH(78)   # V7 (owner 29 Dec): the chapter is introduced by line 78
     t1 = cut['ch9']
     mv('pr-reloc', mrl['layup_in'], mrl['end'], t0, t1, [key(t0, CAM_PANEL), key(t1, CAM_PANEL)], markers(t0, t1), sid='08-sum')
     item('point', t0 + 0.05, t1 + 0.2, heading='A five-player action', items=[
@@ -632,7 +639,7 @@ def build(words, voice, music=None):
 
     # =========================================================================================== CH9 COMMON MISTAKES
     t0 = cut['ch9']
-    item('chapter', t0, S(49) + 0.9, n=9, total=10, title='COMMON MISTAKES', sub='Incorrect → correct.')
+    item('chapter', t0, Ee(78) + 0.3, n=9, total=10, title='COMMON MISTAKES', sub='Incorrect → correct.')
     MIST = [(49, 'crowd', 0.3, None, 'TWO PLAYERS IN ONE SPACE', 'MAKE HIM GUARD ONE', ['X2']),
             (50, 'm-close', 0.2, None, 'TOO CLOSE TO THE BALL HANDLER', 'GIVE THE DRIVER ROOM', ['X2']),
             (51, 'm-cutlane', 0.3, 'Clear', 'CUTTING INTO THE DRIVING LANE', 'CLEAR THE LANE', ['O2']),
@@ -648,7 +655,7 @@ def build(words, voice, music=None):
            55: (74, 'pr-dunker', 'layup_in', ['O4', 'O5']), 56: (75, 'mid-extra', 'shot_in', ['O4'])}
     for n, (k, play, p0, fw, bad, fix, rr) in enumerate(MIST):
         sk, splay, send, sring = SOL[k]
-        t0 = cut['ch9'] if n == 0 else B(k)
+        t0 = (r3(Ee(78) + 0.2) if n == 0 else B(k))
         t1 = B(sk)
         ov = (std(play, t0, t1) if play.startswith('pr') else markers(t0, t1)) + [ring(p, S(k), t1, RED, 1.0, True) for p in rr]
         if play == 'm-swing':
@@ -685,21 +692,17 @@ def build(words, voice, music=None):
     item('badge', S(58) - 0.1, t1, text='TACTICAL REPLAY')
     item('caption', S(58), t1, text='DRIVE · HELP · KICK · EXTRA PASS')
     g = M['g2']
-    # V6 (owner 28 Dec, point 10): GOOD -> GREAT. The corner catch is a good shot (nobody flies at it), the 45 is even more
-    # open: immediate extra pass, made three; time to see both shots (line 60 + line 76)
+    # V7 (owner 29 Dec, possession 2): the weak-side corner catches and SHOOTS (no extra pass)
     t0, t1 = B(60), B(61)
-    clip('10-r2', t0, t1, 'g2', [(t0, g['drive'] - 0.2), (W(60, 'big'), g['help'] + 0.2), (W(60, 'weak-side'), g['p_corner']), (W(60, 'three.') + 0.3, g['p_corner_c'] + 0.1),
-                                 (W(76, 'shot,'), g['p_corner_c'] + 0.3), (W(76, 'extra'), g['p_great']), (W(76, 'great'), g['p_great_c']),
-                                 (W(76, 'one.') + 0.4, g['shot']), (t1 - 0.2, g['shot_in'] + 0.3)],
+    clip('10-r2', t0, t1, 'g2', [(t0, g['drive'] - 0.2), (W(60, 'big'), g['help'] + 0.2), (W(60, 'weak-side'), g['p_corner']), (W(60, 'three.'), g['p_corner_c'] + 0.1),
+                                 (t1 - 0.2, g['shot_in'] + 0.3)],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          markers(t0, t1) + [ring('O2', W(60, 'ball-side'), W(60, 'big'), GOLD, 1.0, True), proute('O5', g['bigaway'], g['bigaway'] + 1.6, g['drive'], g['help'] + 1.2),
-                            ring('O4', W(60, 'weak-side'), W(76, 'extra'), GOLD, 1.0, True), {**sep('X4', 'O4', None, None), 'from': W(60, 'three.'), 'to': W(76, 'extra')},
-                            ring('O3', W(76, 'extra') - 0.1, t1, GOLD, 1.0, True), {**sep('X3', 'O3', None, None), 'from': W(76, 'extra'), 'to': W(76, 'one.') + 0.6}]
+                            ring('O4', W(60, 'weak-side'), t1, GOLD, 1.0, True), {**sep('X3', 'O4', None, None), 'from': W(60, 'three.'), 'to': t1 - 0.4}]
          + passes('g2', 3, 99, t0, t1),
-         [pin('O4', 'GOOD SHOT', W(60, 'three.'), W(76, 'extra')), pin('O3', 'GREAT SHOT', W(76, 'extra'), t1)])
+         [pin('O4', 'CATCH AND SHOOT', W(60, 'three.'), t1)])
     item('badge', S(60) - 0.1, t1, text='TACTICAL REPLAY')
-    item('caption', S(60), S(76) - 0.1, text='CORNER STAYS · FAR SIDE · STAY DEEP')  # V4 (owner item 8): the ball-side corner stays
-    item('caption', S(76), t1, text='A GOOD SHOT → THE EXTRA PASS → A GREAT SHOT')
+    item('caption', S(60), t1, text='CORNER STAYS · FAR SIDE · STAY DEEP · CATCH AND SHOOT')  # V4 (owner item 8): the ball-side corner stays
     g = M['g3']
     # V6 (owner 28 Dec, point 11): PICK AND ROLL TRIANGULATION: the direct pass is closed, the 45 gives the angle, the roller
     # seals, the new angle finds him at the rim
@@ -710,7 +713,7 @@ def build(words, voice, music=None):
                                  (W(77, 'finds'), g['p_tri']), (W(77, 'rim.'), g['p_tri_c']), (t1 - 0.2, g['layup_in'] + 0.2)],
          [key(t0, CAM_MAIN), key(t1, CAM_MAIN)],
          std('g3', t0, t1) + [ring('X5', W(77, 'closes') - 0.1, W(77, 'forty-five.'), RED, 1.0, True), ring('X4', W(77, 'closes') - 0.1, W(77, 'forty-five.'), RED, 1.0, True),
-                              {**blocked(-1.6, 6.2, None, None), 'from': W(77, 'closes'), 'to': W(77, 'forty-five.')},
+                              {**blocked(-0.55, 6.2, None, None), 'from': W(77, 'closes'), 'to': W(77, 'forty-five.')},
                               ring('O4', W(77, 'so') - 0.1, W(77, 'finds'), GOLD, 1.0, True), plane('O4', 'O5', W(77, 'new') - 0.2, W(77, 'rim.') + 0.3),
                               ring('O5', W(77, 'roller', 1) - 0.1, t1, GOLD, 1.0, True)] + passes('g3', 3, 99, t0, t1),
          [pin('O5', 'SEAL', W(77, 'seal,') - 0.2, W(77, 'finds'))])
