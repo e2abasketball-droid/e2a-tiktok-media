@@ -234,6 +234,42 @@ class Real:
         lay.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6)), (int(x - rx - m), int(y - ry - m)))
         d.ellipse([x - rx, y - ry, x + rx, y + ry], outline=(*color, int(255 * a)), width=7)
 
+    def spot(self, band, t, by):
+        """opt-in "ring_style": "spot" (owner 29 Dec 2026): instead of a ring under the feet, the WHOLE player and the floor around him are lit
+        by a coloured spotlight from above, and the rest of the picture steps back. A ring may set "h" (player height, source px, 190)"""
+        live = []
+        for r in self.S.get('rings', []):
+            t0, t1 = self.T(r['t0']), self.T(r['t1'])
+            a = self.fade(t, t0, t1, 0.35, 0.3)
+            if a > 0:
+                live.append((r, a))
+        if not live:
+            return band
+        z = W / self.seg(self.now)['crop'][2]
+        f = np.asarray(band).astype(np.float32)
+        hh, ww = f.shape[:2]
+        yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
+        light = np.zeros((hh, ww), np.float32)
+        tint = np.zeros((hh, ww, 3), np.float32)
+        dark = 0.0
+        for r, a in live:
+            x, y = self.P(r['at'])
+            y -= by
+            h = r.get('h', 190) * z
+            cx, cy, rx, ry = x, y - 0.45 * h, 0.42 * h, 0.78 * h          # body + a little floor around the feet
+            d2 = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2
+            m = np.clip(1.0 - (np.sqrt(d2) - 0.55) / 0.6, 0, 1) ** 1.6 * a
+            col = np.array(COL[r.get('color', 'gold')], np.float32) / 255.0
+            tint = np.where(m[..., None] > light[..., None], col, tint)
+            light = np.maximum(light, m)
+            dark = max(dark, a)
+        k = (1.0 - 0.4 * dark) * (1.0 - light) + 1.06 * light            # the room steps back, the player keeps (a bit more) light
+        f = f * k[..., None]
+        L = light[..., None]
+        f = f * (1.0 - 0.45 * L) + f * tint * (0.45 * L) * 1.15            # the light takes the colour (multiply), detail kept
+        f = f + (255.0 - f) * (L * 0.22) * tint                            # and a little coloured glow (screen)
+        return Image.fromarray(np.clip(f, 0, 255).astype(np.uint8), 'RGB')
+
     def arrow(self, lay, a, b, color, alpha, prog, dash):
         (x0, y0), (x1, y1) = self.P(a), self.P(b)
         n = math.hypot(x1 - x0, y1 - y0)
@@ -263,6 +299,8 @@ class Real:
         if bh not in self.masks:
             self.masks[bh] = self.make_mask(bh)
         band = Image.fromarray(self.grade(self.src_frame(t)), 'RGB').resize((W, bh), Image.LANCZOS)
+        if S.get('ring_style') == 'spot':
+            band = self.spot(band, t, self.band_y(c))
         im.paste(band, (0, self.band_y(c)), self.masks[bh])
         lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         for r in S.get('rings', []):
@@ -271,10 +309,13 @@ class Real:
             if a <= 0:
                 continue
             col = COL[r.get('color', 'gold')]
-            self.ring(lay, r['at'], col, a, min(1.0, (t - t0) / 0.3))
+            if S.get('ring_style') != 'spot':
+                self.ring(lay, r['at'], col, a, min(1.0, (t - t0) / 0.3))
             if r.get('text'):
                 x, y = self.P(r['at'])
                 side = r.get('side', 'up')
+                if S.get('ring_style') == 'spot' and side != 'down':      # the label hangs from the head, not through the lit body
+                    y -= r.get('h', 190) * (W / self.seg(self.now)['crop'][2]) * 0.85
                 off = {'up': (0, -118), 'down': (0, 70), 'left': (-60, -100), 'right': (60, -100)}[side]
                 lx, ly = x + off[0], y + off[1]
                 ImageDraw.Draw(lay).line([(x, y - 16), (lx, ly + 24)], fill=(255, 255, 255, int(200 * a)), width=3)
