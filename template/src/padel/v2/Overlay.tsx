@@ -45,8 +45,8 @@ const Block: React.FC<{q: Title; t: number; film: Film; k: number}> = ({q, t, fi
     const s = shotAt(film, t), p = project(s, t, q.p, W, H), u = ease(t, q.t0, 0.45), dim = q.dim === undefined ? 0 : interpolate(t, [q.dim, q.dim + 0.4], [0, 1], CL), L = size * 1.25 * u, side = (q.x ?? 1) < 0 ? -1 : 1;
     return (
       <div style={{position: 'absolute', left: p[0], top: p[1], opacity: a * u * (1 - 0.45 * dim)}}>
-        <div style={{position: 'absolute', left: -1.5 * k, top: -L, width: 3 * k, height: L, background: '#FFF', opacity: 0.85}} />
-        <div style={{position: 'absolute', [side > 0 ? 'left' : 'right']: -1.5 * k, top: -L - size * 1.16, display: 'flex', alignItems: 'center', gap: size * 0.24, whiteSpace: 'nowrap', padding: `${size * 0.10}px ${size * 0.34}px ${size * 0.10}px ${size * 0.26}px`, background: 'rgba(3,30,42,.80)', borderLeft: `${4 * k}px solid ${ORANGE}`}}>
+        <div style={{position: 'absolute', left: -1.5 * k, top: -L, width: 3 * k, height: L, background: '#FFF', opacity: 0.85, ...(q.flat ? {left: side > 0 ? 0 : -L, top: -1.5 * k, width: L, height: 3 * k} : {})}} />
+        <div style={{position: 'absolute', [side > 0 ? 'left' : 'right']: -1.5 * k, top: -L - size * 1.16, ...(q.flat ? {[side > 0 ? 'left' : 'right']: L, top: -size * 0.60} : {}), display: 'flex', alignItems: 'center', gap: size * 0.24, whiteSpace: 'nowrap', padding: `${size * 0.10}px ${size * 0.34}px ${size * 0.10}px ${size * 0.26}px`, background: 'rgba(3,30,42,.80)', borderLeft: `${4 * k}px solid ${ORANGE}`}}>
           <span style={{fontFamily: COND, fontWeight: 800, fontSize: size, lineHeight: 1, color: ORANGE}}>{q.index}</span><span style={{fontFamily: COND, fontWeight: 700, fontSize: size, lineHeight: 1, color: '#FFF'}}>{q.text}</span>
         </div>
       </div>);

@@ -28,7 +28,7 @@ export type Shot = {
   time: [number, number][];
   cam: CamKey[]; focus?: FocusKey[]; gfx?: Gfx[]; hide?: Hide[]; exposure?: number; /** size of the ball in pixels it never goes below */ ballPx?: number; /** motion blur sub-frames */ blur?: boolean | number; /** seconds over which a camera that follows somebody is smoothed (default 0.35) */ calm?: number;
 };
-export type Title = {t0: number; t1: number; text: string; sub?: string; size?: number; kind?: 'title' | 'hook' | 'key' | 'list' | 'close' | 'step'; /** video second from which a step tag steps back */ dim?: number; y?: number; x?: number; /** number in front of a list line or a tag */ index?: number; /** place on the court a tag stays on */ p?: V3};
+export type Title = {t0: number; t1: number; text: string; sub?: string; size?: number; kind?: 'title' | 'hook' | 'key' | 'list' | 'close' | 'step'; /** video second from which a step tag steps back */ dim?: number; /** step tag beside the point (x < 0: on its left) and not above it, when the ball leaves upwards */ flat?: boolean; y?: number; x?: number; /** number in front of a list line or a tag */ index?: number; /** place on the court a tag stays on */ p?: V3};
 export type Sub = {t0: number; t1: number; text: string};
 export type Film = {
   id: string; anim: string; fps: number; width: number; height: number; duration: number; tier: 'DEVELOPMENT' | 'PRODUCTION' | 'ULTRA';

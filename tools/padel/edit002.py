@@ -236,7 +236,7 @@ def social():
               dict(kind='list', t0=C['error'] + 0.05, t1=C['build'] - 0.70, text='PROVOCA UNA RESPUESTA DIFÍCIL', index=3, size=62),
               dict(kind='step', t0=a, t1=C['partners'] - 0.05, dim=b, text='SAQUE', index=1, p=[2.41, 2.37, 0.65], size=44, x=18),
               dict(kind='step', t0=b, t1=C['partners'] - 0.05, dim=c, text='RESTO', index=2, p=list(PT['return']), size=44, x=14),
-              dict(kind='step', t0=c, t1=C['partners'] - 0.05, text='VOLEA', index=3, p=list(PT['volley']), size=44, x=18),
+              dict(kind='step', t0=c, t1=C['partners'] - 0.05, text='VOLEA', index=3, p=list(PT['volley']), size=44, x=-18, flat=True),
               dict(kind='close', t0=C['partners'] + 0.35, t1=C['end'] + 0.0, text='NO GOLPEES MÁS FUERTE.\nJUEGA MÁS INTELIGENTE.', size=80)]
     fx = [('whoosh_deep_a', C['rewind'] + 0.55, -15, 'peak'), ('reveal_bloom', C['title'] - 0.05, -18), ('click_tag_on', 7.32, -22), ('whoosh_quick_air', C['receiver'], -20, 'peak'), ('reveal_bloom', C['space'] + 0.6, -16), *[('click_precise_a', t, -21) for t in (26.35, C['doubt'] + 0.05, C['error'] + 0.05)],
           *[('click_soft_b', t, -23) for t in (a, b, c)], ('whoosh_quick_b', C['end'] - 0.15, -17, 'peak')]
@@ -306,9 +306,9 @@ def edu():
               dict(kind='key', t0=C['space'] + 0.75, t1=C['volley'] - 0.05, text='ESPACIO\nGENERADO', size=88),
               dict(kind='key', t0=C['volley'] + 1.55, t1=C['answer'] + 0.0, text='JUEGA\nAL CENTRO', size=88),
               dict(L, t0=31.05, text='REDUCE ÁNGULOS', index=1), dict(L, t0=C['doubt'] + 0.05, text='GENERA DUDAS', index=2), dict(L, t0=C['error'] + 0.05, text='PROVOCA UNA\nRESPUESTA DIFÍCIL', index=3),
-              dict(kind='step', t0=a, t1=C['partners'] - 0.05, dim=b, text='SAQUE', index=1, p=[2.41, 2.37, 0.65], size=38, x=18),
+              dict(kind='step', t0=a, t1=C['partners'] - 0.05, dim=b, text='SAQUE', index=1, p=[2.41, 2.37, 0.65], size=38, x=-18, flat=True),
               dict(kind='step', t0=b, t1=C['partners'] - 0.05, dim=c, text='RESTO', index=2, p=list(PT['return']), size=38, x=14),
-              dict(kind='step', t0=c, t1=C['partners'] - 0.05, text='VOLEA', index=3, p=list(PT['volley']), size=38, x=18),
+              dict(kind='step', t0=c, t1=C['partners'] - 0.05, text='VOLEA', index=3, p=list(PT['volley']), size=38, x=-18, flat=True),
               dict(kind='close', t0=C['partners'] + 0.35, t1=C['end'], text='NO GOLPEES\nMÁS FUERTE.\nJUEGA MÁS\nINTELIGENTE.', size=92)]
     chapters = [dict(t0=C['serve'], text='SAQUE AL CRISTAL LATERAL'), dict(t0=C['receiver'], text='DESPLAZAMIENTO Y RESTO'), dict(t0=C['read'], text='ESPACIO ENTRE LOS RIVALES'), dict(t0=C['volley'], text='VOLEA DE REVÉS AL CENTRO'), dict(t0=C['why'], text='VENTAJA TÁCTICA'), dict(t0=C['build'], text='')]
     fx = [('whoosh_quick_air', C['rally'], -18, 'peak'), ('whoosh_quick_air', C['serve'], -18, 'peak'), ('click_tag_on', 10.85, -22), ('reveal_bloom', C['space'] + 0.6, -16), ('whoosh_deep_a', C['why'], -18, 'peak'), *[('click_precise_a', t, -21) for t in (31.05, C['doubt'] + 0.05, C['error'] + 0.05)],
