@@ -1,0 +1,64 @@
+{
+  "id": "e2a",
+  "name": "E2A Sports",
+  "logo": "logo.png",
+  "plate": true,
+  "colors": {
+    "primary": "#C9A24D",
+    "secondary": "#0B1C3D",
+    "deep": "#0B1C3D",
+    "ink": "#070F22",
+    "white": "#FFFFFF",
+    "signal": "#8FB4FF"
+  },
+  "court": {
+    "turf": "#17407A",
+    "turfDry": "#3C69A3",
+    "surround": "#24282E",
+    "frame": "#14171C"
+  },
+  "kits": {
+    "A": {
+      "shirt": "#C9A24D",
+      "shirt2": "#0B1C3D",
+      "tone": "#A9842F",
+      "collar": "#0B1C3D",
+      "shorts": "#0B1C3D",
+      "shorts2": "#081530",
+      "stripe": "#C9A24D",
+      "accent": "#C9A24D",
+      "racket": {
+        "face": "#15181D",
+        "accent": "#C9A24D",
+        "edge": "#C9A24D",
+        "grip": "#ECECE8"
+      }
+    },
+    "B": {
+      "shirt": "#0B1C3D",
+      "shirt2": "#EDF0F5",
+      "tone": "#13294F",
+      "collar": "#EDF0F5",
+      "shorts": "#EEF0F3",
+      "shorts2": "#DDE1E8",
+      "stripe": "#0B1C3D",
+      "accent": "#2F5DA8",
+      "racket": {
+        "face": "#0B1730",
+        "accent": "#F4F7F8",
+        "edge": "#2F5DA8",
+        "grip": "#171B1F"
+      }
+    }
+  },
+  "claims": [
+    "E2A SPORTS",
+    "ENTIENDE EL JUEGO"
+  ],
+  "signature": "E2A Sports",
+  "fonts": {
+    "display": "Barlow Condensed",
+    "text": "Inter"
+  },
+  "plateColor": "#0B1C3D"
+}

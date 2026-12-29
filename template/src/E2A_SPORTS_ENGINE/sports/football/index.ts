@@ -1,0 +1,2 @@
+import type {SportModule} from '../../core/scene/SportModule';
+export const football: SportModule = {id: 'football', status: 'interface', field: {width: 68, length: 105, center: [0, 52.5]}, ball: {radius: 0.11, mass: 0.43, cd: 0.25, inertia: 0.6, spinDecay: 0.05}, colliders: [], markings: null, players: 22, surface: 'grass', todo: ['pitch lines and goals', 'natural grass (turf material with other parameters)', 'level of detail for 22 players', 'foot and head contacts', 'stadium']};

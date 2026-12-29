@@ -42,3 +42,6 @@ template/public/xout/
 template/public/padel/brand/
 template/public/padel/athletes/
 template/public/padel/cloth/
+# E2A Sports Engine: client brands stay private (public repo); only the E2A brand and the note are versioned
+template/public/e2a-engine/branding/*/
+!template/public/e2a-engine/branding/e2a/

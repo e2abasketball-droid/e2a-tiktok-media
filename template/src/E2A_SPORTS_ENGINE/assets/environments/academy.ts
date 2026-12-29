@@ -1,0 +1,55 @@
+// ENV_02 PREMIUM TRAINING ACADEMY: outdoors, late morning. White concrete, timber, planted beds, pines and olives, a second court. Everything that repeats is instanced.
+import * as THREE from 'three';
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {artificialTurf, concrete, paintedSteel, sportsFlooring} from '../../core/materials/library';
+import {surface} from '../../core/shaders/surface';
+import {NOISE} from '../../../gev2/shader';
+import {at, many, mesh, rnd} from '../../core/optimization/instancing';
+import type {EnvironmentDef} from '../../core/scene/environment';
+import {plate} from '../../core/scene/signage';
+import {skyMirror} from './mirrors.glsl';
+
+/** a crown of leaves: small cards on a lumpy ball, normals of the ball, so that light wraps round the crown and not round every card */
+const crown = (n: number, leaf: number, lumps: number, seed: number) => {
+  const P: number[] = [], N: number[] = [], UV: number[] = [], I: number[] = [], L = Array.from({length: lumps}, (_, i) => new THREE.Vector4((rnd(seed + i, 1) - 0.5) * 1.1, (rnd(seed + i, 2) - 0.35) * 0.8, (rnd(seed + i, 3) - 0.5) * 1.1, 0.34 + 0.22 * rnd(seed + i, 4)));
+  for (let i = 0; i < n; i++) {
+    const s = seed * 991 + i, l = L[i % lumps], u = rnd(s, 1) * 2 - 1, a = rnd(s, 2) * 6.283, r = Math.sqrt(1 - u * u), d = new THREE.Vector3(r * Math.cos(a), u, r * Math.sin(a)), p = d.clone().multiplyScalar(l.w * (0.72 + 0.32 * rnd(s, 3))).add(new THREE.Vector3(l.x, l.y, l.z)), nn = p.clone().multiplyScalar(0.6).add(d).normalize();
+    const t = new THREE.Vector3(rnd(s, 5) - 0.5, rnd(s, 6) - 0.5, rnd(s, 7) - 0.5).normalize(), q = new THREE.Vector3().crossVectors(t, d).normalize(), z = leaf * (0.7 + 0.7 * rnd(s, 8)), o = P.length / 3;
+    for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(p.x + (t.x * x + q.x * y) * z, p.y + (t.y * x + q.y * y) * z, p.z + (t.z * x + q.z * y) * z); N.push(nn.x, nn.y, nn.z); UV.push((x + 1) / 2, (y + 1) / 2); }
+    I.push(o, o + 1, o + 2, o, o + 2, o + 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I); return g;
+};
+const leaves = (a: string, b: string, key: string) => surface({key: `leaf|${key}`, bump: 0, base: {roughness: 0.72, metalness: 0, side: THREE.DoubleSide, alphaTest: 0.5, specularIntensity: 0.25}, paint: `
+  vec2 q = U * 2.0 - 1.0; float k = 9.0, on = 0.0; for (int i = 0; i < 5; i++) { float a = float(i) * 1.2566 + 0.4; vec2 r = rot2(q, a); r.x -= 0.48; on = max(on, step(length(r * vec2(1.0, 2.6)), 0.48)); } if (on < 0.5) discard;
+  vec3 A = vec3(${new THREE.Color(a).toArray().map((x) => x.toFixed(4)).join()}), B = vec3(${new THREE.Color(b).toArray().map((x) => x.toFixed(4)).join()}); col = mix(A, B, e2aN3(W * 1.7)) * (0.75 + 0.5 * e2aH2(floor(W.xz * 9.0))); emit += col * vec3(0.55, 0.62, 0.20) * 0.16 * clamp(0.5 - 0.5 * dot(Nw, eye), 0.0, 1.0); shut = 0.72;`});
+export const ENV_02: EnvironmentDef = {id: 'ENV_02', label: 'Premium training academy', rig: 'A_DAYLIGHT_ACADEMY', mirror: skyMirror,
+  materials: (b) => ({turf: {color: b.court.turf, dry: b.court.turfDry, sandAmount: 0.85, wear: 0.8, laneK: 0.12}, steel: {color: b.court.frame, wear: 0.6}, glass: {dust: 0.22, mirror: 0.85}}),
+  build: ({brand: b, logo, density, courtDistance}) => {
+    const G = new THREE.Group(), box = new THREE.BoxGeometry(1, 1, 1), parts = {near: new THREE.Group(), left: new THREE.Group(), right: new THREE.Group(), far: new THREE.Group(), plates: new THREE.Group()}; G.add(...Object.values(parts));
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(82, 48, 24), new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, vertexShader: 'varying vec3 v; void main(){ v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `varying vec3 v;\n${NOISE}${skyMirror.code}\nvoid main(){ vec3 r = normalize(v); gl_FragColor = vec4(skyAt(vec3(r.x, -r.z, r.y), 1.0), 1.0); }`})); sky.renderOrder = -10; sky.layers.enable(1); G.add(sky);
+    G.add(mesh(new THREE.PlaneGeometry(180, 180), surface({key: 'lawn', bump: 0.6, base: {roughness: 0.95, metalness: 0, specularIntensity: 0.1}, paint: `vec2 P = vec2(W.x, -W.z); float a = fbm2(P * 0.22), c = fbm2(P * vec2(7.0, 6.0)), k = keep(px, 0.02); float st = step(0.5, fract(P.x / 3.0)); col = mix(vec3(0.055, 0.105, 0.024), vec3(0.125, 0.165, 0.042), 0.55 * a + 0.25 * st + 0.2 * c) * mix(1.0, 0.6 + 0.8 * e2aN2(P * 90.0), k);`}), 0, 10, -0.05, {rx: -Math.PI / 2}));
+    G.add(mesh(new THREE.PlaneGeometry(21, 31), concrete({color: '#C6C2B8', panel: [1.2, 1.2], joint: 0.008, stain: 0.35}), 0, 10, -0.018, {rx: -Math.PI / 2}));
+    G.add(mesh(new THREE.PlaneGeometry(12.6, 22.6), sportsFlooring({color: '#8E8F8A', tile: 0, rough: 0.85, speck: 0.5}, undefined, courtDistance), 0, 10, -0.012, {rx: -Math.PI / 2}));
+    // clubhouse: two white volumes, a cantilever, a glass front, timber fins
+    const white = concrete({color: '#E9E6DF', panel: [3.0, 1.5], joint: 0.01, stain: 0.18, rough: 0.8}), grey = concrete({color: '#9A9890', panel: [2.4, 1.2]}), wood = surface({key: 'timber', bump: 0, base: {color: '#9A6A41', roughness: 0.6, metalness: 0}, paint: 'vec2 q = faceUv(W, Nw); col *= 0.72 + 0.5 * e2aN2(vec2(q.x * 40.0, q.y * 2.0)); '}), steel = paintedSteel({color: '#23282B', rough: 0.5});
+    const front = surface({key: 'curtainwall', bump: 0, base: {color: '#20323A', roughness: 0.08, metalness: 0.0, specularIntensity: 1}, decl: skyMirror.code, paint: 'float m = max(tile(faceUv(W, Nw), vec2(1.8, 3.0), 0.05), 0.0); col = mix(col * (0.5 + 0.6 * e2aN2(floor(faceUv(W, Nw) / vec2(1.8, 3.0)))), vec3(0.03), m);', finish: 'vec3 I = normalize(vSW - cameraPosition), R = reflect(I, normalize(vSN)); float F = 0.08 + 0.75 * pow(1.0 - abs(dot(I, normalize(vSN))), 3.0); outgoingLight = mix(outgoingLight, envAt(vec3(vSW.x, -vSW.z, vSW.y), vec3(R.x, -R.z, R.y), 0.01), F);'});
+    const F = parts.far, bl = (m: THREE.Material, x: number, y: number, z: number, sx: number, sy: number, sz: number, g: THREE.Group = F) => { const q = mesh(box, m, x, y, z, {cast: true}); q.scale.set(sx, sz, sy); g.add(q); return q; };
+    bl(white, -3, 34, 4.9, 26, 9, 3.4); bl(front, -3, 34.6, 1.6, 23, 8, 3.2); bl(white, -3, 30, 3.14, 26.4, 3.4, 0.22); bl(grey, 13.4, 35, 3.4, 7, 8, 6.8); bl(front, 13.4, 30.98, 3.6, 4.2, 0.1, 4.2); bl(grey, -3, 32, 0.12, 27, 8, 0.24);
+    F.add(many(box, wood, Array.from({length: 74}, (_, i) => at(-15.6 + i * 0.34, 29.42, 4.9, [0.09, 3.3, 0.16])), {cast: false})); F.add(many(box, steel, [-14, -8.4, -2.8, 2.8, 8.4].map((x) => at(x, 28.7, 1.6, [0.14, 3.2, 0.14])), {cast: true}));
+    const sign = plate(b, logo, 1.0, 0.95); sign.position.set(-3, 5.0, -29.25); parts.plates.add(sign);
+    // the neighbour court, low wall, benches
+    const N = parts.left, turf2 = artificialTurf({color: b.court.turf, dry: b.court.turfDry, wear: 0.4}); N.add(mesh(new THREE.PlaneGeometry(10, 20), turf2, -17.5, 10, -0.008, {rx: -Math.PI / 2}));
+    const cage: THREE.Matrix4[] = []; for (const y of [0, 20]) for (let i = 0; i <= 5; i++) cage.push(at(-22.5 + 2 * i, y, 2, [0.07, 4, 0.07])); for (const x of [-22.5, -12.5]) for (let i = 1; i < 10; i++) cage.push(at(x, 2 * i, i < 2 || i > 8 ? 2 : 1.5, [0.07, i < 2 || i > 8 ? 4 : 3, 0.07])); for (const y of [0, 20]) for (const z of [3, 4]) cage.push(at(-17.5, y, z, [10, 0.05, 0.05])); for (const x of [-22.5, -12.5]) cage.push(at(x, 10, 3, [0.05, 0.05, 20])); N.add(many(box, steel, cage, {cast: true}));
+    const planter: THREE.Matrix4[] = [at(8.7, 10, 0.24, [0.9, 0.48, 23]), at(-9.0, 10, 0.24, [0.9, 0.48, 23])]; G.add(many(box, white, planter, {cast: true}));
+    const bench: THREE.Matrix4[] = [], leg: THREE.Matrix4[] = []; for (const y of [5.5, 14.5]) for (const x of [6.7]) { for (let i = 0; i < 4; i++) bench.push(at(x - 0.18 + i * 0.12, y, 0.45, [0.10, 0.04, 1.8])); leg.push(at(x, y - 0.7, 0.21, [0.4, 0.42, 0.06]), at(x, y + 0.7, 0.21, [0.4, 0.42, 0.06])); } parts.right.add(many(box, wood, bench, {cast: true}), many(box, steel, leg, {cast: true}));
+    // trees: trunk with branches, crown of leaf cards; hedges and grasses in the beds
+    const n = (k: number) => Math.round(k * (0.35 + 0.65 * density)), trunk = (() => { const g: THREE.BufferGeometry[] = [new THREE.CylinderGeometry(0.035, 0.06, 1, 9)]; for (let i = 0; i < 5; i++) { const q = new THREE.CylinderGeometry(0.010, 0.026, 0.55, 6); q.translate(0, 0.27, 0); q.rotateZ(0.65 + 0.2 * rnd(i, 3)); q.rotateY(i * 1.26); q.translate(0, 0.32 + 0.08 * (i % 3), 0); g.push(q); } return mergeGeometries(g)!; })(), bark = surface({key: 'bark', bump: 0.8, base: {color: '#6A5442', roughness: 0.95, metalness: 0}, paint: 'float b_ = e2aN2(vec2(atan(Lp.z, Lp.x) * 7.0, W.y * 5.0)); col *= 0.55 + 0.7 * b_; h = 0.01 * b_ * keep(px, 0.03);'});
+    const spots: [number, number, number][] = []; for (let i = 0; i < 46; i++) { const a = rnd(i, 21) * 6.283, r = 27 + 26 * rnd(i, 22), x = Math.cos(a) * r, y = 10 + Math.sin(a) * r; if (y > 24 && Math.abs(x) < 20) continue; if (x < -10 && x > -25 && y > -2 && y < 22) continue; spots.push([x, y, 4.6 + 3.2 * rnd(i, 23)]); }
+    spots.push([12.5, 1, 5.2], [13.4, 8.6, 5.8], [12.8, 16.6, 5.0], [13.6, 23, 6.2], [-10.7, 24.6, 5.4], [-11, -4.5, 5.6], [10.5, -7.5, 6], [3.5, -11, 6.2], [-5, -11.5, 5.4]);
+    G.add(many(trunk, bark, spots.map(([x, y, h], i) => at(x, y, h * 0.31, [h * 1.05, h * 0.62, h * 1.05], [0, i, 0])), {cast: true}));
+    [0, 1, 2].forEach((k) => { const S = spots.filter((_, i) => i % 3 === k); G.add(many(crown(n(2100), 0.062, 9, 11 + k), leaves(k ? '#3E5A22' : '#5D7040', k ? '#6F8A35' : '#93A067', `t${k}`), S.map(([x, y, h], i) => at(x, y, h * 0.80, [h * 0.50, h * 0.44, h * 0.50], [0, i * 2.4 + k, 0])), {cast: true})); });
+    const hedge: THREE.Matrix4[] = []; for (const x of [8.7, -9.0]) for (let i = 0; i < 38; i++) hedge.push(at(x + 0.12 * (rnd(i, 31) - 0.5), -1.2 + i * 0.605, 0.66, [0.62, 0.42 + 0.2 * rnd(i, 32), 0.62], [0, i * 1.7, 0])); G.add(many(crown(n(620), 0.055, 6, 41), leaves('#4C6B2B', '#8EA24E', 'hedge'), hedge, {cast: true}));
+    const hill = new THREE.Mesh(new THREE.CylinderGeometry(78, 78, 9, 160, 1, true), surface({key: 'hills', bump: 0, base: {roughness: 1, metalness: 0, side: THREE.BackSide, alphaTest: 0.5}, paint: 'float a = atan(W.x, -W.z), t = 2.6 + 3.4 * e2aN2(vec2(a * 4.0 + 9.0, 2.0)) + 1.0 * e2aN2(vec2(a * 17.0 + 60.0, 5.0)) + 0.35 * e2aN2(vec2(a * 160.0 + 60.0, 7.0)); if (W.y > t) discard; col = mix(vec3(0.085, 0.13, 0.085), vec3(0.20, 0.27, 0.27), 0.45) * (0.8 + 0.4 * e2aN2(vec2(a * 90.0 + 60.0, W.y * 2.0)));'})); hill.position.set(0, 4, -10); hill.layers.enable(1); G.add(hill);
+    return {group: G, update: (_t, cam, hide) => { sky.position.set(cam[0], 0, -cam[1]); parts.plates.visible = !hide.includes('plates'); parts.far.visible = cam[1] < 27; }};
+  }};

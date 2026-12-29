@@ -1,0 +1,3 @@
+// Interface only. The basketball graphics of the repository (src/gev2) stay the production line until this module is built and approved.
+import type {SportModule} from '../../core/scene/SportModule';
+export const basketball: SportModule = {id: 'basketball', status: 'interface', field: {width: 15, length: 28, center: [0, 14]}, ball: {radius: 0.1195, mass: 0.61, cd: 0.47, inertia: 0.6, spinDecay: 0.05}, colliders: [], markings: null, players: 10, surface: 'flooring', todo: ['court with FIBA lines', 'backboard, rim and net', 'rim and board colliders', 'dribble and shot library', 'adapter for the gev2 athletes']};
