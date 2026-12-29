@@ -310,7 +310,9 @@ const draw = (g: CanvasRenderingContext2D, c: FloorCtx, o: any, age: number) => 
       const color = col(o.color, GOLD), d = sub(pb, pa), L = len(d) || 1, n: V2 = [-d[1] / L, d[0] / L];
       seg(g, A, B, 0.08, color, 0.95, 0.6);
       for (const q of [A, B]) seg(g, [q[0] + n[0] * 0.3, q[1] + n[1] * 0.3], [q[0] - n[0] * 0.3, q[1] - n[1] * 0.3], 0.08, color, 0.95, 0);
-      if (o.label) label(g, o.label, m[0] + n[0] * 0.8, m[1] + n[1] * 0.8, Math.max(0.45, c.cap(m)), {color, yaw: c.yaw});
+      // label: true = live distance in metres (DefSep3D in t3d/elevator3d.tsx); a string is drawn as it is
+      const txt = o.label === true ? (L > 1.2 ? `${L.toFixed(1)} m` : '') : o.label;
+      if (txt) label(g, txt, m[0] + n[0] * 0.8, m[1] + n[1] * 0.8, Math.max(0.45, c.cap(m)), {color, yaw: c.yaw});
       return;
     }
     case 'closeout': {
