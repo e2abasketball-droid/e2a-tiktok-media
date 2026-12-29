@@ -106,35 +106,36 @@ def boxes():
 
 logo = (W - S['side'] - 104 * 643 / 737 - 24, S['top'], W - S['side'], S['top'] + 128)
 end = F['end']['card']
-hits = [h[0] for h in Q.HITS.values()]
-R = []
-for kind, text, a, b, (x0, y0, x1, y1), sz in boxes():
-    if a >= end:
-        continue
-    R.append((x0 >= S['side'] - 1 and x1 <= W - S['side'] + 1 and y0 >= S['top'] and y1 <= H - S['bottom'] + 1, f'{kind} "{text}" inside the margins', f'x {x0:.0f}-{x1:.0f} of {W}, y {y0:.0f}-{y1:.0f} of {H}'))
-    R.append((not (x1 > logo[0] - 8 and x0 < logo[2] and y1 > logo[1] and y0 < logo[3] + 8) or kind == 'sub', f'{kind} "{text}" clear of the logo', ''))
-    R.append((sz >= (0.030 if H > W else 0.040) * min(W, H), f'{kind} "{text}" size', f'{sz} px'))
-    need = 0.30 * len(text.split()) if kind != 'sub' else 0.12 * len(text.split())
-    R.append((b - a >= need, f'{kind} "{text}" time to read', f'{b - a:.2f} s for {len(text.split())} words'))
-    worst = {}
-    for v in np.arange(a + 0.2, b - 0.12, 0.1):
-        s = [q for q in F['shots'] if v >= q['from'] - 1e-6][-1]
-        t = float(np.ravel(curve(s['time'], v))[0])
-        C, i = camera(s, v), min(Q.N - 1, int(round(t * Q.FPS)))
-        near = lambda p, rad: bool(((p[:, 3] > 0) & (p[:, 0] > x0 - rad * p[:, 2]) & (p[:, 0] < x1 + rad * p[:, 2]) & (p[:, 1] > y0 - rad * p[:, 2]) & (p[:, 1] < y1 + rad * p[:, 2])).any())
-        for pid, J in JO.items():
-            if near(proj(C, J['head'][i]), 0.10):
-                worst.setdefault(f'head of {pid}', v)
-            if kind != 'sub' and near(proj(C, J['racket'][i]), 0.13):
-                worst.setdefault(f'racket of {pid}', v)
-            if kind != 'sub' and near(proj(C, J['body'][i]), 0.06):
-                worst.setdefault(f'body of {pid}', v)
-        if near(proj(C, Q.ball(t)[None]), 0.04) and (kind != 'sub' or min(abs(t - h) for h in hits) < 0.03):
-            worst.setdefault('ball', v)
-    R.append((not worst, f'{kind} "{text}" clear of players and ball', ', '.join(f'{k} at {v:.1f} s' for k, v in worst.items()) or 'free'))
-bad = [r for r in R if not r[0]]
-for ok, n, t in bad:
-    print('FAIL', n, '|', t)
-print(f'{len(R) - len(bad)} of {len(R)} text rules pass')
-if OUT:
-    json.dump([dict(ok=bool(o), rule=n, measured=t) for o, n, t in R], open(OUT, 'w'), ensure_ascii=False, indent=1)
+if __name__ == '__main__':
+    hits = [h[0] for h in Q.HITS.values()]
+    R = []
+    for kind, text, a, b, (x0, y0, x1, y1), sz in boxes():
+        if a >= end:
+            continue
+        R.append((x0 >= S['side'] - 1 and x1 <= W - S['side'] + 1 and y0 >= S['top'] and y1 <= H - S['bottom'] + 1, f'{kind} "{text}" inside the margins', f'x {x0:.0f}-{x1:.0f} of {W}, y {y0:.0f}-{y1:.0f} of {H}'))
+        R.append((not (x1 > logo[0] - 8 and x0 < logo[2] and y1 > logo[1] and y0 < logo[3] + 8) or kind == 'sub', f'{kind} "{text}" clear of the logo', ''))
+        R.append((sz >= (0.030 if H > W else 0.040) * min(W, H), f'{kind} "{text}" size', f'{sz} px'))
+        need = 0.30 * len(text.split()) if kind != 'sub' else 0.12 * len(text.split())
+        R.append((b - a >= need, f'{kind} "{text}" time to read', f'{b - a:.2f} s for {len(text.split())} words'))
+        worst = {}
+        for v in np.arange(a + 0.2, b - 0.12, 0.1):
+            s = [q for q in F['shots'] if v >= q['from'] - 1e-6][-1]
+            t = float(np.ravel(curve(s['time'], v))[0])
+            C, i = camera(s, v), min(Q.N - 1, int(round(t * Q.FPS)))
+            near = lambda p, rad: bool(((p[:, 3] > 0) & (p[:, 0] > x0 - rad * p[:, 2]) & (p[:, 0] < x1 + rad * p[:, 2]) & (p[:, 1] > y0 - rad * p[:, 2]) & (p[:, 1] < y1 + rad * p[:, 2])).any())
+            for pid, J in JO.items():
+                if near(proj(C, J['head'][i]), 0.10):
+                    worst.setdefault(f'head of {pid}', v)
+                if kind != 'sub' and near(proj(C, J['racket'][i]), 0.13):
+                    worst.setdefault(f'racket of {pid}', v)
+                if kind != 'sub' and near(proj(C, J['body'][i]), 0.06):
+                    worst.setdefault(f'body of {pid}', v)
+            if near(proj(C, Q.ball(t)[None]), 0.04) and (kind != 'sub' or min(abs(t - h) for h in hits) < 0.03):
+                worst.setdefault('ball', v)
+        R.append((not worst, f'{kind} "{text}" clear of players and ball', ', '.join(f'{k} at {v:.1f} s' for k, v in worst.items()) or 'free'))
+    bad = [r for r in R if not r[0]]
+    for ok, n, t in bad:
+        print('FAIL', n, '|', t)
+    print(f'{len(R) - len(bad)} of {len(R)} text rules pass')
+    if OUT:
+        json.dump([dict(ok=bool(o), rule=n, measured=t) for o, n, t in R], open(OUT, 'w'), ensure_ascii=False, indent=1)
