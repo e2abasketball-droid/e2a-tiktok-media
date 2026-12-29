@@ -1,0 +1,234 @@
+{
+ "id": "E2A_ISPORTCOACH_BASKETBALL_001_EDUCATIONAL_V002",
+ "about": "V002 EDUCATIONAL (owner brief 29 Dec 2026): own edit, same V001 Jaime take (0 credits). Play gev2-srbc3 (extra pass faster, no floating ball), quieter arena brand isportcoachV2, the drill keeps passer O1, cutter O3 and his defender X3 (the pass goes to a real target), moving world shifts (the play keeps running through the match cut).",
+ "words": "isportcoach-001.words.json",
+ "play": "gev2-srbc3",
+ "freeze": 5.62,
+ "pivot_release": 6.27,
+ "roll_from": 4.3,
+ "crane": 1.1,
+ "descend": 0.7,
+ "back_hold": 0.25,
+ "replay_speed": 0.5,
+ "close": 4.2,
+ "shift1_frames": 30,
+ "shift2_frames": 75,
+ "shift3_frames": 36,
+ "cams": {
+  "hook": {
+   "yaw": [
+    -34,
+    -24
+   ],
+   "pitch": [
+    70,
+    72
+   ],
+   "fov": 34
+  },
+  "main": [
+   24,
+   54,
+   30
+  ],
+  "key": [
+   20,
+   57,
+   27
+  ],
+  "top": [
+   0,
+   10,
+   36
+  ],
+  "side": [
+   -60,
+   68,
+   30
+  ],
+  "t1": [
+   -75,
+   74,
+   30
+  ],
+  "t2": [
+   -118,
+   56,
+   30
+  ],
+  "t3": [
+   -140,
+   72,
+   32
+  ],
+  "win": [
+   16,
+   58,
+   30
+  ],
+  "replay": {
+   "yaw": [
+    -30,
+    -20
+   ],
+   "pitch": [
+    66,
+    70
+   ],
+   "fov": 36
+  },
+  "close": {
+   "dist": [
+    26,
+    19
+   ],
+   "pitch": [
+    58,
+    48
+   ],
+   "yaw": [
+    -22,
+    -6
+   ],
+   "fov": 34
+  }
+ },
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": 11,
+  "X2": 12,
+  "X3": 13,
+  "X4": 14,
+  "X5": 15
+ },
+ "subs": [
+  [
+   "En",
+   "ventaja",
+   "En baloncesto, crear una ventaja"
+  ],
+  [
+   "no",
+   "defensor.",
+   "no siempre significa\nsuperar a tu propio defensor."
+  ],
+  [
+   "El",
+   "reaccionar.",
+   "El bloqueo directo obliga\na la defensa a reaccionar."
+  ],
+  [
+   "El",
+   "roll",
+   "El bloqueador recibe\nen el short roll,"
+  ],
+  [
+   "mientras",
+   "fondo.",
+   "mientras un compañero\ncorta por línea de fondo."
+  ],
+  [
+   "Ahora",
+   "decisión:",
+   "Ahora, la defensa\ntiene una decisión:"
+  ],
+  [
+   "detener",
+   "aro.",
+   "detener el balón\no proteger el aro."
+  ],
+  [
+   "Pero",
+   "ventaja",
+   "Pero para aprovechar\nesa ventaja,"
+  ],
+  [
+   "también",
+   "técnica.",
+   "también necesitas una\nbuena ejecución técnica."
+  ],
+  [
+   "Recibe",
+   "equilibrio,",
+   "Recibe en equilibrio,"
+  ],
+  [
+   "utiliza",
+   "cuerpo",
+   "utiliza el pivote\npara orientar tu cuerpo"
+  ],
+  [
+   "y",
+   "compañero",
+   "y encuentra al compañero"
+  ],
+  [
+   "antes",
+   "ayuda.",
+   "antes de que llegue la ayuda."
+  ],
+  [
+   "Un",
+   "bloqueo,",
+   "Un bloqueo."
+  ],
+  [
+   "una",
+   "lectura,",
+   "Una lectura."
+  ],
+  [
+   "una",
+   "decisión.",
+   "Una decisión."
+  ],
+  [
+   "Así",
+   "colectiva",
+   "Así se construye\nuna ventaja colectiva."
+  ]
+ ],
+ "voice_offset": 3.6,
+ "voice": {
+  "take": "template/public/isportcoach001/take-jaime.mp3",
+  "voice": "Jaime yUBiFsgmyIvzo44axZ87",
+  "model": "eleven_v4",
+  "credits": 352.5,
+  "flow": "c6DHC31fCkuRdCKNLdLl",
+  "generation": "RMzTOYoxOZTZ2AH5ugXp",
+  "duration": 34.27,
+  "never_regenerate": true
+ },
+ "narrator_override": true,
+ "override_owner_message": "Owner chose 'Voz nativa española (Jaime)' on the decision card of thread 'Producir prototipo 3D de baloncesto para iSportCoach' (28 Dec 2026 20:14Z): Spanish narration for the iSportCoach prototype 001. Exception to the Nathaniel standard for this prototype only.",
+ "brand": "isportcoachV2",
+ "overrides": {
+  "arena": {
+   "people": 1,
+   "ledK": 0.85
+  },
+  "court": {
+   "wordSides": false
+  }
+ },
+ "pivot": {
+  "from": 5.2,
+  "to": 6.2,
+  "end": 6.24
+ },
+ "drill": [
+  "O5",
+  "O1",
+  "O3",
+  "X3"
+ ],
+ "moving_shift": {
+  "enter": 0.12,
+  "back": 0.3
+ },
+ "court": true
+}

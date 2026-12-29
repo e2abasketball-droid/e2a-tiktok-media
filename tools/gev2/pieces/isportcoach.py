@@ -101,8 +101,8 @@ class Film:
     def add(self, name, t1, K, cam, style, why, ess=(), hide=(), front=None, overlap=0, **more):
         """a shot from film second self.t to t1 (film seconds); K = [[clip s, play s]]; overlap = frames the shot lasts longer (its next shot starts that much earlier: a transition)"""
         d = round(t1 - self.t, 4)
-        s = {'anim': f'gev2/anim/{self.b.name}.anim.json', 'play': self.b.play, 'intel': self.b.intel, 'style': style, 'brand': BRAND, 'fps': FPS,
-             'overrides': {'arena': {'people': 1}}, 'shotClock': self.b.play.get('shotClock', 14), 'duration': round(d + overlap / FPS, 4),
+        s = {'anim': f'gev2/anim/{self.b.name}.anim.json', 'play': self.b.play, 'intel': self.b.intel, 'style': style, 'brand': self.S.get('brand', BRAND), 'fps': FPS,
+             'overrides': json.loads(json.dumps(self.S.get('overrides', {'arena': {'people': 1}}))), 'shotClock': self.b.play.get('shotClock', 14), 'duration': round(d + overlap / FPS, 4),
              'time': [[round(x, 4), round(y, 4)] for x, y in K], 'camera': cam,
              'cam': {'role': more.pop('role', 'tactical'), 'beat': name, 'why': why, 'essential': list(ess), **({'allow': more.pop('allow')} if 'allow' in more else {})}, **more}
         s['players'] = {pid: {'num': str(n)} for pid, n in self.S['numbers'].items()}
@@ -212,7 +212,8 @@ class Film:
         d = t_enter - t_tac
         n2 = S.get('shift2_frames', 75)
         q0 = s('decisión:') - t_tac
-        K = [[0, F + 0.004], [d + n2 / FPS, F + 0.006]]
+        mv2 = S.get('moving_shift', {}).get('enter', 0.0)                    # V002 opt-in: the play runs on (this rate) through the world shift
+        K = [[0, F + 0.004], [d + n2 / FPS, F + 0.006]] if not mv2 else [[0, F + 0.004], [d, F + 0.006], [d + n2 / FPS, round(F + 0.006 + mv2 * n2 / FPS, 4)]]
         TOP2 = self.fit(self.body([c['screener'], c['cutter'], c['helper'], c['big']], [F, rel], rim=True) + [[-1.9, 1.45, 0], [self.pos(c['screener'], F)[0] + 1.6, self.pos(c['screener'], F)[1], 0]],
                         S['cams']['top'][0], S['cams']['top'][1] - 4, S['cams']['top'][2], (0.06, 0.06, 0.26, 0.28), rest=0.3)
         side = S['cams']['side']
@@ -241,19 +242,20 @@ class Film:
         # ---- 5 ENTER the training zone: frozen at F, the camera comes down to the roller, the zone grows out of his feet; everybody else goes with the house
         d = t_t1 - t_enter
         n2f = n2 / FPS
-        others = [i for i in ALL if i != c['screener']]
+        others = [i for i in ALL if i not in S.get('drill', [c['screener']])]     # V002 opt-in: the drill keeps the passer, the cutter and his defender
         t1cam = S['cams']['t1']
         T1 = self.fit(self.body([c['screener']], [5.0, catch, 5.48], ball=True), t1cam[0], t1cam[1], t1cam[2], (0.22, 0.22, 0.3, 0.26), rest=0.35)
         tail = self.slice(cam_tac, t_enter - t_tac, t_enter - t_tac + n2f)
         last = tail[-1]['rig']
         stay = T.moves(last, [(0.2, d - n2f, T1)], d - n2f, push=0.0)
-        K = [[0, F], [d + n2f, F + 0.003]]
+        K = [[0, F], [d + n2f, F + 0.003]] if not mv2 else [[0, F + 0.006], [d, round(F + 0.006 + mv2 * d, 4)]]
         self.add('enter', t_t1, K, tail + [dict(k, at=round(k['at'] + n2f, 4)) for k in stay[1:]], 'iscTraining', 'world shift: the training zone grows out of the roller\'s feet, the arena and the other nine go with it; same body, same kit, same pose',
                  [{'ids': [c['screener']], 't0': F, 't1': F}], hide=others, front=self.front(c['screener'], F, n2), role='hero', judge=False, allow=['replay', 'line', 'angle', 'flight', 'speed', 'contact'],
                  again='the frozen moment of the analysis, in the training zone')
         self.title('tech', t_enter + n2f + 0.1, t_t1 - 0.05)
 
         # ---- 6 TECHNIQUE (training zone, only the roller and the ball)
+        PV = {'from': 5.52, 'to': 5.9, 'end': 5.94, **S.get('pivot', {})}    # pivot-foot painter marks (both feet planted at from/to; the clip ends before the pivot lifts)
         R_foot, L_foot = self.feet_at(c['screener'], 5.52, 'R'), self.feet_at(c['screener'], 5.9, 'L')
         face = self.facing(c['screener'], 5.25, 6.2)
         tgt = self.pos(c['cutter'], xcatch)
@@ -269,7 +271,7 @@ class Film:
         K = [[0, 5.28], [d, round(5.28 + d * S.get('feet_speed', 0.26), 4)]]
         f2 = S['cams']['t2']
         T2 = self.fit([[*R_foot, 0.0], [*L_foot, 0.0], [R_foot[0], R_foot[1], 0.7], [L_foot[0], L_foot[1], 0.7]] + self.body([c['screener']], [5.6])[:4], f2[0], f2[1], f2[2], (0.16, 0.16, 0.3, 0.28), rest=0.4)
-        fl = [{'painter': 'pivotFoot', 'args': {'id': c['screener'], 'from': 5.52, 'to': 5.9, 'limit': 0.12}, 'clip': [round(clip_at(K, 5.52), 3), round(d, 3)], 'in': 0.2, 'out': 0.2},
+        fl = [{'painter': 'pivotFoot', 'args': {'id': c['screener'], 'from': PV['from'], 'to': PV['to'], 'limit': 0.12}, 'clip': [round(clip_at(K, max(PV['from'], K[0][1])), 3), round(d, 3)], 'in': 0.2, 'out': 0.2},
               {'painter': 'facing', 'args': {'keys': face, 'len': 1.3, 'color': '#03465F', 'width': 0.05}, 'clip': [round(clip_at(K, 5.62), 3), round(d, 3)], 'in': 0.25, 'out': 0.2}]
         self.add('t2', t_t3, K, T.moves(T2, [], d, push=0.004), 'iscTraining', 'ORIENTA: the right foot lands and is the pivot (orange ring); the left foot steps and turns the chest to the cutter (arrow)',
                  [{'ids': [c['screener']], 't0': 5.28, 't1': K[-1][1]}], hide=others, floor=fl, role='hero', judge=False, allow=['replay', 'speed', 'contact', 'line', 'angle'], again='the footwork after the catch, close')
@@ -279,8 +281,10 @@ class Film:
         d = t_back - t_t3
         f3 = S['cams']['t3']
         T3 = self.fit(self.body([c['screener']], [5.85, 6.0, P1], ball=True), f3[0], f3[1], f3[2], (0.12, 0.12, 0.3, 0.27), rest=0.35)
-        K = [[0, 5.82], [min(d - 0.4, (P1 - 5.82) / 0.3), P1], [d + n3 / FPS, P1 + 0.002]]
-        fl = [{'painter': 'pivotFoot', 'args': {'id': c['screener'], 'from': 5.52, 'to': 5.9, 'limit': 0.12}, 'clip': [0.0, round(clip_at(K, 5.94), 3)], 'in': 0.0, 'out': 0.25},
+        mv3 = S.get('moving_shift', {}).get('back', 0.0)                    # V002 opt-in: the ball flies on (this rate) while the house returns
+        xr = min(d - 0.4, (P1 - 5.82) / 0.3)
+        K = [[0, 5.82], [xr, P1], [d + n3 / FPS, P1 + 0.002]] if not mv3 else [[0, 5.82], [xr, P1], [d + n3 / FPS, round(P1 + mv3 * (d + n3 / FPS - xr), 4)]]
+        fl = [{'painter': 'pivotFoot', 'args': {'id': c['screener'], 'from': PV['from'], 'to': PV['to'], 'limit': 0.12}, 'clip': [0.0, round(clip_at(K, PV['end']), 3)], 'in': 0.0, 'out': 0.25},
               {'painter': 'facing', 'args': {'keys': face, 'len': 1.3, 'color': '#03465F', 'width': 0.05}, 'clip': [0.0, round(clip_at(K, 6.05), 3)], 'in': 0.0, 'out': 0.25},
               {'painter': 'pass', 'args': {'a': c['screener'], 'b': tgt, 'color': '#E25E00', 'width': 0.05, 'dash': [0.26, 0.2], 'draw': 0.45}, 'clip': [round(clip_at(K, 6.0), 3), round(d + n3 / FPS, 3)], 'in': 0.2, 'out': 0.0}]
         cam3 = T.moves(T3, [], d + n3 / FPS, push=0.003)
@@ -296,6 +300,9 @@ class Film:
         WIN = self.fit(self.body([c['screener'], c['cutter'], c['helper'], c['big']], [P1, xcatch, M['finish.release'], b.make], rim=True), w[0], w[1], w[2], rest=0.15)
         run0 = n3f + S.get('back_hold', 0.25)
         K = [[0, P1 + 0.002], [run0, P1 + 0.004], [d, min(P1 + 0.004 + (d - run0), b.play['duration'] - 0.05)]]
+        if mv3:
+            pb = round(P1 + mv3 * ((t_back - t_t3) - xr), 4)
+            K = [[0, pb], [n3f, round(pb + mv3 * n3f, 4)], [d, min(round(pb + mv3 * n3f + (d - n3f), 4), b.play['duration'] - 0.05)]]
         tail3 = self.slice(cam3, t_back - t_t3, t_back - t_t3 + n3f)
         go = T.moves(tail3[-1]['rig'], [(0.0, 1.3, WIN)], d - n3f, push=0.003)
         fl = [{'painter': 'bodyRoute', 'args': {'id': c['big'], 'from': F, 'to': M['finish.release'], 'color': PETROL, 'k': 0.55, 'tail': 2.5}, 'clip': [round(run0 + 0.2, 3), round(clip_at(K, b.make), 3)], 'in': 0.2, 'out': 0.3}]
@@ -332,7 +339,8 @@ class Film:
         self.end = t_end
         self.moments = {'screen': t_setup + clip_at(self.shots[self.at['setup']]['time'], hit), 'shift1': t_tac, 'question': t_tac + q0, 'shift2': t_enter,
                         'release': t_t3 + clip_at(self.shots[self.at['t3']]['time'], P1), 'shift3': t_back, 'net': t_back + clip_at(self.shots[self.at['back']]['time'], b.make),
-                        'replay': t_replay, 'replay_net': t_replay + clip_at(self.shots[self.at['replay']]['time'], b.make), 'card': t_end - 2.4, 'end': t_end}
+                        'replay': t_replay, 'replay_net': t_replay + clip_at(self.shots[self.at['replay']]['time'], b.make), 'card': t_end - 2.4, 'end': t_end,
+                        'catch': t_roll + clip_at(self.shots[self.at['roll']]['time'], catch), 'catch_t1': t_t1 + clip_at(self.shots[self.at['t1']]['time'], catch)}
         for x in self.shots:
             x.pop('_t0', None)
         return {'format': 'learn' if self.land else 'reel', 'fps': FPS, 'id': self.S['id'], 'shots': self.shots, 'cuts': self.cuts, 'layers': []}

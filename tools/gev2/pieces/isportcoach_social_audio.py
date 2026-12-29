@@ -65,7 +65,9 @@ def envelope(n, keys):
     return db(np.interp(t, [k[0] for k in ks], [k[1] for k in ks]))[:, None]
 
 
-def court_layer(m, end, out):
+def court_layer(spec, end, out):
+    """the court layer from a spec: train (t0, t1) = the training zone (the house fades out, room tone in), dip [(t0, t1)] = the house a little lower
+    (the analysis), swell = second the house gets up (the make), cheers / thuds / catches / squeaks = [(t, gain dB)]"""
     n = int(round(end * SR))
     L = np.zeros((n, 2), np.float32)
     amb = RA.load(f'{COURT}/crowd_ambience.flac', 2)
@@ -77,28 +79,37 @@ def court_layer(m, end, out):
     while len(loop) < n:
         loop = np.concatenate([loop, loop])
     loop = loop[:n]
-    tr0, tr1 = m['mc'] + 0.4, m['shift3'] + 0.25                   # the training zone: the house is gone
-    amb_env = envelope(n, [(0, -2), (m['shift1'] - 0.1, -2), (m['shift1'] + 0.3, -9), (m['mc'] - 0.2, -9), (m['mc'] + 0.1, -2), (tr0, -2), (tr0 + 0.9, -60),
-                           (tr1 - 0.1, -60), (tr1 + 0.8, -1), (m['net'] - 0.2, -1), (m['net'] + 2.0, 1), (end - 0.6, -3), (end, -40)])
-    L += loop * amb_env
+    keys = [(0, -2)]
+    for d0, d1 in spec.get('dip', []):
+        keys += [(d0 - 0.1, -2), (d0 + 0.3, -9), (d1 - 0.2, -9), (d1 + 0.1, -2)]
+    tr0, tr1 = spec['train']
+    keys += [(tr0, -2), (tr0 + 0.9, -60), (tr1 - 0.1, -60), (tr1 + 0.8, -1)]
+    if spec.get('swell'):
+        keys += [(spec['swell'] - 0.2, -1), (spec['swell'] + 2.0, 1)]
+    keys += [(end - 0.6, -3), (end, -40)]
+    L += loop * envelope(n, keys)
     room = RA.load(f'{COURT}/gym_roomtone.flac', 2)
     room = np.concatenate([room] * (1 + int((tr1 - tr0 + 2) / (len(room) / SR))))
-    seg = room[:int((tr1 - tr0 + 1.4) * SR)].copy()
-    place(L, seg, tr0 - 0.2, 6, fade_in=0.8, fade_out=0.8)
-    cheer = RA.load(f'{COURT}/crowd_cheer.flac', 2)
-    place(L, cheer, m['net_b'] - 0.12, -1, fade_in=0.05, fade_out=0.6)
-    place(L, cheer, m['net'] - 0.12, 2, fade_in=0.05, fade_out=1.0)
-    thud = RA.load(f'{COURT}/screen_contact.flac', 2)
-    for t in (m['screen_a'], m['screen']):
-        place(L, thud, t - 0.03, 8)
-    catch = RA.load(f'{COURT}/ball_catch.flac', 2)
-    for t, g in ((m['catch'], 8), (m['catch_t1'], 10)):
-        place(L, catch, t - 0.02, g)
-    sq = RA.load(f'{COURT}/sneaker_squeak.flac', 2)
-    for t, g in ((m['screen'] + 0.35, 12), (m['catch'] - 0.55, 10), (m['release'] - 0.25, 12)):
-        place(L, sq, t, g)
+    place(L, room[:int((tr1 - tr0 + 1.4) * SR)].copy(), tr0 - 0.2, 6, fade_in=0.8, fade_out=0.8)
+    for name, key, fi, fo in (('crowd_cheer', 'cheers', 0.05, 0.8), ('screen_contact', 'thuds', 0, 0), ('ball_catch', 'catches', 0, 0), ('sneaker_squeak', 'squeaks', 0, 0)):
+        x = RA.load(f'{COURT}/{name}.flac', 2)
+        for t, g in spec.get(key, []):
+            place(L, x, t, g, fade_in=fi, fade_out=fo)
     RA.save(L, f'{out}/court.wav')
     return L
+
+
+def add_court(V, words, spec, end, out, sfx_sum, rel):
+    """court layer at rel dB (integrated) under the voice while it speaks, summed with the library effects -> out/sfx_court_sum.wav"""
+    C = court_layer(spec, end, out)
+    k = min(len(V), len(C))
+    sp = RA.speech(words, k)
+    gain = (RA.loud(V[:k][sp]) + rel) - RA.loud(C[:k])
+    X = RA.load(sfx_sum, 2)
+    n = max(len(X), len(C))
+    pad = lambda x: np.concatenate([x, np.zeros((n - len(x), 2), np.float32)])
+    RA.save(pad(X) + pad(C) * db(gain), f'{out}/sfx_court_sum.wav')
+    return float(gain)
 
 
 def main():
@@ -143,12 +154,10 @@ def main():
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-900:])
-    C = court_layer(m, end, a.out)
-    gain = (RA.loud(V[:k][sp]) + a.court) - RA.loud(C[:k])
-    X = RA.load(f'{a.out}/sfx/sfx_sum.wav', 2)
-    n = max(len(X), len(C))
-    pad = lambda x: np.concatenate([x, np.zeros((n - len(x), 2), np.float32)])
-    RA.save(pad(X) + pad(C) * db(gain), f'{a.out}/sfx_court_sum.wav')
+    spec = {'train': (m['mc'] + 0.4, m['shift3'] + 0.25), 'dip': [(m['shift1'], m['mc'])], 'swell': m['net'],
+            'cheers': [(m['net_b'] - 0.12, -1), (m['net'] - 0.12, 2)], 'thuds': [(m['screen_a'] - 0.03, 8), (m['screen'] - 0.03, 8)],
+            'catches': [(m['catch'] - 0.02, 8), (m['catch_t1'] - 0.02, 10)], 'squeaks': [(m['screen'] + 0.35, 12), (m['catch'] - 0.55, 10), (m['release'] - 0.25, 12)]}
+    gain = add_court(V, words, spec, end, a.out, f'{a.out}/sfx/sfx_sum.wav', a.court)
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx_court_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2',
                  '--music-db', f'{trim:.2f}').stdout[-800:])
     json.dump({'moments': {k: r(x) for k, x in m.items()}, 'music_trim_db': round(trim, 2), 'court_gain_db': round(float(gain), 2), 'track': a.track, 'no_bounce': True,

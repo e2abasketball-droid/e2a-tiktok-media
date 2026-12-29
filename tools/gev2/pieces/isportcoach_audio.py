@@ -79,7 +79,15 @@ def main():
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
-    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2',
+    sfx = f'{a.out}/sfx/sfx_sum.wav'
+    if S.get('court'):                                                     # V002 opt-in: the court layer (isportcoach_social_audio.court_layer)
+        from gev2.pieces import isportcoach_social_audio as SA
+        spec = {'train': (m['shift2'] + 0.4, m['shift3'] + 0.25), 'dip': [(m['shift1'], m['shift2'])], 'swell': m['net'],
+                'cheers': [(m['net'] - 0.12, 2), (m['replay_net'] - 0.12, -4)], 'thuds': [(m['screen'] - 0.03, 8)],
+                'catches': [(m['catch'] - 0.02, 8), (m['catch_t1'] - 0.02, 10)], 'squeaks': [(m['screen'] + 0.35, 12), (m['catch'] - 0.55, 10), (m['release'] - 0.25, 12)]}
+        SA.add_court(V, words, spec, end, a.out, sfx, S.get('court_db', -21.0))
+        sfx = f'{a.out}/sfx_court_sum.wav'
+    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', sfx, '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2',
                  '--music-db', f'{trim:.2f}').stdout[-800:])
     json.dump({'moments': {k: r(x) for k, x in m.items()}, 'music_trim_db': round(trim, 2), 'music_under_voice_db': a.under, 'track': a.track,
                'voice': 'one continuous Spanish take, voice-dynamics --preserve', 'no_bounce': True}, open(f'{a.out}/sound.report.json', 'w'), indent=1)
