@@ -25,3 +25,10 @@ Same lesson, same voice take, same plays/corrections; new picture only. NOT publ
 - Plays: plays.py V6 + tools/hand_rule.py apply + `react()` / REACT_AUTO (off-ball defenders react to passes, rules gate §08). Voice: `_voice_v6.py` (patch take v6: 13 lines, real STT exact). Audio: `_audio_v6.sh`. Gate exceptions: `rules_context.json`.
 - Render: bridge 900e1c7 → /tmp/e007v6b (full film in the cloud, 10 h; Surface tail inputs on masters branch surface/e2al007-v6-inputs, the tail itself never arrived).
 - Master V6 sha256 76ad951a…ca07a01, 556.07 s, −14.8 LUFS, TP −1.6 dBTP (AAC with -aac_tns 0). e2a-learn-masters PR #80 MERGED into gjv0re (V5 MP4 removed). Not published.
+
+## V7 (owner revision 29 Dec 13:28Z) — delivered 30 Dec 01:35Z
+- Changes: SLOT_BL O3 (5.8, 6.45) (wider ball-side 45; bl-empty: O3 drifts up as the corner lifts); new pr variant `short` → `e2al7-pr-short` (O5 short roll, X4 helps, bounce drop-off to O4, layup) used by 08-dunker with line 79; line 78 = mistakes chapter intro (cut ch9 = CH(78)); g2 `great` = corner catch and shoot (line 76 out of `order_v7`); g3 on `HIGH_L7` (PnR +1.2 m in x).
+- plays.py defines `baseline()` TWICE: the second definition is the live one; keep both in sync.
+- Voice: take v7 (public/e2al007/patch-v7.mp3, gen xBXv0nqTdO3vUHnWkhkK, flow 75hd1UqYT5T4xxuioKvG, 122 cr), `_voice_v7.py`, `_audio_v7.sh`, `curve_v7.json`.
+- Render /tmp/e007v7 (bridge, 16,964 frames, ~11 h incl. previews); mux without -shortest, `-aac_tns 0`. Master sha 0700796c…9c006544, 565.48 s, −14.8 LUFS, TP −1.6. STT clip media/qc/e2al007-v7-stt.mp3 exact (147 cr).
+- e2a-learn-masters PR #85 merged into gjv0re (V6 MP4 removed).
